@@ -394,7 +394,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."])
+			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "They were just HANDING it out.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:
@@ -798,7 +798,7 @@ class Quiz extends Mini:
 		good = i >= 0 and opts[i] == q()[2][0]
 		if good:
 			mine += 1
-			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT."][n % 4]
+			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT.", "Ask me a HARD one.", "It's on page six. It's ALWAYS page six.", "I've argued with the man who wrote that."][n % 7]
 			Sound.play("good")
 		else:
 			his += 1

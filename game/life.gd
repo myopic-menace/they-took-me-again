@@ -142,11 +142,11 @@ const TALKS := {
 const PASSING := {
 	"Jogging Man": ["On your left!", "Is it behind me? Don't tell me!", "Four thousand and one! Four thousand and two!", "I've got a second wind! It's a different wind!", "Love the hat! Can't stop!", "Which way did I come from?", "These are new shoes! They're FAST!", "If I stop, I'll have to go home!", "I can't stop! I don't know how!", "Nine miles! I live next DOOR!", "On your right! No! Your OTHER left!"],
 	"Lady With A Leash": ["Duchess, heel.", "Don't jump up, Duchess. He's shy.", "She's only sniffing, dear.", "Duchess, leave the squirrel. He's got a family.", "Somebody wants a biscuit.", "Sit. ...Good girl. Did you see that?", "She's pulling today. It's the weather.", "Not on the lawn, Duchess. We've been written to.", "She only does that to people she respects.", "Duchess, leave the man's coat ALONE.", "We're not talking today, Duchess and I."],
-	"Paperboy": ["Extra! Extra! Not much!", "Mind your windows!", "Read all about it! It's short!", "Sports! Somebody lost!", "I'm four houses behind. Since Tuesday.", "Coupons on page two! Page two's all coupons!", "Weather: some!", "I had a paper for you. It's on your roof.", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
+	"Paperboy": ["Extra! Extra! Not much!", "Watch your windows!", "Read all about it! It's short!", "Sports! Somebody lost!", "I'm four houses behind. Since Tuesday.", "Coupons on page two! Page two's all coupons!", "Weather: some!", "I had a paper for you. It's on your roof.", "Read all about it! There's two lines!", "Extra! Weather same as yesterday!", "Man buys bread! More on page nine!"],
 	"Some Kid": ["Why?", "But WHY, though?", "What's that? What's THAT?", "Where are we going?", "Do you know any spies?", "I can hold my breath for a whole street.", "Is it a big secret, or a little one?", "My mom says hi. She doesn't. But she WOULD.", "Is that a real hat?", "Are you somebody's dad?", "I can count to a hundred. Do you want to hear it?"],
 	"One Peterson": ["{Part}.", "Have you seen my brother?", "If he asks, I was never here.", "He's borrowed my rake. Again.", "Nice day. He'll say it isn't.", "People keep waving at me. It's him they know.", "I'm the one with the hedge.", "We flipped a coin for this side of the street.", "I'm the other one. No. He is.", "He's got my umbrella."],
 	"The Other Peterson": ["{Part}.", "You've met my brother.", "It was always MY rake.", "I'm the one WITHOUT the hedge.", "Don't tell him you saw me smile.", "I had this walk first.", "Somebody waved at me. I waved back. No idea.", "Nice day. He won't have noticed.", "I was just looking for me.", "Did he say anything about an umbrella?"],
-	"Man With A Ladder": ["Mind your head.", "Ladder coming through.", "It's lighter on the way back.", "Which way's up? No, don't tell me.", "It's got nine rungs. I've met one of them.", "Don't walk under it. It gets nervous.", "Can't wave. I've only got two hands.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
+	"Man With A Ladder": ["Watch your head.", "Ladder coming through.", "It's lighter on the way back.", "Which way's up? No, don't tell me.", "It's got nine rungs. I've met one of them.", "Don't walk under it. It gets nervous.", "Can't wave. I've only got two hands.", "It isn't for anything. People always ask.", "Big turn! Everybody DOWN!"],
 	"Big Lorraine": ["Ten four, hat.", "Eleven gears. I use six.", "Coffee's fresh. It WAS fresh.", "That's my rig. Don't lean on her, she leans back.", "Two hundred miles by supper. Or I could have supper.", "Watch your toes. She's got eighteen wheels.", "I've got a bobblehead who looks like you."],
 	"Bev": ["Nine hundred and one!", "Swing those arms, Lorna!", "On your right, hon! No, your OTHER right!", "I can smell the finish line! It's cinnamon!", "She's gaining! Don't tell her she's gaining!", "Look at that floor! Not a BUMP in it!"],
 	"Lorna": ["Pretzel lap!", "I'm right behind you, Bev!", "She cuts the corner by the fountain. I've got it written down.", "My step counter's asked if I'm all right.", "That's a lap. That's a REAL lap.", "Lift your knees, Bev!"],
@@ -163,13 +163,21 @@ const PASSING := {
 
 ## And once, by whoever's nearest, in the minutes after he's closed a case.
 const HEARD := {
-	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!"],
-	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand."],
-	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!"],
-	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight."],
-	"One Peterson": ["Heard you closed one. My brother'll say he knew."],
-	"The Other Peterson": ["Heard you closed one. I knew."],
-	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it."],
+	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!", "Another one! You're FASTER than me!", "I ran past it! I didn't see a THING! Good job!", "That's how you finish something! I should TRY it!", "I told everybody! They were in CARS! They might not have heard!", "Case closed! Legs open! Got to GO!", "I had a theory! I left it back at the corner!"],
+	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand.", "We had our own suspicions, dear. Duchess wouldn't go near them.", "Duchess says she could smell it a mile off.", "We walked past there every day. She pulled. I should've listened.", "She'd like to help with the next one. She's very hard to spot.", "You've earned a treat, dear. ...That was for her. Well, you have it."],
+	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!", "They've spelled your name right! I checked! It's a first!", "Late edition! I had to do the whole street TWICE!", "My mom cut you out! You're on the fridge! Next to the pizza place!", "They've moved the crossword for you! People are FURIOUS!", "You're under the fold! It's still good! It's warmer!", "Thirty four words, all about you! One of them's \"robe\"!"],
+	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight.", "Did they cry? Did YOU cry?", "How did you know? HOW, though?", "I solved one too. It was the cat.", "We played you at recess. I was the hat.", "Did you get to say \"aha\"?", "What do you do with the clues, after?"],
+	"One Peterson": ["Heard you closed one. My brother'll say he knew.", "I was about to say it was them. My brother talked over me.", "We had a bet on it. I'm owed a rake.", "Good work. Don't start on us.", "They asked me about it. They'd asked the wrong one."],
+	"The Other Peterson": ["Heard you closed one. I knew.", "I had it down as the other fella. I usually do.", "We had a bet on it. I'm not discussing it.", "If you ever look into a missing rake, I'm available.", "You've closed another one. My brother still can't close a gate."],
+	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it.", "I could've told you, from up here. Nobody asks up.", "You took it one step at a time. That's the only way I know.", "Case closed? Then I can fold this.", "I'd shake your hand, but I'm holding a ladder."],
+	"Big Lorraine": ["Heard it on the radio, hat. Four states know about you now.", "They were talking about you at the pumps. Ten four on that.", "You closed another one? I've got loads that take longer."],
+	"Bev": ["We heard you got them! We heard it by the shoes!", "That's the way! Finish strong, hon!"],
+	"Lorna": ["Bev says she knew. Bev did NOT know.", "You solved it standing still? I can't do anything standing still."],
+	"Birdwatcher": ["I had you in the book. \"Large brown hat. Solving.\"", "Nice work. Quietly, though."],
+	"Stargazer": ["You found out, man. That's heavy. How do you put it down?", "I heard. The grass told me. It was the wind. Same thing."],
+	"Balloon Lady": ["Heard about you, sir! News travels UP!", "You got to the bottom of it! I never do, sir!"],
+	"Clown On A Break": ["Heard you cracked one. I crack them all day. Nobody writes it up.", "Good for you. That's my serious face. It's under the other one."],
+	"Goldfish Winner": ["Kenneth heard. He's told himself about it nine times.", "Kenneth says well done. Then he went behind the plant."],
 }
 
 ## Things with no explanation. [id, name, words, where it can happen]
@@ -691,7 +699,7 @@ func _go(b: Dictionary, to: Vector3, pace: float, dt: float) -> void:
 
 const GOOSE_LOOKS := ["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING.", "He's got his neck down. That's the BUSINESS end.", "I'm only passing, sir. It's a public POND.", "Same goose. Same LOOK."]
 const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's gone. I'll wait until my knees have heard.", "And STAY by your pond. If that suits you.", "I won that. On points."]
-const GOOSE_BITES := ["OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
+const GOOSE_BITES := ["OW! I don't have ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
 const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this BEFORE.", "That's a toll. That's what that is. It's a toll GOOSE."]
 const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's FOR.", "Fine! KEEP it! ...I'd like it back, please."]
 const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]

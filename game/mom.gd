@@ -88,7 +88,7 @@ const LOOKS := {
 	"glornatable": "One chair pulled out, and two cups. She lives with a little boy. I think she sets the other one just in case.",
 	"homepad": "Lane 13, from the other end. If you're very quiet, you can hear Ida reading out the rules.",
 }
-const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That wants a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that."]
+const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that.", "I had one of those. Somebody sat on it.", "That's lovely. It could stand to be somewhere else.", "Somebody's proud of that. You can always tell.", "I won't touch it, hon. I'll just move it an inch.", "That'll be there when I get back.", "My knees have an opinion about that."]
 const ACTUALLYS := ["I don't like to say anything. But since you ASK.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand HERE.", "You know what'd fix that? A lid."]
 ## What people say to her, and not to Norb: [name, which steps ([] for all of them), lines].
 const SAYS := [
@@ -428,7 +428,7 @@ func steps() -> Array:
 				["Blurna", "Thirty years I've fed this ship. Nobody's ever fed ME."], ["Barb", "I know, sweetie. I know. It's always the cook."], ["Blurna", "...The pilot's boss wants to see you. On the bridge. She's in a mood. It's her boy's hatch day."]])
 			s.done("b_blurna")}},
 
-	{"id": "b_bridge", "hero": "Barb", "no_cases": true, "place": "ship", "back": "lunch", "goal": "Meet the boss", "sub": "The bridge. End of the main corridor. She's got rollers in.", "at": "@Glorna", "need": ["b_glorna"], "cast": cast,
+	{"id": "b_bridge", "hero": "Barb", "no_cases": true, "place": "ship", "back": "lunch", "goal": "Meet the boss", "sub": "The bridge. End of the main corridor. She's got her curlers in.", "at": "@Glorna", "need": ["b_glorna"], "cast": cast,
 		"on": {"@Glorna": func() -> void:
 			g.lock()
 			var o: Person = g.place.folk["Glorna"]
@@ -575,7 +575,7 @@ func steps() -> Array:
 			Sound.play("roll")
 			await say("Glorna", "...Did it go in?")
 			await say("Barb", "I don't look, hon. It's rude to look.")
-			await say("Glorna", "Barb? I don't... I haven't got many... Would you want a coffee? Some time?")
+			await say("Glorna", "Barb? I don't... I don't have many... Would you want a coffee? Some time?")
 			var i := await g.ask(["\"What are you doing Thursday?\"", "\"I thought you'd never ask.\"", "\"Only if you let me do the lids.\""])
 			await say("Barb", ["What are you doing Thursday?", "I thought you'd never ask.", "Only if you let me sort out those LIDS."][i])
 			await say("Glorna", "Thursday.")

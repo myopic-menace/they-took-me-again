@@ -18,6 +18,8 @@ const MACHINES := {
 const WHERE := {"basement": "Running low. There's a can in my mini fridge. There's ALWAYS a can in my mini fridge.", "home": "Running low. There's a can in my mini fridge, downstairs. If I can get to the stairs.",
 	"pudding": "I'm nearly out of fizz. There's my fridge, and there's the machine outside Circuit Barn. It takes my dollar and gives me TWO."}
 const AWAY := "I'm nearly out of fizz. If I stop for a minute it comes back a bit. Or there's vending machines. There's always a vending machine. THEY get thirsty too."
+## He's said where the cans are, twice. After that it's only a grumble.
+const LOW := ["Fizz. I need FIZZ.", "The tank's nearly empty. I can hear it echo."]
 const FACTS := ["A human being is sixty percent water. I'm sixty percent FIZZ. I've had it looked at.", "The bubbles in soda were an accident. Somebody hung water over a beer vat, in 1767. And then he DRANK it. My people."]
 
 
@@ -41,9 +43,10 @@ static func tick(g: Game, dt: float) -> void:
 	if G.special != "" or G.hero != "Norb" or g.norb == null: return
 	if g.norb.speed < 3.2 and G.fizz < 0.35: G.fizz = minf(0.35, G.fizz + dt * 0.012)
 	if G.fizz < 0.2 and not g.robot and G.seconds >= float(box().get("next", 0.0)) and int(box().get("said", 0)) < 4 and g.guards.is_empty():
-		box()["said"] = int(box().get("said", 0)) + 1
+		var n: int = int(box().get("said", 0))
+		box()["said"] = n + 1
 		box()["next"] = G.seconds + 420.0
-		g.bark(WHERE.get(g.place.key, AWAY))
+		g.bark(WHERE.get(g.place.key, AWAY) if n < 2 else LOW[n % LOW.size()])
 
 
 static func robot(g: Game) -> void:

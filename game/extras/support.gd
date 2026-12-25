@@ -21,7 +21,7 @@ const LOOKS := {
 }
 const MEDALS := {"tookme": ["Not The Only One", "There's five of us. There's CAKE. I've been doing this on my OWN.", "Find out who's making it up, on a Tuesday."]}
 ## What they make of things, when he's one of them (see Story.other)
-const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been BIGGER.", "They had one of those. They had one of everything."]
+const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been BIGGER.", "They had one of those. They had one of everything.", "Now that I think about it, there might've been two of them.", "I've told people about that. They always ask about the wrong part.", "It was just like that. Or it was at my cousin's house.", "I meant to ask somebody about that at the time.", "That was nice. I'd forgotten that."]
 const ACTUALLYS := ["I don't like to go on.", "Anyway. Where was I?", "I told my sister this one. She put the phone down."]
 const HINTS := {}
 const FILES := "I didn't keep notes. I just REMEMBER it."
@@ -187,7 +187,7 @@ func _steps() -> Array:
 			g.norb.pose = "stand"
 			g.lock()
 			g.ui.fade(0.0, 0.8)
-			await say(MAUREEN, "Thank you, Neil. That was very... there was a lot of it. Shall we break for tea?")
+			await say(MAUREEN, "Thank you, Neil. That was very... there was a lot of it. Shall we break for coffee?")
 			await say("Norb", "Somebody's put a note under my cup.")
 			await say("Norb", "\"ONE OF US IS MAKING IT UP.\"")
 			await say("Norb", "I KNEW it. I don't know who. I've been taken FOUR times. I know that ship. I know what they'd all have SEEN.")
@@ -216,7 +216,7 @@ func _meet() -> void:
 	_sit()
 	g.place.enter(g.norb.position)
 	g.stage.want_zoom = 7.5
-	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been eleven times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and eleven tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
+	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been fourteen times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and six tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
 		[MAUREEN, "And who are you, love?"], ["Norb", "..."], ["Norb", "I've never said this in a ROOM before."]])
 	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying ANYTHING. You could be ANYBODY.\"", "\"Is that lemon?\""])
 	await talk([[[MAUREEN, "Hello, Norb."], [RON, "Hello, Norb."], [PRIS, "Hello, dear."], ["Norb", "...You're not going to LAUGH?"], [MAUREEN, "Were we meant to? Was there a funny bit?"]], [[RON, "Fair."], [MAUREEN, "That's how I did my first six months, love. I came as \"a friend\"."]], [[PRIS, "It IS lemon."], ["Norb", "They took me. They took me four times."], [PRIS, "I know, dear. You've got the look. Have the end piece."]]][i])
@@ -586,7 +586,7 @@ class Reverse extends Mini:
 				said = ["\"THAT WAS A CAR.\"", "\"THAT WAS ALSO A CAR.\"", "\"YOU ARE FINDING ALL OF THEM.\"", "\"THAT ONE WAS A RENTAL.\""][(bumps - 1) % 4]
 			return
 		at = next
-		if sore <= 0.0: said = ["\"BACK. BACK. BACK.\"", "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\"", "\"YOU ARE DOING VERY WELL. I THINK.\"", "\"MIND THE CAPTAIN'S.\""][int(t / 3.0) % 4]
+		if sore <= 0.0: said = ["\"BACK. BACK. BACK.\"", "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\"", "\"YOU ARE DOING VERY WELL. I THINK.\"", "\"WATCH OUT FOR THE CAPTAIN'S.\""][int(t / 3.0) % 4]
 		if at.x < 26.0: end(clampf(1.0 - bumps * 0.12, 0.25, 1.0), 1.0)
 
 	func _draw() -> void:

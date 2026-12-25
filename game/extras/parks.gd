@@ -264,7 +264,7 @@ static func _dogs_end(p: Place, c: Vector2, _m: Kit.Mesher) -> void:
 	p.put("pk_tunnel", c.x + 12.4, c.y + 3.6, 0, {}, u("pk_tunnel", "A tunnel", ["It's a TUNNEL. It goes from here to there. They haven't even hidden the other END.", "I looked in. A dog looked back. We both pretended it was a mistake."]))
 	_lay(p, "pk_ramp", c.x + 5.4, c.y + 12.6)
 	_lay(p, "pk_bowls", c.x + 21.6, c.y + 14.0)
-	p.put("pk_hydrant", c.x + 11.6, c.y + 8.8, 0, {}, u("pk_hydrant", "Their notice board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
+	p.put("pk_hydrant", c.x + 11.6, c.y + 8.8, 0, {}, u("pk_hydrant", "Their bulletin board", ["It's a hydrant. It's not connected to anything. It's where they leave MESSAGES.", "It's a whole NETWORK. It's got no passwords. I'm not reading it. I don't have the NOSE."]))
 	_bench(p, c, 17.4, 2.6, 0)
 	_bench(p, c, 19.0, 15.4, 180, "pk_sit_dogs")
 	_trees(p, c, [[22.4, 3.6], [2.6, 15.0]])

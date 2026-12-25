@@ -153,7 +153,7 @@ static func hollow(p: Place) -> void:
 	for i in 3: p.put("ws_dogdish", 21.6 + i * 0.7, 9.4 + i * 0.5, 0, {"n": i}, u("wl_dish", "Refreshments", "Three bowls. \"WATER.\" \"WATER.\" \"TOILET.\" That's the good stuff.", {"free": true}) if i == 1 else {"free": true})
 	p.put("doghouse", 22.6, 13.8, 300, {}, u("wl_doghouse", "The archive", "Eleven generations of sticks. They're in ORDER."))
 	p.put("ws_trophies", 8.6, 14.6, 40, {}, u("ws_lost", "Things that have been buried", "", {"reach": 1.7}))
-	p.put("pole", 12.0, 4.4, 0, {"t": "MISSING:\nTHE BALL"}, u("wl_dogpole", "The notice board", "It isn't for reading. He's... signing it."))
+	p.put("pole", 12.0, 4.4, 0, {"t": "MISSING:\nTHE BALL"}, u("wl_dogpole", "The bulletin board", "It isn't for reading. He's... signing it."))
 	p.put("hydrant", 18.6, 4.8, 0, {}, u("wl_hydrant", "A hydrant", "It's got a plaque. It's a MEMORIAL. I took my hat off. ...I put it back ON."))
 	p.spots = {"in": Vector3(15.0, 0, 21.4), "ring": Vector3(15.0, 0, 12.6)}
 

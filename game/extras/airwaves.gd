@@ -9,7 +9,7 @@ const ENOUGH := 7 # stations heard to the end, and it's a night
 const LAST := ["swap", "golf"] # and on the last night, these two have to be among them: it's how it ends
 const GAP := 240.0
 
-const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Cows have a best friend. They get upset if you split them UP. Somebody did a STUDY.",
+const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Some of the hiss between the stations is left over from the start of the UNIVERSE. So don't turn it off. It's in the middle of something.",
 	["@Gus", "A cow can tell north from south, Gus. All she needs is a CAR."]]
 
 const MEDALS := {"airwaves": ["It's All Connected", "Four nights, and I heard it ALL. I've been saying it for YEARS.", "Hear most of the radio stations out, four nights running."]}
@@ -53,7 +53,7 @@ const NIGHTS := [
 	},
 	{
 		"lou": [["Lonesome Lou", "Forty minutes of accordion, and nobody asked me to stop. I think you're all asleep."], ["Lonesome Lou", "Traffic. There's one station wagon out. There's a man at the wheel, and a cow showing him the way."], ["Lonesome Lou", "Lost and found. ...It's empty, folks. That's the first time since I took this job."]],
-		"truck": [["Big Cheryl", "What's behind you, Tiny?"], ["Tiny", "Just road."], ["Big Cheryl", "You miss her?"], ["Tiny", "She let me merge, Cheryl. Twenty six years, I've been trying to merge."], ["Big Cheryl", "...Come on over, hon. I'm making a third breakfast."]],
+		"truck": [["Big Cheryl", "What's behind you, Tiny?"], ["Tiny", "Just road."], ["Big Cheryl", "You miss her?"], ["Tiny", "She let me merge, Cheryl. Nineteen years, I've been trying to merge."], ["Big Cheryl", "...Come on over, hon. I'm making a third breakfast."]],
 		"police": [["Sheriff Buckley", "Dispatch, it's all quiet."], ["Dispatch", "Did you arrest anybody?"], ["Sheriff Buckley", "I gave the goose a ride home."], ["Dispatch", "Front seat or back seat?"], ["Sheriff Buckley", "He asked for the front, Bernice. I'm not made of stone."]],
 		"ida": [["The Numbers", "Eggs. Milk. Butter. You can get across the road again."], ["The Numbers", "Oats. The large bag."], ["The Numbers", "They aren't for me. Don't ask, Dot."]],
 		"lance": [["Dr. Lance", "Nurse! I remember everything! It's MY leg!"], ["The Nurse", "Then whose are you standing on?"], ["Dr. Lance", "..."], ["Dr. Lance", "Tune in tomorrow!"], ["Announcer", "That's MY line."]],

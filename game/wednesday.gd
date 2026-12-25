@@ -65,7 +65,7 @@ func steps() -> Array:
 				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
-	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, south of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
+	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, just west of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
 		"on": {"busstop": func() -> void:
 			await _first_bus()
 			await g.talk([["Norb", "Public transport. Strangers. Seats with a PATTERN. This had better be worth it."]])
@@ -172,7 +172,7 @@ func steps() -> Array:
 			var first := true
 			for q: Array in [["How was your weekend?", ["\"It had two days in it.\"", "\"I was TAKEN by a SHIP.\"", "\"I learned to juggle.\""], ["", "Hm. That's a lot of capital letters.", "Juggling. That's... quite interesting."]],
 					["Did you see anything in the sky last night?", ["\"Three lights and a mothership.\"", "\"No. It was up.\"", "\"Define 'sky'.\""], ["Three WHAT?", "", "I'd rather not. It's above my pay grade."]],
-					["And how do you take your coffee?", ["\"With truth.\"", "\"Iced, with a flake.\"", "\"In a cup.\""], ["We don't stock that.", "A FLAKE? Are you all right?", ""]]]:
+					["And how do you take your coffee?", ["\"With truth.\"", "\"Iced, with SPRINKLES.\"", "\"In a cup.\""], ["We don't stock that.", "SPRINKLES? Are you all right?", ""]]]:
 				var ok: int = q[2].find("")
 				while true:
 					await say("Agent Ecru", q[0])

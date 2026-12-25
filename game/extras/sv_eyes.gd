@@ -19,9 +19,9 @@ const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["N
 const TALK := [
 	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...That's a different eye TEST. That's one I'd have to take."]],
 	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I FOCUS."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],
-	[["Dr. Iris", "The Sheriff failed his test. He read the whole chart, perfectly."], ["Norb", "Then how'd he FAIL?"], ["Dr. Iris", "He was in the parking lot. He was reading the back of a truck."]],
+	[["Dr. Iris", "The Sheriff failed his test. He read the whole chart, perfectly."], ["Norb", "Then how'd he fail?"], ["Dr. Iris", "He was in the parking lot. He was reading the back of a truck."]],
 	[["Norb", "Do people ever lie to you?"], ["Dr. Iris", "Every day. \"I can see it, I just don't want to say it.\""], ["Norb", "That's how I feel about MOST things."]],
-	[["Dr. Iris", "A man asked me for glasses that make him look smart."], ["Norb", "Did you HAVE any?"], ["Dr. Iris", "I sold him the ones he had on. I cleaned them first. Forty dollars."]]]
+	[["Dr. Iris", "A man asked me for glasses that make him look smart."], ["Norb", "Did you have any?"], ["Dr. Iris", "I sold him the ones he had on. I cleaned them first. Forty dollars."]]]
 ## What the chart says, a word at a time.
 const CHARTS := [["THE", "CHART", "KNOWS", "YOU ARE", "READING", "IT"], ["NOBODY", "EVER", "ASKS", "THE", "CHART", "ANYTHING"], ["PLEASE", "TELL HER", "I CAN", "ONLY", "SPELL", "SO MUCH"], ["FIVE", "MORE", "OF THESE", "THEN", "WE GET", "LUNCH"], ["E", "IS NOT", "THE ONLY", "LETTER", "WITH", "FEELINGS"]]
 const AFTER := ["\"THE CHART KNOWS YOU ARE READING IT.\" I KNEW it. I've always read them POLITELY.", "\"NOBODY EVER ASKS THE CHART ANYTHING.\" How ARE you? ...It doesn't have an \"F\" for \"fine\".", "\"I CAN ONLY SPELL SO MUCH.\" It's doing its BEST.", "\"THEN WE GET LUNCH.\" The chart gets LUNCH?", "I've had this wrong for years. I thought E was the HAPPY one."]

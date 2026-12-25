@@ -10,7 +10,7 @@ const FEEL := ["Something's different. They've MOVED things. They think I won't 
 ## Or one of these, if it's the only game there's ever been, and there's nothing for it to be different from.
 const FIRST := ["Upstairs. It's got WINDOWS. Anybody could look out of one and see something.", "It's very BRIGHT up here. I don't know how she stands it.", "It's a normal day. That's the first thing that's wrong with it."]
 
-const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got eleven drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
+const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got nineteen drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
 
 
 static func box() -> Dictionary: return Extras.box("newtown")

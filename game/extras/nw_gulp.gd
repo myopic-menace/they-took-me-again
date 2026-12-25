@@ -26,7 +26,7 @@ const POOL := [
 	["Wanda", "The grill's down and I've got four truckers. What've you got that's already COOKED?", "dog", "I'll put a leaf on it. They'll never know. They've never seen a LEAF."],
 	["Jogging Man", "Can't stop! Something cold! With a STRAW! I'll drink it on the MOVE!", "slush", "That's gone right to my EYES! Lovely!"],
 	["One Peterson", "The TV clicker's dead. He says he didn't do it. I know he did it. What does it EAT?", "battery", "He'll say it was working all along. He'll be so happy."],
-	["Ms. Quill", "The power's out at home. I'm on chapter eleven, Mr. Plunkett. Something with a FLAME.", "candle", "Quiet, warm, and it doesn't talk. You could learn from it."],
+	["Ms. Quill", "The power's out at home. I'm on chapter thirty, Mr. Plunkett. Something with a FLAME.", "candle", "Quiet, warm, and it doesn't talk. You could learn from it."],
 	["Bev", "I'm in the wrong state, hon. I've been in it since Tuesday.", "map", "Oh, Ohio's just the one I was IN. That's funny."],
 	["Night driver", "I need my hands. So, something I can eat with my KNEE. Long. Warm.", "dog", "That's the right shape. For a knee."],
 	["Mom", "Norbert? Is that YOU? ...I just came for something to put on your cereal, sweetie.", "milk", "Look at you, behind a counter. You've got a little pen."],

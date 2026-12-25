@@ -56,7 +56,7 @@ const LOOKS := {
 	"contube": "The tube. It goes everywhere. That's my whole problem with it.",
 	"zup": "Up to Mother's. She'll say I look pale. I'm GREEN.",
 }
-const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal."]
+const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal.", "I'll put that down as \"unexplained\". With a question mark. Two.", "There's a whole forum about those. It's mostly me.", "I'm not touching it. It might be a tradition.", "I should've brought gloves. And a different pair of gloves.", "Everything here is so close to the GROUND."]
 const ACTUALLYS := ["Well, ACTUALLY, it's a Homo sapiens. Sapiens means \"with pants\".", "A common misconception. They have two eyes. TWO.", "There are nine kinds of human. One: Kevin.", "First, some background on the elbow.", "I'll keep it brief. It began with a duck.", "It's pronounced \"Ohio\". I have a chart."]
 ## What people say to him, and not to Norb: [name, which steps ([] for all of them), lines].
 const SAYS := [
@@ -69,7 +69,7 @@ const SAYS := [
 	["Blurna", [], ["Have a nice time, dear. The panel's in the back. The coffee's on the left. I'd pick the panel.", "If you're sick, there's a bucket. If you're having fun, there's a form."]],
 	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you ARE.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
 	["Blad", [], ["ZIB? You came OUTSIDE? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
-	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first year."]],
+	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first semester."]],
 	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look TIRED?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
 	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a MEETING.", "How about this WEATHER? ...I've been practicing that since the spring."]],
 	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a WALL."]],

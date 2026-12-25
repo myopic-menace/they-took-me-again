@@ -778,8 +778,10 @@ func _web() -> void:
 	for way in 3: # every chat, with the first, second and third thing he could say
 		for q: String in G.looked.keys():
 			if q.begins_with("im_"): G.looked.erase(q)
-		for ch in 8:
-			G.chapter = ch
+		for t: Array in Net.TALKS: G.flags.erase("case_" + (t[2] as String).trim_prefix("+"))
+		for ch in 9: # and once more with every case closed, for what they say about those
+			G.chapter = mini(ch, 7)
+			if ch == 8: for t: Array in Net.TALKS: if (t[2] as String).begins_with("+"): G.flags["case_" + (t[2] as String).substr(1)] = true
 			for b: Array in Net.BUDDIES:
 				while Net.open_talk(b[0]) >= 0:
 					var m := Net.Browser.new({"apps": [["", []], ["", []], ["", []], ["Web", []], ["Buddies", []]]})

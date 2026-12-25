@@ -94,7 +94,7 @@ const LINES := {
 	"tt_chair": "The fifth chair. It's a circle. There's no back row in a circle.",
 }
 
-const ANY := ["Nothing. I'll give it time.", "It's not doing anything. YET.", "I looked at it. It looked away first.", "Not now. It'll keep."]
+const ANY := ["Nothing. I'll give it time.", "It's not doing anything. YET.", "I looked at it. It looked away first.", "Not now. It'll keep.", "That's what it looks like. That's ALL it looks like.", "I've got a note on this one. The note says \"fine\".", "It's just being itself. I wish I could.", "Nobody's ever asked me about it. I'm ready if they do.", "It's exactly where it was. That's all I ask of a thing.", "Hm. ...No. Hm.", "I'll come back when it's got something to say.", "It's not a clue. It might know one."]
 
 
 ## His own words for it, or for the lot of them ("gt_drift" does for gt_drift0 and all the others).

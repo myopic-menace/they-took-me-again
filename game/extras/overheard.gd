@@ -1,7 +1,8 @@
 class_name Overheard
 extends RefCounted
 ## Two people having it out on a sidewalk, somewhere near him. He can walk past and get the gist, or stop, and be asked what he thinks.
-## Five pairs here and five in overheard_more.gd, three goes each: they turn up again another day, further along, and they remember whose side he took. Nobody has to be
+## Five pairs here, five in overheard_more.gd and five in overheard_third.gd, three goes each: they turn up again another day, further along, and
+## they remember whose side he took. Nobody has to be
 ## talked to: one that's been heard as he goes by carries on without him.
 ## Extras.box("overheard"): {pair: how many goes are over}, "<pair>_<go>" what he told them, "breath" when the next can start.
 
@@ -115,7 +116,8 @@ const FACTS := ["Two people arguing on a sidewalk burn more calories than ONE pe
 	["@Boggs", "\"Couch\" is from the French for \"lie down\", Boggs. The couch has been TELLING you."], ["@Lamar", "Mapmakers put in a town that isn't there, Lamar, to catch people COPYING. You may have been to it."],
 	["@Mitch", "A fish keeps growing its whole life, Mitch. So does a STORY about one."], ["@Mr. Applewhite", "Penguins stand on the edge and wait for somebody else to go first, Mr. Applewhite. It isn't MANNERS. It's seals."]]
 
-static var ALL := PAIRS.merged(OverheardMore.PAIRS)
+const SETS := [PAIRS, OverheardMore.PAIRS, OverheardThird.PAIRS]
+static var ALL := PAIRS.merged(OverheardMore.PAIRS).merged(OverheardThird.PAIRS)
 static var _on := {} # the ones who are out: {"id", "n", "who": [names], "p": [people], "i": how much has been heard, "wait", "told", "place"}
 static var _look := 0.0
 
@@ -123,16 +125,17 @@ static var _look := 0.0
 static func box() -> Dictionary: return Extras.box("overheard")
 static func at(id: String) -> int: return int(box().get(id, 0))
 static func over(id: String) -> bool: return at(id) >= ALL[id].goes.size()
-static func medal(id: String) -> bool: return id == "overheard" and PAIRS.keys().all(over) or id == "hearsay" and OverheardMore.PAIRS.keys().all(over)
+static func medal(id: String) -> bool: return id == "overheard" and PAIRS.keys().all(over) or id == "hearsay" and OverheardMore.PAIRS.keys().all(over) or id == "onrecord" and OverheardThird.PAIRS.keys().all(over)
 static func names(id: String, n: int) -> Array: return ALL[id].get("as", {}).get(n, ALL[id].who)
 
 
-## Whose turn it is: the pair that's had the fewest goes, and the first five before the others.
+## Whose turn it is: the pair that's had the fewest goes, out of the first five that aren't all over.
 static func next() -> String:
-	var best := ""
-	for id: String in ALL if PAIRS.keys().all(over) else PAIRS:
-		if not over(id) and (best == "" or at(id) < at(best)): best = id
-	return best
+	for five: Dictionary in SETS:
+		var best := ""
+		for id: String in five: if not over(id) and (best == "" or at(id) < at(best)): best = id
+		if best != "": return best
+	return ""
 
 
 static func can() -> bool:
@@ -244,7 +247,7 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "square")
 	box().clear()
 	var turns := 0
-	while next() != "" and turns < 40:
+	while next() != "" and turns < 60:
 		var id := next()
 		var n := at(id)
 		start(g, id, g.place.nearest_free(g.norb.position + Vector3(3, 0, 0)), Vector3(1.5 if ALL[id].has("prop") else 0.75, 0, 0))
@@ -261,7 +264,7 @@ static func robot(g: Game) -> void:
 		if g.place.folk.has(o.who[0]) or g.place.things.has("ov_couch"): push_error("ROBOT FAILED: %s didn't leave" % id)
 		G.extra = JSON.parse_string(JSON.stringify(G.extra))
 		turns += 1
-	if not medal("overheard") or not medal("hearsay"): push_error("ROBOT FAILED: it doesn't end")
+	if not medal("overheard") or not medal("hearsay") or not medal("onrecord"): push_error("ROBOT FAILED: it doesn't end")
 	# and by itself, wherever he happens to be
 	box().clear()
 	g.set_hour(14.0, true)

@@ -15,7 +15,7 @@ const MEDALS := {"ao_done": ["Approved", "I taught a man to do NOTHING. He took 
 const NEWS := {"dayoff": {"when": ["after", 999], "case": "dayoff", "say": ["There's a notice on my trash can", "It's got a STAMP on it. It's in The Files ({board})."]}}
 const FACTS := [
 	"There's a town that voted itself \"Fine\". It came SECOND.",
-	"A cloud weighs about a million pounds. It's just very good at not MENTIONING it.",
+	"There was a snowflake as big as a frying pan. Montana, 1887. It's in the record books. Nobody thought to KEEP it.",
 	"The first weekend was one day long. Somebody ASKED for the other one.",
 	["@Wanda", "Pie's the only food that gets a window."],
 	["@Sheriff Buckley", "Traffic cones used to be concrete. They took it very PERSONALLY when you hit one."],
@@ -168,6 +168,11 @@ func _auditor(x: float, z: float, turn: float, pose := "stand") -> Person:
 	return p
 
 
+## Whoever's only going by keeps out of the two of them, till Sides.back().
+func _just_us(at: Vector3) -> void:
+	Sides.aside(g.place, at, 6.0, [AUD])
+
+
 # ---------------------------------------------------------------- THURSDAY MORNING
 
 func _notices() -> void:
@@ -308,6 +313,7 @@ func _porch_run() -> void:
 
 func _met() -> void:
 	var a: Person = g.place.folk[AUD]
+	_just_us(Vector3(12.0, 0, 35.4))
 	g.cam(Vector3(12.0, 0, 36.2), 7.0)
 	await g.walk(g.norb, g.place.nearest_free(Vector3(12.9, 0, 34.9)), 2.2, 270) # beside him, not in front
 	g.face(g.norb, a)
@@ -320,6 +326,7 @@ func _met() -> void:
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what changed?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
 		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2006. You have come to the greatest living EXPERT."]])
 	g.cam_back()
+	Sides.back()
 	s.done("ao_porched")
 
 
@@ -352,6 +359,7 @@ func _ahead(flag: String) -> void:
 	await g.ui.fade(1.0, 0.4)
 	G.flags[flag] = true
 	g.norb.pose = "stand"
+	Sides.back()
 	_lessons()
 	g.cam_back()
 	await g.ui.fade(0.0, 0.4)
@@ -369,6 +377,7 @@ func _chair() -> void:
 	g.norb.position = Vector3(3.6, 0, 34.2)
 	g.norb.turn(deg_to_rad(25), true)
 	g.norb.pose = "sit"
+	_just_us(Vector3(4.6, 0, 33.4))
 	g.cam(Vector3(4.6, 0, 33.4), 6.5)
 	await g.ui.fade(0.0, 0.5)
 	g.loose()
@@ -406,6 +415,7 @@ func _pond() -> void:
 	Sound.play("paper")
 	await talk([[["Norb", "There. It's a boat."], [AUD, "It was a legal document."], ["Norb", "It still IS. It's just got a sail."]], [["Norb", "There. It's a hat."], [AUD, "It has a hole in the bottom."], ["Norb", "That's where YOU go."]], [["Norb", "It's a... the brim's not... hold ON."], [AUD, "It is a boat."], ["Norb", "It's a TRILBY. ...It's a boat."]]][i])
 	g.lock()
+	_just_us(Vector3(36.0, 0, 45.6))
 	g.cam(Vector3(36.0, 0, 45.6), 8.5)
 	await say(AUD, "Now what?")
 	await say("Norb", "Now you let GO of it.")
@@ -441,6 +451,7 @@ func _pond() -> void:
 	await say("Norb", "...He's a natural.")
 	g.hush()
 	g.cam_back()
+	Sides.back()
 	g.loose()
 	s.done("ao_wasted")
 

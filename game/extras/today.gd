@@ -20,7 +20,7 @@ const HATS := [["td_napkin", "The Napkin", "Mom folded it. It's a boat. It's als
 const MEDALS := {"td_five": ["Home For Supper", "Five times. I sat on a CHAIR. I used the fork she wanted.", "Finish the day's list, and go up for supper, five times."],
 	"td_fridge": ["It Was On The Fridge", "I read it from left to right. Then I read it again, sitting down.", "Read everything Mom's put on the fridge."]}
 const FACTS := ["If you write down something you've already done, you get to cross it off. That isn't cheating. That's ACCOUNTING.",
-	"The first to-do list had one thing on it. It said \"LIST\".", "A pencil can draw a line thirty five miles long. I've never needed one LONGER than that.",
+	"The first to-do list had one thing on it. It said \"LIST\".", "The first eraser was a piece of bread. So you'd make a mistake, and then you'd have LUNCH.",
 	"Refrigerator magnets don't do anything to the food. I asked the FOOD.", "Supper and dinner are different meals. People have stopped talking over LESS.",
 	["@Mom", "You've got the fork on the left, Mother. In the navy it's on the TABLE."], ["pudding", "Everybody on this street has supper at six. Nobody ORGANIZED it. Think about that."]]
 const PAY := 4
@@ -339,7 +339,7 @@ static func wants(id: String) -> bool:
 static func use(s: Story, id: String) -> bool:
 	if id == "td_pad":
 		if list().is_empty() and not deal():
-			s.g.bark("It's a blank page. I haven't got three things to do. YET.")
+			s.g.bark("It's a blank page. I don't have three things to do. YET.")
 			return true
 		look(s.g)
 		var m := Page.new()

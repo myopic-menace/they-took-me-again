@@ -49,7 +49,7 @@ const TALK := {
 		"Regular Steve": [["Regular Steve", "DO NOT WORRY. THAT IS NOT MY COUSIN PARKING."], ["Norb", "What isn't?"], ["Regular Steve", "WHAT IS NOT WHAT."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That's swamp gas."], ["Norb", "That was LIGHTNING."], ["Sheriff Buckley", "Lightning's just swamp gas in a hurry."]],
 		"Mom": [["Mom", "Unplug the computer, Norbert. You'll get a shock."], ["Norb", "I'll lose my UPTIME."], ["Mom", "You'll lose your eyebrows. Again."]],
-		"Gus": [["Gus", "Cow got struck once."], ["Norb", "Was she all right?"], ["Gus", "She does sums now."]],
+		"Gus": [["Gus", "Cow got struck once."], ["Norb", "Was she all right?"], ["Gus", "She does MATH now."]],
 		"Brad": [["Brad", "Statistically, you can't be hit by lightning twice."], ["Norb", "You've been hit by LIGHTNING?"], ["Brad", "No. So I've got both of them left."]],
 	},
 	"fog": {

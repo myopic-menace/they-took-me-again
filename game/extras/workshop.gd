@@ -400,7 +400,7 @@ static func _can(s: Story) -> void:
 	if await WsPack.tin(s): return
 	var g := s.g
 	if not can_full():
-		g.bark(Fresh.of(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here."]))
+		g.bark(Fresh.of(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here.", "Empty. I said \"no hurry\". I don't want it to feel rushed.", "Nothing. I put the lid back on slowly, like you would for a cake."]))
 		return
 	var want: Array = []
 	for k: String in pages(s):
@@ -414,7 +414,7 @@ static func _can(s: Story) -> void:
 	G.finds[got] = int(G.finds.get(got, 0)) + 1
 	Sound.play("item")
 	g.ui.toast(Loot.FINDS[got][0], Loot.FINDS[got][1], UI.GREEN)
-	g.bark(Fresh.of(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. I've started saying good MORNING to it."]))
+	g.bark(Fresh.of(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. I've started saying good MORNING to it.", "There's more. There's always MORE. Nobody's told it about rent.", "It's full again. I've stopped telling people. They look at my hat."]))
 	G.save()
 
 
@@ -498,7 +498,7 @@ static func _fern(s: Story) -> void:
 		await say(s, [["Fern, front desk", "Welcome to Stor-Mor. Have you lost it, or are you leaving it?"], ["Norb", "I'm looking for something my dad left. In 1994."], ["Fern, front desk", "Name?"], ["Norb", "Plunkett."], ["Fern, front desk", "..."], ["Fern, front desk", "Which Plunkett?"], ["Norb", "There's more than ONE?"],
 			["Fern, front desk", "I can't tell you what's in the units. I can't tell you who's in the units."], ["Norb", "WHO'S in the units?"], ["Fern, front desk", "I've said too much. There's six. Mind Unit 1. He's just had his lunch."]])
 		return
-	await say(s, [[["Fern, front desk", "We've had one theft in eleven years. Somebody broke in and left a couch."]], [["Fern, front desk", "People say, \"I'll be back for it in the spring.\" I never ask which."]], [["Fern, front desk", "I've got a unit myself. I go in on my break. I look at my old desk."]]][_next("fern", 3)])
+	await say(s, [[["Fern, front desk", "We've had one theft in thirty years. Somebody broke in and left a couch."]], [["Fern, front desk", "People say, \"I'll be back for it in the spring.\" I never ask which."]], [["Fern, front desk", "I've got a unit myself. I go in on my break. I look at my old desk."]]][_next("fern", 3)])
 
 
 static func _stor(s: Story, id: String) -> void:
@@ -656,7 +656,7 @@ static func _agenda(s: Story) -> void:
 	var g := s.g
 	await say(s, [["Buddy", "Order. ORDER. Sit. Everybody's sitting. Good."], ["Buddy", "Item one. The mailman."], ["Gravy", "He came back."], ["Buddy", "He always comes back."], ["Princess", "I TOLD him. I told him EVERY DAY. I told him through the DOOR."], ["Mr. Business", "Motion to keep telling him."], ["Buddy", "All those in favor?"], [null, "cheer"], ["Buddy", "Carried."],
 		["Buddy", "Item two. There is a man in the hedge. He's got a hat on."], ["Princess", "I don't like him. I don't like his FEET."], ["Gravy", "I like him. I like everybody. I like the hedge."], ["The Clerk", "He is on file. N. Plunkett. Indoor. House trained since 1995."], ["Norb", "I can hear every WORD of this."],
-		["Buddy", "Then you'll know how it works. State your business. You'll be asked one question."], ["Norb", "My dad left something here. In 1994. For me."], ["The Clerk", "Man with a tie. He's in the minutes. My great, great, great, great, great grandmother took them."], ["The Clerk", "\"HE SMELLED OF SOLDER. HE THREW THE BALL UNTIL IT WAS DARK. MOTION TO KEEP HIM. HE SAID HE HAD TO GET HOME.\""],
+		["Buddy", "Then you'll know how it works. State your business. You'll be asked one question."], ["Norb", "My dad left something here. In 1994. For me."], ["The Clerk", "Man with a tie. He's in the minutes. My great, great, great, great, great grandmother took them."], ["The Clerk", "\"HE SMELLED LIKE SOLDER. HE THREW THE BALL UNTIL IT WAS DARK. MOTION TO KEEP HIM. HE SAID HE HAD TO GET HOME.\""],
 		["Buddy", "Carried anyway, I believe."], ["The Clerk", "Unanimously."], ["Buddy", "The question, then. Think carefully. Nobody's ever got it right."], ["Buddy", "Who's a good boy?"]])
 	await quiz(s, ["\"I am.\"", "\"You are, Buddy.\"", "\"You ALL are.\""], [["Princess", "He's NOT. Look at the FEET."], ["Mr. Business", "Objection. OBJECTION. I'd like that struck from the stump."], []], 2)
 	await say(s, [["Buddy", "..."], ["Gravy", "..."], ["Princess", "..."], ["Mr. Business", "All of us?"], ["Norb", "All of you."], ["Buddy", "We've had that on the agenda since 1974."], ["The Clerk", "Item two is closed. I need a minute."], ["Buddy", "What your father left is in the pile. We buried it. It was a MARK OF RESPECT."], ["Norb", "Whereabouts in the pile?"], ["Buddy", "We're dogs."]])

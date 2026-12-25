@@ -443,7 +443,7 @@ class Eyes extends Mini:
 			if held and pull != Vector2.ZERO: # he saw it, and he didn't look
 				fill = minf(0.99, fill + 0.035)
 				Sound.play("ding", -12.0, 1.0 + fill * 0.5)
-				poof(area.get_center() + gaze - Vector2(0, 30), Fresh.of(["DIDN'T LOOK.", "NICE TRY, ROOM.", "EYES. ONLY EYES.", "I SAW NOTHING."]))
+				poof(area.get_center() + gaze - Vector2(0, 30), Fresh.of(["DIDN'T LOOK.", "NICE TRY, ROOM.", "EYES. ONLY EYES.", "I SAW NOTHING.", "NOPE. LOOKING FORWARD."]))
 			held = true
 			warn = 0.35
 			next = randf_range(1.6, 2.6) + warn
@@ -886,7 +886,7 @@ class Board extends Mini:
 	var _at := 0 # which one what he said was about
 	static var _missed := 0 # pairs that were wrong, while the story's waiting for the right one
 	const NUDGE := "The Tupperware had letters on it. So did my FILE."
-	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this."]
+	const NOPE := ["No. That's crazy. And I know crazy.", "I pinned it. I stared at it. I unpinned it.", "Those two have never met.", "Even the forum wouldn't buy that.", "My string is wasted on this.", "No. They'd have nothing to TALK about.", "It looked so good from across the room.", "That's two facts. They're good facts. They're just not a COUPLE.", "I tried it with my eyes half shut. Still no.", "If that's connected, then so's everything. ...No. One thing at a time.", "I've taken it down. I've apologized to the thumbtack."]
 
 	func auto() -> void:
 		end()

@@ -102,7 +102,25 @@ const FACTS := ["The first bingo hall in the world was a tent. The numbers were 
 	"A pigeon can find its way home from six hundred miles. I've gotten lost in a MATTRESS store."]
 
 static var _next := 0.0
-static var _called := {} # who's been called out for, and when. It only stops them shouting twice
+## They call out about one piece of news three times at the most: this long after the last time, and never the same way twice.
+## After that they wait till he comes over. Extras.box("afters"): "called" {news: [how often, when]}
+const AGAIN := [0.0, 240.0, 600.0]
+const LATER := {
+	"Mom": ["It'll keep, hon.", "Whenever you're ready, sweetie.", "It's nothing that'll get cold, hon."],
+	"Sheriff Buckley": ["Whenever you're ready, son.", "No rush, son. It's only news.", "I'll be here, son. I'm on duty."],
+	"Regular Steve": ["I STILL HAVE SOMETHING TO SAY. I AM KEEPING IT WARM.", "MY NEWS IS STILL NEW.", "I AM NOT IN A HURRY. I HAVE PRACTICED."],
+	"Wanda": ["It'll keep, sugar.", "When your hands are free, sugar.", "I've still got that thing to tell you, hon."],
+	"Kiran": ["No rush, man. I'm here till six.", "Whenever, dude.", "It's still funny, man. I checked."],
+	"Brad": ["Bro. When you've got a second. Not that I care.", "I'm just standing here, bro. With news."],
+	"Ms. Quill": ["When it suits you, Mr. Plunkett.", "It isn't overdue yet, Mr. Plunkett."],
+	"Mrs. Hendershot": ["I've written down that I tried, dear.", "When you've got a minute, Norbert. I've got you down for one.", "It'll keep, dear. It won't keep long."],
+	"Dot": ["I'm not going to chase you.", "Fine. I'll tell the pumps."],
+	"Gus": ["Still here.", "It'll keep."],
+	"Dad": ["No hurry, champ. I'm good at waiting.", "Take your time. I've got all day. I've checked."],
+	"np": ["Your letter's still here, hon.", "It's leaning on the toaster, sweetie. Your letter."],
+	"": ["When you've got a minute.", "I've still got that thing to tell you.", "It can wait."],
+}
+const WAVES := ["(waves)", "(a small wave)", "(waves, and points at you, and nods)"]
 
 
 static func box() -> Dictionary: return Extras.box("afters")
@@ -155,10 +173,22 @@ static func tick(g: Game, dt: float) -> void:
 		var p: Variant = g.place.folk[w]
 		if not is_instance_valid(p) or not (p as Node3D).is_visible_in_tree() or p.position.distance_to(g.norb.position) > 6.0: continue
 		var k := "np" if Np.due(w) else due(w)
-		if k == "" or G.seconds < float(_called.get(k, -INF)) + 60.0: continue
-		_called[k] = G.seconds
-		g.bark("Hon? There's a letter for you!" if k == "np" else CODA[k].call, p)
+		var said := call_out(k, w)
+		if said == "": continue
+		g.bark(said, p)
 		return
+
+
+## What somebody with news says as he goes by, this time, or "" if they've said enough.
+static func call_out(k: String, who: String) -> String:
+	if k == "": return ""
+	var called: Dictionary = box().get_or_add("called", {})
+	var was: Array = called.get(k, [0, -INF])
+	var n := int(was[0])
+	if n >= AGAIN.size() or n > 0 and G.seconds < float(was[1]) + AGAIN[n]: return ""
+	called[k] = [n + 1, G.seconds]
+	if n == 0: return "Hon? There's a letter for you!" if k == "np" else CODA[k].call
+	return Fresh.of(WAVES if n == 2 else LATER.get("np" if k == "np" else who, LATER[""]))
 
 
 # ================================================================ a test
@@ -176,6 +206,12 @@ static func robot(g: Game) -> void:
 		box()["last"] = -REST
 		for o: String in CODA: if o != k: box()["told_" + o] = 1
 		box().erase("told_" + k)
+		var heard: Array = []
+		for i in 40: # ten minutes and more of walking past
+			heard.append(call_out(k, c.who))
+			G.seconds += 60.0
+		heard = heard.filter(func(t: String) -> bool: return t != "")
+		if heard.size() != 3 or heard[0] != c.call or c.call in heard.slice(1): bad.call("%s calls out %s" % [c.who, heard])
 		if due(c.who) != k: bad.call("%s has nothing to say about %s" % [c.who, k])
 		if not await hello(g.story, c.who): bad.call("%s didn't say it" % c.who)
 		if due(c.who) != "": bad.call("%s says it twice" % c.who)

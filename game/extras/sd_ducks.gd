@@ -182,7 +182,7 @@ static func _letter(s: Story) -> void:
 		["Norb", "How long have you been putting down six?"], [KEEPER, "Since 1998."], ["Norb", "On the RECORD."], [KEEPER, "In triplicate."], ["Norb", "..."], ["Norb", "That's a COVER-UP."], [KEEPER, "Are you going to turn me in?"],
 		["Norb", "Turn you IN? I've been looking for one of these since high school. It's got FORMS. It's got a DUCK."], ["Norb", "...Can I be IN it?"],
 		[KEEPER, "Can you keep still, up to the neck, in cold water?"], ["Norb", "I've TRAINED for it. I just didn't know what it was FOR."],
-		[KEEPER, "I've got string. I can make them bob. What I haven't got is a quack. Lambert won't talk to strangers."], ["Norb", "Leave it with me. I know people who can keep a secret."], ["Norb", "...I know ONE. I'll ask around."]])
+		[KEEPER, "I've got string. I can make them bob. What I don't have is a quack. Lambert won't talk to strangers."], ["Norb", "Leave it with me. I know people who can keep a secret."], ["Norb", "...I know ONE. I'll ask around."]])
 	p.drop(KEEPER + OUT)
 	_rake(p, true)
 	Sides.begin(g, SIDE.id)

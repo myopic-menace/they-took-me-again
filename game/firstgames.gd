@@ -278,8 +278,8 @@ const FIZZ := [
 ]
 ## A new hat: turned up in a search, or given to him by somebody.
 const HATTED := [
-	["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD."],
-	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today."],
+	["A HAT. A hat I don't HAVE.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD.", "Come here. You're safe now. You're with a PROFESSIONAL.", "I only came in to look. I'm leaving with a BRIM.", "It was just lying there. Being a hat. With nobody to be a hat ON.", "That's a good one. I'm going to need a bigger SUNDAY."],
+	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today.", "Somebody looked at a hat, and thought of ME.", "I don't know what to say. I'll let the hat say it."],
 ]
 
 
@@ -882,7 +882,7 @@ class Bore extends Mini:
 		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole TRAIN?"],
 		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned YOURSELF? What did you DO?"],
 		["Carpet tiles. A timeline.", "Before carpet tiles, there was only carpet.", "The carpet they won't let me describe.", "Okay, but like, what COLOR is it?"],
-		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out of the calendar.", "They took out a MONTH? Which one? Was it a good one?"],
+		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out.", "They took out a MONTH? Which one? Was it a good one?"],
 		["My chair. Its measurements.", "Seat to floor, eighteen inches. Seat to CEILING, though...", "Who had my chair before me.", "Who had it? Bro. WHO HAD IT?"],
 		["The proper way to wind a cable.", "Over, and under. Over, and under. Over...", "The cable that hums a tune.", "What tune? Hum it. Hum it into the mic."]]
 	const TURNS := 7
@@ -1636,7 +1636,7 @@ class Stairs extends Mini:
 			next = randf_range(2.4, 3.6)
 			if k == 1:
 				stop = Settings.by(1.3, 1.6)
-				_say(["She's seen a bird.", "She's lookin' at the barn. She LIVES in the barn.", "She's thinkin'. Let her."].pick_random(), UI.AMBER)
+				_say(Fresh.of(["She's seen a bird.", "She's lookin' at the barn. She LIVES in the barn.", "She's thinkin'. Let her."]), UI.AMBER)
 			elif k == 2:
 				lunge = Settings.by(1.0, 0.75)
 				Sound.play("moo", -8.0)

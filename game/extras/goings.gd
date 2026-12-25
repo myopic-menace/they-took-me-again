@@ -53,7 +53,7 @@ const ALL := {
 		"after": [["Mrs. Hendershot", "I've got a line in the log that says \"hole: closed\". I've read that line to three people, Norbert. One of them was on the phone by mistake."], ["Wanda", "I take my break at the hole now, sugar. It's the only one around here that LISTENS."], ["Mom", "That nice Steve asked me how damp a basement ought to be, sweetie. I said, \"Ask my son. He's an expert.\""], ["Sheriff Buckley", "Boy asked me for a passport. For a hole. I stamped his hand."]]},
 	"door": {"name": "The Door", "where": "in the park, by the swings", "near": [["bench", "diner"], ["square", "post"]], "at": [19.2, 48.0], "prop": "go_door", "look": ["Try the door", "Try the door", "Look at the door"],
 		"new": ["There's a door in the park", "It's by the swings. There's no house on it. There's nothing on it. It's only a door."],
-		"one": [["Norb", "It's a door. It's got a frame, and a knob. It hasn't got a BUILDING."], ["Norb", "I've been around the back. It's the back of a door. That's EXACTLY what they'd want me to find."]],
+		"one": [["Norb", "It's a door. It's got a frame, and a knob. It doesn't have a BUILDING."], ["Norb", "I've been around the back. It's the back of a door. That's EXACTLY what they'd want me to find."]],
 		"ask": ["Knock.", "Go through it."],
 		"did": [[["Norb", "..."], ["Norb", "Nobody's in. I could've told you that. I can SEE nobody's in."]], [["Norb", "I'm through. It's the same park. It's the same, but I feel like a GUEST."]]],
 		"gossip": [["Mom", "I wiped my feet on it, hon. It's only manners."], ["Dot", "Somebody asked me for the key to it. I charged him a deposit."]],
@@ -91,7 +91,7 @@ const ALL := {
 		"new": ["There's a line", "It's on Maple Street, across from the square. There's nothing at the front of it."],
 		"one": [["Norb", "It's a line. There's nothing at the END of it. There's only a man, looking confident."], ["Norb", "I asked what it's for. They said, \"You'll have to wait like everybody else.\""]],
 		"ask": ["Get in it.", "Go to the FRONT and look official."],
-		"did": [[["Norb", "I'm in. I've moved up one. I've never wanted something so much, and I don't know what it IS."]], [["Norb", "NEXT."], ["Norb", "A lady gave me a form. I've stamped it. I haven't got a stamp. I used my THUMB."]]],
+		"did": [[["Norb", "I'm in. I've moved up one. I've never wanted something so much, and I don't know what it IS."]], [["Norb", "NEXT."], ["Norb", "A lady gave me a form. I've stamped it. I don't have a stamp. I used my THUMB."]]],
 		"gossip": [["Mrs. Hendershot", "There are eight of them. The third one's pretending he knows, Norbert. Look at his neck."], ["Dot", "I sold nine coffees to a line today. Whatever it's for, I'm for it."]],
 		"two": [[["Norb", "It's gone around the block. It's met ITSELF. There's a bit in the middle where nobody's next."], ["Norb", "Somebody's selling places. Somebody's selling places in the line to BUY places."]], [["Norb", "There's a second window. I didn't open a second window. There ISN'T a window."], ["Norb", "They're calling me \"sir\". Somebody wants to speak to my MANAGER. It's my MOTHER."]]],
 		"clues": [[["A shoelace", "It's a broken shoelace. It was at the very front. Right where the first man was... BENDING DOWN."], ["A photo, from the Post", "It's Monday. It's a man tying his shoe. And there's somebody standing BEHIND him. Politely."]],
@@ -225,7 +225,7 @@ const ALL := {
 		"then": ["Build him a friend.", "Let him go. Put him in the sun."],
 		"truth": ["It's Kiran. He left the FREEZER open.", "It's Gus. He's CONCRETE. He's a nice SCARECROW."],
 		"ends": [
-			[["Norb", "I hadn't got any snow. I used mashed potato. I used MOTHER'S mashed potato."], ["Norb", "They look good together. He's cold, and she's got butter in. The birds only like ONE of them."]],
+			[["Norb", "I didn't have any snow. I used mashed potato. I used MOTHER'S mashed potato."], ["Norb", "They look good together. He's cold, and she's got butter in. The birds only like ONE of them."]],
 			[["Norb", "I moved him into the sun. I held his stick. I said, \"It's all right. It's only WATER.\""], ["Norb", "He's a puddle. There's a carrot in it. I've put the carrot in my pocket. In case he wants it BACK."]],
 			[["Kiran", "I leaned on it, man. It was open all weekend. I came in, and there was WEATHER."], ["Norb", "So you built a MAN."], ["Kiran", "It was that, or tell my boss. I gave him a name tag. He's got a better one than me."], ["Norb", "They've plugged him in. He's Employee Of The MONTH."]],
 			[["Gus", "Birds weren't scared of the other one. They were scared FOR him."], ["Norb", "So you made one out of CEMENT."], ["Gus", "Smiles all year. Doesn't take a day off. The crows bring him things."], ["Norb", "He can't get him home. He's four hundred pounds. He's ours now. He's the only one of us who'll never LEAVE."]]],
@@ -244,7 +244,7 @@ const ALL := {
 		"truth": ["It's a PARROT. He's called Norbert.", "It's Mother's. It's from when I was SEVEN."],
 		"ends": [
 			[["Norb", "I took it down. And then I thought, what if he comes back, and there's nothing here to say they were LOOKING?"], ["Norb", "I've put it up again. I've drawn a door on it."]],
-			[["Norb", "I've made it twelve dollars. I've had calls. There's a man in Ohio who says he's ME."], ["Norb", "He knew my shoe size. He knew about the HAMSTER. I've sent him two dollars, to stop."]],
+			[["Norb", "I've made it twelve dollars. I've had calls. There's a man in Toledo who says he's ME."], ["Norb", "He knew my shoe size. He knew about the HAMSTER. I've sent him two dollars, to stop."]],
 			[["Norb", "He was on the library roof. He's green. He looked at me, and he said, \"They're LISTENING.\""], ["Norb", "I said, \"Who's listening?\" He said, \"WHO'S LISTENING?\" We went on till dark. We're on the same PAGE. There's no writing on it."], ["Norb", "I took him home to his lady. She said, \"Thank you, Norbert.\" We both said, \"You're WELCOME.\""]],
 			[["Mom", "I had two hundred made, sweetie. You were only gone twenty minutes. You were under the coats."], ["Norb", "Then why's there one up NOW?"], ["Mom", "I never could throw the last one away. It blew off the fridge. Somebody kind must've thought I still needed it."], ["Norb", "...I was in the COATS because I was looking for YOU."], ["Mom", "I know, sweetie."]]],
 		"left": ["\"MISSING.\" And a little door. I check it on Sundays. In case I'm IN.", "\"REWARD: $12.\" I walk past it slowly. Nobody's TRIED.", "\"FOUND.\" There's a feather on it. He writes to me. It's mostly my own letters, but LOUDER.", "\"FOUND. UNDER THE COATS.\" It's her writing. She's put the date."],
@@ -665,13 +665,13 @@ static func use(s: Story, id: String) -> bool:
 		g.place.remove(id)
 		await _say(s, [["Norb", d.clues[why(now())][i][1]]])
 		if list("found").size() >= 2:
-			await _say(s, [["Norb", ["I know what this is. I KNOW what this is.", "Oh. OH. It all fits. It fits like a SMALL SHOE.", "That's both of them. I've got the TRUTH. I'm going to go and STAND next to it."][d.name.length() % 3]]])
+			await _say(s, [["Norb", ["I know what this is. I KNOW what this is.", "Oh. OH. It all fits. It fits like a SMALL SHOE.", "That's both of them. I've got the TRUTH. I'm going to go and STAND next to it.", "Of COURSE. I said it on the first day. I said it to a pigeon.", "Well. Now I know. I've got to work out what to do with my FACE."][d.name.length() % 5]]])
 			g.ui.toast(d.name, "You know what's going on now. Go back and say so, %s." % d.where, UI.GREEN)
 		else: g.ui.toast("One more thing like that", _look(), UI.AMBER)
 		G.save()
 		return true
 	if box().get("done", false):
-		g.bark(Fresh.of(["I've had my say. It's up to the TOWN now.", "Give it time. It's THINKING.", "Nothing yet. I'll come back when it's not EXPECTING me."]) if part() < 2 else d.left[clampi(num("e"), 0, 3)])
+		g.bark(Fresh.of(["I've had my say. It's up to the TOWN now.", "Give it time. It's THINKING.", "Nothing yet. I'll come back when it's not EXPECTING me.", "No change. I looked at it from the other side, too.", "It's busy. I can tell by how still it is.", "A man told me to come back later. He wasn't even with it."]) if part() < 2 else d.left[clampi(num("e"), 0, 3)])
 		return true
 	match part():
 		0: await _ask(s, d.one, d.ask, d.did)
@@ -687,7 +687,7 @@ static func use(s: Story, id: String) -> bool:
 				g.ui.toast("What's this about?", _look(), UI.AMBER)
 				return true
 			if i >= 2 + int(known): return true # not now
-			await _say(s, [["Norb", ["Right. That's settled. I'll see how it TAKES it.", "That's my decision. I've made it. It's OUT there now.", "I've SAID it. Out loud. In a STREET."][(d.name.length() + i) % 3]]])
+			await _say(s, [["Norb", ["Right. That's settled. I'll see how it TAKES it.", "That's my decision. I've made it. It's OUT there now.", "I've SAID it. Out loud. In a STREET.", "There. I'd like it noted that I was CALM.", "Somebody had to say something. I had the hat for it."][(d.name.length() + i) % 5]]])
 			_answer(i)
 			if i == 2: g.ui.toast("The truth", "Give it a while, and see what comes of it.", UI.GREEN)
 		2:
@@ -742,7 +742,7 @@ static func hello(s: Story, who: String) -> bool:
 			var q: Array = ALL[id].gossip[i]
 			if q[0] == who and "%s%d" % [id, i] not in list("said") and (i == 0 or part() == 1 or box().get("seen", false)):
 				list("said").append("%s%d" % [id, i])
-				await s.g.talk([q, ["Norb", ["I'm LOOKING into it.", "I'm on it. I've been on it since I SAW it.", "Don't touch it. Don't even THINK at it."][(id.length() + i) % 3]]])
+				await s.g.talk([q, ["Norb", ["I'm LOOKING into it.", "I'm on it. I've been on it since I SAW it.", "Don't touch it. Don't even THINK at it.", "Leave it with me. I've got a pencil.", "I'm giving it my full attention. It's giving me none."][(id.length() + i) % 5]]])
 				return true
 	for t: String in list("tell"):
 		var id := t.get_slice(":", 0)

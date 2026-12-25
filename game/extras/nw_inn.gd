@@ -27,7 +27,7 @@ const POOL := [
 	[8, "I've got ink on me! It's a long story! It's on my BACK!", "soap", "It's coming off. The story isn't."],
 	[3, "I'm dry! I'm finally dry! And it's TOO dry! I need something to CRUNCH!", "snack", "Mmf. Crumbs. I'm going to need a shower."],
 	[5, "I'm building a fort! I'm FIFTY! I need a WALL!", "pillow", "You can come in. You need a password. It's \"fort\"."],
-	[1, "The tap's stuck on hot! My tea's fine! My FEET aren't!", "ice", "Ohhh. That's a foot again."],
+	[1, "The faucet's stuck on hot! My tea's fine! My FEET aren't!", "ice", "Ohhh. That's a foot again."],
 	[2, "There's a spider! He's on the ceiling! I need something HEAVY, with a lot of NAMES in it!", "book", "I couldn't do it. I'm reading to him."],
 	[4, "He's been at the garlic bread! He's still ASLEEP! I need to wash his FACE!", "soap", "He's smiling. He thinks it's the sea."],
 	[8, "I've made a cape! It's the curtains! I need something to do instead of CURTAINS!", "towel", "It covers most of it. Tell the parking lot I'm SORRY."],

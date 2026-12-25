@@ -18,9 +18,9 @@ const FACTS := ["The first people to wear secondhand clothes were everybody. The
 const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this STOLEN?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's ASKED for any of it back?"],
 	["Bernadine", "Sugar, your mother brings me a bag every spring."], ["Norb", "...What's in it?"], ["Bernadine", "Things you haven't noticed."]]
 const TALK := [
-	[["Bernadine", "A man bought a lamp on Monday. He donated it on Wednesday. He bought it again this morning."], ["Norb", "What does he WANT?"], ["Bernadine", "I think he likes the drive."]],
+	[["Bernadine", "A man bought a lamp on Monday. He donated it on Wednesday. He bought it again this morning."], ["Norb", "What does he want?"], ["Bernadine", "I think he likes the drive."]],
 	[["Norb", "What's the oldest thing in here?"], ["Bernadine", "That's a rude question, and the answer's the toaster."]],
-	[["Bernadine", "People say \"it's just stuff\". I've seen a grown man hug a waffle iron."], ["Norb", "Was it a GOOD one?"], ["Bernadine", "It was his mother's. I gave it to him for a dollar. He'd come in to give me things."]],
+	[["Bernadine", "People say \"it's just stuff\". I've seen a grown man hug a waffle iron."], ["Norb", "Was it a good one?"], ["Bernadine", "It was his mother's. I gave it to him for a dollar. He'd come in to give me things."]],
 	[["Norb", "I've got a lot of boxes at home. If I wanted to give one away."], ["Bernadine", "Do you?"], ["Norb", "No."], ["Bernadine", "You let me know, sugar. There's no hurry. Some folks take thirty years."]],
 	[["Bernadine", "There's a brown coat on that rack. It's been here a year. Nobody'll buy it."], ["Norb", "What's wrong with it?"], ["Bernadine", "Not a thing. Folks put a hand in the pocket, and then they hang it back up."]]]
 ## The notes in the pocket, in order. M is one of them, and J's the other.

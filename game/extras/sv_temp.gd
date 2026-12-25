@@ -14,14 +14,14 @@ const LOOKS := {"Muriel": {"skin": "e8c0a8", "hair": "e0dcd8", "hair_style": "bu
 	"Tess": {"skin": "e4b090", "hair": "e0b850", "hair_style": "long", "top": "5a8ab0", "legs": "3a3a48", "tall": 0.99}, "Chet": {"skin": "d8a888", "hair": "8a5a3a", "hair_style": "spike", "top": "c8b8a0", "tie": "a83a3a", "legs": "5a5048", "belly": 0.5, "tall": 0.97}}
 const NEWS := {"sv_tm": {"when": ["card", 16], "in": "pudding", "thing": "sv_tm_door", "say": ["A temp agency", "For Now. It's a job, but only for an AFTERNOON. That's the right amount of job."], "c": "c8b8f0"}}
 const FACTS := ["Somebody invented the paper clip, and everybody else just went ALONG with it.", ["@Muriel", "It's her first day. She was very good at it."], ["@Terry", "It's his first day. The mug says \"TERRY\". So does the one under it. How many Terrys have there BEEN?"], ["@Tess", "It's her first day. She found the light switch. She's MANAGEMENT material."], ["@Chet", "It's his first day. He asked me where the bathroom was. I KNEW. That's power."]]
-const HELLO := [["*", "Hello! Welcome to For Now. It's my first day."], ["Norb", "Who was here YESTERDAY?"], ["*", "I don't know. They left a note. It says, \"Good luck. It was my first day.\""], ["Norb", "...So who RUNS it?"], ["*", "I think it's a temp."],
+const HELLO := [["*", "Hello! Welcome to For Now. It's my first day."], ["Norb", "Who was here yesterday?"], ["*", "I don't know. They left a note. It says, \"Good luck. It was my first day.\""], ["Norb", "...So who RUNS it?"], ["*", "I think it's a temp."],
 	["*", "Would you like some work? It's only an afternoon. Somebody's got paper, and the paper's in the wrong trays."], ["Norb", "I don't have a job. On PRINCIPLE."], ["*", "It's not a job. It says here it's an \"assignment\"."], ["Norb", "...Go ON."]]
 const TALK := [
 	[["Norb", "What happens at five o'clock?"], ["*", "I go home."], ["Norb", "And who comes back?"], ["*", "...Oh. Nobody's said."]],
 	[["*", "There's a form for quitting. I found forty of them. They're all blank."], ["Norb", "They left before they could FILL them in."]],
-	[["*", "A man called. He wants somebody to stand next to him at a wedding."], ["Norb", "To do WHAT?"], ["*", "To be shorter."]],
-	[["Norb", "Is there anything PERMANENT here?"], ["*", "The marker. I found out on the whiteboard."]],
-	[["*", "I've been here since eight. I'm the longest serving employee."], ["Norb", "How does it FEEL?"], ["*", "Lonely, at the top. The chair's nice."]]]
+	[["*", "A man called. He wants somebody to stand next to him at a wedding."], ["Norb", "To do what?"], ["*", "To be shorter."]],
+	[["Norb", "Is there anything permanent here?"], ["*", "The marker. I found out on the whiteboard."]],
+	[["*", "I've been here since eight. I'm the longest serving employee."], ["Norb", "How does it feel?"], ["*", "Lonely, at the top. The chair's nice."]]]
 ## Where the paper is: [the place, what the three trays are for, how it went].
 const OFFICES := [
 	["The Bureau of Lost Umbrellas", ["WET", "INSIDE OUT", "DRY"], "There were nine hundred umbrellas. It rained on the way home. I didn't say ANYTHING."],

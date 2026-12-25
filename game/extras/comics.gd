@@ -44,11 +44,11 @@ const STORY := {
 		["Nobody Saw A Thing", "Midnight. The bank. Six men in masks. And a seventh man, by the plant.", "\"How long's he been there?\" says one. \"Who?\" says another. That's how it STARTS.", "They're all in handcuffs by page nine. The police thank the plant."],
 		["A Man Of Average Height", "The villain has a sketch of the hero. It's an oval.", "\"It could be ANYBODY!\" he cries. \"It could be ME!\" He arrests himself, to be sure.", "The Beige Avenger has a sandwich. It's cheese. It's fine."],
 		["Enter: MAGENTA", "She's loud. She's bright. She lands on a car. Everybody looks at her.", "So nobody's looking at HIM. They stop four robberies before lunch.", "\"We make a good team,\" says Magenta. \"Sorry, who ARE you?\""],
-		["Date Night", "He's told her where he'll be sitting. He's told her what he'll be wearing.", "She walks past him eleven times. He waves. A waiter hangs a coat on him.", "He pays for both dinners, and he leaves a tip. It's fifteen percent. EXACTLY fifteen."],
+		["Date Night", "He's told her where he'll be sitting. He's told her what he'll be wearing.", "She walks past him six times. He waves. A waiter hangs a coat on him.", "He pays for both dinners, and he leaves a tip. It's fifteen percent. EXACTLY fifteen."],
 		["The Accent Wall", "His nemesis has painted ONE WALL of the city. It's called \"Terracotta Dream\".", "Against it, for the first time ever, you can SEE him. A child points.", "\"He's just a man,\" says the child. \"Yes,\" says the Avenger. \"That's the whole POWER.\""],
 		["Eggshell", "Magenta comes to the wall. She puts her hand on his. There's a smudge.", "Where they touch, it's a sort of a dusty rose.", "\"I can see you,\" she says. He's got no idea what to do with his face. THE END."]],
 	"ham": [
-		["The Glazed Look", "She came into my office like a bill. I'm a ham. I sat there. I'm good at it.", "\"My husband's missing,\" she said. \"And lunch is at one.\" She was holding a fork.", "I've been in this business eleven years. I know when somebody wants a slice."],
+		["The Glazed Look", "She came into my office like a bill. I'm a ham. I sat there. I'm good at it.", "\"My husband's missing,\" she said. \"And lunch is at one.\" She was holding a fork.", "I've been in this business twenty two years. I know when somebody wants a slice."],
 		["Bone In", "The trail led to the docks. A ham can't walk. A kid pushed me there on a cart.", "\"You're asking a lot of questions,\" said the big guy, \"for a ham.\"", "I hadn't said anything. That's how you get them to TALK."],
 		["Honey, Roasted", "They found out where I live. It's a fridge. They'd left the door open. All night.", "I've kept my cool ever since. It was all in the one cooler.", "On the shelf, one clue. Mustard. HOT mustard. I only know one woman who takes it hot."],
 		["The Cold Cut", "\"You're the husband,\" I didn't say. I just sat there, facing him.", "\"All RIGHT!\" he cried. \"I left her! I couldn't take the FORK anymore!\"", "Seventeen confessions this year. The Commissioner wants to know how I do it. I'm a HAM."],
@@ -88,7 +88,7 @@ const STORY := {
 		["Gary Fights Crime", "The burglar's looking at a vase. The vase is looking at HIM. It's floating.", "\"Put it back,\" says the vase. The burglar's a priest now.", "It was Gary's vase. It was Gary's HOUSE. He's on every page of this one."],
 		["The Birthday", "A cake. One candle. Eleven empty chairs. Or are they? They ARE, though.", "The candle goes out.", "\"I'm not telling you what I wished for,\" says nobody."],
 		["Somebody Else", "Another park. Another bench. This time there are TWO dents in it.", "\"I can't see you,\" says a voice. \"I can't see YOU,\" says Gary.", "The pigeon doesn't know where to look."],
-		["The Wedding", "It's a very expensive photograph of a very empty church.", "Two rings, about four feet off the ground. The vicar's looking somewhere in the MIDDLE.", "If you hold the last page up to a lamp, there's nothing there. They look so HAPPY. THE END."]],
+		["The Wedding", "It's a very expensive photograph of a very empty church.", "Two rings, about four feet off the ground. The minister's looking somewhere in the MIDDLE.", "If you hold the last page up to a lamp, there's nothing there. They look so HAPPY. THE END."]],
 	"night": [
 		["Ten Till Six", "He took an oath to guard the gate. It's a gas station. It's got a gate. It's for the PROPANE.", "\"Halt,\" he tells a man in pajamas. \"State thy purpose.\" \"Milk,\" says the man.", "\"Then PASS,\" says the knight. It's $3.19. He bows to every single one of them."],
 		["The Dragon On Pump Four", "It's enormous. It's breathing fire. It's parked across TWO bays.", "\"No smoking by the pumps,\" says the knight, and he points at the sign with his lance.", "The dragon's very sorry. It's been a long drive. It buys a little paper tree for the mirror."],
@@ -111,7 +111,7 @@ const STORY := {
 		["Lost Dog", "There's a poster on a pole. There's a small boy under the poster. He's not crying. He's just LEAKING.", "And nobody in the whole county knows more about not being found.", "It's three in the morning, and it's raining. It was under the porch. It's ALWAYS under the porch."],
 		["In Focus", "\"Can I take your picture?\" says the boy. Nobody's ever ASKED him before.", "He holds still. The dog holds still. The whole WOOD holds still.", "It's the best one anybody's ever got. The boy never shows it to a soul. Except that he mails one, to a cave. THE END."]],
 	"snail": [
-		["Struck By Lightning", "There's a flash. There's a smell of garlic. He can run a mile in NINE HOURS.", "\"They're robbing the BANK!\" somebody shouts. \"I'm on my WAY!\" he says.", "He's on his way."],
+		["Struck By Lightning", "There's a flash. There's a smell like garlic. He can run a mile in NINE HOURS.", "\"They're robbing the BANK!\" somebody shouts. \"I'm on my WAY!\" he says.", "He's on his way."],
 		["Still On His Way", "Page one: the corner. Page two: the corner, but closer.", "A leaf overtakes him. He nods at it. He knows a professional when he sees one.", "The robbers have retired. They've got grandchildren. One of the grandchildren's a BANKER."],
 		["Race Against Time", "Time's winning. It's ahead by a street.", "\"It isn't how fast you go,\" says an old man on a bench. \"It's who you're going TO.\"", "He thinks about that. It takes him until Wednesday."],
 		["The Salt", "It's been waiting for years. It's a shaker. It's on a table, outside a cafe.", "It can't move either. They look at one another for eleven pages.", "Then the waiter clears the table. Neither of them's ever SPOKEN of it."],
@@ -314,7 +314,7 @@ static func use(s: Story, id: String) -> bool:
 			g.ui.fade(0.0, 0.4)
 			if not box().has("met"):
 				box()["met"] = true
-				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty six years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
+				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty two years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
 		"cx_out":
 			Sound.play("door")
 			await g.go("pudding", Vector3(54.0, 0, 36.9), 0.0)
@@ -380,7 +380,7 @@ static func _read(s: Story) -> void:
 		await g.play(Reader.new({"id": pick}))
 		G.nerve = minf(1.0, G.nerve + 0.15)
 		if first: Traits.learn("sit", 1.0)
-		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the SAME.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."]))
+		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the SAME.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere.", "He SAID he'd come back. It's right there in the bubble.", "I've got a theory about page nine. I've got nobody to tell. I'll tell EVERYBODY.", "To be continued. They've always got to do that. I've got a LIFE to live, in between."]))
 		if g.robot: return
 
 

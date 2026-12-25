@@ -296,7 +296,7 @@ static func _steves(p: Place) -> void:
 	p.put("lamp", 49.4, 27.4)
 	p.put("lamp", 49.4, 28.2, 0, {}, u("stevelamps", "Lamps", "Three lamps, in a line, all watching the toilet."))
 	p.put("picture", 47.4, 26.08, 0, {"w": 0.7, "c": "c8c4b4"}, u("stevepic", "Framed picture", "It's the photo that comes with the frame. He's written \"MY WIFE, LINDA\" on it."))
-	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Eleven minutes. Then he mows the driveway. Nine minutes. It's shorter."))
+	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Twelve minutes. Then he mows the driveway. Nine minutes. It's shorter."))
 	p.ground(45, 34, 1, 3, WALK, 13)
 	p.put("mailbox", 46.6, 35.6, 0, {"c": "5a5a5a"}, u("stevebox", "Steve's mailbox", "\"REGULAR STEVE. HUMAN. NO JUNK MAIL.\""))
 	p.put("tree", 41.0, 23.0, 0, {"n": 8})
@@ -799,7 +799,7 @@ static func homeworld(p: Place) -> void:
 	for i in 6:
 		p.put("case", 8.6 + (i % 3) * 4.6, 10.8 + (i / 3) * 4.6, 0, {"of": cases[i][0], "t": cases[i][1]}, u("case%d" % i, "Exhibit", words[i]))
 	p.put("car", 21.4, 11.2, 0, {"c": "8a5a4a"}, u("museumcar", "Exhibit: The Human", "\"THE HUMAN. Four wheels, hard shell. Smaller soft parasites are often found inside.\""))
-	p.put("picture", 12.0, 8.08, 0, {"w": 1.4, "h": 1.0, "c": "9ab0a0"}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
+	p.put("picture", 12.0, 8.08, 0, {"w": 1.7, "h": 1.42, "c": "9ab0a0", "barb": true}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
 	for q: Vector2 in [Vector2(10, 13), Vector2(15, 13), Vector2(20.5, 15)]:
 		p.put("tube", q.x, q.y, 0, {"lc": "ffe8d0", "e": 1.3}, {"free": true})
 	# Zib's mother's house

@@ -115,7 +115,7 @@ static func rig(s: Story) -> void:
 	g.norb.pose = "type"
 	var pick := 0
 	if not show.is_empty():
-		await s.say("Norb", Fresh.of(["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still."]))
+		await s.say("Norb", Fresh.of(["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still.", "Nobody's listening yet. That's when you can say what you LIKE.", "Red light's on. My throat's cleared. My mother's vacuuming.", "This is it. I've got notes. They're upside down. They're still NOTES."]))
 		pick = await g.ask(["Go on the air: \"%s\"" % show.title, "See what's out there tonight", "(Leave it)"])
 		g.hush()
 	else:
