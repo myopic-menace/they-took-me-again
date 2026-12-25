@@ -995,8 +995,9 @@ func happen(id: String) -> void:
 				if t < 2.6 and t + dt >= 2.6: g.bark("Confetti. Who's CELEBRATING? ...This one says \"SOON\".")
 				t += dt
 				for i in l.size():
+					if not is_instance_valid(l[i]): continue # he's been away, and it was swept up
 					var n: Node3D = l[i]
-					if is_instance_valid(n) and n.position.y > 0.03:
+					if n.position.y > 0.03:
 						n.position += Vector3(sin(t * 2.0 + i), -1.6, cos(t * 1.7 + i)) * dt
 						n.rotation += Vector3(3, 2, 4) * dt
 				await get_tree().process_frame
