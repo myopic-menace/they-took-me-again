@@ -456,7 +456,7 @@ func standing() -> void:
 	G.cred = 250
 	await frames(4)
 	g.ui._news_at = 0
-	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" told: int = g.ui._later.filter(func(q: Array) -> bool: return "Quoted" in q[0]).size() # up already, or waiting for room
+	var told: int = g.ui._later.filter(func(q: Array) -> bool: return "Quoted" in q[0]).size() # up already, or waiting for room
 	for l: Label in g.ui.toasts.find_children("*", "Label", true, false): told += int("Quoted" in l.text)
 	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and told == 1, "an old save gets its rank at once, and one notice about it")
 	G.cred = 299
