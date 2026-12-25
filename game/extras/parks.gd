@@ -345,7 +345,7 @@ static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_bench(p, c, 8.9, 29.6, 0, "pk_sit_rest")
 	_bench(p, c, 23.4, 22.8, 0)
 	for q: Array in [[17.3, 5.7], [21.9, 20.5], [17.1, 30.8], [28.3, 11.4]]: _lamp(p, c, q[0], q[1], "pk_lantern", 1.6)
-	p.put("pk_barrow", c.x + 23.8, c.y + 33.6, 30, {}, u("pk_barrow", "A wheelbarrow", ["Leaves. He's raked them into the wheelbarrow. The tree's watching. It's got MORE.", "There's a thermos in it, and half a crossword. Four down's \"PEACE\". He's got the P."]))
+	p.put("pk_barrow", c.x + 22.2, c.y + 35.4, 30, {}, u("pk_barrow", "A wheelbarrow", ["Leaves. He's raked them into the wheelbarrow. The tree's watching. It's got MORE.", "There's a thermos in it, and half a crossword. Four down's \"PEACE\". He's got the P."]))
 	_trees(p, c, [[3.7, 18.6], [35.9, 16.1], [3.3, 30.8], [36.1, 32.3, "pine"], [6, 36.5, "pine"], [14.3, 37.2], [26.4, 37], [32, 37.2, "pine"], [11.7, 17.7]])
 	_lay(p, "pk_blooms", c.x + 19.5, c.y + 17.3, 0, {"n": 2, "w": 1.6})
 

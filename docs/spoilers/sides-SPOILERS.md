@@ -213,6 +213,18 @@ There's a light on under Unit 2 at Stow & Go, and a bit of rug sticking out. It'
   they're REAL?" "I think you'd want your chair." There's no spare of her. That one he'll have to look after.
 - Home. Eleven cans, and one grape. It's a fresh one. "(Which one am I IN?)"
 - He can go back in whenever he likes. The string on the spare Board joins the Moon to the pharmacy, by mistake. Nobody follows that up.
+## Who's Asking? (sd_echo.gd)
+Up in the northeast (Butter and Waffle Street, past Ladle Lane) there's a scenic echo, with three signs. He shouts "WHO'S THERE?" and it
+says "WHO'S ASKING?" At each sign he picks something to shout, and then counts how late it comes back (`Late`): that's a circle on his
+map. All three go through one house, Harriet's, on Waffle Street by Grater Lane. Out before that and playing fair: the sign gives the
+echo's HOURS, there's a brush, celery and a telephone in it, and the brass horn is in her front room for anybody to see.
+
+There never was an echo. It's flat out there. They put the signs up in 1931, people wanted their nickels back, and the town hired one. It
+comes with dental. Norb was right, and she says so, twice. Her second coat's drying, so he does a shift on the horn (`Shift`): what they
+say, for as long as they say it, and no facts. The last is Brad, and he has to agree with him. Then she goes out to hear it from the
+front, he shouts back that the wall's still wet, and something farther out says "still wet" as well. It isn't her, and it isn't him.
+Lou does weekends (so daily.gd's late echo stands), and Lou's at the dentist. Nobody ever finds out. The signs still work, with all three.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

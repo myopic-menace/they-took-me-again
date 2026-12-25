@@ -18,8 +18,8 @@ static func play(which: String) -> Mini:
 static var _faces := {}
 static func face(c: CanvasItem, who: String, r: Rect2) -> void:
 	c.draw_rect(r, Color("3a3f4a"))
-	if not Art.FACES.has(who): return
-	if not _faces.has(who): _faces[who] = Art.pic("face-" + Art.FACES[who])
+	if not _faces.has(who): _faces[who] = Art.face(who, {})
+	if _faces[who] == null: return
 	c.draw_texture_rect(_faces[who], r, false)
 
 

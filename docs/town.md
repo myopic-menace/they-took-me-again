@@ -47,6 +47,10 @@ there's a house (`p.house` or `Closed.building`) inside it.
 - A mat and a lit lamp by the door: he can go in, now or later. Without them it's shut for good, and all he can do is knock.
 - What he can't get into is black, and nobody promises that it'll open. Plenty of it is only there.
 
+## So that he can see behind it
+
+A building he's near leaves out whatever's in front of something outdoors that he can see (`Place._see_round()`, `building.gdshader`). Its inside never shows. Houses, shut lots, and big props such as trailers get this by themselves. Trees don't. `tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
+
 ## A spot for a story
 
 Something that has to turn up somewhere in the new streets gets a place in `Streets.SPOTS`, by its own name, and finds it as
