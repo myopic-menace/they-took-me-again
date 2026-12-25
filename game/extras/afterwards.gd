@@ -41,6 +41,61 @@ const DURING := [
 	[["ao_off"], "Brad", [["Brad", "Your friend just told me my hair was \"within limits\"."], ["Norb", "He doesn't say that to EVERYBODY, Brad."], ["Brad", "I KNOW, man. I could tell."]]]]
 
 
+## Something he picked a long way back, and who hasn't forgotten: [the case that has to be closed, who, the choice, [what they say to each of the answers; [] if it's nothing to do with them]]].
+## Comes after everything in SAID, and a couple of ordinary hellos, so it's always been a while. DRIVE is only true while he still doesn't know where Mom goes on Thursdays.
+const RECALL := [
+	["ch7", "Mrs. Hendershot", "tv_ida", [
+		[["Mrs. Hendershot", "I've had letters, dear. About my recipes."], ["Norb", "I had to tell him SOMETHING."], ["Mrs. Hendershot", "They'd all like the one for \"Brown Van, 4:10, Did Not Signal\"."]],
+		[["Mrs. Hendershot", "You told that man it was the most boring book in Ohio, dear."], ["Norb", "It was to PROTECT it."], ["Mrs. Hendershot", "I know. I was very touched. I've put it on the cover."]],
+		[["Mrs. Hendershot", "You told that man my writing looked like a spider, dear."], ["Norb", "It was to PROTECT you."], ["Mrs. Hendershot", "I've been practicing. That's an L."], ["Norb", "...It's got LEGS."]]]],
+	["ch7", "Regular Steve", "tv_steve", [
+		[["Regular Steve", "I HAVE BEEN PRACTICING CANADA."], ["Norb", "How's it GOING?"], ["Regular Steve", "SORRY."], ["Norb", "...That's very good, Steve."]],
+		[["Regular Steve", "YOU SAID I AM AN ACCOUNTANT. THREE PEOPLE HAVE BROUGHT ME A SHOEBOX OF RECEIPTS."], ["Norb", "What did you DO?"], ["Regular Steve", "I COUNTED THEM. THREE."]],
+		[["Regular Steve", "YOU SAID I AM SHY. NOW EVERYBODY WAVES FROM FARTHER AWAY."], ["Norb", "Is that all RIGHT?"], ["Regular Steve", "IT IS MY FAVORITE DISTANCE."]]]],
+	["ch8", "Regular Steve", "cu_q1", [
+		[["Regular Steve", "I HAVE SAID \"FINE\" ELEVEN TIMES TODAY."], ["Norb", "And WERE you?"], ["Regular Steve", "SEVEN."]],
+		[["Regular Steve", "THE MAILMAN SAID \"HOW ARE YOU\". I SAID, \"COMPARED TO WHAT?\""], ["Norb", "And what did HE say?"], ["Regular Steve", "HE SAT DOWN. WE ARE UP TO HIS CHILDHOOD."]],
+		[["Regular Steve", "I TOLD WANDA ABOUT THE KNEE."], ["Norb", "How did it GO?"], ["Regular Steve", "SHE HAS ONE TOO."]]]],
+	["ch9", "Mom", "lv_reply", [
+		[["Mom", "There's something for you, hon. It's got Nebraska on it."], ["Norb", "It's green PEN. It's from GREG."], ["Norb", "\"It WAS green.\" That's the whole letter. He's underlined it nine times."], ["Mom", "Well. He's been waiting to say it."]],
+		[["Mom", "There's something for you, hon. It's got Nebraska on it."], ["Norb", "It's from GREG. He's read part forty. He's got NOTES. There's eleven PAGES."], ["Mom", "Are they nice ones?"], ["Norb", "He thinks I'm wrong about nearly ALL of it."], ["Norb", "...It's the best letter I've ever had."]],
+		[["Mom", "There's something for you, hon. It rattles."], ["Norb", "It's from GREG. There's no letter. It's a PEN. It's a GREEN one."], ["Mom", "What does it say on it?"], ["Norb", "\"Medium.\""], ["Norb", "...He's got so much AUTHORITY, Mother."]]]],
+	["ch10", "Wanda", "cn_wanda", [
+		[["Wanda", "I tried that cake again, sugar. All ends. I made one just for one person."], ["Norb", "How big IS it?"], ["Wanda", "It's a cookie, hon."]],
+		[["Wanda", "Your mother came in, sugar. And I gave her her own MENU."], ["Norb", "What did she HAVE?"], ["Wanda", "She's still reading it. I told her there's no rush."]],
+		[["Wanda", "I dropped a soup on Tuesday, sugar. Just the one. And your mother looked at it, and she looked at me."], ["Norb", "What did you SAY?"], ["Wanda", "I said, \"Barb, don't you DARE.\""]]]],
+	["ch10", "Sheriff Buckley", "cn_dale", [
+		[["Sheriff Buckley", "I've been asking folks that, son. What they'd LIKE."], ["Norb", "What do they SAY?"], ["Sheriff Buckley", "Mostly they'd like me to move the car."]],
+		[["Sheriff Buckley", "I've been telling folks that, son. \"It's not just you.\""], ["Norb", "When you're giving them a TICKET?"], ["Sheriff Buckley", "One fella hugged me."]],
+		[["Sheriff Buckley", "I wasn't crying, son. At your mother's party."], ["Norb", "I never said you WERE."], ["Sheriff Buckley", "It was the onions."], ["Norb", "It was CAKE, Dale."], ["Sheriff Buckley", "Well. Then somebody ought to look into that."]]]],
+	["ch10", "Mrs. Hendershot", "cn_ida", [
+		[["Mrs. Hendershot", "You asked me if she ever looked sad, dear. So I went back and checked."], ["Norb", "In the NOTEBOOK?"], ["Mrs. Hendershot", "Thirty Octobers. I'd put \"fine\". I've crossed them out, and put \"waiting\"."]],
+		[["Mrs. Hendershot", "I think I know what she wished for, dear."], ["Norb", "WHAT?"], ["Mrs. Hendershot", "Oh, I'm not going to say."], ["Mrs. Hendershot", "It took you long enough."]],
+		[["Mrs. Hendershot", "I went over, dear. On Sunday. In my slippers."], ["Norb", "What FOR?"], ["Mrs. Hendershot", "That's what she said. I said, \"Nothing.\" And she put the kettle on."]]]],
+	["ch10", "Glorna", "cn_glorna", [
+		[["Glorna", "I ask her now, dear. What she'd LIKE. Every Thursday."], ["Norb", "What does she SAY?"], ["Glorna", "Last week it was a left turn."], ["Norb", "...At BOWLING?"], ["Glorna", "It's a very long lane, dear."]],
+		[["Glorna", "She finished one, dear! On Thursday. \"I'd like...\" And I held my breath."], ["Norb", "And WHAT?"], ["Glorna", "\"...the window down.\""], ["Norb", "There's no windows at the BOWLING."], ["Glorna", "No, dear. That's what I said."]],
+		[["Glorna", "Your mother liked something on Thursday, dear. Right out loud."], ["Norb", "What WAS it?"], ["Glorna", "A cone."], ["Norb", "At BOWLING?"], ["Glorna", "They're like pins, dear. For slower people."]]], "DRIVE"],
+	["ch11", "Vleem", "ev_mine", [
+		[["Vleem", "We've kept your signature, sir. From the desk. It's in the big drawer."], ["Norb", "What FOR?"], ["Vleem", "So that there's always somebody to call."]],
+		[["Vleem", "I ran into the cone, sir. The other candidate."], ["Norb", "How's it TAKING it?"], ["Vleem", "Very upright, sir."]],
+		[["Vleem", "I say it myself now, sir. \"They're with me.\" I said it to a parking attendant."], ["Norb", "Who was WITH you?"], ["Vleem", "Nobody. It was just nice to say."]]]],
+	["dayoff", "Some Kid", "ao_fold", [
+		[["Some Kid", "Your friend gave me a boat. It says \"WAIT, HOLD ON\" on the side."], ["Norb", "That's its NAME."], ["Some Kid", "It's a good name for a boat."]],
+		[["Some Kid", "Your friend gave me a paper hat. It's got a hole in the bottom."], ["Norb", "That's where YOU go."], ["Some Kid", "...Ohhh."]],
+		[["Some Kid", "Your friend gave me a boat."], ["Norb", "That's a TRILBY."], ["Some Kid", "It floats."], ["Norb", "..."], ["Norb", "It's a boat."]]]],
+	["dayoff", "Mrs. Hendershot", "ao_hint", [
+		[["Mrs. Hendershot", "The hedge has been different, dear. Since your friend said it was a nice one."], ["Norb", "It looks the SAME."], ["Mrs. Hendershot", "It's standing up straighter."]],
+		[["Mrs. Hendershot", "Nobody'd ever asked how the hedge has been, dear. I've given it its own page."], ["Norb", "What does it SAY?"], ["Mrs. Hendershot", "\"Tuesday. Up.\""]],
+		[["Mrs. Hendershot", "I said \"some weather\" to the mailman, dear. The way your friend does it."], ["Norb", "All in CAPITALS?"], ["Mrs. Hendershot", "He saluted."]]]],
+	["escaped", "Guard", "he_who", [
+		[["Guard", "I heard you thought it was me, sir. Because I was sweating."], ["Norb", "I'm sorry. It was only a THEORY."], ["Guard", "It WAS me, sir."], ["Guard", "...I'd never been in a theory before."]], [], []]],
+	["escaped", "Professor Gloob", "he_who", [
+		[], [["Professor Gloob", "I understand I was a SUSPECT."], ["Norb", "Only for a minute, Professor."], ["Professor Gloob", "I've put it on my card. Look. \"Expert. Author. Suspect.\""]], []]],
+	["escaped", "Zib", "he_who", [
+		[], [], [["Zib", "I've been thinking about your master criminal, Norb. With the short route."], ["Norb", "It was our MOTHERS, Zib."], ["Zib", "I know. ...They ARE good, though."]]]]]
+
+
 static func box() -> Dictionary: return Extras.box("afterwards")
 
 
@@ -59,15 +114,39 @@ static func _during(s: Story, who: String) -> int:
 	return -1
 
 
+## Something he once said that they've been keeping, or -1.
+static func _kept(who: String) -> int:
+	if G.hero != "Norb" or G.special != "": return -1
+	for i in RECALL.size():
+		var q: Array = RECALL[i]
+		if q[1] != who or int(G.cases.get(q[0], 0)) != -1 or box().get("r_%s_%s" % [q[2], who], false) or not G.choices.has(q[2]): continue
+		if q.size() > 4 and Escaped.over(): continue
+		if not (q[3][clampi(int(G.choices[q[2]]), 0, 2)] as Array).is_empty(): return i
+	return -1
+
+
+static func recall(s: Story, who: String) -> bool:
+	var i := _kept(who)
+	if i < 0: return false
+	var q: Array = RECALL[i]
+	var w := "w_%s_%s" % [q[2], who]
+	box()[w] = int(box().get(w, 0)) + 1
+	if box()[w] < 3: return false # he's got to have forgotten it himself
+	box()["r_%s_%s" % [q[2], who]] = true
+	await s._case_talk(q[3][clampi(int(G.choices[q[2]]), 0, 2)])
+	return true
+
+
 static func hello(s: Story, who: String) -> bool:
 	var d := _during(s, who)
 	if d >= 0:
 		box()["%s_%s" % [DURING[d][0][0], who]] = true
 		await s._case_talk(DURING[d][2])
 		return true
-	if _next(who) < 0: return false
+	if _next(who) < 0 and _kept(who) < 0: return false
 	for f: GDScript in Extras.having("hello"):
 		if f not in [Afterwards, Everybody, Candle] and await f.call("hello", s, who): return true
+	if _next(who) < 0: return await recall(s, who)
 	var q: Array = SAID[_next(who)]
 	box()[q[0] + "_" + who] = true
 	await s._case_talk(q[2])
@@ -92,3 +171,19 @@ static func robot(g: Game) -> void:
 			if box().get(q[0] + "_" + q[1], false): break
 			await hello(g.story, q[1])
 		if not box().get(q[0] + "_" + q[1], false): push_error("ROBOT FAILED: %s never got to say it, %s" % [q[1], q[0]])
+	for q: Array in RECALL:
+		G.cases[q[0]] = -1
+		var c: Dictionary = {"ch7": Tv, "ch8": Cover, "ch9": Live, "ch10": Candle, "ch11": Everybody, "dayoff": DayOff, "escaped": Escaped}
+		if not (c[q[0]] as GDScript).source_code.contains("\"%s\"" % q[2]): push_error("ROBOT FAILED: nobody ever asks him %s" % q[2])
+		for k in 3:
+			for l: Array in q[3][k]: if (l[1] as String).length() > 175: push_error("ROBOT FAILED too long: " + l[1])
+			if (q[3][k] as Array).is_empty(): continue
+			G.choices[q[2]] = k
+			box().erase("r_%s_%s" % [q[2], q[1]])
+			var before := int(G.cases.get("escaped", 0))
+			if q.size() > 4: G.cases["escaped"] = 0
+			box().erase("w_%s_%s" % [q[2], q[1]])
+			await recall(g.story, q[1])
+			await recall(g.story, q[1])
+			if not await recall(g.story, q[1]): push_error("ROBOT FAILED: %s has forgotten %s" % [q[1], q[2]])
+			G.cases["escaped"] = before

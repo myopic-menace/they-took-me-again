@@ -10,3 +10,8 @@ Something small to do on Vleem once The Human Has Escaped is over. No case, no s
 - Cap `pq_cap`, medal `pq_all`. The Guard and the Professor stay in the museum afterwards, with three things to say each.
 
 Leans on: "Goodnight, human" (zibs.gd, escaped.gd), the pants Norb and Zib had been wearing of each other's (story.gd, meet_zib), and the soft parasites on the big plaque (places.gd).
+
+## What they remember (RECALL in extras/afterwards.gd)
+
+Fourteen answers Norb picks in chapters seven to eleven and the long episodes, brought up again by whoever he said it to (or about). One per person per answer, after everything else they've got to say and two ordinary hellos.
+Glorna's three (left turn, the window, a cone) are only said before The Human Has Escaped is solved: they're early clues to where the mothers go on Thursdays.
