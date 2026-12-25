@@ -1179,6 +1179,8 @@ func _sort_part(n: Node) -> void:
 		return
 	var kind: String = n.get_meta("kind", "")
 	if kind != "rangertruck" and (kind == "" or kind in TREES or box.end.y < 2.2 or minf(box.size.x, box.size.z) < 1.8): return
+	var stands: Vector3 = n.get_meta("size", Vector3.ZERO)
+	if stands != Vector3.ZERO and minf(stands.x, stands.z) < 1.0: return # an umbrella's wide at the top, and there's nobody in it
 	id = "%s %s" % [kind, mid]
 	_parts[id] = [[], [], Rect2(box.position.x, box.position.z, box.size.x, box.size.z)]
 	_claim(n, id)

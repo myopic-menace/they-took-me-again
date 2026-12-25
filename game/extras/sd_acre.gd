@@ -355,7 +355,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 		"sd_ac_mid": pass
 		"sd_ac_bird":
 			var pink := Color("e07a94")
-			m.swept(Vector3(0.0, 0.0, 0.0), 1.1, 0.7)
+			m.swept(Vector3(0.0, 0.015, 0.0), 1.9, 1.0)
 			m.ball(Vector3(0, 0.06, 0), Vector3(0.26, 0.05, 0.18), pink, 0, 0.03).bar(Vector3(0.22, 0.05, 0), Vector3(0.44, 0.05, -0.16), 0.03, pink, 0, 0.03).ball(Vector3(0.48, 0.06, -0.2), Vector3(0.07, 0.05, 0.06), pink, 0, 0.03).box(Vector3(0.55, 0.05, -0.24), Vector3(0.07, 0.03, 0.03), Color("26242a"))
 			for z: float in [-0.05, 0.07]: m.bar(Vector3(-0.22, 0.04, z), Vector3(-0.72, 0.04, z * 2.4), 0.014, Color("8a9298"), 0, 0.03)
 			for k in 7: m.box(Vector3(-0.06 + (k % 2) * 0.12, 0.115, -0.15 + k * 0.05), Vector3(0.1, 0.008, 0.022), Color("4a3034"), 0, 0.03)
@@ -365,12 +365,12 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 			m.cyl(Vector3(0, 0.35, 0), 0.4, 0.26, 1.0, Color("4a463e"), 0, 0, 12).soft(Vector3(0, 1.38, 0), Vector3(0.66, 0.3, 0.4), 0.12, Color("4a463e"))
 			for x: float in [-1.0, 1.0]: m.bar(Vector3(0.3 * x, 1.42, 0), Vector3(0.52 * x, 0.86 if x < 0 else 1.05, 0.16), 0.085, Color("4a463e"))
 			m.cyl(Vector3(0.55, 1.05, 0.2), 0.05, 0.06, 0.15, Color("f4e47a"), 0, 0, 10)
-			m.cyl(Vector3(0, 1.72, 0), 0.34, 0.34, 0.035, Color("3a332c"), 0, 0, 16).cyl(Vector3(0, 1.74, 0), 0.2, 0.17, 0.2, Color("3a332c"), 0, 0, 14)
+			m.cyl(Vector3(0, 1.72, 0), 0.34, 0.34, 0.035, Color("3a332c"), 0, 0.03, 16).cyl(Vector3(0, 1.74, 0), 0.2, 0.17, 0.2, Color("3a332c"), 0, 0.03, 14)
 			for k in 8:
 				var c := Color("f4f0e4") if k % 2 else Color("e0762a")
 				var b := TAU * k / 8.0
 				m.bar(Vector3(0, 2.46, 0), Vector3(cos(b) * 1.15, 2.08, sin(b) * 1.15), 0.02, Color("a8acb0"))
-				m.at(Vector3(cos(b) * 0.6, 2.27, sin(b) * 0.6), Vector3(0, -rad_to_deg(b), -18)).box(Vector3.ZERO, Vector3(1.18, 0.03, 0.62), c).at()
+				m.at(Vector3(cos(b) * 0.6, 2.27, sin(b) * 0.6), Vector3(0, -rad_to_deg(b), -18)).box(Vector3.ZERO, Vector3(1.18, 0.03, 0.62), c, 0, 0.03).at()
 		_: return false
 	return true
 

@@ -479,16 +479,15 @@ class Shift extends Mini:
 			draw_rect(r, Color("f0e8a0", 0.55 + 0.25 * sin(t * 6.0)))
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 0), r.position + Vector2(x * 12 + 6, 0), Color("8a7a2a"), 2.0)
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 44), r.position + Vector2(x * 12 + 6, 44), Color("8a7a2a"), 2.0)
-			middle(r.get_center() + Vector2(0, 7), ALL[n][2], 15, Color("6a5a1a"), Kit.bold)
+			middle(r.get_center() + Vector2(0, 7), ALL[n][2], _px(ALL[n][2], r.size.x - 6, 15), Color("6a5a1a"), Kit.bold)
 			middle(r.get_center() + Vector2(0, 42), "(No.)", 18, Color("6a5a1a"), Kit.hand)
 		if live and clock > -0.75:
 			var x := clampf(clock, -0.75, whole()) * k
 			draw_line(at + Vector2(x, -12), at + Vector2(x, 56), Color("22201c"), 4)
 			draw_circle(at + Vector2(x, -14), 8, c if not mine or not on else Color("ffd23a"))
 
-	func _px(w: String, wide: float) -> int:
-		var px := 24
-		while px > 14 and Kit.bold.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide: px -= 1
+	func _px(w: String, wide: float, px := 24) -> int:
+		while px > ceili(14.0 / Kit.grown(Kit.bold)) and Kit.bold.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide: px -= 1
 		return px
 
 	func _them(c: Vector2) -> void:
