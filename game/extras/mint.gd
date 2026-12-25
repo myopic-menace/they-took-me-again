@@ -103,7 +103,7 @@ const VEX := {
 	"look": ["Captain Vex. First run. 1989. He's got a cape. I can see a CORNER of the cape.", "There's a sticker. \"PRESS HERE TO HEAR VEX.\" Through the PLASTIC. Nobody's ever pressed it. Nobody EVER will.", "His little hand's up against the window. He isn't waving. It's the packaging.", "The back says there's a secret compartment. It doesn't say what's IN it. It just says there's ONE."],
 	"shake": ["Something rattled. Something in there's LOOSE. Is it him? Is it an accessory? Is it his FOOT?", "I'm not shaking it. I'm holding it, and I'M shaking.", "It rattled twice. There are supposed to be THREE accessories.", "It's stopped rattling. That's WORSE."],
 	"light": ["I can see a shape. It's him, or it's the instructions.", "If I hold it up to the bulb, there's a shadow that isn't on the LIST.", "He's facing the wrong way. He was facing the RIGHT way.", "I can read some of the leaflet. Backwards. It says \"MAY\". May WHAT?"],
-	"smell": ["1989. It smells of 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running OUT."],
+	"smell": ["1989. It smells like 1989. Carpet, and hope.", "I've got my nose on the seal. I'm not opening it. This is just what LOVE looks like.", "It's changed. It's getting fainter. He's running OUT."],
 }
 const NEARLY := [
 	[["Norb", "I'm just resting my thumb on the flap."], ["Norb", "It's a thumb. It lives on my hand. It's allowed to rest."], ["Norb", "...NO."]],

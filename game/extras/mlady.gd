@@ -24,7 +24,7 @@ const FOLK := {
 	"Mrs. Hendershot": {"lines": [[2, "How's your mother, dear?"], [0, "They've moved the bus stop. Two feet. I've measured."], [1, "Well. There we are, then."], [0, "I had a cat that could open the fridge."], [2, "And what is it you DO all day?"], [1, "Mm."]]},
 	"Joyce": {"food": 0.11, "eyes": 0.15, "hat": 0.13, "lines": [[0, "I fix elevators. There's two in the county."], [2, "Your profile said \"seeker\". Of what?"], [1, "So."], [0, "People don't look at you in there. They look at the numbers."], [2, "Is that hat wool?"], [0, "One time I was stuck with a tuba player. Four hours."], [1, "Good fries."], [2, "What do you do on a Friday?"]]},
 	"Bernard": {"food": 0.1, "eyes": 0.12, "hat": 0.19, "lines": [[0, "I keep the lighthouse."], [1, "It's three hundred miles to the sea."], [0, "Not one ship. Not on my watch."], [2, "Are you a boat man?"], [1, "Hm. Fog."], [0, "The bulb's the size of a pig. I call him Leonard."], [2, "What do you do about gulls?"], [1, "Aye."]]},
-	"Philippa": {"food": 0.12, "eyes": 0.21, "hat": 0.12, "lines": [[0, "I nap for the county. We came third."], [2, "What pillow are you on?"], [0, "It's all in the ankles, people don't know that."], [1, "...Sorry. I was off there."], [2, "Do you snore, or do you whistle?"], [0, "I once slept through a parade. I was in it."], [1, "Zz."], [2, "How do you relax?"]]},
+	"Philippa": {"food": 0.12, "eyes": 0.21, "hat": 0.12, "lines": [[0, "I nap for the county. We came in third."], [2, "What pillow are you on?"], [0, "It's all in the ankles, people don't know that."], [1, "...Sorry. I was off there."], [2, "Do you snore, or do you whistle?"], [0, "I once slept through a parade. I was in it."], [1, "Zz."], [2, "How do you relax?"]]},
 	"Ozzie": {"food": 0.19, "eyes": 0.15, "hat": 0.14, "lines": [[0, "I cry at funerals. They pay me. It's a real job."], [2, "Have you had anybody go lately?"], [1, "..."], [0, "I did three on Saturday. I was dry by the last one. I used an onion."], [2, "What makes you laugh?"], [0, "I can't watch the weather. There's always somewhere it's raining."], [1, "Nice booth."], [2, "Would you want a big one, or just family?"]]},
 }
 const CLUB := {
@@ -197,7 +197,7 @@ func _steps() -> Array:
 				if not g.place.folk.has(q[0]): g.place.person(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In as well."]]),
+			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In too."]]),
 		"on": {
 			"@Wanda": func() -> void: await talk([["Wanda", "Soup's on the house if you ask her one question. That's my rule."]]),
 			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's WATCHING it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
@@ -209,7 +209,7 @@ func _steps() -> Array:
 	{"id": "ml_home", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.8, "goal": "Go in and tell Mom", "sub": "She's up. She's got the light on, and she's pretending to do the CROSSWORD.", "at": "@Mom", "need": ["ml_told"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "It's Friday next FRIDAY as well. I checked."]]),
+			await talk([["Norb", "It's Friday next FRIDAY too. I checked."]]),
 		"on": {"@Mom": func() -> void:
 			await talk([["Mom", "Well?"], ["Norb", "She did a cable for me. With her MOUTH. \"Wub, wub, wub, ting.\""], ["Mom", "That's lovely, hon."], ["Norb", "The \"ting\"'s the door."], ["Mom", "Is she your girlfriend?"], ["Norb", "No. She's my Friday."], ["Mom", "..."], ["Mom", "That's the best sort, honey."], ["Norb", "Did you look at the sky?"], ["Mom", "I looked every ten minutes. I wrote it down."], ["Norb", "...\"Seven ten. Dark. Seven twenty. Dark. Seven thirty. A plane, I waved.\""], ["Norb", "Mother. This is the best LOG I've ever read."]])
 			s.done("ml_told")},

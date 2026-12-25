@@ -35,7 +35,7 @@ const LIST := [
 			{"at": "dreamtoaster", "talk": [["Norb", "The toaster. It goes UP. That's all I need. I need UP. What's it set to?"]],
 				"ask": [["One", "Norb", "Barely warm. That's my whole SOCIAL life."], ["Three", "Norb", "Medium. Nobody's ever been hurt by MEDIUM."], ["\"Bagel\"", "Norb", "I don't know what \"bagel\" does. NOBODY knows what \"bagel\" does."]],
 				"then": [["Norb", "Three. Two. One. I REGRET THE HAT."], [null, "boom"]]}],
-		"wake": "DING.", "journal": "I was an inch tall. Mom still nearly tidied me."},
+		"wake": "DING.", "journal": "I was an inch tall. Mom nearly vacuumed me UP."},
 
 	{"id": "gnomes", "title": "The One With The Tenth Gnome", "goal": "Sit down by the fire", "sub": "There are nine of them, and ten logs' worth of quiet.",
 		"start": [["Norb", "Nine of them. Around a fire. And they've saved a SEAT."]],
@@ -55,7 +55,7 @@ const LIST := [
 				"then": [["Norb", "I love you. All of you. I talk to you more than I talk to people."], ["The Judge", "We know. We're on your HEAD."], ["The Judge", "The sentence is one gentle brush. Every Sunday."], ["Norb", "For how long?"], ["The Judge", "LIFE."]]}],
 		"wake": "Where's my lint roller? WHERE'S MY LINT ROLLER?", "journal": "Found guilty by twelve hats and a bucket. The bucket wept."},
 
-	{"id": "school", "title": "The One At The Reunion", "goal": "Find somebody you know", "sub": "It's the school gym. It still smells of dodgeball.",
+	{"id": "school", "title": "The One At The Reunion", "goal": "Find somebody you know", "sub": "It's the school gym. It still smells like dodgeball.",
 		"start": [["Norb", "Oh no. Oh, no. It's the GYM. And I'm in my PAJAMAS."]],
 		"stops": [
 			{"at": "dreamcrowd", "talk": [["Norb", "They're all mannequins. They've got name tags. \"HELLO. I'M DOING REALLY WELL.\""]]},

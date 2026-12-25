@@ -37,7 +37,7 @@ const CASES := [
 		"after": [["Ms. Quill", "And did he? The one who was making it up?"], ["Norb", "He needed one more than ANYBODY."], ["Ms. Quill", "..."], ["Ms. Quill", "I'll leave the poster up, then."], ["Norb", "The font IS wrong."], ["Ms. Quill", "Goodnight, Mr. Plunkett."]],
 		"truth": "Four people, five chairs, and a lemon cake. One of them was making it up. Then they came and took him. He's INSUFFERABLE now.", "end": "There are six chairs out on Tuesdays now. They only need five."},
 ]
-const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a FLOOR."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got BOOTS."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect COVER."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a biscuit he isn't EATING."]]
+const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a FLOOR."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got BOOTS."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect COVER."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a cookie he isn't EATING."]]
 
 
 static func steps(s_: Story) -> Array: return TookToo.new(s_)._steps()
@@ -377,7 +377,7 @@ func _floor(q: Array) -> void:
 		PRIS: [["Norb", "The waiting room. On the ship. What was the FLOOR like?"], [PRIS, "Carpet, dear! Wall to wall. A sort of plum. I took my shoes off."], ["Norb", "...It IS plum."]],
 		RON: [["Norb", "Did you see the waiting room? What was the floor like?"], [RON, "They sat me in there, while the bulb went in. Carpet. Good stuff. I wiped my boots. The fella with the arms said nobody ever does."]],
 		"Mo": [["Norb", "The waiting room. What was the floor like?"], [MAUREEN, "It's all I remember, love. Four minutes, and I never looked up. There was a little burn, by the door, in the shape of a boot."], ["Norb", "...I DID that one."]],
-		NEIL: [["Norb", "What was the floor like, Neil? In the waiting room?"], [NEIL, "The floor? It was... metal. Cold. Cold metal. With a sort of a... grille. And steam."], ["Norb", "Steam."], [NEIL, "Coming up. Through the grille."], [NEIL, "Would you like my biscuit?"]]}[q[0].substr(1)])
+		NEIL: [["Norb", "What was the floor like, Neil? In the waiting room?"], [NEIL, "The floor? It was... metal. Cold. Cold metal. With a sort of a... grille. And steam."], ["Norb", "Steam."], [NEIL, "Coming up. Through the grille."], [NEIL, "Would you like my cookie?"]]}[q[0].substr(1)])
 	Sound.play("clue", -6.0)
 	s.done(flag)
 
@@ -385,7 +385,7 @@ func _floor(q: Array) -> void:
 func _accuse() -> void:
 	for q: Array in TELL:
 		if not G.did("tt_f_" + q[1]):
-			g.bark("Not yet. I haven't got everybody's FLOOR.")
+			g.bark("Not yet. I don't have everybody's FLOOR.")
 			return
 	g.lock()
 	await say("Norb", "Ladies. Gentlemen. One of you has never been on that ship.")

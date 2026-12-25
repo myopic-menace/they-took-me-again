@@ -42,7 +42,7 @@ static func town(p: Place) -> void:
 	p.put("snowprints", 8.0, 40.8, 268, {"n": 7}, {"free": true})
 	p.put("snowprints", 60.6, 37.4, 92, {"n": 14}, {"free": true})
 	p.put("antlercow", 44.2, 36.9, 60, {}, u("antlercow", "Cow, in antlers", "She's got a red nose on. It lights up. She's looking at me like I'M the one."))
-	p.put("sack", 34.5, 62.6, 0, {}, u("wandasack", "Sack", "It smells of pie. It's a sack of PIE."))
+	p.put("sack", 34.5, 62.6, 0, {}, u("wandasack", "Sack", "It smells like pie. It's a sack of PIE."))
 	p.put("shhsign", 68.6, 36.6, 0, {}, u("shhsign", "A sign", "It lights up. It says SHHH. It's the loudest thing I've ever SEEN."))
 	p.put("gnome", 33.6, 36.5, 200, {"c": "8a4ac8"}, u("gnome10", "A new gnome", "Number ten. He's still got the sticker on."))
 	p.spots.merge({"porch": Vector3(12.4, 0, 35.2), "hearthside": Vector3(12.5, 0, 29.6), "doorway": Vector3(14.4, 0, 31.4)}, true)

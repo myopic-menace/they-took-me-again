@@ -9,19 +9,19 @@ class_name Pace
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
 	"golden", "birds", "line", "gator", "concon", "knock", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "midnight", "missed", "swapmeet", "airport",
-	"room6", "reserved", "tuesday", "drivein", "rumble",
+	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
+	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
-	"forecast", "notreal", "brim", "clocks", "knows", "tenderwar", "holdthis", "contest", "hoa", "crow", "shapes",
-	"butter", "geese", "guess", "ohio", "wheel", "spook",
-	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
+	"forecast", "notreal", "brim", "clocks", "knows", "holdthis", "hoa", "crow",
+	"butter", "guess", "wheel",
+	"el3", "geese", "human", "vote", "diploma", "spook", "lane89", "goose", "record", "ohio", "carton", "contest", "postcard", "shapes", "todd", "lost", "tenderwar", "smallstep", "rustle", "socks"]
 ## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.
 const ROOM := [3, 3, 5, 6, 7, 7, 7, 10]
 const FRESH := 3 # a new chapter brings at least this many of its own
 const HERE := 2 # and somewhere new has this many that start there
 const MARKS := 6 # how many of them have a marker over them
 const GAP := 100.0 # seconds from one piece of news to the next, at least
-const QUIET := 5.0 # and it doesn't talk over anybody
+const QUIET := 20.0 # and it waits for a real gap, so that notices don't come one on top of another
 
 ## What isn't in extras/, and has to be told some time.
 const NEWS := {

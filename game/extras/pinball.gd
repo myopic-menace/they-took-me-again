@@ -370,7 +370,7 @@ class Table extends Mini:
 					ufo.fill(false)
 					cat[1] = true
 					add(5000, Vector2(230, 280))
-					said = "U, F, O. The cat's watching the right side as well."
+					said = "U, F, O. The cat's watching the right side too."
 					noise("good")
 		if p.x < 40.0 and (b.p.y - 195.0) * (p.y - 195.0) < 0.0: # past the car
 			spin = 1.2

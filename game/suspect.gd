@@ -70,7 +70,7 @@ func _glove() -> void:
 
 func _car() -> void:
 	if G.did("bp_car"):
-		g.bark("It smells of tuna, and pine, and somewhere ELSE.")
+		g.bark("It smells like tuna, and pine, and somewhere ELSE.")
 		return
 	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
 	_found("bp_car")
