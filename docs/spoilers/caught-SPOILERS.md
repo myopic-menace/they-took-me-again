@@ -8,5 +8,5 @@ In chapter two Plorb says what the trust falls are for: "It's for next time. One
 - On Experiment Two, under "Caught by", he put his own name, in pencil. He asks Norb to close his eyes and fall backward, and he goes to stand somewhere else, with the clipboard.
 - The three answers all lead to the fall. It can't go wrong. The screen's dark, and whoever catches him isn't named until it's light.
 - It's Dad. He says he was going by for milk. He's got the solder in his hand. Plorb had asked if he could spare four seconds, and he'd said he owed a few more than that.
-- Plorb rubs out his own name and writes the highest mark they have. It says DAD.
+- Plorb erases his own name and writes the highest mark they have. It says DAD.
 - Dad gets the milk. Norb goes with him, this time.

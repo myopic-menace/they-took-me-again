@@ -665,7 +665,7 @@ static func use(s: Story, id: String) -> bool:
 		g.place.remove(id)
 		await _say(s, [["Norb", d.clues[why(now())][i][1]]])
 		if list("found").size() >= 2:
-			await _say(s, [["Norb", ["I know what this is. I KNOW what this is.", "Oh. OH. It all fits. It fits like a SMALL SHOE.", "That's both of them. I've got the TRUTH. I'm going to go and STAND next to it."][d.name.length() % 3]]])
+			await _say(s, [["Norb", ["I know what this is. I KNOW what this is.", "Oh. OH. It all fits. It fits like a SMALL SHOE.", "That's both of them. I've got the TRUTH. I'm going to go and STAND next to it.", "Of COURSE. I said it on the first day. I said it to a pigeon.", "Well. Now I know. I've got to work out what to do with my FACE."][d.name.length() % 5]]])
 			g.ui.toast(d.name, "You know what's going on now. Go back and say so, %s." % d.where, UI.GREEN)
 		else: g.ui.toast("One more thing like that", _look(), UI.AMBER)
 		G.save()
@@ -687,7 +687,7 @@ static func use(s: Story, id: String) -> bool:
 				g.ui.toast("What's this about?", _look(), UI.AMBER)
 				return true
 			if i >= 2 + int(known): return true # not now
-			await _say(s, [["Norb", ["Right. That's settled. I'll see how it TAKES it.", "That's my decision. I've made it. It's OUT there now.", "I've SAID it. Out loud. In a STREET."][(d.name.length() + i) % 3]]])
+			await _say(s, [["Norb", ["Right. That's settled. I'll see how it TAKES it.", "That's my decision. I've made it. It's OUT there now.", "I've SAID it. Out loud. In a STREET.", "There. I'd like it noted that I was CALM.", "Somebody had to say something. I had the hat for it."][(d.name.length() + i) % 5]]])
 			_answer(i)
 			if i == 2: g.ui.toast("The truth", "Give it a while, and see what comes of it.", UI.GREEN)
 		2:
@@ -742,7 +742,7 @@ static func hello(s: Story, who: String) -> bool:
 			var q: Array = ALL[id].gossip[i]
 			if q[0] == who and "%s%d" % [id, i] not in list("said") and (i == 0 or part() == 1 or box().get("seen", false)):
 				list("said").append("%s%d" % [id, i])
-				await s.g.talk([q, ["Norb", ["I'm LOOKING into it.", "I'm on it. I've been on it since I SAW it.", "Don't touch it. Don't even THINK at it."][(id.length() + i) % 3]]])
+				await s.g.talk([q, ["Norb", ["I'm LOOKING into it.", "I'm on it. I've been on it since I SAW it.", "Don't touch it. Don't even THINK at it.", "Leave it with me. I've got a pencil.", "I'm giving it my full attention. It's giving me none."][(id.length() + i) % 5]]])
 				return true
 	for t: String in list("tell"):
 		var id := t.get_slice(":", 0)

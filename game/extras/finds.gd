@@ -359,7 +359,7 @@ class Door extends Mini:
 				stung = 1.3
 				back = false
 				Sound.play("bad")
-				say(["\"Can I help you?\" I'm inspecting this door. It's a GOOD door.", "I told them I was TIRED. So I was leaning. On my ear.", "\"You again.\" Yes. Me again. DOOR again."][(caught - 1) % 3])
+				say(["\"Can I help you?\" I'm inspecting this door. It's a GOOD door.", "I told them I was TIRED. So I was leaning. On my ear.", "\"You again.\" Yes. Me again. DOOR again.", "I said I was measuring. They said, \"With your FACE?\"", "I waved through the glass. I kept waving. I waved all the way down the STREET."][(caught - 1) % 5])
 			elif kind == "cat" and not petted and absf(x) < 0.7 and lean > 0.8:
 				petted = true
 				got += 0.35

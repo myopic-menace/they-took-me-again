@@ -116,13 +116,58 @@ const WHO := {
 	"Gus": ["Was at {at}. {who} was there. Had a pretzel.", "Out in the field. By myself. Forty seven cows'll tell you. ...Forty six.",
 		"Ayup. That was me.", "Nope. ...Had me wondering, though."],
 }
+## And other ways of saying the same four things, so the next case doesn't sound like the last one.
+const MORE := {
+	"Mom": [["I was at {at}, hon. With {who}. We only meant to stay a minute.", "Out, sweetie! At {at}. With {who}. I wore the good earrings."],
+		["I was right here, hon. I had a bath, and I had a think. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
+		["Well, you got there, hon. I left you a casserole for when you did.", "I nearly told you at breakfast. You were enjoying your eggs."],
+		["It wasn't me, sweetie. Did you try asking nicely? ...You did? Well. Ask somebody else nicely.", "Me? No, hon. I'd have used the good tape."]],
+	"Mrs. Hendershot": [["{at}. With {who}. We arrived at ten past. I left first. I like to see who stays.", "I was at {at}, dear, with {who}. I've got a receipt, and I've got a sketch."],
+		["I was at my post, dear. Alone. That's how a post works.", "At home. I saw everybody. Nobody saw me. I can see how that sounds."],
+		["I left you three clues, dear. I thought two was a bit mean.", "I've had that in the logbook since Tuesday. I was waiting for you to ask."],
+		["You'll want to turn back a page, Norbert. And say sorry, while you're there.", "I was watching YOU, dear. That's MY alibi."]],
+	"Ms. Quill": [["{at}, with {who}. I can give you the hours, Mr. Plunkett, and the exact shelf.", "I was at {at} with {who}. There was some light conversation. I put a stop to it."],
+		["I was at home, re-reading the ending. One doesn't bring company to an ending.", "By myself, Mr. Plunkett. It was wonderfully quiet. That's all I can prove."],
+		["Correct. You may keep your library card for another month.", "You worked that out from the evidence? In order? ...I've underestimated you."],
+		["I'm afraid you've misfiled me, Mr. Plunkett.", "No. But I did enjoy being suspected. It's been a slow week."]],
+	"Kiran": [["I was at {at}, man. With {who}. We, like, lost track of time? It was eight thirty.", "{at}, dude. With {who}. It was meant to be a quick thing."],
+		["I was home, man. I fell asleep on a keyboard. I've still got the space bar on my face.", "Just me, dude. I was untangling something. I don't want to talk about what."],
+		["How did you KNOW? Was it my face? It's always my face.", "Yeah. That was me. I was going to put it back, and then it got, like, famous."],
+		["No, man. I can't even take a free pen.", "It wasn't me, dude. But now I feel like it was. Is that a thing?"]],
+	"Wanda": [["{at}, sugar. With {who}. I even sat down.", "I was at {at} with {who}, hon. I got as far as taking my apron off."],
+		["I was soaking my feet, sugar. That's not a thing you invite people to.", "Counting the tips, hon. On my own. It didn't take long."],
+		["Well, look at you. Sit down. Pie's on the house. So's the confession.", "Took you long enough, sugar. I'd nearly started dropping hints in the gravy."],
+		["Not me, hon. I've got enough on my plate, and everybody else's.", "Sugar, if I'd done it, there'd be a doily under it."]],
+	"Dot": [["{at}, with {who}. I left when it got friendly.", "I was at {at}. {who} saw me. Ask them how my night was. I wasn't listening."],
+		["Home. Lights off. In case somebody knocked.", "By myself. That's the good kind."],
+		["Fine. You got me. You still owe me for the jerky.", "Yep. I'd do it again. It'd be neater."],
+		["Wrong. That's two dollars.", "Nope. I'd have charged for it."]],
+	"Regular Steve": [["I WAS AT {at}, WITH {who}. I SAID \"HOW ABOUT THIS WEATHER\". IT WENT VERY WELL.", "I WAS AT {at} WITH {who}. I STOOD THE CORRECT DISTANCE AWAY."],
+		["I WAS AT HOME, WATCHING THE OVEN. IT WAS NOT ON.", "I WAS ALONE. I PRACTICED SITTING. I HAVE NO WITNESSES. I HAVE A CHAIR."],
+		["YES. I FOLLOWED A FEELING. NOBODY TOLD ME THEY COULD GO THAT FAR.", "YOU HAVE SOLVED ME. SHOULD I LIE DOWN, OR IS THAT FOR SOMETHING ELSE?"],
+		["IT WAS NOT I. BUT THANK YOU FOR THINKING OF ME.", "NO. I ONLY DO CRIMES BY ACCIDENT, AND I WRITE THEM DOWN."]],
+	"Brad": [["{at}, with {who}. I'm in the background of, like, nine people's photos.", "I was at {at} with {who}, okay? They didn't ask for a selfie. I offered."],
+		["Home. By myself. Reading comments. Don't make me say which ones.", "Nowhere. I was doing a digital detox. I posted about it."],
+		["Okay, it was me, but you can't prove I was being NICE.", "How'd you... whatever. Lucky guess, Norb. ...It was a really good guess."],
+		["Wow. WOW. I'm going to make a video about this. It's going to be short, because I didn't do it.", "It wasn't me. I'd have put a watermark on it."]],
+	"Gus": [["{at}. With {who}. Didn't say much. Neither did I.", "Went to {at} with {who}. Wore the other overalls."],
+		["Home. Sat on the step till it was dark. Then I sat there in the dark.", "On my own. Fixed a gate. Gate'll tell you."],
+		["Yep. Wondered when you'd be by.", "Was me. Felt like it needed doing."],
+		["Wasn't me. Would've been, if I'd thought of it.", "Nope. I was up at four, though. If that's any use."]],
+}
 const SPOTS := ["the lanes", "the diner", "the duck pond", "Circuit Barn", "the library", "the gas station", "the bus stop", "Spoon Lane, looking at a hole"]
 ## Where they stand when the town's put out without them.
 const STANDS := {"Regular Steve": [47.4, 35.0, 0], "Brad": [96.0, 32.6, 0], "Gus": [94.4, 31.4, 90]}
+const ASKS := ["Where were you last night? And who SAW you?", "Routine questions. Where were you, last night? Roughly? To the MINUTE?", "I'm asking everybody. I'm asking you FIRST. Where were you last night?", "Don't be nervous. I've got a NOTEBOOK. Where were you last night?",
+	"Last night. In your own words. I'll put them in better ones.", "This won't take long. It'll take as long as you were out last night. Where WERE you?", "It's about last night. You don't have to tell me. I'll just write down that you didn't.", "I'm going to say a time, and you say a place. Last night.",
+	"You're not a suspect. Nobody's a suspect. Where were you last night?", "I like to ask it casually. So. Last night, huh?"]
 ## Why somebody who didn't do it hasn't got an alibi either.
 const SECRETS := ["I was at a dance class. I'm the one who holds the coats. Don't tell anybody.", "I was in the car, singing. For two hours. I did the high part.", "I was practicing my signature. In case.",
 	"I went to the drive-in, and I cried at the snack ad.", "I was learning to whistle. I'm nearly there. Don't make me show you.", "I was at home, writing a poem. It's about soup. It isn't FINISHED.",
-	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past."]
+	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past.",
+	"I was getting a haircut. I didn't like it. This is the second one.", "I was at the pond. I read to the ducks. We're on chapter four.", "I was lost. I was one street from home. I'd rather it didn't get around.",
+	"I was at the drugstore, reading all the birthday cards. I had something in my eye.", "I was asleep by seven. On a FRIDAY.", "I was driving around with a cake on the seat. I'd put the seat belt on it. I ate it in the end.",
+	"I was learning to juggle. That's where the eggs went.", "I was calling a radio show. I hung up. I called back to say sorry."]
 ## When it wasn't anybody. [what it was, how he knows, what the Sheriff says]
 const NOBODY := [
 	["THE GOOSE", "Nobody fits. NOBODY. So who's got no shoes, no sleeves, and no friends? ...He's looking right at me. He's not even SORRY.", "I'm not arresting him, son. You arrest him."],
@@ -316,7 +361,7 @@ static func open(s: Story) -> void:
 	var q: Array = l[rng.randi() % l.size()]
 	start(q[0], deal(q[0], level(), solved() >= 3 and rng.randi() % 7 == 0, rng))
 	Sound.play("paper")
-	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT."][rng.randi() % 5]]])
+	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT.", "Give me an hour, and a clean pencil.", "I've got a theory already. It's wrong, but it's a START.", "That's how it always begins. Something small, on a Tuesday."][rng.randi() % 8]]])
 	s.people(G.place)
 	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. %s opens the notebook." % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
 	G.save()
@@ -350,14 +395,20 @@ static func use(s: Story, id: String) -> void:
 
 
 ## What somebody says about last night, the way they'd say it.
+## The same all through one case, and different in the next.
+static func _says(who: String, i: int) -> String:
+	var l: Array = [WHO[who][i]] + MORE[who][i]
+	return l[(solved() + int(G.petty.get("gone", 0)) + WHO.keys().find(who)) % l.size()]
+
+
 static func alibi(c: Dictionary, who: String) -> String:
 	var q: Array = c.says[who]
-	if q[0] == "": return WHO[who][1]
+	if q[0] == "": return _says(who, 1)
 	var up := who == "Regular Steve"
 	var at: String = q[0].to_upper() if up else q[0]
 	var with := " and ".join((q[1] as Array).map(func(w: String) -> String: return "Barb" if w == "Mom" and who != "Norb" else w))
 	if up: with = with.to_upper()
-	var t: String = WHO[who][0].format({"at": at, "who": with})
+	var t: String = _says(who, 0).format({"at": at, "who": with})
 	if (q[1] as Array).size() > 1: t = t.replace(" WAS ALSO", " WERE ALSO").replace("WE WERE BOTH", "WE WERE ALL").replace(" was there", " were there")
 	return t[0].to_upper() + t.substr(1)
 
@@ -367,7 +418,7 @@ static func _ask(s: Story, who: String) -> void:
 	var c: Dictionary = G.petty.now
 	g.face(g.place.folk[who], g.norb)
 	g.face(g.norb, g.place.folk[who])
-	await s._case_talk([["Norb", ["Where were you last night? And who SAW you?", "Routine questions. Where were you, last night? Roughly? To the MINUTE?", "I'm asking everybody. I'm asking you FIRST. Where were you last night?", "Don't be nervous. I've got a NOTEBOOK. Where were you last night?"][c.met.size() % 4]], [who, alibi(c, who)]])
+	await s._case_talk([["Norb", Fresh.of(ASKS)], [who, alibi(c, who)]])
 	c.met.append(who)
 	var notes: Array = []
 	for k: String in SIGNS: notes.append(SIGNS[k][int(c.signs[who][k])][0])
@@ -410,7 +461,7 @@ static func name_(s: Story, who: String) -> void:
 		c.wrong = int(c.wrong) + 1
 		if who == NOBODY_FITS: await s._case_talk([["Norb", "It wasn't ANY of them. It was somebody we've never even MET."], ["Sheriff Buckley", "It wasn't, son. It was somebody on that list."]])
 		else:
-			await s._case_talk([["Norb", "It was %s. I'd stake my HAT on it." % ("my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][3]], [null, "tick"], ["Norb", "..."]])
+			await s._case_talk([["Norb", "It was %s. I'd stake my HAT on it." % ("my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 3)], [null, "tick"], ["Norb", "..."]])
 			if who not in c.out: c.out.append(who)
 		if int(c.wrong) < 2:
 			await s._case_talk([["Sheriff Buckley", "You get one more, son. Then I've got to send out apology casseroles."]])
@@ -427,10 +478,10 @@ static func name_(s: Story, who: String) -> void:
 		var n: Array = NOBODY[int(c.nobody)]
 		await s._case_talk([["Norb", n[1]], ["Norb", "It was %s." % n[0]], ["Sheriff Buckley", n[2]]])
 	else:
-		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][2]], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
+		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 2)], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
 		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ASK."]]
 		await s._case_talk(l)
-	await s._case_talk([["Sheriff Buckley", ["Well, that's one less.", "Good work, son. Don't tell anybody I said so.", "I'll have a stern word. ...I'll have a word.", "Huh. I had it down as gas."][solved() % 4]]])
+	await s._case_talk([["Sheriff Buckley", ["Well, that's one less.", "Good work, son. Don't tell anybody I said so.", "I'll have a stern word. ...I'll have a word.", "Huh. I had it down as gas.", "I'll stamp it. I don't get to use the stamp much.", "That's the nicest crime we've had all month.", "Drawer's lighter already. I can feel it.", "I'll let them off with a wave.", "You want the pencil back in the cup, son. ...Thank you.", "I'll tell the mayor. He won't say anything."][solved() % 10]]])
 	var had := rank()
 	var first := int(c.wrong) == 0
 	G.petty.solved = solved() + 1

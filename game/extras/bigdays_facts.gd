@@ -105,7 +105,7 @@ const FACTS := [
 	["lk_room", "Houdini could do it in a milk can. He had help. I've got the help. I need the CAN."],
 	["lk_room", "Red ink disappears under red light. That's why I don't trust ROSES."],
 	["lk_room", "Somebody's watching on a camera. That's not a theory. They told us at the DESK."],
-	["lk_room", "There's always one man who tries to lift the rug. It's ME. There's never anything under the rug. That's what I'd want me to THINK."],
+	["lk_room", "There's always one man who lifts the rug. It's ME. There's never anything under it. That's what I'd want me to THINK."],
 	["lk_room", "Every clue's in the room. That's more than you can say for OUTSIDE."],
 	["@Tasha", "A locksmith knows it's easy, Tasha. You have to look like it's HARD, or nobody pays."],
 	# Quiz Night
