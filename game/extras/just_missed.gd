@@ -37,4 +37,4 @@ const FACTS := ["If two people are lost, and they both go looking, it takes twic
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb": return
-	if int(G.cases.get("missed", 0)) == 4 and not p.folk.has(MAN): p.person(MAN, 94.6, 31.6, 60)
+	if int(G.cases.get("missed", 0)) == 4 and not p.folk.has(MAN): p.person(MAN, 96.6, 32.2, 20)

@@ -174,7 +174,7 @@ class Key extends Mini:
 		if stop > 0.0:
 			stop -= dt
 			if stop <= 0.0:
-				Sound.play("snore", -8.0)
+				Sound.play("sleep", -8.0)
 				_say("...There he goes. HAAAAH.")
 		else:
 			var was := phase
@@ -183,7 +183,7 @@ class Key extends Mini:
 				stops += 1
 				stop = 2.2 if stops == 1 else 3.2
 				_say("He's STOPPED. Hold it. HOLD it.", stop)
-			elif fmod(was, TAU) > fmod(phase, TAU): Sound.play("snore", -14.0)
+			elif fmod(was, TAU) > fmod(phase, TAU): Sound.play("sleep", -14.0)
 		him_ = 0.5 - cos(phase) * 0.5
 		me = clampf(me + (0.86 if CoverGames.holding() else -0.86) * dt * (1.0 + up * 0.2), 0.0, 1.0)
 		if t < 2.2: return

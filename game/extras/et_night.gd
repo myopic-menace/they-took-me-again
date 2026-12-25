@@ -90,7 +90,7 @@ class Pool:
 		"shut": "Shut till three. I can hear one ball rolling. It's been rolling since I GOT here.", "poor": "You're $%d short, kid.",
 		"quiet": "Let me set the table, kid. You can't rush a table.",
 		"verbs": {"et_table": "Try Chalky's table", "et_cues": "Look at the cues", "et_photo": "Look at the photograph"}}
-	const HELLO := [["Chalky", "You play?"], ["Norb", "I've played it on a COMPUTER."], ["Chalky", "What's it like?"], ["Norb", "There's no chalk."], ["Chalky", "Then you haven't played it."], ["Norb", "It's only ANGLES. Everything's angles. I've got a wall of them at home, with string on."], ["Chalky", "Ha! All right, String. I'll set one up, you knock it down."]]
+	const HELLO := [["Chalky", "You play?"], ["Norb", "I've played it on a COMPUTER."], ["Chalky", "What's it like?"], ["Norb", "There's no chalk."], ["Chalky", "Then you haven't played it."], ["Norb", "It's only ANGLES. Everything's angles. I've got a wall of them at home, with string."], ["Chalky", "Ha! All right, String. I'll set one up, you knock it down."]]
 	const TALK := [
 		[["Chalky", "I lost this place once. In a game."], ["Norb", "How did you get it BACK?"], ["Chalky", "The fella took one look at the roof, and he gave it back the same night."]],
 		[["Norb", "Who's the best you've ever SEEN?"], ["Chalky", "A lady in a raincoat. Came in one night, ran nine tables, had half a ginger ale, and went home."], ["Norb", "...What was her NAME?"], ["Chalky", "Didn't say. She paid in quarters."], ["Norb", "..."], ["Norb", "QUARTERS. That's somebody with a LAUNDRY schedule."]],

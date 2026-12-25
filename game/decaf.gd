@@ -144,16 +144,22 @@ func steps() -> Array:
 		"on": {"@Wanda": _wanda,
 			"dc_sacks": func() -> void: await talk([["Norb", "\"SLEEPY JOE'S. HALF PRICE.\" There's little writing. There's ALWAYS little writing. \"DECAFFEINATED.\""], ["Norb", "...Who DOES that?"]])}}),
 
-	_step({"id": "dc_siege", "back": "diner", "hour": 6.3, "goal": "Hold the door", "sub": "", "at": "dinerdoor", "need": ["dc_held"], "verbs": {"dinerdoor": "Nail it back up"},
+	_step({"id": "dc_siege", "back": "diner", "hour": 6.3, "goal": "Find out what they're dreaming", "sub": "They're all in here, and they're all TALKING. The Sheriff's the loudest.", "at": _next_said, "need": ["dc_held"], "hints": func() -> String: return "%s: listen" % Controls.key("use"),
 		"cast": func() -> void:
 			_props()
-			_put("Wanda", 12.4, 56.8, 0),
-		"again": func() -> void: _siege(),
+			_put("Wanda", 12.4, 56.8, 0)
+			for q: Array in SAID:
+				var at := g.place.nearest_free(Vector3(q[1], 0, q[2]))
+				_put(q[0], at.x, at.z, q[3], "shamble"),
 		"run": func() -> void:
-			_siege()
-			Sound.music("decaf"),
-		"on": {"dinerdoor": func() -> void: night.nail(),
-			"dc_pot_in": func() -> void: night.fill("dc_pot_in", true)}}),
+			if night: night.stop()
+			night = null
+			said = 0
+			quiet = 0.0
+			Sound.music("decaf")
+			await talk([[null, "door"], ["Norb", "They're IN! They're all IN! They're..."], ["Norb", "..."], ["Norb", "They've gone to their usual SEATS."], ["Wanda", "The urn wants a minute and a half, hon. Don't wake them till there's something to give them."], ["Norb", "They're talking. Every one of them. ...It's all the same CONVERSATION."]]),
+		"tick": func(dt: float) -> void: if g.busy == 0: quiet += dt,
+		"on": _said_uses()}),
 
 	_step({"id": "dc_rain", "spot": "square2", "turn": 200.0, "hour": 6.8, "goal": "Hook the urn up to the hydrant", "sub": "Forty gallons. One town. One HOSE.", "at": "dc_urn", "need": ["dc_poured"],
 		"cast": func() -> void:
@@ -171,7 +177,7 @@ func steps() -> Array:
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
 				await g.ui.title("THIS IS HOW YOU MISSED BREAKFAST", "It Was Eggs.", 2.8)
-			for id: String in ["dc_urn", "dc_kit", "dc_sacks", "dc_pot_in"]: g.place.remove(id)
+			for id: String in ["dc_urn", "dc_kit", "dc_sacks"]: g.place.remove(id)
 			for i in 13: g.place.remove("dc_pot%d" % i)
 			g.loose()
 			s.come_back()})]
@@ -188,8 +194,6 @@ func _props() -> void:
 		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end YET. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
 	if id in ["dc_beans", "dc_siege"] and not p.things.has("dc_sacks"):
 		p.put("dc_sacks", 16.4, 57.2, 0, {}, Places.u("dc_sacks", "Sacks of beans", "Decaf. Forty pounds of it. It smells of NOTHING."))
-	if id == "dc_siege" and not p.things.has("dc_pot_in"):
-		p.put("dc_pot", 20.0, 58.4, 0, {}, Places.u("dc_pot_in", "The good pot", "", {"reach": 1.5}))
 	if id == "dc_rain" and not p.things.has("dc_urn"):
 		p.put("dc_urn", 85.8, 65.6, 0, {}, Places.u("dc_urn", "The big urn", "", {"reach": 1.9}))
 	p._mark_paths()
@@ -232,22 +236,75 @@ func _wanda() -> void:
 	s.done("dc_brew")
 
 
-func _siege() -> void:
-	_fresh(8)
-	night.door = "dinerdoor"
-	night.boards = 8
-	night.left = 8.0 if g.robot else 90.0
-	night.lock_door(true)
-	night.rate = 2.6
-	night.most = 16
-	night.around = [Vector3(4.0, 0, 67.0), Vector3(26.0, 0, 67.0), Vector3(15.0, 0, 70.0), Vector3(32.0, 0, 66.0)]
-	night.know = true
-	night.hud.what = "THE URN"
-	night.held = func() -> void:
-		night.lock_door(false)
-		await talk([[null, "ding"], ["Wanda", "It's DONE! Norb! Out the back!"], ["Norb", "Is there a BACK?"], ["Wanda", "There's a hatch! For the pies!"]])
-		await g.ui.fade(1.0, 0.5)
-		s.done("dc_held")
+## One long sentence, and each of them has a bit of it: [who, where, which way they're facing, what they say, what he makes of it].
+## Whoever comes next is in what they say. If he can't tell who that is, the arrow can, after a while.
+const SAID := [["Sheriff Buckley", 14.6, 58.9, 60, [["Sheriff Buckley", "Zzz... places... everybody, places... Ida... is he on the step?"], ["Norb", "Is WHO on the step?"]]],
+	["Mrs. Hendershot", 16.4, 61.9, 200, [["Mrs. Hendershot", "Zzz... he's at the gate, dear... he's tying his shoe... Would the curtain please stop breathing..."], ["Norb", "I tie my shoe at the gate. It's a good gate for it. ...What CURTAIN?"]]],
+	["Gus", 20.4, 58.7, 300, [["Gus", "Zzz... I'm a curtain... I'm doin' my best... who's got the string..."], ["Norb", "He's standing very STILL. He's better at it than some curtains."]]],
+	["Dot", 11.4, 59.0, 90, [["Dot", "Zzz... I've got the string, hon... there's two hundred on it... I'm not letting go till Carl's done counting..."], ["Norb", "Two hundred WHAT?"]]],
+	["Carl", 18.2, 58.4, 180, [["Carl", "Zzz... thirty two... thirty three... it's a lot to light... would somebody tell the bro to get off his phone..."], ["Norb", "They're all hiding. In the dark. They're waiting for some poor MAN."]]],
+	["Brad", 13.4, 61.2, 120, [["Brad", "Zzz... I'm not filming, bro... I'm on the light switch... she said no talking... she's got a FINGER up..."], ["Norb", "I know that finger. I've had that finger since second grade."]]],
+	["Ms. Quill", 17.6, 60.4, 270, [["Ms. Quill", "Zzz... shhh... not until we hear the door... Kiran... has he left the basement?"], ["Norb", "He lives in a BASEMENT? They're going to jump out at a man who lives in a..."]]],
+	["Kiran", 15.4, 60.4, 0, [["Kiran", "Zzz... he never leaves, man... he's never going to... wait... wait..."], ["Kiran", "...He's LEFT."]]]]
+var said := 0 # how far through it he is
+var quiet := 0.0 # since the last of it
+
+
+func _next_said() -> String: return "@" + SAID[said][0] if said < SAID.size() and (said == 0 or quiet > 9.0 or g.robot) else ""
+
+
+func _said_uses() -> Dictionary:
+	var d := {}
+	for i in SAID.size(): d["@" + SAID[i][0]] = _listen.bind(i)
+	return d
+
+
+func _listen(i: int) -> void:
+	if said >= SAID.size(): return
+	if i != said:
+		quiet += 4.0
+		var who: String = SAID[i][0]
+		await talk([[who, Fresh.of(["Zzz... is it me yet...", "Zzz... not my turn...", "Zzz... I go after somebody..."]) if i > said else "Zzz... I've done mine..."]])
+		return
+	await talk(SAID[i][4])
+	said += 1
+	quiet = 0.0
+	if said < SAID.size():
+		var l: Array = SAID[i][4][0]
+		s.now["sub"] = "%s: \"%s\"" % [SAID[i][0], str(l[1]).trim_prefix("Zzz... ").trim_suffix("...")]
+		g.ui.goal(s.now.goal, s.now.sub)
+		return
+	await _leap()
+
+
+## They've been practicing it since midnight, and they do it for him, with their eyes shut.
+func _leap() -> void:
+	g.lock()
+	g.ui.goal("", "")
+	await g.walk(g.norb, Vector3(15.2, 0, 61.6), 2.2)
+	Sound.play("ding")
+	await say("Norb", "That was the door. I only LEANED on it.")
+	Sound.play("thump")
+	g.ui.fade(0.55, 0.15)
+	for q: Array in SAID:
+		var p: Person = g.place.folk[q[0]]
+		p.face_to(g.norb.position)
+		p.pose = "cower"
+	await g.wait(1.0)
+	await say("Norb", "They've all got DOWN. All at once. Wanda? What are they DOING?")
+	await say("Sheriff Buckley", "Zzz... not yet... not yet... NOW...")
+	g.ui.fade(0.0, 0.1)
+	g.stage.shake = 0.4
+	for q: Array in SAID: g.place.folk[q[0]].pose = "cheer"
+	Sound.play("pop")
+	await say("Everybody", "SUR...")
+	Sound.play("ding")
+	await g.wait(0.6)
+	for q: Array in SAID: g.place.folk[q[0]].pose = "shamble"
+	await talk([["Wanda", "That's the urn! It's DONE!"], ["Norb", "SUR? Sur WHAT? They never finished it!"], ["Norb", "...SURRENDER. They were going to tell him to SURRENDER."], ["Wanda", "..."], ["Wanda", "That'll be it, hon. Help me with this. It goes out the back."], ["Norb", "Is there a BACK?"], ["Wanda", "There's a hatch. For the pies."]])
+	g.loose()
+	await g.ui.fade(1.0, 0.5)
+	s.done("dc_held")
 
 
 func _rain() -> void:
@@ -286,10 +343,10 @@ func _rain() -> void:
 	await say("Ms. Quill", "Book club.")
 	await say("Dot", "Bowling.")
 	await say("Sheriff Buckley", "Swamp gas.")
-	await say("Norb", "ONE of those isn't true. And you all talk in your SLEEP. I've got it on my hand. \"Get down. He's on the step. Not YET, Dale.\"")
+	await say("Norb", "ONE of those isn't true. And you all talk in your SLEEP. I've got it on my hand. \"Is he on the step? Not yet. NOW.\"")
 	await say("Mrs. Hendershot", "That's a very old lullaby, dear.")
-	await say("Norb", "What's \"Not yet, Dale\"?")
-	await say("Sheriff Buckley", "It's just something people say to me, son.")
+	await say("Norb", "Who's the man in the BASEMENT?")
+	await say("Sheriff Buckley", "...It's a very sad lullaby, son.")
 	g.hush()
 	f.queue_free()
 	g.loose()

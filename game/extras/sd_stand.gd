@@ -10,12 +10,15 @@ const SIDE := {"id": "sd_stand", "n": 5, "title": "A Stand For A Stand", "sticke
 	"lead": "They've shut down a lemonade stand. A man came, with a CLIPBOARD. The owner's eight. He's under the table, and he isn't coming out.",
 	"truth": "Nobody ever needed a permit. They needed somebody to read down as far as the VERB."}
 const KID := "Some Kid"
+const MAN := "Man With A Clipboard"
+const NAMES := {MAN: "c8c0a0"}
+const LOOKS := {MAN: {"skin": "e0b898", "hair": "8a7a5a", "hair_style": "short", "glasses": "3a3a3a", "top": "b8b090", "tie": "6a5a3a", "legs": "7a7058", "tall": 1.04, "wide": 0.9}}
 const FACTS := ["There's more small print in the world than big print. It just doesn't make a FUSS.", "The first lemonade was for sailors. The second one was for PROFIT.", "A permit's just a note from your mom, but from the CITY."]
 const AT := [-13.0, 43.0]
 
 const WHO := {
 	"Roberta": {"id": "hall", "where": "City Hall", "form": "Form 12-B", "word": "STAND", "print": "\"Form 12-B. For any stand. That is, anything that folks stand at.\"",
-		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B, hon. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you SIGN it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's WRONG with it?"], ["Roberta", "That's what they'd be clearing."]],
+		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you SIGN it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's WRONG with it?"], ["Roberta", "That's what they'd be clearing."]],
 		"can": ["Make the table shorter", "Put out a CHAIR", "Move it next door"], "right": 1,
 		"no": ["Then they'd stoop, hon. Stooping's still standing. It's just sadder.", "", "Then next door needs a permit. And they've only just painted."],
 		"yes": [["Norb", "What if there's a CHAIR?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be SITTING."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},
@@ -161,11 +164,180 @@ static func _open(s: Story) -> void:
 	g.hush()
 	g.loose()
 	sub()["said"] = i
-	await g.talk(TOLD[i] + [[KID, "Why'd you help me?"], ["Norb", "I had a stand when I was eight. Same corner. It was for INFORMATION."], [KID, "Did anybody come?"], ["Norb", "Mother did. Twice. The second time she wore a different hat."], ["Norb", "..."], [KID, "I'd have come."], ["Norb", "You weren't BORN."], [KID, "I'd have come LATE."]])
+	await g.talk(TOLD[i])
+	await _back(s)
+	await g.talk([[KID, "Why'd you help me?"], ["Norb", "I had a stand when I was eight. Same corner. It was for INFORMATION."], [KID, "Did anybody come?"], ["Norb", "Mother did. Twice. The second time she wore a different hat."], ["Norb", "..."], [KID, "I'd have come."], ["Norb", "You weren't BORN."], [KID, "I'd have come LATE."]])
 	g.loose()
 	sub()["k"] = 0
 	Purse.earn(g, 11, "His cut. It's all in dimes, and there's a button.")
 	Sides.finish(g, SIDE.id)
+
+
+## And here's the man with the clipboard again, with everybody else on the same corner at the same time.
+static func _back(s: Story) -> void:
+	var g := s.g
+	var p := g.place
+	g.lock()
+	var at: Vector3 = p.things.sd_stand.at
+	var spots := {MAN: [3.1, 1.9], "Roberta": [-2.3, 1.2], "Nurse Ginny": [-1.2, 2.5], "Virgil": [1.7, 2.6]}
+	var came := func(k: String) -> void:
+		if p.folk.has(k): return
+		var q := p.nearest_free(at + Vector3(spots[k][0], 0, spots[k][1]))
+		g.face(p.person(k, q.x, q.z, 180), p.things.sd_stand.node)
+	await g.talk([[KID, "Mister. He's BACK."]])
+	came.call(MAN)
+	if p.folk.has(MAN): g.face(g.norb, p.folk[MAN])
+	g.cam(at + Vector3(0.4, 0.3, 1.4), 8.0)
+	Sound.play("tick", -4.0)
+	await g.talk([[MAN, "That's a stand."], ["Norb", "It's FURNITURE. Ask City Hall."], [MAN, "That's a sale."], ["Norb", "It's a JAR. Ask the hospital."], [MAN, "Hm."], [MAN, "Then I'll just watch. If I see two people waiting, it's a bus stop, and I shut it."]])
+	for k: String in ["Roberta", "Nurse Ginny", "Virgil"]: came.call(k)
+	Sound.play("steps", -6.0)
+	await g.talk([["Virgil", "Is this the place where nobody's waiting?"], ["Nurse Ginny", "I got off early."], ["Roberta", "I'm on my lunch. I've never HAD one." if G.hour < 17.0 else "I came right from work. I didn't even straighten the pens."], ["Norb", "(All at ONCE.)"], ["Norb", "Nobody stand STILL!"]])
+	var n := await g.play(Moving.new())
+	await g.talk([[MAN, "..."], [MAN, "Nobody's standing. Nobody's paid."], [MAN, "And I've never seen so many people not wait."] if n > 0.55 else [MAN, "And whatever THAT was, there's no form for it."], ["Norb", "So it ISN'T anything."], [MAN, "Then what IS it?"], [KID, "It's lemonade."],
+		[MAN, "..."], [MAN, "Is anybody using that chair?"], ["Norb", "You'd have to SIT."], [MAN, "I haven't since 1998."]])
+	if p.folk.has(MAN):
+		p.folk[MAN].position = at + Vector3(0.1, 0, 0.98)
+		p.folk[MAN].turn(PI, true)
+		p.folk[MAN].pose = "sit"
+	Sound.play("creak")
+	await g.wait(0.9)
+	await g.talk([[MAN, "It's got a seed in it."], [KID, "That's how you know."], [MAN, "..."], [MAN, "I shut four of these last week."], ["Norb", "You could go and OPEN them."], [MAN, "There's no form for that."], ["Norb", "I KNOW."]])
+	await g.ui.fade(1.0, 0.5)
+	for k: String in spots: p.drop(k)
+	g.cam_back()
+	g.ui.fade(0.0, 0.6)
+	await g.wait(0.4)
+	g.loose()
+
+
+# ================================================================ nobody's waiting
+
+class Moving extends Mini:
+	## Four people, and they all slow down. If two of them are standing still at once, that's a bus stop. Say something to whoever's stopping.
+	const WHO_ := [["Roberta", "8a5a3a", "4a4448"], ["Nurse Ginny", "5a9a9a", "b86a3a"], ["Virgil", "8a3a34", "c8c4bc"], ["A Jogger", "e87a4a", "3a2a20"]] # left, up, right, down
+	const AT_ := [Vector2(170, 236), Vector2(440, 128), Vector2(700, 236), Vector2(440, 352)]
+	const SAID := ["Is that a BIRD?", "You left the stove ON.", "Walk in a CIRCLE.", "Somebody's calling you. Over THERE.", "Stroll. STROLL.", "Look for a dime.", "There's a very good LEAF.", "Pace. Like a DETECTIVE.", "Go and read that pole.", "You're a CLOCK. Go around."]
+	const SOON := ["I'm GOING.", "I'm walking!", "Give me a minute.", "Already ON it."]
+	const LONG := 27.0
+	var go := [1.0, 0.85, 0.7, 0.55] # how much walking's left in each of them
+	var turn := [0.0, 1.5, 3.0, 4.5] # how far round their own small circle they are
+	var eye := 0.0 # how sure he is that it's a bus stop
+	var marks := 0
+	var shut := 0.0
+	var says := ["", "", "", ""]
+	var at_ := [0.0, 0.0, 0.0, 0.0] # how long that stays up
+	var wait_ := 0.0
+	var n := 0
+	var ease := 1.0
+
+	func helped() -> void: ease = 0.68
+	func begin() -> void:
+		if Settings.easy: ease = 0.75
+
+	func still() -> int: return go.filter(func(k: float) -> bool: return k <= 0.0).size()
+
+	func step(dt: float) -> void:
+		if ended: return
+		wait_ = maxf(0.0, wait_ - dt)
+		shut = maxf(0.0, shut - dt)
+		for i in 4:
+			at_[i] = maxf(0.0, at_[i] - dt)
+			go[i] = maxf(0.0, go[i] - dt * ease * lerpf(0.2, 0.31, clampf(tt / LONG, 0, 1)) * [1.0, 1.12, 0.9, 1.2][i])
+			turn[i] += dt * (1.2 + go[i] * 2.4) * (1.0 if go[i] > 0.0 else 0.0)
+		tt += dt
+		if still() >= 2 and shut <= 0.0: eye += dt * 0.95 * ease
+		else: eye = maxf(0.0, eye - dt * 0.6)
+		if eye >= 1.0:
+			eye = 0.0
+			marks += 1
+			shut = 1.6
+			for i in 4: go[i] = maxf(go[i], 0.6) # they've all seen him write
+			Sound.play("bonk", -5.0)
+		if tt >= LONG: end(clampf(1.0 - marks * 0.22, 0.12, 1.0), 0.4)
+
+	var tt := 0.0
+
+	func nudge(i: int) -> void:
+		if ended or wait_ > 0.0: return
+		var soon: bool = go[i] > 0.72
+		says[i] = SOON[i] if soon else SAID[n % SAID.size()]
+		at_[i] = 1.3
+		wait_ = 0.5 if soon else 0.2
+		if soon: return
+		n += 1
+		go[i] = 1.0
+		Sound.play("tick", -8.0)
+
+	func auto() -> void:
+		if t > 3.0: end(1.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended: return
+		if e.is_action_pressed("g_back") and t > 0.2: end(0.0)
+		elif e.is_action_pressed("g_left"): nudge(0)
+		elif e.is_action_pressed("g_up"): nudge(1)
+		elif e.is_action_pressed("g_right"): nudge(2)
+		elif e.is_action_pressed("g_down"): nudge(3)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			var m := mouse_at(e) - area.position
+			var l := range(4)
+			l.sort_custom(func(x: int, y: int) -> bool: return m.distance_to(AT_[x]) < m.distance_to(AT_[y]))
+			nudge(l[0])
+		else: return
+		get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("NOBODY'S WAITING", "Left, up, right, down: keep them walking. Two standing still is a bus stop")
+		var a := area.position
+		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("86ac68"))
+		draw_rect(Rect2(a + Vector2(24, 150), Vector2(832, 176)), Color("b8b4a8"))
+		for i in 7: draw_line(a + Vector2(24 + i * 138, 150), a + Vector2(24 + i * 138, 326), Color(0, 0, 0, 0.09), 3)
+		var c := a + Vector2(440, 236) # the table, from above, and somebody behind it
+		draw_circle(c + Vector2(0, -34), 13, Color("a85a2a"))
+		for i in 8: draw_rect(Rect2(c + Vector2(-64 + i * 16, -20), Vector2(16, 40)), Color("f0d860") if i % 2 == 0 else Color("f4f0e4"))
+		draw_circle(c + Vector2(-30, 0), 9, Color("f8ec90"))
+		draw_circle(c + Vector2(22, 0), 7, Color("c8dce0"))
+		for i in 4:
+			var stop: bool = go[i] <= 0.0
+			var mid: Vector2 = a + AT_[i]
+			var at := mid + Vector2(cos(turn[i]) * 44.0, sin(turn[i]) * 24.0)
+			var way := Vector2(-sin(turn[i]) * 44.0, cos(turn[i]) * 24.0).angle()
+			if stop: way = (c - at).angle()
+			draw_arc(mid, 50, 0, TAU, 40, Color(0, 0, 0, 0.1), 3)
+			draw_arc(mid, 60, -PI / 2, -PI / 2 + TAU * go[i], 40, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - go[i]) if not stop else Color("ff5a3a"), 6)
+			if stop: draw_arc(mid, 60, 0, TAU, 40, Color("ff5a3a", 0.4 + 0.4 * sin(t * 12.0)), 6)
+			for f: float in [-1.0, 1.0]: draw_circle(at + Vector2(f * sin(turn[i] * 5.0) * (0.0 if stop else 9.0), f * 7.0).rotated(way), 6, Color("2a2624"))
+			draw_set_transform(at, way)
+			draw_rect(Rect2(-10, -19, 20, 38), Color(WHO_[i][1]))
+			draw_circle(Vector2(11, 0), 5, Color("e0ac90"))
+			draw_circle(Vector2.ZERO, 13, Color(WHO_[i][2]))
+			draw_set_transform(Vector2.ZERO)
+			var name_: String = says[i] if at_[i] > 0.0 else "..." if stop else ""
+			if name_ != "":
+				var w := Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+				var y := -76 if i != 1 else 76
+				if i == 1: y = -46
+				var x := clampf(mid.x - a.x - w / 2, 36, 846 - w)
+				draw_rect(Rect2(a.x + x - 8, mid.y + y - 18, w + 16, 26), Color("fffdf4"))
+				text(Vector2(a.x + x, mid.y + y + 1), name_, 18, Color("2a2420"), Kit.bold)
+		var him := a + Vector2(806, 104) # and him, in the corner
+		draw_circle(him + Vector2(0, 0), 26, Color("e0b898"))
+		draw_arc(him + Vector2(0, -4), 26, PI, TAU, 24, Color("8a7a5a"), 10)
+		for x: float in [-9.0, 9.0]:
+			draw_circle(him + Vector2(x, 0), 8, Color("f8f8f4"))
+			draw_arc(him + Vector2(x, 0), 8, 0, TAU, 20, Color("3a3a3a"), 3)
+			draw_circle(him + Vector2(x - 3, 2), 3, Color("1c1818"))
+		draw_line(him + Vector2(-7, 14), him + Vector2(7, 14), Color("7a3a36"), 3)
+		draw_rect(Rect2(him + Vector2(-26, 30), Vector2(52, 38)), Color("9a7048"))
+		draw_rect(Rect2(him + Vector2(-21, 35), Vector2(42, 30)), Color("fbf8ee"))
+		for i in mini(marks, 4): draw_line(him + Vector2(-15 + i * 9, 40), him + Vector2(-15 + i * 9, 58), Color("a83a34"), 3)
+		draw_rect(Rect2(a + Vector2(24, 418), Vector2(832, 60)), Color("1c1f20"))
+		if shut > 0.0: text(a + Vector2(44, 456), "\"That's two. I'm writing that down.\"" if marks < 3 else "\"That's two. ...I've run out of page.\"", 26, Color("ffb08a"), Kit.hand)
+		else:
+			text(a + Vector2(44, 456), "How much it looks like a bus stop", 18, UI.TEXT, Kit.bold)
+			draw_rect(Rect2(a + Vector2(350, 440), Vector2(484, 18)), Color("0e1112"))
+			draw_rect(Rect2(a + Vector2(350, 440), Vector2(484 * eye, 18)), Color("ffe08a").lerp(Color("ff5a3a"), eye))
 
 
 # ================================================================ what it looks like
@@ -241,5 +413,21 @@ static func robot(g: Game) -> void:
 	for i in CUPS.size() + 1: await s.use("sd_stand")
 	for l: Array in TOLD: await g.talk(l)
 	if g.busy != 0: bad.call("he's stuck")
+	for k: String in [MAN, "Roberta", "Virgil"]: if g.place.folk.has(k) and g.place.folk[k].position.distance_to(Vector3(AT[0], 0, AT[1])) < 8.0: bad.call(k + " never left")
+	for how in 3: # somebody a bit slow, nobody at all, and somebody who only presses one
+		var m := Moving.new()
+		m.begin()
+		var since := 0.0
+		while m.tt < Moving.LONG - 0.1:
+			since += 0.02
+			var l := range(4)
+			l.sort_custom(func(x: int, y: int) -> bool: return m.go[x] < m.go[y])
+			if how != 1 and since > 0.65 and (how == 2 or m.go[l[0]] < 0.6):
+				m.nudge(l[0] if how == 0 else 0)
+				since = 0.0
+			m.step(0.02)
+		print("ROBOT marks ", m.marks)
+		if how == 0 and m.marks > 0 or how > 0 and m.marks < 4: bad.call("he writes down %d" % m.marks)
+		m.free()
 	print("ROBOT three forms, and a chair")
 	G.extra.erase("sides")

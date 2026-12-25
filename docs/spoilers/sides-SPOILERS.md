@@ -53,6 +53,7 @@ hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus st
 permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
 people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
 A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.
+- The man with the clipboard comes back to watch, and Roberta, Nurse Ginny and Virgil all turn up at once. Two people standing still is a bus stop, so nobody may (`Moving`). Then he sits down.
 
 ## The Key To The City (sd_key.gd)
 A big key in the City Hall fountain, with a tag. It doesn't fit any shut door in town (he may try five, three on Gentle): it has no teeth,
@@ -100,6 +101,7 @@ on the stone with no name, and he writes the card. Greta's paid for it for thirt
 After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again at once, so he hides behind
 the angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
 and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 is how far it's got; a save past the last bunch counts as 4.
+- At the end there's a seventh bunch, which goes home with whoever carried the rest. "I'm WHOEVER."
 
 ## The Dog Knows The Way (sd_dog.gd)
 Colonel walks himself, with the leash in his mouth: pet shop, butcher's (ten after ten, one bone), fire house, a bench with room left on it,
@@ -114,10 +116,11 @@ them as one more spy each time (five men, one umbrella supplier, a training prog
 Ms. Whitlock needs somebody for Career Day, through the fence of the elementary school. He needs a slip signed by a parent or guardian. Three
 children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
 does know. From then on they give him reports.
+- Then all three have something to report, and he has to pick a hand before it's forgotten (`Hands`).
 
-## Not A Word To Him (sd_him.gd)
+## Everybody But You-Know-Who (sd_him.gd)
 Only after the last case (`G.flags.party`), and five missions. It's a sequel to the surprise party: they surprised him once, and they've
-learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD." He asks three people he's helped, who are
+learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT YOU-KNOW-WHO. NOT A WORD TO HIM." He asks three people he's helped, who are
 all terrible liars, and writes down what this poor guy is like. He reads it out to his mother, and slows down as he hears it. It's him.
 The place is in the pencil on the backs of the notes: Pocket Park. He hides in the bush. It's a thank-you, with a banner that says THIS IS
 NOT A PARTY, and they're having it without him so that he won't have to come. There's a chair by the gate that he can turn around. He stays
@@ -134,5 +137,50 @@ one. He counts seven: the seventh's Norb's hat. He puts a ring on Norb's thumb. 
 him, and salutes it. Lambert gets in the cap. (The first time he reads the sign afterward, there's an egg.) The sign says AND ONE LARGE for good, and Norb has to be there every spring.
 **Number four bobs by itself, and its string never reached. Nobody ever explains it.** The game shows it: string four stops short.
 
+## Left Standing (sd_ticket.gd)
+The second farce. There's a parking ticket on a meter outside the library: "VEHICLE: LARGE. BLACK. MAKE: PLUNKETT." He stood there for two hours and
+ten minutes. Only a vehicle can contest a parking ticket, so to prove he isn't a car he has to become one: Dot inspects him (`Inspection`), and
+screws a plate to his coat. At City Hall Roberta has looked up who wrote this airtight law. It's the Plunkett Rule. He wrote in nineteen times,
+about a van. Officer Tweed puts a boot on him in the lobby. The way out is the line he left himself ("unless its engine's running") and what's
+on Dot's sheet: he idles a little high. He hums. He keeps the plate, for the drive-thru.
+Then he looks at the meter. It's paid till 2041, in dimes. **Nobody ever says who.**
+
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.
+
+## And Then It Stops (sd_knock.gd)
+A sign on Biscuit Street: "WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT." Every night somebody knocks "shave and a haircut" on the pipes, without the last two, and the whole street lies awake waiting.
+- After 8:30 PM Brad's by the sign, whispering, for a video called "It's Only Pipes". He comes along, more scared than he says.
+- It's played by ear. It only knocks while Norb stands still. The word for it (TOK) hangs on the side it came from, in capitals when it's near, in brackets when it's far, and Brad says whether it's louder or quieter than the last time. No arrow. After 100 seconds (45 on the easiest level) the hint says which way.
+- It comes out of a bathtub in a yard. He knocks back (`Answer`: copy its rhythm, and at the end do the missing two). Then he does two, and they hear four: there are TWO of them. The sign had said so all along ("There ARE two more, a long way off." "You're dreaming, Nell.").
+- The five: Roxanne, Biscuit Street, who talks too much. The two: Kip, Noodle Street, a terrible liar ("This is the machine. Beep."). They were next door neighbors and have been at war for six years. He moved four streets to get away from it, and still can't leave it unanswered. She can't hear him, thinks he's quit to spite her, and does it louder. Either can be found first.
+- Kip comes along in his pajamas ("They're running pants"). At her door she does the five, and he can't not do the two. They shout. Norb makes a rule, one of three. "It's very quiet." "Sounds awful." "It's AWFUL." There's pie.
+- Brad says there's nobody behind his own wall, only a garage. Norb knocks five on the spot, and Brad does two.
+- In bed, Norb does the five on the pipe over his bed, as he does every night, and Mom does two on the floor. He'd always thought it meant turn it down. He does it again. Two from Mom, and then two more. "Mother? Was that YOU?" "The first one was, sweetie." The other two are never explained.
+- $15 from the street, "FOR THE SLEEP". The sign says THANK YOU afterward, and "I TOLD YOU. NELL."
+
+## Return To Sender (sd_sender.gd)
+A slip by his own mailbox: a package, held at the post office for eighteen years, to N. Plunkett, from N. Plunkett. When he was sixteen he mailed it to himself, with a note: "DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD."
+- Odessa goes by the note. So he can only have it if he's not him. He takes a false mustache off a wanted poster in there, has to go outside with it, and come back in.
+- He'd thought of that, too. She reads out a list of wrong facts, and he mustn't correct one (`Tongue`: hold to keep it in, let go to breathe. The last is "Nice fedora."). Three goes at the most, and then he passes anyway.
+- He passes. So he isn't Norbert Plunkett. So it isn't his package.
+- The way out has been on the slip from the start: refused mail goes back to the sender. He refuses it, and then he's the sender. His notes don't say anything about the sender.
+- In it there's a very rude questionnaire. Do we live at Mom's (then does she still do tenders on Fridays, then don't you dare move), do we have a car (lame), have we ever lost an argument ("YOU JUST LOST ONE TO A SIXTEEN YEAR OLD").
+- He mails the next one to himself at fifty-two. Odessa puts it with the other one. There's one there already, in his own handwriting, only better: "YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE." Never explained. $10, "FOR A CAB, IN CASE YOU'RE STILL HIDING".
+
+## Somebody Took The Paper (sd_paper.gd)
+On Maple Street, by the statue, by day. Norb won't pick up a piece of paper that's face down on a green bench, so he sits on it, and it's gone.
+- It's stuck to his back, and so are four green stripes. Everybody he asks has seen the man who's got it: big, black coat, a hat. "He's dressed as ME."
+- All three of them have stripes too. (The kid has three. He's only small.) It isn't an organization. The sign said WET PAINT, he walked off with it, and then
+  everybody sat down.
+- The small game (`Behind`) is getting the sign back to the bench with his front to whoever's looking.
+- He leans on it, so as to look natural, and gets away with it: "There's not a MARK on me." It's printed on his coat, backward. Mom reads it out: "Who's Tew Tniap?"
+
+## The Same Boat (sd_boat.gd)
+A painting's been thrown out, near the library. There's a lantern on the boat in it, and it blinks. It's 1 of 5, "for waiting rooms".
+- Post office: nearer, and seven people looking this way. One's waving. City Hall: suitcases, and a map. The dentist's: at the dock, and somebody's holding a card
+  that says 300 MAPLE ST. ("It used to be a bowl of fruit," says Loretta.) Any order.
+- The last one's in a private home: it's been over Norb's own couch his whole life. There's nobody in it. There are wet footprints, and they go off the edge.
+- "Well, I hope they wiped their feet," says Mom. There are seven pairs of wet shoes on the mat. "Norbert? Did you use all the towels?"
+- Nobody ever explains it, and nobody should. Look at the one at home a few times afterward.
+- The small game (`Glass`) is a reading glass, moved over a dark painting.

@@ -31,7 +31,7 @@ const ACTUALLY := ["a duck's quack DOES echo.", "a banana's a BERRY. A strawberr
 const HILLS := [
 	["Gravy Hill", 900, 0.6, 0.08, 0.7, "cone", "8ac0e8", "6a9a4a", "The gentle one. My grandmother could do it. She DID."],
 	["Duck Pond Road", 1050, 0.8, 0.085, 0.9, "duck", "a8d8d8", "5a9a5a", "They've got right of way. They've always HAD right of way."],
-	["Cemetery Lane", 1100, 1.0, 0.09, 1.0, "hole", "3a3a5a", "3a5a4a", "It's got holes in. Don't ask what KIND of holes."],
+	["Cemetery Lane", 1100, 1.0, 0.09, 1.0, "hole", "3a3a5a", "3a5a4a", "It's got holes in it. Don't ask what KIND of holes."],
 	["The Corkscrew", 1200, 1.6, 0.09, 0.85, "hay", "e8b088", "9a8a4a", "It goes around. And then it goes around AGAIN."],
 	["Dead Man's Driveway", 1300, 1.1, 0.115, 1.15, "ramp", "c86a5a", "7a5a4a", "He's not dead. He's just very TIRED of it."]]
 ## What can be in the way: how wide, how much speed is left after, whether it counts as a knock.

@@ -64,7 +64,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var here := g.place.folk.has(WHO)
 	if at("rounds") == 0:
-		await Workshop.say(s, [["Norb", "It's letters. It's a whole SACK of letters. They're all in capitals. They've all got a name on, and none of them's got a stamp."]] + ([[WHO, "Oh, those. We see things, and then we want to tell somebody. So I write it down."], ["Weatherman Dell", "She writes to the people we've seen."], ["Norb", "Did you ever SEND any?"], [WHO, "There's no box up here, dear."]] if here else [["Norb", "There's a note. \"WE SEE THINGS, AND THEN WE WANT TO TELL SOMEBODY. THERE'S NO BOX UP HERE. IF YOU'RE EVER GOING THAT WAY. NELL.\""]]) +
+		await Workshop.say(s, [["Norb", "It's letters. It's a whole SACK of letters. They're all in capitals. They've all got a name on them, and none of them's got a stamp."]] + ([[WHO, "Oh, those. We see things, and then we want to tell somebody. So I write it down."], ["Weatherman Dell", "She writes to the people we've seen."], ["Norb", "Did you ever SEND any?"], [WHO, "There's no box up here, dear."]] if here else [["Norb", "There's a note. \"WE SEE THINGS, AND THEN WE WANT TO TELL SOMEBODY. THERE'S NO BOX UP HERE. IF YOU'RE EVER GOING THAT WAY. NELL.\""]]) +
 			[["Norb", "I'm IN a vehicle. I've got the mail. I've got a HAT."], ["Norb", "There's a burner, and there's a rope. Up, and down. How do you make it go SIDEWAYS?"], ["Weatherman Dell" if here else "Norb", "You don't. You go up or down till you find a wind that's going there anyway." if here else "There's a drawing. It doesn't GO sideways. You go up or down till you find a wind that's going there anyway."]])
 	elif got() == LETTERS.size() and at("mine") == 0:
 		await _mine(s, here)

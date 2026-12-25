@@ -16,7 +16,7 @@ const TURNS := 12
 const HIM := "Ansel, at City Hall" # the shop sends its own one home when nobody's near
 const WINDS := ["It won't go in. It's too BIG. This is a key for a door you'd have to walk UP to.", "It went in a bit, and stopped. I said \"sorry\". I don't know who TO.", "No. That's one lock I can cross off. It's a big TOWN.",
 	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right SHAPE. It's like trying to post a trumpet."]
-const ROBERTA := [["Roberta", "Folks have started looking up, on the way in."], ["Norb", "And?"], ["Roberta", "Now they know how long they've been waiting. I've had four complaints."], ["Norb", "...I'm sorry."], ["Roberta", "Don't be. I've been here since before it stopped, hon. It's nice to know when it's five."]]
+const ROBERTA := [["Roberta", "Folks have started looking up, on the way in."], ["Norb", "And?"], ["Roberta", "Now they know how long they've been waiting. I've had four complaints."], ["Norb", "...I'm sorry."], ["Roberta", "Don't be. I've been here since before it stopped. It's nice to know when it's five."]]
 const BACK := [
 	[["Ansel", "I go by on a Sunday, and I look up. And then I look at my watch."], ["Norb", "You don't WEAR a watch."], ["Ansel", "No. I like to do the arm."]],
 	[["Ansel", "I had it from your radio man again last night. Eleven o'clock, on the dot."], ["Norb", "You LISTEN to him?"], ["Ansel", "I said goodnight. It seemed rude not to."]],
@@ -116,12 +116,12 @@ static func first(s: Story, id: String) -> bool:
 	if sub().has("told"):
 		await g.talk([["Ansel", "I'll be along. I'll be right behind you."], ["Norb", "You're always right behind EVERYBODY."]])
 		return true
-	await g.talk([["Norb", "I need to know what this is a key to."], ["Ansel", "Let's have a... "], ["Ansel", "..."], ["Ansel", "Where did you get that, son?"], ["Norb", "The fountain, at City Hall. It's the key to the CITY. It doesn't fit ANYTHING."],
+	await g.talk([["Norb", "I need to know what this is a key to."], ["Ansel", "Let's have a... "], ["Ansel", "..."], ["Ansel", "Where did you get that? No, don't tell me. Tell me. Where did you GET that?"], ["Norb", "The fountain, at City Hall. It's the key to the CITY. It doesn't fit ANYTHING."],
 		["Ansel", "No. It wouldn't. That was a joke of his."], ["Ansel", "It's for the clock. The big one. My father wound it every Sunday, forty-four years. Twelve turns. Then he'd come home for his eggs."], ["Norb", "That clock's STOPPED."],
 		["Ansel", "Nine years ago. He wound it on the Sunday, and he came home laughing. I asked him what was so funny. He patted his pockets. He said he'd tell me at breakfast."], ["Ansel", "Well. There wasn't one."], ["Ansel", "The clock went on till the Wednesday. Twenty to twelve."], ["Norb", "..."],
 		["Ansel", "I had the floor up, looking for that key. How'd it get in a FOUNTAIN?"], ["Norb", "...Did he ever make a WISH?"], ["Ansel", "Every week. He'd put his hand in his pocket on the way past, and throw in a..."], ["Ansel", "..."],
 		["Norb", "I think that week he threw in the wrong THING."], ["Ansel", "Oh, Dad."], ["Ansel", "He threw in the KEY. That's what was so FUNNY."], ["Norb", "..."], ["Ansel", "Nine years I've waited for that one. It's good, too."],
-		["Ansel", "You go on ahead, son. There's a little brass door by the front steps. I'll shut up shop."]])
+		["Ansel", "You go on ahead. There's a little brass door by the front steps. I'll be two minutes. I say two."]])
 	sub()["told"] = 1
 	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, "It's for the clock on City Hall. Meet Ansel there.")
@@ -167,7 +167,7 @@ static func _wind(s: Story) -> void:
 	sub()["met"] = 1
 	var how := await g.play(Winding.new())
 	if how <= 0.0:
-		await g.talk([["Ansel", "Take your time, son. It's not going anywhere. It's famous for it."]])
+		await g.talk([["Ansel", "Take your time. I always take mine, and then some of yours. It's not going anywhere. It's famous for it."]])
 		p.drop(HIM)
 		g.loose()
 		return
@@ -190,7 +190,7 @@ static func _wind(s: Story) -> void:
 		Sound.play("bell", -4.0)
 		await g.wait(0.9)
 	g.cam_back()
-	await g.talk([["Ansel", "Would you listen to that."], ["Norb", "It isn't on the hour. Why's it RINGING?"], ["Ansel", "It's got nine years to say, son. Let it."], ["Ansel", "..."], ["Ansel", "You hang on to that key. I'd only be late."], ["Norb", "You WEREN'T, though."], ["Ansel", "No."], ["Ansel", "I wasn't, was I?"]])
+	await g.talk([["Ansel", "Would you listen to that."], ["Norb", "It isn't on the hour. Why's it RINGING?"], ["Ansel", "It's got nine years to say. I know the feeling. Let it."], ["Ansel", "..."], ["Ansel", "You hang on to that key. I'd only be late."], ["Norb", "You WEREN'T, though."], ["Ansel", "No."], ["Ansel", "I wasn't, was I?"]])
 	p.drop(HIM)
 	g.loose()
 	Purse.earn(g, 12, "A dollar a turn. It's what they paid his father.")
@@ -284,7 +284,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 class Winding extends Mini:
 	## He turns, and he counts. Nothing on the screen says how many it's been, and Ansel says numbers.
 	const CHAT := ["He had five brothers. Four of them were called Bill.", "It's three flights up. He'd do them two at a time.", "He'd be ninety, this year. Ninety-one. No, ninety.", "He kept eight pens in that pocket. Seven of them worked.", "What's that, ten? No? Don't mind me.", "We lived at number six. Then at number nine.", "He got married at eleven. In the MORNING, I mean.", "It was four eggs. Never three. He was very firm on three.", "Is that seven? I had seven. It might've been my knee."]
-	const SAYS := {"early": ["That isn't twelve. It'd run down by Thursday. Go on from where you are.", "Not yet, son. It's still got some give in it. Keep going."], "over": ["THIRTEEN! That's the spring let go. It's all right. It's only air. From the top."]}
+	const SAYS := {"early": ["That isn't twelve. It'd run down before the weekend. Go on from where you are.", "Not yet. It's still got some give in it. Keep going."], "over": ["THIRTEEN! That's the spring let go. It's all right. It's only air. From the top."]}
 	var n := 0
 	var ang := 0.0
 	var to := 0.0

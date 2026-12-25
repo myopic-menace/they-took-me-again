@@ -1,10 +1,10 @@
 class_name NeighborsRound
 extends RefCounted
 ## Three more stories for neighbors.gd, told from one neighbor to the next, as in neighbors_across.gd. These go around in a circle:
-## a poster, a dish and the time of day, and each one ends up back where it came from.
+## a poster, a dish and a whisper, and each one ends up back where it came from.
 
 const FACTS := ["A photocopier can't copy anything it hasn't SEEN. So it's a witness.", "The first potluck was just a lot of people who couldn't agree on a MENU.",
-	"Railroads made up time zones. Before that, every town had its own noon. We had TWO.",
+	"A yawn goes around a room. So does a whisper. Nobody's ever caught the first person DOING it.",
 	["@Kiran", "Watch ads always say ten past ten, Kiran. So the watch looks like it's SMILING. Nobody's that happy at ten past ten."]]
 
 const TALES := {
@@ -28,7 +28,7 @@ const TALES := {
 	"dish": {"title": "The Dish", "slow": [5], "after": "after", "end": "There's a sign up, outside the library. You can borrow a pan. You can't EVER give it back.", "parts": [
 		["Wanda", [["Wanda", "Do me a favor, sugar? Tell Ida I've still got her dish. She sent it over with a coffee cake in it, and I can't send it back empty."], ["Norb", "What are you putting IN it?"], ["Wanda", "Macaroni."], ["Norb", "Then SHE can't send it back empty."], ["Wanda", "That's how it works, hon."], ["Norb", "How long's this been going ON?"], ["Wanda", "I was thinner."]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "My dish? I haven't got a dish out, dear. That's Barb's."], ["Norb", "It's got \"IDA\" on the bottom. On TAPE."], ["Mrs. Hendershot", "I put that on so she'd know who had it. Pull it off, and see."], [null, "rustle"], ["Norb", "\"BARB.\" ...There's tape under the TAPE."], ["Mrs. Hendershot", "Well, she'd have wanted people to know who had it."]]],
-		["Mom", [["Norb", "Mother. There's a dish going around this town with your NAME in it."], ["Mom", "The big one, with the chip? That's not mine, sweetie. It came with a tuna bake in it, the week you were born. I thought it was Dot's."], ["Norb", "That's thirty four YEARS."], ["Mom", "I've tried, hon. Every time I get it washed, somebody has a baby."], ["Norb", "It's been inside every house in Pudding Falls. It's sat in the middle of the TABLE. It's heard EVERYTHING. That's the best placed agent in OHIO."], ["Mom", "It's microwave safe, too."]]],
+		["Mom", [["Norb", "Mother. There's a dish going around this town with your NAME in it."], ["Mom", "The big one, with the chip? That's not mine, sweetie. It came with a tuna bake in it, the week you were born. I thought it was Dot's."], ["Norb", "That's thirty four YEARS."], ["Mom", "I've tried, hon. Every time I get it washed, somebody has a baby."], ["Norb", "It's been inside every house in Pudding Falls. It SAT in the middle of the table. It's heard EVERYTHING. That's the best placed agent in OHIO."], ["Mom", "It's microwave safe, too."]]],
 		["Dot", [["Dot", "Nope. Not mine. I had it for one winter. I rented it out."], ["Norb", "Then whose IS it?"], ["Dot", "Couldn't say. There's a stamp on the bottom, under all that tape. I never read it."], ["Norb", "WHY not?"], ["Dot", "Because then I'd have known whose it was, hon. And I'd have had to give it back."], ["Norb", "...That's how it's DONE. That's how EVERYTHING'S done. Nobody's guilty. They just didn't turn it OVER."]]],
 		["Ms. Quill", [["Norb", "Turn it OVER, Ms. Quill."], ["Ms. Quill", "Fourteen layers of tape. Is that a carbon date?"], [null, "rustle"], ["Ms. Quill", "..."], ["Ms. Quill", "\"PROPERTY OF THE PUDDING FALLS PUBLIC LIBRARY.\""], ["Norb", "It's YOURS?"], ["Ms. Quill", "We used to lend pans. Two weeks. It was a very popular shelf. We never could work out why it was empty."], ["Norb", "When's it DUE?"], ["Ms. Quill", "March the ninth. 1979."]],
 			["\"How much is the FINE?\"", "\"Put it on MY card.\"", "\"You could say you never SAW it.\""], [
@@ -41,22 +41,26 @@ const TALES := {
 				[["Ms. Quill", "...Two weeks. Ten cents a day."], ["Norb", "They'll never come BACK."], ["Ms. Quill", "They will if I put a pie in the first one."]],
 				[["Ms. Quill", "Where would I go? They know where I live. They've brought me a casserole."]]]],
 	]},
-	"time": {"title": "What Time Is It?", "slow": [6], "after": "after", "end": "It's the right time now. I'm the only one who knows it was ever WRONG.", "parts": [
-		["Kiran", [["Kiran", "Hey, man. You watch TV. Have you ever seen the start of something?"], ["Norb", "The START?"], ["Kiran", "I turn it on right at eight. And there's always already a dead guy. Every show. It's, like, nine minutes in."], ["Norb", "That's how they WRITE them now."], ["Kiran", "Even the news?"], ["Norb", "...What do you set your CLOCKS by, Kiran?"], ["Kiran", "Dot's sign. It comes on at six, on the dot. That's how I remember it."]]],
-		["Dot", [["Norb", "How do you know when it's SIX?"], ["Dot", "I look across the street. She unlocks the library, I throw the switch. That woman's never been late in her life."], ["Norb", "Have you ever looked at a CLOCK?"], ["Dot", "What for? She's free."]]],
-		["Ms. Quill", [["Norb", "Ms. Quill. How do you know when to OPEN?"], ["Ms. Quill", "The Sheriff walks by for his coffee, Mr. Plunkett. You could set your watch by him."], ["Norb", "DO you?"], ["Ms. Quill", "Yes."], ["Norb", "And who does HE set his by?"], ["Ms. Quill", "He's an officer of the law. I assumed they were issued one."]]],
-		["Sheriff Buckley", [["Norb", "What time do you go for your COFFEE?"], ["Sheriff Buckley", "When I smell pie, son. First one's out at ten to six. Wanda's like a clock."], ["Norb", "You don't own a WATCH?"], ["Sheriff Buckley", "County gave me one, for twenty years' service. It stopped in the box. I took it as a sign."]]],
-		["Wanda", [["Norb", "When does the first pie go IN?"], ["Wanda", "When your mother's kitchen light comes on, hon. I can see it from the back step. She's up at the same time every day of her life."], ["Norb", "..."], ["Norb", "Kiran goes by Dot. Dot goes by the library. The library goes by the Sheriff, and he goes by the PIE. And the pie goes by my MOTHER."], ["Wanda", "Well, somebody has to know what time it is, sugar."]]],
-		["Mom", [["Norb", "Mother. How do you know when to get UP?"], ["Mom", "I hear you go to bed, sweetie."], ["Norb", "..."], ["Norb", "I go to bed when Kiran's sign goes ON."], ["Mom", "Well, there you are."], ["Norb", "No. No, that's a CIRCLE. There's nobody holding the END of it! This whole town's going by ME!"], ["Mom", "You did stay up late, one time. To see how that show finished. In 1998."], ["Norb", "...How late?"], ["Mom", "Oh, not long, hon. Nine minutes."]],
-			["\"I'll go to bed EARLY.\"", "\"We can't tell ANYBODY.\"", "\"What if I stay up till NOON?\""], [
-				[["Mom", "You? Early?"], ["Norb", "Nine minutes. One night. It's for the TOWN."], ["Mom", "I'll put your slippers out."]],
-				[["Mom", "Nobody'd mind, sweetie."], ["Norb", "They'd have a MEETING. And they'd all be nine minutes late to it. ...I'll go to bed early. One night. Say NOTHING."]],
-				[["Mom", "Then it's pie for supper, and the library's open in the dark."], ["Norb", "It's too much POWER for one man. ...I'll go to bed nine minutes early. Then I'm OUT."]]]],
-		["Kiran", [["Kiran", "Dude. I saw a beginning."], ["Norb", "Did you?"], ["Kiran", "Last night. There's a SONG. And they tell you everybody's name, and there's this guy walking around, and he's fine."], ["Norb", "Who IS he?"], ["Kiran", "He's the dead guy, man."], ["Kiran", "..."], ["Kiran", "I kind of liked it better before I'd met him."]],
-			["\"I could put it BACK.\"", "\"It was me. I went to BED.\"", "\"What time do you make it?\""], [
-				[["Kiran", "Could you? Just for Thursdays."], ["Norb", "It doesn't come in THURSDAYS, Kiran."]],
-				[["Kiran", "Cool, man. You look good. You look rested."], ["Norb", "I moved a whole TOWN."], ["Kiran", "Yeah, sleep's amazing."]],
-				[["Kiran", "Uh. Dot's sign's on. So, six."], ["Norb", "...It's the RIGHT six."], ["Kiran", "There's another one?"]]]],
+	"time": {"title": "Why Is Everybody Whispering?", "slow": [6], "after": "after", "end": "There's a sign outside the library. \"THIS IS MY VOICE.\"", "parts": [
+		["Mom", [["Mom", "(Good morning, sweetie.)"], ["Norb", "(Why are we WHISPERING?)"], ["Mom", "(I don't know, hon. Ida was doing it.)"], ["Norb", "(Who's LISTENING?)"], ["Mom", "(I didn't like to ask. She seemed very sure.)"]]],
+		["Mrs. Hendershot", [["Norb", "(What do you KNOW?)"], ["Mrs. Hendershot", "(Nothing, dear.)"], ["Norb", "(Then why are you whispering?)"], ["Mrs. Hendershot", "(\"8:05. Sheriff at gate. Whispers 'good morning.'\" When a man with a badge whispers at you, you don't shout back.)"], ["Norb", "(Did he look WORRIED?)"], ["Mrs. Hendershot", "(He looked like he was carrying a cake.)"]],
+			["\"(It's a RAID.)\"", "\"(Somebody's ASLEEP.)\"", "\"(I've been ready for this for YEARS.)\""], [
+				[["Mrs. Hendershot", "(On whom, dear? I've got a load in.)"]],
+				[["Mrs. Hendershot", "(All day? In the whole town? Well, I hope they feel better.)"]],
+				[["Mrs. Hendershot", "(I can tell. You're the only one who's any good at it.)"]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "(Mornin', son.)"], ["Norb", "(Dale. What's the SITUATION?)"], ["Sheriff Buckley", "(I was hoping you'd know. I stopped for gas, and Dot was whispering. I figured somebody was behind the counter with her.)"], ["Norb", "(Was there?)"], ["Sheriff Buckley", "(I looked. It was only the hot dogs. So I whispered at them, too, to be safe.)"]]],
+		["Dot", [["Norb", "(Dot. Blink twice if you're being ROBBED.)"], ["Dot", "(I've got a dollar ten in there. Be my guest.)"], ["Norb", "(So why are you WHISPERING?)"], ["Dot", "(Had a customer, first thing. She whispered. I whispered. It's good service.)"], ["Norb", "(WHO was it?)"], ["Dot", "(Ten dollars, regular, exact change. Told me my restroom sign has a comma in it.)"]]],
+		["Ms. Quill", [["Norb", "(It started with YOU.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You WHISPERED at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my MOTHER.)"], ["Norb", "(The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
+			["\"(...ALWAYS?)\"", "\"(So nobody's LISTENING.)\"", "\"(How do you order at a DRIVE-THRU?)\""], [
+				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
+				[["Ms. Quill", "In thirty years, Mr. Plunkett, not one person. It's in the job description."]],
+				[["Ms. Quill", "I hold up a card."], ["Norb", "(What does it SAY?)"], ["Ms. Quill", "\"Shh. One small fries.\""]]]],
+		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll HEAR you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being POLITE.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just CURED it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
+		["Mom", [["Mom", "(Norbert.)"], ["Norb", "It's OVER, Mother. It was only Ms. Quill. That's how she TALKS."], ["Mom", "(I know, hon. Ida called.)"], ["Norb", "So why are you still WHISPERING?"], ["Mom", "(There's one piece of pie left.)"], ["Norb", "..."], ["Norb", "(Who KNOWS about this?)"]],
+			["\"(Two FORKS.)\"", "\"(It's yours, Mother.)\"", "\"(Is it the PEACH?)\""], [
+				[["Mom", "(They're already out, sweetie.)"]],
+				[["Mom", "(It was, hon. That's why there's one piece.)"]],
+				[["Mom", "(It's the peach.)"], ["Norb", "(SHUT THE DOOR.)"]]]],
 	]},
 }
 
@@ -66,6 +70,7 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 	if p.key != "pudding": return
 	if over.call("poster"): add.call("nb_poster", "nb_poster", 22.4, 64.6, {}, "A poster", ["\"HAVE YOU SEEN THIS?\" Somebody's written \"YES\". So has everybody else. In nine different PENS.", "It's a smudge. I KNOW it's a smudge. ...He's got kind eyes."])
 	if over.call("dish"): add.call("nb_pans", "sign", 59.8, 36.2, {"t": "PANS.\nTWO WEEKS.\nDO NOT BRING\nBACK EMPTY.", "w": 1.6, "h": 1.0, "y": 0.6, "px": 0.18, "c": "4a5a7a"}, "The pan shelf", ["\"DO NOT BRING BACK EMPTY.\" She's written it down. It's LAW now.", "Fourteen pans out. None of them back. She says it's a very popular shelf."])
+	if over.call("time"): add.call("nb_voice", "sign", 71.9, 36.4, {"t": "THIS IS\nMY VOICE.\nMS. QUILL", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a5a7a"}, "Ms. Quill's sign", ["\"THIS IS MY VOICE.\" It's in very small LETTERS. Of course it is.", "I said good morning to her at a normal volume. She held on to the DESK."])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

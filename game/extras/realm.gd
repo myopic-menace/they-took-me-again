@@ -52,7 +52,7 @@ const GEAR := {
 	"sun": ["Hat Of Mild Tanning", "head", "hp", 25, "+25 health. SPF 60. Level 60. Coincidence?"],
 	"pen": ["Pen That Still Works", "hand", "speech", 0.35, "Speeches come 35% sooner. It's on a little chain"],
 	"clause": ["Escape Clause", "back", "speed", 0.14, "+14% speed. Section 31"],
-	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on, in marker"],
+	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on it, in marker"],
 	"mask": ["Mask Of Bandit Knowledge", "head", "speed", 0.12, "+12% speed. It's just the eyes. It's always been the eyes"],
 	"ring": ["Ring Light Of Truth", "head", "hit", 0.12, "+12% damage. He looks AMAZING"],
 	"abs": ["Breastplate, With Abs On", "back", "hp", 35, "+35 health. They're painted. So were Brad's"],

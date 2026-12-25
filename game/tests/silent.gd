@@ -46,7 +46,9 @@ func _ready() -> void:
 	if await _at("camera"): # and it does notice one that does nothing
 		g.place.put("bench", 74, 36, 0, {}, Places.u("busstop", "Bench", ""))
 		g.story.now = {"id": "camera", "on": {"busstop": func() -> void: pass}}
-		if await _use("busstop"): bad["test"] = 1; print("SILENT: this test can't hear")
+		var heard := 0
+		for k in 3: heard += int(await _use("busstop")) # somebody going by can say something once, and not every time
+		if heard == 3: bad["test"] = 1; print("SILENT: this test can't hear")
 	print("USED %d things" % tried.size())
 	if part == 0 and only == "": await _hidden()
 	print("SILENT" if bad.is_empty() else "SILENT FAILED")
@@ -102,7 +104,7 @@ func _use(id: String) -> bool:
 	ears.heard = 0
 	var was := [G.place, G.step_id, g.norb.pose, G.looks.hash(), Dreams.on]
 	var things := g.place.things.size()
-	var bits := g.place.get_child_count()
+	var bits := g.place.get_children()
 	var sign := [false]
 	var pages := g.ui.over.get_children()
 	var spoke := g.ui.talk.visible
@@ -118,8 +120,8 @@ func _use(id: String) -> bool:
 
 
 ## Something he's just thrown, and nobody walking by.
-func _thrown(from: int) -> bool:
-	return g.place != null and g.norb != null and g.place.get_children().slice(from).any(func(n: Node) -> bool: return n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 12.0)
+func _thrown(before: Array[Node]) -> bool:
+	return g.place != null and g.norb != null and g.place.get_children().any(func(n: Node) -> bool: return n not in before and n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 12.0)
 
 
 ## Something over his own head, or over whatever he used. People passing by say things too.

@@ -33,7 +33,7 @@ const SETS := {
 		"papers": ["Mrs. Hendershot's log. \"9:40 PM. Barb's light goes out.\"", "The comics are in order of how much I like them. She thinks they're all the same one.", "Bare footprints, from the bed to the washer. Size ten."],
 		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meat loaf. You held out till the gravy."],
 			["And I've got very small feet.", -1, "Size five, honey. You borrowed my slippers once. They went on your thumbs."]],
-		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in."]},
+		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in the oven."]},
 	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my LIFE.",
 		"ask": "I wrote these people four pages. Now I've got to talk them out of ME.",
 		"papers": ["The flood report. \"Aisle nine. EIGHT FEET of water.\" Signed, Rhonda.", "My hearing test. \"HEARS THINGS.\" Mom had it framed.", "The rule book. \"Say WELCOME TO OODLEMART to every customer. Four hundred a day.\""],
@@ -202,6 +202,64 @@ const SETS := {
 		"ups": ["That's a foot. It's a perfectly normal carrot, so far.", "Two feet. It's got SHOULDERS.", "Three. It's as big as a dog now. I've started calling it \"sir\".", "Four. There's a coat hook on it. There's a COAT.", "Five. I've lost a shoe. I don't want to know where it WENT.", "It's OUT! And it's brought the DOORMAT!"],
 		"miss": ["Too soon. I pulled a leaf off. It was a nice leaf.", "There was a cough from under the lawn. It was a very POLITE cough.", "I said three. She said three. My ARMS said two."],
 		"late": "That was three. I was listening to it. I forgot I was IN it."},
+	"reserved": {"kind": "sketch", "title": "POLICE SKETCH", "name": "MR. POTTLE", "ask": "It's a real pencil. It's EVIDENCE grade. Let's see him, then.", "each": 0.12,
+		"rows": [["DOT, AND MRS. HENDERSHOT", "\"Long face.\" \"Round face.\"", ["A long face", "A round face", "Long, and THEN round"], 2, "They can't both be right. ...Unless they ARE. He's shaped like a light bulb."],
+			["DOT", "\"One eyebrow.\" \"Over which eye?\" \"Both.\"", ["One, all the way across", "One, on the left", "Two, very close friends"], 0, "That isn't an eyebrow. That's a SHELF."],
+			["SHERIFF BUCKLEY", "\"He looks right at you, and he looks right at the pie.\"", ["Both at the pie", "One each", "He's enjoying it"], 1, "So one's on ME. And one's on dessert. That's a man who's been burgled."],
+			["MRS. HENDERSHOT", "\"Red. Very long. It looked ironed.\"", ["Red, and bouncy", "Red, and FLAT", "Long, gray and wise"], 1, "I've ironed a beard. You've got to use the WOOL setting."],
+			["WANDA, ON THE PHONE", "\"There was a lot of quacking on the line.\"", ["A duck", "A horn", "A briefcase"], 0, "He takes it WITH him. He took it to the phone. In 1987."]],
+		"no": ["No. That's not what they said. I've got it written on my HAND.", "I rubbed it out. He looks relieved.", "That'd be a normal person. We're way past THAT."]},
+	"pottle": {"kind": "meet", "title": "TABLE FOR ONE", "ask": "There's a man in the door. I've still got the sketch. I'm going to hold it UP.",
+		"checks": [["FACE", "Long. And then round. He had to turn sideways for one of them."], ["EYEBROW", "One. It came in a bit before he did."], ["EYES", "One's on me. One's on the PIE."], ["BEARD", "It's red. It's IRONED. There's a CREASE."], ["DUCK", "..."]]},
+	"clockchain": {"kind": "order", "title": "WHO WINDS WHO?", "ask": "Everybody sets their clock by somebody else. So who goes FIRST?",
+		"cards": ["Somebody's light goes on.", "Mrs. Hendershot sets her clock, and waters the gnomes.", "The gnomes are wet, so Dale goes for pie.", "Dale's having pie, so Wanda flips the sign.", "The sign's flipped, so Dot sets her clock."],
+		"tight": {2: "He's never once wondered why he gets hungry when he sees a wet GNOME.", 4: "And Dot sells the watches. She sets them all by HERS."},
+		"last": "There isn't a clock in this town that's ever met another clock. They've only heard STORIES."},
+	"clocks": {"kind": "morning", "title": "SEVEN O'CLOCK, MORE OR LESS", "ask": "Three snoozes, and then the light. Not two. Not four. I've got a TOWN to think of.",
+		"early": "It hasn't rung yet. You can't snooze a thing that hasn't HAPPENED.", "slow": "I nearly woke UP. That would've been a disaster.",
+		"dreams": ["One. I've been doing this for TWENTY FIVE years. I didn't know it was a job.", "Two. I can feel them out there. All looking at my WINDOW.", "Three. Next time it rings, it's the light. This is the big one."],
+		"town": [["Mrs. Hendershot", "\"Seven o'clock!\" She's got the hose out.", "She's got one hand on the clock."], ["Sheriff Buckley", "Wet gnomes. Pie time.", "He's looking at a dry gnome."], ["Wanda", "\"Morning, Dale!\" The sign's gone over.", "She's holding a plate up. Just holding it."],
+			["Dot", "Ding. The Gulp 'n' Go's open.", "She's got one foot in the door."], ["Ms. Quill", "The library's unlocked. Quietly.", "She's got the key in the lock."]],
+		"last": "I turned a lamp on, and the whole town STARTED."},
+	"suggest": {"kind": "wish", "title": "ONE TENDER. THAT'S ALL.", "start": "I WOULD LIKE...", "ask": "He does exactly what it SAYS. So I've got to say exactly what I MEAN. I've never done that before.",
+		"slots": [[["A TENDER", "It's a boat. It's a small boat, for helping a big boat. It's called a TENDER. It's on the LAWN.", "boat"], ["SOME TENDERS", "I can't open the front door. I can't SEE the front door. How many did he think was SOME?", "heap"], ["ONE CHICKEN TENDER", "", ""]],
+			[["WARM", "It's warm. It's warm because she's still WEARING it. Her name's Petunia. I've got to walk her home.", "hen"], ["HOT", "It's on fire. It was on fire when it got here. It's very PUNCTUAL.", "fire"], ["COOKED, AND WARM", "", ""]],
+			[["DELIVERED", "It's been delivered. I didn't say who TO. The mayor's got it. He looks thrilled.", "mayor"], ["BROUGHT TO ME", "It was three in the morning. It was an inch from my nose. Somebody was HOLDING it. We both screamed.", "dark"], ["LEFT ON MY DOORMAT", "", ""]],
+			[["SOON", "There's a card. 2131. I guess that's soon, if you've come from far ENOUGH.", "card"], ["EVERY NIGHT", "EVERY night. He's gone back and done the ones before I ASKED.", "stack"], ["TONIGHT. JUST THE ONCE", "", ""]]],
+		"last": "One. Chicken. Cooked. Warm. On the mat. Once. It took me longer than my taxes, and it's BEAUTIFUL."},
+	"stars": {"kind": "reviews", "title": "FOUR HUNDRED OPINIONS", "ask": "He never says what he's TALKING about. He just says what he thinks of it. I know people like that.",
+		"rows": [[5, "\"Dropped half of it. Did not want it back.\"", ["The library", "The Sheriff's lunch", "Pump four"], 1, "It's the tuna. He eats it on the bench, with his eyes shut. You could take a WHEEL off him."],
+			[1, "\"Ran at me. Both arms out. LAUGHING.\"", ["The bus", "Mrs. Hendershot", "Some Kid"], 2, "That's his hello. He did it to me once. I gave him my WALLET."],
+			[2, "\"Wide. Flat. Good place to stand. MOVES.\"", ["My HAT", "The diner's roof", "A parking space"], 0, "He's been on my HAT? When? WHEN has he been on my hat?"],
+			[0, "\"Could not see it. Found it with my face.\"", ["The fog", "The library WINDOW", "The point"], 1, "Ms. Quill does keep it very clean. There's a mark on it. It's sort of a surprised SHAPE."],
+			[1, "\"Looks like me. Said hello. It just HUMMED.\"", ["Regular Steve", "GERALD", "The mayor"], 1, "Gerald's a bird. Gerald's a BATTERY bird. Who looks like..."]],
+		"no": ["No. Read it again. Think like somebody who's been let down by a WINDOW.", "It got the wrong number of stars for that.", "I'd have given it the same, but no."]},
+	"peck": {"kind": "peck", "title": "PLEASE RATE YOUR MAN", "ask": "He pecks wherever the crumb lands. So it's got to land on the FIVE. That's not cheating. That's catering.",
+		"bits": ["STOOD STILL.", "HAD A CRACKER.", "WOULD SIT ON AGAIN."], "good": ["FIVE! \"Stood still.\" I DID stand still. He noticed!", "Five again! The door's blown open. I'll have to allow for the BREEZE.", "\"Would sit on again.\" I'm having that FRAMED."],
+		"low": ["ONE star. He looked right at me while he did it.", "Two. We've been HERE before.", "Three. \"Far.\" That's what he gave the MOON.", "Four! What did I lose the one FOR?"], "miss": "It went off the edge. He watched it go. He's writing something DOWN."},
+	"slips": {"kind": "slips", "title": "SIZE SEVEN AND THREE EIGHTHS", "ask": "Five order slips. Somebody's blacked out the names. They forgot to black out the HEADS.",
+		"rows": [["\"Please allow for the bun. Do NOT send a feather.\"", ["round", "bun", "goat"], 1, "It's a hat on a BUN. It's just sort of parked there. It could roll."],
+			["\"I will be on duty. Can it go on over my other one?\"", ["badge", "tall", "gnome"], 0, "Two hats. At ONCE. There's got to be a law, and he'd be the one who KNEW it."],
+			["\"Too big is GOOD. I want it to go down to my NOSE!!!\"", ["curlers", "round", "small"], 2, "I can't see who it is now. Neither can they. They've just walked into a bush."],
+			["\"I set it on Fridays. It won't be coming out for a hat.\"", ["bun", "curlers", "badge"], 1, "Those are load bearing. You could land a small PLANE on that."],
+			["\"IT IS FOR MY HEAD. I HAVE THE USUAL NUMBER.\"", ["gnome", "small", "round"], 2, "That's the only one it nearly FITS. I don't like that at all."]],
+		"no": ["It's not for that one. Read it again. Think about what's on TOP.", "It'd slide right off. There's no GRIP.", "No. That one's got its own arrangements."],
+		"last": "A bun, a badge, a child, a set of curlers. They wouldn't share a BUS. What are they doing sharing a HAT?"},
+	"word": {"kind": "who", "bits": true, "title": "HOW TO THROW A SURPRISE WHAT?", "ask": "These are all the things you can throw. I've been THOROUGH. If it's not up here, it isn't a word.",
+		"them": [["PUNCH", "One arm. One person. It's over very quickly."], ["TANTRUM", "You need a floor, and somebody watching."], ["PLATE", "They do it at weddings. In daylight, so you can duck."],
+			["COUP", "Everybody's in on it, except whoever's in CHARGE."], ["BOOMERANG", "It comes back. I don't see what you'd GAIN."], ["PILLOW", "I've done it alone. For HOURS. You get tired of fetching it."]],
+		"facts": [["There's a bit of a letter sticking out of the scratching. It's the leg of a P.", ["TANTRUM", "BOOMERANG"], "Four left, with a P in. There aren't any OTHERS. I went through them twice."],
+			["You do it with the lights OFF.", ["PLATE"], "You'd want to see where that was going. Everybody would."],
+			["It takes the WHOLE TOWN.", ["PUNCH", "PILLOW"], "Then there's only one word it can BE. Oh, that's not good. That's a FRENCH one."]],
+		"no": {"COUP": "It fits. That's what's worrying me. It FITS."},
+		"last": "The whole town. In the dark. And then they LEAP. I know what you call that."},
+	"shuffle": {"kind": "shuffle", "title": "HOLDING MY PLACE", "ask": "When Lyle moves up, I move up. Not BEFORE. There are only two rules, and that's the big one.",
+		"good": ["One step! We're MOVING. It's really happening.", "Another one. They must be letting people IN.", "I can smell the front. It smells like a FARM. A nice one.", "That's four. I can see what Lyle uses in his HAIR.", "Five. I'm standing in Lyle's SHOES. I mean I'm IN them."],
+		"soon": ["Sorry. SORRY. I thought you'd gone.", "That was his heel. He's being very nice about it.", "He was only shifting his WEIGHT. He's allowed to do that."], "late": "A pigeon's cut IN. It just walked in. It didn't even look at me!"},
+	"torn": {"kind": "torn", "title": "THE REST OF THE SIGN", "ask": "The wind got it in four pieces. They'll only fit ONE way. Look at how they're torn.",
+		"says": ["PLEASE WAIT", "UNTIL THIS GRASS IS UP.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
+		"good": ["It FITS. I knew it. I said GRASS, and it's grass.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
+		"no": ["That's off a different sign. This square's FULL of opinions.", "It doesn't fit. There's a gap you could mail a LETTER through.", "No. Follow the edge along. It goes up where the other one goes UP."]},
 }
 
 
@@ -218,6 +276,15 @@ static func play(which: String) -> Mini:
 		"duet": return HomeMade.Duet.new(o)
 		"carton": return HomeMade.Carton.new(o)
 		"pull": return HomeMade.Pull.new(o)
+		"sketch": return Sketch.Draw.new(o)
+		"meet": return Sketch.Meet.new(o)
+		"morning": return TownClock.SevenOClock.new(o)
+		"wish": return Suggest.Wish.new(o)
+		"shuffle": return TheLine.Shuffle.new(o)
+		"torn": return TheLine.Torn.new(o)
+		"slips": return HatSlips.new(o)
+		"reviews": return TwoStars.Reviews.new(o)
+		"peck": return TwoStars.Peck.new(o)
 		"loop": return FairGames.Loop.new(o)
 		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
@@ -292,7 +359,7 @@ class Who extends Desk:
 	## them: [[name, what he knows about them], ...]: up to six, and they've all been painted.
 	## facts: [[what he knows about whoever did it, [who that rules out], what he says when they're gone], ...]
 	## no: {name: what he says if he crosses them out and it could still be them}. Otherwise one of NOPE.
-	## last: what he says to whoever's left.
+	## last: what he says to whoever's left. bits: they're words, and there's nobody to have a face.
 	const NOPE := ["No. That one could still be them. I'm not a BULLY.", "I crossed them out, and it felt wrong. I've uncrossed them.", "It fits them. I read it again. It still FITS them."]
 	var pick := 0
 	var n := 0 # which fact
@@ -365,17 +432,21 @@ class Who extends Desk:
 			var w: String = o.them[i][0]
 			var gone := w in out
 			paper(r, PAPER.darkened(0.45 if gone else 0.0), i == pick and not done)
-			face(w, Rect2(r.position + Vector2(8, 8), Vector2(90, 90)), Color(0.45, 0.45, 0.45) if gone else Color.WHITE)
-			block(Rect2(r.position + Vector2(8, 101), Vector2(258, 28)), w, 20, INK, Kit.bold)
-			block(Rect2(r.position + Vector2(106, 8), Vector2(160, 92)), o.them[i][1], 20, INK if gone else BLUE)
+			if o.has("bits"): # it's a word, and not a person
+				block(Rect2(r.position + Vector2(10, 10), Vector2(254, 44)), w, 34, INK, Kit.bold, true)
+				block(Rect2(r.position + Vector2(12, 58), Vector2(250, 70)), o.them[i][1], 21, INK if gone else BLUE)
+			else:
+				face(w, Rect2(r.position + Vector2(8, 8), Vector2(90, 90)), Color(0.45, 0.45, 0.45) if gone else Color.WHITE)
+				block(Rect2(r.position + Vector2(8, 101), Vector2(258, 28)), w, 20, INK, Kit.bold)
+				block(Rect2(r.position + Vector2(106, 8), Vector2(160, 92)), o.them[i][1], 20, INK if gone else BLUE)
 			if gone:
 				var k := clampf((t - float(fresh[w])) * 6.0, 0.0, 2.0)
 				var a := r.position + Vector2(12, 12)
-				var b := r.position + Vector2(94, 94)
+				var b := r.position + (Vector2(262, 122) if o.has("bits") else Vector2(94, 94))
 				draw_line(a, a.lerp(b, minf(k, 1.0)), Color("d8301e"), 7.0)
 				if k > 1.0: draw_line(Vector2(b.x, a.y), Vector2(b.x, a.y).lerp(Vector2(a.x, b.y), k - 1.0), Color("d8301e"), 7.0)
 			elif done:
-				draw_arc(r.position + Vector2(53, 53), 58.0, -1.4, -1.4 + TAU * 1.05 * clampf((t - float(fresh[out[-1]]) - 0.4) * 1.8, 0.0, 1.0), 40, Color("d8301e"), 6.0)
+				draw_arc(r.position + (Vector2(137, 60) if o.has("bits") else Vector2(53, 53)), 58.0, -1.4, -1.4 + TAU * 1.05 * clampf((t - float(fresh[out[-1]]) - 0.4) * 1.8, 0.0, 1.0), 40, Color("d8301e"), 6.0)
 		speaks(436)
 
 

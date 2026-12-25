@@ -72,7 +72,7 @@ const AWAY := {
 	"Fry Vleem": [["Do you want sauce? We've got three. They're all called sauce."], ["I said \"my pleasure\" and it WAS."], ["I've been told they aren't supposed to hum."]],
 	# the lot behind the old supermarket
 	"Gate Guard": [["Nobody gets in without a badge. Or with one. It's quiet."], ["I was in an episode. I'm the shadow in Utah."]],
-	"Other Gate Guard": [["He does the gate. I do the other bit of the gate."], ["You hear something? No? That's what I'll put down, then."]],
+	"Other Gate Guard": [["He does the gate. I do the other half of the gate."], ["You hear something? No? That's what I'll put down, then."]],
 	"Boom Mike": [["Say something normal. ...No. Try again."], ["I can hear your stomach. It's in the show now."], ["People think silence is nothing. I've got forty kinds. I've got one from a church."]],
 	"Pam": [["We're four minutes over, and we haven't started."], ["I've got two pens and one of them's for crying."], ["If anybody asks, that wall's always been there."]],
 	"Rex Verity": [["Which side's my good side? They've told me. They won't tell me WHY."], ["What are they hiding? ...Sorry. It just comes out. I said it to my dentist."]],
@@ -81,7 +81,7 @@ const AWAY := {
 	# down the hill
 	"dy_hill/Mavis": [["Keep off the ramp, hon. It's got a wheelbarrow on it, and the wheelbarrow's got a TEMPER."], ["Nobody's allowed to win twice. Nobody's ever tried."]],
 	"dy_hill/Elmer": [["You can always tell a good one. It's got a bit of string on it."], ["Folks think it's about going fast. It's about still having the wheels."]],
-	"dy_hill/Dolores": [["I packed a sandwich, for the bottom. I've never got there hungry."], ["Do these go left, dear? It hasn't come up before."]],
+	"dy_hill/Dolores": [["I packed a sandwich, for the bottom. I've never gotten there hungry."], ["Do these go left, dear? It hasn't come up before."]],
 	"dy_hill/Trent": [["I've had it in a wind tunnel, Norm. It was a hallway. My cousin had a fan."], ["I'm not nervous. I'm AERODYNAMIC."]],
 	# the little town, the lodge, the inn, the circle
 	"ry_hall/Pete": [["Mm."], ["Watch the river. It's still wet."], ["That man there's been waiting on that platform since 1981. I gave him a bench."]],
@@ -104,7 +104,7 @@ const AWAY := {
 	# October, 1994. He's nine.
 	"Mom, 1994": [["I'm right here, sweetheart. I'm just going to stand here a minute."], ["Have you got your shoes on the right feet? Oh, you have. Look at you."]],
 	"Ida, 1994": [["It's past eight, Norbert. I'm not counting. I'm just telling you what it is."], ["Look both ways. I'll look too."]],
-	"Miss Quill, 1994": [["Hello. I'm new. Is it always this quiet? ...It's wonderful."], ["I've got four boxes of books in the car. I'm only meant to be here a year."]],
+	"Miss Quill, 1994": [["Hello. I'm new. Is it always this quiet? ...It's wonderful."], ["I've got four boxes of books in the car. I'm only supposed to be here a year."]],
 	"Deputy Dale, 1994": [["Evening, partner. You're out late."], ["You need anything, you look for the fella with the cones."]],
 	"Wanda, 1994": [["I got you a napkin, sugar. You've got a bit of today on your chin."], ["Sit anywhere, hon. Your feet'll reach, one of these years."]],
 	# in line, in the cold. Anybody
