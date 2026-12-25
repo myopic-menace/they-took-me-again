@@ -11,13 +11,13 @@ const NAMES := {"Ice Cream Driver": "ffc0d8"}
 const LOOKS := {"Ice Cream Driver": {"skin": "8a5a42", "hair": "e8e4dc", "hair_style": "short", "beard": "tache", "top": "f4f4f0", "tie": "f08aa0", "legs": "f4f4f0", "hat": "cap", "hat_c": "f08aa0", "belly": 0.5}}
 const KEEPS := ["lf_cream"]
 const MEDALS := {"lf_cream": ["The Whole Side Of The Truck", "Twelve pictures. I've eaten every PICTURE.", "Try all twelve things the ice cream truck sells."]}
-const FACTS := ["An ice cream truck has to stop playing when it stops moving. It's the LAW, in some places. It's got the right to remain silent.", "Brain freeze isn't in your brain. It's in the roof of your mouth. The roof just TELLS on you.",
+const FACTS := ["An ice cream truck has to stop playing when it stops moving. It's the LAW, in some places. I respect a truck that knows when to say NOTHING.", "Brain freeze isn't in your brain. It's in the roof of your mouth. The roof just TELLS on you.",
 	["@Ice Cream Driver", "The first ice cream on a stick was an accident. An eleven year old left his drink on the porch. He waited EIGHTEEN YEARS to tell anybody."]]
 ## On the side of the truck: [what it is, what Norb says about it]
 const SELLS := [["Orange On A Stick", "It's cold, it's orange, and it's got a handle. That's good ENGINEERING."], ["The Rocket", "Three stages. Red, white and blue. I've reached the second stage. We're go for BLUE."], ["Fudge Bar", "It's a very serious one, this. You don't talk during a fudge bar."],
-	["Ice Cream Sandwich", "Two hands. Both sides at once. You've got to go around it like a CLOCK."], ["Strawberry Crunch", "It's got a coat on. I respect that. It's got a pink coat, and it's eighty degrees."], ["Lemon Ice", "My whole face went to the MIDDLE. It's coming back. There it goes."],
+	["Ice Cream Sandwich", "Two hands. Both sides at once. You've got to go around it like a CLOCK."], ["Strawberry Crunch", "It's got a coat on. I respect that. It's got a pink coat, and it's eighty degrees."], ["Lemon Ice", "My face shut. All of it. Like a DRAWER."],
 	["Banana Bar", "It's bananas. It says so. For once somebody's just TELLING me."], ["The Face", "It's supposed to be a rabbit. One gumball's on the chin. He looks like he's seen the BUDGET."], ["Cherry Twist", "It goes round and round. I had to turn my head. I've had a workout."],
-	["Watermelon Slice", "The seeds are chocolate. They've put DECOY SEEDS in it. That's the best work I've seen all year."], ["The Double Stick", "It's meant for two people. You break it in half. ...I broke it in half."], ["Root Beer Float, Frozen", "They stopped it from floating. I didn't know you could just STOP one."]]
+	["Watermelon Slice", "The seeds are chocolate. They've put DECOY SEEDS in it. That's the best work I've seen all year."], ["The Double Stick", "It's meant for two people. You break it in half. ...I broke it in half."], ["Root Beer Float, Frozen", "They stopped it from floating. That's a lot of POWER for one freezer."]]
 const SAYS := ["What'll it be, chief?", "Take your time. The freezer's in no rush.", "Afternoon! It's all cold.", "Two dollars, any picture you like.", "The pictures are bigger than the ice cream. I tell everybody."]
 const NONE := ["No trouble. I come by again.", "Just looking's free, chief.", "I'll be around. That's the job."]
 const HEARD := ["That's the TUNE. Don't run. Nobody respects a man who runs. ...Walk FAST.", "There's a truck, and it's playing music so that people come OUT. ...It's working.", "I know that tune. I don't know where it's coming from. That's how they GET you. I've got two dollars."]
@@ -42,7 +42,7 @@ static func warm() -> bool:
 	if not ResourceLoader.exists("res://extras/seasons.gd"): return true
 	var at: float = load("res://extras/seasons.gd").call("at")
 	return at > 0.7 and at < 2.3
-static func about() -> bool: return warm() and G.hour >= 12.0 and G.hour < 19.0
+static func out_now() -> bool: return warm() and G.hour >= 12.0 and G.hour < 19.0
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -53,7 +53,7 @@ static func tick(g: Game, dt: float) -> void:
 			_t = {}
 			g.place.remove("lf_cream")
 		_wait -= dt
-		if _wait > 0.0 or not about() or g.place.inside >= 0: return
+		if _wait > 0.0 or not out_now() or g.place.inside >= 0: return
 		_wait = 8.0 # if there's no room for it just now
 		_t = _start(g)
 		if _t.is_empty(): return
