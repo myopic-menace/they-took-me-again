@@ -422,7 +422,7 @@ func pause(why := "") -> void:
 	var midway := tied() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
-	ui.hints.modulate.a = 0.0 # those buttons do nothing in here
+	ui.hint_box.modulate.a = 0.0 # those buttons do nothing in here
 	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false

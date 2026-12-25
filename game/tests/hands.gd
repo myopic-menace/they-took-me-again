@@ -717,6 +717,12 @@ func hinted() -> void:
 	Settings.hints = 1
 	await frames(60)
 	check(g.ui.hint_box.modulate.a == 1.0, "or always")
+	g.pause()
+	await frames(10)
+	check(g.ui.hint_box.modulate.a == 0.0, "but not over the pause menu")
+	await press(JOY_BUTTON_B)
+	await frames(120)
+	check(g.ui.hint_box.modulate.a == 1.0 and g.ui.hints.modulate.a == 1.0, "and with their words when he's back from it")
 	Settings.hints = 2
 	await frames(800)
 	check(g.ui.hint_box.modulate.a == 0.0, "or never")
