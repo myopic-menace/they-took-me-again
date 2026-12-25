@@ -580,7 +580,7 @@ class Sample extends Turns.Desk:
 				good = true
 				Sound.play("squeak", 0.0, 1.5)
 				juice().jolt(8.0)
-				poof(voice() - Vector2(0, 40), "SQUEAK!", UI.AMBER, 24, "star")
+				poof(voice() + Vector2(150, 30), "SQUEAK!", UI.AMBER, 24, "star")
 
 	func lane() -> Rect2: return Rect2(area.position + Vector2(300, 70), Vector2(560, 300))
 
