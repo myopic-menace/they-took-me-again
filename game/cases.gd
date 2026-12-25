@@ -663,7 +663,7 @@ const TOWN := [
 
 	{"id": "smallstep", "from": 7, "title": "One Small Step, And Another One", "lead": "Two sets of footprints next to the lander. One's boots. The other's SLIPPERS. Who goes to the Moon in slippers?",
 		"stops": [
-			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size ten. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."]]},
+			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size ten. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."], ["Norb", "I've put my feet in them. I'm looking at what he was looking at."], ["Norb", "It's just sky. There's nothing THERE."]]},
 			{"at": "lander", "place": "moon", "hint": "Check the lander.", "talk": [["Norb", "There's a note under the clamp. \"BACK IN FIVE. PLEASE WAIT. K.\""], ["Norb", "They didn't leave him behind by ACCIDENT. They didn't see the NOTE."]]}],
 		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's behind the register.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
 		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
