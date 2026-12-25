@@ -33,6 +33,14 @@ const THINGS := {
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's DUSTING.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never SAID."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
 
+## What the two of them have to say about it: how many there are on it by then, and the words. Each once.
+const TALK := [
+	[1, [["Norb", "You went through my POCKETS."], ["Mom", "I go through everybody's pockets, hon. It's only you."]]],
+	[5, [["Mom", "I do that shelf on Thursdays."], ["Norb", "You'll smudge the PRINTS."], ["Mom", "They're all yours, sweetie."]]],
+	[10, [["Mom", "Barb came by to see it."], ["Norb", "It's CLASSIFIED, Mother."], ["Mom", "She stayed two hours. She'd like to know what the onion's for."], ["Norb", "...So would everybody."]]],
+	[16, [["Norb", "Why's there a SOCK on it?"], ["Mom", "I thought that was yours."], ["Norb", "I thought it was YOURS."], ["Mom", "..."], ["Mom", "Well, it's dry now."]]],
+	[99, [["Mom", "I read my card."], ["Norb", "It's only for the RECORD."], ["Mom", "I know, hon. I've had it laminated."]]]]
+
 
 static func box() -> Dictionary: return Extras.box("momshelf")
 static func mine() -> int: return int(box().get("mine", 0))
@@ -67,6 +75,22 @@ static func verb(id: String) -> String:
 
 
 static func wants(id: String) -> bool: return id == ID and not box().has("met") and G.hero == "Norb"
+
+
+static func _next() -> int:
+	for i in TALK.size():
+		if i in box().get("said", []).map(func(k: Variant) -> int: return int(k)): continue
+		if TALK[i][0] <= (99 if mine() > 0 else have().size()) and (i != 3 or "sd_boat" in have()) and (i != 2 or "sd_lodge" in have()): return i
+	return -1
+
+
+static func chat(s: Story, who: String) -> Array:
+	if who != "Mom" or not box().has("met") or _next() < 0: return []
+	return [["About that shelf", func() -> void:
+		var i := _next()
+		if not box().has("said"): box()["said"] = []
+		box().said.append(i)
+		await s.g.talk(TALK[i][1])]]
 
 
 static func use(s: Story, id: String) -> bool:
@@ -237,4 +261,9 @@ static func robot(g: Game) -> void:
 	await g.story.use(ID)
 	if mine() != 1 or have().size() != THINGS.size(): bad.call("no last card")
 	await g.story.use(ID)
+	for i in TALK.size():
+		var c := chat(g.story, "Mom")
+		if c.is_empty(): return bad.call("Mom's run out after %d" % i)
+		await (c[0][1] as Callable).call()
+	if not chat(g.story, "Mom").is_empty(): bad.call("Mom won't stop")
 	print("ROBOT: Mom's shelf holds %d" % have().size())
