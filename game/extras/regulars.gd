@@ -164,7 +164,7 @@ const MORE := {
 		[["Nurse Ginny", "We found your radio dial. It was behind the cabinet. You never swallowed it."], ["Norb", "..."], ["Norb", "Then what's been humming?"]]],
 	"Virgil": [
 		[["Virgil", "Another ski came in."], ["Norb", "The right one?"], ["Virgil", "Another left. I've strapped them together. They'll go fine, as long as you want to go around."]],
-		[["Virgil", "One of the spares got out on Tuesday."], ["Norb", "It DROVE?"], ["Virgil", "It rolled. Eleven feet. We're thinking of giving it a number."]]],
+		[["Virgil", "One of the spares got out on Tuesday."], ["Norb", "It DROVE?"], ["Virgil", "It rolled. Fourteen feet. We're thinking of giving it a number."]]],
 	"Lucille": [
 		[["Lucille", "The man who does owls was asking about you."], ["Norb", "What did he say?"], ["Lucille", "\"Who?\""]],
 		[["Lucille", "Your mom finished the mug."], ["Norb", "In LETTING GO?"], ["Lucille", "Well, that's the last class. She's still holding the handle."]]],

@@ -8,11 +8,11 @@ const PAIRS := {
 			"say": [["Norb", "What's in it?"], ["Mrs. Lumley", "I'd rather not say, in the street."], ["Mr. Stubbs", "I'd rather not, either."], ["Norb", "Then how do you know it's yours?"], ["Mrs. Lumley", "Because I'd rather not say."]],
 			"ask": ["SHAKE it", "Whisper it. To ME"], "then": [
 				[["Mr. Stubbs", "It went \"clonk\"."], ["Mrs. Lumley", "Mine goes \"clonk\"."], ["Mr. Stubbs", "Mine's never made a sound. It sounds upset."]],
-				[["Mrs. Lumley", "(It's eleven wooden spoons, and a photograph of a horse.)"], ["Mr. Stubbs", "(It's a wedding suit. It's not that kind of wedding.)"], ["Norb", "...I can't help you people."]]]},
+				[["Mrs. Lumley", "(It's nine wooden spoons, and a photograph of a horse.)"], ["Mr. Stubbs", "(It's a wedding suit. It's not that kind of wedding.)"], ["Norb", "...I can't help you people."]]]},
 		{"hear": [[1, "Yours is the blue toothbrush."], [0, "I'd have said I was the green."], [1, "The green's got a chew mark."], [0, "Yes."]],
 			"say": [["Norb", "You OPENED it."], ["Mrs. Lumley", "It isn't mine."], ["Mr. Stubbs", "It isn't mine, either. But neither of us had anything for the night."], ["Mrs. Lumley", "His name's Vince. He plays the harmonica. He irons his socks."], ["Norb", "Where is he?"], ["Mr. Stubbs", "I expect he's got one of ours."]],
 			"ask": ["Then who's got the THIRD one?", "Does Vince wear a HAT?"], "then": [
-				[["Mrs. Lumley", "Whoever it is, they've got eleven wooden spoons, and they're doing their best."]],
+				[["Mrs. Lumley", "Whoever it is, they've got nine wooden spoons, and they're doing their best."]],
 				[["Mr. Stubbs", "There's a hat box. It's locked."], ["Norb", "..."], ["Norb", "I'd like to meet this man."]]]},
 		{"hear": [[0, "Is that my shirt you've got on?"], [1, "It's Vince's."], [0, "Then why do I feel like I ironed it?"], [1, "You did, Mr. Stubbs."]],
 			"say": [["Mr. Stubbs", "He wrote to us. He's in Akron. He's been wearing my wedding suit."], ["Norb", "Is he sending it back?"], ["Mrs. Lumley", "He's getting married in it. He met a woman on the train. She asked about the spoons."], ["Mr. Stubbs", "He says to keep the harmonica."]],
@@ -57,7 +57,7 @@ const PAIRS := {
 			"say": [["Tour Guide", "And here we have a local. Look at the coat. You won't see that in Cleveland."], ["The Whole Group", "Does it talk?"], ["Norb", "That mailbox is from 1962. They moved it eight feet, so it couldn't see the BANK."], ["The Whole Group", "Oh, he's good. Is he extra?"]],
 			"ask": ["Follow ME. I know EVERYTHING", "Where's the rest of the GROUP?"], "then": [
 				[["Tour Guide", "Sir, I've got the umbrella."], ["Norb", "..."], ["Norb", "He's got the umbrella. I can't argue with that. That's a SYSTEM."]],
-				[["Tour Guide", "I lost eleven at the donut place."], ["The Whole Group", "They looked happy. I nearly went."]]]},
+				[["Tour Guide", "I lost seven at the donut place."], ["The Whole Group", "They looked happy. I nearly went."]]]},
 		{"hear": [[0, "This is the oldest bench in Ohio."], [1, "It says 2009."], [0, "It's had a hard life."]],
 			"was": [[["The Whole Group", "It's the local! I told everybody at the hotel about the mailbox."]], []],
 			"say": [["Norb", "You're making this up."], ["Tour Guide", "All right. What do YOU know about this street?"], ["Norb", "It was a creek. They put it in a pipe. If you lie down you can hear it being ANGRY."], ["The Whole Group", "..."], ["The Whole Group", "I can hear it!"], ["Tour Guide", "...So can I."]],

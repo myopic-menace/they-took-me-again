@@ -191,7 +191,7 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _tilly() -> String:
-	return Fresh.of(["I'm nine. I've been nine for AGES.", "I've got eleven dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."])
+	return Fresh.of(["I'm nine. I've been nine for AGES.", "I've got six dollars, and it's all his.", "You blink when you've got goblins. Everybody does. YOU do it with your whole coat.", "My mom thinks this is piano."])
 
 
 static func _comics(s: Story, at: int) -> void:
