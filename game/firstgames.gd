@@ -12,6 +12,9 @@ static func play(which: String) -> Mini:
 		"herd": return Herd.new()
 		"cupboards": return Cupboards.new()
 		"stairs": return Stairs.new()
+		"rack": return Rack.new()
+		"numberplate": return Numberplate.new()
+		"mail": return Envelopes.new()
 		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
@@ -1472,3 +1475,363 @@ class Stairs extends Mini:
 			for q in 9: draw_line(a + w, a + w + Vector2(cos(q * 0.7 + 2.0) * 21, sin(q * 0.7 + 2.0) * 21), Color("f0d060") if gap > near() and gap < far() else Color("b09848"), 4)
 		draw_rect(r, UI.LINE, false, 2)
 		middle(area.position + Vector2(440, 446), "Gus: \"%s\"" % said, 23, c_ if hush > 0.0 else UI.TEXT)
+
+
+# ================================================================ something to hang things on
+
+class Rack extends Mini:
+	## The night shift comes in for lunch, and there's a man standing in the corner with his arms out. So they use him.
+	const BRINGS := [["coat", -1], ["scarf", 1], ["umbrella", 1], ["coat", -1], ["lunchbox", -1], ["coat", 1], ["hat", -1]]
+	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he getting on?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
+		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. He's not to have dairy after nine.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
+		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"Did the rack just BREATHE?\" \"They all do now. You get used to it.\""]
+	var th := 0.12
+	var v := 0.0
+	var b := 0.0 # how much more's on one side than the other
+	var on: Array = []
+	var n := -1
+	var clock := 0.0
+	var drops := 0
+	var down := 0.0
+	var said := "(Arms out. Eyes shut. I'm FURNITURE.)"
+	var c_ := UI.TEXT
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func step(dt: float) -> void:
+		if ended or t < 1.2: return
+		if down > 0.0:
+			down -= dt
+			th = move_toward(th, 0.0, dt * 0.9)
+			v = 0.0
+			return
+		clock += dt
+		if clock > 3.6 or n < 0:
+			clock = 0.0
+			n += 1
+			if n >= BRINGS.size():
+				n = BRINGS.size() - 1
+				end(clampf(1.0 - drops * 0.18, 0.3, 1.0), 0.4)
+				return
+			said = SAYS[n]
+			c_ = Color("c8b8f0")
+		if on.size() <= n and clock > 1.3:
+			on.append(BRINGS[n])
+			b += BRINGS[n][1] * 0.42
+			v += BRINGS[n][1] * 0.22
+			Sound.play("item", -10.0)
+		var push := Controls.stick().x
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): push = clampf((get_local_mouse_position().x - area.position.x - 440.0) / 120.0, -1.0, 1.0)
+		v += (b + sin(th) * Settings.by(1.3, 2.0) + push * 1.9) * dt
+		v *= 1.0 - dt * 0.9
+		th += v * dt
+		if absf(th) > 0.62:
+			drops += 1
+			down = 1.6
+			b *= 0.3
+			said = ["\"It's one of the WOBBLY ones.\"", "\"Somebody should bolt that down.\"", "\"It said 'ow'.\" \"They do that.\"", "\"That's coming out of somebody's paycheck.\""][drops % 4]
+			c_ = Color("ff9a7a")
+			Sound.play("thud")
+
+	func _crew(p: Vector2, i: int, holding: String) -> void:
+		var c: Color = [Color("9a7ac8"), Color("7ab0a8"), Color("c88aa8"), Color("8a9ad0")][i % 4]
+		Net.Pic._oval(self, p + Vector2(0, -56), Vector2(30, 58), c)
+		draw_circle(p + Vector2(0, -132), 26, c)
+		for q: float in [-1.0, 1.0]:
+			draw_line(p + Vector2(q * 10, -150), p + Vector2(q * 18, -176), c, 6)
+			draw_circle(p + Vector2(q * 18, -180), 11, Color("f4f0e4"))
+			draw_circle(p + Vector2(q * 18, -179), 4, Color.BLACK)
+		draw_arc(p + Vector2(0, -130), 10, 0.3, PI - 0.3, 10, Color("2a2036"), 3)
+		if holding != "": _thing(p + Vector2(0, -92), holding, i)
+
+	func _thing(p: Vector2, what: String, i := 0) -> void:
+		match what:
+			"coat":
+				var c: Color = [Color("c06a4a"), Color("4a7ab0"), Color("6a9a5a"), Color("b0964a")][i % 4]
+				draw_colored_polygon([p + Vector2(-16, 0), p + Vector2(16, 0), p + Vector2(24, 62), p + Vector2(-24, 62)], c)
+				for q: float in [-1.0, 1.0]: for k in 2: draw_line(p + Vector2(q * 15, 5 + k * 14), p + Vector2(q * 30, 32 + k * 14), c.darkened(0.15), 9) # four sleeves
+				draw_line(p + Vector2(0, 2), p + Vector2(0, 60), c.darkened(0.35), 2)
+			"scarf":
+				for q in 9: draw_rect(Rect2(p + Vector2(-9 + sin(t * 2.0 + q) * 2.0, q * 13), Vector2(18, 13)), Color("e8c84a") if q % 2 else Color("b84a6a"))
+			"umbrella":
+				draw_line(p, p + Vector2(0, 76), Color("2a2a34"), 5)
+				draw_colored_polygon([p + Vector2(0, 74), p + Vector2(-13, 16), p + Vector2(13, 16)], Color("3a8a9a"))
+				draw_circle(p + Vector2(0, 80 + fmod(t * 40.0, 34.0)), 3, Color("8ad0f0"))
+			"lunchbox":
+				draw_arc(p + Vector2(0, 12), 11, PI, TAU, 10, Color("8a8a90"), 4)
+				draw_rect(Rect2(p + Vector2(-24, 12), Vector2(48, 32)), Color("d85a4a")); draw_rect(Rect2(p + Vector2(-24, 24), Vector2(48, 5)), Color("f0e0c0"))
+			"hat":
+				Net.Pic._oval(self, p + Vector2(0, 12), Vector2(30, 6), Color("6a8a5a")); draw_rect(Rect2(p + Vector2(-15, -8), Vector2(30, 19)), Color("6a8a5a"))
+
+	func _draw() -> void:
+		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright. They keep hanging things on ONE SIDE." % Controls.key("move"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
+		var a := r.position
+		draw_rect(r, Color("5a5474"))
+		for i in 11: draw_rect(Rect2(a + Vector2(i * 80, 0), Vector2(3, 280)), Color("4e4868"))
+		draw_rect(Rect2(a + Vector2(0, 280), Vector2(840, 80)), Color("6a6078"))
+		draw_rect(Rect2(a + Vector2(40, 40), Vector2(150, 74)), Color("2a2838")) # the menu
+		for q in 3: draw_string(Kit.bold, a + Vector2(52, 62 + q * 21), ["TODAY: GREEN", "ALSO: PINK", "NOT PINK"][q], HORIZONTAL_ALIGNMENT_LEFT, 130, 17, [Color("8ae0a0"), Color("f0a0c0"), Color("9a96a8")][q])
+		draw_rect(Rect2(a + Vector2(680, 70), Vector2(100, 212)), Color("b8b0cc")); draw_rect(Rect2(a + Vector2(690, 150), Vector2(6, 40)), Color("e8e4f0")) # and what he came for
+		draw_line(a + Vector2(680, 140), a + Vector2(780, 140), Color("8a84a0"), 3)
+		var foot := a + Vector2(420, 338)
+		var k := 2.1
+		Net.Pic._oval(self, foot + Vector2(0, 4), Vector2(70, 14), Color(0, 0, 0, 0.18))
+		FirstGames.norb(self, foot, th, true, 0.55, k)
+		var spots := {-1: 0, 1: 0}
+		for i in on.size():
+			var side: int = on[i][1]
+			var at := Vector2(side * (50.0 - spots[side] * 13.0), -66 + spots[side] * 3.0) * k
+			spots[side] += 1
+			draw_set_transform(Vector2.ZERO)
+			_thing(foot + at.rotated(th), on[i][0], i)
+		if n >= 0 and n < BRINGS.size() and down <= 0.0 and not ended: # whoever's got the next thing
+			var side: int = BRINGS[n][1]
+			var from := 420.0 + side * 500.0
+			var to := 420.0 + side * 185.0
+			var x := lerpf(from, to, clampf(clock / 1.2, 0, 1)) if clock < 1.5 else lerpf(to, from, clampf((clock - 1.5) / 1.6, 0, 1))
+			if x > -20 and x < 860: _crew(a + Vector2(x, 340 - absf(sin(clock * 8.0)) * 5.0), n, BRINGS[n][0] if on.size() <= n else "")
+		edges(r)
+		draw_rect(r, UI.LINE, false, 2)
+		draw_arc(area.position + Vector2(440, 330), 210, -PI / 2 - 0.62, -PI / 2 + 0.62, 24, Color(1, 1, 1, 0.12), 6)
+		var tip := area.position + Vector2(440, 330) + Vector2(sin(th), -cos(th)) * 210
+		draw_circle(tip, 9, UI.GREEN if absf(th) < 0.3 else UI.AMBER if absf(th) < 0.47 else Color("ff5a4a"))
+		middle(area.position + Vector2(440, 450), said, 21, c_)
+
+
+# ================================================================ a photo, a sketch, and a rubbing
+
+class Numberplate extends Mini:
+	## Three pieces of evidence, and none of them's got all of it. She's very thorough. She's just also got begonias.
+	const HAS := [["M", "N", "H", "W"], ["8", "6", "0", "3"], ["7", "I", "T", "F"], ["4", "7", "1", "L"]]
+	const IS := ["N", "0", "T", "1"]
+	const NOPE := ["That's the milkman, dear.", "That's Harold's old car. He's not in it.", "No. I'd have remembered THAT one."]
+	var on := 0
+	var got := [0, 0, 1, 0]
+	var tries := 0
+	var said := "It's all there, dear. You only have to look at it properly."
+	var c_ := UI.TEXT
+	var rest := 0.0
+	var won := false
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func step(dt: float) -> void:
+		if rest > 0.0 and not ended:
+			rest -= dt
+			if rest <= 0.0: end([1.0, 0.85, 0.65, 0.4][mini(tries, 3)], 0.1)
+
+	func _slot(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(250 + i * 78 + (46 if i == 3 else 0), 336), Vector2(66, 78))
+
+	func _turn(by: int) -> void:
+		got[on] = posmod(got[on] + by, 4)
+		Sound.play("tick", -6.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.5 or rest > 0.0: return
+		if e is InputEventMouseButton:
+			if not e.pressed or e.button_index != MOUSE_BUTTON_LEFT: return
+			get_viewport().set_input_as_handled()
+			for i in 4:
+				if _slot(i).grow(5).has_point(mouse_at(e)):
+					on = i
+					_turn(1)
+					return
+			if Rect2(area.position + Vector2(620, 340), Vector2(180, 70)).has_point(mouse_at(e)): _say()
+			return
+		var hit := true
+		if e.is_action_pressed("g_left"): on = posmod(on - 1, 4)
+		elif e.is_action_pressed("g_right"): on = posmod(on + 1, 4)
+		elif e.is_action_pressed("g_up"): _turn(1)
+		elif e.is_action_pressed("g_down"): _turn(-1)
+		elif Mini.pressed(e): _say()
+		else: hit = false
+		if hit: get_viewport().set_input_as_handled()
+
+	func _say() -> void:
+		var ok := 0
+		for i in 4: ok += int(HAS[i][got[i]] == IS[i])
+		if ok == 4:
+			said = "Yes, dear. That's what I've got written down."
+			c_ = UI.GREEN
+			rest = 2.0
+			Sound.play("good")
+			return
+		tries += 1
+		c_ = Color("ff9a7a")
+		Sound.play("bonk")
+		if tries >= 3:
+			for i in 4: got[i] = HAS[i].find(IS[i])
+			said = "It's N, zero, T, dash, one, dear. I'll just TELL you."
+			rest = 2.4
+		else: said = ("%s %s" % [NOPE[(tries + ok) % 3], ["", "One of those is right.", "Two of those are right.", "Only one's wrong."][ok]]).strip_edges()
+
+	func _plate(p: Vector2, w: float) -> void:
+		draw_rect(Rect2(p, Vector2(w, 54)), Color("f0ead8"))
+		draw_rect(Rect2(p, Vector2(w, 54)), Color("5a5648"), false, 3)
+
+	func _draw() -> void:
+		frame("WHAT MRS. HENDERSHOT SAW", "%s picks a letter and changes it. %s says it out loud." % [Controls.key("move"), Controls.key("use")])
+		var a := area.position + Vector2(20, 60)
+		var ink := Color("2a2a30")
+		draw_rect(Rect2(a, Vector2(840, 256)), Color("7a5a48"))
+		for i in 6: draw_line(a + Vector2(0, 20 + i * 44), a + Vector2(840, 26 + i * 44), Color("6e5040"), 2)
+		# the photo: there's a gnome in it
+		var p := Rect2(a + Vector2(20, 22), Vector2(252, 196))
+		draw_rect(p.grow(9), Color("f6f2e8"))
+		draw_rect(p, Color("8ab0c0"))
+		draw_rect(Rect2(p.position + Vector2(0, 116), Vector2(252, 80)), Color("6a9a50"))
+		draw_rect(Rect2(p.position + Vector2(14, 30), Vector2(224, 118)), Color("d8c8a4")); draw_rect(Rect2(p.position + Vector2(50, 36), Vector2(152, 38)), Color("9aa8a8"))
+		_plate(p.position + Vector2(44, 86), 164)
+		draw_string(Kit.bold, p.position + Vector2(52, 127), "N", HORIZONTAL_ALIGNMENT_LEFT, 40, 38, ink)
+		draw_string(Kit.bold, p.position + Vector2(146, 127), "-", HORIZONTAL_ALIGNMENT_LEFT, 40, 38, ink)
+		draw_circle(p.position + Vector2(112, 146), 25, Color("ecc4aa")); draw_colored_polygon([p.position + Vector2(80, 134), p.position + Vector2(144, 134), p.position + Vector2(112, 62)], Color("c8443a"))
+		Net.Pic._oval(self, p.position + Vector2(112, 172), Vector2(22, 24), Color("f4f0e8"))
+		for q in 7: draw_circle(p.position + Vector2(186 + cos(q * 0.9) * 19, 118 + sin(q * 0.9) * 19), 12, Color("e87aa0"))
+		draw_circle(p.position + Vector2(186, 118), 9, Color("f0d060"))
+		# the sketch: she's done the shoes beautifully
+		var s := Rect2(a + Vector2(298, 14), Vector2(252, 214))
+		draw_rect(s, Color("f4eed8"))
+		for q in 2:
+			var m := s.position + Vector2(48 + q * 46, 20)
+			draw_circle(m, 11, ink, false, 2); draw_rect(Rect2(m + Vector2(-13, 13), Vector2(26, 52)), ink, false, 2)
+			for z: float in [-6.0, 6.0]: draw_line(m + Vector2(z, 66), m + Vector2(z, 92), ink, 2); Net.Pic._oval(self, m + Vector2(z * 1.8, 95), Vector2(9, 5), Color("6a4a2c"))
+		draw_string(Kit.hand, s.position + Vector2(140, 34), "very good", HORIZONTAL_ALIGNMENT_LEFT, 110, 22, Color("4a5a8a"))
+		draw_string(Kit.hand, s.position + Vector2(140, 56), "SHOES", HORIZONTAL_ALIGNMENT_LEFT, 110, 22, Color("4a5a8a"))
+		draw_rect(Rect2(s.position + Vector2(34, 136), Vector2(188, 60)), ink, false, 2)
+		draw_string(Kit.hand, s.position + Vector2(92, 182), "0 T", HORIZONTAL_ALIGNMENT_LEFT, 90, 48, ink)
+		for x: float in [58.0, 200.0]: # two cups of tea
+			draw_circle(s.position + Vector2(x, 164), 27, Color("b08a58", 0.93)); draw_circle(s.position + Vector2(x, 164), 27, Color("8a6438"), false, 4)
+		# the rubbing: the wrong way round, as they are
+		var w := Rect2(a + Vector2(574, 26), Vector2(246, 184))
+		draw_rect(w, Color("e8e4da"))
+		draw_rect(Rect2(w.position + Vector2(8, 14), Vector2(120, 114)), Color("5e5e68"))
+		for q in 34: draw_line(w.position + Vector2(8 + q * 6.8, 14), w.position + Vector2(2 + q * 6.8, 128), Color(0.2, 0.2, 0.25, 0.5 - q * 0.0145), 5)
+		draw_set_transform(w.position + Vector2(232, 0), 0.0, Vector2(-1, 1))
+		draw_string(Kit.bold, Vector2(118, 96), "- 1", HORIZONTAL_ALIGNMENT_LEFT, 120, 66, Color("f8f6ee"))
+		draw_set_transform(Vector2.ZERO)
+		draw_string(Kit.hand, w.position + Vector2(16, 154), "(that's when the", HORIZONTAL_ALIGNMENT_LEFT, 226, 22, Color("4a5a8a"))
+		draw_string(Kit.hand, w.position + Vector2(16, 175), "crayon ran out)", HORIZONTAL_ALIGNMENT_LEFT, 226, 22, Color("4a5a8a"))
+		draw_rect(Rect2(a, Vector2(840, 256)), UI.LINE, false, 2)
+		# and what he makes of it
+		draw_rect(Rect2(area.position + Vector2(236, 326), Vector2(388, 98)), Color("d8d0b8"))
+		draw_rect(Rect2(area.position + Vector2(236, 326), Vector2(388, 98)), Color("6a6454"), false, 4)
+		for i in 4:
+			var q := _slot(i)
+			draw_rect(q, Color("f4f0e0") if i != on else Color("fff0b8"))
+			draw_rect(q, UI.AMBER if i == on else Color("a09880"), false, 4 if i == on else 2)
+			draw_string(Kit.bold, q.position + Vector2(0, 60), HAS[i][got[i]], HORIZONTAL_ALIGNMENT_CENTER, 66, 56, ink)
+		draw_rect(Rect2(area.position + Vector2(488, 371), Vector2(32, 8)), ink)
+		middle(area.position + Vector2(440, 454), "Mrs. Hendershot: \"%s\"" % said, 22, c_)
+
+
+# ================================================================ Mom's mail
+
+class Envelopes extends Mini:
+	## Evidence goes under the robe. Everything else goes back in the box, before she gets to the gate.
+	const POST := [["THE ELECTRIC COMPANY", "\"Your basement uses more than the bowling alley. Is everybody all right?\"", false, "That's CLASSIFIED."],
+		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only the one of you.\"", true, "She's a customer? She's THE customer?"],
+		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an APOLOGY. ...A small one."],
+		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't BRANSON."],
+		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the DATE.", false, "Still sealed. GOOD."],
+		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take CASSEROLE?"],
+		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
+		["THE HAIRDRESSER", "\"We've got you down for Thursdays, Barb. We've had you down since 1991. Are you coming?\"", true, "She said she was at the HAIRDRESSER."]]
+	var order: Array = []
+	var n := 0
+	var clock := 0.0
+	var show_ := 0.0
+	var right := 0
+	var ok := false
+	var way := 0
+	var x := 0.0
+	var pushed := 0.0
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func begin() -> void:
+		order = range(POST.size())
+		order.shuffle()
+
+	func secs() -> float: return Settings.by(46.0, 31.0)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		if show_ > 0.0:
+			show_ -= dt
+			x = move_toward(x, way * 620.0, dt * 1500.0)
+			if show_ <= 0.0:
+				n += 1
+				x = 0.0
+				if n >= order.size():
+					n = order.size() - 1
+					x = way * 620.0
+					end(maxf(0.3, right / float(POST.size())), 0.1)
+			return
+		clock += dt / secs()
+		var s := Controls.stick().x
+		pushed = maxf(0.0, pushed - dt)
+		x = lerpf(x, s * 26.0, dt * 9.0)
+		if clock >= 1.0: end(maxf(0.3, right / float(POST.size())), 0.5) # she's here
+
+	func _put(to: int) -> void:
+		way = to
+		ok = (to > 0) == bool(POST[order[n]][2])
+		right += int(ok)
+		if not ok: clock += 0.03
+		show_ = 1.9
+		Sound.play("paper")
+		Sound.play("good" if ok else "bonk", -8.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.8 or show_ > 0.0: return
+		var to := 0
+		if e.is_action_pressed("g_left"): to = -1
+		elif e.is_action_pressed("g_right"): to = 1
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: to = -1 if mouse_at(e).x < area.position.x + 440 else 1
+		if to == 0: return
+		get_viewport().set_input_as_handled()
+		_put(to)
+
+	func _draw() -> void:
+		frame("MOM'S MAIL", "%s, left or right. Is it EVIDENCE? Mom's on her way." % Controls.key("move"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
+		var a := r.position
+		draw_rect(r, Color("8ec0dc"))
+		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Color("74a452"))
+		draw_rect(Rect2(a + Vector2(30, 88), Vector2(800, 16)), Color("cfc4ac")) # the path, from the front door
+		draw_rect(Rect2(a + Vector2(700, 4), Vector2(126, 84)), Color("e8dcc0")); draw_colored_polygon([a + Vector2(686, 14), a + Vector2(838, 14), a + Vector2(838, 0), a + Vector2(700, 0)], Color("8a5a4a"))
+		draw_rect(Rect2(a + Vector2(744, 30), Vector2(36, 58)), Color("6a4030"))
+		FirstGames.mom(self, a + Vector2(lerpf(752, 80, clampf(clock, 0, 1)), 100 - absf(sin(clock * 160.0)) * 3.0), 0.8)
+		draw_rect(Rect2(a + Vector2(34, 50), Vector2(8, 52)), Color("6a4a30")); draw_rect(Rect2(a + Vector2(16, 28), Vector2(48, 26)), Color("4a6a9a")); draw_rect(Rect2(a + Vector2(62, 16), Vector2(5, 20)), Color("d84a3a"))
+		for q in 2: # where it can go
+			var b := Rect2(a + Vector2(14 + q * 652, 150), Vector2(160, 180))
+			var lit := show_ > 0.0 and (way > 0) == (q == 1)
+			draw_rect(b, (Color("3a5a86") if q == 0 else Color("34343e")).lightened(0.15 if lit else 0.0))
+			draw_rect(b, UI.AMBER if lit else Color(1, 1, 1, 0.25), false, 3)
+			middle(b.position + Vector2(80, 70), ["BACK IN", "UNDER"][q], 24, Color.WHITE, Kit.bold)
+			middle(b.position + Vector2(80, 98), ["THE BOX", "THE ROBE"][q], 24, Color.WHITE, Kit.bold)
+			middle(b.position + Vector2(80, 132), ["junk", "EVIDENCE"][q], 19, Color("c8d4e4") if q == 0 else UI.AMBER)
+		if not order.is_empty():
+			var l: Array = POST[order[n]]
+			var e := Rect2(a + Vector2(196 + x, 136), Vector2(448, 208))
+			if x > -500 and x < 500:
+				draw_rect(e, Color("f6f0e0")); draw_rect(e, Color("a89c80"), false, 3)
+				for q in 18: draw_rect(Rect2(e.position + Vector2(q * 25, 0), Vector2(12, 6)), Color("c84a4a") if q % 2 else Color("4a6ac8"))
+				draw_rect(Rect2(e.position + Vector2(384, 18), Vector2(46, 50)), Color("9a7ac0") if l[0] == "A POSTCARD" else Color("d0a860"))
+				text(e.position + Vector2(20, 46), l[0], 24, Color("3a3428"), Kit.bold)
+				draw_multiline_string(Kit.hand, e.position + Vector2(20, 98), l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, 26, 4, Color("2a3a6a"))
+		draw_rect(Rect2(area.position + Vector2(0, 58), Vector2(20, 372)), Color("121416")); draw_rect(Rect2(area.position + Vector2(860, 58), Vector2(20, 372)), Color("121416"))
+		draw_rect(r, UI.LINE, false, 2)
+		if show_ > 0.0: middle(area.position + Vector2(440, 454), "Norb: \"%s\"" % (POST[order[n]][3] if ok else "...No. That one's the other one. FOCUS."), 22, UI.GREEN if ok else Color("ff9a7a"))
+		else: middle(area.position + Vector2(440, 454), "%d of %d" % [n + 1, POST.size()], 20, UI.TEXT)
