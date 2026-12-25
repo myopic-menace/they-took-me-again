@@ -62,7 +62,7 @@ static func _room(p: Place, net: Dictionary, used: Dictionary, x: float, z: floa
 		if x < l.at + 11.0 and x + BAY > l.at - 7.0: return false
 	for q: Array in KEPT:
 		if q[0] == int(z) and x + BAY + 2.0 > q[1] and x - 2.0 < q[2]: return false
-	for i in range(floori(x), ceili(x + BAY)):
+	for i in range(floori(x), ceili(x + BAY) + 2): # and nothing right behind the last one, like a pole
 		for j in range(4, 9):
 			for b: Array in p.blocks.get(Vector2i(i, int(z) + j), []):
 				if not b[1] is Node3D or not b[1].get_meta("kind", "") in MOVE or used.has(b[1]): return false
