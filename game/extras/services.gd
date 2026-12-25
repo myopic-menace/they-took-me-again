@@ -132,8 +132,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 		p.remove(sign)
 		p.put("sh_hours", c.x + float(i.get("hours_at", size_of(id)[0] / 2 - 0.7)), c.y + size_of(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [Shops.clock(i.hours[0]), Shops.clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
-		p._find_writing()
-		p.hush(p.inside >= 0)
+		p._note_writing(p.things[sign].node)
 	var in_ := is_open or not yard and _within(p, id, here)
 	var name_ := keeper(id)
 	if in_:

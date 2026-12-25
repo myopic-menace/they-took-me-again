@@ -89,12 +89,18 @@ const FAR_OFF := 5
 static func _steps(g: Game, leg: Dictionary, from := 0.0) -> int:
 	var me := Vector2(g.norb.position.x, g.norb.position.z)
 	var at: Array = [leg]
+	var out := {} # the roads out of each crossing
+	for k: Dictionary in Traffic.legs(g.place): out.get_or_add(k.from, []).append(k)
+	var been := {} # every one it's looked down: further on is never nearer
 	for n in FAR_OFF:
 		var on: Array = []
 		for q: Dictionary in at:
 			var a: Vector2 = q.a + q.d * from
 			if Geometry2D.get_closest_point_to_segment(me, a, q.b).distance_to(me) < 8.0 and (me - a).dot(q.d) > 0.0: return n
-			for k: Dictionary in Traffic.legs(g.place): if k.from == q.to and q.to >= 0 and k.d.dot(q.d) > -0.5 and not k in on: on.append(k)
+			for k: Dictionary in out.get(q.to, []) if q.to >= 0 else []:
+				if k.d.dot(q.d) <= -0.5 or been.has([k.from, k.to, k.a]): continue
+				been[[k.from, k.to, k.a]] = true
+				on.append(k)
 		at = on
 		from = 0.0
 	return FAR_OFF

@@ -1015,7 +1015,21 @@ func usable(id: String) -> bool:
 
 func wants(id: String) -> bool:
 	var c := case_at(id)
-	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
+	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or _they_want(id)
+
+
+## The files in extras/ get asked a few times a second, and not every frame: there are a lot of them, and it's for everybody he
+## stands near.
+var _asked := {}
+var _asked_at: Array = []
+func _they_want(id: String) -> bool:
+	if g.robot: return Extras.wants(id)
+	var at := [int(G.seconds * 4.0), G.place, G.step, g.busy]
+	if at != _asked_at:
+		_asked_at = at
+		_asked.clear()
+	if not _asked.has(id): _asked[id] = Extras.wants(id)
+	return _asked[id]
 
 
 func verb(id: String) -> String:

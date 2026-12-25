@@ -26,6 +26,7 @@ var houses := {}
 var blocks := {} # tile -> [Rect2]
 var _held := {} # and the other way about: a node's id -> the tiles it's in
 var things := {} # id -> Dictionary(node, at, name, reach, look)
+var fresh: Array[String] = [] # which of them have only just been put there. Game looks at them and empties it
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
 var doors: Array[Dictionary] = []
@@ -201,9 +202,12 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 
 func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -> void:
 	things[id] = {"node": n, "at": n.position, "name": name_, "reach": reach, "look": look}
+	fresh.append(id)
 
 
-var _new := Rect2i() # round everything that's been put down since the paths were last worked out
+var _new: Array[Rect2i] = [] # where things have been put down or taken away since the paths were last worked out
+var _locked := {} # the doors that were locked then: edge -> true
+var _marked := false # whether they've been worked out for all of it, once
 
 func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 	var side := absf(sin(deg_to_rad(turn))) > 0.7
@@ -211,7 +215,7 @@ func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 	var sz := s.x if side else s.z
 	var r := Rect2(at.x - sx / 2, at.z - sz / 2, sx, sz)
 	var over := Rect2i(floori(r.position.x), floori(r.position.y), floori(r.end.x) - floori(r.position.x) + 1, floori(r.end.y) - floori(r.position.y) + 1)
-	_new = _new.merge(over) if _new.has_area() else over
+	_new.append(over)
 	for j in range(floori(r.position.y), floori(r.end.y) + 1):
 		for i in range(floori(r.position.x), floori(r.end.x) + 1):
 			var t := Vector2i(i, j)
@@ -240,6 +244,7 @@ func unblock(n: Node) -> void:
 		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return not is_same(b[1], n))
 		over = over.merge(Rect2i(t, Vector2i.ONE))
 	if grid.region.size.x > 0: _mark_paths(over.grow(1))
+	else: _new.append(over.grow(1))
 
 
 var filling := false # while the people and their things are being put in, which ends with one look at where he can walk
@@ -256,6 +261,7 @@ func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_
 		drop(id)
 	folk[id] = p
 	things["@" + id] = {"node": p, "at": p.position, "name": id, "reach": 1.4, "look": "", "person": p}
+	fresh.append("@" + id)
 	return p
 
 
@@ -301,7 +307,6 @@ func finish() -> void:
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
 	_mark_paths()
-	_new = Rect2i()
 	_seen_now.resize(w * d * 4)
 	_seen_ever.resize(w * d * 4)
 	_img.resize(w * d * 4)
@@ -638,19 +643,37 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 	return p
 
 
-## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
+const BIG := 20000 # a place with this many tiles takes too long to go over whenever something's put down in it
+
+## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. In a big town it's never
+## everywhere but the first time: it knows what has been put down, taken away, locked and unlocked since.
 func _mark_paths(near := Rect2i()) -> void:
-	if filling: return # once, when everything is in
+	if filling: # once, when everything is in
+		if near.has_area(): _new.append(near)
+		return
 	_pockets.clear()
 	_instead.clear()
+	if not near.has_area() and _marked and w * d >= BIG:
+		for dd in doors:
+			if (dd.lock != "") != _locked.has(dd.edge): _new.append(Rect2i(dd.edge.x - 1, dd.edge.y - 1, 3, 3))
+		var some := _new
+		_new = []
+		for r in some: _mark_paths(r)
+		_note_locks()
+		return
 	var over := grid.region
-	var tiles: Array = blocks.keys()
+	var tiles: Array = []
 	if near.has_area():
 		over = over.intersection(Rect2i(near.position * 2, near.size * 2))
 		tiles = []
 		for j in range(near.position.y - 1, near.end.y + 1):
 			for i in range(near.position.x - 1, near.end.x + 1):
 				if blocks.has(Vector2i(i, j)): tiles.append(Vector2i(i, j))
+	else:
+		tiles = blocks.keys()
+		_new.clear()
+		_marked = true
+		_note_locks()
 	if not over.has_area(): return
 	grid.fill_solid_region(over, false)
 	var seen := {}
@@ -675,8 +698,15 @@ func _mark_paths(near := Rect2i()) -> void:
 
 ## The paths round whatever's been put down since the last time.
 func mark_new() -> void:
-	if _new.has_area(): _mark_paths(_new)
-	_new = Rect2i()
+	if filling: return
+	var some := _new
+	_new = []
+	for r in some: _mark_paths(r)
+
+
+func _note_locks() -> void:
+	_locked.clear()
+	for dd in doors: if dd.lock != "": _locked[dd.edge] = true
 
 
 var _open_air: ImageTexture
@@ -849,8 +879,11 @@ func tick(dt: float, at: Vector3) -> void:
 	var going: Array[Vector3] = [] # whoever's on the move
 	for n: String in folk:
 		if (folk[n] as Person).speed > 0.1: going.append(folk[n].position)
+	var eye: Vector3 = Game.me.stage.focus if Game.me and Game.me.stage else at
 	for dd in doors:
 		var near := false
+		var by: Vector3 = dd.at
+		if dd.get("rests", false) and absf(by.x - at.x) + absf(by.z - at.z) > 45.0 and absf(by.x - eye.x) + absf(by.z - eye.z) > 45.0: continue # shut, and nobody's looking
 		if dd.lock == "":
 			near = Vector2(dd.at.x - at.x, dd.at.z - at.z).length() < 1.25
 			if not near:
@@ -1214,9 +1247,16 @@ func hush(on: bool) -> void:
 func _find_writing() -> void:
 	hush(false)
 	_writing.clear()
+	_note_writing(self)
+
+
+## And what's on something that's been put up since. Looking through all of town again would be a hitch.
+func _note_writing(on: Node3D) -> void:
 	if not sky: return
-	for n: Node3D in find_children("*", "Label3D", true, false):
-		if room_of(n.global_position + n.global_basis.z.normalized() * 0.3) < 0: _writing.append(n)
+	for n: Node3D in on.find_children("*", "Label3D", true, false):
+		if room_of(n.global_position + n.global_basis.z.normalized() * 0.3) >= 0: continue
+		_writing.append(n)
+		if _hushed: (n as VisualInstance3D).layers = 0
 
 
 ## Shows this place: its vision map takes over from the last one.

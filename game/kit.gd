@@ -340,6 +340,11 @@ class Mesher:
 		a[Mesh.ARRAY_COLOR] = c
 		a[Mesh.ARRAY_TEX_UV] = uv
 		a[Mesh.ARRAY_TEX_UV2] = uv2
+		if Kit.tight:
+			var s := SurfaceTool.new()
+			s.create_from_arrays(a)
+			s.index()
+			return s.commit(m)
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		return m
 
@@ -371,6 +376,10 @@ const AHEAD := "res://ahead.dat"
 var noting: Variant = null # the list being written
 var _ahead: Variant = null
 
+## Corners that are the same are only kept once in what's made beforehand, which is a quarter of the memory. It takes half as long
+## again to make, so it isn't done when he's waiting for it.
+var tight := false
+
 func get_ahead(ms: float, somebody: Callable) -> void:
 	if _ahead == null:
 		_ahead = []
@@ -379,10 +388,12 @@ func get_ahead(ms: float, somebody: Callable) -> void:
 			if l is Array: _ahead = l
 			_ahead.reverse()
 	var till := Time.get_ticks_usec() + int(ms * 1000.0)
+	tight = true
 	while not _ahead.is_empty() and Time.get_ticks_usec() < till:
 		var q: Array = _ahead.pop_back()
 		if q[0] == "": somebody.call(q[1])
 		else: _shape(q[0], q[1])
+	tight = false
 
 
 ## A copy of a named prop. The first of each kind is built, the rest share it.
