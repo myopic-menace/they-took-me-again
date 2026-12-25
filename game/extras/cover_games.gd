@@ -262,7 +262,7 @@ class Tied extends Mini:
 		jolt = maxf(0.0, jolt - dt)
 		if ended or t < 1.0: return
 		var pull := float(Input.is_action_pressed("g_right")) - float(Input.is_action_pressed("g_left")) + float(mouse)
-		if fmod(t, 2.4) < dt: gust = randf_range(0.5, 1.0) * (-1.0 if randf() < 0.5 else 1.0) * Settings.by(0.55, 0.85) * (0.8 + done_ * 0.6)
+		if fmod(t, 2.4) < dt: gust = randf_range(0.5, 1.0) * (-1.0 if randf() < 0.5 else 1.0) * Settings.by(0.55, 0.85) * (0.8 + done_ * 0.6) * (0.8 if t < 11.0 else 1.0)
 		v += (lean * 1.6 + gust * 1.25 + clampf(pull, -1.0, 1.0) * 2.7) * dt
 		v *= 1.0 - 1.1 * dt
 		lean += v * dt
