@@ -228,6 +228,10 @@ static func get_on(g: Game) -> void:
 		g.ui.toast("The Fact Finder", "Push the way you want to go. Hold %s to stand on the pedals, %s for the bell, and %s to get off." % [Controls.key("run"), Controls.key("lecture"), Controls.key("use")], UI.AMBER)
 
 
+## Whether there's anybody in the crate.
+static func carries() -> bool: return on and _chip
+
+
 static func _hop_in(g: Game) -> void:
 	g.place.remove("cats_chip")
 	Cats.here.erase("chip")

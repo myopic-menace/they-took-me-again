@@ -680,17 +680,51 @@ func _lights_on(dt: float) -> void:
 	ui.fade(0.0, 0.4)
 
 
+## Who's about anyway, and would be walking whether there was a scene on or not: they were at it while he was free.
+var _abroad := {}
+var _abroad_t := 0.0
+func _passers(dt: float) -> void:
+	if busy > 0: return
+	_abroad_t -= dt
+	if _abroad_t > 0.0: return
+	_abroad_t = 0.5
+	_abroad.clear()
+	for p: Variant in place.folk.values():
+		if is_instance_valid(p) and p.speed > 0.0: _abroad[p.get_instance_id()] = true
+
+
+var least := 0 # the fewest things that have held him since Story._held began to look
+
+
 ## A safety net. If a scene's over and forgot to let go of him, nobody should have to quit to get out of it. Every scene says
 ## something, moves somebody or has a page up long before this runs out.
 var _held := 0.0
+var _kept_for := 0.0
 func _let_go(dt: float) -> void:
-	if busy == 0 or robot and _robot.life_on or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or norb.speed > 0.0 or story._busy_enter \
-			or place.folk.values().any(func(p: Variant) -> bool: return is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p))):
+	_passers(dt)
+	if busy == 0 or robot and _robot.life_on or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or norb.speed > 0.0 or story._busy_enter:
 		_held = 0.0
+		_kept_for = 0.0
 		return
-	_held += dt
-	if _held < 15.0: return
+	_kept_for += dt # and nobody walks across a room for as long as this without a word
+	if somebody_moves(): _held = 0.0
+	else: _held += dt
+	if _held < 15.0 and _kept_for < 40.0: return
+	_free_him()
+
+
+## Somebody's on the move near him who's part of what's going on, and not just passing by.
+func somebody_moves() -> bool:
+	for p: Variant in place.folk.values():
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and p.position.distance_to(norb.position) < 25.0 \
+				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
+	return false
+
+
+## Whatever was still holding him, isn't.
+func _free_him() -> void:
 	_held = 0.0
+	_kept_for = 0.0
 	push_warning("nobody let go of him: busy %d, in %s, at %s, %s" % [busy, G.step_id, place.key, story._doing])
 	if robot: push_error("ROBOT FAILED: nobody let go of him, in %s, %s" % [G.step_id, story._doing])
 	busy = 0
@@ -702,6 +736,7 @@ func _let_go(dt: float) -> void:
 
 func loose() -> void:
 	busy = maxi(0, busy - 1)
+	least = mini(least, busy)
 	free_for = 0.0
 
 

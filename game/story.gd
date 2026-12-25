@@ -327,17 +327,36 @@ func use(id: String) -> void:
 	if _doing != it: return
 	_doing = ""
 	if g.robot and lit and g.ui.fading > 0.9 and g.busy <= was and G.step == at and not _busy_enter and not parting: push_error("ROBOT FAILED: it's all gone black after \"%s\"" % it)
-	if g.robot and g.busy > was: _held(it, was, at)
+	if g.busy > was: _held(it, was, at)
 
 
-## For the robot: something he did is over, and he still can't move. It may only be going on by itself, so give it a moment.
+## Something he did is over, and he still can't move. It may only be going on by itself, so give it a moment, in which nobody
+## speaks and there's no page up. Then the robot fails, and somebody playing is let go of. It keeps looking if something else
+## is started in the meantime, because that would never have given back what the first one took.
+var _holding := false
 func _held(it: String, was: int, at: int) -> void:
-	var quiet := 0
-	while quiet < 120:
+	if _holding: return
+	_holding = true
+	g.least = g.busy
+	var quiet := 0.0
+	var all := 0.0
+	var here := g.place
+	while g.least > was and G.step == at and g.place == here and g.playing and not _busy_enter and not parting:
 		await get_tree().process_frame
-		if g.busy <= was or G.step != at or _doing != "" or _busy_enter or parting: return
-		quiet = 0 if g.ui.talk.visible or g.ui.over.get_child_count() > 0 or g.norb.speed > 0.0 else quiet + 1
-	push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
+		g.least = mini(g.least, g.busy)
+		if not is_instance_valid(g.norb) or g.place == null: break
+		if g.ui.talk.visible or g.ui.over.get_child_count() > 0 or g.norb.speed > 0.0 or g.ui.black.color.a > 0.05 or not g.robot and g.somebody_moves(): quiet = 0.0
+		else:
+			quiet += get_process_delta_time() if _doing == "" else 0.0
+			all += get_process_delta_time()
+		if quiet < (4.0 if g.robot else 5.0) and all < 20.0: continue
+		if g.robot: push_error("ROBOT FAILED: he can't move after \"%s\" (%d, and it was %d)" % [it, g.busy, was])
+		elif _doing == "":
+			push_warning("nobody let go of him after \"%s\"" % it)
+			g.busy = was
+			if was == 0: g._free_him()
+		break
+	_holding = false
 
 
 ## Out on their feet, and all he can do is shove them. With "among", there are other people about who are awake.

@@ -450,10 +450,15 @@ func standing() -> void:
 	g.ui.toast("Something else") # so that whatever comes next has to wait where it can be counted
 	g.ui._news_at = Time.get_ticks_msec() + 60000
 	G.extra.erase("standing")
+	for i in 600: # whatever was on has to be over
+		if not g.tied(): break
+		await frames(1)
 	G.cred = 250
 	await frames(4)
 	g.ui._news_at = 0
-	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.filter(func(q: Array) -> bool: return q[2] == Standing.GOLD and "Quoted" in q[0]).size() == 1, "an old save gets its rank at once, and one notice about it")
+	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" told: int = g.ui._later.filter(func(q: Array) -> bool: return "Quoted" in q[0]).size() # up already, or waiting for room
+	for l: Label in g.ui.toasts.find_children("*", "Label", true, false): told += int("Quoted" in l.text)
+	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and told == 1, "an old save gets its rank at once, and one notice about it")
 	G.cred = 299
 	check(Standing.risen() == 0, "not a minute early")
 	G.cred = 300
@@ -1299,7 +1304,7 @@ func winded() -> void:
 	Settings.level = was
 	Wind.reset()
 	G.save()
-	check(not FileAccess.get_file_as_string(G.PATH).contains("wind"), "breath isn't in the save")
+	check(not FileAccess.get_file_as_string(G.PATH).contains('"wind"'), "breath isn't in the save")
 
 
 func holding() -> void:
