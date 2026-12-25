@@ -14,7 +14,7 @@ extends RefCounted
 
 ## How much of it is out. 0: none, it's the old town. 1: Norb's neighborhood, west and north, and Biscuit and Custard Street.
 ## 2: downtown as well. 3: the south, the north side and the east side too, which is all of it. The map's only as big as that. Try 3 to see what's being worked on.
-const STAGE := 0
+const STAGE := 3
 ## Where the map's corners are, at each.
 const EDGES := [Rect2i(0, 0, 118, 78), Rect2i(-136, -72, 274, 214), Rect2i(-136, -72, 442, 298), Rect2i(-136, -72, 514, 368)]
 const WALK := Places.WALK
