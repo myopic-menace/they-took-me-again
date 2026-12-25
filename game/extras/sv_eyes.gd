@@ -12,12 +12,12 @@ const INFO := {"name": "Better One Or Two", "sign": "BETTER ONE OR TWO", "wide":
 const NAMES := {"Dr. Iris": "8ad8f0"}
 const LOOKS := {"Dr. Iris": {"skin": "8a5c40", "hair": "2a2024", "hair_style": "bun", "top": "f0f0f4", "legs": "3a4a5a", "glasses": "e8b030", "tall": 0.97}}
 const NEWS := {"sv_ey": {"when": ["card", 8], "in": "pudding", "thing": "sv_ey_door", "say": ["An eye doctor", "Better One Or Two. She'll pay me to LOOK at things. I've been doing it for free."], "c": "8ad8f0"}}
-const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Nobody's ever seen theirs. THINK about that.", "Carrots don't help you see in the dark. That was made up in a war. I ate them for a YEAR.",
+const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Yours is about nine inches to the left of whatever you're so SURE about.", "Carrots don't help you see in the dark. That was made up in a war. I ate them for a YEAR.",
 	["@Dr. Iris", "She's got a big eye on the counter that comes apart. I got it back together. There was a piece LEFT."], ["@Dr. Iris", "\"Better one, or two?\" It's the only test where they let the ANSWERS argue."]]
 const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["Norb", "I can see EVERYTHING. That's the whole trouble."], ["Dr. Iris", "Then you're just who I need. I've bought a new machine, and everybody who comes in already has an appointment with the old one."],
 	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've wanted that machine since I was NINE."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
 const TALK := [
-	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...Nobody's ever read me that one."]],
+	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...That's a different eye TEST. That's one I'd have to take."]],
 	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I FOCUS."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],
 	[["Dr. Iris", "The Sheriff failed his test. He read the whole chart, perfectly."], ["Norb", "Then how'd he FAIL?"], ["Dr. Iris", "He was in the parking lot. He was reading the back of a truck."]],
 	[["Norb", "Do people ever lie to you?"], ["Dr. Iris", "Every day. \"I can see it, I just don't want to say it.\""], ["Norb", "That's how I feel about MOST things."]],

@@ -287,12 +287,32 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await g.talk([["Norb", "They clapped. People CLAPPED. Beige people. But people."], ["Norb", "1989. Pudding Lanes. Something happened on a Thursday. And tomorrow's Thursday."], ["Norb", "Bed first. In a bed that's a BED."]]),
 		"on": {"busback": func() -> void:
+			await _last_bus()
 			g.lock()
 			Sound.play("whoosh")
 			await g.ui.fade(1.0, 0.8)
 			g.loose()
 			s.done("bused")}},
 	]
+
+
+## The King locks up, and he's waiting for the same bus.
+func _last_bus() -> void:
+	var k: Person = g.place.folk.get("The Mattress King") if g.place and g.place.key == "east" else null
+	if k == null or WeeHours.away(k): return
+	g.lock()
+	if not g.robot:
+		k.position = g.place.nearest_free(g.norb.position + Vector3(4.6, 0, -1.6))
+		await g.walk(k, g.place.nearest_free(g.norb.position + Vector3(1.4, 0, -0.3)), 1.9)
+	g.face(k, g.norb)
+	g.face(g.norb, k)
+	g.loose()
+	await g.talk([["The Mattress King", "Is this the line?"], ["Norb", "It's a bench."], ["The Mattress King", "You lay down on all of them today. I went home at lunch and told my mother."], ["Norb", "Do you ever SELL one?"],
+		["The Mattress King", "Once. In 1989. A lady came in at midnight, in curlers. She wanted eight and a half feet of it."], ["Norb", "Who's eight and a half feet TALL?"], ["The Mattress King", "A friend who was staying over, she said. She paid in casserole."], ["Norb", "...In CURLERS."]])
+	G.looked["nine"] = true
+	var i := await g.ask(["\"What kind of casserole?\"", "\"Which way did she go?\"", "\"It was a good store today.\""])
+	await g.talk([[["The Mattress King", "Tuna, sir. I wrote it on the receipt."], ["Norb", "Lots of people make tuna. It's a very popular FISH."]], [["The Mattress King", "Up, sir. I've always said \"up the road\". But it was more just up."]],
+		[["The Mattress King", "..."], ["The Mattress King", "I'll leave the light on over The King Himself, sir. In case you're ever tired."]]][i])
 
 
 func patrol() -> void:

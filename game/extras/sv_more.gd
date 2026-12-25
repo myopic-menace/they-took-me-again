@@ -278,7 +278,7 @@ class Wash:
 	const TALK := [
 		[["Dunk", "Folks think it's the soap. It's not the soap. It's the waiting."], ["Norb", "That's what they say about BRISKET."]],
 		[["Norb", "What's the strangest thing you ever washed?"], ["Dunk", "A cow. She was on a trailer. She came out, looked at me, and got back in line."]],
-		[["Dunk", "It's half price when it rains."], ["Norb", "Does anybody COME when it rains?"], ["Dunk", "One guy. We don't talk about it. I think it's how he copes."]],
+		[["Dunk", "It's half price when it rains."], ["Norb", "Does anybody COME when it rains?"], ["Dunk", "One guy. He waxes. I think it's how he copes."]],
 		[["Norb", "Where does all the WATER go?"], ["Dunk", "Down that drain."], ["Norb", "And where does THAT go?"], ["Dunk", "Man, I just do the waving."]],
 		[["Dunk", "I had a guy lose his hubcaps, his mirror and his temper in there."], ["Norb", "Did you find them?"], ["Dunk", "Two out of three. He came back for it Monday."]]]
 	const TRIPS := [

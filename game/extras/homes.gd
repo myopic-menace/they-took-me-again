@@ -20,7 +20,7 @@ const HOMES := {
 	"led": {"n": 4, "who": "Lady With A Leash", "front": Vector3(11.5, 0, 36.0), "door": Vector3(11.5, 0, 34), "night": "THU", "no": 6,
 		"how": "She's out. The dog isn't. There's no dog. Mind the DOG.", "found": "There was a dog. Then there wasn't. Then there was."},
 	"jog": {"n": 5, "who": "???", "front": Vector3(27.6, 0, 36.0), "door": Vector3(27.5, 0, 34), "night": "FRI", "no": 2,
-		"how": "Nobody's been in since 2019. The door's open. It can't SHUT.", "found": "It's the Jogging Man's. He's forgotten which one's his."},
+		"how": "Nobody's been in since 2015. The door's open. It can't SHUT.", "found": "It's the Jogging Man's. He's forgotten which one's his."},
 	"kid": {"n": 6, "who": "Some Kid (and his mom)", "front": Vector3(42.5, 0, 36.0), "door": Vector3(42.5, 0, 34), "night": "SAT", "no": 5,
 		"how": "He's out. His mom's IN. She's vacuuming. She can't hear. She can SEE.", "found": "He's got a board. It's about ME."},
 	"sev": {"n": 7, "who": "NOBODY", "front": Vector3(58.5, 0, 16.0), "door": Vector3(58.5, 0, 14), "night": "SUN", "no": 0,
@@ -592,7 +592,7 @@ static func _jogs(s: Story, id: String) -> void:
 				return
 			await say(s, [["Norb", "It's five years of mail. Somewhere in here there's a NAME."], ["Norb", "I'll keep what's got handwriting on it. The rest wants to sell him a gutter."]])
 			await g.play(HmMinis.Mail.new({}))
-			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's MILES?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2019. He's been around this street every day SINCE. He just doesn't know which one's his."]])
+			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's MILES?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2015. He's been around this street every day SINCE. He just doesn't know which one's his."]])
 			put("home")
 			await _card(s, "jog")
 			await say(s, [["Norb", "Somebody's got to tell him. Somebody's got to CATCH him first."]])
@@ -707,7 +707,7 @@ static func _chat(s: Story, who: String) -> bool:
 	if who == "Jogging Man":
 		if at("home") == 1: await _miles(s)
 		elif at("home") == 0: s.g.bark("Can't stop! Heart rate! Lovely street!", s.g.place.folk[who])
-		else: await say(s, [[["Jogging Man", "I sat DOWN today. I'd forgotten about sitting. You just STAY there."]], [["Jogging Man", "I had a run at six. I was back by ten past. I cried a bit."], ["Norb", "That's still running, Miles."], ["Jogging Man", "Yes. But it's got an END."]], [["Jogging Man", "I've opened some of the mail. I've won a CRUISE. It left in 2020."]]][Workshop._next("miles", 3)])
+		else: await say(s, [[["Jogging Man", "I sat DOWN today. I'd forgotten about sitting. You just STAY there."]], [["Jogging Man", "I had a run at six. I was back by ten past. I cried a bit."], ["Norb", "That's still running, Miles."], ["Jogging Man", "Yes. But it's got an END."]], [["Jogging Man", "I've opened some of the mail. I've won a CRUISE. It left in 2016."]]][Workshop._next("miles", 3)])
 	elif who == "Some Kid": await say(s, [[["Some Kid", "Did you break into my house?"], ["Norb", "It's called a site VISIT."], ["Some Kid", "Did you look at my board?"], ["Norb", "...The yarn's very good."], ["Some Kid", "It's Mom's scarf."]], [["Some Kid", "I'm not allowed to say what I know about you."], ["Norb", "Good. That's GOOD. Never tell the subject."]], [["Some Kid", "Do you want to be partners?"], ["Norb", "What does it pay?"], ["Some Kid", "Gum."], ["Norb", "...When do I START?"]]][Workshop._next("kid", 3)])
 	elif who == "Lady With A Leash": await say(s, [[["Lady With A Leash", "She says she's met you."], ["Norb", "She sat on my foot."], ["Lady With A Leash", "She doesn't sit on just ANYBODY'S foot, hon."]], [["Lady With A Leash", "People ask me if I know."], ["Norb", "Know what?"], ["Lady With A Leash", "Exactly, hon. Exactly."]], [["Lady With A Leash", "The jar's down three. And she's put on a pound."], ["Norb", "How can you TELL?"], ["Lady With A Leash", "The LEASH, hon."]]][Workshop._next("leash", 3)])
 	elif who == "Duchess": s.g.bark("Who's a good girl? ...I can't see. But I bet it's YOU.")

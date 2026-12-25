@@ -97,7 +97,12 @@ class Photo extends Mini:
 	func begin() -> void:
 		view = SpyGames.world(self, Vector2i(PIC), Vector3(0, 6.0, 12.0), Vector3(0, 1.15, 0), 5.0, Color("a8b8b8"))
 		cam = view.get_child(0)
-		SpyGames.stand(view, Kit.prop("sp_grass"), 0, 0)
+		if o.get("indoors", false):
+			var m := Kit.Mesher.new()
+			m.box(Vector3(0, -0.05, 0), Vector3(16, 0.1, 7), Color("8a7458"))
+			m.box(Vector3(0, 2.0, -2.9), Vector3(16, 4.2, 0.1), Color("5a6a64"))
+			SpyGames.stand(view, Kit.show(m.done()), 0, 0)
+		else: SpyGames.stand(view, Kit.prop("sp_grass"), 0, 0)
 		for q: Array in o.things:
 			var n := SpyGames.stand(view, Kit.prop(q[0]), q[1], q[2], q[5] if q.size() > 5 else 0.0)
 			var tall := clampf((n.get_meta("size") as Vector3).y if n.get_meta("size") is Vector3 else 1.2, 0.5, 2.2)
@@ -106,6 +111,7 @@ class Photo extends Mini:
 			var p := Person.make(q[0], Cast.look(q[0]))
 			view.add_child(p)
 			p.position = Vector3(q[1], 1000, q[2])
+			if q.size() > 5: p.pose = q[5]
 			_spot(p.position + Vector3(0, 1.1, 0), 48.0, q[3], q[4])
 		# there's always a gnome
 		var x := randf_range(-5.0, 5.0)

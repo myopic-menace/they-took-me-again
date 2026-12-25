@@ -127,7 +127,7 @@ const PEOPLE := {
 				"won": "I'll tell her you stuck up for her.", "lost": "She says it's eleven, whatever you were going to ask."},
 			{"it": "THE RIGHT WAY TO LEAN ON A FENCE", "says": "There's one elbow, and there's two elbow.", "well": ["Well, ACTUALLY, there's a third way. It's HIP. Nobody TEACHES it anymore.", "Well, ACTUALLY, the fence is leaning on YOU, Gus. Think about it."], "note": ["I fell over yours at 4:15. It wasn't built for a NOVICE.", "Physics. Every lean has an equal and opposite POST."],
 				"won": "Hip. ...Well, I'll be. That's comfortable.", "lost": "You're in the trough, Norb."},
-			{"it": "WHAT THE SCARECROW'S FOR", "says": "He's not for anything. He just turned up.", "well": ["Well, ACTUALLY, it's a CROW he's scaring. It's in the NAME.", "Well, ACTUALLY, he's got my COAT on, Gus. I've been looking for that COAT."], "note": ["Eleven crows on him, Tuesday. That's not scared. That's a MEETING.", "He faces the road at night. He faces the house by DAY."],
+			{"it": "WHAT THE SCARECROW'S FOR", "says": "He's not for anything. He just turned up.", "well": ["Well, ACTUALLY, it's a CROW he's scaring. It's in the NAME.", "Well, ACTUALLY, he's got my COAT on, Gus. I've been looking for that COAT."], "note": ["Eleven crows on him, Tuesday. One of them had the CHAIR.", "He faces the road at night. He faces the house by DAY."],
 		"won": "I figured he was yours.", "lost": "He says it's his coat, Norb."}]},
 	"Brad": {"patience": 15, "of": [2, 3, 2, 3], "way": "loud", "note": "Gets personal. For the camera",
 		"ask": ["Bro, do you even have a channel?", "Is that a source or a sandwich?"], "story": ["So I did a video on this. Eleven minutes. Smash that button.", "My old roommate believed that. He's a dentist now, so."],
@@ -189,7 +189,7 @@ const ANY_TOPICS := [
 		"won": "So it's not just me? It's not just ME?", "lost": "I've got a guy who does it. He's my husband."},
 	{"it": "WHO INVENTED THE HIGH FIVE", "says": "Everybody knows what a high five is.", "well": ["Well, ACTUALLY, it was invented in 1977. Before that, people just STOOD there.", "Well, ACTUALLY, the LOW five came first. We went UP. Ask yourself WHY."], "note": ["Eleven Tuesdays I've held my hand out. That's a STUDY.", "A five needs a SECOND person. It's basically a CONTRACT."],
 		"won": "Before 1977 they just stood there. That's so sad.", "lost": "Up high. ...Too slow."},
-	{"it": "WHETHER THE MALL FOUNTAIN GRANTS WISHES", "says": "I threw a dime in once.", "well": ["Well, ACTUALLY, a dime's only a MAYBE. You want a QUARTER.", "Well, ACTUALLY, somebody's GETTING those coins. That's not a wish. That's a WAGE."], "note": ["I wished for a hat. I HAVE a hat. EXPLAIN that.", "Twelve dollars in it on Monday. NONE on Tuesday. That's a lot of wishes for a JANITOR."],
+	{"it": "WHETHER THE MALL FOUNTAIN GRANTS WISHES", "says": "I threw a dime in once.", "well": ["Well, ACTUALLY, a dime's only a MAYBE. You want a QUARTER.", "Well, ACTUALLY, somebody's GETTING those coins. There's a man with a net and a very good CAR."], "note": ["I wished for a hat. I HAVE a hat. EXPLAIN that.", "Twelve dollars in it on Monday. NONE on Tuesday. That's a lot of wishes for a JANITOR."],
 		"won": "So where's my pony?", "lost": "It worked, though. I wished you'd stop following me. Any minute now."},
 	{"it": "HOW LONG A MINUTE IS", "says": "I'll only be a minute.", "well": ["Well, ACTUALLY, nobody's EVER been a minute. I've TIMED them.", "Well, ACTUALLY, it's sixty seconds. But whose SECONDS?"], "note": ["My mother's minute: eleven. The dentist's: forty. HIS clock's got no HANDS.", "I counted one once. I got to fifty EIGHT."],
 		"won": "I've never been a minute. Not once. My poor kids.", "lost": "That was four. You've had four."},
@@ -469,7 +469,7 @@ static func mic(s: Story) -> void:
 		return
 	if not b.has("mic_seen"):
 		b["mic_seen"] = 1
-		await s.say("Wanda", "It's for singing, sugar. Nobody's ever sung.")
+		await s.say("Wanda", "It's for singing, sugar. We've had it since March. It's mostly held up the pie list.")
 		await s.say("Norb", "I'm not going to SING, Wanda.")
 		await s.say("Wanda", "One at a time, then. You keep the mic till somebody shuts you up.")
 		g.hush()

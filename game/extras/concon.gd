@@ -38,7 +38,7 @@ const CASES := [
 		"at": "cork", "place": "basement", "hint": "It all goes on The Board. The badge goes in the middle.", "talk": [["Norb", "Two thousand people. Three days. No windows, and the coffee's a kind of PAINT."], ["Norb", "I've got my notes. I've got a tote bag with a tote bag in it. So what's it really FOR?"]],
 		"q": ["Recruiting an ARMY", "The free pens", "Being a bit odd, NEXT to somebody"], "right": 2,
 		"wrong": ["I saw them try to line up for a photograph. It took an hour. It's not an army.", "I've tried them. They're out of ink. They were ALWAYS out of ink.", ""],
-		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "It was just the one room. And they'd left the doors open."], ["Norb", "Nobody asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
+		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
 		"truth": "It isn't a front for anything. It's two thousand people who each thought they were the only one, stood in a line, finding out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
 ]
 ## Who he plays on the weekend pass, one after the other: [who, their score out of three events, what they say first, and after]
@@ -49,7 +49,7 @@ const LADDER := [
 	["Trent", 2.3, "I've cleared my afternoon.", "Best of five. Best of NINE. What are you doing next weekend?"],
 	["Linda", 2.6, "I've been at this since before you had a hat, sweetheart.", "Well, now. I haven't lost since the carpet was new."]]
 ## What he says about a blue ribbon: the first, the second, and so on.
-const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones around the back.", "Four. I rustle now, when I turn around.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I've never been so HAPPY."]
+const BLUES := ["It's BLUE. I've never had a blue one. I'm going to need a bigger COAT.", "Two blues. That's a PATTERN. I know about patterns.", "Three. I've had to move the green ones around the back.", "Four. I rustle now, when I turn around.", "Five. Somebody asked if I was a PRIZE COW. I said \"best in show\".", "Six. The coat's leaning.", "All seven. I can't sit down. I can't bend. I'll have to be CARRIED home. It's the best day of my life."]
 const MEDALS := {"cc_book": ["Twenty Two Famous People", "One of them's a dinosaur.", "Get everybody at ConCon to sign the autograph book."], "cc_reign": ["Best Of Nine", "Trent's asked for best of eleven.", "Defend the ConCon weekend pass three times running."]}
 ## Once he's the champion they come back for him, all of them, and they've been practicing.
 const BACK := {

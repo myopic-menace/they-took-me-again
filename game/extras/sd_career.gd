@@ -8,7 +8,7 @@ extends RefCounted
 
 const SIDE := {"id": "sd_career", "n": 13, "title": "Career Day", "sticker": "idea",
 	"lead": "They want me to talk to CHILDREN. About what I DO. Nobody's ever asked me that and then stood still.",
-	"truth": "Three words. I'd had them in my mouth for years. It turns out you can just SAY them."}
+	"truth": "\"I don't know.\" It works on two children out of three. The third one had been LISTENING."}
 const MISS := "Ms. Whitlock"
 const KIDS := ["Theo", "Priya", "Oscar"]
 const NAMES := {MISS: "e8b0c0", "Theo": "a0d0f0", "Priya": "f0c870", "Oscar": "b8e0a0"}
@@ -29,9 +29,10 @@ const DOWN := [
 		"no": ["Because of ANGLES.", "Because the government... it's a whole CHART."],
 		"end": [["Norb", "...I don't know."], ["Theo", "I saw a light once."], ["Norb", "WHERE?"], ["Theo", "Over the garage. It went like THIS."], ["Theo", "My dad said it was a plane."], ["Norb", "What did YOU say?"], ["Theo", "I said okay."], ["Norb", "..."], ["Norb", "I believe you. You can put it on my list. You're number two hundred and six."]]},
 	{"who": "Oscar", "asks": "Are you scared?",
-		"steps": [["No", "Of WHAT?", "Only of the BIG things"], ["Because I've got a HAT", "Because I'm prepared", "Because my mother's home"], ["Because the world's very BIG", "Because you never know", "Because I checked the locks"], ["Because it's easier than not checking", "Because then it's not my FAULT", "Because somebody might come"]],
-		"no": ["Because... it's a very GOOD hat.", "Because I've got a SYSTEM."],
-		"end": [["Norb", "..."], ["Norb", "I don't know, Oscar."], ["Oscar", "I'm scared of the big slide."], ["Norb", "That's REASONABLE. I've seen it."], ["Oscar", "You can hold on to the fence. That's what I do."], ["Norb", "..."], ["Norb", "I AM holding on to the fence."], ["Oscar", "It's good, isn't it?"]]},
+		"quick": [["Norb", "I don't know."], ["Norb", "(Ha. I've got the HANG of this.)"], ["Oscar", "Yes, you do."], ["Norb", "...What?"], ["Oscar", "You didn't know the other ones. But you'd know THAT."], ["Priya", "He's right."], ["Theo", "How do you NOT know?"], ["Norb", "(They've TURNED on me.)"]],
+		"pick": ["The telephone, when it RINGS", "Getting it WRONG, in front of people", "...Right now. The three of YOU"],
+		"said": [[["Oscar", "What if it's your grandma?"], ["Norb", "Then it's my grandma, and I'm not READY."]], [["Priya", "Everybody's scared of that one."], ["Norb", "EVERYBODY? Has anybody written that DOWN?"]], [["Oscar", "I'm only four feet."], ["Norb", "It's how you're all LINED UP."]]],
+		"end": [["Oscar", "I'm scared of the big slide."], ["Norb", "That's REASONABLE. I've seen it."], ["Oscar", "You can hold on to the fence. That's what I do."], ["Norb", "I AM holding on to the fence."], ["Oscar", "It's good, isn't it?"], ["Norb", "It's a very good fence."]]},
 ]
 const WHY := ["Why?", "Why?", "But why?", "WHY, though?", "Why?"]
 const REPORTS := [
@@ -129,6 +130,12 @@ static func _talk(s: Story) -> void:
 			p.folk[q.who].pose = "cheer"
 		await g.talk([[q.who, q.asks]])
 		if p.folk.has(q.who): p.folk[q.who].pose = "stand"
+		if q.has("quick"): # this one's been listening
+			await g.talk(q.quick)
+			var j := await g.ask(q.pick)
+			g.hush()
+			await g.talk([["Norb", "%s." % (q.pick[j] as String)]] + q.said[j] + q.end)
+			continue
 		for i in (q.steps as Array).size():
 			var l: Array = q.steps[i]
 			var j := await g.ask(l)
@@ -145,7 +152,7 @@ static func _talk(s: Story) -> void:
 	await g.talk([[MISS, "Does anybody have anything they'd like to tell Mr. Plunkett?"]])
 	for w: String in KIDS: if p.folk.has(w): p.folk[w].pose = "cheer"
 	Sound.play("cheer", -10.0)
-	await g.talk([["Theo", "There's a noise in our wall!"], ["Priya", "My grandma says the moon's following her!"], ["Oscar", "I saw a SNAIL!"], ["Norb", "One at a time! I've got a NOTEBOOK! What was the snail DOING?"], ["Norb", "..."], [MISS, "That was eleven minutes past the bell, Mr. Plunkett."], ["Norb", "Nobody said \"that's nice\"."], [MISS, "I'm sorry?"], ["Norb", "I told them all of it. And nobody said \"that's nice\". They just wanted to know the NEXT bit."],
+	await g.talk([["Theo", "There's a noise in our wall!"], ["Priya", "My grandma says the moon's following her!"], ["Oscar", "I saw a SNAIL!"], ["Norb", "One at a time! I've got a NOTEBOOK! What was the snail DOING?"], ["Norb", "..."], [MISS, "That was a quarter of an hour past the bell, Mr. Plunkett."], ["Norb", "Nobody said \"that's nice\"."], [MISS, "I'm sorry?"], ["Norb", "I told them all of it. And nobody said \"that's nice\". They just wanted to know the NEXT bit."],
 		[MISS, "Would you come back? They'll have more."], ["Norb", "I'll need to check my..."], ["Norb", "Yes."]])
 	for w: String in KIDS: if p.folk.has(w): p.folk[w].pose = "stand"
 	g.cam_back()

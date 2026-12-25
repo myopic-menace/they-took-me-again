@@ -108,7 +108,7 @@ const VEX := {
 const NEARLY := [
 	[["Norb", "I'm just resting my thumb on the flap."], ["Norb", "It's a thumb. It lives on my hand. It's allowed to rest."], ["Norb", "...NO."]],
 	[["Norb", "What if I opened it PERFECTLY? And closed it PERFECTLY?"], ["Norb", "There's a man in Dayton who tried that. He sells insurance now."]],
-	[["Norb", "The tape's lifting. By ITSELF. If it opened by itself, that's not ME."], ["Norb", "..."], ["Norb", "I've pressed it back down. I've never been so angry at my own hands."]],
+	[["Norb", "The tape's lifting. By ITSELF. If it opened by itself, that's not ME."], ["Norb", "..."], ["Norb", "I've pressed it back down. My thumbs aren't allowed in that room anymore."]],
 	[["Norb", "I could cut the BOTTOM. Nobody ever looks at the bottom."], ["Mom", "Everything all right down there, hon?"], ["Norb", "NOTHING'S HAPPENING, MOTHER."]],
 	[["Norb", "I had the dream again. I opened it. There was a smaller box."], ["Norb", "And in the smaller box there was a tiny ME. And he was holding a BOX."]],
 	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that MOVIE."], ["Norb", "He's not a toy. He's an INVESTMENT. He doesn't want ANYTHING."]],
@@ -382,7 +382,7 @@ static func _fakes(s: Story) -> void:
 	var l := missing(1)
 	if l.is_empty(): return
 	gain(l[0])
-	await s.g.talk([["Norb", "There's a man on the forum who collects FAKES. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. I've never felt so dirty. Or so ORGANIZED."]])
+	await s.g.talk([["Norb", "There's a man on the forum who collects FAKES. \"GenuineGerry\". He says they're the only ones nobody's faked."], ["Norb", "Two of mine for one of his. It was a good trade. I've washed my hands TWICE."]])
 	s.g.ui.toast("%s (%d of %d)" % [CARDS[l[0] - 1][0], found(), CARDS.size()], "From GenuineGerry. It came in a sock.", Color("ffb070"))
 
 

@@ -38,7 +38,7 @@ const CASES := [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be cross, honey. I put your name down."], ["Norb", "Down for WHAT?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll pop out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do DIFFERENT?"]],
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
-		"wrong": ["It's the same hat. It's always been the same hat.", "", "Nobody's ever stayed for SOUP."],
+		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
 		"after": [["Norb", "I always go in with a SPEECH. I've got cards. There's a bit about steel."], ["Norb", "And I said \"what's it like, between floors?\" And then I didn't have a card for the next bit. So I just WAITED."], ["Norb", "She talked for eleven minutes. She did the noises. Nobody had ever ASKED her."], ["Norb", "..."], ["Norb", "I don't think it's a word for ladies at all. I think it's what I say when I'm scared somebody's going to say SOMETHING."]],
 		"truth": "It isn't the hat. It isn't the word, either. The word's just a door I shut, very POLITELY. If you leave it open, people come in and tell you about elevators.", "end": "Joyce serviced the one in the town hall. It's got three buttons, and the building's got two floors. The bottom one's worn right down. There's a tag: \"KEEP RUNNING. N.P.\""},
 ]
@@ -230,7 +230,7 @@ func _date() -> void:
 	await talk([["Norb", "I've brought you a TRIBUTE."]] + [
 		[["Joyce", "\"In Loving Memory.\""], ["Norb", "He said he'd pick that OFF."], ["Joyce", "No, leave it. There was a pump I was very fond of."]],
 		[["Joyce", "It's jerky."], ["Norb", "It's got a BOW."], ["Joyce", "I've had flowers. You can't eat flowers in a shaft."]],
-		[["Joyce", "Is this a real extinguisher?"], ["Norb", "It'll do a CANDLE."], ["Joyce", "Nobody's ever brought me anything up to code before."]]][clampi(gift, 0, 2)])
+		[["Joyce", "Is this a real extinguisher?"], ["Norb", "It'll do a CANDLE."], ["Joyce", "...You had it INSPECTED?"]]][clampi(gift, 0, 2)])
 	var a := await g.play(Talk.new({"who": "Joyce"}))
 	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Mind the spoons, they're hot."]])
 	var b := await g.play(Dinner.new({"who": "Joyce"}))

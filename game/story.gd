@@ -188,6 +188,11 @@ func _open_at(which: String) -> bool:
 	return which in ["pudding", "basement", "farm", "east", "home", "zib", "moon", "mall", "hill", "lake", "under", "fair", "school"] or Extras.table("PLACES").get(which, {}).get("cases", false)
 
 
+## Somewhere there's no way out of, once what he was there for is over: a mission's own place. An older save may be standing in one.
+func _shut_in(which: String) -> bool:
+	return which in ["", "dream"] or not _open_at(which) and steps.any(func(s: Dictionary) -> bool: return s.get("place", "") == which)
+
+
 func _enter(fresh := false) -> void:
 	_busy_enter = true
 	g._quiet = 0.0
@@ -200,13 +205,14 @@ func _enter(fresh := false) -> void:
 		now = now.duplicate()
 		for k: String in ["title", "spot", "run", "hour"]:
 			now.erase(k)
-		now.place = G.place if fresh and G.place not in ["", "dream"] else "basement"
+		now.place = G.place if fresh and not _shut_in(G.place) else "basement"
 		if G.hero != "Norb": # back from being somebody else
 			now.spot = "room" if now.place == "basement" else "kitchen"
 		elif not fresh and g.place and g.place.key != now.place: # back from the mayor's office
 			now.place = "pudding"
 			now.spot = "square"
-	if now.id == G.flags.get("resumed", ""):
+	var back: bool = now.id == G.flags.get("resumed", "")
+	if back:
 		var home: String = G.flags.get("resume_at", "pudding")
 		G.flags.erase("resumed")
 		if now.id != "after" or not G.did("after_in"):
@@ -220,6 +226,7 @@ func _enter(fresh := false) -> void:
 		now.place = home
 		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
 		G.flags.erase("resume_spot")
+	if not fresh and (back or now.id == "after" and G.did("after_in")): G.place = now.place # and that's what's saved: quitting on the way would leave him in there
 	if fresh: _where_he_was()
 	G.hero = now.get("hero", "Norb")
 	var s := now
@@ -788,6 +795,9 @@ func _case(k: String) -> void:
 		await Tips.finish(self)
 		return
 	await _case_talk(c.talk)
+	if c.has("doubt"): # one last thing to work out, before he says it
+		await g.play(Chores.play(c.doubt.mini))
+		await _case_talk(c.doubt.then)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
 	var first := true
@@ -819,6 +829,9 @@ func _case(k: String) -> void:
 	g.stage.shake = 0.35
 	g.loose()
 	await _case_talk(c.after)
+	if c.has("encore"): # and he's right, and it isn't over
+		await g.play(Chores.play(c.encore.mini))
+		await _case_talk(c.encore.then)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	if G.follow == k: G.follow = Pace.after(k)
@@ -826,6 +839,7 @@ func _case(k: String) -> void:
 	G.flags["case_" + k] = true
 	G.looked.erase("either_" + k)
 	await Standing.close(self, c, first)
+	await Np.think(self)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
@@ -886,107 +900,14 @@ func _to_the_board() -> void:
 
 
 func _theory() -> void:
-	var found := ends()
-	var l: Array = []
-	for i in range(0, found.size(), 4): l.append(["Norb", " ".join(found.slice(i, i + 4))])
-	await _case_talk(l + [["Norb", "And everywhere, two letters. N.P. Who IS he? Who is N.P.?"]])
-	g.lock()
-	var i := await g.ask(["It's a COUP", "It's a CULT", "It's a coup BY a cult"])
-	await say("Norb", ["A coup. They're taking over the town. On a TUESDAY. When nobody's looking.", "A cult. With hats. And tenders. Honestly, I'd have joined, if they'd asked.", "Both. It's BOTH. They're going to overthrow the mayor and then have a snack."][i])
-	await say("Norb", "They meet in the bingo hall. Tonight. And I'm going to walk right in, turn on the lights, and catch every last one of them.")
-	g.hush()
-	g.loose()
+	await LastParty.new(self).theory()
 	G.cases["last"] = 1
 	G.follow = "last"
 	G.save()
 
 
-const GUESTS := [["Wanda", 106.0, 54.2], ["Sheriff Buckley", 107.4, 54.0], ["Mrs. Hendershot", 109.0, 54.0], ["Ms. Quill", 110.4, 54.3], ["Kiran", 104.6, 55.4], ["Dot", 111.6, 55.2], ["Gus", 103.6, 57.0], ["Brad", 112.6, 57.0], ["Regular Steve", 104.0, 58.8]]
-
-
 func _party() -> void:
-	g.lock()
-	await say("Norb", "It's unlocked. It's NEVER unlocked. Okay, Norbert. Hat straight. Catch them in the act.")
-	g.hush()
-	var back := g._light_to
-	await g.ui.fade(1.0, 0.8)
-	Sound.music("")
-	g.place.unlock("bingodoor")
-	_decorate()
-	for q: Array in GUESTS + [["Mom", 108.0, 55.6]]:
-		var p := g.place.person(q[0], q[1], q[2], 0)
-		var l: Dictionary = Cast.look(q[0]).duplicate()
-		l.hat = "fedora"
-		p.wear(l)
-	if int(G.cases.get("solder", 0)) < 0:
-		g.place.person("Dad", 109.4, 56.4, 0)
-	if at_least("after"):
-		for q: Array in [["Zib", 106.6, 57.6], ["Glorna", 109.6, 55.8]]:
-			g.place.person(q[0], q[1], q[2], 0)
-	g.set_hour(22.0, true)
-	g.norb.position = Vector3(107.5, 0, 59.6)
-	g.norb.turn(PI, true)
-	g.stage.focus = g.norb.position
-	g.cam(Vector3(108.0, 0, 57.0), 13.0)
-	await g.wait(0.8)
-	g.ui.black.color.a = 1.0
-	await say("Norb", "It's dark. I can hear breathing. I can smell... honey mustard.")
-	await say("Norb", "ALL RIGHT, YOU LIZARDS! NOBODY MOVE!")
-	g.hush()
-	Sound.play("tick")
-	await g.wait(0.4)
-	for n: String in g.place.folk:
-		if g.place.folk[n].position.x > 102.0 and g.place.folk[n].position.z > 51.0:
-			g.place.folk[n].pose = "cheer"
-	g.ui.black.color.a = 0.0
-	g.snap_flash()
-	Sound.play("cheer")
-	Sound.music("audit")
-	g.norb.pose = "panic"
-	g.stage.shake = 0.6
-	await say("Everybody", "SURPRISE!")
-	await say("Norb", "AAAAAAAH! IT'S A... it's a...")
-	g.norb.pose = "stand"
-	await say("Norb", "...Whose birthday is it?")
-	await say("Mom", "It's YOURS, honey. It was yours six years ago. We've been trying to get you up here ever since.")
-	await say("Norb", "...N.P.")
-	await say("Sheriff Buckley", "Norbert Plunkett. Took you long enough, detective.")
-	await say("Wanda", "Every October, sugar. We blow up the balloons, we hide behind the pews, and we wait. And you never leave the basement.")
-	await say("Kiran", "I built a pigeon, man. I built a whole PIGEON to tell us when you were coming.")
-	await say("Norb", "The pie. The hats. The tenders.")
-	await say("Wanda", "It's a cake, hon. It's a tender cake.")
-	await say("Norb", "I KNEW you were all hiding something from me. I SAID so. For SIX YEARS I said the whole town was in on it!")
-	await say("Mrs. Hendershot", "And you were right, Norbert. 10:04 PM. Norbert is right.")
-	var i := await g.ask(["\"I don't know what to say.\"", "\"You did all this for ME?\"", "\"These are fedoras.\""])
-	await say("Norb", ["I don't know what to say. That's never happened before. Somebody write down the time.", "Six years? You did this for me six years in a ROW? You could've just knocked.", "These are fedoras. A trilby has a NARROW... no. You know what? They're perfect. They're all perfect."][i])
-	await say("Mom", ["10:06, hon. Ida's got it.", "We did knock, honey. You had your headphones on.", "Oh, somebody hold him, he's leaking."][i])
-	if g.place.folk.has("Dad"):
-		await say("Dad", "There's a line for the cake. I'm first.")
-	await say("Regular Steve", "I HAVE BROUGHT A GIFT. IT IS A LAMP.")
-	await say("Norb", "Well. Actually...")
-	await say("Norb", "...Thank you.")
-	g.hush()
-	Sound.play("cheer")
-	for n: String in g.place.folk:
-		if g.place.folk[n].position.x > 102.0 and g.place.folk[n].position.z > 51.0:
-			g.place.folk[n].pose = "cheer"
-	await g.wait(2.5)
-	await g.ui.fade(1.0, 1.0)
-	if not g.robot:
-		await g.ui.title("CASE CLOSED", "Who Runs Pudding Falls?", 2.4)
-	G.cases["last"] = -1
-	G.follow = ""
-	G.flags["party"] = true
-	G.cred += 34
-	g.cam_back()
-	g.set_hour(back, true)
-	people("pudding")
-	g.place._mark_paths()
-	Sound.music(g.place.tune)
-	G.save()
-	g.ui.fade(0.0, 0.8)
-	g.loose()
-	g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now, and there's cake. It's chicken.", UI.AMBER)
+	await LastParty.new(self).enter()
 
 
 func _decorate() -> void:
@@ -1556,15 +1477,15 @@ const CHATS := {
 	"Ms. Quill": [["Shh.", "The pencils go out eight inches long. They come back eight inches long."], ["Shh. Is it overdue, or are you?", "You've had \"They Walk Among Us\" out six times. It's about hedges."], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement.", "It's thirty one decibels in here. You make it thirty four. I'd like those three back."], ["Your mother's library card is older than the library.", "I lock up at six. At one minute past six, I whistle. Nobody's ever heard it."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget.", "A gentleman from the ship asked for a map. I gave him Nebraska. It'll buy us an hour."], ["We've moved UFOs to Nonfiction. It took three of us and a cart.", "You brought one back on time. I've kept the slip. I showed my sister.", "One of them took out eleven books, and brought back twelve. We've had to get a shelf."]],
 	"Kiran": [["No, I can't get you a \"government grade\" anything.", "That's the display model. You've been displaying it for an hour and ten minutes."], ["You've bought forty blank tapes and brought back forty blank tapes.", "You found a signal from the stars? Okay. Do you need a bag?", "Your loyalty card's full. It gets you a battery. Please come and get the battery."], ["Something up there keeps ordering batteries. Prepaid. I don't ask.", "I sold one cable today. He brought it back. I've had a whole day of that cable."], ["Thursday? Steve buys every lamp on Thursday.", "I can tell it's you by the sandals. You go flip, flop, \"well, actually\"."], [""], ["I closed early. There's a mothership. That's in my contract, actually.", "We do price match. Somebody up there's giving the whole town away for nothing."], ["Tourists. From SPACE. They bought every blank tape I had.", "One of them asked if I was the King of Batteries. It was four in the afternoon. Nobody was here. I said yes.", "The saucer was under warranty. I looked it up. You missed it by eleven days."]],
 	"Wanda": [["Sit anywhere, hon. Not there.", "They're poisoning the sky? That's a shame. Fries or slaw?", "That's your stool, hon. The one with the wobble. It didn't come with a wobble."], ["Thirty nine pies. I baked forty. I'm not mad. I'm counting.", "That pie had eight slices at eleven fifteen. It's got seven. I know where you were at eleven fifteen."], ["Gus says the cows came back taller.", "Soup of the day's been tomato since 1996. I still write it up every morning. People like to hope."], ["Your mom's a regular. Orders two coffees. Drinks one. Other one's gone anyway.", "Quiet, Thursdays. Everybody's bowling. I get all the napkin holders facing the same way, and then I look at them."], [""], ["On the house, sugar. If there's a house tomorrow.", "If that thing lands on us, the kitchen still closes at nine."], ["Got a booth for tentacles now. It's just a bigger booth.", "Fella from the ship sent his eggs back. Said they were looking at him. So I turned them over.", "You left a tip. Sixty two cents, all in a line. I've wiped around it."]],
-	"Dot": [["Pump four's haunted. Pump four doesn't exist.", "Restroom key's on the hubcap. I need the hubcap back."], ["Someone bought all the corn nuggets and paid in buttons.", "Fella put in four cents of gas. Took him ten minutes. He tipped."], ["A cow came in. Tried to use the phone.", "That hot dog's been around eleven thousand times. You get fond."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\".", "I sold one lottery ticket today. He scratched it, and he put it back."], [""], ["We're out of everything. People panicked and bought blue.", "Somebody in the ship asked me for directions. I said, \"Down.\""], ["Vleem fella came in. Paid in buttons. EXACT change.", "The hot dog sold. I had to go out back for a minute.", "Saucer pulled in. Took regular. I said, \"You sure?\" He said no."]],
+	"Dot": [["Pump four's haunted. That's a nickel a gallon extra. Pump four doesn't exist.", "Restroom key's on the hubcap. Hubcap's a five dollar deposit. I've had one offer."], ["Someone bought all the corn nuggets and paid in buttons. I gave him change in smaller buttons.", "Fella put in four cents of gas. Took him ten minutes. He tipped."], ["A cow came in. Tried to use the phone. I said, \"That's a dime.\" She had one.", "That hot dog's a dollar. It was a dollar in March, when it was younger."], ["Barb bought eight pounds of beef and a \"get well soon\" balloon that says \"GET WELL SOON, PLANET\".", "I sold one lottery ticket today. He scratched it, and he put it back."], [""], ["We're out of everything. People panicked and bought blue.", "Somebody in the ship asked me for directions. I said, \"Down.\""], ["Vleem fella came in. Paid in buttons. EXACT change.", "The hot dog sold. I had to go out back for a minute.", "Saucer pulled in. Took regular. I said, \"You sure?\" He said no."]],
 	"Brad": [["What's up, Debunkers! Oh. It's you.", "This is my good side. I debunked the other one."], ["Zzz... it was a weather balloon... zzz"], ["I debunked cows once. Whole species.", "Forty one thousand followers. I know two of their names. One's my mom."], ["I don't believe in Thursdays.", "I slept with a light off last night. Just the one. The closet."], [""], ["It's a hologram. It's a hologram. It's a hologram. Hold me.", "I counted the lights on it. Twelve. Birds don't have twelve."], ["New channel. \"Brad Believes\". Nine subscribers. They're all so NICE.", "I said \"I don't know\", on camera. Then eleven seconds of nothing. It's my best one.", "I used to start with \"what's up, Debunkers\". Now I just say \"hi\". It's TERRIFYING."]],
 	"Gus": [["Howdy.", "Yep."], ["Howdy.", "Tuesday."], ["They're good folks, up there. Bad with cows, but they try.", "Last time they gave me a robe.", "Fella asked if I was scared. I said, \"Of what?\" He had to go and check."], ["Fluffy robe. Three sleeves.", "Robe's in the wash."], [""], ["Told you. Five stars.", "They'll want parking. I mowed the north field."], ["Forty six cows, and one that writes.", "She writes Sundays. It's mostly about the grass.", "Howdy. ...That's all. I just like how you jump."]],
 	"Mr. Underhill": [["Shh."], ["Thirteen steps to your refrigerator. Eleven back. You RUN back."], ["Is that you? Stand still. Now I can hear you STANDING.", "I moved here for the quiet. I'd like that noted."], ["You were gone all night, Wednesday. I slept. I felt GUILTY about it.", "At a quarter past three, you turned over. At twenty past, you turned back. I was with you both times."], ["Your mother's lovely. She lowers me a casserole. On a rope."], [""], ["The rug's marvelous. Now I can only hear you THINK.", "It's gone very quiet up there. Are you all right? ...I hate that I asked.", "I knocked on my ceiling last night. Three times. You didn't complain. I was a little hurt."]],
 	"Marjorie": [["Wipe your feet."], ["You're eleven minutes early to be unwelcome."], ["You're standing on my lawn. In YOUR shoes.", "Did you fill in a form? There's a form for asking.", "Your hedge hangs down two inches on our side. Hedges aren't supposed to hang DOWN."], ["That's four dollars for loitering. And four for the hat.", "We've measured your footsteps. They're a size twelve. The bylaws allow a nine."], ["The carrot's grown. We've given it a SEAT on the committee."], [""], ["Mrs. Hendershot sent down a pie. We've had a meeting about it.", "Your moss is looking very tidy, Plunkett. I've framed it.", "The motion to like you was carried, four to three. I'm not allowed to say which way I went. ...Four."]],
 	"Duke": [["Mind the wet."], ["Low tide's at four. High tide's when the game ends."], ["Linda says hi. That's what that noise was.", "You flush like a man in a hurry, son. I can always tell when it's you."], ["Whoever's flushing GRASS up there, tell 'em to quit. Linda thinks it's a salad.", "I've got a mop for every day of the week. Wednesday's is the good one."], ["Forty years down here. You know what I've learned? Nobody flushes what it SAYS they can flush."], [""], ["She's up for a raise. She wants it in chicken.", "Linda's met somebody. He's a log. I haven't said anything."]],
-	"Doris": [["Take a number."], ["Lost and found's the same drawer, hon. Depends which side of the desk you're on."], ["You've got your hat on, hon? Good. We've already got nine of those.", "Two hundred and twelve umbrellas. No owners. And it NEVER rains down here. So how'd they lose them?"], ["Somebody turned in a cow tag. Number 47. It hums."], ["If you see a man called Walt, tell him his umbrella's ready. It's been ready since '94.", "Lost something? Everybody has."], [""], ["I dusted your box this morning, hon.", "You know what nobody's ever come back for? Keys. They just change the LOCK.", "A man came in for his temper. I'd just that minute given it to somebody else."]],
+	"Doris": [["Take a number."], ["Lost and found's the same drawer, hon. Depends which side of the desk you're on."], ["Is that your hat? Is it? Because I've got nine of those, and every one of them was somebody's hat, wasn't it?", "Two hundred and twelve umbrellas, and it NEVER rains down here. So how would you lose one, hon? Where were you standing?"], ["Did you hand in a cow tag? Number 47? And was it humming when you found it, or has that just started?"], ["Do you know a man called Walt? Would you tell him his umbrella's ready? Would you tell him it's been ready since '94?", "Lost something? Do you know what it was? Are you sure?"], [""], ["Would you like to see your box, hon? Shall I leave you two alone?", "Do you know what nobody's come back for, in all my years? Keys. Isn't it easier just to change the lock?", "A man came in for his temper. Do you know I'd only that minute given it to somebody else?"]],
 	"Clarence": [["The next train is on time, sir."], ["Good evening, sir. It's morning, but it's a long platform."], ["Mind the gap, sir. It's mostly gap.", "Maple Street to Maple Street, sir. All stations."], ["We were nearly late in 1983. I don't like to talk about it.", "The metro has one rule, sir. It's been painted over, so I enforce all of them."], ["Tickets, please. ...Take your time, sir. I've got all of it."], [""], ["The end of the street, sir? Your usual seat?", "Two passengers this year, sir. I've put on a second carriage. In my HEART.", "The journey is eleven seconds, sir. I do recommend the window."]],
-	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. We don't talk about who won.", "There's four signs on that trail that say \"NOTHING HERE\". That's how folks found it."], ["Canoes are out. They've all got a hole in. Same height. I've got a THEORY.", "You can swim. I just wouldn't."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\".", "She came up at dawn. I gave her a wave.", "I count the ducks at six. There's one extra. I say good evening to him, and I write down the right number."]],
+	"Ranger Peg": [["There's no monster. It's behind you. There's no monster."], [""], [""], ["Pip's my niece. She got the falls. I got the lake. I'm not upset. Did she say I was upset?", "There's four signs on that trail that say \"NOTHING HERE\". I'd never have thought to look, only somebody put up signs. Me."], ["Canoes are out. It's just wear. They've all worn through at the same height. In a row. Smiling.", "You can swim. Nobody's stopping you. Not with anything."], [""], ["Gift shop's doing great. We sell a T shirt. \"I SAW NOTHING AT LAKE DISAPPOINTMENT\". I've got eleven.", "She came up at dawn. The SUN. The sun came up.", "I count the ducks at six. There's the right number. Don't you count them."]],
 	"The Grand Brim": [["Shh. We're sitting."], [""], [""], [""], ["The Brim sees all. The Brim says nothing. The Brim's got a bad back.", "Speak, brother. Briefly."], [""], ["You're a member by MAIL, son. Go home and write to us.", "Tell Ida I said hello. No, don't. I'm dead.", "We voted on a new chair. It reclines. There was weeping."]],
 	"Brother Len": [["Shh."], [""], [""], [""], ["Two hours. Not one word. It's better than Florida.", "...He's talking. Gerald, he's TALKING."], [""], ["I haven't had a conversation since 1998. This one's fine.", "I brought a folding chair with a cup holder. They want to make me treasurer."]],
 	"Brother Gerald": [["Shh."], [""], [""], [""], ["Nice hat. That's all. That's all I'm going to say.", "I told her I'm a wizard now. She said, \"Take a sweater.\"", "I've counted the trees. There's one I like."], [""], ["I sell carpet. But out here? Out here, I'm still tired."]],
@@ -1585,17 +1506,17 @@ const CHATS := {
 	"Zib": [[""], [""], [""], [""], ["Is it true you sleep every single night? Show off.", "This chair's eleven clicks back. Mom sat in it once. She did SIX. I had to start again."], ["If this goes badly, you can have my Regional Manager.", "I practiced being brave, in the mirror. It was close. I think I lost."], ["I went OUTSIDE today. On PURPOSE. It was awful. I'm going again tomorrow.", "The lady at the store said \"have a nice day\". So I did. And then I went back and TOLD her."]],
 	"The Mattress King": [["The sale is still on, sir. It can't stop. We've tried.", "This one's called The Senator. You lie in it, and then it lies in you.", "Forty percent off, sir. It was forty percent off in my father's day. Nobody's ever met the other price."]],
 	"The Mattress Queen": [["He wears that crown at HOME, you know.", "He's got six hundred and eleven springs in his best one. I've got six hundred and twelve. I've never mentioned it. I just hum."]],
-	"Desmond": [["Checking in, checking out, or just checking?", "We've got forty rooms. We don't. We've got two.", "Checkout's at eleven. Nobody's told me what happens at eleven. I just say it, and they go."]],
-	"Ranger Pip": [["Please don't feed the falls.", "It used to be five feet. We don't talk about the fifth foot.", "That's the quiet end. It goes \"drip\". I've written to somebody."]],
-	"Carl": [["Windmill's on hole four's side. It takes sides.", "No refunds. No regrets.", "Hole four's a par three. The course record's nineteen. You're looking at him."]],
+	"Desmond": [["Checking in, checking out, or just checking?", "We've got forty rooms, sir. Two. The brochure's from before we counted.", "Checkout's at eleven. Noon. Tuesday. When you hear me sigh."]],
+	"Ranger Pip": [["Welcome to the FALLS! You can stand right UP to her! Not THAT close! ...No, that's all right, you'd only get a sock wet!", "She used to be FIVE feet! I've got a photo of the other foot! I keep it in my HAT!", "Hear that? \"Drip!\" That's the quiet end! People PAY for that!"]],
+	"Carl": [["Afternoon. That's par.", "You blinked first. One to me.", "Hole four's a par three. The course record's nineteen. You're looking at him."]],
 	"Bird Man": [["Ever seen a baby pigeon? EXACTLY.", "I left a double A on the windowsill last night. This morning? GONE."]],
 	"Soup Man": [["Is it food? Is it a drink? Nobody will put it in writing.", "I asked for it in a glass, once. The waiter went and got another waiter."]],
 	"Kevin": [["Tiny moon? Dish towel? Tiny moon on a dish towel?", "We close at Thursday. We open at Thursday.", "If you see a duck, no you didn't.", "We don't sell many magnets up here, sir. There's nothing to stick them to but me."]],
 	"Reginald": [["Sir's brim is showing.", "We don't sell caps, sir. We don't say the word.", "If sir is going to weep, the handkerchiefs are felt.", "Sir may try it on. Sir may not do that face while he does."]],
 	"Tammy": [["Tenders, hon? Four sauces. Five if you count tears.", "Did he look over here? Don't look. Did he LOOK?", "I've wiped this counter eleven times today. He's wiped his twice. Somebody ought to TELL him."]],
 	"Hank": [["Nugget? Go on. It's a circle. It's infinity.", "What's she saying about me? Is it mean? ...Good.", "She's wiped that counter eleven times. I've done two. I'm SAVING it."]],
-	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1998. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
-	"Gary": [["No running. No loitering. No... other one.", "I banned a pigeon once. Best day of my life.", "Forty two stores, and I've got the keys to all six.", "I do my rounds at two, four, and six. At five, I do a secret one. Nobody's ever caught me."]],
+	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1993. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
+	"Gary": [["Unit One to Unit One. I have eyes on a hat. Over.", "Subject is walking. Subject is walking NORMALLY. I don't like it. Over.", "Forty two stores, and I've got keys to all six. That's classified. Over.", "I do my rounds at two, four, and six. At five, I do a secret one. You didn't get that from me. Out."]],
 	"Dad": [["It's a good radio. It only wanted a bit of solder.", "Is milk still a dollar? Don't tell me. Let me have this.", "I like what you've done with the basement. It's very... down.", "Thirteen screws came out of that radio. Twelve went back. It works better. Don't tell your mother.", "I was second in line for eleven years, you know. Then the fella in front went for a sandwich. BIG day."]],
 	"Moon Lady": [["The first one was better. Bigger, too.", "I gave it two stars. One of them's for the parking."]],
 }
@@ -1805,7 +1726,10 @@ func _one() -> Array:
 				if not G.did("radio_dead") or G.has("batteries"):
 					look("tv")
 					return
-				await g.talk([["Norb", "Easy does it. Remote. Hatch. Batteries."], ["Mom", "Norbert, are you touching my stories?"], ["Norb", "No, mother. I'm IMPROVING your stories."], ["Mom", "If I miss Dr. Lance's operation, YOU'RE getting one."]])
+				await g.talk([["Mom", "Shh, hon. Dr. Lance is about to say who's behind it."], ["Norb", "Don't mind me, Mother. I'm just STANDING here. Near the remote."]])
+				var s := await g.play(FirstGames.play("stories"))
+				G.looked["soap"] = true
+				await g.talk(([["Norb", "Two batteries. She never even BLINKED."]] if s > 0.7 else [["Mom", "If I miss Dr. Lance's operation, YOU'RE getting one."]] if s > 0.4 else [["Norb", "She GAVE them to me. That's worse. Now it's a FAVOR."]]) + [["Norb", "So who was it? Who's been paying for the operations?"], ["Mom", "Oh, I know who it is, hon. I've seen this one."], ["Norb", "WHO?"], ["Mom", "...It'd spoil it for you, sweetie."]])
 				g.give("batteries")
 				done("got_batteries"),
 			"momdresser": func() -> void:
@@ -1895,8 +1819,11 @@ func _one() -> Array:
 			g.norb.position = g.place.spots["exam"]
 			g.face(g.norb, g.place.folk["Plorb"])
 			g.cam_back()
-			await say("Plorb", "Incredible. Eleven whole seconds. The last subject was a cone." if s > 0.5 else "That was mostly the duck. But I felt something near the end.")
+			await say("Plorb", "Incredible. Eleven whole seconds." if s > 0.5 else "That was mostly the duck. But I felt something near the end.")
 			await say("Norb", "I feel... seen. I hate it.")
+			await say("Plorb", "You did much better than the last subject. The last subject was a traffic cone.")
+			await say("Norb", "You abducted a CONE?")
+			await say("Plorb", "It had a shirt on. We didn't like to say anything.")
 			await say("Plorb", "Please have a seat in the waiting room. Someone will be with you in between one and nine thousand minutes.")
 			g.hush()
 			g.loose()
@@ -1914,7 +1841,7 @@ func _one() -> Array:
 					g.bark("One number per abduction.")
 					return
 				g.give("ticket")
-				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."]])
+				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."], ["Norb", "There's a rack of forms, all taken. Except one slot. 88-B. That's full to the TOP. It's got dust on."]])
 				g.ui.goal("Talk to the receptionist", "There's a line. You're all of it."),
 			"@Vleem 2": func() -> void:
 				await g.talk([["Vleem 2", "Number five. I'm next. I've been next since I was little."]]),
@@ -1929,12 +1856,59 @@ func _one() -> Array:
 				await say("Vleem", "Did you enjoy your experiment? Please answer on a scale of one to green.")
 				await say("Norb", "What are you people DOING to me? What's the plan? World domination?")
 				await say("Vleem", "Sir, we can't even dominate the parking.")
+				await say("Norb", "Then who's in CHARGE of you?")
+				await say("Vleem", "Please don't say it like that. You sounded just like the Audit.")
+				await say("Vleem", "...I didn't say Audit. Nobody here said Audit. Have a mint.")
 				await say("Vleem", "All done. You'll be returned to roughly where you were, wearing roughly what you wore.")
 				await say("Norb", "Roughly?")
 				g.hush()
 				g.loose()
 				done("served")}, },
 	]
+
+
+## She's got things to drop off. She's behind whatever it is he's pointing at, all afternoon, and it doesn't cross his mind.
+const MOM_OUT := "Mom, out"
+const ERRANDS := {
+	"duckpond": [Vector3(34.9, 0, 42.6), [["Norb", "Mother? What are you doing at the duck pond?"], ["Mom", "Just dropping something off, hon."], ["Norb", "With LIDS on?"], ["Mom", "You've got your coat on! Outside! Look at you!"]]],
+	"stevebox": [Vector3(44.9, 0, 34.4), [["Norb", "MOTHER. Get away from there. He's not REGULAR."], ["Mom", "He's new, sweetie. I brought him a tuna bake."], ["Norb", "He's lived here since BIRTH. He SAID so."], ["Mom", "Then it's about time somebody did."]]],
+	"gnome0": [Vector3(29.2, 0, 34.4), [["Norb", "Mother, you're standing in EVIDENCE."], ["Mom", "I was only saying good afternoon, hon."], ["Norb", "To WHO?"], ["Mom", "...To the afternoon."]]]}
+var _errand := ""
+
+
+func _mom_about(_dt: float) -> void:
+	if G.place != "pudding": return
+	var near := ""
+	var far := 15.0
+	for id: String in ERRANDS:
+		if id in G.photos: continue
+		for q: Vector3 in sights(id):
+			if q.distance_to(g.norb.position) < far:
+				far = q.distance_to(g.norb.position)
+				near = id
+	if near == "" or near == _errand and g.place.folk.has(MOM_OUT): return
+	_errand = near
+	var at: Vector3 = g.place.nearest_free(ERRANDS[near][0])
+	g.place.person("Mom", at.x, at.z, 20, "cheer" if near == "gnome0" else "carry", MOM_OUT)
+
+
+func _mom_met() -> void:
+	if G.looked.get("met_" + _errand, false):
+		await g.talk([["Mom", "Don't let me keep you, sweetie. You're WORKING."]])
+		return
+	G.looked["met_" + _errand] = true
+	await g.talk(ERRANDS.get(_errand, ERRANDS.duckpond)[1])
+
+
+## The first one's never any good.
+func _again(id: String) -> void:
+	if id not in ERRANDS: return
+	await g.talk({"duckpond": [["Norb", "...There's a DUCK in it."], ["Norb", "The sign says NO DUCKS. That's the whole CASE. I'll have to take it again."]],
+		"stevebox": [["Norb", "...Steve's in it. He's WAVING."], ["Regular Steve", "I SAW A CAMERA. I CAME AS FAST AS A HUMAN CAN."], ["Norb", "Just the MAILBOX, Steve."], ["Regular Steve", "UNDERSTOOD. I WILL STAND NEAR IT."]],
+		"gnome0": [["Norb", "...It's all HATS. It's too dark under there to see who's looking up."], ["Mrs. Hendershot", "Mind the sprinkler, Norbert. It minds nobody."]]}[id])
+	var s := await g.play(FirstGames.play(id))
+	G.looked["framed"] = int(G.looked.get("framed", 0)) + 1
+	await g.talk([["Norb", {"duckpond": "No ducks, and it's in FOCUS. Let them explain THAT.", "stevebox": "\"HUMAN.\" You don't put that on a mailbox unless somebody's ASKED.", "gnome0": "Nine of them. Same angle. That's not lawn care. That's a SALUTE."}[id] if s > 0.5 else "It'll do. History's never been in FOCUS."]])
 
 
 ## The three he took, in the order he took them.
@@ -2023,7 +1997,7 @@ func _two() -> Array:
 		"run": func() -> void:
 			g.ui.goal("Explain things to Brad", "Stand near him and hold {lecture}. Don't stop until he does.")
 			now["sub"] = "Stand near him and hold {lecture}. Don't stop until he does."
-			_wait_asleep("Brad", "brad_out"),
+			_wait_asleep("Brad", "brad_out", _brad_wakes),
 		"on": {"@Brad": func() -> void:
 			G.looked["brad_told"] = int(G.looked.get("brad_told", 0)) + 1
 			if int(G.looked.brad_told) > 1:
@@ -2036,6 +2010,20 @@ func _two() -> Array:
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
+			var k: Person = g.place.folk.get("Kiran")
+			if k == null:
+				done("paid")
+				return
+			g.lock()
+			await g.walk(k, g.place.nearest_free(g.norb.position + Vector3(1.3, 0, 0.3)), 2.6)
+			g.face(k, g.norb)
+			g.face(g.norb, k)
+			g.loose()
+			await g.talk([["Kiran", "I heard a drawer open. Is that eleven dollars?"], ["Norb", "Earned. By WORK."], ["Kiran", "I don't know who's prouder."], ["Kiran", "One CrediBull 600. I'll throw in a flashlight, because I've seen you walk into things."], ["Norb", "I had that money for nine SECONDS."], ["Wanda", "That's about average, hon."]])
+			g.take("cash")
+			g.give("camera")
+			g.give("torch")
+			G.flags["bought"] = true
 			done("paid")}},
 
 	{"id": "buy", "place": "pudding", "back": "diner", "goal": "Buy the camera", "sub": "Kiran's having his lunch, by the jukebox. Quick, before inflation.", "at": "@Kiran", "need": ["bought"], "cast": _lunch, "gives": ["camera", "torch"], "takes": ["cash"],
@@ -2046,17 +2034,19 @@ func _two() -> Array:
 			g.give("torch")
 			done("bought")}},
 
-	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
+	{"id": "photos", "place": "pudding", "hour": 13.0, "back": "diner", "cast": _lunch, "tick": _mom_about, "goal": "Photograph three odd things in town", "need": ["shot3"], "at": func() -> String: return "duckpond" if "duckpond" not in G.photos else ("stevebox" if "stevebox" not in G.photos else ("gnome0" if "gnome0" not in G.photos else "jukebox")),
 		"run": func() -> void:
 			now["sub"] = "Get close and press {photo}. Try the duck pond, Regular Steve's mailbox and the gnomes. They're all on the way home."
 			if G.photos.size() >= 3: G.flags["shot3"] = true,
-		"on": {"@Regular Steve": func() -> void:
+		"after": func() -> void: if g.place.folk.has(MOM_OUT): g.place.drop(MOM_OUT),
+		"on": {"@" + MOM_OUT: _mom_met, "@Regular Steve": func() -> void:
 			if "steve" in G.clues:
 				await _chat("Regular Steve")
 				return
 			await g.talk([["Regular Steve", "HELLO FELLOW BIPED. NICE DAY FOR LEGS."], ["Norb", "...Who are you?"], ["Regular Steve", "I AM REGULAR STEVE. I HAVE LIVED HERE SINCE BIRTH, WHICH I HAD."], ["Norb", "I've never seen you before."], ["Regular Steve", "THAT IS BECAUSE I AM SO REGULAR."], ["Regular Steve", "WOULD YOU LIKE TO COME IN AND SIT ON THE CEILING. CHAIR. THE CHAIR."], ["Norb", "I've got my eye on you, Steve."], ["Regular Steve", "THANK YOU. PLEASE RETURN IT WHEN YOU ARE DONE."]])
 			g.clue("steve")},
-		"photo": func(_id: String) -> void:
+		"photo": func(id: String) -> void:
+			await _again(id)
 			if G.photos.size() >= 3:
 				await g.talk([["Norb", "Three photos. In focus. The forum's going to lose it. All six of us."], ["Norb", "...No. This is bigger than the FORUM."]])
 				done("shot3")
@@ -2110,11 +2100,13 @@ func _two() -> Array:
 			await say("Plorb", "Then we'll both have learned something.")
 			g.hush()
 			g.loose()
-			var s := await g.play(Mini.Timing.new({"title": "EXPERIMENT 2: TRUST FALL", "yes": "CAUGHT!", "no": "FLOOR.", "rounds": [["Lean back when Plorb's arms are out.", 0.26, 0.8], ["Again. With your eyes closed this time.", 0.2, 1.0], ["Now without apologizing on the way down.", 0.16, 1.2]]}))
+			var s := await g.play(FirstGames.play("fall"))
 			g.lock()
 			g.cam_back()
-			await say("Plorb", "You trusted me! There were three falls and at LEAST one was trust!" if s > 0.3 else "The floor and you are very close now. That also counts.")
-			await say("Norb", "This is the weirdest torture I've ever read about, and I've read ALL of it.")
+			await say("Plorb", "Three falls! And at the end you did NOTHING! You did nothing so WELL!" if s > 0.9 else "You trusted me! There were three falls, and at LEAST one was trust!" if s > 0.3 else "You and the table are very close now. That also counts.")
+			await say("Norb", "What do you get out of this? What's it FOR?")
+			await say("Plorb", "It's for next time. One day it won't be me back there.")
+			await say("Norb", "...He's holding a PILLOW. That makes it WORSE.")
 			g.hush()
 			g.clue("kindness")
 			await g.wait(0.6)
@@ -2191,7 +2183,51 @@ func _brad_booth(pose := "sit") -> void:
 	b.turn(0.0, true)
 
 
-func _wait_asleep(who: String, flag: String) -> void:
+## He's gone under. And then he hasn't.
+func _brad_wakes() -> void:
+	var b: Person = g.place.folk["Brad"]
+	g.lock()
+	g.cam(b.position, 7.0)
+	await g.wait(0.6)
+	b.pose = "sit"
+	b.position.z = 60.5
+	b.turn(0.0, true)
+	await say("Brad", "Huh? I'm up. I'm UP. Did you say something about a man who ate a HAT?")
+	await say("Norb", "(I got to an INTERESTING part. That's where I went wrong.)")
+	await say("Brad", "Keep going, bro. This is GOLD. I'm at four percent and I'm not stopping.")
+	g.hush()
+	g.loose()
+	var s := await g.play(FirstGames.play("bore"))
+	g.lock()
+	b.pose = "asleep"
+	b.position.z = 60.36
+	Sound.play("sleep")
+	await g.wait(0.7)
+	await say("Norb", "Asleep. Mid sentence. HIS sentence." if s > 0.7 else "Asleep. It took a LITTLE longer. He's got stamina. I'll put that in his file.")
+	await say("Norb", "...His phone's still going. It's filming the ceiling. It's got two hundred people WATCHING.")
+	g.hush()
+	g.cam_back()
+	g.loose()
+
+
+## Gus has seen better cows.
+func _cow_school() -> void:
+	var gus: Person = g.place.folk.get("Gus")
+	if gus == null or WeeHours.away(gus): return
+	g.lock()
+	if gus.position.distance_to(g.norb.position) > 3.0 and not g.robot:
+		gus.position = g.place.nearest_free(g.norb.position + Vector3(2.4, 0, 1.8))
+	g.face(gus, g.norb)
+	g.face(g.norb, gus)
+	g.loose()
+	await g.talk([["Gus", "Three Christmases runnin'. She did the front half. Then she took up bowlin'."], ["Norb", "And who was the BACK half?"], ["Gus", "Friend of hers. Never got a name. Tall fella, or a tall lady. Real good knees."], ["Norb", "...I'll look into that. I've got a ship to catch."],
+		["Gus", "Not walkin' like that, you ain't. You walk like a fella who's late. Come stand in with the girls. If they buy it, anybody will."]])
+	var s := await g.play(FirstGames.play("herd"))
+	G.looked["half"] = true
+	await g.talk([["Gus", "Well, I'll be. I'd have milked you." if s > 0.75 else "They think you're from another county. But they think you're a COW." if s > 0.4 else "Number Eight's goin' to have nightmares. You'll do in the dark."]])
+
+
+func _wait_asleep(who: String, flag: String, then := Callable()) -> void:
 	# do not hold the step up while waiting
 	(func() -> void:
 		var mine: String = now.id
@@ -2199,6 +2235,7 @@ func _wait_asleep(who: String, flag: String) -> void:
 			await get_tree().process_frame
 			if g.place and g.place.folk.has(who) and g.place.folk[who].pose == "asleep":
 				await g.wait(1.0)
+				if then.is_valid() and g.place.folk.has(who): await then.call()
 				done(flag)
 				return).call()
 
@@ -2262,7 +2299,9 @@ func _three() -> Array:
 		"on": {"farmbench": func() -> void:
 			g.give("cowsuit")
 			g.dress("hat", "cow")
-			await g.talk([["Norb", "It fits. It fits too well. Did somebody take my measurements?"], ["Norb", "Udder: magnificent. Dignity: elsewhere."]])
+			await g.talk([["Norb", "It fits. It fits too well. Did somebody take my measurements?"], ["Norb", "There's a name sewn in the collar. \"B. PLUNKETT. RETURN TO.\" ...MOTHER was the cow?"]])
+			await _cow_school()
+			await g.talk([["Norb", "There's no udder. It's on the OTHER half. I'll keep my back to the wall."]])
 			done("suited")}},
 
 	{"id": "circle", "place": "farm", "hour": 23.5, "back": "barn", "goal": "Wait in the crop circle", "sub": "Through the corn maze. The way in is by the sign.", "at": "sorry", "need": ["mooed"], "clues": ["apology"],
@@ -2322,7 +2361,7 @@ func _three() -> Array:
 			await _march("cow", [["Guard", "Bad cow. Back to the cow room."], ["Guard", "Who keeps letting this cow out?"], ["Guard", "This cow has sandals. I'm not paid enough to notice."]]),
 		"on": {"locker2": func() -> void:
 			g.give("lanyard")
-			await g.talk([["Norb", "Behind the lunch. One staff lanyard. The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."]])
+			await g.talk([["Norb", "Behind the lunch. One staff lanyard. \"MR. ELVER, PAYROLL.\" The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."], ["Loudspeaker", "WOULD MR. ELVER PLEASE COME TO PAYROLL. NOBODY HAS BEEN PAID."], ["Norb", "...Poor guy."]])
 			done("lanyard")}},
 
 	{"id": "records", "place": "ship", "back": "corridor", "goal": "Read your file in Records", "sub": "Farther along the corridor, south side.", "at": "files", "need": ["file"], "gives": ["file"], "clues": ["file"],
@@ -2331,21 +2370,22 @@ func _three() -> Array:
 			g.guard("Guard", "Guard", [Vector3(26, 0, 13.6), Vector3(42, 0, 13.6)], {"speed": 1.6})
 			g.guard("Guard 2", "Guard", [Vector3(56, 0, 13.4), Vector3(48.6, 0, 13.4)], {"turns": true}),
 		"caught": func() -> void:
-			await _march("cow", [["Guard", "Nice lanyard, cow. Back you go."], ["Guard", "I'm going to start charging you rent."]]),
+			await _march("cow", [["Guard", "Mr. Elver! You've been working too hard. You've got HOOVES. Go and lie down."], ["Guard", "Is it about our wages, Mr. Elver? No? Then back you go."], ["Guard", "I'm going to start charging you rent."]]),
 		"on": {"files": func() -> void:
 			g.lock()
 			g.guards.clear()
 			await say("Norb", "L, M... N. \"NORBERT\". They have a FILE on me. I've always wanted a file.")
+			await say("Norb", "There's a page stuck to the back. \"Planet: EARTH. Purpose: UNCLEAR.\" ...That's a bit RUDE.")
 			await say("Norb", "\"Subject: PLUNKETT, NORBERT. Status: Indoors. Purpose of program: ENRICHMENT.\"")
 			await say("Norb", "\"Goal: get him out of the house. Sponsor: B.P.\"")
-			await say("Norb", "B.P.?! British Petroleum is funding my ABDUCTIONS?")
+			await say("Norb", "B.P.?! BIG PASTA is funding my ABDUCTIONS?")
 			g.hush()
 			g.give("file")
 			g.clue("file")
 			var p := g.place.person("Plorb", 45.4, 15.9, 180)
 			g.face(p, g.norb)
 			g.face(g.norb, p)
-			await say("Plorb", "There you are! You're early. You aren't scheduled until... why are you a cow?")
+			await say("Plorb", "Mr. Elver! At last. My check's three weeks... oh. You're early, Norbert. Why are you a cow?")
 			await say("Norb", "Moo.")
 			await say("Plorb", "Well, since you're here. Experiment Three has been waiting behind that wall for an HOUR, and he's very nervous.")
 			await say("Norb", "...HE?")
@@ -2367,11 +2407,12 @@ func _three() -> Array:
 			await say("Voice behind the curtain", "IT SPOKE. Okay. Okay. Be cool. Offer it the snack.")
 			g.hush()
 			g.loose()
-			var s := await g.play(Mini.Timing.new({"title": "EXPERIMENT 3: SHARE A SNACK", "middle": true, "yes": "FAIR!", "no": "GREEDY.", "rounds": [["Cut the sandwich down the middle.", 0.18, 0.9], ["Now the pickle. He's watching the pickle.", 0.13, 1.1], ["Now the last chip.", 0.1, 1.2]]}))
+			var s := await g.play(FirstGames.play("snack"))
 			g.lock()
-			await say("Voice behind the curtain", "It gave me the bigger half. Nobody's EVER given me the bigger half." if s > 0.5 else "It kept most of the pickle. I respect that. I'd have done that.")
+			await say("Voice behind the curtain", "It gave me the bigger half. On PURPOSE. Is somebody writing this down?" if s > 0.5 else "It wanted the pickle. ...I'd have wanted the pickle.")
 			await say("Norb", "...Good sandwich.")
 			await say("Voice behind the curtain", "...Good sandwich.")
+			await say("Norb", "I'm keeping my half of the chip. As EVIDENCE.")
 			await say("Norb", "Do I know your voice from somewhere?")
 			await say("Voice behind the curtain", "NO. I'm a normal human person who lives above ground. I have to go. My mother's here.")
 			await say("Plorb", "A shared snack! Do you know how rare that is? I have to sit down. I have to call B.P.!")
@@ -2535,12 +2576,13 @@ func _mom_walk() -> void:
 			p.speed = 0.0
 			if i < stops.size() - 1 and not g.robot:
 				# a look back, with a warning first
-				g.ui.bark(p, ["Did I lock the door?", "Hm?", "Is that a raccoon?", "I could swear...", "Hello?"][i % 5], Color("ff9ab8"), 1.9)
+				g.ui.bark(p, ["Not far now! ...If anybody was wondering.", "I'll just stop here. And look at this HEDGE.", "Oh, my lace. That'll take me a whole MINUTE.", "Nice night for walking SLOWLY.", "I'll wait for the light. There isn't one. I'll wait."][i % 5], Color("ff9ab8"), 2.6)
 				await g.wait(0.9)
 				if not is_instance_valid(p): return
 				p.turn(p.rotation.y + PI)
 				await g.wait(2.4)
 				if not is_instance_valid(p): return
+				if g.busy == 0 and now.id == mine: g.bark(["She's talking to the BUSHES. That's a signal.", "Nobody looks at a hedge that long. It's a DROP.", "It's a slip-on. She's tying a SLIP-ON.", "She's checking for a tail. I'M the tail.", "She's good. She's very good."][i % 5])
 		if is_instance_valid(p) and now.id == mine:
 			await g.wait(0.5)
 			if not is_instance_valid(p): return
@@ -2550,7 +2592,7 @@ func _mom_walk() -> void:
 			while now.id == mine and g.norb.position.distance_to(Vector3(68.5, 0, 63.6)) > 5.0:
 				await get_tree().process_frame
 			if now.id == mine:
-				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."]])
+				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."], ["Norb", "And she held the door. For nobody. For about as long as it'd take somebody to catch up."]])
 				done("tailed")).call()
 
 
@@ -2580,7 +2622,10 @@ func _five() -> Array:
 		"on": {"giftshop": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Vleem 3"])
-			await say("Vleem 3", "WELCOME! ARE YOU LOCAL?")
+			await say("Vleem 3", "WELCOME! ARE YOU... MR. ELVER? FROM PAYROLL?" if G.has("lanyard") else "WELCOME! ARE YOU LOCAL?")
+			if G.has("lanyard"):
+				await say("Norb", "(I'm still WEARING it.)  Yes. That's me. The eel.")
+				await say("Vleem 3", "YOU'VE HAD WORK DONE. SO YOU'LL BE LOCAL.")
 			var i := await g.ask(["\"Very local.\"", "\"I'm from the... other dome.\"", "\"I'm here for the bones.\""])
 			await say("Vleem 3", ["YOU HAVE ONLY TWO EYES AND THEY ARE BOTH ON YOUR FACE. ARE YOU ILL?", "OH, THE OTHER DOME. THAT EXPLAINS THE NECK.", "SAME, FRIEND. SAME."][i])
 			await say("Vleem 3", "EYESTALK HEADBAND! LOOK LIKE A LOCAL! SIX NINETY NINE!")
@@ -2621,7 +2666,8 @@ func _five() -> Array:
 			await say("Norb", "Who's Zib?")
 			await say("Glorna", "Thirty four years old, lovely boy, never leaves his room. Always on that radio, going on about HUMANS.")
 			await say("Norb", "...He lives in his mother's basement?")
-			await say("Glorna", "SUB-basement, dear. Don't be rude.")
+			await say("Glorna", "SUB-basement, dear. Don't be rude. And don't sit on his mattress. It came all the way from OHIO.")
+			if G.looked.get("nine", false): await say("Norb", "...Eight and a half FEET of it?")
 			g.hush()
 			g.loose()
 			done("glorna")}},
@@ -2654,14 +2700,30 @@ func _five() -> Array:
 			await say("Norb", "And you're... BelieverInSurface?!")
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
 			await say("Norb", "WE HAVE THE SAME SHERIFF.")
+			await say("Norb", "Hang on. On the treadmill. Those are MY pants.")
+			await say("Zib", "They came back with my laundry! I've been STUDYING them! There was half a nugget in the pocket. I've had it framed.")
+			await say("Norb", "Then the ones they sent ME home in. The PRESSED ones...")
+			await say("Zib", "Those are mine. Mother does the creases.")
+			await say("Norb", "We've been wearing each other's PANTS.")
+			await say("Zib", "...Is that what friends do?")
+			await say("Norb", "I don't KNOW, Zib. I've got nothing to compare it to.")
 			var i := await g.ask(["\"So you're not experimenting on me?\"", "\"Nice board.\"", "\"Do you want to be... friends?\""])
-			await say("Zib", ["Experiment on you? They've been experimenting on ME! They made me split a PICKLE!", "You really think so? I ran out of red string, so that's a noodle.", "Wow. Right out loud. ...Yes. Yes, please."][i])
+			await say("Zib", ["Experiment on you? They've been experimenting on ME! They made me share a SANDWICH!", "You really think so? I ran out of red string, so that's a noodle.", "Wow. Right out loud. ...Yes. Yes, please."][i])
 			g.hush()
 			g.clue("zib")
 			g.loose()
 			await g.play(Mini.Timing.new({"title": "HIGH FIVE", "yes": "SMACK!", "no": "MISSED.", "rounds": [["First ever human to Vleem high five.", 0.24, 0.9], ["Elbow. Look at the elbow.", 0.18, 1.1]]}))
 			g.lock()
-			await say("Zib", "Wait. If you got split a pickle, and I got split a pickle... who ORGANIZED the pickle?")
+			await say("Norb", "\"A normal human person who lives above ground.\" Behind the curtain. That was YOU.")
+			await say("Zib", "I've still got my half of the chip. It was the best lunch I ever had.")
+			await say("Norb", "...I've got MINE. It's in with the lint.")
+			Sound.play("item")
+			await say("Zib", "They FIT.")
+			await say("Norb", "Of course they fit, Zib. It's ONE CHIP.")
+			await say("Zib", "I should tell you something. I was meant to do eye contact as well. I got scared. I sent a cone.")
+			await say("Norb", "In a SHIRT?")
+			await say("Zib", "It was my good shirt. They gave the cone a STICKER.")
+			await say("Zib", "Wait. You got the pickle, and I got the pickle. So who ORGANIZED the pickle?")
 			await say("Norb", "B.P. My mother. She's upstairs. In your KITCHEN.")
 			await say("Zib", "...With MY mother.")
 			g.hush()
@@ -2686,24 +2748,55 @@ func _five() -> Array:
 			g.cam(Vector3(66.4, 0, 12.4), 9.0)
 			await g.wait(0.6)
 			await say("Mom, bowling", "So you see, honey, it was only ever a playdate.")
+			await say("Glorna", "More tuna, Zib? Norbert's had three.")
+			await say("Zib", "Is he winning?")
+			await say("Norb", "(There's four chairs at this table. Somebody had already put OUT four.)")
 			Sound.play("alert")
 			g.stage.shake = 0.6
-			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT.")
+			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT. PLEASE HAVE YOUR CUPBOARDS READY.")
+			await say("Glorna", "The CASSEROLES! Barb, we never declared the casseroles!")
+			await say("Mom, bowling", "Any of them?")
+			await say("Glorna", "Since NINETEEN EIGHTY NINE. Boys, hide the tuna!")
 			var a := g.place.person("The Auditor", 68.4, 15.6, 200)
 			a.set_meta("always", true)
 			await g.walk(a, Vector3(69.3, 0, 12.8), 1.6, 270) # where he can be seen, and everybody else can too
-			await say("The Auditor", "Unlicensed friendship. Undeclared casseroles. And a HUMAN, out of its box.")
+			await say("The Auditor", "Good afternoon. I have wiped my feet. Please do not get up. I will only be looking at everything.")
+			g.hush()
+			g.loose()
+			var s := await g.play(FirstGames.play("cupboards"))
+			g.lock()
+			await say("The Auditor", "Hm. A perfectly ordinary kitchen. I see I have been sent to the wrong house." if s > 0.7 else "I have been told that is a hat, and I have been told that is a drum. I will write down \"hat\".")
+			await say("Glorna", "Oh, what a SHAME. Mind the step.")
+			g.face(g.place.folk["Mom, bowling"], a)
+			await say("Mom, bowling", "You look worn out, hon. Have you eaten?")
+			await say("Norb", "Mother. NO.")
+			await say("The Auditor", "...I do not eat on duty. I have been on duty for eleven thousand years.")
+			await say("Mom, bowling", "Then you'll want a corner piece.")
+			Sound.play("item")
+			g.hush()
+			await g.wait(0.9)
+			await say("The Auditor", "It is warm. ...What is it called?")
+			await say("Mom, bowling", "Tuna casserole, sweetheart.")
+			await say("The Auditor", "...I was very much hoping you would say something else.")
+			await say("The Auditor", "Undeclared casseroles. Unlicensed friendship. And a HUMAN, out of its box.")
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
 			await say("The Auditor", "The town will be collected at dawn. The rest, when we find a bigger bag. Bring the mothers.")
 			await say("Norb", "You can't do that! There must be a FORM!")
 			await say("The Auditor", "...There is a form. 88-B. \"Proof That A Place Is Worth Keeping.\" Signed by five residents who can STAND the applicant.")
-			await say("The Auditor", "In eleven thousand years, nobody has ever filled it in.")
+			await say("Norb", "88-B. The DUSTY one. The rack was FULL.")
+			await say("The Auditor", "We had four million printed. We've got four million left.")
+			g.face(g.place.folk["Mom, bowling"], g.norb)
+			g.face(g.norb, g.place.folk["Mom, bowling"])
+			await say("Mom, bowling", "Hold on to this lid for me, Norbert. I'll want it back.")
+			await say("Norb", "Mother, they're ARRESTING you.")
+			await say("Mom, bowling", "I know, hon. He's hardly touched his corner. There's a plate in the oven, when you get home.")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
 			for n: String in ["The Auditor", "Mom, bowling", "Glorna"]: g.place.drop(n)
 			await g.ui.fade(0.0, 0.5)
 			await say("Zib", "They took our moms.")
+			await say("Norb", "...She didn't say WHICH oven.")
 			await say("Norb", "Five people who can stand me. ...We're doomed.")
 			await say("Zib", "I can stand you.")
 			await say("Norb", "...Four people. Fire up the pad, Zib. I'm going home.")
@@ -2737,9 +2830,22 @@ func _truth() -> void:
 	await say("Mom, bowling", "And you both just stayed down there. Looking so hard for somebody. And never once upstairs.")
 	var i := await g.ask(["\"The experiments were a PLAYDATE?\"", "\"You could have just TOLD me.\"", "(Say nothing. Something in your eye.)"])
 	await say("Mom, bowling", ["Eye contact, small talk, trust, sharing. Plorb used to run a preschool.", "I did, hon. Every day. \"There's somebody nice I'd like you to meet.\" You said you were moderating.", "...There's a napkin in my purse, sweetheart. There's always a napkin."][i])
+	if G.looked.get("soap", false):
+		await say("Norb", "...The man on Dr. Lance. With the nine operations. It was his MOTHER.")
+		await say("Mom, bowling", "I said it'd spoil it for you, hon.")
+	await say("Norb", "And the PANTS?")
+	await say("Mom, bowling", "Well, I thought, if you each had the other one's, somebody would have to give them BACK.")
+	await say("Zib", "I was never going to give them back, Mrs. Plunkett. I had them on DISPLAY.")
+	await say("Mom, bowling", "No. I hadn't thought of that.")
 	await say("Norb", "The gnomes? The cows?")
 	await say("Glorna", "The boys on the ship like to tidy up before they visit. They're so nervous. They want you to like them.")
 	await say("Glorna", ["So they'd have something nice to look at. They worried about them all night.", "That's what I SAID! I said, he'll be down there with a duster. ...Don't make that face, Zib.", "They've got your picture up, honey. It's a little blurry. You were running."][await g.ask(["\"They turned the gnomes to face the SKY.\"", "\"I'd have tidied up, too.\"", "\"They want ME to like THEM?\""])])
+	if G.looked.get("half", false):
+		await say("Norb", "And who was the back half of the COW?")
+		await say("Glorna", "Three Christmases, dear. I never missed a cue. I couldn't see one, but I never missed it.")
+	if G.did("tailed"):
+		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
+		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd got lost.")
 	await say("Norb", "Eleven years, I've been telling everybody the aliens were out there.")
 	await say("Mom, bowling", "And you were right, Norbert. You were right the whole time.")
 	g.hush()
@@ -2763,24 +2869,211 @@ func _signed() -> int:
 	return n
 
 
+## What comes over the loudspeaker as each one signs. The town's a little lighter every time.
+const REPOSSESSED := ["THANK YOU FOR HOLDING. YOU ARE NOW BEING HELD.", "IF YOU ARE FLOATING, PLEASE FLOAT TO THE LEFT.", "THE DUCK POND HAS BEEN LOADED. THE DUCKS HAVE ASKED FOR A WINDOW.", "LAST CALL FOR PUDDING FALLS. PLEASE HAVE YOUR GRAVITY READY."]
+
+
 func _sign(id: String) -> void:
 	done(SIGNERS[id])
 	Sound.play("item")
 	g.ui.toast("Signature %d of 5" % _signed(), "", UI.AMBER)
-	if _signed() < 5:
-		g.ui.goal(now.goal, "%d of 5 so far." % _signed())
+	if _signed() >= 5: return
+	now["sub"] = "%d of 5 so far." % _signed()
+	g.ui.goal(now.goal, now.sub)
+	g.lock()
+	g.stage.shake = 0.3
+	Sound.play("whoosh", -6.0)
+	await g.wait(0.4)
+	await say("Loudspeaker", REPOSSESSED[_signed() - 1])
+	if not G.looked.has("practical") and G.did("sig_brad") and G.did("sig_wanda") and G.did("sig_ida"):
+		G.looked["practical"] = 1
+		await say("Norb", "Hold on. Look somebody in the eye. Fall, and get caught. Half of a snack.")
+		await say("Norb", "I've DONE these. With a rubber duck watching.")
+		await say("Norb", "There was a PRACTICAL. They could have told me there was going to be a practical!")
+	g.hush()
+	g.loose()
+
+
+## What's come loose from the square: another two of them for every name on the form.
+const LOOSE := [["gnome", 92.0, 33.0], ["bench", 95.4, 39.8], ["bin", 90.4, 35.4], ["gnome", 98.8, 38.6], ["mailbox", 91.4, 38.6], ["gnome", 88.6, 33.6], ["bin", 93.4, 39.4], ["bench", 87.8, 37.8], ["gnome", 97.0, 40.4], ["mailbox", 89.8, 40.6]]
+var _loose_ones: Array = []
+var _up := 0.0
+
+
+func _adrift(dt: float) -> void:
+	_up += dt
+	for i in _loose_ones.size():
+		var n: Variant = _loose_ones[i]
+		if not is_instance_valid(n): continue
+		n.visible = i < (_signed() + 1) * 2
+		if not n.visible: continue
+		var high := 1.7 + i % 4 * 0.6 + sin(_up * 0.8 + i * 1.7) * 0.25
+		n.position.y = move_toward(n.position.y, high, dt * 0.7)
+		n.rotation = Vector3(sin(_up * 0.5 + i) * 0.3, n.rotation.y + dt * 0.3, cos(_up * 0.4 + i) * 0.3)
+	if not G.did("sig_wanda") and g.place.folk.has("Wanda"): _wanda_drifts(dt)
+	_keep_on(dt)
+
+
+# ---- Wanda has gone up, and somebody's got to be underneath
+
+const WANDA := Vector3(98.8, 0, 33.0)
+var _falling := false
+var _missed := 0
+
+
+func _wanda_drifts(dt: float) -> void:
+	var w: Person = g.place.folk["Wanda"]
+	if _falling or w.pose != "float": return
+	if not G.looked.has("wanda_up"): # she's only just off the ground till he's spoken to her
+		w.position.y = 0.5 + sin(_up * 1.2) * 0.12
+		return
+	var slow := 0.55 / (1.0 + _missed * 0.35)
+	_drift += dt * slow
+	w.position.x = WANDA.x - 2.0 + cos(_drift) * 2.0
+	w.position.z = WANDA.z + sin(_drift * 2.0) * 1.3
+	w.position.y = move_toward(w.position.y, 2.5, dt * 1.2)
+	if _shade and is_instance_valid(_shade): _shade.position = Vector3(w.position.x, 0.03, w.position.z)
+
+var _drift := 0.0
+var _shade: MeshInstance3D = null
+
+
+## Where she'd come down.
+func _wanda_shade() -> void:
+	if _shade and is_instance_valid(_shade): return
+	var m := CylinderMesh.new()
+	m.top_radius = 0.75
+	m.bottom_radius = 0.75
+	m.height = 0.02
+	_shade = MeshInstance3D.new()
+	_shade.mesh = m
+	var c := StandardMaterial3D.new()
+	c.albedo_color = Color(1.0, 0.8, 0.35, 0.5)
+	c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	c.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_shade.material_override = c
+	g.place.add_child(_shade)
+
+
+func _wanda_falls() -> void:
+	var w: Person = g.place.folk["Wanda"]
+	var off := Vector2(w.position.x - g.norb.position.x, w.position.z - g.norb.position.z).length()
+	if off > 0.8 + _missed * 0.25 and not g.robot:
+		_missed += 1
+		Sound.play("tick")
+		g.bark(["LEFT, sugar. No. Your OTHER left.", "I'm not letting go till you're under me, hon. I've seen you carry a tray.", "Get on the yellow, sugar. I'm coming down on the YELLOW."][(_missed - 1) % 3], w)
+		return
+	_falling = true
+	g.lock()
+	g.norb.position = Vector3(w.position.x, 0, w.position.z + 0.45)
+	g.face(g.norb, w)
+	g.norb.pose = "hold"
+	await say("Wanda", "I'm shutting my eyes, Norbert. If I hit this sidewalk, I'm haunting your booth.")
+	g.hush()
+	Sound.play("whoosh")
+	var tw := create_tween()
+	tw.tween_property(w, "position:y", 0.0, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await tw.finished
+	if _shade and is_instance_valid(_shade): _shade.queue_free()
+	_shade = null
+	Sound.play("thud")
+	g.stage.shake = 0.35
+	w.pose = "stand"
+	w.position.z -= 0.35
+	g.face(w, g.norb)
+	await g.wait(0.5)
+	g.norb.pose = "stand"
+	await say("Wanda", "...Well, I'll be. You CAUGHT me." if _missed < 3 else "...Well. You caught most of me. I'd have tipped you for less.")
+	await say("Norb", "I'm usually the one falling. It's much worse from this end.")
+	await say("Wanda", "You want me to say if I can stand you? Sugar, you've had a sign on that booth for six years. \"RESERVED FOR NORB.\"")
+	await say("Wanda", "You think I couldn't have taken it down?")
+	await say("Norb", "I thought it was laminated too well.")
+	await say("Wanda", "I laminated it, hon.")
+	await say("Wanda", ["Hold still, sugar. That's a W, it isn't a snake.", "I've read you for six years, hon. Give me the pen.", "Your mail's been coming here since March, sugar. I thought you KNEW."][await g.ask(["\"You can lean on my back.\"", "\"Do you want to read it first?\"", "\"Can I put the booth down as my address?\""])])
+	await _reason("Wanda")
+	g.hush()
+	g.loose()
+	_falling = false
+	_sign("@Wanda")
+
+
+# ---- keeping at it: somebody who has to be talked to for as long as the lines last
+
+var _hold := {} # who, the lines, how many he's said, how long he's been quiet, what if he stops, and what comes after
+
+
+func _keep_at(who: String, lines: Array, then: Callable, stopped := "") -> void:
+	_hold = {"who": who, "lines": lines, "n": 1, "quiet": 0.0, "then": then, "stopped": stopped}
+	Explain._rest = [lines[0]]
+	Explain._wait = 0.0
+	now["hold"] = "@" + who
+
+
+func _keep_on(dt: float) -> void:
+	if _hold.is_empty() or not g.place.folk.has(_hold.who): return
+	var p: Person = g.place.folk[_hold.who]
+	if g.norb.pose != "lecture" or p.position.distance_to(g.norb.position) > 3.8:
+		_hold.quiet += dt
+		if _hold.quiet > 6.0 and _hold.stopped != "":
+			g.bark(_hold.stopped, p)
+			_hold.quiet = -4.0
+		return
+	_hold.quiet = 0.0
+	g.speaking = minf(g.speaking, 0.5) # it takes as long as it takes
+	if not Explain._rest.is_empty(): return
+	if _hold.n < _hold.lines.size():
+		Explain._rest = [_hold.lines[_hold.n]]
+		_hold.n += 1
+	elif Explain._wait <= 0.3:
+		var then: Callable = _hold.then
+		_hold = {}
+		now.erase("hold")
+		then.call()
+
+
+## Everybody has to fill in the box under their name. He isn't allowed to look.
+func _reason(who: String) -> void:
+	Sound.play("paper")
+	if _signed() == 0:
+		await say("Norb", "There's a box under it. \"REASON.\" You've got to fill in the box.")
+		await say(who, "What do I put?")
+		await say("Norb", "I don't know. I'm not allowed to look. It says so in the OTHER box.")
+	elif _signed() == 2: await say("Norb", "That's a lot of writing. ...I've had complaints that long.")
+	elif _signed() == 4: await say("Norb", "They've all filled in the box. Every one. It can't be GOOD.")
+
+
+func _kiran_signs() -> void:
+	g.lock()
+	await say("Kiran", "...Lentils. Okay. ...Okay. I can feel my hands.")
+	await say("Kiran", "You come in every day. You touch everything. You buy nothing. You explain my own store to me.")
+	await say("Norb", "So that's a no.")
+	await say("Kiran", "Last winter my dad was sick, and you explained capacitors to me for four hours.")
+	await say("Kiran", "It was the only four hours that month I didn't think about it. Give me the form.")
+	await say("Kiran", ["He's good. He's really good. He asks how the capacitor guy is.", "...How long is it? ...Okay. But only while I'm signing.", "Don't. I'll spell it wrong."][await g.ask(["\"How is he? Your dad?\"", "\"Do you want to know how INK works?\"", "\"Thank you.\""])])
+	await _reason("Kiran")
+	g.hush()
+	g.loose()
+	_sign("@Kiran")
 
 
 func _six() -> Array:
 	return [
-	{"id": "signs", "no_cases": true, "place": "pudding", "spot": "square", "turn": 0.0, "hour": 5.2, "title": ["PUDDING FALLS. ONE HOUR UNTIL DAWN.", "Five People Who Can Stand You"], "goal": "Get five signatures", "sub": "Everyone's in the square, looking up.", "mom_away": true,
+	{"id": "signs", "no_cases": true, "place": "pudding", "spot": "square", "turn": 0.0, "hour": 5.2, "title": ["PUDDING FALLS. ONE HOUR UNTIL DAWN.", "Five People Who Can Stand You"], "goal": "Get five signatures", "sub": "Everyone's in the square, looking up.", "mom_away": true, "tick": func(dt: float) -> void: _adrift(dt),
 		"need": ["sig_dale", "sig_ida", "sig_wanda", "sig_kiran", "sig_brad"], "wears": {"shoes": ""},
 		"at": func() -> String:
+			if G.looked.has("wanda_up") and not G.did("sig_wanda"): return "@Wanda"
+			if now.has("hold"): return now.hold
 			for k: String in SIGNERS:
 				if not G.did(SIGNERS[k]): return k
 			return "",
 		"cast": func() -> void:
-			for q: Array in [["Sheriff Buckley", 94.2, 34.0, 60, "stand"], ["Mrs. Hendershot", 98.8, 34.6, 300, "arms"], ["Wanda", 99.4, 32.4, 270, "stand"], ["Kiran", 94.0, 30.6, 90, "arms"], ["Brad", 97.6, 27.9, 0, "cower"], ["Gus", 92.8, 36.6, 100, "cheer"], ["Ms. Quill", 100.2, 35.8, 280, "stand"], ["Dot", 95.2, 36.6, 20, "stand"]]:
+			G.looked.erase("wanda_up")
+			_hold = {}
+			_falling = false
+			_missed = 0
+			_loose_ones = []
+			for q: Array in LOOSE: _loose_ones.append(g.place.put(q[0], q[1], q[2], 0, {}, {"free": true, "y": 1.0}))
+			for q: Array in [["Sheriff Buckley", 94.2, 34.0, 60, "stand"], ["Mrs. Hendershot", 98.8, 34.6, 300, "arms"], ["Wanda", WANDA.x, WANDA.z, 270, "stand" if G.did("sig_wanda") else "float"], ["Kiran", 94.0, 30.6, 90, "arms"], ["Brad", 97.6, 27.9, 0, "cower"], ["Gus", 92.8, 36.6, 100, "cheer"], ["Ms. Quill", 100.2, 35.8, 280, "stand"], ["Dot", 95.2, 36.6, 20, "stand"]]:
 				g.place.person(q[0], q[1], q[2], q[3], q[4])
 			g._hover(Vector3(96.0, 10.0, 26.0)),
 		"run": func() -> void:
@@ -2796,7 +3089,8 @@ func _six() -> Array:
 			await say("Wanda", "Who?")
 			await say("Norb", "...Norbert. Barb's boy.")
 			await say("Norb", "I need five signatures, or they take the town. From people who can... who can stand me.")
-			await say("Kiran", "How long do we have?")
+			await say("Norb", "I've got one already, but it has to be RESIDENTS. He's only ever seen the town from underneath.")
+			await say("Wanda", "Then make it quick, sugar. My feet have come off the ground.")
 			g.cam_back(12.0)
 			g.hush()
 			g.loose(),
@@ -2806,14 +3100,20 @@ func _six() -> Array:
 					await g.talk([["Sheriff Buckley", "I signed it, son. Go on. ...Gas."]])
 					return
 				g.lock()
-				await say("Sheriff Buckley", "Two hundred and twelve reports you filed, Norbert. You know I read every one?")
+				await say("Sheriff Buckley", "Nobody's to look up. That's an official... that's a request.")
+				await say("Norb", "...He's gone stiff. I know this one. It's SMALL TALK. So, Sheriff. How about that weather?")
+				await say("Sheriff Buckley", "Overcast. ...With windows.")
+				await say("Sheriff Buckley", ["Not before breakfast, I'd say. Not with the legs down.", "I'd thought that. I said to Dot, that's LOW, for a cloud.", "Weather hums. ...Some weather hums. ...Not in B flat."][await g.ask(["\"Any chance of it clearing up?\"", "\"It's low, for the time of year.\"", "\"It's humming, Dale.\""])])
+				await say("Norb", "And how's work?")
+				await say("Sheriff Buckley", "Quiet. There's one fella who writes in. Two hundred and twelve reports. I read every one with my lunch.")
 				await say("Norb", "You wrote \"swamp gas\" on all of them.")
-				await say("Sheriff Buckley", "Quiet town. Not a lot of mail. I looked forward to those.")
+				await say("Sheriff Buckley", "Well, I had to put SOMETHING, son. I didn't want them to stop.")
 				if G.did("cf_shown"): await say("Sheriff Buckley", ["You put on a slide show. You said we were in DENIAL. I've thought about that, son. In several chairs.", "You put on a slide show. You asked if anybody believed it. I should've put my hand up.", "You put on a slide show, and you said thank you after. I went home and told my dog."][int(G.choices.get("press", 0))])
-				await say("Sheriff Buckley", "...It isn't gas, is it?")
-				await say("Norb", "No, Dale. It's not gas.")
-				await say("Sheriff Buckley", "Well. Give me the pen.")
+				await say("Sheriff Buckley", "I've started one of my own. Number two hundred and thirteen. I'm stuck on \"What did you see.\"")
+				await say("Sheriff Buckley", ["\"A saucer.\" ...Well, there. It looks smaller, written down.", "\"Big. Lights. Scared.\" ...Huh. That's all there was room for. It's right, though.", "No, son. I've put gas two hundred and twelve times. I'm all out of GAS."][await g.ask(["\"Put: a saucer.\"", "\"Put whatever YOU saw.\"", "\"Put gas, Dale. If it helps.\""])])
+				await say("Sheriff Buckley", "There. That's mine signed. Now let's see yours.")
 				await say("Sheriff Buckley", ["That's a heavy pen, son. That's a pen with something to SAY.", "It smells like grapes. ...I'm going to need this back after.", "The bank's been looking for this. I've got a report on it. It's from you."][await g.ask(["(The good pen. It's for testimony.)", "(The glitter pen. It's all that's left.)", "(The pen from the bank. It's still got the chain on.)"])])
+				await _reason("Sheriff Buckley")
 				g.hush()
 				g.loose()
 				_sign("@Sheriff Buckley"),
@@ -2826,8 +3126,16 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "I don't sleep so well since Harold. It's nice, knowing somebody else is up.")
 				await say("Norb", "...I didn't know that, Mrs. Hendershot.")
 				if G.did("bp_ida"): await say("Mrs. Hendershot", ["You asked me where all those casseroles went. Up there, was it? Well. I hope they send the dishes back.", "You asked me why nobody told you. I'm telling you now, dear. She looked back at your window every single time.", "You asked me if she ever looks back. She's looking down now, dear. I'd wave."][int(G.choices.get("bp_ida", 0))])
-				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. Where do I sign?")
-				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "There's one in my apron, dear. It's oatmeal. It's been waiting a while. So have I."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the TIME.\"", "\"Are there any cookies left?\""])])
+				await say("Mrs. Hendershot", "Well, you only ever came over to ask me things. I had COOKIES. I've got one left. It's oatmeal. You'd better break it, dear, my hands are shaking.")
+				g.hush()
+				g.loose()
+				var s := await g.play(Mini.Timing.new({"title": "THE LAST OATMEAL COOKIE", "middle": true, "yes": "EVEN!", "no": "CRUMBS.", "rounds": [["Break it down the middle. The ground's humming.", 0.17, 1.0], ["Now the raisin. There's only one raisin.", 0.11, 1.15]]}))
+				g.lock()
+				await say("Mrs. Hendershot", "Right down the middle. Somebody's been showing you how." if s > 0.6 else "You've given me the big half, dear. I saw. I see everything, it's a gift.")
+				await say("Norb", "It's a good cookie, Mrs. Hendershot.")
+				await say("Mrs. Hendershot", "It's from March. Where do I sign?")
+				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "Come by on Sunday, dear. I'll leave the porch light on. You'll know the way, it's across the ROAD."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the TIME.\"", "\"Are there any cookies left?\""])])
+				await _reason("Mrs. Hendershot")
 				g.hush()
 				g.loose()
 				_sign("@Mrs. Hendershot"),
@@ -2835,28 +3143,36 @@ func _six() -> Array:
 				if G.did("sig_wanda"):
 					await g.talk([["Wanda", "Go get your mama, hon."]])
 					return
+				if G.looked.has("wanda_up"):
+					if not _falling: await _wanda_falls()
+					return
 				g.lock()
-				await say("Wanda", "Can I stand you? Sugar, you've had a sign on that booth for six years. \"RESERVED FOR NORB.\"")
-				await say("Wanda", "You think I couldn't have taken it down?")
-				await say("Norb", "I thought it was laminated too well.")
-				await say("Wanda", "I laminated it, hon.")
-				await say("Wanda", ["Hold still, sugar. That's a W, it isn't a snake.", "I've read you for six years, hon. Give me the pen.", "Your mail's been coming here since March, sugar. I thought you KNEW."][await g.ask(["\"You can lean on my back.\"", "\"Do you want to read it first?\"", "\"Can I put the booth down as my address?\""])])
+				await say("Wanda", "Norbert. I'm not one to make a fuss. But I'm going UP.")
+				await say("Wanda", "I've got a hold of nothing, sugar. If I let go of nothing, I'm going to need somebody underneath.")
+				await say("Norb", "A trust fall. Okay. Okay! I know how these go! You close your eyes, and I'm PLORB!")
+				await say("Wanda", "You're WHO?")
+				G.looked["wanda_up"] = 1
+				_wanda_shade()
+				now["sub"] = "Stand right under her, on the yellow, and tell her when."
+				g.ui.goal("Catch Wanda", now.sub)
 				g.hush()
-				g.loose()
-				_sign("@Wanda"),
+				g.loose(),
 			"@Kiran": func() -> void:
 				if G.did("sig_kiran"):
 					await g.talk([["Kiran", "I signed. Don't make it weird."]])
 					return
+				if now.has("hold"):
+					await g.talk([["Kiran", "No, don't ASK me things. Just talk. Like at the store. Like I'm not even there."]])
+					return
 				g.lock()
-				await say("Kiran", "You come in every day. You touch everything. You buy nothing. You explain my own store to me.")
-				await say("Norb", "So that's a no.")
-				await say("Kiran", "Last winter my dad was sick, and you explained capacitors to me for four hours.")
-				await say("Kiran", "It was the only four hours that month I didn't think about it. Give me the form.")
-				await say("Kiran", ["He's good. He's really good. He asks how the capacitor guy is.", "...How long is it? ...Okay. But only while I'm signing.", "Don't. I'll spell it wrong."][await g.ask(["\"How is he? Your dad?\"", "\"Do you want to know how INK works?\"", "\"Thank you.\""])])
+				await say("Kiran", "I can't sign it. Look at my hands. I can't hold a PEN.")
+				await say("Kiran", "Say something boring. Please. You're the most boring person I know, and I need it RIGHT NOW.")
+				await say("Norb", "...I've been getting ready for this my whole life.")
+				now["sub"] = "Stand by Kiran and hold {lecture}. Capacitors. All of it. Don't stop."
+				g.ui.goal("Bore Kiran", now.sub)
+				_keep_at("Kiran", ["A capacitor is two plates that never touch. It's the saddest part in the radio.", "You fill it up slowly. It holds on to it. Then it lets go all at once. They named a car after it. They shouldn't have.", "The little ones look like lentils. Don't make a soup. I'm not saying why I know."], _kiran_signs, "Don't STOP. I can hear the humming when you stop.")
 				g.hush()
-				g.loose()
-				_sign("@Kiran"),
+				g.loose(),
 			"@Brad": func() -> void:
 				if G.did("sig_brad"):
 					await g.talk([["Brad", "Hologram. Hologram. Tell me when it's over."]])
@@ -2864,11 +3180,16 @@ func _six() -> Array:
 				g.lock()
 				g.place.folk["Brad"].pose = "stand"
 				await say("Brad", "It's a balloon. It's a balloon. It's a balloon.")
-				await say("Norb", "Brad. Look at me. In the eyes. Eleven seconds. I know how to do this now.")
+				await say("Norb", "Brad. Don't look at that. Look at ME. In the eyes. Eleven seconds. I've had TRAINING.")
+				g.hush()
+				g.loose()
+				await g.play(Mini.Eyes.new({"title": "MAKE EYE CONTACT WITH BRAD", "fast": 1.5, "skin": "e0b090", "shirt": "3a6aa6", "pulls": ["the saucer", "the big saucer", "a floating gnome", "the saucer again", "his sunglasses", "Gus, cheering", "your own shoes", "the saucer, humming"], "thoughts": ["His eyes are brown. He's never SAID.", "Don't look up. If I look up, he looks up.", "He's blinking in time with it.", "Four more seconds. No duck this time.", "He's just a guy. He's just a guy with a ring light."]}))
+				g.lock()
 				await say("Brad", "...It's real. It's all real. I've got forty thousand subscribers, man. What do I tell them?")
 				await say("Norb", "Tell them you got new information. That's what truth IS, Brad.")
 				await say("Brad", "That's... actually really good. You nap-talked me into a coma, and I'm signing your thing.")
 				await say("Brad", ["Line. Line's good. I like the line. The line's not GLOWING.", "It IS Brad. Did you think it was a stage name? ...Do you think it SHOULD be?", "For real? ...No. No, this one's just from me."][await g.ask(["\"Don't look up. Look at the LINE.\"", "\"Use your real name.\"", "\"You can put the channel on it, if you like.\""])])
+				await _reason("Brad")
 				g.hush()
 				g.place.folk["Brad"].pose = "cower"
 				g.loose()
@@ -2890,7 +3211,7 @@ func _six() -> Array:
 			g.cam(Vector3(16, 0, 11), 17.0)
 			g.ui.fade(0.0, 1.0)
 			await g.wait(1.2)
-			await say("The Auditor", "Case nine billion and one. Earth, versus not Earth. Who speaks for the planet?")
+			await say("The Auditor", "Case nine billion and one. Earth, versus not Earth. Under \"Purpose\", it says \"unclear\". Who speaks for the planet?")
 			await say("Norb", "Me. I guess. Is there a water?")
 			g.hush()
 			g.cam_back()
@@ -2898,11 +3219,13 @@ func _six() -> Array:
 		"on": {"podium": func() -> void: await _debate()}},
 
 	{"id": "finish", "place": "audit", "back": "podium", "goal": "Explain things to the Auditor", "at": "@The Auditor", "need": ["snored"], "cast": func() -> void: _court(),
+		"tick": func(dt: float) -> void: _keep_on(dt),
 		"run": func() -> void:
-			now["sub"] = "Walk up to the bench and hold {lecture}. This is what it was all for."
 			G.flags["final"] = true
-			_wait_asleep("The Auditor", "snored"),
-		"on": {"@The Auditor": func() -> void: await g.talk([["The Auditor", "You have nothing left to say."], ["Norb", "Oh, you sweet, innocent creature."]])}},
+			_lull(0),
+		"on": {"@The Auditor": func() -> void:
+			if _hold.is_empty(): return
+			await g.talk([["The Auditor", ["You have nothing left to say.", "I am listening. I am ALWAYS listening. It's in the job title.", "Go on. There was a lamp."][_lulled]], ["Norb", ["Oh, you sweet, innocent creature.", "Then get comfortable.", "I'm getting to the lamp."][_lulled]]])}},
 
 	{"id": "verdict", "place": "audit", "back": "podium", "need": ["home"], "clues": [], "takes": ["form"],
 		"cast": func() -> void:
@@ -2911,22 +3234,49 @@ func _six() -> Array:
 		"run": func() -> void:
 			g.lock()
 			g.cam(Vector3(16, 0, 10), 12.0)
-			await say("Plorb", "He's asleep. The AUDITOR'S asleep. He hasn't slept since the paperwork began.")
+			await say("Plorb", "He's asleep. The Auditor's ASLEEP. He hasn't slept since the paperwork began.")
 			await say("Glorna", "The rules say, if the Auditor closes his eyes, the file is closed!")
-			await say("Plorb", "Earth is RENEWED! For another eleven thousand years! Somebody stamp something!")
+			await say("Plorb", "Earth is RENEWED! Until further NOTICE!")
+			await say("Mom, bowling", "SHHH. You'll wake him.")
 			for n: String in ["Mom, bowling", "Glorna", "Zib", "Plorb", "Vleem", "Vleem 2", "Little Vleem"]:
 				if g.place.folk.has(n): g.place.folk[n].pose = "cheer"
 			g.norb.pose = "cheer"
-			Sound.play("cheer")
+			g.hush()
 			await g.wait(1.6)
+			await say("Little Vleem", "...woo.")
+			for n: String in ["Glorna", "Plorb"]:
+				if g.place.folk.has(n): g.place.folk[n].pose = "stand"
 			g.norb.pose = "stand"
-			g.place.folk["Mom, bowling"].pose = "stand"
+			await say("Plorb", "I still have to stamp it. It's a very loud stamp.")
+			g.hush()
+			await g.wait(0.7)
+			Sound.play("slam")
+			g.stage.shake = 0.6
+			await g.wait(0.9)
+			await say("The Auditor", "...mm. Carry the one...")
+			g.hush()
+			await g.wait(1.1)
+			await say("Plorb", "There's one more space. \"Purpose.\" It's said \"unclear\" since before you had thumbs. What should I put?")
+			var why := await g.ask(["\"Snacks.\"", "\"Company.\"", "\"Put: still looking into it.\""])
+			G.choices["purpose"] = why
+			await say("Plorb", ["\"Snacks.\" ...That's the first one that's ever made SENSE.", "\"Company.\" ...Like a business? ...Oh. No. OH.", "\"Still looking into it.\" ...I'll use pencil."][why])
+			var mom: Person = g.place.folk["Mom, bowling"]
+			mom.pose = "stand"
 			g.place.folk["Zib"].pose = "stand"
+			g.hush()
+			await g.walk(mom, Vector3(14.9, 0, 8.3), 2.6)
+			g.face(mom, g.place.folk["The Auditor"])
+			await say("Mom, bowling", "Look at him. Eleven thousand years, and nobody's once put a blanket on that man.")
+			Sound.play("paper")
+			g.place.put("tupper", 15.2, 7.4, 20, {}, {"free": true})
+			await say("Mom, bowling", "There. That's a cardigan, and that's tuna. I've put \"RETURN THE LID\" on it, so he'll have to come back.")
+			await say("The Auditor", "...form nine... no lid... mm.")
+			g.hush()
 			await g.walk(g.place.folk["Mom, bowling"], g.norb.position + Vector3(-1.1, 0, -0.4), 2.4)
 			g.face(g.place.folk["Mom, bowling"], g.norb)
 			g.face(g.norb, g.place.folk["Mom, bowling"])
 			await say("Mom, bowling", "You talked to a whole room, Norbert. With your eyes up.")
-			await say("Norb", "I just told them the truth. For a really long time.")
+			await say("Norb", "I told him about SUNDAY, Mom. I didn't have any notes.")
 			await say("Mom, bowling", "So. What now, honey? You can't stay down there forever.")
 			await say("Zib", "I've been thinking about moving out. If anybody knew anybody. Who liked string.")
 			var i := await g.ask(["Get a place with Zib, above Circuit Barn.", "Move back upstairs. In the daylight.", "Become Earth's ambassador. With a desk."])
@@ -2937,13 +3287,18 @@ func _six() -> Array:
 			await say("Mom, bowling", "...Wear a jacket.")
 			g.hush()
 			await g.ui.fade(1.0, 1.4)
-			if not g.robot:
-				Sound.music("title")
-				for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THE BASEMENT FILES", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
-					await g.ui.title(l[0], l[1], 2.6)
 			g.take("form")
 			g.loose()
 			done("home")},
+
+	{"id": "sunup", "no_cases": true, "place": "pudding", "spot": "square", "turn": 0.0, "hour": 7.2, "need": ["sunup"],
+		"cast": func() -> void:
+			for q: Array in [["Sheriff Buckley", 94.2, 34.0, 60, "stand"], ["Mrs. Hendershot", 99.0, 35.0, 280, "stand"], ["Wanda", 99.6, 32.6, 270, "arms"], ["Kiran", 94.0, 31.2, 60, "arms"], ["Brad", 97.4, 30.0, 0, "stand"], ["Gus", 92.8, 36.2, 80, "cheer"], ["Ms. Quill", 101.0, 34.0, 280, "stand"], ["Dot", 95.0, 36.8, 20, "stand"], ["Mom", 97.7, 33.3, 300, "stand"]]:
+				g.place.person(q[0], q[1], q[2], q[3], q[4])
+			_loose_ones = []
+			for i in LOOSE.size(): _loose_ones.append(g.place.put(LOOSE[i][0], LOOSE[i][1], LOOSE[i][2], 0, {}, {"free": true, "y": 1.6 + i % 4 * 0.5}))
+			g._hover(Vector3(96.0, 10.0, 26.0)),
+		"run": func() -> void: await _sunup()},
 
 	{"id": "after", "place": "basement", "spot": "room", "hour": 15.0, "title": ["A FEW THURSDAYS LATER", "The Command Center"], "goal": "", "sub": "",
 		"cast": func() -> void:
@@ -2966,6 +3321,61 @@ func _six() -> Array:
 	]
 
 
+## What he kept, on the ground, in the daylight.
+func _sunup() -> void:
+	g.lock()
+	g.cam(Vector3(96.5, 0, 33.0), 15.0)
+	g.ui.fade(0.0, 1.4)
+	await g.wait(1.4)
+	await say("Loudspeaker", "PUDDING FALLS IS RETURNED WITH THANKS. PLEASE CHECK THAT YOU HAVE ALL OF YOUR BELONGINGS.")
+	for n: Node3D in _loose_ones:
+		var tw := create_tween()
+		tw.tween_property(n, "position:y", 0.0, 0.7 + randf() * 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	g.hush()
+	await g.wait(0.9)
+	Sound.play("thud")
+	g.stage.shake = 0.3
+	await g.wait(0.6)
+	await say("Loudspeaker", "WE HAVE KEPT ONE GNOME. HE ASKED.")
+	g.hush()
+	if g._saucer:
+		Sound.play("whoosh")
+		var away := create_tween()
+		away.tween_property(g._saucer, "position", Vector3(84.0, 34.0, -8.0), 3.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await g.wait(1.2)
+	await say("Sheriff Buckley", "Well. That cleared up.")
+	await say("Brad", "I didn't film it. Any of it. I've got forty minutes of my own SHOES.")
+	await say("Kiran", "We open at nine. You're going to come in and touch everything, aren't you?")
+	await say("Norb", "I might BUY something.")
+	await say("Kiran", "Don't scare me. It's been a long night.")
+	await say("Mrs. Hendershot", "7:12 AM. Norbert comes home. With his mother.")
+	await say("Wanda", "Eggs are on the house, everybody. The house is back on the GROUND.")
+	g.hush()
+	for q: Array in [["Wanda", 103.0, 36.4], ["Gus", 101.6, 37.4], ["Brad", 102.4, 35.0], ["Dot", 100.4, 38.2], ["Kiran", 92.0, 38.0]]:
+		if g.place.folk.has(q[0]):
+			g.place.folk[q[0]].pose = "stand"
+			g.walk(g.place.folk[q[0]], Vector3(q[1], 0, q[2]), 1.7)
+	await g.wait(1.6)
+	g.cam(Vector3(98.0, 0, 31.4), 10.5)
+	g.face(g.place.folk["Mom"], g.norb)
+	await say("Mom", "They're going, hon. Don't you want to look? You always look.")
+	await say("Norb", "I've seen them.")
+	g.norb.face_to(Vector3(99.6, 0, 25.8))
+	await g.wait(0.8)
+	await say("Norb", "...Mom? Has that tree always been there?")
+	await say("Mom", "Thirty four years, Norbert.")
+	await say("Norb", "Huh. It's a good TREE.")
+	g.hush()
+	await g.ui.fade(1.0, 1.6)
+	g._hover(Vector3.INF)
+	if not g.robot:
+		Sound.music("title")
+		for l: Array in [["AND SO", "They took him again."], ["THIS TIME", "He'd packed a snack."], ["THE BASEMENT FILES", "For everyone with one light on"], ["THANK YOU", "For playing"]]:
+			await g.ui.title(l[0], l[1], 2.6)
+	g.loose()
+	done("sunup")
+
+
 func _court() -> void:
 	var p := g.place
 	p.person("The Auditor", 16.0, 7.2 if G.did("argued") else 6.6, 0)
@@ -2984,6 +3394,87 @@ func _court() -> void:
 			p.folk[n].set_meta("always", true)
 
 
+## Three goes at it. What he can check, he stays awake for. So it has to be something nobody ever wrote down.
+var _lulled := 0
+
+
+func _lull(n: int) -> void:
+	_lulled = n
+	now["sub"] = ["Walk up to the bench and hold {lecture}. This is what it was all for.", "Hold {lecture}. Tell him about the dishes.", "Hold {lecture}. Tell him about Sunday."][n]
+	g.ui.goal(["Explain things to the Auditor", "Tell him nothing he can check", "Tell him about nothing"][n], now.sub)
+	_keep_at("The Auditor", [
+		["There are nine shapes of paperclip. Six of them are for show.", "The Roswell file is ninety pages long. I've read it standing up."],
+		["It's after supper. You're on the couch. You can hear the tap running in the kitchen.", "She's humming. It isn't a song. It's only what the dishes sound like.", "Somebody puts a plate away. You know which cabinet, by the noise."],
+		["It was Sunday. There was a show on. I don't remember what it was.", "Mom said, \"That's nice.\" I said, \"Yeah.\"", "The lamp was on. It got dark, and nobody got up to do anything about it.", "And nothing happened. All evening. I'd like to do it again."]][n],
+		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cabinet?", "...And then what?"][n])
+
+
+func _he_checks() -> void:
+	g.lock()
+	var a: Person = g.place.folk["The Auditor"]
+	a.pose = "point"
+	Sound.play("slam")
+	g.stage.shake = 0.4
+	await say("The Auditor", "Well, ACTUALLY.")
+	await say("The Auditor", "Ninety ONE pages. I stapled it. And there are TEN paperclips. You've left out the owl.")
+	await say("Norb", "...Is that what that's LIKE?")
+	await say("Mom, bowling", "Every breakfast, hon.")
+	await say("The Auditor", "More. Give me more. I haven't been this awake since the invention of CARBON PAPER.")
+	a.pose = "stand"
+	await say("Zib", "He's CHECKING it, Norb! Anything he can check, he stays up for!")
+	await say("Norb", "But everything I know can be checked. That's what makes it GOOD.")
+	await say("Mom, bowling", "Then don't tell him something you know, honey. Tell him something you LIKE.")
+	await _topic(["How many rivets there are in a saucer.", "What the bus has cost, year by year.", "The sound of Mom doing the dishes."], 2, ["Four thousand and six. I counted them one weekend. It was a WONDERFUL weekend.", "You have left out the surcharge of 1981. I would never have forgiven myself."], ["Something he can't look UP, Norb.", "What do you hear, hon, when you're on the couch, and I'm in the kitchen?"])
+	await say("Norb", "...I've never told anybody this one. It hasn't got a POINT.")
+	g.hush()
+	g.loose()
+	_lull(1)
+
+
+func _he_yawns() -> void:
+	g.lock()
+	await say("The Auditor", "Which... what date was this?")
+	await say("Norb", "I didn't write it down.")
+	await say("The Auditor", "You didn't write it DOWN? Then how would anybody... how would one...")
+	g.place.folk["The Auditor"].pose = "bored"
+	await say("The Auditor", "Let the record show... a very small yawn.")
+	await say("Plorb", "He doesn't HAVE a yawn. It's not in his JOB DESCRIPTION.")
+	await say("Mom, bowling", "Don't stop now, hon. He's gone all soft around the eyes. You used to do that.")
+	await _topic(["The brim of the trilby, in three countries.", "Sunday. We watched TV.", "The great fires of history, in order."], 1, ["In millimeters? ...I'm up. I'm UP.", "FIRE? Where? Is there a FORM for it?"], ["Smaller, Norb. Something SMALLER.", "What did we do on Sunday, hon?"])
+	await say("The Auditor", "...What happened... on Sunday?")
+	await say("Norb", "Oh, you'll love this.")
+	g.hush()
+	g.loose()
+	_lull(2)
+
+
+func _he_sleeps() -> void:
+	g.lock()
+	var a: Person = g.place.folk["The Auditor"]
+	await say("The Auditor", "...And then what?")
+	await say("Norb", "Then it was Monday.")
+	a.pose = "asleep"
+	Sound.play("sleep")
+	g.hush()
+	await g.wait(1.4)
+	g.loose()
+	done("snored")
+
+
+## What to tell him next. The ones he can check wake him up again.
+func _topic(options: Array, best: int, wrong: Array, hints: Array) -> void:
+	var tries := 0
+	while true:
+		right = best
+		var i := await g.ask(options)
+		right = -1
+		if i == best: return
+		Sound.play("bonk")
+		await say("The Auditor", wrong[i if i < best else i - 1])
+		await say(["Zib", "Mom, bowling"][tries % 2], hints[tries % 2])
+		tries += 1
+
+
 ## The last argument. For each claim, one clue on the list proves it wrong.
 const CLAIMS := [
 	["\"Exhibit A. Humans are hostile. They scream at our staff.\"", "kindness", ["kindness", "gnomes", "phone"],
@@ -2998,6 +3489,47 @@ const CLAIMS := [
 	["\"Exhibit D. The planet is unrenewed. No human has set foot here with the proper title.\"", "portrait", ["portrait", "trophy", "apology"],
 		"Well, ACTUALLY, she's hanging in your MUSEUM. \"First Friend of Vleem, 1989.\" That's a title. That's a DIPLOMATIC title. You've been auditing an EMBASSY, Mister Auditor. In CURLERS.",
 		"That is... I would have to... nobody READS the plaques!"]]
+
+
+## What the five of them put in the box, read out by somebody with no idea how to read it.
+const REASONS := [
+	["\"Two hundred and twelve reports. Better than the newspaper.\" ...The signature is a horse.", "That's Dale. That's how he signs."],
+	["\"5:19 AM. His light's on. So is mine.\"", ""],
+	["\"He caught me.\"", ""],
+	["\"Capacitors. Four hours. He never asked why I was crying.\"", "...I thought it was the capacitors."],
+	["\"He looked at me, and not at the thing.\" There is a small drawing of the thing.", ""]]
+
+
+func _applicant() -> void:
+	await say("The Auditor", "One more. It isn't about the planet. It's about YOU.")
+	await say("The Auditor", "\"Exhibit E. The applicant.\" He has lived on Earth for thirty four years, and he has spent all of them looking UP.")
+	await say("The Auditor", "He reviewed your planet online. Two stars. Why should HE speak for it? He's never once looked AT it.")
+	g.norb.pose = "bored"
+	await say("Norb", "...I've got no clue for that one. That one's just true.")
+	var tries := 0
+	while true:
+		right = 2
+		var i := await g.ask(["\"It was three stars. I took one off for the wait.\"", "\"I've got a chart about it.\"", "Form 88-B."])
+		right = -1
+		if i == 2: break
+		Sound.play("bonk")
+		await say("The Auditor", ["Two and a half would have been in the spirit of it.", "The chart is of your couch."][i])
+		await say("Mom, bowling", ["You've got something in your hand, hon.", "The FORM, Norbert. Turn it over."][mini(tries, 1)])
+		tries += 1
+	g.norb.pose = "stand"
+	await say("The Auditor", "The form is in order. Five signatures, five... wait. There's something in the box.")
+	await say("The Auditor", "Nobody fills in the BOX. It's there for balance. I'll have to read it into the record.")
+	Sound.music("")
+	Sound.play("paper")
+	g.cam(Vector3(16, 0, 9.4), 9.5)
+	for q: Array in REASONS:
+		await say("The Auditor", q[0])
+		if q[1] != "": await say("Norb", q[1])
+	await say("Norb", "...I thought they were complaints.")
+	await say("The Auditor", "I've been handed nine billion forms. I didn't know what the box was FOR.")
+	await say("Little Vleem", "I LIKE THE HORSE.")
+	g.cam(Vector3(16, 0, 9.4), 11.5)
+	Sound.music("tense")
 
 
 const WRONG := ["That proves nothing. Except that you own string.", "Interesting. Irrelevant. But interesting.", "The gallery will stop laughing at the human.", "I have read that twice. It was worse the second time.", "That is evidence. It is evidence of something else.", "Let the record show that I sighed."]
@@ -3051,7 +3583,8 @@ func _debate() -> void:
 			await say("Mom, bowling" if stuck % 2 == 0 else "Zib", HINTS[n][mini(stuck, HINTS[n].size() - 1)])
 			wrong += 1
 			stuck += 1
-	await say("The Auditor", "Enough! It doesn't matter. The rules are the rules. The file stays open as long as I'm awake, and I have not slept in eleven THOUSAND years.")
+	await _applicant()
+	await say("The Auditor", "...It doesn't matter. The rules are the rules. The file stays open as long as I'm awake, and I have not slept in eleven THOUSAND years.")
 	await say("Zib", "Norb. Norb! Do the thing. The thing you do to people.")
 	await say("Norb", "...Education.")
 	g.hush()
