@@ -11,8 +11,9 @@ const KEY := "sd_spare"
 const PLACES := {KEY: {"door": "in", "out": "sd_sp_out", "zoom": 11.5, "clock": "HOME?", "notes": [[3, 1, "Rig"], [3, 10, "Bed"], [9, 3, "Up?"]]}}
 const UNIT := "sv_unit2"
 const MOM := "Mom, in the spare"
-const WHO := "Somebody"
+const WHO := "Somebody With A Duster"
 const NAMES := {WHO: "c8b0d0"}
+const FACES := {WHO: ["sd_sp_duster", 0.42, 0.95]}
 const NEED := 3
 const FACTS := ["You're never more than ten feet from a thing you've already got ANOTHER one of.", "A spare tire's the only part of the car that hopes it never gets to GO anywhere.", "The President's got two of the same plane. So nobody knows which one's got the good PILLOW."]
 
@@ -455,6 +456,12 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 			for x: float in [-0.4, 0.0, 0.4]: m.box(Vector3(x, 0.553, 0.42), Vector3(0.06, 0.008, 1.3), Color("6a7aa0"))
 			for z: float in [0.1, 0.55, 1.0]: m.box(Vector3(0, 0.554, z), Vector3(1.26, 0.008, 0.06), Color("6a7aa0"))
 			m.soft(Vector3(0, 0.62, -0.78), Vector3(0.9, 0.16, 0.42), 0.07, Color("f6f2e8"))
+		"sd_sp_duster":
+			m.bar(Vector3(0, 0, 0), Vector3(0, 0.34, 0), 0.022, Color("6a4a32")).cyl(Vector3(0, 0.3, 0), 0.035, 0.035, 0.05, Color("d8b050"))
+			for i in 26:
+				var a := i * 2.4
+				var y := 0.38 + (i % 6) * 0.055
+				m.ball(Vector3(cos(a) * 0.11, y, sin(a) * 0.11), Vector3(0.075, 0.09, 0.075), [Color("e8a0c0"), Color("d880a8"), Color("f4c0d4")][i % 3])
 		"sd_sp_out":
 			m.box(Vector3(0, 0.012, -0.35), Vector3(1.9, 0.01, 0.8), Color("c8d8e8")).box(Vector3(0, 0.2, 0.2), Vector3(2.0, 0.06, 0.06), Color("e0803a"))
 			for x: float in [-1.0, 1.0]: m.box(Vector3(x, 0.35, 0.2), Vector3(0.08, 0.7, 0.08), Color("8a8a84"))
