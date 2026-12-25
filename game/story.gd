@@ -193,8 +193,10 @@ func _shut_in(which: String) -> bool:
 	return which in ["", "dream"] or not _open_at(which) and steps.any(func(s: Dictionary) -> bool: return s.get("place", "") == which)
 
 
+var since := -99.0 # when this step began, in seconds of play
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	since = G.seconds
 	g._quiet = 0.0
 	arriving = true
 	_leaving = false
