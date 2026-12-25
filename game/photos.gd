@@ -120,7 +120,7 @@ static func words(id: String) -> Array:
 
 ## What they say, with the flash still going.
 const SAYS := {
-	"Mom": "NORBERT. I haven't got my face on.",
+	"Mom": "NORBERT. I don't have my face on.",
 	"Wanda": "Make it a big one, sugar. I'll hang it by the pie.",
 	"Dot": "Was that a flash? I sell those. They don't usually work.",
 	"Sheriff Buckley": "Did you get the badge in, son? Get the badge in.",

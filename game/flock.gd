@@ -9,7 +9,7 @@ const LOOKS := {
 	"mailbox": "Bit this. Would again.", "stevebox": "\"NO JUNK MAIL.\" Is a man in a coat. Is four of something in a coat. Don't care.", "fizz": "Hums. I hum back.", "watertower": "High pond. Cruel.", "gnome0": "Small men. All stopped. Good.",
 	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under GLASS. Who does this. WHO DOES THIS.",
 	"nbush": "This bush has knees.", "redphone": "Loud egg.", "bradvan": "Slept on it. Did other things on it.", "bench": "Mine.", "tree": "Tall. Dirty. Full of cousins.", "helium": "Bird food? No. Bad.", "pump": "Not a drink. Checked.",
-	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells of cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
+	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
 const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses."]
 const ACTUALLYS := ["HONK."]
@@ -248,7 +248,7 @@ func _greet(who: String) -> void:
 		"Gus": [["Gus", "Mornin', Mr. Mayor."], ["Goose", "HONK."], ["Gus", "Yep. ...Yep. You're not wrong."], ["Gus", "That's the best talk I've had all week."]],
 		"Dot": [["Dot", "Morning, hon. I sorted your mail. It's mostly birdseed, and one from the Governor. I ate the birdseed."], ["Goose", "HONK?"], ["Dot", "It was dark."]],
 		"Some Kid": [["Some Kid", "Is it true you've got teeth on your TONGUE?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's TRUE. Best mayor EVER."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "You trod on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
+		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
 	await talk(l)
 	s.done(VOTERS[who])
 

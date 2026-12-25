@@ -561,7 +561,7 @@ static func _shop(s: Story) -> void:
 		if i < BITS.size():
 			var q: Array = BITS[i]
 			if own().has(q[0]): g.bark("I've got that one. It's ON it.")
-			elif not Purse.spend(q[2]): g.bark("I haven't got $%d. I've got a very good BUTTON." % q[2])
+			elif not Purse.spend(q[2]): g.bark("I don't have $%d. I've got a very good BUTTON." % q[2])
 			else:
 				own()[q[0]] = true
 				Sound.play("item")

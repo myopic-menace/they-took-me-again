@@ -210,7 +210,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func mom(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "Mom. When I was seven, I sent off for a ring. It said to allow six weeks."], ["Mom", "Oh, Norbert."], ["Mom", "It came, sweetheart. It came on the first day of the seventh week. You'd stopped waiting by the mailbox the night before."],
-		["Norb", "WHAT?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It hasn't got a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for THIRTY YEARS?"], ["Mom", "They're very nice. One of them's called Colin."]])
+		["Norb", "WHAT?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It doesn't have a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for THIRTY YEARS?"], ["Mom", "They're very nice. One of them's called Colin."]])
 	put("got_ring")
 	Sound.play("win")
 	s.g.ui.toast("The Decoder Ring", "It fits. It's adjustable. It's ALWAYS been adjustable.", Color("7ad8c8"))

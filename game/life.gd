@@ -48,7 +48,7 @@ const TALKS := {
 		[["Norb", "Aren't you a bit old for this?"], ["Paperboy", "I've got a five year plan."], ["Norb", "What year are you in?"], ["Paperboy", "Thirty four."]],
 		[["Paperboy", "I've never once hit a porch."], ["Norb", "That's statistically impossible."], ["Paperboy", "That's what the dentist said. About his window."]],
 		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
-		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You haven't got a bike."], ["Paperboy", "That's year forty."]]],
+		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You don't have a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
 		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very GOOD at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],

@@ -337,7 +337,7 @@ const BITES := [["It's hot. It's crunchy. It's shaped like a LEAF. I'm not askin
 
 static func _window(g: Game, n: int) -> void:
 	if num("order") == 0:
-		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I haven't GOT a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star KITCHEN."][n % 3])
+		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I don't HAVE a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star KITCHEN."][n % 3])
 		return
 	if not ready_():
 		g.bark("He held up one finger. I think it's a finger. He's not DONE.")
@@ -375,7 +375,7 @@ static func _toll(g: Game, n: int) -> void:
 	g.loose()
 	if i == 2: return
 	if i == 0 and not Purse.spend(1):
-		await g.talk([["Norb", "I haven't GOT a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
+		await g.talk([["Norb", "I don't HAVE a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
 		i = 1
 	put("toll", 1)
 	Sound.play("ding")
