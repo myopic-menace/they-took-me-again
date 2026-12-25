@@ -1159,24 +1159,27 @@ func wheels() -> void:
 		Bike._show(g.place)
 		await frames(3)
 		await press(JOY_BUTTON_A)
-	for c: Dictionary in g.life.cars: # he brakes for them, and this is about how fast he goes
-		if is_instance_valid(c.n): c.n.queue_free()
-	g.life.cars.clear()
+	var alone := func(n: int) -> void: # he brakes for a car, and this is about how fast he goes
+		for i in n:
+			for c: Dictionary in g.life.cars:
+				if is_instance_valid(c.n): c.n.queue_free()
+			g.life.cars.clear()
+			await frames(1)
 	await again.call()
 	check(Bike.on and g.norb.pose == "ride", "A gets on")
 	var from := g.norb.position
 	stick(Vector2(0.707, 0.707))
-	await frames(75)
+	await alone.call(75)
 	check(Bike.speed > 6.5 and g.norb.position.distance_to(from) > 3.5, "a push of the stick and he's off: %.1f m/s" % Bike.speed)
 	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
 	Trouble.ev = {}
 	Wind.reset()
 	Input.action_press("g_run")
-	await frames(40)
+	await alone.call(40)
 	check(Bike.speed > 8.5 and Wind.left < 1.0, "stood on the pedals it's faster, and it's work")
 	Wind.left = 0.0
 	Wind.spent = true
-	await frames(40)
+	await alone.call(40)
 	check(Bike.on and Bike.speed > 6.0 and Bike.speed < 8.0, "out of breath, he sits down and it goes on rolling")
 	Input.action_release("g_run")
 	Wind.reset()
