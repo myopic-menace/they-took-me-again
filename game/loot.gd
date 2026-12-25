@@ -331,6 +331,8 @@ static func inside(p: Place, id: String) -> Array:
 	return out
 
 
+static var _through := [null, 0, []] # the last place's things, how many, and which of them can be gone through
+
 ## Which container a hat is in: the one it names, or else one picked for good. If he'd been through that one before the hat
 ## was in it (an older version kept hats in odder places), it's in the next one along.
 static func where(p: Place, h: Array) -> String:
@@ -340,8 +342,9 @@ static func where(p: Place, h: Array) -> String:
 	var id := at.get_slice(":", 1)
 	if id != "" and NewTown.number() == 0:
 		return id
-	var all: Array = p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind"))
-	all = all.filter(func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))) # never in the cell
+	if not is_same(_through[0], p.things) or _through[1] != p.things.size(): # there are hundreds of them in town
+		_through = [p.things, p.things.size(), p.things.keys().filter(func(k: String) -> bool: return k.begins_with("x_") and p.things[k].has("kind") and not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z))))] # never in the cell
+	var all: Array = _through[2].duplicate()
 	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""
