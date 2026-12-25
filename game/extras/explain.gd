@@ -251,6 +251,7 @@ const EXPLAINS := {
 		"My blood type's B positive. That's not medical. It was on a MUG.",
 		# laws, etiquette, small rules
 		"You can't be arrested if you're still talking. That's not the law. But they're usually too POLITE.",
+		"A cow eats about a hundred pounds a day. EVERY day. Nobody's asking what she's getting READY for.",
 		"If somebody stops to tie a slip-on, they know you're there. Wave. It confuses them.",
 		"An inspector always starts with the thing that's humming. So hum somewhere ELSE.",
 		"The five second rule's really four. They round it up so you feel SAFE.",

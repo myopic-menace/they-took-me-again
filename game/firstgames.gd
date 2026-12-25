@@ -11,6 +11,7 @@ static func play(which: String) -> Mini:
 		"bore": return Bore.new()
 		"herd": return Herd.new()
 		"cupboards": return Cupboards.new()
+		"stairs": return Stairs.new()
 		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
@@ -1287,3 +1288,187 @@ class Cupboards extends Mini:
 		middle(area.position + Vector2(440, 454), line, 23, (Color("ff9a7a") if hit else UI.GREEN) if show_ > 0.0 else Color("c8b8f0"))
 		draw_rect(Rect2(area.position + Vector2(20, 466), Vector2(840, 5)), Color("22262a")); draw_rect(Rect2(area.position + Vector2(20, 466), Vector2(840 * (1.0 - clampf(clock, 0, 1)), 5)), UI.AMBER)
 		for i in LOOKS: draw_circle(a + Vector2(700 + i * 22, 18), 7, Color("5a5266") if i > n or i == n and show_ <= 0.0 else Color("c8b8f0"))
+
+
+# ================================================================ the way down
+
+class Stairs extends Mini:
+	## Three cows, standing on each other, and a flight of hay. A cow will follow a forkful of hay anywhere, as long as it's
+	## near enough to want and too far to eat.
+	const NAMES := ["DAISY", "PEARL", "BIG JUNE"]
+	const FLOOR := 336.0
+	const HIGH := 62.0
+	const ASKS := ["That's Daisy. She'll go anywhere. Nice and steady.", "Pearl likes a look around. When she stops, YOU stop.", "Big June don't wait to be asked. If she drops her head, get it AWAY from her."]
+	const ATE := ["She's ate it. Hold on, I've got more.", "That was the good hay.", "That's her breakfast. This is her LUNCH."]
+	var k := 0 # which cow
+	var at_ := 0.0 # how far along she is, and how far along the hay is
+	var hay := 0.16
+	var ate := 0
+	var lost := 0
+	var bored := 0.0
+	var stop := 0.0 # she's looking at something
+	var next := 2.0
+	var lunge := 0.0
+	var gone: Array = [] # the ones who're down
+	var said := ""
+	var c_ := UI.TEXT
+	var hush := 0.0
+	var rest := 0.0
+	var took := 0.0
+	var chew := 0.0
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func begin() -> void:
+		said = ASKS[0]
+
+	func near() -> float: return 0.055
+	func far() -> float: return Settings.by(0.25, 0.2)
+
+	## Where somebody's feet are, p of the way from the top of the stack to the grass.
+	func path(p: float) -> Vector2:
+		var h := 3 - k
+		var x := 120.0 + p * 560.0
+		var n := clampi(int((x - 180.0) / 105.0), 0, 9) # which step of the hay that is
+		var up := maxf(0.0, h - n) * HIGH
+		if n < 9 and x > 180.0: # and the edge of it's not a cliff
+			var over := fposmod(x - 180.0, 105.0)
+			if over > 80.0: up = lerpf(up, maxf(0.0, h - n - 1) * HIGH, (over - 80.0) / 25.0)
+		return Vector2(x, FLOOR - up)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		hush = maxf(0.0, hush - dt)
+		if rest > 0.0:
+			rest -= dt
+			if rest <= 0.0:
+				k += 1
+				if k >= 3:
+					k = 2
+					end(clampf(1.0 - ate * 0.09 - lost * 0.06, 0.3, 1.0), 0.1)
+					return
+				at_ = 0.0
+				hay = 0.16
+				bored = 0.0
+				stop = 0.0
+				lunge = 0.0
+				next = 1.8
+				took = 0.0
+				said = ASKS[k]
+				c_ = UI.TEXT
+			return
+		took += dt
+		hay = clampf(hay + Controls.stick().x * dt * 0.26, 0.0, minf(1.12, at_ + 0.42)) # as far as his arm goes
+		next -= dt
+		if stop > 0.0: stop -= dt
+		elif lunge > 0.0:
+			lunge -= dt
+			if lunge <= 0.0:
+				if hay - at_ < 0.17: _eats()
+				else: _say("Ha! Nope. Not today, June.", UI.GREEN)
+				next = randf_range(2.6, 3.8)
+		elif next <= 0.0:
+			next = randf_range(2.4, 3.6)
+			if k == 1:
+				stop = Settings.by(1.3, 1.6)
+				_say(["She's seen a bird.", "She's lookin' at the barn. She LIVES in the barn.", "She's thinkin'. Let her."].pick_random(), UI.AMBER)
+			elif k == 2:
+				lunge = Settings.by(1.0, 0.75)
+				Sound.play("moo", -8.0)
+		var gap := hay - at_
+		chew = maxf(0.0, chew - dt)
+		if stop <= 0.0 and lunge <= 0.0 and chew <= 0.0:
+			if gap > near() and gap < far():
+				at_ += dt * (0.14 if k == 0 else 0.16)
+				bored = maxf(0.0, bored - dt * 2.0)
+			elif gap <= near() and gap > -0.08: _eats()
+			else: bored += dt
+		if gap > far() + 0.12 or gap < -0.08: bored += dt * 0.6
+		if took > 25.0: at_ += dt * 0.08 # she's got things to do today
+		if bored > 1.8 and took <= 25.0:
+			bored = 0.0
+			lost += 1
+			at_ = maxf(0.0, at_ - 0.12)
+			_say("She's forgot what she was doin'. Bring it back to her.", Color("ff9a7a"))
+			Sound.play("bonk", -6.0)
+		if at_ >= 0.92:
+			gone.append(k)
+			rest = 1.7
+			_say(["That's one. Look at her. She's TINY.", "That's two. Good girl, Pearl.", "And that's June. ...That last one ain't stacked, son. She's just STANDIN' there."][k], UI.GREEN)
+			Sound.play("good")
+
+	func _say(w: String, c: Color) -> void:
+		said = w
+		c_ = c
+		hush = 2.2
+
+	func _eats() -> void:
+		_say(ATE[ate % 3], Color("ff9a7a"))
+		ate += 1
+		hay = minf(1.1, at_ + 0.1)
+		chew = 0.9
+		next = maxf(next, 2.0)
+		Sound.play("munch")
+		poof(area.position + Vector2(20, 60) + path(at_ + 0.05) + Vector2(20, -50), "", Color("e8c860"), 10)
+
+	func _input(e: InputEvent) -> void:
+		if ended: return
+		if e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_LEFT: hay = clampf(hay + e.relative.x / 900.0, 0.0, 1.12)
+
+	func _bale(at: Vector2) -> void:
+		draw_rect(Rect2(at + Vector2(0, -HIGH), Vector2(105, HIGH)), Color("d8b050"))
+		for q in 7: draw_line(at + Vector2(6 + q * 15, -HIGH + 6), at + Vector2(2 + q * 15, -6), Color("c09838"), 2)
+		for q: float in [24.0, 78.0]: draw_line(at + Vector2(q, -HIGH), at + Vector2(q, 0), Color("8a6a30"), 3)
+		draw_rect(Rect2(at + Vector2(0, -HIGH), Vector2(105, HIGH)), Color("9a7828"), false, 2)
+
+	## From the side, looking right. Big ones are lower down.
+	func _side(f: Vector2, i: int, head := 0.0, look := 0.0) -> void:
+		var z: float = [0.8, 0.94, 1.08, 1.2][i]
+		var hide: Color = [Color("f0ece4"), Color("d8c8b0"), Color("c8a888"), Color("e8e4dc")][i]
+		var spot := Color("8a5a3a") if i == 2 else Color("3a3230")
+		for q: float in [-30.0, -20.0, 18.0, 28.0]: draw_rect(Rect2(f + Vector2(q * z - 4, -20), Vector2(9, 20)), hide.darkened(0.2))
+		var b := Rect2(f + Vector2(-38 * z, -50), Vector2(76 * z, 34))
+		draw_rect(b, hide)
+		draw_circle(b.position + Vector2(20, 14), 10, spot); draw_circle(b.position + Vector2(48 * z, 20), 8, spot)
+		draw_line(f + Vector2(-38 * z, -46), f + Vector2(-48 * z, -24 + sin(t * 3.0 + i) * 5.0), hide.darkened(0.2), 4)
+		var h := f + Vector2(50 * z, -52 + head * 22.0)
+		draw_line(f + Vector2(34 * z, -42), h, hide, 18)
+		Net.Pic._oval(self, h, Vector2(17, 14), hide)
+		Net.Pic._oval(self, h + Vector2(14, 6), Vector2(10, 9), Color("e0a8a0"))
+		Net.Pic._oval(self, h + Vector2(-13, -9), Vector2(9, 5), hide.darkened(0.2))
+		draw_circle(h + Vector2(3, -4), 4.5, Color.WHITE); draw_circle(h + Vector2(3 + 2.0 * (1.0 - look * 2.0), -4 - look * 2.0), 2.6, Color.BLACK)
+
+	func _draw() -> void:
+		frame("THE WAY DOWN", "%s holds the hay out. Near enough that she WANTS it, not so near that she gets it." % Controls.key("move"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
+		var a := r.position
+		draw_rect(r, Color("f0c8a0"))
+		draw_rect(Rect2(a, Vector2(840, 120)), Color("e8b0a0"))
+		draw_circle(a + Vector2(640, 128), 44, Color("fff0c0"))
+		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Color("7aa84e"))
+		for i in 14: draw_rect(Rect2(a + Vector2(i * 62 + 12, 196), Vector2(8, 34)), Color("8a6a48"))
+		draw_rect(Rect2(a + Vector2(0, 204), Vector2(840, 6)), Color("8a6a48"))
+		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Color("6a963e"))
+		for i in 3 - k: # the hay's a step lower for each one
+			for q in 3 - k - i: _bale(a + Vector2(180 + i * 105, FLOOR - q * HIGH))
+		_side(a + Vector2(120, FLOOR), 3)
+		for i in range(2, k, -1): _side(a + Vector2(120, FLOOR - (3 - i) * HIGH), i)
+		for i: int in gone:
+			if i != k: _side(a + Vector2(600 + i * 120, FLOOR + 14), i, 1.0)
+		var f := path(at_)
+		var bob := 0.0 if stop > 0.0 or lunge > 0.0 or chew > 0.0 else absf(sin(took * 9.0)) * 3.0
+		_side(a + f + Vector2(0, -bob), k, 1.0 if lunge > 0.0 else 0.0, 1.0 if stop > 0.0 else 0.0)
+		if lunge > 0.0: middle(a + f + Vector2(54, -92), "!", 44, Color("ff5a4a"), Kit.bold)
+		if stop > 0.0: middle(a + f + Vector2(54, -86), "?", 36, UI.AMBER, Kit.bold)
+		if rest <= 0.0:
+			var w := path(hay) + Vector2(56, -54)
+			w.y = path(at_).y - 52 + (hay - at_) * 60.0
+			w.x = minf(w.x, 800.0)
+			var gap := hay - at_
+			draw_line(a + w, a + Vector2(minf(w.x + 90, 838), minf(w.y + 120, 358)), Color("8a6a48"), 6)
+			for q in 9: draw_line(a + w, a + w + Vector2(cos(q * 0.7 + 2.0) * 21, sin(q * 0.7 + 2.0) * 21), Color("f0d060") if gap > near() and gap < far() else Color("b09848"), 4)
+		draw_rect(r, UI.LINE, false, 2)
+		middle(area.position + Vector2(440, 446), "Gus: \"%s\"" % said, 23, c_ if hush > 0.0 else UI.TEXT)
