@@ -80,7 +80,7 @@ static func page(id: String) -> Dictionary:
 			return {"url": "www.greasycomet.web/menu", "bg": "f8e8d8", "b": [
 				["h", "THE GREASY COMET", "b03020"], ["c", "\"If it's gone, he's had it.\" Wanda", "6a4a3a"], ["pic", "tenders", 150],
 				["p", "TENDERS (3) ................ $4\nTENDERS (5) ................ $6\nTENDERS (NORBERT) .......... $11\nPIE ........................ $3 (see below)\nCOFFEE ..................... $1\nSECOND COFFEE, UNTOUCHED ... $1"],
-				["h", "ABOUT THE PIE", "b03020"], ["p", "We bake forty. Don't ask about the fortieth." if not G.did("case_pie") else "We bake forty one now. He's got a key."],
+				["h", "ABOUT THE PIE", "b03020"], ["p", "We bake forty. If you know where the fortieth goes, ask for Wanda." if not G.did("case_pie") else "We bake forty one now. Don't ask about the forty first."],
 				["h", "WHAT FOLKS SAY", "b03020"], ["p", "\"I've eaten here 2,190 times. It's all right.\" TruthHound_88\n\n\"Swamp gas in the chili.\" GasMan_Dale\n\n\"I ATE THE LAMP. FIVE STARS.\" R. Steve"],
 				["a", "See how we did on TenderRank", "tenderrank"]]}
 		"tenderrank":

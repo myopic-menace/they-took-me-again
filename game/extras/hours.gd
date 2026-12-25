@@ -46,6 +46,8 @@ const SHIFTS := {
 		[21, 24, 91.0, 35.8, 0, "point", ["What's UP, Debunkers! It's dark! It's FAKE dark!", "Night. Debunked. It's just day with the lights off."], [["Norb", "Who's WATCHING at this hour?"], ["Brad", "Night crew, bro. There's nine of them."], ["Norb", "Nine THOUSAND?"], ["Brad", "...They're super engaged."]]]],
 	"Gus": [
 		[4, 6.5, 91.8, 37.0, 180, "stand", ["Mornin'. Nearly.", "Quiet. Even the cows ain't up."], [["Norb", "Gus? It's four in the MORNING."], ["Gus", "Yep. Slept in."]]]]}
+## What the Sheriff says in the diner at night while nobody knows about the pie.
+const BEFORE := [["I'm not here, son.", "Night patrol. It's a... slow patrol."], [["Norb", "Dale? It's the middle of the NIGHT."], ["Sheriff Buckley", "I'm on patrol, son."], ["Norb", "You're patrolling a DINER?"], ["Sheriff Buckley", "Somebody's got to keep an eye on those pies."]]]
 ## What he makes of it, as it gets there: [from the hour of, till, the things he says].
 const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun. It's found me again.", "Birds. That's the day shift. They'll be wanting my REPORT."]],
 	[12.0, 12.6, ["Noon. That's the middle of the NIGHT, where I'm from.", "Twelve o'clock. Breakfast."]],
@@ -173,7 +175,7 @@ static func part() -> int: return int(G.hour * 2.0)
 static func at(who: String) -> Array:
 	if not whole(): return []
 	for q: Array in SHIFTS.get(who, []):
-		if G.hour >= float(q[0]) and G.hour < float(q[1]): return q.slice(2)
+		if G.hour >= float(q[0]) and G.hour < float(q[1]): return q.slice(2, 6) + BEFORE if who == "Sheriff Buckley" and q[0] == 1 and not G.did("case_pie") else q.slice(2)
 	return []
 
 
