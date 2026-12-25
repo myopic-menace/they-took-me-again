@@ -17,7 +17,7 @@ STR = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 WORD = re.compile(r"[A-Za-z][A-Za-z']*")
 MINE = ("I'M", "I'VE", "I'LL", "I'D")
 SHORT = set("AM PM TV DMV UFO UFOS HOA VHS VCR DJ ID OK PS PO AA RV CD ETA DIY MC USA US II III IV VI VII NP BP BLT ATM WPUD LPHOA CB FM ZIP FAQ".split())
-NAMES = {"i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "mom": "Mom", "mother": "Mother", "todd": "Todd", "merv": "Merv", "nick": "Nick", "zib's": "Zib's", "zib": "Zib", "birdie": "Birdie", "acres": "Acres", "china": "China", "god": "God", "dad": "Dad", "moon": "Moon", "bigfoot": "Bigfoot", "polo": "Polo", "regular": "regular", "hon": "hon"}
+NAMES = {"mars": "Mars", "peg": "peg", "i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "mom": "Mom", "mother": "Mother", "todd": "Todd", "merv": "Merv", "nick": "Nick", "zib's": "Zib's", "zib": "Zib", "birdie": "Birdie", "acres": "Acres", "china": "China", "god": "God", "dad": "Dad", "moon": "Moon", "bigfoot": "Bigfoot", "polo": "Polo", "regular": "regular", "hon": "hon"}
 ASKED = set("who what why how when where me you him her it that this us them they he she we mine yours is do did does are was now here one".split())
 low, cap = collections.Counter(), collections.Counter()
 

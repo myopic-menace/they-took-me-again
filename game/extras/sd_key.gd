@@ -38,7 +38,7 @@ static func note() -> Dictionary:
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
 	var shop := "Ask at the clock shop, About Time. It's downtown."
 	if sub().has("peg"): return {"hint": "It fits a peg, in the wall at City Hall. Something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= enough(): return {"hint": "It isn't for a lock. It goes over a square PEG. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
+	if tries() >= enough(): return {"hint": "It isn't for a lock. It goes over a square peg. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
 	if tries() >= 2: return {"hint": "%d locks, and none of them. It's got no TEETH. On the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
 	return {"hint": "It's the key to the CITY. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
 
@@ -47,7 +47,7 @@ static func got() -> Array:
 	var l: Array = []
 	if tries() > 0: l.append("%s it doesn't open: %d." % ["A door" if tries() == 1 else "Doors", tries()])
 	if tries() >= 2: l.append("The tag: \"KEY TO THE CITY. TWELVE TURNS. NOT THIRTEEN.\"")
-	if tries() >= enough(): l.append("It's got a square hole in the end. It goes over a PEG. There was one by somebody's step, and that's the sprinklers.")
+	if tries() >= enough(): l.append("It's got a square hole in the end. It goes over a peg. There was one by somebody's step, and that's the sprinklers.")
 	if sub().has("peg"): l.append("It fits a peg in the wall at City Hall.")
 	if sub().has("told"): l.append("It's for the clock. Ansel's father wound it, every Sunday for forty-four years. Nobody knew where the key went.")
 	return l
@@ -83,7 +83,7 @@ static func use(s: Story, id: String) -> bool:
 		elif sub().has("told"): await _wind(s)
 		elif sub().has("peg"): g.bark("I'm not turning that any further till I know what it's ATTACHED to.")
 		else:
-			await g.talk([["Norb", "There's a little door in the wall. There's a PEG in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE." if tries() < enough() else "A square peg. I know what THOSE do. I'm going to stand well BACK."]])
+			await g.talk([["Norb", "There's a little door in the wall. There's a peg in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE." if tries() < enough() else "A square peg. I know what THOSE do. I'm going to stand well BACK."]])
 			Sound.play("clunk")
 			await g.talk([["Norb", "It FITS! It TURNS! It..."], ["Norb", "Something went CLUNK. It was a long way UP."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that WAS."]])
 			sub()["peg"] = 1
@@ -103,7 +103,7 @@ static func door(s: Story, at: String) -> bool:
 	await s.g.talk([["Norb", WINDS[(n - 1) % WINDS.size()]]] + ([["Norb", "Hold on. It's got no TEETH. And there's something on the back of the tag."], ["Norb", "\"TWELVE TURNS. NOT THIRTEEN.\" ...What happens at THIRTEEN?"]] if n == 2 else []))
 	if n == enough(): await _sprinkle(s.g)
 	sub()["t"] = G.seconds
-	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It goes over a square PEG. That one was the sprinklers. There's got to be one for the CITY.")
+	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It goes over a square peg. That one was the sprinklers. There's got to be one for the CITY.")
 	G.save()
 	return true
 

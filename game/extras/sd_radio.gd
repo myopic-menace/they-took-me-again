@@ -290,7 +290,7 @@ static func _orders(g: Game) -> void:
 	await g.wait(0.9)
 	await g.talk([["Norb", "Oh, NO."]])
 	await g.wait(0.6)
-	await g.talk([["Norb", "It's ME. I'm ONE. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
+	await g.talk([["Norb", "It's me. I'm One. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
 	var poked := false
 	var spun := false
 	for go in 6:

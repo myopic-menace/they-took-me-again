@@ -23,7 +23,7 @@ const CLASS := [["Brad", 336.2, 217.4], ["Officer Tweed", 338.0, 217.4], ["Man W
 const NOTES := [
 	["WHO RANG THE BELL? (CHECK ONE.)", "Brad", "\"not me. i was gonna copy off you. but we never even got the test. what was it on\"", "There was a TEST? Nobody ever gave us a test. We just SAT there. And then the bell rang.", "Brad: there was going to be a big spelling test. They never got it."],
 	["DID ANYBODY LEAVE THE ROOM?", "Officer Tweed", "\"I was Door Monitor. I've still got the log. MISS FRYE, OUT, 10:02. BELL, 10:10. MISS FRYE, IN, 10:11. She was out of breath.\"", "He was TWELVE. He wrote it in PEN.", "Officer Tweed was Door Monitor. Miss Frye went out at 10:02, and the bell rang at 10:10."],
-	["WHERE'S MISS FRYE NOW?", "Man With A Ladder", "\"I did her roof. She married one of the Crisps.\"", "One of the CRISPS.", "Miss Frye got married. The man with the ladder did the roof. It's a CRISP roof."],
+	["WHERE'S MISS FRYE NOW?", "Man With A Ladder", "\"I did her roof. She married one of the Crisps.\"", "One of the Crisps.", "Miss Frye got married. The man with the ladder did the roof. It's a Crisp roof."],
 	["AND WHAT DID YOU DO?", "Regular Steve", "\"I WAS NOT AT THIS SCHOOL. I SAW THE CHAIRS. I AM VERY SORRY FOR WHAT I DID. PLEASE TELL ME WHAT IT WAS.\"", "He just wanted to JOIN in.", "Regular Steve isn't from here. He saw the chairs, and he felt GUILTY."],
 ]
 const BLAME := ["It was BRAD.", "It was Steve. He's SORRY.", "It was Miss FRYE."]
@@ -189,7 +189,7 @@ static func _pass(s: Story) -> void:
 	miss.turn(0.0)
 	_seat(g, false)
 	g.loose()
-	Sides.found(g, SIDE.id, ["There was a test. Nobody ever GOT it.", "Miss Frye went out at 10:02. The bell rang at 10:10.", "Miss Frye married a CRISP.", "That's everybody. I know who rang it. I'm going to put my HAND up."][i])
+	Sides.found(g, SIDE.id, ["There was a test. Nobody ever GOT it.", "Miss Frye went out at 10:02. The bell rang at 10:10.", "Miss Frye married a Crisp.", "That's everybody. I know who rang it. I'm going to put my HAND up."][i])
 
 
 static func _hand_up(s: Story) -> void:
@@ -213,7 +213,7 @@ static func _hand_up(s: Story) -> void:
 		_seat(g, false)
 		g.loose()
 		return
-	await g.talk([["Norb", "It was Miss FRYE."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a CRISP."]])
+	await g.talk([["Norb", "It was Miss FRYE."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a Crisp."]])
 	Sound.play("clue")
 	for c: Array in CLASS: g.face(p.folk[c[0] + AS], miss)
 	await g.wait(0.6)
