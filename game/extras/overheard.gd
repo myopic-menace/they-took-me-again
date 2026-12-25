@@ -21,7 +21,7 @@ const PAIRS := {
 			"say": [["Boggs", "The paper's dried out. You can read some of it now."], ["Norb", "WELL?"], ["Boggs", "B. O. G. And then it's mustard."], ["Norb", "...The BOG. It's for the BOG."], ["Rudy", "What's a bog want with a couch?"], ["Norb", "Have you ever BEEN in one? There's nowhere to SIT."]],
 			"ask": ["Look for somebody who's STANDING", "Get the MUSTARD off"], "then": [
 				[["Boggs", "That's everybody, pal."], ["Rudy", "That fella's leaning."], ["Boggs", "Write him down."]],
-				[["Boggs", "That's evidence, that is."], ["Rudy", "That's my lunch, that is."]]]},
+				[["Boggs", "Now THAT'S evidence."], ["Rudy", "That's my lunch."]]]},
 		{"hear": [[0, "Read it again."], [1, "C. Boggs."], [0, "There can't be two of us, Rudy."], [1, "Well, who's the other one?"], [0, "That's what I'd like to know."]],
 			"say": [["Boggs", "Somebody's going around with my name. He's bought himself a couch with it."], ["Norb", "And he lives in a GREEN house."], ["Boggs", "I live in a green house!"], ["Rudy", "He knows where you live, Boggs."], ["Norb", "...Did YOU ever order a couch?"], ["Boggs", "In March. It never came. I've left them nine messages. It's a terrible company."], ["Rudy", "...That's you? In the messages? You're very rude."]],
 			"ask": ["Sit DOWN, Boggs. It's YOURS", "He'll have to SIGN for it"], "then": [
@@ -39,7 +39,7 @@ const PAIRS := {
 			"ask": ["There's a BUS", "Try it BACKWARDS"], "then": [
 				[["Lamar", "We were on the bus. We only got off to ask."]],
 				[["Darla", "Backwards?"], ["Norb", "The road thinks you're COMING. It lets you go."], ["Lamar", "...Get the mirror, Darla."]]]},
-		{"hear": [[0, "A man asked me the way to the library."], [1, "What'd you tell him?"], [0, "Left at the pie."], [1, "That's right, that is."], [0, "I know it's right. We've been past it thirty times."]],
+		{"hear": [[0, "A man asked me the way to the library."], [1, "What'd you tell him?"], [0, "Left at the pie."], [1, "Well, that's right."], [0, "I know it's right. We've been past it thirty times."]],
 			"was": [[], [["Lamar", "We did it backwards. It worked. We waved at everybody we'd ever met."]]],
 			"say": [["Norb", "You're STILL here."], ["Darla", "We got to Toledo, hon."], ["Norb", "And?"], ["Lamar", "Nobody knew us."], ["Darla", "So we came home. Well. We came here."], ["Lamar", "First time we've ever done it on purpose."]],
 			"ask": ["Welcome to Pudding Falls. AGAIN", "What was IN Toledo?"], "then": [
@@ -50,7 +50,7 @@ const PAIRS := {
 			"say": [["Norb", "How big IS this fish?"], ["Ernie", "Three foot."], ["Mitch", "Five. And it gave me a look."], ["Norb", "What KIND of look?"], ["Mitch", "Like it knew my brother."]],
 			"ask": ["I believe the THREE FOOT", "I believe the LOOK"], "then": [
 				[["Ernie", "Thank you. It was four."]],
-				[["Mitch", "He's a mechanic, my brother. I think it was about a bill."]]]},
+				[["Mitch", "My brother's a mechanic. I think it was about a bill."]]]},
 		{"hear": [[0, "Eight foot, nose to tail."], [1, "Mine didn't have a tail."], [0, "How'd it steer?"], [1, "It leaned."]],
 			"was": [[["Ernie", "Here's the man who believes me. Tell him it was eight."]], [["Mitch", "You believed the look. I went back. It's still got it."]]],
 			"say": [["Norb", "WHERE was this?"], ["Ernie", "The creek."], ["Norb", "The creek's FOUR FEET across."], ["Ernie", "It had to turn around in sections."], ["Mitch", "Mine had a hat."], ["Norb", "...What BRIM?"], ["Mitch", "About two inches."], ["Norb", "That's nearly a TRILBY."], ["Ernie", "You're not going to ask about my sections?"]],

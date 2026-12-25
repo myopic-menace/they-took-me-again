@@ -101,7 +101,7 @@ const HEARD := {
 	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say HAM.\""],
 	"y8": ["\"It's a very nice sweater, Grandma.\" \"It's got three arms.\" \"It's a very GENEROUS sweater.\"", "\"Try it on.\" \"I'm IN it.\" \"Then who's that?\""],
 	"y9": ["\"We could move.\" \"We could.\" \"...We could move the COUCH.\"", "\"It looked better over there.\" \"It's BEEN over there.\""],
-	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"That's the last house before the trees, this. We get everything FIRST.\""],
+	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"This is the last house before the trees. We get everything FIRST.\""],
 	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From ABOVE.\""],
 	"w2": ["*a vacuum cleaner* \"I SAID, HE'S AT THE DOOR.\" *it stops* \"WHO'S AT THE...\"", "\"HE CAN PROBABLY HEAR US.\" \"WHAT?\""],
 	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all LIVED. Go to sleep.\""],

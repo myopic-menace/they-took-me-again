@@ -127,7 +127,7 @@ const TALKS := {
 		[["Norb", "Have you tried going STRAIGHT?"], ["Gene", "..."], ["Arlene", "..."], ["Gene", "He's got a lot to learn about couches."]]],
 	"Gene, at night": [
 		[["Gene", "We'll do it in the morning."], ["Arlene", "We said that in the spring."], ["Gene", "And we've had a lovely summer."]],
-		[["Gene", "It's a nice spot, this."], ["Arlene", "Don't you dare."], ["Gene", "I'm only saying. There's a streetlight. We could get a rug."]],
+		[["Gene", "This is a nice spot."], ["Arlene", "Don't you dare."], ["Gene", "I'm only saying. There's a streetlight. We could get a rug."]],
 		[["Arlene", "Scoot over. Let him sit down."], ["Norb", "I can't stay. I'm on a CASE."], ["Gene", "That's what we said."]]],
 }
 const SHARE := {"Wilma": "Stan", "Arlene": "Gene"} # they've got one conversation between them

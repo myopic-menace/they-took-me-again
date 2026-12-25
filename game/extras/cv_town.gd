@@ -70,7 +70,7 @@ const TALK := {
 		[["Morty", "We've been playing this hand since March."], ["Norb", "Whose TURN is it?"], ["Morty", "If I knew that, son, I'd be winning."]],
 		[["Morty", "I was in the navy."], ["Norb", "Did you ever see anything UNEXPLAINED?"], ["Morty", "Ohio. From the sea."]]],
 	"Alma": [
-		[["Alma", "He's bluffing. He bluffs with his ears."], ["Norb", "...They're going UP."], ["Alma", "That's three queens, that is."]],
+		[["Alma", "He's bluffing. He bluffs with his ears."], ["Norb", "...They're going UP."], ["Alma", "That's three queens."]],
 		[["Alma", "Sit down, dear, you're making the place look busy."], ["Norb", "I can't stay. I'm INVESTIGATING."], ["Alma", "So was my husband. He was in the garage nine years."], ["Norb", "What did he FIND?"], ["Alma", "The garage."]],
 		[["Alma", "You're Norbert. You used to sit outside the library and tell people it was shut."], ["Norb", "It WAS shut."], ["Alma", "It was, too. Nobody else would've told me, dear."]]]}
 

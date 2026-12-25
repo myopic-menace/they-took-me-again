@@ -243,7 +243,7 @@ static func hello(st: Story, who: String) -> bool:
 			await c.talk([["Mavis", ["Feet in, elbows in, and don't argue with the hay.", "There's two rules. Go down. Stop.", "The ducks have been told. They don't care."][n % 3]]])
 			await c.enter()
 		"Elmer":
-			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "Good fast run, that. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
+			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "That's a good fast run. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
 		"Kiran": await c.talk([["Kiran", ["I put the bath back on the van, and then I took it off again. It's been a day.", "I had three cups of gravy. I can hear colors.", "My cousin says hi. He's still in the car."][n % 3]]])
 		_:
 			if who not in RACERS: return false

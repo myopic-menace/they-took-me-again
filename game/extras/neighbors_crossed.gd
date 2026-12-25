@@ -76,6 +76,8 @@ const TALES := {
 
 ## The Sheriff's got an opinion on how he sounded, and on how Don's been. They're kinder if he did it well.
 static func told(id: String, n: int, lines: Array) -> Array:
+	if id == "dish" and n == 0 and Sides.at("sd_dish") == Sides.DONE: # there's been one before
+		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's TWO. There's a NETWORK."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
 	if id == "don" and n == 6 and Neighbors.box().has("don_chair"):
 		return lines + ([["Sheriff Buckley", "That was good advice he gave, the other afternoon. Hardly said a word. He looked shorter."]] if float(Neighbors.box().don_chair) >= 0.8 else [["Sheriff Buckley", "He had an off afternoon last week. Folks said he wouldn't stop talking."], ["Norb", "Maybe he had a lot to SAY."]])
 	if id != "spoon" or n != 6 or float(Neighbors.box().get("spoon_voice", 0.0)) < 0.85: return lines

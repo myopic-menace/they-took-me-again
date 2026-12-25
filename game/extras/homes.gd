@@ -660,7 +660,7 @@ static func _sev(s: Story, id: String) -> void:
 	var g := s.g
 	match id:
 		"hm_7_chair":
-			await say(s, [["Norb", "Somebody's worn a dip in it. It's not ONE dip. It's six dips. On top of each other."], ["Norb", "It points out of the window. It points at a house. It's got a green dish in the yard, and a... "], ["Norb", "That's MY house."]] if at("chair") == 0 else [["Norb", "It fits. It didn't fit yesterday. ...That's seven dips."]])
+			await say(s, [["Norb", "Somebody's worn a dip in it. It's not ONE dip. It's six dips. On top of each other."], ["Norb", "It points out the window. It points at a house. It's got a green dish in the yard, and a... "], ["Norb", "That's MY house."]] if at("chair") == 0 else [["Norb", "It fits. It didn't fit yesterday. ...That's seven dips."]])
 			put("chair")
 		"hm_7_scope": g.bark("That's my dish. That's my lawn. That's my WINDOW. I can see my other hat." if at("log") == 0 else "There's nobody in. He's over HERE.")
 		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way around. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")

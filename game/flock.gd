@@ -345,7 +345,7 @@ func steps() -> Array:
 			g.ui.fade(0.0, 0.6)
 			g.stage.watch = g.place.folk["Mr. Paverly"]
 			await g.wait(0.7)
-			await say("Mr. Paverly", "Lovely flat pond, that. Lovely. You'd hardly know you were standing on it. Right, Len. Pave it.")
+			await say("Mr. Paverly", "That's a lovely flat pond. Lovely. You'd hardly know you were standing on it. Right, Len. Pave it.")
 			await say("Len", "There's a goose, boss.")
 			await say("Mr. Paverly", "It says NO DUCKS, Len. Read the sign.")
 			await say("Len", "It's not a duck, boss.")
