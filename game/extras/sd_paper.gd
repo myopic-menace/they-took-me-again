@@ -21,7 +21,7 @@ const LOOKS := {
 	YOYO: {"skin": "f0c8a8", "hair": "e0b050", "hair_style": "spike", "top": "e87a5a", "legs": "4a5a8a", "shorts": true, "shoes": "f0f0e8", "tall": 0.68},
 }
 const FACTS := ["Most park benches are green because somebody decided it, once, and nobody's checked.", "The yo-yo went to space in 1985. It works up there. You can throw it, but it won't SLEEP.",
-	"A paper airplane's the only plane that's already got a LETTER on it."]
+	"The Earl of Sandwich didn't invent it. He just wouldn't put his cards DOWN."]
 const BENCH := [95.6, 34.6]
 const WHERE := {LUNCH: [91.2, 36.4, 40], RUSH: [73.6, 36.6, 300], YOYO: [105.4, 36.6, 330]} # all on the one sidewalk
 const KEYS := {LUNCH: "lunch", RUSH: "rush", YOYO: "yoyo"}
