@@ -444,7 +444,7 @@ const TOWN := [
 		"q": ["\"I'm having it CLOSED.\"", "\"I'm putting the H back.\"", "\"...It's a very good airport.\""], "right": 2,
 		"wrong": ["Then where would Mr. Olmstead GO?", "He'd find out. He's all packed. I can't do that to a man with layers like that.", ""],
 		"after": [["Mrs. Hendershot", "Isn't it? And they never lose your luggage."], ["Norb", "They never move it."], ["Mrs. Hendershot", "You should let him do the back, dear."], ["Norb", "It's load-bearing."]],
-		"truth": "There's no planes. There never were. There's a chair that goes up three feet, and a man who asks you about your vacation, and he waits for the answer. I've been to space. It's got nothing on the chair.", "end": "Mr. Olmstead's suitcase is still by the door. I looked at the tag. It says \"MAYBE THURSDAY.\""},
+		"truth": "There's no planes. There never were. There's a chair that goes up three feet, and a man who asks you about your vacation, and he waits for the answer. I've been to space. It's got nothing on the chair.", "end": "Mr. Olmstead's suitcase is still by the door. I looked at the tag. It says \"MAYBE NEXT WEEK.\""},
 
 	{"id": "dice", "from": 3, "gift": "rollfedora", "title": "Roll For Suspicion", "lead": "I've got one lucky die. Old Twenty. I've had it since I was nine. It lives in a box, on a sock. And tonight there's just the SOCK.",
 		"stops": [
@@ -631,9 +631,9 @@ const TOWN := [
 		"at": "thedon", "place": "lake", "hint": "Talk business with the Don.", "talk": [["Norb", "I know what's in the boxes. YOU know what's in the boxes. Let's not insult each other."], ["Norb", "He's washing the nickel FASTER."]],
 		"q": ["\"Hand them over, or I call the SHERIFF.\"", "\"I'm going to need to speak to your LAWYER.\"", "\"What is it you really WANT?\""], "right": 2,
 		"wrong": ["He's showing me a badge. It's the Sheriff's badge.", "Another raccoon's come out. It's got a tiny BRIEFCASE.", ""],
-		"after": [["Norb", "He's put the nickel down. He's pointing at the camp. At the dumpster. At the lock."], ["Norb", "They used to leave it open. When there was a camp. There were forty kids, and none of them ate the crusts."], ["Norb", "He doesn't want to steal. He wants to be INVITED."], ["Norb", "..."], ["Norb", "Okay. A plate. On the stump. Every Thursday. You give back a hundred and sixty. You keep forty, as a delivery fee."],
+		"after": [["Norb", "He's put the nickel down. He's pointing at the camp. At the dumpster. At the lock."], ["Norb", "They used to leave it open. When there was a camp. There were forty kids, and none of them ate the crusts."], ["Norb", "He doesn't want to steal. He wants to be INVITED."], ["Norb", "..."], ["Norb", "Okay. A plate. On the stump. Every Monday. You give back a hundred and sixty. You keep forty, as a delivery fee."],
 			["Norb", "He's spat on his hand. Oh, no. Oh, it's so SMALL."], ["Norb", "It's the best deal I've ever made. I'm a MADE MAN."]],
-		"truth": "The raccoons took the tenders because the camp shut, and nobody'd left a plate out since. Now there's a plate. Thursdays.", "end": "There was something on the plate this morning, where the tenders had been. It's a nickel. It's the cleanest nickel I've ever seen."},
+		"truth": "The raccoons took the tenders because the camp shut, and nobody'd left a plate out since. Now there's a plate. Mondays.", "end": "There was something on the plate this morning, where the tenders had been. It's a nickel. It's the cleanest nickel I've ever seen."},
 
 	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
 		"stops": [
@@ -771,14 +771,14 @@ const TOWN := [
 	{"id": "ranch", "from": 3, "title": "Where Does Ranch COME From?", "lead": "Ranch. It's on every table in America. Has anybody ever seen the RANCH? Where is it? Who's GUARDING it?",
 		"stops": [
 			{"at": "@Wanda", "hint": "It's on every table at the diner. Ask Wanda who brings it.", "talk": [["Norb", "This sauce. \"RANCH.\" WHICH ranch, Wanda?"], ["Wanda", "It comes in a bucket, hon. Four in the morning, at the back door."], ["Norb", "Who BRINGS the bucket?"], ["Wanda", "Big fella. Long coat, hat down low. I say \"morning\". He says \"mm\"."],
-				["Norb", "You've never looked him in the EYE?"], ["Wanda", "You don't like to stare, sugar. He's eaten my window box, mind. Twice."]]},
+				["Norb", "You've never looked him in the EYE?"], ["Wanda", "You don't like to stare, sugar. He ate my window box, though. Twice."]]},
 			{"at": "silo", "place": "farm", "hint": "There were short brown hairs on the bucket. Tillery Farm. Try the silo.", "talk": [["Norb", "It's cold. It's humming. And somebody's put a TAP on it."], ["Norb", "It's white. It's thick. It's got little green bits. I need to run a test. I need a TENDER."]], "mini": "dip",
 				"then": [["Norb", "That's FRESH. And there's a deed on the wall. \"TILLERY RANCH.\" So ranch comes from a RANCH. It's written on the BOTTLE."], ["Norb", "That's only WHERE, though. Whose coat's this? It's on a hook. It buttons down the BACK."], ["Norb", "And the truck hasn't got a driver's seat. Somebody's taken it out. You'd have to drive it standing UP."]]}],
 		"at": "@Gus", "place": "farm", "hint": "Ask Gus who does his deliveries.", "talk": [["Norb", "Who drives the truck, Gus? At four in the morning. In a long coat."], ["Gus", "Somebody reliable."]],
 		"q": ["YOU do. In a DISGUISE.", "Cow 46. In a COAT.", "A man with a very bad BACK"], "right": 1,
 		"wrong": ["Four in the morning? That's what she's for. ...That's what he's for.", "", "He'd want a seat."],
 		"after": [["Gus", "Took you long enough."], ["Norb", "She DRIVES?"], ["Gus", "Not on the highway."], ["Norb", "Wanda's been saying good morning to a COW, Gus. For YEARS."], ["Gus", "And she's been saying it back."],
-			["Norb", "I was RIGHT. It's the maddest thing I've ever said out loud, and I was right. I've got to tell EVERYBODY."], ["Gus", "Yep."], ["Norb", "They won't believe me, will they?"], ["Gus", "Nope."]],
+			["Norb", "I was RIGHT. It's the craziest thing I've ever said out loud, and I was right. I've got to tell EVERYBODY."], ["Gus", "Yep."], ["Norb", "They won't believe me, will they?"], ["Gus", "Nope."]],
 		"truth": "Ranch comes from a ranch, and a cow in a long coat brings it to your door. I've told nine people. Six of them felt my forehead.", "end": "There's a clipboard by the truck. \"40 GALLONS, FOR THE FOUNTAIN.\" Somebody's signed for it. It's a hoof."},
 
 	{"id": "sniper", "from": 3, "gift": "stratoliner", "title": "The Hat Sniper", "lead": "Every hat I've ever bid on. Every single one. Somebody beats me. By one dollar. At the last SECOND. It isn't luck. It's a CAMPAIGN.",

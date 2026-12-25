@@ -459,7 +459,7 @@ class Wiggle extends Mini:
 		if gulp > 0.0 and e.is_action_pressed("g_use"):
 			gulp = 0.0
 			k = minf(0.99, k + 0.09)
-			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I've not been this thin since THURSDAY."][gulps.size()]
+			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I haven't been this thin since THURSDAY."][gulps.size()]
 			Sound.play("good", -6.0)
 			poof(area.position + Vector2(320 + k * 240.0, 200), "SLIM!", UI.AMBER, 16)
 			return
