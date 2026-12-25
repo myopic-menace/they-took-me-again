@@ -270,7 +270,7 @@ static func card(fresh: bool) -> void: _card = -INF if fresh and G.step_id != "w
 ## each chapter card, the town keeps its news to itself.
 static func hush(s: Story) -> bool:
 	if G.special != "": return false
-	if s.at_least("tail") and not s.at_least("after"): return true
+	if s.at_least("tail") and not s.at_least("after") or s.now.get("id", "") == "circle": return true # or while he waits for a light, dressed as a cow
 	return G.seconds >= _card and G.seconds - _card < CARD
 
 

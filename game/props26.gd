@@ -160,6 +160,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.12, 0.08, 0.06, Color("4a8a4a")).cyl(v(0, 0.06, 0), 0.03, 0.03, 0.16, GOLD).bar(v(-0.12, 0.22, 0), v(0.12, 0.22, 0), 0.02, GOLD)
 			m.bar(v(0.1, 0.03, 0), v(0.7, 0.03, -0.5), 0.02, Color("4a8a4a")).bar(v(0.7, 0.03, -0.5), v(1.1, 0.03, -1.4), 0.02, Color("4a8a4a"))
+		"sprinklerwater": # by itself, so it can be off when there's snow
+			m.size = v(0, 0, 0)
 			for i in 16:
 				var a := i * TAU / 16
 				m.bar(v(cos(a) * 0.3, 0.5, sin(a) * 0.3), v(cos(a) * 0.52, 0.62, sin(a) * 0.52), 0.007, Color("a8d0f0"), 0, 0.3, 3).bar(v(cos(a + 0.2) * 0.8, 0.5, sin(a + 0.2) * 0.8), v(cos(a + 0.2) * 0.95, 0.26, sin(a + 0.2) * 0.95), 0.007, Color("a8d0f0"), 0, 0.3, 3)

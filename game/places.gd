@@ -276,6 +276,7 @@ static func _hendershots(p: Place) -> void:
 	p.put("hedge", 24.5, 31.5, 90)
 	p.put("birdbath", 38.6, 29.0)
 	p.put("sprinkler", 39.2, 34.7, 0, {}, u("sprinkler", "Sprinkler", "Mrs. Hendershot's sprinkler. It does the whole lawn. It's done me.", {"free": true, "reach": 1.4}))
+	p.set_meta("water", p.put("sprinklerwater", 39.2, 34.7, 0, {}, {"free": true}))
 	p.put("skycam", 37.7, 32.6, 40, {}, u("skycam", "A camera on a pole", "\"WPUD SKYCAM 1.\" It's for looking at the sky. It's looking at the lawn."))
 	p.put("tree", 39.0, 26.0, 0, {"n": 6})
 	p.put("bush", 26.3, 29.0, 0, {"flowers": "d87a9a"})

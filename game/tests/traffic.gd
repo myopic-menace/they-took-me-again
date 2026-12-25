@@ -71,6 +71,7 @@ func go() -> void:
 		t0 = Time.get_ticks_usec() - t0
 		cost += t0
 		G.seconds += dt
+		for c: Dictionary in g.life.crew: g.life._walk(c, dt, g.norb.position) # whoever's about on foot, and in the way
 		if t0 > 4000: slow += 1
 		worst = maxi(worst, t0)
 		var l: Array = g.life.cars.filter(func(c: Dictionary) -> bool: return c.n != null)
