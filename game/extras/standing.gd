@@ -8,11 +8,11 @@ extends RefCounted
 ## [how much, what he's called, what comes with it, what he says]. Ranks only ever go on the end.
 const RANKS := [
 	[0, "A Man In A Basement", "", ""],
-	[20, "A Man With A Folder", "There's a brass plate on his filing cabinet.", "I've got a PLATE. You can't argue with a plate. It's screwed on."],
+	[20, "A Man With A Folder", "There's a brass plate on his filing cabinet.", "I've got a plate. You can't argue with a plate. It's screwed on."],
 	[60, "Heard Of, Locally", "People in town say hello, about his work.", "Somebody knew my name today. My REAL one. I stood up straighter."],
 	[120, "Taken Half Seriously", "A press hat. It's on his shelf, with the others.", "It says PRESS on it. I've pressed it. It doesn't DO anything. It's an honor."],
-	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it six times, in case it CHANGED."],
-	[300, "The Local Expert", "People tire him out 10% less.", "It's easier, when they already know who you are. I don't have to do the BEGINNING."],
+	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it six times, in case it changed."],
+	[300, "The Local Expert", "People tire him out 10% less.", "It's easier, when they already know who you are. I don't have to do the beginning."],
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
 ]
 const GOLD := Color("ffd05a")
@@ -24,10 +24,10 @@ const HELLO := {
 }
 const FACTS := [
 	"\"Clue\" used to mean a ball of string. You followed it out of a maze. I've got BOTH kinds.",
-	"The first detective agency in France was run by a man who'd been in prison. He knew everybody ALREADY.",
+	"The first detective agency in France was run by a man who'd been in prison. He knew everybody already.",
 	"Filing cabinets go back to the 1890s. Before that, people folded things. And LOST them.",
-	"A manila folder's named after Manila. It was made out of ROPE. Old rope, off ships.",
-	["basement", "I close a case, and the folder goes on the pile. The pile's the only thing down here that's ever FINISHED."],
+	"A manila folder's named after Manila. It was made out of rope. Old rope, off ships.",
+	["basement", "I close a case, and the folder goes on the pile. The pile's the only thing down here that's ever finished."],
 ]
 
 

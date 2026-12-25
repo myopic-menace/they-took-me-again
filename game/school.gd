@@ -79,7 +79,7 @@ func steps() -> Array:
 			await say("Dot", "I never finished poetry. There was a rush on corn nuggets.")
 			await say("Brad", "Science, bro. Don't tell my channel.")
 			await say("Zib", "I am an exchange student! From Ohio Two!")
-			await say("Norb", "ZIB? What did they exchange you FOR?")
+			await say("Norb", "ZIB? What did they exchange you for?")
 			await say("Zib", "Kevin. He is having a lovely time.")
 			g.hush()
 			g.loose()
@@ -100,19 +100,19 @@ func steps() -> Array:
 			await say("Brad", "Psst. Bro. What did you get for \"birds\"?")
 			await say("Norb", "I got EVERYTHING for birds.")
 			await say("Mr. Moss", "You've passed. You passed it last time, too. It was never the brains, Plunkett. Get your gym clothes. It's in your locker.")
-			await say("Norb", "Eighty eight. I haven't opened that since... what's the COMBINATION?")
+			await say("Norb", "Eighty eight. I haven't opened that since... what's the combination?")
 			await say("Mr. Moss", "You said if we wrote it down, THEY'D get it.")
 			g.hush()
 			g.loose()
 			s.done("n_marked")}},
 
-	{"id": "n_locker", "no_cases": true, "place": "school", "back": "room", "goal": "Open locker 88", "sub": "Out in the hall. He never wrote the combination down. He'd have to LISTEN.", "at": "n_locker", "need": ["n_open"],
+	{"id": "n_locker", "no_cases": true, "place": "school", "back": "room", "goal": "Open locker 88", "sub": "Out in the hall. He never wrote the combination down. He'd have to listen.", "at": "n_locker", "need": ["n_open"],
 		"cast": folk,
 		"on": {"n_locker": func() -> void:
 			await g.play(Combo.new())
 			g.lock()
 			await say("Norb", "I'm in. Oh, no. It's PRESERVED.")
-			await say("Norb", "One pair of gym shorts. Still folded. One tender. Still CRISP. How is that... never mind. I'll have it later.")
+			await say("Norb", "One pair of gym shorts. Still folded. One tender. Still crisp. How is that... never mind. I'll have it later.")
 			await say("Norb", "And a letter. It's in my handwriting. \"To me. When I'm old. If they've gotten me.\"")
 			var i := await g.ask(["Read it", "Read it, but suspiciously", "Smell it first"])
 			await say("Norb", ["\"Dear me.\"", "\"Dear me.\" That's EXACTLY what I'd say.", "Paprika. It's genuine. \"Dear me.\""][i])
@@ -132,7 +132,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"@Mr. Moss, lunch": func() -> void:
 			if G.did("n_tray"):
-				g.bark("He's given me five. The rule's THREE. He winked.")
+				g.bark("He's given me five. The rule's three. He winked.")
 				return
 			await g.talk([["Mr. Moss", "Next. Tenders, or tenders?"], ["Norb", "...Aren't you my teacher?"], ["Mr. Moss", "Teacher's gone home. I'm lunch."], ["Norb", "You've got the same MUSTACHE."], ["Mr. Moss", "It's a popular mustache. Keep the line moving."], ["Norb", "I'm the only one IN it."]])
 			s.done("n_tray"),
@@ -143,13 +143,13 @@ func steps() -> Array:
 				g.bark("He's put his lanyard on the chair next to him.")
 				return
 			g.lock()
-			await say("Zib", "Norb! I have saved you a seat! I have been guarding it. A boy asked. I HISSED.")
+			await say("Zib", "Norb! I have saved you a seat! I have been guarding it. A boy asked. I hissed.")
 			await say("Norb", "...You saved me a seat?")
 			await say("Zib", "It is a table. You sit. Is that not how it is done?")
 			await say("Norb", "I used to have mine in the boiler room.")
 			await say("Zib", "Why?")
 			var i := await g.ask(["\"It was quieter.\"", "\"The boiler never asked questions.\"", "\"Nobody hissed for me.\""])
-			await say("Zib", ["I can be quiet! ...I am being quiet. ...Can you hear it?", "I have only ONE question. Are you going to eat that?", "Then I will hiss EVERY day."][i])
+			await say("Zib", ["I can be quiet! ...I am being quiet. ...Can you hear it?", "I have only ONE question. Are you going to eat that?", "Then I will hiss every day."][i])
 			g.hush()
 			for q: Array in [["Regular Steve", 46.0, 13.0], ["Dot", 48.8, 12.9], ["Brad", 45.2, 9.9]]:
 				if g.place.folk.has(q[0]): g.walk(g.place.folk[q[0]], Vector3(q[1], 0, q[2]), 3.0)
@@ -166,7 +166,7 @@ func steps() -> Array:
 			g.loose()
 			s.done("n_sat")}},
 
-	{"id": "n_gym", "no_cases": true, "place": "school", "back": "tables", "goal": "Go to gym", "sub": "The big double doors. He's gone sixteen years without this. He could go SEVENTEEN.", "at": "@Mr. Moss, coach", "need": ["n_ball"],
+	{"id": "n_gym", "no_cases": true, "place": "school", "back": "tables", "goal": "Go to gym", "sub": "The big double doors. He's gone sixteen years without this. He could go seventeen.", "at": "@Mr. Moss, coach", "need": ["n_ball"],
 		"cast": folk,
 		"on": {"@Mr. Moss, coach": func() -> void:
 			g.lock()
@@ -174,7 +174,7 @@ func steps() -> Array:
 			await say("Mr. Moss", "Coach.")
 			await say("Norb", "You've got a WHISTLE now.")
 			await say("Mr. Moss", "Dodgeball. You don't have to win, Plunkett. You've just got to still be in the room when the bell rings.")
-			await say("Norb", "I've never been in the room when the bell RANG.")
+			await say("Norb", "I've never been in the room when the bell rang.")
 			await say("Mr. Moss", "I know. I've got the notes.")
 			await say("Norb", "What notes?")
 			Sound.play("ring")
@@ -182,7 +182,7 @@ func steps() -> Array:
 			var n := await g.play(Dodge.new())
 			await say("Mr. Moss", "That's the bell.")
 			await say("Norb", "Is it over? Am I dead? Is my hat all right?")
-			await say("Mr. Moss", "You're standing up." if n > 0.5 else "You're lying down. But you're lying down in the ROOM.")
+			await say("Mr. Moss", "You're standing up." if n > 0.5 else "You're lying down. But you're lying down in the room.")
 			await say("Norb", "...I did gym.")
 			await say("Zib", "You did GYM! I also did gym! I was hit nine times! I LOVE it!")
 			await say("Brad", "Nice arm, bro. For, like, a coat with a man in it.")
@@ -193,13 +193,13 @@ func steps() -> Array:
 
 	{"id": "n_voice", "no_cases": true, "place": "school", "back": "gym", "goal": "See the principal", "sub": "Far end of the hall. Nobody's ever SEEN him.", "need": ["n_hats", "n_told"],
 		"at": func() -> String: return "n_caps" if not G.did("n_hats") else "@Mr. Moss, principal",
-		"goals": [["n_hats", "Look around the office", "There are hats on the wall. Hats are his SUBJECT."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
+		"goals": [["n_hats", "Look around the office", "There are hats on the wall. Hats are his subject."], ["n_told", "Talk to the principal", "Politely. He's got a stamp."]],
 		"cast": folk,
 		"on": {"n_caps": func() -> void:
 			g.lock()
-			await say("Norb", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five JOBS.")
-			await say("Norb", "Seven and an eighth. Seven and an eighth. Seven and an EIGHTH.")
-			await say("Norb", "They've all got the same HEAD.")
+			await say("Norb", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five jobs.")
+			await say("Norb", "Seven and an eighth. Seven and an eighth. Seven and an eighth.")
+			await say("Norb", "They've all got the same head.")
 			await say("Norb", "And there's a letter, pinned up behind them. \"DEAR MR. MOSS. PUDDING FALLS HIGH SCHOOL IS NOW CLOSED. PLEASE LEAVE YOUR KEYS.\"")
 			await say("Norb", "It's from ELEVEN YEARS AGO.")
 			g.hush()
@@ -212,7 +212,7 @@ func steps() -> Array:
 			g.lock()
 			await say("Norb", "I know, Mr. Moss.")
 			await say("Mr. Moss", "Principal Moss, at this hour.")
-			await say("Norb", "There's no principal. There's no coach. There isn't even a SCHOOL.")
+			await say("Norb", "There's no principal. There's no coach. There isn't even a school.")
 			s.right = 2
 			var i := await g.ask(["\"You're a GHOST!\"", "\"You're from the BUREAU!\"", "\"You're the JANITOR!\""])
 			s.right = -1
@@ -241,7 +241,7 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 1.0)
 			await g.wait(0.6)
-			await say("Norb", "That's EVERYBODY. Who told everybody?")
+			await say("Norb", "That's everybody. Who told everybody?")
 			await say("Mom", "NORBERT! STAND UP STRAIGHT! I'VE GOT THE CAMERA!")
 			await say("Norb", "...Never mind.")
 			g.hush()
@@ -257,7 +257,7 @@ func steps() -> Array:
 			var i := await g.ask(["\"I'd like to thank me.\"", "\"The truth is in THIS ROOM.\"", "\"...I didn't prepare anything.\""])
 			await say("Norb", ["I'd like to thank me. I did most of it. In the LAST FOUR HOURS.", "The truth's in this room! It's in ALL of us! It's mostly in ME!", "I didn't prepare anything. I've been saying that for sixteen years."][i])
 			await say("Norb", "I used to have my lunch in the boiler room. I thought it was because nobody wanted me at the table.")
-			await say("Norb", "It turns out, nobody knew where I WAS.")
+			await say("Norb", "It turns out, nobody knew where I was.")
 			await say("Norb", "So. If anybody's in a boiler room. Come out. There's tenders.")
 			g.hush()
 			await g.wait(0.6)
@@ -295,12 +295,12 @@ static func play(w: String) -> Mini:
 class Exam extends Mini:
 	## Everything has a right answer. These aren't them.
 	const ASK := [
-		["What is the capital of Ohio?", [["O", "Technically true. I hate it."], ["Mom's house", "I'll allow it."], ["That's what they WANT you to think", "Who? WHO, Plunkett?"]]],
+		["What is the capital of Ohio?", [["O", "Technically true. I hate it."], ["Mom's house", "I'll allow it."], ["That's what they WANT you to think", "Who? Who, Plunkett?"]]],
 		["A train leaves at 4:00. Another leaves at 5:00. When do they meet?", [["They're the same train", "...I've checked. You're right."], ["Who's DRIVING?", "Good question. Nobody asked it."], ["When they're ready", "Lovely. Wrong. But lovely."]]],
 		["What do birds eat?", [["Batteries", "See me."], ["Seeds (as COVER)", "See me again."], ["Whatever they're told", "I've moved your desk away from the window."]]],
 		["Use \"however\" in a sentence.", [["However.", "It IS a sentence. Darn."], ["It's not a fedora, however", "However what?"], ["However did you find me?", "Your coat was in the hall."]]],
 		["What is mitochondria?", [["The powerhouse of the cell", "Everybody gets this one. NOBODY knows why."], ["A village near Cleveland", "Nice people. Bad roads."], ["I'd have to ask my mother", "She said \"the powerhouse of the cell\"."]]],
-		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I'd run out of PENCIL."]]]]
+		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I'd run out of pencil."]]]]
 	var at_ := 0
 	var pick := 0
 	var mark := ""
@@ -433,7 +433,7 @@ class Combo extends Mini:
 			press()
 
 	func _draw() -> void:
-		frame("LOCKER 88", "Left and right turn it. %s, when it's LOUDEST." % Controls.key("use"))
+		frame("LOCKER 88", "Left and right turn it. %s, when it's loudest." % Controls.key("use"))
 		var c := area.position + Vector2(300, 290)
 		draw_circle(c, 176, Color("26282c")); draw_circle(c, 166, Color("121416"))
 		for i in 40:
@@ -534,7 +534,7 @@ class Dodge extends Mini:
 			elif not BOX.grow(30).has_point(b[0]): balls.erase(b)
 		if foes.all(func(f: Array) -> bool: return not f[3]): # nobody left. They come back. It's gym
 			for f: Array in foes: f[3] = true; f[2] = randf_range(1.0, 2.6)
-			speak("I got them ALL! ...They're coming BACK?!")
+			speak("I got them ALL! ...They're coming back?!")
 
 	func press() -> void:
 		if held:

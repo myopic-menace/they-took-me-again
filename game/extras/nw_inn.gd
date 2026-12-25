@@ -7,31 +7,31 @@ extends NwShift
 const GOODS := {"towel": "towels", "pillow": "a pillow", "soap": "soap", "ice": "ice", "snack": "a snack", "book": "a phone book"}
 ## room, what's shouted through the door, what it means, what they say
 const RINGS := [
-	[3, "I'm WET! I'm just standing here being WET!", "towel", "Oh, that's soft. That's a towel with a PAST."],
+	[3, "I'm WET! I'm just standing here being WET!", "towel", "Oh, that's soft. That's a towel with a past."],
 	[6, "Bro! My soda's WARM! I'm on in five! I'm LIVE in five!", "ice", "You're a legend, bro. ...Wait. Norb?"],
 	[1, "I need something for under my head! That isn't my ARM!", "pillow", "Bless you. My arm says thank you, too."],
-	[5, "The bed's got a short LEG! I need something THICK, and BORING!", "book", "Perfect. It's stopped. It's a boat with no SEA."],
+	[5, "The bed's got a short LEG! I need something THICK, and BORING!", "book", "Perfect. It's stopped. It's a boat with no sea."],
 	[8, "I smell like the BUS!", "soap", "It's shaped like a shell! They've put a SHELL in it!"],
-	[2, "I'm on a diet! I'm not on it NOW!", "snack", "You never saw me. I never saw you. Is that the CHEESE one?"],
+	[2, "I'm on a diet! I'm not on it NOW!", "snack", "You never saw me. I never saw you. Is that the cheese one?"],
 	[7, "Don't come in! There's nobody here! Leave something COLD, for the... for the nobody!", "ice", "The nobody thanks you."],
-	[4, "There's a man asleep on my side! He's ME, he's my husband, he's got them ALL!", "pillow", "Oh, that's better. I'll put it over his face. NEXT to his face."],
-	[3, "It's me again! I'm wet AGAIN!", "towel", "I don't know how it keeps happening. I'm not even WASHING."],
+	[4, "There's a man asleep on my side! He's me, he's my husband, he's got them ALL!", "pillow", "Oh, that's better. I'll put it over his face. Next to his face."],
+	[3, "It's me again! I'm wet AGAIN!", "towel", "I don't know how it keeps happening. I'm not even washing."],
 	[5, "I ate the soap! I thought it was a MINT! I need another one, for the usual reason!", "soap", "It's not bad, is it? For a mint."]]
 
 const POOL := [
 	[1, "There's a draft! It's coming in where my HAIR was!", "pillow", "I'll wear it. I'll wear it like a hat."],
 	[2, "I've dropped a whole soda in a whole BED!", "towel", "It's very absorbent. So's the bed."],
 	[4, "I need to look somebody up! Somebody whose name I've FORGOTTEN!", "book", "I'll start at A. I've got till Sunday."],
-	[6, "Bro! I did a push up! I need something for my ELBOW!", "ice", "It was a big one, bro. It was ONE, but it was big."],
+	[6, "Bro! I did a push up! I need something for my ELBOW!", "ice", "It was a big one, bro. It was one, but it was big."],
 	[7, "Nobody's here! And nobody's had any DINNER!", "snack", "Nobody says thanks. Leave it on the mat."],
 	[8, "I've got ink on me! It's a long story! It's on my BACK!", "soap", "It's coming off. The story isn't."],
 	[3, "I'm dry! I'm finally dry! And it's TOO dry! I need something to CRUNCH!", "snack", "Mmf. Crumbs. I'm going to need a shower."],
 	[5, "I'm building a fort! I'm FIFTY! I need a WALL!", "pillow", "You can come in. You need a password. It's \"fort\"."],
 	[1, "The faucet's stuck on hot! My tea's fine! My FEET aren't!", "ice", "Ohhh. That's a foot again."],
-	[2, "There's a spider! He's on the ceiling! I need something HEAVY, with a lot of NAMES in it!", "book", "I couldn't do it. I'm reading to him."],
+	[2, "There's a spider! He's on the ceiling! I need something heavy, with a lot of NAMES in it!", "book", "I couldn't do it. I'm reading to him."],
 	[4, "He's been at the garlic bread! He's still ASLEEP! I need to wash his FACE!", "soap", "He's smiling. He thinks it's the sea."],
-	[8, "I've made a cape! It's the curtains! I need something to do instead of CURTAINS!", "towel", "It covers most of it. Tell the parking lot I'm SORRY."],
-	[6, "Bro! I need to sit up taller on the stream! What've you got that's THICK?", "book", "I look like a LAMP, bro. I look like a tall lamp."],
+	[8, "I've made a cape! It's the curtains! I need something to do instead of CURTAINS!", "towel", "It covers most of it. Tell the parking lot I'm sorry."],
+	[6, "Bro! I need to sit up taller on the stream! What've you got that's thick?", "book", "I look like a LAMP, bro. I look like a tall lamp."],
 	[7, "It's too quiet in here! For the nobody! He'd like something that RUSTLES!", "snack", "He's rustling. He's very happy, wherever he isn't."]]
 
 var rings: Array = RINGS
@@ -45,7 +45,7 @@ var last := false
 
 func began() -> void:
 	if again: _draw_lots()
-	await say([["Norb", "They ring. You go. How hard can it BE? It's a bell. Dogs do it."], ["Norb", "There's eleven bells. There's eight doors, and a linen closet, and an ice machine. I'm not saying ANYTHING. I'm just saying it LOUDLY."]] if not again else [["Mr. Hobb", "Evening, son. I'll do the ringing."], ["Norb", "Go easy on me."], ["Mr. Hobb", "I won't."]])
+	await say([["Norb", "They ring. You go. How hard can it be? It's a bell. Dogs do it."], ["Norb", "There's eleven bells. There's eight doors, and a linen closet, and an ice machine. I'm not saying anything. I'm just saying it loudly."]] if not again else [["Mr. Hobb", "Evening, son. I'll do the ringing."], ["Norb", "Go easy on me."], ["Mr. Hobb", "I won't."]])
 
 
 ## Ten of them, and nobody twice in a row.
@@ -89,7 +89,7 @@ func _eleven() -> void:
 	ghost += 1
 	Sound.play("ding", -2.0, 0.6)
 	await g.wait(0.6)
-	if Nights.on == self: g.bark(["", "That's bell ELEVEN. There isn't an eleven. I've SEEN the doors.", "It's eleven again. It rang twice, and it stopped. Like it was CHECKING."][mini(ghost, 2)])
+	if Nights.on == self: g.bark(["", "That's bell eleven. There isn't an eleven. I've SEEN the doors.", "It's eleven again. It rang twice, and it stopped. Like it was checking."][mini(ghost, 2)])
 
 
 func _count() -> void:
@@ -123,7 +123,7 @@ func used(id: String) -> bool:
 		Sound.play("item")
 		return true
 	if id == "nw_bells":
-		g.bark("It's ELEVEN. It won't stop. It's coming from the far end. There's nothing up there but WALLPAPER." if last else "Nobody. That's worse. That means they're THINKING." if open.is_empty() else "It's room %d. It's still swinging." % rings[open[0].i][0])
+		g.bark("It's eleven. It won't stop. It's coming from the far end. There's nothing up there but wallpaper." if last else "Nobody. That's worse. That means they're thinking." if open.is_empty() else "It's room %d. It's still swinging." % rings[open[0].i][0])
 		return true
 	if id == "@Mr. Hobb" and last:
 		await _hobb()
@@ -143,7 +143,7 @@ func used(id: String) -> bool:
 			g.ui.bark(door, r[1], Color("e8d8b8"), 2.2)
 		elif hand != r[2]:
 			q.left = maxf(1.0, q.left - by(4.0, 8.0))
-			g.ui.bark(door, Fresh.of(["What would I do with THAT?", "No! But I'll think about it!", "That's the OPPOSITE of what I said!"]), Color("ffb0a0"), 2.2)
+			g.ui.bark(door, Fresh.of(["What would I do with that?", "No! But I'll think about it!", "That's the OPPOSITE of what I said!"]), Color("ffb0a0"), 2.2)
 			Sound.play("bonk", -6.0)
 			hand = ""
 		else:
@@ -165,7 +165,7 @@ func _end() -> void:
 		return
 	last = true
 	Sound.play("ding", 0.0, 0.6)
-	await say([["Norb", "That's ten. That's everybody. I can sit DOWN."], [null, "ding"], ["Norb", "..."], [null, "ding"], ["Norb", "Eleven."], ["Norb", "It's not going to stop. Fine. FINE. There's no Room 11. So there's nobody in it. So there's nothing to be SCARED of."]])
+	await say([["Norb", "That's ten. That's everybody. I can sit down."], [null, "ding"], ["Norb", "..."], [null, "ding"], ["Norb", "Eleven."], ["Norb", "It's not going to stop. Fine. FINE. There's no Room 11. So there's nobody in it. So there's nothing to be scared of."]])
 	g.ui.banner("BELL 11 IS RINGING", Color("ff8a6a"))
 
 
@@ -173,14 +173,14 @@ func _wall() -> void:
 	g.place.unlock("nw_r11")
 	Sound.play("creak")
 	if not g.place.folk.has("Mr. Hobb"): g.place.person("Mr. Hobb", 36.0, 6.6, 0)
-	await say([["Norb", "Room service. For... for the wall."], [null, "creak"], ["Norb", "It OPENED. There's a man in there. He's in a cardigan. He's holding the CORD."]])
+	await say([["Norb", "Room service. For... for the wall."], [null, "creak"], ["Norb", "It opened. There's a man in there. He's in a cardigan. He's holding the cord."]])
 
 
 func _hobb() -> void:
 	g.ui.banner("", Color.WHITE)
-	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You CALLED."], ["Mr. Hobb", "I call every night. Nobody's ever come UP."], ["Norb", "There's no Room 11. It's not on the PLAN."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
+	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You CALLED."], ["Mr. Hobb", "I call every night. Nobody's ever come up."], ["Norb", "There's no Room 11. It's not on the plan."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
 		["Mr. Hobb", "She did nights, on the desk. I did days. So we were never up at the same time. I'd wake at three, and I'd pull this. And it'd ring, down there. And she'd pick up, and she'd say, \"Front desk.\""], ["Norb", "What did you want?"], ["Mr. Hobb", "Nothing. I'd say, \"Just checking.\" And she'd say, \"Still here.\""], ["Norb", "..."],
-		["Mr. Hobb", "I sold up, after. But they never found this room. So I thought I'd stop on. I know she won't pick up. I'm not confused, son."], ["Mr. Hobb", "I just like to hear it RING."]])
+		["Mr. Hobb", "I sold up, after. But they never found this room. So I thought I'd stop on. I know she won't pick up. I'm not confused, son."], ["Mr. Hobb", "I just like to hear it ring."]])
 	var i := await choose(["Go down to the desk. Pick up.", "\"Who's on the desk, days?\""])
 	Nights.put("end_inn", i + 1)
 	g.lock()
@@ -189,7 +189,7 @@ func _hobb() -> void:
 		g.norb.position = g.place.nearest_free(g.place.spots["in"])
 		g.place.enter(g.norb.position)
 		await g.ui.fade(0.0, 0.4)
-		await say([[null, "ding"], ["Norb", "..."], ["Norb", "Front desk."], ["Mr. Hobb", "...Just checking."], ["Norb", "Still here."], ["Mr. Hobb", "..."], ["Mr. Hobb", "You're terrible at it. She used to sound BUSY."], ["Norb", "Come down and show me, then."]])
+		await say([[null, "ding"], ["Norb", "..."], ["Norb", "Front desk."], ["Mr. Hobb", "...Just checking."], ["Norb", "Still here."], ["Mr. Hobb", "..."], ["Mr. Hobb", "You're terrible at it. She used to sound busy."], ["Norb", "Come down and show me, then."]])
 	else: await say([["Mr. Hobb", "A kid with a magazine."], ["Norb", "And nights?"], ["Mr. Hobb", "Nobody. That's why they put a CARD up."], ["Norb", "So there's a desk down there, with a phone on it. And people calling it at three in the morning. And nobody to say \"Front desk\"."], ["Mr. Hobb", "..."], ["Mr. Hobb", "I'd want a proper chair."]])
 	await g.ui.fade(1.0, 0.4)
 	g.place.drop("Mr. Hobb")

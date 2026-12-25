@@ -138,7 +138,7 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"bl_tv": await _television(s)
 		"bl_stand":
-			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a LETTER.", "I nodded at the pineapple. It didn't nod back. RESPECT.", "The grape's got a look about it.", "They're lined up smallest to tallest. It's like a school PHOTO.", "A banana's never beaten me. It's come close."]))
+			g.bark(Fresh.of(["That melon hasn't blinked since Tuesday.", "One of them's a tomato. He says he's a fruit. He's got a LETTER.", "I nodded at the pineapple. It didn't nod back. It's a PROFESSIONAL.", "The grape's got a look about it.", "They're lined up smallest to tallest. It's like a school PHOTO.", "A banana's never beaten me. It's come close."]))
 		"bl_dummy":
 			Sound.play("squeak", -6.0)
 			g.bark(Fresh.of(["Mom's old dressmaking dummy. She's undefeated.", "I bowed. She didn't. That's how you know who's the master.", "She's a size eight. In COMBAT.", "I've apologized to her twice. It's called honor.", "She's on a wheel. That's an unfair advantage. For somebody.", "We circled. Well, I circled. She let me TIRE myself."]))
@@ -313,7 +313,7 @@ static func _practice(s: Story) -> void:
 		if best(l[i][0]) > was:
 			g.bark("%d! That's a RECORD. It's not a big sport, but I'm winning it." % best(l[i][0]))
 		else:
-			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. That's called hospitality.", "Again. Tomorrow. When my arm's back.", "That was a draw. The melon would tell you the same.", "I pulled that last one. It had a family."]))
+			g.bark(Fresh.of(["The fruit had the sun behind it.", "I LET it win. It's a guest.", "Again. Tomorrow. When my arm's back.", "That was a draw. The melon would tell you the same.", "I pulled that last one. It had a family."]))
 		if rank() != old:
 			Sound.play("win")
 			g.ui.toast("New rank: " + rank(), "There's no certificate. He's making one.", Color("ffd27a"))

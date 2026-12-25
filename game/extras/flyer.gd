@@ -5,8 +5,8 @@ extends RefCounted
 ## The weekends say how they went with one line, Flyer.tell("what", {...}), and this decides if it counts.
 ## Extras.box("flyer"): goal {id, ev, at, say, ...}, stamps, read (he knows what it is).
 
-const MEDALS := {"fl_ten": ["Weekend Warrior", "Ten stamps. On ONE card. Kiran had to find another card.", "Fill Kiran's weekend card."], "fl_all": ["Out Of The House", "Twenty five times. I counted. I had my SHOES on.", "Get 25 stamps from Kiran's weekend card."]}
-const HATS := [["fl_van", "The Van Hat", "It's got a van on it. It's got a LITTLE KIRAN in it.", "won"], ["fl_flags", "The Hat That's Been Places", "One flag for everywhere I've been. I've been to a PARKING LOT.", "won"]]
+const MEDALS := {"fl_ten": ["Weekend Warrior", "Ten stamps. On ONE card. Kiran had to find another card.", "Fill Kiran's weekend card."], "fl_all": ["Out Of The House", "Twenty five times. I counted. I had my shoes on.", "Get 25 stamps from Kiran's weekend card."]}
+const HATS := [["fl_van", "The Van Hat", "It's got a van on it. It's got a LITTLE KIRAN in it.", "won"], ["fl_flags", "The Hat That's Been Places", "One flag for everywhere I've been. I've been to a parking lot.", "won"]]
 const TOWN := {"people": "Pete's People", "changed": "What's Changed", "cat": "A Weather Event", "cab": "The 4:15"}
 const FIELD := {"joust": "the lists", "soup": "the soup run", "death": "Best Death"}
 
@@ -123,7 +123,7 @@ static func tell(ev: String, d: Dictionary) -> void:
 	if n >= 5 and "fl_van" not in G.owned: G.owned.append("fl_van")
 	if n >= 15 and "fl_flags" not in G.owned: G.owned.append("fl_flags")
 	Sound.play("stamp")
-	Game.me.ui.toast("Kiran's card: STAMPED", "That's %d. %s" % [n, "And there's a HAT. It's in the closet." if n in [5, 15] else "There'll be a new one on the board, by the van."], UI.GREEN)
+	Game.me.ui.toast("Kiran's card: STAMPED", "That's %d. %s" % [n, "And there's a hat. It's in the closet." if n in [5, 15] else "There'll be a new one on the board, by the van."], UI.GREEN)
 	deal()
 
 

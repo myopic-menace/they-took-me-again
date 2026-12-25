@@ -8,28 +8,28 @@ const KEEPS := ["paint"]
 ## [id, name, dollars, color, pattern, what he says]
 const WALLS := [
 	["w_old", "The old paneling", 0, "7a5a3e", 17, "It came with the house. So did I."],
-	["w_green", "Command Center Green", 15, "4a6a52", 0, "It's the green they use in SUBMARINES. I've read that. On the TIN."],
+	["w_green", "Command Center Green", 15, "4a6a52", 0, "It's the green they use in submarines. I've read that. On the tin."],
 	["w_brick", "Bricks", 25, "8a4a3a", 2, "They're real bricks. They're a picture of real bricks."],
-	["w_stripe", "Gentleman's Stripe", 20, "5a3a5a", 8, "It makes the ceiling look TALLER. It makes me look like a tent."],
-	["w_tartan", "Ancestral Tartan", 25, "7a2a34", 16, "It's my clan's. I don't have a clan. This is the first DAY."],
-	["w_ship", "Hull Of A Starship", 25, "6a7a8a", 10, "Every panel's got a number on it. None of them open. I've CHECKED."],
+	["w_stripe", "Gentleman's Stripe", 20, "5a3a5a", 8, "It makes the ceiling look taller. It makes me look like a tent."],
+	["w_tartan", "Ancestral Tartan", 25, "7a2a34", 16, "It's my clan's. I don't have a clan. This is the first day."],
+	["w_ship", "Hull Of A Starship", 25, "6a7a8a", 10, "Every panel's got a number on it. None of them open. I've checked."],
 	["w_cow", "Cow", 20, "f0ece4", 18, "People ask \"why cow\". Nobody's ever asked a COW \"why wall\"."],
-	["w_night", "The Void", 15, "26263a", 0, "It's black. It's not dark blue. If you say it's dark blue, you can LEAVE."],
+	["w_night", "The Void", 15, "26263a", 0, "It's black. It's not dark blue. If you say it's dark blue, you can leave."],
 ]
 const FLOORS := [
-	["f_old", "Bare concrete", 0, "6f6a64", 13, "It's cold, it's hard, and it's honest. It's the only one down here who IS."],
+	["f_old", "Bare concrete", 0, "6f6a64", 13, "It's cold, it's hard, and it's honest. It's the only one down here who is."],
 	["f_wood", "Floorboards", 25, "8a6242", 1, "One of them creaks. I paid EXTRA for that. It's an alarm."],
 	["f_shag", "Shag, 1974", 20, "b8743a", 4, "I dropped a chip in it. It's gone. The carpet knows where it is."],
-	["f_check", "Black And White Tiles", 25, "d8d4cc", 5, "I can only step on the white ones now. It takes me an hour to get to BED."],
-	["f_red", "Red Carpet", 25, "8a2a34", 4, "It's for famous people. I'm known to POLICE."],
+	["f_check", "Black And White Tiles", 25, "d8d4cc", 5, "I can only step on the white ones now. It takes me an hour to get to bed."],
+	["f_red", "Red Carpet", 25, "8a2a34", 4, "It's for famous people. I'm known to police."],
 	["f_deck", "Bridge Of A Starship", 30, "4a5866", 10, "It hums. That's the boiler. Don't TELL me it's the boiler."],
-	["f_grass", "Lawn", 20, "4f8f42", 6, "I've brought the outside IN. On my terms. There's no WEATHER."],
+	["f_grass", "Lawn", 20, "4f8f42", 6, "I've brought the outside in. On my terms. There's no weather."],
 ]
 const FACTS := [
 	"You paint a room from the top down. Gravity does the bottom half. That's why I only bought HALF a can.",
 	"Queen Victoria's wallpaper had arsenic in it. It was a lovely green. People were DYING to have it.",
-	"A chandelier's only a lamp that's been to COLLEGE.",
-	"The man who invented the bean bag was sitting on something else at the time. Think about THAT.",
+	"A chandelier's only a lamp that's been to college.",
+	"The man who invented the bean bag was sitting on something else at the time. Think about that.",
 	["basement", "Feng shui says never put your bed in line with the door. I don't HAVE a door. I've got stairs, and Mom."],
 	["basement", "Beige isn't a color. It's what's left when everybody's compromised."],
 	["basement", "This room's got four corners. Most people only use two. AMATEURS."],
@@ -103,32 +103,32 @@ static func use(s: Story, id: String) -> bool:
 		"lr_gong":
 			Sound.play("clunk")
 			Sound.play("thud", -4.0)
-			await g.talk(turn.call([[["Mom", "Is it dinner, hon?"], ["Norb", "No, Mother. It's a GONG."], ["Mom", "...Is it dinner NOW?"]], [["Norb", "Let the council be seated."], ["Norb", "The council's seated. The council's got a cramp."]], [["Mom", "Norbert, Mrs. Hendershot's on the phone."], ["Norb", "Tell her it's CEREMONIAL."], ["Mom", "She says it's eleven at night."], ["Norb", "That's WHEN they're held!"]]]))
+			await g.talk(turn.call([[["Mom", "Is it dinner, hon?"], ["Norb", "No, Mother. It's a GONG."], ["Mom", "...Is it dinner now?"]], [["Norb", "Let the council be seated."], ["Norb", "The council's seated. The council's got a cramp."]], [["Mom", "Norbert, Mrs. Hendershot's on the phone."], ["Norb", "Tell her it's CEREMONIAL."], ["Mom", "She says it's eleven at night."], ["Norb", "That's WHEN they're held!"]]]))
 		"lr_fizz":
 			Sound.play("fizz")
 			G.nerve = 1.0
-			g.bark(turn.call(["My own machine. In my own ROOM. I've put a quarter in, and I've taken the quarter OUT.", "It gave me two. We both know what that means. We're FRIENDS now.", "It says \"SOLD OUT\". It's lying. It wants me to ask NICELY.", "It hums a bit sharp. The boiler's a bit flat. Between them, there's a TUNE."]))
+			g.bark(turn.call(["My own machine. In my own room. I've put a quarter in, and I've taken the quarter out.", "It gave me two. We both know what that means. We're FRIENDS now.", "It says \"SOLD OUT\". It's lying. It wants me to ask NICELY.", "It hums a bit sharp. The boiler's a bit flat. Between them, there's a tune."]))
 		"lr_massage":
 			Sound.play("hum")
 			G.nerve = 1.0
-			g.bark(turn.call(["Ohhhh nnno. Ohhh nno. It's f-f-found something.", "It's got five settings. They're all \"FISTS\".", "It asked how much I weigh. I said that's between me and the SCALE.", "I've been in here since Tuesday. What day is it? Don't TELL me."]))
+			g.bark(turn.call(["Ohhhh nnno. Ohhh nno. It's f-f-found something.", "It's got five settings. They're all \"FISTS\".", "It asked how much I weigh. I said that's between me and the scale.", "I've been in here since Tuesday. What day is it? Don't TELL me."]))
 		"lr_swing":
 			Sound.play("creak")
-			await g.talk(turn.call([[["Norb", "You pull the third book, and it swings open."], ["Norb", "And behind it there's a wall."], ["Norb", "I couldn't afford the room."]], [["Norb", "It's a secret door. It's a secret that it's not a DOOR."]], [["Norb", "Somebody's left a note back here. \"Hi hon. Dusted. Love, Mom.\""], ["Norb", "NOWHERE'S safe."]]]))
+			await g.talk(turn.call([[["Norb", "You pull the third book, and it swings open."], ["Norb", "And behind it there's a wall."], ["Norb", "I couldn't afford the room."]], [["Norb", "It's a secret door. It's a secret that it's not a door."]], [["Norb", "Somebody's left a note back here. \"Hi hon. Dusted. Love, Mom.\""], ["Norb", "NOWHERE'S safe."]]]))
 		"lr_foosball":
 			var mine := randi_range(6, 9)
 			Sound.play("thump")
-			g.bark(["I've won, 10 to %d. I've also LOST, 10 to %d. It's been emotional." % [mine, mine], "Me against me. I know all my MOVES. So does he.", "The goalkeeper's been standing there since 1983. I've given him the day off. He's still THERE."][n % 3])
+			g.bark(["I've won, 10 to %d. I've also LOST, 10 to %d. It's been emotional." % [mine, mine], "Me against me. I know all my moves. So does he.", "The goalkeeper's been standing there since 1983. I've given him the day off. He's still there."][n % 3])
 		"lr_fog":
 			Sound.play("whoosh")
 			await g.ui.fade(0.45, 0.6)
-			g.bark(turn.call(["Atmosphere. You can't BUY that. ...Twenty five dollars.", "I can't see the bed. I can't see my FEET. I couldn't see them before.", "\"Norbert, is something on FIRE?\" It's MOOD, Mother!"]))
+			g.bark(turn.call(["Atmosphere. You can't BUY that. ...Twenty five dollars.", "I can't see the bed. I can't see my feet. I couldn't see them before.", "\"Norbert, is something on FIRE?\" It's MOOD, Mother!"]))
 			await g.ui.fade(0.0, 1.2)
 		"lr_cooler":
 			Sound.play("splash", -8.0)
-			g.bark(turn.call(["So. Did you see the game? ...No. Me neither. Good TALK.", "Glug, it said. That's the most anybody's said to me at WORK.", "I heard they're letting somebody go. There's only ME here."]))
-		"lr_tank": g.bark(turn.call(["There's a castle. There's no fish. They're under SIEGE.", "Something's moved the drawbridge. There's nothing IN there.", "I put a tiny flag on it. It's a claim. I own a CASTLE."]))
-		"lr_bust": g.bark(turn.call(["The sculptor asked which was my good side. I said, \"The FRONT.\"", "He's ten percent larger than me. He's what I'm growing INTO.", "I dust him. He's never once dusted ME."]))
+			g.bark(turn.call(["So. Did you see the game? ...No. Me neither. Good talk.", "Glug, it said. That's the most anybody's said to me at work.", "I heard they're letting somebody go. There's only ME here."]))
+		"lr_tank": g.bark(turn.call(["There's a castle. There's no fish. They're under siege.", "Something's moved the drawbridge. There's nothing IN there.", "I put a tiny flag on it. It's a claim. I own a castle."]))
+		"lr_bust": g.bark(turn.call(["The sculptor asked which was my good side. I said, \"The FRONT.\"", "He's ten percent larger than me. He's what I'm growing into.", "I dust him. He's never once dusted ME."]))
 	return true
 
 

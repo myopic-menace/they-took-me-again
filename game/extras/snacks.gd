@@ -7,54 +7,54 @@ extends RefCounted
 ## The balance: one at a time, a tenth at most, three minutes, then a rest. Only in town: never on a mission, in the
 ## long morning or in the case of the day, and nothing in the game needs one. k() is the only place that says how much.
 
-const HATS := [["sn_colander", "The Colander", "It drains the bad ideas. It's been empty for YEARS.", "won"]]
-const MEDALS := {"sn_book": ["Doctor Of Snacks", "It's a real degree. I laminated it.", "Discover every recipe."], "sn_fed": ["Head Chef", "They all said \"what's IN this\". They all had SECONDS.", "Bring all eight people what they're craving."], "sn_brown": ["The Brown Period", "Every great artist has one.", "Make Brown. Again. And again."]}
+const HATS := [["sn_colander", "The Colander", "It drains the bad ideas. It's been empty for years.", "won"]]
+const MEDALS := {"sn_book": ["Doctor Of Snacks", "It's a real degree. I laminated it.", "Discover every recipe."], "sn_fed": ["Head Chef", "They all said \"what's IN this\". They all had seconds.", "Bring all eight people what they're craving."], "sn_brown": ["The Brown Period", "Every great artist has one.", "Make Brown. Again. And again."]}
 const LAST := 180.0
 const REST := 120.0
 ## [id, name, colour, where it's found (nothing if he starts with it), what he thinks]
-const SODAS := [["fizz", "Mountain Fizz", "8ad83a", [], "The mother of all sodas. Not MY mother. She's water."], ["cola", "Flat cola", "4a2418", [], "It's not flat. It's RESTING."], ["grape", "Grape Idea", "7a3ab8", [], "There's no grape in it. There's an IDEA of one."],
+const SODAS := [["fizz", "Mountain Fizz", "8ad83a", [], "The mother of all sodas. Not MY mother. She's water."], ["cola", "Flat cola", "4a2418", [], "It's not flat. It's RESTING."], ["grape", "Grape Idea", "7a3ab8", [], "There's no grape in it. There's an idea of one."],
 	["ginger", "Gingerish Ale", "d8b060", ["farm", 27.0, 38.6], "For the stomach. AGAINST the stomach, really."], ["swamp", "Fizzy lake water", "4a7a4a", ["lake", 42.0, 23.0], "I didn't add the bubbles."], ["expired", "Cola, 1987", "2a1a2a", ["east", 36.0, 46.4], "It's thicker than I remember. It remembers ME."]]
-const DIPS := [["ranch", "Ranch", "f0ece0", [], "The only dressing with LAND."], ["queso", "Cold queso", "f0a830", [], "At this temperature it's a building material."], ["onion", "Onion dip", "d8c8a0", [], "I cry every time. It's the onion. It's NOT the onion."],
+const DIPS := [["ranch", "Ranch", "f0ece0", [], "The only dressing with land."], ["queso", "Cold queso", "f0a830", [], "At this temperature it's a building material."], ["onion", "Onion dip", "d8c8a0", [], "I cry every time. It's the onion. It's NOT the onion."],
 	["gravy", "Gravy", "8a5a34", ["pudding", 66.0, 64.4], "It's a dip if you BELIEVE."], ["fluff", "Marshmallow fluff", "f8d8e0", ["mall", 34.0, 33.0], "It got on the ceiling. I wasn't using the ceiling."], ["jam", "Angry blueberry jam", "4a3a8a", ["farm", 14.0, 30.0], "There was a wasp in it. There ISN'T now. I don't know."]]
-const CRUNCH := [["chips", "Plain chips", "e8c860", [], "A blank canvas. With salt."], ["puffs", "Cheese puffs", "f08a2a", [], "It's ninety percent air. I've gone up a pant size on AIR."], ["pretzel", "Pretzels", "9a5a2a", [], "Bread that gave up on being straight."],
-	["pickle", "Pickle chips", "7aa83a", ["mall", 14.0, 33.0], "A cucumber that's SEEN things."], ["jerky", "Jerky, 1974", "6a2a24", ["east", 66.0, 29.0], "It's older than me. It's more flexible than me."], ["candy", "Candy corn", "f0a030", ["fair", 50.0, 25.0], "It's always the same bag. There was only ever ONE bag."]]
+const CRUNCH := [["chips", "Plain chips", "e8c860", [], "A blank canvas. With salt."], ["puffs", "Cheese puffs", "f08a2a", [], "It's ninety percent air. I've gone up a pant size on air."], ["pretzel", "Pretzels", "9a5a2a", [], "Bread that gave up on being straight."],
+	["pickle", "Pickle chips", "7aa83a", ["mall", 14.0, 33.0], "A cucumber that's SEEN things."], ["jerky", "Jerky, 1974", "6a2a24", ["east", 66.0, 29.0], "It's older than me. It's more flexible than me."], ["candy", "Candy corn", "f0a030", ["fair", 50.0, 25.0], "It's always the same bag. There was only ever one bag."]]
 ## [id, name, soda, dip, crunch, the clue in the book, the power, the side effect, what he says when it's down]
 const RECIPES := [
-	["courage", "Liquid Courage (Soft)", "cola", "ranch", "chips", "What every bowling alley is made of. Everything plain, everything tired.", "people", "burp", "I could talk to a CASHIER. I could ask how their DAY was."],
+	["courage", "Liquid Courage (Soft)", "cola", "ranch", "chips", "What every bowling alley is made of. Everything plain, everything tired.", "people", "burp", "I could talk to a cashier. I could ask how their DAY was."],
 	["mile", "The Green Mile An Hour", "fizz", "ranch", "puffs", "Bright green, bright white, bright orange. It should have a siren.", "pace", "squeak", "My legs are ahead of me. WAIT for me, legs."],
-	["ahem", "Grape Expectations", "grape", "onion", "pretzel", "The purple one, the one that makes you cry, and a knot.", "learn", "hiccup", "I'm learning. I can feel it going IN. Hic."],
-	["queso", "Queso Mundo", "fizz", "queso", "chips", "Green, gold and plain. Like the flag of somewhere hot.", "food", "truth", "I could eat a whole bench. I've looked at the bench. We've TALKED."],
-	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need ANYTHING. I need a FLOOR."],
+	["ahem", "Grape Expectations", "grape", "onion", "pretzel", "The purple one, the one that makes you cry, and a knot.", "learn", "hiccup", "I'm learning. I can feel it going in. Hic."],
+	["queso", "Queso Mundo", "fizz", "queso", "chips", "Green, gold and plain. Like the flag of somewhere hot.", "food", "truth", "I could eat a whole bench. I've looked at the bench. We've talked."],
+	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need anything. I need a floor."],
 	["squared", "Cheese Squared", "cola", "queso", "puffs", "Cheese. And then, for balance, cheese. With bubbles that aren't trying.", "bores", "orange", "I can explain cheese. I can explain ALL of it."],
-	["ledger", "The Accountant", "grape", "ranch", "pretzel", "Purple ink, white paper, and a clip.", "learn", "numbers", "I've understood TAX. Quick, somebody ask me about TAX."],
+	["ledger", "The Accountant", "grape", "ranch", "pretzel", "Purple ink, white paper, and a clip.", "learn", "numbers", "I've understood tax. Quick, somebody ask me about tax."],
 	["reign", "Purple Rain Check", "grape", "queso", "chips", "Purple and gold and plain. He'll be king, but not today.", "people", "tall", "Everybody seems further down. It's respect. It's DOWNWARD respect."],
-	["knot", "Knot Again", "fizz", "onion", "pretzel", "Green bubbles, tears, and something that's tied itself up.", "pace", "hiccup", "I've got a spring in my step. It's in the left one. I can feel the COIL."],
-	["bog", "The Bog Standard", "swamp", "ranch", "pickle", "From the lake, past the salad bar, to the jar. Nearly all green.", "learn", "green", "The swamp's very old. It's told me THINGS. They're mostly about mud."],
-	["feast", "Thanksgiving, Compressed", "ginger", "gravy", "pretzel", "The whole holiday through a straw: a settled stomach, a brown river, and bread.", "food", "yawn", "I'm full. I'm grateful. I'm having an argument with my UNCLE."],
-	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of CARPET."],
-	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Watch your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
-	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at ELEVEN PM."],
+	["knot", "Knot Again", "fizz", "onion", "pretzel", "Green bubbles, tears, and something that's tied itself up.", "pace", "hiccup", "I've got a spring in my step. It's in the left one. I can feel the coil."],
+	["bog", "The Bog Standard", "swamp", "ranch", "pickle", "From the lake, past the salad bar, to the jar. Nearly all green.", "learn", "green", "The swamp's very old. It's told me things. They're mostly about mud."],
+	["feast", "Thanksgiving, Compressed", "ginger", "gravy", "pretzel", "The whole holiday through a straw: a settled stomach, a brown river, and bread.", "food", "yawn", "I'm full. I'm grateful. I'm having an argument with my uncle."],
+	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of carpet."],
+	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Watch your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a hook. It's four hours long."],
+	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at eleven pm."],
 	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go around twice.", "pace", "small", "WHEEE. I mean, noted."],
-	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of CALM."],
-	["fog", "Fog Machine", "swamp", "fluff", "puffs", "Lake, cloud and air. There's hardly anything there.", "learn", "bubbles", "I'm mist. Mist gets into EVERYTHING. That's how it learns."],
-	["toolbox", "Dad's Toolbox", "expired", "queso", "pretzel", "An old can, some grout, and a bent bit you can't throw out.", "find", "clunk", "I know where things ARE. I can hear a screw rolling, in OHIO."],
+	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of calm."],
+	["fog", "Fog Machine", "swamp", "fluff", "puffs", "Lake, cloud and air. There's hardly anything there.", "learn", "bubbles", "I'm mist. Mist gets into everything. That's how it learns."],
+	["toolbox", "Dad's Toolbox", "expired", "queso", "pretzel", "An old can, some grout, and a bent bit you can't throw out.", "find", "clunk", "I know where things are. I can hear a screw rolling, in Ohio."],
 	["screen", "Blue Screen", "fizz", "jam", "candy", "Green, then blue, then a bright little triangle. Have you tried turning it off?", "bores", "error", "I have SO much information. None of it's responding."],
-	["sink", "The Unsinkable", "swamp", "gravy", "chips", "Two brown waters and a raft.", "thirst", "splash", "I'm at least sixty percent water. The rest is GRAVY."],
+	["sink", "The Unsinkable", "swamp", "gravy", "chips", "Two brown waters and a raft.", "thirst", "splash", "I'm at least sixty percent water. The rest is gravy."],
 	["browner", "Three Browns", "cola", "gravy", "jerky", "Brown. Brown. BROWN. They said it couldn't be done. They said it SHOULDN'T.", "food", "burp", "It's got notes of brown. And then, at the end, a sort of brown."],
-	["diplomat", "The Diplomat", "ginger", "onion", "pickle", "A calm drink, a good cry, and something sour, passed politely.", "people", "truth", "I see both sides. They're both WRONG. But I see them."],
-	["abductee", "The Abductee", "grape", "jam", "puffs", "Purple, blue, and lighter than air.", "find", "float", "I'm not worried. I've been higher. By FORCE."],
-	["tube", "The Lava Tube", "cola", "queso", "pretzel", "Black, then gold, then a twist. Don't touch the sides.", "bores", "sparks", "I've got pressure. I've got DEPTH. I've got a rumble."],
-	["nurse", "School Nurse", "ginger", "onion", "chips", "\"Sip this. Have a cry. Eat something plain. Go back to class.\"", "food", "yawn", "I'm not sick. I'm just LOVED."],
+	["diplomat", "The Diplomat", "ginger", "onion", "pickle", "A calm drink, a good cry, and something sour, passed politely.", "people", "truth", "I see both sides. They're both wrong. But I see them."],
+	["abductee", "The Abductee", "grape", "jam", "puffs", "Purple, blue, and lighter than air.", "find", "float", "I'm not worried. I've been higher. By force."],
+	["tube", "The Lava Tube", "cola", "queso", "pretzel", "Black, then gold, then a twist. Don't touch the sides.", "bores", "sparks", "I've got pressure. I've got depth. I've got a rumble."],
+	["nurse", "School Nurse", "ginger", "onion", "chips", "\"Sip this. Have a cry. Eat something plain. Go back to class.\"", "food", "yawn", "I'm not sick. I'm just loved."],
 	["envelope", "Sealed Envelope", "grape", "ranch", "chips", "Purple wax, white paper, and nothing inside.", "learn", "echo", "I know something. I know something. ...I'm not allowed to say WHAT."],
 	["phone", "Party Line", "fizz", "queso", "puffs", "Green light, orange light, orange light. Somebody's calling.", "people", "ring", "Hello? HELLO? It's for me. It's from me."],
 	["tide", "Low Tide", "swamp", "onion", "chips", "The lake's gone out. It's left a smell, and some flat things.", "find", "splash", "You can see what's on the BOTTOM of everything."],
-	["attic", "Attic Floor", "expired", "jam", "puffs", "Old, and sticky, and mostly insulation.", "find", "clunk", "There's something up there. There's something up THERE, in my HEAD."],
+	["attic", "Attic Floor", "expired", "jam", "puffs", "Old, and sticky, and mostly insulation.", "find", "clunk", "There's something up there. There's something up THERE, in my head."],
 	["purring", "The Commander's Reserve", "ginger", "gravy", "jerky", "What a cat would order, if a cat had a wallet.", "people", "purr", "I could knock a glass off a table. I could look right AT you, while I did it."],
-	["birthday", "Somebody's Birthday", "fizz", "fluff", "candy", "Loud, then soft, then a handful of something orange. Make a wish.", "pace", "bubbles", "It's MY birthday. It isn't. It's got the FEELING, though."],
+	["birthday", "Somebody's Birthday", "fizz", "fluff", "candy", "Loud, then soft, then a handful of something orange. Make a wish.", "pace", "bubbles", "It's MY birthday. It isn't. It's got the feeling, though."],
 	["museum", "Gift Shop Only", "expired", "ranch", "pickle", "From behind the glass. A relic, some marble, and a little green souvenir.", "learn", "olden", "I've learned so much. I've learned where the EXIT is."],
-	["wizard", "The Wizard's Lunchbox", "grape", "gravy", "candy", "Purple robe, brown bread, and a pointy orange hat.", "bores", "green", "I've got LORE. It's coming out whether you want it or not."],
+	["wizard", "The Wizard's Lunchbox", "grape", "gravy", "candy", "Purple robe, brown bread, and a pointy orange hat.", "bores", "green", "I've got lore. It's coming out whether you want it or not."],
 	["canoe", "Two In A Canoe", "swamp", "jam", "jerky", "On the lake, all day, with a sandwich and something your uncle dried.", "thirst", "hiccup", "I paddled on one side. I've been here before. I've been HERE before."],
-	["quiet", "The Quiet Car", "cola", "fluff", "chips", "Nothing in it makes a noise. Not even the bubbles. Not even the CRUNCH.", "learn", "echo", "Shh. ...Shh. That was the drink."],
+	["quiet", "The Quiet Car", "cola", "fluff", "chips", "Nothing in it makes a noise. Not even the bubbles. Not even the crunch.", "learn", "echo", "Shh. ...Shh. That was the drink."],
 	["last", "Everything Must Go", "expired", "fluff", "candy", "The oldest can, the softest jar, and the worst corn.", "pace", "all", "I regret the order. I'd do it again in the SAME order."],
 ]
 ## [what it says it does, on the card]
@@ -62,38 +62,38 @@ const POWERS := {"people": "People tire you out a bit less", "pace": "You walk a
 const SIDES := {"burp": "Fizzing. You can hear it", "squeak": "Your shoes squeak", "hiccup": "Hiccups", "truth": "Honesty", "yawn": "Yawning", "orange": "Everything's orange", "numbers": "Counting", "tall": "Slightly too tall", "green": "Glowing", "olden": "Speaking like it's 1880", "sparks": "Smoking", "cluck": "Clucking", "small": "Slightly too small", "moo": "Mooing", "bubbles": "Bubbles", "clunk": "Clunking", "error": "Errors", "splash": "Sloshing", "float": "Not quite touching the floor", "echo": "An echo", "ring": "Ringing", "purr": "Purring", "all": "All of them"}
 ## What comes out of him: [sound, lines]
 const NOISES := {
-	"burp": ["fizz", ["Psssht. ...That was me. I've been OPENED.", "I'm carbonated. If anybody shakes my hand, stand BACK.", "Listen. No, listen. That's my ELBOWS."]],
-	"squeak": ["squeak", ["That's not me. That's the SHOES.", "Squeak. Squeak. I'm a very large dog toy.", "I can't sneak up on anybody. I can't sneak up on MYSELF."]],
+	"burp": ["fizz", ["Psssht. ...That was me. I've been opened.", "I'm carbonated. If anybody shakes my hand, stand back.", "Listen. No, listen. That's my elbows."]],
+	"squeak": ["squeak", ["That's not me. That's the shoes.", "Squeak. Squeak. I'm a very large dog toy.", "I can't sneak up on anybody. I can't sneak up on MYSELF."]],
 	"hiccup": ["pop", ["HIC.", "HIC. I'm f- HIC. Fine.", "Everybody says hold your breath. I'm HIC. Holding it."]],
-	"truth": ["ding", ["I've never read the terms and conditions. I clicked AGREE.", "I don't like that hat. I've said I do. I DON'T.", "I waved at a man, and he was waving at somebody else. In 1998. I think about it DAILY.", "I don't know what a mortgage is. At this point I can't ask."]],
+	"truth": ["ding", ["I've never read the terms and conditions. I clicked agree.", "I don't like that hat. I've said I do. I don't.", "I waved at a man, and he was waving at somebody else. In 1998. I think about it daily.", "I don't know what a mortgage is. At this point I can't ask."]],
 	"yawn": ["sleep", ["Hhhaaaaauuugh.", "I'm just resting my WHOLE FACE.", "If I lie down on this sidewalk, that's legal. I've checked."]],
-	"orange": ["munch", ["I touched my glasses. It's all orange. It's all orange NOW.", "I've left a handprint on Tuesday.", "It doesn't wash off. It has to be FORGIVEN."]],
-	"numbers": ["tick", ["Eleven steps. Twelve. I've lost count. ONE.", "That's four windows. That's an EVEN number of windows.", "There are eighty two cracks in this path. I'm billing for it."]],
+	"orange": ["munch", ["I touched my glasses. It's all orange. It's all orange now.", "I've left a handprint on Tuesday.", "It doesn't wash off. It has to be forgiven."]],
+	"numbers": ["tick", ["Eleven steps. Twelve. I've lost count. ONE.", "That's four windows. That's an even number of windows.", "There are eighty two cracks in this path. I'm billing for it."]],
 	"olden": ["creak", ["Forsooth, a HATCHBACK.", "Good morrow. Wherefore is the bus?", "I'll have thee know I've paid for that mule."]],
-	"sparks": ["fizz", ["Is something burning? Is it me? It's a BIT me.", "It's not smoke. It's STEAM. From the smoke.", "Don't worry. I'm mostly out."]],
+	"sparks": ["fizz", ["Is something burning? Is it me? It's a BIT me.", "It's not smoke. It's steam. From the smoke.", "Don't worry. I'm mostly out."]],
 	"cluck": ["cluck", ["Buk.", "Buk buk. I don't know why I said that. BUK.", "I had the sudden urge to sit on something. Carefully."]],
-	"moo": ["moo", ["Moo.", "Excuse me. MOO. Excuse me.", "I looked at some grass. I looked at it like it was a MENU."]],
-	"bubbles": ["pop", ["Bubbles. Out of the EARS. That's new.", "I said a word, and it floated off. I'll need that word.", "Pop. That was a good thought, too."]],
-	"clunk": ["clunk", ["Clunk. That was my KNEE.", "Something's come loose. I'll find out what when I sit down.", "I need a quarter turn to the left. All of me."]],
-	"error": ["beep", ["NORB HAS STOPPED RESPONDING. ...I'm back.", "Forty percent. Forty percent. Forty one.", "Are you sure you want to walk? YES. NO. CANCEL."]],
-	"splash": ["splash", ["I sloshed. I turned left, and it turned LATER.", "There's a tide in me. It's going OUT.", "Don't shake me."]],
+	"moo": ["moo", ["Moo.", "Excuse me. MOO. Excuse me.", "I looked at some grass. I looked at it like it was a menu."]],
+	"bubbles": ["pop", ["Bubbles. Out of the ears. That's new.", "I said a word, and it floated off. I'll need that word.", "Pop. That was a good thought, too."]],
+	"clunk": ["clunk", ["Clunk. That was my knee.", "Something's come loose. I'll find out what when I sit down.", "I need a quarter turn to the left. All of me."]],
+	"error": ["beep", ["NORB HAS STOPPED RESPONDING. ...I'm back.", "Forty percent. Forty percent. Forty one.", "Are you sure you want to walk? YES. No. Cancel."]],
+	"splash": ["splash", ["I sloshed. I turned left, and it turned later.", "There's a tide in me. It's going out.", "Don't shake me."]],
 	"echo": ["hoot", ["Hello. Hello. hello.", "I said it once. Said it once. It once.", "I'm not repeating myself. Repeating myself."]],
 	"ring": ["ring", ["Is anybody going to GET that? ...It's me.", "I'm ringing. I'll call me back.", "Leave a message. After the ring. I'm the ring."]],
 	"purr": ["purr", ["Prrrrr. Don't. Don't say ANYTHING.", "I saw a sunbeam. I got in it.", "Somebody scratched behind my ear. It was me."]],
-	"tall": ["whir", ["I can see on top of the fridge. From OUT here.", "Is it cold up there? It's cold up HERE."]],
-	"small": ["squeak", ["The curb's gotten ambitious.", "I'm still me. I'm just me from further AWAY."]],
+	"tall": ["whir", ["I can see on top of the fridge. From OUT here.", "Is it cold up there? It's cold up here."]],
+	"small": ["squeak", ["The curb's gotten ambitious.", "I'm still me. I'm just me from further away."]],
 	"green": ["hum", ["I'm lit. I'm actually lit. I'm a NIGHT LIGHT.", "A moth landed on me. We had a moment."]],
-	"float": ["whoosh", ["I'm not touching the ground. The ground hasn't NOTICED.", "If I sneeze, I'm in the next county."]]}
+	"float": ["whoosh", ["I'm not touching the ground. The ground hasn't noticed.", "If I sneeze, I'm in the next county."]]}
 ## [who, what they're after, how they put it, once they've had it]
 const WANTS := [
 	["Tammy", "courage", "I grew up behind the shoe counter at the lanes, hon. I'd give a week's tips to TASTE it again.", "That's it. That's lane four, on a Friday. I could tell you everybody's shoe size."],
-	["Hank", "queso", "I had a drink once, on a beach. It was green and gold, and it was crunchy at the end. I was so happy, I moved to the MIDDLE.", "There it is. There's the beach. I can hear the, the... that's the ice machine. Leave me with it."],
+	["Hank", "queso", "I had a drink once, on a beach. It was green and gold, and it was crunchy at the end. I was so happy, I moved to the middle.", "There it is. There's the beach. I can hear the, the... that's the ice machine. Leave me with it."],
 	["Lonesome Lou", "weekend", "You know Sunday night? When it's gone all flat, and there's one sad puff in the bowl? I'd DRINK that, son.", "Mm. Sunday, 9 PM. School in the morning. Beautiful."],
 	["Marjorie", "ledger", "I want something with a clip in it. Purple. Neat. I don't want to DISCUSS it.", "Acceptable. I'll take another. In triplicate."],
-	["Clarence", "feast", "I work every holiday, sir. The trains don't stop. I've often thought: if only one could have the whole dinner on the MOVE.", "My word. Turkey, gravy, and a row with my brother. All in one sip."],
-	["Doris", "diplomat", "All day long I say \"next\". I'd like something that'll help me say \"next\" NICELY.", "Oh, that's sour. Oh, that's sad. Oh, I feel WONDERFUL. NEXT, sweetheart!"],
-	["Ranger Peg", "bog", "I've looked at that lake for thirty years. I'd like to know what it's THINKING.", "Hm. It's thinking \"pickles\". I always said so."],
-	["Earl", "sink", "My wife made a thing with gravy, in the boat. It got wet. It was the best thing I ever ate. Never could say WHY.", "It's the lake. The lake was the secret. Fifty three years, and it was the LAKE."],
+	["Clarence", "feast", "I work every holiday, sir. The trains don't stop. I've often thought: if only one could have the whole dinner on the move.", "My word. Turkey, gravy, and a row with my brother. All in one sip."],
+	["Doris", "diplomat", "All day long I say \"next\". I'd like something that'll help me say \"next\" nicely.", "Oh, that's sour. Oh, that's sad. Oh, I feel wonderful. NEXT, sweetheart!"],
+	["Ranger Peg", "bog", "I've looked at that lake for thirty years. I'd like to know what it's thinking.", "Hm. It's thinking \"pickles\". I always said so."],
+	["Earl", "sink", "My wife made a thing with gravy, in the boat. It got wet. It was the best thing I ever ate. Never could say WHY.", "It's the lake. The lake was the secret. Fifty three years, and it was the lake."],
 ]
 
 
@@ -221,7 +221,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["browns"] = int(box().get("browns", 0)) + 1
 		Sound.play("groan", -6.0)
 		var near := RECIPES.any(func(q: Array) -> bool: return not sub("made").has(q[0]) and int(q[2] == pick[0]) + int(q[3] == pick[1]) + int(q[4] == pick[2]) == 2)
-		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again.", "I had such hopes for that. They were Brown.", "It's Brown. But it's TRYING.", "That's Brown, with a bit of an accent."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
+		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again.", "I had such hopes for that. They were Brown.", "It's Brown. But it's TRYING.", "That's Brown, with a bit of an accent."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no neighbors."]])
 		G.save()
 		return
 	var q := find(id)
@@ -239,9 +239,9 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["carry"] = id
 		g.ui.toast(q[1], "In a jar, in the coat. It's moving.", Color("ffb070"))
 	elif i == 0:
-		if rest > 0.0: g.bark("Not yet. The last one's still DECIDING.")
+		if rest > 0.0: g.bark("Not yet. The last one's still deciding.")
 		else: drink(g, id, score)
-	if made() == RECIPES.size() and first: await g.talk([["Norb", "That's the last one. That's the whole BOOK."], ["Norb", "They said I'd never amount to anything. I've amounted to THIRTY SIX things."]])
+	if made() == RECIPES.size() and first: await g.talk([["Norb", "That's the last one. That's the whole book."], ["Norb", "They said I'd never amount to anything. I've amounted to THIRTY SIX things."]])
 	G.save()
 
 
@@ -347,7 +347,7 @@ static func _offer(s: Story, q: Array) -> void:
 	var c := String(box().get("carry", ""))
 	sub("asked")[q[0]] = true
 	if c == "":
-		await g.talk([["Norb", "If you could drink ANYTHING. With lumps in."], [q[0], q[2]], ["Norb", "Say no more. Actually, no. That was exactly enough."]])
+		await g.talk([["Norb", "If you could drink anything. With lumps in."], [q[0], q[2]], ["Norb", "Say no more. Actually, no. That was exactly enough."]])
 		return
 	g.lock()
 	await g.say(q[0], q[2])
@@ -357,7 +357,7 @@ static func _offer(s: Story, q: Array) -> void:
 	if i != 0: return
 	Sound.play("fizz")
 	if c != q[1]:
-		await g.talk([[q[0], "...No. But it's very BRAVE."], ["Norb", "I'll take that back. It's still good. It's still MOVING."]])
+		await g.talk([[q[0], "...No. But it's very BRAVE."], ["Norb", "I'll take that back. It's still good. It's still moving."]])
 		return
 	box()["carry"] = ""
 	sub("fed")[q[0]] = true
@@ -473,7 +473,7 @@ class Mix extends Mini:
 			froth = maxf(0.0, froth - dt * 0.34)
 			if froth > 0.45 and froth < 0.45 + Blade.by(0.42, 0.3): shake += dt / 2.6
 			if froth >= 1.0:
-				said = "It got on the ceiling. The ceiling's DELICIOUS."
+				said = "It got on the ceiling. The ceiling's delicious."
 				Sound.play("splash")
 				good -= 0.35
 				finish()
@@ -490,7 +490,7 @@ class Mix extends Mini:
 	func poured() -> void:
 		var off := absf(level - marks[n])
 		good += clampf(1.0 - off / Blade.by(0.34, 0.24), 0.0, 1.0) / 3.0
-		said = ["Exactly right. I didn't even BREATHE.", "Close enough for a snack.", "That's a lot of that.", "That's a HINT of that."][0 if off < 0.04 else (1 if off < 0.12 else (2 if level > marks[n] else 3))]
+		said = ["Exactly right. I didn't even breathe.", "Close enough for a snack.", "That's a lot of that.", "That's a HINT of that."][0 if off < 0.04 else (1 if off < 0.12 else (2 if level > marks[n] else 3))]
 		Sound.play("good" if off < 0.12 else "bonk", -6.0)
 		pours.append(minf(level, 1.0))
 		level = 0.0
@@ -560,7 +560,7 @@ class Mix extends Mini:
 		if Snacks.has(shelf(c)[i]):
 			at_[c] = i
 			said = shelf(c)[i][4]
-		else: said = "It's out there. In a town that doesn't know what it's HOLDING."
+		else: said = "It's out there. In a town that doesn't know what it's holding."
 
 	func _draw() -> void:
 		frame("THE SNACK LABORATORY", ["%s: choose. [%s] [%s]: the book. %s: mix it. %s: leave it" % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")], "%s: hold to pour, let go at the line. %s: leave it" % [Controls.key("use"), Controls.key("back")], "Left, right, left, right. Not too hard.", ""][stage_])
@@ -588,7 +588,7 @@ class Mix extends Mini:
 		var at := b.position + Vector2(26, 36)
 		text(at, "Recipes: %d of %d" % [Snacks.made(), Snacks.RECIPES.size()], 22, Color("8a2f2a"), Kit.bold)
 		if page < 0:
-			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "I wrote these in my SLEEP.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
+			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "I wrote these in my sleep.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
 			return
 		var q := entry()
 		var known := Snacks.sub("made").has(q[0])

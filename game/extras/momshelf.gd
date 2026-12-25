@@ -18,35 +18,35 @@ const THINGS := {
 	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see ANYBODY."],
 	"sd_spare": ["A Grape", "This is the old one. He asked me to keep it, so he can compare.", "It's the CONTROL grape."],
 	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
-	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in FIRST. That's all I can say."],
+	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in first. That's all I can say."],
 	"sd_sender": ["A Canceled Stamp", "He says it's been proved that he isn't him. I told him to eat something.", "I had to be SURE."],
-	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a PERMIT."],
+	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a permit."],
 	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
-	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
+	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever seen."],
 	"sd_slips": ["An Inspection Slip", "\"LEAN: FINE. WOBBLE: FINE. ATTITUDE:\" They'd left it blank, so I filled it in.", "What did you PUT?"],
 	"sd_acre": ["A Cocktail Umbrella", "He came home with a tan on one side. He says he was standing in for somebody.", "I was standing in for ME."],
 	"sd_awake": ["A Rubber Band", "It was in his cuff. It goes twang. I've only done it the once, and somebody on Syrup Street did it back.", "It's STARTING again."],
-	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't NEED it. It was in the way."],
+	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't need it. It was in the way."],
 	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
 	"sd_whoever": ["A Pressed Flower", "I asked him who it was for. He said, \"Whoever.\" So I'm having it.", "...That's how it WORKS."],
-	"sd_hour": ["A Detention Slip", "Let out of seventh grade at last. I told everybody at bingo.", "Twenty two years. With good BEHAVIOR."],
+	"sd_hour": ["A Detention Slip", "Let out of seventh grade at last. I told everybody at bingo.", "Twenty two years. With good behavior."],
 	"sd_dog": ["A Visitor's Badge", "It says COLONEL. He signed for a dog, with his full name.", "It was a FORMAL visit."],
-	"sd_stood": ["A Tiny Yellow Umbrella", "I've got four hundred pictures of Norbert. He's blinking in every one.", "I wasn't BLINKING. I was being careful."],
-	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been ANYTHING."],
-	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it IS."],
-	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever WROTE. He knew it was cold."],
-	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her LIFE. ...She underlined it."],
+	"sd_stood": ["A Tiny Yellow Umbrella", "I've got four hundred pictures of Norbert. He's blinking in every one.", "I wasn't blinking. I was being careful."],
+	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been anything."],
+	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it is."],
+	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever wrote. He knew it was cold."],
+	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
 }
-const MINE := ["MOTHER. Found upstairs. Do not move her. She's DUSTING.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never SAID."]
+const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
 
 ## What the two of them have to say about it: how many there are on it by then, and the words. Each once.
 const TALK := [
-	[1, [["Norb", "You went through my POCKETS."], ["Mom", "I go through everybody's pockets, hon. It's only you."]]],
-	[5, [["Mom", "I dust that shelf every morning."], ["Norb", "You'll smudge the PRINTS."], ["Mom", "They're all yours, sweetie."]]],
+	[1, [["Norb", "You went through my pockets."], ["Mom", "I go through everybody's pockets, hon. It's only you."]]],
+	[5, [["Mom", "I dust that shelf every morning."], ["Norb", "You'll smudge the prints."], ["Mom", "They're all yours, sweetie."]]],
 	[10, [["Mom", "Barb came by to see it."], ["Norb", "It's CLASSIFIED, Mother."], ["Mom", "She stayed two hours. She'd like to know what the onion's for."], ["Norb", "...So would everybody."]]],
 	[16, [["Norb", "Why's there a SOCK on it?"], ["Mom", "I thought that was yours."], ["Norb", "I thought it was YOURS."], ["Mom", "..."], ["Mom", "Well, it's dry now."]]],
-	[99, [["Mom", "I read my card."], ["Norb", "It's only for the RECORD."], ["Mom", "I know, hon. I've had it laminated."]]]]
+	[99, [["Mom", "I read my card."], ["Norb", "It's only for the record."], ["Mom", "I know, hon. I've had it laminated."]]]]
 
 
 static func box() -> Dictionary: return Extras.box("momshelf")
@@ -113,7 +113,7 @@ static func use(s: Story, id: String) -> bool:
 		g.lock()
 		await g.talk([["Norb", "That's my EVIDENCE. That was in my COAT."],
 			["Norb", "There's a card. \"This was going through the WASH, hon.\""],
-			["Norb", "You can't just move EVIDENCE, Mother. There's a chain of CUSTODY."],
+			["Norb", "You can't just move EVIDENCE, Mother. There's a chain of custody."],
 			["Norb", "...There's something on the back of the card."],
 			["Norb", "\"And now there's a shelf.\""]])
 		g.loose()
@@ -128,7 +128,7 @@ static func use(s: Story, id: String) -> bool:
 static func _mine(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "It's FULL. There's one of everything."], ["Norb", "There's a card left over. It's BLANK. She's put a pen by it."], ["Norb", "She wants ME to do one. What haven't we got? What's MISSING?"], ["Norb", "...Oh."]])
+	await g.talk([["Norb", "It's full. There's one of everything."], ["Norb", "There's a card left over. It's blank. She's put a pen by it."], ["Norb", "She wants ME to do one. What haven't we got? What's missing?"], ["Norb", "...Oh."]])
 	var i: int = 0 if g.robot else await g.ask(ASK)
 	box()["mine"] = i + 1
 	Sound.play("paper")

@@ -97,24 +97,24 @@ const FRONTS := {"shop:hw": "HARDWARE", "shop:do": "DONUTS", "shop:vi": "VIDEO",
 const STANDING := {"elementary": "SCHOOL", "city_hall": "CITY HALL", "grocery": "GROCERIES", "lodge": "LODGE", "storage": "STORAGE", "hospital": "HOSPITAL", "courthouse": "COURTHOUSE", "jail": "JAIL", "fire": "FIRE", "community": "COMMUNITY CENTER",
 	"senior": "SENIORS", "buses": "BUSES", "motel": "MOTEL", "high": "HIGH SCHOOL", "church": "CHURCH", "factory": "WORKS", "old_works": "PUDDING", "middle": "SCHOOL", "preschool": "PRESCHOOL", "power": "POWER", "water": "WATER", "factory2": "WORKS", "radio": "RADIO"}
 const SIGNS := {
-	"b": ["\"BISCUIT STREET.\" Six doors and a hedge. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
-	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by ONE.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
-	"n": ["\"NOODLE STREET.\" It's the straightest one we've got. Nobody's going to TALK about that.", "Noodle Street's got two ends. I've checked. I had to do it TWICE."],
-	"p": ["\"PICKLE STREET.\" I can't walk down it without getting hungry. I can't walk down ANYTHING without getting hungry.", "It used to be Cucumber Street. They left it too LONG."],
-	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
-	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
-	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. Either there was a sale, or there was a MEETING."],
-	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
+	"b": ["\"BISCUIT STREET.\" Six doors and a hedge. I've got a pin for every one of them. I need more pins.", "It's called Biscuit Street because of Mr. Biscuit. He sold shoes."],
+	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by one.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
+	"n": ["\"NOODLE STREET.\" It's the straightest one we've got. Nobody's going to TALK about that.", "Noodle Street's got two ends. I've stood at both of them. I liked the first one."],
+	"p": ["\"PICKLE STREET.\" I can't walk down it without getting hungry. I can't walk down ANYTHING without getting hungry.", "It used to be Cucumber Street. They left it too long."],
+	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody knew."],
+	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about that.", "It was going to be Margarine Street. There was a lawsuit."],
+	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the name.", "Six people on Syrup Street have the same doormat. SIX. Either there was a sale, or there was a meeting."],
+	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a day. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
-	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
-	"farm": ["\"FARM LANE.\" The farm's the other way. It's named for what you've MISSED.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
-	"g": ["It's still Gravy Boulevard. It goes on. Gravy DOES.", "This end of it doesn't have a town in it. It's just got people."],
-	"ladle": ["\"LADLE LANE.\" It's like Spoon Lane. But for more PEOPLE.", "Spoon, fork, ladle. There's no knife. I asked. They changed the SUBJECT."],
-	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
-	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
+	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" A dog chased me down it once. We were both worn out by the end. We shook hands."],
+	"farm": ["\"FARM LANE.\" The farm's the other way. It's named for what you've missed.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
+	"g": ["It's still Gravy Boulevard. It goes on. Gravy does.", "This end of it doesn't have a town in it. It's just got people."],
+	"ladle": ["\"LADLE LANE.\" It's like Spoon Lane. But for more PEOPLE.", "Spoon, fork, ladle. There's no knife. I asked. They changed the subject."],
+	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just numbers.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
+	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough surface. Somebody was very pleased with that."],
 	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
 	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned around at the bowling.", "\"SPOON LANE.\" It stirs."],
-	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
+	"fork": ["\"FORK LANE.\" There's no fork in it. It goes dead straight. That's a knife.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
 
 
@@ -197,7 +197,7 @@ static func _front(p: Place, id: String, r: Rect2i, words: String) -> void:
 	for x in range(r.position.x + 1, r.end.x - 2, 4):
 		if absi(x + 1 - mid) > 1: windows.append([x, r.end.y, 0, 2])
 	Closed.building(p, "st_" + id, r, {"c": ["8a6a5a", "6a7a7a", "9a8a6a", "7a5a4a", "8a8f94"][n % 5], "p": 2 if n % 3 else 9, "rc": "4a4448", "roof": "flat", "windows": windows,
-		"doors": [[mid, r.end.y, 0, "st_door_" + id, {"name": words.capitalize(), "c": ["6a3a32", "3a5a4a", "3a4a6a"][n / 5 % 3], "says": ["Shut. There's somebody in there. I can hear them being QUIET.", "It says \"BACK SOON.\" It doesn't say whose BACK."]}]]})
+		"doors": [[mid, r.end.y, 0, "st_door_" + id, {"name": words.capitalize(), "c": ["6a3a32", "3a5a4a", "3a4a6a"][n / 5 % 3], "says": ["Shut. There's somebody in there. I can hear them being quiet.", "It says \"BACK SOON.\" It doesn't say whose BACK."]}]]})
 	p.put("board", mid + 0.5, r.end.y + 0.1, 0, {"t": words, "w": minf(r.size.x - 1.0, 1.6 + words.length() * 0.42), "c": "2f3a3a", "tc": "f0e6c8", "px": 0.36}, {"free": true})
 
 

@@ -19,25 +19,25 @@ const LOOKS := {
 	NEIL: {"skin": "e8c4ac", "hair": "8a7a68", "hair_style": "ring", "top": "7a8a6a", "legs": "6a5f50", "tie": "5a4a3a", "glasses": "6a6a70", "belly": 0.25, "tall": 0.97},
 	MAUREEN: {"skin": "a87858", "hair": "3a2a24", "hair_style": "short", "top": "3a7a8a", "legs": "2a2a34", "lanyard": "f0c040", "glasses": "c84a5a", "belly": 0.3, "tall": 0.95},
 }
-const MEDALS := {"tookme": ["Not The Only One", "There's five of us. There's CAKE. I've been doing this on my OWN.", "Find out who's making it up, on a Tuesday."]}
+const MEDALS := {"tookme": ["Not The Only One", "There's five of us. There's cake. I've been doing this on my own.", "Find out who's making it up, on a Tuesday."]}
 ## What they make of things, when he's one of them (see Story.other)
-const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been BIGGER.", "They had one of those. They had one of everything.", "Now that I think about it, there might've been two of them.", "I've told people about that. They always ask about the wrong part.", "It was just like that. Or it was at my cousin's house.", "I meant to ask somebody about that at the time.", "That was nice. I'd forgotten that."]
+const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been bigger.", "They had one of those. They had one of everything.", "Now that I think about it, there might've been two of them.", "I've told people about that. They always ask about the wrong part.", "It was just like that. Or it was at my cousin's house.", "I meant to ask somebody about that at the time.", "That was nice. I'd forgotten that."]
 const ACTUALLYS := ["I don't like to go on.", "Anyway. Where was I?", "I told my sister this one. She put the phone down."]
 const HINTS := {}
 const FILES := "I didn't keep notes. I just REMEMBER it."
 
 const CASES := [
-	{"id": "tookme", "from": 4, "sticker": "saucer", "title": "They Took Me Too", "lead": "There's a poster up at the library. \"HAVE YOU BEEN TAKEN?\" It's got a phone number, and a drawing of a CAKE. There's more of us. Or it's a TRAP.",
+	{"id": "tookme", "from": 4, "sticker": "saucer", "title": "They Took Me Too", "lead": "There's a poster up at the library. \"HAVE YOU BEEN TAKEN?\" It's got a phone number, and a drawing of a cake. There's more of us. Or it's a trap.",
 		"post": ["TUESDAY GROUP LOSES A MEMBER", "He missed the dishes", "A discussion group that meets on Tuesdays reported a bright light, a breeze, and one empty chair. The chair was filled again by nine. There is a waiting list for the chair."],
 		"stops": [
 			{"at": "@Ms. Quill", "place": "pudding", "hint": "The poster's in the library, on Maple Street. Ask Ms. Quill who put it up.", "talk": [["Norb", "Ms. Quill. \"HAVE YOU BEEN TAKEN?\" WHO wants to know?"], ["Ms. Quill", "They meet in the reading annex. On Tuesdays. They're very quiet, and they wipe down the table."], ["Norb", "How many ARE there?"], ["Ms. Quill", "Four. They always put out five chairs."], ["Norb", "...Who's the fifth chair for?"], ["Ms. Quill", "I've had a poster up for six years, Mr. Plunkett. You've looked at it four hundred times. You kept telling me the FONT was wrong."]], "story": "tt_meet"}],
 		"at": "@Ms. Quill", "place": "pudding", "hint": "Tell Ms. Quill what goes on in her annex.", "talk": [["Ms. Quill", "There was a light. I've had to reshelve Geography. What do they DO in there?"]],
-		"q": ["They're BAIT. The cake's bait too", "They swap stories, and nobody checks", "They keep a chair for whoever needs one"], "right": 2,
+		"q": ["They're bait. The cake's bait too", "They swap stories, and nobody checks", "They keep a chair for whoever needs one"], "right": 2,
 		"wrong": ["I've had the cake. It's lemon. Nobody'd waste it.", "Somebody checked. I heard you, through the wall. For quite some time.", ""],
-		"after": [["Ms. Quill", "And did he? The one who was making it up?"], ["Norb", "He needed one more than ANYBODY."], ["Ms. Quill", "..."], ["Ms. Quill", "I'll leave the poster up, then."], ["Norb", "The font IS wrong."], ["Ms. Quill", "Goodnight, Mr. Plunkett."]],
+		"after": [["Ms. Quill", "And did he? The one who was making it up?"], ["Norb", "He needed one more than anybody."], ["Ms. Quill", "..."], ["Ms. Quill", "I'll leave the poster up, then."], ["Norb", "The font IS wrong."], ["Ms. Quill", "Goodnight, Mr. Plunkett."]],
 		"truth": "Four people, five chairs, and a lemon cake. One of them was making it up. Then they came and took him. He's INSUFFERABLE now.", "end": "There are six chairs out on Tuesdays now. They only need five."},
 ]
-const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a FLOOR."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got BOOTS."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect COVER."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a cookie he isn't EATING."]]
+const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a floor."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got boots."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect cover."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a cookie he isn't eating."]]
 
 
 static func steps(s_: Story) -> Array: return TookToo.new(s_)._steps()
@@ -127,7 +127,7 @@ func _next(list: Array) -> String: return Suspect.next_of(list)
 
 
 func _others() -> Dictionary:
-	return {"tt_chair": func() -> void: g.bark("That's my chair. It's been my chair for six YEARS. Nobody SAID.")}
+	return {"tt_chair": func() -> void: g.bark("That's my chair. It's been my chair for six years. Nobody said.")}
 
 
 func _steps() -> Array:
@@ -135,7 +135,7 @@ func _steps() -> Array:
 	for q: Array in TELL: on_who[q[0]] = _floor.bind(q)
 	on_who["tt_board"] = _accuse
 	return [
-	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. I've been around it TWICE.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
+	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. I've been around it twice.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
 		"cast": func() -> void: _circle(),
 		"run": func() -> void:
 			g.lock()
@@ -144,7 +144,7 @@ func _steps() -> Array:
 			await say(MAUREEN, "Come in, love, come in! We don't bite. That was somebody else's story.")
 			g.hush()
 			g.loose(),
-		"on": {"tt_chair": _meet, "@" + PRIS: func() -> void: await talk([[PRIS, "Sit by me, dear. I've got mints."]]), "@" + RON: func() -> void: await talk([[RON, "Evening."]]), "@" + NEIL: func() -> void: await talk([[NEIL, "Hello. I'm Neil. I've been taken. By aliens."], ["Norb", "...Right. That's what it's FOR."], [NEIL, "Yes."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Take a chair! Well. Take THE chair."]])}},
+		"on": {"tt_chair": _meet, "@" + PRIS: func() -> void: await talk([[PRIS, "Sit by me, dear. I've got mints."]]), "@" + RON: func() -> void: await talk([[RON, "Evening."]]), "@" + NEIL: func() -> void: await talk([[NEIL, "Hello. I'm Neil. I've been taken. By aliens."], ["Norb", "...Right. That's what it's for."], [NEIL, "Yes."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Take a chair! Well. Take THE chair."]])}},
 
 	{"id": "tt_pearl", "hero": PRIS, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 0.0, "hour": 14.0, "title": ["WHAT PEARL REMEMBERS", "A Lovely Break"], "goal": "Hand in your towel", "sub": "Fourth trip. You get to know the staff.", "goals": [["tt_p_towel", "Hand in your towel", "To the nice young man with the lanyard. He's in the corridor.", "@Plorb"], ["tt_p_book", "Sign the guest book", "It's a clipboard. They're not very good at stationery.", "tt_book"], ["tt_p_quoits", "Play a round of ring toss", "He says it's not on the schedule. He says that every time.", "tt_ring"]],
 		"need": ["tt_p_towel", "tt_p_book", "tt_p_quoits"], "at": func() -> String: return _next([["tt_p_towel", "", "", "@Plorb"], ["tt_p_book", "", "", "tt_book"], ["tt_p_quoits", "", "", "tt_ring"]]),
@@ -167,7 +167,7 @@ func _steps() -> Array:
 			g.loose(),
 		"on": {"@Guard": _brakelight, "tt_truck": _back_out}},
 
-	{"id": "tt_neil", "hero": NEIL, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 90.0, "hour": 3.0, "title": ["WHAT NEIL REMEMBERS", "Definitely Aliens"], "goal": "Remember what happened next", "sub": "Along the corridor. It'll come to me. It was definitely ALIENS.", "at": _next_blank, "need": ["tt_n3"], "cast": _invent, "verbs": {"tt_blank0": "Remember", "tt_blank1": "Remember", "tt_blank2": "Remember"},
+	{"id": "tt_neil", "hero": NEIL, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 90.0, "hour": 3.0, "title": ["WHAT NEIL REMEMBERS", "Definitely Aliens"], "goal": "Remember what happened next", "sub": "Along the corridor. It'll come to me. It was definitely aliens.", "at": _next_blank, "need": ["tt_n3"], "cast": _invent, "verbs": {"tt_blank0": "Remember", "tt_blank1": "Remember", "tt_blank2": "Remember"},
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
@@ -190,8 +190,8 @@ func _steps() -> Array:
 			await say(MAUREEN, "Thank you, Neil. That was very... there was a lot of it. Shall we break for coffee?")
 			await say("Norb", "Somebody's put a note under my cup.")
 			await say("Norb", "\"ONE OF US IS MAKING IT UP.\"")
-			await say("Norb", "I KNEW it. I don't know who. I've been taken FOUR times. I know that ship. I know what they'd all have SEEN.")
-			await say("Norb", "They'd have seen the FLOOR.")
+			await say("Norb", "I KNEW it. I don't know who. I've been taken four times. I know that ship. I know what they'd all have seen.")
+			await say("Norb", "They'd have seen the floor.")
 			g.hush()
 			g.loose(),
 		"on": on_who},
@@ -249,7 +249,7 @@ func _towel() -> void:
 	if G.did("tt_p_towel"):
 		await talk([["Plorb", "Please go back to your cell, Pearl."], [PRIS, "After the ring toss, dear."]])
 		return
-	await talk([[PRIS, "Here you are, Plorb. I've folded it."], ["Plorb", "This is not a towel. This is the sheet from the examination table."], [PRIS, "It's very absorbent."], ["Plorb", "Pearl. You are our CAPTIVE. We have talked about this."], [PRIS, "I know, dear. And is it the fish tonight?"],
+	await talk([[PRIS, "Here you are, Plorb. I've folded it."], ["Plorb", "This is not a towel. This is the sheet from the examination table."], [PRIS, "It's very absorbent."], ["Plorb", "Pearl. You are our captive. We have talked about this."], [PRIS, "I know, dear. And is it the fish tonight?"],
 		["Plorb", "..."], ["Plorb", "It is the fish."], [PRIS, "Lovely. I'll be down at seven."]])
 	Sound.play("item")
 	s.done("tt_p_towel")
@@ -272,7 +272,7 @@ func _quoits() -> void:
 		return
 	await talk([[PRIS, "Now. I've brought my own rings. Who's going to be the post?"], ["Plorb", "No. Pearl. No. Not AGAIN."], [PRIS, "Stand up straight, dear. Both eyes."]])
 	var sc := await g.play(Quoits.new())
-	await talk([["Plorb", "That was all of them. How was that ALL of them?" if sc > 0.75 else "One of those went down my LANYARD."], [PRIS, "And you didn't blink once! You're getting so good."], ["Plorb", "..."], ["Plorb", "Same time in the spring?"], [PRIS, "I'll bring fudge."]])
+	await talk([["Plorb", "That was all of them. How was that ALL of them?" if sc > 0.75 else "One of those went down my lanyard."], [PRIS, "And you didn't blink once! You're getting so good."], ["Plorb", "..."], ["Plorb", "Same time in the spring?"], [PRIS, "I'll bring fudge."]])
 	s.done("tt_p_quoits")
 
 
@@ -385,7 +385,7 @@ func _floor(q: Array) -> void:
 func _accuse() -> void:
 	for q: Array in TELL:
 		if not G.did("tt_f_" + q[1]):
-			g.bark("Not yet. I don't have everybody's FLOOR.")
+			g.bark("Not yet. I don't have everybody's floor.")
 			return
 	g.lock()
 	await say("Norb", "Ladies. Gentlemen. One of you has never been on that ship.")
@@ -395,9 +395,9 @@ func _accuse() -> void:
 		if i == 3: break
 		await talk([[[PRIS, "Me, dear? I've got a loyalty card."], [null, "item"], ["Norb", "...It's got ten STAMPS on it."]], [[RON, "I've got a photo. Me and the fella. He's got one of the big ones."], ["Norb", "That's... that's a very nice photo."]], [[MAUREEN, "I've still got the leaflet, love. \"SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "I've got the same LEAFLET."]]][i])
 		g.lock()
-		await say("Norb", "All right. Not them. Who had the wrong FLOOR?")
+		await say("Norb", "All right. Not them. Who had the wrong floor?")
 		g.loose()
-	await talk([["Norb", "It's NEIL! There's no grille! There's no STEAM! It's CARPET! It's plum, wall to wall, and there's never been a LASER in the..."], [NEIL, "..."], ["Norb", "..."], [NEIL, "No. No, that's right."], [NEIL, "Excuse me."]])
+	await talk([["Norb", "It's NEIL! There's no grille! There's no STEAM! It's CARPET! It's plum, wall to wall, and there's never been a laser in the..."], [NEIL, "..."], ["Norb", "..."], [NEIL, "No. No, that's right."], [NEIL, "Excuse me."]])
 	await g.ui.fade(1.0, 0.4)
 	g.place.drop(NEIL)
 	Sound.play("door")
@@ -414,12 +414,12 @@ func _outside() -> void:
 	g.norb.pose = "sit"
 	g.place.enter(g.norb.position)
 	g.stage.want_zoom = 6.8
-	await talk([["Norb", "You left your coat."], [NEIL, "Thank you."], ["Norb", "..."], ["Norb", "WHY, though? Who'd make up being TAKEN? People cross the ROAD."],
+	await talk([["Norb", "You left your coat."], [NEIL, "Thank you."], ["Norb", "..."], ["Norb", "WHY, though? Who'd make up being taken? People cross the road."],
 		[NEIL, "I'd moved here in the March. I didn't know anybody. I'd been twenty two years at the carpet warehouse, and they gave me a clock. And it was somebody else's name on the clock."], [NEIL, "And I was in the library, for the heating. And there was this poster. \"HAVE YOU BEEN TAKEN?\""], [NEIL, "And I thought, \"...For GRANTED. Yes. I have.\""], ["Norb", "..."],
-		[NEIL, "So I came along. And everybody was very kind. And there was cake. And then Ron said about the beam."], [NEIL, "And by then I'd had the CAKE."], ["Norb", "How long ago was that?"], [NEIL, "Six years."],
-		["Norb", "You worked at a CARPET warehouse. And you said the floor was METAL."], [NEIL, "I know. I thought, \"Don't say carpet, Neil. You always talk about carpet.\""], ["Norb", "...The note. Under my cup. That's YOUR writing."], [NEIL, "I'm no good at saying things. I thought, if somebody clever came, they could say it for me."]])
+		[NEIL, "So I came along. And everybody was very kind. And there was cake. And then Ron said about the beam."], [NEIL, "And by then I'd had the cake."], ["Norb", "How long ago was that?"], [NEIL, "Six years."],
+		["Norb", "You worked at a CARPET warehouse. And you said the floor was metal."], [NEIL, "I know. I thought, \"Don't say carpet, Neil. You always talk about carpet.\""], ["Norb", "...The note. Under my cup. That's YOUR writing."], [NEIL, "I'm no good at saying things. I thought, if somebody clever came, they could say it for me."]])
 	var i := await pick("tt_neil", ["\"You can have one of MINE.\"", "\"Come back in. Say it like you just said it to me.\"", "\"I made up a girlfriend once. She was from CANADA.\""])
-	await talk([[["Norb", "I've had four. I don't need them all. You can have the second one. It's mostly trust falls."], [NEIL, "I couldn't."], ["Norb", "It's got a sandwich in it."], [NEIL, "..."], [NEIL, "Nobody's ever offered me HALF of something. But I think I'd better just be Neil."]], [[NEIL, "They'll want the chair back."], ["Norb", "There's always been five chairs. There was only ever four of you."], ["Norb", "I don't think they COUNT them, Neil."]], [[NEIL, "What happened?"], ["Norb", "I had to do her Christmas cards. For three YEARS."], [NEIL, "..."], [NEIL, "Did she get any back?"], ["Norb", "Mom sent her a scarf."]]][i])
+	await talk([[["Norb", "I've had four. I don't need them all. You can have the second one. It's mostly trust falls."], [NEIL, "I couldn't."], ["Norb", "It's got a sandwich in it."], [NEIL, "..."], [NEIL, "Nobody's ever offered me HALF of something. But I think I'd better just be Neil."]], [[NEIL, "They'll want the chair back."], ["Norb", "There's always been five chairs. There was only ever four of you."], ["Norb", "I don't think they COUNT them, Neil."]], [[NEIL, "What happened?"], ["Norb", "I had to do her Christmas cards. For three years."], [NEIL, "..."], [NEIL, "Did she get any back?"], ["Norb", "Mom sent her a scarf."]]][i])
 	await talk([["Norb", "Come on. It's cold. There's half a cake."], [null, "door"]])
 	await g.ui.fade(1.0, 0.7)
 	g.norb.pose = "stand"
@@ -435,13 +435,13 @@ func _ending() -> void:
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.8)
 	await talk([[NEIL, "My name's Neil. I haven't been taken. I've never been taken anywhere. I'd just like to come on Tuesdays."], [MAUREEN, "..."], [RON, "..."], [RON, "I don't like cake."], [MAUREEN, "RON?"], [RON, "Six years. I've been putting it in my pocket. I didn't want to say."],
-		[PRIS, "Well, if we're all doing it. I honestly thought it was a CRUISE, dear. Till about the seventh one."], [MAUREEN, "Mine was four minutes. In 1994. I've run this group ever since, on FOUR MINUTES."], [MAUREEN, "I looked at the floor. The most amazing thing that ever happened to anybody, and I looked at the FLOOR."],
+		[PRIS, "Well, if we're all doing it. I honestly thought it was a CRUISE, dear. Till about the seventh one."], [MAUREEN, "Mine was four minutes. In 1994. I've run this group ever since, on four minutes."], [MAUREEN, "I looked at the floor. The most amazing thing that ever happened to anybody, and I looked at the floor."],
 		["Norb", "It's a really good floor, Mo."], [MAUREEN, "...It is, isn't it?"], [MAUREEN, "Hello, Neil."], [RON, "Hello, Neil."], [PRIS, "Hello, dear."], ["Norb", "Hello, Neil."], [NEIL, "..."], [NEIL, "Hello."]])
 	g.stage.shake = 0.5
 	Sound.play("hum")
 	g._hover(Vector3(8.5, 8.0, 5.0))
 	await g.wait(1.4)
-	await talk([[RON, "Whose is that?"], [PRIS, "It's not mine. I'm the spring."], ["Norb", "It's not mine. I'd have been PATTED DOWN by now."], ["Loudspeaker", "GOOD EVENING. WE HAVE A SPACE. IS THERE A... NEIL?"], [NEIL, "..."], [NEIL, "They said my NAME."], [MAUREEN, "Well, go ON, love!"], ["Norb", "Neil! Look at the FLOOR!"]])
+	await talk([[RON, "Whose is that?"], [PRIS, "It's not mine. I'm the spring."], ["Norb", "It's not mine. I'd have been PATTED DOWN by now."], ["Loudspeaker", "GOOD EVENING. WE HAVE A SPACE. IS THERE A... NEIL?"], [NEIL, "..."], [NEIL, "They said my name."], [MAUREEN, "Well, go ON, love!"], ["Norb", "Neil! Look at the FLOOR!"]])
 
 	var n: Person = g.place.folk[NEIL]
 	n.pose = "cheer"
@@ -590,7 +590,7 @@ class Reverse extends Mini:
 		if at.x < 26.0: end(clampf(1.0 - bumps * 0.12, 0.25, 1.0), 1.0)
 
 	func _draw() -> void:
-		frame("MIND THE CAPTAIN'S", "%s or down to reverse. Steering's BACKWARDS." % Controls.key("use"))
+		frame("MIND THE CAPTAIN'S", "%s or down to reverse. Steering's backwards." % Controls.key("use"))
 		var o_ := area.position + Vector2(20, 60)
 		draw_rect(Rect2(o_, Vector2(840, 420)), Color("5a566e"))
 		for i in 9: draw_line(o_ + Vector2(0, i * 52), o_ + Vector2(840, i * 52), Color(1, 1, 1, 0.04), 2)

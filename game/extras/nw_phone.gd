@@ -7,15 +7,15 @@ extends NwShift
 const TOWN := ["MOM", "SHERIFF", "WANDA", "MS. QUILL", "GUS", "DOT", "MRS. HENDERSHOT", "GARY", "WPUD RADIO", "THE LANES", "STEVE", "BRAD"]
 ## who wants, what they say, who that is
 const CALLS := [
-	["Gus", "Evening. I've got a cow that's read a book, and I want to know when it's DUE.", "MS. QUILL"],
+	["Gus", "Evening. I've got a cow that's read a book, and I want to know when it's due.", "MS. QUILL"],
 	["Dot", "Somebody's drove off without paying. Get me the fella with the hat and the bad knee.", "SHERIFF"],
 	["Sheriff Buckley", "I'm hungry, and it's late. Who's got a grill, and a kind heart?", "WANDA"],
-	["Some Kid", "I need to know if it's going to snow. Get me the man with the ACCORDION.", "WPUD RADIO"],
+	["Some Kid", "I need to know if it's going to snow. Get me the man with the accordion.", "WPUD RADIO"],
 	["Wanda", "I'm out of milk, hon. Who's open? It'll have a pump outside.", "DOT"],
 	["Gary", "THERE'S A GNOME IN MY FOOD COURT. I THINK I KNOW WHOSE.", "MRS. HENDERSHOT"],
 	["Lady With A Leash", "She won't settle. She likes the sound of a dead mall. Is he on his rounds?", "GARY"],
 	["Ms. Quill", "Somebody's returned a book with a bowling shoe in it. A nine and a half.", "THE LANES"],
-	["Mrs. Hendershot", "There's a man mowing. It's the middle of the NIGHT. He's waving. Put me through, I'll tell him MYSELF.", "STEVE"],
+	["Mrs. Hendershot", "There's a man mowing. It's the middle of the night. He's waving. Put me through, I'll tell him MYSELF.", "STEVE"],
 	["Regular Steve", "GOOD EVENING. I WISH TO SPEAK TO THE LARGE ANIMAL MAN.", "GUS"],
 	["Kiran", "Yo, get me the guy who says it's all fake. He owes me for a pizza.", "BRAD"],
 	["Jogging Man", "Can't stop! I'm at a phone booth! I'm going AROUND it! Get me whoever does the casserole!", "MOM"],
@@ -23,12 +23,12 @@ const CALLS := [
 	["One Peterson", "We've got two balls stuck up the same thumb. His thumb. Who do we ask?", "THE LANES"],
 	["Wanda", "Tell that boy on the radio he's played the same tune since supper.", "WPUD RADIO"],
 	["Mom", "Hello, hon. I want the lady who does the hedges. Don't tell my son I'm up.", "MRS. HENDERSHOT"],
-	["Dot", "Hon, I've got a truth hunter filming my hot dogs. Can you call him, and tell him to hunt somewhere ELSE?", "BRAD"],
+	["Dot", "Hon, I've got a truth hunter filming my hot dogs. Can you call him, and tell him to hunt somewhere else?", "BRAD"],
 	["Gus", "Somebody's been standing in my field, being polite. Tall fella. Ask him if he wants a blanket.", "STEVE"],
-	["Bev", "I need gas, hon, and I need somebody to tell me what state it's IN.", "DOT"],
+	["Bev", "I need gas, hon, and I need somebody to tell me what state it's in.", "DOT"],
 	["Mr. Hobb", "I'd like something hot brought up. She used to send out. It had a comet on the bag.", "WANDA"],
 	["Lonesome Lou", "I've lost my keys. I last had them in a food court. In 1994.", "GARY"],
-	["Mrs. Hendershot", "I want to report a CRIME. It's a hedge. It's been LOOKED at.", "SHERIFF"],
+	["Mrs. Hendershot", "I want to report a crime. It's a hedge. It's been LOOKED at.", "SHERIFF"],
 	["Paperboy", "I threw one, and something ate it. It mooed.", "GUS"],
 	["Town Mime", "...", "MS. QUILL"]]
 const NUMBERS := ["", "one", "two", "three", "four", "five", "six", "seven", "eight"]
@@ -44,7 +44,7 @@ static func pick(from: Array, n: int) -> Array:
 
 
 func began() -> void:
-	await say([["Norb", "It's a switchboard. It's got everybody in town on it. I could listen to ANYONE."], ["Norb", "...I've waited my whole life for this, and I'm being PAID."], ["Norb", "There's a voice, too. It's coming through the wall. It's very calm."], ["Opal", "\"At the tone, the time will be. Twelve. Fourteen. And ten seconds.\""], ["Norb", "It's the speaking clock. It's a machine. I've argued with it."]] if not again else [["Opal", "\"At the tone, baby, the time will be work.\""], ["Norb", "Evening, Opal."]])
+	await say([["Norb", "It's a switchboard. It's got everybody in town on it. I could listen to anyone."], ["Norb", "...I've waited my whole life for this, and I'm being paid."], ["Norb", "There's a voice, too. It's coming through the wall. It's very calm."], ["Opal", "\"At the tone, the time will be. Twelve. Fourteen. And ten seconds.\""], ["Norb", "It's the speaking clock. It's a machine. I've argued with it."]] if not again else [["Opal", "\"At the tone, baby, the time will be work.\""], ["Norb", "Evening, Opal."]])
 
 
 func word(id: String) -> String:
@@ -68,7 +68,7 @@ func used(id: String) -> bool:
 		g.place.unlock(id)
 		Sound.play("door")
 		if not g.place.folk.has("Opal"): g.place.person("Opal", 18.0, 7.0, 180, "sit")
-		g.bark("Hello? Is this the time? Have you got a MINUTE?")
+		g.bark("Hello? Is this the time? Have you got a minute?")
 		return true
 	if id == "@Opal" and part == 1:
 		await _opal()
@@ -84,13 +84,13 @@ func _shift() -> void:
 		await g.play(m)
 		hours((i + 1) / 2.0 * (1.0 if again else 0.6))
 		for j in mini(2, int(ceilf(m.bad / 2.0))): slip(["Somebody got the wrong somebody.", "Somebody's still on hold."][j] if j == 0 or m.bad > 2 else "")
-		if i == 0: await say([["Norb", [["I put a cow through to a LIBRARY. I felt that. That's POWER.", "It's gone quiet. I didn't listen to any of that. I listened to ALL of it."], ["They never say thank you. They say \"finally\".", "My ear's gone hot. It's gone hot on the INSIDE."]][1 if again else 0][Workshop._next("nwphone", 2)]]])
+		if i == 0: await say([["Norb", [["I put a cow through to a library. I felt that. That's power.", "It's gone quiet. I didn't listen to any of that. I listened to ALL of it."], ["They never say thank you. They say \"finally\".", "My ear's gone hot. It's gone hot on the inside."]][1 if again else 0][Workshop._next("nwphone", 2)]]])
 	if again:
 		await say([["Opal", "\"At the tone, the time will be. Six o'clock. Exactly. Go home, baby.\""]])
 		await Nights.finish("phone", slips)
 		return
 	part = 1
-	await say([["Opal", "\"At the tone, the time will be. Three. Seventeen. And...\""], ["Norb", "And what?"], ["Norb", "It's stopped. The time's STOPPED."], [null, "ring"], ["Norb", "Every light on the board's come on. They all want to know what time it is. I don't KNOW what time it is."], ["Norb", "There's a door there. It says \"THE TIME\". There's somebody COUGHING behind it."]])
+	await say([["Opal", "\"At the tone, the time will be. Three. Seventeen. And...\""], ["Norb", "And what?"], ["Norb", "It's stopped. The time's stopped."], [null, "ring"], ["Norb", "Every light on the board's come on. They all want to know what time it is. I don't KNOW what time it is."], ["Norb", "There's a door there. It says \"THE TIME\". There's somebody coughing behind it."]])
 
 
 func _opal() -> void:
@@ -99,10 +99,10 @@ func _opal() -> void:
 		["Opal", "I get four seconds to myself, in between. I've done a lot in those. I've knitted a car cover."]])
 	await say([["Opal", "I'd like to have a proper cough. It takes about a minute. Could you hold it?"], ["Norb", "Hold what?"], ["Opal", "The time. You just say it nice and level, and you don't tell it what you think."]])
 	await g.play(Tone.new({}))
-	await say([["Norb", "That was a MINUTE? That was the longest... You've done that how many TIMES?"], ["Opal", "I don't count them, baby. I only say them."]])
+	await say([["Norb", "That was a minute? That was the longest... You've done that how many times?"], ["Opal", "I don't count them, baby. I only say them."]])
 	var i := await choose(["\"I've got a tape recorder. Say them all once. Then go to bed.\"", "\"You do days. I'll find people for the nights. They're all UP anyway.\""])
 	Nights.put("end_phone", i + 1)
-	await say([["Opal", "All of them?"], ["Norb", "There's only eighty six hundred. You'll be done by tomorrow."], ["Opal", "...And then it's just on? Without me?"], ["Norb", "It'll still be you. You'll just be in BED."], ["Opal", "I haven't had a Tuesday since I was twenty four."]] if i == 0 else [["Opal", "Who's up at three in the morning?"], ["Norb", "I've had six jobs. Everybody. There's a man who rings a bell. There's a lady with no dog. There's STEVE."], ["Opal", "Can he tell the time?"], ["Norb", "He can say it LOUD."], ["Opal", "..."], ["Opal", "I'd like to see an egg. A real one. I've timed a million of them."]])
+	await say([["Opal", "All of them?"], ["Norb", "There's only eighty six hundred. You'll be done by tomorrow."], ["Opal", "...And then it's just on? Without me?"], ["Norb", "It'll still be you. You'll just be in bed."], ["Opal", "I haven't had a Tuesday since I was twenty four."]] if i == 0 else [["Opal", "Who's up at three in the morning?"], ["Norb", "I've had six jobs. Everybody. There's a man who rings a bell. There's a lady with no dog. There's Steve."], ["Opal", "Can he tell the time?"], ["Norb", "He can say it LOUD."], ["Opal", "..."], ["Opal", "I'd like to see an egg. A real one. I've timed a million of them."]])
 	await Nights.finish("phone", slips)
 
 
@@ -261,11 +261,11 @@ class Tone extends Mini:
 		if off < Settings.by(0.1, 0.07):
 			said += 1
 			Sound.play("beep")
-			word = ["", "Three. Seventeen. And twenty seconds.", "Three. Seventeen. And THIRTY seconds.", "Three. Seventeen. It's nearly eighteen. Don't get EXCITED.", "Three. Seventeen. And fifty seconds. I'm fine. I'm LEVEL.", "Three. Eighteen. PRECISELY.", "At the tone. At the tone. AT THE TONE."][said]
+			word = ["", "Three. Seventeen. And twenty seconds.", "Three. Seventeen. And THIRTY seconds.", "Three. Seventeen. It's nearly eighteen. Don't get excited.", "Three. Seventeen. And fifty seconds. I'm fine. I'm level.", "Three. Eighteen. PRECISELY.", "At the tone. At the tone. AT THE TONE."][said]
 			if said == 6: end(clampf(6.0 / tries, 0.3, 1.0), 1.6)
 		else:
 			Sound.play("bonk", -8.0)
-			word = ["That was early. I've made it EARLY. For everybody.", "Late. There's an egg somewhere that's RUINED.", "Level, baby."][tries % 3]
+			word = ["That was early. I've made it early. For everybody.", "Late. There's an egg somewhere that's ruined.", "Level, baby."][tries % 3]
 
 	func _draw() -> void:
 		frame("AT THE TONE", "%s when the hand's at the top" % Controls.key("use"))

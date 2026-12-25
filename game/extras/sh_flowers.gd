@@ -6,21 +6,21 @@ extends RefCounted
 
 const INFO := {"name": "Petal To The Metal", "sign": "PETAL TO THE METAL", "wide": 8.0, "px": 0.34, "who": "Gunnar", "hours": [8, 19, "\"FLOWERS & MUFFLERS. NOT TOGETHER. (ASK.)\""], "stands": [7.6, 1.9, 0],
 	"wall": "6a9a7a", "brick": 9, "trim": "c84a6a", "floor": "9a9488", "floor_p": 14, "paint": "d8e0c8", "glow": "ffe0e8", "light": "f8ffe8", "roof": "3a5a4a",
-	"shut": "Shut. The flowers are all facing the window. They look like they're waiting for a BUS.", "poor": "Is $%d short. Is okay. Flower waits. Flower is very patient, until Thursday.",
-	"quiet": "Nobody is sorry right now. Give it ten minutes.", "wants": "It's a plant that EATS things. It's the only plant that's ever made an EFFORT.",
+	"shut": "Shut. The flowers are all facing the window. They look like they're waiting for a bus.", "poor": "Is $%d short. Is okay. Flower waits. Flower is very patient, until Thursday.",
+	"quiet": "Nobody is sorry right now. Give it ten minutes.", "wants": "It's a plant that EATS things. It's the only plant that's ever made an effort.",
 	"verbs": {"sh_vases": "Say it with flowers", "sh_bunch": "Buy a bunch for somebody", "sh_trap": "Look at the one with teeth", "sh_mufflers": "Look at the mufflers", "lr_trap": "Feed Carol"}}
 const NAMES := {"Gunnar": "a8e8a0"}
 const LOOKS := {"Gunnar": {"skin": "e0a888", "hair": "d8c080", "hair_style": "short", "beard": "full", "top": "4a5a6a", "legs": "3a3a40", "apron": "6ab07a", "belly": 0.4, "tall": 1.12}}
-const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a CODE."], "c": "a8e8a0"}}
+const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a code."], "c": "a8e8a0"}}
 const MEDALS := {"sh_bunches": ["In Bloom", "Eight people. Eight bunches. The whole TOWN smells like I meant it.", "Give flowers to eight people in town."]}
-const FACTS := ["A sunflower's about a thousand little flowers in a trench coat.", "People used to send whole letters in flowers. One wrong petal, and you were at WAR.", "Tulips keep growing after they're cut. I find that very ENCOURAGING.",
-	["@Gunnar", "He talks to the flowers in the morning, and the mufflers in the afternoon. The mufflers are better listeners. That's what they're FOR."], ["@Gunnar", "He's got the biggest hands in the county. He's never bent a STEM."]]
+const FACTS := ["A sunflower's about a thousand little flowers in a trench coat.", "People used to send whole letters in flowers. One wrong petal, and you were at war.", "Tulips keep growing after they're cut. I find that very encouraging.",
+	["@Gunnar", "He talks to the flowers in the morning, and the mufflers in the afternoon. The mufflers are better listeners. That's what they're for."], ["@Gunnar", "He's got the biggest hands in the county. He's never bent a stem."]]
 const HELLO := [["Gunnar", "Hello. You are here for flower, or for muffler?"], ["Norb", "What's the difference?"], ["Gunnar", "One, you give when you have been loud. Other one, you get."], ["Norb", "Why do you do both?"], ["Gunnar", "Thirty years I do mufflers. My Greta does flowers. Then she has bad knee, and somebody must stand here."],
 	["Gunnar", "She sits at home now. She gives orders by telephone."], ["Norb", "And do you like it?"], ["Gunnar", "Nobody has ever cried when I give them a muffler."]]
 const TALK := [
 	[["Gunnar", "This one is thistle. In the book, it says \"go away\"."], ["Norb", "Who buys that?"], ["Gunnar", "You would be surprised. Every Christmas."]],
 	[["Norb", "Do the flowers really mean things?"], ["Gunnar", "If I give you a rose, what do you think?"], ["Norb", "...That you've got me mixed up with somebody."], ["Gunnar", "So. It means something."]],
-	[["Gunnar", "Greta calls. She says, \"Did you water the ferns?\" I say yes. She says, \"I can hear you didn't.\""], ["Norb", "Can she?"], ["Gunnar", "I was holding the watering can. It was full. I think she heard the FULL."]],
+	[["Gunnar", "Greta calls. She says, \"Did you water the ferns?\" I say yes. She says, \"I can hear you didn't.\""], ["Norb", "Can she?"], ["Gunnar", "I was holding the watering can. It was full. I think she heard the full."]],
 	[["Norb", "Have you ever put a flower in a muffler?"], ["Gunnar", "One time. For a wedding."], ["Norb", "What happened?"], ["Gunnar", "When they drove away, it was very quiet, and then it was very beautiful, and then there was a cow in the road."]],
 	[["Gunnar", "Man says to me, \"Flowers are waste of money. They die.\" I say, \"So does a sandwich.\""], ["Norb", "What did he say to that?"], ["Gunnar", "He bought tulips. And then he went for a sandwich."]]]
 ## [id, name, what it says, petals, middle]
@@ -34,7 +34,7 @@ const GIVE := {
 	"Wanda": [["Wanda", "Sugar, who died?"], ["Norb", "Nobody. They're for YOU."], ["Wanda", "Honey, I've been handing things across this counter since I was nineteen."], ["Wanda", "You know nobody's ever handed me anything back but a plate?"], ["Norb", "...Do you want me to take a plate too?"], ["Wanda", "You sit down. You're having pie."]],
 	"Dot": [["Dot", "I didn't order these."], ["Norb", "It's a gift."], ["Dot", "How much is it to put them in water?"], ["Norb", "It's YOUR water."], ["Dot", "...So it is. I'm giving myself a discount."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "Son, is this a bribe?"], ["Norb", "What would it be a bribe for?"], ["Sheriff Buckley", "I don't know. I've never been offered one. I always wondered what they'd look like."], ["Sheriff Buckley", "It's nice. I'm going to put it by the window, where the prisoner can see it."], ["Norb", "There ISN'T a prisoner."], ["Sheriff Buckley", "Then he won't mind if I look."]],
-	"Regular Steve": [["Regular Steve", "YOU HAVE BROUGHT ME THE HEADS OF PLANTS."], ["Norb", "It's what people DO."], ["Regular Steve", "WHAT HAVE THE PLANTS DONE."], ["Norb", "Nothing. It's to say you like somebody."], ["Regular Steve", "I WILL KEEP THEM NEXT TO THE LAMPS. THEY CAN TALK. ...THEY CANNOT TALK. I KNOW THAT."]],
+	"Regular Steve": [["Regular Steve", "YOU HAVE BROUGHT ME THE HEADS OF PLANTS."], ["Norb", "It's what people do."], ["Regular Steve", "WHAT HAVE THE PLANTS DONE."], ["Norb", "Nothing. It's to say you like somebody."], ["Regular Steve", "I WILL KEEP THEM NEXT TO THE LAMPS. THEY CAN TALK. ...THEY CANNOT TALK. I KNOW THAT."]],
 	"Kiran": [["Kiran", "Whoa. Are these for me, or for the microwaves?"], ["Norb", "They're for YOU."], ["Kiran", "Nobody's ever got me flowers, man. I thought you had to be, like, in a hospital."], ["Norb", "You work in RETAIL."], ["Kiran", "...That's so kind. That's so dark. Thank you."]],
 	"Gus": [["Gus", "Flowers."], ["Norb", "Yes."], ["Gus", "Cows'll eat those."], ["Norb", "They're for YOU, Gus. Not the cows."], ["Gus", "..."], ["Gus", "I'll hold them up high, then."]],
 	"Odell": [["Odell", "Welcome to... well, now. What's this?"], ["Norb", "You say hello to everybody. I thought something ought to say it BACK."], ["Odell", "..."], ["Odell", "Son, there's a man in Cleveland who's just going to have to wait a minute."]],
@@ -47,7 +47,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("sh_bunch", x + 2.0, z + 4.0, 0, {}, Shops.u("sh_bunch", "Bunches, made up"))
 	p.put("sh_trap", x + 0.6, z + 6.6, 90, {}, Shops.u("sh_trap", "The one with teeth"))
 	p.put("sh_mufflers", x + 0.4, z + 3.4, 90, {}, Shops.u("sh_mufflers", "Mufflers"))
-	p.put("sh_ferns", x + 8.4, z + 7.0, 180, {}, Shops.u("sh_ferns", "Ferns", "There's a fern in here that's leaning on another fern. They've worked something OUT."))
+	p.put("sh_ferns", x + 8.4, z + 7.0, 180, {}, Shops.u("sh_ferns", "Ferns", "There's a fern in here that's leaning on another fern. They've worked something out."))
 
 
 static func holding() -> bool: return Shops.num("fl_holding") > 0
@@ -62,18 +62,18 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_vases": await Shops.work(s, "fl", Say.new(), ["You have started three fights and one feud. Is okay. They will all be back, for daisies.", "Good. Somebody is a little confused, but they are smiling.", "Every one. Greta heard. She says, \"Who is THAT?\" I say, \"A man in a robe.\" She says, \"Keep him.\""])
 		"sh_bunch":
 			if holding():
-				g.bark("I'm already holding some. If I hold any more, I'm a PARADE.")
+				g.bark("I'm already holding some. If I hold any more, I'm a parade.")
 				return true
 			if await Shops.pick(g, ["Gunnar", "Four dollars. Who is it for? No, do not tell me. Go and tell them."], ["Buy a bunch: $4"], "(Just smell them)") < 0: return true
 			if await Shops.short(s, "fl", 4): return true
 			Shops.box()["fl_holding"] = 1
 			Sound.play("item")
 			g.ui.toast("A bunch of flowers", "They're in the coat. Talk to somebody he knows to give them away.", Color("a8e8a0"))
-			g.bark(Fresh.of(["I'm carrying flowers. In PUBLIC. A man held a DOOR for me. That's never happened with a clipboard.", "They're for somebody. I'm not saying who. I don't KNOW who."]))
+			g.bark(Fresh.of(["I'm carrying flowers. In public. A man held a DOOR for me. That's never happened with a clipboard.", "They're for somebody. I'm not saying who. I don't know who."]))
 			G.save()
 		"sh_trap": await Shops.buy(s, "trap")
 		"sh_mufflers": g.bark(Fresh.of(["He's put a ribbon on one. I asked who it was for. He said, \"A truck.\"", "\"WHISPER QUIET.\" It's hanging next to one that says \"NOT\". There's a customer for everybody."]))
-		"lr_trap": g.bark(Fresh.of(["I gave Carol a crumb. She thought about it. She's THOUGHTFUL.", "She shut on my sleeve. She let go. We're setting BOUNDARIES.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a STORY."]))
+		"lr_trap": g.bark(Fresh.of(["I gave Carol a crumb. She thought about it. She's thoughtful.", "She shut on my sleeve. She let go. We're setting boundaries.", "She hasn't eaten a fly in weeks. She says she's waiting for something with a story."]))
 		_: return false
 	return true
 
@@ -157,7 +157,7 @@ class Say extends ShJob:
 		["A grandfather", "She's at college. I don't want to make a fuss. I set her place at the table on Sunday, by mistake.", ["lily", "rose"]],
 		["A woman with a clipboard", "It's for the homeowners' association. I know what they're up to. And they can keep off my lawn.", ["ivy", "thistle"]],
 		["A tired man", "My wife's had twins. She did all of it. I fainted. She should sleep for a year.", ["sun", "poppy", "daisy"]],
-		["Somebody's boss", "He worked all weekend and he saved the whole account. He ought to go home and lie down. He's a good kid, but it's not LOVE.", ["sun", "poppy", "tulip"]],
+		["Somebody's boss", "He worked all weekend and he saved the whole account. He ought to go home and lie down. He's a good kid, but it's not love.", ["sun", "poppy", "tulip"]],
 		["A woman with a chess clock", "I beat him in six moves. He bet me a dinner. I'd like my dinner.", ["mari"]],
 		["A man with one glove", "She moved to Toledo with the other one. I think about it. The glove. I think about the glove.", ["lily"]]]
 	var them: Array = []
@@ -178,7 +178,7 @@ class Say extends ShJob:
 		var k: String = ShFlowers.KINDS[at_][0]
 		if picked.has(k): picked.erase(k)
 		elif picked.size() >= 3:
-			said = "Three's a bunch. Four's a HEDGE."
+			said = "Three's a bunch. Four's a hedge."
 			fine = false
 			Sound.play("bonk", -8.0)
 			return
@@ -195,7 +195,7 @@ class Say extends ShJob:
 		var says := PackedStringArray()
 		for q: Array in ShFlowers.KINDS: if picked.has(q[0]): says.append(q[2] + ".")
 		var it := "The card says: \"%s\" " % " ".join(says)
-		served(3 if off == 0 else 1 if off == 1 else 0, it + ("That's IT. That's what I meant. $3." if off == 0 else ("It's nearly right. $1." if miss == 0 or extra == 0 else "")) if off < 2 else it + ["That's a different FAMILY.", "I can't send THAT.", "They'll think I've been kidnapped."].pick_random(), off == 0)
+		served(3 if off == 0 else 1 if off == 1 else 0, it + ("That's it. That's what I meant. $3." if off == 0 else ("It's nearly right. $1." if miss == 0 or extra == 0 else "")) if off < 2 else it + ["That's a different family.", "I can't send THAT.", "They'll think I've been kidnapped."].pick_random(), off == 0)
 
 	func _draw() -> void:
 		if them.is_empty(): return
@@ -218,4 +218,4 @@ class Say extends ShJob:
 			if wait > 0.0 and ShFlowers.KINDS[i][0] in q[2]: draw_rect(b, UI.AMBER, false, 5)
 		ring(box_(at_))
 		if said != "": words(Rect2(36, 446, 808, 46), said, 21, OK if fine else NO, Kit.hand)
-		else: words(Rect2(36, 452, 808, 30), "%d in the bunch. Up to three." % picked.size() if picked else "What do they MEAN?", 19, UI.DIM, Kit.hand)
+		else: words(Rect2(36, 452, 808, 30), "%d in the bunch. Up to three." % picked.size() if picked else "What do they mean?", 19, UI.DIM, Kit.hand)

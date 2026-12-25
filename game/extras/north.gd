@@ -29,17 +29,17 @@ const NAMES := {"Dudley": "a8bcf0", "Prue": "ffa0b8", "Howie": "b8d4f0", "Winslo
 const STANDERS := {"Dudley": ["y", 197.6, -4.2, 0, "hips"], "Eunice": ["u", 214.0, 7.6, 0, "stand"], "Winslow": ["y", 270.0, 7.6, 90, "asleep"]}
 ## The street, from x, to x, how far from the road's edge, how fast.
 const WALKERS := {"Prue": ["u", 128.0, 292.0, -0.55, 1.7], "Howie": ["w", 128.0, 234.0, -0.55, 0.8]}
-const MEDALS := {"ah_hour": ["The Lost Hour", "I found an hour. A whole one. Most people can't find their KEYS.", "Find out what's the matter with the time on the North Side."]}
+const MEDALS := {"ah_hour": ["The Lost Hour", "I found an hour. A whole one. Most people can't find their keys.", "Find out what's the matter with the time on the North Side."]}
 const FACTS := [
-	"In 1752 they skipped eleven days. Went to bed on the second, got up on the FOURTEENTH. I'd have asked for a REFUND.",
-	"A day used to be twenty two hours long. They've been ADDING to it. And I'm still BEHIND.",
-	"There's a clock in England that's right twice a day, and it's the most reliable thing they've GOT.",
-	["@Dudley", "They set the first clocks by the sun, Dudley. So who set the SUN?"],
+	"In 1752 they skipped eleven days. Went to bed on the second, got up on the fourteenth. I'd have asked for a refund.",
+	"A day used to be twenty two hours long. They've been ADDING to it. And I'm still behind.",
+	"There's a clock in England that's right twice a day, and it's the most reliable thing they've got.",
+	["@Dudley", "They set the first clocks by the sun, Dudley. So who set the sun?"],
 ]
 const HEARD := {
-	"U1": ["You're late! ...Oh, you're from down THERE. Then you're early!"], "U3": ["We've had dinner! ...What do you mean, it's lunch?"],
+	"U1": ["You're late! ...Oh, you're from down there. Then you're early!"], "U3": ["We've had dinner! ...What do you mean, it's lunch?"],
 	"U5": ["It's bedtime! ...It's ALWAYS nearly bedtime!"], "U7": ["Come back in an hour! ...No, one of YOUR hours!"],
-	"U8": ["Is it four? ...Then it's five!", "Don't tell me what time it is! I'm enjoying myself!"], "U10": ["The ball game's over! ...It hasn't STARTED? Then I've got a bet to make!"],
+	"U8": ["Is it four? ...Then it's five!", "Don't tell me what time it is! I'm enjoying myself!"], "U10": ["The ball game's over! ...It hasn't started? Then I've got a bet to make!"],
 	"U11": ["I've got something in the oven! ...It's been done for an hour! ...It says so HERE!"], "U12": ["Happy New Year! ...Not yet? ...We always go first!"],
 	"Y1": ["We don't want any! ...We'd have wanted some an hour ago!"], "Y2": ["Good evening! ...Is it? ...Honey, look out the window!"],
 	"Y6": ["Hold on! I'm setting the clock on the oven! ...It's flashing twelve! ...It's ALWAYS twelve!"], "Y7": ["My show's just finished! ...It was wonderful! ...You'll like it!"],
@@ -48,11 +48,11 @@ const HEARD := {
 	"W2": ["I've got a yard sale at nine! ...It's over! ...I bought it all back!"], "W3": ["Just a minute! ...Fifty nine more, and I'm all yours!"],
 	"W5": ["Is that the paper? What happens?"], "W7": ["Don't wake the baby! ...He's thirty! He works NIGHTS!"],
 	"W8": ["I called my sister in Ohio! It's TOMORROW there!"], "W9": ["Hello? ...Goodbye! ...It saves time!"],
-	"W11": ["The bus went at ten! ...It's nine? ...Then who got ON?"], "W12": ["We've got the clock face down! ...We don't want to KNOW!"], "W13": ["Did you bring the cake? ...It's not till Saturday? ...It's Saturday HERE!"],
+	"W11": ["The bus went at ten! ...It's nine? ...Then who got on?"], "W12": ["We've got the clock face down! ...We don't want to KNOW!"], "W13": ["Did you bring the cake? ...It's not till Saturday? ...It's Saturday HERE!"],
 }
 const TALKS := {
 	"Dudley": [
-		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong IS."], ["Dudley", "Not up here."]],
+		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong is."], ["Dudley", "Not up here."]],
 		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the fall?"], ["Dudley", "Nobody came by."]],
 		[["Norb", "So if I stand here, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
 		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you last have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
@@ -71,7 +71,7 @@ const TALKS := {
 		[["Prue", "Merry Christmas! ...I like to get it out of the way."]]],
 	"Prue, after": [
 		[["Prue", "I'm still early. But now it's on purpose."]],
-		[["Prue", "I was on time for something yesterday. I met the nicest people. They're there every WEEK."]]],
+		[["Prue", "I was on time for something yesterday. I met the nicest people. They're there every week."]]],
 	"Howie": [
 		[["Howie", "It's all in the paper. It says there's going to be some weather."], ["Norb", "That's TODAY'S paper."], ["Howie", "I know. I got it an hour before you did."]],
 		[["Norb", "What does it say about ME?"], ["Howie", "\"Man in hat asks question.\""], ["Norb", "It does NOT."], ["Howie", "Page nine. It's a slow day."]],
@@ -88,16 +88,16 @@ const TALKS := {
 		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Watch your foot. That's the E."]],
 		[["Eunice", "People still stop me on the street. Mostly it's Prue. She walks right into me."]]],
 	"Eunice, after": [
-		[["Eunice", "I gave it up, you know. The fame. I've got so much more time."], ["Norb", "You've got fifteen minutes LESS."], ["Eunice", "And look how well I'm spending them."]],
+		[["Eunice", "I gave it up, you know. The fame. I've got so much more time."], ["Norb", "You've got fifteen minutes less."], ["Eunice", "And look how well I'm spending them."]],
 		[["Eunice", "Do I know you? ...Isn't it nice? That's how it used to feel for everybody else."]]],
 }
 const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!", "Hear that? That's four seconds you'll never see again.", "I'm winding down. You go ahead."], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!", "Merry spring! I like to get ahead!", "I've done tomorrow! It was fine!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a...", "Oh, that's a nice bit. You'll like Thursday.", "Don't tell me. I'm only up to lunch."], "Eunice": ["No pictures, please!", "Yes. It's me.", "You may look. Everybody does.", "Not my left side, dear."]}
 const SAYS := {
-	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a CAR JACK.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just TIRED."],
-	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their FIFTIES. They'll be nearly at the CORNER.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
-	"ah_table": ["It's breakfast. It's all laid out. It's for TOMORROW. Two eggs, two forks, and a card. \"DON'T LET IT GET COLD.\"", "I didn't touch it. That's somebody's FUTURE."],
-	"ah_bird": ["It's a statue of a bird. \"THE EARLY BIRD. 1966.\" There's a much smaller statue, next to it. That's the WORM. He looks FURIOUS.", "Somebody's left flowers. For the worm."],
-	"ah_mail": ["It's a mailbox. \"TOMORROW'S MAIL.\" I put my ear on it. It's EMPTY. ...So nobody writes to them tomorrow. That's a very sad thing to KNOW.", "There's something in it now. It says \"OCCUPANT\". He's going to be THRILLED."],
+	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a car jack.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just TIRED."],
+	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their fifties. They'll be nearly at the corner.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
+	"ah_table": ["It's breakfast. It's all laid out. It's for tomorrow. Two eggs, two forks, and a card. \"DON'T LET IT GET COLD.\"", "I didn't touch it. That's somebody's future."],
+	"ah_bird": ["It's a statue of a bird. \"THE EARLY BIRD. 1966.\" There's a much smaller statue, next to it. That's the worm. He looks furious.", "Somebody's left flowers. For the worm."],
+	"ah_mail": ["It's a mailbox. \"TOMORROW'S MAIL.\" I put my ear on it. It's empty. ...So nobody writes to them tomorrow. That's a very sad thing to know.", "There's something in it now. It says \"OCCUPANT\". He's going to be thrilled."],
 }
 
 static var crew := {}
@@ -292,7 +292,7 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"ah_lost":
 			if num("back"): g.bark(["\"FOUND. ONE HOUR. THANK YOU TO WHOEVER IT WAS.\" It was ME. I've written it on. It's a small ME.", "Somebody's put, \"HAS ANYBODY SEEN MY UMBRELLA?\" I'm not made of TIME."][n % 2])
-			elif n == 0: await g.talk([["Norb", "\"LOST. ONE HOUR. LAST SEEN APRIL 1966, AT ABOUT TWO IN THE MORNING.\""], ["Norb", "\"MAY BE IN QUARTERS. IF FOUND, BRING TO CLOCK.\""], ["Norb", "...I KNEW there was one missing. I've been saying it for YEARS."]])
+			elif n == 0: await g.talk([["Norb", "\"LOST. ONE HOUR. LAST SEEN APRIL 1966, AT ABOUT TWO IN THE MORNING.\""], ["Norb", "\"MAY BE IN QUARTERS. IF FOUND, BRING TO CLOCK.\""], ["Norb", "...I KNEW there was one missing. I've been saying it for years."]])
 			else: g.bark("\"LOST. ONE HOUR. MAY BE IN QUARTERS.\" %s" % _tally())
 		"ah_key": await _clock(g, n)
 		"ah_nap": await _nap(g, n)
@@ -305,7 +305,7 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _tally() -> String:
-	return ["Quarters. So that's four things that say FIFTEEN MINUTES.", "I've got fifteen minutes. That's three more to FIND.", "I've got half an hour. In my COAT.", "I've got forty five minutes. There's ONE more, somewhere up here.", "I've got all of them. It goes to the CLOCK."][found()]
+	return ["Quarters. So that's four things that say FIFTEEN MINUTES.", "I've got fifteen minutes. That's three more to find.", "I've got half an hour. In my coat.", "I've got forty five minutes. There's ONE more, somewhere up here.", "I've got all of them. It goes to the clock."][found()]
 
 
 static func _quarter(g: Game, k: String) -> void:
@@ -319,7 +319,7 @@ static func _nap(g: Game, n: int) -> void:
 	if num("q_nap"):
 		Sound.play("creak", -8.0)
 		G.nerve = 0.0
-		g.bark(["It's still warm. It's had fifty years of ONE man.", "I sat down for a minute. I counted. It was a MINUTE."][n % 2])
+		g.bark(["It's still warm. It's had fifty years of ONE man.", "I sat down for a minute. I counted. It was a minute."][n % 2])
 		return
 	await g.talk([["Norb", "\"DO NOT WAKE. JUST TAKING FIFTEEN MINUTES.\" It's dated 1966."], ["Norb", "Sir. SIR. I'm going to need those back."], ["Winslow", "...Mm? Is it time?"], ["Norb", "It's PAST time."], ["Winslow", "Oh, good. I was having a dream that I was asleep."], ["Winslow", "Here. I've hardly used them."]])
 	_quarter(g, "nap")
@@ -330,17 +330,17 @@ static func _nap(g: Game, n: int) -> void:
 
 static func _meter(g: Game, n: int) -> void:
 	if num("q_meter"):
-		g.bark(["\"EXPIRED.\" There isn't a car. There isn't a road. It's a meter for a BUSH.", "The bush got a ticket. That's MY fault. I'll write to them."][n % 2])
+		g.bark(["\"EXPIRED.\" There isn't a car. There isn't a road. It's a meter for a bush.", "The bush got a ticket. That's MY fault. I'll write to them."][n % 2])
 		return
-	await g.talk([["Norb", "It's a parking meter. On a LAWN."], ["Norb", "There's fifteen minutes left on it. It's STUCK. Somebody paid a nickel in 1966, and they never used it."]])
+	await g.talk([["Norb", "It's a parking meter. On a lawn."], ["Norb", "There's fifteen minutes left on it. It's stuck. Somebody paid a nickel in 1966, and they never used it."]])
 	Sound.play("clunk")
-	await g.talk([["Norb", "...It came out in my hand. The whole fifteen minutes."], ["Norb", "I've left a nickel. I'm not a THIEF."]])
+	await g.talk([["Norb", "...It came out in my hand. The whole fifteen minutes."], ["Norb", "I've left a nickel. I'm not a thief."]])
 	_quarter(g, "meter")
 
 
 static func _stand(g: Game, n: int) -> void:
 	if num("q_sign"):
-		g.bark(["There's a new sign. \"BACK.\" That's all it says. There's nobody HERE.", "The lemonade's from 1966. It's not yellow any more. It's more of a WARNING."][n % 2])
+		g.bark(["There's a new sign. \"BACK.\" That's all it says. There's nobody here.", "The lemonade's from 1966. It's not yellow any more. It's more of a warning."][n % 2])
 		return
 	await g.talk([["Norb", "\"BACK IN FIFTEEN MINUTES.\" The sun's bleached it. The tape's gone to POWDER."]])
 	g.lock()
@@ -350,7 +350,7 @@ static func _stand(g: Game, n: int) -> void:
 	if i == 1:
 		await g.talk([["Norb", "I'll wait."], ["Norb", "...They're not COMING, are they."]])
 		return
-	await g.talk([["Norb", "Nobody's coming back for these. I'll take them somewhere they're WANTED."]])
+	await g.talk([["Norb", "Nobody's coming back for these. I'll take them somewhere they're wanted."]])
 	_quarter(g, "sign")
 
 
@@ -361,10 +361,10 @@ static func _fame(g: Game) -> void:
 
 static func _clock(g: Game, n: int) -> void:
 	if num("back"):
-		g.bark(["It's {clock}. It's {clock} down THERE, too. I did that.", "It's right. It's the biggest thing I've ever been RIGHT about."][n % 2])
+		g.bark(["It's {clock}. It's {clock} down THERE, too. I did that.", "It's right. It's the biggest thing I've ever been right about."][n % 2])
 		return
 	if found() < 4:
-		g.bark(["It's the size of a HOUSE. And it's an hour fast. That's not a mistake. That's a different TIME ZONE.", "There's a slot in the leg. \"INSERT HOUR.\" %s" % _tally()][mini(n, 1)])
+		g.bark(["It's the size of a house. And it's an hour fast. That's not a mistake. That's a different time zone.", "There's a slot in the leg. \"INSERT HOUR.\" %s" % _tally()][mini(n, 1)])
 		return
 	await g.talk([["Norb", "\"INSERT HOUR.\""], ["Norb", "Fifteen. Thirty. Forty five..."]])
 	g.lock()

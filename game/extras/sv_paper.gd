@@ -6,15 +6,15 @@ extends RefCounted
 
 const INFO := {"name": "The Pudding Post", "sign": "THE PUDDING POST", "wide": 7.0, "who": "Josephine", "hours": [6, 20, "\"NEWS: ANY TIME. COMPLAINTS: BRIEFLY.\""], "stands": [7.4, 1.8, 0],
 	"wall": "8a7a68", "trim": "2a2a30", "floor": "7a6248", "paint": "d0c8b4", "paint_p": 17, "roof": "4a443c",
-	"shut": "Shut. The press is still going. It's printing TOMORROW. In THERE.", "poor": "You're $%d short. That's not a story. It's just sad.",
+	"shut": "Shut. The press is still going. It's printing tomorrow. In there.", "poor": "You're $%d short. That's not a story. It's just sad.",
 	"quiet": "Nothing's happened since the last time you asked. I checked. I looked out of both windows.",
 	"verbs": {"sv_copy": "Write some headlines", "sv_ads": "The classified ads", "sv_press": "Look at the press", "sv_backs": "Read an old one"}}
 const NAMES := {"Josephine": "f0d890"}
 const LOOKS := {"Josephine": {"skin": "e4b498", "hair": "c86a2a", "hair_style": "short", "top": "e8e4d8", "straps": "5a3a2a", "legs": "4a4238", "glasses": "3a3a44", "tall": 0.95}}
-const NEWS := {"sv_nw": {"when": ["card", 12], "in": "pudding", "thing": "sv_nw_door", "say": ["The newspaper's got an office", "The Pudding Post. She needs HEADLINES. I think in headlines."], "c": "f0d890"}}
+const NEWS := {"sv_nw": {"when": ["card", 12], "in": "pudding", "thing": "sv_nw_door", "say": ["The newspaper's got an office", "The Pudding Post. She needs headlines. I think in headlines."], "c": "f0d890"}}
 const MEDALS := {"sv_ads": ["Classified", "I put six ads in the paper, and six people wrote BACK. That's six more than I'd allowed for.", "Put every one of his ads in the Pudding Post, and read the answers."]}
-const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper CASE. The truth's just lying around in there.", ["@Josephine", "She writes it, prints it and delivers it. If she ever stops, nothing will have HAPPENED."], ["@Josephine", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could QUOTE."]]
-const HELLO := [["Josephine", "Talk fast, I'm on deadline."], ["Norb", "Who isn't?"], ["Josephine", "That's good. Did you make that up?"], ["Norb", "I've run a forum for eleven years. I do all the titles."], ["Josephine", "I've got five stories and no headlines. I'm all right at the news. I never know what to SHOUT."],
+const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper case. The truth's just lying around in there.", ["@Josephine", "She writes it, prints it and delivers it. If she ever stops, nothing will have happened."], ["@Josephine", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could quote."]]
+const HELLO := [["Josephine", "Talk fast, I'm on deadline."], ["Norb", "Who isn't?"], ["Josephine", "That's good. Did you make that up?"], ["Norb", "I've run a forum since 1999. I do all the titles."], ["Josephine", "I've got five stories and no headlines. I'm all right at the news. I never know what to shout."],
 	["Norb", "I know what to shout."], ["Josephine", "Two rules. It's got to be true, and it's got to fit."], ["Norb", "...Both?"], ["Josephine", "Two dollars a headline."]]
 const TALK := [
 	[["Norb", "Who's your source?"], ["Josephine", "Your neighbor with the gnomes. She calls at seven, noon and nine."], ["Norb", "And who checks HER?"], ["Josephine", "She checks herself. She calls back at nine fifteen with corrections."]],
@@ -40,12 +40,12 @@ const STORIES := [
 	[["A man's kite has been up since March.", "He's tied it to his mailbox.", "The mail carrier waves to it."], "KITE STAYS UP", "KITE IN THE AIR SINCE MARCH HAS NEW FRIEND", "KITE COMES DOWN", "MAIL CARRIER FLIES"]]
 ## [what's on the button, the ad, who answers it and what comes of that]
 const ADS := [
-	["WANTED: the TRUTH", "\"WANTED: THE TRUTH. Any condition. Will collect.\"", [["Josephine", "One answer. \"I had some, but I lent it to my brother.\""], ["Norb", "Did they leave a NUMBER?"], ["Josephine", "They left his."]]],
+	["WANTED: the TRUTH", "\"WANTED: THE TRUTH. Any condition. Will collect.\"", [["Josephine", "One answer. \"I had some, but I lent it to my brother.\""], ["Norb", "Did they leave a number?"], ["Josephine", "They left his."]]],
 	["FOR SALE: one sock", "\"FOR SALE: ONE SOCK. The other one KNOWS WHERE IT IS.\"", [["Josephine", "A lady called. She's got one sock too. She'd like to know what size."], ["Norb", "It's a TEN."], ["Josephine", "She sighed. She said, \"They never are.\""]]],
 	["LOST: my patience", "\"LOST: MY PATIENCE. Last seen in the line at the bus stop.\"", [["Josephine", "Somebody's found it. It's in an envelope."], ["Norb", "It's a BLANK sheet of paper."], ["Josephine", "Turn it over. It says, \"Wait.\""]]],
-	["TO WHOEVER hums", "\"TO WHOEVER HUMS AT NIGHT ON MAPLE STREET: what's the NEXT bit?\"", [["Josephine", "You've got a letter. It's got music on it. Four notes."], ["Norb", "...Hm hm hm HMMM. That's IT. That's the next bit!"], ["Josephine", "It says there's more, but they've got to be in the mood."]]],
+	["TO WHOEVER hums", "\"TO WHOEVER HUMS AT NIGHT ON MAPLE STREET: what's the NEXT bit?\"", [["Josephine", "You've got a letter. It's got music on it. Four notes."], ["Norb", "...Hm hm hm hmmm. That's it. That's the next bit!"], ["Josephine", "It says there's more, but they've got to be in the mood."]]],
 	["FREE: advice", "\"FREE ADVICE. No reason to be ashamed. Write to Box 9.\"", [["Josephine", "Fourteen letters. FOURTEEN. One of them wants to know if you iron a hat."], ["Norb", "You STEAM a hat."], ["Josephine", "One just says, \"How do you start talking to somebody?\""], ["Norb", "..."], ["Norb", "Tell them I put an ad in the paper."]]],
-	["THANK YOU, everybody", "\"THANK YOU. To whoever it was. You know what you did.\"", [["Josephine", "The phone hasn't stopped. Thirty one people. They all say, \"It was nothing.\""], ["Norb", "I only meant ONE of them."], ["Josephine", "Which?"], ["Norb", "...I can't tell them NOW. They're all so pleased."]]]]
+	["THANK YOU, everybody", "\"THANK YOU. To whoever it was. You know what you did.\"", [["Josephine", "The phone hasn't stopped. Thirty one people. They all say, \"It was nothing.\""], ["Norb", "I only meant ONE of them."], ["Josephine", "Which?"], ["Norb", "...I can't tell them now. They're all so pleased."]]]]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -66,7 +66,7 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sv_copy": await Services.work(s, "nw", Heads.new(), ["Well, I'll be printing some corrections. I'll be printing MOSTLY corrections.", "That'll sell some papers. Some of it's even so.", "Five for five. I'm going to put \"BY OUR HEADLINE MAN\". I won't say which man. You'd like that better."], "For telling it like it is, and making it fit.")
 		"sv_ads": await ads(s)
-		"sv_press": Services.mull(s, "press", ["Ka-CHUNK, whirr. Ka-CHUNK, whirr. It's the only thing in town that repeats itself more than I do.", "It's printing tomorrow's. I could read it NOW. I'd have to be surprised all over again in the morning.", "There's a lever that says \"STOP\". There's tape over it. The tape says \"DON'T\"."])
+		"sv_press": Services.mull(s, "press", ["Ka-CHUNK, whirr. Ka-chunk, whirr. It's the only thing in town that repeats itself more than I do.", "It's printing tomorrow's. I could read it NOW. I'd have to be surprised all over again in the morning.", "There's a lever that says \"STOP\". There's tape over it. The tape says \"DON'T\"."])
 		"sv_backs": Services.mull(s, "backs", ["\"QUIET WEEK ENDS.\" It doesn't say HOW.", "\"MAN, 34, SEEN OUTSIDE.\" ...There's no photo. It could be anybody.", "\"CORRECTION: The fire department would like it known that it was already on fire.\"", "1961. \"FUTURE EXPECTED.\" They got that one RIGHT."])
 		_: return false
 	if id == "sv_press": Sound.play("clunk", -10.0)
@@ -78,7 +78,7 @@ static func ads(s: Story) -> void:
 	if Services.box().has("nw_ad"):
 		var k := clampi(Services.num("nw_ad"), 0, ADS.size() - 1)
 		if Services.day() <= Services.num("nw_on") and Hours.whole():
-			g.bark(["There it is. %s Anything could happen. It just hasn't, YET." % ADS[k][1], "No answer yet. It only went in today. People have to READ."].pick_random())
+			g.bark(["There it is. %s Anything could happen. It just hasn't, yet." % ADS[k][1], "No answer yet. It only went in today. People have to read."].pick_random())
 			return
 		await g.talk(ADS[k][2])
 		Services.box().erase("nw_ad")

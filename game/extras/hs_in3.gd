@@ -14,8 +14,8 @@ const LOOKS := {
 }
 const NAMES := {"Henrietta": "a0c0f0", "Rhoda": "f0c870", "Truman": "b8dcf0", "Floyd": "c8d89a", "Harriet": "f0ccb0", "Cecil": "8adcd0"}
 const FACTS := [
-	["@Rhoda", "Reno's further west than Los Angeles. Look at a map. Then look at it AGAIN."],
-	["@Truman", "The first jigsaws were maps. For CHILDREN. Somebody wanted them to know how it all fits together."],
+	["@Rhoda", "Reno's further west than Los Angeles. Look at a map. Then look at it again."],
+	["@Truman", "The first jigsaws were maps. For children. Somebody wanted them to know how it all fits together."],
 	["@Cecil", "They say a goldfish forgets in three seconds. It's more like months. He REMEMBERS me."],
 	["@Harriet", "White isn't one color. The paint store's got forty of them. Somebody NAMED them all."]]
 
@@ -40,20 +40,20 @@ const RHODA := [
 	[["Rhoda", "My thumb's insured. For nine dollars. It's all they'd go to."]]]
 const QUESTIONS := [ # [the card, three answers with the right one first, what he says about it]
 	["How many states touch Ohio?", ["Five", "Four", "Six"], "Five. I check the BORDERS every night."],
-	["Which has the shortest day?", ["Jupiter", "Mars", "The moon"], "Jupiter. Ten hours. You'd never get anything DONE."],
-	["How many hearts does an octopus have?", ["Three", "One", "Eight"], "Three. One each for love, and one for EMERGENCIES."],
-	["Which is further west?", ["Reno", "Los Angeles", "They're level"], "Reno. The coast LEANS. Nobody mentions it."],
-	["How many bones in a giraffe's neck?", ["Seven", "Twenty", "One long one"], "Seven. I've got seven. His are just more COMMITTED."],
+	["Which has the shortest day?", ["Jupiter", "Mars", "The moon"], "Jupiter. Ten hours. You'd never get anything done."],
+	["How many hearts does an octopus have?", ["Three", "One", "Eight"], "Three. One each for love, and one for emergencies."],
+	["Which is further west?", ["Reno", "Los Angeles", "They're level"], "Reno. The coast leans. Nobody mentions it."],
+	["How many bones in a giraffe's neck?", ["Seven", "Twenty", "One long one"], "Seven. I've got seven. His are just more committed."],
 	["Which of these is a berry?", ["A banana", "A strawberry", "A raspberry"], "A banana. A strawberry's been LYING to us since breakfast."],
-	["What color's a polar bear, under the fur?", ["Black", "White", "Pink"], "Black. It's a DISGUISE. It's two disguises."],
-	["Which planet's day is longer than its year?", ["Venus", "Mercury", "Saturn"], "Venus. You'd have a birthday before LUNCH."],
+	["What color's a polar bear, under the fur?", ["Black", "White", "Pink"], "Black. It's a disguise. It's two disguises."],
+	["Which planet's day is longer than its year?", ["Venus", "Mercury", "Saturn"], "Venus. You'd have a birthday before lunch."],
 	["What's the hardest thing in your body?", ["Tooth enamel", "Your skull", "Your knee"], "Teeth. That's why I keep them where I can SEE them."]]
 
 const TRUMAN := [
 	[["Truman", "Watch the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture of?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No lights?"], ["Truman", "I'll let you know. I'm not done."]],
 	[["Truman", "I flew mail for thirty years. You'd think I'd recognize some of it."]],
 	[["Norb", "How do you tell them apart?"], ["Truman", "By the shape. You stop seeing the blue after a week. Then you go outdoors, and there it is again."]],
-	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. We don't discuss it."]]]
+	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. I wrote back, \"Good for you.\" I pressed very hard."]]]
 const TRUMAN_AFTER := [
 	[["Truman", "It took me a while to sit down again, after that last piece."], ["Norb", "Are you going to frame it?"], ["Truman", "I'm going to have breakfast on it. It's the only table I've got."]],
 	[["Truman", "Next one's called \"Snow.\""], ["Norb", "Snow where?"], ["Truman", "On snow."]]]
@@ -93,10 +93,10 @@ const CECIL_AFTER := [
 	[["Cecil", "I haven't told him. He's got a lot of plants depending on him."], ["Norb", "What if the other Prentiss comes?"], ["Cecil", "Then they can sort it out between them. I'll make coffee."]],
 	[["Cecil", "I got the rug. He went to the left."]]]
 const FISH := [ # [what he asks, what the fish does, what's said about it]
-	["\"Is something going on in this town?\"", [["Norb", "He went to the LEFT. That's a yes. That's a WITNESS."], ["Cecil", "He went left because you're standing on the right."], ["Norb", "Then why am I standing on the right? Who put me here?"]]],
-	["\"Is Cecil a good tenant?\"", [["Norb", "He's gone behind the castle."], ["Cecil", "..."], ["Cecil", "I was late once. It was one morning. I'd had a dentist."], ["Norb", "He's coming out. He's gone LEFT."], ["Cecil", "Oh, thank goodness."]]],
+	["\"Is something going on in this town?\"", [["Norb", "He went to the left. That's a yes. That's a witness."], ["Cecil", "He went left because you're standing on the right."], ["Norb", "Then why am I standing on the right? Who put me here?"]]],
+	["\"Is Cecil a good tenant?\"", [["Norb", "He's gone behind the castle."], ["Cecil", "..."], ["Cecil", "I was late once. It was one morning. I'd had a dentist."], ["Norb", "He's coming out. He's gone left."], ["Cecil", "Oh, thank goodness."]]],
 	["\"Can I see the lease?\"", [["Norb", "Left. That's a yes."], ["Cecil", "It's in the drawer. My aunt left it. \"The house goes to Prentiss, who has looked after me so well.\" That's him. He was hers."], ["Norb", "...It's typed. There's a letterhead. \"Prentiss and Prentiss, Attorneys At LAW.\""], ["Cecil", "..."],
-		["Cecil", "She did have a lawyer."], ["Norb", "So it's his house. The other one's. Has he ever come by?"], ["Cecil", "He sent a card once. It said, \"Hope you're settling in.\" I read it out to the tank."], ["Norb", "...I don't think he minds. I think that's what the card SAID."]]]]
+		["Cecil", "She did have a lawyer."], ["Norb", "So it's his house. The other one's. Has he ever come by?"], ["Cecil", "He sent a card once. It said, \"Hope you're settling in.\" I read it out to the tank."], ["Norb", "...I don't think he minds. I think that's what the card said."]]]]
 
 
 # ---------------------------------------------------------------- what's in there
@@ -106,18 +106,18 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 		"polls":
 			for x: float in [2.6, 7.6]: r.put("bulb", x, 3.2, 0, {"e": 1.3})
 			r.put("rug", 5.0, 3.4, 0, {"w": 3.6, "d": 2.2, "c": "4a5a7a"}, "", "", "", {"free": true})
-			r.put("armchair", 1.0, 5.2, 90, {"c": "6a7a9a"}, "wchair", "The chair by the window", "It's sitting up very straight. It knows it's in the RUNNING.")
+			r.put("armchair", 1.0, 5.2, 90, {"c": "6a7a9a"}, "wchair", "The chair by the window", "It's sitting up very straight. It knows it's in the running.")
 			r.put("armchair", 9.1, 4.6, 270, {"c": "9a7a5a"}, "dchair", "The chair by the door", "It's a chair. It's got nothing to be ashamed of.")
-			r.put("shelf", 0.35, 2.4, 90, {"of": "books", "n": 4}, "results", "The results", "Every result since she started. They're all bound. \"ONIONS: YES.\" \"HATS: UNDECIDED.\" I could stay here all DAY.")
+			r.put("shelf", 0.35, 2.4, 90, {"of": "books", "n": 4}, "results", "The results", "Every result since she started. They're all bound. \"ONIONS: YES.\" \"HATS: UNDECIDED.\" I could stay here all day.")
 			r.put("dresser", 9.0, 0.4, 0, {}, "pencils", "A drawer of pencils", "Little short pencils. HUNDREDS. They're all on strings. They're all on the same string.")
 			r.put("plant", 6.9, 0.5)
 		"quiz":
 			r.put("bulb", 4.5, 2.6, 0, {"e": 1.8, "lc": "fff0c8"})
 			r.put("rug", 4.5, 3.0, 0, {"w": 4.4, "d": 2.6, "c": "7a3a5a"}, "", "", "", {"free": true})
-			r.put("hs_in_podium", 3.4, 2.0, 0, {"c": "c8483a", "who": "RHODA"}, "hers", "Her podium", "She's got her name on it, in LIGHTS. It's holiday lights. It's still her name.")
+			r.put("hs_in_podium", 3.4, 2.0, 0, {"c": "c8483a", "who": "RHODA"}, "hers", "Her podium", "She's got her name on it, in lights. It's holiday lights. It's still her name.")
 			r.put("hs_in_podium", 5.7, 2.0, 0, {"c": "3a6ac8", "who": "GUEST"}, "buzzer", "The other podium", "", {"reach": 1.5})
-			r.put("tv", 0.45, 4.6, 90, {}, "tv", "The TV", "\"Half Right.\" It's paused. The man's got his hand up. He's had it up since I came IN.")
-			r.put("shelf", 0.35, 2.2, 90, {"of": "books", "n": 5}, "tapes", "Her tapes", "\"HALF RIGHT, 1 TO 40.\" It goes on like that. There's one with no number on it, and it's been put in BACKWARD.")
+			r.put("tv", 0.45, 4.6, 90, {}, "tv", "The TV", "\"Half Right.\" It's paused. The man's got his hand up. He's had it up since I came in.")
+			r.put("shelf", 0.35, 2.2, 90, {"of": "books", "n": 5}, "tapes", "Her tapes", "\"HALF RIGHT, 1 TO 40.\" It goes on like that. There's one with no number on it, and it's been put in backward.")
 			r.put("couch", 7.6, 5.6, 180, {"c": "8a6a4a"})
 			r.put("lamp", 8.5, 0.5)
 		"jigsaw":
@@ -126,31 +126,31 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("chair", 3.4, 1.4, 160)
 			r.put("chair", 6.3, 1.5, 200)
 			r.put("shelf", 0.35, 3.0, 90, {"of": "books", "n": 5}, "boxes", "Finished ones", "\"FOG.\" \"A WHITE WALL.\" \"GRAVEL, FROM ABOVE.\" He's been in TRAINING.")
-			r.put("picture", 2.0, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "9ac0dc"}, "photo", "A photograph", "It's a little mail plane, and a young man in goggles. He isn't looking at the camera. He's looking UP.")
+			r.put("picture", 2.0, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "9ac0dc"}, "photo", "A photograph", "It's a little mail plane, and a young man in goggles. He isn't looking at the camera. He's looking up.")
 			r.put("coatrack", 8.4, 0.5, 0, {}, "jacket", "Flying jackets", "They still smell like sky. I don't know what sky smells like. THAT.")
 			r.put("couch", 8.3, 5.0, 270, {"c": "6a7a6a"})
 		"letters":
 			r.put("bulb", 4.6, 3.0, 0, {"e": 1.4})
-			r.put("lamp", 6.5, 0.5, 0, {}, "lamp", "A lamp", "It's on. He's very pleased with it. I've started to be pleased with it TOO.")
+			r.put("lamp", 6.5, 0.5, 0, {}, "lamp", "A lamp", "It's on. He's very pleased with it. I've started to be pleased with it too.")
 			r.put("rug", 4.6, 3.4, 0, {"w": 3.0, "d": 2.0, "c": "7a4a3a"}, "", "", "", {"free": true})
 			r.put("shelf", 0.35, 2.6, 90, {"of": "books", "n": 5}, "replies", "The replies", "\"HINGES.\" \"BUCKETS.\" \"THE PEOPLE WHO MAKE THE LITTLE FEET FOR CHAIRS.\" They've all written back. They're all so NICE.")
 			r.put("armchair", 7.9, 3.4, 270, {"c": "7a6a4a"})
-			r.put("boxes", 8.2, 5.8, 0, {}, "stamps", "Boxes", "It's envelopes. He's got enough for everybody who's ever made ANYTHING.")
+			r.put("boxes", 8.2, 5.8, 0, {}, "stamps", "Boxes", "It's envelopes. He's got enough for everybody who's ever made anything.")
 		"paint":
 			r.put("bulb", 4.0, 3.2, 0, {"e": 1.8})
-			r.put("dresser", 6.9, 1.6, 270, {}, "dresser", "The dresser", "It's been moved out from the wall. There's a clean patch where it STOOD.")
+			r.put("dresser", 6.9, 1.6, 270, {}, "dresser", "The dresser", "It's been moved out from the wall. There's a clean patch where it stood.")
 			r.put("rug", 3.8, 1.5, 0, {"w": 4.0, "d": 1.4, "c": "d8d0bc"}, "", "", "", {"free": true})
 			r.put("hs_in_cans", 1.0, 1.0, 0, {}, "cans", "Paint cans", "Nineteen cans, and they've each got one brushful out of them. That's a RECORD, probably.")
 			r.put("couch", 6.6, 4.6, 270, {"c": "8a8a7a"}, "couch", "The couch", "It's under a sheet. It's got spots on it from every year she's LIVED here.")
-			r.put("table", 1.0, 4.4, 90, {"w": 1.2, "d": 0.7}, "sticks", "Little sticks", "Color cards. \"Fog.\" \"Older Fog.\" \"Fog At Last.\" I like how that one ENDS.")
+			r.put("table", 1.0, 4.4, 90, {"w": 1.2, "d": 0.7}, "sticks", "Little sticks", "Color cards. \"Fog.\" \"Older Fog.\" \"Fog At Last.\" I like how that one ends.")
 		"fish":
 			r.put("bulb", 4.4, 3.2, 0, {"e": 1.3})
 			r.put("rug", 4.4, 3.2, 0, {"w": 3.2, "d": 2.0, "c": "2e5a60"}, "", "", "", {"free": true})
 			r.put("hs_in_tank", 4.4, 0.6, 0, {}, "tank", "Mr. Prentiss", "", {"reach": 1.6})
-			r.put("couch", 7.9, 3.2, 270, {"c": "4a7a78"}, "couch", "The couch", "There's a sign on it. \"TENANT.\" He's kept it very NEAT.")
+			r.put("couch", 7.9, 3.2, 270, {"c": "4a7a78"}, "couch", "The couch", "There's a sign on it. \"TENANT.\" He's kept it very neat.")
 			r.put("dresser", 1.2, 0.4, 0, {}, "drawer", "A chest of drawers", "\"LEASE.\" \"FLAKES.\" \"LETTERS TO MR. PRENTISS.\" I'd better ask before I look. It's not HIS house.")
-			r.put("picture", 7.0, 0.07, 0, {"w": 0.6, "h": 0.8, "c": "c8b898"}, "aunt", "His aunt", "She's holding a bag, with a fish in it. They've got the same EXPRESSION.")
-			r.put("table", 1.2, 4.6, 90, {"w": 1.2, "d": 0.8}, "table", "The table", "It's laid for two. One of the plates is very SMALL.")
+			r.put("picture", 7.0, 0.07, 0, {"w": 0.6, "h": 0.8, "c": "c8b898"}, "aunt", "His aunt", "She's holding a bag, with a fish in it. They've got the same expression.")
+			r.put("table", 1.2, 4.6, 90, {"w": 1.2, "d": 0.8}, "table", "The table", "It's laid for two. One of the plates is very small.")
 
 
 static func fill(home: String, r: HsHomes.Fit) -> void:
@@ -237,9 +237,9 @@ static func _vote(s: Story) -> void:
 	_tally(HsHomes.at_home(g.place, "polls"))
 	await Workshop.say(s, [["Henrietta", "That's one vote in. Counting."], ["Henrietta", "..."], ["Henrietta", q[2][i]]])
 	if n + 1 != POLLS.size(): return
-	await Workshop.say(s, [["Henrietta", "That's all five this season. I've got a sticker for that. I had them printed a while ago."], ["Norb", "\"I VOTED FIVE TIMES.\""], ["Norb", "...That's usually a CRIME."],
+	await Workshop.say(s, [["Henrietta", "That's all five this season. I've got a sticker for that. I had them printed a while ago."], ["Norb", "\"I VOTED FIVE TIMES.\""], ["Norb", "...That's usually a crime."],
 		["Henrietta", "I went door to door with those questions, you know. People said, \"Who'd care what I think?\""], ["Norb", "EVERYBODY should. I've been saying what I think for years."], ["Henrietta", "I know. I can hear it from here. I put you down as likely."]])
-	_won(s, "polls", "A likely voter", "I'm one hundred percent of the electorate. I'm a LANDSLIDE.")
+	_won(s, "polls", "A likely voter", "I'm one hundred percent of the electorate. I'm a landslide.")
 
 
 # ================================================================ Half Right
@@ -280,7 +280,7 @@ static func _round(s: Story) -> void:
 	if n + 1 != 3: return
 	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
 		["Norb", "What did you say?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "...Was it ever right?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
-	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. We CLAPPED.")
+	_won(s, "quiz", "Half right", "She made me some toast. It did all four at once. We clapped.")
 
 
 # ================================================================ two thousand pieces of sky
@@ -296,7 +296,7 @@ static func _piece(s: Story) -> void:
 	var g := s.g
 	var n := HsHomes.num("pieces")
 	if n > 3:
-		g.bark(Fresh.of(["All of it. All of the SKY. There's a coffee ring over by the left.", "I found one of those. It's in there somewhere. It's BLUE."]))
+		g.bark(Fresh.of(["All of it. All of the sky. There's a coffee ring over by the left.", "I found one of those. It's in there somewhere. It's blue."]))
 		return
 	if HsHomes.num("t_truman") == 0: await meet(s, "Truman")
 	if not HsHomes.rested("pieces", 240.0):
@@ -313,7 +313,7 @@ static func _piece(s: Story) -> void:
 		await Workshop.say(s, [["Truman", ["There. Click. That's the best sound there is.", "That's the ground done. There isn't any ground, but that's where it'd be.", "That's it. That's the middle of the sky. I used to have to find it with a compass."][n]]])
 		return
 	await Workshop.say(s, [["Truman", "One left. Just the one. And it isn't here."], ["Truman", "I've had the rug up. I've been through the vacuum. I've written to the ocean man."], ["Norb", "What does it look like?"], ["Truman", "Blue. About so big. Two knobs."],
-		["Norb", "...I found something like that the first day. It was on my SHOE. I thought it was EVIDENCE."], [func() -> void: Sound.play("tick")], ["Truman", "..."], ["Truman", "Well, would you look at that."]])
+		["Norb", "...I found something like that the first day. It was on my shoe. I thought it was evidence."], [func() -> void: Sound.play("tick")], ["Truman", "..."], ["Truman", "Well, would you look at that."]])
 	HsHomes.put("pieces", 4)
 	_sky(HsHomes.at_home(g.place, "jigsaw"))
 	await Workshop.say(s, [["Norb", "What do we do now?"], ["Truman", "Same as I always did. You look at it for a minute, and then you go home."]])
@@ -334,7 +334,7 @@ static func _letter(s: Story) -> void:
 	if HsHomes.num("t_floyd") == 0: await meet(s, "Floyd")
 	var n := HsHomes.num("letters")
 	if n > 3:
-		g.bark(Fresh.of(["\"Dear Sirs. The lid fits.\" He's going to make somebody's WEEK.", "\"So is mine.\" It's in a frame. It's three words, and it's got the best spot on the DESK."]))
+		g.bark(Fresh.of(["\"Dear Sirs. The lid fits.\" He's going to make somebody's week.", "\"So is mine.\" It's in a frame. It's three words, and it's got the best spot on the desk."]))
 		return
 	if not HsHomes.rested("letters", 240.0):
 		await g.talk([["Floyd", Fresh.of(["It's in the mail. You can't hurry the mail. They do a wonderful job.", "Nothing back yet. I check the box, and then I check the hinge.", "Give it a few minutes. It's got to get there first."])]])
@@ -354,10 +354,10 @@ static func _letter(s: Story) -> void:
 			await Workshop.say(s, [["Floyd", ["The lamp people have hung it in the lobby. Next to a photo of a different lamp.", "They used the stamp to send me two stamps. I don't know where this ends.", "They've sent it back. It was still on. The box was warm."][HsHomes.num("letter_b")]],
 				["Norb", "What's THIS one? It's got a stamp on it already. It's an old stamp."], ["Floyd", "That's not to a company."], ["Norb", "..."], ["Floyd", "It's to my brother. \"The door stopped. The lamp's still on.\" I never know how those ones will go over."]])
 			if await Workshop.choose(s, ["Mail it", "Put it back"]) == 0: HsHomes.put("mailed", 1)
-			await Workshop.say(s, [["Norb", "I'm going right past the MAILBOX."], ["Floyd", "..."], ["Floyd", "It's a very good mailbox."]] if HsHomes.num("mailed") else [["Floyd", "It'll keep. It's good paper."], ["Norb", "It wouldn't cost any more than the LAMP one."], ["Floyd", "..."], ["Floyd", "I'll walk it down myself. If I think about it, I won't."]])
+			await Workshop.say(s, [["Norb", "I'm going right past the mailbox."], ["Floyd", "..."], ["Floyd", "It's a very good mailbox."]] if HsHomes.num("mailed") else [["Floyd", "It'll keep. It's good paper."], ["Norb", "It wouldn't cost any more than the LAMP one."], ["Floyd", "..."], ["Floyd", "I'll walk it down myself. If I think about it, I won't."]])
 		3:
 			await Workshop.say(s, [["Floyd", "He wrote back."], ["Norb", "What did he say?"], ["Floyd", "\"So is mine.\""], ["Norb", "...That's three WORDS."], ["Floyd", "He was always the talker."]])
-			_won(s, "letters", "It got there", "I'm going to write to somebody. I'm going to tell them something WORKS.")
+			_won(s, "letters", "It got there", "I'm going to write to somebody. I'm going to tell them something works.")
 	HsHomes.put("letters", n + 1)
 	_desk(HsHomes.at_home(g.place, "letters"))
 
@@ -392,12 +392,12 @@ static func _color(s: Story) -> void:
 		_wall(HsHomes.at_home(g.place, "paint"))
 		await Workshop.say(s, [["Harriet", l[i][2]], ["Harriet", ["No. We'll try another one when that's dry.", "It isn't that. Leave it with me a few minutes.", "I don't think it's the color."][n]]])
 		return
-	await Workshop.say(s, [["Norb", "There's a part you keep going AROUND."], ["Harriet", "Where?"], ["Norb", "There. By the door frame. Nineteen colors, and there's a stripe with NONE of them on it."], ["Harriet", "..."], ["Harriet", "That was behind the dresser."],
-		["Norb", "It's pencil. \"THREE.\" \"FOUR.\" \"FOUR, IN SHOES.\" It goes up to..."], ["Harriet", "Six foot one. He's in Denver."], ["Norb", "You don't have to pick a color that goes over it. You can STOP. You just paint up to the edge."],
-		["Harriet", "And leave it showing?"], ["Norb", "It's a MEASUREMENT. You don't paint over your data."], ["Harriet", "..."], ["Harriet", "Hand me the little brush."]])
+	await Workshop.say(s, [["Norb", "There's a part you keep going around."], ["Harriet", "Where?"], ["Norb", "There. By the door frame. Nineteen colors, and there's a stripe with NONE of them on it."], ["Harriet", "..."], ["Harriet", "That was behind the dresser."],
+		["Norb", "It's pencil. \"THREE.\" \"FOUR.\" \"FOUR, IN SHOES.\" It goes up to..."], ["Harriet", "Six foot one. He's in Denver."], ["Norb", "You don't have to pick a color that goes over it. You can stop. You just paint up to the edge."],
+		["Harriet", "And leave it showing?"], ["Norb", "It's a measurement. You don't paint over your data."], ["Harriet", "..."], ["Harriet", "Hand me the little brush."]])
 	HsHomes.put("coats", 4)
 	_wall(HsHomes.at_home(g.place, "paint"))
-	_won(s, "paint", "Up to the edge", "My mother's got one of those. I'm on it. I stop at FOURTEEN. I wouldn't stand still.")
+	_won(s, "paint", "Up to the edge", "My mother's got one of those. I'm on it. I stop at fourteen. I wouldn't stand still.")
 
 
 # ================================================================ the owner
@@ -407,7 +407,7 @@ static func _ask(s: Story) -> void:
 	if HsHomes.num("t_cecil") == 0: await meet(s, "Cecil")
 	var n := HsHomes.num("fish")
 	if n >= FISH.size():
-		g.bark(Fresh.of(["He's gone to the left. I didn't ASK anything.", "He looks like he owns the place. ...He looks like he's looking AFTER it.", "He's at the back. He's thinking about the RUG."]))
+		g.bark(Fresh.of(["He's gone to the left. I didn't ASK anything.", "He looks like he owns the place. ...He looks like he's looking after it.", "He's at the back. He's thinking about the rug."]))
 		return
 	if not HsHomes.rested("fish", 240.0):
 		await g.talk([["Cecil", Fresh.of(["He's resting. He had a visitor.", "One question at a time, please. He likes to swim it off.", "He's having his supper. It's the rent."])]])
@@ -417,5 +417,5 @@ static func _ask(s: Story) -> void:
 	Sound.play("splash", -14.0)
 	await Workshop.say(s, [["Norb", FISH[n][0]]] + FISH[n][1])
 	if n + 1 == FISH.size():
-		await Workshop.say(s, [["Cecil", "Should I tell him?"], ["Norb", "He KNOWS. Look at him. He's known for years."]])
-		_won(s, "fish", "The owner's a fish", "I've dealt with a lot of landlords. I've dealt with one. He's my MOTHER. This one's calmer.")
+		await Workshop.say(s, [["Cecil", "Should I tell him?"], ["Norb", "He knows. Look at him. He's known for years."]])
+		_won(s, "fish", "The owner's a fish", "I've dealt with a lot of landlords. I've dealt with one. He's my mother. This one's calmer.")

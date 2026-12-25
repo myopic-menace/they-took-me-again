@@ -23,7 +23,7 @@ const CLASS := [["Brad", 336.2, 217.4], ["Officer Tweed", 338.0, 217.4], ["Man W
 const NOTES := [
 	["WHO RANG THE BELL? (CHECK ONE.)", "Brad", "\"not me. i was gonna copy off you. but we never even got the test. what was it on\"", "There was a TEST? Nobody ever gave us a test. We just SAT there. And then the bell rang.", "Brad: there was going to be a big spelling test. They never got it."],
 	["DID ANYBODY LEAVE THE ROOM?", "Officer Tweed", "\"I was Door Monitor. I've still got the log. MISS FRYE, OUT, 10:02. BELL, 10:10. MISS FRYE, IN, 10:11. She was out of breath.\"", "He was TWELVE. He wrote it in PEN.", "Officer Tweed was Door Monitor. Miss Frye went out at 10:02, and the bell rang at 10:10."],
-	["WHERE'S MISS FRYE NOW?", "Man With A Ladder", "\"I did her roof. She married one of the Crisps.\"", "One of the CRISPS.", "Miss Frye got married. The man with the ladder did the roof. It's a CRISP roof."],
+	["WHERE'S MISS FRYE NOW?", "Man With A Ladder", "\"I did her roof. She married one of the Crisps.\"", "One of the Crisps.", "Miss Frye got married. The man with the ladder did the roof. It's a Crisp roof."],
 	["AND WHAT DID YOU DO?", "Regular Steve", "\"I WAS NOT AT THIS SCHOOL. I SAW THE CHAIRS. I AM VERY SORRY FOR WHAT I DID. PLEASE TELL ME WHAT IT WAS.\"", "He just wanted to JOIN in.", "Regular Steve isn't from here. He saw the chairs, and he felt GUILTY."],
 ]
 const BLAME := ["It was BRAD.", "It was Steve. He's SORRY.", "It was Miss FRYE."]
@@ -140,7 +140,7 @@ static func _begin(s: Story) -> void:
 	g.face(p.folk[MISS], g.norb)
 	g.face(g.norb, p.folk[MISS])
 	await g.wait(0.5)
-	await g.talk([[MISS, "Vice Principal Crisp. I've been through the old detention book. There are five of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
+	await g.talk([[MISS, "Vice Principal Crisp. The old detention book has to be signed off, every line. There are four of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
 		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."]]
 		+ ([["Norb", "There's SNOW on the grass."], [MISS, "Then nobody will be tempted to nap."]] if Seasons.white(p) else []) + [
 		["Norb", "What if I just go home?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
@@ -189,7 +189,7 @@ static func _pass(s: Story) -> void:
 	miss.turn(0.0)
 	_seat(g, false)
 	g.loose()
-	Sides.found(g, SIDE.id, ["There was a test. Nobody ever GOT it.", "Miss Frye went out at 10:02. The bell rang at 10:10.", "Miss Frye married a CRISP.", "That's everybody. I know who rang it. I'm going to put my HAND up."][i])
+	Sides.found(g, SIDE.id, ["There was a test. Nobody ever GOT it.", "Miss Frye went out at 10:02. The bell rang at 10:10.", "Miss Frye married a Crisp.", "That's everybody. I know who rang it. I'm going to put my HAND up."][i])
 
 
 static func _hand_up(s: Story) -> void:
@@ -213,12 +213,13 @@ static func _hand_up(s: Story) -> void:
 		_seat(g, false)
 		g.loose()
 		return
-	await g.talk([["Norb", "It was Miss FRYE."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a CRISP."]])
+	await g.talk([["Norb", "It was Miss FRYE."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a Crisp."]])
 	Sound.play("clue")
 	for c: Array in CLASS: g.face(p.folk[c[0] + AS], miss)
 	await g.wait(0.6)
 	await g.talk([["Everybody", "Ooooooooh."], [MISS, "..."], [MISS, "It was my first week. There were thirty of you, all sharpening. And I'd left the test on the BUS."], [MISS, "So I rang the bell. And you all ran outside, and it was the loveliest morning."],
 		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an UNDERSTANDING."], [MISS, "You'd given it a name."], ["Norb", "...Belinda."], ["Norb", "Belinda wouldn't go off for NOTHING. I TOLD them that."],
+		["Norb", "But if you KNEW, why did you call me back?"], [MISS, "I got to your line, and I couldn't sign it. Twenty two years, I've been meaning to say so."], [MISS, "I got as far as the loudspeaker. And then I said it was an hour."], [MISS, "I did rather hope somebody would put a hand up."],
 		["Norb", "That's ONE HOUR, Miss Frye."], [MISS, "...That's fair."]])
 	await g.ui.fade(1.0, 0.4)
 	for c: Array in CLASS: p.drop(c[0] + AS)

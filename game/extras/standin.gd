@@ -13,7 +13,7 @@ extends RefCounted
 const NEWS := {"standin": {"when": ["card", 7], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, the lost and found. They're all short of a person."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
-const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],
+const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, and I got to keep my own HAT on.", "Get three stars at each of the jobs he stands in for."],
 	"si_grade": ["Employee Of The Year", "They've run out of ways to make it harder. I've asked.", "Get to the top grade at one of them."]}
 const FACTS := ["In New York they used to fold a paper so that it'd fly. Now it's on a PHONE. You can't hit a dog with a PHONE.", "The man who invented the crosswalk never got to the other side. I can't prove that.",
 	"The most common thing on lost and found shelves is one umbrella. Not umbrellas. It's the SAME one.", "The first stop sign was in Detroit. It was white. Nobody stopped. They thought it was SHY.",

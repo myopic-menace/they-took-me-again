@@ -9,7 +9,7 @@ The strip of numbers on Dot's door says Norb's five foot eight. He's been six fo
   field, where Janice runs a hundred yards in ten seconds. All of them would rather he didn't mention it. It'd break somebody's heart.
 - He sorts it. What's right was made in Pudding Falls. What's too big came on a truck. It isn't the things, it's the STICK: every yard in town is two inches short.
 - The Man With A Tape Measure has been hanging a gate at the community garden for nine years. It's 36 inches, and so's the gap, and it doesn't fit. Whenever he tells
-  anybody, there's a pie on his step. Fourteen so far. Gladys sent the cherry. The town had a meeting.
+  anybody, there's a pie on his step. Fourteen so far. Gladys sent the cherry. The town had a meeting, and there were thirteen at it. (The fourteenth pie is Birdie's.)
 - The courthouse steps: the Sheriff has to be five foot eight, and he's five foot six. Eight paint sticks under his heels. "Turn your stick over." COMPLIMENTS OF
   GROMMET & DAUGHTER. In 1956 her father gave one to every house, all of them copied from his, and his was short. They voted not to tell Birdie.
 - The store: she wanted a horse, and he built her a workbench, and said, "There." It rocked. The two missing inches are under its short leg, with "WHOA" on them. It isn't a
@@ -23,7 +23,7 @@ The strip of numbers on Dot's door says Norb's five foot eight. He's been six fo
 ## The Example (sd_sample.gd)
 From nine closed cases. John Sample's the name on every form in town, "1 Any Street", so that people can see where theirs goes. He isn't real. So how does he owe the library for a book, and who wrote Norb the only fan letter he's ever had?
 - City Hall: Roberta says he's been the example since there were forms, and he pays his water, in cash. She sends him to three places, in any order.
-- The library ("How To Whisper", every Thursday): Regular Steve's writing. The video store ("So You Want To Tango"): the Sheriff's. The motel, one night a year with the curtain shut: Mrs. Hendershot's. "John gets one off."
+- The library ("How To Whisper", eight years late. That's how long Steve has been in town): Regular Steve's writing. The video store ("So You Want To Tango"): the Sheriff's. The motel, one night a year with the curtain shut: Mrs. Hendershot's. "John gets one off."
 - He's who you are when you'd rather it wasn't you. Proudly, Norb tells the Census Man, who's been out by one for nine years. By county rules he now has to read out everything John ever signed, in public, and ask whose it is.
 - Golden Hours: Norb swears he's real and makes him up on the spot, to fit everything on file. Then six people stand up and say they're him. So he says he's leaving, today, on the bus.
 - The bus: they see off an empty suitcase. Steve says "thank you, john" without shouting. Norb offers to watch the street for one night. The bus goes, and the count's even, and it's very quiet. Then it comes back in and a man gets off: "John Sample. I've just moved here."

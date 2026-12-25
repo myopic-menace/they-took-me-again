@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_stood"): done (how many he's stood in), k. The one he's carrying is up in the corner while he's out.
 
-const SIDE := {"id": "sd_stood", "n": 12, "title": "Where She Stood", "sticker": "eye",
+const SIDE := {"id": "sd_stood", "n": 6.8, "title": "Where She Stood", "sticker": "eye",
 	"lead": "Five photographs. She took them, and she never said what they were OF. Her husband wants to know. So I've got to stand where she STOOD.",
 	"truth": "I thought she was taking pictures of the town. The town just kept getting in the WAY."}
 const HIM := "Clement Abernathy"
@@ -126,7 +126,7 @@ static func _clement(s: Story) -> void:
 		sub()["k"] = k + 1
 		await g.talk(AFTER[k % AFTER.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[HIM, "Young man. Would you step a little to the left?"], ["Norb", "Why?"], [HIM, "You're standing in my wife's photograph."], ["Norb", "...That's HERE. That's this BENCH. Who's been taking pictures of where I STAND?"], [HIM, "Estelle. She took hundreds. I've got five in my pocket, and I can't tell what a single one of them is of."],
+		await g.talk([[HIM, "Young man. Would you step a little to the left?"], ["Norb", "Why?"], [HIM, "You're in my light. I'm trying to look at a photograph."], ["Norb", "Of WHAT?"], [HIM, "That's just it. My wife took it. Estelle. She took hundreds. I've got five in my pocket, and I can't tell what a single one of them is of."],
 			["Norb", "Didn't you ask her?"], [HIM, "I asked her why there weren't any of me. She'd say, \"I've got plenty of you.\" Then she'd laugh."], ["Norb", "There's something on the backs."], [HIM, "Oh, she wrote on everything. But there's a street, and there's a bit of sky, and my eyes aren't up to the rest."], ["Norb", "Then somebody's got to go and STAND there."], [HIM, "Would you? It's a lot of walking."], ["Norb", "Sir, this is what I'm FOR."]])
 		Sides.begin(g, SIDE.id)
 	elif out(): await g.talk([[HIM, "Any luck?"], ["Norb", ["I've only just STARTED.", "There's a man in one. With an umbrella. It's probably NOTHING.", "There's TWO of them. In matching umbrellas. Did Estelle have any ENEMIES?", "It's a network. Three men, that I know of. Sir, put the umbrella down SLOWLY.", "There's a fourth. They've got a LUNCH program. Don't answer the door."][mini(done(), 4)]], [HIM, ["She'd have liked you. She liked a person who stood still.", "In this town? You'd be surprised how many there were.", "She wasn't fond of her hairdresser.", "I'm on a bench, son.", "I never do. It's generally for her."][mini(done(), 4)]]])

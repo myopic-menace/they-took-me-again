@@ -17,7 +17,7 @@ class Mow extends Mini:
 		"carl": {"map": ["........##.", "#####......", ".......####", "...........", ".........##", "#..........", "S.........."], "best": "RULULDRURLURULRDLRU"},
 		"gus": {"map": ["S.....##....", "##..........", ".......#.##.", ".##.........", ".......####.", "............", "#.......##.."], "best": "RDRLURURLDRLDRULDLRDL"}}
 	const WAY := {"R": Vector2i(1, 0), "L": Vector2i(-1, 0), "U": Vector2i(0, -1), "D": Vector2i(0, 1)}
-	const OUCH := ["That's how it STOPS.", "It doesn't have a brake. It's got a GNOME.", "Sorry. SORRY. It's the mower.", "I meant that. That's a TURN.", "It's got two speeds. That's the other one."]
+	const OUCH := ["That's how it STOPS.", "It doesn't have a brake. It's got a gnome.", "Sorry. SORRY. It's the mower.", "I meant that. That's a turn.", "It's got two speeds. That's the other one."]
 	var map: Array = []
 	var w := 0
 	var h := 0
@@ -164,7 +164,7 @@ class Mow extends Mini:
 			if held > 0.8:
 				held = -99.0
 				_fresh()
-				said = "I've put it all BACK. Don't ask me how."
+				said = "I've put it all back. Don't ask me how."
 				said_t = 2.5
 				Sound.play("paper")
 		elif not Input.is_action_pressed("g_use"): held = 0.0
@@ -189,7 +189,7 @@ class Mow extends Mini:
 		way = Vector2i.ZERO
 		if left() == 0:
 			var k := float(goes) / par()
-			said = "That's a LAWN. That's what one looks like."
+			said = "That's a lawn. That's what one looks like."
 			said_t = 9.0
 			Sound.play("good")
 			end(3.0 if k <= Settings.by(1.7, 1.35) else 2.0 if k <= Settings.by(3.0, 2.2) else 1.0, 0.1 if robot else 2.0)
@@ -320,7 +320,7 @@ class Knot extends Mini:
 		Sound.play("pin", -8.0)
 		look()
 		if bad.is_empty() and not ended:
-			said = "It's a STRING. It's one string! It was only ever UPSET."
+			said = "It's a string. It's one string! It was only ever upset."
 			said_t = 9.0
 			Sound.play("good")
 			var k := float(moved) / ends.size()

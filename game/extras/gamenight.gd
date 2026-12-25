@@ -5,17 +5,17 @@ extends Node
 
 ## Who can be played, how good they are when the town plays them, and what they say: before, winning, and not.
 const WHO := {
-	"Norb": [0.55, "I've trained for this. I didn't know it was for THIS.", "I'd like to thank the TRUTH.", "The lighting was hostile."],
+	"Norb": [0.55, "I've trained for this. I didn't know it was for this.", "I'd like to thank the truth.", "The lighting was hostile."],
 	"Mom": [0.86, "Oh, I'll just have the one go.", "Was that good? I wasn't really looking.", "Well, I had something in the oven."],
 	"Sheriff Buckley": [0.5, "I'm off duty. Mostly.", "I'll be writing this one up.", "I've seen nothing, and I'll say so in court."],
-	"Mrs. Hendershot": [0.68, "I only came to return a dish.", "I'll be telling everyone. Slowly.", "Klaus put me off. He was STARING."],
+	"Mrs. Hendershot": [0.68, "I only came to return a dish.", "I'll be telling everyone. Slowly.", "Klaus put me off. He was staring."],
 	"Gus": [0.45, "Is this the line for something?", "Free refills on me. They're free anyway.", "I had a spatula in the other hand."],
 	"Wanda": [0.72, "Go on, then, hon. Shove over.", "Tip jar's by the door.", "I've been on my feet since five."],
 	"Kiran": [0.62, "Statistically, somebody has to lose.", "I kept notes. I'll share them.", "Small sample size."],
 	"Dot": [0.58, "I've cleared my calendar. It was clear.", "Ha! Dot, dot, DOT.", "My glasses are at home. Both pairs."],
 	"Pete": [0.66, "My hands are steady before noon. What time is it?", "I'd like to paint this moment. Very small.", "It's a scale problem."],
 	"Walt": [0.4, "In my day there was one game, and it was a stick.", "The stick taught me that.", "The stick was better."],
-	"Big Lorraine": [0.75, "Hold my shoes.", "Put it on the wall, next to the others.", "Best of three. Best of FIVE."],
+	"Big Lorraine": [0.75, "Hold my shoes.", "Put it on the wall, next to the others.", "Best of three. Best of five."],
 	"Some Kid": [0.8, "This is so old.", "Too easy.", "It's lagging."],
 }
 const KINDS := ["HERE", "THE TOWN", "NOBODY"]
@@ -40,7 +40,7 @@ const GAMES := {
 	"bowl": ["League Night", "Three frames. Aim, then power.", 0, 11.0, 27.0],
 	"raccoon": ["Space Raccoon", "Let go, and hope the next planet catches him.", 60, 1500.0, 12000.0],
 	"tax": ["Tax Return 2", "File it or shred it. The rule changes. The rule always changes.", 60, 2500.0, 19000.0],
-	"pigeon": ["Pigeon Fighter", "High: down. Low: up. When there's a crumb, PECK.", 50, 3500.0, 15000.0],
+	"pigeon": ["Pigeon Fighter", "High: down. Low: up. When there's a crumb, peck.", 50, 3500.0, 15000.0],
 }
 
 static var _pics := {} # held on to, or they'd be gone before they're drawn
@@ -611,7 +611,7 @@ class Setup extends Mini:
 			draw_rect(r, Color("2f6b52") if i == 5 else Color("23282c"))
 			if at_ == i: draw_rect(r, UI.GREEN, false, 3.0)
 			middle(r.get_center() + Vector2(0, 9), "START" if i == 5 else GameNight.LENGTHS.filter(func(q: Array) -> bool: return q[0] == rounds)[0][1], 26, Color.WHITE, Kit.bold)
-		if no > 0.0: middle(Vector2(area.get_center().x, area.end.y - 48), "Somebody has to be HERE. The town won't start without you.", 22, UI.AMBER, Kit.bold)
+		if no > 0.0: middle(Vector2(area.get_center().x, area.end.y - 48), "Somebody has to be here. The town won't start without you.", 22, UI.AMBER, Kit.bold)
 
 
 # ================================================================ which one next
@@ -867,7 +867,7 @@ class LastOne extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE LAST TENDER", "%s when everybody's ready" % Controls.key("use") if state == 0 else "First to %d. Only grab a TENDER." % NEED)
+		frame("THE LAST TENDER", "%s when everybody's ready" % Controls.key("use") if state == 0 else "First to %d. Only grab a tender." % NEED)
 		var c := area.get_center() + Vector2(0, 6)
 		var wide := 832.0 / l.size()
 		draw_circle(c + Vector2(0, -40), 118, Color("6a4a34"))
@@ -889,7 +889,7 @@ class LastOne extends Mini:
 			draw_circle(c + Vector2(j, -42), 12, Color("5a6268"))
 		if state > 0: middle(Vector2(c.x, area.position.y + 80), said, 30, UI.AMBER if state != 3 else UI.GREEN, Kit.bold)
 		else:
-			middle(Vector2(c.x, area.position.y + 72), "Everybody at once. The lid comes off. If it's a TENDER, be first." if not alone() else "The lid comes off. If it's a TENDER, be quicker than the town.", 23, UI.TEXT)
+			middle(Vector2(c.x, area.position.y + 72), "Everybody at once. The lid comes off. If it's a TENDER, be first." if not alone() else "The lid comes off. If it's a tender, be quicker than the town.", 23, UI.TEXT)
 			middle(Vector2(c.x, area.position.y + 100), "Grab anything else, or grab too soon, and you sit out.", 22, UI.DIM)
 		for i in l.size():
 			var r := Rect2(area.position + Vector2(24 + wide * i + 4, 376), Vector2(wide - 8, 106))

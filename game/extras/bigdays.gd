@@ -344,7 +344,7 @@ func _steps() -> Array:
 				if G.did("bd_card"):
 					await talk([["Lady Maureen", "Go and tell people it's going to rain, dear."]])
 					return
-				await talk([["Lady Maureen", "Hail, traveler. Name?"], ["Norb", "Sir Norbert of the Lower Room."], ["Lady Maureen", "I've got you down as \"Peasant Three\"."], ["Norb", "What happened to One and TWO?"], ["Lady Maureen", "They've got knees. Here's your card. You own a turnip. You've got one line."], [null, "paper"], ["Norb", "\"Rain's coming.\" And what's my MOTIVATION?"], ["Lady Maureen", "Rain, dear."]])
+				await talk([["Lady Maureen", "Hail, traveler. Name?"], ["Norb", "Sir Norbert of the Lower Room."], ["Lady Maureen", "I've got you down as \"Peasant Three\"."], ["Norb", "What happened to One and Two?"], ["Lady Maureen", "They've got knees. Here's your card. You own a turnip. You've got one line."], [null, "paper"], ["Norb", "\"Rain's coming.\" And what's my MOTIVATION?"], ["Lady Maureen", "Rain, dear."]])
 				g.ui.toast("A turnip", "It's mine. It says so on the CARD.", UI.GREEN)
 				s.done("bd_card"),
 			"@King Randall": func() -> void:

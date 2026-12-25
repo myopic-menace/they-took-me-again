@@ -48,7 +48,7 @@ static func storage(p: Place) -> void:
 	# ---- outside
 	out(p, "ws_gate", 7.5, 21.2, 0, "The gate")
 	for x: float in [2.6, 4.6, 10.4, 12.4, 14.4, 16.4, 18.4, 20.4, 22.4, 24.4]: p.put("chainlink", x, 21.2)
-	p.put("ws_storsign", 14.0, 19.4, 0, {}, u("wl_storsign", "The sign", "\"WE'LL KEEP IT. YOU FORGET IT.\" That's not a slogan. That's a THREAT."))
+	p.put("ws_storsign", 14.0, 19.4, 0, {}, u("wl_storsign", "The sign", "\"WE'LL KEEP IT. YOU FORGET IT.\" Somebody sat down and thought about what people WANT."))
 	p.put("dumpster", 25.6, 14.0, 90)
 	p.put("cans", 3.0, 17.4)
 	for q: Array in [[1.6, 4.0, 1], [2.0, 12.0, 4], [26.2, 5.0, 3], [26.0, 21.8, 2]]: p.put("tree", q[0], q[1], 0, {"n": q[2]})

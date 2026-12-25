@@ -9,10 +9,10 @@ const ENOUGH := 7 # stations heard to the end, and it's a night
 const LAST := ["swap", "golf"] # and on the last night, these two have to be among them: it's how it ends
 const GAP := 240.0
 
-const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Some of the hiss between the stations is left over from the start of the UNIVERSE. So don't turn it off. It's in the middle of something.",
-	["@Gus", "A cow can tell north from south, Gus. All she needs is a CAR."]]
+const FACTS := ["Radio goes further at night. It bounces off the sky. So the sky's in on it.", "Some of the hiss between the stations is left over from the start of the universe. So don't turn it off. It's in the middle of something.",
+	["@Gus", "A cow can tell north from south, Gus. All she needs is a car."]]
 
-const MEDALS := {"airwaves": ["It's All Connected", "Four nights, and I heard it ALL. I've been saying it for YEARS.", "Hear most of the radio stations out, four nights running."]}
+const MEDALS := {"airwaves": ["It's All Connected", "Four nights, and I heard it all. I've been saying it for years.", "Hear most of the radio stations out, four nights running."]}
 
 const NIGHTS := [
 	{
@@ -21,7 +21,7 @@ const NIGHTS := [
 		"police": [["Sheriff Buckley", "Dispatch, I've pulled over a station wagon."], ["Dispatch", "What's the driver look like, Sheriff?"], ["Sheriff Buckley", "Big. Brown eyes. Not saying much."], ["Dispatch", "Did you ask for a license?"], ["Sheriff Buckley", "She ate it."], ["Dispatch", "She ate her license?"], ["Sheriff Buckley", "She ate MINE, Bernice. I had to let her go."]],
 		"ida": [["The Numbers", "Nine. Nine. Two. Butter. Eggs."], ["The Numbers", "Cow. I repeat. Cow."], ["The Numbers", "That isn't an item, Dot. I'm looking out the window."]],
 		"lance": [["Announcer", "Previously, on Dr. Lance, Space Surgeon! He's found a leg! It isn't his!"], ["The Nurse", "Doctor! We know who it belongs to!"], ["Dr. Lance", "Don't tell me. I want to diagnose it."], ["Dr. Lance", "It's a left. So we're looking for somebody who goes in circles."], ["Announcer", "Tune in tomorrow! He's going to try it on!"]],
-		"preach": [["The Preacher", "And LO, the collection plate hath come BACK."], ["The Preacher", "And there was a hoofprint in the crust. And I said, who among us has done this?"], ["The Preacher", "And nobody spoke. But somebody went 'moo'."]],
+		"preach": [["The Preacher", "And LO, the collection plate hath come back."], ["The Preacher", "And there was a hoofprint in the crust. And I said, who among us has done this?"], ["The Preacher", "And nobody spoke. But somebody went 'moo'."]],
 		"swap": [["The Swap Man", "You're on Swap Shop. What have you got?"], ["Dennis", "I want my station wagon back."], ["The Swap Man", "And what are you offering?"], ["Dennis", "Nothing! It's MINE! I only went in to ask what a number five was. I left it running!"], ["The Swap Man", "So who's got it now, Dennis?"], ["Dennis", "...I'd rather not say on the radio."]],
 		"baby": [["A tired dad", "Hush little baby, don't you cry. Papa's just going to make a call."], ["A tired dad", "Hi. Is this Swap Shop? I've got a boat. I've never even taken it out. I want some sleep."], ["A tired dad", "No, sir. That's what I want FOR it."]],
 		"drive": [["Drive-through", "Welcome to Burger Canoe, can I take your order?"], ["A customer", "Moo."], ["Drive-through", "...Do you want fries with that?"], ["A customer", "Moo."], ["Drive-through", "And a number five for the goose. Pull on up, ma'am."]],
@@ -39,8 +39,8 @@ const NIGHTS := [
 		"police": [["Sheriff Buckley", "Dispatch, I'm in a parade."], ["Dispatch", "What parade?"], ["Sheriff Buckley", "I put my lights on to stop it. And a band joined in."], ["Dispatch", "Do you need backup?"], ["Sheriff Buckley", "We could use a trombone."]],
 		"ida": [["The Numbers", "Forty cars. Two buses. One bride."], ["The Numbers", "Cancel the eggs, Dot. I can't get across the road."], ["The Numbers", "...Oh, she's waving. The bride. She's having a lovely time."]],
 		"lance": [["The Nurse", "Doctor! The patient's stuck in traffic! There's some kind of a parade!"], ["Dr. Lance", "Then I'll operate on whoever's here."], ["Dr. Lance", "...Nurse. Why is it only you and me?"], ["Announcer", "Will the Nurse be all right? Tune in tomorrow! She's asked for the day off!"]],
-		"preach": [["The Preacher", "And the cow went FORTH. And the cars went after her. And no man asked WHERE."], ["The Preacher", "That isn't scripture, folks. I'm just looking out the door."], ["The Preacher", "Let us all go and stand on the steps."]],
-		"swap": [["The Swap Man", "So you've got a boat, and you want some sleep. Hold on. I've got Dennis on line two. He's in a lake."], ["A tired dad", "...Has Dennis got any sleep?"], ["Dennis", "I've got my evenings free till I find that car."], ["A tired dad", "Can you hold a baby?"], ["The Swap Man", "Gentlemen, that's a SWAP."]],
+		"preach": [["The Preacher", "And the cow went forth. And the cars went after her. And no man asked where."], ["The Preacher", "That isn't scripture, folks. I'm just looking out the door."], ["The Preacher", "Let us all go and stand on the steps."]],
+		"swap": [["The Swap Man", "So you've got a boat, and you want some sleep. Hold on. I've got Dennis on line two. He's in a lake."], ["A tired dad", "...Has Dennis got any sleep?"], ["Dennis", "I've got my evenings free till I find that car."], ["A tired dad", "Can you hold a baby?"], ["The Swap Man", "Gentlemen, that's a swap."]],
 		"baby": [["A tired dad", "Hush little baby, the boat's all gone. Dennis is coming at half past one."], ["A tired dad", "He's a little damp. He seems very nice. He's lost his car."], ["A tired dad", "Karen. KAREN. It's stopped crying. ...No, it's me. I've stopped."]],
 		"drive": [["Drive-through", "Welcome to Burger Canoe. How many of you ARE there?"], ["A hungry man", "We're with the cow."], ["Drive-through", "Okay. What'll it be?"], ["A hungry man", "What did she have?"], ["Drive-through", "...That's sixty two number fours."]],
 		"golf": [["Golf whisperer", "And there's a pair of headlights on the fairway. I'd whisper, but I'm already whispering."], ["Golf whisperer", "It's a station wagon. It's stopping at the first green. It has put its blinker on."], ["Golf whisperer", "He's looking at the cow. The cow's looking at the ball. The goose is looking at me."]],
@@ -57,11 +57,11 @@ const NIGHTS := [
 		"police": [["Sheriff Buckley", "Dispatch, it's all quiet."], ["Dispatch", "Did you arrest anybody?"], ["Sheriff Buckley", "I gave the goose a ride home."], ["Dispatch", "Front seat or back seat?"], ["Sheriff Buckley", "He asked for the front, Bernice. I'm not made of stone."]],
 		"ida": [["The Numbers", "Eggs. Milk. Butter. You can get across the road again."], ["The Numbers", "Oats. The large bag."], ["The Numbers", "They aren't for me. Don't ask, Dot."]],
 		"lance": [["Dr. Lance", "Nurse! I remember everything! It's MY leg!"], ["The Nurse", "Then whose are you standing on?"], ["Dr. Lance", "..."], ["Dr. Lance", "Tune in tomorrow!"], ["Announcer", "That's MY line."]],
-		"preach": [["The Preacher", "The collection plate has gone AGAIN."], ["The Preacher", "And in its place there was a bag of oats. And a note. 'I O U ONE PLATE.'"], ["The Preacher", "And I looked upon it, and I said: that's more than we usually get."]],
+		"preach": [["The Preacher", "The collection plate has gone again."], ["The Preacher", "And in its place there was a bag of oats. And a note. 'I O U ONE PLATE.'"], ["The Preacher", "And I looked upon it, and I said: that's more than we usually get."]],
 		"swap": [["The Swap Man", "Dennis! Did you get your car back?"], ["Dennis", "I did. There's a cow in it. She won't get out till I've driven her home."], ["The Swap Man", "And what would you like for her?"], ["Dennis", "I'm not swapping her. I just called to say hi."]],
 		"baby": [["A tired dad", "..."], ["A tired dad", "He's asleep. Dennis did a voice. ...I'm asleep. I'm saying this asleep."], ["A tired dad", "Whoever that is, breathing on here. You can stay. Karen says hi."]],
 		"drive": [["Drive-through", "Welcome to Burger Canoe. ...Dennis. You came back."], ["Dennis", "I never found out. What IS the number five?"], ["Drive-through", "Sorry."], ["Dennis", "..."], ["Dennis", "That's all right."]],
-		"golf": [["Golf whisperer", "The cow has put her nose to the ball."], ["Golf whisperer", "It's rolling. It's taking its time. There's a goose holding the flag."], ["Golf whisperer", "It's IN. ...I'm so sorry. I've woken everybody up."], ["Golf whisperer", "He's shaking her hoof. He had half a sandwich in his bag the whole time. He's given it to her."]],
+		"golf": [["Golf whisperer", "The cow has put her nose to the ball."], ["Golf whisperer", "It's rolling. It's taking its time. There's a goose holding the flag."], ["Golf whisperer", "It's in. ...I'm so sorry. I've woken everybody up."], ["Golf whisperer", "He's shaking her hoof. He had half a sandwich in his bag the whole time. He's given it to her."]],
 		"calm": [["A calm lady", "You are calm. You are a lake. There's nobody in you."], ["A calm lady", "...It's a little quiet, isn't it?"], ["A calm lady", "There's a boat here, if anybody wants it. You are calm. You are bringing your own sandwich."]],
 		"time": [["The Time Lady", "At the tone, the time will be exactly right. I went outside and asked somebody."], ["The Time Lady", "At the tone, it'll be now. Make the most of it, hon. It's only on once."]],
 		"bureau": [["Agent Beige", "There was no cow."], ["Agent Taupe", "No."], ["Agent Beige", "She's left her lanyard."], ["Agent Taupe", "Should I shred it?"], ["Agent Beige", "...Put it on the hook. She may not come back."]],
@@ -142,7 +142,7 @@ static func tune(g: Game) -> void:
 	b["out"] = {}
 	b.erase("told")
 	if over(): return # it's all repeats, from here
-	await g.say("Norb", ["", "They were all up late, last time. I don't think they were DONE.", "Everybody on this dial's got the same COW. And not ONE of them knows about the others.", "I've got a map, a pencil and a sandwich. This ends TONIGHT."][night()])
+	await g.say("Norb", ["", "They were all up late, last time. I don't think they were done.", "Everybody on this dial's got the same cow. And not ONE of them knows about the others.", "I've got a map, a pencil and a sandwich. This ends tonight."][night()])
 	g.hush()
 
 
@@ -153,7 +153,7 @@ static func off(g: Game) -> void:
 		if b.out.size() > 1 and not over(): g.ui.toast("Tonight on the dial", "%d heard out to the end. %d would be the whole picture, nearly." % [b.out.size(), ENOUGH], UI.AMBER)
 		return
 	if missing() != "":
-		g.ui.toast("Tonight on the dial", "I can't go to bed NOW. I haven't heard what happened on \"%s\"." % missing(), UI.AMBER)
+		g.ui.toast("Tonight on the dial", "I can't go to bed now. I haven't heard what happened on \"%s\"." % missing(), UI.AMBER)
 		return
 	if b.has("told"): return
 	b["told"] = 1
@@ -162,7 +162,7 @@ static func off(g: Game) -> void:
 		if not over(): g.ui.toast("Tonight on the dial", "I'll try them again in a while.", UI.AMBER)
 		return
 	b["over"] = 1
-	for l: Array in [["Norb", "A whole dial full of stations. One COW."], ["Norb", "They all had a little piece of it. And nobody had the WHOLE thing. Nobody but me."], ["Norb", "I've been saying it for twenty years. It's all CONNECTED."],
+	for l: Array in [["Norb", "A whole dial full of stations. One cow."], ["Norb", "They all had a little piece of it. And nobody had the WHOLE thing. Nobody but me."], ["Norb", "I've been saying it for twenty years. It's all connected."],
 			["Mom", "Did she get home all right, hon?"], ["Norb", "..."], ["Norb", "You were LISTENING?"], ["Mom", "I had it on in the kitchen. I made a pie."]]:
 		await g.say(l[0], l[1])
 	g.hush()

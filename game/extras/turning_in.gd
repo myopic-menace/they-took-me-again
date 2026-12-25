@@ -14,10 +14,10 @@ const HOME := {
 	"Delmar Fitch": [22.0, 7.0, "sd_four"], "Clement Abernathy": [20.5, 7.5, "sd_stood"]}
 ## What he says when he comes by, and what's left is the thing they were standing at: {thing: [who, line]}
 const EMPTY := {
-	"ln_sign": ["Tyler, in line", "Everybody's gone home. That makes me FIRST. ...First for WHAT?"],
+	"ln_sign": ["Tyler, in line", "Everybody's gone home. That makes me first. ...First for what?"],
 	"fd_table": ["Lloyd", "He's left the table out all night. That's a man who TRUSTS people. I'll keep an eye on it."],
-	"rl_desk": ["Goldie", "The Roast Line's closed. So if a turkey goes wrong now, it goes wrong ALONE."]}
-const FACTS := [["night", "They roll the sidewalks up at night. I've never caught them. I've seen where it CREASES."]]
+	"rl_desk": ["Goldie", "The Roast Line's closed. So if a turkey goes wrong now, it goes wrong alone."]}
+const FACTS := [["night", "They roll the sidewalks up at night. I've never caught them. I've seen where it creases."]]
 
 static var _next := 0.0
 static var _said := "" # the last thing he found nobody at

@@ -1010,6 +1010,7 @@ func _petty() -> void:
 		var lv := 1 + i % 3
 		var c := Petty.deal(Petty.CRIMES[i % Petty.CRIMES.size()][0], lv, i % 7 == 0, rng)
 		var s := Petty.suspects(c)
+		if c.by == Petty.OWN.get(c.id, "nobody"): fail("they did it to themselves: %s" % c)
 		if s != ([c.by] if c.by != "" else []):
 			fail("nobody could work this out: %s" % c)
 			return

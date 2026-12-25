@@ -5,21 +5,21 @@ extends RefCounted
 
 const INFO := {"name": "Paws & Effect", "sign": "PAWS & EFFECT", "wide": 6.6, "who": "Dr. Pawlowski", "hours": [8, 18, "\"WALK IN. OR BE CARRIED.\""], "stands": [7.4, 4.0, 0],
 	"wall": "7a9a5a", "brick": 9, "trim": "d87a3a", "floor": "a8b0a4", "floor_p": 5, "paint": "e0dcc0", "light": "fff8e8", "roof": "4a5a3a",
-	"back": ["SHH", 2, ["Something on the other side sneezed. It was a very SMALL sneeze, from very high UP.", "It says \"SHH\". Something in there's asleep. It's SNORING. It's got more than one NOSE.", "I put my ear to it. Something put its ear to the other side."]],
+	"back": ["SHH", 2, ["Something on the other side sneezed. It was a very SMALL sneeze, from very high up.", "It says \"SHH\". Something in there's asleep. It's snoring. It's got more than one nose.", "I put my ear to it. Something put its ear to the other side."]],
 	"shut": "Shut. There's a sign: \"IF IT'S AN EMERGENCY, HOWL.\" I don't think it's for people.", "poor": "You're $%d short. That's all right. So's the ferret.",
 	"quiet": "That's everybody, for now. They've all gone home to be told they were brave.",
 	"verbs": {"sv_table": "Hold somebody still", "sv_scale": "Get on the scale", "sv_vtwait": "See who's waiting", "sv_vtposter": "Read the poster"}}
 const NAMES := {"Dr. Pawlowski": "b8e08a"}
 const LOOKS := {"Dr. Pawlowski": {"skin": "e0b090", "hair": "d8d0c0", "hair_style": "pony", "top": "6ab0a0", "legs": "4a6a70", "belly": 0.3, "tall": 1.08}}
-const NEWS := {"sv_vt": {"when": ["card", 14], "in": "pudding", "thing": "sv_vt_door", "say": ["A vet", "Paws & Effect. They need somebody the animals will TRUST. I've got one of those faces."], "c": "b8e08a"}}
-const FACTS := ["A dog gets a cone so that he can't make it worse. I just get TOLD. I'd sooner have the cone.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with WHAT.",
-	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never NOTICES."], ["@Dr. Pawlowski", "She's been bitten by nine kinds of animal, and one kind of parent."]]
+const NEWS := {"sv_vt": {"when": ["card", 14], "in": "pudding", "thing": "sv_vt_door", "say": ["A vet", "Paws & Effect. They need somebody the animals will trust. I've got one of those faces."], "c": "b8e08a"}}
+const FACTS := ["A dog gets a cone so that he can't make it worse. I just get told. I'd sooner have the cone.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with what.",
+	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never notices."], ["@Dr. Pawlowski", "She's been bitten by nine kinds of animal, and one kind of parent."]]
 const HELLO := [["Dr. Pawlowski", "Shh. There's a hen asleep. What've you got?"], ["Norb", "Nothing. I'm not a PATIENT."], ["Dr. Pawlowski", "Have you got two hands?"], ["Norb", "That's a very personal question."], ["Dr. Pawlowski", "I can listen to a heart, or I can keep the animal calm. I can't do both. My last helper was allergic."],
 	["Norb", "To WHAT?"], ["Dr. Pawlowski", "To helping. Three dollars for each one that goes home happy. They'll tell you what they want. You've just got to know who's talking."]]
 const TALK := [
 	[["Norb", "What's the hardest animal?"], ["Dr. Pawlowski", "Tortoise. You can't tell if you've finished."]],
 	[["Dr. Pawlowski", "A lady brought in a parrot who'd stopped talking."], ["Norb", "What was wrong with him?"], ["Dr. Pawlowski", "Nothing. He'd finished."]],
-	[["Norb", "Could an animal tell you if it came from somewhere ELSE?"], ["Dr. Pawlowski", "They all do. It's the first thing on the form."]],
+	[["Norb", "Could an animal tell you if it came from somewhere else?"], ["Dr. Pawlowski", "They all do. It's the first thing on the form."]],
 	[["Dr. Pawlowski", "Man phoned. He says, \"My dog's eaten a clock.\" I says, \"When?\""], ["Norb", "And?"], ["Dr. Pawlowski", "He says, \"I can't tell NOW.\""]],
 	[["Norb", "Do they ever thank you?"], ["Dr. Pawlowski", "A goat ate my thank you card once. While I was reading it. I think it was from him."]]]
 const ANSWERS := ["Say its name", "Look away", "Scratch its back", "Offer a snack"] # up, right, down, left
@@ -47,9 +47,9 @@ static func job() -> ShJob: return Still.new()
 static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sv_table": await Services.work(s, "vt", Still.new(), ["They're fine. They're all up on the filing cabinet, but they're fine.", "Good hands. A bit of hurt pride, and most of that was yours.", "Not a scratch on you. Do you know how long it's been since I said that to somebody?"], "For bedside manners.")
-		"sv_scale": Services.mull(s, "scale", ["It says I'm a \"LARGE BREED\". I am. I'm proud of it.", "I stood on it with one foot. I'm half a pony.", "It goes up to a cow. I've got room to GROW."])
-		"sv_vtwait": Services.mull(s, "vtwait", ["There's something in the middle box. It's looking at me through one hole. I moved. It changed HOLES.", "One of them's purring. One of them's growling. It's the same one.", "\"THIS WAY UP.\" The arrow's pointing at the floor. Whoever's in there disagrees, QUIETLY."])
-		"sv_vtposter": Services.mull(s, "vtposter", ["\"KNOW YOUR GOAT.\" There's a diagram. It's got a front, a back, and a warning.", "The bottom corner's been eaten. It's the part about CHEWING."])
+		"sv_scale": Services.mull(s, "scale", ["It says I'm a \"LARGE BREED\". I am. I'm proud of it.", "I stood on it with one foot. I'm half a pony.", "It goes up to a cow. I've got room to grow."])
+		"sv_vtwait": Services.mull(s, "vtwait", ["There's something in the middle box. It's looking at me through one hole. I moved. It changed holes.", "One of them's purring. One of them's growling. It's the same one.", "\"THIS WAY UP.\" The arrow's pointing at the floor. Whoever's in there disagrees, quietly."])
+		"sv_vtposter": Services.mull(s, "vtposter", ["\"KNOW YOUR GOAT.\" There's a diagram. It's got a front, a back, and a warning.", "The bottom corner's been eaten. It's the part about chewing."])
 		_: return false
 	return true
 
@@ -63,7 +63,7 @@ static func test(_s: Story, bad: Callable) -> void:
 
 # ================================================================ one hand on somebody
 class Still extends ShJob:
-	const OOPS := ["No. NO. That's the opposite.", "That's what a DOG would want.", "They all think I'M the patient.", "Wrong. There's fur on the ceiling."]
+	const OOPS := ["No. NO. That's the opposite.", "That's what a dog would want.", "They all think I'm the patient.", "Wrong. There's fur on the ceiling."]
 	const ACTS := ["g_up", "g_right", "g_down", "g_left"]
 	var them: Array = []
 	var card := true # still reading what they're like

@@ -5,12 +5,12 @@ class_name NewTown
 ## Extras.box("newtown"): seed. A save from before this hasn't got one, and its town stays exactly as it was.
 
 ## He says one of these the first time he's out in a town he hasn't got the measure of.
-const FEEL := ["Something's different. They've MOVED things. They think I won't notice.", "Same streets. Same faces. Different DRAWERS. I can feel it.", "It's a normal day. That's the first thing that's wrong with it.", "Everybody's smiling. In a different ORDER.",
-	"The town's hiding something. It's hiding it somewhere NEW.", "I had a dream that all the hats swapped places. I woke up, and I had a hat on."]
+const FEEL := ["Something's different. They've MOVED things. They think I won't notice.", "Same streets. Same faces. Different drawers. I can feel it.", "It's a normal day. That's the first thing that's wrong with it.", "Everybody's smiling. In a different order.",
+	"The town's hiding something. It's hiding it somewhere new.", "I had a dream that all the hats swapped places. I woke up, and I had a hat on."]
 ## Or one of these, if it's the only game there's ever been, and there's nothing for it to be different from.
 const FIRST := ["Nice and quiet. That's how they want it.", "Two people said hello. They didn't even know each other. Supposedly.", "It's a normal day. That's the first thing that's wrong with it."]
 
-const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got nineteen drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
+const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got nineteen drawers and one battery. The battery's always dead.", "An empty box isn't empty. It's got a box's worth of nothing in it. They ship it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
 
 
 static func box() -> Dictionary: return Extras.box("newtown")

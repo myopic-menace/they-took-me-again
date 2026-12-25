@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_slips"): f (which slips he's read, a bit each), t (when he got the book, in seconds), by (the time on it), tags {yard: 1 pass, 0 fail}, told (whose answer he's read), late.
 
 const SIDE := {"id": "sd_slips", "n": 5.3, "title": "Inspected By 9", "sticker": "print",
-	"lead": "I sat on a chair, and now there's a slip on my coat. \"INSPECTED BY 9.\" So who's NINE? Where are the other EIGHT?",
+	"lead": "I sat on a chair, and now there's a slip on my coat. \"INSPECTED BY 9.\" So who's Nine? Where are the other EIGHT?",
 	"truth": "There aren't nine of them. There aren't twelve. There's ONE, and he's got a tape measure, and he slept in."}
 const HIM := "Man With A Tape Measure"
 const FACTS := ["Somebody's got a ruler that all the other rulers are measured AGAINST. It's in a vault. In FRANCE. What if they drop it?", "A lawn's the only crop you cut every week and never EAT.",
@@ -16,7 +16,7 @@ const CHAIR := [321.6, 126.9]
 const SLIPS := [
 	["hs_y_ge2", "Gravy Boulevard, on a rocket", "\"INSPECTED BY 12. SEATS: GOOD.\"", "Twelve. There's at least TWELVE of them."],
 	["hs_y_be1", "Biscuit Street, on a bathtub", "\"INSPECTED BY 4. SORRY.\"", "Four's SORRY. What did Four DO?"],
-	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED.\"", "It's straight NOW. So Nine came BACK."],
+	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED. HALF AN INCH.\"", "Half an INCH? Who checks? And it's straight NOW. So Nine came BACK."],
 ]
 const MANY := 6
 const SECS := 120.0 # to do six in. An hour's 84
@@ -24,7 +24,7 @@ const SECS := 120.0 # to do six in. An hour's 84
 const WHY := {
 	"hose": ["It's got its eyes OPEN. That's more than most hoses.", "It LOOKED at me."], "goose": ["Raincoat. Bonnet. That goose is READY.", "It knows what it did."],
 	"well": ["I got my wish. I wished it'd pass.", "It's a bucket. It's been LYING to people."], "trampoline": ["It said \"boing\". That's the correct ANSWER.", "It says \"NO JUMPING\". Then what IS it?"],
-	"hoop": ["I got one in. It's a very fair hoop.", "I didn't get one in. It's CROOKED."], "rocket": ["It's got a blanket. NASA never thinks of a blanket.", "There's only one sandwich, and it's a long way to MARS."],
+	"hoop": ["I got one in. It's a very fair hoop.", "I didn't get one in. It's CROOKED."], "rocket": ["It's got a blanket. NASA never thinks of a blanket.", "There's only one sandwich, and it's a long way to Mars."],
 	"sandbox": ["The trial was fair. The triceratops had a LAWYER.", "The judge was a LEAF."], "birdhouses": ["There's a balcony. Somebody CARES.", "\"NO GULLS.\" That's how it starts."],
 	"bath": ["Roses, up to the neck. That's what a bath's FOR.", "There's no curtain. Those roses are just OUT there."], "swan": ["It used to be a tire. I believe in second CHANCES.", "It's a tire. I'm not going to be told it's a swan."],
 	"rocks": ["The whole family's here, and nobody's fighting. They're ROCKS.", "There's two Kevins. One of them's got some EXPLAINING to do."], "snowman": ["He's out here all YEAR. That's DEDICATION.", "He's PLUGGED IN. Who's on the other end?"],
@@ -158,7 +158,7 @@ static func use(s: Story, id: String) -> bool:
 		sub()["f"] = int(sub().get("f", 0)) | (1 << i)
 		g.place.remove(id)
 		g.loose()
-		Sides.found(g, SIDE.id, "%s" % SLIPS[i][3] if many() < SLIPS.size() else "Nine, twelve, four, and nine again. Every one of them's been MEASURED first.")
+		Sides.found(g, SIDE.id, "%s" % SLIPS[i][3] if many() < SLIPS.size() else "Nine, twelve, four, and nine again. And \"HALF AN INCH\". One of them's got a TAPE MEASURE.")
 	return true
 
 
@@ -184,8 +184,8 @@ static func _sit(s: Story) -> void:
 
 static func _hired(s: Story) -> void:
 	var g := s.g
-	await g.talk([[HIM, "Don't lean on that. It's only just passed."], ["Norb", "WHICH one are you?"], [HIM, "Which what?"], ["Norb", "Are you Nine? Are you TWELVE? ...Are you FOUR? What are you SORRY for?"], [HIM, "There's only me."], ["Norb", "Then who's NINE?"],
-		[HIM, "Nine's not a who. Nine's a when."], ["Norb", "..."], [HIM, "\"Inspected by nine.\" In the morning. I like to get them done early."], ["Norb", "And TWELVE?"], [HIM, "I slept in."], ["Norb", "And FOUR?"], [HIM, "There was a goose."],
+	await g.talk([[HIM, "Don't lean on that. It's only just passed."], ["Norb", "WHICH one are you?"], [HIM, "Which what?"], ["Norb", "Are you Nine? Are you Twelve? ...Are you Four? What are you SORRY for?"], [HIM, "There's only me."], ["Norb", "Then who's Nine?"],
+		[HIM, "Nine's not a who. Nine's a when."], ["Norb", "..."], [HIM, "\"Inspected by nine.\" In the morning. I like to get them done early."], ["Norb", "And Twelve?"], [HIM, "I slept in."], ["Norb", "And Four?"], [HIM, "There was a goose."],
 		["Norb", "..."], ["Norb", "I had a board. I had photographs of all TWELVE of you."], [HIM, "Were any of them me?"], ["Norb", "...Three."]])
 	var by := _clock(G.hour + SECS / 84.0)
 	await g.talk([["Norb", "What do you inspect them FOR?"], [HIM, "Lean. Wobble. General attitude."], ["Norb", "Who ASKED you to?"], [HIM, "Nobody's ever told me to stop."],

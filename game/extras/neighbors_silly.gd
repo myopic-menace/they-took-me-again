@@ -4,7 +4,7 @@ extends RefCounted
 ## these. They're for in between the ones in neighbors_kept.gd.
 
 const FACTS := ["The birthday song was in COURT for years. Every waiter in the country was singing a different one, to be safe.",
-	"If you whisper to somebody, they whisper back. They can't help it. Try it on a TELLER.",
+	"If you whisper to somebody, they whisper back. They can't help it. Try it on a teller.",
 	["@Loretta", "Everybody's teeth are different, Loretta. Even twins'. So a smile's a FINGERPRINT you leave on a sandwich."]]
 
 const TALES := {
@@ -29,17 +29,17 @@ const TALES := {
 				[["Mom", "I took her one bean, in an envelope. She said, \"Sixty two.\" She was thrilled."], ["Norb", "...That IS how many she was up to."]],
 				[["Mom", "There's four thousand and twelve pieces, sweetheart."], ["Norb", "..."], ["Mom", "There's six."]]]],
 	]},
-	"other": {"title": "The Other N. Plunkett", "slow": [5, 6], "after": "after", "end": "My hat brush came back from Apple Creek. It's been USED. He does it the right way, with the nap.", "parts": [
+	"other": {"title": "The Other N. Plunkett", "slow": [5, 6], "after": "after", "end": "My hat brush came back from Apple Creek. It's been used. He does it the right way, with the nap.", "parts": [
 		["Sheriff Buckley", [["Sheriff Buckley", "That was a heck of a speech, son."], ["Norb", "What speech?"], ["Sheriff Buckley", "At the business lunch. It's in the paper. \"N. Plunkett brought the whole room to its feet.\""], ["Norb", "I've only done that once. They were leaving."], ["Sheriff Buckley", "\"Mr. Plunkett is warm, brief, and beautifully dressed.\""], ["Norb", "...Somebody's using my name, Dale."], ["Sheriff Buckley", "I did wonder about \"brief\"."]]],
-		["Loretta", [["Loretta", "Your X-rays came, sweetie. They're gorgeous."], ["Norb", "I haven't HAD any X-rays."], ["Loretta", "\"Plunkett, N.\" Not one filling. The doctor's put them up in the window."], ["Norb", "Those aren't my TEETH, Loretta."], ["Loretta", "I did say to him, that can't be Norbert. This one's smiling."], ["Norb", "I'm smiling now."], ["Loretta", "...Where, sweetie?"]]],
-		["Ms. Quill", [["Ms. Quill", "Mr. Plunkett, I owe you an apology. I had you down as overdue. I've had to write \"overdue, but generous\"."], ["Norb", "Generous how?"], ["Ms. Quill", "The check for the reading lamps. \"N. Plunkett. With thanks for the quiet.\""], ["Norb", "He's donating. In my NAME."]],
+		["Loretta", [["Loretta", "Your X-rays came, sweetie. They're gorgeous."], ["Norb", "I haven't HAD any X-rays."], ["Loretta", "\"Plunkett, N.\" Not one filling. The doctor's put them up in the window."], ["Norb", "Those aren't my teeth, Loretta."], ["Loretta", "I did say to him, that can't be Norbert. This one's smiling."], ["Norb", "I'm smiling now."], ["Loretta", "...Where, sweetie?"]]],
+		["Ms. Quill", [["Ms. Quill", "Mr. Plunkett, I owe you an apology. I had you down as overdue. I've had to write \"overdue, but generous\"."], ["Norb", "Generous how?"], ["Ms. Quill", "The check for the reading lamps. \"N. Plunkett. With thanks for the quiet.\""], ["Norb", "He's donating. In my name."]],
 			["\"He's a COPY. They made a better one.\"", "\"He's from the FUTURE. It goes well.\"", "\"Did the check CLEAR?\""], [
 				[["Ms. Quill", "Then I'd like to know where one sends off for them. I have a sister."]],
 				[["Ms. Quill", "In that case, Mr. Plunkett, you're going to learn to use a bookmark. I'm very moved."]],
 				[["Ms. Quill", "The same day. I looked at your name for quite a while. I had to sit."]]]],
 		["Odessa", [["Norb", "There's TWO of me, Odessa."], ["Odessa", "Sure there is. N. Plunkett, 300 Maple Street, Pudding Falls. And N. Plunkett, 300 Maple Street, Apple Creek. Nathaniel. He sells insurance."], ["Norb", "You knew?"], ["Odessa", "Baby, every town's got a Maple Street. The machine in Cleveland can't tell you apart. I send his on, when I catch it."], ["Norb", "What if it goes the other way? What if somebody wrote to me?"], ["Odessa", "Like who?"], ["Norb", "...The Governor. I've sent him thirty letters. He's never written BACK."], ["Odessa", "..."], ["Odessa", "Oh, baby. He wrote back thirty times."]]],
 		["Mom", [["Mom", "A Nathaniel called for you, hon. Such a nice man. He asked if we'd had any trouble with the Moon."], ["Norb", "He's been READING them."], ["Mom", "All thirty. He thought they were for him. He says he couldn't think what he'd done, but the Governor seemed so tired."], ["Norb", "And now what?"], ["Mom", "Well, he got interested, sweetie. He hasn't slept since the weekend. He wanted to know where you bought your hat."]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "That speech fella's in the paper again, son. It didn't go as well."], ["Norb", "What did he say?"], ["Sheriff Buckley", "\"Plunkett stuns lunch. 'Ask yourselves who chose these napkins,' he told a silent room, and left by the kitchen.\""], ["Norb", "..."], ["Norb", "He went out through the KITCHEN. I've been trying to tell people about the kitchen for YEARS."]],
+		["Sheriff Buckley", [["Sheriff Buckley", "That speech fella's in the paper again, son. It didn't go as well."], ["Norb", "What did he say?"], ["Sheriff Buckley", "\"Plunkett stuns lunch. 'Ask yourselves who chose these napkins,' he told a silent room, and left by the kitchen.\""], ["Norb", "..."], ["Norb", "He went out through the kitchen. I've been trying to tell people about the kitchen for years."]],
 			["\"I've got to STOP him.\"", "\"I've got to MEET him.\"", "\"Who DID choose the napkins?\""], [
 				[["Sheriff Buckley", "I'd let him run it off, son. We did with you."], ["Norb", "I'm still RUNNING."], ["Sheriff Buckley", "It's a big yard."]],
 				[["Sheriff Buckley", "Would you want to? There'd be nobody to disagree with."], ["Norb", "...One of us would have to be wrong."]],
@@ -58,13 +58,13 @@ const TALES := {
 				[["Gus", "Yep."], ["Norb", "What for?"], ["Gus", "Whipped cream. Came right over with it."]],
 				[["Gus", "Go ahead."], ["Norb", "..."], ["Gus", "They're knittin'."]]]],
 		["Dot", [["Dot", "Two dollars. It's for Gus's present."], ["Norb", "It isn't his birthday, Dot."], ["Dot", "I know. He was in here on his birthday. He bought a wiper."], ["Norb", "Then why are you collecting?"], ["Dot", "I'm at forty one dollars. I'm not walking around town giving it back."], ["Norb", "..."], ["Dot", "Two dollars."]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "I'm doing the banner, son. Is there an I in \"seventieth\"?"], ["Norb", "It's not his birthday, Dale. It's in March. He's SIXTY EIGHT."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "I signed a proclamation."], ["Norb", "Proclaiming what?"], ["Sheriff Buckley", "Gus Day. There's a parade. He's leading it."], ["Norb", "Who's he leading?"], ["Sheriff Buckley", "It's a short parade."]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "I'm doing the banner, son. Is there an I in \"seventieth\"?"], ["Norb", "It's not his birthday, Dale. It's in March. He's sixty eight."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "I signed a proclamation."], ["Norb", "Proclaiming what?"], ["Sheriff Buckley", "Gus Day. There's a parade. He's leading it."], ["Norb", "Who's he leading?"], ["Sheriff Buckley", "It's a short parade."]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "It's his ninth this year, dear."], ["Norb", "His ninth what?"], ["Mrs. Hendershot", "Birthday. I can see the counter from here, with the good glasses. \"January 11th. Bulb goes out. Candle. Pie. Singing. February 2nd. Bulb goes out. Candle. Pie.\""], ["Norb", "That's a very unlucky bulb."], ["Mrs. Hendershot", "\"6:58. Gus stretches. 6:59. Bulb goes out.\""], ["Norb", "..."], ["Norb", "He's UNSCREWING it."]],
 			["\"I've got to report this.\"", "\"NINE pies.\"", "\"Why has nobody NOTICED?\""], [
 				[["Mrs. Hendershot", "To whom, dear? The Sheriff does the harmony."]],
 				[["Mrs. Hendershot", "Ten, dear. On his real one, he had two."]],
 				[["Mrs. Hendershot", "Oh, I think people like a song. You don't look up, if you're enjoying yourself."]]]],
-		["Gus", [["Norb", "The BULB, Gus."], ["Gus", "..."], ["Gus", "Yep."], ["Norb", "NINE times!"], ["Gus", "First one was the bulb."], ["Norb", "You've had a parade. You've got forty one dollars' worth of SOCKS."], ["Gus", "Cows've got most of 'em on."], ["Norb", "I ought to tell the whole town."], ["Gus", "Yep."], ["Gus", "Yours is loose, too. The one over your stool. I gave it a quarter turn."], ["Norb", "..."], ["Norb", "What kind of pie?"]]],
+		["Gus", [["Norb", "The BULB, Gus."], ["Gus", "..."], ["Gus", "Yep."], ["Norb", "NINE times!"], ["Gus", "First one was the bulb."], ["Norb", "You've had a parade. You've got forty one dollars' worth of socks."], ["Gus", "Cows've got most of 'em on."], ["Norb", "I ought to tell the whole town."], ["Gus", "Yep."], ["Gus", "Yours is loose, too. The one over your stool. I gave it a quarter turn."], ["Norb", "..."], ["Norb", "What kind of pie?"]]],
 		["Wanda", [["Norb", "I'll just have a coffee. I'll have it RIGHT here. Under this light."], ["Wanda", "Sure, hon."]]],
 	]},
 }
@@ -73,5 +73,5 @@ const TALES := {
 ## What's left behind when they're over.
 static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) -> void:
 	if p.key != "pudding": return
-	if over.call("beans"): add.call("nb_pickles", "sign", 39.4, 62.6, {"t": "HOW MANY\nPICKLES?\n25 CENTS", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a7a3a"}, "Dot's next contest", ["\"HOW MANY PICKLES? 25 CENTS.\" Somebody's written \"KIRAN: STAY OUT\" underneath.", "I can see nine. That's what they WANT me to see. There's a whole MIDDLE to that jar."])
-	if over.call("gus"): add.call("nb_gusday", "sign", 14.6, 64.6, {"t": "GUS DAY\nTODAY", "w": 1.7, "h": 0.8, "y": 0.6, "px": 0.26, "c": "b8483a"}, "The Gus Day banner", ["\"GUS DAY. TODAY.\" The \"TODAY\"'s on a hook. There's one behind it that says \"SOON\".", "\"PARADE AT SIX. BRING YOURSELF.\" That's how many people it NEEDS.", "Somebody's put \"HAPPY 70TH\" on the back. And \"71ST\". And \"72ND\". He's had a busy YEAR."])
+	if over.call("beans"): add.call("nb_pickles", "sign", 39.4, 62.6, {"t": "HOW MANY\nPICKLES?\n25 CENTS", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a7a3a"}, "Dot's next contest", ["\"HOW MANY PICKLES? 25 CENTS.\" Somebody's written \"KIRAN: STAY OUT\" underneath.", "I can see nine. That's what they WANT me to see. There's a whole middle to that jar."])
+	if over.call("gus"): add.call("nb_gusday", "sign", 14.6, 64.6, {"t": "GUS DAY\nTODAY", "w": 1.7, "h": 0.8, "y": 0.6, "px": 0.26, "c": "b8483a"}, "The Gus Day banner", ["\"GUS DAY. TODAY.\" The \"TODAY\"'s on a hook. There's one behind it that says \"SOON\".", "\"PARADE AT SIX. BRING YOURSELF.\" That's how many people it NEEDS.", "Somebody's put \"HAPPY 70TH\" on the back. And \"71ST\". And \"72ND\". He's had a busy year."])

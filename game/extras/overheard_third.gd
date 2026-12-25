@@ -6,24 +6,24 @@ const PAIRS := {
 	"old": {"who": ["Howard", "Lenny"], "again": [["Howard", "(Still nothing.)"], ["Lenny", "(It'll come to me.)"]], "goes": [
 		{"hear": [[0, "It's YOU!"], [1, "It's ME! It's... you!"], [0, "How are the... how are they?"], [1, "Oh, you know. Bigger."]],
 			"say": [["Howard", "(Psst. Do you know who this is?)"], ["Norb", "(You just hugged him.)"], ["Howard", "(He hugged me back. I'm in too deep.)"], ["Lenny", "(Psst. What's his name?)"], ["Norb", "(You don't know EITHER?)"], ["Lenny", "(He asked after my kids. I don't have kids.)"]],
-			"ask": ["How do you two know each OTHER?", "Say NOTHING"], "then": [
+			"ask": ["How do you two know each other?", "Say NOTHING"], "then": [
 				[["Howard", "How do we know each other! Ha!"], ["Lenny", "Ha! Tell him, buddy."], ["Howard", "...No, no. You tell it better."]],
 				[["Norb", "..."], ["Howard", "(Thank you.)"], ["Lenny", "(Thank you.)"], ["Norb", "(I'll be taking this to my grave.)"]]]},
 		{"hear": [[1, "Same time Thursday, pal?"], [0, "Wouldn't miss it, buddy."], [1, "Give my love to the... to everybody."]],
 			"was": [[["Howard", "(He told me how we met. It was at sea. I was very brave.)"]], [["Lenny", "(You kept quiet. I won't forget it. What's YOUR name?)"]]],
-			"say": [["Lenny", "(He had me give a speech at his daughter's wedding.)"], ["Norb", "(What did you say?)"], ["Lenny", "(\"What can I tell you about this guy.\" They clapped for a minute.)"], ["Howard", "(He's taking me fishing on Saturday. He thinks I fish.)"], ["Norb", "(Just ask him his NAME.)"], ["Howard", "(It's been nine weeks! It'd break his heart!)"]],
+			"say": [["Lenny", "(He had me give a speech at his daughter's wedding.)"], ["Norb", "(What did you say?)"], ["Lenny", "(\"What can I tell you about this guy.\" They clapped for a minute.)"], ["Howard", "(He's taking me fishing on Saturday. He thinks I fish.)"], ["Norb", "(Just ask him his name.)"], ["Howard", "(It's been nine weeks! It'd break his heart!)"]],
 			"ask": ["Look at his MAIL", "Ask him how he SPELLS it"], "then": [
 				[["Howard", "(I did. It was all to \"Current Resident\".)"], ["Norb", "...That could be anybody."]],
 				[["Howard", "Say, how do you spell your name, again?"], ["Lenny", "Same as always."], ["Howard", "(...He's good.)"]]]},
 		{"hear": [[0, "There's something I've got to tell you."], [1, "Me first."], [0, "I never saw you before in my life."], [1, "...Oh, thank goodness."]],
 			"say": [["Norb", "So who are you?"], ["Howard", "Howard. I took him for a guy named Pete."], ["Lenny", "Lenny. I was starting to think I was Pete."], ["Norb", "Then it was all over nothing."], ["Lenny", "He drove me to the dentist."], ["Howard", "He's got my spare key."], ["Norb", "..."], ["Norb", "That's more than Pete ever did."]],
-			"ask": ["Start OVER", "What happened to PETE?"], "then": [
+			"ask": ["Start OVER", "What happened to Pete?"], "then": [
 				[["Howard", "Howard. How do you do?"], ["Lenny", "Lenny. ...You know, you look just like a friend of mine."]],
 				[["Howard", "I saw him Tuesday. I walked right up to him."], ["Norb", "And what?"], ["Howard", "He said, \"Do I know you?\""]]]}]},
 	"drive": {"who": ["Francine", "The Instructor"], "again": [["Francine", "Beep beep, hon."], ["The Instructor", "Never distract the driver."]], "goes": [
 		{"hear": [[1, "Mirror."], [0, "I looked."], [1, "Signal."], [0, "Tick. Tick. Tick."], [1, "Now back her in. Easy. ...That's the curb."]],
 			"say": [["Norb", "There isn't any car."], ["Francine", "It's my first lesson."], ["The Instructor", "You don't put a beginner in a car. Somebody could get hurt."], ["Norb", "How many lessons till she gets one?"], ["The Instructor", "I couldn't tell you. Nobody's ever gotten that far."]],
-			"ask": ["You're too close to the HYDRANT", "Let ME drive"], "then": [
+			"ask": ["You're too close to the hydrant", "Let ME drive"], "then": [
 				[["The Instructor", "Don't take advice from a pedestrian, Francine."], ["Norb", "We're ALL pedestrians!"], ["The Instructor", "She isn't. She's a Buick."]],
 				[["The Instructor", "Seat belt."], ["Norb", "..."], ["Norb", "...Click."], ["Francine", "He's left my blinker on."]]]},
 		{"hear": [[0, "Beep beep!"], [1, "What was that for?"], [0, "There's a man in the road."], [1, "That's me, Francine."]],
@@ -34,7 +34,7 @@ const PAIRS := {
 				[["Francine", "That's what I told me."], ["The Instructor", "She wouldn't listen. She was doing forty."]]]},
 		{"hear": [[0, "I passed!"], [1, "She passed."], [0, "First try!"], [1, "She passed everybody. On the right."]],
 			"say": [["Norb", "So NOW you can get a car."], ["Francine", "Oh, I don't want one. I sat in my sister's. You can't hear a thing, and nobody says hello."], ["Norb", "Then what was it all for?"], ["Francine", "I like to know I'm doing it right."], ["The Instructor", "Forty years I've taught this. She's the best I ever saw."], ["Norb", "What do YOU drive?"], ["The Instructor", "..."], ["The Instructor", "I was going to get something when I passed."]],
-			"ask": ["Teach HIM, Francine", "Give me a RIDE home"], "then": [
+			"ask": ["Teach HIM, Francine", "Give me a ride home"], "then": [
 				[["Francine", "Hands at ten and two."], ["The Instructor", "I know where they go."], ["Francine", "Then what are they doing over your eyes?"]],
 				[["Francine", "Hop in, hon."], ["Norb", "..."], ["Norb", "We're walking."], ["Francine", "Roll your window up. There's a draft."]]]}]},
 	"game": {"who": ["Cornelius", "Adele"], "again": [["Cornelius", "Please. I'm nine moves ahead."], ["Adele", "He's nine moves ahead of the wrong thing."]], "goes": [
@@ -73,7 +73,7 @@ const PAIRS := {
 				[["The Tail", "I did, once. I got behind the wrong man."], ["Norb", "What did I do?"], ["The Tail", "\"Subject looks up. Subject looks up. Subject holds a door for a pigeon.\""], ["Norb", "...Put down that she said THANK YOU."]]]}]},
 	"signs": {"who": ["Marvin", "Opaline"], "again": [["Marvin", "YES!"], ["Opaline", "He can't help it. It's a very good word."]], "goes": [
 		{"hear": [[0, "YES!"], [1, "NO!"], [0, "YES!"], [1, "What are we on, anyhow?"], [0, "I thought you knew."]],
-			"say": [["Marvin", "I'm for it."], ["Opaline", "I'm against it."], ["Norb", "For what?"], ["Marvin", "A lady handed me a sign. I was looking for the restroom."], ["Opaline", "I was in line behind him. She'd run out of YES."]],
+			"say": [["Marvin", "I'm for it."], ["Opaline", "I'm against it."], ["Norb", "For what?"], ["Marvin", "A lady handed me a sign. I was looking for the restroom."], ["Opaline", "I was in line behind him. She'd run out of yes."]],
 			"ask": ["I'm FOR it. Whatever it is", "I'm AGAINST it. On principle"], "then": [
 				[["Marvin", "That's two of us!"], ["Opaline", "I'd like a recount."]],
 				[["Opaline", "Finally. Somebody who's thought it through."], ["Norb", "I HAVEN'T."], ["Opaline", "That's all right. It's early."]]]},
@@ -85,7 +85,7 @@ const PAIRS := {
 				[["Marvin", "They came. They took our picture. \"FEELINGS RUN HIGH.\""], ["Opaline", "It doesn't say about what. I think they were hoping we'd tell them."]]]},
 		{"hear": [[0, "We found out."], [1, "Don't tell him, Marvin. He'll only laugh."]],
 			"say": [["Norb", "What is it? What's it about?"], ["Opaline", "It's a bench. They were going to vote on putting in a bench."], ["Marvin", "Right here. Right on this spot."], ["Norb", "And? Did it pass?"], ["Opaline", "They never got to it. There was a protest in the way."]],
-			"ask": ["So do you WANT a bench?", "SIT DOWN, the pair of you"], "then": [
+			"ask": ["So do you WANT a bench?", "Sit down, the pair of you"], "then": [
 				[["Marvin", "Well, I do now. I've been on my feet for weeks."], ["Opaline", "I'm against it."], ["Marvin", "Opaline."], ["Opaline", "...I'd be just as against it sitting down."]],
 				[["Marvin", "What, on the signs?"], ["Opaline", "...Oh, that's better. What's yours say?"], ["Marvin", "I can't see. I'm sitting on it."], ["Norb", "That's called COMPROMISE."]]]}]},
 }
@@ -101,9 +101,9 @@ const LOOKS := {
 	"The Tail": {"skin": "c88a66", "hair": "2a2420", "hair_style": "short", "top": "e8e4d8", "tie": "3a3a44", "coat": "b8a078", "legs": "3a3a40", "glasses": "1a1a1a", "hat": "bucket", "hat_c": "b8a078", "tall": 1.08},
 	"Marvin": {"skin": "8a5c40", "hair": "4a4440", "hair_style": "short", "top": "6aa85a", "legs": "4a5a7a", "shoes": "f0f0f0", "belly": 0.4},
 	"Opaline": {"skin": "ecc4a8", "hair": "b84a3a", "hair_style": "long", "top": "d86a5a", "print": "f8e8c8", "legs": "4a3a44", "glasses": "2a2a2a", "tall": 0.96}}
-const MEDALS := {"onrecord": ["The Whole Town, On Record", "Fifteen arguments. I've settled ALL of them. They're all still GOING.", "The last five pairs turn up on the sidewalks. See every one of them through to the end."]}
+const MEDALS := {"onrecord": ["The Whole Town, On Record", "Fifteen arguments. I've settled ALL of them. They're all still going.", "The last five pairs turn up on the sidewalks. See every one of them through to the end."]}
 const FACTS := [["@Howard", "A name's the one word in a sentence that doesn't MEAN anything, Howard. That's why it falls out."],
-	["@Francine", "The first driver's license went to the man who invented the car, Francine. The neighbors had COMPLAINED."],
-	["@Adele", "They played Battleship on paper for years before anybody made a box for it, Adele. The first navy was a PENCIL."],
-	["@Mr. Pruitt", "Somebody who's lost always walks in a circle, Mr. Pruitt. So if you want to follow them, just WAIT."],
-	["@Marvin", "The dot over an \"i\" is called a tittle, Marvin. There isn't one in \"YES\" or \"NO\". That's how you know they're SERIOUS."]]
+	["@Francine", "The first driver's license went to the man who invented the car, Francine. The neighbors had complained."],
+	["@Adele", "They played Battleship on paper for years before anybody made a box for it, Adele. The first navy was a pencil."],
+	["@Mr. Pruitt", "Somebody who's lost always walks in a circle, Mr. Pruitt. So if you want to follow them, just wait."],
+	["@Marvin", "The dot over an \"i\" is called a tittle, Marvin. There isn't one in \"YES\" or \"NO\". That's how you know they're serious."]]

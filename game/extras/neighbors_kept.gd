@@ -3,7 +3,7 @@ extends RefCounted
 ## Three more stories for neighbors.gd, told from one neighbor to the next, as in neighbors_across.gd. These go in and out of the
 ## stores downtown, and in each of them somebody's been quietly keeping something going for years.
 
-const FACTS := ["The first loaf of bread is older than the first FARM. So somebody was hungry, and THEN they had an idea.",
+const FACTS := ["The first loaf of bread is older than the first farm. So somebody was hungry, and THEN they had an idea.",
 	"In 1911 a watchmaker's daughter carried the right time around London in her purse. People PAID her to look at it.",
 	["@Otto", "There's a bakery with an oven that hasn't gone out since the 1700s. I asked Otto who's WATCHING it. He says that's what a baker is."]]
 
@@ -15,7 +15,7 @@ const TALES := {
 				[["Mrs. Hendershot", "You, dear. Nineteen years on. I'd stopped expecting it."]],
 				[["Mrs. Hendershot", "He's a very good listener. He gets bigger when I talk about my sister."]],
 				[["Mrs. Hendershot", "Forty one. I drew a map."], ["Norb", "...It's a very good map. Can I borrow it?"]]]],
-		["Sheriff Buckley", [["Norb", "Sheriff. Have you got a jar?"], ["Sheriff Buckley", "...That's evidence, son."], ["Norb", "It's wearing a BADGE."], ["Sheriff Buckley", "It's a junior deputy badge. It's only a sticker."], ["Norb", "You deputized it?"], ["Sheriff Buckley", "It was left on the front step in a basket, son. I put out a bulletin. Nobody came. I couldn't put it in the SYSTEM."], ["Norb", "This goes all the way UP, Dale. I need somebody who knows about flour."], ["Sheriff Buckley", "There's Otto, at the bakery. He's shut, though. He's never shut."]]],
+		["Sheriff Buckley", [["Norb", "Sheriff. Have you got a jar?"], ["Sheriff Buckley", "...That's evidence, son."], ["Norb", "It's wearing a badge."], ["Sheriff Buckley", "It's a junior deputy badge. It's only a sticker."], ["Norb", "You deputized it?"], ["Sheriff Buckley", "It was left on the front step in a basket, son. I put out a bulletin. Nobody came. I couldn't put it in the system."], ["Norb", "This goes all the way UP, Dale. I need somebody who knows about flour."], ["Sheriff Buckley", "There's Otto, at the bakery. He's shut, though. He's never shut."]]],
 		["Otto", [["Otto", "There is no bread."], ["Norb", "What happened?"], ["Otto", "Bertram. My starter. One hundred and nine years, he goes up in the night, he comes down in the morning. On Monday he did not go up."], ["Otto", "I made him warm. I gave him the good rye. I played him the accordion."], ["Norb", "And?"], ["Otto", "He is flat."]],
 			["\"What does he LOOK like?\"", "\"Has he ever been OUT?\"", "\"Is there only the ONE of him?\""], [
 				[["Otto", "He is in a jar. He is the color of a sweater. He has bubbles, like somebody who is about to speak."], ["Norb", "...Behind the pickles."], ["Otto", "I am sorry?"], ["Norb", "NOTHING. Don't throw him out."], ["Otto", "Only my sister ever looked after him. One time. In 1998. She would not talk about it. She went across the street, and had an ice cream."]],
@@ -33,10 +33,10 @@ const TALES := {
 				[["Mom", "She cried, and Otto cried, and then she said he'd let the rye get dry. She's staying till spring."]],
 				[["Mom", "It's right by you. Leave him some."]]]],
 	]},
-	"third": {"title": "The Man In The Third Row", "slow": [6], "after": "after", "end": "There's a board by the bus stop now. Everybody in town puts up how it ENDED.", "parts": [
+	"third": {"title": "The Man In The Third Row", "slow": [6], "after": "after", "end": "There's a board by the bus stop now. Everybody in town puts up how it ended.", "parts": [
 		["Mr. Merriweather", [["Mr. Merriweather", "I wonder if I might ask you something, sir. We've a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You pay him?"], ["Mr. Merriweather", "Twelve dollars. He's worth more. But on Friday he stood up, right in the middle of the fishing stories, and he put on his hat and left."], ["Norb", "He walked out? On a FUNERAL?"], ["Mr. Merriweather", "He always has, sir. I took it that he was overcome."], ["Norb", "What does he look like?"], ["Mr. Merriweather", "Gray coat. Third row. I've never learned his name. It's not the sort of thing one can ask a man in tears. The Pastor might know, over at the church."]]],
 		["Pastor Faye", [["Norb", "Do you get a man in a gray coat? In the third row?"], ["Pastor Faye", "Every Sunday, dear. He says \"amen\" as if he's just been handed something."], ["Norb", "Does he stay to the end?"], ["Pastor Faye", "..."], ["Pastor Faye", "No. He slips out during the sermon. I've been cutting it down for him. I started at forty minutes. I'm at twelve."], ["Norb", "He's EDITING you."], ["Pastor Faye", "Well, the rest of them have never been happier."]]],
-		["Ms. Quill", [["Ms. Quill", "The gentleman in the gray coat? He attends my evening lectures, Mr. Plunkett. \"The Envelope: A History.\" He is the audience."], ["Norb", "He's IN the audience."], ["Ms. Quill", "No."], ["Ms. Quill", "He gasped at the gum. I had to put down my pointer."], ["Norb", "And then he left."], ["Ms. Quill", "Just before the stamp. I have forty slides on the stamp."], ["Norb", "He's at the church. He's at the funerals. He's at the envelopes. Nobody's interested in all THREE."]]],
+		["Ms. Quill", [["Ms. Quill", "The gentleman in the gray coat? He attends my evening lectures, Mr. Plunkett. \"The Envelope: A History.\" He is the audience."], ["Norb", "He's IN the audience."], ["Ms. Quill", "No."], ["Ms. Quill", "He gasped at the gum. I had to put down my pointer."], ["Norb", "And then he left."], ["Ms. Quill", "Just before the stamp. I have forty slides on the stamp."], ["Norb", "He's at the church. He's at the funerals. He's at the envelopes. Nobody's interested in all three."]]],
 		["Brad", [["Brad", "Gray coat guy? Bro. That's my live audience. I film in the parking lot, and he stands there and goes, \"Whoa.\""], ["Norb", "And does he see how it comes out?"], ["Brad", "He took off right before I said what the light was."], ["Norb", "What was it?"], ["Brad", "Swamp gas."], ["Norb", "Then he's the smartest man you've ever met."]],
 			["\"He's from a RATINGS company.\"", "\"It's four men with one COAT.\"", "\"He's never seen an ENDING.\""], [
 				[["Brad", "...Did he look like he liked it? Bro. Was he writing?"], ["Norb", "He was CRYING."], ["Brad", "Yes!"]],
@@ -54,11 +54,11 @@ const TALES := {
 				[["Mr. Merriweather", "Ms. Quill sat with him. All forty slides. He's gone to tell the Pastor. She's back up to twenty minutes."]],
 				[["Mr. Merriweather", "Egg, sir. No crusts. I've set two aside for you. You had the look of a man who'd ask."]]]],
 	]},
-	"cards": {"title": "I Know What You Did", "slow": [6], "after": "after", "end": "The coffee's free again at the Gulp 'n' Go. Dot says it's a MISTAKE.", "parts": [
+	"cards": {"title": "I Know What You Did", "slow": [6], "after": "after", "end": "The coffee's free again at the Gulp 'n' Go. Dot says it's a mistake.", "parts": [
 		["Sheriff Buckley", [["Sheriff Buckley", "Somebody's sending letters, son. No name. It was on my desk. \"I KNOW WHAT YOU DID.\""], ["Norb", "What DID you do?"], ["Sheriff Buckley", "I've been up two nights with it. I've made a list. It's mostly parking."], ["Norb", "Is that all it says?"], ["Sheriff Buckley", "No. There's a second line."], ["Sheriff Buckley", "\"THANK YOU.\""], ["Norb", "...That's the most frightening thing I've ever read."]]],
 		["Dot", [["Dot", "Yeah, I got one. I figure it's about the coffee."], ["Norb", "What about the coffee?"], ["Dot", "I don't charge the night nurses. I never told anybody that. So now I charge them."], ["Norb", "You stopped?"], ["Dot", "Somebody knew."]]],
 		["Kiran", [["Kiran", "\"I KNOW WHAT YOU DID. THANK YOU.\" I couldn't think of anything, man. I figured they had the wrong guy."], ["Norb", "So what did you do?"], ["Kiran", "I've been doing stuff. In case. I walked nine dogs. I mowed four driveways."], ["Norb", "You can't mow a driveway, Kiran."], ["Kiran", "I know. It was really hard."]]],
-		["Brad", [["Brad", "Bro. I got the letter. I'm freaking out."], ["Norb", "What did you do?"], ["Brad", "Nothing! I never do anything! That's, like, my whole deal! So what do they KNOW?"]],
+		["Brad", [["Brad", "Bro. I got the letter. I'm freaking out."], ["Norb", "What did you do?"], ["Brad", "Nothing! I never do anything! That's, like, my whole deal! So what do they know?"]],
 			["\"It's BLACKMAIL.\"", "\"It's a WARNING.\"", "\"What did you do on SATURDAY?\""], [
 				[["Brad", "They're not asking for any money, though."], ["Norb", "That's the expensive kind."]],
 				[["Brad", "About what?"], ["Norb", "They're THANKING you. For something you haven't done yet."], ["Brad", "...I'm going to stay in the car."]],
@@ -90,7 +90,7 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 	if p.key != "pudding": return
 	if over.call("jar") and p.spots.has("et_ba"):
 		var b: Vector3 = p.spots["et_ba"]
-		add.call("nb_jars", "nb_jars", b.x + 2.1, b.z - 0.7, {}, "A crate of jars", ["\"TAKE ONE HOME. HE EATS FRIDAYS.\" I've got one, thanks. I've had one since I was FIFTEEN.", "They all went up a bit when I leaned in. They KNOW me.", "One of them's got a junior deputy badge on it. He's only VISITING."])
+		add.call("nb_jars", "nb_jars", b.x + 2.1, b.z - 0.7, {}, "A crate of jars", ["\"TAKE ONE HOME. HE EATS FRIDAYS.\" I've got one, thanks. I've had one since I was FIFTEEN.", "They all went up a bit when I leaned in. They KNOW me.", "One of them's got a junior deputy badge on it. He's only visiting."])
 	if over.call("third"): add.call("nb_ends", "sign", 63.9, 65.2, {"t": "HOW IT ENDED\n(FOR HUGH)", "w": 1.6, "h": 0.8, "y": 0.6, "px": 0.2, "c": "4a5a6a"}, "A board, for Hugh", ["\"HUGH: THE STAMP WINS. MS. Q.\" \"HUGH: AND THEN WE ALL SAID AMEN. P.F.\"", "\"HUGH: IT WAS SWAMP GAS, BRO.\" Somebody's crossed that out. It was ME.", "\"DEAR ALL. PLEASE DON'T TELL ME ABOUT THURSDAY. I'M GOING TO STAY FOR IT. HUGH.\""])
 	if over.call("cards"): add.call("nb_card", "sign", 36.4, 62.6, {"t": "COFFEE:\nFREE FOR\nNO REASON", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "8a4a3a"}, "Dot's sign", ["\"COFFEE: FREE FOR NO REASON.\" She's crossed out the reason. I can still READ it. It says \"NURSES\".", "I had one. I said \"thank you\". She said, \"What have you HEARD?\""])
 

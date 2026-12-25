@@ -61,7 +61,7 @@ const TOOK := [
 	[[PERCY, "What for?"], ["Norb", "So it looks like there's something going ON in here. Something with robes."], [PERCY, "You know, my father had a cape."], ["Norb", "He was AHEAD of his time."]],
 ]
 const AFTER := [
-	[[PERCY, "Evening. We're at forty-one tonight. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on DUTY."], [PERCY, "You're both, son. Everybody's both."]],
+	[[PERCY, "Thirty-eight, last night. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on DUTY."], [PERCY, "You're both, son. Everybody's both."]],
 	[[PERCY, "What goes in first?"], ["Norb", "An onion."], [PERCY, "Correct. It's getting so I like hearing it."]],
 	[["Norb", "Anything to report?"], [PERCY, "Somebody new. Came all the way from the trailers. Didn't say a word, and then he asked for the recipe."], ["Norb", "Did you give it to him?"], [PERCY, "He's got to find the ladles like anybody else."]],
 	[[PERCY, "Leland wants to put pickles in."], ["Norb", "He SWORE."], [PERCY, "He had his fingers crossed. We've added that to the oath."]],
@@ -270,6 +270,13 @@ static func _in(s: Story) -> void:
 		n.position = p.nearest_free(g.norb.position + Vector3(-1.2 - k * 0.9, 0, 0.9 if k == 1 else 0.3))
 		n.speed = 0.0
 		g.face(n, p.folk[PERCY])
+	if G.hour < 17.5 or G.hour >= 20.0: # nobody's eating yet, and he's about to see them at it
+		await g.talk([[PERCY, "You're early. Or you're late. It's at six."], ["Norb", "WHAT'S at six?"], [PERCY, "I couldn't say."], ["Norb", "Then I'll WAIT for it."]])
+		g.ui.fade(1.0, 0.5)
+		await g.wait(0.7)
+		g.set_hour(18.1, true)
+		g.ui.fade(0.0, 0.7)
+		await g.wait(0.8)
 	await g.talk([["Norb", "So this is IT. The Loyal Order of the Ladle. Who do you run? The bank? The WEATHER?"], [PERCY, "Suppers, mainly."], ["Norb", "That's what they'd call... hold on. I can see in, through the slot. That's a very long table."], ["Norb", "There's a lot of chairs. There's STEW."],
 		[PERCY, "Six o'clock, every night. Anybody who's a little short that week."], ["Norb", "But that's... that's only a NICE thing."], [PERCY, "Keep your voice down."],
 		[PERCY, "My father started it. He had a banner made. \"FREE SUPPER.\" You know how many came?"], ["Norb", "How many?"], [PERCY, "None. Folks here would sooner go hungry than be seen going in under that banner."], [PERCY, "So he burned it, and he told one fella it was a secret society. There was an oath. There was a password. You weren't supposed to know."],

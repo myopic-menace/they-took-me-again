@@ -19,7 +19,7 @@
 **asleep** (`game/extras/asleep.gd`): somebody tidies his basement every night. It isn't his mother.
 
 **New cases**
-- klaus (`game/extras/klaus.gd`): everybody confesses to breaking the gnome, each to the wrong day. The owner did it herself, dusting.
+- klaus (`game/extras/klaus.gd`): everybody confesses to breaking the gnome, each to the wrong day. The owner did it herself, dusting, and doesn't know it: he tipped over while she was on the telephone.
 - pages (`game/extras/last_pages.gd`): the librarian took the last pages, so people would come and ask her how it ends. She wrote the list of suspects, and she isn't on it.
 - missed (`game/extras/just_missed.gd`): the man in the raincoat has been one minute behind him all day, and since 1992. He's got something Norb left on the bus. Standing still is the answer.
 

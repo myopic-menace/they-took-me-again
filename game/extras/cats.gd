@@ -14,29 +14,29 @@ const NAMES := {"Ash": "a8b8d0", "Margot": "f0f0f0", "Magnus": "e8d4b0", "Chip":
 ## What to call them before he's read the tag
 const STRANGER := {"ash": "A gray cat", "margot": "A cat in a tuxedo", "magnus": "A cat with a dark face", "chip": "A tabby cat", "alice": "A black cat"}
 const HELLO := {
-	"ash": [["Norb", "The tag says \"ASH\"."], ["Norb", "He's a Russian blue. He's gray. It's a CODE."], ["Norb", "He's looking at me as if I was late."]],
-	"margot": [["Norb", "The tag says \"MARGOT\"."], ["Margot", "MRRROWWW."], ["Norb", "I'm standing right HERE."], ["Margot", "MRRRROWWWWW."], ["Norb", "...She makes some very good points."]],
+	"ash": [["Norb", "The tag says \"ASH\"."], ["Norb", "He's a Russian blue. He's gray. It's a code."], ["Norb", "He's looking at me as if I was late."]],
+	"margot": [["Norb", "The tag says \"MARGOT\"."], ["Margot", "MRRROWWW."], ["Norb", "I'm standing right here."], ["Margot", "MRRRROWWWWW."], ["Norb", "...She makes some very good points."]],
 	"magnus": [["Norb", "The tag says \"MAGNUS\"."], ["Norb", "He's been following somebody. It's his own tail."], ["Norb", "I've had investigations like that."]],
-	"chip": [["Norb", "The tag says \"CHIP\"."], ["Norb", "I said hello, and she fell over."], ["Norb", "She's not hurt. She's just very WELCOMING."]],
-	"alice": [["Norb", "The tag says \"ALICE\"."], ["Norb", "She looked me in the eye. And she did it ANYWAY."], ["Norb", "I've never respected anybody so much."]],
+	"chip": [["Norb", "The tag says \"CHIP\"."], ["Norb", "I said hello, and she fell over."], ["Norb", "She's not hurt. She's just very welcoming."]],
+	"alice": [["Norb", "The tag says \"ALICE\"."], ["Norb", "She looked me in the eye. And she did it anyway."], ["Norb", "I've never respected anybody so much."]],
 }
 const AGAIN := {
-	"ash": ["He's purring. He's checking who SAW.", "I stopped for one second. He's put my hand BACK.", "He's not jealous. He'd just like the others to LEAVE.", "He's got green eyes. He KNOWS he's got green eyes."],
-	"margot": ["She's dressed for the opera. She's also the opera.", "I petted her. She yelled. I stopped. She yelled LOUDER.", "She's telling me about her day. It's all in CAPITALS.", "White gloves. A black coat. She's here to report a CRIME."],
+	"ash": ["He's purring. He's checking who saw.", "I stopped for one second. He's put my hand back.", "He's not jealous. He'd just like the others to leave.", "He's got green eyes. He KNOWS he's got green eyes."],
+	"margot": ["She's dressed for the opera. She's also the opera.", "I petted her. She yelled. I stopped. She yelled louder.", "She's telling me about her day. It's all in capitals.", "White gloves. A black coat. She's here to report a crime."],
 	"magnus": ["He's seen the cord on my robe. It's OVER for the cord.", "He nearly had it that time. He was one tail away.", "Blue eyes. No thoughts. One string.", "He's caught it! ...He doesn't know what to DO with it."],
-	"chip": ["Over she goes. And over. And over. She's in the next COUNTY.", "She's got little light brown spots. It's as if somebody was holding toast.", "I rubbed her belly. I've still got the hand. This is a TRUSTED cat.", "You can't knock her down. She's already THERE."],
-	"alice": ["It was on the box. Now it's not on the box. She's solved it.", "Don't. Alice. Don't. ...She did.", "She's got something in her mouth. It's my PEN. It's my GOOD pen.", "She's been in my pocket. She's left me the lint."],
+	"chip": ["Over she goes. And over. And over. She's in the next county.", "She's got little light brown spots. It's as if somebody was holding toast.", "I rubbed her belly. I've still got the hand. This is a TRUSTED cat.", "You can't knock her down. She's already there."],
+	"alice": ["It was on the box. Now it's not on the box. She's solved it.", "Don't. Alice. Don't. ...She did.", "She's got something in her mouth. It's my pen. It's my GOOD pen.", "She's been in my pocket. She's left me the lint."],
 }
 const YELLS := ["MRROWWW.", "MROW. MROW. MROW.", "MRRRAAAOW?", "WOW. WOWWW.", "MEH. MEHHHH."]
-const MEDALS := {"cats_all": ["Known To The Cats", "Five of them. I didn't choose them. They held a MEETING.", "Say hello to all five cats."], "cats_pile": ["No Room On The Rug", "I stood very still for six minutes. My foot's asleep. So's EVERYBODY.", "Find all five cats in the basement at once."]}
+const MEDALS := {"cats_all": ["Known To The Cats", "Five of them. I didn't choose them. They held a meeting.", "Say hello to all five cats."], "cats_pile": ["No Room On The Rug", "I stood very still for six minutes. My foot's asleep. So's everybody.", "Find all five cats in the basement at once."]}
 const FACTS := [
-	"A cat's got thirty two muscles in each ear. It uses all of them not to LISTEN.",
+	"A cat's got thirty two muscles in each ear. It uses all of them not to listen.",
 	"A group of cats is called a clowder. Or a \"glaring\". I've been IN a glaring.",
-	"Siamese kittens are born white. They go dark where they're cold. They're a THERMOMETER.",
-	"A cat only meows at people. They don't do it to each other. It's CUSTOMER SERVICE.",
-	["basement", "Never make eye contact with a cat. Blink slowly. That's how you sign the CONTRACT."],
-	"A cat's whiskers are about as wide as the cat. It carries its own RULER.",
-	"Cats sleep most of the day. So does everybody who's ever cracked a CASE.",
+	"Siamese kittens are born white. They go dark where they're cold. They're a thermometer.",
+	"A cat only meows at people. They don't do it to each other. It's customer service.",
+	["basement", "Never make eye contact with a cat. Blink slowly. That's how you sign the contract."],
+	"A cat's whiskers are about as wide as the cat. It carries its own ruler.",
+	"Cats sleep most of the day. So does everybody who's ever cracked a case.",
 	["pudding", "Two people in a doorway each step aside. The SAME side. It's the oldest dance there is."],
 ]
 ## Where each of them goes: [place, x, z], or [place, a lot or one of the GROUNDS in Streets, and how far from its corner].

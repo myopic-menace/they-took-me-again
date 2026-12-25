@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_radio"): five, three, two (who he's reported to), out (they've all been called to the statue), box (it's to go back in the box), k (talks since).
 
 const SIDE := {"id": "sd_radio", "n": 1.2, "title": "Copy That", "sticker": "broadcast",
-	"lead": "My coat pocket said \"copy that\". There's a walkie talkie in there, and it isn't MINE. It's got a number on it. I'm EIGHT.",
+	"lead": "My coat pocket said \"copy that\". There's a walkie talkie in there, and it isn't MINE. It's got a number on it. I'm Eight.",
 	"truth": "I took orders all day from a man with very good judgment. He agreed with EVERYTHING I said."}
 const POCKET := "My Pocket"
 const FIVE := "Big Lorraine"
@@ -290,7 +290,7 @@ static func _orders(g: Game) -> void:
 	await g.wait(0.9)
 	await g.talk([["Norb", "Oh, NO."]])
 	await g.wait(0.6)
-	await g.talk([["Norb", "It's ME. I'm ONE. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
+	await g.talk([["Norb", "It's me. I'm One. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
 	var poked := false
 	var spun := false
 	for go in 6:
