@@ -1348,6 +1348,9 @@ func muse() -> String:
 		return Fresh.of(other().SHRUGS)
 	if G.place == "east":
 		return Fresh.of(["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."])
+	if G.place == "pudding" and g.place != null and g.place.inside_house == "":
+		var t := Opinions.here(g.place, g.norb.position) # there may be something to say about where he's standing
+		if t != "": return t
 	if G.place == "bunker":
 		return Fresh.of(["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."])
 	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
