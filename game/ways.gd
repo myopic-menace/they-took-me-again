@@ -160,10 +160,13 @@ static func name_of(k: String) -> String:
 	return k.get_slice(" (", 0)
 
 
+const RULE_OUT := "Rule one out: " # it isn't an answer, so it says what it is, and stands apart from them
+
+
 ## The choices when it's time to name names: the usual ones, and his own.
 static func options(c: Dictionary) -> Array:
 	var k := pick(c)
-	return c.q if k == "" else c.q + ["%s: %s" % [name_of(k), HOW[k][0]]]
+	return c.q if k == "" else c.q + ["%s%s" % [RULE_OUT, HOW[k][0]]]
 
 
 ## His way. They crack, and that's one name fewer. Which one it was, he still has to work out for himself.

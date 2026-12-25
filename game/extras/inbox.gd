@@ -10,7 +10,7 @@ const MOST := 14 # letters kept
 
 const MAIL := [
 	["signin", "step:cows_look", "New sign-in to your account", "DoYourOwn Security", "Somebody signed in to your account.\n\nPlace: a basement\nTime: 3:04 AM\n\nWas this you?\n\n[ YES ]   [ IT WAS ALSO ME ]"],
-	["pie", "case:pie", "INVOICE: 1 slice", "WandaAtTheComet", "To: Sheriff's Office\nFor: one slice, cherry, 2 AM\nAmount: $2.75\n\nSTATUS: NOT SENT\n\nI only typed it up to see how it looked, sugar. Don't you dare."],
+	["pie", "case:pie", "INVOICE: 1 slice", "WandaAtTheComet", "To: Sheriff's Office\nFor: one slice, cherry, 2 AM\nAmount: $3.00\n\nSTATUS: NOT SENT\n\nI only typed it up to see how it looked, sugar. Don't you dare."],
 	["fedora", "case:fedora", "About your town's order", "Drizzle & Dusk, Hatters", "Dear Pudding Falls,\n\nThank you for your order of 212 hats, all in the same size.\n\nWe assumed it was one man with a problem. We've sent HIM a coupon.\n\n(Your coupon: $1 off.)"],
 	["loaf", "case:loaf", "RE: your mother's meatloaf", "Frozen Food, Head Office", "Dear Mr. Plunkett,\n\nWe've made it exactly as listed. There's something missing.\n\nThe laboratory says it's \"about four minutes long\", and that it goes up at the end.\n\nPlease advise."],
 	["pump", "case:pump", "Dear Mr. P. Four", "Balloon & Party Wholesale", "Dear Mr. Four,\n\nYou're our best customer, twenty years running, and we've never once spoken on the phone.\n\nWe'd love to have you up to the city for lunch. Do you need a parking space, or are you attached to something?"],
@@ -26,7 +26,7 @@ const MAIL := [
 	["record", "case:record", "Your Permanent Record is ready", "County Records", "Your file's too large to attach.\n\nPlease come and get it in person. Bring a wagon.\n\nWe've filed it under \"?\". It's the only thing in there."],
 	["vote", "case:vote", "From the Mayor's office", "Mayor Goose (by assistant)", "Dear Mr. Plunkett,\n\nHonk.\n\n(What the Mayor means is that your suggestions have been received, considered, and eaten.)"],
 	["airport", "case:airport", "Your miles are about to expire!", "Pudding Falls Airport Rewards", "Dear frequent flyer,\n\nYou've earned: 6 feet.\n(Three up. Three down.)\n\nYou can redeem them for:\n- One peanut\n- A look at the captain's hat"],
-	["people", "case:people", "RE: your bills", "Judge Pike, Chambers", "The court has received your bill for \"emotional brims\". DENIED.\n\nThe court has also received your cat's bill. It was a mouse, on the bench, facing up.\n\nPAID in full."],
+	["people", "case:people", "RE: your bills", "Judge Pike, Chambers", "The court has received your bill for \"emotional brims\". DENIED.\n\nThe court has also received your cat's bill. It was a mouse, on the bench, facing up.\n\nPAID IN FULL."],
 	["ohio", "case:ohio", "HOW WAS YOUR VISIT TO OHIO?", "OHIOLAND", "PLEASE RATE OUR OHIO.\n\n1. HOW MUCH OHIO WAS IT.\n2. WAS IT TOO OHIO.\n3. YOU CAME FOURTH AT BEING YOU. WOULD YOU LIKE A REMATCH.\n\nEVERY ANSWER WINS A CORN."],
 	["decaf", "case:decaf", "RECALL NOTICE", "Big Bean Wholesale", "We regret to say that our coffee wasn't.\n\nPlease return any beans you have left. If you've drunk them, please return when you wake up."],
 	["gator", "case:gator", "Linda's checkup", "Pudding Falls Dental", "This is a reminder that LINDA is due for a cleaning.\n\nLinda has 80 teeth. Please allow the whole of Thursday.\n\nWe've borrowed a longer chair, and a braver dentist."],

@@ -260,7 +260,7 @@ const NEIGHBORS := {
 		["There's one hen that looks at me.", ">What does she know?", "It's more that she isn't telling the others."],
 		["Scarecrow's gone.", ">STOLEN?", "Nope. He's in the next field. I think he likes it better."],
 		["#night", "Listen to that.", ">I don't hear ANYTHING.", "Yep. That's the good kind."],
-		["You ever want to buy a cow?", ">why? What's wrong with her?", "Nothing. I just like to ask folks. You learn a lot."],
+		["You ever want to buy a cow?", ">Why? What's wrong with her?", "Nothing. I just like to ask folks. You learn a lot."],
 		["My brother moved to the city.", ">What's he do there?", "Says he looks at a cow, on a calendar."],
 		["Got a letter from the bank.", ">What did it say?", "Didn't open it. It looked happy enough."],
 		["Rooster's been late all week.", ">What's he blame it on?", "Won't discuss it. Just stands there, like it's still dark."],

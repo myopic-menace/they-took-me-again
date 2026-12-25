@@ -420,7 +420,7 @@ class Jacks extends Turns.Desk:
 		Sound.play("ring", -8.0)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "%s: left for the OVEN, right for the sky     %d of %d" % [Controls.key("move"), on + 1, o.calls.size()])
+		frame(o.title, "" if done else "%s: left for the OVEN, right for the SKY     %d of %d" % [Controls.key("move"), on + 1, o.calls.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		draw_rect(r, Color("4a3a30"))
 		draw_rect(r.grow(-8), Color("5e4a3a"))

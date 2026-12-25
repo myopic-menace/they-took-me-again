@@ -87,7 +87,7 @@ static func dream(p: Place) -> void:
 	add.call(5, "balloons", 16.4, 4.4)
 	add.call(5, "mirrorball", 9, 8.4, 0, {}, {"free": true, "s": 1.8})
 	# the forum
-	add.call(6, "replywall", 9, 1.4, 0, {}, u("dreamwall", "The Forum", "\"41,207 posts. 41,207 by me. One view.\" who?"))
+	add.call(6, "replywall", 9, 1.4, 0, {}, u("dreamwall", "The Forum", "\"41,207 posts. 41,207 by me. One view.\" Who?"))
 	for k in 2:
 		add.call(6, "seats", 4.4 + k * 9.2, 4.4, 180, {"n": 7, "rows": 2}, {"free": true})
 		add.call(6, "seats", 4.4 + k * 9.2, 7.2, 180, {"n": 7, "rows": 2}, {"free": true})

@@ -258,7 +258,7 @@ const EXPLAINS := {
 		# laws, etiquette, small rules
 		"You can't be arrested if you're still talking. That's not the law. But they're usually too polite.",
 		"Capital letters are a thousand years older than the small ones. People were shouting first. The whispering came later.",
-		"The very first crossword had the same answer in it twice. DOVE. And then dove. Nobody's ever explained the second dove.",
+		"The very first crossword had the same answer in it twice. DOVE. And then DOVE. Nobody's ever explained the second dove.",
 		"A man once read a book without moving his lips, and somebody wrote it DOWN. That's how odd it was. Everybody else did it out loud.",
 		"The first license plates were made of leather. You had to make your own. They were trusting people. It didn't last.",
 		"A cow eats about a hundred pounds a day. EVERY day. Nobody's asking what she's getting ready for.",
