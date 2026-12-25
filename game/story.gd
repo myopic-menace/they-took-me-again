@@ -1810,7 +1810,7 @@ func _one() -> Array:
 			done("read")}},
 
 	{"id": "pie", "place": "basement", "hour": 14.5, "only_case": "pie", "goal": "Solve the case of the missing pie", "at": func() -> String: return "pudding:" + str(Cases.next("pie").get("at", "@Wanda")), "need": ["case_pie"], "cases": {"pie": -1},
-		"run": func() -> void: now["sub"] = "The green arrow follows the case. {board} opens your files.",
+		"run": func() -> void: now["sub"] = ("The green arrow follows the case." if Settings.arrow else "The map shows where the case goes.") + " {board} opens your files.",
 		"arrive": func(p: String) -> void:
 			if p == "pudding" and not G.did("daylight"):
 				G.flags["daylight"] = true
