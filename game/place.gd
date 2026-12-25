@@ -1252,7 +1252,30 @@ func enter(at: Vector3) -> void:
 	_mix = 1.0
 	_strip = -1
 	_all = true
+	if sky: _been_through(at)
 	for i in 6: _look(0.2, at, true)
+
+
+## He starts off inside a house, so he's walked in: whatever part of it opens onto where he is, with no door between, he has seen.
+## Without this the room next to him stood empty, after a save, until he'd taken a few steps.
+func _been_through(at: Vector3) -> void:
+	var r := room_of(at)
+	if r < 0: return
+	var id: String = rooms[r].house
+	var had := {}
+	var todo: Array[Vector2i] = [Vector2i(floori(at.x), floori(at.z))]
+	while not todo.is_empty():
+		var t: Vector2i = todo.pop_back()
+		if had.has(t) or not within(t.x, t.y): continue
+		var on := room_at[tile(t.x, t.y)]
+		if on < 0 or rooms[on].house != id: continue
+		had[t] = true
+		var c := _dot(t * 2)
+		for q: int in [c, c + 1, c + w * 2, c + w * 2 + 1]: _seen_ever[q] = 1
+		if not edges.has(Vector3i(t.x, t.y, 0)): todo.append(t + Vector2i(0, -1))
+		if not edges.has(Vector3i(t.x, t.y + 1, 0)): todo.append(t + Vector2i(0, 1))
+		if not edges.has(Vector3i(t.x, t.y, 1)): todo.append(t + Vector2i(-1, 0))
+		if not edges.has(Vector3i(t.x + 1, t.y, 1)): todo.append(t + Vector2i(1, 0))
 
 
 ## Shows everything at once, for pictures and for when he looks from above.
