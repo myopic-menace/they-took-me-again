@@ -333,7 +333,7 @@ class Moving extends Mini:
 		draw_rect(Rect2(him + Vector2(-21, 35), Vector2(42, 30)), Color("fbf8ee"))
 		for i in mini(marks, 4): draw_line(him + Vector2(-15 + i * 9, 40), him + Vector2(-15 + i * 9, 58), Color("a83a34"), 3)
 		draw_rect(Rect2(a + Vector2(24, 418), Vector2(832, 60)), Color("1c1f20"))
-		if shut > 0.0: text(a + Vector2(44, 456), "\"That's two. I'm writing that down.\"", 26, Color("ffb08a"), Kit.hand)
+		if shut > 0.0: text(a + Vector2(44, 456), "\"That's two. I'm writing that down.\"" if marks < 3 else "\"That's two. ...I've run out of page.\"", 26, Color("ffb08a"), Kit.hand)
 		else:
 			text(a + Vector2(44, 456), "How much it looks like a bus stop", 18, UI.TEXT, Kit.bold)
 			draw_rect(Rect2(a + Vector2(350, 440), Vector2(484, 18)), Color("0e1112"))

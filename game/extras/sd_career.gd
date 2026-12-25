@@ -231,7 +231,7 @@ class Hands extends Mini:
 	func pick(i: int) -> void:
 		if ended or busy > 0.0: return
 		if up[i] < 0:
-			busy = 0.45
+			busy = 0.25
 			says[i] = DOWN_[i]
 			return
 		var q: Array = TELL[up[i]]
