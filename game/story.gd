@@ -2911,7 +2911,7 @@ func _six() -> Array:
 				await say("Sheriff Buckley", "Well, I had to put SOMETHING, son. I didn't want them to stop.")
 				if G.did("cf_shown"): await say("Sheriff Buckley", ["You put on a slide show. You said we were in DENIAL. I've thought about that, son. In several chairs.", "You put on a slide show. You asked if anybody believed it. I should've put my hand up.", "You put on a slide show, and you said thank you after. I went home and told my dog."][int(G.choices.get("press", 0))])
 				await say("Sheriff Buckley", "I've started one of my own. Number two hundred and thirteen. I'm stuck on \"What did you see.\"")
-				await say("Sheriff Buckley", ["S, A, U. ...Is it one C? ...There. I've never had to spell it before.", "\"Big. Lights. Scared.\" ...Huh. That's all there was room for. It's right, though.", "No, son. I've put gas two hundred and twelve times. I'm all out of GAS."][await g.ask(["\"Put: a saucer.\"", "\"Put whatever YOU saw.\"", "\"Put gas, Dale. If it helps.\""])])
+				await say("Sheriff Buckley", ["\"A saucer.\" ...Well, there. It looks smaller, written down.", "\"Big. Lights. Scared.\" ...Huh. That's all there was room for. It's right, though.", "No, son. I've put gas two hundred and twelve times. I'm all out of GAS."][await g.ask(["\"Put: a saucer.\"", "\"Put whatever YOU saw.\"", "\"Put gas, Dale. If it helps.\""])])
 				await say("Sheriff Buckley", "There. That's mine signed. Now let's see yours.")
 				await say("Sheriff Buckley", ["That's a heavy pen, son. That's a pen with something to SAY.", "It smells like grapes. ...I'm going to need this back after.", "The bank's been looking for this. I've got a report on it. It's from you."][await g.ask(["(The good pen. It's for testimony.)", "(The glitter pen. It's all that's left.)", "(The pen from the bank. It's still got the chain on.)"])])
 				await _reason("Sheriff Buckley")
@@ -3205,9 +3205,9 @@ func _lull(n: int) -> void:
 	g.ui.goal(["Explain things to the Auditor", "Tell him nothing he can check", "Tell him about nothing"][n], now.sub)
 	_keep_at("The Auditor", [
 		["There are nine shapes of paperclip. Six of them are for show.", "The Roswell file is ninety pages long. I've read it standing up."],
-		["It's after supper. You're on the couch. You can hear the tap running in the kitchen.", "She's humming. It isn't a song. It's only what the dishes sound like.", "Somebody puts a plate away. You know which cupboard, by the noise."],
+		["It's after supper. You're on the couch. You can hear the tap running in the kitchen.", "She's humming. It isn't a song. It's only what the dishes sound like.", "Somebody puts a plate away. You know which cabinet, by the noise."],
 		["It was Sunday. There was a show on. I don't remember what it was.", "Mom said, \"That's nice.\" I said, \"Yeah.\"", "The lamp was on. It got dark, and nobody got up to do anything about it.", "And nothing happened. All evening. I'd like to do it again."]][n],
-		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cupboard?", "...And then what?"][n])
+		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cabinet?", "...And then what?"][n])
 
 
 func _he_checks() -> void:
