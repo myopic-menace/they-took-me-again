@@ -17,7 +17,7 @@ Eighteen homes he can go into have nothing to do with the plot. `done_<home>` in
 | show | Candace | A model home. The fridge, the couch and the oven have something real in them | She lives there. She sells it to herself |
 | noises | Mr. Foley | Guess the noise, three a visit, nine in all | The one he never got is somebody in the next room |
 | ball | Arnie | One rubber band a visit. It grows | At ten it won't go through the door, and it's called Norb |
-| polls | Eunice | Votes on things of no importance, five of them | He's all of the turnout. She'd put him down as likely |
+| polls | Henrietta | Votes on things of no importance, five of them | He's all of the turnout. She'd put him down as likely |
 | quiz | Rhoda | Three questions a visit, all of them true. First to three rounds | She was on the show once. She'd buzzed before the question. "Toaster" |
 | jigsaw | Truman | Two thousand pieces of sky. Three to find by their shape | The last one's been on Norb's shoe since the first day |
 | letters | Floyd | Writes to companies to say that things work. Norb picks a word | The third letter's to his brother. He writes back: "So is mine." |

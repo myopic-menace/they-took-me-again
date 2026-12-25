@@ -205,10 +205,9 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("hs_y_"):
 		var t: Dictionary = s.g.place.things.get(id, {})
 		if not t.has("yard"): return false
-		var l: Array = HsYards.LIST[t.yard][1]
 		var n := int(t.get("seen", 0))
 		t.seen = n + 1
-		s.g.bark(l[n % l.size()])
+		s.g.bark(HsAgain.yard(id.trim_prefix("hs_y_"), t.yard, n))
 		return true
 	if id.begins_with("hs_k_"):
 		await knock(s, id.trim_prefix("hs_k_"))
@@ -228,9 +227,9 @@ static func knock(s: Story, at: String) -> void:
 	Sound.play("thud", -8.0, 1.5)
 	await g.wait(0.7)
 	if not own.is_empty():
-		var box := Extras.box("houses")
-		var n := int(box.get("k_" + at, 0))
-		box["k_" + at] = n + 1
+		var box := Extras.box("biscuit" if Biscuit.HEARD.has(at) else "nb") # the same count as for what gets out by itself, or he knocks and hears it twice
+		var n := int(box.get("d_" + at, 0))
+		box["d_" + at] = n + 1
 		await g.say(VOICE, own[n % own.size()])
 	else: await HsDoors.hear(s, HsDoors.knocks(at, g.place.things["hs_k_" + at].who, up(g.place, at, g.hour)))
 	g.hush()
@@ -269,6 +268,8 @@ static func robot(g: Game) -> void:
 			await HsDoors.hear(g.story, l)
 			for t: String in l:
 				if t.begins_with("~") and t != "~" and not ResourceLoader.exists("res://sounds/%s.ogg" % HsDoors.SOUNDS.get(t.substr(1), t.substr(1))): push_error("ROBOT FAILED, no such sound: %s, behind %s" % [t, who])
+	for kind: String in HsYards.LIST:
+		if HsAgain.YARDS.get(kind, []).size() < 3: push_error("ROBOT FAILED, he doesn't notice another yard with " + kind)
 	g.hush()
 	for key: String in ["pudding", "zz_shut"]: # and a street that's only there while somebody's building one
 		if key != "pudding" and not Extras.table("PLACES").has(key) or not g.get_place(key).has_meta("hs_fronts"): continue
