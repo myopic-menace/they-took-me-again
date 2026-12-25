@@ -4,7 +4,7 @@ extends RefCounted
 ## turns up at a time, and it waits. If he doesn't come across it, there's another, up to three. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
-##   const SIDE := {"id": "sd_x", "n": 1 (its turn), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
+##   const SIDE := {"id": "sd_x", "n": 1 (its turn, 2.5 comes between two and three), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
 ##   can(p) -> bool            whether everything it needs is on the map. Until then it isn't offered
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page

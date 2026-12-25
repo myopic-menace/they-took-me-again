@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_ducks"): quack (who's doing it), asked (who he's tried), show (how well it went, 0 to 1), k (which line's next).
 
-const SIDE := {"id": "sd_ducks", "n": 15, "title": "Six Ducks (Please Count)", "sticker": "eye",
+const SIDE := {"id": "sd_ducks", "n": 2.5, "title": "Six Ducks (Please Count)", "sticker": "eye",
 	"lead": "There's a letter taped over the duck sign. The COUNTY's coming to count them. And the Park Keeper's gone the color of MILK.",
 	"truth": "I've spent my life looking for the man behind the cover-up. He was up to his neck in a pond. He had a RING on."}
 const KEEPER := "Park Keeper"
@@ -48,7 +48,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Parks.has_(p, "
 
 static func note() -> Dictionary:
 	if has("quack"): return {"hint": "%s's on for noon. Get in the reeds at the duck pond, in Pocket Park." % sub().quack, "at": "sd_ducks_reeds"}
-	return {"hint": ["Find somebody who can quack, and keep a SECRET.", "Somebody ELSE must be able to quack.", "Nobody can quack. Mom hasn't had a go. There's nothing Mom can't DO."][mini(asked().size(), 2)]}
+	return {"hint": ["Find somebody who can quack, and keep a SECRET.", "Somebody ELSE must be able to quack.", "Nobody can quack. I haven't asked MOM. There's nothing Mom can't DO."][mini(asked().size(), 2)]}
 
 
 static func got() -> Array:
@@ -272,7 +272,7 @@ static func _noon(s: Story) -> void:
 		tw.tween_property(l[3], "rotation:x", 0.6, 0.35)
 		tw.tween_property(l[3], "rotation:x", 0.0, 0.5)
 		await g.wait(1.2)
-	await _say(g, [["Norb", "..."], ["Norb", "I bowed BACK. I'm not a MONSTER."]])
+	await _say(g, [["Norb", "..."], ["Norb", "I bowed BACK. I wasn't going to be the RUDE one."]])
 	await _out(g, g.norb.position)
 	_new_sign(p)
 	g.loose()
