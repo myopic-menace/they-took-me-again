@@ -734,7 +734,7 @@ class Bowl extends Mini:
 			Sound.play("roll")
 
 	func _draw() -> void:
-		frame("LEAGUE NIGHT", ["%s to set your aim." % Controls.key("use"), "%s to set your power." % Controls.key("use"), "%s: LEAN." % Controls.key("move"), ""][state])
+		frame(o.get("title", "LEAGUE NIGHT"), ["%s to set your aim." % Controls.key("use"), "%s to set your power." % Controls.key("use"), "%s: LEAN." % Controls.key("move"), ""][state])
 		var c := area.get_center() + Vector2(0, 8)
 		draw_rect(Rect2(c.x - 150, area.position.y + 56, 300, 440), Color("3a3a40"))
 		draw_rect(Rect2(c.x - 112, area.position.y + 56, 224, 440), Color("d8a868"))
@@ -759,7 +759,7 @@ class Bowl extends Mini:
 				draw_circle(q, 9, Color("f0ece0"))
 		if o_.y + ball.y > area.position.y + 78:
 			draw_circle(o_ + ball + Vector2(3, 5), 22, Color(0, 0, 0, 0.3))
-			draw_circle(o_ + ball, 22, Color("7a3aa0"))
+			draw_circle(o_ + ball, 22, Color(o.get("ball", "7a3aa0")))
 			for i in 3:
 				draw_circle(o_ + ball + Vector2.from_angle(t * vel.length() * 0.02 + i * 0.8) * 9, 3.5, Color("2a1040"))
 		text(area.position + Vector2(36, 120), "NORB", 26, UI.GREEN, Kit.bold)

@@ -111,7 +111,7 @@ class Laundry extends Small:
 	const INFO := {"name": "Spin Cycle", "sign": "SPIN CYCLE", "wide": 5.2, "who": "Irma", "hours": [6, 22, "\"LAST WASH AT 9. I MEAN IT, RUSSELL.\""], "stands": [8.4, 2.0, 0],
 		"wall": "8ac0c8", "brick": 9, "trim": "e8c040", "ink": "3a3a2a", "floor": "d0d8d8", "floor_p": 5, "paint": "e8ecd8", "glow": "f0ffff", "light": "e8f8ff", "roof": "4a6a70",
 		"shut": "Shut. One of them's still going around in there. Somebody's going to come back to a very clean SURPRISE.", "poor": "You're $%d short, honey. I'd cover you, but then I'd have to cover Russell.",
-		"verbs": {"sh_washers": "Watch a load go around: $1", "sh_socks": "Look at the sock board"}}
+		"verbs": {"sh_washers": "Watch a load go around: $1"}}
 	const HELLO := [["Irma", "Sit anywhere, honey. Not there. That's Russell's."], ["Norb", "There's nobody in it."], ["Irma", "He'll be back. He's got a load in."], ["Norb", "When did he put it in?"], ["Irma", "August."]]
 	const TALK := [[["Irma", "You learn a lot about folks from their laundry. I don't repeat it."], ["Norb", "That's very professional."], ["Irma", "Somebody on Butter Street owns forty-one napkins."], ["Norb", "..."], ["Irma", "That's not repeating. That's arithmetic."]],
 		[["Norb", "Where do the socks go?"], ["Irma", "Behind number four. I moved it once. There was a whole other person back there, from the ankles down."]], [["Irma", "My husband and I met at that dryer. He'd taken my towels out. They were still damp."], ["Norb", "That's TERRIBLE."], ["Irma", "Thirty-eight years I let him make it up to me."]],
@@ -129,6 +129,7 @@ class Laundry extends Small:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		if id == "sh_socks":
+			if await WvSocks.use(s, id): return true
 			g.bark(Fresh.of(["\"SINGLE SOCKS.\" There's thirty of them, pinned up by the toe. It's a very quiet kind of DATING service.", "There's a green one with a hole. The card says \"GOOD LISTENER\".", "Two of these MATCH. They're on opposite ends of the board. I moved one over. I didn't make a speech."]))
 			return true
 		if id != "sh_washers": return false
