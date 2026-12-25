@@ -8,7 +8,7 @@ class_name Pace
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
-	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
+	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
 	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "missed", "swapmeet", "airport",
 	"room6", "reserved", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "squeeze", "hatgnome", "hangup", "pages",

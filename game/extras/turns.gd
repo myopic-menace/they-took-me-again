@@ -227,6 +227,16 @@ const SETS := {
 			[["DELIVERED", "It's been delivered. I didn't say who TO. The mayor's got it. He looks thrilled.", "mayor"], ["BROUGHT TO ME", "It was three in the morning. It was an inch from my nose. Somebody was HOLDING it. We both screamed.", "dark"], ["LEFT ON MY DOORMAT", "", ""]],
 			[["SOON", "There's a card. 2131. I guess that's soon, if you've come from far ENOUGH.", "card"], ["EVERY NIGHT", "EVERY night. He's gone back and done the ones before I ASKED.", "stack"], ["TONIGHT. JUST THE ONCE", "", ""]]],
 		"last": "One. Chicken. Cooked. Warm. On the mat. Once. It took me longer than my taxes, and it's BEAUTIFUL."},
+	"stars": {"kind": "reviews", "title": "FOUR HUNDRED OPINIONS", "ask": "He never says what he's TALKING about. He just says what he thinks of it. I know people like that.",
+		"rows": [[5, "\"Dropped half of it. Did not want it back.\"", ["The library", "The Sheriff's lunch", "Pump four"], 1, "It's the tuna. He eats it on the bench, with his eyes shut. You could take a WHEEL off him."],
+			[1, "\"Ran at me. Both arms out. LAUGHING.\"", ["The bus", "Mrs. Hendershot", "Some Kid"], 2, "That's his hello. He did it to me once. I gave him my WALLET."],
+			[2, "\"Wide. Flat. Good place to stand. MOVES.\"", ["My HAT", "The diner's roof", "A parking space"], 0, "He's been on my HAT? When? WHEN has he been on my hat?"],
+			[0, "\"Could not see it. Found it with my face.\"", ["The fog", "The library WINDOW", "The point"], 1, "Ms. Quill does keep it very clean. There's a mark on it. It's sort of a surprised SHAPE."],
+			[1, "\"Looks like me. Said hello. It just HUMMED.\"", ["Regular Steve", "GERALD", "The mayor"], 1, "Gerald's a bird. Gerald's a BATTERY bird. Who looks like..."]],
+		"no": ["No. Read it again. Think like somebody who's been let down by a WINDOW.", "It got the wrong number of stars for that.", "I'd have given it the same, but no."]},
+	"peck": {"kind": "peck", "title": "PLEASE RATE YOUR MAN", "ask": "He pecks wherever the crumb lands. So it's got to land on the FIVE. That's not cheating. That's catering.",
+		"bits": ["STOOD STILL.", "HAD A CRACKER.", "WOULD SIT ON AGAIN."], "good": ["FIVE! \"Stood still.\" I DID stand still. He noticed!", "Five again! The door's blown open. I'll have to allow for the BREEZE.", "\"Would sit on again.\" I'm having that FRAMED."],
+		"low": ["ONE star. He looked right at me while he did it.", "Two. We've been HERE before.", "Three. \"Far.\" That's what he gave the MOON.", "Four! What did I lose the one FOR?"], "miss": "It went off the edge. He watched it go. He's writing something DOWN."},
 }
 
 
@@ -247,6 +257,8 @@ static func play(which: String) -> Mini:
 		"meet": return Sketch.Meet.new(o)
 		"morning": return TownClock.SevenOClock.new(o)
 		"wish": return Suggest.Wish.new(o)
+		"reviews": return TwoStars.Reviews.new(o)
+		"peck": return TwoStars.Peck.new(o)
 		"loop": return FairGames.Loop.new(o)
 		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()

@@ -13,7 +13,7 @@ const LOOKS := {
 	"Ambrose": {"skin": "c08a68", "hair": "e0dcd6", "hair_style": "ring", "top": "5a4a8a", "pat": 16, "legs": "3a3444", "belly": 0.7, "tall": 0.94},
 	"Dolores": {"skin": "e4bfa6", "hair": "f0eeea", "hair_style": "bun", "dress": "c87a9a", "pat": 4, "glasses": "8a5a7a", "belly": 0.3, "tall": 0.84},
 }
-const PLACES := {RINK: {"door": "door", "zoom": 12.5, "clock": "RUMBLE NIGHT", "notes": [[20, 25, "The door"], [20, 13, "The PIT"], [5, 21, "The bench"], [34, 6, "Skate hire. Never closed"]]}}
+const PLACES := {RINK: {"door": "door", "zoom": 12.5, "clock": "RUMBLE NIGHT", "notes": [[20, 25, "The door"], [20, 13, "The PIT"], [5, 21, "The bench"], [34, 6, "Skate rental. Never closed"]]}}
 const MEDALS := {"bdb_champ": ["Susan's Ribbon", "It's not mine. It's HERS. I'm only holding it.", "Beat all five at Robot Rumble."], "bdb_open": ["Queen Of The Pit", "She's got a sash. It gets caught in her WHEELS.", "Win five in a row in the open pit."]}
 ## The open pit, once she's beaten all five. Anybody's machine, and something's always different about the floor.
 const RULES := {
@@ -25,7 +25,7 @@ const RULES := {
 	"none": ["NO HOLES", "Somebody finally ASKED."]}
 const NAMED := {"toast": ["BROWNED OFF", "CRUMB TRAY", "SETTING SEVEN", "THE BAGEL OF DOOM"], "dash": ["RAMPAGE", "DOORSTOP", "WEDGE ISSUE", "MIND THE STEP"], "spin": ["BEATEN EGG", "STIFF PEAK", "THE SPLATTER", "WHISKY BUSINESS"], "slow": ["SUNDAY ROAST", "STEW KNOWS", "THE LAST BEAN", "SLOW COOKER BY NAME"], "all": ["ISOSCELES", "HYPOTENUSE", "ACUTE ANGLE", "ANGLE GRIEVANCE"]}
 const OWNERS := {
-	"Marv": ["I found this one in the lost property.", "Nobody's claimed her. I see why."], "Trish": ["Okay, I built this one ANGRY.", "Okay. I'm less angry now."],
+	"Marv": ["I found this one in the lost and found.", "Nobody's claimed her. I see why."], "Trish": ["Okay, I built this one ANGRY.", "Okay. I'm less angry now."],
 	"Neville": ["I made it out of a wedding present.", "Don't tell my wife."], "Ambrose": ["Low and slow. But I've turned the dial.", "I'll turn the dial back."],
 	"Dolores": ["My grandson named him. He's four.", "I'll tell him he moved to a farm."], "Regular Steve": ["THIS IS MY MACHINE. I BOUGHT IT. IT WAS A FAN.", "IT IS A FAN AGAIN."]}
 const CASES := [
@@ -34,7 +34,7 @@ const CASES := [
 			{"at": "microwave", "place": "pudding", "hint": "There's a gap on our kitchen counter, next to the microwave. That's where the TOASTER goes.", "talk": [["Norb", "It's gone. There's four little clean marks where it stood. And a WHEEL."], ["Norb", "And there's a note. \"GONE TO THE RINK. BACK BY NINE.\""], ["Norb", "..."], ["Norb", "The toaster left a NOTE."], ["Norb", "Dot's mixer went on Wednesday. Gus's crockpot went Friday. Nobody's TAKING them. They're walking OUT."], ["Norb", "I need somebody on the INSIDE. A machine I can trust. One that's never let me down."], ["Norb", "...I'll need my mother's vacuum."]], "story": "bdb_build"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. Susan's charging. She's EARNED it.", "talk": [["Norb", "Sixty people, in a cold rink, with a toaster on a string. I thought the machines had a PLAN."], ["Norb", "So what were they all really there for?"]],
 		"q": ["To see something get SMASHED", "So somebody'd ask how it WORKS", "The machines told them to"], "right": 1,
-		"wrong": ["They all brought a dustpan. And tape. They'd got more tape than HAMMERS.", "", "I asked the toaster. I asked it TWICE."],
+		"wrong": ["They all brought a dustpan. And tape. They had more tape than HAMMERS.", "", "I asked the toaster. I asked it TWICE."],
 		"after": [["Norb", "Dolores spent two years on that hinge. In a garage. On her OWN. And there's nobody on her street who wants to hear about a hinge."], ["Norb", "And I said \"how's it do THAT?\", and she lit up like a... like a toaster."], ["Norb", "They don't come to fight. The fight's four minutes. They come for the bit AFTER, with the lids off."], ["Norb", "..."], ["Norb", "I've got a corkboard. It's got nine hundred bits of string. It'd be nice if somebody stayed for the LIDS."], [null, "tick"], ["Norb", "Mom does. Mom asks what's new on it every TUESDAY."]],
 		"truth": "The machines aren't rising. The worst one in the county's been driven all year by a four year old, under a table. They're just being shown to somebody. Everybody's got a thing in the garage. You only have to say \"how's it DO that?\" and then get comfortable.", "end": "The toaster's home. It's got a dent, a ribbon, and a look in its eye. Mom says to give it a day before I put any bread near it."},
 ]
@@ -104,8 +104,8 @@ static func place(key: String, p: Place) -> void:
 	p.put("bd_b_bench", 5.0, 19.0, 90, {}, u("bdb_bench", "The bench", "", {"reach": 2.0}))
 	p.put("bd_b_susan", 7.6, 17.6, 40, {}, u("bdb_susan", "Susan", "She's had a new belt. She's STANDING differently."))
 	for q: Array in [[10.6, 8.6, "toast"], [31.6, 8.4, "mat"], [31.8, 15.6, "whisk"], [9.0, 13.2, "pot"], [27.4, 20.0, "tri"]]: p.put("bd_b_bot", q[0], q[1], q[0] * 23.0, {"sort": q[2]}, u("bdb_b_" + q[2], {"toast": "Toast Malone", "mat": "Doormat", "whisk": "Sir Whisks", "pot": "The Crockpot", "tri": "Murder Triangle"}[q[2]], {"toast": "He's set to SEVEN.", "mat": "She says \"WELCOME\". She doesn't MEAN it.", "whisk": "He's got a little shield. It's a JAR lid.", "pot": "He smells like stew. He IS stew.", "tri": "It's got eyes. They're buttons. She's sewn them ON."}[q[2]]))
-	p.put("bd_b_skates", 34.6, 4.4, 0, {}, u("bdb_skates", "Skate hire", "Four hundred skates. They're all a size SIX."))
-	p.put("bd_b_stuff", 35.8, 21.6, 270, {}, u("bdb_lost", "Lost property", "A glove. A smaller glove. Something under a sheet that says \"HELLO, N\"."))
+	p.put("bd_b_skates", 34.6, 4.4, 0, {}, u("bdb_skates", "Skate rental", "Four hundred skates. They're all a size SIX."))
+	p.put("bd_b_stuff", 35.8, 21.6, 270, {}, u("bdb_lost", "Lost and found", "A glove. A smaller glove. Something under a sheet that says \"HELLO, N\"."))
 	p.put("bleachers", 20.0, 4.6, 0, {}, u("bdb_seats", "The seats", "There's sixty people, on a Saturday, watching a TOASTER. I've never felt so at home."))
 	p.put("vending", 3.0, 8.0, 90, {}, u("bdb_vend", "Vending machine", "I've told it to stay CALM. I've told it it's not its fight."))
 	for q: Array in [[8, 6, "ff8ad0", 1.0], [20, 12, "fff0d0", 1.7], [32, 6, "8ad0ff", 1.0], [8, 21, "ffe0b0", 0.9], [32, 21, "c0a0ff", 0.9], [20, 22, "ffd0a0", 0.9]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 9.0}, {"free": true})

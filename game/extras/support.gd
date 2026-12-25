@@ -152,7 +152,7 @@ func _steps() -> Array:
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
-			await say(PRIS, "I'd just got the washing in. There was a bright light, and a sort of tug, and I thought, \"Oh, GOOD.\"")
+			await say(PRIS, "I'd just gotten the laundry in. There was a bright light, and a sort of tug, and I thought, \"Oh, GOOD.\"")
 			g.hush()
 			g.loose(),
 		"on": {"@Plorb": _towel, "@Guard": func() -> void: await talk([[PRIS, "Is it warm enough for you, dear? In just the belt?"], ["Guard", "YOU ARE SUPPOSED TO BE IN A CELL."], [PRIS, "I asked for a window."], ["Guard", "...I WILL ASK."]]), "tt_book": _book, "tt_ring": _quoits}},

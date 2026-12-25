@@ -129,6 +129,13 @@ func _ready() -> void:
 				m.at_ = [2, 0, 0, 0]
 				m.drop()
 				m.step(1.0)
+			elif m is TwoStars.Reviews: m.auto(); m.step(2.0)
+			elif m is TwoStars.Peck:
+				m.on = 1
+				for i in 400:
+					if m.peck < 0.5:
+						m.auto()
+						m.step(0.02)
 			elif m is HomeMade.Duet: m.auto(); m.step(2.0); m.auto()
 			elif m is HomeMade.Carton:
 				m.turn(1)
