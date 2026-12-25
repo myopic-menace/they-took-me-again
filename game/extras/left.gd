@@ -98,7 +98,7 @@ static func _medal() -> String:
 	var l := Medals.LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k))
 	if l.is_empty(): return "All of them."
 	l = l.filter(func(k: String) -> bool: return not Medals.early(k))
-	return "One he hasn't got: \"%s\"" % Medals.LIST[l[int(G.seconds / 60.0) % l.size()]][2] if not l.is_empty() else "The rest come later on."
+	return "One he doesn't have: \"%s\"" % Medals.LIST[l[int(G.seconds / 60.0) % l.size()]][2] if not l.is_empty() else "The rest come later on."
 
 
 static func _tale() -> String:

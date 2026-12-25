@@ -111,7 +111,7 @@ func press() -> void:
 					said = q[2]
 					said_t = 6.0
 				return
-	said = Fresh.of(["That's just a star. There are LOADS.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot."])
+	said = Fresh.of(["That's just a star. There are LOADS.", "Not that one. That one's nobody.", "It's a dot. I respect it. But it's a dot.", "That's a very nice one. It isn't DOING anything.", "I've got that one written down as \"no\".", "That's an airplane. Somebody up there's having peanuts."])
 	said_t = 1.8
 
 
@@ -244,7 +244,7 @@ static func use(s: Story) -> void:
 	var day := hour > 6.0 and hour < 20.0
 	if day: # he can wait. It's what he's best at
 		g.lock()
-		g.bark(Fresh.of(["It's daytime. I'll WAIT.", "That's the sun. I don't look at that one. It KNOWS what it did."]))
+		g.bark(Fresh.of(["It's daytime. I'll WAIT.", "That's the sun. I don't look at that one. It KNOWS what it did.", "It's day. They're still up there. They're just being POLITE."]))
 		await g.wait(1.4)
 		await g.ui.fade(1.0, 0.6)
 		g.set_hour(22.5, true)
@@ -259,5 +259,5 @@ static func use(s: Story) -> void:
 		g.bark("That's the whole sky. I've NAMED it. They'll have to change the BOOKS.")
 	elif spotted() == PASSING.size() and saw < spotted():
 		g.bark("I've seen everything that goes by. Now I've just got to work out where it's GOING.")
-	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you."]))
+	elif drawn() == was: g.bark(Fresh.of(["Nothing. The sky's hiding something. It's hiding ALL of it.", "Clear skies. SUSPICIOUSLY clear.", "I'll be back. Don't move, any of you.", "Nothing up there tonight. That's what they'd WANT it to look like.", "I watched for an hour. One star blinked. So did I. We're even."]))
 	G.save()

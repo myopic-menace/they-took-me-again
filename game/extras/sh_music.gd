@@ -14,7 +14,7 @@ const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_
 const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built CATHEDRALS.", "Play the whole tune on the piano at Off Key, one note at a time."]}
 const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's PARLORS.", "The theremin came out of a lab in Russia. They'd been trying to measure GAS. It started singing.",
 	"There's a hum in the key of A in most places. It's the electricity. We've all been listening to the same SONG.", ["@Inez", "She tuned the church organ by phone. She said, \"Hold it up to the pipe.\""], ["@Inez", "She's got perfect pitch. She says it's like having a dog that only she can hear, and it's always RIGHT."]]
-const HELLO := [["Inez", "Don't touch the cymbals."], ["Norb", "I wasn't going to."], ["Inez", "You were looking at them. That's how it begins."], ["Norb", "What do you SELL?"], ["Inez", "Hope, mainly. And strings."], ["Norb", "I don't play anything."], ["Inez", "Everybody plays something. Some people haven't been introduced."]]
+const HELLO := [["Inez", "Don't touch the cymbals."], ["Norb", "I wasn't going to."], ["Inez", "You were looking at them. That's how it begins."], ["Norb", "What do you sell?"], ["Inez", "Hope, mainly. And strings."], ["Norb", "I don't play anything."], ["Inez", "Everybody plays something. Some people haven't been introduced."]]
 const TALK := [
 	[["Inez", "A man bought a trumpet on Saturday. On Sunday, his neighbor bought a drum kit."], ["Norb", "And on Monday?"], ["Inez", "On Monday, their wives came in together. I sold them earplugs."]],
 	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're THERE?"], ["Inez", "The dog leaves."]],
@@ -59,7 +59,7 @@ static func uses(s: Story, id: String) -> bool:
 			Shops.add("mu_notes")
 			Sound.play("ding", -4.0, pow(2.0, (TUNE[n] - 5) / 12.0))
 			if n == 0: await g.talk([["Inez", "One."], ["Norb", "One what?"], ["Inez", "One note. Everybody gets one note a visit. If I let them have two, it's always the same two."]])
-			elif n == TUNE.size() - 1: await g.talk([["Inez", "That was the last one."], ["Norb", "The last one of WHAT?"], ["Inez", "You've been playing the same song for sixteen visits, kid."], ["Norb", "...I was just pressing the one that was NEXT."], ["Inez", "That's all anybody's doing. Go on. You can play the whole thing now."]])
+			elif n == TUNE.size() - 1: await g.talk([["Inez", "That was the last one."], ["Norb", "The last one of what?"], ["Inez", "You've been playing the same song for sixteen visits, kid."], ["Norb", "...I was just pressing the one that was NEXT."], ["Inez", "That's all anybody's doing. Go on. You can play the whole thing now."]])
 			else: g.bark(Fresh.of(["That's my note. That's a GOOD one.", "It goes with the last one. They KNOW each other.", "Ding. I meant that.", "It's still going. It's still going. ...There it goes.", "Inez nodded. She didn't look up. But she NODDED."]))
 			G.save()
 		"lr_wail":

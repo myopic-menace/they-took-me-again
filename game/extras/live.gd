@@ -13,7 +13,7 @@ const HATS := [["onairfedora", "The On Air Fedora", "It's got a red light on the
 const MEDALS := {"endings": ["Four Sides To Every Story", "I've lived it four ways. In every one of them, I'm the one who's sweating.", "See every way chapter nine can end."]}
 const CASES := [
 	{"id": "ch9", "from": 7, "needs": ["ch8"], "gift": "onairfedora", "sticker": "television", "title": "Chapter Nine: Live At Nine", "lead": "They've got Zib in a trailer. At nine o'clock, he's going to be on every television in the country. And so am I.",
-		"post": ["LIVE SHOW GOES OUT LIVE", "Nine o'clock program was on at nine o'clock", "Millions saw a local man talk about a brim for nine minutes. Nobody changed the channel. What happened next is a matter of opinion, and this paper hasn't got one. The celery has been given to the goose."],
+		"post": ["LIVE SHOW GOES OUT LIVE", "Nine o'clock program was on at nine o'clock", "Millions saw a local man talk about a brim for nine minutes. Nobody changed the channel. What happened next is a matter of opinion, and this paper doesn't have one. The celery has been given to the goose."],
 		"stops": [
 			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff saw where the truck went. He gave it a ticket.", "talk": [["Sheriff Buckley", "They've got him over at the lot, Norbert. In a trailer. I looked in the window."], ["Norb", "Is he in CHAINS?"], ["Sheriff Buckley", "He's in a robe. There's a fella peeling him a grape."], ["Norb", "They're SOFTENING him. Dale, get the whole town. Get EVERYBODY."], ["Sheriff Buckley", "They've already gone, son. There's free seats."]], "story": "lv_lot"}],
 		"at": "@Mom", "place": "pudding", "hint": "It's over. Go and tell Mom. She was there, but go and tell her.", "talk": [["Mom", "Well, that was a lovely evening. What was he after, that poor man? In the end?"]],
@@ -195,7 +195,7 @@ func _asked(flag: String, lines: Array) -> void:
 func _found() -> void:
 	await talk([["Norb", "ZIB! Don't PANIC! I'm breaking you OUT!"], ["Zib", "Out of what? They gave me a ROBE."], ["Zib", "And there's a basket. It's got a pineapple in it. I've called him Kevin."],
 		["Norb", "They're going to put you on TELEVISION, Zib."], ["Zib", "I KNOW."], ["Norb", "The whole PLANET'S going to look at you."], ["Zib", "That's, um. That's what I'd like."], ["Norb", "..."],
-		["Zib", "I got so good at nobody seeing me. Thirty one years. I was the BEST at it. I don't think I want to be good at it anymore."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
+		["Zib", "I got so good at nobody seeing me. Thirty four years. I was the BEST at it. I don't think I want to be good at it anymore."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
 		["Norb", "...Yeah."], ["Zib", "What would you do? If you were the one who gets to decide?"], ["Norb", "Nobody's ever let me DECIDE anything. I'm going to need to ask EVERYBODY."]])
 	s.done("lv_found")
 
@@ -473,7 +473,7 @@ func _home() -> void:
 func _friday() -> void:
 	await say("Zib", "Oh! Pam said to give you this. It's this week's.")
 	Sound.play("paper")
-	await say("Norb", "It's an envelope. It's from Nebraska. ...It hasn't got REX on it.")
+	await say("Norb", "It's an envelope. It's from Nebraska. ...It doesn't have REX on it.")
 	await say("Norb", "\"Mr. N. Plunkett.\" It's got ME on it.")
 	await say("Norb", "It's my own post. From Monday. \"Is ANYBODY reading these?\"")
 	g.hush()
@@ -502,7 +502,7 @@ func _friday() -> void:
 	await say("Mom", "What do you want to say to him, sweetheart?")
 	g.hush()
 	var j := await pick("lv_reply", ["\"It was green. I BELIEVE you.\"", "\"You skipped part FORTY.\"", "\"What KIND of pen is that?\""])
-	await say("Norb", ["\"Dear Greg. It was green. I BELIEVE you.\" That's it. I haven't got a part two.", "\"Dear Greg. You skipped part FORTY. I'm not angry. I'm giving you another CHANCE.\"", "\"Dear Greg. What KIND of pen is that? It's got real AUTHORITY.\""][j])
+	await say("Norb", ["\"Dear Greg. It was green. I BELIEVE you.\" That's it. I don't have a part two.", "\"Dear Greg. You skipped part FORTY. I'm not angry. I'm giving you another CHANCE.\"", "\"Dear Greg. What KIND of pen is that? It's got real AUTHORITY.\""][j])
 	await say("Mom", "I'll find you a stamp.")
 
 

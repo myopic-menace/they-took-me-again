@@ -11,7 +11,7 @@ static func play(_which := "") -> Mini:
 ## He sits in for him, and he's back where he was.
 static func go(g: Game) -> void:
 	g.lock()
-	for l: Array in [["Dot", "He's got a patient at two, though. And there's a line. He asked me if anybody could sit in."], ["Norb", "As DON?"], ["Dot", "Nobody knows what he looks like. You sit in the chair, hon. You don't EXPLAIN anything."], ["Norb", "How hard can THAT be?"]]:
+	for l: Array in [["Dot", "He's got a patient at two, though. And there's a line. He asked me if anybody could sit in."], ["Norb", "As Don?"], ["Dot", "Nobody knows what he looks like. You sit in the chair, hon. You don't EXPLAIN anything."], ["Norb", "How hard can that be?"]]:
 		await g.say(l[0], l[1])
 	g.hush()
 	await g.ui.fade(1.0, 0.5)

@@ -394,7 +394,7 @@ class Tote extends Mini:
 		if hand >= 0 and fits():
 			bits[hand].at = cur
 			Sound.play("thump", -4.0)
-			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "Free."])
+			said = Fresh.of(["It's IN.", "That's coming home with me.", "I don't know what it is. It's MINE.", "They were just HANDING it out.", "Free."])
 			said_t = 1.4
 			hand = -1
 			if full() == W * H:

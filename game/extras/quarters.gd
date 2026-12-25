@@ -17,7 +17,7 @@ const FACTS := [
 	"Wrapping paper is sold by the yard and regretted by the FOOT.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],
-	"A pigeon can tell a Monet from a Picasso. They've TESTED it. Nobody's asked the pigeon which one it likes.",
+	"A quarter's got a hundred and nineteen ridges on it. A dime's got a hundred and eighteen. And the dime KNOWS.",
 	"The first lawn mower was invented by a man who trimmed carpets. He looked outside and thought, \"That. But BIGGER.\"",
 	"Receipts fade. It's the heat. In five years nobody'll be able to prove I bought ANYTHING.",
 ]
@@ -162,7 +162,7 @@ static func hello(s: Story, who: String) -> bool:
 	if who == "Mom" and G.special == "" and G.hero == "Norb" and box().has("news") and not s.now.has("no_cases"):
 		var id: String = box().news
 		box().erase("news")
-		await s.g.talk([["Mom", "I popped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
+		await s.g.talk([["Mom", "I stopped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
 			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole in the oven."]])
 		return true
 	return false
@@ -178,7 +178,7 @@ static func chat(s: Story, who: String) -> Array:
 
 const JOBS := {
 	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always BACK. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
-	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Mind your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
+	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Watch your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
 	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to WATCH.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
 }
 
@@ -389,7 +389,7 @@ class Raccoon extends Mini:
 				c[1] = true
 				points += 50
 				Sound.play("item", -8.0)
-				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm."]))
+				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm.", "Somebody's homework. He got a C.", "A boot. There's never TWO."]))
 		cam = lerpf(cam, minf(float(list[on].p.y) - 60.0, cam), 1.0 - exp(-dt * 4.0))
 
 	func _land(i: int) -> void:

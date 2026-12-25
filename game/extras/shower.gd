@@ -210,7 +210,7 @@ func rematch() -> void:
 	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
-	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell like a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
+	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell like a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS.", "I sang a whole song. The tiles knew the harmony.", "The mirror's gone foggy. I look like a WITNESS."]))
 	G.save()
 
 

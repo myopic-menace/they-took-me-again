@@ -15,7 +15,7 @@ const LOOKS := {
 	"Bunny": {"skin": "e8b898", "hair": "d8602a", "hair_style": "bun", "top": "e8b830", "legs": "3a3a44", "apron": "a83028", "belly": 0.4, "tall": 0.95},
 	"Juan": {"skin": "b07a54", "hair": "221c1c", "hair_style": "short", "beard": "tache", "top": "2a7a5a", "legs": "3a3a44", "apron": "f0ece0", "tall": 1.0}}
 const FACTS := ["The first pizza delivery was to a QUEEN. She didn't tip. It's not in the books. I'm READING between them.", "Coffee was discovered by GOATS. A goatherd saw them dancing. We've been chasing those goats ever since.", "Fortune cookies are from California. The cookie never SAID it wasn't. Nobody asked the cookie.",
-	"A baker's dozen is thirteen because of the LAW. You could be fined for a light loaf. Bread used to be SERIOUS.", "Soda water was invented over a vat of beer. The man was a minister. He was only LOOKING.", "Brain freeze has got a real name. It's twenty six letters long. By the time you've said it, it's GONE.",
+	"A baker's dozen is thirteen because of the LAW. You could be fined for a light loaf. Bread used to be SERIOUS.", "A crouton's just bread that's been told it can't go HOME.", "Brain freeze has got a real name. It's twenty six letters long. By the time you've said it, it's GONE.",
 	["@Paulie", "He tells everybody two true things and a lie. My whole FORUM can't manage that ratio."], ["@Juniper", "She writes the names wrong on purpose. I've got a cup at home that says \"NOR\". Nor WHAT?"], ["@Otto", "He talks to the dough. The dough RISES. I'm only saying what I saw."],
 	["@Vivian", "She writes all the fortunes herself. She's never read her own. I'd want to KNOW."], ["@Fitz", "He's got a hat that's only for paper. No. It's a paper hat. It's only for HIM."], ["@Juan", "The truck's never got parking tickets. The Sheriff has a \"tab\". It's all CONNECTED. By salsa."]]
 ## The four words that get him something that isn't on the board at Bun Intended, and who lets on.
@@ -42,16 +42,16 @@ class Pizza:
 		[["Norb", "You'd do well on the FORUM."], ["Paulie", "What do they do there?"], ["Norb", "It's like this. But with one true thing."]]]
 	## [two that are true, one that isn't, what he says once it's out]
 	const ROUNDS := [
-		["Honey never goes bad.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
-		["A shrimp's heart is in its head.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
-		["The national animal of Scotland is the unicorn.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
-		["There was once a war that was over in under an hour.", "There were still mammoths around when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
-		["There were sharks before there were trees.", "There's a forest in Utah that's all one tree.", "Lightning never strikes the same place twice.", "It hits the same tower twenty times a YEAR. It's got a favorite."],
-		["They used to sell ketchup as medicine.", "Maine is the only state with one syllable.", "Bulls get angry when they see red.", "They can't even SEE red. It's the waving. I'd be angry, too."],
-		["Oxford University's older than the Aztec Empire.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
-		["The fax machine's older than the telephone.", "It takes about two years to grow a pineapple.", "Toilets flush backwards in Australia.", "It's the shape of the BOWL. I called a man in Perth. He went and looked for me."],
-		["Cows have best friends.", "There are more ways to shuffle a deck of cards than there are atoms in the Earth.", "Bats are blind.", "They see FINE. They're just also shouting."],
-		["Butterflies taste with their feet.", "An ostrich's eye is bigger than its brain.", "A penny off a tall building goes right through a sidewalk.", "It FLUTTERS. I've been wearing a colander past the bank for nothing."]]
+		["There's a town in Alaska that had a cat for a mayor.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
+		["In Switzerland it's against the law to keep just ONE guinea pig.", "A group of hippos is called a bloat.", "If you touch a baby bird, its mother won't take it back.", "She doesn't MIND. She'd take it back in a hat. ...I had it in a hat."],
+		["The man who invented the pop up ad has said he's sorry.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
+		["The first man over the line in an Olympic marathon had gone eleven miles in a car.", "There were still mammoths around when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
+		["One man had the hiccups for sixty eight years.", "There's a forest in Utah that's all one tree.", "You lose most of your heat out of the top of your head.", "It's no more than anywhere ELSE. I've got other reasons for the hat. But that HURT."],
+		["There's a museum in Massachusetts that only takes BAD paintings.", "Maine is the only state with one syllable.", "You've got to wait an hour after lunch before you go swimming.", "You DON'T. I've been waiting since 1996."],
+		["A blue whale's tongue weighs as much as an elephant.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
+		["There's a flight in Scotland that takes about a minute and a half.", "It takes about two years to grow a pineapple.", "Mice love cheese.", "They'd sooner have peanut butter. We've been getting it wrong for a thousand years, and they've been too POLITE to say."],
+		["There's a lake in Australia that's bright pink.", "There are more ways to shuffle a deck of cards than there are atoms in the Earth.", "Sugar makes children run around.", "They TESTED it. It's the party. It's the balloons. I had a whole bag of it, and I went to SLEEP."],
+		["There's a basketball court on top of the Supreme Court.", "One man got hit by lightning seven times.", "If you go out with wet hair, you'll catch a cold.", "It's GERMS. It was never the hair. I've got to go home and tell somebody that, and I'm not looking FORWARD to it."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 6.4, z + 2.8, 0, {"w": 3.0, "c": "2a5a3a", "p": 8, "till": 1})
@@ -65,8 +65,8 @@ class Pizza:
 		var g := s.g
 		match id:
 			"et_slice": await _slice(s)
-			"et_oven": g.bark(["It's nine hundred degrees in there. The pizza's in it for ninety SECONDS. That's all it needs to know.", "There's a little door, and a fire, and it's all brick. If I was a wizard, that's where I'd be."].pick_random())
-			"et_wall": g.bark(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to need another WALL.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."].pick_random())
+			"et_oven": g.bark(Fresh.of(["It's nine hundred degrees in there. The pizza's in it for ninety SECONDS. That's all it needs to know.", "There's a little door, and a fire, and it's all brick. If I was a wizard, that's where I'd be."]))
+			"et_wall": g.bark(Fresh.of(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to need another WALL.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."]))
 		return true
 
 	static func _slice(s: Story) -> void:
@@ -87,7 +87,7 @@ class Pizza:
 		var a := await g.ask(said)
 		var right: bool = a >= 0 and l[a] == 2
 		Sound.play("win" if right else "bonk", -6.0)
-		if right: await g.say("Paulie", ["Ahh! He's got me! Take a slice.", "You'd be no fun to be married to. Take a slice.", "That's the one! How'd you KNOW? Take a slice."].pick_random())
+		if right: await g.say("Paulie", Fresh.of(["Ahh! He's got me! Take a slice.", "You'd be no fun to be married to. Take a slice.", "That's the one! How'd you KNOW? Take a slice."]))
 		else: await g.say("Paulie", "That one's true! Look it up. The lie was, \"%s\"" % r[2])
 		await g.say("Norb", r[3])
 		g.hush()
@@ -143,7 +143,7 @@ class Coffee:
 				if i < 0 or await Eats.short(s, "gr", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
 			"et_cups": await _shift(s, EtGames.Cups.new())
-			"et_corkboard": g.bark(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting INVOLVED.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at WAR.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."].pick_random())
+			"et_corkboard": g.bark(Fresh.of(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting INVOLVED.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at WAR.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."]))
 		return true
 
 	static func _shift(s: Story, m: ShJob) -> void:
@@ -201,7 +201,7 @@ class Cones:
 		if id == "et_tubs": await _spoon(s)
 		else:
 			Sound.play("bell", -6.0)
-			s.g.bark(["\"RING IF YOU'RE HAPPY.\" I rang it a bit. I rang it to a CERTAIN EXTENT.", "Everybody in here clapped. It was one person. It was Flo. It still COUNTS."].pick_random())
+			s.g.bark(Fresh.of(["\"RING IF YOU'RE HAPPY.\" I rang it a bit. I rang it to a CERTAIN EXTENT.", "Everybody in here clapped. It was one person. It was Flo. It still COUNTS."]))
 		return true
 
 	static func _spoon(s: Story) -> void:
@@ -258,7 +258,7 @@ class Bread:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		if id == "et_flour":
-			g.bark(["It's a sack of flour. I patted it. There's a hand on it now. It'll be there LONGER than me.", "Fifty pounds. I lifted one corner. I put the corner BACK."].pick_random())
+			g.bark(Fresh.of(["It's a sack of flour. I patted it. There's a hand on it now. It'll be there LONGER than me.", "Fifty pounds. I lifted one corner. I put the corner BACK."]))
 			return true
 		var q: Array = LOAVES[Eats.day() % LOAVES.size()]
 		if int(Eats.box().get("ba_day", -1)) == Eats.day():
@@ -335,7 +335,7 @@ class Noodles:
 				await g.talk([["Vivian", "And your cookie."], ["Norb", COOKIES[(Eats.add("ch_ate") - 1) % COOKIES.size()]]])
 				G.save()
 			"et_cookies": await _write(s)
-			"et_fish": g.bark(["There's five of them. They all turned around at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."].pick_random())
+			"et_fish": g.bark(Fresh.of(["There's five of them. They all turned around at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."]))
 		return true
 
 	static func _write(s: Story) -> void:
@@ -402,10 +402,10 @@ class Soda:
 		var g := s.g
 		match id:
 			"et_taps": await _mix(s)
-			"et_straws": g.bark(["Paper straws. You've got about four MINUTES. It's the only drink with a deadline.", "They're all bendy. Every one. They've all been THROUGH something."].pick_random())
+			"et_straws": g.bark(Fresh.of(["Paper straws. You've got about four MINUTES. It's the only drink with a deadline.", "They're all bendy. Every one. They've all been THROUGH something."]))
 			"et_box":
 				Sound.play("ding", -6.0)
-				g.bark(["It's a song about a CAR. The next one's about a car, too. They were very worried about cars.", "Everybody in this song's called \"Baby\". It must've been CHAOS."].pick_random())
+				g.bark(Fresh.of(["It's a song about a CAR. The next one's about a car, too. They were very worried about cars.", "Everybody in this song's called \"Baby\". It must've been CHAOS."]))
 		return true
 
 	static func key(a: int, b: int) -> String: return "%d%d" % [mini(a, b), maxi(a, b)]
@@ -489,7 +489,7 @@ class Yard:
 			"et_salsa":
 				var n := Eats.num("ta_heat")
 				if n >= HEAT.size():
-					g.bark(["I go straight to Seven now. It says \"HELLO, NORB\".", "I had a bit of One. It was like seeing an old school PHOTO."].pick_random())
+					g.bark(Fresh.of(["I go straight to Seven now. It says \"HELLO, NORB\".", "I had a bit of One. It was like seeing an old school PHOTO."]))
 					return true
 				if await Eats.pick(g, ["Norb", "There's seven. They go UP."], ["Try number %d" % (n + 1)], "(Not without a WILL)") < 0: return true
 				Eats.add("ta_heat")
@@ -511,7 +511,7 @@ class Yard:
 			Eats.had(g, ["It's a burger. It knows it's a burger. There's a lot of PEACE in that.", "It's the other one. I had them both, once. I couldn't tell them APART. Nobody can. That's the joke."][i])
 			return
 		var who_: String = told[i - 2]
-		await g.talk([["Norb", "...\"%s.\"" % SECRET[who_][0]], ["Bunny", ["(She looks left. She looks right.)", "...Who told you that?", "Well, well. Coming up, hon."].pick_random()]])
+		await g.talk([["Norb", "...\"%s.\"" % SECRET[who_][0]], ["Bunny", Fresh.of(["(She looks left. She looks right.)", "...Who told you that?", "Well, well. Coming up, hon."])]])
 		Eats.had(g, SECRET[who_][1])
 		Eats.got(g, "bu_had", who_, SECRET[who_][0], SECRET.size(), "that aren't on the board")
 

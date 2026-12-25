@@ -28,7 +28,7 @@ const AGAIN := {
 	"alice": ["It was on the box. Now it's not on the box. She's solved it.", "Don't. Alice. Don't. ...She did.", "She's got something in her mouth. It's my PEN. It's my GOOD pen.", "She's been in my pocket. She's left me the lint."],
 }
 const YELLS := ["MRROWWW.", "MROW. MROW. MROW.", "MRRRAAAOW?", "WOW. WOWWW.", "MEH. MEHHHH."]
-const MEDALS := {"cats_all": ["Known To The Cats", "Five of them. I didn't choose them. They held a MEETING.", "Say hello to all five cats."], "cats_pile": ["No Room On The Rug", "I stood very still for eleven minutes. My foot's asleep. So's EVERYBODY.", "Find all five cats in the basement at once."]}
+const MEDALS := {"cats_all": ["Known To The Cats", "Five of them. I didn't choose them. They held a MEETING.", "Say hello to all five cats."], "cats_pile": ["No Room On The Rug", "I stood very still for six minutes. My foot's asleep. So's EVERYBODY.", "Find all five cats in the basement at once."]}
 const FACTS := [
 	"A cat's got thirty two muscles in each ear. It uses all of them not to LISTEN.",
 	"A group of cats is called a clowder. Or a \"glaring\". I've been IN a glaring.",

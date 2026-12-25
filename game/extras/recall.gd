@@ -29,7 +29,7 @@ const STORY := [
 	["verdict", "I said \"well, ACTUALLY\" to a whole planet's paperwork. It WORKED."]]
 ## The same, for the long ones that come after. A closed case.
 const LATER := [["ch7", "There was a TV crew. I've been on television. From the BACK."], ["ch8", "I hid a flying saucer. I was so BORING they left the room."], ["ch9", "I went live at nine. All of it. On purpose."], ["last", "I found out what N.P. stands for."]]
-const FACTS := ["The yellow pad's yellow so you'll notice it. I noticed it. I've bought FORTY.", "You forget half of what you've learned inside an hour. I don't. I write down the OTHER half.", "Leonardo wrote his notes backwards. I've tried it. It came out as somebody else's SECRETS.", "Goldfish remember things for months. So whoever told you it's three seconds had something to HIDE."]
+const FACTS := ["The yellow pad's yellow so you'll notice it. I noticed it. I've bought FORTY.", "You forget half of what you've learned inside an hour. I don't. I write down the OTHER half.", "Leonardo wrote his notes backwards. I've tried it. It came out as somebody else's SECRETS.", "You can't remember being born. But somebody was THERE. Ask them what you said."]
 const EARLY := "It's early days. There's a computer, there's a radio, and there's something going ON."
 
 static var _of := "" # the save this is about

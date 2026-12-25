@@ -58,7 +58,7 @@ const PARTS := [
 		[["Nurse Vivian", "It's a boy!"], ["Captain Drake", "It's eleven miles ACROSS!"], ["Nurse Vivian", "It's a big boy."]]],
 	["THE PHOTOGRAPH", [["Dr. Lance", "Nurse. There's a photograph in my coat. There's me. There's a cake. There's a woman, and she's laughing."], ["Nurse Vivian", "..."], ["Dr. Lance", "She looks so happy. I wonder who the lucky fellow is."], ["Nurse Vivian", "You always say that, Doctor. You say it every time you find it."]],
 		"Who's the lady in the picture, Norbert?", ["The Baroness", "It's NURSE VIVIAN", "His MOTHER"], 1,
-		[["Nurse Vivian", "It's me, Lance. We've been married for eleven years. I took a job here, so that you'd keep on meeting me."], ["Dr. Lance", "...How do you do."], ["Nurse Vivian", "Every day. I don't mind it."]]],
+		[["Nurse Vivian", "It's me, Lance. We've been married for fourteen years. I took a job here, so that you'd keep on meeting me."], ["Dr. Lance", "...How do you do."], ["Nurse Vivian", "Every day. I don't mind it."]]],
 	["THE LAST ONE", [["Mom", "It's the last one, hon. Get comfortable."], ["Dr. Lance", "Excuse me, Nurse. Have we met?"], ["Nurse Vivian", "Not today."], ["Dr. Lance", "I'd like to. If that's all right."], ["Nurse Vivian", "It's all right."], ["Mom", "..."], ["Norb", "There's something in my EYE."], ["Mom", "It's in both of them, sweetie."]],
 		"Do you think he'll know her tomorrow?", ["\"NO.\"", "\"YES.\"", "\"It doesn't MATTER.\""], -1,
 		[["The Announcer", "Tonight, on Dr. Lance, Space Surgeon! From the very beginning!"], ["Norb", "They're showing it all AGAIN."], ["Mom", "I know, hon. I've seen this one. So has he."]]]]

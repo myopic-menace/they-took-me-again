@@ -39,7 +39,7 @@ const TALK := {
 		"Gus": [["Gus", "Calves."], ["Norb", "How many?"], ["Gus", "Enough."]],
 		"Wanda": [["Wanda", "It's rhubarb, sugar. That's how I know."], ["Norb", "How do you know it's RHUBARB?"], ["Wanda", "It's spring."]],
 		"Brad": [["Brad", "Pollen's not real, bro. *Sniff.* It's dust with a publicist."], ["Norb", "Your eyes are STREAMING."], ["Brad", "So am I. Thursdays at eight."]]},
-	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "I could take my SKIN off."], ["Mom", "Well, there's lemonade, either way."]],
+	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "It's holding the robe UP."], ["Mom", "Well, there's lemonade, either way."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "The sprinkler's on from six till seven, Norbert. You've been told."], ["Norb", "It turned and LOOKED at me."], ["Mrs. Hendershot", "It does that. It's a good sprinkler."]],
 		"Regular Steve": [["Regular Steve", "I AM ENJOYING THE HEAT. I AM TURNING MYSELF OVER EVERY HOUR."], ["Norb", "That's for PANCAKES, Steve."], ["Regular Steve", "THE BOOK SAID \"GOLDEN\"."]],
 		"Gus": [["Gus", "Dry."], ["Norb", "Is that bad?"], ["Gus", "Ask the corn."]],
@@ -51,7 +51,7 @@ const TALK := {
 		"Gus": [["Gus", "Nights are getting longer."], ["Norb", "Who's been STRETCHING them?"], ["Gus", "...Good question."]],
 		"Wanda": [["Wanda", "I put pumpkin in everything this time of year, sugar."], ["Norb", "Everything?"], ["Wanda", "How's your water?"]],
 		"Ms. Quill": [["Ms. Quill", "They used to press leaves in the encyclopedias, Mr. Plunkett. I've found an entire oak. It was under \"M\"."], ["Norb", "What's \"M\" for?"], ["Ms. Quill", "Misfiled."]]},
-	"winter": {"Mom": [["Mom", "Have you got a vest on?"], ["Norb", "I've got a vest, a shirt, a robe, a coat and a PLAN."], ["Mom", "Two vests, then, hon. One for the plan."]],
+	"winter": {"Mom": [["Mom", "Have you got an undershirt on?"], ["Norb", "I've got an undershirt, a shirt, a robe, a coat and a PLAN."], ["Mom", "Two undershirts, then, hon. One for the plan."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Your footprints go past my gate four times, dear."], ["Norb", "That could have been ANYBODY."], ["Mrs. Hendershot", "In sandals, Norbert?"]],
 		"Regular Steve": [["Regular Steve", "THE SKY IS FALLING, AND NOBODY IS RUNNING. I FIND THAT VERY BRAVE."], ["Norb", "It's SNOW. It's just water, with a shape."], ["Regular Steve", "SO AM I."]],
 		"Gus": [["Gus", "Cows are in."], ["Norb", "In what?"], ["Gus", "The house."]],
@@ -84,7 +84,7 @@ const THING := {
 		"go": [[["Norb", "In a heap. In ORDER of heap."]], [["Norb", "One. Two. Three. ...That one's a wrapper. One."]], [["Norb", "They can't see me. I can't see THEM. It's crunchy, and it's private. I'm never coming out."]]],
 		"two": [["Norb", "Somebody's put them BACK. All over. While I was INSIDE."], ["Mom", "It was the wind, sweetie."], ["Norb", "That's what the wind would want you to THINK."]],
 		"three": [["Norb", "It's a glove. It's MOM'S. It's got \"1994\" knitted in it."], ["Mom", "Oh! I wondered where he went."], ["Norb", "HE?"], ["Mom", "They come in pairs, hon. She's been in the drawer all this time."]],
-		"end": [[["Mom", "Well, go on."], ["Norb", "I spent an AGE on that pile."], ["Mom", "I know, hon. That's what it's for."], ["Norb", "...GERONIMO!"]], [["Norb", "Four thousand, two hundred and six."], ["Mom", "Now jump in it, sweetie."], ["Norb", "That's not SCIENCE."], ["Mom", "Go on."], ["Norb", "...GERONIMO!"]], [["Norb", "Move over, leaves. I'm coming HOME."], ["Mom", "Mind your glasses, hon!"], ["Norb", "...GERONIMO!"]]]},
+		"end": [[["Mom", "Well, go on."], ["Norb", "I spent an AGE on that pile."], ["Mom", "I know, hon. That's what it's for."], ["Norb", "...GERONIMO!"]], [["Norb", "Four thousand, two hundred and six."], ["Mom", "Now jump in it, sweetie."], ["Norb", "That's not SCIENCE."], ["Mom", "Go on."], ["Norb", "...GERONIMO!"]], [["Norb", "Move over, leaves. I'm coming HOME."], ["Mom", "Watch your glasses, hon!"], ["Norb", "...GERONIMO!"]]]},
 	"winter": {"name": "A snowman", "verb": ["Build a snowman", "Give it a face", "There's another one", "Say hello to them"], "wait": ["He's setting. You can't rush a MAN.", "My fingers have resigned. I'll come back when they've cooled off. Warmed up."],
 		"todo": ["See to the SNOWMAN. He's not finished.", "The front yard. He's the quiet one."],
 		"ask": ["My second best hat", "A bucket", "Tinfoil. For SAFETY"],
@@ -95,7 +95,7 @@ const THING := {
 		"end": [[["Norb", "They're standing very close."], ["Mom", "It's cold out."], ["Norb", "She's fixed his hat."], ["Mom", "It was crooked, hon."]], [["Norb", "He's still got the bucket. She's got a tiny MOP."], ["Mom", "It's so he won't feel silly."]], [["Norb", "They've BOTH got foil on."], ["Mom", "Well, he looked so sure about it, hon."]]]}}
 
 const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, autumn and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}
-const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton wool. I'm not a WIZARD.", "won"]]
+const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton. I'm not a WIZARD.", "won"]]
 const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
 	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
 	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",

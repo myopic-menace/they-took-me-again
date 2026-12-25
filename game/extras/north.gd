@@ -47,27 +47,27 @@ const HEARD := {
 	"Y12": ["If you're the plumber, you're an hour late! If you're not, you're EARLY!"], "Y13": ["We're the last house! It's even later in HERE!"],
 	"W2": ["I've got a yard sale at nine! ...It's over! ...I bought it all back!"], "W3": ["Just a minute! ...Fifty nine more, and I'm all yours!"],
 	"W5": ["Is that the paper? What happens?"], "W7": ["Don't wake the baby! ...He's thirty! He works NIGHTS!"],
-	"W8": ["I phoned my sister in Ohio! It's TOMORROW there!"], "W9": ["Hello? ...Goodbye! ...It saves time!"],
+	"W8": ["I called my sister in Ohio! It's TOMORROW there!"], "W9": ["Hello? ...Goodbye! ...It saves time!"],
 	"W11": ["The bus went at ten! ...It's nine? ...Then who got ON?"], "W12": ["We've got the clock face down! ...We don't want to KNOW!"], "W13": ["Did you bring the cake? ...It's not till Saturday? ...It's Saturday HERE!"],
 }
 const TALKS := {
 	"Dudley": [
 		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong IS."], ["Dudley", "Not up here."]],
-		[["Dudley", "April, 1966. They said to put the clocks forward. So I did."], ["Norb", "And in the FALL?"], ["Dudley", "Nobody came by."]],
-		[["Norb", "So if I stand HERE, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What HAPPENS?"], ["Dudley", "You're still standing there. You're very happy about it."]],
+		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the fall?"], ["Dudley", "Nobody came by."]],
+		[["Norb", "So if I stand HERE, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
 		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you LAST have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
 		[["Dudley", "I wind it every morning. It takes till lunch."], ["Norb", "Whose lunch?"], ["Dudley", "...That's a very good question."]],
 		[["Dudley", "Look at that. It's later than you think."]]],
 	"Dudley, after": [
 		[["Dudley", "It's the same time as everybody else's. I keep checking. It keeps BEING it."]],
-		[["Dudley", "I got up this morning, and I had a whole hour. I didn't know what to do with it."], ["Norb", "What DID you do?"], ["Dudley", "I came out here and looked at the clock."]],
+		[["Dudley", "I got up this morning, and I had a whole hour. I didn't know what to do with it."], ["Norb", "What did you do?"], ["Dudley", "I came out here and looked at the clock."]],
 		[["Norb", "How do people like it?"], ["Dudley", "They were all early for church. They've never SEEN the start."]]],
 	"Prue": [
-		[["Prue", "Can't stop. I'm early."], ["Norb", "What FOR?"], ["Prue", "Thursday."]],
-		[["Norb", "Why are you walking so FAST?"], ["Prue", "If I slow down, I'm only on time."]],
+		[["Prue", "Can't stop. I'm early."], ["Norb", "What for?"], ["Prue", "Thursday."]],
+		[["Norb", "Why are you walking so fast?"], ["Prue", "If I slow down, I'm only on time."]],
 		[["Prue", "I was born three weeks early. I've been trying to keep it up."]],
 		[["Prue", "I saw you coming, so I've already said goodbye."], ["Norb", "I didn't hear it."], ["Prue", "You were late."]],
-		[["Norb", "Have you ever been late for ANYTHING?"], ["Prue", "Once. I got there, and they were all so pleased to see me."], ["Norb", "..."], ["Prue", "...I don't know why I never did it again."]],
+		[["Norb", "Have you ever been late for anything?"], ["Prue", "Once. I got there, and they were all so pleased to see me."], ["Norb", "..."], ["Prue", "...I don't know why I never did it again."]],
 		[["Prue", "Merry Christmas! ...I like to get it out of the way."]]],
 	"Prue, after": [
 		[["Prue", "I'm still early. But now it's on purpose."]],
@@ -85,16 +85,16 @@ const TALKS := {
 	"Eunice": [
 		[["Eunice", "You'll have heard of me."], ["Norb", "...Have I?"], ["Eunice", "I was on the radio in 1966. I guessed how many beans were in a jar."], ["Norb", "How many WERE there?"], ["Eunice", "Fewer."]],
 		[["Eunice", "They told me I'd get fifteen minutes. I've still got them. I never knew where to put them down."]],
-		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Mind your foot. That's the E."]],
+		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Watch your foot. That's the E."]],
 		[["Eunice", "People still stop me on the street. Mostly it's Prue. She walks right into me."]]],
 	"Eunice, after": [
 		[["Eunice", "I gave it up, you know. The fame. I've got so much more time."], ["Norb", "You've got fifteen minutes LESS."], ["Eunice", "And look how well I'm spending them."]],
 		[["Eunice", "Do I know you? ...Isn't it nice? That's how it used to feel for everybody else."]]],
 }
-const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!"], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a..."], "Eunice": ["No pictures, please!", "Yes. It's me."]}
+const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!", "Hear that? That's four seconds you'll never see again.", "I'm winding down. You go ahead."], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!", "Merry spring! I like to get ahead!", "I've done tomorrow! It was fine!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a...", "Oh, that's a nice bit. You'll like Thursday.", "Don't tell me. I'm only up to lunch."], "Eunice": ["No pictures, please!", "Yes. It's me.", "You may look. Everybody does.", "Not my left side, dear."]}
 const SAYS := {
 	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a CAR JACK.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just TIRED."],
-	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their thirties. They'll be nearly at the CORNER.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
+	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their FIFTIES. They'll be nearly at the CORNER.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
 	"ah_table": ["It's breakfast. It's all laid out. It's for TOMORROW. Two eggs, two forks, and a card. \"DON'T LET IT GET COLD.\"", "I didn't touch it. That's somebody's FUTURE."],
 	"ah_bird": ["It's a statue of a bird. \"THE EARLY BIRD. 1966.\" There's a much smaller statue, next to it. That's the WORM. He looks FURIOUS.", "Somebody's left flowers. For the worm."],
 	"ah_mail": ["It's a mailbox. \"TOMORROW'S MAIL.\" I put my ear on it. It's EMPTY. ...So nobody writes to them tomorrow. That's a very sad thing to KNOW.", "There's something in it now. It says \"OCCUPANT\". He's going to be THRILLED."],
@@ -251,7 +251,7 @@ static func _stroll(g: Game, who: String, p: Variant, dt: float, me: Vector3) ->
 	var said: float = maxf(0.0, p.get_meta("said") - dt)
 	if far < 3.2 and said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		said = randf_range(16.0, 34.0)
-		g.bark(PASSING[who][randi() % PASSING[who].size()], p)
+		g.bark(Fresh.of(PASSING[who]), p)
 	p.set_meta("said", said)
 	if not WALKERS.has(who): return
 	var w: Array = WALKERS[who]
@@ -319,7 +319,7 @@ static func _nap(g: Game, n: int) -> void:
 	if num("q_nap"):
 		Sound.play("creak", -8.0)
 		G.nerve = 0.0
-		g.bark(["It's still warm. It's had thirty years of ONE man.", "I sat down for a minute. I counted. It was a MINUTE."][n % 2])
+		g.bark(["It's still warm. It's had fifty years of ONE man.", "I sat down for a minute. I counted. It was a MINUTE."][n % 2])
 		return
 	await g.talk([["Norb", "\"DO NOT WAKE. JUST TAKING FIFTEEN MINUTES.\" It's dated 1966."], ["Norb", "Sir. SIR. I'm going to need those back."], ["Winslow", "...Mm? Is it time?"], ["Norb", "It's PAST time."], ["Winslow", "Oh, good. I was having a dream that I was asleep."], ["Winslow", "Here. I've hardly used them."]])
 	_quarter(g, "nap")
@@ -355,7 +355,7 @@ static func _stand(g: Game, n: int) -> void:
 
 
 static func _fame(g: Game) -> void:
-	await g.talk([["Eunice", "I had fifteen minutes of fame, you know. In 1966."], ["Norb", "Have you still GOT them?"], ["Eunice", "...They're in my purse."], ["Eunice", "They're heavier than you'd think. You have to keep your chin up the whole time."], ["Norb", "I could take them off your hands."], ["Eunice", "...Would you? I'd love to go to the store in my slippers."]])
+	await g.talk([["Eunice", "I had fifteen minutes of fame, you know. In 1966."], ["Norb", "Have you still got them?"], ["Eunice", "...They're in my purse."], ["Eunice", "They're heavier than you'd think. You have to keep your chin up the whole time."], ["Norb", "I could take them off your hands."], ["Eunice", "...Would you? I'd love to go to the store in my slippers."]])
 	_quarter(g, "fame")
 
 

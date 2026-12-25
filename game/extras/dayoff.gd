@@ -15,7 +15,7 @@ const MEDALS := {"ao_done": ["Approved", "I taught a man to do NOTHING. He took 
 const NEWS := {"dayoff": {"when": ["after", 999], "case": "dayoff", "say": ["There's a notice on my trash can", "It's got a STAMP on it. It's in The Files ({board})."]}}
 const FACTS := [
 	"There's a town that voted itself \"Fine\". It came SECOND.",
-	"A cloud weighs about a million pounds. It's just very good at not MENTIONING it.",
+	"There was a snowflake as big as a frying pan. Montana, 1887. It's in the record books. Nobody thought to KEEP it.",
 	"The first weekend was one day long. Somebody ASKED for the other one.",
 	["@Wanda", "Pie's the only food that gets a window."],
 	["@Sheriff Buckley", "Traffic cones used to be concrete. They took it very PERSONALLY when you hit one."],

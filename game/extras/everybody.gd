@@ -17,7 +17,7 @@ const FACTS := [
 	"Niagara Falls moves back about a foot a year. It's LEAVING. It's just being polite about it.",
 	"If the Sun went out, it'd be eight minutes before anybody knew. I'd want it in WRITING.",
 	"There's a man whose job is to call the Moon and see how far away it is. It's always \"a little farther\".",
-	"It rains diamonds on Saturn. Nobody's got a BUCKET that far.",
+	"The sunsets on Mars are BLUE. So one of us has got it the wrong way around.",
 	"A shepherd moon is a little one that keeps a planet's rings tidy. Nobody ASKED it to. It just goes around.",
 	["@Mom", "The first babysitter's list had two things on it. They were both \"don't\"."],
 	["@Mrs. Hendershot", "A night watchman used to shout \"All's well\", every hour. It woke EVERYBODY up. But they felt better."],
@@ -55,7 +55,7 @@ const SHIP := [
 ## What's been left on, and what he says when he turns it off. The last is how it goes on the form.
 const ON := {
 	"sprinkler": ["The sprinkler", "It's been on all night. The gnomes are up to their BELTS. ...Off. There.", "the sprinkler", "squeak"],
-	"mower": ["Steve's mower", "It's mowing by itself. It's done the lawn, and the drive, and some of the STREET. ...Whoa, boy. Whoa.", "a lawnmower. By the REINS", "clunk"],
+	"mower": ["Steve's mower", "It's mowing by itself. It's done the lawn, and the driveway, and some of the STREET. ...Whoa, boy. Whoa.", "a lawnmower. By the REINS", "clunk"],
 	"pump": ["Pump four", "Four hundred and eleven DOLLARS. It's been filling the same bucket since last night. ...Click.", "the gas", "clunk"],
 	"copcar": ["The cruiser's lights", "They've been going around all night, with nobody in them. It's the saddest DISCO in Ohio. ...Off.", "a police car", "beep"],
 	"jukebox": ["The jukebox", "Eleven hours of \"Achy Breaky Orbit\", to an empty room. Nobody should have to SING to that. ...Goodnight.", "a jukebox. I said goodnight to it", "tick"]}

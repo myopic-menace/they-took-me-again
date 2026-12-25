@@ -7,7 +7,7 @@ extends RefCounted
 ## holds (the dog's handed him the leash).
 
 const SIDE := {"id": "sd_dog", "n": 11, "title": "The Dog Knows The Way", "sticker": "eye",
-	"lead": "There's a dog out for a walk with NOBODY. He's holding the leash HIMSELF. He looked at his wrist. He hasn't got a WRIST.",
+	"lead": "There's a dog out for a walk with NOBODY. He's holding the leash HIMSELF. He looked at his wrist. He doesn't have a WRIST.",
 	"truth": "I thought there was nobody on the other end of that leash. It was just a very long LEASH."}
 const HIM := "Harlan"
 const DOG := "Colonel"

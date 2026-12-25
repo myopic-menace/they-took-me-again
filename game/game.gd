@@ -1022,7 +1022,7 @@ func leads(to: Array) -> bool:
 func lead(to: Array) -> void:
 	if not leads(to): return
 	errand = to
-	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it."]))
+	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "Thataway. I'd have gone thataway ANYWAY.", "I'm not lost. I'm being ESCORTED.", "Follow the arrow. It hasn't lied to me YET.", "It's pointing at it. It's a bit rude, but it's CLEAR.", "All right. Lead on. Not too fast.", "I've got the coat, I've got the legs, I've got the direction. That's all three."]))
 
 
 func _still_going() -> bool:
@@ -1042,7 +1042,7 @@ func _errand() -> String:
 	var there: Variant = story.target(errand[1])
 	if there == null:
 		if tied(): return ""
-		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out."]))
+		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out.", "Not in. I'd have been in. I'm ALWAYS in.", "They were here. I can tell. There's a gap.", "Nobody. I had my opening line all ready.", "I've missed them. I've only missed them by an AFTERNOON."]))
 	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
 		errand = []
 		return ""
@@ -1430,7 +1430,7 @@ func _lecture(dt: float) -> void:
 					var one: Person = napping.get_ref()
 					if one and one.pose == "asleep":
 						one.pose = "stand"
-						ui.bark(one, Fresh.of(["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head."])))
+						ui.bark(one, Fresh.of(["Huh? Yes. Fascinating.", "Mm? Is it over?", "I was resting my whole head.", "Right. Right. The second thing you said.", "I'm with you. I was with you till \"actually\".", "No, no. Keep going. I've got my good ear shut.", "Is it still today?"])))
 
 
 # ================================================================ every frame
@@ -1874,7 +1874,7 @@ func photo() -> void:
 	loose()
 	if them:
 		G.looked["shot_" + them.who] = true
-		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious."]))
+		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, NOTED.", "Look natural. ...No. More natural than THAT."]))
 		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
 		if back != "":
 			await get_tree().create_timer(2.2, false).timeout
@@ -1882,7 +1882,7 @@ func photo() -> void:
 				bark(back, them)
 		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
-		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic."]))
+		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic.", "That's going in the album. Under \"Miscellaneous, Calm\".", "I took it in case. You never know what's going to have BEEN something.", "It's a bit of sky, and some of my hat.", "I had the light behind me. And in front of me. It was DAYTIME.", "Nice. Boring. That's how you'd hide something.", "I'll keep it. Somebody might ask what today LOOKED like."]))
 		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")

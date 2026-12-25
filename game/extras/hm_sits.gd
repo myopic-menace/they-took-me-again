@@ -16,22 +16,22 @@ const SITS := {
 		"note": "\"DEAR NORBERT. WE'RE OUT. BOTH OF US. PLEASE DO EVERYTHING ON BOTH SIDES. IF YOU ONLY DO ONE, HE'LL THINK I'M SHOWING OFF. SIGNED, PETERSON.\"",
 		"first": [["Norb", "There's two of the note. One on each side."], ["Norb", "They're word for word. Neither of them knows about the OTHER one."]],
 		"wants": [["tv", "Channel six. Both of them.", "Six and six. If I'd left one on five, there'd have been a SITUATION.", "One of them was on channel five. They'll have to TALK about it."],
-			["clock", "Wind the clocks. Don't FIX them.", "Three minutes apart. Exactly how they left it. Exactly how they LIKE it.", "The clocks agree now. That's going to cause a row."],
+			["clock", "Wind the clocks. Don't FIX them.", "Three minutes apart. Exactly how they left it. Exactly how they LIKE it.", "The clocks agree now. That's going to start a FIGHT."],
 			["plant", "Water the plants. Yes, both.", "One drink for the living, and one for the PLASTIC.", "The plastic one's drooping. How's it DROOPING?"],
-			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eleven years."],
+			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eight years."],
 			["bed", "Turn the beds down. Same corner.", "It's like a hotel, for one man, twice.", "One bed's down. He'll think he's being hurried."],
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different GRAYS."]],
 		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it SEVEN."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],
 		"more": [[["One Peterson", "We went to the movies. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big STEP."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
 	"cop": {"in": Vector3(28.5, 0, 13.0), "back": "Sheriff Buckley", "how": "Watch the cans. There's a man asleep in the cell.",
-		"note": "\"NORBERT. THERE'S A MAN IN THE CELL. HE HANDED HIMSELF IN. I DON'T KNOW WHAT FOR, AND NOR DOES HE. HE'S ASLEEP. KEEP IT THAT WAY. FEED THE FISH.\"",
+		"note": "\"NORBERT. THERE'S A MAN IN THE CELL. HE HANDED HIMSELF IN. I DON'T KNOW WHAT FOR, AND NEITHER DOES HE. HE'S ASLEEP. KEEP IT THAT WAY. FEED THE FISH.\"",
 		"first": [["Norb", "I'm in charge of a PRISONER. Me. With a KEY."], ["Norb", "It's Steve. He's lying to attention. He's got all six pillows."], ["Norb", "And there's still cans on the floor. So: slow past the CANS."]],
 		"wants": [["hm_c_fish", "Feed the fish. Four flakes.", "One, two, three, four. The big one looked at me. FIVE.", "The fish are up at the glass. They're all looking at the same bit of me."],
 			["hm_c_hats", "Turn the hats a quarter. They fade.", "A quarter turn. That's how you keep a hat EVEN. I'm going to go home and turn mine.", "One of his hats has gone pale on the left. He'll have to face the other way."],
 			["hm_c_tv", "Tape the ball game.", "It's taping. It's taping over \"CAR CHASES (SLOW), PART TWO\". It's how it would've ENDED.", "There was a game on. There isn't now."],
 			["hm_c_bed", "Hospital corners, please.", "I've done one hospital corner. The others are more of a CLINIC.", "He'll have to sleep in an unmade bed. Like an ANIMAL."],
 			["hm_c_book", "Sign the book on the hour.", "\"ALL QUIET. HE'S SMILING.\" Signed, me. In the BOOK. On the other side of the pen, for once.", "I've missed the hour. There's a gap. In a LEGAL DOCUMENT."],
-			["hm_c_table", "Lay for breakfast. One.", "One plate. One fork. ...I've put two. He can say no.", "He's got nothing laid. He'll have it over the sink."],
+			["hm_c_table", "Set the table for breakfast. One.", "One plate. One fork. ...I've put two. He can say no.", "There's no plate out. He'll have it over the sink."],
 			["hm_c_dresser", "Iron the Hawaiian one. (Don't ask.)", "It's ironed. I didn't ask. There's a tag. It says \"SOMEDAY\". I didn't ask.", "It's creased. Someday's going to be CREASED."]],
 		"again": ["hm_c_bunk", "Settle the prisoner. Tuck in the feet.", "\"THANK YOU, OFFICER.\" He called me OFFICER. He was asleep, but he still SAID it.", "He's sat up. He's confessing. He's doing it in alphabetical ORDER."],
 		"end": [["Sheriff Buckley", "He give you any trouble?"], ["Norb", "He asked if he could stay."], ["Sheriff Buckley", "What'd you say?"], ["Norb", "I said that isn't how it WORKS. Then I found him another blanket."], ["Sheriff Buckley", "You'd make a terrible sheriff, Norbert."], ["Sheriff Buckley", "I mean it nicely. So do I."]],
@@ -58,9 +58,9 @@ const SITS := {
 			["hm_l_album", "New photo for the album. It's on the TV.", "It's a very nice picture of a lawn. She looks HAPPY.", "The photo's on the floor. It's got a tooth in it. There's no TOOTH in it.", "hm_l_tv", "the photo"],
 			["hm_l_couch", "Her squeaky goes on the couch. Try the album.", "It's down. It's gone. It's squeaking, going AWAY.", "She's lost her squeaky. She's telling me about it. Nobody can hear it but ME.", "hm_l_album", "the squeaky"]],
 		"end": [["Lady With A Leash", "Was she good, hon?"], ["Norb", "She took a blanket out of my HANDS. She took a remote. She took my left sandal, and I haven't seen it since eight."], ["Lady With A Leash", "She doesn't do that with people she can't stand."], ["Norb", "..."], ["Norb", "She can keep the sandal."]],
-		"more": [[["Lady With A Leash", "She's put on weight."], ["Norb", "How can you TELL?"], ["Lady With A Leash", "The leash is heavier, hon."]], [["Lady With A Leash", "I went dancing. First time in years. I kept looking down so I wouldn't tread on her."], ["Norb", "She was here."], ["Lady With A Leash", "I know, hon. Force of habit."]]]},
-	"jog": {"in": Vector3(27.5, 0, 32.8), "back": "Jogging Man", "how": "The mail won't stop. And he'll ring for directions.",
-		"note": "\"HI NORBERT! JUST POPPING OUT! BACK IN TEN MINS! IF I RING, TELL ME WHICH WAY HOME IS! THEY'VE STARTED SENDING ALL THE MAIL AT ONCE! MILES!\"",
+		"more": [[["Lady With A Leash", "She's put on weight."], ["Norb", "How can you TELL?"], ["Lady With A Leash", "The leash is heavier, hon."]], [["Lady With A Leash", "I went dancing. First time in years. I kept looking down so I wouldn't step on her."], ["Norb", "She was here."], ["Lady With A Leash", "I know, hon. Force of habit."]]]},
+	"jog": {"in": Vector3(27.5, 0, 32.8), "back": "Jogging Man", "how": "The mail won't stop. And he'll call for directions.",
+		"note": "\"HI NORBERT! JUST RUNNING OUT! BACK IN TEN MINS! IF I CALL, TELL ME WHICH WAY HOME IS! THEY'VE STARTED SENDING ALL THE MAIL AT ONCE! MILES!\"",
 		"first": [["Norb", "\"Back in ten mins.\" He said that in 2015."], [null, "rustle"], ["Norb", "And that's the mail. It's coming in on its OWN. They must have a chute."]],
 		"wants": [["hm_j_tea", "Pour the tea. He likes it ready.", "One tea. Milk in. He'll be back for it. I believe that. I put a saucer on TOP, though.", "There's no tea. He'll go straight back out."],
 			["hm_j_shoes", "Shoes by the door. Left foot first.", "He only turns left. So the left one's done twice the MILES. ...Miles.", "He's got nothing by the door. He'll go in his SOCKS."],
@@ -70,7 +70,7 @@ const SITS := {
 		"again": ["hm_j_mail", "MAIL. Before it gets to the ceiling.", "That's the gutters. That's the gutters again. That's a man who's VERY worried about gutters.", "The mail's reached the light switch. It's turned it OFF."],
 		"ring": ["hm_j_phone", "The phone's ringing. It'll be him.", "", "He hung up. He'll be in Utah by now."],
 		"end": [["Jogging Man", "I came HOME!"], ["Norb", "You did. You turned left."], ["Jogging Man", "I turned left, and there was a light on, and I thought, that's mine! That's MY light!"], ["Norb", "There's tea."], ["Jogging Man", "You made it so I'd come back to it."], ["Norb", "I made it because it was on the LIST, Miles."]],
-		"more": [[["Jogging Man", "Eleven miles! And I stopped at every one!"], ["Norb", "To rest?"], ["Jogging Man", "To say hello! Did you know there are PEOPLE out there?"]], [["Jogging Man", "I got back in ten minutes!"], ["Norb", "You were gone all evening."], ["Jogging Man", "The LAST ten minutes. They were good ones."]]]},
+		"more": [[["Jogging Man", "Thirteen miles! And I stopped at every one!"], ["Norb", "To rest?"], ["Jogging Man", "To say hello! Did you know there are PEOPLE out there?"]], [["Jogging Man", "I got back in ten minutes!"], ["Norb", "You were gone all evening."], ["Jogging Man", "The LAST ten minutes. They were good ones."]]]},
 	"kid": {"in": Vector3(42.5, 0, 32.8), "back": "Some Kid's Mom", "how": "He's hidden it all. He'll say if I'm warm.",
 		"note": "\"HI. HE'S FED. HE'LL ASK FOR THINGS. HE'S HIDDEN THEM HIMSELF. IT'S A TEST. HE TESTS EVERYBODY. YOU'RE THE ONLY ONE HE'S STUDIED FOR. THANK YOU. HIS MOM.\"",
 		"first": [["Some Kid", "I've hidden everything."], ["Norb", "Everything?"], ["Some Kid", "Everything I'm going to ask you for."], ["Norb", "That's... actually a really good training EXERCISE."], ["Some Kid", "I'll say if you're warm. I won't lie. That's how you know it's not a real one."]],
@@ -78,13 +78,13 @@ const SITS := {
 			["@Some Kid", "He wants the GOOD crayon.", "Burnt orange. For the yarn. He holds it like a man who's SEEN things.", "He's had to use the green one. The whole BOARD'S green. It's compromised.", "?", "the good crayon"],
 			["@Some Kid", "He wants the walkie talkie.", "\"Over.\" I'm right HERE. \"You have to say over.\" ...Over.", "He's talking into a banana. He's getting through to SOMEBODY.", "?", "the walkie talkie"],
 			["@Some Kid", "He wants the true book about owls.", "\"They can turn their heads all the way around.\" \"Can YOU?\" I tried. I heard a click.", "There's no story. So he's told ME one. I won't sleep.", "?", "the owl book"],
-			["@Some Kid", "He wants his magnifying glass.", "He's looking at my nose. He's writing something DOWN.", "He's had to look at things the ordinary size. It's put him right off.", "?", "the magnifying glass"],
+			["@Some Kid", "He wants his magnifying glass.", "He's looking at my nose. He's writing something DOWN.", "He's had to look at things the ordinary size. He's very DISAPPOINTED in them.", "?", "the magnifying glass"],
 			["@Some Kid", "He wants Exhibit C.", "It's a rock. \"It was in our yard. It's not from our yard.\" ...Good WORK.", "Exhibit C's gone missing. A and B are being very QUIET about it.", "?", "Exhibit C"]],
 		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you had anybody to look after YOU."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you had a whole street, hon."]],
-		"more": [[["Some Kid's Mom", "He's written you up. You got a B."], ["Norb", "What did I lose marks for?"], ["Some Kid's Mom", "\"LOOKED IN THE SAME PLACE TWICE.\""], ["Norb", "That's called being THOROUGH."]], [["Some Kid's Mom", "I sat in the car for an hour. In the drive. I just sat there. Nobody asked me one thing."], ["Norb", "Did you like it?"], ["Some Kid's Mom", "I lasted an hour. Then I wanted to know what he'd found."]]]}}
+		"more": [[["Some Kid's Mom", "He's written you up. You got a B."], ["Norb", "What did I lose points for?"], ["Some Kid's Mom", "\"LOOKED IN THE SAME PLACE TWICE.\""], ["Norb", "That's called being THOROUGH."]], [["Some Kid's Mom", "I sat in the car for an hour. In the driveway. I just sat there. Nobody asked me one thing."], ["Norb", "Did you like it?"], ["Some Kid's Mom", "I lasted an hour. Then I wanted to know what he'd found."]]]}}
 ## Round No. 6, somewhere to have put it.
 const NOOKS := [["Under the couch", 41.0, 30.5], ["Behind the television", 41.0, 32.7], ["The coffee table", 43.6, 31.6], ["In the coat closet", 40.4, 32.6], ["The pantry", 50.7, 30.4], ["Under the kitchen table", 49.6, 32.9], ["Behind the fridge", 48.3, 32.4], ["The bottom bunk", 50.2, 27.2], ["Inside the colander", 48.8, 26.6], ["The cooler", 45.2, 26.8]]
-const LIES := ["FEED THE COUCH!", "THE LAMP NEEDS A BATH!", "SHE SAID GIVE ME THE KEYS!", "PLAY THE DRUMS! HARD!", "THE DIARY'S FOR READING!", "EVERY BOOK! BACKWARDS! NOW!", "ELEVEN SEEDS! IT'S THE LAW!", "RUN! SHE SAID RUN!"]
+const LIES := ["FEED THE COUCH!", "THE LAMP NEEDS A BATH!", "SHE SAID GIVE ME THE KEYS!", "PLAY THE DRUMS! HARD!", "THE DIARY'S FOR READING!", "EVERY BOOK! BACKWARDS! NOW!", "FORTY SEEDS! IT'S THE LAW!", "RUN! SHE SAID RUN!"]
 const WHICH := ["\"I'm by a mailbox! It's blue!\"", "\"I can see a cow! She can see me!\"", "\"There's a sign! It says SLOW! I don't think that's about me!\"", "\"I've gone past a man in his yard! Twice! He waved less!\""]
 const STARS := ["", "The house is standing. Some of it's standing in a DIFFERENT PLACE.", "Nearly spotless. There's one thing. They'll find it.", "PERFECT. You'd never know I'd BEEN. That's the best thing anybody can say about me."]
 
@@ -421,7 +421,7 @@ func used(id: String) -> bool:
 			return true
 		hand = f.what
 		Sound.play("item")
-		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "That's where I'd have put it."])])
+		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "Not there. He's laughing somewhere.", "I've been beaten by a person with a bedtime.", "That's where I'd have put it."])])
 		return true
 	if id == "hm_l_treats":
 		busy_dog = by(14.0, 10.0)
@@ -443,7 +443,7 @@ func used(id: String) -> bool:
 func _rings() -> void:
 	Sound.play("beep")
 	await Homes.say(s, [["Jogging Man", WHICH[Workshop._next("which", WHICH.size())]], ["Jogging Man", "\"Which way's home?\""]])
-	var i := await Workshop.choose(s, ["\"Turn right, Miles.\"", "\"Turn LEFT, Miles.\"", "\"Straight on, Miles.\""])
+	var i := await Workshop.choose(s, ["\"Turn right, Miles.\"", "\"Turn LEFT, Miles.\"", "\"Go straight, Miles.\""])
 	if i == 1: g.bark("He only DOES left. If you say right, he's got to go left three times.")
 	else:
 		clock = maxf(0.0, clock - 6.0)

@@ -186,7 +186,7 @@ static func act(what: String) -> String: # what he says about it
 
 
 # ================================================================ people
-## People he chats to. Each talk happens once. "x" is a word from him: [[what he picks, what they say], ...]
+## People he chats to. Each talk happens once, and is remembered by its number: add new ones at the end. "x" is a word from him: [[what he picks, what they say], ...]
 const BUDDIES := [
 	["mom", "MOM_55", "c84a7a", "Away: MEATLOAF"], ["zib", "BelieverInSurface", "7a4ac8", "Away: UP. I MEAN DOWN"], ["kiran", "k1ran", "2a7a8a", "Away: working, technically"],
 	["brad", "Brad_Debunks", "1a7ac8", "Away: LEG DAY"], ["gus", "GusT", "7a5a1a", "Away: (he's just walked off)"], ["dale", "GasMan_Dale", "4a6a2a", "Away: gas"],
@@ -217,13 +217,30 @@ const TALKS := [
 	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
 	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
 	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
+	["mom", 2, "+highscore", ["THEY SENT ME A TROPHY NORBERT", "IT'S A LITTLE GNOME WITH HIS HANDS UP"], [["He's SURRENDERING, Mother", "WELL HE SHOULD"], ["You never TOLD me", "YOU NEVER ASKED HON. YOU ASKED WHO MOVED YOUR CHAIR"]], ["DO YOU WANT A GAME AFTER DINNER"], [["Is it a TRAP?", "IT'S PLAYER TWO"], ["I'll bring the quarters", "BRING ONE. YOU WON'T BE LONG"]]],
+	["mom", 4, "+bingo", ["THERE'S STILL CAKE"], [["How MUCH cake?", "IT'S GOT ITS OWN SHELF NOW"], ["I'm coming UP", "BRING TWO FORKS. BRAD'S STILL HERE"]]],
+	["mom", 2, "+loaf", ["THE FROZEN FOOD MAN CALLED. HE WANTS TO KNOW WHAT I HUM"], [["DON'T tell him", "I SAID IT WAS THE FRIDGE"], ["What DO you hum?", "I DON'T KNOW HON. YOU'D HAVE TO ASK THE MEATLOAF"]]],
+	["dale", 2, "+pie", ["Norbert. How does a fella get cherry out of a cuff."], [["Is there cherry on your CUFF, Dale?", "It's gas."], ["Cold water. Then salt.", "...Much obliged."]], ["Asking for a friend."], [["You've got a FRIEND?", "I thought I might, yes."], ["Tell him to use a napkin", "He does. He runs out of napkin before he runs out of pie."]]],
+	["dale", 2, "+forecast", ["Your weather was right today, Norbert."], [["Say that AGAIN", "Fair. With a chance of gas."], ["I looked UP", "That'll do it."]]],
+	["brad", 2, "+crunch", ["bro", "do u ever eat something and just", "cry a little"], [["Every FRIDAY", "ok good. me neither"], ["Is this about a TENDER?", "its about a guy i know. who had a tender"]], ["the code of honor is sick btw"], [["I wrote it in one NIGHT", "u can tell. in a good way"], ["Which rule?", "the dinosaur one. nobody ever thinks about the dinosaur bro"]]],
+	["kiran", 2, "+deadair", ["heard ur show last night", "by accident. i was looking for static"], [["What did you THINK?", "u said \"dead air\" and then there was like four minutes of it", "best part"], ["Are you the one who COUGHS?", "its dusty in here man. its all ur returns"]]],
+	["gus", 2, "+geese", ["goose is in the truck"], [["Are YOU in the truck?", "was"], ["WHICH goose?", "the one"]], ["hes got the radio on"], [["What's he LISTENING to?", "talk"], ["Give him the truck, Gus", "yep. already signed it over"]]],
+	["quill", 4, "", ["Someone has returned a book you never borrowed."], [["It's a FRAME", "It's a novel, Norbert."], ["What's it ABOUT?", "A man builds a boat in his basement, and can't get it out."]], ["I've put it aside for you."], [["Is that a WARNING?", "It's a recommendation."], ["...How does it END?", "He takes the wall down."]]],
+	["zib", 7, "", ["NORB. WHAT IS A 'NAP'"], [["It's sleeping on PURPOSE", "ON PURPOSE. BOLD"], ["You've WATCHED me do it", "I THOUGHT YOU WERE READING THE CEILING"]], ["I TRIED ONE. I WOKE UP AND IT WAS STILL TODAY"], [["That's the DANGER", "I SAID GOOD MORNING TO EVERYBODY. NOBODY STOPPED ME"], ["Then you did it RIGHT", "I WILL DO ANOTHER. THERE IS SO MUCH TODAY LEFT"]]],
+	["lurk", 7, "", ["i posted something", "my first one"], [["I'm so PROUD", "i deleted it"], ["What did it SAY?", "\"first\"", "it was ninth"]], ["i might do another one"], [["Take your TIME", "i'm very good at that"], ["I'll read it. One view", "two. i'll look too"]]],
 ]
+
+
+## "" is always, "pie" is only until that case is closed, "+pie" is only after it
+static func _fits(case: String) -> bool:
+	if case == "": return true
+	return G.did("case_" + case.trim_prefix("+")) == case.begins_with("+")
 
 
 static func open_talk(who: String) -> int: # which talk is waiting, or -1
 	for i in TALKS.size():
 		var t: Array = TALKS[i]
-		if t[0] == who and G.chapter >= int(t[1]) and not G.looked.has("im_%d" % i) and (t[2] == "" or not G.did("case_" + t[2])):
+		if t[0] == who and G.chapter >= int(t[1]) and not G.looked.has("im_%d" % i) and _fits(t[2]):
 			return i
 	return -1
 

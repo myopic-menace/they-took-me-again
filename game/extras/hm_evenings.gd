@@ -6,7 +6,7 @@ extends RefCounted
 ## Extras.box("homes"): eve_<home>_<id> (an odd evening that came to two stars or more).
 
 const FACTS := [["hm_court", "Most people hide the spare key within six feet of the door. I'm not saying that to be HELPFUL. I'm saying MOVE it."],
-	["@Lady With A Leash", "A dog can tell what time you'll be home by how much of your smell is LEFT. You run out at about five thirty."],
+	["@Lady With A Leash", "A dog knows it's going for a walk before you do. He's seen how you look at your SHOES."],
 	"One letter in every thirty goes to the wrong house. Somewhere out there, a man's got all my COUPONS.",
 	"There was a parrot who called a cab. It CAME. Nobody's ever explained the tip.",
 	"Lightning's hotter than the sun. For about as long as it takes to say \"ow\"."]
@@ -18,12 +18,12 @@ const ODD := {
 	"pet": [["sides", "WHO WENT FIRST", "\"P.S. HE SAYS I ALWAYS GET DONE FIRST. SO I'VE WRITTEN DOWN WHOSE TURN IT IS. DO THAT SIDE FIRST. HE CHECKS.\"", "It says LEFT, or it says RIGHT. I've got to start on the side it SAYS.",
 			[["One Peterson", "Did he go first?"], ["Norb", "Half the time."], ["One Peterson", "Which half?"], ["Norb", "...The first half."], ["One Peterson", "I KNEW it."]]],
 		["home", "ONE OF THEM STAYED IN", "\"P.S. I'M OUT. HE ISN'T. HE SAYS HE WON'T BE ANY TROUBLE. HE'S NEVER BEEN ANY TROUBLE. THAT'S WHAT'S WRONG WITH HIM.\"", "He's in. He's standing in front of things. If he's in the way, I'll have to ask him NICELY.",
-			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" eleven times. I said it twelve."], ["One Peterson", "He's never said it to ME."], ["The Other Peterson", "I've never been in FRONT of you."]]]],
+			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" nine times. I said it ten."], ["One Peterson", "He's never said it to ME."], ["The Other Peterson", "I've never been in FRONT of you."]]]],
 	"cop": [["cans", "HE'S BEEN SAVING CANS", "\"P.S. I'VE PUT DOWN A FEW MORE CANS. I'VE BEEN HAVING A LOT OF PEACHES.\"", "That's not a few more. That's every can there IS. I'll have to go on tiptoe, the whole way.",
 			[["Sheriff Buckley", "Find the cans all right?"], ["Norb", "I found SOME of them, Dale."], ["Sheriff Buckley", "A man rests easy, behind that many peaches."], ["Norb", "You could just get a better LOCK."], ["Sheriff Buckley", "I've got a lock. The peaches are for company."]]],
 		["walk", "THE PRISONER'S WALKING", "\"P.S. HE WALKS IN HIS SLEEP. YOU CAN'T WAKE HIM. I DON'T KNOW WHY. IT'S IN THE MANUAL.\"", "He's up. His eyes are shut. He's on PATROL. I've got to keep out of his way. Or creep.",
 			[["Sheriff Buckley", "Did he get far?"], ["Norb", "He did the whole house. Twice. He arrested the couch."], ["Sheriff Buckley", "What for?"], ["Norb", "Lying down in a public PLACE."], ["Sheriff Buckley", "...That's a good arrest."]]]],
-	"qui": [["honest", "THE PARROT'S RIGHT", "\"P.S. DEWEY HAS EATEN THE LIST. I HAVE HAD A WORD. HE HAS PROMISED TO TELL THE TRUTH UNTIL ELEVEN.\"", "The list's all beak marks. I've got to do what the PARROT says. This is how it starts.",
+	"qui": [["honest", "THE PARROT'S RIGHT", "\"P.S. DEWEY HAS EATEN THE LIST. I HAVE HAD A WORD. HE HAS PROMISED TO TELL THE TRUTH UNTIL BEDTIME.\"", "The list's all beak marks. I've got to do what the PARROT says. This is how it starts.",
 			[["Ms. Quill", "Did he tell the truth?"], ["Norb", "Every word. It was HORRIBLE. He told me about my posture."], ["Dewey", "SHOULDERS!"], ["Ms. Quill", "He may go back to lying now."], ["Dewey", "THANK YOU, MR. PLUNKETT!"], ["Norb", "...Was that a lie?"]]],
 		["wet", "THE VOWELS RAN", "\"P.S. I AM SORRY ABOUT THE NOTE. IT HAS BEEN IN THE RAIN. THE CONSONANTS WERE IN WATERPROOF INK. THE VOWELS WERE NOT.\"", "She's got two kinds of ink. The vowels have come OFF. That's all right. I read that way ANYWAY.",
 			[["Ms. Quill", "You managed the note."], ["Norb", "I only got one wrong. I thought it said \"DUST THE RILE\"."], ["Ms. Quill", "And did you?"], ["Norb", "I dusted EVERYTHING. In case one of them was riled."]]]],
@@ -31,7 +31,7 @@ const ODD := {
 			[["Lady With A Leash", "Did they get on?"], ["Norb", "They took it in TURNS. One had the blanket, and the other one had my belt."], ["Lady With A Leash", "That's Baron. He's shy, hon."], ["Norb", "I'm holding my pants UP. How's that shy?"]]],
 		["storm", "SHE DOESN'T LIKE THUNDER", "\"P.S. THERE'S A STORM COMING, HON. SHE'LL HIDE. SHE THINKS IF SHE CAN'T SEE IT, IT CAN'T SEE HER. DON'T TELL HER.\"", "She's INVISIBLE. And she's HIDING. I'll have to listen for the collar. It shakes when she does.",
 			[["Lady With A Leash", "How was she in the storm?"], ["Norb", "She was under the bed. I said it was only weather. She put her chin on my foot."], ["Norb", "I don't like it either."], ["Lady With A Leash", "She knows, hon. That's why she let you find her."]]]],
-	"jog": [["signs", "HE'S STARTED READING THE SIGNS", "\"P.S. I'M DOING WHAT THE SIGNS SAY TONIGHT! IT'S THE LAW! BUT I CAN ONLY GO LEFT! SO IF I RING, TELL ME HOW MANY LEFTS IT IS!\"", "It's just TURNING. You face a way, and you keep going left till you're facing the way you want.",
+	"jog": [["signs", "HE'S STARTED READING THE SIGNS", "\"P.S. I'M DOING WHAT THE SIGNS SAY TONIGHT! IT'S THE LAW! BUT I CAN ONLY GO LEFT! SO IF I CALL, TELL ME HOW MANY LEFTS IT IS!\"", "It's just TURNING. You face a way, and you keep going left till you're facing the way you want.",
 			[["Jogging Man", "I obeyed EVERY sign!"], ["Norb", "How many lefts is that?"], ["Jogging Man", "A hundred and six! I'm dizzy, and I'm LEGAL!"]]],
 		["sort", "EVERYBODY ELSE'S MAIL", "\"P.S. THEY'VE STARTED SENDING ME THE NEIGHBORS' MAIL AS WELL! THERE WASN'T ANY ROOM FOR IT AT THEIRS! JUST PUT IT WITH WHOEVER IT SOUNDS LIKE!\"", "The addresses have rubbed off. I've got to work out whose it is from what it IS. That's not snooping. That's SORTING.",
 			[["Jogging Man", "You sorted it!"], ["Norb", "I know things about this street, now. The Sheriff gets a magazine about FISH. It's got a letters page. He's ON it."], ["Jogging Man", "Is there one for me?"], ["Norb", "There's a postcard. It's from you. You're having a lovely TIME."]]]],

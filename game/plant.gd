@@ -89,7 +89,7 @@ func _chat_on() -> Dictionary:
 		"@Brad": func() -> void: await g.talk([["Brad", "It's flour, Norb. It's flour and MARKETING. I've got six minutes of footage, and it's all my own face."]]),
 		"@Regular Steve": func() -> void: await g.talk([["Regular Steve", "I HAVE STUDIED THE TENDER. IT IS A SMALL BED FOR A CHICKEN."]]),
 		"@Some Kid": func() -> void: await g.talk([["Some Kid", "I ate the ticket. They let me in ANYWAY."]]),
-		"@Mrs. Hendershot": func() -> void: await g.talk([["Mrs. Hendershot", "There's no handrail. I've counted the places there should be a handrail. Forty one."]]),
+		"@Mrs. Hendershot": func() -> void: await g.talk([["Mrs. Hendershot", "There's no handrail. I've counted the places there should be a handrail. Fifty three."]]),
 		"@Mr. Batterby": func() -> void: await g.talk([["Mr. Batterby", "Keep up, keep up! Hands in! Tongues in!"]])}
 
 
@@ -168,7 +168,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": _on({"gt_form": func() -> void:
-			await talk([["Norb", "\"I, THE UNDERSIGNED, WILL NOT ASK.\" Ask WHAT?"], ["Norb", "There's a second line. \"THAT'S ASKING.\""], ["Norb", "\"IN THE EVENT OF BREADING, THE GUEST AGREES TO BE DELICIOUS.\" ...Fine. That's fair."], [null, "stamp"], ["Mr. Batterby", "Marvelous! To the river!"], [null, "cluck"], ["Norb", "Your hat just CLUCKED."], ["Mr. Batterby", "It's new."], ["Norb", "It's got a DENT in it from the war."], ["Mr. Batterby", "It's new to YOU. Mind your cuffs!"]])
+			await talk([["Norb", "\"I, THE UNDERSIGNED, WILL NOT ASK.\" Ask WHAT?"], ["Norb", "There's a second line. \"THAT'S ASKING.\""], ["Norb", "\"IN THE EVENT OF BREADING, THE GUEST AGREES TO BE DELICIOUS.\" ...Fine. That's fair."], [null, "stamp"], ["Mr. Batterby", "Marvelous! To the river!"], [null, "cluck"], ["Norb", "Your hat just CLUCKED."], ["Mr. Batterby", "It's new."], ["Norb", "It's got a DENT in it from the war."], ["Mr. Batterby", "It's new to YOU. Watch your cuffs!"]])
 			s.done("gt_signed")})},
 
 	{"id": "gt_river", "aside": true, "no_cases": true, "place": "plant", "back": "river", "goal": "Get in the gravy boat", "sub": "Through the double doors. Down the steps. Follow the smell.", "at": "gt_boat", "need": ["gt_crossed"],

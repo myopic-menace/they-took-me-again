@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_ticket"): form (he's asked at City Hall), plate (what's on it, from 1), won (it's thrown out), how (the inspection, 0 to 1), k, t.
 
 const SIDE := {"id": "sd_ticket", "n": 2.9, "title": "Left Standing", "sticker": "question",
-	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I haven't got a CAR.",
+	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I don't have a CAR.",
 	"truth": "I've always wanted to meet whoever makes the rules around here. He's got very good HANDWRITING."}
 const HIM := "Officer Tweed"
 const CLERK := "Roberta"
@@ -14,7 +14,7 @@ const DOT := "Dot"
 const NAMES := {HIM: "b8c0e8"}
 const LOOKS := {HIM: {"skin": "a87a5a", "hair": "2e2a2a", "hair_style": "short", "beard": "tache", "top": "3a4a78", "legs": "2a3048", "hat": "cap", "hat_c": "2a3458", "badge": true, "tie": "1e2230", "tall": 1.12, "wide": 0.86}}
 const FACTS := ["The first parking meter was in Oklahoma City, in 1935. It was a nickel. The first guy to get a ticket was a REVEREND. He said he'd gone to get change.",
-	"A car's parked ninety-five percent of its life. So it isn't transportation. It's a very small ROOM.", "A stop sign's got eight sides so you can tell it from BEHIND. Somebody thought about the people behind it."]
+	"A meter maid walks ten miles a day, and everybody she meets is LATE.", "A stop sign's got eight sides so you can tell it from BEHIND. Somebody thought about the people behind it."]
 const AT := [72.4, 36.7]
 const PLATES := ["NOTACAR", "HAT 1", "TRUTH 88"]
 const PLATED := [
@@ -139,7 +139,7 @@ static func _ticket(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	Sound.play("paper")
-	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "..."], ["Norb", "I haven't got a CAR."]])
+	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "..."], ["Norb", "I don't have a CAR."]])
 	Sound.play("beep")
 	var him := _him(p, g.norb.position + Vector3(1.7, 0, 0.3), 270)
 	g.face(him, g.norb)
@@ -155,7 +155,7 @@ static func _ticket(s: Story) -> void:
 
 static func _form(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I haven't GOT a plate. That's the whole POINT."],
+	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I don't HAVE a plate. That's the whole POINT."],
 		[CLERK, "Then I can't open the file. Only a vehicle can contest a parking ticket."], ["Norb", "So, to prove I'm not a car..."], [CLERK, "You'd have to be one."], ["Norb", "..."],
 		["Norb", "That's airtight. There isn't a gap in it ANYWHERE. Who WROTE this?"], [CLERK, "I'd have to look it up. You go and get your inspection. Dot does those, at the Gulp 'n' Go."]])
 	sub()["form"] = 1

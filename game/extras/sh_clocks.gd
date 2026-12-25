@@ -12,12 +12,12 @@ const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
 const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. There's sixty clocks in the window, and they all say something DIFFERENT. Somebody in there knows what time it REALLY is."], "c": "a8d8b0"}}
 const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. Every one of them's true. I CHECKED.", "Ask Ansel why he was late until he runs out of reasons."]}
-const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "Clockwise goes that way because of sundials. If they'd invented it in Australia, we'd all be going BACK.",
+const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
 	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
 const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "..."], ["Norb", "I need a chair. Is that one RIGHT?"]]
 const TALK := [
 	[["Norb", "Do you ever get one fixed, and it breaks again?"], ["Ansel", "A clock doesn't break. It gets tired of being looked at."]],
-	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming FROM?"], ["Ansel", "Oh, dear."]],
+	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
 	[["Norb", "Daylight saving. Where does the hour GO?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]
@@ -50,7 +50,7 @@ static func uses(s: Story, id: String) -> bool:
 				g.bark("\"BACK IN 5 MINUTES.\" He's not in. I'll give him SIX.")
 				return true
 			var n := Shops.num("ck_late")
-			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?"])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
+			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?", "I've been here since nine. I've been ON TIME, with nobody to see it."])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
 			Shops.add("ck_late")
 			G.save()
 		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. That's all you'll get out of it.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))

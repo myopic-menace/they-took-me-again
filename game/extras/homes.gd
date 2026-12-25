@@ -296,7 +296,7 @@ static func caught(s: Story) -> bool:
 		"One Peterson": await say(s, [["One Peterson", "Oh. Wrong house?"], ["Norb", "...Yes."], ["One Peterson", "Happens to us, too. It's that way."]] if n == 0 else [["One Peterson", "Peterson! It's the fella with the hat again!"], ["Norb", "He's not HERE."], ["One Peterson", "No. He never is."]])
 		"Sheriff Buckley": await say(s, [["Sheriff Buckley", "Evening, Norbert."], ["Norb", "I'm the Neighborhood WATCH."], ["Sheriff Buckley", "And what are you watching?"], ["Norb", "...Your TOASTER."], ["Sheriff Buckley", "Well. Shut the door on your way out. It sticks."]] if n == 0 else [["Sheriff Buckley", "Toaster all right?"], ["Norb", "It's FINE, Dale."]])
 		"Ms. Quill": await say(s, [["Ms. Quill", "Mr. Plunkett."], ["Norb", "..."], ["Ms. Quill", "You rushed the fill."], ["Norb", "I was NERVOUS."], ["Ms. Quill", "Tell nobody. Or I'll tell them about Interlibrary Loan."]])
-		"Dewey": await say(s, [["Dewey", "RUNNING! RUNNING! IN THE HOUSE!"], ["Norb", "I'm GOING! I'm walking! Look! WALKING!"], ["Dewey", "FINE! TEN CENTS!"]] if n == 0 else [["Dewey", "TWENTY CENTS!"], ["Norb", "It's going UP?"]])
+		"Dewey": await say(s, [["Dewey", "RUNNING! RUNNING! IN THE HOUSE!"], ["Norb", "I'm GOING! I'm walking! Look! WALKING!"], ["Dewey", "FINE! TEN CENTS!"]] if n == 0 else [["Dewey", "TWENTY CENTS!"], ["Norb", "It's going up?"]])
 		"Duchess": await say(s, [[null, "ding"], ["Norb", "Something's got my robe."], ["Norb", "Something's got my robe, and it's PULLING, and there's NOTHING THERE!"], [null, "squeak"], ["Norb", "All right! All RIGHT! Good girl! I'm LEAVING!"]] if n == 0 else [[null, "ding"], ["Norb", "I know. I KNOW. I need something to give you. ...There's a jar in the kitchen."]])
 		"Some Kid's Mom": await say(s, [["Some Kid's Mom", "HEY! SHOES!"], ["Norb", "They're SANDALS!"], ["Some Kid's Mom", "ON MY CARPET? OUT!"]] if n == 0 else [["Some Kid's Mom", "You again. Is this about the drip?"], ["Norb", "It's always been about the drip, ma'am."], ["Some Kid's Mom", "OUT."]])
 	await g.go("hm_court", k, 0.0)
@@ -592,7 +592,7 @@ static func _jogs(s: Story, id: String) -> void:
 				return
 			await say(s, [["Norb", "It's five years of mail. Somewhere in here there's a NAME."], ["Norb", "I'll keep what's got handwriting on it. The rest wants to sell him a gutter."]])
 			await g.play(HmMinis.Mail.new({}))
-			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's MILES?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2015. He's been around this street every day SINCE. He just doesn't know which one's his."]])
+			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's Miles?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2015. He's been around this street every day SINCE. He just doesn't know which one's his."]])
 			put("home")
 			await _card(s, "jog")
 			await say(s, [["Norb", "Somebody's got to tell him. Somebody's got to CATCH him first."]])
@@ -685,14 +685,14 @@ static func _sev(s: Story, id: String) -> void:
 
 static func _finale(s: Story) -> void:
 	var g := s.g
-	await say(s, [["Norb", "It's a log. It's a real one. Dates. Times. Initials. It's BEAUTIFUL."], ["Norb", "So who are they WATCHING?"]])
+	await say(s, [["Norb", "It's a log. It's a real one. Dates. Times. Initials. It's BEAUTIFUL."], ["Norb", "So who are they watching?"]])
 	await g.play(HmMinis.Log.new({"page": true}))
 	put("log")
 	put("done_sev")
 	Extras.box("homes")["logged"] = G.seconds
 	G.save()
 	Sound.music("silent")
-	await say(s, [["Norb", "..."], ["Norb", "It's me."], ["Norb", "It's every night. It's thirty YEARS. Somebody sat in that chair, in the dark, and wrote down that my light was on."], ["Norb", "They weren't spying. You don't leave an UMBRELLA for somebody you're spying on."], ["Norb", "..."], ["Norb", "I used to lie there and think nobody knew I was down there."],
+	await say(s, [["Norb", "..."], ["Norb", "It's me."], ["Norb", "It's every night. It's twenty four YEARS. Somebody sat in that chair, in the dark, and wrote down that my light was on."], ["Norb", "They weren't spying. You don't leave an UMBRELLA for somebody you're spying on."], ["Norb", "..."], ["Norb", "I used to lie there and think nobody knew I was down there."],
 		["Norb", "And there's Sundays. Nobody does Sundays. There's just my name. \"NORBERT. FRONT LAWN, 10 TILL 4. (HE DOESN'T KNOW.)\""], ["Norb", "I'm out there every Sunday. With the dish. I'm looking for SAUCERS."], ["Norb", "\"HE SAW THE SMOKE AT THE PETERSONS'. HE SAW THE CAT IN THE DRAIN. HE'S NEVER MISSED ONE.\""], ["Norb", "I've been on the Neighborhood Watch for twenty three YEARS."], ["Norb", "..."], ["Norb", "...I should've had a HAT."]])
 	Sound.music(g.place.tune)
 	await s._new_hat("watchfedora")

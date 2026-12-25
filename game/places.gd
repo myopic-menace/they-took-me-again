@@ -296,7 +296,7 @@ static func _steves(p: Place) -> void:
 	p.put("lamp", 49.4, 27.4)
 	p.put("lamp", 49.4, 28.2, 0, {}, u("stevelamps", "Lamps", "Three lamps, in a line, all watching the toilet."))
 	p.put("picture", 47.4, 26.08, 0, {"w": 0.7, "c": "c8c4b4"}, u("stevepic", "Framed picture", "It's the photo that comes with the frame. He's written \"MY WIFE, LINDA\" on it."))
-	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Eleven minutes. Then he mows the driveway. Nine minutes. It's shorter."))
+	p.put("mower", 40.8, 33.6, 90, {}, u("mower", "Steve's mower", "He mows the lawn at 3 AM. Twelve minutes. Then he mows the driveway. Nine minutes. It's shorter."))
 	p.ground(45, 34, 1, 3, WALK, 13)
 	p.put("mailbox", 46.6, 35.6, 0, {"c": "5a5a5a"}, u("stevebox", "Steve's mailbox", "\"REGULAR STEVE. HUMAN. NO JUNK MAIL.\""))
 	p.put("tree", 41.0, 23.0, 0, {"n": 8})
