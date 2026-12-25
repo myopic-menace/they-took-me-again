@@ -15,7 +15,7 @@ const NEWS := {"sv_ey": {"when": ["card", 8], "in": "pudding", "thing": "sv_ey_d
 const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Nobody's ever seen theirs. THINK about that.", "Carrots don't help you see in the dark. That was made up in a war. I ate them for a YEAR.",
 	["@Dr. Iris", "She's got a big eye on the counter that comes apart. I got it back together. There was a piece LEFT."], ["@Dr. Iris", "\"Better one, or two?\" It's the only test where they let the ANSWERS argue."]]
 const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["Norb", "I can see EVERYTHING. That's the whole trouble."], ["Dr. Iris", "Then you're just who I need. I've bought a new machine, and everybody who comes in already has an appointment with the old one."],
-	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've been waiting my whole LIFE for that machine."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
+	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've wanted that machine since I was NINE."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
 const TALK := [
 	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...Nobody's ever read me that one."]],
 	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I FOCUS."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],

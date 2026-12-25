@@ -12,8 +12,8 @@ const INFO := {"name": "Paws & Effect", "sign": "PAWS & EFFECT", "wide": 6.6, "w
 const NAMES := {"Dr. Pawlowski": "b8e08a"}
 const LOOKS := {"Dr. Pawlowski": {"skin": "e0b090", "hair": "d8d0c0", "hair_style": "pony", "top": "6ab0a0", "legs": "4a6a70", "belly": 0.3, "tall": 1.08}}
 const NEWS := {"sv_vt": {"when": ["card", 14], "in": "pudding", "thing": "sv_vt_door", "say": ["A vet", "Paws & Effect. They need somebody the animals will TRUST. I've got one of those faces. I've got mustard on it, but still."], "c": "b8e08a"}}
-const FACTS := ["A group of cats is a clowder. A group of clowders is a PROBLEM.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Cows have best friends. It's been studied. They wouldn't say WHO.",
-	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never NOTICES."], ["@Dr. Pawlowski", "She's been bitten by eleven kinds of animal, and one kind of parent."]]
+const FACTS := ["A group of cats is a clowder. A group of clowders is a PROBLEM.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with WHAT.",
+	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never NOTICES."], ["@Dr. Pawlowski", "She's been bitten by nine kinds of animal, and one kind of parent."]]
 const HELLO := [["Dr. Pawlowski", "Shh. There's a hen asleep. What've you got?"], ["Norb", "Nothing. I'm not a PATIENT."], ["Dr. Pawlowski", "Have you got two hands?"], ["Norb", "That's a very personal question."], ["Dr. Pawlowski", "I can listen to a heart, or I can keep the animal calm. I can't do both. My last helper was allergic."],
 	["Norb", "To WHAT?"], ["Dr. Pawlowski", "To helping. Three dollars for each one that goes home happy. They'll tell you what they want. You've just got to know who's talking."]]
 const TALK := [
@@ -27,7 +27,7 @@ const ANSWERS := ["Say its name", "Look away", "Scratch its back", "Offer a snac
 const PATIENTS := [
 	["Duchess", "cat", [["Her tail's swishing.", 1], ["She blinked, very slowly.", 0], ["She's leaning on your arm.", 2], ["Her ears are up.", 3]]],
 	["Biscuit", "dog", [["His tail's wagging.", 2], ["He's showing you his paw.", 3], ["He's tilted his head.", 0], ["He's gone very stiff.", 1]]],
-	["Henrietta", "hen", [["She's fluffed right up.", 1], ["She's pecking your sleeve.", 3], ["She said \"bok?\"", 0], ["She's sat down.", 2]]],
+	["Henrietta", "hen", [["She's fluffed right up.", 1], ["She's pecking your sleeve.", 3], ["She said \"bok?\"", 0], ["She's sitting down.", 2]]],
 	["Speedy", "tortoise", [["His head's gone in.", 1], ["His neck's coming out.", 2], ["He's taken a step.", 0], ["His mouth's open.", 3]]],
 	["Gerald", "goat", [["He's put his head down.", 1], ["He's eating your button.", 3], ["He's yelled.", 0], ["His tail's up.", 2]]],
 	["Captain", "parrot", [["He's fluffed right up.", 2], ["He said \"HELLO\".", 0], ["He's walking sideways.", 1], ["He's biting the table.", 3]]]]
@@ -63,7 +63,7 @@ static func test(_s: Story, bad: Callable) -> void:
 
 # ================================================================ one hand on somebody
 class Still extends ShJob:
-	const OOPS := ["No. NO. That's the opposite.", "That's what a DOG would want.", "They're looking at me like I'm the one on the table.", "Wrong. There's fur on the ceiling."]
+	const OOPS := ["No. NO. That's the opposite.", "That's what a DOG would want.", "They all think I'M the patient.", "Wrong. There's fur on the ceiling."]
 	const ACTS := ["g_up", "g_right", "g_down", "g_left"]
 	var them: Array = []
 	var card := true # still reading what they're like

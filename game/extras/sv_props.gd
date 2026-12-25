@@ -13,12 +13,12 @@ static func paper(m: Kit.Mesher, at: Vector3, turn: float, c := CREAM) -> void: 
 
 
 ## A pair of glasses, facing out.
-static func glasses(m: Kit.Mesher, at: Vector3, k: float, c: Color) -> void:
+static func glasses(m: Kit.Mesher, at: Vector3, k: float, c: Color, n := 14) -> void:
 	for x: float in [-0.5, 0.5]:
-		for i in 14:
-			var a := Vector3(cos(i * TAU / 14), sin(i * TAU / 14), 0) * 0.4
-			var b := Vector3(cos((i + 1) * TAU / 14), sin((i + 1) * TAU / 14), 0) * 0.4
-			m.bar(at + (Vector3(x, 0, 0) + a) * k, at + (Vector3(x, 0, 0) + b) * k, 0.055 * k, c, 0, 0.05, 6)
+		for i in n:
+			var a := Vector3(cos(i * TAU / n), sin(i * TAU / n), 0) * 0.4
+			var b := Vector3(cos((i + 1) * TAU / n), sin((i + 1) * TAU / n), 0) * 0.4
+			m.bar(at + (Vector3(x, 0, 0) + a) * k, at + (Vector3(x, 0, 0) + b) * k, 0.055 * k, c, 0, 0.05, 6 if n > 8 else 3)
 		m.bar(at + Vector3(x * 1.8, 0.06, 0) * k, at + Vector3(x * 1.9, 0.02, -0.8) * k, 0.045 * k, c, 0, 0.0, 5)
 	m.bar(at + Vector3(-0.12, 0.08, 0) * k, at + Vector3(0.12, 0.08, 0) * k, 0.05 * k, c, 0, 0.05, 5)
 
@@ -133,8 +133,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.box(v.call(0, 0.42 + y * 0.52, 0), v.call(2.1, 0.03, 0.26), WOOD, 1)
 				for i in 4: # heads with nothing on them but glasses
 					var at: Vector3 = v.call(-0.78 + i * 0.52, 0.6 + y * 0.52, 0.0)
-					m.ball(at, v.call(0.12, 0.16, 0.12), Color("d8d0c4"), 0, 0.0, 6, 10)
-					glasses(m, at + v.call(0, 0.03, 0.125), 0.13, Color.from_hsv(fmod(i * 0.27 + y * 0.4, 1.0), 0.6, 0.45))
+					m.ball(at, v.call(0.12, 0.16, 0.12), Color("d8d0c4"), 0, 0.0, 4, 7)
+					glasses(m, at + v.call(0, 0.03, 0.125), 0.13, Color.from_hsv(fmod(i * 0.27 + y * 0.4, 1.0), 0.6, 0.45), 8)
 		"sv_bigeye":
 			m.size = v.call(0.7, 1.4, 0.6)
 			m.box(v.call(0, 0.4, 0), v.call(0.66, 0.8, 0.56), Color("5a8aa0"), 9).cyl(v.call(0, 0.8, 0), 0.2, 0.12, 0.08, DARK)

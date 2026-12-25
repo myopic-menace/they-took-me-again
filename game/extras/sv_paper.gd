@@ -20,7 +20,7 @@ const TALK := [
 	[["Norb", "Who's your source?"], ["Josephine", "Your neighbor with the gnomes. She calls at seven, noon and nine."], ["Norb", "And who checks HER?"], ["Josephine", "She checks herself. She calls back at nine fifteen with corrections."]],
 	[["Josephine", "I had a complaint. I spelled a man's name right."], ["Norb", "Why would he COMPLAIN?"], ["Josephine", "He'd been telling people it was a different Kevin."]],
 	[["Norb", "Do you ever print something you don't believe?"], ["Josephine", "The weather."]],
-	[["Josephine", "I threw one through a window on Tuesday."], ["Norb", "Did you apologize?"], ["Josephine", "Front page. Eleven words. They threw it back, but it was open. I think they'd read it."]],
+	[["Josephine", "I threw one through a window on Friday."], ["Norb", "Did you apologize?"], ["Josephine", "Front page. Ten words. They threw it back, but it was open. I think they'd read it."]],
 	[["Norb", "What's the biggest story you've ever had?"], ["Josephine", "A man's hat blew off, and it landed on a horse."], ["Norb", "That's IT?"], ["Josephine", "It was the RIGHT SIZE."]]]
 ## What happened, and what to put over it: one that's true and fits, one that's true and doesn't, and two that aren't true.
 const STORIES := [
@@ -41,7 +41,7 @@ const STORIES := [
 ## [what's on the button, the ad, who answers it and what comes of that]
 const ADS := [
 	["WANTED: the TRUTH", "\"WANTED: THE TRUTH. Any condition. Will collect.\"", [["Josephine", "One answer. \"I had some, but I lent it to my brother.\""], ["Norb", "Did they leave a NUMBER?"], ["Josephine", "They left his."]]],
-	["FOR SALE: one sock", "\"FOR SALE: ONE SOCK. The other one KNOWS WHERE IT IS.\"", [["Josephine", "A lady called. She's got one sock too. She'd like to know what size."], ["Norb", "It's an ELEVEN."], ["Josephine", "She sighed. She said, \"They never are.\""]]],
+	["FOR SALE: one sock", "\"FOR SALE: ONE SOCK. The other one KNOWS WHERE IT IS.\"", [["Josephine", "A lady called. She's got one sock too. She'd like to know what size."], ["Norb", "It's a TEN."], ["Josephine", "She sighed. She said, \"They never are.\""]]],
 	["LOST: my patience", "\"LOST: MY PATIENCE. Last seen in the line at the bus stop.\"", [["Josephine", "Somebody's found it. It's in an envelope."], ["Norb", "It's a BLANK sheet of paper."], ["Josephine", "Turn it over. It says, \"Wait.\""]]],
 	["TO WHOEVER hums", "\"TO WHOEVER HUMS AT NIGHT ON MAPLE STREET: what's the NEXT bit?\"", [["Josephine", "You've got a letter. It's got music on it. Four notes."], ["Norb", "...Hm hm hm HMMM. That's IT. That's the next bit!"], ["Josephine", "It says there's more, but they've got to be in the mood."]]],
 	["FREE: advice", "\"FREE ADVICE. No reason to be ashamed. Write to Box 9.\"", [["Josephine", "Fourteen letters. FOURTEEN. One of them wants to know if you iron a hat."], ["Norb", "You STEAM a hat."], ["Josephine", "One just says, \"How do you start talking to somebody?\""], ["Norb", "..."], ["Norb", "Tell them I put an ad in the paper."]]],
@@ -67,7 +67,7 @@ static func uses(s: Story, id: String) -> bool:
 		"sv_copy": await Services.work(s, "nw", Heads.new(), ["Well, I'll be printing some corrections. I'll be printing MOSTLY corrections.", "That'll sell some papers. Some of it's even so.", "Five for five. I'm going to put \"BY OUR HEADLINE MAN\". I won't say which man. You'd like that better."], "For telling it like it is, and making it fit.")
 		"sv_ads": await ads(s)
 		"sv_press": Services.mull(s, "press", ["Ka-CHUNK, whirr. Ka-CHUNK, whirr. It's the only thing in town that repeats itself more than I do.", "It's printing tomorrow's. I could read it NOW. I'd have to be surprised all over again in the morning.", "There's a lever that says \"STOP\". There's tape over it. The tape says \"DON'T\"."])
-		"sv_backs": Services.mull(s, "backs", ["\"QUIET WEEK ENDS.\" It doesn't say HOW.", "\"MAN, 34, SEEN OUTSIDE.\" ...There's no photo. It could be anybody.", "\"CORRECTION: The fire department would like it known that it was already on fire.\"", "1974. \"FUTURE EXPECTED.\" They got that one RIGHT."])
+		"sv_backs": Services.mull(s, "backs", ["\"QUIET WEEK ENDS.\" It doesn't say HOW.", "\"MAN, 34, SEEN OUTSIDE.\" ...There's no photo. It could be anybody.", "\"CORRECTION: The fire department would like it known that it was already on fire.\"", "1961. \"FUTURE EXPECTED.\" They got that one RIGHT."])
 		_: return false
 	if id == "sv_press": Sound.play("clunk", -10.0)
 	return true

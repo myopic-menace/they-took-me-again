@@ -11,7 +11,7 @@ class Storage:
 			[6, 8, 0, "sv_unit3", {"style": "shutter", "wide": 2, "c": "e0803a", "t": "3", "name": "Unit 3", "verb": "Knock", "says": ["Nobody."], "answer": ["\"Occupied.\"", "\"Still occupied.\"", "\"It's a very nice unit. There's no need to look at it.\""], "who": "Unit 3"}],
 			[9, 8, 0, "sv_unit4", {"style": "shutter", "wide": 1, "c": "e0803a", "t": "3½", "name": "Unit 3½", "says": ["Three and a HALF. It's for people who aren't sure they've got enough stuff. Or for one very thin LAMP."]}]]}
 
-	static func inside(p: Place, x: int, z: int) -> void: p.put("bin", x + 10.6, z + 8.6)
+	static func inside(p: Place, x: int, z: int) -> void: p.put("bin", x + 10.6, z + 8.6, 0, {}, {"free": true}) # nothing in it, so that it doesn't change where his hats are
 
 	## The other fourteen of them, and room to turn a van round.
 	static func yard(p: Place, r: Rect2i) -> void:
@@ -27,7 +27,7 @@ class Barber:
 		"doors": [[5, 8, 0, "sv_brdoor", {"c": "a83a3a", "name": "The door", "verb": "Knock", "says": ["Snip. Snip snip. Somebody's in there. Somebody's PRACTICING."]}]]}
 
 	static func inside(p: Place, x: int, z: int) -> void:
-		p.put("up_barber", x + 0.5, z + 8.5, 0, {}, Services.u("sv_brpole", "Barber's pole", "This one goes round the OTHER way. If you stood both of them side by side, you'd get your hair back."))
+		p.put("up_barber", x + 0.5, z + 8.5, 0, {}, Services.u("sv_brpole", "Barber's pole", "This one turns the OTHER way. If you stood both of them side by side, you'd get your hair back."))
 		p.put("notice", x + 6.6, z + 8.1, 0, {"t": "BACK IN\n10 MINUTES", "w": 0.8, "h": 0.5, "px": 0.12}, Services.u("sv_brnote", "A note", "\"BACK IN 10 MINUTES.\" The tape's gone yellow. The corner's got a spider in it, and she's RAISED a family.", 1.3).merged({"free": true}))
 
 

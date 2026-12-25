@@ -13,7 +13,7 @@ const LOOKS := {
 	"Randy": {"skin": "e0a884", "hair": "4a3020", "hair_style": "spike", "beard": "tache", "top": "f0c040", "pat": 16, "legs": "6a5a4a", "tie": "2a6a8a", "belly": 0.4, "tall": 1.02},
 	"Dunk": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "top": "3a9ab0", "legs": "2a4a5a", "hat": "cap", "hat_c": "3a9ab0", "tall": 1.06}}
 const MEDALS := {"sv_tattoos": ["Not Permanent", "Six tattoos, and not one of them STAYED. I've never been so happy with a decision.", "Wear all six of the washable tattoos from Permanent Record."]}
-const FACTS := ["Your teeth are the only bones you're allowed to SHOW people. They're not even bones. They're IMPOSTORS.", "They put fluoride in the water. For our TEETH, they said. Nobody asked what the teeth are for.", "People used to tell the bees when somebody died. It was only polite. The bees KNEW.",
+const FACTS := ["Your teeth are the only bones you're allowed to SHOW people. They're not even bones. They're IMPOSTORS.", "They put fluoride in the water. For our TEETH, they said. Then they sold us the TOOTHPASTE.", "People used to tell the bees when somebody died. It was only polite. The bees KNEW.",
 	"There's a car wash in this town that's never once been seen getting WET.", "A new car loses a tenth of its value when you drive it off the lot. So don't DRIVE it.", ["@Loretta", "She answers the phone \"Open Wide\". I did. On the PHONE. It was just manners."], ["@Mr. Merriweather", "He's the most cheerful man I've ever met. I asked him about it. He said, \"I've seen the alternative.\""],
 	["@Bernadette", "She's done nine thousand hearts. She says the hard part's spelling \"FOREVER\"."], ["@Randy", "He told me the car was driven by a little old lady. He didn't say WHERE."], ["@Dunk", "He waves every car in with two fingers. It's how they land PLANES."]]
 
@@ -24,7 +24,7 @@ class Teeth:
 		"wall": "a8d0c8", "brick": 9, "trim": "3a7a8a", "floor": "d0d4cc", "floor_p": 5, "paint": "e8f0e8", "light": "f4fffa", "roof": "5a6a6a",
 		"back": ["AAH", 2, ["There's somebody humming in there. And a little motor, humming the same TUNE.", "Somebody in there said \"aah\". Somebody else said \"mm-hm\". That's a whole CONVERSATION.", "I'm not going in there. I haven't got an appointment. I've made very SURE I haven't got an appointment."]],
 		"shut": "Shut. The tooth in the window's still smiling. It's got nowhere else to BE.", "poor": "That's $%d more, sweetie.", "verbs": {"sv_brushes": "Take the free toothbrush", "sv_dnmags": "Read a magazine", "sv_dntank": "Look at the fish", "sv_dntooth": "Look at the big tooth"}}
-	const HELLO := [["Loretta", "Open Wide!"], ["Norb", "..."], ["Loretta", "That's the name, sweetie. You can close it."], ["Norb", "I'm only here to LOOK."], ["Loretta", "That's what he says, too. Have you got an appointment?"], ["Norb", "No. And I'd like it noted that I came in on my own two FEET."], ["Loretta", "Take a toothbrush. They're free. One a day."]]
+	const HELLO := [["Loretta", "Open Wide!"], ["Norb", "..."], ["Loretta", "That's the name, sweetie. You can close it."], ["Norb", "I'm only here to LOOK."], ["Loretta", "That's what he says, too. Have you got an appointment?"], ["Norb", "No. And please write down that I WALKED in."], ["Loretta", "Take a toothbrush. They're free. One a day."]]
 	const TALK := [
 		[["Loretta", "Doctor's running late."], ["Norb", "How late?"], ["Loretta", "Well, he was due at nine, and it was a Thursday."]],
 		[["Norb", "What do you do with the teeth?"], ["Loretta", "We give them back, sweetie. In a little box."], ["Norb", "And where did the BOX come from?"], ["Loretta", "...A catalog?"], ["Norb", "It's catalogs ALL the way down."]],
@@ -53,7 +53,7 @@ class Teeth:
 				s.g.bark(["It's blue. It's FREE. So what do they want? ...They want me to have nice teeth. I've checked that from every side.", "A %s one. That's %d. Mom's running out of cups." % [COLORS[(n - 1) % 6], n], "A %s one. I gave the last one to the radio. It's never had cleaner DIALS." % COLORS[(n - 1) % 6], "%d of them. I've got one for every day of the week, and one for the hat." % n][0 if n == 1 else 3 if n == 8 else 1 + n % 2])
 				G.save()
 			"sv_dnmags": Services.mull(s, "dnmags", ["\"MODERN MOLAR.\" The centerfold's an X-RAY.", "\"SPOT THE DIFFERENCE.\" Somebody's circled the date on both pages. They were here a long TIME.", "Somebody's torn out a recipe. For CARAMEL. In a DENTIST'S. That's a man who thinks ahead."])
-			"sv_dntank": Services.mull(s, "dntank", ["They're here to keep you calm. That one's not calm. That one KNOWS.", "Six fish. There's a sign: \"PLEASE DON'T TAP. HE'S NEXT.\"", "One of them opened its mouth. Everybody in this place is so well TRAINED."])
+			"sv_dntank": Services.mull(s, "dntank", ["They're here to keep you calm. Who needs me calm? What's it FOR, after that?", "Six fish. There's a sign: \"PLEASE DON'T TAP. HE'S NEXT.\"", "There's a little castle. It's got a light in it that BLINKS. It's the pump. I looked up the part number."])
 			"sv_dntooth": Services.mull(s, "dntooth", ["It's a tooth the size of a chair. I'd like to know what it came OUT of.", "It's got a face. It's smiling. With what? With its OWN teeth? Where does it END?"])
 			_: return false
 		return true
@@ -63,10 +63,10 @@ class Teeth:
 class Rest:
 	const INFO := {"name": "Rest Assured", "sign": "REST ASSURED", "wide": 5.6, "px": 0.32, "who": "Mr. Merriweather", "hours": [9, 20, "\"NO RUSH.\""], "stands": [8.2, 4.6, 340],
 		"wall": "e4dcd0", "brick": 9, "trim": "4a4468", "floor": "5a4a68", "floor_p": 4, "paint": "b8b0c0", "paint_p": 8, "light": "ffe0b8", "glow": "ffdca8", "roof": "4a4854",
-		"back": ["PRIVATE", 2, ["No. That one's not a mystery. That one's just somebody's private business.", "I took my hat off to the door. It seemed like the thing to do.", "It's very quiet in there. It's a GOOD quiet. I'll leave it be."]],
+		"back": ["PRIVATE", 2, ["No. That one's not a mystery. That one's just somebody's private business.", "I held my hat, on the way in. It seemed like the thing to do.", "It's very quiet in there. It's a GOOD quiet. I'll leave it be."]],
 		"shut": "Shut. There's a lamp in the window, all the same. Somebody always leaves a LAMP.", "poor": "$%d short. Please don't give it a thought.", "verbs": {"sv_book": "Sign the visitors' book", "sv_organ": "Play the organ, quietly", "sv_lilies": "Smell the lilies", "sv_fupew": "Sit a minute"}}
 	const HELLO := [["Mr. Merriweather", "Good DAY to you, sir! Come in out of the weather!"], ["Norb", "...Are you allowed to be this HAPPY?"], ["Mr. Merriweather", "Somebody ought to be. May I ask, is it for yourself?"], ["Norb", "I'm only LOOKING."], ["Mr. Merriweather", "Best way to visit. Folks mostly leave it till the last minute."],
-		["Mr. Merriweather", "Sit as long as you like. There's butterscotch. There's a book to sign. Nobody will sell you anything."], ["Norb", "...I took my hat off. I don't know WHEN I did that."], ["Mr. Merriweather", "It's the carpet, sir. It has that effect."]]
+		["Mr. Merriweather", "Stay all afternoon, if it suits you. There's butterscotch. There's a book to sign. Nobody will sell you anything."], ["Norb", "...I'm holding my hat. I don't know WHEN I did that."], ["Mr. Merriweather", "It's the carpet, sir. It has that effect."]]
 	const TALK := [
 		[["Norb", "Doesn't it make you SAD?"], ["Mr. Merriweather", "Every day, sir. And then somebody tells a story about their uncle and a canoe, and the whole room's laughing."], ["Norb", "What happened with the CANOE?"], ["Mr. Merriweather", "It wasn't his."]],
 		[["Mr. Merriweather", "We've a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You PAY him?"], ["Mr. Merriweather", "We tried to stop. He kept coming."]],
@@ -93,8 +93,8 @@ class Rest:
 			"sv_organ":
 				Sound.play("chime", -10.0)
 				Services.mull(s, "organ", ["I only pressed ONE. It went on longer than I'd planned.", "It's got a pedal marked \"SOFTER\". And one marked \"SOFTER STILL\". It's the kindest machine in town.", "I know the start of something. I don't know the rest. It sounded all right without it."])
-			"sv_lilies": Services.mull(s, "lilies", ["They're real. They change them on Mondays. He says nobody's ever asked them to.", "They smell like somebody else's Sunday."])
-			"sv_fupew": Services.mull(s, "fupew", ["I sat. Nobody wanted anything. I didn't have a single THEORY, for nearly a minute.", "It's been sat in a lot, right here. Everybody picks the end. So there's room for one more.", "There's a hymn book. It falls open at the same page. It's the one everybody KNOWS."])
+			"sv_lilies": Services.mull(s, "lilies", ["They're real. They change them on Mondays. He says it's just nicer.", "They smell like somebody else's Sunday."])
+			"sv_fupew": Services.mull(s, "fupew", ["I sat. Nobody wanted anything. I didn't have a single THEORY, for nearly a minute.", "A lot of people have sat right here. Everybody picks the end. So there's room for one more.", "There's a hymn book. It falls open at the same page. It's the one everybody KNOWS."])
 			_: return false
 		return true
 
@@ -106,7 +106,7 @@ class Ink_:
 		"back": ["BZZ", 2, ["Bzzzz. \"Ow.\" Bzzzz. \"Ow.\" \"You asked for a big one, hon.\"", "There's a man in there getting his wife's name. He's asked how it's spelled. TWICE.", "It's a curtain and a door. That's two kinds of \"no\"."]],
 		"shut": "Shut till noon. It's an evening sort of DECISION.", "poor": "$%d short, love. They only stick on if they're paid for.",
 		"verbs": {"sv_flash": "Pick one that washes off", "sv_ttbook": "Look through the book", "sv_ttchair": "Look at the chair"}}
-	const HELLO := [["Bernadette", "Hello, love. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOUP twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a ROSE?"], ["Bernadette", "He'd got the ears for it."],
+	const HELLO := [["Bernadette", "Hello, love. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOCKS twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a ROSE?"], ["Bernadette", "He'd got the ears for it."],
 		["Bernadette", "I've got some that wash off. Two dollars. It's how I start the nervous ones."], ["Norb", "I'm not nervous. I'm keeping my skin AVAILABLE."]]
 	const TALK := [
 		[["Norb", "What's the most popular one?"], ["Bernadette", "Hearts. Then names. Then roses, over the names."]],
@@ -121,7 +121,7 @@ class Ink_:
 		["saucer", "A flying saucer", "A saucer. On my left arm. They'll see it coming in to land. They'll know I'm a REGULAR.", [["Mom", "That's nice. Is it a hat?"], ["Norb", "It's a SAUCER."], ["Mom", "Well, it'd make a lovely hat."], ["Norb", "...I can't unsee that."]]],
 		["cat", "A small cat", "It's a cat, sitting down. It didn't ask to be here. It's settled in ANYWAY.", [["Mom", "Oh! Who's THAT?"], ["Norb", "He hasn't got a name. He's only here till tomorrow."], ["Mom", "That's what you said about the last three, hon."]]],
 		["mom", "\"MOM\", in a heart", "It says \"MOM\". It's got a heart round it. It was the only one left. It WASN'T. I'm just saying it was.", [["Mom", "Norbert. What does that say?"], ["Norb", "It's an ABBREVIATION."], ["Mom", "What's it short for?"], ["Norb", "...\"Mother.\""], ["Mom", "Come here, you."]]],
-		["string", "Red string", "It goes all the way round my arm. It's a piece of red string. I'm CONNECTED.", [["Mom", "Is that so you'll remember something?"], ["Norb", "It's so I'll remember EVERYTHING."], ["Mom", "Did you remember the milk?"], ["Norb", "It's a very LONG string, Mother."]]]]
+		["string", "Red string", "It goes around my whole arm. It's a piece of red string. I'm CONNECTED.", [["Mom", "Is that so you'll remember something?"], ["Norb", "It's so I'll remember EVERYTHING."], ["Mom", "Did you remember the milk?"], ["Norb", "It's a very LONG string, Mother."]]]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 7.4, z + 5.2, 0, {"w": 2.4, "c": "c83a4a", "till": 1, "wood": 1})
@@ -185,7 +185,7 @@ class Ink_:
 # ================================================================ used cars
 class Cars:
 	const INFO := {"name": "Runs Mostly", "sign": "RUNS MOSTLY", "wide": 3.7, "px": 0.3, "who": "Randy", "hours": [9, 21, "\"NO REASONABLE OFFER UNDERSTOOD.\""], "stands": [1.7, 7.4, 20], "yard": true, "size": [4, 5],
-		"wall": "e8c870", "brick": 9, "trim": "c84a2a", "roof": "7a4a34", "windows": [[1, 5, 0, 1]], "doors": [[2, 5, 0, "sv_us_office", {"c": "c84a2a", "name": "The office", "says": ["That's his office. There's a phone in there. It's not plugged into anything. I can see the END of it.", "\"MANAGER.\" He keeps going in to ask the manager. There's nobody in there. He comes out looking SAD."]}]],
+		"wall": "e8c870", "brick": 9, "trim": "c84a2a", "roof": "7a4a34", "windows": [[1, 5, 0, 1]], "doors": [[2, 5, 0, "sv_us_office", {"c": "c84a2a", "name": "The office", "says": ["That's his office. There's a phone in there. The cord just stops. I can see the END of it.", "\"MANAGER.\" He keeps going in to ask the manager. There's nobody in there. He comes out looking SAD."]}]],
 		"verbs": {"sv_deal": "Hear about a car", "sv_car1": "Kick the tires", "sv_car2": "Look at the clean one", "sv_wavy": "Wave back"}}
 	const HELLO := [["Randy", "There he is! There's the man! What's your name?"], ["Norb", "I'm not giving you that."], ["Randy", "Smart! I LIKE that! You look like a man who needs a car."], ["Norb", "I don't drive. I've seen who's in charge of the LIGHTS."],
 		["Randy", "Ha! Listen, do me a favor. I say three things about every car, and one of them's... optimistic."], ["Norb", "You mean it's a LIE."], ["Randy", "I mean it's optimistic. If a fella in a robe can spot it, so will a customer. Two bucks every time you catch me."]]
@@ -248,13 +248,13 @@ class Cars:
 		l.shuffle()
 		await g.talk([["Randy", "%s, over there. Beautiful. %s %s %s" % [q[0], q[l[0]], q[l[1]], q[l[2]]]]])
 		s.right = l.find(1) # for the robot
-		var i := await Shops.pick(g, ["Norb", "One of those is a LIE. I can feel it in my HAT."], l.map(func(k: int) -> String: return q[k]), "(I'll think about it)")
+		var i := await Shops.pick(g, ["Norb", "One of those is a LIE. My HAT knows."], l.map(func(k: int) -> String: return q[k]), "(I'll think about it)")
 		if i < 0: return
 		Services.box()["us_on"] = Services.day()
 		Services.add("us_n")
 		if l[i] == 1:
 			Services.add("us_right")
-			await g.talk([["Norb", q[4]], ["Randy", "...You're GOOD. Here. Don't tell anybody about the bird." if "bird" in q[4] else "...You're GOOD. Here. Two bucks. We never spoke."]])
+			await g.talk([["Norb", q[4]], ["Randy", "...You're GOOD. Here. And leave the bird out of it." if "bird" in q[4] else "...You're GOOD. Here. Two bucks. We never spoke."]])
 			Purse.earn(g, 2, "For catching Randy being optimistic.")
 		else:
 			Sound.play("bonk", -8.0)
@@ -272,12 +272,12 @@ class Cars:
 # ================================================================ the car wash
 class Wash:
 	const INFO := {"name": "Suds", "sign": "SUDS", "wide": 3.0, "px": 0.44, "who": "Dunk", "hours": [7, 22, "\"IF IT ROLLS, WE'LL WASH IT.\""], "stands": [4.4, 7.4, 0], "hours_at": 5.1, "yard": true, "size": [10, 5],
-		"wall": "7ac8d0", "brick": 9, "trim": "2a6a9a", "roof": "e8f0f0", "glow": "c0f0ff", "doors": [[1, 5, 0, "sv_cwin", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "IN", "says": ["It's dark in there, and it's DRIPPING. It's the only cave with a price list.", "The brushes are hanging there. They're not moving. They're WAITING."]}], [7, 5, 0, "sv_cwout", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "OUT", "says": ["\"OUT.\" I've seen cars come out. I've never seen the same car go IN. I'd need to be here all day. I might be.", "There's steam coming from under it. It smells of lemons that have never met a lemon."]}]],
+		"wall": "7ac8d0", "brick": 9, "trim": "2a6a9a", "roof": "e8f0f0", "glow": "c0f0ff", "doors": [[1, 5, 0, "sv_cwin", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "IN", "says": ["It's dark in there, and it's DRIPPING. It's the only cave with a price list.", "It uses four hundred gallons a car. The town's water bill hasn't gone up ONCE. I've read the minutes."]}], [7, 5, 0, "sv_cwout", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "OUT", "says": ["\"OUT.\" I've seen cars come out. I've never seen the same car go IN. I'd need to be here all day. I might be.", "There's steam coming from under it. It smells of lemons that have never met a lemon."]}]],
 		"verbs": {"sv_onfoot": "Go through it, on foot: $1", "sv_vac": "Look at the vacuum", "sv_pines": "Smell the paper trees"}}
 	const HELLO := [["Dunk", "Pull forward. Little more. Little more. Stop. ...Where's your car?"], ["Norb", "I haven't GOT one."], ["Dunk", "Huh. You came in real straight."], ["Norb", "Can people go through it?"], ["Dunk", "Sign says, \"If it rolls.\""], ["Norb", "I can ROLL."], ["Dunk", "...A dollar. Keep your arms in. Don't tell the brushes you're ticklish."]]
 	const TALK := [
 		[["Dunk", "Folks think it's the soap. It's not the soap. It's the waiting."], ["Norb", "That's what they say about BRISKET."]],
-		[["Norb", "What's the strangest thing you ever washed?"], ["Dunk", "A cow. She was on a trailer. She came out, looked at me, and went round again."]],
+		[["Norb", "What's the strangest thing you ever washed?"], ["Dunk", "A cow. She was on a trailer. She came out, looked at me, and got back in line."]],
 		[["Dunk", "It's half price when it rains."], ["Norb", "Does anybody COME when it rains?"], ["Dunk", "One guy. We don't talk about it. I think it's how he copes."]],
 		[["Norb", "Where does all the WATER go?"], ["Dunk", "Down that drain."], ["Norb", "And where does THAT go?"], ["Dunk", "Man, I just do the waving."]],
 		[["Dunk", "I had a guy lose his hubcaps, his mirror and his temper in there."], ["Norb", "Did you find them?"], ["Dunk", "Two out of three. He came back for it Monday."]]]
