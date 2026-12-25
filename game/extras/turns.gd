@@ -93,15 +93,31 @@ const SETS := {
 			["\"Knock once for YES!\"", "They've both knocked. They've knocked quite a lot. The tall one's got RHYTHM."],
 			["\"What do you WANT?\"", "\"A LATE BREAKFAST. AND IS THE SCREAMING EVERY NIGHT, OR ONLY WEEKENDS?\""],
 			["Walk through them.", "They're not see-through. They're quite firm. I've said SORRY."],
-			["Hold up a mirror.", "They took turns. The small one fixed its hair. It hasn't GOT hair."]],
+			["Hold up a mirror.", "They took turns. The tall one fixed its hair. It came off, and it put it back ON."]],
 		"last": "They made the bed. They're asking about breakfast. That isn't how you HAUNT."},
-	"wheel": {"kind": "tries", "title": "TALK TO CAR NINE", "need": 3, "ask": "It goes around once every two minutes. I've got time.",
-		"tries": [["\"Ruthie! Vern says he's SORRY!\"", "\"I never did!\" \"He never did, hon. I'd have fallen out.\""],
-			["\"Vern! She says YOU'RE winning!\"", "\"...Did she?\" That's the happiest I've ever heard a man be on a wheel."],
-			["\"I can have you DOWN in five minutes!\"", "It's gone very quiet up there. I don't think that was the thing to say."],
-			["Offer them half a tender.", "\"Is there one for her?\" \"Is there one for him?\" It came out at exactly the same TIME."],
-			["Lean out, and look.", "There's a blanket. There's ONE blanket. There's two people under it."]],
-		"last": "They won't talk to each other. They've told me, and I've told them, all the way around. They seem fine with that."},
+	"wheel": {"kind": "ride", "title": "CAR EIGHT TO CAR NINE", "ask": "I'll have to SHOUT. There's twelve feet of nothing between us.",
+		"lines": [["Are you two being held up here against your will?", "ARE YOU TWO BEING HELD", "\"Only the one hand, hon.\"", "\"Whose will?\" \"He hasn't GOT one. I've told him about that.\""],
+			["Do you want me to get somebody to stop the wheel?", "DO YOU WANT ME TO GET SOMEBODY", "\"We've got somebody. Thanks, though.\"", "They've both gone very quiet. They're looking at me as if I'd offered to stop the MOON."],
+			["Which one of you actually wants to get off first?", "WHICH ONE OF YOU ACTUALLY WANTS", "\"The pickle.\" They BOTH said the pickle.", "\"HER.\" \"HIM.\" It came out at exactly the same time."]],
+		"last": "There's one blanket over there. There's two people under it. HOSTAGES don't tuck each other in."},
+	"scream": {"kind": "scream", "title": "ONE FOR THE ALBUM", "ask": "\"ON THREE. YOU WILL BE SCREAMING WHEN IT FLASHES.\"",
+		"shots": [["ONE.", "TWO.", "THREE."], ["ONE.", "TWO.", "SEVEN.", "THREE."], ["THIS TIME WE WILL NOT COUNT. IT IS MORE NATURAL."]],
+		"early": "\"YOU HAVE FINISHED. WE HAVE A PICTURE OF A MAN WHO HAS FINISHED.\"", "late": "\"YOU LOOK CALM. WE CAN GET CALM AT HOME.\"",
+		"yes": ["\"OH, YOU CAN SEE HIS BREAKFAST.\"", "\"BEAUTIFUL. THE HAT HAS LIFTED.\"", "\"THAT ONE IS REAL. THAT ONE IS FOR MOTHER.\""],
+		"last": "Three pictures, and I'm not blinking in ANY of them. That's never happened. Not even in the yearbook."},
+	"voice": {"kind": "tries", "title": "BE IDA HENDERSHOT", "need": 3, "ask": "The light's on. The whole town's listening. I've only got to sound like HER.",
+		"tries": [["Go up HIGHER.", "\"Hellooo.\" Something out on Maple Street's started howling back."],
+			["Tap a gnome with a spoon.", "Clink. ...That's very good. That's about half of her, RIGHT there."],
+			["Think about a leaf blower.", "My whole face has gone thin. I can feel both my EYEBROWS. Keep that."],
+			["Sit up straight.", "I've gone up two inches, and I've never been so sure I'm right. And I'm ALWAYS sure."],
+			["Be disappointed in somebody.", "I thought about Brad. It came out PERFECT. A dog in the yard just sat down."]],
+		"last": "\"Seven. Nine. Four. Eggs. Milk. ...MARSHMALLOWS.\" Nobody could tell. I'm not even sure I could."},
+	"lies": {"kind": "tries", "title": "FOUR THINGS THAT AREN'T TRUE", "need": 4, "ask": "I've never lied to her before. I've left things OUT. This is different.",
+		"tries": [["\"I've joined the Navy.\"", "\"That's nice, hon. Will you be home for supper?\""],
+			["\"I'm moving out.\"", "She laughed for quite a while. Then she looked at me, and went and got a tissue, and laughed some MORE."],
+			["\"There's no such thing as aliens.\"", "She felt my forehead. She's gone to get the good thermometer."],
+			["\"I've taken up jogging.\"", "She didn't say anything. She put down her cup. Her eyes went all SHINY."]],
+		"last": "Four lies. Nobody on Earth knows them except my mother. If the fair knows by tonight, I've got my LEAK."},
 	"hangup": {"kind": "tries", "title": "MAKE SOMEBODY HANG UP", "need": 3, "ask": "Fifty three years. It ends TONIGHT. Somebody's got to go first.",
 		"tries": [["Tell Earl that June's gone.", "\"No she hasn't. I can hear her not saying anything.\""],
 			["Count to three for them.", "One. Two. Three. \"Are you still there?\" \"Are YOU?\" I got to forty."],
@@ -122,7 +138,7 @@ const SETS := {
 			["Twice the ketchup.", "That's not a loaf. That's a DRINK."],
 			["Make it in the shape of a heart.", "It tastes just the same. And now I feel bad about cutting it."],
 			["Say something nice to it.", "I told it that it was a good loaf. I felt like an idiot. It was a TINY bit better. That can't be right."]],
-		"last": "Same beef. Same onion. Same PAN. It isn't something she puts in. It's something she DOES."},
+		"last": "Everything in that oven's the same as in ours. So what's she doing that isn't IN it?"},
 	"klaus": {"kind": "pairs", "title": "FIVE KINDS OF GLUE", "ask": "Everybody fixes a thing with whatever's in their pocket. So whose POCKET was it?",
 		"left": ["Meringue. It's set like concrete. It's been piped on, with little PEAKS.", "Evidence tape. There's a case number on it. It says \"PENDING\".", "Solder. Somebody's SOLDERED a gnome.", "Library paste. It's perfectly straight. You can hardly see it. It's a bit SMUG.", "Something purple. It's still warm. It's humming."],
 		"right": ["Wanda", "Sheriff Buckley", "Kiran", "Ms. Quill", "Regular Steve"],
@@ -139,6 +155,8 @@ static func play(which: String) -> Mini:
 		"sink": return Sink.new(o)
 		"tries": return Tries.new(o)
 		"pairs": return Pairs.new(o)
+		"ride": return FairGames.Ride.new(o)
+		"scream": return FairGames.Scream.new(o)
 	return Mini.new()
 
 

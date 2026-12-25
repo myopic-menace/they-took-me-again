@@ -108,6 +108,8 @@ func _ready() -> void:
 			if m is Turns.Who:
 				for i in 3 if w.ends_with("+") else 1: m.auto()
 			elif m is Turns.Sink: m.auto(); m.t += 0.4
+			elif m is FairGames.Ride: m.auto(); m.step(0.7 if w.ends_with("+") else 0.9)
+			elif m is FairGames.Scream: m._go(true); m.step(0.8)
 			elif m is Turns.Tries: m.auto(); m.shown = 999.0; m.auto(); m.auto(); m.shown = 999.0
 			elif m is Turns.Pairs: m.auto(); m.auto(); m._take(true)
 			elif m is Turns.Order:
