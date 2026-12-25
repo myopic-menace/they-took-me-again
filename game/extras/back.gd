@@ -256,7 +256,7 @@ static func _in(s: Story, spot: String) -> void:
 	await s._travel("bk_woods", spot)
 	put("been", num("been") + 1)
 	if num("been") == 1:
-		await s.g.talk([["Norb", "I drew a map of this town. It took me eleven years. It stops at the LIBRARY."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
+		await s.g.talk([["Norb", "I drew a map of this town. It took me nine winters. It stops at the LIBRARY."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
 		s.g.ui.toast("The map's blank here", "It fills in as he walks. Have a look at it: %s" % Controls.key("map"), Color("9ad07a"))
 
 

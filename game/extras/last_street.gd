@@ -56,10 +56,10 @@ const TALKS := {
 		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "WHO is?"], ["Man On The Pier", "The mole."]]],
 }
 const PASSING := {
-	"Man With A Deck Chair": ["Tide's coming in.", "Watch the towel."],
-	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich."],
-	"Man On The Pier": ["Shh.", "He's circling."],
-	"Bernard": ["Mind the tide.", "Clear today."],
+	"Man With A Deck Chair": ["Tide's coming in.", "Watch the towel.", "I got here early, for a good spot.", "It's further out than it looks."],
+	"Woman In Flippers": ["Flap. Flap. Flap.", "Don't let me near a sandwich.", "They're a half size up. It's like walking in two canoes.", "Curbs are the worst of it. Flap."],
+	"Man On The Pier": ["Shh.", "He's circling.", "I had one THIS big. It was a leaf.", "He knows my name. I heard him say it."],
+	"Bernard": ["Mind the tide.", "Clear today.", "One long, two short. That's me. That's how you'll know.", "Nobody's run aground on MY shift."],
 }
 
 ## Said behind doors nobody's going to open, and what he makes of it.

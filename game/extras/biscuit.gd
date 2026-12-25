@@ -40,10 +40,10 @@ const ROUNDS := {
 ## Who's in the yard: [x, z, turn]
 const STAY := {"Biscuit Street Emmett": [80.6, 99.2, 150.0], "Custard Street Pam": [71.2, 119.4, 235.0]}
 const PASSING := {
-	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
-	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning."],
-	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "This is a fine street. Straight. Not like some.", "We had the hydrant first."],
-	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
+	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door.", "The jam's still good. I checked it in the spring.", "Yoo hoo! ...No. It was a cat."],
+	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning.", "Is that a shed, or a small uncle?", "Do you live here, or are you only standing?"],
+	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "This is a fine street. Straight. Not like some.", "We had the hydrant first.", "Look at that curb. That's a BISCUIT STREET curb.", "I'm not looking over there. I'm looking NEAR there."],
+	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT.", "That's a Biscuit Street walk, hon. All heel.", "We don't need a hydrant. We've got a hose, and spirit."]}
 const SAYS := {
 	"Welcome Basket Lady": [
 		[["Welcome Basket Lady", "New neighbors. Third door along. I made them up a basket."], ["Norb", "That's nice. When did they move in?"], ["Welcome Basket Lady", "1988."]],

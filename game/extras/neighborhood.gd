@@ -38,11 +38,11 @@ const ROUNDS := {
 }
 const STAY := {"Mrs. Pruitt": [-30.6, 35.4, 20.0], "Craig From School": [-93.4, 35.4, -15.0]}
 const PASSING := {
-	"The Paper Kid": ["Paper!", "It's yesterday's. It's still GOOD.", "Thirty one to go."],
+	"The Paper Kid": ["Paper!", "It's yesterday's. It's still GOOD.", "Thirty one to go.", "Watch the gnome! ...Too late.", "I got one ON the mat today.", "If it's in the bush, it's still delivered."],
 	"Jogging Janice": ["Last lap!", "Can't stop!", "This is the last one!"],
-	"Man With A Leash": ["Heel.", "He's just up ahead.", "Good boy. Wherever you are."],
-	"Mrs. Pruitt": ["Stand up straight, Norbert.", "Is that a new hat?"],
-	"Craig From School": ["Hey! Norb! Basement Norb!", "Is it Saturday? It isn't Saturday."],
+	"Man With A Leash": ["Heel.", "He's just up ahead.", "Good boy. Wherever you are.", "He'd like you.", "Drop it. ...I said that to the wind.", "He always did love this corner."],
+	"Mrs. Pruitt": ["Stand up straight, Norbert.", "Is that a new hat?", "Shoelaces, Norbert.", "I can still name everybody on this street. And their mittens.", "Walk on the inside, dear."],
+	"Craig From School": ["Hey! Norb! Basement Norb!", "Is it Saturday? It isn't Saturday.", "I've got a flashlight on me. In case.", "I thought about calling out, and then I did.", "Tell your mom hi. Tell her it's Craig. She'll know. Will she know?"],
 }
 const SAYS := {
 	"Mrs. Pruitt": [

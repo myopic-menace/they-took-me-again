@@ -78,12 +78,12 @@ const TALKS := {
 		[["Man With A Flashlight", "All quiet. That's when I worry."], ["Norb", "I've got a whole WALL about that."]]],
 }
 const PASSING := {
-	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn."],
-	"Sheldon": ["Hm.", "As you were."],
-	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you."],
-	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?"],
-	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!"],
-	"Man With A Flashlight": ["Who goes there? ...Evening.", "A hundred and nine. A hundred and ten."],
+	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn.", "Beaks front. BEAKS front.", "If you hear a clink, that's theirs. Ours are quiet."],
+	"Sheldon": ["Hm.", "As you were.", "At ease.", "I've got my eye on number forty."],
+	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you.", "Slightly chipped! Very proud!", "I don't take sides! I take cash!"],
+	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?", "It's moved. It's moved a THUMB.", "I only came out here to hang a gate."],
+	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!", "Eggs! I'm only here for EGGS!", "It's a pillowcase! It's all I had!"],
+	"Man With A Flashlight": ["Who goes there? ...Evening.", "A hundred and nine. A hundred and ten.", "One of them blinked. I've written it down.", "Halt! ...Oh, it's a mailbox."],
 }
 
 ## Said behind doors nobody's going to open, and what he makes of it.

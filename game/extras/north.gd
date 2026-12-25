@@ -91,7 +91,7 @@ const TALKS := {
 		[["Eunice", "I gave it up, you know. The fame. I've got so much more time."], ["Norb", "You've got fifteen minutes LESS."], ["Eunice", "And look how well I'm spending them."]],
 		[["Eunice", "Do I know you? ...Isn't it nice? That's how it used to feel for everybody else."]]],
 }
-const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!"], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a..."], "Eunice": ["No pictures, please!", "Yes. It's me."]}
+const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!", "Hear that? That's four seconds you'll never see again.", "I'm winding down. You go ahead."], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!", "Merry spring! I like to get ahead!", "I've done tomorrow! It was fine!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a...", "Oh, that's a nice bit. You'll like Thursday.", "Don't tell me. I'm only up to lunch."], "Eunice": ["No pictures, please!", "Yes. It's me.", "You may look. Everybody does.", "Not my left side, dear."]}
 const SAYS := {
 	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a CAR JACK.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just TIRED."],
 	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their FIFTIES. They'll be nearly at the CORNER.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
