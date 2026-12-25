@@ -32,7 +32,7 @@ const TALK := {
 		[[DARLENE, "Number six is quiet. Number six has always been quiet. I like number six."], ["Norb", "Who lives there?"], [DARLENE, "I never like to ask. It might stop."]]],
 }
 const FACTS := ["Every town's got a factory where you know what they make, and you've never MET anybody who bought one.", "A crop circle's got no corners. So that's where I'd START.",
-	"A mobile home's only been mobile once. It's like me with the HIGH JUMP.", "They say a church bell can be heard for two miles. Nobody's ever said what it HEARS.",
+	"A mobile home's only been mobile once. It's like me with the HIGH JUMP.", "They say a church bell can be heard for two miles. It must get an awful lot of CARS.",
 	"If you make lids, and somebody else makes jars, one of you has to go FIRST. That's how wars start.", ["night", "There's a factory that's been shut since 1971. It's got a very clean DOORSTEP."]]
 
 ## The trailers: [across, down, paint, trim, what's heard when he knocks].
@@ -46,7 +46,7 @@ const HOMES := [
 	[81, 5, "a8b890", "4a5a3a", ["It's open! ...No, it isn't! I always say that!"]],
 	[3, 18, "d0b8c8", "6a4a7a", ["If that's the cat, use the WINDOW!"]],
 	[16, 18, "c0c8a8", "8a6a2a", []],
-	[29, 18, "b0c4d0", "c86a4a", ["I can't come to the door! I'm ON something! ...It's a ladder!"]],
+	[29, 18, "b0c4d0", "c86a4a", ["I can't come to the door! I'm ON something! ...It's a chair, on a table!"]],
 	[55, 18, "e8d8a0", "a86a2a", ["Who is it? ...That's what I'd say, if I was in!"]],
 	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you GOT?"]],
 	[81, 18, "9aa8b8", "e8c050", []],
@@ -105,7 +105,7 @@ static func _church(p: Place, x: int, z: int) -> void:
 	p.put("ld_glass", x + 7.0, z + 3.08, 0, {}, u("ld_glass", "The big window", "It's a covered dish. There's light coming off it. Everybody in the picture's got a PLATE. ...I've never seen myself in a window before.", {"free": true, "reach": 2.2})).set_meta("wall", true)
 	p.put("ld_lectern", x + 7.0, z + 4.9, 0, {}, u("ld_lectern", "The lectern", "There's a card on it. \"1. WELCOME. 2. ROLLS. 3. IS THE OVEN OFF.\" Number three's been underlined since 1911."))
 	p.put("piano", x + 1.6, z + 4.2, 0, {}, u("ld_piano", "The piano", "The middle key's gone. So they sing AROUND it. I've heard them. It's like a stair that isn't there."))
-	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Eleven dishes. Nine of them are beans. It's not a coincidence. It's a DEAL somebody made."))
+	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Fourteen dishes. Thirteen of them are beans. It's not a coincidence. It's a DEAL somebody made."))
 	p.put("ld_rope", x + 13.3, z + 5.4, 0, {}, u("ld_rope", "The bell rope", "", {"free": true, "reach": 1.4}))
 	for r in 3:
 		for i: float in [2.4, 4.6, 9.4, 11.6]:

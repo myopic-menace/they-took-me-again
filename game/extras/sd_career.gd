@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_career"): slip (Mom's signed it), k (how many reports he's had since).
 
 const SIDE := {"id": "sd_career", "n": 13, "title": "Career Day", "sticker": "idea",
-	"lead": "They want me to talk to CHILDREN. About what I DO. Nobody's ever asked me that and then stood still.",
+	"lead": "They want me to talk to CHILDREN. About what I DO. I'll need a pointer, and a DOOR.",
 	"truth": "\"I don't know.\" It works on two children out of three. The third one had been LISTENING."}
 const MISS := "Ms. Whitlock"
 const KIDS := ["Theo", "Priya", "Oscar"]

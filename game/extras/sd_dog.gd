@@ -20,7 +20,7 @@ const PACE := 2.7
 const SAYS := [
 	[],
 	[["Bruno", "Ten after ten! You could set a watch by him!"], ["Norb", "Is he a REGULAR?"], ["Bruno", "Fourteen years. One bone. He used to bring a fella. Now he brings himself."], ["Norb", "And who PAYS?"], ["Bruno", "There's a quarter in his collar. Every morning. I don't know who puts it there. I read three mysteries a week, chief, and I don't KNOW."], ["Norb", "A quarter. In the collar. That's a DEAD DROP. With a live DOG."]],
-	[["Norb", "It's the fire hydrant. In front of the FIRE HOUSE. He's looking at it."], ["Norb", "He's looking at the firemen."], ["Norb", "He nodded. And he walked AROUND it."], ["Norb", "That's not an ordinary dog. That's a dog somebody had a WORD with."]],
+	[["Norb", "It's the fire hydrant. In front of the FIRE HOUSE. He's looking at it."], ["Norb", "He's looking at the firemen."], ["Norb", "He nodded. And he walked AROUND it."], ["Norb", "He looked both ways, and then he looked at ME. Somebody TRAINED him."]],
 	[["Norb", "He's not getting up on the bench. He's sitting NEXT to it. Right at the one end."], ["Norb", "He's looking at the seat. There's nobody IN it."], ["Norb", "..."], ["Norb", "I sat down in it, to see. He got up, and he looked at me, and he moved over. He was very nice about it."], ["Norb", "It isn't MY seat."]],
 	[],
 ]
@@ -35,7 +35,7 @@ const BOOK := [
 	[["Norb", "\"NAME: DR. COLONEL.\""], [HIM, "He did do six weeks of school."], ["Norb", "That's more than some of them. He's signed it. You can't READ it. So that's going to hold up."]],
 ]
 const AFTER := [
-	[[HIM, "We did the whole route on Tuesday. It took us till Wednesday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
+	[[HIM, "We did the whole route on Saturday. It took us till Sunday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
 	[["Norb", "Does he like it in here?"], [HIM, "He's got four laps. He only had the one, before."], [HIM, "Alma's been giving him her sandwich. He's playing her."]],
 	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "I'd say he'd want his privacy."]],
 ]

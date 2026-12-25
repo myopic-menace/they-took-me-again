@@ -119,7 +119,7 @@ static func use(s: Story, id: String) -> bool:
 		s.g.bark(Fresh.of(METER))
 	elif not Sides.on(SIDE.id): await _ticket(s)
 	elif has("won"): await _paid(s)
-	else: s.g.bark("I'm keeping MOVING. I'm walking on the spot. You can't chalk a man who's walking on the SPOT.")
+	else: s.g.bark("I'm keeping MOVING. I'm walking in place. You can't chalk a man who's walking in PLACE.")
 	return true
 
 

@@ -21,7 +21,7 @@ const ALL := [
 	[-7.4, 24.0, "Farm Lane", "bee", "It's a bee. It's wearing SHOES. Only the one pair. I don't know what the other legs are supposed to DO.", "Farm Lane, near ours: a bee, in shoes. One pair."],
 	[-0.6, -6.0, "Farm Lane", "space", "It's an ASTRONAUT. There's a flag on the arm. It isn't OUR flag. It's got a hydrant on it.", "Farm Lane, in the middle: an astronaut. Not one of ours."],
 	[-7.4, -30.0, "Farm Lane", "cat", "It's a cat. It's got one ear up. It can hear something. It won't say WHAT.", "Farm Lane, at the top: a cat, listening."],
-	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. On a Thursday. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
+	[-74.0, -19.4, "Syrup Street", "penguin", "A PENGUIN. In a bow tie. At nine in the MORNING. He's overdressed, and he KNOWS it.", "Syrup Street: a penguin, in a bow tie."],
 	[-62.6, 22.0, "Whisk Lane", "sheriff", "That's the SHERIFF. That's his mustache. It's the first time I've ever seen him stand up STRAIGHT.", "Whisk Lane: the Sheriff. It's very like him."],
 ]
 const EYE := [-55.6, -47.4] # the hydrant that's always been there, on Butter Street
@@ -52,7 +52,7 @@ const REPORTS := [
 	["\"Man with a ladder. He goes one way, and he comes back the other way. He's never once gone UP it.\"", "I KNOW. I've got a whole folder on him."],
 	["\"Coat. That's you. Walked past. Looked at my window. Pretended to look at a bird.\"", "There WAS a bird."],
 	["\"The lady across the street waters her plants. They're plastic. She TALKS to them.\"", "...Leave that one out. That one's hers."],
-	["\"The same dog went by four times. It's one dog. I checked its ears.\"", "Or it's four dogs, with ONE set of ears."],
+	["\"The same dog went by four times. It's one dog. It's got the one bent ear.\"", "Or it's four dogs, with ONE set of ears."],
 	["\"My brother says he can see the pond from here. You can't. I didn't tell him.\"", "You'll go FAR."],
 	["\"The cast comes off on Friday. I can go down and look at them all.\" I don't know. What if they're only hydrants?", "They're the BACKS of hydrants, from down here. You've got the good side."],
 ]
@@ -203,7 +203,7 @@ static func _wait(s: Story) -> void:
 	await g.wait(0.9)
 	await g.talk([["Norb", "(Somebody's coming. They've got a LADDER.)"], ["Gladys", "Hold this, rookie. Not like that. Like you mean it."], ["Norb", "...You KNEW I was there?"], ["Gladys", "I'm ninety-one, I'm not deaf. You were humming."],
 		["Norb", "It's YOU. You're the one who's painting the hydrants."], ["Gladys", "They're my hydrants."], ["Norb", "They make a FACE. On the map. It's a signal. Who's it FOR?"],
-		["Gladys", "Tansy, over on Biscuit Street. She's eleven. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
+		["Gladys", "Tansy, over on Biscuit Street. She's ten. She came off a trampoline. That's eight weeks in bed, and the bed's by the window."],
 		["Gladys", "I went up there to see how we'd get her out, if there was ever a fire. So I sat on the end of the bed, and I said, what can you see from here?"], ["Gladys", "And she said, \"Hydrants.\""], ["Norb", "..."], ["Gladys", "Well. That's MY department."],
 		["Norb", "You did six of these. In the dark. Up a LADDER."], ["Gladys", "They're two feet tall, rookie. The ladder's to sit on."]] + ([] if hand() < 0 else [["Gladys", "And you'll be the one who patted my %s." % ["duck", "bee", "astronaut", "cat", "penguin", "Sheriff"][hand()]], ["Norb", "I was LEANING. It was an ACCIDENT."], ["Gladys", "I've left it on. It looks like somebody's fond of it."]]) + [
 		["Gladys", "There's one eye to go, and my hand's stiff. You'd better do it."], ["Norb", "I don't... I'm more of a CHARTS person."], ["Gladys", "She's not going to mark it."]])

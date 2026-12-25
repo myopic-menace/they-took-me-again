@@ -39,7 +39,7 @@ const WROTE := ["\"Somebody came.\" It's only two words. I had a longer one. It 
 const AFTER := [
 	[[MAN, "Greta says you have good handwriting."], ["Norb", "How does she KNOW?"], [MAN, "She went in her slippers. In the dark. With the knee."], ["Norb", "..."], [MAN, "I said the same."]],
 	[[MAN, "Man came in today. He says, \"I want some for whoever.\" I didn't tell him about it. He just wants some."], ["Norb", "It's SPREADING."]],
-	[[MAN, "Thursday, there were nine of them. Bunches. On that one stone."], ["Norb", "NINE? Who FROM?"], [MAN, "Whoever."]],
+	[[MAN, "This week, there were fourteen of them. Bunches. On that one stone."], ["Norb", "FOURTEEN? Who FROM?"], [MAN, "Whoever."]],
 ]
 
 

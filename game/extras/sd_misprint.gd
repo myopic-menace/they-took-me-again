@@ -27,7 +27,7 @@ const PAPERS := [
 ]
 const AFTER := [
 	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it TWICE. What are you HIDING?"]],
-	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down on Tuesday. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
+	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
 	[[ROSA, "Those two came by. She's got him wearing a scarf."], ["Norb", "Is he all right?"], [ROSA, "He's leaning into it."]],
 ]
 
@@ -235,8 +235,8 @@ static func _there(s: Story, w: String) -> void:
 	g.cam(stays.position + Vector3(0.7, 0, 1.0), 6.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
-	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. About eleven thousand times."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
-		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "I'm not crying. It's NEWSPRINT. It gets in your eyes."]])
+	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. Twice a day. Three times when they cut the 14."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
+		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "No bus. No BUST. Just the two of them, going the same WAY. I'd print that."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	g.cam_back()

@@ -30,11 +30,11 @@ const SHOWN := ["TOK", "TOK, tok", "TOK, tok-a", "TOK, tok-a TOK", "TOK, tok-a T
 const CLOSER := ["Louder. That's louder, bro. Why are we going where it's LOUDER?", "Okay, that one had bass.", "I felt that one in my shoes.", "Getting warmer. I hate warmer.", "That was close. That was, like, neighbor close."]
 const FARTHER := ["That's quieter. I love quieter. Can we live here?", "It's fading. Great. Good job, everybody.", "Farther off. My heart's slowing down, bro.", "Less. That was less. Let's keep doing less."]
 const WALKING := ["Shh. You walk really loud. You walk like a guy with a clipboard.", "Stop a second. I can't hear it when we're going.", "Bro. Bro. Was that us?", "Every time we stop, it's like it was waiting for us to stop."]
-const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got THERE."], [TWO, "I'm going to say one thing, and then I'm leaving."], [BRAD, "Bro. Is this a date?"], [TWO, "NO."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
+const PATTER := [[TWO, "I'm not in a hurry. This is just how I walk."], [TWO, "Is she still mad?"], ["Norb", "She was mad when I got THERE."], [TWO, "I'm going to say one thing, and then I'm leaving."], [BRAD, "Bro. Is this a date?"], [TWO, "No."], [BRAD, "That was a really fast no."], [TWO, "How's my hair? Don't tell me. I don't care."]]
 const RULE := ["He does it on her DOOR. At ten", "You take TURNS", "Somebody has to STOP"]
 const RULED := [
 	[["Norb", "Ten o'clock. On the DOOR. Leave the pipes out of it."], [TWO, "I'm not walking four streets every night to knock twice."], [FIVE, "Nobody asked you to."], [TWO, "..."], [TWO, "Ten, or ten fifteen?"]],
-	[["Norb", "One night she does the five. The next night HE does."], [FIVE, "He'd rush it."], [TWO, "I'd RUSH it?"], [FIVE, "Come in here and show me, then."]],
+	[["Norb", "One night she does the five. The next night HE does."], [FIVE, "He'd rush it."], [TWO, "I'd rush it?"], [FIVE, "Come in here and show me, then."]],
 	[["Norb", "Somebody's got to STOP."], [FIVE, "Him."], [TWO, "Her."], [BRAD, "...Bro, nobody's stopping."]],
 ]
 const AFTER := {
@@ -45,7 +45,7 @@ const AFTER := {
 	HIS: [
 		[[TWO, "I'm not here."], ["Norb", "It's only NORB."], [TWO, "Oh. I'm here."]],
 		[["Norb", "Do you still do the two?"], [TWO, "I said I'd stop by if I was passing."], ["Norb", "It's four STREETS."], [TWO, "I pass a lot."]],
-		[[TWO, "She did six last night. SIX. What am I supposed to do with that? I've been up since five trying things."]]],
+		[[TWO, "She did six last night. Six. What am I supposed to do with that? I've been up since five trying things."]]],
 }
 const SIGNED := ["\"THANK YOU.\" It's the same sign, on the other side. And somebody's written, \"I TOLD YOU. NELL.\"", "\"THANK YOU.\" They've all signed it again. The handwriting's a lot BETTER. They've slept.", "Somebody's drawn two little lines under Nell's name. She wants that KEPT."]
 
@@ -370,15 +370,15 @@ static func _his(s: Story) -> void:
 	await g.talk([[TWO, "I'm asleep."], ["Norb", "You're TALKING."], [TWO, "This is the machine."], ["Norb", "..."], [TWO, "Beep."], ["Norb", "Are you the one who does the TWO?"], [TWO, "No."]])
 	await _play(g, 0, 5, -20.0)
 	await _play(g, 5, 7, -4.0)
-	await g.talk([["Norb", "That was YOU."], [TWO, "That was the machine."], ["Norb", "..."], [TWO, "Okay! Okay. She does five. And then she stops, and it just SITS there. You try it! You try lying there!"], [BRAD, "THANK you."],
-		[TWO, "I moved four streets to get away from that woman. First night, it comes up the radiator. And I did the two. I was already in BED."], ["Norb", "Couldn't you just not DO it?"], [TWO, "I tried that. My teeth itched."], ["Norb", "Did you tell her you MOVED?"], [TWO, "And let her think she won?"]])
+	await g.talk([["Norb", "That was YOU."], [TWO, "That was the machine."], ["Norb", "..."], [TWO, "Okay! Okay. She does five. And then she stops, and it just sits there. You try it! You try lying there!"], [BRAD, "THANK you."],
+		[TWO, "I moved four streets to get away from that woman. First night, it comes up the radiator. And I did the two. I was already in bed."], ["Norb", "Couldn't you just not DO it?"], [TWO, "I tried that. My teeth itched."], ["Norb", "Did you tell her you MOVED?"], [TWO, "And let her think she won?"]])
 	sub()["two"] = 1
 	sub()["t"] = G.seconds
 	_far = -1.0
 	if has("five"): await _fetch(s)
 	else: await g.talk([["Norb", "She's getting LOUDER. It's coming out of a bathtub. The whole street's up."], [TWO, "Good. I hope she's exhausted."], [TWO, "...Is she all right? I'm not asking. That was the machine."]])
 	g.loose()
-	Sides.found(g, SIDE.id, "Kip. He says it was the machine. He's been doing the two." if st() < 2 else "I've got the five, and I've got the two. Now they've got to have a DOOR between them.")
+	Sides.found(g, SIDE.id, "Kip. He's been doing the two. He'd like it known that he HASN'T." if st() < 2 else "I've got the five, and I've got the two. Now they've got to have a DOOR between them.")
 
 
 ## He's heard about both of them, and Kip comes along. If it's her that he talked to last, he's come by himself.
@@ -393,7 +393,7 @@ static func _fetch(s: Story) -> void:
 		g.face(p.folk[TWO], g.norb)
 		await g.talk([[TWO, "Which house is it? I just happened to be going by."], ["Norb", "You lived next DOOR to it. You're in your PAJAMAS."], [TWO, "They're running pants."]])
 		return
-	await g.talk([["Norb", "She thinks you're sitting in the dark, not doing it AT her."], [TWO, "I do it every NIGHT!"], ["Norb", "She can't HEAR you."], [TWO, "..."], [TWO, "She thinks I QUIT?"]])
+	await g.talk([["Norb", "She thinks you're sitting in the dark, not doing it AT her."], [TWO, "I do it every night!"], ["Norb", "She can't HEAR you."], [TWO, "..."], [TWO, "She thinks I quit?"]])
 	Sound.play("door")
 	await g.wait(0.4)
 	_kip(p, p.things["hs_k_" + HIS].at + Vector3(0.9, 0, 1.0))
@@ -428,7 +428,7 @@ static func _finish(s: Story) -> void:
 	await _play(g, 5, 7, -5.0)
 	him.pose = "stand"
 	await g.wait(1.1)
-	await g.talk([[FIVE, "I KNEW you were in there!"], [TWO, "I'm out HERE!"]])
+	await g.talk([[FIVE, "I KNEW you were in there!"], [TWO, "I'm out here!"]])
 	Sound.play("door")
 	await g.wait(0.4)
 	var q := p.nearest_free(at + Vector3(1.3, 0, 0.7))
@@ -436,10 +436,10 @@ static func _finish(s: Story) -> void:
 	g.face(her, him)
 	g.face(him, her)
 	await g.wait(0.6)
-	await g.talk([[FIVE, "You're shorter than you knock."], [TWO, "You're LOUDER."], [FIVE, "You moved, and you never said!"], [TWO, "You'd have done a victory lap!"], [FIVE, "I'd have done TWO!"], [BRAD, "Norb. Bro. Say something. You're the grownup."], ["Norb", "I'm WHAT?"]])
+	await g.talk([[FIVE, "You're shorter than you knock."], [TWO, "You're louder."], [FIVE, "You moved, and you never said!"], [TWO, "You'd have done a victory lap!"], [FIVE, "I'd have done TWO!"], [BRAD, "Norb. Bro. Say something. You're the grownup."], ["Norb", "I'm WHAT?"]])
 	var i := await g.ask(RULE)
 	g.hush()
-	await g.talk(RULED[i] + [[FIVE, "Is it nicer? Where you are?"], [TWO, "It's very quiet."], [FIVE, "Sounds awful."], [TWO, "It's AWFUL."], [FIVE, "I've got pie. I'm not being nice. It's old."], [TWO, "I don't like pie."], [TWO, "..."], [TWO, "What kind?"]])
+	await g.talk(RULED[i] + [[FIVE, "Is it nicer? Where you are?"], [TWO, "It's very quiet."], [FIVE, "Sounds awful."], [TWO, "It's awful."], [FIVE, "I've got pie. I'm not being nice. It's old."], [TWO, "I don't like pie."], [TWO, "..."], [TWO, "What kind?"]])
 	Sound.play("door")
 	p.drop(TWO)
 	p.drop(FIVE)

@@ -284,7 +284,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 class Winding extends Mini:
 	## He turns, and he counts. Nothing on the screen says how many it's been, and Ansel says numbers.
 	const CHAT := ["He had five brothers. Four of them were called Bill.", "It's three flights up. He'd do them two at a time.", "He'd be ninety, this year. Ninety-one. No, ninety.", "He kept eight pens in that pocket. Seven of them worked.", "What's that, ten? No? Don't mind me.", "We lived at number six. Then at number nine.", "He got married at eleven. In the MORNING, I mean.", "It was four eggs. Never three. He was very firm on three.", "Is that seven? I had seven. It might've been my knee."]
-	const SAYS := {"early": ["That isn't twelve. It'd run down by Thursday. Go on from where you are.", "Not yet. It's still got some give in it. Keep going."], "over": ["THIRTEEN! That's the spring let go. It's all right. It's only air. From the top."]}
+	const SAYS := {"early": ["That isn't twelve. It'd run down before the weekend. Go on from where you are.", "Not yet. It's still got some give in it. Keep going."], "over": ["THIRTEEN! That's the spring let go. It's all right. It's only air. From the top."]}
 	var n := 0
 	var ang := 0.0
 	var to := 0.0

@@ -186,7 +186,7 @@ static func _kick(s: Story) -> void:
 	g.face(g.norb, p.folk[DELMAR])
 	g.cam(at(p, 45.0, 13.0), 9.0)
 	g.ui.fade(0.0, 0.6)
-	await g.talk([["Darlene", "I've still got the pom-poms. The other one's around here someplace."], ["Morty", "I've got a real whistle this time. I checked."], ["Roberta", "I brought the seven."], [DELMAR, "I can't see so far, these days. You line it up. I'll do the leg."]])
+	await g.talk([["Darlene", "I've still got the pom-poms. The other one's around here someplace."], ["Morty", "I've got a real whistle this time. I licked it."], ["Roberta", "I brought the seven."], [DELMAR, "I can't see so far, these days. You line it up. I'll do the leg."]])
 	var how := await g.play(Kick.new())
 	if how > 0.0:
 		Sound.play("cheer")
