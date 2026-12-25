@@ -326,7 +326,7 @@ class Round extends Shift:
 			think = 0.1 + ai * 0.4
 
 	func _draw() -> void:
-		frame("PAPER ROUTE", "Hold %s to aim up the lawn, let go to throw. %s: steer, and speed up or slow down." % [Controls.key("use"), Controls.key("move")])
+		frame("PAPER ROUTE", "Hold %s to aim, let go to throw. %s: steer and change speed." % [Controls.key("use"), Controls.key("move")])
 		head("papers: %d" % papers, "%d of %d" % [points, most])
 		done_draw()
 
@@ -686,7 +686,7 @@ class Cross extends Shift:
 		if want and not fed_up and stop[0] and stop[1] and clear_(0) and clear_(1) and out.size() < 4: whistle()
 
 	func _draw() -> void:
-		frame("THE CROSSING", "%s left or right: stop that side, and again to let it go. %s: send somebody over." % [Controls.key("move"), Controls.key("use")])
+		frame("THE CROSSING", "%s left or right: stop or start that side. %s: send somebody over." % [Controls.key("move"), Controls.key("use")])
 		head("near misses: %d of 3" % strikes, "%d point%s    %d s" % [points, "" if points == 1 else "s", maxi(0, int(ceilf(secs() - clock)))])
 		done_draw()
 

@@ -62,7 +62,7 @@ func steps() -> Array:
 			Sound.play("ring")
 			await g.wait(0.6)
 			await say("The PA", "WOULD NORBERT PLUNKETT PLEASE REPORT TO ROOM THREE.")
-			await say("Norb", "...How do they know I'm HERE?")
+			await say("Norb", "...How do they know I'm here?")
 			await say("The PA", "YOU'RE LATE, MR. PLUNKETT. YOU'RE SIXTEEN YEARS LATE.")
 			g.hush()
 			g.loose(),
@@ -181,7 +181,7 @@ func steps() -> Array:
 			g.hush()
 			var n := await g.play(Dodge.new())
 			await say("Mr. Moss", "That's the bell.")
-			await say("Norb", "Is it over? Am I dead? Is my HAT all right?")
+			await say("Norb", "Is it over? Am I dead? Is my hat all right?")
 			await say("Mr. Moss", "You're standing up." if n > 0.5 else "You're lying down. But you're lying down in the ROOM.")
 			await say("Norb", "...I did gym.")
 			await say("Zib", "You did GYM! I also did gym! I was hit nine times! I LOVE it!")
@@ -219,7 +219,7 @@ func steps() -> Array:
 			await say("Mr. Moss", ["No, no. I'd have saved on lunches.", "They did send a man. I gave him a D.", "Twenty two years. Yes."][i])
 			await say("Mr. Moss", "They closed it over a summer. I came in to do the floors, and there was nobody to do them for.")
 			await say("Mr. Moss", "Then somebody knocked. Wanted to finish her math. And I thought, well. I've HEARD all the lessons. I've been mopping behind them since 1996.")
-			await say("Norb", "Eleven years. On your OWN?")
+			await say("Norb", "Eleven years. On your own?")
 			await say("Mr. Moss", "Sixty three graduates. You'd make sixty four.")
 			await say("Norb", "Who pays you?")
 			await say("Mr. Moss", "Folks leave casseroles.")
@@ -559,7 +559,7 @@ class Dodge extends Mini:
 		draw_circle(at + Vector2(0, -20), 11, skin); draw_arc(at + Vector2(0, -22), 9, PI, TAU, 10, hair, 5)
 
 	func _draw() -> void:
-		frame("DODGEBALL", "Move. %s: hands up to catch it, then again to throw it back. Last until the bell." % Controls.key("use"))
+		frame("DODGEBALL", "%s to catch, and again to throw. Last until the bell." % Controls.key("use"))
 		var o_ := area.position
 		draw_rect(Rect2(o_ + BOX.position, BOX.size), Color("c8924a"))
 		for i in 21: draw_line(o_ + Vector2(20 + i * 42, 60), o_ + Vector2(20 + i * 42, 480), Color("b87e3a"), 1)

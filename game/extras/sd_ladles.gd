@@ -45,8 +45,8 @@ const TAILED := {
 	6: [["Norb", "And there's two of them now. They nodded to each other. That's a HANDOVER."], ["Norb", "She's got a napkin tucked in. She's trying to look like a CURTAIN."]],
 	8: [["Norb", "THREE. That one's carrying a bowl. He saw me looking, and he put it on his HEAD."], ["Norb", "All right. I'll lead them right to the top. Let's see who BLINKS."]]}
 const TAILS := {
-	SPOON: [[["Norb", "Why are you following me?"], [SPOON, "I'm not. I'm going the same way."], ["Norb", "Which way's THAT?"], [SPOON, "...Which way are you going?"]], [["Norb", "What's the spoon for?"], [SPOON, "What spoon?"]]],
-	NAPKIN: [[[NAPKIN, "Don't mind me. I'm just out for a walk."], ["Norb", "You've got a NAPKIN on."], [NAPKIN, "It's a scarf."]], [["Norb", "Who do you WORK for?"], [NAPKIN, "I was on the phones at the mill. Till April."], ["Norb", "What happened in April?"], [NAPKIN, "They stopped ringing."]]],
+	SPOON: [[["Norb", "Why are you following me?"], [SPOON, "I'm not. I'm going the same way."], ["Norb", "Which way's that?"], [SPOON, "...Which way are you going?"]], [["Norb", "What's the spoon for?"], [SPOON, "What spoon?"]]],
+	NAPKIN: [[[NAPKIN, "Don't mind me. I'm just out for a walk."], ["Norb", "You've got a NAPKIN on."], [NAPKIN, "It's a scarf."]], [["Norb", "Who do you work for?"], [NAPKIN, "I was on the phones at the mill. Till April."], ["Norb", "What happened in April?"], [NAPKIN, "They stopped ringing."]]],
 	BOWL: [[["Norb", "That's a BOWL."], [BOWL, "It's a hat."], ["Norb", "It's got a RIM."], [BOWL, "So's yours."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
 
 ## What he's asked: [what, the answers, which, what they say if it's wrong]
@@ -56,14 +56,14 @@ const ASKED := [
 ]
 const JOBS := ["Keep the lid", "Do the ladles again when it rains", "Stand outside and look SUSPICIOUS"]
 const TOOK := [
-	[[PERCY, "The lid. You're sure? You hold it, and you lift it when somebody comes up. It's hot, and there's no glory in it."], ["Norb", "What do I SAY to them?"], [PERCY, "Nothing. You just look like you were expecting them."], ["Norb", "...I can do that."]],
+	[[PERCY, "The lid. You're sure? You hold it, and you lift it when somebody comes up. It's hot, and there's no glory in it."], ["Norb", "What do I say to them?"], [PERCY, "Nothing. You just look like you were expecting them."], ["Norb", "...I can do that."]],
 	[[PERCY, "It has to be chalk. If it's paint, it's a sign, and somebody'll come along and read it. Chalk's only for people who are looking down."], ["Norb", "Your potato looks like a ROCK."], [PERCY, "That's Leland's. He'll be glad of the help."]],
 	[[PERCY, "What for?"], ["Norb", "So it looks like there's something going ON in here. Something with robes."], [PERCY, "You know, my father had a cape."], ["Norb", "He was AHEAD of his time."]],
 ]
 const AFTER := [
 	[[PERCY, "Evening. We're at forty-one tonight. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on DUTY."], [PERCY, "You're both, son. Everybody's both."]],
 	[[PERCY, "What goes in first?"], ["Norb", "An onion."], [PERCY, "Correct. It's getting so I like hearing it."]],
-	[["Norb", "Anything to report?"], [PERCY, "Somebody new. Came all the way from the trailers. Didn't say a word, and then he asked for the recipe."], ["Norb", "Did you GIVE it to him?"], [PERCY, "He's got to find the ladles like anybody else."]],
+	[["Norb", "Anything to report?"], [PERCY, "Somebody new. Came all the way from the trailers. Didn't say a word, and then he asked for the recipe."], ["Norb", "Did you give it to him?"], [PERCY, "He's got to find the ladles like anybody else."]],
 	[[PERCY, "Leland wants to put pickles in."], ["Norb", "He SWORE."], [PERCY, "He had his fingers crossed. We've added that to the oath."]],
 	[["Norb", "I saw somebody at the post office who's... I didn't see anybody."], [PERCY, "Good man."]],
 ]
@@ -275,8 +275,8 @@ static func _in(s: Story) -> void:
 		[PERCY, "My father started it. He had a banner made. \"FREE SUPPER.\" You know how many came?"], ["Norb", "How many?"], [PERCY, "None. Folks here would sooner go hungry than be seen going in under that banner."], [PERCY, "So he burned it, and he told one fella it was a secret society. There was an oath. There was a password. You weren't supposed to know."],
 		[PERCY, "Thirty, the first week."], ["Norb", "..."], [PERCY, "Nobody minds being let in on a secret."], ["Norb", "And the ladles are so nobody's got to ASK."], [PERCY, "You're quick. Most of them get it around the second bowl."],
 		["Norb", "Then what are THOSE three? They've been tailing me since Custard Street."], [PERCY, "They're not tailing you, son. They've been walking past those ladles all week."], [PERCY, "They were waiting for somebody who looked like he knew where he was going."],
-		["Norb", "..."], ["Norb", "And that was ME?"], [PERCY, "Evening, folks. It's on the table."], [BOWL, "It IS a bowl."], ["Norb", "I know."],
-		["Norb", "That's... I know that person. In the blue sweater. He's having seconds. He's LAUGHING."], ["Norb", "..."], ["Norb", "I didn't see anybody."], [PERCY, "Well, now. That's the oath. You're the first one who ever said it without being told."], [PERCY, "We could use a hand, if you've got one. What are you good at?"]])
+		["Norb", "...And that was ME?"], [PERCY, "Evening, folks. It's on the table."], [BOWL, "It IS a bowl."], ["Norb", "I know."],
+		["Norb", "That's... I know that person. In the blue sweater. He's having seconds. He's LAUGHING."], ["Norb", "I didn't see anybody."], [PERCY, "Well, now. That's the oath. You're the first one who ever said it without being told."], [PERCY, "We could use a hand, if you've got one. What are you good at?"]])
 	g.lock()
 	var i := await g.ask(JOBS)
 	g.hush()

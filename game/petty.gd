@@ -119,7 +119,7 @@ const WHO := {
 ## And other ways of saying the same four things, so the next case doesn't sound like the last one.
 const MORE := {
 	"Mom": [["I was at {at}, hon. With {who}. We only meant to stay a minute.", "Out, sweetie! At {at}. With {who}. I wore the good earrings."],
-		["I was right here, hon. I had a bath, and I had a think. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
+		["I was right here, hon. I took a bath, and I thought things over. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
 		["Well, you got there, hon. I left you a casserole for when you did.", "I nearly told you at breakfast. You were enjoying your eggs."],
 		["It wasn't me, sweetie. Did you try asking nicely? ...You did? Well. Ask somebody else nicely.", "Me? No, hon. I'd have used the good tape."]],
 	"Mrs. Hendershot": [["{at}. With {who}. We arrived at ten past. I left first. I like to see who stays.", "I was at {at}, dear, with {who}. I've got a receipt, and I've got a sketch."],
@@ -363,7 +363,7 @@ static func open(s: Story) -> void:
 	Sound.play("paper")
 	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT.", "Give me an hour, and a clean pencil.", "I've got a theory already. It's wrong, but it's a START.", "That's how it always begins. Something small, on a Tuesday."][rng.randi() % 8]]])
 	s.people(G.place)
-	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. %s opens the notebook." % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
+	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. Notebook: %s" % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
 	G.save()
 
 
@@ -390,7 +390,7 @@ static func use(s: Story, id: String) -> void:
 	await s._case_talk([["Norb", q[3 + i][1]], ["Norb", sign_[1]]])
 	c.found[i] = true
 	Sound.play("clue")
-	g.ui.toast("Clue: " + sign_[2], "There's a trail. It goes to: %s." % thing(q[4][0]) if i == 0 else "Now see who that fits. %s opens the notebook." % Controls.key("board"), UI.GREEN)
+	g.ui.toast("Clue: " + sign_[2], "The trail goes to: %s." % thing(q[4][0]) if i == 0 else "See who that fits, in the notebook (%s)." % Controls.key("board"), UI.GREEN)
 	G.save()
 
 
@@ -424,7 +424,7 @@ static func _ask(s: Story, who: String) -> void:
 	for k: String in SIGNS: notes.append(SIGNS[k][int(c.signs[who][k])][0])
 	Sound.play("item")
 	g.ui.toast("Notebook: " + who, " ".join(notes), UI.GREEN)
-	if unmet().is_empty() and c.found[1]: g.ui.toast("That's everybody", "Whoever did it fits both clues, and nobody backs them up. %s opens the notebook. Then see the Sheriff." % Controls.key("board"), UI.AMBER)
+	if unmet().is_empty() and c.found[1]: g.ui.toast("That's everybody", "Who fits both clues, with nobody to back them up? Check the notebook (%s), then see the Sheriff." % Controls.key("board"), UI.AMBER)
 	G.save()
 
 

@@ -91,7 +91,7 @@ class Print extends Mini:
 				2: draw_polyline(PackedVector2Array([p + Vector2(-0.38, 0.24) * k, p + Vector2(0, -0.24) * k, p + Vector2(0.38, 0.24) * k]), c, k * 0.2)
 
 	func _draw() -> void:
-		frame("A FOOTPRINT, IN THE FLOUR", "%s to look along, %s for the shoe that made it. %s" % [Controls.key("move"), Controls.key("use"), "One more go." if tries == 1 else ""])
+		frame("A FOOTPRINT, IN THE FLOUR", "%s: look. %s: that shoe made it. %s" % [Controls.key("move"), Controls.key("use"), "One more go." if tries == 1 else ""])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("4a3428"))
 		draw_rect(Rect2(a + Vector2(24, 84), Vector2(250, 330)), PAPER.darkened(0.08))
@@ -159,7 +159,7 @@ class Pulse extends Mini:
 		return y
 
 	func _draw() -> void:
-		frame("THE MACHINE", "%s on the DOUBLE bumps, right on the line. A single one's a hiccup. Leave it." % Controls.key("use"))
+		frame("THE MACHINE", "%s on the DOUBLE bumps, on the line. Leave the single ones." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("20302c"))
 		var p := Rect2(a + Vector2(24, 210), Vector2(832, 200))
@@ -237,7 +237,7 @@ class Casebook extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE CASEBOOK", "%s to look along and to change it. %s to pick.%s" % [Controls.key("move"), Controls.key("use"), ("  %s for another look" if many() == 5 else "  %s to think a moment") % Controls.key("back")])
+		frame("THE CASEBOOK", "%s: look and change. %s: pick.%s" % [Controls.key("move"), Controls.key("use"), ("  %s for another look" if many() == 5 else "  %s to think a moment") % Controls.key("back")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 54), Vector2(876, 336)), PAPER)
 		for i in o.clues.size():

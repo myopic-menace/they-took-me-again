@@ -37,9 +37,9 @@ const WRONG := ["\"%s.\" ...No. That's not for them. I'm picking it up again, ve
 const WRITE := ["\"Somebody came.\"", "\"I don't know you EITHER.\"", "\"What did you FIND OUT?\""]
 const WROTE := ["\"Somebody came.\" It's only two words. I had a longer one. It didn't need it.", "\"I don't know you EITHER.\" So that's two of us. That's practically a CLUB.", "\"What did you FIND OUT?\" You don't go smiling like that over NOTHING. I'll check back."]
 const AFTER := [
-	[[MAN, "Greta says you have good handwriting."], ["Norb", "How does she KNOW?"], [MAN, "She went in her slippers. In the dark. With the knee."], ["Norb", "..."], [MAN, "I said the same."]],
+	[[MAN, "Greta says you have good handwriting."], ["Norb", "How does she know?"], [MAN, "She went in her slippers. In the dark. With the knee."], ["Norb", "..."], [MAN, "I said the same."]],
 	[[MAN, "Man came in today. He says, \"I want some for whoever.\" I didn't tell him about it. He just wants some."], ["Norb", "It's SPREADING."]],
-	[[MAN, "This week, there were fourteen of them. Bunches. On that one stone."], ["Norb", "FOURTEEN? Who FROM?"], [MAN, "Whoever."]],
+	[[MAN, "This week, there were fourteen of them. Bunches. On that one stone."], ["Norb", "Fourteen? Who from?"], [MAN, "Whoever."]],
 ]
 
 
@@ -107,8 +107,8 @@ static func wants(id: String) -> bool: return id == "@" + MAN and Sides.at(SIDE.
 ## He asks, once Norb's somebody he's met.
 static func use(s: Story, id: String) -> bool:
 	if not wants(id): return false
-	await s.g.talk([[MAN, "Mister Norb. Hold this."], ["Norb", "It's FLOWERS. There's a card. \"FOR WHOEVER.\" Whoever WHAT?"], [MAN, "There is no name. There is never a name. But every week, somebody pays."], ["Norb", "WHO pays?"], [MAN, "Greta won't tell me. I am only the husband."],
-		[MAN, "It goes to the graveyard, with these five. Greta walks them over. But today is the knee."], ["Norb", "And who are THESE for?"], [MAN, "Also she doesn't write. She just knows."], ["Norb", "And you can't ASK her?"], [MAN, "She is asleep. First time since Sunday. I would sooner wake a bear."],
+	await s.g.talk([[MAN, "Mister Norb. Hold this."], ["Norb", "It's FLOWERS. There's a card. \"FOR WHOEVER.\" Whoever WHAT?"], [MAN, "There is no name. There is never a name. But every week, somebody pays."], ["Norb", "Who pays?"], [MAN, "Greta won't tell me. I am only the husband."],
+		[MAN, "It goes to the graveyard, with these five. Greta walks them over. But today is the knee."], ["Norb", "And who are THESE for?"], [MAN, "Also she doesn't write. She just knows."], ["Norb", "And you can't ask her?"], [MAN, "She is asleep. First time since Sunday. I would sooner wake a bear."],
 		[MAN, "You read the card, you read the stone, you use your head."], ["Norb", "It's a CODE."], [MAN, "...Sure."]])
 	Sides.begin(s.g, SIDE.id)
 	return true
@@ -125,8 +125,8 @@ static func first(s: Story, id: String) -> bool:
 			return true
 		if down(LAST):
 			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found SMILING. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "I ask this, too. Thirty years, I ask. She says, \"It's in the sandwich money.\""],
-				["Norb", "WHOSE sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you ANGRY?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."],
-				[MAN, "Here. There is one more."], ["Norb", "That's SEVEN. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the CARD?"], [MAN, "It never says."], ["Norb", "..."], ["Norb", "I'm WHOEVER."]])
+				["Norb", "Whose sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you angry?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."],
+				[MAN, "Here. There is one more."], ["Norb", "That's SEVEN. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the card?"], [MAN, "It never says."], ["Norb", "I'm WHOEVER."]])
 			Purse.earn(g, 12, "He says it's what a sandwich costs, these days.")
 			Sides.finish(g, SIDE.id)
 			return true
@@ -331,8 +331,8 @@ static func robot(g: Game) -> void:
 	for i in 6:
 		if p.path(g.norb.position, p.nearest_free(p.things["pk_row%d" % i].at)).is_empty(): bad.call("he can't walk to stone %d" % i)
 	await s.use("pk_row5")
-	for i in 5: # till they're all down: he gets one or two wrong
-		for n in 6: if not down(i): await s.use("pk_row%d" % i)
+	for i in 5: # till they're all down: he gets one or two wrong, and he can think about it as often as he likes
+		for n in 40: if not down(i): await s.use("pk_row%d" % i)
 		if not down(i): bad.call("nothing's right for " + STONES[i].t)
 		if note().hint == "" or got().size() != 5: bad.call("he's lost count")
 	await s.use("pk_row5")

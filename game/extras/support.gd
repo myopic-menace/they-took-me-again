@@ -513,7 +513,7 @@ class Quoits extends Mini:
 			Sound.play("whoosh", -6.0)
 
 	func _draw() -> void:
-		frame("DECK RING TOSS", "%s stops the aim. Again, for how hard. The eyes are worth more than the floor." % Controls.key("use"))
+		frame("DECK RING TOSS", "%s stops the aim. Again, for how hard. The eyes are worth most." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("8f86a8")); draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a3a5a"))
 		for i in 7: draw_circle(r.position + Vector2(70 + i * 118, 60), 26, Color("3a3458")); draw_circle(r.position + Vector2(66 + i * 118, 54), 3, Color.WHITE)
@@ -590,7 +590,7 @@ class Reverse extends Mini:
 		if at.x < 26.0: end(clampf(1.0 - bumps * 0.12, 0.25, 1.0), 1.0)
 
 	func _draw() -> void:
-		frame("MIND THE CAPTAIN'S", "%s or down to reverse. Left and right to steer. It's all backwards. That's TRUCKS." % Controls.key("use"))
+		frame("MIND THE CAPTAIN'S", "%s or down to reverse. Steering's BACKWARDS." % Controls.key("use"))
 		var o_ := area.position + Vector2(20, 60)
 		draw_rect(Rect2(o_, Vector2(840, 420)), Color("5a566e"))
 		for i in 9: draw_line(o_ + Vector2(0, i * 52), o_ + Vector2(840, i * 52), Color(1, 1, 1, 0.04), 2)

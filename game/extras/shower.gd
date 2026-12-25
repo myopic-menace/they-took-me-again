@@ -23,11 +23,11 @@ const MOODS := {
 const CASES := [
 	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Maple Street reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. He has asked if there's one on Thursday."], "title": "The Great Shower", "lead": "I wash at the kitchen sink. Like a COWBOY. Mom's shut the kitchen. She's got a chart. I've been told there's something I have to do, and it's in the BATHROOM.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You haven't been near it for forty one days. I've done a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
-		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was TWELVE?"]],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You haven't been near it for forty one days. I've done a chart."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
+		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was twelve?"]],
 		"q": ["There's something in the WATER. It THINKS", "It's the only room with no SCREEN", "The duck"], "right": 1,
 		"wrong": ["I had it tested. It's water. The lab wrote \"PLEASE STOP\".", "", "The duck's been nothing but good to me."],
-		"after": [["Norb", "Everywhere else I've got something ON. The radio. The other radio. Forty tabs."], ["Norb", "You can't take a screen in there. I've tried. It's just you, and a noise, and everything you've ever SAID."], ["Norb", "And then I sort of... sang over it."], ["Norb", "..."], ["Norb", "I had four good ideas in there. FOUR. I had to write them in the steam."]],
+		"after": [["Norb", "Everywhere else I've got something ON. The radio. The other radio. Forty tabs."], ["Norb", "You can't take a screen in there. I've tried. It's just you, and a noise, and everything you've ever SAID."], ["Norb", "And then I sort of... sang over it."], ["Norb", "...I had four good ideas in there. FOUR. I had to write them in the steam."]],
 		"truth": "It isn't the water. It's the quiet. It's the one room in the house where there's nobody in there but me. He turned out to be all right. He's got a decent TENOR.", "end": "There was a dry cleaning ticket on the back of the bathroom door. \"ONE SUIT. LET OUT AT THE MIDDLE. READY TUESDAY. N.P.\" Whose SUIT?"},
 ]
 const OUT := [["sh_ida", "Get out of it: ask Mrs. Hendershot", "She's got a hose. That's OUTSIDE water. It might count.", "@Mrs. Hendershot"], ["sh_law", "Get out of it: ask the Sheriff", "She can't just take a man's SINK. There'll be a law.", "@Sheriff Buckley"], ["sh_note", "Get out of it: ask Ms. Quill", "The library's got a book for everything. There'll be one about how a sink's BETTER for you.", "@Ms. Quill"]]
@@ -251,7 +251,7 @@ func _steps() -> Array:
 				if G.did("sh_law"):
 					await talk([["Sheriff Buckley", "It's a family matter, son. I'm staying out of it. I've met your mother."]])
 					return
-				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "..."], ["Norb", "What did she say?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
+				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "What did she say?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
 				s.done("sh_law"),
 			"@Ms. Quill": func() -> void:
 				if G.did("sh_note"):
@@ -273,7 +273,7 @@ func _steps() -> Array:
 				var k := await g.play(Downwind.new())
 				if k > 0.7: await talk([["Norb", "Every one. She never even turned AROUND."], [MOM, "Put them back, honey."], ["Norb", "HOW?"], [MOM, "That's your father's aftershave, hon. I'd know it through a wall."]])
 				else: await talk([[MOM, "Norbert."], ["Norb", "I'm the MAILMAN."], [MOM, "The mailman doesn't smell like my wedding, honey."]])
-				await talk([[MOM, "Sit down a second, hon."], [MOM, "It's only water. What is it you think's going to happen in there?"], ["Norb", "..."], ["Norb", "It's LOUD. And then it's quiet."], [MOM, "I'll be right outside the door. I'll do my crossword."], ["Norb", "...The whole time?"], [MOM, "It's a big crossword."]])
+				await talk([[MOM, "Sit down a second, hon."], [MOM, "It's only water. What is it you think's going to happen in there?"], ["Norb", "...It's LOUD. And then it's quiet."], [MOM, "I'll be right outside the door. I'll do my crossword."], ["Norb", "...The whole time?"], [MOM, "It's a big crossword."]])
 				s.done("sh_caught")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
@@ -282,7 +282,7 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.7)
 			await talk([["Norb", "Nobody goes in there without EQUIPMENT."]]),
 		"on": {
-			"@Mom": func() -> void: await talk([[MOM, "Seven across. \"Long overdue.\" Six letters."], ["Norb", "..."], ["Norb", "Very FUNNY, mother."]]),
+			"@Mom": func() -> void: await talk([[MOM, "Seven across. \"Long overdue.\" Six letters."], ["Norb", "Very FUNNY, mother."]]),
 			"mombed": func() -> void: await _fetch("sh_k_towel", [["Norb", "The good towel. It's got an anchor on it. Nobody's dried anything on this since the bicentennial."], ["Norb", "It's a CAPE. I'm just saying what everybody's thinking."]], "The Good Towel"),
 			"momdresser": func() -> void: await _fetch("sh_k_soap", [["Norb", "It's a shell. It's pink. There's a card: \"GUESTS ONLY\"."], ["Norb", "I've lived here thirty four years. I think I'm nearly a GUEST."]], "The Guest Soap"),
 			"couch": func() -> void: await _fetch("sh_k_duck", [["Norb", "A pen. A pretzel. A smaller pretzel. ...There you are."], [null, "squeak"], ["Norb", "Sergeant Quackers. They told me you'd RETIRED."], [null, "squeak"], ["Norb", "One last job, old friend."]], "Sergeant Quackers"),
@@ -290,7 +290,7 @@ func _steps() -> Array:
 				if not (G.did("sh_k_towel") and G.did("sh_k_soap") and G.did("sh_k_duck")):
 					g.bark("Not without a towel, a soap, and a WITNESS.")
 					return
-				await talk([[MOM, "I'm just out here, hon."], ["Norb", "If I'm not back by nine, the forum password's \"TRILBY\". All capitals."], [MOM, "I know, honey. I pay for it."], [null, "door"], ["Norb", "..."], ["Norb", "It's bigger than I remember."]])
+				await talk([[MOM, "I'm just out here, hon."], ["Norb", "If I'm not back by nine, the forum password's \"TRILBY\". All capitals."], [MOM, "I know, honey. I pay for it."], [null, "door"], ["Norb", "...It's bigger than I remember."]])
 				s.done("sh_go")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.9, Color("dff4ff"))},
 
@@ -330,7 +330,7 @@ func _steps() -> Array:
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Mr. Plunkett. I didn't shush it."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "Dude. Do you take REQUESTS?"]]),
 			"@Mrs. Hendershot": func() -> void:
-				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the counter. I made double."]])
+				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the counter. I made double."]])
 				s.done("sh_done")},
 		"after": func() -> void:
 			box()["beaten"] = true
@@ -378,7 +378,7 @@ func _bottle() -> void:
 		g.bark("\"LATHER.\" You can't lather DRY. I know that much.")
 		return
 	if G.did("sh_f_hair"): return
-	await talk([["Norb", "It's gone quiet. It's just the water, and... I hate this bit."], ["Norb", "This is where it all comes back. \"You too,\" I said. To a WAITER. In 2009."], [BOSS, "AND THE SPEECH. IN EIGHTH GRADE."], ["Norb", "We're not talking about the SPEECH."], [MOM, "You all right in there, hon?"], ["Norb", "..."], ["Norb", "I'm FINE, mother! I'm just reading a BOTTLE!"]])
+	await talk([["Norb", "It's gone quiet. It's just the water, and... I hate this bit."], ["Norb", "This is where it all comes back. \"You too,\" I said. To a WAITER. In 2009."], [BOSS, "AND THE SPEECH. IN EIGHTH GRADE."], ["Norb", "We're not talking about the SPEECH."], [MOM, "You all right in there, hon?"], ["Norb", "...I'm FINE, mother! I'm just reading a BOTTLE!"]])
 	await g.play(Bottle.new())
 	g.lock()
 	Sound.play("splash")
@@ -480,7 +480,7 @@ class Downwind extends Mini:
 			end(got.size() / 5.0 * 0.6 + 0.05, 1.2)
 
 	func _draw() -> void:
-		frame("DOWNWIND", "%s: stay by a plate to eat it. Watch the fan. Don't let the aftershave reach HER." % Controls.key("move"))
+		frame("DOWNWIND", "%s: stand by a plate to eat. Keep the aftershave away from HER." % Controls.key("move"))
 		var a := area.position
 		var r := Rect2(a + Vector2(10, 62), Vector2(860, 360))
 		draw_rect(r, Color("c4bfa6"))
@@ -566,7 +566,7 @@ class Knobs extends Mini:
 	func wide() -> float: return Shower.by(0.15, 0.12)
 
 	func _draw() -> void:
-		frame("HOT AND COLD", "%s left and right turns the handle. The water takes a moment to HEAR about it." % Controls.key("move"))
+		frame("HOT AND COLD", "%s turns the handle. The water's a little SLOW." % Controls.key("move"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9fc4cc"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("8ab4be"), 2)
@@ -759,7 +759,7 @@ class Spray extends Mini:
 		if not Worn.on(self, f + Vector2(0, -67), 42): draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a")); draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
 
 	func _draw() -> void:
-		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Keep the HAT dry. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
+		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
@@ -928,7 +928,7 @@ class Bottle extends Mini:
 			return
 
 	func _draw() -> void:
-		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. Take as long as you like." % Controls.key("move"))
+		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. No hurry." % Controls.key("move"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)

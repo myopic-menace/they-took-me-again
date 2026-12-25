@@ -469,7 +469,7 @@ class Board extends Mini:
 
 	func _draw() -> void:
 		var b := bets()
-		frame(o.title, "%s to choose how much, %s to put it on. Right, you get it. Wrong, you LOSE it." % [Controls.key("move"), Controls.key("use")] if not b.is_empty() else "%s to carry on" % Controls.key("use"))
+		frame(o.title, "%s: how much. %s: bet it. Wrong, and you LOSE it." % [Controls.key("move"), Controls.key("use")] if not b.is_empty() else "%s to carry on" % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("1e3a2e"))
 		var l: Array = o.rows.duplicate() # [name, was, now, his]

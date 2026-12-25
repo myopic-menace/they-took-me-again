@@ -35,6 +35,16 @@ const HEARD := {
 	"sd_four": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to seven, Dale."], ["Sheriff Buckley", "There's a second left."]],
 		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you know?"], ["Gus", "He had soup."]]},
+	"sd_slips": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "A man's measured my hedge, Norbert. He wrote \"PASSED\", and he left."], ["Norb", "By nine?"], ["Mrs. Hendershot", "By twenty past, dear. I've written that down as well."]],
+		"Dot": [["Dot", "Some fella put a slip on my hot dogs. \"WOBBLE: SOME.\""], ["Norb", "Did they PASS?"], ["Dot", "They've been here since Sunday, hon. They've passed everybody."]]},
+	"sd_acre": {
+		"Gus": [["Gus", "House went past me, Tuesday."], ["Norb", "How fast?"], ["Gus", "I waved. Wednesday, they waved back."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "I pulled over a trailer last night, son. Out at Shady Acres."], ["Norb", "Was it SPEEDING, Dale?"], ["Sheriff Buckley", "I couldn't tell you. I walked alongside it till it stopped."]]},
+	"sd_awake": {
+		"Kiran": [["Kiran", "I had the radio on last night, man. For, like, a minute. And then it was Thursday."], ["Norb", "What did you think of it?"], ["Kiran", "There was a fly. I think I was the fly."]],
+		"Wanda": [["Wanda", "I heard you on the radio, sugar."], ["Norb", "How much of it?"], ["Wanda", "\"Attention.\""]],
+		"Ms. Quill": [["Ms. Quill", "I found your broadcast very clear, Mr. Plunkett. I made notes."], ["Norb", "You stayed AWAKE?"], ["Ms. Quill", "They're one line long. The line goes down the page, and off the desk."]]},
 	"sd_misprint": {
 		"Ms. Quill": [["Ms. Quill", "There's a correction in the Post, Mr. Plunkett. It's fifty seven years late."], ["Norb", "It was only one letter."], ["Ms. Quill", "It generally is."]],
 		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had TWO."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
@@ -49,6 +59,9 @@ const HEARD := {
 	"sd_career": {
 		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I KNOW."], ["Norb", "What did you say?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
 		"Brad": [["Brad", "Bro. This kid asked me what I do. I said I debunk stuff. She said, \"Why?\""], ["Norb", "And what did you say?"], ["Brad", "I was there an HOUR, bro."]]},
+	"sd_inch": {
+		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the BALLPOINT?"], ["Dot", "That's what Dale asked."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Letter from the state. I'm officially five foot eight."], ["Norb", "Congratulations, Dale."], ["Sheriff Buckley", "I've got to wear the sticks home."]]},
 	"sd_him": {
 		"Wanda": [["Wanda", "You STAYED, sugar. I won the pool."], ["Norb", "There was a pool?"], ["Wanda", "Dale had one minute. I had four. Your mother had \"all night\", hon. She always does."]]},
 	"sd_ticket": {

@@ -37,7 +37,7 @@ class Pizza:
 		["Paulie", "He's good! Two true things and a lie. That's how we say hello here."], ["Norb", "So it IS a wig."], ["Paulie", "Come back any time. Catch me out, and the slice is on the house."]]
 	const TALK := [
 		[["Paulie", "My grandfather started this place with a dollar and a lemon."], ["Norb", "What was the lemon for?"], ["Paulie", "See, you're supposed to ask about the DOLLAR."]],
-		[["Norb", "Don't people get tired of it?"], ["Paulie", "My wife hasn't believed me since our wedding."], ["Norb", "What did you SAY at the wedding?"], ["Paulie", "\"I do.\" She's still checking."]],
+		[["Norb", "Don't people get tired of it?"], ["Paulie", "My wife hasn't believed me since our wedding."], ["Norb", "What did you say at the wedding?"], ["Paulie", "\"I do.\" She's still checking."]],
 		[["Paulie", "A guy came in from the health department. I told him we were very clean, we'd never had a mouse, and I was the Pope."], ["Norb", "And he believed you?"], ["Paulie", "He asked for a blessing."]],
 		[["Norb", "You'd do well on the FORUM."], ["Paulie", "What do they do there?"], ["Norb", "It's like this. But with one true thing."]]]
 	## [two that are true, one that isn't, what he says once it's out]
@@ -118,9 +118,9 @@ class Coffee:
 	const HELLO := [["Juniper", "Hi! What can I get you, and what's the name?"], ["Norb", "I'm not giving you my NAME."], ["Juniper", "It's only for the cup."], ["Norb", "That's what they'd put it ON."], ["Juniper", "OK. I'll write \"Man\"."],
 		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for DAN?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
 	const TALK := [
-		[["Norb", "Do you get them wrong on PURPOSE?"], ["Juniper", "I used to be a court reporter. I got every word right for sixteen years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
-		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he WRITING?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
-		[["Norb", "Is there any DECAF in here?"], ["Juniper", "Behind that door. It's under a sheet."], ["Norb", "Good. Keep it there."]],
+		[["Norb", "Do you get them wrong on purpose?"], ["Juniper", "I used to be a court reporter. I got every word right for sixteen years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
+		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he writing?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
+		[["Norb", "Is there any decaf in here?"], ["Juniper", "Behind that door. It's under a sheet."], ["Norb", "Good. Keep it there."]],
 		[["Juniper", "Your mother came in. I wrote \"Mob\"."], ["Norb", "What did she say?"], ["Juniper", "She said, \"Close enough, dear,\" and she tipped."]]]
 	const DRINKS := [["Black coffee", 2, "It's black, it's bitter, and it's been up all night. It's like drinking a MIRROR."], ["A very long one, with foam", 4, "It's mostly foam. It's a hat. It's a drink with a HAT on."], ["Hot chocolate, no questions", 3, "It's got a marshmallow in it. It's melting. It looks very calm ABOUT it."]]
 
@@ -179,11 +179,11 @@ class Cones:
 		"shut": "Shut. Good. They'll sell you ice cream in JANUARY, but not NOW. Somebody's got a SCHEDULE.", "poor": "You're $%d short, sweetheart. You've had ten free ones. I've been keeping count.",
 		"quiet": "Let them thaw a minute, sweetheart.",
 		"verbs": {"et_tubs": "Look at the flavors", "et_bell": "Ring the bell"}}
-	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it COST?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's NOTHING."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
+	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it cost?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's NOTHING."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
 		["Flo", "Ten flavors, ten spoons. I've never had anybody do all ten. They get embarrassed."], ["Norb", "I don't."]]
 	const TALK := [
 		[["Flo", "People say, \"Ice cream, in this weather?\" I say, \"What's the weather got to do with it?\""], ["Norb", "Everything. It melts."], ["Flo", "So does everybody, sweetheart."]],
-		[["Norb", "What's the most popular one?"], ["Flo", "Vanilla."], ["Norb", "And who's having the LAVENDER?"], ["Flo", "People on dates."]],
+		[["Norb", "What's the most popular one?"], ["Flo", "Vanilla."], ["Norb", "And who's having the lavender?"], ["Flo", "People on dates."]],
 		[["Flo", "I've had this scoop forty years. My mother gave it to me."], ["Norb", "That's lovely."], ["Flo", "She said, \"You've got the arm for it.\" She never said anything else nice. It was enough."]]]
 	const FLAVORS := [["Vanilla", "It's not plain. It's a FLOWER. Everybody's been calling a flower plain."], ["Chocolate", "I know what this is. I've always known. Hello, old FRIEND."], ["Mint, with bits", "I've brushed my teeth AND had dessert. I've beaten the system."], ["Rum and raisin", "There's a raisin in it. It's had a better night than I have."], ["Lavender", "It tastes like my mother's drawer. I mean that as a COMPLIMENT."],
 		["Butter pecan", "Butter's in the NAME. They're not even hiding it. That's honest work."], ["Bubble gum", "It's pink, it's got gum in it, and I don't know when to stop. That's a TRAP."], ["Salted caramel", "Somebody spilled something, and they were too proud to say so. And here we ARE."], ["Sweet corn", "It's corn. It's cold corn. Gus would have to go and stand OUTSIDE."], ["Blue", "Just \"Blue\". I asked her what flavor it is. She said, \"Blue.\" She held my GAZE."]]
@@ -239,12 +239,12 @@ class Bread:
 		"shut": "It's all gone. He bakes it, and we eat it, and he does it AGAIN. Somebody should give that man a statue.", "poor": "It is $%d too little. I am sorry. The flour, it also has a family.",
 		"quiet": "It is resting. So am I.",
 		"verbs": {"et_loaves": "Look at the bread", "et_flour": "Look at the flour"}}
-	const HELLO := [["Otto", "Shh."], ["Norb", "What?"], ["Otto", "Bertram is rising."], ["Norb", "Who's BERTRAM?"], ["Otto", "He is the starter. For the sourdough. He is one hundred and nine."], ["Norb", "He's a HUNDRED AND NINE?"], ["Otto", "My great grandmother carried him over the sea in a hat."],
-		["Norb", "..."], ["Norb", "What KIND of hat?"]]
+	const HELLO := [["Otto", "Shh."], ["Norb", "What?"], ["Otto", "Bertram is rising."], ["Norb", "Who's Bertram?"], ["Otto", "He is the starter. For the sourdough. He is one hundred and nine."], ["Norb", "He's a HUNDRED AND NINE?"], ["Otto", "My great grandmother carried him over the sea in a hat."],
+		["Norb", "..."], ["Norb", "What kind of hat?"]]
 	const TALK := [
-		[["Norb", "How's BERTRAM?"], ["Otto", "He doubled in the night."], ["Norb", "Is that good?"], ["Otto", "For bread, yes. For anything else, you call somebody."]],
+		[["Norb", "How's Bertram?"], ["Otto", "He doubled in the night."], ["Norb", "Is that good?"], ["Otto", "For bread, yes. For anything else, you call somebody."]],
 		[["Otto", "When I go on vacation, my sister comes to feed him."], ["Norb", "How long have you been on vacation?"], ["Otto", "One time. In 1998. He sulked. We had flat bread until May."]],
-		[["Norb", "Can I SEE him?"], ["Otto", "No."], ["Norb", "Can he see ME?"], ["Otto", "..."], ["Otto", "He knows when the door opens."]],
+		[["Norb", "Can I see him?"], ["Otto", "No."], ["Norb", "Can he see ME?"], ["Otto", "..."], ["Otto", "He knows when the door opens."]],
 		[["Otto", "You smell the bread, you feel at home. It is chemistry."], ["Norb", "It's a TRICK."], ["Otto", "Yes. It is a nice trick."], ["Norb", "...It's a VERY nice trick."]]]
 	const LOAVES := [["Sourdough", "That's a piece of Bertram. He's a hundred and nine, and he's CRUNCHY."], ["Rye", "It's heavy. It's a serious bread. You couldn't tell a joke near this BREAD."], ["A long one", "It's as long as my arm. I carried it like a sword. A child saluted me. I SALUTED BACK."], ["Cinnamon loaf", "It's got a spiral in it. All the way down. I followed it. I ate my way to the MIDDLE."], ["Rolls", "There's twelve. They were holding on to each other. I had to pull them APART. I said sorry."], ["Cornbread", "It isn't really bread. It isn't really cake. It's never had to CHOOSE. I envy it."], ["Yesterday's", "It's yesterday's. It's a dollar off. It's bread with EXPERIENCE."]]
 
@@ -274,7 +274,7 @@ class Bread:
 			Sound.play("item")
 			G.nerve = 1.0
 			g.bark(["It's in the coat. It's warm. It's like carrying a very quiet FRIEND.", "She'll say, \"You shouldn't have.\" She'll have the butter out ALREADY.", "I left it on the kitchen table, with a note. The note says \"BREAD\"."][mini(n - 1, 2)])
-			if n == 3: await g.talk([["Otto", "Your mother, she telephoned."], ["Norb", "What did she WANT?"], ["Otto", "She said I should tell you that she likes the bread. And that you are a good boy."], ["Norb", "..."], ["Norb", "She could've told ME."], ["Otto", "She said you'd say that."]])
+			if n == 3: await g.talk([["Otto", "Your mother, she telephoned."], ["Norb", "What did she want?"], ["Otto", "She said I should tell you that she likes the bread. And that you are a good boy."], ["Norb", "..."], ["Norb", "She could've told ME."], ["Otto", "She said you'd say that."]])
 		G.save()
 		return true
 
@@ -293,13 +293,13 @@ class Noodles:
 		"shut": "Shut. I had a feeling it would be. She's so GOOD.", "poor": "You're $%d short. I could have told you that before you came in.",
 		"quiet": "They've all got their fortunes. Now we wait. That's the part I like.",
 		"verbs": {"et_wok": "Order some noodles", "et_cookies": "Write a fortune", "et_fish": "Look at the fish"}}
-	const HELLO := [["Vivian", "Table for one?"], ["Norb", "How did you KNOW?"], ["Vivian", "There's one of you."], ["Norb", "..."], ["Norb", "Are you the one who writes the FORTUNES?"], ["Vivian", "Thirty a night. I've run out of nice things that might happen to people."],
+	const HELLO := [["Vivian", "Table for one?"], ["Norb", "How did you know?"], ["Vivian", "There's one of you."], ["Norb", "..."], ["Norb", "Are you the one who writes the fortunes?"], ["Vivian", "Thirty a night. I've run out of nice things that might happen to people."],
 		["Norb", "I'm full of things that might HAPPEN."], ["Vivian", "I can see that. There's a pencil by the cookies. Keep it short, and don't mention anybody's death."]]
 	const TALK := [
 		[["Vivian", "I wrote \"A stranger will knock\" once. The mailman's been a hero ever since."], ["Norb", "You've got POWER."], ["Vivian", "I've got a very small printer."]],
 		[["Norb", "What does YOUR cookie say?"], ["Vivian", "I don't open mine."], ["Norb", "I'd have to KNOW."], ["Vivian", "That's why you get two."]],
 		[["Vivian", "My son says we should put it all on an app."], ["Norb", "You can't eat an APP."], ["Vivian", "That's what I said. He said, \"Not yet.\""]],
-		[["Norb", "Where's the kitchen?"], ["Vivian", "Behind the curtain. My husband's in there. He's shy."], ["Norb", "How long's he BEEN in there?"], ["Vivian", "Since the review."]]]
+		[["Norb", "Where's the kitchen?"], ["Vivian", "Behind the curtain. My husband's in there. He's shy."], ["Norb", "How long's he been in there?"], ["Vivian", "Since the review."]]]
 	const DISHES := [["The long noodle", 4, "It's one noodle. It's the whole BOWL. I couldn't stop. There wasn't anywhere TO stop."], ["Dumplings, six", 4, "There's something folded up inside every one. It's like getting six LETTERS."], ["Soup, for thinking", 3, "It's clear. I can see right to the bottom. I wish everything was this SOUP."]]
 	const COOKIES := ["\"YOU ARE BEING WATCHED. BY SOMEBODY WHO THINKS YOU'RE DOING FINE.\" ...Oh.", "\"THE ANSWER IS IN THE OTHER COAT.\" I've only got ONE coat. I've got one coat. ...Which one's the OTHER coat?", "\"CALL YOUR MOTHER.\" She's upstairs. I'll SHOUT.", "\"A SMALL THING WILL TURN OUT TO BE LARGE.\" That's my whole FORUM. That's the motto.", "\"HELP. I AM VERY WELL. PLEASE SEND NOBODY.\" ...That's EXACTLY what they'd make you write.",
 		"\"YOUR LUCKY NUMBERS ARE 4.\" That's one number. That's a lot of pressure on FOUR.", "\"YOU WERE RIGHT ABOUT ONE OF THEM.\" WHICH ONE? VIVIAN! WHICH ONE?", "\"NOTHING WILL HAPPEN TODAY.\" I've never been so FRIGHTENED."]
@@ -346,7 +346,7 @@ class Noodles:
 		var last := int(Eats.box().get("ch_gave", -1))
 		if last >= 0 and n > 0: # what came of the last one
 			var was: Array = THEM[(n - 1) % THEM.size()]
-			await g.talk([["Vivian", "You remember. %s." % was[0]], ["Norb", "What HAPPENED?"], ["Vivian", was[last + 1][1]], ["Norb", ["I did that. With a PENCIL.", "I'm shaping LIVES in here.", "That's better than I meant it to be."][n % 3]]])
+			await g.talk([["Vivian", "You remember. %s." % was[0]], ["Norb", "What happened?"], ["Vivian", was[last + 1][1]], ["Norb", ["I did that. With a PENCIL.", "I'm shaping LIVES in here.", "That's better than I meant it to be."][n % 3]]])
 			Eats.box()["ch_gave"] = -1
 		var q: Array = THEM[n % THEM.size()]
 		var i := await Eats.pick(g, ["Vivian", "Somebody's coming in at seven. %s. What should it say?" % q[0]], [1, 2, 3].map(func(k: int) -> String: return "\"%s\"" % q[k][0]), "(It's too much POWER)")
@@ -374,12 +374,12 @@ class Soda:
 		"shut": "Shut. It's gone flat. The whole BUILDING.", "poor": "Golly, you're $%d short, mister! I'd let you wash glasses, but I like washing glasses.",
 		"quiet": "Just letting the bubbles settle, mister!",
 		"verbs": {"et_taps": "Mix a soda", "et_straws": "Look at the straws", "et_box": "Play the jukebox"}}
-	const HELLO := [["Fitz", "Well, hey there, mister! What'll it be?"], ["Norb", "What YEAR is it in here?"], ["Fitz", "It's this year, mister! It's just very clean."], ["Norb", "Nobody's this HAPPY."], ["Fitz", "I get asked that a lot. I like soda, and I get to make it. That's all there is."],
+	const HELLO := [["Fitz", "Well, hey there, mister! What'll it be?"], ["Norb", "What year is it in here?"], ["Fitz", "It's this year, mister! It's just very clean."], ["Norb", "Nobody's this HAPPY."], ["Fitz", "I get asked that a lot. I like soda, and I get to make it. That's all there is."],
 		["Norb", "..."], ["Norb", "I'm going to need to think about that at HOME."], ["Fitz", "Six syrups, two squirts! Mix any two. I write them all down."]]
 	const TALK := [
-		[["Norb", "What's your ANGLE?"], ["Fitz", "About forty five degrees, mister. Any steeper, and it's all foam."]],
+		[["Norb", "What's your angle?"], ["Fitz", "About forty five degrees, mister. Any steeper, and it's all foam."]],
 		[["Fitz", "My granddad ran this counter. He proposed to my grandma right there. On that stool."], ["Norb", "What did she say?"], ["Fitz", "She said, \"Get off the stool, Fitz.\" Then she said yes."]],
-		[["Norb", "Doesn't anything ever get you DOWN?"], ["Fitz", "Diet."], ["Norb", "..."], ["Fitz", "I don't like to talk about it, mister."]]]
+		[["Norb", "Doesn't anything ever get you down?"], ["Fitz", "Diet."], ["Norb", "..."], ["Fitz", "I don't like to talk about it, mister."]]]
 	const SYRUPS := ["Cherry", "Lime", "Vanilla", "Root", "Orange", "Celery"]
 	const COLORS := ["c82a3a", "7ac83a", "f0e4c0", "5a3420", "f08a2a", "b8d8a0"]
 	## By the two syrups in it, the lower number first: [what it's called, what he says]
@@ -425,7 +425,7 @@ class Soda:
 		if not Eats.got(g, "so_had", k, MIXES[k][0], MIXES.size(), "sodas"): return
 		if had.size() == MIXES.size():
 			G.points += 1
-			await g.talk([["Fitz", "Mister! That's all fifteen!"], ["Norb", "I know. I can feel them. They're all TALKING."], ["Fitz", "Granddad always said somebody would. He left a hat for whoever it was."], ["Norb", "What kind of HAT?"], ["Fitz", "Paper, mister."], ["Norb", "...I've got a hat. But you tell him it was CLOSE."]])
+			await g.talk([["Fitz", "Mister! That's all fifteen!"], ["Norb", "I know. I can feel them. They're all TALKING."], ["Fitz", "Granddad always said somebody would. He left a hat for whoever it was."], ["Norb", "What kind of hat?"], ["Fitz", "Paper, mister."], ["Norb", "...I've got a hat. But you tell him it was CLOSE."]])
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:
@@ -445,16 +445,16 @@ class Yard:
 	const INFO := {"name": "Bun Intended", "yard": true, "w": 12, "d": 9, "who": "Bunny", "hours": [11, 26, "\"SORRY. NOT SORRY. BUN.\""], "stands": [3.0, 2.0, 0], "hang": [0.9, 3.72], "too": [["Juan", [9.0, 3.4, 0], 11, 22]],
 		"shut": "", "poor": "You're $%d short, hon. No bun intended.", "quiet": "",
 		"verbs": {"et_grill": "Order a burger", "et_truck": "Order a taco", "et_salsa": "Try the salsa"}}
-	const HELLO := [["Bunny", "Welcome to Bun Intended! What can I get you?"], ["Norb", "Is that a JOKE?"], ["Bunny", "It's a bun."], ["Norb", "..."], ["Bunny", "There's the burger, there's the other burger, and there's what's not on the board."], ["Norb", "What's not on the BOARD?"], ["Bunny", "You'd have to know what to say, hon."],
-		["Norb", "Who knows what to SAY?"], ["Bunny", "People who've been talked to a few times. By people who like them."]]
+	const HELLO := [["Bunny", "Welcome to Bun Intended! What can I get you?"], ["Norb", "Is that a joke?"], ["Bunny", "It's a bun."], ["Norb", "..."], ["Bunny", "There's the burger, there's the other burger, and there's what's not on the board."], ["Norb", "What's not on the board?"], ["Bunny", "You'd have to know what to say, hon."],
+		["Norb", "Who knows what to say?"], ["Bunny", "People who've been talked to a few times. By people who like them."]]
 	const TALK := [
 		[["Bunny", "Lettuce be honest, hon. It's a slow day."], ["Norb", "I'm not going to laugh."], ["Bunny", "I relish the challenge."], ["Norb", "...That was TWO."]],
 		[["Norb", "Aren't you and Juan RIVALS?"], ["Bunny", "He borrows my onions, I borrow his limes. It's a very bitter feud."]],
 		[["Bunny", "My ex husband's a vegetarian."], ["Norb", "Is that why..."], ["Bunny", "It was the puns, hon."]]]
 	const THEIRS := {"Juan": [
 		[["Juan", "Hello, my friend! You found me!"], ["Norb", "You're always HERE."], ["Juan", "Yes. But it's a truck. I like people to feel lucky."]],
-		[["Norb", "Why's it called JUAN WAY?"], ["Juan", "Because I am Juan, and that is a one way street."], ["Norb", "It ISN'T one."], ["Juan", "Not the way I drive."]],
-		[["Norb", "Does the truck still GO?"], ["Juan", "Every night, at ten. I drive it home, and I park it, and I go in the house, and I miss it."]]]}
+		[["Norb", "Why's it called Juan Way?"], ["Juan", "Because I am Juan, and that is a one way street."], ["Norb", "It ISN'T one."], ["Juan", "Not the way I drive."]],
+		[["Norb", "Does the truck still go?"], ["Juan", "Every night, at ten. I drive it home, and I park it, and I go in the house, and I miss it."]]]}
 	## [the words, what they get him, what he says]
 	const SECRET := {"Juan": ["On the roof", "It's the same burger, but she's put it on top of the bun. There's no top BUN. It's just out there, in the OPEN."], "Juniper": ["Make it weep", "It's all onion. It's onion the whole way down. I'm not crying. I'm being CLEANED."],
 		"Amos": ["Like Thursday", "It's got no onions, no pickle, no sauce, and she handed it over without a word. That IS like Thursday."], "Chalky": ["Gone fishing", "It's a fish. It's been a fish the entire TIME. She winked. I'm IN something."]}

@@ -497,7 +497,7 @@ func _over() -> void:
 	if odd: await odd.stamp(n)
 	elif was < 2 and n >= 2: g.ui.toast("They'll be out again", "It won't be the same evening. It never IS, around here.", UI.AMBER)
 	await leave()
-	if good() == 6 and at("seventh") == 0: g.ui.toast("There's another hook on the rack", "It wasn't there this MORNING. It's got a key on it. I know that key.", UI.AMBER)
+	if good() == 6 and at("seventh") == 0: g.ui.toast("There's another hook on the rack", "It's got a key on it. I KNOW that key.", UI.AMBER)
 	G.save()
 
 

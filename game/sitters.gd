@@ -17,7 +17,7 @@ const SAME := {
 
 ## Who's only heard. Whoever isn't here, and isn't anybody, is a speaker.
 const HEARD := {
-	"The Radio": "radio", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
+	"The Radio": "radio", "The Jukebox": "speaker", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
 	"Norbs": "crowd", "Another voice": "dark", "A voice from above": "dark", "Somebody": "dark", "Somebody else": "dark",
 	"A Voice Under The Table": "dark", "Voice behind the curtain": "dark", "Somebody At The Door": "dark", "A human": "dark", "Winston": "dark"}
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]
@@ -110,7 +110,7 @@ static func strangers() -> Array:
 	var more: Dictionary = Extras.table("LOOKS")
 	for who: String in more: # some files keep other things under that name
 		if more[who] is Dictionary and more[who].has("skin"): all.append(who)
-	return all.filter(func(who: String) -> bool: return not anybody(who) and not who.begins_with("Agent"))
+	return all.filter(func(who: String) -> bool: return not anybody(who) and not HEARD.has(who) and not who.begins_with("Agent"))
 
 
 ## The ones still to be painted.

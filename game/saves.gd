@@ -125,7 +125,7 @@ static func wear(g: Game) -> void:
 	var level: int = Settings.level
 	for k: String in OWN: if own.has(k): Settings.set(k, type_convert(own[k], typeof(Settings.get(k))))
 	Settings.save()
-	if Settings.level != level: g.ui.toast("Challenge: " + Settings.LEVELS[Settings.level][0], "The way it was left in this save. Change it in Settings.")
+	if Settings.level != level: g.ui.toast("Challenge: " + Settings.LEVELS[Settings.level][0], "As this save had it. Change it in Settings.")
 
 
 ## He's been in the settings. From the title, that's for the one that Continue goes on with.
@@ -197,9 +197,9 @@ static func open(g: Game, what: String, head: String, play: Callable, fresh: Cal
 	for n: int in all(what):
 		var w := words(g, what, n)
 		rows.append([w[0], func() -> void: _one(g, what, n, head, play, fresh), 0, w[1]])
-	if spare(what) > 0: rows.append(["Start a new one", func() -> void: g._shut(); fresh.call(), 0, "The others stay as they are."])
+	if spare(what) > 0: rows.append(["Start a new one", func() -> void: g._shut(); fresh.call()])
 	rows.append(["Back", g._shut])
-	g.ui.over.add_child(Mini.Menu.new({"head": head, "sub": "Everybody can have their own.", "back": g._shut, "rows": rows, "at": mini(at_, rows.size() - 1), "wide": 620, "shade": 0.85}))
+	g.ui.over.add_child(Mini.Menu.new({"head": head, "back": g._shut, "rows": rows, "at": mini(at_, rows.size() - 1), "wide": 620, "shade": 0.85}))
 
 
 static func _sorry(g: Game, why: String) -> void:
@@ -221,12 +221,12 @@ static func _one(g: Game, what: String, n: int, head: String, play: Callable, fr
 		g.ui.over.add_child(NameIt.new({"was": card(what, n).get("name", ""), "done": func(s: String) -> void:
 			g._shut_now()
 			note(what, n, {"name": s})
-			again.call(), "back": g._shut})), 0, "So you know whose it is."])
+			again.call(), "back": g._shut})), 0, ""])
 	if not G.saved(file(what, n)).is_empty() and spare(what) > 0:
 		rows.append(["Make a copy", func() -> void:
 			var to := copy(what, n)
 			again.call()
-			if to == 0: _sorry(g, "It couldn't be copied. The disk may be full."), 0, "To try something, and still have this one."])
+			if to == 0: _sorry(g, "It couldn't be copied. The disk may be full."), 0, ""])
 	rows.append(["Delete it", func() -> void:
 		g.ui.over.add_child(Mini.Menu.new({"head": "DELETE IT?", "sub": (w[0] as String) + ".  There's no getting it back from here.", "back": g._shut, "shade": 0.85, "rows": [["Keep it", g._shut], ["Delete it", func() -> void:
 			g._shut_now()
