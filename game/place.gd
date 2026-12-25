@@ -1224,6 +1224,9 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 # ---------------------------------------------------------------- seeing round buildings
 
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
+## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
+const SIGHTS := ["cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar"]
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands]
@@ -1338,7 +1341,7 @@ func _sort_part(n: Node) -> void:
 		if box.end.y > 0.7: _claim(n, id)
 		return
 	var kind: String = n.get_meta("kind", "")
-	if kind != "rangertruck" and (kind == "" or kind in TREES or box.end.y < 2.2 or minf(box.size.x, box.size.z) < 1.8): return
+	if kind != "rangertruck" and (kind == "" or kind in TREES or kind in SIGHTS or box.end.y < 2.2 or minf(box.size.x, box.size.z) < 1.8): return
 	var stands: Vector3 = n.get_meta("size", Vector3.ZERO)
 	if stands != Vector3.ZERO and minf(stands.x, stands.z) < 1.0: return # an umbrella's wide at the top, and there's nobody in it
 	id = "%s %s" % [kind, mid]
