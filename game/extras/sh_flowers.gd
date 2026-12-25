@@ -200,6 +200,7 @@ class Say extends ShJob:
 	func _draw() -> void:
 		if them.is_empty(): return
 		frame("SAY IT WITH FLOWERS: %d of %d" % [mini(n + 1, many()), many()], "%s: in the bunch, or out. [%s]: tie a ribbon on it. %s: stop" % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		room("kitchen")
 		var a := area.position
 		var q: Array = them[n % them.size()]
 		text(a + Vector2(36, 84), q[0], 21, UI.AMBER, Kit.bold)

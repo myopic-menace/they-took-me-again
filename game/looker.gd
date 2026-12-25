@@ -81,6 +81,9 @@ static func room(on: Mini, r: Rect2, which: String) -> void:
 			on.draw_rect(r, Color("40211f"))
 			for x in int(r.size.x / 56.0) + 1: on.draw_rect(Rect2(a + Vector2(x * 56, 0), Vector2(28, r.size.y)).intersection(r), Color("4a2725"))
 			on.draw_rect(Rect2(a + Vector2(0, r.size.y * 0.72), Vector2(r.size.x, 8)), Color("8a7a68"))
+		"studio":
+			on.draw_rect(r, Color("2a2430"))
+			for i in int(r.size.x / 29.0): on.draw_rect(Rect2(a + Vector2(4 + i * 29, 0), Vector2(12, r.size.y)), Color("302a38"))
 		"shop":
 			on.draw_rect(r, Color("4a3826"))
 			for y in 5: on.draw_line(a + Vector2(0, r.size.y / 5.0 * y), a + Vector2(r.size.x, r.size.y / 5.0 * y), Color("3e2e1e"), 3)

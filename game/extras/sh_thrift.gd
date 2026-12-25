@@ -165,6 +165,7 @@ class Sort extends ShJob:
 	func _draw() -> void:
 		if bag.is_empty(): return
 		frame("SORT THE BAGS: %d of %d" % [mini(n + 1, many()), many()], "%s: which pile? %s: stop" % [Controls.key("move"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		for i in 4:
 			var r := box_(i)

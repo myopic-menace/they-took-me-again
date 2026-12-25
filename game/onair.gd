@@ -406,8 +406,7 @@ class Bleep extends Mini:
 		frame("SEVEN SECOND DELAY", "%s bleeps. Get the red words as they cross the light." % Controls.key("use"))
 		var c := area.get_center()
 		var r := Rect2(area.position.x + 20, c.y - 70, 840, 120)
-		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 446)), Color("2a2430")) # the studio
-		for i in 29: draw_rect(Rect2(area.position + Vector2(20 + i * 29, 54), Vector2(12, 446)), Color("302a38"))
+		Looker.room(self, Rect2(area.position + Vector2(16, 54), Vector2(848, 446)), "studio")
 		by.face(self, Rect2(Vector2(area.position.x + 34, c.y + 72), Vector2(136, 136)))
 		by.words(self, Vector2(area.position.x + 184, c.y + 84), 190, 120)
 		var ouch := said_t > 0.0 and by.mood < 0.0
