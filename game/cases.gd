@@ -217,7 +217,7 @@ const TOWN := [
 		"at": "@Reginald", "place": "mall", "hint": "Ask Reginald about the man who bought it.", "talk": [["Norb", "The man who bought this. What was he like?"], ["Reginald", "He explained radios to me for two hours, sir. I hadn't asked."]],
 		"q": ["\"He sounds awful.\"", "\"That's my dad.\"", "\"He sounds AMAZING.\""], "right": 1,
 		"wrong": ["A little, sir. I rather looked forward to it.", "", "He was, sir. But who WAS he?"],
-		"after": [["Reginald", "He said he had a boy at home, with a big head and a bigger brain. He bought it two sizes up."], ["Norb", "...It's always been loose."], ["Reginald", "So you'd grow into it, sir."], ["Norb", "..."], ["Norb", "There's something in my eye. It's FELT."]],
+		"after": [["Reginald", "He said he had a boy at home, with a big head and a bigger brain. He bought it two sizes up."], ["Norb", "...It's always been loose."], ["Reginald", "So you'd grow into it, sir."], ["Norb", "..."], ["Norb", "It was loose in high school. It was loose when I was thirty."], ["Norb", "It's not loose NOW."]],
 		"truth": "It's Dad's hat. He bought it two sizes up, so I'd grow into it.", "end": "There's a second line in the ledger, same day. \"ONE LADIES' HAT, BLUE. WILL COLLECT TOMORROW.\" Nobody ever collected it."},
 
 	{"id": "tenderwar", "from": 4, "title": "The Tender War", "lead": "Two chicken stands. One food court. Nine years of war. And I'm the only man in the county qualified to judge.",
@@ -553,7 +553,7 @@ const TOWN := [
 		"at": "@Clarence", "place": "under", "hint": "Ask Clarence where you just WENT.", "talk": [["Clarence", "Thank you for traveling with us, sir."], ["Norb", "Clarence. Where did we GO?"]],
 		"q": ["\"It's an escape tunnel, for the MAYOR.\"", "\"It goes to the end of the street. And BACK.\"", "\"It runs on a LOOP. In TIME.\""], "right": 1,
 		"wrong": ["He'd have to turn around, sir. He won't do that.", "", "It does feel that way, on Sundays."],
-		"after": [["Clarence", "Ninety feet, sir. The money ran out in 1961."], ["Norb", "And you've been driving it ever SINCE?"], ["Clarence", "Nobody said to stop. And one does like to be on time."], ["Norb", "How many passengers have you HAD?"], ["Clarence", "One, sir. In 1974. She wanted the other direction."],
+		"after": [["Clarence", "Ninety feet, sir. The money ran out in 1961."], ["Norb", "And you've been driving it ever SINCE?"], ["Clarence", "Nobody said to stop. And one does like to be on time."], ["Norb", "How many passengers have you HAD?"], ["Clarence", "One, sir. In 1988. She wanted the other direction."],
 			["Norb", "..."], ["Norb", "One, please. Return."], ["Clarence", "Very good, sir. Where to?"], ["Norb", "...The end of the street."], ["Clarence", "An excellent choice, sir. It's lovely this time of year."]],
 		"truth": "There's a railroad under Pudding Falls. Ninety feet. Never late. Never been anywhere.", "gift": "traintoken", "end": "Clarence punched me a ticket, on my way out. It's good for one ride. It says \"THE OTHER DIRECTION, IF YOU CAN FIND IT.\""},
 
@@ -790,7 +790,7 @@ const TOWN := [
 
 	{"id": "crunch", "from": 2, "title": "The Man Called CrunchDaddy", "lead": "TenderRank's top reviewer. Four hundred reviews. He writes about tenders like they're his own CHILDREN. He's better than me. Nobody's better than me. Who IS he?",
 		"stops": [
-			{"at": "pc", "place": "basement", "hint": "Read his latest review. It's on the computer, in the basement. Bring a tissue.", "talk": [["Norb", "\"There is a moment, just before the bite, when the whole world holds its breath.\""], ["Norb", "\"The tender knows. You know. And then... thunder.\""], ["Norb", "...I'm not crying. It's PAPRIKA."], ["Norb", "He posted it from The Greasy Comet. Eleven minutes ago. He's LOCAL."]]},
+			{"at": "pc", "place": "basement", "hint": "Read his latest review. It's on the computer, in the basement. Bring a tissue.", "talk": [["Norb", "\"There is a moment, just before the bite, when the whole world holds its breath.\""], ["Norb", "\"The tender knows. You know. And then... thunder.\""], ["Norb", "...I read it out to the TOASTER. It popped."], ["Norb", "He posted it from The Greasy Comet. Eleven minutes ago. He's LOCAL."]]},
 			{"at": "@Wanda", "hint": "He eats at The Greasy Comet. Wanda sees everybody. Ask her.", "talk": [["Norb", "I'm looking for a poet, Wanda. He'd be alone. He'd be CHEWING."], ["Wanda", "Back booth. Hood up. Sunglasses. Orders a salad, real loud."], ["Norb", "A SALAD?"], ["Wanda", "Then he whispers \"and the usual\". Then he cries a little. Good tipper."]]},
 			{"at": "dinerbin", "cast": true, "hint": "Somebody ordered a salad, and never ate it. Check the dumpster, behind the diner.", "talk": [["Norb", "Salads. Forty salads. Not one of them's been touched. That's not a diet. That's a COVER STORY."], ["Norb", "And a protein shake. And a parking ticket. For a truck with a SAUCER crossed out on the door."]]}],
 		"at": "@Brad", "hint": "A truck with a saucer crossed out. Go and see Brad. Take a tender. Watch his EYES.", "talk": [["Norb", "Nice day, Brad. Tender?"], ["Brad", "Nah, bro. I'm clean. Chicken, rice, abs."], ["Norb", "It's going cold, Brad. It's losing its THUNDER."], ["Brad", "...Don't."]],

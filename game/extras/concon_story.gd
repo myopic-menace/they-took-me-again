@@ -95,7 +95,7 @@ func _steps() -> Array:
 					return
 				await talk([["Swag Lady", "One bag each. Whatever fits, you keep."], ["Norb", "WHATEVER fits?"], ["Swag Lady", "...You've done this before."], ["Norb", "I've packed a refrigerator, ma'am. I've packed it with the DOOR shut."]])
 				var k := await c.event("tote")
-				await talk([["Swag Lady", "I've never seen the bottom of this table. There's a drawing on it." if k >= 0.9 else "That's a good bag. That's a bag with some give in it."], ["Norb", "Eleven pens. None of them work. That's not a pen, that's a RELATIONSHIP."], [KYLE, "Nice fedora."], ["Norb", "..."], ["Norb", "WHO said that?"]])
+				await talk([["Swag Lady", "I've never seen the bottom of this table. There's a drawing on it." if k >= 0.9 else "That's a good bag. That's a bag with some give in it."], ["Norb", "Thirteen pens. None of them work. That's not a pen, that's a RELATIONSHIP."], [KYLE, "Nice fedora."], ["Norb", "..."], ["Norb", "WHO said that?"]])
 				s.done("cc_toted"),
 			"@Trent": func() -> void:
 				if G.did("cc_toted"): await _bet()
@@ -129,7 +129,7 @@ func _steps() -> Array:
 			await talk([["Norb", "Trent's had his costume since MARCH. I've got till ten o'clock tomorrow, and a coat."], ["Norb", "But they've left everything out. It's a whole hall of bits."], ["Norb", "It isn't stealing. It's a SCAVENGER hunt. I just haven't told anybody."]]),
 		"on": {
 			"cc_cones": func() -> void: await _scrap("cc_got_cone", [["Norb", "A cone. A safety vest. And a CARROT. Somebody's going home without a carrot."]], "Something orange"),
-			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Eleven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
+			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
 			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for ME."],
 				["Norb", "And there's the CURTAIN. Nobody's guarding it."], [null, "rustle"], ["Norb", "..."], ["Norb", "It's a lamp, six chairs, and a blanket. There's a sign. \"TOO LOUD? SIT DOWN. YOU DON'T HAVE TO BE ANYBODY IN HERE.\""],
 				["Norb", "The knight's asleep in the corner. He's got his helmet on his knee. He looks like somebody's UNCLE."], ["Norb", "I kept a LOG on these people."], ["Norb", "I'll sit down. One minute. For the investigation."], [func() -> void:

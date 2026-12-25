@@ -203,7 +203,8 @@ func steps() -> Array:
 				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When WHO goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
 			s.done("sm_told")}},
 
-	{"id": "sm_light", "aside": true, "no_cases": true, "place": "pudding", "back": "circuit", "hour": 23.1, "goal": "Look at Mrs. Hendershot's porch", "sub": "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "at": func() -> String: return "sm_home" if G.did("sm_saw") else "sm_porch", "need": ["sm_proved"],
+	{"id": "sm_light", "aside": true, "no_cases": true, "place": "pudding", "back": "circuit", "hour": 23.1, "goal": "Look at Mrs. Hendershot's porch", "sub": "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "at": func() -> String: return "sm_home" if G.did("sm_saw") else "sm_porch", "need": ["sm_saw", "sm_proved"],
+		"goals": [["sm_saw", "Look at Mrs. Hendershot's porch", "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "sm_porch"], ["sm_proved", "Go home, and shut the door", "Then open it again. That's how SCIENCE is done.", "sm_home"]],
 		"verbs": {"sm_home": "Go in, and come out again"},
 		"cast": func() -> void:
 			if is_instance_valid(bulb): return
@@ -216,10 +217,7 @@ func steps() -> Array:
 					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
 					return
 				await talk([["Norb", "It's on. It's gone eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
-				G.flags["sm_saw"] = true
-				g.ui.goal("Go home, and shut the door", "Then open it again. That's how SCIENCE is done.")
-				s.now["goal"] = "Go home, and shut the door"
-				s.now["sub"] = "Then open it again. That's how SCIENCE is done.",
+				s.done("sm_saw"),
 			"sm_home": _in_and_out},
 		"after": func() -> void:
 			g.lock()

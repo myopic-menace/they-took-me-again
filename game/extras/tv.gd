@@ -491,7 +491,7 @@ func _faced() -> void:
 		await talk([[REX, "Have a poke about, son. The props are in the red one."]])
 		return
 	await talk([["Norb", "The foot in episode nine. It's RUBBER."], [REX, "That's a good foot. That foot got us a second season."], ["Norb", "And the drawer. There's nothing IN it."], [REX, "..."], [REX, "It's a nice drawer, though."],
-		["Norb", "Fourteen seasons. You never found ANYTHING?"], [REX, "I found a man in Utah who'd seen a light. I drove eleven hours. It was a light."], [REX, "So you lower your voice, and you say \"what if\". Nobody can arrest you for a \"what if\"."],
+		["Norb", "Fourteen seasons. You never found ANYTHING?"], [REX, "I found a man in Utah who'd seen a light. I drove fourteen hours. It was a light."], [REX, "So you lower your voice, and you say \"what if\". Nobody can arrest you for a \"what if\"."],
 		["Norb", "I had a BANNER. I was in the FAN CLUB. I was the SECRETARY."], [REX, "There was a fan club?"], ["Norb", "...There were two of us. The other one was the cat."], [PAM, "Places, please! Five minutes!"], [REX, "It's only TELEVISION, son. Go and sit in the chair."]])
 	s.done("tv_faced")
 
