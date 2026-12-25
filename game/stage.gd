@@ -13,6 +13,7 @@ var focus := Vector3.ZERO
 var watch: Node3D # what the camera follows, instead of the player
 var zoom := 11.5
 var want_zoom := 11.5
+var wide := 0.0 # how much more there is to see just now, when he's going fast
 var shake := 0.0
 var _shot: TextureRect
 var _edge: MeshInstance3D
@@ -238,7 +239,8 @@ func _process(dt: float) -> void:
 		_ink.set_shader_parameter("ink", ink)
 		_ink.set_shader_parameter("rain", rain)
 		faces.set_shader_parameter("ink", ink)
-	cam.size = zoom
+	var big := zoom * (1.0 + wide)
+	cam.size = big
 	_shelter(dt)
 	env.background_color = back.darkened(0.8 * indoors)
 	var bg := env.background_color.srgb_to_linear()
@@ -248,7 +250,7 @@ func _process(dt: float) -> void:
 	if shake > 0.0 and Settings.jolts:
 		target += Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * shake * 0.6
 	var b := cam.global_basis
-	var per := zoom / view.size.y # metres to one drawn dot
+	var per := big / view.size.y # metres to one drawn dot
 	var x := target.dot(b.x) / per
 	var y := target.dot(b.y) / per
 	var sx := roundf(x)

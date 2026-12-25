@@ -647,13 +647,22 @@ func hits(p: Vector3, r: float) -> bool:
 				var c := Vector2(clampf(p.x, q.position.x, q.end.x), clampf(p.z, q.position.y, q.end.y))
 				if c.distance_squared_to(Vector2(p.x, p.z)) < r * r:
 					return true
-	for dd in doors:
-		if dd.lock != "" and Vector2(dd.at.x - p.x, dd.at.z - p.z).length() < 0.9:
-			var k: Vector3i = dd.edge
-			var c := Vector2(clampf(p.x, k.x, k.x + 1), k.y) if k.z == 0 else Vector2(k.x, clampf(p.z, k.y, k.y + 1))
-			if c.distance_to(Vector2(p.x, p.z)) < r + 0.05:
-				return true
+	if _doors_in != doors.size():
+		_doors_in = doors.size()
+		_door_at.clear()
+		for dd in doors: _door_at.get_or_add(Vector2i(floori(dd.at.x), floori(dd.at.z)), []).append(dd)
+	for j in range(floori(p.z - 0.9), floori(p.z + 0.9) + 1): # there are a lot of doors in town, and he's only ever at one
+		for i in range(floori(p.x - 0.9), floori(p.x + 0.9) + 1):
+			for dd: Dictionary in _door_at.get(Vector2i(i, j), []):
+				if dd.lock == "" or Vector2(dd.at.x - p.x, dd.at.z - p.z).length() >= 0.9: continue
+				var k: Vector3i = dd.edge
+				var c := Vector2(clampf(p.x, k.x, k.x + 1), k.y) if k.z == 0 else Vector2(k.x, clampf(p.z, k.y, k.y + 1))
+				if c.distance_to(Vector2(p.x, p.z)) < r + 0.05: return true
 	return false
+
+
+var _door_at := {} # Vector2i -> the doors in that square
+var _doors_in := -1
 
 
 ## Moves something round along `step`, sliding on what it meets.
@@ -674,6 +683,26 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 
 
 ## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
+## How he goes himself: as slide does, but when he's caught on a door frame, a post or a corner with room to go by just to
+## the side, he's helped along that way. Straight at a wall, or at something wide, he still stops.
+const ELBOW := 0.36
+func round_off(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
+	var to := slide(p, step, r)
+	var far := step.length()
+	if far < 0.0001 or (to - p).dot(step) > 0.3 * far * far or hits(p, r): return to
+	var way := step / far
+	var side := way.cross(Vector3.UP)
+	var shut := [false, false]
+	for i in range(1, 7):
+		var by := ELBOW * i / 6.0
+		for k in 2:
+			if shut[k]: continue
+			var q := p + side * (by if k == 0 else -by)
+			if hits(q, r): shut[k] = true
+			elif not hits(q + way * 0.18, r) and not hits(q + way * 0.36, r) and not hits(q + way * 0.6, r): return p.move_toward(q, far)
+	return to
+
+
 func _mark_paths(near := Rect2i()) -> void:
 	if filling: return # once, when everything is in
 	_pockets.clear()

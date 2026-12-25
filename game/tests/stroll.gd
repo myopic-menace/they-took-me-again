@@ -78,6 +78,7 @@ func _ready() -> void:
 	await door()
 	await street()
 	await party()
+	await early()
 	print("STROLL PASSED" if bad == 0 else "STROLL FAILED: %d" % bad)
 	Game.leave(0 if bad == 0 else 1)
 
@@ -132,6 +133,44 @@ func door() -> void:
 		g.place.drop("Dot")
 		if tried == 4: break
 	check(tried > 0, "there are doors to try")
+
+
+## The button a step too soon: it's kept for a moment, and then forgotten.
+func early() -> void:
+	await jump("after")
+	await g.go("basement", "stairs" if g.get_place("basement").spots.has("stairs") else g.get_place("basement").spots.keys()[0])
+	await g.ui.fade(0.0, 0.0)
+	await read_on()
+	for late: bool in [false, true]:
+		await read_on()
+		g._pressed = 0.0
+		g.norb.speed = 2.0
+		var none := g.place.nearest_free(g.norb.position)
+		for i in 400: # somewhere there's nothing to use
+			none = g.place.nearest_free(Vector3(randf() * g.place.w, 0, randf() * g.place.d))
+			g.norb.position = none
+			g._about_for = 0
+			g._look_about()
+			if g._nearest() == "": break
+		await frames(2)
+		if g.near != "": continue
+		g.norb.speed = 2.0
+		var e := InputEventAction.new()
+		e.action = "g_use"
+		e.pressed = true
+		g._unhandled_input(e)
+		check(g._pressed > 0.1, "a press with nothing there yet is kept")
+		if late: await frames(20)
+		beside_now("fridge" if g.place.things.has("fridge") else "pc")
+		await frames(2)
+		check(g.tied() != late, "and it's %s" % ("forgotten in the end" if late else "used the moment he's there"))
+	await read_on()
+
+
+func beside_now(id: String) -> void:
+	g.norb.position = g.place.nearest_free(g.place.things[id].at + Vector3(0, 0, 0.9))
+	g.norb.face_to(g.place.things[id].at)
+	g._about_for = 0
 
 
 ## Two minutes in the middle of the street, with everybody out.

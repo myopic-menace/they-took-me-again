@@ -22,7 +22,8 @@ const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. T
 	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see THEM. And they can see that I've SEEN them."]]
 const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a CHAIR.", "Ride the bicycle three miles."]}
 const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
-	"A bicycle's the only thing on the road that runs on LUNCH.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
+	"A bicycle's the only thing on the road that runs on LUNCH.",
+	"If you look at a pothole, you ride into it. So I look at everything EXCEPT the potholes.", "A doorway's three feet wide. A person's half that. Nobody will say who the other half is FOR.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
 const CASES := [
 	{"id": CASE, "from": 2, "sticker": "locked", "tell": 3, "post": ["BICYCLE FOUND IN HEDGE", "Hedge will not be charged", "A bicycle reported stolen twenty five years ago has turned up next to the place it was left. \"We never stopped looking,\" said the Sheriff, who was then asked when he had started. The file has been closed. It was in crayon."],
 		"title": "The Bicycle Job", "lead": "Somebody took my bicycle, twenty five years ago. The Sheriff's finally got to it. I was next in the PILE.",
@@ -74,6 +75,8 @@ static var node: Node3D
 static var _lead := Vector3.ZERO
 static var _bump := 0.0 # till anybody says anything about it again
 static var _held := 0.0 # how long something's been in the way
+static var _by: Array = [] # see _around
+static var _side := 0.0 # which side he's going round something on
 static var _carry := "" # the place he was riding in, when he set off down the road to another
 static var _carry_t := 0.0
 static var _resume := false
@@ -216,6 +219,7 @@ static func get_on(g: Game) -> void:
 	_held = 0.0
 	_bump = 1.5
 	_lead = Vector3.ZERO
+	_side = 0.0
 	g.near = ""
 	g.route = PackedVector3Array()
 	g.norb.sneaking = false
@@ -359,6 +363,48 @@ static func _room(p: Place, at: Vector3, h: float) -> bool:
 	return not p.hits(at, 0.3) and not p.hits(at + _fwd(h) * 0.6, 0.12)
 
 
+## Which way to point it, for where he's pushing. If there's a lamp post or a parked car coming up, he leans a bit to the
+## side it's quicker to go by on, and keeps to that side till he's past. A wall's a wall.
+static func _steer(p: Place, at: Vector3, to: float) -> float:
+	var see := 0.6 + speed * 0.32
+	if _way_clear(p, at, to, see):
+		_side = 0.0
+		return to
+	for a: float in [0.14, 0.28, 0.44, 0.62]:
+		for s: float in [_side] if _side != 0.0 else [1.0, -1.0]:
+			if _way_clear(p, at, to + a * s, see):
+				_side = s
+				return to + a * s
+	_side = 0.0
+	return to
+
+
+static func _way_clear(p: Place, at: Vector3, h: float, far: float) -> bool:
+	var n := ceili(far / 0.4)
+	for i in n:
+		var q := at + _fwd(h) * far * (i + 1) / n
+		if p.hits(q, 0.32): return false
+		for o: Array in _by:
+			var a: Vector3 = o[0] - q
+			if a.length_squared() < o[1] * o[1] and a.length_squared() < (o[0] - at).length_squared(): return false # nearer to it than he is now
+	return true
+
+
+## Whoever's close by, and the cars: [where, how far off to stay], and a car's three of those in a row.
+static func _around(g: Game) -> void:
+	_by.clear()
+	var me := g.norb.position
+	var all: Array = g.place.folk.values()
+	for c: Dictionary in g.life.crew: if c.get("p") not in all: all.append(c.get("p"))
+	for q: Variant in all:
+		if is_instance_valid(q) and q is Person and q != g.norb and q.visible and q.position.distance_squared_to(me) < 25.0: _by.append([q.position * Vector3(1, 0, 1), 1.0])
+	for c: Dictionary in g.life.cars:
+		var m: Variant = c.get("n")
+		if not is_instance_valid(m) or (m as Node3D).position.distance_squared_to(me) > 60.0: continue
+		var at: Vector3 = (m as Node3D).position * Vector3(1, 0, 1)
+		for k: float in [-1.4, 0.0, 1.4]: _by.append([at + (m as Node3D).basis.z * k, 1.45])
+
+
 static func ride(g: Game, dt: float, run: bool) -> void:
 	var n := g.norb
 	var p := g.place
@@ -390,7 +436,11 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var top := (FAST if run else TOP) * Treats.tires() * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
 	var turned := 0.0
 	if dir != Vector3.ZERO:
-		var off := angle_difference(head, atan2(dir.x, dir.z))
+		var to_ := atan2(dir.x, dir.z)
+		if speed > 2.0 and absf(angle_difference(head, to_)) < 0.8:
+			_around(g)
+			to_ = _steer(p, n.position, to_)
+		var off := angle_difference(head, to_)
 		var rate := lerpf(9.0, 3.3, clampf(speed / TOP, 0.0, 1.0)) * (0.7 if wet else 1.0)
 		var sharp := absf(off) > 1.9 and speed > 2.5 # round he goes: not till he's slowed down
 		if sharp:
@@ -477,8 +527,10 @@ static func _folk(g: Game, dt: float) -> void:
 		if far > 4.0 or far < 0.01 or speed < 1.0: continue
 		var ahead := off.normalized().dot(_fwd(head)) > 0.75
 		if far < 0.95:
-			n.position = g.place.slide(n.position, -off.normalized() * dt * 4.0)
-			speed = minf(speed, 2.4)
+			var by := _fwd(head).cross(Vector3.UP) # to the side he's on already, and not back the way he came
+			if by.dot(off) > 0.0: by = -by
+			n.position = g.place.slide(n.position, (by - off.normalized() * (0.3 if ahead else 1.0)) * dt * 3.0)
+			speed = minf(speed, 3.0 if ahead else 5.0)
 		if ahead and far < 2.8 and speed > 3.0 and _bump <= 0.0:
 			_bump = 9.0
 			ring_only()

@@ -43,6 +43,12 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
           grep -q "STROLL PASSED" stroll.log && ! grep -q "SCRIPT ERROR" stroll.log
+      - name: He doesn't catch on door frames, on foot or by bicycle, and gets what he walks up to
+        run: |
+          for a in "--only=basement,pudding,lake,ws_dogs" --bike --pick; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- $a > snag$a.log 2>&1 & done
+          wait
+          grep -h "SNAG\|BIKE\|PICK\|WRONG" snag*.log
+          [ "$(cat snag*.log | grep -c '^SNAG PASSED$')" = 3 ] && ! grep -q "SCRIPT ERROR" snag*.log
       - name: Every page on Norb's computer, read a push at a time
         if: matrix.part == 1
         run: |
