@@ -48,6 +48,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Parks.has_(p, "
 
 static func note() -> Dictionary:
 	if has("quack"): return {"hint": "%s's on for noon. Get in the reeds at the duck pond, in Pocket Park." % sub().quack, "at": "sd_ducks_reeds"}
+	if G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0): return {"hint": "It's got to be somebody who can quack, and keep a SECRET. There's nothing Mom can't DO. I'll ask at HOME.", "at": "@Mom"}
 	return {"hint": ["Find somebody who can quack, and keep a SECRET.", "Somebody ELSE must be able to quack.", "Nobody can quack. I haven't asked MOM. There's nothing Mom can't DO."][mini(asked().size(), 2)]}
 
 
@@ -185,6 +186,7 @@ static func _letter(s: Story) -> void:
 	p.drop(KEEPER + OUT)
 	_rake(p, true)
 	Sides.begin(g, SIDE.id)
+	sub()["t"] = G.seconds
 	g.loose()
 
 

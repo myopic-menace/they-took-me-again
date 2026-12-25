@@ -22,7 +22,7 @@ const FACTS := ["Your teeth are the only bones you're allowed to SHOW people. Th
 class Teeth:
 	const INFO := {"name": "Open Wide", "sign": "OPEN WIDE", "wide": 5.0, "who": "Loretta", "hours": [8, 17, "\"IT WON'T HURT TO ASK.\""], "stands": [7.4, 4.0, 0],
 		"wall": "a8d0c8", "brick": 9, "trim": "3a7a8a", "floor": "d0d4cc", "floor_p": 5, "paint": "e8f0e8", "light": "f4fffa", "roof": "5a6a6a",
-		"back": ["AAH", 2, ["There's somebody humming in there. And a little motor, humming the same TUNE.", "Somebody in there said \"aah\". Somebody else said \"mm-hm\". That's a whole CONVERSATION.", "I'm not going in there. I haven't got an appointment. I've made very SURE I haven't got an appointment."]],
+		"back": ["AAH", 2, ["There's somebody humming in there. And a little motor, humming the same TUNE.", "Somebody in there said \"aah\". Somebody else said \"mm-hm\". That's a whole CONVERSATION.", "I'm not going in there. I don't have an appointment. I've made very SURE I don't have an appointment."]],
 		"shut": "Shut. The tooth in the window's still smiling. It's got nowhere else to BE.", "poor": "That's $%d more, sweetie.", "verbs": {"sv_brushes": "Take the free toothbrush", "sv_dnmags": "Read a magazine", "sv_dntank": "Look at the fish", "sv_dntooth": "Look at the big tooth"}}
 	const HELLO := [["Loretta", "Open Wide!"], ["Norb", "..."], ["Loretta", "That's the name, sweetie. You can close it."], ["Norb", "I'm only here to LOOK."], ["Loretta", "That's what he says, too. Have you got an appointment?"], ["Norb", "No. And please write down that I WALKED in."], ["Loretta", "Take a toothbrush. They're free. One a day."]]
 	const TALK := [
@@ -119,7 +119,7 @@ class Ink_:
 		["eye", "An eye", "It's an eye. It's on my wrist. I've finally got somebody watching my BACK. If I hold it right.", [["Mom", "Norbert. What's that on your arm?"], ["Norb", "It SEES, Mother."], ["Mom", "Can it see your laundry?"], ["Norb", "...It's looking the other way."]]],
 		["tender", "A chicken tender", "It's a chicken tender. It's life size. I've already tried to pick it UP.", [["Mom", "Oh, hon. Is that a banana?"], ["Norb", "It's a TENDER."], ["Mom", "It's very well done, sweetie."], ["Norb", "It's GOLDEN, Mother. It's not well done."]]],
 		["saucer", "A flying saucer", "A saucer. On my left arm. They'll see it coming in to land. They'll know I'm a REGULAR.", [["Mom", "That's nice. Is it a hat?"], ["Norb", "It's a SAUCER."], ["Mom", "Well, it'd make a lovely hat."], ["Norb", "...I can't unsee that."]]],
-		["cat", "A small cat", "It's a cat, sitting down. It didn't ask to be here. It's settled in ANYWAY.", [["Mom", "Oh! Who's THAT?"], ["Norb", "He hasn't got a name. He's only here till tomorrow."], ["Mom", "That's what you said about the last three, hon."]]],
+		["cat", "A small cat", "It's a cat, sitting down. It didn't ask to be here. It's settled in ANYWAY.", [["Mom", "Oh! Who's THAT?"], ["Norb", "He doesn't have a name. He's only here till tomorrow."], ["Mom", "That's what you said about the last three, hon."]]],
 		["mom", "\"MOM\", in a heart", "It says \"MOM\". It's got a heart round it. It was the only one left. It WASN'T. I'm just saying it was.", [["Mom", "Norbert. What does that say?"], ["Norb", "It's an ABBREVIATION."], ["Mom", "What's it short for?"], ["Norb", "...\"Mother.\""], ["Mom", "Come here, you."]]],
 		["string", "Red string", "It goes around my whole arm. It's a piece of red string. I'm CONNECTED.", [["Mom", "Is that so you'll remember something?"], ["Norb", "It's so I'll remember EVERYTHING."], ["Mom", "Did you remember the milk?"], ["Norb", "It's a very LONG string, Mother."]]]]
 
@@ -200,7 +200,7 @@ class Cars:
 		["The brown one", "\"It's never been in the rain.\"", "\"It's had one owner.\"", "\"The radio works.\"", "There's a tide mark on the DOOR. There's a very small boat in the glove box."],
 		["The long one", "\"It was a doctor's.\"", "\"You could sleep in it.\"", "\"It starts first time.\"", "It says \"HOT DOGS\" on the side. Under the paint. In very big letters."],
 		["The green one", "\"Those are the original tires.\"", "\"It turns left.\"", "\"It's good on gas.\"", "They're four different SIZES. One of them's off a cart."],
-		["The quiet one", "\"It's an electric.\"", "\"You won't hear it coming.\"", "\"It's cheap to run.\"", "It hasn't got an engine. It's only quiet because there's nothing in it to make a NOISE."],
+		["The quiet one", "\"It's an electric.\"", "\"You won't hear it coming.\"", "\"It's cheap to run.\"", "It doesn't have an engine. It's only quiet because there's nothing in it to make a NOISE."],
 		["The red one", "\"It's a convertible.\"", "\"The seats are leather.\"", "\"It's been in a parade.\"", "I can see SAW marks. Somebody made that decision themselves."],
 		["The one with a hat on it", "\"That's a roof rack.\"", "\"It's got a full tank.\"", "\"A lady only drove it on Sundays.\"", "It's a SOMBRERO. It's been varnished on."],
 		["The little one", "\"It seats five.\"", "\"It's easy to park.\"", "\"It comes with the mop.\"", "It seats two, if they've already met."],
@@ -274,7 +274,7 @@ class Wash:
 	const INFO := {"name": "Suds", "sign": "SUDS", "wide": 3.0, "px": 0.44, "who": "Dunk", "hours": [7, 22, "\"IF IT ROLLS, WE'LL WASH IT.\""], "stands": [4.4, 7.4, 0], "hours_at": 5.1, "yard": true, "size": [10, 5],
 		"wall": "7ac8d0", "brick": 9, "trim": "2a6a9a", "roof": "e8f0f0", "glow": "c0f0ff", "doors": [[1, 5, 0, "sv_cwin", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "IN", "says": ["It's dark in there, and it's DRIPPING. It's the only cave with a price list.", "It uses four hundred gallons a car. The town's water bill hasn't gone up ONCE. I've read the minutes."]}], [7, 5, 0, "sv_cwout", {"style": "shutter", "wide": 2, "c": "3a8ab0", "t": "OUT", "says": ["\"OUT.\" I've seen cars come out. I've never seen the same car go IN. I'd need to be here all day. I might be.", "There's steam coming from under it. It smells like lemons that have never met a lemon."]}]],
 		"verbs": {"sv_onfoot": "Go through it, on foot: $1", "sv_vac": "Look at the vacuum", "sv_pines": "Smell the paper trees"}}
-	const HELLO := [["Dunk", "Pull forward. Little more. Little more. Stop. ...Where's your car?"], ["Norb", "I haven't GOT one."], ["Dunk", "Huh. You came in real straight."], ["Norb", "Can people go through it?"], ["Dunk", "Sign says, \"If it rolls.\""], ["Norb", "I can ROLL."], ["Dunk", "...A dollar. Keep your arms in. Don't tell the brushes you're ticklish."]]
+	const HELLO := [["Dunk", "Pull forward. Little more. Little more. Stop. ...Where's your car?"], ["Norb", "I don't HAVE one."], ["Dunk", "Huh. You came in real straight."], ["Norb", "Can people go through it?"], ["Dunk", "Sign says, \"If it rolls.\""], ["Norb", "I can ROLL."], ["Dunk", "...A dollar. Keep your arms in. Don't tell the brushes you're ticklish."]]
 	const TALK := [
 		[["Dunk", "Folks think it's the soap. It's not the soap. It's the waiting."], ["Norb", "That's what they say about BRISKET."]],
 		[["Norb", "What's the strangest thing you ever washed?"], ["Dunk", "A cow. She was on a trailer. She came out, looked at me, and got back in line."]],

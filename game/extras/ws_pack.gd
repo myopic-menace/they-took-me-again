@@ -15,7 +15,7 @@ const TAILS := ["LAW", "WAR", "SNACKS", "BONES"] # what each of them cares about
 const HUES := ["ffb870", "ff9ad0", "c8a080", "a8c0ff"]
 ## Who's raised it, what it is, then what carrying it does to each tail and what's said, then the same for not.
 const MOTIONS := [
-	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole LIFE.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It hasn't got blood. It's got LINT."],
+	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole LIFE.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It doesn't have blood. It's got LINT."],
 	["Gravy", "That everything is food until proven otherwise.", [-1, 0, 2, -1], "I've already eaten the paper it was written on.", [1, 0, -2, 1], "Even the couch? ...Even the corner of the couch?"],
 	["Mr. Business", "That a buried bone earns interest.", [0, 0, -1, 2], "In spring you'll dig up a bone and a QUARTER.", [0, 1, 1, -2], "Then what's in the ground is just... in the ground. I need to sit."],
 	["Buddy", "That \"sit\" means sit. Not \"nearly\".", [2, -1, -1, 0], "It's a hard law. It's a very low law.", [-2, 1, 1, 0], "Then we're all just... hovering."],

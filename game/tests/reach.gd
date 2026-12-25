@@ -26,11 +26,14 @@ func by_arrow(p, from: Vector3, id: String) -> String:
 func go():
 	await process_frame
 	var named := RegEx.create_from_string("Sound\\.play\\(\"(\\w+)\"\\s*[,)]")
+	var beat := RegEx.create_from_string("\\[null, \"(\\w+)\"\\]")
 	for dir in ["res://", "res://extras/"]: # a sound that isn't there makes no noise about it
 		for f in DirAccess.get_files_at(dir):
 			if f.ends_with(".gd"):
 				for m in named.search_all(FileAccess.get_file_as_string(dir + f)):
 					if not ResourceLoader.exists("res://sounds/%s.ogg" % m.get_string(1)): print(f, " plays a sound that isn't there: ", m.get_string(1)); failed = true
+				for m in beat.search_all(FileAccess.get_file_as_string(dir + f)): # nor is one in the middle of what they're saying
+					if not ResourceLoader.exists("res://sounds/%s.ogg" % m.get_string(1)): print(f, " has a sound that isn't there: ", m.get_string(1)); failed = true
 	var asked := RegEx.create_from_string("(table|lists)\\(\"([A-Z_]+)\"")
 	var kinds := {} # a name that's collected from every file in extras: is it a table in there, or a list?
 	for dir in ["res://", "res://extras/"]:

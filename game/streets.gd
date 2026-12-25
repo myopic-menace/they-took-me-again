@@ -103,7 +103,7 @@ const SIGNS := {
 	"p": ["\"PICKLE STREET.\" I can't walk down it without getting hungry. I can't walk down ANYTHING without getting hungry.", "It used to be Cucumber Street. They left it too LONG."],
 	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
 	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
-	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. That's not a sale. That's a UNIFORM."],
+	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. Either there was a sale, or there was a MEETING."],
 	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
 	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],

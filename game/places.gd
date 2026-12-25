@@ -53,7 +53,7 @@ static func make(which: String) -> Place:
 
 ## In the driveway, unless she's out in it. A mission that needed it gone gives it back this way.
 static func moms_car(p: Place) -> void:
-	if not p.things.has("momcar"): p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Buick. There are 214 miles on it. She bought it in '91."))
+	if not p.things.has("momcar"): p.put("car", 21.6, 31.6, 0, {"c": "7a8a6a", "t": "BARB 1"}, u("momcar", "Mom's car", "Mom's Burdick. There are 214 miles on it. She bought it in '91."))
 
 
 static func u(id: String, name_: String, look := "", more := {}) -> Dictionary:

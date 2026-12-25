@@ -11,14 +11,14 @@ extends RefCounted
 
 const FACTS := ["There's a math problem about getting a couch around a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
 	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she WON.", "Eggs go on top. That isn't a rule. That's GRAVITY.",
-	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I haven't got a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
+	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I don't have a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
 	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], "You can't tie a knot in anything with more than three dimensions. It's been PROVED. That's where I'm keeping my cables.", "There's more of a lawn under the ground than on top of it. We're only seeing its HAIR.",
 	["pudding", "That wall's got a wall under it. They ALL have."]]
 const KINDS := ["couch", "bag", "wash", "mow", "knot"]
 const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash", "mow": "Something to mow", "knot": "Something to undo"}
 const WAIT := 150.0 # seconds of play before there's another slip where the last one was
 const NEWS := {"odd": {"when": ["card", 6], "in": "pudding", "thing": "od_board", "after": ["shop", "book"], "say": ["Odd jobs", "I put a card up outside the Gulp 'n' Go. \"ODD JOBS. ODD IS FINE.\" Somebody's put a slip under it."], "c": "9ad07a"}}
-const MEDALS := {"od_all": ["Self-Employed", "Every couch, bag, wall, lawn and knot. He hasn't got a boss. He's got a TOWN.", "Do every odd job on the board."],
+const MEDALS := {"od_all": ["Self-Employed", "Every couch, bag, wall, lawn and knot. He doesn't have a boss. He's got a TOWN.", "Do every odd job on the board."],
 	"od_best": ["Odd Is Fine", "Three stars on the lot. He's put it on the card.", "Do every odd job on the board as well as it can be done."]}
 const HATS := [["od_bag", "The Sack Cap", "It's a paper bag. I folded it. It's got a BRIM. It says \"THANK YOU\" on the inside, to me.", "won"]]
 
@@ -52,7 +52,7 @@ const JOBS := {
 		[["Regular Steve", "I've got a list. It says \"groceries\"."], ["Norb", "That's eight cans of BEANS."], ["Regular Steve", "Is it more than eight? I can put one in the car for next time."]],
 		[["Regular Steve", "Thank you. I'll carry it in the arms that I have."]]],
 	"b_ida": ["bag", "Mrs. Hendershot", "GROCERIES. TWO BAGS OF CAT LITTER. NO REMARKS.", {"list": ["litter", "litter", "peach", "peach", "peach", "peach", "cake", "milk", "jar", "jar", "eggs"]},
-		[["Mrs. Hendershot", "Not one word, Norbert."], ["Norb", "You haven't GOT a cat."], ["Mrs. Hendershot", "That was five words."]],
+		[["Mrs. Hendershot", "Not one word, Norbert."], ["Norb", "You don't HAVE a cat."], ["Mrs. Hendershot", "That was five words."]],
 		[["Mrs. Hendershot", "It's for the driveway. It's the best thing there is, for ice."], ["Norb", "There hasn't BEEN any ice."], ["Mrs. Hendershot", "You see? It's very good."]]],
 	"b_gus": ["bag", "Gus", "EGGS. DON'T TELL THE HENS.", {"list": ["eggs", "eggs", "eggs", "eggs", "eggs", "milk", "milk", "melon", "bread", "bread", "noodle"]},
 		[["Norb", "You've got CHICKENS, Gus. You've got about thirty."], ["Gus", "They're having a week off."], ["Norb", "And the milk?"], ["Gus", "I don't like to ask twice in one day."]],

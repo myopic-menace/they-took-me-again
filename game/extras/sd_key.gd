@@ -9,13 +9,13 @@ extends RefCounted
 
 const SIDE := {"id": "sd_key", "any_door": true, "n": 9, "title": "The Key To The City", "sticker": "locked",
 	"lead": "It was in the FOUNTAIN. It's got a tag on it. \"KEY TO THE CITY.\" Anybody could've had the whole CITY. I'm going to find out what it opens.",
-	"truth": "It never opened a thing. It winds the clock. And there's one man in town who knows what time it is, and it's ME."}
+	"truth": "It never opened a thing. It winds the clock. He threw in the KEY, and went home with the dime, and he laughed all the way."}
 const FACTS := ["For nine years, City Hall was twenty minutes from LUNCH. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no AGENDA.",
 	"A key's only a very short map, of ONE thing."]
 const TURNS := 12
 const HIM := "Ansel, at City Hall" # the shop sends its own one home when nobody's near
 const WINDS := ["It won't go in. It's too BIG. This is a key for a door you'd have to walk UP to.", "It went in a bit, and stopped. I said \"sorry\". I don't know who TO.", "No. That's one lock I can cross off. It's a big TOWN.",
-	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right SHAPE. It's like trying to post a trumpet."]
+	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right SHAPE. It's like trying to mail a trumpet."]
 const ROBERTA := [["Roberta", "Folks have started looking up, on the way in."], ["Norb", "And?"], ["Roberta", "Now they know how long they've been waiting. I've had four complaints."], ["Norb", "...I'm sorry."], ["Roberta", "Don't be. I've been here since before it stopped. It's nice to know when it's five."]]
 const BACK := [
 	[["Ansel", "I go by on a Sunday, and I look up. And then I look at my watch."], ["Norb", "You don't WEAR a watch."], ["Ansel", "No. I like to do the arm."]],
@@ -38,7 +38,7 @@ static func note() -> Dictionary:
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
 	var shop := "Ask at the clock shop, About Time. It's downtown."
 	if sub().has("peg"): return {"hint": "It goes on a peg, in the wall at City Hall. I gave it half a turn, and something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= enough(): return {"hint": "It isn't for a lock at all. There's a square HOLE in the end. Something goes into IT. And the tag says TURNS. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
+	if tries() >= enough(): return {"hint": "It isn't for a lock at all. It goes over a square PEG. The one I found was for the SPRINKLERS. And the tag says TURNS. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
 	if tries() >= 2: return {"hint": "%d locks, and it's not for any of them. And it's got no TEETH. What's a key with no teeth FOR? There's more on the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
 	return {"hint": "It's the key to the CITY. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
 
@@ -47,7 +47,7 @@ static func got() -> Array:
 	var l: Array = []
 	if tries() > 0: l.append("%s it doesn't open: %d." % ["A door" if tries() == 1 else "Doors", tries()])
 	if tries() >= 2: l.append("The tag: \"KEY TO THE CITY. TWELVE TURNS. NOT THIRTEEN.\"")
-	if tries() >= enough(): l.append("It's got a square hole in the end, and no teeth.")
+	if tries() >= enough(): l.append("It's got a square hole in the end. It goes over a PEG. There was one by somebody's step, and that's the sprinklers.")
 	if sub().has("peg"): l.append("It fits a peg in the wall at City Hall.")
 	if sub().has("told"): l.append("It's for the clock. Ansel's father wound it, every Sunday for forty-four years. Nobody knew where the key went.")
 	return l
@@ -83,7 +83,7 @@ static func use(s: Story, id: String) -> bool:
 		elif sub().has("told"): await _wind(s)
 		elif sub().has("peg"): g.bark("I'm not turning that any further till I know what it's ATTACHED to.")
 		else:
-			await g.talk([["Norb", "There's a little door in the wall. There's a PEG in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE."]])
+			await g.talk([["Norb", "There's a little door in the wall. There's a PEG in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE." if tries() < enough() else "A square peg. I know what THOSE do. I'm going to stand well BACK."]])
 			Sound.play("clunk")
 			await g.talk([["Norb", "It FITS! It TURNS! It..."], ["Norb", "Something went CLUNK. It was a long way UP."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that WAS."]])
 			sub()["peg"] = 1
@@ -100,11 +100,54 @@ static func door(s: Story, at: String) -> bool:
 	sub().tried[at] = 1
 	var n := tries()
 	Sound.play("locked")
-	await s.g.talk([["Norb", WINDS[(n - 1) % WINDS.size()]]] + ([["Norb", "Hold on. It's got no TEETH. And there's something on the back of the tag."], ["Norb", "\"TWELVE TURNS. NOT THIRTEEN.\" ...What happens at THIRTEEN?"]] if n == 2 else [["Norb", "And look at the END of it. There's a hole. A SQUARE one."], ["Norb", "This doesn't go into something. Something goes into IT."]] if n == enough() else []))
+	await s.g.talk([["Norb", WINDS[(n - 1) % WINDS.size()]]] + ([["Norb", "Hold on. It's got no TEETH. And there's something on the back of the tag."], ["Norb", "\"TWELVE TURNS. NOT THIRTEEN.\" ...What happens at THIRTEEN?"]] if n == 2 else []))
+	if n == enough(): await _sprinkle(s.g)
 	sub()["t"] = G.seconds
-	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It's got a square hole in the end. It isn't for a lock.")
+	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It goes over a square PEG. That one was the sprinklers. There's got to be one for the CITY.")
 	G.save()
 	return true
+
+
+## There's a peg by the step. It's square, and so's the hole in the end of the key.
+static func _sprinkle(g: Game) -> void:
+	g.lock()
+	await g.talk([["Norb", "And now something's sticking in my LEG."], ["Norb", "It's a little brass peg, by the step. It's SQUARE. It doesn't seem to be holding anything up."]])
+	var l := ["Try the door again, HARDER", "Step over it, politely", "Look at the END of the key"]
+	while true:
+		var i := await g.ask(l)
+		if g.robot: i = l.size() - 1
+		g.hush()
+		if i == l.size() - 1: break
+		if (l[i] as String).begins_with("Try"): await g.talk([["Norb", "I gave it everything I've got. Something went CRACK."], ["Norb", "It was ME."]])
+		else: await g.talk([["Norb", "I've stepped over it. ...I've stepped BACK over it."], ["Norb", "I can't leave it. It's looking at me."]])
+		l.remove_at(i)
+	await g.talk([["Norb", "There's a hole in the end of the key. It's SQUARE."], ["Norb", "It FITS! It TURNS! It's..."]])
+	Sound.play("splash", -4.0)
+	await _spray(g)
+	await g.talk([["Norb", "..."], ["Norb", "It's the SPRINKLERS."], ["Norb", "So it doesn't go into something. Something goes into IT. And that was half of ONE turn."], ["Norb", "What does TWELVE do?"]])
+	g.loose()
+
+
+static func _spray(g: Game) -> void:
+	var at := g.norb.position
+	var drops: Array[Node3D] = []
+	for i in 44:
+		var d := Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.075, 0.1, 0.075), Color("a8dcf4"), 0, 0.3).done())
+		d.visible = false
+		g.place.add_child(d)
+		drops.append(d)
+	g.norb.pose = "cower"
+	for f in 54:
+		for i in drops.size():
+			var t := f / 30.0 - i * 0.022
+			if t < 0.0: continue
+			var a := i * 2.4
+			var k := fmod(t, 0.8)
+			drops[i].visible = true
+			drops[i].position = at + Vector3(cos(a), 0, sin(a)) * lerpf(1.9, 0.2, k / 0.8) + Vector3(0, 0.1 + 6.4 * k - 6.6 * k * k, 0)
+		await g.wait(1.0 / 30.0)
+	for d in drops: d.queue_free()
+	g.norb.pose = "stand"
 
 
 # ================================================================ Ansel

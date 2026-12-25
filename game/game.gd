@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.61.0"
+const VERSION := "0.62.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -771,6 +771,8 @@ func say(who: String, text: String, alias := "") -> void:
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
 		p.talking = 0.2 + text.length() / ui.speed
+		p.act = Person.acting(text)
+	_heed(p)
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
@@ -781,6 +783,15 @@ func say(who: String, text: String, alias := "") -> void:
 		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
+		p.act = ""
+	_heed(null)
+
+
+## Everybody close by looks at whoever's talking.
+func _heed(p: Person) -> void:
+	if place == null: return
+	for q: Variant in [norb] + place.folk.values():
+		if is_instance_valid(q) and q is Person: q.heed = p if p and q != p and q.position.distance_to(p.position) < 6.0 else null
 
 
 ## Several lines in a row: [who, words], [who, words]...

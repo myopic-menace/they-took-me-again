@@ -333,7 +333,7 @@ static func use(s: Story, id: String) -> bool:
 				await g.talk([["Norb", "Milk."], ["Norb", "He stood in a line for it for a very long TIME."]])
 				if await g.ask(["Buy it for Dad ($2)", "(Leave it)"]) == 0: _buy(g, ["milk", "A carton of milk", 2, 0, "Dad", "There's no LINE. I just picked it up. It took FOUR SECONDS."])
 		"up_massage":
-			if not Purse.spend(1): g.bark("It's a dollar. I haven't GOT a dollar. I'll just stand next to it.")
+			if not Purse.spend(1): g.bark("It's a dollar. I don't HAVE a dollar. I'll just stand next to it.")
 			else:
 				g.lock()
 				Sound.play("hum")
@@ -451,7 +451,7 @@ static func left() -> Array: return [["Presents for people", presents(), THANKS.
 
 static func _take_cart(g: Game, id: String) -> void:
 	if pushing:
-		g.bark("I can only drive ONE. I haven't got the license for TWO.")
+		g.bark("I can only drive ONE. I don't have the license for TWO.")
 		return
 	sub("strays").erase(id.trim_prefix("up_cart"))
 	put("out", 1)

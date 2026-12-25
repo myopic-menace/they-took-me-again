@@ -136,7 +136,7 @@ func steps() -> Array:
 			await talk([["Mr. Batterby", "Three PERFECT crumbs, my boy! Not good. Not nice. Perfect! I've had men in here for a WEEK."]])
 			return
 		await talk([["Norb", "Three crumbs. Here."], ["Mr. Batterby", "Let me get my glass."], [null, "cluck"], ["Mr. Batterby", "She says they're... I say they're PERFECT."], ["Norb", "Who's SHE?"], ["Mr. Batterby", "The glass. ...Oh. Oh, MY. No cracks. No flat bits. You've done this before."], ["Norb", "Nine thousand tenders. No napkins."],
-			["Some Kid", "I'm staying here. I live here now. This is Breadman. He's in charge."], ["Mr. Batterby", "He'll be fine. His mother's coming at four. She's bringing jam."], ["Norb", "That's two down. They're going one by ONE. I've seen this FILM."]])
+			["Some Kid", "I'm staying here. I live here now. This is Breadman. He's in charge."], ["Mr. Batterby", "He'll be fine. His mother's coming at four. She's bringing jam."], ["Norb", "That's two down. They're going one by ONE. I've seen this MOVIE."]])
 		s.done("gt_perfect")
 	on_drifts["@Some Kid"] = func() -> void: await talk([["Some Kid", "It's SNOWING! It's snowing BREAD!"], ["Norb", "Don't eat the yellow... no. It's all yellow. Go ahead."]])
 	return [
@@ -206,7 +206,7 @@ func steps() -> Array:
 				g.stage.want_zoom = Game.ZOOM.plant
 				_knows("gt_hen"),
 			"gt_vat": func() -> void:
-				await talk([["Norb", "The mix. The actual MIX. It's orange. It's not pink. Why isn't it PINK?"], ["Norb", "It's TURNIP. It's turnip, and butter, and a bit of paprika. There's a SACK."]])
+				await talk([["Norb", "The mix. The actual MIX. It's orange. It's not pink. Why isn't it PINK?"], ["Norb", "It's TURNIP. It's turnip, and butter, and some paprika. There's a SACK."]])
 				_knows("gt_vat"),
 			"gt_orders": func() -> void:
 				await talk([["Norb", "Orders. \"TAMMY, 200 BOXES. HANK, 200 BOXES. DOT, ALL OF THEM.\""], ["Norb", "\"ONE TENDER. SIX FEET LONG. TUESDAY. N.P.\" ...What's it FOR? Is it a BRIDGE?"]])
@@ -352,8 +352,8 @@ func _offer() -> void:
 	await say("Mr. Batterby", "There's a chief executive under my hat.")
 	Sound.play("cluck")
 	await say("Mr. Batterby", "She says you're the first who ever got this far. The rest went home with a mug.")
-	await say("Mr. Batterby", "She's tired, my boy. She'd like somebody to take it on. The river. The vault. Every tender you can eat, for ever and ever.")
-	await say("Norb", "For EVER?")
+	await say("Mr. Batterby", "She's tired, my boy. She'd like somebody to take it on. The river. The vault. Every tender you can eat, forever and ever.")
+	await say("Norb", "FOREVER?")
 	await say("Mr. Batterby", "You'd just have to live here. And never tell a soul what's in them. Here's the key.")
 	if g._robot: s.right = 0
 	var i := await g.ask(["Take the key", "\"This is going on the FORUM.\"", "\"I've got to get home.\""])

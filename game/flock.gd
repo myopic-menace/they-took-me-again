@@ -248,7 +248,7 @@ func _greet(who: String) -> void:
 		"Gus": [["Gus", "Mornin', Mr. Mayor."], ["Goose", "HONK."], ["Gus", "Yep. ...Yep. You're not wrong."], ["Gus", "That's the best talk I've had all week."]],
 		"Dot": [["Dot", "Morning, hon. I sorted your mail. It's mostly birdseed, and one from the Governor. I ate the birdseed."], ["Goose", "HONK?"], ["Dot", "It was dark."]],
 		"Some Kid": [["Some Kid", "Is it true you've got teeth on your TONGUE?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's TRUE. Best mayor EVER."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "You trod on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
+		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the TOWN."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
 	await talk(l)
 	s.done(VOTERS[who])
 

@@ -69,7 +69,7 @@ const NOISES := [
 	["creak", 1.0, "(EEEEEEEERRRRK)", "A haunted house", "My knee", "A ship", "That's my knee. I've been haunted houses in four states."],
 	["pop", 0.7, "(POP)", "A cork", "A finger in a cheek", "A very small explosion", "Finger in the cheek. That's twenty two New Year's Eves, on the one cheek."],
 	["purr", 0.8, "(PRRRRRRRRRRR)", "A cat", "A motorboat", "Snoring", "It's a cat. Slowed down, he's a motorboat. Sped up, he's a sewing machine. He gets paid in tuna."],
-	["squeak", 1.0, "(EEK)", "A mouse", "A balloon and a wet thumb", "A shoe on a gym floor", "It's a balloon. You'd be amazed what hasn't got a mouse in it."],
+	["squeak", 1.0, "(EEK)", "A mouse", "A balloon and a wet thumb", "A shoe on a gym floor", "It's a balloon. You'd be amazed what doesn't have a mouse in it."],
 	["flutter", 1.0, "(FWP FWP FWP FWP)", "A bird taking off", "A pair of gloves", "Somebody shuffling cards", "Gloves! A pair of leather gloves. I've flown the whole Atlantic in those gloves."],
 	["bell", 1.0, "(DINNNNNG)", "A bicycle", "A hotel desk", "A very good idea", "It's a bicycle bell. But if I'd told you it was a good idea, you'd have HAD one."]]
 const FOLEY := [
@@ -80,7 +80,7 @@ const FOLEY := [
 	[["Norb", "What does QUIET sound like?"], ["Mr. Foley", "Ah. That's the hard one. You've got to put something in it. A clock. A dog, two streets away. Or nobody believes you."]]]
 
 const ARNIE := [
-	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "WHY?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I haven't got anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
+	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "WHY?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
 	[["Norb", "Does it bounce?"], ["Arnie", "We don't KNOW. We only get to find out once."]],
 	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "That's not a dream. That's a DEMAND."]],
 	[["Norb", "How will you get it out of the house?"], ["Arnie", "Out?"], ["Norb", "It won't go through the door."], ["Arnie", "...I hadn't thought about OUT."]],
@@ -88,7 +88,7 @@ const ARNIE := [
 ## What's said when it gets to so many of his.
 const GROWN := {
 	1: [["Norb", "It's on. ...It feels like I'm PART of something."], ["Arnie", "You are. You're the nine thousand and first."]],
-	3: [["Arnie", "She's gone up a shoe size. Look at that."], ["Norb", "It hasn't GOT shoes."], ["Arnie", "Not that fit."]],
+	3: [["Arnie", "She's gone up a shoe size. Look at that."], ["Norb", "It doesn't HAVE shoes."], ["Arnie", "Not that fit."]],
 	5: [["Arnie", "I had to move the lamp."], ["Norb", "You had to move the WALL."]],
 	7: [["Arnie", "The record people wrote back! The biggest one in the world's in Florida. It weighs nine thousand pounds."], ["Norb", "How far off are we?"], ["Arnie", "About nine thousand pounds."], ["Norb", "...That's only a number."]],
 	10: [["Arnie", "That's it. She won't go through the door now. I've measured. She lives here."], ["Norb", "And you?"], ["Arnie", "I'm in the kitchen. I've got a cot."], ["Norb", "..."], ["Norb", "I'm going to say something, and I want you to know I'm an EXPERT. You're in too deep, and I respect it."],

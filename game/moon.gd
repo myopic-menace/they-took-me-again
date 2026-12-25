@@ -115,7 +115,7 @@ func steps() -> Array:
 			G.looks["hat"] = "fishbowl"
 			g.dress("hat", "fishbowl")
 			g.lock()
-			g.cam(Vector3(9.4, 0, 9.6), 10.0)
+			g.cam(Vector3(10.6, 0, 11.4), 9.0)
 			g.ui.fade(0.0, 1.0)
 			await g.wait(0.8)
 			await say("Zib", "And... parked. Did you see that? I PARKED.")

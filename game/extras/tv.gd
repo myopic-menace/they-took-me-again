@@ -448,7 +448,7 @@ func _steve() -> void:
 		await talk([["Regular Steve", "I AM STILL BEING THAT."]])
 		return
 	await talk([[REX, "Sir! Rex Verity. And you are?"], ["Regular Steve", "REGULAR STEVE. IT IS A FAMILY NAME. MY MOTHER WAS ALSO REGULAR."], [REX, "And what do you do, Steve?"],
-		["Regular Steve", "BUSINESS. I DO IT FROM NINE TO FIVE. THEN I SIT, AND SAY \"PHEW\"."], [PAM, "He's a bit stiff."], [REX, "Norbert. You're the expert. Is there something... OFF, about this man?"],
+		["Regular Steve", "BUSINESS. I DO IT FROM NINE TO FIVE. THEN I SIT, AND SAY \"PHEW\"."], [PAM, "He's a little stiff."], [REX, "Norbert. You're the expert. Is there something... OFF, about this man?"],
 		["Norb", "Is there something OFF? Is there something OFF? He's got..."], ["Regular Steve", "NORBERT."], ["Regular Steve", "PLEASE."], ["Norb", "..."], ["Norb", "I've waited my whole LIFE for somebody to ask me that."]])
 	var i := await pick("tv_steve", ["\"He's Canadian.\"", "\"He's an accountant.\"", "\"No. He's just shy.\""])
 	await talk([["Norb", ["He's Canadian.", "He's an ACCOUNTANT.", "No. There's nothing off about him. He's just... shy."][i]],

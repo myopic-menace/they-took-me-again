@@ -168,7 +168,7 @@ func _brad() -> void:
 		await talk([["Brad", "I told you EVERYTHING. I've got nothing LEFT. Can you move the lamp?"]])
 		return
 	g.lock()
-	await talk([[ME, "They called him the Weasel. His name was Brad. I don't know which was worse."], ["Brad", "It was a blown FUSE, Norb. It's a power cut. It's just WEATHER."], [ME, "He was sweating. I turned the lamp on him. It's battery operated. So am I."]])
+	await talk([[ME, "They called him the Weasel. His name was Brad. I don't know which was worse."], ["Brad", "It was a blown FUSE, Norb. The power's out. It's just WEATHER."], [ME, "He was sweating. I turned the lamp on him. It's battery operated. So am I."]])
 	await g.play(Lamp.new())
 	await talk([["Brad", "OKAY! Okay! I heard something! In the dark! It was right NEXT to me!"], ["Norb", "What did you HEAR?"], ["Brad", "BREATHING! Through the NOSE! Like a kettle that's given UP! And then a sort of... \"mmf\"!"], [ME, "\"Mmf.\" I wrote it down. I'd heard that sound before. I couldn't place it."]])
 	g.loose()

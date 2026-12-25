@@ -116,7 +116,7 @@ func _at_rest() -> void:
 	if k > 0.7:
 		await say("Guard", "Look at that. It's so SAD. You'd swear there was somebody in there.")
 	else:
-		await say("Guard", "It sticks a bit. ...It's trying, though. You can tell it's trying.")
+		await say("Guard", "It sticks a little. ...It's trying, though. You can tell it's trying.")
 	await say("Guard", "I know they're not real. But I always say goodnight to it.")
 	await say("Guard", "Goodnight, human.")
 	g.hush()
@@ -692,7 +692,7 @@ class BePerson extends Mini:
 					still = 0.0 if walking else still + dt
 					if still > 1.1: _mark(true, "Professor Gloob: \"He's FORGOTTEN! Look at his little HANDS!\"")
 					elif x > at + 0.3 or forgot > Settings.by(5.0, 3.5): _mark(false, "Professor Gloob: \"He REMEMBERED. Nobody REMEMBERS.\"")
-				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's quite human too.\"")
+				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's very human too.\"")
 			1:
 				if walking: x += dt * 0.7
 				if x > 0.45: _mark(false, "Professor Gloob: \"He said he was leaving, and he LEFT? What IS he?\"")

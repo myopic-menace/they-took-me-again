@@ -44,7 +44,7 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_bench": await Shops.work(s, "ck", Hands.new(), ["Well, they're all going. They're not going to the same PLACE.", "That's close. Close is all time ever is.", "All on the dot! I've never seen that. I don't think I LIKE it."])
 		"sh_tall": await Shops.buy(s, "granddad")
-		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. That's not a time. That's a GANG." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
+		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. They've all agreed. I wasn't CONSULTED." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
 		"sh_card":
 			if not g.place.folk.has("Ansel"):
 				g.bark("\"BACK IN 5 MINUTES.\" He's not in. I'll give him SIX.")

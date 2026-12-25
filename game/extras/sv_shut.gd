@@ -7,7 +7,7 @@ extends RefCounted
 class Storage:
 	const INFO := {"name": "Stow & Go", "sign": "STOW & GO", "wide": 5.0, "never": true, "size": [10, 8], "wall": "c8c0a8", "brick": 9, "trim": "e0803a", "roof": "6a6a70",
 		"doors": [[0, 8, 0, "sv_unit1", {"style": "shutter", "wide": 2, "c": "e0803a", "t": "1", "name": "Unit 1", "verb": "Knock", "says": ["Nothing. That's what they'd WANT me to hear."], "answer": ["(Something in there falls over. It takes a long time.)", "(It's still falling over.)", "(It's stopped. It sounds embarrassed.)"], "who": "Unit 1"}],
-			[3, 8, 0, "sv_unit2", {"style": "shutter", "wide": 2, "c": "e0803a", "t": "2", "name": "Unit 2", "says": ["\"NON PAYMENT.\" Whoever it was, they left in the middle of being ORGANIZED.", "There's a bit of rug sticking out from under it. It's a good rug. It nearly got AWAY."]}],
+			[3, 8, 0, "sv_unit2", {"style": "shutter", "wide": 2, "c": "e0803a", "t": "2", "name": "Unit 2", "says": ["\"PAID IN FULL.\" It's in PENCIL. Who pays a bill in PENCIL?", "There's a bit of rug sticking out from under it. It's a good rug. It nearly got AWAY."]}],
 			[6, 8, 0, "sv_unit3", {"style": "shutter", "wide": 2, "c": "e0803a", "t": "3", "name": "Unit 3", "verb": "Knock", "says": ["Nobody."], "answer": ["\"Occupied.\"", "\"Still occupied.\"", "\"It's a very nice unit. There's no need to look at it.\""], "who": "Unit 3"}],
 			[9, 8, 0, "sv_unit4", {"style": "shutter", "wide": 1, "c": "e0803a", "t": "3½", "name": "Unit 3½", "says": ["Three and a HALF. It's for people who aren't sure they've got enough stuff. Or for one very thin LAMP."]}]]}
 

@@ -248,7 +248,7 @@ func _phone() -> void:
 		return
 	await talk([["Norb", "..."], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "Who wants to KNOW?"], ["Voice", "It's only for the form."], ["Norb", "..."], ["Norb", "(She said don't tell them there's nobody HOME. She never said what to do if they asked for an ADULT.)"]])
 	var i := await pick("ev_said", ["\"No. There isn't one.\"", "\"Not HERE. There never has been.\"", "\"That's CLASSIFIED. It's a no.\""])
-	await talk([["Voice", ["Not one? Not even a small one?", "Never? Goodness. How have you all managed?", "Is that the \"no\", at the end there?"][i]], ["Norb", ["You heard me. It's just some GUY.", "We've been LUCKY.", "That's a matter of public RECORD."][i]], ["Voice", "Then I'll put \"none\". Sorry to have bothered you. Somebody will be along."], ["Norb", "Who'll be along?"], [null, "click"], ["Norb", "They hung UP."],
+	await talk([["Voice", ["Not one? Not even a small one?", "Never? Goodness. How have you all managed?", "Is that the \"no\", at the end there?"][i]], ["Norb", ["You heard me. It's just some GUY.", "We've been LUCKY.", "That's a matter of public RECORD."][i]], ["Voice", "Then I'll put \"none\". Sorry to have bothered you. Somebody will be along."], ["Norb", "Who'll be along?"], [null, "tick"], ["Norb", "They hung UP."],
 		["Norb", "Ha. They got NOTHING out of me. Name, rank, nothing."], ["Norb", "...Number three. Bed."]])
 	s.done("ev_rang")
 
@@ -343,7 +343,7 @@ func _dale() -> void:
 
 func _dot() -> void:
 	if G.did("ev_dot"):
-		_again(["\"BACK IN 5. (I won't be.)\" She KNEW.", "I've listened to side two. It's still pump four. There's a bit where a truck goes past. It's quite MOVING."])
+		_again(["\"BACK IN 5. (I won't be.)\" She KNEW.", "I've listened to side two. It's still pump four. There's a part where a truck goes past. It's really MOVING."])
 		return
 	await talk([["Norb", "\"BACK IN 5. (I won't be.)\" That one isn't theirs. That's DOT'S. She's got a stack of them."], ["Norb", "She's left her tape player going. It's not even music. It's just a HUM."], ["Norb", "\"PUMP FOUR. 60 MIN. FOR SLEEPING.\" It's in her writing. It's nearly worn OUT."], ["Norb", "She's taped a gas PUMP. ...It's the only thing in there that never asks her for a KEY."]])
 	await _found("ev_dot")
@@ -460,14 +460,14 @@ func _bench() -> void:
 		Sound.play("squeak", -6.0)
 		await g.wait(0.3)
 		Sound.play("squeak", -8.0)], ["Norb", "NO. Where are you all GOING?"], ["Vleem", "It's what they've been like, sir. They're tired out, and not one of them will nod off."], ["Norb", "They're not being difficult. It's bedtime. It's been bedtime for eleven HOURS."],
-		["Norb", "They haven't got their THINGS."], ["Norb", "...I've seen their things. I've been in all their HOUSES."]])
+		["Norb", "They don't have their THINGS."], ["Norb", "...I've seen their things. I've been in all their HOUSES."]])
 	s.done("ev_sat")
 
 
 ## [what they say, [the three he could try], which is right, what they say to the two that aren't, and then to the one that is]
 const NEEDS := {
 	"Mrs. Hendershot": [[["Mrs. Hendershot", "There's no window, dear. There's one in the hallway, but it's got a planet in it."], ["Mrs. Hendershot", "I can't see the street. I don't know if it's all right."]],
-		["\"You can write down the ALIENS.\"", "\"11:00. All quiet. Goodnight, street.\"", "\"You can watch ME.\""], 1, [[["Mrs. Hendershot", "They don't DO anything, dear. That one's been stapling."]], [], [["Mrs. Hendershot", "I've got thirty years of you, Norbert. You haven't got a surprise left in you."]]],
+		["\"You can write down the ALIENS.\"", "\"11:00. All quiet. Goodnight, street.\"", "\"You can watch ME.\""], 1, [[["Mrs. Hendershot", "They don't DO anything, dear. That one's been stapling."]], [], [["Mrs. Hendershot", "I've got thirty years of you, Norbert. You don't have a surprise left in you."]]],
 		[["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "Did you see it? With your own eyes?"], ["Norb", "I walked the whole thing. Both sides. {sprinkler}"], ["Mrs. Hendershot", "Well. Then I can put my pen down."]]],
 	"Sheriff Buckley": [[["Sheriff Buckley", "I'm fine, son. I'm only keeping an eye on that corner. It's awful dark, in that corner."], ["Sheriff Buckley", "It's the others I'm thinking of."]],
 		["\"There's nothing IN the corner, Dale.\"", "\"All of space is dark. You get used to it.\"", "(Put your flashlight in the corner. \"It's for the PRISONERS.\")"], 2, [[["Sheriff Buckley", "That's what a corner would WANT you to say."]], [["Sheriff Buckley", "...ALL of it?"], ["Norb", "Forget I said that."]], []],
@@ -562,7 +562,7 @@ func _desk() -> void:
 	await g.wait(0.9)
 	g.loose()
 	var i := await pick("ev_who", ["\"It could have been ANYBODY.\"", "\"What did he sound like?\"", "\"...That was me.\""])
-	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A bit like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
+	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A little like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
 	await talk([["Wanda", "Sugar. You told them there was NOBODY?"], ["Norb", "I thought it was a TRAP."], ["Vleem", "It's only a correction, sir. There's a form. It's one line. It says \"I was\", and then you put what you were."]])
 	await _wrong()
 	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "10:52 AM. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],

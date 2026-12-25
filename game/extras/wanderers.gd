@@ -35,7 +35,7 @@ const TALES := {
 		{"was": [[["Alvin", "It's you! I've done the trees. All of them. It's not a tree thing."]], [["Alvin", "It's you! I've bought a sponge. For when it comes back."]]], "hi": [["Norb", "Then let's think like a CAR."]],
 			"ask": ["What was IN it?", "What's it CALLED?"], "say": [
 			[["Alvin", "A sandwich."], ["Norb", "What KIND?"], ["Alvin", "Cheese. From March."], ["Norb", "Then follow the FLIES, Alvin."]],
-			[["Alvin", "It hasn't got a name."], ["Norb", "That's why it won't COME."], ["Alvin", "...Deborah."], ["Norb", "Now SHOUT it."], ["Alvin", "DEBORAH!"], ["Norb", "Somebody waved. It's a start."]]]},
+			[["Alvin", "It doesn't have a name."], ["Norb", "That's why it won't COME."], ["Alvin", "...Deborah."], ["Norb", "Now SHOUT it."], ["Alvin", "DEBORAH!"], ["Norb", "Somebody waved. It's a start."]]]},
 		{"was": [[["Alvin", "I found the sandwich. It was in my coat."]], [["Alvin", "Four Deborahs. All very nice. None of them a car."]]], "hi": [["Alvin", "And I've remembered something. I had it in 2011."], ["Norb", "You've been looking since 2011?"], ["Alvin", "No, no. I SOLD it in 2011."]],
 			"ask": ["Then it isn't LOST", "Then it's MORE lost"], "say": [
 			[["Alvin", "Then what have I been doing?"], ["Norb", "WALKING, Alvin. You look great."]],

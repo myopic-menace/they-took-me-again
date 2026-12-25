@@ -11,7 +11,7 @@ const PAGES := {
 	"An Elf": ["", [], [["An Elf", "I'll do it in Elvish. I don't know any Elvish."]], "~ ~ ' ~ ~ (it says NURSE)"],
 	"Walt": ["ev:line", [["Walt", "I only sign for people who can stand in a line. Go and do it well, and I'll be here. I'll be sat down."]], [["Walt", "That was a lovely bit of standing."]], "See you next year. Walt"],
 	"Swag Lady": ["ev:tote", [["Swag Lady", "Show me a well packed tote, and I'll sign anything. I'll sign the tote."]], [["Swag Lady", "Not a gap in it. I could CRY."]], "Take two! xx"],
-	"Nacho Man": ["ev:nachos", [["Nacho Man", "Get one tray across that hall, man. One WHOLE tray. For the ones we lost."]], [["Nacho Man", "I haven't got a pen."], ["Norb", "What's that, then?"], ["Nacho Man", "Pump."]], "NACHO MAN (it's cheese)"],
+	"Nacho Man": ["ev:nachos", [["Nacho Man", "Get one tray across that hall, man. One WHOLE tray. For the ones we lost."]], [["Nacho Man", "I don't have a pen."], ["Norb", "What's that, then?"], ["Nacho Man", "Pump."]], "NACHO MAN (it's cheese)"],
 	"Hal Brandt": ["ev:comment", [["Hal Brandt", "Ask me something at the microphone, son. A good long one. I like to sit down for them."]], [["Hal Brandt", "Who shall I make it out to?"], ["Norb", "...Me."], ["Hal Brandt", "How are you spelling that?"]], "To Me. Not on MY shift. Hal"],
 	"Some Kid": ["ev:quiz", [["Some Kid", "I only sign for people who KNOW stuff. There's a quiz."]], [["Some Kid", "I've practiced this. For when I'm in space."]], "SOME KID (PILOT)"],
 	"A Knight": ["ev:costume", [["A Knight", "I'd love to. I can't get the glove off. If you could sew, you could let me out of it."]], [["A Knight", "You've got clever hands. Mine are hot. Look at them. I haven't seen them since Thursday."]], "X (his mark)"],
