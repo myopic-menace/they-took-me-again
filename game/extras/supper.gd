@@ -75,7 +75,7 @@ const DID := {
 	"soap": [[["Norb", "That was a good one, today. With the..."], ["Mom", "Don't, hon. I'm still thinking about it."]], [["Norb", "He OUGHT to write things down, Mother."], ["Mom", "He does, sweetie. He forgets where."]],
 		[["Norb", "They ended it on a door opening."], ["Mom", "Who was at the door?"], ["Norb", "That's TOMORROW, Mother."], ["Mom", "I'll move my hair appointment."]]],
 	"mile": [[["Norb", "I went on the treadmill."], ["Mom", "I felt it in the plates, hon."], ["Norb", "A TENTH of a mile."], ["Mom", "They did move about that far."]], [["Norb", "My legs are tired. From using them on PURPOSE."], ["Mom", "I'll put you down for the bigger half."]],
-		[["Norb", "I could see the kitchen from there. The whole time."], ["Mom", "It didn't get any closer?"], ["Norb", "It never DOES. That's how they get you."]]],
+		[["Norb", "I could see the kitchen from there. The whole time."], ["Mom", "It didn't get any closer?"], ["Norb", "It never DOES. I've spoken to it."]]],
 	"comic": [[["Norb", "I bought something today. It goes in a sleeve."], ["Mom", "Are you going to read it?"], ["Norb", "Mother. It's in a SLEEVE."]], [["Norb", "I had a talk with a man at a truck, about a PRICE."], ["Mom", "Your grandfather was like that with melons."]],
 		[["Norb", "There's a page missing. I counted."], ["Mom", "Can you get another one?"], ["Norb", "I'm going to imagine it. It'll be better."]]],
 	"tale": [[["Norb", "Somebody told me something today. I LISTENED."], ["Mom", "All the way to the end?"], ["Norb", "I only corrected one DATE."]], [["Norb", "People keep telling me things, Mother."], ["Mom", "You've got a face that stays put, sweetie. People like that."]],

@@ -11,7 +11,7 @@ const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "
 const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
 const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something DIFFERENT."], "c": "a8d8b0"}}
-const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. Every one of them's true. I CHECKED.", "Ask Ansel why he was late until he runs out of reasons."]}
+const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. He'd have had me with TWO.", "Ask Ansel why he was late until he runs out of reasons."]}
 const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
 	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
 const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "...I need a chair. Is that one right?"]]

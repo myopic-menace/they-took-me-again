@@ -11,7 +11,7 @@ const LINES := {
 	"ap_bush": "Somebody's trimmed that hedge into something. A swan. Or a warning.",
 	"ap_engines": "They're off. They're still warm. That's what I'd be, too, if I were hiding something.",
 	"ap_heads": "Heads. They're looking over my shoulder. I'm not turning around.",
-	"ap_sign": "One word, eleven feet high. They must've paid by the LETTER.",
+	"ap_sign": "One word, nine feet high. They must've paid by the LETTER.",
 	"ap_sweep": "Somebody swept that up and LEFT it. I'd like to know what they're saving it FOR.",
 	# the museum
 	"fj_cow": "She's in position. I don't talk to her on the job.",
@@ -27,7 +27,7 @@ const LINES := {
 	"jd_box": "Exhibit A. It used to be a fish box. It's done better out of this than ANYBODY.",
 	"jd_cat0": "He's meditating. Or he's asleep. With him it's a legal gray area.",
 	"jd_desk": "The judge's desk. It's very tidy. Nobody innocent's that tidy.",
-	"jd_lost": "Eleven umbrellas and one glove. The glove's got more friends in there than I do.",
+	"jd_lost": "Fourteen umbrellas and one glove. The glove's got more friends in there than I do.",
 	"jd_plaque": "You can see the fish it used to be, in the dust. He was SMILING.",
 	"jd_robe": "A big black robe. I'd look INCREDIBLE. I'm not allowed. I've asked.",
 	"jd_toolbox": "A toolbox. In a courthouse. I'll come back to that.",
@@ -94,7 +94,7 @@ const LINES := {
 	"tt_chair": "The fifth chair. It's a circle. There's no back row in a circle.",
 }
 
-const ANY := ["Nothing. I'll give it time.", "It's not doing anything. YET.", "I looked at it. It looked away first.", "Not now. It'll keep.", "That's what it looks like. That's ALL it looks like.", "I've got a note on this one. The note says \"fine\".", "It's just being itself. I wish I could.", "Nobody's ever asked me about it. I'm ready if they do.", "It's exactly where it was. That's all I ask of a thing.", "Hm. ...No. Hm.", "I'll come back when it's got something to say.", "It's not a clue. It might know one."]
+const ANY := ["Nothing. I'll give it time.", "It's not doing anything. YET.", "I looked at it. It looked away first.", "Not now. It'll keep.", "That's what it looks like. That's ALL it looks like.", "I've got a note on this one. The note says \"fine\".", "It's just being itself. I wish I could.", "I've got four minutes on this, if anybody asks. ...No? No.", "It's exactly where it was. That's all I ask of a thing.", "Hm. ...No. Hm.", "I'll come back when it's got something to say.", "It's not a clue. It might know one."]
 
 
 ## His own words for it, or for the lot of them ("gt_drift" does for gt_drift0 and all the others).

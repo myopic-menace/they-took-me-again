@@ -1151,7 +1151,7 @@ static func _garden(g: Game) -> void:
 			put("wet", G.seconds)
 			Sound.play("splash", -8.0, 1.3)
 			g.bark("There. That's all you do. You do your part, and then you go AWAY, and it does the rest in the DARK. That's my whole PHILOSOPHY.")
-		2: g.bark([["Nothing yet. It's THINKING.", "It's all going on underneath. I respect that."], ["There's a green part! There's a GREEN PART!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
+		2: g.bark([["Nothing yet. It's THINKING.", "It's all going on underneath. Like PLUMBING."], ["There's a green part! There's a GREEN PART!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
 		3:
 			var k: String = box().seed
 			var n := num("picked")

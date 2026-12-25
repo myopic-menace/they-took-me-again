@@ -99,14 +99,14 @@ const STANDING := {"elementary": "SCHOOL", "city_hall": "CITY HALL", "grocery": 
 const SIGNS := {
 	"b": ["\"BISCUIT STREET.\" Six doors and a hedge. I've got a pin for every one of them. I need more PINS.", "It's called Biscuit Street because of Mr. Biscuit. He sold SHOES."],
 	"c": ["\"CUSTARD STREET.\" There was a vote. It beat \"Second Biscuit Street\" by ONE.", "It's a long street. It's got a bend in it, if you walk it with your eyes shut."],
-	"n": ["\"NOODLE STREET.\" It's the straightest one we've got. Nobody's going to TALK about that.", "Noodle Street's got two ends. I've checked. I had to do it TWICE."],
+	"n": ["\"NOODLE STREET.\" It's the straightest one we've got. Nobody's going to TALK about that.", "Noodle Street's got two ends. I've stood at both of them. I liked the FIRST one."],
 	"p": ["\"PICKLE STREET.\" I can't walk down it without getting hungry. I can't walk down ANYTHING without getting hungry.", "It used to be Cucumber Street. They left it too LONG."],
 	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
 	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
 	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. Either there was a sale, or there was a MEETING."],
 	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
-	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
+	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" A dog chased me down it once. We were both worn out by the end. We shook HANDS."],
 	"farm": ["\"FARM LANE.\" The farm's the other way. It's named for what you've MISSED.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
 	"g": ["It's still Gravy Boulevard. It goes on. Gravy DOES.", "This end of it doesn't have a town in it. It's just got people."],
 	"ladle": ["\"LADLE LANE.\" It's like Spoon Lane. But for more PEOPLE.", "Spoon, fork, ladle. There's no knife. I asked. They changed the SUBJECT."],
@@ -114,7 +114,7 @@ const SIGNS := {
 	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
 	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
 	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned around at the bowling.", "\"SPOON LANE.\" It stirs."],
-	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
+	"fork": ["\"FORK LANE.\" There's no fork in it. It goes dead straight. That's a KNIFE.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
 
 

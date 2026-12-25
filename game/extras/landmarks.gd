@@ -105,7 +105,7 @@ static func _church(p: Place, x: int, z: int) -> void:
 	p.put("ld_glass", x + 7.0, z + 3.08, 0, {}, u("ld_glass", "The big window", "It's a covered dish. There's light coming off it. Everybody in the picture's got a PLATE. ...I've never seen myself in a window before.", {"free": true, "reach": 2.2})).set_meta("wall", true)
 	p.put("ld_lectern", x + 7.0, z + 4.9, 0, {}, u("ld_lectern", "The lectern", "There's a card on it. \"1. WELCOME. 2. ROLLS. 3. IS THE OVEN OFF.\" Number three's been underlined since 1911."))
 	p.put("piano", x + 1.6, z + 4.2, 0, {}, u("ld_piano", "The piano", "The middle key's gone. So they sing AROUND it. I've heard them. It's like a stair that isn't there."))
-	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Fourteen dishes. Thirteen of them are beans. It's not a coincidence. It's a DEAL somebody made."))
+	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Fourteen dishes. Thirteen of them are beans. The last one's got a note on it. \"ALSO BEANS.\""))
 	p.put("ld_rope", x + 13.3, z + 5.4, 0, {}, u("ld_rope", "The bell rope", "", {"free": true, "reach": 1.4}))
 	for r in 3:
 		for i: float in [2.4, 4.6, 9.4, 11.6]:
@@ -173,7 +173,7 @@ static func _lids(p: Place, x: int, z: int) -> void:
 		[x + 27, f, 0, "ld_l_dock2", {"name": "The other loading door", "style": "shutter", "wide": 4, "c": "9aa4a8", "says": ["It's the same as the other one. That's how you can tell it's IMPORTANT."]}]]})
 	p.put("board", x + 14.6, f + 0.1, 0, {"t": "LIDS", "w": 5.0, "y": 3.2, "c": "2a4a6a", "tc": "f0f4f0", "px": 0.8}, {"free": true})
 	for q: Array in [[12.0, 6.0], [32.0, 5.0], [47.0, 7.0]]: p.put("ld_vents", x + q[0], z + q[1], 0, {}, {"free": true, "y": 4.2})
-	p.put("ld_truck", x + 22.0, f + 3.4, 0, {"c": "2a4a6a", "t": "LIDS"}, u("ld_l_truck", "A truck", "It says \"LIDS\". The back's open a crack. It's lids. That's what they'd WANT in there."))
+	p.put("ld_truck", x + 22.0, f + 3.4, 0, {"c": "2a4a6a", "t": "LIDS"}, u("ld_l_truck", "A truck", "It says \"LIDS\". The back's open a crack. It's lids. ...I had my whole face READY."))
 	p.put("ld_truck", x + 36.0, f + 6.0, 90, {"c": "2a4a6a", "t": "LIDS"})
 	p.put("ld_drums", x + 41.4, f + 2.0, 0, {}, u("ld_l_drums", "Drums", "\"THIS WAY UP.\" They're drums. They're the same BOTH ways. Somebody's hiding something, or somebody's very careful."))
 	p.put("bench", x + 5.0, f + 1.0, 0)
@@ -185,7 +185,7 @@ static func _boxes(p: Place, x: int, z: int) -> void:
 	_yard(p, x, f, 58, 6)
 	p.ground(x + 57, z - 2, 2, 12, Color("7c7a74"), 13) # round from Skillet Road, which is behind it
 	Closed.building(p, "ld_boxes", Rect2i(x + 1, z + 3, 56, 7), {"c": "b89a6a", "p": 13, "rc": "6a5a48", "roof": "flat", "tall": 3.4, "windows": [[x + 24, f, 0, 7], [x + 46, f, 0, 8]], "doors": [
-		[x + 3, f, 0, "ld_b_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "a8744a", "says": ["They make boxes. The boxes go out in a bigger BOX. I followed one once. It went to a box shop.", "I asked what goes in them. They said \"whatever you like\". That's what somebody would SAY."]}],
+		[x + 3, f, 0, "ld_b_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "a8744a", "says": ["They make boxes. The boxes go out in a bigger BOX. I followed one once. It went to a box shop.", "I asked what goes in them. They said \"whatever you like\". That's a lot of PRESSURE."]}],
 		[x + 20, f, 0, "ld_b_door", {"name": "The office door", "c": "6a4a30", "says": ["There's a bell. It says \"RING FOR BOXES\". I don't need boxes. I walked away. It was HARD."]}]]})
 	p.put("board", x + 13.6, f + 0.1, 0, {"t": "BOXES", "w": 6.0, "y": 2.7, "c": "7a4a2a", "tc": "ffe8c0", "px": 0.8}, {"free": true})
 	for q: float in [10.0, 40.0]: p.put("ld_vents", x + q, z + 7.0, 0, {}, {"free": true, "y": 3.4})
@@ -219,7 +219,7 @@ static func _park(p: Place, x: int, z: int) -> void:
 		p.put(q[0], x + q[1], z + q[2], q[3])
 	for q: Array in [[34.0, 12.0, 90, "7a8a6a"], [60.0, 12.0, 270, "8a94a4"], [21.0, 26.6, 270, "a86a4a"], [75.0, 26.6, 90, "c8b070"]]: p.put("car", x + q[0], z + q[1], q[2], {"c": q[3]})
 	p.put("ld_mailbox", x + 91.4, z + 31.0, 0, {}, u("ld_mail", "The mailboxes", "Thirteen mailboxes. Number six is FULL. Number six is always full. It's all from number six."))
-	p.put("sign", x + 101.0, z + 37.4, 0, {"t": "SHADY", "w": 3.4, "h": 1.0, "y": 1.3, "px": 0.62, "c": "3a6a4a", "tc": "fff0c0"}, u("ld_shady", "Sign", "\"SHADY ACRES.\" They put it on a SIGN. You've got to respect that."))
+	p.put("sign", x + 101.0, z + 37.4, 0, {"t": "SHADY", "w": 3.4, "h": 1.0, "y": 1.3, "px": 0.62, "c": "3a6a4a", "tc": "fff0c0"}, u("ld_shady", "Sign", "\"SHADY ACRES.\" They put it on a SIGN. You'd think they'd whisper."))
 
 
 # ================================================================ the field

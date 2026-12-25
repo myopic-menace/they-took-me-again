@@ -11,7 +11,7 @@ const NAMES := {"Ice Cream Driver": "ffc0d8"}
 const LOOKS := {"Ice Cream Driver": {"skin": "8a5a42", "hair": "e8e4dc", "hair_style": "short", "beard": "tache", "top": "f4f4f0", "tie": "f08aa0", "legs": "f4f4f0", "hat": "cap", "hat_c": "f08aa0", "belly": 0.5}}
 const KEEPS := ["lf_cream"]
 const MEDALS := {"lf_cream": ["The Whole Side Of The Truck", "Twelve pictures. I've eaten every PICTURE.", "Try all twelve things the ice cream truck sells."]}
-const FACTS := ["An ice cream truck has to stop playing when it stops moving. It's the LAW, in some places. I respect a truck that knows when to say NOTHING.", "Brain freeze isn't in your brain. It's in the roof of your mouth. The roof just TELLS on you.",
+const FACTS := ["An ice cream truck has to stop playing when it stops moving. It's the LAW, in some places. I could name some PEOPLE.", "Brain freeze isn't in your brain. It's in the roof of your mouth. The roof just TELLS on you.",
 	["@Ice Cream Driver", "The first ice cream on a stick was an accident. An eleven year old left his drink on the porch. He waited EIGHTEEN YEARS to tell anybody."]]
 ## On the side of the truck: [what it is, what Norb says about it]
 const SELLS := [["Orange On A Stick", "It's cold, it's orange, and it's got a handle. That's good ENGINEERING."], ["The Rocket", "Three stages. Red, white and blue. I've reached the second stage. We're go for BLUE."], ["Fudge Bar", "This is a very serious one. You don't talk during a fudge bar."],

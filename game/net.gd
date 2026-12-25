@@ -72,7 +72,7 @@ static func page(id: String) -> Dictionary:
 				["h", "PUDDING FALLS, OHIO", "2a6a3a"], ["c", "\"Nothing's going on.\"", "4a4a4a"], ["pic", "statue", 150],
 				["h", "This week", "2a6a3a"], ["p", "Monday: Trash.\nTuesday: The bingo hall is closed for a private reason.\nWednesday: Library half day. Shh.\nThursday: Bowling. Curtains.\nFriday: Fish.\nSaturday and Sunday: See Monday." if not G.did("case_bingo") else "Monday: Trash.\nTuesday: The bingo hall is open again. There's cake left.\nWednesday: Library half day. Shh.\nThursday: Bowling. Bring a dish.\nFriday: Fish.\nSaturday and Sunday: See Monday."],
 				["h", "Minutes of the last council meeting", "2a6a3a"], ["p", "Item 1. The mayor said nothing. Agreed.\nItem 2. A resident (N.P.) asked for a \"sky budget\". Laughter.\nItem 3. The falls. It was asked where they are. Moved to next month, for the 61st year.\nItem 4. A resident (N.P.) asked for his microphone back on."],
-				["h", "Questions people ask", "2a6a3a"], ["p", "Q: Are there lights over the town?\nA: Yes. They're called streetlights. We've got four.\n\nQ: But above those?\nA: Have you tried the lake?"],
+				["h", "Questions people ask", "2a6a3a"], ["p", "Q: Are there lights over the town?\nA: Yes. They're called streetlights. There was a vote.\n\nQ: But above those?\nA: Have you tried the lake?"],
 				["a", "Report something. (Goes to N. Plunkett's own printer)", "report"]]}
 		"report":
 			return {"url": "www.pudding-falls.web/report", "bg": "e8f0e0", "b": [["h", "REPORT SOMETHING", "2a6a3a"], ["p", "What are you reporting?\n\n( ) A pothole\n( ) A dog\n( ) A pothole with a dog in it\n(o) Other\n\nPlease describe \"Other\" in under ten words:\n\n\"IT CAME BACK AND THIS TIME IT WAVED AT MOTHER\""], ["c", "Thank you, Norbert. That's 213.", "8a3a2a"], ["a", "Back", "town"]]}
@@ -99,7 +99,7 @@ static func page(id: String) -> Dictionary:
 		"brimwatch":
 			return {"url": "www.brimwatch.web", "bg": "e0dcd0", "b": [
 				["h", "BRIMWATCH", "5a2a2a"], ["c", "Spotting hats in the wild since 2003", "5a4a3a"], ["pic", "hats", 130],
-				["p", "Is it a fedora? Is it a trilby? Is it a man standing in front of a lamp? 94% of the public can't tell. That's how it STARTS."],
+				["p", "Is it a fedora? Is it a trilby? Is it a man standing in front of a lamp? 94% of the public can't tell. And they VOTE."],
 				["a", "TAKE THE EXAM" + (". (Best: %d of 10)" % int(G.looked.get("brimbest", 0)) if G.looked.has("brimbest") else ""), "play:hats"],
 				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll TALK.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
 				["a", "The Hat Owner's Pledge", "pledge"]]}
@@ -130,7 +130,7 @@ static func page(id: String) -> Dictionary:
 		"pet":
 			var a := age()
 			var n := int(G.looked.get("pet", 0))
-			var said: String = {"": "He's looking at you.", "feed": "He ate it. It was a smaller tender. We don't talk about that.", "pat": "He's warm. He's left a little oil on the screen.", "talk": "You told him about the mattress stores. He went limp. He's a very good listener."}[G.looked.get("petdid", "")]
+			var said: String = {"": "He's looking at you.", "feed": "He ate it. It was a smaller tender. I've told him it was a CRACKER.", "pat": "He's warm. He's left a little oil on the screen.", "talk": "You told him about the mattress stores. He went limp. He's a very good listener."}[G.looked.get("petdid", "")]
 			var b := [["h", "MY TENDER", "c86a10"], ["c", {"nugget": "Stage one: NUGGET. He's just a baby", "tender": "Stage two: TENDER. They grow up so fast", "drumstick": "Stage three: DRUMSTICK. He slams doors now", "retired": "He's all grown up. He's bought a small hat, and moved to Florida"}[a], "6a4a2a"], ["pic", "pet_" + a, 190], ["c", said if a != "retired" else "He writes. Every week. It's mostly grease.", "4a3a2a"]]
 			if a != "retired":
 				b.append_array([["a", "Feed him", "do:feed"], ["a", "Pat him", "do:pat"], ["a", "Explain something to him", "do:talk"]])

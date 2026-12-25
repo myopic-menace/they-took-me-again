@@ -11,7 +11,7 @@ const LEAF := Color("55703a")
 
 ## [what it's called, what he says, a bit at a time]
 const LIST := {
-	"flamingos": ["Flamingos", ["Six of them face the road. One's facing the HOUSE. That's the one in charge.", "They've moved. ...Somebody's mowed around them. That's what they WANT me to think."]],
+	"flamingos": ["Flamingos", ["Six of them face the road. One's facing the HOUSE. That's the one in charge.", "They've moved. ...No. Somebody's mowed. It's the LAWN that moved."]],
 	"boat": ["A boat, with flowers in", ["It's a boat. It's full of dirt. The lake's four miles away. They got it THIS far, and they planted it.", "It's called \"NEARLY\". It's on the back."]],
 	"pool": ["A kiddie pool", ["There's a chair IN the pool. You could do your taxes in there, and not mind.", "The water's four inches deep, and there's a depth marker. It says \"4 IN.\" They've been FAIR with me."]],
 	"tarp": ["A car, under a sheet", ["It's been \"nearly done\" since 1979. There's a bird in the engine. He's nearly done as WELL.", "I looked under the sheet. There's another sheet."]],

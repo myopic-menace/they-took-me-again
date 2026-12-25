@@ -35,7 +35,7 @@ const LIST := [
 			"play": {"title": "GLAMOUR ZONE", "yes": "GORGEOUS.", "no": "THE EYES. THE EYES.", "rounds": [["Chin on fist. Think about moss.", 0.22, 0.9], ["Over the shoulder. You've just heard a UFO.", 0.17, 1.1], ["The feather thing. Commit.", 0.12, 1.3]]},
 			"then": [["Norb", "I look like a wizard's divorce. She's going to LOVE it."]]}]},
 	{"id": "c_wish", "chore": 1, "from": 4, "title": "Make a wish", "lead": "\"There's a dime on the counter, sweetie. It's for the fountain. Don't spend it on wire.\"",
-		"stops": [{"at": "mallfountain", "place": "mall", "hint": "The fountain, in the middle of Pudding Plaza.", "talk": [["Norb", "Okay. A wish. A sensible one."], ["Norb", "..."], ["Norb", "I'm not saying it out loud. That's how THEY get it."]]}]},
+		"stops": [{"at": "mallfountain", "place": "mall", "hint": "The fountain, in the middle of Pudding Plaza.", "talk": [["Norb", "Okay. A wish. A sensible one."], ["Norb", "..."], ["Norb", "I'm not saying it out loud. It was a dime. It covers one TENDER."]]}]},
 	{"id": "c_bulb", "chore": 4, "from": 4, "title": "Change a light bulb", "lead": "\"It's only a little bulb, hon. It's just rather high up.\"",
 		"stops": [{"at": "wpudbench", "place": "hill", "hint": "The bulb's in the transmitter room at WPUD, on the hill. The Number 9 goes there.", "talk": [["Norb", "\"FOR THE TOP. NOT ME. MY KNEES. LOU.\" The top of WHAT?"], ["Norb", "...Oh no."]]},
 			{"at": "tower", "place": "hill", "hint": "The top of the WPUD tower. A hundred and forty feet. Don't look down.", "talk": [["Norb", "It's fine. It's just a ladder. It's a ladder to SPACE."]], "mini": "climb", "then": [["Norb", "I did it. I'm the tallest I've ever been."], ["Norb", "...How do I get DOWN?"]]}]},

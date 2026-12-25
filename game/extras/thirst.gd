@@ -9,7 +9,7 @@ const MACHINES := {
 	"goovend": ["It wanted a feeling. I gave it mild dread. It's given me a can, and it's FIZZ. They've got FIZZ.", "Another feeling. I'm running out of the small ones. It's good, though."],
 	"innvend": ["The tender won't move. But somebody's left a warm can on TOP. That's the motel's problem now.", "There's another warm can. Somebody's putting them there. I'm being FED."],
 	"beigevend": ["\"Diet plain fizz.\" It tastes like a waiting room. It WORKS, though.", "Another beige one. I can feel my forms filling in."],
-	"spacefood": ["Dried fizz. You add water. I added FIZZ. It's gone up like a VOLCANO.", "You put it on your tongue and you think of England. Then you can run."],
+	"spacefood": ["Dried fizz. You add water. I added FIZZ. It's gone up like a VOLCANO.", "You put it on your tongue and wait. It's like shaking hands with a BATTERY."],
 	"gumvend": ["Behind the gum there's a can. It's been there since the mall opened. So it's VINTAGE.", "Another vintage. A dry one. No, that's dust."],
 	"n_vend": ["I pressed for an apple. I got a can. The apple's still in there. He WAVED.", "Same button. Same can. Thank you, old friend."],
 	"metrovend": ["\"FIZZ, 1961.\" It's got a cork in it. It's got more fizz than anything they make NOW.", "One more from the sixties. I feel like I could land on something."],

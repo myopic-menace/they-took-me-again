@@ -118,7 +118,7 @@ static func build(p: Place, x := AT.x, z := AT.y) -> void:
 	p.put("nd_desk", x + 1.5, z + 6.4, 90, {}, u.call("nd_desk", "The grading desk", "", {"reach": 1.7}))
 	p.put("nd_table", x + 5.2, z + 4.0, 0, {}, u.call("nd_table", "The table", "", {"reach": 1.9}))
 	p.put("bar", x + 9.7, z + 5.4, 0, {"w": 2.6, "c": "d83a6a", "till": 1, "p": 1})
-	p.put("cx_long", x + 8.4, z + 2.9, 90, {"n": 1}, u.call("nd_long", "A longbox", "It's just the lids. It's a longbox of LIDS. I respect it enormously."))
+	p.put("cx_long", x + 8.4, z + 2.9, 90, {"n": 1}, u.call("nd_long", "A longbox", "It's just the lids. It's a longbox of LIDS. ...It's got a LID on."))
 	p.put("tube", x + 3.5, z + 4.0, 0, {}, {"free": true})
 	p.put("tube", x + 8.5, z + 4.0, 0, {}, {"free": true})
 	p.spots.merge({"nerd": Vector3(x + 5.5, 0, z + 9.4), "nerdin": Vector3(x + 5.5, 0, z + 6.6)})

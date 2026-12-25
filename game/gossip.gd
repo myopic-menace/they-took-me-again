@@ -18,7 +18,7 @@ const LIST := [
 	["Sheriff Buckley", "dice", [["Sheriff Buckley", "Not The Sheriff says hello."], ["Norb", "How is he?"], ["Sheriff Buckley", "He stole a loaf of bread, in his own time. ...Same night next week?"]]],
 	["Brad", "dice", [["Brad", "For the record, it was a twenty."], ["Norb", "I know. You SAID."], ["Brad", "I've called four hundred things fake, Norb. That's the one I stand behind."]]],
 	["Kiran", "dice", [["Kiran", "I've been thinking about my chair, man."], ["Norb", "What about him?"], ["Kiran", "I think he wants to be a sofa. I think that's his journey."]]],
-	["Ms. Quill", "fedorajob", [["Ms. Quill", "The museum has written to us. We've been made Friends."], ["Norb", "That's how they GET you."], ["Ms. Quill", "There's a tote bag."], ["Norb", "...What size?"]]],
+	["Ms. Quill", "fedorajob", [["Ms. Quill", "The museum has written to us. We've been made Friends."], ["Norb", "What do they WANT?"], ["Ms. Quill", "There's a tote bag."], ["Norb", "...What size?"]]],
 	["Gus", "fedorajob", [["Gus", "Cow keeps asking about the job."], ["Norb", "What does she say?"], ["Gus", "Moo. But like a professional."]]],
 	["Dot", "fedorajob", [["Dot", "You still owe me four dollars, hon. For the idling."], ["Norb", "You turned it OFF."], ["Dot", "I idled inside."]]],
 	["Wanda", "tuesday", [["Wanda", "{Part}, sugar. Lovely day. Mind the... oh, no. We've stopped doing that."], ["Norb", "Stopped doing what?"], ["Wanda", "What'll it be, hon?"]]],

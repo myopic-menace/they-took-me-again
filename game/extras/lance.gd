@@ -19,7 +19,7 @@ const LOOKS := {
 const MEDALS := {"dl_season": ["A Whole Season", "Twelve parts. I wasn't crying. It was the PICTURE. It's an old television.", "Watch a whole season of Dr. Lance with Mom."],
 	"dl_eye": ["Space Detective", "Eight right in one season. She says it runs in the FAMILY. She didn't say which side.", "Guess how it comes out eight times in one season of Dr. Lance."]}
 const FACTS := ["They're called soap operas because soap paid for them. There's no soap in them, and there's no OPERA. That's two lies in two words.",
-	"The longest story on the AIR went on for seventy two years. Nobody's ever told me how it started.", ["@Mom", "In real life, only one person in a very large number gets amnesia, Mother. On channel six it's TUESDAYS."],
+	"The longest story on the AIR went on for seventy two years. You'd miss a week, and there'd been a WEDDING.", ["@Mom", "In real life, only one person in a very large number gets amnesia, Mother. On channel six it's TUESDAYS."],
 	"The first TV remote had a wire on it. People kept falling over what was ON."]
 const STAKE := 2
 const PASS := 8

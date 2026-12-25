@@ -48,7 +48,7 @@ static func use(s: Story, id: String) -> bool:
 			return true
 		G.nerve = 1.0
 		Sound.play("item", -6.0)
-		g.bark(Fresh.of(["I ate it standing up, looking at where it came from. That's called being INFORMED.", "It's sweet. It's still warm from the SUN. I put the husk in the husk bucket. There's a BUCKET.", "Left to right, like a typewriter. My mother does it around and around. We don't discuss it at dinner."]))
+		g.bark(Fresh.of(["I ate it standing up, looking at where it came from. I said thank you to the FIELD.", "It's sweet. It's still warm from the SUN. I put the husk in the husk bucket. There's a BUCKET.", "Left to right, like a typewriter. My mother does it around and around. We sit at opposite ends."]))
 		Shops.add("corn_ate")
 		G.save()
 		return true

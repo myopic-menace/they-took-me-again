@@ -6,7 +6,7 @@ extends RefCounted
 
 const ENOUGH := 20 # of them, for the medal
 const MEDALS := {"regulars": ["The Usual", "Twenty of them, and I heard how it all came OUT. They've stopped saying \"can I help you\". They say \"oh, it's you\".", "Go back to twenty shopkeepers until you've heard how their stories turned out."]}
-const FACTS := [["@Quincy", "Three gold balls over a door means a pawn shop. It's been that way for six hundred years. Nobody's ever come back for the BALLS."],
+const FACTS := [["@Quincy", "Three gold balls over a door means a pawn shop. It's been that way for six hundred years. Somebody must've been VERY short that week."],
 	["@Dunk", "The first car washes had people PUSHING the cars through. So he's not waving. He's descended from pushers."],
 	["@Irma", "One sock weighs about an ounce. That's all it takes to ruin a whole DRAWER."],
 	["@Dr. Pawlowski", "Every dog knows the word \"vet\", Doctor. Nobody's ever taught it to them. So they've been TALKING."]]

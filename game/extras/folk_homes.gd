@@ -320,7 +320,7 @@ static func use(s: Story, id: String) -> bool:
 	for i in 2:
 		Sound.play("thud", -8.0, 1.5)
 		await g.wait(0.18 if i == 0 else 0.7)
-	if WeeHours.on() and not WeeHours.off("up_town", name_): await g.say("Norb", "Nobody's in. They'll be at WORK. That's how it gets you.")
+	if WeeHours.on() and not WeeHours.off("up_town", name_): await g.say("Norb", "Nobody's in. They'll be at WORK. In the DAYTIME. Like it's nothing.")
 	else:
 		await g.say(name_, SHUT[who][1][n % 3])
 		Extras.box("houses")["fk_" + who] = n + 1

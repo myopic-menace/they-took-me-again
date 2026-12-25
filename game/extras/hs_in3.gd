@@ -53,7 +53,7 @@ const TRUMAN := [
 	[["Truman", "Watch the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture of?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No lights?"], ["Truman", "I'll let you know. I'm not done."]],
 	[["Truman", "I flew mail for thirty years. You'd think I'd recognize some of it."]],
 	[["Norb", "How do you tell them apart?"], ["Truman", "By the shape. You stop seeing the blue after a week. Then you go outdoors, and there it is again."]],
-	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. We don't discuss it."]]]
+	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. I wrote back, \"Good for you.\" I pressed very hard."]]]
 const TRUMAN_AFTER := [
 	[["Truman", "It took me a while to sit down again, after that last piece."], ["Norb", "Are you going to frame it?"], ["Truman", "I'm going to have breakfast on it. It's the only table I've got."]],
 	[["Truman", "Next one's called \"Snow.\""], ["Norb", "Snow where?"], ["Truman", "On snow."]]]

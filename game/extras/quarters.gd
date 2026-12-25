@@ -13,7 +13,7 @@ const MEDALS := {"ql_mom": ["Sorry, Mother", "She said she was proud. She said i
 	"ql_all": ["Quarter Life Crisis", "Five machines. One me. My thumbs have got their own PULSE.", "Play every machine at the arcade."]}
 const FACTS := [
 	"Pigeons can recognize a face. That one on the tower knows MINE.",
-	"A bowling ball can't feel you lean. I lean anyway. It's about RESPECT.",
+	"A bowling ball can't feel you lean. I lean anyway. I'd want somebody to lean for ME.",
 	"Wrapping paper is sold by the yard and regretted by the FOOT.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],

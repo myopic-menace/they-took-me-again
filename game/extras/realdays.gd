@@ -97,7 +97,7 @@ const DAYS := {
 	"clocks": {"note": "I've had the same hour twice. I wasted both of them.", "say": ["The clocks went back. It was two in the morning, and then it was ONE in the morning.", "They took an hour in the spring. They kept it all SUMMER. What did they USE it for?"],
 		"town": {"Mom": "I changed all the clocks, hon. Not the microwave. Nobody can do the microwave.", "Wanda": "Extra hour, sugar. I spent it asleep. Best tip I've had all year.",
 			"Sheriff Buckley": "Somebody robbed the Gulp at 1:30 last night. Or they didn't yet. I've got two reports.", "Regular Steve": "I HAVE AN HOUR LEFT OVER. WHERE DOES IT GO. I HAVE PUT IT IN THE FREEZER."}},
-	"thanks": {"note": "Seconds. Thirds. There's no word for the next one.", "say": ["It's Thanksgiving. It's always a Thursday. Nobody's ever told me why.", "I'm thankful for the basement. And the door on it. And who's on the other SIDE of the door."],
+	"thanks": {"note": "Seconds. Thirds. There's no word for the next one.", "say": ["It's Thanksgiving. It's always a Thursday. So the turkey's had WARNING.", "I'm thankful for the basement. And the door on it. And who's on the other SIDE of the door."],
 		"town": {"Mom": "Happy Thanksgiving, sweetie! It's a turkey. I've SHAPED it like a turkey. It's meatloaf.", "Wanda": "I'm thankful for you, sugar. You're forty percent of the pie business.",
 			"Sheriff Buckley": "I'm thankful it's quiet. ...Why'd you make that face, son? What have you DONE?", "Regular Steve": "I AM THANKFUL FOR EVERYTHING. I MADE A LIST. IT IS A LIST OF EVERYTHING.",
 			"Mrs. Hendershot": "I'm thankful for sheer curtains, Norbert. And for you. You never close yours.", "Gus": "Turkeys got out.", "Dot": "We're open. We're always open. I'm thankful for the chair."}},
@@ -128,7 +128,7 @@ const LATE := ["My watch says %s. In the MORNING. And the sun's out. Somebody sh
 const HERE := ["basement", "pudding", "up_town"]
 ## Once Dad's back, it's a different day.
 const HOME := {"note": "Father's Day. He's IN.", "say": ["It's Father's Day.", "I know where he is. He's about fourteen feet from here. I'm going to go and STAND near him."],
-	"town": {"Mom": "Happy Father's Day, hon! I've made his favorite. He's had two already.", "Dad": "You didn't have to get me anything, son. ...Is that solder? That's GOOD solder.", "Wanda": "Take him a slice, sugar. Tell him he owes me for thirty years of them.",
+	"town": {"Mom": "Happy Father's Day, hon! I've made his favorite. He's had two already.", "Dad": "You didn't have to get me anything, son. ...Is that solder? That's GOOD solder.", "Wanda": "Take him a slice, sugar. Tell him he owes me for twenty four years of them.",
 		"Gus": "Good day for it.", "Regular Steve": "MY SON HAS GIVEN ME A TIE. I HAVE PUT IT WITH THE OTHERS. I DO NOT KNOW WHAT THEY ARE FOR, BUT THEY ARE FROM HIM."}}
 const COUNT := ["TEN.", "NINE.", "EIGHT.", "SEVEN.", "SIX.", "FIVE.", "FOUR.", "THREE.", "TWO.", "ONE."]
 ## Along the front of the houses on Maple Street and round it: [middle, z of the wall, how wide, one color]

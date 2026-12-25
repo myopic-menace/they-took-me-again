@@ -24,7 +24,7 @@ const DIALS := [
 	[5.4, 0.3, 0, {"c": "5a3626", "tall": true}, 9.4, "It's a grandfather clock. It's got a grandfather's opinion about what time it is."],
 	[6.8, 0.07, 0, {"c": "a89a80", "r": 0.2}, 1.6, "It came out of a school. It's always nearly THREE, in there."],
 	[8.1, 0.07, 0, {"c": "2a2a30", "r": 0.26}, 10.6, "It's very sure of itself. They're always the ones."],
-	[0.07, 1.5, 90, {"c": "8a5a3a"}, 4.45, "The numbers are all twelve. I've checked. They're ALL twelve."],
+	[0.07, 1.5, 90, {"c": "8a5a3a"}, 4.45, "The numbers are all twelve. So it's ALWAYS lunch."],
 	[0.09, 3.1, 90, {"c": "4a6a4a", "bird": true}, 8.2, "This one's bird isn't a bird. I'm not going to say what it is till I'm SURE."]]
 const MORTIMER := [
 	[["Mortimer", "Come in. You're early. Or it's Wednesday."], ["Norb", "Why's every clock in here different?"], ["Mortimer", "Because one of them's right, and I don't like the others to know."], ["Norb", "Which one?"], ["Mortimer", "Ah. I've forgotten. I've been late for dinner since the spring."], ["Mortimer", "You look like you'd know what time it is. Find me the right one."]],
@@ -82,7 +82,7 @@ const FOLEY := [
 const ARNIE := [
 	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "Why?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
 	[["Norb", "Does it bounce?"], ["Arnie", "We don't KNOW. We only get to find out once."]],
-	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "That's not a dream. That's a DEMAND."]],
+	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "Did it say PLEASE?"]],
 	[["Norb", "How will you get it out of the house?"], ["Arnie", "Out?"], ["Norb", "It won't go through the door."], ["Arnie", "...I hadn't thought about OUT."]],
 	[["Arnie", "The fellow in Kansas has got twine. It's not the same. Twine just sits there. This wants to GO somewhere."]]]
 ## What's said when it gets to so many of his.

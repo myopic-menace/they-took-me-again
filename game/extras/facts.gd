@@ -33,7 +33,7 @@ const FACTS := [
 	"An octopus has got a little brain in every arm. That's nine opinions, and it STILL lives under a rock.",
 	"There's no word for the back of the knee. They don't want you ASKING.",
 	"An envelope's got a little window in it so the bill can see you COMING.",
-	"Wombats do square ones. Look it up. Actually, don't look it up.",
+	"Beavers have orange teeth. It's the iron. They've got a better toolbox than Kiran, and it's their FACE.",
 	"They took seeds to the Moon and back, and then they planted them. They're TREES now. They're just standing around. Nobody's asked them what they SAW.",
 	"Sharks are older than trees. Trees came later. And look who's still NERVOUS.",
 	"The fax machine's older than the telephone. So for thirty years people were getting faxes, and there was nobody to call and ASK.",

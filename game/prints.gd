@@ -106,7 +106,7 @@ const LIST := {
 	"catalog-formal": ["Hat catalog, The Formal", "mall", "n", 16, 5, Rect2(192, 256, 96, 99),
 		"The Formal. $8.95. For special occasions. I'd have to start HAVING some."],
 	"ad-hat": ["Hat repair ad", "mall", "n", 16, 20, Rect2(576, 0, 96, 96),
-		"\"Clean, block, reband. Since 1948.\" Fifty years. One man. No windows. That's a CALLING."],
+		"\"Clean, block, reband. Since 1948.\" Seventy years. One man. No windows. That's a CALLING."],
 	"box-crumb": ["Crumb Club carton", "mall", "w", 30, 8, Rect2(672, 128, 96, 97),
 		"The Crumb Club. There's a salute. I know the salute. I've known it since I was SIX."],
 	"catalog-dusk": ["Hat catalog, The Dusk", "mall", "w", 68, 8, Rect2(96, 256, 96, 99),

@@ -24,7 +24,7 @@ const MEDALS := {"sh_pocket": ["Deep Pockets", "Six new pockets. I'm not carryin
 	"sh_cards": ["The Whole Deck", "I've had every card there is. The future's got nothing LEFT on me.", "Turn over all twelve cards at Vibes Unlimited."],
 	"sh_beds": ["Lying In State", "Six beds in one afternoon. I've slept in none of them. I've got NOTES.", "Try every bed at Down For The Count."],
 	"sh_home": ["Gone Home", "Everything on that shelf had somebody missing it. The shelf's empty. It's a very nice EMPTY.", "Send all six things on the shelf at Second Thoughts back to whoever misses them."],
-	"sh_cans": ["No Label Needed", "Ten cans. Nobody knew. I went in first. That's called LEADERSHIP.", "Open ten cans with no labels from Leftover War."],
+	"sh_cans": ["No Label Needed", "Ten cans. Nobody knew. I went in first, with a SPOON.", "Open ten cans with no labels from Leftover War."],
 	"sh_lineup": ["The Usual Sausages", "Eight cases closed, and no parking. That's how it's DONE, Sheriff.", "Settle eight arguments at Prime Suspects."],
 	"sh_mail": ["Sort Of Addressed", "Every one of them got where it was going. People KNOW where things should go. They just can't spell it.", "Work out where all eight letters go at the post office."]}
 const FACTS := ["Pockets used to be separate. You tied them on. People carried their pockets around in their HANDS, thinking, \"There must be a better way.\"", "Dryers run hot, and then they don't, and then they do. I've known people like that. One. He's upstairs, on Saturdays.",

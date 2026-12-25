@@ -18,7 +18,7 @@ const NEW_EVERY := 480.0
 const SERIES := {
 	"vex": ["CAPTAIN VEX", "2a3a7a", "c83a4a", "e8c848", "helmet", "man", "V", "It's the only comic that's ever got the TAXES right."],
 	"beige": ["THE BEIGE AVENGER", "c8b898", "d8c8a8", "a89878", "mask", "man", "-", "He strikes from the middle of the room. Nobody ever remembers him LEAVING."],
-	"ham": ["DETECTIVE HAM", "3a3a44", "e89aa0", "f0ece0", "fedora", "ham", "", "He's a ham. He's a detective. It's never explained. That's called RESPECT for the reader."],
+	"ham": ["DETECTIVE HAM", "3a3a44", "e89aa0", "f0ece0", "fedora", "ham", "", "He's a ham. He's a detective. It's never explained. Somebody wrote in to ask, once. They printed his letter UPSIDE DOWN."],
 	"mom": ["MOON MOM", "1a1a34", "7ab8d8", "f0f0f4", "curls", "man", "M", "She's got the whole Moon to run, and she STILL cuts the crusts off."],
 	"duck": ["LAW DUCK", "6a4a34", "f0e0a0", "2a2a30", "wig", "duck", "", "Everything in it's legally accurate. I've CHECKED. Except that he's a duck."],
 	"tales": ["TALES OF THE MILDLY UNEXPECTED", "4a2a5a", "8ad88a", "2a1a34", "", "ghost", "?", "I had to read it with the light on. I've ALWAYS got the light on. But this time it was because of the comic."],
@@ -41,7 +41,7 @@ const STORY := {
 		["Horse Alone", "Four pages with no words. It's just a horse, in space, looking all right about it.", "On page five he meets another horse. They stand near each other.", "It won eleven awards. The writer never spoke about it, and then he retired."],
 		["The Return", "Vex finds Horse. Vex says he's sorry. He says it to the wrong horse.", "The right horse forgives him, by standing slightly closer.", "\"Deductible,\" whispers The Accountant, and wipes his glasses. THE END. (Until the reboot.)"]],
 	"beige": [
-		["Nobody Saw A Thing", "Midnight. The bank. Six men in masks. And a seventh man, by the plant.", "\"How long's he been there?\" says one. \"Who?\" says another. That's how it STARTS.", "They're all in handcuffs by page nine. The police thank the plant."],
+		["Nobody Saw A Thing", "Midnight. The bank. Six men in masks. And a seventh man, by the plant.", "\"How long's he been there?\" says one. \"Who?\" says another. There's six masks, and nobody's brought a LIST.", "They're all in handcuffs by page nine. The police thank the plant."],
 		["A Man Of Average Height", "The villain has a sketch of the hero. It's an oval.", "\"It could be ANYBODY!\" he cries. \"It could be ME!\" He arrests himself, to be sure.", "The Beige Avenger has a sandwich. It's cheese. It's fine."],
 		["Enter: MAGENTA", "She's loud. She's bright. She lands on a car. Everybody looks at her.", "So nobody's looking at HIM. They stop four robberies before lunch.", "\"We make a good team,\" says Magenta. \"Sorry, who ARE you?\""],
 		["Date Night", "He's told her where he'll be sitting. He's told her what he'll be wearing.", "She walks past him six times. He waves. A waiter hangs a coat on him.", "He pays for both dinners, and he leaves a tip. It's fifteen percent. EXACTLY fifteen."],

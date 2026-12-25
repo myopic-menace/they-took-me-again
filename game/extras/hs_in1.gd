@@ -33,7 +33,7 @@ const HOLLIS := [
 const HOLLIS_DONE := [
 	[["Hollis", "Look at that! You can see the floor. It's NICE. Who picked it?"], ["Norb", "Somebody next door."]],
 	[["Hollis", "I've got a new hobby. I walk from one side of the room to the other. Nothing's in the way."], ["Norb", "How is it?"], ["Hollis", "It's a bit much, some days."]],
-	[["Hollis", "I kept one box. Empty. For company."], ["Norb", "That's how it STARTS, Hollis."]]]
+	[["Hollis", "I kept one box. Empty. For company."], ["Norb", "Then it isn't EMPTY, Hollis."]]]
 
 const LAVA_AT := [Vector2(2.5, 6.0), Vector2(2.1, 4.95), Vector2(1.2, 4.3), Vector2(1.0, 3.2), Vector2(2.0, 2.6), Vector2(3.1, 2.9), Vector2(4.1, 3.4), Vector2(5.1, 3.0), Vector2(5.5, 2.0), Vector2(6.5, 1.55)]
 const LAVA_WITHOUT := [[], [1, 6], [1, 3, 6, 8]] # which cushions they take away, each time he gets there

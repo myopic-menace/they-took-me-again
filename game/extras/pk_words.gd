@@ -144,7 +144,7 @@ const TALKS := {
 	"Kid In A Cape": [
 		[["Kid In A Cape", "I can fly."], ["Norb", "How high?"], ["Kid In A Cape", "About as high as jumping."], ["Norb", "...It's a good place to begin."]],
 		[["Kid In A Cape", "What's YOUR power?"], ["Norb", "I notice things."], ["Kid In A Cape", "What did you notice?"], ["Norb", "Your cape's a towel."], ["Kid In A Cape", "WOW."]],
-		[["Kid In A Cape", "You can go on the slide. There's no age limit. I checked the sign."], ["Norb", "What does it SAY?"], ["Kid In A Cape", "\"NO AGE LIMIT.\" I wrote it."]],
+		[["Kid In A Cape", "You can go on the slide. There's no age limit. It's on the sign."], ["Norb", "What does it SAY?"], ["Kid In A Cape", "\"NO AGE LIMIT.\" I wrote it."]],
 		[["Kid In A Cape", "The floor's lava on weekends."], ["Norb", "What is it the REST of the time?"], ["Kid In A Cape", "Hot."]]],
 	"Kid With A Clipboard": [
 		[["Kid With A Clipboard", "Name?"], ["Norb", "That's CLASSIFIED."], ["Kid With A Clipboard", "How do you spell it?"]],
@@ -230,7 +230,7 @@ const PASSING := {
 const FACTS := [
 	"New York's biggest park isn't nature. They built it. Every hill. They dynamited it into looking NATURAL.",
 	"An oak can live a thousand years. It spends the first three hundred growing up. I'm ahead of SCHEDULE.",
-	"A sunflower follows the sun when it's young. When it's older it picks a side and stays there. RESPECT.",
+	"A sunflower follows the sun when it's young. When it's older it picks a side and stays there. My grandfather did that, with a CHAIR.",
 	"A tomato's a fruit. The Supreme Court said it was a vegetable. In 1893. For TAXES.",
 	["@Groundskeeper", "They used to picnic in graveyards. Before there were parks. Whole families, with a HAM."],
 	["@Woman With Three Leashes", "Everybody goes around a park the same way. Nobody decided it. There's no SIGN. I went the other way once, and I met EVERYBODY."],

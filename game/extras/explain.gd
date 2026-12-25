@@ -216,7 +216,7 @@ const EXPLAINS := {
 		"The weatherman's never wrong. The weather's LATE.",
 		"I don't believe in coincidence. I met another man who doesn't, on the same day, in the same HAT.",
 		"You ever notice the moon's out in the daytime? Nobody TALKS about it. We all just drive to work.",
-		"They put the milk at the back of the store so that you have to walk past the candy. My father went out for milk. That's a lot of CANDY.",
+		"They put the milk at the back of the store so that you have to walk past the candy. I went in for milk in 2011. I came out with licorice. They're very GOOD.",
 		"Terms and conditions. Paragraph nineteen. I'm the only man who's ever read it. It's a recipe for SOUP.",
 		"The lizards don't run the world. They can't even run a bath. It's the COMMITTEES.",
 		"Birds sit on power lines to charge. I used to think that was a joke. Then I bought a bird THERMOMETER.",
@@ -388,7 +388,7 @@ const EXPLAINS := {
 		"The hum's in B flat. So's a refrigerator. That's NOT a coincidence. That's a SUPPLIER.",
 	],
 	"home": ["Everything here's a bit too clean. It's like living in a TOOTH.", "In a place this beige, a hat's a REVOLUTION.", "I've explained parking to them. Four times. They CRIED."],
-	"moon": ["One sixth gravity. I weigh forty eight pounds. I've never felt so much like a CHILD.", "There's no wind. So who's been moving the FLAG? Me. I moved it. It was CROOKED."],
+	"moon": ["One sixth gravity. I weigh thirty eight pounds. I've never felt so much like a CHILD.", "There's no wind. So who's been moving the FLAG? Me. I moved it. It was CROOKED."],
 	"concon": ["A convention's just a town where everybody's read the same book.", "That's not the original belt. The original's got a SCUFF. I could draw you the scuff.", "Technically, the captain never says that line. He says it with the words the other way AROUND."],
 	"@Mom": [
 		"Mother, a basement isn't \"downstairs\". It's SUBTERRANEAN.", "You don't have to separate the whites, Mother. The SOAP companies started that.", "I've worked out what you'd save if I didn't move out. It's in a SPREADSHEET.",

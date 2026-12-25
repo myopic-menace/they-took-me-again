@@ -712,7 +712,7 @@ const PASSING := {
 		["There's a man over there who's going the other way. I don't know how he can do it to his family."]],
 	"Lost Dad": [
 		["I found the car! I've lost the parking lot.", ">You're standing IN it.", "...Don't tell the kids."],
-		["I've been here so long, I've got a favorite bench. That's how it starts."],
+		["I've been here so long, I've got a favorite bench. They've moved it twice. I found it both times."],
 		["They handed me a map. \"YOU ARE HERE.\" I said, \"I KNOW that part.\""],
 		["Somebody's kid asked me where the restrooms were. I KNEW. I've still got it."],
 		["One of them just waved at me from the top of the wheel. So that's ONE. She's going to be right back."],

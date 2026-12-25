@@ -39,7 +39,7 @@ const ROWS := [
 	["joke", "the joke", "I told {b} a joke. On Tuesday. And on Wednesday I heard it at the diner. It got a LAUGH.", "I've known that joke since I was nine. It's the one about the duck.", "Oh, the duck one? I heard it from the duck.",
 		{"a": "It's a napkin. \"{a}'S JOKE. SAY IT'S MINE. DO THE VOICE.\" That's {b}'s handwriting.", "b": "It's an old school yearbook. {b}, age nine. \"MOST LIKELY TO TELL THE DUCK ONE.\"", "n": "It's on a candy wrapper. The whole joke. It was never ANYBODY'S."},
 		"They tell it together. One does the duck."],
-	["bet", "the bet", "{b} owes me five dollars. We shook on it. I said it'd rain, and it RAINED.", "It didn't rain. It drizzled. There's a DIFFERENCE. I've got it in writing.", "They bet on the weather. Nobody's ever won at weather.",
+	["bet", "the bet", "{b} owes me five dollars. We shook on it. I said it'd rain, and it RAINED.", "It didn't rain. It drizzled. There's a DIFFERENCE. I've got it in writing.", "They bet on the weather. The weather's up four dollars.",
 		{"a": "There's a puddle, with a ruler in it. {b} measured it. And then crossed it OUT.", "b": "It's a napkin, signed by both of them. \"DRIZZLE DOES NOT COUNT.\" It's underlined by {a}.", "n": "It's a sprinkler. It's been on since Friday. It never rained at ALL."},
 		"They've bet on something else. It's me. I don't know WHAT about me."],
 	["line", "the line at the diner", "I was next. I was NEXT. And {b} got served.", "I'd been there the whole time. I'd dropped a spoon. I was UNDER the counter.", "There was a line? I thought they were just FRIENDS.",
@@ -107,7 +107,7 @@ const WENT := [
 ]
 const ODD := ["Eleven past nine. A light in the sky. It was looking for its keys.", "A beige car went by. Then it went by again, backwards, saying \"beep\" out loud.", "The goose had a meeting. With the OTHER goose.", "Everybody on the street put their trash out at once. I didn't care for it.", "The statue was facing the other way. Only for an hour.", "A man came to read the meter. He read it a story."]
 
-const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.", "Most feuds start over a dish. The Romans had one. It was an EMPIRE.", "Nobody's ever returned the right umbrella. There's only one. It goes AROUND.", "A nod's a wave with the brakes on.",
+const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.", "Most feuds start over a dish. The Romans had one. It was an EMPIRE.", "There's only one umbrella in this whole town. It goes AROUND.", "A nod's a wave with the brakes on.",
 	["@Mrs. Hendershot", "A telescope's only rude if it's POINTING."], ["@Dot", "The nickel costs more to make than a nickel, Dot. We're all being robbed by a COIN."], ["@Kiran", "A microwave's a radio that got HUNGRY."], ["@Mom", "Casserole's French for \"saucepan\". You've been serving us the PAN."]]
 
 ## They come in after him.

@@ -39,7 +39,7 @@ static func east(p: Place) -> void:
 	p.put("busstop", 3.6, 28.6, 0, {}, u("busback", "Bus stop", "", {"reach": 2.2}))
 	p.put("bench", 63.2, 28.7, 0)
 	p.put("bin", 34.2, 28.6)
-	p.put("sign", 92.0, 29.0, 0, {"t": "YOU ARE LEAVING\nPUDDING FALLS\n(WHY?)", "w": 2.6, "h": 1.3, "px": 0.28, "y": 1.1}, u("leaving", "Town line", "I've never been past this sign. There's nothing on the other side. I checked the map. It's just more map."))
+	p.put("sign", 92.0, 29.0, 0, {"t": "YOU ARE LEAVING\nPUDDING FALLS\n(WHY?)", "w": 2.6, "h": 1.3, "px": 0.28, "y": 1.1}, u("leaving", "Town line", "It's asking me WHY. That's a very personal question, for a road sign."))
 	p.put("car", 10.4, 26.8, 90, {"c": "4a6a7a"})
 	p.spots.merge({"bus": Vector3(5.6, 0, 29.4), "road": Vector3(18.0, 0, 29.4)})
 
@@ -77,7 +77,7 @@ static func _beds(p: Place) -> void:
 	p.put("sign", 21.0, 26.4, 0, {"t": "NOT RELATED\n(TO THE KING)", "w": 2.4, "h": 1.0, "px": 0.28, "c": "3a3a7a"}, u("queensign", "Sign", "\"NOT RELATED.\" Nobody ASKED, your majesty."))
 	p.put("tube_man", 28.4, 26.6, 340, {"c": "7a5ad8"})
 	for i in 4:
-		p.put("showbed", 20.8 + i * 2.8, 15.4, 0, {"c": ["c8b8d8", "b8c8d8", "d8c0d0", "c0d0c0"][i], "head": "4a4a6a", "price": ["$98", "$298", "$498", "$211"][i]}, u("qbed%d" % i, ["The Lady", "The Baroness", "The Duchess", "The Other Agent"][i], ["It's the same bed as next door. One dollar less. This is WAR.", "Lumpy. In a regal way.", "The tag says \"DO NOT REMOVE\". I respect a tag.", "Bolted to the floor. Beds don't need BOLTS."][i], {"reach": 1.5}))
+		p.put("showbed", 20.8 + i * 2.8, 15.4, 0, {"c": ["c8b8d8", "b8c8d8", "d8c0d0", "c0d0c0"][i], "head": "4a4a6a", "price": ["$98", "$298", "$498", "$211"][i]}, u("qbed%d" % i, ["The Lady", "The Baroness", "The Duchess", "The Other Agent"][i], ["It's the same bed as next door. One dollar less. This is WAR.", "Lumpy. In a regal way.", "The tag says \"DO NOT REMOVE\". I'm not even going to LOOK at it.", "Bolted to the floor. Beds don't need BOLTS."][i], {"reach": 1.5}))
 	p.put("mattstack", 20.6, 20.4, 0, {"n": 5})
 	p.put("mattstack", 29.4, 20.4, 0, {"n": 8}, u("stackq", "Stack of mattresses", "Eight. One more than next door. Petty. I love it."))
 	p.put("bar", 25.0, 20.6, 0, {"w": 2.4, "c": "4a4a6a", "till": 1, "wood": 1})
@@ -159,7 +159,7 @@ static func _falls(p: Place) -> void:
 		p.put("rock", q[0], q[1], q[0] * 33.0, {"n": q[2]}, {"s": 1.3})
 	for i in 9:
 		p.put("rail", 69.5 + i * 1.5, 19.6, 0)
-	p.put("binoculars", 73.0, 20.6, 180, {}, u("binoculars", "Pay binoculars", "Twenty five cents to see a waterfall that's eleven feet away."))
+	p.put("binoculars", 73.0, 20.6, 180, {}, u("binoculars", "Pay binoculars", "Twenty five cents to see a waterfall I'm already standing next to. ...It's very CLOSE."))
 	p.put("binoculars", 79.0, 20.6, 180)
 	p.put("sign", 81.6, 22.0, 0, {"t": "THE FALLS\nEST. 1802\nOFF AT 9 PM", "w": 2.2, "h": 1.4, "px": 0.3, "y": 1.0, "c": "3d5a40"}, u("fallsign", "Sign", "\"OFF AT 9 PM.\" You can't turn OFF a waterfall. That's the main thing about them."))
 	p.put("hosereel", 85.2, 12.6, 0, {}, u("hosereel", "Something behind the rocks", "A hose. A very big hose. It goes under the rocks."))

@@ -76,7 +76,7 @@ static func build(p: Place, x: int, z: int) -> void:
 	for q: Array in [[4.0, 6.0], [13.0, 6.0], [21.5, 6.0], [4.0, 11.0], [13.0, 11.0], [21.5, 11.0]]: p.put("tube", x + q[0], z + q[1], 0, {"lc": INFO.light}, {"free": true})
 	inside(p, x, z)
 	p.put("gr_horse", x + 8.0, z + D + 0.9, 90, {}, Shops.u("gr_horse", "A horse"))
-	p.put("gr_carts", x + 17.4, z + D + 0.8, 90, {}, Shops.u("gr_carts", "The carts", "They've all got one wheel that wants to go somewhere ELSE. I respect that wheel."))
+	p.put("gr_carts", x + 17.4, z + D + 0.8, 90, {}, Shops.u("gr_carts", "The carts", "They've all got one wheel that wants to go somewhere ELSE. One day I'm going to let it CHOOSE."))
 	p.spots["sh_gr"] = Vector3(x + DOOR + 0.5, 0, z + D + 1.6)
 	p.spots["sh_gr_in"] = Vector3(x + DOOR + 0.5, 0, z + D - 1.4)
 	var here: Dictionary = p.get_meta("shops", {})

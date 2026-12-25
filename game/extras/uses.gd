@@ -71,7 +71,7 @@ const STORY := {
 	"form": "It gets handed in. I'll be asked for it.",
 }
 const LINES := 4 # of what it's for: there's room for that many over the button
-const FACTS := ["A coat's got eleven pockets. Ten for evidence, and one for the HOLE.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a COLLECTION.", "Raccoons can feel shapes in the dark. So can I. It's how I find the CHEESE."]
+const FACTS := ["A proper coat's got nineteen pockets. Eighteen for evidence, and one for the HOLE.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a COLLECTION.", "Raccoons can feel shapes in the dark. So can I. It's how I find the CHEESE."]
 
 
 # ================================================================ what he's found

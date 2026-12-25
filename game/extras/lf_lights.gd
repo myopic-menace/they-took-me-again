@@ -11,7 +11,7 @@ const IN := {"norb": [16, 23.5], "ida": [16, 21.8], "steve": [16, 23], "library"
 const SOME := {"et_mt_rooms": 5, "st_factory": 3, "st_factory2": 3, "st_radio": 2, "st_storage": 1, "cv_hosp": 7}
 const WARM := "ffc070"
 const COOL := {"cops": "d8e8ff", "gulp": "d8ffe0", "cv_hosp": "e0f0ff", "st_factory": "ffd890", "st_factory2": "ffd890", "st_grocery": "f0f4e0"}
-const FACTS := [["night", "A lit window means somebody's in. A DARK one means somebody's in, and they've seen me."], ["night", "The first streetlights had a man who went around and lit them. Then he went around and put them out. That's called job SECURITY."]]
+const FACTS := [["night", "A lit window means somebody's in. A DARK one means somebody's in, and they've seen me."], ["night", "The first streetlights had a man who went around and lit them. Then he went around and put them out. He could've stayed HOME, and it'd have come out even."]]
 
 
 static func open(id: String) -> bool:

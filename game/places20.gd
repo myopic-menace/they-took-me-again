@@ -52,7 +52,7 @@ static func court(p: Place) -> void:
 	p.put("waitbench", 18.6, 7.0, 0)
 	p.put("jd_cushion", 14.0, 8.4, 0, {}, {"free": true})
 	p.put("jd_scratch", 10.0, 6.12, 0, {}, u("jd_wall", "Marks on the wall", "Scratches. Four, and a line through. He's been counting the DAYS. ...He's been here one night. He's counting NAPS."))
-	p.put("jd_bowl", 13.0, 9.2, 0, {}, u("jd_bowl", "His last meal", "Dry food. The CHEAP dry food. That's not a cell. That's a war CRIME."))
+	p.put("jd_bowl", 13.0, 9.2, 0, {}, u("jd_bowl", "His last meal", "Dry food. The CHEAP dry food. There are RULES about prisoners."))
 	# ---- courtroom one
 	p.put("jd_bench", 30.0, 13.9, 0, {}, u("jd_benchl", "The judge's bench", "There's a gavel. There's a smaller gavel, for smaller crimes."))
 	p.put("jd_plaque", 27.0, 12.12, 0, {}, u("jd_plaque", "Where the fish was", "", {"free": true, "reach": 2.6}))

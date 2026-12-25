@@ -81,7 +81,7 @@ static func _lost(p: Place) -> void:
 	p.door(63, 21, 0, {"c": "c8a040"})
 	p.window(67, 21, 0, 4)
 	p.put("board", 64.0, 21.1, 0, {"t": "LOST PROPERTY (EARTH)", "w": 7.6, "c": "5a4a2a", "tc": "fff0c0", "glow": "ffe0a0"}, {"free": true})
-	p.put("sockpile", 72.6, 8.4, 0, {}, u("sockpile", "Mount Sock", "Every odd sock in the world. I can see eleven of mine.", {"reach": 2.4}))
+	p.put("sockpile", 72.6, 8.4, 0, {}, u("sockpile", "Mount Sock", "Every odd sock in the world. I can see fourteen of mine. They're having a REUNION.", {"reach": 2.4}))
 	p.put("heap", 59.4, 6.4, 0, {"of": "pens"}, u("penheap", "Pens", "Pens. All of them. Every pen I ever lent anybody. ...There's Kiran's name on most of these. I took these from KIRAN.", {"reach": 1.7}))
 	p.put("heap", 63.2, 6.0, 0, {"of": "umbrellas"}, u("umbrellaheap", "Umbrellas", "Umbrellas. Nobody's ever lost one. They were COLLECTED.", {"reach": 1.7}))
 	p.put("heap", 66.8, 6.4, 0, {"of": "remotes"}, u("remoteheap", "Remote controls", "It wasn't behind the cushion. It was NEVER behind the cushion.", {"reach": 1.7}))
