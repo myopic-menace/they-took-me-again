@@ -6,7 +6,7 @@ extends Verity
 const ASK := [["cf_kiran", "Borrow Kiran's slide projector", "By the jukebox, in the diner. He says it \"came with stuff in it\".", "@Kiran"],
 	["cf_dale", "Invite the Sheriff", "Next to the library. The authorities have to HEAR it.", "@Sheriff Buckley"],
 	["cf_ida", "Invite the press", "Mrs. Hendershot. Next door to home. She writes EVERYTHING down.", "@Mrs. Hendershot"]]
-const HINT := {"gnome0": ["NINE GNOMES", "Behold: NINE GNOMES. All looking UP."], "duckpond": ["NO DUCKS", "This is a duck pond. Look how many DUCKS there aren't."], "stevebox": ["THE MAILBOX", "What kind of man's MAILBOX has to say he's HUMAN?"], "jukebox": ["ONE SONG", "Ninety nine buttons. Only ONE SONG."], "dinerfridge": ["THE PIES", "Exhibit P. For PIES."], "stevetoilet": ["THE PLACE MAT", "That's a toilet. That's a PLACE MAT."]}
+const HINT := {"gnome0": ["NINE GNOMES", "Behold: NINE GNOMES. All looking up."], "duckpond": ["NO DUCKS", "This is a duck pond. Look how many DUCKS there aren't."], "stevebox": ["THE MAILBOX", "What kind of man's MAILBOX has to say he's human?"], "jukebox": ["ONE SONG", "Ninety nine buttons. Only ONE SONG."], "dinerfridge": ["THE PIES", "Exhibit P. For pies."], "stevetoilet": ["THE PLACE MAT", "That's a toilet. That's a PLACE MAT."]}
 
 
 static func label(id: String, n: int) -> Array:
@@ -16,9 +16,9 @@ static func label(id: String, n: int) -> Array:
 func steps() -> Array:
 	return [
 		{"id": "cf_ask", "place": "pudding", "back": "diner", "hour": 14.0, "cast": s._lunch, "goal": ASK[0][1], "sub": ASK[0][2], "goals": ASK, "need": ASK.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return Suspect.next_of(ASK),
-			"run": func() -> void: g.bark("You don't just POST proof like this. You hold a PRESS CONFERENCE."),
+			"run": func() -> void: g.bark("You don't just post proof like this. You hold a PRESS CONFERENCE."),
 			"on": {"@Kiran": _kiran, "@Sheriff Buckley": _dale, "@Mrs. Hendershot": _ida}},
-		{"id": "cf_show", "place": "pudding", "back": "porch", "hour": 20.0, "no_cases": true, "goal": "Start the press conference", "sub": "Outside the house. I've closed the ROAD. I had a cone.", "at": "cf_proj", "need": ["cf_shown"], "cast": _stage, "verbs": {"cf_proj": "Dim the sun"}, "on": {"cf_proj": _show},
+		{"id": "cf_show", "place": "pudding", "back": "porch", "hour": 20.0, "no_cases": true, "goal": "Start the press conference", "sub": "Outside the house. I've closed the road. I had a cone.", "at": "cf_proj", "need": ["cf_shown"], "cast": _stage, "verbs": {"cf_proj": "Dim the sun"}, "on": {"cf_proj": _show},
 			"after": func() -> void:
 				if g.place.folk.has("Regular Steve"): g.place.drop("Regular Steve")
 				for id: String in ["cf_sheet", "cf_seats", "cf_proj", "cf_cone"]: if g.place.things.has(id): g.place.remove(id)}]
@@ -28,7 +28,7 @@ func _kiran() -> void:
 	if G.did("cf_kiran"):
 		g.bark("He's gone back to his fries. He's TIMING them.")
 		return
-	await talk([["Norb", "Kiran. Have you got anything that makes a photo eight feet TALL?"], ["Kiran", "I've got a slide projector. I got it at your mom's yard sale."], ["Norb", "That's OURS?"], ["Kiran", "It was four dollars. It came with stuff in it. Is it for a presentation?"], ["Norb", "It's for the END of presentations."], ["Kiran", "Cool. Bring it back with the bulb."]])
+	await talk([["Norb", "Kiran. Have you got anything that makes a photo eight feet tall?"], ["Kiran", "I've got a slide projector. I got it at your mom's yard sale."], ["Norb", "That's ours?"], ["Kiran", "It was four dollars. It came with stuff in it. Is it for a presentation?"], ["Norb", "It's for the END of presentations."], ["Kiran", "Cool. Bring it back with the bulb."]])
 	Sound.play("clue")
 	s.done("cf_kiran")
 
@@ -37,7 +37,7 @@ func _dale() -> void:
 	if G.did("cf_dale"):
 		g.bark("He's put it on his calendar. The square next to it says \"nap\".")
 		return
-	await talk([["Norb", "Sheriff. Tonight, eight o'clock, outside my house. I'm going PUBLIC."], ["Sheriff Buckley", "With my photograph? I've cleared a space for it. In the good drawer."], ["Norb", "There's three. All in focus. And they aren't going in a DRAWER, Dale. You'll see them when everybody else does, eight feet tall."], ["Sheriff Buckley", "Do you need a permit for that?"], ["Norb", "...Do I?"], ["Sheriff Buckley", "I was hoping you'd know. Will your mother be doing the little sausages?"]])
+	await talk([["Norb", "Sheriff. Tonight, eight o'clock, outside my house. I'm going public."], ["Sheriff Buckley", "With my photograph? I've cleared a space for it. In the good drawer."], ["Norb", "There's three. All in focus. And they aren't going in a DRAWER, Dale. You'll see them when everybody else does, eight feet tall."], ["Sheriff Buckley", "Do you need a permit for that?"], ["Norb", "...Do I?"], ["Sheriff Buckley", "I was hoping you'd know. Will your mother be doing the little sausages?"]])
 	Sound.play("clue")
 	s.done("cf_dale")
 
@@ -48,7 +48,7 @@ func _ida() -> void:
 		return
 	await talk([["Norb", "Mrs. Hendershot. You're the closest thing this town's got to a free press."], ["Mrs. Hendershot", "I write down who goes past my window, dear."], ["Norb", "That's what the TIMES does. Eight o'clock. My house."], ["Mrs. Hendershot", "Will there be chairs?"], ["Norb", "There'll be TEN chairs."], ["Mrs. Hendershot", "Then I'll come and look at them. I'll want something to put at the top of the page. What shall I say it's about?"]])
 	var i := await pick("headline", ["\"THE TRUTH, EIGHT FEET TALL.\"", "\"LOCAL MAN WAS RIGHT.\"", "\"WE ARE NOT ALONE.\""])
-	await talk([["Mrs. Hendershot", ["\"Norbert... has... grown.\" Go on, dear.", "Right about what, dear? ...I'll leave a space.", "Well, no. Your mother's in. I'll put it down, though."][i]], ["Norb", "And they say PRINT is dead."], ["Mrs. Hendershot", "There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the PRESS."]])
+	await talk([["Mrs. Hendershot", ["\"Norbert... has... grown.\" Go on, dear.", "Right about what, dear? ...I'll leave a space.", "Well, no. Your mother's in. I'll put it down, though."][i]], ["Norb", "And they say PRINT is dead."], ["Mrs. Hendershot", "There's nine cookies left, dear, if you've got a minute."], ["Norb", "The press can't BRIBE me. I'm bribing the press."]])
 	Sound.play("clue")
 	s.done("cf_ida")
 
@@ -64,7 +64,7 @@ func _stage() -> void:
 	if not p.things.has("cf_proj"):
 		p.put("bp_sheet", 15.0, 36.7, 0, {}, {"id": "cf_sheet", "free": true})
 		p.put("seats", 15.0, 39.4, 0, {"rows": 2, "n": 5}, {"id": "cf_seats", "free": true})
-		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. Mom threw in a LAMP.", {"reach": 1.7}))
+		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. Mom threw in a lamp.", {"reach": 1.7}))
 		p.put("bp_cone", 9.0, 40.0, 0, {}, {"id": "cf_cone", "free": true})
 		p._mark_paths()
 	for q: Array in [["Mom", 13.4, 39.4, "sit"], ["Mrs. Hendershot", 15.0, 39.4, "sit"], ["Sheriff Buckley", 16.6, 40.35, "sit"]]: _put(q[0], q[1], q[2] - 0.02, 180, q[3])
@@ -78,15 +78,15 @@ func _show() -> void:
 	g.cam(Vector3(15.0, 0, 38.9), 11.0)
 	await g.ui.fade(0.0, 0.5)
 	g.loose()
-	await talk([["Norb", "Ladies. Gentlemen. Members of the PRESS."], ["Mom", "Hi, sweetheart!"]] + _top(["I've got it at the top here, dear. \"NORBERT HAS GROWN.\"", "I've still got that space, dear. After \"right about\".", "I've counted, dear. There's four of us. You were quite correct."]) + [["Norb", "What you're about to see will change how you see EVERYTHING."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your QUESTIONS. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
+	await talk([["Norb", "Ladies. Gentlemen. Members of the press."], ["Mom", "Hi, sweetheart!"]] + _top(["I've got it at the top here, dear. \"NORBERT HAS GROWN.\"", "I've still got that space, dear. After \"right about\".", "I've counted, dear. There's four of us. You were quite correct."]) + [["Norb", "What you're about to see will change how you see everything."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your questions. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
 	var sc := await g.play(Slides.new({"photos": G.photos.slice(0, 3)}))
 	s.score("mom")
-	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."]])
+	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."]])
 	_put("Regular Steve", 18.6, 38.2, 230)
-	await talk([["Norb", "And that... is the TRUTH. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
+	await talk([["Norb", "And that... is the truth. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
 	var i := await pick("press", ["\"You're all in DENIAL.\"", "\"Did ANYBODY believe it?\"", "\"Thank you for coming.\""])
 	await talk([[["Sheriff Buckley", "I'm in a folding chair, son."]], [["Mom", "I believe you worked very hard on it, hon."], ["Norb", "That's not the same THING, Mother."], ["Mom", "No. It's a different thing."]], [["Mom", "..."], ["Mom", "Did you hear that, Ida? He said THANK you."], ["Mrs. Hendershot", "I've written it down."]]][i])
-	await talk([["Mom", "Who wants a little sausage?"], ["Sheriff Buckley", "I do. And I'll have a set of those photographs, son. I said I would. They've earned the good drawer."]] + _top(["I've finished my page. \"Eight feet tall, and still in his robe.\"", "I've filled in the space, dear. \"Local man was right about otters.\"", "I've finished my page. \"We are not alone. There are sausages.\""]) + [["Norb", "They had the truth eight feet TALL. They've gone for the SAUSAGES."], ["Norb", "...Fine. The forum. The forum will understand."]])
+	await talk([["Mom", "Who wants a little sausage?"], ["Sheriff Buckley", "I do. And I'll have a set of those photographs, son. I said I would. They've earned the good drawer."]] + _top(["I've finished my page. \"Eight feet tall, and still in his robe.\"", "I've filled in the space, dear. \"Local man was right about otters.\"", "I've finished my page. \"We are not alone. There are sausages.\""]) + [["Norb", "They had the truth eight feet tall. They've gone for the sausages."], ["Norb", "...Fine. The forum. The forum will understand."]])
 	g.lock()
 	g.cam_back()
 	g.loose()
@@ -95,7 +95,7 @@ func _show() -> void:
 
 class Slides extends Mini:
 	## Mom's vacation and his evidence, in one carousel. Find the right slide before he gets to the end of the sentence.
-	const MINE := [["THE TOAST", "It came to me at BREAKFAST. In the TOAST.", "toast"], ["THE CHART", "The numbers don't lie. Look at this CHART.", "chart"], ["ABDUCTION (DRAWING)", "This is me. Being TAKEN. I drew it from MEMORY.", "drawing"], ["THEIR EYE", "And THIS is what looked back at me. An EYE.", "eye"]]
+	const MINE := [["THE TOAST", "It came to me at breakfast. In the toast.", "toast"], ["THE CHART", "The numbers don't lie. Look at this chart.", "chart"], ["ABDUCTION (DRAWING)", "This is me. Being taken. I drew it from memory.", "drawing"], ["THEIR EYE", "And THIS is what looked back at me. An eye.", "eye"]]
 	const HERS := [["BRANSON, 1987", "branson", "Mom: \"That's Branson! We had the BEST pancakes.\""], ["THE BIG CHEESE", "cheese", "Mrs. Hendershot: \"Is that the actual size, dear?\""], ["AN OTTER", "otter", "Sheriff: \"I'd like to hear more about him.\""], ["MY THUMB", "thumb", "Mom: \"That's my thumb. That's a GOOD one of it.\""], ["NORBERT'S FIRST HAT", "hat", "Mom: \"He wouldn't take it off for the BATH.\""]]
 	var reel: Array = [] # [label, kind, photo id]
 	var say_: Array = [] # [line, which slide]
@@ -152,7 +152,7 @@ class Slides extends Mini:
 	func _land() -> void:
 		hit = reel[at_][0] == say_[n][1]
 		good += int(hit)
-		quip = ["Somebody in the second row says \"hm\".", "Sheriff: \"Huh.\"", "Mrs. Hendershot writes something DOWN.", "Mom claps. Just Mom."][n % 4] if hit else reel[at_][2] if reel[at_][1] not in ["photo", "toast", "chart", "drawing", "eye"] else "Mom: \"Is that the right one, hon?\""
+		quip = ["Somebody in the second row says \"hm\".", "Sheriff: \"Huh.\"", "Mrs. Hendershot writes something down.", "Mom claps. Just Mom."][n % 4] if hit else reel[at_][2] if reel[at_][1] not in ["photo", "toast", "chart", "drawing", "eye"] else "Mom: \"Is that the right one, hon?\""
 		show_ = 2.2
 		Sound.play("clue" if hit else "tick")
 

@@ -14,25 +14,25 @@ const LOOKS := {
 	"Dolores": {"skin": "e4bfa6", "hair": "f0eeea", "hair_style": "bun", "dress": "c87a9a", "pat": 4, "glasses": "8a5a7a", "belly": 0.3, "tall": 0.84},
 }
 const PLACES := {RINK: {"door": "door", "zoom": 12.5, "clock": "RUMBLE NIGHT", "notes": [[20, 25, "The door"], [20, 13, "The PIT"], [5, 21, "The bench"], [34, 6, "Skate rental. Never closed"]]}}
-const MEDALS := {"bdb_champ": ["Susan's Ribbon", "It's not mine. It's HERS. I'm only holding it.", "Beat all five at Robot Rumble."], "bdb_open": ["Queen Of The Pit", "She's got a sash. It gets caught in her WHEELS.", "Win five in a row in the open pit."]}
+const MEDALS := {"bdb_champ": ["Susan's Ribbon", "It's not mine. It's hers. I'm only holding it.", "Beat all five at Robot Rumble."], "bdb_open": ["Queen Of The Pit", "She's got a sash. It gets caught in her wheels.", "Win five in a row in the open pit."]}
 ## The open pit, once she's beaten all five. Anybody's machine, and something's always different about the floor.
 const RULES := {
-	"holes": ["THE HOLES MOVE", "Neville's put them on a TIMER."],
-	"oil": ["SOMEBODY SPILLED THE NACHO CHEESE", "It's slippery, and it's WARM."],
+	"holes": ["THE HOLES MOVE", "Neville's put them on a timer."],
+	"oil": ["SOMEBODY SPILLED THE NACHO CHEESE", "It's slippery, and it's warm."],
 	"dark": ["LIGHTS OUT", "Trish leaned on the switch."],
 	"heavy": ["HEAVY NIGHT", "Everybody's machine has had a big dinner."],
 	"quick": ["THIRTY SECONDS", "The rink's got a birthday party at four."],
-	"none": ["NO HOLES", "Somebody finally ASKED."]}
+	"none": ["NO HOLES", "Somebody finally asked."]}
 const NAMED := {"toast": ["BROWNED OFF", "CRUMB TRAY", "SETTING SEVEN", "THE BAGEL OF DOOM"], "dash": ["RAMPAGE", "DOORSTOP", "WEDGE ISSUE", "MIND THE STEP"], "spin": ["BEATEN EGG", "STIFF PEAK", "THE SPLATTER", "WHISKY BUSINESS"], "slow": ["SUNDAY ROAST", "STEW KNOWS", "THE LAST BEAN", "SLOW COOKER BY NAME"], "all": ["ISOSCELES", "HYPOTENUSE", "ACUTE ANGLE", "ANGLE GRIEVANCE"]}
 const OWNERS := {
-	"Marv": ["I found this one in the lost and found.", "Nobody's claimed her. I see why."], "Trish": ["Okay, I built this one ANGRY.", "Okay. I'm less angry now."],
+	"Marv": ["I found this one in the lost and found.", "Nobody's claimed her. I see why."], "Trish": ["Okay, I built this one angry.", "Okay. I'm less angry now."],
 	"Neville": ["I made it out of a wedding present.", "Don't tell my wife."], "Ambrose": ["Low and slow. But I've turned the dial.", "I'll turn the dial back."],
 	"Dolores": ["My grandson named him. He's four.", "I'll tell him he moved to a farm."], "Regular Steve": ["THIS IS MY MACHINE. I BOUGHT IT. IT WAS A FAN.", "IT IS A FAN AGAIN."]}
 const CASES := [
-	{"id": "rumble", "from": 2, "sticker": "toaster", "post": ["MACHINES SEEN FIGHTING", "Crowd of sixty \"cheered them on\"", "Kitchen appliances did battle at the old roller rink on Saturday. A toaster was thrown eleven feet. The winner, a vacuum cleaner, was returned to a house on Maple Street, where it did the stairs. Its owner's mother says it's never run better."], "title": "Rise Of The Machines", "lead": "Toasters are going missing. And mixers. And a perfectly good CROCKPOT. They're not being stolen. They're being RECRUITED.",
+	{"id": "rumble", "from": 2, "sticker": "toaster", "post": ["MACHINES SEEN FIGHTING", "Crowd of sixty \"cheered them on\"", "Kitchen appliances did battle at the old roller rink on Saturday. A toaster was thrown eleven feet. The winner, a vacuum cleaner, was returned to a house on Maple Street, where it did the stairs. Its owner's mother says it's never run better."], "title": "Rise Of The Machines", "lead": "Toasters are going missing. And mixers. And a perfectly good crockpot. They're not being stolen. They're being recruited.",
 		"stops": [
-			{"at": "microwave", "place": "pudding", "hint": "There's a gap on our kitchen counter, next to the microwave. That's where the TOASTER goes.", "talk": [["Norb", "It's gone. There's four little clean marks where it stood. And a WHEEL."], ["Norb", "And there's a note. \"GONE TO THE RINK. BACK BY NINE.\""], ["Norb", "..."], ["Norb", "The toaster left a NOTE."], ["Norb", "Dot's mixer went on Wednesday. Gus's crockpot went Friday. Nobody's TAKING them. They're walking OUT."], ["Norb", "I need somebody on the INSIDE. A machine I can trust. One that's never let me down."], ["Norb", "...I'll need my mother's vacuum."]], "story": "bdb_build"}],
-		"at": "pc", "place": "basement", "hint": "Everybody on the forum wants the RESULT. It's on the computer. Susan's charging. She's EARNED it.", "talk": [["Norb", "\"RUMBLE FINAL. WINNER:\" and then there's a box."]],
+			{"at": "microwave", "place": "pudding", "hint": "There's a gap on our kitchen counter, next to the microwave. That's where the TOASTER goes.", "talk": [["Norb", "It's gone. There's four little clean marks where it stood. And a wheel."], ["Norb", "And there's a note. \"GONE TO THE RINK. BACK BY NINE.\""], ["Norb", "..."], ["Norb", "The toaster left a note."], ["Norb", "Dot's mixer went on Wednesday. Gus's crockpot went Friday. Nobody's TAKING them. They're walking out."], ["Norb", "I need somebody on the inside. A machine I can trust. One that's never let me down."], ["Norb", "...I'll need my mother's vacuum."]], "story": "bdb_build"}],
+		"at": "pc", "place": "basement", "hint": "Everybody on the forum wants the result. It's on the computer. Susan's charging. She's EARNED it.", "talk": [["Norb", "\"RUMBLE FINAL. WINNER:\" and then there's a box."]],
 		"q": ["SUSAN", "MURDER TRIANGLE", "ME"], "right": 2,
 		"wrong": ["She had him by the edge. Then I asked about a hinge. That's on MY record, not hers.", "He was in nine pieces, on a blanket. He looked very happy.", ""],
 		"after": [["Norb", "They've written back already. \"Who's ME?\""], ["Norb", "\"Undefeated since the spring. Three foot two. In bed by eight.\""]],
@@ -40,25 +40,25 @@ const CASES := [
 ]
 ## What Susan can wear: name, what it says, then speed, grip, weight, bite, reach. Later ones are won.
 const PARTS := [
-	["ON THE FRONT", [["A spatula", "It FLIPS. It was born to flip.", 0, 0, 0, 0.5, 1.0], ["A pizza wheel", "It's sharp. It's still got cheese on it.", 0, 0, 0, 1.0, 0.0], ["A hair dryer", "You don't have to touch them. You just make them UNCOMFORTABLE.", 0, 0, 0, 0.2, 1.9], ["Mom's rolling pin", "It's been in the family for three FIGHTS.", 0, 0, 0.35, 0.9, 0.7]]],
-	["ON THE OUTSIDE", [["Just Susan", "She's perfect as she is.", 0, 0, 0, 0, 0], ["A colander", "It's armor. It DRAINS.", -0.1, 0, 0.4, 0, 0], ["A sofa cushion", "They'll bounce right off. So will SHE.", 0.05, -0.1, 0.25, 0, 0], ["A wok", "It's the wok of a KING.", -0.05, 0.05, 0.55, 0, 0]]],
-	["UNDERNEATH", [["Roller skates", "Fast. She can't stop. She doesn't WANT to.", 0.35, -0.3, 0, 0, 0], ["Chair wheels", "From my own chair. I'm standing for THIS.", 0, 0.15, 0, 0, 0], ["Mower wheels", "Slow. But she goes where she's GOING.", -0.15, 0.4, 0.2, 0, 0], ["Shopping cart wheels", "Three good ones. One with its own IDEAS.", 0.25, 0.1, 0.1, 0, 0]]]]
+	["ON THE FRONT", [["A spatula", "It flips. It was born to flip.", 0, 0, 0, 0.5, 1.0], ["A pizza wheel", "It's sharp. It's still got cheese on it.", 0, 0, 0, 1.0, 0.0], ["A hair dryer", "You don't have to touch them. You just make them uncomfortable.", 0, 0, 0, 0.2, 1.9], ["Mom's rolling pin", "It's been in the family for three fights.", 0, 0, 0.35, 0.9, 0.7]]],
+	["ON THE OUTSIDE", [["Just Susan", "She's perfect as she is.", 0, 0, 0, 0, 0], ["A colander", "It's armor. It drains.", -0.1, 0, 0.4, 0, 0], ["A sofa cushion", "They'll bounce right off. So will she.", 0.05, -0.1, 0.25, 0, 0], ["A wok", "It's the wok of a king.", -0.05, 0.05, 0.55, 0, 0]]],
+	["UNDERNEATH", [["Roller skates", "Fast. She can't stop. She doesn't WANT to.", 0.35, -0.3, 0, 0, 0], ["Chair wheels", "From my own chair. I'm standing for this.", 0, 0.15, 0, 0, 0], ["Mower wheels", "Slow. But she goes where she's going.", -0.15, 0.4, 0.2, 0, 0], ["Shopping cart wheels", "Three good ones. One with its own ideas.", 0.25, 0.1, 0.1, 0, 0]]]]
 ## Who's to beat: whose, the machine, colour, speed, weight, bite, trick, before, after.
 const LADDER := [
-	["Marv", "TOAST MALONE", "d8a060", 0.55, 0.9, 0.4, "toast", "He's a toaster. He's got two slots and one IDEA.", "He's browned. He'll be fine. He's just browned."],
-	["Trish", "DOORMAT", "5aa0a8", 1.05, 0.7, 0.45, "dash", "She's a wedge. She gets under people. So do I.", "Okay, how much does that vacuum WEIGH?"],
+	["Marv", "TOAST MALONE", "d8a060", 0.55, 0.9, 0.4, "toast", "He's a toaster. He's got two slots and one idea.", "He's browned. He'll be fine. He's just browned."],
+	["Trish", "DOORMAT", "5aa0a8", 1.05, 0.7, 0.45, "dash", "She's a wedge. She gets under people. So do I.", "Okay, how much does that vacuum weigh?"],
 	["Neville", "SIR WHISKS", "d8d8e0", 0.76, 0.85, 0.42, "spin", "He whisks. It's all in the name, really.", "Oh, well fought. He's not even stiff."],
 	["Ambrose", "THE CROCKPOT", "8a5a4a", 0.6, 1.7, 1.0, "slow", "Eight hours on low. That's how long you'll be here.", "...She's lifted my lid."],
 	["Dolores", "MURDER TRIANGLE", "d83a6a", 1.12, 1.15, 0.95, "all", "Oh, hello, dear. Don't mind him. He only wants to hurt you.", "Well! Isn't she a strong girl."]]
 const TALK := {
-	"Marv": [[["Marv", "I used to have toast. Now I've got a CHAMPION."], ["Norb", "What do you have for breakfast?"], ["Marv", "Bread."]], [["Marv", "He pops when he's happy. He pops when he's on fire. You learn the difference."]]],
+	"Marv": [[["Marv", "I used to have toast. Now I've got a champion."], ["Norb", "What do you have for breakfast?"], ["Marv", "Bread."]], [["Marv", "He pops when he's happy. He pops when he's on fire. You learn the difference."]]],
 	"Trish": [[["Trish", "I'm an accountant. I had to have ONE thing with a blade."]], [["Trish", "I built her in a weekend. Then I built her again for four years."]]],
 	"Neville": [[["Neville", "I teach baking. We lost a lot of whisks to this."], ["Norb", "They didn't DIE for nothing."], ["Neville", "No. They died for third place."]], [["Neville", "He can also do a meringue."]]],
 	"Ambrose": [[["Ambrose", "My wife said it was me or the crockpot."], ["Norb", "..."], ["Ambrose", "She's over there. She does the wiring."]], [["Ambrose", "There's a stew in him. For the weight. It's a good stew."]]],
 	"Dolores": [[["Dolores", "Would you like a toffee, dear?"], ["Norb", "Is it a trick?"], ["Dolores", "It's a toffee."]], [["Dolores", "I used to knit. It's the same thing, really. You just go in and out until it's finished."]]],
 	"Kiran": [[["Kiran", "I'm the announcer. I've got a mic and everything."], ["Norb", "What do you say?"], ["Kiran", "Mostly \"whoa\"."]]],
 	"Regular Steve": [[["Regular Steve", "I HAVE COME TO SEE THE SMALL ONES FIGHT. IN MY TOWN, WHICH IS THIS TOWN, THE LARGE ONES DO IT."]]]}
-const BOUTS := [["bdb_w1", "Get in the pit: Toast Malone", "He's Marv's. He's WARM. He's got a grudge against bread.", "@Marv"], ["bdb_w2", "Get in the pit: Doormat", "She's flat, she's fast, and she says WELCOME.", "@Trish"]]
+const BOUTS := [["bdb_w1", "Get in the pit: Toast Malone", "He's Marv's. He's warm. He's got a grudge against bread.", "@Marv"], ["bdb_w2", "Get in the pit: Doormat", "She's flat, she's fast, and she says welcome.", "@Trish"]]
 
 var s: Story
 var g: Game:
@@ -103,11 +103,11 @@ static func place(key: String, p: Place) -> void:
 	p.put("bd_b_sign", 20.0, 2.14, 0, {}, {"free": true}).set_meta("wall", true)
 	p.put("bd_b_bench", 5.0, 19.0, 90, {}, u("bdb_bench", "The bench", "", {"reach": 2.0}))
 	p.put("bd_b_susan", 7.6, 17.6, 40, {}, u("bdb_susan", "Susan", "She's had a new belt. She's STANDING differently."))
-	for q: Array in [[10.6, 8.6, "toast"], [31.6, 8.4, "mat"], [31.8, 15.6, "whisk"], [9.0, 13.2, "pot"], [27.4, 20.0, "tri"]]: p.put("bd_b_bot", q[0], q[1], q[0] * 23.0, {"sort": q[2]}, u("bdb_b_" + q[2], {"toast": "Toast Malone", "mat": "Doormat", "whisk": "Sir Whisks", "pot": "The Crockpot", "tri": "Murder Triangle"}[q[2]], {"toast": "He's set to SEVEN.", "mat": "She says \"WELCOME\". She doesn't MEAN it.", "whisk": "He's got a little shield. It's a JAR lid.", "pot": "He smells like stew. He IS stew.", "tri": "It's got eyes. They're buttons. She's sewn them ON."}[q[2]]))
-	p.put("bd_b_skates", 34.6, 4.4, 0, {}, u("bdb_skates", "Skate rental", "Four hundred skates. They're all a size SIX."))
+	for q: Array in [[10.6, 8.6, "toast"], [31.6, 8.4, "mat"], [31.8, 15.6, "whisk"], [9.0, 13.2, "pot"], [27.4, 20.0, "tri"]]: p.put("bd_b_bot", q[0], q[1], q[0] * 23.0, {"sort": q[2]}, u("bdb_b_" + q[2], {"toast": "Toast Malone", "mat": "Doormat", "whisk": "Sir Whisks", "pot": "The Crockpot", "tri": "Murder Triangle"}[q[2]], {"toast": "He's set to seven.", "mat": "She says \"WELCOME\". She doesn't MEAN it.", "whisk": "He's got a little shield. It's a JAR lid.", "pot": "He smells like stew. He is stew.", "tri": "It's got eyes. They're buttons. She's sewn them on."}[q[2]]))
+	p.put("bd_b_skates", 34.6, 4.4, 0, {}, u("bdb_skates", "Skate rental", "Four hundred skates. They're all a size six."))
 	p.put("bd_b_stuff", 35.8, 21.6, 270, {}, u("bdb_lost", "Lost and found", "A glove. A smaller glove. Something under a sheet that says \"HELLO, N\"."))
-	p.put("bleachers", 20.0, 4.6, 0, {}, u("bdb_seats", "The seats", "There's sixty people, on a Saturday, watching a TOASTER. I've never felt so at home."))
-	p.put("vending", 3.0, 8.0, 90, {}, u("bdb_vend", "Vending machine", "I've told it to stay CALM. I've told it it's not its fight."))
+	p.put("bleachers", 20.0, 4.6, 0, {}, u("bdb_seats", "The seats", "There's sixty people, on a Saturday, watching a toaster. I've never felt so at home."))
+	p.put("vending", 3.0, 8.0, 90, {}, u("bdb_vend", "Vending machine", "I've told it to stay calm. I've told it it's not its fight."))
 	for q: Array in [[8, 6, "ff8ad0", 1.0], [20, 12, "fff0d0", 1.7], [32, 6, "8ad0ff", 1.0], [8, 21, "ffe0b0", 0.9], [32, 21, "c0a0ff", 0.9], [20, 22, "ffd0a0", 0.9]]: p.put("tube", q[0], q[1], 0, {"lc": q[2], "e": q[3], "r": 9.0}, {"free": true})
 	for q: Array in [[6.0, 28.4], [30.0, 28.4]]: p.put("car", q[0], q[1], 90, {"c": "5a6a7a"})
 
@@ -185,10 +185,10 @@ static func use(st: Story, id: String) -> bool:
 		"bdb_door":
 			if not free:
 				if G.step_id == "bdb_build": return false
-				c.g.bark("I'm not leaving her here. She doesn't know ANYBODY.")
+				c.g.bark("I'm not leaving her here. She doesn't know anybody.")
 			else: await st._travel("pudding", "circuit")
 		"bdb_bench": await c.g.play(Build.new())
-		"bdb_pit": await c.ladder() if free else c.g.bark("It's sixty people and a hole. I'll wait till I'm CALLED.")
+		"bdb_pit": await c.ladder() if free else c.g.bark("It's sixty people and a hole. I'll wait till I'm called.")
 	return true
 
 
@@ -231,7 +231,7 @@ func open_pit() -> void:
 	var k := await g.play(Pit.new({"q": q, "rule": rule}))
 	if k < 0.5:
 		b["streak"] = 0
-		await talk([["Norb", "She's going to need a new SPATULA. And a minute."]])
+		await talk([["Norb", "She's going to need a new spatula. And a minute."]])
 		g.ui.toast("The open pit: %d in a row" % run, "Best: %d." % int(b.get("open_best", 0)), UI.AMBER)
 		return
 	b["streak"] = run + 1
@@ -247,7 +247,7 @@ func bout(i: int, rule := "") -> float:
 	await talk([[q[0], q[7]]])
 	var k := await g.play(Pit.new({"i": i, "rule": rule}))
 	if k < 0.5:
-		await talk([["Norb", "She let him have that one. She's POLITE."], [q[0], "Bring her over. I've got tape."]])
+		await talk([["Norb", "She let him have that one. She's polite."], [q[0], "Bring her over. I've got tape."]])
 		return k
 	await talk([[q[0], q[8]]])
 	var b := box()
@@ -256,7 +256,7 @@ func bout(i: int, rule := "") -> float:
 		b["won"] = i + 1
 		var new := []
 		for r in 3: if have(r) > had[r]: new.append(PARTS[r][1][have(r) - 1][0])
-		g.ui.toast("%d of %d beaten" % [i + 1, LADDER.size()], ("New on the bench: %s." % " and ".join(new).to_lower() if not new.is_empty() else "She's got a RIBBON. She's got it around her neck."), UI.AMBER)
+		g.ui.toast("%d of %d beaten" % [i + 1, LADDER.size()], ("New on the bench: %s." % " and ".join(new).to_lower() if not new.is_empty() else "She's got a ribbon. She's got it around her neck."), UI.AMBER)
 	return k
 
 
@@ -280,13 +280,13 @@ func _fight(flag: String, i: int, before: Array, after: Array, rule := "") -> vo
 
 func _steps() -> Array:
 	return [
-	{"id": "bdb_build", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 11.0, "title": ["MAPLE STREET, SATURDAY MORNING.", "Rise Of The Machines"], "goal": "Get the vacuum", "sub": "She's Mom's. I'll have to ask. I'll have to ask NICELY.", "at": "@Mom", "need": ["bdb_susan"],
+	{"id": "bdb_build", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 11.0, "title": ["MAPLE STREET, SATURDAY MORNING.", "Rise Of The Machines"], "goal": "Get the vacuum", "sub": "She's Mom's. I'll have to ask. I'll have to ask nicely.", "at": "@Mom", "need": ["bdb_susan"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "Somebody in this house has WHEELS. And a grudge against crumbs."]]),
+			await talk([["Norb", "Somebody in this house has wheels. And a grudge against crumbs."]]),
 		"on": {"@Mom": func() -> void:
 			if G.did("bdb_susan"): return
-			await talk([["Mom", "You want to VACUUM?"], ["Norb", "I want to borrow her. For a... meeting."], ["Mom", "What sort of a meeting, hon?"], ["Norb", "There'll be other appliances."], ["Mom", "Oh, the Rumble! I lent them the toaster, hon. I left you a note."], ["Norb", "YOU left the... Yes. Obviously. I knew it was you."], ["Mom", "Well, it'll be nice for her. She doesn't get out."], ["Norb", "Has she got a name?"], ["Mom", "It's Susan, honey. It's always been Susan. She was at your christening."], ["Norb", "...HELLO, Susan. What do you want on your FRONT?"]])
+			await talk([["Mom", "You want to vacuum?"], ["Norb", "I want to borrow her. For a... meeting."], ["Mom", "What sort of a meeting, hon?"], ["Norb", "There'll be other appliances."], ["Mom", "Oh, the Rumble! I lent them the toaster, hon. I left you a note."], ["Norb", "YOU left the... Yes. Obviously. I knew it was you."], ["Mom", "Well, it'll be nice for her. She doesn't get out."], ["Norb", "Has she got a name?"], ["Mom", "It's Susan, honey. It's always been Susan. She was at your christening."], ["Norb", "...HELLO, Susan. What do you want on your front?"]])
 			await g.play(Build.new())
 			await talk([["Mom", "Have her back by nine. And empty her."]])
 			s.done("bdb_susan")},
@@ -295,30 +295,30 @@ func _steps() -> Array:
 	{"id": "bdb_rink", "aside": true, "no_cases": true, "place": RINK, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE OLD ROLLER RINK. SIXTY PEOPLE. ONE EXTENSION CORD.", "Robot Rumble"], "goal": BOUTS[0][1], "sub": BOUTS[0][2], "goals": BOUTS, "need": ["bdb_w1", "bdb_w2"], "at": func() -> String: return _after(BOUTS),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Kiran", "WHOA. Hi. Testing. Whoa."], ["Norb", "Stay close, Susan. Don't tell anybody your VOLTAGE."]]),
+			await talk([["Kiran", "WHOA. Hi. Testing. Whoa."], ["Norb", "Stay close, Susan. Don't tell anybody your voltage."]]),
 		"on": {
-			"@Marv": func() -> void: await _fight("bdb_w1", 0, [["Norb", "Is it... AWAKE?"], ["Marv", "He's plugged in. It's the same thing."]], [["Norb", "She PUSHED him. She's never pushed anybody."], ["Marv", "Look at his little springs! You want to see his springs?"], ["Norb", "...Yes. Yes, I DO."], ["Marv", "You're all right. So here's a tip. The triangle, in the corner. Dolores's. I've NEVER seen her touch the controls."]]),
-			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a VACUUM?"], ["Norb", "Is that a mat?"], ["Trish", "...Fair."], [null, "thump"], ["Kiran", "Whoa. Uh. Who leaned on the lights?"], ["Trish", "That'd be me."], ["Norb", "Leave them OFF. Susan's got a HEADLIGHT. She does under the BEDS."]], [["Trish", "Okay. Before you go in with the triangle. Watch her hands. She KNITS."], ["Norb", "During the fight?"], ["Trish", "She did a whole sleeve in the spring."], ["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, OH NO?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]], "dark")},
+			"@Marv": func() -> void: await _fight("bdb_w1", 0, [["Norb", "Is it... AWAKE?"], ["Marv", "He's plugged in. It's the same thing."]], [["Norb", "She PUSHED him. She's never pushed anybody."], ["Marv", "Look at his little springs! You want to see his springs?"], ["Norb", "...Yes. Yes, I do."], ["Marv", "You're all right. So here's a tip. The triangle, in the corner. Dolores's. I've never seen her touch the controls."]]),
+			"@Trish": func() -> void: await _fight("bdb_w2", 1, [["Trish", "Is that a vacuum?"], ["Norb", "Is that a mat?"], ["Trish", "...Fair."], [null, "thump"], ["Kiran", "Whoa. Uh. Who leaned on the lights?"], ["Trish", "That'd be me."], ["Norb", "Leave them off. Susan's got a headlight. She does under the beds."]], [["Trish", "Okay. Before you go in with the triangle. Watch her hands. She knits."], ["Norb", "During the fight?"], ["Trish", "She did a whole sleeve in the spring."], ["Kiran", "Whoa! WHOA! And the final's gonna be, um, Susan! And... oh no."], ["Norb", "What do you mean, oh no?"], ["Dolores", "Is it me, dear? Oh, good. I'll just take his cozy off."]], "dark")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
-	{"id": "bdb_final", "aside": true, "no_cases": true, "place": RINK, "spot": "pit", "turn": 90.0, "hour": 20.4, "title": ["THE FINAL.", "Murder Triangle"], "goal": "Face Dolores", "sub": "She's knitted it a HAT.", "at": "@Dolores", "need": ["bdb_won"],
+	{"id": "bdb_final", "aside": true, "no_cases": true, "place": RINK, "spot": "pit", "turn": 90.0, "hour": 20.4, "title": ["THE FINAL.", "Murder Triangle"], "goal": "Face Dolores", "sub": "She's knitted it a hat.", "at": "@Dolores", "need": ["bdb_won"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the parking lot."], ["Norb", "And nobody's DRIVING him. I've been watching her hands. They're full of WOOL. It's happened. One of them's looked UP."], ["Norb", "Susan. Look at me. You've done the STAIRS. There's thirteen of them. You can do this."]]),
+			await talk([["Neville", "She's beaten everyone since the spring. He threw my cousin's rice cooker into the parking lot."], ["Norb", "And nobody's DRIVING him. I've been watching her hands. They're full of wool. It's happened. One of them's looked up."], ["Norb", "Susan. Look at me. You've done the stairs. There's thirteen of them. You can do this."]]),
 		"on": {
 			"@Marv": func() -> void: await talk([["Marv", "Go for the back wheels. That's what I'd do, if I still had a toaster."]]),
 			"@Dolores": func() -> void:
 				if G.did("bdb_won"): return
 				await talk([["Dolores", LADDER[4][7]], ["Norb", "He's got BUTTONS for eyes."], ["Dolores", "He picked them himself."], ["Norb", "Who's got the controls, Dolores?"], ["Dolores", "Oh, I never touch them, dear. He knows what he wants."], ["Norb", "...That's what I was AFRAID of."]])
 				await g.play(Pit.new({"i": 4, "short": true}))
-				await talk([[null, "pop"], ["Kiran", "Whoa. He's stopped. The triangle's stopped."], ["A Voice Under The Table", "Uh oh."], ["Norb", "..."], ["Norb", "Dolores. Your tablecloth SPOKE."], ["Dolores", "That's my grandson, dear. He's four. He likes it under there."], ["Norb", "HE'S been driving? Since the SPRING?"], ["A Voice Under The Table", "Vroom."],
-					 ["Dolores", "Oh dear. Oh, it's his hinge. It's his poor hinge."], ["Norb", "She's got him right by the edge. One PUSH. That's the whole thing. That's the RIBBON."], ["Norb", "..."], ["Norb", "...How's it DO that? With the hinge?"], ["Dolores", "What, dear?"], ["Norb", "It went two ways at once. I SAW it. How's it do that?"], ["Dolores", "..."], ["Dolores", "...They mostly just scream, dear. I never get to the hinge."], ["Dolores", "Well. You take a corset spring. Hold this. Now, my mother always said..."]])
+				await talk([[null, "pop"], ["Kiran", "Whoa. He's stopped. The triangle's stopped."], ["A Voice Under The Table", "Uh oh."], ["Norb", "..."], ["Norb", "Dolores. Your tablecloth spoke."], ["Dolores", "That's my grandson, dear. He's four. He likes it under there."], ["Norb", "HE'S been driving? Since the spring?"], ["A Voice Under The Table", "Vroom."],
+					 ["Dolores", "Oh dear. Oh, it's his hinge. It's his poor hinge."], ["Norb", "She's got him right by the edge. One push. That's the whole thing. That's the ribbon."], ["Norb", "..."], ["Norb", "...How's it DO that? With the hinge?"], ["Dolores", "What, dear?"], ["Norb", "It went two ways at once. I saw it. How's it do that?"], ["Dolores", "..."], ["Dolores", "...They mostly just scream, dear. I never get to the hinge."], ["Dolores", "Well. You take a corset spring. Hold this. Now, my mother always said..."]])
 				await g.ui.fade(1.0, 0.7)
 				g.lock()
 				await g.wait(0.6)
 				g.loose()
 				g.ui.fade(0.0, 0.8)
-				await talk([["Ambrose", "...and THAT'S why you never use the low setting."], ["Trish", "Can I see in the vacuum? Can I look in her?"], ["Norb", "She's shy. ...Go ON, then."], ["Marv", "That's a beautiful belt."], ["Norb", "I did that. That was ME."], ["Dolores", "He's going again! Look at him! Watch your ankles!"], ["Norb", "What time do they shut?"], ["Kiran", "An hour ago. So, like. Who won?"], ["Norb", "..."], ["A Voice Under The Table", "ME."]])
+				await talk([["Ambrose", "...and THAT'S why you never use the low setting."], ["Trish", "Can I see in the vacuum? Can I look in her?"], ["Norb", "She's shy. ...Go ON, then."], ["Marv", "That's a beautiful belt."], ["Norb", "I did that. That was me."], ["Dolores", "He's going again! Look at him! Watch your ankles!"], ["Norb", "What time do they shut?"], ["Kiran", "An hour ago. So, like. Who won?"], ["Norb", "..."], ["A Voice Under The Table", "ME."]])
 				s.done("bdb_won")},
 		"after": func() -> void:
 			box()["open"] = true
@@ -358,7 +358,7 @@ class Build extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("SUSAN", "Up and down: which part. Left and right: change it. %s when she's READY." % Controls.key("use"))
+		frame("SUSAN", "Up and down: which part. Left and right: change it. %s when she's ready." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 70), Vector2(300, 400)), Color("4a3a30"))
 		for i in 6: draw_line(a + Vector2(24, 116 + i * 64), a + Vector2(324, 116 + i * 64), Color("3e3028"), 3)
@@ -405,7 +405,7 @@ class Pit extends Mini:
 	const R := Rect2(30, 78, 820, 380)
 	var HOLES := [Vector2(230, 350), Vector2(650, 186)]
 	var rule := ""
-	const SAYS := ["WHOA!", "Whoa.", "Oh, WHOA.", "That's, like, a dent!", "He's gonna feel that. If he feels."]
+	const SAYS := ["WHOA!", "Whoa.", "Oh, whoa.", "That's, like, a dent!", "He's gonna feel that. If he feels."]
 	var q: Array = []
 	var me := {}
 	var it := {}
@@ -446,7 +446,7 @@ class Pit extends Mini:
 						b.erase("gone")
 						b.at = Vector2(110, 160) if (me if b == it else it).at.x > 440 else Vector2(770, 390)
 						b.v = Vector2.ZERO
-					said = "I got a HOOK. He's back in!"
+					said = "I got a hook. He's back in!"
 					said_t = 1.2
 			return
 		if rule == "holes": HOLES = [Vector2(440 + cos(t * 0.35 + 1.5) * 270, 268 + sin(t * 0.35 + 1.5) * 110), Vector2(440 + cos(t * 0.35 - 1.64) * 270, 268 + sin(t * 0.35 - 1.64) * 110)]
@@ -561,7 +561,7 @@ class Pit extends Mini:
 		end(0.6 + 0.4 * me.hp if won else 0.45 * (1.0 - it.hp))
 
 	func _draw() -> void:
-		frame("THE PIT", "%s drives. %s to CHARGE. Mind the holes." % [Controls.key("move"), Controls.key("use")] if Bots.stat(4) < 1.5 else "%s drives. %s to BLOW. Mind the holes." % [Controls.key("move"), Controls.key("use")])
+		frame("THE PIT", "%s drives. %s to charge. Mind the holes." % [Controls.key("move"), Controls.key("use")] if Bots.stat(4) < 1.5 else "%s drives. %s to blow. Mind the holes." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + R.position - Vector2(16, 16), R.size + Vector2(32, 32)), Color("e8c040"))
 		for i in 22: draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, R.size.y), Vector2(18, 16)), Color("2a2628")); draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, -16), Vector2(18, 16)), Color("2a2628"))

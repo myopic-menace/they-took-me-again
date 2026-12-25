@@ -12,16 +12,16 @@ const HIS := [2900, 2300, 1700] # what TRU had already
 ## What BRD left: [the score, the words, one to a row, what Norb makes of it, what he can answer, what he says when he has].
 const ROUNDS := [
 	[1500, ["BRD"], "TRU. TRU. TRU. ...BRD? Who's BRD? That's MY board.", [], ""],
-	[3100, ["HEY", "BRO"], "Three thousand one hundred. By a BIRD. It's put \"HEY\". It's TALKING to me.", ["WHO", "SHH", "NO"], "They can TYPE now. That's going on the map. Near the top."],
-	[3500, ["ITS", "BRD"], "\"IT'S BIRD.\" It's just come out and ADMITTED it.", ["AHA", "WHY", "OK"], "You can't rattle it. It's got nothing to lose. It lives in a TREE."],
-	[3900, ["FRY", "4 U"], "\"FRY. FOR YOU.\" ...There's a french fry on top of the machine. In a napkin. It's CURLY.", ["THX", "HOT", "NOM"], "A bird gave up a FRY. Do you know what that means, to a bird?"],
+	[3100, ["HEY", "BRO"], "Three thousand one hundred. By a bird. It's put \"HEY\". It's TALKING to me.", ["WHO", "SHH", "NO"], "They can TYPE now. That's going on the map. Near the top."],
+	[3500, ["ITS", "BRD"], "\"IT'S BIRD.\" It's just come out and ADMITTED it.", ["AHA", "WHY", "OK"], "You can't rattle it. It's got nothing to lose. It lives in a tree."],
+	[3900, ["FRY", "4 U"], "\"FRY. FOR YOU.\" ...There's a french fry on top of the machine. In a napkin. It's curly.", ["THX", "HOT", "NOM"], "A bird gave up a fry. Do you know what that means, to a bird?"],
 	[4300, ["U R", "GUD"], "\"YOU ARE GOOD.\" ...Nobody's put that on a machine before. Not about me. I've LOOKED.", ["U 2", "TRU", "AWW"], "I've been a little hard on birds."],
-	[4700, ["SAT", "3PM", "2PL"], "\"SATURDAY. 3 PM. TWO PLAYER.\" It wants to MEET.", ["YES", "K", "UM"], "I'll need birdseed. Is that rude? I'll bring it in a COAT pocket. I'll see how it goes."],
+	[4700, ["SAT", "3PM", "2PL"], "\"SATURDAY. 3 PM. TWO PLAYER.\" It wants to meet.", ["YES", "K", "UM"], "I'll need birdseed. Is that rude? I'll bring it in a COAT pocket. I'll see how it goes."],
 ]
-const MEDALS := {"wv_brd": ["Two Player", "There's somebody at the machine who's nearly as good as me. We've never discussed SPECIES.", "Keep going back to Space Raccoon at Circuit Barn, and keep beating whoever keeps beating him."]}
-const NEWS := {"wv_arcade": {"when": ["photos", 1], "in": "pudding", "thing": "arcade", "say": ["Space Raccoon works", "The machine at Circuit Barn. Somebody else has gotten onto the BOARD."], "c": "ffd040"}}
-const FACTS := ["Arcade machines only ever gave you three letters. Whole friendships had to fit in that. \"HI.\" And there's a letter left OVER.",
-	["@Kiran", "He's let me have that machine on free play since 2011. I've saved about nine hundred dollars. I ought to be RICH."]]
+const MEDALS := {"wv_brd": ["Two Player", "There's somebody at the machine who's nearly as good as me. We've never discussed species.", "Keep going back to Space Raccoon at Circuit Barn, and keep beating whoever keeps beating him."]}
+const NEWS := {"wv_arcade": {"when": ["photos", 1], "in": "pudding", "thing": "arcade", "say": ["Space Raccoon works", "The machine at Circuit Barn. Somebody else has gotten onto the board."], "c": "ffd040"}}
+const FACTS := ["Arcade machines only ever gave you three letters. Whole friendships had to fit in that. \"HI.\" And there's a letter left over.",
+	["@Kiran", "He's let me have that machine on free play since 2011. I've saved about nine hundred dollars. I ought to be rich."]]
 
 
 static func box() -> Dictionary: return Extras.box("wv_arcade")
@@ -95,7 +95,7 @@ static func use(s: Story, id: String) -> bool:
 		if again and not g.robot: continue
 		if won: g.bark(ROUNDS[round_()][4] if num("at") > 0 else "And STAY fourth.")
 		elif done(): g.bark(Fresh.of(["The raccoon's getting older. We ALL are.", "Good run. I'll leave it on for the next guy.", "He got a boot and a burrito. That's a good DAY, for a raccoon."]))
-		else: g.bark(Fresh.of(["%s to beat. I had my thumb in the wrong PLACE.", "%s. It hasn't even got THUMBS.", "It's %s. I'll come at it with a clear head and a snack."]) % Quarters.commas(target()))
+		else: g.bark(Fresh.of(["%s to beat. I had my thumb in the wrong place.", "%s. It hasn't even got thumbs.", "It's %s. I'll come at it with a clear head and a snack."]) % Quarters.commas(target()))
 		break
 	return true
 
@@ -106,7 +106,7 @@ static func _answer(s: Story) -> void:
 	var can: Array = ROUNDS[round_()][3]
 	if can.is_empty(): return
 	g.lock()
-	await g.say("Norb", ["I'm on top. It wants three letters. I've got to make them COUNT.", "Three letters. What do you say to a bird?", "Top again. Three letters. Take your TIME, Norbert."][num("at") % 3])
+	await g.say("Norb", ["I'm on top. It wants three letters. I've got to make them count.", "Three letters. What do you say to a bird?", "Top again. Three letters. Take your TIME, Norbert."][num("at") % 3])
 	var k := clampi(await g.ask(can), 0, can.size() - 1)
 	var said: Array = box().get_or_add("said", [])
 	said.append(can[k])
@@ -119,11 +119,11 @@ static func _meet(s: Story) -> void:
 	var g := s.g
 	box().merge({"told": true, "best": maxi(num("best"), 4800)}, true)
 	G.save()
-	await g.talk([["Norb", "Saturday. 3 PM. I came at 2:15, to get a good look at the SKY."], ["Norb", "There was a man already standing here. Tank top. Holding two curly fries."],
+	await g.talk([["Norb", "Saturday. 3 PM. I came at 2:15, to get a good look at the sky."], ["Norb", "There was a man already standing here. Tank top. Holding two curly fries."],
 		["Norb", "I said, \"I'm sorry, Brad, I'm waiting for a BIRD.\""], ["Norb", "He looked at the machine. He looked at me. He looked at the machine for a really long time."], ["Norb", "He said, \"Yeah, bro. Me too.\""],
 		["Norb", "It never showed up. So we played two player. We got nine thousand, nine hundred and ninety nine. It doesn't GO any higher."]])
 	await g.play(Board.new({"score": 9999, "best": true}))
-	await g.talk([["Norb", "It only gives you three letters, for two people. He put an N, and a plus. I said, \"What's the B for?\""], ["Norb", "He said, \"...Bird.\""], ["Norb", "That's the nicest thing Brad's ever done for ANYBODY."]])
+	await g.talk([["Norb", "It only gives you three letters, for two people. He put an N, and a plus. I said, \"What's the B for?\""], ["Norb", "He said, \"...Bird.\""], ["Norb", "That's the nicest thing Brad's ever done for anybody."]])
 
 
 static func robot(g: Game) -> void:

@@ -6,24 +6,24 @@ extends RefCounted
 ##
 ## Extras.box("wv_kind"): the home: 1 when he's done it, 2 once they've told him about it.
 
-const MEDALS := {"wv_kind": ["Nobody Saw Me", "I've been in seven houses, and I left every one of them BETTER. There are no witnesses.", "Do one small kind thing in the home of everybody you know."]}
-const FACTS := ["It isn't breaking in if you leave something. That's just very quiet MAIL."]
+const MEDALS := {"wv_kind": ["Nobody Saw Me", "I've been in seven houses, and I left every one of them better. There are no witnesses.", "Do one small kind thing in the home of everybody you know."]}
+const FACTS := ["It isn't breaking in if you leave something. That's just very quiet mail."]
 ## Whose, what it's done to, what the button says, what it costs, how it sounds, what he says, and what they say later.
 const KIND := {
-	"kiran": ["Kiran", "hs_kiran_mw0", "Set them to the right time", 0, "tick", "I've set them both. One of them was still on 1997. I let it finish the MINUTE.",
-		[["Kiran", "Dude. Somebody set my microwaves."], ["Norb", "Was anything TAKEN?"], ["Kiran", "Just, like, the confusion. I got to work on time, man. There's a morning guy. He's great."]]],
-	"wanda": ["Wanda", "hs_wanda_booth", "Leave a tip: $1", 1, "item", "I've left it under the salt. At the diner, she'd chase me down the STREET.",
+	"kiran": ["Kiran", "hs_kiran_mw0", "Set them to the right time", 0, "tick", "I've set them both. One of them was still on 1997. I let it finish the minute.",
+		[["Kiran", "Dude. Somebody set my microwaves."], ["Norb", "Was anything taken?"], ["Kiran", "Just, like, the confusion. I got to work on time, man. There's a morning guy. He's great."]]],
+	"wanda": ["Wanda", "hs_wanda_booth", "Leave a tip: $1", 1, "item", "I've left it under the salt. At the diner, she'd chase me down the street.",
 		[["Wanda", "Somebody left me a tip, hon. At my own table."], ["Norb", "How much?"], ["Wanda", "A dollar. On one egg. I've been carrying plates for twenty two years, and that's my best night."]]],
-	"dot": ["Dot", "hs_dot_plant", "Water it", 0, "splash", "I've watered it. That's LABOR. I left a bill. It says \"NO CHARGE.\"",
-		[["Dot", "My plant's got a flower on it."], ["Norb", "Is that a PROBLEM?"], ["Dot", "I had to take the sign off."], ["Norb", "What's it cost now?"], ["Dot", "It's not for sale."]]],
+	"dot": ["Dot", "hs_dot_plant", "Water it", 0, "splash", "I've watered it. That's labor. I left a bill. It says \"NO CHARGE.\"",
+		[["Dot", "My plant's got a flower on it."], ["Norb", "Is that a problem?"], ["Dot", "I had to take the sign off."], ["Norb", "What's it cost now?"], ["Dot", "It's not for sale."]]],
 	"brad": ["Brad", "hs_brad_cam", "Say something to the camera", 0, "tick", "I said, \"Good job.\" Then I ran. He's right. There's no way to do it WITHOUT running.",
-		[["Brad", "Bro. There's somebody on my tape."], ["Norb", "Could you see his FACE?"], ["Brad", "It's just a hat going by, and it goes \"good job\". I've watched it, like, forty times."], ["Norb", "Is it a ghost?"], ["Brad", "If it is, bro, he's a subscriber."]]],
-	"marlene": ["Marlene", "hs_marlene_pig", "Put in a penny", 0, "item", "He took it. A little green light came on. It says \"THANK YOU\". The bulb's brand NEW.",
-		[["Marlene", "Mr. Plunkett. The pig is over. By one cent."], ["Norb", "Is that BAD?"], ["Marlene", "I ran it four times. There has been a deposit."], ["Norb", "..."], ["Marlene", "I've made him a passbook. It has a line in it."]]],
+		[["Brad", "Bro. There's somebody on my tape."], ["Norb", "Could you see his face?"], ["Brad", "It's just a hat going by, and it goes \"good job\". I've watched it, like, forty times."], ["Norb", "Is it a ghost?"], ["Brad", "If it is, bro, he's a subscriber."]]],
+	"marlene": ["Marlene", "hs_marlene_pig", "Put in a penny", 0, "item", "He took it. A little green light came on. It says \"THANK YOU\". The bulb's brand new.",
+		[["Marlene", "Mr. Plunkett. The pig is over. By one cent."], ["Norb", "Is that bad?"], ["Marlene", "I ran it four times. There has been a deposit."], ["Norb", "..."], ["Marlene", "I've made him a passbook. It has a line in it."]]],
 	"odell": ["Odell", "hs_odell_chair2", "Leave a note on it", 0, "paper", "I wrote, \"GOOD CHAIR. WILL COME AGAIN.\" I didn't sign it. I put, \"NOT NORB.\"",
-		[["Odell", "I had a visitor, son! I was out, and I missed 'em."], ["Norb", "Did they leave a NAME?"], ["Odell", "They left who it wasn't. I've put out a second cup, for next time."]]],
-	"noreen": ["Noreen", "hs_noreen_socks", "Look for a match", 0, "paper", "I had one in my coat. A blue RIGHT. And there's a blue left. I've been carrying half of something, and I never KNEW.",
-		[["Noreen", "There's a pair in my basket, hon."], ["Norb", "They were all LEFTS."], ["Noreen", "They were. I've gotten those two a basket of their own. I put a cloth over it."]]]}
+		[["Odell", "I had a visitor, son! I was out, and I missed 'em."], ["Norb", "Did they leave a name?"], ["Odell", "They left who it wasn't. I've put out a second cup, for next time."]]],
+	"noreen": ["Noreen", "hs_noreen_socks", "Look for a match", 0, "paper", "I had one in my coat. A blue right. And there's a blue left. I've been carrying half of something, and I never knew.",
+		[["Noreen", "There's a pair in my basket, hon."], ["Norb", "They were all lefts."], ["Noreen", "They were. I've gotten those two a basket of their own. I put a cloth over it."]]]}
 
 
 static func box() -> Dictionary: return Extras.box("wv_kind")
@@ -79,7 +79,7 @@ static func thanks(s: Story, id: String) -> bool:
 	await s.g.talk(KIND[k][6])
 	box()[k] = 2
 	G.fizz = minf(1.0, G.fizz + 0.1)
-	if many(2) == KIND.size(): s.g.bark("Seven. That's all of them, and nobody SUSPECTS.")
+	if many(2) == KIND.size(): s.g.bark("Seven. That's all of them, and nobody suspects.")
 	G.save()
 	return true
 

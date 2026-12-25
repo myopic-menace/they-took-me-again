@@ -14,11 +14,11 @@ const SONG := [
 	["\"Then the radio crackled. She said, 'Is that you? The dog's at the door, and he's howling.'\"", "\"'I've got your side empty. I've got the fries, too. And I'm sorry I said that thing, scowling.'\""],
 	["\"So I aimed for the porch, and I let off the brake, and I came down as soft as a feather.\"", "\"And we had us a supper, and most of a cake, and we sat there and looked at the weather.\""],
 	["\"But a house is a small place, and mornings are long, and we fought on account of a locket.\"", "\"She took the good skillet. The dog went along. And I went to the shed, for the rocket.\""]]
-const MAKES := ["She took the DOG. That wasn't in the part I knew. I only knew the \"OH\" part.", "It's a man in a truck in SPACE. They've been playing this in a DINER. In front of people.", "Sixteen sunrises a day. That's correct. That's exactly RIGHT. Somebody's been up there.",
-	"She CALLED him. She kept the FRIES.", "He came down. They had cake. ...That's it, then. That's a good place to stop.", "..."]
+const MAKES := ["She took the dog. That wasn't in the part I knew. I only knew the \"OH\" part.", "It's a man in a truck in space. They've been playing this in a diner. In front of people.", "Sixteen sunrises a day. That's correct. That's exactly right. Somebody's been up there.",
+	"She CALLED him. She kept the fries.", "He came down. They had cake. ...That's it, then. That's a good place to stop.", "..."]
 const PICKED := ["B7.", "J41.", "88.", "The one with the gum on it.", "C3.", "99. The last one there is."]
 const MEDALS := {"wv_song": ["The Whole Song", "I've heard all of \"Achy Breaky Orbit\". I'm the only one who has. It's a lot to carry.", "Hear every part of the song on the jukebox at The Greasy Comet, and tell Wanda how it goes."]}
-const FACTS := [["@Wanda", "That jukebox has been on since 1988. She doesn't hear it any more. She hears it when it STOPS."], "The Space Station goes around once every ninety two minutes. That's about one long lunch. Somebody ought to WAVE."]
+const FACTS := [["@Wanda", "That jukebox has been on since 1988. She doesn't hear it any more. She hears it when it stops."], "The Space Station goes around once every ninety two minutes. That's about one long lunch. Somebody ought to wave."]
 
 
 static func box() -> Dictionary: return Extras.box("wv_jukebox")
@@ -50,9 +50,9 @@ static func use(s: Story, id: String) -> bool:
 		box()["n"] = n + 1
 		G.save()
 		if n + 1 < SONG.size():
-			if n == 0: g.bark("It started in a different PLACE. It's the same song, but it's farther ALONG.")
+			if n == 0: g.bark("It started in a different place. It's the same song, but it's farther along.")
 			return true
-		await g.talk([["Norb", "She took the good skillet. That's how it STARTED."], ["Norb", "It isn't ninety nine copies. It's ONE song, and every button gets on at a different stop. And it hasn't got an END."], ["Norb", "It goes AROUND. It's an ORBIT."]])
+		await g.talk([["Norb", "She took the good skillet. That's how it started."], ["Norb", "It isn't ninety nine copies. It's ONE song, and every button gets on at a different stop. And it hasn't got an end."], ["Norb", "It goes around. It's an orbit."]])
 	if not told():
 		if not g.place.folk.has("Wanda") or WeeHours.away(g.place.folk.Wanda):
 			g.bark("Somebody ought to tell Wanda. She's been standing in the middle of this for THIRTY YEARS.")
@@ -61,15 +61,15 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	var i := randi() % SONG.size()
 	await g.talk([["The Jukebox", SONG[i][randi() % 2]]])
-	g.bark(Fresh.of(["He's nearly HOME. I always want to tell him.", "It's come around again. So have I.", "This is the good part. It's ALL the good part, if you know what's coming.", "Somebody at the counter hummed it. They were in the wrong ORBIT."]))
+	g.bark(Fresh.of(["He's nearly home. I always want to tell him.", "It's come around again. So have I.", "This is the good part. It's ALL the good part, if you know what's coming.", "Somebody at the counter hummed it. They were in the wrong orbit."]))
 	return true
 
 
 static func _tell(s: Story) -> void:
 	var g := s.g
 	g.face(g.norb, g.place.folk.Wanda)
-	await g.talk([["Norb", "Wanda. How does that song go?"], ["Wanda", "It goes on, sugar."], ["Norb", "But what HAPPENS?"], ["Wanda", "Some fella's sore about a skillet. Then I've got an order up."], ["Norb", "You've never heard the MIDDLE?"], ["Wanda", "I'm in the kitchen for the middle."],
-		["Norb", "She calls him. On the radio. He comes DOWN, Wanda. She kept the fries. They have a cake."], ["Wanda", "..."], ["Wanda", "They have a CAKE?"], ["Norb", "Most of one."], ["Wanda", "Well, I'll be. All this time I thought he was just up there."]])
+	await g.talk([["Norb", "Wanda. How does that song go?"], ["Wanda", "It goes on, sugar."], ["Norb", "But what happens?"], ["Wanda", "Some fella's sore about a skillet. Then I've got an order up."], ["Norb", "You've never heard the middle?"], ["Wanda", "I'm in the kitchen for the middle."],
+		["Norb", "She calls him. On the radio. He comes DOWN, Wanda. She kept the fries. They have a cake."], ["Wanda", "..."], ["Wanda", "They have a cake?"], ["Norb", "Most of one."], ["Wanda", "Well, I'll be. All this time I thought he was just up there."]])
 	box()["told"] = true
 	G.save()
 	Sound.play("win", -6.0)

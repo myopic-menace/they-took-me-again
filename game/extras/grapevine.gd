@@ -10,28 +10,28 @@ extends RefCounted
 const LOOKS := {"The Tourist": {"skin": "e8b8a0", "hair": "b8925e", "hair_style": "short", "top": "e8703a", "legs": "c8b890", "shoes": "8a6a4a", "belly": 0.3},
 	"The Parade": {"skin": "c08a68", "hair": "3a2a20", "hair_style": "short", "top": "c8382e", "coat": "c8382e", "legs": "f0ece0", "belly": 0.35, "tall": 1.04}}
 const NAMES := {"The Tourist": "ffb880", "The Parade": "ff9a8a"}
-const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of INDIANA.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a PROBLEM.", "March in the parade five times."]}
-const FACTS := ["The first parade had one float. It was a man who'd been told to MOVE.", "Balloons go up because they're lighter than air. So's a rumor. That's why you never catch EITHER.", "A goose never forgets a face. It's got a LIST.",
-	["pudding", "If somebody asks you the way, point. Always point. It doesn't matter WHERE. They only want to see an arm."]]
+const MEDALS := {"gv_postcard": ["Local Guide", "He got there. In the end. He went by way of Indiana.", "See the tourist off."], "gv_parade": ["Grand Marshal", "It started as one man. Now it's a problem.", "March in the parade five times."]}
+const FACTS := ["The first parade had one float. It was a man who'd been told to move.", "Balloons go up because they're lighter than air. So's a rumor. That's why you never catch either.", "A goose never forgets a face. It's got a list.",
+	["pudding", "If somebody asks you the way, point. Always point. It doesn't matter where. They only want to see an arm."]]
 
 ## What they say about it later. %s is the thing.
 const SAID := {
-	"goose": [["You got it back for me. From a GOOSE. I've been telling everybody.", "It's got a bite out of it now, %s. I wouldn't change it.", "I still can't get over it. You went after that goose like it owed you MONEY."], ["That goose has still got %s. I saw it. It's taken to it.", "You had a good view of that goose, didn't you. Going the other WAY."]],
-	"roll": [["You stood in front of it. On PURPOSE. People mostly stand behind ME.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
+	"goose": [["You got it back for me. From a goose. I've been telling everybody.", "It's got a bite out of it now, %s. I wouldn't change it.", "I still can't get over it. You went after that goose like it owed you money."], ["That goose has still got %s. I saw it. It's taken to it.", "You had a good view of that goose, didn't you. Going the other way."]],
+	"roll": [["You stood in front of it. On purpose. People mostly stand behind me.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
 	"paper": [["I counted them twice. You only bent the ones that needed it.", "I've put a brick on them now. I've put your name on the brick.", "You ran about after %s like a kitten, dear. It was lovely."], ["I found one in a tree. I've left it. It looks happy.", "They're still turning up, %s. There was one in my soup."]],
 }
 const SEEN := ["I saw you, with %s. The whole STREET saw you with %s.", "That was you, wasn't it. With %s. I said to myself, there goes somebody.", "Word gets around, you know. It's got as far as me. %s, eh?"]
 ## The third time somebody's glad of him.
 const GIFTS := {
-	"Wanda": ["That's three times, sugar. Here. It's out of the tip jar. Don't look at me like that, it's MY tip jar.", 14], "Sheriff Buckley": ["Three times, son. There's a fund. It's for informants. You've never once told me anything useful, but you've RUN.", 15],
+	"Wanda": ["That's three times, sugar. Here. It's out of the tip jar. Don't look at me like that, it's MY tip jar.", 14], "Sheriff Buckley": ["Three times, son. There's a fund. It's for informants. You've never once told me anything useful, but you've run.", 15],
 	"Mrs. Hendershot": ["I keep a page for people who are a nuisance, Norbert. I've had to start you a second one. This is from the first.", 12], "Kiran": ["Dude. Three times. I ran it past the register, and the register's cool with it.", 14],
 	"Ms. Quill": ["You've had fines since 1998, Mr. Plunkett. I've added it all up, and I find that I owe you.", 13], "Dot": ["There's a jar. It says FIRST AID. It's never been for first aid.", 13],
-	"Mom": ["Three times this month, sweetheart. I was saving it for your birthday. It's still for your birthday. It's only EARLY.", 11], "Gus": ["Here.", 16],
-	"Otis": ["I bet a man you'd do it a third time. I won. You're in for half.", 12], "Gladys": ["The department voted, son. It was unanimous. It's just me. It was still CLOSE.", 14],
+	"Mom": ["Three times this month, sweetheart. I was saving it for your birthday. It's still for your birthday. It's only early.", 11], "Gus": ["Here.", 16],
+	"Otis": ["I bet a man you'd do it a third time. I won. You're in for half.", 12], "Gladys": ["The department voted, son. It was unanimous. It's just me. It was still close.", 14],
 	"Desmond": ["It's from the lost and found. Nobody's found it in nine years. So now you have.", 12], "Ranger Pip": ["There's a form for this! I've never got to USE this form!", 13],
-	"The Mattress King": ["KNEEL. No, not on that one, that one's a display model. ARISE. Here's some money.", 18], "Ranger Peg": ["I had a budget line for geese. You ARE my budget line for geese.", 13],
+	"The Mattress King": ["KNEEL. No, not on that one, that one's a display model. Arise. Here's some money.", 18], "Ranger Peg": ["I had a budget line for geese. You are my budget line for geese.", 13],
 	"Chuck": ["I'd carve you, but you'd only melt. Take this.", 12], "Nan": ["That's the prize money, dear. I only do it for the ribbon.", 15],
-	"Odell": ["Welcome to... you know what, you know where you are. That's off the top of register two.", 13], "Noreen": ["All in quarters. You know why. It's a LAUNDROMAT.", 12],
+	"Odell": ["Welcome to... you know what, you know where you are. That's off the top of register two.", 13], "Noreen": ["All in quarters. You know why. It's a laundromat.", 12],
 	"Marlene": ["It's a dollar and twelve cents. And then it's ten more, from me. Don't tell the bank. I AM the bank.", 11], "Monty": ["Sir! A fee! It's scale! It's the very bottom of the scale!", 12],
 }
 
@@ -39,7 +39,7 @@ const GIFTS := {
 const WAY := [
 	["the diner", [15.4, 61.6], "It had a TENDER in it. It was the shape of a dinosaur.", "I didn't find the diner. I found a bench. I ate the map."],
 	["the library", [70.4, 33.0], "It was very quiet. I bought a sandwich. No, I didn't. That was a book.", "I never found the library. I found a man with a leaf blower. He was VERY loud."],
-	["the Sheriff's", [80.4, 33.6], "I wanted a photo of the cells. I've seen the cells. I've seen them from the INSIDE.", "I never found the Sheriff. He found me."],
+	["the Sheriff's", [80.4, 33.6], "I wanted a photo of the cells. I've seen the cells. I've seen them from the inside.", "I never found the Sheriff. He found me."],
 	["the town square", [96.5, 33.5], "It isn't square. I've written to somebody.", "I never found the square. I went around a triangle for an hour."],
 	["the bus stop", [60.4, 65.7], "I found the stop! I didn't get on. I'm having such a nice time.", "I missed it. It was going to the airport. My FAMILY'S at the airport."],
 	["Circuit Barn", [110.0, 31.5], "I bought an adapter. It's for a plug they don't have. ANYWHERE.", "I found a barn. There was a cow in it. She didn't stock batteries."],
@@ -77,7 +77,7 @@ static func helped(who: String, kind := "") -> int:
 ## What somebody shouts, when it's happened to them before, and who came.
 static func shout(who: String, kind: String, words: String) -> String:
 	if helped(who, kind) == 0: return words
-	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the ROBE?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got ANOTHER one!"][(helped(who) + words.length()) % 5]
+	return ["NORBERT! It's happened AGAIN!", "You! You're good at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the robe?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got another one!"][(helped(who) + words.length()) % 5]
 
 
 static func hello(s: Story, who: String) -> bool:
@@ -86,7 +86,7 @@ static func hello(s: Story, who: String) -> bool:
 	var mine: Array = box().get("did", {}).get(who, [])
 	if helped(who) >= 3 and GIFTS.has(who) and who not in box().get("gave", []):
 		box().get_or_add("gave", []).append(who)
-		await g.talk([[who, GIFTS[who][0]], ["Norb", Fresh.of(["I didn't do it for the money. I'll take the money.", "I'd have done it for nothing. I nearly DID.", "I'm putting this toward something. I don't know what. It's got LIGHTS on it."])]])
+		await g.talk([[who, GIFTS[who][0]], ["Norb", Fresh.of(["I didn't do it for the money. I'll take the money.", "I'd have done it for nothing. I nearly did.", "I'm putting this toward something. I don't know what. It's got LIGHTS on it."])]])
 		G.points += 1
 		Purse.earn(g, GIFTS[who][1], "From %s. For the third time." % who)
 		G.save()
@@ -125,7 +125,7 @@ static func start(g: Game, ev: Dictionary) -> bool:
 			ev.p.speed = 0.0
 			Sound.play("camera")
 			g.ui.toast("A tourist", "He's lost. He's been lost since %s. Go and see what he wants." % ["lunch", "yesterday", "Tuesday", "the weekend", "the spring", "for ever"][int(v[0])], Color("ffb070"))
-			g.bark("He's got a camera. He's got TWO cameras. He's either a tourist or he's very BAD at this.")
+			g.bark("He's got a camera. He's got TWO cameras. He's either a tourist or he's very bad at this.")
 		"parade":
 			var line: Array = Trouble.LINES[p.key][0]
 			for q: Array in Trouble.LINES[p.key]: if absf(q[0] - me.z) < absf(line[0] - me.z): line = q
@@ -143,7 +143,7 @@ static func start(g: Game, ev: Dictionary) -> bool:
 				ev.nodes.append(who)
 			Sound.play("thump")
 			g.ui.toast("A parade" if n == 0 else "The parade's back", "It's one man. Get behind him, and stay in step." if n == 0 else "It's %d people now. That's your fault. Get in behind." % (1 + mini(n, 6)), Color("ffb070"))
-			g.bark("It's a PARADE. It's one MAN. That's the saddest parade I've ever seen. I'm going IN." if n == 0 else "It's them. They've got LONGER.")
+			g.bark("It's a parade. It's one man. That's the saddest parade I've ever seen. I'm going in." if n == 0 else "It's them. They've got longer.")
 		"balloon":
 			var n := Node3D.new()
 			var m := Kit.Mesher.new()
@@ -159,7 +159,7 @@ static func start(g: Game, ev: Dictionary) -> bool:
 			Trouble._mark(n, 0.75)
 			Sound.play("pop", -8.0)
 			g.ui.toast("Somebody's lost a balloon" if num("balloon") == 0 else "The balloon's got out", "It's drifting, and every so often it dips. Be under it when it does.", Color("ffb070"))
-			g.bark(["There's a balloon. There's a small, sad VOICE, and there's a balloon.", "It's the same kid. It's the SAME BALLOON.", "He let go of it ON PURPOSE. I saw his FACE.", "He's not even pretending now. He WAVED."][mini(num("balloon"), 3)])
+			g.bark(["There's a balloon. There's a small, sad VOICE, and there's a balloon.", "It's the same kid. It's the SAME BALLOON.", "He let go of it ON PURPOSE. I saw his face.", "He's not even pretending now. He waved."][mini(num("balloon"), 3)])
 	return true
 
 
@@ -173,7 +173,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if ev.say <= 0.0 and w.position.distance_to(me) < 9.0 and g.norb.talking <= 0.0:
 				ev.say = 11.0
 				g.bark(Fresh.of(["Excuse me! Yoo-hoo!", "Is this Main Street? Is ANYTHING Main Street?", "I've got a map! It's of BELGIUM!"]), w)
-			if ev.t > ev.limit: _gone(g, "There was a tourist. He asked me the way. I told him it depends what he's DONE.", "He's asked a mailbox. It's more help than I'd have been.")
+			if ev.t > ev.limit: _gone(g, "There was a tourist. He asked me the way. I told him it depends what he's done.", "He's asked a mailbox. It's more help than I'd have been.")
 		"parade":
 			var lead: Person = ev.walkers[0]
 			var pace := 1.45
@@ -190,14 +190,14 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if on: ev.with += dt
 			if ev.say <= 0.0 and on:
 				ev.say = 4.6
-				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've signed for it. I signed TWICE.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
+				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's for. I've signed for it. I signed twice.", "Wave. You've got to wave. Nobody's there. Wave anyway.", "I can hear a tuba. There isn't a tuba. I'm the tuba."]))
 			if ev.with > MARCH:
 				box()["parade"] = num("parade") + 1
 				var n := num("parade")
-				g.bark(["He shook my hand. He said, \"Same time next week.\" I said, \"What's it in AID of?\" He CRIED.", "Somebody's joined on behind me. I'm the MIDDLE. I've never been the middle.", "There's a man with a cake. He doesn't know why, either.", "We passed the Sheriff's. He took his hat off. For US.", "I've been made Grand Marshal. There's a SASH. I'm not allowed to keep the sash."][mini(n - 1, 4)])
+				g.bark(["He shook my hand. He said, \"Same time next week.\" I said, \"What's it in AID of?\" He cried.", "Somebody's joined on behind me. I'm the middle. I've never been the middle.", "There's a man with a cake. He doesn't know why, either.", "We passed the Sheriff's. He took his hat off. For US.", "I've been made Grand Marshal. There's a sash. I'm not allowed to keep the sash."][mini(n - 1, 4)])
 				return Trouble.won(g, "", "He marched", "There'll be %d of them, next time." % (1 + mini(n, 6)))
 			if lead.position.x < 3.0 or lead.position.x > ev.end or ev.t > ev.limit:
-				Trouble.missed(g, "There was a parade. It was over before I'd found my flag." if num("parade") == 0 else "The parade came by again. It's getting so you can't cross the road.", "It's gone around the corner. I can still hear it. It's one man, HUMMING." if ev.with <= 0.0 else "They've gone on ahead. I had a STITCH.")
+				Trouble.missed(g, "There was a parade. It was over before I'd found my flag." if num("parade") == 0 else "The parade came by again. It's getting so you can't cross the road.", "It's gone around the corner. I can still hear it. It's one man, humming." if ev.with <= 0.0 else "They've gone on ahead. I had a stitch.")
 		"balloon":
 			var n: Node3D = ev.n
 			ev.wind += dt * sin(ev.t * 0.6) * 0.7
@@ -210,9 +210,9 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if ((n.position - me) * Vector3(1, 0, 1)).length() < 0.95 and n.position.y < 1.95:
 				box()["balloon"] = num("balloon") + 1
 				Sound.play("squeak", -4.0, 1.4)
-				g.bark(["Got it. By the STRING. It's still trying to LEAVE.", "Here. HOLD it. With your HAND.", "I've tied it to him. I've tied it to his SHOE.", "He says I'm the best one at it. He's tried it on EVERYBODY."][mini(num("balloon") - 1, 3)])
+				g.bark(["Got it. By the string. It's still trying to leave.", "Here. HOLD it. With your hand.", "I've tied it to him. I've tied it to his shoe.", "He says I'm the best one at it. He's tried it on everybody."][mini(num("balloon") - 1, 3)])
 				return Trouble.won(g, "", "Caught the balloon", "It's been given back to a kid who said, \"Again.\"")
-			if ev.t > ev.limit: Trouble.missed(g, "A balloon went over. It looked in at my window. I drew the curtain.", "It's gone UP. It's with the others now.")
+			if ev.t > ev.limit: Trouble.missed(g, "A balloon went over. It looked in at my window. I drew the curtain.", "It's gone up. It's with the others now.")
 
 
 static func _gone(g: Game, words: String, bark: String) -> void:
@@ -236,11 +236,11 @@ static func use(s: Story, id: String) -> bool:
 	await g.talk([["The Tourist", HELLOS[mini(n, HELLOS.size() - 1)] % to[0]]])
 	var east: bool = to[1][0] > g.norb.position.x
 	s.right = (0 if east else 1) if g.robot else -1
-	var i := await g.ask(["East. That way, where the numbers go UP.", "West. Back toward the farm.", "Trust nobody. Not even the signs."])
+	var i := await g.ask(["East. That way, where the numbers go up.", "West. Back toward the farm.", "Trust nobody. Not even the signs."])
 	s.right = -1
 	g.hush()
 	var ok := i < 2 and (i == 0) == east
-	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a LANDMARK, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the SIGNS? ...That explains so much."]])
+	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a landmark, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the signs? ...That explains so much."]])
 	v[0] = n + 1
 	v[1] = int(v[1]) + (1 if ok else 0)
 	v[2] = to[0]
@@ -248,12 +248,12 @@ static func use(s: Story, id: String) -> bool:
 	var w: Person = ev.p
 	if g.place.folk.has("The Tourist"): g.place.drop("The Tourist")
 	if v[0] >= VISITS:
-		await g.talk([["Norb", "He's left something. It's a postcard. It's of HERE."], ["Norb", "\"DEAR ALL. HAVE MET THE MOST WONDERFUL MAN. HE KNOWS WHERE EVERYTHING IS.\"" if int(v[1]) >= 4 else "\"DEAR ALL. HAVE MET THE MOST WONDERFUL MAN. HE HAS NO IDEA WHERE ANYTHING IS.\""], ["Norb", "...He's put a STAMP on it. He never sent it. I'm keeping it."]])
+		await g.talk([["Norb", "He's left something. It's a postcard. It's of here."], ["Norb", "\"DEAR ALL. HAVE MET THE MOST WONDERFUL MAN. HE KNOWS WHERE EVERYTHING IS.\"" if int(v[1]) >= 4 else "\"DEAR ALL. HAVE MET THE MOST WONDERFUL MAN. HE HAS NO IDEA WHERE ANYTHING IS.\""], ["Norb", "...He's put a STAMP on it. He never sent it. I'm keeping it."]])
 		Purse.earn(g, 20, "It was under the stamp.")
 	if ok: Trouble.won(g, "", "He's on his way", "It's the right way, too. He took a photo of your arm.")
 	else:
 		Trouble.box()["n"] = Trouble.num("n") + (1 if i == 2 else 0)
-		Trouble.missed(g, "I saw the tourist go by. Then I saw him go by the other way.", "...It's the other way. It's the OTHER way. He's GONE." if i < 2 else "I've done him a favor. It'll take him YEARS to see it.")
+		Trouble.missed(g, "I saw the tourist go by. Then I saw him go by the other way.", "...It's the other way. It's the OTHER way. He's gone." if i < 2 else "I've done him a favor. It'll take him years to see it.")
 	if is_instance_valid(w) and not w.is_queued_for_deletion(): w.queue_free()
 	G.save()
 	return true

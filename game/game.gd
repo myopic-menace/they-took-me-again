@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.66.0"
+const VERSION := "0.67.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -303,22 +303,26 @@ func _new() -> void:
 		return
 	G.wipe()
 	Wind.reset()
-	if not await _form(): # the title's still there, underneath
-		return
 	var several := not robot and Saves.last() > 0
+	var name_ := ""
+	if several:
+		var q := await _whose()
+		if not q[0]: return # the title's still there, underneath
+		name_ = q[1]
 	Saves.take("story", n)
-	if several: await _whose(n)
+	if name_ != "": Saves.note("story", n, {"name": name_})
 	_from_title()
 
 
-## The second one somebody starts here. It's only a name, and they needn't.
-func _whose(n: int) -> void:
+## The second one somebody starts here. It's only a name, and they needn't. [whether he's starting at all, the name]
+func _whose() -> Array:
 	var name_ := [null]
-	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = s, "back": func() -> void: name_[0] = ""})
+	var m := Saves.NameIt.new({"was": "", "no": "never mind", "done": func(s: String) -> void: name_[0] = [true, s], "back": func() -> void: name_[0] = [false, ""]})
 	ui.over.add_child(m)
 	while name_[0] == null: await get_tree().process_frame
 	m.ended = true
-	if name_[0] != "": Saves.note("story", n, {"name": name_[0]})
+	if not name_[0][0]: m.queue_free()
+	return name_[0]
 
 
 ## One night in December.
@@ -1050,8 +1054,8 @@ func leads(to: Array) -> bool:
 func lead(to: Array) -> void:
 	if not leads(to): return
 	errand = to
-	if not UI.arrowed(): return bark(Fresh.of(["Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "It's on the map. So it's REAL."]))
-	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "Thataway. I'd have gone thataway ANYWAY.", "I'm not lost. I'm being ESCORTED.", "Follow the arrow. It hasn't lied to me YET.", "It's pointing at it. It's a bit rude, but it's CLEAR.", "All right. Lead on. Not too fast.", "I've got the coat, I've got the legs, I've got the direction. That's all three."]))
+	if not UI.arrowed(): return bark(Fresh.of(["Right. I've got a heading. I've got a purpose.", "On foot. It's how the pigeons did it.", "It's on the map. So it's real."]))
+	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a purpose.", "On foot. It's how the pigeons did it.", "Thataway. I'd have gone thataway anyway.", "I'm not lost. I'm being ESCORTED.", "Follow the arrow. It hasn't lied to me yet.", "It's pointing at it. It's a bit rude, but it's clear.", "All right. Lead on. Not too fast.", "I've got the coat, I've got the legs, I've got the direction. That's all three."]))
 
 
 func _still_going() -> bool:
@@ -1071,7 +1075,7 @@ func _errand() -> String:
 	var there: Variant = story.target(errand[1])
 	if there == null:
 		if tied(): return ""
-		bark(Fresh.of(["Not here. That's SUSPICIOUS.", "Gone OUT. Nobody said anything about going out.", "Not in. I'd have been in. I'm ALWAYS in.", "They were here. I can tell. There's a gap.", "Nobody. I had my opening line all ready.", "I've missed them. I've only missed them by an AFTERNOON."]))
+		bark(Fresh.of(["Not here. That's suspicious.", "Gone out. Nobody said anything about going out.", "Not in. I'd have been in. I'm ALWAYS in.", "They were here. I can tell. There's a gap.", "Nobody. I had my opening line all ready.", "I've missed them. I've only missed them by an afternoon."]))
 	if there == null or Vector2(there.x - norb.position.x, there.z - norb.position.z).length() < 2.6:
 		errand = []
 		return ""
@@ -1256,7 +1260,7 @@ func taken() -> void:
 	if place.sky:
 		_hover(norb.position + Vector3(0, 9, 0))
 	await wait(0.9)
-	bark(["OH NO. OH YES. OH NO.", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
+	bark(["OH NO. OH YES. THE BAG! I FORGOT THE BAG!", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
 	norb.pose = "float"
 	var t := create_tween()
 	t.set_parallel()
@@ -1931,7 +1935,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_pause"):
 		pause()
 	elif G.special != "" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
-		bark(Fresh.of(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."]))
+		bark(Fresh.of(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need cocoa. I mean coffee."]))
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
 	elif e.is_action_pressed("g_map") and Atlas.mapped(place.key):
@@ -2015,7 +2019,7 @@ func photo() -> void:
 	loose()
 	if them:
 		G.looked["shot_" + them.who] = true
-		bark(Fresh.of(["Got you. For the FILE.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, NOTED.", "Look natural. ...No. More natural than THAT."]))
+		bark(Fresh.of(["Got you. For the file.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, noted.", "Look natural. ...No. More natural than that."]))
 		var back: String = Photos.SAYS.get(them.who.get_slice(",", 0), "")
 		if back != "":
 			await get_tree().create_timer(2.2, false).timeout
@@ -2023,7 +2027,7 @@ func photo() -> void:
 				bark(back, them)
 		if story.now.get("id", "") == "photos": ui.toast("People don't count, for this", story.still_odd(), UI.AMBER)
 	elif hit == "":
-		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic.", "That's going in the album. Under \"Miscellaneous, Calm\".", "I took it in case. You never know what's going to have BEEN something.", "It's a bit of sky, and some of my hat.", "I had the light behind me. And in front of me. It was DAYTIME.", "Nice. Boring. That's how you'd hide something.", "I'll keep it. Somebody might ask what today LOOKED like."]))
+		bark(Fresh.of(["Nothing weird. Which is weird.", "A photo of normal. For comparison.", "My thumb. A classic.", "That's going in the album. Under \"Miscellaneous, Calm\".", "I took it in case. You never know what's going to have BEEN something.", "It's a bit of sky, and some of my hat.", "I had the light behind me. And in front of me. It was daytime.", "Nice. Boring. That's how you'd hide something.", "I'll keep it. Somebody might ask what today LOOKED like."]))
 		if story.now.get("id", "") == "photos": ui.toast("Something ODDER than that", story.still_odd(), UI.AMBER)
 	elif hit in G.photos:
 		bark("That one never came out. NOW it's come out." if new and im else "I have that one. From the same angle. With the same thumb.")
@@ -2036,5 +2040,5 @@ func photo() -> void:
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
-		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
+		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my thumb.", "That's a good one. That's evidence.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was mine."]))
 		story.photographed(hit)

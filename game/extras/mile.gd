@@ -6,16 +6,16 @@ extends RefCounted
 ## Extras.box("mile"): "n" tenths he's done himself, "day" the page he last went on it
 
 const KEEPS := ["mile"]
-const MEDALS := {"ml_one": ["One Whole Mile", "It's five thousand two hundred and eighty feet. Both of them were MINE.", "Get the treadmill up to one mile."]}
+const MEDALS := {"ml_one": ["One Whole Mile", "It's five thousand two hundred and eighty feet. Both of them were mine.", "Get the treadmill up to one mile."]}
 const HATS := [["ml_band", "The Sweatband", "It goes under the hat. That's what makes me a DUAL athlete.", "won"]]
-const FACTS := ["A treadmill was a punishment, once. They'd put you on it for STEALING. Now it's thirty dollars a month, and you have to bring a TOWEL.",
+const FACTS := ["A treadmill was a punishment, once. They'd put you on it for stealing. Now it's thirty dollars a month, and you have to bring a towel.",
 	["basement", "A mile's a thousand Roman steps. They had shorter legs, and more to run AWAY from."], "You burn more energy thinking about running than you'd think. I've thought about it since 1996."]
 const START := 4 # tenths, from moving it
-const SAID := {5: "Zero point five. I'm HALFWAY. To something.", 6: "Point six. I've got a stitch. I'm going to give it a NAME.", 7: "Point seven. My legs have started talking to each other.",
-	8: "Point eight. If this thing were outdoors, I'd be at the BANK by now.", 9: "Point NINE. I can see it from here. It's a number, but I can SEE it.", 10: ""}
-const LATER := ["That's another tenth. I'm practically at the PORCH.", "I'd like it noted that I didn't hold ON. Much.", "I went a tenth of a mile, and I'm still HERE. Explain THAT.", "The belt squeaks on my left foot. It's on the RIGHT's side.", "That's going on the BOARD. Under \"SIGHTINGS\"."]
-const TODAY := ["I've BEEN. The legs want it in writing before they go again.", "Once a day. That's what the box said. The box is where I keep my SCARVES.", "It's cooling down. We both are."]
-const WHOLE := [["Norb", "One. One point ZERO."], ["Mom", "[From upstairs.] Norbert? Has the washer stopped?"], ["Norb", "That was ME, Mother!"], ["Mom", "What was, hon?"], ["Norb", "I've gone a MILE!"], ["Mom", "...Well, come back in time for supper!"]]
+const SAID := {5: "Zero point five. I'm halfway. To something.", 6: "Point six. I've got a stitch. I'm going to give it a name.", 7: "Point seven. My legs have started talking to each other.",
+	8: "Point eight. If this thing were outdoors, I'd be at the BANK by now.", 9: "Point nine. I can see it from here. It's a number, but I can SEE it.", 10: ""}
+const LATER := ["That's another tenth. I'm practically at the porch.", "I'd like it noted that I didn't hold on. Much.", "I went a tenth of a mile, and I'm still here. Explain that.", "The belt squeaks on my left foot. It's on the RIGHT's side.", "That's going on the board. Under \"SIGHTINGS\"."]
+const TODAY := ["I've been. The legs want it in writing before they go again.", "Once a day. That's what the box said. The box is where I keep my scarves.", "It's cooling down. We both are."]
+const WHOLE := [["Norb", "One. One point zero."], ["Mom", "[From upstairs.] Norbert? Has the washer stopped?"], ["Norb", "That was ME, Mother!"], ["Mom", "What was, hon?"], ["Norb", "I've gone a MILE!"], ["Mom", "...Well, come back in time for supper!"]]
 
 
 static func box() -> Dictionary: return Extras.box("mile")
@@ -35,7 +35,7 @@ static func use(s: Story, id: String) -> bool:
 		g.bark("Lifetime total: %s miles. %s" % [total(), TODAY[num("n") % TODAY.size()]])
 		return true
 	if G.fizz < 0.3:
-		g.bark("Not on an empty tank. I'll have a soda first. Athletes call that LOADING.")
+		g.bark("Not on an empty tank. I'll have a soda first. Athletes call that loading.")
 		return true
 	var m := Belt.new({"n": START + num("n")})
 	if await g.play(m) < 0.5: return true

@@ -47,13 +47,13 @@ class Which extends Mini:
 	const KEYS := ["g_left", "g_up", "g_right"]
 	## [what's on the ground, [the three roads], which it was, what he makes of it, what Zib makes of it]
 	const FORKS := [
-		["It put its blinker on, back there. For a whole BLOCK.", ["A shortcut, across a lawn", "A road with a STOP sign", "An alley. \"NO ENTRY\""], 1, "Norb: \"It STOPPED. At a stop sign. It's a creature of HABIT.\""],
-		["A drip of cheese sauce. Only one. There's something in the back that mustn't TIP.", ["Nine speed bumps", "A flight of stairs", "The long way. It's flat"], 2, "Norb: \"It's keeping LEVEL. It must be hurt.\""],
-		["Somebody heard it go \"WOO\". It got lower, and LOWER.", ["Down. It's a long hill", "Up. It's a long hill", "Flat. There's a bench"], 0, "Norb: \"It howls when it falls. Poor THING.\""],
-		["There are flowers all over. And there's not one petal on the GROUND.", ["A flower bed. It's been flattened", "A road that goes AROUND a flower bed", "A wall, with a hole in it"], 1, "Norb: \"It went AROUND them. It's a plant eater.\""],
+		["It put its blinker on, back there. For a whole block.", ["A shortcut, across a lawn", "A road with a STOP sign", "An alley. \"NO ENTRY\""], 1, "Norb: \"It STOPPED. At a stop sign. It's a creature of HABIT.\""],
+		["A drip of cheese sauce. Only one. There's something in the back that mustn't tip.", ["Nine speed bumps", "A flight of stairs", "The long way. It's flat"], 2, "Norb: \"It's keeping LEVEL. It must be hurt.\""],
+		["Somebody heard it go \"WOO\". It got lower, and lower.", ["Down. It's a long hill", "Up. It's a long hill", "Flat. There's a bench"], 0, "Norb: \"It howls when it falls. Poor THING.\""],
+		["There are flowers all over. And there's not one petal on the ground.", ["A flower bed. It's been flattened", "A road that goes AROUND a flower bed", "A wall, with a hole in it"], 1, "Norb: \"It went AROUND them. It's a plant eater.\""],
 		["It's late. It's turned its big lights down to the little ones.", ["A street with a brass band on it", "A building site. All night", "A street where everybody's asleep"], 2, "Norb: \"It doesn't want to be SEEN.\" Zib: \"Or it's being nice.\""],
-		["There's a cone here. Somebody knocked it over, and then stood it back UP.", ["A row of cones. All standing up", "A row of cones. All lying down", "No cones. There's a sign: \"CONES WANTED\""], 0, "Norb: \"It's got HANDS.\" Zib: \"It's got MANNERS.\""],
-		["The green drips have stopped. It's run out of GOO.", ["Up, to the goo station", "Down, to the lookout", "Up, to the clock tower"], 1, "Norb: \"It could only ROLL. It's down there. It's at the LOOKOUT.\""]]
+		["There's a cone here. Somebody knocked it over, and then stood it back up.", ["A row of cones. All standing up", "A row of cones. All lying down", "No cones. There's a sign: \"CONES WANTED\""], 0, "Norb: \"It's got HANDS.\" Zib: \"It's got MANNERS.\""],
+		["The green drips have stopped. It's run out of goo.", ["Up, to the goo station", "Down, to the lookout", "Up, to the clock tower"], 1, "Norb: \"It could only ROLL. It's down there. It's at the LOOKOUT.\""]]
 	var order: Array = []
 	var way: Array = []
 	var n := 0

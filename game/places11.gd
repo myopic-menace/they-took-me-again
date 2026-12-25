@@ -15,7 +15,7 @@ static func town(p: Place) -> void:
 	p.tune = "carol"
 	# his house
 	p.put("hearth", 12.5, 28.32, 0, {}, u("hearth", "Fireplace", "It's a chimney with a room on the end."))
-	p.put("bigtree", 14.3, 29.4, 0, {}, u("bigtree", "The tree", "It's a real one. It's from a FARM. They grow them in ROWS, like BATTERIES."))
+	p.put("bigtree", 14.3, 29.4, 0, {}, u("bigtree", "The tree", "It's a real one. It's from a farm. They grow them in ROWS, like batteries."))
 	for q: Array in [[12.0, "NORBERT"], [12.42, "CAT"], [12.84, "RADIO"]]: p.put("stocking", q[0], 28.55, 0, {"who": q[1], "c": {"NORBERT": "b8322a", "CAT": "3a7a48", "RADIO": "3a5a9a"}[q[1]]}, {"free": true})
 	p.put("nail", 13.25, 28.56, 0, {}, u("gapsock", "A nail", "There's a space at the end. With a nail in it. There's nothing on the nail.", {"free": true, "reach": 1.5}))
 	p.put("cookieplate", 11.0, 30.3, 0, {}, u("noelplate", "A plate", "Two cookies and a glass of milk.", {"free": true, "y": 0.44}))
@@ -26,11 +26,11 @@ static func town(p: Place) -> void:
 		p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05})
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: p.put("wreath", q[0], q[1], 0, {}, {"free": true})
 	# snowmen, who all look like somebody
-	p.put("snowman", 14.6, 36.6, 20, {"hat": "fedora", "scarf": "8a2f36"}, u("snowme", "Snowman", "Mom made it. It's got my HAT on. It's got my FIGURE. I don't know what she's trying to say."))
-	p.put("snowman", 22.6, 34.4, 330, {"hat": "foil", "arms": -1.0}, u("snowfoil", "Snowman", "He's got foil on. He KNOWS."))
+	p.put("snowman", 14.6, 36.6, 20, {"hat": "fedora", "scarf": "8a2f36"}, u("snowme", "Snowman", "Mom made it. It's got my HAT on. It's got my figure. I don't know what she's trying to say."))
+	p.put("snowman", 22.6, 34.4, 330, {"hat": "foil", "arms": -1.0}, u("snowfoil", "Snowman", "He's got foil on. He knows."))
 	p.put("snowman", 48.6, 36.2, 200, {"hat": "cone", "lean": 0.12}, u("snowsteve", "Snowman", "Steve's. It's facing the wall. It's got a wallet."))
 	p.put("snowman", 86.0, 36.4, 0, {"hat": "bucket", "scarf": "3a5a9a", "lean": -0.14}, u("snowcop", "Snowman", "It's got a badge. It's done more this year than HE has."))
-	p.put("flatsanta", 40.4, 36.0, 30, {}, u("flatsanta", "Inflatable Santa", "He's down. OFFICER down. There's a puncture. It could've been ANYBODY."))
+	p.put("flatsanta", 40.4, 36.0, 30, {}, u("flatsanta", "Inflatable Santa", "He's down. OFFICER down. There's a puncture. It could've been anybody."))
 	for q: Array in [[9.6, 36.2], [13.2, 36.2], [28.2, 36.2], [44.0, 36.2], [47.2, 36.6]]: p.put("candycane", q[0], q[1], 0)
 	for q: Array in [[4.0, 30.0, 1.4], [23.6, 27.0, 1.2], [39.4, 31.0, 1.3], [57.0, 30.0, 1.6], [75.0, 31.0, 1.2], [92.4, 30.0, 1.4], [24.6, 58.0, 1.5], [41.0, 57.0, 1.3], [48.6, 50.0, 1.6], [60.0, 50.0, 1.5]]: p.put("drift", q[0], q[1], q[2] * 40, {"s": q[2]}, {"free": true})
 	# what tonight's visitors have brought
@@ -42,8 +42,8 @@ static func town(p: Place) -> void:
 	p.put("snowprints", 8.0, 40.8, 268, {"n": 7}, {"free": true})
 	p.put("snowprints", 60.6, 37.4, 92, {"n": 14}, {"free": true})
 	p.put("antlercow", 44.2, 36.9, 60, {}, u("antlercow", "Cow, in antlers", "She's got a red nose on. It lights up. She's looking at me like I'M the one."))
-	p.put("sack", 34.5, 62.6, 0, {}, u("wandasack", "Sack", "It smells like pie. It's a sack of PIE."))
-	p.put("shhsign", 68.6, 36.6, 0, {}, u("shhsign", "A sign", "It lights up. It says SHHH. It's the loudest thing I've ever SEEN."))
+	p.put("sack", 34.5, 62.6, 0, {}, u("wandasack", "Sack", "It smells like pie. It's a sack of pie."))
+	p.put("shhsign", 68.6, 36.6, 0, {}, u("shhsign", "A sign", "It lights up. It says shhh. It's the loudest thing I've ever seen."))
 	p.put("gnome", 33.6, 36.5, 200, {"c": "8a4ac8"}, u("gnome10", "A new gnome", "Number ten. He's still got the sticker on."))
 	p.spots.merge({"porch": Vector3(12.4, 0, 35.2), "hearthside": Vector3(12.5, 0, 29.6), "doorway": Vector3(14.4, 0, 31.4)}, true)
 
@@ -76,7 +76,7 @@ static func roof(p: Place) -> void:
 	p.put("eaves", 11.0, 11.05, 0, {"w": 12.0}, {"free": true, "y": -2.45})
 	p.put("eaves", 17.05, 7.5, 90, {"w": 7.0}, {"free": true, "y": -2.45})
 	p.put("drift", 6.4, 9.6, 20, {"s": 0.9}, {"free": true})
-	p.put("snowman", 6.2, 4.9, 40, {"hat": "bucket", "lean": 0.1}, u("roofman", "Snowman", "There's a snowman on the ROOF. Nobody made that. NOBODY MADE THAT."))
+	p.put("snowman", 6.2, 4.9, 40, {"hat": "bucket", "lean": 0.1}, u("roofman", "Snowman", "There's a snowman on the roof. Nobody made that. NOBODY MADE THAT."))
 	for q: Array in [[3.0, -2.6, 5.0, "c0a888"], [11.4, -3.2, 5.0, "a8a8a0"], [19.6, -2.0, 4.0, "9a6a52"], [-1.4, 4.0, 4.0, "b8c4c4"], [-1.6, 11.0, 4.6, "a89a80"], [22.6, 4.0, 4.0, "c8c0a8"], [23.0, 11.0, 4.4, "9aa58c"], [5.6, 17.0, 5.0, "c0a888"], [14.6, 17.4, 5.6, "8a9aa8"], [-9.0, 7.6, 4.4, "8a9aa8"], [22.0, 18.4, 4.4, "c0a888"], [29.0, 8.0, 4.0, "a8a8a0"]]:
 		p.put("sidelong", q[0], q[1], 0, {"w": q[2], "c": q[3]}, {"free": true, "y": -1.0})
 	p.spots = {"ladder": Vector3(12.2, 0, 9.6)}

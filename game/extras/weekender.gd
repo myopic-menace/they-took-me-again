@@ -35,13 +35,13 @@ const RIVALS := [
 	["Dolores", "bots", {"people": 0.62, "brains": 0.6, "nerve": 0.62, "hands": 0.84}, "It's only a bit of fun, dear. I'll destroy you.", "Oh! Was that good?", "Aren't you clever. Have a toffee."],
 	["Lionel", "littletown", {"people": 0.32, "brains": 0.86, "nerve": 0.4, "hands": 0.76}, "I've read the rules. There weren't any. I've written some.", "Correct.", "I'd like that measured again."],
 	["Merle", "swapmeet", {"people": 0.76, "brains": 0.58, "nerve": 0.78, "hands": 0.44}, "I brought a bell.", "ONE FOR MERLE!", "Fair's fair. What do you want for it?"],
-	["Agnes", "quiznight", {"people": 0.6, "brains": 0.9, "nerve": 0.46, "hands": 0.4}, "Take your time, dear. I've got all afternoon.", "I remember when that was invented, dear.", "Well DONE. Have a nut."],
+	["Agnes", "quiznight", {"people": 0.6, "brains": 0.9, "nerve": 0.46, "hands": 0.4}, "Take your time, dear. I've got all afternoon.", "I remember when that was invented, dear.", "Well done. Have a nut."],
 	["Mavis", "derby", {"people": 0.66, "brains": 0.56, "nerve": 0.8, "hands": 0.62}, "There's two rules. Go. Stop.", "And I didn't even bring my clipboard.", "Well, look at YOU, twenty four."],
 	["Lester", "murder", {"people": 0.84, "brains": 0.42, "nerve": 0.74, "hands": 0.56}, "I only know how to do the first part. Of anything.", "I'm still ALIVE! Nobody told me about this bit!", "I say! ...Sorry. Force of habit."],
 	["Cliff", "midnight", {"people": 0.7, "brains": 0.5, "nerve": 0.5, "hands": 0.74}, "Is this the line?", "I only came to stand here.", "Did I tell you about the boat?"],
 	["Joyce", "mlady", {"people": 0.78, "brains": 0.6, "nerve": 0.7, "hands": 0.55}, "I've got a cousin who won one of these. She's insufferable.", "Ha! Did you see that?", "Go ON, Norb!"]]
 const HATS := [["wk_stack", "All Of Them", "It's every hat. It's EVERY HAT. My neck's never been so proud.", "won"]]
-const MEDALS := {"wk_all": ["Good At Everything", "In one afternoon. In front of PEOPLE.", "Win all five of the Everything Cups."], "wk_open": ["Undefeated", "Five in a row. I've had to sit in the VAN.", "Win The Open five times running."]}
+const MEDALS := {"wk_all": ["Good At Everything", "In one afternoon. In front of people.", "Win all five of the Everything Cups."], "wk_open": ["Undefeated", "Five in a row. I've had to sit in the van.", "Win The Open five times running."]}
 
 var s: Story
 var g: Game:
@@ -137,7 +137,7 @@ func sign_up() -> void:
 	var b := box()
 	if not b.get("told", false):
 		b["told"] = true
-		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I WIN?"], ["Kiran", "There's five cups. My aunt cleaned out her garage."]])
+		await talk([["Kiran", "So, everybody from all the weekends kept asking when the next one is. So I just, like, did all of them at once."], ["Norb", "ALL of them?"], ["Kiran", "Five events out of a hat. You don't know which until you get there. Neither do I."], ["Norb", "What do I win?"], ["Kiran", "There's five cups. My aunt cleaned out her garage."]])
 	var n := int(b.get("cups", 0))
 	var l := range(mini(n + 1, CUPS.size())).map(func(i: int) -> String: return CUPS[i][0] + ("" if i < n else "  (next)"))
 	if n >= CUPS.size(): l.append("The Open. As many as I can in a row")
@@ -214,7 +214,7 @@ func compete(cup: int) -> void:
 		Sound.play("bad")
 		var who: int = totals.find(totals.max())
 		if open: b["streak"] = 0
-		await talk([[names[who], them[who - 1][4]], ["Norb", ["", "", "Second. That's first with somebody in the WAY.", "Third. There's a STEP for third.", "Fourth. It's an EVEN number. It's a very stable number.", "I came fifth. There were five of us."][place]], ["Kiran", "Same again in ten minutes?"]])
+		await talk([[names[who], them[who - 1][4]], ["Norb", ["", "", "Second. That's first with somebody in the way.", "Third. There's a STEP for third.", "Fourth. It's an EVEN number. It's a very stable number.", "I came fifth. There were five of us."][place]], ["Kiran", "Same again in ten minutes?"]])
 		G.save()
 		return
 	Sound.play("win")
@@ -224,18 +224,18 @@ func compete(cup: int) -> void:
 	if open:
 		b["streak"] = run + 1
 		b["best"] = maxi(int(b.get("best", 0)), run + 1)
-		g.ui.toast("The Open: %d in a row" % (run + 1), "They've all got a bit BETTER. I can hear them practicing." , UI.AMBER)
+		g.ui.toast("The Open: %d in a row" % (run + 1), "They've all got a bit better. I can hear them practicing." , UI.AMBER)
 	elif cup == int(b.get("cups", 0)):
 		b["cups"] = cup + 1
-		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a TOASTER. It's a toaster that's WON something.", "I've always wanted a ladle with my name on it. It says \"SUSAN'S LADLE\". I'll scratch it OFF.", "She's GOLD. She's a gold COW. I don't know where to look.", "It's a real one. It's got HANDLES.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
+		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a toaster. It's a toaster that's WON something.", "I've always wanted a ladle with my name on it. It says \"SUSAN'S LADLE\". I'll scratch it off.", "She's gold. She's a gold cow. I don't know where to look.", "It's a real one. It's got handles.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
 		if g.place and g.place.things.has("wk_table"):
 			g.place.remove("wk_table")
 			people(g.place)
 		if cup + 1 == CUPS.size():
 			if "wk_stack" not in G.owned and not Loot.words("wk_stack").is_empty(): s._new_hat("wk_stack")
-			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a HAT. It's got a hat on. That hat's got a hat ON."], ["Norb", "..."], ["Norb", "It'll never fit on the shelf. I'll move the SHELF."]])
+			await talk([[them[0][0], "We all put one in."], ["Norb", "It's a hat. It's got a hat on. That hat's got a hat on."], ["Norb", "..."], ["Norb", "It'll never fit on the shelf. I'll move the shelf."]])
 		else: g.ui.toast("Cups: %d of %d" % [cup + 1, CUPS.size()], "Next: %s." % CUPS[cup + 1][0], UI.AMBER)
-	else: await talk([["Kiran", "You've already got that one, man."], ["Norb", "I've got it TWICE."]])
+	else: await talk([["Kiran", "You've already got that one, man."], ["Norb", "I've got it twice."]])
 	G.save()
 
 
@@ -337,7 +337,7 @@ class Hat extends Mini:
 			if on:
 				draw_circle(r.position + Vector2(146, 50), 25, UI.AMBER); middle(r.position + Vector2(146, 59), "x2", 24, Color("20201c"), Kit.title)
 		var e: Dictionary = o.five[at_]
-		middle(area.position + Vector2(440, 420), "%s, for double. %s" % [e.name, "Something's wrong with it. That could be GOOD." if e.twist != "" else "I'm GOOD at that. I've decided."], 22, UI.TEXT)
+		middle(area.position + Vector2(440, 420), "%s, for double. %s" % [e.name, "Something's wrong with it. That could be good." if e.twist != "" else "I'm GOOD at that. I've decided."], 22, UI.TEXT)
 
 
 class Table extends Mini:

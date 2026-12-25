@@ -9,29 +9,29 @@ const STEVE := "Regular Steve, holding on"
 const CASES := [
 	{"id": "holdthis", "from": 6, "sticker": "question", "tell": 3, "title": "Don't Let Go", "lead": "A man in a hard hat gave me the end of a string. \"Hold this,\" he said. \"Don't let go.\" And then he left. On a SCOOTER.",
 		"stops": [
-			{"at": "ho_cone", "place": "pudding", "hint": "I'm holding it by the orange cone, in front of the Sheriff's. He said it was IMPORTANT. He had a cone.", "got": "There's somebody on the other end of this string. It PULLED.",
-				"talk": [["Norb", "Hard hat. Clipboard. His own CONE. He's from the city."], ["Norb", "He was about four feet tall. He had a mustache. It was on sideways."], ["Norb", "He said hold it, so I'm HOLDING it. How hard can it be?"]],
-				"mini": "turns:hold", "then": [["Norb", "I can't feel my arm. I've tied it to his cone. That's not letting GO. That's DELEGATING."], [null, "thump"], ["Norb", "..."], ["Norb", "It PULLED. There's somebody on the other END."]]},
-			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "It goes all the way around the Sheriff's. He's got to have NOTICED. He's inside.", "got": "Dale held it, too. Till lunch. He never asked what it's for, because the man had a CONE.",
-				"talk": [["Norb", "Dale. There's a string around your BUILDING."], ["Sheriff Buckley", "I know, son. I had a turn on it."], ["Norb", "You held it?"], ["Sheriff Buckley", "Till lunch. Short fella. Good firm voice. I told him I was sorry, I had to go, and he wrote that down."], ["Norb", "And what's it for?"], ["Sheriff Buckley", "He had a cone, son. You don't ask a man with a cone."]]},
+			{"at": "ho_cone", "place": "pudding", "hint": "I'm holding it by the orange cone, in front of the Sheriff's. He said it was important. He had a cone.", "got": "There's somebody on the other end of this string. It pulled.",
+				"talk": [["Norb", "Hard hat. Clipboard. His own cone. He's from the city."], ["Norb", "He was about four feet tall. He had a mustache. It was on sideways."], ["Norb", "He said hold it, so I'm HOLDING it. How hard can it be?"]],
+				"mini": "turns:hold", "then": [["Norb", "I can't feel my arm. I've tied it to his cone. That's not letting go. That's DELEGATING."], [null, "thump"], ["Norb", "..."], ["Norb", "It pulled. There's somebody on the other end."]]},
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "It goes all the way around the Sheriff's. He's got to have noticed. He's inside.", "got": "Dale held it, too. Till lunch. He never asked what it's for, because the man had a cone.",
+				"talk": [["Norb", "Dale. There's a string around your building."], ["Sheriff Buckley", "I know, son. I had a turn on it."], ["Norb", "You held it?"], ["Sheriff Buckley", "Till lunch. Short fella. Good firm voice. I told him I was sorry, I had to go, and he wrote that down."], ["Norb", "And what's it for?"], ["Sheriff Buckley", "He had a cone, son. You don't ask a man with a cone."]]},
 			{"at": "@Wanda", "place": "pudding", "hint": "Everybody who works in the street has lunch at the diner. Ask Wanda about a very short man in a hard hat.", "got": "He had a chocolate milk. His MUSTACHE came off in it. He paid with a button.",
-				"talk": [["Norb", "Wanda. Short man. Hard hat. MUSTACHE."], ["Wanda", "Third stool, sugar. He had a chocolate milk. The mustache came off in it."], ["Norb", "It came OFF? He's a man of a thousand FACES."], ["Wanda", "He paid with a button. Then he asked me what time I go to bed."], ["Norb", "He's CASING the place."], ["Wanda", "He goes at eight, he said. He doesn't think it's fair."]]},
+				"talk": [["Norb", "Wanda. Short man. Hard hat. MUSTACHE."], ["Wanda", "Third stool, sugar. He had a chocolate milk. The mustache came off in it."], ["Norb", "It came off? He's a man of a thousand faces."], ["Wanda", "He paid with a button. Then he asked me what time I go to bed."], ["Norb", "He's CASING the place."], ["Wanda", "He goes at eight, he said. He doesn't think it's fair."]]},
 			{"at": "@" + STEVE, "place": "pudding", "hint": "Follow the string, from the cone, around the side of the Sheriff's, to the back.", "got": "It's STEVE on the other end. A small man told him not to let go, so he hasn't.",
-				"talk": [["Regular Steve", "DO NOT COME CLOSER. I AM HOLDING IT."], ["Norb", "STEVE? I've been around the CORNER from you! All MORNING!"], ["Regular Steve", "A SMALL MAN TOLD ME NOT TO LET GO. I HAVE NOT LET GO. I HAVE NOT SAT. THERE HAS BEEN A BIRD ON ME."], ["Norb", "Did he say what it's for?"], ["Regular Steve", "I ASKED HIM THAT. HE SAID, \"WHY?\" I THOUGHT IT WAS A VERY GOOD ANSWER."],
+				"talk": [["Regular Steve", "DO NOT COME CLOSER. I AM HOLDING IT."], ["Norb", "STEVE? I've been around the corner from you! All MORNING!"], ["Regular Steve", "A SMALL MAN TOLD ME NOT TO LET GO. I HAVE NOT LET GO. I HAVE NOT SAT. THERE HAS BEEN A BIRD ON ME."], ["Norb", "Did he say what it's for?"], ["Regular Steve", "I ASKED HIM THAT. HE SAID, \"WHY?\" I THOUGHT IT WAS A VERY GOOD ANSWER."],
 					["Norb", "Somebody must've got a LOOK at him. ...There's a kid across the street. He's been there all day, writing things down."]]}],
-		"at": "@" + KID, "place": "pudding", "hint": "There's a kid across the street from the Sheriff's, with a notebook. He's been there the whole TIME. He might've seen the man.", "talk": [["Norb", "You. Have you seen a man in a hard hat?"], ["Some Kid", "Nope."], ["Norb", "You've got chocolate milk on your lip."], ["Some Kid", "Nope."], ["Norb", "What's in the notebook?"]],
-		"doubt": {"mini": "turns:heldit", "then": [["Norb", "That's Dale. That's Wanda. That's my MOTHER. It's everybody who's had the STRING."], ["Some Kid", "I found it."]]},
+		"at": "@" + KID, "place": "pudding", "hint": "There's a kid across the street from the Sheriff's, with a notebook. He's been there the whole time. He might've seen the man.", "talk": [["Norb", "You. Have you seen a man in a hard hat?"], ["Some Kid", "Nope."], ["Norb", "You've got chocolate milk on your lip."], ["Some Kid", "Nope."], ["Norb", "What's in the notebook?"]],
+		"doubt": {"mini": "turns:heldit", "then": [["Norb", "That's Dale. That's Wanda. That's my mother. It's everybody who's had the string."], ["Some Kid", "I found it."]]},
 		"q": ["You're MEASURING us. They're going to move the TOWN", "It's a FENCE. And we're on the INSIDE", "It's not for ANYTHING. You wanted to see how long we'd hold it"], "right": 2,
 		"wrong": ["Where would they put it?", "It's string. A dog could get out.", ""],
 		"after": [["Some Kid", "...It's for the science fair."], ["Norb", "WHAT is?"], ["Some Kid", "You are."], ["Norb", "I've been STUDIED? Who do you WORK for?"], ["Some Kid", "Third grade."], ["Norb", "And the hard hat? And the mustache?"], ["Some Kid", "If you've got the right hat on, grown-ups just do it. That's my whole conclusion."],
-			["Norb", "That's RIDICULOUS. Nobody'd believe a thing just because there's a man in a HAT saying it."], ["Some Kid", "..."], ["Some Kid", "Can I write that down?"]],
+			["Norb", "That's ridiculous. Nobody'd believe a thing just because there's a man in a HAT saying it."], ["Some Kid", "..."], ["Some Kid", "Can I write that down?"]],
 		"encore": {"mini": "turns:chart", "then": [["Norb", "It says DISQUALIFIED."], ["Some Kid", "You used a cone."], ["Norb", "It was YOUR cone!"], ["Some Kid", "That's in there, too."], ["Norb", "And Steve's still back there. Did you TELL him it's over?"], ["Some Kid", "It isn't over. He's winning."]]},
-		"truth": "It wasn't the city, and it wasn't a fence. It was homework. Five grown-ups held a string for no reason, because somebody told them to with a hat on. I've GOT a hat. I had no idea it was LOADED.",
+		"truth": "It wasn't the city, and it wasn't a fence. It was homework. Five grown-ups held a string for no reason, because somebody told them to with a hat on. I've GOT a hat. I had no idea it was loaded.",
 		"end": "He came in second. A volcano won. It's always the volcano. I've told Steve that he can let go now. He said, \"THAT IS WHAT THEY WOULD SAY.\"",
 		"post": ["ADULTS WILL HOLD ANYTHING, BOY FINDS", "Second place at science fair", "Given the end of a string and no reason, the average grown-up in Pudding Falls holds on for twelve minutes. One has not stopped. The judges were asked to hold the ribbon while the boy tied his shoe. They still have it."]},
 ]
 
-const FACTS := ["One man in Minnesota rolled a ball of twine for twenty nine YEARS. It weighs more than a truck. Nobody ever told him he could stop."]
+const FACTS := ["One man in Minnesota rolled a ball of twine for twenty nine years. It weighs more than a truck. Nobody ever told him he could stop."]
 
 
 static func at() -> int: return int(G.cases.get("holdthis", 0)) if G.hero == "Norb" else -1
@@ -220,7 +220,7 @@ class Chart extends Turns.Desk:
 
 	func begin() -> void:
 		var n := int(Extras.box("hold_this").get("best", 0))
-		rows = [["LADY WITH A SANDWICH", 4, "4 SECONDS"], ["MAN WITH A PHONE", 60, "1 MINUTE"], ["WAITRESS", 720, "12 MINUTES"], ["POLICEMAN", 4800, "TILL LUNCH"], ["TALL MAN. VERY LOUD", 99999, "STILL GOING"], ["MAN WITH A HAT", n, "%d SECOND%s. USED A CONE" % [n, "" if n == 1 else "S"]]]
+		rows = [["LADY WITH A SANDWICH", 4, "4 SECONDS"], ["MAN WITH A PHONE", 60, "1 MINUTE"], ["WAITRESS", 720, "12 MINUTES"], ["POLICEMAN", 4800, "TILL LUNCH"], ["TALL MAN. VERY LOUD", 99999, "STILL GOING"], ["MAN WITH A HAT", n, "%d second%s. USED A CONE" % [n, "" if n == 1 else "S"]]]
 		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
 		said = o.long if n >= 25 else o.short
 

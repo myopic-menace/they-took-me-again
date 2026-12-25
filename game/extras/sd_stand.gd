@@ -7,13 +7,13 @@ extends RefCounted
 ## Sides.sub("sd_stand"): asked {who: 1}, ok {who: 1}, said (what he told the kid), k (cups since).
 
 const SIDE := {"id": "sd_stand", "n": 5, "title": "A Stand For A Stand", "sticker": "locked",
-	"lead": "They've shut down a lemonade stand. A man came, with a CLIPBOARD. The owner's eight. He's under the table, and he isn't coming out.",
-	"truth": "Nobody ever needed a permit. They needed somebody to read down as far as the VERB."}
+	"lead": "They've shut down a lemonade stand. A man came, with a clipboard. The owner's eight. He's under the table, and he isn't coming out.",
+	"truth": "Nobody ever needed a permit. They needed somebody to read down as far as the verb."}
 const KID := "Some Kid"
 const MAN := "Man With A Clipboard"
 const NAMES := {MAN: "c8c0a0"}
 const LOOKS := {MAN: {"skin": "e0b898", "hair": "8a7a5a", "hair_style": "short", "glasses": "3a3a3a", "top": "b8b090", "tie": "6a5a3a", "legs": "7a7058", "tall": 1.04, "wide": 0.9}}
-const FACTS := ["There's more small print in the world than big print. It just doesn't make a FUSS.", "The first lemonade was for sailors. The second one was for PROFIT.", "A permit's just a note from your mom, but from the CITY."]
+const FACTS := ["There's more small print in the world than big print. It just doesn't make a fuss.", "The first lemonade was for sailors. The second one was for PROFIT.", "A permit's just a note from your mom, but from the city."]
 const AT := [-13.0, 43.0]
 
 const WHO := {
@@ -21,31 +21,31 @@ const WHO := {
 		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you sign it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's wrong with it?"], ["Roberta", "That's what they'd be clearing."]],
 		"can": ["Make the table shorter", "Put out a CHAIR", "Move it next door"], "right": 1,
 		"no": ["Then they'd stoop, hon. Stooping's still standing. It's just sadder.", "", "Then next door needs a permit. And they've only just painted."],
-		"yes": [["Norb", "What if there's a chair?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be SITTING."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},
+		"yes": [["Norb", "What if there's a chair?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be sitting."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},
 	"Nurse Ginny": {"id": "hosp", "where": "The hospital", "form": "Form H", "word": "SOLD", "print": "\"Form H. For any food or drink that is sold.\"",
-		"ask": [["Norb", "I need you to clear some lemonade."], ["Nurse Ginny", "Is it in any pain?"], ["Norb", "It's for a PERMIT."], ["Nurse Ginny", "Oh. Form H. Any food or drink that's sold. I'd be happy to. Where does it live?"], ["Norb", "On a corner."], ["Nurse Ginny", "I can't clear a corner. It'd need a stop number. That's Virgil, over at the bus station."]],
-		"can": ["Boil it first", "Write it a PRESCRIPTION", "It's free. There's a JAR."], "right": 2,
+		"ask": [["Norb", "I need you to clear some lemonade."], ["Nurse Ginny", "Is it in any pain?"], ["Norb", "It's for a permit."], ["Nurse Ginny", "Oh. Form H. Any food or drink that's sold. I'd be happy to. Where does it live?"], ["Norb", "On a corner."], ["Nurse Ginny", "I can't clear a corner. It'd need a stop number. That's Virgil, over at the bus station."]],
+		"can": ["Boil it first", "Write it a PRESCRIPTION", "It's free. There's a jar."], "right": 2,
 		"no": ["Hot lemonade's a cold remedy. That's a whole different form, and it's pink.", "One cup, by mouth, twice a day? I'd have to meet the lemonade.", ""],
-		"yes": [["Norb", "He's not SELLING it. It's free. There's just a jar next to it."], ["Nurse Ginny", "What's the jar for?"], ["Norb", "That's between them and the JAR."], ["Nurse Ginny", "...Then it isn't sold. Then it's none of my business."], ["Nurse Ginny", "Is it any good?"], ["Norb", "I doubt it."], ["Nurse Ginny", "I get off at six. I'll come by."]]},
+		"yes": [["Norb", "He's not SELLING it. It's free. There's just a jar next to it."], ["Nurse Ginny", "What's the jar for?"], ["Norb", "That's between them and the jar."], ["Nurse Ginny", "...Then it isn't sold. Then it's none of my business."], ["Nurse Ginny", "Is it any good?"], ["Norb", "I doubt it."], ["Nurse Ginny", "I get off at six. I'll come by."]]},
 	"Virgil": {"id": "bus", "where": "The bus station", "form": "Form 9", "word": "WAIT", "print": "\"Form 9. For any spot at which two or more persons wait.\"",
-		"ask": [["Norb", "I need a stop number. It's for a lemonade stand."], ["Virgil", "Folks wait there?"], ["Norb", "If it's any GOOD."], ["Virgil", "Then it's a stop. Form 9. Any spot where two or more persons wait. I'll give you a number, no trouble at all."], ["Norb", "...Really?"], ["Virgil", "I'll just need to see your permit. From City Hall."]],
+		"ask": [["Norb", "I need a stop number. It's for a lemonade stand."], ["Virgil", "Folks wait there?"], ["Norb", "If it's any good."], ["Virgil", "Then it's a stop. Form 9. Any spot where two or more persons wait. I'll give you a number, no trouble at all."], ["Norb", "...Really?"], ["Virgil", "I'll just need to see your permit. From City Hall."]],
 		"can": ["Put up a shelter", "There's only the ONE chair", "Make them wait FASTER"], "right": 1,
 		"no": ["Now it's a stop with a roof. That's a terminal. You don't want to be a terminal. Look at me.", "", "I've been after them to wait faster since the day I started."],
 		"yes": [["Norb", "Two or more. You can't have two or more. There's only ONE chair."], ["Virgil", "So the second fella..."], ["Norb", "There IS no second fella. There's one man, having a drink."], ["Virgil", "Huh. Then nobody's waiting."], ["Virgil", "..."], ["Virgil", "Is it all right if I come? I've never been anyplace where nobody's waiting."]]},
 }
-const AROUND := [["Norb", "Hold on. She needs the hospital, and the hospital needs the bus station, and the bus station needs HER."], ["Norb", "That isn't a system. That's a CAROUSEL."], ["Norb", "But I've got all three forms now, and I read the small print. There's one word on each of them that's doing all the WORK."]]
+const AROUND := [["Norb", "Hold on. She needs the hospital, and the hospital needs the bus station, and the bus station needs her."], ["Norb", "That isn't a system. That's a carousel."], ["Norb", "But I've got all three forms now, and I read the small print. There's one word on each of them that's doing all the work."]]
 const TELL := ["It's the best one in town", "I've never been INVITED to one before", "It's very, very YELLOW"]
 const TOLD := [
 	[[KID, "Really?"], ["Norb", "I've done the research. It's the ONLY one in town. So that's just math."]],
-	[[KID, "You can come every day. You can have a STRAW."], ["Norb", "...I'll need to check my schedule. It's yes."]],
-	[[KID, "Yellow's the hard part!"], ["Norb", "It SHOWS."]],
+	[[KID, "You can come every day. You can have a straw."], ["Norb", "...I'll need to check my schedule. It's yes."]],
+	[[KID, "Yellow's the hard part!"], ["Norb", "It shows."]],
 ]
 const CUPS := [
 	[[KID, "Sit down! It's free! There's a jar!"], ["Norb", "What's the jar for?"], [KID, "You have to look at it and feel bad."], ["Norb", "...It's very effective."]],
 	[["Norb", "It's got a lemon in it today."], [KID, "It's the same lemon. I'm getting good at it."]],
 	[[KID, "The bus man was here. He sat for an hour. He said it was the best hour of his career."], ["Norb", "Did he pay?"], [KID, "He looked at the jar for a long time."]],
-	[[KID, "A nurse came! She said it was \"not actively harmful\"!"], ["Norb", "Get that in WRITING. Put it on the sign."]],
-	[[KID, "The lady from City Hall had two. She said she'd never been outside at lunch."], ["Norb", "In THIRTY-ONE years?"], [KID, "She stayed till the street lights came on."]],
+	[[KID, "A nurse came! She said it was \"not actively harmful\"!"], ["Norb", "Get that in writing. Put it on the sign."]],
+	[[KID, "The lady from City Hall had two. She said she'd never been outside at lunch."], ["Norb", "In THIRTY-one years?"], [KID, "She stayed till the street lights came on."]],
 ]
 
 
@@ -68,7 +68,7 @@ static func note() -> Dictionary:
 		var first := count("asked") == 0
 		return {"hint": ("He needs a permit. That's City Hall. It's downtown, and it's open 8 to 5." if first else "%s next. They've got a form too. Ask for %s." % [q.where, who]), "at": _way(g.place, who)}
 	var l := WHO.keys().filter(func(who: String) -> bool: return not has("ok", who))
-	var hint := "It goes AROUND. But there's one word on each form that's doing all the work. Get around the word. %s: %s." % [WHO[l[0]].where, WHO[l[0]].print]
+	var hint := "It goes around. But there's one word on each form that's doing all the work. Get around the word. %s: %s." % [WHO[l[0]].where, WHO[l[0]].print]
 	return {"hint": hint, "at": _way(g.place, l[0])}
 
 
@@ -104,11 +104,11 @@ static func use(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		await g.talk(CUPS[k % CUPS.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[KID, "We're CLOSED."], ["Norb", "Who said that?"], [KID, "Me. I'm under here."], ["Norb", "Who closed you?"], [KID, "A man. He had a clipboard. He said I need a PERMIT."], ["Norb", "For LEMONADE? What did it DO?"], [KID, "He said it's fifty cents, so it's commerce."], ["Norb", "..."],
-			[KID, "I don't know where permits ARE."], ["Norb", "I do. They keep them all in one building. I've been waiting years for a reason to go IN there."]])
+		await g.talk([[KID, "We're closed."], ["Norb", "Who said that?"], [KID, "Me. I'm under here."], ["Norb", "Who closed you?"], [KID, "A man. He had a clipboard. He said I need a permit."], ["Norb", "For lemonade? What did it DO?"], [KID, "He said it's fifty cents, so it's commerce."], ["Norb", "..."],
+			[KID, "I don't know where permits are."], ["Norb", "I do. They keep them all in one building. I've been waiting years for a reason to go IN there."]])
 		Sides.begin(g, SIDE.id)
 	elif count("ok") < WHO.size():
-		await g.talk([[KID, "Did you get it?"], ["Norb", "I'm on it. It's bigger than I THOUGHT. There's three of them."], [KID, "Three permits?"], ["Norb", "Three BUILDINGS."]] if int(sub().get("k", 0)) % 2 == 0 else [[KID, "I'm still under here."], ["Norb", "Good. Stay LOW."]])
+		await g.talk([[KID, "Did you get it?"], ["Norb", "I'm on it. It's bigger than I thought. There's three of them."], [KID, "Three permits?"], ["Norb", "Three buildings."]] if int(sub().get("k", 0)) % 2 == 0 else [[KID, "I'm still under here."], ["Norb", "Good. Stay low."]])
 		sub()["k"] = int(sub().get("k", 0)) + 1
 	else: await _open(s)
 	return true
@@ -142,6 +142,7 @@ static func first(s: Story, id: String) -> bool:
 	Sound.play("thud", -4.0)
 	if not sub().has("ok"): sub()["ok"] = {}
 	sub().ok[who] = 1
+	if count("ok") == 1: await g.talk([["Norb", "(That's one. But a man with a clipboard's going to ask all three. It only takes one of them to shut it.)"]])
 	Sides.found(g, SIDE.id, "%s says it doesn't count. %d of 3." % [q.where, count("ok")])
 	return true
 
@@ -149,7 +150,7 @@ static func first(s: Story, id: String) -> bool:
 static func _open(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[KID, "Did you get the permit?"], ["Norb", "No. I got something BETTER. I got three separate buildings to say you don't need one."], ["Norb", "You're going to want a chair. ONE chair. And a jar. And it's free."], [KID, "How do I make money if it's FREE?"], ["Norb", "You put the jar next to it, and you look eight."]])
+	await g.talk([[KID, "Did you get the permit?"], ["Norb", "No. I got something better. I got three separate buildings to say you don't need one."], ["Norb", "You're going to want a chair. ONE chair. And a jar. And it's free."], [KID, "How do I make money if it's free?"], ["Norb", "You put the jar next to it, and you look eight."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	g.place.remove("sd_stand")
@@ -166,7 +167,7 @@ static func _open(s: Story) -> void:
 	sub()["said"] = i
 	await g.talk(TOLD[i])
 	await _back(s)
-	await g.talk([[KID, "Why'd you help me?"], ["Norb", "I had a stand when I was eight. Same corner. It was for INFORMATION."], [KID, "Did anybody come?"], ["Norb", "Mother did. Twice. The second time she wore a different hat."], ["Norb", "..."], [KID, "I'd have come."], ["Norb", "You weren't BORN."], [KID, "I'd have come LATE."]])
+	await g.talk([[KID, "Why'd you help me?"], ["Norb", "I had a stand when I was eight. Same corner. It was for information."], [KID, "Did anybody come?"], ["Norb", "Mother did. Twice. The second time she wore a different hat."], ["Norb", "..."], [KID, "I'd have come."], ["Norb", "You weren't born."], [KID, "I'd have come late."]])
 	g.loose()
 	sub()["k"] = 0
 	Purse.earn(g, 11, "His cut. It's all in dimes, and there's a button.")
@@ -184,25 +185,25 @@ static func _back(s: Story) -> void:
 		if p.folk.has(k): return
 		var q := p.nearest_free(at + Vector3(spots[k][0], 0, spots[k][1]))
 		g.face(p.person(k, q.x, q.z, 180), p.things.sd_stand.node)
-	await g.talk([[KID, "Mister. He's BACK."]])
+	await g.talk([[KID, "Mister. He's back."]])
 	came.call(MAN)
 	if p.folk.has(MAN): g.face(g.norb, p.folk[MAN])
 	g.cam(at + Vector3(0.4, 0.3, 1.4), 8.0)
 	Sound.play("tick", -4.0)
-	await g.talk([[MAN, "That's a stand."], ["Norb", "It's FURNITURE. Ask City Hall."], [MAN, "That's a sale."], ["Norb", "It's a JAR. Ask the hospital."], [MAN, "Hm."], [MAN, "Then I'll just watch. If I see two people waiting, it's a bus stop, and I shut it."]])
+	await g.talk([[MAN, "That's a stand."], ["Norb", "It's furniture. Ask City Hall."], [MAN, "That's a sale."], ["Norb", "It's a jar. Ask the hospital."], [MAN, "Hm."], [MAN, "Then I'll just watch. If I see two people waiting, it's a bus stop, and I shut it."]])
 	for k: String in ["Roberta", "Nurse Ginny", "Virgil"]: came.call(k)
 	Sound.play("steps", -6.0)
-	await g.talk([["Virgil", "Is this the place where nobody's waiting?"], ["Nurse Ginny", "I got off early."], ["Roberta", "I'm on my lunch. I've never HAD one." if G.hour < 17.0 else "I came right from work. I didn't even straighten the pens."], ["Norb", "(All at ONCE.)"], ["Norb", "Nobody stand STILL!"]])
+	await g.talk([["Virgil", "Is this the place where nobody's waiting?"], ["Nurse Ginny", "I got off early."], ["Roberta", "I'm on my lunch. I've never HAD one." if G.hour < 17.0 else "I came right from work. I didn't even straighten the pens."], ["Norb", "(All at once.)"], ["Norb", "Nobody stand STILL!"]])
 	var n := await g.play(Moving.new())
 	await g.talk([[MAN, "..."], [MAN, "Nobody's standing. Nobody's paid."], [MAN, "And I've never seen so many people not wait."] if n > 0.55 else [MAN, "And whatever THAT was, there's no form for it."], ["Norb", "So it ISN'T anything."], [MAN, "Then what IS it?"], [KID, "It's lemonade."],
-		[MAN, "..."], [MAN, "Is anybody using that chair?"], ["Norb", "You'd have to SIT."], [MAN, "I haven't since 1998."]])
+		[MAN, "..."], [MAN, "Is anybody using that chair?"], ["Norb", "You'd have to sit."], [MAN, "I haven't since 1998."]])
 	if p.folk.has(MAN):
 		p.folk[MAN].position = at + Vector3(0.1, 0, 0.98)
 		p.folk[MAN].turn(PI, true)
 		p.folk[MAN].pose = "sit"
 	Sound.play("creak")
 	await g.wait(0.9)
-	await g.talk([[MAN, "It's got a seed in it."], [KID, "That's how you know."], [MAN, "..."], [MAN, "I shut four of these last week."], ["Norb", "You could go and OPEN them."], [MAN, "There's no form for that."], ["Norb", "I KNOW."]])
+	await g.talk([[MAN, "It's got a seed in it."], [KID, "That's how you know."], [MAN, "..."], [MAN, "I shut four of these last week."], ["Norb", "You could go and OPEN them."], [MAN, "There's no form for that."], ["Norb", "I know."]])
 	await g.ui.fade(1.0, 0.5)
 	for k: String in spots: p.drop(k)
 	g.cam_back()
@@ -217,8 +218,8 @@ class Moving extends Mini:
 	## Four people, and they all slow down. If two of them are standing still at once, that's a bus stop. Say something to whoever's stopping.
 	const WHO_ := [["Roberta", "8a5a3a", "4a4448"], ["Nurse Ginny", "5a9a9a", "b86a3a"], ["Virgil", "8a3a34", "c8c4bc"], ["A Jogger", "e87a4a", "3a2a20"]] # left, up, right, down
 	const AT_ := [Vector2(170, 236), Vector2(440, 128), Vector2(700, 236), Vector2(440, 352)]
-	const SAID := ["Is that a BIRD?", "You left the stove ON.", "Walk in a CIRCLE.", "Somebody's calling you. Over THERE.", "Stroll. STROLL.", "Look for a dime.", "There's a very good LEAF.", "Pace. Like a DETECTIVE.", "Go and read that pole.", "You're a CLOCK. Go around."]
-	const SOON := ["I'm GOING.", "I'm walking!", "Give me a minute.", "Already ON it."]
+	const SAID := ["Is that a bird?", "You left the stove on.", "Walk in a circle.", "Somebody's calling you. Over there.", "Stroll. STROLL.", "Look for a dime.", "There's a very good leaf.", "Pace. Like a detective.", "Go and read that pole.", "You're a clock. Go around."]
+	const SOON := ["I'm going.", "I'm walking!", "Give me a minute.", "Already ON it."]
 	const LONG := 27.0
 	var go := [1.0, 0.85, 0.7, 0.55] # how much walking's left in each of them
 	var turn := [0.0, 1.5, 3.0, 4.5] # how far round their own small circle they are

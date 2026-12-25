@@ -10,33 +10,33 @@ const CARS := [[-86.6, 37.1, "8a9a6a"], [-81.4, 37.1, "b0a090"]] # what they cam
 const HIS := [-100.4, 37.1, "4a6a8a"]
 
 const CASES := [
-	{"id": "score", "from": 2, "sticker": "print", "tell": 2, "turn": 4, "title": "The Visitors Are Winning", "lead": "There's a little scoreboard at the football field, out west. It's gone up by ONE, every night. Nobody's PLAYING.",
+	{"id": "score", "from": 2, "sticker": "print", "tell": 2, "turn": 4, "title": "The Visitors Are Winning", "lead": "There's a little scoreboard at the football field, out west. It's gone up by ONE, every night. Nobody's playing.",
 		"stops": [
-			{"at": "tq_score", "place": "pudding", "hint": "The football field's out west, where Custard Street meets Whisk Lane. Not the BIG scoreboard. The little one, by the end zone.", "got": "VISITORS 41, HOME 0. And a 42's already been put out, for TOMORROW.",
-				"talk": [["Norb", "\"VISITORS 41. HOME 0.\" We're getting CREAMED."], ["Norb", "The big one hasn't changed in forty years. This one's for the little kids, and it's changed every NIGHT."], ["Norb", "It's hung up on nails. There's a 40 in the grass. That was yesterday's."], ["Norb", "And there's a 42, leaning on the post. They know the score BEFORE it happens."],
-					["Norb", "There's a print, too. Long. Flat. No heel."], ["Norb", "That's a SLIPPER. They've come all this way, and they've come in SLIPPERS."]]},
-			{"at": "tq_camp", "place": "pudding", "hint": "The slippers go up Whisk Lane, and east, to the little park on Biscuit Street. I'll look by the BENCHES.", "got": "A cereal bowl, a toothbrush and a front door key. Somebody spends his MORNINGS out here.",
-				"talk": [["Norb", "One bowl. One spoon. One toothbrush, in a mug. It's all been RINSED. It's a very tidy invasion."], ["Norb", "And that's a front door key. So he's got a HOUSE. And he's brushing his teeth next to a DUCK POND."],
-					["Norb", "There's a page out of the phone book. MOTELS. There's a circle around one, and it says \"ask them??\""], ["Norb", "Then that's crossed out. Then it's been circled AGAIN."], ["Norb", "The tag on the key says MAPLE. That's MY street."]]},
+			{"at": "tq_score", "place": "pudding", "hint": "The football field's out west, where Custard Street meets Whisk Lane. Not the BIG scoreboard. The little one, by the end zone.", "got": "VISITORS 41, home 0. And a 42's already been put out, for tomorrow.",
+				"talk": [["Norb", "\"VISITORS 41. HOME 0.\" We're getting CREAMED."], ["Norb", "The big one hasn't changed in forty years. This one's for the little kids, and it's changed every night."], ["Norb", "It's hung up on nails. There's a 40 in the grass. That was yesterday's."], ["Norb", "And there's a 42, leaning on the post. They know the score BEFORE it happens."],
+					["Norb", "There's a print, too. Long. Flat. No heel."], ["Norb", "That's a slipper. They've come all this way, and they've come in slippers."]]},
+			{"at": "tq_camp", "place": "pudding", "hint": "The slippers go up Whisk Lane, and east, to the little park on Biscuit Street. I'll look by the benches.", "got": "A cereal bowl, a toothbrush and a front door key. Somebody spends his MORNINGS out here.",
+				"talk": [["Norb", "One bowl. One spoon. One toothbrush, in a mug. It's all been rinsed. It's a very tidy invasion."], ["Norb", "And that's a front door key. So he's got a house. And he's brushing his teeth next to a DUCK POND."],
+					["Norb", "There's a page out of the phone book. MOTELS. There's a circle around one, and it says \"ask them??\""], ["Norb", "Then that's crossed out. Then it's been circled again."], ["Norb", "The tag on the key says Maple. That's MY street."]]},
 			{"at": "tq_cars", "place": "pudding", "hint": "Maple Street, but the far WEST end of it. I'll look for something that isn't from around here.", "got": "Two cars from NEBRASKA, with cobwebs on the tires. And a car from here, with a bed made up in the back.",
-				"talk": [["Norb", "NEBRASKA. And the one behind it's from Nebraska. That's nine hundred miles. For KICKBALL?"], ["Norb", "There are cobwebs on the tires. These haven't moved in WEEKS."], ["Norb", "And the blue one's from right here. It's got a pillow in the back, and a blanket, and an alarm clock."],
-					["Norb", "Every light in that house is on. The TV's on. I can see three heads, on one couch."], ["Norb", "So who's sleeping in the CAR?"]]}],
+				"talk": [["Norb", "NEBRASKA. And the one behind it's from Nebraska. That's nine hundred miles. For kickball?"], ["Norb", "There are cobwebs on the tires. These haven't moved in weeks."], ["Norb", "And the blue one's from right here. It's got a pillow in the back, and a blanket, and an alarm clock."],
+					["Norb", "Every light in that house is on. The TV's on. I can see three heads, on one couch."], ["Norb", "So who's sleeping in the car?"]]}],
 		"at": "@Craig From School", "place": "pudding", "hint": "Craig's standing out on the sidewalk, on west Maple. He's ALWAYS out on the sidewalk. And today I looked at his feet. Tell Craig what the score is.",
-		"talk": [["Craig From School", "Norb! Hey! You want to hang out? Out here? It could be for hours."], ["Norb", "Those are SLIPPERS, Craig."], ["Craig From School", "They're indoor-outdoor."], ["Norb", "Who's been changing the SCORE?"], ["Craig From School", "...What score?"]],
+		"talk": [["Craig From School", "Norb! Hey! You want to hang out? Out here? It could be for hours."], ["Norb", "Those are SLIPPERS, Craig."], ["Craig From School", "They're indoor-outdoor."], ["Norb", "Who's been changing the score?"], ["Craig From School", "...What score?"]],
 		"q": ["The VISITORS. They've landed, and they're WINNING", "It's Nebraska. They're cheating at KICKBALL", "It's YOU. They won't go home, and you're COUNTING"], "right": 2,
 		"wrong": ["Landed? No, man. They drove. ...I mean, who did?", "I'd LOVE it if they played kickball. That's outdoors.", ""],
 		"after": [["Craig From School", "..."], ["Craig From School", "Not so loud, man. They can hear through the couch."], ["Craig From School", "They came for the weekend."], ["Norb", "WHICH weekend?"], ["Craig From School", "It had a parade in it."],
 			["Norb", "Who ARE they?"], ["Craig From School", "My cousin. And his cousin. And Curt."], ["Norb", "Who's Curt?"], ["Craig From School", "I figured he was with them. Last night they asked me how I know him."],
-			["Norb", "And what's HOME?"], ["Craig From School", "That's how many times I've had the couch."], ["Norb", "...It says ZERO, Craig."], ["Craig From School", "I tried! I said, \"Well, it's getting late.\" They said, \"Great, put a pizza in.\""],
-			["Norb", "..."], ["Norb", "Craig. I once emptied a whole wedding, by talking about DRAINS."], ["Norb", "Take me INSIDE."]],
+			["Norb", "And what's home?"], ["Craig From School", "That's how many times I've had the couch."], ["Norb", "...It says ZERO, Craig."], ["Craig From School", "I tried! I said, \"Well, it's getting late.\" They said, \"Great, put a pizza in.\""],
+			["Norb", "..."], ["Norb", "Craig. I once emptied a whole wedding, by talking about drains."], ["Norb", "Take me inside."]],
 		"encore": {"mini": "turns:guests", "then": [["Craig From School", "They're gone. They packed. Curt left me a tip. He thought it was a hotel."], ["Norb", "I hadn't even gotten to the GOOD part."], ["Craig From School", "I've got the couch. I've got the whole couch, Norb."],
 			["Craig From School", "..."], ["Craig From School", "It's really quiet in there."], ["Norb", "I've got forty more minutes on envelopes."], ["Craig From School", "...Yeah. Okay. Bring your slippers."]]},
-		"truth": "They were visitors. They wouldn't leave, and they ate everything. I drove them off with nothing but my VOICE. The government's never thought of that.",
+		"truth": "They were visitors. They wouldn't leave, and they ate everything. I drove them off with nothing but my voice. The government's never thought of that.",
 		"end": "The board says HOME 1 now. He goes down there every morning and he looks at it. I asked if I count as a visitor. He said he'd have to check the rules.",
 		"post": ["HOME TEAM FINALLY SCORES", "Visitors leave field, town, state", "The longest kickball game in county history ended last night, 41 to 1. The home side is calling it a win. It had one player, and he was in his slippers."]},
 ]
 
-const FACTS := ["Fish and guests both go off after three days. Nobody's ever told me which one I AM.", "There are more forms in this country than there are people to fill them IN. So who's got the REST?"]
+const FACTS := ["Fish and guests both go off after three days. Nobody's ever told me which one I AM.", "There are more forms in this country than there are people to fill them in. So who's got the rest?"]
 
 
 static func at() -> int: return int(G.cases.get("score", 0)) if G.hero == "Norb" else 0
@@ -54,16 +54,16 @@ static func put_out(p: Place) -> void:
 	p.put("car", HIS[0], HIS[1], 90, {"c": HIS[2]}, {"free": true})
 	p.block(Vector3(HIS[0], 0, HIS[1]), Vector3(4.1, 1.0, 1.8))
 	if at() < 0: return
-	p.put("tq_camp", CAMP[0], CAMP[1], 0, {}, {"id": "tq_camp", "name": "Somebody's things", "look": "It's all been rinsed. Whoever it is, he was raised RIGHT."})
+	p.put("tq_camp", CAMP[0], CAMP[1], 0, {}, {"id": "tq_camp", "name": "Somebody's things", "look": "It's all been rinsed. Whoever it is, he was raised right."})
 	for i in 2:
-		p.put("car", CARS[i][0], CARS[i][1], 90, {"c": CARS[i][2]}, {"id": "tq_cars" if i == 0 else "tq_cars2", "name": "Two cars from Nebraska", "look": "They've come a long way, and then they've STOPPED.", "reach": 2.6 if i == 0 else -9.0})
+		p.put("car", CARS[i][0], CARS[i][1], 90, {"c": CARS[i][2]}, {"id": "tq_cars" if i == 0 else "tq_cars2", "name": "Two cars from Nebraska", "look": "They've come a long way, and then they've stopped.", "reach": 2.6 if i == 0 else -9.0})
 		p.put("tq_plate", CARS[i][0] - 2.07, CARS[i][1], 270, {}, {"id": "tq_plate%d" % i, "name": "", "look": "", "reach": -9.0, "free": true})
 
 
 static func _board(p: Place) -> void:
 	var won := at() < 0
 	p.put("tq_score", BOARD[0], BOARD[1], 0, {"v": 41, "h": 1 if won else 0}, {"id": "tq_score", "name": "The scoreboard", "reach": 1.9,
-		"look": "\"HOME 1.\" There's a 2 leaning on the post. He's an OPTIMIST." if won else "\"VISITORS 41. HOME 0.\" It's kickball. It's not even a REAL number."})
+		"look": "\"HOME 1.\" There's a 2 leaning on the post. He's an optimist." if won else "\"VISITORS 41. HOME 0.\" It's kickball. It's not even a REAL number."})
 
 
 ## They've driven off. It's while there's something else on the screen.

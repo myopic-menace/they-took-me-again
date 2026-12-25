@@ -3,9 +3,9 @@ extends RefCounted
 ## Three more stories for neighbors.gd, told from one neighbor to the next, as in neighbors_across.gd. In each of them the whole
 ## town's sure of something that never happened: a man who counts spoons, a man who waves, and a man called Don.
 
-const FACTS := ["Forks were banned from some tables once. People said God had already given them FINGERS. He gave them ten.",
-	"A woman invented the windshield wiper in 1903. Every car company said NO. They couldn't SEE it.",
-	["@Dot", "The first price tags were so people would stop ASKING, Dot. It hasn't worked ONCE."]]
+const FACTS := ["Forks were banned from some tables once. People said God had already given them fingers. He gave them ten.",
+	"A woman invented the windshield wiper in 1903. Every car company said no. They couldn't SEE it.",
+	["@Dot", "The first price tags were so people would stop ASKING, Dot. It hasn't worked once."]]
 
 const TALES := {
 	"spoon": {"title": "The Spoon Man", "slow": [6], "end": "There's a jar outside the diner. \"TAKE ONE. COME BACK.\" It's the best TRAP I've ever seen.", "parts": [
@@ -17,7 +17,7 @@ const TALES := {
 		["Sheriff Buckley", [["Norb", "Sheriff. This is hypothetical. What do you get for a spoon?"], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Who's been talking?"], ["Norb", "You've got one too?"], ["Sheriff Buckley", "It was in with the pie, son. I was three blocks away before I saw it. I had the siren on."], ["Norb", "So why didn't you turn around?"], ["Sheriff Buckley", "I'd have had to arrest me. I've only got one cell, and I'd have wanted the bottom bunk."], ["Sheriff Buckley", "They say there's a man comes around. He never raises his voice. He just counts."]]],
 		["Ms. Quill", [["Norb", "Ms. Quill. What do you know about the spoon man?"], [null, "clunk"], ["Ms. Quill", "..."], ["Ms. Quill", "I fine people for a living, Mr. Plunkett. I have a spoon in my desk that isn't mine. I've made it a card. \"Spoon. Borrowed. Due back:\" And then I couldn't think what to put."], ["Norb", "Who told you there's a man?"], ["Ms. Quill", "Ida. She had it from the Sheriff."], ["Norb", "And who told him?"], ["Ms. Quill", "I believe he worked it out by himself. In the night."]]],
 		["Kiran", [["Kiran", "Oh, the spoons? I've got nine, man."], ["Norb", "Nine?"], ["Kiran", "They come with the pie. I thought it was like cereal. I thought I was collecting them."], ["Norb", "And nobody's come to your house? A quiet man? Counting?"], ["Kiran", "The Sheriff came by. He asked me if I had any spoons, and he looked so sad. So I said no. And then he looked even sadder."], ["Norb", "He wanted it to be SOMEBODY, Kiran."]]],
-		["Mom", [["Norb", "Mother. Have we got any spoons that aren't OURS?"], ["Mom", "That whole drawer, hon. There's one in every pie box."], ["Norb", "...And what did you do about it?"], ["Mom", "I sent her a card."], ["Norb", "Saying what?"], ["Mom", "\"Thank you for the spoon.\""], ["Norb", "...The Sheriff's lying awake at night, Mother. Ida bought a PIANO."], ["Mom", "Well, I hope she plays it."]]],
+		["Mom", [["Norb", "Mother. Have we got any spoons that aren't ours?"], ["Mom", "That whole drawer, hon. There's one in every pie box."], ["Norb", "...And what did you do about it?"], ["Mom", "I sent her a card."], ["Norb", "Saying what?"], ["Mom", "\"Thank you for the spoon.\""], ["Norb", "...The Sheriff's lying awake at night, Mother. Ida bought a piano."], ["Mom", "Well, I hope she plays it."]]],
 		["Wanda", [["Norb", "Wanda. How many spoons have you lost?"], ["Wanda", "I haven't lost any, sugar. I put them in the boxes. I bought six hundred, back in March."], ["Norb", "On purpose?"], ["Wanda", "I thought, they'll have to bring it back. And while they're here, they'll sit down and have a coffee."], ["Wanda", "Nobody ever did. I figured it was the pie."], ["Norb", "It's not the pie. The whole town's in hiding, Wanda."]],
 			["\"They think there's a SPOON man.\"", "\"Leave it to ME.\"", "\"The Sheriff's READY to go to jail.\""], [
 				[["Wanda", "Is there?"], ["Norb", "There COULD be. Have you got a long coat?"]],
@@ -43,7 +43,7 @@ const TALES := {
 				[["Regular Steve", "THEN KIRAN WILL HAVE ONE LESS UNCLE."], ["Norb", "Nobody says anything."]],
 				[["Regular Steve", "I AM GOOD AT THAT. I HAVE NOT SAID ANYTHING SINCE I GOT HERE."], ["Norb", "About what?"], ["Regular Steve", "EXACTLY."]],
 				[["Regular Steve", "THEN HE WILL SEE US CLEARLY. I DO NOT THINK HE SHOULD."]]]],
-		["Mom", [["Mom", "Set another place on Sunday, sweetie. That nice man from the green car's coming."], ["Norb", "You don't know who he is, Mother."], ["Mom", "He's the one who waves."], ["Norb", "He ISN'T waving. He's WIPING. I wasn't supposed to say."], ["Mom", "I know that, hon. I can see his sleeve. It's soaking."], ["Norb", "Then why did you wave back?"], ["Mom", "Well, I had my hand free."]]],
+		["Mom", [["Mom", "Set another place on Sunday, sweetie. That nice man from the green car's coming."], ["Norb", "You don't know who he is, Mother."], ["Mom", "He's the one who waves."], ["Norb", "He ISN'T waving. He's wiping. I wasn't supposed to say."], ["Mom", "I know that, hon. I can see his sleeve. It's soaking."], ["Norb", "Then why did you wave back?"], ["Mom", "Well, I had my hand free."]]],
 		["Kiran", [["Kiran", "So the green car guy came in, and he'd bought a wiper. I put it on for him. Took two minutes."], ["Norb", "You fixed it?"], ["Kiran", "He drove off, and it started raining, and the wiper's going, and he's just... looking at everybody. With his hands down. And they're all waving at him, man."], ["Norb", "What did he do?"], ["Kiran", "He stopped the car, and he got out, and he pulled it off again."], ["Norb", "So how does he see?"], ["Kiran", "He doesn't. He hit the library."]],
 			["\"How's the LIBRARY?\"", "\"Does the Sheriff know?\"", "\"And he's your UNCLE.\""], [
 				[["Kiran", "She waved at him, man. He waved back. He took out the drop box."]],
@@ -59,12 +59,12 @@ const TALES := {
 				[["Mrs. Hendershot", "Well, you'd have to ask him that."], ["Norb", "I can't ask him till I FIND him."], ["Mrs. Hendershot", "No. That's how he gets any peace."]],
 				[["Mrs. Hendershot", "He'd need to be, dear. He did four yards on Labor Day."]]]],
 		["Brad", [["Brad", "Don's not real, bro. Don's a story. It's what people tell themselves so they don't have to haggle."], ["Norb", "I've seen his signs."], ["Brad", "Right. And who MAKES the signs?"], ["Norb", "...Don't you do that. That's mine. I do that."], ["Brad", "I'm just asking questions."], ["Norb", "That's what I SAY! Get your own THING!"]]],
-		["Ms. Quill", [["Ms. Quill", "It's from a pack of six, Mr. Plunkett. The hardware store has had them since 1983. I'm afraid people push them in too far."], ["Norb", "Push what in too far?"], ["Ms. Quill", "The sign. There's a second line. It's underground. If you'd give that one a pull?"], [null, "rustle"], ["Norb", "\"ASK. DON...\""], ["Norb", "\"...'T TOUCH.\""], ["Ms. Quill", "Yes."], ["Norb", "There's no DON. There's never BEEN a Don. It's a rule about TOUCHING."]],
+		["Ms. Quill", [["Ms. Quill", "It's from a pack of six, Mr. Plunkett. The hardware store has had them since 1983. I'm afraid people push them in too far."], ["Norb", "Push what in too far?"], ["Ms. Quill", "The sign. There's a second line. It's underground. If you'd give that one a pull?"], [null, "rustle"], ["Norb", "\"ASK. DON...\""], ["Norb", "\"...'T TOUCH.\""], ["Ms. Quill", "Yes."], ["Norb", "There's no Don. There's never BEEN a Don. It's a rule about touching."]],
 			["\"This town's been run by a STAKE.\"", "\"The birdbath. The COUCH.\"", "\"Push it back IN.\""], [
 				[["Ms. Quill", "It's been run by worse. I've read the minutes."]],
 				[["Ms. Quill", "They settled it themselves, I suppose. They only wanted somebody to go home and blame."]],
 				[["Ms. Quill", "I was hoping you'd say that. I've got a chair out there I would rather not discuss."]]]],
-		["Dot", [["Dot", "Hey. I met Don."], ["Norb", "You CAN'T have! He's half a SENTENCE!"], ["Dot", "New guy, on Ladle Lane. Moved in last week, from Toledo. He's a dentist. He came in for gas, and he said, \"Hi, I'm Don.\""], ["Dot", "Nine people got in line."], ["Norb", "He doesn't know anything! He can't have known what they were talking about!"], ["Dot", "They show him the thing. He looks at it. He says, \"Forty bucks.\" They go away happy. He's done two couches and a canoe."]],
+		["Dot", [["Dot", "Hey. I met Don."], ["Norb", "You can't have! He's half a SENTENCE!"], ["Dot", "New guy, on Ladle Lane. Moved in last week, from Toledo. He's a dentist. He came in for gas, and he said, \"Hi, I'm Don.\""], ["Dot", "Nine people got in line."], ["Norb", "He doesn't know anything! He can't have known what they were talking about!"], ["Dot", "They show him the thing. He looks at it. He says, \"Forty bucks.\" They go away happy. He's done two couches and a canoe."]],
 			["\"Somebody has to TELL him.\"", "\"What did he say about MY things?\"", "\"So the signs were EARLY.\""], [
 				[["Dot", "I told him he was expected. He got kind of choked up. Nobody in Toledo ever asked him squat."]],
 				[["Dot", "Didn't come up. I asked him about your tab, though."], ["Norb", "What did he say?"], ["Dot", "\"Forty bucks.\""]],
@@ -77,7 +77,7 @@ const TALES := {
 ## The Sheriff's got an opinion on how he sounded, and on how Don's been. They're kinder if he did it well.
 static func told(id: String, n: int, lines: Array) -> Array:
 	if id == "dish" and n == 0 and Sides.at("sd_dish") == Sides.DONE: # there's been one before
-		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's TWO. There's a NETWORK."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
+		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's two. There's a network."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
 	if id == "wave" and n == 5 and float(Neighbors.box().get("wave_hose", 0.0)) >= 0.6:
 		return lines + [["Mom", "He waved on Wednesday, too. There wasn't a cloud in the sky. You were very good, sweetie."], ["Norb", "...I was in BED on Wednesday."], ["Mom", "You were in the hedge, hon."]]
 	if id == "don" and n == 6 and Neighbors.box().has("don_chair"):
@@ -89,9 +89,9 @@ static func told(id: String, n: int, lines: Array) -> Array:
 ## What's left behind when they're over.
 static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) -> void:
 	if p.key != "pudding": return
-	if over.call("spoon"): add.call("nb_spoons", "nb_spoons", 24.4, 64.6, {}, "A jar of spoons", ["\"TAKE ONE. COME BACK.\" That isn't a sign. That's a LURE.", "I took one. I brought it back. I had a coffee. ...She's GOOD."])
-	if over.call("wave"): add.call("nb_wiper", "nb_wiper", 47.6, 36.6, {}, "A windshield wiper", ["It's his. It's never been used. Somebody's put a FLOWER by it.", "I waved at it. I don't know why. My hand was FREE."])
-	if over.call("don"): add.call("nb_don", "sign", 55.2, 36.2, {"t": "ASK DON.", "w": 1.4, "h": 0.6, "y": 0.4, "px": 0.26, "c": "8a3a2a"}, "Don's sign", ["\"ASK DON.\" I asked him about the moon landing. He looked at it. He said, \"Forty bucks.\"", "You can't see the T. I got down and checked. That's CRAFTSMANSHIP."])
+	if over.call("spoon"): add.call("nb_spoons", "nb_spoons", 24.4, 64.6, {}, "A jar of spoons", ["\"TAKE ONE. COME BACK.\" That isn't a sign. That's a LURE.", "I took one. I brought it back. I had a coffee. ...She's good."])
+	if over.call("wave"): add.call("nb_wiper", "nb_wiper", 47.6, 36.6, {}, "A windshield wiper", ["It's his. It's never been used. Somebody's put a FLOWER by it.", "I waved at it. I don't know why. My hand was free."])
+	if over.call("don"): add.call("nb_don", "sign", 55.2, 36.2, {"t": "ASK DON.", "w": 1.4, "h": 0.6, "y": 0.4, "px": 0.26, "c": "8a3a2a"}, "Don's sign", ["\"ASK DON.\" I asked him about the moon landing. He looked at it. He said, \"Forty bucks.\"", "You can't see the T. I got down and checked. That's craftsmanship."])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

@@ -79,12 +79,12 @@ func _odd(k: String) -> void:
 	if n < ODD.size(): return
 	g.lock()
 	await g.wait(0.6)
-	await say("Norb", "She's on a loop. The tree's a PLACEHOLDER. The car's stuck in the wall. The cow's on the roof, SIDEWAYS.")
+	await say("Norb", "She's on a loop. The tree's a placeholder. The car's stuck in the wall. The cow's on the roof, sideways.")
 	await say("Norb", "...")
 	g.norb.pose = "lecture"
-	await say("Norb", "I KNEW IT. It's a SIMULATION. The whole TOWN. I posted about this in 2009! I got one reply! It said \"ok\"!")
+	await say("Norb", "I KNEW IT. It's a simulation. The whole town. I posted about this in 2009! I got one reply! It said \"ok\"!")
 	g.norb.pose = "stand"
-	await say("Norb", "I've got to get to the EDGE. There's always an edge. They never finish the CORNERS.")
+	await say("Norb", "I've got to get to the edge. There's always an edge. They never finish the corners.")
 	g.hush()
 	g.loose()
 	s.done("sm_knows")
@@ -98,8 +98,8 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
 			await g.wait(1.0)
-			await say("Norb", "Well, that was GARBAGE. I took it off after four seconds.")
-			await say("Norb", "\"A game about a man who lives in a basement.\" Who'd believe THAT? The hat was all wrong. He had no neck. He had too MUCH neck.")
+			await say("Norb", "Well, that was garbage. I took it off after four seconds.")
+			await say("Norb", "\"A game about a man who lives in a basement.\" Who'd believe that? The hat was all wrong. He had no neck. He had too MUCH neck.")
 			await say("Norb", "Fresh air. That's what I need. Real, honest, boring... huh.")
 			await say("Norb", "Has the grass always been that green?")
 			g.hush()
@@ -107,38 +107,38 @@ func steps() -> Array:
 		"on": {
 			"@Mrs. Hendershot": func() -> void:
 				var h: Person = g.place.folk["Mrs. Hendershot"]
-				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Your porch light's on. It's two in the AFTERNOON."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times seven?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What about the sewers?"], [func() -> void:
+				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Your porch light's on. It's two in the afternoon."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times seven?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What about the sewers?"], [func() -> void:
 					h.turn(h.rotation.y + PI)
 					await g.wait(0.7)], ["Mrs. Hendershot", "Nice weather we're having."]])
 				await _odd("sm_loop"),
 			"sm_tree": func() -> void:
-				await talk([["Norb", "\"TREE. ART TO COME.\" It's PINK. It's pink and black SQUARES."], ["Norb", "I leaned on it. I fell through. It's a tree, and I'm the one who's hollow."]])
+				await talk([["Norb", "\"TREE. ART TO COME.\" It's pink. It's pink and black squares."], ["Norb", "I leaned on it. I fell through. It's a tree, and I'm the one who's hollow."]])
 				await _odd("sm_tree"),
 			"sm_car": func() -> void:
-				await talk([["Norb", "That car's in the wall. It's half IN the wall. It's shaking. It's TRYING."], ["Norb", "I've been there, buddy."]])
+				await talk([["Norb", "That car's in the wall. It's half IN the wall. It's shaking. It's trying."], ["Norb", "I've been there, buddy."]])
 				await _odd("sm_car"),
 			"sm_cow": func() -> void:
-				await talk([["Norb", "There's a cow on the roof."], ["Norb", "That's normal. That's happened. She's SIDEWAYS, though."], [null, "moo"], ["Norb", "She's not even looking where she's FALLING."]])
+				await talk([["Norb", "There's a cow on the roof."], ["Norb", "That's normal. That's happened. She's SIDEWAYS, though."], [null, "moo"], ["Norb", "She's not even looking where she's falling."]])
 				await _odd("sm_cow"),
 			"@Wanda": func() -> void: await talk([["Wanda", "WANDA GREETING 3."], ["Norb", "...What did you say?"], ["Wanda", "WANDA GREETING 3. CHECK WITH KIRAN."]]),
-			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I'm the law in these parts. I'm the law in these parts. I'm the law in these parts."], ["Norb", "How many parts?"], ["Sheriff Buckley", "Swamp gas."], ["Norb", "Okay. That one's just HIM."]]),
-			"@Jogging Man": func() -> void: await talk([["Norb", "He's jogging into a lamppost. He's not getting anywhere. He looks HAPPY."]])}},
+			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I'm the law in these parts. I'm the law in these parts. I'm the law in these parts."], ["Norb", "How many parts?"], ["Sheriff Buckley", "Swamp gas."], ["Norb", "Okay. That one's just him."]]),
+			"@Jogging Man": func() -> void: await talk([["Norb", "He's jogging into a lamppost. He's not getting anywhere. He looks happy."]])}},
 
 	{"id": "sm_corner", "aside": true, "no_cases": true, "place": "sim", "back": "street", "goal": "Get out through the corner", "sub": "Where the fence meets the wall, by the mailbox. They never finish the corners.", "at": "sm_gap", "need": ["sm_through"],
 		"cast": folk,
 		"on": {"sm_gap": func() -> void:
 			g.lock()
-			await talk([["Norb", "There. A gap. The width of one PIXEL. I'm nine hundred pixels, easily. It's about the WIGGLE."], ["Mrs. Hendershot", "You can't get out that way, dear."], ["Norb", "...That's a THIRD line. You've only got two."], ["Mrs. Hendershot", "You're walking into a SHELF."], ["Norb", "They don't want me to leave. They've started IMPROVISING."]])
+			await talk([["Norb", "There. A gap. The width of one PIXEL. I'm nine hundred pixels, easily. It's about the wiggle."], ["Mrs. Hendershot", "You can't get out that way, dear."], ["Norb", "...That's a THIRD line. You've only got two."], ["Mrs. Hendershot", "You're walking into a shelf."], ["Norb", "They don't want me to leave. They've started IMPROVISING."]])
 			await g.play(Wiggle.new())
 			Sound.play("whoosh")
 			g.stage.shake = 0.8
 			await g.ui.fade(1.0, 0.3)
-			await talk([["Norb", "I'm through! I'm in the wall! I'm... there's no FLOOR. Why's there no..."], [null, "scream"]])
+			await talk([["Norb", "I'm through! I'm in the wall! I'm... there's no floor. Why's there no..."], [null, "scream"]])
 			g.loose()
 			s.done("sm_through"),
-			"@Mrs. Hendershot": func() -> void: await talk([["Norb", "Nobody here is REAL. You're just saying what he told you to say."], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "I told YOU about the sewers. In 2011. You're quoting ME."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "...I'm losing an argument to a WEATHER report."]])}},
+			"@Mrs. Hendershot": func() -> void: await talk([["Norb", "Nobody here is real. You're just saying what he told you to say."], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "I told YOU about the sewers. In 2011. You're quoting ME."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "...I'm losing an argument to a WEATHER report."]])}},
 
-	{"id": "sm_back", "aside": true, "no_cases": true, "place": "sim", "spot": "back", "turn": 40.0, "goal": "Find somebody who's real", "sub": "Behind everything. It's all held up with STICKS.", "at": "@Blorb", "need": ["sm_blorb"],
+	{"id": "sm_back", "aside": true, "no_cases": true, "place": "sim", "spot": "back", "turn": 40.0, "goal": "Find somebody who's real", "sub": "Behind everything. It's all held up with sticks.", "at": "@Blorb", "need": ["sm_blorb"],
 		"cast": folk,
 		"run": func() -> void:
 			g.lock()
@@ -150,20 +150,20 @@ func steps() -> Array:
 			g.stage.shake = 0.4
 			await g.wait(0.9)
 			g.norb.pose = "stand"
-			await say("Norb", "I'm BEHIND it. I'm behind the TOWN. The diner's got no back. The library's a DRAWING of a library.")
-			await say("Norb", "I always said Maple Street was a front. I meant it as a METAPHOR.")
+			await say("Norb", "I'm BEHIND it. I'm behind the town. The diner's got no back. The library's a drawing of a library.")
+			await say("Norb", "I always said Maple Street was a front. I meant it as a metaphor.")
 			g.hush()
 			g.loose(),
 		"on": {"@Blorb": _blorb,
-			"@Dog, unfinished": func() -> void: await talk([["Norb", "Who's a good boy?"], ["Norb", "It's a box. It's a brown box, with \"DOG\" on it. ...It WAGGED."]]),
+			"@Dog, unfinished": func() -> void: await talk([["Norb", "Who's a good boy?"], ["Norb", "It's a box. It's a brown box, with \"DOG\" on it. ...It wagged."]]),
 			"@Guard 2": func() -> void: await talk([["Guard 2", "I was going to be in the prison part."], ["Norb", "There's no prison part."], ["Guard 2", "Not any MORE there isn't."]]),
-			"@Mom, version 1": func() -> void: await talk([["Mom, version 1", "HELLO SON. I AM MOTHER. EAT."], ["Norb", "...She's not RIGHT."], ["Mom, version 1", "MEATLOAF. MEATLOAF. MEATLOAF."], ["Norb", "She's not THAT wrong."]]),
+			"@Mom, version 1": func() -> void: await talk([["Mom, version 1", "HELLO SON. I AM MOTHER. EAT."], ["Norb", "...She's not right."], ["Mom, version 1", "MEATLOAF. MEATLOAF. MEATLOAF."], ["Norb", "She's not THAT wrong."]]),
 			"@Gus": func() -> void: await talk([["Norb", "That's Gus. That's the real one. He's not a spare. He's just ASLEEP back here."], ["Gus", "...Mm? They needed the field."]])}},
 
 	{"id": "sm_duel", "aside": true, "no_cases": true, "place": "sim", "back": "back", "goal": "Get past the Tutorial", "sub": "Blorb's right. It's floating in front of the door. It's got a face.", "at": "sm_tutor", "need": ["sm_won"],
 		"cast": folk,
 		"on": {"sm_tutor": _duel,
-			"@Blorb": func() -> void: await talk([["Blorb", "Don't let it start on JUMPING. You'll be there all week."]])}},
+			"@Blorb": func() -> void: await talk([["Blorb", "Don't let it start on jumping. You'll be there all week."]])}},
 
 	{"id": "sm_options", "aside": true, "no_cases": true, "place": "sim", "spot": "options", "turn": 180.0, "goal": "Try the sliders", "sub": "The Options Room. This is where it's all RUN from.", "at": func() -> String:
 			for k: String in SLIDES:
@@ -173,9 +173,9 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
 			await g.wait(0.7)
-			await talk([["Norb", "The OPTIONS room. The controls. The hand on the TILLER."], ["Blorb", "I'm not allowed in here. I touched \"Fog\" once. There was just fog. For a YEAR."]]),
+			await talk([["Norb", "The OPTIONS room. The controls. The hand on the TILLER."], ["Blorb", "I'm not allowed in here. I touched \"Fog\" once. There was just fog. For a year."]]),
 		"on": {"sm_s0": _slide.bind(0), "sm_s1": _slide.bind(1), "sm_s2": _slide.bind(2), "sm_s3": _slide.bind(3), "sm_quit": _quit,
-			"sm_norender": func() -> void: await talk([["Norb", "\"BINGO HALL. DO NOT RENDER. SHE ASKED ME NICELY. TUESDAY. N.P.\""], ["Norb", "There's a room they're HIDING. From ME. In my own SIMULATION. What's in a BINGO hall?"]]),
+			"sm_norender": func() -> void: await talk([["Norb", "\"BINGO HALL. DO NOT RENDER. SHE ASKED ME NICELY. TUESDAY. N.P.\""], ["Norb", "There's a room they're hiding. From me. In my own simulation. What's in a BINGO hall?"]]),
 			"@Blorb": func() -> void: await talk([["Blorb", "If you ever see him. The one who makes it all. Tell him I'm still here."], ["Norb", "I'll tell him, Blorb."]])}},
 
 	{"id": "sm_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "circuit", "turn": 180.0, "hour": 23.0, "goal": "Ask Kiran if he's real", "sub": "Gently.", "at": "@Kiran", "need": ["sm_told"],
@@ -200,7 +200,7 @@ func steps() -> Array:
 		"on": {"@Kiran": func() -> void:
 			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. Mrs. Hendershot came in for batteries. She said you were walking into my shelf."], ["Norb", "That was HER? ...That was the third line."], ["Kiran", "And a lady tried to buy you."],
 				["Norb", "How much?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
-				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When who goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
+				["Norb", "It's not very realistic."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When who goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
 			s.done("sm_told")}},
 
 	{"id": "sm_light", "aside": true, "no_cases": true, "place": "pudding", "back": "circuit", "hour": 23.1, "goal": "Look at Mrs. Hendershot's porch", "sub": "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "at": func() -> String: return "sm_home" if G.did("sm_saw") else "sm_porch", "need": ["sm_saw", "sm_proved"],
@@ -214,9 +214,9 @@ func steps() -> Array:
 			p._mark_paths(),
 		"on": {"sm_porch": func() -> void:
 				if G.did("sm_saw"):
-					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
+					g.bark("It's on. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
 					return
-				await talk([["Norb", "It's on. It's past eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's one thirty. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
+				await talk([["Norb", "It's on. It's past eleven, and it's on."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's one thirty. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
 				s.done("sm_saw"),
 			"sm_home": _in_and_out},
 		"after": func() -> void:
@@ -251,10 +251,10 @@ func _in_and_out() -> void:
 	_bulb(true)
 	await g.wait(0.7)
 	match n:
-		1: await say("Norb", "I went in, and it went out. I came out, and it came ON. That's a coincidence. Those happen.")
-		2: await say("Norb", "Twice. Once is a bulb. Twice is a PATTERN.")
+		1: await say("Norb", "I went in, and it went out. I came out, and it came on. That's a coincidence. Those happen.")
+		2: await say("Norb", "Twice. Once is a bulb. Twice is a pattern.")
 		_:
-			await say("Norb", "I only put one FOOT in that time. It FLICKERED.")
+			await say("Norb", "I only put one FOOT in that time. It flickered.")
 			await say("Mrs. Hendershot", "NORBERT! In or OUT! I've got gnomes to turn in the morning!")
 			await say("Norb", "...IN, Mrs. Hendershot!")
 			await say("Mrs. Hendershot", "Then SHUT it! You're letting the night in!")
@@ -263,7 +263,7 @@ func _in_and_out() -> void:
 			await g.wait(1.4)
 			_bulb(false)
 			await g.wait(1.2)
-			await say("Norb", "Fourteen years of notes on that light. It's a whole binder. And it's about ME.")
+			await say("Norb", "Fourteen years of notes on that light. It's a whole binder. And it's about me.")
 			await say("Norb", "I don't think I'll read it tonight.")
 			await g.ui.fade(1.0, 0.8)
 			g.norb.visible = true
@@ -283,9 +283,9 @@ func _blorb() -> void:
 		await talk([["Blorb", "It's just over there. It KNOWS you're here. It's got a tip."]])
 		return
 	g.lock()
-	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not on the LIST."], ["Norb", "You're a CUBE. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
+	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not on the list."], ["Norb", "You're a cube. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
 		["Blorb", "They said nobody'd believe the hat."], ["Norb", "...It's a great hat, Blorb."], ["Blorb", "I had a whole song. About a swamp."], ["Norb", "Who's in charge here? Where do I go to turn it all off?"], ["Blorb", "The Options Room. Past the gate. But the Tutorial's on the door."],
-		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "Blorb. I've got eleven years' EXPERIENCE."]])
+		["Norb", "I'm not scared of a tutorial."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six days."], ["Norb", "Blorb. I've got eleven years' experience."]])
 	g.loose()
 	s.done("sm_blorb")
 
@@ -294,13 +294,13 @@ func _duel() -> void:
 	g.lock()
 	await g.walk(g.norb, Vector3(64.9, 0, 20.4), 2.0)
 	g.norb.face_to(Vector3(62.5, 0, 21.4))
-	await talk([["The Tutorial", "WELCOME! It looks like you're trying to WALK! Would you like some HELP with that?"], ["Norb", "No. Open the door."], ["The Tutorial", "Doors are a great way to go from ONE PLACE to ANOTHER PLACE! To open a door, first, find a DOOR!"], ["Norb", "I know what a door IS."], ["The Tutorial", "Did you KNOW? You can look at things by using your EYES!"],
+	await talk([["The Tutorial", "WELCOME! It looks like you're trying to WALK! Would you like some help with that?"], ["Norb", "No. Open the door."], ["The Tutorial", "Doors are a great way to go from ONE PLACE to ANOTHER PLACE! To open a door, first, find a DOOR!"], ["Norb", "I know what a door is."], ["The Tutorial", "Did you know? You can look at things by using your EYES!"],
 		["Norb", "..."], [func() -> void:
 			g.norb.pose = "lecture"
-			await g.wait(0.6)], ["Norb", "Well, ACTUALLY."]])
+			await g.wait(0.6)], ["Norb", "Well, actually."]])
 	await g.play(Duel.new())
 	g.norb.pose = "stand"
-	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a BOX."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a HABIT."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "...I'm going to need a MINUTE."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
+	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a box."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a habit."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "...I'm going to need a minute."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
 			g.place.remove("sm_tutor")
 			Sound.play("pop")
 			await g.wait(0.5)]])
@@ -342,21 +342,21 @@ func _slide(i: int) -> void:
 	g.norb.pose = "stand"
 	match i:
 		0:
-			await say("Norb", "\"MOM VOLUME.\" It's at three. I'll put it up. She's always so far AWAY.")
+			await say("Norb", "\"MOM VOLUME.\" It's at three. I'll put it up. She's always so far away.")
 			g.stage.shake = 1.2
 			await say("Mom", "NORBERT! ARE YOU WARM ENOUGH! HAVE YOU EATEN! ARE YOU WEARING THE GOOD SOCKS!")
 			await say("Norb", "TOO MUCH! TOO MUCH MOM! ...How's she that loud on THREE?")
 		1:
-			await say("Norb", "\"BEING RIGHT.\" It's at two PERCENT. I knew it. I KNEW somebody was holding me back.")
+			await say("Norb", "\"BEING RIGHT.\" It's at two percent. I knew it. I KNEW somebody was holding me back.")
 			g.stage.shake = 0.5
 			Sound.play("ding")
-			await talk([["Norb", "There. A hundred. Blorb! The moon's a LID."], ["Blorb", "It is."], ["Norb", "...Pigeons run on batteries."], ["Blorb", "Two each."], ["Norb", "They put something in the TENDERS."], ["Blorb", "They do. It's love."],
+			await talk([["Norb", "There. A hundred. Blorb! The moon's a lid."], ["Blorb", "It is."], ["Norb", "...Pigeons run on batteries."], ["Blorb", "Two each."], ["Norb", "They put something in the tenders."], ["Blorb", "They do. It's love."],
 				["Norb", "Aren't you going to argue?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
 			await say("Norb", "...Put it back. Put it back to two. I've got nothing to DO in here.")
 			Sound.play("clunk")
 			_knob(1, false)
 		2:
-			await say("Norb", "\"NUMBER OF NORBS.\" It's set to one. Well. That's a WASTE.")
+			await say("Norb", "\"NUMBER OF NORBS.\" It's set to one. Well. That's a waste.")
 			for k in 9:
 				var a := k * TAU / 9.0
 				var q := Person.make("Norb %d" % (k + 2), Game.norb_look())
@@ -366,20 +366,20 @@ func _slide(i: int) -> void:
 				many.append(q)
 				Sound.play("pop", -5.0, 0.8 + k * 0.08)
 				await g.wait(0.13)
-			await say("Norb", "FINALLY. Some decent CONVERSATION.")
+			await say("Norb", "FINALLY. Some decent conversation.")
 			for q in many: q.pose = "lecture"
-			await say("Norbs", "Well, ACTUALLY...")
+			await say("Norbs", "Well, actually...")
 			await g.wait(0.5)
 			await say("Norb", "...Is this what it's like?")
 			Sound.play("whoosh")
 			for q in many: q.queue_free()
 			many.clear()
 			_knob(2, false)
-			await say("Norb", "One's plenty. One's a LOT.")
+			await say("Norb", "One's plenty. One's a lot.")
 		3:
 			await say("Norb", "\"DIFFICULTY.\" It's all the way up. It's been all the way up the WHOLE TIME.")
 			await say("Norb", "...")
-			await say("Norb", "That explains so MUCH.")
+			await say("Norb", "That explains so much.")
 			await say("Norb", "I've put it to \"Medium\". Let's not go mad.")
 	g.hush()
 	g.loose()
@@ -393,8 +393,8 @@ func _quit() -> void:
 			g.bark("\"QUIT.\" Not yet. I've got SETTINGS to look at.")
 			return
 	g.lock()
-	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other SIDE? What if there's nothing? What if I'm a brain, in a JAR? What if it's not even a good JAR?"], ["Blorb", "I've got the notes. He writes one down for everybody, before he makes them. Do you want to hear one?"], ["Blorb", "\"MRS. HENDERSHOT. LIKES: gnomes. PORCH LIGHT: off at 10:01. Stays on if he's still out.\""], ["Norb", "If who's still out?"], ["Blorb", "It just says \"he\". It's on now."],
-		["Norb", "That light's a SIGNAL. I've got a binder about that light. Fourteen YEARS. I've never cracked it."], ["Norb", "...What kind of simulation knows something I don't?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
+	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other side? What if there's nothing? What if I'm a brain, in a jar? What if it's not even a good jar?"], ["Blorb", "I've got the notes. He writes one down for everybody, before he makes them. Do you want to hear one?"], ["Blorb", "\"MRS. HENDERSHOT. LIKES: gnomes. PORCH LIGHT: off at 10:01. Stays on if he's still out.\""], ["Norb", "If who's still out?"], ["Blorb", "It just says \"he\". It's on now."],
+		["Norb", "That light's a signal. I've got a binder about that light. Fourteen years. I've never cracked it."], ["Norb", "...What kind of simulation knows something I don't?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
 		["Blorb", "Nobody'd program that."], ["Norb", "...No. They wouldn't, would they?"], ["Norb", "Thanks, Blorb."], [null, "clunk"]])
 	await g.play(Saving.new())
 	Sound.play("static")
@@ -424,7 +424,7 @@ class Wiggle extends Mini:
 	var last := ""
 	var tilt := 0.0
 	var stuck := 0.0
-	var said := "It's a matter of FAITH. And hips."
+	var said := "It's a matter of faith. And hips."
 	var n := 0
 	var gulps := [randf_range(0.24, 0.34), randf_range(0.5, 0.6), randf_range(0.78, 0.86)] # where it gets tight, and he has to breathe in
 	var gulp := 0.0 # how long he's got to do it
@@ -439,7 +439,7 @@ class Wiggle extends Mini:
 		stuck = maxf(0.0, stuck - dt)
 		if gulp > 0.0:
 			gulp -= dt
-			if gulp <= 0.0: said = "I breathed OUT. That's the wrong WAY."
+			if gulp <= 0.0: said = "I breathed out. That's the wrong way."
 		elif not ended and not gulps.is_empty() and k > float(gulps[0]):
 			gulps.pop_front()
 			gulp = 1.7
@@ -452,7 +452,7 @@ class Wiggle extends Mini:
 		if gulp > 0.0 and e.is_action_pressed("g_use"):
 			gulp = 0.0
 			k = minf(0.99, k + 0.09)
-			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I haven't been this thin since THURSDAY."][gulps.size()]
+			said = ["In. IN. All of it. IN.", "I'm a pencil. I'm a very wide pencil.", "I haven't been this thin since Thursday."][gulps.size()]
 			Sound.play("good", -6.0)
 			poof(area.position + Vector2(320 + k * 240.0, 200), "SLIM!", UI.AMBER, 16)
 			return
@@ -461,7 +461,7 @@ class Wiggle extends Mini:
 		if d == "" or stuck > 0.0: return
 		if d == last:
 			stuck = 0.3
-			said = ["Not the same side TWICE. I'm not a CRAB.", "Ow. That's a RIB. I've got a rib!", "I'm wedged. I'm wedged in REALITY."][n % 3]
+			said = ["Not the same side twice. I'm not a crab.", "Ow. That's a rib. I've got a rib!", "I'm wedged. I'm wedged in reality."][n % 3]
 			n += 1
 			Sound.play("bonk", -10.0)
 			return
@@ -469,7 +469,7 @@ class Wiggle extends Mini:
 		tilt = -0.28 if d == "l" else 0.28
 		k += 0.034
 		Sound.play("squeak" if int(k * 30.0) % 4 == 0 else "tick", -10.0, 0.8 + k * 0.5)
-		if k > 0.33 and k < 0.37: said = "My arm's through! I can feel the... it's just COLD."
+		if k > 0.33 and k < 0.37: said = "My arm's through! I can feel the... it's just cold."
 		if k > 0.63 and k < 0.67: said = "The belly's the hard part. It's ALWAYS been the hard part."
 		if k >= 1.0:
 			said = "POP."
@@ -499,16 +499,16 @@ class Wiggle extends Mini:
 			text(r.position + Vector2(450 + (i * 67) % 340, 90 + (i * 41 + int(t * 60.0)) % 310), str((i * 7 + int(t * 6.0)) % 10), 24, Color("5affb8", 0.8), Kit.bold)
 		bar(r.position + Vector2(20, 14), 800, k, UI.GREEN)
 		draw_rect(Rect2(r.position + Vector2(130, 380), Vector2(580, 34)), Color(0, 0, 0, 0.75))
-		middle(r.position + Vector2(420, 404), said if gulp <= 0.0 else "It's TIGHT. %s: breathe in!" % Controls.key("use"), 22, UI.TEXT if gulp <= 0.0 else UI.AMBER, Kit.ui if gulp <= 0.0 else Kit.bold)
+		middle(r.position + Vector2(420, 404), said if gulp <= 0.0 else "It's tight. %s: breathe in!" % Controls.key("use"), 22, UI.TEXT if gulp <= 0.0 else UI.AMBER, Kit.ui if gulp <= 0.0 else Kit.bold)
 
 
 class Duel extends Mini:
 	## It explains. He explains back. One of them is going to have to stop.
-	const TIPS := [["\"To JUMP, press the JUMP button!\"", ["Okay! Thanks!", "Well, ACTUALLY, nobody over thirty JUMPS. It's a controlled STEP.", "How high?"], 1, "It BLINKED."],
-		["\"Water is WET! Try not to DROWN!\"", ["Good tip!", "I can't swim.", "Well, ACTUALLY, water isn't wet. It makes OTHER things wet. I've got a pamphlet."], 2, "It's shaking. You brought a PAMPHLET."],
-		["\"Talk to people to make FRIENDS!\"", ["Well, ACTUALLY, that's never once worked. I've got DATA.", "Really? How?", "...Do you want to be friends?"], 0, "That one hurt BOTH of you."],
-		["\"Eat FOOD to get HEALTH! Yum!\"", ["Yum!", "Well, ACTUALLY, it's a tender. It's not \"food\". It's a FOUNDATION.", "What about nuggets?"], 1, "\"Nuggets\" would've been the end of you."],
-		["\"If you are STUCK, ask for a HINT!\"", ["Can I have a hint?", "Is this a trick?", "Well, ACTUALLY. I've never been stuck. I've been EARLY."], 2, "It's got no tips left. It's just a BOX now."]]
+	const TIPS := [["\"To JUMP, press the JUMP button!\"", ["Okay! Thanks!", "Well, ACTUALLY, nobody over thirty jumps. It's a controlled step.", "How high?"], 1, "It blinked."],
+		["\"Water is WET! Try not to DROWN!\"", ["Good tip!", "I can't swim.", "Well, ACTUALLY, water isn't wet. It makes other things wet. I've got a pamphlet."], 2, "It's shaking. You brought a pamphlet."],
+		["\"Talk to people to make FRIENDS!\"", ["Well, ACTUALLY, that's never once worked. I've got data.", "Really? How?", "...Do you want to be friends?"], 0, "That one hurt BOTH of you."],
+		["\"Eat FOOD to get HEALTH! Yum!\"", ["Yum!", "Well, ACTUALLY, it's a tender. It's not \"food\". It's a foundation.", "What about nuggets?"], 1, "\"Nuggets\" would've been the end of you."],
+		["\"If you are STUCK, ask for a HINT!\"", ["Can I have a hint?", "Is this a trick?", "Well, actually. I've never been stuck. I've been early."], 2, "It's got no tips left. It's just a BOX now."]]
 	var round_ := 0
 	var pick := 0
 	var mine := 1.0
@@ -548,7 +548,7 @@ class Duel extends Mini:
 			Sound.play("good", -4.0)
 		else:
 			mine = maxf(0.1, mine - 0.18)
-			said = "Too SLOW. It's explained it AGAIN. With a diagram." if i < 0 else "It LIKED that. It's got BIGGER."
+			said = "Too slow. It's explained it again. With a diagram." if i < 0 else "It LIKED that. It's got bigger."
 			Sound.play("bad", -6.0)
 
 	func box(i: int) -> Rect2:
@@ -637,6 +637,6 @@ class Saving extends Mini:
 		var w: String = SAYS[0][1]
 		for q: Array in SAYS:
 			if k >= q[0]: w = q[1]
-		if jolt > 0.0: w = ["I SAID don't. It's lost your left ELBOW.", "It's started again. It's lost 1997.", "Hands. In. POCKETS."][(poke - 1) % 3]
+		if jolt > 0.0: w = ["I SAID don't. It's lost your left elbow.", "It's started again. It's lost 1997.", "Hands. In. POCKETS."][(poke - 1) % 3]
 		middle(r.position + Vector2(420, 312), w, 25, Color("ff8a7a") if jolt > 0.0 else UI.TEXT)
 		middle(r.position + Vector2(420, 352), "%d%%" % int(k * 100.0), 25, Color("5affb8"), Kit.bold)

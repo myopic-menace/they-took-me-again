@@ -9,31 +9,31 @@ const CRATE := [-46.6, 173.7] # outside Rest Assured, clear of the door
 const PLAN := [-86.4, 207.9]
 
 const CASES := [
-	{"id": "plot", "from": 3, "sticker": "key", "tell": 2, "turn": 21, "title": "Row One", "lead": "There's a new stone in the graveyard. It's got my NAME on it. I've checked myself over, and I'm FINE.",
+	{"id": "plot", "from": 3, "sticker": "key", "tell": 2, "turn": 21, "title": "Row One", "lead": "There's a new stone in the graveyard. It's got my NAME on it. I've checked myself over, and I'm fine.",
 		"stops": [
 			{"at": "tq_stone", "place": "pudding", "hint": "The graveyard's down in the southwest corner of town, by the church. It's a new stone, on the east side. It'll be the one I DON'T like.", "got": "\"N. PLUNKETT. HE WAS RIGHT ABOUT\" ...and then nothing. The date's been left BLANK, too.",
-				"talk": [["Norb", "\"N. PLUNKETT.\" It could be another one. There could be a Nigel."], ["Norb", "..."], ["Norb", "There's a little HAT carved on it."], ["Norb", "\"HE WAS RIGHT ABOUT.\" And then it stops. About WHAT? They've left it BLANK!"],
-					["Norb", "There's a tag on it, like a ham. \"REST ASSURED, Pickle Street.\" So somebody had this DELIVERED."]]},
-			{"at": "tq_crate", "place": "pudding", "hint": "Rest Assured is on Pickle Street, a few blocks east of the graveyard. I'm not going IN. I'll look at what they've put out front.", "got": "It's one of TWENTY THREE. They were paid for at the group rate. And there's a gold star on the bill.",
+				"talk": [["Norb", "\"N. PLUNKETT.\" It could be another one. There could be a Nigel."], ["Norb", "..."], ["Norb", "There's a little HAT carved on it."], ["Norb", "\"HE WAS RIGHT ABOUT.\" And then it stops. About what? They've left it BLANK!"],
+					["Norb", "There's a tag on it, like a ham. \"REST ASSURED, Pickle Street.\" So somebody had this delivered."]]},
+			{"at": "tq_crate", "place": "pudding", "hint": "Rest Assured is on Pickle Street, a few blocks east of the graveyard. I'm not going in. I'll look at what they've put out front.", "got": "It's one of TWENTY THREE. They were paid for at the group rate. And there's a gold star on the bill.",
 				"talk": [["Norb", "It's the crate it came in. The bill's still stapled to it."], ["Norb", "\"TWENTY THREE STONES, TWENTY THREE PLOTS. GROUP RATE.\" Twenty three! It's not only ME!"],
 					["Norb", "\"PAID, $5 a month.\" That's twelve YEARS of fives. Somebody's been planning this since I was twenty two."], ["Norb", "There's a gold star stuck on it. They're PLEASED with themselves."], ["Norb", "\"For the layout, see the stake, by the first stone.\" I walked right PAST it."]]},
 			{"at": "tq_plan", "place": "pudding", "hint": "Back to the graveyard. There's a stake in the ground, right by the stone, with a drawing on it. I'll read it, and I'll stand to ONE side.", "got": "Four rows, with names, all facing the same way. I'm in the first one. \"Up front. NOT next to Craig.\"",
-				"talk": [["Norb", "It's a plan. Twenty three little boxes, in four rows. They're all facing the same WAY."], ["Norb", "They've all got first names on them. I KNOW some of these. That one ate PASTE."], ["Norb", "\"NORBERT: up front. NOT next to Craig.\""],
-					["Norb", "And there's one box out at the front, on its own, facing all the others."], ["Norb", "\"No running. No gum. Coats on the hooks.\" WHAT hooks?"], ["Norb", "...Whoever this is, they've got very nice HANDWRITING."]]}],
-		"at": "@Mrs. Pruitt", "place": "pudding", "hint": "Gold stars. Perfect handwriting. And somebody who knows not to put me next to CRAIG. She's on Maple Street, a little way west of our house. Ask Mrs. Pruitt what she's DONE.",
-		"talk": [["Mrs. Pruitt", "You've got mud on your knees, Norbert."], ["Norb", "I've been READING, Mrs. Pruitt. Outdoors. In a ROW."], ["Mrs. Pruitt", "Oh, good. Has yours come?"]],
+				"talk": [["Norb", "It's a plan. Twenty three little boxes, in four rows. They're all facing the same way."], ["Norb", "They've all got first names on them. I KNOW some of these. That one ate paste."], ["Norb", "\"NORBERT: up front. NOT next to Craig.\""],
+					["Norb", "And there's one box out at the front, on its own, facing all the others."], ["Norb", "\"No running. No gum. Coats on the hooks.\" WHAT hooks?"], ["Norb", "...Whoever this is, they've got very nice handwriting."]]}],
+		"at": "@Mrs. Pruitt", "place": "pudding", "hint": "Gold stars. Perfect handwriting. And somebody who knows not to put me next to Craig. She's on Maple Street, a little way west of our house. Ask Mrs. Pruitt what she's done.",
+		"talk": [["Mrs. Pruitt", "You've got mud on your knees, Norbert."], ["Norb", "I've been READING, Mrs. Pruitt. Outdoors. In a row."], ["Mrs. Pruitt", "Oh, good. Has yours come?"]],
 		"q": ["It's a LIST. They're getting rid of us, in order", "It's a CLUB. We've all been signed up", "It's a SEATING CHART. We're your whole CLASS"], "right": 2,
 		"wrong": ["In order of what, dear? I did try alphabetical. It put you next to Craig.", "You didn't care for clubs. You started one, and you wouldn't let anybody in.", ""],
-		"after": [["Mrs. Pruitt", "I like to have it done early."], ["Norb", "You've bought GRAVES! For your KINDERGARTEN class!"], ["Mrs. Pruitt", "There was a group rate."], ["Norb", "We're thirty FOUR!"], ["Mrs. Pruitt", "And I still wouldn't let you pick your own seats."],
-			["Norb", "Why's mine here FIRST?"], ["Mrs. Pruitt", "You were always early, dear. You used to be there before I was. You had a list."], ["Norb", "And why am I up FRONT?"], ["Mrs. Pruitt", "Where I can see you."],
+		"after": [["Mrs. Pruitt", "I like to have it done early."], ["Norb", "You've bought GRAVES! For your kindergarten class!"], ["Mrs. Pruitt", "There was a group rate."], ["Norb", "We're thirty FOUR!"], ["Mrs. Pruitt", "And I still wouldn't let you pick your own seats."],
+			["Norb", "Why's mine here first?"], ["Mrs. Pruitt", "You were always early, dear. You used to be there before I was. You had a list."], ["Norb", "And why am I up front?"], ["Mrs. Pruitt", "Where I can see you."],
 			["Mrs. Pruitt", "I waited all year for you to take a nap, Norbert. You never took one."], ["Mrs. Pruitt", "I thought, well. He'll have to eventually."], ["Norb", "..."], ["Norb", "And what's \"HE WAS RIGHT ABOUT\"? It just STOPS!"], ["Mrs. Pruitt", "I left you some room. I'm still grading."]],
 		"encore": {"mini": "turns:right", "then": [["Mrs. Pruitt", "There. I'll call the man. It's $2 a letter."], ["Norb", "And where's Craig?"], ["Mrs. Pruitt", "Back row. By the window."], ["Norb", "There AREN'T any windows, Mrs. Pruitt!"], ["Mrs. Pruitt", "Don't run, dear."]]},
-		"truth": "Nobody's after me. It's a seating chart. I've got a good spot, up front, near the gate. I'll be able to see everybody who comes IN.",
+		"truth": "Nobody's after me. It's a seating chart. I've got a good spot, up front, near the gate. I'll be able to see everybody who comes in.",
 		"end": "I told Mom. She said, \"That's nice, hon. Who are you next to?\" I said, the girl who ate paste. She said, \"Oh, she's a dentist now.\"",
 		"post": ["LOCAL MAN ALIVE", "\"I'm fine,\" he tells several people", "A Maple Street man would like it known that he's in good health, whatever anybody's read in the graveyard. The stone was bought early, by a retired teacher. She says there are twenty two more on the way, and nobody's to run."]},
 ]
 
-const FACTS := ["A headstone's the only thing they'll carve your name on without asking you to SPELL it.", ["@Mrs. Pruitt", "She's got twenty three graves and a WHISTLE."]]
+const FACTS := ["A headstone's the only thing they'll carve your name on without asking you to SPELL it.", ["@Mrs. Pruitt", "She's got twenty three graves and a whistle."]]
 
 
 static func at() -> int: return int(G.cases.get("plot", 0)) if G.hero == "Norb" else 0

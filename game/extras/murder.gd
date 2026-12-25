@@ -17,16 +17,16 @@ const LOOKS := {
 	"Baxter": {"skin": "e8c8b0", "hair": "2a2628", "hair_style": "short", "top": "f4f4f0", "tie": "1c1a1e", "coat": "1c1a20", "legs": "1c1a20", "tall": 1.08},
 	"The Cook": {"skin": "d8a080", "hair": "c87a3a", "hair_style": "bun", "dress": "e8e4dc", "apron": "c84a3a", "hat": "toque", "belly": 0.9, "tall": 0.94}}
 const PLACES := {INN: {"door": "door", "zoom": 11.5, "clock": "DINNER IS AT EIGHT. MURDER'S AT NINE", "notes": [[19.5, 22, "The door"], [19.5, 17, "The hall"], [8, 8, "The library"], [19.5, 8, "The study"], [30, 8, "The conservatory"], [8, 19, "The parlor"], [31, 19, "The kitchen"]]}}
-const MEDALS := {"ca_whole": ["J'Accuse", "Who, and what with, AND why. I pointed so hard I pulled something.", "Get all three right at the murder mystery dinner."], "ca_run": ["The Great Detective", "Five in a row. They've stopped offering me SOUP.", "Catch the murderer five times running."], "ca_quick": ["Before The Main Course", "I knew. I ALWAYS know. Usually it's wrong.", "Catch the murderer with four minutes left."]}
-const HATS := [["ca_topper", "Lord Plumley's Hat", "It's got a dent in the back. It's where he gets MURDERED.", "won"]]
+const MEDALS := {"ca_whole": ["J'Accuse", "Who, and what with, AND why. I pointed so hard I pulled something.", "Get all three right at the murder mystery dinner."], "ca_run": ["The Great Detective", "Five in a row. They've stopped offering me soup.", "Catch the murderer five times running."], "ca_quick": ["Before The Main Course", "I knew. I ALWAYS know. Usually it's wrong.", "Catch the murderer with four minutes left."]}
+const HATS := [["ca_topper", "Lord Plumley's Hat", "It's got a dent in the back. It's where he gets murdered.", "won"]]
 const CASES := [
 	{"id": "murder", "from": 2, "needs": ["concon"], "sticker": "print", "post": ["SAME MAN MURDERED AGAIN", "\"Every Saturday,\" say neighbors", "Lord Plumley, of the Plumley Arms, was struck down at nine o'clock on Saturday for what is thought to be the two hundredth time. Police were called, and stayed for the pie."], "title": "Same Man, Murdered Again", "lead": "A man's been murdered at the Plumley Arms every Saturday for FOUR YEARS. It's the SAME MAN.",
 		"stops": [
-			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff knows about it. He KNOWS, and he's doing NOTHING.", "talk": [["Norb", "Sheriff. There's a man being murdered at the Plumley Arms. EVERY SATURDAY."], ["Sheriff Buckley", "Yep."], ["Norb", "And you've done NOTHING?"], ["Sheriff Buckley", "I went once. It was the cook. I had the lamb."], ["Norb", "You let her GO?"], ["Sheriff Buckley", "It's a dinner, Norbert. With actors. Take a tie."], ["Norb", "That's what they'd WANT you to think. Over LAMB."]], "story": "ca_in"}],
-		"at": "@Mom", "place": "pudding", "hint": "Mom's seen everything there is on television with a body in it. I'll ask Mom.", "talk": [["Mom", "Was it nice, honey? Did you have the lamb?"], ["Norb", "I solved a MURDER. And the dead man was CRYING, Mother. Under the sheet. I saw his shoes."], ["Mom", "Oh, the poor thing."], ["Norb", "He gets murdered every week. He says he LIKES it. So why's he crying?"]],
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff knows about it. He KNOWS, and he's doing nothing.", "talk": [["Norb", "Sheriff. There's a man being murdered at the Plumley Arms. EVERY SATURDAY."], ["Sheriff Buckley", "Yep."], ["Norb", "And you've done nothing?"], ["Sheriff Buckley", "I went once. It was the cook. I had the lamb."], ["Norb", "You let her go?"], ["Sheriff Buckley", "It's a dinner, Norbert. With actors. Take a tie."], ["Norb", "That's what they'd WANT you to think. Over lamb."]], "story": "ca_in"}],
+		"at": "@Mom", "place": "pudding", "hint": "Mom's seen everything there is on television with a body in it. I'll ask Mom.", "talk": [["Mom", "Was it nice, honey? Did you have the lamb?"], ["Norb", "I solved a murder. And the dead man was CRYING, Mother. Under the sheet. I saw his shoes."], ["Mom", "Oh, the poor thing."], ["Norb", "He gets murdered every week. He says he LIKES it. So why's he crying?"]],
 		"q": ["It's the ONIONS. He dies next to the kitchen", "He really IS dead", "Nobody's ever told him how it ends"], "right": 2,
 		"wrong": ["They were out of onions, honey. It was on the board.", "He had soup, honey. You said he had soup.", ""],
-		"after": [["Mom", "Well, he's under a sheet. And then they carry him out."], ["Norb", "And his script stops on page FOUR. \"He dies.\" That's all it says."], ["Mom", "Imagine only ever getting the start of a thing."], ["Norb", "Two hundred nights. He's never found out who did it."], ["Mom", "You could call him, honey. You like telling people things."], ["Norb", "..."], ["Norb", "I told him the whole thing. It took forty minutes. He GASPED, Mother. In the right place. Nobody's EVER gasped."]],
+		"after": [["Mom", "Well, he's under a sheet. And then they carry him out."], ["Norb", "And his script stops on page four. \"He dies.\" That's all it says."], ["Mom", "Imagine only ever getting the start of a thing."], ["Norb", "Two hundred nights. He's never found out who did it."], ["Mom", "You could call him, honey. You like telling people things."], ["Norb", "..."], ["Norb", "I told him the whole thing. It took forty minutes. He GASPED, Mother. In the right place. Nobody's ever gasped."]],
 		"truth": "Lester gets murdered at five past nine, and carried out. In four years nobody had told him who did it.", "end": "He calls on Sundays now. He's got theories. They're all wrong. They're WONDERFUL."},
 ]
 const WHO := ["The Colonel", "Lady Cordelia", "Dr. Bole", "Miss Thorn", "Baxter", "The Cook"]
@@ -35,25 +35,25 @@ const SHOES := ["boots", "heels", "slippers"]
 const HAND := ["left", "right"]
 const SMELL := ["pipe smoke", "lavender", "onions"]
 ## What it might have been: what it's called, what kind of dent it makes, and where it is.
-const THINGS := {"ca_poker": ["the poker", "long", "It's cold. It's DUSTY. Nobody's poked with this since the summer."], "ca_trout": ["the frozen trout", "long", "It's frozen right through. He looks SURPRISED. He's had time to get over it."],
-	"ca_ball": ["the bowling ball", "round", "There's dust in the finger holes. All THREE."], "ca_melon": ["the melon", "round", "Not a mark on it. I've tapped it. It's RIPE."],
-	"ca_candle": ["the candlestick", "square", "There's a cobweb on it, with somebody HOME."], "ca_phone": ["the telephone", "square", "It's got fingerprints all over it. OLD ones. In JAM."]}
+const THINGS := {"ca_poker": ["the poker", "long", "It's cold. It's dusty. Nobody's poked with this since the summer."], "ca_trout": ["the frozen trout", "long", "It's frozen right through. He looks surprised. He's had time to get over it."],
+	"ca_ball": ["the bowling ball", "round", "There's dust in the finger holes. All three."], "ca_melon": ["the melon", "round", "Not a mark on it. I've tapped it. It's RIPE."],
+	"ca_candle": ["the candlestick", "square", "There's a cobweb on it, with somebody home."], "ca_phone": ["the telephone", "square", "It's got fingerprints all over it. OLD ones. In jam."]}
 const DENT := {"long": "Something long", "round": "Something round", "square": "Something square"}
 ## Why anybody would: the words in the casebook, and how somebody else puts it.
-const WHYS := [["a debt", "lost a HORSE to him, at cards. The horse was very upset."], ["the will", "was in the will. And then, on Tuesday, WASN'T."], ["a letter", "wrote him a letter once. He read it out. At BREAKFAST."], ["a recipe", "gave him a recipe for pie. He told everybody it was HIS."], ["a hat", "had a new hat, and he laughed at it. In FRONT of people."], ["a secret", "has got a secret, and he knew it. He'd started to HUM about it."]]
-const MANNER := {"The Colonel": "Now look here.", "Lady Cordelia": "How very tiresome.", "Dr. Bole": "Scientifically speaking...", "Miss Thorn": "Am I a suspect? How FUN.", "Baxter": "If I may, sir.", "The Cook": "I've got pies in."}
+const WHYS := [["a debt", "lost a HORSE to him, at cards. The horse was very upset."], ["the will", "was in the will. And then, on Tuesday, wasn't."], ["a letter", "wrote him a letter once. He read it out. At breakfast."], ["a recipe", "gave him a recipe for pie. He told everybody it was his."], ["a hat", "had a new hat, and he laughed at it. In FRONT of people."], ["a secret", "has got a secret, and he knew it. He'd started to HUM about it."]]
+const MANNER := {"The Colonel": "Now look here.", "Lady Cordelia": "How very tiresome.", "Dr. Bole": "Scientifically speaking...", "Miss Thorn": "Am I a suspect? How fun.", "Baxter": "If I may, sir.", "The Cook": "I've got pies in."}
 ## What he asks them. It's the same two things, and he knows it.
 const ASKS := [["Where were you at nine o'clock?", "And who'd want to hurt HIM?"], ["Nine o'clock. Where were you? Don't look at the others.", "Who didn't LIKE him?"],
 	["I'm asking everybody this. So it isn't rude. Nine o'clock.", "And who'd he upset?"], ["You know what's coming. Nine o'clock.", "Everybody had a reason. Who had a GOOD one?"],
-	["Nine o'clock. In your own words. I'll be checking them against OTHER words.", "And whose reason would you like to tell me about?"], ["I've saved you for last. Nine o'clock.", "If you had to point. Don't POINT. Just say."]]
+	["Nine o'clock. In your own words. I'll be checking them against OTHER words.", "And whose reason would you like to tell me about?"], ["I've saved you for last. Nine o'clock.", "If you had to point. Don't point. Just say."]]
 ## Where they say they were: with somebody, and on their own.
 const CLAIMS := {"The Colonel": ["The {r}. With {w}. The whole evening.", "The {r}. Alone. Nobody came in. A man's allowed."],
-	"Lady Cordelia": ["In the {r}, with {w}. I was being POLITE.", "In the {r}, on my own. It was the best part of the day."],
+	"Lady Cordelia": ["In the {r}, with {w}. I was being polite.", "In the {r}, on my own. It was the best part of the day."],
 	"Dr. Bole": ["The {r}, with {w}. That's called a control.", "The {r}. By myself. I've noted it as a weakness."],
-	"Miss Thorn": ["In the {r}, with {w}! Isn't that GOOD?", "In the {r}, all by myself. Oh, that sounds TERRIBLE."],
+	"Miss Thorn": ["In the {r}, with {w}! Isn't that good?", "In the {r}, all by myself. Oh, that sounds terrible."],
 	"Baxter": ["In the {r}, sir, with {w}. All evening.", "In the {r}, sir. By myself. I dusted it. Twice."],
 	"The Cook": ["The {r}. With {w}. All evening. Ask.", "The {r}. By myself. Nobody ever comes in."]}
-const CAUGHT := {"The Colonel": "Dash it. I'd have got away with it, if it weren't for the FLOUR.", "Lady Cordelia": "Yes. And I'd do it again. In better shoes.", "Dr. Bole": "I had a hypothesis. I hypothesized him with it.", "Miss Thorn": "Oh, WELL done! Yes! I hit him ever so hard!", "Baxter": "Guilty, sir. Will there be anything else?", "The Cook": "He had it coming. He put ketchup on it. On ALL of it."}
+const CAUGHT := {"The Colonel": "Dash it. I'd have got away with it, if it weren't for the flour.", "Lady Cordelia": "Yes. And I'd do it again. In better shoes.", "Dr. Bole": "I had a hypothesis. I hypothesized him with it.", "Miss Thorn": "Oh, WELL done! Yes! I hit him ever so hard!", "Baxter": "Guilty, sir. Will there be anything else?", "The Cook": "He had it coming. He put ketchup on it. On ALL of it."}
 
 static var night := {} # tonight's: who did it, what everybody's like, what they say, and what he's found out
 static var _busy := false
@@ -132,7 +132,7 @@ func spend(what := "") -> void:
 		g.ui.toast(what if what != "" else "A minute gone", "%d minute%s till the gong." % [minutes(), "" if minutes() == 1 else "s"], UI.AMBER)
 		return
 	Sound.play("boom", -8.0)
-	await talk([["Mrs. Applegate", "That's the GONG, everybody! Time's up! Who DID it?"]])
+	await talk([["Mrs. Applegate", "That's the GONG, everybody! Time's up! Who did it?"]])
 
 
 ## Anybody he talks to while it's going on: a minute each. Where they were, what they're like, and something about somebody else.
@@ -165,7 +165,7 @@ func machine(who: String) -> void:
 	if k >= 0.5:
 		var lying: bool = who == night.did
 		night.machine[who] = lying
-		await talk([["Norb", "It's gone right off the PAPER. You're LYING." if lying else "...Flat as a pond. It's TRUE. You were really there."]])
+		await talk([["Norb", "It's gone right off the paper. You're lying." if lying else "...Flat as a pond. It's true. You were really there."]])
 	else: await talk([["Norb", "It's drawn some hills. And a boat. It's having a nicer time than any of us."]])
 	await spend()
 
@@ -173,37 +173,37 @@ func machine(who: String) -> void:
 ## The body, the flour, the glove, and six things somebody could be hit with.
 func look(id: String) -> void:
 	if minutes() <= 0 and id != "ca_book":
-		g.bark("There's no more TIME. It's the casebook now.")
+		g.bark("There's no more time. It's the casebook now.")
 		return
 	var did: Array = night.is[night.did]
 	match id:
 		"ca_body":
 			if "hand" in night.clues:
-				g.bark("%s, and from the %s. He's still dead. He's doing it very WELL." % [DENT[THINGS[night.thing][1]], did[1]])
+				g.bark("%s, and from the %s. He's still dead. He's doing it very well." % [DENT[THINGS[night.thing][1]], did[1]])
 				return
 			night.clues.append("hand")
-			await talk([["Norb", "%s. Right on the back of the hat." % DENT[THINGS[night.thing][1]]], ["Norb", "And it came from the %s. So it's somebody %s HANDED." % [did[1], did[1]]], ["Norb", "...Did he just BREATHE?"]])
+			await talk([["Norb", "%s. Right on the back of the hat." % DENT[THINGS[night.thing][1]]], ["Norb", "And it came from the %s. So it's somebody %s handed." % [did[1], did[1]]], ["Norb", "...Did he just breathe?"]])
 		"ca_flour":
 			if "shoe" in night.clues:
-				g.bark("%s. In FLOUR. It's the only thing in here that's not been polished." % did[0].capitalize())
+				g.bark("%s. In flour. It's the only thing in here that's not been polished." % did[0].capitalize())
 				return
 			if await g.play(MurderGames.Print.new()) < 0.5:
-				await talk([["Norb", "It could be any shoe. It could be a WAFFLE. I'll have to go again."]])
+				await talk([["Norb", "It could be any shoe. It could be a waffle. I'll have to go again."]])
 			else:
 				night.clues.append("shoe")
-				await talk([["Norb", {"boots": "That's a BOOT. That's somebody who stomps.", "heels": "Heels. In flour. That's a person in a HURRY.", "slippers": "SLIPPERS. Who does a murder in SLIPPERS? Somebody comfortable."}[did[0]]]])
+				await talk([["Norb", {"boots": "That's a boot. That's somebody who stomps.", "heels": "Heels. In flour. That's a person in a hurry.", "slippers": "SLIPPERS. Who does a murder in slippers? Somebody comfortable."}[did[0]]]])
 		"ca_glove":
 			if "smell" in night.clues:
 				g.bark("%s. I've stopped sniffing it. Mostly." % did[2].capitalize())
 				return
 			night.clues.append("smell")
-			await talk([["Norb", "Somebody dropped a glove. SNFF."], ["Norb", {"pipe smoke": "Pipe smoke. And a bit of cardigan.", "lavender": "Lavender. It's either a murderer or a DRAWER.", "onions": "Onions. My eyes are WATERING. It's not feelings."}[did[2]]]])
+			await talk([["Norb", "Somebody dropped a glove. SNFF."], ["Norb", {"pipe smoke": "Pipe smoke. And a bit of cardigan.", "lavender": "Lavender. It's either a murderer or a drawer.", "onions": "Onions. My eyes are watering. It's not feelings."}[did[2]]]])
 		_:
 			if id in night.looked:
-				g.bark("It's been WASHED. I've written it down." if id == night.thing else THINGS[id][2])
+				g.bark("It's been washed. I've written it down." if id == night.thing else THINGS[id][2])
 				return
 			night.looked.append(id)
-			await talk([["Norb", "It's WET. Somebody's just WASHED it. Who washes %s at NINE O'CLOCK?" % THINGS[id][0].replace("the ", "a ") if id == night.thing else THINGS[id][2]]])
+			await talk([["Norb", "It's wet. Somebody's just washed it. Who washes %s at NINE O'CLOCK?" % THINGS[id][0].replace("the ", "a ") if id == night.thing else THINGS[id][2]]])
 	await spend("Written down")
 
 
@@ -256,7 +256,7 @@ func accuse(who: String, thing: String, why: int) -> void:
 		if b and c: o["whole"] = num("whole") + 1
 		if num("solved") <= 3: G.cred += 2
 		Sound.play("cheer")
-		await talk([[who, CAUGHT[who]], [who, "It was %s, though. I went to a lot of TROUBLE." % THINGS[night.thing][0] if not b else "And it was about %s, if you must know." % WHYS[night.why[who]][0] if not c else "With %s. All of it. How did you KNOW?" % THINGS[thing][0]],
+		await talk([[who, CAUGHT[who]], [who, "It was %s, though. I went to a lot of trouble." % THINGS[night.thing][0] if not b else "And it was about %s, if you must know." % WHYS[night.why[who]][0] if not c else "With %s. All of it. How did you know?" % THINGS[thing][0]],
 			["Mrs. Applegate", "All THREE! Nobody gets all three!" if b and c else "He's got them! Pie, everybody!"]])
 		if "ca_topper" not in G.owned and num("solved") >= 3:
 			G.owned.append("ca_topper")
@@ -264,7 +264,7 @@ func accuse(who: String, thing: String, why: int) -> void:
 	else:
 		o["run"] = 0
 		Sound.play("groan")
-		await talk([[who, "ME? I never TOUCHED him!"], [night.did, CAUGHT[night.did]], ["Mrs. Applegate", "It was %s all along! With %s!" % [night.did.replace("The ", "the "), THINGS[night.thing][0]]], ["Norb", Fresh.of(["I was CLOSE. I was in the right HOUSE.", "I knew that. I was testing the ROOM.", "It's always the one I didn't POINT at."])]])
+		await talk([[who, "ME? I never touched him!"], [night.did, CAUGHT[night.did]], ["Mrs. Applegate", "It was %s all along! With %s!" % [night.did.replace("The ", "the "), THINGS[night.thing][0]]], ["Norb", Fresh.of(["I was close. I was in the right house.", "I knew that. I was testing the room.", "It's always the one I didn't POINT at."])]])
 	Flyer.tell("murder", {"won": a, "n": (1 if a else 0) + (1 if a and b else 0) + (1 if a and c else 0), "tens": minutes()})
 	night = {}
 	G.save()
@@ -315,7 +315,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("rug", 20.0, 17.0, 0, {"w": 5.0, "d": 3.4, "c": "7a2a34"})
 	p.put("ca_lectern", 16.4, 15.2, 20, {}, u("ca_book", "The casebook", "", {"reach": 1.9}))
 	p.put("ca_phone", 24.6, 14.0, 0, {}, u("ca_phone", "The telephone", "", {"reach": 1.8}))
-	p.put("ca_gong", 15.2, 22.6, 60, {}, u("ca_gong", "The gong", "\"DO NOT.\" That's all it says. I've never wanted to do anything MORE."))
+	p.put("ca_gong", 15.2, 22.6, 60, {}, u("ca_gong", "The gong", "\"DO NOT.\" That's all it says. I've never wanted to do anything more."))
 	p.put("ca_flour", 24.4, 20.4, 0, {}, u("ca_flour", "Something on the floor", "", {"reach": 1.9, "free": true}))
 	p.put("plant", 25.2, 23.0)
 	# the library
@@ -348,7 +348,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("piano", 5.2, 19.6, 90, {}, u("ca_piano", "The piano", "The low D's gone. I'm not saying it MEANS anything. I'm saying it was the best one."))
 	p.put("ca_glove", 11.0, 22.0, 0, {}, u("ca_glove", "A glove", "", {"reach": 1.9, "free": true}))
 	# the kitchen
-	p.put("stove", 28.0, 13.8, 0, {}, u("ca_stove", "The stove", "It's lamb. It smells INCREDIBLE. I'm here on BUSINESS."))
+	p.put("stove", 28.0, 13.8, 0, {}, u("ca_stove", "The stove", "It's lamb. It smells incredible. I'm here on business."))
 	p.put("ca_trout", 34.2, 14.0, 0, {}, u("ca_trout", "The frozen trout", "", {"reach": 1.8}))
 	p.put("counter", 30.2, 13.7, 0)
 	p.put("sink", 31.9, 13.7, 0)
@@ -464,12 +464,12 @@ static func use(st: Story, id: String) -> bool:
 			if free:
 				night = {}
 				await st._travel("pudding", "circuit")
-			else: c.g.bark("\"Nobody leave.\" She SAID. I've never been told to stay at a party before.")
+			else: c.g.bark("\"Nobody leave.\" She said. I've never been told to stay at a party before.")
 		"ca_script":
-			c.g.bark("It's the menu. Soup, lamb, MURDER, pie." if G.step_id != "ca_kitchen" else "It's Lester's script. I'll ask him first. It's only MANNERS.")
+			c.g.bark("It's the menu. Soup, lamb, MURDER, pie." if G.step_id != "ca_kitchen" else "It's Lester's script. I'll ask him first. It's only manners.")
 		_:
 			if night.is_empty():
-				c.g.bark({"ca_book": "It's blank. It's got a LOT of pages. They're expecting something.", "ca_flour": "Somebody's spilled some flour. The Cook says it's for LATER.", "ca_glove": "It's one glove. Who's got ONE glove? A PIRATE."}.get(id, "It's just sitting there. Like it's got nothing to HIDE."))
+				c.g.bark({"ca_book": "It's blank. It's got a LOT of pages. They're expecting something.", "ca_flour": "Somebody's spilled some flour. The Cook says it's for later.", "ca_glove": "It's one glove. Who's got one glove? A PIRATE."}.get(id, "It's just sitting there. Like it's got nothing to hide."))
 			elif id == "ca_book":
 				if await c.book():
 					if free:
@@ -489,9 +489,9 @@ static func hello(st: Story, who: String) -> bool:
 			if not night.is_empty():
 				await c.talk([["Mrs. Applegate", "%d minutes, my love! It's all in the casebook!" % minutes() if minutes() > 0 else "The CASEBOOK, my love! Who was it?"]])
 				return true
-			await c.talk([["Mrs. Applegate", ["You're just in time! He's about to be MURDERED!", "Oh, good, it's you. We've changed who did it.", "Sit anywhere! Not there. That's where he FALLS.", "Shh! The butler's asleep. It isn't the butler. Forget I said it.", "It's a different knife tonight. We lost the other one."][n % 5]]])
+			await c.talk([["Mrs. Applegate", ["You're just in time! He's about to be MURDERED!", "Oh, good, it's you. We've changed who did it.", "Sit anywhere! Not there. That's where he falls.", "Shh! The butler's asleep. It isn't the butler. Forget I said it.", "It's a different knife tonight. We lost the other one."][n % 5]]])
 			if await c.ask(["Dim the lights", "I only came for the pie"]) == 0: await c.murder()
-		"Lester": await c.talk([[["Lester", "Don't tell me. Tell me AFTER. I've got it down to two."]], [["Lester", "I do my own falling, you know."], ["Norb", "I've seen it. It's got a real thud."]], [["Lester", "I heard the whole thing last week. Through the sheet. It was the FISH."]]][n % 3])
+		"Lester": await c.talk([[["Lester", "Don't tell me. Tell me after. I've got it down to two."]], [["Lester", "I do my own falling, you know."], ["Norb", "I've seen it. It's got a real thud."]], [["Lester", "I heard the whole thing last week. Through the sheet. It was the fish."]]][n % 3])
 		_:
 			if not WHO.has(who): return false
 			await c.talk([[who, MANNER[who]], [who, Fresh.of(["I didn't do it. It hasn't HAPPENED yet.", "I might do it tonight. We draw straws.", "I've done it four times. Never the same way twice."])]])
@@ -500,7 +500,7 @@ static func hello(st: Story, who: String) -> bool:
 
 ## Telling the dead man.
 func over() -> void:
-	await talk([["Lester", Fresh.of(["Well? WELL? Who was it?", "I'm dying to know. That's... I'm sorry. I say it every week."])], ["Norb", "Sit down, Lester. It starts with a footprint."], ["Lester", Fresh.of(["*gasp*", "In the FLOUR?", "Not the FISH."])]])
+	await talk([["Lester", Fresh.of(["Well? WELL? Who was it?", "I'm dying to know. That's... I'm sorry. I say it every week."])], ["Norb", "Sit down, Lester. It starts with a footprint."], ["Lester", Fresh.of(["*gasp*", "In the flour?", "Not the fish."])]])
 
 
 # ================================================================ how it goes
@@ -518,19 +518,19 @@ static func next() -> String:
 func _steps() -> Array:
 	var cast := func() -> void: if G.place == INN: people(g.place)
 	return [
-	{"id": "ca_in", "aside": true, "no_cases": true, "place": INN, "spot": "door", "turn": 180.0, "hour": 20.0, "title": ["THE PLUMLEY ARMS, 8 PM.", "Same Man, Murdered Again"], "goal": "Find the victim before nine o'clock", "sub": "I've got an HOUR. I can save him. The lady in green looks like she's in charge.", "at": "@Mrs. Applegate", "need": ["ca_told"],
+	{"id": "ca_in", "aside": true, "no_cases": true, "place": INN, "spot": "door", "turn": 180.0, "hour": 20.0, "title": ["THE PLUMLEY ARMS, 8 PM.", "Same Man, Murdered Again"], "goal": "Find the victim before nine o'clock", "sub": "I've got an hour. I can save him. The lady in green looks like she's in charge.", "at": "@Mrs. Applegate", "need": ["ca_told"],
 		"cast": cast,
 		"run": func() -> void:
 			night = {}
 			people(g.place)
 			g.ui.fade(0.0, 0.8)
-			await talk([["Mrs. Applegate", "Good EVENING! Welcome to the Plumley Arms!"], ["Norb", "Where is he? The man who gets MURDERED?"]]),
+			await talk([["Mrs. Applegate", "Good EVENING! Welcome to the Plumley Arms!"], ["Norb", "Where is he? The man who gets murdered?"]]),
 		"on": {
 			"@Mrs. Applegate": func() -> void:
 				await talk([["Mrs. Applegate", "That's Lord Plumley, by the stairs. We don't have stairs. We say it for the mood."], ["Norb", "He's in TERRIBLE danger."], ["Mrs. Applegate", "At nine, my love. You've got time for soup."], ["Norb", "I'm going to stand by him. I'm not going to take my eyes off him."], ["Mrs. Applegate", "That's the spirit! Oh, is it nine?"]])
 				await murder()
 				s.done("ca_told"),
-			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be MURDERED."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Watch the rug, I need the rug."]])}},
+			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be murdered."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Watch the rug, I need the rug."]])}},
 
 	{"id": "ca_night", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Find out who did it, before the gong", "sub": "Every question's a minute. When I know, it's the casebook, in the hall.", "at": func() -> String: return next(), "need": ["ca_accused"],
 		"cast": func() -> void:
@@ -538,7 +538,7 @@ func _steps() -> Array:
 			if night.is_empty(): deal()
 			people(g.place),
 		"on": {"@Mrs. Applegate": func() -> void:
-			await talk([["Mrs. Applegate", "%d minutes, my love. Two of them'll have been together. They always are. It's one of the OTHERS." % minutes()]])}},
+			await talk([["Mrs. Applegate", "%d minutes, my love. Two of them'll have been together. They always are. It's one of the others." % minutes()]])}},
 
 	{"id": "ca_kitchen", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Follow the body", "sub": "He's in the kitchen. He sniffed. DEAD MEN DON'T SNIFF.", "at": func() -> String: return "ca_script" if G.did("ca_lester") else "@Lester", "need": ["ca_lester", "ca_read"],
 		"cast": cast,
@@ -547,11 +547,11 @@ func _steps() -> Array:
 				if G.did("ca_lester"):
 					await talk([["Lester", "It's good soup. It's always good soup."]])
 					return
-				await talk([["Norb", "You're alive."], ["Lester", "Shh. I'm not supposed to be. Soup?"], ["Norb", "You're an actor."], ["Lester", "Lester. Two hundred nights. I fall down at five past nine, and they bring me in here."], ["Norb", "You were CRYING. Under the sheet."], ["Lester", "Was I? No. Bit of dust. It's an old sheet."], ["Lester", "...They sound like they're having a lovely time in there."], ["Norb", "You all are. It's a very good murder."], ["Lester", "Is it?"], ["Lester", "I've always thought it must be."]])
+				await talk([["Norb", "You're alive."], ["Lester", "Shh. I'm not supposed to be. Soup?"], ["Norb", "You're an actor."], ["Lester", "Lester. Two hundred nights. I fall down at five past nine, and they bring me in here."], ["Norb", "You were crying. Under the sheet."], ["Lester", "Was I? No. Bit of dust. It's an old sheet."], ["Lester", "...They sound like they're having a lovely time in there."], ["Norb", "You all are. It's a very good murder."], ["Lester", "Is it?"], ["Lester", "I've always thought it must be."]])
 				s.done("ca_lester"),
 			"ca_script": func() -> void:
 				if not G.did("ca_lester"):
-					g.bark("There's a dead man right THERE. I'll do the papers after.")
+					g.bark("There's a dead man right there. I'll do the papers after.")
 					return
 				await talk([["Norb", "It's his script. It's four pages. \"PLUMLEY: I say! Who's there?\" \"He dies.\""], ["Norb", "And then it's blank. All of it. He's drawn a little door."], ["Norb", "I need to think about this. I need my mother."]])
 				s.done("ca_read")},

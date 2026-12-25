@@ -78,7 +78,7 @@ class Doors extends Mini:
 			end(0.0, 0.7)
 
 	func _draw() -> void:
-		frame("WALK. DON'T RUN", "Hold %s to hurry. Let go before Clyde LOOKS." % Controls.key("use"))
+		frame("WALK. DON'T RUN", "Hold %s to hurry. Let go before Clyde looks." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("d8d4c8")); draw_rect(Rect2(a + Vector2(2, 350), Vector2(876, 128)), Color("a8a89c"))
 		for i in 12: # the shelves, going by

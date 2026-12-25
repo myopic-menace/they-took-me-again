@@ -3,30 +3,30 @@ extends RefCounted
 ## SPOILERS. The suggestion box in the square has started working. Everything anybody puts in it gets done, overnight, exactly the way it's written.
 
 const CASES := [
-	{"id": "suggest", "from": 2, "sticker": "idea", "tell": 3, "title": "Word For Word", "lead": "There's a suggestion box in the square. It's been there forty years, and nothing's ever HAPPENED. Now it's all happening. Overnight. Word for WORD.",
+	{"id": "suggest", "from": 2, "sticker": "idea", "tell": 3, "title": "Word For Word", "lead": "There's a suggestion box in the square. It's been there forty years, and nothing's ever happened. Now it's all happening. Overnight. Word for word.",
 		"stops": [
-			{"at": "sg_box", "place": "pudding", "hint": "The suggestion box is in the square, by the statue. There's a list on the side of it. Somebody's been checking things OFF.", "got": "Every suggestion gets DONE, exactly how it's written. Not how anybody MEANT it.",
-				"talk": [["Norb", "\"MORE ROOM FOR PEDESTRIANS.\" Done. It's a room. It's behind the bank. It's got a LAMP in it."], ["Norb", "\"SOMEBODY SHOULD DO SOMETHING ABOUT THE PIGEON.\" Done. It's a poem. It's about the pigeon."], ["Norb", "\"The city could use a facelift.\" ...There's a question mark, and then there's a drawing of a very big JACK."],
-					["Norb", "Nobody at city hall works this hard. Nobody at city hall READS."]]},
-			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "\"THE POLICE NEED MORE TEETH.\" That one's checked off. Go and see if the Sheriff's all right.", "got": "The police got two hundred pairs of wind up TEETH. In one night, through a locked door.",
-				"talk": [["Norb", "Dale? It says here somebody gave you more TEETH."], ["Sheriff Buckley", "Two hundred pairs, son. The wind up kind. I opened the drawer, and they were all GOING."], ["Norb", "Was the station locked?"], ["Sheriff Buckley", "Locked, and I was in it. I had my feet up. They'd put a sock on the foot that didn't have one."],
-					["Norb", "Did you suggest THAT?"], ["Sheriff Buckley", "I might have mentioned it. Out loud. In the square."]]},
-			{"at": "@Wanda", "place": "pudding", "hint": "\"THE DINER COULD USE A LITTLE MUSIC.\" Wanda wrote that one. She's at the Greasy Comet. I can't hear any MUSIC.", "got": "Wanda got a LITTLE music. It's an inch high. It's warm, it hums, and it's stuck on with something purple.",
+			{"at": "sg_box", "place": "pudding", "hint": "The suggestion box is in the square, by the statue. There's a list on the side of it. Somebody's been checking things off.", "got": "Every suggestion gets DONE, exactly how it's written. Not how anybody meant it.",
+				"talk": [["Norb", "\"MORE ROOM FOR PEDESTRIANS.\" Done. It's a room. It's behind the bank. It's got a LAMP in it."], ["Norb", "\"SOMEBODY SHOULD DO SOMETHING ABOUT THE PIGEON.\" Done. It's a poem. It's about the pigeon."], ["Norb", "\"The city could use a facelift.\" ...There's a question mark, and then there's a drawing of a very big jack."],
+					["Norb", "Nobody at city hall works this hard. Nobody at city hall reads."]]},
+			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "\"THE POLICE NEED MORE TEETH.\" That one's checked off. Go and see if the Sheriff's all right.", "got": "The police got two hundred pairs of wind up teeth. In one night, through a locked door.",
+				"talk": [["Norb", "Dale? It says here somebody gave you more teeth."], ["Sheriff Buckley", "Two hundred pairs, son. The wind up kind. I opened the drawer, and they were all going."], ["Norb", "Was the station locked?"], ["Sheriff Buckley", "Locked, and I was in it. I had my feet up. They'd put a sock on the foot that didn't have one."],
+					["Norb", "Did you suggest that?"], ["Sheriff Buckley", "I might have mentioned it. Out loud. In the square."]]},
+			{"at": "@Wanda", "place": "pudding", "hint": "\"THE DINER COULD USE A LITTLE MUSIC.\" Wanda wrote that one. She's at the Greasy Comet. I can't hear any music.", "got": "Wanda got a LITTLE music. It's an inch high. It's warm, it hums, and it's stuck on with something purple.",
 				"talk": [["Norb", "Did you get your music?"], ["Wanda", "I got a little music, hon. It's right there, by the napkins."], ["Norb", "That's a jukebox. It's an INCH high."], ["Wanda", "You have to put your ear on it. It's got forty songs. It takes a crumb."], ["Norb", "Who can even make that?"], ["Wanda", "Somebody with a very good screwdriver. It's still warm. And it's stuck down with something purple."]]},
-			{"at": "sg_box", "place": "pudding", "hint": "There's one way to catch him. Suggest something MYSELF. I'll have to be very, very careful how I put it.", "got": "I finally got it right. It was on my doormat, with a note. \"I HOPE THIS IS WHAT YOU SAID.\"",
-				"talk": [["Norb", "He does what it SAYS. So I'll say it so well that there's only one thing it can mean."], ["Norb", "I want one tender. That's all. How hard can it BE?"]],
-				"mini": "turns:suggest", "then": [["Norb", "One tender. Cooked. Warm. On my doormat. And there's a note."], ["Norb", "\"I HOPE THIS IS WHAT YOU SAID.\" It's all capitals. It's very NEAT."], ["Norb", "This isn't somebody being funny. It's somebody doing his very BEST."]]}],
-		"at": "@Regular Steve", "place": "pudding", "hint": "Who takes every word exactly how it's said, writes in capitals, and glues things with something PURPLE? He's on Maple Street.", "talk": [["Regular Steve", "HELLO NORBERT. DID IT ARRIVE WARM."], ["Norb", "...Did what arrive warm, Steve?"]],
-		"q": ["You're a GENIE. I get three", "City hall's got you UNDER CONTRACT", "You've been EMPTYING the box"], "right": 2,
+			{"at": "sg_box", "place": "pudding", "hint": "There's one way to catch him. Suggest something myself. I'll have to be very, very careful how I put it.", "got": "I finally got it right. It was on my doormat, with a note. \"I HOPE THIS IS WHAT YOU SAID.\"",
+				"talk": [["Norb", "He does what it says. So I'll say it so well that there's only one thing it can mean."], ["Norb", "I want one tender. That's all. How hard can it be?"]],
+				"mini": "turns:suggest", "then": [["Norb", "One tender. Cooked. Warm. On my doormat. And there's a note."], ["Norb", "\"I HOPE THIS IS WHAT YOU SAID.\" It's all capitals. It's very NEAT."], ["Norb", "This isn't somebody being funny. It's somebody doing his very best."]]}],
+		"at": "@Regular Steve", "place": "pudding", "hint": "Who takes every word exactly how it's said, writes in capitals, and glues things with something purple? He's on Maple Street.", "talk": [["Regular Steve", "HELLO NORBERT. DID IT ARRIVE WARM."], ["Norb", "...Did what arrive warm, Steve?"]],
+		"q": ["You're a genie. I get three", "City hall's got you UNDER CONTRACT", "You've been EMPTYING the box"], "right": 2,
 		"wrong": ["I HAVE NO LAMP. I PUT IT IN THE ROOM FOR PEDESTRIANS.", "I WENT IN TO ASK. THEY SAID TO PUT IT IN THE BOX.", ""],
-		"after": [["Regular Steve", "IT SAID \"SUGGESTIONS\". I LOOKED INSIDE, IN CASE ONE WOULD SUIT ME."], ["Regular Steve", "THERE WERE FORTY YEARS OF THEM. NOBODY HAD STARTED."], ["Norb", "You're not supposed to DO them, Steve! They go in the box!"], ["Regular Steve", "THEN WHO DOES THEM."], ["Norb", "..."], ["Norb", "Nobody. That's what the box is FOR."], ["Regular Steve", "THAT IS A VERY SAD BOX."],
-			["Norb", "How'd you get into the POLICE station?"], ["Regular Steve", "ONE OF THEM SAID \"THE SHERIFF'S DOOR SHOULD ALWAYS BE OPEN\". SO NOW IT IS. I PAINTED IT TO LOOK SHUT."], ["Norb", "Is there anything in there you couldn't DO?"], ["Regular Steve", "ONE. IT SAID \"BRING BACK THE EIGHTIES\"."], ["Regular Steve", "I HAVE FOUND TWO OF THEM."]],
+		"after": [["Regular Steve", "IT SAID \"SUGGESTIONS\". I LOOKED INSIDE, IN CASE ONE WOULD SUIT ME."], ["Regular Steve", "THERE WERE FORTY YEARS OF THEM. NOBODY HAD STARTED."], ["Norb", "You're not supposed to DO them, Steve! They go in the box!"], ["Regular Steve", "THEN WHO DOES THEM."], ["Norb", "..."], ["Norb", "Nobody. That's what the box is for."], ["Regular Steve", "THAT IS A VERY SAD BOX."],
+			["Norb", "How'd you get into the POLICE station?"], ["Regular Steve", "ONE OF THEM SAID \"THE SHERIFF'S DOOR SHOULD ALWAYS BE OPEN\". SO NOW IT IS. I PAINTED IT TO LOOK SHUT."], ["Norb", "Is there anything in there you couldn't do?"], ["Regular Steve", "ONE. IT SAID \"BRING BACK THE EIGHTIES\"."], ["Regular Steve", "I HAVE FOUND TWO OF THEM."]],
 		"truth": "Every city's got a suggestion box. Ours is the only one that's ever WORKED, because the man who empties it doesn't know he isn't supposed to.",
-		"end": "The city's painted out SUGGESTIONS, and put COMPLAINTS. Steve's been told he doesn't have to do those. He's answered every one. \"I AGREE.\"",
+		"end": "The city's painted out SUGGESTIONS, and put complaints. Steve's been told he doesn't have to do those. He's answered every one. \"I AGREE.\"",
 		"post": ["SUGGESTION BOX WORKS", "City demands to know who did that", "Forty years of suggestions have been carried out in under a week. \"We had no idea anybody was reading them,\" said a spokesman. He then suggested somebody look into it. Somebody has. It's now two inches deeper."]},
 ]
 
-const FACTS := [["@Regular Steve", "You've got to be careful what you say around Steve. I told him to hang on once. He's still got a hold of the RAILING."]]
+const FACTS := [["@Regular Steve", "You've got to be careful what you say around Steve. I told him to hang on once. He's still got a hold of the railing."]]
 
 
 static func people(p: Place) -> void:

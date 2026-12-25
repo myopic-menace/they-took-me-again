@@ -10,25 +10,25 @@ class_name Petty
 
 ## What gives them away: [what he writes about somebody, what he finds, how it looks in the notebook]
 const SIGNS := {
-	"feet": [["Mud on the boots.", "A boot print. Muddy. Whoever it was, they walked like they had somewhere to BE.", "muddy boots"],
-		["Slippers. In the DAYTIME.", "That's a slipper. It's SHUFFLED. Nobody shuffles when they're innocent.", "slippers"],
+	"feet": [["Mud on the boots.", "A boot print. Muddy. Whoever it was, they walked like they had somewhere to be.", "muddy boots"],
+		["Slippers. In the daytime.", "That's a slipper. It's shuffled. Nobody shuffles when they're innocent.", "slippers"],
 		["Clogs. Actual clogs.", "A clog. You can tell by the confidence.", "clogs"],
-		["New sneakers. They squeak.", "There's a squeak MARK. That's rubber. That's a new sneaker.", "new sneakers"]],
-	"food": [["Smells like pickles.", "A drop of brine. I'd know it in the dark. That's PICKLE.", "pickles"],
-		["There's popcorn in the collar.", "Popcorn. One piece. Buttered. Still WARM.", "popcorn"],
-		["Minty. SUSPICIOUSLY minty.", "A mint wrapper. Somebody had something to hide. On their BREATH.", "mints"],
-		["Chewing. That's jerky.", "Jerky. One end's been chewed. It's hickory. I've got a CHART.", "jerky"]],
+		["New sneakers. They squeak.", "There's a squeak mark. That's rubber. That's a new sneaker.", "new sneakers"]],
+	"food": [["Smells like pickles.", "A drop of brine. I'd know it in the dark. That's pickle.", "pickles"],
+		["There's popcorn in the collar.", "Popcorn. One piece. Buttered. Still warm.", "popcorn"],
+		["Minty. SUSPICIOUSLY minty.", "A mint wrapper. Somebody had something to hide. On their breath.", "mints"],
+		["Chewing. That's jerky.", "Jerky. One end's been chewed. It's hickory. I've got a chart.", "jerky"]],
 	"fluff": [["Red wool, on the sleeve.", "A thread. Red wool. It's caught on the corner.", "red wool"],
-		["Yellow felt. On BOTH elbows.", "A bit of yellow felt. Nobody NEEDS yellow felt. Not at night.", "yellow felt"],
+		["Yellow felt. On BOTH elbows.", "A bit of yellow felt. Nobody needs yellow felt. Not at night.", "yellow felt"],
 		["Glitter. They think I can't see it.", "Glitter. You never get it all off. NOBODY has. Ever.", "glitter"],
-		["Cat hair. And no cat.", "Cat hair. It's not the Commander's. I'd know his ANYWHERE.", "cat hair"]],
+		["Cat hair. And no cat.", "Cat hair. It's not the Commander's. I'd know his anywhere.", "cat hair"]],
 }
 const CALLED := {"feet": "ON THEIR FEET", "food": "BEEN EATING", "fluff": "ON THE SLEEVE"}
 
 ## [id, the name of the case, what the Sheriff says, [where it happened, what he sees], [where the trail goes, what he sees], what it was for, in anybody's words]
 const CRIMES := [
 	["gnome", "The Gnome That Went Swimming", "Somebody put one of Ida's gnomes in the duck pond. In a little life jacket.",
-		["idapic", "There's a portrait of him, on the wall. And a gap on the lawn. And a very small towel, folded."], ["duckpond", "He's in the middle. He's on an inflatable ring. He's the best duck that pond's ever HAD."],
+		["idapic", "There's a portrait of him, on the wall. And a gap on the lawn. And a very small towel, folded."], ["duckpond", "He's in the middle. He's on an inflatable ring. He's the best duck that pond's ever had."],
 		"He'd been looking at that pond for forty years. Somebody had to take him."],
 	["flamingo", "Lamp, Interrupted", "Steve's reported a lamp. Not missing. EXTRA. He's got one more than he had.",
 		["stevelamps", "Eleven, twelve, thirteen. Thirteen lamps. One of them's got a bow on it."], ["stevebox", "There's a receipt in the mailbox. \"ONE LAMP. NO REASON.\""],
@@ -37,28 +37,28 @@ const CRIMES := [
 		["copier", "It's a good elbow. It's a STRONG elbow. It gets more confident as it goes along."], ["microfilm", "One's been filed, in the microfilm. Under \"HISTORY, LOCAL\"."],
 		"I only wanted one. For a friend. I couldn't find the button that makes it stop."],
 	["hat", "The Statue's Been Knitted For", "Somebody's put a scarf on Ezekiel Pudding. It's fourteen feet long. The scarf.",
-		["statue", "It's been wrapped around him four times. It's been tucked IN. That's not vandalism, that's PARENTING."], ["pigeon", "The pigeon's got one too. It's to scale."],
-		"He's out there in all kinds of weather. He's got nobody. He's BRONZE."],
+		["statue", "It's been wrapped around him four times. It's been tucked in. That's not vandalism, that's parenting."], ["pigeon", "The pigeon's got one too. It's to scale."],
+		"He's out there in all kinds of weather. He's got nobody. He's bronze."],
 	["milk", "Who Moved The Dumpster?", "The diner's dumpster's gone six feet to the left. It weighs a ton. Nobody heard a thing.",
-		["dinerbin", "Six feet, exactly. There's a chalk line. There's a chalk line, and a little \"X\", and \"BETTER VIEW\"."], ["alleycat", "The alley cat saw it all. He went over, and he sat where the dumpster was. He's come back PLEASED."],
+		["dinerbin", "Six feet, exactly. There's a chalk line. There's a chalk line, and a little \"X\", and \"BETTER VIEW\"."], ["alleycat", "The alley cat saw it all. He went over, and he sat where the dumpster was. He's come back pleased."],
 		"The cat likes the sun there. It was in his way. That's all it was. It took me till four."],
 	["swings", "The Swing's Been Oiled", "The swing at the pond doesn't squeak anymore. We've had complaints. People liked the squeak.",
-		["swing", "It's silent. It's so SMOOTH. I went back and forth nine times, to be sure. That's evidence."], ["busstop", "There's an oil can under the bench at the bus stop. It's got a label. \"SWING. DOOR. KNEE.\""],
+		["swing", "It's silent. It's so smooth. I went back and forth nine times, to be sure. That's evidence."], ["busstop", "There's an oil can under the bench at the bus stop. It's got a label. \"SWING. DOOR. KNEE.\""],
 		"I live by that squeak. I lie there every night, and I think: is it the swing, or is it ME?"],
-	["news", "All The Crosswords Are Done", "Every paper in the box. Somebody's done the crossword. In every one. In PEN.",
+	["news", "All The Crosswords Are Done", "Every paper in the box. Somebody's done the crossword. In every one. In pen.",
 		["newsbox", "Forty papers. Forty crosswords. And they've got seven across wrong in all of them."], ["trophies", "There's one more, folded up on the trophy case. This one's got it right. There's a little star next to it."],
-		"I got one wrong. I couldn't leave it like that, for everybody to see. So I did them again. And then I got it wrong AGAIN."],
+		"I got one wrong. I couldn't leave it like that, for everybody to see. So I did them again. And then I got it wrong again."],
 	["tower", "Something's Been In The Water Tower", "The tap water tastes like lemon. It's lovely. We've got to put a stop to it.",
-		["watertower", "There's a ladder. There are lemon SEEDS. There's a sign: \"STIR.\""], ["pump4", "There's a crate behind pump four. \"LEMONS, 200\". It's empty. It's been empty since TUESDAY."],
+		["watertower", "There's a ladder. There are lemon seeds. There's a sign: \"STIR.\""], ["pump4", "There's a crate behind pump four. \"LEMONS, 200\". It's empty. It's been empty since Tuesday."],
 		"Everybody looked tired. I thought: lemons."],
-	["cruiser", "They Washed My Car, Son", "It was dirty when I went to bed. Now it's clean. And there's an air freshener. It's a little PINE.",
+	["cruiser", "They Washed My Car, Son", "It was dirty when I went to bed. Now it's clean. And there's an air freshener. It's a little pine.",
 		["copcar", "They've done the wheels. They've done inside the HUBCAPS. There's a note: \"YOU DESERVE NICE THINGS.\""], ["fizz", "There's a bucket behind the Fizz machine. It's all suds. There's a sponge in it, shaped like a heart."],
 		"I walked past it for a year. A person can only walk past a thing for so long."],
 	["balls", "Somebody Named The Bowling Balls", "Every ball at the lanes has got a name on it. Engraved. The eight pounder's called Susan.",
 		["balls", "\"SUSAN.\" \"BIG SUSAN.\" \"NOT SUSAN.\" This one's just called \"WHY\"."], ["lanepad", "There's an engraving pen by lane thirteen. It's still warm. It's got \"SUSAN\" on it."],
 		"You wouldn't throw something you hadn't been introduced to. Would you?"],
 	["tractor", "The Mayor's Mustache", "Somebody's been at the mayor's face with a marker. He looks distinguished. It's a disgrace.",
-		["mayor", "I can see where it was. It's been wiped off since. It was a very GOOD mustache. It had ENDS."], ["parts", "There's a gap in the parts, at Circuit Barn. \"MARKERS, PERMANENT, BLACK.\" One gone. A dollar left in its place."],
+		["mayor", "I can see where it was. It's been wiped off since. It was a very GOOD mustache. It had ends."], ["parts", "There's a gap in the parts, at Circuit Barn. \"MARKERS, PERMANENT, BLACK.\" One gone. A dollar left in its place."],
 		"He's got a very bare face. He looked cold. I gave him something for his lip."],
 	["bus", "The Bus Was On Time", "The Number 9 was on time on Monday. It's never been on time. Somebody's done something to the clock.",
 		["busstop", "Somebody changed the schedule. Crossed out \"9:00\" and wrote \"WHENEVER HE GETS HERE\". Now he's ALWAYS on time."], ["gassign", "They did the gas station sign too. \"GAS: SOME.\""],
@@ -67,44 +67,44 @@ const CRIMES := [
 		["dinerfridge", "It's alphabetical. APPLES. BACON. CHEESE. There's a section for \"DON'T KNOW\"."], ["jukebox", "They did the jukebox too. It's by MOOD now. There's nine songs under \"SOUP\"."],
 		"I came in for a pickle. I saw the state of the shelves. I don't remember much after that."],
 	["mower", "One Stripe", "Somebody mowed one stripe through every lawn on the street. Just the one. It's very straight.",
-		["mower", "This is it. This is the weapon. It's got everybody's grass in it. It's been in every YARD."], ["gnome0", "And it stops here. Right at the gnomes. It goes around them. In a little loop."],
-		"I wanted to see if I could go the whole way in one line. I could. I turned around at the end, and I looked at it, and I had nobody to TELL."],
+		["mower", "This is it. This is the weapon. It's got everybody's grass in it. It's been in every yard."], ["gnome0", "And it stops here. Right at the gnomes. It goes around them. In a little loop."],
+		"I wanted to see if I could go the whole way in one line. I could. I turned around at the end, and I looked at it, and I had nobody to tell."],
 	["cans", "The Trash Got A Compliment", "Folks are finding notes in their trash. \"NICE BOXES.\" \"GOOD CHOICE OF SOUP.\" It's unsettling.",
 		["normbin", "I've got one. \"THAT'S A LOT OF TENDERS. YOU KEEP GOING.\" ...I'm going to frame it."], ["cooler", "There's a pad behind the cooler at the gas station. Same paper. The top one says \"BE NICE TO WANDA'S COFFEE GROUNDS\"."],
-		"Nobody ever says anything nice to anybody's trash. You do your best with it, all week, and then it's just GONE."],
+		"Nobody ever says anything nice to anybody's trash. You do your best with it, all week, and then it's just gone."],
 	["shed", "The Shed's Got A Doorbell", "Your shed, son. Somebody's put a doorbell on it. It's wired up right and everything.",
-		["shed", "I called it. It went \"ding dong\". It's a SHED. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than MINE."],
+		["shed", "I called it. It went \"ding dong\". It's a shed. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than mine."],
 		"You can't just walk in on a shed. It might be busy."],
 	["tapes", "All The Blank Tapes Are Full", "Kiran sells blank tapes. They're not blank. Somebody's recorded on every one of them. It's humming.",
 		["tapes", "I've got one here. It's humming. It's a tune. It's nearly a tune. It stops, and it says \"no\", and it starts again."], ["arcade", "There's a tape recorder on top of Space Raccoon. It's still running. It's got ME on it now."],
 		"I've had it in my head since 1994. I thought if I got it OUT, one of those tapes could have it instead."],
 	["logs", "Somebody Corrected The Logbook", "Ida's logbook. Somebody's been through it, with a red pen. \"SEE ME.\" \"GOOD.\" \"SPELLING.\"",
-		["idalog", "\"2:14 AM. Light over the Plunkett house.\" And next to that, in red: \"LOVELY. BUT HOW DID IT MAKE YOU FEEL?\""], ["idaboard", "They've graded the board too. It's a B plus. She's LIVID. She thinks it's an A."],
+		["idalog", "\"2:14 AM. Light over the Plunkett house.\" And next to that, in red: \"LOVELY. BUT HOW DID IT MAKE YOU FEEL?\""], ["idaboard", "They've graded the board too. It's a B plus. She's livid. She thinks it's an A."],
 		"It's the best thing anybody's written in this town. It only needed a little encouragement."],
 	["wanted", "He's Got Three Naps Now", "My wanted poster. \"A NAP.\" Well, somebody's gone and brought me some. There was a pillow at the door, and a warm brick.",
-		["wanted", "\"REWARD CLAIMED.\" And a phone number. It goes through to a recording of the ocean."], ["copcoffee", "They've swapped the coffee for warm milk. It's got a saucer on it. To keep it WARM."],
+		["wanted", "\"REWARD CLAIMED.\" And a phone number. It goes through to a recording of the ocean."], ["copcoffee", "They've swapped the coffee for warm milk. It's got a saucer on it. To keep it warm."],
 		"He asked for ONE thing. It's been up on that wall for six years."],
 	["stevepic", "The Picture's Been Straightened", "Steve's got a picture on his wall. It was crooked. Now it isn't. He says he feels \"observed\".",
 		["stevepic", "It's dead level. There's a pencil mark. There's a tiny level taped behind it, with \"JUST CHECKING\"."], ["stevecouch", "They did the couch too. It was facing the wall. He LIKED it facing the wall."],
 		"I saw it through the window. In April. I've been thinking about it ever since."],
-	["town", "Somebody Moved The Town Line", "The sign on the edge of town. It's four inches further out. That's four inches of road we've got to PLOW.",
+	["town", "Somebody Moved The Town Line", "The sign on the edge of town. It's four inches further out. That's four inches of road we've got to plow.",
 		["leaving", "Four inches. There's a flag in it. A very small flag. We've ANNEXED something."], ["pump", "They bought gas. Four inches' worth. The pump's stopped on eleven cents."],
 		"I just thought we could use a little more room."],
 	["tupper", "A Very Good Casserole", "Barb's had a casserole back. She lent it out in 1997. It's still hot. That's not a crime, son, but I'd like it LOOKED at.",
-		["tupper", "It's hers. It's got her name on the bottom. It's got a note: \"SORRY. IT WAS VERY FILLING.\""], ["momcar", "They left it on the hood of her car, first. There's a ring. It's melted a perfect CIRCLE."],
+		["tupper", "It's hers. It's got her name on the bottom. It's got a note: \"SORRY. IT WAS VERY FILLING.\""], ["momcar", "They left it on the hood of her car, first. There's a ring. It's melted a perfect circle."],
 		"I've been meaning to give that back. Every year it got harder. You wouldn't understand. ...You would?"],
 ]
 
 ## Everybody who could have: [what they say, with {at} and {who}; what they say if they were by themselves; what they say when he gets it right; when he gets it wrong]
 const WHO := {
-	"Mom": ["Last night, sweetie? I was at {at}. With {who}. We stayed out till TEN.", "Last night? Just me and my stories, hon. Nobody else. ...Why do you ask?",
-		"Oh, Norbert. I was hoping it'd be you that found out. You've got such a good BRAIN.", "ME, Norbert? I'm your mother. ...I'm not mad. I'm just going to be quiet for a bit."],
-	"Mrs. Hendershot": ["I was at {at}, with {who}. I've got it written down. I've got it written down TWICE.", "I was at home, watching out the window. Who was with me? The WINDOW, Norbert.",
+	"Mom": ["Last night, sweetie? I was at {at}. With {who}. We stayed out till ten.", "Last night? Just me and my stories, hon. Nobody else. ...Why do you ask?",
+		"Oh, Norbert. I was hoping it'd be you that found out. You've got such a good brain.", "ME, Norbert? I'm your mother. ...I'm not mad. I'm just going to be quiet for a bit."],
+	"Mrs. Hendershot": ["I was at {at}, with {who}. I've got it written down. I've got it written down twice.", "I was at home, watching out the window. Who was with me? The WINDOW, Norbert.",
 		"Well. I shall have to report myself. I'll need a fresh page.", "I report things, Norbert. I don't DO them. I shall be reporting this."],
 	"Ms. Quill": ["I was at {at}, Mr. Plunkett, with {who}. We didn't speak. It was perfect.", "I was alone, with a book. I'd rather not say which. It has a man on the cover.",
-		"I see. Yes. I believe the penalty is ten cents a day.", "I'm a librarian, Mr. Plunkett. If I'd done it, you'd never have found the right SECTION."],
+		"I see. Yes. I believe the penalty is ten cents a day.", "I'm a librarian, Mr. Plunkett. If I'd done it, you'd never have found the right section."],
 	"Kiran": ["Oh, man, last night? I was at {at}. With {who}. It got pretty wild. We had two sodas.", "Last night? Nothing. Nobody. I mean, there was nobody there. I was there. I wasn't doing anything.",
-		"Okay. OKAY. It was me. Oh, that feels so good, man. I've been sweating since Tuesday.", "Whoa. Not cool, man. I give you a DISCOUNT."],
+		"Okay. OKAY. It was me. Oh, that feels so good, man. I've been sweating since Tuesday.", "Whoa. Not cool, man. I give you a discount."],
 	"Wanda": ["I was at {at}, hon, with {who}. First night off since the flood.", "Closing up, sugar. All by myself. Just me and the mop, and the mop doesn't talk.",
 		"You got me, sugar. You want it with fries?", "You're lucky you're a regular, hon. That's going on your bill."],
 	"Dot": ["{at}. With {who}. I didn't enjoy it.", "Nowhere. With nobody. It was the best night I've had in years.",
@@ -112,7 +112,7 @@ const WHO := {
 	"Regular Steve": ["I WAS AT {at}. {who} WAS ALSO THERE. WE WERE BOTH AT THE SAME PLACE, LIKE FRIENDS.", "I WAS ALONE, IN MY HOUSE, STANDING UP. IT IS HOW I RELAX.",
 		"IT WAS I. I HAVE NEVER BEEN CAUGHT BEFORE. IS THIS WHAT IT IS LIKE? IT IS WARM.", "I DID NOT DO IT. I AM NOT ANGRY. THIS IS MY FACE FOR WHEN I AM FINE."],
 	"Brad": ["I was at {at}, with {who}. I've got forty minutes of footage. It's mostly my chin.", "I was home. Editing. Alone. There's no footage of that, which IS weird, now that you say it.",
-		"FINE. It was me. Don't put it online. I'LL put it online. ...In a good light.", "Where's your evidence, Norb? Huh? DEBUNKED. ...That actually kind of hurt."],
+		"FINE. It was me. Don't put it online. I'll put it online. ...In a good light.", "Where's your evidence, Norb? Huh? DEBUNKED. ...That actually kind of hurt."],
 	"Gus": ["Was at {at}. {who} was there. Had a pretzel.", "Out in the field. By myself. Forty seven cows'll tell you. ...Forty six.",
 		"Ayup. That was me.", "Nope. ...Had me wondering, though."],
 }
@@ -125,14 +125,14 @@ const MORE := {
 	"Mrs. Hendershot": [["{at}. With {who}. We arrived at ten past. I left first. I like to see who stays.", "I was at {at}, dear, with {who}. I've got a receipt, and I've got a sketch."],
 		["I was at my post, dear. Alone. That's how a post works.", "At home. I saw everybody. Nobody saw me. I can see how that sounds."],
 		["I left you three clues, dear. I thought two was a bit mean.", "I've had that in the logbook since Tuesday. I was waiting for you to ask."],
-		["You'll want to turn back a page, Norbert. And say sorry, while you're there.", "I was watching YOU, dear. That's MY alibi."]],
+		["You'll want to turn back a page, Norbert. And say sorry, while you're there.", "I was watching YOU, dear. That's my alibi."]],
 	"Ms. Quill": [["{at}, with {who}. I can give you the hours, Mr. Plunkett, and the exact shelf.", "I was at {at} with {who}. There was some light conversation. I put a stop to it."],
 		["I was at home, re-reading the ending. One doesn't bring company to an ending.", "By myself, Mr. Plunkett. It was wonderfully quiet. That's all I can prove."],
 		["Correct. You may keep your library card for another month.", "You worked that out from the evidence? In order? ...I've underestimated you."],
 		["I'm afraid you've misfiled me, Mr. Plunkett.", "No. But I did enjoy being suspected. It's been a slow week."]],
 	"Kiran": [["I was at {at}, man. With {who}. We, like, lost track of time? It was eight thirty.", "{at}, dude. With {who}. It was meant to be a quick thing."],
 		["I was home, man. I fell asleep on a keyboard. I've still got the space bar on my face.", "Just me, dude. I was untangling something. I don't want to talk about what."],
-		["How did you KNOW? Was it my face? It's always my face.", "Yeah. That was me. I was going to put it back, and then it got, like, famous."],
+		["How did you know? Was it my face? It's always my face.", "Yeah. That was me. I was going to put it back, and then it got, like, famous."],
 		["No, man. I can't even take a free pen.", "It wasn't me, dude. But now I feel like it was. Is that a thing?"]],
 	"Wanda": [["{at}, sugar. With {who}. I even sat down.", "I was at {at} with {who}, hon. I got as far as taking my apron off."],
 		["I was soaking my feet, sugar. That's not a thing you invite people to.", "Counting the tips, hon. On my own. It didn't take long."],
@@ -148,7 +148,7 @@ const MORE := {
 		["IT WAS NOT I. BUT THANK YOU FOR THINKING OF ME.", "NO. I ONLY DO CRIMES BY ACCIDENT, AND I WRITE THEM DOWN."]],
 	"Brad": [["{at}, with {who}. I'm in the background of, like, nine people's photos.", "I was at {at} with {who}, okay? They didn't ask for a selfie. I offered."],
 		["Home. By myself. Reading comments. Don't make me say which ones.", "Nowhere. I was doing a digital detox. I posted about it."],
-		["Okay, it was me, but you can't prove I was being NICE.", "How'd you... whatever. Lucky guess, Norb. ...It was a really good guess."],
+		["Okay, it was me, but you can't prove I was being nice.", "How'd you... whatever. Lucky guess, Norb. ...It was a really good guess."],
 		["Wow. WOW. I'm going to make a video about this. It's going to be short, because I didn't do it.", "It wasn't me. I'd have put a watermark on it."]],
 	"Gus": [["{at}. With {who}. Didn't say much. Neither did I.", "Went to {at} with {who}. Wore the other overalls."],
 		["Home. Sat on the step till it was dark. Then I sat there in the dark.", "On my own. Fixed a gate. Gate'll tell you."],
@@ -158,24 +158,24 @@ const MORE := {
 const SPOTS := ["the lanes", "the diner", "the duck pond", "Circuit Barn", "the library", "the gas station", "the bus stop", "Spoon Lane, looking at a hole"]
 ## Where they stand when the town's put out without them.
 const STANDS := {"Regular Steve": [47.4, 35.0, 0], "Brad": [96.0, 32.6, 0], "Gus": [94.4, 31.4, 90]}
-const ASKS := ["Where were you last night? And who SAW you?", "Routine questions. Where were you, last night? Roughly? To the MINUTE?", "I'm asking everybody. I'm asking you FIRST. Where were you last night?", "Don't be nervous. I've got a NOTEBOOK. Where were you last night?",
+const ASKS := ["Where were you last night? And who SAW you?", "Routine questions. Where were you, last night? Roughly? To the minute?", "I'm asking everybody. I'm asking you first. Where were you last night?", "Don't be nervous. I've got a notebook. Where were you last night?",
 	"Last night. In your own words. I'll put them in better ones.", "This won't take long. It'll take as long as you were out last night. Where WERE you?", "It's about last night. You don't have to tell me. I'll just write down that you didn't.", "I'm going to say a time, and you say a place. Last night.",
 	"You're not a suspect. Nobody's a suspect. Where were you last night?", "I like to ask it casually. So. Last night, huh?"]
 ## Why somebody who didn't do it hasn't got an alibi either.
 const SECRETS := ["I was at a dance class. I'm the one who holds the coats. Don't tell anybody.", "I was in the car, singing. For two hours. I did the high part.", "I was practicing my signature. In case.",
-	"I went to the drive-in, and I cried at the snack ad.", "I was learning to whistle. I'm nearly there. Don't make me show you.", "I was at home, writing a poem. It's about soup. It isn't FINISHED.",
-	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past.",
+	"I went to the drive-in, and I cried at the snack ad.", "I was learning to whistle. I'm nearly there. Don't make me show you.", "I was at home, writing a poem. It's about soup. It isn't finished.",
+	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so lucky.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past.",
 	"I was getting a haircut. I didn't like it. This is the second one.", "I was at the park. I read to the ducks. We're on chapter four.", "I was lost. I was one street from home. I'd rather it didn't get around.",
-	"I was at the drugstore, reading all the birthday cards. I had something in my eye.", "I was asleep by seven. On a FRIDAY.", "I was driving around with a cake on the seat. I'd put the seat belt on it. I ate it in the end.",
+	"I was at the drugstore, reading all the birthday cards. I had something in my eye.", "I was asleep by seven. On a Friday.", "I was driving around with a cake on the seat. I'd put the seat belt on it. I ate it in the end.",
 	"I was learning to juggle. That's where the eggs went.", "I was calling a radio show. I hung up. I called back to say sorry."]
 ## When it wasn't anybody. [what it was, how he knows, what the Sheriff says]
 const NOBODY := [
-	["THE GOOSE", "Nobody fits. NOBODY. So who's got no shoes, no sleeves, and no friends? ...He's looking right at me. He's not even SORRY.", "I'm not arresting him, son. You arrest him."],
-	["A RACCOON", "Nobody fits. Unless it's two raccoons, on each other's shoulders. In a coat. In CLOGS.", "I had them in here Tuesday. I sold them a raffle ticket."],
-	["THE WIND", "Everybody's telling the truth. All of them. In THIS town. So it was the wind. It was a very PARTICULAR wind.", "Wind. That's just swamp gas with ambition."],
-	["ME", "Nobody fits. Everybody's got an alibi. Everybody but... Where was I, last night? ...I'm in my socks. They're WET.", "You've been sleepwalking, son. You waved."],
-	["COW 47", "It wasn't any of them. It's somebody with four feet, and two pairs of sneakers. ...How'd she do the LACES?", "She's on a farm, son. On the other side of town. ...Mostly."],
-	["A SECOND, SMALLER SHERIFF", "Nobody in this town fits. So it's somebody I haven't met. There's a very small badge here. It's TIN.", "...Don't write that down."],
+	["THE GOOSE", "Nobody fits. NOBODY. So who's got no shoes, no sleeves, and no friends? ...He's looking right at me. He's not even sorry.", "I'm not arresting him, son. You arrest him."],
+	["A RACCOON", "Nobody fits. Unless it's two raccoons, on each other's shoulders. In a coat. In clogs.", "I had them in here Tuesday. I sold them a raffle ticket."],
+	["THE WIND", "Everybody's telling the truth. All of them. In THIS town. So it was the wind. It was a very particular wind.", "Wind. That's just swamp gas with ambition."],
+	["ME", "Nobody fits. Everybody's got an alibi. Everybody but... Where was I, last night? ...I'm in my socks. They're wet.", "You've been sleepwalking, son. You waved."],
+	["COW 47", "It wasn't any of them. It's somebody with four feet, and two pairs of sneakers. ...How'd she do the laces?", "She's on a farm, son. On the other side of town. ...Mostly."],
+	["A SECOND, SMALLER SHERIFF", "Nobody in this town fits. So it's somebody I haven't met. There's a very small badge here. It's tin.", "...Don't write that down."],
 ]
 const NOBODY_FITS := "NONE OF THEM"
 const RANKS := [[0, "Nobody In Particular"], [1, "Deputy's Deputy"], [3, "Petty Officer"], [6, "Inspector Of Small Things"], [10, "Detective, If Anybody Asks"], [15, "The Nose Of Pudding County"], [25, "Chief Inspector Of Everything"], [40, "The Last Word In Petty"]]
@@ -211,12 +211,17 @@ static func crime(id: String) -> Array:
 	return []
 
 
+## Whose it was in the first place. They can be asked, but it's never them: nobody breaks in to clean their own refrigerator.
+const OWN := {"gnome": "Mrs. Hendershot", "flamingo": "Regular Steve", "copies": "Ms. Quill", "milk": "Wanda", "fridge": "Wanda", "tapes": "Kiran", "logs": "Mrs. Hendershot", "stevepic": "Regular Steve", "tupper": "Mom"}
+
+
 ## Deals out a crime. It gives back everything there is to know about it, whoever did it included.
 static func deal(id: String, lv: int, nobody: bool, rng: RandomNumberGenerator) -> Dictionary:
 	var pick := func(l: Array) -> Variant: return l.pop_at(rng.randi() % l.size())
 	var names: Array = WHO.keys()
 	var them: Array = []
 	for i in 3 + lv: them.append(pick.call(names))
+	if them[0] == OWN.get(id, ""): them.append(them.pop_front())
 	var kinds: Array = SIGNS.keys()
 	var a: String = pick.call(kinds)
 	var b: String = pick.call(kinds)
@@ -339,7 +344,7 @@ static func people(p: Place) -> void:
 static func open(s: Story) -> void:
 	var g := s.g
 	if on():
-		g.bark("I've got one out already. \"%s\". One at a time. That's what separates us from the RACCOONS." % crime(G.petty.now.id)[1])
+		g.bark("I've got one out already. \"%s\". One at a time. That's what separates us from the raccoons." % crime(G.petty.now.id)[1])
 		G.follow = "petty"
 		return
 	if not ready() or not s.cases_open():
@@ -347,7 +352,7 @@ static func open(s: Story) -> void:
 		return
 	if not G.petty.has("solved"):
 		await s._case_talk([["Sheriff Buckley", "Not that one, son. That's the swamp gas. You want the one underneath."], ["Norb", "\"PETTY.\""], ["Sheriff Buckley", "It's the ones nobody's got time for. Somebody washed my car. Somebody knitted a scarf for the statue."], ["Norb", "And you want ME to..."],
-			["Sheriff Buckley", "It's not deputy work. There's no badge. There's no pay. I'd just like it to be able to shut."], ["Norb", "..."], ["Norb", "I'll need a NOTEBOOK."],
+			["Sheriff Buckley", "It's not deputy work. There's no badge. There's no pay. I'd just like it to be able to shut."], ["Norb", "..."], ["Norb", "I'll need a notebook."],
 			["Sheriff Buckley", "Look at where it happened. Have a word with folks. See what they've got on them, and who says they were with who. Then come and tell me a name."]])
 		G.petty = {"solved": 0, "gone": 0, "streak": 0, "best": 0, "seen": []}
 	var seen: Array = G.petty.seen
@@ -361,7 +366,7 @@ static func open(s: Story) -> void:
 	var q: Array = l[rng.randi() % l.size()]
 	start(q[0], deal(q[0], level(), solved() >= 3 and rng.randi() % 7 == 0, rng))
 	Sound.play("paper")
-	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT.", "Give me an hour, and a clean pencil.", "I've got a theory already. It's wrong, but it's a START.", "That's how it always begins. Something small, on a Tuesday."][rng.randi() % 8]]])
+	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something enormous. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my hat.", "Give me an hour, and a clean pencil.", "I've got a theory already. It's wrong, but it's a start.", "That's how it always begins. Something small, on a Tuesday."][rng.randi() % 8]]])
 	s.people(G.place)
 	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. Notebook: %s" % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
 	G.save()
@@ -434,7 +439,7 @@ static func _tell(s: Story) -> void:
 	var c: Dictionary = G.petty.now
 	var q := crime(c.id)
 	if not c.found[1] and c.met.is_empty():
-		await s._case_talk([["Sheriff Buckley", "Got a name for me, son?"], ["Norb", "I've got a FEELING."], ["Sheriff Buckley", "Start with where it happened."]])
+		await s._case_talk([["Sheriff Buckley", "Got a name for me, son?"], ["Norb", "I've got a feeling."], ["Sheriff Buckley", "Start with where it happened."]])
 		return
 	g.lock()
 	await s.say("Sheriff Buckley", "Got a name for me, son?")
@@ -459,7 +464,7 @@ static func name_(s: Story, who: String) -> void:
 	var right: bool = who == (c.by if c.by != "" else NOBODY_FITS)
 	if not right:
 		c.wrong = int(c.wrong) + 1
-		if who == NOBODY_FITS: await s._case_talk([["Norb", "It wasn't ANY of them. It was somebody we've never even MET."], ["Sheriff Buckley", "It wasn't, son. It was somebody on that list."]])
+		if who == NOBODY_FITS: await s._case_talk([["Norb", "It wasn't ANY of them. It was somebody we've never even met."], ["Sheriff Buckley", "It wasn't, son. It was somebody on that list."]])
 		else:
 			await s._case_talk([["Norb", "It was %s. I'd stake my HAT on it." % ("my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 3)], [null, "tick"], ["Norb", "..."]])
 			if who not in c.out: c.out.append(who)
@@ -468,7 +473,7 @@ static func name_(s: Story, who: String) -> void:
 			G.save()
 			return
 		var by: String = c.by if c.by != "" else NOBODY[int(c.nobody)][0].capitalize()
-		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard here for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little FACE on it."]])
+		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard here for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little face on it."]])
 		G.petty.gone = int(G.petty.gone) + 1
 		G.petty.streak = 0
 		_close(s)
@@ -478,8 +483,8 @@ static func name_(s: Story, who: String) -> void:
 		var n: Array = NOBODY[int(c.nobody)]
 		await s._case_talk([["Norb", n[1]], ["Norb", "It was %s." % n[0]], ["Sheriff Buckley", n[2]]])
 	else:
-		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 2)], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
-		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ASK."]]
+		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own mother" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 2)], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
+		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ask."]]
 		await s._case_talk(l)
 	await s._case_talk([["Sheriff Buckley", ["Well, that's one less.", "Good work, son. Don't tell anybody I said so.", "I'll have a stern word. ...I'll have a word.", "Huh. I had it down as gas.", "I'll stamp it. I don't get to use the stamp much.", "That's the nicest crime we've had all month.", "Drawer's lighter already. I can feel it.", "I'll let them off with a wave.", "You want the pencil back in the cup, son. ...Thank you.", "I'll tell the mayor. He won't say anything."][solved() % 10]]])
 	var had := rank()

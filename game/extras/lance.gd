@@ -16,11 +16,11 @@ const LOOKS := {
 	"The Announcer": {"skin": "d8a080", "hair": "4a3a30", "hair_style": "short", "top": "2a2a34", "tie": "c83a3a", "legs": "2a2a34", "tall": 1.0},
 	"The Voice": {"skin": "b8a0a8", "hair": "2a2a30", "hair_style": "short", "top": "1e1e28", "coat": "1e1e28", "legs": "1e1e28", "tall": 1.05},
 	"The Judge": {"skin": "e0b090", "hair": "e8e8e4", "hair_style": "long", "dress": "26262e", "tall": 1.06}}
-const MEDALS := {"dl_season": ["A Whole Season", "Twelve parts. I wasn't crying. It was the PICTURE. It's an old television.", "Watch a whole season of Dr. Lance with Mom."],
-	"dl_eye": ["Space Detective", "Eight right in one season. She says it runs in the FAMILY. She didn't say which side.", "Guess how it comes out eight times in one season of Dr. Lance."]}
-const FACTS := ["They're called soap operas because soap paid for them. There's no soap in them, and there's no OPERA. That's two lies in two words.",
-	"The longest story on the AIR went on for seventy two years. Nobody's ever told me how it started.", ["@Mom", "In real life, only one person in a very large number gets amnesia, Mother. On channel six it's TUESDAYS."],
-	"The first TV remote had a wire on it. People kept falling over what was ON."]
+const MEDALS := {"dl_season": ["A Whole Season", "Twelve parts. I wasn't crying. It was the picture. It's an old television.", "Watch a whole season of Dr. Lance with Mom."],
+	"dl_eye": ["Space Detective", "Eight right in one season. She says it runs in the family. She didn't say which side.", "Guess how it comes out eight times in one season of Dr. Lance."]}
+const FACTS := ["They're called soap operas because soap paid for them. There's no soap in them, and there's no opera. That's two lies in two words.",
+	"The longest story on the AIR went on for seventy two years. You'd miss a week, and there'd been a wedding.", ["@Mom", "In real life, only one person in a very large number gets amnesia, Mother. On channel six it's Tuesdays."],
+	"The first TV remote had a wire on it. People kept falling over what was on."]
 const STAKE := 2
 const PASS := 8
 
@@ -31,14 +31,14 @@ const PARTS := [
 		[["Captain Drake", "All RIGHT! It's mine! I've been hopping since Tuesday!"], ["Dr. Lance", "I'll put it back. Which side do you want it?"]]],
 	["THE OTHER SURGEON", [["Nurse Vivian", "There's an impostor, Doctor. They've got your mask on. They've got your coat."], ["Dr. Lance", "Have they got my watch?"], ["Nurse Vivian", "They're operating! And they asked for a \"scalpel, darling\"!"], ["Captain Drake", "That's a bad business, ma'am."], ["The Baroness", "I couldn't say, darling. I've been home all evening."]],
 		"Who's under the mask?", ["The Captain", "ANOTHER leg", "The Baroness"], 2,
-		[["The Baroness", "Very well, darling. It was me. I only wanted to be NEEDED."], ["Nurse Vivian", "You took out his appendix."], ["The Baroness", "He said he wasn't using it."]]],
-	["THE TWO LANCES", [["Dr. Lance", "I'm Lance. I remember it all. My birthday. My first patient. The combination to the safe."], ["Dr. Lance", "No, I'M Lance. ...I think. Is this a hospital?"], ["Nurse Vivian", "There's TWO of them! One's his twin, Vance! But WHICH?"], ["Mom", "They do that with a mirror, sweetie."]],
-		"Which one's the real one?", ["The one who remembers it ALL", "The one who DOESN'T", "The MIRROR"], 1,
-		[["The Voice", "Curse you, brother! How did they KNOW?"], ["Dr. Lance", "Know what?"], ["Nurse Vivian", "That's him."]]],
+		[["The Baroness", "Very well, darling. It was me. I only wanted to be needed."], ["Nurse Vivian", "You took out his appendix."], ["The Baroness", "He said he wasn't using it."]]],
+	["THE TWO LANCES", [["Dr. Lance", "I'm Lance. I remember it all. My birthday. My first patient. The combination to the safe."], ["Dr. Lance", "No, I'M Lance. ...I think. Is this a hospital?"], ["Nurse Vivian", "There's TWO of them! One's his twin, Vance! But which?"], ["Mom", "They do that with a mirror, sweetie."]],
+		"Which one's the real one?", ["The one who remembers it all", "The one who DOESN'T", "The MIRROR"], 1,
+		[["The Voice", "Curse you, brother! How did they know?"], ["Dr. Lance", "Know what?"], ["Nurse Vivian", "That's him."]]],
 	["THE WILL", [["Nurse Vivian", "\"I leave it all to the one who's always been here, and has never once asked me for anything.\""], ["Captain Drake", "That's me! I only asked for the boat!"], ["The Baroness", "I asked for nothing, darling. I asked for it several times."], ["Dr. Lance", "What a nice fern. Has it always been here?"], ["Nurse Vivian", "Always, Doctor."]],
 		"So who gets the money?", ["The FERN", "The Captain", "The Baroness"], 0,
 		[["Nurse Vivian", "It says here... it all goes to the fern."], ["Captain Drake", "It's PLASTIC!"], ["Nurse Vivian", "It still never asked."]]],
-	["THE THIRTEENTH FLOOR", [["Dr. Lance", "The elevator's stopped at thirteen. We've only GOT twelve."], ["Nurse Vivian", "It's so quiet. There's a carpet. There's a little bowl of soaps."], ["The Voice", "Will you be wanting a wake up call?"], ["Dr. Lance", "Why? What HAPPENS?"]],
+	["THE THIRTEENTH FLOOR", [["Dr. Lance", "The elevator's stopped at thirteen. We've only GOT twelve."], ["Nurse Vivian", "It's so quiet. There's a carpet. There's a little bowl of soaps."], ["The Voice", "Will you be wanting a wake up call?"], ["Dr. Lance", "Why? What happens?"]],
 		"What's up on the thirteenth floor?", ["The MOON", "A dungeon", "A hotel"], 2,
 		[["Dr. Lance", "It's a HOTEL! I'd like to check out."], ["Nurse Vivian", "You checked in, Doctor. In March."], ["Dr. Lance", "Was it nice?"]]],
 	["THE SOUP", [["Captain Drake", "Something's wrong with this soup! My mustache has gone STIFF!"], ["Nurse Vivian", "I made it, just like my mother's. I only left it for a moment, with the Doctor."], ["The Baroness", "I never touch soup, darling. It's wet."], ["Dr. Lance", "I helped! It wanted salt. I used the jar with the little skull on it."]],
@@ -51,22 +51,22 @@ const PARTS := [
 		"What's going to wake him up?", ["The TEA CART", "True LOVE", "A BIGGER band"], 0,
 		[["Captain Drake", "...Is that a Danish?"], ["Nurse Vivian", "He's BACK!"], ["The Baroness", "I'm trying not to take it personally."]]],
 	["THE TRIAL", [["The Judge", "Order! Dr. Lance, you're charged with leaving a trumpet in a man."], ["Dr. Lance", "Did it help?"], ["Captain Drake", "He's a good doctor, your honor! He's done this leg THREE times!"], ["The Judge", "SILENCE! You always were Mother's favori... I mean, ORDER!"]],
-		"How's it going to come out?", ["GUILTY", "Not guilty", "That's not a JUDGE. That's the TWIN"], 2,
+		"How's it going to come out?", ["GUILTY", "Not guilty", "That's not a judge. That's the twin"], 2,
 		[["The Voice", "Curse you, brother! You'd have got LIFE!"], ["Dr. Lance", "I've got one, thank you. It's very full."]]],
-	["THE ASTEROID", [["Captain Drake", "It's eleven miles across, and it's heading straight for us!"], ["The Baroness", "I shall pack, darling."], ["Nurse Vivian", "Doctor, listen to it. It goes... thump. Thump. Thump."], ["Dr. Lance", "Poor thing. It's NERVOUS."]],
-		"What do you think it is, hon?", ["A BOMB", "It's a PATIENT", "The fern's come BACK"], 1,
+	["THE ASTEROID", [["Captain Drake", "It's eleven miles across, and it's heading straight for us!"], ["The Baroness", "I shall pack, darling."], ["Nurse Vivian", "Doctor, listen to it. It goes... thump. Thump. Thump."], ["Dr. Lance", "Poor thing. It's nervous."]],
+		"What do you think it is, hon?", ["A BOMB", "It's a PATIENT", "The fern's come back"], 1,
 		[["Nurse Vivian", "It's a boy!"], ["Captain Drake", "It's eleven miles ACROSS!"], ["Nurse Vivian", "It's a big boy."]]],
 	["THE PHOTOGRAPH", [["Dr. Lance", "Nurse. There's a photograph in my coat. There's me. There's a cake. There's a woman, and she's laughing."], ["Nurse Vivian", "..."], ["Dr. Lance", "She looks so happy. I wonder who the lucky fellow is."], ["Nurse Vivian", "You always say that, Doctor. You say it every time you find it."]],
 		"Who's the lady in the picture, Norbert?", ["The Baroness", "It's NURSE VIVIAN", "His MOTHER"], 1,
 		[["Nurse Vivian", "It's me, Lance. We've been married for fourteen years. I took a job here, so that you'd keep on meeting me."], ["Dr. Lance", "...How do you do."], ["Nurse Vivian", "Every day. I don't mind it."]]],
-	["THE LAST ONE", [["Mom", "It's the last one, hon. Get comfortable."], ["Dr. Lance", "Excuse me, Nurse. Have we met?"], ["Nurse Vivian", "Not today."], ["Dr. Lance", "I'd like to. If that's all right."], ["Nurse Vivian", "It's all right."], ["Mom", "..."], ["Norb", "There's something in my EYE."], ["Mom", "It's in both of them, sweetie."]],
+	["THE LAST ONE", [["Mom", "It's the last one, hon. Get comfortable."], ["Dr. Lance", "Excuse me, Nurse. Have we met?"], ["Nurse Vivian", "Not today."], ["Dr. Lance", "I'd like to. If that's all right."], ["Nurse Vivian", "It's all right."], ["Mom", "..."], ["Norb", "There's something in my eye."], ["Mom", "It's in both of them, sweetie."]],
 		"Do you think he'll know her tomorrow?", ["\"NO.\"", "\"YES.\"", "\"It doesn't MATTER.\""], -1,
-		[["The Announcer", "Tonight, on Dr. Lance, Space Surgeon! From the very beginning!"], ["Norb", "They're showing it all AGAIN."], ["Mom", "I know, hon. I've seen this one. So has he."]]]]
+		[["The Announcer", "Tonight, on Dr. Lance, Space Surgeon! From the very beginning!"], ["Norb", "They're showing it all again."], ["Mom", "I know, hon. I've seen this one. So has he."]]]]
 const LAST_WORDS := ["No, I don't suppose he will. She'll be there, though.", "Well, that's nice, hon. I always say yes, too.", "...No. It doesn't, does it."]
 const RIGHT := ["You got it, hon! That's two dollars.", "Well, look at you. That's two dollars.", "I thought so too. I didn't like to say. Two dollars, sweetie."]
 const WRONG := ["Oh, that was a good guess, hon. It wasn't that.", "No, sweetie. It was the way they were standing.", "You were thinking too hard, hon. It's only half an hour."]
-const ENOUGH := ["It's the news now. It's a man, pointing at a cloud.", "It's a show about gravel. It's on its FOURTH season.", "It's the weather. She's already told me the weather.", "It's an ad for a chair. It's making me feel things about a CHAIR.", "There's another one tomorrow. I'm not going to be able to THINK till then."]
-const ALONE := ["It's on, and she's OUT. I'm not watching it without her. We've got an ARRANGEMENT.", "I could watch it now, and act surprised later. ...No. She'd KNOW."]
+const ENOUGH := ["It's the news now. It's a man, pointing at a cloud.", "It's a show about gravel. It's on its FOURTH season.", "It's the weather. She's already told me the weather.", "It's an ad for a chair. It's making me feel things about a chair.", "There's another one tomorrow. I'm not going to be able to THINK till then."]
+const ALONE := ["It's on, and she's out. I'm not watching it without her. We've got an arrangement.", "I could watch it now, and act surprised later. ...No. She'd know."]
 
 
 static func box() -> Dictionary: return Extras.box("lance")

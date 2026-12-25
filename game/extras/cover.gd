@@ -9,22 +9,22 @@ const LOOKS := {
 	"Gate Guard": {"skin": "c89070", "hair": "3a2a20", "beard": "tache", "top": "2e3a50", "legs": "22283a", "badge": true, "belly": 0.7, "hat": "sheriff", "tall": 1.02},
 }
 const CASES := [
-	{"id": "ch8", "from": 7, "needs": ["ch7"], "sticker": "eye", "title": "Chapter Eight: The Cover-Up", "lead": "Rex Verity's going through Lane Thirteen, on live television. I've got one night to make this town look BORING.",
+	{"id": "ch8", "from": 7, "needs": ["ch7"], "sticker": "eye", "title": "Chapter Eight: The Cover-Up", "lead": "Rex Verity's going through Lane Thirteen, on live television. I've got one night to make this town look boring.",
 		"post": ["TOWN \"VERY NORMAL\", SAYS TOWN", "Residents seen being normal from as early as six", "The Post can confirm that nothing happened on Wednesday night. It didn't happen in four different places, and it took until dawn. A man was seen taking down his own posters. He was crying, but in a normal way."],
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've called everybody. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
-		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a plan.", "talk": [["Mom", "I've called everybody. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the Bureau?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the enemy."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
+		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was perfect. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He knew. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "He wanted somebody to wave BACK"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had six dollars, and he dressed it.", ""],
-		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his OWN."], ["Norb", "And there was the man. With the scarf. And a CAMERA. Asking if anybody was there."], ["Norb", "...I'd have waved. I'd have waved with both HANDS."], ["Norb", "Hold on, Zib."]],
+		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his own."], ["Norb", "And there was the man. With the scarf. And a camera. Asking if anybody was there."], ["Norb", "...I'd have waved. I'd have waved with both hands."], ["Norb", "Hold on, Zib."]],
 		"truth": "The whole town told one lie, all night, for me and for Mom. And it worked. And then my best friend got lonely, on camera.", "end": "There's a message on Mom's machine. It's Pam. \"We can't stay for the Tuesday thing. But you can borrow the big lights.\""},
 ]
 const AGENT := "Agent Taupe"
 const GUARDED := "Gate Guard"
 const ROOM := ["A MOP CLOSET", "A ROOM FOR TIRED HUSBANDS", "THE COUNTY'S SMALLEST MUSEUM"]
 const POLES := [[13.4, 36.4], [41.6, 36.6], [61.0, 36.6], [84.6, 36.4], [100.6, 36.6]]
-const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their SLIPPERS.", "\"THEY WALK AMONG US.\" They do. One of them's holding my LADDER.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's very warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
-const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got five more eyes than they SHOULD.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Years of work. I used the GOOD tape.", "cu_pole"]]
+const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their slippers.", "\"THEY WALK AMONG US.\" They do. One of them's holding my ladder.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's very warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
+const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of saucer. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing blinking.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got five more eyes than they should.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Years of work. I used the GOOD tape.", "cu_pole"]]
 const TAPES := ["\"The Brim: A History\", by me. Four hours", "Mom's answering machine, 1994 to now", "Zib opening a box. There's nothing in it"]
 
 
@@ -148,7 +148,7 @@ func _night_lot() -> void:
 func _caught() -> void:
 	await g.wait(0.3)
 	await say(GUARDED, Fresh.of(["Sir. This is a closed set.", "Sir. You had a badge, and then you ran.", "Sir. That's a light stand. You're holding a light stand. I can see you."]))
-	await say("Norb", Fresh.of(["I'm TALENT.", "I'm a CELERY inspector.", "I'm not here. This is a RERUN."]))
+	await say("Norb", Fresh.of(["I'm TALENT.", "I'm a CELERY inspector.", "I'm not here. This is a rerun."]))
 	g.hush()
 	await g.go("lot", "gate" if not G.did("cu_keyed") else "stage")
 	g.ui.fade(0.0, 0.4)
@@ -158,7 +158,7 @@ func _caught() -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "cu_plan", "aside": true, "no_cases": true, "place": "basement", "spot": "room", "turn": 0.0, "hour": 22.0, "title": ["CHAPTER EIGHT", "The Cover-Up"], "goal": "Decide what's behind Lane 13", "sub": "It needs a cover story. It goes on The Board. In PEN.", "at": "cork", "need": ["cu_planned"], "verbs": {"cork": "Make up a lie"},
+	{"id": "cu_plan", "aside": true, "no_cases": true, "place": "basement", "spot": "room", "turn": 0.0, "hour": 22.0, "title": ["CHAPTER EIGHT", "The Cover-Up"], "goal": "Decide what's behind Lane 13", "sub": "It needs a cover story. It goes on The Board. In pen.", "at": "cork", "need": ["cu_planned"], "verbs": {"cork": "Make up a lie"},
 		"cast": func() -> void:
 			if G.place != "basement": return
 			for n: String in g.place.folk.keys(): g.place.drop(n)
@@ -170,19 +170,19 @@ func _steps() -> Array:
 			await g.wait(1.0)
 			await say("Norb", "Everything I've ever told anybody has to be NOT TRUE. By nine o'clock tomorrow.")
 			await say(AGENT, "I've waited my whole career to hear you say that.")
-			await say("Norb", "I'm not one of YOU.")
-			await say(AGENT, "No. You're better. You know where all of it IS.")
+			await say("Norb", "I'm not one of you.")
+			await say(AGENT, "No. You're better. You know where all of it is.")
 			await say("Sheriff Buckley", "We could just tell the fella it's swamp gas.")
 			await say(AGENT, "...I'm so sorry. My dad drove a beige van.")
 			await say("Regular Steve", "I HAVE BROUGHT A LAMP. FOR MORALE.")
-			await say("Zib", "I've never been in a cover-up. Is there a uniform? Can it have a SASH?")
-			await say("Norb", "First thing. When he opens that door, he's got to see SOMETHING. What's behind Lane Thirteen?")
+			await say("Zib", "I've never been in a cover-up. Is there a uniform? Can it have a sash?")
+			await say("Norb", "First thing. When he opens that door, he's got to see something. What's behind Lane Thirteen?")
 			g.hush()
 			g.cam_back()
 			g.loose(),
 		"on": {
 			"@Mom": func() -> void: await talk([["Mom", "There's egg, and there's ham. The ones with no crusts are for the government."]]),
-			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex VERITY? We get him on channel nine. It's all a little late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
+			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex Verity? We get him on channel nine. It's all a little late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I've closed the road. I put my four cones out."]]),
 			"@" + AGENT: func() -> void: await talk([[AGENT, "A good lie is beige, Norbert. Nobody's ever picked up a beige thing to see what's under it."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "IF I AM FOUND OUT, YOU MAY HAVE MY LAMPS."], ["Norb", "You're not going to be found out, Steve."], ["Regular Steve", "YOU MAY HAVE TWO NOW."]]),
@@ -225,14 +225,14 @@ func _steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
-			await say("Norb", "They've still got the tape. The one where I say \"thir\". If there's no \"thir\", there's no THIRTEEN.")
-			await say("Norb", "I go in. I swap it for something nobody'd ever watch. I've brought THREE.")
+			await say("Norb", "They've still got the tape. The one where I say \"thir\". If there's no \"thir\", there's no thirteen.")
+			await say("Norb", "I go in. I swap it for something nobody'd ever watch. I've brought three.")
 			g.hush()
 			g.loose(),
 		"on": {
 			"@" + MIKE: func() -> void:
 				if G.did("cu_keyed"):
-					g.bark("He's smiling. He's got the headphones on. He's listening to the HUM.")
+					g.bark("He's smiling. He's got the headphones on. He's listening to the hum.")
 					return
 				await g.play(CoverGames.play("key"))
 				await talk([[MIKE, "Mmf. ...B flat."], ["Norb", "He's DREAMING in it."], [null, "key"]])
@@ -242,11 +242,11 @@ func _steps() -> Array:
 				g.ui.goal(s.now.goal, s.now.sub),
 			"tv_edit": func() -> void:
 				if not G.did("cu_keyed"):
-					g.bark("It wants a password. It's got a little lock on the screen. Somebody here must have the KEY.")
+					g.bark("It wants a password. It's got a little lock on the screen. Somebody here must have the key.")
 					return
-				await talk([["Norb", "Nine screens. And I'm on all of them. My mouth's open on every ONE."], ["Norb", "There it is. \"THIR (CLEAN)\". He's put a little heart on it. That's CRAFTSMANSHIP."], ["Norb", "What do I leave behind? It's got to be something nobody could sit through."]])
+				await talk([["Norb", "Nine screens. And I'm on all of them. My mouth's open on every one."], ["Norb", "There it is. \"THIR (CLEAN)\". He's put a little heart on it. That's craftsmanship."], ["Norb", "What do I leave behind? It's got to be something nobody could sit through."]])
 				var i := await pick("cu_tape", TAPES)
-				await talk([[null, "clunk"], ["Norb", ["Four hours. I never thought I'd use it as a WEAPON.", "Nine hundred messages. All of them say \"it's only me\".", "He opens it. He says \"oh\". He closes it. It's forty minutes."][i]], ["Norb", "Done. Now I walk out of here like a man with nothing in his COAT."]])
+				await talk([[null, "clunk"], ["Norb", ["Four hours. I never thought I'd use it as a weapon.", "Nine hundred messages. All of them say \"it's only me\".", "He opens it. He says \"oh\". He closes it. It's forty minutes."][i]], ["Norb", "Done. Now I walk out of here like a man with nothing in his coat."]])
 				g.lock()
 				g.guards.clear()
 				s.done("cu_swapped")
@@ -257,31 +257,31 @@ func _steps() -> Array:
 		"cast": _night_lot,
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.6)
-			await talk([["Norb", "There's a gap in the fence, past Rex's. I just walk by. I don't look in. I'm a PROFESSIONAL."]]),
+			await talk([["Norb", "There's a gap in the fence, past Rex's. I just walk by. I don't look in. I'm a professional."]]),
 		"tick": func(_dt: float) -> void:
 			if g.busy == 0 and G.place == "lot" and not G.did("cu_near") and g.norb.position.distance_to(g.place.spots.steps_rex) < 2.6:
 				G.flags["cu_near"] = true
 				_call(),
-		"on": {"@" + MIKE: func() -> void: g.bark("Shh. He's got to the second VERSE.")},
+		"on": {"@" + MIKE: func() -> void: g.bark("Shh. He's got to the second verse.")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
-	{"id": "cu_day", "aside": true, "no_cases": true, "place": "pudding", "spot": "lanes", "turn": 180.0, "hour": 9.0, "title": ["PUDDING LANES, 9 AM.", "Nothing To See Here"], "goal": "Be boring", "sub": "He's by the shoes. Whatever he asks, it's DULL.", "at": "@" + REX, "need": ["cu_dull"],
+	{"id": "cu_day", "aside": true, "no_cases": true, "place": "pudding", "spot": "lanes", "turn": 180.0, "hour": 9.0, "title": ["PUDDING LANES, 9 AM.", "Nothing To See Here"], "goal": "Be boring", "sub": "He's by the shoes. Whatever he asks, it's dull.", "at": "@" + REX, "need": ["cu_dull"],
 		"cast": _morning,
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
-			await say("Norb", "My whole LIFE, I've waited for a camera to come and look at this place. And I hope it falls ASLEEP.")
+			await say("Norb", "My whole LIFE, I've waited for a camera to come and look at this place. And I hope it falls asleep.")
 			await say("Sheriff Buckley", "What a normal morning. I'm having one.")
 			await say("Wanda", "Same as yesterday, Dale. That was normal too.")
-			await say("Norb", "They've been REHEARSING. They're terrible. I love them.")
+			await say("Norb", "They've been rehearsing. They're terrible. I love them.")
 			g.hush()
 			g.loose(),
 		"on": {
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "Swamp gas. ...Sorry. Habit. Nice shoes."]]),
 			"@Wanda": func() -> void: await talk([["Wanda", "I'm bowling, hon. This is me, bowling. Which end do you hold?"]]),
 			"@Mom, bowling": func() -> void: await talk([["Mom, bowling", "Glorna's gone out the back way, with the tray bake. She says break a leg. I said they don't mean it."]]),
-			"@Regular Steve": func() -> void: await talk([["Regular Steve", "\"FINE.\""], ["Norb", "I haven't asked you anything yet."], ["Regular Steve", "\"AND YOURSELF?\""], ["Norb", "You're doing GREAT."]]),
+			"@Regular Steve": func() -> void: await talk([["Regular Steve", "\"FINE.\""], ["Norb", "I haven't asked you anything yet."], ["Regular Steve", "\"AND YOURSELF?\""], ["Norb", "You're doing great."]]),
 			"@" + PAM: func() -> void: await talk([[PAM, "Somebody swapped my tape. I watched all of it. I couldn't stop."], ["Norb", "...Was it good?"], [PAM, "I've had the best sleep of my life."]]),
 			"@" + MIKE: func() -> void: await talk([[MIKE, "I dreamed about a cat. It had sandals on."]]),
 			"@" + REX: _dull},
@@ -301,13 +301,13 @@ func _steps() -> Array:
 func _cork() -> void:
 	if G.did("cu_planned"): return
 	g.lock()
-	await say("Norb", "It's got to be dull. It's got to be so dull that he's sorry he ASKED.")
+	await say("Norb", "It's got to be dull. It's got to be so dull that he's sorry he asked.")
 	g.hush()
 	g.loose()
 	var i := await pick("cu_lane", ["A mop closet. All mops", "A quiet room for tired husbands", "The county's smallest museum"])
-	await talk([["Norb", ["Mops. It's just MOPS. I said it was mops, and it's going to BE mops.", "A quiet room. Where husbands go. Nobody's ever walked in on a sitting husband and wanted to know MORE.", "A museum. A rock. A can. A spoon. It's so sad that you've got to leave a DONATION."][i]],
+	await talk([["Norb", ["Mops. It's just mops. I said it was mops, and it's going to BE mops.", "A quiet room. Where husbands go. Nobody's ever walked in on a sitting husband and wanted to know more.", "A museum. A rock. A can. A spoon. It's so sad that you've got to leave a DONATION."][i]],
 		[AGENT, ["Mops. Oh, that's beautiful. That's textbook.", "...I'd go there. I'd like to go there now.", "A museum of nothing. We tried that in Nebraska. They made it the capital."][i]],
-		["Mom", "I'll bring the %s, hon. I know a man." % ["mops", "chairs", "spoon"][i]], ["Norb", "Everybody know what they're doing?"], ["Sheriff Buckley", "No."], ["Norb", "Then let's GO."]])
+		["Mom", "I'll bring the %s, hon. I know a man." % ["mops", "chairs", "spoon"][i]], ["Norb", "Everybody know what they're doing?"], ["Sheriff Buckley", "No."], ["Norb", "Then let's go."]])
 	s.done("cu_planned")
 
 
@@ -320,8 +320,8 @@ func _jobs() -> Dictionary:
 		"@Kiran": func() -> void: await talk([["Kiran", "I've turned the pigeon off, man. He's just sitting there. It's the most like a pigeon he's ever been."]]),
 		"@Wanda": func() -> void: await talk([["Wanda", "Your friends in the booth have had nine coffees, and they've eaten the cups."]]),
 		"@" + AGENT: func() -> void: await talk([[AGENT, "I've had the road painted a slightly different gray. You didn't notice. Nobody will."]]),
-		"@Vleem 2": func() -> void: await talk([["Vleem 2", "Is this a HOLIDAY? Everybody's up! And there's CARRYING!"]]),
-		"@Vleem 3": func() -> void: await talk([["Vleem 3", "I HAVE ONE EYE. I'M TOLD THAT'S A PROBLEM."], ["Norb", "Wink. Just keep WINKING."]]),
+		"@Vleem 2": func() -> void: await talk([["Vleem 2", "Is this a holiday? Everybody's up! And there's CARRYING!"]]),
+		"@Vleem 3": func() -> void: await talk([["Vleem 3", "I HAVE ONE EYE. I'M TOLD THAT'S A PROBLEM."], ["Norb", "Wink. Just keep winking."]]),
 		"@Regular Steve": _lesson,
 		"@Vleem": _booth,
 		"cu_ship": _hide}
@@ -331,9 +331,9 @@ func _jobs() -> Dictionary:
 
 func _hide() -> void:
 	if G.did("cu_j_ship"):
-		g.bark(["It's a fountain. It's an old one. There's a PLAQUE.", "It's a bouncy castle. Nobody's allowed on it. The COUNTY owns it.", "It's a hat. It's just a big hat. ...I'd wear it."][int(G.choices.get("cu_ship", 0))])
+		g.bark(["It's a fountain. It's an old one. There's a plaque.", "It's a bouncy castle. Nobody's allowed on it. The COUNTY owns it.", "It's a hat. It's just a big hat. ...I'd wear it."][int(G.choices.get("cu_ship", 0))])
 		return
-	await talk([["Norb", "Forty feet of flying saucer. And it's on a YELLOW line."], ["Glorna", "I put my hazards on, dear."], ["Norb", "We can't move it. So we've got to make it into something ELSE. What's round, and big, and nobody'd ask about?"]])
+	await talk([["Norb", "Forty feet of flying saucer. And it's on a YELLOW line."], ["Glorna", "I put my hazards on, dear."], ["Norb", "We can't move it. So we've got to make it into something else. What's round, and big, and nobody'd ask about?"]])
 	var i := await pick("cu_ship", ["A water feature", "A bouncy castle", "The biggest hat in Ohio"])
 	await g.play(CoverGames.play("tied%d" % i))
 	g.lock()
@@ -345,7 +345,7 @@ func _hide() -> void:
 	g.place._mark_paths()
 	await g.ui.fade(0.0, 0.35)
 	g.loose()
-	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a turn?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell EVERYBODY.", "NO. It's got a POINTY bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing SPECIAL."][i]], ["Glorna", "It's a big improvement, dear."]])
+	await talk([["Sheriff Buckley", ["That's lovely. Has that always been there?", "Can I have a turn?", "...I'd salute that."][i]], ["Norb", ["Since 1911, Dale. Tell everybody.", "NO. It's got a pointy bit in the middle.", "It's the best thing I've ever made. And I've got to say it's nothing special."][i]], ["Glorna", "It's a big improvement, dear."]])
 	s.done("cu_j_ship")
 
 
@@ -353,13 +353,13 @@ func _lesson() -> void:
 	if G.did("cu_j_steve"):
 		await talk([["Regular Steve", "\"FINE. AND YOURSELF?\" ...I AM GETTING CHILLS."]])
 		return
-	await talk([["Norb", "Steve. Tomorrow a man's going to talk to you. You've got to answer like a PERSON."], ["Regular Steve", "TEACH ME. YOU ARE A PERSON."], ["Norb", "...I'm the nearest one."], ["Regular Steve", "QUESTION ONE. HE SAYS \"HOW ARE YOU\". WHAT IS THE ANSWER?"]])
+	await talk([["Norb", "Steve. Tomorrow a man's going to talk to you. You've got to answer like a person."], ["Regular Steve", "TEACH ME. YOU ARE A PERSON."], ["Norb", "...I'm the nearest one."], ["Regular Steve", "QUESTION ONE. HE SAYS \"HOW ARE YOU\". WHAT IS THE ANSWER?"]])
 	var a := await pick("cu_q1", ["\"Fine.\"", "\"Compared to WHAT?\"", "\"Well, it started with my knee.\""])
-	await talk([["Norb", ["You say \"fine\".", "You say, \"Compared to WHAT?\"", "You start with the knee. Then the other knee. You go UP."][a]], ["Mrs. Hendershot", "%s It's \"fine\", dears. It's always \"fine\"." % ["He's right." if a == 0 else "No."]],
-		["Regular Steve", "BUT WHAT IF I AM NOT?"], ["Mrs. Hendershot", "Then it's \"can't complain\"."], ["Norb", "WHAT? You can't COMPLAIN? Since WHEN?"], ["Regular Steve", "QUESTION TWO. HE SAYS \"SOME WEATHER WE'RE HAVING\"."]])
+	await talk([["Norb", ["You say \"fine\".", "You say, \"Compared to WHAT?\"", "You start with the knee. Then the other knee. You go up."][a]], ["Mrs. Hendershot", "%s It's \"fine\", dears. It's always \"fine\"." % ["He's right." if a == 0 else "No."]],
+		["Regular Steve", "BUT WHAT IF I AM NOT?"], ["Mrs. Hendershot", "Then it's \"can't complain\"."], ["Norb", "WHAT? You can't complain? Since when?"], ["Regular Steve", "QUESTION TWO. HE SAYS \"SOME WEATHER WE'RE HAVING\"."]])
 	var b := await pick("cu_q2", ["\"Sure is.\"", "\"WHO'S having it?\"", "\"It's made in a building in Dayton.\""])
-	await talk([["Norb", ["\"Sure is.\" And then you both look UP.", "\"WHO'S having it? You? Is it YOURS?\"", "It IS made in a building in Dayton."][b]], ["Mrs. Hendershot", ["That's very good, Norbert.", "It's \"sure is\". And then you look up.", "It's \"sure is\". Nobody wants to hear about Dayton."][b]],
-		["Norb", "...Is THAT how you do it? You just... AGREE with them? And then it's OVER?"], ["Mrs. Hendershot", "That's all it is, dear. That's the whole thing."], ["Norb", "I've been doing it wrong for THIRTY FOUR YEARS."],
+	await talk([["Norb", ["\"Sure is.\" And then you both look up.", "\"WHO'S having it? You? Is it YOURS?\"", "It IS made in a building in Dayton."][b]], ["Mrs. Hendershot", ["That's very good, Norbert.", "It's \"sure is\". And then you look up.", "It's \"sure is\". Nobody wants to hear about Dayton."][b]],
+		["Norb", "...Is THAT how you do it? You just... Agree with them? And then it's over?"], ["Mrs. Hendershot", "That's all it is, dear. That's the whole thing."], ["Norb", "I've been doing it wrong for THIRTY FOUR YEARS."],
 		["Regular Steve", "\"FINE.\" \"SURE IS.\" \"AND YOURSELF.\""], ["Regular Steve", "NORBERT. WE ARE BOTH LEARNING SO MUCH."]])
 	s.done("cu_j_steve")
 
@@ -368,12 +368,12 @@ func _booth() -> void:
 	if G.did("cu_j_wigs"):
 		await talk([["Vleem", "I'm called DEBBIE now!"]])
 		return
-	await talk([["Vleem", "HELLO! We're on a mini break!"], ["Norb", "There's a man coming with a camera. You've all got to look like PEOPLE."], ["Vleem", "Ooh! Which ones?"], ["Norb", "I've got a wig, a mustache, and a box of my dad's coats. Hold STILL."]])
+	await talk([["Vleem", "HELLO! We're on a mini break!"], ["Norb", "There's a man coming with a camera. You've all got to look like people."], ["Vleem", "Ooh! Which ones?"], ["Norb", "I've got a wig, a mustache, and a box of my dad's coats. Hold still."]])
 	var m := CoverGames.play("coats")
 	await g.play(m)
 	G.choices["cu_tops"] = m.o.get("tops", []) # kept, since they go about in them till morning
 	_wigs()
-	await talk([["Vleem", "How do I look?"], ["Norb", "Like my aunt."], ["Vleem", "Is that GOOD?"], ["Norb", "She was in REAL ESTATE."], ["Vleem 3", "I AM A MAN WITH A JOB."], ["Wanda", "Sold him a pension, hon. He's thrilled."]])
+	await talk([["Vleem", "How do I look?"], ["Norb", "Like my aunt."], ["Vleem", "Is that good?"], ["Norb", "She was in REAL ESTATE."], ["Vleem 3", "I AM A MAN WITH A JOB."], ["Wanda", "Sold him a pension, hon. He's thrilled."]])
 	s.done("cu_j_wigs")
 
 
@@ -384,7 +384,7 @@ func _tear(i: int) -> void:
 	g.place.remove("cu_pole%d" % i)
 	var left := range(5).filter(func(k: int) -> bool: return not G.did("cu_p%d" % k)).size()
 	if left == 0:
-		await talk([["Norb", TORN[i]], ["Norb", "That's all of them. The poles look so... WOODEN."], ["Norb", "I put those up in the RAIN. I had a SYSTEM."]])
+		await talk([["Norb", TORN[i]], ["Norb", "That's all of them. The poles look so... WOODEN."], ["Norb", "I put those up in the rain. I had a system."]])
 		s.done("cu_j_poles")
 	else: g.ui.toast("My posters", "%d to go." % left, UI.AMBER)
 
@@ -424,7 +424,7 @@ func _morning() -> void:
 	if G.place != "pudding": return
 	for n: String in g.place.folk.keys(): g.place.drop(n)
 	_ship()
-	if not g.place.things.has("tv_truck"): g.place.put("tv_truck", 66.0, 68.0, 90, {}, Places.u("tv_truck", "The truck", "His face looks tired. It's the same face. It just looks TIRED."))
+	if not g.place.things.has("tv_truck"): g.place.put("tv_truck", 66.0, 68.0, 90, {}, Places.u("tv_truck", "The truck", "His face looks tired. It's the same face. It just looks tired."))
 	var i := int(G.choices.get("cu_lane", 0))
 	if not g.place.things.has("cu_room"):
 		g.place.put(["cu_mops", "cu_husbands", "cu_museum"][i], 78.4, 52.6, 0, {}, Places.u("cu_room", ROOM[i].capitalize(), ["Mops. As far as the eye can see. It can see about six feet.", "Shh. They're sitting.", "\"A ROCK.\" \"A CAN.\" \"A SPOON.\" I nearly cried."][i]))
@@ -441,7 +441,7 @@ func _dull() -> void:
 	await talk([[REX, "Norbert. Big day. I've got a feeling about that door."], [REX, "One or two questions first. For the tape. Seeing as we've LOST the tape."], [PAM, "Rolling."], ["Norb", "(Don't say anything interesting. You've trained your whole life NOT to do this.)"]])
 	var k := await g.play(Bland.new())
 	G.choices["cu_bland"] = k
-	await talk([[REX, "..."], [MIKE, "I've gone cross-eyed."], [REX, "Is that... all of it?" if k > 0.5 else "Did you say \"tentacles\", for a second?"], ["Norb", "That's all of it. It's just a town, Mr. Verity." if k > 0.5 else "\"Festivals\". I said \"festivals\". We've got ONE. It's CORN."], [REX, "I still want to see the door."]])
+	await talk([[REX, "..."], [MIKE, "I've gone cross-eyed."], [REX, "Is that... all of it?" if k > 0.5 else "Did you say \"tentacles\", for a second?"], ["Norb", "That's all of it. It's just a town, Mr. Verity." if k > 0.5 else "\"Festivals\". I said \"festivals\". We've got one. It's corn."], [REX, "I still want to see the door."]])
 	var i := int(G.choices.get("cu_lane", 0))
 	g.lock()
 	await g.ui.fade(1.0, 0.5)
@@ -461,7 +461,7 @@ func _dull() -> void:
 	match i:
 		0:
 			await say(REX, "It's mops.")
-			await say("Norb", "I did SAY.")
+			await say("Norb", "I did say.")
 			await say(PAM, "That's a LOT of mops.")
 			await say("Norb", "It's a big floor.")
 		1:
@@ -480,7 +480,7 @@ func _dull() -> void:
 	await say(REX, "Pack it up, Pam. Cancel tonight.")
 	g.hush()
 	await g.wait(0.8)
-	await say("Norb", "(We did it. We DID it. So why do I feel like I've kicked a DOG?)")
+	await say("Norb", "(We did it. We DID it. So why do I feel like I've kicked a dog?)")
 	g.hush()
 	Sound.play("door")
 	var z := _put("Zib", 78.4, 60.6, 180)

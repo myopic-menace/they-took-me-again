@@ -19,33 +19,33 @@ const SORTS := {
 ## who it's for, what they've written, the two sorts and how they put it, what it's called, then what comes of it:
 ## something to eat in it, something shiny, anything else.
 const ORDERS := [
-	{"id": "gate", "who": "Mrs. Hendershot", "ask": "Somebody's been LEANING on my gate. I don't want it stopped. I want to be TOLD.",
+	{"id": "gate", "who": "Mrs. Hendershot", "ask": "Somebody's been LEANING on my gate. I don't want it stopped. I want to be told.",
 		"a": ["noise", "It ought to make a fuss"], "b": ["stick", "It can't fall off the gate"], "name": "The Gate Alarm",
-		"out": [[["Mrs. Hendershot", "It smells like lunch. There's a squirrel leaning on it now. There's a LINE."], ["Norb", "Is it working?"], ["Mrs. Hendershot", "I haven't been so busy in YEARS."]], [["Mrs. Hendershot", "It's very bright. I went out to see who it was, and it was me."], ["Norb", "Did you report it?"], ["Mrs. Hendershot", "I let myself off with a warning."]], [["Mrs. Hendershot", "It went off at six. It was the milk. It went off at seven. It was the SUN."], ["Mrs. Hendershot", "It's the best thing I own."]]]},
+		"out": [[["Mrs. Hendershot", "It smells like lunch. There's a squirrel leaning on it now. There's a line."], ["Norb", "Is it working?"], ["Mrs. Hendershot", "I haven't been so busy in years."]], [["Mrs. Hendershot", "It's very bright. I went out to see who it was, and it was me."], ["Norb", "Did you report it?"], ["Mrs. Hendershot", "I let myself off with a warning."]], [["Mrs. Hendershot", "It went off at six. It was the milk. It went off at seven. It was the sun."], ["Mrs. Hendershot", "It's the best thing I own."]]]},
 	{"id": "keys", "who": "Sheriff Buckley", "ask": "I keep losing the keys to the truck. Yesterday I lost them while I was driving it.",
 		"a": ["key", "It'd help if it LOOKED like keys"], "b": ["noise", "So they can shout, and I can come and get them"], "name": "Keys That Yell",
-		"out": [[["Sheriff Buckley", "I put them down for a second. A dog's got them. He's driving better than me."], ["Norb", "I may have used a snack."]], [["Sheriff Buckley", "I can see them from across the street, Norbert. Aircraft can see them."], ["Norb", "GOOD. Let them LOOK."]], [["Sheriff Buckley", "They went off in church."], ["Norb", "During the prayer?"], ["Sheriff Buckley", "They got the loudest \"amen\"."]]]},
+		"out": [[["Sheriff Buckley", "I put them down for a second. A dog's got them. He's driving better than me."], ["Norb", "I may have used a snack."]], [["Sheriff Buckley", "I can see them from across the street, Norbert. Aircraft can see them."], ["Norb", "GOOD. Let them look."]], [["Sheriff Buckley", "They went off in church."], ["Norb", "During the prayer?"], ["Sheriff Buckley", "They got the loudest \"amen\"."]]]},
 	{"id": "line", "who": "Wanda", "ask": "Order slips keep blowing off my counter, hon. I made a man a pancake for a table that doesn't exist.",
 		"a": ["long", "I want them all in a row, like washing"], "b": ["stick", "And I want them to STAY there"], "name": "The Order Line",
-		"out": [[["Wanda", "Somebody ate table four's order. Not the food. The SLIP."], ["Norb", "Did they like it?"], ["Wanda", "They tipped."]], [["Wanda", "It's like Christmas in here. A trucker cried. He said it was the glare."]], [["Wanda", "I pulled it, and all of them came down the line at once. I felt like a CONDUCTOR, hon."], ["Wanda", "The pancake man's got a table now. I put his name on it."]]]},
+		"out": [[["Wanda", "Somebody ate table four's order. Not the food. The slip."], ["Norb", "Did they like it?"], ["Wanda", "They tipped."]], [["Wanda", "It's like Christmas in here. A trucker cried. He said it was the glare."]], [["Wanda", "I pulled it, and all of them came down the line at once. I felt like a CONDUCTOR, hon."], ["Wanda", "The pancake man's got a table now. I put his name on it."]]]},
 	{"id": "scope", "who": "Dot", "ask": "I can't see pump four from the register. Something's going ON at pump four.",
 		"a": ["see", "Something to look in, or out of"], "b": ["long", "It's got to get around a corner, hon"], "name": "The Pumpscope",
-		"out": [[["Dot", "I looked down it, and there was a pickle looking back."], ["Norb", "That's a feature."]], [["Dot", "Well, I can see pump four. I can see pump four, and I can see Nebraska."]], [["Dot", "You'll never guess what's going on at pump four."], ["Norb", "WHAT? What IS it?"], ["Dot", "Nothing, hon. All day. It's so RESTFUL."]]]},
+		"out": [[["Dot", "I looked down it, and there was a pickle looking back."], ["Norb", "That's a feature."]], [["Dot", "Well, I can see pump four. I can see pump four, and I can see Nebraska."]], [["Dot", "You'll never guess what's going on at pump four."], ["Norb", "WHAT? What is it?"], ["Dot", "Nothing, hon. All day. It's so restful."]]]},
 	{"id": "shh", "who": "Ms. Quill", "ask": "I would like something that says \"shh\", so that I don't have to. My shh is tired, Mr. Plunkett.",
 		"a": ["paper", "One should be able to read it"], "b": ["light", "Even with the lights off"], "name": "The Shh",
-		"out": [[["Ms. Quill", "It's effective. They come in, they see it, and they get hungry, and they leave."], ["Ms. Quill", "It has never been so quiet. I'm conflicted."]], [["Ms. Quill", "It is the loudest silence I've ever seen."], ["Norb", "Thank you."], ["Ms. Quill", "It was an observation."]], [["Ms. Quill", "It shushed ME. I was turning a page."], ["Norb", "What did you do?"], ["Ms. Quill", "I apologized to it. It had a point."]]]},
+		"out": [[["Ms. Quill", "It's effective. They come in, they see it, and they get hungry, and they leave."], ["Ms. Quill", "It has never been so quiet. I'm conflicted."]], [["Ms. Quill", "It is the loudest silence I've ever seen."], ["Norb", "Thank you."], ["Ms. Quill", "It was an observation."]], [["Ms. Quill", "It shushed me. I was turning a page."], ["Norb", "What did you do?"], ["Ms. Quill", "I apologized to it. It had a point."]]]},
 	{"id": "cow", "who": "Gus", "ask": "Got one cow the same color as the night. Keep walking into her. She's too polite to say.",
 		"a": ["light", "She wants a bit of a glow"], "b": ["soft", "Nothing that'll scratch. She's sensitive"], "name": "The Cow Light",
-		"out": [[["Gus", "She ate it."], ["Norb", "Oh. Sorry, Gus."], ["Gus", "No, it still WORKS. You can see it going around."]], [["Gus", "Plane came down low last night. Had a look at her. Tipped its wing."], ["Norb", "That wasn't a PLANE, Gus."]], [["Gus", "The rest of them follow her about now. She's never had friends before. She's had a bell. It's not the same."]]]},
+		"out": [[["Gus", "She ate it."], ["Norb", "Oh. Sorry, Gus."], ["Gus", "No, it still works. You can see it going around."]], [["Gus", "Plane came down low last night. Had a look at her. Tipped its wing."], ["Norb", "That wasn't a PLANE, Gus."]], [["Gus", "The rest of them follow her about now. She's never had friends before. She's had a bell. It's not the same."]]]},
 	{"id": "side", "who": "Brad", "ask": "Bro. I need a camera that only gets my GOOD side. And it's gotta go off when I'm not ready, so it looks natural.",
 		"a": ["see", "It's gotta SEE me, bro"], "b": ["time", "And it's gotta know WHEN"], "name": "The Good Side",
-		"out": [[["Brad", "It took one of my sandwich. It got two thousand likes. I've never got two thousand likes."], ["Norb", "It's got your good side."], ["Brad", "...Bro. It was a really good SIDE."]], [["Brad", "It's all flash, bro. I'm just a hat and some teeth."], ["Norb", "That's how most people SEE you."]], [["Brad", "It went off when I was feeding a duck. I didn't even know. I look, like... nice."], ["Brad", "Don't tell anyone about the duck."]]]},
+		"out": [[["Brad", "It took one of my sandwich. It got two thousand likes. I've never got two thousand likes."], ["Norb", "It's got your good side."], ["Brad", "...Bro. It was a really good side."]], [["Brad", "It's all flash, bro. I'm just a hat and some teeth."], ["Norb", "That's how most people SEE you."]], [["Brad", "It went off when I was feeding a duck. I didn't even know. I look, like... nice."], ["Brad", "Don't tell anyone about the duck."]]]},
 	{"id": "hat", "who": "Regular Steve", "ask": "I WOULD LIKE A HAT THAT IS ALSO COMPANY.",
 		"a": ["soft", "IT SHOULD BE GENTLE WITH MY TOP"], "b": ["noise", "IT SHOULD JOIN IN"], "name": "A Hat That's Company",
 		"out": [[["Regular Steve", "IT IS WARM AND IT SMELLS LIKE SUPPER. A CAT HAS MOVED IN. I DID NOT ASK HIM TO. I DID NOT ASK HIM TO LEAVE."]], [["Regular Steve", "I SAW MYSELF IN IT. I SAID \"HELLO\". I LOOKED PLEASED TO SEE ME."]], [["Regular Steve", "I TOLD IT A JOKE. IT WAITED. THEN IT WENT \"DING\"."], ["Norb", "What was the joke?"], ["Regular Steve", "IT WAS THE WORD \"KNEES\"."]]]},
 	{"id": "soup", "who": "Gary", "ask": "MY SOUP GOES COLD BETWEEN ROUNDS. I'VE TRIED WALKING FASTER. I'M NOT ALLOWED TO RUN. IT'S MY OWN RULE.",
 		"a": ["soft", "SOMETHING TO WRAP IT UP IN"], "b": ["light", "SOMETHING WITH A BIT OF FIRE IN IT"], "name": "The Soup Coat",
-		"out": [[["Gary", "THERE WAS A SECOND SOUP IN IT."], ["Norb", "That's the sauce. It leaks."], ["Gary", "DON'T FIX IT."]], [["Gary", "I CAN SEE IT FROM THE OTHER END OF THE MALL. IT'S LIKE COMING HOME."]], [["Gary", "It was hot. At FOUR. I sat down. I had it with a spoon, like a man in a house."], ["Norb", "You're not shouting."], ["Gary", "I'm FULL."]]]},
+		"out": [[["Gary", "THERE WAS A SECOND SOUP IN IT."], ["Norb", "That's the sauce. It leaks."], ["Gary", "DON'T FIX IT."]], [["Gary", "I CAN SEE IT FROM THE OTHER END OF THE MALL. IT'S LIKE COMING HOME."]], [["Gary", "It was hot. At four. I sat down. I had it with a spoon, like a man in a house."], ["Norb", "You're not shouting."], ["Gary", "I'm full."]]]},
 	{"id": "ate", "who": "Mom", "ask": "Sweetie, you left your clipboard open, so I'll put mine on here too. I'd like something that tells me you've eaten. When I'm at work. That's all.",
 		"a": ["time", "It should know when it's suppertime"], "b": ["stick", "It can go on the fridge"], "name": "The Supper Clock",
 		"out": [[["Mom", "It rang at six, and there was a snack IN it."], ["Norb", "That's so it never goes off with nobody having eaten."], ["Mom", "You've made a clock that eats FOR you. ...It's still very sweet."]], [["Mom", "I looked at it from work. I mean, I thought about it. I could see it shining."], ["Norb", "I ate, Mom. It was beans."], ["Mom", "I know, honey. It TOLD me."]], [["Mom", "It rang, and I thought, he's sitting down now. And I sat down, too. On a box, at the back."], ["Mom", "So we had supper."]]]}]
@@ -95,7 +95,7 @@ static func set_up(p: Place) -> void:
 		if not p.things.has("ws_spike"): p.put("ws_spike", 11.4, 1.5, 0, {}, {"id": "ws_spike", "name": "Orders", "free": true, "y": 0.93, "reach": 1.5})
 		if at("orders") == 0:
 			Workshop.put("orders")
-			Pace.later("There's a spike on Dad's bench", "There's slips on it. It's people. They want things BUILT.", UI.AMBER)
+			Pace.later("There's a spike on Dad's bench", "There's slips on it. It's people. They want things built.", UI.AMBER)
 		if given() == ORDERS.size() and not p.things.has("ws_sign"): p.put("ws_sign", 12.4, 1.06, 0, {}, {"id": "ws_sign", "name": "A sign", "free": true, "reach": 1.9})
 	for i in ORDERS.size():
 		var q: Dictionary = ORDERS[i]
@@ -118,7 +118,7 @@ static func deliver(s: Story, who: String) -> bool:
 	var q := waiting(who)
 	if q.is_empty() or not Workshop.ready(s): return false
 	var m := at("built_" + q.id)
-	await Workshop.say(s, [["Norb", "Delivery. It's %s. Sign HERE." % q.name], ["Norb", ["", "There's a snack in it. That's structural.", "It's shiny. That's so it knows it's SPECIAL.", "It runs on something I found in a drawer. Don't ask WHOSE."][m]]] + q.out[m - 1])
+	await Workshop.say(s, [["Norb", "Delivery. It's %s. Sign here." % q.name], ["Norb", ["", "There's a snack in it. That's structural.", "It's shiny. That's so it knows it's special.", "It runs on something I found in a drawer. Don't ask whose."][m]]] + q.out[m - 1])
 	Workshop.put("given_" + q.id)
 	G.points += 4
 	G.cred += 1
@@ -133,11 +133,11 @@ static func spike(s: Story) -> void:
 	var g := s.g
 	if slips().is_empty():
 		var left := ORDERS.filter(func(q: Dictionary) -> bool: return at("given_" + q.id) == 0)
-		g.bark("There's nothing on the spike. I'm all caught UP." if left.is_empty() else "They're all built. I've still got to take %s to %s." % [left[0].name, left[0].who])
+		g.bark("There's nothing on the spike. I'm all caught up." if left.is_empty() else "They're all built. I've still got to take %s to %s." % [left[0].name, left[0].who])
 		return
 	if at("spiked") == 0:
 		Workshop.put("spiked")
-		await Workshop.say(s, [["Norb", "It's orders. Actual ORDERS. For ME. From people who've MET me."], ["Norb", "They say what they need two of the parts to do. The third one's mine to pick. Dad always put one thing in that was just for him."]])
+		await Workshop.say(s, [["Norb", "It's orders. Actual orders. For me. From people who've MET me."], ["Norb", "They say what they need two of the parts to do. The third one's mine to pick. Dad always put one thing in that was just for him."]])
 	var m := Bench.new({"slips": slips()})
 	await g.play(m)
 	if m.made.is_empty(): return

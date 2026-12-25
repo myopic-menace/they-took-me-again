@@ -10,35 +10,35 @@ const ROOM := "lk_room"
 const NAMES := {"Tasha": "b8e0a8"}
 const LOOKS := {"Tasha": {"skin": "c89070", "hair": "3aa0a8", "hair_style": "bun", "top": "2a2a30", "print": "ffd83a", "legs": "3a3a48", "lanyard": "ffd83a", "badge": true, "tall": 0.96}}
 const PLACES := {ROOM: {"door": "door", "zoom": 9.5, "clock": "TIME DOESN'T EXIST IN HERE", "notes": [[9.5, 13, "The door"], [9.5, 3, "The puzzles"]]}}
-const MEDALS := {"lk_all": ["Unlockable", "They've tried five rooms on me. FIVE.", "Get out of every room at Locked In."], "lk_fast": ["Under The Door", "She hadn't finished sitting DOWN.", "Get out of a room at Locked In with more than half the clock left."]}
+const MEDALS := {"lk_all": ["Unlockable", "They've tried five rooms on me. FIVE.", "Get out of every room at Locked In."], "lk_fast": ["Under The Door", "She hadn't finished sitting down.", "Get out of a room at Locked In with more than half the clock left."]}
 const CASES := [
 	{"id": "lockedroom", "from": 2, "needs": ["concon"], "sticker": "eye", "post": ["MEN LOCKED IN ROOM, PAID TO BE", "Business \"doing very well\"", "A unit at the strip mall is charging residents eleven dollars each to be shut inside it. \"They thank me,\" said the manager, 19. Police looked into it for an hour, and have asked if they can go again on Sunday."], "title": "Locked In", "lead": "There's a place at the strip mall that LOCKS PEOPLE IN A ROOM. They've got a sign. They've got a LOYALTY CARD.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's found something on the bulletin board. She's got her encouraging face on.", "talk": [["Mom", "It's called an escape room, honey. They shut you in, and you've got to work out how to leave."], ["Norb", "I've been TRAINING for this."], ["Mom", "I thought that. I thought, nobody's spent longer in one room."], ["Norb", "And who RUNS it? Who's got the KEY?"], ["Mom", "A girl called Tasha. I put you down for four o'clock."], ["Norb", "I'll need a TEAM."], ["Mom", "I called around. That nice Trent's coming. And your friend who shouts."]], "story": "lk_in"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's found something on the bulletin board. She's got her encouraging face on.", "talk": [["Mom", "It's called an escape room, honey. They shut you in, and you've got to work out how to leave."], ["Norb", "I've been TRAINING for this."], ["Mom", "I thought that. I thought, nobody's spent longer in one room."], ["Norb", "And who RUNS it? Who's got the key?"], ["Mom", "A girl called Tasha. I put you down for four o'clock."], ["Norb", "I'll need a team."], ["Mom", "I called around. That nice Trent's coming. And your friend who shouts."]], "story": "lk_in"}],
 		"at": "cork", "place": "basement", "hint": "It goes on The Board. That's the corkboard in the basement, by the stairs.", "talk": [["Norb", "Four puzzles, four numbers, one door. And a clock. And Trent."], ["Norb", "So who had us locked in there?"]],
 		"q": ["Tasha. For ELEVEN DOLLARS", "Whoever makes the little keypads", "Nobody. It wasn't locked"], "right": 2,
-		"wrong": ["She was on her phone the whole time. She didn't know which room we were IN.", "They're nine dollars, in a pack of six. I looked them up. It's not a big enough GANG.", ""],
-		"after": [["Norb", "It opens in. It says PULL. It's in quite big letters."], ["Norb", "I looked behind four paintings. I moved a GLOBE. And nobody tried the handle."], ["Norb", "..."], ["Norb", "There's a door at the top of my stairs. I've always said it sticks."]],
-		"truth": "It's never locked. It's against the fire code. You can walk out of any room you like, any time. It's just that nobody tells you, because they think you KNOW.", "end": "It was a shoe store, before. There's a bench in the back room with something scratched under it. \"N.P. 1991. STILL WAITING FOR MOM. FOUND THE EXIT. STAYED ANYWAY.\""},
+		"wrong": ["She was on her phone the whole time. She didn't know which room we were in.", "They're nine dollars, in a pack of six. I looked them up. It's not a big enough gang.", ""],
+		"after": [["Norb", "It opens in. It says pull. It's in quite big letters."], ["Norb", "I looked behind four paintings. I moved a globe. And nobody tried the handle."], ["Norb", "..."], ["Norb", "There's a door at the top of my stairs. I've always said it sticks."]],
+		"truth": "It's never locked. It's against the fire code. You can walk out of any room you like, any time. It's just that nobody tells you, because they think you know.", "end": "It was a shoe store, before. There's a bench in the back room with something scratched under it. \"N.P. 1991. STILL WAITING FOR MOM. FOUND THE EXIT. STAYED ANYWAY.\""},
 ]
 const COLORS := [["RED", "ff6a5a"], ["BLUE", "6ab0ff"], ["GREEN", "7ad88a"], ["YELLOW", "ffd84a"]]
 ## Each room: what it's called, the walls and the floor, what Tasha says, and six things to look in: [name, prop, what he says].
 const THEMES := {
 	"study": {"name": "The Professor's Study", "wall": "5a3a32", "floor": "6a4630", "pat": 1, "lamp": "ffd8a0", "says": "Okay so there's a professor, and he's dead or whatever.",
-		"things": [["The fireplace", "hearth", "It's a television. It's a television of a FIRE."], ["The professor's chair", "armchair", "It's still warm. That was me. I sat in it a minute ago."], ["A suitcase", "suitcase", "One sock, and a second suitcase."], ["The coat rack", "coatrack", "I've checked the pockets. I've found a coupon. It's REAL."], ["The professor's plant", "deadplant", "It's dead too. They were CLOSE."], ["A globe", "globe", "I spun it. It's got Ohio. Somebody's put a QUESTION MARK on it."]]},
+		"things": [["The fireplace", "hearth", "It's a television. It's a television of a fire."], ["The professor's chair", "armchair", "It's still warm. That was me. I sat in it a minute ago."], ["A suitcase", "suitcase", "One sock, and a second suitcase."], ["The coat rack", "coatrack", "I've checked the pockets. I've found a coupon. It's real."], ["The professor's plant", "deadplant", "It's dead too. They were close."], ["A globe", "globe", "I spun it. It's got Ohio. Somebody's put a QUESTION MARK on it."]]},
 	"sub": {"name": "The Submarine", "wall": "3a5a5a", "floor": "4a5458", "pat": 7, "lamp": "a0f0d8", "says": "You're on a submarine. It's sinking. Don't lean on the fish tank.",
-		"things": [["The sink", "sink", "Of course it's got a sink. It's a SINKING submarine."], ["A bunk", "bunk", "It's made. A real submarine man never makes his BUNK."], ["The boiler", "boiler", "It says \"HOT\". It's a sticker. It's a cold boiler with a LIE on it."], ["A locker", "locker", "There's a mop in it. He's the captain. I've SALUTED."], ["The radio", "radio", "\"MAYDAY.\" Then an ad for mattresses."], ["The periscope", "scope", "I can see the parking lot. I can see KIRAN. He's waving."]]},
+		"things": [["The sink", "sink", "Of course it's got a sink. It's a SINKING submarine."], ["A bunk", "bunk", "It's made. A real submarine man never makes his bunk."], ["The boiler", "boiler", "It says \"HOT\". It's a sticker. It's a cold boiler with a LIE on it."], ["A locker", "locker", "There's a mop in it. He's the captain. I've saluted."], ["The radio", "radio", "\"MAYDAY.\" Then an ad for mattresses."], ["The periscope", "scope", "I can see the parking lot. I can see Kiran. He's waving."]]},
 	"saucer": {"name": "Alien Abduction", "wall": "4a3a6a", "floor": "3a3a4a", "pat": 8, "lamp": "b8a0ff", "says": "You've been abducted by aliens. Somebody always cries at this one.",
-		"things": [["The control panel", "console", "The buttons are on the wrong SIDE. I'm going to leave a note."], ["A tube", "tubepod", "They've put a mannequin in it. He's got a better coat than me."], ["A bit of the Moon", "crater", "It's papier mache. It's the sports pages. The Moon's made of BASEBALL."], ["A cow", "cowpod", "They got the cow RIGHT. Everybody forgets the cow."], ["A very big mushroom", "mushroom", "It's a beach umbrella. They've got the texture RIGHT, though."], ["Something growing", "alienplant", "It's a fern. It's a fern with a ping pong ball on it."]]},
+		"things": [["The control panel", "console", "The buttons are on the wrong side. I'm going to leave a note."], ["A tube", "tubepod", "They've put a mannequin in it. He's got a better coat than me."], ["A bit of the Moon", "crater", "It's papier mache. It's the sports pages. The Moon's made of baseball."], ["A cow", "cowpod", "They got the cow right. Everybody forgets the cow."], ["A very big mushroom", "mushroom", "It's a beach umbrella. They've got the texture RIGHT, though."], ["Something growing", "alienplant", "It's a fern. It's a fern with a ping pong ball on it."]]},
 	"tomb": {"name": "The Pharaoh's Tomb", "wall": "b8935a", "floor": "c8a86a", "pat": 13, "lamp": "ffc870", "says": "It's a tomb. There's a curse. It's mostly that the A/C's broken.",
-		"things": [["The Pharaoh", "coffin", "He's got sneakers on. They buried them with what they LOVED."], ["A statue", "statue", "It's the mayor. They've put a towel on his head."], ["A pile of treasure", "shinypile", "It's chocolate. It's OLD chocolate. ...It's all right."], ["A sack", "sack", "Sand. In case they run out of sand."], ["A ladder", "ladder", "It's just been left here. Or HAS it. No, it has."], ["Somebody who didn't get out", "skeleton", "He's holding a loyalty card. He was one stamp OFF."]]},
+		"things": [["The Pharaoh", "coffin", "He's got sneakers on. They buried them with what they loved."], ["A statue", "statue", "It's the mayor. They've put a towel on his head."], ["A pile of treasure", "shinypile", "It's chocolate. It's OLD chocolate. ...It's all right."], ["A sack", "sack", "Sand. In case they run out of sand."], ["A ladder", "ladder", "It's just been left here. Or HAS it. No, it has."], ["Somebody who didn't get out", "skeleton", "He's holding a loyalty card. He was one stamp off."]]},
 	"base": {"name": "The Basement", "wall": "6a6258", "floor": "7a7268", "pat": 0, "lamp": "ffe0a8", "says": "This one's new. It's like, some guy's basement? He never leaves. It's really sad.",
-		"things": [["A couch", "couch", "It's got a dent in it. It's not MY dent. It's a professional's."], ["A pile of pizza boxes", "pizza", "They're in the wrong order. You do it by CRUST."], ["A small fridge", "minifridge", "There's one soda and a hat. That's... all right. That's accurate."], ["The laundry", "laundry", "They've folded it. You can tell they've never BEEN in one."], ["A television", "tv", "It's playing static. Who told them about the STATIC?"], ["A beanbag", "beanbag", "I sat in it. I nearly stayed. That's how they GET you."]]}}
+		"things": [["A couch", "couch", "It's got a dent in it. It's not MY dent. It's a professional's."], ["A pile of pizza boxes", "pizza", "They're in the wrong order. You do it by crust."], ["A small fridge", "minifridge", "There's one soda and a hat. That's... all right. That's accurate."], ["The laundry", "laundry", "They've folded it. You can tell they've never BEEN in one."], ["A television", "tv", "It's playing static. Who told them about the static?"], ["A beanbag", "beanbag", "I sat in it. I nearly stayed. That's how they GET you."]]}}
 const THING_AT := [[4.6, 8.0, 90], [4.8, 11.4, 90], [14.4, 6.4, 270], [14.2, 10.8, 270], [7.4, 9.8, 160], [11.8, 8.6, 200]]
 const PUZZLE_AT := [4.9, 8.0, 11.1, 14.2]
 ## Who comes in with him, and what they're good for.
 const MATES := {
-	"Trent": "Trent. He's always got an ANSWER",
+	"Trent": "Trent. He's always got an answer",
 	"Regular Steve": "Steve. He can see in things",
 	"Linda": "Linda. She's got a thermos",
 	"Kiran": "Kiran. He fixes stuff"}
@@ -177,7 +177,7 @@ static func use(st: Story, id: String) -> bool:
 	if live.is_empty():
 		if id == "lk_door" and not G.step_id.begins_with("lk_"): await st._travel("pudding", "circuit")
 		elif id == "lk_door": c.g.bark("Not yet. I've paid ELEVEN DOLLARS. Mom has.")
-		else: c.g.bark(Fresh.of(["Tasha says not to touch it till the clock's going.", "It's between professors.", "I'm not LOOKING. I'm warming my eyes up."]))
+		else: c.g.bark(Fresh.of(["Tasha says not to touch it till the clock's going.", "It's between professors.", "I'm not looking. I'm warming my eyes up."]))
 		return true
 	if _over: return true
 	if id == "lk_door": await c._door()
@@ -234,7 +234,7 @@ static func tick(g: Game, dt: float) -> void:
 func _thing(i: int) -> void:
 	var q: Array = theme().things[i]
 	if live.seen[i]:
-		g.bark("I've been through that. I put it back NEATER.")
+		g.bark("I've been through that. I put it back neater.")
 		return
 	live.seen[i] = true
 	spend(3.0)
@@ -245,12 +245,12 @@ func _thing(i: int) -> void:
 		return
 	if h == 9:
 		live.note = true
-		await talk([["Norb", q[2]], ["Norb", "Hang on. There's a NOTE. It's the ORDER."]])
+		await talk([["Norb", q[2]], ["Norb", "Hang on. There's a note. It's the order."]])
 		g.ui.toast("The order", ", ".join(live.order.map(func(c: int) -> String: return COLORS[c][0])), UI.GREEN)
 		return
 	live.cards[h] = true
-	await talk([["Norb", q[2]], ["Norb", "And there's a CARD."]])
-	g.ui.toast("A card: %s" % LockGames.SORTS[live.ps[h].sort][0], live.ps[h].card if live.ps[h].sort != "safe" else "Three little pictures. It'll be for the SAFE.", UI.GREEN)
+	await talk([["Norb", q[2]], ["Norb", "And there's a card."]])
+	g.ui.toast("A card: %s" % LockGames.SORTS[live.ps[h].sort][0], live.ps[h].card if live.ps[h].sort != "safe" else "Three little pictures. It'll be for the safe.", UI.GREEN)
 
 
 func _puzzle(i: int) -> void:
@@ -272,7 +272,7 @@ func _solve(i: int) -> void:
 	p.done = true
 	Sound.play("win")
 	var n: int = live.ps.filter(func(q: Dictionary) -> bool: return q.done).size()
-	g.ui.toast("%s is %d" % [COLORS[p.col][0], p.digit], "%d of 4.%s" % [n, "" if n < 4 else " That's all of them. The KEYPAD." if live.note else " That's all of them. But in what ORDER?"], Color(COLORS[p.col][1]))
+	g.ui.toast("%s is %d" % [COLORS[p.col][0], p.digit], "%d of 4.%s" % [n, "" if n < 4 else " That's all of them. The keypad." if live.note else " That's all of them. But in what order?"], Color(COLORS[p.col][1]))
 
 
 func _pad() -> void:
@@ -283,7 +283,7 @@ func _pad() -> void:
 ## Nobody ever does. It says so on the back, in the fire code.
 func _door() -> void:
 	live.said["door"] = int(live.said.get("door", 0)) + 1
-	await talk([["Norb", ["I PUSHED it. It's solid. It's a very good door.", "I've pushed it again. I did it with my SHOULDER.", "It's locked. I can tell. I've known a lot of doors."][mini(int(live.said.door) - 1, 2)]]])
+	await talk([["Norb", ["I PUSHED it. It's solid. It's a very good door.", "I've pushed it again. I did it with my shoulder.", "It's locked. I can tell. I've known a lot of doors."][mini(int(live.said.door) - 1, 2)]]])
 
 
 func _mate(who: String) -> void:
@@ -294,8 +294,8 @@ func _mate(who: String) -> void:
 			if t == 0:
 				live.told = 1
 				live.left = float(live.left) + 60.0
-				await talk([["Linda", "Sit down a second, sweetheart. Have some soup."], ["Norb", "There's no TIME."], ["Linda", "There's always time for soup. I talked to the girl."]])
-				g.ui.toast("One more minute", "Linda's talked to her. Nobody says no to LINDA.", UI.GREEN)
+				await talk([["Linda", "Sit down a second, sweetheart. Have some soup."], ["Norb", "There's no time."], ["Linda", "There's always time for soup. I talked to the girl."]])
+				g.ui.toast("One more minute", "Linda's talked to her. Nobody says no to Linda.", UI.GREEN)
 			else: await talk([[["Linda", "I've been in here since before the professor."]], [["Linda", "You're doing fine. You're turning a little pink."]], [["Linda", "I'd try the ones that aren't done, sweetheart."]]][t % 3])
 		"Kiran":
 			if t == 0 and not left.is_empty():
@@ -339,12 +339,12 @@ func _end(won: bool) -> void:
 		var was := best(th)
 		b["best"][th] = maxi(was, left)
 		if left > float(live.full) / 2.0: b["fast"] = true
-		g.ui.toast("OUT, with %s left" % clock(), "A record. I want it on the DOOR." if left > was else "Best: %d:%02d left." % [was / 60, was % 60], UI.GREEN)
+		g.ui.toast("OUT, with %s left" % clock(), "A record. I want it on the door." if left > was else "Best: %d:%02d left." % [was / 60, was % 60], UI.GREEN)
 		if was < 0: G.cred += 2
-	else: g.ui.toast("Out of time", "The code was %s. I was going to say that NEXT." % "".join(code().map(func(d: int) -> String: return str(d))), UI.AMBER)
+	else: g.ui.toast("Out of time", "The code was %s. I was going to say that next." % "".join(code().map(func(d: int) -> String: return str(d))), UI.AMBER)
 	g.loose()
 	if G.step_id == "lk_go":
-		await talk([[null, "ding"], ["Norb", "It went GREEN! We're GENIUSES!"], ["Trent", "I'd like it noted that I said four."]] if won else [["Norb", "They'll find us. In a hundred YEARS. They'll put us in a museum. NEXT to this."], ["Trent", "Norb. If we don't... your hat's fine. It's a fine hat."], ["Norb", "...It's a trilby, Trent."], ["Trent", "I know."]])
+		await talk([[null, "ding"], ["Norb", "It went GREEN! We're GENIUSES!"], ["Trent", "I'd like it noted that I said four."]] if won else [["Norb", "They'll find us. In a hundred years. They'll put us in a museum. NEXT to this."], ["Trent", "Norb. If we don't... your hat's fine. It's a fine hat."], ["Norb", "...It's a trilby, Trent."], ["Trent", "I know."]])
 		live = {}
 		s.done("lk_out")
 		G.save()
@@ -378,7 +378,7 @@ func desk() -> void:
 	var who: Array = MATES.keys()
 	var j := await ask(who.map(func(w: String) -> String: return MATES[w]) + ["Nobody. ALONE"])
 	if j < 0: return
-	await talk([["Tasha", THEMES[keys[i]].says], ["Norb", ["How SAD?", "I'm ready. I've got a PENCIL."][0 if keys[i] == "base" else 1]]])
+	await talk([["Tasha", THEMES[keys[i]].says], ["Norb", ["How sad?", "I'm ready. I've got a pencil."][0 if keys[i] == "base" else 1]]])
 	await start(keys[i], who[j] if j < who.size() else "")
 
 
@@ -387,7 +387,7 @@ func start(theme_: String, mate: String) -> void:
 	deal(theme_, mate)
 	await _again("in")
 	Sound.play("ding")
-	g.bark("Four numbers. One door. Look in EVERYTHING.")
+	g.bark("Four numbers. One door. Look in everything.")
 
 
 # ================================================================ how it goes
@@ -402,7 +402,7 @@ static func next() -> String:
 
 func _steps() -> Array:
 	return [
-	{"id": "lk_in", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 16.0, "title": ["THE STRIP MALL, UNIT NINE.", "Locked In"], "goal": "Find out who's in charge", "sub": "She's got a lanyard. She's got GUM. She's the brains.", "at": "@Tasha", "need": ["lk_told"],
+	{"id": "lk_in", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 16.0, "title": ["THE STRIP MALL, UNIT NINE.", "Locked In"], "goal": "Find out who's in charge", "sub": "She's got a lanyard. She's got gum. She's the brains.", "at": "@Tasha", "need": ["lk_told"],
 		"cast": func() -> void:
 			live = {}
 			if G.place == ROOM: people(g.place),
@@ -413,20 +413,20 @@ func _steps() -> Array:
 			"@Tasha": func() -> void:
 				await talk([["Tasha", "Welcome to Locked In. I'm Tasha. I'm your, like, game master."], ["Norb", "Who do you work for?"], ["Tasha", "My aunt."], ["Norb", "And what happens to the people who DON'T get out?"], ["Tasha", "They get out. I let them out. I've got a shift at the yogurt place."], ["Trent", "I should say, I've done eleven of these."], ["Norb", "How many did you escape?"], ["Trent", "I said I've done eleven."], ["Tasha", "So there's four puzzles. Each one's a color, and it gives you a number. The clues are, like, in the furniture. Then you type it in by the door. You've got till the clock stops."], ["Tasha", "Okay so there's a professor, and he's dead or whatever. Bye."]])
 				s.done("lk_told"),
-			"@Trent": func() -> void: await talk([["Trent", "I'll lead. I've brought a magnifying glass."], ["Norb", "I've brought TWO."]]),
+			"@Trent": func() -> void: await talk([["Trent", "I'll lead. I've brought a magnifying glass."], ["Norb", "I've brought two."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "IS IT CHEATING TO GO THROUGH THE WALL."], ["Norb", "...HYPOTHETICALLY?"], ["Regular Steve", "YES. THE HYPOTHETICAL WALL."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
-	{"id": "lk_go", "aside": true, "no_cases": true, "place": ROOM, "spot": "in", "turn": 180.0, "goal": "Get out", "sub": "Four puzzles, four numbers. The clues are in the FURNITURE. Then the keypad.", "at": next, "need": ["lk_out"],
+	{"id": "lk_go", "aside": true, "no_cases": true, "place": ROOM, "spot": "in", "turn": 180.0, "goal": "Get out", "sub": "Four puzzles, four numbers. The clues are in the furniture. Then the keypad.", "at": next, "need": ["lk_out"],
 		"run": func() -> void:
 			deal("study", "both")
 			await _again("in")
 			Sound.play("ding")
-			await talk([["Norb", "She's gone. She's locked it. I heard it CLICK."], ["Trent", "Nobody panic."], ["Norb", "I'm not PANICKING. I live like this."]]),
+			await talk([["Norb", "She's gone. She's locked it. I heard it click."], ["Trent", "Nobody panic."], ["Norb", "I'm not PANICKING. I live like this."]]),
 		"on": {"@Trent": func() -> void: await _mate("Trent"), "@Regular Steve": func() -> void: await _mate("Regular Steve")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
-	{"id": "lk_pull", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "goal": "Talk to Tasha", "sub": "She just walked IN. She didn't type ANYTHING.", "at": "@Tasha", "need": ["lk_done"],
+	{"id": "lk_pull", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "goal": "Talk to Tasha", "sub": "She just walked in. She didn't type anything.", "at": "@Tasha", "need": ["lk_done"],
 		"cast": func() -> void:
 			live = {}
 			if G.place == ROOM: people(g.place),
@@ -435,11 +435,11 @@ func _steps() -> Array:
 			await talk([["Tasha", "Hey. Sorry. Somebody left their yogurt."], ["Norb", "How did you get in?"], ["Tasha", "The door?"]]),
 		"on": {
 			"@Tasha": func() -> void:
-				await talk([["Norb", "It was LOCKED. We heard it CLICK."], ["Tasha", "That's a speaker. It plays a click."], ["Trent", "I pushed it. I pushed it twice."], ["Tasha", "Yeah. It's a pull."], ["Norb", "..."], ["Trent", "..."], ["Regular Steve", "I KNEW THIS."], ["Norb", "You KNEW?"], ["Regular Steve", "YOU WERE HAVING SUCH A NICE TIME."],
+				await talk([["Norb", "It was locked. We heard it click."], ["Tasha", "That's a speaker. It plays a click."], ["Trent", "I pushed it. I pushed it twice."], ["Tasha", "Yeah. It's a pull."], ["Norb", "..."], ["Trent", "..."], ["Regular Steve", "I KNEW THIS."], ["Norb", "You knew?"], ["Regular Steve", "YOU WERE HAVING SUCH A NICE TIME."],
 					["Tasha", "It's never locked. You're not allowed. It's, like, the law. It's on the wall and everything."], ["Norb", "So anybody could just leave?"], ["Tasha", "Any time. Nobody ever tries it. They're always looking behind the painting."],
-					["Trent", "I haven't been out on a Saturday since March."], ["Norb", "What about the hat club?"], ["Trent", "It's an online hat club. It's mostly me. ...I told my mother my door sticks."], ["Norb", "..."], ["Norb", "Mine sticks TOO."], ["Tasha", "Did you try pulling it?"], [null, "good"], ["Norb", "Same time next week?"], ["Trent", "I'll bring the magnifying glass."], ["Norb", "I'll bring TWO."]])
+					["Trent", "I haven't been out on a Saturday since March."], ["Norb", "What about the hat club?"], ["Trent", "It's an online hat club. It's mostly me. ...I told my mother my door sticks."], ["Norb", "..."], ["Norb", "Mine sticks too."], ["Tasha", "Did you try pulling it?"], [null, "good"], ["Norb", "Same time next week?"], ["Trent", "I'll bring the magnifying glass."], ["Norb", "I'll bring two."]])
 				s.done("lk_done"),
-			"@Trent": func() -> void: await talk([["Trent", "It says PULL. It's embossed."]]),
+			"@Trent": func() -> void: await talk([["Trent", "It says pull. It's embossed."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "I ENJOYED BEING TRAPPED WITH YOU."]])},
 		"after": func() -> void:
 			box()["open"] = true

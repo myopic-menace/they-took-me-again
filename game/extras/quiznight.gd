@@ -12,16 +12,16 @@ const LOOKS := {
 	"Gordy": {"skin": "d8a080", "hair": "5a4030", "hair_style": "ring", "beard": "tache", "top": "a83a6a", "print": "ffd86a", "tie": "ffd86a", "legs": "2a2430", "hat": "tr_fez", "belly": 0.9},
 	"Agnes": {"skin": "ecd0c0", "hair": "f0eee8", "hair_style": "curlers", "dress": "6a5a9a", "pat": 4, "coat": "8a7ab8", "glasses": "3a3a44", "tall": 0.82}}
 const PLACES := {ROOM: {"door": "door", "zoom": 10.5, "clock": "THURSDAY. IT'S ALWAYS THURSDAY", "notes": [[11.5, 14, "The door"], [11.5, 3, "The stage"], [11.5, 10, "Our table"]]}}
-const MEDALS := {"tr_win": ["Know It All", "All of it. I KNOW it. I've always said so.", "Win a quiz night at the Otter Lodge."], "tr_tens": ["Straight Tens", "Every kind of question there IS.", "Get ten out of ten in every kind of round at quiz night."]}
-const HATS := [["tr_fez", "The Order's Fez", "It's got a tassel. I've got to remember not to look around QUICKLY.", "won"]]
+const MEDALS := {"tr_win": ["Know It All", "All of it. I KNOW it. I've always said so.", "Win a quiz night at the Otter Lodge."], "tr_tens": ["Straight Tens", "Every kind of question there is.", "Get ten out of ten in every kind of round at quiz night."]}
+const HATS := [["tr_fez", "The Order's Fez", "It's got a tassel. I've got to remember not to look around quickly.", "won"]]
 const CASES := [
-	{"id": "quiznight", "from": 2, "needs": ["concon"], "sticker": "idea", "post": ["TABLE ONE WINS QUIZ AGAIN", "Eleventh year running", "Nobody at the Otter Lodge knows who writes the questions. \"There's an envelope under the door, every Thursday,\" said the quizmaster. \"I just do the voice.\""], "title": "Quiz Night", "lead": "One table's won quiz night for ELEVEN YEARS. And nobody knows who writes the questions. They come in an ENVELOPE.",
+	{"id": "quiznight", "from": 2, "needs": ["concon"], "sticker": "idea", "post": ["TABLE ONE WINS QUIZ AGAIN", "Eleventh year running", "Nobody at the Otter Lodge knows who writes the questions. \"There's an envelope under the door, every Thursday,\" said the quizmaster. \"I just do the voice.\""], "title": "Quiz Night", "lead": "One table's won quiz night for ELEVEN YEARS. And nobody knows who writes the questions. They come in an envelope.",
 		"stops": [
-			{"at": "@Ms. Quill", "place": "pudding", "hint": "Ms. Quill wants a word. She's at the library, on Maple Street. She'll want it QUIETLY.", "talk": [["Ms. Quill", "Mr. Plunkett. How much do you know?"], ["Norb", "EVERYTHING. What's happened?"], ["Ms. Quill", "It's quiz night at the Otter Lodge, and my partner has the flu. I need a second chair."], ["Norb", "Why ME?"], ["Ms. Quill", "You've borrowed four hundred books."], ["Norb", "I've never FINISHED one."], ["Ms. Quill", "No. But you've started all of them."]], "story": "tr_in"}],
-		"at": "@Mom", "place": "pudding", "hint": "I've got to talk to Mom. She might have heard something. She hears EVERYTHING.", "talk": [["Mom", "How was the quiz, honey?"], ["Norb", "Somebody's been writing down what I SAY, Mother. For ELEVEN YEARS."], ["Mom", "Mm hm."]],
+			{"at": "@Ms. Quill", "place": "pudding", "hint": "Ms. Quill wants a word. She's at the library, on Maple Street. She'll want it quietly.", "talk": [["Ms. Quill", "Mr. Plunkett. How much do you know?"], ["Norb", "EVERYTHING. What's happened?"], ["Ms. Quill", "It's quiz night at the Otter Lodge, and my partner has the flu. I need a second chair."], ["Norb", "Why ME?"], ["Ms. Quill", "You've borrowed four hundred books."], ["Norb", "I've never FINISHED one."], ["Ms. Quill", "No. But you've started all of them."]], "story": "tr_in"}],
+		"at": "@Mom", "place": "pudding", "hint": "I've got to talk to Mom. She might have heard something. She hears everything.", "talk": [["Mom", "How was the quiz, honey?"], ["Norb", "Somebody's been writing down what I say, Mother. For ELEVEN YEARS."], ["Mom", "Mm hm."]],
 		"q": ["It's Agnes. She's had the answers all along", "It's Gordy. He does the VOICE", "It's... YOU. You write them"], "right": 2,
 		"wrong": ["Agnes came to my baby shower, honey. She knitted you a hat.", "Gordy can't spell \"quiz\". He called to ask me.", ""],
-		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your supper, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't LISTENING."], ["Mom", "I was writing."]],
+		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your supper, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't listening."], ["Mom", "I was writing."]],
 		"truth": "Mom writes the quiz. For eleven years she's been writing down what I say at dinner, and going to check.", "end": "There's a shoebox on top of the fridge, with every card in it. The very first one says: \"N. says nobody listens to him.\" She's put FALSE."},
 ]
 ## The other tables: who's at them, how good they are, and which round they're best at.
@@ -162,10 +162,10 @@ static func place(key: String, p: Place) -> void:
 	p.put("tr_stage", 11.5, 3.2, 0, {}, {})
 	p.put("tr_env", 9.4, 4.4, 0, {}, u("tr_env", "The envelope", "", {"reach": 2.0}))
 	p.put("tr_score", 15.6, 2.5, 0, {}, u("tr_score", "The scoreboard", "", {"reach": 2.0}))
-	p.put("tr_otter", 4.4, 3.4, 30, {}, u("tr_otter", "The Otter", "He's stuffed. He's wearing the big hat. That means he's in CHARGE."))
-	p.put("trophies", 7.0, 2.6, 0, {}, u("tr_cups", "The trophy shelf", "\"QUIZ NIGHT. TABLE ONE.\" \"QUIZ NIGHT. TABLE ONE.\" There's one from 1988. It's for EATING."))
-	p.put("jukebox", 19.1, 3.6, 270, {}, u("tr_juke", "The jukebox", "It's all accordion. I've put a dollar in. I've made a MISTAKE."))
-	p.put("tr_wall", 3.2, 8.0, 90, {}, u("tr_wall", "Past Grand Otters", "Forty of them. They've all got the fez on. They've all got the same LOOK. It's the fez."))
+	p.put("tr_otter", 4.4, 3.4, 30, {}, u("tr_otter", "The Otter", "He's stuffed. He's wearing the big hat. That means he's in charge."))
+	p.put("trophies", 7.0, 2.6, 0, {}, u("tr_cups", "The trophy shelf", "\"QUIZ NIGHT. TABLE ONE.\" \"QUIZ NIGHT. TABLE ONE.\" There's one from 1988. It's for eating."))
+	p.put("jukebox", 19.1, 3.6, 270, {}, u("tr_juke", "The jukebox", "It's all accordion. I've put a dollar in. I've made a mistake."))
+	p.put("tr_wall", 3.2, 8.0, 90, {}, u("tr_wall", "Past Grand Otters", "Forty of them. They've all got the fez on. They've all got the same look. It's the fez."))
 	for i in 4: p.put("tr_table", SEATS[i][0], SEATS[i][1], 0, {"n": i + 1, "c": ["6a5a9a", "8a2a3a", "c87a2a", "4a7a5a"][i]}, {})
 	p.put("tr_table", 11.5, 9.6, 0, {"n": 5, "c": "3a6ac8"}, u("tr_sit", "Our table", "", {"reach": 2.2}))
 	for q: Array in [[7.0, 7.0], [16.0, 7.0], [11.5, 11.0]]: p.put("tube", q[0], q[1], 0, {"lc": "ffd8a0", "e": 0.95, "r": 8.0}, {"free": true})
@@ -249,12 +249,12 @@ static func use(st: Story, id: String) -> bool:
 	match id:
 		"tr_door":
 			if free: await st._travel("pudding", "circuit")
-			else: c.g.bark("I'm not walking out on a QUIZ. That's what they'd WANT.")
+			else: c.g.bark("I'm not walking out on a quiz. That's what they'd want.")
 		"tr_sit":
 			if free: await c.sit()
 			else: c.g.bark("I'll get the lay of the LAND first. Who's this Gordy?")
-		"tr_env": c.g.bark("It's got my name in it. It doesn't SAY so. I can tell. I've LOOKED." if free else "They've put a STICKER on it. That's a seal. That's a cherry. It's a cherry seal.")
-		"tr_score": c.g.bark("It says: nights, %d. Won, %d. Best score, %d. I've asked for it in GOLD." % [num("n"), num("wins"), num("best")] if num("n") > 0 else "\"TABLE ONE.\" \"TABLE ONE.\" \"TABLE ONE.\" It's worn a GROOVE.")
+		"tr_env": c.g.bark("It's got my name in it. It doesn't SAY so. I can tell. I've looked." if free else "They've put a STICKER on it. That's a seal. That's a cherry. It's a cherry seal.")
+		"tr_score": c.g.bark("It says: nights, %d. Won, %d. Best score, %d. I've asked for it in gold." % [num("n"), num("wins"), num("best")] if num("n") > 0 else "\"TABLE ONE.\" \"TABLE ONE.\" \"TABLE ONE.\" It's worn a groove.")
 	return true
 
 
@@ -264,7 +264,7 @@ static func hello(st: Story, who: String) -> bool:
 	var n := num("n")
 	match who:
 		"Gordy":
-			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
+			await c.talk([["Gordy", ["It's Thursday, it's the otter, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
 			await c.sit()
 		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been around for most of it."]], [["Norb", "How do you know about the moon?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
 		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came in second in 1994. It was in the program."][n % 2]]])
@@ -307,7 +307,7 @@ func night(mate: String, first := false) -> bool:
 		var rows: Array = range(4).map(func(i: int) -> Array: return [TABLES[i][0], was[i], now[i], false])
 		rows.append([US, mine, mine + pts, true])
 		mine += pts
-		if first and kind == "norb": await talk([["Norb", "The deer. The one about the DEER. I said that. I said that on a WEDNESDAY."], ["Ms. Quill", "You do say things quite loudly, Mr. Plunkett."], ["Norb", "Not THAT one. I said that one with my mouth FULL."]])
+		if first and kind == "norb": await talk([["Norb", "The deer. The one about the deer. I said that. I said that on a Wednesday."], ["Ms. Quill", "You do say things quite loudly, Mr. Plunkett."], ["Norb", "Not THAT one. I said that one with my mouth full."]])
 		var next: String = "Next: %s" % QuizGames.KINDS[kinds[r + 1]][0] if r < 3 else ""
 		await g.play(QuizGames.Board.new({"title": "AFTER ROUND %d" % (r + 1), "rows": rows, "foot": next}))
 	# the last one
@@ -341,7 +341,7 @@ func night(mate: String, first := false) -> bool:
 	g.loose()
 	_on = false
 	if not first:
-		await talk([["Gordy", "NORB! And a friend! I don't believe it! I REALLY don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are BIASED. Against ANSWERS.", "I knew all of it. I just knew it LATER.", "My pencil was wrong.", "I knew what they MEANT. They should've asked what they meant.", "We came close. Close is a kind of table."])]])
+		await talk([["Gordy", "NORB! And a friend! I don't believe it! I really don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are biased. Against answers.", "I knew all of it. I just knew it later.", "My pencil was wrong.", "I knew what they meant. They should've asked what they meant.", "We came close. Close is a kind of table."])]])
 	G.save()
 	return won
 
@@ -350,14 +350,14 @@ func night(mate: String, first := false) -> bool:
 
 func _steps() -> Array:
 	return [
-	{"id": "tr_in", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE OTTER LODGE, 7 PM.", "Quiz Night"], "goal": "Find out who writes the questions", "sub": "Start with the man in the jacket. Nobody wears a jacket like that by ACCIDENT.", "at": "@Gordy", "need": ["tr_told"],
+	{"id": "tr_in", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE OTTER LODGE, 7 PM.", "Quiz Night"], "goal": "Find out who writes the questions", "sub": "Start with the man in the jacket. Nobody wears a jacket like that by accident.", "at": "@Gordy", "need": ["tr_told"],
 		"cast": func() -> void: if G.place == ROOM: people(g.place),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Ms. Quill", "Table five, Mr. Plunkett. Please don't touch the otter."], ["Norb", "He touched me FIRST."]]),
+			await talk([["Ms. Quill", "Table five, Mr. Plunkett. Please don't touch the otter."], ["Norb", "He touched me first."]]),
 		"on": {
 			"@Gordy": func() -> void:
-				await talk([["Gordy", "Welcome to the Loyal Order of the Otter! I'm Gordy! I'm your QUIZMASTER!"], ["Norb", "Who writes the questions, Gordy?"], ["Gordy", "No idea, friend. There's an envelope under the door, every Thursday. I just do the voice."], ["Norb", "And who wins?"], ["Gordy", "Table One. Eleven years."], ["Norb", "Table One's an old LADY."], ["Gordy", "That's Agnes. She's ninety one."], ["Ms. Quill", "She was there for most of it, Mr. Plunkett."],
+				await talk([["Gordy", "Welcome to the Loyal Order of the Otter! I'm Gordy! I'm your QUIZMASTER!"], ["Norb", "Who writes the questions, Gordy?"], ["Gordy", "No idea, friend. There's an envelope under the door, every Thursday. I just do the voice."], ["Norb", "And who wins?"], ["Gordy", "Table One. Eleven years."], ["Norb", "Table One's an old lady."], ["Gordy", "That's Agnes. She's ninety one."], ["Ms. Quill", "She was there for most of it, Mr. Plunkett."],
 					["Gordy", "Four rounds, ten points each. Then one last question, and you can bet on that. Stuck? Ask your friend. ONCE a round."]])
 				s.done("tr_told"),
 			"@Agnes": func() -> void: await talk([["Agnes", "Hello, dear. Are you Norbert? You got tall. You'll do well tonight, I think. It's very much your sort of thing."], ["Norb", "What do you mean, my sort of thing?"], ["Agnes", "Have a nut."]]),
@@ -372,7 +372,7 @@ func _steps() -> Array:
 		"cast": func() -> void: if G.place == ROOM: people(g.place),
 		"on": {
 			"tr_sit": func() -> void:
-				await talk([["Gordy", "Pencils UP, Pudding! It's a FULL envelope tonight!"]])
+				await talk([["Gordy", "Pencils UP, Pudding! It's a full envelope tonight!"]])
 				var won := await night("Ms. Quill", true)
 				await talk([["Gordy", "Table FIVE! In all my YEARS!"], ["Ms. Quill", "...Yes. YES. Excuse me."], ["Norb", "Did you just whoop?"], ["Ms. Quill", "I did not."]] if won else [["Gordy", "Oh, so close, table five! It wasn't, but it's nice to say!"], ["Ms. Quill", "You were very good on the deer, Mr. Plunkett."]])
 				s.done("tr_played")}},
@@ -381,7 +381,7 @@ func _steps() -> Array:
 		"cast": func() -> void: if G.place == ROOM: people(g.place),
 		"on": {
 			"tr_env": func() -> void:
-				await talk([["Norb", "They're all by hand. Round letters. Somebody's underlined \"THREE HEARTS\" and put a smiley face."], ["Norb", "And they're written on the backs of things. A coupon. Another coupon. A recipe."], ["Norb", "There's a bit of GRAVY on this one."], ["Norb", "...This one says \"Crop circles are done by deer\". With a DATE. That's the day I SAID it."], ["Norb", "Somebody's been listening to me. Through the FLOOR."]])
+				await talk([["Norb", "They're all by hand. Round letters. Somebody's underlined \"THREE HEARTS\" and put a smiley face."], ["Norb", "And they're written on the backs of things. A coupon. Another coupon. A recipe."], ["Norb", "There's a bit of GRAVY on this one."], ["Norb", "...This one says \"Crop circles are done by deer\". With a date. That's the day I SAID it."], ["Norb", "Somebody's been listening to me. Through the floor."]])
 				s.done("tr_seen"),
 			"@Agnes": func() -> void:
 				if not G.did("tr_seen"):

@@ -27,15 +27,15 @@ const WALKERS := {"Herb": ["n", 7.0, 114.0, -0.55, 0.8, false], "Cora": ["n", 60
 const SWING := 0.2
 ## And standing about: the street, x, how far from the road's edge, which way he's facing by day, how he stands, how he stands at night.
 const STANDERS := {"Wilma": ["n", 24.6, 6.6, 245, "stand", "stand"], "Stan": ["n", 23.2, 6.3, 65, "stand", "stand"], "Connie": ["p", 99.0, 7.6, 180, "sit", "sit"], "Gene": ["p", 71.6, 7.4, 90, "hold", "sit"], "Arlene": ["p", 74.6, 7.4, 270, "hold", "sit"]}
-const MEDALS := {"nk_noodle": ["An Inch", "The whole street was dark for twenty seven years. For an INCH. Check your PLUGS, people.", "Find out why the big noodle's dark."],
+const MEDALS := {"nk_noodle": ["An Inch", "The whole street was dark for twenty seven years. For an inch. Check your PLUGS, people.", "Find out why the big noodle's dark."],
 	"nk_jar": ["Righty Loosey", "I don't open jars. I UNDERSTAND them.", "Get the better of a jar on Pickle Street."]}
 const FACTS := [
-	"The longest noodle ever made was nearly two miles. Nobody's found the END. They've found a very full MAN.",
-	"A pickle's only a cucumber that's been told a SECRET.",
+	"The longest noodle ever made was nearly two miles. Nobody's found the end. They've found a very full man.",
+	"A pickle's only a cucumber that's been told a secret.",
 	"There's a left handed screw on the left pedal of every bike. The left's been going the wrong way THIS WHOLE TIME.",
-	"An extension cord's just a wall that comes to YOU.",
-	["@Herb", "A dachshund was bred to go down a badger's hole, Herb. Yours could go down it and come OUT."],
-	["@Ned", "They used to mail children, Ned. In the parcel post. You put the stamps on their COAT."],
+	"An extension cord's just a wall that comes to you.",
+	["@Herb", "A dachshund was bred to go down a badger's hole, Herb. Yours could go down it and come out."],
+	["@Ned", "They used to mail children, Ned. In the parcel post. You put the stamps on their coat."],
 	["@Lyman", "The bucket's older than the wheel, Lyman. So for a while there, you just had to CARRY everything."],
 ]
 ## What's said behind the door, when he knocks (extras/hs_lots.gd). It's all them, so none of it's his.
@@ -49,19 +49,19 @@ const HEARD := {
 	"n8": ["Don't ring the bell! It's got four verses! ...Now we have to stand up!", "Ding dong, ding dong... Sorry! It gets in your HEAD!"],
 	"n9": ["Do you want the short version? ...There isn't one! Goodnight!", "It's a long story! ...It's about a short man!"],
 	"n10": ["We're watching Ellis's slides! We've gotten to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
-	"ne1": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
+	"ne1": ["Who is it? ...And who's THAT? ...And who's behind him?", "Knock knock! ...No, you go. ...No, I insist."],
 	"ne3": ["We're only on the toast! ...It's a nine course breakfast!"],
 	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Saturday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
 	"p2": ["Don't push it! It's leaning on it! ...What do you mean, what is? EVERYTHING is!", "Is it still up? ...Then don't KNOCK!"],
 	"p4": ["Don't knock! It's cards! It's forty floors of CARDS!", "...Thirty nine."],
-	"p5": ["They're both the hot one! ...Then what does the cold one do? ...That's the DOORBELL?", "I'm in the shower! ...It was a coat closet this morning!"],
+	"p5": ["They're both the hot one! ...Then what does the cold one do? ...That's the doorbell?", "I'm in the shower! ...It was a coat closet this morning!"],
 	"p6": ["I'm stuck in the sweater! ...I don't know which sweater! It's DARK!", "Now we're BOTH in it! ...It's actually very nice!"],
 	"p7": ["It's the one with the colored dots! ...We've been here since noon! ...Whose foot is this?", "Left foot, blue! ...I can't! ...Then we live here now!"],
 	"p8": ["I told her I'd been to France! So she's bringing a FRENCHMAN! ...Bonjour! ...Go away!", "Baguette! ...Baguette. ...How do I sound?"],
 	"p9": ["He's glued it! ...Come and shake his hand! ...No, don't!", "There's three of us! We can all come, or none of us can!"],
 	"p10": ["It says to insert tab A! ...I think I'm SITTING on tab A!", "It was supposed to be a crib! ...It's got OARS!"],
 	"pe1": ["I can't open it! I painted it shut! ...Then I painted the WINDOWS!", "Is it Thursday? ...Then it's nearly dry!"],
-	"pe2": ["I said I'd be five minutes! ...Is she still in the car? ...How does she LOOK?", "Tell her I went out the back! ...There isn't a back!"],
+	"pe2": ["I said I'd be five minutes! ...Is she still in the car? ...How does she look?", "Tell her I went out the back! ...There isn't a back!"],
 }
 
 const TALKS := {
@@ -72,9 +72,9 @@ const TALKS := {
 		[["Norb", "Does he do any tricks?"], ["Herb", "He sits."], ["Norb", "That's it?"], ["Herb", "In stages. People bring chairs."]],
 		[["Herb", "We met ourselves at the corner this morning."], ["Norb", "What happened?"], ["Herb", "He growled. Then he wagged. Then he was very embarrassed."]],
 		[["Herb", "The front of him says hello. The back'll be along."]],
-		[["Norb", "I petted him. All of him. I've missed LUNCH."], ["Herb", "He'll remember that. In about an hour."]]],
+		[["Norb", "I petted him. All of him. I've missed lunch."], ["Herb", "He'll remember that. In about an hour."]]],
 	"Cora": [
-		[["Norb", "Ma'am, you've dropped your... It's still GOING."], ["Cora", "It's my to-do list, hon. Watch your feet. You're on March."]],
+		[["Norb", "Ma'am, you've dropped your... It's still going."], ["Cora", "It's my to-do list, hon. Watch your feet. You're on March."]],
 		[["Norb", "What's at the top?"], ["Cora", "\"Make a list.\""], ["Norb", "So you've DONE one."], ["Cora", "I'm pacing myself."]],
 		[["Cora", "Two hundred and six. \"Say hello to somebody.\""], ["Norb", "Hello."], ["Cora", "Oh, wonderful. Now, where's my pen? ...That's two hundred and seven."]],
 		[["Norb", "Who ELSE is on this? That's different handwriting."], ["Cora", "That end's my mother's. I'm working my way up to mine."], ["Norb", "...What was her last one?"], ["Cora", "\"Tell Cora to sit down for a minute.\""], ["Norb", "Did you?"], ["Cora", "I've put it on the list."]],
@@ -87,7 +87,7 @@ const TALKS := {
 		[["Stan", "So how's your sister?"], ["Wilma", "I told you. At the door."], ["Stan", "That was the front door. This is the car door."]],
 		[["Wilma", "Take some potato salad."], ["Stan", "I couldn't."], ["Wilma", "It's already in the car."], ["Norb", "WHEN did you..."], ["Stan", "Which time?"]],
 		[["Stan", "Anyway."], ["Wilma", "Anyway."], ["Norb", "...Anyway?"], ["Stan", "Oh, are you off, too?"]],
-		[["Wilma", "Drive safe!"], ["Stan", "I will!"], ["Norb", "The engine's not ON."]]],
+		[["Wilma", "Drive safe!"], ["Stan", "I will!"], ["Norb", "The engine's not on."]]],
 	"Lyman": [
 		[["Norb", "There's a bucket on your foot."], ["Lyman", "Is there? That'd explain the stairs."]],
 		[["Norb", "How did it happen?"], ["Lyman", "I was trying to open a jar."], ["Norb", "With your foot?"], ["Lyman", "You haven't met this jar."]],
@@ -99,8 +99,8 @@ const TALKS := {
 	"Ned": [
 		[["Ned", "Forty one and a half. Have you seen a forty one and a half?"], ["Norb", "There's a forty one. There's a forty two."], ["Ned", "I've been to those. They were very nice about it."]],
 		[["Norb", "What's in it?"], ["Ned", "It says \"THIS WAY UP\"."], ["Norb", "On which side?"], ["Ned", "All of them."]],
-		[["Ned", "I've had it since April. It's getting heavier."], ["Norb", "Or you're getting SADDER."], ["Ned", "...Could be both. There's room."]],
-		[["Ned", "I've looked at every house on this street. Front and back."], ["Norb", "Maybe it's a SMALL one."], ["Ned", "How small?"], ["Norb", "HALF."], ["Ned", "...I've been looking UP."]],
+		[["Ned", "I've had it since April. It's getting heavier."], ["Norb", "Or you're getting sadder."], ["Ned", "...Could be both. There's room."]],
+		[["Ned", "I've looked at every house on this street. Front and back."], ["Norb", "Maybe it's a SMALL one."], ["Ned", "How small?"], ["Norb", "HALF."], ["Ned", "...I've been looking up."]],
 		[["Ned", "I can't go home till it's delivered. They've sent me a birthday card. To the street."]],
 		[["Ned", "Forty one and three quarters? No. No, that's a hat size."]]],
 	"Ned, after": [
@@ -128,7 +128,7 @@ const TALKS := {
 	"Gene, at night": [
 		[["Gene", "We'll do it in the morning."], ["Arlene", "We said that in the spring."], ["Gene", "And we've had a lovely summer."]],
 		[["Gene", "This is a nice spot."], ["Arlene", "Don't you dare."], ["Gene", "I'm only saying. There's a streetlight. We could get a rug."]],
-		[["Arlene", "Scoot over. Let him sit down."], ["Norb", "I can't stay. I'm on a CASE."], ["Gene", "That's what we said."]]],
+		[["Arlene", "Scoot over. Let him sit down."], ["Norb", "I can't stay. I'm on a case."], ["Gene", "That's what we said."]]],
 }
 const SHARE := {"Wilma": "Stan", "Arlene": "Gene"} # they've got one conversation between them
 ## Said as he goes by.
@@ -137,30 +137,30 @@ const PASSING := {"Herb": ["Come on, Lasagna. All of you.", "Morning. Mind his m
 
 ## Things to look at, and what he says about them, one after the other.
 const SAYS := {
-	"nk_sign": ["\"THE WORLD'S SECOND LONGEST NOODLE.\" It doesn't say who's got the first. It says \"WE DON'T TALK ABOUT NEBRASKA\".", "\"LIGHTS UP AT DUSK.\" There's a sticker over it. \"SORRY.\" The sticker's from 1991. The cord goes off across the STREET."],
-	"nk_sign2": ["\"LIGHTS UP AT DUSK.\" Somebody's peeled off the sticker. It was ME.", "\"THE WORLD'S SECOND LONGEST NOODLE.\" People are slowing down for it. It's never going to be FIRST. It's never looked HAPPIER."],
-	"nk_cord": ["It's an extension cord. It's got bulbs on it, and they're all OUT. One end goes to the noodle. So where's the OTHER end?", "Orange. Outdoor grade. Somebody MEANT this. I'd go west. It feels like it goes west."],
-	"nk_hop": ["It's hopscotch. It starts at a hundred and ninety one. Where's the REST of it?", "I did four squares. My coat did five. We're calling it NINE."],
-	"nk_hop2": ["Two hundred and twelve. It just says \"KEEP GOING\". That's the end of the CHALK.", "Some kid went through a whole box of chalk for this. I got to forty. I had to lie down on the SEVEN."],
-	"nk_house": ["It's a doghouse. It's got a front door, and a hallway. It says \"LASAGNA\". It says it TWICE.", "There's a window halfway along. So his middle can see OUT."],
-	"nk_scarf": ["It's a scarf. It goes all the way down the fence. There's a note. \"FOR THE BABY.\" It's dated 1983.", "The needles are still in it. It's got a row for every winter. The baby sells INSURANCE now. He's coming to pick it up when it's DONE."],
-	"nk_bench": ["It's a bench. It seats fourteen. There's a brass plate. \"FOR WALLACE, WHO LIKED HIS SPACE.\"", "I sat at one end. Then I walked down, and I sat at the other end. It's a different VIEW."],
-	"nk_rhyme0": ["\"THIS SIGN IS SHORT.\" There's another one. They're in a ROW."],
+	"nk_sign": ["\"THE WORLD'S SECOND LONGEST NOODLE.\" It doesn't say who's got the first. It says \"WE DON'T TALK ABOUT NEBRASKA\".", "\"LIGHTS UP AT DUSK.\" There's a sticker over it. \"SORRY.\" The sticker's from 1991. The cord goes off across the street."],
+	"nk_sign2": ["\"LIGHTS UP AT DUSK.\" Somebody's peeled off the sticker. It was me.", "\"THE WORLD'S SECOND LONGEST NOODLE.\" People are slowing down for it. It's never going to be first. It's never looked happier."],
+	"nk_cord": ["It's an extension cord. It's got bulbs on it, and they're all out. One end goes to the noodle. So where's the OTHER end?", "Orange. Outdoor grade. Somebody MEANT this. I'd go west. It feels like it goes west."],
+	"nk_hop": ["It's hopscotch. It starts at a hundred and ninety one. Where's the REST of it?", "I did four squares. My coat did five. We're calling it nine."],
+	"nk_hop2": ["Two hundred and twelve. It just says \"KEEP GOING\". That's the end of the chalk.", "Some kid went through a whole box of chalk for this. I got to forty. I had to lie down on the seven."],
+	"nk_house": ["It's a doghouse. It's got a front door, and a hallway. It says \"LASAGNA\". It says it twice.", "There's a window halfway along. So his middle can see out."],
+	"nk_scarf": ["It's a scarf. It goes all the way down the fence. There's a note. \"FOR THE BABY.\" It's dated 1983.", "The needles are still in it. It's got a row for every winter. The baby sells INSURANCE now. He's coming to pick it up when it's done."],
+	"nk_bench": ["It's a bench. It seats fourteen. There's a brass plate. \"FOR WALLACE, WHO LIKED HIS SPACE.\"", "I sat at one end. Then I walked down, and I sat at the other end. It's a different view."],
+	"nk_rhyme0": ["\"THIS SIGN IS SHORT.\" There's another one. They're in a row."],
 	"nk_rhyme1": ["\"BUT NOT THE TALE.\" All right. I'm in."],
-	"nk_rhyme2": ["\"OF HOW I LOST.\" Lost WHAT? You can't stop THERE."],
+	"nk_rhyme2": ["\"OF HOW I LOST.\" Lost WHAT? You can't stop there."],
 	"nk_rhyme3": ["\"MY GARDEN SNAIL.\" Oh, no."],
 	"nk_rhyme4": ["\"HE WENT FOR MILK.\" They always say that."],
-	"nk_rhyme5": ["\"IN EIGHTY THREE.\" ...That's a long time to go for MILK."],
+	"nk_rhyme5": ["\"IN EIGHTY THREE.\" ...That's a long time to go for milk."],
 	"nk_rhyme6": ["\"HE SHOULD BE BACK. IN TIME FOR TEA.\" I need a minute."],
-	"nk_snail": ["It's a snail. He's got a very small carton. He's nine feet from the last sign. He's MAKING it.", "I didn't pick him up. You don't do that to a man on his way HOME."],
-	"nk_bill": ["\"GRAND OPENING. SATURDAY.\" It doesn't say of WHAT. It doesn't say WHICH Saturday. The balloon's been up since 1991.", "That's the BACK of it. Nobody on this street knows what's on the front. They've got THEORIES. The trees know. The trees aren't TALKING."],
-	"nk_bill2": ["\"GRAND OPENING. SATURDAY.\" It still doesn't say of what. But look at that FACE. I'd go.", "He's looking at me. I went left. He looked left. It's the wind. It's a very FRIENDLY wind."],
-	"nk_stand": ["There's a shelf, with a ring on it where a jar was. \"THE JAR. STUCK SINCE 1991. HAD YOUR TURN? PASS IT ON.\" There's a list. It ends with \"THE YARD WITH THE BIRDS\".", "Nineteen names, all crossed out. One of them's just a drawing of a HAND. With a bandage on it."],
-	"nk_birds": ["Five flamingos. One's upside down. He's looking for something. There's a card on his foot. \"WE TRIED THE JAR. WE TRIED IT AS A FAMILY. GAVE IT TO THE TWO WITH THE COUCH.\"", "They're plastic. They're all looking the same way. Except for HIM. Every group's got one, and it's always the interesting one."],
-	"nk_paint": ["Somebody's painted a deck. He started at the edges. There's a stool in the middle, and a set of footprints that goes up to it and STOPS.", "There's a note, on a string. \"SEND LUNCH.\" It's dry now. It's been dry for YEARS. Nobody's had the heart to tell him."],
-	"nk_mower": ["It's a lawn mower, on a rope, on a post. It's gone around, and around, and around. That's the neatest circle in the COUNTY.", "They'll say it was a saucer. I'll say it was a saucer. But it was a man called Pete, and he went in to answer the PHONE."],
-	"nk_gate": ["It's a gate. There isn't a fence. It's LOCKED. There's a sign on it. \"LOST KEY. PLEASE USE OTHER GATE.\"", "I walked around it. I felt like a CRIMINAL."],
-	"nk_saw": ["It's a seesaw. There's a boulder on the other end. There's a very small shoe, a long way off.", "I pushed my end down. It pushed BACK. It's been waiting for somebody its own SIZE."],
+	"nk_snail": ["It's a snail. He's got a very small carton. He's nine feet from the last sign. He's MAKING it.", "I didn't pick him up. You don't do that to a man on his way home."],
+	"nk_bill": ["\"GRAND OPENING. SATURDAY.\" It doesn't say of what. It doesn't say WHICH Saturday. The balloon's been up since 1991.", "That's the BACK of it. Nobody on this street knows what's on the front. They've got theories. The trees know. The trees aren't talking."],
+	"nk_bill2": ["\"GRAND OPENING. SATURDAY.\" It still doesn't say of what. But look at that face. I'd go.", "He's looking at me. I went left. He looked left. It's the wind. It's a very FRIENDLY wind."],
+	"nk_stand": ["There's a shelf, with a ring on it where a jar was. \"THE JAR. STUCK SINCE 1991. HAD YOUR TURN? PASS IT ON.\" There's a list. It ends with \"THE YARD WITH THE BIRDS\".", "Nineteen names, all crossed out. One of them's just a drawing of a hand. With a bandage on it."],
+	"nk_birds": ["Five flamingos. One's upside down. He's looking for something. There's a card on his foot. \"WE TRIED THE JAR. WE TRIED IT AS A FAMILY. GAVE IT TO THE TWO WITH THE COUCH.\"", "They're plastic. They're all looking the same way. Except for him. Every group's got one, and it's always the interesting one."],
+	"nk_paint": ["Somebody's painted a deck. He started at the edges. There's a stool in the middle, and a set of footprints that goes up to it and stops.", "There's a note, on a string. \"SEND LUNCH.\" It's dry now. It's been dry for years. Nobody's had the heart to tell him."],
+	"nk_mower": ["It's a lawn mower, on a rope, on a post. It's gone around, and around, and around. That's the neatest circle in the county.", "They'll say it was a saucer. I'll say it was a saucer. But it was a man called Pete, and he went in to answer the phone."],
+	"nk_gate": ["It's a gate. There isn't a fence. It's locked. There's a sign on it. \"LOST KEY. PLEASE USE OTHER GATE.\"", "I walked around it. I felt like a criminal."],
+	"nk_saw": ["It's a seesaw. There's a boulder on the other end. There's a very small shoe, a long way off.", "I pushed my end down. It pushed back. It's been waiting for somebody its own size."],
 }
 const RHYME := ["THIS SIGN\nIS SHORT", "BUT NOT\nTHE TALE", "OF HOW\nI LOST", "MY GARDEN\nSNAIL", "HE WENT\nFOR MILK", "IN\nEIGHTY THREE", "HE SHOULD BE BACK\nIN TIME FOR TEA"]
 ## Where the cord goes, from the noodle to the other end: x, and how far from the road's edge.
@@ -278,7 +278,7 @@ static func _pickle(p: Place) -> void:
 	p.block(Vector3(67.2, 0, z + 9.6), Vector3(0.7, 1, 0.9))
 	_room(99.8, z + 7.6, 6.0)
 	p.put("lawnchair", 99.0, z + 7.7, 180)
-	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
+	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing card.", "reach": 1.2}, 40)
 	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}), 0, 2.6)
 	_lay(p, "nk_saw", -9.6, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
 
@@ -555,7 +555,7 @@ static func use(s: Story, id: String) -> bool:
 		"nk_sign": _say(g, "nk_sign2" if num("lit") else id, n)
 		"nk_bill": _say(g, "nk_bill2" if num("face") else id, n)
 		"nk_cord", "nk_cord1", "nk_cord2":
-			if num("lit"): g.bark(["It's warm. It's humming. It's got a JOB.", "All the bulbs are on. The whole STREET'S got a string of lights now. Nobody's asked who did it. I'm available."][n % 2])
+			if num("lit"): g.bark(["It's warm. It's humming. It's got a job.", "All the bulbs are on. The whole STREET'S got a string of lights now. Nobody's asked who did it. I'm available."][n % 2])
 			else: _say(g, "nk_cord", n)
 		"nk_snag0": await _gnome(g, n)
 		"nk_snag1": await _bow(g, n)
@@ -565,7 +565,7 @@ static func use(s: Story, id: String) -> bool:
 		"nk_jar": await _jar(g, n)
 		"nk_half": await _half(g, n)
 		"nk_couch":
-			g.bark(["I sat down. They picked it up. I went LEFT. Then I went RIGHT. I got off.", "It's a nice couch. It's got a very good view of two houses it isn't IN."][n % 2])
+			g.bark(["I sat down. They picked it up. I went left. Then I went right. I got off.", "It's a nice couch. It's got a very good view of two houses it isn't in."][n % 2])
 		_:
 			if not SAYS.has(id): return false
 			_say(g, id, n)
@@ -617,7 +617,7 @@ static func _gnome(g: Game, n: int) -> void:
 	if num("un0"):
 		g.bark(["He's stretching. He's not. But he WANTS to.", "I said, \"At ease.\" He's FINALLY at ease."][n % 2])
 		return
-	await g.talk([["Norb", "The cord goes around the gnome. It goes around him fourteen times."], ["Norb", "He hasn't said a WORD about it. That's DISCIPLINE."], ["Norb", "Hold still, soldier. Fourteen. Thirteen. ...Excuse me. Twelve."]])
+	await g.talk([["Norb", "The cord goes around the gnome. It goes around him fourteen times."], ["Norb", "He hasn't said a WORD about it. That's discipline."], ["Norb", "Hold still, soldier. Fourteen. Thirteen. ...Excuse me. Twelve."]])
 	_loose(g, 0)
 
 
@@ -625,15 +625,15 @@ static func _bow(g: Game, n: int) -> void:
 	if num("un1"):
 		Sound.play("creak", -8.0)
 		G.nerve = 0.0
-		g.bark(["It's an ordinary bench now. It's a RELIEF. For both of us.", "I saved the bow. In my HEAD. It was a very good bow."][n % 2])
+		g.bark(["It's an ordinary bench now. It's a relief. For both of us.", "I saved the bow. In my head. It was a very good bow."][n % 2])
 		return
-	await g.talk([["Norb", "Somebody's tied the cord around the bench. In a BOW."], ["Norb", "It's a really good bow. They've done the ENDS and everything."], ["Norb", "...Happy birthday to ME."]])
+	await g.talk([["Norb", "Somebody's tied the cord around the bench. In a bow."], ["Norb", "It's a really good bow. They've done the ENDS and everything."], ["Norb", "...Happy birthday to me."]])
 	_loose(g, 1)
 
 
 static func _wheel(g: Game, n: int) -> void:
-	if num("un2"): g.bark(["It rolled a foot. It's the furthest he's gotten since EASTER.", "He's nearly at the next house. Give it a YEAR."][n % 2])
-	else: g.bark(["The car's parked on the cord. It's on it by a FOOT. He's saying goodbye. So he'll be moving any minute. ...I'll go and ask.", "They're still going. Somebody's got to END this. Somebody's got to say the WORD."][mini(n, 1)])
+	if num("un2"): g.bark(["It rolled a foot. It's the furthest he's gotten since Easter.", "He's nearly at the next house. Give it a year."][n % 2])
+	else: g.bark(["The car's parked on the cord. It's on it by a foot. He's saying goodbye. So he'll be moving any minute. ...I'll go and ask.", "They're still going. Somebody's got to END this. Somebody's got to say the word."][mini(n, 1)])
 
 
 static func _welp(g: Game) -> void:
@@ -643,7 +643,7 @@ static func _welp(g: Game) -> void:
 	g.hush()
 	g.loose()
 	if i == 1:
-		await g.talk([["Stan", "Well. If you insist."], ["Wilma", "I'll put some coffee on."], ["Norb", "I've made it WORSE."]])
+		await g.talk([["Stan", "Well. If you insist."], ["Wilma", "I'll put some coffee on."], ["Norb", "I've made it worse."]])
 		return
 	if i == 2:
 		await g.talk([["Stan", "It's a quarter till."], ["Norb", "A quarter till what?"], ["Stan", "Oh, all of it."]])
@@ -652,24 +652,24 @@ static func _welp(g: Game) -> void:
 
 
 static func _said_it(g: Game) -> void:
-	await g.talk([["Norb", "My mother can do this. I've only ever WATCHED."], ["Norb", "..."]])
+	await g.talk([["Norb", "My mother can do this. I've only ever watched."], ["Norb", "..."]])
 	Sound.play("thump")
 	await g.talk([["Norb", "WELP."], ["Wilma", "..."], ["Stan", "..."], ["Stan", "He's right. WELP. I'm going. Look at me go."]])
 	Sound.play("whir")
 	_loose(g, 2)
-	await g.talk([["Stan", "...Oh! Before I forget."], ["Wilma", "I KNEW there was something."], ["Norb", "It went one FOOT."], ["Norb", "I'll take it. A foot's TWELVE of what I need."]])
+	await g.talk([["Stan", "...Oh! Before I forget."], ["Wilma", "I KNEW there was something."], ["Norb", "It went one foot."], ["Norb", "I'll take it. A foot's TWELVE of what I need."]])
 
 
 static func _plug(g: Game, n: int) -> void:
 	if num("lit"):
-		g.bark(["It's in. It's STAYING in. I've put a sign on it. The sign's a LOOK.", "I plugged in a noodle. They can put that on my HAT."][n % 2])
+		g.bark(["It's in. It's STAYING in. I've put a sign on it. The sign's a look.", "I plugged in a noodle. They can put that on my hat."][n % 2])
 		return
 	var k := caught_on()
 	if k > 0:
 		if n == 0: await g.talk([["Norb", "This is it. This is the OTHER END. There's the socket, on the post. There's the plug."], ["Norb", "...It doesn't reach."], ["Norb", "It comes all the way down the street, and it's an INCH SHORT."]])
-		g.bark(["", "I pulled. One thing's still pulling BACK. I'll have to walk along it.", "I pulled. It's caught on something. It's caught on TWO somethings, back along the street.", "I pulled. It's caught on something, back along the street. It's caught in THREE places. That's not bad luck. That's a STREET."][k])
+		g.bark(["", "I pulled. One thing's still pulling back. I'll have to walk along it.", "I pulled. It's caught on something. It's caught on TWO somethings, back along the street.", "I pulled. It's caught on something, back along the street. It's caught in THREE places. That's not bad luck. That's a street."][k])
 		return
-	await g.talk([["Norb", "It reaches. It reaches with an inch to SPARE."], ["Norb", "Stand back, everybody."], ["Norb", "...There's nobody here. I'll stand back MYSELF."]])
+	await g.talk([["Norb", "It reaches. It reaches with an inch to spare."], ["Norb", "Stand back, everybody."], ["Norb", "...There's nobody here. I'll stand back myself."]])
 	g.lock()
 	Sound.play("clunk")
 	put("lit", 1)
@@ -678,7 +678,7 @@ static func _plug(g: Game, n: int) -> void:
 	g.cam(at + Vector3(0, 6.5, 0), 22.0)
 	Sound.play("chime")
 	await g.wait(2.4)
-	await g.talk([["Norb", "...It's a NOODLE."], ["Norb", "It's been up there in the dark this whole time. It only needed an INCH."]])
+	await g.talk([["Norb", "...It's a noodle."], ["Norb", "It's been up there in the dark this whole time. It only needed an inch."]])
 	g.cam_back()
 	g.loose()
 	Purse.earn(g, 40, "It was taped under the socket. \"FOR WHOEVER GETS AROUND TO IT.\"")
@@ -691,7 +691,7 @@ static func _jar(g: Game, n: int) -> void:
 	if num("jar"):
 		Sound.play("munch")
 		G.nerve = 0.0
-		g.bark(["It's a 1991. You can taste the EFFORT.", "Crunchy. After all THAT. That's a pickle with CHARACTER.", "They've all come by for one. There's a LINE some days. There's always one left."][n % 3])
+		g.bark(["It's a 1991. You can taste the effort.", "Crunchy. After all that. That's a pickle with character.", "They've all come by for one. There's a LINE some days. There's always one left."][n % 3])
 		return
 	if n == 0: await g.talk([["Norb", "It's a jar of pickles. There's a card. \"THE JAR. STUCK SINCE 1991. GOOD LUCK.\""], ["Norb", "There's tooth marks. There's a dent from a BOWLING BALL."]])
 	g.lock()
@@ -700,17 +700,17 @@ static func _jar(g: Game, n: int) -> void:
 	g.loose()
 	match i:
 		0: await g.talk([["Norb", "Nnnnnnngh."], ["Norb", "My HAT moved. The lid didn't."]])
-		1: await g.talk([["Norb", "You're a very good jar. You've made your POINT."], ["Norb", "...It's thinking about it."]])
+		1: await g.talk([["Norb", "You're a very good jar. You've made your point."], ["Norb", "...It's thinking about it."]])
 		2: await _open(g)
 
 
 static func _open(g: Game) -> void:
 	var her := g.place.folk.has("Connie")
-	await g.talk([["Norb", "Everybody's gone LEFT. \"Lefty loosey.\" Who BENEFITS from that?"], ["Norb", "So I'm going RIGHT."]])
+	await g.talk([["Norb", "Everybody's gone left. \"Lefty loosey.\" Who BENEFITS from that?"], ["Norb", "So I'm going right."]])
 	Sound.play("pop")
 	put("jar", 1)
 	_changed(g.place)
-	await g.talk([["Norb", "..."]] + ([["Connie", "..."]] if her else []) + [["Norb", "The lid's on BACKWARDS. The whole street's been TIGHTENING it."], ["Norb", "There's a card in it, in a sandwich bag. \"THE CRANK GOES THE WRONG WAY, TOO. SORRY.\""], ["Norb", "And there's a KEY."]]
+	await g.talk([["Norb", "..."]] + ([["Connie", "..."]] if her else []) + [["Norb", "The lid's on backwards. The whole street's been TIGHTENING it."], ["Norb", "There's a card in it, in a sandwich bag. \"THE CRANK GOES THE WRONG WAY, TOO. SORRY.\""], ["Norb", "And there's a key."]]
 		+ ([["Connie", "Oh, that's my... That's somebody's key. I'll look after it."], ["Norb", "Is it for your house?"], ["Connie", "It might be. I'll go and check. In a minute. I don't want to look eager."]] if her else []))
 	Purse.earn(g, 40, "Everybody who had a turn put a dollar in the pot. Forty of them had a turn.")
 	G.save()
@@ -719,13 +719,13 @@ static func _open(g: Game) -> void:
 static func _crank(g: Game, n: int) -> void:
 	if num("face"):
 		Sound.play("whir", -8.0)
-		g.bark(["I gave it half a turn. He NODDED.", "Around it goes. The wrong way. It's the only thing in town that agrees with me."][n % 2])
+		g.bark(["I gave it half a turn. He nodded.", "Around it goes. The wrong way. It's the only thing in town that agrees with me."][n % 2])
 		return
 	if num("jar") == 0:
 		Sound.play("locked")
-		g.bark(["It's a crank. It's for the balloon. It won't TURN. There's a tag. \"INSTRUCTIONS: IN THE JAR.\"", "I leaned on it. It leaned BACK. I'd need the instructions. They're in a JAR, it says."][n % 2])
+		g.bark(["It's a crank. It's for the balloon. It won't turn. There's a tag. \"INSTRUCTIONS: IN THE JAR.\"", "I leaned on it. It leaned back. I'd need the instructions. They're in a JAR, it says."][n % 2])
 		return
-	await g.talk([["Norb", "The WRONG way. All right."], ["Norb", "...It's GOING."]])
+	await g.talk([["Norb", "The WRONG way. All right."], ["Norb", "...It's going."]])
 	g.lock()
 	Sound.play("whir")
 	put("face", 1)
@@ -737,7 +737,7 @@ static func _crank(g: Game, n: int) -> void:
 	t.tween_property(b, "rotation:y", deg_to_rad(405), 0.1 if g.robot else 3.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await t.finished
 	Sound.play("cheer", -8.0)
-	await g.talk([["Norb", "It's got a FACE."], ["Norb", "It's been smiling at the TREES. Since 1991."]])
+	await g.talk([["Norb", "It's got a face."], ["Norb", "It's been smiling at the trees. Since 1991."]])
 	g.cam_back()
 	g.loose()
 	g.ui.toast("The other side of the pickle", "The whole street can see it now.", Color("a8e07a"))
@@ -751,22 +751,22 @@ static func _half(g: Game, n: int) -> void:
 	if num("gave"):
 		if num("tip") == 0:
 			put("tip", 1)
-			await g.talk([["Norb", "The box has gone in. I don't know HOW. The door's the size of a playing card."], ["Norb", "They've left something on the mat. It's folded up very SMALL."]])
+			await g.talk([["Norb", "The box has gone in. I don't know how. The door's the size of a playing card."], ["Norb", "They've left something on the mat. It's folded up very small."]])
 			Purse.earn(g, 15, "\"FOR THE MAN WHO LOOKED DOWN.\" He needed his glasses to read it.")
 			G.save()
 			return
-		g.bark(["There's a light on. There's a tiny radio. It's the BALL GAME.", "I knocked with one finger. Somebody turned the radio DOWN. We're all being very polite."][n % 2])
+		g.bark(["There's a light on. There's a tiny radio. It's the BALL GAME.", "I knocked with one finger. Somebody turned the radio down. We're all being very polite."][n % 2])
 		return
 	if num("half") == 0:
 		put("half", 1)
-		await g.talk([["Norb", "It's a front door. It's as big as a playing CARD."], ["Norb", "It's got a mat. It's got a mailbox. It's got a NUMBER."], ["Norb", "\"41½.\""]])
+		await g.talk([["Norb", "It's a front door. It's as big as a playing card."], ["Norb", "It's got a mat. It's got a mailbox. It's got a number."], ["Norb", "\"41½.\""]])
 		G.save()
 		return
-	g.bark(["Forty one and a HALF. Somebody ought to be told. Somebody with a BOX.", "The doorstep's been swept. With what, an EYELASH?"][n % 2])
+	g.bark(["Forty one and a half. Somebody ought to be told. Somebody with a box.", "The doorstep's been swept. With what, an eyelash?"][n % 2])
 
 
 static func _deliver(g: Game) -> void:
-	await g.talk([["Norb", "Forty one and a half. It's down by the stump. At the end."], ["Ned", "There's no house by the stump."], ["Norb", "Look DOWN."], ["Ned", "..."], ["Ned", "I've walked past that four thousand times."], ["Ned", "I said good morning to it. I thought it was a mushroom."]])
+	await g.talk([["Norb", "Forty one and a half. It's down by the stump. At the end."], ["Ned", "There's no house by the stump."], ["Norb", "Look down."], ["Ned", "..."], ["Ned", "I've walked past that four thousand times."], ["Ned", "I said good morning to it. I thought it was a mushroom."]])
 	put("gave", 1)
 	put("t_Ned, after", 0)
 	Sound.play("item")

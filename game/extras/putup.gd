@@ -11,8 +11,8 @@ const WHEN := {
 }
 ## Rooms that take something off the workbench to get into: which one.
 const BEHIND := {"ws_stor": "key", "ws_roof": "hook", "ws_dogs": "whistle", "ws_cave": "goggles", "ws_meet": "badge", "ws_sky": "balloon"}
-const NOTICED := ["That wasn't up BEFORE.", "Somebody's put something up. While I was out.", "New paper. Old wall. Somebody's been BUSY.", "There's something on that wall. There wasn't."]
-const FACTS := ["Paper's made from trees. So a poster's a tree, telling you about a SALE.", "Nobody ever sees who puts posters up. Ask anybody. They were just THERE."]
+const NOTICED := ["That wasn't up before.", "Somebody's put something up. While I was out.", "New paper. Old wall. Somebody's been busy.", "There's something on that wall. There wasn't."]
+const FACTS := ["Paper's made from trees. So a poster's a tree, telling you about a sale.", "Nobody ever sees who puts posters up. Ask anybody. They were just there."]
 
 static var _at: Place # where it was last sorted out
 static var _off := {} # what's not up there just now, and what there was to say about it

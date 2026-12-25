@@ -245,7 +245,7 @@ class Tail extends Mini:
 						Sound.play("clue", -6.0)
 					else:
 						notes.append("")
-						_slip("He did SOMETHING. I was too far back to see what.")
+						_slip("He did something. I was too far back to see what.")
 					n += 1
 				elif left <= 0.0:
 					state = "hm"
@@ -275,10 +275,10 @@ class Tail extends Mini:
 		if seen >= 1.0:
 			seen = 0.0
 			grace = 2.5
-			_slip("He's SEEN me. I waved. Why did I WAVE?")
+			_slip("He's SEEN me. I waved. Why did I wave?")
 		if tx - x < 2.0 and grace <= 0.0:
 			grace = 3.0
-			_slip("Too CLOSE. I could smell his gum.")
+			_slip("Too close. I could smell his gum.")
 		lost = lost + dt if tx - x > 11.5 else maxf(0.0, lost - dt * 2.0)
 		if lost > 2.6:
 			lost = 0.0
@@ -443,7 +443,7 @@ class Dusting extends Mini:
 			out_.append(pick)
 			slips += 1
 			Sound.play("bonk")
-			said = ["Not a match. The lines go the other WAY.", "No. Close. You can't be CLOSE, with a finger.", "That's not it. I'd stake my hat on it. Not THIS hat."][slips % 3]
+			said = ["Not a match. The lines go the other way.", "No. Close. You can't be CLOSE, with a finger.", "That's not it. I'd stake my hat on it. Not THIS hat."][slips % 3]
 
 	func step(dt: float) -> void:
 		if not ended and not robot and pick < 0:
@@ -605,7 +605,7 @@ class Listen extends Mini:
 			end(maxf(1.0, 4.0 - round_) if todo.is_empty() else 0.0, 0.1 if robot else 3.0)
 			return
 		round_ += 1
-		last = "They're saying it AGAIN. People always do. Nobody was listening the first time either."
+		last = "They're saying it again. People always do. Nobody was listening the first time either."
 
 	func garble(s: String, k: float) -> String:
 		var out := ""
@@ -774,7 +774,7 @@ class Car extends Mini:
 					slips += 1
 					safe = 2.2
 					vel = (at - f.at).normalized() * 5.0
-					say(["That was a FOOT. It's fine. They think it's a mouse. It's FINE.", "STEPPED on. The antenna's bent. It gets one more station now.", "\"What was that?\" Nothing! It was NOTHING!"][slips % 3])
+					say(["That was a foot. It's fine. They think it's a mouse. It's fine.", "STEPPED on. The antenna's bent. It gets one more station now.", "\"What was that?\" Nothing! It was NOTHING!"][slips % 3])
 					Sound.play("squeak")
 		car.position = real(at) + Vector3(0, 0.02, 0)
 		if vel.length() > 0.3: car.rotation.y = lerp_angle(car.rotation.y, atan2(vel.x, vel.y), 1.0 - exp(-dt * 12.0))
@@ -793,7 +793,7 @@ class Car extends Mini:
 		else: on_ = 0.0
 		if t > long() and n < 3:
 			Sound.play("bad")
-			say("The battery's gone. I'll have to go and get it with a BROOM.")
+			say("The battery's gone. I'll have to go and get it with a broom.")
 			end(1.0 if n > 0 else 0.0, 2.6)
 
 	func _draw() -> void:

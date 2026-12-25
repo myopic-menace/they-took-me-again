@@ -6,7 +6,7 @@ extends RefCounted
 
 const NORBS := {"Norb #1": [61.0, 41.4, 200], "Norb #2": [63.2, 41.0, 180], "Norb #3": [65.4, 41.4, 160]}
 const FIX := ["oh_fposter", "oh_fchair", "oh_fpc", "oh_fbed", "oh_fpizza"]
-const RIDES := [["oh_r_commute", "Ride The Commute", "It's their fastest ride. It's cars.", "@Ride Vleem"], ["oh_r_dmv", "Stand in line at the DMV", "It's the most popular thing here. That's not a joke. There's a LINE.", "@Line Vleem"], ["oh_r_lawn", "See The Lawn", "Somebody's paying to mow it.", "@Lawn Vleem"], ["oh_r_food", "Eat something from Earth", "\"TENDERS, WE THINK.\"", "@Fry Vleem"]]
+const RIDES := [["oh_r_commute", "Ride The Commute", "It's their fastest ride. It's cars.", "@Ride Vleem"], ["oh_r_dmv", "Stand in line at the DMV", "It's the most popular thing here. That's not a joke. There's a line.", "@Line Vleem"], ["oh_r_lawn", "See The Lawn", "Somebody's paying to mow it.", "@Lawn Vleem"], ["oh_r_food", "Eat something from Earth", "\"TENDERS, WE THINK.\"", "@Fry Vleem"]]
 
 var s: Story
 var g: Game:
@@ -79,7 +79,7 @@ func folk() -> void:
 
 func steps() -> Array:
 	var fixes := []
-	for q: Array in [["oh_f_poster", "The poster", "oh_fposter"], ["oh_f_chair", "The Throne", "oh_fchair"], ["oh_f_pc", "The computer", "oh_fpc"], ["oh_f_bed", "The bed", "oh_fbed"], ["oh_f_pizza", "The pizza boxes", "oh_fpizza"]]: fixes.append([q[0], "Fix it: " + q[1], "It's nearly right. That's the worst kind of WRONG.", q[2]])
+	for q: Array in [["oh_f_poster", "The poster", "oh_fposter"], ["oh_f_chair", "The Throne", "oh_fchair"], ["oh_f_pc", "The computer", "oh_fpc"], ["oh_f_bed", "The bed", "oh_fbed"], ["oh_f_pizza", "The pizza boxes", "oh_fpizza"]]: fixes.append([q[0], "Fix it: " + q[1], "It's nearly right. That's the worst kind of wrong.", q[2]])
 	return [
 	{"id": "oh_gate", "aside": true, "no_cases": true, "place": "ohioland", "spot": "gate", "turn": 90.0, "hour": 10.0, "title": ["SOMEWHERE THAT ISN'T OHIO", "Ohioland!"], "goal": "Get in", "sub": "There's somebody at the turnstile. She's got a lanyard. They've ALL got lanyards.", "at": "@Gate Vleem", "need": ["oh_in"],
 		"cast": folk,
@@ -92,8 +92,8 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Gate Vleem": func() -> void:
-				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go around the side."], ["Norb", "I'm not staff. I'm a HUMAN."], ["Gate Vleem", "Wow. That's really good. The pointing, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
-					["Norb", "The new WHAT?"], ["Gate Vleem", "Auditions are at three. Your beard's coming off at the side."], ["Norb", "That's my FACE."], ["Gate Vleem", "Never breaks character. LOVE it."]])
+				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go around the side."], ["Norb", "I'm not staff. I'm a human."], ["Gate Vleem", "Wow. That's really good. The pointing, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
+					["Norb", "The new WHAT?"], ["Gate Vleem", "Auditions are at three. Your beard's coming off at the side."], ["Norb", "That's my face."], ["Gate Vleem", "Never breaks character. LOVE it."]])
 				Sound.play("item")
 				_open()
 				s.done("oh_in")}},
@@ -107,43 +107,43 @@ func steps() -> Array:
 		"on": {
 			"@Ride Vleem": func() -> void:
 				if G.did("oh_r_commute"):
-					g.bark("I've done that ride. I did it for a whole summer. It was called a JOB.")
+					g.bark("I've done that ride. I did it for a whole summer. It was called a job.")
 					return
-				await talk([["Ride Vleem", "The Commute! It's our fastest ride! It doesn't move!"], ["Norb", "It's a traffic jam."], ["Ride Vleem", "Forty minutes! People come out WEEPING! When the light goes green, you honk at the one in front. That's all there is!"], ["Norb", "...That's all there IS."]])
+				await talk([["Ride Vleem", "The Commute! It's our fastest ride! It doesn't move!"], ["Norb", "It's a traffic jam."], ["Ride Vleem", "Forty minutes! People come out WEEPING! When the light goes green, you honk at the one in front. That's all there is!"], ["Norb", "...That's all there is."]])
 				var k := await g.play(Commute.new())
-				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! There's a button for that! It had DUST on it!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
+				await talk([["Ride Vleem", "You honked like you MEANT it!"] if k > 0.6 else ["Ride Vleem", "You let somebody IN! There's a button for that! It had dust on it!"], ["Norb", "I don't even know who I was ANGRY at."], ["Ride Vleem", "That's in the brochure!"]])
 				s.done("oh_r_commute"),
 			"@Line Vleem": func() -> void:
 				if G.did("oh_r_dmv"):
 					await talk([["Line Vleem", "Back again? It's a different line now. It's the same line."]])
 					return
-				await talk([["Norb", "How long's the line?"], ["Line Vleem", "The line IS the ride."], ["Norb", "What happens when you get to the front?"], ["Line Vleem", "It's the wrong form. You go to the back. They SCREAM."], ["Norb", "Does anybody ever get a license?"], ["Line Vleem", "What's a license?"], ["Norb", "..."], ["Norb", "I don't think anybody KNOWS."]])
+				await talk([["Norb", "How long's the line?"], ["Line Vleem", "The line IS the ride."], ["Norb", "What happens when you get to the front?"], ["Line Vleem", "It's the wrong form. You go to the back. They scream."], ["Norb", "Does anybody ever get a license?"], ["Line Vleem", "What's a license?"], ["Norb", "..."], ["Norb", "I don't think anybody knows."]])
 				s.done("oh_r_dmv"),
 			"@Lawn Vleem": func() -> void:
 				if G.did("oh_r_lawn"):
-					g.bark("He's doing the edges. He's gone SOMEWHERE. I'm not going to wake him.")
+					g.bark("He's doing the edges. He's gone somewhere. I'm not going to wake him.")
 					return
-				await talk([["Lawn Vleem", "I mowed a STRIPE! And then a stranger went past, and I looked at the sky, and I said \"SUPPOSED TO RAIN LATER\"!"], ["Norb", "And what did the stranger say?"], ["Lawn Vleem", "He said \"WE NEED IT\"!"], ["Norb", "..."], ["Norb", "That's the most Ohio thing I've ever heard. I need to hold on to the BUS."], ["Lawn Vleem", "What's rain?"]])
+				await talk([["Lawn Vleem", "I mowed a STRIPE! And then a stranger went past, and I looked at the sky, and I said \"SUPPOSED TO RAIN LATER\"!"], ["Norb", "And what did the stranger say?"], ["Lawn Vleem", "He said \"WE NEED IT\"!"], ["Norb", "..."], ["Norb", "That's the most Ohio thing I've ever heard. I need to hold on to the bus."], ["Lawn Vleem", "What's rain?"]])
 				s.done("oh_r_lawn"),
 			"@Fry Vleem": func() -> void:
 				if G.did("oh_r_food"):
 					await talk([["Fry Vleem", "I've put the feeling in. Try it now."], [null, "munch"], ["Norb", "...That's a spoon. But it's a spoon that CARES."]])
 					return
-				await talk([["Fry Vleem", "Real Earth food! Fresh from the ground!"], ["Norb", "That's a remote control. In BREADCRUMBS."], ["Fry Vleem", "It's very crunchy."], ["Norb", "The sign says TENDERS."], ["Fry Vleem", "It says \"TENDERS, WE THINK\". We looked it up. It said tender's a feeling."], ["Norb", "It's not a feeling, it's a..."], ["Norb", "..."], ["Norb", "No. It is. It IS a feeling. But it's ALSO a chicken. Get a pencil. I'm only going to say this for an HOUR."]])
+				await talk([["Fry Vleem", "Real Earth food! Fresh from the ground!"], ["Norb", "That's a remote control. In BREADCRUMBS."], ["Fry Vleem", "It's very crunchy."], ["Norb", "The sign says tenders."], ["Fry Vleem", "It says \"TENDERS, WE THINK\". We looked it up. It said tender's a feeling."], ["Norb", "It's not a feeling, it's a..."], ["Norb", "..."], ["Norb", "No. It is. It IS a feeling. But it's also a chicken. Get a pencil. I'm only going to say this for an hour."]])
 				await g.ui.fade(1.0, 0.4)
 				g.set_hour(14.8, true)
 				if not g.robot: await g.ui.title("AN HOUR LATER", "And Then He Did The Sauces", 1.6)
 				await g.ui.fade(0.0, 0.4)
-				await talk([["Fry Vleem", "I'm crying. Is that part of it?"], ["Norb", "That's the MUSTARD. ...Yeah. It's part of it."]])
+				await talk([["Fry Vleem", "I'm crying. Is that part of it?"], ["Norb", "That's the mustard. ...Yeah. It's part of it."]])
 				s.done("oh_r_food")},
-		"after": func() -> void: await g.talk([["Norb", "They got the traffic right. And the DMV. And the lawn. It's all WRONG, and they got it right."], ["Norb", "It's three o'clock. There's an audition. For ME. I think I've got a CHANCE."]])},
+		"after": func() -> void: await g.talk([["Norb", "They got the traffic right. And the DMV. And the lawn. It's all WRONG, and they got it right."], ["Norb", "It's three o'clock. There's an audition. For me. I think I've got a chance."]])},
 
 	{"id": "oh_audition", "aside": true, "no_cases": true, "place": "ohioland", "back": "stage", "goal": "Audition for the part of Norb", "sub": "The stage, at the far end of Main Street.", "at": "@Director Vlan", "need": ["oh_fourth"],
 		"cast": folk,
 		"on": {"@Director Vlan": _audition,
 			"@Norb #1": func() -> void: await talk([["Norb #1", "WELL, ACTUALLY. WELL, ACTUALLY. WELL, ACTUALLY."], ["Norb", "What's he actually-ing?"], ["Norb #1", "I DO NOT KNOW. IS THERE A SECOND HALF?"]]),
-			"@Norb #2": func() -> void: await talk([["Norb #2", "I am in a BASEMENT. I have a HAT. My mother is UPSTAIRS."], ["Norb", "...That's just FACTS."]]),
-			"@Norb #3": func() -> void: await talk([["Norb #3", "...Tender."], ["Norb", "Oh, he's GOOD."]])}},
+			"@Norb #2": func() -> void: await talk([["Norb #2", "I am in a basement. I have a hat. My mother is upstairs."], ["Norb", "...That's just facts."]]),
+			"@Norb #3": func() -> void: await talk([["Norb #3", "...Tender."], ["Norb", "Oh, he's good."]])}},
 
 	{"id": "oh_night", "aside": true, "no_cases": true, "place": "ohioland", "spot": "show", "turn": 180.0, "hour": 22.0, "title": ["OHIOLAND, AFTER CLOSING", "The Basement Experience"], "goal": "Put your basement right", "sub": "", "at": func() -> String:
 			for q: Array in fixes:
@@ -155,21 +155,21 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.9)
 			await g.wait(0.9)
-			await say("Norb", "\"THE BASEMENT EXPERIENCE. OPENS TOMORROW.\" It's my ROOM. They're going to stand behind a rope and look at my ROOM.")
-			await say("Norb", "Well, if it's got my name on it, it's going to be RIGHT.")
+			await say("Norb", "\"THE BASEMENT EXPERIENCE. OPENS TOMORROW.\" It's my room. They're going to stand behind a rope and look at my room.")
+			await say("Norb", "Well, if it's got my name on it, it's going to be right.")
 			g.hush()
 			g.loose(),
 		"on": {
 			"oh_fposter": func() -> void: await _fix("oh_f_poster", "oh_fposter", [["Norb", "\"THEY'RE OUT TO LUNCH.\" No! Out THERE! They're out THERE!"], [null, "squeak"], ["Norb", "There. ...They might ALSO be at lunch."]]),
-			"oh_fchair": func() -> void: await _fix("oh_f_chair", "oh_fchair", [["Norb", "The Throne. It's CLEAN. It goes all the way UP. Who sits like that? A JUDGE?"], [null, "clunk"], ["Norb", "Tape. Crumbs. And a lean. It's got to have a LEAN."]]),
-			"oh_fpc": func() -> void: await _fix("oh_f_pc", "oh_fpc", [["Norb", "That's a microwave. They've put a keyboard on a MICROWAVE."], [null, "beep"], ["Norb", "...It's faster than mine. I hate that. I'm slowing it DOWN."]]),
-			"oh_fbed": func() -> void: await _fix("oh_f_bed", "oh_fbed", [["Norb", "It's MADE. Somebody's made the bed. With CORNERS. What do they think I am, a PRISONER?"], [null, "rustle"], ["Norb", "Better. You can see the shape of a man who gave UP."]]),
+			"oh_fchair": func() -> void: await _fix("oh_f_chair", "oh_fchair", [["Norb", "The Throne. It's clean. It goes all the way up. Who sits like that? A JUDGE?"], [null, "clunk"], ["Norb", "Tape. Crumbs. And a lean. It's got to have a lean."]]),
+			"oh_fpc": func() -> void: await _fix("oh_f_pc", "oh_fpc", [["Norb", "That's a microwave. They've put a keyboard on a microwave."], [null, "beep"], ["Norb", "...It's faster than mine. I hate that. I'm slowing it down."]]),
+			"oh_fbed": func() -> void: await _fix("oh_f_bed", "oh_fbed", [["Norb", "It's made. Somebody's made the bed. With corners. What do they think I am, a prisoner?"], [null, "rustle"], ["Norb", "Better. You can see the shape of a man who gave up."]]),
 			"oh_fpizza": func() -> void: await _fix("oh_f_pizza", "oh_fpizza", [["Norb", "One pizza box. ONE. Closed. With a pizza in it. It's like they've never met anybody."], [null, "slam"], ["Norb", "Nine. Empty. Load bearing. THAT'S a home."]]),
-			"oh_fcat": func() -> void: await talk([["Norb", "\"COMMANDER BISCUITS.\" It's a biscuit. It's a biscuit with EARS."], ["Norb", "..."], ["Norb", "Leave it. Leave it EXACTLY like that."]]),
+			"oh_fcat": func() -> void: await talk([["Norb", "\"COMMANDER BISCUITS.\" It's a biscuit. It's a biscuit with ears."], ["Norb", "..."], ["Norb", "Leave it. Leave it EXACTLY like that."]]),
 			"@Glorna": _kitchen},
 		"after": func() -> void: await g.ui.fade(1.0, 0.8)},
 
-	{"id": "oh_show", "aside": true, "no_cases": true, "place": "ohioland", "spot": "show", "turn": 180.0, "hour": 11.0, "title": ["OHIOLAND, OPENING DAY", "The Basement Experience"], "goal": "Teach three Norbs to stand wrong", "sub": "They've gone stiff. It's NERVES. They've got POSTURE.", "at": "@Norb #3", "need": ["oh_opened"],
+	{"id": "oh_show", "aside": true, "no_cases": true, "place": "ohioland", "spot": "show", "turn": 180.0, "hour": 11.0, "title": ["OHIOLAND, OPENING DAY", "The Basement Experience"], "goal": "Teach three Norbs to stand wrong", "sub": "They've gone stiff. It's nerves. They've got posture.", "at": "@Norb #3", "need": ["oh_opened"],
 		"cast": folk,
 		"run": func() -> void:
 			g.lock()
@@ -177,7 +177,7 @@ func steps() -> Array:
 			await g.wait(0.8)
 			await say("Director Vlan", "It's a DISASTER! There's two hundred people out there, and my Norbs are standing UP!")
 			await say("Norb #1", "WELL, ACTUALLY, I AM VERY NERVOUS.")
-			await say("Norb", "Out of the way. This is a job for the worst Norb there IS.")
+			await say("Norb", "Out of the way. This is a job for the worst Norb there is.")
 			g.hush()
 			g.loose(),
 		"on": {"@Norb #1": _show, "@Norb #2": _show, "@Norb #3": _show, "@Director Vlan": _show,
@@ -207,7 +207,7 @@ func _swap(id: String) -> void:
 
 func _fix(flag: String, id: String, lines: Array) -> void:
 	if G.did(flag):
-		g.bark("That's the one thing in this whole place that's ACCURATE.")
+		g.bark("That's the one thing in this whole place that's accurate.")
 		return
 	g.lock()
 	await say(lines[0][0], lines[0][1])
@@ -220,36 +220,36 @@ func _fix(flag: String, id: String, lines: Array) -> void:
 	s.done(flag)
 	for f: String in ["oh_f_poster", "oh_f_chair", "oh_f_pc", "oh_f_bed", "oh_f_pizza"]:
 		if not G.did(f): return
-	g.bark("There's a light on. Next door. ...Is that MEATLOAF?")
+	g.bark("There's a light on. Next door. ...Is that meatloaf?")
 
 
 func _audition() -> void:
 	if G.did("oh_fourth"): return
-	await talk([["Director Vlan", "Norbs! On the stage! We open TOMORROW! Give me your BEST!"], ["Norb #1", "WELL, ACTUALLY. MY MOTHER IS UPSTAIRS."], ["Norb #2", "I am in a BASEMENT. I have a HAT."], ["Norb #3", "...Tender."], ["Norb", "That last one's pretty GOOD."], ["Director Vlan", "And you! Number Four! You've got the look. You've got the SLOUCH. Let's see if you can ACT."]])
+	await talk([["Director Vlan", "Norbs! On the stage! We open TOMORROW! Give me your BEST!"], ["Norb #1", "WELL, ACTUALLY. MY MOTHER IS UPSTAIRS."], ["Norb #2", "I am in a basement. I have a hat."], ["Norb #3", "...Tender."], ["Norb", "That last one's pretty good."], ["Director Vlan", "And you! Number Four! You've got the look. You've got the SLOUCH. Let's see if you can act."]])
 	g.lock()
 	await say("Director Vlan", "It's two in the afternoon. What does Norb DO?")
 	await g.ask(["Go back to sleep", "Check the forum", "Put on a hat, and go back to sleep"])
 	await say("Director Vlan", "No, no, no. Norb would SALUTE THE MOON.")
 	await say("Norb", "I've never saluted the...")
-	await say("Director Vlan", "Somebody tells Norb his hat's nice. What does he SAY?")
+	await say("Director Vlan", "Somebody tells Norb his hat's nice. What does he say?")
 	var i := await g.ask(["\"It's a TRILBY.\"", "\"...Thank you.\"", "\"WHO SENT YOU?\""])
 	await say("Director Vlan", ["Too angry.", "\"Thank you\"? Norb would never say thank you. Everybody knows that.", "Too friendly."][i])
 	await say("Norb", "...")
 	await say("Director Vlan", "Last one. Norb. Why do you live in a basement?")
 	i = await g.ask(["\"It's STRATEGIC.\"", "\"Somebody's got to listen.\"", "\"...I don't know.\""])
-	await say("Norb", ["It's strategic. It's... underground. It's where you'd put a... It's strategic.", "Somebody's got to listen. In case anybody calls. What if they called, and nobody was UP?", "...I don't know. I went down there to fix the radio. And then it was a different YEAR."][i])
+	await say("Norb", ["It's strategic. It's... underground. It's where you'd put a... It's strategic.", "Somebody's got to listen. In case anybody calls. What if they called, and nobody was up?", "...I don't know. I went down there to fix the radio. And then it was a different year."][i])
 	await say("Director Vlan", "...")
-	await say("Director Vlan", "Hm. No. Too real. Our Norb's a COMEDY.")
+	await say("Director Vlan", "Hm. No. Too real. Our Norb's a comedy.")
 	await say("Director Vlan", "In fourth place: Number Four!")
 	await say("Norb", "There ARE only four of us!")
 	await say("Director Vlan", "And the winner is Number THREE!")
 	g.place.folk["Norb #3"].pose = "cheer"
 	Sound.play("cheer")
 	await say("Norb #3", "TENDER!")
-	await say("Norb", "I lost. At being ME.")
+	await say("Norb", "I lost. At being me.")
 	g.face(g.place.folk["Norb #3"], g.norb)
 	await say("Norb #3", "You're really good. You've just got to believe in it more.")
-	await say("Norb", "...He's got a normal VOICE.")
+	await say("Norb", "...He's got a normal voice.")
 	g.hush()
 	await g.ui.fade(1.0, 0.8)
 	g.loose()
@@ -260,17 +260,17 @@ func _kitchen() -> void:
 	if G.did("oh_kitchen"): return
 	for f: String in ["oh_f_poster", "oh_f_chair", "oh_f_pc", "oh_f_bed", "oh_f_pizza"]:
 		if not G.did(f):
-			g.bark("There's somebody in there. I'll finish my own room FIRST.")
+			g.bark("There's somebody in there. I'll finish my own room first.")
 			return
 	var gl: Person = g.place.folk["Glorna"]
 	g.lock()
 	g.face(g.norb, gl)
-	await say("Norb", "This is Mom's KITCHEN.")
-	await say("Norb", "The faucet drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is PERFECT. Nobody up here could KNOW that.")
+	await say("Norb", "This is Mom's kitchen.")
+	await say("Norb", "The faucet drips. The clock's eight minutes fast. Everything else in this place is wrong, and this is perfect. Nobody up here could KNOW that.")
 	await say("Glorna", "Nine minutes, dear. It lost one in the spring.")
 	await say("Norb", "...Glorna?")
 	await say("Glorna", "It's my park, dear. I drew it all on napkins. I've only ever really seen the one room, you see. And what's out the window.")
-	await say("Norb", "You built the whole of OHIO. From a WINDOW.")
+	await say("Norb", "You built the whole of Ohio. From a window.")
 	await say("Glorna", "There was a man mowing. He looked so happy. And there was a bit of road, and the cars never moved, so I thought, well, that must be a ride.")
 	await say("Norb", "What about the DMV?")
 	await say("Glorna", "Your mother described it. I thought she was being poetic.")
@@ -305,14 +305,14 @@ func _kitchen() -> void:
 
 func _show() -> void:
 	if G.did("oh_opened"): return
-	await talk([["Norb", "Shoulders. Let them GO. No. Further. You're not tired, you're DISAPPOINTED."], ["Norb #2", "In WHAT?"], ["Norb", "Start with birds. Work OUT. Do what I do."]])
+	await talk([["Norb", "Shoulders. Let them go. No. Further. You're not tired, you're disappointed."], ["Norb #2", "In WHAT?"], ["Norb", "Start with birds. Work out. Do what I do."]])
 	var k := await g.play(Slouch.new())
 	g.lock()
 	for n: String in NORBS: g.place.folk[n].pose = "hips" if n == "Norb #1" else "bored" if n == "Norb #2" else "type"
 	Sound.play("cheer")
 	await say("Director Vlan", "They're SAGGING! It's MAGNIFICENT!" if k > 0.5 else "They've fallen over! ...It's MAGNIFICENT!")
 	await say("Norb #1", "WELL, ACTUALLY... it's a TRILBY.")
-	await say("Norb", "That's three of me. That's three of me, and nobody's LAUGHING. They're... they're taking notes.")
+	await say("Norb", "That's three of me. That's three of me, and nobody's laughing. They're... they're taking notes.")
 	var m := _put("Mom", 53.0, 24.6, 180)
 	Sound.play("door")
 	await g.wait(0.5)
@@ -335,7 +335,7 @@ func _show() -> void:
 	Sound.play("whoosh", -6.0)
 	await g.wait(0.8)
 	Sound.play("cheer")
-	await say("Norb", "They're clapping. They're clapping a KETTLE.")
+	await say("Norb", "They're clapping. They're clapping a kettle.")
 	g.cam_back()
 	g.face(g.norb, g.place.folk["Norb #3"])
 	await say("Norb #3", "...Tender.")
@@ -362,7 +362,7 @@ class Commute extends Mini:
 	var held := 0.0 # how long it's been green
 	var fake := -1
 	var sum := 0.0
-	var said := "Wait for GREEN."
+	var said := "Wait for green."
 	var honk := 0.0
 	var roll := 0.0
 	var pause := 0.0
@@ -390,7 +390,7 @@ class Commute extends Mini:
 		if green:
 			held += dt
 			if held > Settings.by(2.0, 1.4):
-				said = "The one BEHIND honked first. At YOU."
+				said = "The one BEHIND honked first. At you."
 				Sound.play("honk", -8.0, 0.7)
 				pause = 1.3
 			return
@@ -414,7 +414,7 @@ class Commute extends Mini:
 			said = "%.2f seconds. %s" % [held, "RUTHLESS." if held < 0.35 else "That's Ohio." if held < 0.65 else "A bit polite."]
 			roll = 1.0
 		else:
-			said = Fresh.of(["That's not a COLOR here.", "It wasn't green. He's looking in his MIRROR.", "Too soon. Now it's PERSONAL."])
+			said = Fresh.of(["That's not a COLOR here.", "It wasn't green. He's looking in his mirror.", "Too soon. Now it's personal."])
 		pause = 1.3
 
 	func _draw() -> void:

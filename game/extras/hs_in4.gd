@@ -12,8 +12,8 @@ const LOOKS := {
 }
 const NAMES := {"Cleo": "f0a888", "Abner": "e0a0a8", "Lenore": "b0d0a8", "Otha": "98c8f0"}
 const FACTS := [
-	["@Abner", "The brake came before the elevator. Somebody had to be willing to fall FIRST."],
-	["@Otha", "A big raindrop falls at twenty miles an hour. That's under the LIMIT. It knows what it's doing."]]
+	["@Abner", "The brake came before the elevator. Somebody had to be willing to fall first."],
+	["@Otha", "A big raindrop falls at twenty miles an hour. That's under the limit. It knows what it's doing."]]
 
 # ---------------------------------------------------------------- what they've got to say
 
@@ -33,13 +33,13 @@ const UNPACK := [ # [what she says first, what can come out of the suitcase, wha
 const ABNER := [
 	[["Abner", "Step in, please. Watch the doors."], ["Norb", "This is a LIVING ROOM."], ["Abner", "First floor. Living room. Going up?"]],
 	[["Abner", "Forty three years at Hadley's, downtown. Four floors and a basement. Then they got the escalator."], ["Norb", "What's wrong with an escalator?"], ["Abner", "Nobody says good morning to it."]],
-	[["Norb", "This house has only got one FLOOR."], ["Abner", "Then we'll have it to ourselves."]],
+	[["Norb", "This house has only got one floor."], ["Abner", "Then we'll have it to ourselves."]],
 	[["Abner", "You always face the doors. It isn't a rule. People just do it. I had the back of every head in town."]]]
 const ABNER_AFTER := [
 	[["Abner", "Roof again, sir?"], ["Norb", "How did you know?"], ["Abner", "You've got a roof look about you."]],
 	[["Abner", "I go up there myself now, some nights. I tell myself to watch my step."]]]
 const FLOORS := [ # [what he calls out, what's said once the doors are open]
-	["Second floor. Linens, luggage, ladies' gloves.", [["Norb", "It's the same ROOM."], ["Abner", "Look again, sir."], ["Norb", "...There's LAUNDRY. There wasn't any laundry on the first floor."]]],
+	["Second floor. Linens, luggage, ladies' gloves.", [["Norb", "It's the same room."], ["Abner", "Look again, sir."], ["Norb", "...There's laundry. There wasn't any laundry on the first floor."]]],
 	["Third floor. Toys, lamps, and the complaints window.", [["Norb", "The laundry's gone. There's boxes. How are you doing this?"], ["Abner", "Forty three years, sir. You learn to move while they're looking at the numbers."]]],
 	["Fourth floor. Garden furniture. Offices. This is as far as we go.", [["Norb", "There's a button over that one. It says \"R.\""], ["Abner", "Roof. That was for the staff."], ["Norb", "YOU were the staff."], ["Abner", "..."], ["Abner", "Going down."]]]]
 
@@ -57,7 +57,7 @@ const TOUR := [ # what's in the case, one a visit
 	[["Lenore", "The evening paper. Look at the front page."], ["Norb", "\"ROAD TO BE FINISHED.\" ...That's IT? That's the biggest thing they had?"], ["Lenore", "It was finished, too."]]]
 
 const OTHA := [
-	[["Otha", "Good evening. In here it's sixty nine degrees, with light from the lamp."], ["Norb", "Are you a WEATHERMAN?"], ["Otha", "Channel Six, for nineteen years. I only do the house now."]],
+	[["Otha", "Good evening. In here it's sixty nine degrees, with light from the lamp."], ["Norb", "Are you a weatherman?"], ["Otha", "Channel Six, for nineteen years. I only do the house now."]],
 	[["Otha", "Fog in the bathroom until about 7:20. Then it lifts."]],
 	[["Norb", "Do you ever do outside?"], ["Otha", "We've got a front moving in by the coat rack."]],
 	[["Otha", "I've been right every day for four years. It's a small area."]]]
@@ -79,31 +79,31 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("rug", 4.0, 3.2, 0, {"w": 3.0, "d": 2.0, "c": "6a7a5a"}, "", "", "", {"free": true})
 			r.put("couch", 5.6, 0.62, 0, {"c": "a08a6a"}, "couch", "The couch", "There's a pillow and a folded blanket, right on the edge. She's using about a THIRD of it.")
 			r.put("poster", 2.2, 0.07, 0, {"t": "HOUSE RULES\n1. NO SHOES\n2. WATER IVY\n3. ENJOY!", "px": 0.13}, "rules", "The rules", "\"3. ENJOY!\" She's underlined that one. She's written \"HOW?\" next to it.")
-			r.put("plant", 0.6, 0.7, 0, {}, "ivy", "The ivy", "It's enormous. It's the only one here that's really settled IN.")
-			r.put("armchair", 7.2, 3.6, 270, {"c": "7a5a4a"}, "chair", "The good chair", "There's a ribbon across it. She put that there HERSELF.")
+			r.put("plant", 0.6, 0.7, 0, {}, "ivy", "The ivy", "It's enormous. It's the only one here that's really settled in.")
+			r.put("armchair", 7.2, 3.6, 270, {"c": "7a5a4a"}, "chair", "The good chair", "There's a ribbon across it. She put that there herself.")
 			r.put("dresser", 0.45, 3.6, 90, {}, "drawers", "A chest of drawers", "Every drawer's labeled \"THEIRS.\" The bottom one says \"EMPTY? (THEIRS.)\"")
 		"lift":
 			r.put("bulb", 4.5, 3.2, 0, {"e": 1.5, "lc": "ffe0b0"})
 			r.put("rug", 4.5, 3.0, 0, {"w": 4.0, "d": 2.6, "c": "6a2430"}, "", "", "", {"free": true})
-			r.put("stool", 6.4, 0.8, 0, {}, "stool", "His stool", "It folds. It's got a dent in it exactly the size of forty three YEARS.")
-			r.put("coatrack", 0.5, 0.6, 0, {}, "coat", "His uniform", "There's another one just like it. It's pressed. There's still a day's worth of mints in the POCKET.")
-			r.put("picture", 7.8, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "b8a888"}, "photo", "A photograph", "It's everybody at the store, out front. He's at the end. You can only see his GLOVE.")
+			r.put("stool", 6.4, 0.8, 0, {}, "stool", "His stool", "It folds. It's got a dent in it exactly the size of forty three years.")
+			r.put("coatrack", 0.5, 0.6, 0, {}, "coat", "His uniform", "There's another one just like it. It's pressed. There's still a day's worth of mints in the pocket.")
+			r.put("picture", 7.8, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "b8a888"}, "photo", "A photograph", "It's everybody at the store, out front. He's at the end. You can only see his glove.")
 			r.put("couch", 0.65, 3.4, 90, {"c": "7a3a42"})
 		"museum":
 			for x: float in [2.8, 7.4]: r.put("bulb", x, 3.0, 0, {"e": 1.4})
 			r.put("rug", 5.0, 3.6, 0, {"w": 5.0, "d": 1.4, "c": "7a2e38"}, "", "", "", {"free": true})
-			r.put("poster", 2.2, 0.07, 0, {"t": "WEDNESDAY\nMAY 4, 1983", "px": 0.16}, "page", "A calendar page", "\"DENTIST (MOVED TO THURSDAY).\" So they even got out of THAT.")
+			r.put("poster", 2.2, 0.07, 0, {"t": "WEDNESDAY\nMAY 4, 1983", "px": 0.16}, "page", "A calendar page", "\"DENTIST (MOVED TO THURSDAY).\" So they even got out of that.")
 			r.put("chair", 0.6, 2.4, 90, {}, "chair", "A chair, on display", "\"SAT IN, 4 P.M.\" It doesn't say who by. It says \"COMFORTABLY.\"")
 			r.put("table", 8.8, 2.0, 90, {"w": 1.2, "d": 0.8, "set": true}, "supper", "Supper, 1983", "\"MEAT LOAF (REPLICA).\" It's plaster. Everybody had SECONDS, it says.")
-			r.put("filing", 0.45, 4.6, 90, {}, "files", "The records", "\"PHONE CALLS, ORDINARY.\" \"WALKS.\" \"NAPS (2).\" That's better than the county's got on ME.")
-			r.put("lamp", 9.3, 0.5, 0, {}, "lamp", "A lamp", "\"FIXED, 9:40 A.M.\" It's still going. That's a very good BULB.")
+			r.put("filing", 0.45, 4.6, 90, {}, "files", "The records", "\"PHONE CALLS, ORDINARY.\" \"WALKS.\" \"NAPS (2).\" That's better than the county's got on me.")
+			r.put("lamp", 9.3, 0.5, 0, {}, "lamp", "A lamp", "\"FIXED, 9:40 A.M.\" It's still going. That's a very good bulb.")
 		"weather":
 			r.put("bulb", 4.5, 3.2, 0, {"e": 1.6})
 			r.put("rug", 4.6, 3.2, 0, {"w": 3.2, "d": 2.0, "c": "4a6a8a"}, "", "", "", {"free": true})
-			r.put("coatrack", 0.5, 0.6, 0, {}, "coats", "The coat rack", "There's a little flag on it. It's a cold front. It's a very cold COAT.")
-			r.put("tv", 0.5, 4.2, 90, {}, "tv", "The TV", "It's a tape of him. He's got more hair, and he's pointing at INDIANA.")
-			r.put("shelf", 8.65, 2.2, 270, {"of": "books", "n": 4}, "logs", "The records", "\"KITCHEN, 1989 TO NOW.\" There was a spill in March. He saw it COMING.")
-			r.put("armchair", 7.6, 4.6, 270, {"c": "4a6a7a"}, "chair", "His chair", "There's a thermometer on each arm. One's for WINTER.")
+			r.put("coatrack", 0.5, 0.6, 0, {}, "coats", "The coat rack", "There's a little flag on it. It's a cold front. It's a very cold coat.")
+			r.put("tv", 0.5, 4.2, 90, {}, "tv", "The TV", "It's a tape of him. He's got more hair, and he's pointing at Indiana.")
+			r.put("shelf", 8.65, 2.2, 270, {"of": "books", "n": 4}, "logs", "The records", "\"KITCHEN, 1989 TO NOW.\" There was a spill in March. He saw it coming.")
+			r.put("armchair", 7.6, 4.6, 270, {"c": "4a6a7a"}, "chair", "His chair", "There's a thermometer on each arm. One's for winter.")
 			r.put("plant", 8.4, 0.6)
 
 
@@ -167,7 +167,7 @@ static func _unpack(s: Story) -> void:
 	var g := s.g
 	var n := HsHomes.num("unpacked")
 	if n > 3:
-		g.bark(Fresh.of(["It's empty. It's going up in the attic. HER attic.", "There's a tag on it, with an address. It's THIS one."]))
+		g.bark(Fresh.of(["It's empty. It's going up in the attic. HER attic.", "There's a tag on it, with an address. It's this one."]))
 		return
 	if not await _ready_for(s, "Cleo", "unpacked", ["That's enough for now. I need to get used to it being out.", "Give me a few minutes. I keep looking at it.", "One thing at a time. That's my rule. It's number four."]): return
 	if n < 3:
@@ -182,7 +182,7 @@ static func _unpack(s: Story) -> void:
 		["Norb", "\"We told you in the first card. Didn't you get the first card? The house is yours. It's been yours since JUNE.\""], ["Cleo", "..."], ["Cleo", "Which June?"], ["Norb", "...There's a PS. \"Please sit in the good chair.\""]])
 	HsHomes.put("unpacked", 4)
 	_case(HsHomes.at_home(g.place, "sitter"))
-	await Workshop.say(s, [["Cleo", "I think I'll take my shoes off."], ["Cleo", "No. I think I'll leave them ON."]])
+	await Workshop.say(s, [["Cleo", "I think I'll take my shoes off."], ["Cleo", "No. I think I'll leave them on."]])
 	HsIn3._won(s, "sitter", "House rules", "I checked the postmark. It's a real boat. They looked HAPPY about it.")
 
 
@@ -196,20 +196,20 @@ static func _floor(r: HsHomes.Fit) -> void:
 	if r.has("goods"): r.gone("goods")
 	match n: # whatever they sell on that one
 		1: r.put("laundry", 7.9, 3.4, 0, {}, "goods", "Linens", "They're his towels. They've got PRICES on.")
-		2: r.put("boxes", 7.9, 3.4, 0, {}, "goods", "Toys", "One's a jack in the box. He's got it facing the wall, so it's not a SHOCK.")
-		3: r.put("plant", 7.9, 3.4, 0, {}, "goods", "Garden", "It's one plant. He says the rest of the garden's on ORDER.")
-		4: r.put("hs_in_stars", 4.5, 0.06, 0, {}, "goods", "The sky", "They're cut out of foil. He's got the Dipper the right way UP. I'd know.")
+		2: r.put("boxes", 7.9, 3.4, 0, {}, "goods", "Toys", "One's a jack in the box. He's got it facing the wall, so it's not a shock.")
+		3: r.put("plant", 7.9, 3.4, 0, {}, "goods", "Garden", "It's one plant. He says the rest of the garden's on order.")
+		4: r.put("hs_in_stars", 4.5, 0.06, 0, {}, "goods", "The sky", "They're cut out of foil. He's got the Dipper the right way up. I'd know.")
 
 
 static func _ride(s: Story) -> void:
 	var g := s.g
 	var n := HsHomes.num("floor")
 	if n > 3:
-		g.bark(Fresh.of(["\"ROOF.\" We're already here. I can feel the ALTITUDE.", "The hand's all the way over. He's polished that end of the dial."]))
+		g.bark(Fresh.of(["\"ROOF.\" We're already here. I can feel the altitude.", "The hand's all the way over. He's polished that end of the dial."]))
 		return
 	if not await _ready_for(s, "Abner", "floor", ["Next car in a few minutes, sir.", "We're holding for the lobby. It's a busy lobby.", "She needs to rest between floors. So do I."]): return
 	await Workshop.say(s, [["Abner", ["Going up. Watch your coat.", "Going up. Face the doors, please.", "Going up. Top floor.", "Lobby again. Where to?"][n]]])
-	if n == 3: await Workshop.say(s, [["Norb", "R."], ["Abner", "That's for the staff, sir."], ["Norb", "What's up there?"], ["Abner", "I couldn't say. I took forty people an hour to every floor there was. Nobody ever told me to get out and look."], ["Norb", "I'm telling you NOW."]])
+	if n == 3: await Workshop.say(s, [["Norb", "R."], ["Abner", "That's for the staff, sir."], ["Norb", "What's up there?"], ["Abner", "I couldn't say. I took forty people an hour to every floor there was. Nobody ever told me to get out and look."], ["Norb", "I'm telling you now."]])
 	g.lock()
 	Sound.play("whoosh", -14.0, 0.6)
 	g.ui.fade(1.0, 0.5)
@@ -223,7 +223,7 @@ static func _ride(s: Story) -> void:
 	if n < 3:
 		await Workshop.say(s, [["Abner", FLOORS[n][0]]] + FLOORS[n][1])
 		return
-	await Workshop.say(s, [["Abner", "Roof."], ["Norb", "..."], ["Norb", "You made STARS."], ["Abner", "I made them the first week. I never had anybody who wanted to go."], ["Norb", "That one's MOVING."], ["Abner", "That's a moth, sir."], ["Norb", "..."], ["Norb", "It's a very good roof."], ["Abner", "It is, isn't it? You can see the whole store."]])
+	await Workshop.say(s, [["Abner", "Roof."], ["Norb", "..."], ["Norb", "You made stars."], ["Abner", "I made them the first week. I never had anybody who wanted to go."], ["Norb", "That one's moving."], ["Abner", "That's a moth, sir."], ["Norb", "..."], ["Norb", "It's a very good roof."], ["Abner", "It is, isn't it? You can see the whole store."]])
 	HsIn3._won(s, "lift", "Top floor", "One floor, five stops. And not ONE of them was the basement. I'd have said good morning.")
 
 
@@ -240,19 +240,19 @@ static func _tour(s: Story) -> void:
 	var g := s.g
 	var n := HsHomes.num("tour")
 	if n > 3:
-		g.bark(Fresh.of(["\"GIFT OF N. PLUNKETT.\" I'm in a MUSEUM. And I'm not even missing.", "They've put mine next to the receipt. It's in very good COMPANY."]))
+		g.bark(Fresh.of(["\"GIFT OF N. PLUNKETT.\" I'm in a museum. And I'm not even missing.", "They've put mine next to the receipt. It's in very good company."]))
 		return
 	if not await _ready_for(s, "Lenore", "tour", ["The next tour's in a few minutes. You're all of it.", "I'm dusting the afternoon. One moment.", "Let that one sink in. There's a chair. Not that chair."]): return
 	if n < 3:
 		await Workshop.say(s, TOUR[n])
 		HsHomes.put("tour", n + 1)
 		return
-	await Workshop.say(s, [["Norb", "Why THAT day? Nothing happened. I looked it up. I've got files on that whole YEAR."], ["Lenore", "Yes. I looked for a long time."], ["Lenore", "Everybody I knew was home by six. All of them. I set the table for five, and I didn't think a thing about it."], ["Norb", "..."],
-		["Norb", "You should have one for TODAY. In case it turns out to be one of those."], ["Lenore", "I don't have anything from today."]])
+	await Workshop.say(s, [["Norb", "Why THAT day? Nothing happened. I looked it up. I've got files on that whole year."], ["Lenore", "Yes. I looked for a long time."], ["Lenore", "Everybody I knew was home by six. All of them. I set the table for five, and I didn't think a thing about it."], ["Norb", "..."],
+		["Norb", "You should have one for today. In case it turns out to be one of those."], ["Lenore", "I don't have anything from today."]])
 	HsHomes.put("gift", 1 + await Workshop.choose(s, ["Give her a pencil", "Give her a bus ticket", "Give her a coat button"]))
 	HsHomes.put("tour", 4)
 	_show(HsHomes.at_home(g.place, "museum"))
-	await Workshop.say(s, [["Lenore", "..."], ["Lenore", "Should the label say what it was for?"], ["Norb", "Say I was HERE. Say it was fine."]])
+	await Workshop.say(s, [["Lenore", "..."], ["Lenore", "Should the label say what it was for?"], ["Norb", "Say I was here. Say it was fine."]])
 	HsIn3._won(s, "museum", "On permanent display", "Someday somebody's going to look at that and say, \"Nothing HAPPENED.\" And I'll have been there.")
 
 
@@ -269,7 +269,7 @@ static func _forecast(s: Story) -> void:
 	var g := s.g
 	var n := HsHomes.num("forecast")
 	if n > 3:
-		g.bark(Fresh.of(["There's a sun on it, outside the house. It's a little bit CROOKED. He put it up fast.", "\"TOMORROW: SOME.\" That's the best forecast I've ever READ."]))
+		g.bark(Fresh.of(["There's a sun on it, outside the house. It's a little bit crooked. He put it up fast.", "\"TOMORROW: SOME.\" That's the best forecast I've ever read."]))
 		return
 	if not await _ready_for(s, "Otha", "forecast", ["We'll be back after these messages.", "Let that one move through first. Give it a few minutes.", "Conditions are holding. You can't rush conditions."]): return
 	if n < 3:
@@ -281,8 +281,8 @@ static func _forecast(s: Story) -> void:
 		await Workshop.say(s, [["Otha", q[2][i]]])
 		return
 	await Workshop.say(s, [["Norb", "There's a lot of map left over. All AROUND the house. It's blank."], ["Otha", "..."], ["Otha", "I said sunny, for the Fourth of July parade. I said it on the air. I smiled."], ["Norb", "What happened?"], ["Otha", "Forty tubas. They filled right up."],
-		["Norb", "...I've predicted the end of the world. NINE times. I had a chart. You just move the date, and you keep LOOKING."], ["Otha", "..."], ["Otha", "Open that window."], [func() -> void: Sound.play("whoosh", -12.0)], ["Otha", "Tomorrow. For the whole town. There's going to be..."], ["Otha", "Some."]])
+		["Norb", "...I've predicted the end of the world. NINE times. I had a chart. You just move the date, and you keep looking."], ["Otha", "..."], ["Otha", "Open that window."], [func() -> void: Sound.play("whoosh", -12.0)], ["Otha", "Tomorrow. For the whole town. There's going to be..."], ["Otha", "Some."]])
 	HsHomes.put("forecast", 4)
 	_map(HsHomes.at_home(g.place, "weather"))
-	await Workshop.say(s, [["Norb", "That's the first one I've ever BELIEVED."]])
-	HsIn3._won(s, "weather", "Outlook: some", "He's never worked for the government. I ASKED. He just likes the sky.")
+	await Workshop.say(s, [["Norb", "That's the first one I've ever believed."]])
+	HsIn3._won(s, "weather", "Outlook: some", "He's never worked for the government. I asked. He just likes the sky.")

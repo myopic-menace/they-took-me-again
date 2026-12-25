@@ -7,8 +7,8 @@ extends RefCounted
 ## Sides.sub("sd_career"): slip (Mom's signed it), k (how many reports he's had since).
 
 const SIDE := {"id": "sd_career", "n": 13, "title": "Career Day", "sticker": "idea",
-	"lead": "They want me to talk to CHILDREN. About what I DO. I'll need a pointer, and a DOOR.",
-	"truth": "\"I don't know.\" It works on two children out of three. The third one had been LISTENING."}
+	"lead": "They want me to talk to children. About what I do. I'll need a pointer, and a door.",
+	"truth": "\"I don't know.\" It works on two children out of three. The third one had been listening."}
 const MISS := "Ms. Whitlock"
 const KIDS := ["Theo", "Priya", "Oscar"]
 const NAMES := {MISS: "e8b0c0", "Theo": "a0d0f0", "Priya": "f0c870", "Oscar": "b8e0a0"}
@@ -17,28 +17,28 @@ const LOOKS := {
 	"Theo": {"skin": "e8c0a0", "hair": "e0c070", "hair_style": "short", "top": "4a7ac0", "pat": 16, "legs": "5a4a3a", "shorts": true, "tall": 0.62},
 	"Priya": {"skin": "a87450", "hair": "241c1c", "hair_style": "long", "top": "e06a8a", "legs": "4a4a7a", "glasses": "c84a3a", "tall": 0.65},
 	"Oscar": {"skin": "7a4e36", "hair": "1e1816", "hair_style": "short", "top": "e8a03a", "legs": "3a5a4a", "tall": 0.58}}
-const FACTS := ["The fireman's pole was invented by a man who couldn't wait for the stairs. That's all a job IS. It's something you couldn't wait to do.", "\"Why?\" is the best question there is. It works on EVERYTHING. It even works on \"why?\"."]
+const FACTS := ["The fireman's pole was invented by a man who couldn't wait for the stairs. That's all a job is. It's something you couldn't wait to do.", "\"Why?\" is the best question there is. It works on everything. It even works on \"why?\"."]
 ## Each child's way down. What's asked, and three things he could say. It doesn't matter which: they'll ask why. Then the one that ends it.
 const DOWN := [
 	{"who": "Priya", "asks": "What do you DO?",
 		"steps": [["I look for the TRUTH", "I moderate a FORUM", "I watch the SKY"], ["Because it's being HIDDEN", "Because somebody has to", "Because it's watching ME"], ["So people will KNOW", "So I'll be ready", "So I can say I TOLD them"], ["Because then they'd listen", "Because it's quiet, otherwise", "Because I'm USUALLY right"]],
-		"no": ["Because... it's IMPORTANT.", "Because that's how it WORKS."],
-		"end": [["Norb", "I don't know."], ["Priya", "Oh."], ["Priya", "Me neither!"], ["Norb", "...You don't mind?"], ["Priya", "I don't know LOTS of things. I've got a list."], ["Norb", "I've got a list TOO."]]},
+		"no": ["Because... it's important.", "Because that's how it works."],
+		"end": [["Norb", "I don't know."], ["Priya", "Oh."], ["Priya", "Me neither!"], ["Norb", "...You don't mind?"], ["Priya", "I don't know LOTS of things. I've got a list."], ["Norb", "I've got a list too."]]},
 	{"who": "Theo", "asks": "Have you ever seen an alien?",
 		"steps": [["I've seen a LIGHT", "I've seen EVIDENCE", "Define \"SEEN\""], ["Because it was up there", "Because I had my binoculars", "Because I was the only one looking"], ["Because everybody else went to BED", "Because they don't like looking up", "Because I couldn't sleep"], ["Because what if I MISSED it", "Because it's nice, up there", "Because nobody believes me anyway"]],
-		"no": ["Because of ANGLES.", "Because the government... it's a whole CHART."],
-		"end": [["Norb", "...I don't know."], ["Theo", "I saw a light once."], ["Norb", "Where?"], ["Theo", "Over the garage. It went like THIS."], ["Theo", "My dad said it was a plane."], ["Norb", "What did YOU say?"], ["Theo", "I said okay."], ["Norb", "...I believe you. You can put it on my list. You're number two hundred and six."]]},
+		"no": ["Because of angles.", "Because the government... it's a whole chart."],
+		"end": [["Norb", "...I don't know."], ["Theo", "I saw a light once."], ["Norb", "Where?"], ["Theo", "Over the garage. It went like this."], ["Theo", "My dad said it was a plane."], ["Norb", "What did YOU say?"], ["Theo", "I said okay."], ["Norb", "...I believe you. You can put it on my list. You're number two hundred and six."]]},
 	{"who": "Oscar", "asks": "Are you scared?",
-		"quick": [["Norb", "I don't know."], ["Norb", "(Ha. I've got the HANG of this.)"], ["Oscar", "Yes, you do."], ["Norb", "...What?"], ["Oscar", "You didn't know the other ones. But you'd know THAT."], ["Priya", "He's right."], ["Theo", "How do you NOT know?"], ["Norb", "(They've TURNED on me.)"]],
-		"pick": ["The telephone, when it RINGS", "Getting it WRONG, in front of people", "...Right now. The three of YOU"],
-		"said": [[["Oscar", "What if it's your grandma?"], ["Norb", "Then it's my grandma, and I'm not READY."]], [["Priya", "Everybody's scared of that one."], ["Norb", "EVERYBODY? Has anybody written that DOWN?"]], [["Oscar", "I'm only four feet."], ["Norb", "It's how you're all LINED UP."]]],
-		"end": [["Oscar", "I'm scared of the big slide."], ["Norb", "That's REASONABLE. I've seen it."], ["Oscar", "You can hold on to the fence. That's what I do."], ["Norb", "I AM holding on to the fence."], ["Oscar", "It's good, isn't it?"], ["Norb", "It's a very good fence."]]},
+		"quick": [["Norb", "I don't know."], ["Norb", "(Ha. I've got the HANG of this.)"], ["Oscar", "Yes, you do."], ["Norb", "...What?"], ["Oscar", "You didn't know the other ones. But you'd know that."], ["Priya", "He's right."], ["Theo", "How do you NOT know?"], ["Norb", "(They've TURNED on me.)"]],
+		"pick": ["The telephone, when it RINGS", "Getting it WRONG, in front of people", "...Right now. The three of you"],
+		"said": [[["Oscar", "What if it's your grandma?"], ["Norb", "Then it's my grandma, and I'm not ready."]], [["Priya", "Everybody's scared of that one."], ["Norb", "EVERYBODY? Has anybody written that down?"]], [["Oscar", "I'm only four feet."], ["Norb", "It's how you're all LINED UP."]]],
+		"end": [["Oscar", "I'm scared of the big slide."], ["Norb", "That's reasonable. I've seen it."], ["Oscar", "You can hold on to the fence. That's what I do."], ["Norb", "I AM holding on to the fence."], ["Oscar", "It's good, isn't it?"], ["Norb", "It's a very good fence."]]},
 ]
 const WHY := ["Why?", "Why?", "But why?", "WHY, though?", "Why?"]
 const REPORTS := [
-	[["Priya", "I've got a report! The lunch lady has TWO hats."], ["Norb", "At the same time?"], ["Priya", "One's in her bag."], ["Norb", "...Keep on it. Don't let her see the PENCIL."]],
-	[["Theo", "It was a plane."], ["Norb", "How do you know?"], ["Theo", "I looked again. I had to stay up."], ["Norb", "That's the best report I've had all year. You CHECKED."], ["Theo", "It was still good, though."]],
-	[["Oscar", "I went down the slide."], ["Norb", "And?"], ["Oscar", "I don't know! I had my eyes shut!"], ["Norb", "You'll have to go AGAIN."], ["Oscar", "I KNOW."]],
+	[["Priya", "I've got a report! The lunch lady has TWO hats."], ["Norb", "At the same time?"], ["Priya", "One's in her bag."], ["Norb", "...Keep on it. Don't let her see the pencil."]],
+	[["Theo", "It was a plane."], ["Norb", "How do you know?"], ["Theo", "I looked again. I had to stay up."], ["Norb", "That's the best report I've had all year. You checked."], ["Theo", "It was still good, though."]],
+	[["Oscar", "I went down the slide."], ["Norb", "And?"], ["Oscar", "I don't know! I had my eyes shut!"], ["Norb", "You'll have to go again."], ["Oscar", "I know."]],
 	[[MISS, "They've stopped asking me \"why\", Mr. Plunkett."], ["Norb", "What do they ask?"], [MISS, "\"How do you know?\" Every single thing. All day long."], ["Norb", "..."], [MISS, "It's wonderful. I'm exhausted."]],
 ]
 
@@ -53,7 +53,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and p.has_meta("civ
 
 static func note() -> Dictionary:
 	if not has("slip"): return {"hint": "Visitors need a slip. \"SIGNED BY A PARENT OR GUARDIAN.\" I've GOT one of those. She's at home.", "at": "@Mom"}
-	return {"hint": "It's signed. Now I've got to go back to the elementary school, and TALK. School's 8 to 4.", "at": "cv_elem_gate"}
+	return {"hint": "It's signed. Now I've got to go back to the elementary school, and talk. School's 8 to 4.", "at": "cv_elem_gate"}
 
 
 static func got() -> Array:
@@ -100,7 +100,7 @@ static func use(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		await g.talk(REPORTS[k % REPORTS.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[MISS, "Excuse me. Sir? In the robe?"], ["Norb", "I'm on the SIDEWALK. I'm ALLOWED on the sidewalk."], [MISS, "It's Career Day. We had an astronaut. He's got a cold."], ["Norb", "That's what they said it was?"], [MISS, "...Do you have a job?"], ["Norb", "I'm a MODERATOR. It's unpaid. It's sort of a calling."], ["Priya", "What's a moderator?"], [MISS, "Would you like to come and tell them?"],
+		await g.talk([[MISS, "Excuse me. Sir? In the robe?"], ["Norb", "I'm on the sidewalk. I'm ALLOWED on the sidewalk."], [MISS, "It's Career Day. We had an astronaut. He's got a cold."], ["Norb", "That's what they said it was?"], [MISS, "...Do you have a job?"], ["Norb", "I'm a moderator. It's unpaid. It's sort of a calling."], ["Priya", "What's a moderator?"], [MISS, "Would you like to come and tell them?"],
 			["Norb", "In there?"], [MISS, "No, no. Through the fence. Nobody over four feet goes past the gate. And I'll need a slip."], ["Norb", "\"SIGNED BY A PARENT OR GUARDIAN.\""], [MISS, "It's meant for the children. But it's the only one we have."], ["Norb", "That's all right. I know where to FIND one."]])
 		Sides.begin(g, SIDE.id)
 	elif not has("slip"): await g.talk([[MISS, "Have you got your slip?"], ["Norb", "She has to SIGN it."], [MISS, "We'll be here. They've gone very quiet. It won't last."]])
@@ -110,10 +110,10 @@ static func use(s: Story, id: String) -> bool:
 
 static func first(s: Story, id: String) -> bool:
 	if id != "@Mom" or not Sides.on(SIDE.id) or has("slip"): return false
-	await s.g.talk([["Norb", "Mother. I need you to sign something."], ["Mom", "What did you do?"], ["Norb", "NOTHING. It's for school."], ["Mom", "Norbert, you're thirty-four."], ["Norb", "They want me to talk to the children. About my WORK."], ["Mom", "..."], ["Mom", "They ASKED you?"], ["Norb", "The astronaut's sick."], ["Mom", "I've still got the pen from the last one of these. That was the aquarium."],
-		["Norb", "I didn't go to the aquarium."], ["Mom", "No, hon. You sat on the bus, and told the driver about squid. He wrote me a very nice letter."], ["Mom", "There. Now, don't talk too fast. And if you don't know something, just say so."], ["Norb", "That's never come UP."], ["Mom", "I know, hon."]])
+	await s.g.talk([["Norb", "Mother. I need you to sign something."], ["Mom", "What did you do?"], ["Norb", "NOTHING. It's for school."], ["Mom", "Norbert, you're thirty-four."], ["Norb", "They want me to talk to the children. About my work."], ["Mom", "..."], ["Mom", "They ASKED you?"], ["Norb", "The astronaut's sick."], ["Mom", "I've still got the pen from the last one of these. That was the aquarium."],
+		["Norb", "I didn't go to the aquarium."], ["Mom", "No, hon. You sat on the bus, and told the driver about squid. He wrote me a very nice letter."], ["Mom", "There. Now, don't talk too fast. And if you don't know something, just say so."], ["Norb", "That's never come up."], ["Mom", "I know, hon."]])
 	sub()["slip"] = true
-	Sides.found(s.g, SIDE.id, "It's signed. She's drawn a little heart. I'm hoping they think it's a SEAL.")
+	Sides.found(s.g, SIDE.id, "It's signed. She's drawn a little heart. I'm hoping they think it's a seal.")
 	return true
 
 
@@ -122,7 +122,7 @@ static func _talk(s: Story) -> void:
 	var g := s.g
 	var p := g.place
 	g.lock()
-	await g.talk([[MISS, "\"He is very good at noticing. Please make sure he has some water.\" That's lovely."], [MISS, "Class, this is Mr. Plunkett. He's going to tell us what he does."], ["Norb", "Hello. I've made some CHARTS."], [MISS, "Any questions?"], ["Norb", "I haven't SAID anything yet."]])
+	await g.talk([[MISS, "\"He is very good at noticing. Please make sure he has some water.\" That's lovely."], [MISS, "Class, this is Mr. Plunkett. He's going to tell us what he does."], ["Norb", "Hello. I've made some charts."], [MISS, "Any questions?"], ["Norb", "I haven't SAID anything yet."]])
 	g.cam(p.things.cv_elem_gate.at + Vector3(0, 0, 0.3), 7.0)
 	for q: Dictionary in DOWN:
 		if p.folk.has(q.who):
@@ -159,7 +159,7 @@ static func _talk(s: Story) -> void:
 	for w: String in KIDS: if p.folk.has(w): p.folk[w].pose = "stand"
 	g.cam_back()
 	g.loose()
-	Purse.earn(g, 10, "It's what they'd have given the astronaut. It's in a jar, with a drawing of me. I've got very good ARMS.")
+	Purse.earn(g, 10, "It's what they'd have given the astronaut. It's in a jar, with a drawing of me. I've got very good arms.")
 	Sides.finish(g, SIDE.id)
 
 
@@ -182,7 +182,7 @@ class Hands extends Mini:
 		[2, "It came OUT!", "TOOTH: ESCAPED."],
 	]
 	const WHERE := [Vector2(170, 236), Vector2(440, 226), Vector2(710, 250)]
-	const DOWN_ := ["I didn't say ANYTHING.", "I'm still thinking.", "It's not my TURN."]
+	const DOWN_ := ["I didn't say anything.", "I'm still thinking.", "It's not my turn."]
 	const LONG := 0.95 # how long it takes to write one down
 	var up := [-1, -1, -1] # which of them each child's holding on to, or none
 	var left := [0.0, 0.0, 0.0] # how long till it's gone

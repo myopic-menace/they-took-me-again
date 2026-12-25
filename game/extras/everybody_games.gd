@@ -28,7 +28,7 @@ static func face(c: CanvasItem, who: String, r: Rect2) -> void:
 class Learner extends Mini:
 	## Zib's driving. Norb's got the other wheel. It goes where it's pointed, a bit after it's pointed there.
 	const LONG := 34.0
-	const THINGS := [["cow", "COW! A cow, in the AIR!", 34.0], ["dish", "Satellite. It's one of OURS. Mind the paint.", 32.0], ["geese", "GEESE. They've got right of way.", 40.0], ["sign", "It's a billboard. Who's it FOR?", 44.0], ["tupper", "That's a LID. That's one of Mom's LIDS.", 26.0]]
+	const THINGS := [["cow", "COW! A cow, in the AIR!", 34.0], ["dish", "Satellite. It's one of ours. Mind the paint.", 32.0], ["geese", "GEESE. They've got right of way.", 40.0], ["sign", "It's a billboard. Who's it for?", 44.0], ["tupper", "That's a lid. That's one of Mom's lids.", 26.0]]
 	var y := 200.0
 	var x := 150.0
 	var v := Vector2.ZERO
@@ -145,7 +145,7 @@ const SHORT := {"Sheriff Buckley": "Dale", "Mrs. Hendershot": "Ida", "Wanda": "W
 const ENDS := {"Sheriff Buckley": "Dale wants an end seat. He likes to see who's coming.", "Mrs. Hendershot": "Ida wants an end seat. There's a window.", "Wanda": "Wanda wants an end seat. She can't not get up.", "Kiran": "Kiran wants an end seat. There's a plug.",
 	"Ms. Quill": "Ms. Quill wants an end seat. It's quieter.", "Brad": "Brad wants an end seat, so he can storm out.", "Dot": "Dot wants an end seat. She won't say why.", "Gus": "Gus wants an end seat. His boots stick out."}
 const MIDDLES := {"Sheriff Buckley": "Dale doesn't want an end. There's a draft.", "Mrs. Hendershot": "Ida doesn't want an end. She'd only hear half.", "Wanda": "Wanda doesn't want an end. She likes company.", "Kiran": "Kiran doesn't want an end. People ask you things.",
-	"Ms. Quill": "Ms. Quill doesn't want an end. Books roll off.", "Brad": "Brad doesn't want an end. There's a VENT.", "Dot": "Dot doesn't want an end. It's too much like work.", "Gus": "Gus doesn't want an end. He nods off."}
+	"Ms. Quill": "Ms. Quill doesn't want an end. Books roll off.", "Brad": "Brad doesn't want an end. There's a vent.", "Dot": "Dot doesn't want an end. It's too much like work.", "Gus": "Gus doesn't want an end. He nods off."}
 const APART := [["Kiran", "Brad", "Not Kiran by Brad. He'll be asked to subscribe."], ["Ms. Quill", "Brad", "Not Ms. Quill by Brad. He breathes in capitals."], ["Wanda", "Dot", "Not Wanda by Dot. It's about hot dogs."], ["Ms. Quill", "Gus", "Not Ms. Quill by Gus. He reads out loud."],
 	["Mrs. Hendershot", "Dot", "Not Ida by Dot. Dot's being written down."], ["Sheriff Buckley", "Brad", "Not Dale by Brad. There's a parking ticket."], ["Kiran", "Gus", "Not Kiran by Gus. It's the straw."], ["Mrs. Hendershot", "Brad", "Not Ida by Brad. She's got a cushion, and she'll use it."],
 	["Sheriff Buckley", "Gus", "Not Dale by Gus. They'll both be asleep."], ["Wanda", "Ms. Quill", "Not Wanda by Ms. Quill. One's loud, one's a library."]]

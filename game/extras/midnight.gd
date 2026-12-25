@@ -25,13 +25,13 @@ const LOOKS := {
 	"Toby": {"skin": "e8b898", "hair": "3a2a20", "hair_style": "layers", "top": "3ab0b0", "print": "ffffff", "legs": "3a4a6a", "tall": 1.01},
 	"Bettina": {"skin": "c89a7a", "hair": "e8d8b0", "hair_style": "beehive", "coat": "b89a6a", "top": "8a4a3a", "legs": "4a3a3a", "tall": 1.0}}
 const PLACES := {LOT: {"door": "gate", "zoom": 11.5, "clock": "THE DOORS OPEN AT MIDNIGHT", "notes": [[9, 27, "The van"], [7, 11, "The doors"], [20, 19, "The fire"], [30, 19, "Soup"], [38, 17, "The television"]]}}
-const MEDALS := {"mn_front": ["First In Line", "FIRST. I've never been in FRONT of anybody.", "Be first in the line when the doors open."], "mn_pals": ["Save My Place", "Three people saved my place. They know my NAME.", "Have three people saving your place in one night."], "mn_run": ["Every Midnight", "Five in a row. I don't know what any of them DO.", "Get one at five launches running."]}
-const HATS := [["mn_tent", "The Hat I Slept In", "It's a tent. It's got a little flap. It's the only hat I own with a DOOR.", "won"]]
+const MEDALS := {"mn_front": ["First In Line", "FIRST. I've never been in front of anybody.", "Be first in the line when the doors open."], "mn_pals": ["Save My Place", "Three people saved my place. They know my name.", "Have three people saving your place in one night."], "mn_run": ["Every Midnight", "Five in a row. I don't know what any of them do.", "Get one at five launches running."]}
+const HATS := [["mn_tent", "The Hat I Slept In", "It's a tent. It's got a little flap. It's the only hat I own with a door.", "won"]]
 const CASES := [
-	{"id": "midnight", "from": 2, "needs": ["concon"], "sticker": "locked", "post": ["LINE FORMS AT NIGHT", "Nobody will say what for", "People lined up outside the big Circuit Barn before dinner. Asked why, one said \"midnight.\" Asked what happens then, he said \"shh.\""], "title": "The Line", "lead": "Fourteen people are standing outside a store. In the DARK. When you ask them why, they say \"shh\".",
+	{"id": "midnight", "from": 2, "needs": ["concon"], "sticker": "locked", "post": ["LINE FORMS AT NIGHT", "Nobody will say what for", "People lined up outside the big Circuit Barn before dinner. Asked why, one said \"midnight.\" Asked what happens then, he said \"shh.\""], "title": "The Line", "lead": "Fourteen people are standing outside a store. In the dark. When you ask them why, they say \"shh\".",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran works at Circuit Barn. The SMALL one. He'll know what they're up to at the big one.", "talk": [["Norb", "There's a LINE, Kiran. At the big store. At NIGHT."], ["Kiran", "It's a launch, dude. The doors open at midnight. They've only got a few."], ["Norb", "A few what?"], ["Kiran", "I don't know. It's limited."], ["Norb", "...It's LIMITED?"], ["Kiran", "I'll get the van."]], "story": "mn_in"}],
-		"at": "@Mom", "place": "pudding", "hint": "I've got questions. I've got soup on my coat, and I've got QUESTIONS. Mom's up.", "talk": [["Mom", "It's two in the morning, honey. Did you get your thing?"], ["Norb", "There's a sign on the door, Mother. A little one. \"ON SALE SINCE 9 AM.\""], ["Norb", "They've got two hundred. They've got a PILE. Anybody could've walked in. After breakfast."], ["Norb", "And everybody in that line KNEW."]],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran works at Circuit Barn. The SMALL one. He'll know what they're up to at the big one.", "talk": [["Norb", "There's a LINE, Kiran. At the big store. At night."], ["Kiran", "It's a launch, dude. The doors open at midnight. They've only got a few."], ["Norb", "A few what?"], ["Kiran", "I don't know. It's limited."], ["Norb", "...It's limited?"], ["Kiran", "I'll get the van."]], "story": "mn_in"}],
+		"at": "@Mom", "place": "pudding", "hint": "I've got questions. I've got soup on my coat, and I've got questions. Mom's up.", "talk": [["Mom", "It's two in the morning, honey. Did you get your thing?"], ["Norb", "There's a sign on the door, Mother. A little one. \"ON SALE SINCE 9 AM.\""], ["Norb", "They've got two hundred. They've got a pile. Anybody could've walked in. After breakfast."], ["Norb", "And everybody in that line knew."]],
 		"q": ["It was never about the thing", "The nine AM ones are FAKES", "They can't read. None of them. It's a CLUB for it"], "right": 0,
 		"wrong": ["", "They came out of the same box, honey. You've got the box on your head.", "One of them was a librarian, honey."],
 		"after": [["Mom", "Did you have a nice time?"], ["Norb", "I had a HORRIBLE time. It was freezing. A man called Cliff told me about his boat for an hour."], ["Mom", "And?"], ["Norb", "He's going to paint it. He asked what color."], ["Mom", "Nobody stands next to you in the daytime, honey. They're all going somewhere."], ["Norb", "..."], ["Norb", "They said \"see you next time\", Mother. They said it to me."]],
@@ -39,33 +39,33 @@ const CASES := [
 ]
 ## Why they could go home, if only somebody said so: what gives it away, and what they need to hear.
 const WHY := {
-	"cold": ["You could be WARM. At home", ["I can't feel my thumbs. I wasn't using them.", "Is it the wind, or is it me? I think I might be the wind.", "I wore my summer socks. It was summer at LUNCHTIME.", "I'm not shivering. I'm just agreeing with everybody.", "I've got a cup. There's nothing in it. I'm only holding it."]],
-	"hungry": ["There's a kitchen. With FOOD in it", ["I had a sandwich. At four. I think about it.", "Can you smell onions? There aren't any onions.", "I've read the back of my gum. Twice.", "That cloud looks like a potato. They ALL do.", "Somebody said \"roll up\" and I thought they meant a ROLL."]],
+	"cold": ["You could be warm. At home", ["I can't feel my thumbs. I wasn't using them.", "Is it the wind, or is it me? I think I might be the wind.", "I wore my summer socks. It was summer at LUNCHTIME.", "I'm not shivering. I'm just agreeing with everybody.", "I've got a cup. There's nothing in it. I'm only holding it."]],
+	"hungry": ["There's a kitchen. With FOOD in it", ["I had a sandwich. At four. I think about it.", "Can you smell onions? There aren't any onions.", "I've read the back of my gum. Twice.", "That cloud looks like a potato. They ALL do.", "Somebody said \"roll up\" and I thought they meant a roll."]],
 	"bored": ["You don't HAVE to be here", ["I've counted the bricks. I'm doing them again, by color.", "I've named my fingers. That one's Phil.", "I don't know what it is. There was a line, so I got in it.", "I've been humming the same song since five. It's my microwave.", "What do YOU think about? Just in general?"]],
 	"worried": ["You could just go and CHECK", ["I've got a feeling about the iron. It's not a GOOD feeling.", "My cat can open doors. I've only just remembered.", "The sitter said she was fourteen. She said it like a question.", "I told my wife ten minutes. She's stopped texting.", "Does that alarm sound like a Burdick to you?"]]}
 ## The ones who aren't going anywhere.
-const FAN := ["I was here for the first one. I was here for the one BEFORE that.", "I've already got it. I want the BOX.", "I don't sleep the week before. I don't really sleep.", "I've got a chair. I've got a spare chair. I've got a chair for the CHAIR.", "I've taken the week off. They thought I was having a baby."]
-const YES := ["...You know what? Yes. YES. Good night!", "I can just GO? Nobody ever said.", "Oh, thank you. I thought it was only ME.", "You're right. You're so right. Have my cup."]
+const FAN := ["I was here for the first one. I was here for the one BEFORE that.", "I've already got it. I want the box.", "I don't sleep the week before. I don't really sleep.", "I've got a chair. I've got a spare chair. I've got a chair for the chair.", "I've taken the week off. They thought I was having a baby."]
+const YES := ["...You know what? Yes. YES. Good night!", "I can just go? Nobody ever said.", "Oh, thank you. I thought it was only me.", "You're right. You're so right. Have my cup."]
 const NO := ["No, no. It's not that.", "It's sweet of you. That's not it, though.", "I wish it WERE that."]
-const THINGS := ["Quasar: The Kart Race", "a smaller version of last year's big one", "a bigger version of last year's small one", "the Special Edition. It's got a TIN", "the same thing, in GREEN", "Farm Lawyer 4", "a box. Nobody's seen inside the box", "the anniversary edition of the anniversary edition", "a controller with one more button"]
+const THINGS := ["Quasar: The Kart Race", "a smaller version of last year's big one", "a bigger version of last year's small one", "the Special Edition. It's got a tin", "the same thing, in GREEN", "Farm Lawyer 4", "a box. Nobody's seen inside the box", "the anniversary edition of the anniversary edition", "a controller with one more button"]
 ## What happens in between: who says what, and either what it does, or what he could say and what each of those does.
 ## warm, full, cheer: how he's doing. up: places (a minus is back). leave: how many in front go home. few: how many there are inside.
 const HAPPENS := [
-	{"id": "rain", "say": [["Norb", "It's RAINING. It's raining on the line."]], "do": {"warm": -2, "leave": 2, "say": [["?", "That's it! I'm made of WOOL!"]]}},
+	{"id": "rain", "say": [["Norb", "It's raining. It's raining on the line."]], "do": {"warm": -2, "leave": 2, "say": [["?", "That's it! I'm made of WOOL!"]]}},
 	{"id": "news", "say": [["?", "Channel Six! Sir, how long have you been here?"]], "ask": ["Since the BEGINNING", "Turn that light off, I'm UNDERCOVER"], "do": [{"cheer": 2, "say": [["Norb", "Since the beginning of time. Is that on? Is this on?"]]}, {"warm": 1, "say": [["Norb", "...It's a very warm light, though. Come back. Come BACK."]]}]},
-	{"id": "cutter", "say": [["?", "I'm just looking for my friend. He's right at the front."]], "ask": ["What's his NAME?", "Go ahead"], "do": [{"cheer": 1, "say": [["?", "...Line?"], ["Norb", "\"LINE\"? Your friend's called LINE?"]]}, {"up": -1, "cheer": 1, "say": [["Norb", "He's got six friends up there now. I've been TOO good."]]}]},
-	{"id": "less", "say": [["Clyde", "Folks! I've counted again! There's one LESS!"]], "do": {"few": -1, "leave": 1, "say": [["?", "That's mine. That was MINE."]]}},
+	{"id": "cutter", "say": [["?", "I'm just looking for my friend. He's right at the front."]], "ask": ["What's his name?", "Go ahead"], "do": [{"cheer": 1, "say": [["?", "...Line?"], ["Norb", "\"LINE\"? Your friend's called line?"]]}, {"up": -1, "cheer": 1, "say": [["Norb", "He's got six friends up there now. I've been TOO good."]]}]},
+	{"id": "less", "say": [["Clyde", "Folks! I've counted again! There's one LESS!"]], "do": {"few": -1, "leave": 1, "say": [["?", "That's mine. That was mine."]]}},
 	{"id": "more", "say": [["Clyde", "Folks! One of them was behind another one! There's one MORE!"]], "do": {"few": 1, "cheer": 1, "say": [["Norb", "A HIDDEN one."]]}},
 	{"id": "raccoon", "say": [["Norb", "There's a raccoon. It's got my crackers. It's looking right AT me."]], "ask": ["Those are MINE", "Let it have them"], "do": [{"full": 1, "warm": -1, "say": [["Norb", "I got them back. I had to run around the lot twice. They're a bit chewed."]]}, {"full": -1, "cheer": 2, "say": [["Norb", "It's joined the line. It's behind Toby. It's got better manners than Trent."]]}]},
-	{"id": "song", "say": [["?", "NINETY NINE BOTTLES OF FIZZ ON THE WALL..."]], "ask": ["Join in", "Correct the arithmetic"], "do": [{"cheer": 3, "full": -1, "say": [["Norb", "We got to FOUR. I've lost my voice. I've had a lovely time."]]}, {"leave": 1, "cheer": -1, "say": [["?", "It was only a song."], ["Norb", "It was only wrong."]]}]},
-	{"id": "false", "say": [["?", "It's all sold out! Everybody go home! ...Is anyone using that spot?"]], "ask": ["Stand FIRM", "Go and see"], "do": [{"leave": 2, "say": [["Norb", "He wanted the spot. You could hear him wanting it."]]}, {"up": -2, "say": [["Norb", "It ISN'T sold out. And he's got my SPOT."]]}]},
-	{"id": "true", "say": [["Clyde", "Folks, the line's moving to the OTHER side of the ropes. It's the same line. It's just that side."]], "ask": ["Move, quickly", "It's a TRICK"], "do": [{"up": 1, "say": [["Norb", "I was READY. I'd been leaning."]]}, {"up": -1, "say": [["Norb", "It wasn't a trick. It was a ROPE."]]}]},
-	{"id": "lady", "say": [["?", "Excuse me, dear. Is this the bus?"]], "ask": ["Walk her to the BUS", "Yes. Stand behind me"], "do": [{"up": -1, "cheer": 3, "say": [["Norb", "She gave me a mint. It's from 1980. I'll TREASURE it."]]}, {"warm": 1, "say": [["Norb", "She's got a blanket. It's a long wait for a bus. She's having the time of her LIFE."]]}]},
-	{"id": "hat", "say": [["?", "I'll give you my place for that hat."]], "ask": ["NEVER", "...For how long?"], "do": [{"cheer": 2, "say": [["Norb", "I'd sooner give you my head."]]}, {"up": 1, "warm": -2, "say": [["Norb", "Half an hour. My head was OUT. I could feel the WEATHER on it."]]}]},
-	{"id": "guard", "say": [["Clyde", "No tents, folks. And no... is that a WARDROBE?"]], "do": {"leave": 1, "say": [["?", "It's a small wardrobe!"]]}},
-	{"id": "smell", "say": [["Norb", "Somebody's got CHILI. It's coming down the line. It's coming in waves."]], "ask": ["Ask for some", "Breathe through my hat"], "do": [{"full": 2, "say": [["Norb", "It was mostly beans. It was mostly kindness."]]}, {"leave": 1, "say": [["?", "I can't stand it. I'm going home for CHILI."]]}]},
-	{"id": "chair", "say": [["?", "Do you want to sit down for a minute? You look like a coat on a hook."]], "ask": ["Sit", "I STAND for this"], "do": [{"warm": 1, "cheer": 1, "say": [["Norb", "It's got a cup holder. In the ARM. I've been standing up my whole life."]]}, {"full": -1, "say": [["Norb", "I've shown them. I've shown my KNEES."]]}]},
-	{"id": "moon", "say": [["?", "Look at that moon."], ["Norb", "I've BEEN looking at it. It's the same side. It's ALWAYS the same side."]], "do": {"cheer": 1, "leave": 1, "say": [["?", "...I think I'll go home now."]]}},
+	{"id": "song", "say": [["?", "NINETY NINE BOTTLES OF FIZZ ON THE WALL..."]], "ask": ["Join in", "Correct the arithmetic"], "do": [{"cheer": 3, "full": -1, "say": [["Norb", "We got to four. I've lost my voice. I've had a lovely time."]]}, {"leave": 1, "cheer": -1, "say": [["?", "It was only a song."], ["Norb", "It was only wrong."]]}]},
+	{"id": "false", "say": [["?", "It's all sold out! Everybody go home! ...Is anyone using that spot?"]], "ask": ["Stand FIRM", "Go and see"], "do": [{"leave": 2, "say": [["Norb", "He wanted the spot. You could hear him wanting it."]]}, {"up": -2, "say": [["Norb", "It ISN'T sold out. And he's got my spot."]]}]},
+	{"id": "true", "say": [["Clyde", "Folks, the line's moving to the OTHER side of the ropes. It's the same line. It's just that side."]], "ask": ["Move, quickly", "It's a TRICK"], "do": [{"up": 1, "say": [["Norb", "I was ready. I'd been leaning."]]}, {"up": -1, "say": [["Norb", "It wasn't a trick. It was a rope."]]}]},
+	{"id": "lady", "say": [["?", "Excuse me, dear. Is this the bus?"]], "ask": ["Walk her to the BUS", "Yes. Stand behind me"], "do": [{"up": -1, "cheer": 3, "say": [["Norb", "She gave me a mint. It's from 1980. I'll TREASURE it."]]}, {"warm": 1, "say": [["Norb", "She's got a blanket. It's a long wait for a bus. She's having the time of her life."]]}]},
+	{"id": "hat", "say": [["?", "I'll give you my place for that hat."]], "ask": ["NEVER", "...For how long?"], "do": [{"cheer": 2, "say": [["Norb", "I'd sooner give you my head."]]}, {"up": 1, "warm": -2, "say": [["Norb", "Half an hour. My head was out. I could feel the WEATHER on it."]]}]},
+	{"id": "guard", "say": [["Clyde", "No tents, folks. And no... is that a wardrobe?"]], "do": {"leave": 1, "say": [["?", "It's a small wardrobe!"]]}},
+	{"id": "smell", "say": [["Norb", "Somebody's got chili. It's coming down the line. It's coming in waves."]], "ask": ["Ask for some", "Breathe through my hat"], "do": [{"full": 2, "say": [["Norb", "It was mostly beans. It was mostly kindness."]]}, {"leave": 1, "say": [["?", "I can't stand it. I'm going home for chili."]]}]},
+	{"id": "chair", "say": [["?", "Do you want to sit down for a minute? You look like a coat on a hook."]], "ask": ["Sit", "I STAND for this"], "do": [{"warm": 1, "cheer": 1, "say": [["Norb", "It's got a cup holder. In the arm. I've been standing up my whole life."]]}, {"full": -1, "say": [["Norb", "I've shown them. I've shown my knees."]]}]},
+	{"id": "moon", "say": [["?", "Look at that moon."], ["Norb", "I've BEEN looking at it. It's the same side. It's always the same side."]], "do": {"cheer": 1, "leave": 1, "say": [["?", "...I think I'll go home now."]]}},
 	{"id": "duck", "say": [["Norb", "A duck's walked past. It didn't even look at us."]], "do": {"cheer": 1}},
 	{"id": "wind", "say": [["Norb", "That's the wind. That's come all the way from CANADA to do that."]], "do": {"warm": -1, "leave": 1, "say": [["?", "My HAT! It was nice to meet you all!"]]}},
 	{"id": "quiet", "say": [["Norb", "Nobody's said anything for a while. It's a good quiet. We're all looking at the same door."]], "do": {"cheer": 2}},
@@ -160,7 +160,7 @@ func pass_time(away := false) -> void:
 	var t: int = night.turn
 	if away and night.pals.is_empty(): # nobody was looking after it
 		shift(-1)
-		g.ui.toast("Somebody took my place", "I'm one further BACK. I need somebody to save it for me.", UI.AMBER)
+		g.ui.toast("Somebody took my place", "I'm one further back. I need somebody to save it for me.", UI.AMBER)
 	elif away: g.ui.toast("%s saved my place" % night.pals[0], "They told everybody I was a CELEBRITY.", UI.GREEN)
 	if t % 2 == 1: do({"warm": -1})
 	if t % 3 == 0: do({"full": -1})
@@ -175,7 +175,7 @@ func pass_time(away := false) -> void:
 		night[k] = 3
 		shift(-2)
 		stand(g.place)
-		await talk([["Norb", {"warm": "I can't feel my HAT. I'm going to sit in the van. Just for a minute.", "full": "I can see TENDERS. They're not there. I'm going to lie down in the van.", "cheer": "What's it all FOR? It's a BOX. I'm going to go and be sad in the van."}[k]]])
+		await talk([["Norb", {"warm": "I can't feel my hat. I'm going to sit in the van. Just for a minute.", "full": "I can see tenders. They're not there. I'm going to lie down in the van.", "cheer": "What's it all for? It's a box. I'm going to go and be sad in the van."}[k]]])
 		g.ui.toast("Down to %s" % nth(at()), "I had to sit in the van.", UI.AMBER)
 	_busy = false
 	if t >= TURNS: await doors()
@@ -207,10 +207,10 @@ static func nth(n: int) -> String: return "%d%s" % [n, "th" if n % 100 in [11, 1
 ## Talking to somebody in front of him.
 func chat(who: String) -> void:
 	if who not in in_front():
-		await talk([[who, "I'm behind you. I'm behind you all the WAY."]] if who in night.line else [[who, "I'm just going!"]])
+		await talk([[who, "I'm behind you. I'm behind you all the way."]] if who in night.line else [[who, "I'm just going!"]])
 		return
 	if who in night.pals and in_front().back() == who:
-		await talk([[who, "It's you! Do you want to stand in front of me? I can see over you. I can see over the HAT."]])
+		await talk([[who, "It's you! Do you want to stand in front of me? I can see over you. I can see over the hat."]])
 		if await ask(["YES", "I couldn't"]) != 0: return
 		while not in_front().is_empty() and in_front().back() in night.pals: shift(1) # and any friends of theirs
 		g.ui.toast("%s in the line" % nth(at()), "%s let me in front." % who, UI.GREEN)
@@ -254,11 +254,11 @@ func chat(who: String) -> void:
 func rest(id: String) -> void:
 	var k: String = {"mn_fire": "warm", "mn_soup": "full", "mn_tv": "cheer"}[id]
 	if night[k] >= 5:
-		g.bark({"warm": "I'm WARM. I'm basically toast.", "full": "I'm full of soup. I SLOSH.", "cheer": "I'm as cheerful as I GET."}[k])
+		g.bark({"warm": "I'm warm. I'm basically toast.", "full": "I'm full of soup. I SLOSH.", "cheer": "I'm as cheerful as I get."}[k])
 		return
 	if night.pals.is_empty() and not g.robot:
-		if await ask(["Leave my place. It'll be FINE", "Stay in the line"]) != 0: return
-	await talk([["Norb", {"warm": ["It's a barrel, with a fire in it. It's the best room in the HOUSE.", "I've done my front. I'm doing my BACK."], "full": ["\"SOUP.\" That's all the sign says. That's all it NEEDS.", "It's tomato. It's been tomato since SIX."], "cheer": ["There's a television in the window. It's the shopping channel. With the sound OFF. I'm doing the voices.", "It's a man selling a knife. He's cut a SHOE in half. Why did he need half a SHOE?"]}[k].pick_random()]])
+		if await ask(["Leave my place. It'll be fine", "Stay in the line"]) != 0: return
+	await talk([["Norb", {"warm": ["It's a barrel, with a fire in it. It's the best room in the house.", "I've done my front. I'm doing my back."], "full": ["\"SOUP.\" That's all the sign says. That's all it needs.", "It's tomato. It's been tomato since six."], "cheer": ["There's a television in the window. It's the shopping channel. With the sound off. I'm doing the voices.", "It's a man selling a knife. He's cut a SHOE in half. Why did he need half a shoe?"]}[k].pick_random()]])
 	do({k: 3})
 	await pass_time(true)
 
@@ -283,14 +283,14 @@ func doors() -> void:
 		o["best"] = maxi(num("best"), num("run"))
 		if num("got") <= 3: G.cred += 2
 		Sound.play("cheer")
-		await talk([["Clyde", "%s! There you go, sir. It's %s." % [nth(n), night.what]], ["Norb", Fresh.of(["I've GOT one. I don't know what it IS. I've GOT one!", "It's so much SMALLER than the line.", "I'm going to keep it in the box. I'm going to keep the box in a BOX."])]])
+		await talk([["Clyde", "%s! There you go, sir. It's %s." % [nth(n), night.what]], ["Norb", Fresh.of(["I've GOT one. I don't know what it is. I've got one!", "It's so much SMALLER than the line.", "I'm going to keep it in the box. I'm going to keep the box in a box."])]])
 		if num("got") >= 3 and "mn_tent" not in G.owned:
 			G.owned.append("mn_tent")
 			g.ui.toast("The hat I slept in", "It's a tent. It's in the wardrobe.", UI.GREEN)
 	else:
 		o["run"] = 0
 		Sound.play("groan")
-		await talk([["Clyde", "That was the last one! Sorry, folks! %s in line, sir. So close." % nth(n)], ["Norb", Fresh.of(["I was SO close. I could smell the CARDBOARD.", "I touched the bag. The man in front had a bag, and I TOUCHED it."])]])
+		await talk([["Clyde", "That was the last one! Sorry, folks! %s in line, sir. So close." % nth(n)], ["Norb", Fresh.of(["I was SO close. I could smell the cardboard.", "I touched the bag. The man in front had a bag, and I TOUCHED it."])]])
 	Flyer.tell("midnight", {"won": got, "n": 20 - n, "tens": night.pals.size()})
 	night = {}
 	_busy = false
@@ -409,13 +409,13 @@ static func use(st: Story, id: String) -> bool:
 		if free:
 			night = {}
 			await st._travel("pudding", "circuit")
-		else: c.g.bark("I'm not going HOME. There's a LINE.")
-	elif id == "mn_door": c.g.bark("It's not midnight. I pushed it anyway. It's a PULL.")
+		else: c.g.bark("I'm not going home. There's a line.")
+	elif id == "mn_door": c.g.bark("It's not midnight. I pushed it anyway. It's a pull.")
 	elif id == "mn_notice": # he's not to know, the first time
 		if G.step_id == "mn_after": return false
-		c.g.bark("Everybody's gone QUIET. They're all looking at my hand. I'll read it later." if not free else "\"ON SALE SINCE 9 AM.\" Shh.")
+		c.g.bark("Everybody's gone quiet. They're all looking at my hand. I'll read it later." if not free else "\"ON SALE SINCE 9 AM.\" Shh.")
 	elif on(): await c.rest(id)
-	else: c.g.bark({"mn_fire": "It's a fire in a barrel. It's not even in a HOUSE.", "mn_soup": "I'm saving myself. For the LINE.", "mn_tv": "It's a man, with a knife. He's very HAPPY about it."}[id])
+	else: c.g.bark({"mn_fire": "It's a fire in a barrel. It's not even in a house.", "mn_soup": "I'm saving myself. For the line.", "mn_tv": "It's a man, with a knife. He's very HAPPY about it."}[id])
 	if G.step_id == "mn_night" and night.is_empty(): st.done("mn_doors")
 	elif free and who + id != "mn_van" and night.is_empty() and c.g.place != null: stand(c.g.place)
 	return true
@@ -449,7 +449,7 @@ static func hello(st: Story, who: String) -> bool:
 	if on():
 		await c.talk([["Clyde", "There's %d of them, sir, and it's %d hours till midnight." % [night.few, ceili((TURNS - int(night.turn)) / 2.0)]]])
 		return true
-	await c.talk([["Clyde", ["Back again, sir! There's only a FEW. There's always only a few.", "Evening, sir. We've got two hundred. I mean SIX.", "It's a big one tonight, sir. I haven't looked.", "Same spot, sir? I've kept it warm. I stood on it.", "They're saying it might be blue, sir. I've said too much."][num("n") % 5]]])
+	await c.talk([["Clyde", ["Back again, sir! There's only a few. There's always only a few.", "Evening, sir. We've got two hundred. I mean six.", "It's a big one tonight, sir. I haven't looked.", "Same spot, sir? I've kept it warm. I stood on it.", "They're saying it might be blue, sir. I've said too much."][num("n") % 5]]])
 	if await c.ask(["Get in line", "I'm only looking"]) == 0: await c.begin()
 	return true
 
@@ -480,7 +480,7 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "Look at them. Standing there. All facing the same way."]] + ([["Norb", "I've done one of these before. It was grass."]] if int(G.cases.get("line", 0)) < 0 else [])),
 		"on": {"@Clyde": func() -> void:
-			await talk([["Norb", "What are they waiting for?"], ["Clyde", "Midnight, sir. We've only got a few."], ["Norb", "A few what?"], ["Clyde", "They're LIMITED, sir."], ["Norb", "I NEED one."], ["Clyde", "Back of the line, sir. Most of them would go home, if somebody only told them they COULD."], ["Clyde", "And make a friend. If you go off for soup, you'll want somebody to save your place."]])
+			await talk([["Norb", "What are they waiting for?"], ["Clyde", "Midnight, sir. We've only got a few."], ["Norb", "A few what?"], ["Clyde", "They're LIMITED, sir."], ["Norb", "I NEED one."], ["Clyde", "Back of the line, sir. Most of them would go home, if somebody only told them they could."], ["Clyde", "And make a friend. If you go off for soup, you'll want somebody to save your place."]])
 			await begin()
 			s.done("mn_told")}},
 
@@ -494,7 +494,7 @@ func _steps() -> Array:
 		"on": {"@Clyde": func() -> void:
 			await talk([["Clyde", "Only %d of them, sir. You're %s." % [night.few, nth(at())] if not night.is_empty() else "Mind the doors, sir."]])}},
 
-	{"id": "mn_after", "aside": true, "no_cases": true, "place": LOT, "back": "door", "hour": 0.4, "goal": "Read the little notice", "sub": "It's by the doors. I wasn't allowed to look at it. They all went QUIET.", "at": "mn_notice", "need": ["mn_read"],
+	{"id": "mn_after", "aside": true, "no_cases": true, "place": LOT, "back": "door", "hour": 0.4, "goal": "Read the little notice", "sub": "It's by the doors. I wasn't allowed to look at it. They all went quiet.", "at": "mn_notice", "need": ["mn_read"],
 		"cast": func() -> void: if G.place == LOT: people(g.place),
 		"on": {
 			"@Clyde": func() -> void: await talk([["Clyde", "Good night, sir! Same time next time!"]]),

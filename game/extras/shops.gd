@@ -15,18 +15,18 @@ const KEEPS := ["shops"]
 const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15, "recline": 35, "granddad": 45, "witness": 30, "wail": 45}
 const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl", "recline": "th", "granddad": "ck", "witness": "pt", "wail": "mu"}
 ## What else he says about the things that he can only look at.
-const MORE := {"sh_bins": ["There's a scoop. I put a scoop in, and I scooped. It's the most fun I've had with a NAIL.", "Two inch, three inch, four inch. Who needs a four inch nail? What are they holding DOWN?"],
-	"sh_rakes": ["There's a leaf rake, a garden rake, and one with no tag. I asked. She said, \"That's mine.\""], "sh_drums": ["I tapped one. With a FINGER. Inez said, \"There it is.\""],
-	"sh_uncles": ["That one looks like my uncle. He isn't. But he KNOWS he does."], "sh_cages": ["One of them's asleep in his food. He's got the whole day worked out."], "sh_food": ["It's forty pounds of birdseed. Who's he EXPECTING?"],
-	"sh_scale": ["There's one for a \"Current Resident\". That's everybody. That's a very POPULAR man."], "sh_boxwall": ["They've all got little windows, so that you can see you don't have any MAIL."],
-	"sh_pills": ["There's a bottle up there with no label. He knows what it is. He says it's the glue for the LABELS."], "sh_block": ["He's folded down the corner on every page where somebody LIES. It's nearly all corners."],
-	"sh_slicer": ["He weighs his thumb first, and takes it off the total. He's the only honest thumb in TOWN."], "sh_gramo": ["You have to wind it. It's a man, laughing, and he only laughs if you WORK for it."],
-	"sh_dresser": ["There's one drawer that won't open. Tilda says that's what it's for."], "sh_chairs": ["One of them's got \"MINE\" cut in the bottom. It didn't say WHOSE. That's a mystery with four legs."],
-	"sh_pawned": ["There's a trophy for bowling. It says \"MOST IMPROVED\". Then he stopped. I'd like to know what HAPPENED."], "sh_glass": ["There's a ring with \"FOREVER\" inside. It's twelve dollars."],
-	"sh_kit": ["A bucket, a smaller bucket, and one to carry the buckets. The Army's thought about BUCKETS."], "sh_boxes2": ["Mabel says there's a diorama in every one. It just hasn't been MADE yet."],
-	"sh_bolts": ["This one's called \"Dove\". This one's \"Stone\". This one's \"Regret\"."], "sh_dryers": ["Somebody's left a sheet in there. It's either very warm, or it's a very relaxed GHOST."],
-	"sh_final": ["He's drawn a man asleep on it. He's used a real pillow for the PILLOW."], "sh_cow": ["There's a part marked \"CHUCK\". I hope that's just what it's CALLED."], "gr_carts": ["Somebody's left a quarter in one. It's bait. I took a photograph of it."],
-	"gr_poster": ["\"IT'S FOOD WEEK.\" I asked what's next. Geneva said, \"Food week.\""], "gr_car": ["The seat's all the way back. Either it's a tall man, or somebody's been LYING in wait."], "corn_post": ["The straw goes that way, for a while. Then it stops. He got a RIDE."]}
+const MORE := {"sh_bins": ["There's a scoop. I put a scoop in, and I scooped. It's the most fun I've had with a nail.", "Two inch, three inch, four inch. Who needs a four inch nail? What are they holding down?"],
+	"sh_rakes": ["There's a leaf rake, a garden rake, and one with no tag. I asked. She said, \"That's mine.\""], "sh_drums": ["I tapped one. With a finger. Inez said, \"There it is.\""],
+	"sh_uncles": ["That one looks like my uncle. He isn't. But he KNOWS he does."], "sh_cages": ["One of them's asleep in his food. He's got the whole day worked out."], "sh_food": ["It's forty pounds of birdseed. Who's he expecting?"],
+	"sh_scale": ["There's one for a \"Current Resident\". That's everybody. That's a very POPULAR man."], "sh_boxwall": ["They've all got little windows, so that you can see you don't have any mail."],
+	"sh_pills": ["There's a bottle up there with no label. He knows what it is. He says it's the glue for the labels."], "sh_block": ["He's folded down the corner on every page where somebody lies. It's nearly all corners."],
+	"sh_slicer": ["He weighs his thumb first, and takes it off the total. He's the only honest thumb in town."], "sh_gramo": ["You have to wind it. It's a man, laughing, and he only laughs if you WORK for it."],
+	"sh_dresser": ["There's one drawer that won't open. Tilda says that's what it's for."], "sh_chairs": ["One of them's got \"MINE\" cut in the bottom. It didn't say whose. That's a mystery with four legs."],
+	"sh_pawned": ["There's a trophy for bowling. It says \"MOST IMPROVED\". Then he stopped. I'd like to know what happened."], "sh_glass": ["There's a ring with \"FOREVER\" inside. It's twelve dollars."],
+	"sh_kit": ["A bucket, a smaller bucket, and one to carry the buckets. The Army's thought about buckets."], "sh_boxes2": ["Mabel says there's a diorama in every one. It just hasn't been MADE yet."],
+	"sh_bolts": ["This one's called \"Dove\". This one's \"Stone\". This one's \"Regret\"."], "sh_dryers": ["Somebody's left a sheet in there. It's either very warm, or it's a very relaxed ghost."],
+	"sh_final": ["He's drawn a man asleep on it. He's used a real pillow for the pillow."], "sh_cow": ["There's a part marked \"CHUCK\". I hope that's just what it's called."], "gr_carts": ["Somebody's left a quarter in one. It's bait. I took a photograph of it."],
+	"gr_poster": ["\"IT'S FOOD WEEK.\" I asked what's next. Geneva said, \"Food week.\""], "gr_car": ["The seat's all the way back. Either it's a tall man, or somebody's been LYING in wait."], "corn_post": ["The straw goes that way, for a while. Then it stops. He got a ride."]}
 const SHUT := ["bn", "cm"] # these never open
 const PLACES := {"sh_row": {"door": "sh_hw", "notes": []}} # only for the tests: one of each, side by side
 

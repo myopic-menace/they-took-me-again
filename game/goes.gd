@@ -23,8 +23,8 @@ const HOW := {"shout": "%s, again and again", "still": "Don't touch ANYTHING", "
 const SECS := {"shout": 4.2, "still": 3.2, "pour": 4.5, "drop": 5.0, "moves": 5.0, "spin": 4.6, "beat": 9.0, "lean": 3.8}
 ## What he says when it didn't come off. It goes over what happened next, which happens anyway.
 const OOPS := {"shout": ["That was more of a MURMUR.", "I've got a small voice. It's for close up."], "still": ["I TOUCHED something. I always touch something.", "I had an itch. It was a very good itch."],
-	"pour": ["That was a lot more than I meant.", "My hand's got its own ideas."], "drop": ["It went somewhere ELSE. It still counts.", "I was aiming near it. I got near it."], "moves": ["Wrong way. I styled it OUT.", "My arms were on a delay."],
-	"spin": ["I got dizzy at a half.", "I went round once. It was a good ONCE."], "beat": ["I came in early. And late.", "I've got rhythm. It's just not THIS one."], "lean": ["I fell over. SLOWLY. With dignity.", "The floor came up. I didn't go down."]}
+	"pour": ["That was a lot more than I meant.", "My hand's got its own ideas."], "drop": ["It went somewhere else. It still counts.", "I was aiming near it. I got near it."], "moves": ["Wrong way. I styled it out.", "My arms were on a delay."],
+	"spin": ["I got dizzy at a half.", "I went round once. It was a good once."], "beat": ["I came in early. And late.", "I've got rhythm. It's just not THIS one."], "lean": ["I fell over. SLOWLY. With dignity.", "The floor came up. I didn't go down."]}
 const YES := ["NAILED IT.", "SMOOTH.", "LIKE A PRO.", "HA!", "TEXTBOOK.", "THAT'S HOW."]
 const TEMPT := ["Is that a button?", "Your nose itches.", "Go on. Just a LITTLE press.", "There's something on your hat.", "Nobody would know.", "Quick! Press it! ...No. Don't."]
 const WAY := {"left": Vector2(-1, 0), "right": Vector2(1, 0), "up": Vector2(0, -1), "down": Vector2(0, 1)}
@@ -545,7 +545,7 @@ class Sample extends Turns.Desk:
 				held = pushing()
 				Sound.play("squeak", -6.0)
 				early = air < 0.8
-				said = "Now. Something in a LOW, calm, serious voice." if not early else "That was a very small sample. It's still WORKING."
+				said = "Now. Something in a LOW, calm, serious voice." if not early else "That was a very small sample. It's still working."
 				off = -430.0
 			return
 		up = move_toward(up, 0.25 + y * 0.35, dt * 0.5)
@@ -570,7 +570,7 @@ class Sample extends Turns.Desk:
 						n += 1
 					poof(voice(), "%d IN A ROW" % n if n in [3, 6] else "", UI.GREEN, 6)
 				else: slips += 1
-				said = ["That's a man you'd lend a LADDER.", "Too high. That's a kettle.", "Too LOW. That's a tractor."][came]
+				said = ["That's a man you'd lend a ladder.", "Too high. That's a kettle.", "Too low. That's a tractor."][came]
 				good = came == 0
 				on += 1
 			else:

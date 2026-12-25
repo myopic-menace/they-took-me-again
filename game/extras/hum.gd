@@ -8,35 +8,35 @@ extends RefCounted
 ## heard (times he's listened), paid (when the box was last emptied), n_<id>.
 
 const NEWS := {"hum": {"when": ["busride", 4], "in": "pudding", "thing": "hu_radio", "say": ["Something's humming", "It's coming from a telephone pole on Maple Street. The POLE doesn't know why."], "c": "8ad0e8"}}
-const HATS := [["hangerfedora", "Hanger Fedora", "It's got a coat hanger in it. I get three stations and a DENTIST.", "won"]]
-const MEDALS := {"hu_all": ["Curator", "Eight exhibits. One GIFT SHOP. The gift shop's a box. It's got a dollar in it.", "Find all eight things that hum."],
-	"hu_two": ["Dead Reckoning", "Two poles. Two strings. One try. That's not luck, that's GEOMETRY.", "Find one with only two strings on the map."]}
+const HATS := [["hangerfedora", "Hanger Fedora", "It's got a coat hanger in it. I get three stations and a dentist.", "won"]]
+const MEDALS := {"hu_all": ["Curator", "Eight exhibits. One gift shop. The gift shop's a box. It's got a dollar in it.", "Find all eight things that hum."],
+	"hu_two": ["Dead Reckoning", "Two poles. Two strings. One try. That's not luck, that's geometry.", "Find one with only two strings on the map."]}
 const FACTS := [
-	"Two lines cross in one place. That's not me saying it. That's been true since GREECE.",
-	"A telephone pole's a tree that got a JOB.",
+	"Two lines cross in one place. That's not me saying it. That's been true since Greece.",
+	"A telephone pole's a tree that got a job.",
 	["night", "Everything hums at night. The fridge. The street lights. MOM."],
-	["alone", "A coat hanger gets better reception than a radio does. I've stopped hanging up COATS."],
+	["alone", "A coat hanger gets better reception than a radio does. I've stopped hanging up coats."],
 	"There are thirty poles on Maple Street and Gravy. I know them all. I've LEANED on them.",
 ]
 
 ## What's humming: [id, where (or the nearest bit of open ground), what it's called in the museum, what he says when he sees it, what he says about it at home].
 const FINDS := [
-	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a REFRIGERATOR. It's standing on the grass. It's ON."], ["Norb", "It's plugged into the ground. Not a socket. The GROUND."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this PICKLE."]],
-		["It's still on. I haven't plugged it in. I haven't told it that it's MOVED.", "The pickle's looking well. I check on it. We've got an UNDERSTANDING."]],
-	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a PIG."], ["Norb", "It isn't screwed into anything. It's just... thinking it over."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an IDEA. And it was lying around."]],
-		["It gets brighter when I'm near it. That's not physics. That's MANNERS.", "I've stood next to it for an hour. I've had two ideas. One of them was STAND NEARER."]],
-	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would SAY."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They MOVED. They left me the box."]],
-		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in TOWN.", "There's one bee left. He's the security GUARD."]],
-	["open", -104.0, 62.0, "Open", [["Norb", "It's a sign. It says \"OPEN\". It's lit up. It's in the GRASS."], ["Norb", "What's open? Is the grass open?"], ["Norb", "I stood on it. I bought nothing. I felt very WELCOME."]],
-		["We're open. It says so. I can't get it to say anything ELSE.", "A man knocked at our door because of that sign. Mom sold him a LAMP."]],
-	["juke", 58.0, 238.0, "The One Song", [["Norb", "A jukebox. Out HERE. It's got one button."], ["Norb", "It says \"THE SONG\"."], ["Norb", "I pressed it. It cleared its THROAT. It's a hum. It's just somebody humming, for three minutes."], ["Norb", "...It's really catchy."]],
-		["I pressed it again. It's still in my head from LAST time.", "Gus came around to hear it. He nodded. That's a STANDING OVATION."]],
-	["brush", 304.0, 120.0, "The Toothbrush", [["Norb", "That's a toothbrush. That's a toothbrush for a HOUSE."], ["Norb", "It's electric. It's been left on. Since when? Since WHO?"], ["Norb", "It's off some dentist's roof. Then why are the bristles WORN?"]],
-		["Somebody used that. I've put up a rope. I don't want anybody getting CLEANED.", "Two minutes. Twice a day. I turn it on, and I back AWAY."]],
-	["booth", 184.0, -28.0, "Hold, Please", [["Norb", "It's a phone booth. The phone's off the hook. There's MUSIC."], ["Norb", "It's hold music. Somebody's on HOLD. They've gone, and the hold's still going."], ["Norb", "I picked it up. \"YOU ARE CALLER NUMBER TWO.\""], ["Norb", "I'm going to need this at HOME. I might be next."]],
-		["\"YOU ARE CALLER NUMBER TWO.\" I've been number two for a while. Number one's got STAMINA.", "They came on. They said, \"Thank you for holding.\" I PANICKED. I said, \"You're welcome.\" They put me back."]],
-	["other", 303.0, 246.0, "The Other Radio", [["Norb", "It's a lawn chair. And there's a radio on it. A pocket radio, with a coat hanger."], ["Norb", "That's MY radio. No. Mine's in my hand."], ["Norb", "It isn't humming. It's LISTENING. It's been listening to mine. Mine's been listening to IT."], ["Norb", "There's a tag. \"PUDDING FALLS RADIO CLUB, 1961. MEMBERS: 1.\""], ["Norb", "..."], ["Norb", "I've crossed out the ONE."]],
-		["They're next to each other now. They've stopped humming. They've got nothing left to PROVE.", "\"MEMBERS: 2.\" We haven't had a meeting. We've had a very good SILENCE."]],
+	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a refrigerator. It's standing on the grass. It's on."], ["Norb", "It's plugged into the ground. Not a socket. The ground."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this pickle."]],
+		["It's still on. I haven't plugged it in. I haven't told it that it's moved.", "The pickle's looking well. I check on it. We've got an understanding."]],
+	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a pig."], ["Norb", "It isn't screwed into anything. It's just... thinking it over."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an idea. And it was lying around."]],
+		["It gets brighter when I'm near it. That's not physics. That's manners.", "I've stood next to it for an hour. I've had two ideas. One of them was stand nearer."]],
+	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would say."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They moved. They left me the box."]],
+		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in town.", "There's one bee left. He's the security guard."]],
+	["open", -104.0, 62.0, "Open", [["Norb", "It's a sign. It says \"OPEN\". It's lit up. It's in the grass."], ["Norb", "What's open? Is the grass open?"], ["Norb", "I stood on it. I bought nothing. I felt very welcome."]],
+		["We're open. It says so. I can't get it to say anything else.", "A man knocked at our door because of that sign. Mom sold him a lamp."]],
+	["juke", 58.0, 238.0, "The One Song", [["Norb", "A jukebox. Out here. It's got one button."], ["Norb", "It says \"THE SONG\"."], ["Norb", "I pressed it. It cleared its throat. It's a hum. It's just somebody humming, for three minutes."], ["Norb", "...It's really catchy."]],
+		["I pressed it again. It's still in my head from LAST time.", "Gus came around to hear it. He nodded. That's a standing ovation."]],
+	["brush", 304.0, 120.0, "The Toothbrush", [["Norb", "That's a toothbrush. That's a toothbrush for a house."], ["Norb", "It's electric. It's been left on. Since when? Since who?"], ["Norb", "It's off some dentist's roof. Then why are the bristles worn?"]],
+		["Somebody used that. I've put up a rope. I don't want anybody getting cleaned.", "Two minutes. Twice a day. I turn it on, and I back away."]],
+	["booth", 184.0, -28.0, "Hold, Please", [["Norb", "It's a phone booth. The phone's off the hook. There's music."], ["Norb", "It's hold music. Somebody's on hold. They've gone, and the hold's still going."], ["Norb", "I picked it up. \"YOU ARE CALLER NUMBER TWO.\""], ["Norb", "I'm going to need this at home. I might be next."]],
+		["\"YOU ARE CALLER NUMBER TWO.\" I've been number two for a while. Number one's got STAMINA.", "They came on. They said, \"Thank you for holding.\" I panicked. I said, \"You're welcome.\" They put me back."]],
+	["other", 303.0, 246.0, "The Other Radio", [["Norb", "It's a lawn chair. And there's a radio on it. A pocket radio, with a coat hanger."], ["Norb", "That's MY radio. No. Mine's in my hand."], ["Norb", "It isn't humming. It's listening. It's been listening to mine. Mine's been listening to it."], ["Norb", "There's a tag. \"PUDDING FALLS RADIO CLUB, 1961. MEMBERS: 1.\""], ["Norb", "..."], ["Norb", "I've crossed out the one."]],
+		["They're next to each other now. They've stopped humming. They've got nothing left to prove.", "\"MEMBERS: 2.\" We haven't had a meeting. We've had a very good silence."]],
 ]
 const YARD := Rect2(25.0, 13.6, 21.0, 7.4) # the grass behind the houses, which nobody was using
 const WIDE := 15.0 # how far he can be off, in degrees, and still hear it
@@ -134,7 +134,7 @@ static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hu_p_"): put("n_" + id, n + 1)
 	match id:
 		"hu_radio":
-			await g.talk([["Norb", "It's a radio. It's on a POLE. Somebody's hung it up by a coat hanger. Like a SHIRT."], ["Norb", "It isn't playing anything. It's just humming."], ["Norb", "...It hums louder when I turn it THAT way."], ["Norb", "There's something out there. And it's humming BACK."]])
+			await g.talk([["Norb", "It's a radio. It's on a pole. Somebody's hung it up by a coat hanger. Like a shirt."], ["Norb", "It isn't playing anything. It's just humming."], ["Norb", "...It hums louder when I turn it THAT way."], ["Norb", "There's something out there. And it's humming back."]])
 			put("got", 1)
 			Sound.play("item")
 			people(g.place)
@@ -142,7 +142,7 @@ static func use(s: Story, id: String) -> bool:
 			G.save()
 		"hu_spot": await _found(g)
 		"hu_box": _count(g, n)
-		"hu_sign": g.bark(["\"THE PLUNKETT MUSEUM. PLEASE TOUCH.\" I was going to put \"DON'T\". Then I thought about MUSEUMS.", "\"HOURS: YES.\" I'm very proud of that one.", "It keeps going crooked. It leans toward the EXHIBITS. So would you."][n % 3])
+		"hu_sign": g.bark(["\"THE PLUNKETT MUSEUM. PLEASE TOUCH.\" I was going to put \"DON'T\". Then I thought about MUSEUMS.", "\"HOURS: YES.\" I'm very proud of that one.", "It keeps going crooked. It leans toward the exhibits. So would you."][n % 3])
 		_:
 			if id.begins_with("hu_p_"): await _listen(g, g.place.things[id].at)
 			else:
@@ -152,12 +152,12 @@ static func use(s: Story, id: String) -> bool:
 
 static func _listen(g: Game, at: Vector3) -> void:
 	if num("met"):
-		g.bark(["They cross ALREADY. I don't need another string. I need my SHOES. It's on the map: %s." % Controls.key("map"), "It's on the map. I drew it. I've got to go and LOOK."][num("heard") % 2])
+		g.bark(["They cross already. I don't need another string. I need my shoes. It's on the map: %s." % Controls.key("map"), "It's on the map. I drew it. I've got to go and look."][num("heard") % 2])
 		put("heard", num("heard") + 1)
 		return
 	for q: Array in strings():
 		if Vector2(q[0] - at.x, q[1] - at.z).length() < 2.0:
-			g.bark(["I've done this one. It says the same as it did. It's a very HONEST pole.", "One string a pole. That's not a rule. It's just how CROSSING works."][num("heard") % 2])
+			g.bark(["I've done this one. It says the same as it did. It's a very HONEST pole.", "One string a pole. That's not a rule. It's just how crossing works."][num("heard") % 2])
 			put("heard", num("heard") + 1)
 			return
 	var to := spot(g.place)
@@ -170,11 +170,11 @@ static func _listen(g: Game, at: Vector3) -> void:
 		put("met", 1)
 		if strings().size() == 2: put("two_", 1)
 		people(g.place)
-		await g.talk([["Norb", "That's another string. And it goes across the other ONE."], ["Norb", "They CROSS. There's something there. There's only ever something THERE."]] if num("n") == 0 else [["Norb", ["They cross. I love it when they CROSS.", "There. X marks the hum.", "That's it. That's where it's coming FROM."][num("n") % 3]]])
+		await g.talk([["Norb", "That's another string. And it goes across the other one."], ["Norb", "They cross. There's something there. There's only ever something there."]] if num("n") == 0 else [["Norb", ["They cross. I love it when they cross.", "There. X marks the hum.", "That's it. That's where it's coming from."][num("n") % 3]]])
 		g.ui.toast("The strings cross", "Have a look at the map: %s. It hums louder as he gets closer." % Controls.key("map"), Color("c8402e"))
 	elif strings().size() == 1:
 		g.ui.toast("A string on the map", "It's somewhere along that. Now listen from another pole, a good way off.", Color("c8402e"))
-	else: g.bark(["It's nearly the same string. I've got to try from further OFF.", "They don't cross. They just walk along TOGETHER. I need a pole on another STREET."][strings().size() % 2])
+	else: g.bark(["It's nearly the same string. I've got to try from further off.", "They don't cross. They just walk along together. I need a pole on another street."][strings().size() % 2])
 	G.save()
 
 
@@ -192,7 +192,7 @@ static func _crosses() -> bool:
 static func _found(g: Game) -> void:
 	if num("met") == 0 or num("n") >= FINDS.size():
 		g.place.remove("hu_spot")
-		return g.bark("It's STOPPED.")
+		return g.bark("It's stopped.")
 	var q: Array = FINDS[num("n")]
 	Sound.play("creak", -6.0)
 	await g.talk(q[4])
@@ -208,12 +208,12 @@ static func _found(g: Game) -> void:
 	var n := num("n")
 	g.ui.toast("Exhibit %d of %d: %s" % [n, FINDS.size(), q[3]], "It's behind the house now, on the grass.", Color("8ad0e8"))
 	Purse.earn(g, 10 + n * 2, "")
-	if n == 1: await g.talk([["Norb", "I'm taking it home. It's EVIDENCE. It's going behind the house, where Mom can't see it from the sink."], ["Norb", "...And it's started again. The radio. Somewhere ELSE."]])
+	if n == 1: await g.talk([["Norb", "I'm taking it home. It's evidence. It's going behind the house, where Mom can't see it from the sink."], ["Norb", "...And it's started again. The radio. Somewhere else."]])
 	elif n == 4 and "hangerfedora" not in G.owned: g.story._new_hat("hangerfedora")
 	elif n == FINDS.size():
 		await g.talk([["Norb", "It's stopped. It's all gone quiet."], ["Norb", "All eight of them, on the grass. And if you stand in the middle..."]])
 		await _chord(g)
-		await g.talk([["Norb", "...That's not a hum. That's a CHORD."], ["Norb", "They weren't sending anything. They were LOOKING for each other."], ["Norb", "I'm charging TWO dollars now."]])
+		await g.talk([["Norb", "...That's not a hum. That's a chord."], ["Norb", "They weren't sending anything. They were LOOKING for each other."], ["Norb", "I'm charging two dollars now."]])
 		Purse.earn(g, 100, "There was a line down the side of the house. They'd HEARD it.")
 	G.save()
 
@@ -228,10 +228,10 @@ static func _chord(g: Game) -> void:
 static func _count(g: Game, n: int) -> void:
 	var due := mini(int((G.seconds - float(box().get("paid", 0.0))) / 240.0) * num("n"), num("n") * 4)
 	if due <= 0:
-		g.bark(["It's empty. It's EARLY.", "There's a button in it, and a note. \"LOVELY FRIDGE.\"", "Nobody's been since last time. I've counted the footprints. They're MINE."][n % 3])
+		g.bark(["It's empty. It's early.", "There's a button in it, and a note. \"LOVELY FRIDGE.\"", "Nobody's been since last time. I've counted the footprints. They're mine."][n % 3])
 		return
 	put("paid", G.seconds)
-	Purse.earn(g, due, ["It's all in quarters. They're WARM. People really thought about it.", "And a note. \"IS THE PICKLE FOR SALE?\" No.", "And a note. \"VERY GOOD. A LITTLE CLOSE TO THE LAUNDRY.\""][n % 3])
+	Purse.earn(g, due, ["It's all in quarters. They're warm. People really thought about it.", "And a note. \"IS THE PICKLE FOR SALE?\" No.", "And a note. \"VERY GOOD. A LITTLE CLOSE TO THE LAUNDRY.\""][n % 3])
 
 
 ## It ticks faster, the closer he gets.
@@ -321,12 +321,12 @@ class Dial extends Mini:
 		if d <= Settings.by(Hum.WIDE * 1.5, Hum.WIDE):
 			a = o.way
 			Sound.play("pin")
-			said = "Right THERE."
+			said = "Right there."
 			end(1.0, 0.5)
 		else:
 			off = 0.4
 			Sound.play("bonk", -8.0)
-			said = "That's something. That's a TOASTER. It's louder than that." if on > 0.25 else "It's hardly humming at all, that way."
+			said = "That's something. That's a toaster. It's louder than that." if on > 0.25 else "It's hardly humming at all, that way."
 
 	func mid() -> Vector2: return area.position + Vector2(300, 292)
 	func to_(at: float, r: float) -> Vector2: return mid() + Vector2(cos(at) - sin(at), (cos(at) + sin(at)) * 0.58) * r * 0.72
@@ -353,7 +353,7 @@ class Dial extends Mini:
 		draw_polyline(wave, UI.GREEN, 3.0, true)
 		text(w.position + Vector2(0, 186), "HOW LOUD", 20, UI.DIM)
 		for i in 12: draw_rect(Rect2(w.position.x + i * 21.0, w.end.y + 48.0, 16, 22), Color("c8402e") if i < roundi(shown * 12.0) and i > 9 else UI.GREEN if i < roundi(shown * 12.0) else Color(UI.DIM, 0.25))
-		var far := "It's CLOSE." if o.far < 70.0 else "It's a few streets off." if o.far < 180.0 else "It's right across TOWN."
+		var far := "It's close." if o.far < 70.0 else "It's a few streets off." if o.far < 180.0 else "It's right across town."
 		text(w.position + Vector2(0, 262), far if shown > 0.75 else "", 24, UI.TEXT, Kit.hand)
 		if said != "": middle(area.position + Vector2(440, 478), said, 24, Color("f0d890"), Kit.hand)
 

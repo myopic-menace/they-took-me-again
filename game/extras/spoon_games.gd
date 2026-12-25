@@ -24,15 +24,15 @@ class Whose extends Mini:
 	const NAMES := ["MINE", "ZIB'S", "NEITHER"]
 	## [the noise, what makes it, whose, what he says once he's got it]
 	const HEARD := [
-		["WUMMM.", "A dehumidifier, in B flat.", 0, "That's ME. That's the sound of HOME."],
+		["WUMMM.", "A dehumidifier, in B flat.", 0, "That's me. That's the sound of home."],
 		["pit pat pit pat pit pat.", "A cat. It's got SIX feet.", 1, "Captain Crackers. He walks like a DRUM ROLL."],
 		["\"ZIBBERT! IT'S GETTING COLD!\"", "Somebody's mother.", 1, "Close. Mine says \"NORBERT\"."],
-		["CLINK.", "A spoon, in a bowl. I eat out of the BOX, and he's got a small shovel.", 2, "There it is. That's the SPOON."],
-		["\"NORBERT! ARE YOU WARM ENOUGH?\"", "Somebody ELSE'S mother.", 0, "I'm FINE, Mother! I'm LISTENING!"],
-		["Squeeeak.", "A chair. Mine's held together with tape. So is his. Tape doesn't SQUEAK.", 2, "Somebody's got a chair that WORKS."],
+		["CLINK.", "A spoon, in a bowl. I eat out of the BOX, and he's got a small shovel.", 2, "There it is. That's the spoon."],
+		["\"NORBERT! ARE YOU WARM ENOUGH?\"", "Somebody ELSE'S mother.", 0, "I'm fine, Mother! I'm LISTENING!"],
+		["Squeeeak.", "A chair. Mine's held together with tape. So is his. Tape doesn't squeak.", 2, "Somebody's got a chair that works."],
 		["Crunch. Crunch.", "Gravel. It's a SNACK, where he's from.", 1, "He's offered me some. I said I'd eaten."],
-		["Rrrrip.", "A bag of crackers. It's very NEAR.", 0, "...Those are in my HAND."],
-		["\"Ha!\"", "I told my brim joke. That's somebody LAUGHING. Zib's still saying \"wait\".", 2, "Somebody GOT it. Before HIM."]]
+		["Rrrrip.", "A bag of crackers. It's very near.", 0, "...Those are in my hand."],
+		["\"Ha!\"", "I told my brim joke. That's somebody laughing. Zib's still saying \"wait\".", 2, "Somebody GOT it. Before him."]]
 	var n := 0
 	var good := 0
 	var left := 0.0
@@ -64,7 +64,7 @@ class Whose extends Mini:
 				if n >= HEARD.size():
 					n = HEARD.size() - 1
 					show_ = 9.0
-					said = "Three noises. And they're not mine, and they're not HIS."
+					said = "Three noises. And they're not mine, and they're not his."
 					Sound.play("win" if good >= 7 else "ding")
 					end(float(good) / HEARD.size(), 2.2)
 				else:
@@ -86,7 +86,7 @@ class Whose extends Mini:
 			said = HEARD[n][3]
 			Sound.play("good", -6.0)
 		else:
-			said = ("It's gone. " if i < 0 else "No. ") + ["That one was MINE.", "That one was ZIB'S.", "That wasn't EITHER of us."][HEARD[n][2]]
+			said = ("It's gone. " if i < 0 else "No. ") + ["That one was mine.", "That one was Zib's.", "That wasn't EITHER of us."][HEARD[n][2]]
 			Sound.play("bonk", -6.0)
 		if HEARD[n][2] == NONE: third += 1
 

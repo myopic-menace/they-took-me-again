@@ -26,82 +26,82 @@ const SNOW := [[0.0, 0.3], [0.1, 0.0], [3.12, 0.0], [3.4, 0.9], [3.7, 0.9]]
 
 ## What he says when it's turned, one a year.
 const SAID := {
-	"spring": ["Everything's coming UP. Nobody's asked it to.", "There's a flower. It wasn't there yesterday. I'd like to see its PAPERS.", "The birds are back. I'll need to see where they've BEEN."],
-	"summer": ["It's warm. My coat and I are having a DISCUSSION.", "Summer. The sun's working LATE. On what?", "I've put the winter hat away. It's the same hat."],
-	"autumn": ["The trees are changing color. They think nobody's NOTICED.", "A leaf just landed on me. It could have picked ANYBODY.", "It's hat weather. It's officially HAT weather."],
-	"winter": ["It's SNOWING on the town. It'll cover up everybody's tracks. Except mine. I'm making new ones.", "Everything's white. It's like the town's been CORRECTED.", "Snow. It's very quiet, and it never explains itself. I like it."]}
+	"spring": ["Everything's coming up. Nobody's asked it to.", "There's a flower. It wasn't there yesterday. I'd like to see its papers.", "The birds are back. I'll need to see where they've been."],
+	"summer": ["It's warm. My coat and I are having a discussion.", "Summer. The sun's working late. On what?", "I've put the winter hat away. It's the same hat."],
+	"autumn": ["The trees are changing color. They think nobody's noticed.", "A leaf just landed on me. It could have picked anybody.", "It's hat weather. It's officially HAT weather."],
+	"winter": ["It's SNOWING on the town. It'll cover up everybody's tracks. Except mine. I'm making new ones.", "Everything's white. It's like the town's been corrected.", "Snow. It's very quiet, and it never explains itself. I like it."]}
 
 ## What people have got to say about it. Once each, each time it comes round.
 const TALK := {
 	"spring": {"Mom": [["Mom", "I opened a window, hon. The house said thank you."], ["Norb", "What did it SAY it with?"], ["Mom", "The curtains."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "The gnomes are out from under the frost, dear. All present."], ["Norb", "Did any of them MOVE?"], ["Mrs. Hendershot", "One's facing the other way. He's allowed one."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "The gnomes are out from under the frost, dear. All present."], ["Norb", "Did any of them move?"], ["Mrs. Hendershot", "One's facing the other way. He's allowed one."]],
 		"Regular Steve": [["Regular Steve", "THE TREES HAVE PUT ON SMALL SHIRTS."], ["Norb", "They're leaves, Steve."], ["Regular Steve", "THEY SUIT THEM."]],
 		"Gus": [["Gus", "Calves."], ["Norb", "How many?"], ["Gus", "Enough."]],
-		"Wanda": [["Wanda", "It's rhubarb, sugar. That's how I know."], ["Norb", "How do you know it's RHUBARB?"], ["Wanda", "It's spring."]],
+		"Wanda": [["Wanda", "It's rhubarb, sugar. That's how I know."], ["Norb", "How do you know it's rhubarb?"], ["Wanda", "It's spring."]],
 		"Brad": [["Brad", "Pollen's not real, bro. *Sniff.* It's dust with a publicist."], ["Norb", "Your eyes are STREAMING."], ["Brad", "So am I. Thursdays at eight."]]},
-	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "It's holding the robe UP."], ["Mom", "Well, there's lemonade, either way."]],
+	"summer": {"Mom": [["Mom", "You could take the coat off, sweetie."], ["Norb", "It's holding the robe up."], ["Mom", "Well, there's lemonade, either way."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "The sprinkler's on from six till seven, Norbert. You've been told."], ["Norb", "It turned and LOOKED at me."], ["Mrs. Hendershot", "It does that. It's a good sprinkler."]],
 		"Regular Steve": [["Regular Steve", "I AM ENJOYING THE HEAT. I AM TURNING MYSELF OVER EVERY HOUR."], ["Norb", "That's for PANCAKES, Steve."], ["Regular Steve", "THE BOOK SAID \"GOLDEN\"."]],
 		"Gus": [["Gus", "Dry."], ["Norb", "Is that bad?"], ["Gus", "Ask the corn."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Hot one, son. I've let the cell door stand open, for the draft."], ["Norb", "What if you ARREST somebody?"], ["Sheriff Buckley", "Then he'll be nice and cool."]],
 		"Kiran": [["Kiran", "The store's got air conditioning, man. We've never had so many customers. Nobody's bought anything."]]},
 	"autumn": {"Mom": [["Mom", "I've got the good blanket down, hon. It's by the ladder."], ["Norb", "I'm not COLD, Mother."], ["Mom", "No, sweetie. It's for the chair. It looked chilly."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "Eleven thousand and four, Norbert."], ["Norb", "Leaves?"], ["Mrs. Hendershot", "So far. Don't talk to me. ...Eleven thousand and ONE."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Eleven thousand and four, Norbert."], ["Norb", "Leaves?"], ["Mrs. Hendershot", "So far. Don't talk to me. ...Eleven thousand and one."]],
 		"Regular Steve": [["Regular Steve", "THE TREES ARE COMING APART. I HAVE BEEN PUTTING THEM BACK."], ["Norb", "With WHAT?"], ["Regular Steve", "TAPE."]],
 		"Gus": [["Gus", "Nights are getting longer."], ["Norb", "Who's been STRETCHING them?"], ["Gus", "...Good question."]],
 		"Wanda": [["Wanda", "I put pumpkin in everything this time of year, sugar."], ["Norb", "Everything?"], ["Wanda", "How's your water?"]],
 		"Ms. Quill": [["Ms. Quill", "They used to press leaves in the encyclopedias, Mr. Plunkett. I've found an entire oak. It was under \"M\"."], ["Norb", "What's \"M\" for?"], ["Ms. Quill", "Misfiled."]]},
-	"winter": {"Mom": [["Mom", "Have you got an undershirt on?"], ["Norb", "I've got an undershirt, a shirt, a robe, a coat and a PLAN."], ["Mom", "Two undershirts, then, hon. One for the plan."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "Your footprints go past my gate four times, dear."], ["Norb", "That could have been ANYBODY."], ["Mrs. Hendershot", "In sandals, Norbert?"]],
-		"Regular Steve": [["Regular Steve", "THE SKY IS FALLING, AND NOBODY IS RUNNING. I FIND THAT VERY BRAVE."], ["Norb", "It's SNOW. It's just water, with a shape."], ["Regular Steve", "SO AM I."]],
+	"winter": {"Mom": [["Mom", "Have you got an undershirt on?"], ["Norb", "I've got an undershirt, a shirt, a robe, a coat and a plan."], ["Mom", "Two undershirts, then, hon. One for the plan."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Your footprints go past my gate four times, dear."], ["Norb", "That could have been anybody."], ["Mrs. Hendershot", "In sandals, Norbert?"]],
+		"Regular Steve": [["Regular Steve", "THE SKY IS FALLING, AND NOBODY IS RUNNING. I FIND THAT VERY BRAVE."], ["Norb", "It's snow. It's just water, with a shape."], ["Regular Steve", "SO AM I."]],
 		"Gus": [["Gus", "Cows are in."], ["Norb", "In what?"], ["Gus", "The house."]],
-		"Sheriff Buckley": [["Sheriff Buckley", "I love snow, son. Anybody does anything, there's a line of prints right to his door."], ["Norb", "Has that ever WORKED?"], ["Sheriff Buckley", "Once. It was me. I'd gone home for lunch."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "I love snow, son. Anybody does anything, there's a line of prints right to his door."], ["Norb", "Has that ever worked?"], ["Sheriff Buckley", "Once. It was me. I'd gone home for lunch."]],
 		"Brad": [["Brad", "Every snowflake's different? Who CHECKED, bro?"], ["Norb", "...That's actually a very good question."], ["Brad", "I know. I don't like it either."]]}}
 
 ## The thing in the front yard. It's something different every season, and it takes four goes. The first time he chooses, and it
 ## makes a difference to how it looks, and to how it comes out.
 const THING := {
-	"spring": {"name": "A patch of dirt", "verb": ["Plant something", "Water it", "Have a look at it", "See what's come up"], "wait": ["It's thinking. I don't like to CROWD it.", "It's dirt. It's GOOD dirt. Give it time."],
-		"todo": ["See to the GARDEN. I've got one.", "The front yard. It's the bit with the string around it."],
+	"spring": {"name": "A patch of dirt", "verb": ["Plant something", "Water it", "Have a look at it", "See what's come up"], "wait": ["It's thinking. I don't like to CROWD it.", "It's dirt. It's good dirt. Give it time."],
+		"todo": ["See to the garden. I've got one.", "The front yard. It's the bit with the string around it."],
 		"ask": ["A chicken tender", "A nickel", "A seed, like a NORMAL person"],
 		"hi": [["Mom", "Put something in, hon. Your father always did."], ["Norb", "What did HE put in?"], ["Mom", "A fence. It didn't take."]],
-		"go": [[["Norb", "In you go. Think of the TREE."]], [["Norb", "Five cents. If this works, I'm telling NOBODY."]], [["Norb", "It says \"MIXED\" on the package. Mixed WHAT?"]]],
-		"two": [["Norb", "Drink up. I've talked to it. It doesn't interrupt. It's mostly EAR."]],
+		"go": [[["Norb", "In you go. Think of the tree."]], [["Norb", "Five cents. If this works, I'm telling nobody."]], [["Norb", "It says \"MIXED\" on the package. Mixed what?"]]],
+		"two": [["Norb", "Drink up. I've talked to it. It doesn't interrupt. It's mostly ear."]],
 		"three": [["Norb", "There's a green bit! It's come UP! I did that! With DIRT!"], ["Mrs. Hendershot", "[Over the fence.] Eleven sixteen, Norbert. I've written it down."]],
-		"end": [[["Norb", "It's a sunflower. It's round. It's GOLDEN. It's facing the deep fryer at the Comet."], ["Mom", "It takes after you, sweetie."]], [["Norb", "It's a dandelion. I blew on it, and the whole thing FLOATED OFF."], ["Mom", "That's money for you, hon."]], [["Norb", "It's a flower. It's just a flower. It's orange."], ["Mom", "It's lovely."], ["Norb", "...It IS, isn't it. What's its GAME?"]]]},
+		"end": [[["Norb", "It's a sunflower. It's round. It's golden. It's facing the deep fryer at the Comet."], ["Mom", "It takes after you, sweetie."]], [["Norb", "It's a dandelion. I blew on it, and the whole thing floated off."], ["Mom", "That's money for you, hon."]], [["Norb", "It's a flower. It's just a flower. It's orange."], ["Mom", "It's lovely."], ["Norb", "...It IS, isn't it. What's its game?"]]]},
 	"summer": {"name": "A kiddie pool", "verb": ["Get in", "Get in", "Get in", "Get in"], "wait": ["I'm still pruney from last time.", "The water's getting its strength back."],
-		"todo": ["Go in the POOL. It's eleven inches deep.", "The front yard. It's got ducks on it."],
+		"todo": ["Go in the pool. It's eleven inches deep.", "The front yard. It's got ducks on it."],
 		"ask": ["Keep the coat ON", "Take one sandal off", "Hat first"],
 		"hi": [["Mom", "It was yours when you were four, hon. I had it in the attic."], ["Norb", "I'm a grown MAN, Mother."], ["Mom", "It's got the ducks on it."], ["Norb", "...Which ducks?"]],
-		"go": [[["Norb", "It's gone in at the pockets. I'm a RESERVOIR."]], [["Norb", "One foot. It's a TEST foot. If it comes back, we'll talk."]], [["Norb", "It floats. The hat FLOATS. I've always known it was a boat."]]],
+		"go": [[["Norb", "It's gone in at the pockets. I'm a reservoir."]], [["Norb", "One foot. It's a TEST foot. If it comes back, we'll talk."]], [["Norb", "It floats. The hat floats. I've always known it was a boat."]]],
 		"two": [["Regular Steve", "HELLO NORB. IS THIS THE OCEAN."], ["Norb", "It's the DEEP end."], ["Regular Steve", "I HAVE READ ABOUT IT. I THOUGHT IT WOULD HAVE MORE WHALE."]],
-		"three": [["Some Kid", "Can I put my boat in?"], ["Norb", "What's its business in these WATERS?"], ["Some Kid", "It's a boat."], ["Norb", "...Permission granted."]],
-		"end": [[["Mom", "Scoot over, hon."], ["Norb", "You're getting IN?"], ["Mom", "Just the feet. ...Oh, that's lovely. Your coat's keeping it warm."]], [["Mom", "Scoot over, hon."], ["Norb", "I'm up to BOTH sandals now."], ["Mom", "I can see that, sweetie. I'm very proud. Move your boat."]], [["Mom", "Scoot over, hon. ...Is that your hat?"], ["Norb", "It's on PATROL."], ["Mom", "It's going around the other way from last year."]]]},
-	"autumn": {"name": "A pile of leaves", "verb": ["Deal with the leaves", "Rake it up again", "There's something in there", "Jump in it"], "wait": ["It's a pile. I'm letting it SETTLE.", "I've done my raking. There's a blister. I've named it."],
-		"todo": ["See to the LEAVES. Before they organize.", "The front yard. It's the orange bit."],
+		"three": [["Some Kid", "Can I put my boat in?"], ["Norb", "What's its business in these waters?"], ["Some Kid", "It's a boat."], ["Norb", "...Permission granted."]],
+		"end": [[["Mom", "Scoot over, hon."], ["Norb", "You're getting in?"], ["Mom", "Just the feet. ...Oh, that's lovely. Your coat's keeping it warm."]], [["Mom", "Scoot over, hon."], ["Norb", "I'm up to BOTH sandals now."], ["Mom", "I can see that, sweetie. I'm very proud. Move your boat."]], [["Mom", "Scoot over, hon. ...Is that your hat?"], ["Norb", "It's on patrol."], ["Mom", "It's going around the other way from last year."]]]},
+	"autumn": {"name": "A pile of leaves", "verb": ["Deal with the leaves", "Rake it up again", "There's something in there", "Jump in it"], "wait": ["It's a pile. I'm letting it settle.", "I've done my raking. There's a blister. I've named it."],
+		"todo": ["See to the leaves. Before they organize.", "The front yard. It's the orange bit."],
 		"ask": ["Rake them", "Count them", "Get IN them"],
 		"hi": [["Mom", "You could do the leaves, hon. If you're not busy."], ["Norb", "I'm extremely busy."], ["Mom", "The rake's by the door."]],
-		"go": [[["Norb", "In a heap. In ORDER of heap."]], [["Norb", "One. Two. Three. ...That one's a wrapper. One."]], [["Norb", "They can't see me. I can't see THEM. It's crunchy, and it's private. I'm never coming out."]]],
-		"two": [["Norb", "Somebody's put them BACK. All over. While I was INSIDE."], ["Mom", "It was the wind, sweetie."], ["Norb", "That's what the wind would want you to THINK."]],
-		"three": [["Norb", "It's a glove. It's MOM'S. It's got \"1994\" knitted in it."], ["Mom", "Oh! I wondered where he went."], ["Norb", "HE?"], ["Mom", "They come in pairs, hon. She's been in the drawer all this time."]],
-		"end": [[["Mom", "Well, go on."], ["Norb", "I spent an AGE on that pile."], ["Mom", "I know, hon. That's what it's for."], ["Norb", "...GERONIMO!"]], [["Norb", "Four thousand, two hundred and six."], ["Mom", "Now jump in it, sweetie."], ["Norb", "That's not SCIENCE."], ["Mom", "Go on."], ["Norb", "...GERONIMO!"]], [["Norb", "Move over, leaves. I'm coming HOME."], ["Mom", "Watch your glasses, hon!"], ["Norb", "...GERONIMO!"]]]},
-	"winter": {"name": "A snowman", "verb": ["Build a snowman", "Give it a face", "There's another one", "Say hello to them"], "wait": ["He's setting. You can't rush a MAN.", "My fingers have resigned. I'll come back when they've cooled off. Warmed up."],
-		"todo": ["See to the SNOWMAN. He's not finished.", "The front yard. He's the quiet one."],
-		"ask": ["My second best hat", "A bucket", "Tinfoil. For SAFETY"],
-		"hi": [["Norb", "Two balls of snow. One of them's a HEAD. It needs something on it."]],
-		"go": [[["Norb", "It suits him. It suits him more than it suits ME. I'm not going to look at him from the side."]], [["Norb", "A bucket. He looks like he's about to mop. He looks EMPLOYED."]], [["Norb", "Now nobody can get into his head. It's solid. But STILL."]]],
+		"go": [[["Norb", "In a heap. In ORDER of heap."]], [["Norb", "One. Two. Three. ...That one's a wrapper. One."]], [["Norb", "They can't see me. I can't see them. It's crunchy, and it's private. I'm never coming out."]]],
+		"two": [["Norb", "Somebody's put them back. All over. While I was inside."], ["Mom", "It was the wind, sweetie."], ["Norb", "That's what the wind would want you to think."]],
+		"three": [["Norb", "It's a glove. It's Mom's. It's got \"1994\" knitted in it."], ["Mom", "Oh! I wondered where he went."], ["Norb", "HE?"], ["Mom", "They come in pairs, hon. She's been in the drawer all this time."]],
+		"end": [[["Mom", "Well, go on."], ["Norb", "I spent an AGE on that pile."], ["Mom", "I know, hon. That's what it's for."], ["Norb", "...GERONIMO!"]], [["Norb", "Four thousand, two hundred and six."], ["Mom", "Now jump in it, sweetie."], ["Norb", "That's not science."], ["Mom", "Go on."], ["Norb", "...GERONIMO!"]], [["Norb", "Move over, leaves. I'm coming home."], ["Mom", "Watch your glasses, hon!"], ["Norb", "...GERONIMO!"]]]},
+	"winter": {"name": "A snowman", "verb": ["Build a snowman", "Give it a face", "There's another one", "Say hello to them"], "wait": ["He's setting. You can't rush a man.", "My fingers have resigned. I'll come back when they've cooled off. Warmed up."],
+		"todo": ["See to the snowman. He's not finished.", "The front yard. He's the quiet one."],
+		"ask": ["My second best hat", "A bucket", "Tinfoil. For safety"],
+		"hi": [["Norb", "Two balls of snow. One of them's a head. It needs something on it."]],
+		"go": [[["Norb", "It suits him. It suits him more than it suits me. I'm not going to look at him from the side."]], [["Norb", "A bucket. He looks like he's about to mop. He looks employed."]], [["Norb", "Now nobody can get into his head. It's solid. But still."]]],
 		"two": [["Norb", "Two bottle caps, one carrot. He's looking RIGHT at me. ...I've turned him a bit."]],
-		"three": [["Norb", "There's a second one. I didn't MAKE a second one. She's got CURLERS in."], ["Mom", "Has she? How about that."], ["Norb", "Mother, your gloves are WET."], ["Mom", "It's snowing, sweetie."]],
-		"end": [[["Norb", "They're standing very close."], ["Mom", "It's cold out."], ["Norb", "She's fixed his hat."], ["Mom", "It was crooked, hon."]], [["Norb", "He's still got the bucket. She's got a tiny MOP."], ["Mom", "It's so he won't feel silly."]], [["Norb", "They've BOTH got foil on."], ["Mom", "Well, he looked so sure about it, hon."]]]}}
+		"three": [["Norb", "There's a second one. I didn't MAKE a second one. She's got curlers in."], ["Mom", "Has she? How about that."], ["Norb", "Mother, your gloves are wet."], ["Mom", "It's snowing, sweetie."]],
+		"end": [[["Norb", "They're standing very close."], ["Mom", "It's cold out."], ["Norb", "She's fixed his hat."], ["Mom", "It was crooked, hon."]], [["Norb", "He's still got the bucket. She's got a tiny mop."], ["Mom", "It's so he won't feel silly."]], [["Norb", "They've BOTH got foil on."], ["Mom", "Well, he looked so sure about it, hon."]]]}}
 
 const MEDALS := {"sn_year": ["All Four Of Them", "Spring, summer, fall and winter. I was OUTSIDE for all of it. Some of it was on purpose.", "Finish the thing in the front yard in every season."]}
-const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton. I'm not a WIZARD.", "won"]]
-const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
-	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
-	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",
-	["pudding", "A pond freezes from the top DOWN. The fish are underneath the whole time, with a lid on them. They've got a ROOF, and they never paid for it."],
-	"Tire tracks in the snow only tell you where the car WAS. That's still more than most people will tell you.",
-	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the TEMPERATURE. She does."]]
+const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in the band. The snow's cotton. I'm not a wizard.", "won"]]
+const FACTS := ["Leaves don't turn orange. They were orange all along. The green goes, and there it is. It's the biggest cover-up in the woods.",
+	["pudding", "The seasons aren't about how close the sun is. It's closest in January. It's all in the tilt. Everything's all in the tilt."],
+	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with anything.", "Snow isn't white. It's clear. It just won't let you see it that way.",
+	["pudding", "A pond freezes from the top down. The fish are underneath the whole time, with a lid on them. They've got a ROOF, and they never paid for it."],
+	"Tire tracks in the snow only tell you where the car was. That's still more than most people will tell you.",
+	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the temperature. She does."]]
 
 static var hold := -1.0 # for tests and pictures: a time of year to stay at
 static var _wait := 0.0
@@ -266,7 +266,7 @@ static func todo() -> Dictionary:
 	var q: Dictionary = THING[now()]
 	return {"id": "sn", "kind": "home", "words": q.todo[0], "at": q.todo[1], "n": int(box().get("goes", 0)), "can": open() and rested() and num("did", now()) < 4 and at() - int(at()) > 0.5 and at() - int(at()) < 0.9,
 		"to": ["pudding", "sn_yard"], "name": "the front yard",
-		"mom": [[["Norb", "I did some GARDENING, Mother. In the wide sense."], ["Mom", "I saw, hon. I waved."]], [["Norb", "I was in the front yard. On PURPOSE."], ["Mom", "I told your aunt."]]]}
+		"mom": [[["Norb", "I did some GARDENING, Mother. In the wide sense."], ["Mom", "I saw, hon. I waved."]], [["Norb", "I was in the front yard. On purpose."], ["Mom", "I told your aunt."]]]}
 
 
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:

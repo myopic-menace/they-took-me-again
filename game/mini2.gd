@@ -328,7 +328,7 @@ class Catch extends Mini:
 					running = 0
 					greens += 1
 					got = maxi(0, got - 2)
-					said = ["BROCCOLI. GET IT OFF.", "That's a VEGETABLE.", "Who's THROWING these?"][greens % 3]
+					said = ["BROCCOLI. GET IT OFF.", "That's a vegetable.", "Who's THROWING these?"][greens % 3]
 					said_t = 1.3
 					by.say("ok")
 					Sound.play("bonk")

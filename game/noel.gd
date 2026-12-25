@@ -78,7 +78,7 @@ func steps() -> Array:
 			g.loose(),
 		"on": {"cork": func() -> void:
 			g.lock()
-			await say("Norb", "Subject: Claus, S. Also known as Nick. Also known as Kris. Also known as FATHER. Whose?")
+			await say("Norb", "Subject: Claus, S. Also known as Nick. Also known as Kris. Also known as Father. Whose?")
 			await say("Norb", "He sees you when you're sleeping. He knows when you're awake. That's not a song. That's a CONFESSION.")
 			await say("Norb", "One suit. One night. Two billion homes. No warrant.")
 			var i := await g.ask(["\"And what does he TAKE?\"", "\"And who FUNDS him?\"", "\"And nobody's ever checked his BAG.\""])

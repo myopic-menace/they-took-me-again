@@ -59,7 +59,7 @@ class Points extends Mini:
 	const WHERE := [["FALLS", "e8584a"], ["GRAVY", "e8b03a"], ["LAKE", "5ab0e0"], ["OHIO", "7ac86a"]]
 	## Each shift: how many trains, how often, how fast, how many change their minds.
 	const SHIFTS := [[12, 1.0, 1.0, 0.0], [15, 0.9, 1.06, 0.12], [18, 0.82, 1.14, 0.2], [21, 0.74, 1.22, 0.26], [24, 0.66, 1.32, 0.32], [999, 1.0, 1.0, 0.2]]
-	const OOPS := ["That's forty people in the wrong OHIO.", "They'll like it there. They'll have to.", "I've sent the gravy to the FALLS.", "A tiny man's shaking a tiny FIST."]
+	const OOPS := ["That's forty people in the wrong Ohio.", "They'll like it there. They'll have to.", "I've sent the gravy to the falls.", "A tiny man's shaking a tiny fist."]
 	const A := Vector2(250, 268)
 	const B := Vector2(450, 172)
 	const C := Vector2(450, 364)
@@ -169,7 +169,7 @@ class Points extends Mini:
 		throw(i)
 
 	func _draw() -> void:
-		frame("THE SIGNAL BOX", "Left, up and down: the three levers. Send each train to its own COLOR.")
+		frame("THE SIGNAL BOX", "Left, up and down: the three levers. Send each train to its own color.")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5f8248"))
 		for i in 26: draw_circle(a + Vector2(30 + (i * 137) % 830, 80 + (i * 71) % 380), 9 + i % 7, Color("52743e"))
@@ -210,7 +210,7 @@ class Points extends Mini:
 
 class Tweezers extends Mini:
 	## Pete's people, one at a time, with a steady hand. His isn't.
-	const WHO := [["A man who's missed his bus", "4a6a9a", "He's STILL missed it."], ["A lady with a very small dog", "c85a7a", "I can't find the dog. I'm BREATHING on something."], ["The sheriff, not looking", "8a7a4a", "Facing the wrong way. That's just ACCURATE."], ["A kid with a balloon", "e8b03a", "He's holding a pinhead. He's THRILLED."], ["A man on a ladder", "5a8a5a", "What's he looking AT up there?"], ["A bride", "f0ece4", "She's been getting married since 1988."], ["Somebody's uncle", "a8583a", "There's always ONE."]]
+	const WHO := [["A man who's missed his bus", "4a6a9a", "He's STILL missed it."], ["A lady with a very small dog", "c85a7a", "I can't find the dog. I'm BREATHING on something."], ["The sheriff, not looking", "8a7a4a", "Facing the wrong way. That's just accurate."], ["A kid with a balloon", "e8b03a", "He's holding a pinhead. He's thrilled."], ["A man on a ladder", "5a8a5a", "What's he looking AT up there?"], ["A bride", "f0ece4", "She's been getting married since 1988."], ["Somebody's uncle", "a8583a", "There's always one."]]
 	var i := 0
 	var at_ := Vector2.ZERO
 	var v := Vector2.ZERO
@@ -277,7 +277,7 @@ class Tweezers extends Mini:
 		var k := 1.0 if d < 9.0 else 0.8 if d < 19.0 else 0.45 if d < 38.0 else 0.0
 		got.append(k)
 		put.append([p, k, i])
-		_say(WHO[i % WHO.size()][2] if k >= 0.8 else "He's in the ROAD. He'll be fine. It's a very small road." if k > 0.0 else "He's face down in a HEDGE.", UI.GREEN if k >= 0.8 else UI.AMBER if k > 0.0 else RED)
+		_say(WHO[i % WHO.size()][2] if k >= 0.8 else "He's in the road. He'll be fine. It's a very small road." if k > 0.0 else "He's face down in a hedge.", UI.GREEN if k >= 0.8 else UI.AMBER if k > 0.0 else RED)
 		Sound.play("good" if k >= 0.8 else "pop" if k > 0.0 else "bad", -5.0)
 		rest = 1.25
 
@@ -287,7 +287,7 @@ class Tweezers extends Mini:
 		_drop()
 
 	func _draw() -> void:
-		frame("PETE'S PEOPLE", "Tweezers to the spot. Hold %s to hold my BREATH. %s to let go." % [Controls.key("run"), Controls.key("use")])
+		frame("PETE'S PEOPLE", "Tweezers to the spot. Hold %s to hold my breath. %s to let go." % [Controls.key("run"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("8a9a6a")); draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 160)), Color("a8c4cc"))
 		for k in 9: LittleGames.little(self, a + Vector2(56 + k * 96, 236), 1.15, {"kind": [0, 1, 0, 2, 1, 0, 3, 0, 2][k], "col": ["c86a4a", "d8b04a", "8ab0c0", "4a8a3a", "b87aa0", "e0d8c0", "b8c0c8", "7a9a8a", "4a8a3a"][k], "lit": k % 3 == 0})
@@ -414,7 +414,7 @@ class Changed extends Mini:
 		mark(cur.y * W + cur.x)
 
 	func _draw() -> void:
-		frame("WHAT'S CHANGED", "Find what's DIFFERENT. Move, and press %s. A wrong guess costs four seconds." % Controls.key("use"))
+		frame("WHAT'S CHANGED", "Find what's different. Move, and press %s. A wrong guess costs four seconds." % Controls.key("use"))
 		var a := area.position
 		for side in 2:
 			var r := Rect2(a + Vector2(14 + side * 440, 70), Vector2(412, 392))
@@ -439,7 +439,7 @@ class Cat extends Mini:
 	## A cat, downtown, at one to eighty seven. There's a red dot. He follows it, when he wants to.
 	const HOME := Vector2(812, 268)
 	const WALK := [["1", Vector2(515, 199)], ["2", Vector2(271, 333)], ["3", Vector2(759, 420)]] # he likes to go the same way round
-	const CRUSH := ["There goes the BANK.", "That was somebody's PORCH.", "He's sitting on the LIBRARY.", "Evacuate MAIN STREET!", "The insurance won't cover CAT."]
+	const CRUSH := ["There goes the bank.", "That was somebody's porch.", "He's sitting on the library.", "Evacuate MAIN STREET!", "The insurance won't cover cat."]
 	var homes: Array = [] # {at, d, flat}
 	var dot := Vector2(190, 199)
 	var cats: Array = [] # {at, v, mood, pounce, c, home}
@@ -518,7 +518,7 @@ class Cat extends Mini:
 			Sound.play("win")
 			end(clampf(1.0 - lost * 0.13 / sqrt(cats.size()) - maxf(clock - 42.0 * cats.size(), 0.0) * 0.006, 0.05, 1.0), 0.8)
 		elif clock > 130.0: # Gordon's come with the tin
-			said = "Gordon's opened a TIN. He could've done that AGES ago."
+			said = "Gordon's opened a tin. He could've done that AGES ago."
 			said_t = 2.0
 			end(0.2, 1.8)
 
@@ -644,14 +644,14 @@ class Cab extends Mini:
 				stuck = 2.2
 				d = b[1] + 1.0
 				v = 0.0
-				_say("We're on the CARPET. A big hand's coming.")
+				_say("We're on the carpet. A big hand's coming.")
 				Sound.play("boom", -5.0)
 		if d > paw - 9.0 and paw_up <= 0.0:
 			hurt += 1
 			stuck = 1.8
 			v = 0.0
 			paw_up = 1.0
-			_say("We've hit a CAT. He's very SOFT. He's very OFFENDED.")
+			_say("We've hit a cat. He's very soft. He's very offended.")
 			Sound.play("meow")
 			Sound.play("thud")
 		if toot > 0.0 and paw - d < 150.0 and paw > d: paw_up = minf(paw_up + dt * 1.6, 1.0) if paw_up < 1.0 else 1.0
@@ -662,11 +662,11 @@ class Cab extends Mini:
 				var k := 1.0 if off < 3.5 else 0.8 if off < 8.0 else 0.55
 				marks.append(k)
 				doors = 1.3
-				_say("%s! Right on the MARK." % STOPS[next][0] if k == 1.0 else "%s! Mind the GAP." % STOPS[next][0] if k > 0.6 else "%s! You'll have to JUMP." % STOPS[next][0])
+				_say("%s! Right on the mark." % STOPS[next][0] if k == 1.0 else "%s! Mind the gap." % STOPS[next][0] if k > 0.6 else "%s! You'll have to jump." % STOPS[next][0])
 				Sound.play("good")
 			elif d > at + LEN: # straight past them
 				marks.append(0.0)
-				_say("They're WAVING. They're not HAPPY waving.")
+				_say("They're waving. They're not HAPPY waving.")
 				Sound.play("bad", -4.0)
 				if next == STOPS.size() - 1:
 					doors = 1.0
@@ -679,7 +679,7 @@ class Cab extends Mini:
 		Sound.play("hoot", -3.0, 1.5)
 
 	func _draw() -> void:
-		frame("THE 4:15", "Up to go, down to brake, GENTLY. Stop on the white marks. %s: the whistle." % Controls.key("use"))
+		frame("THE 4:15", "Up to go, down to brake, gently. Stop on the white marks. %s: the whistle." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 262)), Color("b8d0d4"))
 		var px := func(at: float) -> float: return a.x + 350.0 + (at - d) * 9.0

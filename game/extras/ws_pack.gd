@@ -15,48 +15,48 @@ const TAILS := ["LAW", "WAR", "SNACKS", "BONES"] # what each of them cares about
 const HUES := ["ffb870", "ff9ad0", "c8a080", "a8c0ff"]
 ## Who's raised it, what it is, then what carrying it does to each tail and what's said, then the same for not.
 const MOTIONS := [
-	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole LIFE.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It doesn't have blood. It's got LINT."],
+	["Princess", "That we bark at the vacuum BEFORE it starts.", [-1, 2, 0, 0], "A first strike. I've waited my whole life.", [1, -2, 0, 0], "Then its blood's on YOUR paws. It doesn't have blood. It's got lint."],
 	["Gravy", "That everything is food until proven otherwise.", [-1, 0, 2, -1], "I've already eaten the paper it was written on.", [1, 0, -2, 1], "Even the couch? ...Even the corner of the couch?"],
-	["Mr. Business", "That a buried bone earns interest.", [0, 0, -1, 2], "In spring you'll dig up a bone and a QUARTER.", [0, 1, 1, -2], "Then what's in the ground is just... in the ground. I need to sit."],
+	["Mr. Business", "That a buried bone earns interest.", [0, 0, -1, 2], "In spring you'll dig up a bone and a quarter.", [0, 1, 1, -2], "Then what's in the ground is just... in the ground. I need to sit."],
 	["Buddy", "That \"sit\" means sit. Not \"nearly\".", [2, -1, -1, 0], "It's a hard law. It's a very low law.", [-2, 1, 1, 0], "Then we're all just... hovering."],
-	["Princess", "That the mailman be told in WRITING.", [1, -1, 0, 0], "He'll deliver it to HIMSELF. It's beautiful. I still want to use my mouth.", [-1, 1, 0, 0], "Good. Writing's for cats."],
-	["Gravy", "That we forgive the sprinkler.", [0, -2, 2, 0], "It only ever wanted to PLAY.", [0, 2, -1, 0], "It got me in the EAR, Gravy. It was AIMING."],
-	["Mr. Business", "That sticks over three feet be taxed.", [1, 0, -1, 1], "They can't get them through the gate, anyway.", [-1, 0, 1, -1], "It's chaos out there. There's a man with a BRANCH."],
+	["Princess", "That the mailman be told in writing.", [1, -1, 0, 0], "He'll deliver it to himself. It's beautiful. I still want to use my mouth.", [-1, 1, 0, 0], "Good. Writing's for cats."],
+	["Gravy", "That we forgive the sprinkler.", [0, -2, 2, 0], "It only ever wanted to play.", [0, 2, -1, 0], "It got me in the EAR, Gravy. It was aiming."],
+	["Mr. Business", "That sticks over three feet be taxed.", [1, 0, -1, 1], "They can't get them through the gate, anyway.", [-1, 0, 1, -1], "It's chaos out there. There's a man with a branch."],
 	["Gravy", "That nobody has to take a bath. Ever.", [-2, 1, 2, 0], "I'm going to roll in something, to celebrate. It's a fish.", [2, -1, -2, 0], "I'll go in the tub. But I won't LOOK at anybody."],
-	["Princess", "That squirrels be tried in their absence.", [1, 1, 0, -1], "Guilty! All of them! I didn't even write down what FOR!", [-1, -1, 0, 1], "They're laughing at us. I can hear it. It's a CLICKING."],
+	["Princess", "That squirrels be tried in their absence.", [1, 1, 0, -1], "Guilty! All of them! I didn't even write down what FOR!", [-1, -1, 0, 1], "They're laughing at us. I can hear it. It's a clicking."],
 	["Mr. Business", "That one tennis ball equals two regular balls.", [0, 0, 0, 2], "The market's up! Somebody's fetched it! It's gone OVER THE FENCE!", [0, 0, 1, -2], "Then I'm ruined. It was all in FUZZ."],
 	["Buddy", "That circles be turned three times before lying down.", [2, 0, 0, -1], "Tradition. One for the bed, one for the dog, one for luck.", [-2, 0, 1, 1], "Two circles? What are we, HAMSTERS?"],
-	["Gravy", "That we let the cat join.", [-1, -2, 1, 1], "She said no. She said it for a really long time.", [1, 2, -1, 0], "He only wanted to smell her HEAD."],
+	["Gravy", "That we let the cat join.", [-1, -2, 1, 1], "She said no. She said it for a really long time.", [1, 2, -1, 0], "He only wanted to smell her head."],
 	["Princess", "That thunder is a dog, and that we can take him.", [-1, 2, -1, 0], "COME DOWN HERE. SAY IT TO MY FACE.", [1, -1, 1, 0], "So nobody knows what it is. And we're all just FINE with that."],
-	["Mr. Business", "That we sell the good spot in the park.", [-1, -1, -1, 2], "A poodle's bought it. He's put up a little ROPE.", [1, 1, 1, -2], "You can't eat a view. ...Gravy tried."],
-	["Gravy", "That if you drop it, it's mine. If you don't drop it, it's also mine.", [-1, 0, 2, -1], "I've read this law with my MOUTH.", [1, 0, -1, 1], "What if I look at it really HARD?"],
-	["Buddy", "That a door may be scratched once. Politely.", [1, -1, 0, 0], "It's called a KNOCK. We've invented the knock.", [-1, 1, 0, 0], "Then we scratch till there's no DOOR."],
+	["Mr. Business", "That we sell the good spot in the park.", [-1, -1, -1, 2], "A poodle's bought it. He's put up a little rope.", [1, 1, 1, -2], "You can't eat a view. ...Gravy tried."],
+	["Gravy", "That if you drop it, it's mine. If you don't drop it, it's also mine.", [-1, 0, 2, -1], "I've read this law with my mouth.", [1, 0, -1, 1], "What if I look at it really hard?"],
+	["Buddy", "That a door may be scratched once. Politely.", [1, -1, 0, 0], "It's called a knock. We've invented the knock.", [-1, 1, 0, 0], "Then we scratch till there's no door."],
 	["Princess", "That the one in the mirror be asked to leave.", [0, 1, 0, 0], "I told her. She told me at the SAME TIME.", [0, -1, 1, 0], "She's still in there. She's got my COLLAR on."],
-	["Mr. Business", "That a treat promised is a treat owed.", [1, 0, 1, 1], "\"Who wants a treat\" is now a CONTRACT.", [-1, 0, -2, -1], "He said it. We HEARD him say it. And then he went to get his keys."],
+	["Mr. Business", "That a treat promised is a treat owed.", [1, 0, 1, 1], "\"Who wants a treat\" is now a contract.", [-1, 0, -2, -1], "He said it. We HEARD him say it. And then he went to get his keys."],
 	["Gravy", "That the car goes somewhere nice every time.", [0, 0, 1, 0], "The lake! It'll be the lake! It's going to be the LAKE!", [0, 1, -1, 0], "It was the vet. It said \"lake\" the whole way there."],
-	["Buddy", "That whoever smelled it be thanked for their report.", [1, 0, 1, 0], "\"Received with thanks. Whose is it?\" Silence. It's a model of GOVERNMENT.", [-1, 1, 0, 0], "Then I'm not going to say. But it was GRAVY."],
-	["Princess", "That I'm big.", [-1, 2, 0, 0], "It's in the minutes. It's LAW. I'm BIG.", [1, -2, 0, 1], "I'm going to remember this. I'll remember it from up HERE."],
+	["Buddy", "That whoever smelled it be thanked for their report.", [1, 0, 1, 0], "\"Received with thanks. Whose is it?\" Silence. It's a model of government.", [-1, 1, 0, 0], "Then I'm not going to say. But it was gravy."],
+	["Princess", "That I'm big.", [-1, 2, 0, 0], "It's in the minutes. It's law. I'm big.", [1, -2, 0, 1], "I'm going to remember this. I'll remember it from up here."],
 	["Mr. Business", "That newspapers be read before being carried.", [1, 0, -1, 1], "Page four. \"LOCAL DOG IS GOOD.\" That's a very balanced piece.", [-1, 0, 1, -1], "We're bringing them NEWS, and we don't even know if it's sad."],
-	["Gravy", "That we howl at the siren, because it sounds lonely.", [0, 1, 1, -1], "It howled BACK. It went right past the house, howling back.", [1, -1, -1, 1], "It just goes by, all by itself. Every time."],
+	["Gravy", "That we howl at the siren, because it sounds lonely.", [0, 1, 1, -1], "It howled back. It went right past the house, howling back.", [1, -1, -1, 1], "It just goes by, all by itself. Every time."],
 	["Buddy", "That a leash is for holding on to them, so they don't get lost.", [2, 0, 1, 0], "They do wander. Mine once stood in an aisle for twenty minutes.", [-1, 1, -1, 0], "Then who's got WHO?"],
-	["Princess", "That bicycles stop being so SMUG.", [-1, 2, 0, -1], "One of them rang its bell at me. We're at WAR with the bell.", [1, -1, 0, 1], "Round and round and round. What are they HIDING?"],
-	["Mr. Business", "That bones be buried in somebody else's yard.", [-1, 0, 0, 2], "It's offshore. It's perfectly legal. It's next door.", [1, 0, 0, -1], "All of my bones in one yard. That's how dynasties END."],
-	["Gravy", "That there's a second supper.", [-1, 0, 2, 0], "I told the other one in the house he hadn't fed me. He believed me. It WORKS.", [1, 0, -2, 0], "Then what do I look forward to, after supper? TOMORROW?"],
-	["Buddy", "That puppies be told gently about the moon.", [1, 0, 1, 0], "It isn't a ball. Nobody can throw it. We don't know who threw it.", [0, 1, -1, 0], "They'll sit out there all night, waiting for it to come DOWN."],
-	["Princess", "That feet under a blanket are fair game.", [-1, 2, 0, 0], "They were MOVING. I don't make the rules. I do now.", [1, -2, 0, 0], "Then what was ANY of it for?"],
+	["Princess", "That bicycles stop being so smug.", [-1, 2, 0, -1], "One of them rang its bell at me. We're at WAR with the bell.", [1, -1, 0, 1], "Round and round and round. What are they hiding?"],
+	["Mr. Business", "That bones be buried in somebody else's yard.", [-1, 0, 0, 2], "It's offshore. It's perfectly legal. It's next door.", [1, 0, 0, -1], "All of my bones in one yard. That's how dynasties end."],
+	["Gravy", "That there's a second supper.", [-1, 0, 2, 0], "I told the other one in the house he hadn't fed me. He believed me. It works.", [1, 0, -2, 0], "Then what do I look forward to, after supper? TOMORROW?"],
+	["Buddy", "That puppies be told gently about the moon.", [1, 0, 1, 0], "It isn't a ball. Nobody can throw it. We don't know who threw it.", [0, 1, -1, 0], "They'll sit out there all night, waiting for it to come down."],
+	["Princess", "That feet under a blanket are fair game.", [-1, 2, 0, 0], "They were moving. I don't make the rules. I do now.", [1, -2, 0, 0], "Then what was ANY of it for?"],
 	["Mr. Business", "That we invest in a hole.", [0, 0, 1, 1], "It's a big hole. It's mostly ours. We've got a guy at the bottom.", [0, 0, 0, -1], "Everybody'll have a hole, and we'll be standing here on FLAT GROUND."],
-	["Gravy", "That we say hello to everybody twice.", [-1, 0, 1, 0], "Hello! Hello! ...That's one person. This is going to take all DAY.", [1, 0, -1, 0], "What if they weren't LOOKING the first time?"],
-	["Buddy", "That the invisible fence be respected, since nobody can find it.", [1, -1, 0, -1], "It could be anywhere. It could be right HERE. Nobody move.", [-1, 1, 0, 1], "I walked through it. I didn't feel a THING. I'm lying. I felt all of it."],
-	["Princess", "That fireworks apologize.", [0, 1, 0, 0], "They said it with a BANG. I don't accept.", [0, -1, 1, 0], "They came to OUR sky. They were loud in OUR sky."],
-	["Mr. Business", "That we take the cheese and ask later.", [-2, 0, 1, 1], "I'm asking now. Was that cheese important? It's a formality.", [1, 0, -1, 0], "By the time you've asked, it's a CRACKER."],
-	["Gravy", "That the humans get a treat when they come back.", [0, -1, 1, 0], "I gave him my sock. It was his sock. He said \"good boy\". I was going to say that to HIM.", [0, 1, -1, 0], "But they came BACK. You've got to reward it, or they won't do it again."],
+	["Gravy", "That we say hello to everybody twice.", [-1, 0, 1, 0], "Hello! Hello! ...That's one person. This is going to take all day.", [1, 0, -1, 0], "What if they weren't LOOKING the first time?"],
+	["Buddy", "That the invisible fence be respected, since nobody can find it.", [1, -1, 0, -1], "It could be anywhere. It could be right here. Nobody move.", [-1, 1, 0, 1], "I walked through it. I didn't feel a thing. I'm lying. I felt all of it."],
+	["Princess", "That fireworks apologize.", [0, 1, 0, 0], "They said it with a bang. I don't accept.", [0, -1, 1, 0], "They came to OUR sky. They were loud in our sky."],
+	["Mr. Business", "That we take the cheese and ask later.", [-2, 0, 1, 1], "I'm asking now. Was that cheese important? It's a formality.", [1, 0, -1, 0], "By the time you've asked, it's a cracker."],
+	["Gravy", "That the humans get a treat when they come back.", [0, -1, 1, 0], "I gave him my sock. It was his sock. He said \"good boy\". I was going to say that to him.", [0, 1, -1, 0], "But they came back. You've got to reward it, or they won't do it again."],
 	["Buddy", "That howling be limited to three parts, in harmony.", [2, -1, -1, 0], "Princess has the top. Gravy's got the bit that goes \"oooo\".", [-1, 1, 1, 0], "It was a wall of sound. It was MOSTLY Gravy."]]
 ## Once a session, until it's found. Whatever he says, it's carried.
 const BALL := [
-	["The Clerk", "A standing item. THE BALL. Missing since October, 1994. Motion to keep looking.", "It wasn't just A ball. It was orange. It had a VOICE."],
-	["The Clerk", "THE BALL. A witness has come forward. He's very old. He saw a man throw it. In a tie.", "\"HE THREW IT UNTIL IT WAS DARK.\" It's in the minutes. It's underlined. She underlined it with her TEETH."],
+	["The Clerk", "A standing item. THE BALL. Missing since October, 1994. Motion to keep looking.", "It wasn't just A ball. It was orange. It had a voice."],
+	["The Clerk", "THE BALL. A witness has come forward. He's very old. He saw a man throw it. In a tie.", "\"HE THREW IT UNTIL IT WAS DARK.\" It's in the minutes. It's underlined. She underlined it with her teeth."],
 	["The Clerk", "THE BALL. A smell's been found, on the stump. It's twenty four years old. It's solder. And sandwiches.", "...Norb? You've gone a funny color, for a man."],
-	["The Clerk", "THE BALL. It got too dark to see it. He put his coat on. He put something in the POCKET.", "He didn't steal it. We'd like that in the minutes. He forgot he was holding it. It happens to all of us."],
+	["The Clerk", "THE BALL. It got too dark to see it. He put his coat on. He put something in the pocket.", "He didn't steal it. We'd like that in the minutes. He forgot he was holding it. It happens to all of us."],
 	["The Clerk", "THE BALL. Motion that somebody go and look in a certain tin, on a certain workbench.", "It's been on YOUR side of the hedge. All this time. We'd have asked, but you'd have had to understand us."]]
 
 
@@ -75,11 +75,11 @@ static func done() -> bool:
 static func session(s: Story) -> void:
 	var g := s.g
 	if at("ball") == 5:
-		if at("ball_tin") == 0: g.bark("They've all stopped. They're all LOOKING at me. It's in Dad's tin. On the workbench. I've got to go HOME for it.")
+		if at("ball_tin") == 0: g.bark("They've all stopped. They're all LOOKING at me. It's in Dad's tin. On the workbench. I've got to go home for it.")
 		else: await _throw(s)
 		return
 	if at("pack") == 0:
-		await Workshop.say(s, [["Buddy", "It's my hip. I can sit. I can't PRESIDE."], ["The Clerk", "The rules say the chair passes to the next Good Boy."], ["Mr. Business", "Which one of us is that?"], ["The Clerk", "All of you. It was in item two. So it's a tie. So it's him."], ["Princess", "HIM? He's got SANDALS on!"],
+		await Workshop.say(s, [["Buddy", "It's my hip. I can sit. I can't PRESIDE."], ["The Clerk", "The rules say the chair passes to the next Good Boy."], ["Mr. Business", "Which one of us is that?"], ["The Clerk", "All of you. It was in item two. So it's a tie. So it's him."], ["Princess", "HIM? He's got sandals on!"],
 			["Norb", "What do I have to DO?"], ["Buddy", "They say a thing. You say it's carried, or it isn't. Somebody'll be upset. Try not to make it the same somebody."], ["Buddy", "Watch the tails. If a tail stops, go home."]])
 	Workshop.put("pack", at("pack") + 1)
 	var m := Session.new({"deck": deal(), "ball": at("ball")})
@@ -94,7 +94,7 @@ static func session(s: Story) -> void:
 		G.nerve = 1.0
 		Sound.play("win")
 		if at("ball") < 5: Workshop.put("ball", at("ball") + 1)
-		g.ui.toast("ADJOURNED. " + "★".repeat(n) + "☆".repeat(3 - n), ["", "One tail's hanging on. That's still a tail.", "Three good tails, and a so so one.", "Every tail's going. There's a BREEZE."][n], UI.GREEN)
+		g.ui.toast("ADJOURNED. " + "★".repeat(n) + "☆".repeat(3 - n), ["", "One tail's hanging on. That's still a tail.", "Three good tails, and a so so one.", "Every tail's going. There's a breeze."][n], UI.GREEN)
 		if at("ball") == 5: await Workshop.say(s, [["The Clerk", "The committee will wait. We're good at it. It's most of what we do."], ["Norb", "It's in the tin. It's on the bench. I've seen it. I thought it was a STRESS ball."], ["Gravy", "He's going to get the ball. He's going to get the BALL. HE'S GOING TO GET THE BALL."]])
 	G.save()
 
@@ -122,7 +122,7 @@ static func tin(s: Story) -> bool:
 	if at("ball") != 5 or at("ball_tin") > 0: return false
 	Workshop.put("ball_tin")
 	Sound.play("item")
-	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're twenty four years old."], ["Norb", "It goes \"SQUEE\". It's still got its VOICE."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
+	await Workshop.say(s, [["Norb", "It's under the wingnuts. It's orange. It's got teeth marks in it. They're twenty four years old."], ["Norb", "It goes \"SQUEE\". It's still got its voice."], ["Norb", "He must've found it in his pocket, when he got in. And he put it somewhere safe. So he could take it back."]])
 	s.g.ui.toast("THE BALL", "There are five dogs behind a hedge who'd like a word about this.", UI.AMBER)
 	G.save()
 	return true
@@ -135,7 +135,7 @@ static func _throw(s: Story) -> void:
 	await Workshop.say(s, [["The Clerk", "..."], ["Princess", "..."], ["Mr. Business", "..."], ["Gravy", "BALL."], ["Buddy", "Steady."], ["Gravy", "BALL. BALL. IT'S THE BALL."], ["Buddy", "Eleven generations. My father sat here. He used to tell us about the arc of it."], ["Norb", "Do you want me to..."], ["Buddy", "If it isn't any trouble."]])
 	g.set_hour(17.0)
 	var n := 0
-	var said := ["Gravy's got it. Gravy's run right through the hedge with it. There's a Gravy shaped HOLE.", "Mr. Business brought it back. He wants a receipt.", "Princess can't get her mouth around it. She's PUSHING it. With her FACE. Nobody's allowed to say anything.", "The Clerk's got it. She's never run before. She's got ears. I didn't know she had EARS.", "Buddy went. With the hip. He didn't even think about it.", "They've stopped having turns. It's just a lot of dog, coming at me, with a ball in it."]
+	var said := ["Gravy's got it. Gravy's run right through the hedge with it. There's a Gravy shaped hole.", "Mr. Business brought it back. He wants a receipt.", "Princess can't get her mouth around it. She's PUSHING it. With her face. Nobody's allowed to say anything.", "The Clerk's got it. She's never run before. She's got ears. I didn't know she had ears.", "Buddy went. With the hip. He didn't even think about it.", "They've stopped having turns. It's just a lot of dog, coming at me, with a ball in it."]
 	while true:
 		Sound.play("whoosh")
 		await g.wait(0.7)
@@ -145,9 +145,9 @@ static func _throw(s: Story) -> void:
 		g.set_hour(minf(17.0 + n * 0.75, 21.4))
 		if n >= 6: break
 		if await Workshop.choose(s, ["Again.", "It's getting dark."]) == 1:
-			await Workshop.say(s, [["Gravy", ["No it isn't.", "That's just the sky RESTING.", "I can see fine. That was a tree. I can see FINE."][mini(n / 2, 2)]]])
+			await Workshop.say(s, [["Gravy", ["No it isn't.", "That's just the sky resting.", "I can see fine. That was a tree. I can see fine."][mini(n / 2, 2)]]])
 	await Workshop.say(s, [["Norb", "I can't see it any more. I can only HEAR it."], ["Buddy", "He said that, too."], ["Norb", "..."], ["Norb", "My arm hurts. It's a really good kind of hurt. I bet his did."], ["Buddy", "Did he ever say anything? About us?"],
-		["Norb", "He came home once with mud up to here. Mom asked where he'd been. He said, \"A meeting.\""], ["Buddy", "..."], ["The Clerk", "Let the minutes show it was a good one."], ["Norb", "I'll leave it here. On the stump. I won't put it in my POCKET."], ["Buddy", "Same time tomorrow?"]])
+		["Norb", "He came home once with mud up to here. Mom asked where he'd been. He said, \"A meeting.\""], ["Buddy", "..."], ["The Clerk", "Let the minutes show it was a good one."], ["Norb", "I'll leave it here. On the stump. I won't put it in my pocket."], ["Buddy", "Same time tomorrow?"]])
 	Workshop.put("ball", 6)
 	G.cred += 3
 	G.points += 8
@@ -334,4 +334,4 @@ class Session extends Mini:
 			if pick != 0: draw_string(Kit.bold, Vector2(-276 if pick < 0 else 200, 88), "NO" if pick < 0 else "YES", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("8a2a2a") if pick < 0 else Color("2a6a3a"))
 		draw_set_transform(Vector2.ZERO)
 		if ended:
-			middle(a + Vector2(440, 516), "%s has got up, and gone and sat in the hedge." % WsPack.DOGS[gone] if gone >= 0 else "That's supper. Meeting ADJOURNED.", 27, Color("ff8a6a") if gone >= 0 else UI.GREEN, Kit.bold)
+			middle(a + Vector2(440, 516), "%s has got up, and gone and sat in the hedge." % WsPack.DOGS[gone] if gone >= 0 else "That's supper. Meeting adjourned.", 27, Color("ff8a6a") if gone >= 0 else UI.GREEN, Kit.bold)

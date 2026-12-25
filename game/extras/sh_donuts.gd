@@ -5,36 +5,36 @@ extends RefCounted
 
 const INFO := {"name": "The Hole Truth", "sign": "THE HOLE TRUTH", "wide": 6.0, "who": "Dutch", "hours": [5, 12, "\"WHEN THEY'RE GONE, SO AM I.\""], "stands": [6.4, 1.7, 0],
 	"wall": "e8a0a8", "brick": 9, "trim": "8a3a5a", "floor": "e0d4c0", "floor_p": 5, "paint": "f0d8c0", "paint_p": 0, "glow": "ffd0d8", "roof": "6a3a4a",
-	"shut": "Shut. It's donuts, so it's only open for the part of the day I'm asleep. That's not an ACCIDENT.", "poor": "You're $%d short. I'd give you the middle for free, but I've thought about it, and there isn't one.",
-	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's as tall as my MOTHER, and it's got sprinkles. It's not food. I asked. I asked TWICE.",
+	"shut": "Shut. It's donuts, so it's only open for the part of the day I'm asleep. That's not an accident.", "poor": "You're $%d short. I'd give you the middle for free, but I've thought about it, and there isn't one.",
+	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's as tall as my MOTHER, and it's got sprinkles. It's not food. I asked. I asked twice.",
 	"verbs": {"sh_case": "Look at the donuts", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
 const NAMES := {"Dutch": "ffb0c0"}
 const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "tall": 1.04}}
-const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the MORNINGS."], "c": "ffb0c0"}}
+const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the mornings."], "c": "ffb0c0"}}
 const MEDALS := {"sh_dozen": ["The Full Dozen", "I've had all twelve. Dutch shook my hand. There was sugar on it. On BOTH hands.", "Try every donut at The Hole Truth."]}
-const FACTS := ["A donut hole isn't a hole. It's the only part of the donut that ISN'T one.", "A sailor said he invented the hole, in 1847. He was sixteen. When I was sixteen I'd invented a KNOCK.", "Mathematically, a donut's the same shape as a coffee mug. That's why they get along.",
-	["@Dutch", "He gets up at two in the morning to make these. That's when I go to bed. We've waved."], ["@Dutch", "He puts the sprinkles on by hand. I asked him how many. He said, \"Enough.\" That's not a NUMBER."]]
+const FACTS := ["A donut hole isn't a hole. It's the only part of the donut that ISN'T one.", "A sailor said he invented the hole, in 1847. He was sixteen. When I was sixteen I'd invented a knock.", "Mathematically, a donut's the same shape as a coffee mug. That's why they get along.",
+	["@Dutch", "He gets up at two in the morning to make these. That's when I go to bed. We've waved."], ["@Dutch", "He puts the sprinkles on by hand. I asked him how many. He said, \"Enough.\" That's not a number."]]
 const HELLO := [["Dutch", "Morning! Before you order, let me ask you something."], ["Norb", "I'm listening."], ["Dutch", "When you eat a donut, what happens to the hole?"], ["Norb", "..."], ["Norb", "I've been waiting my whole LIFE for somebody to ask me that."],
-	["Dutch", "Twenty two years I've been making them. I roll it out. I cut the middle. And I think, \"Where am I putting that?\""], ["Norb", "You sell them. In a bag. It says \"HOLES\"."], ["Dutch", "Those are the bits that were IN the holes. It's not the same."], ["Norb", "...It's NOT the same."]]
+	["Dutch", "Twenty two years I've been making them. I roll it out. I cut the middle. And I think, \"Where am I putting that?\""], ["Norb", "You sell them. In a bag. It says \"HOLES\"."], ["Dutch", "Those are the bits that were IN the holes. It's not the same."], ["Norb", "...It's not the same."]]
 const TALK := [
-	[["Dutch", "If I made one with no hole, is it a donut?"], ["Norb", "It's a bun with a SECRET."], ["Dutch", "See, my wife says \"bun\". She doesn't get to the second part."]],
+	[["Dutch", "If I made one with no hole, is it a donut?"], ["Norb", "It's a bun with a secret."], ["Dutch", "See, my wife says \"bun\". She doesn't get to the second part."]],
 	[["Norb", "Does the Sheriff come in here?"], ["Dutch", "Never. He came in once, in 1996. He looked at the case. He said, \"I'm a pie man,\" and he took his hat off to me, and he left."], ["Norb", "That took GUTS."], ["Dutch", "I've always respected it."]],
-	[["Dutch", "I weigh them, before and after. With the hole, and without."], ["Norb", "And?"], ["Dutch", "Same."], ["Norb", "So the hole weighs NOTHING."], ["Dutch", "Or the scale's in on it."], ["Norb", "I LIKE you."]],
+	[["Dutch", "I weigh them, before and after. With the hole, and without."], ["Norb", "And?"], ["Dutch", "Same."], ["Norb", "So the hole weighs nothing."], ["Dutch", "Or the scale's in on it."], ["Norb", "I LIKE you."]],
 	[["Norb", "Why do you shut at noon?"], ["Dutch", "Nobody's ever been happy to see a donut at four in the afternoon."], ["Norb", "I would."], ["Dutch", "I know. I'm protecting you."]],
 	[["Dutch", "My daughter's studying philosophy. She says there's no such thing as a hole. There's only the edges."], ["Norb", "What did you say?"], ["Dutch", "I said, \"Who's paying for the college?\" She said, \"Holes.\""]]]
 ## [id, name, the dough, what's on it, what he says]
 const KINDS := [
-	["plain", "The Plain", "d8a060", "d8a060", "It's just the donut. No disguise. I've never felt so TRUSTED."],
-	["sugar", "Sugared", "d8a060", "f8f4ec", "I've got sugar on my coat. I look like I've been solving a very sweet CRIME."],
+	["plain", "The Plain", "d8a060", "d8a060", "It's just the donut. No disguise. I've never felt so trusted."],
+	["sugar", "Sugared", "d8a060", "f8f4ec", "I've got sugar on my coat. I look like I've been solving a very sweet crime."],
 	["choc", "Chocolate", "c89050", "4a2818", "It's chocolate on top, and it's chocolate underneath. It's the same story from both witnesses."],
 	["sprink", "Sprinkles", "d8a060", "f090b0", "Every one's a different color, and they've all landed right side up. You can't FAKE that."],
-	["jelly", "Jelly", "d8a060", "c83a4a", "There's no hole. There's jelly where the hole was. It's a COVER UP. It's delicious."],
+	["jelly", "Jelly", "d8a060", "c83a4a", "There's no hole. There's jelly where the hole was. It's a cover up. It's delicious."],
 	["maple", "Maple", "c89050", "b8742a", "It tastes like Canada. Canada's been very quiet about it. They would be."],
-	["coco", "Coconut", "d8a060", "f0ece0", "It's shedding. So's the cat. I'm not going to make it into a THING."],
-	["blue", "Blueberry", "8a7a9a", "5a5aa8", "It's got fruit in it. I've had my fruit. I'll be good till MARCH."],
-	["lemon", "Lemon", "e0b860", "f8e060", "My whole face went to the middle. It's come back now. It was nice to get AWAY."],
-	["cinna", "Cinnamon", "b87840", "9a5a2a", "It's wearing a sweater. Somebody's knitted this donut a SWEATER."],
-	["bacon", "Maple, with bacon", "c89050", "b84a38", "There's bacon. On a DONUT. Somebody woke up and stopped being afraid."],
+	["coco", "Coconut", "d8a060", "f0ece0", "It's shedding. So's the cat. I'm not going to make it into a thing."],
+	["blue", "Blueberry", "8a7a9a", "5a5aa8", "It's got fruit in it. I've had my fruit. I'll be good till March."],
+	["lemon", "Lemon", "e0b860", "f8e060", "My whole face went to the middle. It's come back now. It was nice to get away."],
+	["cinna", "Cinnamon", "b87840", "9a5a2a", "It's wearing a sweater. Somebody's knitted this donut a sweater."],
+	["bacon", "Maple, with bacon", "c89050", "b84a38", "There's bacon. On a donut. Somebody woke up and stopped being afraid."],
 	["nothing", "The Nothing", "f0ece0", "f0ece0", "It's an empty bag. It's the hole, on its own. I paid two dollars. It's the best one."],
 ]
 
@@ -65,10 +65,10 @@ static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
 		"sh_case": await _eat(s)
-		"sh_box": await Shops.work(s, "do", Dozen.new(), ["They've all gone home with somebody else's breakfast. It might do them good.", "Close enough. A donut's never really WRONG.", "Every box! You went by the holes, didn't you? That's how I do it."])
+		"sh_box": await Shops.work(s, "do", Dozen.new(), ["They've all gone home with somebody else's breakfast. It might do them good.", "Close enough. A donut's never really wrong.", "Every box! You went by the holes, didn't you? That's how I do it."])
 		"sh_ring": await Shops.buy(s, "ring")
-		"sh_chart": g.bark(Fresh.of(["It's an arrow, going into the hole. On the other side there's a question mark. It's the most honest chart I've ever SEEN.", "Somebody's written \"COLUMBUS?\" under it. That's in MY handwriting. When did I do that?"]))
-		"lr_ring": g.bark(Fresh.of(["I looked through the hole. It's the same basement. But it's FRAMED.", "I put my arm through. It came out the other side. That's one theory GONE.", "It's fiberglass. I know that now. We don't talk about how."]))
+		"sh_chart": g.bark(Fresh.of(["It's an arrow, going into the hole. On the other side there's a question mark. It's the most honest chart I've ever seen.", "Somebody's written \"COLUMBUS?\" under it. That's in MY handwriting. When did I do that?"]))
+		"lr_ring": g.bark(Fresh.of(["I looked through the hole. It's the same basement. But it's framed.", "I put my arm through. It came out the other side. That's one theory gone.", "It's fiberglass. I know that now. So does my tooth."]))
 		_: return false
 	return true
 
@@ -89,7 +89,7 @@ static func _eat(s: Story) -> void:
 	if ate.size() == KINDS.size() and not Shops.box().has("do_named"):
 		Shops.box()["do_named"] = true
 		G.points += 1
-		await g.talk([["Dutch", "That's all twelve. Nobody's done all twelve."], ["Norb", "Not even YOU?"], ["Dutch", "I can't stand coconut."], ["Dutch", "I'm naming one after you. It's the plain. With a bite out of it."], ["Norb", "...That's what I'd have PICKED."]])
+		await g.talk([["Dutch", "That's all twelve. Nobody's done all twelve."], ["Norb", "Not even YOU?"], ["Dutch", "I can't stand coconut."], ["Dutch", "I'm naming one after you. It's the plain. With a bite out of it."], ["Norb", "...That's what I'd have picked."]])
 	G.save()
 
 
@@ -217,7 +217,7 @@ class Dozen extends ShJob:
 		var worst := 0
 		for i in 6: if absi(got[i] - want[i]) > absi(got[worst] - want[worst]): worst = i
 		var no := "\"I said %s %s. " % [(NUMS[mini(4, want[worst])] as String).to_lower(), CALLED[worst]]
-		served(pay, "\"That's IT. That's all of them!\" $%d." % pay if off == 0 else no + ("Never mind. I'll eat it in the car.\" $%d." % pay if pay > 0 else "I'm writing to the MAYOR.\""), off == 0)
+		served(pay, "\"That's IT. That's all of them!\" $%d." % pay if off == 0 else no + ("Never mind. I'll eat it in the car.\" $%d." % pay if pay > 0 else "I'm writing to the mayor.\""), off == 0)
 
 	func _draw() -> void:
 		if want.is_empty(): return
