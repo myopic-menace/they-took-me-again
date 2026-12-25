@@ -428,7 +428,7 @@ func _use(id: String) -> void:
 			if at_least("after"): await _travel("con", "door")
 			else: g.bark("\"CIVIC DOME.\" There's a line. It's a line for the LINE.")
 		"hatch":
-			if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0: await _travel("under", "ladder")
+			if _hatch_open(): await _travel("under", "ladder")
 			elif chapter() < 2: g.bark("There's a hatch. Under the laundry basket. It's locked, or I'm weak. Probably locked.")
 			else: g.bark("Something's knocking on it. From the OTHER side. That's a case. I need my FILES.")
 		"underup": await _travel("basement", "hatch")
@@ -1067,7 +1067,7 @@ func verb(id: String) -> String:
 		"down", "zibdown": return "Go downstairs"
 		"pc": return "Use the computer"
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
-		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
+		"hatch": return "Go down the hatch" if _hatch_open() else "Hatch"
 		"underup": return "Climb up to the basement"
 		"bed": return "Go to bed"
 		"scope": return "Look at the sky"
@@ -2011,7 +2011,9 @@ func _mom_met() -> void:
 		await g.talk([["Mom", "Don't let me keep you, sweetie. You're WORKING."]])
 		return
 	G.looked["met_" + _errand] = true
-	await g.talk(ERRANDS.get(_errand, ERRANDS.duckpond)[1])
+	var l: Array = ERRANDS.get(_errand, ERRANDS.duckpond)[1]
+	if _errand == "stevebox" and "steve" not in G.clues: l = [["Norb", "MOTHER. Get away from there. He's written HUMAN on his MAILBOX."], ["Mom", "He's new, sweetie. I brought him a tuna bake."], ["Norb", "Who has to write it DOWN?"], ["Mom", "Somebody who'd like some company, hon."]] # he hasn't met him yet
+	await g.talk(l)
 
 
 ## The first one's never any good.
@@ -2187,7 +2189,7 @@ func _two() -> Array:
 			if "steve" in G.clues:
 				await _chat("Regular Steve")
 				return
-			await g.talk([["Regular Steve", "HELLO FELLOW BIPED. NICE DAY FOR LEGS."], ["Norb", "...Who are you?"], ["Regular Steve", "I AM REGULAR STEVE. I HAVE LIVED HERE SINCE BIRTH, WHICH I HAD."], ["Norb", "I've never seen you before."], ["Regular Steve", "THAT IS BECAUSE I AM SO REGULAR."], ["Regular Steve", "WOULD YOU LIKE TO COME IN AND SIT ON THE CEILING. CHAIR. THE CHAIR."], ["Norb", "I've got my eye on you, Steve."], ["Regular Steve", "THANK YOU. PLEASE RETURN IT WHEN YOU ARE DONE."]])
+			await g.talk([["Regular Steve", "HELLO FELLOW BIPED. NICE DAY FOR LEGS."], ["Norb", "...Who are you?"], ["Regular Steve", "I AM REGULAR STEVE. I HAVE LIVED HERE SINCE BIRTH, WHICH I HAD."], ["Norb", "I'd never seen you before this WEEK."], ["Regular Steve", "THAT IS BECAUSE I AM SO REGULAR."], ["Regular Steve", "WOULD YOU LIKE TO COME IN AND SIT ON THE CEILING. CHAIR. THE CHAIR."], ["Norb", "I've got my eye on you, Steve."], ["Regular Steve", "THANK YOU. PLEASE RETURN IT WHEN YOU ARE DONE."]])
 			g.clue("steve")},
 		"photo": func(id: String) -> void:
 			await _again(id)
@@ -2872,6 +2874,10 @@ func _off_to(p: Person, by: Vector3, to: Vector3, late: float) -> void:
 	if is_instance_valid(p): await g.walk(p, to, 2.4, 0)
 
 
+## The knocking's what opens it. A save from before these waited for that may already have one of them going.
+static func _hatch_open() -> bool: return G.did("case_knock") or ["knock", "gator", "metro", "hoa", "lost"].any(func(id: String) -> bool: return int(G.cases.get(id, 0)) != 0)
+
+
 ## He's nearly lost her. She's noticed, which is more than he has.
 func _lost_her(p: Person, mine: String) -> void:
 	p.set_meta("waits", true)
@@ -3300,7 +3306,7 @@ func _signed() -> int:
 
 
 ## What comes over the loudspeaker as each one signs. The town's a little lighter every time.
-const REPOSSESSED := ["THANK YOU FOR HOLDING. YOU ARE NOW BEING HELD.", "IF YOU ARE FLOATING, PLEASE FLOAT TO THE LEFT.", "LAST CALL FOR PUDDING FALLS. PLEASE HAVE YOUR GRAVITY READY.", "THE DUCK POND HAS BEEN LOADED. THE DUCKS HAVE ASKED FOR A WINDOW."]
+const REPOSSESSED := ["THANK YOU FOR HOLDING. YOU ARE NOW BEING HELD.", "IF YOU ARE FLOATING, PLEASE FLOAT TO THE LEFT.", "LAST CALL FOR PUDDING FALLS. PLEASE HAVE YOUR GRAVITY READY.", "THE DUCK POND HAS BEEN LOADED. WE ARE STILL LOOKING FOR THE DUCKS."]
 
 
 func _sign(id: String) -> void:

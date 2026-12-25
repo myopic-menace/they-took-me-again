@@ -266,7 +266,7 @@ static func _hendershots(p: Place) -> void:
 	p.put("mailbox", 30.6, 35.6, 0, {"c": "7a4a4a"})
 	var at := [Vector2(26.0, 35.0), Vector2(27.4, 35.3), Vector2(32.0, 35.2), Vector2(33.2, 34.9), Vector2(34.6, 35.3), Vector2(36.0, 35.0), Vector2(25.4, 33.2), Vector2(38.0, 34.2), Vector2(38.4, 32.0)]
 	for i in at.size():
-		p.put("gnome", at[i].x, at[i].y, 200 + i * 9, {"c": ["a63a32", "3a6aa6", "4a8a4a", "c8a03a"][i % 4]}, u("gnome%d" % i, "Gnome", ["He's facing the sky. They're ALL facing the sky.", "This one has a name tag. \"Klaus\". Respect.", "Its little eyes follow you. Down, mostly.", "Ceramic. Or is that what they want me to knock on."][i % 4], {"free": true}))
+		p.put("gnome", at[i].x, at[i].y, 200 + i * 9, {"c": ["a63a32", "3a6aa6", "4a8a4a", "c8a03a"][i % 4]}, u("gnome%d" % i, "Gnome", ["He's facing the sky. They're ALL facing the sky.", "This one has a name tag. \"Klaus\". Respect.", "Its little eyes follow you. Down, mostly.", "Ceramic. Or is that what they want me to knock on."][[0, 2, 1, 3, 0, 2, 0, 3, 2][i]], {"free": true})) # the one in the hat is Klaus
 	p.put("fedora", at[2].x, at[2].y, 0, {}, {"free": true, "y": 0.5, "s": 0.42})
 	p.put("flowerbed", 32.6, 34.5, 0, {"w": 5.0})
 	p.put("hedge", 24.5, 30.5, 90)
