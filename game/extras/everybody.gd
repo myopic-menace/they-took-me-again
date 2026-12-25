@@ -58,7 +58,7 @@ const ON := {
 	"mower": ["Steve's mower", "It's mowing by itself. It's done the lawn, and the drive, and some of the STREET. ...Whoa, boy. Whoa.", "a lawnmower. By the REINS", "clunk"],
 	"pump": ["Pump four", "Four hundred and eleven DOLLARS. It's been filling the same bucket since last night. ...Click.", "the gas", "clunk"],
 	"copcar": ["The cruiser's lights", "They've been going around all night, with nobody in them. It's the saddest DISCO in Ohio. ...Off.", "a police car", "beep"],
-	"jukebox": ["The jukebox", "Eleven hours of \"Achy Breaky Orbit\", to an empty room. Nobody should have to SING to that. ...Goodnight.", "a jukebox. I said goodnight to it", "click"]}
+	"jukebox": ["The jukebox", "Eleven hours of \"Achy Breaky Orbit\", to an empty room. Nobody should have to SING to that. ...Goodnight.", "a jukebox. I said goodnight to it", "tick"]}
 
 var _count := 0.0
 var _at := 0
@@ -506,7 +506,7 @@ func _settle(who: String) -> void:
 	if i != q[2]:
 		await talk(q[3][i])
 		return
-	if who == "Sheriff Buckley": Sound.play("click")
+	if who == "Sheriff Buckley": Sound.play("tick")
 	var l: Array = (q[4] as Array).duplicate(true)
 	for w: Array in l: if w[1] is String: w[1] = (w[1] as String).replace("{sprinkler}", "I turned your sprinkler off." if G.did("ev_off_sprinkler") else "There was one cat. It was a REGULAR cat.")
 	await talk(l)
