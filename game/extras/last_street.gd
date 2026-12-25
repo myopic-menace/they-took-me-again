@@ -135,7 +135,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	var sheet := Kit.show(sand.done())
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.add_child(sheet)
-	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's eleven feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter tray. We don't talk about it."]))
+	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter tray. We don't talk about it."]))
 	p.put("es_anchor", c.x + 12.6, c.y + 12.6, 0, {}, u("es_anchor", "The anchor", ""))
 	p.put("es_horn", c.x + 1.9, c.y + 9.6, 0, {}, u("es_horn", "The foghorn", ""))
 	# along the street: [what, which lot from the west, how far across it, how far down it, options, what it is]
@@ -388,11 +388,11 @@ static func _bernard(s: Story) -> void:
 		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "WHERE is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
 		[["Norb", "How far IS the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which WAY?"], ["Bernard", "That's never been settled."]],
 		[["Norb", "What does it DO, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
-		[["Bernard", "The bulb's called Leonard. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
+		[["Bernard", "The bulb's called Percival. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
 	if num("hat"): l = [
-		[["Bernard", "She's stood up straighter, since."], ["Norb", "It's the BRIM. It does that."]],
+		[["Bernard", "She's been standing up straighter, since."], ["Norb", "It's the BRIM. It does that."]],
 		[["Bernard", "Truck stopped last night. Fella got out. He took his own hat off."], ["Norb", "That's just MANNERS."]],
-		[["Bernard", "Wind got under it on Tuesday. She tipped it."], ["Norb", "At WHO?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
+		[["Bernard", "Wind got under it last night. She tipped it."], ["Norb", "At WHO?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
 	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "WHAT water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good WORK."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
 	await g.talk(l[n % l.size()])
 	_out.hush = 8.0
@@ -471,7 +471,7 @@ static func _horn(g: Game, n: int) -> void:
 		[["Norb", "That's the loudest thing I've ever done on PURPOSE."], ["Bernard", "NOT YET!"], ["Norb", "...Every door on the street just SIGHED."]],
 		[["Bernard", "NOT YET!"], ["Norb", "They got all the way to their COATS that time."]],
 		[["Norb", "..."], ["Norb", "Something honked BACK. It was a long way off."], ["Bernard", "That'll be Nebraska."]],
-		[["Bernard", "You'll wear it out."], ["Norb", "What HAPPENS if it wears out?"], ["Bernard", "Then we'd not know if it was foggy."]]][n % 4])
+		[["Bernard", "You'll wear it out."], ["Norb", "What HAPPENS if it wears out?"], ["Bernard", "Then we wouldn't know if it was foggy."]]][n % 4])
 	_out.hush = 8.0
 
 
@@ -518,6 +518,7 @@ static func robot(g: Game) -> void:
 		if not p.folk.has(who): continue
 		for i in TALKS[who].size() + 3:
 			await s.use("@" + who)
+	if _out.doors.is_empty(): bad.call("nothing's heard through any door")
 	for q: Array in _out.doors:
 		for i in 11: _out.listen(g, q)
 	var hour := g.hour

@@ -28,11 +28,8 @@ static func awake(q: Dictionary, hour: float) -> bool:
 ## The doors that stay shut, on any of these lots.
 func listen_at(p: Place, ids: Array) -> void:
 	for id: String in ids:
-		var r := Rect2(Vector2(Streets.corner(id)), Vector2(14, 14))
-		for dd: Dictionary in p.doors:
-			if dd.lock != "" and dd.edge.z == 0 and r.has_point(Vector2(dd.at.x, dd.at.z)):
-				doors.append([dd, 0.0])
-				break
+		var at: Dictionary = p.things.get("hs_k_" + id, {}) # only a house nobody can go in has one
+		if not at.is_empty(): doors.append([{"at": at.at, "leaf": at.node}, 0.0])
 
 
 ## They come out once he's somewhere near, because a person takes a while to make. After that they come and go when he's not there to see it.
@@ -161,6 +158,8 @@ static func _near(p: Place, r: Rect2) -> Array:
 	var l: Array = p.houses.values().map(func(h: Dictionary) -> Rect2: return Rect2(h.rect).grow(0.3))
 	for dd: Dictionary in p.doors:
 		if dd.edge.z == 0: l.append(Rect2(dd.at.x - 1.0, dd.at.z, 2.0, 5.0))
+	for id: String in Streets.LOTS:
+		if p.things.has("hs_k_" + id): l.append(Rect2(p.things["hs_k_" + id].at.x - 1.0, p.things["hs_k_" + id].at.z, 2.0, 5.0))
 	return l.filter(r.intersects)
 
 
