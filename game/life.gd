@@ -220,7 +220,7 @@ var place: Place
 var crew: Array = [] # {p, path, wait, bark, say}
 var cars: Array = []
 var beasts: Array = []
-var next := 75.0
+var next := 150.0
 var _closed := 0 # how many cases he'd closed when somebody last said something about it
 var _closed_in := -1 # and which sitting that was
 var frozen := 0.0
@@ -408,7 +408,7 @@ func tick(dt: float) -> void:
 	next -= dt
 	if next <= 0.0 and (place.inside < 0 or not place.sky):
 		var l := ODD.filter(func(o: Array) -> bool: return place.key in o[3] and not G.looked.has("odd_" + o[0]) and (o[0] != "lamps" or g.hour > 20.0 or g.hour < 5.5))
-		next = randf_range(100.0, 190.0)
+		next = randf_range(480.0, 900.0) # there's only thirteen of them, and they're meant to be STRANGE
 		if not l.is_empty():
 			happen(l[randi() % l.size()][0])
 

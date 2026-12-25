@@ -6,7 +6,7 @@ extends RefCounted
 
 const MEDALS := {"sh_corn": ["Honest Corn", "We've never met. It's the best conversation I've had all YEAR.", "Answer every note at the farm stand."]}
 const FACTS := ["There's one bit of silk for every bit of corn. EVERY one. That's not a plant. That's a SWITCHBOARD.", "An honor box works because you think somebody's watching. Nobody IS. I looked for an hour."]
-const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "There's a table at the end of town. No people. Just corn, and a box, and a NOTE."], "c": "f0d860"}}
+const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "There's a table at the far west end of Skillet Road. No people. Just corn, a box, and a NOTE."], "c": "f0d860"}}
 ## [the note, the two things he can write, what comes back]
 const NOTES := [["CORN, $1. PUT IT IN THE BOX. WE TRUST YOU.", ["Who's WE?", "You shouldn't trust ANYBODY."], ["IT'S JUST ME. \"WE\" SOUNDED LIKE MORE CORN.", "TOO LATE. I'VE STARTED."]],
 	["SOMEBODY PAID WITH A BUTTON. I LEFT THEM CHANGE.", ["What's the change from a BUTTON?", "It wasn't ME."], ["A SMALLER BUTTON.", "I KNOW. YOURS ARE ALL ON."]],
@@ -18,7 +18,7 @@ const LAST := "YOU KNOW THE ONE WHO WAVES, FROM THE TRACTOR? THAT'S ME. YOU CAN 
 
 
 static func medal(id: String) -> bool: return id == "sh_corn" and Shops.num("corn_n") > NOTES.size()
-static func left() -> Array: return [["Notes at the farm stand", Shops.num("corn_n"), NOTES.size() + 1, "Out at the end of town. The box on the table.", "There's a farm stand somewhere past the houses."]]
+static func left() -> Array: return [["Notes at the farm stand", Shops.num("corn_n"), NOTES.size() + 1, "The far west end of Skillet Road. The box on the table.", "There's a farm stand somewhere past the houses."]]
 
 
 static func street(p: Place) -> void:
