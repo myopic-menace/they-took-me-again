@@ -207,11 +207,11 @@ static func tell(g: Game, k: String) -> void:
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
 	if k in ["eve", "xmas"]:
 		var here := g.place
-		var town := here.key == "pudding" # it may be gone by the time it's dark
+		var town := here.key == "pudding"
 		g.lock()
 		if town: await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
 		if is_instance_valid(here) and g.place == here: people(here)
-		if town:
+		if town: # and that place may be gone by now
 			await g.get_tree().create_timer(0.4).timeout
 			await g.ui.fade(0.0, 0.9)
 		g.loose()
