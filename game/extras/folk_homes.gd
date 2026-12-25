@@ -331,7 +331,10 @@ static func use(s: Story, id: String) -> bool:
 
 static func hello(s: Story, who: String) -> bool:
 	var p: Person = s.g.place.folk.get(who)
-	if p == null or not p.has_meta("fk") or p.pose == "lie": return false
+	if p == null or not p.has_meta("fk"): return false
+	if p.pose == "lie":
+		await s.g.talk([["Norb", Fresh.of(["Out like a LIGHT. I'll come back when the sun does.", "I won't wake anybody up. I know what THAT'S like.", "Asleep. With the door open. That's either trust, or a TRAP."])]])
+		return true
 	var k := home_of(who)
 	if not HsHomes.LOOKS.has(who): s.g.face(p, s.g.norb)
 	await s.g.talk(HsHomes.next("fk_" + k, WHO[k].say))
