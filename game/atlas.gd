@@ -39,6 +39,10 @@ static func notes(which: String) -> Array:
 	return l if l.is_empty() else l + Bike.notes(which)
 
 
+## Whether there's a map of it at all. It's asked every frame, and town has more on it than can be listed that often.
+static func mapped(which: String) -> bool: return which == "pudding" or not notes(which).is_empty()
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],

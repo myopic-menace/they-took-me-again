@@ -342,10 +342,7 @@ static func _snow(p: Place, on: bool) -> void:
 
 ## Everywhere that hasn't got a roof on it.
 static func _open_air(p: Place) -> ImageTexture:
-	var im := Image.create(p.w, p.d, false, Image.FORMAT_R8)
-	for z in p.d:
-		for x in p.w: im.set_pixel(x, z, Color.WHITE if p.room_at[z * p.w + x] < 0 else Color.BLACK)
-	return ImageTexture.create_from_image(im)
+	return p.open_air()
 
 
 static func verb(id: String) -> String: return {"rd_cal": "Look at the calendar", "rd_gift": "Open it"}.get(id, "")

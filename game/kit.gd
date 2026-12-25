@@ -116,68 +116,89 @@ class Mesher:
 		return self
 
 	func tri(a: Vector3, b: Vector3, d: Vector3, na: Vector3, nb: Vector3, nd: Vector3, col: Color, ua: Vector2, ub: Vector2, ud: Vector2, k: Vector2) -> void:
-		a = xf * a; b = xf * b; d = xf * d
-		var nx := xf.basis.inverse().transposed()
-		na = (nx * na).normalized(); nb = (nx * nb).normalized(); nd = (nx * nd).normalized()
+		var nx := _turned()
+		_put(xf * a, xf * b, xf * d, (nx * na).normalized(), (nx * nb).normalized(), (nx * nd).normalized(), col, ua, ub, ud, k)
+
+	## What turns the way a face looks along with it.
+	func _turned() -> Basis: return xf.basis.inverse().transposed()
+
+	## One triangle, already where it belongs, wound so that it's seen from the side it faces. All of town goes through here,
+	## one corner at a time, which is several times quicker than making little arrays.
+	func _put(a: Vector3, b: Vector3, d: Vector3, na: Vector3, nb: Vector3, nd: Vector3, col: Color, ua: Vector2, ub: Vector2, ud: Vector2, k: Vector2) -> void:
+		v.push_back(a)
+		n.push_back(na)
+		uv.push_back(ua)
 		if (b - a).cross(d - a).dot(na + nb + nd) > 0.0:
-			var t := b; b = d; d = t
-			t = nb; nb = nd; nd = t
-			var u := ub; ub = ud; ud = u
-		v.append_array([a, b, d])
-		n.append_array([na, nb, nd])
-		c.append_array([col, col, col])
-		uv.append_array([ua, ub, ud])
-		uv2.append_array([k, k, k])
+			v.push_back(d); v.push_back(b)
+			n.push_back(nd); n.push_back(nb)
+			uv.push_back(ud); uv.push_back(ub)
+		else:
+			v.push_back(b); v.push_back(d)
+			n.push_back(nb); n.push_back(nd)
+			uv.push_back(ub); uv.push_back(ud)
+		c.push_back(col); c.push_back(col); c.push_back(col)
+		uv2.push_back(k); uv2.push_back(k); uv2.push_back(k)
 
 	func quad(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color, pat := 0, glow := 0.0, off := Vector2.ZERO) -> Mesher:
-		var nn := (b - a).cross(e - a).normalized()
+		_quad(a, b, d, e, col, Vector2(pat, glow), off, _turned())
+		return self
+
+	func _quad(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color, k: Vector2, off: Vector2, nx: Basis) -> void:
 		var w := (b - a).length()
 		var hh := (e - a).length()
-		var k := Vector2(pat, glow)
-		var ua := off
-		var ub := off + Vector2(w, 0)
+		var nn := (nx * (b - a).cross(e - a).normalized()).normalized()
+		a = xf * a
+		d = xf * d
 		var ud := off + Vector2(w, hh)
-		var ue := off + Vector2(0, hh)
-		tri(a, b, d, nn, nn, nn, col, ua, ub, ud, k)
-		tri(a, d, e, nn, nn, nn, col, ua, ud, ue, k)
-		return self
+		_put(a, xf * b, d, nn, nn, nn, col, off, off + Vector2(w, 0), ud, k)
+		_put(a, d, xf * e, nn, nn, nn, col, off, ud, off + Vector2(0, hh), k)
 
 	func box(p: Vector3, s: Vector3, col: Color, pat := 0, glow := 0.0) -> Mesher:
 		var x := s.x / 2; var y := s.y / 2; var z := s.z / 2
 		var off := Vector2(p.x * 1.7 + p.z, p.y - y)
-		var q := func(a: Vector3, b: Vector3, d: Vector3, e: Vector3) -> void: quad(p + a, p + b, p + d, p + e, col, pat, glow, off)
-		q.call(Vector3(-x, -y, z), Vector3(x, -y, z), Vector3(x, y, z), Vector3(-x, y, z))
-		q.call(Vector3(x, -y, -z), Vector3(-x, -y, -z), Vector3(-x, y, -z), Vector3(x, y, -z))
-		q.call(Vector3(x, -y, z), Vector3(x, -y, -z), Vector3(x, y, -z), Vector3(x, y, z))
-		q.call(Vector3(-x, -y, -z), Vector3(-x, -y, z), Vector3(-x, y, z), Vector3(-x, y, -z))
-		q.call(Vector3(-x, y, z), Vector3(x, y, z), Vector3(x, y, -z), Vector3(-x, y, -z))
-		q.call(Vector3(-x, -y, -z), Vector3(x, -y, -z), Vector3(x, -y, z), Vector3(-x, -y, z))
+		var k := Vector2(pat, glow)
+		var nx := _turned()
+		var a := p + Vector3(-x, -y, z); var b := p + Vector3(x, -y, z); var d := p + Vector3(x, y, z); var e := p + Vector3(-x, y, z)
+		var a2 := p + Vector3(-x, -y, -z); var b2 := p + Vector3(x, -y, -z); var d2 := p + Vector3(x, y, -z); var e2 := p + Vector3(-x, y, -z)
+		_quad(a, b, d, e, col, k, off, nx)
+		_quad(b2, a2, e2, d2, col, k, off, nx)
+		_quad(b, b2, d2, d, col, k, off, nx)
+		_quad(a2, a, e, e2, col, k, off, nx)
+		_quad(e, d, d2, e2, col, k, off, nx)
+		_quad(a2, b2, b, a, col, k, off, nx)
 		return self
 
 	## A rounded box, or a ball when `inner` is nothing.
 	func soft(p: Vector3, s: Vector3, r: float, col: Color, pat := 0, glow := 0.0, rings := 6, segs := 12) -> Mesher:
 		var rr := Vector3(minf(r, s.x / 2), minf(r, s.y / 2), minf(r, s.z / 2))
 		var inner := s / 2 - rr
-		var pts := []
+		var nx := _turned()
+		var wide := segs + 1
+		var at_ := PackedVector3Array() # every corner once, row by row
+		var to := PackedVector3Array()
+		var on := PackedVector2Array()
+		var flat := Vector3(maxf(rr.x, 0.001), maxf(rr.y, 0.001), maxf(rr.z, 0.001))
 		for i in rings + 1:
-			var row := []
 			var a := PI * i / rings
-			for j in segs + 1:
+			var out := sin(a)
+			var up := cos(a)
+			var sy := 1.0 if i * 2 < rings else (-1.0 if i * 2 > rings else 0.0)
+			for j in wide:
 				var b := TAU * (j + 0.5) / segs
-				var nn := Vector3(sin(a) * cos(b), cos(a), sin(a) * sin(b))
+				var nn := Vector3(out * cos(b), up, out * sin(b))
 				var sx := 1.0 if nn.x >= 0 else -1.0
 				var sz := 1.0 if nn.z >= 0 else -1.0
-				var sy := 1.0 if i * 2 < rings else (-1.0 if i * 2 > rings else 0.0)
 				var q := p + Vector3(sx * inner.x, sy * inner.y, sz * inner.z) + nn * rr
-				row.append([q, (nn / Vector3(maxf(rr.x, 0.001), maxf(rr.y, 0.001), maxf(rr.z, 0.001))).normalized(), Vector2(q.x + q.z * 0.6, q.y)])
-			pts.append(row)
+				at_.push_back(xf * q)
+				to.push_back((nx * (nn / flat).normalized()).normalized())
+				on.push_back(Vector2(q.x + q.z * 0.6, q.y))
 		var k := Vector2(pat, glow)
 		for i in rings:
 			for j in segs:
-				var a: Array = pts[i][j]; var b: Array = pts[i][j + 1]
-				var d: Array = pts[i + 1][j + 1]; var e: Array = pts[i + 1][j]
-				tri(a[0], b[0], d[0], a[1], b[1], d[1], col, a[2], b[2], d[2], k)
-				tri(a[0], d[0], e[0], a[1], d[1], e[1], col, a[2], d[2], e[2], k)
+				var a := i * wide + j
+				var d := a + wide + 1
+				_put(at_[a], at_[a + 1], at_[d], to[a], to[a + 1], to[d], col, on[a], on[a + 1], on[d], k)
+				_put(at_[a], at_[d], at_[d - 1], to[a], to[d], to[d - 1], col, on[a], on[d], on[d - 1], k)
 		# the flat lids of a rounded box
 		if inner.x > 0.0 and inner.z > 0.0:
 			for y: float in [1.0, -1.0]:
@@ -192,22 +213,26 @@ class Mesher:
 	func cyl(p: Vector3, r0: float, r1: float, tall: float, col: Color, pat := 0, glow := 0.0, segs := 12) -> Mesher:
 		var k := Vector2(pat, glow)
 		var slope := (r0 - r1) / maxf(tall, 0.001)
+		var nx := _turned()
+		var top := p + Vector3(0, tall, 0)
+		var up := (nx * Vector3.UP).normalized()
+		var down := (nx * Vector3.DOWN).normalized()
+		var a := 0.0 # this side of a strip, and `b` is the other
+		var na := (nx * Vector3(1.0, slope, 0.0).normalized()).normalized()
+		var a0 := p + Vector3(r0, 0, 0)
+		var a1 := p + Vector3(r1, tall, 0)
 		for j in segs:
-			var a := TAU * j / segs
 			var b := TAU * (j + 1) / segs
-			var na := Vector3(cos(a), slope, sin(a)).normalized()
-			var nb := Vector3(cos(b), slope, sin(b)).normalized()
-			var a0 := p + Vector3(cos(a) * r0, 0, sin(a) * r0); var b0 := p + Vector3(cos(b) * r0, 0, sin(b) * r0)
-			var a1 := p + Vector3(cos(a) * r1, tall, sin(a) * r1); var b1 := p + Vector3(cos(b) * r1, tall, sin(b) * r1)
+			var nb := (nx * Vector3(cos(b), slope, sin(b)).normalized()).normalized()
+			var b0 := p + Vector3(cos(b) * r0, 0, sin(b) * r0)
+			var b1 := p + Vector3(cos(b) * r1, tall, sin(b) * r1)
 			var ua := a * r0; var ub := b * r0
-			tri(a0, b0, b1, na, nb, nb, col, Vector2(ua, 0), Vector2(ub, 0), Vector2(ub, tall), k)
-			tri(a0, b1, a1, na, nb, na, col, Vector2(ua, 0), Vector2(ub, tall), Vector2(ua, tall), k)
-			var up := Vector3.UP
-			if r1 > 0.001:
-				var top := p + Vector3(0, tall, 0)
-				tri(top, a1, b1, up, up, up, col, Vector2(top.x, top.z), Vector2(a1.x, a1.z), Vector2(b1.x, b1.z), k)
-			if r0 > 0.001:
-				tri(p, a0, b0, -up, -up, -up, col, Vector2(p.x, p.z), Vector2(a0.x, a0.z), Vector2(b0.x, b0.z), k)
+			var a0x := xf * a0; var a1x := xf * a1; var b0x := xf * b0; var b1x := xf * b1
+			_put(a0x, b0x, b1x, na, nb, nb, col, Vector2(ua, 0), Vector2(ub, 0), Vector2(ub, tall), k)
+			_put(a0x, b1x, a1x, na, nb, na, col, Vector2(ua, 0), Vector2(ub, tall), Vector2(ua, tall), k)
+			if r1 > 0.001: _put(xf * top, a1x, b1x, up, up, up, col, Vector2(top.x, top.z), Vector2(a1.x, a1.z), Vector2(b1.x, b1.z), k)
+			if r0 > 0.001: _put(xf * p, a0x, b0x, down, down, down, col, Vector2(p.x, p.z), Vector2(a0.x, a0.z), Vector2(b0.x, b0.z), k)
+			a = b; na = nb; a0 = b0; a1 = b1
 		return self
 
 	## A round bar from one point to another.
@@ -248,6 +273,7 @@ class Mesher:
 	## Two faces in the same plane in different colors show through each other in ragged dashes. The one that was added
 	## later is on top, so it comes out by a hair. tests/flicker.tscn finds what's left.
 	func apart() -> void:
+		if c.is_empty() or c.count(c[0]) == c.size(): return # all one color
 		var planes := {} # {facing and how far out: [first corners of the triangles]}
 		for i in range(0, v.size() - 2, 3):
 			var f := (v[i + 2] - v[i]).cross(v[i + 1] - v[i])
@@ -310,15 +336,41 @@ func show(mesh: Mesh) -> MeshInstance3D:
 	return m
 
 
-## A copy of a named prop. The first of each kind is built, the rest share it.
-func prop(kind: String, o := {}) -> Node3D:
+func _shape(kind: String, o: Dictionary) -> Array:
 	var key := kind + str(o)
 	if not meshes.has(key):
+		var t := Time.get_ticks_usec()
 		var m := Mesher.new()
 		Props.build(kind, m, o)
 		m.apart()
 		meshes[key] = [m.done(), m.size, m.texts, m.lights]
-	var made: Array = meshes[key]
+		if noting != null: noting.append([Time.get_ticks_usec() - t, kind, o])
+	return meshes[key]
+
+
+## Town is made of a thousand different shapes, which is most of what there is to wait for the first time he goes up there.
+## So they're made beforehand, a few to a frame, from the title screen on. tools/package.sh writes the list down
+## (tests/ahead.gd), the slowest first; without it, or before it's done, they're made when they're needed.
+const AHEAD := "res://ahead.dat"
+var noting: Variant = null # the list being written
+var _ahead: Variant = null
+
+func get_ahead(ms: float) -> void:
+	if _ahead == null:
+		_ahead = []
+		if noting == null and FileAccess.file_exists(AHEAD):
+			var l: Variant = FileAccess.open(AHEAD, FileAccess.READ).get_var()
+			if l is Array: _ahead = l
+			_ahead.reverse()
+	var till := Time.get_ticks_usec() + int(ms * 1000.0)
+	while not _ahead.is_empty() and Time.get_ticks_usec() < till:
+		var q: Array = _ahead.pop_back()
+		_shape(q[0], q[1])
+
+
+## A copy of a named prop. The first of each kind is built, the rest share it.
+func prop(kind: String, o := {}) -> Node3D:
+	var made := _shape(kind, o)
 	var node := show(made[0])
 	node.set_meta("size", made[1])
 	node.set_meta("kind", kind)
