@@ -409,7 +409,7 @@ class Rummage extends Mini:
 			if i < shown:
 				var hat := Loot.words(list[i])
 				var it: Array = [hat[1], hat[2], "hat"] if not hat.is_empty() else Loot.FINDS[list[i]]
-				Loot.icon(self, q.position + Vector2(42, 42), list[i])
+				PocketPics.draw(self, q.position + Vector2(42, 42), list[i])
 				text(q.position + Vector2(86, 28), it[0], 23, UI.AMBER if it[2] != "hat" else Color("ff9ad8"), Kit.bold)
 				if it[2] != "hat": # what sort of thing it is, the same word as in the coat
 					var kind: String = Uses.of(list[i]).kind
@@ -418,35 +418,6 @@ class Rummage extends Mini:
 			elif i == shown:
 				bar(q.position + Vector2(86, 36), 460, clock / EACH, UI.DIM)
 		middle(Vector2(r.get_center().x, r.end.y - 18), ("%s takes it all." % Controls.key("use")) if shown >= list.size() else "Going through it...", 20, UI.DIM)
-
-
-## A small drawing for anything in the pockets.
-static func icon(m: Mini, at: Vector2, id: String) -> void:
-	var hat := words(id)
-	if not hat.is_empty():
-		m.draw_circle(at, 30, Color("3a2438"))
-		m.draw_line(at + Vector2(-24, 8), at + Vector2(24, 8), Color("ff9ad8"), 6)
-		m.draw_rect(Rect2(at + Vector2(-14, -14), Vector2(28, 20)), Color("ff9ad8"))
-		m.draw_rect(Rect2(at + Vector2(-14, -1), Vector2(28, 6)), Color("7a3a68"))
-		return
-	var kind: String = FINDS[id][2]
-	var c := Color.from_hsv(fmod(absi(id.hash()) * 0.0137, 1.0), 0.35, 0.8)
-	m.draw_circle(at, 30, {"food": Color("3a2c18"), "shiny": Color("20323a")}.get(kind, Color("2a2c30")))
-	match kind:
-		"food":
-			m.draw_line(at + Vector2(-13, 7), at + Vector2(12, -7), Color("e0a040"), 16)
-			m.draw_circle(at + Vector2(12, -7), 9, Color("f0b858"))
-		"shiny":
-			m.draw_circle(at, 13, Color("e8d890"))
-			for i in 4: m.draw_line(at + Vector2.from_angle(i * PI / 2 + 0.4) * 17, at + Vector2.from_angle(i * PI / 2 + 0.4) * 25, Color("fff4c0"), 3)
-		_:
-			match absi(id.hash()) % 4:
-				0: m.draw_rect(Rect2(at - Vector2(14, 11), Vector2(28, 22)), c)
-				1:
-					m.draw_rect(Rect2(at - Vector2(11, 15), Vector2(22, 30)), Color("e8e0c8"))
-					for i in 4: m.draw_line(at + Vector2(-7, -8 + i * 6), at + Vector2(7 - i % 2 * 5, -8 + i * 6), Color("8a8270"), 2)
-				2: m.draw_circle(at, 14, c)
-				3: m.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -16), at + Vector2(15, 11), at + Vector2(-15, 11)]), c)
 
 
 # ================================================================ his pockets
@@ -618,7 +589,8 @@ class Pockets extends Mini:
 	func spot(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(28 + (i % 4) * 128, 98 + (i / 4) * 98), Vector2(120, 92))
 
-	func label(r: Rect2, name_: String, c: Color, base := 76.0) -> void:
+	## A name, on as many lines as it takes to fit.
+	func cut(name_: String) -> PackedStringArray:
 		var out: PackedStringArray = []
 		var line := ""
 		for w in name_.split(" "):
@@ -628,8 +600,18 @@ class Pockets extends Mini:
 			else:
 				line = (line + " " + w).strip_edges()
 		out.append(line)
+		return out
+
+	func label(r: Rect2, name_: String, c: Color, base := 76.0) -> void:
+		var out := cut(name_)
 		for i in out.size():
 			middle(r.position + Vector2(60, base - (out.size() - 1 - i) * 17), out[i], 17, c)
+
+	## What it looks like, over its name. A long name leaves less room.
+	func pictured(r: Rect2, x: float, id: String, name_: String, c: Color) -> void:
+		var small := cut(name_).size() > 2
+		PocketPics.draw(self, r.position + Vector2(x, 20 if small else 28), id, 0.66 if small else 1.0)
+		label(r, name_, c, 84.0)
 
 	func _draw() -> void:
 		var l := list()
@@ -678,18 +660,16 @@ class Pockets extends Mini:
 				for p in Traits.TOP if sk else 0:
 					draw_rect(Rect2(r.position + Vector2(11 + p * 10, 64), Vector2(8, 12)), Color("9ad0ff") if p < Traits.level(id) else Color("33383c"))
 			elif page == 0:
-				label(r, Uses.thing(id).name, UI.TEXT, 60.0)
+				pictured(r, 60.0, id, Uses.thing(id).name, UI.TEXT)
 			elif page == 1:
-				draw_set_transform(r.position + Vector2(66, 30), 0.0, Vector2(0.7, 0.7))
-				Loot.icon(self, Vector2.ZERO, id)
-				draw_set_transform(Vector2.ZERO)
-				label(r, Loot.FINDS[id][0], UI.TEXT, 82.0)
+				pictured(r, 66.0, id, Loot.FINDS[id][0], UI.TEXT)
 				var kind: String = Uses.of(id).kind
 				text(r.position + Vector2(6, 19), kind, 15, Color(Uses.KINDS[kind][1]), Kit.bold)
 				if int(G.finds[id]) > 1: text(r.position + Vector2(92, 22), "x%d" % int(G.finds[id]), 17, UI.AMBER)
 			else:
 				var mine: bool = id in G.owned
-				label(r, name_of(id) if mine else "?", (UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT) if mine else UI.DIM, 60.0)
+				if mine: pictured(r, 60.0, id, name_of(id), UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT)
+				else: label(r, "?", UI.DIM, 60.0)
 		var x := area.position + Vector2(562, 122)
 		if l.is_empty(): draw_multiline_string(Kit.ui, x, "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 4, UI.TEXT)
 		if at_ < l.size() and page < 2: # what it is, and what to do with it
