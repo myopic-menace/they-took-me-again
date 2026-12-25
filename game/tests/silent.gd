@@ -67,7 +67,7 @@ func _at(id: String, p := "") -> bool:
 	if p != "" and G.place != p:
 		await g.go(p, g.story._door_of(p))
 		g.ui.black.color.a = 0.0
-	return g.place != null and g.norb != null
+	return g.place != null and g.norb != null and G.step_id == id # some steps are over by themselves, and there's nothing to try in those
 
 
 func _quiet(most: int) -> bool:
