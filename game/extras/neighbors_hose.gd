@@ -107,7 +107,7 @@ class Sunny extends Mini:
 			Sound.play("whoosh", -8.0, 1.3)
 
 	func _draw() -> void:
-		frame("FOUR SUNNY DAYS", "%s squirts his windshield. He'll wipe it as he goes past somebody. That's a WAVE." % Controls.key("use"))
+		frame("FOUR SUNNY DAYS", "%s squirts his windshield. Make him wipe it at somebody: that's a WAVE." % Controls.key("use"))
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 380))
 		draw_rect(r, Color("8accec"))

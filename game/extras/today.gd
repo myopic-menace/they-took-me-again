@@ -286,9 +286,9 @@ static func look(g: Game) -> void:
 
 static func cross(g: Game, i: int) -> void:
 	box().ok[i] = 1
-	Purse.earn(g, PAY)
-	if all_done(): g.ui.toast("That's the whole list", "There's supper on the kitchen table. Tonight it's %s." % (Supper.MENU[num("menu")][0] as String).to_lower(), UI.AMBER)
-	else: g.ui.toast("Crossed off: %d of 3" % done(), "%s  +$%d" % [words(list()[i]), PAY], Color("f0e2a0"))
+	Purse.earn(g, Treats.daily())
+	if all_done(): g.ui.toast("That's the whole list", "Supper's on the kitchen table: %s." % (Supper.MENU[num("menu")][0] as String).to_lower(), UI.AMBER)
+	else: g.ui.toast("Crossed off: %d of 3" % done(), "%s  +$%d" % [words(list()[i]), Treats.daily()], Color("f0e2a0"))
 	G.save()
 
 
@@ -518,7 +518,7 @@ static func robot(g: Game) -> void:
 			"daily": G.daily["done"] = Daily.done() + 1
 		look(g)
 		look(g)
-		if not all_done() or Purse.cash() != had + PAY: bad.call("%s should have been crossed off, and paid once" % id)
+		if not all_done() or Purse.cash() != had + Treats.daily(): bad.call("%s should have been crossed off, and paid once" % id)
 	await Supper.robot_(g)
 
 

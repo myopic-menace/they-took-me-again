@@ -237,7 +237,7 @@ static func read(s: Story, id: String) -> void:
 		G.save()
 		var n := found()
 		if n == 1:
-			s.g.ui.toast("Something to read", "There are %d of these, all over the place. Open the coat with %s, and there's a page for them." % [LIST.size(), Controls.key("bag")], UI.AMBER)
+			s.g.ui.toast("Something to read", "It's in the coat (%s), under Paper." % Controls.key("bag"), UI.AMBER)
 		elif n == LIST.size():
 			s.g.ui.toast("Read everything", "All %d. The library's asked for it BACK." % n, UI.AMBER)
 

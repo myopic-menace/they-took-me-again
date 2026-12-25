@@ -399,7 +399,7 @@ func _steps() -> Array:
 			var b := box()
 			b["open"] = true
 			b["day"] = {}
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It's always Saturday, in that field. And the tables are never the same.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. The tables are never the same.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},

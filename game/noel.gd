@@ -552,7 +552,7 @@ class Awake extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("STAY AWAKE", "%s when it ISN'T a sheep. Leave the sheep alone. They make it worse." % Controls.key("use"))
+		frame("STAY AWAKE", "%s when it ISN'T a sheep." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("141a30"))
 		for i in 30: draw_circle(r.position + Vector2(fmod(i * 173.0, 830) + 5, fmod(i * 67.0, 180) + 6), 1.5, Color(1, 1, 1, 0.5))

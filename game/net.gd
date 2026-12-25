@@ -1180,7 +1180,7 @@ class Bid extends Mini:
 			press()
 
 	func _draw() -> void:
-		frame("BIDBARN", "%s bids a dollar more. It takes half a second to get there. So does theirs." % Controls.key("use"))
+		frame("BIDBARN", "%s bids a dollar more. It takes half a second." % Controls.key("use"))
 		var l := area.position + Vector2(40, 66)
 		draw_rect(Rect2(l, Vector2(340, 250)), Color("e8ecf8"))
 		if o.id == "won_rock": Pic._oval(self, l + Vector2(170, 140), Vector2(80, 54), Color("8a8a8a")); Pic._oval(self, l + Vector2(140, 116), Vector2(40, 16), Color("5a8a3a"))

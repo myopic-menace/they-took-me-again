@@ -250,14 +250,59 @@ static func _furnish(p: Place) -> void:
 			p.put("pine" if pine else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
 
 
-## The names, for his map.
+## A road goes straight on through the old town, which put its own down.
+static func _roads(of: Dictionary) -> Array:
+	return _pieces(of).filter(func(q: Array) -> bool: return not (q[0] in ["m", "g"])) + (["m", "g"].map(func(k: String) -> Array: return [k, ROWS[k][1], mini(0, edge().position.x), edge().end.x]) if of == ROWS else [])
+
+
+## The names of the streets, along each of them: [x, z, words, whether it runs north to south]. Between the crossings, where there's room.
+static func names() -> Array:
+	var l: Array = []
+	for q: Array in _roads(ROWS):
+		for x in range(ceili((q[2] + 14) / 60.0) * 60 - 30, q[3] - 13, 60):
+			if x < q[2] + 13: continue
+			l.append([_between(x, _roads(LANES), q[1]), q[1] + 2.0, ROWS[q[0]][0], false])
+	for q: Array in _roads(LANES):
+		for z in range(ceili(q[2] / 56.0) * 56 + 26, q[3] - 8, 56): # halfway between two streets
+			l.append([q[1] + 2.0, float(z), LANES[q[0]][0], true])
+	return l
+
+
+## ...and once each, where they run off his map: the east end, or the south.
+static func ends() -> Array:
+	var l: Array = []
+	for q: Array in _roads(ROWS):
+		if q[3] == edge().end.x: l.append([q[3] + 4.0, q[1] + 2.0, ROWS[q[0]][0], false])
+	for k: String in LANES:
+		var all := _pieces(LANES).filter(func(q: Array) -> bool: return q[0] == k)
+		if not all.is_empty() and all.map(func(q: Array) -> int: return q[3]).max() > 200: l.append([LANES[k][1] + 2.0, edge().end.y + 4.0, LANES[k][0], true])
+	return l
+
+
+static func _between(x: float, lanes: Array, z: float) -> float:
+	for q: Array in lanes:
+		if z >= q[2] - 4 and z <= q[3] + 4 and absf(x - q[1] - 2.0) < 13.0: return q[1] + 2.0 + (13.0 if x >= q[1] + 2.0 else -13.0)
+	return x
+
+
+## Which street that's on. Everything faces south, so it's the next one down, or the lane he's standing in.
+static func on(x: float, z: float) -> String:
+	var best := ""
+	var least := 26.0
+	for q: Array in _roads(ROWS):
+		var far: float = q[1] - z
+		if x >= q[2] - 6 and x <= q[3] + 6 and far > -7.0 and far < least:
+			least = far
+			best = ROWS[q[0]][0]
+	if least > 3.0:
+		for q: Array in _roads(LANES):
+			if x > q[1] - 2.5 and x < q[1] + 6.5 and z >= q[2] and z <= q[3]: return LANES[q[0]][0]
+	return best
+
+
+## What's where, for his map. The streets are in names().
 static func notes() -> Array:
 	var l: Array = []
-	for q: Array in _pieces(LANES):
-		if q[3] - q[2] > 40: l.append([q[1] + 2, (q[2] + q[3]) / 2, LANES[q[0]][0]])
-	for q: Array in _pieces(ROWS):
-		for x in range(q[2] + 24, q[3] - 8, 66):
-			if not (q[0] in ["m", "g"] and x > 0 and x < 118): l.append([x, q[1] + 4, ROWS[q[0]][0]])
 	for k: String in GROUNDS:
 		var at: Vector2i = GROUNDS[k][0].get_center()
 		if out(k): l.append([at.x, at.y, GROUNDS[k][2]])
