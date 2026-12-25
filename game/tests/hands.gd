@@ -63,6 +63,7 @@ func jump(id: String) -> void:
 
 
 func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
 	process_mode = PROCESS_MODE_ALWAYS
 	var was := FileAccess.get_file_as_string(G.PATH) if FileAccess.file_exists(G.PATH) else ""
 	DirAccess.remove_absolute(G.PATH)
