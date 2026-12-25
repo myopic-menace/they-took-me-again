@@ -43,12 +43,17 @@ func _ready() -> void:
 			if g.story.now.has("horde"): continue
 			if not g.place.folk.has(who): continue
 			ears.heard.clear()
-			g.story._hello(who)
+			_talk(who)
 			w = 0
 			while w < 400 and (w < 3 or g.busy > 0):
 				await get_tree().process_frame
 				w += 1
 			if ears.heard.all(func(t: String) -> bool: return t == "..."): no.append(who)
-		if not no.is_empty(): print("MUTE %s in %s: %s" % [ids[i], G.place, no])
+		if not no.is_empty(): print("MUTE %s in %s, as %s: %s" % [ids[i], G.place, G.hero, no])
 	print("MUTED")
 	Game.leave()
+
+
+## The way the game does it: whoever has a file of their own is asked there first.
+func _talk(who: String) -> void:
+	if not (G.hero == "Norb" and await Extras.use(g.story, "@" + who)): await g.story._hello(who)

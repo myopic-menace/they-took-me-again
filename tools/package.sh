@@ -9,6 +9,8 @@ mkdir -p build
 rm -rf build/BasementFiles "build/BasementFiles-$VERSION-Linux.zip"
 mkdir -p build/BasementFiles
 godot --headless --path game --import
+godot --headless --path game -s res://tests/ahead.gd # the shapes that town is made of, to be made while he's on the title screen
+[ -s game/ahead.dat ]
 godot --headless --path game --export-release Linux ../build/BasementFiles/BasementFiles.x86_64
 [ -s build/BasementFiles/BasementFiles.x86_64 ]
 godot --headless --path game -s res://tests/licenses.gd -- "$PWD/build/BasementFiles/LICENSES.txt"
@@ -18,7 +20,7 @@ cp -r release/steam-art build/BasementFiles/steam-art
 chmod +x build/BasementFiles/BasementFiles.x86_64 build/BasementFiles/install-basement-files.sh
 (cd build && python3 - "BasementFiles-$VERSION-Linux.zip" <<'PY'
 import os, sys, zipfile
-with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for root, _, files in os.walk("BasementFiles"):
         for f in sorted(files):
             z.write(os.path.join(root, f))
