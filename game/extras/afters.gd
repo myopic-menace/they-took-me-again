@@ -6,6 +6,9 @@ extends RefCounted
 const WAIT := 150.0 # seconds since he closed it
 const REST := 100.0 # and since the last one he was told
 
+## The ones that end quietly. Never two of those running, if there's anybody with a silly one to tell first.
+const QUIET := ["smallstep", "record", "solder", "lasttender", "todd", "knock", "snooze", "highscore", "postcard", "star", "book", "metro", "geese", "lost", "aisle9"]
+
 ## By case: who, what they call out, and what's said. "till": the step after which it wouldn't make sense any more.
 ## One that goes on from another isn't named for a case: "of" is the cases it needs shut, and "then" the one that has to be told first.
 const CODA := {
@@ -69,7 +72,7 @@ const CODA := {
 	"wheel": {"who": "Skip", "call": "Car nine sent something down.", "talk": [["Skip", "There was a note in the basket. It's for you."], ["Norb", "What's it SAY?"], ["Skip", "\"Which one of us looks like they're winning?\""], ["Norb", "Which one of them WROTE it?"], ["Skip", "It's in two handwritings. They took turns."]]},
 	"smallstep": {"of": ["smallstep", "postcard"], "who": "Kevin", "call": "Excuse me. Did you deliver my card?", "talk": [["Kevin", "She's written back. Forty six years, and it got here in two days."], ["Norb", "What did she SAY?"], ["Kevin", "\"Put a coat on.\""], ["Norb", "It's the MOON, Kevin. There's no weather."], ["Kevin", "I know."], ["Kevin", "I've put it on."]]},
 	"metro": {"who": "Clarence", "call": "Good evening, sir. We've had a passenger.", "talk": [["Norb", "ANOTHER one? Who?"], ["Clarence", "The gentleman from beneath your basement, sir. He asked if there was a quiet car."], ["Norb", "There's only ONE car."], ["Clarence", "Quite so, sir."], ["Clarence", "I stopped humming."]]},
-	"record": {"who": "Mr. Moss", "call": "Plunkett. There's one I never got.", "talk": [["Mr. Moss", "\"Age seven. Who decided it was Monday?\" I've been through that whole library."], ["Norb", "I never got that one EITHER."], ["Mr. Moss", "Twenty six years, I've been looking."], ["Norb", "..."], ["Norb", "Do you want to look TOGETHER?"], ["Mr. Moss", "Bring a pencil."]]},
+	"record": {"who": "Mr. Moss", "call": "Plunkett. There's one I never got.", "talk": [["Mr. Moss", "\"Age seven. Who decided it was Monday?\" I've been through that whole library."], ["Norb", "I never got that one EITHER."], ["Mr. Moss", "Twenty seven years, I've been looking."], ["Norb", "..."], ["Norb", "Do you want to look TOGETHER?"], ["Mr. Moss", "Bring a pencil."]]},
 	"spook": {"who": "Gleeb", "call": "ROUND MAN. WE HAVE EXTENDED.", "talk": [["Gleeb", "ANOTHER WEEK. THE MANAGER SAID IT IS EXTRA."], ["Norb", "There isn't a MANAGER."], ["Gleeb", "HE WAS SHORT. HE HAD A MASK. HE TOOK IT IN CORN."], ["Norb", "...That's a RACCOON."], ["Gleeb", "HE CARRIED THE BAGS."]]},
 	"fedorajob": {"who": "Reginald", "call": "Sir. A moment. It's about the princess.", "talk": [["Reginald", "I've put a card in the window. \"A LADY'S HAT. ANYBODY MAY TRY IT.\""], ["Norb", "And how's it GOING?"], ["Reginald", "I sold one to a truck driver this morning, sir. Six foot four. He looked in the mirror for some time."], ["Norb", "What did he SAY?"], ["Reginald", "\"There she is,\" sir."]]},
 	"vote": {"who": "Sheriff Buckley", "call": "Son. The mayor's fixed the stoplight.", "talk": [["Norb", "HOW? He's a GOOSE."], ["Sheriff Buckley", "He stands in the middle, and he looks at you. When he's done looking, you can go."], ["Norb", "That's not a STOPLIGHT, Dale. That's a goose in the road."], ["Sheriff Buckley", "Nobody's run it yet, son."]]},
@@ -100,11 +103,16 @@ static func box() -> Dictionary: return Extras.box("afters")
 static func due(who: String) -> String:
 	if G.hero != "Norb" or G.special != "" or G.seconds < float(box().get("last", -REST)) + REST: return ""
 	for k: String in CODA:
-		var c: Dictionary = CODA[k]
-		if c.who != who or box().has("told_" + k) or not _shut(k): continue
-		if c.has("till") and G.did(c.till): continue
-		if G.seconds >= float(box().get("shut_" + k, INF)) + WAIT: return k
+		if CODA[k].who != who or not _ripe(k): continue
+		if k in QUIET and box().get("quiet", false) and CODA.keys().any(func(q: String) -> bool: return q not in QUIET and _ripe(q)): continue
+		return k
 	return ""
+
+
+static func _ripe(k: String) -> bool:
+	var c: Dictionary = CODA[k]
+	if box().has("told_" + k) or not _shut(k) or c.has("till") and G.did(c.till): return false
+	return G.seconds >= float(box().get("shut_" + k, INF)) + WAIT
 
 
 ## Everything it's about is over and done with, and it's still the way he remembers it.
@@ -123,6 +131,7 @@ static func hello(s: Story, who: String) -> bool:
 	if k == "": return false
 	box()["told_" + k] = 1
 	box()["last"] = G.seconds
+	box()["quiet"] = k in QUIET
 	await s._case_talk(CODA[k].talk)
 	return true
 

@@ -435,7 +435,7 @@ class Stroll extends Turns.Desk:
 		if not done:
 			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280, 10)), Color(0, 0, 0, 0.35))
 			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280 * clampf(together / EACH, 0.0, 1.0), 10)), UI.GREEN)
-		if said != "": block(Rect2(r.position + Vector2(24, 318), Vector2(800, 50)), said, 25, PAPER if good else UI.AMBER, Kit.hand, true)
+		if said != "": speaks(436)
 
 
 # ================================================================ after him

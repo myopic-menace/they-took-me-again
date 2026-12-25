@@ -386,6 +386,7 @@ const TOWN := [
 			{"at": "@Dot", "hint": "The number's for the Pump & Pantry. Ask Dot how long she's been looking for me.", "talk": [["Norb", "I'm here, Dot. You can stop looking. I've been FOUND."], ["Dot", "That's nice, hon. Who lost you?"], ["Norb", "YOU did! You put me on the MILK!"], ["Dot", "...Oh! I was on the yearbook committee. We ran a notice. Gus did the printing, at the dairy."]]},
 			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You printed my face on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes around the back."]]}],
 		"at": "n_milk", "place": "school", "hint": "Short carton. It goes around the BACK. Turn it over.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT...\" Okay. Around the back. Slowly."]],
+		"doubt": {"mini": "turns:carton", "then": [["Norb", "It isn't \"Norbert Plunkett\". It's \"Norbert Plunkett'S\". So it was never ME that was missing. It was something of MINE."]]},
 		"q": ["\"...REWARD OFFERED.\"", "\"...PHOTO. PLEASE BRING ONE IN.\"", "\"...LAST SEEN IN A BASEMENT.\""], "right": 1,
 		"wrong": ["No. There's no reward. That STINGS, actually.", "", "No. That's just TRUE. That's not NEWS."],
 		"after": [["Norb", "\"MISSING: NORBERT PLUNKETT'S PHOTO. PLEASE BRING ONE IN. WE'D LIKE HIM IN THE BOOK.\""], ["Norb", "..."], ["Norb", "They wanted me in the BOOK."], ["Norb", "They put it on eleven thousand cartons. And I don't DRINK milk. I told everybody why. For an HOUR."], ["Norb", "I've got one here. It's from the graduation. Mom gave me a dozen copies."], ["Norb", "There. Page nineteen. \"NORBERT PLUNKETT. PICTURED.\""]],
@@ -574,6 +575,7 @@ const TOWN := [
 		"wrong": ["Up THERE? With that SKY? It's not up to code.", "We've got gnomes, dear. OURS are level.", ""],
 		"after": [["Marjorie", "Forty years, we've lived under your gardens. Do you know what's on my ceiling? YOUR HYDRANGEA."], ["Norb", "I don't garden. I've never touched a plant. I've been touched BY one."], ["Marjorie", "There's a carrot in my HALL, Mr. Plunkett. It's six feet long. It's got a DOORMAT on it now. We've had to be NICE to it."],
 			["Norb", "Why don't you just come up and ASK?"], ["Marjorie", "We don't like to make a fuss."], ["Norb", "You've fined me seventy times!"], ["Marjorie", "Yes. QUIETLY."], ["Norb", "..."], ["Norb", "I'll talk to Mrs. Hendershot about the carrot."], ["Marjorie", "Would you? She frightens me."], ["Norb", "She frightens EVERYBODY, Marjorie."]],
+		"encore": {"mini": "turns:hoa", "then": [["Marjorie", "There's a hole in my ceiling now, Mr. Plunkett."], ["Norb", "I'm sorry. I can FILL it."], ["Marjorie", "Don't you dare. There's a star in it."], ["Marjorie", "...I'll have to fine it, of course."]]},
 		"truth": "There's a street under our street, and they've been fining us for moss since 1983. They just want somebody to trim the roots.", "end": "There's a new fine on my mat. It's for minus one dollar. In the box for the reason, she's put \"THANK YOU.\""},
 
 	{"id": "lost", "from": 7, "title": "Lost And Found", "lead": "Things I've lost: six umbrellas, a retainer, and most of 2003. They didn't stop EXISTING. They went SOMEWHERE.",
@@ -659,7 +661,7 @@ const TOWN := [
 		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's behind the register.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
 		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
 		"wrong": ["I dust them once a week. It's in the job. But I didn't fake them.", "", "...There WAS a duck. That's another story."],
-		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"WAIT\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
+		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"HEY\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
 		"truth": "The landing was real. So were the slippers. Kevin wasn't saying goodbye.", "end": "There's a dial on the wall, by Kevin's register. DAY. NIGHT. PARTY. There's a sticky note on PARTY. \"CLOSE EARLY. N.P.\""},
 
 	{"id": "socks", "from": 7, "title": "Big Sock", "lead": "One sock from every pair, on every planet. That's not carelessness. That's an INDUSTRY.",
@@ -816,6 +818,7 @@ const TOWN := [
 		"q": ["\"You KNOW CrunchDaddy!\"", "\"You're scared of chicken!\"", "\"You ARE CrunchDaddy!\""], "right": 2,
 		"wrong": ["I... yeah. He's a friend. He's a really good writer. Everybody says.", "I'm not SCARED of it, bro. That's the whole problem.", ""],
 		"after": [["Brad", "Keep it DOWN! I'm sponsored by a LETTUCE company!"], ["Norb", "\"And then... thunder.\" You wrote THAT?"], ["Brad", "It just comes OUT, man. I take one bite, and I'm, like... Shakespeare."], ["Norb", "It's the best thing I've ever read."], ["Brad", "...For real?"], ["Norb", "I've got it on my WALL, Brad. I hated you SO much."], ["Brad", "Bro. You're TruthHound? You wrote \"Golden. Brave. Slightly to the left of perfect\"?"], ["Norb", "You READ that?"], ["Brad", "I've got it on my MIRROR."]],
+		"encore": {"mini": "turns:crunch", "then": [["Brad", "That's the best thing either of us has ever done."], ["Norb", "We could send it to a MAGAZINE."], ["Brad", "Bro. We could send it to my MOM."]]},
 		"truth": "CrunchDaddy's Brad. He debunks everything, except a tender.", "end": "He's drafted his next one. \"Tender 406. Ate it with a friend. Tender: three stars.\" He's crossed out the three."},
 
 	{"id": "knows", "from": 4, "title": "The Website That Knows", "lead": "There's a website. It says what I'm doing. Not what I DID. What I'm DOING. It's called \"IsNorbertUp\". It just said \"YES. HE'S READING THIS.\"",

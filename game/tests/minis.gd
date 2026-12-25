@@ -112,6 +112,14 @@ func _ready() -> void:
 			elif m is FairGames.Scream: m._go(true); m.step(0.8)
 			elif m is FairGames.Stroll:
 				for i in 420: m.auto(); m.step(0.02)
+			elif m is HomeMade.Duet: m.auto(); m.step(2.0); m.auto()
+			elif m is HomeMade.Carton:
+				m.turn(1)
+				for i in 24: m.step(0.05)
+			elif m is HomeMade.Pull:
+				for i in 420:
+					m.auto()
+					if m.up < 5: m.step(0.05)
 			elif m is FairGames.Loop:
 				for i in 260:
 					m.hold = m.went < 1300.0

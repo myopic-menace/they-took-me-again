@@ -162,9 +162,9 @@ const SETS := {
 			["I haven't been lonely. I've had the game.", -1, "There's two cups in there. One's for whoever finds him."]],
 		"no": ["SHH. He'll hear you unfolding it.", "That's a trick. That's what a TRICK looks like.", "I can't read that from here. I'm not leaning OUT."]},
 	"socks": {"kind": "pairs", "title": "WHO'S GOT THE OTHER ONE?", "ask": "I know feet. I've had to. So who's walking around with the RIGHT ones?",
-		"left": ["Tan. Ironed. There's a tiny gold star on the ankle.", "Flour in the heel. A bit of pie crust in the toe.", "Knee high. Very straight. There's a DUE DATE on it.", "It says \"NO DAYS OFF\". It looks exhausted.", "Somebody's written LEFT on it. And FOOT. And an arrow."],
+		"left": ["Tan. Ironed. There's cherry pie on it.", "White, or it used to be. There's cherry pie on this one TOO.", "Gray. Ironed. Somebody's sewn a NUMBER in it. It's got a decimal point.", "It says \"NO DAYS OFF\". It looks exhausted.", "Somebody's written LEFT on it. And FOOT. And an arrow."],
 		"right": ["Sheriff Buckley", "Wanda", "Ms. Quill", "Brad", "Regular Steve"],
-		"yes": ["He reported it missing, in 2004. He wrote \"FOUL PLAY\".", "She's worn one green one ever since. I thought it was a STATEMENT.", "It's fourteen years overdue. She'll never forgive it.", "He tells people he only NEEDS the one.", "He's hung the other one on his door. I think he thought it was a FLAG."],
+		"yes": ["He reported it missing, in 2004. He wrote \"FOUL PLAY\".", "She's worn one green one ever since. I thought it was a STATEMENT.", "She's got her socks in order. There's a gap at 646.4. She'll never forgive it.", "He tells people he only NEEDS the one.", "He's hung the other one on his door. I think he thought it was a FLAG."],
 		"last": "Forty thousand of them, and somebody's darned every HOLE."},
 	"record": {"kind": "pairs", "title": "WHO DID I ASK?", "ask": "There's no names on these. Just the question. Who'd I go and BOTHER?",
 		"left": ["Age seven. How does the gravy get INSIDE?", "Age eight. What's the siren saying, and is it all right?", "Age ten. Where does a book go, when nobody's reading it?", "Age eleven. Do the crows know it isn't a man?", "Age twelve. Can I be picked up later? I'm not done."],
@@ -190,6 +190,18 @@ const SETS := {
 		"lace": "My shoelace has come undone. I've got to STOP. In the open. By a MAILBOX.",
 		"still": ["Hold on. Nobody ever just misses the STATUE.", "There's somebody behind me. I can hear a RAINCOAT.", "Don't run. Don't run. My legs have already STARTED."],
 		"bolt": "I ran. I'm sorry. It's a REFLEX.", "last": "\"Excuse me,\" said somebody. Very politely. From behind."},
+	"crunch": {"kind": "duet", "title": "TENDER 405", "who": "Brad", "head": "TENDER 405. THE GREASY COMET.", "signed": "CrunchDaddy, with TruthHound_88", "ask": "One tender. Two pens. He says I can start.",
+		"lines": [["It came out of the basket", ["like a sunrise, but salty.", "\"Salty SUNRISE. Bro.\""], ["without an appointment.", "\"It just showed UP. That's so real.\""], ["and it looked right at me.", "\"They DO that? I thought it was only me!\""]],
+			["The crust was", ["loud.", "\"One word. ONE WORD. I've got chills.\""], ["a small, brave roof.", "\"What's it keeping OUT, man? What's it keeping out?\""], ["a door, in a dream I had once.", "\"I've been through that door. It was a push.\""]],
+			["I thought about", ["everybody I've ever blocked.", "\"...I'm going to go unblock some people.\""], ["the chicken. Then I stopped.", "\"Good call. You don't go in there.\""], ["lettuce, and I laughed.", "\"They're going to drop me, bro. Keep it IN.\""]],
+			["And then,", ["thunder.", "\"You're using my THUNDER? ...Yeah. Okay. Yeah.\""], ["it was gone, and I was taller.", "\"I need a second. I'm going to look at the parking lot.\""], ["somebody asked if I was finished.", "\"And the answer's no, bro. The answer's always NO.\""]]]},
+	"carton": {"kind": "carton", "title": "AROUND THE BACK", "ask": "\"Short carton. It goes around the back.\" Okay. Slowly.", "sticker": 1, "price": "29 CENTS",
+		"sides": [["MISSING. NORBERT PLUNKETT", "CALL 555-0147", "That's where it stops. That's where EVERYBODY stopped.", "hat"], ["'S", "", "There's an S. \"Norbert Plunkett'S.\" And then a price sticker, right on TOP of it."],
+			["ONE COW'S BEST", "SHE WAS ASKED NICELY", "That's not the notice. That's just manners."], ["CONTAINS: MILK", "SHAKE IT IF YOU WANT TO", "Sixteen years, I've warned people about this milk. That's all it SAYS."]]},
+	"hoa": {"kind": "pull", "title": "SIX FEET OF CARROT", "ask": "Midnight. Ida's flower bed. Marjorie's underneath, with a broom. Three knocks. I pull on THREE.",
+		"ups": ["That's a foot. It's a perfectly normal carrot, so far.", "Two feet. It's got SHOULDERS.", "Three. It's as big as a dog now. I've started calling it \"sir\".", "Four. There's a coat hook on it. There's a COAT.", "Five. I've lost a shoe. I don't want to know where it WENT.", "It's OUT! And it's brought the DOORMAT!"],
+		"miss": ["Too soon. I pulled a leaf off. It was a nice leaf.", "There was a cough from under the lawn. It was a very POLITE cough.", "I said three. She said three. My ARMS said two."],
+		"late": "That was three. I was listening to it. I forgot I was IN it."},
 }
 
 
@@ -203,6 +215,9 @@ static func play(which: String) -> Mini:
 		"pairs": return Pairs.new(o)
 		"ride": return FairGames.Ride.new(o)
 		"scream": return FairGames.Scream.new(o)
+		"duet": return HomeMade.Duet.new(o)
+		"carton": return HomeMade.Carton.new(o)
+		"pull": return HomeMade.Pull.new(o)
 		"loop": return FairGames.Loop.new(o)
 		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
