@@ -11,7 +11,7 @@ const LOOKS := {
 	"b_juke": "It only plays one song. Everybody's pretending they've got a favorite.",
 	"b_arcade": "Gnome Invaders. I'm not allowed on it anymore. I made a man CRY.",
 	"b_score": "I don't look at it, hon. It's rude to look.",
-	"b_phone": "I ought to ring my sister. She'll want to know about my knees.",
+	"b_phone": "I ought to call my sister. She'll want to know about my knees.",
 	"b_rights": "All rights. Not one left. It's like a very sad army.",
 	"b_lost": "Lost property. Eleven left mittens and somebody's uncle.",
 	"b_door13": "\"STAFF ONLY.\" There's a draft. And it hums. Somebody wants to put a towel along that.",
@@ -22,7 +22,7 @@ const LOOKS := {
 	"duck": "Well, he's happy in his work.",
 	"cone": "\"EARTH ROYALTY.\" I won't say anything.",
 	"scream": "\"Please do not scream at staff.\" I should think NOT.",
-	"waitbench": "It's warm. Somebody's been sat here worrying.",
+	"waitbench": "It's warm. Somebody's been sitting here worrying.",
 	"magazines": "All two years old. I've read that one. He does it.",
 	"alienplant": "You want a bigger pot, don't you? Yes, you do.",
 	"cow47": "Hello, love. Are they feeding you?",
@@ -45,7 +45,7 @@ const LOOKS := {
 	"snackstall": "Gravel. In a cone. Well, there's a jar of pickles in the car.",
 	"giftshop": "Little houses, in snow. I'll take one. Do you take Diners Club?",
 	"shoestall": "Left shoes. So THAT'S... oh, Dale's going to be livid.",
-	"museumcar": "That's my CAR. They've put a rope round it. It still needs an oil change.",
+	"museumcar": "That's my CAR. They've put a rope around it. It still needs an oil change.",
 	"glornacouch": "She's kept the plastic on. I like her.",
 	"glornatv": "It's Dr. Lance! He's just about to lose his memory. I won't say a word.",
 	"glornafridge": "One meatloaf. No crust on it. We'll have to have a TALK.",
@@ -405,7 +405,7 @@ func steps() -> Array:
 			var i := await g.ask(["\"Do you want a mint?\"", "\"You'd better show me this table.\"", "(Take her hand. One of them.)"])
 			await say("Barb", ["Do you want a mint?", "You'd better show me this table.", "Come here, love. Come here."][i])
 			await say("Glorna", ["...I would LOVE a mint.", "It's four light years. ...It's downhill.", "...That's not a hand. But thank you. That's very kind."][i])
-			await say("Glorna", "VLEEM! WAKE UP! Take us HOME! And turn that map ROUND!")
+			await say("Glorna", "VLEEM! WAKE UP! Take us HOME! And turn that map AROUND!")
 			g.hush()
 			await g.ui.fade(1.0, 0.8)
 			g.cam_back()
@@ -510,7 +510,7 @@ func steps() -> Array:
 			await say("Glorna", "It's a door, Barb. It's open. It's only four light years. And it's downhill.")
 			g.hush()
 			var goes := 0
-			while goes < 3 and await g.play(Mini.Timing.new({"title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Round Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
+			while goes < 3 and await g.play(Mini.Timing.new({"title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Around Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
 				goes += 1
 				if goes < 3: g.bark("It's come back. It's got FROST on it. Again.")
 				await g.wait(1.2)

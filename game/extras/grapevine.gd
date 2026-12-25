@@ -40,7 +40,7 @@ const WAY := [
 	["the diner", [15.4, 61.6], "It had a TENDER in it. It was the shape of a dinosaur.", "I didn't find the diner. I found a bench. I ate the map."],
 	["the library", [70.4, 33.0], "It was very quiet. I bought a sandwich. No, I didn't. That was a book.", "I never found the library. I found a man with a leaf blower. He was VERY loud."],
 	["the Sheriff's", [80.4, 33.6], "I wanted a photo of the cells. I've seen the cells. I've seen them from the INSIDE.", "I never found the Sheriff. He found me."],
-	["the town square", [96.5, 33.5], "It isn't square. I've written to somebody.", "I never found the square. I went round a triangle for an hour."],
+	["the town square", [96.5, 33.5], "It isn't square. I've written to somebody.", "I never found the square. I went around a triangle for an hour."],
 	["the bus stop", [60.4, 65.7], "I found the stop! I didn't get on. I'm having such a nice time.", "I missed it. It was going to the airport. My FAMILY'S at the airport."],
 	["Circuit Barn", [110.0, 31.5], "I bought an adapter. It's for a plug they don't have. ANYWHERE.", "I found a barn. There was a cow in it. She didn't stock batteries."],
 ]
@@ -197,7 +197,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 				g.bark(["He shook my hand. He said, \"Same time next week.\" I said, \"What's it in AID of?\" He CRIED.", "Somebody's joined on behind me. I'm the MIDDLE. I've never been the middle.", "There's a man with a cake. He doesn't know why, either.", "We passed the Sheriff's. He took his hat off. For US.", "I've been made Grand Marshal. There's a SASH. I'm not allowed to keep the sash."][mini(n - 1, 4)])
 				return Trouble.won(g, "", "He marched", "There'll be %d of them, next time." % (1 + mini(n, 6)))
 			if lead.position.x < 3.0 or lead.position.x > ev.end or ev.t > ev.limit:
-				Trouble.missed(g, "There was a parade. It was over before I'd found my flag." if num("parade") == 0 else "The parade came by again. It's getting so you can't cross the road.", "It's gone round the corner. I can still hear it. It's one man, HUMMING." if ev.with <= 0.0 else "They've gone on ahead. I had a STITCH.")
+				Trouble.missed(g, "There was a parade. It was over before I'd found my flag." if num("parade") == 0 else "The parade came by again. It's getting so you can't cross the road.", "It's gone around the corner. I can still hear it. It's one man, HUMMING." if ev.with <= 0.0 else "They've gone on ahead. I had a STITCH.")
 		"balloon":
 			var n: Node3D = ev.n
 			ev.wind += dt * sin(ev.t * 0.6) * 0.7

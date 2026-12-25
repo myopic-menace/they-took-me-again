@@ -157,7 +157,7 @@ static func medal(id: String) -> bool: return id == "sd_three" and done() >= 3
 
 static func left() -> Array:
 	if not Pace.open("sides") or _sorted().is_empty(): return []
-	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk about.", "Have a look around town, on the way to somewhere else."]]
+	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk around.", "Have a look around town, on the way to somewhere else."]]
 
 
 # ================================================================ for the missions

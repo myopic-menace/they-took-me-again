@@ -400,7 +400,7 @@ class Crayon extends Pages:
 class Log extends Pages:
 	## Thirty years, at a page every so often. A different hand for every night.
 	const P := [
-		["OCTOBER, 1994", [["There's a boy at the Plunketts' who sits up at the window. His dad's gone out, and he's not back.", "2a3a6a"], ["We can't fix that. But somebody can always be up when he's up.", "2a3a6a"], ["One night each. Barb needn't know. DALE B.", "2a3a6a"]]],
+		["OCTOBER, 1994", [["There's a boy at the Plunketts' who sits up at the window. His dad's gone out, and he's not back.", "2a3a6a"], ["We can't fix that. But somebody can always be up when he's up.", "2a3a6a"], ["One night each. Barb doesn't need to know. DALE B.", "2a3a6a"]]],
 		["1999", [["TUE. He's built something on the lawn. It fell over. He built it again. A PETERSON", "4a6a4a"], ["TUE. Same. A PETERSON (THE OTHER ONE)", "4a6a4a"], ["WED. He has read until four. I approve. Q.", "6a3a7a"], ["THU. He petted Duchess. He's a good boy. So's she.", "b84a7a"]]],
 		["2007", [["MON. He's singing. I think it's singing. Nobody's in danger. DALE", "2a3a6a"], ["WED. It's raining, and he's out with a coat hanger. I've left an umbrella on the step. Q.", "6a3a7a"], ["THU. He thinks the umbrella is a warning. He's put it in a bag.", "b84a7a"]]],
 		["2016", [["FRI. saw him! can't stop! light on! all g", "c8683a"], ["SAT. He told my son the sky's painted. My son's never been so happy.", "a84a4a"], ["MON. Light off. Light on. Light off. He's dropped something. Light on. DALE", "2a3a6a"]]],

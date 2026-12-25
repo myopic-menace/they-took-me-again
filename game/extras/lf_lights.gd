@@ -16,7 +16,7 @@ const FACTS := [["night", "A lit window means somebody's in. A DARK one means so
 
 static func open(id: String) -> bool:
 	var key := id.get_slice("_", 1)
-	if id.begins_with("sh_"): return Shops.all().has(key) and Shops.open(key)
+	if id.begins_with("sh_"): return key in Shops.inside() and Shops.open(key)
 	if id.begins_with("et_") and Eats.all().has(key): return Eats.open(key)
 	var late := absi(hash(id)) % 10 / 10.0
 	var q: Array = IN.get(id, [7.0, 20.2 + late * 2.0])
