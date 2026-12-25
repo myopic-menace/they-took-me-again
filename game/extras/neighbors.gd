@@ -75,6 +75,11 @@ static func at(id: String) -> int:
 	return int(box().get(id, 0))
 
 
+## What people say in the story that stops being so, once one of these has got this far: {which: [how far, a bit of the line]}
+const STALE := {"hedge": [3, "five foot four on your side"], "soup": [1, "been tomato since 1996"]}
+static func stale(line: String) -> bool: return STALE.keys().any(func(k: String) -> bool: return at(k) >= STALE[k][0] and STALE[k][1] in line)
+
+
 static func over(id: String) -> bool:
 	return at(id) >= TALES[id].parts.size()
 
@@ -259,6 +264,8 @@ static func robot(g: Game) -> void:
 	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
 	if not Medals.earned("around"): push_error("ROBOT FAILED: no medal for the three that go in a circle")
 	if not Medals.earned("crossed"): push_error("ROBOT FAILED: no medal for the three that never happened")
+	for k: String in STALE: # and each of those is still a line of somebody's
+		if not str(Story.CHATS).contains(STALE[k][1]): push_error("ROBOT FAILED: nobody says that any more: " + STALE[k][1])
 	if not Medals.earned("barrow"): push_error("ROBOT FAILED: no medal for the wheelbarrow")
 	if not Medals.earned("kept"): push_error("ROBOT FAILED: no medal for the three that somebody kept going")
 	if not Medals.earned("block"): push_error("ROBOT FAILED: no medal for all ten")
