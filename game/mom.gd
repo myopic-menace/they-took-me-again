@@ -248,7 +248,7 @@ func steps() -> Array:
 			if G.did("b_wanda"):
 				g.bark("She's stretching. You leave her to it.")
 				return
-			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own TOWEL."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's nine points off God."],
+			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own TOWEL."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's ten points off God."],
 				["Barb", "And how's the pie coming, hon?"], ["Wanda, 1989", "I put gravy in it. By mistake."], ["Barb", "..."], ["Barb", "Write that DOWN."]])
 			s.done("b_wanda"),
 		"@Ida, 1989": func() -> void:

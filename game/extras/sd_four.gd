@@ -169,7 +169,7 @@ static func _kick(s: Story) -> void:
 	g.lock()
 	if not has("told"):
 		await g.talk([["Norb", "Hold out your hand."], [DELMAR, "What's this?"], [DELMAR, "..."], [DELMAR, "That's my name."], ["Norb", "It was two steps past the post. Scoreboard end. You went the RIGHT WAY." + (" The referee heard you, and the scoreboard heard you, and the cheerleader heard you say \"excuse me\"." if count() == HEARD.size() else " I just KNEW. It's what I'd have done, in fog.")],
-			[DELMAR, "..."], [DELMAR, "Give me a second. I've got one left."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Fifty-some years. I'd started to think I made it up."],
+			[DELMAR, "..."], [DELMAR, "Give me a second. I've got one left."], ["Norb", "There's no WIND. ...Yes. It's very windy."], [DELMAR, "Forty-six years. I'd started to think I made it up."],
 			["Norb", "So that's six. You're down sixty-one to SIX."], [DELMAR, "Well. You get a kick, after."], ["Norb", "You get a WHAT?"], [DELMAR, "After a touchdown. You get to kick it. It's one more point."], ["Norb", "...Have you still got the BALL?"], [DELMAR, "What do you think I'm sitting on?"]])
 		sub()["told"] = true
 		G.save()
