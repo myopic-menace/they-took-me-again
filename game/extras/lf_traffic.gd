@@ -16,7 +16,7 @@ const KINDS := [["car", 9], ["lf_pickup", 3], ["lf_van", 2]]
 const PAINT := ["7a3b38", "4a6a7a", "8a7a5a", "5a6a4a", "c8a84a", "6a5a7a", "a8a498", "3e4a5e", "b8b4a8", "8a5a3a", "5a7a78"]
 const SHY := ["He waved me across. I waved him across. We were there a WHILE.", "It STOPPED for me. They only do that if they know who you ARE.", "He's not honking at me. He's honking at the SITUATION.", "Pedestrians have the right of way. I've got it on a CARD.", "I looked both ways. Then I looked UP. Nobody ever looks up."]
 const FACTS := ["The yellow lines aren't yellow. They're \"federal yellow\". There's a NUMBER for it.", "The first speeding ticket was for eight miles an hour. The policeman was on a BICYCLE.", "There were stop signs before there was anybody to stop. They were YELLOW, till 1954. Then something happened. In 1954.",
-	"A car is ninety five percent parked. That's not driving. That's FURNITURE.", "The left lane was invented by a woman in California. She'd met a truck."]
+	"A car spends ninety five percent of its life parked. So it's mostly a CLOSET, with a radio.", "The left lane was invented by a woman in California. She'd met a truck."]
 
 static var _next := 1.0
 static var _own := {} # crossing: the car that has it

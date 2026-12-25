@@ -11,34 +11,34 @@ extends RefCounted
 const PLACES := {"bk_woods": {"door": "in", "out": "bk_out", "zoom": 13.0, "cases": true}}
 const NEWS := {"back": {"when": ["trust", 3], "in": "pudding", "thing": "bk_way", "say": ["There's a gap in the trees", "At the top of Spoon Lane, by the library. It's not on the map."], "c": "9ad07a"}}
 const HATS := [["blazefedora", "Blaze Fedora", "It's what you wear in the woods, so nobody takes you for a deer. The DEER gave it to me.", "won"]]
-const MEDALS := {"bk_all": ["Off My Own Map", "Thirteen things. All behind my HOUSE. I've been facing the wrong WAY.", "Find everything there is to find behind Maple Street."],
+const MEDALS := {"bk_all": ["Off My Own Map", "Thirteen things. All behind my house. I've been facing the wrong way.", "Find everything there is to find behind Maple Street."],
 	"bk_toys": ["Collect All Six", "I've got the set. I'm not going to PLAY with them. ...I'm going to play with them.", "Get all six toys from the second window."],
-	"bk_deer": ["Pedestrian Of The Year", "I waited. There was no CAR. There was no ROAD. I waited.", "Cross with the deer ten times, on green."]}
+	"bk_deer": ["Pedestrian Of The Year", "I waited. There was no car. There was no road. I waited.", "Cross with the deer ten times, on green."]}
 const FACTS := [
 	"Every deer in this county knows what a red light means. I've SEEN it. Ask a deer.",
-	"A map's only a drawing of where somebody's BEEN. So most of the world's a rumor.",
-	["bk_woods", "Moss grows on the north side of a tree. That's where it does its FILING."],
-	["bk_woods", "A tree makes about half a million leaves. It drops them all. It learns NOTHING."],
-	["bk_woods", "Sound carries in the woods. So do raccoons. They carry it OFF."],
-	["bk_woods", "Trees talk to each other through the roots. It's the only network I'd TRUST."],
-	["alone", "The first drive-through had a rope on a bell. Now it's a box. We've lost the BELL."],
+	"A map's only a drawing of where somebody's been. So most of the world's a rumor.",
+	["bk_woods", "Moss grows on the north side of a tree. That's where it does its filing."],
+	["bk_woods", "A tree makes about half a million leaves. It drops them all. It learns nothing."],
+	["bk_woods", "Sound carries in the woods. So do raccoons. They carry it off."],
+	["bk_woods", "Trees talk to each other through the roots. It's the only network I'd trust."],
+	["alone", "The first drive-through had a rope on a bell. Now it's a box. We've lost the bell."],
 ]
 
 ## What there is to find: [id, x, z, from how far, what he writes on the map, what the notice says, a rubbed out line about it]
 const SIGHTS := [
-	["parks", 69.6, 55.6, 7.0, "Parks sign (LIES)", "There's a parks department. There's a PARK.", ""],
-	["light", 54.5, 58.0, 9.5, "Traffic light. For DEER", "There's a line of deer at it. It's red. They're WAITING.", "WEST: \"MIND THE LIGHT\""],
-	["room", 36.0, 60.0, 8.0, "Living room. No house", "There's a lamp on. There's a show on. There isn't a HOUSE.", "WEST, PAST THE LIGHT: \"MAKE YOURSELF AT HOME\""],
-	["menu", 76.0, 35.4, 8.0, "Drive-through. No drive", "I'm out of the woods. No. No, I'm not. They've got a MENU.", "NORTH: \"FOOD\""],
+	["parks", 69.6, 55.6, 7.0, "Parks sign (LIES)", "There's a parks department. There's a park.", ""],
+	["light", 54.5, 58.0, 9.5, "Traffic light. For deer", "There's a line of deer at it. It's red. They're waiting.", "WEST: \"MIND THE LIGHT\""],
+	["room", 36.0, 60.0, 8.0, "Living room. No house", "There's a lamp on. There's a show on. There isn't a house.", "WEST, PAST THE LIGHT: \"MAKE YOURSELF AT HOME\""],
+	["menu", 76.0, 35.4, 8.0, "Drive-through. No drive", "I'm out of the woods. No. No, I'm not. They've got a menu.", "NORTH: \"FOOD\""],
 	["window", 95.4, 54.0, 6.5, "The SECOND window", "There isn't a first one. I've looked for a first one.", "EAST OF THE FOOD: \"PLEASE PULL FORWARD\""],
 	["box", 92.0, 18.4, 5.5, "A mailbox. It's HIDDEN", "Somebody gets mail out here. Or somebody SENDS it.", "NORTH EAST: \"YOU'LL HAVE TO LOOK FOR IT\""],
 	["toll", 60.6, 19.0, 8.0, "TOLL. $1", "It's a bridge. It wants a dollar. There's nobody IN it.", "NORTH: \"BRIDGE. HAVE YOUR DOLLAR READY\""],
-	["truck", 23.4, 39.4, 17.5, "ICE CREAM???", "Its lights are on. There's no road in. There's no road OUT.", "OVER THE CREEK: \"ONE LEFT\""],
-	["soda", 40.0, 13.8, 7.0, "Soda. Plugged into a TREE", "It's cold. It's humming. The cord goes into a TREE.", "NORTH WEST: \"COLD DRINKS\""],
-	["car", 13.4, 13.4, 8.0, "Parked since 1974", "There's a tree growing up through it. There's a ticket for THAT.", "THE FAR CORNER: \"NO PARKING\""],
-	["lawn", 47.6, 33.0, 5.0, "Lifeguard (on break)", "Somebody's watching the creek. In SHIFTS.", "BY THE WATER: \"NO DIVING\""],
-	["hydrant", 58.2, 76.8, 5.0, "Fire hydrant. For NOBODY", "The street's gone. It stayed. That's LOYALTY.", "SOUTH OF THE LIGHT: \"DOGS WELCOME\""],
-	["gate", 8.0, 82.6, 6.0, "MY SHED. The BACK of it", "That's my shed. That's the back of my own SHED.", "THE SOUTH WEST: \"PRIVATE. NORBERT'S\""],
+	["truck", 23.4, 39.4, 17.5, "ICE CREAM???", "Its lights are on. There's no road in. There's no road out.", "OVER THE CREEK: \"ONE LEFT\""],
+	["soda", 40.0, 13.8, 7.0, "Soda. Plugged into a tree", "It's cold. It's humming. The cord goes into a tree.", "NORTH WEST: \"COLD DRINKS\""],
+	["car", 13.4, 13.4, 8.0, "Parked since 1974", "There's a tree growing up through it. There's a ticket for that.", "THE FAR CORNER: \"NO PARKING\""],
+	["lawn", 47.6, 33.0, 5.0, "Lifeguard (on break)", "Somebody's watching the creek. In shifts.", "BY THE WATER: \"NO DIVING\""],
+	["hydrant", 58.2, 76.8, 5.0, "Fire hydrant. For NOBODY", "The street's gone. It stayed. That's loyalty.", "SOUTH OF THE LIGHT: \"DOGS WELCOME\""],
+	["gate", 8.0, 82.6, 6.0, "MY SHED. The BACK of it", "That's my shed. That's the back of my own shed.", "THE SOUTH WEST: \"PRIVATE. NORBERT'S\""],
 ]
 const CELL := 3.0
 const STOPS := [16.0, 2.0, 11.0] # how long it's red, then amber, then green
@@ -184,9 +184,9 @@ static func use(s: Story, id: String) -> bool:
 		"bk_way", "bk_gate2":
 			if id == "bk_gate2" and num("gate") == 0:
 				Sound.play("locked")
-				g.bark(["There's a gate behind my SHED. It's bolted. It's bolted on the OTHER side.", "I've lived here thirty four years. I've never bolted it. So who's bolted ME?", "It opens from the back. So I've got to get to the back of my own BACK."][n % 3])
+				g.bark(["There's a gate behind my shed. It's bolted. It's bolted on the OTHER side.", "I've lived here thirty four years. I've never bolted it. So who's bolted me?", "It opens from the back. So I've got to get to the back of my own back."][n % 3])
 				put("n_" + id, n + 1)
-			elif not s.cases_open(): g.bark("Not NOW. I'm in the middle of something. It's trees. Trees are PATIENT.")
+			elif not s.cases_open(): g.bark("Not now. I'm in the middle of something. It's trees. Trees are patient.")
 			else: await _in(s, "in" if id == "bk_way" else "gate")
 		"bk_out":
 			g.get_place("pudding").spots["bk_way"] = Vector3(55.5, 0, 23.8)
@@ -196,7 +196,7 @@ static func use(s: Story, id: String) -> bool:
 				put("gate", 1)
 				Sound.play("clunk")
 				people(g.place)
-				await g.talk([["Norb", "It's rusted. It's... there."], ["Norb", "That's MY shed. That's my DISH. That's the back of my mother's laundry."], ["Norb", "I've been around the whole WORLD, and it came out at my house."]])
+				await g.talk([["Norb", "It's rusted. It's... there."], ["Norb", "That's MY shed. That's my dish. That's the back of my mother's laundry."], ["Norb", "I've been around the whole world, and it came out at my house."]])
 				g.ui.toast("A short cut", "This gate's open now, from both sides.", Color("9ad07a"))
 				G.save()
 			else:
@@ -206,29 +206,29 @@ static func use(s: Story, id: String) -> bool:
 		"bk_button":
 			Sound.play("clunk", -6.0)
 			if clock < STOPS[0] - 3.0: clock = STOPS[0] - 3.0
-			g.bark(["I pushed it. They all looked at me. I think I'm the first one with a THUMB.", "It says WAIT. I'm waiting. We're ALL waiting.", "You only have to push it once. I know that. I've pushed it once EIGHT times."][n % 3])
+			g.bark(["I pushed it. They all looked at me. I think I'm the first one with a thumb.", "It says WAIT. I'm waiting. We're ALL waiting.", "You only have to push it once. I know that. I've pushed it once eight times."][n % 3])
 		"bk_speaker": await _order(g, n)
-		"bk_menu": g.bark(["\"A BAG.\" \"THE OTHER BAG.\" Three dollars. It doesn't say what's IN them. It's the most honest menu I've ever read.", "\"SOUP. HOLD OUT YOUR HANDS.\" I've got follow up QUESTIONS.", "There's no road. There's no SIGN of a road. It says \"DRIVE-THROUGH\". I drove through a BUSH."][n % 3])
+		"bk_menu": g.bark(["\"A BAG.\" \"THE OTHER BAG.\" Three dollars. It doesn't say what's IN them. It's the most honest menu I've ever read.", "\"SOUP. HOLD OUT YOUR HANDS.\" I've got follow up QUESTIONS.", "There's no road. There's no sign of a road. It says \"DRIVE-THROUGH\". I drove through a bush."][n % 3])
 		"bk_window": await _window(g, n)
-		"bk_toys": g.bark("\"COLLECT ALL SIX.\" Not \"please\". Not \"if you like\". I've had LETTERS like this." if num("toys") == 0 else "All six. In a row. Nobody can take this away from me. It's NAILED DOWN." if num("toys") >= 6 else "That's %d of them. They've left the gaps EMPTY. On purpose. It's working." % num("toys"))
+		"bk_toys": g.bark("\"COLLECT ALL SIX.\" Not \"please\". Not \"if you like\". I've had LETTERS like this." if num("toys") == 0 else "All six. In a row. Nobody can take this away from me. It's nailed down." if num("toys") >= 6 else "That's %d of them. They've left the gaps empty. On purpose. It's working." % num("toys"))
 		"bk_toll": await _toll(g, n)
 		"bk_soda":
-			if G.seconds < float(box().get("soda", 0.0)): g.bark(["\"SOLD OUT.\" It's had one customer since 1987. It wasn't READY.", "It's thinking. The tree's gone a bit limp. I'll give them a MINUTE."][n % 2])
+			if G.seconds < float(box().get("soda", 0.0)): g.bark(["\"SOLD OUT.\" It's had one customer since 1987. It wasn't ready.", "It's thinking. The tree's gone a bit limp. I'll give them a minute."][n % 2])
 			else:
 				put("soda", G.seconds + 240.0)
 				Sound.play("fizz")
 				G.fizz = 1.0
-				await g.talk([[["Norb", "It's cold. It's really cold. It's got BARK in it."], ["Norb", "...It's root beer. It's the most root it's ever BEEN."]], [["Norb", "It didn't ask for money. The tree's paying."], ["Norb", "I said thank you to the TREE."]]][n % 2])
+				await g.talk([[["Norb", "It's cold. It's really cold. It's got BARK in it."], ["Norb", "...It's root beer. It's the most root it's ever been."]], [["Norb", "It didn't ask for money. The tree's paying."], ["Norb", "I said thank you to the tree."]]][n % 2])
 		"bk_tv":
 			var l: Array = TV[n % TV.size()]
 			Sound.play("static", -10.0)
 			await g.talk(l)
 		"bk_couch":
-			if g.place.things.has("bk_guest"): g.bark("It's TAKEN. I'm not waking her up. She's got a crossing in the morning.")
+			if g.place.things.has("bk_guest"): g.bark("It's taken. I'm not waking her up. She's got a crossing in the morning.")
 			else: await _sit(g, COUCH[n % COUCH.size()])
-		"bk_guest": g.bark(["She's asleep. She's got her feet UP. Somebody's told her she can't have her feet up. Not me.", "I whispered \"good night\". Her ear moved. That's a YES."][n % 2])
+		"bk_guest": g.bark(["She's asleep. She's got her feet up. Somebody's told her she can't have her feet up. Not me.", "I whispered \"good night\". Her ear moved. That's a yes."][n % 2])
 		"bk_coffee":
-			g.bark(["Two coasters. One ring that ISN'T on a coaster. So there's been an argument out here.", "There's a TV guide. It's this week's. It's got one show circled. It's called \"TREES\".", "There's a bowl of mints. I took one. I left a button. That's how a SOCIETY works."][n % 3])
+			g.bark(["Two coasters. One ring that ISN'T on a coaster. So there's been an argument out here.", "There's a TV guide. It's this week's. It's got one show circled. It's called \"TREES\".", "There's a bowl of mints. I took one. I left a button. That's how a society works."][n % 3])
 		"bk_door": await _door(g, n)
 		"bk_truck": await _ice(g, n)
 		"bk_plank":
@@ -237,14 +237,14 @@ static func use(s: Story, id: String) -> bool:
 			Sound.play("thud")
 			_lay(g.place)
 			g.stage.shake = 0.3
-			await g.talk([["Norb", "One. Two."], ["Norb", "HEAVE."], ["Norb", "...It landed the right way around. I'm going to say I did the MATH."]])
+			await g.talk([["Norb", "One. Two."], ["Norb", "HEAVE."], ["Norb", "...It landed the right way around. I'm going to say I did the math."]])
 			g.ui.toast("A short cut", "There's a way over the creek now.", Color("9ad07a"))
 			G.save()
 		"bk_box": await _book(g)
 		"bk_treecar": await _car(g, n)
-		"bk_meter": g.bark(["It's still got time on it. Nine minutes. It's had nine minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till THURSDAY."][n % 2])
+		"bk_meter": g.bark(["It's still got time on it. Nine minutes. It's had nine minutes since 1974. It's DARING somebody.", "I put a penny in. It gave me a nod. I'm good till Thursday."][n % 2])
 		"bk_cone":
-			g.bark(["It's nine feet tall. It's fiberglass. It's not melting. Mrs. Hendershot's written that down.", "People slow DOWN for it. A car stopped, and a man asked for two scoops. I said, \"It's an EXHIBIT.\"", "I found that. I walked, and I found it, and it's MINE."][n % 3])
+			g.bark(["It's nine feet tall. It's fiberglass. It's not melting. Mrs. Hendershot's written that down.", "People slow DOWN for it. A car stopped, and a man asked for two scoops. I said, \"It's an EXHIBIT.\"", "I found that. I walked, and I found it, and it's mine."][n % 3])
 		_:
 			if not UpPlaces.says.has(id): return false
 			var l: Array = UpPlaces.says[id]
@@ -256,7 +256,7 @@ static func _in(s: Story, spot: String) -> void:
 	await s._travel("bk_woods", spot)
 	put("been", num("been") + 1)
 	if num("been") == 1:
-		await s.g.talk([["Norb", "I drew a map of this town. It took me nine winters. It stops at the LIBRARY."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
+		await s.g.talk([["Norb", "I drew a map of this town. It took me nine winters. It stops at the library."], ["Norb", "I thought that was the edge. I'd put \"EDGE\"."], ["Norb", "This isn't on it. NONE of this is on it. ...I'm going to need more place mats."]])
 		s.g.ui.toast("The map's blank here", "It fills in as he walks. Have a look at it: %s" % Controls.key("map"), Color("9ad07a"))
 
 
@@ -273,14 +273,14 @@ static func _sign(g: Game, n: int) -> void:
 
 const TV := [
 	[["Norb", "It's a man. He's in the woods. He's watching television."], ["Norb", "What's HE watching?"], ["Norb", "...It's a man. In the woods."], ["Norb", "He's got a very nice coat."]],
-	[["Norb", "It's the weather. For HERE. \"Trees, with a chance of trees.\""], ["Norb", "They've never been wrong. That's what BOTHERS me."]],
-	[["Norb", "It's a cooking show. The host's a hand. It comes in from the side."], ["Norb", "It made an omelet. It took a BOW."]],
+	[["Norb", "It's the weather. For here. \"Trees, with a chance of trees.\""], ["Norb", "They've never been wrong. That's what BOTHERS me."]],
+	[["Norb", "It's a cooking show. The host's a hand. It comes in from the side."], ["Norb", "It made an omelet. It took a bow."]],
 	[["Norb", "It's the credits. I've been watching for four minutes. It's still the credits."], ["Norb", "\"Third Tree.\" \"Fourth Tree.\" \"Best Boy.\" ...Good for HIM."]],
 ]
 const COUCH := [
-	[["Norb", "I'll just sit down for a second. To INVESTIGATE."], ["Norb", "...There's birds. There's a breeze. There's a lamp on."], ["Norb", "This is the best basement I've ever been in. They've just left off the HOUSE."]],
+	[["Norb", "I'll just sit down for a second. To investigate."], ["Norb", "...There's birds. There's a breeze. There's a lamp on."], ["Norb", "This is the best basement I've ever been in. They've just left off the house."]],
 	[["Norb", "It's got a blanket. It's folded. Somebody's coming back."], ["Norb", "I'll leave it nicer than I found it. That's what THEY won't expect."]],
-	[["Norb", "Mom'd like it out here."], ["Norb", "She'd want to know where the walls are. And then she'd bring a CASSEROLE."]],
+	[["Norb", "Mom'd like it out here."], ["Norb", "She'd want to know where the walls are. And then she'd bring a casserole."]],
 ]
 
 
@@ -294,14 +294,14 @@ static func _door(g: Game, n: int) -> void:
 	Sound.play("ding")
 	match n % 4:
 		0: await g.talk([["Norb", "It's a front door. It's got a mat. The mat says \"NOT YET\"."], ["Norb", "..."], ["Norb", "I'll come back."]])
-		1: await g.talk([["Norb", "I rang the bell. Then I walked around the back, to see who'd ANSWER."], ["Norb", "...It was me. I looked busy."]])
+		1: await g.talk([["Norb", "I rang the bell. Then I walked around the back, to see who'd answer."], ["Norb", "...It was me. I looked busy."]])
 		2: await g.talk([["Norb", "The mat says \"NOW\"."], ["Norb", "No. It says \"NOT YET\". I had my foot on it."]])
-		3: g.bark("Number twelve. There's no eleven. There's no STREET. The mailman must be in PIECES.")
+		3: g.bark("Number twelve. There's no eleven. There's no street. The mailman must be in pieces.")
 
 
 # ---------------------------------------------------------------- the drive-through
 
-const FOOD := [["A bag ($3)", "One bag."], ["The other bag ($3)", "The OTHER bag."], ["Soup ($3)", "Soup. I've got my hands OUT."], ["(Just looking)", ""]]
+const FOOD := [["A bag ($3)", "One bag."], ["The other bag ($3)", "The OTHER bag."], ["Soup ($3)", "Soup. I've got my hands out."], ["(Just looking)", ""]]
 const HELLO_ := [
 	[["The Speaker", "WELCOME TO THE DRIVE-THROUGH. CAN I TAKE YOUR ORDER."], ["Norb", "Where are you?"], ["The Speaker", "NEBRASKA, SIR."], ["Norb", "Can you see me?"], ["The Speaker", "I CAN HEAR LEAVES, SIR."]],
 	[["The Speaker", "WELCOME BACK, SIR. THE USUAL?"], ["Norb", "I've got a USUAL?"], ["The Speaker", "YOU'RE THE ONLY ONE WHO COMES, SIR. IT'S ALL THE USUAL."]],
@@ -331,16 +331,16 @@ static func _order(g: Game, n: int) -> void:
 	put("due", G.seconds + 25.0)
 
 
-const TOYS := ["a tiny truck", "a tiny him, in a visor", "a tiny saucer. It lights UP", "a tiny traffic light", "a tiny bag, with a tinier bag in it", "a tiny ME. In a tiny HAT"]
-const BITES := [["It's hot. It's crunchy. It's shaped like a LEAF. I'm not asking.", "It's a sandwich. The bread's a sandwich, too."], ["It's fries. Somebody's cut every one of them the same LENGTH. With their hands.", "It's another bag. It's empty. ...He's got a sense of HUMOR."], ["I held out my hands. It's in a cup. He just wanted to see if I'd DO it.", "It's soup. It's really GOOD soup. There's an acorn in it. That's the garnish."]]
+const TOYS := ["a tiny truck", "a tiny him, in a visor", "a tiny saucer. It lights up", "a tiny traffic light", "a tiny bag, with a tinier bag in it", "a tiny ME. In a tiny hat"]
+const BITES := [["It's hot. It's crunchy. It's shaped like a leaf. I'm not asking.", "It's a sandwich. The bread's a sandwich, too."], ["It's fries. Somebody's cut every one of them the same length. With their hands.", "It's another bag. It's empty. ...He's got a sense of humor."], ["I held out my hands. It's in a cup. He just wanted to see if I'd DO it.", "It's soup. It's really good soup. There's an acorn in it. That's the garnish."]]
 
 
 static func _window(g: Game, n: int) -> void:
 	if num("order") == 0:
-		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I don't HAVE a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star KITCHEN."][n % 3])
+		g.bark(["There's a raccoon. He's got a VISOR. He pointed at a sign. \"PLEASE ORDER AT THE SPEAKER.\"", "He's looking at me. He's looking at my hands. I don't HAVE a receipt.", "He's washing a spoon. He's been washing it since I got here. That's a five star kitchen."][n % 3])
 		return
 	if not ready_():
-		g.bark("He held up one finger. I think it's a finger. He's not DONE.")
+		g.bark("He held up one finger. I think it's a finger. He's not done.")
 		return
 	var i := num("order") - 1
 	put("order", 0)
@@ -355,7 +355,7 @@ static func _window(g: Game, n: int) -> void:
 	await g.talk(l)
 	if num("toys") <= 6 and num("got6") == 0:
 		people(g.place)
-		g.ui.toast("Toy %d of 6" % num("toys"), "It's on the shelf, by the second window." if num("toys") < 6 else "That's the SET. He's put it on the shelf, in order.", Color("ffb070"))
+		g.ui.toast("Toy %d of 6" % num("toys"), "It's on the shelf, by the second window." if num("toys") < 6 else "That's the set. He's put it on the shelf, in order.", Color("ffb070"))
 		if num("toys") == 6:
 			put("got6", 1)
 			Purse.earn(g, 25, "There was an envelope behind the last one. \"TO OUR CUSTOMER.\"")
@@ -375,11 +375,11 @@ static func _toll(g: Game, n: int) -> void:
 	g.loose()
 	if i == 2: return
 	if i == 0 and not Purse.spend(1):
-		await g.talk([["Norb", "I don't HAVE a dollar. I've got a button, and a very good REASON."], ["Norb", "...That's what the tray's for."]])
+		await g.talk([["Norb", "I don't HAVE a dollar. I've got a button, and a very good reason."], ["Norb", "...That's what the tray's for."]])
 		i = 1
 	put("toll", 1)
 	Sound.play("ding")
-	await g.talk([["Norb", "It went in the slot, and it said thank you. It said it in a BELL."]] if i == 0 else [["Norb", "I took the dollar out of the tray. I put it in the slot. It came out of the bottom."], ["Norb", "...It landed in the TRAY."], ["Norb", "I think I've just seen how money WORKS."]])
+	await g.talk([["Norb", "It went in the slot, and it said thank you. It said it in a bell."]] if i == 0 else [["Norb", "I took the dollar out of the tray. I put it in the slot. It came out of the bottom."], ["Norb", "...It landed in the tray."], ["Norb", "I think I've just seen how money works."]])
 	Sound.play("creak")
 	_raise(g.place)
 	g.ui.toast("A ticket", "\"GOOD BOTH WAYS. GOOD FOREVER. PLEASE COME BACK.\"", Color("ffd24a"))
@@ -393,9 +393,9 @@ static func _ice(g: Game, n: int) -> void:
 		Sound.play("pop")
 		G.fizz = minf(1.0, G.fizz + 0.3)
 		G.nerve = 0.0
-		g.bark(["\"TAKE ONE.\" I took one. It's mint. The freezer's plugged into NOTHING. I've stopped asking. I'm on MINT.", "There's one left. There was one left LAST time. I'm not going to do the math.", "I said \"thank you\" into the hatch. It said it BACK. A bit later."][n % 3])
+		g.bark(["\"TAKE ONE.\" I took one. It's mint. The freezer's plugged into nothing. I've stopped asking. I'm on mint.", "There's one left. There was one left LAST time. I'm not going to do the math.", "I said \"thank you\" into the hatch. It said it BACK. A bit later."][n % 3])
 		return
-	await g.talk([["Norb", "Its lights are on. The keys are in it. The moss is up to the hubcaps."], ["Norb", "It keeps playing the TUNE. It stops one note before the end. Every time. For YEARS."], ["Norb", "There's a bell, on a string."]])
+	await g.talk([["Norb", "Its lights are on. The keys are in it. The moss is up to the hubcaps."], ["Norb", "It keeps playing the tune. It stops one note before the end. Every time. For years."], ["Norb", "There's a bell, on a string."]])
 	g.lock()
 	Sound.play("cn_pin", 0.0, pow(2.0, 12 / 12.0))
 	if not g.robot: await g.get_tree().create_timer(0.7).timeout
@@ -407,7 +407,7 @@ static func _ice(g: Game, n: int) -> void:
 	g.stage.shake = 0.5
 	Sound.play("thud")
 	g.loose()
-	await g.talk([["Norb", "...That's what it was WAITING for."], ["Norb", "And the cone came off. The big one. Off the ROOF."], ["Norb", "There's a tag on it. \"FOR WHOEVER FINISHES THE SONG.\""], ["Norb", "I'm going to need a bigger YARD."]])
+	await g.talk([["Norb", "...That's what it was WAITING for."], ["Norb", "And the cone came off. The big one. Off the roof."], ["Norb", "There's a tag on it. \"FOR WHOEVER FINISHES THE SONG.\""], ["Norb", "I'm going to need a bigger yard."]])
 	g.ui.toast("The Big Cone", "It's nine feet tall. It's going on his front lawn.", Color("ffb0c0"))
 	G.save()
 
@@ -426,17 +426,17 @@ static func _car(g: Game, n: int) -> void:
 	if num("glove"): return
 	put("glove", 1)
 	await g.talk([["Norb", "The glove box is open. There's a glove in it. ONE. And there's an envelope. \"FOR THE METER.\""]])
-	Purse.earn(g, 20, "It's all in dimes. From 1974. They're HEAVIER.")
+	Purse.earn(g, 20, "It's all in dimes. From 1974. They're heavier.")
 
 
 ## The book in the mailbox. A page each time, and then his.
 const PAGES := [
-	[["Norb", "It's a guest book. In the WOODS. It goes back to 1961."], ["Norb", "\"LOVELY SPOT. DIDN'T SEE ANYBODY. WILL TELL NO ONE.\" That's Ms. Quill. She's drawn a little finger on a little lip."]],
-	[["Norb", "\"7:14, a bird. 7:15, the same bird. 7:16, I had a sandwich.\" That's Mrs. Hendershot. She's on her day OFF."]],
+	[["Norb", "It's a guest book. In the woods. It goes back to 1961."], ["Norb", "\"LOVELY SPOT. DIDN'T SEE ANYBODY. WILL TELL NO ONE.\" That's Ms. Quill. She's drawn a little finger on a little lip."]],
+	[["Norb", "\"7:14, a bird. 7:15, the same bird. 7:16, I had a sandwich.\" That's Mrs. Hendershot. She's on her day off."]],
 	[["Norb", "\"NICE TREES. VERY REGULAR.\" ...I wonder who THAT is."]],
 	[["Norb", "\"Good place to not talk. -- Gus.\" Under it, \"Yep. -- Gus.\" A YEAR later."]],
-	[["Norb", "\"I was never here. -- Sheriff B.\" He's put the date. He's put the TIME."]],
-	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "It got me in the eye. It's a PINECONE. The forest's started THROWING things."]],
+	[["Norb", "\"I was never here. -- Sheriff B.\" He's put the date. He's put the time."]],
+	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "It got me in the eye. It's a pinecone. The forest's started THROWING things."]],
 	[["Norb", "The next line's empty. There's a pen, on a string."], ["Norb", "\"I came. It's a good chair. -- N. Plunkett.\""], ["Norb", "\"P.S. There's a LOT wrong out here. I've started a LIST.\""]],
 ]
 
@@ -444,7 +444,7 @@ const PAGES := [
 static func _book(g: Game) -> void:
 	var n := num("book")
 	if n >= PAGES.size():
-		g.bark("There's one under mine. \"Glad you found it.\" It's not signed. The ink's DIFFERENT.")
+		g.bark("There's one under mine. \"Glad you found it.\" It's not signed. The ink's different.")
 		return
 	put("book", n + 1)
 	Sound.play("paper")
@@ -501,7 +501,7 @@ static func _walked(g: Game) -> void:
 		sub("saw")[q[0]] = 1
 		Sound.play("clue")
 		g.ui.toast("%d of %d: %s" % [found(), SIGHTS.size(), q[4]], q[5], Color("9ad07a"))
-		if found() == SIGHTS.size(): Purse.earn(g, 50, "He's mapped the whole of it. The parks department owes him. They've PAID.")
+		if found() == SIGHTS.size(): Purse.earn(g, 50, "He's mapped the whole of it. The parks department owes him. They've paid.")
 		return
 
 
@@ -539,7 +539,7 @@ static func _light(g: Game, dt: float) -> void:
 		crossing = now
 		if now == "red" and waited < 60.0:
 			put("jay", num("jay") + 1)
-			g.bark(["They're all LOOKING at me.", "It's RED. I know it's red. There's no CAR. ...They're still looking.", "The little one shook its head. I'm setting an EXAMPLE."][(num("jay") - 1) % 3])
+			g.bark(["They're all LOOKING at me.", "It's red. I know it's red. There's no car. ...They're still looking.", "The little one shook its head. I'm setting an example."][(num("jay") - 1) % 3])
 	elif not on and crossing != "":
 		if crossing == "green" and waited > 1.5: _crossed(g)
 		crossing = ""
@@ -549,12 +549,12 @@ static func _light(g: Game, dt: float) -> void:
 static func _crossed(g: Game) -> void:
 	put("polite", num("polite") + 1)
 	var n := num("polite")
-	if n < 3: g.bark(["Green. We all went. Nobody pushed. That's the best line I've ever been IN.", "The one with the antlers nodded at me. I nodded back. We're COLLEAGUES."][n - 1])
+	if n < 3: g.bark(["Green. We all went. Nobody pushed. That's the best line I've ever been in.", "The one with the antlers nodded at me. I nodded back. We're colleagues."][n - 1])
 	elif n == 3:
 		if "blazefedora" not in G.owned:
 			g.story._new_hat("blazefedora")
-			g.bark("It was on the antlers. She held it OUT to me. I think I've been DEPUTIZED.")
-	elif n % 4 == 0: g.bark(["Six of us. One light. No cars. It's CIVILIZATION.", "I looked both ways. They looked both ways. We've all had the same TEACHER."][n % 8 / 4])
+			g.bark("It was on the antlers. She held it OUT to me. I think I've been deputized.")
+	elif n % 4 == 0: g.bark(["Six of us. One light. No cars. It's CIVILIZATION.", "I looked both ways. They looked both ways. We've all had the same teacher."][n % 8 / 4])
 
 
 ## It plays by itself, over there, with the end missing.
@@ -690,6 +690,6 @@ static func robot(g: Game) -> void:
 
 ## For the list of what there is to do today.
 static func todo() -> Dictionary:
-	return {"id": "bk", "kind": "town", "words": "Find something NEW past the edge of town.", "at": "Past the last house. Bring a PENCIL.", "n": found(), "can": Pace.open("back") and found() < SIGHTS.size(),
+	return {"id": "bk", "kind": "town", "words": "Find something NEW past the edge of town.", "at": "Past the last house. Bring a pencil.", "n": found(), "can": Pace.open("back") and found() < SIGHTS.size(),
 		"to": ["bk_woods", "bk_parks"] if G.place == "bk_woods" else ["pudding", "bk_way"], "name": "the way out of town",
 		"mom": [[["Norb", "I went past the last house today."], ["Mom", "Did you have your coat on?"], ["Norb", "I had TWO."]], [["Norb", "There's more of it, Mother. Out there."], ["Mom", "There always was, hon."]]]}

@@ -47,7 +47,7 @@ const HEARD := {
 		"Ms. Quill": [["Ms. Quill", "I found your broadcast very clear, Mr. Plunkett. I made notes."], ["Norb", "You stayed AWAKE?"], ["Ms. Quill", "They're one line long. The line goes down the page, and off the desk."]]},
 	"sd_misprint": {
 		"Ms. Quill": [["Ms. Quill", "There's a correction in the Post, Mr. Plunkett. It's fifty seven years late."], ["Norb", "It was only one letter."], ["Ms. Quill", "It generally is."]],
-		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had TWO."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
+		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had two."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
 	"sd_whoever": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Mrs. Beem's put out a window box. So Mr. Pell's put out a bigger one."], ["Norb", "I SETTLED that!"], ["Mrs. Hendershot", "Don't you dare, Norbert. I've bought a chair for it."]],
 		"Mom": [["Mom", "Where did you get flowers, hon?"], ["Norb", "They're for whoever, Mother. And that's me. It's official."], ["Mom", "Well, tell whoever they want water."]]},
@@ -57,7 +57,7 @@ const HEARD := {
 	"sd_stood": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I know that yellow umbrella, Norbert. It's all through my logs. \"Yellow. Standing about.\""], ["Norb", "And you never asked why?"], ["Mrs. Hendershot", "I thought he was lost, dear. I'd put the porch light on for him."]]},
 	"sd_career": {
-		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I KNOW."], ["Norb", "What did you say?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
+		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I know."], ["Norb", "What did you say?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
 		"Brad": [["Brad", "Bro. This kid asked me what I do. I said I debunk stuff. She said, \"Why?\""], ["Norb", "And what did you say?"], ["Brad", "I was there an HOUR, bro."]]},
 	"sd_inch": {
 		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the BALLPOINT?"], ["Dot", "That's what Dale asked."]],
@@ -77,7 +77,7 @@ const HEARD := {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Odessa says there's a package being held for you. Until you're fifty two."], ["Norb", "It's from ME, Ida."], ["Mrs. Hendershot", "What's in it?"], ["Norb", "I'm not going to tell ME!"]],
 		"Gus": [["Gus", "Heard you refused your mail."], ["Norb", "It's the only way to get it."], ["Gus", "..."], ["Gus", "I'll try that with the bills."]]},
 	"sd_paper": {
-		"Brad": [["Brad", "Bro, the stripes. Is that MERCH?"], ["Norb", "It's a CRIME SCENE, Brad."], ["Brad", "Where do I get it?"], ["Norb", "...There's a bench."]],
+		"Brad": [["Brad", "Bro, the stripes. Is that merch?"], ["Norb", "It's a CRIME SCENE, Brad."], ["Brad", "Where do I get it?"], ["Norb", "...There's a bench."]],
 		"Dot": [["Dot", "I've got something that'll take those stripes off, hon. Nine dollars."], ["Norb", "Is it safe?"], ["Dot", "It'll take the coat off, too."]]},
 	"sd_boat": {
 		"Ms. Quill": [["Ms. Quill", "I've looked up that painting, Mr. Plunkett. \"Boat, with seven figures.\""], ["Norb", "There's nobody in it, Ms. Quill."], ["Ms. Quill", "..."], ["Ms. Quill", "Then I'll put \"on loan\"."]]},

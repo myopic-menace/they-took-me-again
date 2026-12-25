@@ -6,21 +6,21 @@ extends RefCounted
 ## Extras.box("thirst"): "said" how often he's been told, "next" when he may be told again
 
 const MACHINES := {
-	"goovend": ["It wanted a feeling. I gave it mild dread. It's given me a can, and it's FIZZ. They've got FIZZ.", "Another feeling. I'm running out of the small ones. It's good, though."],
-	"innvend": ["The tender won't move. But somebody's left a warm can on TOP. That's the motel's problem now.", "There's another warm can. Somebody's putting them there. I'm being FED."],
+	"goovend": ["It wanted a feeling. I gave it mild dread. It's given me a can, and it's fizz. They've got fizz.", "Another feeling. I'm running out of the small ones. It's good, though."],
+	"innvend": ["The tender won't move. But somebody's left a warm can on top. That's the motel's problem now.", "There's another warm can. Somebody's putting them there. I'm being fed."],
 	"beigevend": ["\"Diet plain fizz.\" It tastes like a waiting room. It WORKS, though.", "Another beige one. I can feel my forms filling in."],
-	"spacefood": ["Dried fizz. You add water. I added FIZZ. It's gone up like a VOLCANO.", "You put it on your tongue and you think of England. Then you can run."],
-	"gumvend": ["Behind the gum there's a can. It's been there since the mall opened. So it's VINTAGE.", "Another vintage. A dry one. No, that's dust."],
-	"n_vend": ["I pressed for an apple. I got a can. The apple's still in there. He WAVED.", "Same button. Same can. Thank you, old friend."],
-	"metrovend": ["\"FIZZ, 1961.\" It's got a cork in it. It's got more fizz than anything they make NOW.", "One more from the sixties. I feel like I could land on something."],
+	"spacefood": ["Dried fizz. You add water. I added fizz. It's gone up like a volcano.", "You put it on your tongue and wait. It's like shaking hands with a battery."],
+	"gumvend": ["Behind the gum there's a can. It's been there since the mall opened. So it's vintage.", "Another vintage. A dry one. No, that's dust."],
+	"n_vend": ["I pressed for an apple. I got a can. The apple's still in there. He waved.", "Same button. Same can. Thank you, old friend."],
+	"metrovend": ["\"FIZZ, 1961.\" It's got a cork in it. It's got more fizz than anything they make now.", "One more from the sixties. I feel like I could land on something."],
 	"jd_vend": ["\"MISTRIAL MIST.\" It's green. It's cold. The jury's IN.", "Another Mist. I'll allow it."],
 }
 const WHERE := {"basement": "Running low. There's a can in my mini fridge. There's ALWAYS a can in my mini fridge.", "home": "Running low. There's a can in my mini fridge, downstairs. If I can get to the stairs.",
-	"pudding": "I'm nearly out of fizz. There's my fridge, and there's the machine outside Circuit Barn. It takes my dollar and gives me TWO."}
+	"pudding": "I'm nearly out of fizz. There's my fridge, and there's the machine outside Circuit Barn. It takes my dollar and gives me two."}
 const AWAY := "I'm nearly out of fizz. If I stop for a minute it comes back a bit. Or there's vending machines. THEY get thirsty too."
 ## He's said where the cans are, twice. After that it's only a grumble.
 const LOW := ["Fizz. I need FIZZ.", "The tank's nearly empty. I can hear it echo."]
-const FACTS := ["A human being is sixty percent water. I'm sixty percent FIZZ. I've had it looked at.", "The bubbles in soda were an accident. Somebody hung water over a beer vat, in 1767. And then he DRANK it. My people."]
+const FACTS := ["A human being is sixty percent water. I'm sixty percent fizz. I've had it looked at.", "The bubbles in soda were an accident. Somebody hung water over a beer vat, in 1767. And then he DRANK it. My people."]
 
 
 static func box() -> Dictionary: return Extras.box("thirst")

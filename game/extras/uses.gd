@@ -21,15 +21,15 @@ const KINDS := {
 const FIDDLE := {
 	"dentures": "Clack. Clack clack. ...It agrees with me.",
 	"password": "I've memorized it. I'm not telling you what it is.",
-	"cdrom": "It makes a lovely rainbow. That's nine hundred hours of RAINBOW.",
+	"cdrom": "It makes a lovely rainbow. That's nine hundred hours of rainbow.",
 	"doll": "I made him tip his hat. He's got better posture than me.",
-	"zcoupon": "It doesn't say when it runs out. It doesn't say when it STARTS.",
+	"zcoupon": "It doesn't say when it runs out. It doesn't say when it starts.",
 	"eyedrops": "It's a very long straw. I waved it. I felt like a conductor.",
 	"zbadge": "I said \"well done, Plorb\". Somebody should.",
 	"golfball": "I rolled it. It came back. Good ball.",
 	"arrowhead": "It's pointing at me. Whichever way I hold it.",
-	"taxes": "I slid the little door open. I slid it shut. That's what they're FOR.",
-	"modem": "I made the noise. With my mouth. BEEE. KRRRR. I'm online.",
+	"taxes": "I slid the little door open. I slid it shut. That's what they're for.",
+	"modem": "I made the noise. With my mouth. BEEE. Krrrr. I'm online.",
 	"bottlecap": "I tried again. It's still sorry.",
 	"button": "I held it up to my coat. It outranks me.",
 	"token": "I flipped it. It came down train side up.",
@@ -71,7 +71,7 @@ const STORY := {
 	"form": "It gets handed in. I'll be asked for it.",
 }
 const LINES := 4 # of what it's for: there's room for that many over the button
-const FACTS := ["A coat's got eleven pockets. Ten for evidence, and one for the HOLE.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a COLLECTION.", "Raccoons can feel shapes in the dark. So can I. It's how I find the CHEESE."]
+const FACTS := ["A proper coat's got nineteen pockets. Eighteen for evidence, and one for the hole.", "The first pocket was just a bag on a string. Then somebody sewed it down, and LOST something in it.", "It isn't junk if it's sorted. It's a collection.", "Raccoons can feel shapes in the dark. So can I. It's how I find the cheese."]
 
 
 # ================================================================ what he's found

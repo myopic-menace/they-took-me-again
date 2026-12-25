@@ -18,7 +18,7 @@ const SAW := {
 		"Ms. Quill": [["Ms. Quill", "You were running {day}, Mr. Plunkett."], ["Norb", "Not in the LIBRARY."], ["Ms. Quill", "No. I shushed you anyway. It was the shoes."]],
 		"Kiran": [["Kiran", "You ran past me {day}, man. I thought it was closing time."], ["Norb", "It was {when}!"], ["Kiran", "Yeah. I'd already done the shutters."]],
 		"Wanda": [["Wanda", "You ran right by me {day}, sugar. I had a cup poured for you and everything."], ["Norb", "What did you do with it?"], ["Wanda", "I drank it, hon. Then I had to run, too."]],
-		"Dot": [["Dot", "Saw you running. Figured the store was on fire."], ["Norb", "Did you go and LOOK?"], ["Dot", "I marked up the extinguisher."]],
+		"Dot": [["Dot", "Saw you running. Figured the store was on fire."], ["Norb", "Did you go and look?"], ["Dot", "I marked up the extinguisher."]],
 		"Regular Steve": [["Regular Steve", "YOU WERE RUNNING. I ALSO RAN, TO BE POLITE."], ["Norb", "I never SAW you."], ["Regular Steve", "I WENT THE OTHER WAY. I DID NOT WANT TO COPY."]],
 		"Brad": [["Brad", "Saw you running {day}, bro. What was your time?"], ["Norb", "{when}."], ["Brad", "...No, bro. How LONG did it take?"]],
 		"Gus": [["Gus", "Saw you runnin'."], ["Norb", "And?"], ["Gus", "Good boots for it."]]},
@@ -47,7 +47,7 @@ const SAW := {
 	"puffed": {
 		"Mom": [["Mom", "You were all out of breath {day}, sweetie. Did you win?"], ["Norb", "It wasn't a RACE."], ["Mom", "Then I don't know what I was clapping for."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "You were bent right over at {when}, dear. I took you for one of mine."], ["Norb", "One of your WHAT?"], ["Mrs. Hendershot", "I very nearly went out and dusted you."]],
-		"Sheriff Buckley": [["Sheriff Buckley", "I saw you catching your breath {day}, son. I run like that, too."], ["Norb", "Since when do you RUN?"], ["Sheriff Buckley", "I do it in the car."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "I saw you catching your breath {day}, son. I run like that, too."], ["Norb", "Since when do you run?"], ["Sheriff Buckley", "I do it in the car."]],
 		"Ms. Quill": [["Ms. Quill", "We have a book about breathing, Mr. Plunkett. After {day}, I have put it aside for you."], ["Norb", "What's in it?"], ["Ms. Quill", "Mostly spaces."]],
 		"Kiran": [["Kiran", "Dude, are you okay? You were making the microwave noise {day}."], ["Norb", "WHICH microwave noise?"], ["Kiran", "The one at the end, man."]],
 		"Wanda": [["Wanda", "You were blowing like a kettle {day}, sugar. You need a slice of pie."], ["Norb", "For my LUNGS?"], ["Wanda", "For while you wait for them, hon."]],
@@ -97,7 +97,7 @@ const SAW := {
 		"Ms. Quill": [["Ms. Quill", "I was not asleep {day}, Mr. Plunkett. I was closed for lunch."], ["Norb", "It was {when}."], ["Ms. Quill", "It was a small lunch."]],
 		"Kiran": [["Kiran", "Dude, I had this dream {day}, and you were in it, explaining it."], ["Norb", "What was it ABOUT?"], ["Kiran", "I don't know, man. I nodded off."]],
 		"Wanda": [["Wanda", "That's the first time I've been off my feet all week, sugar, when you were talking {day}. And I was standing up."], ["Norb", "You're WELCOME."]],
-		"Dot": [["Dot", "You put me to sleep {day}."], ["Norb", "You were LISTENING. With your eyes shut."], ["Dot", "I dreamed I gave somebody a refund. Don't do it again."]],
+		"Dot": [["Dot", "You put me to sleep {day}."], ["Norb", "You were listening. With your eyes shut."], ["Dot", "I dreamed I gave somebody a refund. Don't do it again."]],
 		"Regular Steve": [["Regular Steve", "YOU SPOKE, AND I SHUT MY EYES, AND THEN IT WAS LATER."], ["Norb", "That's called SLEEPING, Steve."], ["Regular Steve", "IT IS VERY EFFICIENT."]],
 		"Brad": [["Brad", "I wasn't asleep {day}, bro. I was buffering."], ["Norb", "You SNORED."], ["Brad", "That's the fan."]],
 		"Gus": [["Gus", "Good talk {day}."], ["Norb", "You were ASLEEP."], ["Gus", "Yep."]]},
@@ -111,7 +111,7 @@ const SAW := {
 const LOG := {"ran": "{when}. Norbert went by {a} at a run. There was nothing behind him. I looked twice.", "rode": "{when}. A bicycle. Norbert was on it. {a} stood well back.", "snuck": "{when}. Norbert crept past {a}. {a} let him.",
 	"puffed": "{when}. Norbert stopped to look at the ground, in front of {a}. He looked at it for some time.", "dug": "{when}. Norbert had an arm in something. {a} saw which arm.", "bit": "{when}. The goose and Norbert had words. {a} was a witness.",
 	"nap": "{when}. Norbert was talking to {a}. Then he was talking by himself."}
-const FACTS := ["A witness remembers a hat first, a coat second, and a face LAST. That's why I put all the work into the hat."]
+const FACTS := ["A witness remembers a hat first, a coat second, and a face last. That's why I put all the work into the hat."]
 
 static var _next := 0.0
 static var _for := {} # how long he's been at it, by what it is

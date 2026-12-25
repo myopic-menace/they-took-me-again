@@ -6,24 +6,24 @@ extends RefCounted
 
 ## [id, name, points, words, kind: "good" for good, "mom" for a scene, "jar" as often as he likes]
 const LIST := [
-	["tr_allow1", "An allowance", 8, "Everything on today's list pays $6, not $4. It's not an allowance. It's a RETAINER.", "good"],
-	["tr_cards", "A game of cards", 8, "Go Fish, with Mom. I've got a system. It's a FACE. I don't make one.", "mom"],
-	["tr_soles", "New soles for his sandals", 10, "He can run for longer before he has to stop. They're cut from a TIRE.", "good"],
+	["tr_allow1", "An allowance", 8, "Everything on today's list pays $6, not $4. It's not an allowance. It's a retainer.", "good"],
+	["tr_cards", "A game of cards", 8, "Go Fish, with Mom. I've got a system. It's a face. I don't make one.", "mom"],
+	["tr_soles", "New soles for his sandals", 10, "He can run for longer before he has to stop. They're cut from a tire.", "good"],
 	["tr_tires", "Air in his bicycle tires", 12, "The bicycle's a bit faster. It turns out it isn't supposed to be the same air since 1988.", "good"],
-	["tr_cocoa", "Cocoa at the window", 14, "Two mugs. One street. She says it isn't a stakeout. We'll SEE.", "mom"],
-	["tr_allow2", "A raise", 20, "Everything on today's list pays $8. I made a chart about it. She put a star on the CHART.", "good"],
-	["tr_cake", "A cake with his name on", 25, "It isn't his birthday. That's what makes it SUSPICIOUS.", "mom"],
-	["tr_jar", "$5, out of the jar", 4, "Real money, for stars. It's the best exchange rate in the COUNTY.", "jar"]]
+	["tr_cocoa", "Cocoa at the window", 14, "Two mugs. One street. She says it isn't a stakeout. We'll see.", "mom"],
+	["tr_allow2", "A raise", 20, "Everything on today's list pays $8. I made a chart about it. She put a star on the chart.", "good"],
+	["tr_cake", "A cake with his name on", 25, "It isn't his birthday. That's what makes it suspicious.", "mom"],
+	["tr_jar", "$5, out of the jar", 4, "Real money, for stars. It's the best exchange rate in the county.", "jar"]]
 const JAR := 5
 const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
 const SCENES := {
 	"tr_cards": [["Mom", "Have you got any sevens, sweetheart?"], ["Norb", "..."], ["Norb", "How did you KNOW?"], ["Mom", "You looked at your sevens, hon."], ["Norb", "I've got my hat DOWN now. ...Have you got any queens?"], ["Mom", "Go fish."],
-		["Norb", "You've got THREE. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a LAWYER."]],
+		["Norb", "You've got three. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a LAWYER."]],
 	"tr_cocoa": [["Mom", "There. Two marshmallows. I counted."], ["Norb", "You've got THREE."], ["Mom", "I made it, hon."], ["Norb", "What are we watching?"], ["Mom", "The street."], ["Norb", "What's it DOING?"], ["Mom", "Nothing. That's the nice part."],
-		["Norb", "That car's gone by twice. Either it's a tail, or he's LOST."], ["Mom", "Which do you think?"], ["Norb", "..."], ["Norb", "Can he be lost? Just while there's cocoa?"], ["Mom", "Of course he can, sweetheart."]],
-	"tr_cake": [["Mom", "It's lemon. It's got your name on."], ["Norb", "It says \"NORBE\"."], ["Mom", "I ran out of cake, hon."], ["Norb", "What's it FOR? It isn't my birthday. I've CHECKED."], ["Mom", "It isn't for anything."], ["Norb", "Nobody bakes for NOTHING, Mother. What do you want?"],
-		["Mom", "A corner piece."], ["Norb", "..."], ["Norb", "Have the \"N\". It's got the most ICING."]]}
-const FACTS := ["Go Fish has got fifty two cards and one rule. It's the only game where you have to tell them what you're AFTER.", "Marshmallows used to be a plant. It grew in a MARSH. Nobody was hiding anything, for once.",
+		["Norb", "That car's gone by twice. Either it's a tail, or he's lost."], ["Mom", "Which do you think?"], ["Norb", "..."], ["Norb", "Can he be lost? Just while there's cocoa?"], ["Mom", "Of course he can, sweetheart."]],
+	"tr_cake": [["Mom", "It's lemon. It's got your name on."], ["Norb", "It says \"NORBE\"."], ["Mom", "I ran out of cake, hon."], ["Norb", "What's it for? It isn't my birthday. I've checked."], ["Mom", "It isn't for anything."], ["Norb", "Nobody bakes for NOTHING, Mother. What do you want?"],
+		["Mom", "A corner piece."], ["Norb", "..."], ["Norb", "Have the \"N\". It's got the most icing."]]}
+const FACTS := ["Go Fish has got fifty two cards and one rule. It's the only game where you have to tell them what you're after.", "Marshmallows used to be a plant. It grew in a marsh. Nobody was hiding anything, for once.",
 	"The first piggy banks weren't pigs. \"Pygg\" was a kind of clay. Then somebody got the wrong idea, and it was a BETTER idea."]
 
 
@@ -56,7 +56,7 @@ static func tires() -> float: return 1.06 if has("tr_tires") else 1.0
 ## He can pay for it, and he's picked it. What Mom says, or "" if there's a scene to come, and the page shuts for it.
 static func take(id: String) -> String:
 	var q := find(id)
-	if q[4] == "mom" and not Game.me.place.folk.has("Mom"): return "Mom's out. It wouldn't be the same with an empty CHAIR."
+	if q[4] == "mom" and not Game.me.place.folk.has("Mom"): return "Mom's out. It wouldn't be the same with an empty chair."
 	G.points -= int(q[2])
 	Sound.play("win")
 	if q[4] == "jar": Purse.earn(Game.me, JAR)

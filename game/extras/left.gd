@@ -4,9 +4,9 @@ extends RefCounted
 ## bit. No spoilers: a thing he hasn't come across yet only says where to start looking, not what it is.
 ## A file in extras/ adds its own lines with `static func left() -> Array`. Each is [what it's called, how many he's got, out of how many, what to say about it, where to start if he's got none].
 
-const FACTS := ["A list's never finished. Somebody just runs out of PAPER.", "A hundred percent of anything's suspicious. Ninety eight, I'd BELIEVE.",
-	"There's a word for the last sock in the drawer. The word's EVIDENCE.", "Stamp collecting has a Latin name. So does everything they'd rather you didn't look into.",
-	"You always find it in the last place you look. So I look there FIRST."]
+const FACTS := ["A list's never finished. Somebody just runs out of paper.", "A hundred percent of anything's suspicious. Ninety eight, I'd believe.",
+	"There's a word for the last sock in the drawer. The word's evidence.", "Stamp collecting has a Latin name. So does everything they'd rather you didn't look into.",
+	"You always find it in the last place you look. So I look there first."]
 
 
 ## Everything there is to count.
@@ -26,7 +26,7 @@ static func all() -> Array:
 		["Merit badges", Badges.total(), badges, _badge(missions), "Close a case that turns into a mission. Then look at its page in The Files."],
 		["Hats", Loot.hats_found(), Loot.HATS.size(), "They're in drawers, in prizes, and once in a while on somebody else.", "Look in things. ANY things."],
 		["Finds", G.finds.size(), Loot.FINDS.size(), "It's in a drawer you haven't been through yet.", "Other people's drawers. Nobody's looking."],
-		["Medals", Medals.won(), Medals.LIST.size(), _medal(), "He awards them to himself. Do ANYTHING."],
+		["Medals", Medals.won(), Medals.LIST.size(), _medal(), "He awards them to himself. Do anything."],
 		["Front pages", _posts(), Post.LIST.size(), "Every case that's closed makes the paper. Read it at the newsbox.", "The Pudding Post. Newsbox in the town square."],
 		["Calendar pages", (G.daily.get("pages", []) as Array).size(), Daily.PAGES.size(), "One a day, on the basement wall, by the radio.", "There's a calendar on the basement wall."],
 		["Dreams", Dreams.dreamed(), Dreams.LIST.size(), "They only come to him in his own bed.", "He hasn't been sleeping. Try the bed."],

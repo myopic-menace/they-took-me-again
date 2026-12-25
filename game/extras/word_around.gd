@@ -13,7 +13,7 @@ const SAID := {
 		["Dot", [["Dot", "Heard you staked out a pie."], ["Norb", "FORTY pies."], ["Dot", "I've got pies. They're in plastic. Door's open."]]]],
 	"tenders": [
 		["Kiran", [["Kiran", "I heard there wasn't one tender in the whole town, man."], ["Norb", "It was a DARK time."], ["Kiran", "I had a fish stick. I didn't know how to tell you."], ["Norb", "..."], ["Norb", "How was it?"], ["Kiran", "It was the right shape."]]],
-		["Gus", [["Gus", "Chickens heard you were lookin'."], ["Norb", "What did they SAY?"], ["Gus", "Moved the coop."]]]],
+		["Gus", [["Gus", "Chickens heard you were lookin'."], ["Norb", "What did they say?"], ["Gus", "Moved the coop."]]]],
 	"loaf": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "I heard your mother through the wall, dear. The whole street hums that song when they cook."], ["Norb", "Does it WORK?"], ["Mrs. Hendershot", "No. But the time goes by very nicely."]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "Your mother wrote me out that meatloaf once, son. Beef, onion, egg, ketchup."], ["Norb", "How did it come out?"], ["Sheriff Buckley", "Like a list."]]]],
@@ -22,7 +22,7 @@ const SAID := {
 	"pump": [
 		["Kiran", [["Kiran", "I went and tried pump four, man. Just to, like, see."], ["Norb", "And?"], ["Kiran", "I sold a guy a toaster in that voice. He said I seemed really happy."]]]],
 	"mayor": [
-		["Ms. Quill", [["Ms. Quill", "The mayor has held a library card for twenty years, Mr. Plunkett. He has never once been late."], ["Norb", "He's never once borrowed a BOOK."], ["Ms. Quill", "I did say that he was my favorite."]], "vote"],
+		["Ms. Quill", [["Ms. Quill", "The mayor has held a library card for twenty years, Mr. Plunkett. He has never once been late."], ["Norb", "He's never once borrowed a book."], ["Ms. Quill", "I did say that he was my favorite."]], "vote"],
 		["Mom", [["Mom", "I went to see the mayor once, hon. About the streetlight. He heard me right out to the end."], ["Norb", "He's CARDBOARD, Mother."], ["Mom", "Well, they fixed the light."]], "vote"]],
 	"el1": [
 		["Wanda", [["Wanda", "Ten, and one more to be safe? Sugar, that's a dozen, with somebody eating on the way home."], ["Norb", "...Who's EATING?"], ["Wanda", "You've met you, hon."]]]],
@@ -40,14 +40,14 @@ const SAID := {
 	"birds": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "That bird of Kiran's was at my feeder this morning, dear."], ["Norb", "He runs on BATTERIES, Ida."], ["Mrs. Hendershot", "Well, I know that now. I've put two out. He's only looked at them."]]]],
 	"line": [
-		["Kiran", [["Kiran", "I was in that line, man. In the square."], ["Norb", "I was LAST. I never saw you."], ["Kiran", "I was behind you. You turned around and said, \"This is the end.\" So, like, I went home."]]],
+		["Kiran", [["Kiran", "I was in that line, man. In the square."], ["Norb", "I was last. I never saw you."], ["Kiran", "I was behind you. You turned around and said, \"This is the end.\" So, like, I went home."]]],
 		["Lyle", [["Lyle", "I still go and stand there some mornings, friend. Before I open up."], ["Norb", "At the GRASS?"], ["Lyle", "There's nobody in front of me now. It isn't the same."]]]],
 	"gator": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "Something in my drains says good night to me, dear. It has for years."], ["Norb", "That's LINDA."], ["Mrs. Hendershot", "Is it? I'd put \"pipes, polite\". I'll go back and fix it."]]]],
 	"holdthis": [
-		["Sheriff Buckley", [["Sheriff Buckley", "That boy with the string came by, son. He wants me for another study."], ["Norb", "What do you have to DO?"], ["Sheriff Buckley", "He won't say. He had a vest on this time. I said yes."]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "That boy with the string came by, son. He wants me for another study."], ["Norb", "What do you have to do?"], ["Sheriff Buckley", "He won't say. He had a vest on this time. I said yes."]]]],
 	"roast": [
-		["Wanda", [["Wanda", "I called that turkey line, sugar. Was that you on there?"], ["Norb", "I told you twenty minutes a POUND."], ["Wanda", "You did, hon. You also told me not to look straight at it."]]]]}
+		["Wanda", [["Wanda", "I called that turkey line, sugar. Was that you on there?"], ["Norb", "I told you twenty minutes a pound."], ["Wanda", "You did, hon. You also told me not to look straight at it."]]]]}
 const FACTS := ["News goes around this town in nine minutes. I've TIMED it. The long way is through Gus."]
 
 

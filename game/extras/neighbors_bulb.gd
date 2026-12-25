@@ -28,7 +28,7 @@ class Counter extends Mini:
 	const THEM := [["Wanda", 0.17, ["More coffee?", "Now where's that pen.", "Who had the slaw?"], "Something wrong with the light, sugar?"],
 		["Sheriff Buckley", 0.5, ["Say, Norbert.", "Is that rain?", "Hm."], "What've you got up there, son?"],
 		["Gus", 0.83, ["Howdy.", "Yep.", "Pie's good."], "Other way."]]
-	const EXCUSES := ["I'm ADMIRING it.", "I'm STRETCHING.", "There was a MOTH.", "I'm checking it for WIRES."]
+	const EXCUSES := ["I'm ADMIRING it.", "I'm STRETCHING.", "There was a MOTH.", "I'm checking it for wires."]
 	const SONG := ["LA la la LA...", "...la LA la LA...", "...la la la LA, dear NORBERT...", "(Second verse.)", "...and a COW, and a COW..."]
 	var turned := 0.0
 	var holding := false

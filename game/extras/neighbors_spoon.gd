@@ -15,7 +15,7 @@ static func go(g: Game) -> void:
 	var k := await g.play(Rounds.new())
 	Neighbors.box()["spoon_voice"] = k
 	g.lock()
-	await g.say("Norb", "Kiran KNEW. He knew the whole TIME. ...The rest of them never suspected a thing.")
+	await g.say("Norb", "Kiran knew. He knew the whole time. ...The rest of them never suspected a thing.")
 	g.hush()
 	g.loose()
 

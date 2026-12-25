@@ -23,15 +23,15 @@ static func moon(p: Place) -> void:
 	# somebody left it running
 	p.put("earth", 16.0, -7.5, 0, {}, {"free": true, "y": 4.6})
 	p.put("notice", 16.0, 1.2, 0, {"post": 1, "t": "VIEW\n(IT'S JUST\nEARTH)", "w": 1.9, "h": 1.0, "px": 0.2}, u("viewsign", "Viewpoint", "\"VIEW. IT'S JUST EARTH.\" Three stars. \"Smaller than in the pictures.\"", {"reach": 1.9}))
-	p.put("binoculars", 18.6, 1.6, 180, {}, u("moonscope", "Pay binoculars", "I can see the whole world from here. I can see Ohio. ...I can see Mrs. Hendershot. She's WAVING."))
+	p.put("binoculars", 18.6, 1.6, 180, {}, u("moonscope", "Pay binoculars", "I can see the whole world from here. I can see Ohio. ...I can see Mrs. Hendershot. She's waving."))
 	# the car park
 	p.put("hatchback", 8.4, 8.6, 0, {"t": "GLORNA 1"}, u("mooncar", "Glorna's saucer", "", {"reach": 2.6}))
 	p.put("hatchback", 17.2, 8.6, 20, {"c": "7a9ac4", "t": "4 KIDZ"}, u("mooncar2", "Family saucer", "\"GOO GIRL ON BOARD.\" There's a juice box on the roof. From the DRIVE here."))
-	p.put("hatchback", 21.8, 8.6, 340, {"c": "a0a0a8", "t": "N0T-1"}, u("mooncar3", "Beige saucer", "Beige. Parked properly. They're HERE TOO?"))
+	p.put("hatchback", 21.8, 8.6, 340, {"c": "a0a0a8", "t": "N0T-1"}, u("mooncar3", "Beige saucer", "Beige. Parked properly. They're here too?"))
 	p.put("hatchback", 6.4, 16.6, 90, {"c": "8ac08a"})
 	Places.lampposts(p, 12.6, [4.0, 14.0, 24.4])
 	p.put("bin", 25.6, 14.0, 0, {}, u("moonbin", "Trash can", "Napkins, a juice box, and a ham sandwich from 1969. It's still good. Nothing goes off up here."))
-	p.put("pylon", 30.0, 17.6, 0, {}, u("moonwaysign", "Moonway Services", "A rest stop. The Moon's a REST STOP. A quarter of a million miles of mystery, and it's got a VENDING machine.", {"reach": 1.8}))
+	p.put("pylon", 30.0, 17.6, 0, {}, u("moonwaysign", "Moonway Services", "A rest stop. The Moon's a rest stop. A quarter of a million miles of mystery, and it's got a VENDING machine.", {"reach": 1.8}))
 	_shop(p)
 	# the pumps
 	for i in 2:
@@ -55,7 +55,7 @@ static func _shop(p: Place) -> void:
 	p.put("bar", 38.0, 6.6, 0, {"w": 5.0, "c": "6a5a8a"})
 	p.put("poster", 34.4, 4.08, 0, {"c": "e8d8a8", "t": "TODAY'S\nSPECIAL:\nTHURSDAY", "px": 0.16}, u("moonspecial", "Specials board", "\"TODAY'S SPECIAL: THURSDAY.\" It's been Thursday since 1972.", {"reach": 1.8}))
 	p.put("poster", 42.4, 4.08, 0, {"c": "2a3a6a", "t": "WISH YOU\nWERE\nHEAVIER", "px": 0.17, "tc": "f0e8c8"}, u("moonposter", "Tourist poster", "\"THE MOON. WISH YOU WERE HEAVIER.\"", {"reach": 1.8}))
-	p.put("cheese", 34.0, 10.6, 90, {}, u("mooncheese", "Cheese counter", "\"GENUINE MOON CHEESE.\" So it ISN'T made of cheese. It just SELLS it. I've got seventeen blog posts to take down."))
+	p.put("cheese", 34.0, 10.6, 90, {}, u("mooncheese", "Cheese counter", "\"GENUINE MOON CHEESE.\" So it ISN'T made of cheese. It just sells it. I've got seventeen blog posts to take down."))
 	p.put("shoprack", 33.0, 13.4, 90, {}, u("moongifts", "Tiny moons", "Tiny moons. \"MADE IN OHIO.\""))
 	p.put("shoprack", 44.3, 13.8, 270)
 	p.put("table", 37.0, 11.0, 0, {"w": 1.2, "d": 1.0})
@@ -63,13 +63,13 @@ static func _shop(p: Place) -> void:
 	p.put("table", 41.6, 11.0, 0, {"w": 1.2, "d": 1.0})
 	p.put("chair", 42.6, 11.0, 270)
 	p.put("vending", 44.2, 7.0, 270, {"t": "SPACE\nFOOD", "c": "5a5a8a"}, u("spacefood", "Vending machine", "Dried ice cream. Dried soup. Dried water. \"JUST ADD WATER.\"", {"reach": 1.5}))
-	p.put("picture", 32.06, 8.0, 90, {"w": 1.0, "c": "e8e4d8"}, u("guestbook", "Framed guestbook", "\"July 1969. Two stars. No atmosphere.\" Oh, that's GOOD.", {"free": true, "reach": 1.8}))
+	p.put("picture", 32.06, 8.0, 90, {"w": 1.0, "c": "e8e4d8"}, u("guestbook", "Framed guestbook", "\"July 1969. Two stars. No atmosphere.\" Oh, that's good.", {"free": true, "reach": 1.8}))
 	p.put("tube", 38.5, 9.0, 0, {"lc": "f0ecff", "e": 1.4}, {"free": true})
 	p.put("tube", 38.5, 13.5, 0, {"lc": "f0ecff", "e": 1.2}, {"free": true})
 	for i in 3:
 		p.put("cubicledoor", 46.6 + i * 1.9, 4.6, 0, {"t": ["HUMANS", "VLEEM", "OTHER"][i], "c": ["8aa8c8", "a08ac8", "c8a88a"][i]}, u("moonloo%d" % i, ["Humans", "Vleem", "Other"][i], ["Occupied. Since when? The dust on that handle's older than me.", "\"PLEASE REMOVE ALL EYES BEFORE USE.\"", "Something in there just said \"one minute\" in four voices. I'll hold it."][i], {"reach": 1.5}))
 	p.put("sink", 47.0, 14.6, 180)
-	p.put("sink", 49.4, 14.6, 180, {}, u("moonsink", "Sink", "I washed my hands. The water went UP. I've washed my face."))
+	p.put("sink", 49.4, 14.6, 180, {}, u("moonsink", "Sink", "I washed my hands. The water went up. I've washed my face."))
 	p.put("tube", 48.5, 9.5, 0, {"lc": "e0f4ff", "e": 1.2}, {"free": true})
 
 
@@ -81,11 +81,11 @@ static func _lost(p: Place) -> void:
 	p.door(63, 21, 0, {"c": "c8a040"})
 	p.window(67, 21, 0, 4)
 	p.put("board", 64.0, 21.1, 0, {"t": "LOST PROPERTY (EARTH)", "w": 7.6, "c": "5a4a2a", "tc": "fff0c0", "glow": "ffe0a0"}, {"free": true})
-	p.put("sockpile", 72.6, 8.4, 0, {}, u("sockpile", "Mount Sock", "Every odd sock in the world. I can see eleven of mine.", {"reach": 2.4}))
-	p.put("heap", 59.4, 6.4, 0, {"of": "pens"}, u("penheap", "Pens", "Pens. All of them. Every pen I ever lent anybody. ...There's Kiran's name on most of these. I took these from KIRAN.", {"reach": 1.7}))
-	p.put("heap", 63.2, 6.0, 0, {"of": "umbrellas"}, u("umbrellaheap", "Umbrellas", "Umbrellas. Nobody's ever lost one. They were COLLECTED.", {"reach": 1.7}))
+	p.put("sockpile", 72.6, 8.4, 0, {}, u("sockpile", "Mount Sock", "Every odd sock in the world. I can see fourteen of mine. They're having a reunion.", {"reach": 2.4}))
+	p.put("heap", 59.4, 6.4, 0, {"of": "pens"}, u("penheap", "Pens", "Pens. All of them. Every pen I ever lent anybody. ...There's Kiran's name on most of these. I took these from Kiran.", {"reach": 1.7}))
+	p.put("heap", 63.2, 6.0, 0, {"of": "umbrellas"}, u("umbrellaheap", "Umbrellas", "Umbrellas. Nobody's ever lost one. They were collected.", {"reach": 1.7}))
 	p.put("heap", 66.8, 6.4, 0, {"of": "remotes"}, u("remoteheap", "Remote controls", "It wasn't behind the cushion. It was NEVER behind the cushion.", {"reach": 1.7}))
-	p.put("heap", 59.0, 12.4, 90, {"of": "lids"}, u("lidheap", "Tupperware lids", "Tupperware lids. No boxes. Just LIDS. Mother must NEVER know about this place. She'd move in.", {"reach": 1.8}))
+	p.put("heap", 59.0, 12.4, 90, {"of": "lids"}, u("lidheap", "Tupperware lids", "Tupperware lids. No boxes. Just lids. Mother must NEVER know about this place. She'd move in.", {"reach": 1.8}))
 	p.put("heap", 70.4, 14.0, 0, {"of": "keys"}, u("keyheap", "Keys", "Forty thousand keys. And a sign: \"PUMP KEY NOT IN HERE, WE CHECKED\".", {"reach": 1.7}))
 	p.put("shelf", 58.0, 3.6, 0, {"of": "boxes", "n": 1})
 	p.put("shelf", 60.4, 3.6, 0, {"of": "boxes", "n": 2}, u("lostshelf", "Labeled boxes", "\"TRAINS OF THOUGHT.\" \"FIVE MINUTES (ASSORTED).\" \"THE 1990S.\"", {"reach": 1.8}))
@@ -118,12 +118,12 @@ static func _near(p: Place) -> void:
 	for i in 26:
 		p.put("moonrock", rng.randf_range(2, 82), rng.randf_range(51, 59), rng.randf() * 360, {"n": i % 5, "s": rng.randf_range(0.7, 1.3)})
 	for q: Array in [[29.4, 38.0], [40.6, 38.6], [50.0, 45.6], [57.6, 41.0], [64.4, 47.0], [70.6, 40.6]]:
-		p.put("flat", q[0], q[1], 0, {}, u("flat%d" % int(q[0]), "Crater", ["It's PLYWOOD. The craters are PLYWOOD.", "Painted on. There's a signature. \"D. Vleem, scenic department.\"", "Propped up with a sandbag. A MOONBAG."][int(q[0]) % 3], {"reach": 1.7}))
-	p.put("lander", 45.0, 42.0, 0, {}, u("lander", "Lunar lander", "It's real. The landing was REAL. They landed on a real FAKE moon. ...There's a clamp on it.", {"reach": 2.6}))
+		p.put("flat", q[0], q[1], 0, {}, u("flat%d" % int(q[0]), "Crater", ["It's PLYWOOD. The craters are PLYWOOD.", "Painted on. There's a signature. \"D. Vleem, scenic department.\"", "Propped up with a sandbag. A moonbag."][int(q[0]) % 3], {"reach": 1.7}))
+	p.put("lander", 45.0, 42.0, 0, {}, u("lander", "Lunar lander", "It's real. The landing was real. They landed on a real FAKE moon. ...There's a clamp on it.", {"reach": 2.6}))
 	p.put("flagpole", 49.4, 41.6, 0, {"t": "THIS SIDE\nUP"}, u("moonflag", "Flag", "\"THIS SIDE UP.\"", {"reach": 1.7}))
 	p.put("rover", 38.4, 46.6, 20, {}, u("rover", "Moon buggy", "Three parking tickets. All from Kevin.", {"reach": 2.0}))
 	p.put("footprints", 46.6, 47.4, 20, {}, {"free": true})
-	p.put("footprints", 48.2, 48.4, 340, {}, u("smallstep", "Footprints", "One small step. And another one next to it. In SLIPPERS.", {"free": true, "reach": 1.9}))
+	p.put("footprints", 48.2, 48.4, 340, {}, u("smallstep", "Footprints", "One small step. And another one next to it. In slippers.", {"free": true, "reach": 1.9}))
 	p.put("golfballs", 34.0, 43.0, 0, {}, u("moongolf", "Golf balls", "Somebody's been practicing. For fifty years."))
 	p.put("bigswitch", 75.0, 45.8, 0, {}, u("bigswitch", "The switch", "FULL. HALF. CRESCENT. OFF. All this time, it's been KEVIN.", {"reach": 1.9}))
 	p.put("dustbag", 72.6, 45.8, 10)
@@ -181,7 +181,7 @@ static func _concourse(p: Place) -> void:
 	p.put("kiosk", 50.4, 27.4, 0, {"t": "PAGER CASES"}, u("pagerkiosk", "Kiosk", "Pager cases. For pagers. \"NEW THIS SEASON.\" WHICH season?", {"reach": 1.6}))
 	p.put("kiosk", 60.6, 27.4, 0, {"t": "YOUR NAME ON RICE", "c": "4a7a6a"}, u("ricekiosk", "Kiosk", "\"YOUR NAME ON A GRAIN OF RICE.\" They've got NORBERT. They've got a whole BAG of Norberts.", {"reach": 1.6}))
 	p.put("kiddieride", 47.0, 22.2, 0, {}, u("kiddieride", "Small saucer", "Twenty five cents. I'm over the height limit. I've been over the height limit since I was six.", {"reach": 1.7}))
-	p.put("segway", 53.0, 31.0, 40, {}, u("segway", "Security vehicle", "\"MALL ONE.\" Four miles an hour. Nobody's ever got away. Nobody's ever TRIED."))
+	p.put("segway", 53.0, 31.0, 40, {}, u("segway", "Security vehicle", "\"MALL ONE.\" Four miles an hour. Nobody's ever got away. Nobody's ever tried."))
 	for q: Array in [[8.0, 31.6], [20.0, 23.0], [33.0, 31.8], [56.0, 23.0], [66.0, 31.8], [77.6, 23.4], [77.6, 31.8]]:
 		p.put("deadplant", q[0], q[1], 0, {}, u("deadplant%d" % int(q[0]), "Plant", ["It's dead. Somebody's still paying to have it watered.", "There's a tag. \"PLASTIC. DO NOT WATER.\" It's dead ANYWAY."][int(q[0]) % 2]))
 	for q: Array in [[14.0, 24.6], [14.0, 29.4], [66.0, 25.0], [72.0, 29.4]]:
@@ -193,10 +193,10 @@ static func _concourse(p: Place) -> void:
 
 static func _hats(p: Place) -> void:
 	for i in 3:
-		p.put("hatwall", 6.4 + i * 3.9, 5.5, 0, {"n": i * 2}, u("hatwall%d" % i, "Hats", ["Fedoras. Hundreds. I can hear them. They're saying \"m'lady\".", "Homburgs. Porkpies. A bowler. I've gone all WARM.", "Every hat I've ever drawn in a margin. This is what heaven's like. It smells like felt."][i], {"reach": 1.8}))
+		p.put("hatwall", 6.4 + i * 3.9, 5.5, 0, {"n": i * 2}, u("hatwall%d" % i, "Hats", ["Fedoras. Hundreds. I can hear them. They're saying \"m'lady\".", "Homburgs. Porkpies. A bowler. I've gone all warm.", "Every hat I've ever drawn in a margin. This is what heaven's like. It smells like felt."][i], {"reach": 1.8}))
 	p.put("hatstand", 7.0, 10.6, 0, {"c": "7a6a58", "wide": 1}, u("widehat", "Hat on a pillow", "\"THE FEDORA. Brim: 2 3/4 inches.\" It's bigger than mine. It's a LOT bigger than mine."))
 	p.put("hatstand", 14.6, 10.6, 0, {"c": "8a2f36"})
-	p.put("hatscale", 11.0, 9.4, 0, {}, u("hatscale", "Brim scale", "Brass. Swiss. It knows what you ARE.", {"reach": 1.7}))
+	p.put("hatscale", 11.0, 9.4, 0, {}, u("hatscale", "Brim scale", "Brass. Swiss. It knows what you are.", {"reach": 1.7}))
 	p.put("bar", 6.6, 14.4, 90, {"w": 3.0, "c": "4a2a1e", "till": 0})
 	p.put("shelf", 4.5, 11.0, 90, {"of": "books", "n": 1}, u("hatbook", "Sales ledger", "Every hat sold since 1961. In fountain pen."))
 	p.put("rug", 11.0, 13.6, 0, {"w": 5.0, "d": 3.0, "c": "8a6a3a"})
@@ -229,7 +229,7 @@ static func _food(p: Place) -> void:
 static func _arcade(p: Place) -> void:
 	var names := ["GNOME INVADERS", "SPACE RACCOON", "TAX RETURN 2", "LAWN HERO", "PIGEON FIGHTER"]
 	for i in 5:
-		p.put("arcade", 54.0 + i * 1.6, 5.9, 0, {"t": names[i], "c": ["3a7a4a", "3a3a7a", "7a3a4a", "4a6a2a", "6a4a7a"][i]}, u("cab%d" % i, names[i].capitalize(), ["", "High score: MOM.", "High score: MOM. Bonus level: MOM.", "High score: MOM. She got the STRIPES.", "High score: MOM. Second: also MOM."][i], {"reach": 1.4}))
+		p.put("arcade", 54.0 + i * 1.6, 5.9, 0, {"t": names[i], "c": ["3a7a4a", "3a3a7a", "7a3a4a", "4a6a2a", "6a4a7a"][i]}, u("cab%d" % i, names[i].capitalize(), ["", "High score: MOM.", "High score: MOM. Bonus level: MOM.", "High score: MOM. She got the STRIPES.", "High score: MOM. Second: also Mom."][i], {"reach": 1.4}))
 	p.put("claw", 63.6, 6.0, 0, {}, u("claw", "Grabduction", "", {"reach": 1.5}))
 	p.put("claw", 65.2, 6.0, 0, {"c": "4a8ac8"})
 	p.put("prizes", 64.6, 11.2, 0, {}, u("prizes", "Prize counter", "One comb: sixty five tickets. One radio: nine million tickets. Somebody's reserved the disco lights.", {"reach": 1.9}))
@@ -268,7 +268,7 @@ static func _south(p: Place) -> void:
 	p.put("vending", 35.6, 37.0, 90, {"t": "GUM", "c": "8a4a6a"}, u("gumvend", "Vending machine", "Gum. Used."))
 	p.put("tube", 41.0, 41.0, 0, {"lc": "ffe8dc", "e": 1.3}, {"free": true})
 	# security, such as it is
-	p.put("monitors", 56.6, 34.7, 0, {}, u("mallmonitors", "Security screens", "Seven cameras. Seven pictures of nobody. In one of them, nobody's WAVING.", {"reach": 1.9}))
+	p.put("monitors", 56.6, 34.7, 0, {}, u("mallmonitors", "Security screens", "Seven cameras. Seven pictures of nobody. In one of them, nobody's waving.", {"reach": 1.9}))
 	p.put("desk", 56.8, 39.0, 0, {"c": "5a5a60"})
 	p.put("filing", 50.0, 37.0, 90, {}, u("mallfiling", "Filing cabinet", "\"BANNED.\" There's one file. It's a pigeon."))
 	p.put("tube", 54.0, 41.0, 0, {"lc": "e8f0ff", "e": 1.2}, {"free": true})

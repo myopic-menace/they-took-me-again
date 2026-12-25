@@ -26,4 +26,4 @@ const CASES := [
 		"post": ["GNOME FOUND IN PIECES", "Five confess, all to the wrong day", "A garden gnome on Maple Street is recovering after what police call \"nine years of guilt\". The Sheriff has asked anybody else who broke him to form a line. There's a line."]},
 ]
 
-const FACTS := ["Garden gnomes were banned from the fanciest flower show in the world for a hundred years. Nobody's ever said what they DID."]
+const FACTS := ["Garden gnomes were banned from the fanciest flower show in the world for a hundred years. ALL of them. For something ONE of them did."]

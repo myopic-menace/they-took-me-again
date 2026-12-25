@@ -5,46 +5,46 @@ extends RefCounted
 ##
 ## Extras.box("homes"): eve_<home>_<id> (an odd evening that came to two stars or more).
 
-const FACTS := [["hm_court", "Most people hide the spare key within six feet of the door. I'm not saying that to be HELPFUL. I'm saying MOVE it."],
-	["@Lady With A Leash", "A dog knows it's going for a walk before you do. He's seen how you look at your SHOES."],
-	"One letter in every thirty goes to the wrong house. Somewhere out there, a man's got all my COUPONS.",
-	"There was a parrot who called a cab. It CAME. Nobody's ever explained the tip.",
+const FACTS := [["hm_court", "Most people hide the spare key within six feet of the door. I'm not saying that to be helpful. I'm saying MOVE it."],
+	["@Lady With A Leash", "A dog knows it's going for a walk before you do. He's seen how you look at your shoes."],
+	"One letter in every thirty goes to the wrong house. Somewhere out there, a man's got all my coupons.",
+	"There was a parrot who called a cab. It came. Nobody's ever explained the tip.",
 	"Lightning's hotter than the sun. For about as long as it takes to say \"ow\"."]
 const HATS := [["matfedora", "The Welcome Mat", "It says WELCOME. There's a spare key under the brim. Everybody KNOWS there's a key under the brim.", "won"]]
 const MEDALS := {"hm_evenings": ["Twelve Odd Evenings", "I've minded six houses on the WRONG night. Twice each. Nothing died. One plant's plastic.", "See everything that can be the matter with an evening on Teaspoon Court, and come out with two stars."]}
 
 ## [id, what it's called, the P.S. on the note, what he makes of it, and what's said at the door]
 const ODD := {
-	"pet": [["sides", "WHO WENT FIRST", "\"P.S. HE SAYS I ALWAYS GET DONE FIRST. SO I'VE WRITTEN DOWN WHOSE TURN IT IS. DO THAT SIDE FIRST. HE CHECKS.\"", "It says LEFT, or it says RIGHT. I've got to start on the side it SAYS.",
+	"pet": [["sides", "WHO WENT FIRST", "\"P.S. HE SAYS I ALWAYS GET DONE FIRST. SO I'VE WRITTEN DOWN WHOSE TURN IT IS. DO THAT SIDE FIRST. HE CHECKS.\"", "It says LEFT, or it says RIGHT. I've got to start on the side it says.",
 			[["One Peterson", "Did he go first?"], ["Norb", "Half the time."], ["One Peterson", "Which half?"], ["Norb", "...The first half."], ["One Peterson", "I KNEW it."]]],
-		["home", "ONE OF THEM STAYED IN", "\"P.S. I'M OUT. HE ISN'T. HE SAYS HE WON'T BE ANY TROUBLE. HE'S NEVER BEEN ANY TROUBLE. THAT'S WHAT'S WRONG WITH HIM.\"", "He's in. He's standing in front of things. If he's in the way, I'll have to ask him NICELY.",
-			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" nine times. I said it ten."], ["One Peterson", "He's never said it to ME."], ["The Other Peterson", "I've never been in FRONT of you."]]]],
-	"cop": [["cans", "HE'S BEEN SAVING CANS", "\"P.S. I'VE PUT DOWN A FEW MORE CANS. I'VE BEEN HAVING A LOT OF PEACHES.\"", "That's not a few more. That's every can there IS. I'll have to go on tiptoe, the whole way.",
-			[["Sheriff Buckley", "Find the cans all right?"], ["Norb", "I found SOME of them, Dale."], ["Sheriff Buckley", "A man rests easy, behind that many peaches."], ["Norb", "You could just get a better LOCK."], ["Sheriff Buckley", "I've got a lock. The peaches are for company."]]],
-		["walk", "THE PRISONER'S WALKING", "\"P.S. HE WALKS IN HIS SLEEP. YOU CAN'T WAKE HIM. I DON'T KNOW WHY. IT'S IN THE MANUAL.\"", "He's up. His eyes are shut. He's on PATROL. I've got to keep out of his way. Or creep.",
-			[["Sheriff Buckley", "Did he get far?"], ["Norb", "He did the whole house. Twice. He arrested the couch."], ["Sheriff Buckley", "What for?"], ["Norb", "Lying down in a public PLACE."], ["Sheriff Buckley", "...That's a good arrest."]]]],
-	"qui": [["honest", "THE PARROT'S RIGHT", "\"P.S. DEWEY HAS EATEN THE LIST. I HAVE HAD A WORD. HE HAS PROMISED TO TELL THE TRUTH UNTIL BEDTIME.\"", "The list's all beak marks. I've got to do what the PARROT says. This is how it starts.",
-			[["Ms. Quill", "Did he tell the truth?"], ["Norb", "Every word. It was HORRIBLE. He told me about my posture."], ["Dewey", "SHOULDERS!"], ["Ms. Quill", "He may go back to lying now."], ["Dewey", "THANK YOU, MR. PLUNKETT!"], ["Norb", "...Was that a lie?"]]],
-		["wet", "THE VOWELS RAN", "\"P.S. I AM SORRY ABOUT THE NOTE. IT HAS BEEN IN THE RAIN. THE CONSONANTS WERE IN WATERPROOF INK. THE VOWELS WERE NOT.\"", "She's got two kinds of ink. The vowels have come OFF. That's all right. I read that way ANYWAY.",
-			[["Ms. Quill", "You managed the note."], ["Norb", "I only got one wrong. I thought it said \"DUST THE RILE\"."], ["Ms. Quill", "And did you?"], ["Norb", "I dusted EVERYTHING. In case one of them was riled."]]]],
-	"led": [["two", "THERE'S A FRIEND STAYING", "\"P.S. DUCHESS HAS A GENTLEMAN FRIEND STAYING. HE'S VERY WELL BEHAVED. YOU WON'T EVEN SEE HIM.\"", "There's two collars. There's TWO of them. One's in front of me. So where's... oh, he's BEHIND me.",
-			[["Lady With A Leash", "Did they get on?"], ["Norb", "They took it in TURNS. One had the blanket, and the other one had my belt."], ["Lady With A Leash", "That's Baron. He's shy, hon."], ["Norb", "I'm holding my pants UP. How's that shy?"]]],
-		["storm", "SHE DOESN'T LIKE THUNDER", "\"P.S. THERE'S A STORM COMING, HON. SHE'LL HIDE. SHE THINKS IF SHE CAN'T SEE IT, IT CAN'T SEE HER. DON'T TELL HER.\"", "She's INVISIBLE. And she's HIDING. I'll have to listen for the collar. It shakes when she does.",
+		["home", "ONE OF THEM STAYED IN", "\"P.S. I'M OUT. HE ISN'T. HE SAYS HE WON'T BE ANY TROUBLE. HE'S NEVER BEEN ANY TROUBLE. THAT'S WHAT'S WRONG WITH HIM.\"", "He's in. He's standing in front of things. If he's in the way, I'll have to ask him nicely.",
+			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" nine times. I said it ten."], ["One Peterson", "He's never said it to ME."], ["The Other Peterson", "I've never been in front of you."]]]],
+	"cop": [["cans", "HE'S BEEN SAVING CANS", "\"P.S. I'VE PUT DOWN A FEW MORE CANS. I'VE BEEN HAVING A LOT OF PEACHES.\"", "That's not a few more. That's every can there is. I'll have to go on tiptoe, the whole way.",
+			[["Sheriff Buckley", "Find the cans all right?"], ["Norb", "I found SOME of them, Dale."], ["Sheriff Buckley", "A man rests easy, behind that many peaches."], ["Norb", "You could just get a better lock."], ["Sheriff Buckley", "I've got a lock. The peaches are for company."]]],
+		["walk", "THE PRISONER'S WALKING", "\"P.S. HE WALKS IN HIS SLEEP. YOU CAN'T WAKE HIM. I DON'T KNOW WHY. IT'S IN THE MANUAL.\"", "He's up. His eyes are shut. He's on patrol. I've got to keep out of his way. Or creep.",
+			[["Sheriff Buckley", "Did he get far?"], ["Norb", "He did the whole house. Twice. He arrested the couch."], ["Sheriff Buckley", "What for?"], ["Norb", "Lying down in a public place."], ["Sheriff Buckley", "...That's a good arrest."]]]],
+	"qui": [["honest", "THE PARROT'S RIGHT", "\"P.S. DEWEY HAS EATEN THE LIST. I HAVE HAD A WORD. HE HAS PROMISED TO TELL THE TRUTH UNTIL BEDTIME.\"", "The list's all beak marks. I've got to do what the PARROT says. I've voted for worse.",
+			[["Ms. Quill", "Did he tell the truth?"], ["Norb", "Every word. It was horrible. He told me about my posture."], ["Dewey", "SHOULDERS!"], ["Ms. Quill", "He may go back to lying now."], ["Dewey", "THANK YOU, MR. PLUNKETT!"], ["Norb", "...Was that a lie?"]]],
+		["wet", "THE VOWELS RAN", "\"P.S. I AM SORRY ABOUT THE NOTE. IT HAS BEEN IN THE RAIN. THE CONSONANTS WERE IN WATERPROOF INK. THE VOWELS WERE NOT.\"", "She's got two kinds of ink. The vowels have come off. That's all right. I read that way anyway.",
+			[["Ms. Quill", "You managed the note."], ["Norb", "I only got one wrong. I thought it said \"DUST THE RILE\"."], ["Ms. Quill", "And did you?"], ["Norb", "I dusted everything. In case one of them was riled."]]]],
+	"led": [["two", "THERE'S A FRIEND STAYING", "\"P.S. DUCHESS HAS A GENTLEMAN FRIEND STAYING. HE'S VERY WELL BEHAVED. YOU WON'T EVEN SEE HIM.\"", "There's two collars. There's TWO of them. One's in front of me. So where's... oh, he's behind me.",
+			[["Lady With A Leash", "Did they get on?"], ["Norb", "They took it in turns. One had the blanket, and the other one had my belt."], ["Lady With A Leash", "That's Baron. He's shy, hon."], ["Norb", "I'm holding my pants up. How's that shy?"]]],
+		["storm", "SHE DOESN'T LIKE THUNDER", "\"P.S. THERE'S A STORM COMING, HON. SHE'LL HIDE. SHE THINKS IF SHE CAN'T SEE IT, IT CAN'T SEE HER. DON'T TELL HER.\"", "She's invisible. And she's hiding. I'll have to listen for the collar. It shakes when she does.",
 			[["Lady With A Leash", "How was she in the storm?"], ["Norb", "She was under the bed. I said it was only weather. She put her chin on my foot."], ["Norb", "I don't like it either."], ["Lady With A Leash", "She knows, hon. That's why she let you find her."]]]],
-	"jog": [["signs", "HE'S STARTED READING THE SIGNS", "\"P.S. I'M DOING WHAT THE SIGNS SAY TONIGHT! IT'S THE LAW! BUT I CAN ONLY GO LEFT! SO IF I CALL, TELL ME HOW MANY LEFTS IT IS!\"", "It's just TURNING. You face a way, and you keep going left till you're facing the way you want.",
+	"jog": [["signs", "HE'S STARTED READING THE SIGNS", "\"P.S. I'M DOING WHAT THE SIGNS SAY TONIGHT! IT'S THE LAW! BUT I CAN ONLY GO LEFT! SO IF I CALL, TELL ME HOW MANY LEFTS IT IS!\"", "It's just turning. You face a way, and you keep going left till you're facing the way you want.",
 			[["Jogging Man", "I obeyed EVERY sign!"], ["Norb", "How many lefts is that?"], ["Jogging Man", "A hundred and six! I'm dizzy, and I'm LEGAL!"]]],
-		["sort", "EVERYBODY ELSE'S MAIL", "\"P.S. THEY'VE STARTED SENDING ME THE NEIGHBORS' MAIL AS WELL! THERE WASN'T ANY ROOM FOR IT AT THEIRS! JUST PUT IT WITH WHOEVER IT SOUNDS LIKE!\"", "The addresses have rubbed off. I've got to work out whose it is from what it IS. That's not snooping. That's SORTING.",
-			[["Jogging Man", "You sorted it!"], ["Norb", "I know things about this street, now. The Sheriff gets a magazine about FISH. It's got a letters page. He's ON it."], ["Jogging Man", "Is there one for me?"], ["Norb", "There's a postcard. It's from you. You're having a lovely TIME."]]]],
+		["sort", "EVERYBODY ELSE'S MAIL", "\"P.S. THEY'VE STARTED SENDING ME THE NEIGHBORS' MAIL AS WELL! THERE WASN'T ANY ROOM FOR IT AT THEIRS! JUST PUT IT WITH WHOEVER IT SOUNDS LIKE!\"", "The addresses have rubbed off. I've got to work out whose it is from what it is. That's not snooping. That's sorting.",
+			[["Jogging Man", "You sorted it!"], ["Norb", "I know things about this street, now. The Sheriff gets a magazine about fish. It's got a letters page. He's ON it."], ["Jogging Man", "Is there one for me?"], ["Norb", "There's a postcard. It's from you. You're having a lovely time."]]]],
 	"kid": [["opposite", "OPPOSITE NIGHT", "\"P.S. IT'S OPPOSITE NIGHT. IT'S BEEN OPPOSITE NIGHT SINCE BREAKFAST. I SAID HE COULDN'T. THAT WAS MY MISTAKE.\"", "Warm's cold. Cold's warm. If he says I'm FREEZING, I'm standing on it.",
 			[["Some Kid", "I had a terrible time. You were terrible at it. Don't come back."], ["Norb", "..."], ["Norb", "I didn't like it either, kid."], ["Some Kid's Mom", "That's the nicest thing he's ever said to anybody."]]],
-		["moves", "HE KEEPS MOVING THEM", "\"P.S. HE'S WORKED OUT HE CAN HIDE THINGS TWICE.\"", "He moves them. While I'm LOOKING. That's not in the rules. ...I'd have done it, though.",
+		["moves", "HE KEEPS MOVING THEM", "\"P.S. HE'S WORKED OUT HE CAN HIDE THINGS TWICE.\"", "He moves them. While I'm looking. That's not in the rules. ...I'd have done it, though.",
 			[["Some Kid", "You're good. I moved the rock four times."], ["Norb", "I know. I could hear you laughing."], ["Some Kid", "That was a decoy laugh."], ["Norb", "...It was a really good one."]]]]}
 const PEACHES := [Vector3(26.0, 0, 12.6), Vector3(27.6, 0, 11.2), Vector3(29.6, 0, 11.6), Vector3(31.2, 0, 10.0), Vector3(29.4, 0, 10.0), Vector3(26.6, 0, 8.2), Vector3(26.4, 0, 6.8), Vector3(31.0, 0, 7.4), Vector3(30.8, 0, 6.6)]
 const PATROL := [Vector3(28.5, 0, 12.0), Vector3(26.0, 0, 10.8), Vector3(26.4, 0, 7.4), Vector3(26.4, 0, 10.6), Vector3(30.2, 0, 11.4), Vector3(31.4, 0, 7.4), Vector3(31.6, 0, 10.6)]
 ## What the parrot says when he's telling the truth.
 const TRUTH := {"hm_q_desk": "HER DIARY'S OPEN! SHUT IT!", "hm_q_shelf": "ONE BOOK'S IN BACKWARDS!", "hm_q_drums": "THE SNARE'S TOO TIGHT!", "hm_q_poster": "THE POSTER'S FALLING OFF!", "hm_q_rule": "THE RULE'S ALL DUSTY!", "hm_dewey": "ONE SEED! FOR DEWEY! THAT'S TRUE, TOO!"}
 const DENS := {"hm_l_couch": "under the couch", "hm_l_bed": "under her own bed", "hm_l_tv": "behind the television", "hm_l_treats": "in the kitchen, by the jar"}
-const SCARED := ["?den", "She's hiding. Listen for the collar.", "", "She's still under there. I can hear her being SMALL."]
+const SCARED := ["?den", "She's hiding. Listen for the collar.", "", "She's still under there. I can hear her being small."]
 ## [what the sign says, how many lefts that is]
 const SIGNS := [["\"It says NO LEFT TURN! RIGHT ONLY! How many lefts is a RIGHT?\"", 3], ["\"It says GO BACK! WRONG WAY! How many lefts till I'm facing BACK?\"", 2], ["\"It says LEFT LANE MUST TURN LEFT! That's me! How many is that?\"", 1], ["\"It says YOU ARE HERE! There's an arrow! It goes all the way AROUND!\"", 4], ["\"I turned left at a sign that said DON'T! How many MORE till I'm how I was?\"", 3], ["\"I went right! By ACCIDENT! I've never BEEN right! How do I undo it?\"", 1], ["\"I've done two lefts, and there's a cow! I want to be how I was before the COW!\"", 2]]
 ## [what it is, whose it is, and two people it isn't for]
@@ -218,7 +218,7 @@ func _storm(dt: float, out: bool) -> void:
 		Sound.play("thunder")
 		g.stage.shake = 0.12
 		if sit.hand != "":
-			g.bark("I JUMPED. I've dropped %s. It's gone back where it WAS. I don't ask how, in this house." % sit.hand)
+			g.bark("I jumped. I've dropped %s. It's gone back where it was. I don't ask how, in this house." % sit.hand)
 			sit.hand = ""
 		if den == "":
 			den = (DENS.keys() as Array).pick_random()
@@ -261,7 +261,7 @@ func stops(q: Dictionary, thing: String) -> bool:
 	if id == "sides" and q.a == q.b and not thing.ends_with("_" + q.get("first", "a")):
 		q.left -= 3.0
 		Sound.play("bonk", -6.0)
-		g.bark(Fresh.of(["Wrong Peterson. He'd have been THRILLED. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's cutting in LINE. In his own HOUSE."]))
+		g.bark(Fresh.of(["Wrong Peterson. He'd have been thrilled. That's the problem.", "No. It's the OTHER one's turn. It says so.", "That's cutting in line. In his own house."]))
 		return true
 	if id == "home" and thing.ends_with("_b"):
 		var who: Person = g.place.folk["The Other Peterson"]
@@ -282,8 +282,8 @@ func sorts() -> void:
 	var l: Array = m.slice(1)
 	l.shuffle()
 	await Homes.say(sit.s, [["Norb", m[0]]])
-	if l[await Workshop.choose(sit.s, l)] == m[1]: sit.g.bark(Fresh.of(["That's them. That's them ALL over.", "Obviously. I'd know that person ANYWHERE.", "In the pile. That's what they get for having a PERSONALITY."]))
-	else: _longer("It isn't, is it? It's for %s. I've got to go and get it BACK." % m[1])
+	if l[await Workshop.choose(sit.s, l)] == m[1]: sit.g.bark(Fresh.of(["That's them. That's them ALL over.", "Obviously. I'd know that person anywhere.", "In the pile. That's what they get for having a personality."]))
+	else: _longer("It isn't, is it? It's for %s. I've got to go and get it back." % m[1])
 
 
 ## However many lefts it is.
@@ -292,8 +292,8 @@ func turns() -> void:
 	Sound.play("beep")
 	await Homes.say(sit.s, [["Jogging Man", q[0]]])
 	var i := await Workshop.choose(sit.s, ["\"One left, Miles.\"", "\"Two lefts, Miles.\"", "\"Three lefts, Miles.\"", "\"Four lefts, Miles.\""])
-	if i + 1 == q[1]: sit.g.bark(Fresh.of(["He's done it. I heard him LEAN.", "That's right. I mean it's LEFT. You know what I mean.", "He says thank you. He's saying it going around a CORNER."]))
-	else: _longer("That was %d, wasn't it? He's facing a HEDGE. He says it's a very nice hedge." % q[1])
+	if i + 1 == q[1]: sit.g.bark(Fresh.of(["He's done it. I heard him lean.", "That's right. I mean it's left. You know what I mean.", "He says thank you. He's saying it going around a corner."]))
+	else: _longer("That was %d, wasn't it? He's facing a hedge. He says it's a very nice hedge." % q[1])
 
 
 func _longer(why: String) -> void:
