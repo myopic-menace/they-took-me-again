@@ -9,6 +9,7 @@ const TOWNS := ["pudding", "basement"]
 
 
 func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await _secs(1.0)
