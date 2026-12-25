@@ -621,7 +621,7 @@ class Bore extends Mini:
 	## one is dull enough.
 	## Each: [the dull one, how it goes on, the other one, what Brad says to that]
 	const PAIRS := [["How the brim of a hat is measured.", "There's the tape method. And there's the CALIPER method. I'll do both.", "The man who ate his own hat.", "He ATE it? Bro. Did he finish it?"],
-		["Who prints our parking signs.", "It's a firm in Dayton. They also do \"NO DIVING\".", "What's UNDER our parking signs.", "There's something UNDER them? Chat, are you hearing this?"],
+		["Who prints our parking signs.", "It's a company in Dayton. They also do \"NO DIVING\".", "What's UNDER our parking signs.", "There's something UNDER them? Chat, are you hearing this?"],
 		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole TRAIN?"],
 		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned YOURSELF? What did you DO?"],
 		["Carpet tiles. A timeline.", "Before carpet tiles, there was only carpet.", "The carpet they won't let me describe.", "Okay, but like, what COLOR is it?"],
