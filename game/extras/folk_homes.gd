@@ -149,6 +149,17 @@ static func settle(g: Game, now := false) -> void:
 		if (w.get_meta("fk") != q[3] or w.pose != q[3]) and hid.call(w.position): put_in(p, w, k)
 
 
+static var _next := 0.0
+## He's seen all there is to see in there, once he's had a look at everything.
+static func tick(g: Game, dt: float) -> void:
+	_next -= dt
+	if _next > 0.0: return
+	_next = 0.5
+	var k := HsHomes.home_now(g)
+	if not INSIDES.has(k) or HsHomes.num("done_" + k) > 0: return
+	if g.place.things.keys().all(func(id: String) -> bool: return not id.begins_with("hs_%s_" % k) or G.looked.has(id)): HsHomes.done(k)
+
+
 static func inside(home: String, r: HsHomes.Fit) -> void:
 	r.put("bulb", 3.0, 3.4, 0, {"e": 1.3})
 	match home:
