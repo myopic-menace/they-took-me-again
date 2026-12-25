@@ -141,6 +141,100 @@ static func odd(s: Story, id: String) -> bool:
 	return true
 
 
+## Looked at again. He goes past the same things three or four times, and they don't always stay put. The last one's the one that stays.
+const TWICE := {
+	"slab": ["It's sunk in the middle. That's MY middle.", "There's a mint on the pillow. There wasn't a pillow."],
+	"probe": ["Ninety eight point six. I'm keeping it off the RECORD."],
+	"duck": ["I squeezed it. Somebody down the hall squeaked BACK."],
+	"cone": ["It's looking well. Better than on the interstate."],
+	"scream": ["Somebody's written \"THANK YOU\" underneath. In the same handwriting."],
+	"waitbench": ["Two dents. One's mine. The other one's about as wide as a traffic cone."],
+	"alienplant": ["It's leaning on my shoulder. I've stopped moving. I don't want to be RUDE."],
+	"magazines": ["\"Ten Ways To Tell If It's A Hat.\" I've read worse.", "I did the quiz. I'm \"MOSTLY DOME\"."],
+	"labtable": ["Red's winning. There's nobody playing red."],
+	"hand": ["...Fine. There. Nobody SAW that.", "It wants another one. I've started something."],
+	"labgoal": ["Under it, small: \"OR A CONE, IF PUSHED.\""],
+	"labconsole": ["It went up again. I only LOOKED at it."],
+	"lamppod": ["Somebody's given it a little hat. Now I'm not sure EITHER."],
+	"gusreview": ["There's a second page. \"P.S. Better breakfast than the motel.\""],
+	"hab_couch": ["I sat on it. It walked me closer to the TV."],
+	"hab_tv": ["He's still there. He's got a snack now. It's MY snack."],
+	"hab_stove": ["Somebody's basted it."],
+	"hab_toilet": ["They've changed the flowers. They've put a CARD in."],
+	"hab_fridge": ["I closed it. I opened it. Two grapes. I'm not doing that again."],
+	"hab_pic": ["Left to right: Judy, me, Mop, Other Mop, Judy's sister. They've got us standing by HEIGHT."],
+	"slimebar": ["Regret's nearly empty. Corn hasn't been touched."],
+	"yogurt": ["It's moved closer to the front."],
+	"recdesk": ["I filled in the \"why\". I put \"why not\". It's been stamped."],
+	"helm": ["\"APOLOGIZE\" is worn right down. \"GO\" still has the sticker on."],
+	"globe": ["I gave it a spin. Everybody grabbed something. I put it back."],
+	"lostfound": ["Somebody's paired up the shoes. By how they'd get ALONG."],
+	"gnomepod": ["He's facing me now. He was facing the wall."],
+	"porthole": ["There's our street. There's one light on, in a basement. I LEFT it on. She'll have a fit."],
+	"incident": ["It's gone up by one since I last looked. I was only STANDING here."],
+	"mindland": ["Somebody's added \"SORRY\", in pencil. They've been talking to somebody."],
+	"beigesofa": ["There's another man on it. No, that's the arm."],
+	"dayssince": ["It still says ALL OF THEM. The eraser's warm."],
+	"monitors": ["Mother's on number six. She's looking right at the camera. She's holding up a SANDWICH.", "They've got one just for Brad. It's on mute."],
+	"boxkite": ["I knocked. Somebody said \"kite\"."],
+	"boxkite2": ["It stopped humming when I got close. It's being POLITE."],
+	"notgnome": ["He blinked. The label's changed. \"PROBABLY A GNOME.\""],
+	"golfballs": ["One's got a name on. \"KEVIN.\" Who's KEVIN?"],
+	"notme": ["He's got better posture than I have. They could've ASKED me to stand up."],
+	"decaf": ["There's a petition to bring back regular. It's got one signature. It's been crossed out by the same pen."],
+	"bfridge": ["The seventh one says \"THIS ONE IS A SANDWICH\". Nobody's touched it. It's obviously a TRAP."],
+	"hangin": ["You can still tell it's hanging in there. You can tell from the BRANCH."],
+	"beigevend": ["I bought the diet ones. I ate one. I couldn't tell you WHEN."],
+	"trufflepic": ["There's a little card. \"Artist unknown.\" I SIGNED it."],
+	"walknotice": ["I read it twice. That's too interesting. I'll walk on."],
+	"tractor": ["It's a foot to the left of where it was."],
+	"cow46": ["She blinked. ...I take it back. That was the other eye."],
+	"silo": ["There's a scorch mark. That was 2011. I'd like to thank Gus for not mentioning it."],
+	"cowstack": ["The top one's asleep. The bottom one's a SAINT."],
+	"scarecrow": ["He's got my sleeves. He's got a better crow problem."],
+	"mazesign": ["Under the four dollars: \"FIVE FOR NORBERT.\" That's for the search party."],
+	"viewsign": ["Somebody's written \"parking was good\"."],
+	"moonscope": ["She's still waving. ...I'll wave back. It'd be RUDE not to."],
+	"mooncar2": ["It's an open juice box. On the Moon. Not one drop's gone anywhere. It doesn't know it CAN."],
+	"mooncar3": ["There's a ticket on it. \"PARKED TOO WELL.\""],
+	"moonbin": ["...No. It's a historic sandwich. It belongs to EVERYBODY."],
+}
+
+
+static func twice(id: String, first: String) -> String:
+	if not TWICE.has(id) or first == "": return first
+	var n := int(G.looked.get("tw_" + id, 0))
+	G.looked["tw_" + id] = mini(n + 1, 9)
+	return first if n == 0 else TWICE[id][mini(n, TWICE[id].size()) - 1]
+
+
+## Word gets around about the story, too. [who, from this step, until this one, what's said], once each.
+const WORD := [
+	["Wanda", "sheriff", "paid", [["Wanda", "Ida says you came down in her begonias, sugar."], ["Norb", "From SPACE, Wanda."], ["Wanda", "Well, sit down, then. That's a long way on an empty stomach."]]],
+	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did WHAT have cup holders?"], ["Some Kid", "The SHIP."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
+	["Ms. Quill", "sheriff", "sneak1", [["Ms. Quill", "I've moved the books on flying saucers, Mr. Plunkett. They're at your height now."], ["Norb", "So you BELIEVE me."], ["Ms. Quill", "I believe you've been using the globe as a stepstool."]]],
+	["Brad", "paid", "board", [["Brad", "Bro. How does it END?"], ["Norb", "How does WHAT end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
+	["Dot", "paid", "board", [["Dot", "I hear you had a job, hon. How was it?"], ["Norb", "It was a whole DAY, Dot."], ["Dot", "They do come like that."]]],
+	["Wanda", "post", "board", [["Wanda", "Dale can't stop talking about your slides, sugar."], ["Norb", "FINALLY. Which one?"], ["Wanda", "The otter."], ["Norb", "The otter wasn't PART of it!"], ["Wanda", "I'd have opened with the otter, hon."]]],
+	["Sheriff Buckley", "post", "board", [["Sheriff Buckley", "Your photographs went in the good drawer, son."], ["Norb", "And who's going to LOOK at them in there?"], ["Sheriff Buckley", "Me. It's where I keep the forks."]]],
+	["Mrs. Hendershot", "post", "board", [["Mrs. Hendershot", "I kept the chair, dear."], ["Norb", "That's OUR chair."], ["Mrs. Hendershot", "I know. I've got it written down."]]],
+	["Kiran", "post", "board", [["Kiran", "How'd the presentation go, man?"], ["Norb", "They asked about the CHAIRS."], ["Kiran", "Dude. They asked QUESTIONS? That's huge."]]],
+	["Some Kid", "post", "board", [["Some Kid", "Who won?"], ["Norb", "It was a press conference. It isn't a CONTEST."], ["Some Kid", "My mom says it was the sausages."]]],
+	["Gus", "card", "lane13", [["Gus", "You see Forty Seven, while you were up there?"], ["Norb", "She goes by DENISE now. She's got a parking spot."], ["Gus", "..."], ["Gus", "I always said she'd do well."]]],
+	["Sheriff Buckley", "board", "lane13", [["Sheriff Buckley", "There's a smell out on Route 9, son. I've had six calls."], ["Norb", "It's swamp gas, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Is that what it's like, when I say it?"]]],
+	["Wanda", "board", "lane13", [["Wanda", "We had two fellas in from out of town. Or one. I know I poured a coffee."], ["Norb", "What did they SAY?"], ["Wanda", "\"No.\" To everything. I asked if they'd like the check. They tipped lovely, though."]]],
+	["Dot", "board", "lane13", [["Dot", "Man was in for lemon polish. Nine cans."], ["Norb", "What did he LOOK like?"], ["Dot", "I rang him up, hon. I couldn't swear I was there."]]]]
+
+
+static func word(s: Story, who: String) -> Array:
+	for i in WORD.size():
+		var q: Array = WORD[i]
+		if q[0] != who or G.looked.has("word_%s_%s" % [q[1], who]) or not s.at_least(q[1]) or s.at_least(q[2]): continue
+		G.looked["word_%s_%s" % [q[1], who]] = 1
+		return q[3]
+	return []
+
+
 static func wrong_pair(a: String, b: String) -> String:
 	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
 
@@ -1394,7 +1488,7 @@ class Cupboards extends Mini:
 		draw_line(m + Vector2(-8, -139), m + Vector2(8, -139), Color("2a2036"), 3)
 		draw_rect(Rect2(m + Vector2(24, -96), Vector2(26, 34)), Color("d8b070")); draw_rect(Rect2(m + Vector2(27, -90), Vector2(20, 25)), Color("f4f0e4"))
 		for i in 5: # over everybody, so they can always be read
-			draw_rect(Rect2(a + Vector2(x_of(i) - 72, 246), Vector2(144, 21)), Color(0.1, 0.09, 0.11, 0.82))
+			draw_rect(Rect2(a + Vector2(x_of(i) - (82 if Settings.large else 72), 244), Vector2(164 if Settings.large else 144, 24)), Color(0.1, 0.09, 0.11, 0.82))
 			middle(a + Vector2(x_of(i), 262), AT[i][0], 17, UI.AMBER if i == pick else Color("f0e8dc"), Kit.bold)
 		draw_rect(r, UI.LINE, false, 2)
 		var line := said if show_ > 0.0 else "The Auditor: \"%s\"" % riddle
@@ -1592,9 +1686,11 @@ class Stairs extends Mini:
 class Rack extends Mini:
 	## The night shift comes in for lunch, and there's a man standing in the corner with his arms out. So they use him.
 	const BRINGS := [["coat", -1], ["scarf", 1], ["umbrella", 1], ["coat", -1], ["lunchbox", -1], ["coat", 1], ["hat", -1]]
+	## Halfway through, one of them stays behind. He's had a long night, and a rack's a good listener.
 	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he doing?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
-		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. No dairy after nine, she says.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
-		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"Did the rack just BREATHE?\" \"They all do now. You get used to it.\""]
+		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"She called again. No dairy after nine, she says.\"", "\"You all go on. I'll catch up.  ...You don't mind if I LEAN, do you, rack?\"",
+		"\"I'm on the human tonight. He walks right into me. I've started looking FORWARD to it.\"", "\"Between you and me, I leave the pad switched on. She likes him home by breakfast.\""]
+	const STAYS := 4 # which one it is
 	var th := 0.12
 	var v := 0.0
 	var b := 0.0 # how much more's on one side than the other
@@ -1617,9 +1713,13 @@ class Rack extends Mini:
 			down -= dt
 			th = move_toward(th, 0.0, dt * 0.9)
 			v = 0.0
+			if down <= 0.0 and n >= STAYS: # he goes on where he was
+				said = SAYS[n]
+				c_ = Color("c8b8f0")
+				if drops < 5: clock = minf(clock, 2.0)
 			return
 		clock += dt
-		if clock > 3.6 or n < 0:
+		if clock > (3.6 if n < STAYS else 4.8) or n < 0:
 			clock = 0.0
 			n += 1
 			if n >= BRINGS.size():
@@ -1635,6 +1735,7 @@ class Rack extends Mini:
 			Sound.play("item", -10.0)
 		var push := Controls.stick().x
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): push = clampf((get_local_mouse_position().x - area.position.x - 440.0) / 120.0, -1.0, 1.0)
+		if n >= STAYS and on.size() > STAYS: v += sin(t * 1.5) * Settings.by(0.22, 0.42) * dt # he shifts about while he talks
 		v += (b + sin(th) * Settings.by(1.3, 2.0) + push * 1.9) * dt
 		v *= 1.0 - dt * Settings.by(1.6, 0.9)
 		th += v * dt
@@ -1698,12 +1799,14 @@ class Rack extends Mini:
 			spots[side] += 1
 			draw_set_transform(Vector2.ZERO)
 			_thing(foot + at.rotated(th), on[i][0], i)
+		if n > STAYS or n == STAYS and clock > 1.2: # he's the one who hasn't gone
+			_crew(a + Vector2(262 + sin(t * 1.5) * 9.0, 340), STAYS, "hat" if n == BRINGS.size() - 1 and on.size() <= n else "")
 		if n >= 0 and n < BRINGS.size() and down <= 0.0 and not ended: # whoever's got the next thing
 			var side: int = BRINGS[n][1]
 			var from := 420.0 + side * 500.0
 			var to := 420.0 + side * 185.0
 			var x := lerpf(from, to, clampf(clock / 1.2, 0, 1)) if clock < 1.5 else lerpf(to, from, clampf((clock - 1.5) / 1.6, 0, 1))
-			if x > -20 and x < 860: _crew(a + Vector2(x, 340 - absf(sin(clock * 8.0)) * 5.0), n, BRINGS[n][0] if on.size() <= n else "")
+			if n != BRINGS.size() - 1 and not (n == STAYS and clock > 1.2) and x > -20 and x < 860: _crew(a + Vector2(x, 340 - absf(sin(clock * 8.0)) * 5.0), n, BRINGS[n][0] if on.size() <= n else "")
 		edges(r)
 		draw_rect(r, UI.LINE, false, 2)
 		draw_arc(area.position + Vector2(440, 330), 210, -PI / 2 - 0.62, -PI / 2 + 0.62, 24, Color(1, 1, 1, 0.12), 6)
