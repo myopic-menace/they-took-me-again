@@ -2990,6 +2990,9 @@ func _truth() -> void:
 	if G.looked.get("soap", false):
 		await say("Norb", "...The man on Dr. Lance. With the nine operations. It was his MOTHER.")
 		await say("Mom, bowling", "I said it'd spoil it for you, hon.")
+	if G.looked.has("rack"):
+		await say("Norb", "And one of the guards leaves the way out switched ON. So somebody's home by BREAKFAST.")
+		await say("Mom, bowling", "Well, I wasn't going to have you miss breakfast, Norbert.")
 	await say("Norb", "And the PANTS?")
 	await say("Mom, bowling", "Well, I thought, if you each had the other one's, somebody would have to give them BACK.")
 	await say("Zib", "I was never going to give them back, Mrs. Plunkett. I had them on DISPLAY.")
@@ -3003,6 +3006,12 @@ func _truth() -> void:
 	if G.did("tailed"):
 		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
 		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd gotten lost.")
+		var hon := int(G.choices.get("hon", -1)) # who the cookie on the gatepost was for
+		if hon >= 0:
+			await say("Norb", "And the cookie? In the foil? Who's HON?")
+			await say("Mom, bowling", "...")
+			await say("Norb", ["...I've got it in a BAG. It's got a LABEL on it.", "...It was a really good cookie, Mom.", "...I left it for him. I thought he'd be HUNGRY."][hon % 3])
+			await say("Mom, bowling", ["That's all right. They keep.", "I know it was, hon.", "Then I'll make him another one."][hon % 3])
 	var why := int(G.choices.get("through", -1)) # what he said he was stepping on it for
 	if why >= 0:
 		await say("Norb", ["I came here for the TRUTH, Mother. Across four light YEARS.", "I came here to RESCUE you. I've got the SHOES on.", "...Is that the tuna one?"][why])
