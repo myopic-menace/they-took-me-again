@@ -141,6 +141,73 @@ static func odd(s: Story, id: String) -> bool:
 	return true
 
 
+## Looked at again. He goes past the same things three or four times, and they don't always stay put. The last one's the one that stays.
+const TWICE := {
+	"slab": ["It's sunk in the middle. That's MY middle.", "There's a mint on the pillow. There wasn't a pillow."],
+	"probe": ["Ninety eight point six. I'm keeping it off the RECORD."],
+	"duck": ["I squeezed it. Somebody down the hall squeaked BACK."],
+	"cone": ["It's looking well. Better than on the interstate."],
+	"scream": ["Somebody's written \"THANK YOU\" underneath. In the same handwriting."],
+	"waitbench": ["Two dents. One's mine. The other one's about as wide as a traffic cone."],
+	"alienplant": ["It's leaning on my shoulder. I've stopped moving. I don't want to be RUDE."],
+	"magazines": ["\"Ten Ways To Tell If It's A Hat.\" I've read worse.", "I did the quiz. I'm \"MOSTLY DOME\"."],
+	"labtable": ["Red's winning. There's nobody playing red."],
+	"hand": ["...Fine. There. Nobody SAW that.", "It wants another one. I've started something."],
+	"labgoal": ["Under it, small: \"OR A CONE, IF PUSHED.\""],
+	"labconsole": ["It went up again. I only LOOKED at it."],
+	"lamppod": ["Somebody's given it a little hat. Now I'm not sure EITHER."],
+	"gusreview": ["There's a second page. \"P.S. Better breakfast than the motel.\""],
+	"hab_couch": ["I sat on it. It walked me closer to the TV."],
+	"hab_tv": ["He's still there. He's got a snack now. It's MY snack."],
+	"hab_stove": ["Somebody's basted it."],
+	"hab_toilet": ["They've changed the flowers. They've put a CARD in."],
+	"hab_fridge": ["I closed it. I opened it. Two grapes. I'm not doing that again."],
+	"hab_pic": ["Left to right: Judy, me, Mop, Other Mop, Judy's sister. They've got us standing by HEIGHT."],
+	"slimebar": ["Regret's nearly empty. Corn hasn't been touched."],
+	"yogurt": ["It's moved closer to the front."],
+	"recdesk": ["I filled in the \"why\". I put \"why not\". It's been stamped."],
+	"helm": ["\"APOLOGIZE\" is worn right down. \"GO\" still has the sticker on."],
+	"globe": ["I gave it a spin. Everybody grabbed something. I put it back."],
+	"lostfound": ["Somebody's paired up the shoes. By how they'd get ALONG."],
+	"gnomepod": ["He's facing me now. He was facing the wall."],
+	"porthole": ["There's our street. There's one light on, in a basement. I LEFT it on. She'll have a fit."],
+	"incident": ["It's gone up by one since I last looked. I was only STANDING here."],
+	"mindland": ["Somebody's added \"SORRY\", in pencil. They've been talking to somebody."],
+	"beigesofa": ["There's another man on it. No, that's the arm."],
+	"dayssince": ["It still says ALL OF THEM. The eraser's warm."],
+	"monitors": ["Mother's on number six. She's looking right at the camera. She's holding up a SANDWICH.", "They've got one just for Brad. It's on mute."],
+	"boxkite": ["I knocked. Somebody said \"kite\"."],
+	"boxkite2": ["It stopped humming when I got close. It's being POLITE."],
+	"notgnome": ["He blinked. The label's changed. \"PROBABLY A GNOME.\""],
+	"golfballs": ["One's got a name on. \"KEVIN.\" Who's KEVIN?"],
+	"notme": ["He's got better posture than I have. They could've ASKED me to stand up."],
+	"decaf": ["There's a petition to bring back regular. It's got one signature. It's been crossed out by the same pen."],
+	"bfridge": ["The seventh one says \"THIS ONE IS A SANDWICH\". Nobody's touched it. It's obviously a TRAP."],
+	"hangin": ["You can still tell it's hanging in there. You can tell from the BRANCH."],
+	"beigevend": ["I bought the diet ones. I ate one. I couldn't tell you WHEN."],
+	"trufflepic": ["There's a little card. \"Artist unknown.\" I SIGNED it."],
+	"walknotice": ["I read it twice. That's too interesting. I'll walk on."],
+	"tractor": ["It's a foot to the left of where it was."],
+	"cow46": ["She blinked. ...I take it back. That was the other eye."],
+	"silo": ["There's a scorch mark. That was 2011. I'd like to thank Gus for not mentioning it."],
+	"cowstack": ["The top one's asleep. The bottom one's a SAINT."],
+	"scarecrow": ["He's got my sleeves. He's got a better crow problem."],
+	"mazesign": ["Under the four dollars: \"FIVE FOR NORBERT.\" That's for the search party."],
+	"viewsign": ["Somebody's written \"parking was good\"."],
+	"moonscope": ["She's still waving. ...I'll wave back. It'd be RUDE not to."],
+	"mooncar2": ["It's an open juice box. On the Moon. Not one drop's gone anywhere. It doesn't know it CAN."],
+	"mooncar3": ["There's a ticket on it. \"PARKED TOO WELL.\""],
+	"moonbin": ["...No. It's a historic sandwich. It belongs to EVERYBODY."],
+}
+
+
+static func twice(id: String, first: String) -> String:
+	if not TWICE.has(id) or first == "": return first
+	var n := int(G.looked.get("tw_" + id, 0))
+	G.looked["tw_" + id] = mini(n + 1, 9)
+	return first if n == 0 else TWICE[id][mini(n, TWICE[id].size()) - 1]
+
+
 ## Word gets around about the story, too. [who, from this step, until this one, what's said], once each.
 const WORD := [
 	["Wanda", "sheriff", "paid", [["Wanda", "Ida says you came down in her begonias, sugar."], ["Norb", "From SPACE, Wanda."], ["Wanda", "Well, sit down, then. That's a long way on an empty stomach."]]],
