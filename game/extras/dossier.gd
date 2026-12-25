@@ -10,7 +10,7 @@ const NEWS := {"dossier": {"when": ["post", 3], "say": ["I've started a DOSSIER"
 
 ## When the story introduces somebody. A save from before there was a dossier only has this to go by, and the cases.
 const STORY := {"Mom": "wake", "Wanda": "pie", "Sheriff Buckley": "pie", "Mrs. Hendershot": "pants", "Kiran": "camera", "Regular Steve": "cf_show",
-	"Gus": "cows_look", "The Mattress King": "beds", "The Mattress Queen": "beds", "Ms. Quill": "bp_ask", "Kevin": "moonpark", "Brad": "signs"}
+	"Gus": "cows_look", "The Mattress King": "beds", "The Mattress Queen": "beds", "Ms. Quill": "bp_ask", "Kevin": "moonpark", "Brad": "signs", "Plorb": "exam"}
 
 static var _who := {}
 static var faces := {} # the ones nobody has painted, once they've had their picture taken

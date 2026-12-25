@@ -162,7 +162,7 @@ static func again(g: Game, name_: String, score: float) -> bool:
 	if best(name_) > roundi(score * 100.0): now += "  Best: %d%%." % best(name_)
 	var q := Mini.Menu.new({"head": l[0], "sub": l[1], "shade": 0.8, "rows": [
 		["Another go", func() -> void: yes[0] = true; q_end(g), 0, now],
-		["Good enough", func() -> void: q_end(g), 0, now + "  It counts. The story goes on just the same."]], "back": func() -> void: q_end(g)})
+		["Good enough", func() -> void: q_end(g), 0, now + "  The story goes on."]], "back": func() -> void: q_end(g)})
 	q.hold_on(0.35) # he may still be hammering a button
 	q.set_meta("again", true)
 	g.ui.over.add_child(q)

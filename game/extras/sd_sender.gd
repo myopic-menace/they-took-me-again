@@ -27,15 +27,15 @@ const SAID := [
 const WAYS := ["I ACCEPT the package", "My mother could pick it up", "I don't WANT it"]
 const NO := [
 	[["Norb", "I ACCEPT it. There's a box on the slip. I'll check it TWICE."], [WHO, "And who'd be accepting it?"], ["Norb", "Norbert... NOBODY."], [WHO, "Nobody can't sign for a package, baby."]],
-	[["Norb", "What if my MOTHER came for it?"], [WHO, "She did. A year or two after. There's a line about her. \"NOT HER EITHER. SHE'LL ASK NICELY.\""], ["Norb", "Did she ask NICELY?"], [WHO, "She brought me a pie. I ate it, and I said no."]],
+	[["Norb", "What if my mother came for it?"], [WHO, "She did. A year or two after. There's a line about her. \"NOT HER EITHER. SHE'LL ASK NICELY.\""], ["Norb", "Did she ask nicely?"], [WHO, "She brought me a pie. I ate it, and I said no."]],
 ]
 const HOME := ["Yes", "It's a BASEMENT. It's SEPARATE", "It's only TEMPORARY"]
 const HOMES := [["Norb", "Yes. We do."], ["Norb", "It's a BASEMENT. It's got its own door. It's practically another ADDRESS."], ["Norb", "It's only TEMPORARY. We're between things."]]
 const CAR := ["No", "It's more of a BUS", "We walk. It's by CHOICE"]
 const CARS := [["Norb", "No. There's no car."], ["Norb", "It's more of a BUS. We've got a seat we like."], ["Norb", "We walk. It's harder to tail."]]
 const AFTER := [
-	[[WHO, "It moved."], ["Norb", "WHAT did?"], [WHO, "Your other one. I put it on the top shelf. This morning it's on the bottom shelf, and it's got a sticker on it. \"NICE TRY.\""], ["Norb", "..."], ["Norb", "I'm really GOOD."]],
-	[["Norb", "Could I just SHAKE it?"], [WHO, "There's a note about that."], ["Norb", "What does it SAY?"], [WHO, "\"HE'LL ASK TO SHAKE IT.\""]],
+	[[WHO, "It moved."], ["Norb", "What did?"], [WHO, "Your other one. I put it on the top shelf. This morning it's on the bottom shelf, and it's got a sticker on it. \"NICE TRY.\""], ["Norb", "...I'm really GOOD."]],
+	[["Norb", "Could I just shake it?"], [WHO, "There's a note about that."], ["Norb", "What does it say?"], [WHO, "\"HE'LL ASK TO SHAKE IT.\""]],
 	[["Norb", "Did anybody else come in for it?"], [WHO, "A fella named Rick."], ["Norb", "..."], [WHO, "Nice man. Terrible mustache."]],
 ]
 
@@ -128,8 +128,8 @@ static func first(s: Story, id: String) -> bool:
 
 static func _meet(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "You've got a package for me. From ME."], [WHO, "Name?"], ["Norb", "Norbert Plunkett."], [WHO, "Then I can't give it to you."], ["Norb", "WHAT?"],
-		[WHO, "There's a note taped to it. \"DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD.\""], ["Norb", "..."], ["Norb", "That's airtight. Who'd DO that?"], [WHO, "You did. You were sixteen. You had a cape on. You stood right there and made me read it back to you."],
+	await g.talk([["Norb", "You've got a package for me. From ME."], [WHO, "Name?"], ["Norb", "Norbert Plunkett."], [WHO, "Then I can't give it to you."], ["Norb", "What?"],
+		[WHO, "There's a note taped to it. \"DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD.\""], ["Norb", "That's airtight. Who'd do that?"], [WHO, "You did. You were sixteen. You had a cape on. You stood right there and made me read it back to you."],
 		["Norb", "But I AM me!"], [WHO, "That's what it says you'd say."], ["Norb", "So I can only have it if I'm NOT me."], [WHO, "If you're not you, baby, come on up to the window."]])
 	sub()["met"] = 1
 	Sides.found(g, SIDE.id, "I can only have it if I'm NOT me. So I need a disguise. There's a whole WALL of faces in here.")
@@ -145,7 +145,7 @@ static func _tash(s: Story) -> void:
 	g.norb.turn(0.0)
 	g.cam(g.norb.position + Vector3(0, 0.5, 0), 4.4)
 	await g.wait(0.9)
-	await g.talk([["Norb", "Hello. How do you do. I like SPORTS."], [WHO, "I'm right here, baby."], ["Norb", "..."], ["Norb", "I'll come back IN."]])
+	await g.talk([["Norb", "Hello. How do you do. I like SPORTS."], [WHO, "I'm right here, baby."], ["Norb", "...I'll come back IN."]])
 	g.cam_back()
 	g.loose()
 	Sides.found(g, SIDE.id, "I've got to go outside, and come back in as somebody ELSE.")
@@ -161,7 +161,7 @@ static func _back(s: Story) -> void:
 		g.hush()
 		sub()["name"] = i
 		await g.talk(SAID[i] + [[WHO, "And you're not Norbert Plunkett."], ["Norb", "I've never HEARD of him. He sounds very intelligent."],
-			[WHO, "There's a test. He left it with the package. \"HE MIGHT COME IN DISGUISE. READ HIM THESE. HE WON'T BE ABLE TO HELP HIMSELF.\""], ["Norb", "...What ARE they?"], [WHO, "They're facts, it says. They're all wrong."]])
+			[WHO, "There's a test. He left it with the package. \"HE MIGHT COME IN DISGUISE. READ HIM THESE. HE WON'T BE ABLE TO HELP HIMSELF.\""], ["Norb", "...What are they?"], [WHO, "They're facts, it says. They're all wrong."]])
 	var how := await g.play(Tongue.new())
 	if how <= 0.0:
 		await g.talk([["Norb", "I left something OUTSIDE. It was me. I'll be right back."]])
@@ -173,7 +173,7 @@ static func _back(s: Story) -> void:
 		g.loose()
 		return
 	await g.talk([[WHO, "..."], [WHO, "\"Nice fedora.\" And you didn't say a word."], ["Norb", "It's fine. It's a HAT. They're all just HATS."], [WHO, "Well. There's no way that's Norbert Plunkett."], ["Norb", "So I can have it!"],
-		[WHO, "No, baby. It's his. It's got his name on the front. And you just proved you're not him."], ["Norb", "..."], ["Norb", "If I'm me, I can't have it. If I'm NOT me, it isn't MINE."], [WHO, "He did seem pleased with himself."], ["Norb", "He was SIXTEEN! He had a CURFEW!"]])
+		[WHO, "No, baby. It's his. It's got his name on the front. And you just proved you're not him."], ["Norb", "If I'm me, I can't have it. If I'm NOT me, it isn't MINE."], [WHO, "He did seem pleased with himself."], ["Norb", "He was SIXTEEN! He had a CURFEW!"]])
 	sub()["passed"] = 1
 	g.loose()
 	Sides.found(g, SIDE.id, "I've been outsmarted by a boy in a CAPE. There's got to be something about it on that slip.")
@@ -207,7 +207,7 @@ static func _refuse(s: Story) -> void:
 	await g.talk([["Norb", "Right. I need a box, and some tape, and a very big marker. This one goes to me when I'm fifty-two."], ["Norb", "\"DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME.\""], [WHO, "\"They'll be very good.\""], ["Norb", "They'll be FANTASTIC."],
 		[WHO, "I'll put it with the other one."], ["Norb", "What other one?"], [WHO, "The other one for you when you're fifty-two. From you. It's been here a while."], ["Norb", "I haven't SENT it yet!"], [WHO, "Well, that's what it says on it."]])
 	await g.wait(0.6)
-	await g.talk([["Norb", "\"YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE.\""], ["Norb", "..."], ["Norb", "That's MY handwriting."], ["Norb", "It's gotten BETTER."]])
+	await g.talk([["Norb", "\"YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE.\""], ["Norb", "...That's MY handwriting."], ["Norb", "It's gotten BETTER."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 10, "It was in with the letter. \"FOR A CAB, IN CASE YOU'RE STILL HIDING.\"")
@@ -317,7 +317,7 @@ class Tongue extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("DON'T SAY IT", "Hold %s to keep it in. Let go to breathe, or he'll burst" % Controls.key("use"))
+		frame("DON'T SAY IT", "Hold %s to keep it in. Let go to breathe." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("28303c"))
 		var held := down and gasp <= 0.0 and gap <= 0.0

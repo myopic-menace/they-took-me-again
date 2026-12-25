@@ -139,7 +139,7 @@ func steps() -> Array:
 			g.loose(),
 		"on": {
 			"jd_cat0": func() -> void:
-				await talk([["Norb", "Commander! What have they DONE to you?"], [CAT, "..."], ["Norb", "He's not talking. GOOD. Don't say a WORD."], ["Sheriff Buckley", "He's charged with theft, Norbert. Big Dennis is gone."], ["Norb", "The fish?"], ["Sheriff Buckley", "Forty one pounds. Biggest bass this county ever caught. He's been over the judge's bench since 1961. And this morning there's no Dennis, and there's a cat asleep in his box."],
+				await talk([["Norb", "Commander! What have they done to you?"], [CAT, "..."], ["Norb", "He's not talking. GOOD. Don't say a WORD."], ["Sheriff Buckley", "He's charged with theft, Norbert. Big Dennis is gone."], ["Norb", "The fish?"], ["Sheriff Buckley", "Forty one pounds. Biggest bass this county ever caught. He's been over the judge's bench since 1961. And this morning there's no Dennis, and there's a cat asleep in his box."],
 					["Norb", "That's not EVIDENCE. That's a BOX. If you put a box down, there's a cat in it. That's SCIENCE."], ["Sheriff Buckley", "Trial's at ten. He's allowed a lawyer."], ["Norb", "I'll do it."], ["Sheriff Buckley", "You're not a lawyer."], ["Norb", "I've seen four hundred hours of courtroom television, Dale. Lying DOWN."], [null, "meow"], ["Norb", "That's him ACCEPTING."]])
 				s.done("jd_took"),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I read him his rights. He licked his foot."], ["Norb", "That's his RIGHT."]]),
@@ -198,7 +198,7 @@ func steps() -> Array:
 				await say("Norb", "I'm holding up your GLASSES! They've been in the lost and found since NOON! You couldn't see a whisker! You couldn't see a WALRUS!")
 				Sound.play("alert", -6.0)
 				await say("Mrs. Hendershot", "...I saw something. It was tall. It was walking like it had a bad hip.")
-				await say("Norb", "Does THAT look like it's got a hip?")
+				await say("Norb", "Does that look like it's got a hip?")
 				await say(CAT, "...")
 				await _gavel(2)
 				await say("Judge Pike", "He's got a point. Give the lady her glasses back.")
@@ -265,7 +265,7 @@ func steps() -> Array:
 				if G.did("jd_note_"):
 					g.bark("He's sitting on it again. He's not GIVING it back.")
 					return
-				await talk([["Norb", "What are you sitting on? Commander. Up. UP. You're obstructing JUSTICE."], [CAT, "..."], [null, "rustle"], ["Norb", "\"ONE BASS, LARGE. DROPPED OFF IN PERSON, 8 AM. ONE MOTOR. ONE SPEAKER. SIGNED, W. PIKE.\""], ["Norb", "..."], ["Norb", "Commander. You didn't come in here for a nap. You came in here for the TRUTH."], [CAT, "..."], ["Norb", "And a nap."]])
+				await talk([["Norb", "What are you sitting on? Commander. Up. UP. You're obstructing JUSTICE."], [CAT, "..."], [null, "rustle"], ["Norb", "\"ONE BASS, LARGE. DROPPED OFF IN PERSON, 8 AM. ONE MOTOR. ONE SPEAKER. SIGNED, W. PIKE.\""], ["Norb", "...Commander. You didn't come in here for a nap. You came in here for the TRUTH."], [CAT, "..."], ["Norb", "And a nap."]])
 				s.done("jd_note_"),
 			"@Brad": func() -> void: await talk([["Norb", "Brad. The trial's in ten minutes."], ["Brad", "...objection, mom..."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "You didn't see me not see you go in there."], ["Norb", "...What?"], ["Sheriff Buckley", "Exactly."]])},
@@ -292,7 +292,7 @@ func steps() -> Array:
 
 
 func _bench() -> void:
-	await talk([["Norb", "Permission to approach the bench?"], ["Judge Pike", "You're already here."], ["Norb", "Permission to have BEEN approaching it?"], ["Judge Pike", "Granted."]])
+	await talk([["Norb", "Permission to approach the bench?"], ["Judge Pike", "You're already here."], ["Norb", "Permission to have been approaching it?"], ["Judge Pike", "Granted."]])
 
 
 func _brad() -> void:
@@ -499,7 +499,7 @@ class Cross extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: what you've got. %s: that's a LIE." % Controls.key("use"))
+		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a LIE." % Controls.key("use"))
 		var a := area.position + Vector2(24, 58)
 		for i in 4:
 			var r := Rect2(a + Vector2(0, i * 52), Vector2(832, 46))

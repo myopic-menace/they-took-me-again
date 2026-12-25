@@ -101,7 +101,7 @@ func steps() -> Array:
 			await say("Norb", "Well, that was GARBAGE. I took it off after four seconds.")
 			await say("Norb", "\"A game about a man who lives in a basement.\" Who'd believe THAT? The hat was all wrong. He had no neck. He had too MUCH neck.")
 			await say("Norb", "Fresh air. That's what I need. Real, honest, boring... huh.")
-			await say("Norb", "Has the grass always been that GREEN?")
+			await say("Norb", "Has the grass always been that green?")
 			g.hush()
 			g.loose(),
 		"on": {
@@ -192,7 +192,7 @@ func steps() -> Array:
 			g.stage.glitch = 0.0
 			g.norb.pose = "stand"
 			await g.wait(0.9)
-			await say("Norb", "...Kiran? Is it you? What's nine times SEVEN?")
+			await say("Norb", "...Kiran? Is it you? What's nine times seven?")
 			await say("Kiran", "Sixty... four?")
 			await say("Norb", "It's REALLY you.")
 			g.hush()
@@ -200,7 +200,7 @@ func steps() -> Array:
 		"on": {"@Kiran": func() -> void:
 			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. Mrs. Hendershot came in for batteries. She said you were walking into my shelf."], ["Norb", "That was HER? ...That was the third line."], ["Kiran", "And a lady tried to buy you."],
 				["Norb", "How much?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
-				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When WHO goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
+				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When who goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
 			s.done("sm_told")}},
 
 	{"id": "sm_light", "aside": true, "no_cases": true, "place": "pudding", "back": "circuit", "hour": 23.1, "goal": "Look at Mrs. Hendershot's porch", "sub": "It's a loose bulb. It's a LOOSE BULB, and I can prove it.", "at": func() -> String: return "sm_home" if G.did("sm_saw") else "sm_porch", "need": ["sm_saw", "sm_proved"],
@@ -284,8 +284,8 @@ func _blorb() -> void:
 		return
 	g.lock()
 	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not on the LIST."], ["Norb", "You're a CUBE. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
-		["Blorb", "They said nobody'd believe the hat."], ["Norb", "..."], ["Norb", "It's a great hat, Blorb."], ["Blorb", "I had a whole song. About a swamp."], ["Norb", "Who's in CHARGE here? Where do I go to turn it all OFF?"], ["Blorb", "The Options Room. Past the gate. But the Tutorial's on the door."],
-		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "..."], ["Norb", "Blorb. I've got eleven years' EXPERIENCE."]])
+		["Blorb", "They said nobody'd believe the hat."], ["Norb", "...It's a great hat, Blorb."], ["Blorb", "I had a whole song. About a swamp."], ["Norb", "Who's in charge here? Where do I go to turn it all off?"], ["Blorb", "The Options Room. Past the gate. But the Tutorial's on the door."],
+		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "Blorb. I've got eleven years' EXPERIENCE."]])
 	g.loose()
 	s.done("sm_blorb")
 
@@ -300,7 +300,7 @@ func _duel() -> void:
 			await g.wait(0.6)], ["Norb", "Well, ACTUALLY."]])
 	await g.play(Duel.new())
 	g.norb.pose = "stand"
-	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a BOX."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a HABIT."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "..."], ["Norb", "I'm going to need a MINUTE."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
+	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a BOX."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a HABIT."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "...I'm going to need a MINUTE."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
 			g.place.remove("sm_tutor")
 			Sound.play("pop")
 			await g.wait(0.5)]])
@@ -351,7 +351,7 @@ func _slide(i: int) -> void:
 			g.stage.shake = 0.5
 			Sound.play("ding")
 			await talk([["Norb", "There. A hundred. Blorb! The moon's a LID."], ["Blorb", "It is."], ["Norb", "...Pigeons run on batteries."], ["Blorb", "Two each."], ["Norb", "They put something in the TENDERS."], ["Blorb", "They do. It's love."],
-				["Norb", "..."], ["Norb", "Aren't you going to argue?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
+				["Norb", "Aren't you going to argue?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
 			await say("Norb", "...Put it back. Put it back to two. I've got nothing to DO in here.")
 			Sound.play("clunk")
 			_knob(1, false)
@@ -393,9 +393,9 @@ func _quit() -> void:
 			g.bark("\"QUIT.\" Not yet. I've got SETTINGS to look at.")
 			return
 	g.lock()
-	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other SIDE? What if there's nothing? What if I'm a brain, in a JAR? What if it's not even a good JAR?"], ["Blorb", "I've got the notes. He writes one down for everybody, before he makes them. Do you want to hear one?"], ["Blorb", "\"MRS. HENDERSHOT. LIKES: gnomes. PORCH LIGHT: off at 10:01. Stays on if he's still out.\""], ["Norb", "If WHO'S still out?"], ["Blorb", "It just says \"he\". It's on now."],
-		["Norb", "That light's a SIGNAL. I've got a binder about that light. Fourteen YEARS. I've never cracked it."], ["Norb", "...What kind of simulation knows something I DON'T?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
-		["Blorb", "Nobody'd program that."], ["Norb", "..."], ["Norb", "No. They wouldn't, would they?"], ["Norb", "Thanks, Blorb."], [null, "clunk"]])
+	await talk([["Norb", "\"QUIT.\" It's a big red button. It's just... there."], ["Norb", "If I press it, what's on the other SIDE? What if there's nothing? What if I'm a brain, in a JAR? What if it's not even a good JAR?"], ["Blorb", "I've got the notes. He writes one down for everybody, before he makes them. Do you want to hear one?"], ["Blorb", "\"MRS. HENDERSHOT. LIKES: gnomes. PORCH LIGHT: off at 10:01. Stays on if he's still out.\""], ["Norb", "If who's still out?"], ["Blorb", "It just says \"he\". It's on now."],
+		["Norb", "That light's a SIGNAL. I've got a binder about that light. Fourteen YEARS. I've never cracked it."], ["Norb", "...What kind of simulation knows something I don't?"], ["Blorb", "What did you have for dinner last night?"], ["Norb", "Meatloaf. It had the crispy bit. She always gives me the crispy bit."],
+		["Blorb", "Nobody'd program that."], ["Norb", "...No. They wouldn't, would they?"], ["Norb", "Thanks, Blorb."], [null, "clunk"]])
 	await g.play(Saving.new())
 	Sound.play("static")
 	await g.ui.fade(1.0, 0.3, Color.WHITE)

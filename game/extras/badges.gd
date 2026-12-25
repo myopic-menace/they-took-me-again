@@ -85,7 +85,7 @@ static func tick(g: Game, dt: float) -> void:
 		return
 	var r := _run(k)
 	r.t = float(r.t) + dt
-	if (g.norb.speed > 3.4 or g._puffing) and not g.norb.has_meta("led"): r.walked = false
+	if (g.norb.speed > 3.4 or g._puffing) and not g.tied(): r.walked = false
 	if Settings.level < 2: r.spicy = false
 	if not g.guards.is_empty(): r["guards"] = true
 

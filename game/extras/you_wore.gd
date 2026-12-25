@@ -86,6 +86,7 @@ const WORE := {
 	"nightcrown": ["Regular Steve", "YOU HAVE A MOON.", "It's a very SMALL one, Steve.", "THEY START SMALL. I HAVE READ."],
 	"od_bag": ["Dot", "Want that double bagged?", "It's got a BRIM, Dot.", "Looks like rain, is all."],
 	"teacozy": ["Mrs. Hendershot", "That's a tea cozy, dear.", "There's a hole for the SPOUT.", "Then I wouldn't lean over anybody."],
+	"wv_visor": ["Dot", "You dealing?", "I'm only WEARING it.", "Shame. I had two dollars and ten minutes."],
 	"ql_crown": ["Kiran", "Dude, that's three hundred tickets. You could've had the lava lamp.", "I'm a KING, Kiran.", "A king with no lava lamp."],
 	"tr_fez": ["Brad", "What's the tassel do, bro?", "It shows which way I USED to be looking.", "...That's a rearview mirror. For your FACE."],
 	"lodgehat": ["Mom", "What are you doing under there, hon?", "THINKING. That's what it's FOR.", "Could you think about the gutters?"],

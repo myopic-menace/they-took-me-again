@@ -10,7 +10,7 @@ const TRAIL := [
 	["cook", [["Norb", "\"ONE HUNDRED THINGS TO DO WITH BROTH.\" It's fallen open. It's been open here a LOT."], ["Norb", "\"I HAVE SOUP. I HAVE IT AT TWO, FOUR AND SIX. THERE IS A SKYLIGHT. I LOOK UP. WHAT DO YOU LOOK AT.\""], ["Norb", "Green: \"Same thing as you, I guess. Only mine goes by at sixty.\""]], "They're both looking UP at something."],
 	["space", [["Norb", "Somebody's been in MY section."], ["Norb", "\"I've got the whole windshield for it, out past Nebraska. My daddy wanted me on the railroad. I said, what if I want to turn LEFT?\""], ["Norb", "And in pencil: \"HA.\" Just that. \"HA.\" You can see he meant it. It's gone through the page."]], "The railroad. It only goes one way."],
 	["trains", [["Norb", "\"GREAT BRITISH PLATFORMS.\" It's never been borrowed. It's had forty CONVERSATIONS in it."], ["Norb", "\"PAGE 11. NO RUNNING ON THE PLATFORM. GOOD. I LIKE THIS BOOK. I CANNOT SLEEP IN THE DAY. CAN YOU.\""], ["Norb", "Green: \"Never could, hon. I've got a book for that. It doesn't work. It's just nice to hold.\""]], "A book for people who can't drop off."],
-	["sleep", [["Norb", "\"COUNTING SHEEP: A WORKBOOK.\" They've both had a try. They've got the same number."], ["Norb", "\"Some nights I pull up outside that old mall. There's one light goes round and round in there. I don't know who he is. It helps.\""], ["Norb", "..."], ["Norb", "\"I wrote you something. It doesn't rhyme. Don't laugh.\""]], "It doesn't rhyme. It'll be in with the ones that DO."],
+	["sleep", [["Norb", "\"COUNTING SHEEP: A WORKBOOK.\" They've both had a try. They've got the same number."], ["Norb", "\"Some nights I pull up outside that old mall. There's one light goes round and round in there. I don't know who he is. It helps.\""], ["Norb", "\"I wrote you something. It doesn't rhyme. Don't laugh.\""]], "It doesn't rhyme. It'll be in with the ones that DO."],
 	["poems", [["Norb", "Page one. Green ink. \"Roses are red. I've got eighteen wheels. I'd stop all of them.\""], ["Norb", "And in pencil. He's erased it four times. You can feel it with your thumb."], ["Norb", "\"MA'AM. I DO NOT KNOW WHO YOU ARE. NOBODY HAS BEEN IN MY BUILDING FOR A LONG TIME. BUT NOW WHEN I DO MY ROUNDS I STAND UP STRAIGHT.\""], ["Norb", "\"IN CASE.\""]], ""]]
 ## And on the nights after: [who's writing, how it starts, where it sends him, [[shelf, what's there, where next], ...], how it ends]
 const MORE := [
@@ -25,13 +25,13 @@ const MORE := [
 		["trains", [["Norb", "\"CLOO 3. THERE IS NO AIR THERE. MY MOM SAYS THAT IS WHY WE CANT GO.\""], ["Norb", "He's nine. He's nine, and he's thought about the AIR."]], "There's no air there."],
 		["space", [["Norb", "\"CLOO 4. ITS WHERE WE LIVE.\" That's DEEP. Is it Earth? It's not Earth. There's no shelf for Earth."], ["Norb", "There's a shelf for where we LIVE, though."]], "\"ITS WHERE WE LIVE.\""],
 		["ohio", [["Norb", "It's the big one. It's hollow. He's cut a HOLE in it. He's cut a hole in \"OHIO\"."], ["Norb", "There's a piece of gum in here. And a badge, made of a bottle top. It says \"PARTNER\"."]], ""]],
-		[["Norb", "\"IF YOU FOUND THIS YOU ARE A GOOD DETECTIVE. YOU CAN HAVE THE GUM. IT IS A BIT USED.\""], ["Norb", "..."], ["Norb", "I'm not going to chew it. I'm going to have it FRAMED."]]],
+		[["Norb", "\"IF YOU FOUND THIS YOU ARE A GOOD DETECTIVE. YOU CAN HAVE THE GUM. IT IS A BIT USED.\""], ["Norb", "I'm not going to chew it. I'm going to have it FRAMED."]]],
 	["Mr. Plunkett, Overdue", [["Norb", "This one's got my NAME on it. \"PLUNKETT, N.\" It's a card. It's in Ms. Quill's writing. It's in PEN."], ["Norb", "\"You will open this, because it says not to. You'll then look under 'boats', out of spite.\""], ["Norb", "I would NOT."]], "I'm going to look at the boats. Not because she SAID.",
 		[["ships", [["Norb", "\"Good evening. You're humming.\""], ["Norb", "I'm not HUMMING."], ["Norb", "...I've stopped."], ["Norb", "\"Try something that rhymes. It would do you good.\""]], "Something that rhymes."],
 		["poems", [["Norb", "\"There was a young man with a hat, / who thought that the library sat / on top of a base. / I've looked. It's a case / of MICE, Mr. Plunkett. That's that.\""], ["Norb", "She wrote me a LIMERICK. She RESEARCHED it."]], "\"P.S. You've missed supper. Again.\""],
 		["cook", [["Norb", "\"Page 12 is a sandwich. You can make it with what's in your coat. I've seen what's in your coat.\""], ["Norb", "It's... it's a really good sandwich."], ["Norb", "\"Last one. You tied your first one of these at the corner table. You were seven. You cried. I helped.\""]], "Something I tied, when I was seven."],
 		["knots", [["Norb", "It's the book. It's the SAME one. My name's on the card. \"1991. N. PLUNKETT, AGE 7.\" It's the first thing I ever took out."], ["Norb", "There's something tucked in the back. It's a slip. It's stamped \"FINES: NONE\"."]], ""]],
-		[["Norb", "\"You're the only person who's read the whole of the science section. I notice who reads. Don't let it go to your hat. Q.\""], ["Norb", "..."], ["Norb", "It's gone to my hat."]]]]
+		[["Norb", "\"You're the only person who's read the whole of the science section. I notice who reads. Don't let it go to your hat. Q.\""], ["Norb", "...It's gone to my hat."]]]]
 const MISS := {"birds": "\"BIRDS: ARE THEY?\" I've got my own copy. I've got my own ANSWER.", "crime": "Nobody's written in these. They've UNDERLINED things. That's worse.", "taxes": "Nobody's ever been in love in a tax book. I checked. It was quick.", "knots": "That's where the first one lived. I need the NEXT one.", "hats": "I'll be back for you. Not tonight. I'm WORKING.", "ohio": "It's one book. It's very thick. It's mostly the word \"Ohio\"."}
 
 var n := -1 # how far along the notes he is
@@ -121,7 +121,7 @@ func nabbed() -> void:
 	slip("I've been POLISHED.")
 	Sound.play("vacuum", -8.0)
 	polite += 1
-	await say([["The Buffer", "BEEP. FEET."], ["Norb", "They're MINE!"], ["The Buffer", "FEET. ON. FLOOR."], ["Norb", "Where else would I KEEP them?"]] if polite == 1 else [["The Buffer", "FEET."], ["Norb", "I'm GOING. I'm so SHINY."]])
+	await say([["The Buffer", "BEEP. FEET."], ["Norb", "They're MINE!"], ["The Buffer", "FEET. ON. FLOOR."], ["Norb", "Where else would I keep them?"]] if polite == 1 else [["The Buffer", "FEET."], ["Norb", "I'm GOING. I'm so SHINY."]])
 	await shown_out(g)
 	g.loose()
 
