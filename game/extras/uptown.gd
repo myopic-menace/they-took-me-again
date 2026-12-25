@@ -606,7 +606,7 @@ static func _knock(g: Game) -> void:
 
 static func _play(g: Game) -> void:
 	if waiting() == 0:
-		g.bark(["\"You have. NO. New messages.\" It enjoys that. It leans on the NO.", "I left myself one. I sounded BUSY. I didn't want to bother me.", "\"Hello, this is Norbert Plunkett. I'm not here. I'm RIGHT here. But I'm not.\" It took nine goes."][num("heard") % 3])
+		g.bark(["\"You have. NO. New messages.\" It enjoys that. It leans on the NO.", "I left myself one. I sounded BUSY. I didn't want to bother me.", "\"Hello, this is Norbert Plunkett. I'm not here. I'm RIGHT here. But I'm not.\" It took nine tries."][num("heard") % 3])
 		return
 	var l: Array = []
 	for i in waiting():

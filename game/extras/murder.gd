@@ -477,7 +477,7 @@ static func hello(st: Story, who: String) -> bool:
 			if not night.is_empty():
 				await c.talk([["Mrs. Applegate", "%d minutes, my love! It's all in the casebook!" % minutes() if minutes() > 0 else "The CASEBOOK, my love! Who was it?"]])
 				return true
-			await c.talk([["Mrs. Applegate", ["You're just in time! He's about to be MURDERED!", "Oh, good, it's you. We've changed who did it.", "Sit anywhere! Not there. That's where he FALLS."][n % 3]]])
+			await c.talk([["Mrs. Applegate", ["You're just in time! He's about to be MURDERED!", "Oh, good, it's you. We've changed who did it.", "Sit anywhere! Not there. That's where he FALLS.", "Shh! The butler's asleep. It isn't the butler. Forget I said it.", "It's a different knife tonight. We lost the other one."][n % 5]]])
 			if await c.ask(["Dim the lights", "I only came for the pie"]) == 0: await c.murder()
 		"Lester": await c.talk([[["Lester", "Don't tell me. Tell me AFTER. I've got it down to two."]], [["Lester", "I do my own falling, you know."], ["Norb", "I've seen it. It's got a real thud."]], [["Lester", "I heard the whole thing last week. Through the sheet. It was the FISH."]]][n % 3])
 		_:

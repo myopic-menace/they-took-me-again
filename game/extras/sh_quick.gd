@@ -196,13 +196,13 @@ class Antiques extends Small:
 		if k >= 0 and l[k] == q[1][0]:
 			had[str(i)] = true
 			Sound.play("win", -6.0)
-			await g.say("Tilda", ["YES. Thank you. That's been driving me up the wall.", "That's it! Oh, that's IT.", "Of course it is. I had it upside down."][i % 3])
+			await g.say("Tilda", ["YES. Thank you. That's been driving me up the wall.", "That's it! Oh, that's IT.", "Of course it is. I had it upside down.", "Oh, you're GOOD.", "That's been under my nose since March."][i % 5])
 			await g.say("Norb", q[2])
 			g.hush()
 			Purse.earn(g, 2, "Old News. That's %d of %d worked out." % [had.size(), WHAT.size()])
 		else:
 			Sound.play("bonk", -8.0)
-			await g.say("Tilda", ["I tried that. It isn't that.", "No. I wish. That would be so much better.", "I don't think so. But I'm writing it on the tag."][(i + k + 3) % 3])
+			await g.say("Tilda", ["I tried that. It isn't that.", "No. I wish. That would be so much better.", "I don't think so. But I'm writing it on the tag.", "That was my husband's guess, too.", "Not quite. It's a very good wrong answer."][(i + k + 3) % 5])
 			g.hush()
 		g.loose()
 		G.save()

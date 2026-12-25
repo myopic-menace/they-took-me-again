@@ -3825,7 +3825,7 @@ func _lull(n: int) -> void:
 	g.ui.goal(["Explain things to the Auditor", "Tell him nothing he can check", "Tell him about nothing"][n], now.sub)
 	_keep_at("The Auditor", [
 		["There are nine shapes of paperclip. Six of them are for show.", "The Roswell file is ninety pages long. I've read it standing up."],
-		["It's after supper. You're on the couch. You can hear the tap running in the kitchen.", "She's humming. It isn't a song. It's only what the dishes sound like.", "Somebody puts a plate away. You know which cabinet, by the noise."],
+		["It's after supper. You're on the couch. You can hear the water running in the kitchen.", "She's humming. It isn't a song. It's only what the dishes sound like.", "Somebody puts a plate away. You know which cabinet, by the noise."],
 		["It was Sunday. There was a show on. I don't remember what it was.", "Mom said, \"That's nice.\" I said, \"Yeah.\"", "The lamp was on. It got dark, and nobody got up to do anything about it.", "And nothing happened. All evening. I'd like to do it again."]][n],
 		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cabinet?", "...And then what?"][n])
 

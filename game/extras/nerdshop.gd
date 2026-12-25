@@ -274,7 +274,7 @@ static func _barnaby(s: Story) -> void:
 		G.points += 1
 		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in WRITING?"]])
 		g.ui.toast("Verified", "A Good Boy Point, for having read them.", Color("ffb070"))
-	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember."][n % 4]]])
+	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember.", "That's right. I don't like how fast that was.", "Yes. Don't let it go to your hat."][n % 6]]])
 	G.save()
 
 
