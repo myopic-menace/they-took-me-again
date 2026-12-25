@@ -36,10 +36,10 @@ const OF := {
 	"storage": ["Forty doors, and they're all orange. It's a whole town, for THINGS. Nobody's ever asked the things.", "People pay every month so as not to throw out a chair. I understand that better than anybody."],
 	"sv_fu": ["He's the only man in town who says \"no rush\" and means it.", "It's the nicest carpet in town. I've only been once. I was mostly looking at the CARPET."],
 	"sv_dn": ["\"OPEN WIDE.\" And then they ask you a QUESTION. That's not a dentist. That's an INTERROGATION with a bib.", "They give you a new toothbrush every time. For FREE. I've got nineteen. What's in it for THEM?"],
-	"sv_ey": ["\"Better one, or two?\" They never tell you if you got it RIGHT.", "I can read the bottom line from out here. It's the name of a printer in Ohio. OHIO."],
+	"sv_ey": ["\"Better one, or two?\" They never tell you if you got it RIGHT.", "The big E's always at the TOP. If the first one's that easy, they're after something else."],
 	"sv_vt": ["There's a cat in the window with a cone on. It can pick up signals I've been after for YEARS.", "The dogs go in sad, and they come out with a biscuit. I'd go twice a week."],
 	"sv_br": ["He's got a pole that goes up forever. It never GETS anywhere. I watched it for a whole haircut.", "He's cut the Sheriff's hair, the Mayor's and Mother's. If he ever put it all TOGETHER..."],
-	"sv_tm": ["They'll send you to be somebody ELSE for a week. That's a job? I do that online for nothing.", "Everybody who works there's only there till Friday. So who's in CHARGE? Friday?"],
+	"sv_tm": ["They'll send you to be somebody ELSE for a week. That's a job? I do that online for nothing.", "Everybody who works there is only there till Friday. So who's in CHARGE? Friday?"],
 	"sv_tt": ["You pick a picture, and it's on you till you DIE. I can't even pick a DESKTOP.", "If I had one, it'd say \"I TOLD YOU SO\". I'd have it done early, so it had a date on it."],
 	"sv_us": ["\"HOT DOGS\" on one of the vans. I've been in a van like that. There weren't any hot dogs. ...There WERE hot dogs. It was a hot dog van."],
 }
