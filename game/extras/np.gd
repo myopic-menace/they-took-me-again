@@ -47,7 +47,7 @@ const LETTER := [["Mom", "There's a letter for you, honey. It came this morning.
 
 ## Once he's been to his own party, he knows what every one of those notes was about. It goes under them in the file, in green.
 ## [a bit of the note, what he's put]. Any other with the two letters in it gets one of KNEW.
-const ANSWERS := [["SIX FOOT TENDER", "Me. There was nobody else it could have been."], ["Not Pork BALLOONS", "It doesn't stand for \"Not Pork\"."], ["got KEYS", "Me. I've got the keys. I'm N.P."], ["Shout WHAT?", "\"SURPRISE.\" It was \"SURPRISE\"."],
+const ANSWERS := [["tagged: HOLD FOR N.P", "Forty pies a day, and one of them was mine."], ["SIX FOOT TENDER", "Me. There was nobody else it could have been."], ["Not Pork BALLOONS", "It doesn't stand for \"Not Pork\"."], ["got KEYS", "Me. I've got the keys. I'm N.P."], ["Shout WHAT?", "\"SURPRISE.\" It was \"SURPRISE\"."],
 	["in my HOUSE", "Of course he has. He lives here."], ["Whose suit?", "Mine. ...Let out at the middle?"], ["Promised WHO?", "Me. They promised it about me."], ["the Tuesday thing", "It was my Tuesday thing."], ["It's a LOT of tenders", "It wasn't, in the end."], ["HASN'T ASKED ABOUT TUESDAY", "I've asked now."], ["WEAR THE HAT", "She did cry. I saw."]]
 const KNEW := ["N.P. That's me.", "That one was for me, too.", "It's me. It was me the whole time.", "Me again."]
 
