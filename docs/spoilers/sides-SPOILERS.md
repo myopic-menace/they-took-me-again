@@ -225,6 +225,17 @@ say, for as long as they say it, and no facts. The last is Brad, and he has to a
 front, he shouts back that the wall's still wet, and something farther out says "still wet" as well. It isn't her, and it isn't him.
 Lou does weekends (so daily.gd's late echo stands), and Lou's at the dentist. Nobody ever finds out. The signs still work, with all three.
 
+## Wide Awake (sd_awake.gd)
+A bed on a lawn on Syrup Street (northwest). Only at night (9 to 5): Arnie's up because of a light that goes around, and every time it does he
+puts a band on his ball (TWANG). Bernard at the lighthouse only turns it when he's up, and he's up because the phone rings: somebody wants to
+know the tide, for his landlord, and there's bubbling. That's Cecil, on the far east side. The fish is up because of a typewriter. That's Floyd,
+in the northeast, and he's up because of a noise that goes twang. Nobody started it. It's a circle around the whole town, and it's on his map.
+
+They have to stop all at once, so he goes to the old radio station on Skillet Road and explains it on the air (`Chain`: each word starts with the
+end of the last, and it comes back to LIGHTHOUSE). He means to wake them up to it, and he's put the whole town to sleep. One light's left, on
+Maple Street: somebody who heard it all. It's his own basement window. He puts it out, can't sleep, puts it on again, and a long way off
+something goes twang. The bed goes in, and the microphone stays.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
