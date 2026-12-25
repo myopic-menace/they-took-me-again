@@ -54,7 +54,7 @@ const KNEW := ["N.P. That's me.", "That one was for me, too.", "It's me. It was 
 
 static func knew(end: String) -> String:
 	if not G.did("party"): return ""
-	for q: Array in ANSWERS: if (q[0] as String) in end: return q[1]
+	for q: Array in ANSWERS: if (q[0] as String).to_lower() in end.to_lower(): return q[1] # however loud he is about it
 	return KNEW[absi(end.hash()) % KNEW.size()] if "N.P." in end else ""
 
 
@@ -150,7 +150,7 @@ static func robot(g: Game) -> void:
 	if knew("N.P.") != "": bad.call("he knows too soon")
 	G.flags["party"] = true
 	var all: Array = Cases.LIST.map(func(c: Dictionary) -> String: return c.get("end", "")) + Plus.MIXED.values().map(func(c: Dictionary) -> String: return c.get("end", ""))
-	for q: Array in ANSWERS: if not all.any(func(e: String) -> bool: return (q[0] as String) in e): bad.call("nothing says " + q[0])
+	for q: Array in ANSWERS: if not all.any(func(e: String) -> bool: return (q[0] as String).to_lower() in e.to_lower()): bad.call("nothing says " + q[0])
 	if all.any(func(e: String) -> bool: return "N.P." in e and knew(e) == ""): bad.call("he still doesn't know who it is")
 	G.flags["party"] = been
 	G.cases = had
