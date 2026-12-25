@@ -70,6 +70,11 @@ jobs:
           HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/behind.tscn 2>&1 | tee behind.log
           grep -q "BEHIND .* 0 hidden" behind.log
           ! grep -q "SCRIPT ERROR" behind.log
+      - name: He can walk through town without it stopping
+        if: matrix.part == 2
+        run: |
+          HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- --only=walk --limit=90 2>&1 | tee smooth.log
+          grep -q "SMOOTH PASSED" smooth.log && ! grep -q "SCRIPT ERROR" smooth.log
       - name: Everything leads somewhere, and not only round the corner
         if: matrix.part == 2
         run: |

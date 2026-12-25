@@ -30,11 +30,17 @@ Leaving the basement builds the whole town, so everything counts.
 - Nothing goes over every thing or every person in town each frame. `g._about` has what's near him, `Life` only runs what's
   within 60 metres, and a `tick` starts with whatever sends it home soonest.
 - `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way.
-- When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
+- When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it only
+  goes over what has changed, so the change has to have gone through those two, or be a door's `lock`.
 - Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
 - New pictures: WebP, `compress/mode=1` and `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
 - `tests/ahead.gd` lists the shapes the town is made of when it's packaged, and `Kit.get_ahead()` makes them a few at a time
-  behind the title. A prop that's new is picked up by itself.
+  behind the title. A prop that's new is picked up by itself. Somebody new who turns up while he's walking about has to be in a list
+  that it reads: making a person in front of him is a hitch.
+- A sign that's put up after the town is built: `place._note_writing(it)`. `_find_writing()` looks through all of town, 10 ms.
+- `Extras.wants`, and the words by the button, are asked a few times a second, not every frame. What's put down shows at once.
+- `tests/smooth.tscn` walks, rides and goes through doors, and says which frames took long enough to be felt, and where. Out in town
+  none should be over 40 ms on the computer that checks it.
 
 ## What isn't built yet
 A lot or one of the GROUNDS with nothing on it gets a plain front with one word on it (Streets.FRONTS and STANDING). A `BUILDERS` file has a
