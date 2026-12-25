@@ -300,7 +300,7 @@ class Exam extends Mini:
 		["What do birds eat?", [["Batteries", "See me."], ["Seeds (as COVER)", "See me again."], ["Whatever they're told", "I've moved your desk away from the window."]]],
 		["Use \"however\" in a sentence.", [["However.", "It IS a sentence. Darn."], ["It's not a fedora, however", "However what?"], ["However did you find me?", "Your coat was in the hall."]]],
 		["What is mitochondria?", [["The powerhouse of the cell", "Everybody gets this one. NOBODY knows why."], ["A village near Cleveland", "Nice people. Bad roads."], ["I'd have to ask my mother", "She said \"the powerhouse of the cell\"."]]],
-		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I needed a sit down."]]]]
+		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I'd run out of PENCIL."]]]]
 	var at_ := 0
 	var pick := 0
 	var mark := ""

@@ -51,7 +51,7 @@ const WENDELL := [
 	[["Norb", "Is anybody LOOKING for you?"], ["Wendell", "They sent a letter. I'd have been the one to deliver it."]]]
 
 const CANDACE := [
-	[["Candace", "Welcome HOME! That's just what I say. This is a three bed, two bath, one of everything. Nobody lives here!"], ["Norb", "Somebody's LIVING here."], ["Candace", "Nobody lives here!"], ["Norb", "..."], ["Norb", "That's fake fruit."], ["Candace", "Everything's fake! That's how you know it's NEW."]],
+	[["Candace", "Welcome HOME! That's just what I say. This is a three bed, two bath, one of everything. Nobody lives here!"], ["Norb", "Somebody's LIVING here."], ["Candace", "Nobody lives here!"], ["Norb", "..."], ["Norb", "That's fake fruit."], ["Candace", "Everything's fake! It's the FUTURE!"]],
 	[["Norb", "The books are all called \"BOOK.\""], ["Candace", "Buyers don't like to feel judged."]],
 	[["Norb", "Who's the family in the picture?"], ["Candace", "They came with the frame."], ["Norb", "They look HAPPY."], ["Candace", "They've never had to refinance."]],
 	[["Candace", "What would it take to get you into this home today?"], ["Norb", "I'm IN it."], ["Candace", "...You're good."]]]

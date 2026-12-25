@@ -118,7 +118,7 @@ func _light() -> void:
 	if not p.things.has("lp_pie"): p.put("lp_pie", 105.2, 58.6, 0, {}, Places.u("lp_pie", "The pie", "The tag used to say \"HOLD FOR N.P.\" Somebody's crossed out \"HOLD\".", {"free": true}))
 	if shut("golden") and not p.things.has("lp_six"): p.put("lp_six", 111.3, 51.9, 0, {}, Places.u("lp_six", "One tender. Six feet long", "It's on two trestles. There's a little flag in the middle, so that nobody gets LOST.", {"reach": 1.7}))
 	if shut("falls") and not p.things.has("lp_falls"): p.put("lp_falls", 112.9, 53.9, 0, {}, Places.u("lp_falls", "The honey mustard fountain", "It goes round and round. There's a dipping side and a wishing side. I've used the wrong one."))
-	if any(["highscore", "human"]) and not p.things.has("lp_ball"): p.put("mirrorball", 108.0, 55.6, 0, {}, Places.u("lp_ball", "The mirror ball", "I'm in it. I'm in it four HUNDRED times. I've never been so well attended.", {"free": true, "y": 0.7, "reach": 0.8}))
+	if any(["highscore", "human"]) and not p.things.has("lp_ball"): p.put("mirrorball", 108.0, 55.6, 0, {}, Places.u("lp_ball", "The mirror ball", "I'm in it. I'm in it four HUNDRED times. I'm finally a MAJORITY.", {"free": true, "y": 0.7, "reach": 0.8}))
 	if shut("people") and not p.things.has("lp_bass"): p.put("bigbass", 109.1, 51.25, 0, {}, Places.u("lp_bass", "Big Dennis", "On loan from the county. There's a card: \"ONE SONG. ONCE. DON'T PRESS IT TWICE.\"", {"reach": 1.7, "free": true}))
 
 

@@ -21,7 +21,7 @@ const TALK := [
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
 	[["Norb", "Daylight saving. Where does the hour GO?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]
-const LATE := ["I set off early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
+const LATE := ["I left early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
 	"I met a man who asked me the time. I said, \"How long have you got?\" He had an hour.", "I got here at ten. I couldn't find the key. It was in the door. I'd been in for an hour.", "My wife said, \"You'll be late.\" I didn't like to make a liar of her.", "I wound the rooster. He's not one of mine. He's a real rooster. It took a while.",
 	"I came the pretty way. There isn't one. I had to look.", "I dreamed I was here already. I'd done half the day.", "I'm not late. I've been thinking about it, and I'm just very early for tomorrow."]
 const LATE_NORB := ["That's... that ADDS UP.", "I've got one like that.", "You did the right thing.", "I'd have gone back for the hat TWICE.", "What kind of cloud? ...No. You're right. You had to be THERE."]
@@ -53,7 +53,7 @@ static func uses(s: Story, id: String) -> bool:
 			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?"])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
 			Shops.add("ck_late")
 			G.save()
-		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. I respect that.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
+		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. That's all you'll get out of it.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
 		_: return false
 	return true
 

@@ -61,7 +61,7 @@ static func medal(id: String) -> bool: return id == "cn_happy" and over() or id 
 static func about(who: String) -> Array:
 	if not over(): return []
 	return {"Mom": ["Her birthday's the same day as mine. She had it FIRST.", "She'd like to sit down, something hot she didn't make, and a bit of quiet with everybody in it. I ASKED."],
-		"Dad": ["He spent thirty years eight pins short of a birthday present. He's finished it now."], "Mrs. Hendershot": ["She kept a secret for thirty years. It was four minutes long."], "Wanda": ["She can bake a cake without an END. It's round. I did the geometry."]}.get(who, [])
+		"Dad": ["He spent twenty four years eight pins short of a birthday present. He's finished it now."], "Mrs. Hendershot": ["She kept a secret for thirty years. It was four minutes long."], "Wanda": ["She can bake a cake without an END. It's round. I did the geometry."]}.get(who, [])
 
 
 static func left() -> Array: return [["Evenings off for Mom", int(box().get("sat", false)) + int(box().get("rang", false)), 2, "Tell her she's got the evening off. Or get the phone.", "There's somebody upstairs who's never sat down."]] if over() else []
@@ -117,7 +117,7 @@ static func _told(s: Story, who: String) -> bool:
 		"Wanda": [["Wanda", "I've changed the order, sugar. \"Plunkett, October. TWO.\""], ["Norb", "Both round?"], ["Wanda", "Both round."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "I sent her a card. I put a TEN in it."], ["Norb", "She'll only send it back."], ["Sheriff Buckley", "She did. There was a sandwich with it."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "11:26 PM. One small flame. Two of them, this time."], ["Norb", "Two FLAMES?"], ["Mrs. Hendershot", "No, dear. One flame."]],
-		"Dad": [["Dad", "Thirty years, for eight pins."], ["Norb", "You could've done it with a PAPER CLIP."], ["Dad", "..."], ["Dad", "Don't tell me that, champ."]],
+		"Dad": [["Dad", "Twenty four years, for eight pins."], ["Norb", "You could've done it with a PAPER CLIP."], ["Dad", "..."], ["Dad", "Don't tell me that, champ."]],
 		"Kiran": [["Kiran", "I called my mom, man. At breakfast. I asked her what she'd like."], ["Norb", "What'd she SAY?"], ["Kiran", "She cried for like ten minutes. And then she said a cable."]]}
 	box()["said_" + who] = true
 	await s._case_talk(says[who])
@@ -258,7 +258,7 @@ func _bench_run() -> void:
 
 func _blanket() -> void:
 	await talk([[null, "rustle"], ["Norb", "It's a baby blanket. It's got little saucers on it."], ["Norb", "That's MY blanket. That's in the PHOTOS."], ["Norb", "She's wrapped a TOASTER in my BLANKET."], ["Norb", "There's a wire hanging out. There's a handle on the side. And down where the crumbs go, there's a DRUM. It's got pins in."],
-		["Norb", "It's been in here for thirty years. And there isn't a speck of dust on it."], ["Norb", "...She's been DUSTING it."]])
+		["Norb", "It's been in here for twenty four years. And there isn't a speck of dust on it."], ["Norb", "...She's been DUSTING it."]])
 	Sound.play("item")
 	g.place.remove("cn_blanket")
 	g.place._mark_paths()

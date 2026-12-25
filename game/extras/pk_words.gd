@@ -216,7 +216,7 @@ const PASSING := {
 	"Park Keeper": ["Watch the strings.", "Six. All present."],
 	"Man With His Arm Up": ["Here it comes.", "I've GOT it."],
 	"Kid In A Cape": ["WHOOSH!", "Up, up, and... wait there."],
-	"Kid With A Clipboard": ["Walking. That's one tick.", "Keep the line moving."],
+	"Kid With A Clipboard": ["Walking. That's one check mark.", "Keep the line moving."],
 	"Grandpa On A Bench": ["Nice day. Whichever it is."],
 	"Groundskeeper": ["Morning, Mrs. Tuttle. Morning, Mr. Tuttle.", "No hurry."],
 	"Man With Two Cups": ["Evening, son."],
@@ -251,7 +251,7 @@ const STONES := [
 	[0, "MISS\nWINTERS", "\"MISS WINTERS. SHE TAUGHT US ALL TO READ THIS.\"   ...That's a good one. That one got me."],
 	[2, "E. GRUBB", "\"E. GRUBB. MAGICIAN.\" It's got a date. It's got a second date. Then it's got a THIRD one."],
 	[1, "NOBODY", "\"RESERVED FOR NOBODY IN PARTICULAR.\" Everybody walks around it a little faster."],
-	[0, "WANDA'S\nOVEN", "\"HERE LIES WANDA'S FIRST OVEN. 41 YEARS OF PIE.\" There's a little stone pie. People leave FORKS."],
+	[0, "WANDA'S\nOVEN", "\"HERE LIES WANDA'S FIRST OVEN. 21 YEARS OF PIE.\" There's a little stone pie. People leave FORKS."],
 ]
 ## The ones with nobody left to visit: what he finds under the ivy.
 const FORGOTTEN := [
