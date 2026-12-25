@@ -672,7 +672,7 @@ func _again() -> void:
 			return
 		n += 1
 		print("AGAIN ", c.id)
-	if n != Story.ASIDES.size() + Extras.lists("ASIDES").size():
+	if n != Story.ASIDES.size() + Extras.lists("ASIDES").size() - 1: # nobody gets a second first go at the last case
 		fail("only %d missions" % n)
 		return
 	G.cases["tenth"] = -1
