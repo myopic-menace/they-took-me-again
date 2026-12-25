@@ -601,6 +601,9 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 ## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
 func _mark_paths(near := Rect2i()) -> void:
 	if filling: return # once, when everything is in
+	_pockets.clear()
+	_instead.clear()
+	paths_made += 1
 	var over := grid.region
 	var tiles: Array = blocks.keys()
 	if near.has_area():
@@ -685,11 +688,76 @@ func nearest_free(p: Vector3) -> Vector3:
 	return best
 
 
+## The way from one to the other, or to as near as there's a way to.
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
+	var from := cell(nearest_free(a))
+	var to := _open_to(from, cell(nearest_free(b)))
+	# a long way is looked for more straight ahead: ten times as quick across the whole town, and a few steps longer at most
+	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN if Vector2(from).distance_to(to) > 80.0 else AStarGrid2D.HEURISTIC_EUCLIDEAN
+	for q in grid.get_point_path(from, to, true):
 		out.append(Vector3(q.x, 0, q.y))
 	return out
+
+
+var paths_made := 0 # goes up when a door's unlocked or something's put down, and a way that was right may not be
+var _pockets := {} # Vector2i -> the room or rooms it's in, once looked at: {cell: true} when they're closed off, {} when he can get out of doors
+var _under := PackedByteArray() # 1 where there's a building
+var _instead := {} # Vector2i in a closed one -> the nearest there is outside
+
+
+## Where to head for to get to `to`. For what's in a building that's shut that's the nearest spot this side of it: looking
+## for a way in would go over every corner of town before it gave up.
+func _open_to(from: Vector2i, to: Vector2i) -> Vector2i:
+	var shut := _pocket(to)
+	if shut.has(from) or shut.is_empty() and not grid.is_point_solid(to): return to # it's solid in the middle of a shop that never opens
+	if _instead.has(to): return _instead[to]
+	var best := to
+	var far := INF
+	for r in range(1, 60):
+		if r > far: break
+		for j in range(-r, r + 1):
+			for i in ([-r, r] if absi(j) < r else range(-r, r + 1)):
+				var c := to + Vector2i(i, j)
+				var l := Vector2(i, j).length()
+				if l >= far or not grid.is_in_boundsv(c) or grid.is_point_solid(c) or shut.has(c): continue
+				var other := _pocket(c)
+				if other.is_empty() or other.has(from):
+					far = l
+					best = c
+	_instead[to] = best
+	return best
+
+
+## What's closed off together with that spot, or nothing when there's a way out of doors.
+func _pocket(c: Vector2i) -> Dictionary:
+	if _pockets.has(c): return _pockets[c]
+	if not sky or grid.is_point_solid(c): return {}
+	if _under.is_empty():
+		_under.resize(w * d)
+		for h: String in houses:
+			var r: Rect2i = houses[h].rect
+			for z in range(maxi(r.position.y, z0), mini(r.end.y, z0 + d)):
+				for x in range(maxi(r.position.x, x0), mini(r.end.x, x0 + w)): _under[tile(x, z)] = 1
+	if _under[tile(c.x >> 1, c.y >> 1)] == 0: return {}
+	var all := {c: true}
+	var list: Array[Vector2i] = [c]
+	var out := false
+	var n := 0
+	while n < list.size() and not out:
+		var q := list[n]
+		n += 1
+		for s: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var k := q + s
+			if all.has(k) or not grid.is_in_boundsv(k) or grid.is_point_solid(k): continue
+			if _under[tile(k.x >> 1, k.y >> 1)] == 0 or _pockets.has(k): # this one gets out, or that one's been to and did
+				out = true
+				break
+			all[k] = true
+			list.append(k)
+	var is_: Dictionary = {} if out else all
+	for q in list: _pockets[q] = is_
+	return is_
 
 
 ## The pattern of the floor there.
