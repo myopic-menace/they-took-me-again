@@ -259,15 +259,15 @@ static func _field(p: Place, x: int, z: int) -> void:
 	p.put("sign", x + 30.6, z + 26.2, 0, {"t": "NO", "w": 1.0, "h": 0.8, "y": 1.1, "px": 0.5, "c": "d8c8a0", "tc": "7a2a20"}, u("ld_no", "Sign", "\"NO.\" That's all it says. The farmer's had a LOT of people ask."))
 
 
-## All the corn in a corner of the field, in one go.
+## All the corn in a corner of the field, in one go. Pattern 23 goes to straw in the fall.
 static func _corn(l: Array, at: Vector3) -> MultiMeshInstance3D:
 	var m := Kit.Mesher.new()
 	for i in 3:
 		var a := Vector3([-0.28, 0.26, 0.02][i], 0, [-0.2, 0.05, 0.3][i])
-		m.bar(a, a + Vector3(0.03, 1.75, 0), 0.025, Color("7a9a4a"), 0, 0, 3)
+		m.bar(a, a + Vector3(0.03, 1.75, 0), 0.025, Color("7a9a4a"), 23, 0, 3)
 		for j in 4:
-			m.at(a + Vector3(0, 0.35 + j * 0.34, 0), Vector3(0, j * 137 + i * 50, 0)).quad(Vector3(0, 0, -0.05), Vector3(0, 0, 0.05), Vector3(0.42, 0.22, 0.02), Vector3(0.42, 0.22, -0.02), Color("6a8c3c").lightened(j * 0.04))
-			m.quad(Vector3(0, 0, 0.05), Vector3(0, 0, -0.05), Vector3(0.42, 0.22, -0.02), Vector3(0.42, 0.22, 0.02), Color("5c7c34").lightened(j * 0.04)).at()
+			m.at(a + Vector3(0, 0.35 + j * 0.34, 0), Vector3(0, j * 137 + i * 50, 0)).quad(Vector3(0, 0, -0.05), Vector3(0, 0, 0.05), Vector3(0.42, 0.22, 0.02), Vector3(0.42, 0.22, -0.02), Color("6a8c3c").lightened(j * 0.04), 23)
+			m.quad(Vector3(0, 0, 0.05), Vector3(0, 0, -0.05), Vector3(0.42, 0.22, -0.02), Vector3(0.42, 0.22, 0.02), Color("5c7c34").lightened(j * 0.04), 23).at()
 		m.box(a + Vector3(0.03, 1.8, 0), Vector3(0.07, 0.2, 0.07), Color("d8c070"))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
