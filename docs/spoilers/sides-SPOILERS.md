@@ -134,5 +134,13 @@ one. He counts seven: the seventh's Norb's hat. He puts a ring on Norb's thumb. 
 him, and salutes it. Lambert gets in the cap. (The first time he reads the sign afterward, there's an egg.) The sign says AND ONE LARGE for good, and Norb has to be there every spring.
 **Number four bobs by itself, and its string never reached. Nobody ever explains it.** The game shows it: string four stops short.
 
+## Left Standing (sd_ticket.gd)
+The second farce. There's a parking ticket on a meter outside the library: "VEHICLE: LARGE. BLACK. MAKE: PLUNKETT." He stood there for two hours and
+ten minutes. Only a vehicle can contest a parking ticket, so to prove he isn't a car he has to become one: Dot inspects him (`Inspection`), and
+screws a plate to his coat. At City Hall Roberta has looked up who wrote this airtight law. It's the Plunkett Rule. He wrote in nineteen times,
+about a van. Officer Tweed puts a boot on him in the lobby. The way out is the line he left himself ("unless its engine's running") and what's
+on Dot's sheet: he idles a little high. He hums. He keeps the plate, for the drive-thru.
+Then he looks at the meter. It's paid till 2041, in dimes. **Nobody ever says who.**
+
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.
