@@ -16,6 +16,9 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Every chair in town's got four legs. Three would do. Somebody's paying for the FOURTH one.",
+		"You can't hum with your nose shut. Go on. So who's TAUGHT you that? Me. Just now.",
+		"Music boxes only know one tune. So it had better be one you can live WITH.",
 		"Geese remember a face for years. So be polite. You don't know which one you're TALKING to.",
 		"People talk with their hands. Cover somebody's hands, and listen. You'll only get HALF of it.",
 		"The coat rack's the only thing in the house that's always got its arms out. And we hang WET things on it.",

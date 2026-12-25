@@ -113,6 +113,7 @@ func _dale() -> void:
 
 func _listen() -> void:
 	await talk([[null, "ring"], ["Norb", "One o'clock. There it goes. She lets it ring five times. She ALWAYS lets it ring five times."], ["Norb", "I've got a glass. I've got a stepladder. It's got one step."]])
+	s.score("clues")
 	var sc := await g.play(Eaves.new())
 	await talk([["Norb", "\"He doesn't suspect a thing.\" \"Same as always. The staff door.\""] if sc > 0.45 else ["Norb", "\"He doesn't inspect a swing.\" \"Tame as hallways. The giraffe door.\" ...It's in CODE."], ["Norb", "And she's bringing the TUNA."], ["Norb", "You don't bring tuna to a hostage situation. You bring tuna to a MEETING."], ["Norb", "My own mother. She's not in trouble. Nobody's MAKING her."], ["Norb", "...She's the HOSTESS."],
 		["Mom", "NORBERT! Why's there a ring on my floor?"], ["Norb", "...The mail comes at two. The phone company writes everything DOWN."]])
