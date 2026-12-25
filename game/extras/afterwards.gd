@@ -17,7 +17,9 @@ const SAID := [
 	["dayoff", "Wanda", [["Wanda", "Your friend mailed me the rest of that tip, sugar. In TRIPLICATE."], ["Norb", "Three FORMS?"], ["Wanda", "Three TIPS. I hope he never learns."]]],
 	["dayoff", "Gus", [["Gus", "They asked me back. On the kazoo."], ["Norb", "WHO did?"], ["Gus", "The electric company."]]],
 	["whospoon", "Mrs. Hendershot", [["Mrs. Hendershot", "Your hum stopped on Friday, dear. I've got it down as a power cut."], ["Norb", "It was a PRESENT."], ["Mrs. Hendershot", "Oh. Then it's in the wrong column."]]],
-	["whospoon", "Some Kid", [["Some Kid", "My walkie-talkie said \"clink\"."], ["Norb", "What did you say?"], ["Some Kid", "Nothing. I'm not supposed to talk to strangers."], ["Norb", "...You could clink BACK."]]]]
+	["whospoon", "Some Kid", [["Some Kid", "My walkie-talkie said \"clink\"."], ["Norb", "What did you say?"], ["Some Kid", "Nothing. I'm not supposed to talk to strangers."], ["Norb", "...You could clink BACK."]]],
+	["escaped", "Dot", [["Dot", "Your mom bought four quarts of oil. She says it's for a friend."], ["Norb", "It IS."], ["Dot", "..."], ["Dot", "How many wheels has this friend got?"]]],
+	["escaped", "Dad", [["Dad", "Your mother's hair was all blown back last night."], ["Norb", "What did she SAY?"], ["Dad", "She said it's a very drafty bowling alley."]]]]
 
 ## What people say while a later chapter's going on, to somebody who stops to ask: [the steps it's true in, who, the lines]. Once each.
 const DURING := [
