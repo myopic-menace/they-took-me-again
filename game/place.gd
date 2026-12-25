@@ -38,6 +38,7 @@ var _ground_c := PackedColorArray()
 var _ground_p := PackedByteArray()
 var _seen_now := PackedByteArray()
 var _seen_ever := PackedByteArray()
+var _all := true # he's only just got here
 var _img: PackedByteArray
 var _old: PackedByteArray
 var _tex: Array[ImageTexture] = []
@@ -199,11 +200,15 @@ func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -
 	things[id] = {"node": n, "at": n.position, "name": name_, "reach": reach, "look": look}
 
 
+var _new := Rect2i() # round everything that's been put down since the paths were last worked out
+
 func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 	var side := absf(sin(deg_to_rad(turn))) > 0.7
 	var sx := s.z if side else s.x
 	var sz := s.x if side else s.z
 	var r := Rect2(at.x - sx / 2, at.z - sz / 2, sx, sz)
+	var over := Rect2i(floori(r.position.x), floori(r.position.y), floori(r.end.x) - floori(r.position.x) + 1, floori(r.end.y) - floori(r.position.y) + 1)
+	_new = _new.merge(over) if _new.has_area() else over
 	for j in range(floori(r.position.y), floori(r.end.y) + 1):
 		for i in range(floori(r.position.x), floori(r.end.x) + 1):
 			var t := Vector2i(i, j)
@@ -293,6 +298,7 @@ func finish() -> void:
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
 	_mark_paths()
+	_new = Rect2i()
 	_seen_now.resize(w * d * 4)
 	_seen_ever.resize(w * d * 4)
 	_img.resize(w * d * 4)
@@ -325,10 +331,7 @@ func finish() -> void:
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
 		_indoors.append([n, cell(at), hang, n.find_children("*", "Label3D", true, false).map(func(l: Label3D) -> Array: return [l, l.modulate])])
 	if snow:
-		var im := Image.create(w, d, false, Image.FORMAT_R8)
-		for z in d:
-			for x in w: im.set_pixel(x, z, Color.WHITE if room_at[z * w + x] < 0 else Color.BLACK)
-		_white = ImageTexture.create_from_image(im)
+		_white = open_air()
 		_tufts.clear()
 		add_child(Places11.Flakes.new())
 	if not _tufts.is_empty():
@@ -336,14 +339,7 @@ func finish() -> void:
 		Props.build("tuft", m, {})
 		var tuft := m.done()
 		for l: Array[Transform3D] in _tufts:
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = tuft
-			mm.instance_count = l.size()
-			for i in l.size(): mm.set_instance_transform(i, l[i])
-			var mi := MultiMeshInstance3D.new()
-			mi.multimesh = mm
-			mi.material_override = Kit.solid
+			var mi := _many(tuft, l)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mi)
 
@@ -438,16 +434,23 @@ func _make_beyond() -> void:
 			continue
 		var t := Kit.Mesher.new()
 		Props.build(kinds[k][0], t, kinds[k][1])
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = t.done()
-		mm.instance_count = stood[k].size()
-		for i in stood[k].size():
-			mm.set_instance_transform(i, stood[k][i])
-		var many := MultiMeshInstance3D.new()
-		many.multimesh = mm
-		many.material_override = Kit.solid
-		add_child(many)
+		var tree := t.done()
+		var pieces := {} # by where they stand: only what's in sight is drawn, and a piece is drawn all or not at all
+		for o: Transform3D in stood[k]: pieces.get_or_add(Vector2i(floori(o.origin.x / 24.0), floori(o.origin.z / 24.0)), []).append(o)
+		for l: Array in pieces.values(): add_child(_many(tree, l))
+
+
+## The same thing in a lot of places, drawn in one go.
+func _many(mesh: Mesh, at: Array) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = at.size()
+	for i in at.size(): mm.set_instance_transform(i, at[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = Kit.solid
+	return mi
 
 
 func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
@@ -469,21 +472,10 @@ func _make_house(id: String, walls: Array) -> void:
 		lines.get_or_add(Vector2i(k.z, k.y if k.z == 0 else k.x), []).append(k)
 	for lk: Vector2i in lines:
 		var full := Kit.Mesher.new()
-		var low := Kit.Mesher.new()
-		for k: Vector3i in lines[lk]:
-			_make_wall(full, k, h, top)
-			_make_wall(low, k, h, CUT)
-		var mesh := full.done()
-		var f := Kit.show(mesh)
-		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var c := Kit.show(low.done())
-		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		c.visible = false
-		var s := Kit.show(mesh)
-		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-		for n: Node3D in [f, c, s]:
-			add_child(n)
-		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": c})
+		for k: Vector3i in lines[lk]: _make_wall(full, k, h, top)
+		var f := Kit.show(full.done())
+		add_child(f)
+		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": null, "walls": lines[lk]})
 	var o: Dictionary = h.o
 	if o.has("roof_by"): # made somewhere else, see hs_homes.gd
 		h.roof = o.roof_by.call()
@@ -639,6 +631,27 @@ func _mark_paths(near := Rect2i()) -> void:
 						grid.set_point_solid(q)
 
 
+## The paths round whatever's been put down since the last time.
+func mark_new() -> void:
+	if _new.has_area(): _mark_paths(_new)
+	_new = Rect2i()
+
+
+var _open_air: ImageTexture
+## Where there's no roof, white, for snow and rain.
+func open_air() -> ImageTexture:
+	if _open_air == null:
+		var l := PackedByteArray()
+		l.resize(w * d)
+		l.fill(255)
+		for q in rooms:
+			var r: Rect2i = q.rect
+			for z in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x): l[tile(x, z)] = 0
+		_open_air = ImageTexture.create_from_image(Image.create_from_data(w, d, false, Image.FORMAT_R8, l))
+	return _open_air
+
+
 ## Where that tile is in room_at and the rest.
 func tile(x: int, z: int) -> int: return (z - z0) * w + x - x0
 func within(x: int, z: int) -> bool: return x >= x0 and z >= z0 and x < x0 + w and z < z0 + d
@@ -722,15 +735,20 @@ func _shut(k: Vector3i) -> bool:
 # ---------------------------------------------------------------- every frame
 
 func tick(dt: float, at: Vector3) -> void:
+	var going: Array[Vector3] = [] # whoever's on the move
+	for n: String in folk:
+		if (folk[n] as Person).speed > 0.1: going.append(folk[n].position)
 	for dd in doors:
 		var near := false
 		if dd.lock == "":
 			near = Vector2(dd.at.x - at.x, dd.at.z - at.z).length() < 1.25
 			if not near:
-				for n: String in folk:
-					if (folk[n] as Person).speed > 0.1 and folk[n].position.distance_to(dd.at) < 1.1:
-						near = true
+				for q in going:
+					if q.distance_to(dd.at) < 1.1: near = true
 		var was: float = dd.open
+		var rests := was == 0.0 and not near
+		if rests and dd.get("rests", false): continue # shut, and it was the last time
+		dd["rests"] = rests
 		dd.open = move_toward(dd.open, 1.0 if near else 0.0, dt * 4.5)
 		if was == 0.0 and dd.open > 0.0 and absf(dd.at.x - at.x) + absf(dd.at.z - at.z) < 9.0:
 			Sound.play("whoosh" if dd.style == "ship" else "door", -10.0)
@@ -772,10 +790,21 @@ func _fold(id: String, down: bool) -> void:
 			if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		for n: Variant in h.get("lamps", []): (n as Node3D).position.y = -50.0 if down else 0.0
 		for l: Dictionary in h.lines:
-			l.full.visible = not down
-			l.low.visible = down
+			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
+
+
+## A line of a house's walls: whole, or cut down so he can be seen behind it. Cut down it still keeps the sun out.
+func _cut(l: Dictionary, h: Dictionary, full: bool) -> void:
+	(l.full as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if full else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if l.low == null and not full: # most houses are never gone into
+		var low := Kit.Mesher.new()
+		for k: Vector3i in l.walls: _make_wall(low, k, h, CUT)
+		l.low = Kit.show(low.done())
+		l.low.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(l.low)
+	if l.low != null: l.low.visible = not full
 
 
 func _open_house(id: String, open: bool) -> void:
@@ -795,8 +824,7 @@ func _open_house(id: String, open: bool) -> void:
 		var full := true
 		if open:
 			full = l.at <= (r.position.y if l.dir == 0 else r.position.x)
-		l.full.visible = full
-		l.low.visible = not full
+		_cut(l, h, full)
 	for dd in doors:
 		if dd.house == id:
 			var k: Vector3i = dd.edge
@@ -812,13 +840,17 @@ func seen(p: Vector3) -> bool:
 
 
 ## Works out what can be seen, a quarter of the circle each frame, and paints it on the vision map.
-func _look(dt: float, at: Vector3) -> void:
+func _look(dt: float, at: Vector3, at_once := false) -> void:
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
+	if _strip >= 0 and not at_once:
+		_paint(ceili(dt * 1300.0))
+		return
 	var n := 220
 	var reach := 18.5 if sky else 14.5 # the last three metres fade
 	var ww := w * 2
-	for i in range(_ray, _ray + n / 4):
+	var till := mini(n, _ray + (n / 4 if at_once else ceili(n * dt * 7.6))) # as much in a second, however many frames there are to one
+	for i in range(_ray, till):
 		var a := TAU * i / n
 		var dir := Vector2(cos(a), sin(a))
 		var p := Vector2(at.x, at.z)
@@ -836,58 +868,83 @@ func _look(dt: float, at: Vector3) -> void:
 				break
 			var c := (floori(p.y * 2) - z0 * 2) * ww + floori(p.x * 2) - x0 * 2
 			_seen_now[c] = 1
-	_ray += n / 4
+	_ray = till
 	if _ray < n:
 		return
 	_ray = 0
 	if _mix < 1.0:
 		return
-	var me := cell(at)
-	for j in range(-1, 2):
-		for i in range(-1, 2):
-			if grid.is_in_boundsv(me + Vector2i(i, j)):
-				_seen_now[_dot(me + Vector2i(i, j))] = 1
-	_old = _img.duplicate()
+	_by = at
+	_far = reach
+	_in_house = inside_house
+	_strip = 0
+	_paint(9999 if at_once else ceili(dt * 1300.0))
+
+
+var _strip := -1 # the next row to paint, when it's in the middle of that. All of them at once would be a hitch, several times a second
+var _by := Vector3.ZERO # where he stood when he looked
+var _far := 0.0
+var _in_house := ""
+
+
+## Puts what he can see on the map of it, so many rows at a time, and shows it when it's all there.
+func _paint(rows: int) -> void:
+	var ww := w * 2
+	var me := cell(_by)
+	if _strip == 0:
+		for j in range(-1, 2):
+			for i in range(-1, 2):
+				if grid.is_in_boundsv(me + Vector2i(i, j)):
+					_seen_now[_dot(me + Vector2i(i, j))] = 1
+		_old = _img.duplicate()
 	me -= Vector2i(x0, z0) * 2 # from here on it counts from the corner
-	var by := at - Vector3(x0, 0, z0)
-	var r := int(reach) * 2 + 8
+	var by := _by - Vector3(x0, 0, z0)
+	var r := int(_far) * 2 + 8
 	var out := UNSEEN if sky else 0
-	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
+	var top := maxi(0, me.y - r)
+	var end := mini(d * 2, me.y + r)
+	for j in range(top + _strip, mini(end, top + _strip + rows)):
 		var row := j * ww
+		var above := (j >> 1) * w
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
 			var c := row + i
 			var v := 0
 			if _seen_now[c]:
-				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - by.x, j * 0.5 + 0.25 - by.z).length()) / 3.0, 0.0, 1.0)))
-			if v == 0:
-				# fill the pinholes between rays
-				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
-					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
-				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
-					v = out
-				elif _seen_ever[c]:
-					v = 46
-				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
-					v = SHUT # a room he hasn't been in: there, but only just
-			else:
+				v = maxi(maxi(out, 46), int(255.0 * clampf((_far - Vector2(i * 0.5 + 0.25 - by.x, j * 0.5 + 0.25 - by.z).length()) / 3.0, 0.0, 1.0)))
 				_seen_ever[c] = 1
+			# fill the pinholes between rays
+			elif i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
+				v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
+			elif sky and room_at[above + (i >> 1)] < 0:
+				v = out
+			elif _seen_ever[c]:
+				v = 46
+			elif sky and _open_top(rooms[room_at[above + (i >> 1)]].house, _in_house):
+				v = SHUT # a room he hasn't been in: there, but only just
 			_img[c] = v
+	_strip += rows
+	if top + _strip < end: return
+	_strip = -1
 	_seen_now.fill(0)
 	_flip = 1 - _flip
 	_tex[_flip].update(Image.create_from_data(ww, d * 2, false, Image.FORMAT_R8, _img))
-	_hide_unseen()
+	_hide_unseen(cell(_by), r + 6)
 	# a is the older picture when _flip is 0
 	_mix = 0.0
 	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
 
 
 ## Whether a house can be looked down into: the one he's in, and any that never had a roof.
-func _open_top(id: String) -> bool:
-	return id == inside_house or houses[id].roof == null
+func _open_top(id: String, now := inside_house) -> bool:
+	return id == now or houses[id].roof == null
 
 
-func _hide_unseen() -> void:
+## Only what's round `me`: nothing has changed about the rest since he was last there. All of it, the first time.
+func _hide_unseen(me: Vector2i, near: int) -> void:
+	var all := _all or key == "lint"
+	_all = false
 	for q: Array in _indoors:
+		if not all and (absi(q[1].x - me.x) > near or absi(q[1].y - me.y) > near): continue
 		if not is_instance_valid(q[0]): # taken away
 			continue
 		var n: Node3D = q[0]
@@ -912,7 +969,8 @@ func _hide_unseen() -> void:
 ## He's jumped somewhere else in the same room: looks all the way round at once.
 func look_round(at: Vector3) -> void:
 	_ray = 0
-	for i in 8: _look(0.2, at)
+	_strip = -1
+	for i in 8: _look(0.2, at, true)
 
 
 ## Whether he's in a house, with an outside to keep out. `eye` is what a scene is looking at, if it isn't him.
@@ -946,11 +1004,14 @@ func enter(at: Vector3) -> void:
 	inside_house = ""
 	if sky:
 		_img.fill(UNSEEN)
-		for z in d * 2:
-			for x in w * 2:
-				var q := room_at[(z >> 1) * w + (x >> 1)]
-				if q >= 0:
-					_img[z * w * 2 + x] = SHUT if _open_top(rooms[q].house) else 0
+		for n in rooms.size():
+			var r: Rect2i = rooms[n].rect
+			var dim := SHUT if _open_top(rooms[n].house) else 0
+			for z in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x):
+					if room_at[tile(x, z)] != n: continue
+					var c := _dot(Vector2i(x, z) * 2)
+					_img[c] = dim; _img[c + 1] = dim; _img[c + w * 2] = dim; _img[c + w * 2 + 1] = dim
 	else:
 		_img.fill(0)
 	for t in _tex:
@@ -963,8 +1024,9 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
-	for i in 6:
-		_look(0.2, at)
+	_strip = -1
+	_all = true
+	for i in 6: _look(0.2, at, true)
 
 
 ## Shows everything at once, for pictures and for when he looks from above.
