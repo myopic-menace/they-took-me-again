@@ -165,3 +165,11 @@ A slip by his own mailbox: a package, held at the post office for eighteen years
 - The way out has been on the slip from the start: refused mail goes back to the sender. He refuses it, and then he's the sender. His notes don't say anything about the sender.
 - In it there's a very rude questionnaire. Do we live at Mom's (then does she still do tenders on Fridays, then don't you dare move), do we have a car (lame), have we ever lost an argument ("YOU JUST LOST ONE TO A SIXTEEN YEAR OLD").
 - He mails the next one to himself at fifty-two. Odessa puts it with the other one. There's one there already, in his own handwriting, only better: "YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE." Never explained. $10, "FOR A CAB, IN CASE YOU'RE STILL HIDING".
+
+## Somebody Took The Paper (sd_paper.gd)
+On Maple Street, by the statue, by day. Norb won't pick up a piece of paper that's face down on a green bench, so he sits on it, and it's gone.
+- It's stuck to his back, and so are four green stripes. Everybody he asks has seen the man who's got it: big, black coat, a hat. "He's dressed as ME."
+- All three of them have stripes too. (The kid has three. He's only small.) It isn't an organization. The sign said WET PAINT, he walked off with it, and then
+  everybody sat down.
+- The small game (`Behind`) is getting the sign back to the bench with his front to whoever's looking.
+- He leans on it, so as to look natural, and gets away with it: "There's not a MARK on me." It's printed on his coat, backward. Mom reads it out: "Who's Tew Tniap?"
