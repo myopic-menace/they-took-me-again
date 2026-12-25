@@ -479,7 +479,8 @@ class Shift extends Mini:
 			draw_rect(r, Color("f0e8a0", 0.55 + 0.25 * sin(t * 6.0)))
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 0), r.position + Vector2(x * 12 + 6, 0), Color("8a7a2a"), 2.0)
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 44), r.position + Vector2(x * 12 + 6, 44), Color("8a7a2a"), 2.0)
-			middle(r.get_center() + Vector2(0, 7), ALL[n][2], _px(ALL[n][2], r.size.x - 6, 15), Color("6a5a1a"), Kit.bold)
+			var l: PackedStringArray = (ALL[n][2] as String).split(" ", true, 1)
+			for i in l.size(): middle(r.get_center() + Vector2(0, 7 if l.size() == 1 else -3 + i * 19), l[i], _px(l[i], r.size.x - 6, 15), Color("6a5a1a"), Kit.bold)
 			middle(r.get_center() + Vector2(0, 42), "(No.)", 18, Color("6a5a1a"), Kit.hand)
 		if live and clock > -0.75:
 			var x := clampf(clock, -0.75, whole()) * k
