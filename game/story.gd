@@ -1272,6 +1272,21 @@ func say(who: String, words: String) -> void:
 	await g.say(who, words)
 
 
+## On his way somewhere, with nobody talking and nobody after him, he goes back over it all.
+var _walked := 0.0
+var _walked_in := ""
+func _process(dt: float) -> void:
+	if not g.playing or g.robot or g.norb == null or g.place == null or now.is_empty() or G.hero != "Norb" or G.special != "": return
+	if _walked_in != now.id:
+		_walked_in = now.id
+		_walked = 0.0
+	if g.norb.speed < 0.5 or g.tied(): return
+	_walked += dt
+	if not FirstGames.MULLS.has(now.id) or g.alarm > 0.0 or g.norb.talking > 0.0 or Track.now() != Track.STORY or G.place not in [now.place, "pudding"]: return
+	var l := FirstGames.mull(now.id, _walked)
+	if l != "": g.bark(l)
+
+
 var _mused: Array = [] # so he doesn't say the same thing twice in an evening
 func muse() -> String:
 	if G.hero != "Norb":
