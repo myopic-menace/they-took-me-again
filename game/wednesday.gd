@@ -65,7 +65,7 @@ func steps() -> Array:
 				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
-	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, south of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
+	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, just west of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
 		"on": {"busstop": func() -> void:
 			await _first_bus()
 			await g.talk([["Norb", "Public transport. Strangers. Seats with a PATTERN. This had better be worth it."]])

@@ -6,7 +6,7 @@ class_name Cases
 const TOWN := [
 	{"id": "pie", "from": 1, "title": "The Fortieth Pie", "lead": "Wanda bakes forty pies a night. Every morning there are thirty nine.",
 		"stops": [
-			{"at": "@Wanda", "hint": "Ask Wanda at The Greasy Comet. Out the front door, south on Spoon Lane, then west.", "talk": [
+			{"at": "@Wanda", "hint": "Ask Wanda at The Greasy Comet. It's right across Maple Street. The door's around the other side.", "talk": [
 				["Norb", "Wanda. I came as fast as I could without running."], ["Wanda", "Forty pies I bake, hon. Every morning, thirty nine. Eleven weeks."],
 				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "Nobody's ever left town, sugar."]]},
 			{"at": "dinerfridge", "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
@@ -24,7 +24,8 @@ const TOWN := [
 	{"id": "tenders", "from": 1, "title": "The Tender Shortage", "lead": "There's not a chicken tender left in this town. Not one. I haven't had a tendie since Sunday. My hands are shaking.",
 		"stops": [
 			{"at": "fridge", "hint": "Check the fridge at home first. Upstairs, in the kitchen.", "talk": [["Norb", "Meatloaf. Meatloaf. Meatloaf. And one bag of dino tenders. Empty."], ["Norb", "They left the bag. They wanted me to SEE it."], ["Norb", "There's a receipt. Gulp 'n' Go. This is the best lead I've ever had, and I'm so hungry."]]},
-			{"at": "snacks", "hint": "Follow the receipt to the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "An empty shelf. Shaped like tenders."], ["Dot", "Sold out. Every bag. Somebody came in with a wheelbarrow. Paid in quarters, and one pie."], ["Norb", "What KIND of pie?"], ["Dot", "A good one. That's all you're getting."], ["Norb", "And the honey mustard?"], ["Dot", "Took that too."],
+			{"at": "snacks", "hint": "Follow the receipt to the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "You're open on CHRISTMAS?", "xmas"], ["Dot", "People run out of things, Norbert. Mostly other people.", "xmas"],
+				["Norb", "An empty shelf. Shaped like tenders."], ["Dot", "Sold out. Every bag. Somebody came in with a wheelbarrow. Paid in quarters, and one pie."], ["Norb", "What KIND of pie?"], ["Dot", "A good one. That's all you're getting."], ["Norb", "And the honey mustard?"], ["Dot", "Took that too."],
 				["Norb", "...The honey mustard TOO?"], ["Dot", "One tender left, behind the counter. It's yours, if you can dip it. House rules."]],
 				"mini": "mustard",
 				"then": [["Norb", "Crisp. Golden. Four out of four chicken. I'm myself again."], ["Norb", "There's a trail of breading out the door. It goes to the diner."]]},
@@ -55,7 +56,7 @@ const TOWN := [
 
 	{"id": "pump", "from": 2, "title": "Pump Four", "lead": "The Gulp 'n' Go has pumps one, two and four. Dot says there's no pump four. Dot also says there's no pump three.",
 		"stops": [
-			{"at": "pump", "hint": "Count the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "One. Two. And no three. You don't skip a number unless you're hiding a number."], ["Norb", "There's a hose. It goes around the back of the building. Follow the hose, Norbert."]]},
+			{"at": "pump", "hint": "Count the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "One. Two. And no three. You don't skip a number unless you're hiding a number."], ["Norb", "Somebody's shoveled a path around the back. You don't shovel a path to NOTHING.", "snow"], ["Norb", "There's a hose. It goes around the back of the building. Follow the hose, Norbert."]]},
 			{"at": "pump4", "turn": true, "hint": "Follow the hose behind the Gulp 'n' Go.", "talk": [["Norb", "Pump four. It's REAL. It's got a smiley face on it, and it's the least happy thing I've ever seen."], ["Norb", "I'll just take a small sample. For science."]],
 				"play": {"title": "ONE SMALL SAMPLE", "yes": "SQUEAK.", "no": "COUGH.", "rounds": [["In through the nose.", 0.24, 0.9], ["Hold it. Think of something LOW.", 0.18, 1.1], ["Now say \"Norbert Plunkett\".", 0.13, 1.25]]},
 				"then": [[null, "squeak"], ["Norb", "Norbert PLUNK... oh. OH. My voice is up HERE now. What have they DONE to me?"], ["Norb", "There's a coffee can behind the pump. It's full of string. Two hundred pieces, and nobody's CUT them. Every one's been untied."],
@@ -70,7 +71,7 @@ const TOWN := [
 
 	{"id": "mayor", "from": 2, "title": "The Mayor Never Turns Around", "lead": "Four terms. Never blinked. Never once been photographed from the side.",
 		"stops": [
-			{"at": "mayor", "hint": "He's in the town square, by the statue. He's always in the town square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett, independent press. A question about the potholes."], ["Norb", "...No comment. Typical."], ["Norb", "Nobody's ever seen the back of him. That's not NORMAL. Everybody's got a back."]],
+			{"at": "mayor", "hint": "He's in the town square, by the statue. He's always in the town square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett, independent press. A question about the potholes."], ["Norb", "...No comment. Typical."], ["Norb", "He's got two inches of snow on his head, and he hasn't brushed it off. That's DISCIPLINE.", "snow"], ["Norb", "Nobody's ever seen the back of him. That's not NORMAL. Everybody's got a back."]],
 				"mini": "turns:mayor", "then": [["Norb", "Sir, there's a bird on you."], ["Norb", "He's not even flinching. What do they TRAIN these people on?"]]},
 			{"at": "newsbox", "hint": "Check the Pudding Post, at the edge of the square.", "find": {"kind": "photo", "title": "THE PUDDING POST, PAGE ONE", "ask": "\"MAYOR WINS FOURTH TERM.\" Something about him isn't RIGHT. What is it?", "clue": 2,
 				"things": [["tree", 4.6, -1.8, "A tree. In the background.", "It's leaning IN. It wants to be in the paper. I understand that."], ["bench", -3.0, -1.2, "A bench.", "He never sits. I've got that written down. But it isn't the BENCH."],
@@ -92,7 +93,7 @@ const TOWN := [
 				"lines": [["MS. QUILL", "No, it isn't in. It hasn't been in for six years."], ["SOMEBODY", "The fellow with the mustache had it on Monday."], ["SOMEBODY", "Did you try the soup today?", false], ["MS. QUILL", "Then it was a lady with a bowling bag."], ["SOMEBODY", "I only got as far as step nine. I had to photocopy it."]]}, "talk": [["Norb", "A man with a mustache. A lady with a bowling bag. It's never the same person TWICE. He's very good."], ["Norb", "They've left five pages under the lid. And they've dropped them first. They're all out of ORDER."], ["Norb", "It's a PLAN. I'll put it back together. I'm very good with string."]],
 				"mini": "turns:steps",
 				"then": [["Norb", "Pick a victim. Whisper. Lights out. LEAP. That's an AMBUSH. They've got a BOOK on how to do an ambush."], ["Norb", "What's \"CAKE\" code for? It can't just be CAKE."]]}],
-		"at": "@Ms. Quill", "hint": "Ask Ms. Quill who has it.", "talk": [["Norb", "Who has the book, Ms. Quill?"], ["Ms. Quill", "Library records are private, Mr. Plunkett."], ["Norb", "Blink if I'm right."]],
+		"at": "@Ms. Quill", "hint": "Ask Ms. Quill who has it.", "talk": [["Ms. Quill", "We're closed, Mr. Plunkett. It's Christmas Day.", "xmas"], ["Norb", "You're HERE.", "xmas"], ["Ms. Quill", "I'm not here either. Wipe your feet.", "xmas"], ["Norb", "Who has the book, Ms. Quill?"], ["Ms. Quill", "Library records are private, Mr. Plunkett."], ["Norb", "Blink if I'm right."]],
 		"q": ["ONE man, with thirty one disguises", "Everybody", "The book has itself"], "right": 1,
 		"wrong": ["He'd need a great many coats, Mr. Plunkett.", "", "That's rather good. No."],
 		"after": [["Ms. Quill", "...It's been around the whole town. Twice."], ["Norb", "Even the SHERIFF?"], ["Ms. Quill", "In March. He cried at step four."], ["Norb", "They're ALL reading it. Then it takes a whole TOWN to throw one. A surprise WHAT, Ms. Quill?"], ["Ms. Quill", "I couldn't say, Mr. Plunkett. It's been scratched out."], ["Norb", "Then I'll do it by ELIMINATION."]],
@@ -115,7 +116,7 @@ const TOWN := [
 
 	{"id": "birds", "from": 2, "title": "The Pigeon Is Watching", "lead": "Birds aren't real. I've said it for years. But this one's not even trying.",
 		"stops": [
-			{"at": "pigeon", "hint": "Take a look at the pigeon in the town square. He's been there since spring.", "talk": [["Norb", "Hello, \"bird\". Nice \"feathers\"."], ["Norb", "It's got a screw in its neck. It's humming. It's got a sticker that says \"IF FOUND, DON'T\"."], ["Norb", "And there's a little counter under the wing. \"FLIGHTS SINCE MARCH: 4.\" FOUR? I've had COLDS that got out more."]]},
+			{"at": "pigeon", "hint": "Take a look at the pigeon in the town square. He's been there since spring.", "talk": [["Norb", "Hello, \"bird\". Nice \"feathers\"."], ["Norb", "There's snow all over this square. There isn't any on HIM. He's melted it.", "snow"], ["Norb", "It's got a screw in its neck. It's humming. It's got a sticker that says \"IF FOUND, DON'T\"."], ["Norb", "And there's a little counter under the wing. \"FLIGHTS SINCE MARCH: 4.\" FOUR? I've had COLDS that got out more."]]},
 			{"at": "parts", "hint": "Somebody bought those parts at Circuit Barn.", "talk": [["Norb", "Tiny motors. Sold out. Tiny cameras. Sold out. Bag of feathers, HALF PRICE?"], ["Kiran", "Those are for... crafts."], ["Norb", "What KIND of crafts, Kiran? AIRCRAFTS?"], ["Norb", "There's a note on the register. \"GERALD ONLY FLIES WHEN HE GOES OUT.\" When WHO goes out?"], ["Kiran", "...Do you need a bag for that note, man?"]]}],
 		"at": "@Kiran", "hint": "Put it to Kiran.", "talk": [["Norb", "Say it. Say what we both know about birds."], ["Kiran", "Okay. ONE bird. I built it. His name's Gerald."], ["Norb", "And he's following somebody. Don't tell me who. I'll work it OUT."]],
 		"doubt": {"mini": "turns:gerald", "then": [["Kiran", "So who've you got, man?"], ["Norb", "I had six people, and I crossed out FIVE. That's just not enough people."]]},
@@ -687,7 +688,7 @@ const TOWN := [
 			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
 			{"at": "tupper", "turn": true, "hint": "Something in Mom's kitchen's been moved since breakfast. ONE thing. I know this kitchen like my own HAT.", "amiss": {"stove": "The stove. The pot's where it always is. The spoon's where it always is. She runs a tight SHIP.", "sink": "Eleven cups. I counted them this morning, and I've counted them now. It isn't the CUPS.", "fridge": "Three loaves. Same as before. A bit less of one of them. That was SCIENCE."}, "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. KETCHUP. AND...\""], ["Norb", "And then it's just a heart. She's REDACTED it. With a HEART."], ["Norb", "Fine. I've got a list, a kitchen, and five very small pans."]],
 				"mini": "turns:loaf", "then": [["Norb", "I did it RIGHT. I did everything on the CARD. And mine's just... supper."]]}],
-		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make ONE. And watch her hands.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to WATCH."], ["Mom", "All right, sweetie. Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. You did something. Just THEN."]],
+		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make ONE. And watch her hands.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to WATCH."], ["Mom", "It's Christmas, hon. There's a turkey in.", "xmas"], ["Norb", "This is SCIENCE, Mother.", "xmas"], ["Mom", "All right, sweetie. Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. You did something. Just THEN."]],
 		"q": ["You switched the ONION", "You never set the TIMER", "There's a second OVEN"], "right": 1,
 		"wrong": ["It's an onion, honey. It's got nothing to hide.", "", "If I had a second oven, sweetie, I'd rent it out."],
 		"after": [["Norb", "You didn't even look at the CLOCK. How do you know when it's done?"], ["Mom", "I hum, hon. It's one song, eleven times through."], ["Norb", "WHAT song?"], ["Mom", "The one that used to get you to sleep. I'd put the loaf in, and I'd come up and do you. And when I came down, it'd be ready."], ["Norb", "Eleven TIMES?"], ["Mom", "You never got past four, sweetie. I just liked to finish."], ["Norb", "..."], ["Norb", "Could you hum it now? For the FILE."]],
