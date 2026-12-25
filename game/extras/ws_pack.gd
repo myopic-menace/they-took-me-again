@@ -84,7 +84,7 @@ static func session(s: Story) -> void:
 	Workshop.put("pack", at("pack") + 1)
 	var m := Session.new({"deck": deal(), "ball": at("ball")})
 	var r := await g.play(m)
-	var n := int(r)
+	var n := g.fair(int(r))
 	Workshop.put("pack_stars", maxi(at("pack_stars"), n))
 	if n == 0:
 		Sound.play("bonk")
