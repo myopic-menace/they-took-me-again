@@ -769,6 +769,7 @@ func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
+	ui.painted.material = ui.face.material
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:

@@ -431,7 +431,7 @@ class Desk extends Mini:
 
 	func face(who: String, r: Rect2, dim := Color.WHITE) -> void:
 		draw_rect(r, Color("3a4a4c"))
-		if not faces.has(who): faces[who] = Art.pic("face-" + Art.FACES[who]) if Art.FACES.has(who) else null
+		if not faces.has(who): faces[who] = Art.face(who, {})
 		if faces[who] != null: draw_texture_rect(faces[who], r, false, dim)
 
 
@@ -773,7 +773,7 @@ class Sink extends Desk:
 		var since := t - hit
 		var shake := sin(t * 60.0) * 8.0 * clampf(0.5 - since, 0.0, 0.5) if back != "" and not fine else 0.0
 		var f := Rect2(area.position + Vector2(32 + shake, 72), Vector2(212, 212))
-		if Art.FACES.has(o.who): face(o.who, f)
+		if Art.face(o.who, {}) != null: face(o.who, f)
 		elif o.get("pic", "") == "tree": _tree(f)
 		else: _phone(f)
 		draw_rect(f, UI.LINE, false, 2)
