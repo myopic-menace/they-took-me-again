@@ -62,6 +62,18 @@ static func due() -> int:
 	return int(G.seconds / 600.0) % SPOTS.size()
 
 
+## How far along the street it stands: where it's meant to, or a bit to one side if somebody's left a chair there.
+static func _beside(p: Place, q: Array) -> float:
+	for by: float in [0.0, 1.5, -1.5, 3.0, -3.0]:
+		var free := true
+		for x: float in [-0.5, 0.0, 0.5]:
+			for z: float in [-0.5, 0.0, 0.5]:
+				var c := p.cell(Vector3(q[0] + by + x, 0, q[1] + z))
+				if not p.grid.is_in_boundsv(c) or p.grid.is_point_solid(c): free = false
+		if free: return q[0] + by
+	return q[0]
+
+
 static func people(p: Place) -> void:
 	if p.key != "pudding": return
 	var n := due()
@@ -71,7 +83,7 @@ static func people(p: Place) -> void:
 	p.set_meta("barrow", n)
 	if n >= 0:
 		var q: Array = SPOTS[n]
-		p.put("nb_barrow", q[0], q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
+		p.put("nb_barrow", _beside(p, q), q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
 	p._mark_paths()
 
 
