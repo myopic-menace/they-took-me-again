@@ -251,6 +251,8 @@ const EXPLAINS := {
 		"My blood type's B positive. That's not medical. It was on a MUG.",
 		# laws, etiquette, small rules
 		"You can't be arrested if you're still talking. That's not the law. But they're usually too POLITE.",
+		"If somebody stops to tie a slip-on, they know you're there. Wave. It confuses them.",
+		"An inspector always starts with the thing that's humming. So hum somewhere ELSE.",
 		"The five second rule's really four. They round it up so you feel SAFE.",
 		"There's no law against staring at a building. I've got a letter that says so. I've got nine letters.",
 		"It's illegal to sell a doughnut hole in Nebraska. Another thing they'd say, if it wasn't REAL.",

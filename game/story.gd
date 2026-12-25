@@ -2575,12 +2575,13 @@ func _mom_walk() -> void:
 			p.speed = 0.0
 			if i < stops.size() - 1 and not g.robot:
 				# a look back, with a warning first
-				g.ui.bark(p, ["Did I lock the door?", "Hm?", "Is that a raccoon?", "I could swear...", "Hello?"][i % 5], Color("ff9ab8"), 1.9)
+				g.ui.bark(p, ["Not far now! ...If anybody was wondering.", "I'll just stop here. And look at this HEDGE.", "Oh, my lace. That'll take me a whole MINUTE.", "Nice night for walking SLOWLY.", "I'll wait for the light. There isn't one. I'll wait."][i % 5], Color("ff9ab8"), 2.6)
 				await g.wait(0.9)
 				if not is_instance_valid(p): return
 				p.turn(p.rotation.y + PI)
 				await g.wait(2.4)
 				if not is_instance_valid(p): return
+				if g.busy == 0 and now.id == mine: g.bark(["She's talking to the BUSHES. That's a signal.", "Nobody looks at a hedge that long. It's a DROP.", "It's a slip-on. She's tying a SLIP-ON.", "She's checking for a tail. I'M the tail.", "She's good. She's very good."][i % 5])
 		if is_instance_valid(p) and now.id == mine:
 			await g.wait(0.5)
 			if not is_instance_valid(p): return
@@ -2590,7 +2591,7 @@ func _mom_walk() -> void:
 			while now.id == mine and g.norb.position.distance_to(Vector3(68.5, 0, 63.6)) > 5.0:
 				await get_tree().process_frame
 			if now.id == mine:
-				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."]])
+				await g.talk([["Norb", "She went into the lanes. Alone. With a hot dish."], ["Norb", "And she held the door. For nobody. For about as long as it'd take somebody to catch up."]])
 				done("tailed")).call()
 
 
@@ -2746,13 +2747,37 @@ func _five() -> Array:
 			g.cam(Vector3(66.4, 0, 12.4), 9.0)
 			await g.wait(0.6)
 			await say("Mom, bowling", "So you see, honey, it was only ever a playdate.")
+			await say("Glorna", "More tuna, Zib? Norbert's had three.")
+			await say("Zib", "Is he winning?")
+			await say("Norb", "(There's four chairs at this table. Somebody had already put OUT four.)")
 			Sound.play("alert")
 			g.stage.shake = 0.6
-			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT.")
+			await say("Loudspeaker", "ATTENTION, MILD STREET. THIS IS THE OFFICE OF PLANETARY AUDIT. PLEASE HAVE YOUR CUPBOARDS READY.")
+			await say("Glorna", "The CASSEROLES! Barb, we never declared the casseroles!")
+			await say("Mom, bowling", "Any of them?")
+			await say("Glorna", "Since NINETEEN EIGHTY NINE. Boys, hide the tuna!")
 			var a := g.place.person("The Auditor", 68.4, 15.6, 200)
 			a.set_meta("always", true)
 			await g.walk(a, Vector3(69.3, 0, 12.8), 1.6, 270) # where he can be seen, and everybody else can too
-			await say("The Auditor", "Unlicensed friendship. Undeclared casseroles. And a HUMAN, out of its box.")
+			await say("The Auditor", "Good afternoon. I have wiped my feet. Please do not get up. I will only be looking at everything.")
+			g.hush()
+			g.loose()
+			var s := await g.play(FirstGames.play("cupboards"))
+			g.lock()
+			await say("The Auditor", "Hm. A perfectly ordinary kitchen. I see I have been sent to the wrong house." if s > 0.7 else "I have been told that is a hat, and I have been told that is a drum. I will write down \"hat\".")
+			await say("Glorna", "Oh, what a SHAME. Mind the step.")
+			g.face(g.place.folk["Mom, bowling"], a)
+			await say("Mom, bowling", "You look worn out, hon. Have you eaten?")
+			await say("Norb", "Mother. NO.")
+			await say("The Auditor", "...I do not eat on duty. I have been on duty for eleven thousand years.")
+			await say("Mom, bowling", "Then you'll want a corner piece.")
+			Sound.play("item")
+			g.hush()
+			await g.wait(0.9)
+			await say("The Auditor", "It is warm. ...What is it called?")
+			await say("Mom, bowling", "Tuna casserole, sweetheart.")
+			await say("The Auditor", "...I was very much hoping you would say something else.")
+			await say("The Auditor", "Undeclared casseroles. Unlicensed friendship. And a HUMAN, out of its box.")
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
 			await say("The Auditor", "The town will be collected at dawn. The rest, when we find a bigger bag. Bring the mothers.")
@@ -2760,11 +2785,17 @@ func _five() -> Array:
 			await say("The Auditor", "...There is a form. 88-B. \"Proof That A Place Is Worth Keeping.\" Signed by five residents who can STAND the applicant.")
 			await say("Norb", "88-B. The DUSTY one. The rack was FULL.")
 			await say("The Auditor", "We had four million printed. We've got four million left.")
+			g.face(g.place.folk["Mom, bowling"], g.norb)
+			g.face(g.norb, g.place.folk["Mom, bowling"])
+			await say("Mom, bowling", "Hold on to this lid for me, Norbert. I'll want it back.")
+			await say("Norb", "Mother, they're ARRESTING you.")
+			await say("Mom, bowling", "I know, hon. He's hardly touched his corner. There's a plate in the oven, when you get home.")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
 			for n: String in ["The Auditor", "Mom, bowling", "Glorna"]: g.place.drop(n)
 			await g.ui.fade(0.0, 0.5)
 			await say("Zib", "They took our moms.")
+			await say("Norb", "...She didn't say WHICH oven.")
 			await say("Norb", "Five people who can stand me. ...We're doomed.")
 			await say("Zib", "I can stand you.")
 			await say("Norb", "...Four people. Fire up the pad, Zib. I'm going home.")
