@@ -66,7 +66,7 @@ func _mash(key: String, n: int) -> bool:
 			var skip := rows.filter(func(q: Array) -> bool: return q[0] is String and q[0] == "Skip this bit")
 			if rows.is_empty(): break
 			long = 90 if skip.is_empty() else 30 * 90 # he finishes it by himself, and that takes him a while
-			(skip[0] if not skip.is_empty() else rows[-1])[1].call()
+			(skip[0] if not skip.is_empty() else rows[0] if rows[0][0] is String and rows[0][0] == "Back to it" else rows[-1])[1].call() # it was over just as he paused: the last row there is to leave the game
 		else:
 			_press("g_back", true)
 			await get_tree().process_frame
