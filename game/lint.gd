@@ -205,7 +205,7 @@ func _halt() -> void:
 			await g.walk(k, Vector3(11.6, 0, 21.0), 3.0)
 			k.face_to(g.norb.position)
 			g.norb.face_to(k.position)],
-		["King Argyle", "Peace, good people. Let it speak. I am Argyle, King of Odd. And this is the last town before the wall."], ["Norb", "I'm Norb. I'm four inches tall, and I've lost my hat. It's a fedora. It's black, it's got a band, it's..."],
+		["King Argyle", "Peace, good people. Let it speak. I am Argyle, King of Odd. And this is the last town before the wall."], ["Norb", "I'm Norb. I'm four inches tall, and I've lost my hat. It's a trilby. It's black, it's got a band, it's..."],
 		["King Argyle", "...Our town hall?"], [func() -> void:
 			g.stage.want_zoom = 9.0
 			g.cam(g.place.things["lt_hall"].node)

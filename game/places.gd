@@ -267,7 +267,7 @@ static func _hendershots(p: Place) -> void:
 	p.put("mailbox", 30.6, 35.6, 0, {"c": "7a4a4a"})
 	var at := [Vector2(26.0, 35.0), Vector2(27.4, 35.3), Vector2(32.0, 35.2), Vector2(33.2, 34.9), Vector2(34.6, 35.3), Vector2(36.0, 35.0), Vector2(25.4, 33.2), Vector2(38.0, 34.2), Vector2(38.4, 32.0)]
 	for i in at.size():
-		p.put("gnome", at[i].x, at[i].y, 200 + i * 9, {"c": ["a63a32", "3a6aa6", "4a8a4a", "c8a03a"][i % 4]}, u("gnome%d" % i, "Gnome", ["He's facing the sky. They're ALL facing the sky.", "This one has a name tag. \"Klaus\". Respect.", "Its little eyes follow you. Down, mostly.", "Ceramic. Or is that what they want me to knock on."][i % 4], {"free": true}))
+		p.put("gnome", at[i].x, at[i].y, 200 + i * 9, {"c": ["a63a32", "3a6aa6", "4a8a4a", "c8a03a"][i % 4]}, u("gnome%d" % i, "Gnome", ["He's facing the sky. They're ALL facing the sky.", "This one has a name tag. \"Klaus\". Respect.", "Its little eyes follow you. Down, mostly.", "Ceramic. Or is that what they want me to knock on."][[0, 2, 1, 3, 0, 2, 0, 3, 2][i]], {"free": true})) # the one in the hat is Klaus
 	p.put("fedora", at[2].x, at[2].y, 0, {}, {"free": true, "y": 0.5, "s": 0.42})
 	p.put("flowerbed", 32.6, 34.5, 0, {"w": 5.0})
 	p.put("hedge", 24.5, 30.5, 90)
@@ -416,14 +416,15 @@ static func _diner(p: Place) -> void:
 		p.put("stool", 10.2 + i * 1.1, 58.7, 0)
 	p.put("booth", 9.0, 61.2, 0)
 	p.put("booth", 11.6, 61.2, 0)
-	p.put("booth", 18.6, 61.2, 0, {}, u("booth", "Corner booth", "My booth. Reserved. By me. With a sign I made."))
-	p.put("booth", 21.0, 61.2, 0)
+	p.put("booth", 18.6, 61.2, 0)
+	p.put("booth", 21.0, 61.2, 0, {}, u("booth", "Corner booth", "My booth. Reserved. By me. With a sign I made.")) # booth four, whenever somebody says a number
 	p.put("jukebox", 17.6, 56.4, 0, {}, u("jukebox", "Jukebox", "Every song is \"Achy Breaky Orbit\". Someone reprogrammed it."))
 	p.put("stove", 9.5, 53.5, 0)
 	p.put("stove", 10.4, 53.5, 0)
 	p.put("sink", 11.6, 53.45, 0)
 	p.put("counter", 12.6, 53.45, 0)
 	p.put("fridge", 14.0, 53.5, 0, {"c": "a8b0b4"}, u("dinerfridge", "Walk-in, sort of", "Forty pies and a sign: \"THIRTY NINE PIES\". Somebody's counting wrong. Or right."))
+	p.put("fridge", 15.4, 53.5, 0, {"c": "e4e8e8"}, u("dinerfreezer", "Wanda's freezer", "There's a note on it. \"DON'T.\" That's the whole NOTE."))
 	for x: float in [10.5, 15.0, 19.5]:
 		p.put("bulb", x, 60.0, 0, {"lc": "ffe0b0", "e": 1.3, "r": 6.0}, {"free": true})
 	p.put("bulb", 13.0, 54.6, 0, {"e": 0.8, "r": 5.0}, {"free": true})
@@ -433,7 +434,7 @@ static func _diner(p: Place) -> void:
 	p.put("bin", 6.8, 56.0, 0, {}, u("dinerbin", "Diner dumpster", "Somebody ate the whole trash bag. Not what's in it. The bag."))
 	p.ground(0, 52, 7, 12, Color("6a6862"), 7)
 	p.put("car", 2.6, 60.5, 0, {"c": "4a5a7a"})
-	p.spots.merge({"wanda": Vector3(12.4, 0, 56.8), "diner": Vector3(15.4, 0, 61.6), "booth": Vector3(18.6, 0, 60.0)})
+	p.spots.merge({"wanda": Vector3(12.4, 0, 56.8), "diner": Vector3(15.4, 0, 61.6), "booth": Vector3(21.0, 0, 60.0)})
 
 
 static func _gulp(p: Place) -> void:

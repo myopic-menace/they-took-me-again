@@ -205,6 +205,7 @@ static func _job(s: Story, k: String) -> void:
 	var m: Mini = Mini2.Mow.new({"gnomes": 5 + mini(hard, 4), "less": hard * 1.5}) if k == "mow" else Mini2.Catch.new({"need": 18 + hard, "fast": 1.0 + hard * 0.06}) if k == "fry" else Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "fast": 1.0 + hard * 0.07})
 	m.set_meta("once", true) # he's being paid
 	var how := await g.play(m)
+	if g.skipped: how = minf(how, 0.3)
 	sub("job")[k] = [n + 1, G.seconds + JOB_EVERY]
 	var pay := 2 + roundi(how * 3.0) + hard / 2
 	var top: bool = roundi(how * 100) > int(sub("how").get(k, 0))
