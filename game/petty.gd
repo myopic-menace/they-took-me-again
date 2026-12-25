@@ -36,7 +36,7 @@ const CRIMES := [
 	["copies", "Four Hundred Elbows", "The library copier's out of paper. There's four hundred copies of an elbow.",
 		["copier", "It's a good elbow. It's a STRONG elbow. It gets more confident as it goes along."], ["microfilm", "One's been filed, in the microfilm. Under \"HISTORY, LOCAL\"."],
 		"I only wanted one. For a friend. I couldn't find the button that makes it stop."],
-	["hat", "The Statue's Been Knitted For", "Somebody's put a scarf on Ezekiel Pudding. It's eleven feet long. The scarf.",
+	["hat", "The Statue's Been Knitted For", "Somebody's put a scarf on Ezekiel Pudding. It's fourteen feet long. The scarf.",
 		["statue", "It's been wrapped around him four times. It's been tucked IN. That's not vandalism, that's PARENTING."], ["pigeon", "The pigeon's got one too. It's to scale."],
 		"He's out there in all weathers. He's got nobody. He's BRONZE."],
 	["milk", "Who Moved The Dumpster?", "The diner's dumpster's gone six feet to the left. It weighs a ton. Nobody heard a thing.",
@@ -122,7 +122,7 @@ const STANDS := {"Regular Steve": [47.4, 35.0, 0], "Brad": [96.0, 32.6, 0], "Gus
 ## Why somebody who didn't do it hasn't got an alibi either.
 const SECRETS := ["I was at a dance class. I'm the one who holds the coats. Don't tell anybody.", "I was in the car, singing. For two hours. I did the high part.", "I was practicing my signature. In case.",
 	"I went to the drive-in, and I cried at the snack ad.", "I was learning to whistle. I'm nearly there. Don't make me show you.", "I was at home, writing a poem. It's about soup. It isn't FINISHED.",
-	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till eleven."]
+	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past."]
 ## When it wasn't anybody. [what it was, how he knows, what the Sheriff says]
 const NOBODY := [
 	["THE GOOSE", "Nobody fits. NOBODY. So who's got no shoes, no sleeves, and no friends? ...He's looking right at me. He's not even SORRY.", "I'm not arresting him, son. You arrest him."],

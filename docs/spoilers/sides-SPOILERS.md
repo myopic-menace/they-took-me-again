@@ -24,6 +24,8 @@ Six hydrants painted as a duck, a bee, an astronaut, a cat, a penguin and the Sh
 the road goes toward the nearest one he hasn't seen. Each is a dot on his map. The sixth opens the map, and the dots are a face with
 one eye. The other eye goes on the plain hydrant on Butter Street, and nobody says so unless he's slow (45 seconds on Gentle, else 110).
 
+The fourth one he finds is still wet, and he leaves a perfect handprint on it (`hand`). Gladys leaves it on, and Tansy saw him hide it.
+
 He waits there till dark. It's Gladys, 91, the whole fire department. Tansy, 11, on Biscuit Street, came off a trampoline and has eight
 weeks in bed by the window. Asked what she could see from it, she said "hydrants". Gladys's hand is stiff, so he paints the last (three to
 pick from). In the morning he tells her "the Department" did it. She keeps a log, and he's in it. After that she has reports for
@@ -40,6 +42,10 @@ he can try again as often as he likes.
 The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
 came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
 Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+From the fifth ladle on somebody's behind him: a man with a spoon, then a woman with a napkin on, then a man with a bowl on his head. They walk
+where he walked, and look at a hedge when he stops. He thinks they're the worst tail in the business. They need the supper, and they've
+been walking past the ladles all week, waiting for somebody who looked like he knew where he was going.
 
 ## 4. A Stand For A Stand (sd_stand.gd)
 Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
@@ -91,18 +97,42 @@ Greta's knee is bad, so Norb takes the Thursday flowers to the graveyard for Gun
 Pell: daisies. Opal and Edie: ferns. J. Moss: sunflowers (it's sand from the beach). Bernard Baker: tulips. The sixth is for whoever, and goes
 on the stone with no name, and he writes the card. Greta's paid for it for thirty years out of Gunnar's sandwich money.
 
+After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again at once, so he hides behind
+the angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
+and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 is how far it's got; a save past the last bunch counts as 4.
+
 ## The Dog Knows The Way (sd_dog.gd)
 Colonel walks himself, with the leash in his mouth: pet shop, butcher's (ten after ten, one bone), fire house, a bench with room left on it,
 and the window at Golden Hours. It's Harlan's walk. His hip went, and dogs can't live there. Norb signs Colonel in as a visitor.
 
 ## Where She Stood (sd_stood.gd)
 Clement Abernathy, on the bench in Pocket Park, has five of his late wife's photographs, and she never took one of him. Each is made from the
-real town by a second camera (`_take`), so it always matches. All five have a small man with a hand-painted yellow umbrella. Norb thinks
-she was being followed. It's Clement. They're all of him. If a building in SHOTS moves, move the shot with it.
+real town by a second camera (`_take`), so it always matches. All five have a small man with a hand-painted yellow umbrella. Norb counts
+them as one more spy each time (five men, one umbrella supplier, a training program), until the last one. It's Clement. They're all of him. If a building in SHOTS moves, move the shot with it.
 
 ## Career Day (sd_career.gd)
 Ms. Whitlock needs somebody for Career Day, through the fence of the elementary school. He needs a slip signed by a parent or guardian. Three
-children ask "why?" until the only thing left is "I don't know". From then on they give him reports.
+children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
+does know. From then on they give him reports.
+
+## Not A Word To Him (sd_him.gd)
+Only after the last case (`G.flags.party`), and five missions. It's a sequel to the surprise party: they surprised him once, and they've
+learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD." He asks three people he's helped, who are
+all terrible liars, and writes down what this poor guy is like. He reads it out to his mother, and slows down as he hears it. It's him.
+The place is in the pencil on the backs of the notes: Pocket Park. He hides in the bush. It's a thank-you, with a banner that says THIS IS
+NOT A PARTY, and they're having it without him so that he won't have to come. There's a chair by the gate that he can turn around. He stays
+four minutes, or more. The chair stays in the park for good.
+Sixteen notes were printed and sixteen are accounted for. His is one over, and it says GO ON, in handwriting he doesn't know. **Nobody says
+who.** `"ahead"` in SIDE lets it come out as soon as it's earned, before the wait for the next mission.
+
+## Six Ducks, Please Count (sd_ducks.gd)
+A farce, on purpose: nobody's lonely in it. The county's coming to count the ducks in Pocket Park at noon. Under six and it's a puddle, and they
+send a man with a plug. Lambert's real, the other five are pine, and the Park Keeper has put down six since 1998. Norb's delighted: it's a real
+cover-up, and he's in on it. He finds somebody who can quack (Mom, Wanda or Some Kid can; the Sheriff says he can't, and Mrs. Hendershot does an
+owl). Then he sits in the reeds up to his hat and pulls the strings (`Strings`). Inspector Crisp has read everything about ducks and never seen
+one. He counts seven: the seventh's Norb's hat. He puts a ring on Norb's thumb. His own cap blows in, he takes it for an inspector sent to check on
+him, and salutes it. Lambert gets in the cap. (The first time he reads the sign afterward, there's an egg.) The sign says AND ONE LARGE for good, and Norb has to be there every spring.
+**Number four bobs by itself, and its string never reached. Nobody ever explains it.** The game shows it: string four stops short.
 
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.

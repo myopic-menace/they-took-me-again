@@ -14,3 +14,6 @@
 - star: the photo's in Mom's purse. She can see him in it.
 
 **Working it out** (`game/extras/turns.gd`): crossing out who it can't be, putting it in order, holding a lie up against the file.
+- Also ranch, shapes, hole9, crunch, gasman, asleep, airport, golden, notreal, decaf, rumble, concon, aisle9, snooze, numbers, falls, hoa, smallhat and dice: read them in `game/extras/afters.gd`.
+
+**asleep** (`game/extras/asleep.gd`): somebody tidies his basement every night. It isn't his mother.
