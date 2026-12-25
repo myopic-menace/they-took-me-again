@@ -2546,7 +2546,9 @@ func _four() -> Array:
 				await g.talk([["Norb", "B. P. On the file. On the LID. Barb. Plunkett."], ["Norb", "...MOM?!"], ["Norb", "No. No, no. She's a victim. She's a pawn. She's... upstairs."], ["Norb", "I need evidence. Mom keeps everything. She'll have kept THIS."]])
 				done("bp")
 			else:
-				g.bark("The Tupperware had letters on it. So did my file.")}},
+				var n := int(G.looked.get("board_left", 0)) # plainer every time he walks away from it
+				G.looked["board_left"] = n + 1
+				g.bark(["The Tupperware had letters on it. So did my file.", "Masking tape, on a lid. And \"Sponsor\", on a file. Same two LETTERS.", "I'll need the string. One end on the FILE. The other end on the TUPPERWARE."][mini(n, 2)])}},
 
 	{"id": "bill", "place": "pudding", "back": "porch", "hour": 14.0, "goal": "Get to the mailbox before Mom does", "sub": "The phone bill's in there. Out front, by the gate.", "at": "pudding:mailbox", "need": ["bill"], "gives": ["phonebill"], "clues": ["phone"],
 		"verbs": {"mailbox": "Go through Mom's mail"},
