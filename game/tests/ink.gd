@@ -95,9 +95,17 @@ static func _labels(n: Node, out: Array) -> void:
 	for k in n.get_children(): _labels(k, out)
 
 
+## Part of some other page: one that's just been shut, or that this one's lying on top of.
+static func _elsewhere(root: Node, n: Node) -> bool:
+	while n and n != root:
+		if n is Mini: return true
+		n = n.get_parent()
+	return false
+
+
 ## Everything wrong on the screen now.
 static func wrong(root: Node, called: String) -> Array[String]:
-	var all: Array = drawn.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0].is_visible_in_tree())
+	var all: Array = drawn.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0].is_visible_in_tree() and not (root is Mini and _elsewhere(root, q[0])))
 	_labels(root, all)
 	var bad: Array[String] = []
 	for i in all.size():
