@@ -449,7 +449,7 @@ static func hello(st: Story, who: String) -> bool:
 	if on():
 		await c.talk([["Clyde", "There's %d of them, sir, and it's %d hours till midnight." % [night.few, ceili((TURNS - int(night.turn)) / 2.0)]]])
 		return true
-	await c.talk([["Clyde", ["Back again, sir! There's only a FEW. There's always only a few.", "Evening, sir. We've got two hundred. I mean SIX.", "It's a big one tonight, sir. I haven't looked."][num("n") % 3]]])
+	await c.talk([["Clyde", ["Back again, sir! There's only a FEW. There's always only a few.", "Evening, sir. We've got two hundred. I mean SIX.", "It's a big one tonight, sir. I haven't looked.", "Same spot, sir? I've kept it warm. I stood on it.", "They're saying it might be blue, sir. I've said too much."][num("n") % 5]]])
 	if await c.ask(["Get in line", "I'm only looking"]) == 0: await c.begin()
 	return true
 

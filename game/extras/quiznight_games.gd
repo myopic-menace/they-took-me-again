@@ -192,8 +192,8 @@ class TrueNorb extends Round:
 		var good: bool = pick >= 0 and (pick == 0) == q()[1]
 		var words: String
 		if pick < 0: words = "Too slow. It's %s." % ["true" if q()[1] else "one of MINE"]
-		elif good: words = ["Told you.", "Obviously.", "I KNEW that.", "Next.", "I'm on FIRE."][i % 5] if q()[1] else ["I DID say that.", "How do they know I SAID that?", "That's MINE. That's word for word.", "I said that on a TUESDAY."][i % 4]
-		else: words = ["It's true? Since WHEN?", "It's TRUE. I've been telling people it isn't for TWENTY YEARS.", "Well, they've changed it."][i % 3] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong."][i % 3]
+		elif good: words = ["Told you.", "Obviously.", "I KNEW that.", "Next.", "I'm on FIRE."][i % 5] if q()[1] else ["I DID say that.", "How do they know I SAID that?", "That's MINE. That's word for word.", "I said that on a TUESDAY.", "That's from the PAMPHLET.", "I should've known I'd come UP."][i % 6]
+		else: words = ["It's true? Since WHEN?", "It's TRUE. I've been telling people it isn't for TWENTY YEARS.", "Well, they've changed it.", "True. TRUE? I'll have to call some people.", "Huh. Good for IT."][i % 5] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong.", "It's false NOW. It was true when I said it.", "I'd have bet the hat. I'm glad I didn't bet the hat."][i % 5]
 		mark(1 if good else 0, words, 1.7)
 
 	func step(dt: float) -> void:
@@ -381,7 +381,7 @@ class Four extends Round:
 	func lock_in() -> void:
 		var good: bool = clock > 0.0 and opts[pick] == right
 		var p := 0 if not good else int(o.get("bet", 0)) if o.kind == "last" else 1 if o.kind == "look" and shown() > 0.6 else 2
-		var words: String = ["It's in the NAME.", "I've got that written on my ARM.", "Correct. I'm a very deep man.", "They should put ME on the card.", "I heard that from a bird."][i % 5] if good else ["Too slow. I was BUILDING up to it.", "That was my second one. It's always the second one.", "They changed it. Overnight.", "I want to see that in WRITING.", "I'll be looking that up. In a different book."][0 if clock <= 0.0 else 1 + i % 4]
+		var words: String = ["It's in the NAME.", "I've got that written on my ARM.", "Correct. I'm a very deep man.", "They should put ME on the card.", "I heard that from a bird.", "I read that on a cereal box. In 1992.", "That's one for the brim.", "I didn't guess. I FELT it.", "Don't look so surprised. ...I'm surprised."][i % 9] if good else ["Too slow. I was BUILDING up to it.", "That was my second one. It's always the second one.", "They changed it. Overnight.", "I want to see that in WRITING.", "I'll be looking that up. In a different book.", "I had it. It was on the tip of my hat.", "That's a trick. That's a trick QUESTION, with a trick ANSWER.", "I knew the one next to it."][0 if clock <= 0.0 else 1 + i % 7]
 		if o.kind == "odd": words = q()[4]
 		elif o.kind == "town": words = "I was THERE. I solved it." if good else "I SOLVED that one. I was THERE."
 		mark(p, words, 2.8 if o.kind == "odd" else 2.4)

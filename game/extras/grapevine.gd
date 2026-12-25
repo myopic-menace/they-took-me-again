@@ -77,7 +77,7 @@ static func helped(who: String, kind := "") -> int:
 ## What somebody shouts, when it's happened to them before, and who came.
 static func shout(who: String, kind: String, words: String) -> String:
 	if helped(who, kind) == 0: return words
-	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the ROBE?"][(helped(who) + words.length()) % 3]
+	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the ROBE?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got ANOTHER one!"][(helped(who) + words.length()) % 5]
 
 
 static func hello(s: Story, who: String) -> bool:
@@ -240,7 +240,7 @@ static func use(s: Story, id: String) -> bool:
 	s.right = -1
 	g.hush()
 	var ok := i < 2 and (i == 0) == east
-	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!"][n % 3]] if i < 2 else ["The Tourist", "Not the SIGNS? ...That explains so much."]])
+	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a LANDMARK, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the SIGNS? ...That explains so much."]])
 	v[0] = n + 1
 	v[1] = int(v[1]) + (1 if ok else 0)
 	v[2] = to[0]

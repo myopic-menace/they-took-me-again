@@ -371,7 +371,7 @@ func _again(spot: String) -> void:
 func desk() -> void:
 	if G.step_id.begins_with("lk_"): return
 	if not live.is_empty(): return
-	await talk([["Tasha", ["Welcome to Locked In. I'm Tasha. I'm your, like, game master.", "Oh hey, it's the hat guy.", "We changed the numbers. We change them every time. It's so much work."][int(box().get("n", 0)) % 3]]])
+	await talk([["Tasha", ["Welcome to Locked In. I'm Tasha. I'm your, like, game master.", "Oh hey, it's the hat guy.", "We changed the numbers. We change them every time. It's so much work.", "Okay so nobody's gotten out today. No pressure.", "My aunt says I have to say \"good luck\" now. So."][int(box().get("n", 0)) % 5]]])
 	var keys: Array = THEMES.keys().filter(func(k: String) -> bool: return k != "base" or THEMES.keys().all(func(q: String) -> bool: return q == "base" or best(q) >= 0))
 	var i := await ask(keys.map(func(k: String) -> String: return THEMES[k].name + ("  (%d:%02d left)" % [best(k) / 60, best(k) % 60] if best(k) >= 0 else "")) + ["Not now"])
 	if i < 0 or i >= keys.size(): return

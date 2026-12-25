@@ -798,7 +798,7 @@ class Quiz extends Mini:
 		good = i >= 0 and opts[i] == q()[2][0]
 		if good:
 			mine += 1
-			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT."][n % 4]
+			said = ["CORRECT. Obviously.", "I've got that on a MUG.", "I knew that before I was BORN.", "Next. NEXT.", "Ask me a HARD one.", "It's on page six. It's ALWAYS page six.", "I've argued with the man who wrote that."][n % 7]
 			Sound.play("good")
 		else:
 			his += 1

@@ -111,7 +111,7 @@ static func watch(s: Story) -> void:
 	await g.say("Mom", part[2])
 	var i := clampi(await g.ask(part[3]), 0, 2)
 	if part[4] < 0: await g.say("Mom", LAST_WORDS[i])
-	else: await g.say("Mom", ["We'll see, hon.", "Ooh. You think so?", "Is that right.", "Two dollars says you're not sure."][n % 4])
+	else: await g.say("Mom", ["We'll see, hon.", "Ooh. You think so?", "Is that right.", "Two dollars says you're not sure.", "Write it on the envelope, hon.", "That's what I said in 1988."][n % 6])
 	g.hush()
 	await g.ui.fade(1.0, 0.35)
 	for back: Callable in up: back.call()
