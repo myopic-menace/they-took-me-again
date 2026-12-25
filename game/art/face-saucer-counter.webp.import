@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rsfib3pql6uc"
-path="res://.godot/imported/face-casserole-lady.webp-e2ea555b04b5e1569040f22607b15213.ctex"
+uid="uid://cbkuxj57oevk7"
+path="res://.godot/imported/face-saucer-counter.webp-2711fb074d93c90eb6e46b8e3ee6b3d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/face-casserole-lady.webp"
-dest_files=["res://.godot/imported/face-casserole-lady.webp-e2ea555b04b5e1569040f22607b15213.ctex"]
+source_file="res://art/face-saucer-counter.webp"
+dest_files=["res://.godot/imported/face-saucer-counter.webp-2711fb074d93c90eb6e46b8e3ee6b3d3.ctex"]
 
 [params]
 
