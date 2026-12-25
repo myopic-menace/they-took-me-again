@@ -195,7 +195,8 @@ func _ready() -> void:
 	moods = VBoxContainer.new()
 	moods.alignment = BoxContainer.ALIGNMENT_BEGIN
 	moods.add_theme_constant_override("separation", 6)
-	_place(moods, [1, 0, 1, 0], [-360, 54, -20, 400])
+	moods.grow_horizontal = Control.GROW_DIRECTION_BEGIN # the small print pushes it into the picture, not off the edge
+	_place(moods, [1, 0, 1, 0], [-386, 54, -20, 400])
 	warning = words("", 30, DIM)
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
