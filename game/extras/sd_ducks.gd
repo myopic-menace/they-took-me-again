@@ -33,7 +33,7 @@ const IS := [
 	[["Norb", "(Swish.)"], [HIM, "It's swaying. It says \"swish\"."], [HIM, "That's not in the book. I'll have to START a book."]],
 	[["Norb", "..."], [HIM, "It's looking right at me. It's got markings around the eyes. Like GLASSES."], [HIM, "It looks like it's about to CORRECT me."]],
 ]
-const SIGN := ["\"DUCKS: SIX. AND ONE LARGE.\" I'm the large one. I'm OFFICIAL.", "Lambert's still in the hat. The Park Keeper calls her \"sir\" now.", "I said good evening to number four. I waited. I'm not going to tell you what HAPPENED.",
+const SIGN := ["\"DUCKS: SIX. AND ONE LARGE.\" I'm the large one. I'm OFFICIAL.", "I said good evening to number four. I waited. I'm not going to tell you what HAPPENED.",
 	"The ring won't come off. It says \"IF FOUND, CALL THE COUNTY\". So at least somebody'd CALL.", "If I'm not here for the count in spring, I've MIGRATED. It's on the form."]
 
 
@@ -72,7 +72,7 @@ static func people(p: Place) -> void:
 		p.put("pk_reeds", q.x, q.z, 40, {}, {"id": "sd_ducks_reeds", "name": "The reeds", "reach": 1.7, "free": true})
 	if Sides.at(SIDE.id) == Sides.DONE and not p.has_meta("sd_ducks_cap"):
 		_new_sign(p)
-		_cap(p, true)
+		_cap(p, true, sub().get("k", 0) != 0)
 
 
 static func _new_sign(p: Place) -> void:
@@ -83,9 +83,9 @@ static func _new_sign(p: Place) -> void:
 	p.add_child(n)
 
 
-static func _cap(p: Place, sat: bool) -> void:
+static func _cap(p: Place, sat: bool, egg := false) -> void:
 	if p.has_meta("sd_ducks_cap"): p.get_meta("sd_ducks_cap").queue_free()
-	var n := Kit.prop("sd_ducks_cap", {"n": 1 if sat else 0})
+	var n := Kit.prop("sd_ducks_cap", {"n": (2 if egg else 1) if sat else 0})
 	n.position = at(p, "cap")
 	n.rotation.y = 0.7
 	p.add_child(n)
@@ -122,7 +122,12 @@ static func first(s: Story, id: String) -> bool:
 	if id == "pk_ducksign" and Sides.at(SIDE.id) == Sides.DONE:
 		var k := int(sub().get("k", 0))
 		sub()["k"] = k + 1
-		s.g.bark(SIGN[k % SIGN.size()])
+		if k == 0: # it's too good a thing to say all at once
+			_cap(s.g.place, true, true)
+			s.g.cam(at(s.g.place, "cap") + Vector3(0, 0.1, 0), 4.6)
+			await s.g.talk([["Norb", "\"DUCKS: SIX. AND ONE LARGE.\" That's me. That's my first SIGN."], ["Norb", "Lambert won't get out of the hat. He's sitting on something."], ["Norb", "It's an EGG."], ["Norb", "..."], ["Norb", "That's EIGHT. I'm not telling the Park Keeper. He's only just started SLEEPING."]])
+			s.g.cam_back()
+		else: s.g.bark(SIGN[(k - 1) % SIGN.size()])
 		return true
 	if not Sides.on(SIDE.id) or has("quack") or not id.begins_with("@"): return false
 	var who := id.substr(1)
@@ -260,11 +265,7 @@ static func _noon(s: Story) -> void:
 	await g.wait(0.6)
 	await _say(g, QUACKS[who].after + [["Norb", "I've got a RING on. It says \"PROPERTY OF THE COUNTY. DUCK 7.\""], ["Norb", "I'm in the BOOK. I finally got in on a cover-up, and I'm not the man behind it."], ["Norb", "I'm the DUCK."],
 		[KEEPER, "You'll have to be here every spring. For the count."], ["Norb", "What if I'm BUSY?"], [KEEPER, "Then you've migrated."]])
-	g.cam(at(p, "cap") + Vector3(0, 0.1, 0), 4.6)
-	await g.wait(0.7)
-	await _say(g, [[KEEPER, "Lambert won't get out of the hat."], ["Norb", "He's sitting on something. It's an EGG."], [KEEPER, "He's been Lambert since he got HERE."], ["Norb", "Doesn't that make it EIGHT?"], [KEEPER, "Don't. Don't even THINK it."]])
-	g.cam(at(p, "reeds") + Vector3(0.4, 0.4, -1.0), 6.8)
-	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And FOUR?"], [KEEPER, "I never did tie four. The string came up SHORT."], ["Norb", "Four BOWED. He gave it \"lovely manners\"."], [KEEPER, "..."]])
+	await _say(g, [[KEEPER, "I'll reel in the strings. One. Two. Three. Five."], ["Norb", "And FOUR?"], [KEEPER, "I never did tie four. The string came up SHORT."], ["Norb", "Four BOWED. He wrote it DOWN. \"Lovely manners.\""], [KEEPER, "..."]])
 	if l.size() > 5:
 		g.cam(l[3].position + Vector3(0, 0.1, 0), 4.0)
 		await g.wait(0.9)
@@ -446,12 +447,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(Vector3(0, 0.0, 0), 0.24, 0.29, 0.14, c, 0, 0, 14).cyl(Vector3(0, 0.05, 0), 0.25, 0.25, 0.1, Color("8a7a5a"), 0, 0, 12)
 			m.box(Vector3(0, 0.1, 0.3), Vector3(0.34, 0.03, 0.2), Color("22282a"))
 			m.ball(Vector3(0.0, 0.07, 0.29), Vector3(0.05, 0.05, 0.02), Color("e8c050"), 0, 0.3, 5, 8)
-			if int(o.get("n", 0)) == 1:
+			if int(o.get("n", 0)) > 0:
 				var w := Color("f4efe2")
 				m.ball(Vector3(0, 0.2, 0), Vector3(0.14, 0.1, 0.19), w, 0, 0, 7, 10).bar(Vector3(0, 0.22, 0.11), Vector3(0, 0.38, 0.14), 0.045, w, 0, 0, 7).ball(Vector3(0, 0.4, 0.15), Vector3(0.06, 0.057, 0.068), w, 0, 0, 5, 8)
 				m.box(Vector3(0, 0.39, 0.235), Vector3(0.05, 0.02, 0.08), Color("e0a040"))
 				for x: float in [-1.0, 1.0]: m.ball(Vector3(x * 0.047, 0.42, 0.18), Vector3(0.011, 0.013, 0.011), Color("1c1818"), 0, 0, 4, 5)
-				m.ball(Vector3(0.17, 0.14, -0.06), Vector3(0.05, 0.06, 0.05), Color("cfe0d8"), 0, 0, 6, 8)
+				if int(o.n) == 2: m.ball(Vector3(0.17, 0.14, -0.06), Vector3(0.05, 0.06, 0.05), Color("cfe0d8"), 0, 0, 6, 8)
 		_: return false
 	return true
 
@@ -490,7 +491,7 @@ static func robot(g: Game) -> void:
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("it isn't over")
 	if p.folk.keys().any(func(k: String) -> bool: return k.ends_with(OUT)): bad.call("somebody's still there")
 	if g.norb.position.y < -0.1: bad.call("he's still in the pond")
-	for i in SIGN.size() + 1: await s.use("pk_ducksign")
+	for i in SIGN.size() + 2: await s.use("pk_ducksign")
 	var m := Strings.new() # every look can be met, and the hat's left alone
 	m.size = Vector2(1280, 800)
 	m.begin()

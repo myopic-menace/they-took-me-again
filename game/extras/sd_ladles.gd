@@ -47,7 +47,7 @@ const TAILED := {
 const TAILS := {
 	SPOON: [[["Norb", "Why are you following me?"], [SPOON, "I'm not. I'm going the same way."], ["Norb", "Which way's THAT?"], [SPOON, "...Which way are you going?"]], [["Norb", "What's the spoon for?"], [SPOON, "What spoon?"]]],
 	NAPKIN: [[[NAPKIN, "Don't mind me. I'm just out for a walk."], ["Norb", "You've got a NAPKIN on."], [NAPKIN, "It's a scarf."]], [["Norb", "Who do you WORK for?"], [NAPKIN, "I was on the phones at the mill. Till April."], ["Norb", "What happened in April?"], [NAPKIN, "They stopped ringing."]]],
-	BOWL: [[["Norb", "That's a BOWL."], [BOWL, "It's a hat."], ["Norb", "I know HATS."], [BOWL, "It's a deep one."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
+	BOWL: [[["Norb", "That's a BOWL."], [BOWL, "It's a hat."], ["Norb", "It's got a RIM."], [BOWL, "So's yours."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
 
 ## What he's asked: [what, the answers, which, what they say if it's wrong]
 const ASKED := [

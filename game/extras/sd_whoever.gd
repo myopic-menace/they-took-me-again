@@ -151,7 +151,7 @@ static func _stone(s: Story, i: int) -> void:
 			Sound.play("rustle")
 			people(g.place)
 			await g.talk([["Norb", "Poppies on Harold. Daisies on Doris. There. Nobody touch ANYTHING."]])
-			Sides.found(g, SIDE.id, "Harold's and Doris's are back the right way around.")
+			await _swap(s)
 		return
 	if down(i):
 		g.bark(STONES[i].says if i < 5 else LAST_SAYS + " Still smiling, I expect.")
@@ -219,14 +219,15 @@ static func _swap(s: Story) -> void:
 	var g := s.g
 	var again := swaps() >= 2
 	if swapped():
-		await g.talk([["Norb", "Not yet. Harold's got Doris's flowers, and Doris has got HAROLD'S. I can't leave it like that. It'd be all over the cemetery."]])
+		await g.talk([["Norb", "Not yet. Harold's got Doris's flowers, and Doris has got HAROLD'S. I can't leave it like that."]])
 		return
 	sub()["sw"] = 3 if again else 1
+	await g.wait(0.8)
 	Sound.play("rustle")
 	people(g.place)
 	if g.place.key == "pudding": g.cam(g.place.things.pk_row0.at + Vector3(1.5, 0.3, 0.6), 6.0)
 	await g.wait(0.7)
-	await g.talk([["Norb", "They've done it AGAIN. I was right HERE. I had my back turned for as long as it takes to say \"for whoever\"."], ["Norb", "Harold hasn't moved. I'd have HEARD."], ["Norb", "There's somebody in this graveyard with very strong OPINIONS."]] if again
+	await g.talk([["Norb", "They've done it AGAIN. I turned around ONCE. To make sure nobody was LOOKING."], ["Norb", "Harold hasn't moved. I'd have HEARD."], ["Norb", "There's somebody in this graveyard with very strong OPINIONS."]] if again
 		else [["Norb", "Hold on. Harold had the POPPIES."], ["Norb", "Now he's got daisies. And Doris has got poppies. They've SWAPPED."], ["Norb", "Either I did that, or THEY did."], ["Norb", "...I'm going to put them back, and we'll all say it was me."]])
 	g.cam_back()
 	Sides.found(g, SIDE.id, "Swapped again. Somebody's hiding in here. So I'll hide BETTER." if again else "Somebody's swapped Harold's flowers with Doris's.")
@@ -337,8 +338,6 @@ static func robot(g: Game) -> void:
 	if swaps() != 1 or down(LAST): bad.call("nobody's swapped them")
 	await s.use("pk_row5")
 	await s.use("pk_row0")
-	if swaps() != 2: bad.call("he can't put them back")
-	await s.use("pk_row5")
 	if swaps() != 3 or note().at != "pk_angel": bad.call("they aren't swapped again")
 	await s.use("pk_row1")
 	await s.use("pk_angel")

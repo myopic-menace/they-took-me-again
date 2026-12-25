@@ -1,16 +1,17 @@
-class_name SdNp
+class_name SdHim
 extends RefCounted
-## Everybody But N.P. A note on the sidewalk: the whole town's doing something on Wednesday, and one man's not to hear about it. Norb goes
+## Not A Word To Him. A note on the sidewalk: the whole town's doing something on Wednesday, and one man's not to hear about it. Norb goes
 ## around to everybody he's ever helped, and asks them who the poor guy is. It's what the other missions lead to: whoever he's helped is in it.
+## It's only for after the last case (G.flags.party). They surprised him once. They've learned.
 ## SPOILERS: docs/spoilers/sides-SPOILERS.md
 ##
-## Sides.sub("sd_np"): asked [who, in turn], knows (who N.P. is), why (his theory), t (when he found that out), here (he's come out of the bush),
+## Sides.sub("sd_him"): asked [who, in turn], knows (who it is), why (his theory), t (when he found that out), here (he's come out of the bush),
 ## met [whom he's talked to there], bell (it's rung), in (the chair's been turned around), k.
 
-const SIDE := {"id": "sd_np", "n": 14, "ahead": true, "title": "Everybody But N.P.", "sticker": "question",
-	"lead": "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT N.P. NOT A WORD TO HIM.\" Who's N.P.? And what did he DO?",
+const SIDE := {"id": "sd_him", "n": 14, "ahead": true, "title": "Not A Word To Him", "sticker": "question",
+	"lead": "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD.\" Who's HIM? And what did he DO?",
 	"truth": "They held it without me, so I wouldn't have to come. I can't think of anything more POLITE. I've been trying since Wednesday."}
-const FACTS := ["You can sew a name into anything. It doesn't make it YOURS. It makes it findable.", "The best seat at a party is the one nearest the coats. Every spy knows that. So does every AUNT."]
+const FACTS := ["A secret's safe with three people. After that it's a NEWSLETTER.", "The best seat at a party is the one nearest the coats. Every spy knows that. So does every AUNT."]
 const NEED := 3 # how many he's got to ask
 const HOME := [15.4, 37.2]
 const MID := Vector2(12.4, 37.0) # in Pocket Park, from its corner, as everything is here
@@ -20,30 +21,30 @@ const FAR := 26.0 # any further off than this and he's left
 const OUT := ", out for the evening"
 const PENCIL := ["\"BRING: LIGHTS, FOR THE BIG TREE.\"", "\"BRING: BREAD. THERE'S SIX DUCKS.\"", "\"BRING: A SWEATER. THERE'S NO ROOF ON IT.\""] # on the back of the first three notes he's shown
 
-## Everybody he can ask: which mission it was, what to talk to, where that is, what they say, whose note they've got, and what he's learned about N.P.
+## Everybody he can ask: which mission it was, what to talk to, where that is, what they say, whose note they've got, and what he's learned about him
 const WHO := {
 	"Some Kid": {"of": "sd_stand", "id": "sd_stand", "at": "sd_stand", "where": "the kid with the lemonade stand",
 		"says": [["Some Kid", "NO."], ["Norb", "I haven't finished ASKING."], ["Some Kid", "It's not a party."], ["Norb", "I never said it was a party."], ["Some Kid", "GOOD. Because it isn't one."], ["Norb", "(\"Not... a... party.\" That rules out parties.)"],
 			["Some Kid", "And there's no balloons at it! Because they go BANG, and he goes in the closet!"], ["Norb", "WHO does?"], ["Some Kid", "...We're closed."]],
 		"own": [["Some Kid", "Mine's under the table! I'm sitting on it!"]], "got": "He doesn't do balloons. They go BANG, and he goes in the closet.", "short": "He goes in the closet if there's a balloon."},
 	"Gunnar": {"of": "sd_whoever", "id": "@Gunnar", "at": "sh_fl_door", "where": "Gunnar, at the flower shop",
-		"says": [["Gunnar", "N.P. Yes. Is... New Potatoes."], ["Norb", "\"Everybody but NEW POTATOES\"?"], ["Gunnar", "They know what they did."], ["Norb", "Who are those flowers for? They're TINY."], ["Gunnar", "For a man who does not like a fuss. So, a small fuss. So he can say he didn't see it."],
-			["Norb", "Is HE N.P.?"], ["Gunnar", "No, no. That is potatoes."]],
+		"says": [["Gunnar", "Him. Yes. Is... the cat."], ["Norb", "\"Everybody but the CAT\"?"], ["Gunnar", "He knows what he did."], ["Norb", "Who are those flowers for? They're TINY."], ["Gunnar", "For a man who does not like a fuss. So, a small fuss. So he can say he didn't see it."],
+			["Norb", "Is that HIM?"], ["Gunnar", "No, no. That is a cat."]],
 		"own": [["Gunnar", "Mine is in the till. With the money. So it is serious."]], "got": "He doesn't like a fuss. So they've got him very SMALL flowers.", "short": "He doesn't like a fuss."},
 	"Ansel": {"of": "sd_key", "id": "@Ansel", "at": "sh_ck_door", "where": "Ansel, at the clock shop",
-		"says": [["Ansel", "N.P.? Oh! That's... Norman. Pendulum."], ["Norb", "You read that off the CLOCK behind you."], ["Ansel", "It's a big family."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
-			["Ansel", "Well, that's how long he stays, at a thing. Somebody's to ring a bell, and then he can go home, and no hard feelings."], ["Norb", "Who goes to a thing for FOUR MINUTES?"], ["Ansel", "I thought it was plenty. I'm generally not there yet."]],
+		"says": [["Ansel", "Him? Oh! That's... Mr. Quartz."], ["Norb", "You read that off the CLOCK behind you."], ["Ansel", "It's a big family."], ["Norb", "What's that one for? You've painted four minutes on it. In RED."],
+			["Ansel", "Well, that's how long he stays, at a thing. Somebody rings a bell, and then he can go home, and no hard feelings."], ["Norb", "Who goes to a thing for FOUR MINUTES?"], ["Ansel", "I thought it was plenty. I'm generally not there yet."]],
 		"own": [["Ansel", "Mine's here somewhere. I'd put it down as SEVEN. In pen."]], "got": "He stays four minutes. They're going to ring a BELL for him, so he can leave.", "short": "He never stays more than four minutes."},
 	"Delmar Fitch": {"of": "sd_four", "id": "@Delmar Fitch", "at": "@Delmar Fitch", "where": "Delmar, at the football field",
-		"says": [["Delmar Fitch", "That's football. N.P. No Pass."], ["Norb", "\"Everybody but no pass\"?"], ["Delmar Fitch", "It was a confusing game."], ["Norb", "What are you doing with your HANDS?"], ["Delmar Fitch", "Practicing. He can't take clapping. It goes off all around him. So we're not to clap, we're to do this. With the fingers."],
+		"says": [["Delmar Fitch", "Him? That's football. H.I.M. Hold It, Men."], ["Norb", "\"Everybody but hold it, men\"?"], ["Delmar Fitch", "It was a confusing game."], ["Norb", "What are you doing with your HANDS?"], ["Delmar Fitch", "Practicing. He can't take clapping. It goes off all around him. So we don't clap. We do this. With the fingers."],
 			["Norb", "(It's a whole man, wiggling his fingers at me, and there's no noise at all.)"], ["Norb", "(...It's actually very nice.)"]],
 		"own": [["Delmar Fitch", "Mine's in my boot. It's where I keep what I can't lose."]], "got": "He can't take clapping. So they're all going to wiggle their FINGERS at him.", "short": "He can't stand being clapped at."},
 	"Harlan": {"of": "sd_dog", "id": "@Harlan", "at": "cv_old_door5", "where": "Harlan, at Golden Hours",
 		"says": [["Harlan", "Can't help you, son. Colonel. Don't look at him."], ["Norb", "The DOG knows?"], ["Harlan", "He's on the gate. But he's got an honest face, so I've told him to point it the other way."], ["Norb", "What's he guarding?"],
-			["Harlan", "A chair. It's to be right by the way out, and it's to face the way out. Nobody sits in it but the one fella."], ["Norb", "What if he doesn't COME?"], ["Harlan", "He won't. It's still his chair."]],
+			["Harlan", "A chair. It goes right by the way out, and it faces the way out. Nobody sits in it but the one fella."], ["Norb", "What if he doesn't COME?"], ["Harlan", "He won't. It's still his chair."]],
 		"own": [["Harlan", "Colonel's got ours. It's a bit damp."]], "got": "There's a chair for him. It faces the way OUT. Nobody else gets to sit in it.", "short": "He has to have the chair by the door."},
 	"Clement Abernathy": {"of": "sd_stood", "id": "@Clement Abernathy", "at": "@Clement Abernathy", "where": "Clement, on his bench in the park",
-		"says": [["Clement Abernathy", "N.P. I believe that's a kind of film."], ["Norb", "It IS?"], ["Clement Abernathy", "I'm a poor liar, son. Estelle did the lying. Every birthday she'd tell me it was a surprise, and every birthday it was socks."], ["Norb", "You've got her CAMERA out."],
+		"says": [["Clement Abernathy", "Him? I believe he moved away."], ["Norb", "WHO did?"], ["Clement Abernathy", "I'm a poor liar, son. Estelle did the lying. Every birthday she'd tell me it was a surprise, and every birthday it was socks."], ["Norb", "You've got her CAMERA out."],
 			["Clement Abernathy", "Just for the one picture. From a good long way off, with some town in front. He'd sooner not know he was in it."]],
 		"own": [["Clement Abernathy", "Mine's in the camera case. Next to her shopping list."]], "got": "There'll be one photograph. From a long way OFF, so he doesn't mind.", "short": "He doesn't like having his picture taken."},
 	"Ms. Whitlock": {"of": "sd_career", "id": "@Ms. Whitlock", "also": ["@Theo", "@Priya", "@Oscar"], "at": "cv_elem_gate", "where": "the kids at the elementary school (8 to 4)",
@@ -54,7 +55,7 @@ const WHO := {
 			["Percy Ludlow", "Ranch."], ["Norb", "That's a lot of ranch for one man."], ["Percy Ludlow", "That's what I told his mother. She said, \"More than that.\""]],
 		"own": [["Percy Ludlow", "I've never seen one of those in my life. And mine's in the safe."]], "got": "He's got a mother, and he likes ranch. So he can't be all BAD.", "short": "He gets through a lot of ranch."},
 	"Rosalind Tibbs": {"of": "sd_misprint", "id": "@Rosalind Tibbs", "at": "sv_nw_door", "where": "Rosalind, at the newspaper",
-		"says": [["Rosalind Tibbs", "In my trade, N.P.'s \"new paragraph\"."], ["Norb", "\"Everybody but new paragraph\"?"], ["Rosalind Tibbs", "I've printed stranger."], ["Norb", "This is YOUR type. That's your E. It leans."], ["Rosalind Tibbs", "..."], ["Rosalind Tibbs", "I went over it nine times, that note. There isn't a hair out of place."], ["Norb", "Why nine?"], ["Rosalind Tibbs", "Because if he ever did see it, he'd check."]],
+		"says": [["Rosalind Tibbs", "\"Him\"? That's a misprint. It ought to say \"ham\"."], ["Norb", "\"Everybody but HAM\"?"], ["Rosalind Tibbs", "I've printed stranger."], ["Norb", "This is YOUR type. That's your E. It leans."], ["Rosalind Tibbs", "..."], ["Rosalind Tibbs", "I went over it nine times, that note. There isn't a hair out of place."], ["Norb", "Why nine?"], ["Rosalind Tibbs", "Because if he ever did see it, he'd check."]],
 		"own": [["Rosalind Tibbs", "Mine's the first one off the press. It's in a frame."]], "got": "He checks things for MISTAKES. I think I'd get along with him.", "short": "He checks everything. Twice."},
 	"Tansy": {"of": "sd_hydrants", "id": "", "at": "", "where": "Tansy, at her window on Biscuit Street",
 		"says": [["Tansy", "COAT! I can't talk to you! I'm not even HERE!"], ["Norb", "Do you know him or DON'T you?"], ["Tansy", "He's in my log! He's in it more than ANYBODY!"], ["Norb", "What does he DO?"], ["Tansy", "He walks up and down, and he helps people, and then he says he WASN'T!"], ["Norb", "That's very suspicious."], ["Tansy", "It's the best bit of my whole DAY!"]],
@@ -84,7 +85,7 @@ const THERE := {
 	"Clement Abernathy": [5.6, 38.6, 80, [["Clement Abernathy", "Don't turn around. I've got you just where I want you."], ["Norb", "Is it a GOOD one?"], ["Clement Abernathy", "You're about the size of a pea, and there's a whole town around you."], ["Clement Abernathy", "I've got plenty of you, son."]]],
 	"Ms. Whitlock": [13.4, 40.4, 170, [["Ms. Whitlock", "They've each brought one question. I've told them, just the one."], ["Norb", "Is it \"WHY\"?"], ["Ms. Whitlock", "It's nearly always \"why\"."]]],
 	"Oscar": [12.4, 41.2, 150, [["Oscar", "Are you scared?"], ["Norb", "..."], ["Norb", "A bit. Yes."], ["Oscar", "You can hold on to the chair. I tried it. It's a good one."]]],
-	"Priya": [14.4, 41.4, 190, [["Priya", "How do you KNOW it's for you?"], ["Norb", "It's got my name on it. It says I'm not COMING."], ["Priya", "That's good evidence."], ["Norb", "It's the best I've ever HAD."]]],
+	"Priya": [14.4, 41.4, 190, [["Priya", "How do you KNOW it's for you?"], ["Norb", "It says \"everybody but HIM\". There's only one of me."], ["Priya", "That's good evidence."], ["Norb", "It's the best I've ever HAD."]]],
 	"Percy Ludlow": [9.6, 34.8, 10, [["Percy Ludlow", "Good evening, nobody."], ["Norb", "Good evening, nobody."], ["Percy Ludlow", "We were forty-one at supper last night. I had to buy a second pot."], ["Norb", "Did any of them ask about the DOOR?"], ["Percy Ludlow", "One. I told him it's where we keep people who ask."]]],
 	"Rosalind Tibbs": [6.8, 40.6, 100, [["Rosalind Tibbs", "Sixteen notes, and not one mistake in them. Except for leaving you off. And we meant that one."], ["Norb", "It's the nicest type I've ever been left OUT in."]]],
 	"Tansy": [15.4, 39.0, 230, [["Tansy", "They let me OUT! For an hour! Dad brought me in the wheelbarrow!"], ["Norb", "You're very tall, for a window."], ["Tansy", "\"Coat. Four minutes past eight. CAME TO THE PARTY.\" I'm putting it in PEN."]]],
@@ -115,18 +116,18 @@ static func guests() -> Array:
 
 
 static func can(p: Place) -> bool:
-	return p.key == "pudding" and Parks.has_(p, "small") and Sides.done() >= 5 and pool().size() >= NEED and p.nearest_free(at(p, BUSH)).distance_to(at(p, BUSH)) < 2.0
+	return p.key == "pudding" and Parks.has_(p, "small") and G.flags.has("party") and Sides.done() >= 5 and pool().size() >= NEED and p.nearest_free(at(p, BUSH)).distance_to(at(p, BUSH)) < 2.0
 
 
 static func note() -> Dictionary:
 	var g: Game = Game.me
 	if has("here"):
-		if has("bell"): return {"hint": "That's my four minutes. I can go whenever I LIKE. ...There's still some of them I haven't talked to. The chair's by the gate.", "at": "sd_np_chair"}
+		if has("bell"): return {"hint": "That's my four minutes. I can go whenever I LIKE. ...There's still some of them I haven't talked to. The chair's by the gate.", "at": "sd_him_chair"}
 		return {"hint": "Four minutes. Walk around. If anybody talks, talk BACK. The chair's by the gate, if I need it."}
 	if has("knows"):
 		var slow := G.seconds - float(sub().get("t", 0.0)) > (40.0 if Settings.level == 0 else 100.0)
-		return {"hint": "It's Wednesday TONIGHT. Eight o'clock. Where's there a big tree, and six ducks, and no roof? I'm going to go and watch, from inside a BUSH." + (" There's a good one in Pocket Park, by the south gate." if slow else ""), "at": "sd_np_bush" if slow else ""}
-	if list("asked").size() >= NEED: return {"hint": "I know everything about this N.P. but his NAME. Mother knows everybody. I'll ask HER.", "at": "@Mom"}
+		return {"hint": "It's Wednesday TONIGHT. Eight o'clock. Where's there a big tree, and six ducks? I'm going to go and watch, from inside a BUSH." + (" There's a good one in Pocket Park, by the south gate." if slow else ""), "at": "sd_him_bush" if slow else ""}
+	if list("asked").size() >= NEED: return {"hint": "I know everything about this guy but his NAME. Mother knows everybody. I'll ask HER.", "at": "@Mom"}
 	var l := pool().filter(func(w: String) -> bool: return not asked(w))
 	var best := ""
 	var least := INF
@@ -136,7 +137,7 @@ static func note() -> Dictionary:
 		if far < least:
 			least = far
 			best = w
-	return {"hint": "Who's N.P.? I know people, now. I'll ask the ones I've HELPED. They wouldn't lie to me. %s, for one." % (WHO[best].where as String).left(1).to_upper().insert(1, (WHO[best].where as String).substr(1)), "at": way(g.place, best)}
+	return {"hint": "Who's \"him\"? I know people, now. I'll ask the ones I've HELPED. They wouldn't lie to me. %s, for one." % (WHO[best].where as String).left(1).to_upper().insert(1, (WHO[best].where as String).substr(1)), "at": way(g.place, best)}
 
 
 ## What the arrow points to: them, or their front door if they're not to be seen from here.
@@ -149,9 +150,9 @@ static func way(p: Place, who: String) -> String:
 static func got() -> Array:
 	var l: Array = []
 	for i in list("asked").size():
-		l.append("N.P.: " + WHO[list("asked")[i]].got)
+		l.append("Him: " + WHO[list("asked")[i]].got)
 		if i < PENCIL.size(): l.append("On the back of theirs, in pencil: " + PENCIL[i])
-	if has("knows"): l.append("N.P. is ME. It's sewn in my collar. Mother did it for camp.")
+	if has("knows"): l.append("It's ME. I'm him. I had it all written down, and I read it out loud.")
 	return l
 
 
@@ -159,30 +160,30 @@ static func got() -> Array:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE or not Parks.has_(p, "small"): return
-	if Sides.at(SIDE.id) == Sides.WAITING and not p.things.has("sd_np_note"):
+	if Sides.at(SIDE.id) == Sides.WAITING and not p.things.has("sd_him_note"):
 		var q := p.nearest_free(Vector3(HOME[0], 0, HOME[1]))
-		p.put("sd_np_note", q.x, q.z, 25, {}, {"id": "sd_np_note", "name": "Somebody's note", "reach": 1.4, "free": true, "y": 0.02})
-	if Sides.on(SIDE.id) and has("knows") and not p.things.has("sd_np_bush"):
+		p.put("sd_him_note", q.x, q.z, 25, {}, {"id": "sd_him_note", "name": "Somebody's note", "reach": 1.4, "free": true, "y": 0.02})
+	if Sides.on(SIDE.id) and has("knows") and not p.things.has("sd_him_bush"):
 		var q := at(p, BUSH)
-		p.put("sd_np_bush", q.x, q.z, 0, {}, {"id": "sd_np_bush", "name": "A very good bush", "reach": 1.7})
+		p.put("sd_him_bush", q.x, q.z, 0, {}, {"id": "sd_him_bush", "name": "A very good bush", "reach": 1.7})
 	if Sides.at(SIDE.id) == Sides.DONE: _chair(p)
 	elif has("here"): _lay_out(p)
 
 
 static func _chair(p: Place) -> void:
-	if p.things.has("sd_np_chair"): return
+	if p.things.has("sd_him_chair"): return
 	var q := at(p, CHAIR)
-	p.put("sd_np_chair", q.x, q.z, 235 if has("in") else 55, {}, {"id": "sd_np_chair", "name": "A chair", "reach": 1.4})
+	p.put("sd_him_chair", q.x, q.z, 235 if has("in") else 55, {}, {"id": "sd_him_chair", "name": "A chair", "reach": 1.4})
 
 
 ## All of it: the lights, the banner, the table, and whoever he's helped.
 static func _lay_out(p: Place) -> void:
 	_chair(p)
-	if p.has_meta("sd_np"): return
+	if p.has_meta("sd_him"): return
 	var all := Node3D.new()
 	p.add_child(all)
-	p.set_meta("sd_np", all)
-	for q: Array in [["sd_np_banner", 11.6, 33.0, 0], ["sd_np_table", 11.9, 37.6, 0], ["sd_np_lights", 12.0, 36.6, 0]]:
+	p.set_meta("sd_him", all)
+	for q: Array in [["sd_him_banner", 11.6, 33.0, 0], ["sd_him_table", 11.9, 37.6, 0], ["sd_him_lights", 12.0, 36.6, 0]]:
 		var n := Kit.prop(q[0], {})
 		n.position = at(p, Vector2(q[1], q[2]))
 		n.rotation.y = deg_to_rad(q[3])
@@ -203,33 +204,33 @@ static func _lay_out(p: Place) -> void:
 
 static func _clear(p: Place) -> void:
 	for w: String in THERE: p.drop(w + OUT)
-	if p.has_meta("sd_np"):
-		p.unblock(p.get_meta("sd_np"))
-		p.get_meta("sd_np").queue_free()
-		p.remove_meta("sd_np")
+	if p.has_meta("sd_him"):
+		p.unblock(p.get_meta("sd_him"))
+		p.get_meta("sd_him").queue_free()
+		p.remove_meta("sd_him")
 
 
 static func tick(g: Game, _dt: float) -> void: # he can just walk away from it
 	if not Sides.on(SIDE.id) or not has("here") or g.busy > 0 or g.place == null or g.norb == null: return
-	if g.place.key == "pudding" and g.place.has_meta("sd_np") and g.norb.position.distance_to(at(g.place, MID)) < FAR: return
+	if g.place.key == "pudding" and g.place.has_meta("sd_him") and g.norb.position.distance_to(at(g.place, MID)) < FAR: return
 	await _home(g, false)
 
 
 static func verb(id: String) -> String:
-	return {"sd_np_note": "Pick it up", "sd_np_bush": "Get in", "sd_np_chair": "Sit down" if Sides.at(SIDE.id) == Sides.DONE else "Look at the chair"}.get(id, "")
+	return {"sd_him_note": "Pick it up", "sd_him_bush": "Get in", "sd_him_chair": "Sit down" if Sides.at(SIDE.id) == Sides.DONE else "Look at the chair"}.get(id, "")
 static func wants(id: String) -> bool:
-	if id == "sd_np_note": return true
+	if id == "sd_him_note": return true
 	if has("here"): return id.ends_with(OUT) and id.trim_suffix(OUT).substr(1) not in list("met")
 	return Sides.on(SIDE.id) and id == "@Mom" and list("asked").size() >= NEED and not has("knows")
 
 
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
-	if id == "sd_np_note": await _found(s)
-	elif id == "sd_np_bush":
+	if id == "sd_him_note": await _found(s)
+	elif id == "sd_him_bush":
 		if has("here"): g.bark("It's a very good bush. It's keeping my place.")
 		else: await _bush(s)
-	elif id == "sd_np_chair": await _sit(s)
+	elif id == "sd_him_chair": await _sit(s)
 	elif id.ends_with(OUT): await _meet(s, id.trim_suffix(OUT).substr(1))
 	else: return false
 	return true
@@ -237,19 +238,19 @@ static func use(s: Story, id: String) -> bool:
 
 static func _found(s: Story) -> void:
 	var g := s.g
-	g.place.remove("sd_np_note")
+	g.place.remove("sd_him_note")
 	Sound.play("paper")
-	await g.talk([["Norb", "Somebody's dropped a note. It's PRINTED. It's folded in four."], ["Norb", "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT N.P. NOT A WORD TO HIM.\""], ["Norb", "..."], ["Norb", "The whole town's in on it, and there's one guy who isn't. And he doesn't even KNOW."], ["Norb", "Poor N.P."],
+	await g.talk([["Norb", "Somebody's dropped a note. It's PRINTED. It's folded in four."], ["Norb", "\"WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD.\""], ["Norb", "..."], ["Norb", "The whole town's in on it, and there's one guy who isn't. And he doesn't even KNOW."], ["Norb", "That poor GUY."],
 		["Norb", "Somebody ought to find him. I've done things for people around here. They'll tell ME."]])
 	Sides.begin(g, SIDE.id)
 
 
-# ================================================================ who's N.P.?
+# ================================================================ who is it?
 
 static func first(s: Story, id: String) -> bool:
 	if not Sides.on(SIDE.id) or has("knows"): return false
 	if id == "@Mom" and list("asked").size() >= NEED:
-		await _collar(s)
+		await _reads(s)
 		return true
 	for w: String in pool():
 		if not asked(w) and id != "" and (id == WHO[w].id or id in WHO[w].get("also", [])):
@@ -268,24 +269,24 @@ static func _ask(s: Story, who: String) -> void:
 	var g := s.g
 	var q: Dictionary = WHO[who]
 	var n := list("asked").size()
-	var lines: Array = [["Norb", ["Do you know anybody called N.P.?", "I'm looking for an N.P. He's in some kind of TROUBLE.", "I need to find this N.P. before WEDNESDAY."][mini(n, 2)]]]
+	var lines: Array = [["Norb", ["Who's \"him\"? On the note?", "There's a guy in this town, and he's in some kind of TROUBLE.", "I need to find this guy before WEDNESDAY."][mini(n, 2)]]]
 	lines += q.says + [["Norb", ["Is this yours? It was on our sidewalk.", "Did you drop this one?", "Then this isn't YOURS?"][mini(n, 2)]]] + q.own
 	if n < PENCIL.size(): lines.append(["Norb", ["(There's pencil on the back of it. %s)", "(And there's pencil on THAT one. %s)", "(More pencil. %s)"][n] % PENCIL[n]])
-	if n == 1: lines.append(["Norb", "(I like this N.P. He sounds DIFFICULT. But he's got his reasons.)"])
+	if n == 1: lines.append(["Norb", "(I like this guy. He sounds DIFFICULT. But he's got his reasons.)"])
 	await g.talk(lines)
 	list("asked").append(who)
-	Sides.found(g, SIDE.id, "N.P.: " + q.got)
+	Sides.found(g, SIDE.id, "Him: " + q.got)
 	if n + 1 == NEED: await g.talk([["Norb", "Three people, three STORIES. And they've all still got their notes. So who dropped MINE?"], ["Norb", "I need somebody who knows everybody. And can't say no to me."]])
 
 
-static func _collar(s: Story) -> void:
+static func _reads(s: Story) -> void:
 	var g := s.g
 	var l := list("asked")
-	var lines: Array = [["Norb", "Mother. I'm looking for a man called N.P."], ["Mom", "...Are you, hon?"]]
-	for i in 3: lines.append(["Norb", WHO[l[i]].short])
-	lines += [["Mom", "He sounds nice."], ["Norb", "He's got no IDEA. The whole town's doing something on Wednesday, and they've all been told not to say a word."], ["Norb", "I think it's TERRIBLE. Somebody ought to find that poor man, and sit him down, and TELL him."],
-		["Mom", "..."], ["Mom", "Norbert. Look in your collar."], ["Norb", "What's my COLLAR got to do with it?"], ["Norb", "\"N.P.\" In red thread."], ["Mom", "I did that for camp."], ["Norb", "Why did you sew his name in MY..."], ["Norb", "..."], ["Norb", "..."], ["Norb", "N."], ["Norb", "P."], ["Mom", "There you go."],
-		["Norb", "It's ME. I'm the POOR GUY."], ["Norb", "What did I DO?"], ["Mom", "Not a thing, sweetie. But I promised, so that's all you're getting."], ["Norb", "Then I'll have to work it out. There's only three things it could BE."]]
+	var lines: Array = [["Norb", "Mother. There's a man in this town, and everybody's hiding something from him."], ["Mom", "...Is there, hon?"],
+		["Norb", "He's got no IDEA. I think it's TERRIBLE. Somebody ought to find that poor man, and sit him down, and TELL him."], ["Mom", "What's he like?"], ["Norb", "I've got it all written down."]]
+	for i in 3: lines += [["Norb", WHO[l[i]].short]] + ([["Mom", "He sounds nice."]] if i == 1 else [])
+	lines += [["Norb", "..."], ["Norb", "He's got a very good hat, probably."], ["Mom", "Probably, sweetie."], ["Norb", "..."], ["Norb", "Mother. This is ME."], ["Mom", "There you go."],
+		["Norb", "I'm the POOR GUY."], ["Norb", "What did I DO?"], ["Mom", "Not a thing, hon. But I promised, so that's all you're getting."], ["Norb", "Then I'll have to work it out. There's only three things it could BE."]]
 	g.lock()
 	await g.talk(lines)
 	var i := await g.ask(THEORY)
@@ -295,7 +296,7 @@ static func _collar(s: Story) -> void:
 	sub()["knows"] = true
 	sub()["t"] = G.seconds
 	g.loose()
-	Sides.found(g, SIDE.id, "I'm N.P. So it's not who they're keeping it FROM. It's what it IS.")
+	Sides.found(g, SIDE.id, "It's me. So it's not who they're keeping it FROM. It's what it IS.")
 	people(g.place)
 
 
@@ -331,7 +332,7 @@ static func _bush(s: Story) -> void:
 	await g.wait(0.6)
 	g.face(g.norb, p.folk["Mom" + OUT])
 	await _say(g, [["Mom", "Evening, hon."], ["Norb", "I'm not HERE."], ["Mom", "I know you're not. You're not invited."], ["Norb", "I SAW. It's in PRINT."], ["Mom", "It's for you, you know."], ["Norb", "What is?"], ["Mom", "All of it. It's to say thank you."], ["Norb", "Then why aren't I..."],
-		["Mom", "Well, you hate these, sweetie. They all said so. So we thought we'd have it for you, and you wouldn't have to come."], ["Norb", "..."], ["Norb", "You threw me a party, and you left me out of it. On PURPOSE."], ["Mom", "Everybody was very careful about it."], ["Norb", "..."], ["Norb", "That's exactly what I'd have WANTED."],
+		["Mom", "Well, we surprised you the once, sweetie. It was lovely, and you slept for two days. So we thought we'd have it for you, and you wouldn't have to come."], ["Norb", "..."], ["Norb", "You threw me a party, and you left me out of it. On PURPOSE."], ["Mom", "Everybody was very careful about it."], ["Norb", "..."], ["Norb", "That's exactly what I'd have WANTED."],
 		["Mom", "I'll bring you out a plate. You can stay in there as long as you like."], ["Mom", "There's a chair, that's all. It's by the gate. It's just for four minutes, and somebody's got a bell."]])
 	var i := await g.ask(ASK_MOM)
 	g.hush()
@@ -411,7 +412,7 @@ static func _sit(s: Story) -> void:
 		return
 	if i == 0:
 		var p := g.place
-		var n: Node3D = p.things.sd_np_chair.node
+		var n: Node3D = p.things.sd_him_chair.node
 		sub()["in"] = true
 		g.cam(at(p, CHAIR), 6.5)
 		await g.talk([["Norb", "It's facing the wrong WAY."]])
@@ -443,7 +444,7 @@ static func _home(g: Game, sat: bool) -> void:
 		await g.go("pudding", Vector3(HOME[0], 0, HOME[1]), 0.0)
 	_clear(g.place)
 	var p := g.place
-	p.remove("sd_np_bush")
+	p.remove("sd_him_bush")
 	g.norb.pose = "stand"
 	g.norb.position = p.nearest_free(Vector3(HOME[0], 0, HOME[1]))
 	var by := p.nearest_free(g.norb.position + Vector3(-1.5, 0, -0.5))
@@ -472,19 +473,19 @@ static func _home(g: Game, sat: bool) -> void:
 # ================================================================ what it looks like
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
-	if not kind.begins_with("sd_np_"): return false
+	if not kind.begins_with("sd_him_"): return false
 	m.size = Vector3.ZERO
 	var white := Color("f4f0e4")
 	match kind:
-		"sd_np_note":
+		"sd_him_note":
 			m.box(Vector3(0, 0.02, 0), Vector3(0.34, 0.012, 0.26), white)
 			m.box(Vector3(0.1, 0.05, 0.02), Vector3(0.15, 0.012, 0.25), white.darkened(0.06))
 			for i in 3: m.box(Vector3(-0.08, 0.029, -0.07 + i * 0.06), Vector3(0.14, 0.004, 0.018), Color("5a5650"))
-		"sd_np_bush":
+		"sd_him_bush":
 			m.size = Vector3(1.3, 1.0, 0.8)
 			var c := Color("4a7a44")
 			for q: Array in [[-0.55, 0.42, 0.52], [0.5, 0.4, 0.5], [0.0, 0.62, 0.6], [0.1, 0.35, 0.55], [-0.2, 0.3, 0.5]]: m.ball(Vector3(q[0], q[1], 0.12 * sign(q[0])), Vector3(q[2], q[2] * 0.85, q[2]), c.darkened(q[1] * 0.2), 6, 0, 5, 8)
-		"sd_np_chair":
+		"sd_him_chair":
 			m.size = Vector3(0.5, 0.9, 0.5)
 			var c := Color("b8644a")
 			m.soft(Vector3(0, 0.46, 0), Vector3(0.48, 0.07, 0.46), 0.03, c)
@@ -496,11 +497,11 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 			m.say(Vector3(0, 0.82, -0.17), Vector3.ZERO, "RESERVED\nNO RUSH", 0.075, Color("3a3a40"))
 			m.box(Vector3(0, 0.82, -0.242), Vector3(0.36, 0.17, 0.012), white)
 			m.say(Vector3(0, 0.82, -0.252), Vector3(0, 180, 0), "RESERVED\nNO RUSH", 0.075, Color("3a3a40"))
-		"sd_np_banner":
+		"sd_him_banner":
 			for x: float in [-3.3, 3.3]: m.cyl(Vector3(x, 0, 0), 0.05, 0.04, 2.7, Color("a88a60"), 0, 0, 6)
 			m.box(Vector3(0, 2.2, 0), Vector3(6.4, 0.72, 0.02), white)
 			m.say(Vector3(0, 2.19, 0.03), Vector3.ZERO, "THIS IS NOT A PARTY", 0.5, Color("c84a3a"))
-		"sd_np_table":
+		"sd_him_table":
 			for x: float in [-0.95, 0.95]: m.box(Vector3(x, 0.36, 0), Vector3(0.06, 0.72, 0.6), Color("8a6a48"))
 			m.box(Vector3(0, 0.74, 0), Vector3(2.2, 0.05, 0.86), Color("d8dce0"))
 			m.box(Vector3(0, 0.6, 0.435), Vector3(2.2, 0.28, 0.01), Color("d8dce0"))
@@ -510,7 +511,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 				for k in 5: m.soft(Vector3(x - 0.08 + (k % 2) * 0.15, 0.85, -0.26 + k * 0.065), Vector3(0.14, 0.05, 0.06), 0.02, Color("c88a3a").darkened((k % 3) * 0.08))
 			m.cyl(Vector3(0.92, 0.77, 0.05), 0.15, 0.17, 0.26, Color("8a929a"), 0, 0, 10).cyl(Vector3(0.92, 1.025, 0.05), 0.15, 0.15, 0.012, white, 0, 0, 10) # more than that
 			for i in 6: m.cyl(Vector3(-0.7 + i * 0.22, 0.77, 0.26), 0.04, 0.05, 0.1, Color("c84a3a"), 0, 0, 7)
-		"sd_np_lights":
+		"sd_him_lights":
 			var hang := [[Vector3(-1.2, 3.4, -5.6), Vector3(-6.4, 2.6, 1.6)], [Vector3(-1.2, 3.4, -5.6), Vector3(6.4, 2.6, 1.8)], [Vector3(-1.2, 3.4, -5.6), Vector3(-0.6, 2.6, 4.8)], [Vector3(-6.4, 2.6, 1.6), Vector3(-0.6, 2.6, 4.8)], [Vector3(-0.6, 2.6, 4.8), Vector3(6.4, 2.6, 1.8)]]
 			for q: Vector3 in [Vector3(-6.4, 0, 1.6), Vector3(6.4, 0, 1.8), Vector3(-0.6, 0, 4.8)]: m.cyl(q, 0.045, 0.035, 2.65, Color("a88a60"), 0, 0, 6)
 			var k := 0
@@ -532,21 +533,26 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 
 # ================================================================ a test
 static func robot(g: Game) -> void:
-	var bad := func(t: String) -> void: push_error("ROBOT FAILED: everybody but n.p., " + t)
+	var bad := func(t: String) -> void: push_error("ROBOT FAILED: not a word to him, " + t)
 	var s := g.story
 	G.extra.erase("sides")
 	G.hour = 11.0
 	g.set_hour(11.0, true)
 	await g.go("pudding", "porch")
 	var p := g.place
+	var was: bool = G.flags.has("party")
+	G.flags["party"] = true
 	if can(p): bad.call("he hasn't helped anybody")
 	for w: String in WHO:
 		if Sides.file(WHO[w].of) == null: bad.call("there's no mission called " + WHO[w].of)
 		Sides.put(WHO[w].of, Sides.DONE)
 		if way(p, w) == "": bad.call("nobody knows where %s is" % w)
+	G.flags.erase("party")
+	if can(p): bad.call("it comes before they've surprised him")
+	G.flags["party"] = true
 	if not can(p):
 		if Streets.STAGE >= 3: bad.call("there's no park for it")
-		print("ROBOT N.P. has to wait for the park")
+		print("ROBOT he has to wait for the park")
 		return
 	for turn in 4: # different people each time, and then hardly any of them
 		var few := turn == 3
@@ -559,8 +565,8 @@ static func robot(g: Game) -> void:
 		g.set_hour(11.0, true)
 		Sides.put(SIDE.id, Sides.WAITING)
 		people(p)
-		if not p.things.has("sd_np_note"): return bad.call("there's no note")
-		await s.use("sd_np_note")
+		if not p.things.has("sd_him_note"): return bad.call("there's no note")
+		await s.use("sd_him_note")
 		if not Sides.on(SIDE.id): return bad.call("it doesn't begin")
 		G.follow = SIDE.id
 		var l := pool()
@@ -577,11 +583,11 @@ static func robot(g: Game) -> void:
 			await g.go("home", "stairs" if g.get_place("home").spots.has("stairs") else g.get_place("home").spots.keys()[0])
 			await g.go("pudding", "porch")
 			p = g.place
-		if not p.things.has("sd_np_bush"): return bad.call("there's no bush")
+		if not p.things.has("sd_him_bush"): return bad.call("there's no bush")
 		if p.path(g.norb.position, p.nearest_free(at(p, BUSH) + Vector3(0, 0, 1.2))).is_empty(): bad.call("he can't walk to the bush")
-		for n in 20: if not has("here"): await s.use("sd_np_bush")
+		for n in 20: if not has("here"): await s.use("sd_him_bush")
 		if not has("here") or g.busy != 0: return bad.call("he's not at the party: %s, busy %d" % [sub(), g.busy])
-		await s.use("sd_np_chair")
+		await s.use("sd_him_chair")
 		var n := 0
 		for w: String in guests():
 			if not p.folk.has(w + OUT): bad.call("%s isn't there" % w); continue
@@ -597,12 +603,13 @@ static func robot(g: Game) -> void:
 			for i in 900:
 				if Sides.at(SIDE.id) == Sides.DONE and g.busy == 0: break
 				await g.get_tree().process_frame
-		else: for k in 30: if Sides.on(SIDE.id): await s.use("sd_np_chair")
+		else: for k in 30: if Sides.on(SIDE.id): await s.use("sd_him_chair")
 		if Sides.at(SIDE.id) != Sides.DONE: return bad.call("it isn't over")
-		if p.folk.keys().any(func(w: String) -> bool: return w.ends_with(OUT)) or p.has_meta("sd_np"): bad.call("they've left something in the park")
-		if not p.things.has("sd_np_chair"): bad.call("they've taken his chair")
-		else: for i in 3: await s.use("sd_np_chair")
+		if p.folk.keys().any(func(w: String) -> bool: return w.ends_with(OUT)) or p.has_meta("sd_him"): bad.call("they've left something in the park")
+		if not p.things.has("sd_him_chair"): bad.call("they've taken his chair")
+		else: for i in 3: await s.use("sd_him_chair")
 		if g.busy != 0: bad.call("he's stuck")
-		p.remove("sd_np_chair")
+		p.remove("sd_him_chair")
+	if not was: G.flags.erase("party")
 	G.extra.erase("sides")
 	print("ROBOT he stayed")

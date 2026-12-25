@@ -97,8 +97,8 @@ Greta's knee is bad, so Norb takes the Thursday flowers to the graveyard for Gun
 Pell: daisies. Opal and Edie: ferns. J. Moss: sunflowers (it's sand from the beach). Bernard Baker: tulips. The sixth is for whoever, and goes
 on the stone with no name, and he writes the card. Greta's paid for it for thirty years out of Gunnar's sandwich money.
 
-After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again, so he hides behind the
-angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
+After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again at once, so he hides behind
+the angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
 and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 is how far it's got; a save past the last bunch counts as 4.
 
 ## The Dog Knows The Way (sd_dog.gd)
@@ -115,12 +115,13 @@ Ms. Whitlock needs somebody for Career Day, through the fence of the elementary 
 children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
 does know. From then on they give him reports.
 
-## Everybody But N.P. (sd_np.gd)
-After five missions. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT N.P. NOT A WORD TO HIM." He asks three
-people he's helped, who are all terrible liars, and works out a profile of N.P. His mother tells him to look in his collar. He's N.P.
+## Not A Word To Him (sd_him.gd)
+Only after the last case (`G.flags.party`), and five missions. It's a sequel to the surprise party: they surprised him once, and they've
+learned. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT HIM. NOT A WORD." He asks three people he's helped, who are
+all terrible liars, and writes down what this poor guy is like. He reads it out to his mother, and slows down as he hears it. It's him.
 The place is in the pencil on the backs of the notes: Pocket Park. He hides in the bush. It's a thank-you, with a banner that says THIS IS
 NOT A PARTY, and they're having it without him so that he won't have to come. There's a chair by the gate that he can turn around. He stays
-four minutes, or less. The chair stays in the park for good.
+four minutes, or more. The chair stays in the park for good.
 Sixteen notes were printed and sixteen are accounted for. His is one over, and it says GO ON, in handwriting he doesn't know. **Nobody says
 who.** `"ahead"` in SIDE lets it come out as soon as it's earned, before the wait for the next mission.
 
@@ -130,7 +131,7 @@ send a man with a plug. Lambert's real, the other five are pine, and the Park Ke
 cover-up, and he's in on it. He finds somebody who can quack (Mom, Wanda or Some Kid can; the Sheriff says he can't, and Mrs. Hendershot does an
 owl). Then he sits in the reeds up to his hat and pulls the strings (`Strings`). Inspector Crisp has read everything about ducks and never seen
 one. He counts seven: the seventh's Norb's hat. He puts a ring on Norb's thumb. His own cap blows in, he takes it for an inspector sent to check on
-him, and salutes it. Lambert gets in the cap, and lays an egg. The sign says AND ONE LARGE for good, and Norb has to be there every spring.
+him, and salutes it. Lambert gets in the cap. (The first time he reads the sign afterward, there's an egg.) The sign says AND ONE LARGE for good, and Norb has to be there every spring.
 **Number four bobs by itself, and its string never reached. Nobody ever explains it.** The game shows it: string four stops short.
 
 ## Opinions (opinions.gd)
