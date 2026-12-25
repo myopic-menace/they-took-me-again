@@ -8,7 +8,7 @@ const SAID := [
 	["ch7", "Mrs. Hendershot", [["Mrs. Hendershot", "That television man never paid his ticket, dear."], ["Norb", "They've left town, Ida."], ["Mrs. Hendershot", "I know. I've written to Nebraska."]]],
 	["ch7", "Brad", [["Brad", "I was in it, you know. In the background. Four seconds."], ["Norb", "I saw. You BLINKED."], ["Brad", "..."], ["Brad", "You saw it?"]]],
 	["ch7", "Sheriff Buckley", [["Sheriff Buckley", "The TV folks left a light stand behind. By the crosswalk."], ["Norb", "What's it DOING?"], ["Sheriff Buckley", "Directing traffic, son. People slow right down for it. I've given it a whistle."]]],
-	["ch8", "Regular Steve", [["Regular Steve", "HELLO, NORBERT. HOW ARE YOU."], ["Norb", "Fine. And yourself?"], ["Regular Steve", "..."], ["Regular Steve", "NOBODY HAS EVER GOT THAT FAR. I DID NOT LEARN THE NEXT PART."]]],
+	["ch8", "Regular Steve", [["Regular Steve", "HELLO, NORBERT. HOW ARE YOU."], ["Norb", "Fine. And yourself?"], ["Regular Steve", "..."], ["Regular Steve", "NOBODY HAS EVER GOTTEN THAT FAR. I DID NOT LEARN THE NEXT PART."]]],
 	["ch8", "Kiran", [["Kiran", "I left the pigeon off an extra day. He just seemed really into it."], ["Norb", "He's a CAMERA, Kiran."], ["Kiran", "Everybody needs a weekend, man."]]],
 	["ch8", "Wanda", [["Wanda", "I've joined the league, hon. Thursdays, lane six."], ["Norb", "You didn't know which END to hold!"], ["Wanda", "I still don't. They've made me captain."]]],
 	["ch8", "Ms. Quill", [["Ms. Quill", "Somebody asked for the tax section. I've had to move everything again."], ["Norb", "Move it WHERE?"], ["Ms. Quill", "Poetry."], ["Norb", "Is it SAFE there?"], ["Ms. Quill", "Nobody's come in for poetry since 1988, Norbert. ...I'd made a display."]]],

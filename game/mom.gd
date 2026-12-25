@@ -425,7 +425,7 @@ func steps() -> Array:
 			await say("Barb", "Purse. Mints. Coupons. Mints... there he is.")
 			g.hush()
 			g.loose()
-			await g.play(Mini.Timing.new({"title": "ONE BANNER", "yes": "KA-CHUNK.", "no": "THAT WAS A THUMB.", "rounds": [["Hold it to the wall. Not THAT wall.", 0.24, 0.85], ["Line it up. Tongue out. It helps.", 0.18, 1.05], ["And press.", 0.14, 1.2]]}))
+			await g.play(CoverGames.play("banner"))
 			g.lock()
 			g.place.remove("b_banner")
 			g.place.put("partybanner", 66.0, 9.12, 0, {"t": "HAPPY HATCH DAY ZIB", "up": 1}, Places.u("b_banner", "The banner", "It's up. It's STAYING up. They keep touching it.", {"reach": 1.8, "free": true}))
@@ -635,8 +635,8 @@ class Sew extends Mini:
 	const HOLES := {"g_left": Vector2(-1, 0), "g_up": Vector2(0, -1), "g_right": Vector2(1, 0), "g_down": Vector2(0, 1)}
 	const WAY := ["g_left", "g_right", "g_up", "g_down", "g_right", "g_left", "g_down", "g_up"]
 	const TALK := ["Barb: \"Cold out?\"  Guard: \"...It's SPACE.\"", "Barb: \"Have they got you on nights?\"  Guard: \"What's a night?\"", "Barb: \"You must get to meet people.\"  Guard: \"I tell them to HALT.\"", "Barb: \"And do they?\"  Guard: \"...Yes. And then nobody knows what to say.\"",
-		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Have another go.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
-	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for LOOKS.\"", "Guard: \"Is it meant to go through the PANTS?\""]
+		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Try it AGAIN, hon.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
+	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for LOOKS.\"", "Guard: \"Is it supposed to go through the PANTS?\""]
 	var n := 0
 	var slips := 0
 	var pull := 0.0

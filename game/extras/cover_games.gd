@@ -2,6 +2,7 @@ class_name CoverGames
 extends RefCounted
 ## Small games for the TV chapters: sitting still for the makeup (tv.gd), and three of the jobs in cover.gd: getting the key off a man
 ## who's asleep, keeping a saucer on the ground while it's dressed up as something else, and making three visitors look like people.
+## And two for other nights: breaking a cookie in half (story.gd), and putting up a banner (mom.gd).
 
 
 static func play(which: String) -> Mini:
@@ -9,6 +10,8 @@ static func play(which: String) -> Mini:
 		"still": return Still.new()
 		"key": return Key.new()
 		"coats": return Coats.new()
+		"cookie": return Cookie.new()
+		"banner": return Banner.new()
 	var m := Tied.new() # tied0 to 2, for what it's meant to be
 	m.what = int(which.right(1))
 	return m
@@ -455,3 +458,195 @@ class Coats extends Mini:
 			else: middle(b.get_center() + Vector2(0, 11), "THAT'S A PERSON", 30, UI.AMBER, Kit.bold)
 		text(area.position + Vector2(700, 40), "%d of 3" % (n + 1), 22, UI.TEXT, Kit.bold)
 		middle(Vector2(area.get_center().x, area.position.y + 452), said, 23, UI.AMBER if show_ > 0.0 and eyes() == 2 else UI.TEXT, Kit.bold)
+
+
+# ================================================================ a cookie
+class Cookie extends Mini:
+	## The last one there is, and it's for two. The crack goes down by itself. All he can do is keep it in the middle, and the ground's humming.
+	const DOWN := 6.5
+	const WORDS := ["Norb: \"Slowly. SLOWLY. It's from March.\"", "Mrs. Hendershot: \"You've got your mother's thumbs.\"", "Norb: \"Raisin. Raisin COMING UP.\"", "Mrs. Hendershot: \"Harold always took the small half. He thought I didn't know.\"", "Norb: \"...Don't anybody BREATHE.\""]
+	var x := 0.0
+	var v := 0.0
+	var hum := 0.0
+	var done_ := 0.0
+	var way := PackedVector2Array()
+	var off := 0.0 # how far it's been from the middle, all told
+	var apart := 0.0
+	var mouse := INF
+
+	func matters() -> int: return 1
+
+	func auto() -> void:
+		end(1.0)
+
+	func _ready() -> void:
+		super()
+		x = 0.16 if randf() < 0.5 else -0.16
+
+	func step(dt: float) -> void:
+		if done_ >= 1.0:
+			apart = minf(1.0, apart + dt * 1.6)
+			return
+		if ended or t < 1.0: return
+		var pull := float(Input.is_action_pressed("g_right")) - float(Input.is_action_pressed("g_left"))
+		if mouse != INF and pull == 0.0: pull = clampf((mouse - x) * 5.0, -1.0, 1.0)
+		if fmod(t, 1.1) < dt: hum = randf_range(0.5, 1.0) * (-1.0 if randf() < 0.5 else 1.0) * Settings.by(0.7, 1.25)
+		v = move_toward(v, pull * 0.95 + hum * 0.42, dt * 4.0)
+		done_ = minf(1.0, done_ + dt / DOWN)
+		var wide := 0.9 * sqrt(maxf(0.0, 1.0 - pow(done_ * 2.0 - 1.0, 2.0))) # it can't leave the cookie
+		x = clampf(x + v * dt, -wide, wide)
+		off += absf(x) * dt / DOWN
+		way.append(Vector2(x, done_))
+		if done_ >= 1.0:
+			Sound.play("thud", -4.0, 1.5)
+			Sound.play("win")
+			end(_even(), 2.4)
+
+	func _input(e: InputEvent) -> void:
+		if e is InputEventMouse: mouse = (mouse_at(e).x - area.get_center().x) / 150.0 if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or e is InputEventMouseButton and e.pressed else INF
+
+	func _even() -> float: return clampf(1.15 - off * 2.6, 0.0, 1.0)
+
+	## The right hand half, out of a hundred.
+	func hers() -> int:
+		var s := 0.0
+		for q in way: s += q.x
+		return clampi(50 - int(round(s / maxi(1, way.size()) * 60.0)), 5, 95)
+
+	## Half of it, in one piece. A bite's gone from nowhere, but it's never been quite round.
+	func half(c: Vector2, side: float) -> PackedVector2Array:
+		var l := PackedVector2Array()
+		for q in way.slice(3, -3): l.append(c + Vector2(q.x * 150.0, (q.y - 0.5) * 290.0))
+		var from := (l[-1] - c).angle() # round the edge, from where it came out to where it went in
+		var to := (l[0] - c).angle() + (0.0 if side > 0.0 else TAU)
+		for i in range(1, 24):
+			var a := lerpf(from, to, i / 24.0)
+			l.append(c + Vector2.from_angle(a) * (150.0 + sin(a * 5.0) * 4.0))
+		return l
+
+	func _draw() -> void:
+		frame("THE LAST OATMEAL COOKIE", "Left and right to keep the crack down the MIDDLE.")
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 352))
+		draw_rect(r, Color("28304e"))
+		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 352)), Color("2e385a")) # the napkin it came out in
+		var j := Vector2(sin(t * 57.0), cos(t * 43.0)) * (1.6 if done_ < 1.0 else 0.0) # the ground
+		var c := r.get_center() + j
+		var open := smoothstep(0.0, 1.0, apart) * 74.0
+		for side: float in [-1.0, 1.0]: # one hand each: his, and hers
+			var h := c + Vector2(side * (166 + open), 40)
+			var skin := Color("ecc4aa") if side < 0.0 else Color("e8c8b4")
+			draw_line(h + Vector2(side * 24, 16), Vector2(r.position.x + (0.0 if side < 0.0 else 840.0), r.position.y + 316) + Vector2(side * -30, 0), Color("2b2a30") if side < 0.0 else Color("a888c0"), 58)
+			draw_circle(h + Vector2(side * 14, 10), 40, skin)
+		if done_ >= 1.0:
+			for side: float in [-1.0, 1.0]:
+				var o := c + Vector2(side * open, 0)
+				draw_colored_polygon(half(o, side), Color("b8834a")); draw_polyline(half(o, side), Color("8a5c30"), 4)
+				for q in _bits():
+					if signf(q.x - _at((q.y + 145.0) / 290.0) * 150.0) == side: draw_circle(o + q, 8, Color("d8b07a"))
+		else:
+			draw_circle(c + Vector2(6, 9), 152, Color(0, 0, 0, 0.3)); draw_circle(c, 150, Color("8a5c30")); draw_circle(c, 146, Color("b8834a"))
+			for q in _bits(): draw_circle(c + q, 8, Color("d8b07a"))
+			for i in 12: draw_line(c + Vector2(0, -140 + i * 24), c + Vector2(0, -130 + i * 24), Color(1, 1, 1, 0.45), 3)
+			var l := PackedVector2Array()
+			for q in way: l.append(c + Vector2(q.x * 150.0, (q.y - 0.5) * 290.0))
+			if l.size() > 1: draw_polyline(l, Color("4a2c14"), 6)
+			var tip := c + Vector2(x * 150.0, (done_ - 0.5) * 290.0)
+			draw_circle(tip, 9 + sin(t * 9.0) * 2.0, UI.AMBER)
+		var side_ := signf(0.0 - _at(0.62)) if done_ >= 1.0 else 0.0
+		var rq := Vector2(side_ * open, 35) # the raisin. There's only one
+		if done_ >= 1.0 and absf(_at(0.62)) < 0.1:
+			for side: float in [-1.0, 1.0]: draw_circle(c + Vector2(side * (open + 9), 35), 10, Color("3a2030"))
+		else: draw_circle(c + rq, 16, Color("3a2030")); draw_circle(c + rq + Vector2(-4, -5), 4, Color("6a4258"))
+		var words: String = WORDS[mini(int(done_ * WORDS.size()), WORDS.size() - 1)]
+		if done_ >= 1.0:
+			words = "%d and %d. " % [hers(), 100 - hers()] + ("And half a RAISIN each." if absf(_at(0.62)) < 0.1 else "The raisin's HERS. He didn't even look at it." if _even() > 0.6 else "He's giving her the BIG one.")
+		middle(Vector2(area.get_center().x, area.position.y + 446), words, 23, UI.GREEN if done_ >= 1.0 else UI.AMBER, Kit.bold)
+
+	func _bits() -> Array[Vector2]:
+		return [Vector2(-90, -60), Vector2(-50, -100), Vector2(-104, 14), Vector2(-60, 66), Vector2(-30, 112), Vector2(-44, -20), Vector2(56, -92), Vector2(96, -40), Vector2(50, -30), Vector2(108, 36), Vector2(64, 84), Vector2(38, 30)]
+
+	## Where the crack went, that far down.
+	func _at(y: float) -> float:
+		return 0.0 if way.is_empty() else way[clampi(int(y * way.size()), 0, way.size() - 1)].x
+
+
+# ================================================================ a banner
+class Banner extends Mini:
+	## Five loose bits, and a stapler. They flap. Get under one, and press while it's flat to the wall. Nobody on this planet's ever seen two things joined.
+	const SAYS := ["HAPPY", "HATCH", "DAY", "ZIB", "!"]
+	const AWE := ["Vleem: \"What was that SOUND?\"", "Vleem 2: \"It's... it's still THERE. She let GO, and it's still there.\"", "Vleem 3: \"Fetch my mother. Fetch EVERYBODY's mother.\"", "Glorna: \"Kevin's crying. Kevin's a STEP.\"", "Vleem: \"Do ME. Do my SLEEVE.\""]
+	const OOPS := ["Barb: \"That was a THUMB.\"", "Barb: \"That's the wall, hon. It's very WELL attached, now.\"", "Glorna: \"Was that one for practice, dear?\""]
+	var x := 0.0
+	var up: Array[bool] = [false, false, false, false, false]
+	var slips := 0
+	var bang := 0.0
+	var said := "Barb: \"You just need to catch it when it's FLAT.\""
+
+	func matters() -> int: return 1
+
+	func auto() -> void:
+		end(1.0)
+
+	func spot(i: int) -> float: return 100.0 + i * 160.0
+
+	func n() -> int: return up.count(true)
+
+	## How far it's off the wall: 0 is flat.
+	func flap(i: int) -> float:
+		return 0.0 if up[i] else maxf(0.0, sin(t * (2.1 + (i * 2 % 5) * 0.22) + i * 1.9) + minf(0.7, Settings.by(0.1, 0.5)) - clampf((t - 25.0) * 0.02, 0.0, 0.6)) / 1.5
+
+	func step(dt: float) -> void:
+		bang = maxf(0.0, bang - dt)
+		if ended: return
+		x = clampf(x + (float(Input.is_action_pressed("g_right")) - float(Input.is_action_pressed("g_left"))) * 430.0 * dt, 40.0, 800.0)
+
+	func _staple() -> void:
+		bang = 0.25
+		for i in 5:
+			if not up[i] and absf(spot(i) - x) < 62.0:
+				if flap(i) < 0.12:
+					up[i] = true
+					said = AWE[n() - 1]
+					Sound.play("slam", -4.0, 1.3)
+					if n() >= 5:
+						Sound.play("win")
+						end(clampf(1.0 - slips * 0.12, 0.0, 1.0), 2.4)
+					return
+				break
+		said = OOPS[slips % OOPS.size()]
+		slips += 1
+		Sound.play("bonk", -6.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.8 or bang > 0.0: return
+		if e is InputEventMouse: x = clampf(mouse_at(e).x - area.position.x - 20.0, 40.0, 800.0)
+		if e.is_action_pressed("g_use") or Mini.pressed(e):
+			_staple()
+			get_viewport().set_input_as_handled()
+
+	func _draw() -> void:
+		frame("ONE BANNER", "Left and right to move. Press %s when that bit's FLAT to the wall." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 352))
+		draw_rect(r, Color("b8a0d0"))
+		for i in 11: draw_circle(r.position + Vector2(40 + i * 78, 28 + (i % 2) * 130), 16, Color("c4aedc")) # it's a kitchen. They like a round thing
+		for i in 5:
+			var c := r.position + Vector2(spot(i), 112)
+			var f := flap(i)
+			var lift := Vector2(f * 14.0, -f * 40.0)
+			if f > 0.02: draw_rect(Rect2(c + Vector2(-70, -44) + Vector2(f * 26, f * 30), Vector2(140, 88)), Color(0, 0, 0, 0.22)) # its shadow, further off the further out it is
+			var l := PackedVector2Array([c + Vector2(-72, -44), c + Vector2(72, -44), c + Vector2(72, 44) + lift, c + Vector2(-72, 44) + lift])
+			draw_colored_polygon(l, Color("fff4c8") if f < 0.12 or up[i] else Color("e8d8a0"))
+			draw_polyline(l + PackedVector2Array([l[0]]), Color("7a5a8a"), 3)
+			middle(c + Vector2(0, 14) + lift * 0.5, SAYS[i], 36, [Color("d84a6a"), Color("3a8a5a"), Color("3a6ab8"), Color("b8562a"), Color("8a3ab0")][i], Kit.bold)
+			if up[i]: draw_rect(Rect2(c + Vector2(-13, 28), Vector2(26, 5)), Color("6a7480"))
+			elif f < 0.12 and absf(spot(i) - x) < 62.0: draw_rect(Rect2(c + Vector2(-76, -48), Vector2(152, 96)), Color("3adc7a"), false, 5)
+		var s := r.position + Vector2(x, 196 - bang * 90.0) # him. The Binder
+		draw_rect(Rect2(s + Vector2(-13, 26), Vector2(26, 70)), Color("ecb8a0")); draw_rect(Rect2(s + Vector2(-32, 0), Vector2(64, 30)), Color("c83a3a")); draw_rect(Rect2(s + Vector2(-32, -9 + bang * 24.0), Vector2(64, 9)), Color("e8ecf0")); draw_rect(Rect2(s + Vector2(-24, 88), Vector2(48, 68)), Color("d86a8a"))
+		for i in 3 + n() * 2: # and everybody who's come to see
+			var q := r.position + Vector2(48 + (i * 5 % 13) * 62, 352)
+			var h := 34.0 + (i * 7 % 4) * 9.0 + (absf(sin(t * 9.0 + i)) * 8.0 if bang > 0.0 or ended else 0.0)
+			var skin := [Color("7ab88a"), Color("8a7ac8"), Color("6aa8c0")][i % 3] as Color
+			draw_rect(Rect2(q + Vector2(-20, -h), Vector2(40, h)), skin); draw_circle(q + Vector2(0, -h), 20, skin)
+			for e in 1 + i % 3: draw_circle(q + Vector2((e - (i % 3) * 0.5) * 13.0, -h - 3), 6, Color.WHITE); draw_circle(q + Vector2((e - (i % 3) * 0.5) * 13.0, -h - 5), 3, Color.BLACK)
+		middle(Vector2(area.get_center().x, area.position.y + 446), said, 23, Color("ff8a6a") if said in OOPS else UI.AMBER, Kit.bold)
+		bar(area.position + Vector2(660, 26), 196, n() / 5.0, UI.GREEN)

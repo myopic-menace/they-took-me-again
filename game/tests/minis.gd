@@ -59,6 +59,10 @@ func _ready() -> void:
 		if w.begins_with("cover_games:tied"): m.t = 9.0; m.done_ = 0.99; m.lean = 0.35
 		if w == "cover_games:coats": m.got = [["wig"], ["tache"]]; m.n = 1; m.at_ = [0, 0]; m.row = 1; m.said = m.WHO[1][3]
 		if w == "dayoff:line": m.full = [0.9, 0.3, 0.6, 0.1, 0.45]; m.out[4] = 1.0; m.t = 9.0
+		if w == "cover_games:cookie":
+			m.t = 2.0; m.hum = 0.3
+			for i in 95: m.step(0.05)
+		if w == "cover_games:banner": m.x = 420.0; m.up = [true, false, false, true, false] as Array[bool]; m.said = m.AWE[1]; m.t = 9.0
 		if w == "sew":
 			for k: String in m.WAY.slice(0, 5): m._put(k)
 			m.pull = 0.0
@@ -96,7 +100,7 @@ func _ready() -> void:
 			for i in 260: m.step(0.05)
 			m.gap = 0.45; m.y = 1; m.lane = 1; m.said_t = 9.0
 		if w == "line":
-			for i in 200: m.step(0.03)
+			for i in 95: m.step(0.03)
 		if w == "rummage": m.shown = 2; m.clock = 0.3
 		if w.begins_with("pockets"): m.page = int(w.right(1)); m.at_ = 1
 		if w == "chart" or w == "files": m.at_ = 14
