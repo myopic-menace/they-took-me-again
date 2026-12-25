@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 VERSION=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
 grep -q "const VERSION := \"$VERSION\"" game/game.gd || { echo "game.gd and project.godot disagree on the version"; exit 1; }
 [ -f "docs/changelog/$VERSION.md" ] || { echo "docs/changelog/$VERSION.md is missing"; exit 1; }
+if grep -l "compress/mode=0" game/art/*.import; then echo "those pictures would go in at five times the size: compress/mode=1 and lossy_quality=0.82"; exit 1; fi
 mkdir -p build
 rm -rf build/BasementFiles "build/BasementFiles-$VERSION-Linux.zip"
 mkdir -p build/BasementFiles
