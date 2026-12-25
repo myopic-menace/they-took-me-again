@@ -749,6 +749,7 @@ func hinted() -> void:
 	await jump("sheriff")
 	G.flags["files"] = true
 	G.extra.erase("hints")
+	Hints._on = "" # not in between two of them, from walking about before
 	G.seconds = 10.0
 	await frames(30)
 	check(g.ui.hint_box.modulate.a == 1.0 and "pockets" in Hints.line(g) and "run" in Hints.line(g), "a new game says what the buttons do")
