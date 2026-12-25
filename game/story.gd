@@ -842,6 +842,7 @@ func _case(k: String) -> void:
 		await _case_talk(c.encore.then)
 	G.cases[k] = -1
 	Plus.shut(k, first)
+	Pace.shut(k)
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
