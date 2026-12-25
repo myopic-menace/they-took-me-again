@@ -57,13 +57,15 @@ static func _him(p: Place) -> void:
 
 
 static var _wait := 0.0
+static var _was := 0
 
 
 static func tick(g: Game, dt: float) -> void:
 	_wait -= dt
-	if _wait > 0.0: return
+	if _wait > 0.0 and at() == _was: return
 	_wait = 1.0
 	if g.busy > 0 or g.norb == null or not out(g.place): return
+	_was = at() # whoever he's sent to next is there at once
 	if at() == 3 or not g.place.things.has("tq_hole"): people(g.place)
 
 
