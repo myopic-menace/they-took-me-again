@@ -999,7 +999,7 @@ static func mission(id: String) -> String:
 ## Which part of The Files it goes in: the main story, something he can do in a few minutes, or something that'll take a while.
 ## The main story's chapters after the ending are cases, but nobody'd call them that.
 static func part(id: String) -> int:
-	if id in ["ch7", "ch8", "ch9", "ch10", "ch11", "last"]: return 0
+	if id in ["ch7", "ch8", "ch9", "dayoff", "ch10", "ch11", "last"]: return 0
 	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
 	if id == "": return 2
 	if Sides.mine(id): return 3

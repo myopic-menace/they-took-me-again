@@ -382,7 +382,7 @@ func _call() -> void:
 	await say(REX, "...I know I did.")
 	await say("Rex's Ma", "Greg's here. Do you want to talk to Greg?")
 	await say(REX, "Is he... has he said anything? About it?")
-	await say("Rex's Ma", "Not since he was eleven, love. He holds up an envelope, Fridays. When he's out of stamps.")
+	await say("Rex's Ma", "Not since he was eleven, hon. He holds up an envelope, Fridays. When he's out of stamps.")
 	await say(REX, "Tell him I'm still looking.")
 	await say("Rex's Ma", "He knows. Have you eaten?")
 	await say(REX, "There's celery.")
@@ -391,6 +391,7 @@ func _call() -> void:
 	await g.wait(0.9)
 	await say("Norb", "...")
 	await say("Norb", "Rocket sheets. He's got ROCKET sheets.")
+	await say("Norb", "And his brother goes through ENVELOPES. Every FRIDAY. That's... No. FOCUS.")
 	await say("Norb", "I came here to hate him. I had a LIST.")
 	g.hush()
 	g.norb.sneaking = false

@@ -355,7 +355,7 @@ func steps() -> Array:
 			var said := int(G.choices.get("radio", 0)) # whatever he said that night
 			await say("A human", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][said])
 			await say("Zib", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][said])
-			await say("Glorna", "That's nice, love! Get off the line! I need to call Barb!")
+			await say("Glorna", "That's nice, hon! Get off the line! I need to call Barb!")
 			await say("Zib", "...sorry, I have to go, she wants the line...")
 			await say("A human", "Wait! WAIT!")
 			g.hush()

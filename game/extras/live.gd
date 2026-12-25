@@ -354,7 +354,7 @@ func _camera(z: Person) -> void:
 	g.hush()
 	Sound.music("silent")
 	await g.wait(1.2)
-	await say(REX, "\"Is it on? Right. Greg. It's Rex. It's day one. Nothing yet. I'll try again tomorrow.\"")
+	await say(REX, "\"Is it on? Okay. Greg. It's Rex. It's day one. Nothing yet. I'll try again tomorrow.\"")
 	await say(REX, "\"Greg. It's Rex. Day four hundred. Nothing. It's a nice sky, though.\"")
 	await say(REX, "\"Greg. It's Rex. I'm in Utah. It was only a light. I'm sorry. I'll try again tomorrow.\"")
 	await say(PAM, "There's fourteen years of them. One for every night.")
