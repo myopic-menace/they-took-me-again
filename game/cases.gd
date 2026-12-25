@@ -8,18 +8,22 @@ const TOWN := [
 		"stops": [
 			{"at": "@Wanda", "hint": "Ask Wanda at The Greasy Comet. It's right across Maple Street. The door's around the other side.", "talk": [
 				["Norb", "Wanda. I came as fast as I could without running."], ["Wanda", "Forty pies I bake, hon. Every morning, thirty nine. Eleven weeks."],
-				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "Nobody's ever left town, sugar."]]},
+				["Norb", "What did the Sheriff say?"], ["Wanda", "Swamp gas."],
+				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "Nobody's ever left town, sugar."],
+				["Wanda", "And Norbert? Whoever it is does the dishes after. Somebody's that hungry, and that polite, and won't ask me. I'd like to know who."]]},
 			{"at": "dinerfridge", "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
 				["Norb", "Thirty eight, thirty nine... forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" N.P... National Pastry. This goes HIGH."],
-				["Norb", "Here's where he sits. There's a fork. There's a napkin, folded into a triangle. Who brings a NAPKIN to a robbery?"], ["Norb", "And on the floor, a trail. Sugar. Crust. And a very small star. Off a uniform."]]},
-			{"at": "copcoffee", "hint": "Follow the star. The Sheriff's office is on Maple Street, east of the library.", "talk": [
-				["Norb", "Decaf. A napkin. It's folded into a TRIANGLE. And a fork, hidden in a pencil cup. Oh, you're GOOD, Dale."], ["Sheriff Buckley", "Can I help you, Norbert?"], ["Norb", "Just admiring your... cup. Is that cherry on your badge?"], ["Sheriff Buckley", "It's evidence."]]}],
+				["Norb", "Here's where he sits. There's a fork. He's WASHED it. There's a napkin, folded into a triangle. Who brings a NAPKIN to a robbery?"], ["Norb", "And on the floor, a trail. Sugar. Crust. And a very small star. Off a uniform."]]},
+			{"at": "copcoffee", "turn": true, "hint": "Follow the star. The Sheriff's office is on Maple Street, east of the library.", "talk": [
+				["Norb", "Decaf. A napkin. It's folded into a TRIANGLE. And a fork, hidden in a pencil cup. Oh, you're GOOD, Dale."], ["Sheriff Buckley", "Can I help you, Norbert?"], ["Norb", "Just admiring your... CUP."]],
+				"mini": "turns:cherry", "then": [["Norb", "Is that cherry on your badge?"], ["Sheriff Buckley", "It's evidence."]]}],
 		"at": "@Wanda", "hint": "Tell Wanda who did it.", "talk": [["Wanda", "Well? Who's been eating my pie?"]],
 		"q": ["The Sheriff", "Brad", "Big Pastry"], "right": 0,
 		"wrong": ["", "Brad only eats things he's filmed, hon. Try again.", "Sugar, I AM Big Pastry."],
-		"after": [["Wanda", "Oh, I know it's Dale."], ["Norb", "You know?"], ["Wanda", "Since Marge left him he sits in that kitchen every night at two and has a slice and a cry. I put thirty nine on the sign so he won't think he's been counted."], ["Norb", "And the napkin?"], ["Wanda", "Well, I'm not having him use his sleeve."],
-			["Norb", "So the conspiracy is... you."], ["Wanda", "Conspiracy's just folks being nice behind your back, hon."], ["Norb", "I'm putting it in a FILE."]],
-		"truth": "The Sheriff eats it. Wanda bakes it for him on purpose. Neither one has said a word.", "end": "One pie, tagged: HOLD FOR N.P."},
+		"after": [["Wanda", "DALE? He told me swamp gas. He looked me right in the apron."], ["Norb", "There's cherry on his BADGE, Wanda."], ["Wanda", "...Eleven weeks. That's when Marge left him."], ["Norb", "Do I arrest him? I don't know HOW."],
+			["Wanda", "No, hon. I'll bake forty one. And I'll leave him two forks, in case somebody else can't sleep."], ["Norb", "So you KNOW. And he won't know that you know."], ["Wanda", "And you won't tell him."],
+			["Norb", "That's a CONSPIRACY."], ["Wanda", "Conspiracy's just folks being nice behind your back, hon."], ["Norb", "I'm putting it in a FILE."]],
+		"truth": "It was the Sheriff. He can't sleep since Marge left. Wanda bakes forty one now, and he's not to know she knows.", "end": "One pie, tagged: HOLD FOR N.P."},
 
 	{"id": "tenders", "from": 1, "title": "The Tender Shortage", "lead": "There's not a chicken tender left in this town. Not one. I haven't had a tendie since Sunday. My hands are shaking.",
 		"stops": [
@@ -215,7 +219,7 @@ const TOWN := [
 			["Norb", "Brad. The string work on this board."], ["Brad", "Yeah?"], ["Norb", "It's EXCELLENT."], ["Brad", "...Thanks, man."]],
 		"truth": "Brad saw a light when he was nine. He's been looking for it ever since. I told nobody. I'm telling my FILE.", "end": "Brad's logbook, last page. \"3:12 AM. LIGHT OVER THE FORK. It was just Norbert, with a flashlight. I waved. He didn't see.\""},
 
-	{"id": "trilby", "from": 4, "title": "Whose Hat Is This?", "lead": "I've worn this hat since I was eight. I found it on a hook in the basement. I never asked whose hook.",
+	{"id": "trilby", "from": 4, "title": "Whose Hat Is This?", "lead": "I've worn this hat since I was nine. I found it on a hook in the basement. I never asked whose hook.",
 		"stops": [
 			{"at": "@Reginald", "place": "mall", "hint": "Lids & Lords, at Pudding Plaza. The Number 9 bus goes there too.", "talk": [["Reginald", "Good afternoon, sir. May I interest sir in... oh. Oh, my."], ["Norb", "It's a TRILBY. The brim's NARROW. Don't start."], ["Reginald", "I know what it is, sir. I made it."]]},
 			{"at": "hatscale", "place": "mall", "hint": "Put the hat on the brim scale.", "talk": [["Norb", "Easy. Easy. Don't look at my hair. Nobody's seen my hair since Tuesday."]],
@@ -422,7 +426,7 @@ const TOWN := [
 
 	{"id": "smallhat", "from": 3, "gift": "thimble", "title": "The Small Hat", "lead": "It was on the hook. It's ALWAYS on the hook. Now there's just a hook, and a smell. LAVENDER.",
 		"stops": [
-			{"at": "laundry", "place": "basement", "hint": "Something smells like lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's TWENTY SIX YEARS of thinking in that hat."]]},
+			{"at": "laundry", "place": "basement", "hint": "Something smells like lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's TWENTY FOUR YEARS of thinking in that hat."]]},
 			{"at": "washer", "place": "basement", "hint": "It's still in there. The washing machine.", "talk": [["Norb", "\"DO NOT CLIMB IN.\" I'm not climbing. I'm LEANING."], ["Norb", "I can see it. It's right at the back. It looks... far AWAY. It looks... SMALL."], ["Norb", "I'll just lean a bit more. It's fine. I've got excellent..."], [null, "meow"], ["Norb", "Biscuits. No. Biscuits, that's the DIAL. Don't SIT on the..."], [null, "splash"]], "story": "lt_town"}],
 		"at": "@Mom", "hint": "Mom's got a sock in her hand. ONE sock. She'll be in the kitchen.", "talk": [["Mom", "That's another odd one. Where do they all GO, Norbert?"], ["Norb", "..."]],
 		"q": ["\"The dryer eats them.\"", "\"They're waiting for somebody.\"", "\"It's the GOVERNMENT.\""], "right": 1,
@@ -702,7 +706,7 @@ const TOWN := [
 		"at": "@Lonnie", "place": "fair", "hint": "Go back to the stall. Tell him what you know.", "talk": [["Norb", "I've cracked it, Lonnie. I know why nobody ever wins."], ["Lonnie", "Go ahead, pal. Dazzle me."]],
 		"q": ["The gnomes are ALIVE", "The hats are too SMALL", "There's nothing under the CLOTH"], "right": 1,
 		"wrong": ["If they were, I'd have to pay them.", "", "There is, though. It's lovely. I look at it when I'm sad."],
-		"after": [["Lonnie", "Three to five. That's YEARS, pal."], ["Lonnie", "So throw a bigger one. If you've got one."], ["Norb", "...No."], ["Lonnie", "That's a nice hat you've got there."], ["Norb", "No. Not HER."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! First since 1988!"], ["Norb", "I did it! What is it? What's under the cloth?"], ["Lonnie", "One gentleman's fedora. Black. Slightly warm."], ["Norb", "...That's MINE. That's MY HAT."], ["Lonnie", "Congratulations, pal. It suits you."]],
+		"after": [["Lonnie", "Three to five. That's YEARS, pal."], ["Lonnie", "So throw a bigger one. If you've got one."], ["Norb", "...No."], ["Lonnie", "That's a nice hat you've got there."], ["Norb", "No. Not HER."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! First since 1988!"], ["Norb", "I did it! What is it? What's under the cloth?"], ["Lonnie", "One gentleman's fedora. Black. Slightly warm."], ["Norb", "It's a TRILBY. It's... that's MINE. That's MY HAT."], ["Lonnie", "Congratulations, pal. It suits you."]],
 		"truth": "The hats are for toddlers. I threw my own, and I won my own. I've never been so proud of something I already had.", "end": "He's put the cloth back. There's something under it again. I've got my hat ON. So what's he GOT?"},
 
 	{"id": "contest", "from": 4, "title": "Sixty One Tenders", "lead": "Carl from the mini golf ate SIXTY ONE tenders at last year's fair. In ten minutes. He's a small man. Where did they GO?",
@@ -795,7 +799,8 @@ const TOWN := [
 	{"id": "ranch", "from": 3, "title": "Where Does Ranch COME From?", "lead": "Ranch. It's on every table in America. Has anybody ever seen the RANCH? Where is it? Who's GUARDING it?",
 		"stops": [
 			{"at": "@Wanda", "hint": "It's on every table at the diner. Ask Wanda who brings it.", "talk": [["Norb", "This sauce. \"RANCH.\" WHICH ranch, Wanda?"], ["Wanda", "It comes in a bucket, hon. Four in the morning, at the back door."], ["Norb", "Who brings the bucket?"], ["Wanda", "Big fella. Long coat, hat down low. I say \"morning\". He says \"mm\"."],
-				["Norb", "You've never looked him in the eye?"], ["Wanda", "You don't like to stare, sugar. He ate my window box, though. Twice."]]},
+				["Norb", "You've never looked him in the eye?"], ["Wanda", "You don't like to stare, sugar. He ate my window box, though. Twice."],
+				["Norb", "There's a hair on this bucket. It's short. It's BROWN. It smells of FARM."]]},
 			{"at": "silo", "place": "farm", "hint": "There were short brown hairs on the bucket. Tillery Farm. Try the silo.", "talk": [["Norb", "It's cold. It's humming. And somebody's put a TAP on it."], ["Norb", "It's white. It's thick. It's got little green bits. I need to run a test. I need a TENDER."]], "mini": "dip",
 				"then": [["Norb", "That's FRESH. And there's a deed on the wall. \"TILLERY RANCH.\" So ranch comes from a RANCH. It's written on the BOTTLE."], ["Norb", "That's only WHERE, though. Whose coat's this? It's on a hook. It buttons down the BACK."], ["Norb", "And the truck doesn't have a driver's seat. Somebody's taken it out. You'd have to drive it standing UP."]]}],
 		"at": "@Gus", "place": "farm", "hint": "Ask Gus who does his deliveries.", "talk": [["Norb", "Who drives the truck, Gus? At four in the morning. In a long coat."], ["Gus", "Somebody reliable."]],
@@ -843,10 +848,10 @@ const TOWN := [
 
 	{"id": "gasman", "from": 3, "title": "Who Is GasMan_Dale?", "lead": "\"Swamp gas.\" \"Nice gnomes.\" \"Swamp mint.\" GasMan_Dale's answered every post I've ever made. For eleven YEARS. Who's he WORKING for?",
 		"stops": [
-			{"at": "swampfile", "hint": "Dale's got an account. I want to know why. Start with the filing cabinet in the Sheriff's office.", "talk": [["Norb", "Every file says \"SWAMP GAS\". Same words as the forum. Same SPELLING."], ["Norb", "There's a sticker on this one. \"NORBERT, LIGHTS, NIGHT 4,017. ANSWERED.\" Answered."]]},
+			{"at": "swampfile", "hint": "Dale's got an account. I want to know why. Start with the filing cabinet in the Sheriff's office.", "talk": [["Norb", "Every file says \"SWAMP GAS\". Same words as the forum. Same SPELLING."], ["Norb", "There's a sticker on this one. \"NORBERT, LIGHTS, NIGHT 4,017. ANSWERED.\" Answered."], ["Norb", "And he's got a bookmark in it. \"LIBRARY COMPUTER. ONE HOUR EACH.\""]]},
 			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at five, Mr. Plunkett."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. He types with one finger."]]},
 			{"at": "copcoffee", "hint": "One finger. Decaf. Look at the coffee in the Sheriff's office.", "find": {"kind": "follow", "him": "Sheriff Buckley", "night": true, "seed": 4,
-				"notes": ["That's a KEY. That's the library's key. On HIS belt.", "He's brought his own coffee. He's SMELLING it. Decaf.", "He's practicing. In the air. With ONE FINGER."]}, "talk": [["Norb", "There's a laptop, behind the filters. It's still logged in."], ["Norb", "\"GASMAN_DALE. 4,016 REPLIES.\" ...They're all to me. Every one of them's to ME."]]}],
+				"notes": ["That's a KEY. That's the library's key. On HIS belt.", "He's brought his own coffee. He's SMELLING it. Decaf.", "He's practicing. In the air. With ONE FINGER."]}, "talk": [["Norb", "There's a notebook, behind the filters. He writes them out FIRST."], ["Norb", "\"GASMAN_DALE. REPLY 4,016.\" ...They're all to me. Every one of them's to ME."]]}],
 		"at": "@Sheriff Buckley", "hint": "Unmask him.", "talk": [["Norb", "Dale. Or should I say... DALE."], ["Sheriff Buckley", "That's my name, Norbert."]],
 		"q": ["\"You're a BUREAU plant!\"", "\"You're GASMAN DALE!\"", "\"You're hooked on GAS!\""], "right": 1,
 		"wrong": ["I can't even keep a fern, son.", "", "That's between me and Marge."],

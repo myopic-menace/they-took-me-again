@@ -598,6 +598,8 @@ func ask(options: Array, first := 0) -> void:
 	for i in options.size():
 		var b := Button.new()
 		b.text = str(options[i])
+		if b.text.begins_with(Ways.RULE_OUT):
+			b.set_meta("way", true)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -618,10 +620,14 @@ func _mark() -> void:
 		var s := box(Color(0.54, 1.0, 0.78, 0.16) if on else Color(1, 1, 1, 0.04), GREEN if on else Color(1, 1, 1, 0.08), 6)
 		s.content_margin_left = 14
 		s.shadow_size = 0
+		if b.has_meta("way"): # a gap over it, inside the button
+			s.content_margin_top = s.get_margin(SIDE_BOTTOM) + 12
+			s.expand_margin_top = -12
 		for k: String in ["normal", "hover", "pressed", "focus"]:
 			b.add_theme_stylebox_override(k, s)
-		b.add_theme_color_override("font_color", TEXT if on else DIM)
-		b.add_theme_color_override("font_hover_color", TEXT)
+		var way: bool = b.has_meta("way")
+		b.add_theme_color_override("font_color", (Color("9ad0ff") if on else Color("7aa4c8")) if way else TEXT if on else DIM)
+		b.add_theme_color_override("font_hover_color", Color("9ad0ff") if way else TEXT)
 		i += 1
 
 
