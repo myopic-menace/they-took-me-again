@@ -461,7 +461,7 @@ class Dishes extends Hands:
 			var q := r.position + Vector2(560 + i * 25, 22)
 			draw_rect(Rect2(q, Vector2(9, 52)), Color("e8e2d2") if i < tens else Color(0, 0, 0, 0.3))
 			if i < tens: draw_rect(Rect2(q, Vector2(3, 52)), FACE[(i / 2) % 5])
-		text(r.position + Vector2(560, 98), "%d of 10" % tens, 21, UI.TEXT)
+		shout(r.position + Vector2(682, 98), "%d of 10" % tens, 21, UI.TEXT)
 		strip()
 
 	func _one(c: Vector2) -> void:

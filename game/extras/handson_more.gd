@@ -925,8 +925,6 @@ class Ball extends HandsOn.Hands:
 			for i in 3:
 				var h := Vector2(sin(go * 7.0 + i * 0.5), cos(go * 7.0 + i * 0.5)) * 13.0
 				if cos(go * 7.0) > -0.3: draw_circle(c + h, 4, Color("1a1430"))
-		draw_rect(Rect2(area.position + Vector2(20, 24), Vector2(840, 36)), Color("121416")) # nothing over the top of the picture
-		text(area.position + Vector2(24, 40), "THE TWELFTH BALL", 30, UI.GREEN, Kit.bold)
 		if part >= 0: shout(a + Vector2(420, 34), PARTS[part][1], 25, UI.AMBER, Kit.title)
 		bar(a + Vector2(640, 14), 186, go / LONG, UI.GREEN)
 		strip()
