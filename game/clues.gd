@@ -75,7 +75,7 @@ const GOT := {
 	"sniper": [2, "LuckyDuck_61 beat me by one dollar. AGAIN.", "The bids are coming from inside my HOUSE.", "BidBarn receipts, in the dresser. \"Hats he's nearly bought.\""],
 	"crunch": [2, "He posted it from the Greasy Comet. He's LOCAL.", "Hood up. Orders a salad, LOUD. Whispers \"the usual\".", "A protein shake, and a ticket for a truck with a crossed out SAUCER."],
 	"knows": [2, "It knows when I put my hand up. It's got SUBSCRIBERS.", "No camera. A pencil shaving, from a window next door.", "It's Ida's log. It's stamped: \"PROPERTY OF THE LIBRARY.\""],
-	"gasman": [2, "Every police file says \"SWAMP GAS\". Same SPELLING.", "Three in the morning, at the library. He's got a KEY.", "A laptop, behind the coffee filters. In the Sheriff's office."],
+	"gasman": [2, "Every police file says \"SWAMP GAS\". Same SPELLING.", "Three in the morning, at the library. He's got a KEY.", "A notebook of replies, behind the coffee filters. In the Sheriff's office."],
 	"snooze": [0, "Nine minutes. Then a creak, on OUR stairs.", "Kiran says it's only a gear. He WOULD."],
 	"shapes": [0, "The sign says HELP W NTED. There's a BOOT for the A.", "Tammy gets one BELL a day. At three. On a napkin.", "I decoded a whole shift. It just says AAAAA."],
 	"crow": [1, "\"PAID IN FULL. IN BOTTLE CAPS.\"", "About forty small gentlemen, in black coats.", "Every night, they come and SIT on him."],
