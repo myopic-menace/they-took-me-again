@@ -79,7 +79,10 @@ static func tick(g: Game, dt: float) -> void:
 	var n := spot()
 	for i in 3: if i != n and g.place.things.has("tq_man%d" % i) and not _near(g, WHERE[i], 13.0): g.place.remove("tq_man%d" % i)
 	if not g.place.things.has("tq_man%d" % n):
-		if not _near(g, WHERE[n], 5.0): put_out(g.place, n) # never on top of him
+		if not _near(g, WHERE[n], 5.0): # never on top of him
+			put_out(g.place, n)
+			g.place.mark_new()
+			if not g.route.is_empty(): g.route = g.place.path(g.norb.position, g.route[-1]) # nor in his way
 	elif (at() == 3) != g.place.folk.has(LADY) and (at() == 3 or not _near(g, HER, 16.0)): put_out(g.place, n) # she comes straight out
 
 

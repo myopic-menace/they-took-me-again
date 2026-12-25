@@ -5,7 +5,7 @@ extends RefCounted
 ## Extras.box("plot"): says (what's on the stone, once they've agreed).
 
 const STONE := [-83.4, 206.6]
-const CRATE := [-47.6, 172.7] # outside Rest Assured
+const CRATE := [-46.6, 173.7] # outside Rest Assured, clear of the door
 const PLAN := [-86.4, 207.9]
 
 const CASES := [

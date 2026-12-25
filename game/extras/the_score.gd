@@ -56,7 +56,7 @@ static func put_out(p: Place) -> void:
 	if at() < 0: return
 	p.put("tq_camp", CAMP[0], CAMP[1], 0, {}, {"id": "tq_camp", "name": "Somebody's things", "look": "It's all been rinsed. Whoever it is, he was raised RIGHT."})
 	for i in 2:
-		p.put("car", CARS[i][0], CARS[i][1], 90, {"c": CARS[i][2]}, {"id": "tq_cars" if i == 0 else "tq_cars2", "name": "Two cars from Nebraska", "look": "They've come a long way, and then they've STOPPED.", "reach": 2.6 if i == 0 else 0.1})
+		p.put("car", CARS[i][0], CARS[i][1], 90, {"c": CARS[i][2]}, {"id": "tq_cars" if i == 0 else "tq_cars2", "name": "Two cars from Nebraska", "look": "They've come a long way, and then they've STOPPED.", "reach": 2.6 if i == 0 else -9.0})
 		p.put("tq_plate", CARS[i][0] - 2.07, CARS[i][1], 270, {}, {"id": "tq_plate%d" % i, "name": "", "look": "", "reach": -9.0, "free": true})
 
 
