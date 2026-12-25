@@ -159,7 +159,7 @@ static func page(id: String) -> Dictionary:
 		"cow":
 			return {"url": "www.grassreviews.web", "bg": "e4f0d4", "b": [
 				["h", "GRASS: A BLOG", "3a7a2a"], ["c", "By 47", "4a5a3a"], ["pic", "cow", 160],
-				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes of birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
+				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
 				["p", "Comments:\n\n46: moo\n\nTruthHound_88: WHO IS TYPING THIS\n\n47: Who do you think, Norbert."]]}
 		"humans":
 			return {"url": "goo://surface.vl/top-humans", "bg": "2a1840", "ink": "f0c8ff", "b": [

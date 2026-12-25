@@ -37,7 +37,7 @@ const CASES := [
 		"after": [["Ms. Quill", "And did he? The one who was making it up?"], ["Norb", "He needed one more than ANYBODY."], ["Ms. Quill", "..."], ["Ms. Quill", "I'll leave the poster up, then."], ["Norb", "The font IS wrong."], ["Ms. Quill", "Goodnight, Mr. Plunkett."]],
 		"truth": "Four people, five chairs, and a lemon cake. One of them was making it up. Then they came and took him. He's INSUFFERABLE now.", "end": "There are six chairs out on Tuesdays now. They only need five."},
 ]
-const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a FLOOR."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got BOOTS."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect COVER."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a biscuit he isn't EATING."]]
+const TELL := [["@" + PRIS, "Pearl", "Ask Pearl what the floor was like", "Everybody looks at the ceiling. Nobody makes up a FLOOR."], ["@" + RON, "Ron", "Ask Ron what the floor was like", "He'd have noticed. He's got BOOTS."], ["@" + MAUREEN, "Mo", "Ask Mo what the floor was like", "She runs it. That's the perfect COVER."], ["@" + NEIL, "Neil", "Ask Neil what the floor was like", "He's on his third cup. He's got a cookie he isn't EATING."]]
 
 
 static func steps(s_: Story) -> Array: return TookToo.new(s_)._steps()
@@ -187,7 +187,7 @@ func _steps() -> Array:
 			g.norb.pose = "stand"
 			g.lock()
 			g.ui.fade(0.0, 0.8)
-			await say(MAUREEN, "Thank you, Neil. That was very... there was a lot of it. Shall we break for tea?")
+			await say(MAUREEN, "Thank you, Neil. That was very... there was a lot of it. Shall we break for coffee?")
 			await say("Norb", "Somebody's put a note under my cup.")
 			await say("Norb", "\"ONE OF US IS MAKING IT UP.\"")
 			await say("Norb", "I KNEW it. I don't know who. I've been taken FOUR times. I know that ship. I know what they'd all have SEEN.")

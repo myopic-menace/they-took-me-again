@@ -106,7 +106,7 @@ const AGAIN := {
 	"pie": "The Sheriff's on SALADS. By the fridge: a pink hair curler.",
 	"tenders": "ONE bag, padlocked. A chart, with a little man in a HAT.",
 	"fedora": "The order form said \"3-4\". The machine read it as... oh, NO.",
-	"pump": "It isn't gas. It's wet, it's cold, and it tastes of WINNING.",
+	"pump": "It isn't gas. It's wet, it's cold, and it tastes like WINNING.",
 	"mayor": "2004: \"MAYOR GREETS SELF AT PARADE.\" In the same PICTURE.",
 	"book": "The borrower's card. It's very GOOD handwriting. I know it.",
 	"numbers": "A little cage, with a handle. Seventy five BALLS in it.",

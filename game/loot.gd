@@ -13,7 +13,7 @@ const FINDS := {
 	"cheese": ["Emergency cheese", "It's got a little door in the wrapper.", "food"],
 	"grape": ["One grape", "THE grape. It's followed me here.", "food"],
 	"moonpie": ["Moon cheese", "It's only cheddar. Don't tell the forum.", "food"],
-	"goo": ["Snack goo, green", "It tastes of PINK.", "food"],
+	"goo": ["Snack goo, green", "It tastes like PINK.", "food"],
 	"bottlecap": ["Bottle cap", "\"SORRY, TRY AGAIN.\" It's been saying that to me my whole life.", "shiny"],
 	"spoon": ["A nice spoon", "You can see yourself in it. Upside down. More accurate.", "shiny"],
 	"button": ["Brass button", "Off a uniform. Whose? I've got nine theories. They're all Gary.", "shiny"],

@@ -48,7 +48,7 @@ const CRIMES := [
 	["news", "All The Crosswords Are Done", "Every paper in the box. Somebody's done the crossword. In every one. In PEN.",
 		["newsbox", "Forty papers. Forty crosswords. And they've got seven across wrong in all of them."], ["trophies", "There's one more, folded up on the trophy case. This one's got it right. There's a little star next to it."],
 		"I got one wrong. I couldn't leave it like that, for everybody to see. So I did them again. And then I got it wrong AGAIN."],
-	["tower", "Something's Been In The Water Tower", "The tap water tastes of lemon. It's lovely. We've got to put a stop to it.",
+	["tower", "Something's Been In The Water Tower", "The tap water tastes like lemon. It's lovely. We've got to put a stop to it.",
 		["watertower", "There's a ladder. There are lemon SEEDS. There's a sign: \"STIR.\""], ["pump4", "There's a crate behind pump four. \"LEMONS, 200\". It's empty. It's been empty since TUESDAY."],
 		"Everybody looked tired. I thought: lemons."],
 	["cruiser", "They Washed My Car, Son", "It was dirty when I went to bed. Now it's clean. And there's an air freshener. It's a little PINE.",
