@@ -15,7 +15,7 @@ const CASES := [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's upstairs. She's making sandwiches. That means she's got a PLAN.", "talk": [["Mom", "I've called everybody. Dale's coming, and Steve, and that nice beige man from under the mattresses."], ["Norb", "You called the BUREAU?"], ["Mom", "He's in the book, hon. Under \"Nothing\"."], ["Norb", "They've covered things up for SEVENTY YEARS, Mother. They're the ENEMY."], ["Mom", "Well, then they'll know how it's done."]], "story": "cu_plan"}],
 		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was PERFECT. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He KNEW. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "He wanted somebody to wave BACK"], "right": 2,
-		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had eleven dollars, and he dressed it.", ""],
+		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had six dollars, and he dressed it.", ""],
 		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his OWN."], ["Norb", "And there was the man. With the scarf. And a CAMERA. Asking if anybody was there."], ["Norb", "..."], ["Norb", "I'd have waved. I'd have waved with both HANDS."], ["Norb", "Hold on, Zib."]],
 		"truth": "The whole town told one lie, all night, for me and for Mom. And it worked. And then my best friend got lonely, on camera.", "end": "There's a message on Mom's machine. It's Pam. \"We can't stay for the Tuesday thing. But you can borrow the big lights.\""},
 ]
@@ -24,7 +24,7 @@ const GUARDED := "Gate Guard"
 const ROOM := ["A MOP CLOSET", "A ROOM FOR TIRED HUSBANDS", "THE COUNTY'S SMALLEST MUSEUM"]
 const POLES := [[13.4, 36.4], [41.6, 36.6], [61.0, 36.6], [84.6, 36.4], [100.6, 36.6]]
 const TORN := ["\"THE SHERIFF IS A HOLOGRAM.\" He's not. I've been hugged by him.", "\"WAKE UP, PUDDING FALLS.\" They ARE awake. They're all helping. In their SLIPPERS.", "\"THEY WALK AMONG US.\" They do. One of them's holding my LADDER.", "\"HAVE YOU SEEN THIS LIGHT?\" Yes. I've been IN that light. It's quite warm.", "\"NOBODY LISTENS TO NORB.\" ...I'll keep this one. It's out of date."]
-const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got eleven eyes between them.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Eleven years of work. I used the GOOD tape.", "cu_pole"]]
+const JOBS := [["cu_j_ship", "Hide the flying saucer", "Glorna parked by the Sheriff's. It's forty feet of SAUCER. It's got its hazards on.", "cu_ship"], ["cu_j_steve", "Teach Regular Steve to be regular", "He's outside his house. He's been practicing BLINKING.", "@Regular Steve"], ["cu_j_wigs", "Do something about the tourists", "There are three of them in the diner. They've got five more eyes than they SHOULD.", "@Vleem"], ["cu_j_poles", "Take down all my posters", "Five poles. Years of work. I used the GOOD tape.", "cu_pole"]]
 const TAPES := ["\"The Brim: A History\", by me. Four hours", "Mom's answering machine, 1994 to now", "Zib opening a box. There's nothing in it"]
 
 
@@ -156,7 +156,7 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
 			await say("Norb", "Everything I've ever told anybody has to be NOT TRUE. By nine o'clock tomorrow.")
-			await say(AGENT, "I've waited eleven years to hear you say that.")
+			await say(AGENT, "I've waited my whole career to hear you say that.")
 			await say("Norb", "I'm not one of YOU.")
 			await say(AGENT, "No. You're better. You know where all of it IS.")
 			await say("Sheriff Buckley", "We could just tell the fella it's swamp gas.")
@@ -168,7 +168,7 @@ func _steps() -> Array:
 			g.loose(),
 		"on": {
 			"@Mom": func() -> void: await talk([["Mom", "There's egg, and there's ham. The ones with no crusts are for the government."]]),
-			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex VERITY? We get him on channel nine. Eleven years late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
+			"@Zib": func() -> void: await talk([["Zib", "He's really here? Rex VERITY? We get him on channel nine. It's all a bit late, but we get him."], ["Norb", "You can't meet him, Zib."], ["Zib", "No. I know. No. ...Is he tall?"]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I've closed the road. I put my four cones out."]]),
 			"@" + AGENT: func() -> void: await talk([[AGENT, "A good lie is beige, Norbert. Nobody's ever picked up a beige thing to see what's under it."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "IF I AM FOUND OUT, YOU MAY HAVE MY LAMPS."], ["Norb", "You're not going to be found out, Steve."], ["Regular Steve", "YOU MAY HAVE TWO NOW."]]),
@@ -232,7 +232,7 @@ func _steps() -> Array:
 					return
 				await talk([["Norb", "Nine screens. And I'm on all of them. My mouth's open on every ONE."], ["Norb", "There it is. \"THIR (CLEAN)\". He's put a little heart on it. That's CRAFTSMANSHIP."], ["Norb", "What do I leave behind? It's got to be something nobody could sit through."]])
 				var i := await pick("cu_tape", TAPES)
-				await talk([[null, "clunk"], ["Norb", ["Four hours. I never thought I'd use it as a WEAPON.", "Eleven hundred messages. All of them say \"it's only me\".", "He opens it. He says \"oh\". He closes it. It's forty minutes."][i]], ["Norb", "Done. Now I walk out of here like a man with nothing in his COAT."]])
+				await talk([[null, "clunk"], ["Norb", ["Four hours. I never thought I'd use it as a WEAPON.", "Nine hundred messages. All of them say \"it's only me\".", "He opens it. He says \"oh\". He closes it. It's forty minutes."][i]], ["Norb", "Done. Now I walk out of here like a man with nothing in his COAT."]])
 				g.lock()
 				g.guards.clear()
 				s.done("cu_swapped")
@@ -320,7 +320,7 @@ func _hide() -> void:
 		return
 	await talk([["Norb", "Forty feet of flying saucer. And it's on a YELLOW line."], ["Glorna", "I put my hazards on, dear."], ["Norb", "We can't move it. So we've got to make it into something ELSE. What's round, and big, and nobody'd ask about?"]])
 	var i := await pick("cu_ship", ["A water feature", "A bouncy castle", "The biggest hat in Ohio"])
-	await g.play(Mini.Timing.new({"title": "THE DISGUISE", "yes": "THAT'LL HOLD.", "no": "IT BEEPED.", "rounds": [[["Hose. Rocks. More rocks.", "Pump. Pump. PUMP.", "Felt. Eleven bedspreads of felt."][i], 0.2, 0.9], [["Turn the water on. Not THAT much.", "Tie it down before it takes off.", "The band. It's Mrs. Hendershot's curtains."][i], 0.16, 1.1], ["Turn the hazards off. It's the button that ISN'T \"launch\".", 0.12, 1.35]]}))
+	await g.play(Mini.Timing.new({"title": "THE DISGUISE", "yes": "THAT'LL HOLD.", "no": "IT BEEPED.", "rounds": [[["Hose. Rocks. More rocks.", "Pump. Pump. PUMP.", "Felt. Every bedspread in the MOTEL."][i], 0.2, 0.9], [["Turn the water on. Not THAT much.", "Tie it down before it takes off.", "The band. It's Mrs. Hendershot's curtains."][i], 0.16, 1.1], ["Turn the hazards off. It's the button that ISN'T \"launch\".", 0.12, 1.35]]}))
 	g.lock()
 	await g.ui.fade(1.0, 0.35)
 	G.flags["cu_j_ship"] = true
@@ -382,7 +382,7 @@ func _call() -> void:
 	await say(REX, "...I know I did.")
 	await say("Rex's Ma", "Greg's here. Do you want to talk to Greg?")
 	await say(REX, "Is he... has he said anything? About it?")
-	await say("Rex's Ma", "Not since he was eleven, hon. You know that.")
+	await say("Rex's Ma", "Not since he was eleven, hon. He holds up an envelope, Fridays. When he's out of stamps.")
 	await say(REX, "Tell him I'm still looking.")
 	await say("Rex's Ma", "He knows. Have you eaten?")
 	await say(REX, "There's celery.")
@@ -391,6 +391,7 @@ func _call() -> void:
 	await g.wait(0.9)
 	await say("Norb", "...")
 	await say("Norb", "Rocket sheets. He's got ROCKET sheets.")
+	await say("Norb", "And his brother goes through ENVELOPES. Every FRIDAY. That's... No. FOCUS.")
 	await say("Norb", "I came here to hate him. I had a LIST.")
 	g.hush()
 	g.norb.sneaking = false
