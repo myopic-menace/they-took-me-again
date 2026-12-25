@@ -225,7 +225,7 @@ const ALL := {
 		"then": ["Build him a friend.", "Let him go. Put him in the sun."],
 		"truth": ["It's Kiran. He left the FREEZER open.", "It's Gus. He's CONCRETE. He's a nice SCARECROW."],
 		"ends": [
-			[["Norb", "I hadn't got any snow. I used mashed potato. I used MOTHER'S mashed potato."], ["Norb", "They look good together. He's cold, and she's got butter in. The birds only like ONE of them."]],
+			[["Norb", "I didn't have any snow. I used mashed potato. I used MOTHER'S mashed potato."], ["Norb", "They look good together. He's cold, and she's got butter in. The birds only like ONE of them."]],
 			[["Norb", "I moved him into the sun. I held his stick. I said, \"It's all right. It's only WATER.\""], ["Norb", "He's a puddle. There's a carrot in it. I've put the carrot in my pocket. In case he wants it BACK."]],
 			[["Kiran", "I leaned on it, man. It was open all weekend. I came in, and there was WEATHER."], ["Norb", "So you built a MAN."], ["Kiran", "It was that, or tell my boss. I gave him a name tag. He's got a better one than me."], ["Norb", "They've plugged him in. He's Employee Of The MONTH."]],
 			[["Gus", "Birds weren't scared of the other one. They were scared FOR him."], ["Norb", "So you made one out of CEMENT."], ["Gus", "Smiles all year. Doesn't take a day off. The crows bring him things."], ["Norb", "He can't get him home. He's four hundred pounds. He's ours now. He's the only one of us who'll never LEAVE."]]],

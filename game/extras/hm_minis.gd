@@ -151,7 +151,7 @@ class Drums extends Mini:
 		if absf(off) <= window():
 			good += 1
 			next(["YES.", "THERE it is.", "My wrists were BORN for this.", "LOUDER.", "I'm the quiet one? YOU'RE the quiet one."][n % 5])
-		else: next(["Early. I'm KEEN.", "That was the stool.", "That was my KNEE."][n % 3])
+		else: next(["Early. I'm EAGER.", "That was the stool.", "That was my KNEE."][n % 3])
 
 	func _draw() -> void:
 		frame("SHH (REPRISE)", "%s: hit it when the ring lands" % Controls.key("use"))
@@ -279,7 +279,7 @@ class Pages extends Workshop.Paper:
 
 class Album extends Pages:
 	## Fifteen years of photos of a lady and her dog.
-	const P := [["2006", "Duchess. Eight weeks. She ate the ribbon."], ["2008", "BEST IN SHOW! She ate the ribbon."], ["2011", "My good old girl."], ["2011", "The park. We always go to the park."], ["2014", "At the lake. She wouldn't come out of the water."], ["2019", "Somebody ran off SO fast. She only wanted to say hello."], ["last week", "She likes this spot."]]
+	const P := [["2006", "Duchess. Eight weeks. She ate the ribbon."], ["2008", "BEST IN SHOW! She ate the ribbon."], ["2011", "My good old girl."], ["2011", "The park. We always go to the park."], ["2014", "At the lake. She wouldn't come out of the water."], ["2017", "Somebody ran off SO fast. She only wanted to say hello."], ["last week", "She likes this spot."]]
 
 	func count() -> int:
 		return P.size()

@@ -23,7 +23,7 @@ const CASES := [
 		"encore": {"mini": "turns:peck", "then": [["Norb", "\"MAN IN HAT. Five stars. Stood still. Had a cracker. Would sit on again.\""], ["Kiran", "...Sit ON?"], ["Norb", "It was only for a MINUTE."]]},
 		"truth": "The toughest critic in Pudding Falls is eight inches tall, and he walks with his neck. I've never worked so hard for anybody's approval. And it went UP.",
 		"end": "There was a stick on my windowsill this morning. One stick. I know what it's for. I've left it exactly where he PUT it.",
-		"post": ["CRITIC GIVES TOWN THREE STARS", "\"Too many windows,\" says secret account", "A mystery reviewer has praised the town's benches, its statue and its \"dropped items\". The mayor got full marks for never once running at him. The library has asked to be visited again, and has moved the window."]},
+		"post": ["CRITIC GIVES TOWN THREE STARS", "\"Too many windows,\" says secret account", "A mystery reviewer has praised the town's benches, its statue and its \"dropped items\". The mayor got full points for never once running at him. The library has asked to be visited again, and has moved the window."]},
 ]
 
 const FACTS := ["A pigeon can learn to tell one painter from another. They tested it. They gave it seeds when it was right. I've got some POSTERS I'd like looked at."]

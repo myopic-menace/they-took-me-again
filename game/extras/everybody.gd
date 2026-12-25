@@ -55,7 +55,7 @@ const SHIP := [
 ## What's been left on, and what he says when he turns it off. The last is how it goes on the form.
 const ON := {
 	"sprinkler": ["The sprinkler", "It's been on all night. The gnomes are up to their BELTS. ...Off. There.", "the sprinkler", "squeak"],
-	"mower": ["Steve's mower", "It's mowing by itself. It's done the lawn, and the drive, and some of the STREET. ...Whoa, boy. Whoa.", "a lawnmower. By the REINS", "clunk"],
+	"mower": ["Steve's mower", "It's mowing by itself. It's done the lawn, and the driveway, and some of the STREET. ...Whoa, boy. Whoa.", "a lawnmower. By the REINS", "clunk"],
 	"pump": ["Pump four", "Four hundred and eleven DOLLARS. It's been filling the same bucket since last night. ...Click.", "the gas", "clunk"],
 	"copcar": ["The cruiser's lights", "They've been going around all night, with nobody in them. It's the saddest DISCO in Ohio. ...Off.", "a police car", "beep"],
 	"jukebox": ["The jukebox", "Eleven hours of \"Achy Breaky Orbit\", to an empty room. Nobody should have to SING to that. ...Goodnight.", "a jukebox. I said goodnight to it", "tick"]}

@@ -24,7 +24,7 @@ const FILES := [
 		"a": ["pudding", 94.4, 35.6, 0, "An old photo, in a frame", "\"THE BIG SNOW.\" There's a snowman, with no nose. He's still smiling. There's small boots, going off up the road. And next to them there's HOOVES.", ["BOOTS", "SNOW"]],
 		"b": ["farm", 16.6, 14.6, 0, "A brass plate", "\"BUTTERCUP. BORN THE SECOND OF JANUARY. LIKED A CARROT.\" Somebody still POLISHES this.", ["BUTTERCUP", "CARROT", "BIRTHDAY"]],
 		"who": "Gus", "where": "Somebody walked a cow into town.",
-		"talk": [["Norb", "Gus. The Big Snow. There was a SNOWMAN."], ["Gus", "Yep."], ["Norb", "He had a NOSE."], ["Gus", "I was six. Walked her into town, so she could see it all white."], ["Gus", "It was her birthday. I hadn't got her anything."], ["Norb", "So you TOOK it."], ["Gus", "I asked him first. He didn't say no."]], "c": ["GUS", "SIX"],
+		"talk": [["Norb", "Gus. The Big Snow. There was a SNOWMAN."], ["Gus", "Yep."], ["Norb", "He had a NOSE."], ["Gus", "I was six. Walked her into town, so she could see it all white."], ["Gus", "It was her birthday. I hadn't gotten her anything."], ["Norb", "So you TOOK it."], ["Gus", "I asked him first. He didn't say no."]], "c": ["GUS", "SIX"],
 		"line": [0, " took the ", 1, " for ", 2, ", because it was her ", 3, ". He asked first."], "fill": ["GUS", "CARROT", "BUTTERCUP", "BIRTHDAY"],
 		"end": [["Norb", "He asked the SNOWMAN. That's the most polite crime in the history of the county."]]},
 	{"id": "frog", "ask": "WHO'S GOT THE FROG BOOK?", "note": "IT'S BEEN OUT ALL SUMMER. THE LIBRARY LADY WON'T TELL. SHE SAYS IT'S \"A BOY\".",

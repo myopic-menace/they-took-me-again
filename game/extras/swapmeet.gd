@@ -411,7 +411,7 @@ func _all(more: Dictionary, late := false) -> Dictionary:
 	var d := {}
 	for who: String in SELLERS: d["@" + who] = func() -> void:
 		if late: await talk([[who, "I'm packed up." if who != "Regular Steve" else "MY COMMERCE IS IN ITS BOX."]])
-		elif G.step_id == "sw_gate": await talk([["Norb", "I'll find out how it works first. I don't want to look KEEN."]])
+		elif G.step_id == "sw_gate": await talk([["Norb", "I'll find out how it works first. I don't want to look EAGER."]])
 		else: await stall(who)
 	for who: String in LOOKERS: d["@" + who] = func() -> void: await talk(LOOKERS[who][3])
 	d["@Merle"] = func() -> void: await merle()
