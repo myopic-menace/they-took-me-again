@@ -12,3 +12,5 @@ Case `dayoff`, steps `ao_*`, after chapter nine. A comedy, start to last line. F
 
 Fair clues: every notice is a compliment that couldn't find the word; the mark with round corners and the yellow wool on the bench; he wouldn't put the blue thing down at the diner; Melvin's form is yellow.
 Kept plants from chapter six: the lid, the cardigan, "on duty for eleven thousand years". Please leave those lines in.
+
+- It's a Wednesday. Thursday belongs to the mothers. Dad has a place at supper if he's home (`Verity.dad_home()`).

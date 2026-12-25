@@ -431,6 +431,19 @@ func tracks() -> void:
 	await frames(5)
 	check(not g.ui.second and not g.ui.case_box.visible and not Track.choice(), "in the middle of something, that's what he's on")
 	g.story.now.erase("no_cases")
+	# looking for the one thing in a room that's been moved: nothing points at it, and he's still on the case
+	var had: int = G.cases.get("loaf", 0)
+	var at := g.norb.position
+	G.cases["loaf"] = 2
+	Track.pick("loaf")
+	if G.place == "pudding":
+		g.norb.position = g.place.nearest_free(g.place.things["tupper"].at)
+		await frames(5)
+		check(g.ui.case_box.visible and g.ui.case_label.text.begins_with(Track.title("loaf")) and g.ui.target_case == null, "looking round a room, the corner still says what for, and nothing points at it")
+	else: check(false, "he's in town for that")
+	g.norb.position = at
+	G.cases["loaf"] = had
+	Track.pick(k)
 
 
 ## What he's found out is on the page of the case, and beside the names when it's time to say one. A wrong one puts a ring round a clue.

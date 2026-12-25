@@ -75,7 +75,7 @@ static func risen() -> int:
 static func close(s: Story, c: Dictionary, first: bool) -> void:
 	var o := {"c": c, "first": first, "points": pays(c.id) + (1 if first else 0), "loose": "LOOSE END"}
 	var ends := s.ends().size()
-	if s.ENDS.has(c.id) and G.did("party"): o.loose = "LOOSE END. I KNOW THIS ONE"
+	if Np.knew(c.end) != "": o.loose = "LOOSE END. I KNOW THIS ONE"
 	elif s.ENDS.has(c.id) and not G.cases.has("last") and ends > 1: o.loose = "LOOSE END. THAT'S %d, UP ON THE BOARD" % ends
 	var skill := Traits.level("detect")
 	Traits.learn("detect", 10.0, false)
@@ -155,6 +155,7 @@ class Card extends Mini:
 		y = _say(y, Kit.hand, c.truth, 23, INK, wide_ - 52, draws) + 10
 		y = _say(y, Kit.bold, "LOOSE END", 19, RED, wide_ - 52, draws)
 		y = _say(y, Kit.hand, c.end, 22, RED, wide_ - 52, draws) + 10
+		if Np.knew(c.end) != "": y = _say(y, Kit.hand, Np.knew(c.end), 24, GREEN, wide_ - 52, draws) + 10
 		if draws: draw_line(top() + Vector2(26, y), top() + Vector2(wide_ - 26, y), Color(INK, 0.25), 2.0)
 		y += 8
 		for s: String in got(): y = _say(y, Kit.bold, s, 21, GREEN, wide_ - 52, draws) + 2

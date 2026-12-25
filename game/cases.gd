@@ -276,11 +276,11 @@ const TOWN := [
 		"after": [["Mom", "Oh, it's only something to do with my hands."], ["Norb", "NINE MILLION, Mother."], ["Mom", "You get into a rhythm. It's like shelling peas."], ["Norb", "You told me video games would ROT my brain."], ["Mom", "Well, you weren't very good at them, honey. I didn't want you to get hurt."]],
 		"truth": "Mom's the greatest Gnome Invaders player in the county. Possibly in the world.", "end": "She's cashed in every one. Four million tickets. \"ONE MIRROR BALL. THIRTY FOUR PARTY HORNS. N.P.\""},
 
-	{"id": "solder", "from": 4, "title": "Where Dad Went", "lead": "Dad went out for solder in 1994. \"Back in five.\" I've searched the sky ever since. Should've checked the receipts.",
+	{"id": "solder", "from": 7, "title": "Where Dad Went", "lead": "Dad went out for solder in 1994. \"Back in five.\" I've searched the sky ever since. Should've checked the receipts.",
 		"stops": [
 			{"at": "workbench", "place": "basement", "hint": "Start at Dad's workbench. It's in the basement, by the washing machine.", "talk": [["Norb", "Dad's bench. Nobody's moved a thing. Half a radio. And a list."], ["Norb", "\"SOLDER. MILK. BACK IN FIVE. LOVE, W.\""], ["Norb", "This radio's got my name on it. He was fixing MY radio."]]},
 			{"at": "@Kiran", "hint": "Ask Kiran where you'd buy solder in 1994.", "talk": [["Norb", "Kiran. It's 1994. You need solder. Where do you go?"], ["Kiran", "Circuit Hut, man. At Pudding Plaza. Everybody did, till it shut."], ["Norb", "When did it shut?"], ["Kiran", "The sign says \"back in five minutes\". So... technically? It hasn't."], ["Kiran", "Here. Take a roll of the good stuff. On the house."]]},
-			{"at": "hutshutter", "place": "mall", "hint": "Circuit Hut, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "\"BACK IN 5 MINUTES.\" And a rope. And one man, at the front of the line."], ["Norb", "That's my hat. No, that's my hat's brother. And under it, that's... that's my chin."]]}],
+			{"at": "hutshutter", "place": "mall", "hint": "Circuit Hut, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "\"BACK IN 5 MINUTES.\" And a rope. And one man, at the front of the line."], ["Norb", "That's my hat. No, that's my hat's brother. And under it, that's... that's my chin."]], "cast": true}],
 		"at": "@Dad", "place": "mall", "hint": "Talk to the man waiting at Circuit Hut.", "talk": [["Dad", "There's a line, son."], ["Norb", "You're the only one IN it."], ["Dad", "Well. Somebody's got to be first."]],
 		"q": ["The aliens dropped you here", "You're in witness protection", "You've been in LINE since 1994"], "right": 2,
 		"wrong": ["Aliens? No. Nice fellas, though. They asked if I was being helped.", "Who from? The milk?", ""],
@@ -999,6 +999,7 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
+	if int(G.cases.get(id, 0)) > 0: return true # he's on it already, in a save from when it turned up sooner
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
@@ -1328,6 +1329,7 @@ class Files extends Mini:
 			if c.has("end"):
 				y = _para(y, Kit.bold, "LOOSE END", 19, red)
 				y = _para(y, Kit.hand, c.end, 21, red) + 6
+				if Np.knew(c.end) != "": y = _para(y, Kit.hand, Np.knew(c.end), 23, Color("3a6a3a")) + 6
 			y = Badges.draw(sheet, id, y)
 			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
 			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)

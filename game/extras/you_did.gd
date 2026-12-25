@@ -190,6 +190,7 @@ static func look(g: Game, dt: float) -> void:
 	for who: String in SAW.shot: if G.looked.has("shot_" + who) and not box().has("shot_" + who): saw("shot", who)
 	if g.busy > 0:
 		_for.clear()
+		_came(g)
 		return
 	var now := doing(g)
 	for k: String in _for.keys(): if not now.has(k): _for.erase(k)
@@ -198,6 +199,16 @@ static func look(g: Game, dt: float) -> void:
 		_for[k] = was + dt
 		if was < now[k] and _for[k] >= now[k]: note(g, k)
 		elif was >= now[k] and fmod(_for[k], 2.0) < dt: for who: String in witnesses(g): saw(k, who) # and whoever he comes to next
+
+
+## Whoever he stops to talk to wasn't run past. He was running to THEM.
+static func _came(g: Game) -> void:
+	for k: String in ["ran", "rode"]:
+		for who: String in SAW[k]:
+			var m: Array = box().get("%s_%s" % [k, who], [])
+			if m.is_empty() or G.seconds > float(m[0]) + 20.0 or box().has("said_%s_%s" % [k, who]): continue
+			var w: Variant = g.place.folk.get(who)
+			if is_instance_valid(w) and w.position.distance_to(g.norb.position) < 3.5: box().erase("%s_%s" % [k, who])
 
 
 ## He's been through somebody's things, out in the open. (Indoors there's somebody whose things they are: manners.gd.)
@@ -275,6 +286,12 @@ static func robot(g: Game) -> void:
 	g.norb.speed = 0.0
 	g.norb.sneaking = false
 	if due(who) != "": bad.call("he brought it up on the spot")
+	# if it was Steve he was running to, there's nothing to bring up
+	var seen: Array = box()["ran_" + who]
+	box()["ran_" + who] = [G.seconds, seen[1], seen[2]]
+	_came(g)
+	if box().has("ran_" + who): bad.call("Steve thinks he ran past, and he'd come to see him")
+	box()["ran_" + who] = seen
 	var t := G.seconds
 	G.seconds += LATER + 1.0
 	var n := 0
