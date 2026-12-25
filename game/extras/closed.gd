@@ -45,7 +45,7 @@ static func building(p: Place, id: String, r: Rect2i, o := {}) -> void:
 ## A door that's part of the wall. It faces south (dir 0) or east (dir 1), which is where it's seen from.
 ## name, says: what he says about it, one after the other. c: its color. t: a word or two on it. wide: 2 for a pair, or a shutter.
 ## style: "" for a door, "steel" for one with no handle, "shutter" for one that rolls up. bricked: it used to be a door.
-## verb: "Knock" if there might be anybody in, and then answer: what's said from behind it, if anything is.
+## verb: "Knock" if there might be anybody in, and then answer: what's said from behind it, if anything is. reply: and what he says to that.
 static func door(p: Place, id: String, x: int, z: int, dir: int, o := {}) -> Node3D:
 	var wide: float = o.get("wide", 1)
 	var at := Vector3(x + wide / 2.0, 0, z + 0.07) if dir == 0 else Vector3(x + 0.07, 0, z + wide / 2.0)
@@ -116,6 +116,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var t: Dictionary = g.place.things.get(id, {})
 	if not t.has("closed") or G.hero != "Norb": return false
+	if await Sides.door(s, id): return true # somebody was expecting him
 	var o: Dictionary = t.closed
 	var n := int(t.get("tried", 0))
 	t.tried = n + 1
@@ -125,6 +126,7 @@ static func use(s: Story, id: String) -> bool:
 			Sound.play("thud", -8.0, 1.5)
 			await g.wait(0.18 if i == 0 else 0.7)
 		if o.has("answer"): await g.say(o.get("who", VOICE), o.answer[n % o.answer.size()])
+		if o.has("reply"): await g.say("Norb", o.reply[n % o.reply.size()])
 		g.hush()
 		g.loose()
 	if o.get("verb", "") != "Knock" or not o.has("answer"): g.bark(_says(id, o, n))

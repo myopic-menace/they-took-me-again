@@ -248,7 +248,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var blue := Color("5a86a8")
 	m.soft(Vector3(0, 0.1, 0), Vector3(0.56, 0.18, 0.36), 0.06, blue)
 	for x: float in [-0.31, 0.31]: m.soft(Vector3(x, 0.15, 0), Vector3(0.12, 0.05, 0.18), 0.02, blue.darkened(0.12))
-	for i in 5: m.ball(Vector3(-0.2 + i * 0.1, 0.09, 0.178), Vector3(0.022, 0.03, 0.012), Color("f0e6cc"))
+	for i in 5: m.ball(Vector3(-0.2 + i * 0.1, 0.09, 0.178), Vector3(0.022, 0.03, 0.012), Color("f0e6cc"), 0, 0.0, 4, 6)
 	if int(o.get("foil", 0)):
 		m.soft(Vector3(0, 0.205, 0), Vector3(0.58, 0.05, 0.38), 0.02, Color("c4ccd2"), 0, 0.12)
 		for i in 4: m.box(Vector3(-0.2 + i * 0.13, 0.232, 0.05 - (i % 2) * 0.1), Vector3(0.09, 0.012, 0.02), Color("e2e8ec"), 0, 0.15)

@@ -30,7 +30,7 @@ const LIST := {
 	"goose": ["A concrete goose", ["It's a goose, in a raincoat. It's got a BONNET. That goose has more clothes than me.", "It's looking at me the way they all look at me. But this one's CONCRETE. So I've got the edge."]],
 	"vanes": ["Weather vanes", ["Four weather vanes. North, south, west, and one that just points at next door.", "They've all swung around to point at me. That's a coincidence. That's FOUR coincidences."]],
 	"bath": ["A bathtub", ["A bathtub, with roses in it. I've had baths like that. I've had WORSE.", "The faucet's still on it. I turned it. ...Nothing. I don't know what I thought would come out. Roses."]],
-	"cards": ["A card game", ["It's a giant wooden spool, with a card game on it. Somebody walked off holding four ACES. Or somebody walked off because of them.", "I looked at the other hand. It's four aces as well."]],
+	"cards": ["A card game", ["It's a giant cable spool, with a card game on it. Somebody walked off holding four ACES. Or somebody walked off because of them.", "I looked at the other hand. It's four aces as well."]],
 	"phone": ["A telephone, on a post", ["It's a telephone. In a FLOWERBED. It's not plugged into anything. ...I said hello anyway.", "I picked it up again. I just think somebody SHOULD."]],
 	"boots": ["A pile of leaves", ["There's two boots sticking out of it. ...They're empty. I checked. I said \"excuse me\" first.", "The boots have moved. No. I moved them. That was ME."]],
 	"trampoline": ["A trampoline", ["\"NO JUMPING.\" On a TRAMPOLINE. It's a test. I don't know what of.", "I put one foot on it. It said \"boing\". I've never felt so SEEN."]],
@@ -38,7 +38,7 @@ const LIST := {
 	"rocks": ["Painted rocks", ["Somebody's painted their whole family on rocks. \"MOM.\" \"DAD.\" \"KEVIN.\" \"OTHER KEVIN.\"", "There's a very small one, at the back. It's got a question mark on it. Congratulations to them."]],
 	"tie": ["A scarecrow, in a tie", ["It's a scarecrow, with a briefcase. The crows have got an APPOINTMENT.", "I looked in the briefcase. It's a sandwich. He's had a BITE of it."]],
 	"rocket": ["A rocket", ["\"MARS, OR SCHOOL.\" It's cardboard. It's got better seats than anything NASA'S got.", "There's a list taped inside. \"SANDWITCH. MAP. BLANKET. TELL MOM.\" Whoever it is, they've thought of everything."]],
-	"hose": ["A garden hose", ["Somebody's put EYES on it. On a hose. I went around it. I went around it quite WIDE.", "It's a hose. I KNOW it's a hose. It knows I know."]],
+	"hose": ["A garden hose", ["Somebody's put EYES on it. On a hose. I went around it. I went around it very WIDE.", "It's a hose. I KNOW it's a hose. It knows I know."]],
 }
 
 

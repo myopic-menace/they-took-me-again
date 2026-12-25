@@ -37,11 +37,11 @@ class Bar:
 	## Amos's got one story, and it's long. A piece of it at a time, one a night.
 	const TALE := [
 		[["Amos", "I was forty years on the ferry. Did I ever tell you about the ferry?"], ["Norb", "There isn't a FERRY."], ["Amos", "Not NOW there isn't."], ["Amos", "That's the story. Come back tomorrow. I'm slow, but I'm thorough."]],
-		[["Amos", "So. It went from this side of the falls to the other side. Eleven cents."], ["Norb", "ELEVEN?"], ["Amos", "Ten for you, and one for the goat."], ["Norb", "What GOAT?"], ["Amos", "...I'm getting ahead of myself."]],
+		[["Amos", "So. It went from this side of the falls to the other side. Thirteen cents."], ["Norb", "THIRTEEN?"], ["Amos", "Twelve for you, and one for the goat."], ["Norb", "What GOAT?"], ["Amos", "...I'm getting ahead of myself."]],
 		[["Amos", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it GOING?"], ["Amos", "I asked. It's a goat."], ["Norb", "And it came BACK?"], ["Amos", "Every night, on the six fifteen. Wearing a scarf."]],
 		[["Amos", "One day, no goat."], ["Norb", "..."], ["Amos", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And THEN?"], ["Amos", "And then it's late, son, and that's my glass."]],
 		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "I've got something in my EYE."], ["Amos", "So did I. I nearly hit the dock."]],
-		[["Norb", "What happened to the FERRY?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Eleven cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
+		[["Norb", "What happened to the FERRY?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Thirteen cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
 	const THEIRS := {"Amos": TALE}
 	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so DANGEROUS."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was EMOTION."], ["\"The usual\"", 2, "I haven't GOT a usual. She made me one anyway. It's got a cherry in it. I've got a USUAL."]]
 
@@ -265,7 +265,7 @@ class Fancy:
 		var g := s.g
 		match id:
 			"et_list": await _table(s)
-			"et_coats": g.bark(["Six coats, and no people. Either they're all in there, or they've been EATEN.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."].pick_random())
+			"et_coats": g.bark(["Six coats, and I've never seen six PEOPLE. Somebody's paying for those hooks.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."].pick_random())
 			"et_fmenu": g.bark(["\"A pea.\" \"Another pea, in memory of the first.\" \"Foam.\" ...Foam of WHAT?", "\"Chicken, considered.\" They didn't COOK it. They just thought about it."].pick_random())
 		return true
 
@@ -275,11 +275,11 @@ class Fancy:
 		if not b.has("fa_on"):
 			if await Eats.pick(g, ["Anton", "I could put monsieur on the list. It is long."], ["Go on the list"], "(He's got a tender at HOME)") < 0: return
 			b["fa_on"] = Eats.day()
-			await g.talk([["Anton", "It is done. Monsieur is number four hundred and eleven."], ["Norb", "How long's THAT?"], ["Anton", "Some of them are dead, monsieur. A few days."]])
+			await g.talk([["Anton", "It is done. Monsieur is number four hundred and fourteen."], ["Norb", "How long's THAT?"], ["Anton", "Some of them are dead, monsieur. A few days."]])
 			G.save()
 			return
 		if not his():
-			await g.talk([["Anton", ["Tomorrow, monsieur. I can hardly believe it myself.", "Monsieur is number thirty eight. There was a scandal.", "Monsieur is number one hundred and six. Somebody chose Italian.", "Monsieur is number four hundred and ten. It moves."][clampi(waits() - 1, 0, 3)]]])
+			await g.talk([["Anton", ["Tomorrow, monsieur. I can hardly believe it myself.", "Monsieur is number thirty eight. There was a scandal.", "Monsieur is number one hundred and six. Somebody chose Italian.", "Monsieur is number four hundred and thirteen. It moves."][clampi(waits() - 1, 0, 3)]]])
 			return
 		var first := Eats.num("fa_been") == 0
 		if await Eats.pick(g, ["Anton", "Monsieur's table is ready. It is $20." if first else "The usual table, monsieur? It is $20."], ["Have dinner: $20"], "(Twenty DOLLARS)") < 0 or await Eats.short(s, "fa", 20): return
@@ -362,11 +362,11 @@ class Doilies:
 		"quiet": "", "verbs": {"et_tea": "Have some tea", "et_doily": "Count the doilies", "et_gbook": "Read the guest book"}}
 	const HELLO := [["Mrs. Crimm", "Wipe your feet, dear."], ["Norb", "I DID."], ["Mrs. Crimm", "Now wipe the mat."], ["Norb", "..."], ["Mrs. Crimm", "There. Welcome to Doilies. I made them all myself."], ["Norb", "How MANY are there?"], ["Mrs. Crimm", "Do you know, nobody's ever got the same number twice."], ["Norb", "That's not possible. They're DOILIES."], ["Mrs. Crimm", "Count them, dear. I'll put the kettle on."]]
 	const TALK := [
-		[["Mrs. Crimm", "Mrs. Hendershot came for tea. She counted two hundred and eleven."], ["Norb", "She'd be RIGHT."], ["Mrs. Crimm", "Then she counted again, dear. She hasn't been back."]],
+		[["Mrs. Crimm", "Mrs. Hendershot came for tea. She counted two hundred and nine."], ["Norb", "She'd be RIGHT."], ["Mrs. Crimm", "Then she counted again, dear. She hasn't been back."]],
 		[["Norb", "What do you put UNDER a doily?"], ["Mrs. Crimm", "A table, dear. Or a smaller doily."]],
 		[["Mrs. Crimm", "Mr. Crimm used to say there were too many."], ["Norb", "What happened to MR. CRIMM?"], ["Mrs. Crimm", "He's in the garden, dear."], ["Norb", "..."], ["Mrs. Crimm", "He's doing the beans."]]]
 	const COUNTS := [214, 209, 214, 231, 198, 7]
-	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. There's one on my hat.", "%d. I counted out loud. I think they could HEAR me.", "%d. There's %d. There's only... they're standing BEHIND each other. I need to sit down. There's one on the CHAIR."]
+	const SAYS := ["%d. I did it with a finger on each one. That's the NUMBER.", "%d. There's five gone. Nobody's LEFT the room.", "%d. They're BACK. They've got doily written all over them.", "%d. I looked away for a SECOND. She's got a needle in that apron.", "%d. I did it with a pencil this time. She offered me a SHARPENER.", "%d. There's %d. There's only... they're standing BEHIND each other. I need to sit down. There's one on the CHAIR."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("et_tea", x + 6.6, z + 5.8, 0, {}, Eats.u("et_tea", "The tea table"))

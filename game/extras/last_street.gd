@@ -388,7 +388,7 @@ static func _bernard(s: Story) -> void:
 		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "WHERE is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
 		[["Norb", "How far IS the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which WAY?"], ["Bernard", "That's never been settled."]],
 		[["Norb", "What does it DO, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
-		[["Bernard", "The bulb's called Percival. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
+		[["Bernard", "The bulb's called Ignatius. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
 	if num("hat"): l = [
 		[["Bernard", "She's been standing up straighter, since."], ["Norb", "It's the BRIM. It does that."]],
 		[["Bernard", "Truck stopped last night. Fella got out. He took his own hat off."], ["Norb", "That's just MANNERS."]],

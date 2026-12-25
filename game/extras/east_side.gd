@@ -92,7 +92,7 @@ const MURMUR := [
 	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's FAMILY.\"", "It's split them right down the MIDDLE."],
 	["\"I only went out for the paper. I came back with nine of them.\"", "That's RECRUITMENT."],
 	["\"Don't mow by the fence. That's the front.\"", "And they say nobody respects a FENCE."],
-	["\"He looked at me.\" \"He's concrete, Roland.\" \"He LOOKED at me.\"", "I believe Roland."],
+	["\"He looked at me.\" \"He's concrete, Edwin.\" \"He LOOKED at me.\"", "I believe Edwin."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
 	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "That's how you know it's serious. You can see it from the BATH."],

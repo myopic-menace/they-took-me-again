@@ -36,9 +36,9 @@ const MORTIMER := [
 ## Behind each of the five big ones: [what he finds, the talk]
 const BEHIND := [
 	["the couch", [["Norb", "There's a COUCH in here."], ["Ivy", "Oh, THAT'S where I sat."], ["Norb", "When?"], ["Ivy", "It was a smaller room then. I mean, it was the same room."]]],
-	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's DIALING."], ["Ivy", "It does that. It rings the garden center."], ["Norb", "What does it SAY?"], ["Ivy", "It breathes. They know who it is."]]],
+	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's DIALING."], ["Ivy", "It does that. It calls the garden center."], ["Norb", "What does it SAY?"], ["Ivy", "It breathes. They know who it is."]]],
 	["the television", [["Norb", "It's a TV. It's ON. It's a gardening show."], ["Ivy", "They found the remote before I did."], ["Norb", "They're WATCHING it. They're leaning."], ["Ivy", "They like the one with the shears. It's a horror movie, to them."]]],
-	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Tuesday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT STAND."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
+	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who ARE you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a HAT RACK."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
 	["the back door", [["Norb", "It's a DOOR. You've got a back door."], ["Ivy", "I've got a back YARD?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell THEM. ...They heard. They all just turned around."]]]]
 const IVY := [
 	[["Ivy", "Mind the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me ONE. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
@@ -57,15 +57,15 @@ const CANDACE := [
 	[["Candace", "What would it take to get you into this home today?"], ["Norb", "I'm IN it."], ["Candace", "...You're good."]]]
 const CANDACE_AFTER := [
 	[["Candace", "I've put a real plant in. Look. It's DYING. It's wonderful."]],
-	[["Candace", "I had soup last night. At the table. In a bowl that wasn't glued down."], ["Norb", "How was it?"], ["Candace", "It moved."]],
+	[["Candace", "I had spaghetti last night. At the table. In a bowl that wasn't glued down."], ["Norb", "How was it?"], ["Candace", "It moved."]],
 	[["Candace", "I showed a couple around this morning. They said it felt lived in. I said, \"Thank you.\""]]]
 const REAL := ["fridge", "couch", "oven"] # the three things in it that aren't made of cardboard
 
 ## [the sound, how high it's played, what it looks like when he does it, what it is, two wrong ones]
 const NOISES := [
 	["rain", 1.0, "(SHHHHHHHHHHHHHHH)", "Rain", "Bacon", "An audience, a long way off", "It's bacon. On the radio, it's ALWAYS bacon. I've never recorded rain. I don't like to go out."],
-	["thunder", 1.0, "(BA-WOBBA-WOBBA)", "Thunder", "A cookie sheet", "Somebody upstairs", "A cookie sheet! My wife's. She wants it back. It's been thundering since 1974."],
-	["honk", 1.0, "(HONK)", "A goose", "An old car", "A very cross trumpet", "That one was a goose. That was an ACTUAL goose. He just turned up. He's got an agent now."],
+	["thunder", 1.0, "(BA-WOBBA-WOBBA)", "Thunder", "A cookie sheet", "Somebody upstairs", "A cookie sheet! My wife's. She wants it back. It's been thundering since March."],
+	["honk", 1.0, "(HONK)", "A bicycle horn", "An old car", "A very angry trumpet", "That's a horn. It's just a horn. Everything else in here is pretending, and that one gets to be ITSELF."],
 	["creak", 1.0, "(EEEEEEEERRRRK)", "A haunted house", "My knee", "A ship", "That's my knee. I've been haunted houses in four states."],
 	["pop", 0.7, "(POP)", "A cork", "A finger in a cheek", "A very small explosion", "Finger in the cheek. That's twenty two New Year's Eves, on the one cheek."],
 	["purr", 0.8, "(PRRRRRRRRRRR)", "A cat", "A motorboat", "Snoring", "It's a cat. Slowed down, he's a motorboat. Sped up, he's a sewing machine. He gets paid in tuna."],
@@ -80,14 +80,14 @@ const FOLEY := [
 	[["Norb", "What does QUIET sound like?"], ["Mr. Foley", "Ah. That's the hard one. You've got to put something in it. A clock. A dog, two streets away. Or nobody believes you."]]]
 
 const ARNIE := [
-	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Eleven thousand rubber bands. I started with the one off the newspaper."], ["Norb", "WHY?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I haven't got anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
+	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "WHY?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I haven't got anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
 	[["Norb", "Does it bounce?"], ["Arnie", "We don't KNOW. We only get to find out once."]],
 	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "That's not a dream. That's a DEMAND."]],
 	[["Norb", "How will you get it out of the house?"], ["Arnie", "Out?"], ["Norb", "It won't go through the door."], ["Arnie", "...I hadn't thought about OUT."]],
 	[["Arnie", "The fellow in Kansas has got twine. It's not the same. Twine just sits there. This wants to GO somewhere."]]]
 ## What's said when it gets to so many of his.
 const GROWN := {
-	1: [["Norb", "It's on. ...It feels like I'm PART of something."], ["Arnie", "You are. You're the eleven thousand and first."]],
+	1: [["Norb", "It's on. ...It feels like I'm PART of something."], ["Arnie", "You are. You're the nine thousand and first."]],
 	3: [["Arnie", "She's gone up a shoe size. Look at that."], ["Norb", "It hasn't GOT shoes."], ["Arnie", "Not that fit."]],
 	5: [["Arnie", "I had to move the lamp."], ["Norb", "You had to move the WALL."]],
 	7: [["Arnie", "The record people wrote back! The biggest one in the world's in Florida. It weighs nine thousand pounds."], ["Norb", "How far off are we?"], ["Arnie", "About nine thousand pounds."], ["Norb", "...That's only a number."]],
@@ -155,7 +155,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("bulb", 5.0, 2.0, 0, {"e": 1.4})
 			r.put("hs_in_soundbench", 4.4, 0.55, 0, {}, "bench", "The bench", "", {"reach": 1.5})
 			r.put("hs_in_light", 4.4, 0.07, 0)
-			r.put("bigshelf", 1.6, 0.4, 0, {}, "shelf", "His shelves", "They've all got labels. \"FOOTSTEPS (GUILTY).\" \"FOOTSTEPS (IN LOVE).\" \"SOUP.\"")
+			r.put("bigshelf", 1.6, 0.4, 0, {}, "shelf", "His shelves", "They've all got labels. \"FOOTSTEPS (GUILTY).\" \"FOOTSTEPS (IN LOVE).\" \"GRAVEL.\"")
 			r.put("curtain", 0.12, 2.6, 90, {"c": "4a3a5a"}, "", "", "", {"free": true})
 			r.put("crate", 6.7, 0.5, 0, {}, "crate", "A crate of shoes", "It's one shoe of EVERY kind. He's a whole crowd. He's a whole TOWN.")
 			r.put("couch", 9.3, 0.6, 0, {"c": "6a4a3a"}, "couch", "The couch", "I sat on it. It didn't make a noise. He looked very HURT.")
@@ -454,4 +454,4 @@ static func _band(s: Story) -> void:
 		HsHomes.done("ball")
 		G.cred += 1
 		g.ui.toast("The ball's name is Norb", "I've had a sandwich named after me. This is BIGGER.", UI.AMBER)
-	elif not GROWN.has(n): g.ui.toast("The ball", "%d rubber bands, and %d of them are mine." % [11000 + n, n], UI.DIM)
+	elif not GROWN.has(n): g.ui.toast("The ball", "%d rubber bands, and %d of them are mine." % [9000 + n, n], UI.DIM)

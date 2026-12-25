@@ -220,8 +220,9 @@ static func _where(id: String) -> String:
 	var q: Array = LIST[id]
 	if q[1] == "pudding":
 		if Rect2(8, 24, 12, 10).has_point(Vector2(q[3], q[4])): return "Upstairs, at home. Don't tell Mom."
-		return "%s, %s." % ["On Maple Street" if q[4] < 45 else "On Gravy Boulevard", "the west end" if q[3] < 40 else "somewhere in the middle" if q[3] < 80 else "the east end"]
-	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding, past the end of Maple Street.", "bk_woods": "In the woods. There's a gap in the trees, by the library.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.",
+		var street: Array = Streets.ROWS.values().reduce(func(a: Array, b: Array) -> Array: return b if absf(b[1] + 2.0 - q[4]) < absf(a[1] + 2.0 - q[4]) else a)
+		return "On %s, %s." % [street[0], "west of my house" if q[3] < 0 else "not far from my house" if q[3] < 40 else "over by the library" if q[3] < 80 else "over by Circuit Barn" if q[3] < 122 else "downtown" if q[3] < 300 else "right over on the east side"]
+	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding. The turn's just past Circuit Barn.", "bk_woods": "In the woods. There's a gap in the trees, by the library.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.",
 		"school": "At the high school. It's only open after dark.", "ws_stor": "In the storage units, across from the bowling.", "ws_cave": "Behind a waterfall.", "ws_meet": "Behind the beige door, at the mall."}[q[1]]
 
 
