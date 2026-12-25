@@ -77,6 +77,7 @@ func _ready() -> void:
 	await round_()
 	await door()
 	await street()
+	await party()
 	print("STROLL PASSED" if bad == 0 else "STROLL FAILED: %d" % bad)
 	Game.leave(0 if bad == 0 else 1)
 
@@ -152,3 +153,23 @@ func street() -> void:
 			seen += int(flat(c.p.position, g.norb.position) < 1.0)
 			through += int(flat(c.p.position, g.norb.position) < 0.35 and c.p.speed > 0.1)
 	check(seen > 0 and through < 20, "they go round him: %d steps close by, %d through him" % [seen, through])
+
+
+## Three friends who follow him about, and he keeps turning around.
+func party() -> void:
+	await jump("rs_forest")
+	var l: Array = Quest.PARTY.map(func(who: String) -> Variant: return g.place.folk.get(who))
+	check(not l.has(null), "they've all come")
+	if l.has(null): return
+	var worst := 0
+	var now_ := 0
+	for t in 600:
+		push(Vector3(1, 0, 0) if (t / 60) % 2 else Vector3(-1, 0, 0))
+		await frames(1)
+		if g.tied(): await read_on()
+		var close := false
+		for i in 3: for j in i: close = close or flat(l[i].position, l[j].position) < 0.35
+		now_ = now_ + 1 if close else 0
+		worst = maxi(worst, now_)
+	stick(Vector2.ZERO)
+	check(worst < 60, "nobody stands in anybody: %d steps at most" % worst)
