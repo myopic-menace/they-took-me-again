@@ -428,7 +428,7 @@ func _use(id: String) -> void:
 			if at_least("after"): await _travel("con", "door")
 			else: g.bark("\"CIVIC DOME.\" There's a line. It's a line for the LINE.")
 		"hatch":
-			if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0: await _travel("under", "ladder")
+			if _hatch_open(): await _travel("under", "ladder")
 			elif chapter() < 2: g.bark("There's a hatch. Under the laundry basket. It's locked, or I'm weak. Probably locked.")
 			else: g.bark("Something's knocking on it. From the OTHER side. That's a case. I need my FILES.")
 		"underup": await _travel("basement", "hatch")
@@ -861,9 +861,13 @@ func _got(k: String) -> void:
 
 ## Case talk: like any talk, but a line with nobody saying it is a sound.
 func _case_talk(lines: Array) -> void:
+	var from := Vector3.INF
 	g.lock()
 	for l: Array in lines:
 		if l.size() > 2 and l[2] is String and not OnTheDay.fits(l[2]): continue
+		if l[0] == null and (l[1] as String).begins_with("at:"):
+			from = await _look_in(l[1].substr(3), from)
+			continue
 		if l[0] == null:
 			g.hush()
 			Sound.play(l[1])
@@ -878,6 +882,25 @@ func _case_talk(lines: Array) -> void:
 		await say(l[0], l[1])
 	g.hush()
 	g.loose()
+
+
+## [null, "at:freezer"] in the middle of a case's talk: he goes and looks at it, so he's seen what he says he's seen.
+## [null, "at:"] brings him back to where he was.
+func _look_in(what: String, from: Vector3) -> Vector3:
+	var was := g.norb.position
+	var to := from
+	if what != "":
+		if not g.place.things.has(what): return from
+		to = g.place.nearest_free(g.place.things[what].at + Vector3(0, 0, 1.1))
+	if not to.is_finite(): return from
+	g.hush()
+	await g.ui.fade(1.0, 0.25)
+	g.norb.position = to
+	if what != "": g.face(g.norb, g.place.things[what].node)
+	g.place.enter(to)
+	g.stage.focus = to + Vector3(0, 0.8, 0)
+	await g.ui.fade(0.0, 0.3)
+	return was if what != "" else Vector3.INF
 
 
 ## How many of these it takes before he sees it. It's what he's found that counts, and not how many cases he's closed.
@@ -1045,7 +1068,7 @@ func verb(id: String) -> String:
 		"down", "zibdown": return "Go downstairs"
 		"pc": return "Use the computer"
 		"radio": return "Tune the radio" if OnAir.next("basement").is_empty() else "Go on the air"
-		"hatch": return "Go down the hatch" if G.did("case_knock") or int(G.cases.get("knock", 0)) > 0 else "Hatch"
+		"hatch": return "Go down the hatch" if _hatch_open() else "Hatch"
 		"underup": return "Climb up to the basement"
 		"bed": return "Go to bed"
 		"scope": return "Look at the sky"
@@ -1379,6 +1402,8 @@ func _news() -> String:
 
 func people(p: String) -> void:
 	var pl := g.place
+	var mom: Person = pl.folk.get("Mom")
+	var kept: Array = [mom.position, mom.rotation.y, mom.pose] if mom and is_instance_valid(mom) and mom.has_meta("stays") and not pl.filling else []
 	for n: String in pl.folk.keys():
 		pl.drop(n)
 	g.guards.clear()
@@ -1388,7 +1413,11 @@ func people(p: String) -> void:
 		"pudding":
 			Places.moms_car(pl)
 			if not now.get("mom_away", false):
-				pl.person("Mom", 18.6, 29.5, 180 if ch < 3 else 200, "stand")
+				var turn := 180.0 if ch < 3 else 200.0
+				mom = pl.person("Mom", 18.6, 29.5, turn, "stand")
+				var home := [mom.position, deg_to_rad(turn), "stand"]
+				if FirstGames.her_show(): FirstGames.stay(mom, Vector3(8.75, 0, 31.4), 80.0, "sit", home)
+				elif not kept.is_empty(): FirstGames.stay(mom, kept[0], rad_to_deg(kept[1]), kept[2], home) # she was in a scene a moment ago
 			pl.person("Mrs. Hendershot", 30.4, 32.0, 20)
 			pl.person("Sheriff Buckley", 79.6, 28.2, 0, "sit")
 			pl.person("Ms. Quill", 70.4, 32.3, 0)
@@ -1488,7 +1517,12 @@ func people(p: String) -> void:
 	if p == "dream":
 		Dreams.people(pl)
 	elif now.has("cast"):
+		var was := {}
+		for n: String in pl.folk: was[n] = pl.folk[n].position
 		now.cast.call()
+		if now.has("need"): # the story's put them there, so they don't wander off till it's done with them (astir.gd)
+			for n: String in pl.folk:
+				if not was.has(n) or was[n] != pl.folk[n].position: pl.folk[n].set_meta("cast", now.id)
 	var pl_doors := {"wait_door": "waiting_done", "exam_door": "", "cow_door": "", "records_door": "", "bridge_door": ""}
 	if p == "pudding" and at_least("lane13"):
 		pl.unlock("staffdoor")
@@ -1805,6 +1839,9 @@ func _one() -> Array:
 					look("tv")
 					return
 				await g.talk([["Mom", "Shh, hon. Dr. Lance is about to say who's behind it."], ["Norb", "Don't mind me, Mother. I'm just STANDING here. Near the remote."]])
+				g.lock()
+				await g.walk(g.norb, g.place.nearest_free(Vector3(9.4, 0, 30.2)), 2.4, 300.0) # it's on the arm of her chair
+				g.loose()
 				var s := await g.play(FirstGames.play("stories"))
 				G.looked["soap"] = true
 				await g.talk(([["Norb", "Two batteries. She never even BLINKED."]] if s > 0.7 else [["Mom", "If I miss Dr. Lance's operation, YOU'RE getting one."]] if s > 0.4 else [["Norb", "She GAVE them to me. That's worse. Now it's a FAVOR."]]) + [["Norb", "So who was it? Who's been paying for the operations?"], ["Mom", "Oh, I know who it is, hon. I've seen this one."], ["Norb", "WHO?"], ["Mom", "...It'd spoil it for you, sweetie."]])
@@ -1980,7 +2017,9 @@ func _mom_met() -> void:
 		await g.talk([["Mom", "Don't let me keep you, sweetie. You're WORKING."]])
 		return
 	G.looked["met_" + _errand] = true
-	await g.talk(ERRANDS.get(_errand, ERRANDS.duckpond)[1])
+	var l: Array = ERRANDS.get(_errand, ERRANDS.duckpond)[1]
+	if _errand == "stevebox" and "steve" not in G.clues: l = [["Norb", "MOTHER. Get away from there. He's written HUMAN on his MAILBOX."], ["Mom", "He's new, sweetie. I brought him a tuna bake."], ["Norb", "Who has to write it DOWN?"], ["Mom", "Somebody who'd like some company, hon."]] # he hasn't met him yet
+	await g.talk(l)
 
 
 ## The first one's never any good.
@@ -2102,7 +2141,7 @@ func _two() -> Array:
 			g.ui.fade(0.0, 0.5)
 			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], [func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], [func() -> void: g.cam_back()], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
+			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], [func() -> void: g.cam(Vector3(21.0, 0, 61.4), 7.0)], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], [func() -> void: g.cam_back()], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])
 			done("hired")}},
 
@@ -2121,7 +2160,7 @@ func _two() -> Array:
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([[func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
+			await g.talk([[func() -> void: g.cam(Vector3(21.0, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
 			var k: Person = g.place.folk.get("Kiran")
 			if k == null:
@@ -2156,7 +2195,7 @@ func _two() -> Array:
 			if "steve" in G.clues:
 				await _chat("Regular Steve")
 				return
-			await g.talk([["Regular Steve", "HELLO FELLOW BIPED. NICE DAY FOR LEGS."], ["Norb", "...Who are you?"], ["Regular Steve", "I AM REGULAR STEVE. I HAVE LIVED HERE SINCE BIRTH, WHICH I HAD."], ["Norb", "I've never seen you before."], ["Regular Steve", "THAT IS BECAUSE I AM SO REGULAR."], ["Regular Steve", "WOULD YOU LIKE TO COME IN AND SIT ON THE CEILING. CHAIR. THE CHAIR."], ["Norb", "I've got my eye on you, Steve."], ["Regular Steve", "THANK YOU. PLEASE RETURN IT WHEN YOU ARE DONE."]])
+			await g.talk([["Regular Steve", "HELLO FELLOW BIPED. NICE DAY FOR LEGS."], ["Norb", "...Who are you?"], ["Regular Steve", "I AM REGULAR STEVE. I HAVE LIVED HERE SINCE BIRTH, WHICH I HAD."], ["Norb", "I'd never seen you before this WEEK."], ["Regular Steve", "THAT IS BECAUSE I AM SO REGULAR."], ["Regular Steve", "WOULD YOU LIKE TO COME IN AND SIT ON THE CEILING. CHAIR. THE CHAIR."], ["Norb", "I've got my eye on you, Steve."], ["Regular Steve", "THANK YOU. PLEASE RETURN IT WHEN YOU ARE DONE."]])
 			g.clue("steve")},
 		"photo": func(id: String) -> void:
 			await _again(id)
@@ -2300,7 +2339,7 @@ func _lunch() -> void:
 
 func _brad_booth(pose := "sit") -> void:
 	_lunch()
-	var b := g.place.person("Brad", 18.6, 60.36, 0, pose)
+	var b := g.place.person("Brad", 21.0, 60.36, 0, pose)
 	if pose == "sit":
 		b.position.z = 60.5
 	b.turn(0.0, true)
@@ -2667,8 +2706,14 @@ func _four() -> Array:
 				if not G.looked.has("mail"):
 					await say("Norb", "And there's more. There's a whole STACK. ...And there's slippers on the path.")
 					g.hush()
+					var mom: Person = g.place.folk.get("Mom")
+					var home := [Vector3(18.6, 0, 29.5), deg_to_rad(200.0), "stand"]
+					if mom: FirstGames.stay(mom, g.place.nearest_free(Vector3(12.0, 0, 34.8)), 0.0, "stand", home) # at the front door
 					g.loose()
 					var sorted := await g.play(FirstGames.play("mail"))
+					if mom:
+						FirstGames.stay(mom, g.place.nearest_free(g.norb.position + Vector3(1.5, 0, -0.6)), 270.0, "stand", home) # and she's walked down
+						g.face(mom, g.norb)
 					g.lock()
 					G.looked["mail"] = true
 					await say("Mom", "Norbert! You're outside! ON PURPOSE!")
@@ -2833,6 +2878,10 @@ func _off_to(p: Person, by: Vector3, to: Vector3, late: float) -> void:
 		p.pose = "stand"
 		await g.walk(p, by, 2.4)
 	if is_instance_valid(p): await g.walk(p, to, 2.4, 0)
+
+
+## The knocking's what opens it. A save from before these waited for that may already have one of them going.
+static func _hatch_open() -> bool: return G.did("case_knock") or ["knock", "gator", "metro", "hoa", "lost"].any(func(id: String) -> bool: return int(G.cases.get(id, 0)) != 0)
 
 
 ## He's nearly lost her. She's noticed, which is more than he has.
@@ -3263,7 +3312,7 @@ func _signed() -> int:
 
 
 ## What comes over the loudspeaker as each one signs. The town's a little lighter every time.
-const REPOSSESSED := ["THANK YOU FOR HOLDING. YOU ARE NOW BEING HELD.", "IF YOU ARE FLOATING, PLEASE FLOAT TO THE LEFT.", "LAST CALL FOR PUDDING FALLS. PLEASE HAVE YOUR GRAVITY READY.", "THE DUCK POND HAS BEEN LOADED. THE DUCKS HAVE ASKED FOR A WINDOW."]
+const REPOSSESSED := ["THANK YOU FOR HOLDING. YOU ARE NOW BEING HELD.", "IF YOU ARE FLOATING, PLEASE FLOAT TO THE LEFT.", "LAST CALL FOR PUDDING FALLS. PLEASE HAVE YOUR GRAVITY READY.", "THE DUCK POND HAS BEEN LOADED. WE ARE STILL LOOKING FOR THE DUCKS."]
 
 
 func _sign(id: String) -> void:

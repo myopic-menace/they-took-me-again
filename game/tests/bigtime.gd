@@ -9,6 +9,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var at := Vector3(56, 0, 60)
 	p.enter(at)
+	p.tick(1.0 / 60, at) # the first one gets the buildings round him ready
 	var worst := 0; var sum := 0
 	for i in 200:
 		at.z -= 0.05
