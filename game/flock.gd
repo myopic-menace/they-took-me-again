@@ -108,6 +108,7 @@ static func pond(p: Place, open: bool) -> void:
 		var kept: Dictionary = p.get_meta("pond")
 		for t: Vector2i in kept: p.blocks[t].append_array(kept[t])
 		p.remove_meta("pond")
+	p._new.append(Rect2i(32, 43, 15, 11)) # it's asked only for where something's changed
 	p._mark_paths()
 
 
