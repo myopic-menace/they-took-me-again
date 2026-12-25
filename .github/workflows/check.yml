@@ -16,13 +16,13 @@ jobs:
         run: tools/package.sh
       - name: A robot plays its share
         run: SHARD=${{ matrix.shard }}/6 tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
-  hands: # three computers at once, so nobody waits half an hour
+  hands: # four computers at once, so nobody waits half an hour
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
@@ -115,7 +115,7 @@ jobs:
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/recast.tscn 2>&1 | tee recast.log
           grep -q "RECAST PASSED" recast.log && ! grep -q "SCRIPT ERROR" recast.log
       - name: Pressing anything at all in the small games
-        if: matrix.part == 3
+        if: matrix.part == 4
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 30 --path game res://tests/mash.tscn -- --part=$p > mash$p.log 2>&1 & done
           wait
@@ -129,19 +129,19 @@ jobs:
           grep -h "GOES\|FAIL\|SCRIPT ERROR" goes*.log
           [ "$(cat goes*.log | grep -c '^GOES OK$')" = 4 ] && ! grep -q "SCRIPT ERROR" goes*.log
       - name: Quitting halfway leaves nothing half done
-        if: matrix.part == 3
+        if: matrix.part == 4
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn 2>&1 | tee midsave.log
           grep -q "MIDSAVE PASSED" midsave.log && ! grep -q "SCRIPT ERROR" midsave.log
       - name: The Long Morning, and what there is of it in the main game
-        if: matrix.part == 3
+        if: matrix.part == 4
         run: |
           for a in "" --shift --street; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/morning.tscn -- --hard=0 $a > morning$a.log 2>&1 & done
           wait
           cat morning*.log | grep "MORNING\|MAIN\|SCRIPT ERROR"
           grep -q "^MORNING" morning.log && grep -q "MAIN PASSED" morning--shift.log && grep -q "MAIN PASSED" morning--street.log && ! grep -q "SCRIPT ERROR" morning*.log
       - name: Try the installer
-        if: matrix.part == 3
+        if: matrix.part == 4
         run: |
           export HOME=$(mktemp -d)
           bash release/install-basement-files.sh --native --no-steam "$PWD"/build/BasementFiles-*-Linux.zip
