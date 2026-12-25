@@ -11,7 +11,7 @@ const INFO := {"name": "Grommet & Daughter", "sign": "GROMMET & DAUGHTER", "wide
 	"verbs": {"sh_drawers": "Find things for people", "sh_paint": "Take a paint stick. They're FREE", "sh_pegs": "Look at the wall of tools", "sh_keys": "Look at the keys", "lr_pegs": "Straighten a tool that isn't there"}}
 const NAMES := {"Birdie": "8ab8e8"}
 const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "c8ccd4", "hair_style": "bun", "top": "3a5a8a", "pat": 16, "legs": "4a4a50", "apron": "b87838", "tall": 0.92}}
-const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things. I've got to see the drawers."], "c": "8ab8e8"}}
+const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things."], "c": "8ab8e8"}}
 const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I don't have any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
 const FACTS := ["A screw's just a ramp that's been wrapped around a nail. They don't put that on the BOX.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",
 	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us OFF.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are twelve hundred drawers in here. One of them's got a sandwich in it. She won't say WHICH."]]
@@ -199,6 +199,7 @@ class Drawers extends ShJob:
 	func _draw() -> void:
 		if clues.is_empty(): return
 		frame("THE WALL OF DRAWERS: %d of %d" % [mini(n + 1, many()), many()], "%s: this one! [%s]: what ELSE is it like? %s: stop" % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(20, 58), Vector2(480, 430)), Color("5a4030"))
 		for i in 16:

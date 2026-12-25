@@ -18,10 +18,10 @@ const AT := [-13.0, 43.0]
 
 const WHO := {
 	"Roberta": {"id": "hall", "where": "City Hall", "form": "Form 12-B", "word": "STAND", "print": "\"Form 12-B. For any stand. That is, anything that folks stand at.\"",
-		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you SIGN it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's WRONG with it?"], ["Roberta", "That's what they'd be clearing."]],
+		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you sign it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's wrong with it?"], ["Roberta", "That's what they'd be clearing."]],
 		"can": ["Make the table shorter", "Put out a CHAIR", "Move it next door"], "right": 1,
 		"no": ["Then they'd stoop, hon. Stooping's still standing. It's just sadder.", "", "Then next door needs a permit. And they've only just painted."],
-		"yes": [["Norb", "What if there's a CHAIR?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be SITTING."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},
+		"yes": [["Norb", "What if there's a chair?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be SITTING."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},
 	"Nurse Ginny": {"id": "hosp", "where": "The hospital", "form": "Form H", "word": "SOLD", "print": "\"Form H. For any food or drink that is sold.\"",
 		"ask": [["Norb", "I need you to clear some lemonade."], ["Nurse Ginny", "Is it in any pain?"], ["Norb", "It's for a PERMIT."], ["Nurse Ginny", "Oh. Form H. Any food or drink that's sold. I'd be happy to. Where does it live?"], ["Norb", "On a corner."], ["Nurse Ginny", "I can't clear a corner. It'd need a stop number. That's Virgil, over at the bus station."]],
 		"can": ["Boil it first", "Write it a PRESCRIPTION", "It's free. There's a JAR."], "right": 2,
@@ -41,9 +41,9 @@ const TOLD := [
 	[[KID, "Yellow's the hard part!"], ["Norb", "It SHOWS."]],
 ]
 const CUPS := [
-	[[KID, "Sit down! It's free! There's a jar!"], ["Norb", "What's the jar FOR?"], [KID, "You have to look at it and feel bad."], ["Norb", "...It's very effective."]],
+	[[KID, "Sit down! It's free! There's a jar!"], ["Norb", "What's the jar for?"], [KID, "You have to look at it and feel bad."], ["Norb", "...It's very effective."]],
 	[["Norb", "It's got a lemon in it today."], [KID, "It's the same lemon. I'm getting good at it."]],
-	[[KID, "The bus man was here. He sat for an hour. He said it was the best hour of his career."], ["Norb", "Did he PAY?"], [KID, "He looked at the jar for a long time."]],
+	[[KID, "The bus man was here. He sat for an hour. He said it was the best hour of his career."], ["Norb", "Did he pay?"], [KID, "He looked at the jar for a long time."]],
 	[[KID, "A nurse came! She said it was \"not actively harmful\"!"], ["Norb", "Get that in WRITING. Put it on the sign."]],
 	[[KID, "The lady from City Hall had two. She said she'd never been outside at lunch."], ["Norb", "In THIRTY-ONE years?"], [KID, "She stayed till the street lights came on."]],
 ]
@@ -158,7 +158,7 @@ static func _open(s: Story) -> void:
 	Sides.put(SIDE.id, Sides.ON)
 	g.ui.fade(0.0, 0.7)
 	await g.wait(0.8)
-	await g.talk([["Norb", "Is there LEMON in this?"], [KID, "There's A lemon. I showed it the water."], [KID, "Is it good?"]])
+	await g.talk([["Norb", "Is there lemon in this?"], [KID, "There's A lemon. I showed it the water."], [KID, "Is it good?"]])
 	g.lock()
 	var i := await g.ask(TELL)
 	g.hush()
@@ -290,7 +290,7 @@ class Moving extends Mini:
 	func _draw() -> void:
 		frame("NOBODY'S WAITING", "Left, up, right, down: keep them walking. Two standing still is a bus stop")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("86ac68"))
+		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Sides.ground(Color("86ac68")))
 		draw_rect(Rect2(a + Vector2(24, 150), Vector2(832, 176)), Color("b8b4a8"))
 		for i in 7: draw_line(a + Vector2(24 + i * 138, 150), a + Vector2(24 + i * 138, 326), Color(0, 0, 0, 0.09), 3)
 		var c := a + Vector2(440, 236) # the table, from above, and somebody behind it

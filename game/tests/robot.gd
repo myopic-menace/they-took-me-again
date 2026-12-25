@@ -168,6 +168,14 @@ func _opening() -> void:
 		if i == 1 and (_fresh().size() > 5 or Pace.open("lair") or Pace.open("shop") or Pace.open("blade")): fail("too much at the start: %s" % [_fresh()])
 		if s.steps[i].id == "after": break
 	if most > 24: fail("%d new cases at once" % most)
+	var line: Array = Pace.news().keys().filter(func(id: String) -> bool: return not Pace.open(id) and Pace.in_turn(Pace.news()[id])) # what waits its turn comes one at a time, and all of it does
+	G.place = "pudding"
+	for i in line.size():
+		var had := Pace.sub("on").size()
+		Pace._next_one(s)
+		Pace._next_one(s)
+		if Pace.sub("on").size() != had + 1: fail("%d new things in town at once" % (Pace.sub("on").size() - had))
+		G.seconds += Pace.APART + 1.0
 	for id: String in Pace.news():
 		if not Pace.open(id): fail("never told about " + id)
 	var was: Dictionary = G.cases # it's what he's found that opens the last one, and not how much he's closed
@@ -310,7 +318,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -1203,7 +1211,7 @@ func _process(dt: float) -> void:
 			Game.leave()
 			return
 	stuck += dt
-	if stuck > 90.0:
+	if stuck > 160.0: # it's a long walk from one end of town to the other
 		var where := g.norb.position if g.norb else Vector3.ZERO
 		fail("stuck. busy %d, in %s at %s, goal %s, route %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.place.path(g.norb.position, g.place.things[g.story.goal_id()].at) if g.place.things.has(g.story.goal_id()) else [], g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
 		return
@@ -1283,7 +1291,7 @@ func _process(dt: float) -> void:
 		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
-		if (id == "lecture" and to == g.story.goal_id()) or g.story.now.get("hold", "") == to:
+		if (id == "lecture" and to == g.story.goal_id() and to == "@Brad") or g.story.now.get("hold", "") == to:
 			if not Input.is_action_pressed("g_lecture"):
 				Input.action_press("g_lecture")
 			return

@@ -335,7 +335,7 @@ func _line(flag: String, l: Array) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "bd_muster", "aside": true, "no_cases": true, "place": REALM, "spot": "gate", "turn": 180.0, "hour": 10.0, "title": ["UPPER FIELD, SATURDAY. YEAR ELEVEN OF THE WAR.", "The Realm"], "goal": "Sign in", "sub": "There's a lady with a clipboard and a cone. She's got the look of a REGISTRAR.", "goals": [["bd_card", "Sign in", "There's a lady with a clipboard and a cone. She's got the look of a REGISTRAR.", "@Lady Maureen"]] + JOB, "need": ["bd_card", "bd_l1", "bd_l2", "bd_l3"], "at": func() -> String: return _after([["bd_card", "", "", "@Lady Maureen"]] + JOB),
+	{"id": "bd_muster", "aside": true, "no_cases": true, "place": REALM, "spot": "gate", "turn": 180.0, "hour": 10.0, "title": ["UPPER FIELD, SATURDAY. YEAR ELEVEN OF THE WAR.", "The Realm"], "goal": "Sign in", "sub": "There's a lady with a clipboard and a cone.", "goals": [["bd_card", "Sign in", "There's a lady with a clipboard and a cone.", "@Lady Maureen"]] + JOB, "need": ["bd_card", "bd_l1", "bd_l2", "bd_l3"], "at": func() -> String: return _after([["bd_card", "", "", "@Lady Maureen"]] + JOB),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
 			await talk([["Kiran", "So that's the castle. Don't lean on it."], ["Norb", "It's MAGNIFICENT."], ["Kiran", "It's pallets."]]),
@@ -663,7 +663,7 @@ class Joust extends Mini:
 			Sound.play("boom" if k == 3 else "thud" if k > 0 else "whoosh")
 
 	func _draw() -> void:
-		frame("THE LISTS", "Up and down: keep the tip on the shield. Hold %s to brace: they hit softer, but it's heavier to move." % Controls.key("use"))
+		frame("THE LISTS", "Up and down: keep the tip on the shield. Hold %s to brace." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 230)), Color("a8c8d8")); draw_rect(Rect2(a + Vector2(2, 288), Vector2(876, 190)), Color("7a8a4a"))
 		for i in 14: ConGames.body(self, a + Vector2(24 + fposmod(i * 59.0 - x * 240.0, 832.0), 306), 0.42, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8"][i % 4]), Color("d8a888"), Color("5a4030"))
@@ -750,7 +750,7 @@ class Soup extends Mini:
 		if randf() < 0.5: drops.append([Vector2(signf(tilt) * 40, -170), Vector2(signf(tilt) * randf_range(40, 130), -120)])
 
 	func _draw() -> void:
-		frame("SOUP", "Left and right: keep it LEVEL. %s to hurry. Lean into it when something's coming." % Controls.key("run"))
+		frame("SOUP", "Left and right: keep it LEVEL. %s to hurry." % Controls.key("run"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 240)), Color("a8c8d8")); draw_rect(Rect2(a + Vector2(2, 298), Vector2(876, 180)), Color("7a8a4a"))
 		draw_rect(Rect2(a + Vector2(740 - far * 260, 170), Vector2(110, 130)), Color("a8a49c")) # the castle, coming up

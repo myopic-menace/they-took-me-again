@@ -112,6 +112,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"notice":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 1.55, 0.02), v(o.get("w", 0.9), o.get("h", 0.75), 0.03), col if has else Color("e4dff0"))
+			if o.has("post"): # there's no wall there
+				for x: float in [-0.36, 0.36]: m.box(v(x * o.get("w", 0.9), 0.8, -0.03), v(0.07, 1.6, 0.07), Props.WOOD)
 			m.say(v(0, 1.55, 0.045), v(0, 0, 0), tag, o.get("px", 0.1), Color(o.get("tc", "3a3050")), o.get("f", "bold"))
 		"forcefield":
 			m.size = v(o.get("w", 1.0), 2.2, 0.12)

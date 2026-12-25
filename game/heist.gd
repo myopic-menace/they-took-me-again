@@ -135,7 +135,7 @@ func steps() -> Array:
 		"on": {
 			"@Ms. Quill": func() -> void: await _hired("Ms. Quill", [["Norb", "You're the BRAIN. I need blueprints. Guard rotations. Every way in and out."], ["Ms. Quill", "I've got the leaflet."], ["Norb", "Where did you get that?"], ["Ms. Quill", "The front desk. It's got a map on it. There's a word search."], ["Norb", "She's ALREADY been inside. She's TERRIFYING."]]),
 			"@Dot": func() -> void: await _hired("Dot", [["Norb", "You're the wheels. You keep the engine running. When I come out, we GO."], ["Dot", "I'm not leaving it running. That's four dollars an hour."], ["Norb", "What do you drive?"], ["Dot", "A tow truck."], ["Norb", "How fast does it go?"], ["Dot", "Depends what's on the back."]]),
-			"@Gus": func() -> void: await _hired("Gus", [["Norb", "Gus. You're the MUSCLE."], ["Gus", "I've got a bad shoulder."], ["Norb", "Then you're the DISTRACTION."], ["Gus", "I could bring a cow."], ["Norb", "..."], ["Norb", "What would the cow DO?"], ["Gus", "Same as she always does."], ["Norb", "It's PERFECT. They'll never see it coming. It'll be right THERE."]]),
+			"@Gus": func() -> void: await _hired("Gus", [["Norb", "Gus. You're the MUSCLE."], ["Gus", "I've got a bad shoulder."], ["Norb", "Then you're the DISTRACTION."], ["Gus", "I could bring a cow."], ["Norb", "...What would the cow do?"], ["Gus", "Same as she always does."], ["Norb", "It's PERFECT. They'll never see it coming. It'll be right THERE."]]),
 			"fj_model": func() -> void:
 				if G.did("fj_planned"): return
 				for q: String in CREW:
@@ -149,7 +149,7 @@ func steps() -> Array:
 						Sound.play("steps")
 						await g.wait(0.6)
 						g.face(g.norb, m)],
-					["Mom", "I made some sandwiches, for the burglary."], ["Norb", "MOTHER! Who TOLD you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We don't have TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
+					["Mom", "I made some sandwiches, for the burglary."], ["Norb", "Mother! Who told you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We don't have TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
 				s.done("fj_planned")},
 		"after": func() -> void:
 			await g.ui.fade(1.0, 0.4)
@@ -195,7 +195,7 @@ func steps() -> Array:
 			g.loose()
 			s.now["sub"] = "It's in the guards' office, past the Hall of Hats. Stay out of the yellow. {sneak} to sneak.",
 		"on": {"@Late Visitor": _visitor, "fj_key": func() -> void:
-				await talk([["Norb", "The key. On a hook. Under a sign that says \"KEY\". They're not even PRETENDING."], ["Norb", "And there's a log book. \"11:30. Man on roof. Said hello. No reply. Put kettle on.\""], ["Norb", "...Who ELSE is robbing this place TONIGHT?"]])
+				await talk([["Norb", "The key. On a hook. Under a sign that says \"KEY\". They're not even PRETENDING."], ["Norb", "And there's a log book. \"11:30. Man on roof. Said hello. No reply. Put kettle on.\""], ["Norb", "...Who else is robbing this place tonight?"]])
 				Sound.play("key")
 				g.place.unlock("fj_d5")
 				s.done("fj_keyed")}},
@@ -207,11 +207,11 @@ func steps() -> Array:
 		"caught": _caught,
 		"tick": _beams,
 		"on": {"@Late Visitor": _visitor, "fj_d6x": func() -> void:
-				await talk([["Norb", "I did it. I'm through. I went through five LASERS. And I only touched... most of them."], ["Norb", "There's a plaque. \"TRIP HAZARD, 1974. RED WOOL, ON A MOTOR. A GIFT FROM THE KNITTING CIRCLE.\""], ["Norb", "..."], ["Norb", "It could have been LASERS."]])
+				await talk([["Norb", "I did it. I'm through. I went through five LASERS. And I only touched... most of them."], ["Norb", "There's a plaque. \"TRIP HAZARD, 1974. RED WOOL, ON A MOTOR. A GIFT FROM THE KNITTING CIRCLE.\""], ["Norb", "It could have been LASERS."]])
 				g.place.unlock("fj_d6")
 				s.done("fj_past")}},
 
-	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
+	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
 		"cast": folk,
 		"on": {"fj_safe": func() -> void:
 				if not G.did("fj_open"):
@@ -246,7 +246,7 @@ func steps() -> Array:
 
 
 func _visitor() -> void:
-	await talk([["Late Visitor", "The scones are very good."], ["Norb", "Who ARE you? How did you get in?"], ["Late Visitor", "Through the door?"], ["Norb", "..."], ["Norb", "There's ANOTHER crew. And they've stopped for SCONES. They're so much better than us."]])
+	await talk([["Late Visitor", "The scones are very good."], ["Norb", "Who are you? How did you get in?"], ["Late Visitor", "Through the door?"], ["Norb", "...There's ANOTHER crew. And they've stopped for SCONES. They're so much better than us."]])
 
 
 ## Five red lines, going up and down a corridor. He's quick, for his shape.
@@ -311,7 +311,7 @@ func _label() -> void:
 	Sound.play("door")
 	await g.wait(0.4)
 	await say("Mom", "There you are! I brought your jacket.")
-	await say("Norb", "How did you get IN here? Did you come through the SKYLIGHT?")
+	await say("Norb", "How did you get in here? Did you come through the skylight?")
 	await say("Mom", "I've got a key, hon. I do Tuesdays. I was TRYING to tell you.")
 	await say("Norb", "...")
 	g.face(m, g.norb)
@@ -474,7 +474,7 @@ class Safe extends Mini:
 			Sound.play("bad", -8.0)
 
 	func _draw() -> void:
-		frame("THE VAULT", "Left and right to turn. %s when the click's as loud as it gets." % Controls.key("use"))
+		frame("THE VAULT", "Left and right to turn. %s when the click's loudest." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("5a6470"))
 		for i in 6:

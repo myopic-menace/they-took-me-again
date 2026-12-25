@@ -6,16 +6,16 @@ extends RefCounted
 const READ := 8.0 # seconds the small print stays, when one turns up
 ## id: [what it does, what clears it]. Short: it has to fit in the corner, too.
 const WHAT := {
-	"fizz": ["At zero he can't run.", "A soda or a snack fills it."],
-	"dry": ["Have a soda, a snack or a rest.", ""],
+	"fizz": ["Soon he can't run.", "Eat or drink something."],
+	"dry": ["Eat, drink or take a break.", ""],
 	"sun": ["Running uses more fizz.", "Go indoors."],
-	"damp": ["Cooler: running uses less fizz.", "Dries off out of the rain."],
-	"nerve": ["Slower at explaining people to sleep.", "Rest in the basement, or eat."],
-	"probed": ["Light gravity: he's a bit quicker.", "Ends at home."],
-	"pants": ["They stare: people tire him out faster.", "They come off later."],
-	"beige": ["Guards ignore him till he runs, sneaks or explains.", "It comes off later."],
-	"foil": ["People tire him out less.", "Comes off with the hat."],
-	"cow": ["Guards notice him from less far.", "It comes off later."],
+	"damp": ["Running uses less fizz.", "Dries off indoors."],
+	"nerve": ["Explaining is slower.", "Rest at home, or eat."],
+	"probed": ["Light gravity: he's a bit quicker.", ""],
+	"pants": ["They stare. People tire him out faster.", ""],
+	"beige": ["Just walk, and guards ignore him.", ""],
+	"foil": ["People tire him out less.", ""],
+	"cow": ["Guards have to be closer to notice him.", ""],
 }
 
 
@@ -45,19 +45,19 @@ const DAILY := [["fizz", "Low on fizz", "6fbf5f", "F"], ["sun", "Sun exposure", 
 static var _for := {} # how long each one's been up
 
 
-static func small(id: String) -> String:
+static func small(id: String, between := " ") -> String:
 	if id == "snack":
 		var left := maxi(1, ceili((float(Snacks.box().get("until", 0.0)) - G.seconds) / 60.0))
 		var q := Snacks.find(str(Snacks.box().get("on", "")))
 		return "%s. Side effect: %s. %d min left." % [Snacks.POWERS[q[6]], Snacks.SIDES[q[7]], left]
-	return " ".join(PackedStringArray(WHAT[id])).strip_edges()
+	return between.join(PackedStringArray(WHAT[id])).strip_edges()
 
 
 ## What he's got just now: [id, name, colour, glyph].
 static func now(g: Game) -> Array:
 	var l: Array = []
 	if G.fizz <= 0.05: l.append(["dry", "Out of fizz: can't run", "6fbf5f", "F"])
-	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Dangerously hydrated", "6fbf5f", "F"])
+	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Nearly out of fizz", "6fbf5f", "F"])
 	if on("sun"): l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
 	if on("damp"): l.append(["damp", "Damp" if g._damp < 0.6 else ("Moist" if g._damp < 0.95 else "Soggy, below the hat"), "6a9ad8", "W"])
 	if on("nerve"): l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])
@@ -82,7 +82,7 @@ static func corner(g: Game, dt: float) -> Array:
 		_for[id] = was + dt
 		if was < READ and _for[id] >= READ: Hints.used("mood_" + id)
 		var new: bool = was < READ and not Hints.knows("mood_" + id)
-		m.append(small(id) if new or Settings.hints == 1 or Settings.hints == 0 and Hints.helping() else "")
+		m.append(small(id, "\n") if new or Settings.hints == 1 or Settings.hints == 0 and Hints.helping() else "")
 	return l
 
 
@@ -120,5 +120,5 @@ class Page extends Mini:
 			draw_rect(Rect2(at, Vector2(38, 38)), c.darkened(0.45) if not off else Color("1b1e20"))
 			draw_rect(Rect2(at, Vector2(38, 38)), c, false, 2)
 			middle(at + Vector2(19, 27), m[3], 24, UI.TEXT if not off else UI.DIM, Kit.bold)
-			text(at + Vector2(54, 16), m[1] + ("" if not off else " (not just now)"), 21, UI.TEXT if not off else UI.DIM, Kit.bold)
+			text(at + Vector2(54, 16), m[1], 21, UI.TEXT if not off else UI.DIM, Kit.bold)
 			text(at + Vector2(54, 39), Moods.small(m[0]), 19, Color("d2d8cf") if not off else UI.DIM)

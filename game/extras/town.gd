@@ -78,7 +78,7 @@ static func hello(s: Story, who: String) -> bool:
 	if n == 0:
 		box()[a.id + "_a"] = i
 		await s._case_talk(a.then[i])
-		g.ui.toast(a.title, "They're going to DO it. Go and look. It's going to be there for good.", UI.AMBER)
+		g.ui.toast(a.title, "They're going to DO it. Go and look.", UI.AMBER)
 	else:
 		box()[a.id + "_b"] = i + 1
 		await s._case_talk([["Norb", "It's not a MISTAKE. It's early."], [who, {"Brad": "Respect, bro.", "Mrs. Hendershot": "I'll write that down, dear.", "Wanda": "Well, you're consistent, hon.", "Ms. Quill": "I'll make a note of that. In ink.", "Sheriff Buckley": "I'll need that in writing. ...You've brought it in writing.", "Dot": "Fair."}[who]]] if i == 0 else [["Norb", "It can stay. But I'll put a CARD on it."], [who, {"Brad": "That's big of you, bro. For real.", "Mrs. Hendershot": "That's all anybody wants, Norbert. A card.", "Wanda": "Oh, sugar. Now I feel bad for it.", "Ms. Quill": "Two words will do, Mr. Plunkett. TWO.", "Sheriff Buckley": "I've never seen you do that before. Are you all right?", "Dot": "Huh. Didn't know you had one of those."}[who]]])

@@ -11,17 +11,17 @@ const INFO := {"name": "Petal To The Metal", "sign": "PETAL TO THE METAL", "wide
 	"verbs": {"sh_vases": "Say it with flowers", "sh_bunch": "Buy a bunch for somebody", "sh_trap": "Look at the one with teeth", "sh_mufflers": "Look at the mufflers", "lr_trap": "Feed Carol"}}
 const NAMES := {"Gunnar": "a8e8a0"}
 const LOOKS := {"Gunnar": {"skin": "e0a888", "hair": "d8c080", "hair_style": "short", "beard": "full", "top": "4a5a6a", "legs": "3a3a40", "apron": "6ab07a", "belly": 0.4, "tall": 1.12}}
-const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a CODE. They've been selling it over the COUNTER."], "c": "a8e8a0"}}
+const NEWS := {"sh_fl": {"when": ["card", 10], "in": "pudding", "thing": "sh_fl_door", "say": ["Flowers. And mufflers", "Petal To The Metal. Every flower means something. It's a CODE."], "c": "a8e8a0"}}
 const MEDALS := {"sh_bunches": ["In Bloom", "Eight people. Eight bunches. The whole TOWN smells like I meant it.", "Give flowers to eight people in town."]}
 const FACTS := ["A sunflower's about a thousand little flowers in a trench coat.", "People used to send whole letters in flowers. One wrong petal, and you were at WAR.", "Tulips keep growing after they're cut. I find that very ENCOURAGING.",
 	["@Gunnar", "He talks to the flowers in the morning, and the mufflers in the afternoon. The mufflers are better listeners. That's what they're FOR."], ["@Gunnar", "He's got the biggest hands in the county. He's never bent a STEM."]]
-const HELLO := [["Gunnar", "Hello. You are here for flower, or for muffler?"], ["Norb", "What's the difference?"], ["Gunnar", "One, you give when you have been loud. Other one, you get."], ["Norb", "Why do you do BOTH?"], ["Gunnar", "Thirty years I do mufflers. My Greta does flowers. Then she has bad knee, and somebody must stand here."],
+const HELLO := [["Gunnar", "Hello. You are here for flower, or for muffler?"], ["Norb", "What's the difference?"], ["Gunnar", "One, you give when you have been loud. Other one, you get."], ["Norb", "Why do you do both?"], ["Gunnar", "Thirty years I do mufflers. My Greta does flowers. Then she has bad knee, and somebody must stand here."],
 	["Gunnar", "She sits at home now. She gives orders by telephone."], ["Norb", "And do you like it?"], ["Gunnar", "Nobody has ever cried when I give them a muffler."]]
 const TALK := [
 	[["Gunnar", "This one is thistle. In the book, it says \"go away\"."], ["Norb", "Who buys that?"], ["Gunnar", "You would be surprised. Every Christmas."]],
 	[["Norb", "Do the flowers really mean things?"], ["Gunnar", "If I give you a rose, what do you think?"], ["Norb", "...That you've got me mixed up with somebody."], ["Gunnar", "So. It means something."]],
 	[["Gunnar", "Greta calls. She says, \"Did you water the ferns?\" I say yes. She says, \"I can hear you didn't.\""], ["Norb", "Can she?"], ["Gunnar", "I was holding the watering can. It was full. I think she heard the FULL."]],
-	[["Norb", "Have you ever put a flower in a muffler?"], ["Gunnar", "One time. For a wedding."], ["Norb", "What HAPPENED?"], ["Gunnar", "When they drove away, it was very quiet, and then it was very beautiful, and then there was a cow in the road."]],
+	[["Norb", "Have you ever put a flower in a muffler?"], ["Gunnar", "One time. For a wedding."], ["Norb", "What happened?"], ["Gunnar", "When they drove away, it was very quiet, and then it was very beautiful, and then there was a cow in the road."]],
 	[["Gunnar", "Man says to me, \"Flowers are waste of money. They die.\" I say, \"So does a sandwich.\""], ["Norb", "What did he say to that?"], ["Gunnar", "He bought tulips. And then he went for a sandwich."]]]
 ## [id, name, what it says, petals, middle]
 const KINDS := [["rose", "Rose", "I love you", "d83a4a", "a02030"], ["daisy", "Daisy", "I'm sorry", "f8f8f0", "f0c030"], ["tulip", "Tulip", "Thank you", "f0a030", "d88020"], ["poppy", "Poppy", "Get some rest", "e85a3a", "2a2024"], ["lily", "Lily", "I miss you", "f4e0f0", "e0a060"],
@@ -31,7 +31,7 @@ const GIVE := {
 	"Mom": [["Mom", "Norbert. Are these from the yard?"], ["Norb", "They're from a SHOP. I paid MONEY."], ["Mom", "What did you do?"], ["Norb", "NOTHING. That's the whole POINT."], ["Mom", "..."], ["Mom", "I'll get the good vase, hon. I've never had anything to put in it."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Flowers, dear? At 2:15 on a weekday?"], ["Norb", "You can log it."], ["Mrs. Hendershot", "I've put \"ROMEO\", with a question mark."], ["Norb", "Take off the ROMEO."], ["Mrs. Hendershot", "I'll keep the question mark, dear. They're lovely."]],
 	"Ms. Quill": [["Norb", "They're for the desk."], ["Ms. Quill", "Mr. Plunkett. These aren't overdue. They aren't sticky. There's nothing wrong with them."], ["Norb", "I KNOW."], ["Ms. Quill", "I don't have a form for this."], ["Ms. Quill", "...I'll make one. I'll put it under \"N\", for \"nice\"."]],
-	"Wanda": [["Wanda", "Sugar, who died?"], ["Norb", "Nobody. They're for YOU."], ["Wanda", "Honey, I've been handing things across this counter since I was nineteen."], ["Wanda", "You know nobody's ever handed me anything back but a plate?"], ["Norb", "...Do you want me to take a PLATE too?"], ["Wanda", "You sit down. You're having pie."]],
+	"Wanda": [["Wanda", "Sugar, who died?"], ["Norb", "Nobody. They're for YOU."], ["Wanda", "Honey, I've been handing things across this counter since I was nineteen."], ["Wanda", "You know nobody's ever handed me anything back but a plate?"], ["Norb", "...Do you want me to take a plate too?"], ["Wanda", "You sit down. You're having pie."]],
 	"Dot": [["Dot", "I didn't order these."], ["Norb", "It's a gift."], ["Dot", "How much is it to put them in water?"], ["Norb", "It's YOUR water."], ["Dot", "...So it is. I'm giving myself a discount."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "Son, is this a bribe?"], ["Norb", "What would it be a bribe for?"], ["Sheriff Buckley", "I don't know. I've never been offered one. I always wondered what they'd look like."], ["Sheriff Buckley", "It's nice. I'm going to put it by the window, where the prisoner can see it."], ["Norb", "There ISN'T a prisoner."], ["Sheriff Buckley", "Then he won't mind if I look."]],
 	"Regular Steve": [["Regular Steve", "YOU HAVE BROUGHT ME THE HEADS OF PLANTS."], ["Norb", "It's what people DO."], ["Regular Steve", "WHAT HAVE THE PLANTS DONE."], ["Norb", "Nothing. It's to say you like somebody."], ["Regular Steve", "I WILL KEEP THEM NEXT TO THE LAMPS. THEY CAN TALK. ...THEY CANNOT TALK. I KNOW THAT."]],
@@ -92,7 +92,7 @@ static func give(s: Story, w: String) -> void:
 	var n := Shops.sub("fl_gave").size()
 	Sound.play("good")
 	if n == 8: G.points += 1
-	g.ui.toast("Flowers for %s" % w, "%d of 8.%s" % [mini(8, n), " A Good Boy Point, for thinking of people." if n == 8 else ""], Color("a8e8a0"))
+	g.ui.toast("Flowers for %s" % w, "%d of 8.%s" % [mini(8, n), " +1 Good Boy Point" if n == 8 else ""], Color("a8e8a0"))
 	G.save()
 
 
@@ -200,6 +200,7 @@ class Say extends ShJob:
 	func _draw() -> void:
 		if them.is_empty(): return
 		frame("SAY IT WITH FLOWERS: %d of %d" % [mini(n + 1, many()), many()], "%s: in the bunch, or out. [%s]: tie a ribbon on it. %s: stop" % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		room("kitchen")
 		var a := area.position
 		var q: Array = them[n % them.size()]
 		text(a + Vector2(36, 84), q[0], 21, UI.AMBER, Kit.bold)

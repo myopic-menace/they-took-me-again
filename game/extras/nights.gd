@@ -18,7 +18,7 @@ const JOBS := {
 	"inn": {"name": "The Restless Inn", "place": "nw_inn", "boss": "the day man", "want": "ANSWER THE BELLS", "how": "They ring. They want something. They want it NOW.", "pay": "A pillow (used)", "found": "There's an eleventh bell."},
 	"phone": {"name": "The Telephone Exchange", "place": "nw_phone", "boss": "the last girl", "want": "WORK THE SWITCHBOARD", "how": "Lights come on. They want somebody. Put the plug in the right hole.", "pay": "One free call", "found": "At the tone, the time will be Opal."},
 }
-const NEWS := {"nights": {"in": "pudding", "thing": "nw_board", "after": ["shop", "book"], "say": ["Night work", "There's a board of cards by the duck pond, off Spoon Lane. People want things minded till SIX."]}}
+const NEWS := {"nights": {"in": "pudding", "thing": "nw_board", "after": ["shop", "book"], "say": ["Night work", "There's a board of cards by the duck pond, off Spoon Lane."]}}
 const ORDER := ["gulp", "lib", "store", "farm", "inn", "phone"]
 ## Once he's worked one, every night there after that has something the matter with it: [id, what it's called, what he's told]
 const TWISTS := {
@@ -98,10 +98,6 @@ static func all_twists() -> int:
 
 static func medal(id: String) -> bool:
 	return id == "nw_twists" and twists() == all_twists() or id == "nw_all" and finished() == ORDER.size()
-
-
-static func place(key: String, p: Place) -> void:
-	NwPlaces.place(key, p)
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:

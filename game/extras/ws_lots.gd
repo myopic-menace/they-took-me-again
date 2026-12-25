@@ -116,7 +116,7 @@ static func notice(s: Story) -> void:
 	G.nerve = minf(1.0, G.nerve + 0.3)
 	Sound.play("win" if made > 0 else "bonk")
 	g.ui.toast("The jar: %s$%d tonight" % ["+" if made >= 0 else "-", absi(made)], ("That's my best evening YET." if made > best and best > 0 else "I'm in the STORAGE GAME now." if made > 0 else "I'm in the storage game. I'm at the bottom of it."), UI.GREEN if made > 0 else UI.AMBER)
-	if not got.is_empty(): g.ui.toast("For Unit 4: " + " and ".join(got), "%d of %d. It used to be Nothing in there." % [won(), LOTS.size()], UI.AMBER)
+	if not got.is_empty(): g.ui.toast("For Unit 4: " + " and ".join(got), "%d of %d" % [won(), LOTS.size()], UI.AMBER)
 	if won() == LOTS.size(): g.ui.toast("One more lot", "Fern's put up another notice. She's not looking at anybody.", UI.AMBER)
 	set_up(g.place)
 	G.save()
@@ -455,7 +455,7 @@ class Auction extends Mini:
 				var mine := high == "Norb"
 				middle(a + Vector2(440, 84), "SOLD! To the man in the hat, for $%d." % price if mine else "Sold to %s, for $%d." % [high, price] if high != "" else "Nobody wanted it. Fern's shut the door again.", 26, UI.GREEN if mine else UI.TEXT, Kit.bold)
 				if not mine:
-					middle(a + Vector2(440, 250), "They've put the door down. I'll never KNOW." if high != "" else "It's just going to sit there. With all of that IN it.", 23, UI.DIM)
+					middle(a + Vector2(440, 250), "I'll never KNOW." if high != "" else "It's just going to sit there.", 23, UI.DIM)
 					middle(a + Vector2(440, 290), "(It'll be back. Things come back to Stor-Mor.)" if lot().id != "" else "", 19, UI.DIM)
 				else:
 					for i in 4:
@@ -476,7 +476,7 @@ class Auction extends Mini:
 				draw_line(a + Vector2(60, 316), a + Vector2(820, 316), UI.LINE, 2.0)
 				var made := jar + worth - WsLots.JAR
 				middle(a + Vector2(440, 380), "%s$%d" % ["+" if made >= 0 else "-", absi(made)], 60, UI.GREEN if made > 0 else Color("ff8a6a") if made < 0 else UI.TEXT, Kit.bold)
-				middle(a + Vector2(440, 430), "Fern gives me what it's worth, and I put it in the jar. The jar's for an ANTENNA." if made > 0 else "I didn't lose it. I STORED it." if made < 0 else "I've got exactly what I came with. That's a very quiet kind of winning.", 21, UI.DIM)
+				middle(a + Vector2(440, 430), "In the jar. It's for an ANTENNA." if made > 0 else "I didn't lose it. I STORED it." if made < 0 else "I've got exactly what I came with. That's a very quiet kind of winning.", 21, UI.DIM)
 
 
 class Shelf extends Workshop.Paper:

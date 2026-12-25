@@ -177,8 +177,10 @@ static func there(id: String) -> bool:
 	return id != "norb" or done() >= LIST.size() - 1
 
 
-## Puts his chairs out. They're light: nothing's ever blocked by one.
+## Puts his chairs out. They're light: nothing's ever blocked by one. Not till he's got The Files: before that he couldn't sit in one,
+## and a lawn chair in the middle of the diner only looked like a mistake.
 static func furnish(p: Place) -> void:
+	if not G.did("files"): return
 	for q: Dictionary in LIST:
 		var id: String = "so_" + q.id
 		if q.place != p.key or p.things.has(id) or not there(q.id):
@@ -262,7 +264,7 @@ static func sit(s: Story, id: String) -> void:
 		g.ui.toast("Stakeout over: " + q.title, "Somebody was watching the whole time. She does it for free.", UI.AMBER)
 		await s._new_hat("stakefedora")
 	else:
-		g.ui.toast("Stakeout over: " + q.title, "%d of %d. My chairs are all over the county. Mom thinks there was a SALE." % [done(), LIST.size() - 1], UI.AMBER)
+		g.ui.toast("Stakeout over: " + q.title, "%d of %d" % [done(), LIST.size() - 1], UI.AMBER)
 		if done() == LIST.size() - 1:
 			g.ui.toast("There's another chair", "In my own kitchen. I never put one THERE.", Color("ff8a7a"))
 	furnish(here)

@@ -4,7 +4,7 @@ extends Mini
 
 ## What he has written on it. [x, z, words]
 const NOTES := {
-	"pudding": [[14, 22.5, "HOME BASE"], [31, 23, "Mrs. H. (watching)"], [45, 26, "Steve (REGULAR??)"], [68, 23.5, "Library"], [82, 24, "Sheriff"], [96.5, 24, "Square"], [110, 24, "Circuit Barn"], [15, 51.5, "The Comet (MY BOOTH)"], [33, 51.5, "Gulp 'n' Go"], [71, 51.5, "Pudding Lanes"], [108, 49.5, "Bingo (SHUT. WHY.)"], [84, 41, "Maple Street"], [90, 69.5, "Gravy Boulevard"], [60, 74.5, "here be trees"]],
+	"pudding": [[14, 22.5, "HOME BASE"], [31, 23, "Mrs. H. (watching)"], [45, 26, "Steve (REGULAR??)"], [68, 23.5, "Library"], [82, 24, "Sheriff"], [96.5, 24, "Square"], [110, 24, "Circuit Barn"], [15, 51.5, "The Comet (MY BOOTH)"], [33, 51.5, "Gulp 'n' Go"], [71, 51.5, "Pudding Lanes"], [108, 49.5, "Bingo (SHUT. WHY.)"], [60, 74.5, "here be trees"]],
 	"farm": [[11, 4, "Barn"], [23, 5, "ROCKET?"], [47, 3, "THE CORN"], [43.5, 14, "\"sorry\""], [10, 37, "cows (normal)"], [25, 30.5, "cows (NOT normal)"], [60, 46, "to town"]],
 	"east": [[10, 15, "Mattress King"], [25, 15, "Mattress Queen"], [44, 11, "The Restless Inn"], [72, 11, "The Falls (all 4 feet)"], [16, 37, "Mini golf"], [46, 41, "Drive-in"], [76, 41, "The fork (WATCHING ME)"], [50, 32, "Route 9"]],
 	"mall": [[11, 3, "HATS"], [25, 7, "Circuit Hut"], [41, 3, "TENDERS. nuggets."], [60, 8, "Arcade"], [11, 32, "Santa??"], [41, 30, "Fountain"], [74, 12, "Photos"]],
@@ -83,8 +83,82 @@ func begin() -> void:
 		if WORLD[i][0] == Track.bound() and known(WORLD[i][0]): at_ = i
 
 
+	open_ = leads()
+	for i in open_.size(): # one he was reading about in The Files
+		if o.get("show", "") == open_[i][0]: sel = i
+	if o.has("show") and open_[sel][0] != o.show: # it's somewhere else
+		page = 1
+		away = [o.show, "", Track.title(o.show)] + ([Game.me.story.case_hint(o.show)] if o.show != Track.STORY else [_story()[0]])
+		for i in WORLD.size():
+			if WORLD[i][0] == Track.where(o.show) and known(WORLD[i][0]): at_ = i
+
+
 func auto() -> void:
 	end()
+
+
+## What he could be getting on with here, nearest first, after what he's on now: [its row in The Files, the thing to go to, what it's called, what to do].
+var open_: Array = []
+var sel := 0 # the one he's looking at
+var away: Array = [] # or this, if it isn't in this place at all
+
+func leads() -> Array:
+	var st := Game.me.story
+	var l: Array = [now_()]
+	if Otherwise.lost(Game.me): return l
+	var me := Game.me.norb.position
+	var more: Array = []
+	if (Track.now() != Track.STORY or not Game.me.errand.is_empty()) and Track.story_goal() != "": more.append([Track.STORY, st.goal_id()] + _story())
+	if st.cases_open():
+		for id: String in here_too(): more.append([id, str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")), Track.title(id), st.case_hint(id)])
+		if not Game.me.errand.is_empty() and G.follow != "" and st.case_id() != "": more.append([G.follow, st.case_id(), Track.title(G.follow), st.case_hint(G.follow)])
+	more = more.filter(func(q: Array) -> bool: return st.target(q[1]) != null)
+	more.sort_custom(func(a: Array, b: Array) -> bool: return me.distance_squared_to(st.target(a[1])) < me.distance_squared_to(st.target(b[1])))
+	return l + more
+
+
+static func _story() -> Array:
+	var ui := Game.me.ui
+	return [ui.goal_label.text, ui.goal_sub.text]
+
+
+## What he's on now, as one of those.
+func now_() -> Array:
+	var e := Game.me.errand
+	if Game.me._errand_id() != "": return ["", _aim(), "To: " + ("where it goes" if e[2] == "there" else str(e[2])), ""]
+	if on_case(): return [G.follow, _aim(), Track.title(G.follow), Game.me.story.case_hint(G.follow)]
+	return [Track.STORY, _aim()] + _story()
+
+
+## Whether it's a case that he's on, and not the story: some only say what to look for, and have no arrow.
+static func on_case() -> bool:
+	var st := Game.me.story
+	return G.follow != "" and st.cases_open() and not Cases.next(G.follow).is_empty() and st.case_wait(G.follow) == ""
+
+
+## Another one of them, and the map's turned so that it's on it.
+func _look_at(n: int) -> void:
+	sel = posmod(n, open_.size())
+	look = Vector2.ZERO
+	opened = false
+	Sound.play("tick")
+
+
+func _track() -> void:
+	Track.pick(away[0] if page == 1 else open_[sel][0])
+	away = []
+	Hints.used("track")
+	Sound.play("item")
+	open_ = leads()
+	sel = 0
+
+
+## The one under the mouse, if there is one.
+func _under(e: InputEvent) -> int:
+	for i in open_.size():
+		var a: Variant = Game.me.story.target(open_[i][1])
+		if a != null and spot(a.x, a.z).distance_to(mouse_at(e) - sheet.position) < 14.0: return i
+	return -1
 
 
 func _input(e: InputEvent) -> void:
@@ -101,6 +175,11 @@ func _input(e: InputEvent) -> void:
 	elif page == 1 and e is InputEventMouseMotion:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
+	elif page != 1 and e.is_action_pressed("g_bag") and open_.size() > 1: _look_at(sel + 1)
+	elif page != 1 and e is InputEventMouseMotion:
+		if _under(e) >= 0: sel = _under(e)
+	elif page == 1 and not away.is_empty() and e.is_action_pressed("g_use"): _track()
+	elif page != 1 and sel > 0 and (e.is_action_pressed("g_use") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _under(e) == sel): _track()
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
 		end()
 	else:
@@ -187,7 +266,7 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 
 
 func _draw() -> void:
-	frame("NORB'S MAP: " + (["RIGHT HERE", "EVERYWHERE", "ALL OF TOWN"][page]), "")
+	frame("NORB'S MAP: " + ([_street(), "EVERYWHERE", "ALL OF TOWN"][page]), "")
 	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
 	draw_rect(paper, Color("e8dcc0"))
@@ -199,6 +278,120 @@ func _draw() -> void:
 	var ink := Color("3a3f6a")
 	if page == 1:
 		_everywhere(ink)
+	_foot()
+
+
+## The street he's on, over the map.
+func _street() -> String:
+	var me := Game.me.norb.position
+	var on := Streets.on(me.x, me.z) if place.key == "pudding" else named(place.key)
+	return on.to_upper() if on != "" else "RIGHT HERE"
+
+
+## Under the map: what the one he's looking at is, where, and what to do about it.
+func _foot() -> void:
+	if Otherwise.lost(Game.me) or open_.is_empty(): return
+	var other := not away.is_empty() if page == 1 else sel > 0 # than what he's on
+	var q: Array = open_[sel if page != 1 else 0] if page != 1 or not other else away
+	var at := area.position + Vector2(22, 513)
+	var where := whereabouts(q[1], Track.bound() if not other else place.key if page != 1 else Track.where(q[0]), q[0])
+	var wide := 836.0
+	if other:
+		var does := "%s Track this one" % Controls.key("use")
+		wide -= Kit.ui.get_string_size(does, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 24
+		out_at(does, area.position + Vector2(860, 526))
+	var c := UI.AMBER if other else UI.GREEN
+	var long := Kit.bold.get_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+	draw_string(Kit.bold, at, q[2], HORIZONTAL_ALIGNMENT_LEFT, wide, 21, c)
+	if where != "" and long + 40 < wide: draw_string(Kit.ui, at + Vector2(long + 14, 0), where, HORIZONTAL_ALIGNMENT_LEFT, wide - long - 14, fits(where, wide - long - 14, 20), UI.TEXT)
+	draw_string(Kit.ui, at + Vector2(0, 20), q[3], HORIZONTAL_ALIGNMENT_LEFT, wide, fits(q[3], wide, 18), UI.DIM)
+
+
+## As big as that, or as small as it has to be.
+static func fits(s: String, wide: float, px: int) -> int:
+	while px > 13 and Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide: px -= 1
+	return px
+
+
+## Where a thing is, in words: what it's in, what street that's on, and how far from him. Or how to get to the place that it's in.
+static func whereabouts(id: String, there: String, lead := "") -> String:
+	var g := Game.me
+	if there != g.place.key:
+		for q: Array in WORLD:
+			if q[0] != there or not known(there): continue
+			var full := _known(lead) if lead != "" and there == "pudding" else ""
+			if full != "" and g.place.key == "basement": return _short(full) + ". Up the stairs." if _short(full) == "Home" else "%s. %s" % [full.trim_prefix("A house, "), q[3]]
+			var spot_: String = word(lead) if lead != "" and there == "pudding" else q[1]
+			var how: String = "Home, and down the stairs." if there == "basement" else "Back the way I came." if there == "pudding" and g.place.key != "basement" else q[3]
+			return "%s. %s" % [q[1] if spot_ == q[1] else "%s, %s" % [spot_, q[1]], how]
+		return ""
+	var a: Variant = g.story.target(id) if id != "" else null
+	if a == null: return "Somewhere right here." if on_case() and id == "" and Cases.next(G.follow).has("amiss") else ""
+	var by := address(g.place, a)
+	var far := Vector2(a.x - g.norb.position.x, a.z - g.norb.position.z)
+	var way := "Right here" if far.length() < 4.0 else "%d steps %s" % [roundi(far.length() * 1.4 / 5.0) * 5, ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"][posmod(roundi(far.angle() / (PI / 4.0)), 8)]]
+	return (by + ". " if by != "" else "") + way + "."
+
+
+## A word for where the next bit of that is, for a list: a building, a street, or the place, if it isn't town.
+static func word(id: String) -> String:
+	var there := Track.where(id)
+	if there != "pudding": return named(there) if there != "basement" else "Basement"
+	var said := _short(_known(id))
+	return said if said != "" else named(there)
+
+
+static func _short(address_: String) -> String:
+	var said := address_.split(", ")
+	return "Home" if said[0] == "HOME BASE" else said[-1] if said[0] == "A house" and said.size() > 1 else said[0] if said[0] != "A house" else ""
+
+
+## The address of the next bit of that in town, from wherever he is. Town may not be built yet, and most people only turn up once he's there, so some of it is written down.
+static func _known(id: String) -> String:
+	var q := Game.me.story.now if id == Track.STORY else Cases.next(id)
+	var it := Game.me.story.goal_id() if id == Track.STORY and Game.me.place.key == "pudding" else "" # from anywhere else that's only the door from here
+	if it == "":
+		var at: Variant = q.get("at", "")
+		it = str(at.call() if at is Callable else at)
+	it = it.get_slice(":", it.count(":"))
+	var p: Place = Game.me.places.get("pudding")
+	if p != null and p.things.has(it): return address(p, p.things[it].at)
+	if Known.TOWN.has(it): return Known.TOWN[it]
+	var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
+	if who.has("at") and who.at[0] == "pudding" and it.trim_prefix("@") in Dossier.met(): return str(who.at[1]).trim_prefix("The ")
+	var hint := Game.me.ui.goal_sub.text if id == Track.STORY else str(q.get("hint", "")) # or else he goes by what he's been told
+	var first := hint.length()
+	var said := ""
+	for n: String in (Streets.names() + Streets.notes() + Streets.GROUNDS.values()).map(func(o: Array) -> String: return str(o[2]).get_slice(" (", 0)):
+		var at := hint.findn(n) if " " in n else -1 # one word could be anything
+		if at >= 0 and at < first:
+			first = at
+			said = n
+	return said
+
+
+## What he calls the building it's in, or what it's next to, and the street.
+static func address(p: Place, at: Vector3) -> String:
+	var here := Vector2(at.x, at.z)
+	var name_ := ""
+	var least := 4.0
+	var in_ := Rect2()
+	for h: String in p.houses:
+		if Rect2(p.houses[h].rect).grow(0.6).has_point(here): in_ = Rect2(p.houses[h].rect)
+	for n: Array in notes(p.key):
+		var from := Vector2(n[0], n[1])
+		var far := from.distance_to(from.clamp(in_.position, in_.end)) if in_.has_area() else here.distance_to(from) # it's written over the roof, often
+		if far < least:
+			least = far
+			name_ = n[2]
+	name_ = name_.get_slice(" (", 0)
+	if p.key != "pudding": return name_
+	var on := Streets.on(at.x, at.z)
+	if name_ == "" and in_.has_area(): name_ = "A house"
+	if name_ == "" and on == "": # out on the grass somewhere
+		for g: Array in Streets.GROUNDS.values():
+			if g[1] <= Streets.STAGE and Rect2(g[0]).has_point(here): name_ = g[2]
+	return name_ if on == "" else on if name_ == "" else "%s, %s" % [name_, on]
 
 
 func _here() -> void:
@@ -210,18 +403,19 @@ func _here() -> void:
 	var long_ := w + d if all else minf(w + d, 200.0) # a big town isn't drawn any smaller, but for the page with all of it on
 	k = minf(paper.size.x * 0.94 / long_, paper.size.y * 0.9 / (long_ * 0.58))
 	mid = Vector2(paper.get_center().x - (w - d) * k * 0.5, paper.get_center().y - (w + d) * k * 0.29)
-	if all: mid = paper.get_center() - spot(place.x0 + w / 2, place.z0 + d / 2) + mid
+	if all: mid = paper.get_center() - spot(place.x0 + w / 2, place.z0 + d / 2) + mid - Vector2(0, 14)
 	elif w + d > 110: # too big for the paper, so it's folded round where he is
 		k *= 1.75
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
-		if not opened and paper.size.x > 1.0: _open_at(paper, me)
-		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if not opened: drawn = Sides.frame() if place.key == "pudding" and sel == 0 and Game.me.errand.is_empty() else Vector3.ZERO
 		if drawn.z > 0.0: # what he's marked on it, all at once
+			opened = true
 			k = drawn.z
 			mid = Vector2.ZERO
 			mid = paper.get_center() - spot(drawn.x, drawn.y)
+		elif not opened and paper.size.x > 1.0: _open_at(paper, me)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
@@ -243,14 +437,15 @@ func _here() -> void:
 	var here := spot(me.x, me.z)
 	var c := _aim() # what the arrow's on
 	taken = [Rect2(here + Vector2(-14, -32), Vector2(58, 46))] # these three go on last, and on top
-	for id: String in [st.goal_id(), c]:
+	for id: String in [st.goal_id(), c] + ([open_[sel][1]] if sel > 0 else []):
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null:
 			var o := on_paper(spot(a.x, a.z))
-			var long := 110.0
+			var long := 142.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
-	taken.append(Rect2(sheet.size.x - 330, sheet.size.y - 40, 330, 40))
+	taken.append(Rect2(0 if all else sheet.size.x - 330, sheet.size.y - 40, 330, 40))
+	if place.key == "pudding": _names(ink)
 	_compass(ink)
 	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
@@ -259,42 +454,70 @@ func _here() -> void:
 		q.x -= wide / 2
 		if q.x + wide > 40 and q.x < sheet.size.x - 40: # don't write off the edge of the paper
 			q.x = clampf(q.x, 8, maxf(8.0, sheet.size.x - wide - 8))
+		if q.x + wide < 0 or q.x > sheet.size.x or q.y < 14 or q.y > sheet.size.y - 4: continue # not half a name, along the edge
 		q = room_for(q, wide)
+		if q == Vector2.INF: continue
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
 	_others(st)
-	if c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
-	_flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
+	if sel > 0: _flag(open_[sel][1], Color("b86a10"), "THIS ONE")
+	if c != st.goal_id() and not _same_edge(st.goal_id(), c): _flag(st.goal_id(), Color("a83028"), "STORY" if not all else "")
+	if sel == 0 or not _same_edge(open_[sel][1], c): _flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
+	var to := Game.me.norb.facing() # which way he's looking
+	var ahead := (spot(me.x + to.x, me.z + to.z) - here).normalized()
+	q += ahead * 27.0
+	sheet.draw_colored_polygon(PackedVector2Array([q + ahead * 9, q - ahead * 6 + ahead.orthogonal() * 9, q - ahead * 6 - ahead.orthogonal() * 9]), Color("1a1a1e"))
+	q = here
 	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
 		var way := "%s Look around" % Controls.key("move")
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
-	sheet.draw_string(Kit.hand, q + Vector2(14, -8), "ME", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1a1a1e"))
+	scrap(q + (Vector2(16, -10) if ahead.x < 0.1 or ahead.y > 0.3 else Vector2(-46, -10)), "ME", 26, Color("1a1a1e")) # on the side he isn't facing
+
+
+## What the streets are called, written along them, or past the end of them on the page with all of town.
+func _names(ink: Color) -> void:
+	var over := (spot(1, 0) - spot(0, 0)).angle()
+	var up := (spot(0, -1) - spot(0, 0)).angle()
+	if page == 2 or k < 2.5: # too small to write along every block
+		for n: Array in Streets.ends():
+			var long := Kit.hand.get_string_size(n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+			for i in 5: taken.append(Rect2(spot(n[0], n[1]) + Vector2.from_angle(up if n[3] else over) * long * (i / 4.0) * (-1 if n[3] else 1) - Vector2(8, 7), Vector2(16, 14)))
+			sheet.draw_set_transform(spot(n[0], n[1]), up if n[3] else over)
+			sheet.draw_string(Kit.hand, Vector2(-long if n[3] else 0.0, 5), n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ink)
+		sheet.draw_set_transform(Vector2.ZERO)
+		return
+	for n: Array in Streets.names():
+		var at := spot(n[0], n[1])
+		if not Rect2(Vector2.ZERO, sheet.size).grow(60).has_point(at): continue
+		var wide := Kit.hand.get_string_size(n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		sheet.draw_set_transform(at, up if n[3] else over)
+		sheet.draw_string(Kit.hand, Vector2(-wide / 2, 7), n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(ink, 0.9))
+		sheet.draw_set_transform(Vector2.ZERO)
+		for i in 5: taken.append(Rect2(at + Vector2.from_angle(up if n[3] else over) * wide * (i / 4.0 - 0.5) * 0.9 - Vector2(9, 8), Vector2(18, 16)))
 
 
 ## A dot for everything else he could be getting on with here.
 func _others(st: Story) -> void:
 	if not st.cases_open() or Otherwise.lost(Game.me): return
-	var n := 0
-	for id: String in here_too():
-		var a: Variant = st.target(str(Cases.next(id).at).get_slice(":", str(Cases.next(id).at).count(":")))
-		if a == null: continue
-		n += 1
+	if open_.size() < 2: return
+	for i in range(1, open_.size()):
+		var a: Variant = st.target(open_[i][1])
+		if a == null or i == sel or open_[i][0] == Track.STORY: continue # that has a ring of its own
 		sheet.draw_circle(spot(a.x, a.z), 8 if page == 0 else 5, Color("e8dcc0"))
 		sheet.draw_circle(spot(a.x, a.z), 6 if page == 0 else 4, Color("c87818"))
-	if n == 0: return
-	var words := "something else that's open"
-	var long := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
-	var o := Vector2(sheet.size.x - long - 14, sheet.size.y - 12)
-	sheet.draw_rect(Rect2(o + Vector2(-26, -20), Vector2(long + 34, 28)), Color("e8dcc0", 0.92))
-	sheet.draw_circle(o + Vector2(-12, -6), 6, Color("c87818"))
-	sheet.draw_string(Kit.hand, o, words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("3a3f6a"))
+	var words := "%s See what else is open" % Controls.key("bag")
+	var long := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	var o := Vector2(sheet.size.x - long - 18 if page == 0 else 38.0, sheet.size.y - 18)
+	sheet.draw_rect(Rect2(o + Vector2(-30, -24), Vector2(long + 40, 34)), Color(0.05, 0.05, 0.06, 0.88))
+	sheet.draw_circle(o + Vector2(-14, -7), 6, Color("e8982a"))
+	sheet.draw_string(Kit.ui, o, words, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
 
 
 ## The open cases with the next bit in this place, besides the one he's tracking.
@@ -323,14 +546,14 @@ func _compass(ink: Color) -> void:
 var taken: Array = [] # where there's writing already
 
 
-## The nearest clear bit of paper to write on, a line up or down.
+## The nearest clear bit of paper to write on, a line up or down, if there is one.
 func room_for(q: Vector2, wide: float) -> Vector2:
 	for dy: float in [0.0, -23.0, 23.0, -46.0, 46.0, -69.0]:
 		var r := Rect2(q + Vector2(-3, -16 + dy), Vector2(wide + 6, 21))
 		if not taken.any(func(o: Rect2) -> bool: return o.intersects(r)):
 			taken.append(r)
 			return q + Vector2(0, dy)
-	return q
+	return Vector2.INF # there isn't any
 
 
 ## What the green one's round.
@@ -338,16 +561,20 @@ func _aim() -> String:
 	var st := Game.me.story
 	var c: String = Game.me._errand_id()
 	if c == "": c = st.case_id()
-	return c if c != "" else st.goal_id()
+	return c if c != "" or on_case() else st.goal_id() # some cases only say what to look for
 
 
 ## It's opened so that where he's going is on it, as long as he still is too.
 var opened := false
+var drawn := Vector3.ZERO # or on what he's drawn, for a mission: the middle of it, and how big
 
 func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
-	var a: Variant = Game.me.story.target(_aim())
+	var a: Variant = Game.me.story.target(open_[sel][1] if sel < open_.size() else _aim())
 	if a == null or Otherwise.lost(Game.me): return
+	if sel > 0: # he's asked to see that one, wherever he is himself
+		look = paper.get_center() - spot(a.x, a.z)
+		return
 	var room := paper.grow(-60).grow_individual(0, 0, 0, -20)
 	var to := spot(a.x, a.z)
 	var here := spot(me.x, me.z)
@@ -356,7 +583,24 @@ func _open_at(paper: Rect2, me: Vector3) -> void:
 
 
 ## Where on the paper that goes: right there, or at the edge that's nearest, when he hasn't looked that far.
-func on_paper(q: Vector2) -> Vector2: return q.clamp(Vector2(24, 24), sheet.size - Vector2(24, 64)) if sheet.size.x > 100.0 and not Rect2(Vector2.ZERO, sheet.size).grow(-10).has_point(q) else q
+func on_paper(q: Vector2) -> Vector2: return q.clamp(Vector2(24, 24), sheet.size - Vector2(24, 64)) if sheet.size.x > 100.0 and not Rect2(10, 10, sheet.size.x - 20, sheet.size.y - 56).has_point(q) else q
+
+
+## Two of them off the same side of the paper, one on top of the other.
+func _same_edge(a: String, b: String) -> bool:
+	var x: Variant = Game.me.story.target(a)
+	var y: Variant = Game.me.story.target(b)
+	if x == null or y == null: return false
+	var p := spot(x.x, x.z)
+	var q := spot(y.x, y.z)
+	return on_paper(p) != p and on_paper(q) != q and on_paper(p).distance_to(on_paper(q)) < 90.0
+
+
+## Words on a scrap of paper of their own, so that whatever's under them doesn't run into them.
+func scrap(at: Vector2, words: String, px: int, c: Color) -> void:
+	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	sheet.draw_rect(Rect2(at + Vector2(-3, -px * 0.78), Vector2(wide + 6, px)), Color("e8dcc0", 0.85))
+	sheet.draw_string(Kit.hand, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
 func _flag(id: String, c: Color, words: String) -> void:
@@ -366,6 +610,7 @@ func _flag(id: String, c: Color, words: String) -> void:
 		return
 	var to := spot(a.x, a.z)
 	var q := on_paper(to)
+	if q != to and page == 0 and drawn.z > 0.0 and look == Vector2.ZERO: return # it's what he's drawn that matters, till he looks around
 	if q == to: sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
 	else: # off the edge of the paper, that way
 		var d := (to - q).normalized()
@@ -373,7 +618,9 @@ func _flag(id: String, c: Color, words: String) -> void:
 		sheet.draw_colored_polygon(PackedVector2Array([tip, tip - d * 26 + d.orthogonal() * 13, tip - d * 26 - d.orthogonal() * 13]), c)
 		words = words.replace("GO HERE", "THIS WAY")
 	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
-	sheet.draw_string(Kit.hand, q + Vector2(18 if q.x + 26 + wide < sheet.size.x else -18 - wide, 20), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
+	var me := spot(Game.me.norb.position.x, Game.me.norb.position.z)
+	var left := q.x + 26 + wide > sheet.size.x or q.x - 26 - wide > 0 and Rect2(q + Vector2(17, 0), Vector2(wide + 6, 26)).intersects(Rect2(me - Vector2(18, 34), Vector2(60, 64)))
+	if words != "": scrap(q + Vector2(-20 - wide if left else 20.0, 20), words, 24, c)
 
 
 func _everywhere(ink: Color) -> void:

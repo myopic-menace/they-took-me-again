@@ -322,7 +322,7 @@ func _steps() -> Array:
 				s.done("bdb_won")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the rink. Three more to beat, and he's fixed the TRIANGLE.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. Three more to beat, at the rink.", UI.AMBER)
 			await g.ui.fade(1.0, 0.6)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},
@@ -358,7 +358,7 @@ class Build extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("SUSAN", "Up and down: which bit. Left and right: what goes on it. %s when she's READY." % Controls.key("use"))
+		frame("SUSAN", "Up and down: which part. Left and right: change it. %s when she's READY." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 70), Vector2(300, 400)), Color("4a3a30"))
 		for i in 6: draw_line(a + Vector2(24, 116 + i * 64), a + Vector2(324, 116 + i * 64), Color("3e3028"), 3)
@@ -561,7 +561,7 @@ class Pit extends Mini:
 		end(0.6 + 0.4 * me.hp if won else 0.45 * (1.0 - it.hp))
 
 	func _draw() -> void:
-		frame("THE PIT", "%s drives. %s to CHARGE. Hit them with her front. Mind the holes." % [Controls.key("move"), Controls.key("use")] if Bots.stat(4) < 1.5 else "%s drives. %s to BLOW. Mind the holes. Mind them more than they do." % [Controls.key("move"), Controls.key("use")])
+		frame("THE PIT", "%s drives. %s to CHARGE. Mind the holes." % [Controls.key("move"), Controls.key("use")] if Bots.stat(4) < 1.5 else "%s drives. %s to BLOW. Mind the holes." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + R.position - Vector2(16, 16), R.size + Vector2(32, 32)), Color("e8c040"))
 		for i in 22: draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, R.size.y), Vector2(18, 16)), Color("2a2628")); draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, -16), Vector2(18, 16)), Color("2a2628"))

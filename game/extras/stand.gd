@@ -67,7 +67,7 @@ static func people(p: Place) -> void:
 	p._mark_paths()
 
 
-const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready. The world's got no CHOICE."], "c": "ffb070"}}
+const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready."], "c": "ffb070"}}
 
 
 static func verb(id: String) -> String:
@@ -117,9 +117,9 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 		sub("stars")[id] = now
 		G.points += now - had
 		Sound.play("win")
-		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "%d Good Boy Point%s, for earning your own money." % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
+		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "+%d Good Boy Point%s" % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
-	var kept := mini(30, money / 5) # what's left once he's paid for the ingredients
+	var kept := mini(2 if g.skipped else 30, money / 5) # what's left once he's paid for the ingredients
 	Purse.earn(g, kept, "From the snack stand, after costs.")
 	g.bark(Fresh.of(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."]))
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")
@@ -400,7 +400,7 @@ class Rush extends Mini:
 	func _draw() -> void:
 		if q.is_empty(): return
 		var a := area.position
-		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: left and right to pick, up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: pick, or up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		draw_rect(Rect2(a + Vector2(22, 56), Vector2(836, 210)), Color("5a86a8"))
 		draw_rect(Rect2(a + Vector2(22, 206), Vector2(836, 60)), Color("6a9a50"))
 		for i in 12: draw_colored_polygon(PackedVector2Array([a + Vector2(22 + i * 69.7, 56), a + Vector2(22 + (i + 1) * 69.7, 56), a + Vector2(22 + (i + 0.5) * 69.7, 74)]), Color("d8484a") if i % 2 else Color("f0ece0"))

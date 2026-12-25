@@ -10,7 +10,7 @@ const INFO := {"name": "The Hole Truth", "sign": "THE HOLE TRUTH", "wide": 6.0, 
 	"verbs": {"sh_case": "Look at the donuts", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
 const NAMES := {"Dutch": "ffb0c0"}
 const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "tall": 1.04}}
-const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the MORNINGS. That's when they think I'm not looking."], "c": "ffb0c0"}}
+const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the MORNINGS."], "c": "ffb0c0"}}
 const MEDALS := {"sh_dozen": ["The Full Dozen", "I've had all twelve. Dutch shook my hand. There was sugar on it. On BOTH hands.", "Try every donut at The Hole Truth."]}
 const FACTS := ["A donut hole isn't a hole. It's the only part of the donut that ISN'T one.", "A sailor said he invented the hole, in 1847. He was sixteen. When I was sixteen I'd invented a KNOCK.", "Mathematically, a donut's the same shape as a coffee mug. That's why they get along.",
 	["@Dutch", "He gets up at two in the morning to make these. That's when I go to bed. We've waved."], ["@Dutch", "He puts the sprinkles on by hand. I asked him how many. He said, \"Enough.\" That's not a NUMBER."]]
@@ -222,6 +222,7 @@ class Dozen extends ShJob:
 	func _draw() -> void:
 		if want.is_empty(): return
 		frame("A DOZEN, OR SO: %d of %d" % [mini(n + 1, many()), many()], ("%s: put one in. [%s]: take one out. [%s]: shut the lid" % [Controls.key("use"), Controls.key("prev"), Controls.key("next")] if full() > 0 or talking() or again else "%s: put one in. [%s]: \"Could you say that again?\"" % [Controls.key("use"), Controls.key("next")]) + ". %s: stop" % Controls.key("back"))
+		room("diner")
 		var a := area.position
 		text(a + Vector2(40, 88), them[n % them.size()], 21, UI.AMBER, Kit.bold)
 		till(Vector2(720, 88))

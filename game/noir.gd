@@ -132,7 +132,7 @@ func steps() -> Array:
 			"@Wanda": func() -> void: await _all_four() if _next_fact() == "@Wanda" else await talk([["Wanda", "You're doing great, hon. Do you want a candle?"], [ME, "I told her no. I do my best work in the dark. That's what the electric company tells me."]]),
 			"@Sheriff Buckley": func() -> void: await talk([[ME, "Buckley. Dirtiest cop in the city. He'd been on the take for years. Mostly he took pie."], ["Sheriff Buckley", "I paid for this pie, Norbert."], [ME, "That's what they all say. He had a receipt. The good ones always do."]]),
 			"@Gus": func() -> void: await talk([[ME, "The piano man knew one note. He played it like it owed him money."], ["Gus", "...Is this on?"]]),
-			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I saw the whole thing, young man."], ["Norb", "WHAT did you see?"], ["Mrs. Hendershot", "Nothing. It was dark. I saw ALL of it."]]),
+			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I saw the whole thing, young man."], ["Norb", "What did you see?"], ["Mrs. Hendershot", "Nothing. It was dark. I saw ALL of it."]]),
 			"nr_don": func() -> void: await talk([[ME, "The Don. He ran the alley. Nothing went in a trash can in this town without him hearing about it."], ["Norb", "I'll be back, Don. When I've got something SHINY."]])}},
 
 	{"id": "nr_tail", "aside": true, "no_cases": true, "place": "noir", "back": "street", "goal": "Tail the big man", "sub": "White coat. Orange shoes. He's out in the rain, by the lamppost.", "at": "nr_boss", "need": ["nr_flag"],
@@ -144,7 +144,7 @@ func steps() -> Array:
 		"on": {"@Gus": _wrong,
 			"@Wanda": func() -> void: await talk([["Wanda", "Any luck, hon?"], [ME, "I told her it was nearly over. It was. For SOMEBODY."]])}},
 
-	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. The Don's a good listener. He's got no choice. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
+	{"id": "nr_quiet", "aside": true, "no_cases": true, "place": "noir", "back": "club", "goal": "Go and think, in the rain", "sub": "The alley, out past the club. He's in a trash can.", "at": "nr_don", "need": ["nr_told"], "cast": folk, "verbs": {"nr_don": "Talk to the Don"},
 		"on": {"nr_don": _quiet}},
 
 	{"id": "nr_lineup", "aside": true, "no_cases": true, "place": "noir", "spot": "club", "turn": 180.0, "goal": "Name the thief", "sub": "They're all here. There's a line of shapes behind the sheet.", "at": "nr_sheet", "need": ["nr_solved"],
@@ -199,8 +199,8 @@ func _steve() -> void:
 	if G.did("nr_steve"):
 		await talk([["Regular Steve", "I AM LIFTING THE BOX. NOW I AM NOT. THIS IS A JOB."]])
 		return
-	await talk([[ME, "The docks. Fog. Brushes the size of trees. A sign said \"WAX, $4\". Everybody's got a price."], ["Regular Steve", "I AM THE MUSCLE. I HAVE SEVERAL."], ["Norb", "You were in there, when it went dark. What did you SEE?"], ["Regular Steve", "MY EYES ARE VERY GOOD IN THE DARK. THEY ARE REGULAR EYES."],
-		["Regular Steve", "I SAW A HAT. IT WAS A GOOD HAT. IT WENT TO THE TENDER. THERE WAS A MEETING. ONLY THE HAT LEFT."], ["Norb", "Did you see a face?"], ["Regular Steve", "YES."], ["Norb", "WHOSE?"], ["Regular Steve", "IS THIS A TRICK."],
+	await talk([[ME, "The docks. Fog. Brushes the size of trees. A sign said \"WAX, $4\". Everybody's got a price."], ["Regular Steve", "I AM THE MUSCLE. I HAVE SEVERAL."], ["Norb", "You were in there, when it went dark. What did you see?"], ["Regular Steve", "MY EYES ARE VERY GOOD IN THE DARK. THEY ARE REGULAR EYES."],
+		["Regular Steve", "I SAW A HAT. IT WAS A GOOD HAT. IT WENT TO THE TENDER. THERE WAS A MEETING. ONLY THE HAT LEFT."], ["Norb", "Did you see a face?"], ["Regular Steve", "YES."], ["Norb", "Whose?"], ["Regular Steve", "IS THIS A TRICK."],
 		[ME, "He wouldn't talk. He just looked at me. Right at me. For a long, long time."], ["Regular Steve", "I AM POINTING."], [ME, "He was pointing at me. I looked behind me. There was nobody there. Clever."]])
 	await _fact("nr_steve")
 
@@ -250,9 +250,9 @@ func _quiet() -> void:
 	g.lock()
 	g.norb.pose = "sit"
 	g.stage.want_zoom = 7.0
-	await talk([[null, "chitter"], [ME, "The rain came down. The Don was eating a napkin. I sat on a crate. We'd both had a long night."], ["Norb", "I got the wrong guy, Don."], [null, "chitter"], ["Norb", "..."], ["Norb", "Can I tell you something?"],
+	await talk([[null, "chitter"], [ME, "The rain came down. The Don was eating a napkin. I sat on a crate. We'd both had a long night."], ["Norb", "I got the wrong guy, Don."], [null, "chitter"], ["Norb", "...Can I tell you something?"],
 		["Norb", "When I say it like THAT, all low, with the rain and everything... people lean in. Wanda laughed. At the thing about the legs."], ["Norb", "When I say it the other way, they look for their coat."], [null, "chitter"],
-		["Norb", "I know it's the coat closet, Don."], ["Norb", "I know it's the CAR WASH. I'm not stupid."], ["Norb", "It's just nice in here. Somebody walks in, and they need something, and it's ME they need."], ["Norb", "..."], ["Norb", "Don't tell Wanda. She held a candle for me and everything."],
+		["Norb", "I know it's the coat closet, Don."], ["Norb", "I know it's the CAR WASH. I'm not stupid."], ["Norb", "It's just nice in here. Somebody walks in, and they need something, and it's ME they need."], ["Norb", "Don't tell Wanda. She held a candle for me and everything."],
 		[null, "item"], [ME, "He slid the nickel back."], [ME, "In this town, that's a love letter."], ["Norb", "Yeah. All right. Somebody in there still did it. And I've got a list, and a hat."], ["Norb", "I'm calling everybody IN."]])
 	g.norb.pose = "stand"
 	g.stage.want_zoom = Game.ZOOM.noir
@@ -293,13 +293,13 @@ func _lineup() -> void:
 			g.place.things["@" + ME].reach = 0.0
 			me.scale.z *= 0.03
 			await g.wait(1.6)],
-		["Norb", "Look at him. LOOK at him. Shifty. Narrow brim. He's taking NOTES. He's got crumbs in his..."], ["Norb", "..."], ["Norb", "He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
+		["Norb", "Look at him. LOOK at him. Shifty. Narrow brim. He's taking NOTES. He's got crumbs in his..."], ["Norb", "...He's doing everything I'm doing."], ["Sheriff Buckley", "That's the mirror, Norbert."], ["Norb", "..."],
 		[ME, "And then it hit me. Like a tender, in the dark."], ["Norb", "It was ME. It was me the WHOLE TIME. I ate it. In the dark. I didn't even TASTE it. I've been following myself around in the RAIN."],
 		[func() -> void:
 			g.norb.pose = "cower"
 			g.place.folk[ME].pose = "cower"
 			await g.wait(1.2)],
-		["Wanda", "We know, hon."], ["Norb", "You KNEW?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out LOUD."], ["Norb", "Then why'd you hire me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
+		["Wanda", "We know, hon."], ["Norb", "You knew?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out LOUD."], ["Norb", "Then why'd you hire me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
 		[null, "clunk"], [func() -> void:
 			g.norb.pose = "stand"
 			g.place.folk[ME].pose = "stand"
@@ -313,7 +313,7 @@ func _lineup() -> void:
 		["Norb", "But the flag. \"RESERVED, N.P.\" If I ate it, then whose tender WAS it? Who's N.P.?"], [func() -> void:
 			for n: String in ["Wanda", "Brad", "Sheriff Buckley", "Mrs. Hendershot"]: (g.place.folk[n] as Person).face_to(g.place.folk["Mom, singing"].position)
 			await g.wait(1.4)],
-		["Wanda", "It's... \"Not Pork\"."], ["Norb", "..."], ["Norb", "Oh. That makes SENSE. That's a RELIEF."], ["Mom, singing", "Norbert, hon? The little screen says it's YOU."]])
+		["Wanda", "It's... \"Not Pork\"."], ["Norb", "Oh. That makes SENSE. That's a RELIEF."], ["Mom, singing", "Norbert, hon? The little screen says it's YOU."]])
 	g.loose()
 	s.done("nr_solved")
 

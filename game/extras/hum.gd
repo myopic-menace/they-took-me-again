@@ -138,7 +138,7 @@ static func use(s: Story, id: String) -> bool:
 			put("got", 1)
 			Sound.play("item")
 			people(g.place)
-			g.ui.toast("The radio", "Hold it to a telephone pole, and turn it till it's loudest. Any pole in town will do.", Color("8ad0e8"))
+			g.ui.toast("The radio", "Hold it to any telephone pole, and turn it till it's loudest.", Color("8ad0e8"))
 			G.save()
 		"hu_spot": await _found(g)
 		"hu_box": _count(g, n)
@@ -237,10 +237,11 @@ static func _count(g: Game, n: int) -> void:
 ## It ticks faster, the closer he gets.
 static func tick(g: Game, dt: float) -> void:
 	if g.place.key != "pudding" or num("met") == 0: return
+	var far := g.norb.position.distance_to(spot(g.place))
+	if far < 45.0: Sound.aside(0.6 - far / 90.0) # he's listening for something
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = 1.0
-	var far := g.norb.position.distance_to(spot(g.place))
 	if far > 45.0: return
 	_wait = lerpf(0.16, 1.1, far / 45.0)
 	Sound.play("tick", -7.0 - far * 0.2, 1.5 - far * 0.012)

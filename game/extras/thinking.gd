@@ -150,7 +150,15 @@ const INSIDE := [
 
 ## What he could be thinking here and now, on top of what's already on the list.
 static func with(s: Story, l: Array) -> Array:
-	return l + _now(s, ANY, s.g.weather.outside() and s.g.place.inside < 0) + _now(s, AT.get(G.place, []) if s.g.place == null or s.g.place.inside_house == "" else INSIDE)
+	return l + _now(s, ANY, s.g.weather.outside() and s.g.place.inside < 0) + _now(s, _here(s.g))
+
+
+## What goes with where he's standing. A spaceship and his own basement are built out of rooms as well, and they've got thoughts
+## of their own. The ones for a stranger's living room are only for a stranger's living room, not for a diner, and not for home.
+static func _here(g: Game) -> Array:
+	var p := g.place
+	if p == null or not p.sky or p.inside_house == "": return AT.get(G.place, [])
+	return INSIDE if p.inside_house in ["ida", "steve", "glorna"] or HsHomes.home_now(g) != "" or p.key == "hm_court" else []
 
 
 ## sky: whether there's any day, night or rain to see where he is.
@@ -178,7 +186,11 @@ static func robot(g: Game) -> void:
 			if t.length() > 150: bad.call("%d letters: %s" % [t.length(), t])
 			if seen.has(t): bad.call("twice: " + t)
 			seen[t] = true
-	await g.go("pudding", "porch")
+	for q: Array in [["pudding", "kitchen", []], ["pudding", "ida", INSIDE], ["ship", "lab", AT.ship], ["basement", "room", AT.basement], ["pudding", "porch", AT.pudding]]:
+		if q[0] == "pudding" and not g.get_place("pudding").spots.has(q[1]): bad.call("no such spot: " + q[1]); continue
+		await g.go(q[0], q[1])
+		await g.wait(0.3)
+		if _here(g) != q[2]: bad.call("the wrong thoughts at " + q[1])
 	var said := {}
 	for n in 40:
 		var t: String = g.story.muse()

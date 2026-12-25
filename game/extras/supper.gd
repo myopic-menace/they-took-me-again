@@ -12,17 +12,17 @@ const MENU := [
 	["MEATLOAF, BUT ROUND", [["Mom", "The loaf pan was in the sink, so I used the cake pan."], ["Norb", "So it's a CAKE."], ["Mom", "You can blow on it if you like, sweetie."]], "8a5030"],
 	["BREAKFAST", [["Norb", "This is breakfast."], ["Mom", "It is."], ["Norb", "It's SUPPERTIME."], ["Mom", "I know that, hon. The eggs don't."]], "f0d050"],
 	["DINOSAUR TENDERS", [["Mom", "I made you the dinosaurs."], ["Norb", "...These are all STEGOSAURUSES."], ["Mom", "I went through the bag."]], "d09040"],
-	["SOUP", [["Norb", "What's IN it?"], ["Mom", "Everything that was on the second shelf."], ["Norb", "And what's on the second shelf NOW?"], ["Mom", "A lovely clean shelf."]], "c86a30"],
+	["SOUP", [["Norb", "What's in it?"], ["Mom", "Everything that was on the second shelf."], ["Norb", "And what's on the second shelf now?"], ["Mom", "A lovely clean shelf."]], "c86a30"],
 	["SPAGHETTI", [["Norb", "It's STRING. It's a board you can EAT."], ["Mom", "Don't pin it to anything, hon."]], "e0b860"],
 	["FISH STICKS", [["Norb", "What kind of fish is a STICK?"], ["Mom", "A tidy one."]], "d8a050"],
-	["IDA'S CASSEROLE", [["Mom", "Ida sent a casserole over."], ["Norb", "What does she want to KNOW?"], ["Mom", "What time you went to bed."], ["Norb", "...It's a GOOD casserole. Tell her two."]], "b8a060"],
+	["IDA'S CASSEROLE", [["Mom", "Ida sent a casserole over."], ["Norb", "What does she want to know?"], ["Mom", "What time you went to bed."], ["Norb", "...It's a GOOD casserole. Tell her two."]], "b8a060"],
 	["GRILLED CHEESE", [["Mom", "I cut it in triangles."], ["Norb", "Triangles are the strongest SHAPE, Mother."], ["Mom", "I can cut you squares, hon."], ["Norb", "No. It's what they'd use for a BRIDGE."]], "e0a848"],
 	["CHILI", [["Norb", "How hot is it?"], ["Mom", "I wrote it on the lid."], ["Norb", "It says \"SOME\"."], ["Mom", "I had a taste, and I went with \"some\"."]], "a03828"],
-	["LEFTOVERS", [["Norb", "Left over from WHAT?"], ["Mom", "You'll recognize bits of it."], ["Norb", "...HELLO, Tuesday."]], "9a7850"],
-	["PANCAKES", [["Mom", "This one came out like Florida."], ["Norb", "Has anybody ELSE seen this?"], ["Mom", "I had Idaho. It was a bit dry."]], "d8a860"],
+	["LEFTOVERS", [["Norb", "Left over from what?"], ["Mom", "You'll recognize bits of it."], ["Norb", "...HELLO, Tuesday."]], "9a7850"],
+	["PANCAKES", [["Mom", "This one came out like Florida."], ["Norb", "Has anybody else seen this?"], ["Mom", "I had Idaho. It was a bit dry."]], "d8a860"],
 	["POT PIE", [["Norb", "There's a lid on it."], ["Mom", "That's the crust, sweetie."], ["Norb", "I'll go in through the ROOF."]], "d0a058"],
-	["TACOS", [["Mom", "It's tacos. You build your own."], ["Norb", "Are there PLANS?"], ["Mom", "You put it in the thing, hon."], ["Norb", "And who signs OFF on it?"]], "d8a030"],
-	["ROAST CHICKEN", [["Norb", "What's the OCCASION?"], ["Mom", "The pan was on sale. And then I had a pan."]], "c88038"],
+	["TACOS", [["Mom", "It's tacos. You build your own."], ["Norb", "Are there plans?"], ["Mom", "You put it in the thing, hon."], ["Norb", "And who signs off on it?"]], "d8a030"],
+	["ROAST CHICKEN", [["Norb", "What's the occasion?"], ["Mom", "The pan was on sale. And then I had a pan."]], "c88038"],
 	["SALAD", [["Mom", "Don't make that face."], ["Norb", "This is my face for EVIDENCE."], ["Mom", "There's bacon under it."], ["Norb", "...I'd like to REOPEN the salad."]], "6a9a40"],
 	["STUFFED PEPPERS", [["Mom", "It's a pepper with supper in it."], ["Norb", "So the bowl's a vegetable."], ["Mom", "You can eat the bowl, hon."], ["Norb", "That's the most efficient thing you've ever MADE."]], "4a8a3a"],
 	["CORN DOGS", [["Norb", "It's on a stick."], ["Mom", "It's Friday."], ["Norb", "It's Wednesday."], ["Mom", "It felt like a Friday, so I got the sticks out."]], "c08038"],
@@ -84,7 +84,7 @@ const DID := {
 		[["Norb", "I think we've got a cat who's working for somebody."], ["Mom", "Is it the one with the bell?"], ["Norb", "He TAKES IT OFF, Mother."]]],
 	"debate": [[["Norb", "I won a debate today."], ["Mom", "Did they know they were in one?"], ["Norb", "By the END."]], [["Norb", "I said \"well, actually\", and somebody said \"go on\"."], ["Mom", "Oh, sweetie."]],
 		[["Norb", "I ran out of things to say."], ["Mom", "What did you do?"], ["Norb", "I listened to him. It's a very aggressive move."]]],
-	"goings": [[["Norb", "There's something going on in town."], ["Mom", "I know, hon. We all went and had a look at it."], ["Norb", "Did you take NOTES?"], ["Mom", "I took a sandwich."]], [["Norb", "I've been looking into that thing in town."], ["Mom", "Everybody says you're being very thorough."], ["Norb", "Who's EVERYBODY?"]],
+	"goings": [[["Norb", "There's something going on in town."], ["Mom", "I know, hon. We all went and had a look at it."], ["Norb", "Did you take notes?"], ["Mom", "I took a sandwich."]], [["Norb", "I've been looking into that thing in town."], ["Mom", "Everybody says you're being very thorough."], ["Norb", "Who's EVERYBODY?"]],
 		[["Norb", "Half the town's out there looking at it."], ["Mom", "Is it doing anything?"], ["Norb", "It's being looked at. It's very GOOD at it."]]],
 	"arcade": [[["Norb", "I went to the arcade."], ["Mom", "Did you see my name up there?"], ["Norb", "...We don't have to talk about that."]], [["Norb", "I gave a machine a quarter, and it gave me a LESSON."], ["Mom", "That's what your father said about parking meters."]],
 		[["Norb", "There was a line behind me."], ["Mom", "Were they waiting?"], ["Norb", "They were WATCHING, Mother. There's a difference. One of them had a pretzel."]]],
@@ -250,7 +250,7 @@ static func sit(s: Story) -> void:
 	Purse.earn(g, PAY, "Supper, and a Good Boy Point. Mom's put it by his plate.")
 	if n <= WORDS.length(): await g.play(Door.new({"n": n, "new": true}))
 	if n > WORDS.length(): g.bark(AFTER[n % AFTER.size()])
-	elif n == WORDS.length(): await Workshop.say(s, [["Norb", "\"PROUD OF YOU, SWEETIE.\""], ["Norb", "..."], ["Norb", "It wasn't YOGURT."]] + ([["Mom", "I only put one up at a time, hon."], ["Norb", "WHY?"], ["Mom", "I wanted you to come up for the next one."]] if in_ else [["Norb", "It was never about the yogurt. It was ME. I've been reading my own MAIL."]]))
+	elif n == WORDS.length(): await Workshop.say(s, [["Norb", "\"PROUD OF YOU, SWEETIE.\""], ["Norb", "..."], ["Norb", "It wasn't YOGURT."]] + ([["Mom", "I only put one up at a time, hon."], ["Norb", "Why?"], ["Mom", "I wanted you to come up for the next one."]] if in_ else [["Norb", "It was never about the yogurt. It was ME. I've been reading my own MAIL."]]))
 	if n == 10 and "td_napkin" not in G.owned: await s._new_hat("td_napkin")
 	Today.deal()
 	Medals.give(g)

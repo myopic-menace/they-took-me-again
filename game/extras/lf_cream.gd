@@ -26,6 +26,7 @@ static var _t := {}
 static var _wait := 30.0
 static var _beat := 0
 static var _next := 0.0
+static var _rounds := 0
 static var _hold := false
 static var _heard := -1
 
@@ -89,12 +90,18 @@ const FAR_OFF := 5
 static func _steps(g: Game, leg: Dictionary, from := 0.0) -> int:
 	var me := Vector2(g.norb.position.x, g.norb.position.z)
 	var at: Array = [leg]
+	var out := {} # the roads out of each crossing
+	for k: Dictionary in Traffic.legs(g.place): out.get_or_add(k.from, []).append(k)
+	var been := {} # every one it's looked down: further on is never nearer
 	for n in FAR_OFF:
 		var on: Array = []
 		for q: Dictionary in at:
 			var a: Vector2 = q.a + q.d * from
 			if Geometry2D.get_closest_point_to_segment(me, a, q.b).distance_to(me) < 8.0 and (me - a).dot(q.d) > 0.0: return n
-			for k: Dictionary in Traffic.legs(g.place): if k.from == q.to and q.to >= 0 and k.d.dot(q.d) > -0.5 and not k in on: on.append(k)
+			for k: Dictionary in out.get(q.to, []) if q.to >= 0 else []:
+				if k.d.dot(q.d) <= -0.5 or been.has([k.from, k.to, k.a]): continue
+				been[[k.from, k.to, k.a]] = true
+				on.append(k)
 		at = on
 		from = 0.0
 	return FAR_OFF
@@ -134,10 +141,18 @@ static func _go(g: Game) -> void:
 
 
 static func _sing(dt: float, far: float) -> void:
+	if far < 44.0 and _next < 1.0: Sound.aside(1.2 - far / 40.0) # or there are two tunes on at once
 	_next -= dt
 	if _next > 0.0: return
 	_next = 0.27
 	_beat = (_beat + 1) % TUNE.size()
+	if _beat == 0:
+		_rounds += 1
+		if _rounds > 2: # it's eight notes. Nobody could stand it all afternoon
+			_rounds = 0
+			_next = 16.0
+			_beat = -1
+			return
 	if TUNE[_beat] > -99 and far < 44.0 and Game.me and not Game.me.robot: Sound.play("cn_pin", -10.0 - far * 0.42, pow(2.0, TUNE[_beat] / 12.0))
 
 

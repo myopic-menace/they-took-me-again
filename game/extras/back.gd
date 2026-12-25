@@ -9,7 +9,7 @@ extends RefCounted
 ## polite (crossings on green), jay (on red), order (what's coming), due, book (pages read), signed, n_<id> (times used).
 
 const PLACES := {"bk_woods": {"door": "in", "out": "bk_out", "zoom": 13.0, "cases": true}}
-const NEWS := {"back": {"when": ["trust", 3], "in": "pudding", "thing": "bk_way", "say": ["There's a gap in the trees", "At the top of Spoon Lane, by the library. It's not on the map. HE drew the map."], "c": "9ad07a"}}
+const NEWS := {"back": {"when": ["trust", 3], "in": "pudding", "thing": "bk_way", "say": ["There's a gap in the trees", "At the top of Spoon Lane, by the library. It's not on the map."], "c": "9ad07a"}}
 const HATS := [["blazefedora", "Blaze Fedora", "It's what you wear in the woods, so nobody takes you for a deer. The DEER gave it to me.", "won"]]
 const MEDALS := {"bk_all": ["Off My Own Map", "Thirteen things. All behind my HOUSE. I've been facing the wrong WAY.", "Find everything there is to find behind Maple Street."],
 	"bk_toys": ["Collect All Six", "I've got the set. I'm not going to PLAY with them. ...I'm going to play with them.", "Get all six toys from the second window."],
@@ -303,17 +303,17 @@ static func _door(g: Game, n: int) -> void:
 
 const FOOD := [["A bag ($3)", "One bag."], ["The other bag ($3)", "The OTHER bag."], ["Soup ($3)", "Soup. I've got my hands OUT."], ["(Just looking)", ""]]
 const HELLO_ := [
-	[["The Speaker", "WELCOME TO THE DRIVE-THROUGH. CAN I TAKE YOUR ORDER."], ["Norb", "Where ARE you?"], ["The Speaker", "NEBRASKA, SIR."], ["Norb", "Can you SEE me?"], ["The Speaker", "I CAN HEAR LEAVES, SIR."]],
+	[["The Speaker", "WELCOME TO THE DRIVE-THROUGH. CAN I TAKE YOUR ORDER."], ["Norb", "Where are you?"], ["The Speaker", "NEBRASKA, SIR."], ["Norb", "Can you see me?"], ["The Speaker", "I CAN HEAR LEAVES, SIR."]],
 	[["The Speaker", "WELCOME BACK, SIR. THE USUAL?"], ["Norb", "I've got a USUAL?"], ["The Speaker", "YOU'RE THE ONLY ONE WHO COMES, SIR. IT'S ALL THE USUAL."]],
 	[["The Speaker", "HOW'S THE WEATHER THERE, SIR?"], ["Norb", "Trees."], ["The Speaker", "OH, THAT'S NICE. WE'VE GOT A LOT OF SKY."]],
 	[["The Speaker", "IT'S MY BIRTHDAY, SIR."], ["Norb", "Happy BIRTHDAY."], ["The Speaker", "THANK YOU, SIR. PLEASE PULL FORWARD."], ["Norb", "...I'd have got you something."]],
-	[["The Speaker", "CAN I ASK YOU SOMETHING, SIR? WHAT'S IT LOOK LIKE?"], ["Norb", "What does WHAT look like?"], ["The Speaker", "THE DRIVE-THROUGH."], ["Norb", "...It's the nicest one I've ever been to."], ["The Speaker", "OH, GOOD. I'D WONDERED."]],
+	[["The Speaker", "CAN I ASK YOU SOMETHING, SIR? WHAT'S IT LOOK LIKE?"], ["Norb", "What does what look like?"], ["The Speaker", "THE DRIVE-THROUGH."], ["Norb", "...It's the nicest one I've ever been to."], ["The Speaker", "OH, GOOD. I'D WONDERED."]],
 ]
 
 
 static func _order(g: Game, n: int) -> void:
 	if num("order") > 0:
-		await g.talk([["The Speaker", "PLEASE PULL FORWARD TO THE SECOND WINDOW, SIR."], ["Norb", "Where IS it?"], ["The Speaker", "AFTER THE FIRST ONE, SIR."]] if n % 2 else [["Norb", "Is it READY?"], ["The Speaker", "IT'S BEEN READY SINCE BEFORE YOU ASKED, SIR. THAT'S OUR PROMISE." if ready_() else "NEARLY, SIR. HE'S WASHING IT."]])
+		await g.talk([["The Speaker", "PLEASE PULL FORWARD TO THE SECOND WINDOW, SIR."], ["Norb", "Where is it?"], ["The Speaker", "AFTER THE FIRST ONE, SIR."]] if n % 2 else [["Norb", "Is it ready?"], ["The Speaker", "IT'S BEEN READY SINCE BEFORE YOU ASKED, SIR. THAT'S OUR PROMISE." if ready_() else "NEARLY, SIR. HE'S WASHING IT."]])
 		return
 	await g.talk(HELLO_[mini(num("orders"), HELLO_.size() - 1)] if n == 0 or num("orders") < HELLO_.size() else [["The Speaker", "GO AHEAD WHEN YOU'RE READY, SIR."]])
 	g.lock()
@@ -324,8 +324,8 @@ static func _order(g: Game, n: int) -> void:
 		await g.talk([["The Speaker", "TAKE YOUR TIME, SIR. I'M HERE TILL FIVE."]])
 		return
 	if not Purse.spend(3):
-		await g.talk([["Norb", "I've got $%d. It's $3." % Purse.cash()], ["The Speaker", "THAT'S ALL RIGHT, SIR. HE'LL PUT IT ON YOUR TAB."], ["Norb", "WHO will?"], ["The Speaker", "SECOND WINDOW, SIR."]])
-	else: await g.talk([["Norb", FOOD[i][1]], ["The Speaker", "THAT'S A GOOD ONE, SIR. SECOND WINDOW."], ["Norb", "Where's the FIRST window?"], ["The Speaker", "WE DON'T TALK ABOUT IT, SIR."]] if num("orders") == 0 else [["Norb", FOOD[i][1]], ["The Speaker", "SECOND WINDOW, SIR. MIND THE ROOTS."]])
+		await g.talk([["Norb", "I've got $%d. It's $3." % Purse.cash()], ["The Speaker", "THAT'S ALL RIGHT, SIR. HE'LL PUT IT ON YOUR TAB."], ["Norb", "Who will?"], ["The Speaker", "SECOND WINDOW, SIR."]])
+	else: await g.talk([["Norb", FOOD[i][1]], ["The Speaker", "THAT'S A GOOD ONE, SIR. SECOND WINDOW."], ["Norb", "Where's the first window?"], ["The Speaker", "WE DON'T TALK ABOUT IT, SIR."]] if num("orders") == 0 else [["Norb", FOOD[i][1]], ["The Speaker", "SECOND WINDOW, SIR. MIND THE ROOTS."]])
 	put("order", i + 1)
 	put("orders", num("orders") + 1)
 	put("due", G.seconds + 25.0)
@@ -560,9 +560,10 @@ static func _crossed(g: Game) -> void:
 ## It plays by itself, over there, with the end missing.
 static func _jingle(g: Game, dt: float) -> void:
 	if num("cone") > 0: return
+	var far := g.norb.position.distance_to(Vector3(23.4, 0, 39.4))
+	if far < 24.0: Sound.aside(1.2 - far / 24.0)
 	_tune -= dt
 	if _tune > 0.0: return
-	var far := g.norb.position.distance_to(Vector3(23.4, 0, 39.4))
 	if far > 24.0:
 		_tune = 1.0
 		return

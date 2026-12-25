@@ -424,7 +424,7 @@ static func _book(s: Story) -> void:
 		put("book")
 		await say(s, [["Norb", "It's Dad's. It's his handwriting. It's got a coffee ring on it from NINETEEN NINETY FOUR."], ["Norb", "\"THINGS TO BUILD WITH NORB. WHEN HE'S TEN.\""], ["Norb", "..."], ["Norb", "There's six pages. They're DRAWINGS. They're treasure maps, for somebody who never reads the INSTRUCTIONS."], ["Norb", "He went out for solder the week before I was ten."],
 			["Norb", "All right. I'm thirty four. I'll read SOME of it."]])
-		g.ui.toast("The junk workshop", "Each page wants three things. They're in drawers, bins and boxes, all over town. The tin on the bench finds one now and then.", UI.AMBER)
+		g.ui.toast("The junk workshop", "Each page wants three things, from drawers, bins and boxes around town.", UI.AMBER)
 		G.save()
 	if parts() == 6 and at("radio") == 0:
 		await _finish(s)
@@ -496,7 +496,7 @@ static func _fern(s: Story) -> void:
 	if at("fern") == 0:
 		put("fern")
 		await say(s, [["Fern, front desk", "Welcome to Stor-Mor. Have you lost it, or are you leaving it?"], ["Norb", "I'm looking for something my dad left. In 1994."], ["Fern, front desk", "Name?"], ["Norb", "Plunkett."], ["Fern, front desk", "..."], ["Fern, front desk", "Which Plunkett?"], ["Norb", "There's more than ONE?"],
-			["Fern, front desk", "I can't tell you what's in the units. I can't tell you who's in the units."], ["Norb", "WHO'S in the units?"], ["Fern, front desk", "I've said too much. There's six. Mind Unit 1. He's just had his lunch."]])
+			["Fern, front desk", "I can't tell you what's in the units. I can't tell you who's in the units."], ["Norb", "Who's in the units?"], ["Fern, front desk", "I've said too much. There's six. Mind Unit 1. He's just had his lunch."]])
 		return
 	await say(s, [[["Fern, front desk", "We've had one theft in thirty years. Somebody broke in and left a couch."]], [["Fern, front desk", "People say, \"I'll be back for it in the spring.\" I never ask which."]], [["Fern, front desk", "I've got a unit myself. I go in on my break. I look at my old desk."]]][_next("fern", 3)])
 
@@ -548,8 +548,8 @@ static func _stor(s: Story, id: String) -> void:
 static func _harold(s: Story) -> void:
 	if at("harold") == 0:
 		put("harold")
-		await say(s, [["Harold, Unit 1", "Oh! Is it spring?"], ["Norb", "...Do you LIVE in here?"], ["Harold, Unit 1", "No, no. I'm being stored."], ["Norb", "By WHO?"], ["Harold, Unit 1", "My wife. We had the floors done. It was only going to be the weekend."], ["Norb", "When was that?"], ["Harold, Unit 1", "What color's the bridge now?"], ["Norb", "What BRIDGE?"], ["Harold, Unit 1", "Then it's been a while."],
-			["Norb", "Do you want me to get you OUT?"], ["Harold, Unit 1", "She comes on Sundays. She brings soup. We've never got on better."], ["Harold, Unit 1", "Eleven dollars a month. Dry. Quiet. Nobody asks me to look at the gutters."], ["Norb", "..."], ["Norb", "Have they got any others going?"]])
+		await say(s, [["Harold, Unit 1", "Oh! Is it spring?"], ["Norb", "...Do you live in here?"], ["Harold, Unit 1", "No, no. I'm being stored."], ["Norb", "By who?"], ["Harold, Unit 1", "My wife. We had the floors done. It was only going to be the weekend."], ["Norb", "When was that?"], ["Harold, Unit 1", "What color's the bridge now?"], ["Norb", "What bridge?"], ["Harold, Unit 1", "Then it's been a while."],
+			["Norb", "Do you want me to get you out?"], ["Harold, Unit 1", "She comes on Sundays. She brings soup. We've never got on better."], ["Harold, Unit 1", "Eleven dollars a month. Dry. Quiet. Nobody asks me to look at the gutters."], ["Norb", "..."], ["Norb", "Have they got any others going?"]])
 		return
 	await say(s, [[["Harold, Unit 1", "I'm insured, you know. Up to four hundred dollars."]], [["Harold, Unit 1", "She turns me around once a month. So I don't fade on one side."]], [["Harold, Unit 1", "The man in Two's very quiet. All three of him."]]][_next("harold", 3)])
 
@@ -559,7 +559,7 @@ static func _third(s: Story) -> void:
 		put("third")
 		await say(s, [["A Third Peterson", "Morning."], ["Norb", "PETERSON. ...Which one are you?"], ["A Third Peterson", "I'm the other one."], ["Norb", "I've MET the other one."], ["A Third Peterson", "You've met the other two."], ["Norb", "THERE'S THREE OF YOU?"], ["A Third Peterson", "Two on, one off. It's a lot of walking, being a Peterson."],
 			["Norb", "So who came first?"], ["A Third Peterson", "I did. We agreed I wouldn't mention it."], ["Norb", "So one of them says HE did, and the other one says he's LYING..."], ["A Third Peterson", "And I stay in here, on Wednesdays, and I think about it."], ["Norb", "I KNEW it. I had it down as two. I UNDERSHOT."]])
-		s.g.ui.toast("The Petersons", "There's three. They've got a schedule. Don't tell the other two he told you.", UI.AMBER)
+		s.g.ui.toast("The Petersons", "There's three. Don't tell the other two.", UI.AMBER)
 		return
 	await say(s, [[["A Third Peterson", "I'm on in twenty minutes. Is there anything on my tie?"]], [["A Third Peterson", "One of us got married. We don't bring it up."]], [["A Third Peterson", "If you see my brother, act like you only know of the one."]]][_next("third", 3)])
 
@@ -585,14 +585,14 @@ static func _roof(s: Story, id: String) -> void:
 			if at("iou") == 0:
 				put("iou")
 				await say(s, [["Norb", "It's got a bow on it. \"FOR CHAMP.\" This is IT."], [null, "clunk"], ["Norb", "It's empty. There's a piece of paper."], ["Norb", "\"I.O.U. ONE AERIAL. IT WAS THE FINALS. I DIDN'T SAY THIS OUT LOUD.\""], ["Norb", "There's no name. It's just got a little drawing of a man, leaning on nothing."]])
-				g.ui.toast("I.O.U. one aerial", "Somebody up here borrowed it. Somebody who doesn't say things out loud. There's another roof, the other way.", UI.AMBER)
+				g.ui.toast("I.O.U. one aerial", "Somebody quiet borrowed it. There's another roof, the other way.", UI.AMBER)
 			else: g.bark("Paid in full. I've kept the bow." if at("part_hook") > 0 else "\"I.O.U. ONE AERIAL.\" Signed by a man leaning on nothing.")
 		"ws_aerial":
 			g.bark("He's gone back to a coat hanger. I've told him. NINETY PERCENT of aerials are secretly that." if at("part_hook") > 0 else "It's a tiny television. It's got a really NICE aerial on. There's a sticker on the aerial. \"FOR CHAMP.\"")
 
 
 static func _man(s: Story) -> void:
-	await say(s, [["The Man, up a ladder", "Don't come any closer. You'll tip it."], ["Norb", "It's a BUILDING."], ["The Man, up a ladder", "I went up a rung. Then I went up another one. Then there weren't any more, and I was HERE."], ["Norb", "How long have you BEEN here?"], ["The Man, up a ladder", "What day is it?"], ["Norb", "I never know that."], ["The Man, up a ladder", "I saw the top of everything. The top of the bank. The top of a BUS. There's a sandwich up there. On the bus."],
+	await say(s, [["The Man, up a ladder", "Don't come any closer. You'll tip it."], ["Norb", "It's a BUILDING."], ["The Man, up a ladder", "I went up a rung. Then I went up another one. Then there weren't any more, and I was HERE."], ["Norb", "How long have you been here?"], ["The Man, up a ladder", "What day is it?"], ["Norb", "I never know that."], ["The Man, up a ladder", "I saw the top of everything. The top of the bank. The top of a BUS. There's a sandwich up there. On the bus."],
 		["The Man, up a ladder", "I'm scared of heights. My dad was scared of heights. How do I get down?"]])
 	await quiz(s, ["\"Look down. It's not that far.\"", "\"Jump. I'll catch you.\"", "\"Look at the ladder. You've carried it for years. Let it carry YOU.\""], [["The Man, up a ladder", "I looked. It's WORSE. There's more of it than there was."], ["The Man, up a ladder", "I've seen you catch things."], []], 2)
 	await say(s, [["The Man, up a ladder", "..."], ["The Man, up a ladder", "It's only ever been over my shoulder. I've never been over its."], ["The Man, up a ladder", "All right. One rung. ...Two."], [null, "steps"], ["The Man, up a ladder", "HEY! I CAN SEE THE BOTTOM OF EVERYTHING!"], ["Norb", "That's just the GROUND."]])
@@ -606,8 +606,8 @@ static func _mime(s: Story) -> void:
 	var M := "The Mime, off duty"
 	if at("mime") == 0:
 		put("mime")
-		await say(s, [[M, "Oh, thank GOODNESS. A person. Sit down. Don't sit there. Sit anywhere. Do you want tea? I've got a kettle. It's a REAL one. How are YOU? Don't answer, I'll go first."], ["Norb", "...You can TALK?"], [M, "Can I TALK? I've never STOPPED. I came out talking. My mother said the doctor had to go and lie down."],
-			["Norb", "But you're the MIME."], [M, "It was that or prison."], ["Norb", "For WHAT?"], [M, "Talking. In the library. For six days."], [M, "So it's eight hours in the box, not a word, and then I come up here, and I let it all OUT. I talk to the pigeons. I talk to the kettle. The pigeons have asked me to talk to the KETTLE."],
+		await say(s, [[M, "Oh, thank GOODNESS. A person. Sit down. Don't sit there. Sit anywhere. Do you want tea? I've got a kettle. It's a REAL one. How are YOU? Don't answer, I'll go first."], ["Norb", "...You can talk?"], [M, "Can I TALK? I've never STOPPED. I came out talking. My mother said the doctor had to go and lie down."],
+			["Norb", "But you're the MIME."], [M, "It was that or prison."], ["Norb", "For what?"], [M, "Talking. In the library. For six days."], [M, "So it's eight hours in the box, not a word, and then I come up here, and I let it all OUT. I talk to the pigeons. I talk to the kettle. The pigeons have asked me to talk to the KETTLE."],
 			["Norb", "Is the box real?"], [M, "I pay RENT on it."]])
 	if at("part_hook") > 0:
 		if await WsMime.offer(s): return
@@ -745,13 +745,13 @@ static func _seat(s: Story, who: String) -> void:
 		return
 	if at("sat") == 0:
 		put("sat")
-		await say(s, [["The Chair, 1978", "Ah. You're from Upstairs."], ["Norb", "...Am I?"], ["The Chair, 1978", "He's from Upstairs. Joan, put that he's from Upstairs."], ["Joan, minutes", "\"A man came in. He's from Upstairs.\""], ["Norb", "What's the meeting ABOUT?"], ["Roger", "Oh, we can't get into that NOW."], ["The Chair, 1978", "It was called for nine o'clock. On a Monday. In 1978."], ["Norb", "Who CALLED it?"], ["The Chair, 1978", "..."], ["Joan, minutes", "..."], ["The Intern", "We thought it was you."],
+		await say(s, [["The Chair, 1978", "Ah. You're from Upstairs."], ["Norb", "...Am I?"], ["The Chair, 1978", "He's from Upstairs. Joan, put that he's from Upstairs."], ["Joan, minutes", "\"A man came in. He's from Upstairs.\""], ["Norb", "What's the meeting about?"], ["Roger", "Oh, we can't get into that NOW."], ["The Chair, 1978", "It was called for nine o'clock. On a Monday. In 1978."], ["Norb", "Who called it?"], ["The Chair, 1978", "..."], ["Joan, minutes", "..."], ["The Intern", "We thought it was you."],
 			["The Chair, 1978", "It can't end until every item's dealt with. That's the rule. Sit down. You'll need to nod when it's a nod, and you'll need to keep VERY still when anybody says \"volunteer\"."]])
 	else: await say(s, [["The Chair, 1978", "Shall we pick it up from the top?"], ["Roger", "Let's."]])
 	while true:
 		var k := await g.play(Nod.new({}))
 		if k >= 0.6 or g.robot: break
-		await say(s, [["The Chair, 1978", "I'm sensing you've got a lot of energy."], ["Joan, minutes", "I've put him down for the bake sale. All of it."]] + ([["Somebody's Husband", "It's all right. Just do what Roger does. He nods with his WHOLE neck."]] if at("nods") > 0 else [["Norb", "Can we go from the TOP?"]]))
+		await say(s, [["The Chair, 1978", "I'm sensing you've got a lot of energy."], ["Joan, minutes", "I've put him down for the bake sale. All of it."]] + ([["Somebody's Husband", "It's all right. Just do what Roger does. He nods with his WHOLE neck."]] if at("nods") > 0 else [["Norb", "Can we go from the top?"]]))
 		put("nods", at("nods") + 1)
 		if at("nods") >= 3: # they're nothing if not patient
 			await say(s, [["The Chair, 1978", "You know what? Let's take that all as read."]])
@@ -774,9 +774,9 @@ static func _crew(s: Story, who: String) -> void:
 		return
 	if at("crewmet") == 0:
 		put("crewmet")
-		await say(s, [["Norb", "Who ARE you?"], ["Weatherman Dell", "Weatherman Dell. Weatherman Nell. We're the weather balloon."], ["Norb", "..."], ["Norb", "The WHAT?"], ["Weatherman Nell", "The weather balloon. Launched October, 1974. We were told to stay up till we heard. We haven't heard."], ["Weatherman Dell", "The radio's stuck. It only gets accordion."],
-			["Norb", "Every time I saw a light. Every single time. The Bureau wrote back, and said it was a balloon."], ["Weatherman Dell", "That'd be us."], ["Norb", "They were telling the TRUTH?"], ["Weatherman Nell", "Are you all right? You've gone the color of a cloud."], ["Norb", "I need to sit down. I need to sit down on the SKY."],
-			["Weatherman Dell", "Well, this is an honor. We've got a whole book about you."], ["Norb", "About ME?"], ["Weatherman Dell", "It's on the desk."]])
+		await say(s, [["Norb", "Who are you?"], ["Weatherman Dell", "Weatherman Dell. Weatherman Nell. We're the weather balloon."], ["Norb", "..."], ["Norb", "The what?"], ["Weatherman Nell", "The weather balloon. Launched October, 1974. We were told to stay up till we heard. We haven't heard."], ["Weatherman Dell", "The radio's stuck. It only gets accordion."],
+			["Norb", "Every time I saw a light. Every single time. The Bureau wrote back, and said it was a balloon."], ["Weatherman Dell", "That'd be us."], ["Norb", "They were telling the truth?"], ["Weatherman Nell", "Are you all right? You've gone the color of a cloud."], ["Norb", "I need to sit down. I need to sit down on the SKY."],
+			["Weatherman Dell", "Well, this is an honor. We've got a whole book about you."], ["Norb", "About me?"], ["Weatherman Dell", "It's on the desk."]])
 		return
 	if at("logs") == 0:
 		await say(s, [["Weatherman Nell", "Have a look at the desk. Go on. It's our best work."]])
@@ -1239,7 +1239,7 @@ class Nod extends Mini:
 		tip = 1.0
 
 	func _draw() -> void:
-		frame("ANY OTHER BUSINESS", "%s: nod. Or don't. Never nod at work that doesn't have a name on it." % Controls.key("use"))
+		frame("ANY OTHER BUSINESS", "%s: nod. Never nod at work without a name on it." % Controls.key("use"))
 		var c := area.get_center()
 		draw_rect(Rect2(area.position + Vector2(24, 62), Vector2(832, 340)), Color("a89a7c"))
 		draw_rect(Rect2(area.position + Vector2(24, 300), Vector2(832, 102)), Color("7a5636"))

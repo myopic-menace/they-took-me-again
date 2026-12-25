@@ -30,11 +30,17 @@ Leaving the basement builds the whole town, so everything counts.
 - Nothing goes over every thing or every person in town each frame. `g._about` has what's near him, `Life` only runs what's
   within 60 metres, and a `tick` starts with whatever sends it home soonest.
 - `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way.
-- When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
+- When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it only
+  goes over what has changed, so the change has to have gone through those two, or be a door's `lock`.
 - Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
 - New pictures: WebP, `compress/mode=1` and `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
 - `tests/ahead.gd` lists the shapes the town is made of when it's packaged, and `Kit.get_ahead()` makes them a few at a time
-  behind the title. A prop that's new is picked up by itself.
+  behind the title. A prop that's new is picked up by itself. Somebody new who turns up while he's walking about has to be in a list
+  that it reads: making a person in front of him is a hitch.
+- A sign that's put up after the town is built: `place._note_writing(it)`. `_find_writing()` looks through all of town, 10 ms.
+- `Extras.wants`, and the words by the button, are asked a few times a second, not every frame. What's put down shows at once.
+- `tests/smooth.tscn` walks, rides and goes through doors, and says which frames took long enough to be felt, and where. Out in town
+  none should be over 40 ms on the computer that checks it.
 
 ## What isn't built yet
 A lot or one of the GROUNDS with nothing on it gets a plain front with one word on it (Streets.FRONTS and STANDING). A `BUILDERS` file has a
@@ -49,7 +55,7 @@ there's a house (`p.house` or `Closed.building`) inside it.
 
 ## So that he can see behind it
 
-A building he's near leaves out whatever's in front of something outdoors that he can see (`Place._see_round()`, `building.gdshader`). Its inside never shows. Houses, shut lots, and big props such as trailers get this by themselves. Trees don't. `tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
+A building he's west or north of leaves out whatever's in front of the ground behind it (`Place._see_round()`, `building.gdshader`). Its inside never shows. Houses, shut lots, and big props such as trailers get this by themselves. Trees don't. `tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
 
 ## A spot for a story
 
@@ -59,3 +65,10 @@ Something that has to turn up somewhere in the new streets gets a place in `Stre
 ## The landmarks
 `extras/landmarks.gd`: the church, the lodge, the trailer park, the corn with the circles in it, and the three factories. `ON` says which of the GROUNDS each is on.
 The factories, the trailers, the back of the church and the inside of the lodge never open, and there's nothing in the game that will. No case goes there.
+
+## His map
+`atlas.gd` gets the streets' names from `Streets.names()` and what's on them from `Streets.notes()`. `Atlas.address(place, at)` says where anything is
+("Library, Maple Street"), and The Files and the line under the map use it. With the arrow turned off it's all he has to go by, so a case's hint mustn't
+name a street that the thing isn't on: `addresses()` in `tests/hands.gd` checks. Pictures: `tests/mapshots.tscn`.
+
+`game/known.gd` says where things are when town isn't built yet (The Files, opened in the basement). Nobody writes it by hand. After a new case, or when something a case goes to has moved, run `godot --headless --path game res://tests/known.tscn -- --write`. `hands.tscn` fails if it's out of date.

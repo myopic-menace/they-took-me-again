@@ -284,7 +284,7 @@ func murder() -> void:
 	await talk([["Mrs. Applegate", "Lord Plumley! He's been MURDERED! Again!"], ["Mrs. Applegate", "Nobody leave! The gong's in %d minutes, and somebody's got to say who did it!" % minutes()]])
 	g.loose()
 	_busy = false
-	g.ui.toast("%d minutes till the gong" % minutes(), "Every question's a minute, and so's everything I look at. The casebook's in the hall.", UI.AMBER)
+	g.ui.toast("%d minutes till the gong" % minutes(), "Every question and every look takes one. The casebook's in the hall.", UI.AMBER)
 
 
 # ================================================================ the Plumley Arms
@@ -532,7 +532,7 @@ func _steps() -> Array:
 				s.done("ca_told"),
 			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be MURDERED."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Watch the rug, I need the rug."]])}},
 
-	{"id": "ca_night", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Find out who did it, before the gong", "sub": "The body, the flour, the glove. Then everybody. Every question's a minute. When I know, it's the casebook, in the hall.", "at": func() -> String: return next(), "need": ["ca_accused"],
+	{"id": "ca_night", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Find out who did it, before the gong", "sub": "Every question's a minute. When I know, it's the casebook, in the hall.", "at": func() -> String: return next(), "need": ["ca_accused"],
 		"cast": func() -> void:
 			if G.place != INN: return
 			if night.is_empty(): deal()
@@ -540,7 +540,7 @@ func _steps() -> Array:
 		"on": {"@Mrs. Applegate": func() -> void:
 			await talk([["Mrs. Applegate", "%d minutes, my love. Two of them'll have been together. They always are. It's one of the OTHERS." % minutes()]])}},
 
-	{"id": "ca_kitchen", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Follow the body", "sub": "They've carried him into the kitchen. He sniffed. Under the sheet. DEAD MEN DON'T SNIFF.", "at": func() -> String: return "ca_script" if G.did("ca_lester") else "@Lester", "need": ["ca_lester", "ca_read"],
+	{"id": "ca_kitchen", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Follow the body", "sub": "He's in the kitchen. He sniffed. DEAD MEN DON'T SNIFF.", "at": func() -> String: return "ca_script" if G.did("ca_lester") else "@Lester", "need": ["ca_lester", "ca_read"],
 		"cast": cast,
 		"on": {
 			"@Lester": func() -> void:
@@ -557,7 +557,7 @@ func _steps() -> Array:
 				s.done("ca_read")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the Plumley Arms, any time I like. It's somebody else every Saturday.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to the Plumley Arms, any time.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			night = {}
 			G.flags["resume_spot"] = "circuit"

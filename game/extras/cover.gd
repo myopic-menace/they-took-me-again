@@ -98,6 +98,10 @@ func _town() -> void:
 	_put(AGENT, 57.0, 36.4, 270, "arms")
 	for q: Array in [["Vleem", 17.0, 60.2, 0], ["Vleem 2", 18.4, 58.8, 270], ["Vleem 3", 15.2, 58.6, 90]]: _put(q[0], q[1], q[2], q[3])
 	if G.did("cu_j_wigs"): _wigs()
+	for q: Array in [["Sheriff Buckley", "6a7a9a"], ["Mrs. Hendershot", "c8a0b0"], ["Ms. Quill", "7a9a7a"], ["Wanda", "d8b070"], ["Kiran", "8a4a4a"]]: # it's one in the morning
+		var l: Dictionary = Cast.look(q[0]).duplicate()
+		l["coat"] = q[1]
+		if g.place.folk.has(q[0]): g.place.folk[q[0]].wear(l)
 	for i in 5:
 		if not g.place.things.has("cu_pole%d" % i) and not G.did("cu_p%d" % i) and str(s.now.id) == "cu_night":
 			g.place.put("cu_pole", POLES[i][0], POLES[i][1], 0, {}, Places.u("cu_pole%d" % i, "My posters", "", {"reach": 1.7}))
@@ -185,7 +189,7 @@ func _steps() -> Array:
 			"cork": _cork},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
-	{"id": "cu_night", "aside": true, "no_cases": true, "place": "pudding", "spot": "copshop", "turn": 60.0, "hour": 1.0, "title": ["PUDDING FALLS, 1 AM.", "Everybody's Up"], "goal": JOBS[0][1], "sub": JOBS[0][2], "goals": JOBS, "need": ["cu_j_ship", "cu_j_steve", "cu_j_wigs", "cu_j_poles"],
+	{"id": "cu_night", "aside": true, "no_cases": true, "place": "pudding", "spot": Vector3(89.4, 0, 36.7), "turn": 60.0, "hour": 1.0, "title": ["PUDDING FALLS, 1 AM.", "Everybody's Up"], "goal": JOBS[0][1], "sub": JOBS[0][2], "goals": JOBS, "need": ["cu_j_ship", "cu_j_steve", "cu_j_wigs", "cu_j_poles"],
 		"at": func() -> String:
 			for q: Array in JOBS:
 				if G.did(q[0]): continue
@@ -202,6 +206,7 @@ func _steps() -> Array:
 		"cast": _town,
 		"run": func() -> void:
 			g.lock()
+			g.cam(Vector3(90.6, 0, 37.4), 10.5)
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
 			await say("Norb", "Look at them. The whole town. In BATHROBES.")
@@ -209,6 +214,7 @@ func _steps() -> Array:
 			await say("Norb", "...")
 			await say("Norb", "Right. It's got to be hidden, it's got to be NORMAL, and it's got to be done by dawn.")
 			g.hush()
+			g.cam_back()
 			g.loose(),
 		"on": _jobs(),
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
@@ -289,6 +295,7 @@ func _steps() -> Array:
 			for id: String in ["tv_truck"]:
 				if g.place.things.has(id): g.place.remove(id)
 			g.loose()
+			G.flags["resume_spot"] = "lanes"
 			s.come_back()}]
 
 
@@ -334,6 +341,8 @@ func _hide() -> void:
 	await g.ui.fade(1.0, 0.35)
 	G.flags["cu_j_ship"] = true
 	_ship()
+	g.norb.position = Vector3(88.5, 0, 36.7) # a castle's got corners
+	g.norb.face_to(Vector3(88.5, 0, 40.4))
 	g.place._mark_paths()
 	await g.ui.fade(0.0, 0.35)
 	g.loose()
@@ -578,7 +587,7 @@ class Bland extends Mini:
 		_on()
 
 	func _draw() -> void:
-		frame("SAY NOTHING INTERESTING", "%s to swallow a word before it gets out. Let the boring ones go." % Controls.key("use"))
+		frame("SAY NOTHING INTERESTING", "%s to swallow a word. Let the boring ones go." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("3a3428"))
 		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 420)), Color("40392c"))

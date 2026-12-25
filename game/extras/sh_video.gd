@@ -11,18 +11,18 @@ const INFO := {"name": "Rewind Or Else", "sign": "REWIND OR ELSE", "wide": 6.4, 
 	"verbs": {"sh_tapes": "Help people pick a tape", "sh_demo": "Put a dollar in the demo set", "sh_slot": "Look at the returns box", "sh_back": "Peek behind the curtain", "lr_slot": "Drop something in"}}
 const NAMES := {"Rory": "ffc860"}
 const LOOKS := {"Rory": {"skin": "c89070", "hair": "2a2024", "hair_style": "long", "top": "e8a020", "legs": "2a3050", "badge": true, "tall": 1.05}}
-const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. You take them home, and then you have to bring them BACK. It's like a library with threats."], "c": "ffc860"}}
+const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. It's like a library with threats."], "c": "ffc860"}}
 const MEDALS := {"sh_endings": ["Spoiled", "I've seen how everything ends. I'm very calm now.", "See the last five minutes of every film at Rewind Or Else."]}
 const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT.", "There's more than a mile of tape in some of those. If you got lost, you could follow it OUT.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
 	["@Rory", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Rory", "He's never been late with a tape. He's never TAKEN one."]]
 const HELLO := [["Rory", "Hey. Welcome to Rewind Or Else."], ["Norb", "Or else what?"], ["Rory", "Nobody's found out. Everybody rewinds."], ["Norb", "What's good?"], ["Rory", "I don't know. I haven't seen any of them."], ["Norb", "You work in a VIDEO STORE."],
-	["Rory", "I don't want to be biased."], ["Norb", "..."], ["Norb", "That's the most professional thing I've ever HEARD."]]
+	["Rory", "I don't want to be biased."], ["Norb", "...That's the most professional thing I've ever HEARD."]]
 const TALK := [
 	[["Rory", "A lady brought one back from 1991."], ["Norb", "What did she owe?"], ["Rory", "Six thousand dollars. I said, \"Did you like it?\" She said, \"It was all right.\" I let her go."]],
 	[["Norb", "What do people rent the most?"], ["Rory", "\"Dog Mayor.\""], ["Norb", "What do they rent the least?"], ["Rory", "\"Dog Mayor 2: The Recount.\""]],
 	[["Rory", "Somebody taped over one. It's meant to be a car chase. It's forty minutes of a birthday."], ["Norb", "Did you take it off the shelf?"], ["Rory", "No, it's our second most popular tape. He gets a bike."]],
-	[["Norb", "Don't you ever wonder how they END?"], ["Rory", "Every night, man."], ["Norb", "So WATCH one."], ["Rory", "Then I'd have one less."]],
-	[["Rory", "They keep saying video stores are finished."], ["Norb", "Who's THEY?"], ["Rory", "Everybody who comes in to rent a video."]]]
+	[["Norb", "Don't you ever wonder how they end?"], ["Rory", "Every night, man."], ["Norb", "So WATCH one."], ["Rory", "Then I'd have one less."]],
+	[["Rory", "They keep saying video stores are finished."], ["Norb", "Who's they?"], ["Rory", "Everybody who comes in to rent a video."]]]
 const TAGS := ["funny", "scary", "sad", "romance", "loud", "quiet", "animals", "food", "boats", "cars", "long"]
 ## [name, color, what sort of thing it is, what it says on the back, how it ends]
 const FILMS := [
@@ -157,6 +157,7 @@ class Picks extends ShJob:
 	func _draw() -> void:
 		if shelf.is_empty(): return
 		frame("SOMETHING GOOD: %d of %d" % [mini(n + 1, many()), many()], "%s: read the boxes. %s: \"You want THIS one.\" %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		room("studio")
 		var a := area.position
 		text(a + Vector2(40, 84), them[n % them.size()], 21, UI.AMBER, Kit.bold)
 		words(Rect2(40, 92, 800, 62), words_, 23, UI.TEXT, Kit.hand)

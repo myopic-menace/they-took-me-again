@@ -12,6 +12,7 @@ func _ready() -> void:
 	g = Game.new()
 	add_child(g)
 	for i in 10: await get_tree().process_frame
+	for c in g.ui.over.get_children(): c.queue_free() # the title: a press between two small games would start a new one from it
 	G.wipe()
 	G.step_id = "after"
 	G.chapter = 7
@@ -59,14 +60,16 @@ func _mash(key: String, n: int) -> bool:
 			down[a] = not down.get(a, false)
 	_up(down)
 	var long := 90
+	var trail := []
 	for t in 12: # back opens the pause page, or shuts a page, and there may be a question about another go
 		var menu := _menu()
+		trail.append([menu.rows.map(func(q: Array) -> String: return q[0] if q[0] is String else "?") if menu else [], g.game_on != null and g.game_on.ended, get_tree().paused, g.ui.over.get_children().map(func(c: Node) -> String: return c.get_class() + str(c.get_script().get_global_name() if c.get_script() else ""))])
 		if menu:
 			var rows: Array = menu.rows.filter(func(q: Array) -> bool: return q.size() > 1 and q[1] is Callable)
 			var skip := rows.filter(func(q: Array) -> bool: return q[0] is String and q[0] == "Skip this bit")
 			if rows.is_empty(): break
 			long = 90 if skip.is_empty() else 30 * 90 # he finishes it by himself, and that takes him a while
-			(skip[0] if not skip.is_empty() else rows[-1])[1].call()
+			(skip[0] if not skip.is_empty() else rows[0] if rows[0][0] is String and rows[0][0] == "Back to it" else rows[-1])[1].call() # it was over just as he paused: the last row there is to leave the game
 		else:
 			_press("g_back", true)
 			await get_tree().process_frame
@@ -78,6 +81,7 @@ func _mash(key: String, n: int) -> bool:
 				return true
 			if _menu() and _menu() != menu: break
 	print("MASH: no way out of %s, time %d" % [key, n + 1])
+	for q: Array in trail: print("MASH: ", q)
 	return false
 
 

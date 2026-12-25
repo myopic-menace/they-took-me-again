@@ -220,7 +220,7 @@ static func matched(g: Game) -> void:
 			sub("sets")[q[0]] = true
 			G.points += 1
 			Sound.play("win")
-			g.ui.toast("A matching set: " + q[1], "%d of %d. A Good Boy Point, for sticking at something." % [sub("sets").size(), SETS.size()], Color("ffb070"))
+			g.ui.toast("A matching set: " + q[1], "%d of %d. +1 Good Boy Point" % [sub("sets").size(), SETS.size()], Color("ffb070"))
 			g.bark(q[4])
 
 
@@ -261,7 +261,7 @@ static func _cover(s: Story) -> void:
 	G.points += 1
 	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
 	Sound.play("win")
-	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. Mom bought six copies, and gave him a Good Boy Point." % [num("issue"), ISSUES.size()], Color("ffb070"))
+	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. +1 Good Boy Point" % [num("issue"), ISSUES.size()], Color("ffb070"))
 
 
 static func _got(id: String) -> bool:
@@ -316,7 +316,7 @@ static func people(p: Place) -> void:
 
 
 ## He's got a plan.
-const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR. It just doesn't know it yet."], "c": "ffb070"}}
+const NEWS := {"lair": {"when": ["board", 9], "in": "basement", "thing": "lr_plans", "say": ["The Master Plan", "It's on the floor by the comics. This isn't a basement. It's a LAIR."], "c": "ffb070"}}
 
 
 static func _throne(p: Place) -> void:
@@ -916,7 +916,7 @@ class Plan extends Mini:
 					end(1.0)
 					return
 			"cash":
-				if not Purse.spend(Lair.PRICES[r[1]]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+				if not Purse.spend(Lair.PRICES[r[1]], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 				else:
 					Lair.sub("own")[r[1]] = true
 					Sound.play("win")
@@ -926,7 +926,7 @@ class Plan extends Mini:
 			"paint":
 				if Paint.up(r[1]): said = "That's what's there NOW."
 				elif not Paint.has(r[1]):
-					if not Purse.spend(Paint.find(r[1])[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+					if not Purse.spend(Paint.find(r[1])[2], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 					else: Paint.sub("own")[r[1]] = true
 			"throne":
 				if G.points < Lair.THRONE[Lair.num("throne")][0]: said = "Not enough Good Boy Points. Mom's chart has chores on it."

@@ -119,7 +119,7 @@ const WHO := {
 ## And other ways of saying the same four things, so the next case doesn't sound like the last one.
 const MORE := {
 	"Mom": [["I was at {at}, hon. With {who}. We only meant to stay a minute.", "Out, sweetie! At {at}. With {who}. I wore the good earrings."],
-		["I was right here, hon. I had a bath, and I had a think. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
+		["I was right here, hon. I took a bath, and I thought things over. Nobody saw either one.", "I had an early night, sweetie. You'll have to take my word for it."],
 		["Well, you got there, hon. I left you a casserole for when you did.", "I nearly told you at breakfast. You were enjoying your eggs."],
 		["It wasn't me, sweetie. Did you try asking nicely? ...You did? Well. Ask somebody else nicely.", "Me? No, hon. I'd have used the good tape."]],
 	"Mrs. Hendershot": [["{at}. With {who}. We arrived at ten past. I left first. I like to see who stays.", "I was at {at}, dear, with {who}. I've got a receipt, and I've got a sketch."],
@@ -363,7 +363,7 @@ static func open(s: Story) -> void:
 	Sound.play("paper")
 	await s._case_talk([["Sheriff Buckley", q[2]], ["Norb", ["I'll take the case.", "Say no more. ...Say a BIT more.", "This has all the marks of something ENORMOUS. Or something quite small.", "Nobody leave town. ...I'll tell them myself. I'll go around.", "Finally. A crime worthy of my HAT.", "Give me an hour, and a clean pencil.", "I've got a theory already. It's wrong, but it's a START.", "That's how it always begins. Something small, on a Tuesday."][rng.randi() % 8]]])
 	s.people(G.place)
-	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. %s opens the notebook." % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
+	g.ui.toast("The Petty Drawer: " + q[1], "%d people to talk to. Notebook: %s" % [G.petty.now.them.size(), Controls.key("board")], UI.AMBER)
 	G.save()
 
 
@@ -390,7 +390,7 @@ static func use(s: Story, id: String) -> void:
 	await s._case_talk([["Norb", q[3 + i][1]], ["Norb", sign_[1]]])
 	c.found[i] = true
 	Sound.play("clue")
-	g.ui.toast("Clue: " + sign_[2], "There's a trail. It goes to: %s." % thing(q[4][0]) if i == 0 else "Now see who that fits. %s opens the notebook." % Controls.key("board"), UI.GREEN)
+	g.ui.toast("Clue: " + sign_[2], "The trail goes to: %s." % thing(q[4][0]) if i == 0 else "See who that fits, in the notebook (%s)." % Controls.key("board"), UI.GREEN)
 	G.save()
 
 
@@ -424,7 +424,7 @@ static func _ask(s: Story, who: String) -> void:
 	for k: String in SIGNS: notes.append(SIGNS[k][int(c.signs[who][k])][0])
 	Sound.play("item")
 	g.ui.toast("Notebook: " + who, " ".join(notes), UI.GREEN)
-	if unmet().is_empty() and c.found[1]: g.ui.toast("That's everybody", "Whoever did it fits both clues, and nobody backs them up. %s opens the notebook. Then see the Sheriff." % Controls.key("board"), UI.AMBER)
+	if unmet().is_empty() and c.found[1]: g.ui.toast("That's everybody", "Who fits both clues, and was alone? Check the notebook (%s), then see the Sheriff." % Controls.key("board"), UI.AMBER)
 	G.save()
 
 
@@ -492,7 +492,7 @@ static func name_(s: Story, who: String) -> void:
 	_close(s)
 	Sound.play("win")
 	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First try. That's %d in a row." % int(G.petty.streak) if first else "Second try. It still counts. I've checked.", UI.AMBER)
-	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. He used BOTH hands.", UI.GREEN)
+	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. He used BOTH hands.", UI.GREEN)
 	if solved() >= 5 and "sleuthfedora" not in G.owned: await s._new_hat("sleuthfedora")
 	G.save()
 
@@ -574,7 +574,7 @@ class Book extends Mini:
 			if c.found[i]:
 				known.append(c.clues[i])
 				got += ("" if known.size() == 1 else "  and  ") + Petty.SIGNS[c.clues[i][0]][int(c.clues[i][1])][2].to_upper()
-		text(area.position + Vector2(24, 78), got if not known.is_empty() else "No clues yet. Start where it happened.", 23, red, Kit.bold)
+		text(area.position + Vector2(24, 78), got if not known.is_empty() else "Start where it happened.", 23, red, Kit.bold)
 		var x := {"feet": 190.0, "food": 322.0, "fluff": 432.0}
 		for k: String in x: text(area.position + Vector2(x[k], 128), Petty.CALLED[k], 16, Color("5a6a7a"), Kit.bold)
 		text(area.position + Vector2(552, 128), "SAYS THEY WERE", 16, Color("5a6a7a"), Kit.bold)
@@ -590,10 +590,10 @@ class Book extends Mini:
 			var col := Color(ink, 0.38) if out else ink
 			text(r.position + Vector2(6, 28), who, 22 if who != "Mrs. Hendershot" else 20, col, Kit.bold)
 			if who == Petty.NOBODY_FITS:
-				text(r.position + Vector2(190, 28), "Nobody on the list fits. It was something else.", 20, col, Kit.hand)
+				text(r.position + Vector2(190, 28), "Nobody fits. It was something else.", 20, col, Kit.hand)
 				continue
 			if who not in c.met:
-				text(r.position + Vector2(170, 28), "Haven't talked to them yet.", 20, Color(ink, 0.7), Kit.hand)
+				text(r.position + Vector2(170, 28), "Not asked yet", 20, Color(ink, 0.7), Kit.hand)
 				continue
 			for k: String in x:
 				var v := int(c.signs[who][k])
@@ -605,4 +605,4 @@ class Book extends Mini:
 				text(r.position + Vector2(532, 19), (s[0] as String).get_slice(",", 0), 18, col, Kit.hand)
 				text(r.position + Vector2(532, 38), "with " + " and ".join(s[1]), 18 if (s[1] as Array).size() < 2 else 16, col, Kit.hand)
 			if out: draw_line(r.position + Vector2(4, 22), r.position + Vector2(834, 21), Color(red, 0.75), 2.5)
-		text(area.position + Vector2(24, 488), "%s. %d solved, %d got away." % [Petty.rank(), Petty.solved(), int(G.petty.gone)], 18, Color("5a6a7a"))
+		text(area.position + Vector2(24, 488), "%s: %d solved" % [Petty.rank(), Petty.solved()], 18, Color("5a6a7a"))

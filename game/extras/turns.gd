@@ -7,6 +7,8 @@ extends RefCounted
 ## A stop has "mini": "turns:key", and the key's in SETS. What goes in each is written out over the class that plays it.
 
 const SETS := {
+	"sample": {"kind": "squeak", "title": "ONE SMALL SAMPLE", "ask": "It's not breathing in if it's for SCIENCE.",
+		"words": ["This", "is a", "SERIOUS", "inquiry.", "I'm a", "calm", "and", "ordinary", "man."], "name": "NORBERT PLUN...", "last": "\"...KETT!\" ...Who SAID that?"},
 	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "She's going to say things. I've got three papers. One of them's got her NAME on it, more or less.",
 		"papers": ["The Gulp 'n' Go sold every tender it had. Paid in quarters, and one pie.", "Forty bags. Empty. Not one crumb, and the sauce is still sealed.", "She patted a tender. She told it \"not yet\"."],
 		"says": [["I haven't bought a tender since June, hon. I've gone right off them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
@@ -256,6 +258,39 @@ const SETS := {
 	"shuffle": {"kind": "shuffle", "title": "HOLDING MY PLACE", "ask": "When Lyle moves up, I move up. Not BEFORE. There are only two rules, and that's the big one.",
 		"good": ["One step! We're MOVING. It's really happening.", "Another one. They must be letting people IN.", "I can smell the front. It smells like a FARM. A nice one.", "That's four. I can see what Lyle uses in his HAIR.", "Five. I'm standing in Lyle's SHOES. I mean I'm IN them."],
 		"soon": ["Sorry. SORRY. I thought you'd gone.", "That was his heel. He's being very nice about it.", "He was only shifting his WEIGHT. He's allowed to do that."], "late": "A pigeon's cut IN. It just walked in. It didn't even look at me!"},
+	"guests": {"kind": "guests", "title": "PUTTING THEM TO SLEEP", "title2": "\"So. ENVELOPES.\"", "ask": "I need a subject that NOBODY can join in with. If one of them likes it, he'll wake up.",
+		"who": [["His cousin", "boats", "3a5a7a", "6a4a2c"], ["The other cousin", "driving", "7a3a3a", "2a2224"], ["Curt", "snacks", "5a6a3a", "a87a4a"]],
+		"go": [[["The history of the paper clip", -1], ["Twelve kinds of knot", 0, "Oh! Do the bowline!"], ["How roads get their numbers", 1, "Now, I took the 80 to get here."]],
+			[["Who decides how long a yard is", -1], ["The man who invented the corn chip", 2, "I'd like to shake his hand."], ["Lighthouses that had to be moved", 0, "We've moored by one of those!"]],
+			[["Why the alphabet's in that order", -1], ["What's in the glue on an envelope", 2, "Is that the minty kind? I like that kind."], ["Bridges with a weight limit", 1, "Want to know what mine weighs?"]],
+			[["The underneath of carpets", -1], ["Salt, and where they keep it", 2, "Did somebody say chips?"], ["Water, and what floats", 0, "You know what floats? MINE does."]],
+			[["Forms you fill in to get other forms", -1], ["Cheese that's been to space", 2, "Did it come back?"], ["The inventor of the parking space", 1, "I got a great one outside!"]]],
+		"good": ["His cousin's stopped CHEWING.", "The other cousin just looked at his watch. It's not even ON.", "There goes ONE. He said he'd left the oven on. In Nebraska.", "That's two. He didn't even look for his HAT.", "And that's CURT. He shook my hand. He said it was lovely, and what time's breakfast?"]},
+	"right": {"kind": "right", "title": "HE WAS RIGHT ABOUT", "ask": "There's room for ONE thing. She's got to agree with it.",
+		"says": [["ALIENS", "I'd want you to show your work, dear.", false], ["THE TENDERS", "Full marks. You showed your work.", true], ["THE MOON", "You told the class it was a LAMP, Norbert.", false], ["PIGEONS", "We had one in class for a week. It napped.", false],
+			["THE BUS", "It was only late. It wasn't following you.", false], ["ONE THING", "That's a C, dear. But a C is a pass.", true], ["HIS SHOELACES", "They're undone right now.", false], ["NAPS", "You said somebody ought to stay up. ...Well. Somebody ought to.", true]]},
+	"homes": {"kind": "homes", "title": "EVERYBODY OUT, EVERYBODY IN", "ask": "One house is empty. Whose IS it? Look at what's inside, and send them home.",
+		"who": [["Dudley", "It's the smallest one. There's a clock in every room, and one in the FRIDGE.", "I'll have to buy a pillow."], ["Eunice", "There's a scrapbook. It's got one clipping in it, about some BEANS.", "They kept my beans! They've been dusting my BEANS!"],
+			["Howie", "There are nineteen pairs of pants. They've all got the TAGS on.", "I know how this ends. I read ahead."], ["Prue", "The table's set for dinner. It's for this coming FRIDAY.", "Finally! I've been ready since March!"], ["Winslow", "It's all beds. Even the kitchen's a BED.", "Mm? ...Oh, that's the good one. That's MY one."]],
+		"no": ["Oh, no, that isn't mine. It's lovely, though.", "I couldn't. I'd only get used to it.", "It's very nice. It's just not very ME.", "I'll wait. I don't want to be any trouble."], "happy": ["I'm in! I'm not coming out again.", "I'm fine where I am. For once."],
+		"good": "That's all five. It took four minutes. It took them MONTHS not to mention it.", "all": "Everybody's home. The clock's empty. It's stopped SNORING."},
+	"bump": {"kind": "bump", "title": "PLAYING A TRUCK", "ask": "When a truck goes by, everything slides one square right. I've got one FINGER. Get the black king off the table, and keep ours ON it.",
+		"games": [
+			{"men": [["w", "king", 0, 4], ["b", "king", 2, 3], ["b", "horse", 1, 1]], "keep": ["king"], "hold": [["w", "king"], ["w", "king"], ["w", "king"]]},
+			{"men": [["w", "king", 0, 3], ["w", "queen", 1, 5], ["b", "king", 2, 4], ["b", "queen", 0, 1]], "keep": ["king", "queen"], "hold": [["w", "queen"], ["w", "queen"]]},
+			{"men": [["w", "king", 1, 5], ["w", "queen", 1, 3], ["w", "horse", 2, 5], ["b", "king", 2, 3], ["b", "queen", 0, 2]], "keep": ["king", "queen"], "hold": [["w", "king"], ["w", "king"], ["w", "king"]]}],
+		"good": ["There goes the king. He didn't even say GOOD GAME.", "Off the edge! And the queen never moved a HAIR!", "That's CHECKMATE. That's better than checkmate. He's on the GRASS."],
+		"no": ["That one was OURS. It's under the bench. Again.", "It's gone down the drain. I'll get it later. Again.", "The truck's good. I'll give it that. Again."], "slow": "He's still up there. We're out of trucks till tomorrow. Again."},
+	"roll": {"kind": "roll", "title": "WHO'S A PERSON", "ask": "The Post wants a list of people. Cross out everybody who ISN'T one. Look at where he leaves the paper.",
+		"list": [["MR. A. HEDGE", "Butter Street. Leave it in him.", false, "Mr. Hedge. He was a good listener. He was a HEDGE."], ["ROSE BUSCH", "12 Syrup Street. Mind the dog.", true, "She's got a DOG. A bush wouldn't get a dog. It'd know better."],
+			["MR. F. HYDRANT", "Corner of Whisk Lane. Short, red.", false, "Short, red, and full of water. I've got an UNCLE like that. But no."], ["MS. L. POST", "Syrup Street. Tie it on.", false, "You don't tie a paper to a WOMAN."],
+			["STEPHEN STONE", "4 Waffle Street. He's upstairs.", true, "He's got an UPSTAIRS. A rock hasn't got an upstairs."], ["MRS. B. DRAIN", "Butter Street. Drop it in.", false, "She's a long way DOWN. You have to wait for the splash."],
+			["WOODY FENCE", "9 Waffle Street. Tips at Christmas.", true, "He TIPS. A fence has never given anybody a dollar."], ["MR. W. BARROW", "Behind the Finches'. Tip him first.", false, "You don't tip him MONEY. You just tip him."],
+			["IVY WALL", "7 Butter Street. Always wants two.", true, "She wants TWO. One's for her sister. Walls don't have sisters."], ["MISS STUMP", "End of Butter Street. Sit down.", false, "Everybody's sat on her. She never said a WORD."]]},
+	"stare": {"kind": "stare", "title": "WHOEVER BLINKS FIRST", "ask": "Look him in the eyes. Things are going to go by. They'll WANT you to look.",
+		"go": [["bus", [1, 0.1], "That's the Number 9. It's EARLY. Don't look. Don't LOOK."], ["pigeon", [0, -1], "There's a pigeon on his HAT. He hasn't moved. He's not even TICKLISH."], ["dog", [-1, 0.6], "That's a very good dog. I can tell without LOOKING."],
+			["donut", [-1, -0.5], "Somebody's walking by with a donut. It's got SPRINKLES. That's a trap."], ["saucer", [1, -0.8], "Something round just went over the ROOF. This is the worst day of my LIFE."]],
+		"no": ["I BLINKED. He saw. He's not even gloating.", "Dust! That was DUST! That one doesn't count.", "I wasn't blinking. I was thinking, with my eyes shut."], "good": "All right. ALL RIGHT. You win. Who TRAINED you?"},
 	"torn": {"kind": "torn", "title": "THE REST OF THE SIGN", "ask": "The wind got it in four pieces. They'll only fit ONE way. Look at how they're torn.",
 		"says": ["PLEASE WAIT", "UNTIL THIS GRASS IS UP.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
 		"good": ["It FITS. I knew it. I said GRASS, and it's grass.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
@@ -336,7 +371,8 @@ static func play(which: String) -> Mini:
 		"who": return Who.new(o)
 		"order": return Order.new(o)
 		"sink": return Sink.new(o)
-		"tries": return Tries.new(o)
+		"tries": return Tries.new(o.merged({"key": which}))
+		"squeak": return Goes.Sample.new(o)
 		"pairs": return Pairs.new(o)
 		"ride": return FairGames.Ride.new(o)
 		"scream": return FairGames.Scream.new(o)
@@ -349,6 +385,12 @@ static func play(which: String) -> Mini:
 		"wish": return Suggest.Wish.new(o)
 		"shuffle": return TheLine.Shuffle.new(o)
 		"torn": return TheLine.Torn.new(o)
+		"guests": return TheScore.Guests.new(o)
+		"stare": return TheSteady.Stare.new(o)
+		"bump": return TheBump.Bump.new(o)
+		"roll": return FortyPapers.Roll.new(o)
+		"right": return ThePlot.Right.new(o)
+		"homes": return OneOver.Movers.new(o)
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
 		"pose": return Doing.Pose.new(o)
@@ -807,14 +849,16 @@ class Sink extends Desk:
 # ================================================================ see what gives
 class Tries extends Desk:
 	## tries: [[what he could do, what comes of it], ...], up to five. need: how many before he's seen enough.
-	## None of them's wrong. last: what he makes of it all.
+	## None of them's wrong. last: what he makes of it all. What he does for each is in goes.gd: a few seconds of really doing it.
 	var pick := 0
 	var did: Array = []
 	var shown := 0.0
 	var clock := 0.0
 	var done := false
+	var go_: Goes = null # what he's in the middle of doing
+	var oops := ""
 
-	func matters() -> int: return 0
+	func matters() -> int: return 1
 
 	func begin() -> void: said = o.get("ask", "")
 
@@ -822,8 +866,11 @@ class Tries extends Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 68 + i * 48), Vector2(396, 42))
 
+	func rolls() -> Array: return [] if go_ else super()
+
 	func auto() -> void:
-		if clock > 0.0: clock = 0.0
+		if go_: did_it()
+		elif clock > 0.0: clock = 0.0
 		else:
 			for i: int in many():
 				if i not in did:
@@ -833,6 +880,10 @@ class Tries extends Desk:
 
 	func _input(e: InputEvent) -> void:
 		if ended or done: return
+		if go_:
+			go_.input(e)
+			if Mini.pressed(e): get_viewport().set_input_as_handled()
+			return
 		var w := way(e)
 		if w.y != 0 or w.x != 0: pick = posmod(pick + (w.y if w.y != 0 else w.x), many())
 		elif e is InputEventMouseMotion:
@@ -844,15 +895,33 @@ class Tries extends Desk:
 			elif hush <= 0.0 and pick not in did: go()
 
 	func go() -> void:
+		oops = ""
+		said = ""
+		Sound.play("paper")
+		if Goes.has(o.get("key", ""), pick): go_ = Goes.new(self, o.key, pick)
+		else: came()
+
+	## However it went, something comes of it.
+	func did_it() -> void:
+		if go_.over < 0:
+			slips += 1
+			oops = Fresh.of(Goes.OOPS[go_.kind])
+		go_ = null
+		came()
+
+	func came() -> void:
 		did.append(pick)
 		shown = 0.0
 		hush = 0.6
 		clock = 4.0
-		said = ""
 		Sound.play("item")
 
 	func step(dt: float) -> void:
 		super(dt)
+		if go_:
+			go_.step(dt)
+			if go_.out > 0.75: did_it()
+			return
 		shown += dt * 46.0
 		if did.is_empty() or done: return
 		if shown < (o.tries[did[-1]][1] as String).length(): return
@@ -861,9 +930,15 @@ class Tries extends Desk:
 		done = true
 		say(o.last)
 		Sound.play("win")
-		end(1.0, 3.4)
+		end(marks(), 3.4)
+
+	func marks() -> float: return clampf(1.0 - slips * 0.15, 0.5, 1.0)
 
 	func _draw() -> void:
+		if go_:
+			frame(o.title, go_.hint())
+			go_.draw()
+			return
 		frame(o.title, "%s: pick     %s: try it     %d of %d" % [Controls.key("move"), Controls.key("use"), mini(did.size(), int(o.get("need", 3))), int(o.get("need", 3))])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		for i in many():
@@ -882,7 +957,8 @@ class Tries extends Desk:
 			while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 40, px).y > b.size.y - 40: px -= 1
 			block(b.grow(-20), words.left(int(shown)), px, INK)
 		for i in int(o.get("need", 3)): draw_circle(area.position + Vector2(470 + i * 26, 326), 8, UI.GREEN if i < did.size() else Color(0, 0, 0, 0.35))
-		if said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
+		if oops != "" and not done: block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), oops, 24, Color("ffc9a0"), Kit.hand, true)
+		elif said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
 
 
 # ================================================================ whose is it?

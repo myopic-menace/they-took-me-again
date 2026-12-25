@@ -31,7 +31,10 @@ const CASES := [
 const FACTS := ["The average person spends five years of their life waiting in LINE. I've been saving mine up. I'm going to use them all at once."]
 
 
-static func at() -> int: return int(G.cases.get("line", 0)) if G.hero == "Norb" else -1
+## Not in the middle of something else: they'd be stood in front of it.
+static func at() -> int:
+	if G.hero != "Norb" or Game.me and Game.me.story and Game.me.story.now.has("no_cases"): return -1
+	return int(G.cases.get("line", 0))
 
 
 static func people(p: Place) -> void:

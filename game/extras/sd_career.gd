@@ -23,11 +23,11 @@ const DOWN := [
 	{"who": "Priya", "asks": "What do you DO?",
 		"steps": [["I look for the TRUTH", "I moderate a FORUM", "I watch the SKY"], ["Because it's being HIDDEN", "Because somebody has to", "Because it's watching ME"], ["So people will KNOW", "So I'll be ready", "So I can say I TOLD them"], ["Because then they'd listen", "Because it's quiet, otherwise", "Because I'm USUALLY right"]],
 		"no": ["Because... it's IMPORTANT.", "Because that's how it WORKS."],
-		"end": [["Norb", "..."], ["Norb", "I don't know."], ["Priya", "Oh."], ["Priya", "Me neither!"], ["Norb", "...You don't MIND?"], ["Priya", "I don't know LOTS of things. I've got a list."], ["Norb", "I've got a list TOO."]]},
+		"end": [["Norb", "I don't know."], ["Priya", "Oh."], ["Priya", "Me neither!"], ["Norb", "...You don't mind?"], ["Priya", "I don't know LOTS of things. I've got a list."], ["Norb", "I've got a list TOO."]]},
 	{"who": "Theo", "asks": "Have you ever seen an alien?",
 		"steps": [["I've seen a LIGHT", "I've seen EVIDENCE", "Define \"SEEN\""], ["Because it was up there", "Because I had my binoculars", "Because I was the only one looking"], ["Because everybody else went to BED", "Because they don't like looking up", "Because I couldn't sleep"], ["Because what if I MISSED it", "Because it's nice, up there", "Because nobody believes me anyway"]],
 		"no": ["Because of ANGLES.", "Because the government... it's a whole CHART."],
-		"end": [["Norb", "...I don't know."], ["Theo", "I saw a light once."], ["Norb", "WHERE?"], ["Theo", "Over the garage. It went like THIS."], ["Theo", "My dad said it was a plane."], ["Norb", "What did YOU say?"], ["Theo", "I said okay."], ["Norb", "..."], ["Norb", "I believe you. You can put it on my list. You're number two hundred and six."]]},
+		"end": [["Norb", "...I don't know."], ["Theo", "I saw a light once."], ["Norb", "Where?"], ["Theo", "Over the garage. It went like THIS."], ["Theo", "My dad said it was a plane."], ["Norb", "What did YOU say?"], ["Theo", "I said okay."], ["Norb", "...I believe you. You can put it on my list. You're number two hundred and six."]]},
 	{"who": "Oscar", "asks": "Are you scared?",
 		"quick": [["Norb", "I don't know."], ["Norb", "(Ha. I've got the HANG of this.)"], ["Oscar", "Yes, you do."], ["Norb", "...What?"], ["Oscar", "You didn't know the other ones. But you'd know THAT."], ["Priya", "He's right."], ["Theo", "How do you NOT know?"], ["Norb", "(They've TURNED on me.)"]],
 		"pick": ["The telephone, when it RINGS", "Getting it WRONG, in front of people", "...Right now. The three of YOU"],
@@ -36,8 +36,8 @@ const DOWN := [
 ]
 const WHY := ["Why?", "Why?", "But why?", "WHY, though?", "Why?"]
 const REPORTS := [
-	[["Priya", "I've got a report! The lunch lady has TWO hats."], ["Norb", "At the same TIME?"], ["Priya", "One's in her bag."], ["Norb", "...Keep on it. Don't let her see the PENCIL."]],
-	[["Theo", "It was a plane."], ["Norb", "How do you KNOW?"], ["Theo", "I looked again. I had to stay up."], ["Norb", "That's the best report I've had all year. You CHECKED."], ["Theo", "It was still good, though."]],
+	[["Priya", "I've got a report! The lunch lady has TWO hats."], ["Norb", "At the same time?"], ["Priya", "One's in her bag."], ["Norb", "...Keep on it. Don't let her see the PENCIL."]],
+	[["Theo", "It was a plane."], ["Norb", "How do you know?"], ["Theo", "I looked again. I had to stay up."], ["Norb", "That's the best report I've had all year. You CHECKED."], ["Theo", "It was still good, though."]],
 	[["Oscar", "I went down the slide."], ["Norb", "And?"], ["Oscar", "I don't know! I had my eyes shut!"], ["Norb", "You'll have to go AGAIN."], ["Oscar", "I KNOW."]],
 	[[MISS, "They've stopped asking me \"why\", Mr. Plunkett."], ["Norb", "What do they ask?"], [MISS, "\"How do you know?\" Every single thing. All day long."], ["Norb", "..."], [MISS, "It's wonderful. I'm exhausted."]],
 ]
@@ -100,8 +100,8 @@ static func use(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		await g.talk(REPORTS[k % REPORTS.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[MISS, "Excuse me. Sir? In the robe?"], ["Norb", "I'm on the SIDEWALK. I'm ALLOWED on the sidewalk."], [MISS, "It's Career Day. We had an astronaut. He's got a cold."], ["Norb", "That's what they SAID it was?"], [MISS, "...Do you have a job?"], ["Norb", "I'm a MODERATOR. It's unpaid. It's sort of a calling."], ["Priya", "What's a moderator?"], [MISS, "Would you like to come and tell them?"],
-			["Norb", "In THERE?"], [MISS, "No, no. Through the fence. Nobody over four feet goes past the gate. And I'll need a slip."], ["Norb", "\"SIGNED BY A PARENT OR GUARDIAN.\""], [MISS, "It's meant for the children. But it's the only one we have."], ["Norb", "That's all right. I know where to FIND one."]])
+		await g.talk([[MISS, "Excuse me. Sir? In the robe?"], ["Norb", "I'm on the SIDEWALK. I'm ALLOWED on the sidewalk."], [MISS, "It's Career Day. We had an astronaut. He's got a cold."], ["Norb", "That's what they said it was?"], [MISS, "...Do you have a job?"], ["Norb", "I'm a MODERATOR. It's unpaid. It's sort of a calling."], ["Priya", "What's a moderator?"], [MISS, "Would you like to come and tell them?"],
+			["Norb", "In there?"], [MISS, "No, no. Through the fence. Nobody over four feet goes past the gate. And I'll need a slip."], ["Norb", "\"SIGNED BY A PARENT OR GUARDIAN.\""], [MISS, "It's meant for the children. But it's the only one we have."], ["Norb", "That's all right. I know where to FIND one."]])
 		Sides.begin(g, SIDE.id)
 	elif not has("slip"): await g.talk([[MISS, "Have you got your slip?"], ["Norb", "She has to SIGN it."], [MISS, "We'll be here. They've gone very quiet. It won't last."]])
 	else: await _talk(s)
@@ -264,7 +264,7 @@ class Hands extends Mini:
 		frame("ONE AT A TIME", "Pick a hand before they forget: left, up or right")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 250)), Color("a8c8d8"))
-		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Color("7aa860"))
+		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Sides.ground(Color("7aa860")))
 		for i in 3:
 			var c: Vector2 = a + WHERE[i]
 			var l: Dictionary = LOOKS[KIDS[i]]

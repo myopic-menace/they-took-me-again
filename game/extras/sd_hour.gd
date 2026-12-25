@@ -45,7 +45,7 @@ static func can(p: Place) -> bool:
 
 static func note() -> Dictionary:
 	if done() == 4: return {"hint": "No test. Out at 10:02. The bell, at 10:10. And a roof. I know who rang it. I'm going to sit down, and put my HAND up.", "at": "sd_ho_desk"}
-	return {"hint": "My desk's on the grass, across from the middle school. If I didn't ring that bell, somebody sitting there knows who DID. (By day. %d of 4.)" % done() if done() > 0 else "I never rang that bell. There's a desk on the grass, across from the middle school, with my name scratched in it. (By day.)", "at": "sd_ho_desk"}
+	return {"hint": "My desk's on the grass, across from the middle school. Somebody sitting there knows who rang that bell. (By day. %d of 4.)" % done() if done() > 0 else "I never rang that bell. There's a desk on the grass, across from the middle school, with my name scratched in it. (By day.)", "at": "sd_ho_desk"}
 
 
 static func got() -> Array:
@@ -140,10 +140,10 @@ static func _begin(s: Story) -> void:
 	g.face(p.folk[MISS], g.norb)
 	g.face(g.norb, p.folk[MISS])
 	await g.wait(0.5)
-	await g.talk([[MISS, "Vice Principal Crisp. I've been through the old detention book. There are five of you who never finished."], ["Norb", "Never finished WHAT?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
+	await g.talk([[MISS, "Vice Principal Crisp. I've been through the old detention book. There are five of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
 		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."]]
 		+ ([["Norb", "There's SNOW on the grass."], [MISS, "Then nobody will be tempted to nap."]] if Seasons.white(p) else []) + [
-		["Norb", "What if I just go HOME?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
+		["Norb", "What if I just go home?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
 	p.drop(MISS)
 	Sides.begin(g, SIDE.id)
 	people(p)
@@ -231,17 +231,17 @@ static func _hand_up(s: Story) -> void:
 	g.cam(Vector3(335.6, 0.4, 216.0), 6.5)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await g.talk([["Norb", "Everybody else can GO. Class DISMISSED. I've waited twenty two years to say that."], ["Norb", "And I'm going HOME."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "..."], ["Norb", "For how LONG?"], [MISS, "It's an hour. It's in the book."]])
+	await g.talk([["Norb", "Everybody else can GO. Class DISMISSED. I've waited twenty two years to say that."], ["Norb", "And I'm going HOME."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "...For how long?"], [MISS, "It's an hour. It's in the book."]])
 	await g.ui.fade(1.0, 0.5)
 	await g.wait(0.5)
 	g.ui.fade(0.0, 0.5)
 	g.norb.pose = "bored"
 	await g.wait(1.0)
-	await g.talk([["Norb", "Is that clock STOPPED?"], [MISS, "It's been four minutes."], ["Norb", "..."]])
+	await g.talk([["Norb", "Is that clock stopped?"], [MISS, "It's been four minutes."], ["Norb", "..."]])
 	miss.pose = "cheer"
 	await g.wait(0.7)
 	miss.pose = "sit"
-	await g.talk([["Norb", "YES, Miss Frye?"], [MISS, "Can I ring the bell?"], ["Norb", "..."], ["Norb", "ONE time."]])
+	await g.talk([["Norb", "YES, Miss Frye?"], [MISS, "Can I ring the bell?"], ["Norb", "ONE time."]])
 	g.norb.pose = "stand"
 	for i_ in 3:
 		Sound.play("bell", -2.0)

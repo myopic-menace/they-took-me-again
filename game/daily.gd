@@ -101,7 +101,12 @@ const NOSE := {"stride": [0, "I paced it out."], "flat": [0, "I put my foot in i
 const FOLK := ["Mrs. Hendershot", "Ms. Quill", "Kiran", "Wanda", "Dot"]
 ## Places a clue could turn up. Always somewhere he's already been able to go.
 const SPOTS := [["pudding", "statue"], ["pudding", "duckpond"], ["pudding", "swing"], ["pudding", "dinerbin"], ["pudding", "newsbox"], ["pudding", "copier"], ["pudding", "microfilm"], ["pudding", "watertower"], ["pudding", "pump"], ["pudding", "mailbox"], ["pudding", "normbin"], ["pudding", "alleycat"],
-	["farm", "scarecrow"], ["farm", "silo"], ["east", "fork"], ["east", "icebox"], ["east", "dino"], ["mall", "mallfountain"], ["mall", "gumvend"], ["hill", "hillscope"], ["hill", "records"], ["lake", "canoes"], ["lake", "outhouse"], ["fair", "bigpumpkin"], ["fair", "cider"]]
+	["farm", "scarecrow"], ["farm", "silo"], ["east", "fork"], ["east", "icebox"], ["east", "dino"], ["mall", "mallfountain"], ["mall", "gumvend"], ["hill", "hillscope"], ["hill", "records"], ["lake", "canoes"], ["lake", "outhouse"], ["fair", "bigpumpkin"], ["fair", "cider"],
+	# across town, farther with every chapter: which one it starts in, and how to find it on the map
+	["pudding", "pk_oak", 2, "The big oak, in the little park, out west on Custard Street."], ["pudding", "cv_hall_fountain", 2, "The fountain, in front of City Hall, downtown."], ["pudding", "nk_snail", 2, "The snail, at the west end of Noodle Street."],
+	["pudding", "cv_field_score", 3, "The scoreboard, at the football field, out west."], ["pudding", "nk_house", 3, "The long doghouse, on Noodle Street."], ["pudding", "es_tide", 3, "The tide table, on Last Street."], ["pudding", "es_boat", 3, "The rowboat on bricks, at the west end of Last Street."],
+	["pudding", "pk_chess", 4, "The chess tables, in the big park."], ["pudding", "pk_sundial", 4, "The sundial, in the big park."], ["pudding", "cv_old_porch", 4, "The rocking chairs, in front of the senior center, on Custard Street."], ["pudding", "pk_scarecrow", 4, "The scarecrow, in the community garden, on the east side."],
+	["pudding", "ld_vat", 5, "The vat, at the old works, by Skillet Road."], ["pudding", "ld_mail", 5, "The mailboxes, at the trailer park."], ["pudding", "cv_tower_gate", 5, "The other water tower, as far southeast as town goes."]]
 
 static var today_ := "" # for tests: pretend it's this day
 
@@ -162,7 +167,7 @@ static func deal(day: String, places: Array) -> Dictionary:
 		if _left(l, c, kinds) != 1: continue
 		if kinds.any(func(k: int) -> bool: return _left(l, c, kinds.filter(func(j: int) -> bool: return j != k)) < 2): continue # every clue has to matter
 		var spots := [["pudding", p[3]]]
-		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3])
+		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3] and (q.size() < 3 or G.chapter >= q[2]))
 		spots.append(could[rng.randi() % could.size()])
 		spots.append(["pudding", "@" + FOLK[rng.randi() % FOLK.size()]])
 		var says := []
@@ -213,6 +218,7 @@ static func now() -> Dictionary:
 
 
 static func _where(p: String, id: String) -> String:
+	for q: Array in SPOTS: if q.size() > 3 and q[1] == id: return q[3]
 	var n: String = Game.me.get_place(p).things.get(id, {}).get("name", "It") if Game.me else "It"
 	return "%s%s." % [n, {"farm": ", at Tillery Farm", "east": ", out on Route 9", "mall": ", at Pudding Plaza", "hill": ", up on WPUD Hill", "lake": ", at Lake Disappointment", "fair": ", at the Harvest Fair"}.get(p, ", in town")]
 
@@ -330,7 +336,7 @@ static func finish(s: Story) -> void:
 	if first and not old: G.daily["clean"] = int(G.daily.get("clean", 0)) + 1
 	Traits.learn("detect", 6.0)
 	Sound.play("win")
-	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s. She's proud. She doesn't know what of." % [pay, "" if pay == 1 else "s"], UI.AMBER)
+	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s" % [pay, "" if pay == 1 else "s"], UI.AMBER)
 	G.save()
 
 
@@ -431,7 +437,7 @@ class Page extends Mini:
 				draw_line(c.position + Vector2(c.size.x - 8, 8), c.position + Vector2(8, c.size.y - 8), Color(red, 0.8), 4)
 		var y := area.position.y + 226 + 244 + 14
 		if look and known.is_empty():
-			middle(Vector2(area.get_center().x, y), "Three clues to find, and one of these six did it." + (" Follow the green arrow." if Settings.arrow else " They're on the map."), 21, UI.TEXT)
+			middle(Vector2(area.get_center().x, y), "Find three clues." + ("" if Settings.arrow else " They're on the map."), 21, UI.TEXT)
 		elif said != "": middle(Vector2(area.get_center().x, y), said, 21, Color("ff8a7a"))
 		else:
 			var bits := PackedStringArray()

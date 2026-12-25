@@ -245,6 +245,8 @@ func _build_human() -> void:
 				m.box(Vector3(0, 0.095, 0.155), Vector3(0.11, 0.014, 0.015), hair.lightened(0.1))
 			"full":
 				m.ball(Vector3(0, 0.03, 0.06), Vector3(0.15, 0.12, 0.12), hair, 6)
+			"stubble":
+				m.ball(Vector3(0, 0.05, 0.035), Vector3(0.137, 0.09, 0.115), skin.lerp(hair, 0.35))
 			"tache":
 				m.soft(Vector3(0, 0.095, 0.16), Vector3(0.17, 0.045, 0.04), 0.02, hair)
 		match look.get("hair_style", "short"):
@@ -295,6 +297,15 @@ func _build_human() -> void:
 				m.bar(Vector3(0, 1.2, -0.03), Vector3(0, 1.4, -0.03), 0.02, hair).ball(Vector3(0, 1.41, -0.03), Vector3(0.03, 0.03, 0.03), Color("ff4a3a"), 0, 1.6)
 			"ring":
 				m.soft(Vector3(0, 0.15, -0.05), Vector3(0.3, 0.12, 0.2), 0.05, hair)
+			"neck": # down to the collar
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.16, 0.12, 0.16), hair)
+				m.soft(Vector3(0, 0.12, -0.07), Vector3(0.31, 0.26, 0.15), 0.06, hair)
+			"messy":
+				m.ball(Vector3(0, 0.24, -0.025), Vector3(0.155, 0.1, 0.155), hair).soft(Vector3(0, 0.17, -0.08), Vector3(0.29, 0.2, 0.15), 0.06, hair)
+				for i in 8: m.ball(Vector3(cos(i * 2.4) * 0.1, 0.3 + (i % 3) * 0.015, sin(i * 2.4) * 0.1 - 0.03), Vector3(0.055, 0.045, 0.055), hair.lightened(0.05 * (i % 2)))
+			"curl":
+				m.ball(Vector3(0, 0.23, -0.03), Vector3(0.155, 0.11, 0.15), hair)
+				for i in 14: m.ball(Vector3(cos(i * 2.4) * 0.14, 0.3 - i * 0.012, minf(sin(i * 2.4) * 0.14, 0.05) - 0.03), Vector3(0.055, 0.055, 0.055), hair.lightened(0.05 * (i % 2)))
 		if look.has("glasses"):
 			for x: float in [-1.0, 1.0]:
 				for i in 8:
@@ -785,6 +796,14 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for i in 6:
 				var a := i * TAU / 6
 				m.bar(Vector3(cos(a) * 0.145, y + 0.05, sin(a) * 0.145), Vector3(cos(a) * 0.165, y + 0.15, sin(a) * 0.165), 0.035, Color("e8b83a"), 0, 0.1, 5, 0.006)
+		"visor": # open on top
+			var c := _c("hat_c", "f0ece0")
+			m.cyl(Vector3(0, y - 0.045, -0.01), 0.166, 0.162, 0.05, c, 0, 0, 18)
+			m.soft(Vector3(0, y - 0.03, 0.2), Vector3(0.24, 0.022, 0.17), 0.02, c.darkened(0.12))
+		"bucket": # it's pulled well down
+			var c := _c("hat_c", "7a8252")
+			m.cyl(Vector3(0, y - 0.03, 0), 0.24, 0.18, 0.055, c, 15, 0, 18).cyl(Vector3(0, y + 0.02, 0), 0.182, 0.145, 0.12, c, 15, 0, 16)
+			m.cyl(Vector3(0, y + 0.025, 0), 0.185, 0.18, 0.025, c.darkened(0.25), 0, 0, 16)
 		"bowler":
 			m.cyl(Vector3(0, y, 0), 0.22, 0.22, 0.02, Color("2a2624"), 0, 0, 16).ball(Vector3(0, y + 0.02, 0), Vector3(0.16, 0.15, 0.16), Color("2a2624"))
 		"cow":
@@ -857,14 +876,15 @@ func _build_vleem() -> void:
 			m.soft(Vector3(0, 0.045, 0.21), Vector3(0.24, 0.06, 0.05), 0.025, Color("3a2a20"))
 		_hat(m, look.get("hat", ""), 0.21))
 	var count: int = look.get("eyes", 2)
+	var under := look.has("hat") # with a hat on, the eyes sit in front, below the brim
 	for i in count:
 		var x := (i - (count - 1) / 2.0) * 0.17
-		var s := _part(_head, Vector3(x, 0.19, 0.04), func(m: Kit.Mesher) -> void:
-			var up := 0.24 if not look.has("hat") else 0.02
+		var s := _part(_head, Vector3(x, 0.08 if under else 0.19, 0.115 - maxf(0.0, absf(x) - 0.1) * 1.4 if under else 0.04), func(m: Kit.Mesher) -> void:
+			var up := 0.0 if under else 0.24
 			m.bar(Vector3.ZERO, Vector3(x * 0.4, up, 0.03), 0.035, skin, 0, 0, 7)
 			m.ball(Vector3(x * 0.4, up + 0.05, 0.03), Vector3(0.1, 0.1, 0.09), skin))
 		_stalks.append(s)
-		_eye(s, Vector3(x * 0.4, (0.24 if not look.has("hat") else 0.02) + 0.06, 0.085), 0.078, 0.036)
+		_eye(s, Vector3(x * 0.4, (0.0 if under else 0.24) + 0.06, 0.085), 0.078, 0.036)
 	_mouth = _part(_head, Vector3(0, -0.02, 0.185), func(m: Kit.Mesher) -> void: m.soft(Vector3.ZERO, Vector3(0.18, 0.028, 0.05), 0.013, Color("4a2a4a")))
 	var sleeve := _c("coat", "b09a70") if look.has("coat") else skin
 	for x: float in [-1.0, 1.0]:

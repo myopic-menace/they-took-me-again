@@ -126,8 +126,7 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 		p.put("sh_hours", c.x + size(id)[2] - 0.7, c.y + size(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
 		p.remove_meta("shops_in")
-		p._find_writing()
-		p.hush(p.inside >= 0)
+		p._note_writing(p.things[sign].node)
 	var in_ := is_open or _within(p, id, here)
 	if in_:
 		p.unlock("sh_%s_door" % id)
@@ -245,8 +244,8 @@ static func rested(k: String, secs: float) -> bool:
 	return true
 
 
-static func short(s: Story, id: String, cost: int) -> bool:
-	if Purse.spend(cost): return false
+static func short(s: Story, id: String, cost: int, what := "") -> bool:
+	if Purse.spend(cost, what): return false
 	Sound.play("bonk", -8.0)
 	await s.g.talk([[info(id).who, info(id).poor % (cost - Purse.cash())]])
 	return true
@@ -261,10 +260,10 @@ static func buy(s: Story, thing: String) -> void:
 		g.bark("I've got mine. It's at home, being LOOKED at.")
 		return
 	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, PRICES[thing], Purse.cash()]], ["Buy it: $%d" % PRICES[thing]], "(Keep looking at it)") < 0: return
-	if await short(s, id, PRICES[thing]): return
+	if await short(s, id, PRICES[thing], q[1]): return
 	Lair.sub("own")[thing] = true
 	Sound.play("win")
-	g.ui.toast(q[1], "It's in the pile by the comics, in the basement. Put it wherever he likes.", Color("ffb070"))
+	g.ui.toast(q[1], "In the pile by the comics, in the basement.", Color("ffb070"))
 	g.bark(q[8])
 	G.save()
 

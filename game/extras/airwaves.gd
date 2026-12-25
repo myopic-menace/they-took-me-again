@@ -159,7 +159,7 @@ static func off(g: Game) -> void:
 	b["told"] = 1
 	b["next"] = G.seconds + GAP
 	if night() < NIGHTS.size() or over():
-		if not over(): g.ui.toast("Tonight on the dial", "That's most of it. I'll try them again in a while. That COW's still out there.", UI.AMBER)
+		if not over(): g.ui.toast("Tonight on the dial", "I'll try them again in a while.", UI.AMBER)
 		return
 	b["over"] = 1
 	for l: Array in [["Norb", "A whole dial full of stations. One COW."], ["Norb", "They all had a little piece of it. And nobody had the WHOLE thing. Nobody but me."], ["Norb", "I've been saying it for twenty years. It's all CONNECTED."],
@@ -168,7 +168,7 @@ static func off(g: Game) -> void:
 	g.hush()
 	G.cred += 3
 	Sound.play("win")
-	g.ui.toast("It's all connected", "There's a rerun on, if I ever want to go through it AGAIN.", UI.AMBER)
+	g.ui.toast("It's all connected", "There's a rerun on, if I ever want it.", UI.AMBER)
 
 
 static func hello(s: Story, who: String) -> bool:

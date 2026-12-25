@@ -123,7 +123,7 @@ func _spot() -> String:
 
 func steps() -> Array:
 	return [
-	{"id": "m_fall", "no_cases": true, "place": "pudding", "spot": "square", "hour": 11.0, "title": ["THE MAYOR IS DOWN", "Norb For Mayor"], "goal": "Get a campaign manager", "sub": "Somebody who asks a lot of questions. Somebody cheap. There's a kid, down on the corner.", "at": "@Some Kid, manager", "need": ["m_kid"],
+	{"id": "m_fall", "no_cases": true, "place": "pudding", "spot": "square", "hour": 11.0, "title": ["THE MAYOR IS DOWN", "Norb For Mayor"], "goal": "Get a campaign manager", "sub": "Somebody cheap. There's a kid, down on the corner.", "at": "@Some Kid, manager", "need": ["m_kid"],
 		"cast": folk,
 		"run": func() -> void:
 			G.flags["m_down"] = true
@@ -155,7 +155,7 @@ func steps() -> Array:
 			G.looked["slogan"] = i
 			await say("Some Kid", ["It's got manners. Old people are going to cry.", "It sounds like a threat. I love it.", "You could put that on a HAT."][i])
 			await say("Some Kid", "I charge two tenders an hour. Here's four signs and a hammer.")
-			await say("Norb", "Who gave you a HAMMER?")
+			await say("Norb", "Who gave you a hammer?")
 			await say("Some Kid", "Why?")
 			g.hush()
 			g.loose()
@@ -168,9 +168,9 @@ func steps() -> Array:
 	{"id": "m_hands", "no_cases": true, "place": "fair", "back": "bus", "goal": "Shake every hand in town", "sub": "They're all at the fair. The Number 9. Ask Chuck to form a line.", "at": "fair:@Chuck", "need": ["m_shook"],
 		"cast": folk,
 		"on": {"@Chuck": func() -> void:
-			await g.talk([["Chuck", "LADIES AND GENTLEMEN, THE CANDIDATE! FORM A LINE! HE'S HAD HIS SHOTS!"], ["Norb", "How many hands IS that?"], ["Some Kid", "All of them."]])
+			await g.talk([["Chuck", "LADIES AND GENTLEMEN, THE CANDIDATE! FORM A LINE! HE'S HAD HIS SHOTS!"], ["Norb", "How many hands is that?"], ["Some Kid", "All of them."]])
 			await g.play(Fair.Hands.new())
-			await g.talk([["Norb", "I've touched forty people. FORTY. I've got other people all OVER me."], ["Some Kid", "You're up nine points."], ["Norb", "Because of my POLICIES?"], ["Some Kid", "Because of the noise you make."],
+			await g.talk([["Norb", "I've touched forty people. FORTY. I've got other people all OVER me."], ["Some Kid", "You're up nine points."], ["Norb", "Because of my policies?"], ["Some Kid", "Because of the noise you make."],
 				["Some Kid", "There's a man over by the wheel. He says he's nobody. He's very beige."]])
 			s.done("m_shook")}},
 
@@ -210,7 +210,7 @@ func steps() -> Array:
 			await say("Agent Taupe", "No. It'll be on her counter at six.")
 			await say("Norb", "What time is it NOW? Stop the wheel. STOP THE WHEEL!")
 			await say("Agent Taupe", "It doesn't stop.")
-			await say("Norb", "...How long have you been ON here?")
+			await say("Norb", "...How long have you been on here?")
 			await say("Agent Taupe", "What month is it?")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
@@ -222,9 +222,9 @@ func steps() -> Array:
 			g.loose()
 			s.done("m_refused")}},
 
-	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "The Greasy Comet. It comes out at six. She ought to hear it from ME.", "need": ["m_paper", "m_forgiven"],
+	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "It comes out at six. She ought to hear it from ME.", "need": ["m_paper", "m_forgiven"],
 		"at": "pudding:@Wanda",
-		"goals": [["m_forgiven", "Get to Wanda before the paper does", "The Greasy Comet. It comes out at six. She ought to hear it from ME."]],
+		"goals": [["m_forgiven", "Get to Wanda before the paper does", "It comes out at six. She ought to hear it from ME."]],
 		"cast": folk,
 		"on": {"newsbox": func() -> void:
 			if not G.did("m_paper"):

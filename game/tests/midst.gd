@@ -69,6 +69,7 @@ func _ready() -> void:
 	await cards()
 	await sidetracked()
 	await skips()
+	await legs()
 	print("MIDST PASSED" if bad == 0 else "MIDST FAILED: %d" % bad)
 	Game.leave(0 if bad == 0 else 1)
 
@@ -248,18 +249,38 @@ func sidetracked() -> void:
 
 ## Norb can do a job by himself, but not for three stars.
 func skips() -> void:
-	var m := SpyGames.Decode.new({"msg": "TELL NOBODY"})
+	var m := SdEcho.Late.new({})
 	var over := []
 	var plays := func() -> void: over.append(await g.play(m))
 	plays.call()
-	await frames(5)
-	m.robot = true
+	await frames(60)
+	g.skip(m)
 	for i in 3000:
 		if not over.is_empty(): break
+		if i % 9 == 0: await press("g_use") # he's still pressing
 		await frames(1)
+	check(not over.is_empty(), "a small game he skipped ends, whatever he presses")
 	check(g.skipped and g.fair(3) == 1 and g.fair(0) == 0, "a job he skipped pays the least there is")
 	var out := {"pay": 9, "good": 5, "clean": 5}
 	g.fair_pay(out, 5)
 	check(out == {"pay": 2, "good": 4, "clean": 4}, "and so does a shift")
 	g.skipped = false
 	check(g.fair(3) == 3, "and one he did himself pays in full")
+
+
+## A scene that walks him somewhere moves his legs as well, and they stop when he does.
+func legs() -> void:
+	await jump("after")
+	await g.go("pudding", "porch")
+	await g.ui.fade(0.0, 0.0)
+	await read_on()
+	var was := g.norb._step
+	g.lock()
+	g.walk(g.norb, g.place.nearest_free(g.norb.position + Vector3(0, 0, 3.0)))
+	await frames(40)
+	check(g.norb.speed > 0.5 and g.norb._step > was + 1.0, "he walks through a scene, and doesn't slide")
+	await frames(200)
+	g.norb.speed = 2.0
+	await frames(4)
+	check(g.norb.speed == 0.0, "and stands still once he's there")
+	g.loose()

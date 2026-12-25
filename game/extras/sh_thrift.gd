@@ -11,11 +11,11 @@ const INFO := {"name": "Second Helpings", "sign": "SECOND HELPINGS", "wide": 6.8
 	"verbs": {"sh_bags": "Sort the bags", "sh_coat": "Look in the coat pocket", "sh_recline": "Look at the recliner", "sh_mugs": "Read the mugs", "lr_recline": "Lean back"}}
 const NAMES := {"Bernadine": "d8a8e0"}
 const LOOKS := {"Bernadine": {"skin": "8a5a44", "hair": "4a3a3c", "hair_style": "bun", "top": "b8689a", "pat": 16, "legs": "4a3a5a", "glasses": "e8c040", "belly": 0.3, "tall": 0.96}}
-const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_door", "say": ["A thrift store", "Second Helpings. It's everything the town's ever thrown out, with a PRICE on it. It's evidence, and they're letting people BUY it."], "c": "d8a8e0"}}
+const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_door", "say": ["A thrift store", "Second Helpings. Everything the town's ever thrown out, with a PRICE on it."], "c": "d8a8e0"}}
 const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a LIBRARY.", "Read all ten notes in the brown coat at Second Helpings."]}
 const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one BEAR.", "Every lost sock's got a brother somewhere, telling people he's an only CHILD.",
 	["@Bernadine", "She can tell you who gave anything in here, and why. She doesn't. She just raises one EYEBROW."], ["@Bernadine", "She's never thrown out a photograph. There's a whole wall of other people's uncles. She says good morning to them."]]
-const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this STOLEN?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's ASKED for any of it back?"],
+const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this stolen?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's asked for any of it back?"],
 	["Bernadine", "Sugar, your mother brings me a bag every spring."], ["Norb", "...What's in it?"], ["Bernadine", "Things you haven't noticed."]]
 const TALK := [
 	[["Bernadine", "A man bought a lamp on Monday. He donated it on Wednesday. He bought it again this morning."], ["Norb", "What does he want?"], ["Bernadine", "I think he likes the drive."]],
@@ -85,7 +85,7 @@ static func _coat(s: Story) -> void:
 	await g.say("Norb", SAID[n])
 	if n == NOTES.size() - 1:
 		await g.say("Bernadine", "You can read it, sugar. Everybody has. Why do you think nobody'll buy it?")
-		await g.say("Norb", "You KNEW?")
+		await g.say("Norb", "You knew?")
 		await g.say("Bernadine", "Who do you think keeps it on the end of the rack?")
 	g.hush()
 	g.loose()
@@ -165,6 +165,7 @@ class Sort extends ShJob:
 	func _draw() -> void:
 		if bag.is_empty(): return
 		frame("SORT THE BAGS: %d of %d" % [mini(n + 1, many()), many()], "%s: which pile? %s: stop" % [Controls.key("move"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		for i in 4:
 			var r := box_(i)

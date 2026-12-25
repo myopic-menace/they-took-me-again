@@ -89,10 +89,10 @@ static func play(which: String) -> Mini:
 	match which:
 		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
-		"pairs": return Mini2.Pairs.new()
+		"pairs": return Mini2.Pairs.new({"by": "lids"})
 		"catch": return Mini2.Catch.new()
-		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
-		"dishes": return Mini2.Stack.new({"title": "THE DISHES", "yes": "SPOTLESS.", "no": "THAT WAS THE GOOD ONE.", "done": "ALL NINE. DRYING.", "layers": 8, "fast": 0.9, "of": "dishes",
+		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "by": "tower", "room": "diner", "last": "golden"})
+		"dishes": return Mini2.Stack.new({"title": "THE DISHES", "yes": "SPOTLESS.", "no": "THAT WAS THE GOOD ONE.", "done": "ALL TEN. DRYING.", "layers": 9, "fast": 0.9, "of": "dishes", "by": "dishes", "room": "kitchen", "last": "hovers",
 			"words": ["Scrub. In circles. Like a crop.", "Something's stuck on. It's stuck on EMOTIONALLY.", "Rinse. Don't make eye contact with the sponge."]})
 		"invaders": return Mini2.Invaders.new()
 		"bleep": return OnAir.Bleep.new()
@@ -113,7 +113,7 @@ static func play(which: String) -> Mini:
 		"line": return Kitchen.Line.new()
 		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()
-		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
+		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "by": "cables", "room": "shop", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
 	return Mini.new()
 
 
@@ -136,6 +136,7 @@ class Page extends Mini:
 	var at_ := 0
 	var top := 0
 	var said := ""
+	var after := "" # what he and Mom do once it's shut
 
 	func step(_dt: float) -> void:
 		top = clampi(top, maxi(0, at_ - SHOWN + 1), at_)
@@ -147,7 +148,7 @@ class Page extends Mini:
 		end()
 
 	func rows() -> Array:
-		return Chores.REWARDS if shop else Chores.open()
+		return Chores.REWARDS + Treats.offers() if shop else Chores.open()
 
 	func row(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(20, 100 + (i - top) * 29), Vector2(400, 27))
@@ -209,9 +210,16 @@ class Page extends Mini:
 		if r[0] in G.owned:
 			said = "\"You've got one, hon. It's in the basement.\""
 			return
-		if G.points < NewTown.price(r[0]):
+		if G.points < Treats.cost(r):
 			said = "\"Not yet, sweetie. Do a chore.\""
 			Sound.play("bonk", -8.0)
+			return
+		if not Treats.find(r[0]).is_empty():
+			said = Treats.take(r[0])
+			if said == "":
+				after = r[0]
+				end()
+			G.save()
 			return
 		G.points -= NewTown.price(r[0])
 		Sound.play("win")
@@ -254,12 +262,13 @@ class Page extends Mini:
 				draw_rect(r, Color("ffe89a"))
 				draw_rect(r, Color("a83028"), false, 2)
 			text(r.position + Vector2(8, 21), name_, 23, ink.lightened(0.45) if done and not (shop and l[i][4] == "hat") else ink, Kit.hand)
-			var cost: int = NewTown.price(l[i][0]) if shop else int(l[i].chore)
+			var cost: int = Treats.cost(l[i]) if shop else int(l[i].chore)
 			if done:
-				text(r.position + Vector2(300, 21), ("wearing" if G.looks.get("pick", "") == l[i][0] else "owned") if shop else "done!", 21, Color("3a7a3a"), Kit.hand)
+				text(r.position + Vector2(300, 21), ("wearing" if G.looks.get("pick", "") == l[i][0] else "had it" if Treats.SCENES.has(l[i][0]) else "owned") if shop else "done!", 21, Color("3a7a3a"), Kit.hand)
 			else:
-				for j in cost:
+				for j in (cost if cost <= 5 else 1):
 					_star(r.position + Vector2(384 - j * 22, 13), 10, Color("e0a820"))
+				if cost > 5: text(r.position + Vector2(366 - Kit.bold.get_string_size(str(cost), HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x, 21), str(cost), 23, Color("a87808"), Kit.bold)
 			if not shop and G.follow == l[i].id:
 				draw_circle(r.position + Vector2(-8, 14), 6, Color("d8322a"))
 		var x := area.position + Vector2(450, 100)

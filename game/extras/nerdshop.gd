@@ -8,7 +8,7 @@ extends RefCounted
 
 const KEEPS := ["nerd"]
 const AT := Vector2i(4, 8) # its corner in up_town
-const NEWS := {"nerd": {"when": ["card", 12], "in": "up_town", "thing": "nd_door", "say": ["The Longest Box", "It's a comic shop. It's a whole BUILDING of it. There's a table in there, and people are SITTING at it."], "c": "ffb070"}}
+const NEWS := {"nerd": {"when": ["card", 12], "in": "up_town", "thing": "nd_door", "say": ["The Longest Box", "A whole BUILDING of comics. There's a table, and people SITTING at it."], "c": "ffb070"}}
 const NAMES := {"Odile": "ffb0c8", "Barnaby": "b8d0a0", "Tilly": "ffd86a"}
 const LOOKS := {
 	"Odile": {"skin": "8a5a3c", "hair": "d8d4d0", "hair_style": "bun", "top": "d83a6a", "coat": "e8b830", "legs": "4a2a5a", "belly": 0.15, "glasses": "e8b830"},
@@ -272,7 +272,7 @@ static func _barnaby(s: Story) -> void:
 	var n := num("right")
 	if n == 8:
 		G.points += 1
-		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in WRITING?"]])
+		await g.talk([["Barnaby", "...Right. Again."], ["Barnaby", "I've been coming here for years. I've asked everybody. Nobody ever STAYS for eight."], ["Norb", "Nobody ever ASKED me eight."], ["Barnaby", "You're all right."], ["Norb", "Could I have that in writing?"]])
 		g.ui.toast("Verified", "A Good Boy Point, for having read them.", Color("ffb070"))
 	else: await g.talk([["Barnaby", ["...Correct. Technically.", "Lucky.", "Fine. FINE. That was an easy one.", "Hm. You move your lips when you remember.", "That's right. I don't like how fast that was.", "Yes. Don't let it go to your hat."][n % 6]]])
 	G.save()
@@ -295,7 +295,7 @@ static func _sell(s: Story, games: bool) -> void:
 	g.hush()
 	g.loose()
 	if i < 0 or i >= l.size(): return
-	if not Purse.spend(l[i][2]):
+	if not Purse.spend(l[i][2], l[i][1]):
 		Sound.play("bonk", -8.0)
 		await g.talk([["Odile", "You're $%d short, sweetheart! It'll wait! It's FURNITURE!" % (int(l[i][2]) - Purse.cash()) if not games else "You're $%d short, sweetheart! I'll keep it in the WRAP!" % (int(l[i][2]) - Purse.cash())]])
 		return
@@ -389,7 +389,7 @@ static func _grade(s: Story) -> void:
 	if soon("next", 300.0):
 		g.bark(Fresh.of(["They're all done. She'll have more in a few minutes. People keep FINDING them.", "The desk's empty. I'll come back when there's something to be DISAPPOINTED in."]))
 		return
-	if not box().has("graded"): await g.talk([["Odile", "You've got careful EYES! Look through five of these for me! Find what's wrong with them! Up to two dollars each!"], ["Norb", "You want me to stare at comics, for MONEY?"], ["Odile", "And don't put your thumb where there's nothing! Then there IS something!"]])
+	if not box().has("graded"): await g.talk([["Odile", "You've got careful EYES! Look through five of these for me! Find what's wrong with them! Up to two dollars each!"], ["Norb", "You want me to stare at comics, for money?"], ["Odile", "And don't put your thumb where there's nothing! Then there IS something!"]])
 	var out := {"pay": 0, "clean": 0, "done": 0}
 	await g.play(Grade.new({"out": out}))
 	if int(out.done) == 0: return
@@ -859,7 +859,7 @@ class Grade extends Mini:
 
 	func _draw() -> void:
 		if ids.is_empty(): return
-		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all that's wrong. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
 		var p := Rect2(area.position + PAGE.position, PAGE.size)
 		draw_rect(p.grow(16), Color("2a3a34"))
 		ComicBooks.cover(self, p, ids[mini(n, 4)])

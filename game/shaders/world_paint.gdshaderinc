@@ -28,7 +28,8 @@ void fragment() {
 	if (snow > 0.0 && UV2.y < 0.01 && kind != 28) { // it lies on whatever faces up, out of doors
 		float open = roofless();
 		vec2 grit = floor(world_at.xz * 14.0);
-		float lie = smoothstep(0.42, 0.62, world_n.y + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
+		float up = kind == 3 ? world_n.y + 0.3 : world_n.y; // shingles hold it on a steep roof too, or half of it's bare and it's all speckle
+		float lie = smoothstep(0.42, 0.62, up + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		if (kind == 7) { // roads get driven on
 			float rut = smoothstep(0.18, 0.4, abs(fract(over * 0.5 + 0.25) - 0.5));
 			lie *= 0.35 + 0.6 * rut * (0.7 + 0.3 * hash(floor(world_at.xz * 1.5)));

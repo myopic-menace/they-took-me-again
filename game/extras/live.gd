@@ -157,9 +157,9 @@ func _steps() -> Array:
 		"cast": _full,
 		"on": {
 			"@Zib": func() -> void: await talk([["Zib", "I'm practicing. \"Hello.\" \"HELLO.\" \"Oh! Hello.\" Which one's me?"], ["Norb", "The third one."]]),
-			"@Mom": func() -> void: await _asked("lv_a_mom", [["Mom", "Sit down, hon. You've gone gray."], ["Norb", "What do I DO, Mother? You've kept it quiet since 1989. Do you want me to stop it?"], ["Mom", "..."], ["Mom", "She's my best friend, Norbert. All these years, she's come in by the mops."], ["Mom", "I'd like to walk down Maple Street with her. Just the once. In the daytime. With our handbags."], ["Norb", "...You want me to TELL them?"], ["Mom", "I want you to do what you think's right. But you asked."]]),
+			"@Mom": func() -> void: await _asked("lv_a_mom", [["Mom", "Sit down, hon. You've gone gray."], ["Norb", "What do I DO, Mother? You've kept it quiet since 1989. Do you want me to stop it?"], ["Mom", "..."], ["Mom", "She's my best friend, Norbert. All these years, she's come in by the mops."], ["Mom", "I'd like to walk down Maple Street with her. Just the once. In the daytime. With our handbags."], ["Norb", "...You want me to tell them?"], ["Mom", "I want you to do what you think's right. But you asked."]]),
 			"@Regular Steve": func() -> void: await _asked("lv_a_steve", [["Regular Steve", "THE TOWN KNOWS WHAT I AM. OHIO DOES NOT."], ["Regular Steve", "THERE IS A MAN AT THE POST OFFICE. HE SAYS \"MORNING, STEVE\". HE DOES NOT LOOK UP."], ["Regular Steve", "IT IS THE BEST PART OF MY WEEK."], ["Norb", "You want it kept quiet."], ["Regular Steve", "IT IS TOO LATE FOR QUIET. NOW SOMEBODY WOULD HAVE TO SAY IT WAS ALL A LIE. AND EVERYBODY WOULD LAUGH AT THEM. FOREVER."], ["Norb", "..."], ["Regular Steve", "IT IS TOO MUCH TO ASK. SO I AM NOT ASKING."]]),
-			"@" + PAM: func() -> void: await _asked("lv_a_pam", [["Norb", "What's in the box?"], [PAM, "Fourteen years. Everything I ever cut out."], [PAM, "The feet. The fishing line. Greg's zipper. Him asking a man in Utah to look MORE scared."], ["Norb", "You KEPT it?"], [PAM, "I was going to be a journalist, Norbert. I had a hat and everything."], [PAM, "One word from you, and this goes out instead. Nobody'd look at your friend twice. They'd all be looking at Rex."], ["Norb", "...That'd FINISH him."], [PAM, "I know. That's why it's still in the box."]]),
+			"@" + PAM: func() -> void: await _asked("lv_a_pam", [["Norb", "What's in the box?"], [PAM, "Fourteen years. Everything I ever cut out."], [PAM, "The feet. The fishing line. Greg's zipper. Him asking a man in Utah to look MORE scared."], ["Norb", "You kept it?"], [PAM, "I was going to be a journalist, Norbert. I had a hat and everything."], [PAM, "One word from you, and this goes out instead. Nobody'd look at your friend twice. They'd all be looking at Rex."], ["Norb", "...That'd FINISH him."], [PAM, "I know. That's why it's still in the box."]]),
 			"@" + REX: func() -> void: await _asked("lv_a_rex", [["Norb", "You know what he is. You KNOW he's real."], [REX, "I knew the second he liked the foot. Nobody'd fake that."], ["Norb", "So what do you want?"], [REX, "..."], [REX, "I had a brother. HAVE a brother. Greg. He was eleven, and I was nine."], [REX, "He saw a light. Over the reservoir. He ran home and told EVERYBODY. They laughed for a year. And then he sort of... stopped. Telling anybody anything."], [REX, "I said, \"I'll find it, Greg. I'll find it, and I'll show them.\""], ["Norb", "\"Property of Greg.\" He's the BIGFOOT."], [REX, "He liked it in there. Nobody could see him."], [REX, "I don't even need it on TV, son. The TV's just how I pay for the gas."], ["Norb", "..."], ["Norb", "I need to go and stand somewhere."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
@@ -182,9 +182,10 @@ func _steps() -> Array:
 			if not g.robot:
 				await g.ui.title(e[0], e[1], 3.4)
 			g.loose()
+			G.flags["resume_spot"] = "kitchen" # up the stairs from where he was
 			s.come_back()
 			var n: int = (G.choices.get("endings", []) as Array).size()
-			g.ui.toast("Ending %d of %d: %s" % [n, ENDINGS.size(), e[0].capitalize()], "The town's going to remember this one." + (" It could have gone another way. The Files can play it again." if n < ENDINGS.size() else " That's all four."), UI.AMBER)}]
+			g.ui.toast("Ending %d of %d: %s" % [n, ENDINGS.size(), e[0].capitalize()], "The Files can play it again, another way." if n < ENDINGS.size() else "That's all four.", UI.AMBER)}]
 
 
 func _asked(flag: String, lines: Array) -> void:
@@ -213,7 +214,7 @@ func _live() -> void:
 	await say(PAM, "Ten seconds. Where's the guest?")
 	await say("Snack Guy", "He's locked himself in Makeup. He says he can't feel his hands. He's got more than I've got, so I don't know which.")
 	await say(PAM, "We're LIVE. Norbert. Fill.")
-	await say("Norb", "Fill WHAT?")
+	await say("Norb", "Fill what?")
 	await say(PAM, "The time! TALK! Just keep talking, and don't stop!")
 	await say("Norb", "...")
 	await say("Norb", "Nobody's EVER said that to me before.")

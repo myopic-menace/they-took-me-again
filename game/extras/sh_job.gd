@@ -88,6 +88,13 @@ func words(r: Rect2, s: String, px: int, c: Color, f: Font = Kit.ui) -> void:
 	draw_multiline_string(f, area.position + r.position + Vector2(0, px), s, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, px, -1, c)
 
 
+## The store, behind it all. Dark, because there's a lot to read in front of it.
+func room(which: String) -> void:
+	var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 446))
+	Looker.room(self, r, which)
+	draw_rect(r, Color(0.05, 0.06, 0.07, 0.45))
+
+
 func ring(r: Rect2) -> void: draw_rect(Rect2(area.position + r.position, r.size).grow(3), UI.GREEN, false, 4.0)
 
 

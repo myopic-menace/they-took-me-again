@@ -379,7 +379,7 @@ func thirteen(first := false) -> float:
 func _steps() -> Array:
 	var cast := func() -> void: if G.place == HILL: people(g.place)
 	return [
-	{"id": "dy_in", "aside": true, "no_cases": true, "place": HILL, "spot": "gate", "turn": 0.0, "hour": 14.0, "title": ["GRAVY HILL, 2 PM.", "Cart 13"], "goal": "Get in the derby", "sub": "I can't chase a ghost cart on FOOT. I'll have to sign up. She's got a clipboard.", "at": "@Mavis", "need": ["dy_told"],
+	{"id": "dy_in", "aside": true, "no_cases": true, "place": HILL, "spot": "gate", "turn": 0.0, "hour": 14.0, "title": ["GRAVY HILL, 2 PM.", "Cart 13"], "goal": "Get in the derby", "sub": "I can't chase a ghost cart on FOOT. She's got a clipboard.", "at": "@Mavis", "need": ["dy_told"],
 		"cast": cast,
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
@@ -437,7 +437,7 @@ func _steps() -> Array:
 				s.done("dy_last")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to Gravy Hill, any time I like. There's more hills. There's more WHEELS.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to Gravy Hill, any time.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},

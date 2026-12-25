@@ -35,8 +35,8 @@ const CLUB := {
 const CASES := [
 	{"id": "mlady", "from": 2, "sticker": "hat", "post": ["LOCAL MAN ASKED A QUESTION, WAITED", "Diner \"went quiet\"", "Witnesses at the Greasy Comet say a resident of Maple Street asked somebody how they were on Friday, and then didn't say anything. \"He just listened,\" said a waitress. \"I dropped a pie.\" His mother has bought three copies of this paper."], "title": "M'lady", "lead": "There's a word I say. It comes out by ITSELF. And now Mom's gone and put my name on a list.",
 		"stops": [
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be mad, honey. I signed you up."], ["Norb", "Down for what?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "..."], ["Norb", "You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
-		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do DIFFERENT?"]],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, and she's humming. She only hums when she's DONE something.", "talk": [["Mom", "Now don't be mad, honey. I signed you up."], ["Norb", "Down for what?"], ["Mom", "Wanda's doing a singles supper. Friday. It's two for one on soup."], ["Norb", "I've got a very full SCHEDULE, mother."], ["Mom", "You've got it on the fridge, hon. It says \"watch the sky\"."], ["Norb", "And who'll be watching it, if I'm eating SOUP?"], ["Mom", "I'll run out and look."], ["Norb", "...You've got to look UP. Not just out."], ["Mom", "They want a few words about you, for the card. Go on. Be yourself. But a bit less."]], "story": "ml_card"}],
+		"at": "pc", "place": "basement", "hint": "Write it up, on the computer. I've got a crumb trail and a NAPKIN.", "talk": [["Norb", "Every other time, I've said the word, and they've LEFT. Eleven out of eleven. The bus DRIVER left."], ["Norb", "This one stayed for pie. What did I do different?"]],
 		"q": ["It was the HAT", "I asked her something, and shut UP", "It was the soup"], "right": 1,
 		"wrong": ["It's the same hat. It's always been the same hat.", "", "The last fella left before the crackers."],
 		"after": [["Norb", "I always go in with a SPEECH. I've got cards. There's a bit about steel."], ["Norb", "And I said \"what's it like, between floors?\" And then I didn't have a card for the next bit. So I just WAITED."], ["Norb", "She talked for twenty minutes. She did the noises. Nobody had ever ASKED her."], ["Norb", "..."], ["Norb", "I don't think it's a word for ladies at all. I think it's what I say when I'm scared somebody's going to say SOMETHING."]],
@@ -94,7 +94,7 @@ static func hello(st: Story, who: String) -> bool:
 	if who != "Joyce" or G.step_id.begins_with("ml_"): return false
 	await Mlady.new(st).talk([
 		[["Joyce", "It's Friday somewhere, Norbert. There's a seat."]],
-		[["Joyce", "They've got music in the new one at the bank. It's just the one song."], ["Norb", "WHICH song?"], ["Joyce", "Nobody's ever stayed in long enough."]],
+		[["Joyce", "They've got music in the new one at the bank. It's just the one song."], ["Norb", "Which song?"], ["Joyce", "Nobody's ever stayed in long enough."]],
 		[["Joyce", "You didn't say it."], ["Norb", "I swallowed it. It was a big one."]],
 		[["Joyce", "Bernard's asked if you can come and look at Leonard."], ["Norb", "The bulb?"], ["Joyce", "He doesn't ask just anybody."]]][int(box().get("n", 0)) % 4])
 	return true
@@ -121,7 +121,7 @@ func supper() -> void:
 	await talk(q[2])
 	if news and SupperClub.got(w) < 2:
 		SupperClub.far()[w] = SupperClub.got(w) + 1
-		if SupperClub.ready(): g.ui.toast("Everybody's told me everything", "They should MEET each other. There's a big table by the pie.", UI.GREEN)
+		if SupperClub.ready(): g.ui.toast("Everybody's told me everything", "They should MEET. There's a big table by the pie.", UI.GREEN)
 	var k := snappedf((a + c) / 2.0, 0.01)
 	var was := float(best.get(w, 0.0))
 	best[w] = maxf(was, k)
@@ -152,7 +152,7 @@ func _steps() -> Array:
 			if G.did("ml_wrote"): return
 			await talk([["Norb", "Mom says: keep what's TRUE. Cut anything that sounds like a duel."]])
 			var k := await g.play(Card.new())
-			await talk([["Norb", "\"Norb. Thirty four. Likes: the sky. Good with a radio. Kind to birds.\""], ["Norb", "That's it? That's all that's left?"], ["Norb", "...It's not a bad little fellow, is it?" if k > 0.6 else "It still says \"SWORN ENEMIES: SEE OVER\". That's fine. That's just HONEST."], [null, "ding"], ["Norb", "There's an ANSWER. There's one. Somebody's ANSWERED."], ["Norb", "\"I fix elevators. I've got questions about the hat. Joyce.\""], ["Norb", "..."], ["Norb", "QUESTIONS. She's GOOD."], ["Norb", "I don't know how to do ANY of this. I'm going to need lessons."]])
+			await talk([["Norb", "\"Norb. Thirty four. Likes: the sky. Good with a radio. Kind to birds.\""], ["Norb", "That's it? That's all that's left?"], ["Norb", "...It's not a bad little fellow, is it?" if k > 0.6 else "It still says \"SWORN ENEMIES: SEE OVER\". That's fine. That's just HONEST."], [null, "ding"], ["Norb", "There's an ANSWER. There's one. Somebody's ANSWERED."], ["Norb", "\"I fix elevators. I've got questions about the hat. Joyce.\""], ["Norb", "QUESTIONS. She's GOOD."], ["Norb", "I don't know how to do ANY of this. I'm going to need lessons."]])
 			s.done("ml_wrote")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
@@ -168,7 +168,7 @@ func _steps() -> Array:
 					return
 				await talk([["Norb", "Dale. Two men in hats. Talk to me."], ["Sheriff Buckley", "It's a hat, Norbert. You touch it, you nod, you keep walking."], ["Norb", "And then I say it."], ["Sheriff Buckley", "Say what?"], ["Norb", "...M'la"], ["Sheriff Buckley", "No."], ["Norb", "It's half OUT, Dale!"], ["Sheriff Buckley", "Swallow it. Here's how it goes. Everybody's got their own amount of hat. Give 'em that much, and no more."]])
 				var k := await g.play(Tip.new())
-				await talk([["Sheriff Buckley", "That's a tip. That's a real one. I'd let that go by."] if k > 0.6 else ["Sheriff Buckley", "You bowed to the dog."], ["Norb", "He bowed FIRST." if k <= 0.6 else "I felt it. It was so SMALL."], ["Sheriff Buckley", "And when you sit down to eat, son, it comes off."], ["Norb", "What does?"], ["Sheriff Buckley", "The hat."], ["Norb", "..."], ["Norb", "We'll SEE."]])
+				await talk([["Sheriff Buckley", "That's a tip. That's a real one. I'd let that go by."] if k > 0.6 else ["Sheriff Buckley", "You bowed to the dog."], ["Norb", "He bowed FIRST." if k <= 0.6 else "I felt it. It was so SMALL."], ["Sheriff Buckley", "And when you sit down to eat, son, it comes off."], ["Norb", "What does?"], ["Sheriff Buckley", "The hat."], ["Norb", "...We'll SEE."]])
 				s.done("ml_hat"),
 			"@Mrs. Hendershot": func() -> void:
 				if G.did("ml_talk"):
@@ -190,7 +190,7 @@ func _steps() -> Array:
 				s.done("ml_gift")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.6)},
 
-	{"id": "ml_supper", "aside": true, "no_cases": true, "place": "pudding", "spot": "diner", "turn": 180.0, "hour": 19.0, "title": ["THE GREASY COMET, 7 PM.", "Singles Supper"], "goal": "Go and sit down", "sub": "Corner booth. There's a person in it. She's reading the menu like it's got a FAULT.", "at": "@Joyce", "need": ["ml_ate"],
+	{"id": "ml_supper", "aside": true, "no_cases": true, "place": "pudding", "spot": "diner", "turn": 180.0, "hour": 19.0, "title": ["THE GREASY COMET, 7 PM.", "Singles Supper"], "goal": "Go and sit down", "sub": "Corner booth. She's reading the menu like it's got a FAULT.", "at": "@Joyce", "need": ["ml_ate"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
 			for q: Array in [["Joyce", 21.0, 59.6, 180], ["Bernard", 11.6, 60.0, 180], ["Philippa", 9.0, 60.0, 200], ["Ozzie", 14.4, 59.4, 120]]:
@@ -200,7 +200,7 @@ func _steps() -> Array:
 			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that bad?"], ["Wanda", "Breathe, hon. In too."]]),
 		"on": {
 			"@Wanda": func() -> void: await talk([["Wanda", "Soup's on the house if you ask her one question. That's my rule."]]),
-			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's watching it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
+			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "What lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's watching it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
 			"@Philippa": func() -> void: await talk([["Philippa", "..."], ["Norb", "She's ASLEEP. She's got a fork in her hand."]]),
 			"@Ozzie": func() -> void: await talk([["Ozzie", "I'm so sorry."], ["Norb", "What for?"], ["Ozzie", "Habit."]]),
 			"@Joyce": _date},
@@ -234,21 +234,21 @@ func _date() -> void:
 	var a := await g.play(Talk.new({"who": "Joyce"}))
 	await talk([["Joyce", "You're all right at this." if a > 0.6 else "You breathe a lot when you're thinking."], ["Norb", "I had LESSONS."], ["Wanda", "Two soups. Watch the spoons, they're hot."]])
 	var b := await g.play(Dinner.new({"who": "Joyce"}))
-	await talk([["Joyce", "You didn't get any on you. I did." if b > 0.6 else "You've got soup on your eyebrow."], ["Joyce", "So. The hat. Is there something under it?"], ["Norb", "..."], ["Norb", "Just the TOP of me."]])
+	await talk([["Joyce", "You didn't get any on you. I did." if b > 0.6 else "You've got soup on your eyebrow."], ["Joyce", "So. The hat. Is there something under it?"], ["Norb", "Just the TOP of me."]])
 	var off := await ask(["Take it off", "\"It stays on. I'll tell you why.\""]) == 0
 	if off:
 		g.norb.wear(Game.norb_look().merged({"hat": ""}, true))
 		Sound.play("pop")
-		await talk([["Joyce", "Huh."], ["Norb", "WHAT? What is it?"], ["Joyce", "Nothing. It's a head. It's a good one."], ["Norb", "It's COLD out there."], ["Joyce", "Put it back on, then. I only wanted to see if you would."]])
+		await talk([["Joyce", "Huh."], ["Norb", "What? What is it?"], ["Joyce", "Nothing. It's a head. It's a good one."], ["Norb", "It's COLD out there."], ["Joyce", "Put it back on, then. I only wanted to see if you would."]])
 		g.norb.wear(Game.norb_look())
 	else: await talk([["Norb", "I'm not hiding anything. It's just, when it's on, I know which one's ME."], ["Joyce", "I've got a wrench like that."], ["Norb", "...Do you take it to weddings?"], ["Joyce", "It's in the bag."]])
-	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I don't have the card."], ["Norb", "What's it like? BETWEEN floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
+	await talk([["Norb", "I had a card for this bit. It's about steel. I don't... I don't have the card."], ["Norb", "What's it like? Between floors?"], ["Joyce", "..."], ["Joyce", "Nobody's ever asked me that."]])
 	await g.ui.fade(1.0, 0.7)
 	g.lock()
 	await g.wait(0.6)
 	g.loose()
 	g.ui.fade(0.0, 0.7)
-	await talk([["Joyce", "...and THEN it goes \"ting\"."], ["Norb", "It KNOWS."], ["Joyce", "That's what I've always said! It knows!"], ["Wanda", "Hon, we've been closed a half hour."], ["Joyce", "Listen. Norbert. I'm not after a boyfriend. I told my sister I'd come."], ["Norb", "I told my MOM."], ["Joyce", "I just don't like eating on my own on a Friday."], ["Norb", "..."], ["Norb", "You can just say that?"], ["Joyce", "Same time next week?"], ["Norb", "M'l"], ["Norb", "...Yes. Yes, PLEASE."]])
+	await talk([["Joyce", "...and THEN it goes \"ting\"."], ["Norb", "It KNOWS."], ["Joyce", "That's what I've always said! It knows!"], ["Wanda", "Hon, we've been closed a half hour."], ["Joyce", "Listen. Norbert. I'm not after a boyfriend. I told my sister I'd come."], ["Norb", "I told my MOM."], ["Joyce", "I just don't like eating on my own on a Friday."], ["Norb", "...You can just say that?"], ["Joyce", "Same time next week?"], ["Norb", "M'l"], ["Norb", "...Yes. Yes, PLEASE."]])
 	s.done("ml_ate")
 
 
@@ -308,7 +308,7 @@ class Card extends Mini:
 			return
 
 	func _draw() -> void:
-		frame("A FEW WORDS ABOUT YOU", "Left cuts it. Right keeps it. Keep what's TRUE. Cut anything that sounds like a duel.")
+		frame("A FEW WORDS ABOUT YOU", "Left cuts it. Right keeps it. Keep what's TRUE.")
 		var a := area.position
 		var paper := Rect2(a + Vector2(556, 66), Vector2(300, 404)) # the card
 		draw_rect(paper, Color("f0e8d4")); draw_rect(paper.grow(-8), Color("c87a8a"), false, 2)
@@ -411,7 +411,7 @@ class Tip extends Mini:
 			held = true
 
 	func _draw() -> void:
-		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough. Everybody gets a different amount." % Controls.key("use"))
+		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9ab8c8")); draw_rect(Rect2(a + Vector2(2, 330), Vector2(876, 148)), Color("a8a294")); draw_rect(Rect2(a + Vector2(2, 326), Vector2(876, 8)), Color("8a8478"))
 		for i in 6: draw_rect(Rect2(a + Vector2(20 + i * 146, 206), Vector2(126, 120)), Color(["c8a88a", "a8b8a0", "d0c0a0", "b89aa0", "a0a8b8", "c0b090"][i])); draw_rect(Rect2(a + Vector2(66 + i * 146, 256), Vector2(30, 70)), Color("5a4a40"))
@@ -539,7 +539,7 @@ class Talk extends Mini:
 			return
 
 	func _draw() -> void:
-		frame(o.get("title", "SMALL TALK"), "They're telling you something: LISTEN. They've stopped: ASK. They've asked: TELL them, then %s to STOP." % Controls.key("use"))
+		frame(o.get("title", "SMALL TALK"), "LISTEN while they talk, ASK when they stop, TELL when they ask. %s to STOP." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 230)), Color("64423e"))
@@ -659,7 +659,7 @@ class Dinner extends Mini:
 			elif smile > 0.0: _say("I smiled at the SOUP.")
 
 	func _draw() -> void:
-		frame("SUPPER", "Left and right: where he's looking. Keep all three in the green. If they smile, look UP and %s to smile back." % Controls.key("use"))
+		frame("SUPPER", "Left and right: look around. Keep all three in the green. If they smile, look UP and %s." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 190)), Color("64423e"))

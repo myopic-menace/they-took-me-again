@@ -196,6 +196,7 @@ static func tick(g: Game, dt: float) -> void:
 	# somewhere quiet, a few seconds after the last thing
 	_quiet = _quiet + 0.25 if ready_(g) and g.norb.speed < 5.0 and g.ui.toasts.get_child_count() == 0 and Trouble.ev.is_empty() else 0.0
 	if _quiet < 6.0: return
+	if k in ["eve", "xmas"] and g.place.key == "pudding" and g.place.inside_house == "" and not _dressed(g.place, k): return # it snows while he's in somewhere, never while he's looking
 	_quiet = 0.0
 	await tell(g, k)
 
@@ -205,7 +206,7 @@ static func tell(g: Game, k: String) -> void:
 	sub("seen")[k] = date().left(4)
 	Sound.play("beep", -6.0)
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
-	if k in ["eve", "xmas"]:
+	if k in ["eve", "xmas"] and not _dressed(g.place, k):
 		var here := g.place
 		var town := here.key == "pudding"
 		g.lock()
@@ -297,7 +298,7 @@ static func people(p: Place) -> void:
 	if g == null: return
 	if p.key == "basement" and G.special == "" and (g.story.at_least("sheriff") or g.robot): hang(p)
 	if p.key != "basement" and p.key not in Weather.PLACES: return
-	var k := today() if told() and G.special == "" and G.hero == "Norb" else ""
+	var k := today() if (told() or _dressed(p, today()) or p.key != "basement" and p.filling and g.story.at_least("pants")) and G.special == "" and G.hero == "Norb" and Dreams.on == "" else ""
 	put_out(p, k if k in ["eve", "xmas"] else "")
 
 
@@ -307,10 +308,17 @@ static func hang(p: Place) -> void:
 		p.put("rd_cal", 6.6, 1.08, 0, {}, Places.u("rd_cal", "The other calendar", "", {"free": true, "reach": 1.35, "s": 0.82, "y": 0.28}))
 
 
+## Whether it's all out here already. It is when he gets somewhere, even if his watch hasn't gone off yet: then nothing has to
+## turn white while he's walking about in it.
+static func _dressed(p: Place, k: String) -> bool: return k != "" and str(p.get_meta("realday", "")) == k
+
+
 static func put_out(p: Place, want: String) -> void:
 	if str(p.get_meta("realday", "")) == want: return
 	p.set_meta("realday", want)
-	for n: Variant in p.get_meta("realday_things", []): if is_instance_valid(n): n.queue_free()
+	var old: Array = p.get_meta("realday_things", [])
+	p._outdoors = p._outdoors.filter(func(q: Array) -> bool: return is_instance_valid(q[0]) and q[0] not in old)
+	for n: Variant in old: if is_instance_valid(n): n.queue_free()
 	for id: String in ["rd_tree", "rd_gift", "rd_square"]: p.remove(id)
 	p.set_meta("realday_things", [])
 	if p.key != "basement": _snow(p, want != "") # it isn't only on Spoon Lane
@@ -326,7 +334,18 @@ static func put_out(p: Place, want: String) -> void:
 		return
 	for q: Array in LIGHTS: l.append(p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05}))
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: l.append(p.put("wreath", q[0], q[1], 0, {}, {"free": true}))
+	for n: Variant in l: if n is Node3D and n.has_meta("wall"): _over(p, n)
 	p.put("bigtree", 92.0, 30.0, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
+
+
+## Along the front of a house, so it's gone while he's in there and the front is folded down, or it'd hang across the room.
+static func _over(p: Place, n: Node3D) -> void:
+	for id: String in p.houses:
+		if not Rect2(p.houses[id].rect).grow(0.8).has_point(Vector2(n.position.x, n.position.z)): continue
+		if p._outdoors.any(func(q: Array) -> bool: return is_same(q[0], n)): return
+		p._outdoors.append([n, id])
+		n.visible = id != p.inside_house
+		return
 
 
 ## It lies on whatever faces up. (world.gdshader)

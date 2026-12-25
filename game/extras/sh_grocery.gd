@@ -15,13 +15,13 @@ const INFO := {"name": "Spoon & Save", "sign": "SPOON & SAVE", "size": [W, D, DO
 	"verbs": {"gr_till": "Ask about the list", "gr_ce": "Look at the cereal", "gr_ca": "Look at the cans", "gr_ba": "Look at the baking things", "gr_ho": "Look at the soap and paper", "gr_co": "Look in the coolers", "gr_pr": "Look at the fruit", "gr_tray": "Have a sample", "gr_horse": "Ride the horse ($1)"}}
 const NAMES := {"Geneva": "90d8a0"}
 const LOOKS := {"Geneva": {"skin": "ecc4a8", "hair": "c84a2a", "hair_style": "beehive", "top": "4a8a5a", "sleeves": "f0ece0", "legs": "4a4a50", "glasses": "c8a040", "tall": 0.94}}
-const NEWS := {"sh_gr": {"when": ["card", 13], "in": "pudding", "thing": "sh_gr_door", "say": ["A grocery store", "Spoon & Save. My mother shops there. She calls ahead, like it's a RAID."], "c": "90d8a0"}}
+const NEWS := {"sh_gr": {"when": ["card", 13], "in": "pudding", "thing": "sh_gr_door", "say": ["A grocery store", "Spoon & Save. My mother calls ahead, like it's a RAID."], "c": "90d8a0"}}
 const MEDALS := {"sh_gr": ["Keep The Change", "Six lists. She said, \"You got the right one.\" She said it like she'd BET somebody.", "Do all six of Mom's shopping lists at Spoon & Save."]}
 const FACTS := ["The milk's at the back so that you walk past everything else. I go in looking at the FLOOR.", "The eggs are never in the same aisle twice. In France they're not even COLD. Somebody's wrong about eggs.",
 	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
 
 const HELLO := [["Geneva", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Geneva", "It's lane two, hon."], ["Norb", "What happened to..."], ["Geneva", "We don't open lane one."]]
-const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "Who's buying the holes?"]],
+const TALK := [[["Norb", "How do they get the holes in the cheese?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "Who's buying the holes?"]],
 	[["Geneva", "Twenty six years on this register. You know what people buy the day after a wedding?"], ["Norb", "What?"], ["Geneva", "Two of everything. Then they come back with one of them."]],
 	[["Norb", "The door opened before I TOUCHED it."], ["Geneva", "That's Kenny. He's holding it."], ["Norb", "...Hi, Kenny."]],
 	[["Geneva", "Your mother gets the same thing every Saturday, and she reads the label every Saturday."], ["Norb", "She's checking whether they CHANGED it."], ["Geneva", "So that's where you get it."]],

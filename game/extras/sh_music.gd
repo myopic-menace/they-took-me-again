@@ -10,14 +10,14 @@ const INFO := {"name": "Off Key", "sign": "OFF KEY", "wide": 4.6, "who": "Inez",
 	"verbs": {"sh_tune": "Tune something", "sh_piano": "Play one note", "sh_wail": "Wave at the theremin", "sh_guitars": "Look at the guitars", "lr_wail": "Play it"}}
 const NAMES := {"Inez": "ffd078"}
 const LOOKS := {"Inez": {"skin": "c08a60", "hair": "1e1a1c", "hair_style": "long", "top": "26262c", "legs": "6a2a3a", "glasses": "26262c", "tall": 1.02}}
-const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it. Nobody's plugged it in. That I can SEE."], "c": "ffd078"}}
+const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it."], "c": "ffd078"}}
 const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built CATHEDRALS.", "Play the whole tune on the piano at Off Key, one note at a time."]}
 const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's PARLORS.", "The theremin came out of a lab in Russia. They'd been trying to measure GAS. It started singing.",
 	"There's a hum in the key of A in most places. It's the electricity. We've all been listening to the same SONG.", ["@Inez", "She tuned the church organ by phone. She said, \"Hold it up to the pipe.\""], ["@Inez", "She's got perfect pitch. She says it's like having a dog that only she can hear, and it's always RIGHT."]]
 const HELLO := [["Inez", "Don't touch the cymbals."], ["Norb", "I wasn't going to."], ["Inez", "You were looking at them. That's how it begins."], ["Norb", "What do you sell?"], ["Inez", "Hope, mainly. And strings."], ["Norb", "I don't play anything."], ["Inez", "Everybody plays something. Some people haven't been introduced."]]
 const TALK := [
 	[["Inez", "A man bought a trumpet on Saturday. On Sunday, his neighbor bought a drum kit."], ["Norb", "And on Monday?"], ["Inez", "On Monday, their wives came in together. I sold them earplugs."]],
-	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're THERE?"], ["Inez", "The dog leaves."]],
+	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're there?"], ["Inez", "The dog leaves."]],
 	[["Inez", "I had a band once. The Quiet Neighbors. We played one night."], ["Norb", "What happened?"], ["Inez", "We won."], ["Inez", "There was nowhere to go from there."]],
 	[["Norb", "My father had a harmonica. He only knew the one song."], ["Inez", "Which one?"], ["Norb", "I don't know. He only knew the first half."], ["Inez", "Hum it."], ["Norb", "..."], ["Inez", "...That's a real one, kid. I know the rest. You come back when you want it."]],
 	[["Inez", "Everybody who picks up a guitar in here plays the same seven notes."], ["Norb", "Maybe it's a MESSAGE."], ["Inez", "It is. It says, \"I am sixteen.\""]]]
@@ -139,7 +139,8 @@ class Tune extends ShJob:
 
 	func _draw() -> void:
 		if them.is_empty(): return
-		frame("TUNE IT: %d of %d" % [mini(n + 1, many()), many()], "%s: turn the peg. [%s]: hear the right note. %s: that's it! %s: stop" % ["Left and right" if Controls.pad else "%s / %s" % [Controls.key("left"), Controls.key("right")], Controls.key("next"), Controls.key("use"), Controls.key("back")])
+		frame("TUNE IT: %d of %d" % [mini(n + 1, many()), many()], "%s: turn it. [%s]: hear the right note. %s: that's it! %s: stop" % ["Left and right" if Controls.pad else "%s / %s" % [Controls.key("left"), Controls.key("right")], Controls.key("next"), Controls.key("use"), Controls.key("back")])
+		room("studio")
 		var a := area.position
 		var q: Array = them[n % them.size()]
 		text(a + Vector2(40, 88), q[0], 22, UI.AMBER, Kit.bold)

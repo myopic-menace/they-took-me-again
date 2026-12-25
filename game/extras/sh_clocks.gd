@@ -10,16 +10,16 @@ const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "
 	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_granddad": "Ask it the time"}}
 const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
-const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. There's sixty clocks in the window, and they all say something DIFFERENT. Somebody in there knows what time it REALLY is."], "c": "a8d8b0"}}
+const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something DIFFERENT."], "c": "a8d8b0"}}
 const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. Every one of them's true. I CHECKED.", "Ask Ansel why he was late until he runs out of reasons."]}
 const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
 	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
-const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "..."], ["Norb", "I need a chair. Is that one RIGHT?"]]
+const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "...I need a chair. Is that one right?"]]
 const TALK := [
 	[["Norb", "Do you ever get one fixed, and it breaks again?"], ["Ansel", "A clock doesn't break. It gets tired of being looked at."]],
 	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
-	[["Norb", "Daylight saving. Where does the hour GO?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
+	[["Norb", "Daylight saving. Where does the hour go?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]
 const LATE := ["I left early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
 	"I met a man who asked me the time. I said, \"How long have you got?\" He had an hour.", "I got here at ten. I couldn't find the key. It was in the door. I'd been in for an hour.", "My wife said, \"You'll be late.\" I didn't like to make a liar of her.", "I wound the rooster. He's not one of mine. He's a real rooster. It took a while.",
@@ -131,6 +131,7 @@ class Hands extends ShJob:
 	func _draw() -> void:
 		if them.is_empty(): return
 		frame("SET THE CLOCKS: %d of %d" % [mini(n + 1, many()), many()], "%s: turn the hands. %s: start it. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		room("shop")
 		var a := area.position
 		var c := a + Vector2(230, 282)
 		draw_circle(c, 196, Color("5a4030"))

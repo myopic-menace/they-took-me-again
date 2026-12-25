@@ -199,7 +199,7 @@ func _left(who: Dictionary) -> String:
 
 func steps() -> Array:
 	return [
-	{"id": "b_party", "hero": "Barb", "no_cases": true, "place": "lanes89", "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["PUDDING LANES. A THURSDAY, IN 1989.", "The Abductees"], "goal": "Say happy birthday", "sub": "He's five today. He's under the table. It's going about as well as last year.", "at": "@Little Norb", "need": ["b_hello"], "cast": cast,
+	{"id": "b_party", "hero": "Barb", "no_cases": true, "place": "lanes89", "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["PUDDING LANES. A THURSDAY, IN 1989.", "The Abductees"], "goal": "Say happy birthday", "sub": "He's five today. He's under the table.", "at": "@Little Norb", "need": ["b_hello"], "cast": cast,
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 1.4)
@@ -380,7 +380,7 @@ func steps() -> Array:
 			g.ui.toast("Tuna casserole", "Serves eight. Or one spaceship. She'll want the dish back.", UI.AMBER)
 			s.done("b_plorb")}},
 
-	{"id": "b_crew", "hero": "Barb", "no_cases": true, "place": "ship", "back": "transit", "goal": "Feed everybody", "sub": "You can't leave them like this. Three of them look like they haven't sat down in a year.", "at": func() -> String: return _left(CREW), "need": ["b_guard", "b_vleem", "b_blurna"], "cast": cast,
+	{"id": "b_crew", "hero": "Barb", "no_cases": true, "place": "ship", "back": "transit", "goal": "Feed everybody", "sub": "Three of them look like they haven't sat down in a year.", "at": func() -> String: return _left(CREW), "need": ["b_guard", "b_vleem", "b_blurna"], "cast": cast,
 		"on": {"@Guard": func() -> void:
 			if G.did("b_guard"):
 				g.bark("He's having seconds. Good.")
@@ -863,7 +863,7 @@ class Eleven extends Mini:
 		return Vector2(area.position.x + 590, area.position.y + 300)
 
 	func _draw() -> void:
-		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It'll be a strike. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: see to whoever needs something." % Controls.key("move"))
+		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: help whoever needs something." % Controls.key("move"))
 		# the lane
 		var x := area.position.x + 180
 		var top := area.position.y + 70

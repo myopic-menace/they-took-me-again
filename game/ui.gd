@@ -28,6 +28,7 @@ var goal_label: Label
 var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
+var about := Rect2() # what the prompt is about, on the screen, from the prompt down to the ground
 var toasts: VBoxContainer
 var _news_at := 0
 var black: ColorRect
@@ -194,7 +195,8 @@ func _ready() -> void:
 	moods = VBoxContainer.new()
 	moods.alignment = BoxContainer.ALIGNMENT_BEGIN
 	moods.add_theme_constant_override("separation", 6)
-	_place(moods, [1, 0, 1, 0], [-360, 54, -20, 400])
+	moods.grow_horizontal = Control.GROW_DIRECTION_BEGIN # the small print pushes it into the picture, not off the edge
+	_place(moods, [1, 0, 1, 0], [-386, 54, -20, 400])
 	warning = words("", 30, DIM)
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -773,6 +775,7 @@ func case_line(text: String, sub: String) -> void:
 		return
 	case_label.text = text
 	case_sub.text = sub
+	case_sub.visible = sub != ""
 	if case_box.size.y > case_box.get_combined_minimum_size().y:
 		case_box.size.y = 0
 
@@ -940,7 +943,7 @@ func show_moods(list: Array) -> void:
 			small.add_theme_constant_override("outline_size", 7)
 			small.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			small.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			small.custom_minimum_size.x = 292
+			small.custom_minimum_size.x = 320
 			both.add_child(small)
 			h.add_child(both)
 			var p := PanelContainer.new()
@@ -1018,7 +1021,7 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
-		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
+		if prompt.visible and (Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)) or Rect2(l.position, l.size).intersects(about)): # nor over what he could be using
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
 		for c: Array in barks: # two people talking at once, one over the other and not on top of each other
 			if c == b: break
@@ -1068,6 +1071,7 @@ func _clear_of(l: Label, before: Array) -> Vector2:
 	var full: Array = before.map(func(c: Array) -> Rect2: return c[1].get_rect())
 	for box_: Control in [goal_box, case_box, prompt]:
 		if box_.visible: full.append(box_.get_rect())
+	if prompt.visible: full.append(about)
 	if moods.get_child_count() > 0: full.append(_mood_rect())
 	if warning.text != "": full.append(warning.get_rect())
 	if hint_box.visible and hints.text != "" and hint_box.modulate.a > 0.1: full.append(hint_box.get_rect())
@@ -1127,8 +1131,8 @@ func _point(at: Vector3, col: Color) -> void:
 ## Once the thing's on the screen it's right over it, and points nowhere but down.
 func points(at: Vector3) -> Array:
 	var p := stage.to_screen(at)
-	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
-	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().grow(20))
+	var r := Rect2(Vector2(70, 90), (size - Vector2(140, 170)).max(Vector2.ONE))
+	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().abs().grow(20))
 	var under := func(v: Vector2) -> bool: return boxes.any(func(b: Rect2) -> bool: return b.has_point(v))
 	if r.has_point(p) and not under.call(p - Vector2(0, 14)): return [p - Vector2(0, 14), Vector2.ZERO]
 	var c := size / 2

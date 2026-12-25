@@ -314,8 +314,8 @@ class Late extends Mini:
 			var c := [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i % 4] as Color
 			var wall := Rect2(a + Vector2(x, 270 - 34 * k), Vector2(40 * k, 34 * k))
 			draw_rect(wall, Color("e8dcc4").darkened(0.05 * (i % 3)))
-			draw_colored_polygon(PackedVector2Array([wall.position + Vector2(-5, 0), wall.position + Vector2(20 * k, -24 * k), wall.position + Vector2(40 * k + 5, 0)]), c)
-		draw_rect(Rect2(a + Vector2(0, 268), Vector2(832, 78)), Color("7a9a5a"))
+			draw_colored_polygon(PackedVector2Array([wall.position + Vector2(-5, 0), wall.position + Vector2(20 * k, -24 * k), wall.position + Vector2(40 * k + 5, 0)]), Sides.ground(c))
+		draw_rect(Rect2(a + Vector2(0, 268), Vector2(832, 78)), Sides.ground(Color("7a9a5a")))
 		_norb(a + Vector2(110, 300))
 		if clock > -0.2 and told_t <= 0.0:
 			var k := clampf(clock / due, 0.0, 1.0)
@@ -451,7 +451,7 @@ class Shift extends Mini:
 		var a := area.position + Vector2(24, 62)
 		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8cce0"))
 		draw_circle(a + Vector2(700, 60), 30, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 128), Vector2(832, 40)), Color("8aa86a"))
+		draw_rect(Rect2(a + Vector2(0, 128), Vector2(832, 40)), Sides.ground(Color("8aa86a")))
 		_them(a + Vector2(96, 128))
 		draw_rect(Rect2(a + Vector2(0, 168), Vector2(832, 178)), Color("d8d2c2")) # her front room, this side of the window
 		draw_rect(Rect2(a + Vector2(0, 162), Vector2(832, 12)), Color("f4f0e4"))
@@ -479,16 +479,16 @@ class Shift extends Mini:
 			draw_rect(r, Color("f0e8a0", 0.55 + 0.25 * sin(t * 6.0)))
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 0), r.position + Vector2(x * 12 + 6, 0), Color("8a7a2a"), 2.0)
 			for x in int(r.size.x / 12.0): draw_line(r.position + Vector2(x * 12, 44), r.position + Vector2(x * 12 + 6, 44), Color("8a7a2a"), 2.0)
-			middle(r.get_center() + Vector2(0, 7), ALL[n][2], 15, Color("6a5a1a"), Kit.bold)
+			var l: PackedStringArray = (ALL[n][2] as String).split(" ", true, 1)
+			for i in l.size(): middle(r.get_center() + Vector2(0, 7 if l.size() == 1 else -3 + i * 19), l[i], _px(l[i], r.size.x - 6, 15), Color("6a5a1a"), Kit.bold)
 			middle(r.get_center() + Vector2(0, 42), "(No.)", 18, Color("6a5a1a"), Kit.hand)
 		if live and clock > -0.75:
 			var x := clampf(clock, -0.75, whole()) * k
 			draw_line(at + Vector2(x, -12), at + Vector2(x, 56), Color("22201c"), 4)
 			draw_circle(at + Vector2(x, -14), 8, c if not mine or not on else Color("ffd23a"))
 
-	func _px(w: String, wide: float) -> int:
-		var px := 24
-		while px > 14 and Kit.bold.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide: px -= 1
+	func _px(w: String, wide: float, px := 24) -> int:
+		while px > ceili(14.0 / Kit.grown(Kit.bold)) and Kit.bold.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide: px -= 1
 		return px
 
 	func _them(c: Vector2) -> void:

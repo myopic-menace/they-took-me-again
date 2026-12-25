@@ -30,7 +30,7 @@ const HATS := [["mn_tent", "The Hat I Slept In", "It's a tent. It's got a little
 const CASES := [
 	{"id": "midnight", "from": 2, "needs": ["concon"], "sticker": "locked", "post": ["LINE FORMS AT NIGHT", "Nobody will say what for", "People lined up outside the big Circuit Barn before dinner. Asked why, one said \"midnight.\" Asked what happens then, he said \"shh.\""], "title": "The Line", "lead": "Fourteen people are standing outside a store. In the DARK. When you ask them why, they say \"shh\".",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran works at Circuit Barn. The SMALL one. He'll know what they're up to at the big one.", "talk": [["Norb", "There's a LINE, Kiran. At the big store. At NIGHT."], ["Kiran", "It's a launch, dude. The doors open at midnight. They've only got a few."], ["Norb", "A few WHAT?"], ["Kiran", "I don't know. It's limited."], ["Norb", "...It's LIMITED?"], ["Kiran", "I'll get the van."]], "story": "mn_in"}],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran works at Circuit Barn. The SMALL one. He'll know what they're up to at the big one.", "talk": [["Norb", "There's a LINE, Kiran. At the big store. At NIGHT."], ["Kiran", "It's a launch, dude. The doors open at midnight. They've only got a few."], ["Norb", "A few what?"], ["Kiran", "I don't know. It's limited."], ["Norb", "...It's LIMITED?"], ["Kiran", "I'll get the van."]], "story": "mn_in"}],
 		"at": "@Mom", "place": "pudding", "hint": "I've got questions. I've got soup on my coat, and I've got QUESTIONS. Mom's up.", "talk": [["Mom", "It's two in the morning, honey. Did you get your thing?"], ["Norb", "There's a sign on the door, Mother. A little one. \"ON SALE SINCE 9 AM.\""], ["Norb", "They've got two hundred. They've got a PILE. Anybody could've walked in. After breakfast."], ["Norb", "And everybody in that line KNEW."]],
 		"q": ["It was never about the thing", "The nine AM ones are FAKES", "They can't read. None of them. It's a CLUB for it"], "right": 0,
 		"wrong": ["", "They came out of the same box, honey. You've got the box on your head.", "One of them was a librarian, honey."],
@@ -52,7 +52,7 @@ const THINGS := ["Quasar: The Kart Race", "a smaller version of last year's big 
 ## warm, full, cheer: how he's doing. up: places (a minus is back). leave: how many in front go home. few: how many there are inside.
 const HAPPENS := [
 	{"id": "rain", "say": [["Norb", "It's RAINING. It's raining on the line."]], "do": {"warm": -2, "leave": 2, "say": [["?", "That's it! I'm made of WOOL!"]]}},
-	{"id": "news", "say": [["?", "Channel Six! Sir, how long have you been here?"]], "ask": ["Since the BEGINNING", "Turn that light off, I'm UNDERCOVER"], "do": [{"cheer": 2, "say": [["Norb", "Since the beginning of TIME. Is that on? Is this ON?"]]}, {"warm": 1, "say": [["Norb", "...It's a very warm light, though. Come back. Come BACK."]]}]},
+	{"id": "news", "say": [["?", "Channel Six! Sir, how long have you been here?"]], "ask": ["Since the BEGINNING", "Turn that light off, I'm UNDERCOVER"], "do": [{"cheer": 2, "say": [["Norb", "Since the beginning of time. Is that on? Is this on?"]]}, {"warm": 1, "say": [["Norb", "...It's a very warm light, though. Come back. Come BACK."]]}]},
 	{"id": "cutter", "say": [["?", "I'm just looking for my friend. He's right at the front."]], "ask": ["What's his NAME?", "Go ahead"], "do": [{"cheer": 1, "say": [["?", "...Line?"], ["Norb", "\"LINE\"? Your friend's called LINE?"]]}, {"up": -1, "cheer": 1, "say": [["Norb", "He's got six friends up there now. I've been TOO good."]]}]},
 	{"id": "less", "say": [["Clyde", "Folks! I've counted again! There's one LESS!"]], "do": {"few": -1, "leave": 1, "say": [["?", "That's mine. That was MINE."]]}},
 	{"id": "more", "say": [["Clyde", "Folks! One of them was behind another one! There's one MORE!"]], "do": {"few": 1, "cheer": 1, "say": [["Norb", "A HIDDEN one."]]}},
@@ -72,7 +72,7 @@ const HAPPENS := [
 	# what he's told, the first night, if he'd only listen
 	{"id": "socks", "first": true, "say": [["Norb", "You've got a Circuit Barn bag. There's something in it. It's square."], ["?", "It's socks."], ["Norb", "They're very SQUARE socks."], ["?", "I've got very square feet."]], "do": {"cheer": 1}},
 	{"id": "lunch", "first": true, "say": [["?", "I was only in here at lunch, and I said to Clyde..."], ["?", "I mean, I was AT lunch. In a different place. With a sandwich."], ["Norb", "Everybody's laughing. What's funny about a sandwich?"]], "do": {"cheer": 1}},
-	{"id": "notice", "first": true, "say": [["Norb", "What's that little sign say, by the doors? I'm going to go and..."], ["?", "DON'T!"], ["?", "I mean. You'd lose your place, hon. Tell us about the lizards again."], ["Norb", "...You want to hear about the LIZARDS?"]], "do": {"cheer": 2}},
+	{"id": "notice", "first": true, "say": [["Norb", "What's that little sign say, by the doors? I'm going to go and..."], ["?", "DON'T!"], ["?", "I mean. You'd lose your place, hon. Tell us about the lizards again."], ["Norb", "...You want to hear about the lizards?"]], "do": {"cheer": 2}},
 ]
 const NEEDS := {"warm": ["WARM", "ff9a5a"], "full": ["FULL", "ffd86a"], "cheer": ["CHEER", "8ad8a0"]}
 const TURNS := 12
@@ -480,11 +480,11 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "Look at them. Standing there. All facing the same way."]] + ([["Norb", "I've done one of these before. It was grass."]] if int(G.cases.get("line", 0)) < 0 else [])),
 		"on": {"@Clyde": func() -> void:
-			await talk([["Norb", "What are they waiting for?"], ["Clyde", "Midnight, sir. We've only got a few."], ["Norb", "A few what?"], ["Clyde", "They're LIMITED, sir."], ["Norb", "..."], ["Norb", "I NEED one."], ["Clyde", "Back of the line, sir. Most of them would go home, if somebody only told them they COULD."], ["Clyde", "And make a friend. If you go off for soup, you'll want somebody to save your place."]])
+			await talk([["Norb", "What are they waiting for?"], ["Clyde", "Midnight, sir. We've only got a few."], ["Norb", "A few what?"], ["Clyde", "They're LIMITED, sir."], ["Norb", "I NEED one."], ["Clyde", "Back of the line, sir. Most of them would go home, if somebody only told them they COULD."], ["Clyde", "And make a friend. If you go off for soup, you'll want somebody to save your place."]])
 			await begin()
 			s.done("mn_told")}},
 
-	{"id": "mn_night", "aside": true, "no_cases": true, "place": LOT, "back": "line", "goal": "Get to the front of the line by midnight", "sub": "Everything takes half an hour. The ones who'd rather be home will SAY so, if I listen. The big fans will save my place, if I know my facts.", "at": func() -> String: return next(), "need": ["mn_doors"],
+	{"id": "mn_night", "aside": true, "no_cases": true, "place": LOT, "back": "line", "goal": "Get to the front of the line by midnight", "sub": "Everything takes half an hour. Some want to go home, and some will save my place.", "at": func() -> String: return next(), "need": ["mn_doors"],
 		"cast": func() -> void:
 			if G.place != LOT: return
 			if night.is_empty(): deal()
@@ -499,11 +499,11 @@ func _steps() -> Array:
 		"on": {
 			"@Clyde": func() -> void: await talk([["Clyde", "Good night, sir! Same time next time!"]]),
 			"mn_notice": func() -> void:
-				await talk([["Norb", "\"ON SALE SINCE 9 AM.\""], ["Norb", "...This MORNING?"], ["Norb", "There's a pile in the window. There's two hundred of them."], ["Clyde", "Shh."], ["Norb", "Do they know?"], ["Clyde", "Every one of them, sir. Most of them bought theirs at lunch."], ["Norb", "Does my MOTHER know about this?"]])
+				await talk([["Norb", "\"ON SALE SINCE 9 AM.\""], ["Norb", "...This morning?"], ["Norb", "There's a pile in the window. There's two hundred of them."], ["Clyde", "Shh."], ["Norb", "Do they know?"], ["Clyde", "Every one of them, sir. Most of them bought theirs at lunch."], ["Norb", "Does my mother know about this?"]])
 				s.done("mn_read")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. The small one. It goes to the big one, any night there's a line. There's always a line.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to the big one, any night.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			night = {}
 			G.flags["resume_spot"] = "circuit"

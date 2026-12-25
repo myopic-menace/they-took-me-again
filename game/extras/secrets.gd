@@ -9,7 +9,7 @@ class_name Secrets
 const WHO := ["Mom", "Mrs. Hendershot", "Sheriff Buckley", "Ms. Quill", "Kiran", "Wanda", "Dot", "Regular Steve"]
 ## Whose drawers are whose.
 const HOMES := {"norb": "Mom", "ida": "Mrs. Hendershot", "cops": "Sheriff Buckley", "library": "Ms. Quill", "circuit": "Kiran", "diner": "Wanda", "gulp": "Dot", "steve": "Regular Steve"}
-const NEWS := {"secrets": {"when": ["card", 4], "in": "pudding", "say": ["Everybody's hiding something", "Look in their drawers, and ask the neighbors. The notebook's in The Files ({board})."], "c": "c8b0ff"}}
+const NEWS := {"secrets": {"when": ["card", 5], "in": "pudding", "say": ["Everybody's hiding something", "Look in their drawers, and ask the neighbors. The notebook's in The Files ({board})."], "c": "c8b0ff"}}
 const HATS := [["sc_vault", "The Confidant", "There's a padlock on it. I know what's under it. I'm not SAYING.", "won"]]
 const MEDALS := {"sc_all": ["Soul Of Discretion", "I know everything about everybody. I've told NOBODY. I've told the hat.", "Find out what all eight of them are hiding."], "sc_one": ["Read Them Like A Book", "One look in a drawer. One. I KNEW.", "Name somebody's secret after only one trace."]}
 
@@ -299,7 +299,7 @@ static func tick(g: Game, _dt: float) -> void:
 		if ready() and G.place == "pudding": start()
 	elif count() == 8 and G.place == "basement" and G.seconds > float(box().get("done_at", 0.0)) + REST and g.busy == 0:
 		start()
-		g.ui.toast("It's gone quiet out there", "They've all got something NEW to hide. The notebook's got a clean page.", Color("c8b0ff"))
+		g.ui.toast("It's gone quiet out there", "They've all got something NEW to hide.", Color("c8b0ff"))
 
 
 # ================================================================ in The Files, and where the arrow goes
