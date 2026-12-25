@@ -147,7 +147,7 @@ static func _inn(p: Place) -> void:
 	p.block(Vector3(102.6, 0, 13.5), Vector3(3.8, 1, 2.8)) # the porch, which is up two steps
 	p.put("up_spot", 102.6, 14.2, 0, {}, u("up_inndoor", "The Last Inn", "", {"free": true, "reach": 2.0}))
 	p.put("up_innsign", 107.9, 16.0, -4, {"t": "THE LAST INN", "u": "VACANCY. MOSTLY."}, u("up_innsign", "The inn's sign", ["\"THE LAST INN. VACANCY. MOSTLY.\" Mostly WHAT?", "There's small print. \"NO SNORING. We mean it. It carries.\""], {"reach": 1.7}))
-	for i in 7: p.put("up_grave", [97.4, 98.6, 107.8, 109.4, 111.0, 108.8, 110.6][i], [15.2, 13.6, 9.0, 11.4, 8.4, 13.8, 14.4][i], 0, {"n": i}, {} if i not in [1, 4] else u("up_grave%d" % i, "Headstone", "\"HERE LIES A REGULAR GUEST. CHECKED OUT 1911. STILL HAS THE KEY.\"" if i == 1 else "\"SHE SAID SHE'D ONLY CLOSE HER EYES FOR FIVE MINUTES.\" That's how they GET you."))
+	for i in 7: p.put("up_grave", [97.4, 98.6, 107.8, 109.4, 111.0, 108.8, 110.6][i], [15.2, 13.6, 9.0, 11.4, 8.4, 13.8, 14.4][i], 0, {"n": i}, {} if i not in [1, 4] else u("up_grave%d" % i, "Headstone", "\"HERE LIES A REGULAR GUEST. CHECKED OUT 1911. STILL HAS THE KEY.\"" if i == 1 else "\"SHE SAID SHE'D ONLY CLOSE HER EYES FOR FIVE MINUTES.\" ...I'm going to walk around it QUIETLY."))
 	for q: Array in [[100.3, 15.6], [105.0, 15.4]]: p.put("up_pumpkin", q[0], q[1], 0)
 	for q: Array in [[95.2, 8.0, 3], [112.6, 5.0, 1], [94.8, 13.0, 4], [113.4, 12.6, 2]]: p.put("tree", q[0], q[1], 0, {"n": q[2]})
 
