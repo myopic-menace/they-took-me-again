@@ -288,9 +288,15 @@ static func off_duty(g: Game, w: String) -> bool:
 ## Nobody wanders off who's wanted for something. A case he hasn't heard of yet can wait: there's nearly always one of those, so with
 ## it nobody would ever leave the shop. It doesn't start in the street, either (Story._wanted), and if he comes in, so do they.
 static func free_to_go(g: Game, w: String) -> bool:
-	if not off_duty(g, w) or Extras.wants("@" + w) or int(_sub("in").get(w, -1)) == num("turn"): return false
+	if w == "Mom" and (g.story.now.get("id", "") == "photos" or g.story.now.get("mom_away", false)): return false # she's got errands of her own to run, and there's only one of her
+	if not off_duty(g, w) or _kept_in(w) or int(_sub("in").get(w, -1)) == num("turn"): return false
 	var k := g.story.case_at("@" + w)
 	return k == "" or k not in ["petty", "tip", "daily", "last"] and not Cases.find(k).is_empty() and int(G.cases.get(k, 0)) == 0 and G.follow != k
+
+
+## By a part of a side mission. A story of their own (town.gd, neighbors.gd) they can tell out in the street as well.
+static func _kept_in(w: String) -> bool:
+	return Extras.having("wants").any(func(f: GDScript) -> bool: return f not in [Town, Neighbors] and f.call("wants", "@" + w))
 
 
 static func strolling(p: Place, w: String) -> bool: return p != null and is_instance_valid(p.folk.get(w)) and p.folk[w].has_meta("stroll")
@@ -349,7 +355,10 @@ static func _furnish(g: Game, now := false) -> void:
 		var home: Array = who.get_meta("home")
 		var to := home[0] as Vector3
 		if go: to = Vector3(o[0], 0.5, o[1]) if o[3] == "lie" else p.nearest_free(Vector3(o[0], 0, o[1])) # that's how high a bed is
-		if who.position.distance_to(to) < 0.6: continue
+		var stroll: bool = go and Hours.at(w).is_empty()
+		if who.position.distance_to(to) < 0.6:
+			if go and not who.has_meta("fk"): who.set_meta("out", o) # the same place as last time, and it could be for something else
+			continue
 		if not now and (minf(who.position.distance_to(g.norb.position), to.distance_to(g.norb.position)) < 15.0 or p.seen(who.position) and p.seen(to)):
 			all = false
 			continue
@@ -357,7 +366,6 @@ static func _furnish(g: Game, now := false) -> void:
 		who.pose = o[3] if go else home[2]
 		who.turn(deg_to_rad(o[2]) if go else home[1], true)
 		if p.things.has("@" + w): p.things["@" + w]["at"] = to
-		var stroll: bool = go and Hours.at(w).is_empty()
 		if stroll: who.set_meta("stroll", true)
 		elif who.has_meta("stroll"): who.remove_meta("stroll")
 		if go: who.set_meta("out", o)

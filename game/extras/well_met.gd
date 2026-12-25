@@ -31,6 +31,18 @@ const MEET := {
 		"cross": [[[1, "Your sign's crooked."], [0, "So's your pump, sugar."], [1, "Which one?"], [0, "You tell me."]]],
 		"row": [[[0, "You can tell Dot I'm not mad."], [1, "You can tell Wanda I'm standing right here."]]],
 		"say": [["Dot", "This is a business meeting."], ["Wanda", "She means she's resting her feet, sugar."]]},
+	"coupon": {"who": ["Mom", "Dot"], "at": [44.8, 62.0], "good": [
+			[[0, "Is this one still good?"], [1, "It says 1994."], [0, "It doesn't say what month."], [1, "...Give it here."]],
+			[[1, "That's a lot of batteries."], [0, "They're for Norbert's radios, hon."], [1, "How many's he got?"], [0, "All of them."]]],
+		"cross": [[[1, "You squeezed every loaf."], [0, "I was being thorough."], [1, "They used to be square."]]],
+		"row": [[[0, "I'm only here for the air, Dot."], [1, "That's a quarter."]]],
+		"say": [["Mom", "Dot's giving me a discount, sweetie."], ["Dot", "I'm not."]]},
+	"fines": {"who": ["Dot", "Ms. Quill"], "at": [73.4, 36.4], "good": [
+			[[0, "You get a dime a day, for a late book?"], [1, "Yes."], [0, "I could get you a quarter."]],
+			[[1, "You have a book of ours."], [0, "It's under the register."], [1, "And how is it?"], [0, "Level."]]],
+		"cross": [[[0, "You buying that magazine, or reading it?"], [1, "I was straightening it."], [0, "For an hour."]]],
+		"row": [[[1, "I have nothing to say to you."], [0, "Say it quieter."]]],
+		"say": [["Ms. Quill", "We are discussing late fees, Mr. Plunkett."], ["Dot", "I'm learning a lot."]]},
 	"lamp": {"who": ["Kiran", "Regular Steve"], "by": true, "good": [
 			[[0, "So you just, like, look at it?"], [1, "THE LAMP LOOKS AT ME. WE TAKE TURNS."], [0, "Who's winning, man?"], [1, "THE LAMP."]],
 			[[0, "You need a new bulb, man?"], [1, "THIS ONE IS NOT FINISHED."], [0, "Nice. No waste."]]],
@@ -52,7 +64,7 @@ const MEET := {
 		"cross": [[[0, "You've got a button off, Dale."], [1, "I know it."], [0, "I'm not sewing it. I'm only telling you."]]],
 		"row": [[[1, "Barb."], [0, "Sheriff."], [1, "...It was Dale last week."]]],
 		"say": [["Sheriff Buckley", "Just talking about the weather, son."], ["Mom", "We were not. Stand up straight, hon. Both of you."]]},
-	"late": {"who": ["Mrs. Hendershot", "Kiran"], "at": [63.0, 36.6], "good": [
+	"late": {"who": ["Mrs. Hendershot", "Kiran"], "at": [65.0, 36.6], "good": [
 			[[0, "You were late opening up, dear."], [1, "Like, two minutes."], [0, "Four."], [1, "Two of those I was just sad, man."], [0, "I'll take those off."]],
 			[[1, "Did you ever get that remote working?"], [0, "It works beautifully, dear. It opens next door's garage."]]],
 		"cross": [[[0, "I've got a list of your deliveries, young man."], [1, "Can I get a copy? I lost mine."]]],
