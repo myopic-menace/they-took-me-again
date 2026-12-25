@@ -259,7 +259,7 @@ func _enter(fresh := false) -> void:
 		if not s.has("aside") and G.special == "": Pace.card(fresh)
 		g.lock()
 		g.ui.black.color.a = 1.0
-		var view: Texture2D = Art.view(s.place, str(s.get("spot", ""))) if G.special != "claus" else null # a spot can be a name, or just where he stands
+		var view: Texture2D = Art.view(s.place, str(s.get("spot", "")), g.hour) if G.special != "claus" else null # a spot can be a name, or just where he stands
 		if not g.robot: await g.ui.title(s.title[0], s.title[1], 2.6, view)
 		g.loose()
 	g.ui.goal("")
@@ -620,7 +620,7 @@ func _travel(p: String, spot: String) -> void:
 	await g.go(p, spot)
 	if not g.robot and not _been.has(p) and G.special != "claus": # the first time today, there's something to look at
 		_been[p] = true
-		var seen := Art.view(p, spot)
+		var seen := Art.view(p, spot, g.hour)
 		if seen: await g.ui.look_at_view(seen, 2.6)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
