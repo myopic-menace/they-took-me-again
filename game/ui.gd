@@ -877,6 +877,8 @@ func going_dark() -> bool:
 	return fading > 0.9 and (_dimming != null and _dimming.is_running() or black.color.a > 0.9)
 
 
+var carding := false # there's a card up, so it's dark on purpose
+
 ## A few words on black, or under a painting.
 func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) -> void:
 	card_small.text = small
@@ -889,7 +891,9 @@ func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) ->
 	t.tween_property(card, "modulate:a", 1.0, 0.5)
 	t.tween_interval(secs)
 	t.tween_property(card, "modulate:a", 0.0, 0.5)
+	carding = true
 	await t.finished
+	carding = false
 
 
 ## Shows a painting for a moment, drifting a little, on top of the black.

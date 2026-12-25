@@ -219,7 +219,7 @@ func _enter(fresh := false) -> void:
 		G.flags.erase("resumed")
 		if now.id != "after" or not G.did("after_in"):
 			now = now.duplicate()
-			for k: String in ["title", "run", "hour"]:
+			for k: String in ["title", "hour"] + ([] if now.id in SETS_UP else ["run"]): # what a step can't be finished without has to be set up again
 				now.erase(k)
 		if G.flags.has("resume_hour"): # it's as late as it was when he left
 			if not now.has("hour"): now = now.duplicate()
