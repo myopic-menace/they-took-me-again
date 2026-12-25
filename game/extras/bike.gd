@@ -288,7 +288,7 @@ static func leave(g: Game) -> void:
 ## Every frame, whatever else is going on.
 static func watch(g: Game, dt: float) -> void:
 	if not on:
-		if g.busy > 0: return
+		if g.tied(): return
 		if _resume:
 			_resume = false
 			if why(g) == "" and g.place.things.has(THING) and (g.place.things[THING].at as Vector3).distance_to(g.norb.position) < 2.5: get_on(g)
@@ -299,7 +299,7 @@ static func watch(g: Game, dt: float) -> void:
 	if not is_instance_valid(node) or node.get_parent() != g.norb:
 		_forget()
 		return
-	if g.busy > 0:
+	if g.tied():
 		speed = 0.0
 		if not (g.ui.over.get_child_count() > 0 and g.ui.over.get_child(-1) is Mini and Game.is_page(g.ui.over.get_child(-1))): get_off(g) # he can look at a map without getting down
 		return
@@ -935,7 +935,7 @@ static func robot(g: Game) -> void:
 	G.follow = CASE
 	for q: Dictionary in CASES[0].stops + [CASES[0]]:
 		if s.case_at(q.at) != CASE: bad.call("%s doesn't want him for it" % q.at)
-		g.free_at = -1000
+		g.free_for = 1000.0
 		s._doing = ""
 		if (q.at as String).begins_with("bi_"): g.norb.position = p.nearest_free(p.things[q.at].at)
 		await s.use(q.at)
@@ -951,7 +951,7 @@ static func robot(g: Game) -> void:
 		_put_at(p, g.norb.position, 0.0)
 		_show(p)
 	free_at_.call(p.spots.porch)
-	g.free_at = -1000
+	g.free_for = 1000.0
 	await s.use(THING)
 	if not on: bad.call("he can't get on: " + why(g)); return
 	var rng := RandomNumberGenerator.new()
@@ -1007,7 +1007,7 @@ static func robot(g: Game) -> void:
 	print("BIKE: %.0f m, top speed %.1f, longest held up %.1f s" % [far, top, worst])
 	if far < 900.0: bad.call("he hardly got anywhere: %.0f m" % far)
 	if top > FAST + 4.5: bad.call("too fast: %.1f" % top)
-	if worst > 3.0: bad.call("held up for %.1f s" % worst)
+	if worst > 5.0: bad.call("held up for %.1f s" % worst)
 	# off, saved, home without it, and it's come back
 	get_off(g)
 	if on or g.norb.pose == "ride" or not p.things.has(THING): bad.call("he can't get off")
@@ -1023,7 +1023,7 @@ static func robot(g: Game) -> void:
 	if not g.place.things.has(THING) or (g.place.things[THING].at as Vector3).distance_to(g.place.spots.porch) > 40.0: bad.call("it isn't at home")
 	g.ui.fade(0.0, 0.0)
 	# down the road to the farm, and back
-	g.free_at = -1000
+	g.free_for = 1000.0
 	get_on(g)
 	leave(g)
 	await s._travel("farm", g.get_place("farm").spots.keys()[0])

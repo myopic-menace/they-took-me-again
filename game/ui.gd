@@ -50,6 +50,7 @@ var clock: Label
 var way_out: Label # what to press to leave a small game, for as long as there's one on
 var over: Control # minigames and full screens live here
 var barks: Array = []
+var heads: Control ## the layer they're on. It goes away while there's a page to read
 var caught: ProgressBar
 var breath: ProgressBar # how much of a run he has left
 var breath_label: Label
@@ -241,6 +242,11 @@ func _ready() -> void:
 	breath_label.add_theme_constant_override("outline_size", 6)
 	_place(breath_label, [0.5, 0, 0.5, 0], [-200, 40, 200, 66])
 	breath_label.modulate.a = 0.0
+	heads = Control.new()
+	heads.set_anchors_preset(Control.PRESET_FULL_RECT)
+	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(heads)
+	move_child(heads, 1)
 	over = Control.new()
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -820,8 +826,7 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(l)
-	move_child(l, 1)
+	heads.add_child(l)
 	var long := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + 12.0
 	var most := 540.0 if Settings.large else 420.0
 	l.custom_minimum_size.x = long if long <= most else minf(most, long / ceilf(long / (most - 20.0)) * 1.1 + 20.0) # lines about as long as each other, not one word left over
@@ -839,13 +844,23 @@ func quiet() -> void:
 
 
 var fading := 0.0 # where it's going
+var _dimming: Tween
+var _fades := 0 # how many there have been: only the last one says how dark it is
 
 func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
 	fading = to
+	_fades += 1
+	var mine := _fades
 	black.color = Color(c, black.color.a)
 	var t := create_tween()
-	t.tween_property(black, "color:a", to, secs)
+	t.tween_method(func(a: float) -> void: if mine == _fades: black.color.a = a, black.color.a, to, secs)
+	_dimming = t
 	await t.finished
+
+
+## Whether it's getting dark, or is: something's over, or he's on his way out.
+func going_dark() -> bool:
+	return fading > 0.9 and (_dimming != null and _dimming.is_running() or black.color.a > 0.9)
 
 
 ## A few words on black, or under a painting.
@@ -975,8 +990,9 @@ func _process(dt: float) -> void:
 			talk_text.visible_characters = int(_shown)
 		if _shown >= talk_text.text.length():
 			finish_line()
+	heads.visible = not over.get_children().any(func(m: Node) -> bool: return m is Mini and Game.is_page(m))
 	for b: Array in barks.duplicate():
-		b[2] -= dt
+		if heads.visible: b[2] -= dt # they wait, too
 		var l: Label = b[1]
 		if b[2] <= 0.0 or not is_instance_valid(b[0]):
 			l.queue_free()

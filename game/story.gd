@@ -26,6 +26,7 @@ var steps: Array = []
 var now := {}
 var _busy_enter := false
 var _leaving := false
+var arriving := false # the next step's here, and he's on his way to where it begins
 var parting := false # it's all done, and the scene's fading out: too late to press anything
 var _been := {} # where he's been since the game was started
 var picks: Array = []
@@ -62,6 +63,9 @@ func _all() -> void:
 ## The main story, or the Christmas one.
 func tell(which: String) -> void:
 	G.special = which
+	_doing = ""
+	parting = false
+	arriving = false
 	var what := "story" if which == "" else which
 	G.path = Saves.file(what, Saves.at(what))
 	steps = []
@@ -185,6 +189,7 @@ func _open_at(which: String) -> bool:
 
 func _enter(fresh := false) -> void:
 	_busy_enter = true
+	arriving = true
 	_leaving = false
 	parting = false
 	var away := Clues.away()
@@ -226,7 +231,8 @@ func _enter(fresh := false) -> void:
 	if g.robot:
 		print("STEP ", s.id)
 	if s.has("hour"):
-		g.set_hour(s.hour, fresh or s.has("title") or s.has("spot"))
+		if s.has("title") and not s.get("aside", false) and float(s.hour) < g.hour and not fresh: Hours._midnight()
+		g.set_hour(Hours.due(s, g.hour), fresh or s.has("title") or s.has("spot"))
 	elif fresh:
 		g.set_hour(G.hour, true)
 	if fresh and not s.has("spot"):
@@ -237,12 +243,14 @@ func _enter(fresh := false) -> void:
 	else:
 		people(G.place) # somebody may have moved
 	if s.has("title"):
+		if not s.has("aside") and G.special == "": Pace.card(fresh)
 		g.lock()
 		g.ui.black.color.a = 1.0
 		var view: Texture2D = Art.view(s.place, str(s.get("spot", ""))) if G.special != "claus" else null # a spot can be a name, or just where he stands
 		if not g.robot: await g.ui.title(s.title[0], s.title[1], 2.6, view)
 		g.loose()
 	g.ui.goal("")
+	arriving = false
 	if s.has("run"):
 		await s.run.call()
 	if g.ui.black.color.a > 0.5:
@@ -300,12 +308,17 @@ func _next() -> void:
 
 var _doing := "" # what he's in the middle of
 
-## The same thing twice at once would tell the same scene twice, one on top of the other. There's a moment, between two bits
-## of a scene, when he's free to press the button again.
+## What he used isn't over: there's a moment, between two bits of a scene, when nothing's holding him. The same thing twice
+## would tell it twice, one on top of the other, and a door would leave it talking to nobody. After a while it's him that's
+## being waited for.
+func between() -> bool:
+	return _doing != "" and g.busy == 0 and g.free_for < 3.5
+
+
 func use(id: String) -> void:
 	if parting: return
 	var it := str(now.get("id", "")) + " " + id
-	if it == _doing and Engine.get_process_frames() - g.free_at < 150: return
+	if between(): return
 	_doing = it
 	var was := g.busy
 	var at := G.step
@@ -339,6 +352,7 @@ func _use(id: String) -> void:
 	if id.begins_with("pr_"):
 		await Prints.read(self, id)
 		return
+	if id.begins_with("@") and await WeeHours.asleep(self, id.substr(1)): return
 	var on: Dictionary = now.get("on", {})
 	if _asleep(id):
 		now.horde.call(id)
@@ -359,6 +373,7 @@ func _use(id: String) -> void:
 		await Petty.use(self, id)
 		return
 	if c != "":
+		if await _not_yet(c, id): return
 		await _case(c)
 		_check()
 		return
@@ -533,8 +548,9 @@ func _use(id: String) -> void:
 		"lab_door", "cell_door": look(id)
 		_: await _rummage(id)
 
+
 ## What he says at the bus sign, once he's said what it is.
-const BUS := ["The Number 9. It's never the 8.", "The driver nods. I nod. That's the whole RELATIONSHIP.", "I like the seat over the wheel. You can feel the CONSPIRACIES.", "It's early. It's never early. What do they KNOW?", "Exact change. I've been saving it since the last time.", "I've timed it. It's always eleven minutes away, until it ISN'T."]
+const BUS := ["The Number 9.", "My usual seat. It's got my SHAPE.", "He nodded. We've got an understanding, me and the driver.", "Exact change. I've been SAVING it.", "Nine again. It's never been the 8. Nobody asks about the 8.", "I sit by the door. In case.", "On time. SUSPICIOUSLY on time.", "\"Good afternoon, driver.\" I say it whatever time it is.", "I always thank him when I get off. He's never said what FOR.", "I like the seat over the wheel. You can feel the CONSPIRACIES.", "It's early. It's never early. What do they KNOW?", "I've timed it. It's always eleven minutes away, until it ISN'T."]
 
 
 ## The Number 9 goes everywhere there is. There are six stops.
@@ -621,6 +637,11 @@ func _wanted() -> Dictionary:
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
 		if not _want.has(at): _want[at] = k
+		if n.has("either"):
+			var other: String = Cases.find(k).stops[int(G.cases.get(k, 0)) + 1].at
+			if not _want.has(other): _want[other] = k
+		for id: String in n.get("amiss", {}): # it could be any of them
+			if not _want.has(id) and not G.looked.has("amiss_%s_%s" % [k, id]): _want[id] = k
 	for id: String in TWINS: # whichever he's nearest to will do
 		if _want.has(id) and not _want.has(TWINS[id]): _want[TWINS[id]] = _want[id]
 	return _want
@@ -640,6 +661,37 @@ func _here(n: Dictionary) -> bool:
 
 func _night() -> bool:
 	return true
+
+
+## Some stops want more than a button: the right thing out of a few, or the right hour, or whichever of two he likes first.
+## True if this wasn't it.
+func _not_yet(k: String, id: String) -> bool:
+	var s := Cases.next(k)
+	if s.has("amiss") and s.amiss.has(id):
+		G.looked["amiss_%s_%s" % [k, id]] = 1
+		Sound.play("tick")
+		await _case_talk([["Norb", s.amiss[id]]])
+		return true
+	if s.has("either") and id != s.at: G.looked["either_" + k] = 1
+	if s.has("hours") and (G.hour < s.hours[0] or G.hour > s.hours[1]):
+		g.lock()
+		await say("Norb", s.early)
+		right = 0
+		var i := await g.ask(["Wait here till it's %s" % _clock(s.wait), "Come back later"])
+		right = -1
+		g.hush()
+		if i == 1:
+			g.loose()
+			return true
+		await g.ui.fade(1.0, 0.6)
+		g.set_hour(float(s.wait), true)
+		await g.wait(0.4)
+		await g.ui.fade(0.0, 0.6)
+		g.loose()
+	return false
+
+
+func _clock(h: float) -> String: return "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "at night"]
 
 
 func _case(k: String) -> void:
@@ -671,6 +723,7 @@ func _case(k: String) -> void:
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
+		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
@@ -715,11 +768,14 @@ func _case(k: String) -> void:
 	while true:
 		right = deal.find(int(c.right))
 		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
-		var said := await g.ask(deal.map(func(n: int) -> String: return c.q[n]) + Ways.options(c).slice(c.q.size())) # and there may be one that only he'd think of
+		var own := Ways.options(c).slice(c.q.size()) if deal.size() > 2 else [] # there may be something only he'd think of. It rules one out, and he still has to say
+		var said := await g.ask(deal.map(func(n: int) -> String: return c.q[n]) + own)
 		right = -1
 		if said >= deal.size():
-			await Ways.solve(self, c)
-			break
+			var out: int = deal.filter(func(n: int) -> bool: return n != int(c.right))[0]
+			await Ways.solve(self, c, out)
+			deal.erase(out)
+			continue
 		var i: int = deal[said]
 		if i == c.right:
 			break
@@ -741,6 +797,7 @@ func _case(k: String) -> void:
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
+	G.looked.erase("either_" + k)
 	await Standing.close(self, c, first)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
@@ -795,7 +852,9 @@ func _enough() -> bool:
 func _to_the_board() -> void:
 	G.cases["last"] = 0
 	G.follow = "last"
+	g.lock()
 	await g.wait(1.0)
+	g.loose()
 	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of EVERYTHING. I need The Board."]])
 
 
@@ -1108,7 +1167,12 @@ func _way(p: String, a: String) -> String:
 ## Where the case he is following leads next.
 func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
-	return _way(n.get("place", "pudding"), n.at) if not n.is_empty() and case_wait(G.follow) == "" else ""
+	if n.is_empty() or case_wait(G.follow) != "": return ""
+	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2: return "" # he's looking for it. The arrow's back once he's been wrong twice
+	return _way(n.get("place", "pudding"), n.at)
+
+
+func _tried(k: String, s: Dictionary) -> int: return s.amiss.keys().filter(func(id: String) -> bool: return G.looked.has("amiss_%s_%s" % [k, id])).size()
 
 
 ## Why a case can't go on just now, if it can't. It's never the player's fault.
@@ -1455,9 +1519,9 @@ func chapter() -> int:
 
 
 const CHATS := {
-	"Mom": [["You're up! It's only two.", "There's meatloaf. There's always meatloaf.", "Did you take the trash out? I saw the trash. It looked in.", "I knocked twice. Twice means lunch. Three times means lunch is over.", "Your socks are on the radiator. I've put them in the order I'd wear them."], ["Those aren't your pants, hon.", "Abducted? That's nice. Did you eat?", "Wear a jacket if you're going to be taken.", "You missed dinner, so I did you a plate. It's under the other plate.", "I told Ida you've been getting out more. I didn't say how."], ["The end of the world? What time, hon? I've got a chicken out.", "Did you make any friends up there? Not that I'd know where \"up there\" is.", "Your father believed in aliens. He mostly believed in the hardware store.", "Four minutes on defrost. And you have to STAND there, hon. It can tell."], ["Thursday's bowling. Don't wait up.", "Have you talked to anyone your own age lately?", "If the phone rings, let it do five. I like to know they mean it."], ["You were in space and you still didn't call."], ["Sit up straight. You're saving the world."], ["Zib's a lovely boy. He ate the coasters.", "Look at you. Shoes on. Twice in one week.", "I counted the forks. Eleven. We had twelve. I'm not upset. I'm just saying eleven.", "You went out at ten past nine, and you came home at twenty to four. I wrote it on the calendar. I drew a little sun."]],
-	"Sheriff Buckley": [["Afternoon, Norbert. Whatever it is, it's swamp gas.", "Eleven calls this week, Norbert. Ten were you. One was you doing a voice.", "I've got a form for this. It's the same form. I just change the date."], ["Swamp gas.", "We don't have a swamp. The gas took it.", "Did it have lights? Everything's got lights, Norbert. My refrigerator's got a light."], ["Stacked cows? Tall gas.", "I paced it out. It was eleven paces of gas.", "The cows aren't pressing charges. I asked. I had to crouch."], ["If I see one more light in the sky, I'm going to close my curtains.", "You say it was the size of a football field. Which end were you at?", "I clock off at five. Whatever you find at ten past, that's a tomorrow thing."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas.", "I've put out four cones. I don't know what else you do. I've only got four cones."], ["Zero crimes this week. One parking ticket. It was a spaceship. He paid it. Four dollars.", "That saucer's eleven inches from the curb. The law says twelve. I let it go. I wanted you to know I let it go.", "I looked up, last night. On purpose. It was all right."]],
-	"Mrs. Hendershot": [["I see you, Norbert. 2:31 PM. Noted.", "You went out at four minutes past two, and you were back in at six minutes past. What was THAT for?", "Your mailbox flag's been up since Tuesday. I haven't slept."], ["They turned my gnomes. All nine. At night. I was watching, and I BLINKED.", "You scream very high. It sets off Mr. Pickles.", "That hedge is five foot four on your side. On my side, it's LEVEL."], ["Lights again last night. Your mother waved at them. Neighborly.", "Somebody's moved my left flowerpot. A quarter of an inch. I've let them know I know."], ["That Steve fellow asked me what a \"Tuesday\" tastes like.", "Your mother leaves at eight minutes to seven on Thursdays. Seven minutes to, if there's ice. I don't ask."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant.", "I went over and asked it to keep the noise down. A man came out and apologized. He had eleven fingers."], ["All quiet. I don't care for it.", "9:14 AM. Norbert smiles. I had to look up how to spell it.", "I've filled the notebook. I've had to start on the back of the phone bill.", "You waved at me on Tuesday. I've put it in PEN."]],
+	"Mom": [["You're up! It's only {about}.", "There's meatloaf. There's always meatloaf.", "Did you take the trash out? I saw the trash. It looked in.", "I knocked twice. Twice means lunch. Three times means lunch is over.", "Your socks are on the radiator. I've put them in the order I'd wear them."], ["Those aren't your pants, hon.", "Abducted? That's nice. Did you eat?", "Wear a jacket if you're going to be taken.", "You missed dinner, so I did you a plate. It's under the other plate.", "I told Ida you've been getting out more. I didn't say how."], ["The end of the world? What time, hon? I've got a chicken out.", "Did you make any friends up there? Not that I'd know where \"up there\" is.", "Your father believed in aliens. He mostly believed in the hardware store.", "Four minutes on defrost. And you have to STAND there, hon. It can tell."], ["Thursday's bowling. Don't wait up.", "Have you talked to anyone your own age lately?", "If the phone rings, let it do five. I like to know they mean it."], ["You were in space and you still didn't call."], ["Sit up straight. You're saving the world."], ["Zib's a lovely boy. He ate the coasters.", "Look at you. Shoes on. Twice in one week.", "I counted the forks. Eleven. We had twelve. I'm not upset. I'm just saying eleven.", "You went out at ten past nine, and you came home at twenty to four. I wrote it on the calendar. I drew a little sun."]],
+	"Sheriff Buckley": [["{Part}, Norbert. Whatever it is, it's swamp gas.", "Eleven calls this week, Norbert. Ten were you. One was you doing a voice.", "I've got a form for this. It's the same form. I just change the date."], ["Swamp gas.", "We don't have a swamp. The gas took it.", "Did it have lights? Everything's got lights, Norbert. My refrigerator's got a light."], ["Stacked cows? Tall gas.", "I paced it out. It was eleven paces of gas.", "The cows aren't pressing charges. I asked. I had to crouch."], ["If I see one more light in the sky, I'm going to close my curtains.", "You say it was the size of a football field. Which end were you at?", "I clock off at five. Whatever you find at ten past, that's a tomorrow thing."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas.", "I've put out four cones. I don't know what else you do. I've only got four cones."], ["Zero crimes this week. One parking ticket. It was a spaceship. He paid it. Four dollars.", "That saucer's eleven inches from the curb. The law says twelve. I let it go. I wanted you to know I let it go.", "I looked up, last night. On purpose. It was all right."]],
+	"Mrs. Hendershot": [["I see you, Norbert. {clock}. Noted.", "You went out at four minutes past two, and you were back in at six minutes past. What was THAT for?", "Your mailbox flag's been up since Tuesday. I haven't slept."], ["They turned my gnomes. All nine. At night. I was watching, and I BLINKED.", "You scream very high. It sets off Mr. Pickles.", "That hedge is five foot four on your side. On my side, it's LEVEL."], ["Lights again last night. Your mother waved at them. Neighborly.", "Somebody's moved my left flowerpot. A quarter of an inch. I've let them know I know."], ["That Steve fellow asked me what a \"Tuesday\" tastes like.", "Your mother leaves at eight minutes to seven on Thursdays. Seven minutes to, if there's ice. I don't ask."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant.", "I went over and asked it to keep the noise down. A man came out and apologized. He had eleven fingers."], ["All quiet. I don't care for it.", "9:14 AM. Norbert smiles. I had to look up how to spell it.", "I've filled the notebook. I've had to start on the back of the phone bill.", "You waved at me on Tuesday. I've put it in PEN."]],
 	"Regular Steve": [["HELLO FELLOW BIPED.", "I AM ENJOYING THIS LAWN IN THE NORMAL WAY.", "MY JOB IS BUSINESS.", "I HAVE TWO EYES AND I USE BOTH."], ["PLEASE DO NOT PHOTOGRAPH MY NORMAL HANDS.", "HOW IS YOUR WEATHER. MINE IS ALSO WEATHER."], ["I TOO SLEEP LYING DOWN.", "I HAVE EATEN ONE LUNCH TODAY. THAT IS THE NUMBER OF LUNCHES.", "MY FAVORITE SPORT IS THE SCORE."], ["THURSDAY IS BOWLING. I HAVE PRACTICED FALLING PINS.", "I OWN ONE HUNDRED AND SIX LAMPS. IT BECOMES A HOBBY AT ONE HUNDRED."], [""], ["I AM REGULAR STEVE. THIS IS MY REAL FACE. I AM SO TIRED.", "IF THE PLANET CLOSES, I WOULD LIKE MY DEPOSIT BACK. IT WAS TWO LAMPS."], ["EVERYBODY KNOWS NOW. NOBODY MINDS. I HAVE BOUGHT A SECOND LAMP.", "I TOLD THE MAILMAN WHAT I AM. HE SAID I STILL HAVE TO MOVE MY CAR.", "WE ARE GOING TO SAY GOOD MORNING. YOU FIRST. I STILL COME IN EARLY."]],
 	"Ms. Quill": [["Shh.", "The pencils go out eight inches long. They come back eight inches long."], ["Shh. Is it overdue, or are you?", "You've had \"They Walk Among Us\" out six times. It's about hedges."], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement.", "It's thirty one decibels in here. You make it thirty four. I'd like those three back."], ["Your mother's library card is older than the library.", "I lock up at six. At one minute past six, I whistle. Nobody's ever heard it."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget.", "A gentleman from the ship asked for a map. I gave him Nebraska. It'll buy us an hour."], ["We've moved UFOs to Nonfiction. It took three of us and a cart.", "You brought one back on time. I've kept the slip. I showed my sister.", "One of them took out eleven books, and brought back twelve. We've had to get a shelf."]],
 	"Kiran": [["No, I can't get you a \"government grade\" anything.", "That's the display model. You've been displaying it for an hour and ten minutes."], ["You've bought forty blank tapes and brought back forty blank tapes.", "You found a signal from the stars? Okay. Do you need a bag?", "Your loyalty card's full. It gets you a battery. Please come and get the battery."], ["Something up there keeps ordering batteries. Prepaid. I don't ask.", "I sold one cable today. He brought it back. I've had a whole day of that cable."], ["Thursday? Steve buys every lamp on Thursday.", "I can tell it's you by the sandals. You go flip, flop, \"well, actually\"."], [""], ["I closed early. There's a mothership. That's in my contract, actually.", "We do price match. Somebody up there's giving the whole town away for nothing."], ["Tourists. From SPACE. They bought every blank tape I had.", "One of them asked if I was the King of Batteries. It was four in the afternoon. Nobody was here. I said yes.", "The saucer was under warranty. I looked it up. You missed it by eleven days."]],
@@ -1693,7 +1757,7 @@ func _one() -> Array:
 		"arrive": func(p: String) -> void:
 			if p == "pudding" and not G.did("daylight"):
 				G.flags["daylight"] = true
-				g.bark("Daylight. I'd heard it was still going.")},
+				g.bark("Daylight. I'd heard it was still going." if Hours.light(g.hour) else "Outside. At NIGHT. It's just a bigger basement.")},
 
 	{"id": "parts", "place": "basement", "hour": 17.0,
 		"run": func() -> void: await g.talk([["Norb", "One case closed. In eleven years. That's one more than last year. It goes in The Files."], ["Norb", "Hang on. My wrist alarm. The radio rig's picking something UP! I've got to get home!"]]), "goal": "Look at the radio", "at": func() -> String: return "basement:radio" if not G.did("radio_dead") else ("pudding:tv" if not G.has("batteries") else "pudding:momdresser"),
@@ -1738,15 +1802,16 @@ func _one() -> Array:
 			g.take("batteries")
 			g.take("hanger")
 			Sound.play("item")
-			var was := g.hour
-			g.set_hour(22.0)
-			await say("Norb", "Hanger's on. Two taps, then one. Never three. Three gets you polka. Now we wait for dark.")
+			var wait_ := roundi(22.0 - g.hour) if g.hour >= 6.0 else 0
+			await say("Norb", "Hanger's on. Two taps, then one. Never three. Three gets you polka. " + ("Now we wait for dark." if wait_ > 1 else "It's dark ALREADY. Now we wait for it to mean it."))
 			g.hush()
 			await g.ui.fade(1.0, 0.7)
-			await g.ui.title("%s HOURS AND FOUR SODAS LATER" % ["TWO", "TWO", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT"][clampi(roundi(22.0 - was), 0, 8)], "10 PM", 1.4) if not g.robot else await g.wait(0)
+			var secs: Array = ["%s HOURS AND FOUR SODAS LATER" % Hours.COUNT[wait_], "10 PM"] if wait_ > 1 else ["FOUR SODAS LATER", "STILL DARK"]
+			g.set_hour(22.0 if wait_ > 0 else g.hour, true)
+			await g.ui.title(secs[0], secs[1], 1.4) if not g.robot else await g.wait(0)
 			await g.ui.fade(0.0, 0.7)
 			g.loose()
-			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": 22.0}))
+			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": g.hour}))
 			g.lock()
 			await say("The Radio", "...IS... HUMAN... REAL...")
 			await say("Norb", "Oh my gosh. OH my gosh. Okay. Be cool.")
@@ -1894,7 +1959,7 @@ func _two() -> Array:
 			g.loose()
 			done("ida1")},
 
-	{"id": "sheriff", "place": "pudding", "back": "gnomes", "goal": "Report it to the Sheriff", "sub": "East along Maple Street, past the library. In the sunlight. Be brave.", "at": "@Sheriff Buckley", "need": ["told"],
+	{"id": "sheriff", "place": "pudding", "back": "gnomes", "goal": "Report it to the Sheriff", "sub": "East along Maple Street, past the library. It's all OUTDOORS. Be brave.", "at": "@Sheriff Buckley", "need": ["told"],
 		"on": {"@Sheriff Buckley": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Sheriff Buckley"])
@@ -1914,7 +1979,7 @@ func _two() -> Array:
 	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "East on Maple Street, past the square. Follow the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you EXPOSURE. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."],
-				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
+				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."]])
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 

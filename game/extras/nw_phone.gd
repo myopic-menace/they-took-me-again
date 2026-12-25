@@ -126,6 +126,8 @@ class Board extends Mini:
 	var ok := true
 	var wires: Array = []
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		lines = o.lines
 		left = o.secs + 2.0
@@ -237,6 +239,8 @@ class Tone extends Mini:
 	var turn := 0.0
 	var word := "Three. Seventeen. And ten seconds."
 	var tries := 0
+
+	func matters() -> int: return 1
 
 	func auto() -> void:
 		said = 6

@@ -510,7 +510,7 @@ func steps() -> Array:
 			await say("Glorna", "It's a door, Barb. It's open. It's only four light years. And it's downhill.")
 			g.hush()
 			var goes := 0
-			while goes < 3 and await g.play(Mini.Timing.new({"title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Around Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
+			while goes < 3 and await g.play(Mini.Timing.new({"once": true, "title": "THE TWELFTH BALL", "yes": "KEEP GOING.", "no": "BACK IT COMES.", "rounds": [["Past the customs desk.", 0.24, 0.9], ["Around Jupiter. Mind the paint.", 0.21, 1.05], ["Down through Ohio.", 0.18, 1.15], ["And in at the head pin.", 0.15, 1.3]]})) < 0.5:
 				goes += 1
 				if goes < 3: g.bark("It's come back. It's got FROST on it. Again.")
 				await g.wait(1.2)
@@ -644,6 +644,8 @@ class Eleven extends Mini:
 	var roll := -1.0 # how far the ball has gone, 0 to 1
 	var held := true
 	var last := -1
+
+	func matters() -> int: return 2
 
 	func begin() -> void:
 		_deal()

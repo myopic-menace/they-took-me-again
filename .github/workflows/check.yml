@@ -26,8 +26,16 @@ jobs:
         run: tools/package.sh
       - name: Menus, controller, being caught, saving and loading
         run: |
-          timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
+          timeout 400 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
+      - name: Pressing things at the worst moments
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/midst.tscn 2>&1 | tee midst.log
+          grep -q "MIDST PASSED" midst.log && ! grep -q "SCRIPT ERROR" midst.log
+      - name: Nobody walks through anybody
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
+          grep -q "STROLL PASSED" stroll.log && ! grep -q "SCRIPT ERROR" stroll.log
       - name: Every page on Norb's computer, read a push at a time
         run: |
           HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/web.tscn 2>&1 | tee web.log

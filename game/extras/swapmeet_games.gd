@@ -142,6 +142,8 @@ class Walk extends Mini:
 	var look := 0.0
 	var out := ""
 
+	func matters() -> int: return 1
+
 	func begin() -> void:
 		from = float(o.get("short", 2))
 		ask = from
@@ -224,6 +226,8 @@ class Dig extends Mini:
 	var gone: Array = [] # flying off
 	var out := ""
 	var left := 30.0
+
+	func matters() -> int: return 1
 
 	func auto() -> void: end(1.0)
 

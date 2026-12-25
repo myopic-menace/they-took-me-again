@@ -404,6 +404,8 @@ class Boat extends Mini:
 	var said := ""
 	var said_t := 0.0
 
+	func matters() -> int: return 2
+
 	func auto() -> void:
 		end()
 
@@ -529,6 +531,8 @@ class Mix extends Mini:
 	var right := false
 	var tries := 0
 
+	func matters() -> int: return 1
+
 	func auto() -> void:
 		end()
 
@@ -638,6 +642,8 @@ class Belt extends Mini:
 	var best := 0
 	var said := ""
 	var said_t := 0.0
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end()

@@ -5,27 +5,27 @@ extends RefCounted
 const VERBS := {"hs_polls_box": "Vote", "hs_quiz_buzzer": "Play a round", "hs_jigsaw_puzzle": "Find a piece", "hs_letters_desk": "Help with a letter", "hs_paint_wall": "Pick a color", "hs_fish_tank": "Talk to the fish"}
 
 const LOOKS := {
-	"Eunice": {"skin": "9a6a4c", "hair": "4a4244", "hair_style": "bun", "top": "3a5a8a", "legs": "3a3a48", "shoes": "2e2e34", "badge": true, "tall": 0.94},
-	"Rosalind": {"skin": "eac4a6", "hair": "7a2e28", "hair_style": "long", "top": "d8a030", "legs": "4a3a5a", "glasses": "2e2e34", "tall": 0.99},
+	"Henrietta": {"skin": "9a6a4c", "hair": "4a4244", "hair_style": "bun", "top": "3a5a8a", "legs": "3a3a48", "shoes": "2e2e34", "badge": true, "tall": 0.94},
+	"Rhoda": {"skin": "eac4a6", "hair": "7a2e28", "hair_style": "long", "top": "d8a030", "legs": "4a3a5a", "glasses": "2e2e34", "tall": 0.99},
 	"Truman": {"skin": "7a4e36", "hair": "d8d4cc", "hair_style": "short", "top": "8ab0cc", "legs": "4a4a50", "glasses": "8a8a90", "tall": 1.03},
 	"Floyd": {"skin": "e6b896", "hair": "a8a49c", "hair_style": "none", "beard": "tache", "top": "7a8a5a", "pat": 15, "legs": "5a4a3a", "tall": 0.96, "belly": 0.3},
 	"Harriet": {"skin": "e8bfa2", "hair": "6a4a34", "hair_style": "bun", "top": "e4e0d4", "straps": "4a6a9a", "legs": "4a6a9a", "shoes": "d8c890", "tall": 0.95},
 	"Cecil": {"skin": "d8a684", "hair": "3a302a", "hair_style": "short", "top": "2e6a6a", "tie": "d8b850", "legs": "3a3a40", "glasses": "3a3a40", "tall": 0.97},
 }
-const NAMES := {"Eunice": "a0c0f0", "Rosalind": "f0c870", "Truman": "b8dcf0", "Floyd": "c8d89a", "Harriet": "f0ccb0", "Cecil": "8adcd0"}
+const NAMES := {"Henrietta": "a0c0f0", "Rhoda": "f0c870", "Truman": "b8dcf0", "Floyd": "c8d89a", "Harriet": "f0ccb0", "Cecil": "8adcd0"}
 const FACTS := [
-	["@Rosalind", "Reno's further west than Los Angeles. Look at a map. Then look at it AGAIN."],
+	["@Rhoda", "Reno's further west than Los Angeles. Look at a map. Then look at it AGAIN."],
 	["@Truman", "The first jigsaws were maps. For CHILDREN. Somebody wanted them to know how it all fits together."],
 	["@Cecil", "They say a goldfish forgets in three seconds. It's more like months. He REMEMBERS me."],
 	["@Harriet", "White isn't one color. The paint store's got forty of them. Somebody NAMED them all."]]
 
 # ---------------------------------------------------------------- what they've got to say
 
-const EUNICE := [
-	[["Eunice", "Good, a voter. Polls are open. They close when I sit down."], ["Norb", "What are we voting ON?"], ["Eunice", "Today's question. There's a new one whenever I've finished counting."], ["Norb", "Who asks for these?"], ["Eunice", "That was question six. It lost."]],
-	[["Norb", "Do YOU vote?"], ["Eunice", "I count. You can't do both. You'd start rooting for something."]],
-	[["Eunice", "I knock on forty doors a week. Thirty of them pretend it's a radio."], ["Norb", "And the other TEN?"], ["Eunice", "Those are radios."]],
-	[["Norb", "What's the margin of ERROR?"], ["Eunice", "One. It's always one. It depends if you come."]]]
+const HENRIETTA := [
+	[["Henrietta", "Good, a voter. Polls are open. They close when I sit down."], ["Norb", "What are we voting ON?"], ["Henrietta", "Today's question. There's a new one whenever I've finished counting."], ["Norb", "Who asks for these?"], ["Henrietta", "That was question six. It lost."]],
+	[["Norb", "Do YOU vote?"], ["Henrietta", "I count. You can't do both. You'd start rooting for something."]],
+	[["Henrietta", "I knock on forty doors a week. Thirty of them pretend it's a radio."], ["Norb", "And the other TEN?"], ["Henrietta", "Those are radios."]],
+	[["Norb", "What's the margin of ERROR?"], ["Henrietta", "One. It's always one. It depends if you come."]]]
 const POLLS := [ # [the question, what can be ticked, what she says to each]
 	["\"Should the stop sign say please?\"", ["Yes", "No"], ["Yes. One hundred percent. I'll tell the sign.", "No. One hundred percent. That's a strong feeling about a sign."]],
 	["\"Which is the better chair?\"", ["The one by the window", "The one by the door"], ["The window. I'll let the other one down gently.", "The door. That's an upset. The window's been ahead since spring."]],
@@ -33,11 +33,11 @@ const POLLS := [ # [the question, what can be ticked, what she says to each]
 	["\"Does this town have enough benches?\"", ["Yes", "No", "Who's asking?"], ["Yes. I'll tell the man with the bench.", "No. I'll tell the man with the bench. He'll be so pleased.", "I am. It's written on my shirt."]],
 	["\"Do you trust this poll?\"", ["Yes", "No"], ["Yes. That's the first time that one's come out in front.", "No. And you came all the way here to say so. That's what it's for."]]]
 
-const ROSALIND := [
-	[["Rosalind", "You're the first person through that door with a face like a contestant."], ["Norb", "What's a contestant's face LIKE?"], ["Rosalind", "Worried, but not about this. Sit. Stand. Whatever wins. It's three questions, and I'm faster than you."]],
-	[["Rosalind", "It's called \"Half Right.\" Weeknights at seven. I've got every episode on tape."], ["Norb", "Have you ever been ON it?"], ["Rosalind", "Shall we play?"]],
-	[["Norb", "What do you win?"], ["Rosalind", "A toaster. It's not about the toaster."], ["Norb", "Is it a GOOD toaster?"], ["Rosalind", "Four slots."]],
-	[["Rosalind", "My thumb's insured. For nine dollars. It's all they'd go to."]]]
+const RHODA := [
+	[["Rhoda", "You're the first person through that door with a face like a contestant."], ["Norb", "What's a contestant's face LIKE?"], ["Rhoda", "Worried, but not about this. Sit. Stand. Whatever wins. It's three questions, and I'm faster than you."]],
+	[["Rhoda", "It's called \"Half Right.\" Weeknights at seven. I've got every episode on tape."], ["Norb", "Have you ever been ON it?"], ["Rhoda", "Shall we play?"]],
+	[["Norb", "What do you win?"], ["Rhoda", "A toaster. It's not about the toaster."], ["Norb", "Is it a GOOD toaster?"], ["Rhoda", "Four slots."]],
+	[["Rhoda", "My thumb's insured. For nine dollars. It's all they'd go to."]]]
 const QUESTIONS := [ # [the card, three answers with the right one first, what he says about it]
 	["How many states touch Ohio?", ["Five", "Four", "Six"], "Five. I check the BORDERS every night."],
 	["Which has the shortest day?", ["Jupiter", "Mars", "The moon"], "Jupiter. Ten hours. You'd never get anything DONE."],
@@ -114,7 +114,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 		"quiz":
 			r.put("bulb", 4.5, 2.6, 0, {"e": 1.8, "lc": "fff0c8"})
 			r.put("rug", 4.5, 3.0, 0, {"w": 4.4, "d": 2.6, "c": "7a3a5a"}, "", "", "", {"free": true})
-			r.put("hs_in_podium", 3.4, 2.0, 0, {"c": "c8483a", "who": "ROSALIND"}, "hers", "Her podium", "She's got her name on it, in LIGHTS. It's holiday lights. It's still her name.")
+			r.put("hs_in_podium", 3.4, 2.0, 0, {"c": "c8483a", "who": "RHODA"}, "hers", "Her podium", "She's got her name on it, in LIGHTS. It's holiday lights. It's still her name.")
 			r.put("hs_in_podium", 5.7, 2.0, 0, {"c": "3a6ac8", "who": "GUEST"}, "buzzer", "The other podium", "", {"reach": 1.5})
 			r.put("tv", 0.45, 4.6, 90, {}, "tv", "The TV", "\"Half Right.\" It's paused. The man's got his hand up. He's had it up since I came IN.")
 			r.put("shelf", 0.35, 2.2, 90, {"of": "books", "n": 5}, "tapes", "Her tapes", "\"HALF RIGHT, 1 TO 40.\" It goes on like that. There's one with no number on it, and it's been put in BACKWARD.")
@@ -156,9 +156,9 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 static func fill(home: String, r: HsHomes.Fit) -> void:
 	match home:
 		"polls":
-			r.person("Eunice", 6.2, 1.9, 340)
+			r.person("Henrietta", 6.2, 1.9, 340)
 			_tally(r)
-		"quiz": r.person("Rosalind", 3.4, 1.2, 0)
+		"quiz": r.person("Rhoda", 3.4, 1.2, 0)
 		"jigsaw":
 			r.person("Truman", 4.9, 1.1, 0)
 			_sky(r)
@@ -186,8 +186,8 @@ static func go(s: Story, id: String) -> bool:
 
 static func meet(s: Story, who: String) -> bool:
 	match who:
-		"Eunice": await s.g.talk(HsHomes.next("eunice", EUNICE))
-		"Rosalind": await s.g.talk(HsHomes.next("rosalind", ROSALIND))
+		"Henrietta": await s.g.talk(HsHomes.next("henrietta", HENRIETTA))
+		"Rhoda": await s.g.talk(HsHomes.next("rhoda", RHODA))
 		"Truman": await s.g.talk(HsHomes.next("truman2", TRUMAN_AFTER) if HsHomes.num("done_jigsaw") else HsHomes.next("truman", TRUMAN))
 		"Floyd": await s.g.talk(HsHomes.next("floyd2", FLOYD_AFTER) if HsHomes.num("done_letters") else HsHomes.next("floyd", FLOYD))
 		"Harriet": await s.g.talk(HsHomes.next("harriet2", HARRIET_AFTER) if HsHomes.num("done_paint") else HsHomes.next("harriet", HARRIET))
@@ -223,10 +223,10 @@ static func _tally(r: HsHomes.Fit) -> void:
 
 static func _vote(s: Story) -> void:
 	var g := s.g
-	if HsHomes.num("t_eunice") == 0: await meet(s, "Eunice")
+	if HsHomes.num("t_henrietta") == 0: await meet(s, "Henrietta")
 	var n := HsHomes.num("polls")
 	if n > 0 and not HsHomes.rested("polls", 240.0):
-		await g.talk([["Eunice", Fresh.of(["I'm still counting the last one. It's one, but I like to be sure.", "One vote per question. I've got my eye on you.", "Recount. Come back in a few minutes."])]])
+		await g.talk([["Henrietta", Fresh.of(["I'm still counting the last one. It's one, but I like to be sure.", "One vote per question. I've got my eye on you.", "Recount. Come back in a few minutes."])]])
 		return
 	var q: Array = POLLS[n % POLLS.size()]
 	await Workshop.say(s, [["Norb", "It says... %s" % q[0]]])
@@ -235,10 +235,10 @@ static func _vote(s: Story) -> void:
 	HsHomes.now("polls")
 	HsHomes.put("polls", n + 1)
 	_tally(HsHomes.at_home(g.place, "polls"))
-	await Workshop.say(s, [["Eunice", "That's one vote in. Counting."], ["Eunice", "..."], ["Eunice", q[2][i]]])
+	await Workshop.say(s, [["Henrietta", "That's one vote in. Counting."], ["Henrietta", "..."], ["Henrietta", q[2][i]]])
 	if n + 1 != POLLS.size(): return
-	await Workshop.say(s, [["Eunice", "That's all five this season. I've got a sticker for that. I had them printed a while ago."], ["Norb", "\"I VOTED FIVE TIMES.\""], ["Norb", "...That's usually a CRIME."],
-		["Eunice", "I went door to door with those questions, you know. People said, \"Who'd care what I think?\""], ["Norb", "..."], ["Norb", "EVERYBODY should. I've been saying what I think for years."], ["Eunice", "I know. I can hear it from here. I put you down as likely."]])
+	await Workshop.say(s, [["Henrietta", "That's all five this season. I've got a sticker for that. I had them printed a while ago."], ["Norb", "\"I VOTED FIVE TIMES.\""], ["Norb", "...That's usually a CRIME."],
+		["Henrietta", "I went door to door with those questions, you know. People said, \"Who'd care what I think?\""], ["Norb", "..."], ["Norb", "EVERYBODY should. I've been saying what I think for years."], ["Henrietta", "I know. I can hear it from here. I put you down as likely."]])
 	_won(s, "polls", "A likely voter", "I'm one hundred percent of the electorate. I'm a LANDSLIDE.")
 
 
@@ -246,20 +246,20 @@ static func _vote(s: Story) -> void:
 
 static func _round(s: Story) -> void:
 	var g := s.g
-	if HsHomes.num("t_rosalind") == 0: await meet(s, "Rosalind")
+	if HsHomes.num("t_rhoda") == 0: await meet(s, "Rhoda")
 	if not HsHomes.rested("quiz", 240.0):
-		await g.talk([["Rosalind", Fresh.of(["I'm icing my thumb. Give me a few minutes.", "It's the commercials. You can stretch.", "I'm shuffling the cards. I don't look. I do it with my eyes shut."])]])
+		await g.talk([["Rhoda", Fresh.of(["I'm icing my thumb. Give me a few minutes.", "It's the commercials. You can stretch.", "I'm shuffling the cards. I don't look. I do it with my eyes shut."])]])
 		return
 	HsHomes.now("quiz")
 	var n := HsHomes.num("quiz_n")
 	HsHomes.put("quiz_n", n + 1)
 	var his := 0
-	await Workshop.say(s, [["Rosalind", ["Fingers on buzzers. First to say it gets it.", "Round two. I've had a banana.", "Again? Good. I was hoping."][mini(n, 2)]]])
+	await Workshop.say(s, [["Rhoda", ["Fingers on buzzers. First to say it gets it.", "Round two. I've had a banana.", "Again? Good. I was hoping."][mini(n, 2)]]])
 	for j in 3:
 		var q: Array = QUESTIONS[(n * 3 + j) % QUESTIONS.size()]
 		var order := [0, 1, 2]
 		order.shuffle()
-		await Workshop.say(s, [["Rosalind", q[0]]])
+		await Workshop.say(s, [["Rhoda", q[0]]])
 		g.lock()
 		s.right = order.find(0)
 		var i := await g.ask(order.map(func(k: int) -> String: return q[1][k]))
@@ -271,15 +271,15 @@ static func _round(s: Story) -> void:
 			await Workshop.say(s, [["Norb", q[2]]])
 		else:
 			Sound.play("bad", -10.0)
-			await Workshop.say(s, [["Rosalind", "%s! It's \"%s.\" And that's my point." % [["No", "Half right", "So close"][j], q[1][0]]]])
+			await Workshop.say(s, [["Rhoda", "%s! It's \"%s.\" And that's my point." % [["No", "Half right", "So close"][j], q[1][0]]]])
 	var hers := 3 - his
-	await Workshop.say(s, [["Rosalind", "That's %d to you, and %d to me. %s" % [his, hers, "You've done this before." if his == 3 else "You win. I'll want to see that again." if his > hers else "I win. You're good, though. You frown at the right time."]]])
+	await Workshop.say(s, [["Rhoda", "That's %d to you, and %d to me. %s" % [his, hers, "You've done this before." if his == 3 else "You win. I'll want to see that again." if his > hers else "I win. You're good, though. You frown at the right time."]]])
 	if his == 3 and HsHomes.num("quiz_all") == 0:
 		HsHomes.put("quiz_all")
 		Purse.earn(g, 5, "For knowing things.")
 	if n + 1 != 3: return
-	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rosalind", "..."], ["Rosalind", "I did. That's the tape that's in backward."], ["Rosalind", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
-		["Norb", "What did you SAY?"], ["Rosalind", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever RIGHT?"], ["Rosalind", "Once. They gave me the toaster."], ["Rosalind", "I've learned them all since. I only needed somebody to play."]])
+	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
+		["Norb", "What did you SAY?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever RIGHT?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
 	_won(s, "quiz", "Half right", "It's a very good toaster. She made me some TOAST. It did all four at once.")
 
 

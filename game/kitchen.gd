@@ -16,6 +16,8 @@ class Dip extends Mini:
 	var said := ""
 	var said_t := 0.0
 
+	func matters() -> int: return 2
+
 	func begin() -> void:
 		want = o.get("want", 6)
 		line = randf_range(0.4, 0.75)
@@ -119,11 +121,14 @@ class Line extends Mini:
 	var next := 0.0
 	var good := 0
 	var bad := 0
+	var running := 0
 	var left := 32.0
 	var said := "Bone, bell, boot, ball. Bone, bell, boot, ball."
 	var said_t := 3.0
 	var flash := [0.0, 0.0, 0.0, 0.0]
 	var fly: Array = [] # [from, to, how far, shape]
+
+	func matters() -> int: return 2
 
 	func auto() -> void:
 		end(1.0)
@@ -152,6 +157,7 @@ class Line extends Mini:
 
 	func _miss(words: String) -> void:
 		bad += 1
+		running = 0
 		said = words
 		said_t = 1.4
 		Sound.play("bonk", -6.0)
@@ -175,6 +181,8 @@ class Line extends Mini:
 		if b[1] == i:
 			good += 1
 			flash[i] = 1.0
+			running += 1
+			if running % 8 == 0: poof(box(i).get_center(), "%d IN A ROW" % running, UI.AMBER, 16, "crumb")
 			Sound.play("item", -10.0, 0.9 + i * 0.1)
 			if good in [6, 13, 20]:
 				said = {6: "I'm GOOD at this. Oh no. I'm good at a JOB.", 13: "Is this what a CAREER is?", 20: "I AM the machine."}[good]

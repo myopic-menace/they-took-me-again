@@ -160,7 +160,7 @@ class Decode extends Mini:
 
 class Tail extends Mini:
 	## Follow somebody up the street. When he looks round, be a man with a newspaper.
-	const LONG := 46.0
+	var LONG := 46.0
 	var view: SubViewport
 	var cam: Camera3D
 	var him: Person
@@ -182,13 +182,11 @@ class Tail extends Mini:
 	var grace := 0.0
 
 	func begin() -> void:
+		LONG = o.get("long", 46.0)
 		view = SpyGames.world(self, Vector2i(424, 196), Vector3(4, 5.0, 11.0), Vector3(4, 1.35, 0), 5.0, Color("26304a") if o.get("night") else Color("8ab0c8"), o.get("night", false))
 		cam = view.get_child(0)
-		SpyGames.stand(view, Kit.prop("sp_street", {"long": LONG + 22.0, "seed": int(o.get("seed", 1))}), LONG / 2 + 4, 0)
-		for i in 9:
-			SpyGames.stand(view, Kit.prop("lamppost"), i * 7.0 - 2.0, -0.95)
-			SpyGames.stand(view, Kit.prop(["bin", "bush", "mailbox", "hydrant"][(i * 3 + int(o.get("seed", 1))) % 4]), i * 7.0 + 1.6, -0.9)
-		him = Person.make(o.him, Cast.look(o.him))
+		scene()
+		him = Person.make(o.him, o.get("look", Cast.look(o.him)))
 		view.add_child(him)
 		me = Person.make("Norb", Game.norb_look())
 		view.add_child(me)
@@ -196,6 +194,13 @@ class Tail extends Mini:
 		me.add_child(sheet_)
 		sheet_.position = Vector3(0, 1.32, 0.42)
 		_place()
+
+	## What they're walking along.
+	func scene() -> void:
+		SpyGames.stand(view, Kit.prop("sp_street", {"long": LONG + 22.0, "seed": int(o.get("seed", 1))}), LONG / 2 + 4, 0)
+		for i in 9:
+			SpyGames.stand(view, Kit.prop("lamppost"), i * 7.0 - 2.0, -0.95)
+			SpyGames.stand(view, Kit.prop(["bin", "bush", "mailbox", "hydrant"][(i * 3 + int(o.get("seed", 1))) % 4]), i * 7.0 + 1.6, -0.9)
 
 	func _place() -> void:
 		him.position = Vector3(tx, 1000, 0)
@@ -284,9 +289,14 @@ class Tail extends Mini:
 			Sound.play("win")
 			end(clampf(3.0 - slips, 0.0, 3.0), 0.1 if robot else 1.6)
 
+	## What he says goes for a man, unless what he's written down says she.
+	func them_(s: String) -> String:
+		if not (o.notes as Array).any(func(w: String) -> bool: return "She" in w or "she's" in w): return s
+		return s.replace("He's", "She's").replace("He did", "She did").replace(" him", " her").replace("his gum", "her gum")
+
 	func _slip(why: String) -> void:
 		slips += 1
-		say(why)
+		say(them_(why))
 		Sound.play("bad")
 
 	func _draw() -> void:
@@ -301,9 +311,9 @@ class Tail extends Mini:
 		if up > 0.02: _paper(r)
 		if seen > 0.02:
 			bar(r.position + Vector2(300, 12), 248, seen, Color("ff6a4a"))
-			draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
-			middle(r.position + Vector2(424, 48), "He's looking RIGHT AT ME", 20, Color("ff8a6a"))
-		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), "He's getting AWAY", 24, UI.AMBER) # under the paper's name
+			if up < 0.3: draw_rect(Rect2(r.position + Vector2(300, 28), Vector2(248, 28)), Color(0, 0, 0, 0.75))
+			if up < 0.3: middle(r.position + Vector2(424, 48), them_("He's looking RIGHT AT ME"), 20, Color("ff8a6a"))
+		elif lost > 0.4: shout(r.position + Vector2(424, 34 if up < 0.3 else 90), them_("He's getting AWAY"), 24, UI.AMBER) # under the paper's name
 		if said_t > 0.0:
 			var ls := said
 			draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(848, 52)), Color(0, 0, 0, 0.72))
