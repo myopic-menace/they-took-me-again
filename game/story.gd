@@ -1591,7 +1591,21 @@ func _chat(who: String) -> void:
 	if i < more.size(): await more[i][1].call()
 
 
+## Whoever he's being, it's them that people are talking to.
+func _to_other(who: String) -> bool:
+	for q: Array in other().get_script_constant_map().get("SAYS", []):
+		if q[0] not in [who, ""] or not q[1].is_empty() and now.id not in q[1]: continue
+		var k := "says_%s_%s" % [now.id, who]
+		var n := int(G.looked.get(k, absi(who.hash()) % 10 if q[0] == "" else 0))
+		G.looked[k] = n + 1
+		g.face(g.place.folk[who], g.norb)
+		await g.talk([[who, q[2][n % q[2].size()]]] + ([["Goose", "HONK."]] if G.hero == "Goose" else []))
+		return true
+	return false
+
+
 func _hello(who: String) -> void:
+	if G.hero != "Norb" and await _to_other(who): return
 	if await Extras.hello(self, who): return
 	var wx := g.weather.small_talk(who)
 	if wx.is_empty() and G.hero == "Norb": wx = FirstGames.word(self, who)

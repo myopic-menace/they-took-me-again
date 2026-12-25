@@ -49,9 +49,32 @@ const LOOKS := {
 	"trophytable": "First prize: a real human umbrella. Second: half of one.",
 	"coatman": "Contestant one. It hasn't moved. It's in its HEAD.",
 	"contoilet": "\"HUMANS\" and \"OTHER\". ...It's a TRICK.",
+	"case1": "The wand. You point it at the box, and you go still. We've got one at home. Mother says it's the REMOTE.",
+	"conglobe": "Earth. It's got Ohio in the middle. That's how you can tell it's by somebody who's read UP.",
+	"constage": "\"MOST HUMAN HUMAN.\" You'd have to go up there. And be looked at. On PURPOSE.",
+	"filmscreen": "Forty seconds. I can see it with my eyes shut. I've got eleven kinds of eyelid, and I can see it with ALL of them.",
+	"contube": "The tube. It goes everywhere. That's my whole problem with it.",
+	"zup": "Up to Mother's. She'll say I look pale. I'm GREEN.",
 }
 const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal."]
 const ACTUALLYS := ["Well, ACTUALLY, it's a Homo sapiens. Sapiens means \"with pants\".", "A common misconception. They have two eyes. TWO.", "There are nine kinds of human. One: Kevin.", "First, some background on the elbow.", "I'll keep it brief. It began with a duck.", "It's pronounced \"Ohio\". I have a chart."]
+## What people say to him, and not to Norb: [name, which steps ([] for all of them), lines].
+const SAYS := [
+	["Vleem", [], ["YOU ARE OUTSIDE. DOES YOUR MOTHER KNOW YOU ARE OUTSIDE?", "I SAW A HUMAN ONCE. IT WAS A PICTURE OF A HUMAN. I RAN."]],
+	["Vleem 2", [], ["IS IT TRUE THAT YOU LIVE UNDER A HOUSE? ON PURPOSE?", "THE SKY IS QUITE SAFE. I HAVE BEEN UNDER IT ALL DAY. IT HAS HARDLY MOVED."]],
+	["Vleem 3", [], ["SNOW DOMES. THERE IS A LITTLE HOUSE IN EVERY ONE. NOBODY IS EVER HOME.", "YOU MUST BE NEW. YOU WERE BORN NEXT DOOR? WELL. WELCOME."]],
+	["Little Vleem", [], ["ARE YOU THE BOY IN THE FLOOR?", "MY MOM SAYS IF I STAY INDOORS I'LL TURN INTO YOU. HOW LONG DOES IT TAKE?"]],
+	["Glorna", ["z_call"], ["You're back! It's nearly ten! Did you meet anybody NICE?", "There's a plate in the kitchen, dear. I've put another plate on it."]],
+	["Glorna", [], ["You're still here, Zibbert. It's that way, dear. It's the door with the LIGHT around it.", "Stand up straight, dear. No. ALL of you."]],
+	["Blurna", [], ["Have a nice time, dear. The panel's in the back. The coffee's on the left. I'd pick the panel.", "If you're sick, there's a bucket. If you're having fun, there's a form."]],
+	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you ARE.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
+	["Blad", [], ["ZIB? You came OUTSIDE? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
+	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first year."]],
+	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look TIRED?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
+	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a MEETING.", "How about this WEATHER? ...I've been practicing that since the spring."]],
+	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a WALL."]],
+	["Mom", [], ["Still here, hon? You've got a radio to finish.", "Go on, sweetie. It's nearly ten. Somebody might be LISTENING."]],
+]
 const FILES := "My files are at home. On the wall. With the string."
 
 var s: Story

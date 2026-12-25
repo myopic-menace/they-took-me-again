@@ -12,6 +12,18 @@ const LOOKS := {
 	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
 const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses."]
+## What people say to him, and not to Norb: [name ("" for anybody else), which steps ([] for all of them), lines].
+const SAYS := [
+	["Sheriff Buckley", [], ["Mr. Mayor. Nothing to report. The bench is clear, if you want it."]],
+	["Wanda", [], ["No shoes, no service, sugar. ...Oh, go ahead. You're the MAYOR."]],
+	["Brad", [], ["Bro. Mr. Bro. Can I get a picture? ...Ow. OW. Okay. No picture."]],
+	["Kiran", [], ["We don't take bread, Mr. Mayor. ...Okay. I'll take the bread."]],
+	["Mom", [], ["Hello, Mr. Mayor. You've got something on your beak, hon. ...There."]],
+	["Ms. Quill", [], ["Shh. ...I'm so sorry, Mr. Mayor. It's a habit."]],
+	["Regular Steve", [], ["MR. MAYOR. I ALSO HAVE A NECK."]],
+	["", [], ["I voted for you, Mr. Mayor. I'd do it AGAIN.", "Oh! Go ahead, Mr. Mayor. You were here first.", "Mr. Mayor, about my taxes. ...No. No, you're right.", "I don't have any bread, Mr. Mayor. I'm sorry. I'll bring some Thursday.",
+		"You're shorter than I expected, Mr. Mayor. In a good way.", "There's a pothole on my street, Mr. Mayor. ...You've been IN it?", "I shook your wing at the fair. I've still got the mark.", "My kid wants to be you when she grows up. We've had a talk.", "He looked at me. The MAYOR looked at me.", "Nobody's ever listened to me like that, Mr. Mayor."]],
+]
 const ACTUALLYS := ["HONK."]
 const FILES := "No pockets."
 const CRUSTS := [[37.0, 47.0], [40.6, 46.8], [39.0, 49.2], [41.6, 48.3], [36.3, 48.6]]
