@@ -9,23 +9,23 @@ const D := 14
 const DOOR := 12 # how far along the door is
 const BACK := 3 # how deep the stock room is
 
-const INFO := {"name": "Spoon & Save", "sign": "SPOON & SAVE", "size": [W, D, DOOR], "who": "Harriet", "hours": [7, 22, "\"YES, WE'RE COLD.\""], "stands": [21.4, 7.6, 0],
+const INFO := {"name": "Spoon & Save", "sign": "SPOON & SAVE", "size": [W, D, DOOR], "who": "Geneva", "hours": [7, 22, "\"YES, WE'RE COLD.\""], "stands": [21.4, 7.6, 0],
 	"wall": "d8d0b8", "trim": "3a7a4a", "floor": "d0d4cc", "floor_p": 5, "paint": "e8ecdc", "glow": "f0ffe8", "roof": "5a5a54", "light": "f4fff0",
 	"shut": "Shut. All the food's in there, in the dark, with nobody WATCHING it.", "poor": "You're $%d short, hon. The horse takes singles, if that's any help.",
 	"verbs": {"gr_till": "Ask about the list", "gr_ce": "Look at the cereal", "gr_ca": "Look at the cans", "gr_ba": "Look at the baking things", "gr_ho": "Look at the soap and paper", "gr_co": "Look in the coolers", "gr_pr": "Look at the fruit", "gr_tray": "Have a sample", "gr_horse": "Ride the horse ($1)"}}
-const NAMES := {"Harriet": "90d8a0"}
-const LOOKS := {"Harriet": {"skin": "ecc4a8", "hair": "c84a2a", "hair_style": "beehive", "top": "4a8a5a", "sleeves": "f0ece0", "legs": "4a4a50", "glasses": "c8a040", "tall": 0.94}}
+const NAMES := {"Geneva": "90d8a0"}
+const LOOKS := {"Geneva": {"skin": "ecc4a8", "hair": "c84a2a", "hair_style": "beehive", "top": "4a8a5a", "sleeves": "f0ece0", "legs": "4a4a50", "glasses": "c8a040", "tall": 0.94}}
 const NEWS := {"sh_gr": {"when": ["card", 13], "in": "pudding", "thing": "sh_gr_door", "say": ["A grocery store", "Spoon & Save. My mother shops there. She calls ahead, like it's a RAID."], "c": "90d8a0"}}
 const MEDALS := {"sh_gr": ["Keep The Change", "Six lists. She said, \"You got the right one.\" She said it like she'd BET somebody.", "Do all six of Mom's shopping lists at Spoon & Save."]}
 const FACTS := ["The milk's at the back so that you walk past everything else. I go in looking at the FLOOR.", "The eggs are never in the same aisle twice. In France they're not even COLD. Somebody's wrong about eggs.",
-	["@Harriet", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
+	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
 
-const HELLO := [["Harriet", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Harriet", "It's lane two, hon."], ["Norb", "What happened to..."], ["Harriet", "We don't open lane one."]]
-const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Harriet", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "I need to sit down."]],
-	[["Harriet", "Twenty six years on this register. You know what people buy the day after a wedding?"], ["Norb", "What?"], ["Harriet", "Two of everything. Then they come back with one of them."]],
-	[["Norb", "The door opened before I TOUCHED it."], ["Harriet", "That's Kenny. He's holding it."], ["Norb", "...Hi, Kenny."]],
-	[["Harriet", "Your mother gets the same thing every Saturday, and she reads the label every Saturday."], ["Norb", "She's checking whether they CHANGED it."], ["Harriet", "So that's where you get it."]],
-	[["Norb", "Who picks the music in here?"], ["Harriet", "Nobody, hon. It came with the ceiling."]]]
+const HELLO := [["Geneva", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Geneva", "It's lane two, hon."], ["Norb", "What happened to..."], ["Geneva", "We don't open lane one."]]
+const TALK := [[["Norb", "How do they get the holes in the CHEESE?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "..."], ["Norb", "I need to sit down."]],
+	[["Geneva", "Twenty six years on this register. You know what people buy the day after a wedding?"], ["Norb", "What?"], ["Geneva", "Two of everything. Then they come back with one of them."]],
+	[["Norb", "The door opened before I TOUCHED it."], ["Geneva", "That's Kenny. He's holding it."], ["Norb", "...Hi, Kenny."]],
+	[["Geneva", "Your mother gets the same thing every Saturday, and she reads the label every Saturday."], ["Norb", "She's checking whether they CHANGED it."], ["Geneva", "So that's where you get it."]],
+	[["Norb", "Who picks the music in here?"], ["Geneva", "Nobody, hon. It came with the ceiling."]]]
 
 ## id: [what it is, what he says with nothing on the list from here, and what there is. The labels are what the notes are about.]
 const AISLES := {
@@ -36,7 +36,7 @@ const AISLES := {
 	"co": ["Coolers", ["There's somebody BEHIND the milk. I saw a hand. It gave me a milk.", "The light goes on when I open it. I've tried to catch it OFF."], ["Eggs, a dozen", "Eggs, half a dozen", "Milk, whole", "Milk, skim", "Cheese, orange"]],
 	"pr": ["Fruit", ["They spray it so that it looks like it's been RAINING. In here. On the bananas.", "Every apple's got a sticker. They're all the same NUMBER. That's not a number. That's a PASSWORD."], ["Bananas, green", "Bananas, yellow", "Apples, red and sweet", "Apples, green and sour", "One very large pumpkin"]]}
 
-## [what it's for, {aisle: [what she wrote, which one she meant, what Harriet says if it's another one]}, how she takes it when it's all right]
+## [what it's for, {aisle: [what she wrote, which one she meant, what Geneva says if it's another one]}, how she takes it when it's all right]
 const LISTS := [["SATURDAY", {"ce": ["Flakes. There are two of us, and you have seconds.", 2, "She wanted the big box of flakes, hon. She's met you."], "co": ["Eggs. I only need six. Don't let them talk you into more.", 1, "Half a dozen eggs. She was firm about it."], "ho": ["Dish soap. NOT the one that smells like a cough drop.", 3, "The soap with no smell. She says the lemon follows her around."]}, "She said, \"Well! Look at that.\" She's put it on the CALENDAR."],
 	["PIE", {"pr": ["Apples. The ones that make your face do that.", 3, "Sour apples, for a pie. The sweet ones go to mush."], "ba": ["Flour. The regular one. Pie isn't supposed to be good for you.", 0, "White flour. That's what's IN a pie, hon."], "co": ["Milk. The kind that tastes like milk.", 2, "Whole milk. She told me once what she thinks of skim. I had customers."]}, "There was PIE. I got the first piece. That's never happened. There's an ORDER."],
 	["BIRTHDAY (NOT YOURS)", {"ba": ["Something for the top. He's turning six. It has to be on FIRE.", 4, "Candles, hon. Six of them, and one for luck."], "ca": ["Peaches. Cut in two. Not in four. We're not a restaurant.", 0, "Halves. A peach only wants cutting once."], "ce": ["He's allowed sugar today. And he'd like a whistle.", 0, "The Comets with the sugar in. It's the boy's birthday."]}, "She said he blew that whistle for four HOURS. She said it was worth it. She was speaking quite loudly."],
@@ -47,7 +47,7 @@ const RIDES := ["It says \"FOR AGES 3 TO 7.\" It doesn't say how many times you 
 
 
 static func medal(id: String) -> bool: return id == "sh_gr" and Shops.num("gr_n") >= LISTS.size()
-static func left() -> Array: return [["Mom's lists done", mini(Shops.num("gr_n"), LISTS.size()), LISTS.size(), "Harriet, at the register in Spoon & Save.", "There's a grocery store in town."]]
+static func left() -> Array: return [["Mom's lists done", mini(Shops.num("gr_n"), LISTS.size()), LISTS.size(), "Geneva, at the register in Spoon & Save.", "There's a grocery store in town."]]
 
 
 # ================================================================ the building
@@ -115,7 +115,7 @@ static func uses(s: Story, id: String) -> bool:
 				Sound.play("item", -8.0)
 				G.nerve = minf(1.0, G.nerve + 0.25)
 				g.bark(Fresh.of(["It's a cube of cheese, on a stick. For FREE. I ate it slowly, so that they'd get their money's worth.", "It's a cracker with something on it. The sign says \"SOMETHING NEW.\" That's all it SAYS.", "One grape. It had its own little CUP."]))
-			else: g.bark(Fresh.of(["\"ONE EACH, PLEASE.\" I've had my one. I'm walking past it. I'm a man walking PAST.", "I could go out and come in with a different hat. Harriet says she'd know."]))
+			else: g.bark(Fresh.of(["\"ONE EACH, PLEASE.\" I've had my one. I'm walking past it. I'm a man walking PAST.", "I could go out and come in with a different hat. Geneva says she'd know."]))
 		"gr_horse":
 			if await Shops.pick(g, ["Norb", "It's a horse. It's a dollar. (He's got $%d.)" % Purse.cash()], ["Get on the horse: $1"], "(Leave him be)") < 0: return true
 			if await Shops.short(s, "gr", 1): return true
@@ -138,7 +138,7 @@ static func _aisle(g: Game, k: String) -> void:
 	l.cart[k] = i
 	Sound.play("item", -6.0)
 	var more: int = q.size() - l.cart.size()
-	g.bark("%s. In the cart. %s" % [(AISLES[k][2][i] as String).get_slice(" (", 0), "That's everything. Harriet's at the REGISTER." if more == 0 else "%s: that's still to get." % _still(q, l.cart)])
+	g.bark("%s. In the cart. %s" % [(AISLES[k][2][i] as String).get_slice(" (", 0), "That's everything. Geneva's at the REGISTER." if more == 0 else "%s: that's still to get." % _still(q, l.cart)])
 	G.save()
 
 
@@ -150,22 +150,22 @@ static func _till(s: Story) -> void:
 	var l := list()
 	if not l.has("which"):
 		if G.seconds < float(Shops.box().get("gr_next", 0.0)) and float(Shops.box().get("gr_next", 0.0)) < G.seconds + 601.0:
-			await g.talk([["Harriet", Fresh.of(["Your mother hasn't called, hon. She does it when she's got the lid off something.", "No list yet. Have a cracker."])]])
+			await g.talk([["Geneva", Fresh.of(["Your mother hasn't called, hon. She does it when she's got the lid off something.", "No list yet. Have a cracker."])]])
 			return
 		var n := Shops.num("gr_n") % LISTS.size()
 		l.merge({"which": n, "cart": {}}, true)
-		await g.talk([["Harriet", "Your mother called. She gave me the money and she gave me the list. It's headed \"%s\"." % LISTS[n][0]], ["Harriet", "You find it, you keep the change. It's from: %s." % _still(LISTS[n][1], {}).to_lower()]])
+		await g.talk([["Geneva", "Your mother called. She gave me the money and she gave me the list. It's headed \"%s\"." % LISTS[n][0]], ["Geneva", "You find it, you keep the change. It's from: %s." % _still(LISTS[n][1], {}).to_lower()]])
 		G.save()
 		return
 	var q: Array = LISTS[int(l.which)]
 	if l.cart.size() < q[1].size():
-		await g.talk([["Harriet", "\"%s.\" You still need something from: %s." % [q[0], _still(q[1], l.cart).to_lower()]]])
+		await g.talk([["Geneva", "\"%s.\" You still need something from: %s." % [q[0], _still(q[1], l.cart).to_lower()]]])
 		return
 	var wrong: Array = q[1].keys().filter(func(k: String) -> bool: return int(l.cart[k]) != q[1][k][1])
 	Sound.play("win" if wrong.is_empty() else "item", -6.0)
-	for k: String in wrong: await g.talk([["Harriet", q[1][k][2]]])
-	if wrong.is_empty(): await g.talk([["Harriet", "That's all of it. That's exactly it."], ["Norb", q[2]]])
-	else: await g.talk([["Harriet", "I'll swap %s for you. It comes out of the change." % ("that" if wrong.size() == 1 else "those")]])
+	for k: String in wrong: await g.talk([["Geneva", q[1][k][2]]])
+	if wrong.is_empty(): await g.talk([["Geneva", "That's all of it. That's exactly it."], ["Norb", q[2]]])
+	else: await g.talk([["Geneva", "I'll swap %s for you. It comes out of the change." % ("that" if wrong.size() == 1 else "those")]])
 	Purse.earn(g, 5 - wrong.size(), "The change from Mom's shopping.")
 	Shops.add("gr_n")
 	l.clear()
