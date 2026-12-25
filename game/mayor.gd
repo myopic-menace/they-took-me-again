@@ -274,14 +274,17 @@ func steps() -> Array:
 			await say("Brad", "There aren't any potholes, bro. That's just road that's lower.")
 			await _honk()
 			await say("Lonesome Lou", "Strong stuff, from the goose. Norb?")
-			var i := await g.ask(["\"There are thirty four. I've FALLEN in them.\"", "\"They're not potholes. They're EXITS.\"", "\"Fill them with RANCH.\""])
-			await say("Lonesome Lou", ["Thirty four. You counted?", "Exits for who, son? ...No. Don't answer that.", "That got a cheer from the farm."][i])
+			var i := await g.ask(["\"There are thirty four. I've got a MAP.\"", "\"They're not potholes. They're EXITS.\"", "\"Fill them with RANCH.\""])
+			for l: Array in [[["Lonesome Lou", "Thirty four. You counted?"], ["Norb", "It's so I know where they ARE."], ["Dot", "He still finds them."]], [["Lonesome Lou", "Exits for who, son?"], ["Gus", "I been down one. It don't go anyplace."], ["Norb", "That's what they SAY, when they come back."]], [["Gus", "I can have a truck here by Thursday."], ["Lonesome Lou", "That's the first promise of the campaign with a DATE on it, folks."]]][i]:
+				await say(l[0], l[1])
 			await say("Lonesome Lou", "Second question. What would you change about this town?")
 			await say("Brad", "Less mystery. More parking.")
 			await _honk()
 			await say("Lonesome Lou", "He's really connecting with people. Norb?")
 			i = await g.ask(["\"Nothing. Don't tell anybody I said that.\"", "\"The SUN. Turn it DOWN.\"", "\"Every house gets a BASEMENT.\""])
-			await say("Lonesome Lou", ["You're on a microphone, Norb.", "I'll pass that along.", "Folks are nodding. Folks are actually nodding."][i])
+			for l: Array in [[["Lonesome Lou", "You're on a microphone, Norb."], ["Mom", "WE HEARD, HON!"]], [["Goose", "Honk."], ["Lonesome Lou", "The goose would like to second that."], ["Norb", "...I didn't think we'd agree on ANYTHING."]], [["Mrs. Hendershot", "What would we do with them all, dear?"], ["Norb", "Nothing. That's what they're FOR. You'd just have somewhere to be, when it's loud."], ["Sheriff Buckley", "...I'd like one of those."]]][i]:
+				if l[0] == "Goose": Sound.play("honk")
+				await say(l[0], l[1])
 			await say("Brad", "Can I just say something? This guy ate a NUGGET. It's in the paper. There's an arrow.")
 			for n: String in ["Gus", "Dot", "Mrs. Hendershot"]:
 				if g.place.folk.has(n): g.place.folk[n].pose = "panic"
