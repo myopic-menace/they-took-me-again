@@ -264,6 +264,27 @@ const SETS := {
 			[["The underneath of carpets", -1], ["Salt, and where they keep it", 2, "Did somebody say chips?"], ["Water, and what floats", 0, "You know what floats? MINE does."]],
 			[["Forms you fill in to get other forms", -1], ["Cheese that's been to space", 2, "Did it come back?"], ["The inventor of the parking space", 1, "I got a great one outside!"]]],
 		"good": ["His cousin's stopped CHEWING.", "The other cousin just looked at his watch. It's not even ON.", "There goes ONE. He said he'd left the oven on. In Nebraska.", "That's two. He didn't even look for his HAT.", "And that's CURT. He shook my hand. He said it was lovely, and what time's breakfast?"]},
+	"right": {"kind": "right", "title": "HE WAS RIGHT ABOUT", "ask": "There's room for ONE thing. She's got to agree with it.",
+		"says": [["ALIENS", "I'd want you to show your work, dear.", false], ["THE TENDERS", "Full marks. You showed your work.", true], ["THE MOON", "You told the class it was a LAMP, Norbert.", false], ["PIGEONS", "We had one in class for a week. It napped.", false],
+			["THE BUS", "It was only late. It wasn't following you.", false], ["ONE THING", "That's a C, dear. But a C is a pass.", true], ["HIS SHOELACES", "They're undone right now.", false], ["NAPS", "You said somebody ought to stay up. ...Well. Somebody ought to.", true]]},
+	"homes": {"kind": "homes", "title": "EVERYBODY OUT, EVERYBODY IN", "ask": "One house is empty. Whose IS it? Look at what's inside, and send them home.",
+		"who": [["Dudley", "It's the smallest one. There's a clock in every room, and one in the FRIDGE.", "I'll have to buy a pillow."], ["Eunice", "There's a scrapbook. It's got one clipping in it, about some BEANS.", "They kept my beans! They've been dusting my BEANS!"],
+			["Howie", "There are nineteen pairs of pants. They've all got the TAGS on.", "I know how this ends. I read ahead."], ["Prue", "The table's set for dinner. It's for this coming FRIDAY.", "Finally! I've been ready since March!"], ["Winslow", "It's all beds. Even the kitchen's a BED.", "Mm? ...Oh, that's the good one. That's MY one."]],
+		"no": ["Oh, no, that isn't mine. It's lovely, though.", "I couldn't. I'd only get used to it.", "It's very nice. It's just not very ME.", "I'll wait. I don't want to be any trouble."], "happy": ["I'm in! I'm not coming out again.", "I'm fine where I am. For once."],
+		"good": "That's all five. It took four minutes. It took them MONTHS not to mention it.", "all": "Everybody's home. The clock's empty. It's stopped SNORING."},
+	"bump": {"kind": "bump", "title": "PLAYING A TRUCK", "ask": "When a truck goes by, everything slides one square right. I've got one FINGER. Get the black king off the table, and keep ours ON it.",
+		"games": [
+			{"men": [["w", "king", 0, 4], ["b", "king", 2, 3], ["b", "horse", 1, 1]], "keep": ["king"], "hold": [["w", "king"], ["w", "king"], ["w", "king"]]},
+			{"men": [["w", "king", 0, 3], ["w", "queen", 1, 5], ["b", "king", 2, 4], ["b", "queen", 0, 1]], "keep": ["king", "queen"], "hold": [["w", "queen"], ["w", "queen"]]},
+			{"men": [["w", "king", 1, 5], ["w", "queen", 1, 3], ["w", "horse", 2, 5], ["b", "king", 2, 3], ["b", "queen", 0, 2]], "keep": ["king", "queen"], "hold": [["w", "king"], ["w", "king"], ["w", "king"]]}],
+		"good": ["There goes the king. He didn't even say GOOD GAME.", "Off the edge! And the queen never moved a HAIR!", "That's CHECKMATE. That's better than checkmate. He's on the GRASS."],
+		"no": ["That one was OURS. It's under the bench. Again.", "It's gone down the drain. I'll get it later. Again.", "The truck's good. I'll give it that. Again."], "slow": "He's still up there. We're out of trucks till tomorrow. Again."},
+	"roll": {"kind": "roll", "title": "WHO'S A PERSON", "ask": "The Post wants a list of people. Cross out everybody who ISN'T one. Look at where he leaves the paper.",
+		"list": [["MR. A. HEDGE", "Butter Street. Leave it in him.", false, "Mr. Hedge. He was a good listener. He was a HEDGE."], ["ROSE BUSCH", "12 Syrup Street. Mind the dog.", true, "She's got a DOG. A bush wouldn't get a dog. It'd know better."],
+			["MR. F. HYDRANT", "Corner of Whisk Lane. Short, red.", false, "Short, red, and full of water. I've got an UNCLE like that. But no."], ["MS. L. POST", "Syrup Street. Tie it on.", false, "You don't tie a paper to a WOMAN."],
+			["STEPHEN STONE", "4 Waffle Street. Ring twice, he's upstairs.", true, "He's got an UPSTAIRS. A rock hasn't got an upstairs."], ["MRS. B. DRAIN", "Butter Street. Drop it in. Listen for it.", false, "She's a long way DOWN. You have to wait for the splash."],
+			["WOODY FENCE", "9 Waffle Street. Tips at Christmas.", true, "He TIPS. A fence has never given anybody a dollar."], ["MR. W. BARROW", "Behind the Finches'. Tip him first.", false, "You don't tip him MONEY. You just tip him."],
+			["IVY WALL", "7 Butter Street. Always wants two.", true, "She wants TWO. One's for her sister. Walls don't have sisters."], ["MISS STUMP", "End of Butter Street. Sit down a minute.", false, "Everybody's sat on her. She never said a WORD."]]},
 	"stare": {"kind": "stare", "title": "WHOEVER BLINKS FIRST", "ask": "Look him in the eyes. Things are going to go by. They'll WANT you to look.",
 		"go": [["bus", [1, 0.1], "That's the Number 9. It's EARLY. Don't look. Don't LOOK."], ["pigeon", [0, -1], "There's a pigeon on his HAT. He hasn't moved. He's not even TICKLISH."], ["dog", [-1, 0.6], "That's a very good dog. I can tell without LOOKING."],
 			["donut", [-1, -0.5], "Somebody's walking by with a donut. It's got SPRINKLES. That's a trap."], ["saucer", [1, -0.8], "Something round just went over the ROOF. This is the worst day of my LIFE."]],
@@ -363,6 +384,10 @@ static func play(which: String) -> Mini:
 		"torn": return TheLine.Torn.new(o)
 		"guests": return TheScore.Guests.new(o)
 		"stare": return TheSteady.Stare.new(o)
+		"bump": return TheBump.Bump.new(o)
+		"roll": return FortyPapers.Roll.new(o)
+		"right": return ThePlot.Right.new(o)
+		"homes": return OneOver.Movers.new(o)
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
 		"pose": return Doing.Pose.new(o)

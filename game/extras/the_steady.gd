@@ -10,10 +10,10 @@ const HER := [198.3, 91.0, -20]
 const CASES := [
 	{"id": "steady", "from": 2, "sticker": "eye", "tell": 2, "turn": 5, "title": "A Very Good Customer", "lead": "There's a man outside the coffee shop, downtown. Same chair, same cup, three days. Somebody's PAYING him to sit there.",
 		"stops": [
-			{"at": "tq_man0", "place": "pudding", "hint": "Downtown's a long way east. It's on Gravy Street, past Ladle Lane. He's outside the coffee shop. I'll act NATURAL.", "got": "He never blinked. He never touched his coffee. There's a cobweb from the cup to his THUMB.",
+			{"at": "tq_man0", "place": "pudding", "hint": "Downtown's a long way east. It's on Gravy Boulevard, past Ladle Lane. He's outside the coffee shop. I'll act NATURAL.", "got": "He never blinked. He never touched his coffee. There's a cobweb from the cup to his THUMB.",
 				"talk": [["Norb", "Nice day for it."], ["Norb", "..."], ["Norb", "\"For what,\" you're thinking. Good. You're a LISTENER."], ["Norb", "Who are you waiting for, pal? Is it ME?"], ["Norb", "..."], ["Norb", "He's giving me NOTHING. Well, I can do nothing. I've done it for YEARS."]],
 				"mini": "turns:stare", "then": [["Norb", "Twenty minutes. My eyes are like two raisins. His aren't even WET."], ["Norb", "And there's a cobweb on his coffee. It goes from the cup to his thumb."], ["Norb", "He's the best they've GOT."]]},
-			{"at": "tq_man1", "place": "pudding", "hint": "I went around the block to throw him off, and his chair's EMPTY. There's a coat like that farther west on Gravy Street. It's outside the barber's.", "got": "He beat me here, and he never PASSED me. His newspaper's from 2011.",
+			{"at": "tq_man1", "place": "pudding", "hint": "I went around the block to throw him off, and his chair's EMPTY. There's a coat like that farther west on Gravy Boulevard. It's outside the barber's.", "got": "He beat me here, and he never PASSED me. His newspaper's from 2011.",
 				"talk": [["Norb", "YOU. I came straight down the street. You never PASSED me."], ["Norb", "..."], ["Norb", "He's got a newspaper now. He's been on page four since I sat down."], ["Norb", "\"BEANS EXPECTED.\" This is from 2011. The beans have been and GONE."],
 					["Norb", "And it says \"BACK IN 10 MINUTES\" on that door. The tape's gone yellow. You're waiting for a man who's never coming BACK."], ["Norb", "...Is it sad, or is it a really good COVER?"]]},
 			{"at": "tq_man2", "place": "pudding", "hint": "Gone AGAIN. But he's left two thin tracks, from the bench to Biscuit Street. It's one street south. They stop outside the movies.", "got": "The tracks go right up to his shoes. And there's a card in his pocket, in four people's HANDWRITING.",
@@ -29,7 +29,7 @@ const CASES := [
 			["Norb", "He TALKS?"], ["Imogen", "All day. She says he runs on tenders."], ["Norb", "I've never seen him. And I'm in there every..."], ["Norb", "..."], ["Norb", "I'm a REGULAR."], ["Imogen", "That's what it says on his card, darling."]],
 		"truth": "He's got four jobs, and he's made of plaster. I've been doing the same work for years, for NOTHING. I asked Wanda about it. She refilled my coffee, and she turned my stool to face the road.",
 		"end": "I still say hello to him. He knows more about me than anybody in town, and he's never told a SOUL. You can't buy that. Well, you can. It was $40 each.",
-		"post": ["DOWNTOWN IS BUSY, SAYS DOWNTOWN", "\"He never complains,\" say four stores", "Trade is up on Gravy Street and Biscuit Street, and owners are thanking one loyal customer. Asked for his secret, he said nothing, and he went on saying it until our reporter left."]},
+		"post": ["DOWNTOWN IS BUSY, SAYS DOWNTOWN", "\"He never complains,\" say four stores", "Trade is up on Gravy Boulevard and Biscuit Street, and owners are thanking one loyal customer. Asked for his secret, he said nothing, and he went on saying it until our reporter left."]},
 ]
 
 const FACTS := ["There's a kind of statue that's only a statue when you LOOK at it. I read that on a bus. The other passengers were very still.", ["@Imogen", "She's shared a man with three other stores for years, and nobody's said a THING."]]
