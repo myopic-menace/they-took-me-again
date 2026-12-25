@@ -3559,14 +3559,26 @@ func _six() -> Array:
 			await say("Mom, bowling", "And did they?")
 			await say("Norb", "Not ONCE.")
 			await say("Mom, bowling", "Well, it's a good lid.")
+			match int(G.choices.get("lid", -1)): # what he said when she gave it to him, back in the kitchen
+				0:
+					await say("Norb", "...There's nobody HOME, Mother. You said somebody had to be. I came here.")
+					await say("Mom, bowling", "I saw, sweetheart. This'll do.")
+				1:
+					await say("Norb", "I asked people. Like you said. I did it NICELY.")
+					await say("Mom, bowling", "I know you did, hon. There's five of them.")
+				2:
+					await say("Norb", "I used both HANDS.")
+					await say("Mom, bowling", "I noticed.")
 			Sound.play("paper")
 			g.place.put("tupper", 15.2, 7.4, 20, {}, {"free": true})
 			await say("Mom, bowling", "There. That's a cardigan, and that's tuna. I've put \"RETURN THE LID\" on it, so he'll have to come back.")
 			await say("The Auditor", "...form nine... no lid... mm.")
 			g.hush()
-			await g.walk(g.place.folk["Mom, bowling"], g.norb.position + Vector3(-1.1, 0, -0.4), 2.4)
+			g.cam(g.norb.position + Vector3(0.6, 0, 1.4), 7.5)
+			await g.walk(g.place.folk["Mom, bowling"], g.norb.position + Vector3(-0.9, 0, 0.9), 2.4) # where they can both be seen
 			g.face(g.place.folk["Mom, bowling"], g.norb)
 			g.face(g.norb, g.place.folk["Mom, bowling"])
+			score("mom")
 			await say("Mom, bowling", "You talked to a whole room, Norbert. With your eyes up.")
 			await say("Norb", "I told him about SUNDAY, Mom. I didn't have any notes.")
 			await say("Mom, bowling", "So. What now, honey? You can't stay down there forever.")
