@@ -641,8 +641,6 @@ func _table_run() -> void:
 	await say("Norb", "...Oh.")
 	await say("Zib", "...Oh.")
 	await say("Glorna", "What is it? What've they done?")
-	await say("Mom", "They've each given away the one part the other one's present needs.")
-	await say("Glorna", "Is that a HUMAN thing?")
 	await say("Mom", "It's a very old one, hon.")
 	g.hush()
 	await g.wait(0.8)

@@ -134,7 +134,6 @@ class Whose extends Mini:
 
 class Block extends Mini:
 	## There's a present on the bench behind him, with a bow on it. Whoever it's for has just walked in, and he's leaning. Lean the same way he does.
-	const LONG := 21.0
 	const ASKS := [["\"What's that?\"", "\"Is that a BOW?\"", "\"You're standing very WIDE.\"", "\"I'm not looking. I'm just LEANING.\"", "\"Have you gotten TALLER?\"", "\"I can see a corner. It's a nice corner.\""],
 		["\"Is that my... is that a BOX?\"", "\"You're blocking my VIEW, Zib.\"", "\"Why've you got your arms OUT?\"", "\"I'm just STRETCHING. This way.\"", "\"Are you on your TOES?\"", "\"There's a string. There's a string with a CURL in it.\""]]
 	var zib := false # it's Zib with something to hide, and Norb who's leaning
@@ -159,6 +158,8 @@ class Block extends Mini:
 		said = "\"I just came to see if you were. Um. If there was ANYBODY.\""
 
 	func gone() -> float: return maxf(0.0, t - 1.0)
+
+	func long() -> float: return 14.0 if zib else 21.0 # the second time, they both know how it goes
 
 	func step(dt: float) -> void:
 		peek = maxf(0.0, peek - dt)
@@ -186,7 +187,7 @@ class Block extends Mini:
 			seen += dt
 			if peek <= 0.0: Sound.play("alert", -10.0)
 			peek = 0.35
-		if gone() >= LONG:
+		if gone() >= long():
 			said = "\"...Okay. It's nothing. I can see it's NOTHING.\""
 			Sound.play("win" if seen < 3.0 else "ding")
 			end(clampf(1.05 - seen * 0.09, 0.0, 1.0), 1.4)
@@ -227,4 +228,4 @@ class Block extends Mini:
 		draw_circle(m + Vector2(0, -36), 40, Color("5a4030") if not zib else skin)
 		draw_rect(Rect2(m + Vector2(-58, -64), Vector2(116, 11)), Color("26242c")); draw_rect(Rect2(m + Vector2(-34, -96), Vector2(68, 36)), Color("26242c")); draw_rect(Rect2(m + Vector2(-34, -70), Vector2(68, 7)), Color("6a4a3a"))
 		middle(Vector2(area.get_center().x, area.position.y + 436), said, 23, UI.AMBER if peek <= 0.0 else Color("ff8a6a"), Kit.bold)
-		bar(area.position + Vector2(660, 26), 196, clampf(gone() / LONG, 0.0, 1.0), UI.GREEN)
+		bar(area.position + Vector2(660, 26), 196, clampf(gone() / long(), 0.0, 1.0), UI.GREEN)
