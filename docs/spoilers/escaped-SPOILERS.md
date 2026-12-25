@@ -13,3 +13,6 @@ After Who's Got A Spoon? A mystery, and the player's meant to be ahead of Norb f
 - Afterwards the rope's off its post in the museum (`he_door`), with five rides.
 
 Plants it leans on, please keep: the plaque (places.gd), "They wanted the car" and "coffee every Thursday" (story.gd), "Goodnight, human" (zibs.gd), "It's got a little tree in it" (mom.gd).
+
+- If Dad's home (`dad` in a talk's third place), he's accounted for too: he's at the movies, for the line.
+- Mom said "coffee" in chapter six and "bowling" before and after it. Norb notices.

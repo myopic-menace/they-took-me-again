@@ -795,7 +795,7 @@ func addresses() -> void:
 	var town: Place = g.places.pudding
 	var ids := Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Track.where(k) == "pudding" and not str(Cases.next(k).at).begins_with("@")) # people go for walks
 	var up := ids.map(func(k: String) -> String: return Atlas.word(k))
-	await g.go("basement", "up")
+	await g.go("basement", "stairs")
 	g.places.erase("pudding")
 	var off_ := range(ids.size()).filter(func(i: int) -> bool: return Atlas.word(ids[i]) != up[i]).map(func(i: int) -> String: return "%s: %s, not %s" % [ids[i], Atlas.word(ids[i]), up[i]])
 	check(off_.is_empty() and "Pudding Falls" not in up, "The Files name the same places down there: " + "\n".join(off_))

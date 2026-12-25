@@ -55,6 +55,12 @@ func _lids() -> void:
 	if G.did("bp_lids"):
 		g.bark("She's watching me not look at it.")
 		return
+	var m: Person = g.place.folk.get("Mom")
+	if m: # she's at that counter, and he'd stand right in front of her
+		g.lock()
+		await g.walk(m, g.place.nearest_free(Vector3(17.3, 0, 30.4)), 2.2)
+		g.face(m, g.norb)
+		g.loose()
 	await talk([["Mom", "Are you after something, hon?"], ["Norb", "No. ...A LID. I'm after a lid."], ["Mom", "Second shelf. Sign for it."], ["Norb", "There's a ledger. \"IDA: ONE LID, BLUE. DALE: TWO LIDS. RETURNED ONE. DISAPPOINTED.\""],
 		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for pages. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much tuna?"], ["Norb", "The government. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, put them all back when you're done."]])
 	_found("bp_lids")
@@ -135,6 +141,7 @@ func _hall() -> void:
 
 
 func _raid() -> void:
+	if g.place.folk.has("Guard"): g.cam((g.norb.position + g.place.folk["Guard"].position) / 2.0 + Vector3(1.6, 0, 1.6), 9.0) # him in the doorway, and nobody under the words
 	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got two. I've got two, and one of them clicks."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's empty."], ["Norb", "I've done ELEVEN YEARS of this. For nothing. I'd have done it for a frame."]])
 
 

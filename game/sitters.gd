@@ -9,7 +9,7 @@ const WAITING := 226
 const SAME := {
 	"Brad, Whispering": "Brad", "Brad, level one": "Brad", "Buckley, claus": "Sheriff Buckley", "Dot, claus": "Dot", "Gus, claus": "Gus",
 	"Ida, claus": "Mrs. Hendershot", "Quill, claus": "Ms. Quill", "Steve, claus": "Regular Steve", "Wanda, claus": "Wanda", "Carl, fair": "Carl",
-	"Dad, Hatless": "Dad", "Deputy Dale, 1994": "Dale, 1989", "Ida, 1994": "Ida, 1989", "Wanda, 1994": "Wanda, 1989", "Mom, bowling": "Mom",
+	"Dad, Hatless": "Dad", "Man In Line": "Dad", "Deputy Dale, 1994": "Dale, 1989", "Ida, 1994": "Ida, 1989", "Wanda, 1994": "Wanda, 1989", "Mom, bowling": "Mom",
 	"Mom, singing": "Mom", "Mom, version 1": "Mom", "Moss, coach": "Mr. Moss", "Moss, lunch": "Mr. Moss", "Moss, principal": "Mr. Moss",
 	"Moss, teacher": "Mr. Moss", "Harold, Unit 1": "Harold", "The Man, up a ladder": "Man With A Ladder", "Norb, narrating": "Norb", "Plorb, Out": "Plorb",
 	"The Triplet (Norb)": "The Twin (Norb)", "The goose": "Goose", "Guard 2": "Guard", "Zib, radio": "Zib", "Glorna, phone": "Glorna",

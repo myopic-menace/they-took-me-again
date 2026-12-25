@@ -45,6 +45,19 @@ const LETTER := [["Mom", "There's a letter for you, honey. It came this morning.
 	["Norb", "I know what it says! They couldn't FIND him. So they just put it through the nearest door!"], ["Mom", "..."], ["Norb", "He's further underground than I thought."], ["Mom", "Yes, hon. He's right down there. I'll do you a sandwich."]]
 
 
+## Once he's been to his own party, he knows what every one of those notes was about. It goes under them in the file, in green.
+## [a bit of the note, what he's put]. Any other with the two letters in it gets one of KNEW.
+const ANSWERS := [["tagged: HOLD FOR N.P", "Forty pies a day, and one of them was mine."], ["SIX FOOT TENDER", "Me. There was nobody else it could have been."], ["Not Pork BALLOONS", "It doesn't stand for \"Not Pork\"."], ["got KEYS", "Me. I've got the keys. I'm N.P."], ["Shout WHAT?", "\"SURPRISE.\" It was \"SURPRISE\"."],
+	["in my HOUSE", "Of course he has. He lives here."], ["Whose suit?", "Mine. ...Let out at the middle?"], ["Promised WHO?", "Me. They promised it about me."], ["the Tuesday thing", "It was my Tuesday thing."], ["It's a LOT of tenders", "It wasn't, in the end."], ["HASN'T ASKED ABOUT TUESDAY", "I've asked now."], ["WEAR THE HAT", "She did cry. I saw."]]
+const KNEW := ["N.P. That's me.", "That one was for me, too.", "It's me. It was me the whole time.", "Me again."]
+
+
+static func knew(end: String) -> String:
+	if not G.did("party"): return ""
+	for q: Array in ANSWERS: if (q[0] as String).to_lower() in end.to_lower(): return q[1] # however loud he is about it
+	return KNEW[absi(end.hash()) % KNEW.size()] if "N.P." in end else ""
+
+
 static func box() -> Dictionary: return Extras.box("np")
 
 
@@ -132,6 +145,14 @@ static func robot(g: Game) -> void:
 	if on(): bad.call("he's still wondering, at the end")
 	for t: Array in [NOTICE, TURN, MAILED, PATTERN, LETTER] + SAYS.values(): for q: Array in t: if (q[1] as String).length() > 175: bad.call("too long: " + q[1])
 	if g.busy > 0: bad.call("he's been left locked")
+	var been: bool = G.did("party")
+	G.flags["party"] = false
+	if knew("N.P.") != "": bad.call("he knows too soon")
+	G.flags["party"] = true
+	var all: Array = Cases.LIST.map(func(c: Dictionary) -> String: return c.get("end", "")) + Plus.MIXED.values().map(func(c: Dictionary) -> String: return c.get("end", ""))
+	for q: Array in ANSWERS: if not all.any(func(e: String) -> bool: return (q[0] as String).to_lower() in e.to_lower()): bad.call("nothing says " + q[0])
+	if all.any(func(e: String) -> bool: return "N.P." in e and knew(e) == ""): bad.call("he still doesn't know who it is")
+	G.flags["party"] = been
 	G.cases = had
 	G.extra.erase("np")
 	print("ROBOT nobody will say who N.P. is")
