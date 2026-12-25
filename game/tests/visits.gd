@@ -31,7 +31,7 @@ func _ready() -> void:
 	for q: Array in shots():
 		if not only.is_empty() and q[0].get_slice("-", 0) not in only: continue
 		if q[1] != "":
-			await g.go("pudding", q[1], 200.0, true)
+			await g.go("pudding", g.get_place("pudding").things[q[1]].at + Vector3(0, 0, 1.2) if g.get_place("pudding").things.has(q[1]) else q[1], 200.0, true)
 			g.set_hour(11.5, true)
 			Extras.people(g.place)
 			for i in 30: await get_tree().process_frame
@@ -85,6 +85,7 @@ func shots() -> Array:
 			Extras.box("wv_arcade").merge({"at": 5, "best": 4400, "said": ["U 2"]}, true)
 			return WvArcade.Board.new({"score": 4400, "best": true}), func(m: Mini) -> void: m.t = 3.0],
 		["bus-yard", "cv_bus_in"],
+		["bus-door", "wv_bus"],
 		["bus-lean", "", func(_g: Game) -> Mini: return WvRoute.Drive.new({"run": 0}), func(m: Mini) -> void:
 			m._next()
 			m.life = 0.9
