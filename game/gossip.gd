@@ -43,7 +43,7 @@ const LIST := [
 	["Dot", "diploma", [["Dot", "Doctor, is it?"], ["Norb", "It's a DIPLOMA, Dot. High school."], ["Dot", "I've got a knee, if you're taking them."]]],
 	["Kiran", "diploma", [["Kiran", "Class of this year, man! That makes me your senior."], ["Norb", "You're twenty FOUR."], ["Kiran", "Respect your elders."]]],
 	["Lonesome Lou", "forecast", [["Lonesome Lou", "I went outside, son. Just to the step."], ["Norb", "How WAS it?"], ["Lonesome Lou", "Bigger than I left it."]]],
-	["Mrs. Hendershot", "forecast", [["Mrs. Hendershot", "I've been on the television, I hear. Since 1983."], ["Norb", "Just your LAWN."], ["Mrs. Hendershot", "Then I'll want forty years of repeat fees, Norbert. In moss killer."]]],
+	["Mrs. Hendershot", "forecast", [["Mrs. Hendershot", "I've been on the television, I hear. Since 1983."], ["Norb", "Just your LAWN."], ["Mrs. Hendershot", "Then I'll want thirty five years of repeat fees, Norbert. In moss killer."]]],
 	["Sheriff Buckley", "tenth", [["Sheriff Buckley", "Ida says you've been standing on a mat."], ["Norb", "It's a free COUNTRY."], ["Sheriff Buckley", "Just swamp gas, son. Coming UP through the mat."]]],
 	["Mom", "tenth", [["Mom", "You've been out so much lately, sweetie! Have you met somebody?"], ["Norb", "I've met SEVERAL somebodies, Mom. They've got a clipboard."], ["Mom", "Well, that's how it starts."]]],
 ]

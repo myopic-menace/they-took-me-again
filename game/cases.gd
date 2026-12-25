@@ -245,7 +245,7 @@ const TOWN := [
 			{"at": "santagifts", "place": "mall", "hint": "Check the tags on the presents.", "talk": [["Norb", "Every name in town. Brad. Kiran. Dot. All ticked off."], ["Norb", "All but one. It's got a letter pinned to it, from 1993. In crayon. With a DIAGRAM."], ["Norb", "...I know that diagram."]]},
 			{"at": "santacam", "place": "mall", "hint": "There's only one way to be sure. Have your picture taken.", "talk": [["Norb", "This is for the INVESTIGATION."]],
 				"play": {"title": "SAY CHEESE", "yes": "CHEESE.", "no": "YOU BLINKED.", "rounds": [["Don't cry. You cried last time. Smile. With the TOP teeth.", 0.17, 1.1]]},
-				"then": [["Santa", "There he is. N. Plunkett. Last time, you got as far as the fountain."], ["Norb", "I was EIGHT. The line was LONG. You were VERY LOUD."]]}],
+				"then": [["Santa", "There he is. N. Plunkett. Last time, you got as far as the fountain."], ["Norb", "I was NINE. The line was LONG. You were VERY LOUD."]]}],
 		"at": "@Santa", "place": "mall", "hint": "Ask him why he's still here.", "talk": [["Norb", "Twenty five years, in that chair. WHY?"]],
 		"q": ["You're hiding from the IRS", "You're waiting for ME", "You're STUCK"], "right": 1,
 		"wrong": ["Ho ho no. I file early.", "", "...That's also true. But no."],
@@ -301,17 +301,17 @@ const TOWN := [
 	{"id": "squeeze", "from": 4, "title": "Forty Minutes Of Accordion", "lead": "WPUD's played the same accordion record since 1983. Nobody's ever SEEN the DJ. What are they covering up? And why's it a WALTZ?",
 		"stops": [
 			{"at": "shhposter", "place": "hill", "hint": "WPUD, up on the hill. The Number 9 bus goes there. Start in reception.", "find": {"kind": "listen", "title": "STUDIO ONE", "sign": "ON AIR",
-				"lines": [["SOMEBODY", "And now, forty minutes of accordion."], ["THE TUNE", "Oom. Pah. Pah."], ["A CHAIR", "Squeak.", false], ["THE TUNE", "Oom. Pah. ...Pah."], ["SOMEBODY", "Ninety seconds. Ninety seconds. Where's my SANDWICH?"]]}, "talk": [["Norb", "\"SHH. HE'S ON.\" It's coming through the wall. It's been the same tune since I was NEGATIVE SEVEN."], ["Norb", "That's a long time for one needle. I want to see that record."]]},
+				"lines": [["SOMEBODY", "And now, forty minutes of accordion."], ["THE TUNE", "Oom. Pah. Pah."], ["A CHAIR", "Squeak.", false], ["THE TUNE", "Oom. Pah. ...Pah."], ["SOMEBODY", "Ninety seconds. Ninety seconds. Where's my SANDWICH?"]]}, "talk": [["Norb", "\"SHH. HE'S ON.\" It's coming through the wall. It's been the same tune since I was NEGATIVE ONE."], ["Norb", "That's a long time for one needle. I want to see that record."]]},
 			{"at": "records", "place": "hill", "hint": "The record library's behind reception. Find the record.", "talk": [["Norb", "\"Accordion Moods.\" Empty. \"Accordion After Dark.\" Empty. \"Accordion's Greatest Hit.\""], ["Norb", "They're ALL empty. Four hundred sleeves. Not one RECORD."]]},
 			{"at": "recordbin", "place": "hill", "hint": "Check the trash can at WPUD.", "talk": [["Norb", "Half a record. And the other half. Snapped clean in two. \"JULY 9, 1983.\""], ["Norb", "The record broke in 1983. Then what have we been LISTENING to?"]]}],
 		"at": "@Lonesome Lou", "place": "hill", "hint": "Go into Studio A. Quietly. He's on.", "talk": [["Lonesome Lou", "Shh. I've got a ninety second gap. What do you want, son?"], ["Norb", "I know about the record, Lou."]],
 		"q": ["\"You're a ROBOT.\"", "\"It's LIVE. It's you. It's always been YOU.\"", "\"You're selling accordions to KIDS.\""], "right": 1,
 		"wrong": ["Robots get weekends.", "", "Kids can't lift them."],
-		"after": [["Lonesome Lou", "I sat on it. First night on the job. The only record we had."], ["Lonesome Lou", "Forty minutes of dead air, coming up. So I went and got my grandma's squeezebox out of the truck."], ["Norb", "And you've been playing it ever SINCE?"], ["Lonesome Lou", "I kept meaning to say something. Then folks started writing in. \"Love the record.\""], ["Norb", "FORTY YEARS, Lou."],
+		"after": [["Lonesome Lou", "I sat on it. First night on the job. The only record we had."], ["Lonesome Lou", "Forty minutes of dead air, coming up. So I went and got my grandma's squeezebox out of the truck."], ["Norb", "And you've been playing it ever SINCE?"], ["Lonesome Lou", "I kept meaning to say something. Then folks started writing in. \"Love the record.\""], ["Norb", "THIRTY FIVE YEARS, Lou."],
 			["Lonesome Lou", "You should see my forearms."], ["Norb", "...Do you even LIKE the accordion?"], ["Lonesome Lou", "Son, I can't stand it."], ["Lonesome Lou", "But there's a lady on Maple who can't sleep without it. So."]],
-		"truth": "There's no record. Lou's been playing it live, by hand, for forty years, so nobody'd have to sit in the quiet.", "end": "There's one request pinned to the desk. \"TUESDAY. 'HAPPY BIRTHDAY'. THE FORTY MINUTE VERSION. N.P.\""},
+		"truth": "There's no record. Lou's been playing it live, by hand, for thirty five years, so nobody'd have to sit in the quiet.", "end": "There's one request pinned to the desk. \"TUESDAY. 'HAPPY BIRTHDAY'. THE FORTY MINUTE VERSION. N.P.\""},
 
-	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Forty Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" It's bone dry out there. He's not PREDICTING the weather. He's ORDERING it.",
+	{"id": "forecast", "from": 4, "gift": "rainfedora", "title": "Thirty Five Years Of Showers", "lead": "Lonesome Lou's given the same forecast every morning since 1983. \"Showers.\" It's bone dry out there. He's not PREDICTING the weather. He's ORDERING it.",
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten PAST? Nobody knows that. Nobody knows when rain's going to STOP."], ["Norb", "Unless he's the one with his hand on the TAP."]]},
 			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "I just walked across that parking lot. I'm DRY. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the WEATHER."]]},
@@ -322,7 +322,7 @@ const TOWN := [
 		"wrong": ["Son, I haven't got a machine that makes COFFEE.", "", "Nobody's paid me since 1991."],
 		"after": [["Norb", "It's a sprinkler, Lou. It's Mrs. Hendershot's sprinkler. It's on a timer."], ["Lonesome Lou", "..."], ["Lonesome Lou", "I called off the Fourth of July, son. ELEVEN times."], ["Norb", "I know."], ["Lonesome Lou", "I haven't been outside since '96. I didn't want to get wet."],
 			["Norb", "You could look out of the window."], ["Lonesome Lou", "What window?"], ["Norb", "...Tell you what. I'm out there all the time. I've got a HAT. I could do it."], ["Lonesome Lou", "You'd go outside? Every day? And look UP?"], ["Norb", "I've been doing it for thirty years. Nobody's ever ASKED."]],
-		"truth": "The WPUD weather is one sprinkler. It's been right about that sprinkler for forty years. I do the weather now. I look up, and I say what I see. Nobody can stop me. It's my JOB.", "end": "Lou's drawn himself a window. He's taped it up over the desk. It's a very good window. It's raining in it."},
+		"truth": "The WPUD weather is one sprinkler. It's been right about that sprinkler for thirty five years. I do the weather now. I look up, and I say what I see. Nobody can stop me. It's my JOB.", "end": "Lou's drawn himself a window. He's taped it up over the desk. It's a very good window. It's raining in it."},
 
 	{"id": "hangup", "from": 4, "title": "You Hang Up", "lead": "Two people breathing, on the radio. \"You hang up.\" \"No, you hang up.\" It never stops. It's a CODE. Hang WHAT up?",
 		"stops": [
@@ -638,8 +638,8 @@ const TOWN := [
 	{"id": "postcard", "from": 7, "title": "Running Late", "lead": "Kevin gave me a postcard for his mom. No name. No address. Just \"MOM\". I've had worse leads.",
 		"stops": [
 			{"at": "microfilm", "hint": "He left in 1972. The library keeps every old Pudding Post, on microfilm.", "talk": [["Norb", "1972. 1972. Here. \"LOCAL BOY CHOSEN AS SPARE ASTRONAUT. MOTHER PROUD, SAYS WEAR A COAT.\""], ["Norb", "\"KEVIN...\" Oh. Oh no. Oh, I know that name. It's on the MAILBOX next door."]]},
-			{"at": "idalog", "hint": "It's next door. Look at the log on Mrs. Hendershot's desk.", "talk": [["Norb", "Every night at nine. Same entry. Fifty years of it. \"9:00 PM. Waved.\""], ["Norb", "She was never watching ME. My house was just... underneath."]]}],
-		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some post for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Fifty two years."]],
+			{"at": "idalog", "hint": "It's next door. Look at the log on Mrs. Hendershot's desk.", "talk": [["Norb", "Every night at nine. Same entry. Forty six years of it. \"9:00 PM. Waved.\""], ["Norb", "She was never watching ME. My house was just... underneath."]]}],
+		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some post for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Forty six years."]],
 		"q": ["\"You've been waving at the Moon.\"", "\"You've been signaling the RUSSIANS.\"", "\"You owe the postage.\""], "right": 0,
 		"wrong": ["", "I'm ninety four, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
 		"after": [["Mrs. Hendershot", "\"Running late.\""], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "He was late for his own BIRTH."], ["Norb", "He's got a good job. He's in customer service."], ["Mrs. Hendershot", "Is he eating?"], ["Norb", "There's a cheese counter."],

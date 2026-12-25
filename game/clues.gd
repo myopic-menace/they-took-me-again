@@ -59,7 +59,7 @@ const GOT := {
 	"brim": [2, "They meet at dusk. \"BRING A HAT. SAY NOTHING.\"", "Nineteen men, and one of them went and got me a chair.", "\"7:05, TENDERS. 7:20, SIT. 9:00, HOME.\""],
 	"todd": [1, "\"LAST SEEN: NOT BEING SEEN.\"", "His diary, day 400: \"Doug's stopped looking. It's a TRICK.\"", "He asked me if I was \"IT\"."],
 	"rustle": [2, "Fresh crumbs. They went into the TREES.", "Tiny handprints, on the trash cans, at a camp that's SHUT.", "He put three cups out on the stump, and he WAITED for me."],
-	"postcard": [1, "The spare astronaut's mother lives next door to ME.", "\"9:00 PM. Waved.\" Every night, for fifty years."],
+	"postcard": [1, "The spare astronaut's mother lives next door to ME.", "\"9:00 PM. Waved.\" Every night, for forty six years."],
 	"smallstep": [0, "Slippers. They come out of the hut, and they STOP.", "\"BACK IN FIVE. PLEASE WAIT.\" Nobody saw the note."],
 	"socks": [0, "They've been washed. They've got NAMES. \"CEDRIC. BIT SHY.\"", "There's a box for me. She kept my birthday wishes."],
 	"loaf": [2, "It smells like being six.", "I took two samples. It's sweet. It's a bit RED.", "\"BEEF. ONION. EGG. AND...\" She's covered it with a HEART."],
