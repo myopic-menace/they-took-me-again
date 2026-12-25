@@ -246,7 +246,7 @@ const STONES := [
 	[1, "THE\nTUTTLES", "\"MR. AND MRS. TUTTLE. STILL NOT TALKING ABOUT THE CAR.\" They've each got their own SIDE."],
 	[2, "PRUDENCE\nFOGG", "\"PRUDENCE FOGG. I WAS LOOKING FOR THAT.\" She's underneath a pair of glasses. They're STONE."],
 	[0, "CAPT. R.\nFISK", "\"CAPTAIN R. FISK. LOST AT SEA. FOUND AT SEA. RETIRED.\" You can't even smell it from here. He'd had ENOUGH."],
-	[1, "PERCY\nFINCH", "\"PERCY FINCH. INVENTOR.\" There's a button on it. ...I'm not PRESSING it. ...I pressed it. It played a tune. It was a nice tune."],
+	[1, "FLOYD\nFINCH", "\"FLOYD FINCH. INVENTOR.\" There's a button on it. ...I'm not PRESSING it. ...I pressed it. It played a tune. It was a nice tune."],
 	[3, "BRUNO", "\"BRUNO. GOOD BOY.\" It's the biggest one in the row. As it SHOULD be."],
 	[0, "MISS\nWINTERS", "\"MISS WINTERS. SHE TAUGHT US ALL TO READ THIS.\"   ...That's a good one. That one got me."],
 	[2, "E. GRUBB", "\"E. GRUBB. MAGICIAN.\" It's got a date. It's got a second date. Then it's got a THIRD one."],
