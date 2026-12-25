@@ -100,7 +100,7 @@ func _helped() -> void:
 		g.lock()
 		await say("Loudspeaker", "That's %d times, sir. We could ask for some clouds. We don't like to make a fuss." % s.tally)
 		s.right = 1 if g.robot else -1
-		var i := await g.ask(["Once more. I've nearly got it.", "Some cloud would be lovely."])
+		var i := await g.ask(["Once more. I've nearly got it.", "Some clouds would be lovely."])
 		s.right = -1
 		g.hush()
 		g.loose()

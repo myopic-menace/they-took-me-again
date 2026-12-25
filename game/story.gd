@@ -393,7 +393,8 @@ func _use(id: String) -> void:
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
 		g.bark(Noel.SHUT[id])
 		return
-	if now.get("id", "") == "photos" and id not in G.photos and (id in ["duckpond", "stevebox"] or id.begins_with("gnome") and "gnome0" not in G.photos):
+	if now.get("id", "") == "photos" and id not in G.photos and (id in ["duckpond", "stevebox"] or id.begins_with("gnome") and "gnome0" not in G.photos) and not G.looked.has("for_camera"):
+		G.looked["for_camera"] = true
 		g.bark("That's one for the CAMERA. %s, and hold still." % Controls.called("photo", 1 if Controls.pad else 0))
 		return
 	var c := case_at(id)
@@ -1852,11 +1853,12 @@ func _one() -> Array:
 					await g.talk([["Vleem", "Number, please."], ["Norb", "I'm being ABDUCTED."], ["Vleem", "And we're thrilled. Number, please."]])
 					return
 				g.lock()
-				await say("Vleem", "Form 12. Reason for your visit?")
-				var i := await g.ask(["\"You KIDNAPPED me.\"", "\"Business.\"", "\"Pleasure?\""])
-				G.choices["visit"] = i # it goes in his file
-				await say("Vleem", ["\"Kidnapped.\" Is that one P or two?", "Business. Which business? ...Never mind, I put \"hat\".", "Oh! Nobody ever puts pleasure. You get a sticker."][i])
-				await say("Vleem", "Did you enjoy your experiment? Please answer on a scale of one to green.")
+				await say("Vleem", "Number... four. That's you, sir. We go by hats. This is Form 12. Press hard. It's in quadruplicate.")
+				await say("Vleem 2", "...Next time.")
+				g.hush()
+				g.loose()
+				await g.play(FirstGames.play("form")) # it goes in his file
+				g.lock()
 				await say("Norb", "What are you people DOING to me? What's the plan? World domination?")
 				await say("Vleem", "Sir, we can't even dominate the parking.")
 				await say("Norb", "Then who's in CHARGE of you?")
@@ -2270,6 +2272,15 @@ const MARCHED := ["Sir. I've got a form for this now. It's got your name PRINTED
 	"We could just meet here every day at this time. I'd like that.", "I look left, and then I look right, sir. It's never been a secret."]
 
 
+## The ones it isn't in.
+func _locker(n: int) -> void:
+	if G.looked.has("locker_%d" % n):
+		look("locker%d" % n)
+		return
+	G.looked["locker_%d" % n] = true
+	g.bark({0: "Forty one keychains, and a list called \"WHERE MY LANYARD WAS\". The list's on its second page. No lanyard.", 4: "A birthday card. \"To the cone. From all of us at work.\" Nobody's MAILED it. ...And no lanyard."}[n])
+
+
 func _march(spot: String, lines: Array) -> void:
 	var n := int(G.looked.get("caught", 0))
 	G.looked["caught"] = n + 1
@@ -2384,7 +2395,7 @@ func _three() -> Array:
 			await g.taken()
 			done("mooed")}},
 
-	{"id": "cow47", "place": "ship", "spot": "cow", "turn": 90.0, "title": ["LOW ORBIT. COW SECTION.", "Cow 47"], "goal": "Talk to the cow", "at": "cow47", "need": ["met47"],
+	{"id": "cow47", "place": "ship", "spot": "cow", "turn": 90.0, "title": ["LOW ORBIT. COW SECTION.", "Cow 47"], "goal": "Talk to the cow", "sub": "The one that isn't in a booth. It's giving me a LOOK.", "at": "cow47", "need": ["met47"],
 		"verbs": {"cow47": "Talk to Cow 47"},
 		"cast": func() -> void: _ship_doors(["cow_door"]),
 		"run": func() -> void:
@@ -2406,20 +2417,20 @@ func _three() -> Array:
 			var i := await g.ask(["\"Why do they want cows?\"", "\"What do they want with ME?\"", "\"Can I have your autograph?\""])
 			await say("Cow 47", ["Honestly? They thought we were in charge. Big, calm, always chewing something over. They were SO embarrassed.", "You? You're a favor. That's all I know. Somebody asked for a favor.", "I don't have thumbs, chief."][i])
 			await say("Cow 47", "You want answers, they're in Records. It's across the hall and down. But you'll need a staff lanyard.")
-			await say("Cow 47", "Plorb's hopeless with his. It's in the lockers, two doors along. Try them all, he can never remember which is his.")
+			await say("Cow 47", "Plorb's hopeless with his. It's in the lockers, two doors down. Try them all, he can never remember which is his.")
 			await say("Norb", "Thank you, Forty Seven.")
 			await say("Cow 47", "Call me Denise.")
 			g.hush()
 			g.loose()
 			done("met47")}},
 
-	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "They won't let a cow into Records. Try the lockers, two doors down. Watch the guard.", "at": "locker2", "need": ["lanyard"], "gives": ["lanyard"],
+	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "They won't let a cow into Records. Try the lockers, two doors down. Watch the guard.", "at": func() -> String: return "locker0" if not G.looked.has("locker_0") and not g.robot else ("locker4" if not G.looked.has("locker_4") and not g.robot else "locker2"), "need": ["lanyard"], "gives": ["lanyard"],
 		"cast": func() -> void:
 			_ship_doors(["cow_door", "locker_door"])
 			g.guard("Guard", "Guard", [Vector3(24, 0, 13.6), Vector3(45, 0, 13.6)], {"speed": 1.7}),
 		"caught": func() -> void:
 			await _march("cow", [["Guard", "Bad cow. Back to the cow room."], ["Guard", "Who keeps letting this cow out?"], ["Guard", "This cow has sandals. I'm not paid enough to notice."]]),
-		"on": {"locker2": func() -> void:
+		"on": {"locker0": func() -> void: _locker(0), "locker4": func() -> void: _locker(4), "locker2": func() -> void:
 			g.give("lanyard")
 			await g.talk([["Norb", "Behind the lunch. One staff lanyard. \"MR. ELVER, PAYROLL.\" The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."], ["Loudspeaker", "WOULD MR. ELVER PLEASE COME TO PAYROLL. NOBODY HAS BEEN PAID."], ["Norb", "...Poor guy."]])
 			done("lanyard")}},
@@ -2444,9 +2455,13 @@ func _three() -> Array:
 				await say("Norb", ["It's empty. There's a note. \"Will let you know.\"" if 0 not in tried else "Still empty. I could write MYSELF in. ...I haven't got a pen.", "It's the traffic cone. There's nine pages on it. They LOVED that cone." if 1 not in tried else "\"Subject did not complain once.\" All RIGHT. I get it."][i])
 				tried.append(i)
 			await say("Norb", "\"NORBERT.\" It's the only one in here. They have a FILE on me. I've always wanted a file.")
+			g.hush()
+			g.loose()
+			await g.play(FirstGames.play("file"))
+			g.lock()
+			await say("Norb", "...\"Keep.\" They want to KEEP me.")
 			await say("Norb", "There's a page stuck to the back. \"Planet: EARTH. Purpose: UNCLEAR.\" ...That's a bit RUDE.")
 			await say("Norb", "\"Subject: PLUNKETT, NORBERT. Status: Indoors. Purpose of program: ENRICHMENT.\"")
-			if G.choices.has("visit"): await say("Norb", ["\"Reason for visit: KIDNAPPPED.\" They went with THREE P's.", "\"Reason for visit: HAT.\" ...That's fair.", "\"Reason for visit: PLEASURE.\" There's a sticker. It's a GOOD sticker."][int(G.choices.visit) % 3])
 			await say("Norb", "\"Goal: get him out of the house. Sponsor: B.P.\"")
 			await say("Norb", "B.P.?! BIG PASTA is funding my ABDUCTIONS?")
 			g.hush()

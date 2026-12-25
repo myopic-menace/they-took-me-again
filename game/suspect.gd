@@ -100,6 +100,11 @@ func _dale() -> void:
 		g.bark("He's ironing the folder again. He says it's how she'd want it.")
 		return
 	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be SOMETHING."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "WHO'D only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
+	if not G.looked.has("sketch"):
+		await talk([["Sheriff Buckley", "I did ask her what they looked like. She went on for two pages. I never got around to the drawing."], ["Norb", "Give me the PENCIL."]])
+		await g.play(FirstGames.play("likeness"))
+		G.looked["sketch"] = true
+		await talk([["Norb", "Dale. That's an ALIEN."], ["Sheriff Buckley", "I put \"out of towner\"."], ["Norb", "And this isn't a DESCRIPTION. It's two pages of COMPLIMENTS."], ["Sheriff Buckley", "She does that. You should see what she wrote about the fella who backed into her."]])
 	if int(G.looked.get("framed", 0)) > 1: await talk([["Sheriff Buckley", "And I've been looking at those photographs of yours. In the GOOD drawer."], ["Norb", "FINALLY. The gnomes? The mailbox?"], ["Sheriff Buckley", "Your mother's in every one, son. Behind it. Holding a dish."], ["Norb", "..."], ["Norb", "I took those MYSELF. I was looking right AT them."]])
 	var i := await pick("bp_dale", ["\"You didn't ASK?\"", "\"And you BELIEVED her?\"", "\"What if they've gotten to HER?\""])
 	await talk([[["Sheriff Buckley", "She'd brought a pie, Norbert."]], [["Sheriff Buckley", "Son, if your mother told me I was a teapot, I'd find somewhere to pour."]], [["Sheriff Buckley", "Then they're lucky to have her."], ["Norb", "...That isn't the POINT, Dale."]]][i])
