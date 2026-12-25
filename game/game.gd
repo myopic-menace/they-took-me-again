@@ -771,6 +771,8 @@ func say(who: String, text: String, alias := "") -> void:
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
 		p.talking = 0.2 + text.length() / ui.speed
+		p.act = Person.acting(text)
+	_heed(p)
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
@@ -781,6 +783,15 @@ func say(who: String, text: String, alias := "") -> void:
 		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
+		p.act = ""
+	_heed(null)
+
+
+## Everybody close by looks at whoever's talking.
+func _heed(p: Person) -> void:
+	if place == null: return
+	for q: Variant in [norb] + place.folk.values():
+		if is_instance_valid(q) and q is Person: q.heed = p if p and q != p and q.position.distance_to(p.position) < 6.0 else null
 
 
 ## Several lines in a row: [who, words], [who, words]...

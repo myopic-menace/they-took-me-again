@@ -16,6 +16,9 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Geese remember a face for years. So be polite. You don't know which one you're TALKING to.",
+		"People talk with their hands. Cover somebody's hands, and listen. You'll only get HALF of it.",
+		"The coat rack's the only thing in the house that's always got its arms out. And we hang WET things on it.",
 		"Benches are bolted down so they won't wander. Somebody must've SEEN one.",
 		"A song gets stuck in your head because your brain wants the END. It'll wait. It's got nowhere to BE.",
 		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
