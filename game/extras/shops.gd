@@ -56,7 +56,6 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 		return
 	var i := info(id)
 	var h := "sh_" + id
-	p.ground(x - 1, z + D, W + 2, 3, Places.WALK, 13) # out to the sidewalk
 	p.house(h, x, z, W, D, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
 	p.room(h, i.name, x, z, W, D, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
 	p.door(x + 5, z + D, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
