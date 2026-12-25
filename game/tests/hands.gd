@@ -1456,12 +1456,14 @@ func locks() -> void:
 		await frames(90)
 		check(not shut.call(), "nor when he comes back in there")
 		g.norb.position = g.place.nearest_free(g.place.spots.values()[0])
-		if q.has("empty"): # once they've all gone home
-			for who: String in g.place.folk.keys():
-				if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
-					g.place.folk[who].set_meta("away", g.place.folk[who].position) # that's how somebody's at home: they're under the floor
-					g.place.folk[who].position.y = -40.0
-		await frames(90)
+		for go in 5: # somebody may have been on the way in
+			if q.has("empty"): # once they've all gone home
+				for who: String in g.place.folk.keys():
+					if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
+						if not g.place.folk[who].has_meta("away"): g.place.folk[who].set_meta("away", g.place.folk[who].position) # that's how somebody's at home: they're under the floor
+						g.place.folk[who].position.y = -40.0
+			await frames(90)
+			if shut.call(): break
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
 		for i in 12: # somebody may be having a word with him, and doors wait for that
