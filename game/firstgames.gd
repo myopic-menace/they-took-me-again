@@ -328,6 +328,10 @@ static func mom(on: Mini, foot: Vector2, k: float, up := false, dishes := 0) -> 
 	on.draw_set_transform(Vector2.ZERO)
 
 
+## Whether there's snow lying where he's standing: these pictures are of the same place.
+static func white() -> bool: return Game.me != null and Game.me.place != null and Seasons.white(Game.me.place)
+
+
 # ================================================================ the trust fall
 
 class Fall extends Mini:
@@ -1039,7 +1043,7 @@ class Shot extends Mini:
 	var said := ""
 	var good := false
 	var easy := false # they've given up getting in the way
-	var snowy := Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) # it's the same street he's standing in
+	var snowy := FirstGames.white() # it's the same street he's standing in
 	var ready_ := false
 
 	func matters() -> int: return 2
@@ -1340,8 +1344,9 @@ class Herd extends Mini:
 			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
 			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
 			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("5a6a48") if night else Color("7aa84e"))
-		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
+		var snowy := FirstGames.white()
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), (Color("7488b0") if night else Color("d6e0ec")) if snowy else Color("5a6a48") if night else Color("7aa84e"))
+		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), (Color("93a6c8") if night else Color("aebdd0")) if snowy else Color("5e8a3c"), 2)
 		if not night:
 			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
 			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
@@ -1727,10 +1732,10 @@ class Stairs extends Mini:
 		draw_rect(r, Color("f0c8a0"))
 		draw_rect(Rect2(a, Vector2(840, 120)), Color("e8b0a0"))
 		draw_circle(a + Vector2(640, 128), 44, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Color("7aa84e"))
+		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Color("e6e4ec") if FirstGames.white() else Color("7aa84e"))
 		for i in 14: draw_rect(Rect2(a + Vector2(i * 62 + 12, 196), Vector2(8, 34)), Color("8a6a48"))
 		draw_rect(Rect2(a + Vector2(0, 204), Vector2(840, 6)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Color("6a963e"))
+		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Color("d2d6e6") if FirstGames.white() else Color("6a963e"))
 		for i in 3 - k: # the hay's a step lower for each one
 			for q in 3 - k - i: _bale(a + Vector2(180 + i * 105, FLOOR - q * HIGH))
 		_side(a + Vector2(120, FLOOR), 3)
@@ -1972,7 +1977,7 @@ class Numberplate extends Mini:
 		var p := Rect2(a + Vector2(20, 22), Vector2(252, 196))
 		draw_rect(p.grow(9), Color("f6f2e8"))
 		draw_rect(p, Color("8ab0c0"))
-		draw_rect(Rect2(p.position + Vector2(0, 116), Vector2(252, 80)), Color("6a9a50"))
+		draw_rect(Rect2(p.position + Vector2(0, 116), Vector2(252, 80)), Color("d6e0ec") if FirstGames.white() else Color("6a9a50"))
 		draw_rect(Rect2(p.position + Vector2(14, 30), Vector2(224, 118)), Color("d8c8a4")); draw_rect(Rect2(p.position + Vector2(50, 36), Vector2(152, 38)), Color("9aa8a8"))
 		_plate(p.position + Vector2(44, 86), 164)
 		draw_string(Kit.bold, p.position + Vector2(52, 127), "N", HORIZONTAL_ALIGNMENT_LEFT, 40, 38, ink)
@@ -2093,7 +2098,7 @@ class Envelopes extends Mini:
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("8ec0dc"))
-		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Color("74a452"))
+		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Color("d6e0ec") if FirstGames.white() else Color("74a452"))
 		draw_rect(Rect2(a + Vector2(30, 88), Vector2(800, 16)), Color("cfc4ac")) # the path, from the front door
 		draw_rect(Rect2(a + Vector2(700, 4), Vector2(126, 84)), Color("e8dcc0")); draw_colored_polygon([a + Vector2(686, 14), a + Vector2(838, 14), a + Vector2(838, 0), a + Vector2(700, 0)], Color("8a5a4a"))
 		draw_rect(Rect2(a + Vector2(744, 30), Vector2(36, 58)), Color("6a4030"))

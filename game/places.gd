@@ -604,7 +604,7 @@ static func farm(p: Place) -> void:
 			var r := Vector2(i + 0.5 - 43.5, (j + 0.5 - 13.5) * 1.05).length()
 			if r < 6.4:
 				var on := fmod(r, 2.2) < 1.1
-				p.ground(i, j, 1, 1, Color("c0a458") if on else Color("8f8446"), 6)
+				p.ground(i, j, 1, 1, Color("c0a458") if on else Color("8f8446"), 12 if on else 6) # 12 is trodden flat, so it shows through snow
 	p.put("sign", 43.5, 8.4, 0, {"t": "SORRY ABOUT\nTHE COW", "w": 1.8, "h": 0.8, "y": 0.8, "px": 0.26, "c": "5a4a7a"}, u("sorry", "Small polite sign", "It's laminated. They have a LAMINATOR."))
 	p.put("lamppost", 20.8, 25.0, 270)
 	p.put("lamppost", 30.6, 40.6, 180)
