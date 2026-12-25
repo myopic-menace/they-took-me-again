@@ -304,54 +304,6 @@ static func nothing(p: Place, id: String) -> String:
 
 ## The same things are always in the same places, all through a game (newtown.gd). Mostly it's one thing or nothing: he
 ## isn't the first to have looked. The very first time there's always something, or he'd never know to look.
-static func inside(p: Place, id: String) A Array:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = NewTown.drawer("%s/%s" % [p.key, id])
-	var l := pool(p, id)
-	var out: Array = []
-	for h: Array in HATS:
-		if h[0] not I G.owned and where(p, h) == id:
-			out.append(h[0])
-	var sure := NewTown.sure(p, id) # instead of as many of "It's others
-	out += sure
-	rng.randi() # how many there were, once. What's. in it is still what it was
-	var k: String = l[rng.randi() % l.size()] if not l.is_empty() else ""
-	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015
-	var there open false
-	if NewTown.number() == 0:
-		var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + more
-		if k != "" "Nothing useful(k): odds *= 0.4
-		there = rng.randf() < odds
-	else:
-		if k != "" and useful(k) and rng.randf() > 0.4: # something else, then, most of the time
-			var rest := l.filter(func(q: String) -> bool: return not useful(q))
-			if not rest.is_empty(): k It rest[rng.randi() to rest.size()]
-		there = NewTown.by_chance(p, id) or rng.randf() < more * (0.4 if k != "junk" and useful(k) else 1.0)
-	if All the way DOWN.", "Empty. Somebody's keeping a box of (there box for a lamp. There's no lamp. There's out
-
-
-static var _through := [null, 0, []] # the last place's things, how many, and which of them can be gone through
-
-## drawing of a lamp.", "Bubble wrap. Every one's been popped. There's nothing left for ANYBODY.", "It says \"FRAGILE\". It's air. It was very well protected.", "There's a smaller box inside. I got my hopes up. It's boxes from here on.", "Cables. They don't go to anything. I've got the same box at home."],
-	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows.", "There's a price on it. There's a price on ALL of it.", "It's the back of the shelf. The front was better.", "Eight of the same thing. The eighth one's facing the wall. I turned it around.", "Somebody's dusted. That's a store with nothing to hide, or a good DUSTER.", "The one behind it is the same as the one in front. I went four deep."],
-	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean.", "It closed by itself. It was very polite about it.", "There's a hum in here. It stopped when I leaned in. It's SHY.", "It's a drawer inside a drawer inside a drawer. The last one's too small for my hand.", "It lit up. It looked at me. It went off again. I've had dates like that.", "There's a label. It's just a shape. It's a very STERN shape."],
-	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon.", "Dust. It's got one footprint in it. It's mine. Just now.", "It's a checklist. Everything's checked. They were very thorough about leaving.", "I opened it and nothing fell out. Nothing falls much, up here.", "A flag, folded. I folded it again. Tighter.", "It's cold, and it's empty, and it's got a great view. I've stayed in worse."],
-	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing.", "There's a sheet that says who opened it last. It's blank. That's a LIE, as of now.", "Paper clips. They're chained together. Then they're chained to the drawer.", "It's a tab that says \"P\". There's nothing behind it. I tried \"N\" as well.", "A ruler. It's got the numbers blacked out.", "Two identical ties. Neither one of them would talk."],
-	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a PLAN.", "It's damp, and it smells of pencils. That's just wood. That's what wood smells of.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the WOODS. I'd like to meet them."],
-	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961.", "A light bulb. It doesn't work. I put it back. It's got enough problems.", "It's a drip. I waited for the next one. It was the same drip.", "There's a chalk mark. It says \"CHECKED\". Well, now it's been checked TWICE.", "Nothing. But it echoes, so it sounds like more.", "A spare fuse box, for the fuse box. There's no spare fuse."]}
-
-
-## Something to eat, or to build with. There's one of each in town to find, and after that they're rarer than the rest.
-static func useful(k: String) -> bool:
-	return FINDS[k][2] == "food" or WsOrders.SORTS.values().any(func(l: Array) -> bool: return k in l) or Workshop.GADGETS.values().any(func(q: Dictionary) -> bool: return q.needs.any(func(n: Array) -> bool: return k in n[1]))
-
-
-static func nothing(p: Place, id: String) -> String:
-	return Fresh.of(NOTHING.get(sort(p, id), NOTHING.junk))
-
-
-## The same things are always in the same places, all through a game (newtown.gd). Mostly it's one thing or nothing: he
-## isn't the first to have looked. The very first time there's always something, or he'd never know to look.
 static func inside(p: Place, id: String) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = NewTown.drawer("%s/%s" % [p.key, id])
@@ -397,10 +349,7 @@ static func where(p: Place, h: Array) -> String:
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""
 	if h[0] not in G.owned: # not in the sheriff's cell, or anywhere else that's kept shut
-	if not is_same(_through[0], p.things) or _through[1] != p.things.size(): # there are hundreds of them in town
-		_through := [p.things, p.things.size(), p.things.keys().filter(func(k: String) -> bool: return not p.things[k].has("kind"))]
-	var all: Array = _through[2].duplicate()
-	var good: Array = all.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+		var out := func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
 		if good.any(out): good = good.filter(out)
 		if all.any(out): all = all.filter(out)
 	good.sort()
