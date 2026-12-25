@@ -26,3 +26,8 @@
 **Small games of their own** (`game/extras/fairgames.gd`, `game/extras/homemade.gd`): shouting from the big wheel, the light that decides when to scream, walking beside the goose, going around the block (let go!), writing a review with Brad, turning the milk carton around, and pulling up the carrot on the third knock.
 
 **After the answer** (`encore`): geese, spook, pages, crunch, hoa.
+
+**More new cases**
+- reserved (`game/extras/reserved.gd`, drawn in `sketch.gd`): a booth kept since 1987 for a man everybody says they know. Nobody's met him; they all fibbed, Norb too. Then he walks in, and he looks exactly like the sketch.
+- clocks (`game/extras/town_clock.gd`): the bus isn't early. The whole town sets its clocks by somebody else, and it all starts with Norb's bedroom light, after three snoozes.
+- suggest (`game/extras/suggest.gd`): Regular Steve found the suggestion box and has been doing all of it, word for word.

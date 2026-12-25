@@ -112,6 +112,23 @@ func _ready() -> void:
 			elif m is FairGames.Scream: m._go(true); m.step(0.8)
 			elif m is FairGames.Stroll:
 				for i in 420: m.auto(); m.step(0.02)
+			elif m is Sketch.Draw:
+				for i in 5:
+					m.auto()
+					m.step(1.0)
+			elif m is Sketch.Meet:
+				for i in 3:
+					m.auto()
+					m.step(1.0)
+			elif m is TownClock.SevenOClock:
+				for i in 400:
+					if m.gone < 3:
+						m.auto()
+						m.step(0.05)
+			elif m is Suggest.Wish:
+				m.at_ = [2, 0, 0, 0]
+				m.drop()
+				m.step(1.0)
 			elif m is HomeMade.Duet: m.auto(); m.step(2.0); m.auto()
 			elif m is HomeMade.Carton:
 				m.turn(1)

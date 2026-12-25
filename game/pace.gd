@@ -9,10 +9,10 @@ class_name Pace
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
 	"golden", "birds", "gator", "concon", "knock", "book", "mlady", "ducks", "decaf", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "sniper", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "missed", "swapmeet", "airport",
-	"room6", "tuesday", "drivein", "rumble",
+	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "missed", "swapmeet", "airport",
+	"room6", "reserved", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "squeeze", "hatgnome", "hangup", "pages",
-	"forecast", "notreal", "brim", "knows", "tenderwar", "contest", "hoa", "crow", "shapes",
+	"forecast", "notreal", "brim", "clocks", "knows", "tenderwar", "contest", "hoa", "crow", "shapes",
 	"butter", "geese", "guess", "ohio", "wheel", "spook",
 	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
 ## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.

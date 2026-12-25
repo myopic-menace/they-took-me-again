@@ -202,6 +202,31 @@ const SETS := {
 		"ups": ["That's a foot. It's a perfectly normal carrot, so far.", "Two feet. It's got SHOULDERS.", "Three. It's as big as a dog now. I've started calling it \"sir\".", "Four. There's a coat hook on it. There's a COAT.", "Five. I've lost a shoe. I don't want to know where it WENT.", "It's OUT! And it's brought the DOORMAT!"],
 		"miss": ["Too soon. I pulled a leaf off. It was a nice leaf.", "There was a cough from under the lawn. It was a very POLITE cough.", "I said three. She said three. My ARMS said two."],
 		"late": "That was three. I was listening to it. I forgot I was IN it."},
+	"reserved": {"kind": "sketch", "title": "POLICE SKETCH", "name": "MR. POTTLE", "ask": "It's a real pencil. It's EVIDENCE grade. Let's see him, then.", "each": 0.12,
+		"rows": [["DOT, AND MRS. HENDERSHOT", "\"Long face.\" \"Round face.\"", ["A long face", "A round face", "Long, and THEN round"], 2, "They can't both be right. ...Unless they ARE. He's shaped like a light bulb."],
+			["DOT", "\"One eyebrow.\" \"Over which eye?\" \"Both.\"", ["One, all the way across", "One, on the left", "Two, very close friends"], 0, "That isn't an eyebrow. That's a SHELF."],
+			["SHERIFF BUCKLEY", "\"He looks right at you, and he looks right at the pie.\"", ["Both at the pie", "One each", "He's enjoying it"], 1, "So one's on ME. And one's on dessert. That's a man who's been burgled."],
+			["MRS. HENDERSHOT", "\"Red. Very long. It looked ironed.\"", ["Red, and bouncy", "Red, and FLAT", "Long, gray and wise"], 1, "I've ironed a beard. You've got to use the WOOL setting."],
+			["WANDA, ON THE PHONE", "\"There was a lot of quacking on the line.\"", ["A duck", "A horn", "A briefcase"], 0, "He takes it WITH him. He took it to the phone. In 1987."]],
+		"no": ["No. That's not what they said. I've got it written on my HAND.", "I rubbed it out. He looks relieved.", "That'd be a normal person. We're way past THAT."]},
+	"pottle": {"kind": "meet", "title": "TABLE FOR ONE", "ask": "There's a man in the door. I've still got the sketch. I'm going to hold it UP.",
+		"checks": [["FACE", "Long. And then round. He had to turn sideways for one of them."], ["EYEBROW", "One. It came in a bit before he did."], ["EYES", "One's on me. One's on the PIE."], ["BEARD", "It's red. It's IRONED. There's a CREASE."], ["DUCK", "..."]]},
+	"clockchain": {"kind": "order", "title": "WHO WINDS WHO?", "ask": "Everybody sets their clock by somebody else. So who goes FIRST?",
+		"cards": ["Somebody's light goes on.", "Mrs. Hendershot sets her clock, and waters the gnomes.", "The gnomes are wet, so Dale goes for pie.", "Dale's having pie, so Wanda flips the sign.", "The sign's flipped, so Dot sets her clock."],
+		"tight": {2: "He's never once wondered why he gets hungry when he sees a wet GNOME.", 4: "And Dot sells the watches. She sets them all by HERS."},
+		"last": "There isn't a clock in this town that's ever met another clock. They've only heard STORIES."},
+	"clocks": {"kind": "morning", "title": "SEVEN O'CLOCK, MORE OR LESS", "ask": "Three snoozes, and then the light. Not two. Not four. I've got a TOWN to think of.",
+		"early": "It hasn't rung yet. You can't snooze a thing that hasn't HAPPENED.", "slow": "I nearly woke UP. That would've been a disaster.",
+		"dreams": ["One. I've been doing this for TWENTY FIVE years. I didn't know it was a job.", "Two. I can feel them out there. All looking at my WINDOW.", "Three. Next time it rings, it's the light. This is the big one."],
+		"town": [["Mrs. Hendershot", "\"Seven o'clock!\" She's got the hose out.", "She's got one hand on the clock."], ["Sheriff Buckley", "Wet gnomes. Pie time.", "He's looking at a dry gnome."], ["Wanda", "\"Morning, Dale!\" The sign's gone over.", "She's holding a plate up. Just holding it."],
+			["Dot", "Ding. The Gulp 'n' Go's open.", "She's got one foot in the door."], ["Ms. Quill", "The library's unlocked. Quietly.", "She's got the key in the lock."]],
+		"last": "I turned a lamp on, and the whole town STARTED."},
+	"suggest": {"kind": "wish", "title": "ONE TENDER. THAT'S ALL.", "start": "I WOULD LIKE...", "ask": "He does exactly what it SAYS. So I've got to say exactly what I MEAN. I've never done that before.",
+		"slots": [[["A TENDER", "It's a boat. It's a small boat, for helping a big boat. It's called a TENDER. It's on the LAWN.", "boat"], ["SOME TENDERS", "I can't open the front door. I can't SEE the front door. How many did he think was SOME?", "heap"], ["ONE CHICKEN TENDER", "", ""]],
+			[["WARM", "It's warm. It's warm because she's still WEARING it. Her name's Petunia. I've got to walk her home.", "hen"], ["HOT", "It's on fire. It was on fire when it got here. It's very PUNCTUAL.", "fire"], ["COOKED, AND WARM", "", ""]],
+			[["DELIVERED", "It's been delivered. I didn't say who TO. The mayor's got it. He looks thrilled.", "mayor"], ["BROUGHT TO ME", "It was three in the morning. It was an inch from my nose. Somebody was HOLDING it. We both screamed.", "dark"], ["LEFT ON MY DOORMAT", "", ""]],
+			[["SOON", "There's a card. 2131. I guess that's soon, if you've come from far ENOUGH.", "card"], ["EVERY NIGHT", "EVERY night. He's gone back and done the ones before I ASKED.", "stack"], ["TONIGHT. JUST THE ONCE", "", ""]]],
+		"last": "One. Chicken. Cooked. Warm. On the mat. Once. It took me longer than my taxes, and it's BEAUTIFUL."},
 }
 
 
@@ -218,6 +243,10 @@ static func play(which: String) -> Mini:
 		"duet": return HomeMade.Duet.new(o)
 		"carton": return HomeMade.Carton.new(o)
 		"pull": return HomeMade.Pull.new(o)
+		"sketch": return Sketch.Draw.new(o)
+		"meet": return Sketch.Meet.new(o)
+		"morning": return TownClock.SevenOClock.new(o)
+		"wish": return Suggest.Wish.new(o)
 		"loop": return FairGames.Loop.new(o)
 		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
