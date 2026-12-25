@@ -79,7 +79,7 @@ jobs:
         if: matrix.part == 2
         run: |
           HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/ears.tscn 2>&1 | tee ears.log
-          grep -q "EARS PASSED" ears.log && ! grep -q "SCRIPT ERROR" ears.log
+          grep -q "^EARS$" ears.log && ! grep -q "SCRIPT ERROR" ears.log
       - name: It doesn't rain all the time
         if: matrix.part == 2
         run: |
