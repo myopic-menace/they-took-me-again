@@ -155,9 +155,11 @@ static func hello(s: Story, who: String) -> bool:
 		if not box().has("asked"):
 			await s._case_talk([[GLOOB, "Ah! The expert! I've had LETTERS. About my plaques."], ["Norb", "What do they say?"], [GLOOB, "\"Are you SURE?\" Mostly."], [GLOOB, "Would you look them over? All six cases. Just put down what you think people ought to know."], ["Norb", "The TRUTH?"], [GLOOB, "...If you've got nothing better."]])
 			box()["asked"] = true
+			s.parted = true
 			return true
 		if done() == 6 and not box().has("human"):
 			await _human(s)
+			s.parted = true
 			return true
 		var n := int(box().get("prof", 0))
 		box()["prof"] = n + 1

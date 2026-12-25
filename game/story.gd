@@ -982,7 +982,7 @@ func _rummage(id: String) -> void:
 	G.save()
 
 
-func _new_hat(k: String) -> void:
+func _new_hat(k: String, searched := false) -> void:
 	var h := Loot.words(k)
 	if k not in G.owned: G.owned.append(k)
 	Sound.play("win")
@@ -992,7 +992,7 @@ func _new_hat(k: String) -> void:
 	if Loot.hats_found() == Loot.HATS.size():
 		await g.talk([["Norb", "That's all of them. That's every hat there IS."], ["Norb", "I've got one head. I've made some mistakes."]])
 	else:
-		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."]))
+		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."] if searched else ["I EARNED that. With my HEAD.", "It fits. Hats always fit me. It's my one gift.", "It's OFFICIAL. It's on my head.", "I'm going to need more HOOKS."]))
 
 
 func usable(id: String) -> bool:
@@ -1545,8 +1545,14 @@ const CHATS := {
 }
 
 
+## Set by whoever's just said something he should walk away from: no menu after it.
+var parted := false
+
+
 func _chat(who: String) -> void:
+	parted = false
 	await _hello(who)
+	if parted: return
 	var more: Array = Extras.chat(self, who) if cases_open() and G.place != "dream" else []
 	if more.is_empty() or not g.place.folk.has(who): return
 	g.lock()
@@ -1670,7 +1676,7 @@ func _computer(extra := {}) -> String:
 			await _won_online(did.substr(5))
 		elif did.begins_with("hat:"):
 			where = m.where
-			await _new_hat(did.substr(4))
+			await _new_hat(did.substr(4), true)
 		else:
 			break
 	g.norb.pose = "stand"

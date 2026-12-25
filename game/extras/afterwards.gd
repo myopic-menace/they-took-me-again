@@ -162,6 +162,7 @@ static func recall(s: Story, who: String) -> bool:
 	if box()[w] < 3: return false # he's got to have forgotten it himself
 	box()["r_%s_%s" % [q[2], who]] = true
 	await s._case_talk(q[3][_picked(q[2])])
+	s.parted = true
 	return true
 
 
