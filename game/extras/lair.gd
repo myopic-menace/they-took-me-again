@@ -74,7 +74,7 @@ const THINGS := [
 	["granddad", "Grandfather clock", "floor", -5, 2, 1, 3, 1, "It strikes thirteen. Everybody else's clock is just too scared to SAY it."],
 	["witness", "Tank, with somebody in it", "floor", -5, 0, 3, 3, 0, "His name's Witness. He's behind the castle. He'll come out when he's ready to TALK."],
 	["wail", "Theremin", "floor", -5, 3, 0, 4, 0, "You play it by not touching it. It's the only instrument that lets you keep your DISTANCE."],
-	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've got to sit down. I'm SITTING down."],
+	["grail", "The Grail", "wall", -4, 8, 0, 1, 0, "Captain Vex, number one. The first printing. I've turned the light down. He's seen enough LIGHT."],
 ]
 ## The ones he pays for with his own money (extras/paint.gd has what they look like, and what they do)
 const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, "tank": 40, "swing": 55, "chandelier": 50, "goodrug": 30, "foosball": 45, "bust": 60, "fog": 25, "cooler": 20, "pinball": 100}

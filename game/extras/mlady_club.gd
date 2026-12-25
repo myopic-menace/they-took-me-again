@@ -24,7 +24,7 @@ const MORE := {
 			[["Norb", "I don't try to go to sleep. I try to stay UP. It's got a hundred percent failure rate."], ["Philippa", "...Say that again. Slower."]]],
 		[[["Philippa", "We won."], ["Norb", "You WON?"], ["Philippa", "I tried to stay up. Like you said. I watched the whole of the opening speech."]],
 			[[0, "I was gone by \"distinguished guests\"."], [0, "Six hours. They had to carry me off with the trophy."], [2, "Do you want to see it? It's a small gold bed."], [1, "There's a tiny me in it."], [0, "The boy from Dunmore shook my hand. He was asleep."], [2, "Would you come and talk to the team?"], [0, "They just need somebody to talk. About anything. For a long time."], [1, "You'd be so good."]],
-			[["Norb", "I've got nine hours on STEEL."], ["Philippa", "Oh, they'll be gone in minutes."], ["Norb", "Nobody's ever WANTED the steel."]]]],
+			[["Norb", "I've got nine hours on STEEL."], ["Philippa", "Oh, they'll be gone in minutes."], ["Norb", "She said \"minutes\". That's not even the WARM UP."]]]],
 	"Ozzie": [
 		[[["Ozzie", "I laughed at one."], ["Norb", "At a FUNERAL?"], ["Ozzie", "Tuesday. They've put me on a warning."]],
 			[[0, "It was a lovely man. He'd had himself buried in a canoe."], [0, "And it wouldn't go in. They'd measured him. They hadn't measured the canoe."], [2, "You'd have laughed, wouldn't you?"], [1, "Oh, dear."], [0, "It just came out. Honk. In front of the minister."], [2, "What do you do, when it's coming and you can't stop it?"], [0, "Twenty six years of crying. I didn't know I had one of those in me."], [1, "Honk."]],
@@ -48,7 +48,7 @@ const TABLE := [
 	["Joyce", "Where are you, on it?"],
 	["Norb", "I'm the X. By the exit."],
 	["Joyce", "Shove up, Bernard. He's coming in the middle."]]
-const TALKS := [[0, "So the canoe's half in, and the minister looks at ME.", "Ozzie"], [2, "Norbert, settle this. Is an elevator a ROOM?", "Joyce"], [0, "He's a very good bulb. I've got a photo. Pass it around.", "Bernard"], [1, "Zz.", "Philippa"], [2, "Who had the soup? Nobody had the soup?", "Ozzie"], [0, "Nineteen years, and nobody's ever asked to see the shaft.", "Joyce"], [1, "...That's a lovely photo of a bulb.", "Bernard"], [2, "Same time next week, then? All of us?", "Joyce"], [0, "I was asleep for that. Start again from the canoe.", "Philippa"]]
+const TALKS := [[0, "So the canoe's half in, and the minister looks at ME.", "Ozzie"], [2, "Norbert, settle this. Is an elevator a ROOM?", "Joyce"], [0, "He's a very good bulb. I've got a photo. Pass it around.", "Bernard"], [1, "Zz.", "Philippa"], [2, "Who had the soup? Nobody had the soup?", "Ozzie"], [0, "Nineteen years I've offered to show people the shaft. They look at their watches.", "Joyce"], [1, "...That's a lovely photo of a bulb.", "Bernard"], [2, "Same time next week, then? All of us?", "Joyce"], [0, "I was asleep for that. Start again from the canoe.", "Philippa"]]
 const AFTER := [
 	["Ozzie", "I'm welling up. It isn't the mustard."],
 	["Bernard", "I haven't talked this much since the fog."],

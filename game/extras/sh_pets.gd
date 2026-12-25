@@ -21,7 +21,7 @@ const TALK := [
 	[["Norb", "Do they know what we're saying?"], ["Marlow", "They know the word \"dinner\". The rest is just weather."], ["Norb", "That's how I get through FAMILY EVENTS."]],
 	[["Marlow", "The tortoise is sixty. He's had four owners. He's outlived two of them."], ["Norb", "What does he say about it?"], ["Marlow", "Nothing yet."]],
 	[["Norb", "I've got a cat at home. Well. He's got me."], ["Marlow", "What's he like?"], ["Norb", "He sits on the evidence."], ["Marlow", "All of it?"], ["Norb", "He knows which bits MATTER."]],
-	[["Marlow", "A little girl came in every day for a month to see one rabbit. Didn't say a word."], ["Norb", "And then?"], ["Marlow", "Her dad came in. He said, \"I hear there's a rabbit.\" It was all packed. It had been packed since the first Monday."], ["Norb", "...There's something in my EYE."]]]
+	[["Marlow", "A little girl came in every day for a month to see one rabbit. Didn't say a word."], ["Norb", "And then?"], ["Marlow", "Her dad came in. He said, \"I hear there's a rabbit.\" It was all packed. It had been packed since the first Monday."], ["Norb", "...Did she say something THEN?"], ["Marlow", "She said, \"He hops to the left.\" He does, too."]]]
 ## [id, what it is, the names on offer, who takes it home. %s is the name]
 const PETS := [
 	["ham", "It's a hamster. He's got one cheek full, and he's not saying what's in it.", ["Agent Cheeks", "Kevin", "The Accountant"], "\"%s\" went home with a dentist. He says they've got a lot to talk about."],

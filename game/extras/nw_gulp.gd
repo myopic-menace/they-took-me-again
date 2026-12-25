@@ -29,7 +29,7 @@ const POOL := [
 	["Ms. Quill", "The power's out at home. I'm on chapter eleven, Mr. Plunkett. Something with a FLAME.", "candle", "Quiet, warm, and it doesn't talk. You could learn from it."],
 	["Bev", "I'm in the wrong state, hon. I've been in it since Tuesday.", "map", "Oh, Ohio's just the one I was IN. That's funny."],
 	["Night driver", "I need my hands. So, something I can eat with my KNEE. Long. Warm.", "dog", "That's the right shape. For a knee."],
-	["Mom", "Norbert? Is that YOU? ...I just came for something to put on your cereal, sweetie.", "milk", "Look at you, behind a counter. I'm not crying. It's the TUBES."],
+	["Mom", "Norbert? Is that YOU? ...I just came for something to put on your cereal, sweetie.", "milk", "Look at you, behind a counter. You've got a little pen."],
 	["Gary", "MY FLASHLIGHT WENT OUT AT FOUR. I DID THE SIX O'CLOCK ROUND BY FEEL.", "battery", "GOOD. IT'S GOOD. NOW I CAN SEE WHAT I TOUCHED."],
 	["Kiran", "Dude. I've got a tongue. I want it to be a different COLOR.", "slush", "Is it blue? It FEELS blue."],
 	["A Schoolboy", "Hello. I'm nine again. I've got a geography TEST. In the morning. At my school.", "map", "Thank you, mister. I'm going to pass \"where\"."],
@@ -50,7 +50,7 @@ var queue: Array = QUEUE
 
 
 func began() -> void:
-	await say([["Norb", "\"BE NICE. FIND OUT WHAT THEY WANT. PUT IT ON THE COUNTER.\""], ["Norb", "That's not a job. That's how you'd describe a CAT."]] if not again else [["Norb", "Night shift at the Gulp. The nod's coming back to me. You nod like THIS."]])
+	await say([["Norb", "\"BE NICE. FIND OUT WHAT THEY WANT. PUT IT ON THE COUNTER.\""], ["Norb", "You've just described a CAT."]] if not again else [["Norb", "Night shift at the Gulp. The nod's coming back to me. You nod like THIS."]])
 	if again:
 		queue = POOL.duplicate()
 		queue.shuffle()

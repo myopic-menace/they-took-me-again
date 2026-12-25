@@ -337,7 +337,7 @@ func steps() -> Array:
 			g.loose()
 			await g.play(Mini.Timing.new({"title": "ONE BUTTON", "yes": "THERE.", "no": "SORRY, LOVE.", "rounds": [["Through the first hole. Talk about the weather.", 0.24, 0.8], ["And back. Don't mention the gun.", 0.2, 1.0], ["Bite the thread. Pat him on the chest.", 0.16, 1.15]]}))
 			g.lock()
-			await say("Guard", "Nobody's ever done that. They just give you a new uniform. And then a new guard.")
+			await say("Guard", "You SEWED it. They just give you a new uniform. And then a new guard.")
 			await say("Barb", "What's your name?")
 			await say("Guard", "...It's just \"Guard\".")
 			await say("Barb", "Well, you eat that while it's hot, Guard. And put a coaster down.")

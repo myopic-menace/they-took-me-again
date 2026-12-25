@@ -17,7 +17,7 @@ const FACTS := ["The first parade had one float. It was a man who'd been told to
 ## What they say about it later. %s is the thing.
 const SAID := {
 	"goose": [["You got it back for me. From a GOOSE. I've been telling everybody.", "It's got a bite out of it now, %s. I wouldn't change it.", "I still can't get over it. You went after that goose like it owed you MONEY."], ["That goose has still got %s. I saw it. It's taken to it.", "You had a good view of that goose, didn't you. Going the other WAY."]],
-	"roll": [["You stood in front of it. On PURPOSE. Nobody's ever done that for me.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
+	"roll": [["You stood in front of it. On PURPOSE. People mostly stand behind ME.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
 	"paper": [["I counted them twice. You only bent the ones that needed it.", "I've put a brick on them now. I've put your name on the brick.", "You ran about after %s like a kitten, dear. It was lovely."], ["I found one in a tree. I've left it. It looks happy.", "They're still turning up, %s. There was one in my soup."]],
 }
 const SEEN := ["I saw you, with %s. The whole STREET saw you with %s.", "That was you, wasn't it. With %s. I said to myself, there goes somebody.", "Word gets around, you know. It's got as far as me. %s, eh?"]
@@ -190,7 +190,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if on: ev.with += dt
 			if ev.say <= 0.0 and on:
 				ev.say = 4.6
-				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've never felt so INCLUDED.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
+				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's FOR. I've signed for it. I signed TWICE.", "Wave. You've got to WAVE. Nobody's there. Wave ANYWAY.", "I can hear a tuba. There isn't a tuba. I'm the TUBA."]))
 			if ev.with > MARCH:
 				box()["parade"] = num("parade") + 1
 				var n := num("parade")

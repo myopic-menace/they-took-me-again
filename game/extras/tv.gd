@@ -37,7 +37,7 @@ func toured() -> int:
 
 func _trucks() -> void:
 	if g.place.things.has("tv_truck"): return
-	g.place.put("tv_truck", 97.0, 39.4, 90, {}, Places.u("tv_truck", "The truck", "\"WHAT ARE THEY HIDING? WITH REX VERITY.\" His face is nine feet tall. I've never been so close to his PORES."))
+	g.place.put("tv_truck", 97.0, 39.4, 90, {}, Places.u("tv_truck", "The truck", "\"WHAT ARE THEY HIDING? WITH REX VERITY.\" His face is nine feet tall. One of his eyebrows is wider than my BED."))
 	g.place._mark_paths()
 
 

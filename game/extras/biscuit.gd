@@ -55,7 +55,7 @@ const SAYS := {
 		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's ASKING?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
 		[["Census Man", "I count the doors going up, and I count them coming back. It's never the same."], ["Norb", "How far out?"], ["Census Man", "One. It's always ONE."], ["Norb", "I've got a chair by a radio. You should come and sit in it."]],
 		[["Norb", "Have you tried counting the houses?"], ["Census Man", "I'm not in Houses. Houses is Linda."]],
-		[["Census Man", "I've found it. It was me. I kept counting the door I'd come out of."], ["Norb", "That's how they GET you."], ["Census Man", "I've got to do the whole county again."]],
+		[["Census Man", "I've found it. It was me. I kept counting the door I'd come out of."], ["Norb", "So there's one LESS of you. That's GOOD news."], ["Census Man", "I've got to do the whole county again."]],
 		[["Census Man", "Four hundred and six. Don't talk to me. Four hundred and seven."]]],
 	"Biscuit Street Emmett": [
 		[["Biscuit Street Emmett", "Welcome to Biscuit Street. Best street in town."], ["Norb", "What's wrong with the others?"], ["Biscuit Street Emmett", "They're not THIS one."]],

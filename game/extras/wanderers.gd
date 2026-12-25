@@ -70,7 +70,7 @@ const TALES := {
 			[["Roz", "We've got one. It's the name, but it's on fire."], ["Norb", "On PURPOSE?"], ["Roz", "It is now."]]]},
 		{"hi": [["Roz", "%s are in trouble. The drummer wants to go slower. The singer wants to go home."]],
 			"ask": ["Go SLOWER", "Go HOME"], "say": [
-			[["Roz", "How slow?"], ["Norb", "Till they've got time to THINK about it."], ["Roz", "...Nobody's ever told us to go slow."]],
+			[["Roz", "How slow?"], ["Norb", "Till they've got time to THINK about it."], ["Roz", "...Slow. Huh. We've got a guy who can do slow. We've been trying to FIRE him."]],
 			[["Roz", "Like, quit?"], ["Norb", "No. Play it at HOME. In the basement. It's the best venue in the WORLD."], ["Roz", "...Her mom does sandwiches."]]]},
 		{"was": [[["Roz", "The song's forty minutes long now. There's a man who comes and KNITS to it."]], [["Roz", "We do every Friday in her basement now. There's a list to get in. It's her mom's list."]]], "hi": [["Roz", "And we wrote one about you."], ["Norb", "What's it CALLED?"], ["Roz", "\"Man In A Hat (He Explained It To Me)\"."], ["Norb", "How does it GO?"], ["Roz", "It starts. And then it keeps starting."], ["Norb", "...That's my whole LIFE."]]}],
 		"after": [[["Roz", "%s are number nine in the county."], ["Norb", "How many ARE there?"], ["Roz", "Nine."]], [["Roz", "We've got a T-shirt now. You have to share it."]], [["Roz", "Somebody asked for the hat song. Somebody who ISN'T her mom."]]]},
@@ -85,7 +85,7 @@ const TALES := {
 			[["Maxine", "I'll put that down as a yes."], ["Norb", "That's HOW they get you."]]]},
 		{"hi": [["Maxine", "Last one. \"Who's asking?\""], ["Norb", "YOU are."], ["Maxine", "No, that's the question. I don't know, either. They come in an envelope."], ["Norb", "They ALWAYS come in an envelope."]],
 			"ask": ["Follow the ENVELOPE", "Who reads the ANSWERS?"], "say": [
-			[["Maxine", "I did. It's from me. I mailed it in 2019, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
+			[["Maxine", "I did. It's from me. I mailed it in 2015, and then I moved."], ["Norb", "You've been surveying for YOURSELF?"], ["Maxine", "I wanted to know what people thought."]],
 			[["Maxine", "Nobody. They go in a room."], ["Norb", "Whose ROOM, Maxine?"], ["Maxine", "...It's my room."]]]},
 		{"hi": [["Maxine", "The results are in. Nine hundred people. I've worked out the most ordinary man in the county."], ["Norb", "Poor guy."], ["Maxine", "It's you."]],
 			"ask": ["Count it AGAIN", "...In EVERY way?"], "say": [
@@ -297,7 +297,7 @@ func beryl() -> void:
 		if pins().size() >= PINS.size() and "wa_pins" not in G.owned:
 			G.owned.append("wa_pins")
 			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the wardrobe.", UI.GREEN)
-			await talk([["Beryl", "That's the lot. Nobody's ever got the lot."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
+			await talk([["Beryl", "That's all of us. We'll have to start telling the truth now, and none of us are any good at it."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
 		else: s.g.ui.toast("A pin: %d of %d" % [pins().size(), PINS.size()], "Beryl's got one for every weekend there is.", UI.GREEN)
 	else: await talk([["Beryl", "Ooh. No, dear. Everybody thinks that one."], ["Norb", "I've got it in a BOOK."], ["Beryl", "Try me next time."]])
 	G.save()

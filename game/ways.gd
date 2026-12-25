@@ -83,7 +83,7 @@ const HOW := {
 		[["Norb", "2:10 AM. Fridge hums. 2:11 AM. Fridge stops. 2:12 AM. I miss it."], ["@", "What's that got to do with me?"], ["Norb", "2:13 AM. YOU walk past. In one slipper."], ["@", "You're up at 2:13?"], ["Norb", "SOMEBODY has to be. Why one SLIPPER?"], ["@", "I'd rather talk about the case. What's your answer?"]],
 		[["Norb", "I've guarded one house for eleven years. Do you know how many break-ins we've had?"], ["@", "None?"], ["Norb", "One. It was me. I'd forgotten my key. I caught me in four minutes."], ["@", "What did you do?"], ["Norb", "I let me off with a WARNING. I'm firm, but I'm fair."], ["@", "...I'd like the fair one, please. What do you think happened?"]]]],
 	"Gifted Child (retired)": ["Show them the certificate", [
-		[["Norb", "Are you familiar with THIS?"], ["@", "\"MOST PROMISING. GRADE TWO.\" Norbert, this is laminated."], ["Norb", "They said I could be ANYTHING."], ["@", "And?"], ["Norb", "I'm still DECIDING. In the meantime, I solve these."], ["@", "...I've got something in my eye. Go on. Be promising."]],
+		[["Norb", "Are you familiar with THIS?"], ["@", "\"MOST PROMISING. GRADE TWO.\" Norbert, this is laminated."], ["Norb", "They said I could be ANYTHING."], ["@", "And?"], ["Norb", "I'm still DECIDING. In the meantime, I solve these."], ["@", "...Mine said \"NEAT HANDWRITING\". Go on. Be promising."]],
 		[["Norb", "I read at a ninth grade level."], ["@", "You're thirty four."], ["Norb", "I read at it FIRST."], ["@", "Did you get a sticker?"], ["Norb", "It was a STAR. I've still got the star. Would you like to see what it was for?"], ["@", "Was it for finishing your sentences? Finish this one."]]]],
 	# what he's got good at by doing it: from level three
 	"explain": ["Use the short version", [

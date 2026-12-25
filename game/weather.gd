@@ -14,12 +14,12 @@ const SAID := {
 	"rain": [["Norb", "NOT the hat. Not the HAT. Where's my bread bag?"], ["Norb", "It's raining. On the one day I go outside. That's not weather. That's PERSONAL."], ["Norb", "Bag's on. Hat's dry. Everything else can fend for ITSELF."], ["Norb", "The government can't do rain. It's too organized."], ["Norb", "I'm waterproof from the chin up. That's the part that MATTERS."]],
 	"storm": [["Norb", "That wasn't thunder. That was somebody moving a very big FILING CABINET."], ["Norb", "I'm the tallest thing out here. I've never been the tallest thing ANYWHERE."], ["Norb", "One Mississippi. Two Mississippi. ...I've lost count. It's CLOSE."], ["Norb", "The sky's taking photos of me. With the FLASH on."]],
 	"fog": [["Norb", "Fog. It came in low and it didn't knock. I RESPECT that."], ["Norb", "I can't see a thing. That means they can't see ME. We're EVEN."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town OUT."]],
-	"snow": [["Norb", "It's SNOWING. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding DOCUMENTS."], ["Norb", "I've caught one on my tongue. It tasted of the SKY."], ["Norb", "It's coming down sideways. That's not falling. That's ARRIVING."]],
+	"snow": [["Norb", "It's SNOWING. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding DOCUMENTS."], ["Norb", "I've caught one on my tongue. It tasted of the SKY."], ["Norb", "It's coming down sideways. It's found the side DOOR."]],
 	"nuggets": [["Norb", "It's raining NUGGETS. Nobody panic. Nobody else LOOK UP."], ["Norb", "It's HAPPENING again. I've washed my hands for this."], ["Norb", "I've PRAYED for this. I didn't know who to. I just left it open."]],
 }
 ## And when it stops.
 const OVER := {
-	"nuggets": [["Norb", "Batterby's does deliveries by AIR now. Somebody left the door open. I'm not going to tell them."], ["Norb", "It's over. I'm not crying. It's PEPPER."]],
+	"nuggets": [["Norb", "Batterby's does deliveries by AIR now. Somebody left the door open. I'm not going to tell them."], ["Norb", "It's over. There's pepper in my hat. I'm leaving it in there."]],
 	"rain": [["Norb", "It's stopped. The bag comes off. The bag goes in the POCKET."]],
 }
 ## Something in the fog, and what it was.

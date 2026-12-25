@@ -208,7 +208,7 @@ class Cones:
 		var g := s.g
 		var n := mini(Eats.num("ic_had"), 10)
 		if n < 10:
-			var i := await Eats.pick(g, ["Flo", ["What would you like to try, sweetheart?", "Another one? Of course.", "And another! You're thorough.", "I'll just get you a clean spoon.", "You could HAVE one, you know. In a cone.", "There's nobody behind you. Take your time.", "Seven. I'm not counting. It's seven.", "My wrist's going, sweetheart.", "Nobody's ever got this far.", "It's the last one. I'm nervous."][n]], ["Try the %s" % FLAVORS[n][0].to_lower() if n < 9 else "Try the blue"], "(That's enough, for one man)")
+			var i := await Eats.pick(g, ["Flo", ["What would you like to try, sweetheart?", "Another one? Of course.", "And another! You're thorough.", "I'll just get you a clean spoon.", "You could HAVE one, you know. In a cone.", "There's nobody behind you. Take your time.", "Seven. I'm not counting. It's seven.", "My wrist's going, sweetheart.", "The sign says \"two tastes each\". It's a small sign. I'm not saying anything.", "It's the last one. I'm nervous."][n]], ["Try the %s" % FLAVORS[n][0].to_lower() if n < 9 else "Try the blue"], "(That's enough, for one man)")
 			if i < 0: return
 			Eats.add("ic_had")
 			Eats.had(g, FLAVORS[n][1])
