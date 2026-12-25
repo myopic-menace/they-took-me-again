@@ -939,7 +939,7 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
-	g.bark(q.look if q.look != "" else Glances.of(id))
+	g.bark(FirstGames.twice(id, q.look) if q.look != "" else Glances.of(id))
 	if q.look != "" and not G.looked.has(id):
 		G.looked[id] = true
 
@@ -1541,6 +1541,7 @@ func _chat(who: String) -> void:
 func _hello(who: String) -> void:
 	if await Extras.hello(self, who): return
 	var wx := g.weather.small_talk(who)
+	if wx.is_empty() and G.hero == "Norb": wx = FirstGames.word(self, who)
 	if wx.is_empty() and G.hero == "Norb": wx = Gossip.next(who)
 	if who == "Sheriff Buckley" and Petty.ready() and cases_open() and not G.petty.has("solved") and not G.did("petty_told"):
 		G.flags["petty_told"] = true
@@ -2153,7 +2154,7 @@ func _two() -> Array:
 					await g.talk([["Norb", "FEET. Lots of feet. Some of them are on the CEILING."], ["Norb", "There's no locker. There's no table. ...There's an empty CORNER. Arms out, Norbert. Be a THING."]])
 					var up := await g.play(FirstGames.play("rack"))
 					G.looked["rack"] = true
-					await g.talk([["Norb", "They've gone. I've got three coats, a scarf and somebody's LUNCH."], ["Norb", "I've never been so useful in my LIFE." if up > 0.7 else "They want to have me BOLTED DOWN."], ["Norb", "...\"She called again.\" WHO called again?"]])
+					await g.talk([["Norb", "They've gone. I've got three coats, a scarf and somebody's LUNCH."], ["Norb", "I've never been so useful in my LIFE." if up > 0.7 else "They want to have me BOLTED DOWN."], ["Norb", "And one of them told me his whole NIGHT. He leaves the pad switched on. The transit pad! He told a COAT RACK!"], ["Norb", "\"She likes him home by breakfast.\" WHO does? How high up does this GO?"]])
 				g.lock()
 				await say("Norb", "The staff fridge. Yogurt. Not yogurt. Something with a name tag. And...")
 				await say("Norb", "...Tupperware. With masking tape. In Mom's handwriting. \"B. PLUNKETT\".")
@@ -2175,6 +2176,7 @@ func _two() -> Array:
 		"on": {"shippad": func() -> void:
 			g.lock()
 			g.norb.position = Vector3(26, 0.1, 30)
+			if G.looked.has("rack"): await say("Norb", "The light's on. He really does leave it on. ...Nobody lies to a rack.")
 			await say("Norb", "One teleporter. Two buttons: \"HOME\" and \"COW\". Easy.")
 			await say("Norb", "...I pressed cow, didn't I.")
 			g.hush()
@@ -2640,6 +2642,19 @@ func _four() -> Array:
 	]
 
 
+## He's nearly lost her. She's noticed, which is more than he has.
+func _lost_her(p: Person, mine: String) -> void:
+	p.set_meta("waits", true)
+	g.bark("Where'd she go? I've LOST her. I looked at ONE hedge!")
+	await g.wait(2.2)
+	if not is_instance_valid(p) or now.id != mine: return
+	g.ui.bark(p, "My, what a lovely FIRE HYDRANT! I could look at it all night!", Color("ff9ab8"), 3.0)
+	await g.wait(2.8)
+	if not is_instance_valid(p): return
+	p.remove_meta("waits")
+	if now.id == mine and g.busy == 0: g.bark("She's stopped. She's lost ME. Professionals can't STAND that.")
+
+
 ## She's left it on a gatepost, where anybody could find it.
 func _dead_drop() -> void:
 	if G.looked.has("tail_cookie"):
@@ -2676,7 +2691,15 @@ func _mom_walk() -> void:
 						continue
 					# she slows down if he falls too far behind, but not if he's gone on ahead: that way she'd never get there
 					var ahead := g.norb.position.distance_to(stops[-1]) < p.position.distance_to(stops[-1])
-					var pace := 2.3 if ahead or p.position.distance_to(g.norb.position) < 17.0 else 0.0
+					var off := p.position.distance_to(g.norb.position)
+					var quick := i == 5 and not G.looked.has("tail_lost") # round the corner, she gets on a bit
+					var pace := 2.3 if ahead or off < 17.0 else 0.0
+					if quick and not ahead: pace = 4.2 if off < 12.0 else 0.0
+					if p.has_meta("waits"): pace = 0.0
+					elif pace == 0.0 and not ahead and not g.robot and not G.looked.has("tail_lost"):
+						G.looked["tail_lost"] = 1
+						p.speed = 0.0
+						_lost_her(p, mine)
 					if g.robot: pace = 9.0
 					q.wait = 0.2
 					var d := w - p.position

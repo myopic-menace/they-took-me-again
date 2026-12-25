@@ -689,17 +689,40 @@ func _go(b: Dictionary, to: Vector3, pace: float, dt: float) -> void:
 	n.rotation = Vector3(0, lerp_angle(n.rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 12.0)), sin(b.v) * 0.12 if b.kind in ["goose", "duck", "chicken"] else 0.0)
 
 
+const GOOSE_LOOKS := ["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING.", "He's got his neck down. That's the BUSINESS end.", "I'm only passing, sir. It's a public POND.", "Same goose. Same LOOK."]
+const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's gone. I'll wait until my knees have heard.", "And STAY by your pond. If that suits you.", "I won that. On points."]
+const GOOSE_BITES := ["OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
+const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this BEFORE.", "That's a toll. That's what that is. It's a toll GOOSE."]
+const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's FOR.", "Fine! KEEP it! ...I'd like it back, please."]
+const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going round. The LONG way.", "He let me by. I think I'm on a list. The good one."]
+const TRUCE := 600 # seconds of play that two bites are good for
+
+
+## The next one of these, so that none comes round again until they've all been heard.
+func _in_turn(key: String, lines: Array) -> String:
+	var n := int(G.looked.get(key, 0))
+	G.looked[key] = n + 1
+	return lines[n % lines.size()]
+
+
 ## The goose has decided. True while it is busy with him.
 func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 	var n: Node3D = b.n
 	if g.busy > 0 or g.robot or b.fear > 0.0 or place.inside >= 0:
 		return false
+	if G.seconds < float(G.looked.get("goose_truce", 0)): # he's been bitten enough for now, and the goose knows it
+		b.erase("mad")
+		if far < 3.0 and not b.has("nod"):
+			b.nod = true
+			Sound.play("honk", -12.0, 1.2)
+			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)
+			g.bark(_in_turn("goose_peace", GOOSE_PEACE))
+		return false
 	if not b.has("mad"):
 		if far < 4.2 and not g.norb.sneaking:
 			b.mad = 7.0
 			Sound.play("honk", -4.0)
-			g.bark(["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell RUNNING."][int(G.looked.get("goose", 0)) % 3])
-			G.looked["goose"] = int(G.looked.get("goose", 0)) + 1
+			g.bark(_in_turn("goose", GOOSE_LOOKS))
 		return false
 	b.mad -= dt
 	if b.mad < 0.0 or n.position.distance_to(b.home) > 19.0:
@@ -707,7 +730,7 @@ func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 		b.fear = 15.0
 		b.to = b.home
 		b.t = 9.0
-		if far < 8.0: g.bark("That's right. Walk away. ...PLEASE walk away.")
+		if far < 8.0: g.bark(_in_turn("goose_left", GOOSE_LEAVES))
 		return true
 	if fmod(b.mad, 1.7) < dt: Sound.play("honk", -7.0, randf_range(0.9, 1.15))
 	_go(b, me, 3.7, dt)
@@ -722,6 +745,9 @@ func _goose(b: Dictionary, dt: float, me: Vector3, far: float) -> bool:
 
 
 func _pecked() -> void:
+	var bites := int(G.looked.get("goose_bites", 0)) + 1
+	G.looked["goose_bites"] = bites
+	if bites % 2 == 0: G.looked["goose_truce"] = int(G.seconds) + TRUCE
 	var it := ""
 	for k: String in G.finds:
 		if int(G.finds[k]) > 0 and Loot.FINDS.has(k) and Loot.FINDS[k][2] != "":
@@ -732,10 +758,10 @@ func _pecked() -> void:
 	G.nerve = maxf(0.0, G.nerve - 0.15)
 	if it != "":
 		G.finds[it] = int(G.finds[it]) - 1
-		g.bark("It BIT me. And it's got my SNACK." if Loot.FINDS[it][2] == "food" else "It's a MUGGING! I'm being mugged by a GOOSE!")
+		g.bark(_in_turn("goose_snack", GOOSE_SNACKS) if Loot.FINDS[it][2] == "food" else _in_turn("goose_rob", GOOSE_ROBS))
 		g.ui.toast("Goose", "It took: %s." % Loot.FINDS[it][0], Color("ff8a7a"))
 	else:
-		g.bark("OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!")
+		g.bark(_in_turn("goose_bit", GOOSE_BITES))
 	await g.wait(1.1)
 	if g.norb and g.norb.pose == "panic":
 		g.norb.pose = "stand"
