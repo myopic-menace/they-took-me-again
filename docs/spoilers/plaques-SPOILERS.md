@@ -15,3 +15,9 @@ Leans on: "Goodnight, human" (zibs.gd, escaped.gd), the pants Norb and Zib had b
 
 Fourteen answers Norb picks in chapters seven to eleven and the long episodes, brought up again by whoever he said it to (or about). One per person per answer, after everything else they've got to say and two ordinary hellos.
 Glorna's three (left turn, the window, a cone) are only said before The Human Has Escaped is solved: they're early clues to where the mothers go on Thursdays.
+
+## Where he lives (the last choice of chapter six)
+
+He picks a place with Zib, his old room, or being the ambassador, and then every chapter after it finds him in the basement. Now it says why: a few lines in the first scene after the story (`_where_he_lives()` in story.gd), a sign by the stairs (`af_lives`), and something Mom says later.
+With Zib: there was only room for the string. Upstairs: the window's too good, so he only sleeps down here. Ambassador: this is the embassy.
+What he said humans are for (chapter six's form) comes back too, from Zib.

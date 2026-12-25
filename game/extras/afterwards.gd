@@ -44,6 +44,14 @@ const DURING := [
 ## Something he picked a long way back, and who hasn't forgotten: [the case that has to be closed, who, the choice, [what they say to each of the answers; [] if it's nothing to do with them]]].
 ## Comes after everything in SAID, and a couple of ordinary hellos, so it's always been a while. DRIVE is only true while he still doesn't know where Mom goes on Thursdays.
 const RECALL := [
+	["", "Mom", "ending", [
+		[["Mom", "I took a casserole over to your apartment, hon. On Thursday. I knocked."], ["Norb", "Who ANSWERED?"], ["Mom", "Nobody. But the dish was clean when I went back for it. And there was string on it."]],
+		[["Mom", "I changed the sheets in your old room, hon."], ["Norb", "I've only been SITTING on it, Mother. By the window."], ["Mom", "I know. I like doing them."]],
+		[["Mom", "There was a call for the ambassador, hon."], ["Norb", "WHO was it? What did they WANT?"], ["Mom", "They wanted to know what time we have supper."], ["Norb", "That's CLASSIFIED."], ["Mom", "I said six."]]]],
+	["", "Zib", "purpose", [
+		[["Zib", "They've put your form up at the school, Norb. \"What are humans for? Snacks.\""], ["Norb", "What do the kids THINK?"], ["Zib", "Little Vleem brought in enough for everybody."]],
+		[["Zib", "My aunt read your form, Norb. \"What are humans for? Company.\""], ["Norb", "What did she SAY?"], ["Zib", "Nothing. She went next door. She's never BEEN next door."]],
+		[["Zib", "They never did ink your form in, Norb. \"What are humans for?\" It's still in pencil."], ["Norb", "I'm still LOOKING."], ["Zib", "That's what it SAYS."]]]],
 	["ch7", "Mrs. Hendershot", "tv_ida", [
 		[["Mrs. Hendershot", "I've had letters, dear. About my recipes."], ["Norb", "I had to tell him SOMETHING."], ["Mrs. Hendershot", "They'd all like the one for \"Brown Van, 4:10, Did Not Signal\"."]],
 		[["Mrs. Hendershot", "You told that man it was the most boring book in Ohio, dear."], ["Norb", "It was to PROTECT it."], ["Mrs. Hendershot", "I know. I was very touched. I've put it on the cover."]],
@@ -56,10 +64,10 @@ const RECALL := [
 		[["Regular Steve", "I HAVE SAID \"FINE\" ELEVEN TIMES TODAY."], ["Norb", "And WERE you?"], ["Regular Steve", "SEVEN."]],
 		[["Regular Steve", "THE MAILMAN SAID \"HOW ARE YOU\". I SAID, \"COMPARED TO WHAT?\""], ["Norb", "And what did HE say?"], ["Regular Steve", "HE SAT DOWN. WE ARE UP TO HIS CHILDHOOD."]],
 		[["Regular Steve", "I TOLD WANDA ABOUT THE KNEE."], ["Norb", "How did it GO?"], ["Regular Steve", "SHE HAS ONE TOO."]]]],
-	["ch9", "Mom", "lv_reply", [
-		[["Mom", "There's something for you, hon. It's got Nebraska on it."], ["Norb", "It's green PEN. It's from GREG."], ["Norb", "\"It WAS green.\" That's the whole letter. He's underlined it nine times."], ["Mom", "Well. He's been waiting to say it."]],
-		[["Mom", "There's something for you, hon. It's got Nebraska on it."], ["Norb", "It's from GREG. He's read part forty. He's got NOTES. There's eleven PAGES."], ["Mom", "Are they nice ones?"], ["Norb", "He thinks I'm wrong about nearly ALL of it."], ["Norb", "...It's the best letter I've ever had."]],
-		[["Mom", "There's something for you, hon. It rattles."], ["Norb", "It's from GREG. There's no letter. It's a PEN. It's a GREEN one."], ["Mom", "What does it say on it?"], ["Norb", "\"Medium.\""], ["Norb", "...He's got so much AUTHORITY, Mother."]]]],
+	["ch9", "Mom", "lv_reply", [ # the second one. The first's pinned up in the basement (live.gd)
+		[["Mom", "There's another one for you, hon. It's got Nebraska on it."], ["Norb", "It's GREG. He writes on Fridays."], ["Norb", "\"It WAS green.\" That's the whole letter. He's underlined it nine times."], ["Mom", "Well. He's had nobody to say it to."]],
+		[["Mom", "There's another one for you, hon. It's got Nebraska on it."], ["Norb", "It's GREG. He's sent me NOTES. On part forty one. There's eleven PAGES."], ["Mom", "Are they nice ones?"], ["Norb", "He thinks I'm wrong about nearly ALL of it."], ["Norb", "...It's the best letter I've ever had."]],
+		[["Mom", "There's another one for you, hon. It rattles."], ["Norb", "It's from GREG. There's no letter. It's a REFILL."], ["Mom", "What does it say on it?"], ["Norb", "\"Medium.\""], ["Norb", "...He's got so much AUTHORITY, Mother."]]]],
 	["ch10", "Wanda", "cn_wanda", [
 		[["Wanda", "I tried that cake again, sugar. All ends. I made one just for one person."], ["Norb", "How big IS it?"], ["Wanda", "It's a cookie, hon."]],
 		[["Wanda", "Your mother came in, sugar. And I gave her her own MENU."], ["Norb", "What did she HAVE?"], ["Wanda", "She's still reading it. I told her there's no rush."]],
@@ -99,6 +107,20 @@ const RECALL := [
 static func box() -> Dictionary: return Extras.box("afterwards")
 
 
+## What came of where he said he'd live. He's still in the basement for every chapter after it, so there's a sign up, and it says why.
+const LIVES := {
+	"zib": ["BRANCH\nOFFICE", "\"BRANCH OFFICE.\" The main office is over Circuit Barn. It's got two bedrooms. The string's in both of them."],
+	"upstairs": ["BACK AT\nBEDTIME", "\"BACK AT BEDTIME.\" I've got a WINDOW up there. I look out of it in the daytime. There's a tree."],
+	"ambassador": ["EMBASSY\nOF EARTH", "\"EMBASSY OF EARTH. PLEASE WIPE YOUR FEET, IF ANY.\" Mother wipes hers. I didn't even have to ASK."]}
+
+
+static func people(p: Place) -> void:
+	if p.key != "basement" or not G.did("after_in") or not LIVES.has(G.flags.get("ending", "")) or p.things.has("af_lives") or G.special != "": return
+	var q: Array = LIVES[G.flags["ending"]]
+	p.put("sign", 7.7, 7.4, 0, {"t": q[0], "w": 1.3, "h": 0.7, "y": 0.45, "px": 0.2, "c": "3a4a5a"}, Places.u("af_lives", "My sign", q[1], {"reach": 1.3}))
+	p._mark_paths()
+
+
 ## The first thing they haven't told him yet, or -1.
 static func _next(who: String) -> int:
 	if G.hero != "Norb" or G.special != "": return -1
@@ -114,14 +136,20 @@ static func _during(s: Story, who: String) -> int:
 	return -1
 
 
+## Which of the three he said, or -1. Where he said he'd live is a word, and it's a flag.
+static func _picked(what: String) -> int:
+	if what == "ending": return ["zib", "upstairs", "ambassador"].find(G.flags.get("ending", ""))
+	return clampi(int(G.choices[what]), 0, 2) if G.choices.has(what) else -1
+
+
 ## Something he once said that they've been keeping, or -1.
 static func _kept(who: String) -> int:
 	if G.hero != "Norb" or G.special != "": return -1
 	for i in RECALL.size():
 		var q: Array = RECALL[i]
-		if q[1] != who or int(G.cases.get(q[0], 0)) != -1 or box().get("r_%s_%s" % [q[2], who], false) or not G.choices.has(q[2]): continue
+		if q[1] != who or (int(G.cases.get(q[0], 0)) != -1 if q[0] != "" else not G.did("after_in")) or box().get("r_%s_%s" % [q[2], who], false) or _picked(q[2]) < 0: continue
 		if q.size() > 4 and Escaped.over(): continue
-		if not (q[3][clampi(int(G.choices[q[2]]), 0, 2)] as Array).is_empty(): return i
+		if not (q[3][_picked(q[2])] as Array).is_empty(): return i
 	return -1
 
 
@@ -133,7 +161,7 @@ static func recall(s: Story, who: String) -> bool:
 	box()[w] = int(box().get(w, 0)) + 1
 	if box()[w] < 3: return false # he's got to have forgotten it himself
 	box()["r_%s_%s" % [q[2], who]] = true
-	await s._case_talk(q[3][clampi(int(G.choices[q[2]]), 0, 2)])
+	await s._case_talk(q[3][_picked(q[2])])
 	return true
 
 
@@ -172,13 +200,15 @@ static func robot(g: Game) -> void:
 			await hello(g.story, q[1])
 		if not box().get(q[0] + "_" + q[1], false): push_error("ROBOT FAILED: %s never got to say it, %s" % [q[1], q[0]])
 	for q: Array in RECALL:
-		G.cases[q[0]] = -1
-		var c: Dictionary = {"ch7": Tv, "ch8": Cover, "ch9": Live, "ch10": Candle, "ch11": Everybody, "dayoff": DayOff, "escaped": Escaped}
+		if q[0] != "": G.cases[q[0]] = -1
+		G.flags["after_in"] = true
+		var c: Dictionary = {"ch7": Tv, "ch8": Cover, "ch9": Live, "ch10": Candle, "ch11": Everybody, "dayoff": DayOff, "escaped": Escaped, "": Story}
 		if not (c[q[0]] as GDScript).source_code.contains("\"%s\"" % q[2]): push_error("ROBOT FAILED: nobody ever asks him %s" % q[2])
 		for k in 3:
 			for l: Array in q[3][k]: if (l[1] as String).length() > 175: push_error("ROBOT FAILED too long: " + l[1])
 			if (q[3][k] as Array).is_empty(): continue
-			G.choices[q[2]] = k
+			if q[2] == "ending": G.flags["ending"] = ["zib", "upstairs", "ambassador"][k]
+			else: G.choices[q[2]] = k
 			box().erase("r_%s_%s" % [q[2], q[1]])
 			var before := int(G.cases.get("escaped", 0))
 			if q.size() > 4: G.cases["escaped"] = 0
