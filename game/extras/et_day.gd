@@ -42,16 +42,16 @@ class Pizza:
 		[["Norb", "You'd do well on the FORUM."], ["Paulie", "What do they do there?"], ["Norb", "It's like this. But with one true thing."]]]
 	## [two that are true, one that isn't, what he says once it's out]
 	const ROUNDS := [
-		["Honey never goes bad.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
-		["A shrimp's heart is in its head.", "A banana's a berry, and a strawberry isn't.", "You only use ten percent of your brain.", "You use all of it. I've been saving mine for NOTHING."],
-		["The national animal of Scotland is the unicorn.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
-		["There was once a war that was over in under an hour.", "There were still mammoths around when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
-		["There were sharks before there were trees.", "There's a forest in Utah that's all one tree.", "Lightning never strikes the same place twice.", "It hits the same tower twenty times a YEAR. It's got a favorite."],
-		["They used to sell ketchup as medicine.", "Maine is the only state with one syllable.", "Bulls get angry when they see red.", "They can't even SEE red. It's the waving. I'd be angry, too."],
-		["Oxford University's older than the Aztec Empire.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
-		["The fax machine's older than the telephone.", "It takes about two years to grow a pineapple.", "Toilets flush backwards in Australia.", "It's the shape of the BOWL. I called a man in Perth. He went and looked for me."],
-		["Cows have best friends.", "There are more ways to shuffle a deck of cards than there are atoms in the Earth.", "Bats are blind.", "They see FINE. They're just also shouting."],
-		["Butterflies taste with their feet.", "An ostrich's eye is bigger than its brain.", "A penny off a tall building goes right through a sidewalk.", "It FLUTTERS. I've been wearing a colander past the bank for nothing."]]
+		["There's a town in Alaska that had a cat for a mayor.", "Venus spins backward. Nobody told it.", "A goldfish only remembers for three seconds.", "They remember for MONTHS. That fish in the bank knows what I said about the bank."],
+		["In Switzerland it's against the law to keep just ONE guinea pig.", "A group of hippos is called a bloat.", "If you touch a baby bird, its mother won't take it back.", "She doesn't MIND. She'd take it back in a hat. ...I had it in a hat."],
+		["The man who invented the pop up ad has said he's sorry.", "A lot of pugs is called a grumble.", "Carrots help you see in the dark.", "That was a story, in the war, to hide the RADAR. They hid a machine behind a CARROT."],
+		["The first man over the line in an Olympic marathon had gone eleven miles in a car.", "There were still mammoths around when the pyramids went up.", "Napoleon was the shortest man in his army.", "He was AVERAGE. The English drew him small. That's how they win."],
+		["One man had the hiccups for sixty eight years.", "There's a forest in Utah that's all one tree.", "You lose most of your heat out of the top of your head.", "It's no more than anywhere ELSE. I've got other reasons for the hat. But that HURT."],
+		["There's a museum in Massachusetts that only takes BAD paintings.", "Maine is the only state with one syllable.", "You've got to wait an hour after lunch before you go swimming.", "You DON'T. I've been waiting since 1996."],
+		["A blue whale's tongue weighs as much as an elephant.", "There are earthquakes on the Moon.", "Chameleons change color to match the wall behind them.", "It's their MOOD. It's a lizard with its feelings on the outside. I couldn't live like that."],
+		["There's a flight in Scotland that takes about a minute and a half.", "It takes about two years to grow a pineapple.", "Mice love cheese.", "They'd sooner have peanut butter. We've been getting it wrong for a thousand years, and they've been too POLITE to say."],
+		["There's a lake in Australia that's bright pink.", "There are more ways to shuffle a deck of cards than there are atoms in the Earth.", "Sugar makes children run around.", "They TESTED it. It's the party. It's the balloons. I had a whole bag of it, and I went to SLEEP."],
+		["There's a basketball court on top of the Supreme Court.", "One man got hit by lightning seven times.", "If you go out with wet hair, you'll catch a cold.", "It's GERMS. It was never the hair. I've got to go home and tell somebody that, and I'm not looking FORWARD to it."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 6.4, z + 2.8, 0, {"w": 3.0, "c": "2a5a3a", "p": 8, "till": 1})
