@@ -1472,6 +1472,7 @@ func locks() -> void:
 						g.place.folk[who].position.y = -40.0
 			await frames(90)
 			if shut.call(): break
+			await read_on() # and doors wait while anybody's having a word with him
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
 		for i in 12: # somebody may be having a word with him, and doors wait for that
