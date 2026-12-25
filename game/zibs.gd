@@ -91,6 +91,49 @@ func folk() -> void:
 		g.place.person("Glorna", 66.4, 12.6, 0)
 
 
+## He's got the batteries, and there's somebody coming. There's an armchair. He's dressed for it.
+func _at_rest() -> void:
+	g.guards.clear()
+	g.lock()
+	for n: String in ["Museum guard", "Museum guard 2"]:
+		if g.place.folk.has(n): g.place.drop(n)
+	Sound.play("alert", -6.0)
+	await say("Zib", "Footsteps. FOOTSTEPS. There's nowhere to... There's an armchair.")
+	g.hush()
+	await g.walk(g.norb, Vector3(20.9, 0, 17.5), 4.0)
+	g.norb.position = Vector3(22.1, 0, 17.4)
+	g.norb.turn(-PI / 2, true)
+	g.norb.pose = "sit"
+	g.cam(Vector3(20.6, 0, 17.4), 7.5)
+	var w := g.place.person("Guard", 15.4, 18.2, 90, "stand", "Museum guard")
+	await g.walk(w, Vector3(19.4, 0, 17.8), 1.8)
+	g.face(w, g.norb)
+	await say("Guard", "\"The Human At Rest.\" Oh, good. It's BACK.")
+	await say("Zib", "(He thinks I'm the EXHIBIT.)")
+	await say("Guard", "It's got buttons now. I love a button.")
+	g.hush()
+	var k := await g.play(AtRest.new())
+	if k > 0.7:
+		await say("Guard", "Look at that. It's so SAD. You'd swear there was somebody in there.")
+	else:
+		await say("Guard", "It sticks a bit. ...It's trying, though. You can tell it's trying.")
+	await say("Guard", "I know they're not real. But I always say goodnight to it.")
+	await say("Guard", "Goodnight, human.")
+	g.hush()
+	await g.walk(w, Vector3(15.0, 0, 18.4), 1.6)
+	g.place.drop("Museum guard")
+	Sound.play("door")
+	await g.wait(0.8)
+	await say("Zib", "...")
+	await say("Zib", "He BELIEVED me. A trained PROFESSIONAL.")
+	await say("Zib", "And it's really nice, being a human. You just sit there. And somebody says goodnight.")
+	g.hush()
+	g.norb.pose = "stand"
+	g.norb.position = Vector3(20.9, 0, 17.5)
+	g.cam_back()
+	g.loose()
+
+
 func _forum() -> Array:
 	return [["DoYourOwn", [
 		{"title": "HUMAN-CON TODAY. CIVIC DOME.", "from": "Blad_Debunks, 9,014 replies", "text": "Costumes compulsory. Come and laugh at the believers.\n\nSPECIAL EXHIBIT: \"NEW FOOTAGE\" of the so called BASEMENT MAN.\n\nIt's a guy in a suit. It's ALWAYS a guy in a suit.\n\n> BelieverInSurface: THEN WHO MADE THE SUIT, BLAD.\n\n> Blad_Debunks: a suit guy"},
@@ -239,7 +282,7 @@ func steps() -> Array:
 			Sound.play("cheer")
 			await say("Professor Gloob", "The judges have decided! In third place: Barb!")
 			await say("Professor Gloob", "Too much. Nobody's got THAT many teeth.")
-			await say("Mom", "Oh, well. It's the taking part.")
+			await say("Mom", "Oh, well. It's just nice to be asked.")
 			await say("Professor Gloob", "In second place: Zib!")
 			await say("Professor Gloob", "And the winner. For stillness. For quiet dignity. For the HAT. It's the coat rack!")
 			await say("Zib", "It's not even ENTERED! It's a COAT RACK!")
@@ -265,6 +308,9 @@ func steps() -> Array:
 		"cast": func() -> void:
 			folk()
 			if G.place == "home":
+				for q: Array in [["rug", 21.6, 17.6, 0, {"w": 3.0, "d": 2.4, "c": "8a4a3a"}], ["armchair", 22.4, 17.4, 270, {"c": "a87a4a"}], ["lamp", 22.8, 15.9, 0, {}]]: g.place.put(q[0], q[1], q[2], q[3], q[4], {"free": q[0] == "rug"})
+				g.place.put("sign", 20.9, 15.7, 0, {"t": "THE HUMAN\nAT REST", "w": 1.5, "h": 0.7, "y": 0.8, "px": 0.18, "c": "4a3a5a"}, Places.u("zrest", "Exhibit: The Human At Rest", "\"THE HUMAN AT REST. Press a button, and see what it does.\" The chair's empty. It's out being CLEANED."))
+				g.place._mark_paths()
 				g.guard("Museum guard", "Guard", [Vector3(9.0, 0, 13.0), Vector3(20.0, 0, 13.4)], {"reach": 5.0, "speed": 1.3})
 				g.guard("Museum guard 2", "Guard", [Vector3(19.4, 0, 18.4), Vector3(9.4, 0, 18.4)], {"reach": 4.6, "speed": 1.1}),
 		"arrive": func(p: String) -> void:
@@ -282,7 +328,7 @@ func steps() -> Array:
 				["Zib", "I'm not stealing. I'm borrowing. From HISTORY."]])
 			Sound.play("item")
 			g.ui.toast("AA batteries", "Liberated from a holy relic.", UI.AMBER)
-			g.guards.clear()
+			await _at_rest()
 			s.done("z_batteries")}},
 
 	{"id": "z_call", "hero": "Zib", "no_cases": true, "place": "home", "back": "museum", "goal": "Go home, and make the call", "sub": "The sub-basement. Hanger on. Batteries in. Ten o'clock.", "at": "zib:vrig", "need": ["z_called"],
@@ -309,7 +355,7 @@ func steps() -> Array:
 			var said := int(G.choices.get("radio", 0)) # whatever he said that night
 			await say("A human", ["Yes! Human real! Human very real! Human has a TRILBY!", "This is TruthHound_88! Identify yourself, or I'll... keep listening!", "Hi, yes, is this... is this the pizza place?"][said])
 			await say("Zib", ["HUMAN REAL. HUMAN REAL! MOTHER! MOTHER, COME DOWN HERE! IT SPOKE!", "IT HAS A NAME. IT HAS NUMBERS IN THE NAME. MOTHER! MOTHER!", "WHAT IS PIZZA. IT IS A CODE. MOTHER! MOTHER, THEY HAVE CODES!"][said])
-			await say("Glorna", "That's nice, love! Get off the line! I need to ring Barb!")
+			await say("Glorna", "That's nice, love! Get off the line! I need to call Barb!")
 			await say("Zib", "...sorry, I have to go, she wants the line...")
 			await say("A human", "Wait! WAIT!")
 			g.hush()
@@ -327,7 +373,7 @@ func steps() -> Array:
 			await say("Glorna", "Barb? It's me.")
 			await say("Glorna", "He CALLED somebody. He went OUT, Barb. He talked to people. He came home, and he CALLED somebody.")
 			await say("Glorna", "...")
-			await say("Glorna", "No, I'm not crying. YOU'RE crying.")
+			await say("Glorna", "...It's an onion, Barb.")
 			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb over tonight, then. Tell him not to scream.")
 			g.hush()
 			await g.ui.fade(1.0, 1.0)
@@ -341,6 +387,134 @@ func steps() -> Array:
 			G.owned.append("basementman")
 			G.place = "basement"
 			G.step = s.index("after") - 1}]
+
+
+# ================================================================ the human at rest
+class AtRest extends Mini:
+	## Zib's an exhibit. The guard presses a button on the plaque, and he does what it says on it. In between, he doesn't move.
+	const DOES := [["g_left", "SIGHS", "Haaaaah."], ["g_up", "LOOKS FOR ITS GLASSES", "\"Where are my...\""], ["g_right", "SLAPS ITS KNEES", "\"WELP.\""]]
+	const TURNS := 7
+	var n := 0
+	var lit := -1
+	var left := 0.0
+	var rest := 1.6 # until he presses the next one
+	var good := 0
+	var slips := 0
+	var doing := -1
+	var show_ := 0.0
+	var last := -1
+	var said := "\"PRESS A BUTTON.\" He's thinking about it."
+
+	func matters() -> int: return 1
+
+	func auto() -> void:
+		end(1.0)
+
+	func rect(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(34 + i * 274, 380), Vector2(262, 70))
+
+	func step(dt: float) -> void:
+		show_ = maxf(0.0, show_ - dt)
+		if show_ <= 0.0: doing = -1
+		if ended or t < 1.0: return
+		if lit >= 0:
+			left -= dt
+			if left <= 0.0:
+				said = "Guard: \"Hm. Is it plugged IN?\""
+				Sound.play("bonk", -4.0)
+				_next()
+			return
+		rest -= dt
+		if rest <= 0.0:
+			lit = randi() % 3
+			if lit == last: lit = (lit + 1) % 3
+			last = lit
+			left = Settings.by(2.6, 1.7) - n * 0.09
+			said = "He's pressed \"%s\"." % DOES[lit][1]
+			Sound.play("ding", -4.0)
+
+	func _next() -> void:
+		lit = -1
+		n += 1
+		rest = randf_range(1.0, 2.2)
+		if n >= TURNS:
+			Sound.play("win" if good >= 5 else "ding")
+			end(clampf(float(good) / TURNS - slips * 0.07, 0.0, 1.0), 1.4)
+
+	func _does(i: int) -> void:
+		doing = i
+		show_ = 0.9
+		if lit < 0:
+			slips += 1
+			rest = maxf(rest, 1.0)
+			said = "Guard: \"...Did it just MOVE?\""
+			Sound.play("alert", -8.0)
+		elif i == lit:
+			good += 1
+			said = ["Guard: \"I do that. I do that on MONDAYS.\"", "Guard: \"They're on its HEAD. That's very good.\"", "Guard: \"Ha! It's LEAVING. It never leaves.\""][i]
+			Sound.play(["whoosh", "rustle", "thud"][i], -6.0)
+			_next()
+		else:
+			said = "Guard: \"That isn't the one I pressed. ...I like it, though.\""
+			Sound.play("bonk", -4.0)
+			_next()
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 1.0 or show_ > 0.45: return
+		for i in 3:
+			if e.is_action_pressed(DOES[i][0]) or e is InputEventMouseButton and Mini.pressed(e) and rect(i).has_point(mouse_at(e)):
+				_does(i)
+				get_viewport().set_input_as_handled()
+				return
+
+	func _draw() -> void:
+		frame("THE HUMAN AT REST", "Do what he pressed: left, up, or right. When nothing's lit, DON'T MOVE.")
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 304))
+		draw_rect(r, Color("4a3a4a"))
+		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60 + 24, 0), Vector2(12, 236)), Color("53424f"))
+		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(840, 68)), Color("6a4a38"))
+		var c := r.position + Vector2(300, 150)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(150, -120), c + Vector2(210, -120), c + Vector2(230, -76), c + Vector2(130, -76)]), Color("ffe0a0")) # the lamp
+		draw_rect(Rect2(c + Vector2(177, -76), Vector2(6, 170)), Color("3a2a20"))
+		draw_circle(c + Vector2(180, -70), 80, Color("ffe0a0", 0.08))
+		draw_rect(Rect2(c + Vector2(-110, -100), Vector2(220, 200)), Color("9a6a3a")); draw_rect(Rect2(c + Vector2(-96, -86), Vector2(192, 110)), Color("ae7c48")) # the chair
+		var up := -26.0 if doing == 2 else 0.0
+		var sag := 10.0 * sin(show_ / 0.9 * PI) if doing == 0 else 0.0
+		var b := c + Vector2(0, up + sag)
+		draw_colored_polygon(PackedVector2Array([b + Vector2(-54, 96), b + Vector2(-44, 0), b + Vector2(44, 0), b + Vector2(54, 96)]), Color("2b2a30")) # him, in a robe
+		draw_circle(b + Vector2(0, 14), 26, Color("6a4a2c"))
+		draw_set_transform(b + Vector2(0, -26), 0.0, Vector2(0.86, 1.1)); draw_circle(Vector2.ZERO, 40, Color("8fc49a")); draw_set_transform(Vector2.ZERO)
+		for sx: float in [-1.0, 1.0]:
+			draw_set_transform(b + Vector2(sx * 16, -26), sx * -0.4, Vector2(1.3, 0.8)); draw_circle(Vector2.ZERO, 11, Color("14141a")); draw_set_transform(Vector2.ZERO)
+			draw_circle(b + Vector2(sx * 16 + 3, -30), 2.5, Color.WHITE)
+		draw_rect(Rect2(b + Vector2(-58, -64), Vector2(116, 10)), Color("26242c")); draw_rect(Rect2(b + Vector2(-32, -94), Vector2(64, 34)), Color("26242c")); draw_rect(Rect2(b + Vector2(-32, -72), Vector2(64, 8)), Color("6a2a2a"))
+		var hands: Array = [[Vector2(-70, 62), Vector2(70, 62)], [Vector2(-34, -84), Vector2(34, -84)], [Vector2(-34, 104), Vector2(34, 104)]][maxi(doing, 0)]
+		if doing == 2 and show_ > 0.6: hands = [Vector2(-50, 50), Vector2(50, 50)]
+		for i in 2:
+			draw_line(b + Vector2(-42 + i * 84, 24), b + hands[i], Color("2b2a30"), 20)
+			draw_circle(b + hands[i], 12, Color("8fc49a"))
+		draw_rect(Rect2(c + Vector2(-134, 0), Vector2(34, 106)), Color("8a5c30")); draw_rect(Rect2(c + Vector2(100, 0), Vector2(34, 106)), Color("8a5c30"))
+		if doing >= 0: shout(r.position + Vector2(122, 62), DOES[doing][2], 27, Color("ffe08a"), Kit.title)
+		elif t > 1.0 and lit < 0 and not ended: shout(r.position + Vector2(122, 62), "...", 32, Color("a8b8a0"), Kit.title)
+		draw_rect(Rect2(r.position + Vector2(0, 262), Vector2(840, 8)), Color("c8a050")) # the rope
+		var w := r.position + Vector2(690, 176 + sin(t * 2.0) * 2.0) # the guard, with his flashlight
+		if lit < 0: draw_colored_polygon(PackedVector2Array([w + Vector2(-60, 10), c + Vector2(10, -120), c + Vector2(10, 100)]), Color("fff4c0", 0.16))
+		draw_circle(w + Vector2(0, 96), 74, Color("3a4a6a")); draw_rect(Rect2(w + Vector2(-74, 96), Vector2(148, 32)), Color("3a4a6a"))
+		draw_circle(w, 48, Color("8aa84a")); draw_circle(w + Vector2(-16, -6), 15, Color.WHITE); draw_circle(w + Vector2(-20, -5), 7, Color.BLACK)
+		draw_rect(Rect2(w + Vector2(-52, -52), Vector2(100, 18)), Color("26304a")); draw_rect(Rect2(w + Vector2(-34, -74), Vector2(68, 26)), Color("26304a")); draw_circle(w + Vector2(0, -58), 7, Color("e8c040"))
+		draw_circle(w + Vector2(-60, 40), 14, Color("8aa84a")); draw_rect(Rect2(w + Vector2(-92, 32), Vector2(34, 15)), Color("5a5a62"))
+		draw_rect(Rect2(r.position + Vector2(0, 266), Vector2(840, 38)), Color(0, 0, 0, 0.75))
+		middle(r.position + Vector2(420, 293), said, 22, UI.AMBER if lit >= 0 else UI.TEXT, Kit.bold)
+		for i in 3:
+			var q := rect(i)
+			var on := i == lit
+			draw_rect(q, Color("d8a840") if on else Color("2a2c30")); draw_rect(q, Color("fff0b0") if on else UI.LINE, false, 3)
+			var mid := q.position + Vector2(30, 35)
+			var d: Vector2 = [Vector2.LEFT, Vector2.UP, Vector2.RIGHT][i]
+			draw_colored_polygon(PackedVector2Array([mid + d * 13, mid - d * 8 + d.orthogonal() * 12, mid - d * 8 - d.orthogonal() * 12]), Color("1a1610") if on else UI.TEXT)
+			var words: String = DOES[i][1]
+			middle(q.position + Vector2(154, 43), words, mini(23, int(390.0 / words.length())), Color("1a1610") if on else UI.TEXT, Kit.bold)
+		if lit >= 0: bar(area.position + Vector2(34, 456), 810, clampf(left / 2.6, 0, 1), UI.GREEN if left > 0.7 else Color("ff6a5a"))
 
 
 # ================================================================ the famous footage
