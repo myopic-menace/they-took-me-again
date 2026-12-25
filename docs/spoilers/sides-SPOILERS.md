@@ -91,18 +91,32 @@ Greta's knee is bad, so Norb takes the Thursday flowers to the graveyard for Gun
 Pell: daisies. Opal and Edie: ferns. J. Moss: sunflowers (it's sand from the beach). Bernard Baker: tulips. The sixth is for whoever, and goes
 on the stone with no name, and he writes the card. Greta's paid for it for thirty years out of Gunnar's sandwich money.
 
+After five bunches, Harold's and Doris's are swapped behind his back. He puts them back, and they're swapped again, so he hides behind the
+angel. It's Mrs. Beem (Harold's wife) and Mr. Pell (Doris's husband), next-door neighbors for thirty years, still fighting over a window box
+and a roof. He settles it one of three ways. It won't stay settled. `sw` 0 to 4 is how far it's got; a save past the last bunch counts as 4.
+
 ## The Dog Knows The Way (sd_dog.gd)
 Colonel walks himself, with the leash in his mouth: pet shop, butcher's (ten after ten, one bone), fire house, a bench with room left on it,
 and the window at Golden Hours. It's Harlan's walk. His hip went, and dogs can't live there. Norb signs Colonel in as a visitor.
 
 ## Where She Stood (sd_stood.gd)
 Clement Abernathy, on the bench in Pocket Park, has five of his late wife's photographs, and she never took one of him. Each is made from the
-real town by a second camera (`_take`), so it always matches. All five have a small man with a hand-painted yellow umbrella. Norb thinks
-she was being followed. It's Clement. They're all of him. If a building in SHOTS moves, move the shot with it.
+real town by a second camera (`_take`), so it always matches. All five have a small man with a hand-painted yellow umbrella. Norb counts
+them as one more spy each time (five men, one umbrella supplier, a training program), until the last one. It's Clement. They're all of him. If a building in SHOTS moves, move the shot with it.
 
 ## Career Day (sd_career.gd)
 Ms. Whitlock needs somebody for Career Day, through the fence of the elementary school. He needs a slip signed by a parent or guardian. Three
-children ask "why?" until the only thing left is "I don't know". From then on they give him reports.
+children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
+does know. From then on they give him reports.
+
+## Everybody But N.P. (sd_np.gd)
+After five missions. A note on the ground by his mailbox: "WEDNESDAY, EIGHT O'CLOCK. EVERYBODY BUT N.P. NOT A WORD TO HIM." He asks three
+people he's helped, who are all terrible liars, and works out a profile of N.P. His mother tells him to look in his collar. He's N.P.
+The place is in the pencil on the backs of the notes: Pocket Park. He hides in the bush. It's a thank-you, with a banner that says THIS IS
+NOT A PARTY, and they're having it without him so that he won't have to come. There's a chair by the gate that he can turn around. He stays
+four minutes, or less. The chair stays in the park for good.
+Sixteen notes were printed and sixteen are accounted for. His is one over, and it says GO ON, in handwriting he doesn't know. **Nobody says
+who.** `"ahead"` in SIDE lets it come out as soon as it's earned, before the wait for the next mission.
 
 ## Opinions (opinions.gd)
 Two lines each about 34 places that are only there, said on the way past (at most one every 130 seconds) or standing about. Nothing to follow.

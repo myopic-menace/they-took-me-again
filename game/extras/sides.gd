@@ -4,7 +4,7 @@ extends RefCounted
 ## turns up at a time, and it waits. If he doesn't come across it, there's another, up to three. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
-##   const SIDE := {"id": "sd_x", "n": 1 (its turn), "title", "lead", "sticker", "truth"}
+##   const SIDE := {"id": "sd_x", "n": 1 (its turn), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
 ##   can(p) -> bool            whether everything it needs is on the map. Until then it isn't offered
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
@@ -95,6 +95,12 @@ static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
 	if G.seconds < float(box().get("next", 0.0)): return
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) != DONE and f.can(p))
+	for f: GDScript in l: # one that everything he's done so far leads to doesn't wait for the rest
+		if f.SIDE.has("ahead") and at(f.SIDE.id) == NONE:
+			put(f.SIDE.id, WAITING)
+			box()["next"] = G.seconds + REST * 2.0
+			f.call("people", p)
+			return
 	if l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
 	for f: GDScript in l:
 		if at(f.SIDE.id) == NONE:
