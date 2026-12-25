@@ -608,7 +608,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 
 
 ## What's playing here at this hour.
-func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
+func tune() -> String:
+	if story.now.has("tune") and place.key == story.now.place: return story.now.tune
+	return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
 
 
 ## It's got dark, or light, while he was out in it.
@@ -813,7 +815,11 @@ func ask(options: Array, first := 0) -> int:
 		var i := story.robot_pick(options)
 		ui._pick(i)
 		return i
-	return await ui.picked
+	if busy > 0: return await ui.picked
+	lock() # asked between two bits of a talk: he stands still for it, and no button hint pops up behind it
+	var got: int = await ui.picked
+	loose()
+	return got
 
 
 ## If somebody else was still in the middle of a line, they carry on, instead of waiting for a button that's gone.
@@ -1882,8 +1888,11 @@ func photo() -> void:
 	else:
 		G.photos.append(hit)
 		G.cred += 1
-		ui.toast("Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
-		if G.photos.size() == 1:
+		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
+		var three: bool = story.now.get("id", "") == "photos"
+		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
+			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
 		bark("Got it. In focus and everything.")
 		story.photographed(hit)

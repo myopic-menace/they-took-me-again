@@ -9,19 +9,19 @@ class_name Pace
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
 	"golden", "birds", "line", "gator", "concon", "knock", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "sniper", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "midnight", "missed", "swapmeet", "airport",
-	"room6", "reserved", "tuesday", "drivein", "rumble",
+	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
+	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
-	"forecast", "notreal", "brim", "clocks", "knows", "tenderwar", "holdthis", "contest", "hoa", "crow", "shapes",
-	"butter", "geese", "guess", "ohio", "wheel", "spook",
-	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
+	"forecast", "notreal", "brim", "clocks", "knows", "holdthis", "hoa", "crow",
+	"butter", "guess", "wheel",
+	"el3", "geese", "human", "vote", "diploma", "spook", "lane89", "goose", "record", "ohio", "carton", "contest", "postcard", "shapes", "todd", "lost", "tenderwar", "smallstep", "rustle", "socks"]
 ## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.
 const ROOM := [3, 3, 5, 6, 7, 7, 7, 10]
 const FRESH := 3 # a new chapter brings at least this many of its own
 const HERE := 2 # and somewhere new has this many that start there
 const MARKS := 6 # how many of them have a marker over them
 const GAP := 100.0 # seconds from one piece of news to the next, at least
-const QUIET := 5.0 # and it doesn't talk over anybody
+const QUIET := 20.0 # and it waits for a real gap, so that notices don't come one on top of another
 
 ## What isn't in extras/, and has to be told some time.
 const NEWS := {
@@ -131,19 +131,21 @@ static func look_round(s: Story, chapter := false) -> void:
 
 static func _tell(s: Story, just: Array, at_once: bool) -> void:
 	if just.is_empty(): return
-	var title: String = "New case: " + just[0].title
-	var words: String = just[0].lead
-	if just.size() > 1: # nobody reads a dozen of them, one on top of the other
-		title = "%d new cases" % just.size()
-		words = "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]
-	if at_once and not hush(s): s.g.ui.toast(title, words, UI.AMBER)
-	else: later(title, words, UI.AMBER)
+	var w := _words(just)
+	if at_once and not hush(s): s.g.ui.toast(w[0], w[1], UI.AMBER)
+	else: later(w[0], w[1], UI.AMBER, just.map(func(c: Dictionary) -> String: return c.id))
+
+
+static func _words(just: Array) -> Array:
+	if just.size() == 1: return ["New case: " + just[0].title, just[0].lead] # nobody reads a dozen of them, one on top of the other
+	return ["%d new cases" % just.size(), "\"%s\"%s \"%s\"%s in The Files (%s), for whenever you like." % [just[0].title, " and" if just.size() == 2 else ",", just[1].title, " are" if just.size() == 2 else ", and more. They're", Controls.key("board")]]
 
 
 ## Something to say once it's quiet, and not on top of anything else.
-static func later(title: String, words: String, c: Color) -> void:
+## If it's about new cases, ids says which: he may have started on them before he's told.
+static func later(title: String, words: String, c: Color, ids := []) -> void:
 	if not box().get("wait") is Array: box()["wait"] = []
-	box()["wait"].append([title, words, c.to_html(false)])
+	box()["wait"].append([title, words, c.to_html(false), ids])
 
 
 const CARD := 150.0 # seconds that a new chapter has to itself
@@ -188,5 +190,11 @@ static func tick(g: Game, dt: float) -> void:
 	var l: Variant = box().get("wait")
 	if l is Array and not l.is_empty():
 		var q: Array = l.pop_front()
+		if q.size() > 3 and not q[3].is_empty():
+			var fresh: Array = q[3].filter(func(id: String) -> bool: return int(G.cases.get(id, 0)) == 0 and G.follow != id).map(Cases.find).filter(func(k: Dictionary) -> bool: return not k.is_empty())
+			if fresh.is_empty(): return
+			var now := _words(fresh)
+			q[0] = now[0]
+			q[1] = now[1]
 		g.ui.toast(q[0], q[1], Color(q[2]))
 		box()["next"] = G.seconds + GAP

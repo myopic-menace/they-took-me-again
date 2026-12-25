@@ -61,6 +61,7 @@ func through(what: String, scene: Callable, part: Callable) -> void:
 
 
 func _ready() -> void:
+	RealDays.now_ = "2026-03-03" # whatever day it really is: a holiday changes the town
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await secs(1.0)

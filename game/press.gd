@@ -73,6 +73,7 @@ func _show() -> void:
 	g.loose()
 	await talk([["Norb", "Ladies. Gentlemen. Members of the PRESS."], ["Mom", "Hi, sweetheart!"], ["Norb", "What you're about to see will change how you see EVERYTHING."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your QUESTIONS. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
 	var sc := await g.play(Slides.new({"photos": G.photos.slice(0, 3)}))
+	s.score("mom")
 	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of ME."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just NEAR it."]])
 	_put("Regular Steve", 18.6, 38.2, 230)
 	await talk([["Norb", "And that... is the TRUTH. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
