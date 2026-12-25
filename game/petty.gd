@@ -61,7 +61,7 @@ const CRIMES := [
 		["mayor", "I can see where it was. It's been wiped off since. It was a very GOOD mustache. It had ENDS."], ["parts", "There's a gap in the parts, at Circuit Barn. \"MARKERS, PERMANENT, BLACK.\" One gone. A dollar left in its place."],
 		"He's got a very bare face. He looked cold. I gave him something for his lip."],
 	["bus", "The Bus Was On Time", "The Number 9 was on time on Monday. It's never been on time. Somebody's done something to the clock.",
-		["busstop", "Somebody changed the schedule. Crossed out \"9:00\" and wrote \"WHENEVER HE GETS HERE\". Now he's ALWAYS on time."], ["gassign", "They did the gas station sign as well. \"GAS: SOME.\""],
+		["busstop", "Somebody changed the schedule. Crossed out \"9:00\" and wrote \"WHENEVER HE GETS HERE\". Now he's ALWAYS on time."], ["gassign", "They did the gas station sign too. \"GAS: SOME.\""],
 		"I was tired of him being late. He tries so hard. So I fixed it so he wasn't."],
 	["fridge", "Somebody Cleaned Up The Walk-In", "Wanda says somebody broke into the diner, cleaned the refrigerator, and left. She's furious. She can't find the slaw.",
 		["dinerfridge", "It's alphabetical. APPLES. BACON. CHEESE. There's a section for \"DON'T KNOW\"."], ["jukebox", "They did the jukebox too. It's by MOOD now. There's nine songs under \"SOUP\"."],
@@ -79,7 +79,7 @@ const CRIMES := [
 		["tapes", "I've got one here. It's humming. It's a tune. It's nearly a tune. It stops, and it says \"no\", and it starts again."], ["arcade", "There's a tape recorder on top of Space Raccoon. It's still running. It's got ME on it now."],
 		"I've had it in my head since 1994. I thought if I got it OUT, one of those tapes could have it instead."],
 	["logs", "Somebody Corrected The Logbook", "Ida's logbook. Somebody's been through it, with a red pen. \"SEE ME.\" \"GOOD.\" \"SPELLING.\"",
-		["idalog", "\"2:14 AM. Light over the Plunkett house.\" And next to that, in red: \"LOVELY. BUT HOW DID IT MAKE YOU FEEL?\""], ["idaboard", "They've graded the board as well. It's a B plus. She's LIVID. She thinks it's an A."],
+		["idalog", "\"2:14 AM. Light over the Plunkett house.\" And next to that, in red: \"LOVELY. BUT HOW DID IT MAKE YOU FEEL?\""], ["idaboard", "They've graded the board too. It's a B plus. She's LIVID. She thinks it's an A."],
 		"It's the best thing anybody's written in this town. It only needed a little encouragement."],
 	["wanted", "He's Got Three Naps Now", "My wanted poster. \"A NAP.\" Well, somebody's gone and brought me some. There was a pillow at the door, and a warm brick.",
 		["wanted", "\"REWARD CLAIMED.\" And a phone number. It goes through to a recording of the ocean."], ["copcoffee", "They've swapped the coffee for warm milk. It's got a saucer on it. To keep it WARM."],
@@ -417,7 +417,7 @@ static func name_(s: Story, who: String) -> void:
 			G.save()
 			return
 		var by: String = c.by if c.by != "" else NOBODY[int(c.nobody)][0].capitalize()
-		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard come for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little FACE on it."]])
+		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard here for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little FACE on it."]])
 		G.petty.gone = int(G.petty.gone) + 1
 		G.petty.streak = 0
 		_close(s)
@@ -440,7 +440,7 @@ static func name_(s: Story, who: String) -> void:
 	Traits.learn("detect", 6.0 if first else 3.0)
 	_close(s)
 	Sound.play("win")
-	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First go. That's %d in a row." % int(G.petty.streak) if first else "Second go. It still counts. I've checked.", UI.AMBER)
+	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First try. That's %d in a row." % int(G.petty.streak) if first else "Second try. It still counts. I've checked.", UI.AMBER)
 	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. He used BOTH hands.", UI.GREEN)
 	if solved() >= 5 and "sleuthfedora" not in G.owned: await s._new_hat("sleuthfedora")
 	G.save()

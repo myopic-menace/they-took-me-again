@@ -82,7 +82,7 @@ const DAYS := {
 		"ask": ["Buy a cup", "Put $2 in the business", "\"There's an E in lemonade.\""],
 		"out": [[[["Norb", "That's lemon, and that's WATER. There's no \"ade\" in it at all."], ["Lloyd", "He's working on the ade."]], -1, 1], [[["Norb", "I'm an INVESTOR."], ["Lloyd", "I'll tell him. He'll put you on the sign."]], -2, 1], [[["Lloyd", "I told him that. He said it's \"aid\", like for emergencies."], ["Norb", "..."], ["Norb", "I'd like to RETRACT that."]], 0, 0]],
 		"twice": "He's come back with one cup. He's going to make people take TURNS.",
-		"folk": {"Some Kid": [["Some Kid", "I've got a business, mister. I've got a table, and a jug, and I've got debts."], ["Norb", "To WHO?"], ["Some Kid", "My frog's in there with him."]], "Dot": [["Dot", "He's undercutting me, hon. A quarter. I respect it."]], "Mrs. Hendershot": [["Mrs. Hendershot", "Eleven customers since noon. I've had four of them."]]},
+		"folk": {"Some Kid": [["Some Kid", "I've got a business, mister. I've got a table, and a pitcher, and I've got debts."], ["Norb", "To WHO?"], ["Some Kid", "My frog's in there with him."]], "Dot": [["Dot", "He's undercutting me, hon. A quarter. I respect it."]], "Mrs. Hendershot": [["Mrs. Hendershot", "Eleven customers since noon. I've had four of them."]]},
 		"mom": [["Norb", "There's a kid with a lemonade stand."], ["Mom", "You had one of those."], ["Norb", "Mine sold INFORMATION."], ["Mom", "I bought all of it, hon."]]},
 	"pets": {"name": "THE PET SHOW", "pad": "It's the PET SHOW. I'm not bringing the Commander. He'd WIN.", "sign": "PET SHOW", "prop": "pets",
 		"hi": [["Lloyd", "Three entries. A goose, a rock and a sandwich."], ["Norb", "Whose is the SANDWICH?"], ["Lloyd", "The rock's owner put it down for a second. It's in now."]],

@@ -198,7 +198,7 @@ class Mail extends Mini:
 				if n >= L.size():
 					n = L.size() - 1
 					way = 1.0
-					said = "That's the lot. %d out of %d. The post office has done WORSE." % [good, L.size()]
+					said = "That's all of it. %d out of %d. The post office has done WORSE." % [good, L.size()]
 					Sound.play("win")
 					end(good / float(L.size()), 1.0)
 			return

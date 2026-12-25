@@ -22,7 +22,7 @@ const MOTIONS := [
 	["Princess", "That the mailman be told in WRITING.", [1, -1, 0, 0], "He'll deliver it to HIMSELF. It's beautiful. I still want to use my mouth.", [-1, 1, 0, 0], "Good. Writing's for cats."],
 	["Gravy", "That we forgive the sprinkler.", [0, -2, 2, 0], "It only ever wanted to PLAY.", [0, 2, -1, 0], "It got me in the EAR, Gravy. It was AIMING."],
 	["Mr. Business", "That sticks over three feet be taxed.", [1, 0, -1, 1], "They can't get them through the gate, anyway.", [-1, 0, 1, -1], "It's chaos out there. There's a man with a BRANCH."],
-	["Gravy", "That nobody has to have a bath. Ever.", [-2, 1, 2, 0], "I'm going to roll in something, to celebrate. It's a fish.", [2, -1, -2, 0], "I'll go in the tub. But I won't LOOK at anybody."],
+	["Gravy", "That nobody has to take a bath. Ever.", [-2, 1, 2, 0], "I'm going to roll in something, to celebrate. It's a fish.", [2, -1, -2, 0], "I'll go in the tub. But I won't LOOK at anybody."],
 	["Princess", "That squirrels be tried in their absence.", [1, 1, 0, -1], "Guilty! All of them! I didn't even write down what FOR!", [-1, -1, 0, 1], "They're laughing at us. I can hear it. It's a CLICKING."],
 	["Mr. Business", "That one tennis ball equals two regular balls.", [0, 0, 0, 2], "The market's up! Somebody's fetched it! It's gone OVER THE FENCE!", [0, 0, 1, -2], "Then I'm ruined. It was all in FUZZ."],
 	["Buddy", "That circles be turned three times before lying down.", [2, 0, 0, -1], "Tradition. One for the bed, one for the dog, one for luck.", [-2, 0, 1, 1], "Two circles? What are we, HAMSTERS?"],

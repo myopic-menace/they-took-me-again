@@ -41,7 +41,7 @@ const NEED := {2: 3, 3: 8} # how many jobs, before anybody will sign
 ## what with, for whom, what the note says, the game, what's said before, and after
 const JOBS := {
 	"d_kiran": ["ring", "Kiran", "THERE'S WRITING UNDER CABINET SIX. IT'S FROM THE OLD CHAMPION. IT ISN'T WORDS.", {"msg": "IT WAS UNPLUGGED THE WHOLE TIME"},
-		[["Kiran", "He had the high score for nineteen years. Then he left town. He left that."], ["Norb", "He left a CIPHER? On an ARCADE MACHINE?"], ["Kiran", "He left a sock as well. I dealt with the sock."]],
+		[["Kiran", "He had the high score for nineteen years. Then he left town. He left that."], ["Norb", "He left a CIPHER? On an ARCADE MACHINE?"], ["Kiran", "He left a sock too. I dealt with the sock."]],
 		[["Kiran", "\"It was unplugged.\" ...The whole time?"], ["Norb", "Nineteen YEARS."], ["Kiran", "So who's been playing it?"], ["Norb", "...I've got to go."]]],
 	"d_wanda": ["ring", "Wanda", "BOOTH FOUR LEAVES A NOTE EVERY WEEK, HON. I THOUGHT IT WAS POLISH.", {"msg": "PLEASE STOP GIVING ME EXTRA PEAS"},
 		[["Wanda", "He folds it up under the plate. Every Thursday. Then he runs."], ["Norb", "He RUNS?"], ["Wanda", "Well, he's got good shoes for it."]],
@@ -81,7 +81,7 @@ const JOBS := {
 		[["Kiran", "What are they taking?"], ["Norb", "They're not taking. They're putting one BACK. They won him two years ago. They think it's somebody else's turn."], ["Kiran", "..."], ["Kiran", "I'll leave the light on."]]],
 	"r_wanda": ["car", "Wanda", "I LOST SOMETHING UNDER THE BOOTHS, HON. IT WAS A WHILE BACK. IT WAS 1991.", {"room": "diner", "found": ["It's a fork. It's got a little flag on it. It thinks it LIVES here.", "It's a tooth. It's a very SMALL tooth. There's a note with it. \"I.O.U.\"", "It's an EARRING. It's shaped like a pie. It's got a tiny slice OUT of it."]},
 		[["Wanda", "It's only small. My aunt gave them to me, the day I started. I've been wearing the other one."], ["Norb", "For all this TIME? I thought that was a LOOK."], ["Wanda", "It turned into one, hon."]],
-		[["Wanda", "Oh. Oh, look at you. There's the slice."], ["Norb", "There's a tooth down there as well."], ["Wanda", "That's Dale's. He was six. Leave it where it is, hon. He comes in and looks at that booth, sometimes."]]],
+		[["Wanda", "Oh. Oh, look at you. There's the slice."], ["Norb", "There's a tooth down there too."], ["Wanda", "That's Dale's. He was six. Leave it where it is, hon. He comes in and looks at that booth, sometimes."]]],
 	"r_kiran": ["car", "Kiran", "SOMETHING LIVES UNDER THE MACHINES. IT'S GOT BETTER AT PINBALL THAN ME.", {"room": "arcade", "found": ["Tokens. In PILES. They've been sorted. They've been sorted by YEAR.", "It's a bed. It's a glove, with a ticket for a blanket. It's made. It's made NICELY.", "It's a mouse. He's looking right at the camera. He's wearing a TOKEN. He's saluted."]},
 		[["Kiran", "Every morning there's one more credit on the machines than there was at night."], ["Norb", "Maybe it's a ghost."], ["Kiran", "A ghost would be more of a two player thing."]],
 		[["Norb", "He's got savings, Kiran. He's got more in the bank than ME."], ["Kiran", "So he's been putting money IN?"], ["Norb", "He's your best CUSTOMER."], ["Kiran", "I'm going to get him a very small stool."]]],
@@ -228,7 +228,7 @@ static func dale(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "I want a license, Dale. To investigate. PRIVATELY."], ["Sheriff Buckley", "I've been hearing about you. I've been hearing it from people who told me not to tell you they'd told me."], ["Sheriff Buckley", "There's an exam. It's one question. What's the first thing you do, when you get to the scene?"]])
 	await Workshop.quiz(s, ["\"Dust EVERYTHING.\"", "\"Tell everybody not to touch the donuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. I found a sandwich under H through K. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
 	await Workshop.say(s, [["Sheriff Buckley", "That's right. You'd be amazed how many get that wrong."], ["Sheriff Buckley", "There. \"PRIVATE INVESTIGATOR.\" I've laminated it. I've laminated the laminator's INSTRUCTIONS. I had the afternoon."], ["Norb", "There's a hair in it."], ["Sheriff Buckley", "That's so nobody can forge it."]])
-	_up(s, 2, "Allowed: a licensed investigator", "The Big Ear. The Mouse Car. I've got a LICENSE. I'm going to read it in the bath.")
+	_up(s, 2, "Allowed: a licensed investigator", "The Big Ear. The Mouse Car. I've got a LICENSE. I'm going to read it in the tub.")
 
 
 static func quill(s: Story) -> void:

@@ -37,7 +37,7 @@ func shooed() -> void:
 func steps() -> Array:
 	return [
 	{"id": "card", "place": "basement", "spot": "room", "hour": 11.0, "title": ["WEDNESDAY", "The Men in Beige"], "goal": "Check the computer", "at": func() -> String: return "basement:pc" if not G.did("no_mouse") else "pudding:@Mom", "need": ["no_mouse", "card"], "gives": ["card"],
-		"goals": [["no_mouse", "Check the computer", "Something's different. It smells of... lemon."], ["card", "Ask Mom who's been down here", "Upstairs. She'd open the front door to ANYBODY."]],
+		"goals": [["no_mouse", "Check the computer", "Something's different. It smells like... lemon."], ["card", "Ask Mom who's been down here", "Upstairs. She'd open the front door to ANYBODY."]],
 		"run": func() -> void:
 			await g.dropped("They're getting closer. That was nearly the rug.")
 			await g.talk([["Norb", "Hang on. Somebody's been down here."], ["Norb", "My sodas are in ALPHABETICAL ORDER."]]),

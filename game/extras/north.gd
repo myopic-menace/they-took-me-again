@@ -305,7 +305,7 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func _tally() -> String:
-	return ["Quarters. So that's four things that say FIFTEEN MINUTES.", "I've got fifteen minutes. That's three more to FIND.", "I've got half an hour. In my COAT.", "I've got forty five minutes. There's ONE more, somewhere up here.", "I've got the lot. It goes to the CLOCK."][found()]
+	return ["Quarters. So that's four things that say FIFTEEN MINUTES.", "I've got fifteen minutes. That's three more to FIND.", "I've got half an hour. In my COAT.", "I've got forty five minutes. There's ONE more, somewhere up here.", "I've got all of them. It goes to the CLOCK."][found()]
 
 
 static func _quarter(g: Game, k: String) -> void:

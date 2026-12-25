@@ -189,7 +189,7 @@ func used(id: String) -> bool:
 func _over() -> void:
 	g.ui.banner("", Color.WHITE)
 	if not again: await _merv()
-	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's the lot. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
+	else: await say([["Norb", ["That's everybody. My feet have gone FLAT. They've gone flat in the shape of a store.", "Six o'clock. Nobody's coming in. It's just me and the hot dogs. We've got an understanding.", "That's everybody. I said \"have a good one\" eight times. I meant about FIVE of them."][Workshop._next("nwgulpend", 3)]]])
 	await Nights.finish("gulp", slips)
 
 

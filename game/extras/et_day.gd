@@ -75,7 +75,7 @@ class Pizza:
 		if i < 0: return
 		if i == 1:
 			if await Eats.short(s, "pz", 3): return
-			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I respect it. I'm the same with MOST things.", "It's hot. It's too hot. I've had some anyway. That's called COURAGE."].pick_random())
+			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with MOST things.", "It's hot. It's too hot. I've had some anyway. That's called COURAGE."].pick_random())
 			return
 		if not await Eats.rested(s, "pz"): return
 		var r: Array = ROUNDS[Eats.num("pz_at") % ROUNDS.size()]

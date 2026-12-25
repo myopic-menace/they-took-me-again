@@ -526,7 +526,7 @@ const NEIGHBORS := {
 		["WE PLAYED \"HUMANS\" AT RECESS. I WAS YOU. I STOOD BY MYSELF AND TALKED. IT WAS THE BEST PART."]],
 	"Glorna": [
 		["You've got a thread loose, dear. No, don't pull it. I had a neighbor who pulled it."],
-		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid as well."],
+		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid too."],
 		["Nobody has to eat, dear. I just stand in the doorway until they do."],
 		["I knitted you a scarf. I didn't know where your neck stopped, dear, so I kept going."],
 		["Barbara gave me a \"potholder\", dear. I've framed it. It's the first thing anybody's ever given me so that I WOULDN'T get hurt."],
@@ -700,7 +700,7 @@ const PASSING := {
 		["They called my name on the loudspeaker. My whole name. It was nice to hear it."]],
 	"Clown On A Break": [
 		["I went to a party last week. As a guest. They kept waiting."],
-		["These aren't big shoes. I've got big feet. Nobody's ever asked."],
+		["These aren't big shoes. I've got big feet. Everybody blames the shoes."],
 		["The flower squirts. I've been trying to water it."],
 		["I took the nose off for a minute. A lady screamed. I put it back on. She screamed again."],
 		["I've got a brother who's a mime. We don't talk. Well. I do."],

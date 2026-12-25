@@ -40,7 +40,7 @@ const WHO := {
 		"end": {"k": "You're a reliable source, Norbert. I don't say that. I looked it up, and I've never said that.", "r": "I've written your name on the folder. In pen.", "o": "My roommate's found the placemat. He's done the maze. I'll have to order another one."}},
 	"TinRoofTed": {"rank": 4, "sign": "\"There's always something on the roof.\"", "parts": [
 		{"says": "IT'S ON THE ROOF AGAIN. TEN IN THE MORNING. THUMP. THEN NOTHING\n\nI LIVE ALONE. I'M NOT SCARED. I'M TYPING THIS FROM THE BATH. THERE'S NO WATER IN IT",
-			"re": [["Stay in the bath. I'm WITH you.", "IT'S A GOOD BATH. IT'S CAST IRON", "k"], ["Every day? Or only WEEKDAYS?", "...NOT SUNDAYS. WHAT DOES IT DO ON SUNDAYS", "r"], ["Thump BACK.", "I DID. WITH A BROOM. IT DIDN'T COME ON THURSDAY. I THINK I HURT ITS FEELINGS", "o"]]},
+			"re": [["Stay in the tub. I'm WITH you.", "IT'S A GOOD BATH. IT'S CAST IRON", "k"], ["Every day? Or only WEEKDAYS?", "...NOT SUNDAYS. WHAT DOES IT DO ON SUNDAYS", "r"], ["Thump BACK.", "I DID. WITH A BROOM. IT DIDN'T COME ON THURSDAY. I THINK I HURT ITS FEELINGS", "o"]]},
 		{"says": "I'VE KEPT A LOG. 10:05. 10:05. 10:11 (RAIN).\n\nIT DOESN'T COME ON HOLIDAYS. WHAT KIND OF ALIEN GETS COLUMBUS DAY",
 			"re": [["One with a FAMILY.", "THAT MAKES IT BETTER SOMEHOW", "k"], ["A FEDERAL one.", "OH NO", "r"], ["Leave it a MUFFIN.", "I PUT ONE IN THE GUTTER. SOMETHING TOOK IT. IT WAS A SQUIRREL. WE MADE EYE CONTACT", "o"]]},
 		{"says": "DOT'S COMING WITH THE LONG LADDER. SHE'S DOING IT FOR SOUP\n\nWHAT IF IT'S NICE UP THERE, AND I'VE BEEN SHOUTING AT IT",

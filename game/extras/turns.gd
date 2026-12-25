@@ -10,7 +10,7 @@ const SETS := {
 	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "She's going to say things. I've got three papers. One of them's got her NAME on it, more or less.",
 		"papers": ["The Gulp 'n' Go sold every tender it had. Paid in quarters, and one pie.", "Four hundred bags. Empty. Not one crumb, and the sauce is still sealed.", "She patted a tender. She told it \"not yet\"."],
 		"says": [["I haven't bought a tender since June, hon. I've gone right off them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
-			["All right. We had a rush on. Folks came in and ate the lot.", 1, "...They were very tidy eaters."],
+			["All right. We had a rush on. Folks came in and ate everything.", 1, "...They were very tidy eaters."],
 			["I'd never let you go without, Norbert. You know that.", -1, "There's a basket under the counter. It's had your name on it since Monday."],
 			["And they're only tenders. There's nothing special about these ones.", 2, "You weren't meant to hear that. IT wasn't meant to hear that."]],
 		"no": ["That's got nothing to do with it, hon. More coffee?", "You've put down the wrong paper, sugar. I'll wait.", "Read it back to yourself, hon. Slowly."]},

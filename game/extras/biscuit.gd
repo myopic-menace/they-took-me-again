@@ -202,7 +202,7 @@ static func _backs(p: Place) -> void:
 		for j in 2: p.put("flowerbed", 91.2 + i * 3.1, 101.8 + j * 1.6, 0, {"w": 2.4})
 	# c7: a dog, or not
 	_put(p, "doghouse", 107.6, 102.8, 0, {}, u("bsc_dog", "A doghouse", ["\"BEWARE OF THE\". That's all it says. He got the rest of the SIGN.", "There's nobody in. There's a note. \"BACK IN SEVEN YEARS (ONE).\""], {"reach": 1.5}))
-	_put(p, "bsc_tramp", 115.2, 102.8, 0, {}, u("bsc_tramp", "A trampoline", "No. I know what you're thinking. The answer's no. ...It'd have to hold the HAT as well.", {"reach": 1.9}))
+	_put(p, "bsc_tramp", 115.2, 102.8, 0, {}, u("bsc_tramp", "A trampoline", "No. I know what you're thinking. The answer's no. ...It'd have to hold the HAT too.", {"reach": 1.9}))
 
 
 ## Behind Biscuit Street's houses. The bowling and the gas station have their backs to it.
