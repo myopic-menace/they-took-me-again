@@ -46,6 +46,9 @@ const HEARD := {
 	"sd_career": {
 		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I KNOW."], ["Norb", "What did you say?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
 		"Brad": [["Brad", "Bro. This kid asked me what I do. I said I debunk stuff. She said, \"Why?\""], ["Norb", "And what did you say?"], ["Brad", "I was there an HOUR, bro."]]},
+	"sd_inch": {
+		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the BALLPOINT?"], ["Dot", "That's what Dale asked."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Letter from the state. I'm officially five foot eight."], ["Norb", "Congratulations, Dale."], ["Sheriff Buckley", "I've got to wear the sticks home."]]},
 	"sd_him": {
 		"Wanda": [["Wanda", "You STAYED, sugar. I won the pool."], ["Norb", "There was a pool?"], ["Wanda", "Dale had one minute. I had four. Your mother had \"all night\", hon. She always does."]]},
 	"sd_ticket": {
