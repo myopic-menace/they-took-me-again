@@ -20,6 +20,9 @@ const EXPLAINS := {
 		"A song gets stuck in your head because your brain wants the END. That's not a tune. That's a HOSTAGE.",
 		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
 		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
+		"The first photograph of a person was of a man getting his shoes shined. Everybody ELSE had moved.",
+		"A camera sees everything in front of it. That's its whole problem. It never says which bit to LOOK at.",
+		"A remote control has two batteries so that each one can blame the OTHER.",
 		"A street sign tells you where you are. It never says how it KNOWS.",
 		"Hopscotch is a map. Nobody's ever told the KIDS where it goes.",
 		"A sign-up sheet's only a sheet till the first name. Then it's a TREATY.",
@@ -248,6 +251,8 @@ const EXPLAINS := {
 		"My blood type's B positive. That's not medical. It was on a MUG.",
 		# laws, etiquette, small rules
 		"You can't be arrested if you're still talking. That's not the law. But they're usually too POLITE.",
+		"If somebody stops to tie a slip-on, they know you're there. Wave. It confuses them.",
+		"An inspector always starts with the thing that's humming. So hum somewhere ELSE.",
 		"The five second rule's really four. They round it up so you feel SAFE.",
 		"There's no law against staring at a building. I've got a letter that says so. I've got nine letters.",
 		"It's illegal to sell a doughnut hole in Nebraska. Another thing they'd say, if it wasn't REAL.",
