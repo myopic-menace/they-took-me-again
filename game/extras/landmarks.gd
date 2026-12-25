@@ -51,7 +51,7 @@ const HOMES := [
 	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you GOT?"]],
 	[81, 18, "9aa8b8", "e8c050", []],
 ]
-const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE."]
+const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE.", "I said it was only me. That usually WORKS.", "There's a kettle going. Somebody's about to be IN.", "A curtain moved. I moved my hat. We've got a DIALOGUE.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
 const ASKED := ["What's the word?", "That's not the word.", "That was the word in MARCH.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
 const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I KNOW things about you.", "...Yes. It's Clifford.", "Clifford's got a COLD.", "What FLAVOR?"]
 const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good PLAN."]
