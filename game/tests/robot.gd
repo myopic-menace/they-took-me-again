@@ -320,6 +320,7 @@ func _sweep(share: String) -> void:
 					else:
 						if g.story.case_at(id) != q[0]: bad["%s: answers to %s: %s" % [s.id, g.story.case_at(id), what]] = 1
 						Keys._look(g.story, g.place) # he's on it, so whatever it's behind is open
+						WeeHours.settle(g) # and whoever it is has come back in
 						var way := g.place.path(from, g.place.things[id].at)
 						if way.is_empty() or (way[-1] - g.place.things[id].at).length() > g.place.things[id].reach + 0.8: bad["%s: can't walk to %s" % [s.id, what]] = 1
 					if had == null: G.cases.erase(q[0])

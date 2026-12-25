@@ -141,6 +141,7 @@ func _ready() -> void:
 	halo.light_specular = 0.0
 	halo.light_energy = 0.0
 	stage.world.add_child(halo)
+	for a in args: if a.begins_with("--hour="): Hours.at_all_hours = float(a.trim_prefix("--hour="))
 	if "--claus" in args:
 		G.wipe()
 		story.tell("claus")
@@ -605,7 +606,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 
 
 ## What's playing here at this hour.
-func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or hour < 19.5 and hour > 6 else "night"
+func tune() -> String: return place.tune if place.key not in ["pudding", "up_town"] or Hours.light(hour) else "night"
 
 
 ## It's got dark, or light, while he was out in it.
@@ -632,7 +633,7 @@ func _air() -> String:
 	if place.key in ["ship", "audit", "home", "noelbase"]: return "airship"
 	if place.key in ["under", "bunker"]: return "aircave"
 	if not place.sky or place.inside >= 0: return "airroom"
-	return "airday" if hour > 6.5 and hour < 19.5 and place.key not in ["noel", "noelroof"] else "airnight"
+	return "airday" if Hours.light(hour - 0.2) and Hours.light(hour) and place.key not in ["noel", "noelroof"] else "airnight"
 
 
 func dress(k: String, v: String) -> void:
@@ -1373,7 +1374,7 @@ var _medal := 0.0 # since he last looked in the mirror
 
 func _process(dt: float) -> void:
 	if absf(hour - _light_to) > 0.01:
-		hour = move_toward(hour, _light_to, dt * 1.6) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
+		hour = Hours.wind(hour, _light_to, dt) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
 	if not playing or norb == null or place == null:
 		return
