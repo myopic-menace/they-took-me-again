@@ -5,6 +5,7 @@ extends RefCounted
 
 const GAP := 400.0 # seconds between two bits of one story
 const BREATH := 100.0 # and between any two bits at all
+const AFTER := {"jar": "don", "cards": "third"} # so that two tender ones never come one right after the other
 
 const FIRST := {
 	"dog": {"title": "Regular Steve's Pet", "parts": [
@@ -55,13 +56,15 @@ const FIRST := {
 		["Ms. Quill", [["Ms. Quill", "Little Maisie wouldn't go home until she'd heard the end."], ["Norb", "It goes to SLEEP. That's all it is. It isn't a cover-up. It's had a long day, and somebody turns its lights off."], ["Norb", "I did the voice."], ["Ms. Quill", "I heard the voice. I had to go and stand in Biography."]]],
 		["Ms. Quill", [["Ms. Quill", "That's the last Saturday. You're paid up. I'll take the book now, please."], ["Norb", "...Do I HAVE to?"], ["Ms. Quill", "It belongs to the library, Mr. Plunkett."], ["Norb", "Okay. Okay. Mind his CORNER. It's soft. I used to... it got chewed."], [null, "stamp"], ["Ms. Quill", "There. Look inside."], ["Norb", "\"WITHDRAWN. PROPERTY OF N. PLUNKETT. TO BE READ OUT LOUD.\""], ["Norb", "..."], ["Ms. Quill", "Saturday, then. Ten o'clock. Shh."]]]]}}
 
-static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TALES).merged(NeighborsRound.TALES).merged(NeighborsCrossed.TALES)
+static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TALES).merged(NeighborsRound.TALES).merged(NeighborsCrossed.TALES).merged(NeighborsSilly.TALES).merged(NeighborsKept.TALES).merged(NeighborsBarrow.TALES)
 
 const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to ALL of it. I hardly corrected anybody.", "See the first five neighbors' stories to the end."],
 	"block": ["The Whole Block", "Ten of them. I know about the lettuce. I know about the SNEEZE.", "See the first ten neighbors' stories to the end."],
 	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."],
-	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the time."],
-	"crossed": ["Crossed Wires", "A spoon, a sleeve, and a man called Don. Nobody in this town ASKS. I'm the only one who ASKS.", "Find out about the spoons, the man who waves, and Don."]}
+	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the whispering."],
+	"crossed": ["Crossed Wires", "A spoon, a sleeve, and a man called Don. Nobody in this town ASKS. I'm the only one who ASKS.", "Find out about the spoons, the man who waves, and Don."],
+	"kept": ["Good Keeping", "A jar, a gray coat and a card. Somebody's been looking after this whole town. NOBODY confessed.", "Find out who's in the jar, who's in the third row, and who knows what you did."],
+	"silly": ["Nobody Learned Anything", "A jar of beans, a man with my name, and nine birthdays. I looked for the MEANING. There was pie.", "Find out how many beans there were, who the other N. Plunkett is, and how old Gus is."]}
 
 
 static func box() -> Dictionary:
@@ -72,12 +75,17 @@ static func at(id: String) -> int:
 	return int(box().get(id, 0))
 
 
+## What people say in the story that stops being so, once one of these has got this far: {which: [how far, a bit of the line]}
+const STALE := {"hedge": [3, "five foot four on your side"], "soup": [1, "been tomato since 1996"]}
+static func stale(line: String) -> bool: return STALE.keys().any(func(k: String) -> bool: return at(k) >= STALE[k][0] and STALE[k][1] in line)
+
+
 static func over(id: String) -> bool:
 	return at(id) >= TALES[id].parts.size()
 
 
 static func medal(id: String) -> bool:
-	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and NeighborsMore.TALES.keys().all(over) and FIRST.keys().all(over) or id == "across" and NeighborsAcross.TALES.keys().all(over) or id == "around" and NeighborsRound.TALES.keys().all(over) or id == "crossed" and NeighborsCrossed.TALES.keys().all(over)
+	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and NeighborsMore.TALES.keys().all(over) and FIRST.keys().all(over) or id == "across" and NeighborsAcross.TALES.keys().all(over) or id == "around" and NeighborsRound.TALES.keys().all(over) or id == "crossed" and NeighborsCrossed.TALES.keys().all(over) or id == "kept" and NeighborsKept.TALES.keys().all(over) or id == "silly" and NeighborsSilly.TALES.keys().all(over)
 
 
 ## Which place the next bit of it's told in.
@@ -87,7 +95,7 @@ static func where(id: String) -> String:
 
 ## One he's carrying from one of them to the next: it can go straight on, if he does.
 static func _warm(id: String) -> bool:
-	return (NeighborsAcross.TALES.has(id) or NeighborsRound.TALES.has(id) or NeighborsCrossed.TALES.has(id)) and at(id) > 0 and at(id) not in TALES[id].slow
+	return (NeighborsAcross.TALES.has(id) or NeighborsRound.TALES.has(id) or NeighborsCrossed.TALES.has(id) or NeighborsKept.TALES.has(id) or NeighborsSilly.TALES.has(id) or NeighborsBarrow.TALES.has(id)) and at(id) > 0 and at(id) not in TALES[id].slow
 
 
 ## The story somebody's got the next bit of, if it's time for it.
@@ -96,7 +104,9 @@ static func ready(who: String) -> String:
 	var breath := G.seconds < float(box().get("breath", 0.0))
 	for id: String in TALES:
 		if over(id) or breath and not _warm(id) or where(id) != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
-		if at(id) == 0 and NeighborsCrossed.TALES.has(id) and NeighborsCrossed.TALES.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k)): continue # these three go one at a time
+		if at(id) == 0 and [NeighborsCrossed.TALES, NeighborsKept.TALES, NeighborsSilly.TALES, NeighborsBarrow.TALES].any(func(l: Dictionary) -> bool: return l.has(id) and l.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k))): continue # each of these three go one at a time
+		if id == "barrow" and at(id) == 0 and not NeighborsBarrow.can(): continue
+		if at(id) == 0 and AFTER.has(id) and not over(AFTER[id]): continue
 		if TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
 	return ""
 
@@ -123,7 +133,7 @@ static func hello(s: Story, who: String) -> bool:
 	var g := s.g
 	if id == "dog" and n == 4: await _bury(g)
 	g.face(g.place.folk[who], g.norb)
-	await s._case_talk(NeighborsCrossed.told(id, n, part[1]))
+	await s._case_talk(NeighborsKept.told(id, n, NeighborsCrossed.told(id, n, part[1])))
 	if part.size() > 2:
 		g.lock()
 		var i := await g.ask(part[2])
@@ -134,6 +144,8 @@ static func hello(s: Story, who: String) -> bool:
 	if id == "spoon" and n == 5: await NeighborsSpoon.go(g)
 	if id == "don" and n == 5: await NeighborsDon.go(g)
 	if id == "wave" and n == 4: await NeighborsHose.go(g)
+	if id == "jar" and n == 5: await NeighborsJars.go(g)
+	if id == "gus" and n == 6: await NeighborsBulb.go(g)
 	box()[id] = n + 1
 	box()["t_" + id] = G.seconds + (3.0 if not over(id) and _warm(id) else GAP)
 	box()["breath"] = G.seconds + BREATH
@@ -176,6 +188,8 @@ static func people(p: Place) -> void:
 	NeighborsAcross.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	NeighborsRound.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	NeighborsCrossed.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
+	NeighborsKept.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
+	NeighborsSilly.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	if p.key != "pudding": return
 	if at("dog") >= 5 or G.did("nb_grave"):
 		var n := clampi(at("dog") - 4, 0, 3)
@@ -227,7 +241,13 @@ static func robot(g: Game) -> void:
 		for n: int in TALES[id].parts.size():
 			var who: String = TALES[id].parts[n][0]
 			if G.place != where(id): await g.go(where(id), {"pudding": "square", "farm": "arrive", "basement": "room", "hill": "bus"}[where(id)])
+			if who == "Dad" and not g.place.folk.has("Dad"): g.place.person("Dad", 12.2, 2.4, 180)
 			G.seconds += GAP + 1.0
+			G.hour = 12.0 # everybody's open
+			for q: GDScript in [Eats, Shops, Services]: q.people(g.place)
+			for k: String in g.place.get_meta("shops", {}): Shops._see_to(g.place, k, g.norb.position)
+			for q: GDScript in [Eats, Shops, Services]:
+				for k: String in q.all(): q.sub("met")[k] = true # and he's been in before
 			for k: String in TALES: # the others can wait
 				if k != id: box()["t_" + k] = G.seconds + 9999.0
 			if ready(who) != id: push_error("ROBOT FAILED: %s has nothing to say about %s" % [who, id])
@@ -239,10 +259,14 @@ static func robot(g: Game) -> void:
 		print("TALE ", id)
 	await g.go("basement", "room")
 	await g.go("pudding", "square")
-	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don"]:
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don", "nb_jars", "nb_ends", "nb_card", "nb_voice", "nb_barrow", "nb_pickles", "nb_gusday"]:
 		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
 	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
 	if not Medals.earned("around"): push_error("ROBOT FAILED: no medal for the three that go in a circle")
 	if not Medals.earned("crossed"): push_error("ROBOT FAILED: no medal for the three that never happened")
+	for k: String in STALE: # and each of those is still a line of somebody's
+		if not str(Story.CHATS).contains(STALE[k][1]): push_error("ROBOT FAILED: nobody says that any more: " + STALE[k][1])
+	if not Medals.earned("barrow"): push_error("ROBOT FAILED: no medal for the wheelbarrow")
+	if not Medals.earned("kept"): push_error("ROBOT FAILED: no medal for the three that somebody kept going")
 	if not Medals.earned("block"): push_error("ROBOT FAILED: no medal for all ten")
 	if not Medals.earned("neighbors"): push_error("ROBOT FAILED: no medal")

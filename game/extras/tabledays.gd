@@ -50,7 +50,7 @@ const DAYS := {
 		"folk": {"Wanda": [["Wanda", "I'm not allowed in the bake sale, sugar."], ["Norb", "Why NOT?"], ["Wanda", "They said it's like a shark at a swim meet."]], "Sheriff Buckley": [["Sheriff Buckley", "I put a pie in this year. Did you see it?"], ["Norb", "I saw it from across the ROAD, Dale."], ["Sheriff Buckley", "I wanted it to be sturdy."]], "Kiran": [["Kiran", "I made brownies out of a box, man. I left them in the box. People like the box."]]},
 		"mom": [["Norb", "I went to the bake sale."], ["Mom", "Did you see mine?"], ["Norb", "Which one was YOURS?"], ["Mom", "The empty plate, hon. It went at five past eight."]]},
 	"photo": {"name": "THE TOWN PHOTO", "pad": "They're taking the TOWN PHOTO. I'll have to be CAREFUL.", "sign": "SMILE", "prop": "camera",
-		"hi": [["Lloyd", "Everybody in, please. It goes up in the town hall for a year."], ["Norb", "And who LOOKS at it?"], ["Lloyd", "Whoever's in line for the bathroom."]],
+		"hi": [["Lloyd", "Everybody in, please. It goes up in city hall for a year."], ["Norb", "And who LOOKS at it?"], ["Lloyd", "Whoever's in line for the bathroom."]],
 		"ask": ["Stand at the back", "Stand in the MIDDLE", "\"I'll hold the camera.\""],
 		"out": [[[["Lloyd", "I can only see a hat."], ["Norb", "PERFECT."], ["Lloyd", "...It's come out nice, actually. You look like you're coming up over the hill."]], 0, 1], [[["Norb", "If I'm in the middle, they can't crop me OUT."], ["Lloyd", "Big smile."], ["Norb", "This IS it."]], 0, 1], [[["Lloyd", "You sure? You won't be in it."], ["Norb", "Somebody's got to know who was STANDING there."], ["Lloyd", "I'll write you on the back. \"Taken by.\""]], 3, 1]],
 		"twice": "It's drying. Somebody's got three hands in it. I'm not saying WHO.",

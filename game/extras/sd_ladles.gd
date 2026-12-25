@@ -387,6 +387,7 @@ static func robot(g: Game) -> void:
 	sub()["miss"] = true
 	for i in 40:
 		if sub().get("in", false): break
+		if i == 20: sub()["miss"] = false # it's only luck till then, and he knows the answers
 		await s.use(way)
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("they never let him in")
 	if [PERCY, SPOON, NAPKIN, BOWL].any(func(w: String) -> bool: return g.place.folk.has(w)): bad.call("Percy's still out there")

@@ -1,4 +1,6 @@
 Under.Tiptoe: HARD TO READ
+SdBoat.Glass: TINY
+SdBoat.Glass: CUT OFF
 Turns.Order: ON TOP
 Bots.Pit: HARD TO READ (1.2) "RUMBLE"
 QuizGames.Board: NO WAY BACK

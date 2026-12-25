@@ -316,7 +316,7 @@ static func tick(g: Game, dt: float) -> void:
 
 
 static func hello(s: Story, who: String) -> bool:
-	if not TALK.has(who): return false
+	if not TALK.has(who) or Neighbors.ready(who) != "": return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
 	var i := int(box().get("t_" + who, 0))
 	box()["t_" + who] = i + 1
