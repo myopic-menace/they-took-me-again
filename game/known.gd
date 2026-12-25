@@ -206,7 +206,7 @@ const TOWN := {
 	"tq_book": "Skillet Road",
 	"tq_camp": "Little park",
 	"tq_cars": "Maple Street",
-	"tq_crate": "Funerals, Pickle Street",
+	"tq_crate": "Pickle Street",
 	"tq_hole": "Skillet Road",
 	"tq_man0": "Coffee, Gravy Boulevard",
 	"tq_paint": "Syrup Street",
