@@ -808,7 +808,7 @@ static func homeworld(p: Place) -> void:
 	p.put("rug", 63.6, 17.6, 0, {"w": 3.4, "d": 2.4, "c": "5a7a8a"})
 	p.put("bulblamp", 60.7, 20.2)
 	p.put("stairs_down", 71.3, 16.8, 0, {"c": "ffffff"}, u("zibdown", "Down to the sub-basement", "", {"reach": 1.7}))
-	p.put("picture", 64.4, 14.08, 0, {"c": "b0a0c0", "w": 0.8}, u("glornapic", "Photo", "Two moms at a bowling alley, arms round each other. One of them has more arms round than the other."))
+	p.put("picture", 64.4, 14.08, 0, {"c": "b0a0c0", "w": 0.8}, u("glornapic", "Photo", "Two moms at a bowling alley, arms around each other. One of them has more arms around than the other."))
 	p.put("fridge", 60.6, 9.5, 0, {"c": "98b8a4"}, u("glornafridge", "Fridge", "Three meatloaves. One labeled \"NOT YOURS\", one labeled \"ZIB\", one unlabeled. Oh no. It's universal."))
 	p.put("stove", 62.0, 9.4, 0)
 	p.put("sink", 63.0, 9.35, 0)

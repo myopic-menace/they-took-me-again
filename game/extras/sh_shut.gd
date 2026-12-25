@@ -9,6 +9,7 @@ const FACTS := ["Banks shut at three so that they've got time to count it. If th
 
 static func build(p: Place, id: String, x: int, z: int) -> void:
 	var r := Rect2i(x, z, 10, 8)
+	p.ground(x - 1, z + 8, 12, 3, Places.WALK, 13)
 	p.spots["sh_" + id] = Vector3(x + 5.5, 0, z + 9.4)
 	if id == "bn":
 		Closed.building(p, "sh_bn", r, BANK.merged({"windows": [[x + 1, z + 8, 0, 2], [x + 7, z + 8, 0, 2], [x + 10, z + 3, 1, 3]], "doors": [[x + 4, z + 8, 0, "sh_bn_door", {"wide": 2, "name": "First Pudding Savings", "c": "4a3a2a", "verb": "Knock",

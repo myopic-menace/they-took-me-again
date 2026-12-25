@@ -568,7 +568,7 @@ static func _led(s: Story, id: String) -> void:
 					q.wait = 0.0
 				Sound.play("munch")
 				g.bark("Here, girl! ...I can hear it going DOWN. Go. GO.")
-		"hm_l_bed": g.bark("It's got a canopy. It's got a step up. There's a dent in the blanket. The dent just turned ROUND.")
+		"hm_l_bed": g.bark("It's got a canopy. It's got a step up. There's a dent in the blanket. The dent just turned AROUND.")
 		"hm_l_album":
 			await g.play(HmMinis.Album.new({"page": true}))
 			if at("done_led") > 0: return
@@ -592,14 +592,14 @@ static func _jogs(s: Story, id: String) -> void:
 				return
 			await say(s, [["Norb", "It's five years of mail. Somewhere in here there's a NAME."], ["Norb", "I'll keep what's got handwriting on it. The rest wants to sell him a gutter."]])
 			await g.play(HmMinis.Mail.new({}))
-			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's MILES?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2019. He's been round this street every day SINCE. He just doesn't know which one's his."]])
+			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's MILES?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2019. He's been around this street every day SINCE. He just doesn't know which one's his."]])
 			put("home")
 			await _card(s, "jog")
 			await say(s, [["Norb", "Somebody's got to tell him. Somebody's got to CATCH him first."]])
 
 
 static func _miles(s: Story) -> void:
-	await say(s, [["Norb", "STOP! MILES! STOP!"], ["Jogging Man", "Can't stop! Heart r... What did you call me?"], ["Norb", "Miles. It's on your MAIL."], ["Jogging Man", "I've got MAIL?"], ["Norb", "You've got a HOUSE. Number 5. It's orange. It's right THERE."], ["Jogging Man", "..."], ["Jogging Man", "I only went out for ten minutes. And there was a dog. And when I looked round, they were all just... houses."], ["Norb", "You've run past it for five YEARS."], ["Jogging Man", "I thought, \"That one's nice.\" Every time. I thought, \"I bet he's happy.\""]])
+	await say(s, [["Norb", "STOP! MILES! STOP!"], ["Jogging Man", "Can't stop! Heart r... What did you call me?"], ["Norb", "Miles. It's on your MAIL."], ["Jogging Man", "I've got MAIL?"], ["Norb", "You've got a HOUSE. Number 5. It's orange. It's right THERE."], ["Jogging Man", "..."], ["Jogging Man", "I only went out for ten minutes. And there was a dog. And when I looked around, they were all just... houses."], ["Norb", "You've run past it for five YEARS."], ["Jogging Man", "I thought, \"That one's nice.\" Every time. I thought, \"I bet he's happy.\""]])
 	var i := await Workshop.choose(s, ["\"Go home, Miles.\"", "\"One more lap. Then go home.\""])
 	await say(s, [["Jogging Man", "I don't know if my legs know how."], ["Norb", "It's just walking. It's running, for people with TIME."]] if i == 0 else [["Jogging Man", "One more. A SLOW one. I want to look at it."], ["Norb", "Take your time."], ["Jogging Man", "...Nobody's ever SAID that to me."]])
 	await s.g.ui.fade(1.0, 0.5)
@@ -663,7 +663,7 @@ static func _sev(s: Story, id: String) -> void:
 			await say(s, [["Norb", "Somebody's worn a dip in it. It's not ONE dip. It's six dips. On top of each other."], ["Norb", "It points out of the window. It points at a house. It's got a green dish in the yard, and a... "], ["Norb", "That's MY house."]] if at("chair") == 0 else [["Norb", "It fits. It didn't fit yesterday. ...That's seven dips."]])
 			put("chair")
 		"hm_7_scope": g.bark("That's my dish. That's my lawn. That's my WINDOW. I can see my other hat." if at("log") == 0 else "There's nobody in. He's over HERE.")
-		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way round. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")
+		"hm_7_rota": g.bark("\"MON, DALE. TUE, A PETERSON.\" It goes all the way around. \"SUN\" just says \"...\"" if at("log") == 0 else "\"SUN: NORBERT.\" I've filled it in. In PEN.")
 		"hm_7_log":
 			if at("log") == 0: await _finale(s)
 			elif await HmReports.log_book(s): pass

@@ -203,7 +203,7 @@ func steps() -> Array:
 			await say("Norb", ["\"DO NOT USE INDOORS. DO NOT USE NEAR A SHERIFF.\" It's all on the LABEL.", "It's a good floor. It's never told me it was something ELSE.", "You were only doing your job. I'm not angry at YOU."][await g.ask(["(Read the label again.)", "(Sit down on the floor.)", "(Say something to the machine.)"])])
 			g.hush()
 			await g.wait(0.8)
-			await say("Norb", "Right. The pipe goes up and out to the town. But if I turn a few of these round, it goes to the BREAK ROOM.")
+			await say("Norb", "Right. The pipe goes up and out to the town. But if I turn a few of these around, it goes to the BREAK ROOM.")
 			g.hush()
 			g.loose()
 			await g.play(Pipes.new({"title": "SWAMP GAS, MARK FOUR", "to": "BREAK ROOM"}))

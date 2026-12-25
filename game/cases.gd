@@ -50,7 +50,7 @@ const TOWN := [
 
 	{"id": "pump", "from": 2, "title": "Pump Four", "lead": "The Gulp 'n' Go has pumps one, two and four. Dot says there's no pump four. Dot also says there's no pump three.",
 		"stops": [
-			{"at": "pump", "hint": "Count the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "One. Two. And no three. You don't skip a number unless you're hiding a number."], ["Norb", "There's a hose. It goes round the back of the building. Follow the hose, Norbert."]]},
+			{"at": "pump", "hint": "Count the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "One. Two. And no three. You don't skip a number unless you're hiding a number."], ["Norb", "There's a hose. It goes around the back of the building. Follow the hose, Norbert."]]},
 			{"at": "pump4", "hint": "Follow the hose behind the Gulp 'n' Go.", "talk": [["Norb", "Pump four. It's REAL. It's got a smiley face on it, and it's the least happy thing I've ever seen."], ["Norb", "I'll just take a small sample. For science."], [null, "squeak"], ["Norb", "Oh. OH. My voice is up HERE now. What have they DONE to me?"]]}],
 		"at": "@Dot", "hint": "Confront Dot at the Gulp 'n' Go counter.", "talk": [["Dot", "There's no pump four."], ["Norb", "Then what did I just BREATHE, Dot?"]],
 		"q": ["Secret gas, for secret cars", "Helium", "The truth"], "right": 1,
@@ -78,8 +78,8 @@ const TOWN := [
 		"at": "@Ms. Quill", "hint": "Ask Ms. Quill who has it.", "talk": [["Norb", "Who has the book, Ms. Quill?"], ["Ms. Quill", "Library records are private, Mr. Plunkett."], ["Norb", "Blink if I'm right."]],
 		"q": ["The Sheriff", "Everybody", "The book has itself"], "right": 1,
 		"wrong": ["He had it in March. He didn't finish it. He cried at step four.", "", "That's rather good. No."],
-		"after": [["Ms. Quill", "...It's been round the whole town. Twice."], ["Norb", "They're ALL reading it. Every one of them. How to throw a surprise... COUP."], ["Ms. Quill", "Mr. Plunkett."], ["Norb", "A surprise COUP, Ms. Quill!"], ["Ms. Quill", "Shh."], ["Norb", "That's exactly what they WANT."]],
-		"truth": "The whole town is passing round one book. In secret. Smiling.", "end": "\"How To Throw A Surprise ____\". A name's pencilled inside the cover: N.P."},
+		"after": [["Ms. Quill", "...It's been around the whole town. Twice."], ["Norb", "They're ALL reading it. Every one of them. How to throw a surprise... COUP."], ["Ms. Quill", "Mr. Plunkett."], ["Norb", "A surprise COUP, Ms. Quill!"], ["Ms. Quill", "Shh."], ["Norb", "That's exactly what they WANT."]],
+		"truth": "The whole town is passing around one book. In secret. Smiling.", "end": "\"How To Throw A Surprise ____\". A name's pencilled inside the cover: N.P."},
 
 	{"id": "numbers", "from": 3, "title": "The Numbers Station", "lead": "Every morning at six, a voice on the radio reads out numbers. \"Seven. Nine. Four. Eggs. Milk. Four.\"",
 		"stops": [
@@ -128,7 +128,7 @@ const TOWN := [
 		"stops": [
 			{"at": "@Ranger Pip", "place": "east", "hint": "Ask the ranger at The Falls Experience, on Route 9.", "talk": [["Norb", "Ranger. Your waterfall turns off at nine."], ["Ranger Pip", "All waterfalls turn off at nine. That's just science."], ["Norb", "Niagara doesn't."], ["Ranger Pip", "Niagara's got FUNDING."]]},
 			{"at": "binoculars", "place": "east", "hint": "Use the pay binoculars. They're right by the rail.", "talk": [["Norb", "Twenty five cents. Rocks. Water. A duck. Hello, duck."], ["Norb", "Wait. Zoom in. There's a TAP. Behind the rocks. There's a tap on the WATERFALL."]]},
-			{"at": "hosereel", "place": "east", "hint": "Go round the east end of the water, and look behind the rocks.", "talk": [["Norb", "A garden hose. Green. Two inches. It goes all the way back to town."], ["Norb", "And it's got a label. \"PROPERTY OF GULP 'N' GO. PLEASE STOP ASKING.\""]]}],
+			{"at": "hosereel", "place": "east", "hint": "Go around the east end of the water, and look behind the rocks.", "talk": [["Norb", "A garden hose. Green. Two inches. It goes all the way back to town."], ["Norb", "And it's got a label. \"PROPERTY OF GULP 'N' GO. PLEASE STOP ASKING.\""]]}],
 		"at": "@Dot", "hint": "Have a word with Dot at the Gulp 'n' Go.", "talk": [["Norb", "Pudding Falls, Dot. What's it made of?"], ["Dot", "Water."], ["Norb", "WHOSE water, Dot?"]],
 		"q": ["Yours. It's a hose.", "Nobody's. It's a hologram.", "It's Blue."], "right": 0,
 		"wrong": ["", "It gets you wet, Norbert.", "That's the pond. Don't mix them up. Really. Don't mix them."],
@@ -290,7 +290,7 @@ const TOWN := [
 		"at": "@Lonesome Lou", "place": "hill", "hint": "Go and tell Lou. Gently. He's on.", "talk": [["Lonesome Lou", "Shh. I've got ninety seconds, and then it's the weather."], ["Norb", "It's the weather I've come about, Lou."]],
 		"q": ["\"You've got a machine that makes RAIN.\"", "\"It's not the SKY you've been looking at.\"", "\"Who's PAYING you to say showers?\""], "right": 1,
 		"wrong": ["Son, I haven't got a machine that makes COFFEE.", "", "Nobody's paid me since 1991."],
-		"after": [["Norb", "It's a sprinkler, Lou. It's Mrs. Hendershot's sprinkler. It's on a timer."], ["Lonesome Lou", "..."], ["Lonesome Lou", "I called off the Fourth of July, son. ELEVEN times."], ["Norb", "I know."], ["Lonesome Lou", "I've not been outside since '96. I didn't want to get wet."],
+		"after": [["Norb", "It's a sprinkler, Lou. It's Mrs. Hendershot's sprinkler. It's on a timer."], ["Lonesome Lou", "..."], ["Lonesome Lou", "I called off the Fourth of July, son. ELEVEN times."], ["Norb", "I know."], ["Lonesome Lou", "I haven't been outside since '96. I didn't want to get wet."],
 			["Norb", "You could look out of the window."], ["Lonesome Lou", "What window?"], ["Norb", "...Tell you what. I'm out there all the time. I've got a HAT. I could do it."], ["Lonesome Lou", "You'd go outside? Every day? And look UP?"], ["Norb", "I've been doing it for thirty years. Nobody's ever ASKED."]],
 		"truth": "The WPUD weather is one sprinkler. It's been right about that sprinkler for forty years. I do the weather now. I look up, and I say what I see. Nobody can stop me. It's my JOB.", "end": "Lou's got next week's forecast written down already. \"TUESDAY. DRY, INDOORS. BRING A CHAIR. N.P.\""},
 
@@ -351,8 +351,8 @@ const TOWN := [
 		"stops": [
 			{"at": "n_milk", "place": "school", "hint": "The milk, in the cafeteria at Pudding Falls High. Look at him. LOOK at him.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT.\" There's no picture. There's just a gray square, with a hat drawn on it."], ["Norb", "And a phone number. Five five five, oh one four seven. That's the PUMP AND PANTRY."]]},
 			{"at": "@Dot", "hint": "The number's for the Pump & Pantry. Ask Dot how long she's been looking for me.", "talk": [["Norb", "I'm here, Dot. You can stop looking. I've been FOUND."], ["Dot", "That's nice, hon. Who lost you?"], ["Norb", "YOU did! You put me on the MILK!"], ["Dot", "...Oh! I was on the yearbook committee. We ran a notice. Gus did the printing, at the dairy."]]},
-			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You printed my face on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes round the back."]]}],
-		"at": "n_milk", "place": "school", "hint": "Short carton. It goes round the BACK. Turn it over.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT...\" Okay. Round the back. Slowly."]],
+			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You printed my face on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes around the back."]]}],
+		"at": "n_milk", "place": "school", "hint": "Short carton. It goes around the BACK. Turn it over.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT...\" Okay. Around the back. Slowly."]],
 		"q": ["\"...REWARD OFFERED.\"", "\"...PHOTO. PLEASE BRING ONE IN.\"", "\"...LAST SEEN IN A BASEMENT.\""], "right": 1,
 		"wrong": ["No. There's no reward. That STINGS, actually.", "", "No. That's just TRUE. That's not NEWS."],
 		"after": [["Norb", "\"MISSING: NORBERT PLUNKETT'S PHOTO. PLEASE BRING ONE IN. WE'D LIKE HIM IN THE BOOK.\""], ["Norb", "..."], ["Norb", "They wanted me in the BOOK."], ["Norb", "They put it on eleven thousand cartons. And I don't DRINK milk. I told everybody why. For an HOUR."], ["Norb", "I've got one here. It's from the graduation. Mom gave me nine copies."], ["Norb", "There. Page nineteen. \"NORBERT PLUNKETT. PICTURED.\""]],
@@ -364,7 +364,7 @@ const TOWN := [
 		"at": "mayor", "place": "pudding", "hint": "Go and see how the new mayor's getting on. He's in the square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett. Independent press. Nobody gets to be this popular by ACCIDENT."], [null, "honk"]],
 		"q": ["He's a PLANT", "He's a SPY", "He's just GOOD at it"], "right": 2,
 		"wrong": ["He can't be a plant. He EATS plants. I've watched him do it.", "A spy would've asked me something by now.", ""],
-		"after": [["Norb", "Nine years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive ROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
+		"after": [["Norb", "Nine years, nobody fixed a pothole. He's done three since Friday."], ["Norb", "...He's sitting in them. People drive AROUND him."], [null, "honk"], ["Norb", "No further questions, Your Honor. ...Actually, one. Is it true about the PENSION?"], [null, "honk"], ["Norb", "Finally. A straight answer."]],
 		"truth": "The last mayor was cardboard, and the new one's a goose. Things are looking up. I got two hundred and six votes. I've still got the list.", "end": "His first official order's pinned to the statue. It's a footprint. \"TUESDAY: PUBLIC HOLIDAY. ONE TOWN, ONE CAKE. N.P.\""},
 
 	{"id": "golden", "from": 2, "gift": "goldfedora", "title": "The Golden Tender", "lead": "Every tender in this county comes from one place. Batterby's. Nobody's seen inside since 1961. Nobody goes IN. And now there's five golden tickets.",
@@ -422,7 +422,7 @@ const TOWN := [
 		"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff's back on duty. He's not Not The Sheriff any more.", "talk": [["Sheriff Buckley", "Good game, Norbert. I've still got a coaster stuck to my boot."], ["Norb", "It came back. Old Twenty. It was in the box this morning. On the sock."], ["Sheriff Buckley", "Did it? Well. How about that."], ["Norb", "It's got a little HOLE in it. Somebody's drilled a little hole."], ["Sheriff Buckley", "..."]],
 		"q": ["\"You're under ARREST.\"", "\"Will it still roll?\"", "\"It was the CHAIR.\""], "right": 1,
 		"wrong": ["You can't arrest me, Norbert. I'd have to do the paperwork.", "", "He couldn't have. He's got no HANDS."],
-		"after": [["Sheriff Buckley", "I expect so. Give it a go."], [null, "roll"], ["Norb", "Twenty."], ["Sheriff Buckley", "You're a lucky man."], ["Norb", "It's not LUCK. I've had a look at it, in the daylight. I'd never looked before. They're ALL twenties."], ["Sheriff Buckley", "...All of them?"], ["Norb", "Every side. My dad gave me that die."], ["Sheriff Buckley", "..."], ["Norb", "I'm still going to use it."], ["Sheriff Buckley", "I would."]],
+		"after": [["Sheriff Buckley", "I expect so. Give it a try."], [null, "roll"], ["Norb", "Twenty."], ["Sheriff Buckley", "You're a lucky man."], ["Norb", "It's not LUCK. I've had a look at it, in the daylight. I'd never looked before. They're ALL twenties."], ["Sheriff Buckley", "...All of them?"], ["Norb", "Every side. My dad gave me that die."], ["Sheriff Buckley", "..."], ["Norb", "I'm still going to use it."], ["Sheriff Buckley", "I would."]],
 		"truth": "I rolled a one. In front of everybody. And four people who can't agree what DAY it is looked at it, and said it was a twenty. That's a conspiracy. That's the biggest one I've ever been in the middle of. I'm not going to look into it.", "end": "There was a bit of ribbon in the box, too. And a tag. \"ONE KEYRING, DRILLED AND POLISHED. FOR N.P. PICK UP BEFORE TUESDAY.\" So N.P.'s got KEYS now."},
 
 	{"id": "fedorajob", "from": 2, "gift": "ladyfedora", "title": "The Fedora Job", "lead": "The very first fedora in the world is in the county museum. It's been in a CRATE for forty years. And nobody's allowed to read the label. What are they HIDING?",
@@ -441,7 +441,7 @@ const TOWN := [
 		"q": ["\"Time broke. And you're covering for it.\"", "\"You were all PRACTICING something.\"", "\"It was Brad.\""], "right": 1,
 		"wrong": ["If time had broken, Norbert, I'd have caught up on my reading.", "", "Brad was hit with a ladder five times. If it were his idea, he'd have worn a helmet."],
 		"after": [["Ms. Quill", "Practicing? What on earth for?"], ["Norb", "I don't KNOW. That's why it's a mystery. Who needs to practice saying HELLO?"], ["Ms. Quill", "Some of us are very bad at it."], ["Norb", "...Yeah."], ["Norb", "Did it help?"], ["Ms. Quill", "I think it did, Norbert. I think it helped quite a lot."]],
-		"truth": "Time's fine. It was them. The whole town did the same morning, five days running, off a clipboard. Nobody'll say what it was FOR. I had five perfect chances to be a better person. I used one. That's twenty percent.", "end": "There was a page in the gutter, by one of the crosses. \"FIFTH GO. MUCH BETTER. SHERIFF: STOP SAYING IT EARLY. N.P. MUSTN'T GUESS.\""},
+		"truth": "Time's fine. It was them. The whole town did the same morning, five days running, off a clipboard. Nobody'll say what it was FOR. I had five perfect chances to be a better person. I used one. That's twenty percent.", "end": "There was a page in the gutter, by one of the crosses. \"FIFTH GO. MUCH BETTER. SHERIFF: STOP SAYING IT EARLY. N.P. CAN'T GUESS.\""},
 
 	{"id": "tenth", "from": 3, "gift": "duckfedora", "title": "The Tenth One's Free", "lead": "There's a card in the mailbox. It's got ten little squares on it, and three of them are STAMPED. Eye contact. Small talk. A snack. ...Somebody's keeping COUNT.",
 		"stops": [
@@ -560,7 +560,7 @@ const TOWN := [
 			{"at": "lakesign", "place": "lake", "hint": "The Number 9 goes out to Lake Disappointment. Read the sign by the dock.", "talk": [["Norb", "\"No swimming. No fishing. No monster.\""], ["Norb", "Two of those are RULES. One of them's a DENIAL."]]},
 			{"at": "@Ranger Peg", "place": "lake", "hint": "Talk to the ranger. She's by the dock.", "talk": [["Ranger Peg", "Officially? There's no monster."], ["Norb", "And UNofficially?"], ["Ranger Peg", "Unofficially, it's had two paddles, a picnic, and most of a wedding."], ["Norb", "I'll need a boat."], ["Ranger Peg", "Take the Unsinkable. It's the third one."]]},
 			{"at": "rowboat", "place": "lake", "hint": "Take the rowboat out. It's tied up at the dock.", "talk": [["Norb", "I've never rowed. I've WATCHED rowing. I've had OPINIONS about rowing."]], "mini": "row", "then": [["Norb", "I got it. I got the neck, the head, and a little bit of a DOOR."], ["Norb", "...Why has it got a door?"]]}],
-		"at": "@Ranger Peg", "place": "lake", "hint": "Show Ranger Peg the photo.", "talk": [["Ranger Peg", "Well. Look at that. You got her good side."], ["Norb", "It's got bolts, Peg. It's got a DOOR. And there's a banner round its neck."]],
+		"at": "@Ranger Peg", "place": "lake", "hint": "Show Ranger Peg the photo.", "talk": [["Ranger Peg", "Well. Look at that. You got her good side."], ["Norb", "It's got bolts, Peg. It's got a DOOR. And there's a banner around its neck."]],
 		"q": ["\"It's a plesiosaur, in a DISGUISE.\"", "\"It's a parade float. And you SANK it.\"", "\"It's the Navy. They're hiding a DUCK.\""], "right": 1,
 		"wrong": ["Where would it get the bolts?", "", "...I can't talk about the duck."],
 		"after": [["Ranger Peg", "Founders' Day, 1974. Forty foot of goose. \"The Goose Of Progress\". I was nineteen, and I said I could drive it."], ["Norb", "And you couldn't."], ["Ranger Peg", "I could drive it. I couldn't STOP it."], ["Ranger Peg", "She floats up whenever it's warm. First time, some fella from Dayton screamed \"MONSTER\". And I thought, well. That's better than \"PEG\"."],
@@ -717,7 +717,7 @@ const TOWN := [
 		"stops": [
 			{"at": "@Skip", "place": "fair", "hint": "The Harvest Fair, on the Number 9. Ask the kid who runs the wheel.", "talk": [["Norb", "Why can't you stop the wheel?"], ["Skip", "I can stop the wheel."], ["Norb", "Then why DON'T you?"], ["Skip", "Nobody's asked."], ["Norb", "There are PEOPLE up there!"], ["Skip", "Yeah. They tip."]]},
 			{"at": "generator", "place": "fair", "hint": "There's a rope behind the wheel, by the generator.", "talk": [["Norb", "It's a basket, on a rope. It's got a lunch in it. \"CAR NINE. NO MUSTARD. SHE KNOWS WHY.\""], ["Norb", "And there's a bill. For twenty two YEARS of sandwiches."]]}],
-		"at": "ferris", "place": "fair", "hint": "Get up there. Take the car behind them.", "talk": [["Norb", "One ticket. Car eight. I'm only afraid of heights, widths and depths."], [null, "whoosh"], ["Norb", "HELLO? CAR NINE? BLINK IF YOU'RE BEING HELD."], ["Vern", "Don't you turn round, Ruthie."], ["Ruthie", "I wasn't going to, Vern."]],
+		"at": "ferris", "place": "fair", "hint": "Get up there. Take the car behind them.", "talk": [["Norb", "One ticket. Car eight. I'm only afraid of heights, widths and depths."], [null, "whoosh"], ["Norb", "HELLO? CAR NINE? BLINK IF YOU'RE BEING HELD."], ["Vern", "Don't you turn around, Ruthie."], ["Ruthie", "I wasn't going to, Vern."]],
 		"q": ["They're PRISONERS", "They're FUGITIVES", "They had a FIGHT"], "right": 2,
 		"wrong": ["There isn't even a door on it. They could've got off any time.", "Nobody on the run goes in a CIRCLE.", ""],
 		"after": [["Vern", "She said I'd be the one to want to get off first."], ["Ruthie", "And he said it'd be me."], ["Norb", "That was in 2003!"], ["Vern", "And I haven't said a word."], ["Ruthie", "Best view in the county, hon. And nobody calls."], ["Norb", "...Do you even WANT to get down?"], ["Ruthie", "Shh. Don't tell him."], ["Vern", "Don't tell HER."]],

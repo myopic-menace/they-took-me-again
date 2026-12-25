@@ -47,7 +47,7 @@ static func plant(p: Place) -> void:
 	p.put("batterfall", 33.0, 26.0, 0, {}, {"free": true})
 	p.put("batterfall", 28.0, 26.0, 0, {}, {"free": true})
 	p.put("gravyboat", 25.8, 34.0, 0, {}, u("gt_boat", "The gravy boat", "It's got a HANDLE. It's got a little spout. I'm in the biggest breakfast in the WORLD.", {"free": true, "reach": 2.7}))
-	p.put("mixer", 21.0, 29.4, 0, {"t": "MILK"}, u("gt_mix0", "A mixer", "It goes round. It's been going round since 1961. It's never once got DIZZY."))
+	p.put("mixer", 21.0, 29.4, 0, {"t": "MILK"}, u("gt_mix0", "A mixer", "It goes around. It's been going around since 1961. It's never once got DIZZY."))
 	p.put("mixer", 20.8, 39.4, 0, {"t": "FLOUR", "c": "f0e8d8"})
 	p.put("mixer", 45.6, 39.2, 0, {"t": "SECRETS", "c": "d8a030"}, u("gt_mix1", "A mixer", "\"SECRETS.\" It's paprika. I can smell it. ...I WON'T tell."))
 	p.put("fryer", 45.4, 28.4, 0, {}, u("gt_fryer", "The fryer", "It's lukewarm. It's a MONDAY."))

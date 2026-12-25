@@ -13,7 +13,7 @@ const LOOKS := {
 	"Philippa": {"skin": "e6c0a8", "hair": "8a4a3a", "hair_style": "long", "dress": "a88ac8", "pat": 4, "glasses": "3a3a5a", "tall": 0.96},
 	"Ozzie": {"skin": "a87450", "hair": "2a2422", "hair_style": "short", "beard": "tache", "top": "1e1e24", "legs": "1e1e24", "tie": "101014", "tall": 1.04},
 }
-const MEDALS := {"ml_club": ["The Golden Napkin", "I sat with ALL of them. I asked them things. They ANSWERED.", "Have supper with everybody at the Friday club."], "ml_table": ["One Table", "Five spoons. One of them's MINE.", "Get everybody from the Friday club round one table."]}
+const MEDALS := {"ml_club": ["The Golden Napkin", "I sat with ALL of them. I asked them things. They ANSWERED.", "Have supper with everybody at the Friday club."], "ml_table": ["One Table", "Five spoons. One of them's MINE.", "Get everybody from the Friday club around one table."]}
 const LEARN := [
 	["ml_hat", "Lessons: the hat", "The Sheriff wears a hat to WORK. Nobody laughs. I want to know how.", "@Sheriff Buckley"],
 	["ml_talk", "Lessons: small talk", "Mrs. Hendershot can talk for an HOUR. I've timed it from behind the hedge.", "@Mrs. Hendershot"],

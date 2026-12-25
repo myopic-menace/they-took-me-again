@@ -83,7 +83,7 @@ static func _bank(p: Place) -> void:
 	p.put("up_vault", 42.6, 6.4, 0, {}, u("up_vault", "The vault", ["It's a vault door. It's PAINTED. It's painted on the WALL.", "It's a very good painting of a vault. There's a painted fly on the painted handle. I tried to swat it. In front of people."]))
 	p.put("plant", 34.0, 7.0)
 	p.put("up_rope", 37.4, 12.6, 0)
-	p.put("up_rope", 39.6, 12.6, 0, {}, u("up_queue", "The rope", "A rope, for the line. There's no line. There's never BEEN a line. I walked round it anyway. It's the LAW."))
+	p.put("up_rope", 39.6, 12.6, 0, {}, u("up_queue", "The rope", "A rope, for the line. There's no line. There's never BEEN a line. I walked around it anyway. It's the LAW."))
 	p.put("bench", 35.0, 14.4, 180)
 	p.put("filing", 34.0, 9.8, 90)
 	p.put("clock", 38.8, 6.1, 0, {}, {"free": true})

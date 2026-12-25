@@ -699,7 +699,7 @@ class Pass extends Mini:
 		var is_town := o.has("town")
 		frame(str(GameNight.GAMES[o.id][0]).to_upper(), "%s: %s" % [Controls.key("use"), "go on" if is_town else "I'm ready"])
 		GameNight.face(self, who, Rect2(Vector2(c.x - 90, area.position.y + 92), Vector2(180, 180)))
-		middle(Vector2(c.x, area.position.y + 78), "%s has a go." % who if is_town else "Pass it to %s!" % who if o.get("pass", false) else "Your go.", 30, Color.WHITE, Kit.bold)
+		middle(Vector2(c.x, area.position.y + 78), "%s takes a turn." % who if is_town else "Pass it to %s!" % who if o.get("pass", false) else "Your go.", 30, Color.WHITE, Kit.bold)
 		middle(Vector2(c.x, area.position.y + 312), "\"%s\"" % GameNight.WHO[who][1], 23, UI.DIM)
 		if is_town:
 			if shown >= 1.0: middle(Vector2(c.x, area.position.y + 372), GameNight.says(o.id, o.town), 38, UI.AMBER, Kit.bold)
