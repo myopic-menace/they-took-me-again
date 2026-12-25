@@ -44,6 +44,7 @@ const ECHO := {
 	"sd_misprint": {"Paperboy": "No mistakes today! I read it TWICE! It's awful!"},
 	"sd_key": {"Man With A Ladder": "I heard you've got the key to the city. Does it do GUTTERS?"},
 	"sd_whoever": {"Lady With A Leash": "Somebody left flowers on our step, dear. \"For whoever.\" We had a VOTE."},
+	"sd_hour": {"Man With A Ladder": "I still owe them a volcano.", "Paperboy": "School bell rings on a SATURDAY! Nobody knows WHY!", "Some Kid": "Were you a bad kid? How bad? THAT bad?"},
 	"sd_stood": {"The Other Peterson": "Somebody took my picture. I hope they got the side that ISN'T his."},
 	"sd_career": {"Some Kid": "How do you KNOW?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},

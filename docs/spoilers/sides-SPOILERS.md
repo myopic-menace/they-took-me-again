@@ -176,6 +176,14 @@ On Maple Street, by the statue, by day. Norb won't pick up a piece of paper that
 - The small game (`Behind`) is getting the sign back to the bench with his front to whoever's looking.
 - He leans on it, so as to look natural, and gets away with it: "There's not a MARK on me." It's printed on his coat, backward. Mom reads it out: "Who's Tew Tniap?"
 
+## One Hour Owed (sd_hour.gd)
+The middle school calls Norb's name over the loudspeaker. He still owes an hour of detention from seventh grade, for ringing the bell in the middle of a test. He never did.
+- Mrs. Crisp, the vice principal, has five desks out on the grass. Brad, Officer Tweed and the man with the ladder owe an hour as well. Regular Steve saw the chairs, and felt guilty.
+- He passes four notes (`Pass`: hold to pass it, let go when the chalk stops). There was a test, and nobody ever got it. Miss Frye went out at 10:02, and the bell rang
+  at 10:10. Miss Frye married a Crisp.
+- Then he puts his hand up. Blaming Brad or Steve gets an answer, and another try. It was her first week, and she'd left the test on the bus.
+- So it's her hour. Somebody's got to sit with her while she does it. "Can I ring the bell?" "...ONE time."
+
 ## Copy That (sd_radio.gd)
 Norb says somebody ought to turn a gnome around, and his coat pocket says "Copy that." There's a walkie talkie in there, with an 8 on it.
 - There's an organization, and it takes orders from One, who nobody's ever seen. Five (Big Lorraine) minds a cone, Three (the Birdwatcher) writes down

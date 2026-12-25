@@ -290,6 +290,8 @@ static func _orders(g: Game) -> void:
 	await g.talk([["Norb", "Oh, NO."]])
 	await g.wait(0.6)
 	await g.talk([["Norb", "It's ME. I'm ONE. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
+	var poked := false
+	var spun := false
 	for go in 6:
 		var i := await g.ask(ORDERS)
 		if g.robot: i = mini(go, 3)
@@ -306,11 +308,13 @@ static func _orders(g: Game) -> void:
 					g.face(p.folk[k], p.folk[SIX if k != SIX else TWO])
 					p.folk[k].pose = "point"
 				await g.wait(1.0)
-				await g.talk([[SIX, "Which one?"], [TWO, "HIM."], [SIX, "I thought so."]])
+				await g.talk([[SIX, "Which one?"], [TWO, "HIM."], [SIX, "I thought so."]] if not poked else [[TWO, "Still him."], [SIX, "It's been him for YEARS."]])
+				poked = true
 			2:
 				for k: String in CROWD: p.folk[k].face_to(p.folk[k].position * 2.0 - g.norb.position)
 				await g.wait(1.1)
-				await g.talk([["Norb", "(I could just LEAVE.)"], ["Mom", "I can hear you thinking, hon."]])
+				await g.talk([["Norb", "(I could just LEAVE.)"], ["Mom", "I can hear you thinking, hon."]] if not spun else [["Norb", "(I'm on TIPTOE.)"], [FIVE, "We know, hat."]])
+				spun = true
 		_all(p, "stand")
 		for k: String in CROWD: g.face(p.folk[k], g.norb)
 		await g.wait(0.5)
@@ -393,7 +397,7 @@ class Quiet extends Mini:
 		["I should've worn a BIGGER hat.", "They're all sharing one. It's a tablecloth."],
 		["DUCK!", "Five people duck. One's gone to GET one."],
 		["What's that SMELL?", "They're sniffing. In order of size."],
-		["Somebody ought to DO something.", "Everybody's doing something."],
+		["Is it HOT, or is it me?", "\"It's you,\" says everybody."],
 		["Is anybody LISTENING?", "\"Yes.\" \"Yes.\" \"Ten four.\" \"Yes, hon.\""],
 		["That cloud's in the WRONG place.", "They're blowing on it."],
 		["I'd like to see somebody TRY.", "The Petersons are trying. We don't know what."],
@@ -401,7 +405,7 @@ class Quiet extends Mini:
 	]
 	var hand := 1
 	var y := 174.0
-	var up: Array = [] # [which thought, lane, x]
+	var up: Array = [] # [which thought, lane, x, one of a pair]
 	var next := 0.8
 	var given := 0
 	var missed := 0
@@ -427,8 +431,12 @@ class Quiet extends Mini:
 		if next <= 0.0 and given < THOUGHTS.size():
 			var l: int = (last + [1, 2, 1, 1, 2][given % 5]) % 3
 			last = l
-			up.append([given, l, -40.0])
+			var two := given in [3, 9] # he's only got the one hand, so one of these is getting out, and it isn't his fault
+			up.append([given, l, -40.0, two])
 			given += 1
+			if two:
+				up.append([given, (l + 1) % 3, -40.0, two])
+				given += 1
 			next = lerpf(1.7, 0.8, given / float(THOUGHTS.size())) / kind
 		for q: Array in up: q[2] += dt * lerpf(230.0, 390.0, float(q[0]) / THOUGHTS.size()) * kind
 		for q: Array in up.duplicate():
@@ -440,7 +448,7 @@ class Quiet extends Mini:
 				Sound.play("tick", -8.0)
 			elif q[2] > HAND + 70.0:
 				up.erase(q)
-				missed += 1
+				if not q[3]: missed += 1
 				said = THOUGHTS[q[0]][1]
 				so = 2.6
 				Sound.play("bonk", -8.0)
@@ -602,7 +610,7 @@ static func robot(g: Game) -> void:
 			m.step(0.02)
 		if m.t >= 90.0: bad.call("he never gets there")
 		if how == 0 and m.missed > 1: bad.call("somebody who's paying attention says %d things" % m.missed)
-		if how == 2 and m.missed < 7: bad.call("he can keep quiet by doing nothing")
+		if how == 2 and m.missed < 5: bad.call("he can keep quiet by doing nothing")
 		print("ROBOT got out: ", m.missed)
 		m.free()
 	print("ROBOT copy that")
