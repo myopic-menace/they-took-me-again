@@ -10,7 +10,7 @@ const AT := [8.22, 32.85]
 const THINGS := {
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an OPERATION."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
-	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. He'll want his scarf.", "One, LARGE. It's on the RECORD."],
+	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, LARGE. It's on the RECORD."],
 	"sd_hydrants": ["A Paintbrush", "He told me the Department did it. He had paint on his ear.", "That could've been ANY department's paint."],
 	"sd_knock": ["A Bit Of Pipe", "Two knocks means good night. I thought he knew.", "And the OTHER two?"],
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
@@ -21,7 +21,7 @@ const THINGS := {
 	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a PERMIT."],
 	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
 	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
-	"sd_misprint": ["A Letter T", "I told him it's backward. He says that's how you know it's real.", "They didn't NEED it. It was in the way."],
+	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't NEED it. It was in the way."],
 	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
 	"sd_whoever": ["A Pressed Flower", "I asked him who it was for. He said, \"Whoever.\" So I'm having it.", "...That's how it WORKS."],
 	"sd_hour": ["A Detention Slip", "Let out of seventh grade at last. I told everybody at bingo.", "Twenty two years. With good BEHAVIOR."],
@@ -36,7 +36,7 @@ const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
 ## What the two of them have to say about it: how many there are on it by then, and the words. Each once.
 const TALK := [
 	[1, [["Norb", "You went through my POCKETS."], ["Mom", "I go through everybody's pockets, hon. It's only you."]]],
-	[5, [["Mom", "I do that shelf on Thursdays."], ["Norb", "You'll smudge the PRINTS."], ["Mom", "They're all yours, sweetie."]]],
+	[5, [["Mom", "I dust that shelf every morning."], ["Norb", "You'll smudge the PRINTS."], ["Mom", "They're all yours, sweetie."]]],
 	[10, [["Mom", "Barb came by to see it."], ["Norb", "It's CLASSIFIED, Mother."], ["Mom", "She stayed two hours. She'd like to know what the onion's for."], ["Norb", "...So would everybody."]]],
 	[16, [["Norb", "Why's there a SOCK on it?"], ["Mom", "I thought that was yours."], ["Norb", "I thought it was YOURS."], ["Mom", "..."], ["Mom", "Well, it's dry now."]]],
 	[99, [["Mom", "I read my card."], ["Norb", "It's only for the RECORD."], ["Mom", "I know, hon. I've had it laminated."]]]]
