@@ -2766,6 +2766,7 @@ func _five() -> Array:
 			await say("Norb", "\"When our scouts first took a human, they expected screaming. Barb asked if they had EATEN.\"")
 			await say("Norb", "That's my mother. She's in a museum. She's in CURLERS in a museum.")
 			await say("Norb", "\"She may be found on Thursdays at the home of her friend Glorna, on Mild Street.\"")
+			if G.looked.has("odd_bp_home_momchair"): await say("Norb", "GLORNA. Six LETTERS. \"An old friend.\" ...It FIT.")
 			g.hush()
 			g.clue("portrait")
 			g.loose()
@@ -2830,7 +2831,7 @@ func _five() -> Array:
 			g.hush()
 			g.clue("zib")
 			g.loose()
-			await g.play(Mini.Timing.new({"title": "HIGH FIVE", "yes": "SMACK!", "no": "MISSED.", "rounds": [["First ever human to Vleem high five.", 0.24, 0.9], ["Elbow. Look at the elbow.", 0.18, 1.1]]}))
+			await g.play(Zibs.Greeting.new())
 			g.lock()
 			await say("Norb", "\"A normal human person who lives above ground.\" Behind the curtain. That was YOU.")
 			await say("Zib", "I've still got my half of the chip. It was the best lunch I ever had.")
@@ -2963,6 +2964,10 @@ func _truth() -> void:
 	if G.did("tailed"):
 		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
 		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd gotten lost.")
+	var why := int(G.choices.get("through", -1)) # what he said he was stepping on it for
+	if why >= 0:
+		await say("Norb", ["I came here for the TRUTH, Mother. Across four light YEARS.", "I came here to RESCUE you. I've got the SHOES on.", "...Is that the tuna one?"][why])
+		await say("Mom, bowling", ["Well, that's all of it, hon. Do you want a corner piece with it?", "I can see that, sweetheart. They're a pair and everything.", "It is, hon. I made two. I had a feeling."][why])
 	await say("Norb", "Eleven years, I've been telling everybody the aliens were out there.")
 	await say("Mom, bowling", "And you were right, Norbert. You were right the whole time.")
 	g.hush()

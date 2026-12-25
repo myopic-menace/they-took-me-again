@@ -14,7 +14,7 @@ const SAID := [
 	["ch8", "Ms. Quill", [["Ms. Quill", "Somebody asked for the tax section. I've had to move everything again."], ["Norb", "Move it WHERE?"], ["Ms. Quill", "Poetry."], ["Norb", "Is it SAFE there?"], ["Ms. Quill", "Nobody's come in for poetry since 1988, Norbert. ...I'd made a display."]]],
 	["dayoff", "Mrs. Hendershot", [["Mrs. Hendershot", "I've had it framed, dear. \"STAYED ANYWAY.\" It's over the fireplace."], ["Norb", "Next to Harold?"], ["Mrs. Hendershot", "Over Harold. He'd have wanted to read it."]]],
 	["dayoff", "Sheriff Buckley", [["Sheriff Buckley", "I kept the duck, son."], ["Norb", "The WOODEN one?"], ["Sheriff Buckley", "He rides in the front. He's got his own seat belt."]]],
-	["dayoff", "Wanda", [["Wanda", "He mailed me the rest of that tip, sugar. In triplicate."], ["Norb", "How much WAS it?"], ["Wanda", "Three times too much."]]],
+	["dayoff", "Wanda", [["Wanda", "Your friend mailed me the rest of that tip, sugar. In TRIPLICATE."], ["Norb", "Three FORMS?"], ["Wanda", "Three TIPS. I hope he never learns."]]],
 	["dayoff", "Gus", [["Gus", "They asked me back. On the kazoo."], ["Norb", "WHO did?"], ["Gus", "The electric company."]]]]
 
 
