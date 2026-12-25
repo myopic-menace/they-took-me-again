@@ -667,6 +667,7 @@ static func _step(g: Game, dt: float) -> void:
 			continue
 		q.position += d.limit_length(minf(d.length(), o.speed * dt))
 		q.speed = o.speed
+		q.set_meta("out", true)
 		q.turn(atan2(d.x, d.z))
 
 

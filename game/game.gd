@@ -713,10 +713,11 @@ func _let_go(dt: float) -> void:
 	_free_him()
 
 
-## Somebody's on the move near him who's part of what's going on, and not just passing by.
+## Somebody's on the move near him who's part of what's going on, and not just passing by. Whoever strolls about town by
+## themselves has "out" on them.
 func somebody_moves() -> bool:
 	for p: Variant in place.folk.values():
-		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and p.position.distance_to(norb.position) < 25.0 \
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and not p.has_meta("out") and p.position.distance_to(norb.position) < 25.0 \
 				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
 	return false
 

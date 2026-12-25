@@ -263,6 +263,7 @@ static func _stroll(g: Game, who: String, p: Variant, dt: float, me: Vector3) ->
 	var d := Vector3(to, 0, clampf((edge(w[0]) + w[3] + 0.2 * to - p.position.z) * 1.5, -0.8, 0.8)).normalized()
 	p.position += d * w[4] * dt
 	p.speed = w[4]
+	p.set_meta("out", true)
 	p.turn(atan2(d.x, d.z))
 	if to > 0 and p.position.x > w[2] or to < 0 and p.position.x < w[1]: p.set_meta("to", -to)
 

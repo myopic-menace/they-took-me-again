@@ -592,6 +592,7 @@ func flail(m: Mini) -> void:
 	var score := [-1.0]
 	m.over.connect(func(s: float) -> void: score[0] = s)
 	while is_instance_valid(m) and score[0] < 0.0:
+		stuck = 0.0 # it's got a clock of its own
 		if n == 30 * 60: m.robot = true
 		if n == 30 * 120:
 			fail("a small game never ends: " + what)

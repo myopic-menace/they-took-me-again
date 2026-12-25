@@ -374,6 +374,7 @@ class Amble extends Node:
 			return
 		p.position += d.limit_length(minf(d.length(), round.speed * dt))
 		p.speed = round.speed
+		p.set_meta("out", true)
 		p.turn(atan2(d.x, d.z))
 
 

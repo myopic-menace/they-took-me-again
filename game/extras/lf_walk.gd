@@ -268,6 +268,7 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	var pace: float = PassersBy.WHO[w.who].pace * (1.25 if w.cross else 1.0)
 	q.position += d.limit_length(minf(d.length(), pace * dt))
 	q.speed = pace
+	q.set_meta("out", true)
 	q.turn(atan2(d.x, d.z) + (PI if PassersBy.WHO[w.who].has("back") else 0.0))
 
 
