@@ -47,16 +47,17 @@ static func at() -> int: return int(G.cases.get("roast", 0)) if G.hero == "Norb"
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding" or at() < 0 or not Cases.is_open("roast") or not Streets.out("grocery") or p.things.has("rl_pole"): return
+	if p.key != "pudding" or at() < 0 or not Cases.is_open("roast") or not Streets.out("grocery") or p.folk.has(BRAD): return
 	put_out(p)
 
 
 static func put_out(p: Place) -> void:
-	p.put("rl_desk", DESK[0], DESK[1] + 0.6, 0, {}, {"id": "rl_desk", "name": "A folding table", "look": "\"THE ROAST LINE. ANY BIRD, ANY DAY.\" There's one phone, and the cord goes in through the mail slot.", "reach": 1.6})
 	p.person("Goldie", DESK[0], DESK[1] - 0.25, 0, "stand")
+	p.person("Brad", SPILT[0], SPILT[1], 0, "arms", BRAD)
+	if p.things.has("rl_pole"): return # his things stay where they are when people are put back
+	p.put("rl_desk", DESK[0], DESK[1] + 0.6, 0, {}, {"id": "rl_desk", "name": "A folding table", "look": "\"THE ROAST LINE. ANY BIRD, ANY DAY.\" There's one phone, and the cord goes in through the mail slot.", "reach": 1.6})
 	p.put("rl_pole", POLE[0], POLE[1], 0, {}, {"id": "rl_pole", "name": "One of my posters", "look": "\"IS IT BIG? IS IT ROUND? IS IT WARM?\" I wrote that. It still gives me a CHILL.", "reach": 1.8})
 	p.put("rl_cart", SPILT[0] + 1.7, SPILT[1] - 0.5, 0, {}, {"id": "rl_cart", "name": "A cart, on its side", "look": "One of its wheels wanted to go somewhere else. It WENT.", "reach": 1.6})
-	p.person("Brad", SPILT[0], SPILT[1], 0, "arms", BRAD)
 
 
 static var _wait := 0.0
@@ -67,7 +68,7 @@ static func tick(g: Game, dt: float) -> void:
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = 1.0
-	if g.place.key != "pudding" or g.busy > 0 or at() < 0 or g.place.things.has("rl_pole"): return
+	if g.place.key != "pudding" or g.busy > 0 or at() < 0 or g.place.folk.has(BRAD): return
 	if G.follow == "roast" or g.norb.position.distance_to(Vector3(212.0, 0, 146.0)) > 24.0: people(g.place)
 
 
