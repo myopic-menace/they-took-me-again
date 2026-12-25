@@ -216,7 +216,7 @@ func steps() -> Array:
 				if G.did("sm_saw"):
 					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
 					return
-				await talk([["Norb", "It's on. It's gone eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
+				await talk([["Norb", "It's on. It's past eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
 				s.done("sm_saw"),
 			"sm_home": _in_and_out},
 		"after": func() -> void:
@@ -459,7 +459,7 @@ class Wiggle extends Mini:
 		if gulp > 0.0 and e.is_action_pressed("g_use"):
 			gulp = 0.0
 			k = minf(0.99, k + 0.09)
-			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I've not been this thin since THURSDAY."][gulps.size()]
+			said = ["In. IN. All of it. IN.", "I'm a PENCIL. I'm a very wide pencil.", "I haven't been this thin since THURSDAY."][gulps.size()]
 			Sound.play("good", -6.0)
 			poof(area.position + Vector2(320 + k * 240.0, 200), "SLIM!", UI.AMBER, 16)
 			return

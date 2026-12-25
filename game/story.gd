@@ -1333,6 +1333,7 @@ func people(p: String) -> void:
 	var night: bool = g._light_to > 20.0 or g._light_to < 6.0
 	match p:
 		"pudding":
+			Places.moms_car(pl)
 			if not now.get("mom_away", false):
 				pl.person("Mom", 18.6, 29.5, 180 if ch < 3 else 200, "stand")
 			pl.person("Mrs. Hendershot", 30.4, 32.0, 20)
@@ -3339,6 +3340,11 @@ func _six() -> Array:
 			await g.walk(mom, Vector3(14.9, 0, 8.3), 2.6)
 			g.face(mom, g.place.folk["The Auditor"])
 			await say("Mom, bowling", "Look at him. Eleven thousand years, and nobody's once put a blanket on that man.")
+			await say("Mom, bowling", "Lid, hon.")
+			await say("Norb", "I've had it under my arm the whole TIME, Mother. In case they opened fire.")
+			await say("Mom, bowling", "And did they?")
+			await say("Norb", "Not ONCE.")
+			await say("Mom, bowling", "Well, it's a good lid.")
 			Sound.play("paper")
 			g.place.put("tupper", 15.2, 7.4, 20, {}, {"free": true})
 			await say("Mom, bowling", "There. That's a cardigan, and that's tuna. I've put \"RETURN THE LID\" on it, so he'll have to come back.")
