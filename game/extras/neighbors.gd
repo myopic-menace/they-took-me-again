@@ -5,6 +5,7 @@ extends RefCounted
 
 const GAP := 400.0 # seconds between two bits of one story
 const BREATH := 100.0 # and between any two bits at all
+const AFTER := {"wave": "time", "jar": "don", "cards": "third"} # so that two tender ones never come one right after the other
 
 const FIRST := {
 	"dog": {"title": "Regular Steve's Pet", "parts": [
@@ -98,6 +99,7 @@ static func ready(who: String) -> String:
 	for id: String in TALES:
 		if over(id) or breath and not _warm(id) or where(id) != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
 		if at(id) == 0 and [NeighborsCrossed.TALES, NeighborsKept.TALES].any(func(l: Dictionary) -> bool: return l.has(id) and l.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k))): continue # each of these three go one at a time
+		if at(id) == 0 and AFTER.has(id) and not over(AFTER[id]): continue
 		if TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
 	return ""
 

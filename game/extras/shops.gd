@@ -224,8 +224,7 @@ static func meet(s: Story, id: String) -> bool:
 
 
 static func chatter(s: Story, id: String) -> void:
-	var l: Array = all()[id].TALK
-	await s.g.talk(l[(add("t_" + id) - 1) % l.size()])
+	await s.g.talk(Regulars.says(info(id).who, all()[id].TALK, add("t_" + id)))
 
 
 ## A question with a way out of it. -1 if he took it, or there's nobody he can pay.
@@ -322,7 +321,7 @@ static func robot(g: Game) -> void:
 			var way := g.place.path(g.norb.position, to)
 			if way.is_empty() or way[-1].distance_to(to) > float(g.place.things[t].reach) + 0.2: bad.call("he can't get to " + t)
 			await s.use(t)
-		for n in all()[id].TALK.size() + 1: await s.use("@" + i.who)
+		for n in Regulars.turns(i.who, all()[id].TALK) + 1: await s.use("@" + i.who)
 		await all()[id].test(s, bad)
 		s.right = 0
 		for big: String in SOLD_AT:
