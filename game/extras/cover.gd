@@ -382,7 +382,7 @@ func _call() -> void:
 	await say(REX, "...I know I did.")
 	await say("Rex's Ma", "Greg's here. Do you want to talk to Greg?")
 	await say(REX, "Is he... has he said anything? About it?")
-	await say("Rex's Ma", "Not since he was eleven, love. You know that.")
+	await say("Rex's Ma", "Not since he was eleven, hon. You know that.")
 	await say(REX, "Tell him I'm still looking.")
 	await say("Rex's Ma", "He knows. Have you eaten?")
 	await say(REX, "There's celery.")

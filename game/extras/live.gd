@@ -18,7 +18,7 @@ const CASES := [
 			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff saw where the truck went. He gave it a ticket.", "talk": [["Sheriff Buckley", "They've got him over at the lot, Norbert. In a trailer. I looked in the window."], ["Norb", "Is he in CHAINS?"], ["Sheriff Buckley", "He's in a robe. There's a fella peeling him a grape."], ["Norb", "They're SOFTENING him. Dale, get the whole town. Get EVERYBODY."], ["Sheriff Buckley", "They've already gone, son. There's free seats."]], "story": "lv_lot"}],
 		"at": "@Mom", "place": "pudding", "hint": "It's over. Go and tell Mom. She was there, but go and tell her.", "talk": [["Mom", "Well, that was a lovely evening. What was he after, that poor man? In the end?"]],
 		"q": ["ALIENS. It's in the name of the show", "Something to tell his BROTHER", "The scarf was the whole thing"], "right": 1,
-		"wrong": ["Was it, hon? He had one stood in front of him, and he was looking at the telephone.", "", "It was a nice scarf. But no, love."],
+		"wrong": ["Was it, hon? He had one stood in front of him, and he was looking at the telephone.", "", "It was a nice scarf. But no, hon."],
 		"after": [["Norb", "Greg saw a light, and nobody believed him. So Rex went to look for it. For FORTY YEARS."], ["Norb", "He didn't want to be famous. He wanted to go home and say, \"You were right.\""], ["Mom", "That's a good brother."], ["Norb", "..."], ["Norb", "Did you ever go looking, Mother? For ME? When I said I'd seen things?"], ["Mom", "I went first, sweetheart. I just didn't know how to TELL you."]],
 		"truth": "Rex Verity was looking for one true thing, to bring home to his brother. I know somebody like that. He's got my hat on.", "end": "The big lights are still in the Sheriff's garage. There's a tag on them. \"KEEP TILL TUES. FOR N.P.\""},
 ]
@@ -439,7 +439,7 @@ func _home() -> void:
 			await say("Norb", "What are they TALKING about?")
 			await say("Zib", "The reservoir. And who broke a bike.")
 			await say("Norb", "I wanted to catch him OUT. I had the box. I had him.")
-			await say("Mom", "You did catch him out, love. You caught him being nice.")
+			await say("Mom", "You did catch him out, sweetie. You caught him being nice.")
 			await say("Norb", "...That's never happened to me before.")
 		"dark":
 			await say("Zib", "He shook all my hands. He did them in ORDER.")

@@ -32,7 +32,7 @@ const CASES := [
 			{"at": "@Dad", "place": "basement", "hint": "\"Ask your father.\" He's in the basement, at his bench.", "talk": [["Norb", "Dad. Every October, on the same night, somebody lights one candle on our back step. In the DARK. On her OWN."], ["Norb", "So I'm going to ask you this straight."], ["Norb", "Is Mother a WITCH?"], ["Dad", "..."], ["Dad", "What night's this, son?"], ["Norb", "My birthday."], ["Dad", "Oh, heck."], ["Dad", "Is it still the same day?"], ["Norb", "Is WHAT still the same day?"], ["Dad", "Give me a hand, champ. I've lost a toaster."]], "story": "cn_bench"}],
 		"at": "@Mom", "place": "pudding", "hint": "One thing left. It's only for the file. Mom's in the kitchen.", "talk": [["Mom", "You've got your pencil out, hon."], ["Norb", "It's the last page. It's the bit that says \"WHY\"."], ["Mom", "And what've you got?"]],
 		"q": ["She was HIDING it. She hides everything", "She forgot", "She gave it to me"], "right": 2,
-		"wrong": ["I hid it under a cake, love. With your name on.", "I've never forgotten a birthday in my life. I send a card to a man in Toledo.", ""],
+		"wrong": ["I hid it under a cake, hon. With your name on.", "I've never forgotten a birthday in my life. I send a card to a man in Toledo.", ""],
 		"after": [["Norb", "You had one thing that was yours. One DAY. And I turned up on it."], ["Mom", "Three weeks early."], ["Norb", "And you looked at me, and you said, \"He can have it.\""], ["Mom", "It was a good one. I thought you'd like it."], ["Norb", "I've had it thirty four YEARS. And I never said thank you. I said, \"Is there honey mustard?\""], ["Mom", "And there was."], ["Norb", "..."], ["Norb", "Thank you, Mother."], ["Mom", "You're welcome, hon."], ["Mom", "...Have you eaten?"], ["Norb", "I was going to say, YOU sit down."], ["Mom", "I'll sit down when you've got a sandwich."], ["Norb", "..."], ["Norb", "Ham?"], ["Mom", "Ham."]],
 		"truth": "There was always a thirty fifth candle. It was hers. She took it outside to blow it out, so as not to get any on me.", "end": "There's a new line in the file. It says \"October: Mother's birthday.\" And under it, \"October: mine.\" I've put them in the right ORDER."},
 ]
@@ -145,7 +145,7 @@ func _evening() -> void:
 func _phones() -> void:
 	var got := await g.play(CandleGames.play("calls3"))
 	if got >= 0.99 and not g.robot: box()["rang"] = true
-	await talk([["Mom", "All eight of them? And they were HAPPY?" if got >= 0.99 else "That's very good, love. Mostly." if got > 0.5 else "They've all called back, hon. To see if you're all right."]])
+	await talk([["Mom", "All eight of them? And they were HAPPY?" if got >= 0.99 else "That's very good, hon. Mostly." if got > 0.5 else "They've all called back, hon. To see if you're all right."]])
 
 
 # ================================================================ things
@@ -367,10 +367,10 @@ func _kitchen() -> void:
 
 func _phone() -> void:
 	await _open()
-	await talk([["Mom", "No, love. This isn't the muffler place. ...No. ...Well, is it more of a rattle?"], ["Norb", "It's twenty to three, Mother. You've got a LANE."], ["Mom", "I know, hon, I'll just do this one. They've all got something today."], [null, "ring"], ["Mom", "And then I'll just do THAT one."], ["Norb", "It's been ringing since LUNCH."], ["Mom", "It's always been ringing, hon. You've had your headphones on."],
-		["Norb", "..."], ["Norb", "Give me the phone."], ["Mom", "You don't like the phone, love."], ["Norb", "I've had twenty years of internet ARGUMENTS. I can do a PHONE."], ["Mom", "They're not arguments, hon. They only want somebody to say it'll be all right."], ["Norb", "What if it WON'T be?"], ["Mom", "Then you say it slower."]])
+	await talk([["Mom", "No, hon. This isn't the muffler place. ...No. ...Well, is it more of a rattle?"], ["Norb", "It's twenty to three, Mother. You've got a LANE."], ["Mom", "I know, hon, I'll just do this one. They've all got something today."], [null, "ring"], ["Mom", "And then I'll just do THAT one."], ["Norb", "It's been ringing since LUNCH."], ["Mom", "It's always been ringing, hon. You've had your headphones on."],
+		["Norb", "..."], ["Norb", "Give me the phone."], ["Mom", "You don't like the phone, hon."], ["Norb", "I've had twenty years of internet ARGUMENTS. I can do a PHONE."], ["Mom", "They're not arguments, hon. They only want somebody to say it'll be all right."], ["Norb", "What if it WON'T be?"], ["Mom", "Then you say it slower."]])
 	var got := await g.play(CandleGames.play("calls"))
-	await talk([["Mom", "You've got a lovely phone voice."], ["Norb", "I just said what YOU'D say. It's really tiring. It's all about THEM."]] if got > 0.6 else [["Mom", "Well! They'll all have something to think about."], ["Norb", "I was ACCURATE."], ["Mom", "You were, love. We'll work on the other thing."]])
+	await talk([["Mom", "You've got a lovely phone voice."], ["Norb", "I just said what YOU'D say. It's really tiring. It's all about THEM."]] if got > 0.6 else [["Mom", "Well! They'll all have something to think about."], ["Norb", "I was ACCURATE."], ["Mom", "You were, hon. We'll work on the other thing."]])
 	await talk([["Norb", "That was Kiran's MOTHER. It's her birthday, and he was going to give her a CABLE."], ["Mom", "It's the thought, hon."], ["Norb", "...It really isn't, though, is it?"], [null, "ring"], ["Mom", "I'd better just..."], ["Norb", "NO. It's covered."], [func() -> void:
 		Sound.play("door")
 		g.face(_put("Zib", 14.9, 29.6, 300, "hips"), g.place.folk["Mom"])], ["Zib", "HELLO, THIS IS BARB."], ["Mom", "Is that Zib? In my apron?"], ["Zib", "HAVE YOU EATEN?"], ["Norb", "He's got the main ones, Mother. Get your shoes."], ["Mom", "..."], ["Mom", "Are you coming? To BOWL?"], ["Norb", "I've had a look at my schedule. I've got nothing on it. I've got nothing on it till I DIE."]])
@@ -394,11 +394,11 @@ func _lane() -> void:
 	var f := CandleGames.play("frame")
 	f.o["out"] = out
 	await g.play(f)
-	await talk([[m, "Was that nice? When you were little, you used to roll it with both hands. And then you'd run after it."], ["Norb", "I'm asking the questions today, Mother."], [m, "Are you? All right, love."]])
+	await talk([[m, "Was that nice? When you were little, you used to roll it with both hands. And then you'd run after it."], ["Norb", "I'm asking the questions today, Mother."], [m, "Are you? All right, hon."]])
 	var i := await pick("cn_ask1", ["\"Do you really LIKE the end piece?\"", "\"What did you do today?\"", "\"Did you know the pins are made of MAPLE?\""])
 	if i == 1: await talk([[m, "Me? Oh, the usual. I did your socks."], ["Norb", "And then what?"], [m, "Then I did your father's."], ["Norb", "...Do you really LIKE the end piece?"]])
 	elif i == 2: await talk([[m, "Are they really? Isn't that interesting."], ["Norb", "...I'm doing it AGAIN."], [m, "Doing what, hon?"], ["Norb", "Nothing. Do you really LIKE the end piece?"]])
-	await talk([[m, "The end? Oh, nobody likes the end, hon. It's all crust."], ["Norb", "Then WHY..."], [m, "Well, somebody's got to have it."], ["Norb", "..."], ["Norb", "ROUND. It's got to be ROUND."], [m, "What has, love?"], ["Norb", "The BALL. I'm just saying. Good thing it's round."]])
+	await talk([[m, "The end? Oh, nobody likes the end, hon. It's all crust."], ["Norb", "Then WHY..."], [m, "Well, somebody's got to have it."], ["Norb", "..."], ["Norb", "ROUND. It's got to be ROUND."], [m, "What has, sweetie?"], ["Norb", "The BALL. I'm just saying. Good thing it's round."]])
 	f = CandleGames.play("frame")
 	f.o.merge({"out": out, "nth": 1}, true)
 	await g.play(f)
@@ -410,7 +410,7 @@ func _lane() -> void:
 	var mine := int(out.get("mine", 0))
 	await talk([[m, "Thirty. That's not bad, for a Saturday."], ["Norb", "I got %d. It's not a COMPETITION." % mine if mine < 30 else "I got THIRTY. We've DRAWN. I've never drawn with anybody. I've never been in the ROOM for it."], [m, "I've had a lovely time, hon."], ["Norb", "What would you LIKE, Mother?"], [m, "What, for supper?"], ["Norb", "No. You. If it was YOUR day. If it was all up to you."], [m, "..."], ["Norb", "...I'm not going to say anything. I'm going to wait. I'm going to do it with my MOUTH SHUT."]])
 	var got := await g.play(CandleGames.play("quiet"))
-	await talk([[m, "There. Isn't that silly? It's not much to ask a genie for."], ["Norb", "No. That's GOOD. That's very clear. Sit down. Something hot. Quiet, with everybody in it."], [m, "You were listening."], ["Norb", "I only said %s." % ("NOTHING. I said nothing. My ears are ringing" if got > 0.99 else "a BIT. Some of it got out. I'm new")], [func() -> void: await hum(CandleGames.LAST)], ["Norb", "What's THAT?"], [m, "What's what, love?"], ["Norb", "That bit. You were humming. That's the END. I've never heard the END."], [m, "Haven't you? Well, I only do that bit when I've finished."], ["Norb", "And WHY have I never..."], [m, "I've never finished, hon."],
+	await talk([[m, "There. Isn't that silly? It's not much to ask a genie for."], ["Norb", "No. That's GOOD. That's very clear. Sit down. Something hot. Quiet, with everybody in it."], [m, "You were listening."], ["Norb", "I only said %s." % ("NOTHING. I said nothing. My ears are ringing" if got > 0.99 else "a BIT. Some of it got out. I'm new")], [func() -> void: await hum(CandleGames.LAST)], ["Norb", "What's THAT?"], [m, "What's what, hon?"], ["Norb", "That bit. You were humming. That's the END. I've never heard the END."], [m, "Haven't you? Well, I only do that bit when I've finished."], ["Norb", "And WHY have I never..."], [m, "I've never finished, hon."],
 		["Norb", "..."], ["Norb", "I've got to go. It's about a TOASTER. Come down to the basement. Six o'clock. It's the DRYER. It's making a NOISE."], [m, "What sort of noise?"], ["Norb", "An OFFICIAL one."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.8)
@@ -457,7 +457,7 @@ func _hide() -> void:
 	Sound.play("cheer")
 	await g.wait(0.5)
 	g.loose()
-	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I haven't got a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, love. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a bit late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
+	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I haven't got a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a bit late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
 	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
 	var sit := CandleGames.play("sit")
 	sit.o["out"] = {}
@@ -517,11 +517,11 @@ func _step() -> void:
 	Sound.music("cn_tune")
 	g.ui.fade(0.0, 1.6)
 	await g.wait(1.6) # locked till the end, or he gets up
-	await talk([["Mom", "They've all gone. Dale walked into the gate."], ["Norb", "Did he say sorry to it?"], ["Mom", "He did. He's a good boy."], ["Mom", "..."], ["Mom", "I always do it out here. It doesn't set the smoke alarm off."], ["Norb", "I brought one. It's from the Tupperware. It's been lit already."], ["Mom", "They all have, love. You can light a thing more than once."],
+	await talk([["Mom", "They've all gone. Dale walked into the gate."], ["Norb", "Did he say sorry to it?"], ["Mom", "He did. He's a good boy."], ["Mom", "..."], ["Mom", "I always do it out here. It doesn't set the smoke alarm off."], ["Norb", "I brought one. It's from the Tupperware. It's been lit already."], ["Mom", "They all have, hon. You can light a thing more than once."],
 		["Norb", "Mrs. Hendershot says you look at my window."], ["Mom", "She never."], ["Norb", "What did you WISH for? All those times?"], ["Mom", "You're not supposed to say, hon."], ["Norb", "There's a STATUTE of LIMITATIONS, Mother."], ["Mom", "..."], ["Mom", "I only ever had the one."], ["Mom", "I wished you'd come up the stairs."], ["Norb", "..."], ["Mom", "Same one, every year. I thought, it'll come in. It's only slow."]])
 	var i := await pick("cn_stairs", ["\"I was only DOWNSTAIRS.\"", "\"I'm up now.\"", "\"I'm sorry, Mom.\""])
 	await talk([[["Mom", "I know you were. I could hear you typing. It was a great comfort."]], [["Mom", "You are. Look at you. You've even got your outdoor face on."]], [["Mom", "Don't you dare. I had you right under my floor for thirty years. Most people's go to CLEVELAND."]]][i])
-	await talk([["Norb", "You can have it back. The day. I've had a really good go of it."], ["Mom", "I don't want it back, love. I GAVE it."], ["Norb", "Then we'll share. JOINT CUSTODY. I'll have the mornings."], ["Mom", "You're never up in the mornings."], ["Norb", "...You have the mornings."], ["Mom", "Two cakes?"], ["Norb", "Two cakes. Both ROUND."], ["Mom", "Go on, then. You light it."],
+	await talk([["Norb", "You can have it back. The day. I've had a really good go of it."], ["Mom", "I don't want it back, sweetie. I GAVE it."], ["Norb", "Then we'll share. JOINT CUSTODY. I'll have the mornings."], ["Mom", "You're never up in the mornings."], ["Norb", "...You have the mornings."], ["Mom", "Two cakes?"], ["Norb", "Two cakes. Both ROUND."], ["Mom", "Go on, then. You light it."],
 		[func() -> void:
 			Sound.play("flutter", -6.0)
 			_light(true)], ["Norb", "What do I wish for? I've got a LIST. It's laminated."], ["Mom", "You don't tell me. That's how it works."], ["Norb", "On three."], ["Mom", "One. Two."], ["Norb", "..."]])

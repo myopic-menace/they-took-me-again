@@ -12,7 +12,7 @@ const HOME := {
 		"Kiran": [0, 9, "Nobody here. The microwaves are in CHARGE."],
 		"Brad": [0, 9, ""],
 		"Gus": [22, 4, ""],
-		"Wanda": [23, 5, "Nobody's minding the pies. This is a TEST."], # these two only once they've got a house to go to, and one's back before the other goes
+		"Wanda": [23, 5, "Nobody's watching the pies. This is a TEST."], # these two only once they've got a house to go to, and one's back before the other goes
 		"Dot": [5, 9.5, "No Dot. I could touch ANYTHING. For nothing."]},
 	"up_town": {
 		"Marlene": [18, 8, "An empty bank. This is what it looks like BEFORE."],

@@ -372,7 +372,7 @@ class Quiet extends Mini:
 	## She's about to say it. All he has to do is not say anything. Hold the button and his mouth's shut; let go, and he can breathe.
 	const URGES := ["BEES", "1947", "SOAP", "THE MOON", "TENDERS", "HONEY", "CORN", "MAGNETS", "SHOELACES", "THE TITANIC", "GRAVITY", "FRIDGES", "GEESE", "DUST", "TUESDAY", "ELBOWS"]
 	const SLIPS := ["Well, ACTUALLY, %s...", "Funny you should say NOTHING, because %s...", "Did you know that %s...", "Everybody gets this wrong, but %s...", "Speaking of %s...", "I've got a THEORY about %s..."]
-	const HERS := ["Is that right, hon?", "Mm. Go on, love.", "Well, I never knew that."]
+	const HERS := ["Is that right, hon?", "Mm. Go on, hon.", "Well, I never knew that."]
 	const LINES := ["...", "Well.", "I don't know, hon. Nobody's ever asked.", "...", "I'd like to sit down, I suppose.", "And have somebody bring me something HOT. That I didn't make.", "And a bit of quiet. With everybody IN it."]
 	const FAST := 190.0
 	var urges: Array = [] # [when it gets to him, how long it lasts, the word, how much of it has got out, 0 to come, 1 swallowed, -1 said]
