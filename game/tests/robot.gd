@@ -1253,7 +1253,7 @@ func _process(dt: float) -> void:
 		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
-		if id in ["lecture", "finish"] and to == g.story.goal_id():
+		if (id == "lecture" and to == g.story.goal_id()) or g.story.now.get("hold", "") == to:
 			if not Input.is_action_pressed("g_lecture"):
 				Input.action_press("g_lecture")
 			return
@@ -1268,5 +1268,5 @@ func _process(dt: float) -> void:
 		g.route = g.place.path(g.norb.position, q.at)
 		if g.route.is_empty():
 			fail("no way to %s from %s" % [to, g.norb.position])
-	if id not in ["lecture", "finish"]:
+	if id != "lecture" and not g.story.now.has("hold"):
 		Input.action_release("g_lecture")
