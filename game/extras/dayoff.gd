@@ -308,6 +308,9 @@ func _porch_run() -> void:
 
 func _met() -> void:
 	var a: Person = g.place.folk[AUD]
+	g.cam(Vector3(12.0, 0, 36.2), 7.0)
+	await g.walk(g.norb, g.place.nearest_free(Vector3(12.9, 0, 34.9)), 2.2, 270) # beside him, not in front
+	g.face(g.norb, a)
 	g.face(a, g.norb)
 	await talk([[AUD, "Good afternoon. I have been here since eleven. I do not have an appointment."], ["Norb", "It's YOU. It's the... WE'RE ADEQUATE! It SAYS so! It's on the TRASH CAN!"], [AUD, "I know. I wrote it."], ["Norb", "You're closing the TOWN."], [AUD, "No."], ["Norb", "You're closing the BENCH."], [AUD, "I would not touch the bench."], ["Norb", "Then what do you WANT?"], [AUD, "I am returning a lid."], [null, "clunk"], ["Norb", "..."]])
 	await talk([["Norb", "\"B. PLUNKETT.\" That's not a clipboard. That's TUPPERWARE."], [AUD, "It said to. It was on the tuna."], ["Norb", "Then what's all THIS? The gnomes! The BREAD! You were on that bench for two HOURS!"], [AUD, "I was early. I had not planned for that. I looked at things. Then I wrote down that I had."],
@@ -316,6 +319,7 @@ func _met() -> void:
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what CHANGED?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
 		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2006. You have come to the greatest living EXPERT."]])
+	g.cam_back()
 	s.done("ao_porched")
 
 
