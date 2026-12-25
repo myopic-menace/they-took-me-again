@@ -54,7 +54,7 @@ const THANKS := {
 	"Ms. Quill": [["Norb", "It's a present. You press it on people."], ["Ms. Quill", "*STAMP*"], ["Norb", "...That's my HAND."], ["Ms. Quill", "I know what it is, Mr. Plunkett."], ["Ms. Quill", "I've been shushing for twenty four years. I've got a dent in my LIP. Thank you."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Gnome polish! Now, how did you know they were looking dull, dear?"], ["Norb", "I OBSERVE."], ["Mrs. Hendershot", "I'll do Reginald first. He's been a bit down."], ["Norb", "He's a GNOME."], ["Mrs. Hendershot", "So he's got further to go up, dear. It's going in the log. \"NORBERT. NICE. 1.\""]],
 	"Gus": [["Gus", "Forty eight."], ["Norb", "You've got forty seven cows."], ["Gus", "Yep."], ["Norb", "So it's for the next one."], ["Gus", "..."], ["Gus", "I'd stopped at forty seven. Didn't know why. Didn't have the bell."], ["Gus", "...Yep."]],
-	"Brad": [["Brad", "Bro. What is this? Is this a DUCK?"], ["Norb", "It glows. It's for if you wanted to SEE something. At night. For CONTENT."], ["Brad", "..."], ["Brad", "Does it stay on? Like all the way till morning?"], ["Norb", "Eleven hours."], ["Brad", "...That's fake. That's so fake. Can I keep it?"]],
+	"Brad": [["Brad", "Bro. What is this? Is this a DUCK?"], ["Norb", "It glows. It's for if you wanted to SEE something. At night. For CONTENT."], ["Brad", "..."], ["Brad", "Does it stay on? Like all the way till morning?"], ["Norb", "Nine hours."], ["Brad", "...That's fake. That's so fake. Can I keep it?"]],
 	"Wanda": [["Wanda", "What's all this, sugar?"], ["Norb", "It's a beach. It's got nobody on it. You'd have to do it SITTING DOWN."], ["Wanda", "..."], ["Wanda", "Five hundred pieces. Nobody asking me for ketchup."], ["Norb", "Can I have some KETCHUP?"], ["Wanda", "You can have the BOTTLE, hon."]],
 	"Dot": [["Dot", "What do I owe you?"], ["Norb", "Nothing. It's a PRESENT."], ["Dot", "What's the catch?"], ["Norb", "There isn't one."], ["Dot", "..."], ["Dot", "I'm charging you fifty cents less. For a WEEK. Don't tell anybody. They'll want KINDNESS."]],
 	"Kiran": [["Kiran", "Dude. It's a jacket."], ["Norb", "For Number Four. You said she gets cold."], ["Kiran", "You REMEMBERED that?"], ["Norb", "It's in the FILE."], ["Kiran", "...It's got her little window and everything. I'm not going to tell the other ones who it's from, man. They'd all want to meet you."]],
@@ -103,7 +103,7 @@ const TALK := {
 	"Gladys": [
 		[["Gladys", "Is it a FIRE?"], ["Norb", "No."], ["Gladys", "...Is it a CAT?"], ["Norb", "No."], ["Gladys", "Well, I've got my HAT on now."]],
 		[["Norb", "Are you the whole fire department?"], ["Gladys", "I volunteered. In 1952. They asked who else was volunteering, and I looked around, and it was a mirror."]],
-		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes too. But BIG."]],
+		[["Gladys", "I've put out twelve fires. Ten were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes too. But BIG."]],
 		[["Gladys", "Ninety one, I am. I still go down the pole."], ["Norb", "There's no upstairs."], ["Gladys", "That's what makes it HARD, son."]]],
 	"Otis": [
 		[["Otis", "Shh. He's thinking."], ["Norb", "Who's thinking?"], ["Otis", "Black."], ["Norb", "There's nobody THERE."], ["Otis", "That's why it's taking him so long."]],
