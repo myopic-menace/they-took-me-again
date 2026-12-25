@@ -100,7 +100,7 @@ func _helped() -> void:
 		g.lock()
 		await say("Loudspeaker", "That's %d times, sir. We could ask for some clouds. We don't like to make a fuss." % s.tally)
 		s.right = 1 if g.robot else -1
-		var i := await g.ask(["Once more. I've nearly got it.", "Some cloud would be lovely."])
+		var i := await g.ask(["Once more. I've nearly got it.", "Some clouds would be lovely."])
 		s.right = -1
 		g.hush()
 		g.loose()
@@ -160,7 +160,8 @@ func steps() -> Array:
 	{"id": "moonfuel", "no_cases": true, "place": "moon", "back": "lost", "goal": "Fill her up", "sub": "Pump one, in front of the shop.", "at": "moonpump", "need": ["fueled"], "takes": ["pumpkey"], "cast": folk, "verbs": {"moonpump": "Pump gas"},
 		"on": {"moonpump": func() -> void:
 			await g.talk([["Norb", "\"SWAMP GAS, UNLEADED.\" It's swamp gas. The ships run on SWAMP GAS."], ["Norb", "So when Dale wrote \"swamp gas\"... I'm not telling him. He'd be unbearable."], ["Norb", "Nineteen dollars and eighty nine cents. That's all we've got. Exactly that. Steady, Norbert."]])
-			await g.play(Mini2.Gauge.new())
+			var paid := await g.play(Mini2.Gauge.new())
+			await g.talk([["Norb", "To the PENNY. On the MOON. And there's nobody here to see it."]] if paid > 0.9 else [["Norb", "That's not nineteen eighty nine. That's NEAR nineteen eighty nine. I'll have to wash some dishes. Do they have DISHES?"]])
 			g.lock()
 			var k: Person = g.place.person("Kevin", 41.0, 19.0, 200, "stand")
 			await g.walk(k, Vector3(40.0, 0, 20.4), 2.4, 200)
