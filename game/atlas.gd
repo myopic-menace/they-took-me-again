@@ -337,10 +337,13 @@ static func word(id: String) -> String:
 	var p: Place = Game.me.places.get(there)
 	if there != "pudding" or p == null: return named(there) if there != "basement" else "Basement"
 	var it := Game.me.story.goal_id() if id == Track.STORY else str(Cases.next(id).get("at", ""))
+	if id == Track.STORY and Game.me.place.key != there: # that's only the door from here
+		var at: Variant = Game.me.story.now.get("at", "")
+		it = str(at.call() if at is Callable else at)
 	it = it.get_slice(":", it.count(":"))
 	if not p.things.has(it): # people only turn up once he's there, but he knows where to find them
 		var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
-		return who.at[1] if who.has("at") and who.at[0] == there and it.trim_prefix("@") in Dossier.met() else named(there)
+		return str(who.at[1]).trim_prefix("The ") if who.has("at") and who.at[0] == there and it.trim_prefix("@") in Dossier.met() else named(there)
 	var said := address(p, p.things[it].at).split(", ")
 	if said[0] == "A house": return said[-1] if said.size() > 1 else named(there)
 	return "Home" if said[0] == "HOME BASE" else said[0]
@@ -413,7 +416,7 @@ func _here() -> void:
 		var a: Variant = st.target(id) if id != "" else null
 		if a != null:
 			var o := on_paper(spot(a.x, a.z))
-			var long := 110.0
+			var long := 142.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
 	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
 	taken.append(Rect2(0 if all else sheet.size.x - 330, sheet.size.y - 40, 330, 40))
