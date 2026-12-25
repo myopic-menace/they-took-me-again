@@ -42,3 +42,11 @@
 
 ## Doing (`game/extras/doing.gd`)
 - truthcon: he has to match Desmond's official drawing of him (tillery). hole9: real mini golf, with teeth that open and shut (putt). gator: he growls back at the toilet for as long as it growled (growl). tenderwar: after the answer he stands in for Hank and ducks Tammy's trays (trays).
+
+## Cases that go across town
+- score, "The Visitors Are Winning" (`game/extras/the_score.gd`, chapter 2, west): VISITORS goes up by one a night on a little scoreboard at the football field. Craig From School's cousin came for the weekend, forty one nights ago. After the answer he bores them out of the house ("guests": the one subject of three that nobody on the couch can join in with). Nobody knows who Curt is.
+- steady, "A Very Good Customer" (`game/extras/the_steady.gd`, chapter 2, downtown): the same man outside the coffee shop, the barber's and the movies. He's a dummy that four shops share. Wanda didn't need one: she's got Norb. "stare" is whoever blinks first. Afterwards the dummy goes on doing his rounds, a new spot each day.
+- plot, "Row One" (`game/extras/the_plot.gd`, chapter 3, graveyard and Pickle Street): a headstone with his name on it that says HE WAS RIGHT ABOUT, and nothing else. It is a seating chart: Mrs. Pruitt bought plots for her whole kindergarten class, and he is up front, where she can see him. In "right" they agree on what goes on it, and it stays on the stone.
+- over, "Try Next Door" (`game/extras/one_over.gd`, chapter 2, Syrup Street on the north side): Dudley painted the house numbers one ahead, so five people have lived next door since spring, too polite to say so. In "homes" they go back, one empty house at a time.
+- bump, "Your Move" (`game/extras/the_bump.gd`, chapter 4, the big park and Skillet Road): somebody's beating the old man at chess whenever he looks away. It's Consolidated Lid's trucks, hitting a pothole, and everything jumps one square to the right. "bump" is a small puzzle: one finger, one piece held at a time.
+- forty, "Forty Papers" (`game/extras/forty_papers.gd`, chapter 4, the northwest streets): thirty one houses and forty papers. The Paper Kid made up nine customers (Mr. A. Hedge, Ms. L. Post) to win a telescope, and he's never stopped delivering to them. The telescope is pointed at Norb. "roll" is telling people from hedges.

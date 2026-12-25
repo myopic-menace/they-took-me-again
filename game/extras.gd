@@ -82,6 +82,7 @@ static func tick(g: Game, dt: float) -> void:
 ## True if one of them had something to do with it.
 static func use(s: Story, id: String) -> bool:
 	if await Sides.first(s, id): return true # somebody he's helping out comes before whatever they usually say
+	if await WvKind.thanks(s, id): return true # and so does somebody who's found out that somebody's been kind
 	for f: GDScript in having("use"):
 		if await f.call("use", s, id): return true
 	return false

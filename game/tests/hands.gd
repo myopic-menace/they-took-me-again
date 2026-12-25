@@ -720,7 +720,37 @@ func bound() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(4)
 	check(page() == null, "and then A folds it")
+	await drawn()
 	addresses()
+
+
+## A mission that has him look at what he's drawn: that's in the middle of the paper when it opens, wherever he is and wherever the arrow points.
+func drawn() -> void:
+	var was: Dictionary = Extras.box("sides").duplicate(true)
+	var stood := g.norb.position
+	Extras.box("sides")["at"] = {"sd_echo": Sides.ON, "sd_hydrants": Sides.ON, "sd_lodge": Sides.ON}
+	Extras.box("sides")["sd_echo"] = {"s": 7}
+	Extras.box("sides")["sd_hydrants"] = {"f": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1}}
+	var studs := {}
+	for i in SdLodge.STUDS.size(): studs[str(i)] = 1
+	Extras.box("sides")["sd_lodge"] = {"st": studs}
+	for id: String in ["sd_echo", "sd_hydrants", "sd_lodge"]:
+		Track.pick(id)
+		var f := Sides.frame()
+		check(f.z > 0.0, "%s has something drawn on his map" % id)
+		for at: Vector3 in [Vector3(20, 0, 30), Vector3(330, 0, 90), Vector3(-120, 0, 60)]:
+			g.norb.position = at
+			var m := Atlas.new()
+			g.ui.over.add_child(m)
+			await frames(4)
+			var off := m.spot(f.x, f.y).distance_to(m.sheet.size / 2.0)
+			check(off < 2.0 and is_equal_approx(m.k, f.z), "%s: the map opens on what he's drawn, from %s: %d off" % [id, at, roundi(off)])
+			m.queue_free()
+			await frames(2)
+	g.norb.position = stood
+	Extras.box("sides").clear()
+	Extras.box("sides").merge(was)
+	Track.pick(Track.STORY)
 
 
 ## With no arrow, every case in town is somewhere he can say in words, and find by a name on his map.

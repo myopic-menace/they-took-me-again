@@ -55,6 +55,7 @@ const ECHO := {
 	"sd_stood": {"The Other Peterson": "Somebody took my picture. I hope they got the side that ISN'T his."},
 	"sd_career": {"Some Kid": "How do you KNOW?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't CHECK."},
+	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
@@ -86,6 +87,7 @@ const WORD := {
 	"sd_stood": "Somebody's holding photographs up to the light, near Custard Street. The west end.",
 	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
 	"sd_inch": "Dot's put a strip of numbers on her door, at the Gulp 'n' Go. It's been upsetting people.",
+	"sd_sample": "There's a FINAL notice up outside City Hall. It's somebody's fourth.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
@@ -136,6 +138,10 @@ static func word() -> String:
 		box().word[id] = G.seconds
 		return WORD[id]
 	return ""
+
+
+## The grass in a small game's picture, or a roof: under snow when the street he's standing in is.
+static func ground(c: Color) -> Color: return Color("e4ebf2") if Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) else c
 
 
 static var _hush := 0

@@ -77,6 +77,12 @@ jobs:
           HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/behind.tscn 2>&1 | tee behind.log
           grep -q "BEHIND .* 0 hidden" behind.log
           ! grep -q "SCRIPT ERROR" behind.log
+      - name: On Christmas Day it's white before he gets there
+        if: matrix.part == 2
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/christmas.tscn 2>&1 | tee christmas.log
+          grep -q "CHRISTMAS OK" christmas.log
+          ! grep -q "SCRIPT ERROR" christmas.log
       - name: He can walk through town without it stopping
         if: matrix.part == 2
         run: |
