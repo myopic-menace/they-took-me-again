@@ -43,11 +43,11 @@ static func people(p: Place) -> void:
 
 
 static func put_out(p: Place) -> void:
-	if not p.things.has("ho_cone"): # the string and the cone stay when he goes, but people have to be put back every time
-		p.put("ho_string", 82.0, 30.6, 0, {}, {"free": true})
-		p.put("ho_cone", 78.2, 36.5, 0, {}, {"id": "ho_cone", "name": "A cone", "look": "It's got a string on it. It's an OFFICIAL cone. It's got a sticker of a dinosaur.", "free": true, "reach": 1.9})
 	p.person("Regular Steve", 88.4, 24.0, 180, "arms", STEVE)
 	p.person("Some Kid", 88.2, 42.6, 180, "stand", KID)
+	if p.things.has("ho_cone"): return # the things stay where they are when people are put back
+	p.put("ho_string", 82.0, 30.6, 0, {}, {"free": true})
+	p.put("ho_cone", 78.2, 36.5, 0, {}, {"id": "ho_cone", "name": "A cone", "look": "It's got a string on it. It's an OFFICIAL cone. It's got a sticker of a dinosaur.", "free": true, "reach": 1.9})
 
 
 static var _wait := 0.0

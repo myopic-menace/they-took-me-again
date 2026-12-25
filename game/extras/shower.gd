@@ -796,7 +796,9 @@ class Spray extends Mini:
 			_man(a + me + Vector2(0, 40))
 			draw_rect(Rect2(a + me + Vector2(-21, -48), Vector2(42, 22)), UI.GREEN, false, 2)
 			for i in lather: draw_circle(a + me + Vector2(-16 + i * 16, 4), 11, Color(1, 0.92, 0.97, 0.95))
-		if lather == 3 and not ended: middle(a + me + Vector2(0, -62), "SCRUB!", 26, Color("ffc8e0"), Kit.bold)
+		if lather == 3 and not ended:
+			draw_rect(Rect2(a + me + Vector2(-58, -86), Vector2(116, 32)), Color(0.1, 0.08, 0.14, 0.9))
+			middle(a + me + Vector2(0, -62), "SCRUB!", 26, Color("ffc8e0"), Kit.bold)
 		if scrub > 0.0: draw_arc(a + me, (1.1 - scrub) * 420.0, 0, TAU, 50, Color(1, 0.85, 0.93, scrub), 22)
 		var b := Rect2(a + Vector2(300, 30), Vector2(330, 16)) # how much of it there is left
 		draw_rect(b, Color("2a1416")); draw_rect(Rect2(b.position, Vector2(330.0 * (1.0 - layer / 5.0), 16)), Color("c83a4a"))

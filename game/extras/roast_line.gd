@@ -54,7 +54,7 @@ static func people(p: Place) -> void:
 static func put_out(p: Place) -> void:
 	p.person("Goldie", DESK[0], DESK[1] - 0.25, 0, "stand")
 	p.person("Brad", SPILT[0], SPILT[1], 0, "arms", BRAD)
-	if p.things.has("rl_pole"): return # the rest stays when he goes, but people have to be put back every time
+	if p.things.has("rl_pole"): return # his things stay where they are when people are put back
 	p.put("rl_desk", DESK[0], DESK[1] + 0.6, 0, {}, {"id": "rl_desk", "name": "A folding table", "look": "\"THE ROAST LINE. ANY BIRD, ANY DAY.\" There's one phone, and the cord goes in through the mail slot.", "reach": 1.6})
 	p.put("rl_pole", POLE[0], POLE[1], 0, {}, {"id": "rl_pole", "name": "One of my posters", "look": "\"IS IT BIG? IS IT ROUND? IS IT WARM?\" I wrote that. It still gives me a CHILL.", "reach": 1.8})
 	p.put("rl_cart", SPILT[0] + 1.7, SPILT[1] - 0.5, 0, {}, {"id": "rl_cart", "name": "A cart, on its side", "look": "One of its wheels wanted to go somewhere else. It WENT.", "reach": 1.6})
