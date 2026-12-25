@@ -13,6 +13,9 @@ const HEARD := {
 	"sd_ducks": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say PINE.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},
+	"sd_echo": {
+		"Brad": [["Brad", "Bro, I went up to that echo. I said my thing, and the whole hill said it BACK."], ["Norb", "I KNOW what it said, Brad."], ["Brad", "How?"], ["Norb", "..."], ["Norb", "I read lips."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been shouting at that sign for years, Norbert. It's a very good listener."], ["Norb", "What do you shout?"], ["Mrs. Hendershot", "What the neighbors are up to, dear. I like to be sure somebody's got it down."]]},
 	"sd_hydrants": {
 		"Sheriff Buckley": [["Sheriff Buckley", "There's a hydrant out there that looks like me."], ["Norb", "It's a very good likeness."], ["Sheriff Buckley", "A dog went up to it this morning. He thought about it. Then he sat."], ["Norb", "That's RESPECT, Dale."], ["Sheriff Buckley", "I gave him a badge."]],
 		"Ms. Quill": [["Ms. Quill", "Somebody's painted a bee on a hydrant, Mr. Plunkett. It has the correct number of legs."], ["Norb", "SIX. I checked."], ["Ms. Quill", "Did you?"], ["Norb", "...I'd ASSUME."]]},

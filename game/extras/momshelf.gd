@@ -11,6 +11,7 @@ const THINGS := {
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an OPERATION."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, LARGE. It's on the RECORD."],
+	"sd_echo": ["A Color Card", "\"Fog, Repeated.\" He came home hoarse. He wouldn't tell me what he'd been agreeing with.", "It was for WORK."],
 	"sd_hydrants": ["A Paintbrush", "He told me the Department did it. He had paint on his ear.", "That could've been ANY department's paint."],
 	"sd_knock": ["A Bit Of Pipe", "Two knocks means good night. I thought he knew.", "And the OTHER two?"],
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
@@ -216,6 +217,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 			else: m.cyl(Vector3.ZERO, 0.07, 0.03, 0.09, Color("e0762a")).ball(Vector3(0, 0.19, 0), Vector3(0.07, 0.11, 0.07), Color("7a4226")).box(Vector3(0, 0.2, 0.066), Vector3(0.012, 0.08, 0.012), paper)
 		"sd_radio": m.box(Vector3(0, 0.1, 0), Vector3(0.11, 0.2, 0.07), Color("2a2a30")).box(Vector3(0, 0.165, 0), Vector3(0.115, 0.07, 0.075), Color("d8963a")).cyl(Vector3(-0.025, 0.2, 0), 0.015, 0.015, 0.02, steel).cyl(Vector3(0.025, 0.2, 0), 0.015, 0.015, 0.02, steel)
 		"sd_ducks": m.ball(Vector3(0, 0.08, 0), Vector3(0.075, 0.065, 0.06), Color("e8c83a")).ball(Vector3(0.05, 0.17, 0), Vector3(0.045, 0.045, 0.045), Color("e8c83a")).box(Vector3(0.1, 0.165, 0), Vector3(0.05, 0.015, 0.035), Color("e0762a")).cyl(Vector3(0.05, 0.1, 0), 0.045, 0.045, 0.02, steel)
+		"sd_echo": m.box(Vector3(0, 0.12, -0.02), Vector3(0.12, 0.22, 0.012), paper).box(Vector3(0, 0.19, -0.012), Vector3(0.1, 0.05, 0.006), Color("c4c8c8")).box(Vector3(0, 0.13, -0.012), Vector3(0.1, 0.05, 0.006), Color("b4b8b8")).box(Vector3(0, 0.07, -0.012), Vector3(0.1, 0.05, 0.006), Color("a4a8a8"))
 		"sd_hydrants": m.cyl(Vector3.ZERO, 0.05, 0.05, 0.12, steel).bar(Vector3(0.01, 0.06, 0), Vector3(0.05, 0.26, 0), 0.012, Color("c8a06a")).box(Vector3(0.056, 0.28, 0), Vector3(0.05, 0.06, 0.02), Color("d83a3a"))
 		"sd_spare": m.cyl(Vector3.ZERO, 0.03, 0.055, 0.05, Color("ffffff")).ball(Vector3(0, 0.075, 0), Vector3(0.036, 0.034, 0.036), Color("7a3a8a"))
 		"sd_knock": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.24, Color("b87a4a")).cyl(Vector3(0, 0.09, 0), 0.05, 0.05, 0.05, Color("d89a5a"))
