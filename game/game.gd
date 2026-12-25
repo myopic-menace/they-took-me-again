@@ -449,7 +449,7 @@ func pause(why := "") -> void:
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
-			m_.robot = true # it knows how to finish by itself
+			skip(m_)
 			back.call(), 0, "The story goes on just the same."])
 		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Easier, for this one only."])
 	elif story.skippable():
@@ -834,6 +834,12 @@ func hush() -> void:
 
 ## Whether he had Norb finish the last one by himself ("Skip this bit"). It counts as done, but nobody pays full price for it.
 var skipped := false
+
+
+## It knows how to finish by itself, as long as nobody goes on pressing things.
+func skip(m: Mini) -> void:
+	m.robot = true
+	m.set_process_input(false)
 
 
 ## Stars for a paid job: whoever skipped it gets the least there is for having done it.
