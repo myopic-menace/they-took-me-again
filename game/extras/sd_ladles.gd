@@ -9,8 +9,16 @@ const SIDE := {"id": "sd_ladles", "n": 3, "title": "The Handle Points The Way", 
 	"lead": "A ladle. In CHALK. There's an onion in the bowl, and the handle's pointing somewhere. That's not a drawing. That's DIRECTIONS.",
 	"truth": "It's a secret society, and I'm in it. That's all I'm saying. That's the OATH."}
 const PERCY := "Percy Ludlow"
-const NAMES := {PERCY: "e8c890"}
-const LOOKS := {PERCY: {"skin": "e8b8a0", "hair": "f0eee8", "hair_style": "ring", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a"}}
+const SPOON := "Man With A Spoon"
+const NAPKIN := "Woman With A Napkin On"
+const BOWL := "Man With A Bowl"
+const TAIL := [[4, SPOON], [6, NAPKIN], [8, BOWL]] # who falls in behind him, and from which ladle on
+const NAMES := {PERCY: "e8c890", SPOON: "a8c0d0", NAPKIN: "e8b0b8", BOWL: "c0d0a0"}
+const LOOKS := {
+	SPOON: {"skin": "d8a888", "hair": "4a3a30", "hair_style": "short", "beard": "stubble", "top": "6a7a86", "legs": "4a4a52", "tall": 1.04},
+	NAPKIN: {"skin": "a87858", "hair": "3a2c28", "hair_style": "bun", "top": "8a5a68", "legs": "4a4450", "tall": 0.92},
+	BOWL: {"skin": "ecc8a8", "hair": "b8a890", "hair_style": "ring", "top": "7a8a5a", "legs": "5a4a3a", "belly": 0.3, "tall": 0.96},
+	PERCY: {"skin": "e8b8a0", "hair": "f0eee8", "hair_style": "ring", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a"}}
 const MEDALS := {"sd_lid": ["Keeper Of The Lid", "I can't say what LID.", "Follow the handles to the end."]}
 const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a very flat BEACH.",
 	"They say a secret handshake's got to have three parts. In, something, and OUT."]
@@ -31,6 +39,15 @@ const WRONG := [118.2, 149.0] # the one that's crossed out, beside number five
 const TURN := {"east": 0, "south": -90, "west": 180, "north": 90}
 const DOOR := [170.0, 205.0] # out in front of the lodge, for as long as it hasn't got a lobby
 const SLOT := "ld_slot" # the door with the slot in it, inside (landmarks.gd). It's shut, and it stays shut
+
+const TAILED := {
+	4: [["Norb", "There's a man behind me. He stopped when I stopped. He's looking at a HEDGE."], ["Norb", "That's a TAIL. That's the worst tail I've ever seen. He's got a SPOON on him."]],
+	6: [["Norb", "And there's two of them now. They nodded to each other. That's a HANDOVER."], ["Norb", "She's got a napkin tucked in. She's trying to look like a CURTAIN."]],
+	8: [["Norb", "THREE. That one's carrying a bowl. He saw me looking, and he put it on his HEAD."], ["Norb", "All right. I'll lead them right to the top. Let's see who BLINKS."]]}
+const TAILS := {
+	SPOON: [[["Norb", "Why are you following me?"], [SPOON, "I'm not. I'm going the same way."], ["Norb", "Which way's THAT?"], [SPOON, "...Which way are you going?"]], [["Norb", "What's the spoon for?"], [SPOON, "What spoon?"]]],
+	NAPKIN: [[[NAPKIN, "Don't mind me. I'm just out for a walk."], ["Norb", "You've got a NAPKIN on."], [NAPKIN, "It's a scarf."]], [["Norb", "Who do you WORK for?"], [NAPKIN, "I was on the phones at the mill. Till April."], ["Norb", "What happened in April?"], [NAPKIN, "They stopped ringing."]]],
+	BOWL: [[["Norb", "That's a BOWL."], [BOWL, "It's a hat."], ["Norb", "I know HATS."], [BOWL, "It's a deep one."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
 
 ## What he's asked: [what, the answers, which, what they say if it's wrong]
 const ASKED := [
@@ -116,6 +133,14 @@ static func wants(id: String) -> bool: return id == name_of(0) and Sides.at(SIDE
 
 
 static func use(s: Story, id: String) -> bool:
+	if TAILS.has(id.trim_prefix("@")):
+		var who := id.trim_prefix("@")
+		var l: Array = TAILS[who]
+		var said: Dictionary = sub().get("said", {})
+		sub()["said"] = said
+		said[who] = int(said.get(who, 0)) + 1
+		await s.g.talk(l[(int(said[who]) - 1) % l.size()])
+		return true
 	if not id.begins_with("sd_la"): return false
 	var g := s.g
 	if id == "sd_ladoor":
@@ -136,9 +161,49 @@ static func use(s: Story, id: String) -> bool:
 		Sides.begin(g, SIDE.id)
 		people(g.place)
 	else:
-		g.bark(ALL[i][6])
+		if TAILED.has(i) and last() == i: await g.talk([["Norb", ALL[i][6]]] + TAILED[i])
+		else: g.bark(ALL[i][6])
 		Sides.found(g, SIDE.id, "%s. The handle points %s." % [(ALL[i][3] as String).left(1).to_upper() + (ALL[i][3] as String).substr(1), (ALL[i][2] as String).to_upper()])
 	return true
+
+
+# ================================================================ whoever's behind him
+
+static var _trail: PackedVector3Array = []
+
+## They walk where he walked, one behind the other. When he stops, so do they, and look at something else.
+static func tick(g: Game, dt: float) -> void:
+	if g.place == null or g.norb == null or g.place.key != "pudding" or not Sides.on(SIDE.id): return
+	var p := g.place
+	var here := G.follow == SIDE.id and G.special == ""
+	if not here and not p.folk.has(SPOON): return
+	var me := g.norb.position
+	if _trail.is_empty() or _trail[-1].distance_to(me) > 12.0: _trail = PackedVector3Array([me])
+	elif _trail[-1].distance_to(me) > 0.25: _trail.append(me)
+	if _trail.size() > 60: _trail = _trail.slice(20)
+	for k in TAIL.size():
+		var who: String = TAIL[k][1]
+		if not here or last() < TAIL[k][0]:
+			p.drop(who)
+			continue
+		var to := _trail[maxi(0, _trail.size() - 1 - 7 * (k + 1))]
+		if not p.folk.has(who): _join(p, who, p.nearest_free(me + Vector3(-1.6 * (k + 1), 0, -0.4)))
+		var n: Person = p.folk[who]
+		var d := (to - n.position) * Vector3(1, 0, 1)
+		if d.length() > 16.0: n.position = to
+		elif d.length() > 0.12 and (_trail.size() > 7 * (k + 1)):
+			var v := clampf(d.length() * 2.0, 1.2, 7.0)
+			n.position += d.normalized() * minf(d.length(), v * dt)
+			n.speed = v
+			n.turn(atan2(d.x, d.z))
+			continue
+		if n.speed > 0.0: n.turn(randf() * TAU)
+		n.speed = 0.0
+
+
+static func _join(p: Place, who: String, at: Vector3) -> void:
+	var n := p.person(who, at.x, at.z, 0)
+	n.add_child(Kit.prop("sd_la_tail", {"n": [SPOON, NAPKIN, BOWL].find(who)}))
 
 
 # ================================================================ the lodge
@@ -198,10 +263,18 @@ static func _in(s: Story) -> void:
 	g.face(g.norb, p.folk[PERCY])
 	g.face(p.folk[PERCY], g.norb)
 	g.cam((at + g.norb.position) * 0.5, 7.5)
+	for k in 3:
+		if not p.folk.has(TAIL[k][1]): _join(p, TAIL[k][1], at)
+		var n: Person = p.folk[TAIL[k][1]]
+		n.position = p.nearest_free(g.norb.position + Vector3(-1.2 - k * 0.9, 0, 0.9 if k == 1 else 0.3))
+		n.speed = 0.0
+		g.face(n, p.folk[PERCY])
 	await g.talk([["Norb", "So this is IT. The Loyal Order of the Ladle. Who do you run? The bank? The WEATHER?"], [PERCY, "Suppers, mainly."], ["Norb", "That's what they'd call... hold on. I can see in, through the slot. That's a very long table."], ["Norb", "There's a lot of chairs. There's STEW."],
 		[PERCY, "Six o'clock, every night. Anybody who's a little short that week."], ["Norb", "But that's... that's only a NICE thing."], [PERCY, "Keep your voice down."],
 		[PERCY, "My father started it. He had a banner made. \"FREE SUPPER.\" You know how many came?"], ["Norb", "How many?"], [PERCY, "None. Folks here would sooner go hungry than be seen going in under that banner."], [PERCY, "So he burned it, and he told one fella it was a secret society. There was an oath. There was a password. You weren't supposed to know."],
 		[PERCY, "Thirty, the first week."], ["Norb", "..."], [PERCY, "Nobody minds being let in on a secret."], ["Norb", "And the ladles are so nobody's got to ASK."], [PERCY, "You're quick. Most of them get it around the second bowl."],
+		["Norb", "Then what are THOSE three? They've been tailing me since Custard Street."], [PERCY, "They're not tailing you, son. They've been walking past those ladles all week."], [PERCY, "They were waiting for somebody who looked like he knew where he was going."],
+		["Norb", "..."], ["Norb", "And that was ME?"], [PERCY, "Evening, folks. It's on the table."], [BOWL, "It IS a bowl."], ["Norb", "I know."],
 		["Norb", "That's... I know that person. In the blue sweater. He's having seconds. He's LAUGHING."], ["Norb", "..."], ["Norb", "I didn't see anybody."], [PERCY, "Well, now. That's the oath. You're the first one who ever said it without being told."], [PERCY, "We could use a hand, if you've got one. What are you good at?"]])
 	g.lock()
 	var i := await g.ask(JOBS)
@@ -212,7 +285,7 @@ static func _in(s: Story) -> void:
 	await g.talk(TOOK[i] + [["Norb", "Do I get a handshake?"], [PERCY, "It's just a regular handshake. We mean it, that's all."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
-	p.drop(PERCY)
+	for w: String in [PERCY, SPOON, NAPKIN, BOWL]: p.drop(w)
 	g.set_hour(20.0, true)
 	g.cam_back()
 	g.ui.fade(0.0, 0.8)
@@ -224,6 +297,13 @@ static func _in(s: Story) -> void:
 # ================================================================ what it looks like
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if kind == "sd_la_tail": # what each of them's got on them
+		m.size = Vector3.ZERO
+		match int(o.get("n", 0)):
+			0: m.bar(Vector3(0.34, 0.72, 0.1), Vector3(0.34, 1.0, 0.14), 0.014, Color("c8ccd0"), 0, 0, 6).ball(Vector3(0.34, 1.05, 0.15), Vector3(0.045, 0.065, 0.02), Color("c8ccd0"), 0, 0, 6, 8)
+			1: m.box(Vector3(0, 1.13, 0.2), Vector3(0.26, 0.3, 0.02), Color("f4f0e6"))
+			2: m.cyl(Vector3(0, 0.98, 0.34), 0.09, 0.17, 0.1, Color("6a8ab0"), 0, 0, 14)
+		return true
 	if kind != "sd_ladle": return false
 	m.size = Vector3(1.8, 0.02, 0.8)
 	var c := Color("f4f2ea")
@@ -289,6 +369,18 @@ static func robot(g: Game) -> void:
 		if i == 3: await s.use(way)
 		sub()["t"] = -500.0
 		if i < ALL.size() - 1 and "steps" not in note().hint: bad.call("no help when he's slow")
+	G.follow = SIDE.id
+	for k in 60: # they come along behind, and they talk
+		g.norb.position += Vector3(0, 0, -0.3)
+		tick(g, 0.1)
+	for q: Array in TAIL:
+		if not g.place.folk.has(q[1]): return bad.call("%s isn't behind him" % q[1])
+		if g.place.folk[q[1]].position.distance_to(g.norb.position) > 9.0: bad.call("%s can't keep up" % q[1])
+		for k in 3: await s.use("@" + str(q[1]))
+	G.follow = ""
+	tick(g, 0.1)
+	if g.place.folk.has(SPOON): bad.call("they follow him when he isn't following it")
+	G.follow = SIDE.id
 	sub()["no"] = true
 	if note().get("at", "") != way: bad.call("no arrow to the door")
 	sub()["no"] = false
@@ -297,7 +389,7 @@ static func robot(g: Game) -> void:
 		if sub().get("in", false): break
 		await s.use(way)
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("they never let him in")
-	if g.place.folk.has(PERCY): bad.call("Percy's still out there")
+	if [PERCY, SPOON, NAPKIN, BOWL].any(func(w: String) -> bool: return g.place.folk.has(w)): bad.call("Percy's still out there")
 	for i in 10: await s.use(way)
 	await s.use(name_of(0))
 	for l: Array in TOOK: await g.talk(l)

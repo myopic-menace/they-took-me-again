@@ -24,6 +24,8 @@ Six hydrants painted as a duck, a bee, an astronaut, a cat, a penguin and the Sh
 the road goes toward the nearest one he hasn't seen. Each is a dot on his map. The sixth opens the map, and the dots are a face with
 one eye. The other eye goes on the plain hydrant on Butter Street, and nobody says so unless he's slow (45 seconds on Gentle, else 110).
 
+The fourth one he finds is still wet, and he leaves a perfect handprint on it (`hand`). Gladys leaves it on, and Tansy saw him hide it.
+
 He waits there till dark. It's Gladys, 91, the whole fire department. Tansy, 11, on Biscuit Street, came off a trampoline and has eight
 weeks in bed by the window. Asked what she could see from it, she said "hydrants". Gladys's hand is stiff, so he paints the last (three to
 pick from). In the morning he tells her "the Department" did it. She keeps a log, and he's in it. After that she has reports for
@@ -40,6 +42,10 @@ he can try again as often as he likes.
 The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
 came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
 Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+From the fifth ladle on somebody's behind him: a man with a spoon, then a woman with a napkin on, then a man with a bowl on his head. They walk
+where he walked, and look at a hedge when he stops. He thinks they're the worst tail in the business. They need the supper, and they've
+been walking past the ladles all week, waiting for somebody who looked like he knew where he was going.
 
 ## 4. A Stand For A Stand (sd_stand.gd)
 Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
