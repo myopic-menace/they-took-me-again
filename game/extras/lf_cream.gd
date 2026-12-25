@@ -142,7 +142,8 @@ static func _sing(dt: float, far: float) -> void:
 	_beat = (_beat + 1) % TUNE.size()
 	if _beat == 0:
 		_rounds += 1
-		if _rounds % 2 == 0: # it's eight notes. Nobody could stand it all afternoon
+		if _rounds > 2: # it's eight notes. Nobody could stand it all afternoon
+			_rounds = 0
 			_next = 16.0
 			_beat = -1
 			return

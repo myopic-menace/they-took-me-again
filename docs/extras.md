@@ -70,6 +70,10 @@ A title row can say what it is: `[label, what to do, 0, "a few words about it"]`
 
 Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOILERS.md`. If everybody adds to the end of `story-SPOILERS.md`, every merge gets stuck.
 
+## Sound
+
+`Sound.play("door")` plays one of `game/sounds` once. Ask for 0.0 decibels unless it's further off or less important: `Sound.TRIM` has already evened them out. If something plays a tune of its own out in the town, call `Sound.aside(1.0)` every frame while it does, less from further away, and the town's tune makes way. Something that goes on and on beside a thing (water, a motor) is a line in `earshot.gd`. `tests/ears.tscn` fails if a sound that's asked for isn't there, or if one gets stuck.
+
 ## The time of year
 
 `seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or
