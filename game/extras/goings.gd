@@ -762,6 +762,7 @@ static func robot(g: Game) -> void:
 	var s := g.story
 	Pace.sub("on")["goings"] = 1
 	Pace.sub("on")["astir"] = 1
+	G.cases["line"] = -1 # while that case is open, the line of people is left out
 	await g.go("pudding", "porch")
 	g.ui.fade(0.0, 0.0)
 	box().clear()
