@@ -49,6 +49,8 @@ func _ready() -> void:
 				await get_tree().process_frame
 				w += 1
 			if ears.heard.all(func(t: String) -> bool: return t == "..."): no.append(who)
+			var his: Array = Story.CHATS.get(who, [[]]).back()
+			if G.hero in ["Barb", "Zib", "Goose"] and his.size() > 1 and ears.heard.any(func(t: String) -> bool: return t in his): print("MUTE %s in %s: %s talks to %s as if it's Norb: %s" % [ids[i], G.place, who, G.hero, ears.heard])
 		if not no.is_empty(): print("MUTE %s in %s, as %s: %s" % [ids[i], G.place, G.hero, no])
 	print("MUTED")
 	Game.leave()
