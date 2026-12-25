@@ -32,7 +32,7 @@ Leaving the basement builds the whole town, so everything counts.
 - `place.path()` is quick to anywhere now (8 ms at worst, was 300), but it isn't free: ask once and keep the way, as `way.gd` does.
 - When something's put down or taken away use `block` and `unblock`. `_mark_paths()` with nothing in it goes over all of town, 50 ms.
 - Whether there's a roof over a spot is in `place.open_air()`. Don't make another.
-- New pictures: WebP, `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
+- New pictures: WebP, `compress/mode=1` and `compress/lossy_quality=0.82` in the `.import` file, and no bigger than they're ever shown.
 - `tests/ahead.gd` lists the shapes the town is made of when it's packaged, and `Kit.get_ahead()` makes them a few at a time
   behind the title. A prop that's new is picked up by itself.
 

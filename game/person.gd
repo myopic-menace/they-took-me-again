@@ -50,6 +50,10 @@ static func make(name_: String, l: Dictionary) -> Person:
 	return p
 
 
+## Makes the shapes of somebody who looks like that, for when they turn up.
+static func get_ready(l: Dictionary) -> void: Person.make("nobody", l).free()
+
+
 var _ghost := false # seen, a little, through whatever is in front
 
 
