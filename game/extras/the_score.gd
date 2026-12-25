@@ -6,8 +6,8 @@ extends RefCounted
 const CRAIG := "Craig From School"
 const BOARD := [-77.4, 148.4] # the end of the football field, well away from the big one
 const CAMP := [-21.7, 92.0] # by a bench in the little park
-const CARS := [[-86.6, 38.9, "8a9a6a"], [-81.4, 38.9, "b0a090"]] # what they came in
-const HIS := [-100.4, 38.9, "4a6a8a"]
+const CARS := [[-86.6, 37.1, "8a9a6a"], [-81.4, 37.1, "b0a090"]] # what they came in, up on the sidewalk, out of the way of the traffic
+const HIS := [-100.4, 37.1, "4a6a8a"]
 
 const CASES := [
 	{"id": "score", "from": 2, "sticker": "print", "tell": 2, "turn": 4, "title": "The Visitors Are Winning", "lead": "There's a little scoreboard at the football field, out west. It's gone up by ONE, every night. Nobody's PLAYING.",

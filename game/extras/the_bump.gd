@@ -46,7 +46,7 @@ static func people(p: Place) -> void:
 	if not out(p): return
 	if at() == 3: _him(p)
 	if p.things.has("tq_hole") or at() >= 0 and not Cases.is_open("bump"): return
-	p.put("tq_hole", HOLE[0], HOLE[1], 0, {}, {"id": "tq_hole", "name": "A pothole", "look": "They've left it. It's got a very small PLAQUE." if at() < 0 else "It's got its own WEATHER.", "reach": 1.9})
+	p.put("tq_hole", HOLE[0], HOLE[1], 0, {}, {"free": true, "id": "tq_hole", "name": "A pothole", "look": "They've left it. It's got a very small PLAQUE." if at() < 0 else "It's got its own WEATHER.", "reach": 1.9})
 	p.put("tq_book", BOOK[0], BOOK[1], 0, {}, {"id": "tq_book", "name": "A notebook", "look": "\"ME v. LIDS: 41 to 7. ME v. HAT FELLA: 206 to 0.\" He's rounding DOWN." if at() < 0 else "He's got lovely sevens.", "free": true, "reach": 1.1})
 	p.put("tq_times", TIMES[0], TIMES[1], 0, {}, {"id": "tq_times", "name": "A timetable", "look": "\"MIND THE HOLE.\" Somebody's added, \"HE'S CATCHING UP.\"" if at() < 0 else "\"TRUCKS OUT.\" So where are the trucks IN?"})
 

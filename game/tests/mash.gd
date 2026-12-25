@@ -12,6 +12,7 @@ func _ready() -> void:
 	g = Game.new()
 	add_child(g)
 	for i in 10: await get_tree().process_frame
+	for c in g.ui.over.get_children(): c.queue_free() # the title: a press between two small games would start a new one from it
 	G.wipe()
 	G.step_id = "after"
 	G.chapter = 7
