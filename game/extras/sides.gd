@@ -4,7 +4,7 @@ extends RefCounted
 ## turns up at a time, and it waits. If he doesn't come across it, there's another, up to three. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
-##   const SIDE := {"id": "sd_x", "n": 1 (its turn, 2.7 comes between two and three), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
+##   const SIDE := {"id": "sd_x", "n": 1 (its turn, 2.7 comes between two and three), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can, "long" if it goes all over town: he can leave it half done, and it doesn't hold up the others
 ##   can(p) -> bool            whether everything it needs is on the map. Until then it isn't offered
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
@@ -54,6 +54,7 @@ const ECHO := {
 	"sd_hour": {"Man With A Ladder": "I still owe them a volcano.", "Paperboy": "School bell rings on a SATURDAY! Nobody knows WHY!", "Some Kid": "Were you a bad kid? How bad? THAT bad?"},
 	"sd_stood": {"The Other Peterson": "Somebody took my picture. I hope they got the side that ISN'T his."},
 	"sd_career": {"Some Kid": "How do you KNOW?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
+	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't CHECK."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
@@ -84,6 +85,7 @@ const WORD := {
 	"sd_dog": "There's a dog waiting outside the pet shop. Maple Street, downtown. He looks like he's got a list.",
 	"sd_stood": "Somebody's holding photographs up to the light, near Custard Street. The west end.",
 	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
+	"sd_inch": "Dot's put a strip of numbers on her door, at the Gulp 'n' Go. It's been upsetting people.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
@@ -254,7 +256,7 @@ static func people(p: Place) -> void:
 			f.call("people", p)
 			return
 	var out := l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING)
-	if out.size() > 5 or out.filter(func(f: GDScript) -> bool: return waited(f.SIDE.id) < STALE).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
+	if out.size() > 5 or out.filter(func(f: GDScript) -> bool: return waited(f.SIDE.id) < STALE).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON and not f.SIDE.has("long")).size() > 1: return
 	for f: GDScript in l:
 		if at(f.SIDE.id) == NONE:
 			put(f.SIDE.id, WAITING)
