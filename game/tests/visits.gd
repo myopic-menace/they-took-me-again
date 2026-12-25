@@ -84,4 +84,34 @@ func shots() -> Array:
 		["arcade-board", "", func(_g: Game) -> Mini:
 			Extras.box("wv_arcade").merge({"at": 5, "best": 4400, "said": ["U 2"]}, true)
 			return WvArcade.Board.new({"score": 4400, "best": true}), func(m: Mini) -> void: m.t = 3.0],
+		["bus-yard", "cv_bus_in"],
+		["bus-lean", "", func(_g: Game) -> Mini: return WvRoute.Drive.new({"run": 0}), func(m: Mini) -> void:
+			m._next()
+			m.life = 0.9
+			m.lean = 0.9
+			m.good = 3],
+		["bus-hand", "", func(_g: Game) -> Mini: return WvRoute.Drive.new({"run": 0}), func(m: Mini) -> void:
+			m.at_ = 1
+			m._next()
+			m.life = 0.9
+			m.hand = 1.0],
+		["bus-gone", "", func(_g: Game) -> Mini: return WvRoute.Drive.new({"run": 2}), func(m: Mini) -> void:
+			m.at_ = 6
+			m._next()
+			m.answer(1)],
+		["kayak-room", "cv_rec_in"],
+		["kayak-floor", "", func(_g: Game) -> Mini: return WvKayak.River.new({"river": 0})],
+		["kayak-river", "", func(_g: Game) -> Mini: return WvKayak.River.new({"river": 1}), func(m: Mini) -> void:
+			m.at = Vector2(m.mid(1200.0), 1200.0)
+			m.paddle(-1)],
+		["kayak-falls", "", func(_g: Game) -> Mini: return WvKayak.River.new({"river": 2}), func(m: Mini) -> void:
+			m.at = Vector2(m.mid(3100.0), 3100.0)],
+		["ward-room", "cv_hosp_in"],
+		["ward-ask", "", func(_g: Game) -> Mini: return WvWard.Desk.new({"out": {"pay": 0, "good": 0, "done": 0, "met": []}}), func(m: Mini) -> void:
+			m.line_[0] = 1],
+		["ward-coat", "", func(_g: Game) -> Mini: return WvWard.Desk.new({"out": {"pay": 0, "good": 0, "done": 0, "met": []}}), func(m: Mini) -> void:
+			m.line_[0] = 20],
+		["ward-after", "", func(_g: Game) -> Mini: return WvWard.Desk.new({"out": {"pay": 0, "good": 0, "done": 0, "met": []}}), func(m: Mini) -> void:
+			m.line_[0] = 18
+			m.choose()],
 	]

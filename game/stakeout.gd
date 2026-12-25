@@ -177,8 +177,10 @@ static func there(id: String) -> bool:
 	return id != "norb" or done() >= LIST.size() - 1
 
 
-## Puts his chairs out. They're light: nothing's ever blocked by one.
+## Puts his chairs out. They're light: nothing's ever blocked by one. Not till he's got The Files: before that he couldn't sit in one,
+## and a lawn chair in the middle of the diner only looked like a mistake.
 static func furnish(p: Place) -> void:
+	if not G.did("files"): return
 	for q: Dictionary in LIST:
 		var id: String = "so_" + q.id
 		if q.place != p.key or p.things.has(id) or not there(q.id):
