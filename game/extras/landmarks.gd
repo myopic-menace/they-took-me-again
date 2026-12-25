@@ -38,7 +38,7 @@ const FACTS := ["Every town's got a factory where you know what they make, and y
 ## The trailers: [across, down, paint, trim, what's heard when he knocks].
 const HOMES := [
 	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We haven't GOT a goat!", "It's still not about the goat, is it?"]],
-	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We haven't got an office! We gave ANYWAY!"]],
+	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We don't have an office! We gave ANYWAY!"]],
 	[29, 5, "c8a878", "7a3a30", ["Shhh! I just got him DOWN!", "...He's up. Are you happy? He's UP."]],
 	[42, 5, "b8c0c8", "3a5a8a", ["Rudy! Somebody's out here in a trench COAT!", "Rudy! He's still there! He BUTTONED it!"]],
 	[55, 5, "e0c0b0", "8a4a5a", ["Leave it with number three! Whatever it is!"]],

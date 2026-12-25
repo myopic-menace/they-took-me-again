@@ -52,7 +52,7 @@ const FACTS := [
 	"Nobody knows why we yawn. You've started, haven't you? So's the person behind you.",
 	"Your bones are wet. I'm sorry. Somebody had to TELL you.",
 	"There's only one letter that isn't in any of the fifty states. It's Q. Somebody left it out, and it KNOWS.",
-	"A starfish hasn't got a brain. It's never been late, and it's never said the wrong thing. I look UP to it.",
+	"A starfish doesn't have a brain. It's never been late, and it's never said the wrong thing. I look UP to it.",
 	"In 1325 there was a war over a bucket. Two thousand men. The side that won has STILL got the bucket.",
 	"There's a frog that freezes solid every winter. We've got them HERE. In the spring it thaws out, and it goes straight to WORK.",
 	"The fear of long words is a very long word. Somebody did that on PURPOSE.",

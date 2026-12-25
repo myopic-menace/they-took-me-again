@@ -548,7 +548,7 @@ class Pockets extends Mini:
 			return
 		if page == 6:
 			if Photos.tex(id) == null:
-				said = "It never came out. I'd better take another." if id in G.photos else "Haven't got it. YET."
+				said = "It never came out. I'd better take another." if id in G.photos else "Don't have it. YET."
 				return
 			filling = true
 			await Game.me.play(Photos.Page.new({"id": id}))

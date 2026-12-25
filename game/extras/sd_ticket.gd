@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_ticket"): form (he's asked at City Hall), plate (what's on it, from 1), won (it's thrown out), how (the inspection, 0 to 1), k, t.
 
 const SIDE := {"id": "sd_ticket", "n": 2.9, "title": "Left Standing", "sticker": "question",
-	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I haven't got a CAR.",
+	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I don't have a CAR.",
 	"truth": "I've always wanted to meet whoever makes the rules around here. He's got very good HANDWRITING."}
 const HIM := "Officer Tweed"
 const CLERK := "Roberta"
@@ -139,7 +139,7 @@ static func _ticket(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	Sound.play("paper")
-	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "..."], ["Norb", "I haven't got a CAR."]])
+	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "..."], ["Norb", "I don't have a CAR."]])
 	Sound.play("beep")
 	var him := _him(p, g.norb.position + Vector3(1.7, 0, 0.3), 270)
 	g.face(him, g.norb)

@@ -573,7 +573,7 @@ const PASSING := {
 		["#rain", ">He's put up an umbrella. There's no umbrella. He's DRY. How is he DRY?"],
 		[">He's sewing. He's sewing my hat to the AIR.", ">...I can't get it OFF."],
 		[">He's walking a dog. ...There's a lady across the street doing it BETTER."],
-		[">He's got his hand out. He wants a tip. I haven't got any change.", ">...He's given me change."]],
+		[">He's got his hand out. He wants a tip. I don't have any change.", ">...He's given me change."]],
 	"Big Lorraine": [
 		["Seven hundred miles today, hat. I saw one cow twice.", ">The SAME cow?", "She nodded."],
 		["I don't get lonely. I've got the dashboard hula girl. She agrees with everything."],
@@ -621,7 +621,7 @@ const PASSING := {
 		["Crows hold a meeting at five. I was let in once. It's mostly about shiny things, and Dennis."],
 		["#night", "Owls. Finally. Somebody who'll look me in the EYE."],
 		["I've got a book with every bird I've ever seen. They've got one with every time they've seen ME. Theirs has pictures."],
-		["That goose winked. Geese don't wink. They haven't got the BUDGET."],
+		["That goose winked. Geese don't wink. They don't have the BUDGET."],
 		["I made a call like a mallard. A mallard came. We just looked at each other. I hadn't planned that far."]],
 	"Commuter": [
 		["I've read the same page since lunch. I'm waiting to see how it ends."],

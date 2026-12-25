@@ -517,7 +517,7 @@ func steps() -> Array:
 			Sound.play("roll")
 			await say("Glorna", "...Did it go in?")
 			await say("Barb", "I don't look, hon. It's rude to look.")
-			await say("Glorna", "Barb? I don't... I haven't got many... Would you want a coffee? Some time?")
+			await say("Glorna", "Barb? I don't... I don't have many... Would you want a coffee? Some time?")
 			var i := await g.ask(["\"What are you doing Thursday?\"", "\"I thought you'd never ask.\"", "\"Only if you let me do the lids.\""])
 			await say("Barb", ["What are you doing Thursday?", "I thought you'd never ask.", "Only if you let me sort out those LIDS."][i])
 			await say("Glorna", "Thursday.")

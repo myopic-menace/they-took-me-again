@@ -2480,7 +2480,7 @@ func _three() -> Array:
 				var left := [0, 1, 2].filter(func(q: int) -> bool: return tried.count(q) < 2)
 				var i: int = left[await g.ask(left.map(func(q: int) -> String: return ["\"HUMANS, DANGEROUS.\"", "\"HUMANS, QUIET.\"", "\"HUMANS, INDOORS.\""][q]))]
 				if i == 2: break
-				await say("Norb", ["It's empty. There's a note. \"Will let you know.\"" if 0 not in tried else "Still empty. I could write MYSELF in. ...I haven't got a pen.", "It's the traffic cone. There's nine pages on it. They LOVED that cone." if 1 not in tried else "\"Subject did not complain once.\" All RIGHT. I get it."][i])
+				await say("Norb", ["It's empty. There's a note. \"Will let you know.\"" if 0 not in tried else "Still empty. I could write MYSELF in. ...I don't have a pen.", "It's the traffic cone. There's nine pages on it. They LOVED that cone." if 1 not in tried else "\"Subject did not complain once.\" All RIGHT. I get it."][i])
 				tried.append(i)
 			await say("Norb", "\"NORBERT.\" It's the only one in here. They have a FILE on me. I've always wanted a file.")
 			g.hush()
@@ -3639,7 +3639,7 @@ func _he_checks() -> void:
 	await say("Norb", "But everything I know can be checked. That's what makes it GOOD.")
 	await say("Mom, bowling", "Then don't tell him something you know, honey. Tell him something you LIKE.")
 	await _topic(["How many rivets there are in a saucer.", "What the bus has cost, year by year.", "The sound of Mom doing the dishes."], 2, ["Four thousand and six. I counted them one weekend. It was a WONDERFUL weekend.", "You have left out the surcharge of 1981. I would never have forgiven myself."], ["Something he can't look UP, Norb.", "What do you hear, hon, when you're on the couch, and I'm in the kitchen?"])
-	await say("Norb", "...I've never told anybody this one. It hasn't got a POINT.")
+	await say("Norb", "...I've never told anybody this one. It doesn't have a POINT.")
 	g.hush()
 	g.loose()
 	_lull(1)

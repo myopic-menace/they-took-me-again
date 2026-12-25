@@ -339,7 +339,7 @@ static func wants(id: String) -> bool:
 static func use(s: Story, id: String) -> bool:
 	if id == "td_pad":
 		if list().is_empty() and not deal():
-			s.g.bark("It's a blank page. I haven't got three things to do. YET.")
+			s.g.bark("It's a blank page. I don't have three things to do. YET.")
 			return true
 		look(s.g)
 		var m := Page.new()

@@ -478,9 +478,9 @@ static func guess(s: Story, q: Dictionary, who: String) -> void:
 	if ["a", "b", "n"][i] == q.why:
 		q["clue"] = true
 		box()["furnished"] = -1
-		await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
+		await g.talk([["Norb", "I don't have any evidence. I've just got a FEELING. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
 		return
-	await g.talk([["Norb", "I haven't got any evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
+	await g.talk([["Norb", "I don't have any evidence. I've just got a FEELING. It's in the hat."], [who, VOICE[who].b[0]]])
 	nudge(who, -1)
 	Sound.play("bad")
 	g.ui.toast("That wasn't it", "%s will remember that. There's evidence in town, and it doesn't guess." % who, Color("ff8a7a"))

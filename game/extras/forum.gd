@@ -639,7 +639,7 @@ class Desk extends Mini.Computer:
 				var l := Forum.POWERS.keys()
 				var p: String = l[row]
 				if not Forum.has(p):
-					news = "He hasn't got that one. YET."
+					news = "He doesn't have that one. YET."
 				elif p == "sign":
 					var b := Forum.box()
 					b["sign"] = (int(b.get("sign", 0)) + 1) % Forum.signs().size()
