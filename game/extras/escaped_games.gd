@@ -162,7 +162,7 @@ class Easy extends Mini:
 	const SAYS := ["\"It WINKED at me!\"", "\"It SPOKE!\"", "\"Oh, it's having a little CRY.\"", "\"Shh. It's shut its eyes.\""]
 	## [what somebody shouts, which it is]
 	const WANT := [["\"Does it LIKE me?\"", 0], ["\"Make it say something!\"", 1], ["\"Is it SAD?\"", 2], ["\"Look at that. It's TIRED.\"", 3],
-		["\"I think it's got a secret.\"", 0], ["\"My husband's a bit deaf. Is it REAL?\"", 1], ["\"It's got something in its EYE!\"", 2], ["\"It's STARING at my baby!\"", 3],
+		["\"I think it's got a secret.\"", 0], ["\"My husband's a little deaf. Is it REAL?\"", 1], ["\"It's got something in its EYE!\"", 2], ["\"It's STARING at my baby!\"", 3],
 		["\"Which way's it going to turn?\"", 0], ["\"There's a duck in the road!\"", 1], ["\"It's homesick. Look at its little FACE.\"", 2], ["\"Shh! This is a BEDROOM street!\"", 3]]
 	const TURNS := 9
 	var order: Array = []

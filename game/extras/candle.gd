@@ -60,7 +60,7 @@ static func medal(id: String) -> bool: return id == "cn_happy" and over() or id 
 
 static func about(who: String) -> Array:
 	if not over(): return []
-	return {"Mom": ["Her birthday's the same day as mine. She had it FIRST.", "She'd like to sit down, something hot she didn't make, and a bit of quiet with everybody in it. I ASKED."],
+	return {"Mom": ["Her birthday's the same day as mine. She had it FIRST.", "She'd like to sit down, something hot she didn't make, and a little quiet with everybody in it. I ASKED."],
 		"Dad": ["He spent twenty four years eight pins short of a birthday present. He's finished it now."], "Mrs. Hendershot": ["She kept a secret for thirty years. It was four minutes long."], "Wanda": ["She can bake a cake without an END. It's round. I did the geometry."]}.get(who, [])
 
 
@@ -138,7 +138,7 @@ func _evening() -> void:
 	var first := not box().has("ups")
 	if first or ups < int(box().ups): box()["ups"] = ups
 	if ups == 0 and not g.robot: box()["sat"] = true
-	await talk([["Mom", ["I never got up ONCE. I've gone a bit numb.", "I only got up one time. That's as good as a holiday.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
+	await talk([["Mom", ["I never got up ONCE. I've gone a little numb.", "I only got up one time. That's as good as a vacation.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
 	if not first and ups > 0: g.bark("The best I've done is %s. She's FAST, for somebody who's sitting down." % ("one" if int(box().ups) == 1 else str(int(box().ups)) if int(box().ups) else "NONE"))
 
 
@@ -267,7 +267,7 @@ func _blanket() -> void:
 
 func _tub() -> void:
 	if G.did("cn_tubbed"):
-		_again(["Thirty four of them. I've counted them twice. I wanted it to come out DIFFERENT.", "She's got them in ORDER. The first one's hardly pink any more."])
+		_again(["Thirty four of them. I've counted them twice. I wanted it to come out DIFFERENT.", "She's got them in ORDER. The first one's hardly pink anymore."])
 		return
 	await talk([["Norb", "\"ODDS & ENDS.\" It's the good Tupperware. It's the one with the LID."], [null, "pop"], ["Norb", "They're birthday candles."], ["Norb", "They've all been lit. ONCE. You can tell. They've each got about four minutes gone."], ["Norb", "Thirty one, thirty two, thirty three..."], ["Norb", "Thirty four. There's one for every YEAR. She's kept the evidence in the freshest container in the HOUSE."], ["Norb", "...Who are they FOR?"]])
 	g.place.remove("cn_tub")
@@ -344,12 +344,12 @@ func _ida() -> void:
 
 func _glorna() -> void:
 	if G.did("cn_j_glorna"):
-		_again(["She's practicing not saying anything. She's saying it quite LOUDLY.", "Three o'clock. A lane for TWO. I've never seen who the other one's for."])
+		_again(["She's practicing not saying anything. She's saying it very LOUDLY.", "Three o'clock. A lane for TWO. I've never seen who the other one's for."])
 		return
-	await talk([["Glorna", "Norb, love! She's not here yet. She's got a lane at three."], ["Norb", "I know. That's why I'M here."], ["Glorna", "Ooh. Are we whispering?"], ["Norb", "It's Mother's birthday. It WAS. It's been it for thirty four years."], ["Glorna", "In October? She told me that was a holiday."], ["Norb", "EVERY year?"], ["Glorna", "She said it was a small bank."],
-		["Norb", "You're her best friend, Glorna. What does she LIKE?"], ["Glorna", "Oh, that's EASY, love. She likes..."], ["Glorna", "She likes it when I've had a nice week."], ["Glorna", "She liked hearing about my sister's plant."], ["Glorna", "..."], ["Glorna", "I've bowled with that woman since before you had a beard. I've told her about my knees, and my Zib, and my other knees. And I've never once heard her finish a sentence that started with \"I'd like\"."]])
+	await talk([["Glorna", "Norb, dear! She's not here yet. She's got a lane at three."], ["Norb", "I know. That's why I'M here."], ["Glorna", "Ooh. Are we whispering?"], ["Norb", "It's Mother's birthday. It WAS. It's been it for thirty four years."], ["Glorna", "In October? She told me that was a holiday."], ["Norb", "EVERY year?"], ["Glorna", "She said it was a small bank."],
+		["Norb", "You're her best friend, Glorna. What does she LIKE?"], ["Glorna", "Oh, that's EASY, dear. She likes..."], ["Glorna", "She likes it when I've had a nice week."], ["Glorna", "She liked hearing about my sister's plant."], ["Glorna", "..."], ["Glorna", "I've bowled with that woman since before you had a beard. I've told her about my knees, and my Zib, and my other knees. And I've never once heard her finish a sentence that started with \"I'd like\"."]])
 	var i := await pick("cn_glorna", ["\"NOBODY knows. I've asked everybody.\"", "\"What does she say instead?\"", "\"Maybe she doesn't LIKE anything.\""])
-	await talk([[["Glorna", "Everybody but one, love."]], [["Glorna", "\"I'd like... oh, is that your coat, hon? You'll want to hang that up.\""], ["Norb", "That's EXACTLY what she does."]], [["Glorna", "Everybody likes something, love. She's just never had a gap to say it in."]]][i])
+	await talk([[["Glorna", "Everybody but one, dear."]], [["Glorna", "\"I'd like... oh, is that your coat, hon? You'll want to hang that up.\""], ["Norb", "That's EXACTLY what she does."]], [["Glorna", "Everybody likes something, dear. She's just never had a gap to say it in."]]][i])
 	await talk([["Norb", "Then I'll have to ask HER."], ["Glorna", "You will. And then you'll have to not say anything."], ["Norb", "What, for how LONG?"], ["Glorna", "Till she's finished, love."], ["Norb", "..."], ["Norb", "I've never DONE that."], ["Glorna", "Three o'clock. She's always got the same lane. She always books it for two."]])
 	s.done("cn_j_glorna")
 
@@ -457,7 +457,7 @@ func _hide() -> void:
 	Sound.play("cheer")
 	await g.wait(0.5)
 	g.loose()
-	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I haven't got a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a bit late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
+	await talk([["Everybody", "SURPRISE!"], ["Mom", "Oh! Oh, my goodness!"], ["Mom", "Oh, isn't this lovely? Whose birthday is it? I haven't got a CARD."], ["Norb", "It's YOURS, Mother."], ["Mom", "..."], ["Mom", "No, sweetie. It's yours."], ["Norb", "It was yours FIRST."], ["Mom", "..."], ["Mom", "Who told you?"], ["Norb", "A cake."], ["Dad", "Happy birthday, Barb. I'm a little late."], ["Mom", "Oh, you silly things. All of you. Look at you all, you must be STARVING. I'll just get some plates..."], ["Norb", "SIT DOWN, MOTHER."]])
 	for q: Array in HERE: g.place.folk[q[0]].pose = "stand"
 	var sit := CandleGames.play("sit")
 	sit.o["out"] = {}
@@ -467,7 +467,7 @@ func _hide() -> void:
 	mom.position = Vector3(7.0, 0, 6.6)
 	mom.turn(deg_to_rad(230), true)
 	g.loose()
-	await talk([["Mom", "I sat DOWN." if ups == 0 else "I nearly sat down the whole time." if ups < 3 else "I've never sat down so many times."], ["Mrs. Hendershot", "Forty one minutes. I've put it in PEN."], ["Wanda", "Here you go, Barb. It's hot. You didn't make it."], ["Mom", "Oh, that IS nice."], ["Wanda", "And there's cake. It's round."], ["Mom", "I'll have the... where's the end?"], ["Norb", "There ISN'T one. It's a circle. It's ALL middle. I did the GEOMETRY."], ["Mom", "..."], ["Mom", "Then I'll have a bit of the middle."],
+	await talk([["Mom", "I sat DOWN." if ups == 0 else "I nearly sat down the whole time." if ups < 3 else "I've never sat down so many times."], ["Mrs. Hendershot", "Forty one minutes. I've put it in PEN."], ["Wanda", "Here you go, Barb. It's hot. You didn't make it."], ["Mom", "Oh, that IS nice."], ["Wanda", "And there's cake. It's round."], ["Mom", "I'll have the... where's the end?"], ["Norb", "There ISN'T one. It's a circle. It's ALL middle. I did the GEOMETRY."], ["Mom", "..."], ["Mom", "Then I'll have a little of the middle."],
 		["Dad", "There's this, as well. It was wrapped. It was in a blanket."], ["Mom", "Oh, you FOUND it. I didn't like to say I'd kept it."], ["Dad", "I got the solder, Barb."], ["Dad", "Push it down."], [null, "clunk"]])
 	g.lock()
 	g.hush()
@@ -477,7 +477,7 @@ func _hide() -> void:
 		Sound.music("cn_tune")
 		await g.wait(11.5)
 	g.loose()
-	await talk([["Mom", "..."], ["Mom", "That's how it goes."], ["Norb", "It's got an END, Mother. I put it in."], ["Mom", "Yes. I heard."], ["Glorna", "I'm off, love. I'm GONE. Somebody hold my wig."], [null, "pop"], ["Norb", "There's toast, as well."]])
+	await talk([["Mom", "..."], ["Mom", "That's how it goes."], ["Norb", "It's got an END, Mother. I put it in."], ["Mom", "Yes. I heard."], ["Glorna", "I'm off, dear. I'm GONE. Somebody hold my wig."], [null, "pop"], ["Norb", "There's toast, as well."]])
 	g.lock()
 	await g.ui.fade(1.0, 1.2)
 	g.cam_back()

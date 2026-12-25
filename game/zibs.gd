@@ -22,7 +22,7 @@ const LOOKS := {
 	"museumcar": "\"The Human.\" Four wheels. Hard shell. I've got NOTES about this exhibit.",
 	"museumpic": "\"Barb the Unafraid.\" They say she was a real human. They also say the Moon's real.",
 	"case0": "The Binder's little brother. Praise.",
-	"case2": "\"Food bag, worn.\" It smells of a foot, and of freedom.",
+	"case2": "\"Food bag, worn.\" It smells like a foot, and of freedom.",
 	"case3": "The royal scepter. Every human king has one, by the throne. For emergencies.",
 	"case4": "The Bread Prison. Two at a time. They're let out when they're SORRY.",
 	"case5": "Two hats, conjoined. For friends.",
@@ -116,7 +116,7 @@ func _at_rest() -> void:
 	if k > 0.7:
 		await say("Guard", "Look at that. It's so SAD. You'd swear there was somebody in there.")
 	else:
-		await say("Guard", "It sticks a bit. ...It's trying, though. You can tell it's trying.")
+		await say("Guard", "It sticks a little. ...It's trying, though. You can tell it's trying.")
 	await say("Guard", "I know they're not real. But I always say goodnight to it.")
 	await say("Guard", "Goodnight, human.")
 	g.hush()
@@ -301,7 +301,7 @@ func steps() -> Array:
 				["Mom", "You could try 1280, on the dial. About ten at night. I'm not saying there's anybody there. I'm just saying, I'd LISTEN."], ["Zib", "How do you KNOW that?"], ["Mom", "Oh, I hear things. Through the floor."],
 				["Mom", "You'll need batteries. Double A. And a jacket."]])
 			Sound.play("item")
-			g.ui.toast("Coat hanger", "Copper core. It smells of a different planet.", UI.AMBER)
+			g.ui.toast("Coat hanger", "Copper core. It smells like a different planet.", UI.AMBER)
 			s.done("z_hanger")}},
 
 	{"id": "z_wand", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Find double A batteries", "sub": "The only two on the planet are in the Museum of Man. In the Magic Wand. It's shut.", "at": "home:case1", "need": ["z_batteries"], "hour": 22.0,
@@ -692,7 +692,7 @@ class BePerson extends Mini:
 					still = 0.0 if walking else still + dt
 					if still > 1.1: _mark(true, "Professor Gloob: \"He's FORGOTTEN! Look at his little HANDS!\"")
 					elif x > at + 0.3 or forgot > Settings.by(5.0, 3.5): _mark(false, "Professor Gloob: \"He REMEMBERED. Nobody REMEMBERS.\"")
-				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's quite human too.\"")
+				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's very human too.\"")
 			1:
 				if walking: x += dt * 0.7
 				if x > 0.45: _mark(false, "Professor Gloob: \"He said he was leaving, and he LEFT? What IS he?\"")

@@ -200,7 +200,7 @@ const CALLS := [
 	["Gus", "Barb? One of the cows is lookin' at me.", ["Look back, Gus. She'll tell you.", "They ALL look at you. They're COWS.", "Don't make any sudden MOVES."], ["...She wants the other field. Well, I'll be.", "This one means it, though.", "I been standin' here since Tuesday."]],
 	["Regular Steve", "HELLO. I AM CALLING ABOUT NOTHING, AS A NEIGHBOR DOES.", ["Hello, Steve. Isn't it mild?", "NOBODY says they're doing that, Steve!", "Which nothing?"], ["IT IS VERY MILD. THAT WAS A GOOD CALL. GOODBYE.", "THEN HOW DO THEY KNOW?", "...I HAD NOT PREPARED FOR QUESTIONS."]],
 	["A man from Toledo", "Hi, is this Pete's Mufflers?", ["No, hon. But what's it doing? Is it a rattle?", "Pete's DEAD. ...I don't know why I said that.", "Who WANTS to know?"], ["It's more of a clunk. ...Loose clamp? You think? Thanks, ma'am. Same time next week.", "PETE'S DEAD?", "Just... me. I want to know. About my muffler."]],
-	["The Bureau", "Good afternoon. This is nobody. Is it still going to be beige tomorrow?", ["All day, dear. There's a bit of gray after three.", "I KNOW WHO THIS IS.", "Beige is just a coward's YELLOW."], ["Gray. Oh, how nice. Don't tell the others. They'll want to go out.", "...Do you? Nobody else here does.", "I've got to go and lie down on the carpet."]],
+	["The Bureau", "Good afternoon. This is nobody. Is it still going to be beige tomorrow?", ["All day, dear. There's a little gray after three.", "I KNOW WHO THIS IS.", "Beige is just a coward's YELLOW."], ["Gray. Oh, how nice. Don't tell the others. They'll want to go out.", "...Do you? Nobody else here does.", "I've got to go and lie down on the carpet."]],
 	["Gleeb", "Hello, is that Barb? It's Vleem. We've got a TODDLER. It won't SLEEP.", ["Warm milk, and hum to it. Low down.", "Have you tried an eleven part SERIES?", "Have you tried turning it off?"], ["It's going. It's GOING. There's five eyes shut. Oh, you're a marvel.", "It asked for part TWELVE.", "WE CAN DO THAT?"]],
 	["Lonesome Lou", "Barb. You're on the air. What should I play for a rainy one?", ["Something slow, Lou. And one for after.", "Forty minutes of ACCORDION. And then STOP.", "Rain's not REAL, Lou. It's a LEAK."], ["Something slow, and one for after. That's the whole job, folks.", "I'm good for the first bit of that.", "That's why we've got the button, folks. We didn't get to it."]],
 	["Brad", "Hey, is Norb's mom there? I, uh. I made a chicken. It's pink.", ["Back in it goes, hon. An hour. Don't peek.", "It's a DEBUNKED chicken, Brad.", "Eat it. For SCIENCE."], ["An hour. Got it. Don't tell Norb I called.", "...Is this NORB?", "I'm filming this. I'm filming it for my LAWYER."]],
@@ -209,8 +209,8 @@ const CALLS := [
 	["Sheriff Buckley", "Barb, there's a fella here says he's lost. I've told him where he is. He's still upset.", ["Give him a cookie first, Dale. THEN the map.", "Ask him who SENT him!", "Everybody's lost. That's the human CONDITION."], ["He's had two. He's from Dayton. He's got a daughter in a play.", "His wife. For milk.", "He's crying, Norbert. Now I'm crying."]],
 	["Wanda", "It's me again. Table four's proposing, and he's dropped the ring in the chili.", ["Give them both a spoon.", "It's in the BEANS now. It belongs to the beans.", "Has she SEEN him eat?"], ["She found it! She's crying! It's the chili, but she's CRYING!", "...I can't tell him that, hon.", "She's seen him eat, sugar. That's what's so lovely about it."]],
 	["Mrs. Hendershot", "It's only me. I had something to tell you, and it's gone.", ["Then tell me something else, Ida.", "It's EARLY ONSET something. I looked it up.", "Was it about ME? What did I DO?"], ["Well! The heron's back. I'll start with the heron.", "I'm eighty one, dear. Nothing's early.", "...Oh, that was it. Your trash cans."]],
-	["Mr. Underhill", "Madam. It is I, below you. There has been a THUMP.", ["That's Norbert, dancing. I'm so pleased.", "That was a RESEARCH thump.", "What do you mean, BELOW me?"], ["...Dancing. Oh. Well. In that case, I shall have a biscuit to it.", "It was an elbow, sir. I know an elbow.", "Sixty years, madam. SIXTY YEARS."]],
-	["Glorna's sister", "Is Barbara there? Tell her the plant died. She'll know which.", ["Oh, honey. Put the kettle on. Which side?", "WHICH PLANT? THERE'S A PLANT?", "Plants don't die. They go to a FARM."], ["The left side. The one that sang. Thank you, love. I'll put it on.", "It isn't any now, dear.", "...But it lived on a farm."]],
+	["Mr. Underhill", "Madam. It is I, below you. There has been a THUMP.", ["That's Norbert, dancing. I'm so pleased.", "That was a RESEARCH thump.", "What do you mean, BELOW me?"], ["...Dancing. Oh. Well. In that case, I shall have a cookie to it.", "It was an elbow, sir. I know an elbow.", "Sixty years, madam. SIXTY YEARS."]],
+	["Glorna's sister", "Is Barbara there? Tell her the plant died. She'll know which.", ["Oh, honey. Put the coffee on. Which side?", "WHICH PLANT? THERE'S A PLANT?", "Plants don't die. They go to a FARM."], ["The left side. The one that sang. Thank you, love. I'll put it on.", "It isn't any now, dear.", "...But it lived on a farm."]],
 ]
 
 class Calls extends Mini:
@@ -373,7 +373,7 @@ class Quiet extends Mini:
 	const URGES := ["BEES", "1947", "SOAP", "THE MOON", "TENDERS", "HONEY", "CORN", "MAGNETS", "SHOELACES", "THE TITANIC", "GRAVITY", "FRIDGES", "GEESE", "DUST", "TUESDAY", "ELBOWS"]
 	const SLIPS := ["Well, ACTUALLY, %s...", "Funny you should say NOTHING, because %s...", "Did you know that %s...", "Everybody gets this wrong, but %s...", "Speaking of %s...", "I've got a THEORY about %s..."]
 	const HERS := ["Is that right, hon?", "Mm. Go on, hon.", "Well, I never knew that."]
-	const LINES := ["...", "Well.", "I don't know, hon. Nobody's ever asked.", "...", "I'd like to sit down, I suppose.", "And have somebody bring me something HOT. That I didn't make.", "And a bit of quiet. With everybody IN it."]
+	const LINES := ["...", "Well.", "I don't know, hon. Nobody's ever asked.", "...", "I'd like to sit down, I suppose.", "And have somebody bring me something HOT. That I didn't make.", "And a little quiet. With everybody IN it."]
 	const FAST := 190.0
 	var urges: Array = [] # [when it gets to him, how long it lasts, the word, how much of it has got out, 0 to come, 1 swallowed, -1 said]
 	var breath := 1.0
@@ -489,7 +489,7 @@ const GUESTS := {
 	"Ms. Quill": {"far": "Away from everybody. I'll be the only one doing it properly.", "tall": "I don't go under things, Mr. Plunkett.", "dark": "Dark, please. My face says what it's thinking.", "seat": "I've brought a book. I'll be sitting."},
 	"Kiran": {"dark": "My phone's going to go off, man. Somewhere nobody'll see it.", "view": "I want to FILM it. I've got to see the stairs.", "warm": "I came out in a T-shirt. I didn't think it through.", "seat": "I've been on my feet since the refunds."},
 	"Regular Steve": {"tall": "I AM NOT A FOLDING TYPE.", "warm": "WHERE IS IT WARM? I ASK AS A MAMMAL.", "far": "I BREATHE LOUDLY WHEN I AM HAPPY. PUT ME FAR AWAY.", "view": "I WISH TO SEE THE EXACT MOMENT."},
-	"Glorna": {"dark": "I go a bit blue when I'm excited, love. It shows.", "tall": "There's rather a lot of me, standing up.", "warm": "It's a dry cold, on this planet. Have you got a warm bit?", "far": "I'll cry, love. Put me where nobody'll catch it."},
+	"Glorna": {"dark": "I go a little blue when I'm excited, dear. It shows.", "tall": "There's a whole lot of me, standing up.", "warm": "It's a dry cold, on this planet. Have you got a warm bit?", "far": "I'll cry, love. Put me where nobody'll catch it."},
 	"Dot": {"seat": "I'll sit. I'm good at it.", "far": "Not near anybody.", "dark": "Off's better.", "warm": "Freezer shift. Haven't thawed."},
 	"Gus": {"tall": "I don't bend. I lean.", "warm": "I'm used to a cow.", "view": "I like to see what's comin'.", "far": "I had onions."},
 }
@@ -788,7 +788,7 @@ class Sit extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("SIT DOWN, MOTHER", "%s: go to whatever wants doing.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
+		frame("SIT DOWN, MOTHER", "%s: go to whatever needs doing.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 270)), Color("4a4038"))
 		draw_rect(Rect2(a + Vector2(2, 328), Vector2(876, 100)), Color("6a5a4a"))

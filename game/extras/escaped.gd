@@ -339,7 +339,7 @@ func _v1() -> void:
 	if G.did("he_v1"):
 		_again(["He's doing the noise for other people now. He's charging for it.", "\"Wooooo.\" It's getting better every time."])
 		return
-	await _saw("he_v1", [["Vleem", "It HOWLED at me."], ["Norb", "What did it sound like?"], ["Vleem", "It went, \"Wooooooo!\""], ["Norb", "One howl, or two?"], ["Vleem", "Two. One of them was a bit out of TUNE."]])
+	await _saw("he_v1", [["Vleem", "It HOWLED at me."], ["Norb", "What did it sound like?"], ["Vleem", "It went, \"Wooooooo!\""], ["Norb", "One howl, or two?"], ["Vleem", "Two. One of them was a little out of TUNE."]])
 
 
 func _v2() -> void:
