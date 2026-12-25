@@ -102,6 +102,7 @@ func _use(id: String) -> bool:
 	ears.heard = 0
 	var was := [G.place, G.step_id, g.norb.pose, G.looks.hash(), Dreams.on]
 	var things := g.place.things.size()
+	var bits := g.place.get_child_count() # a stone that's in the air, say
 	var sign := [false]
 	var pages := g.ui.over.get_children()
 	var spoke := g.ui.talk.visible
@@ -113,7 +114,7 @@ func _use(id: String) -> bool:
 		if g.norb != null and g.norb.pose != was[2]: sign[0] = true
 		await get_tree().process_frame
 		w += 1
-	return sign[0] or ears.heard > 0 or _his() or g.ui.toasts.get_child_count() > 0 or [G.place, G.step_id, g.norb.pose, G.looks.hash(), Dreams.on] != was or g.place.things.size() != things
+	return sign[0] or ears.heard > 0 or _his() or g.ui.toasts.get_child_count() > 0 or [G.place, G.step_id, g.norb.pose, G.looks.hash(), Dreams.on] != was or g.place.things.size() != things or g.place.get_child_count() > bits
 
 
 ## Something over his own head, or over whatever he used. People passing by say things too.

@@ -92,6 +92,7 @@ static func people(p: Place) -> void:
 		var id := "hu_p_%d_%d" % [roundi(n.position.x), roundi(n.position.z)]
 		if on and not p.things.has(id): p.add_thing(id, n, "A telephone pole", "", 1.4)
 		elif not on: p.things.erase(id)
+	if not num("met"): p.remove("hu_spot")
 	if on and num("met") and not p.things.has("hu_spot"):
 		var at := spot(p)
 		p.put("hu_" + FINDS[num("n")][0], at.x, at.z, 0, {}, {"id": "hu_spot", "name": "It's HUMMING", "reach": 1.9})
