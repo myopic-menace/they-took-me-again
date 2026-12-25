@@ -245,6 +245,15 @@ Norb gets the book: PASS or FAIL for any six of the 23 yards on the East Side, b
 for and against every one (WHY). The tags stay, and whoever lives there writes back, once. He gets asked about the first he failed, and then
 he inspects the inspector. His own slip says lean, fine, wobble, fine, and general attitude's been left blank.
 
+## The Slowest Getaway (sd_acre.gd)
+Shady Acres, in the southwest. He's looking at a flamingo that's been run over, slowly, and number five parks on his foot, and backs up. Three
+doors own up: four inches a night, and don't tell the others. He stands on the empty lot with his back turned (`Backs`: turn around when a house
+moves, and not for a curtain, a lamp or a cat), and it's all of them. But they aren't getting farther apart, they're getting closer.
+
+Darlene shows him. They aren't running from anything. There's one bit of shade in the whole of Shady Acres, off the church steeple at ten to
+four, and nobody wants to be rude, so they've all been sneaking up on it. Then they see the size of Norb's shadow. He's an acre, and he's a
+clock. From then on there's an old coat and hat of his on a beach umbrella out there, and it's just like him, only it doesn't say anything.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
