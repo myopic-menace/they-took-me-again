@@ -401,6 +401,7 @@ static func robot(g: Game) -> void:
 	await s.use("sd_peg")
 	if not sub().has("peg"): bad.call("it doesn't fit")
 	await s.use("sd_peg")
+	Sides.nip(g, g.place.spots.sh_ck_in)
 	if not g.place.folk.has("Ansel"): return bad.call("Ansel isn't in at eleven")
 	await s.use("@Ansel")
 	if note().at != "sd_peg": bad.call("he isn't sent to City Hall")

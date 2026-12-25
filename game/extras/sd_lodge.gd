@@ -417,7 +417,9 @@ static func robot(g: Game) -> void:
 		if g.place.path(g.norb.position, Vector3(STUDS[i][0], 0, STUDS[i][1])).is_empty(): bad.call("he can't walk to the stud on " + STUDS[i][2])
 		await s.use("sd_st%d" % i)
 	if not has("line"): bad.call("five studs, and he doesn't know what they're for")
-	for w: String in ["Darlene", "Roberta"] + MEMBERS.keys():
+	var where := {"Roberta": g.place.spots.cv_hall_in, "Virgil": g.place.spots.cv_bus_in, "Alma": g.place.spots.cv_old_in, "Gunnar": g.place.spots.sh_fl_in, "Pastor Faye": g.place.things.ld_glass.at + Vector3(0, 0, 3), "Darlene": Vector3(-46, 0, 230)}
+	for w: String in where:
+		Sides.nip(g, where[w])
 		if not g.place.folk.has(w): bad.call("%s isn't in at eleven" % w)
 		await s.use("@" + w)
 	if members() != 4 or note().at != "@" + PERCY: bad.call("he's found %d of them" % members())

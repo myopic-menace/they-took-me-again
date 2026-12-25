@@ -172,6 +172,12 @@ static func bearing(from: Vector3, to: Vector3) -> String:
 	return "about %d steps %s" % [far, way]
 
 
+## For the robots: he goes and stands somewhere. Plenty of people only come out once he's near.
+static func nip(g: Game, at: Vector3) -> void:
+	g.norb.position = g.place.nearest_free(at)
+	Extras.people(g.place)
+
+
 # ================================================================ a test
 static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: sides, " + t)
