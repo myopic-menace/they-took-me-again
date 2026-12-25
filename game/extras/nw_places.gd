@@ -50,7 +50,7 @@ static func gulp(p: Place) -> void:
 	p.put("shelf", 19.6, 8.6, 270, {"of": "boxes", "n": 2}, u("nw_g_battery", "Batteries", "", {"reach": 1.6}))
 	p.put("shelf", 19.6, 11.0, 270, {"of": "books", "n": 5}, u("nw_g_map", "Maps", "", {"reach": 1.6}))
 	p.put("shelf", 16.6, 14.6, 180, {"of": "boxes", "n": 7}, u("nw_g_candle", "Candles", "", {"reach": 1.6}))
-	p.put("bigshelf", 14.4, 10.6, 0, {"w": 3.0, "n": 1}, u("nw_shelf", "Everything else", "Gum. String. A single oar. Two hundred bags of ice melt. It's SUMMER."))
+	p.put("bigshelf", 14.4, 10.6, 0, {"w": 3.0, "n": 1}, u("nw_shelf", "Everything else", "Gum. String. A single oar. Two hundred bags of ice melt. Somebody KNOWS something."))
 	p.put("nw_goods", 19.6, 8.6, 270, {"t": "BATTERIES"}, {"free": true})
 	p.put("nw_goods", 19.6, 11.0, 270, {"t": "MAPS"}, {"free": true})
 	p.put("nw_goods", 16.6, 14.6, 180, {"t": "CANDLES"}, {"free": true})
