@@ -295,7 +295,7 @@ static func _sell(s: Story, games: bool) -> void:
 	g.hush()
 	g.loose()
 	if i < 0 or i >= l.size(): return
-	if not Purse.spend(l[i][2]):
+	if not Purse.spend(l[i][2], l[i][1]):
 		Sound.play("bonk", -8.0)
 		await g.talk([["Odile", "You're $%d short, sweetheart! It'll wait! It's FURNITURE!" % (int(l[i][2]) - Purse.cash()) if not games else "You're $%d short, sweetheart! I'll keep it in the WRAP!" % (int(l[i][2]) - Purse.cash())]])
 		return

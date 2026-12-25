@@ -391,7 +391,7 @@ static func _shop(s: Story, n: int) -> void:
 
 
 static func _buy(g: Game, q: Array) -> void:
-	if not Purse.spend(q[2]):
+	if not Purse.spend(q[2], q[1]):
 		g.bark("It's $%d. I've got $%d. I'll come back when I've done something for SOMEBODY." % [q[2], Purse.cash()])
 		return
 	Sound.play("item")

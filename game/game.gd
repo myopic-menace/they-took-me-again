@@ -465,7 +465,7 @@ func pause(why := "") -> void:
 	rows.append(["Quit", func() -> void:
 		if held or G.save(true): leave()
 		else: _not_kept(leave), 0, "It saves first." if not held else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not held else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") else "The game saves by itself.") if not held else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
