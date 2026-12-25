@@ -85,6 +85,7 @@ static func offer(s: Story) -> bool:
 	if i != 0: return false
 	var m := Show.new({"bill": bill()})
 	var stars := int(await g.play(m))
+	stars = g.fair(stars)
 	put("shows", at("shows") + 1)
 	put("best", maxi(at("best"), stars))
 	G.nerve = 1.0

@@ -306,7 +306,7 @@ func _listen() -> void:
 	await talk([[KID, "..."], [KID, "That wasn't me."], [KID, "I did TEN. Something out there did one MORE."], [KID, "Is anybody out there?"]])
 	g.lock()
 	await g.ui.fade(1.0, 1.4)
-	if not g.robot: await g.ui.title("THIRTY YEARS LATER", "He only came down for the night.", 3.4)
+	if not g.robot: await g.ui.title("TWENTY FOUR YEARS LATER", "He only came down for the night.", 3.4)
 	g.loose()
 	s.done.call_deferred("el_heard")
 
