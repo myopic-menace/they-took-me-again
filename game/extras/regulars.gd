@@ -9,7 +9,7 @@ const MEDALS := {"regulars": ["The Usual", "Twenty of them, and I heard how it a
 const FACTS := [["@Quincy", "Three gold balls over a door means a pawn shop. It's been that way for six hundred years. Nobody's ever come back for the BALLS."],
 	["@Dunk", "The first car washes had people PUSHING the cars through. So he's not waving. He's descended from pushers."],
 	["@Irma", "One sock weighs about an ounce. That's all it takes to ruin a whole DRAWER."],
-	["@Dr. Pawlowski", "A dog can tell what time it is by how much you've worn OFF. The smell of you goes down all day, like a clock."]]
+	["@Dr. Pawlowski", "A cat's got thirty two muscles in each EAR. And it still won't come when it's called. So that's a CHOICE."]]
 
 const MORE := {
 	"Ansel": [
