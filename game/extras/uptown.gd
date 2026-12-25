@@ -552,6 +552,7 @@ static func tick(g: Game, dt: float) -> void:
 # ---------------------------------------------------------------- people
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "up_town": return false
 	if who in [DRIVER, MAPS]:

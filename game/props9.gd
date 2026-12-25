@@ -224,8 +224,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for i in 7: m.cyl(v(-0.2 + (i * 0.17 if i < 3 else (i - 3) * 0.13), 0.62, -0.18 if i < 3 else 0.18), 0.035, 0.015, 0.13, BLACK if i < 3 else WHITE)
 		"bigprint":
 			m.size = v(0, 0, 0)
-			m.ball(v(0, 0.0, 0), v(0.34, 0.02, 0.62), Color("2a2a1e")).ball(v(0, 0.0, -0.5), v(0.26, 0.02, 0.3), Color("2a2a1e"))
-			for i in 5: m.ball(v(-0.3 + i * 0.15, 0.0, 0.68 + sin(i * 0.8) * 0.06), v(0.075, 0.02, 0.1), Color("2a2a1e"))
+			m.ball(v(0, 0.0, 0), v(0.34, 0.02, 0.62), Color("2a2a1e"), 0, 0.02).ball(v(0, 0.0, -0.5), v(0.26, 0.02, 0.3), Color("2a2a1e"), 0, 0.02)
+			for i in 5: m.ball(v(-0.3 + i * 0.15, 0.0, 0.68 + sin(i * 0.8) * 0.06), v(0.075, 0.02, 0.1), Color("2a2a1e"), 0, 0.02)
 		"thedon": # he runs these woods
 			m.size = v(0.7, 0.9, 0.7)
 			m.cyl(v(0, 0, 0), 0.42, 0.38, 0.3, LOG, 1)
