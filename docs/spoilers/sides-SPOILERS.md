@@ -53,6 +53,7 @@ hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus st
 permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
 people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
 A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.
+- The man with the clipboard comes back to watch, and Roberta, Nurse Ginny and Virgil all turn up at once. Two people standing still is a bus stop, so nobody may (`Moving`). Then he sits down.
 
 ## The Key To The City (sd_key.gd)
 A big key in the City Hall fountain, with a tag. It doesn't fit any shut door in town (he may try five, three on Gentle): it has no teeth,
@@ -115,6 +116,7 @@ them as one more spy each time (five men, one umbrella supplier, a training prog
 Ms. Whitlock needs somebody for Career Day, through the fence of the elementary school. He needs a slip signed by a parent or guardian. Three
 children ask questions. Two of them ask "why?" until the only thing left is "I don't know". The third has been listening, and says yes, he
 does know. From then on they give him reports.
+- Then all three have something to report, and he has to pick a hand before it's forgotten (`Hands`).
 
 ## Everybody But You-Know-Who (sd_him.gd)
 Only after the last case (`G.flags.party`), and five missions. It's a sequel to the surprise party: they surprised him once, and they've
