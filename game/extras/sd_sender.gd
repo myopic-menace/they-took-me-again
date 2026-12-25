@@ -182,7 +182,7 @@ static func _back(s: Story) -> void:
 static func _refuse(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "It's me again. I'm Norbert PLUNKETT."], [WHO, "Then I can't give it to you."], ["Norb", "I know. About the PACKAGE."]])
+	await g.talk([["Norb", "It's me again. I'm Norbert PLUNKETT."], [WHO, "Then I can't give it to you."], ["Norb", "I know. I've been reading the SLIP. \"CHECK ONE. ACCEPT. REFUSE. REFUSED MAIL GOES BACK TO THE SENDER.\""], [WHO, "It's good reading."]])
 	var i := await g.ask(WAYS)
 	if g.robot and has("miss"): i = 2
 	g.hush()
@@ -286,10 +286,11 @@ class Tongue extends Mini:
 			air -= dt * 0.44
 			if air <= 0.0: # there's only so long
 				air = 0.0
-				gasp = 0.7
+				gasp = 1.2
+				her = "Breathe, baby. A LITTLE."
 				Sound.play("whoosh", -8.0)
 		else:
-			urge += dt * LIST[n][1] * ease
+			urge += dt * LIST[n][1] * ease * (2.0 if gasp > 0.0 else 1.0)
 			air = minf(1.0, air + dt * 0.8)
 		if urge >= 1.0:
 			out = LIST[n][2]
@@ -430,15 +431,15 @@ static func robot(g: Game) -> void:
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("it isn't over")
 	for i in AFTER.size(): await s.use("@" + WHO)
 	if g.busy != 0 or g.norb.pose != "stand": bad.call("he's stuck")
-	for how in 2: # kept in with a bit of care, and not at all
+	for how in 3: # kept in with a bit of care, not at all, and without ever letting go
 		var m := Tongue.new()
 		m.begin()
 		var steps := 0
 		while (m.n < Tongue.LIST.size() or m.gap <= 0.0) and steps < 6000:
-			m.down = how == 0 and (m.urge > 0.55 if not m.down else m.urge > 0.1 and m.air > 0.12)
+			m.down = how == 2 or how == 0 and (m.urge > 0.55 if not m.down else m.urge > 0.1 and m.air > 0.12)
 			m.step(0.02)
 			steps += 1
-		if steps >= 6000 or how == 0 and m.good < Tongue.LIST.size() - 1 or how == 1 and m.good > 0: bad.call("%d of them can be kept in" % m.good)
+		if steps >= 6000 or how == 0 and m.good < Tongue.LIST.size() - 1 or how == 1 and m.good > 0 or how == 2 and m.good > 4: bad.call("%d of them can be kept in" % m.good)
 		m.free()
 	print("ROBOT refused")
 	G.extra.erase("sides")

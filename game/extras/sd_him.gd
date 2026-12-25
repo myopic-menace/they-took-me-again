@@ -93,8 +93,12 @@ const THERE := {
 	"Roberta": [12.6, 33.9, 0, [["Roberta", "I got you a permit. It's for standing around."], ["Norb", "What's it good till?"], ["Roberta", "I left that bit blank. Thirty-one years, I've never left a bit blank. I had to go outside."]]],
 	"Virgil": [5.8, 34.8, 60, [["Virgil", "We walked it. It's two miles, and I didn't stop once."], ["Alma", "He stopped at every corner. He was letting people on."], ["Virgil", "They looked like they were waiting."]]],
 	"Alma": [4.8, 35.8, 60, [["Alma", "He's asked me to the movies on Saturday."], ["Norb", "Did he say WHERE to meet him?"], ["Alma", "He's written it down. He had Rosalind check it."]]],
+	"Officer Tweed": [19.2, 40.0, 280, [["Officer Tweed", "You've been standing there for four minutes, sir."], ["Norb", "I'm IDLING."], ["Officer Tweed", "I can hear that. Carry on."]]],
+	"Kip": [3.6, 38.0, 80, [["Kip", "I just happened to be going by."], ["Roxanne", "He's been ready since three. He ironed his pants."], ["Kip", "They were already ironed."]]],
+	"Roxanne": [3.4, 39.6, 80, [["Roxanne", "I brought a pie. It's not for you. All right, it's for you. Don't make a face."], ["Norb", "This is my FACE."], ["Roxanne", "Well, put some pie in it."]]],
+	"Odessa": [8.2, 42.8, 140, [["Odessa", "A fella named Rick sends his regards."], ["Norb", "..."], ["Norb", "I hear he's very BUSY."], ["Odessa", "He was a nice man. He never once corrected me."]]],
 }
-const OF := {"Oscar": "sd_career", "Priya": "sd_career", "Gladys": "sd_hydrants", "Roberta": "sd_stand", "Virgil": "sd_misprint", "Alma": "sd_misprint"} # the rest are in WHO
+const OF := {"Oscar": "sd_career", "Priya": "sd_career", "Gladys": "sd_hydrants", "Roberta": "sd_stand", "Virgil": "sd_misprint", "Alma": "sd_misprint", "Officer Tweed": "sd_ticket", "Kip": "sd_knock", "Roxanne": "sd_knock", "Odessa": "sd_sender"} # the rest are in WHO
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
