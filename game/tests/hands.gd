@@ -799,7 +799,7 @@ func moods() -> void:
 		return l[0] if not l.is_empty() else []
 	check(not row.call("sun").is_empty() and "fizz" in Moods.small("sun"), "a bit of sun says what it does")
 	var small: Label = g.ui.moods.get_child(0).get_child(0).get_child(1)
-	check(small.visible and small.text == Moods.small("sun"), "the corner says so while it's new: " + small.text)
+	check(small.visible and small.text == Moods.small("sun", "\n"), "the corner says so while it's new: " + small.text)
 	stick(Vector2(1, 0))
 	for i in 7:
 		G.sun = 0.4
