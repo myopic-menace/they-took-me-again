@@ -10,7 +10,7 @@ const DRIFTS := [
 	[[["Norb", "Two. It's still warm. It's got a little PEAK on it. Like a mountain, for ants."]], true],
 	[[["Norb", "A carrot. Two raisins. It's a man. The kid's made a BREADMAN."], ["Norb", "He's got a better chin than me."]], false],
 	[[["Norb", "Three. That's the lot. I could lie down in this. Nobody'd find me till spring."]], true]]
-const SONG := [["Mr. Batterby", "Round the bend, and down the flume!"], ["Mr. Batterby", "Nobody's ever measured this room!"], ["Mr. Batterby", "Is it butter? Is it rain?"], ["Mr. Batterby", "Nobody's ever asked AGAIN!"],
+const SONG := [["Mr. Batterby", "Around the bend, and down the flume!"], ["Mr. Batterby", "Nobody's ever measured this room!"], ["Mr. Batterby", "Is it butter? Is it rain?"], ["Mr. Batterby", "Nobody's ever asked AGAIN!"],
 	["Mr. Batterby", "Don't look left, and don't look right!"], ["Mr. Batterby", "That's the fryer! It's on all NIGHT!"], ["Mr. Batterby", "Row, row, row, and don't ask why!"], ["Mr. Batterby", "Everything's golden, by and by!"]]
 
 var s: Story
@@ -447,7 +447,7 @@ class Boat extends Mini:
 		Sound.play("splash", -4.0)
 
 	func _draw() -> void:
-		frame("THE BATTER RIVER", "Left and right steer. Go THROUGH the onion rings. Go round everything else.")
+		frame("THE BATTER RIVER", "Left and right steer. Go THROUGH the onion rings. Go around everything else.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("4a7a78"))
 		for i in 15:

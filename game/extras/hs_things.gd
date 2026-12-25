@@ -123,6 +123,63 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = Vector3.ZERO
 			var l: float = o.get("l", 0.16)
 			m.box(v(0, l / 2 - 0.02, 0), v(o.get("w", 0.022), l, 0.006), INK)
+		"hs_in_ballot":
+			m.size = v(0.8, 1.2, 0.6)
+			m.box(v(0, 0.36, 0), v(0.8, 0.72, 0.6), Color("8a6a48"), 1).box(v(0, 0.96, 0), v(0.52, 0.46, 0.42), Color("e8e4d8")).box(v(0, 1.195, 0), v(0.3, 0.012, 0.03), INK)
+			m.box(v(0, 0.96, 0.213), v(0.5, 0.1, 0.006), Color("b8384a")).box(v(0, 0.82, 0.213), v(0.5, 0.05, 0.006), Color("3a5a9a")).say(v(0, 1.08, 0.215), v(0, 0, 0), "VOTE", 0.13, INK)
+			m.cyl(v(0.32, 0.72, 0.18), 0.045, 0.05, 0.1, Color("3a5a9a"), 0, 0, 8)
+		"hs_in_tally": # how many, this year
+			m.size = Vector3.ZERO
+			m.box(v(0, 1.62, 0.02), v(1.9, 0.92, 0.04), Color("6a4a30"), 1).box(v(0, 1.62, 0.04), v(1.78, 0.8, 0.02), Color("2f463c"))
+			m.say(v(0, 1.88, 0.054), v(0, 0, 0), "TURNOUT", 0.15, Color("f0ece0"))
+			for i in int(o.get("n", 0)): m.at(v(-0.36 + mini(i, 3) * 0.2, 1.52, 0.052), v(0, 0, 0 if i < 4 else 68)).box(v(0, 0, 0) if i < 4 else v(0.0, 0.32, 0), v(0.035, 0.36 if i < 4 else 0.86, 0.006), Color("f0ece0")).at()
+		"hs_in_podium":
+			m.size = v(0.9, 1.1, 0.55)
+			var c := Color(o.get("c", "c8483a"))
+			m.box(v(0, 0.5, 0), v(0.8, 1.0, 0.45), c).box(v(0, 1.02, 0), v(0.92, 0.07, 0.56), c.lightened(0.2)).box(v(0, 0.66, 0.23), v(0.74, 0.24, 0.02), INK)
+			m.say(v(0, 0.66, 0.245), v(0, 0, 0), o.get("who", ""), 0.12, Color("ffe08a")).cyl(v(0, 1.05, 0.04), 0.1, 0.1, 0.03, INK, 0, 0, 10).ball(v(0, 1.09, 0.04), v(0.075, 0.05, 0.075), Color("ff5a40"), 0, 0.5, 4, 8)
+			for i in 9: m.ball(v(-0.36 + i * 0.09, 0.82, 0.235), v(0.022, 0.022, 0.018), [Color("ffd060"), Color("ff8a60"), Color("80d0ff")][i % 3], 0, 0.8, 3, 5)
+		"hs_in_jigsaw": # sky, and some gaps in it
+			m.size = v(2.2, 0.8, 1.3)
+			m.box(v(0, 0.74, 0), v(2.2, 0.06, 1.3), Color("7a5a3c"), 1)
+			for x: float in [-1.0, 1.0]:
+				for z: float in [-0.55, 0.55]: m.box(v(x, 0.36, z), v(0.08, 0.72, 0.08), Color("5e4430"), 1)
+			var n := int(o.get("n", 0))
+			for i in 9:
+				for j in 5:
+					var gap: int = {v(0, 0, 0): 0, v(4, 4, 0): 1, v(3, 2, 0): 2, v(6, 3, 0): 3}.get(v(i, j, 0), -1)
+					if gap < n: m.box(v(-0.8 + i * 0.2, 0.778, -0.4 + j * 0.2), v(0.192, 0.014, 0.192), Color("8cc0e4").lightened((i * 5 + j * 3) % 4 * 0.05))
+			if n < 3:
+				for i in 7: m.at(v(0.98 + (i % 2) * 0.06, 0.78, -0.5 + i * 0.16), v(0, i * 50, 0)).box(v(0, 0, 0), v(0.08, 0.014, 0.08), Color("8cc0e4").lightened(i % 3 * 0.06)).at()
+		"hs_in_desk": # a typewriter, and what he's had back
+			m.size = v(1.7, 1.05, 0.75)
+			m.box(v(0, 0.74, 0), v(1.7, 0.06, 0.75), Color("6a4a34"), 1).box(v(-0.58, 0.36, 0), v(0.46, 0.7, 0.66), Color("5e402c"), 1).box(v(0.78, 0.36, 0), v(0.07, 0.72, 0.66), Color("5e402c"), 1)
+			m.soft(v(0, 0.86, -0.02), v(0.46, 0.17, 0.4), 0.05, Color("4a6a5a"), 0, 0, 4, 8)
+			m.at(v(0, 0.97, -0.12), v(0, 0, 90)).cyl(v(0, -0.27, 0), 0.04, 0.04, 0.54, INK, 0, 0, 8).at().at(v(0, 1.08, -0.15), v(-14, 0, 0)).box(v(0, 0, 0), v(0.28, 0.26, 0.008), Color("f4f0e4")).at()
+			for i in 3: m.box(v(0, 0.945 - i * 0.022, 0.06 + i * 0.05), v(0.36, 0.014, 0.03), Color("e4dcc4"))
+			var n := int(o.get("n", 0))
+			for i in 2 + n * 2: m.at(v(-0.58 + (i % 3) * 0.02, 0.78 + i * 0.016, 0.05), v(0, i * 17 % 30 - 15, 0)).box(v(0, 0, 0), v(0.3, 0.014, 0.2), Color("f0e8d4").darkened(i % 2 * 0.08)).at()
+			if n > 3: m.at(v(0.52, 0.92, -0.1), v(-10, 0, 0)).box(v(0, 0, 0), v(0.34, 0.28, 0.03), Color("c8a050")).box(v(0, 0, 0.017), v(0.28, 0.22, 0.006), Color("f8f4e8")).say(v(0, 0, 0.022), v(0, 0, 0), "So is mine.", 0.055, INK, "hand").at()
+		"hs_in_cans":
+			m.size = v(1.1, 0.7, 0.8)
+			for i in 9: m.cyl(v(-0.36 + (i % 3) * 0.34 + (0.1 if i > 5 else 0.0), 0.28 if i > 5 else 0.0, 0.18 if i < 3 or i > 5 else -0.2), 0.14, 0.14, 0.27, Color("a8acb0"), 0, 0, 10).cyl(v(-0.36 + (i % 3) * 0.34 + (0.1 if i > 5 else 0.0), 0.55 if i > 5 else 0.27, 0.18 if i < 3 or i > 5 else -0.2), 0.12, 0.12, 0.012, [Color("c89a64"), Color("86987a"), Color("a894a8"), Color("e4d08a"), Color("7c9aa4")][i % 5], 0, 0, 10)
+		"hs_in_wall": # one color, up to the edge of something
+			m.size = Vector3.ZERO
+			m.box(v(-0.2, 1.3, 0.012), v(3.4, 2.4, 0.02), Color(o.get("c", "b8a88c")))
+			for i in 6: m.box(v(-1.9 + i * 0.68, 0.22 + (i * 5 % 3) * 0.08, 0.016), v(0.5, 0.3, 0.02), Color(o.get("c", "b8a88c")).darkened(0.03 * (i % 3)))
+			m.box(v(1.78, 1.25, 0.02), v(0.4, 2.3, 0.02), Color("e6dcc0"))
+			if o.get("marks", false):
+				for i in 8: m.box(v(1.72, 0.85 + i * 0.16, 0.034), v(0.2, 0.014, 0.006), Color("5a5048")).say(v(1.9, 0.85 + i * 0.16, 0.036), v(0, 0, 0), str(i + 3), 0.09, Color("5a5048"), "hand")
+		"hs_in_tank": # and the owner
+			m.size = v(1.8, 1.5, 0.7)
+			m.box(v(0, 0.36, 0), v(1.8, 0.72, 0.68), Color("4e3a2c"), 1).box(v(0, 0.75, 0), v(1.6, 0.06, 0.6), INK).box(v(0, 1.42, 0), v(1.6, 0.07, 0.6), INK)
+			m.box(v(0, 1.08, -0.1), v(1.52, 0.62, 0.3), Color("3a8aa8"), 0, 0.35)
+			for x: float in [-0.77, 0.77]: m.box(v(x, 1.08, 0.24), v(0.04, 0.62, 0.04), INK)
+			m.box(v(0, 0.8, 0.12), v(1.5, 0.06, 0.24), Color("d8b880"), 12).box(v(0.42, 0.94, 0.1), v(0.24, 0.24, 0.14), Color("a8a0a0"), 2).box(v(0.42, 0.88, 0.175), v(0.08, 0.13, 0.01), INK)
+			for x: float in [0.33, 0.42, 0.51]: m.box(v(x, 1.08, 0.1), v(0.05, 0.06, 0.12), Color("a8a0a0"), 2)
+			for i in 4: m.bar(v(-0.62 + i * 0.09, 0.82, 0.1), v(-0.6 + i * 0.09 + (i % 2) * 0.05, 1.12 + (i % 3) * 0.08, 0.1), 0.018, Color("4a9a5a"), 6, 0, 4, 0.004)
+			m.ball(v(-0.08, 1.14, 0.16), v(0.14, 0.09, 0.055), Color("f08a30"), 0, 0.15, 5, 8).tri(v(-0.2, 1.14, 0.16), v(-0.34, 1.24, 0.16), v(-0.34, 1.04, 0.16), v(0, 0, 1), v(0, 0, 1), v(0, 0, 1), Color("f0a040"), Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2(0, 0.15))
+			m.ball(v(-0.0, 1.16, 0.205), v(0.022, 0.022, 0.014), INK, 0, 0, 3, 5).box(v(0, 0.55, 0.345), v(0.62, 0.12, 0.01), Color("c8a850")).say(v(0, 0.55, 0.352), v(0, 0, 0), "MR. PRENTISS", 0.075, INK)
 		"hs_in_fern": # as tall as he is, and it's got plans
 			var s: float = o.get("s", 1.0)
 			m.size = v(0.8 * s, 1.6 * s, 0.8 * s)
@@ -133,8 +190,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var out := (0.25 + (i % 4) * 0.16) * s
 				var up := (1.55 - (i % 4) * 0.28) * s
 				var tip := v(cos(a) * out * 1.5, up, sin(a) * out * 1.5)
-				m.bar(v(0, 0.3 * s, 0), tip * v(0.55, 1, 0.55), 0.018 * s, g.darkened(0.25), 0, 0, 5)
-				m.at(tip * v(0.8, 0.97, 0.8), v(0, -rad_to_deg(a), -35)).ball(v(0, 0, 0), v(0.3 * s, 0.022, 0.13 * s), g.lightened((i % 3) * 0.08), 0, 0.0, 5, 10).at()
+				m.bar(v(0, 0.3 * s, 0), tip * v(0.55, 1, 0.55), 0.018 * s, g.darkened(0.25), 0, 0, 4)
+				m.at(tip * v(0.8, 0.97, 0.8), v(0, -rad_to_deg(a), -35)).ball(v(0, 0, 0), v(0.3 * s, 0.022, 0.13 * s), g.lightened((i % 3) * 0.08), 0, 0.0, 4, 8).at()
 			if o.has("bloom"):
 				for i in 4: m.ball(v(cos(i * 1.7) * 0.3 * s, (1.2 + i * 0.1) * s, sin(i * 1.7) * 0.3 * s + 0.1), v(0.08, 0.07, 0.08), Color(o.bloom))
 		"hs_in_lectern": # a book on a stand
@@ -148,7 +205,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var x := (i - (n - 1) / 2.0) * 0.5
 				var low := 1.5 + sin(i * 2.1) * 0.45
 				m.bar(v(x, 2.5, 0.05), v(x + 0.06, low, 0.07), 0.014, Color("4a6a38"), 0, 0, 5)
-				for j in 5: m.ball(v(x + (0.07 if j % 2 else -0.06), lerpf(2.45, low, j / 4.0), 0.09), v(0.08, 0.06, 0.03), Color("5a8a48").lightened((j + i) % 3 * 0.07))
+				for j in 5: m.ball(v(x + (0.07 if j % 2 else -0.06), lerpf(2.45, low, j / 4.0), 0.09), v(0.08, 0.06, 0.03), Color("5a8a48").lightened((j + i) % 3 * 0.07), 0, 0, 3, 6)
 		"hs_in_fruit": # and a bowl of it on a table
 			m.size = v(1.4, 0.78, 0.8)
 			m.box(v(0, 0.75, 0), v(1.4, 0.06, 0.8), Color("d8cdb8"), 1)

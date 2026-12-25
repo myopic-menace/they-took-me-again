@@ -37,7 +37,7 @@ const ANY := {
 	"Joyce": [[["Joyce", "I've put a second stool in."], ["Norb", "Who's it for?"], ["Joyce", "Whoever's talking."]], [["Joyce", "Somebody pressed all the buttons, Tuesday."], ["Norb", "...It was a TEST."]]],
 	"Bernard": [[["Bernard", "Leonard says hello."], ["Norb", "How does he SAY it?"], ["Bernard", "Same way he says everything."]], [["Bernard", "Eleven trucks last night. One flashed back."]]],
 	"Philippa": [[["Philippa", "The team's asking when you're coming back. They got as far as the word \"carbon\"."]], [["Philippa", "Nationals are in March. We're in training. I had to be woken up to come here."]]],
-	"Ozzie": [[["Ozzie", "Did a double yesterday. Cried at the first, honked at the second. Other way round from what they'd ordered."]], [["Ozzie", "Somebody asked for a \"medium\". I did a sort of hum."]]]}
+	"Ozzie": [[["Ozzie", "Did a double yesterday. Cried at the first, honked at the second. Other way around from what they'd ordered."]], [["Ozzie", "Somebody asked for a \"medium\". I did a sort of hum."]]]}
 const TABLE := [
 	["Joyce", "I've pushed two together. Wanda said I couldn't. I told her I'm a professional."],
 	["Bernard", "Is it a birthday?"], ["Norb", "It's a FRIDAY."],
@@ -48,10 +48,10 @@ const TABLE := [
 	["Joyce", "Where are you, on it?"],
 	["Norb", "I'm the X. By the exit."],
 	["Joyce", "Shove up, Bernard. He's coming in the middle."]]
-const TALKS := [[0, "So the canoe's half in, and the minister looks at ME.", "Ozzie"], [2, "Norbert, settle this. Is an elevator a ROOM?", "Joyce"], [0, "He's a very good bulb. I've got a photo. Pass it round.", "Bernard"], [1, "Zz.", "Philippa"], [2, "Who had the soup? Nobody had the soup?", "Ozzie"], [0, "Nineteen years, and nobody's ever asked to see the shaft.", "Joyce"], [1, "...That's a lovely photo of a bulb.", "Bernard"], [2, "Same time next week, then? All of us?", "Joyce"], [0, "I was asleep for that. Start again from the canoe.", "Philippa"]]
+const TALKS := [[0, "So the canoe's half in, and the minister looks at ME.", "Ozzie"], [2, "Norbert, settle this. Is an elevator a ROOM?", "Joyce"], [0, "He's a very good bulb. I've got a photo. Pass it around.", "Bernard"], [1, "Zz.", "Philippa"], [2, "Who had the soup? Nobody had the soup?", "Ozzie"], [0, "Nineteen years, and nobody's ever asked to see the shaft.", "Joyce"], [1, "...That's a lovely photo of a bulb.", "Bernard"], [2, "Same time next week, then? All of us?", "Joyce"], [0, "I was asleep for that. Start again from the canoe.", "Philippa"]]
 const AFTER := [
 	["Ozzie", "I'm welling up. It isn't the mustard."],
-	["Bernard", "I've not talked this much since the fog."],
+	["Bernard", "I haven't talked this much since the fog."],
 	["Philippa", "I stayed awake for the whole thing. That's never happened. I'm so tired."],
 	["Joyce", "You're quiet."],
 	["Norb", "I had a card. For if it went quiet. It's got six TOPICS on it."],

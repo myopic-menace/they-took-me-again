@@ -6,19 +6,44 @@ extends RefCounted
 ##
 ## Extras.box("houses"): done_<home> once he's seen the best of it, and whatever each of them counts.
 
+## "side" is the part of it that isn't his business (closed.gd): two metres along the west side, with a door in it at z. The
+## room itself is as big as it would have been, and the whole house is that much wider.
 const HOMES := {
-	"boxes": {"style": "cape", "paint": 1, "mat": "SOON", "room": "Hollis's front room", "f": ["8a6a4a", 1], "w": ["b8ae96", 0]},
-	"lava": {"style": "square", "paint": 8, "mat": "MIND THE\nSTEP", "room": "The lava", "f": ["b0583a", 4], "w": ["d8c69a", 8]},
-	"hide": {"style": "farm", "paint": 5, "mat": "(KEEP\nLOOKING)", "room": "Nora's, as far as anyone knows", "f": ["7a5c40", 1], "w": ["a8b4a0", 8]},
-	"table": {"style": "bungalow", "paint": 6, "mat": "TABLE\nFOR ONE", "room": "The restaurant", "f": ["8a4a3a", 5], "w": ["c8b088", 0]},
-	"lost": {"style": "salt", "paint": 3, "mat": "FOUND", "room": "Thelma's shelves", "f": ["84684c", 1], "w": ["b4a4b4", 8]},
-	"piano": {"style": "tudor", "paint": 9, "mat": "B FLAT", "room": "The music room", "f": ["6a4834", 1], "w": ["9a5a52", 8]},
-	"heat": {"style": "ranch", "paint": 7, "mat": "WIPE\nYOUR FEET\n(NO DON'T)", "room": "Burt and Enid's", "f": ["8a7a5c", 4], "w": ["b8a884", 0]},
-	"clocks": {"style": "dutch", "paint": 10, "mat": "YOU'RE\nLATE", "room": "The clock room", "f": ["6e5038", 1], "w": ["94a4a0", 0]},
-	"plants": {"style": "cottage", "paint": 4, "mat": "", "room": "The front room (it's in there)", "f": ["6a5a40", 12], "w": ["a8b890", 0]},
-	"show": {"style": "brick", "paint": 2, "mat": "WELCOME\n(SAMPLE)", "room": "The model home", "f": ["c8bca4", 4], "w": ["e0dace", 0]},
+	"boxes": {"style": "cape", "paint": 1, "mat": "SOON", "room": "Hollis's front room", "f": ["8a6a4a", 1], "w": ["b8ae96", 0],
+		"side": {"z": 5, "name": "The bedroom, probably", "verb": "Knock", "says": ["He hasn't been in there since the first week. He thinks it's more BOXES.", "It's leaning. The door's LEANING. There's something behind it, and it's square."]}},
+	"lava": {"style": "square", "paint": 8, "mat": "MIND THE\nSTEP", "room": "The lava", "f": ["b0583a", 4], "w": ["d8c69a", 8],
+		"side": {"z": 5, "name": "Somebody's bedroom", "verb": "Knock", "says": ["\"KEEP OUT. THIS MEANS YOU, MOE.\" It means everybody. It just means Moe the MOST.", "That's a teenager. They live in there. They come out for cereal."], "answer": ["GET OUT OF MY ROOM!", "I'm not IN your room? THEN GET AWAY FROM THE DOOR!", "MOM! They've got a MAN!"]}},
+	"hide": {"style": "farm", "paint": 5, "mat": "(KEEP\nLOOKING)", "room": "Nora's, as far as anyone knows", "f": ["7a5c40", 1], "w": ["a8b4a0", 8],
+		"side": {"z": 6, "name": "Out of bounds", "verb": "Knock", "says": ["\"OUT OF BOUNDS.\" It's in the rules. She's very strict about the RULES.", "She wouldn't hide in there. It's out of bounds. That's what makes it such a good SPOT. ...No. She wouldn't."]}},
+	"table": {"style": "bungalow", "paint": 6, "mat": "TABLE\nFOR ONE", "room": "The restaurant", "f": ["8a4a3a", 5], "w": ["c8b088", 0],
+		"side": {"z": 1, "name": "The back", "verb": "Knock", "says": ["\"STAFF.\" He's the staff. He goes in there to have a word with himself.", "That's where the noodle was made. It needs the LENGTH."]}},
+	"lost": {"style": "salt", "paint": 3, "mat": "FOUND", "room": "Thelma's shelves", "f": ["84684c", 1], "w": ["b4a4b4", 8],
+		"side": {"z": 5, "name": "The back room", "verb": "Knock", "says": ["\"NOT YET LABELED.\" It goes on for a while. I could see it in her FACE.", "There's a hum. Something in there's been left ON since somebody lost it."]}},
+	"piano": {"style": "tudor", "paint": 9, "mat": "B FLAT", "room": "The music room", "f": ["6a4834", 1], "w": ["9a5a52", 8],
+		"side": {"z": 2, "name": "Her parlor", "verb": "Knock", "says": ["\"PRIVATE. NO, REALLY.\" The \"NO, REALLY\" is in music.", "That's where the piano that ISN'T for students lives. I can smell the polish."]}},
+	"heat": {"style": "ranch", "paint": 7, "mat": "WIPE\nYOUR FEET\n(NO DON'T)", "room": "Burt and Enid's", "f": ["8a7a5c", 4], "w": ["b8a884", 0],
+		"side": {"z": 5, "name": "The spare room", "verb": "Knock", "says": ["That's where whoever loses has to sleep. There's a path worn in the CARPET.", "It's shut. They're arguing about whether it should be shut."]}},
+	"clocks": {"style": "dutch", "paint": 10, "mat": "YOU'RE\nLATE", "room": "The clock room", "f": ["6e5038", 1], "w": ["94a4a0", 0],
+		"side": {"z": 6, "name": "The bedroom", "verb": "Knock", "says": ["It's very quiet in there. That's the room with NO clocks. He says it's like being on vacation.", "There's a sign on it. \"BACK IN FIVE MINUTES.\" It doesn't say which five."]}},
+	"plants": {"style": "cottage", "paint": 4, "mat": "", "room": "The front room (it's in there)", "f": ["6a5a40", 12], "w": ["a8b890", 0],
+		"side": {"z": 6, "name": "A door, I think", "verb": "Knock", "says": ["It's green on the other side as well. I can hear it GROWING.", "There's a leaf coming out from under it. It's feeling around. I'm not going to be the one who opens that."]}},
+	"show": {"style": "brick", "paint": 2, "mat": "WELCOME\n(SAMPLE)", "room": "The model home", "f": ["c8bca4", 4], "w": ["e0dace", 0],
+		"side": {"z": 5, "name": "The bedroom", "verb": "Knock", "says": ["It won't open. A model home, with a door that won't open. That's the first REAL thing I've seen in here.", "\"BEDROOM (COMING SOON).\" There's a light on under it."]}},
 	"noises": {"style": "trailer", "paint": 0, "mat": "SHHHHH", "room": "The sound department", "f": ["6a6a70", 4], "w": ["8a7a6a", 0]},
-	"ball": {"style": "square", "paint": 11, "mat": "BOING", "room": "The ball's room", "f": ["7e6248", 1], "w": ["c0b498", 0]},
+	"ball": {"style": "square", "paint": 11, "mat": "BOING", "room": "The ball's room", "f": ["7e6248", 1], "w": ["c0b498", 0],
+		"side": {"z": 6, "name": "The kitchen", "verb": "Knock", "says": ["He's in there every night, with a cot and a can opener. The BALL'S got the front room.", "It used to be a bigger door. He's had to give up some of the WALL."]}},
+	"polls": {"style": "colonial", "paint": 12, "mat": "VOTE", "room": "The polling place", "f": ["84684c", 1], "w": ["a4b0bc", 8],
+		"side": {"z": 5, "name": "The count", "verb": "Knock", "says": ["\"COUNTING IN PROGRESS.\" It's been in progress since SPRING.", "There's a lock on it. It's a very small count. It's a very serious LOCK."]}},
+	"quiz": {"style": "farm", "paint": 13, "mat": "COME ON\nDOWN", "room": "The studio", "f": ["6a5a7a", 4], "w": ["c89a7a", 8],
+		"side": {"z": 5, "name": "The green room", "verb": "Knock", "says": ["\"GREEN ROOM.\" I looked under the door. It's BEIGE.", "That's where the contestants wait. There's a sandwich out. It's been waiting as well."]}},
+	"jigsaw": {"style": "cape", "paint": 14, "mat": "MIND THE\nEDGES", "room": "Truman's front room", "f": ["7a5e44", 1], "w": ["b0bcc0", 0],
+		"side": {"z": 6, "name": "The bedroom", "verb": "Knock", "says": ["He says it's got a skylight. I didn't ask what's IN it.", "It's shut, so the breeze won't get at the pieces. He's thought about WIND. That's a professional."]}},
+	"letters": {"style": "cabin", "paint": 2, "mat": "NICE MAT", "room": "Floyd's study", "f": ["765638", 1], "w": ["a89c7c", 0],
+		"side": {"z": 5, "name": "The stop", "verb": "Knock", "says": ["The door's stopped. It really has. It's doing a very good JOB.", "It isn't locked. It's STOPPED. He won't have it touched."]}},
+	"paint": {"style": "bungalow", "paint": 15, "mat": "WET\n(MAYBE)", "room": "Harriet's front room", "f": ["927452", 1], "w": ["d8d2c2", 0],
+		"side": {"z": 5, "name": "The hall", "verb": "Knock", "says": ["\"WET PAINT.\" The sign's dry. The sign's been PAINTED.", "There's a brush balanced on top of it. That's either a trap or a very busy WOMAN."]}},
+	"fish": {"style": "salt", "paint": 7, "mat": "WIPE\nYOUR FINS", "room": "Mr. Prentiss's front room", "f": ["5e6e6a", 4], "w": ["8ab0b0", 8],
+		"side": {"z": 5, "name": "The owner's rooms", "verb": "Knock", "says": ["\"MR. PRENTISS. PRIVATE.\" He's got the best room in the house, and he can't get to it.", "Cecil's never been in. He says it's in the LEASE."]}},
 }
 const LOOKS := {
 	"Hollis": {"skin": "e0b090", "hair": "8a6a4a", "hair_style": "short", "beard": "full", "top": "6a8a9a", "pat": 16, "legs": "4a4a58", "tall": 1.02, "belly": 0.3},
@@ -40,10 +65,10 @@ const LOOKS := {
 }
 const NAMES := {"Hollis": "a8c4d4", "Augie": "ff9a78", "Posy": "ffd460", "Moe": "9ae0a4", "Nora": "b8c8b0", "Luis": "f0b0a0", "Thelma": "d0b0e8", "Miss Delphine": "a0d0d4",
 	"Burt": "f0dca0", "Enid": "f0a8b8", "Mortimer": "e8c878", "Ivy": "b0dc88", "Wendell": "a8c8f0", "Candace": "ff9aa4", "Mr. Foley": "e0b080", "Arnie": "ffd060"}
-const FACTS := ["Moving house is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
+const FACTS := ["Moving is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
 	"Lava's about two thousand degrees. Carpet's about seventy. You can't tell by LOOKING.",
 	"A stopped clock's right twice a day. That's better than the NEWS.",
-	"The average house has three hundred thousand things in it. I've COUNTED the basement. We're over.",
+	"The average house has three hundred thousand things in it. The basement's doing its share of that by ITSELF.",
 	["@Ivy", "Plants breathe out what we breathe in. We're in a LOOP with them. Nobody signed anything."],
 	["@Miss Delphine", "A piano's got two hundred and thirty strings. That's two hundred and thirty OPINIONS."],
 	["@Mortimer", "They added a second to the year once. They never said where they GOT it."],
@@ -93,7 +118,8 @@ static func known(home: String) -> bool: return HOMES.has(home) or Extras.table(
 static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 	var home: String = o.home
 	var q: Dictionary = HOMES[home] if HOMES.has(home) else Extras.table("INSIDES")[home]
-	var plan := HsParts.plan(q.style, q.paint)
+	var side: int = 2 if q.has("side") else 0
+	var plan := HsParts.plan(q.style, q.paint, _wider(q.style, side) if side else {})
 	var w: int = plan.w
 	var d: int = plan.d
 	var x0 := x + (HsLots.SIZE - w) / 2
@@ -108,11 +134,15 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 		var n := Kit.show(m.done())
 		n.position = mid
 		return n})
-	p.room(id, q.room, x0, z0, w, d, Color(q.f[0]), q.f[1], Color(q.w[0]), q.w[1])
+	p.room(id, q.room, x0 + side, z0, w - side, d, Color(q.f[0]), q.f[1], Color(q.w[0]), q.w[1])
 	p.door(floori(door.x), z0 + d, 0, {"c": plan.dc})
-	for s: Array in plan.win:
+	for s: Array in plan.win.slice(0, -1) if side else plan.win:
 		var n := maxi(1, roundi(s[1]))
 		p.window(roundi(mid.x + s[0] - n / 2.0), z0 + d, 0, n)
+	if side:
+		Closed.area(p, id, Rect2i(x0, z0, side, d), q.side.merged({"door": [x0 + side, z0 + q.side.z, 1], "id": "hs_%s_side" % home}))
+		p.window(x0 + 1, z0 + d, 0)
+		p.edges[Vector3i(x0 + 1, z0 + d, 0)]["blind"] = true
 	for j: int in ([1, 4] if d > 5 else [2]): p.window(x0 + w, z0 + j, 1)
 	var trim := Kit.prop("hs_trim", {"plan": plan}) # not put(), which would take it for something in the room
 	trim.position = mid
@@ -120,15 +150,26 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 	var lamp := p.put("hs_lamp", door.x + 0.78, z0 + d + 0.06, 0, {}, {"free": true})
 	for n: Node3D in [trim, lamp]: p._outdoors.append([n, id]) # or they'd hide the room, when he's in it
 	p.put("hs_mat", door.x, z0 + d + 0.5, 0, {"t": q.get("mat", ""), "c": "7a5236"}, {"free": true, "y": 0.0 if plan.porch == "none" else 0.09})
-	HsLots.lamps(p, id, mid, {"style": q.style, "paint": q.paint})
+	HsLots.lamps(p, id, mid, {"style": q.style, "more": _wider(q.style, side) if side else {}})
 	var all: Dictionary = p.get_meta("hs_homes", {})
-	all[home] = {"id": id, "at": Vector2i(x0, z0), "plan": plan}
+	all[home] = {"id": id, "at": Vector2i(x0 + side, z0), "plan": plan}
 	p.set_meta("hs_homes", all)
-	var r := Fit.new(p, home, x0, z0)
+	var r := Fit.new(p, home, x0 + side, z0)
 	if HsIn1.fit(home, r): return
-	if HOMES.has(home): HsIn2.fit(home, r)
+	if HOMES.has(home):
+		HsIn2.fit(home, r)
+		HsIn3.fit(home, r)
 	for f: GDScript in Extras.having("inside"):
 		if f.get_script_constant_map().get("INSIDES", {}).has(home): f.call("inside", home, r)
+
+
+## The same house with some more of it on the west side, and everything along the front still where it was.
+static func _wider(style: String, by: int) -> Dictionary:
+	var o: Dictionary = HsParts.STYLES[style]
+	var m := {"w": o.w + by, "door": o.door + by / 2.0, "win": o.win.map(func(q: Array) -> Array: return [q[0] + by / 2.0, q[1]]) + [[-o.w / 2.0 + 0.5, 0.8]]}
+	for k: String in ["garage", "gablet"]:
+		if o.has(k): m[k] = o[k] + by / 2.0
+	return m
 
 
 ## Puts things down in a home, measured from its own north west corner. Nothing in here can be gone through: it's
@@ -168,11 +209,24 @@ static func at_home(p: Place, home: String) -> Fit:
 	return Fit.new(p, home, h.at.x, h.at.y)
 
 
+## The house to the east stands between him and whoever's looking, so it's gone while he's inside, the same as his own roof is.
+static func _in_the_way(p: Place) -> void:
+	if p.has_meta("hs_near"): return
+	p.set_meta("hs_near", true)
+	for home: String in p.get_meta("hs_homes", {}):
+		var h := where(p, home)
+		var r: Rect2i = p.houses[h.id].rect
+		for n: Node3D in p.get_meta("hs_fronts", []):
+			if n.position.x > r.end.x and n.position.x < r.end.x + 14 and absf(n.position.z - r.get_center().y) < 6.0: p._outdoors.append([n, h.id])
+
+
 static func people(p: Place) -> void:
+	_in_the_way(p)
 	for home: String in p.get_meta("hs_homes", {}):
 		var r := at_home(p, home)
 		HsIn1.fill(home, r)
 		HsIn2.fill(home, r)
+		HsIn3.fill(home, r)
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -188,18 +242,22 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 static func verb(id: String) -> String:
 	if not id.begins_with("hs_"): return ""
-	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, ""))
+	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, HsIn3.VERBS.get(id, "")))
 
 
 static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hs_"): return false
-	return await HsIn1.go(s, id) or await HsIn2.go(s, id)
+	return await HsIn1.go(s, id) or await HsIn2.go(s, id) or await HsIn3.go(s, id)
+
+
+## Whether it's somebody who lives in one of these.
+static func mine(who: String) -> bool: return LOOKS.has(who) or HsIn3.LOOKS.has(who)
 
 
 static func hello(s: Story, who: String) -> bool:
-	if not LOOKS.has(who): return false
+	if not mine(who): return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
-	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who)
+	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who) or await HsIn3.meet(s, who)
 
 
 ## The next thing somebody has to say. The first is only said once, and the others come round again.
@@ -227,13 +285,13 @@ static func _visit(g: Game, home: String) -> void:
 	var bad := func(what: String) -> void: push_error("ROBOT FAILED, the %s house: %s" % [home, what])
 	var rect: Rect2 = Rect2(p.houses[h.id].rect)
 	var from := p.nearest_free(Vector3(rect.position.x + rect.size.x / 2.0 + h.plan.door, 0, rect.end.y - 0.6))
-	var mine := func() -> Array: return p.things.keys().filter(func(k: String) -> bool: return k.begins_with("hs_%s_" % home) or k.begins_with("@") and LOOKS.has(k.substr(1)) and rect.has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+	var here := func() -> Array: return p.things.keys().filter(func(k: String) -> bool: return k.begins_with("hs_%s_" % home) or k.begins_with("@") and mine(k.substr(1)) and rect.has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
 	if p.path(p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0)), from).is_empty(): bad.call("he can't get in")
 	for go in 14:
 		g.norb.position = from
 		p.enter(from)
 		await g.get_tree().process_frame
-		for id: String in mine.call():
+		for id: String in here.call():
 			if not p.things.has(id): continue
 			var way := p.path(from, p.nearest_free(p.things[id].at))
 			if go < 2 and (way.is_empty() or way[-1].distance_to(p.things[id].at) > float(p.things[id].reach) + 0.6): bad.call("can't walk to " + id)
@@ -246,4 +304,4 @@ static func _visit(g: Game, home: String) -> void:
 			g.norb.position = p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0))
 			for i in 40: await g.get_tree().process_frame
 	if home == "lava": await HsIn1.cross(g, bad)
-	if num("done_" + home) == 0: bad.call("never got to the best of it")
+	if HOMES.has(home) and num("done_" + home) == 0: bad.call("never got to the best of it")

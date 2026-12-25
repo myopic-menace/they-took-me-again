@@ -12,12 +12,17 @@ const D := 8
 const REST := 240.0 # seconds between one shift and the next
 const KEEPS := ["shops"]
 ## The big things they sell, for the basement. The rows are in lair.gd (THINGS with -5).
-const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15}
-const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl"}
+const PRICES := {"pegs": 25, "ring": 30, "slot": 20, "trap": 15, "recline": 35, "tall": 45, "tank": 30, "wail": 45}
+const SOLD_AT := {"pegs": "hw", "ring": "do", "slot": "vi", "trap": "fl", "recline": "th", "tall": "ck", "tank": "pt", "wail": "mu"}
+const SHUT := ["bn", "cm"] # these never open
 const PLACES := {"sh_row": {"door": "sh_hw", "notes": []}} # only for the tests: one of each, side by side
 
 
-static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers}
+static func all() -> Dictionary: return {"hw": ShHardware, "do": ShDonuts, "vi": ShVideo, "fl": ShFlowers, "th": ShThrift, "ck": ShClocks, "pt": ShPets, "mu": ShMusic,
+	"ta": ShQuick.Tailor, "la": ShQuick.Laundry, "an": ShQuick.Antiques, "cr": ShQuick.Cards, "mt": ShQuick.Beds, "pw": ShQuick.Pawn, "ar": ShQuick.Surplus, "ct": ShQuick.Crafts, "bi": ShQuick.Bikes, "ph": ShQuick.Drugs, "bu": ShQuick.Butcher, "po": ShQuick.Mail,
+	"gr": ShGrocery, "bn": ShShut, "cm": ShShut}
+## Every one that he can go in.
+static func inside() -> Array: return all().keys().filter(func(id: String) -> bool: return id not in SHUT)
 static func info(id: String) -> Dictionary: return all()[id].INFO
 static func box() -> Dictionary: return Extras.box("shops")
 static func num(k: String) -> int: return int(box().get(k, 0))
@@ -33,14 +38,25 @@ static func add(k: String, n := 1) -> int:
 	return num(k)
 
 
+## How wide and how deep it is, and how far along the door.
+static func size(id: String) -> Array: return info(id).get("size", [W, D, 5])
+
+
 static func u(id: String, name_: String, look := "", reach := 1.7) -> Dictionary: return {"id": id, "name": name_, "look": look, "reach": reach}
 
 
 # ================================================================ the building
 
 static func build(p: Place, id: String, x: int, z: int) -> void:
+	if id in SHUT:
+		ShShut.build(p, id, x, z)
+		return
+	if id == "gr":
+		ShGrocery.build(p, x, z)
+		return
 	var i := info(id)
 	var h := "sh_" + id
+	p.ground(x - 1, z + D, W + 2, 3, Places.WALK, 13) # out to the sidewalk
 	p.house(h, x, z, W, D, {"c": i.wall, "p": i.get("brick", 2), "rc": i.get("roof", "4a4448"), "roof": "flat"})
 	p.room(h, i.name, x, z, W, D, Color(i.floor), i.get("floor_p", 1), Color(i.paint), i.get("paint_p", 0))
 	p.door(x + 5, z + D, 0, {"id": h + "_door", "name": i.name, "c": i.trim})
@@ -62,9 +78,12 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 static func place(key: String, p: Place) -> void:
 	if key != "sh_row": return
 	var l := all().keys()
-	p.size_up("sh_row", 4 + l.size() * 14, 20, Places.GRASS, 6)
-	p.ground(0, 13, p.w, 7, Places.WALK, 13)
-	for i in l.size(): build(p, l[i], 4 + i * 14, 4)
+	p.size_up("sh_row", 40 + l.size() * 14, 26, Places.GRASS, 6)
+	p.ground(0, 18, p.w, 7, Places.WALK, 13)
+	l.erase("gr")
+	for i in l.size(): build(p, l[i], 4 + i * 14, 10)
+	build(p, "gr", 4 + l.size() * 14, 4)
+	ShCorn.build(p, p.w - 8.0, 16.0)
 
 
 # ================================================================ opening hours
@@ -81,7 +100,7 @@ static func clock(h: float) -> String: return "midnight" if h >= 24.0 else "noon
 
 static func _within(p: Place, id: String, at: Vector3) -> bool:
 	var c: Vector2i = p.get_meta("shops")[id]
-	return Rect2(c.x, c.y, W, D).grow(0.4).has_point(Vector2(at.x, at.z))
+	return Rect2(c.x, c.y, size(id)[0], size(id)[1]).grow(0.4).has_point(Vector2(at.x, at.z))
 
 
 ## Puts out the sign, locks up or opens up, and sees that there's somebody in. Nobody's ever locked in: they wait till he's gone.
@@ -92,8 +111,9 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	var sign := "sh_%s_hours" % id
 	if not p.things.has(sign) or p.things[sign].get("open") != is_open:
 		p.remove(sign)
-		p.put("sh_hours", c.x + 4.3, c.y + D + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
+		p.put("sh_hours", c.x + size(id)[2] - 0.7, c.y + size(id)[1] + 0.1, 0, {"open": int(is_open)}, u(sign, "Opening hours", "%s to %s. %s" % [clock(i.hours[0]), clock(i.hours[1]), i.hours[2]], 0.9).merged({"free": true}))
 		p.things[sign]["open"] = is_open
+		p.remove_meta("shops_in")
 		p._find_writing()
 		p.hush(p.inside >= 0)
 	var in_ := is_open or _within(p, id, here)
@@ -107,28 +127,60 @@ static func _see_to(p: Place, id: String, here: Vector3) -> void:
 	else: p.set_meta("shut_" + id, true)
 
 
+const NEAR := 40.0 # farther off than this, nobody can see who's in
+## Everything near him, all at once: when he's just gotten here. tick() goes around the stores after that, one at a time.
 static func people(p: Place) -> void:
-	if not p.has_meta("shops") or G.hero != "Norb": return
-	for id: String in p.get_meta("shops"): _see_to(p, id, Vector3.INF if Game.me == null or Game.me.norb == null or Game.me.place != p else Game.me.norb.position)
+	if not p.has_meta("shops") or G.hero != "Norb" or Game.me == null or Game.me.norb == null or Game.me.place != p: return
+	for id: String in p.get_meta("shops"): if _far(p, id, Game.me.norb.position) < NEAR: _see_to(p, id, Game.me.norb.position)
+
+
+static func _far(p: Place, id: String, at: Vector3) -> float:
+	var c: Vector2i = p.get_meta("shops")[id]
+	return Vector2(at.x, at.z).distance_to(Vector2(c.x + size(id)[0] / 2, c.y + 5))
+
+
+## From inside, the back of the sign on the door would hang in the air where the wall's cut away.
+static func _signs(p: Place) -> void:
+	if p.get_meta("shops_in", -9) == p.inside: return
+	p.set_meta("shops_in", p.inside)
+	for id: String in p.get_meta("shops"):
+		var t: Dictionary = p.things.get("sh_%s_hours" % id, {})
+		if t.has("node") and is_instance_valid(t.node): t.node.visible = p.inside < 0
 
 
 static var _next := 0.0
+static var _turn := 0
 static func tick(g: Game, dt: float) -> void:
+	if g.place == null or not g.place.has_meta("shops"): return
+	_signs(g.place)
 	_next -= dt
-	if _next > 0.0 or g.place == null or not g.place.has_meta("shops") or g.norb == null or G.hero != "Norb": return
-	_next = 1.0
-	for id: String in g.place.get_meta("shops"): _see_to(g.place, id, g.norb.position)
+	if _next > 0.0 or g.norb == null or G.hero != "Norb": return
+	_next = 0.2
+	var l: Array = g.place.get_meta("shops").keys()
+	if not g.place.has_meta("shops_seen"):
+		g.place.set_meta("shops_seen", true)
+		people(g.place)
+	# at most one a go. The ones that are out of sight go home
+	for i in l.size():
+		_turn = (_turn + 1) % l.size()
+		var id: String = l[_turn]
+		if _far(g.place, id, g.norb.position) < NEAR:
+			_see_to(g.place, id, g.norb.position)
+			break
+		if g.place.folk.has(info(id).who) and _far(g.place, id, g.norb.position) > NEAR + 10.0:
+			g.place.drop(info(id).who)
+			break
 
 
 # ================================================================ what goes on in them
 
 static func who(name_: String) -> String:
-	for id: String in all(): if info(id).who == name_: return id
+	for id: String in inside(): if info(id).who == name_: return id
 	return ""
 
 
 static func verb(id: String) -> String:
-	for k: String in all():
+	for k: String in inside():
 		var v: Dictionary = info(k).verbs
 		if v.has(id): return v[id]
 	return ""
@@ -140,7 +192,7 @@ static func use(s: Story, id: String) -> bool:
 		if k == "" or G.hero != "Norb": return false
 		if not await meet(s, k): await chatter(s, k)
 		return true
-	for k: String in all():
+	for k: String in inside():
 		if info(k).verbs.has(id):
 			await meet(s, k)
 			return await all()[k].uses(s, id)
@@ -169,6 +221,14 @@ static func pick(g: Game, said: Array, l: Array, no: String) -> int:
 	g.hush()
 	g.loose()
 	return i if i >= 0 and i < l.size() else -1
+
+
+## Whether that long's gone by since the last time, and if it has, it starts again.
+static func rested(k: String, secs: float) -> bool:
+	var next := float(box().get(k, 0.0))
+	if G.seconds < next and next < G.seconds + secs + 1.0: return false
+	box()[k] = G.seconds + secs
+	return true
 
 
 static func short(s: Story, id: String, cost: int) -> bool:
@@ -204,18 +264,20 @@ static func work(s: Story, id: String, m: ShJob, after: Array) -> void:
 		await g.talk([[info(id).who, info(id).quiet]])
 		return
 	var out := {"pay": 0, "good": 0, "done": 0}
+	var many := m.many()
+	var cheer := m.cheer()
 	m.o["out"] = out
 	await g.play(m)
 	if out.done == 0: return # he changed his mind
 	box()[k] = G.seconds + REST
-	var well := 2 if out.good >= m.many() else 1 if out.pay > 0 else 0
-	if out.pay > 0: Purse.earn(g, out.pay, "%s. %d of %d went home happy." % [info(id).name, out.good, m.many()])
+	var well := 2 if out.good >= many else 1 if out.pay > 0 else 0
+	if out.pay > 0: Purse.earn(g, out.pay, "%s. %s" % [info(id).name, cheer % [out.good, many]])
 	if well == 2: add("best_" + id)
 	await g.talk([[info(id).who, after[well]]])
 	G.save()
 
 
-static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o)
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool: return ShProps.prop(kind, m, o) or ShProps2.prop(kind, m, o) or ShProps3.prop(kind, m, o)
 
 
 static func robot(g: Game) -> void:
@@ -225,7 +287,7 @@ static func robot(g: Game) -> void:
 	var key := "pudding" if g.get_place("pudding").has_meta("shops") else "sh_row"
 	G.hour = 10.0
 	g.set_hour(10.0, true)
-	for id: String in all():
+	for id: String in inside():
 		var i := info(id)
 		g.set_hour(float(i.hours[0]) + 1.0, true)
 		if g.get_place(key).get_meta("shops").has(id): await g.go(key, "sh_" + id)
@@ -245,10 +307,11 @@ static func robot(g: Game) -> void:
 			await s.use(t)
 		for n in all()[id].TALK.size() + 1: await s.use("@" + i.who)
 		await all()[id].test(s, bad)
-		var big: String = SOLD_AT.keys().filter(func(b: String) -> bool: return SOLD_AT[b] == id)[0]
 		s.right = 0
-		Lair.sub("own")[big] = true
-		await s.use("lr_" + big)
+		for big: String in SOLD_AT:
+			if SOLD_AT[big] != id: continue
+			Lair.sub("own")[big] = true
+			await s.use("lr_" + big)
 		# shut, with him in and with him out
 		if i.hours[1] < 24.0:
 			g.set_hour(float(i.hours[1]) + 0.5, true)

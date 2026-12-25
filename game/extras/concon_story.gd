@@ -41,7 +41,7 @@ func mark(flag: String, won: bool) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "cc_line", "aside": true, "no_cases": true, "place": "concon", "spot": "back", "turn": 90.0, "hour": 8.0, "title": ["PUDDING COUNTY EXPO HALL. FRIDAY, 8 AM.", "ConCon"], "goal": "Get in the line", "sub": "It goes round the building. It goes round the building, and then it goes round ITSELF.", "at": func() -> String: return "@Walt" if not G.did("cc_lined") else "@Deb",
+	{"id": "cc_line", "aside": true, "no_cases": true, "place": "concon", "spot": "back", "turn": 90.0, "hour": 8.0, "title": ["PUDDING COUNTY EXPO HALL. FRIDAY, 8 AM.", "ConCon"], "goal": "Get in the line", "sub": "It goes around the building. It goes around the building, and then it goes around ITSELF.", "at": func() -> String: return "@Walt" if not G.did("cc_lined") else "@Deb",
 		"need": ["cc_lined", "cc_badge"], "goals": [["cc_lined", "Get in the line", "Walt's at the back of it. The back's the only bit that's easy to FIND."], ["cc_badge", "Get a badge", "In through the blue doors. There's a DESK. There'll be a system."]],
 		"run": func() -> void:
 			g.lock()
@@ -226,11 +226,11 @@ func _nachos() -> void:
 	if G.did("cc_nach"):
 		g.bark("I've had nachos. I'm still WEARING nachos.")
 		return
-	await talk([["Nacho Man", "Large nachos. You eating them here?"], ["Norb", "No. I've got a seat. It's on the other side."], ["Nacho Man", "The other side of the HALL? On a SATURDAY?"], ["Nacho Man", "..."], ["Nacho Man", "I'll do you extra cheese, brother. Go with God."], [KYLE, "I'm getting mine there too. I'm going round the EDGE."]])
+	await talk([["Nacho Man", "Large nachos. You eating them here?"], ["Norb", "No. I've got a seat. It's on the other side."], ["Nacho Man", "The other side of the HALL? On a SATURDAY?"], ["Nacho Man", "..."], ["Nacho Man", "I'll do you extra cheese, brother. Go with God."], [KYLE, "I'm getting mine there too. I'm going around the EDGE."]])
 	var k := await c.event("nachos")
 	mark("nach", k >= 0.55)
-	if k >= 0.55: await talk([["Norb", "They made it. MOST of them made it. I had to leave one behind. He told me to."], [KYLE, "I went round the edge. There's no nachos left on the EDGE side of my shirt. I'm wearing the whole tray."]])
-	else: await talk([["Norb", "One chip. I've got one chip, and a piece of somebody's tail."], [KYLE, "I went round the edge. It's quicker round the edge. ...You want some of mine?"], ["Norb", "..."], ["Norb", "Yes, please."]])
+	if k >= 0.55: await talk([["Norb", "They made it. MOST of them made it. I had to leave one behind. He told me to."], [KYLE, "I went around the edge. There's no nachos left on the EDGE side of my shirt. I'm wearing the whole tray."]])
+	else: await talk([["Norb", "One chip. I've got one chip, and a piece of somebody's tail."], [KYLE, "I went around the edge. It's quicker around the edge. ...You want some of mine?"], ["Norb", "..."], ["Norb", "Yes, please."]])
 	s.done("cc_nach")
 
 

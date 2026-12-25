@@ -554,7 +554,7 @@ class Tail extends Mini:
 	var left := 2.6
 	var spots: Array[float] = []
 	var seen := 0
-	var said := "Hold to walk. Stop BEHIND something when he turns round."
+	var said := "Hold to walk. Stop BEHIND something when he turns around."
 	var said_t := 4.0
 	var walk := 0.0
 	var stung := 0.0

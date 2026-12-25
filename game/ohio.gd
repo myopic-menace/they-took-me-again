@@ -92,7 +92,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Gate Vleem": func() -> void:
-				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go round the side."], ["Norb", "I'm not staff. I'm a HUMAN."], ["Gate Vleem", "Wow. That's really good. The pointing, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
+				await talk([["Gate Vleem", "Welcome to Ohioland! The most Ohio you can have with your shoes off!"], ["Norb", "I'm FROM Ohio."], ["Gate Vleem", "That's the spirit! Staff go around the side."], ["Norb", "I'm not staff. I'm a HUMAN."], ["Gate Vleem", "Wow. That's really good. The pointing, and everything."], ["Gate Vleem", "You're the new Norb! Norb Number Four. You're late. Here's your badge."],
 					["Norb", "The new WHAT?"], ["Gate Vleem", "Auditions are at three. Your beard's coming off at the side."], ["Norb", "That's my FACE."], ["Gate Vleem", "Never breaks character. LOVE it."]])
 				Sound.play("item")
 				_open()

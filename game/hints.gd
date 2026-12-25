@@ -89,7 +89,7 @@ static func line(g: Game) -> String:
 	if him:
 		if G.did("files"): l.append(["board", "files"])
 		if G.has("camera"): l.append(["photo", "photo"])
-		if G.has("torch"): l.append(["torch", "light"])
+		if G.has("torch") and (g.hour > 18.5 or g.hour < 7.0 or not g.place.sky): l.append(["torch", "light"])
 		l.append(["bag", "pockets"])
 		if not Atlas.notes(g.place.key).is_empty(): l.append(["map", "map"])
 	return "     ".join(l.filter(func(q: Array) -> bool: return wanted(q[0], g)).map(func(q: Array) -> String: return "%s %s" % [Controls.key(q[0]), q[1]]))
@@ -107,7 +107,7 @@ static func one(g: Game, dt: float) -> String:
 	var l: Array = Array(line(g).split("     ", false))
 	if Settings.hints == 0 and not helping() and not g.story.now.has("hints"):
 		var seen: Dictionary = box().get_or_add("seen", {})
-		l = l.filter(func(s: String) -> bool: return int(seen.get(s.substr(1), 0)) < LOOKS or s == _on)
+		l = l.filter(func(s: String) -> bool: return int(seen.get(s.substr(1), 0)) < LOOKS or s == _on and _for <= SHOW + REST) # the last one of all has to go, too
 	if l.is_empty():
 		_on = ""
 		return ""

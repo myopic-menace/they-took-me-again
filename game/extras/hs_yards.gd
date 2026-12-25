@@ -11,15 +11,15 @@ const LEAF := Color("55703a")
 
 ## [what it's called, what he says, a bit at a time]
 const LIST := {
-	"flamingos": ["Flamingos", ["Six of them face the road. One's facing the HOUSE. That's the one in charge.", "They've moved. ...Somebody's mowed round them. That's what they WANT me to think."]],
+	"flamingos": ["Flamingos", ["Six of them face the road. One's facing the HOUSE. That's the one in charge.", "They've moved. ...Somebody's mowed around them. That's what they WANT me to think."]],
 	"boat": ["A boat, with flowers in", ["It's a boat. It's full of dirt. The lake's four miles away. They got it THIS far, and they planted it.", "It's called \"NEARLY\". It's on the back."]],
-	"pool": ["A paddling pool", ["There's a chair IN the pool. That's not lazy. That's ENGINEERING.", "The water's four inches deep, and there's a depth marker. It says \"4 IN.\" I respect that."]],
+	"pool": ["A kiddie pool", ["There's a chair IN the pool. That's not lazy. That's ENGINEERING.", "The water's four inches deep, and there's a depth marker. It says \"4 IN.\" I respect that."]],
 	"tarp": ["A car, under a sheet", ["It's been \"nearly done\" since 1979. There's a bird in the engine. He's nearly done as WELL.", "I looked under the sheet. There's another sheet."]],
 	"birdhouses": ["Birdhouses", ["Nine birdhouses, on one pole. That's not a garden. That's DOWNTOWN.", "One of them's got a sign up. \"FOR RENT.\" One's got a sign that says \"NO GULLS\"."]],
 	"well": ["A wishing well", ["Four cents and a button. The button's off MY robe. I wished for a button.", "It isn't deep. You can see the bottom. The bottom's a BUCKET."]],
-	"veg": ["A vegetable patch", ["\"CARROTS.\" \"BEANS.\" And the last one says \"NOT SURE\". That's the honest one.", "The \"NOT SURE\"'s coming up lovely."]],
+	"veg": ["A vegetable patch", ["\"CARROTS.\" \"BEANS.\" And the last one says \"NOT SURE\". That's the honest one.", "The \"NOT SURE\"'s coming up beautifully."]],
 	"swan": ["A swan. It's a tire", ["Somebody cut up a tire, and turned it inside out, and painted it, and got a SWAN. I can't even get a tire off a CAR.", "It's got forty thousand miles on it. For a swan, that's about right."]],
-	"washing": ["Somebody's washing", ["Five shirts. All the SAME shirt. Either he's a cartoon, or there's five of him.", "Still here. Still damp. It's always the same five. I've started a CHART."]],
+	"washing": ["Somebody's laundry", ["Five shirts. All the SAME shirt. Either he's a cartoon, or there's five of him.", "Still here. Still damp. It's always the same five. I've started a CHART."]],
 	"hoop": ["A basketball hoop", ["It's a foot too low. Everybody who lives here thinks they're GOOD.", "I threw a pinecone in. From HERE. Nobody saw. It's fine. I saw."]],
 	"mower": ["Half a mowed lawn", ["It stops HALFWAY. The mower's still there. So what happened to whoever was PUSHING it?", "There's a note on the handle. \"LUNCH.\" It's dated. It was in JUNE."]],
 	"snowman": ["A plastic snowman", ["It's not even winter. He's the only one on this street who's PREPARED.", "He's plugged in. He's on a timer. Somebody's worried he'll get lonely after eight."]],
@@ -28,9 +28,9 @@ const LIST := {
 	"sale": ["A sign. Several signs", ["\"FOR SALE.\" \"NOT FOR SALE.\" \"ASK DON.\" I can't tell whose house it is. I can't tell if DON'S what's for sale.", "There's a phone number. It's got nine digits. Don's not even TRYING."]],
 	"sandbox": ["A sandbox", ["There's a trial going on. It's all dinosaurs. The triceratops did it. LOOK at him.", "It's been adjourned. Somebody's put a leaf over the judge."]],
 	"goose": ["A concrete goose", ["It's a goose, in a raincoat. It's got a BONNET. That goose has more clothes than me.", "It's looking at me the way they all look at me. But this one's CONCRETE. So I've got the edge."]],
-	"vanes": ["Weather vanes", ["Four weather vanes. North, south, west, and one that just points at next door.", "They've all swung round to point at me. That's a coincidence. That's FOUR coincidences."]],
+	"vanes": ["Weather vanes", ["Four weather vanes. North, south, west, and one that just points at next door.", "They've all swung around to point at me. That's a coincidence. That's FOUR coincidences."]],
 	"bath": ["A bathtub", ["A bathtub, with roses in it. I've had baths like that. I've had WORSE.", "The faucet's still on it. I turned it. ...Nothing. I don't know what I thought would come out. Roses."]],
-	"cards": ["A card game", ["It's a giant cotton reel, with a card game on it. Somebody walked off holding four ACES. Or somebody walked off because of them.", "I looked at the other hand. It's four aces as well."]],
+	"cards": ["A card game", ["It's a giant cable spool, with a card game on it. Somebody walked off holding four ACES. Or somebody walked off because of them.", "I looked at the other hand. It's four aces as well."]],
 	"phone": ["A telephone, on a post", ["It's a telephone. In a FLOWERBED. It's not plugged into anything. ...I said hello anyway.", "I picked it up again. I just think somebody SHOULD."]],
 	"boots": ["A pile of leaves", ["There's two boots sticking out of it. ...They're empty. I checked. I said \"excuse me\" first.", "The boots have moved. No. I moved them. That was ME."]],
 	"trampoline": ["A trampoline", ["\"NO JUMPING.\" On a TRAMPOLINE. It's a test. I don't know what of.", "I put one foot on it. It said \"boing\". I've never felt so SEEN."]],
@@ -38,7 +38,7 @@ const LIST := {
 	"rocks": ["Painted rocks", ["Somebody's painted their whole family on rocks. \"MOM.\" \"DAD.\" \"KEVIN.\" \"OTHER KEVIN.\"", "There's a very small one, at the back. It's got a question mark on it. Congratulations to them."]],
 	"tie": ["A scarecrow, in a tie", ["It's a scarecrow, with a briefcase. The crows have got an APPOINTMENT.", "I looked in the briefcase. It's a sandwich. He's had a BITE of it."]],
 	"rocket": ["A rocket", ["\"MARS, OR SCHOOL.\" It's cardboard. It's got better seats than anything NASA'S got.", "There's a list taped inside. \"SANDWITCH. MAP. BLANKET. TELL MOM.\" Whoever it is, they've thought of everything."]],
-	"hose": ["A garden hose", ["Somebody's put EYES on it. On a hose. I went round it. I went round it quite WIDE.", "It's a hose. I KNOW it's a hose. It knows I know."]],
+	"hose": ["A garden hose", ["Somebody's put EYES on it. On a hose. I went around it. I went around it very WIDE.", "It's a hose. I KNOW it's a hose. It knows I know."]],
 }
 
 

@@ -13,8 +13,8 @@ const NAMES := {"Birdie": "8ab8e8"}
 const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "c8ccd4", "hair_style": "bun", "top": "3a5a8a", "pat": 16, "legs": "4a4a50", "apron": "b87838", "tall": 0.92}}
 const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things. I've got to see the drawers."], "c": "8ab8e8"}}
 const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I haven't got any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
-const FACTS := ["A screw's just a ramp that's been wrapped round a nail. They don't put that on the BOX.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",
-	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us OFF.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are eleven hundred drawers in here. One of them's got a sandwich in it. She won't say WHICH."]]
+const FACTS := ["A screw's just a ramp that's been wrapped around a nail. They don't put that on the BOX.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",
+	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us OFF.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are twelve hundred drawers in here. One of them's got a sandwich in it. She won't say WHICH."]]
 const HELLO := [["Birdie", "Mind the rake. What's broken?"], ["Norb", "Nothing's BROKEN. I'm browsing."], ["Birdie", "In a hardware store? Something's broken, hon. You just haven't been told."], ["Norb", "Are you Grommet?"], ["Birdie", "I'm the daughter. I've been the daughter for sixty eight years."],
 	["Birdie", "I know every drawer in that wall. I can't see one of them. My glasses are in a drawer."], ["Norb", "Which drawer?"], ["Birdie", "Well, if I could read the LABELS."]]
 const TALK := [
@@ -46,15 +46,15 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_pegs": await Shops.buy(s, "pegs")
 		"sh_paint":
 			if Shops.num("hw_next") > int(G.seconds) and Shops.num("hw_next") < int(G.seconds) + 91:
-				g.bark(["One at a time. I'm not an ANIMAL.", "I've just had one. I'm letting the pile think it's SAFE."].pick_random())
+				g.bark(Fresh.of(["One at a time. I'm not an ANIMAL.", "I've just had one. I'm letting the pile think it's SAFE."]))
 				return true
 			Shops.box()["hw_next"] = int(G.seconds) + 90
 			var n := Shops.add("hw_sticks")
 			Sound.play("item")
 			g.bark(STICKS[0] if n == 1 else "Twenty. That's a FENCE." if n == 20 else STICKS[1 + n % 5] % n)
 			G.save()
-		"sh_keys": g.bark(["Blank keys. They don't open anything YET. They've got their whole lives ahead of them.", "Every one of these could be to MY house. Nobody's worried about it but me."].pick_random())
-		"lr_pegs": g.bark(["I put a hand on the hammer. It's a drawing of a hammer. It's still the best one I've OWNED.", "Everything's where it should be. There's nothing here. It's PERFECTLY organized.", "Dad looked at it for a long time. He said, \"Good layout.\""].pick_random())
+		"sh_keys": g.bark(Fresh.of(["Blank keys. They don't open anything YET. They've got their whole lives ahead of them.", "Every one of these could be to MY house. Nobody's worried about it but me."]))
+		"lr_pegs": g.bark(Fresh.of(["I put a hand on the hammer. It's a drawing of a hammer. It's still the best one I've OWNED.", "Everything's where it should be. There's nothing here. It's PERFECTLY organized.", "Dad looked at it for a long time. He said, \"Good layout.\""]))
 		_: return false
 	return true
 
@@ -85,11 +85,11 @@ class Drawers extends ShJob:
 	## What it's like: metal, round, a hole in it, a thread, sharp, a bit that moves, long.
 	const PARTS := [["Washer", "1110000"], ["Rubber ring", "0110000"], ["Bolt", "1001001"], ["Nail", "1000101"], ["Screw", "1001101"], ["Nut", "1011000"], ["Eye bolt", "1011001"], ["Cup hook", "1001100"],
 		["Spring", "1001011"], ["Hinge", "1010010"], ["Key", "1010001"], ["Cork", "0100000"], ["Peg", "0000001"], ["Wheel", "1100010"], ["Thumbtack", "1100100"], ["Clothespin", "0000011"]]
-	const YES := [["It's metal. It was cold, and then it was in my shoe.", "It's a metal one. The magnet liked it."], ["It's round. If you drop it, that's your afternoon gone.", "Round. Like a very small plate."], ["It's got a hole in it. It's MEANT to have.", "You can see through it. There's a hole."], ["It's got a swirly bit, going round and round.", "It twists. Like a tiny staircase."],
-		["It's sharp. Ask my thumb.", "I put it in my pocket. I won't do THAT again."], ["A bit of it moves.", "It moves. Not by itself. I'd have said."], ["It's longer than it is wide.", "It's long. For what it is."]]
+	const YES := [["It's metal. It was cold, and then it was in my shoe.", "It's a metal one. The magnet liked it."], ["It's round. If you drop it, that's your afternoon gone.", "Round. Like a very small plate."], ["It's got a hole in it. It's MEANT to have.", "You can see through it. There's a hole."], ["It's got a swirly part, going around and around.", "It twists. Like a tiny staircase."],
+		["It's sharp. Ask my thumb.", "I put it in my pocket. I won't do THAT again."], ["Part of it moves.", "It moves. Not by itself. I'd have said."], ["It's longer than it is wide.", "It's long. For what it is."]]
 	const NOT := [["It's not metal. The magnet didn't want to know.", "It isn't metal. I bit it."], ["It's not round. I'd have LED with round.", "It didn't roll. I waited."], ["There's no hole in it. There's one where it USED to be.", "No holes. It's solid all through."], ["It's smooth. No swirls on it.", "There's nothing twisty about it. It's very plain."],
 		["It's not sharp. My kid had it in his ear.", "It isn't pointy. I'd let a baby look at it."], ["Nothing on it moves. It just sits there.", "It doesn't DO anything. It's all one piece."], ["It's not long. It's sort of squat.", "It isn't long. It'd fit under a cup."]]
-	const PEOPLE := ["A man with a wet sleeve", "A woman holding half a gate", "A man who's \"handy\"", "Somebody's aunt", "A boy with a note", "A man with a door", "A woman in one roller skate", "Two men, one ladder", "A very calm woman with smoke on her", "A man who's done this before", "A priest", "A woman with a drawer, but no dresser"]
+	const PEOPLE := ["A man with a wet sleeve", "A woman holding half a gate", "A man who's \"handy\"", "Somebody's aunt", "A boy with a note", "A man with a door", "A woman in one roller skate", "Two men, one bucket", "A very calm woman with smoke on her", "A man who's done this before", "A priest", "A woman with a drawer, but no dresser"]
 	const WRONG := ["\"That's nothing LIKE it.\" It was the %s.", "He holds it up. He puts it down. It was the %s.", "\"I've got one of those. It's not that.\" It was the %s.", "\"Well, I'll TRY it.\" It won't work. It was the %s."]
 	var it := 0
 	var clues: Array = [] # [what it's about, the words]

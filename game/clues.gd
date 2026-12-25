@@ -9,7 +9,7 @@ const GOT := {
 	"pie": [1, "The diner's never locked. ANYBODY could walk in.", "Crumbs by the fridge, and a tiny star. It's off a UNIFORM.", "A napkin and a fork, in a pencil cup. Cherry on a BADGE."],
 	"tenders": [2, "They left an empty bag, and a Gulp 'n' Go receipt.", "One customer bought every bag. With a WHEELBARROW.", "Hundreds of empty bags, behind the diner. Nobody's THAT hungry."],
 	"fedora": [2, "A fedora on the statue. Gnome paint on the brim.", "A packing slip: \"QUANTITY: THIRTY FOUR.\"", "\"DELIVER TO: ALL RESIDENTS.\" From Circuit Barn."],
-	"pump": [1, "There's a hose. It goes round the back.", "I breathed some in, and my voice went UP."],
+	"pump": [1, "There's a hose. It goes around the back.", "I breathed some in, and my voice went UP."],
 	"mayor": [1, "There was a bird on him. He didn't flinch.", "He won't turn around. There's a PRICE STICKER on his shoe.", "In 1996 he stepped out for lunch. He never came back."],
 	"book": [0, "Out for six years. Thirty one borrowers. It's never been BACK.", "A page in the copier: \"HIDE. BE QUIET. LEAP OUT.\""],
 	"numbers": [1, "A woman's voice. \"Eggs. Milk.\" And a clink, like a gnome.", "Her code book says \"EGGS. MILK. PRUNES.\""],
@@ -35,7 +35,7 @@ const GOT := {
 	"lane89": [2, "1989. Mom's gone for a weekend. I'm under a table.", "A slipper, and a card: \"FIVE TODAY!\"", "By Monday I'd put a coat hanger on the roof. I forgot what FOR."],
 	"diploma": [1, "\"NOT PICTURED.\" Twice. It's like I wasn't even THERE.", "In the boiler room, where I hid, there was already a CHAIR."],
 	"record": [1, "My drawer's empty. \"SEE PRINCIPAL.\"", "It isn't crimes. It's every QUESTION I asked. He'd checked some."],
-	"carton": [0, "\"MISSING.\" There's a gray square, where a picture should be.", "The yearbook committee ran it. The YEARBOOK.", "Gus never had my face. And the notice goes round the back."],
+	"carton": [0, "\"MISSING.\" There's a gray square, where a picture should be.", "The yearbook committee ran it. The YEARBOOK.", "Gus never had my face. And the notice goes around the back."],
 	"vote": [0, "No speeches. No promises. He just stood there, and people LIKED him."],
 	"golden": [1, "Five golden tenders. Five people get to look inside.", "I've been in. They made me sign something at the DOOR."],
 	"smallhat": [1, "She washed it. You don't WASH a hat.", "A whole town of right socks, behind the washer. They leave the LIGHTS on."],
@@ -151,8 +151,16 @@ const AGAIN := {
 
 
 ## Whether he's off on the mission that this stop turned into. He hasn't found anything out till he's back.
-static func _still_on(s: Dictionary) -> bool:
+static func still_on(s: Dictionary) -> bool:
 	return s.has("story") and Game.me != null and str(Game.me.story.now.get("id", "")).get_slice("_", 0) == str(s.story).get_slice("_", 0)
+
+
+## The case he's off on a mission for, if it's one of those.
+static func away() -> String:
+	for c: Dictionary in Cases.LIST:
+		var n := int(G.cases.get(c.id, 0)) - 1
+		if n >= 0 and n < c.get("stops", []).size() and still_on(c.stops[n]): return c.id
+	return ""
 
 
 ## What one stop told him, or nothing.
@@ -166,10 +174,11 @@ static func line(id: String, n: int) -> String:
 
 ## Everything he's got so far, in the order he got it.
 static func got(id: String) -> Array:
+	if Sides.mine(id): return Sides.got(id)
 	var c := Cases.find(id)
 	var out: Array = []
 	for i in Cases.clues(id).x:
-		if not _still_on(c.stops[i]) and line(id, i) != "": out.append(line(id, i))
+		if line(id, i) != "": out.append(line(id, i))
 	return out
 
 

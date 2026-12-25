@@ -179,7 +179,7 @@ const OWN_HATS := [
 	["hivisfedora", "The Safety Fedora", "You can see it from space. I ASKED.", "under:"],
 	["tenderfedora", "The Breaded Fedora", "Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons.", "lake:"],
 	["pizzafedora", "The Corrugated Fedora", "Handmade, from one extra large pepperoni. It's still a bit warm.", "basement:"],
-	["mothership", "The Mothership", "The lights go round. Mine is the only head with a landing PAD.", "ship:"],
+	["mothership", "The Mothership", "The lights go around. Mine is the only head with a landing PAD.", "ship:"],
 	["woolfedora", "The Knitted Fedora", "Mom made it. She says it's a hat, hon, not a \"statement\".", "pudding:"],
 	["goofedora", "The Goo Fedora", "It's alive. It LIKES me.", "home:"],
 	["moonfedora", "The Crater Fedora", "One small brim for man.", "moon:"],
@@ -336,6 +336,10 @@ static func where(p: Place, h: Array) -> String:
 	var good: Array = all.filter(func(k: String) -> bool: return p.things[k].kind in HATTY)
 	if good.is_empty(): good = all
 	if good.is_empty(): return ""
+	if h[0] not in G.owned: # not in the sheriff's cell, or anywhere else that's kept shut
+		var out := func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
+		if good.any(out): good = good.filter(out)
+		if all.any(out): all = all.filter(out)
 	good.sort()
 	all.sort()
 	var n := absi(NewTown.drawer(h[0]))

@@ -66,7 +66,7 @@ const VOICE := {
 	"Kiran": {"m": ["Hey, man. I'm not mad. I'm, like, next door to mad."], "d": ["Whoa. Okay. That's not how it went."], "g": ["Aw, man. That's a weight off. That's, like, a whole microwave off."], "b": ["Dude. That was a LOT to say to a person. If it's wrong."], "t": 1},
 	"Wanda": {"m": ["Sit down, sugar. I'm going to say something about somebody."], "d": ["Is that what I did? Is it, now?"], "g": ["Well, bless your heart, hat and all. That's a pie on the house. In spirit."], "b": ["Sugar. I've poured coffee on people for less."], "t": 1},
 	"Dot": {"m": ["You want to know who I'm not talking to?"], "d": ["Prove it, hon."], "g": ["Huh. All right, then. I'll have to find something else to be mad at."], "b": ["You've got some nerve. I'd charge you for it, but it's not on the list."], "t": 0},
-	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You sorted it OUT? My Norbert? I'm ringing your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
+	"Mom": {"m": ["I don't like to say anything, sweetie. So sit down, this'll take a while."], "d": ["Oh, I'd never. Well. I'd never on PURPOSE."], "g": ["You sorted it OUT? My Norbert? I'm calling your aunt."], "b": ["We don't say things like that about people, hon. Not until we're sure. Then we say them quietly."], "t": 1},
 }
 const WAYS := ["Say it straight.", "Say it gently.", "Get the diagram out."]
 const TOLD := [ # what he says, each way
@@ -106,7 +106,7 @@ const WENT := [
 ]
 const ODD := ["Eleven past nine. A light in the sky. It was looking for its keys.", "A beige car went by. Then it went by again, backwards, saying \"beep\" out loud.", "The goose had a meeting. With the OTHER goose.", "Everybody on the street put their trash out at once. I didn't care for it.", "The statue was facing the other way. Only for an hour.", "A man came to read the meter. He read it a story."]
 
-const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.", "Most feuds start over a dish. The Romans had one. It was an EMPIRE.", "Nobody's ever returned the right umbrella. There's only one. It goes ROUND.", "A nod's a wave with the brakes on.",
+const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.", "Most feuds start over a dish. The Romans had one. It was an EMPIRE.", "Nobody's ever returned the right umbrella. There's only one. It goes AROUND.", "A nod's a wave with the brakes on.",
 	["@Mrs. Hendershot", "A telescope's only rude if it's POINTING."], ["@Dot", "The nickel costs more to make than a nickel, Dot. We're all being robbed by a COIN."], ["@Kiran", "A microwave's a radio that got HUNGRY."], ["@Mom", "Casserole's French for \"saucepan\". You've been serving us the PAN."]]
 
 static var _shown: Array = [] # who's been moved, for this place

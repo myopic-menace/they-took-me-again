@@ -138,7 +138,7 @@ static func page(id: String) -> Dictionary:
 			return {"url": "www.tendergarden.web/mine", "bg": "fff0d0", "b": b}
 		"gnomes":
 			return {"url": "www.gnomespotters.web/ohio", "bg": "d8e8d8", "b": [
-				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's DISCIPLINE.\n\nFacing: up. Always up. One of them turned round in March. We don't discuss March."],
+				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's DISCIPLINE.\n\nFacing: up. Always up. One of them turned around in March. We don't discuss March."],
 				["h", "Frequently Whispered Questions", "2a5a2a"], ["p", "Q: Do they move?\nA: Not while you're reading this.\n\nQ: Can I buy one?\nA: You can pay for one."]]}
 		"debunk":
 			return {"url": "www.debunkd.web/brad", "bg": "d8ecf8", "b": [
@@ -193,7 +193,7 @@ const BUDDIES := [
 	["quill", "LateFees", "6a3a3a", "Away: shh"], ["lurk", "User41207", "5a5a6a", "..."],
 ]
 const TALKS := [
-	["mom", 0, "", ["NORBERT", "IT'S MOM", "I'M UPSTAIRS"], [["I know where you are, Mother", "WELL I DON'T KNOW WHERE YOU ARE. YOU'VE GOT A LITTLE GREEN LIGHT ON"], ["This is a secure channel", "THEN I'LL WHISPER. norbert"], ["new phone who dis", "WHO DIS WHAT. NORBERT. HAVE YOU EATEN DIS"]], ["DO YOU WANT PEAS"], [["No", "I'VE DONE PEAS"], ["Peas are a tracking device", "THEY'RE FROZEN HON. THEY CAN'T GO ANYWHERE"]]],
+	["mom", 0, "", ["NORBERT", "IT'S MOM", "I'M UPSTAIRS"], [["I know where you are, Mother", "WELL I DON'T KNOW WHERE YOU ARE. YOU'VE GOT A LITTLE GREEN LIGHT ON"], ["This is a secure channel", "THEN I'LL WHISPER. norbert"], ["new phone who dis", "WHO DIS WHAT. NORBERT. HAVE YOU EATEN DIS"]], ["DO YOU WANT PEAS"], [["No", "I'VE DONE PEAS"], ["Are they touching the meatloaf", "THEY'RE HOLDING HANDS NORBERT. COME AND EAT"]]],
 	["mom", 2, "", ["ARE YOU HOME", "YOUR BED'S MADE. IT'S FRIGHTENED ME"], [["I was abducted", "WELL TAKE A JACKET"], ["I slept elsewhere", "NORBERT!! WHO IS SHE"]], ["CAROL SAYS HI", "CAROL WANTS TO KNOW IF YOU'RE STILL \"DOING THE SKY\""], [["Tell Carol nothing", "TOO LATE. SHE'S BRINGING A LEMON CAKE"], ["The sky's doing ME, Mother", "I'LL TELL HER YOU'RE WELL"]]],
 	["mom", 4, "bingo", ["QUICK QUESTION. NO REASON", "WHAT SIZE IS YOUR HEAD"], [["Why?", "NO REASON"], ["Seven and three eighths", "THANK YOU HON. FORGET I ASKED. IT'S FOR A MELON"]], ["ALSO DO YOU LIKE CLOWNS"], [["Nobody likes clowns", "I'LL CALL HIM NOW"], ["WHY, Mother?", "NO REASON"]]],
 	["mom", 7, "", ["LOOK AT US CHATTING", "I'M IN THE NEXT ROOM"], [["You could just come in", "I COULD. BUT I LIKE THE LITTLE NOISE IT MAKES"], ["Do you miss it? Up there?", "ONLY THE BOWLING. THE BALLS COME BACK BY THEMSELVES"]]],
@@ -214,7 +214,7 @@ const TALKS := [
 	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that for eleven years"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
 	["mom", 3, "", ["I'VE PUT A NOTE ON THE STAIRS", "IT SAYS LOOK AT THE COMPUTER"], [["I'm AT the computer", "THEN YOU CAN TAKE THE NOTE DOWN"], ["What did the computer say?", "IT SAYS DINNER"]]],
 	["quill", 7, "", ["You left something in a book. It was a tender."], [["That's my BOOKMARK", "It's on page 212. I've left it in. I didn't want to lose your place."], ["Is it still good?", "I'm a librarian, Norbert. I don't give reviews."]]],
-	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's stood right here norb"]]],
+	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
 	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
 	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
 ]

@@ -26,15 +26,19 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	seed(4)
 	var hour := 22.0 if "--night" in OS.get_cmdline_user_args() else 11.5
-	for id: String in Shops.all():
+	for id: String in Shops.all().keys() + ["corn"]:
 		for what: String in ["front", "inside", "job", "job2"]:
 			if not only.is_empty() and id not in only and "%s:%s" % [id, what] not in only: continue
+			if what != "front" and (id == "corn" or id in Shops.SHUT or what != "inside" and Shops.all()[id].job() == null and id + what != "grjob"): continue
 			G.hour = hour
-			await g.go("sh_row", "sh_" + id + ("" if what == "front" else "_in"), 200.0, true)
+			await g.go("sh_row", id if id == "corn" else "sh_" + id + ("" if what == "front" else "_in"), 200.0, true)
 			g.set_hour(hour, true)
 			Shops.people(g.place)
+			if id == "gr" and what == "job": # the other end of it
+				g.norb.position += Vector3(8, 0, -1.6)
+				for i in 30: await get_tree().process_frame
 			var m: ShJob = null
-			if what.begins_with("job"):
+			if what.begins_with("job") and id != "gr":
 				m = Shops.all()[id].job()
 				m.o["out"] = {"pay": 4, "good": 1, "done": 1}
 				g.play(m)
@@ -47,7 +51,9 @@ func _ready() -> void:
 						if id == "do": m.heard = 99.0
 						m.choose()
 					if id == "do" or "--ribbon" in OS.get_cmdline_user_args(): m.other()
-				else: m.choose()
+				elif id == "pt":
+					while not m.still(): m.step(0.05)
+				elif id != "th": m.choose()
 				for i in 6: await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s-%s.png" % [out, id, what])
