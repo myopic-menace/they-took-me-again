@@ -190,12 +190,14 @@ func studio() -> void:
 	check(page() is Game.TitlePage and page().can_process(), "and it's the title")
 
 
-## The form at the start: he can't leave owing points.
+## The form he gets at the reception desk: he can't leave owing points.
 func _form() -> void:
+	g._form()
+	await frames(4)
 	await press(JOY_BUTTON_B)
 	await frames(80)
-	check(page() is Game.TitlePage, "B leaves the form, and it's the title again")
-	await press(JOY_BUTTON_A)
+	check(not page() is Traits.Form and G.traits.is_empty(), "B leaves the form blank")
+	g._form()
 	await frames(4)
 	var f: Traits.Form = page()
 	await press(JOY_BUTTON_A)
@@ -220,11 +222,11 @@ func _form() -> void:
 
 func menus() -> void:
 	await press(JOY_BUTTON_A)
-	await _form()
-	await frames(80)
+	await frames(110)
 	check(g.playing and g.story.now.id == "wake", "new game starts")
 	await read_on()
 	check(g.busy == 0 and g.ui.goal_label.text == "Check the forum", "first goal is given after the talking")
+	await _form()
 	check(Controls.called("use", 1) == "A" and Controls.key("use") == Caps.letter("use", 1), "hints name the controller's buttons")
 	var from := g.norb.position
 	stick(Vector2(0.7, 0.7))
@@ -1854,14 +1856,12 @@ func several() -> void:
 	check(Settings.level == 2, "how hard it is belongs to the save")
 	Settings.level = 1
 	Saves.keep(g)
-	g._whose.call_deferred(1)
+	g._whose.call_deferred()
 	await frames(6)
 	check(page() is Saves.NameIt, "a second new game asks whose it is")
 	await press(JOY_BUTTON_B)
 	await frames(4)
-	page().queue_free()
-	await frames(4)
-	check(Saves.called("story", 1) == "BA", "and takes no for an answer")
+	check(not page() is Saves.NameIt and Saves.called("story", 1) == "BA", "and takes no for an answer")
 	Saves.drop("decaf", 1)
 	Saves.drop("story", 1)
 

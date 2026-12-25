@@ -100,6 +100,7 @@ static func basement(p: Place) -> void:
 	p.put("clothes", 6.6, 6.2, 80, {"n": 2}, u("clothes", "Clothes", "The floor drobe. It's alphabetical. Coat, other coat, robe.", {"free": true}))
 	p.put("clothes", 3.0, 9.1, 30, {"n": 1})
 	p.put("treadmill", 6.8, 9.2, 90, {}, u("treadmill", "Treadmill", "Lifetime total: 0.4 miles. I was moving it to the other wall."))
+	p.put("suitcase", 1.55, 4.35, 80, {}, u("gobag", "The Bag", "The Bag. For when they come and get me. Toothbrush, spare trilby, thank you card. I've changed the toothbrush.", {"free": true, "reach": 1.3}))
 	p.put("stairs_up", 9.3, 4.9, 0, {}, u("up", "Upstairs", "", {"reach": 1.75}))
 	p.put("bulb", 5.0, 5.0, 0, {}, {"free": true})
 	p.put("boxes", 9.1, 9.2, 0, {"t": "COMICS\nDO NOT\nBREATHE"}, u("comics", "Comics", "First issues, all of them. Second issues are for people who need closure."))
