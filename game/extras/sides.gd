@@ -11,6 +11,7 @@ extends RefCounted
 ##   door(s, lot) -> bool      optional: he knocked at a house that doesn't open, while this one's on, or once it's over. True if it answered. It can await
 ##   first(s, id) -> bool      optional: he used something, or talked to somebody ("@Name"), of anybody's. True if this one's dealt with it
 ##   sketch(atlas)             optional: what he's drawn on his map of town (Atlas.spot says where)
+##   a line in START below    optional: where it begins, so that somebody can send him there when he's wandering a long way from home. And one in WORD
 ##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
 ##
@@ -199,6 +200,81 @@ static func people(p: Place) -> void:
 			return
 
 
+## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn.
+const START := {"sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119]}
+const OUT := 95.0 # metres from his own front door that count as a long way
+const NEAR := 100.0 # and how far off it can begin from where he's standing
+const SIGHT := 22.0 # any closer, and he'd see it turn up
+const EAR := 13.0
+const AGAIN := 110.0 # seconds between one of them calling out and the next
+const ALL_RIGHT := ["I'll look INTO it.", "Nobody ever tells the SHERIFF.", "I was going that way ANYHOW.", "They came to ME with it. That's called a reputation.", "Noted. I've written down the TIME.", "I'll need to see that for MYSELF."]
+const HEDGE := ["That came over a HEDGE. \"%s\"", "Somebody's on the phone, by an open window. \"%s\"", "Two people, behind a fence. \"%s\" They've stopped. They've heard my SHOES."] # there's nobody about, so he listens in
+static var _look := 0.0
+static var _out := 0
+static var _answer := 0
+
+
+## Out in the far streets, somebody always has something for him: whoever's near calls over about whatever's going on around there, and if nothing is, it starts now.
+static func tick(g: Game, dt: float) -> void:
+	_look -= dt
+	if _look > 0.0: return
+	_look = 1.0
+	var p := g.place
+	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty(): return
+	if _answer > 0:
+		_answer -= 1
+		if _answer == 0: g.bark(Fresh.of(ALL_RIGHT))
+	_out = _out + 1 if g.norb.position.distance_to(p.things.down.at) > OUT else 0
+	if _out > 6 and call_over(g, _out > 25) != "": _answer = 5
+
+
+## Which one it was about, if anybody did.
+static func call_over(g: Game, alone := false) -> String:
+	var p := g.place
+	if G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not g.story.cases_open() or g.story.now.has("tick") or G.seconds < float(box().get("called", -9999.0)) + AGAIN: return ""
+	var id := around(p, g.norb.position)
+	if id == "": return ""
+	var who: Person = null
+	for n: String in p.folk:
+		var f: Person = p.folk[n]
+		if f == g.norb or not f.visible or f.pose == "asleep" or f.talking > 0.0 or START_FOLK.has(n) or f.position.distance_to(g.norb.position) > (EAR if who == null else who.position.distance_to(g.norb.position)): continue
+		if p.clear(f.position, g.norb.position): who = f
+	if who == null and not alone: return ""
+	if at(id) == NONE:
+		put(id, WAITING)
+		box()["next"] = maxf(float(box().get("next", 0.0)), G.seconds + REST)
+		if has(file(id), "people"): file(id).call("people", p)
+	if not box().has("word"): box()["word"] = {}
+	box().word[id] = G.seconds
+	box()["called"] = G.seconds
+	Sound.play("clue")
+	if who:
+		who.face_to(g.norb.position)
+		g.bark(WORD[id], who)
+	else: g.bark(Fresh.of(HEDGE) % WORD[id])
+	return id
+
+
+const START_FOLK := {"Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1} # they've each got their own to talk about
+
+
+## The nearest one that's out there and that nobody's told him about. Or else the nearest that could be, if he hasn't got his hands full.
+static func around(p: Place, me: Vector3) -> String:
+	var got := ""
+	var best := NEAR
+	var full := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1 or waiting().filter(func(k: String) -> bool: return waited(k) < STALE).size() > 4
+	for how: int in [WAITING, NONE]:
+		if how == NONE and (got != "" or full): break
+		for id: String in START:
+			var f := file(id)
+			var d := Vector2(START[id][0] - me.x, START[id][1] - me.z).length()
+			if d > best or at(id) != how or how == NONE and d < SIGHT or box().get("word", {}).has(id) or f == null or not f.can(p): continue
+			got = id
+			best = d
+	return got
+
+
 ## Who gets to answer, in turn: what he's following, then whoever wants just the one door, then whoever has a word at every door in town.
 static func at_doors() -> Array:
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) >= ON and has(f, "door"))
@@ -328,6 +404,23 @@ static func robot(g: Game) -> void:
 			if not Life.PASSING.has(who): bad.call("%s never goes by" % who)
 			put(id, DONE)
 			if echo(who) == "" or echo(who) == ECHO[id][who]: bad.call("%s doesn't say it once" % who)
+	G.extra.erase("sides")
+	for id: String in START: # it begins where it says, and somebody a street away can send him there
+		var f := file(id)
+		if f == null or not f.can(g.place): continue
+		G.extra.erase("sides")
+		put(id, WAITING)
+		if has(f, "people"): f.call("people", g.place)
+		var spot := Vector2(START[id][0], START[id][1])
+		var is_it := func(k: String, v: Vector3) -> bool: return has(f, "wants") and f.call("wants", k) and Vector2(v.x, v.z).distance_to(spot) < 6.0
+		if not g.place.things.keys().any(func(k: String) -> bool: return is_it.call(k, g.place.things[k].at)): bad.call("%s doesn't begin where START says" % id)
+	G.extra.erase("sides")
+	G.extra.get_or_add("pace", {})["new"] = false
+	g.norb.position = g.place.nearest_free(Vector3(190, 0, -18))
+	var by := g.place.person("Lady With A Leash", g.norb.position.x + 2.0, g.norb.position.z, 0)
+	if call_over(g) != "sd_echo" or at("sd_echo") != WAITING: bad.call("nobody calls over, up in the hills")
+	if call_over(g) != "": bad.call("they won't leave him alone")
+	if by == null: bad.call("there wasn't anybody there")
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
 
