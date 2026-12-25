@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.62.0"
+const VERSION := "0.63.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -1550,7 +1550,7 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	run = run and G.fizz > 0.05 and Wind.can(self)
+	run = run and (G.fizz > 0.05 or G.hero != "Norb") and Wind.can(self)
 	if Bike.on:
 		Bike.ride(self, dt, run)
 		return
@@ -1598,6 +1598,7 @@ func _move(dt: float) -> void:
 		_idle = 0.0
 		if run and norb.speed > 2.8:
 			_puffing = true
+		if run and norb.speed > 2.8 and G.hero == "Norb": # nobody else runs on his soda
 			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * Moods.running() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
@@ -1745,6 +1746,11 @@ func use(id: String) -> void:
 
 func _moods(dt: float) -> void:
 	_mood_t -= dt
+	if G.hero != "Norb": # how he's doing keeps till he's back
+		if _mood_t <= 0.0:
+			_mood_t = 0.5
+			ui.show_moods([])
+		return
 	if norb.pose in ["sit", "type"]:
 		Traits.learn("sit", dt * 0.4, busy == 0) # he learns it all the same, but not out loud in the middle of a scene
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())

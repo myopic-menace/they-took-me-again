@@ -799,7 +799,7 @@ static func homeworld(p: Place) -> void:
 	for i in 6:
 		p.put("case", 8.6 + (i % 3) * 4.6, 10.8 + (i / 3) * 4.6, 0, {"of": cases[i][0], "t": cases[i][1]}, u("case%d" % i, "Exhibit", words[i]))
 	p.put("car", 21.4, 11.2, 0, {"c": "8a5a4a"}, u("museumcar", "Exhibit: The Human", "\"THE HUMAN. Four wheels, hard shell. Smaller soft parasites are often found inside.\""))
-	p.put("picture", 12.0, 8.08, 0, {"w": 1.4, "h": 1.0, "c": "9ab0a0"}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
+	p.put("picture", 12.0, 8.08, 0, {"w": 1.7, "h": 1.42, "c": "9ab0a0", "barb": true}, u("museumpic", "Portrait", "\"Barb the Unafraid, first Friend of Vleem, 1989.\" She's in curlers. That... that's my MOTHER.", {"reach": 1.5}))
 	for q: Vector2 in [Vector2(10, 13), Vector2(15, 13), Vector2(20.5, 15)]:
 		p.put("tube", q.x, q.y, 0, {"lc": "ffe8d0", "e": 1.3}, {"free": true})
 	# Zib's mother's house

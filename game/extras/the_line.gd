@@ -16,14 +16,14 @@ const CASES := [
 				"talk": [["Norb", "You're second, Marlene. You've got to be able to SEE it."], ["Marlene", "I can see Tyler."], ["Norb", "What have you HEARD?"], ["Marlene", "I heard it's a dollar off."], ["Norb", "Off WHAT?"], ["Marlene", "It's a dollar, Norbert. You don't ask it questions."],
 					["Monty", "It's a premiere, sir. They've rolled out a carpet. It's a brown one."], ["Otis", "I was here first. Then I was here third. I was playing myself."], ["Norb", "And why's Tyler got PIGEONS? He's got one on each foot. They're EATING something."], ["Marlene", "I assumed he was popular."]]},
 			{"at": "ln_sign", "place": "pudding", "hint": "There's a sign, right at the front. They're all looking at it. Has anybody READ it?", "got": "\"PLEASE WAIT.\" The bottom half's torn off. It's in front of a square of DIRT. Somebody's raked it.",
-				"talk": [["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind took it."], ["Norb", "And that's not a carpet. That's DIRT. It's got string around it. Somebody's raked it, and they've watered it. Who WATERS dirt?"]]}],
+				"talk": [["Norb", "The whole square's under snow. Except HERE. Somebody's brushed it off. Who DUSTS the ground?", "snow"], ["Norb", "\"PLEASE WAIT.\" That's it. That's all it says. They've been told to wait, so they're WAITING."], ["Norb", "It's torn. All along the bottom. There was more of it, and the wind took it."], ["Norb", "And that's not a carpet. That's DIRT. It's got string around it. Somebody's raked it, and they've watered it. Who WATERS dirt?"]]}],
 		"at": "@Tyler, in line", "place": "pudding", "hint": "A sign with no bottom. Wet dirt, with string around it. And pigeons, eating off the feet of the man in FRONT. Tell Tyler what he's been waiting for.", "talk": [["Norb", "How long have you BEEN here, Tyler?"], ["Tyler", "Since eight. I walked across that. It was kind of squishy. I stopped to look at my feet, and there was a lady behind me."], ["Norb", "And you didn't ask her WHY?"], ["Tyler", "She looked really sure."]],
 		"q": ["They're picking a CREW. It's for the ship", "It doesn't have a front. It's a CIRCLE", "It's SEED. You're watching grass GROW"], "right": 2,
 		"wrong": ["I can't go to space, man. I've got work at four.", "But I'm the front. I've been kind of proud of it.", ""],
-		"after": [["Tyler", "...It's for grass?"], ["Norb", "It's for SEED! You walked through it! It's all over your SHOES! Then you stood next to a sign!"], ["Tyler", "Huh. I thought the birds just liked me."], ["Norb", "Everybody! EVERYBODY! It's GRASS! Five hours! You've been standing in line to watch grass GROW!"],
+		"after": [["Tyler", "...It's for grass?"], ["Tyler", "In the snow?", "snow"], ["Norb", "It's a HARDY kind!", "snow"], ["Norb", "It's for SEED! You walked through it! It's all over your SHOES! Then you stood next to a sign!"], ["Tyler", "Huh. I thought the birds just liked me."], ["Norb", "Everybody! EVERYBODY! It's GRASS! Five hours! You've been standing in line to watch grass GROW!"],
 			["Otis", "..."], ["Monty", "..."], ["Marlene", "Is it up?"], ["Norb", "That's not the POINT, Marlene!"], ["Lyle", "But IS it?"], ["Norb", "..."], ["Norb", "...There's ONE."], ["Marlene", "Then I'm second."]],
 		"encore": {"mini": "turns:torn", "then": [["Norb", "\"THERE IS NO NEED TO FORM A LINE.\" It SAYS so! It's in WRITING!"], ["Tyler", "Wow. That would've been really useful."], ["Lyle", "Are you staying, friend? There's a pigeon behind you."], ["Norb", "..."], ["Norb", "I was here before the PIGEON."]]},
-		"truth": "Five people stood in the sun all day, and watched some grass grow. They had no information, no leader and no plan. I was SIXTH.",
+		"truth": "Five people stood outside all day, and watched some grass grow. They had no information, no leader and no plan. I was SIXTH.",
 		"end": "It came up a week later. I had it all to myself, in my socks, for four minutes. It was very good grass. Then Marlene said, \"Next.\"",
 		"post": ["LAWN OPENS TO LARGE CROWD", "\"Worth the wait,\" says man with pigeons", "A new lawn in the town square drew a line of six people before it had any grass on it. It is five feet wide. The Parks Department has four more to plant, and has asked everybody to please stay home."]},
 ]
@@ -70,13 +70,13 @@ static func use(s: Story, id: String) -> bool:
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind == "ln_grass": # what there is of it
 		m.size = Vector3(1.9, 0.2, 1.5)
-		m.box(Vector3(0, 0.03, 0), Vector3(1.8, 0.06, 1.4), Color("5a4030"))
-		for i in 7: m.box(Vector3(-0.78 + i * 0.26, 0.066, 0), Vector3(0.05, 0.012, 1.3), Color("46301f"))
+		m.box(Vector3(0, 0.03, 0), Vector3(1.8, 0.06, 1.4), Color("5a4030"), 0, 0.02) # snow doesn't settle on what glows a little
+		for i in 7: m.box(Vector3(-0.78 + i * 0.26, 0.066, 0), Vector3(0.05, 0.012, 1.3), Color("46301f"), 0, 0.02)
 		for x: float in [-0.92, 0.92]:
 			for z: float in [-0.72, 0.72]: m.bar(Vector3(x, 0, z), Vector3(x, 0.34, z), 0.045, Color("b08a5a"))
-			m.bar(Vector3(x, 0.28, -0.72), Vector3(x, 0.28, 0.72), 0.018, Color("f0ead8"))
-		for z: float in [-0.72, 0.72]: m.bar(Vector3(-0.92, 0.28, z), Vector3(0.92, 0.28, z), 0.018, Color("f0ead8"))
-		m.bar(Vector3(0.3, 0.06, 0.2), Vector3(0.33, 0.2, 0.2), 0.02, Color("5ac04a")) # there's ONE
+			m.bar(Vector3(x, 0.28, -0.72), Vector3(x, 0.28, 0.72), 0.018, Color("d8483a"), 0, 0.02)
+		for z: float in [-0.72, 0.72]: m.bar(Vector3(-0.92, 0.28, z), Vector3(0.92, 0.28, z), 0.018, Color("d8483a"), 0, 0.02)
+		m.bar(Vector3(0.3, 0.06, 0.2), Vector3(0.33, 0.2, 0.2), 0.02, Color("5ac04a"), 0, 0.02) # there's ONE
 		return true
 	if kind != "ln_sign": return false
 	m.size = Vector3(0.7, 1.3, 0.2)
