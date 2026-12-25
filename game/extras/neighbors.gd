@@ -62,7 +62,7 @@ const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to
 	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."],
 	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the time."],
 	"crossed": ["Crossed Wires", "A spoon, a sleeve, and a man called Don. Nobody in this town ASKS. I'm the only one who ASKS.", "Find out about the spoons, the man who waves, and Don."],
-	"kept": ["Good Keeping", "A jar, a gray coat and a closet. Somebody's been looking after this whole town. Nobody SAID.", "Find out who's in the jar, who's in the third row, and who's at the tone."]}
+	"kept": ["Good Keeping", "A jar, a gray coat and a card. Somebody's been looking after this whole town. NOBODY confessed.", "Find out who's in the jar, who's in the third row, and who knows what you did."]}
 
 
 static func box() -> Dictionary:
@@ -247,7 +247,7 @@ static func robot(g: Game) -> void:
 		print("TALE ", id)
 	await g.go("basement", "room")
 	await g.go("pudding", "square")
-	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don", "nb_jars", "nb_ends", "nb_tone"]:
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don", "nb_jars", "nb_ends", "nb_card", "nb_tone"]:
 		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
 	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
 	if not Medals.earned("around"): push_error("ROBOT FAILED: no medal for the three that go in a circle")

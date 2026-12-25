@@ -54,27 +54,26 @@ const TALES := {
 				[["Mr. Merriweather", "Ms. Quill sat with him. All forty slides. He's gone to tell the Pastor. She's back up to twenty minutes."]],
 				[["Mr. Merriweather", "Egg, sir. No crusts. I've set two aside for you. You had the look of a man who'd ask."]]]],
 	]},
-	"tone": {"title": "At The Tone", "slow": [5, 6], "after": "after", "end": "At the tone, it's past my bedtime. She SAID so.", "parts": [
-		["Kiran", [["Kiran", "Hey, do you ever call the Time Lady?"], ["Norb", "It's a RECORDING, Kiran."], ["Kiran", "I know, man. I called her last night, and I sneezed."], ["Norb", "And?"], ["Kiran", "She said, \"Bless you. At the tone, the time will be ten after two.\""], ["Norb", "..."], ["Kiran", "It's a really good recording."]]],
-		["Dot", [["Dot", "The Time Lady? I call her Sundays. You don't have to say anything. It's restful."], ["Norb", "And what does SHE say?"], ["Dot", "The time. And then last week it was, \"You sound tired, hon.\""], ["Norb", "You hadn't SAID anything!"], ["Dot", "That's what I thought. I thought, wow. They've really worked on that thing. Ask Ansel, at the clock store. He writes to it."]]],
-		["Ansel", [["Ansel", "Sorry, sorry. The Time Lady? She was four seconds slow, in the spring. I wrote to the phone company."], ["Norb", "And what did they DO?"], ["Ansel", "The next day she said, \"At the tone, the time will be noon. And tell Ansel I had a sandwich in my mouth.\""], ["Norb", "And you STILL think it's a machine?"], ["Ansel", "I thought, that's a very honest machine. Most of mine won't admit to it."], ["Norb", "Where do they KEEP her?"], ["Ansel", "The police station, son. In the closet, with the mops. I offered to go over and oil it."]],
-			["\"It can HEAR us.\"", "\"It's a PARROT.\"", "\"It's LEARNING.\""], [
-				[["Ansel", "Oh, dear. Then I'm sorry about the letter. I used the word \"lazy\"."]],
-				[["Ansel", "I had a parrot. He'd have been late. He used to say, \"Sorry, sorry, I'm here.\""]],
-				[["Ansel", "Good for her. I've got a cuckoo that's been out twice."]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "The time machine? The county put it in back in '88."], ["Norb", "The WHAT?"], ["Sheriff Buckley", "It tells the time, son. It's in the closet, down the hall. I don't go in there. The first week, it made a terrible noise, and then it stopped, and Bernice said to leave it be."], ["Norb", "Who's BERNICE?"], ["Sheriff Buckley", "My dispatcher. Thirty years. She's never taken a day. Come to think of it, I couldn't tell you where she sits."], ["Norb", "..."], ["Norb", "Dale. Does the machine ever take a BREAK?"], ["Sheriff Buckley", "Around noon. It says, \"At the tone, I'll be back.\""]]],
-		["Kiran", [["Kiran", "You want to call her? Go ahead, man. It's my break."], [null, "ring"], ["The Time Lady", "At the tone, the time will be..."], ["Norb", "BERNICE."], ["The Time Lady", "..."], ["The Time Lady", "Beep."], ["Norb", "I know it's YOU. You're in with the MOPS."], ["The Time Lady", "Who is this?"], ["Norb", "It's NORB. I'm a..."], ["The Time Lady", "Maple Street. Hat. Muttering."], ["Norb", "...Yes."],
-			["The Time Lady", "The machine broke the first week, hon. I said I'd fill in till the man came."], ["Norb", "And when's he COMING?"], ["The Time Lady", "He came in 1990. He listened to me for a minute. He said, \"Sounds fine to me.\" So I went back in."]],
-			["\"I won't tell a SOUL.\"", "\"You should get a RAISE.\"", "\"How do you do the BEEP?\""], [
-				[["The Time Lady", "At the tone, I'll be very grateful. Beep."], ["Kiran", "What time is it?"], ["Norb", "...She says bless you."]],
-				[["The Time Lady", "The machine got one, hon. It's got a better pension than I do."], ["Kiran", "What time is it?"], ["Norb", "...It's later than I THOUGHT."]],
-				[["The Time Lady", "Beep."], ["Norb", "That's REALLY good."], ["The Time Lady", "It's all in the lips."], ["Kiran", "What time is it?"], ["Norb", "...I forgot to LISTEN."]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "The county's sending a man, son. He's going to take out the time machine. They say everybody's got a phone that does it now."], ["Norb", "He CAN'T! It isn't a... She's not..."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "You called her, then."], ["Norb", "You KNOW?"], ["Sheriff Buckley", "Thirty years, son. The machine's never had a cold on a week when Bernice didn't."], ["Norb", "You call her every MORNING! She's twelve feet AWAY!"], ["Sheriff Buckley", "She told me once I sounded tired. She'd never say that across a desk."]],
-			["\"Tell him it's EVIDENCE.\"", "\"Tell HER you know.\"", "\"Let him call the number.\""], [
-				[["Sheriff Buckley", "Evidence of what?"], ["Norb", "Of what TIME it was."], ["Sheriff Buckley", "...I'd let that in."]],
-				[["Sheriff Buckley", "And then she'd have to come out of the closet and sit at a desk like anybody. No, son. She's got a chair in there. I put it in during her lunch, so she wouldn't see."]],
-				[["Sheriff Buckley", "What good would that do?"], ["Norb", "It's what worked in 1990."]]]],
-		["Kiran", [["Kiran", "Dude. The county guy came for the Time Lady. He called her up first, to check it was the right machine."], ["Norb", "And?"], ["Kiran", "He was on there for forty minutes. The Sheriff brought him a chair."], ["Norb", "What did he SAY?"], ["Kiran", "He hung up, and he wiped his glasses, and he said it sounds fine to him."], ["Kiran", "And he asked if it's busy on Sundays."]]],
+	"cards": {"title": "I Know What You Did", "slow": [6], "after": "after", "end": "The coffee's free again at the Gulp 'n' Go. Dot says it's a MISTAKE.", "parts": [
+		["Sheriff Buckley", [["Sheriff Buckley", "Somebody's sending letters, son. No name. It was on my desk. \"I KNOW WHAT YOU DID.\""], ["Norb", "What DID you do?"], ["Sheriff Buckley", "I've been up two nights with it. I've made a list. It's mostly parking."], ["Norb", "Is that ALL it says?"], ["Sheriff Buckley", "No. There's a second line."], ["Sheriff Buckley", "\"THANK YOU.\""], ["Norb", "..."], ["Norb", "That's the most frightening thing I've ever READ."]]],
+		["Dot", [["Dot", "Yeah, I got one. I figure it's about the coffee."], ["Norb", "WHAT about the coffee?"], ["Dot", "I don't charge the night nurses. I never told anybody that. So now I charge them."], ["Norb", "You STOPPED?"], ["Dot", "Somebody knew."]]],
+		["Kiran", [["Kiran", "\"I KNOW WHAT YOU DID. THANK YOU.\" I couldn't think of anything, man. I figured they had the wrong guy."], ["Norb", "So what did you DO?"], ["Kiran", "I've been doing stuff. In case. I walked nine dogs. I shoveled four driveways."], ["Norb", "There's no SNOW, Kiran."], ["Kiran", "I know. It was really hard."]]],
+		["Brad", [["Brad", "Bro. I got the letter. I'm freaking out."], ["Norb", "What did you DO?"], ["Brad", "Nothing! I never do anything! That's, like, my whole deal! So what do they KNOW?"]],
+			["\"It's BLACKMAIL.\"", "\"It's a WARNING.\"", "\"What did you do on SATURDAY?\""], [
+				[["Brad", "They're not asking for any money, though."], ["Norb", "That's the EXPENSIVE kind."]],
+				[["Brad", "About what?"], ["Norb", "They're THANKING you. For something you haven't done YET."], ["Brad", "...I'm going to stay in the car."]],
+				[["Brad", "Nothing. I pushed some lady's car. For, like, a mile. Then I walked back."], ["Brad", "...Huh."]]]],
+		["Mom", [["Mom", "Mine's on the refrigerator, hon. Under the pineapple."], ["Norb", "Aren't you WORRIED? They KNOW what you DID!"], ["Mom", "Well, I'd hope so, sweetie. I've been doing it for thirty four years."], ["Norb", "..."], ["Norb", "There's no STAMP on this."], ["Mom", "No. There wouldn't be."], ["Norb", "Who can send a letter without a STAMP?"], ["Mom", "Somebody at the post office, I'd think. Take her a muffin."]]],
+		["Odessa", [["Odessa", "Next."], ["Norb", "It's YOU. \"I KNOW WHAT YOU DID.\""], ["Odessa", "Baby, I'm the post office. I know what everybody did."], ["Odessa", "I know who pays whose gas bill, and doesn't put a name on it. I know who mails a birthday card to a man with no family, and signs it \"The Boys\"."], ["Norb", "So you wrote them all a THREAT?"], ["Odessa", "I wrote them a thank you. It's a small card. I had to keep it short."]],
+			["\"The Sheriff's made a LIST.\"", "\"Put the THANK YOU first.\"", "\"I never got ONE.\""], [
+				[["Odessa", "I've seen it. He mailed it to himself. It's all parking, and he left out the lady with the stairs."], ["Norb", "What lady?"], ["Odessa", "That's what I'm saying."]],
+				[["Odessa", "\"Thank you. I know what you did.\""], ["Norb", "..."], ["Odessa", "..."], ["Odessa", "Baby, that's worse."]],
+				[["Odessa", "You got two. You sent them both back. You wrote \"NICE TRY\" on them."], ["Norb", "That does sound like ME."], ["Odessa", "I'll send it again. Open it this time."]]]],
+		["Mom", [["Mom", "There's a letter for you, hon. You've written \"NOT ME\" on it, but it's got your name on."], ["Norb", "..."], [null, "rustle"], ["Norb", "\"I KNOW WHAT YOU DID. THANK YOU.\""], ["Norb", "What did I DO?"], ["Mom", "You've been all over town, sweetie, asking everybody how they are."], ["Norb", "That was an INTERROGATION."], ["Mom", "I know. They loved it."]],
+			["\"I'm writing BACK.\"", "\"Put it on the REFRIGERATOR.\"", "\"Who's 'The BOYS'?\""], [
+				[["Mom", "That's nice. What'll you put?"], ["Norb", "\"I KNOW WHAT YOU DID, TOO.\""], ["Mom", "She'll keep that, hon."]],
+				[["Mom", "There's a space. I left one, next to mine."]],
+				[["Mom", "I couldn't say, sweetie."], ["Norb", "You're holding a PEN."], ["Mom", "It's his birthday Friday."]]]],
 	]},
 }
 
@@ -93,7 +92,7 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 		var b: Vector3 = p.spots["et_ba"]
 		add.call("nb_jars", "nb_jars", b.x + 2.1, b.z - 0.7, {}, "A crate of jars", ["\"TAKE ONE HOME. HE EATS FRIDAYS.\" I've got one, thanks. I've had one since I was FIFTEEN.", "They all went up a bit when I leaned in. They KNOW me.", "One of them's got a junior deputy badge on it. He's only VISITING."])
 	if over.call("third"): add.call("nb_ends", "sign", 63.9, 65.2, {"t": "HOW IT ENDED\n(FOR HUGH)", "w": 1.6, "h": 0.8, "y": 0.6, "px": 0.2, "c": "4a5a6a"}, "A board, for Hugh", ["\"HUGH: THE STAMP WINS. MS. Q.\" \"HUGH: AND THEN WE ALL SAID AMEN. P.F.\"", "\"HUGH: IT WAS SWAMP GAS, BRO.\" Somebody's crossed that out. It was ME.", "\"DEAR ALL. PLEASE DON'T TELL ME ABOUT THURSDAY. I'M GOING TO STAY FOR IT. HUGH.\""])
-	if over.call("tone"): add.call("nb_tone", "sign", 52.8, 36.2, {"t": "NEED THE TIME?\nCALL HER.\nSHE'S UP.", "w": 1.5, "h": 0.9, "y": 0.5, "px": 0.19, "c": "3a5a7a"}, "A sign about the time", ["\"NEED THE TIME? CALL HER. SHE'S UP.\" It's in the Sheriff's handwriting. He's underlined \"HER\".", "I called. She said, \"At the tone, you'll be standing in front of my SIGN.\""])
+	if over.call("cards"): add.call("nb_card", "sign", 36.4, 62.6, {"t": "COFFEE:\nFREE FOR\nNO REASON", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "8a4a3a"}, "Dot's sign", ["\"COFFEE: FREE FOR NO REASON.\" She's crossed out the reason. I can still READ it. It says \"NURSES\".", "I had one. I said \"thank you\". She said, \"What have you HEARD?\""])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
