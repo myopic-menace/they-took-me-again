@@ -12,8 +12,8 @@ const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"numbers", "smallhat", "sniper", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "midnight", "swapmeet", "airport",
 	"room6", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "squeeze", "hatgnome", "hangup",
-	"forecast", "knows", "notreal", "brim", "tenderwar", "contest", "hoa", "crow", "shapes",
-	"butter", "geese", "guess", "ohio", "spook", "wheel",
+	"forecast", "notreal", "brim", "knows", "tenderwar", "contest", "hoa", "crow", "shapes",
+	"butter", "geese", "guess", "ohio", "wheel", "spook",
 	"el3", "human", "diploma", "lane89", "vote", "record", "goose", "carton", "postcard", "lost", "todd", "smallstep", "rustle", "socks"]
 ## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.
 const ROOM := [3, 3, 5, 6, 7, 7, 7, 10]
