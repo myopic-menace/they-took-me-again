@@ -3,7 +3,7 @@ class_name Sitters
 ## Somebody new: put a line in NEW and the painting in art/face-FILE.webp. tests/hands.tscn fails for anybody who has neither.
 
 ## Whoever is in NEW and hasn't been painted yet still has the drawn face. When they're all in, this goes to 0 and stays there.
-const WAITING := 381
+const WAITING := 331
 
 ## The same person at another time, in other clothes or on the phone.
 const SAME := {
@@ -17,7 +17,7 @@ const SAME := {
 
 ## Who's only heard. Whoever isn't here, and isn't anybody, is a speaker.
 const HEARD := {
-	"The Radio": "radio", "The Jukebox": "speaker", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
+	"The Radio": "radio", "The Jukebox": "speaker", "The Spoon": "radio", "Come Down": "radio", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
 	"Norbs": "crowd", "Another voice": "dark", "A voice from above": "dark", "Somebody": "dark", "Somebody else": "dark",
 	"A Voice Under The Table": "dark", "Voice behind the curtain": "dark", "Somebody At The Door": "dark", "A human": "dark", "Winston": "dark"}
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]

@@ -989,10 +989,31 @@ func paintings() -> void:
 	for h: Array in Loot.HATS: # there was a fedora under all of them, once
 		var worn := Cast.NORB.merged({"hat": h[0]}, true)
 		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
+	_worn()
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
 		check(Art.CASES.get(c.id, c.get("sticker", "")) in Art.STICKERS, "a sticker for " + c.id)
+
+
+## Every hat, hairdo and beard in the game can be seen. A bucket hat nobody had made left eight people bareheaded.
+func _worn() -> void:
+	var src := FileAccess.get_file_as_string("res://person.gd")
+	var all: Dictionary = Cast.LOOKS.duplicate()
+	var more: Dictionary = Extras.table("LOOKS")
+	for who: String in more:
+		if more[who] is Dictionary and more[who].has("skin"): all[who] = more[who]
+	for who: String in all:
+		var l: Dictionary = all[who]
+		if l.get("hat", "") != "":
+			var m := Kit.Mesher.new()
+			var p := Person.new()
+			p.look = l
+			p._hat(m, l.hat, 0.27)
+			check(not m.v.is_empty(), "%s has a hat you can see: %s" % [who, l.hat])
+			p.free()
+		for k: String in ["hair_style", "beard"]:
+			if l.get(k, "") is String and not l.get(k, "") in ["", "none", "bald"]: check(src.contains('"%s":' % l[k]), "%s has a %s you can see: %s" % [who, k, l[k]])
 
 
 func pausing() -> void:
