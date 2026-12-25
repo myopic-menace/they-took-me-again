@@ -318,7 +318,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -1211,7 +1211,7 @@ func _process(dt: float) -> void:
 			Game.leave()
 			return
 	stuck += dt
-	if stuck > 90.0:
+	if stuck > 160.0: # it's a long walk from one end of town to the other
 		var where := g.norb.position if g.norb else Vector3.ZERO
 		fail("stuck. busy %d, in %s at %s, goal %s, route %s, near '%s', open cases %s" % [g.busy, G.place, where, g.story.goal_id(), g.place.path(g.norb.position, g.place.things[g.story.goal_id()].at) if g.place.things.has(g.story.goal_id()) else [], g.near, Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0)])
 		return
@@ -1291,7 +1291,7 @@ func _process(dt: float) -> void:
 		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
-		if (id == "lecture" and to == g.story.goal_id()) or g.story.now.get("hold", "") == to:
+		if (id == "lecture" and to == g.story.goal_id() and to == "@Brad") or g.story.now.get("hold", "") == to:
 			if not Input.is_action_pressed("g_lecture"):
 				Input.action_press("g_lecture")
 			return

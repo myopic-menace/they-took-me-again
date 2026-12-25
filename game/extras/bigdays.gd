@@ -335,7 +335,7 @@ func _line(flag: String, l: Array) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "bd_muster", "aside": true, "no_cases": true, "place": REALM, "spot": "gate", "turn": 180.0, "hour": 10.0, "title": ["UPPER FIELD, SATURDAY. YEAR ELEVEN OF THE WAR.", "The Realm"], "goal": "Sign in", "sub": "There's a lady with a clipboard and a cone. She's got the look of a REGISTRAR.", "goals": [["bd_card", "Sign in", "There's a lady with a clipboard and a cone. She's got the look of a REGISTRAR.", "@Lady Maureen"]] + JOB, "need": ["bd_card", "bd_l1", "bd_l2", "bd_l3"], "at": func() -> String: return _after([["bd_card", "", "", "@Lady Maureen"]] + JOB),
+	{"id": "bd_muster", "aside": true, "no_cases": true, "place": REALM, "spot": "gate", "turn": 180.0, "hour": 10.0, "title": ["UPPER FIELD, SATURDAY. YEAR ELEVEN OF THE WAR.", "The Realm"], "goal": "Sign in", "sub": "There's a lady with a clipboard and a cone.", "goals": [["bd_card", "Sign in", "There's a lady with a clipboard and a cone.", "@Lady Maureen"]] + JOB, "need": ["bd_card", "bd_l1", "bd_l2", "bd_l3"], "at": func() -> String: return _after([["bd_card", "", "", "@Lady Maureen"]] + JOB),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
 			await talk([["Kiran", "So that's the castle. Don't lean on it."], ["Norb", "It's MAGNIFICENT."], ["Kiran", "It's pallets."]]),

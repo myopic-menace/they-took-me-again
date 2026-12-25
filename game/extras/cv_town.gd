@@ -37,7 +37,7 @@ const GROUND := {"hall": ["city_hall", 5], "hosp": ["hospital", 11], "court": ["
 	"water": ["water", 8], "power": ["power", 9], "elem": ["elementary", 13], "high": ["high", 9]}
 const NAMES := {"Roberta": "e8b878", "Nurse Ginny": "8ad8d0", "Virgil": "e8907a", "Lucille": "a8d878", "Morty": "a8b8e8", "Alma": "e8a8d0"}
 const LOOKS := {
-	"Roberta": {"skin": "7a5038", "hair": "4a4448", "hair_style": "bun", "top": "8a5a3a", "pat": 4, "legs": "3a3634", "glasses": "c8a040", "tie": "e8dcc0", "tall": 0.95},
+	"Roberta": {"skin": "7a5038", "hair": "4a4448", "hair_style": "bun", "top": "8a5a3a", "pat": 4, "legs": "3a3634", "glasses": "c8a040", "tie": "e8dcc0", "tall": 0.95, "belly": 0.4},
 	"Nurse Ginny": {"skin": "e0ac90", "hair": "b86a3a", "hair_style": "bun", "dress": "5a9a9a", "badge": true, "tall": 0.97},
 	"Virgil": {"skin": "c89070", "hair": "c8c4bc", "hair_style": "ring", "beard": "tache", "top": "8a3a34", "legs": "2a2c38", "tie": "2a2c38", "belly": 0.6, "hat": "cap", "hat_c": "8a3a34", "tall": 1.0},
 	"Lucille": {"skin": "8a5c40", "hair": "2a2224", "hair_style": "pony", "top": "4a8a6a", "print": "ffe08a", "legs": "3a4a6a", "shoes": "f0f0f0", "tall": 0.96},
@@ -120,7 +120,7 @@ const FORMS := [
 	["A form asking for more forms", [["Roberta", "Number %d."], ["Norb", "I've run out of forms. This is a form for that."], ["Roberta", "Now, where did you get THIS one?"], ["Norb", "I'd kept it BACK."], ["Roberta", "Hon, I've worked with people for thirty years who couldn't think of that."]]],
 	["A thank you letter", [["Roberta", "Number %d. What's this one?"], ["Norb", "It isn't a form. It's just a letter. It says you've been very fast."], ["Roberta", "..."], ["Roberta", "I've got to file that. I don't know where that GOES."], ["Norb", "What do you usually do with them?"], ["Roberta", "I've never had one."], ["Roberta", "I'm putting it on the wall, hon."]]]]
 const WAIT := 45.0 # seconds till his number's up
-const NEWS := {"civic": {"when": ["card", 8], "in": "pudding", "thing": "cv_hall_out", "say": ["City Hall", "It's got a dome and a waiting room. You can take a NUMBER. I've got some things I'd like to RAISE."], "c": "e8b878"}}
+const NEWS := {"civic": {"when": ["card", 8], "in": "pudding", "thing": "cv_hall_out", "say": ["City Hall", "It's got a dome and a waiting room. You can take a NUMBER."], "c": "e8b878"}}
 const FACTS := ["Every city hall's got a clock on it, so that you know how long you've been WAITING.", "There's more water in a water tower than in a cloud. That's why the tower's on LEGS. A cloud's only got to hold a bit.", "Firemen used to have horses. When there was a fire, the horses knew the way. They KNEW. Before anybody TOLD them.",
 	"They took the word \"terminal\" and they put it on a BUILDING, and they told people to go and WAIT in it.", ["@Roberta", "She's got nine stamps. One of them just says \"HM\"."], ["@Virgil", "He's punched a hole in every ticket for ten years. Nobody's asked where the HOLES go."], ["@Nurse Ginny", "Nurses walk five miles a day. Indoors. They never get anywhere. It's the same as ME."],
 	["@Lucille", "A community center's just a basement with a SIGN."], ["@Morty", "There are more ways to shuffle a deck of cards than there are atoms in the world. And he's STILL got the same hand."]]
@@ -200,6 +200,7 @@ static func _inside(p: Place, id: String, x: int, z: int) -> void:
 			p.put("plant", x + 10.7, z + 9.4)
 		"hosp":
 			p.put("bar", x + 8.0, z + 7.0, 0, {"w": 3.4, "c": "5a9a9a"})
+			p.put("stool", x + 10.4, z + 6.4, 0, {}, {"id": "wv_desk", "name": "The stool behind the desk", "reach": 1.3})
 			p.put("cv_dark", x + 12.4, z + 5.06, 0, {"t": "WARDS", "c": "5a9a9a"}, u("cv_hosp_dark", {"free": true}))
 			p.put("notice", x + 5.08, z + 8.0, 90, {"t": "E\nF P\nT O Z", "px": 0.24, "w": 0.8, "h": 1.0}, u("cv_hosp_eyes", {"free": true}))
 			p.put("waitbench", x + 13.6, z + 9.0, 270)
@@ -221,7 +222,7 @@ static func _inside(p: Place, id: String, x: int, z: int) -> void:
 			p.put("cork", x + 2.6, z + 3.06, 0, {}, u("cv_rec_board", {"free": true}))
 			p.put("cv_dark", x + 9.8, z + 3.06, 0, {"t": "GYM"}, u("cv_rec_gym", {"free": true}))
 			p.put("desk", x + 7.0, z + 4.6, 0)
-			p.put("rowboat", x + 3.4, z + 6.0, 90, {}, u("cv_rec_kayak"))
+			p.put("rowboat", x + 3.4, z + 6.0, 90, {}, {"id": "wv_kayak", "name": "A kayak, for beginners", "reach": 2.2})
 			p.put("chair", x + 9.8, z + 8.6, 270)
 			p.put("chair", x + 9.8, z + 7.4, 270)
 			p.put("drinker", x + 5.6, z + 3.4, 0)
@@ -314,6 +315,7 @@ static func _grounds(p: Place, id: String, x: int, z: int, yard := Rect2i()) -> 
 			p.ground(x, z + 12, w, d - 12, walk, 13)
 			p.ground(x + 23, z, w - 23, d, Color("4a4a4e"), 7)
 			for k: float in [25.0, 29.6]: p.put("bus", x + k, z + 9.0, 0, {}, u("cv_bus_spares") if k > 26 else {})
+			p.put("cv_spot", x + 25.0, z + 13.4, 0, {}, {"id": "wv_bus", "name": "The spare bus with its door open", "reach": 1.6, "free": true})
 			for k: float in [26.0, 32.4]: _post(p, x + k, z + 5.8, 0.4)
 			p.put("bench", x + 20.0, z + 12.7, 0)
 			p.put("newsbox", x + 6.0, z + 12.6)

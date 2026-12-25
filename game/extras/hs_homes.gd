@@ -56,7 +56,7 @@ const LOOKS := {
 	"Moe": {"skin": "c89068", "hair": "2e221c", "hair_style": "short", "top": "4a8a5a", "pat": 16, "legs": "5a5a64", "shorts": true, "shoes": "3a3a40", "tall": 0.46},
 	"Nora": {"skin": "e8c0a0", "hair": "c8c0b4", "hair_style": "short", "top": "5a6a5a", "legs": "5a5248", "shoes": "3a3a34", "glasses": "3a3a3a", "tall": 0.93},
 	"Luis": {"skin": "b87a54", "hair": "241c1a", "hair_style": "short", "beard": "tache", "top": "ece8dc", "apron": "8a2a2e", "legs": "2a2a30", "tall": 0.99, "belly": 0.4},
-	"Thelma": {"skin": "8a5a40", "hair": "b8b4b0", "hair_style": "bun", "dress": "7a5a8a", "pat": 15, "shoes": "4a3a4a", "glasses": "c8a040", "tall": 0.92},
+	"Thelma": {"skin": "8a5a40", "hair": "b8b4b0", "hair_style": "bun", "dress": "7a5a8a", "pat": 15, "shoes": "4a3a4a", "glasses": "c8a040", "tall": 0.92, "belly": 0.4},
 	"Miss Delphine": {"skin": "f0d0b8", "hair": "e4e0dc", "hair_style": "bun", "dress": "2e4a4e", "shoes": "2a2a2e", "tall": 0.96},
 	"Burt": {"skin": "e8b498", "hair": "d0ccc4", "hair_style": "none", "top": "c8683a", "legs": "6a5a48", "shorts": true, "shoes": "8a6a4a", "belly": 0.5, "tall": 0.98},
 	"Enid": {"skin": "ecc4a8", "hair": "a88a68", "hair_style": "bun", "top": "7a3a4a", "pat": 15, "legs": "4a4a5a", "shoes": "8a4a5a", "glasses": "7a3a4a", "tall": 0.93},
@@ -64,7 +64,7 @@ const LOOKS := {
 	"Ivy": {"skin": "a86e4c", "hair": "3a2a20", "hair_style": "long", "top": "6a8a4a", "straps": "8a6a42", "legs": "8a6a42", "shoes": "4a5a3a", "tall": 0.97},
 	"Wendell": {"skin": "e4bc9c", "hair": "9a5a34", "hair_style": "short", "top": "6a86a8", "legs": "3a4660", "hat": "cap", "hat_c": "3a4660", "tall": 1.0},
 	"Candace": {"skin": "ecc0a0", "hair": "d8a848", "hair_style": "long", "top": "c8384a", "legs": "2e2e38", "shoes": "2e2e38", "badge": true, "tall": 0.98},
-	"Mr. Foley": {"skin": "7a4e38", "hair": "5a5654", "hair_style": "short", "beard": "full", "top": "8a5a3a", "pat": 15, "legs": "3e4a5a", "tall": 1.01, "belly": 0.35},
+	"Mr. Foley": {"skin": "7a4e38", "hair_style": "short", "beard": "full", "top": "8a5a3a", "pat": 15, "legs": "3e4a5a", "tall": 1.01, "belly": 0.35, "hair": "b4b0a8"},
 	"Arnie": {"skin": "e8bc9a", "hair": "b8682e", "hair_style": "short", "top": "c8a03a", "legs": "5a4a3e", "tall": 1.05},
 }
 const NAMES := {"Hollis": "a8c4d4", "Augie": "ff9a78", "Posy": "ffd460", "Moe": "9ae0a4", "Nora": "b8c8b0", "Luis": "f0b0a0", "Thelma": "d0b0e8", "Miss Delphine": "a0d0d4",
@@ -253,6 +253,7 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("hs_"): return false
+	if await WvKind.leave(s, id): return true
 	var more := HsAgain.inside(s.g.place.things.get(id, {}), id)
 	if more != "":
 		s.g.bark(more)

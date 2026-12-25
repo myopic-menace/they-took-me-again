@@ -67,7 +67,7 @@ static func people(p: Place) -> void:
 	p._mark_paths()
 
 
-const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready. The world's got no CHOICE."], "c": "ffb070"}}
+const NEWS := {"stand": {"in": "pudding", "thing": "st_stand", "say": ["The Snack Stand", "It's at the end of the driveway. The world's ready."], "c": "ffb070"}}
 
 
 static func verb(id: String) -> String:
@@ -119,7 +119,7 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 		Sound.play("win")
 		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "+%d Good Boy Point%s" % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
-	var kept := mini(30, money / 5) # what's left once he's paid for the ingredients
+	var kept := mini(2 if g.skipped else 30, money / 5) # what's left once he's paid for the ingredients
 	Purse.earn(g, kept, "From the snack stand, after costs.")
 	g.bark(Fresh.of(["$%d. In COINS. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very SOFT."]))
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")

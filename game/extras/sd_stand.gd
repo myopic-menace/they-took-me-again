@@ -290,7 +290,7 @@ class Moving extends Mini:
 	func _draw() -> void:
 		frame("NOBODY'S WAITING", "Left, up, right, down: keep them walking. Two standing still is a bus stop")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("86ac68"))
+		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Sides.ground(Color("86ac68")))
 		draw_rect(Rect2(a + Vector2(24, 150), Vector2(832, 176)), Color("b8b4a8"))
 		for i in 7: draw_line(a + Vector2(24 + i * 138, 150), a + Vector2(24 + i * 138, 326), Color(0, 0, 0, 0.09), 3)
 		var c := a + Vector2(440, 236) # the table, from above, and somebody behind it

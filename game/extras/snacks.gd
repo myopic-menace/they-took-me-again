@@ -228,7 +228,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 	var first := not sub("made").has(id)
 	sub("made")[id] = int(sub("made").get(id, 0)) + 1
 	Sound.play("win" if first else "good")
-	if first: g.ui.toast("New recipe: " + q[1], "%d of %d in the book." % [made(), RECIPES.size()], Color("ffb070"))
+	if first: g.ui.toast("New recipe: " + q[1], "%d of %d" % [made(), RECIPES.size()], Color("ffb070"))
 	var rest := float(box().get("rest", 0.0)) - G.seconds
 	g.lock()
 	await g.say("Norb", "%s. %s." % [q[1], ["It's got lumps", "It's a bit off", "It's perfect"][clampi(int(score * 3.0), 0, 2)]])
@@ -588,7 +588,7 @@ class Mix extends Mini:
 		var at := b.position + Vector2(26, 36)
 		text(at, "Recipes: %d of %d" % [Snacks.made(), Snacks.RECIPES.size()], 22, Color("8a2f2a"), Kit.bold)
 		if page < 0:
-			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "Every page is a clue. I wrote them in my SLEEP.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
+			draw_multiline_string(Kit.hand, at + Vector2(0, 44), "I wrote these in my SLEEP.\n\n%s and %s turn the page." % [Controls.key("prev"), Controls.key("next")], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 9, Color("3a342c"))
 			return
 		var q := entry()
 		var known := Snacks.sub("made").has(q[0])
@@ -600,7 +600,7 @@ class Mix extends Mini:
 			draw_multiline_string(Kit.ui, at + Vector2(0, 278), "But: " + Snacks.SIDES[q[7]].to_lower() + ".", HORIZONTAL_ALIGNMENT_LEFT, 192, 18, 3, Color("a8322a"))
 		else:
 			draw_multiline_string(Kit.hand, at + Vector2(0, 100), q[5], HORIZONTAL_ALIGNMENT_LEFT, 192, 21, 8, Color("3a342c"))
-			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "I don't have everything for this one yet.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
+			if not able: draw_multiline_string(Kit.ui, at + Vector2(0, 338), "Something's missing.", HORIZONTAL_ALIGNMENT_LEFT, 192, 16, 2, Color("8a8068"))
 
 	func row_of(c: int, id: String) -> Array:
 		for q: Array in shelf(c):

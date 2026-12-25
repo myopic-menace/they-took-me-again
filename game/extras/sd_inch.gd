@@ -1157,7 +1157,7 @@ static func robot(g: Game) -> void:
 			for i in 90: if g.tied(): await g.get_tree().process_frame
 			tick(g, 0.6)
 			g.norb.rotation.y = atan2(p.things[id].at.x - g.norb.position.x, p.things[id].at.z - g.norb.position.z)
-			g._about_for = 0
+			g._about_was = [] # look at everything again
 			g._reach()
 			if g.near != id: bad.call("the button's for %s, not %s" % [g.near, id])
 	Sides.put(SIDE.id, Sides.WAITING)

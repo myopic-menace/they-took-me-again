@@ -20,3 +20,4 @@ SdBoat.Glass: TINY (14) "300 MAPLE ST."
 SvPaper.Heads: CUT OFF
 SdEcho.Shift: OUT OF ITS BOX
 SdEcho.Late: OUT OF ITS BOX
+SdSample.Hands: ON TOP

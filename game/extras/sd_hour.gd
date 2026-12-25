@@ -45,7 +45,7 @@ static func can(p: Place) -> bool:
 
 static func note() -> Dictionary:
 	if done() == 4: return {"hint": "No test. Out at 10:02. The bell, at 10:10. And a roof. I know who rang it. I'm going to sit down, and put my HAND up.", "at": "sd_ho_desk"}
-	return {"hint": "My desk's on the grass, across from the middle school. If I didn't ring that bell, somebody sitting there knows who DID. (By day. %d of 4.)" % done() if done() > 0 else "I never rang that bell. There's a desk on the grass, across from the middle school, with my name scratched in it. (By day.)", "at": "sd_ho_desk"}
+	return {"hint": "My desk's on the grass, across from the middle school. Somebody sitting there knows who rang that bell. (By day. %d of 4.)" % done() if done() > 0 else "I never rang that bell. There's a desk on the grass, across from the middle school, with my name scratched in it. (By day.)", "at": "sd_ho_desk"}
 
 
 static func got() -> Array:

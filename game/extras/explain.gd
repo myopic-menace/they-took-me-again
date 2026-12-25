@@ -502,7 +502,7 @@ static func go(g: Game, to: Person, dt: float, first: bool) -> void:
 		var many := said().size()
 		if new_ and many % TELL == 0 and many <= total():
 			Traits.learn("explain", 2.0)
-			g.ui.toast("Things explained: %d of %d" % [many, total()], "Nobody asked. That's what makes it a GIFT.", Color("ffd86a"))
+			g.ui.toast("Things explained: %d of %d" % [many, total()], "Nobody asked.", Color("ffd86a"))
 	_wait = 1.5 + line.length() * 0.05
 	g.bark(line)
 

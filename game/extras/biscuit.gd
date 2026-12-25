@@ -355,7 +355,7 @@ class Amble extends Node:
 
 	func _process(dt: float) -> void:
 		var g := Game.me
-		if g == null or g.norb == null or g.place == null or g.place.key != "pudding": return
+		if g == null or g.norb == null or g.place == null or g.place.key != "pudding" or p.has_meta("away"): return # home for the night (turning_in.gd)
 		var far := p.position.distance_to(g.norb.position)
 		var near := far < Biscuit.FAR
 		if p.visible != near:

@@ -196,6 +196,7 @@ static func tick(g: Game, dt: float) -> void:
 	# somewhere quiet, a few seconds after the last thing
 	_quiet = _quiet + 0.25 if ready_(g) and g.norb.speed < 5.0 and g.ui.toasts.get_child_count() == 0 and Trouble.ev.is_empty() else 0.0
 	if _quiet < 6.0: return
+	if k in ["eve", "xmas"] and g.place.key == "pudding" and g.place.inside_house == "" and not _dressed(g.place, k): return # it snows while he's in somewhere, never while he's looking
 	_quiet = 0.0
 	await tell(g, k)
 
@@ -205,7 +206,7 @@ static func tell(g: Game, k: String) -> void:
 	sub("seen")[k] = date().left(4)
 	Sound.play("beep", -6.0)
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
-	if k in ["eve", "xmas"]:
+	if k in ["eve", "xmas"] and not _dressed(g.place, k):
 		var here := g.place
 		var town := here.key == "pudding"
 		g.lock()
@@ -297,7 +298,7 @@ static func people(p: Place) -> void:
 	if g == null: return
 	if p.key == "basement" and G.special == "" and (g.story.at_least("sheriff") or g.robot): hang(p)
 	if p.key != "basement" and p.key not in Weather.PLACES: return
-	var k := today() if told() and G.special == "" and G.hero == "Norb" else ""
+	var k := today() if (told() or _dressed(p, today()) or p.key != "basement" and p.filling and g.story.at_least("pants")) and G.special == "" and G.hero == "Norb" and Dreams.on == "" else ""
 	put_out(p, k if k in ["eve", "xmas"] else "")
 
 
@@ -305,6 +306,11 @@ static func people(p: Place) -> void:
 static func hang(p: Place) -> void:
 	if p.key == "basement" and not p.things.has("rd_cal"):
 		p.put("rd_cal", 6.6, 1.08, 0, {}, Places.u("rd_cal", "The other calendar", "", {"free": true, "reach": 1.35, "s": 0.82, "y": 0.28}))
+
+
+## Whether it's all out here already. It is when he gets somewhere, even if his watch hasn't gone off yet: then nothing has to
+## turn white while he's walking about in it.
+static func _dressed(p: Place, k: String) -> bool: return k != "" and str(p.get_meta("realday", "")) == k
 
 
 static func put_out(p: Place, want: String) -> void:

@@ -242,7 +242,7 @@ func _dale() -> void:
 	await talk([[DALE, "You put it wherever you think, Deputy."], [KID, "I'm not a deputy."], [DALE, "I've only been one since Monday. It's not a big jump."]])
 	Sound.play("item")
 	G.flags["el_cone_got"] = true
-	g.ui.toast("One cone", "It goes on the end of the row, by the turn. The end nearest home.", UI.AMBER)
+	g.ui.toast("One cone", "It goes on the end of the row, nearest home.", UI.AMBER)
 	_town()
 
 

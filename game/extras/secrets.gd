@@ -299,7 +299,7 @@ static func tick(g: Game, _dt: float) -> void:
 		if ready() and G.place == "pudding": start()
 	elif count() == 8 and G.place == "basement" and G.seconds > float(box().get("done_at", 0.0)) + REST and g.busy == 0:
 		start()
-		g.ui.toast("It's gone quiet out there", "They've all got something NEW to hide. The notebook's got a clean page.", Color("c8b0ff"))
+		g.ui.toast("It's gone quiet out there", "They've all got something NEW to hide.", Color("c8b0ff"))
 
 
 # ================================================================ in The Files, and where the arrow goes

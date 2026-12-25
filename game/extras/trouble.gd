@@ -4,7 +4,7 @@ extends RefCounted
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down.
 
-const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
+const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "People get in trouble in this town. I can help, or walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the ROAD.", "Sort out ten bits of trouble in the street."]}
 
 ## A goose has got it: [whose, what, what they shout, what he says, what they say when it's back]
@@ -60,7 +60,7 @@ const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow",
 const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
 const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
-const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just October.",
+const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold SPOT. No, that's just a DRAFT.",
 	"Cold. I've been colder. I've been in the walk-in FREEZER.", "No dog. That's what they'd SAY, though, isn't it.", "Cold. I can feel her not being here.", "I called her. A trash can looked up. Cold.", "Cold as a Tuesday."]
 const WARM := ["Warm. Something SNIFFED.", "Warmer. I can smell BISCUIT.", "There's a pant. Not a pair. One PANT.", "Warm. The air's got a wag in it.", "Warmer. A leaf just got SAT on.", "Warm. That's drool. That's floating DROOL."]
 const HOT := ["HOT. She's right HERE.", "Something licked my ANKLE.", "Hot. HOT. There's a tail. I heard a TAIL.", "BOILING. Something leaned on me.", "Hot! There's a cold nose! That's how you KNOW it's hot!"]

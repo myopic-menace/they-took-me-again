@@ -495,7 +495,7 @@ class Yard:
 				if await Eats.pick(g, ["Norb", "There's seven. They go UP."], ["Try number %d" % (n + 1)], "(Not without a WILL)") < 0: return true
 				Eats.add("ta_heat")
 				Eats.had(g, HEAT[n], "fizz" if n > 3 else "munch")
-				if n == 6: g.ui.toast("Seven", "Juan's written his name on the truck. It's low down. It's next to the exhaust.", Color("8ae0a0"))
+				if n == 6: g.ui.toast("Seven", "Juan's written his name on the truck. It's low down.", Color("8ae0a0"))
 				G.save()
 		return true
 

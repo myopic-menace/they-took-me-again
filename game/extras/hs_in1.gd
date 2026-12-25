@@ -116,7 +116,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("plant", 8.3, 3.4, 0, {}, "plant", "A plant", "")
 			r.put("trophies", 1.2, 0.4, 0, {}, "cups", "Her trophies", "\"HIDE AND SEEK, COUNTY CHAMPION, 1987.\" \"1988.\" \"1989.\" After that they couldn't find her to GIVE her one.")
 			r.put("armchair", 7.4, 5.2, 225, {"c": "8a6a4a"}, "chair", "A chair", "I checked it. It's a chair. She's done a chair BEFORE, apparently.")
-			r.put("poster", 4.2, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up HERSELF.")
+			r.put("poster", 3.3, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up HERSELF.")
 		"table":
 			r.put("bulb", 4, 3.2, 0, {"lc": "ffc070", "e": 1.4})
 			r.put("rug", 4.0, 3.7, 0, {"w": 2.6, "d": 2.2, "c": "7a2e2e"}, "", "", "", {"free": true})
@@ -318,7 +318,7 @@ static func _look_in(s: Story, spot: String) -> void:
 			["Nora", "That was my best one. I've been saving it since 1987. I never had anybody come back eight times to see it."], ["Norb", "..."], ["Norb", "Nobody's ever wanted me to FIND them before."], ["Nora", "Well. You keep looking. That's rare."]])
 		HsHomes.done("hide")
 		G.nerve = minf(1.0, G.nerve + 0.3)
-		g.ui.toast("Found her, eight times", "She says that's a record. She says it was the ONLY record.", UI.AMBER)
+		g.ui.toast("Found her, eight times", "It's a record. It was the ONLY record.", UI.AMBER)
 	else:
 		_spot = ""
 		var more: Array = [["Nora", "Nora. County champion. Nobody's come LOOKING since about 1996."], ["Norb", "You've been hiding since 1996?"], ["Nora", "I took breaks."], ["Nora", "Go on out, and come back in. I'll do you a better one."]] if n == 0 else [["Nora", "Out you go. No peeking."]]
@@ -408,7 +408,7 @@ static func _cookie(s: Story) -> void:
 	if n == 2:
 		HsHomes.done("lava")
 		G.cred += 1
-		g.ui.toast("Officially fireproof", "It's on a napkin. It's SIGNED. One of them signed it with a drawing of a dog.", UI.AMBER)
+		g.ui.toast("Officially fireproof", "It's on a napkin. It's SIGNED.", UI.AMBER)
 	if n < 3: G.nerve = minf(1.0, G.nerve + 0.2)
 	_cushions(g.place)
 
@@ -434,7 +434,7 @@ static func _dine(s: Story) -> void:
 		await Workshop.say(s, [["Luis", "That's the whole menu. You've had all of it. Nobody has ever had all of it."], ["Norb", "What happens now?"], ["Luis", "Now you're a regular. Regulars don't order. They say \"the usual,\" and I get to guess."], ["Norb", "I've never HAD a usual."]])
 		HsHomes.done("table")
 		G.cred += 1
-		g.ui.toast("A regular", "There's a little card on the table now. It says NORB. It's been folded very carefully.", UI.AMBER)
+		g.ui.toast("A regular", "There's a little card on the table now. It says NORB.", UI.AMBER)
 
 
 static func _mitten(s: Story) -> void:
@@ -454,7 +454,7 @@ static func _mitten(s: Story) -> void:
 	G.nerve = 1.0
 	Sound.play("chime")
 	fill("lost", HsHomes.at_home(g.place, "lost"))
-	g.ui.toast("\"NORB'S. HE KNOWS WHERE IT IS.\"", "It's a good label. It's the best thing anybody's written about me.", UI.AMBER)
+	g.ui.toast("\"NORB'S. HE KNOWS WHERE IT IS.\"", "It's the best thing anybody's written about me.", UI.AMBER)
 
 
 static func _tune(s: Story) -> void:
@@ -476,7 +476,7 @@ static func _tune(s: Story) -> void:
 			await Workshop.say(s, [["Miss Delphine", "All eight of them, in tune, on the same day. Sit down. I was saving this."], [null, "cn_pin"], ["Norb", "...What's it called?"], ["Miss Delphine", "I never named it. I wrote it when I was nineteen. You're the second person to hear it."], ["Norb", "Who was the first?"], ["Miss Delphine", "I was, dear."], ["Norb", "..."], ["Miss Delphine", "This is where the applause goes."], [null, "cheer"]])
 			HsHomes.done("piano")
 			G.nerve = minf(1.0, G.nerve + 0.3)
-			g.ui.toast("The second person ever to hear it", "I'm not going to say what it sounded like. I'd get it WRONG.", UI.AMBER)
+			g.ui.toast("The second person ever to hear it", "I'm not going to say what it sounded like.", UI.AMBER)
 		_: await Workshop.say(s, [["Miss Delphine", ["It'll go again by Thursday. They do.", "Better. It sounds like a piano, and not like a DECISION.", "Thank you. The dog's here at four. I'd like it nice."][n % 3]]])
 
 

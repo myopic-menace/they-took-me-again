@@ -720,7 +720,37 @@ func bound() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(4)
 	check(page() == null, "and then A folds it")
-	addresses()
+	await drawn()
+	await addresses()
+
+
+## A mission that has him look at what he's drawn: that's in the middle of the paper when it opens, wherever he is and wherever the arrow points.
+func drawn() -> void:
+	var was: Dictionary = Extras.box("sides").duplicate(true)
+	var stood := g.norb.position
+	Extras.box("sides")["at"] = {"sd_echo": Sides.ON, "sd_hydrants": Sides.ON, "sd_lodge": Sides.ON}
+	Extras.box("sides")["sd_echo"] = {"s": 7}
+	Extras.box("sides")["sd_hydrants"] = {"f": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1}}
+	var studs := {}
+	for i in SdLodge.STUDS.size(): studs[str(i)] = 1
+	Extras.box("sides")["sd_lodge"] = {"st": studs}
+	for id: String in ["sd_echo", "sd_hydrants", "sd_lodge"]:
+		Track.pick(id)
+		var f := Sides.frame()
+		check(f.z > 0.0, "%s has something drawn on his map" % id)
+		for at: Vector3 in [Vector3(20, 0, 30), Vector3(330, 0, 90), Vector3(-120, 0, 60)]:
+			g.norb.position = at
+			var m := Atlas.new()
+			g.ui.over.add_child(m)
+			await frames(4)
+			var off := m.spot(f.x, f.y).distance_to(m.sheet.size / 2.0)
+			check(off < 2.0 and is_equal_approx(m.k, f.z), "%s: the map opens on what he's drawn, from %s: %d off" % [id, at, roundi(off)])
+			m.queue_free()
+			await frames(2)
+	g.norb.position = stood
+	Extras.box("sides").clear()
+	Extras.box("sides").merge(was)
+	Track.pick(Track.STORY)
 
 
 ## With no arrow, every case in town is somewhere he can say in words, and find by a name on his map.
@@ -737,11 +767,28 @@ func addresses() -> void:
 			var id := str(q.get("at", ""))
 			var a: Variant = g.story.target(id) if q.get("place", "pudding") == "pudding" and ":" not in id else null
 			if a == null: continue
+			var who: Person = g.place.folk.get(id.substr(1)) if id.begins_with("@") else null
+			if who and who.has_meta("home"): a = who.get_meta("home")[0] # out for a walk, till somebody wants them
 			var said := Atlas.address(g.place, a)
 			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another
 				if s in str(q.get("hint", "")) and not s in said and not names.any(func(b: String) -> bool: return b != s and b in str(q.hint)): bad_.append("%s: \"%s\" but it's %s" % [c.id, q.hint, said])
 	check(bad_.is_empty(), "every case in town has an address, and the hint agrees: " + "\n".join(bad_))
+	var known: GDScript = load("res://tests/known.gd")
+	var old: Array = known.wrong(known.live(g.place))
+	check(old.is_empty(), "and it's written down for when he's in the basement (if not, run known.tscn with --write): " + "\n".join(old))
+	var town: Place = g.places.pudding
+	var ids := Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Track.where(k) == "pudding" and not str(Cases.next(k).at).begins_with("@")) # people go for walks
+	var up := ids.map(func(k: String) -> String: return Atlas.word(k))
+	await g.go("basement", "up")
+	g.places.erase("pudding")
+	var off_ := range(ids.size()).filter(func(i: int) -> bool: return Atlas.word(ids[i]) != up[i]).map(func(i: int) -> String: return "%s: %s, not %s" % [ids[i], Atlas.word(ids[i]), up[i]])
+	check(off_.is_empty() and "Pudding Falls" not in up, "The Files name the same places down there: " + "\n".join(off_))
+	var fridge := Atlas.whereabouts("", "pudding", "tenders")
+	check(fridge == "Home. Up the stairs.", "and what's in the kitchen is only up the stairs: " + fridge)
+	g.places["pudding"] = town
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
 
 
 ## The arrow points straight at the thing, walls or no walls, and turns no more than he moves. It can be turned off, and then there's the map.
@@ -845,6 +892,7 @@ func moods() -> void:
 		return l[0] if not l.is_empty() else []
 	check(not row.call("sun").is_empty() and "fizz" in Moods.small("sun"), "a bit of sun says what it does")
 	var small: Label = g.ui.moods.get_child(0).get_child(0).get_child(1)
+	check(g.ui.moods.get_global_rect().end.x <= g.size.x - 19.0, "and none of it goes off the edge: %s" % g.ui.moods.get_global_rect())
 	check(small.visible and small.text == Moods.small("sun", "\n"), "the corner says so while it's new: " + small.text)
 	stick(Vector2(1, 0))
 	for i in 7:
@@ -989,10 +1037,31 @@ func paintings() -> void:
 	for h: Array in Loot.HATS: # there was a fedora under all of them, once
 		var worn := Cast.NORB.merged({"hat": h[0]}, true)
 		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
+	_worn()
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
 		check(Art.CASES.get(c.id, c.get("sticker", "")) in Art.STICKERS, "a sticker for " + c.id)
+
+
+## Every hat, hairdo and beard in the game can be seen. A bucket hat nobody had made left eight people bareheaded.
+func _worn() -> void:
+	var src := FileAccess.get_file_as_string("res://person.gd")
+	var all: Dictionary = Cast.LOOKS.duplicate()
+	var more: Dictionary = Extras.table("LOOKS")
+	for who: String in more:
+		if more[who] is Dictionary and more[who].has("skin"): all[who] = more[who]
+	for who: String in all:
+		var l: Dictionary = all[who]
+		if l.get("hat", "") != "":
+			var m := Kit.Mesher.new()
+			var p := Person.new()
+			p.look = l
+			p._hat(m, l.hat, 0.27)
+			check(not m.v.is_empty(), "%s has a hat you can see: %s" % [who, l.hat])
+			p.free()
+		for k: String in ["hair_style", "beard"]:
+			if l.get(k, "") is String and not l.get(k, "") in ["", "none", "bald"]: check(src.contains('"%s":' % l[k]), "%s has a %s you can see: %s" % [who, k, l[k]])
 
 
 func pausing() -> void:

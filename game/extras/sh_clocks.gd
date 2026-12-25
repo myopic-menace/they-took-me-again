@@ -10,7 +10,7 @@ const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "
 	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_granddad": "Ask it the time"}}
 const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
-const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. There's sixty clocks in the window, and they all say something DIFFERENT. Somebody in there knows what time it REALLY is."], "c": "a8d8b0"}}
+const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something DIFFERENT."], "c": "a8d8b0"}}
 const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. Every one of them's true. I CHECKED.", "Ask Ansel why he was late until he runs out of reasons."]}
 const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
 	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]

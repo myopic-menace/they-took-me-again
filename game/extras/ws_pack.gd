@@ -94,7 +94,7 @@ static func session(s: Story) -> void:
 		G.nerve = 1.0
 		Sound.play("win")
 		if at("ball") < 5: Workshop.put("ball", at("ball") + 1)
-		g.ui.toast("ADJOURNED. " + "★".repeat(n) + "☆".repeat(3 - n), ["", "One tail's hanging on. That's still a tail.", "Three good tails and a so so one. That's a working government.", "Every tail's going. There's a BREEZE."][n], UI.GREEN)
+		g.ui.toast("ADJOURNED. " + "★".repeat(n) + "☆".repeat(3 - n), ["", "One tail's hanging on. That's still a tail.", "Three good tails, and a so so one.", "Every tail's going. There's a BREEZE."][n], UI.GREEN)
 		if at("ball") == 5: await Workshop.say(s, [["The Clerk", "The committee will wait. We're good at it. It's most of what we do."], ["Norb", "It's in the tin. It's on the bench. I've seen it. I thought it was a STRESS ball."], ["Gravy", "He's going to get the ball. He's going to get the BALL. HE'S GOING TO GET THE BALL."]])
 	G.save()
 

@@ -26,7 +26,7 @@ const LOOKS := {
 }
 const NAMES := {GREET: "8ad8d0", BOSS: "ffd24a", "Tyler": "9ac8c0", "Lyle": "e88a7a", "Marlene": "a8c89a", "Monty": "e8a0a8", "Noreen": "9ad0e0", "Gladys": "ffe070", "Otis": "c0a8d8", DRIVER: "ffb050", MAPS: "6ae0c8", "Somebody At The Door": "a8ffd8"}
 const PLACES := {"up_town": {"door": "in", "out": "up_out", "zoom": 13.0, "cases": true, "notes": [[10, 6, "COMICS!!"], [24.5, 6, "Lyle (SCISSORS)"], [39, 5, "Bank. My $1.12"], [55.5, 3, "ROW F"], [72.5, 5, "Socks (LEFT)"], [87, 5, "Fire bike"], [102, 3, "NOT LETTING ME IN"], [18, 34, "Pudding"], [62, 27, "OODLES"], [62, 54, "loose carts"], [99, 46, "a cow??"]]}}
-const NEWS := {"uptown": {"when": ["card", 5], "in": "pudding", "thing": "up_way", "say": ["There's more town", "The turn's just past Circuit Barn. It's called Upper Pudding. There's a store so big it's got WEATHER."], "c": "8ad8d0"}}
+const NEWS := {"uptown": {"when": ["card", 5], "in": "pudding", "thing": "up_way", "say": ["There's more town", "Upper Pudding. The turn's just past Circuit Barn."], "c": "8ad8d0"}}
 const MEDALS := {"presents": ["Everybody Got Something", "I'm not GENEROUS. I'm building a network of people who owe me a FORK.", "Find the right present for eleven people."], "carts": ["Shepherd", "They follow me now. They can tell I'm KIND.", "Bring home twenty stray shopping carts."]}
 
 ## Everything he can buy: [id, name, price, aisle, who it's for, what he says as he picks it up]. The aisle says where, not who.
@@ -428,7 +428,7 @@ static func _give(s: Story, who: String) -> void:
 	await g.talk(THANKS[who] if who != "Dad" else [["Norb", "I got you some milk."], ["Dad", "..."], ["Dad", "How long was the line?"], ["Norb", "There wasn't one."], ["Dad", "..."], ["Dad", "I'd have waited, you know. For the milk. I'd have waited longer."], ["Norb", "I know. You DID."]])
 	Astir.nudge(who, 2)
 	Sound.play("good")
-	g.ui.toast("%s loves it" % who, "%d of %d people have got something from Norb." % [presents(), THANKS.size()], Color("ffd24a"))
+	g.ui.toast("%s loves it" % who, "%d of %d people have a present" % [presents(), THANKS.size()], Color("ffd24a"))
 
 
 static func name_of(k: String) -> String: return good(k)[1] if k != "milk" else "A carton of milk"

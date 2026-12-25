@@ -559,7 +559,7 @@ static func _third(s: Story) -> void:
 		put("third")
 		await say(s, [["A Third Peterson", "Morning."], ["Norb", "PETERSON. ...Which one are you?"], ["A Third Peterson", "I'm the other one."], ["Norb", "I've MET the other one."], ["A Third Peterson", "You've met the other two."], ["Norb", "THERE'S THREE OF YOU?"], ["A Third Peterson", "Two on, one off. It's a lot of walking, being a Peterson."],
 			["Norb", "So who came first?"], ["A Third Peterson", "I did. We agreed I wouldn't mention it."], ["Norb", "So one of them says HE did, and the other one says he's LYING..."], ["A Third Peterson", "And I stay in here, on Wednesdays, and I think about it."], ["Norb", "I KNEW it. I had it down as two. I UNDERSHOT."]])
-		s.g.ui.toast("The Petersons", "There's three. They've got a schedule. Don't tell the other two he told you.", UI.AMBER)
+		s.g.ui.toast("The Petersons", "There's three. Don't tell the other two.", UI.AMBER)
 		return
 	await say(s, [[["A Third Peterson", "I'm on in twenty minutes. Is there anything on my tie?"]], [["A Third Peterson", "One of us got married. We don't bring it up."]], [["A Third Peterson", "If you see my brother, act like you only know of the one."]]][_next("third", 3)])
 

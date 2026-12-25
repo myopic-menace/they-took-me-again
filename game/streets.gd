@@ -208,6 +208,7 @@ static func _clear(x: float, z: float) -> bool:
 
 ## Lamps, signs, wires, and something green to look at on the other side.
 static func _furnish(p: Place) -> void:
+	var before := p._still.get_child_count()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4242
 	var named := {}
@@ -248,6 +249,58 @@ static func _furnish(p: Place) -> void:
 			if GROUNDS.values().any(func(q: Array) -> bool: return Rect2(q[0]).grow(1.5).has_point(at)): continue
 			if p.underfoot(Vector3(at.x, 0, at.y)) != 6 or p.underfoot(Vector3(at.x, 0, at.y + 2.0)) != 6 or p.hits(Vector3(at.x, 0, at.y), 0.7): continue
 			p.put("pine" if pine else "tree", at.x, at.y, 0, {"n": i % 5, "s": [0.9, 1.05, 1.2][i % 3]})
+	p.set_meta("greens", p._still.get_children().slice(before).filter(func(n: Node) -> bool: return n.get_meta("kind") in ["tree", "pine", "bush", "bench"]))
+
+
+## Everybody's put their own things down by now, some of them right where there was a tree, a bush or a bench: it moves over, or it goes.
+static func settle(p: Place) -> void:
+	var greens: Array = p.get_meta("greens", []).filter(is_instance_valid) # some have been taken away since
+	if greens.is_empty(): return
+	p.remove_meta("greens")
+	var ours := {}
+	for n: Node3D in greens: ours[n] = true
+	var there := {} # a tile -> what stands on it
+	for n: Node3D in p._still.get_children():
+		if not ours.has(n) and n is MeshInstance3D and n.get_meta("kind", "") != "nb_fence": _stand(there, _foot(n))
+	for n: Node3D in greens:
+		var foot := _foot(n)
+		var from := n.position
+		for by: float in [0.0, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0]:
+			var at := Rect2(foot.position + Vector2(by, 0), foot.size)
+			if _bare(there, at) and (by == 0.0 or p.underfoot(from + Vector3(by, 0, 0)) == 6 and p.room_of(from + Vector3(by, 0, 0)) < 0 and not p.hits(from + Vector3(by, 0, 0), 0.5)):
+				if by != 0.0:
+					p.unblock(n)
+					n.position.x += by
+					p.block(n.position, n.get_meta("size"), rad_to_deg(n.rotation.y), n)
+				_stand(there, at)
+				n = null
+				break
+		if n == null: continue
+		p.unblock(n)
+		p._trees.erase(n)
+		n.free()
+
+
+## What a thing takes up on the ground. A tree's only as wide as its trunk.
+static func _foot(n: Node3D) -> Rect2:
+	var kind: String = n.get_meta("kind", "")
+	if kind in ["tree", "pine"]: return Rect2(n.position.x, n.position.z, 0, 0).grow(0.45 if kind == "tree" else 0.8)
+	var box := n.transform * (n as MeshInstance3D).get_aabb()
+	return Rect2() if box.end.y < 0.12 or box.position.y > 1.2 or box.size.x * box.size.z > 60.0 else Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+
+
+static func _stand(there: Dictionary, r: Rect2) -> void:
+	if not r.has_area(): return
+	for x in range(floori(r.position.x), floori(r.end.x) + 1):
+		for z in range(floori(r.position.y), floori(r.end.y) + 1): there.get_or_add(Vector2i(x, z), []).append(r)
+
+
+static func _bare(there: Dictionary, r: Rect2) -> bool:
+	for x in range(floori(r.position.x), floori(r.end.x) + 1):
+		for z in range(floori(r.position.y), floori(r.end.y) + 1):
+			for q: Rect2 in there.get(Vector2i(x, z), []):
+				if q.intersects(r): return false
+	return true
 
 
 ## A road goes straight on through the old town, which put its own down.

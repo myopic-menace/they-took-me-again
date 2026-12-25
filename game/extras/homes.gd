@@ -113,7 +113,7 @@ static func play(which: String) -> Mini:
 
 # ================================================================ who's about
 
-const NEWS := {"homes": {"when": ["card", 6], "in": "pudding", "thing": "hm_lane", "after": ["shop", "book"], "say": ["Teaspoon Court", "There's a street behind the bus stop. Seven houses. I'm its Neighborhood Watch. I've never been ASKED."]}}
+const NEWS := {"homes": {"when": ["card", 6], "in": "pudding", "thing": "hm_lane", "after": ["shop", "book"], "say": ["Teaspoon Court", "There's a street behind the bus stop. I'm its Neighborhood Watch."]}}
 
 static func people(p: Place) -> void:
 	if p.key == "pudding" and Workshop.ready(Game.me.story):
@@ -696,7 +696,7 @@ static func _finale(s: Story) -> void:
 		["Norb", "And there's Sundays. Nobody does Sundays. There's just my name. \"NORBERT. FRONT LAWN, 10 TILL 4. (HE DOESN'T KNOW.)\""], ["Norb", "I'm out there every Sunday. With the dish. I'm looking for SAUCERS."], ["Norb", "\"HE SAW THE SMOKE AT THE PETERSONS'. HE SAW THE CAT IN THE DRAIN. HE'S NEVER MISSED ONE.\""], ["Norb", "I've been on the Neighborhood Watch for twenty three YEARS."], ["Norb", "..."], ["Norb", "...I should've had a HAT."]])
 	Sound.music(g.place.tune)
 	await s._new_hat("watchfedora")
-	g.ui.toast("The Neighborhood Watch", "The chair's yours, whenever you like. There's always something to write down.", UI.AMBER)
+	g.ui.toast("The Neighborhood Watch", "The chair's yours, whenever you like.", UI.AMBER)
 	G.cred += 5
 	G.save()
 

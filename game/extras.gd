@@ -21,26 +21,46 @@ static func files() -> Array:
 
 ## The files that have a function of this name.
 static func having(what: String) -> Array:
-	if not _with.has(what):
-		_with[what] = files().filter(func(f: GDScript) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what and m.flags & METHOD_FLAG_STATIC != 0)) # a small game's own functions aren't for this
-	return _with[what]
+	if _with.is_empty(): _look_up()
+	return _with.get(what, NOBODY)
+
+
+const NOBODY := []
+static var _lists := {} # of lists()
+static var _consts: Array = [] # every file's own, in the same order
+
+
+## Who has what, all of it at once and behind the title. Going through three hundred files takes too long to do it a name at a
+## time, the first time each one's needed: that was in the middle of a walk.
+static func _look_up() -> void:
+	for f: GDScript in files():
+		_consts.append(f.get_script_constant_map())
+		var own := {}
+		for m: Dictionary in f.get_script_method_list():
+			if m.flags & METHOD_FLAG_STATIC == 0 or own.has(m.name): continue # a small game's own functions aren't for this
+			own[m.name] = true
+			_with.get_or_add(m.name, []).append(f)
 
 
 ## Every file's list of this name, one after the other.
 static func lists(what: String) -> Array:
-	var l: Array = []
-	for f: GDScript in files(): l += f.get_script_constant_map().get(what, [])
-	return l
+	if not _lists.has(what):
+		if _with.is_empty(): _look_up()
+		var l: Array = []
+		for own: Dictionary in _consts: l += own.get(what, [])
+		_lists[what] = l
+	return _lists[what].duplicate()
 
 
 ## Every file's table of this name, put together.
 static func table(what: String) -> Dictionary:
 	if not _with.has("=" + what):
+		if _with.is_empty(): _look_up()
 		var d := {}
-		for f: GDScript in files():
-			var own: Variant = f.get_script_constant_map().get(what, {})
+		for i in _consts.size():
+			var own: Variant = _consts[i].get(what, {})
 			if own is Dictionary: d.merge(own)
-			else: push_error("ROBOT FAILED: %s has a %s of its own, and it isn't a table" % [f.resource_path, what])
+			else: push_error("ROBOT FAILED: %s has a %s of its own, and it isn't a table" % [_files[i].resource_path, what])
 		_with["=" + what] = d
 	return _with["=" + what]
 
@@ -62,6 +82,7 @@ static func tick(g: Game, dt: float) -> void:
 ## True if one of them had something to do with it.
 static func use(s: Story, id: String) -> bool:
 	if await Sides.first(s, id): return true # somebody he's helping out comes before whatever they usually say
+	if await WvKind.thanks(s, id): return true # and so does somebody who's found out that somebody's been kind
 	for f: GDScript in having("use"):
 		if await f.call("use", s, id): return true
 	return false

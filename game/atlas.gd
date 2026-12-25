@@ -319,6 +319,8 @@ static func whereabouts(id: String, there: String, lead := "") -> String:
 	if there != g.place.key:
 		for q: Array in WORLD:
 			if q[0] != there or not known(there): continue
+			var full := _known(lead) if lead != "" and there == "pudding" else ""
+			if full != "" and g.place.key == "basement": return _short(full) + ". Up the stairs." if _short(full) == "Home" else "%s. %s" % [full.trim_prefix("A house, "), q[3]]
 			var spot_: String = word(lead) if lead != "" and there == "pudding" else q[1]
 			var how: String = "Home, and down the stairs." if there == "basement" else "Back the way I came." if there == "pudding" and g.place.key != "basement" else q[3]
 			return "%s. %s" % [q[1] if spot_ == q[1] else "%s, %s" % [spot_, q[1]], how]
@@ -334,19 +336,38 @@ static func whereabouts(id: String, there: String, lead := "") -> String:
 ## A word for where the next bit of that is, for a list: a building, a street, or the place, if it isn't town.
 static func word(id: String) -> String:
 	var there := Track.where(id)
-	var p: Place = Game.me.places.get(there)
-	if there != "pudding" or p == null: return named(there) if there != "basement" else "Basement"
-	var it := Game.me.story.goal_id() if id == Track.STORY else str(Cases.next(id).get("at", ""))
-	if id == Track.STORY and Game.me.place.key != there: # that's only the door from here
-		var at: Variant = Game.me.story.now.get("at", "")
+	if there != "pudding": return named(there) if there != "basement" else "Basement"
+	var said := _short(_known(id))
+	return said if said != "" else named(there)
+
+
+static func _short(address_: String) -> String:
+	var said := address_.split(", ")
+	return "Home" if said[0] == "HOME BASE" else said[-1] if said[0] == "A house" and said.size() > 1 else said[0] if said[0] != "A house" else ""
+
+
+## The address of the next bit of that in town, from wherever he is. Town may not be built yet, and most people only turn up once he's there, so some of it is written down.
+static func _known(id: String) -> String:
+	var q := Game.me.story.now if id == Track.STORY else Cases.next(id)
+	var it := Game.me.story.goal_id() if id == Track.STORY and Game.me.place.key == "pudding" else "" # from anywhere else that's only the door from here
+	if it == "":
+		var at: Variant = q.get("at", "")
 		it = str(at.call() if at is Callable else at)
 	it = it.get_slice(":", it.count(":"))
-	if not p.things.has(it): # people only turn up once he's there, but he knows where to find them
-		var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
-		return str(who.at[1]).trim_prefix("The ") if who.has("at") and who.at[0] == there and it.trim_prefix("@") in Dossier.met() else named(there)
-	var said := address(p, p.things[it].at).split(", ")
-	if said[0] == "A house": return said[-1] if said.size() > 1 else named(there)
-	return "Home" if said[0] == "HOME BASE" else said[0]
+	var p: Place = Game.me.places.get("pudding")
+	if p != null and p.things.has(it): return address(p, p.things[it].at)
+	if Known.TOWN.has(it): return Known.TOWN[it]
+	var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
+	if who.has("at") and who.at[0] == "pudding" and it.trim_prefix("@") in Dossier.met(): return str(who.at[1]).trim_prefix("The ")
+	var hint := Game.me.ui.goal_sub.text if id == Track.STORY else str(q.get("hint", "")) # or else he goes by what he's been told
+	var first := hint.length()
+	var said := ""
+	for n: String in (Streets.names() + Streets.notes() + Streets.GROUNDS.values()).map(func(o: Array) -> String: return str(o[2]).get_slice(" (", 0)):
+		var at := hint.findn(n) if " " in n else -1 # one word could be anything
+		if at >= 0 and at < first:
+			first = at
+			said = n
+	return said
 
 
 ## What he calls the building it's in, or what it's next to, and the street.
@@ -367,6 +388,9 @@ static func address(p: Place, at: Vector3) -> String:
 	if p.key != "pudding": return name_
 	var on := Streets.on(at.x, at.z)
 	if name_ == "" and in_.has_area(): name_ = "A house"
+	if name_ == "" and on == "": # out on the grass somewhere
+		for g: Array in Streets.GROUNDS.values():
+			if g[1] <= Streets.STAGE and Rect2(g[0]).has_point(here): name_ = g[2]
 	return name_ if on == "" else on if name_ == "" else "%s, %s" % [name_, on]
 
 
@@ -385,12 +409,13 @@ func _here() -> void:
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
-		if not opened and paper.size.x > 1.0: _open_at(paper, me)
-		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if not opened: drawn = Sides.frame() if place.key == "pudding" and sel == 0 and Game.me.errand.is_empty() else Vector3.ZERO
 		if drawn.z > 0.0: # what he's marked on it, all at once
+			opened = true
 			k = drawn.z
 			mid = Vector2.ZERO
 			mid = paper.get_center() - spot(drawn.x, drawn.y)
+		elif not opened and paper.size.x > 1.0: _open_at(paper, me)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
@@ -460,7 +485,7 @@ func _here() -> void:
 func _names(ink: Color) -> void:
 	var over := (spot(1, 0) - spot(0, 0)).angle()
 	var up := (spot(0, -1) - spot(0, 0)).angle()
-	if page == 2:
+	if page == 2 or k < 2.5: # too small to write along every block
 		for n: Array in Streets.ends():
 			var long := Kit.hand.get_string_size(n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			for i in 5: taken.append(Rect2(spot(n[0], n[1]) + Vector2.from_angle(up if n[3] else over) * long * (i / 4.0) * (-1 if n[3] else 1) - Vector2(8, 7), Vector2(16, 14)))
@@ -541,6 +566,7 @@ func _aim() -> String:
 
 ## It's opened so that where he's going is on it, as long as he still is too.
 var opened := false
+var drawn := Vector3.ZERO # or on what he's drawn, for a mission: the middle of it, and how big
 
 func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
@@ -584,6 +610,7 @@ func _flag(id: String, c: Color, words: String) -> void:
 		return
 	var to := spot(a.x, a.z)
 	var q := on_paper(to)
+	if q != to and page == 0 and drawn.z > 0.0 and look == Vector2.ZERO: return # it's what he's drawn that matters, till he looks around
 	if q == to: sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
 	else: # off the edge of the paper, that way
 		var d := (to - q).normalized()

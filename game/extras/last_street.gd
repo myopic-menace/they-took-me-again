@@ -99,9 +99,12 @@ static func west() -> int: return green().x - 56
 
 
 ## Its lots, from the west, or none if it isn't out yet.
+static var _lots: Array = [] # the map's the same all game
 static func lots() -> Array:
+	if not _lots.is_empty(): return _lots
 	var l: Array = Streets.LOTS.keys().filter(func(id: String) -> bool: return id[0] == LAST and id[1].is_valid_int() and Streets.out(id))
 	l.sort_custom(func(a: String, b: String) -> bool: return Streets.corner(a).x < Streets.corner(b).x)
+	_lots = l
 	return l
 
 
@@ -110,10 +113,15 @@ static func houses() -> Array: return lots().filter(func(id: String) -> bool: re
 
 
 ## The lot with nothing on it, where the lighthouse goes: its north west corner.
+static var _green: Variant = null
 static func green() -> Vector2i:
-	for id: String in lots():
-		if Streets.LOTS[id] == "green": return Streets.corner(id)
-	return Vector2i(-1, -1)
+	if _green == null:
+		_green = Vector2i(-1, -1)
+		for id: String in lots():
+			if Streets.LOTS[id] == "green":
+				_green = Streets.corner(id)
+				break
+	return _green
 
 
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)

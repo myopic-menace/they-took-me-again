@@ -123,7 +123,7 @@ func _spot() -> String:
 
 func steps() -> Array:
 	return [
-	{"id": "m_fall", "no_cases": true, "place": "pudding", "spot": "square", "hour": 11.0, "title": ["THE MAYOR IS DOWN", "Norb For Mayor"], "goal": "Get a campaign manager", "sub": "Somebody who asks a lot of questions. Somebody cheap. There's a kid, down on the corner.", "at": "@Some Kid, manager", "need": ["m_kid"],
+	{"id": "m_fall", "no_cases": true, "place": "pudding", "spot": "square", "hour": 11.0, "title": ["THE MAYOR IS DOWN", "Norb For Mayor"], "goal": "Get a campaign manager", "sub": "Somebody cheap. There's a kid, down on the corner.", "at": "@Some Kid, manager", "need": ["m_kid"],
 		"cast": folk,
 		"run": func() -> void:
 			G.flags["m_down"] = true
@@ -222,9 +222,9 @@ func steps() -> Array:
 			g.loose()
 			s.done("m_refused")}},
 
-	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "The Greasy Comet. It comes out at six. She ought to hear it from ME.", "need": ["m_paper", "m_forgiven"],
+	{"id": "m_nugget", "no_cases": true, "place": "pudding", "back": "busstop", "goal": "Get to Wanda before the paper does", "sub": "It comes out at six. She ought to hear it from ME.", "need": ["m_paper", "m_forgiven"],
 		"at": "pudding:@Wanda",
-		"goals": [["m_forgiven", "Get to Wanda before the paper does", "The Greasy Comet. It comes out at six. She ought to hear it from ME."]],
+		"goals": [["m_forgiven", "Get to Wanda before the paper does", "It comes out at six. She ought to hear it from ME."]],
 		"cast": folk,
 		"on": {"newsbox": func() -> void:
 			if not G.did("m_paper"):

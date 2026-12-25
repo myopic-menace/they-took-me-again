@@ -135,7 +135,7 @@ func _hidden() -> void:
 	for step: String in ["pie", "camera", "board", "after"]:
 		for p: String in (TOWN + Extras.table("PLACES").keys() if step == "after" else ["pudding", "basement"]):
 			if not await _at(step, p): continue
-			var all: Array = g.place.things.keys().filter(func(q: String) -> bool: return not q.begins_with("@") and g.story.usable(q))
+			var all: Array = g.place.things.keys().filter(func(q: String) -> bool: return not q.begins_with("@") and g.place.things[q].reach > 0.0 and g.story.usable(q))
 			looked += all.size()
 			for id: String in all:
 				var q: Dictionary = g.place.things[id]
