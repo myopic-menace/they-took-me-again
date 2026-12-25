@@ -1401,6 +1401,8 @@ func _news() -> String:
 
 func people(p: String) -> void:
 	var pl := g.place
+	var mom: Person = pl.folk.get("Mom")
+	var kept: Array = [mom.position, mom.rotation.y, mom.pose] if mom and is_instance_valid(mom) and mom.has_meta("stays") and not pl.filling else []
 	for n: String in pl.folk.keys():
 		pl.drop(n)
 	g.guards.clear()
@@ -1410,7 +1412,11 @@ func people(p: String) -> void:
 		"pudding":
 			Places.moms_car(pl)
 			if not now.get("mom_away", false):
-				pl.person("Mom", 18.6, 29.5, 180 if ch < 3 else 200, "stand")
+				var turn := 180.0 if ch < 3 else 200.0
+				mom = pl.person("Mom", 18.6, 29.5, turn, "stand")
+				var home := [mom.position, deg_to_rad(turn), "stand"]
+				if FirstGames.her_show(): FirstGames.stay(mom, Vector3(8.75, 0, 31.4), 80.0, "sit", home)
+				elif not kept.is_empty(): FirstGames.stay(mom, kept[0], rad_to_deg(kept[1]), kept[2], home) # she was in a scene a moment ago
 			pl.person("Mrs. Hendershot", 30.4, 32.0, 20)
 			pl.person("Sheriff Buckley", 79.6, 28.2, 0, "sit")
 			pl.person("Ms. Quill", 70.4, 32.3, 0)
@@ -1827,6 +1833,9 @@ func _one() -> Array:
 					look("tv")
 					return
 				await g.talk([["Mom", "Shh, hon. Dr. Lance is about to say who's behind it."], ["Norb", "Don't mind me, Mother. I'm just STANDING here. Near the remote."]])
+				g.lock()
+				await g.walk(g.norb, g.place.nearest_free(Vector3(9.4, 0, 30.2)), 2.4, 300.0) # it's on the arm of her chair
+				g.loose()
 				var s := await g.play(FirstGames.play("stories"))
 				G.looked["soap"] = true
 				await g.talk(([["Norb", "Two batteries. She never even BLINKED."]] if s > 0.7 else [["Mom", "If I miss Dr. Lance's operation, YOU'RE getting one."]] if s > 0.4 else [["Norb", "She GAVE them to me. That's worse. Now it's a FAVOR."]]) + [["Norb", "So who was it? Who's been paying for the operations?"], ["Mom", "Oh, I know who it is, hon. I've seen this one."], ["Norb", "WHO?"], ["Mom", "...It'd spoil it for you, sweetie."]])
@@ -2689,8 +2698,14 @@ func _four() -> Array:
 				if not G.looked.has("mail"):
 					await say("Norb", "And there's more. There's a whole STACK. ...And there's slippers on the path.")
 					g.hush()
+					var mom: Person = g.place.folk.get("Mom")
+					var home := [Vector3(18.6, 0, 29.5), deg_to_rad(200.0), "stand"]
+					if mom: FirstGames.stay(mom, g.place.nearest_free(Vector3(12.0, 0, 34.8)), 0.0, "stand", home) # at the front door
 					g.loose()
 					var sorted := await g.play(FirstGames.play("mail"))
+					if mom:
+						FirstGames.stay(mom, g.place.nearest_free(g.norb.position + Vector3(1.5, 0, -0.6)), 270.0, "stand", home) # and she's walked down
+						g.face(mom, g.norb)
 					g.lock()
 					G.looked["mail"] = true
 					await say("Mom", "Norbert! You're outside! ON PURPOSE!")
