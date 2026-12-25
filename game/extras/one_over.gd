@@ -172,7 +172,7 @@ class Movers extends Turns.Desk:
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		draw_rect(r, Color("9cc0cc"))
 		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 166)), Color("6f9350"))
-		draw_rect(Rect2(r.position + Vector2(0, 214), Vector2(848, 26)), Color("b8b2a4"))
+		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 40)), Color("b8b2a4"))
 		var k := door(-1) # the clock
 		draw_rect(Rect2(k + Vector2(-54, -110), Vector2(108, 116)), Color("7a5a48"))
 		draw_circle(k + Vector2(0, -138), 44, Color("7a5a48"))
@@ -195,7 +195,7 @@ class Movers extends Turns.Desk:
 			face(o.who[i][0], b, Color.WHITE)
 			if at_[i] == i: draw_rect(b, Color("ffe08a"), false, 4.0)
 			if i == pick and walk < 0 and not done: draw_rect(b.grow(5), UI.GREEN, false, 5.0)
-			if i != walk: middle(Vector2(b.get_center().x, r.position.y + 230), o.who[i][0], 21, INK, Kit.bold)
+			if i != walk: middle(Vector2(b.get_center().x, r.position.y + 237), o.who[i][0], 21, INK, Kit.bold)
 		var n := Rect2(r.position + Vector2(24, 262), Vector2(800, 92))
 		paper(n)
 		if done: block(n.grow(-12), o.all, 26, INK, Kit.hand, true)
