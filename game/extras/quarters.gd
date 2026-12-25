@@ -389,7 +389,7 @@ class Raccoon extends Mini:
 				c[1] = true
 				points += 50
 				Sound.play("item", -8.0)
-				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm."]))
+				_say(Fresh.of(["TRASH!", "Half a burrito. In SPACE.", "Somebody threw this AWAY?", "It's still warm.", "Somebody's homework. He got a C.", "A boot. There's never TWO."]))
 		cam = lerpf(cam, minf(float(list[on].p.y) - 60.0, cam), 1.0 - exp(-dt * 4.0))
 
 	func _land(i: int) -> void:

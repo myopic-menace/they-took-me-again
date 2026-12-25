@@ -170,7 +170,7 @@ static func people(p: Place) -> void:
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == "sd_dishout":
-		g.bark(Fresh.of(["It's out again. Somebody in there's having a WEEK.", "There's foil on it. It's lasagna. I didn't LOOK. I leaned.", "It's not my turn. That's all right. That means I'm FINE.", "I straightened the foil. I'm part of the CHAIN."]))
+		g.bark(Fresh.of(["It's out again. Somebody in there's having a WEEK.", "There's foil on it. It's lasagna. I didn't LOOK. I leaned.", "It's not my turn. That's all right. That means I'm FINE.", "I straightened the foil. I'm part of the CHAIN.", "There's a dish out. There's a fork, too. Somebody's thought about it."]))
 		return true
 	if id != "sd_dish": return false
 	g.place.remove("sd_dish")

@@ -242,7 +242,7 @@ static func _hop_in(g: Game) -> void:
 	var c := Kit.prop("cats_cat", {"who": "chip", "pose": "sit"})
 	node.add_child(c)
 	c.position = Vector3(0, 0.6, -0.68)
-	if not _chip: g.bark(Fresh.of(["Chip's in the crate. She's got a better VIEW than me.", "She fell over, INTO the crate. I'm calling that a yes.", "Somebody's got to watch behind us. She's watching a LEAF."]))
+	if not _chip: g.bark(Fresh.of(["Chip's in the crate. She's got a better VIEW than me.", "She fell over, INTO the crate. I'm calling that a yes.", "Somebody's got to watch behind us. She's watching a LEAF.", "She's in the crate. She's leaning into the corners.", "Chip's got the wind in her ears. I've got it in my COAT.", "She barked at a mailbox. I rang the bell. We're a UNIT."]))
 	_chip = true
 
 

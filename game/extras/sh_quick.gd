@@ -85,7 +85,7 @@ class Tailor extends Small:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		if id == "sh_dummy":
-			g.bark(Fresh.of(["He's got pins in him, and he's never complained. I'd have written a LETTER.", "It's a forty-two regular. I'd like to be a regular ANYTHING.", "I turned him to face the window. He'd been looking at a wall."]))
+			g.bark(Fresh.of(["He's got pins in him, and he's never complained. I'd have written a LETTER.", "It's a forty two regular. I'd like to be a regular ANYTHING.", "I turned him to face the window. He'd been looking at a wall."]))
 			return true
 		if id != "sh_mirror": return false
 		var n := Shops.num("ta_n")

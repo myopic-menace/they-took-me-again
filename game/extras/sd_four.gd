@@ -107,7 +107,7 @@ static func use(s: Story, id: String) -> bool:
 
 static func first(s: Story, id: String) -> bool:
 	if id == "cv_field_score" and Sides.at(SIDE.id) == Sides.DONE:
-		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty-four BEHIND.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
+		s.g.bark(Fresh.of(["\"SPOONS 7, THEM 61.\" One second to go. They're only fifty four BEHIND.", "It's 0:01. I looked at it for a minute. It's still 0:01."]))
 		return true
 	var who := id.trim_prefix("@")
 	if not id.begins_with("@") or not Sides.on(SIDE.id) or not HEARD.has(who) or heard(who): return false

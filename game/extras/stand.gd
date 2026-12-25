@@ -84,7 +84,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "st_stand": return false
 	var g := s.g
 	g.lock()
-	await g.say("Norb", Fresh.of(["Welcome to Norb's. It's not a restaurant. It's a HYPOTHESIS.", "Open for business. No refunds. No napkins. No QUESTIONS."]))
+	await g.say("Norb", Fresh.of(["Welcome to Norb's. It's not a restaurant. It's a HYPOTHESIS.", "Open for business. No refunds. No napkins. No QUESTIONS.", "We're open. I've washed everything. I've washed the SIGN.", "Snacks! Made by one man! In ONE coat!", "Form a line. If there's only one of you, form it ANYWAY."]))
 	var rows: Array = []
 	for k in SHIFTS.size():
 		var q: Array = SHIFTS[k]

@@ -443,7 +443,7 @@ class Eyes extends Mini:
 			if held and pull != Vector2.ZERO: # he saw it, and he didn't look
 				fill = minf(0.99, fill + 0.035)
 				Sound.play("ding", -12.0, 1.0 + fill * 0.5)
-				poof(area.get_center() + gaze - Vector2(0, 30), Fresh.of(["DIDN'T LOOK.", "NICE TRY, ROOM.", "EYES. ONLY EYES.", "I SAW NOTHING."]))
+				poof(area.get_center() + gaze - Vector2(0, 30), Fresh.of(["DIDN'T LOOK.", "NICE TRY, ROOM.", "EYES. ONLY EYES.", "I SAW NOTHING.", "NOPE. LOOKING FORWARD."]))
 			held = true
 			warn = 0.35
 			next = randf_range(1.6, 2.6) + warn

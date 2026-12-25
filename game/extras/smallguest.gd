@@ -84,7 +84,7 @@ static func start(g: Game) -> void:
 	box()["used"] = used
 	now = {"g": g, "at": p, "l": l, "i": -1, "wait": 3.2, "path": PackedVector3Array(), "shown": 0, "said": false, "kid": null}
 	Sound.play("ding")
-	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
+	g.bark(Fresh.of(["That's the front door. Mom'll get it.", "That's the door. It's not for me. It's NEVER for me.", "Somebody's knocking. Mother's got her shoes on. She'll go.", "Someone's at the door. If it's for me, I'm a rumor.", "Knocking. Three knocks. That's a person with PLANS."]) if num("n") == 0 else "That's the front door. That's a very LOW knock.")
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -175,7 +175,7 @@ static func _leave(g: Game) -> void:
 		G.nerve = minf(1.0, G.nerve + 0.2)
 		if num("rocks") <= 5: G.cred += 1
 	if num("n") == 1: await g.talk([["Mom", "Who was that, sweetie?"], ["Norb", "I thought YOU let him in."], ["Mom", "I thought he was one of yours."]])
-	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to."]))
+	else: g.bark(Fresh.of(["He never wipes his FEET. ...Neither do I.", "He's shorter than last time. Or I'm TALLER.", "I should lock that door. ...I'm not GOING to.", "He knocked. Nobody's making him. He just DOES.", "I've put the good chair out. I'm not going to mention it."]))
 	if gift: g.ui.toast("A present" if num("rocks") <= 5 else "Another rock", "It's by the little fridge. It's a rock." if num("rocks") <= 5 else "I've put it with the others. It's a QUARRY.", UI.AMBER)
 	Medals.give(g)
 

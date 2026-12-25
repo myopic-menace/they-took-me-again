@@ -428,7 +428,7 @@ static func use(s: Story, id: String) -> bool:
 		g.near = ""
 		Sound.play("item")
 		g.ui.toast(q[1], "It's in the basement. Place it with The Master Plan.", Color("ffb070"))
-		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine."]))
+		g.bark(Fresh.of(["Somebody threw this OUT. Somebody's got no vision.", "I'll carry it home under the coat. It's a big coat.", "One man's trash is ALSO mine.", "There's nothing wrong with this. It's just been lonely.", "I had one of these in my head already. It goes by the lamp."]))
 		G.save()
 	elif id.begins_with("lr_crate"):
 		var k := int(id.substr(8))
@@ -626,7 +626,7 @@ static func guest(s: Story, who: String) -> void:
 		if who == "Regular Steve": line = line.to_upper()
 		elif who != "Mom" and who != "Wanda": line = line.replace(", hon", "")
 		await g.say(who, line)
-		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED."]))
+		await g.say("Norb", Fresh.of(["It's a WORK IN PROGRESS. So's the pyramids.", "I'll be taking that to the committee. I'm the committee.", "Noted. And RESENTED.", "I'll fix it. I'll fix it by getting used to it.", "She's right. I'm not telling her."]))
 	elif who == "Mom":
 		for l: Array in [["Mom", "Oh, Norbert."], ["Mom", "When your father left all his boxes down here, I thought, well, that's what it is now. It's where things go."], ["Mom", "And you went and made it a PLACE."], ["Norb", "It's a lair, Mother."], ["Mom", "It's a lovely lair, hon."], ["Mom", "I've got something. You had it on for three days, when you were little. You wouldn't take it off in the tub."]]: await g.say(l[0], l[1])
 	else: await g.say(who, q[4])

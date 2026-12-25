@@ -400,7 +400,7 @@ static func _can(s: Story) -> void:
 	if await WsPack.tin(s): return
 	var g := s.g
 	if not can_full():
-		g.bark(Fresh.of(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here."]))
+		g.bark(Fresh.of(["Empty. It fills itself. I've never seen it HAPPEN. I've put a sock over it, to give it some privacy.", "Nothing yet. A watched tin never boils.", "I looked away for a second. Still nothing. It KNOWS I'm here.", "Empty. I said \"no hurry\". I don't want it to feel rushed.", "Nothing. I put the lid back on slowly, like you would for a cake."]))
 		return
 	var want: Array = []
 	for k: String in pages(s):
@@ -414,7 +414,7 @@ static func _can(s: Story) -> void:
 	G.finds[got] = int(G.finds.get(got, 0)) + 1
 	Sound.play("item")
 	g.ui.toast(Loot.FINDS[got][0], Loot.FINDS[got][1], UI.GREEN)
-	g.bark(Fresh.of(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. I've started saying good MORNING to it."]))
+	g.bark(Fresh.of(["There's always one more thing at the bottom. Dad used to say that about soup.", "It was empty last time. I've stopped asking. It hasn't stopped GIVING.", "A tin that refills itself. I've started saying good MORNING to it.", "There's more. There's always MORE. Nobody's told it about rent.", "It's full again. I've stopped telling people. They look at my hat."]))
 	G.save()
 
 

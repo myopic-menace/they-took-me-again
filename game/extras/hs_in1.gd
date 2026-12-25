@@ -370,7 +370,7 @@ static func meet(s: Story, who: String) -> bool:
 static func _box(s: Story, i: int) -> void:
 	var g := s.g
 	if not HsHomes.rested("box", 240.0):
-		g.bark(Fresh.of(["He's still getting over the last one. He's gone a bit PALE.", "One at a time. He's got a SYSTEM. The system's lying down."]))
+		g.bark(Fresh.of(["He's still getting over the last one. He's gone a bit PALE.", "One at a time. He's got a SYSTEM. The system's lying down.", "Not yet. He's writing that one down on his arm."]))
 		return
 	var n := HsHomes.num("boxes")
 	if i != n: # they come out in the order they're written

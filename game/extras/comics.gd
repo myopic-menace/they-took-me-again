@@ -380,7 +380,7 @@ static func _read(s: Story) -> void:
 		await g.play(Reader.new({"id": pick}))
 		G.nerve = minf(1.0, G.nerve + 0.15)
 		if first: Traits.learn("sit", 1.0)
-		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the SAME.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere."]))
+		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the SAME.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere.", "He SAID he'd come back. It's right there in the bubble.", "I've got a theory about page nine. I've got nobody to tell. I'll tell EVERYBODY.", "To be continued. They've always got to do that. I've got a LIFE to live, in between."]))
 		if g.robot: return
 
 

@@ -341,7 +341,7 @@ func night(mate: String, first := false) -> bool:
 	g.loose()
 	_on = false
 	if not first:
-		await talk([["Gordy", "NORB! And a friend! I don't believe it! I REALLY don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are BIASED. Against ANSWERS.", "I knew all of it. I just knew it LATER.", "My pencil was wrong."])]])
+		await talk([["Gordy", "NORB! And a friend! I don't believe it! I REALLY don't!"], ["Agnes", "Well done, dear. I did leave you the hard ones."]] if won else [["Gordy", Fresh.of(["Good try, table five!", "Round of applause for the man in the hat!", "Same time next week, friend."])], ["Norb", Fresh.of(["The questions are BIASED. Against ANSWERS.", "I knew all of it. I just knew it LATER.", "My pencil was wrong.", "I knew what they MEANT. They should've asked what they meant.", "We came close. Close is a kind of table."])]])
 	G.save()
 	return won
 

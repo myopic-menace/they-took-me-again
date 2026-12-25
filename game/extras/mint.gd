@@ -294,7 +294,7 @@ static func _pack(s: Story, k: int) -> void:
 	if first:
 		await g.talk([["Norb", "There'll be more. People drop things. People have always been CARELESS with what matters."], ["Norb", "And half this town's got a few at the back of a drawer. I'll ask. Politely. With my ELBOWS."]])
 		if g.place.key == "basement": _shelf(g.place)
-	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer."]))
+	else: g.bark(Fresh.of(["The gum's from 1989. I've left it in. It's a WITNESS.", "A double. That isn't a waste. That's CURRENCY.", "I opened that with my teeth. Like a gentleman.", "I know this ink. They only made that blue for ONE summer.", "Nine commons, and a coupon. The coupon's from a DIFFERENT country.", "I sorted them by how they made me feel. Then by number.", "They've spelled \"gauntlet\" wrong. That's either a mistake, or it's RETIREMENT.", "I kept the wrapper flat. You never know. I've got forty of them, never knowing."]))
 	_all(s)
 
 

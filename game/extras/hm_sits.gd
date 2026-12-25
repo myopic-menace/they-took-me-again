@@ -421,7 +421,7 @@ func used(id: String) -> bool:
 			return true
 		hand = f.what
 		Sound.play("item")
-		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "That's where I'd have put it."])])
+		g.bark("Got %s. %s" % [hand, "Now, before she HEARS." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "Not there. He's laughing somewhere.", "I've been beaten by a person with a bedtime.", "That's where I'd have put it."])])
 		return true
 	if id == "hm_l_treats":
 		busy_dog = by(14.0, 10.0)

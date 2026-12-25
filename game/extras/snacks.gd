@@ -221,7 +221,7 @@ static func _mixed(s: Story, pick: Array, score: float) -> void:
 		box()["browns"] = int(box().get("browns", 0)) + 1
 		Sound.play("groan", -6.0)
 		var near := RECIPES.any(func(q: Array) -> bool: return not sub("made").has(q[0]) and int(q[2] == pick[0]) + int(q[3] == pick[1]) + int(q[4] == pick[2]) == 2)
-		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
+		await g.talk([["Norb", Fresh.of(["It's Brown.", "It's gone Brown. It's a KIND of Brown.", "Brown. We meet again.", "I had such hopes for that. They were Brown.", "It's Brown. But it's TRYING.", "That's Brown, with a bit of an accent."])], ["Norb", "Two thirds of that was RIGHT, though. I can taste a better drink behind it." if near else "It isn't even close to anything. It's a drink with no NEIGHBORS."]])
 		G.save()
 		return
 	var q := find(id)
@@ -273,7 +273,7 @@ static func tick(g: Game, dt: float) -> void:
 			box()["on"] = ""
 			G.fizz = maxf(0.15, G.fizz - 0.12)
 			Sound.play("groan", -6.0)
-			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY."]))
+			g.bark(Fresh.of(["It's worn off. I can feel my own CHIN again.", "And there's the bill.", "It's over. It wants to say goodbye. PERSONALLY.", "That's it gone. I can hear my normal ears again.", "I'm back to regular. It's a bit quiet in here.", "It's worn off. I was somebody ELSE for a minute. I liked him."]))
 		return
 	var q := find(id)
 	var side: String = q[7]

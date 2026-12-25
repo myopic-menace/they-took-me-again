@@ -368,7 +368,7 @@ static func _go(g: Game, dt: float) -> void:
 				ev.say = 14.0
 				for w: String in g.place.folk:
 					if w in Astir.FOLK and g.place.folk[w].position.distance_to(me) < 7.0 and g.place.folk[w].pose != "lie":
-						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming."]), g.place.folk[w])
+						g.bark(Fresh.of(["Who turned that OFF?", "I was in the middle of something.", "I can hear the fridge NOT humming.", "It's gone dark. This is EXACTLY what the pamphlet said.", "Nobody move. I know where everything is. ...That was my shin."]), g.place.folk[w])
 						break
 			if ev.t > ev.limit: missed(g, "The power went out. The Sheriff hit the box with a shoe, and it came back on. He's kept the shoe.", "It's back on. I did that. With my MIND.")
 		"cow": _cow(g, dt, me)

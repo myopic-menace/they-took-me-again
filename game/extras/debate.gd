@@ -473,7 +473,7 @@ static func mic(s: Story) -> void:
 		await s.say("Norb", "I'm not going to SING, Wanda.")
 		await s.say("Wanda", "One at a time, then. You keep the mic till somebody shuts you up.")
 		g.hush()
-	await s.say("Norb", Fresh.of(["It's on. It's been on this whole TIME.", "Testing. TESTING. One, two. ...That's all the numbers I need.", "There's nobody in line. That's because they're AFRAID."]))
+	await s.say("Norb", Fresh.of(["It's on. It's been on this whole TIME.", "Testing. TESTING. One, two. ...That's all the numbers I need.", "There's nobody in line. That's because they're AFRAID.", "Is this thing... yes. I can hear myself. I sound CORRECT.", "I've brought my own water. I've brought my own POINTS.", "I'll go first. I've been going first since breakfast."]))
 	var i := await g.ask(["Take on all comers (best: %d in a row)" % int(b.get("mic", 0)), "Leave it"])
 	g.hush()
 	if i != 0:
