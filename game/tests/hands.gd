@@ -737,6 +737,8 @@ func addresses() -> void:
 			var id := str(q.get("at", ""))
 			var a: Variant = g.story.target(id) if q.get("place", "pudding") == "pudding" and ":" not in id else null
 			if a == null: continue
+			var who: Person = g.place.folk.get(id.substr(1)) if id.begins_with("@") else null
+			if who and who.has_meta("home"): a = who.get_meta("home")[0] # out for a walk, till somebody wants them
 			var said := Atlas.address(g.place, a)
 			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another
