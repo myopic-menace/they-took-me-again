@@ -304,6 +304,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind != "sd_stud": return false
 	m.size = Vector3(0.5, 0.03, 0.5)
+	m.swept(Vector3(0, 0.002, 0), 1.3, 1.3)
 	m.cyl(Vector3.ZERO, 0.24, 0.22, 0.03, Color("d8a83a"), 0, 0.3, 14)
 	m.cyl(Vector3(-0.07, 0.03, 0), 0.075, 0.075, 0.006, Color("6a4a18"), 0, 0, 9)
 	m.box(Vector3(0.07, 0.033, 0), Vector3(0.18, 0.006, 0.03), Color("6a4a18"))

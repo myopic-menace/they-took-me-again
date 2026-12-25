@@ -83,6 +83,7 @@ static func _sign(p: Place, id: String, x: float, z: float, words: String, name_
 
 
 static func hello(s_: Story, who: String) -> bool:
+	if not s_.g.place.folk.has(who): return false # just gone home
 	if came() == "" or s_.g.place.key != "pudding": return false
 	var l: Array = {MIKE: [[[MIKE, "I stayed. There's a hum under this bowling alley."], ["Norb", "I know."], [MIKE, "Don't tell me what it is."], ["Norb", "...I'd never."]], [[MIKE, "It goes up half a note on Thursdays."], ["Norb", "That's the tray bake."]], [[MIKE, "Listen."], ["Norb", "I can't hear anything."], [MIKE, "I know. Isn't it GOOD?"]]],
 		"Superfan": [[["Superfan", "I love your costume!"], ["Norb", "It's not a costume. It's my CLOTHES."], ["Superfan", "He's so in CHARACTER."]], [["Superfan", "I've been the Zib for three conventions."], ["Norb", "What's it like?"], ["Superfan", "People are nice to you. You just wave."]]],

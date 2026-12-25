@@ -80,10 +80,17 @@ func _fact(k: String) -> void:
 	G.flags[k] = true
 	Sound.play("clue", -6.0)
 	g.ui.toast("In the notebook", FACTS[k], UI.AMBER)
+	await _all_four()
+
+
+## Held from the first moment to the last: quitting in a pause here would leave him with four facts and nothing to do.
+func _all_four() -> void:
 	if G.did("nr_brad") and G.did("nr_mom") and G.did("nr_steve") and G.did("nr_plate"):
+		g.lock()
 		await g.wait(0.4)
 		await talk([[ME, "Four facts. One hat. I laid them end to end. They pointed in every direction but one."], [ME, "And that's when I saw him. Through the glass. White coat. Orange shoes. Leaving."], [null, "honk"], ["Norb", "The MAYOR."]])
 		s.done("nr_facts")
+		g.loose()
 
 
 func steps() -> Array:
@@ -122,7 +129,7 @@ func steps() -> Array:
 				await talk([[ME, "The scene of the crime. One plate. One smear of ranch. The smear was still warm. The plate was a stranger to me."], ["Norb", "The flag's gone. He took the FLAG. That's a trophy hunter."], ["Norb", "And there's a belly print in the pie dust. Counter height. That's a man. That's about a man and three QUARTERS."]])
 				await _fact("nr_plate"),
 			"@Brad": _brad, "@Mom, singing": _mom, "@Regular Steve": _steve,
-			"@Wanda": func() -> void: await talk([["Wanda", "You're doing great, hon. Do you want a candle?"], [ME, "I told her no. I do my best work in the dark. That's what the electric company tells me."]]),
+			"@Wanda": func() -> void: await _all_four() if _next_fact() == "@Wanda" else await talk([["Wanda", "You're doing great, hon. Do you want a candle?"], [ME, "I told her no. I do my best work in the dark. That's what the electric company tells me."]]),
 			"@Sheriff Buckley": func() -> void: await talk([[ME, "Buckley. Dirtiest cop in the city. He'd been on the take for years. Mostly he took pie."], ["Sheriff Buckley", "I paid for this pie, Norbert."], [ME, "That's what they all say. He had a receipt. The good ones always do."]]),
 			"@Gus": func() -> void: await talk([[ME, "The piano man knew one note. He played it like it owed him money."], ["Gus", "...Is this on?"]]),
 			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I saw the whole thing, young man."], ["Norb", "WHAT did you see?"], ["Mrs. Hendershot", "Nothing. It was dark. I saw ALL of it."]]),
