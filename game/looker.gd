@@ -66,6 +66,27 @@ func words(on: Mini, at: Vector2, wide: float, most := 150.0) -> void:
 	on.draw_multiline_string(f, at + Vector2(10, 7 + f.get_ascent(px)), line, HORIZONTAL_ALIGNMENT_LEFT, wide - 20, px, -1, Color("2a2620"))
 
 
+# ================================================================ what it's like out
+
+## A game that's outdoors has the same snow lying about, and the same time of night, as it has when he steps out of it.
+static var hold := false # for pictures: there is
+static func white() -> bool: return hold or Game.me != null and Game.me.place != null and Seasons.white(Game.me.place)
+
+static func dark() -> bool: return Game.me != null and Game.me.place != null and Game.me.place.sky and Hours.dark(Game.me.hour)
+
+static func sky(c: Color) -> Color:
+	if white(): c = c.lerp(Color("c6d0da"), 0.75)
+	return c.lerp(Color("232c4a"), 0.8) if dark() else c
+
+## Grass, or a road, or a roof. How much of it's under the snow.
+static func ground(c: Color, under := 0.94) -> Color:
+	if white(): c = c.lerp(Color("e6edf4"), under)
+	return c.darkened(0.38) if dark() else c
+
+## And a pond's frozen.
+static func water(c: Color) -> Color: return ground(c, 0.62)
+
+
 # ================================================================ where it is
 
 ## Behind a game: Mom's kitchen, the diner, and so on. They're all on the dark side, so that what matters stands out.

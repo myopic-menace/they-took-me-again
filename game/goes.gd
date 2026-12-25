@@ -328,7 +328,7 @@ func place(r: Rect2) -> void:
 	if over > 0: jump = absf(sin(out * 9.0)) * 7.0 * maxf(0.0, 1.0 - out)
 	match set_:
 		"mayor":
-			outside(r, Color("8ab4cc"), Color("b0aa98"))
+			outside(r, Color("8ab4cc"), Looker.ground(Color("b0aa98")))
 			m.draw_rect(Rect2(a + Vector2(330, 120), Vector2(110, 140)), Color("a89a86"))
 			m.draw_rect(Rect2(a + Vector2(700, 90), Vector2(148, 170)), Color("9a6a58"))
 			for i in 4: m.draw_rect(Rect2(a + Vector2(716 + (i % 2) * 66, 108 + (i / 2) * 62), Vector2(40, 42)), Color("d8e4e8"))
@@ -404,7 +404,7 @@ func place(r: Rect2) -> void:
 					m.draw_rect(Rect2(h + Vector2(-20, -48), Vector2(40, 22)), Color("e0c078"))
 				else: for q in 5: m.draw_circle(h + Vector2(-26 + q * 13, -26 - sin(q * PI / 4.0) * 7.0), 11, Color("d8a850"))
 		"crow":
-			outside(r, Color("9ab8c8"), Color("b89a58"))
+			outside(r, Color("9ab8c8"), Looker.ground(Color("b89a58")))
 			for i in 25: m.draw_line(a + Vector2(i * 34 + 6, 268), a + Vector2(i * 34 + 2, 168 + fmod(i * 37.0, 30)), Color("8a9a4a"), 8)
 			var c := spot
 			m.draw_line(c, c + Vector2(0, -200), Color("6a4a30"), 9)
@@ -424,13 +424,13 @@ func place(r: Rect2) -> void:
 				m.draw_colored_polygon([b + Vector2(-20, -27), b + Vector2(-20, -21), b + Vector2(-32, -23)], Color("c8963a"))
 				m.draw_circle(b + Vector2(-15, -26), 2, Color.WHITE)
 		"dessie":
-			outside(r, Color("a0bcc8"), Color("4a7a90"))
+			outside(r, Color("a0bcc8"), Looker.water(Color("4a7a90")))
 			for i in 9: m.draw_line(a + Vector2(fmod(i * 173.0 + m.t * 9.0, 800), 260 + fmod(i * 47.0, 90)), a + Vector2(fmod(i * 173.0 + m.t * 9.0, 800) + 46, 260 + fmod(i * 47.0, 90)), Color(1, 1, 1, 0.25), 3)
 			m.draw_rect(Rect2(a + Vector2(0, 326), Vector2(370, 18)), Color("9a7650"))
 			for i in 4: m.draw_rect(Rect2(a + Vector2(20 + i * 100, 344), Vector2(16, 26)), Color("6e5236"))
-			m.draw_rect(Rect2(a + Vector2(56, 230), Vector2(8, 98)), Color("6e5236"))
-			m.draw_rect(Rect2(a + Vector2(16, 196), Vector2(92, 46)), Color("e8dcc0"))
-			m.middle(a + Vector2(62, 226), "NO MONSTER", 15, Color("7a3a2a"), Kit.bold)
+			m.draw_rect(Rect2(a + Vector2(50, 180), Vector2(8, 148)), Color("6e5236"))
+			m.draw_rect(Rect2(a + Vector2(8, 140), Vector2(92, 46)), Color("e8dcc0"))
+			m.middle(a + Vector2(54, 170), "NO MONSTER", 15, Color("7a3a2a"), Kit.bold)
 			m.draw_set_transform(a + Vector2(640, 306), 0.0, Vector2(1.0, 0.4)) # something's down there
 			for i in 5: m.draw_arc(Vector2.ZERO, fmod(m.t * 26.0 + i * 22.0, 110.0), 0, TAU, 32, Color(1, 1, 1, 0.22 * (1.0 - fmod(m.t * 26.0 + i * 22.0, 110.0) / 110.0)), 3)
 			m.draw_set_transform(Vector2.ZERO)
@@ -446,7 +446,7 @@ func place(r: Rect2) -> void:
 			m.middle(a + Vector2(635, 222), "(we can see you)", 16, Color("6a7080"))
 			if kind == "drop": m.draw_rect(Rect2(a + Vector2(560 + goal * 200.0 - 44, 316), Vector2(88, 48)), Color("b08a5a"))
 		"hangup":
-			outside(r, Color("2c3454"), Color("3c5040"))
+			outside(r, Color("2c3454"), Color("8e9cb0") if Looker.white() else Color("3c5040"))
 			for i in 30: m.draw_circle(a + Vector2(fmod(i * 197.0, 848), 66 + fmod(i * 53.0, 130)), 1.8, Color(1, 1, 1, 0.7))
 			m.draw_rect(Rect2(a + Vector2(562, 256), Vector2(210, 58)), Color("5aa0a8"))
 			m.draw_colored_polygon([a + Vector2(598, 256), a + Vector2(620, 212), a + Vector2(716, 212), a + Vector2(738, 256)], Color("f0ece0"))
@@ -473,9 +473,8 @@ func place(r: Rect2) -> void:
 
 
 func outside(r: Rect2, sky: Color, ground: Color) -> void:
-	var dim := 0.5 if Game.me and Hours.dark(Game.me.hour) else 0.0 # it's as late as it is out there
-	m.draw_rect(r, sky.lerp(Color("232c4a"), dim * 1.6))
-	m.draw_rect(Rect2(r.position + Vector2(0, 256), Vector2(848, 120)), ground.darkened(dim * 0.8))
+	m.draw_rect(r, Looker.sky(sky) if set_ != "hangup" else sky) # that one's always at night
+	m.draw_rect(Rect2(r.position + Vector2(0, 256), Vector2(848, 120)), ground)
 
 
 func inside(r: Rect2, wall: Color, floor_: Color) -> void:

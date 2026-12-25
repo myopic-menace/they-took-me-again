@@ -1035,7 +1035,7 @@ class Shot extends Mini:
 		of = o.of
 		it = {"duckpond": Vector2(300, 150), "stevebox": Vector2(280, 230), "gnome0": Vector2(420, 262)}[of]
 		if of == "gnome0": view = Vector2(540, 220)
-		at = Vector2(600, 200)
+		at = Vector2(600, 200).clamp(view / 2, Vector2(840, 350) - view / 2)
 		for i in 2: ducks.append(Vector2(randf_range(0.0, 3.0), 0.9 - i * 0.25))
 
 	func held() -> bool:
@@ -1108,7 +1108,7 @@ class Shot extends Mini:
 		frame(WHAT[of][0], WHAT[of][1] % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 350))
 		var a := r.position
-		draw_rect(r, Color("8ec4dc"))
+		draw_rect(r, Looker.sky(Color("8ec4dc")))
 		match of:
 			"duckpond": _pond(a)
 			"stevebox": _box(a)
@@ -1130,17 +1130,17 @@ class Shot extends Mini:
 		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given UP. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
 
 	func _grass(a: Vector2, y: float) -> void:
-		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Color("7aa84e"))
-		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Color("5e8a3c"), 2)
+		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Looker.ground(Color("7aa84e")))
+		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Looker.ground(Color("5e8a3c"), 0.7), 2)
 
 	func _pond(a: Vector2) -> void:
 		_grass(a, 110)
 		for i in 7:
 			draw_rect(Rect2(a + Vector2(40 + i * 124, 60), Vector2(12, 56)), Color("6a4a30"))
-			draw_circle(a + Vector2(46 + i * 124, 46), 38, Color("4a7a3e") if i % 2 else Color("56884a"))
+			draw_circle(a + Vector2(46 + i * 124, 46), 38, Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7))
 		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
-		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Color("4a90b0"))
-		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Color("66aecb"))
+		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Looker.water(Color("4a90b0")))
+		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Looker.water(Color("66aecb")))
 		draw_rect(Rect2(a + Vector2(294, 170), Vector2(10, 54)), Color("6a4a30"))
 		draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("f0e8d0")); draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("6a4a30"), false, 3)
 		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
@@ -1184,8 +1184,8 @@ class Shot extends Mini:
 		draw_line(s + Vector2(30, -156), s + Vector2(62, -190 + wave), Color("b09a70"), 15); draw_circle(s + Vector2(64, -196 + wave), 10, Color("a48cc4"))
 
 	func _gnomes(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(840, 190)), Color("9acbe0"))
-		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0"))
+		draw_rect(Rect2(a, Vector2(840, 190)), Looker.sky(Color("9acbe0")))
+		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0") if not Looker.white() else Color("eef0ec"))
 		draw_rect(Rect2(a + Vector2(560, 40), Vector2(230, 150)), Color("d8ccb4")) # our house, next door
 		draw_colored_polygon([a + Vector2(530, 44), a + Vector2(820, 44), a + Vector2(760, 0), a + Vector2(590, 0)], Color("8a4a42"))
 		draw_rect(Rect2(a + Vector2(640, 92), Vector2(54, 98)), Color("5a3a2e"))
@@ -1314,7 +1314,7 @@ class Herd extends Mini:
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		var night: bool = o.get("night", false)
-		draw_rect(r, Color("1c2440") if night else Color("9acbe0"))
+		draw_rect(r, Color("1c2440") if night else Looker.sky(Color("9acbe0")))
 		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
 		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
 		if night: # in the corn
@@ -1323,8 +1323,8 @@ class Herd extends Mini:
 			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
 			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
 			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("5a6a48") if night else Color("7aa84e"))
-		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Looker.ground(Color("5a6a48"), 0.35) if night and Looker.white() else Color("5a6a48") if night else Looker.ground(Color("7aa84e")))
+		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Looker.ground(Color("5e8a3c"), 0.7), 2)
 		if not night:
 			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
 			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
@@ -1710,10 +1710,10 @@ class Stairs extends Mini:
 		draw_rect(r, Color("f0c8a0"))
 		draw_rect(Rect2(a, Vector2(840, 120)), Color("e8b0a0"))
 		draw_circle(a + Vector2(640, 128), 44, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Color("7aa84e"))
+		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Looker.ground(Color("7aa84e")))
 		for i in 14: draw_rect(Rect2(a + Vector2(i * 62 + 12, 196), Vector2(8, 34)), Color("8a6a48"))
 		draw_rect(Rect2(a + Vector2(0, 204), Vector2(840, 6)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Color("6a963e"))
+		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Looker.ground(Color("6a963e"), 0.8))
 		for i in 3 - k: # the hay's a step lower for each one
 			for q in 3 - k - i: _bale(a + Vector2(180 + i * 105, FLOOR - q * HIGH))
 		_side(a + Vector2(120, FLOOR), 3)
@@ -2075,8 +2075,8 @@ class Envelopes extends Mini:
 		frame("MOM'S MAIL", "%s, left or right. Is it EVIDENCE? Mom's on her way." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
-		draw_rect(r, Color("8ec0dc"))
-		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Color("74a452"))
+		draw_rect(r, Looker.sky(Color("8ec0dc")))
+		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Looker.ground(Color("74a452")))
 		draw_rect(Rect2(a + Vector2(30, 88), Vector2(800, 16)), Color("cfc4ac")) # the path, from the front door
 		draw_rect(Rect2(a + Vector2(700, 4), Vector2(126, 84)), Color("e8dcc0")); draw_colored_polygon([a + Vector2(686, 14), a + Vector2(838, 14), a + Vector2(838, 0), a + Vector2(700, 0)], Color("8a5a4a"))
 		draw_rect(Rect2(a + Vector2(744, 30), Vector2(36, 58)), Color("6a4030"))
