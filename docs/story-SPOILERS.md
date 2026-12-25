@@ -19,7 +19,7 @@ Don't read this if you want to play the game first. Don't put any of it in pull 
 | 4 | board, bill, tail, bowl, lane13 | Thursday. He follows Mom to the bowling alley |
 | 5 | arrive, museum, mild, meet_zib, moms, alarm | The homeworld. Zib is the voice on the radio. The mothers explain. Earth's paperwork has run out |
 | 5, the Moon | moonpark, moonlost, moonfuel, moonswitch, moonhome | Glorna's saucer runs out of gas. The Moon is a rest stop, its near side is plywood, and Kevin, left behind in 1972, has a switch for it. Norb turns off the Moon |
-| 6 | signs, audit, finish, verdict, after | He goes outside and gets the town's signatures, then "well, ACTUALLY"s the Auditor |
+| 6 | signs, audit, finish, verdict, sunup, after | The saucer's lifting the town. Each signature needs what the experiments practiced him for: small talk with the Sheriff, half a cookie with Mrs. Hendershot, catching Wanda (a trust fall the other way round), looking Brad in the eye, boring Kiran calm. Each writes a REASON he isn't allowed to read; the Auditor reads them out against Exhibit E, the applicant himself. The Auditor turns out to be a "well, actually" person: whatever he can check keeps him awake, so Norb tells him about the dishes, and a Sunday when nothing happened. Mom leaves him a cardigan and tuna. Then the square at sunup, and a tree |
 
 ## The Sub-Basement Files (zibs.gd)
 

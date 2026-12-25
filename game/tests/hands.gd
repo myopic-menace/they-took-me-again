@@ -14,6 +14,7 @@ func check(ok: bool, what: String) -> void:
 
 func frames(n: int) -> void:
 	for i in n:
+		if g and g.ui and g.ui.over.get_child_count() > 0 and page() is Turns.Desk: page().robot = true # what a case has him work out first
 		await get_tree().process_frame
 
 
@@ -478,7 +479,7 @@ func own_way() -> void:
 	G.follow = "tenders"
 	g.story._case("tenders")
 	var asked := 0
-	for i in 400:
+	for i in 1200:
 		if g.ui._asking:
 			var n: int = g.ui.choices.get_child_count()
 			asked += 1
@@ -488,6 +489,7 @@ func own_way() -> void:
 			else:
 				check(n == 2 and int(G.cases.tenders) > 0, "his own way leaves two, and he has to say which (%d)" % n)
 				break
+		elif page() != null and not page().ended: page().end(1.0) # the last thing to work out, before the names
 		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(asked == 2, "and he's asked again")
@@ -561,9 +563,10 @@ func clued() -> void:
 	check(Clues.got("tenders").size() == c.stops.size() - 1, "a clue for every stop he's been to, and none for the rest")
 	G.cases["tenders"] = c.stops.size()
 	g.story._case("tenders")
-	for i in 200:
+	for i in 900:
 		if g.ui._asking: break
-		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		if page() != null and not page().ended: page().end(1.0) # there's one last thing to work out first
+		elif g.ui.talk.visible: await press(JOY_BUTTON_A)
 		await frames(3)
 	check(g.ui._asking and g.ui.notes.is_visible_in_tree(), "his clues are there when he's asked for a name")
 	await frames(3)
