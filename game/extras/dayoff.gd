@@ -23,7 +23,7 @@ const FACTS := [
 
 const CASES := [
 	{"id": "dayoff", "from": 7, "needs": ["ch9"], "sticker": "stamp", "gift": "ao_form", "tell": 4, "title": "No Further Action", "lead": "There's a notice on my trash can. It's got a number, and a STAMP. Somebody's inspecting this town. AGAIN.",
-		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Tuesday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
+		"post": ["TOWN FOUND ADEQUATE", "\"We'll take it,\" says Sheriff", "Pudding Falls gave a full civic welcome on Thursday to a man who'd come to read a meter. He has asked if he can come back next month. He has asked if there'll be a band."],
 		"stops": [
 			{"at": "normbin", "place": "pudding", "hint": "The trash can, out front. There's something STAPLED to it.", "got": "\"No. 1. Trash can.\" He'd only just got here. He hadn't warmed up.", "talk": [["Norb", "\"NO. 1. TRASH CAN. HOLDS TRASH. ADEQUATE.\""], ["Norb", "It's got a number. It's got a stamp. It's in very NEAT handwriting."], ["Norb", "I know what this is. Somebody's INSPECTING us. The last time we got inspected, they took the town UP."], ["Norb", "...And it says number ONE. So there's a number TWO."]], "story": "ao_notes"}],
 		"at": "@Mom", "place": "pudding", "hint": "He's gone home. There's one thing left in the file. Mom's in the kitchen.", "talk": [["Norb", "I don't get it, Mother. It was his day OFF. He still put a notice on everything he saw."], ["Mom", "Not everything, hon. He walked right by the bank."], ["Norb", "..."], ["Mom", "What do you think he put them on for?"]],
@@ -60,7 +60,7 @@ static func about(who: String) -> Array:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or not over() or G.flags.has("resume") or G.special != "": return
-	if not p.things.has("ao_kept"): p.put("ao_note", 93.9, 32.9, 90, {"no": "5"}, Places.u("ao_kept", "Notice No. 5", "\"BENCH. ADEQUATE.\" And that's crossed out. \"NICE.\" ...That's ME, that is.", {"free": true}))
+	if not p.things.has("ao_kept"): p.put("ao_note", 93.9, 32.9, 90, {"no": "5"}, Places.u("ao_kept", "Notice No. 5", "\"BENCH. ADEQUATE.\" And that's crossed out. \"NICE.\" ...He means ME.", {"free": true}))
 	if not p.folk.has(LEN): p.person(LEN, 95.4, 35.6, 20, "stand")
 
 
@@ -135,7 +135,7 @@ func _auditor(x: float, z: float, turn: float, pose := "stand") -> Person:
 	return p
 
 
-# ---------------------------------------------------------------- TUESDAY MORNING
+# ---------------------------------------------------------------- THURSDAY MORNING
 
 func _notices() -> void:
 	if G.place != "pudding" or s.now.id != "ao_notes": return
@@ -183,7 +183,7 @@ func _n4() -> void:
 		_again(["\"UNABLE TO FILE.\" There's a crumb on it. It's been LAMINATED by butter.", "Wanda's put out the good napkins. They've got a FOLD in them."])
 		return
 	await _note("ao_n4", [["Norb", "\"NO. 4. PIE. ASKED FOR ONE. WAS GIVEN ONE. WAS ASKED IF I WANTED MORE. UNABLE TO FILE.\""], ["Wanda", "Big quiet fella. He looked at that pie till it went cold, sugar. Then he ate it all at once, and he had to hold on to the table."],
-		["Norb", "What did he SAY?"], ["Wanda", "He said, \"Is it always this?\" I said, \"Tuesdays it's cherry.\""], ["Norb", "That's CODE."], ["Wanda", "He left a tip. It's a receipt for a tip."], ["Norb", "Did he have anything WITH him?"], ["Wanda", "Something flat, under his arm. Blue. He wouldn't put it down. I set a plate on it, and he moved the plate."],
+		["Norb", "What did he SAY?"], ["Wanda", "He said, \"Is it always this?\" I said, \"Thursdays it's cherry.\""], ["Norb", "That's CODE."], ["Wanda", "He left a tip. It's a receipt for a tip."], ["Norb", "Did he have anything WITH him?"], ["Wanda", "Something flat, under his arm. Blue. He wouldn't put it down. I set a plate on it, and he moved the plate."],
 		["Norb", "It's a CLIPBOARD. A blue one. That's the highest KIND."], ["Norb", "\"NEXT: SIT DOWN.\" ...That's either a bench or a THREAT."]])
 
 
@@ -282,7 +282,7 @@ func _met() -> void:
 	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the AUDITING?\""])
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what CHANGED?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
-		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a job since 2004. I've sat in one chair until it was a different SHAPE. You have come to the greatest living EXPERT."]])
+		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day OFF?"], [AUD, "I have brought a pencil."], ["Norb", "..."], ["Norb", "Sir. I haven't had a MONDAY since 2004. You have come to the greatest living EXPERT."]])
 	s.done("ao_porched")
 
 
@@ -515,7 +515,7 @@ func _supper() -> void:
 
 func _steps() -> Array:
 	var l := [
-		{"id": "ao_notes", "place": "pudding", "spot": "porch", "turn": 0.0, "hour": 9.0, "title": ["TUESDAY. NINE IN THE MORNING.", "Adequate"], "goal": NOTES[0][1], "sub": NOTES[0][2], "goals": NOTES, "need": ["ao_called"], "at": func() -> String: return _next(NOTES), "cast": _notices, "run": _notes_run,
+		{"id": "ao_notes", "place": "pudding", "spot": "porch", "turn": 0.0, "hour": 9.0, "title": ["THURSDAY. NINE IN THE MORNING.", "Adequate"], "goal": NOTES[0][1], "sub": NOTES[0][2], "goals": NOTES, "need": ["ao_called"], "at": func() -> String: return _next(NOTES), "cast": _notices, "run": _notes_run,
 			"on": {"ao_t2": _n2, "ao_t3": _n3, "ao_t4": _n4, "ao_t5": _n5,
 				"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "This one's a quarter inch over, dear. It's always that one."]]),
 				"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "If anybody asks, son, it was here when I got here."]]),
