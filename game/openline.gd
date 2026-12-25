@@ -60,7 +60,7 @@ const MOM := [
 const POSTS := [
 	["Enhanced the photo", "TruthHound_88, 1 reply", "The blur's got a smaller blur inside it.\n\nIt looks like it's holding its HAND.\n\n> MOM_55: THATS SWEET"],
 	["How do I leave a group", "GusT, 0 replies", "I mean physically. There's six guys at my gate with matching shirts. I just wanted to talk about tractors."],
-	["FOUND: black hat", "WandaAtTheComet, 5 replies", "Booth six. Describe the lining.\n\n> TruthHound_88: burgundy\n\n> WandaAtTheComet: What's on it\n\n> TruthHound_88: please check your private messages"],
+	["FOUND: black hat", "WandaAtTheComet, 5 replies", "Booth four. Describe the lining.\n\n> TruthHound_88: burgundy\n\n> WandaAtTheComet: What's on it\n\n> TruthHound_88: please check your private messages"],
 	["Etiquette", "BelieverInSurface, 1 reply", "WHEN A HUMAN SAYS \"PULL UP A CHAIR\", HOW FAR UP DO THEY USUALLY LIKE IT?\n\n> GusT: Depends on the chair"],
 	["I owe this board an apology", "GasMan_Dale, 0 replies", "Went back with proper equipment. It wasn't swamp gas.\n\nIt was regular gas. I regret the trip."],
 	["My dog can tell the time", "MapleWitness, 2 replies", "Every day at five he stands at the door. Today I came home at four, and caught him moving the little hand.\n\n> SourceGuy: Source?\n\n> MapleWitness: he won't talk"],

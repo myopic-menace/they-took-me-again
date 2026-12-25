@@ -30,6 +30,7 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 const ECHO := {
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My FIRST.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit DOWN.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
+	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},
 	"sd_hydrants": {"Lady With A Leash": "Duchess won't go near the hydrants now, dear. She thinks they're ART."},
 	"sd_knock": {"One Peterson": "Somebody on Biscuit Street's doing percussion. All NIGHT.", "The Other Peterson": "I tapped on our wall last night. He tapped back. We're not discussing it."},
 	"sd_ticket": {"Jogging Man": "Can't stop! They TICKET you!", "Man With A Ladder": "I got a ticket for my ladder. Under \"make\", it says \"tall\"."},
@@ -55,6 +56,7 @@ const ECHO := {
 const WORD := {
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
+	"sd_echo": "There's a sign on Butter Street, up by Ladle Lane. You're supposed to SHOUT at it.",
 	"sd_hydrants": "Have you SEEN the hydrant on Maple Street? The west end. Go and look.",
 	"sd_knock": "There's a new sign up on Biscuit Street. The east end. It's got a TONE.",
 	"sd_ticket": "There's a ticket on that meter on Maple Street. There isn't a car.",

@@ -41,7 +41,7 @@ const THINGS := [
 	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
 	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
 	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's six minutes slow. The bird's doing its BEST."],
-	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth 6. I've cried in it twice. Now I can do it at HOME."],
+	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth four. I've cried in it twice. Now I can do it at HOME."],
 	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my MOOD. They've been on beige for a week."],
 	["normal", "A NORMAL LAMP", "floor", -1, 0, 1, 5, 0, "Steve gave it to me. It's warm. It isn't plugged in."],
 	["barrier", "Sheriff's barricade", "floor", -1, 3, 0, 2, 0, "\"DO NOT CROSS.\" I've crossed it. I live DANGEROUSLY, near my own bed."],

@@ -298,6 +298,7 @@ static func work(s: Story, k: String, extra := 0) -> void:
 	var m: Mini = OddGames.Couch.new(opts) if kind == "couch" else OddGames.Bag.new(opts) if kind == "bag" else OddGames.Wash.new(opts) if kind == "wash" else OddMore.Mow.new(opts) if kind == "mow" else OddMore.Knot.new(opts)
 	g.ui.fade(0.0, 0.3)
 	var n := clampi(int(await g.play(m)), 0, 3)
+	n = g.fair(n)
 	g.loose()
 	put("best_" + k, 4 if n == 0 and first else at("best_" + k) if n < stars(k) or n == 0 else n)
 	put("jobs", at("jobs") + 1)

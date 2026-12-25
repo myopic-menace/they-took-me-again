@@ -333,6 +333,7 @@ static func work(s: Story, k: String) -> void:
 	await g.ui.fade(1.0, 0.3)
 	g.ui.fade(0.0, 0.3)
 	var n := clampi(int(await g.play(game(j[0], o))), 0, 3)
+	n = g.fair(n)
 	g.loose()
 	put("best_" + k, 4 if n == 0 and first else at("best_" + k) if n < stars(k) or n == 0 else n)
 	put("jobs", at("jobs") + 1)
