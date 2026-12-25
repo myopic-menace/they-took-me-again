@@ -69,7 +69,7 @@ const TALES := {
 				[["Odessa", "I've seen it. He mailed it to himself. It's all parking, and he left out the lady with the stairs."], ["Norb", "What lady?"], ["Odessa", "That's what I'm saying."]],
 				[["Odessa", "\"Thank you. I know what you did.\""], ["Norb", "..."], ["Odessa", "..."], ["Odessa", "Baby, that's worse."]],
 				[["Odessa", "You got two. You sent them both back. You wrote \"NICE TRY\" on them."], ["Norb", "That does sound like ME."], ["Odessa", "I'll send it again. Open it this time."]]]],
-		["Mom", [["Mom", "There's a letter for you, hon. You've written \"NOT ME\" on it, but it's got your name on."], ["Norb", "..."], [null, "rustle"], ["Norb", "\"I KNOW WHAT YOU DID. THANK YOU.\""], ["Norb", "What did I DO?"], ["Mom", "You've been all over town, sweetie, asking everybody how they are."], ["Norb", "That was an INTERROGATION."], ["Mom", "I know. They loved it."]],
+		["Mom", [["Mom", "There's a letter for you, hon. You've written \"NOT ME\" next to your name."], ["Norb", "..."], [null, "rustle"], ["Norb", "\"I KNOW WHAT YOU DID. THANK YOU.\""], ["Norb", "What did I DO?"], ["Mom", "You've been all over town, sweetie, asking everybody how they are."], ["Norb", "That was an INTERROGATION."], ["Mom", "I know. They loved it."]],
 			["\"I'm writing BACK.\"", "\"Put it on the REFRIGERATOR.\"", "\"Who's 'The BOYS'?\""], [
 				[["Mom", "That's nice. What'll you put?"], ["Norb", "\"I KNOW WHAT YOU DID, TOO.\""], ["Mom", "She'll keep that, hon."]],
 				[["Mom", "There's a space. I left one, next to mine."]],

@@ -27,7 +27,7 @@ const LIST := {
 		["RE:\nBUTTON", "\"It is. I've sewn it on. But now it's better than the shirt.\""],
 		["RE:\nSHIRT", "There's a shirt in the honesty box. It's been IRONED. There's a note in the pocket. \"Now it matches.\""],
 		["IT FITS", "\"It fits. How did you know my SIZE?\" ...That's what I'd like to know. That's what we'd ALL like to know."],
-		["NO CHARGE", "\"You hang it on the line on Tuesdays. I drive the bus.\" And there's three dozen eggs, with a bow on. There's dust in my eye. It's a FARM. It's mostly dust."]]},
+		["NO CHARGE", "\"You hang it on the line on Tuesdays. I drive the bus.\" And there's three dozen eggs, with a bow on top. There's dust in my eye. It's a FARM. It's mostly dust."]]},
 	"jigsaw": {"place": "pudding", "at": [63.05, 33.2, 0], "name": "Jigsaw", "c": "", "over": "They've started the thousand.", "notes": [
 		["", "A jigsaw. 480 pieces, and a note. \"Please don't help.\" Who'd HELP? ...I've put one in."],
 		["", "There's a second note. \"I only did the edges.\" The edges are DONE. All of them. It's the best PART."],

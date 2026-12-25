@@ -100,7 +100,7 @@ const AWAY := {
 	"Pearl": [["Take a chair. They all wobble. We think it helps."], ["I brought the lemon bars. Nobody has to talk about anything until they've had a lemon bar."]],
 	"Big Ron": [["I drive a truck. Did drive a truck. Do. It depends which week you ask."], ["You all right, buddy? You don't have to be."]],
 	"Neil": [["I didn't sign the sheet. I signed it, and then I crossed it out. And then I felt rude."], ["Does anybody else check the closet? ...Okay. Good. Me neither."]],
-	"Mo": [["There's coffee, hon. It's terrible. It gives us something to agree on."], ["Everybody sits facing the door, the first time. You'll get around to the good chair."]],
+	"Mo": [["There's coffee, love. It's terrible. It gives us something to agree on."], ["Everybody sits facing the door, the first time. You'll get around to the good chair."]],
 	# October, 1994. He's nine.
 	"Mom, 1994": [["I'm right here, sweetheart. I'm just going to stand here a minute."], ["Have you got your shoes on the right feet? Oh, you have. Look at you."]],
 	"Ida, 1994": [["It's past eight, Norbert. I'm not counting. I'm just telling you what it is."], ["Look both ways. I'll look too."]],
