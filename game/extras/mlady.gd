@@ -83,7 +83,7 @@ func ask(l: Array) -> int:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not box().get("done", false) or G.step_id.begins_with("ml_"): return
-	if not p.folk.has("Joyce") and not p.has_node("Joyce"): p.person("Joyce", 19.9, 59.6, 180)
+	if not p.folk.has("Joyce") and not p.has_node("Joyce"): p.person("Joyce", 21.0, 59.6, 180)
 
 
 static func chat(st: Story, who: String) -> Array:
@@ -193,7 +193,7 @@ func _steps() -> Array:
 	{"id": "ml_supper", "aside": true, "no_cases": true, "place": "pudding", "spot": "diner", "turn": 180.0, "hour": 19.0, "title": ["THE GREASY COMET, 7 PM.", "Singles Supper"], "goal": "Go and sit down", "sub": "Corner booth. There's a person in it. She's reading the menu like it's got a FAULT.", "at": "@Joyce", "need": ["ml_ate"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
-			for q: Array in [["Joyce", 19.9, 59.6, 180], ["Bernard", 11.6, 60.0, 180], ["Philippa", 9.0, 60.0, 200], ["Ozzie", 14.4, 59.4, 120]]:
+			for q: Array in [["Joyce", 21.0, 59.6, 180], ["Bernard", 11.6, 60.0, 180], ["Philippa", 9.0, 60.0, 200], ["Ozzie", 14.4, 59.4, 120]]:
 				if not g.place.folk.has(q[0]): g.place.person(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)

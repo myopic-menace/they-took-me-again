@@ -161,7 +161,7 @@ const ALL := {
 		"after": [["Wanda", "Phone's gone quiet, sugar. I'd gotten used to somebody wanting somebody."], ["Sheriff Buckley", "I left a tip on your machine, son. It's me that took out the trash."], ["Mrs. Hendershot", "Your mother rings that phone at ten past, Norbert. And at eleven past she looks out of the window. I've never put that in the log."], ["Kiran", "You brought me a pizza, dude. No reason. I've been trying to work out the reason all WEEK."]]},
 	"egg": {"name": "The Egg", "where": "on the grass, by the library", "near": [["gulp", "post"], ["library", "egg"]], "at": [57.4, 33.9], "prop": "go_egg", "look": ["Listen to the egg", "Listen to the egg", "Look at the nest"],
 		"new": ["There's an egg", "It's on the grass by the library. It's up to my WAIST."],
-		"one": [["Norb", "It's an egg. It's three feet high. Whatever laid that is walking around RELIEVED."], ["Norb", "It's warm. It's in the SUN. I'm not ruling out the sun."]],
+		"one": [["Norb", "It's an egg. It's three feet high. Whatever laid that is walking around RELIEVED."], ["Norb", "It's warm. It's warm all the way AROUND. Somebody's only just got UP."]],
 		"ask": ["Sit on it.", "Draw a face on it."],
 		"did": [[["Norb", "I'm sitting on it. This is what they don't tell you about nature. It's BORING, and it's got a DRAFT."]], [["Norb", "There. He's called Gregory. He looks worried. He's got a lot ahead of him."]]],
 		"gossip": [["Ms. Quill", "I've looked under \"Eggs, large\", Mr. Plunkett. It says \"see: Run\"."], ["Wanda", "I'd need a bigger pan, hon."]],

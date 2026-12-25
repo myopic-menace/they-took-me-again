@@ -28,7 +28,7 @@ static func away(p: Person) -> bool: return WeeHours.away(p)
 
 ## He's in the middle of whatever they're there for, or on his way to it.
 static func needed(g: Game, who: String) -> bool:
-	if WeeHours.needed(g, who): return true
+	if WeeHours.needed(g, who) or Astir._cast(g, who): return true
 	if HOME[who].size() < 3: return false
 	var id: String = HOME[who][2]
 	return G.follow == id or int(G.cases.get(id, 0)) > 0 or Sides.on(id)

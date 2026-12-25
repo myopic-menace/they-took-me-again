@@ -93,7 +93,7 @@ static func _tents(p: Place) -> void:
 	p.put("riser", 26.4, 31.2, 0, {"w": 9.0, "d": 2.2})
 	p.put("eattable", 26.4, 32.8, 0, {}, u("eattable", "The long table", "Forty tenders a plate. There's a bucket under each chair. The bucket isn't for BONES.", {"reach": 2.6}))
 	p.put("board", 26.4, 29.1, 0, {"t": "TENDER EATING, 8 PM", "w": 6.4, "y": 2.1, "h": 0.7, "px": 0.4, "c": "8a2f2a", "tc": "ffe08a"}, {"free": true})
-	p.put("poster", 21.2, 29.08, 0, {"c": "f0e4c8", "t": "CHAMPION\n2024:\nCARL", "px": 0.17}, u("champ", "Champion's wall", "\"CARL. 61 TENDERS.\" Before him, twenty years of the same name. It's been scratched out. With a STAR.", {"reach": 1.4}))
+	p.put("poster", 21.2, 29.08, 0, {"c": "f0e4c8", "t": "CHAMPION\n2017:\nCARL", "px": 0.17}, u("champ", "Champion's wall", "\"CARL. 61 TENDERS.\" Before him, twenty years of the same name. It's been scratched out. With a STAR.", {"reach": 1.4}))
 	p.put("trophytable", 31.0, 30.2, 0, {}, u("eattrophy", "The Golden Tender", "It's a tender. It's gold. It weighs four pounds. I've never wanted ANYTHING before today."))
 	p.put("crumbs", 23.6, 34.4, 30, {}, u("faircrumbs", "Crumbs", "Golden brown. Fresh. Somebody dropped these ON PURPOSE.", {"reach": 1.5, "free": true}))
 	p.put("hay", 21.2, 36.6)
