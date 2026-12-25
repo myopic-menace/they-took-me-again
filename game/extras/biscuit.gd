@@ -43,7 +43,7 @@ const PASSING := {
 	"Welcome Basket Lady": ["There's a pineapple in it, dear. It's getting heavy.", "They're not in. They're NEVER in. The curtains moved.", "I'll just try one more door."],
 	"Census Man": ["Six. Seven. ...Did that one just CLOSE?", "How many of you are there? Just the one? Good.", "I had nine doors this morning."],
 	"Biscuit Street Emmett": ["You've come from CUSTARD, haven't you. I can tell.", "Fine street, this. Straight. Not like some.", "We had the hydrant first."],
-	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Dale looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
+	"Custard Street Pam": ["Watch the grass, hon. It's Custard Street grass.", "Is Emmett looking? Don't look. Is he?", "Biggest spoon in three counties. They've got a HYDRANT."]}
 const SAYS := {
 	"Welcome Basket Lady": [
 		[["Welcome Basket Lady", "New neighbors. Third door along. I made them up a basket."], ["Norb", "That's nice. When did they move in?"], ["Welcome Basket Lady", "1988."]],
@@ -65,7 +65,7 @@ const SAYS := {
 		[["Biscuit Street Emmett", "Forty one to forty. Every night I count sheep, and there's always one EXTRA."]]],
 	"Custard Street Pam": [
 		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it FOR?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
-		[["Norb", "Never been late for WHAT?"], ["Custard Street Pam", "My grandad put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you DO?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
+		[["Norb", "Never been late for WHAT?"], ["Custard Street Pam", "My grandpa put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you DO?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
 		[["Custard Street Pam", "He used to come out here at five, and stand there. Every day. Not at the spoon. By where it POINTS."], ["Norb", "Spoons don't point."], ["Custard Street Pam", "They do if there's sun, hon."]],
 		[["Custard Street Pam", "Is my brother still telling people it was fixed?"], ["Norb", "He says one of you never owned up."], ["Custard Street Pam", "Forty one of us never owned up. We thought it was FUNNY."]],
 		[["Custard Street Pam", "Five o'clock, he'd say. Then he'd go in and have his dinner."]]]}
@@ -75,7 +75,7 @@ const AFTER := {
 		[["Norb", "I found it. The extra vote. It was a dog."], ["Biscuit Street Emmett", "...A DOG?"], ["Norb", "There's a paw on it. He was called Biscuit."], ["Biscuit Street Emmett", "Biscuit voted for CUSTARD?"], ["Norb", "He'd have known what was in it."]],
 		[["Biscuit Street Emmett", "I called Pam. First time since the hydrant. She asked about my gutters. It was nice."]]],
 	"Custard Street Pam": [
-		[["Norb", "Your grandad let the dog vote."], ["Custard Street Pam", "He NEVER."], ["Norb", "It's got a paw print. It's very neat. He stayed inside the BOX."], ["Custard Street Pam", "...He was a very good dog, hon."]],
+		[["Norb", "Your grandpa let the dog vote."], ["Custard Street Pam", "He NEVER."], ["Norb", "It's got a paw print. It's very neat. He stayed inside the BOX."], ["Custard Street Pam", "...He was a very good dog, hon."]],
 		[["Custard Street Pam", "Emmett called. He asked how the spoon was. I nearly fell over."]]]}
 
 ## Through the doors that are shut, by lot. One bit each time he goes by, and then round again.
@@ -89,7 +89,7 @@ const HEARD := {
 	"b6": ["\"Everybody HIDE. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's the ninth.\" \"It's the TENTH, Glen.\""],
 	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Horace.\""],
 	"c5": ["\"Have you got any threes?\" \"Go fish.\"", "\"You've got a three. I can SEE it. It's in your glasses.\"", "\"Go fish.\" \"I've fished, Ethel. I've got the whole SEA in here.\"", "\"...Fine. It was a three.\" \"FORTY YEARS I've waited for that.\""],
-	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Virgil? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Virgil.\""]}
+	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Vernon? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Vernon.\""]}
 ## What he makes of each of those, if anything.
 const MINDS := {
 	"b2": ["I've done that one. You start with the sky. The sky's ALSO blue.", "", "", "I felt that. Through the DOOR."],
@@ -99,7 +99,7 @@ const MINDS := {
 	"b1": ["", "They've lost the remote. It's a day one situation.", "", "He was. They always are.", "All that. For NOTHING."],
 	"b4": ["Somebody's practicing a speech.", "", "Leave the boat IN.", "I'd have cried. If I did that."],
 	"b6": ["I'm not even going IN there.", "I've ruined a surprise party. From OUTSIDE.", "", "It's Thursday. I'm not telling them."],
-	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Horace's NOT the parrot."],
+	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for YEARS.", "So Horace is NOT the parrot."],
 	"c5": ["It's cards. It's always the quiet ones.", "Never play cards in glasses. I've got a whole PAGE on it.", "", "Justice. In a kitchen."],
 	"c7": ["Somebody's learning a language. To get AWAY from here.", "I wouldn't rule it out.", "...I'm going to keep walking.", "I wasn't listening. My HAT was."]}
 const NIGHTS := ["*snoring* ...*different snoring*", "\"Did you lock it?\" \"I locked it.\" \"Did you, though.\"", "\"There's a man outside. He's got a hat on.\" \"There's always a man outside, dear.\""]
@@ -115,7 +115,7 @@ static var _reply: Array = [] # [how long till, what]
 static func box() -> Dictionary: return Extras.box("biscuit")
 static func num(k: String) -> int: return int(box().get(k, 0))
 static func u(id: String, name_: String, look: Variant = "", more := {}) -> Dictionary: return UpPlaces.u(id, name_, look, more)
-static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandad.", "South of the bowling, there are two more streets. One's got a SPOON."]] if OUT else []
+static func left() -> Array: return [["Custard Street's secret", num("box"), 1, "Pam on Custard Street has got a story about her grandpa.", "South of the bowling, there are two more streets. One's got a SPOON."]] if OUT else []
 
 
 # ================================================================ the yards
@@ -181,8 +181,8 @@ static func _backs(p: Place) -> void:
 	for q: Array in [[3.4, 17.6, "e8e4d8"], [19.0, 33.4, "c8a878"], [35.0, 48.4, "e8e4d8"], [74.4, 88.0, "a8b8a0"], [89.6, 103.0, "c8a878"], [104.6, 117.4, "e8e4d8"]]:
 		_yard(p, q[0], q[1], 101.0, 104.4, q[2])
 	# c1: somebody's getting ready for something
-	_put(p, "bsc_line", 8.0, 102.9, 0, {"n": 1}, u("bsc_wash", "Somebody's washing", ["Six shirts. All the same. So he's either very organized, or there are SIX of him.", "It's still wet. It's been here since I moved in. I've lived here all my LIFE."], {"reach": 1.6}))
-	_put(p, "bsc_pool", 14.0, 102.8, 0, {}, u("bsc_duck", "A paddling pool", "There's one duck in it. It's rubber. It's got the whole place to ITSELF. Respect.", {"reach": 1.7}))
+	_put(p, "bsc_line", 8.0, 102.9, 0, {"n": 1}, u("bsc_wash", "Somebody's laundry", ["Six shirts. All the same. So he's either very organized, or there are SIX of him.", "It's still wet. It's been here since I moved in. I've lived here all my LIFE."], {"reach": 1.6}))
+	_put(p, "bsc_pool", 14.0, 102.8, 0, {}, u("bsc_duck", "A kiddie pool", "There's one duck in it. It's rubber. It's got the whole place to ITSELF. Respect.", {"reach": 1.7}))
 	# c2: vegetables
 	for i in 3: _put(p, "bsc_veg", 21.4 + i * 2.5, 102.6, 0, {"n": i})
 	p.put("sign", 29.2, 102.2, 0, {"t": "MR. TURNIP'S BED", "w": 1.7, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_turnip", "A small sign", "\"MR. TURNIP'S BED.\" Is that his NAME? Or is he... in it?"))

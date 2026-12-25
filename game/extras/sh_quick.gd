@@ -117,7 +117,7 @@ class Laundry extends Small:
 		[["Norb", "Where do the socks GO?"], ["Irma", "Behind number four. I moved it once. There was a whole other person back there, from the ankles down."]], [["Irma", "My husband and I met at that dryer. He'd taken my towels out. They were still damp."], ["Norb", "That's TERRIBLE."], ["Irma", "Thirty-eight years I let him make it up to me."]],
 		[["Irma", "Does your mother still do yours?"], ["Norb", "We've got a SYSTEM."], ["Irma", "Does the system fold?"], ["Norb", "...The system folds."]]]
 	const SHOWS := ["It's towels. White ones. They're all in it together, and then one goes PINK. I won't say who did it. It was the SOCK.", "It's one sneaker. Just the one. It goes up. It comes down. You find yourself hoping it'll make it THIS time.", "It's somebody's whole BEDROOM. The sheet's in charge. The pillowcases do what they're told.",
-		"It's jeans. It's very slow. It's more of an art film.", "There's a red sweater in there with a blanket. They went around forever. At the end, they were both a bit SMALLER. That's marriage.", "It stopped. That's the end. It just STOPS. You sit there. You think about your own life, and then it buzzes."]
+		"It's jeans. It's very slow. It's more of an art film.", "There's a red sweater in there with a blanket. They went around forever. At the end, they were both a little SMALLER. That's marriage.", "It stopped. That's the end. It just STOPS. You sit there. You think about your own life, and then it buzzes."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		for i in 5: p.put("washer", x + 1.0 + i * 0.95, z + 0.6, 0, {}, {} if i != 2 else Shops.u("sh_washers", "The washers", "", 2.4))
@@ -170,7 +170,7 @@ class Antiques extends Small:
 		p.put("sh_whatsit", x + 3.4, z + 4.2, 0, {}, Shops.u("sh_whatsit", "The table of whatever these are"))
 		p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "6a2a2a", "till": 1, "wood": 1})
 		p.put("sh_dresser", x + 2.4, z + 0.5, 0, {}, Shops.u("sh_dresser", "A hutch", "It's full of plates nobody was ever allowed to use. They've WAITED a hundred years. They look nervous."))
-		p.put("sh_gramo", x + 0.6, z + 4.4, 90, {}, Shops.u("sh_gramo", "A gramophone", "It's got a horn, a crank and one record. It's a man LAUGHING. It's four minutes long."))
+		p.put("sh_gramo", x + 0.6, z + 4.4, 90, {}, Shops.u("sh_gramo", "A phonograph", "It's got a horn, a crank and one record. It's a man LAUGHING. It's four minutes long."))
 		p.put("rug", x + 3.4, z + 4.4, 0, {"c": "8a3a34", "w": 3.4, "d": 2.2}, {"free": true})
 		p.put("sh_chairs", x + 8.6, z + 6.5, 200, {}, Shops.u("sh_chairs", "Chairs, on chairs", "They've stacked the chairs on chairs. If you went to the top, you'd be sitting on HISTORY."))
 
@@ -376,7 +376,7 @@ class Surplus extends Small:
 	const TALK := [[["Norb", "What do I wear if I don't want to be SEEN?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the OTHER one?"], ["Edith", "We had a vote. It was inconclusive."]],
 		[["Norb", "What's the most useful thing in here?"], ["Edith", "A second blanket."], ["Norb", "What's the first one for?"], ["Edith", "Whoever's next to you."]], [["Edith", "Whose canteen is that? It's not regulation."], ["Norb", "It's got a cat on it. It was a GIFT."], ["Edith", "Then it's regulation."]]]
 	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the EXPERTS.", "Gravy. Just gravy. Cold. I stood there and had a think about my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
-		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's tinned bread. I didn't know you could. I had to sit down on an ammunition box.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
+		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's bread. In a CAN. I didn't know you could do that. I had to sit down on an ammunition box.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("sh_cans", x + 3.6, z + 4.4, 0, {}, Shops.u("sh_cans", "A pile of cans"))

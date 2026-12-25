@@ -62,7 +62,7 @@ class Bar:
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
 			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
-			"et_stool": g.bark(["There's a little brass plate on it. \"ROY. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
+			"et_stool": g.bark(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
 		return true
 
 	## One piece a night. After that he starts again: it's a good story.
