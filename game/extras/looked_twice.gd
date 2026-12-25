@@ -10,7 +10,7 @@ const AGAIN := {
 	"Fourteen figures. Mi": ["The one on the end's leaning. I can't fix him without opening the box. It's been six YEARS.", "Nobody's ever asked THEM to take the trash out. That's what a box does for you."],
 	"Eleven cans of Mount": ["I looked again. It's all the same. It was just nice to see everybody.", "The light goes off when I shut it. I've only got its WORD for that."],
 	"\"They're out there.\"": ["One corner's come loose. It's waving at me. I waved back, to be safe.", "I bought it at the mall. So it was THEM who sold it to me. That's confidence."],
-	"It's a twin. For my ": ["I made it on Sunday. You can still see where.", "There's a dip in it. It's the best portrait anybody's ever done of me."],
+	"It's a twin. For my ": ["I sleep on the left. The right's for if anybody comes with NEWS.", "There's a dip in it. It's the best portrait anybody's ever done of me."],
 	"The Tip Line. It's r": ["It hasn't rung. I picked it up to check. Then I hung up FAST, in case somebody was trying to get through.", "It used to be beige. I painted it. Nobody ever told a beige phone ANYTHING."],
 	"Load bearing pizza b": ["From over here it's a skyline. That one's the bank.", "I've got them in order of how sorry I was when they were finished."],
 	"The floor drobe. It'": ["There's a shirt in there that I've never MET.", "I know where everything is. It's THERE."],
