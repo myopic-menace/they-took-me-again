@@ -215,10 +215,13 @@ func steps() -> Array:
 		"cast": func() -> void:
 			folk()
 			if G.place == "moon":
-				g.place.person("Kevin", 8.6, 12.8, 100, "stand"),
+				g.place.person("Kevin", 7.9, 13.2, 100, "stand"),
 		"on": {"@Zib": func() -> void:
 			g.lock()
-			g.cam(Vector3(9.6, 0, 11.6), 9.0)
+			g.cam(Vector3(10.4, 0, 12.0), 8.0)
+			var shine := Kit.lamp(Vector3(10.6, 2.6, 13.4), Color("a8c8ff"), 2.4, 8.0) # the Earth, over his shoulder
+			g.place.add_child(shine)
+			await g.walk(g.norb, Vector3(9.4, 0, 12.7), 2.0, 60)
 			await say("Zib", "You turned off the MOON.")
 			await say("Norb", "I've had a busy week.")
 			await say("Norb", "Kevin. There's a seat. You could come home.")
@@ -240,6 +243,7 @@ func steps() -> Array:
 			await say("Zib", "I haven't gotten to that chapter.")
 			g.hush()
 			await g.ui.fade(1.0, 0.6)
+			shine.queue_free()
 			G.looks["hat"] = "fedora"
 			G.flags["moon_off"] = false
 			g.loose()
