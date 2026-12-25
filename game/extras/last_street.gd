@@ -29,7 +29,7 @@ const OUT := {
 }
 
 const FACTS := [
-	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. Nobody's ever asked why.",
+	"There WAS a sea here. Eighty million years ago, right down the middle of the country. It LEFT. There wasn't even a NOTE.",
 	["@Bernard", "The first famous lighthouse stood for fifteen hundred years, Bernard. It took three EARTHQUAKES to talk it out of it."],
 	["@Man On The Pier", "Some fish can climb trees. So you're not in the wrong place. You're EARLY."],
 	["@Woman In Flippers", "Frogs drink through their skin. You could just STAND there, and see."],

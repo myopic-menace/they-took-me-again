@@ -55,7 +55,7 @@ const GOT := {
 	"metro": [2, "There's a METRO. In a town with one traffic light.", "Forty stations on the map. Only ours is open.", "I drove it. It was incredible. It's the SAME BENCH."],
 	"hoa": [2, "Fined for moss. The gnome was moved from UNDERNEATH.", "There's a whole other Maple Street, looking up at ours.", "A map of every garden, from below. It's all complaints about what hangs DOWN."],
 	"lost": [1, "Doris runs it. She's got a ticket for everybody.", "She's kept everything anybody ever dropped. She hasn't sold ONE.", "Forty envelopes. My birthday. My handwriting."],
-	"dessie": [2, "\"NO MONSTER.\" That's not a rule. That's a DENIAL.", "Peg says it's had two paddles and most of a wedding.", "I got a photo. It's got a neck, a head, and a DOOR."],
+	"dessie": [2, "\"NO MONSTER.\" Nobody puts that up at a lake that HASN'T got one.", "Peg says it's had two paddles and most of a wedding.", "I got a photo. It's got a neck, a head, and a DOOR."],
 	"brim": [2, "They meet at dusk. \"BRING A HAT. SAY NOTHING.\"", "Nineteen men, and one of them went and got me a chair.", "\"7:05, TENDERS. 7:20, SIT. 9:00, HOME.\""],
 	"todd": [1, "\"LAST SEEN: NOT BEING SEEN.\"", "His diary, day 400: \"Doug's stopped looking. It's a TRICK.\"", "He asked me if I was \"IT\"."],
 	"rustle": [2, "Fresh crumbs. They went into the TREES.", "Tiny handprints, on the trash cans, at a camp that's SHUT.", "He put three cups out on the stump, and he WAITED for me."],

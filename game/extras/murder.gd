@@ -154,7 +154,7 @@ func machine(who: String) -> void:
 		var lying: bool = who == night.did
 		night.machine[who] = lying
 		await talk([["Norb", "It's gone right off the PAPER. You're LYING." if lying else "...Flat as a pond. It's TRUE. You were really there."]])
-	else: await talk([["Norb", "It's drawn some hills. And a boat. That's not a reading. That's a VACATION."]])
+	else: await talk([["Norb", "It's drawn some hills. And a boat. It's having a nicer time than any of US."]])
 	await spend()
 
 

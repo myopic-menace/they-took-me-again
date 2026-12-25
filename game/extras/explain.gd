@@ -17,7 +17,7 @@ const TELL := 25
 const EXPLAINS := {
 	"any": [
 		"Benches are bolted down so they won't wander. Somebody must've SEEN one.",
-		"A song gets stuck in your head because your brain wants the END. That's not a tune. That's a HOSTAGE.",
+		"A song gets stuck in your head because your brain wants the END. It'll wait. It's got nowhere to BE.",
 		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
 		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
 		"The first photograph of a person was of a man getting his shoes shined. Everybody ELSE had moved.",
@@ -135,7 +135,7 @@ const EXPLAINS := {
 		"Tug of war was in the Olympics. For twenty years. And then somebody let GO.",
 		"The first computer mouse was made out of WOOD. So it was a block of wood on a string. That's a PET.",
 		"Somebody sold the Eiffel Tower. Twice. The same man. For SCRAP. I'm not saying he was right. I'm saying he had a HAT.",
-		"Shakespeare spelled his own name six different ways. That's not a genius. That's a man with six LIBRARY CARDS.",
+		"Shakespeare spelled his own name six different ways. I'd like to see how many LIBRARY CARDS he had.",
 		"George Washington's teeth weren't wood. That's two hundred years of people not ASKING him.",
 		"The Hundred Years' War went on for a hundred and sixteen. There's always one guy who won't leave the PARTY.",
 		"Henry Ford once built a car out of soybeans. It smelled like a mortuary. That's what they SAID. Who took a mortuary for comparison?",

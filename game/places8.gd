@@ -68,7 +68,7 @@ static func _midway(p: Place) -> void:
 	p.put("stringlights", 38.0, 18.0, 0, {"w": 14.0}, {"free": true})
 	for x: float in [10.0, 23.0, 50.0]:
 		p.put("stringlights", x + 4.0, 19.6, 0, {"w": 12.0}, {"free": true})
-	p.put("ferrisbase", 62.0, 13.0, 0, {}, u("ferris", "The Big Wheel", "It hasn't stopped since 2003. That's not a ride. That's a CLOCK.", {"reach": 3.6}))
+	p.put("ferrisbase", 62.0, 13.0, 0, {}, u("ferris", "The Big Wheel", "It hasn't stopped since 2003. There's a man in car six who only wanted a QUICK go.", {"reach": 3.6}))
 	p.put("ticketbooth", 55.6, 17.0, 0, {"t": "RIDES"})
 	p.put("generator", 68.0, 12.0, 0, {}, u("generator", "Generator", "It runs on cooking oil. The whole wheel smells of ONION RINGS."))
 	p.put("carouselbase", 61.0, 32.6, 0, {}, u("carousel", "Merry-go-round", "They're all cows. One of them's a saucer. There's a LINE for the saucer.", {"reach": 4.6}))

@@ -361,7 +361,7 @@ static func use(s: Story, id: String) -> bool:
 	elif id == "hm_list":
 		if at("list") == 0:
 			put("list")
-			await say(s, [["Norb", "It's my own list. I wrote it from a bush."], ["Norb", "They all go OUT. Every day. All at once, more or less. Nobody's ever asked where they go. Nobody's ever asked what they LEAVE."], ["Norb", "I won't take anything. I'll only LOOK. It's not burglary, if you've got a clipboard."]])
+			await say(s, [["Norb", "It's my own list. I wrote it from a bush."], ["Norb", "They all go OUT. Every day. All at once, more or less. I know where they GO. I've never once looked at what they LEAVE."], ["Norb", "I won't take anything. I'll only LOOK. It's not burglary, if you've got a clipboard."]])
 		await g.play(HmMinis.List.new({"page": true}))
 	elif id.begins_with("hm_d_"): await _door(s, id)
 	else:

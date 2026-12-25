@@ -141,7 +141,7 @@ const SETS := {
 	"loaf": {"kind": "tries", "title": "WHAT'S THE HEART?", "need": 3, "ask": "Beef, onion, egg, ketchup, and SOMETHING. Let's find out what's missing.",
 		"tries": [["Nothing. Just what's on the card.", "It's meatloaf. It's perfectly good meatloaf. It isn't HERS."],
 			["Cinnamon.", "It tastes like Christmas, but at a gas station. I've opened a window."],
-			["Twice the ketchup.", "That's not a loaf. That's a DRINK."],
+			["Twice the ketchup.", "You'd have to serve it in a GLASS."],
 			["Make it in the shape of a heart.", "It tastes just the same. And now I feel bad about cutting it."],
 			["Say something nice to it.", "I told it that it was a good loaf. I felt like an idiot. It was a TINY bit better. That can't be right."]],
 		"last": "Everything in that oven's the same as in ours. So what's she doing that isn't IN it?"},
