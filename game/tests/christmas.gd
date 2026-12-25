@@ -18,6 +18,7 @@ func _ready() -> void:
 	ok(not g.place.snow, "it's an ordinary October before any of it")
 	await _at(g, "pants")
 	ok(g.place.snow, "it's white when he lands the next morning")
+	ok(Art.view("pudding", "gnomes", 7.5) == null, "with no painting of orange leaves on the way")
 	ok(not RealDays.told(), "and his watch hasn't gone off yet")
 	RealDays.people(g.place)
 	ok(g.place.snow, "it stays when the street's gone over again")
@@ -29,6 +30,7 @@ func _ready() -> void:
 	RealDays.now_ = "2026-03-03"
 	await _at(g, "sheriff")
 	ok(not g.place.snow, "it's gone on an ordinary day")
+	ok(Art.view("pudding", "gnomes", 7.5) != null, "and the painting's back")
 	RealDays.now_ = "2026-12-25" # midnight, while he's out in it
 	RealDays.people(g.place)
 	ok(not g.place.snow, "it doesn't come down around him")

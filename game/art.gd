@@ -93,6 +93,7 @@ static func avatar(from: String) -> Texture2D:
 static func view(place: String, spot: String, hour: float) -> Texture2D:
 	var day := Hours.light(hour)
 	if place == "basement" and day: return pic("title-string") # no window in it
+	if day and place in ["pudding", "farm"] and Game.me and Game.me.place and Seasons.white(Game.me.place): return null # they're painted in leaf, and it's all white out there
 	if place == "pudding":
 		if not day: return pic("go-" + SPOTS[spot]) if SPOTS.has(spot) else null
 		return pic("go-crossing")
