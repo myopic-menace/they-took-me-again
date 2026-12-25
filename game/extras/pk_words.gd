@@ -71,10 +71,10 @@ const TALKS := {
 	"Old Man At The Board": [
 		[["Old Man At The Board", "Sit down, if you like. It's your move."], ["Norb", "We're not PLAYING."], ["Old Man At The Board", "Then it's a good time to start."], ["Norb", "...Knight to the one next to the horse."], ["Old Man At The Board", "That IS the horse."]],
 		[["Old Man At The Board", "Your move."], ["Norb", "I'm thinking nine moves ahead."], ["Old Man At The Board", "There's only four moves left."], ["Norb", "So I'm well PREPARED."]],
-		[["Norb", "Who do you play when I'm not here?"], ["Old Man At The Board", "Irving. Thursdays. Twenty six years."], ["Norb", "It IS Thursday, sometimes."], ["Old Man At The Board", "He moved to be near his daughter."], ["Norb", "...Pawn forward. Take your time."]],
+		[["Norb", "Who do you play when I'm not here?"], ["Old Man At The Board", "Leroy. Thursdays. Twenty six years."], ["Norb", "It IS Thursday, sometimes."], ["Old Man At The Board", "He moved to be near his daughter."], ["Norb", "...Pawn forward. Take your time."]],
 		[["Norb", "I've moved my castle."], ["Old Man At The Board", "Your king's wide open, son."], ["Norb", "IS he? Oh no. That's TERRIBLE for me."], ["Old Man At The Board", "Ha! Checkmate in two."], ["Norb", "You're too GOOD."]],
 		[["Old Man At The Board", "Same again tomorrow?"], ["Norb", "I'll have to check my schedule."], ["Norb", "...Yes."]],
-		[["Old Man At The Board", "I wrote to Irving. I told him I've got a new fella."], ["Norb", "What did he SAY?"], ["Old Man At The Board", "He says to watch your left side. Your move."]]],
+		[["Old Man At The Board", "I wrote to Leroy. I told him I've got a new fella."], ["Norb", "What did he SAY?"], ["Old Man At The Board", "He says to watch your left side. Your move."]]],
 	"Woman On Skates": [
 		[["Woman On Skates", "Hi! I can't stop!"], ["Norb", "Is it an EMERGENCY?"], ["Woman On Skates", "No! I just never learned that part!"]],
 		[["Norb", "How do you get HOME?"], ["Woman On Skates", "I live at the bottom of the hill!"], ["Norb", "How do you get back UP?"], ["Woman On Skates", "I've got four houses!"]],
@@ -130,11 +130,11 @@ const TALKS := {
 		[["Park Keeper", "Evening. Or whatever it is."], ["Norb", "There's a CANOE in your tree."], ["Park Keeper", "There's a lot of things in my tree. Fifty years, I've never had the heart to pull one down."], ["Norb", "Why NOT?"], ["Park Keeper", "Somebody might come back for it."]],
 		[["Norb", "How did half a SOFA get up there?"], ["Park Keeper", "There was a wind. There was a sofa."], ["Norb", "Where's the other half?"], ["Park Keeper", "That's the kind of question that'd spoil it."]],
 		[["Park Keeper", "Some of it's still got a string on. Runs right down the trunk and off through the grass."], ["Norb", "Where do they GO?"], ["Park Keeper", "I don't pull. You never know who's on the other end of somebody's string."], ["Norb", "...I could just LOOK."]],
-		[["Park Keeper", "I count the ducks at noon. Six."], ["Norb", "Five of them are WOOD."], ["Park Keeper", "Keep your voice down. Rufus doesn't know."]],
+		[["Park Keeper", "I count the ducks at noon. Six."], ["Norb", "Five of them are WOOD."], ["Park Keeper", "Keep your voice down. Lambert doesn't know."]],
 		[["Park Keeper", "Best tree in the county. It's never once let anybody down."]]],
 	"Man With His Arm Up": [
 		[["Norb", "What are you POINTING at?"], ["Man With His Arm Up", "I'm not pointing. I'm about to catch it."], ["Norb", "Catch WHAT?"], ["Man With His Arm Up", "It's the yellow one. 1977. Great throw."]],
-		[["Norb", "Who THREW it?"], ["Man With His Arm Up", "Glen."], ["Norb", "Where's Glen?"], ["Man With His Arm Up", "He's got grandchildren. He waves."]],
+		[["Norb", "Who THREW it?"], ["Man With His Arm Up", "Homer."], ["Norb", "Where's Homer?"], ["Man With His Arm Up", "He's got grandchildren. He waves."]],
 		[["Norb", "You could just get a new one."], ["Man With His Arm Up", "And let go of a throw like THAT?"], ["Norb", "...No. You're right. I withdraw the question."]],
 		[["Man With His Arm Up", "It moved. It definitely moved. Any year now."]]],
 	"Woman With A Leash": [
@@ -246,8 +246,8 @@ const STONES := [
 	[1, "THE\nTUTTLES", "\"MR. AND MRS. TUTTLE. STILL NOT TALKING ABOUT THE CAR.\" They've each got their own SIDE."],
 	[2, "PRUDENCE\nFOGG", "\"PRUDENCE FOGG. I WAS LOOKING FOR THAT.\" She's underneath a pair of glasses. They're STONE."],
 	[0, "CAPT. R.\nFISK", "\"CAPTAIN R. FISK. LOST AT SEA. FOUND AT SEA. RETIRED.\" You can't even smell it from here. He'd had ENOUGH."],
-	[1, "FLOYD\nFINCH", "\"FLOYD FINCH. INVENTOR.\" There's a button on it. ...I'm not PRESSING it. ...I pressed it. It played a tune. It was a nice tune."],
-	[3, "BRUNO", "\"BRUNO. GOOD BOY.\" It's the biggest one in the row. As it SHOULD be."],
+	[1, "MILFORD\nFINCH", "\"MILFORD FINCH. INVENTOR.\" There's a button on it. ...I'm not PRESSING it. ...I pressed it. It played a tune. It was a nice tune."],
+	[3, "BUSTER", "\"BUSTER. GOOD BOY.\" It's the biggest one in the row. As it SHOULD be."],
 	[0, "MISS\nWINTERS", "\"MISS WINTERS. SHE TAUGHT US ALL TO READ THIS.\"   ...That's a good one. That one got me."],
 	[2, "E. GRUBB", "\"E. GRUBB. MAGICIAN.\" It's got a date. It's got a second date. Then it's got a THIRD one."],
 	[1, "NOBODY", "\"RESERVED FOR NOBODY IN PARTICULAR.\" Everybody walks around it a little faster."],
@@ -255,9 +255,9 @@ const STONES := [
 ]
 ## The ones with nobody left to visit: what he finds under the ivy.
 const FORGOTTEN := [
-	[0, "MABEL\nMARSH", [["Norb", "\"MABEL MARSH. RAN THE SWITCHBOARD. NEVER LISTENED IN.\""], ["Norb", "Forty years, and she never LISTENED IN. She's the best of us."]]],
+	[0, "EDWINA\nMARSH", [["Norb", "\"EDWINA MARSH. RAN THE SWITCHBOARD. NEVER LISTENED IN.\""], ["Norb", "Forty years, and she never LISTENED IN. She's the best of us."]]],
 	[1, "TOBIAS\nREED", [["Norb", "\"TOBIAS REED. LAMPLIGHTER.\""], ["Norb", "He walked this whole town every night, and left it brighter. And nobody's left a light on for HIM."], ["Norb", "...I'll have a word with the lantern."]]],
 	[2, "PEARL\nOSGOOD", [["Norb", "\"PEARL OSGOOD. SHE SAW SOMETHING.\""], ["Norb", "..."], ["Norb", "I believe you, Pearl."]]],
-	[1, "C. MOLE", [["Norb", "\"CECIL MOLE. LIVED AT HOME. HAD A WONDERFUL TIME.\""], ["Norb", "Well, there you GO."]]],
+	[1, "A. MOLE", [["Norb", "\"ALFRED MOLE. LIVED AT HOME. HAD A WONDERFUL TIME.\""], ["Norb", "Well, there you GO."]]],
 	[0, "A FRIEND", [["Norb", "It doesn't have a name. It just says \"A FRIEND\"."], ["Norb", "That'd do me."]]],
 ]
