@@ -103,7 +103,7 @@ const PASSING := {
 	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it QUIETLY."],
 	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
 	"sd_slips": ["sd_sl_chair", "There's a chair on the sidewalk. FACING me."],
-	"sd_paper": ["sd_pa_bench", "There's a paper on that bench. Face UP."],
+	"sd_paper": ["sd_pa_bench", "There's a paper on that bench. Face DOWN."],
 	"sd_acre": ["sd_ac_bird", "That flamingo's FLAT."],
 	"sd_stand": ["sd_stand", "They've shut the LEMONADE?"],
 	"sd_awake": ["sd_aw_bed", "There's a bed on that lawn. It's MADE."],

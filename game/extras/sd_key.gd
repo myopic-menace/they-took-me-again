@@ -7,7 +7,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_key"): tried {door: 1}, t (when he last got anywhere), peg (he's found where it goes), told (he's talked to Ansel).
 
-const SIDE := {"id": "sd_key", "any_door": true, "n": 9, "title": "The Key To The City", "sticker": "locked",
+const SIDE := {"id": "sd_key", "any_door": true, "n": 4.7, "title": "The Key To The City", "sticker": "locked",
 	"lead": "It was in the FOUNTAIN. It's got a tag on it. \"KEY TO THE CITY.\" Anybody could've had the whole CITY. I'm going to find out what it opens.",
 	"truth": "It never opened a thing. It winds the clock. He threw in the KEY, and went home with the dime, and he laughed all the way."}
 const FACTS := ["For nine years, City Hall was twenty minutes from LUNCH. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no AGENDA.",
@@ -161,7 +161,7 @@ static func first(s: Story, id: String) -> bool:
 		return true
 	await g.talk([["Norb", "I need to know what this is a key to."], ["Ansel", "Let's have a... "], ["Ansel", "..."], ["Ansel", "Where did you get that? No, don't tell me. Tell me. Where did you GET that?"], ["Norb", "The fountain, at City Hall. It's the key to the CITY. It doesn't fit ANYTHING."],
 		["Ansel", "No. It wouldn't. That was a joke of his."], ["Ansel", "It's for the clock. The big one. My father wound it every Sunday, forty-four years. Twelve turns. Then he'd come home for his eggs."], ["Norb", "That clock's STOPPED."],
-		["Ansel", "Nine years ago. He wound it on the Sunday, and he came home laughing. I asked him what was so funny. He patted his pockets. He said he'd tell me at breakfast."], ["Ansel", "Well. There wasn't one."], ["Ansel", "The clock went on till the Wednesday. Twenty to twelve."], ["Norb", "..."],
+		["Ansel", "Nine years ago. He wound it on the Sunday, and he came home laughing. I asked him what was so funny. He patted his pockets. He said he'd tell me at breakfast."], ["Ansel", "Well. There wasn't one."], ["Ansel", "It's an eight day clock. It did its eight days, and it stopped. Twenty to twelve."], ["Norb", "..."],
 		["Ansel", "I had the floor up, looking for that key. How'd it get in a FOUNTAIN?"], ["Norb", "...Did he ever make a wish?"], ["Ansel", "Every week. He'd put his hand in his pocket on the way past, and throw in a..."], ["Ansel", "..."],
 		["Norb", "I think that week he threw in the wrong THING."], ["Ansel", "Oh, Dad."], ["Ansel", "He threw in the KEY. That's what was so FUNNY."], ["Norb", "..."], ["Ansel", "Nine years I've waited for that one. It's good, too."],
 		["Ansel", "You go on ahead. There's a little brass door by the front steps. I'll be two minutes. I say two."]])

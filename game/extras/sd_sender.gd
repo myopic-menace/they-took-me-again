@@ -18,9 +18,9 @@ const FACTS := ["If you refuse a package, it goes back to whoever sent it. That'
 	"You can't mail a brick house one brick at a time. Somebody did it, in 1916. A whole BANK. They had to change the rules."]
 const SLIP := [9.2, 36.5]
 const WALL := "sh_wanted" # the wall in there, with the posters on it
-const BACK := ["Good afternoon. I'm RICK", "I'm a different man", "I'm Mr. Plunkett's LAWYER"]
+const BACK := ["Good day. I'm RICK", "I'm a different man", "I'm Mr. Plunkett's LAWYER"]
 const SAID := [
-	[["Norb", "Good afternoon. I'm RICK."], [WHO, "Rick what?"], ["Norb", "...Just RICK. There wasn't any money left for the rest of it."]],
+	[["Norb", "Good day. I'm RICK."], [WHO, "Rick what?"], ["Norb", "...Just RICK. There wasn't any money left for the rest of it."]],
 	[["Norb", "I'm a completely different man."], [WHO, "Different from who?"], ["Norb", "From the LAST one."]],
 	[["Norb", "I represent Mr. Plunkett. I'm his LAWYER."], [WHO, "What's he done?"], ["Norb", "NOTHING. That's how good I AM."]],
 ]
@@ -130,6 +130,7 @@ static func _meet(s: Story) -> void:
 	var g := s.g
 	await g.talk([["Norb", "You've got a package for me. From ME."], [WHO, "Name?"], ["Norb", "Norbert Plunkett."], [WHO, "Then I can't give it to you."], ["Norb", "What?"],
 		[WHO, "There's a note taped to it. \"DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD.\""], ["Norb", "That's airtight. Who'd do that?"], [WHO, "You did. You were sixteen. You had a cape on. You stood right there and made me read it back to you."],
+		["Norb", "It's been EIGHTEEN YEARS. Why tell me NOW?"], [WHO, "That's on here too. \"SEND HIM A SLIP WHEN HE'S THIRTY FOUR. HE'LL HAVE IT ALL FIGURED OUT BY THEN.\""], ["Norb", "...Figured WHAT out?"], [WHO, "It doesn't say, baby."],
 		["Norb", "But I AM me!"], [WHO, "That's what it says you'd say."], ["Norb", "So I can only have it if I'm NOT me."], [WHO, "If you're not you, baby, come on up to the window."]])
 	sub()["met"] = 1
 	Sides.found(g, SIDE.id, "I can only have it if I'm NOT me. So I need a disguise. There's a whole WALL of faces in here.")
@@ -154,7 +155,7 @@ static func _tash(s: Story) -> void:
 static func _back(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	if has("name"): await g.talk([["Norb", "Good afternoon. I'm that man from BEFORE."], [WHO, "Rick."] if int(sub().name) == 0 else [WHO, "So you are."]])
+	if has("name"): await g.talk([["Norb", "Good day. I'm that man from BEFORE."], [WHO, "Rick."] if int(sub().name) == 0 else [WHO, "So you are."]])
 	else:
 		await g.talk([[WHO, "Next."]])
 		var i := await g.ask(BACK)

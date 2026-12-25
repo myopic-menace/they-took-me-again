@@ -142,6 +142,7 @@ static func first(s: Story, id: String) -> bool:
 	Sound.play("thud", -4.0)
 	if not sub().has("ok"): sub()["ok"] = {}
 	sub().ok[who] = 1
+	if count("ok") == 1: await g.talk([["Norb", "(That's one. But a man with a clipboard's going to ask all THREE. It only takes one of them to shut it.)"]])
 	Sides.found(g, SIDE.id, "%s says it doesn't count. %d of 3." % [q.where, count("ok")])
 	return true
 

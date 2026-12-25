@@ -211,12 +211,17 @@ static func crime(id: String) -> Array:
 	return []
 
 
+## Whose it was in the first place. They can be asked, but it's never them: nobody breaks in to clean their own refrigerator.
+const OWN := {"gnome": "Mrs. Hendershot", "flamingo": "Regular Steve", "copies": "Ms. Quill", "milk": "Wanda", "fridge": "Wanda", "tapes": "Kiran", "logs": "Mrs. Hendershot", "stevepic": "Regular Steve", "tupper": "Mom"}
+
+
 ## Deals out a crime. It gives back everything there is to know about it, whoever did it included.
 static func deal(id: String, lv: int, nobody: bool, rng: RandomNumberGenerator) -> Dictionary:
 	var pick := func(l: Array) -> Variant: return l.pop_at(rng.randi() % l.size())
 	var names: Array = WHO.keys()
 	var them: Array = []
 	for i in 3 + lv: them.append(pick.call(names))
+	if them[0] == OWN.get(id, ""): them.append(them.pop_front())
 	var kinds: Array = SIGNS.keys()
 	var a: String = pick.call(kinds)
 	var b: String = pick.call(kinds)

@@ -98,7 +98,7 @@ static func got() -> Array:
 	l.append("Theory one, they don't get old: " + ("no. It isn't the man that's the Grand Ladle. It's the LADLE." if has("pics") else "it's four pictures of the same man."))
 	l.append("Theory two, they built the town: " + ("no. It's how to get home after the punch." if has("line") else "%d of 5 brass studs." % many("st") if has("book") else "there's a visitors' book."))
 	for i in STUDS.size(): if stud(i) and not has("line"): l.append("%s: \"%s\"" % [STUDS[i][2], STUDS[i][3]])
-	l.append("Theory three, they're everywhere: " + ("yes. And none of them knows what it's FOR." if members() == MEMBERS.size() else "%d of 4 hats have somebody's things in them, and I know whose." % members() if has("hats") else "there's nine hats."))
+	l.append("Theory three, they're everywhere: " + ("yes. They do the supper in the hats. None of them knows what they were for BEFORE." if members() == MEMBERS.size() else "%d of 4 hats have somebody's things in them, and I know whose." % members() if has("hats") else "there's nine hats."))
 	return l
 
 
@@ -262,7 +262,7 @@ static func _ask(s: Story, who: String) -> bool:
 	if MEMBERS.has(who):
 		await g.talk(MEMBERS[who][1])
 		_got(g, "The one with %s in it is %s. %d of 4." % [MEMBERS[who][0], who, members()])
-		if members() == MEMBERS.size(): await g.talk([["Norb", "That's four. They all got the hat off somebody else. And not one of them knows what it's FOR."], ["Norb", "I should tell PERCY."]])
+		if members() == MEMBERS.size(): await g.talk([["Norb", "That's four. They all got the hat off somebody else, and they do the supper in it. And not one of them knows what it was for BEFORE the supper."], ["Norb", "I should tell PERCY."]])
 		return true
 	var n := many("a")
 	await g.talk([["Norb", "What goes in first?"], [who, OTHERS.get(who, ANYBODY[n % ANYBODY.size()])]] + ([["Norb", NO[n / 3 % NO.size()]]] if n % 3 == 1 else []))

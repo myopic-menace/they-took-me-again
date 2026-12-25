@@ -378,7 +378,7 @@ static func _fire(g: Game) -> void:
 	g.lock()
 	g.face(g.place.folk[GLAD], g.norb)
 	await g.talk([["Norb", "Your engine's sticking OUT."], ["Gladys", "It likes the air!"], ["Norb", "It's twenty inches too long for the station."], ["Gladys", "It was always a big BABY!"], ["Norb", "Gladys. Did you send a man a pie?"], ["Gladys", "..."], ["Gladys", "Is there a FIRE?"], ["Norb", "No."], ["Gladys", "I wish there WAS one."],
-		["Gladys", "It was cherry. We had a meeting. Fourteen of us. There's somebody in this town it'd finish, if they ever heard."], ["Norb", "Is it ME?"], ["Gladys", "No! ...Why? What have YOU got?"], ["Norb", "How tall are you, Gladys?"], ["Gladys", "I was six foot in 1952!"],
+		["Gladys", "It was cherry. We had a meeting. Thirteen of us."], ["Norb", "He got FOURTEEN pies."], ["Gladys", "Well, I only sent the ONE!"], ["Gladys", "There's somebody in this town it'd finish, if they ever heard."], ["Norb", "Is it ME?"], ["Gladys", "No! ...Why? What have YOU got?"], ["Norb", "How tall are you, Gladys?"], ["Gladys", "I was six foot in 1952!"],
 		["Gladys", "Dale's up on those steps right now, two inches short, with that tape man coming. You take him these."], ["Norb", "These are PAINT STICKS."], ["Gladys", "Eight of them! They were FREE! Get them under his heels!"], ["Norb", "That's tampering with a SHERIFF."], ["Gladys", "It's HARDWARE, son! GO!"]])
 	sub()["fire"] = true
 	g.loose()
@@ -466,7 +466,7 @@ static func _home(g: Game) -> void:
 	Sides.finish(g, SIDE.id)
 	for k: String in ["sd_in_strip", "sd_in_bench"]: p.remove(k)
 	people(p)
-	Purse.earn(g, 25, "It was on the mat, in a pie box. \"FROM ALL FOURTEEN OF US. YOU DIDN'T HEAR IT FROM US.\"")
+	Purse.earn(g, 25, "It was on the mat, in a pie box. \"FROM ALL THIRTEEN OF US. YOU DIDN'T HEAR IT FROM US.\"")
 
 
 # ================================================================ measuring things

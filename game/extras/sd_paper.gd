@@ -187,7 +187,12 @@ static func _sit(s: Story) -> void:
 	tick(g, 0.0)
 	g.norb.turn(PI)
 	await g.wait(0.9)
-	await g.talk([["Norb", "It's GONE."], ["Norb", "Somebody took it out from UNDER me. I didn't feel a THING."], ["Norb", "That's a professional. I need WITNESSES."]])
+	await g.talk([["Norb", "It's GONE."]])
+	g.ui.fade(1.0, 0.4)
+	await g.wait(0.7)
+	g.ui.fade(0.0, 0.6)
+	await g.wait(0.7)
+	await g.talk([["Norb", "I've looked behind the statue. I've looked up a tree. I've sat back down, and got up again FAST."], ["Norb", "Somebody took it out from UNDER me. I didn't feel a THING."], ["Norb", "That's a professional. I need WITNESSES."]])
 	people(p)
 	g.loose()
 

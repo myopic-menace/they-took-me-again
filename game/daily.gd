@@ -33,7 +33,7 @@ const SIGNS := [
 		["Every dog for two streets has been up and asked to speak to a MANAGER.", "The %s is still ringing. I put my ear on it. It's in F SHARP.", "There's a crack in the glass. It's the kind you get from a really good HIGH note.", "Somebody's written a complaint and taped it to the %s. It just says \"PLEASE\".", "There's a pair of cymbals. They didn't take the CYMBALS. They were done with the cymbals."]],
 	[["There's DIRT on the %s. It isn't from around here. I've got SAMPLES of around here.", "A trail of dirt. It's in little piles. Somebody was being TIDY about it.", "There's grit in the corners. I've bagged some. I've labeled it \"GRIT (EVIDENCE)\"."],
 		["CRUMBS. On the %s. I've identified most of them. One's not TALKING.", "There's crumbs in a line. It stops, and then there's a bigger crumb. That's where it sat DOWN.", "Crumbs, right up to the edge. And then a napkin. UNUSED."],
-		["The %s is wet. It hasn't rained. I checked with the RAIN.", "There's a puddle. There's a ring in the puddle. Something was IN the puddle.", "Drips. All the way along. I followed them, and now one of my socks is a WITNESS."],
+		["The %s is WET. Nothing next to it is. Rain's never been that PICKY.", "There's a puddle. There's a ring in the puddle. Something was IN the puddle.", "Drips. All the way along. I followed them, and now one of my socks is a WITNESS."],
 		["LINT. On the %s. Gray. Soft. It's come a long way from a pocket.", "There's a ball of fluff. I thought it was alive. I've given it a NAME. It's still evidence.", "It snagged on the %s. There's a thread. I pulled it, and it's still COMING."]],
 ]
 ## And when it's somebody who saw it: the same, in anybody's words.

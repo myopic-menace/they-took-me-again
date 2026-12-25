@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_four"): heard {who: 1}, dug {n: 1}, tries (since he was last told something), spoon (he's got it), k (talks since).
 
-const SIDE := {"id": "sd_four", "n": 7, "title": "Four Seconds Left", "sticker": "idea",
+const SIDE := {"id": "sd_four", "n": 3.9, "title": "Four Seconds Left", "sticker": "idea",
 	"lead": "It says THEM 61, SPOONS 0. It's said that since 1972. And there's a man on the bench who says it's WRONG. By six.",
 	"truth": "They haven't lost. There's still one second LEFT."}
 const DELMAR := "Delmar Fitch"
@@ -156,7 +156,7 @@ static func _delmar(s: Story) -> void:
 			["Norb", "So who's got the ball?"], [DELMAR, "I do."], ["Norb", "..."], [DELMAR, "I had it when the fog came. So I ran. I ran till I hit a goalpost. Two more steps, and I fell over. I'd scored. The only one we'd have had all year."], [DELMAR, "I stood up, and I yelled. And there was nobody there."],
 			["Norb", "Did anybody believe you?"], [DELMAR, "My mother said it was very nice. They told me I'd got turned around in the weather."], ["Norb", "...So you saw something. And nobody else saw it. And they said it was WEATHER."], [DELMAR, "That's about it."],
 			["Norb", "I believe you."], [DELMAR, "...You do?"], ["Norb", "Sir, I'm the one who ANSWERS those letters."], ["Norb", "But I'm going to need evidence. For THEM."],
-			[DELMAR, "We all carried a spoon, for luck. I stuck mine in the ground, right where I fell, so I could show people. Then I couldn't find it again. I don't even know which END it was."]])
+			[DELMAR, "We all carried a spoon, for luck. I stuck mine in the ground, right where I fell, so I could show people. By Monday they'd put new grass down. The whole field."], ["Norb", "And you never DUG?"], [DELMAR, "There's four posts, and I don't know which END it was. And I've got knees for about one hole."]])
 		Sides.begin(g, SIDE.id)
 		people(g.place)
 	elif not has("spoon"): await g.talk([[[DELMAR, "Any luck?"], ["Norb", "I'm interviewing WITNESSES."], [DELMAR, "There weren't any."], ["Norb", "There weren't any who SAW it."]], [[DELMAR, "It was about forty yards. Or it was four, a lot of times. It's hard to say, in fog."]]][int(G.seconds / 20.0) % 2])

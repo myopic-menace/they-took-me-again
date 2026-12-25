@@ -172,7 +172,7 @@ static func _shade(s: Story) -> void:
 	if i == 1: g.norb.pose = "cheer"
 	g.ui.fade(0.0, 0.5)
 	await g.wait(1.0)
-	await g.talk([["Norb", "How long do I have to STAND here?"], [HER, "Just till the sun goes down, hon."], ["Norb", "...What time is it?"], [HER, "Well, you're pointing at number nine. So it's about three."], ["Norb", "I'm a CLOCK?"], [HER, "You're an acre."], ["Number 10", "\"LEFT a bit!\""], ["Norb", "..."]])
+	await g.talk([["Norb", "How long do I have to STAND here?"], [HER, "Just till the sun goes down, hon."], ["Norb", "...How long is THAT?"], [HER, "Well, you're pointing at number nine. We'll say when you get to twelve."], ["Norb", "I'm a CLOCK?"], [HER, "You're an acre."], ["Number 10", "\"LEFT a bit!\""], ["Norb", "..."]])
 	g.norb.pose = "stand"
 	await g.talk([["Norb", "I've got another COAT."]])
 	await g.ui.fade(1.0, 0.5)

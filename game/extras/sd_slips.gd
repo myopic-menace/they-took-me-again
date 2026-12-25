@@ -16,7 +16,7 @@ const CHAIR := [321.6, 126.9]
 const SLIPS := [
 	["hs_y_ge2", "Gravy Boulevard, on a rocket", "\"INSPECTED BY 12. SEATS: GOOD.\"", "Twelve. There's at least TWELVE of them."],
 	["hs_y_be1", "Biscuit Street, on a bathtub", "\"INSPECTED BY 4. SORRY.\"", "Four's SORRY. What did Four DO?"],
-	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED.\"", "It's straight NOW. So Nine came BACK."],
+	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED. HALF AN INCH.\"", "Half an INCH? Who checks? And it's straight NOW. So Nine came BACK."],
 ]
 const MANY := 6
 const SECS := 120.0 # to do six in. An hour's 84
@@ -158,7 +158,7 @@ static func use(s: Story, id: String) -> bool:
 		sub()["f"] = int(sub().get("f", 0)) | (1 << i)
 		g.place.remove(id)
 		g.loose()
-		Sides.found(g, SIDE.id, "%s" % SLIPS[i][3] if many() < SLIPS.size() else "Nine, twelve, four, and nine again. Every one of them's been MEASURED first.")
+		Sides.found(g, SIDE.id, "%s" % SLIPS[i][3] if many() < SLIPS.size() else "Nine, twelve, four, and nine again. And \"HALF AN INCH\". One of them's got a TAPE MEASURE.")
 	return true
 
 
