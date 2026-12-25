@@ -9,19 +9,19 @@ extends RefCounted
 const HOME := {
 	"pudding": {
 		"Ms. Quill": [23, 8, ""], # the library shuts at eight. Then she stands under the stars for a while (Hours.SHIFTS)
-		"Kiran": [0, 9, "Nobody here. The microwaves are in CHARGE."],
+		"Kiran": [0, 9, "Nobody here. The microwaves are in charge."],
 		"Brad": [0, 9, ""],
 		"Gus": [22, 4, ""],
-		"Wanda": [23, 5, "Nobody's watching the pies. This is a TEST."], # these two only once they've got a house to go to, and one's back before the other goes
-		"Dot": [5, 9.5, "No Dot. I could touch ANYTHING. For nothing."]},
+		"Wanda": [23, 5, "Nobody's watching the pies. This is a test."], # these two only once they've got a house to go to, and one's back before the other goes
+		"Dot": [5, 9.5, "No Dot. I could touch anything. For nothing."]},
 	"up_town": {
-		"Marlene": [18, 8, "An empty bank. This is what it looks like BEFORE."],
+		"Marlene": [18, 8, "An empty bank. This is what it looks like before."],
 		"Lyle": [19, 8, "No barber. All these mirrors, and only ME in them."],
-		"Noreen": [22, 7, "She's gone home. The machines look TIRED."],
+		"Noreen": [22, 7, "She's gone home. The machines look tired."],
 		"Gladys": [21, 6, ""],
 		"Odell": [21, 7, "Nobody's greeting me. I'll have to do it. HELLO, Norbert."],
 		"Rhonda": [23, 7, ""],
-		"Odile": [22, 9, "Nobody in the shop. Just me, and four hundred people in CAPES."],
+		"Odile": [22, 9, "Nobody in the shop. Just me, and four hundred people in capes."],
 		"Barnaby": [22, 9, ""],
 		"Tilly": [22, 9, ""]}}
 const UNDER := -40.0 # as far down as they're kept meanwhile
@@ -30,9 +30,9 @@ const FAR := 15.0
 ## In bed. What they say when he talks to them, before he says whether he'll wake them.
 const WAKE := {
 	"Mom": [["Mom", "Mm? Norbert? Is it a FIRE?"], ["Norb", "It's a QUESTION."], ["Mom", "...Hang on, sweetie. Let me find my face."]],
-	"Mrs. Hendershot": [["Mrs. Hendershot", "I wasn't asleep. I was resting my eyes, one at a time."], ["Norb", "They were both SHUT."], ["Mrs. Hendershot", "I'm up, Norbert. I'm up. I'll be writing this down."]]}
-const FACTS := [["night", "Half the planet's asleep right now. The OTHER half's covering for them."], ["night", "A town this quiet weighs about four pounds less. It's all the TALKING that's gone."],
-	["night", "Dolphins sleep with one half of the brain at a time. My mother does it with one EAR."]]
+	"Mrs. Hendershot": [["Mrs. Hendershot", "I wasn't asleep. I was resting my eyes, one at a time."], ["Norb", "They were both shut."], ["Mrs. Hendershot", "I'm up, Norbert. I'm up. I'll be writing this down."]]}
+const FACTS := [["night", "Half the planet's asleep right now. The OTHER half's covering for them."], ["night", "A town this quiet weighs about four pounds less. It's all the talking that's gone."],
+	["night", "Dolphins sleep with one half of the brain at a time. My mother does it with one ear."]]
 
 const BACK := ["Sorry. I was in the back.", "I forgot my keys.", "I saw the light on."]
 

@@ -19,7 +19,7 @@ static func go(g: Game) -> void:
 	var k := await g.play(Chair.new())
 	Neighbors.box()["don_chair"] = k
 	g.lock()
-	await g.say("Norb", "He came back at three. He asked me how it went. I said, \"Forty bucks.\" ...He shook my HAND.")
+	await g.say("Norb", "He came back at three. He asked me how it went. I said, \"Forty bucks.\" ...He shook my hand.")
 	g.hush()
 	g.loose()
 
@@ -30,16 +30,16 @@ class Chair extends Mini:
 	const LINE := [
 		["couch", ["Gus", "Desmond"], [[0, "Sixty. Cow's only sat on it one time."], [1, "Twenty! It's for the lobby! I'd be doing it a FAVOR!"]], [
 			["", "The first couch was Egyptian. It was for being BURIED on.", [[1, "...I don't want it now."], [0, "Me neither."]], 0.0],
-			["\"Forty bucks.\"", "Forty bucks.", [[0, "Huh."], [1, "...That's exactly in the MIDDLE. How does he DO that?"]], 1.0],
+			["\"Forty bucks.\"", "Forty bucks.", [[0, "Huh."], [1, "...That's exactly in the middle. How does he DO that?"]], 1.0],
 			["Just look at the couch.", "...", [[1, "All right! Thirty! Forty! Make him STOP!"], [0, "Forty's good."]], 1.0]]],
 		["canoe", ["Ranger Pip", "Kiran"], [[0, "He's had my canoe since June, Don."], [1, "She said I could, man."], [0, "I said good NIGHT."]], [
-			["", "A canoe's only a hat for a LAKE.", [[0, "...Is he all right?"], [1, "I think that's a yes."]], 0.2],
+			["", "A canoe's only a hat for a lake.", [[0, "...Is he all right?"], [1, "I think that's a yes."]], 0.2],
 			["\"Forty bucks.\"", "Forty bucks.", [[1, "I'd have to sell the canoe, man."], [0, "MY canoe?"]], 0.4],
 			["Just look at the canoe.", "...", [[1, "...Okay. It was May."], [0, "...And I did say he could."]], 1.0]]],
 		["lamp", ["Mrs. Hendershot"], [[0, "Your father told my sister to keep this lamp. That was in 1971."], [0, "She can't stand it, dear. She's been very loyal."]], [
 			["", "Lamps are how they know which ROOM you're in.", [[0, "Then she'll certainly have to keep it."]], 0.2],
-			["\"Forty bucks.\"", "Forty bucks.", [[0, "For THAT? She'd pay eighty to have it stolen."]], 0.4],
-			["\"She can let it go.\"", "She can let it GO.", [[0, "Oh, she'll cry. Thank you, Don."], [0, "...I'll take it, then. I've had my eye on it since 1971."]], 1.0]]],
+			["\"Forty bucks.\"", "Forty bucks.", [[0, "For that? She'd pay eighty to have it stolen."]], 0.4],
+			["\"She can let it go.\"", "She can let it go.", [[0, "Oh, she'll cry. Thank you, Don."], [0, "...I'll take it, then. I've had my eye on it since 1971."]], 1.0]]],
 		["", ["Dot"], [[0, "I'm on my break. I don't have a thing, Don. Everybody else brought a thing."]], [
 			["", "A break used to be when the MACHINE broke.", [[0, "...Is there more?"], [0, "Go on. I've got nine minutes."]], 1.0],
 			["\"Forty bucks.\"", "Forty bucks.", [[0, "To sit on a lawn?"], [0, "...Worth it."]], 0.9],

@@ -12,12 +12,12 @@ const INFO := {"name": "Better One Or Two", "sign": "BETTER ONE OR TWO", "wide":
 const NAMES := {"Dr. Iris": "8ad8f0"}
 const LOOKS := {"Dr. Iris": {"skin": "8a5c40", "hair": "2a2024", "hair_style": "bun", "top": "f0f0f4", "legs": "3a4a5a", "glasses": "e8b030", "tall": 0.97}}
 const NEWS := {"sv_ey": {"when": ["card", 8], "in": "pudding", "thing": "sv_ey_door", "say": ["An eye doctor", "Better One Or Two. She'll pay me to LOOK at things."], "c": "8ad8f0"}}
-const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Yours is about nine inches to the left of whatever you're so SURE about.", "There's no blue in a blue eye. It's only the LIGHT. That's a cover story you're BORN with.",
-	["@Dr. Iris", "She's got a big eye on the counter that comes apart. I got it back together. There was a piece LEFT."], ["@Dr. Iris", "\"Better one, or two?\" It's the only test where they let the ANSWERS argue."]]
-const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["Norb", "I can see EVERYTHING. That's the whole trouble."], ["Dr. Iris", "Then you're just who I need. I've bought a new machine, and everybody who comes in already has an appointment with the old one."],
-	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've wanted that machine since I was NINE."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
+const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Yours is about nine inches to the left of whatever you're so SURE about.", "There's no blue in a blue eye. It's only the light. That's a cover story you're born with.",
+	["@Dr. Iris", "She's got a big eye on the counter that comes apart. I got it back together. There was a piece left."], ["@Dr. Iris", "\"Better one, or two?\" It's the only test where they let the ANSWERS argue."]]
+const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["Norb", "I can see everything. That's the whole trouble."], ["Dr. Iris", "Then you're just who I need. I've bought a new machine, and everybody who comes in already has an appointment with the old one."],
+	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've wanted that machine since I was nine."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
 const TALK := [
-	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...That's a different eye TEST. That's one I'd have to take."]],
+	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...That's a different eye test. That's one I'd have to take."]],
 	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I FOCUS."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],
 	[["Dr. Iris", "The Sheriff failed his test. He read the whole chart, perfectly."], ["Norb", "Then how'd he fail?"], ["Dr. Iris", "He was in the parking lot. He was reading the back of a truck."]],
 	[["Norb", "Do people ever lie to you?"], ["Dr. Iris", "Every day. \"I can see it, I just don't want to say it.\""], ["Norb", "That's how I feel about MOST things."]],
@@ -33,7 +33,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("bar", x + 7.2, z + 3.2, 0, {"w": 2.8, "c": "5a8aa0", "till": 1, "wood": 1})
 	p.put("sv_bigeye", x + 4.7, z + 1.0, 0, {}, Services.u("sv_bigeye", "A very big eye"))
 	p.put("sv_frames", x + 0.4, z + 5.6, 90, {}, Services.u("sv_frames", "Glasses, on faces"))
-	p.put("waitbench", x + 8.2, z + 7.2, 180, {}, Services.u("sv_eybench", "The chairs", "There's a big print magazine, and a small print magazine. It's the same magazine. That's how she KNOWS."))
+	p.put("waitbench", x + 8.2, z + 7.2, 180, {}, Services.u("sv_eybench", "The chairs", "There's a big print magazine, and a small print magazine. It's the same magazine. That's how she knows."))
 
 
 static func job() -> ShJob: return Lenses.new()
@@ -50,9 +50,9 @@ static func uses(s: Story, id: String) -> bool:
 			if float(Services.box().get("next_ey", 0.0)) != had:
 				Services.add("ey_chart")
 				s.g.bark(AFTER[c])
-		"sv_chart": Services.mull(s, "chart", ["E. F P. T O Z. It's not a word YET.", "The bottom line says \"MADE IN AKRON\". It's the smallest writing in the room. So that's what they don't want READ.", "I closed one eye. I closed the other one. The chart moved. It went LEFT."])
-		"sv_frames": Services.mull(s, "frames", ["I tried a pair on. I looked like somebody who RETURNS things.", "Round ones. I looked wise. I said, \"Hmm.\" It WORKED.", "These ones have no glass in them. They're the most honest pair here. They're not promising ANYTHING."])
-		"sv_bigeye": Services.mull(s, "bigeye", ["It's an eye the size of a melon. It comes apart. I looked in it. It was looking OUT.", "There's a piece marked \"C\". I put it back. There's a hole marked \"D\". I'm not saying anything.", "We looked at each other for a while. It won. It doesn't have a LID."])
+		"sv_chart": Services.mull(s, "chart", ["E. F P. T O Z. It's not a word YET.", "The bottom line says \"MADE IN AKRON\". It's the smallest writing in the room. So that's what they don't want read.", "I closed one eye. I closed the other one. The chart moved. It went left."])
+		"sv_frames": Services.mull(s, "frames", ["I tried a pair on. I looked like somebody who RETURNS things.", "Round ones. I looked wise. I said, \"Hmm.\" It worked.", "These ones have no glass in them. They're the most honest pair here. They're not promising anything."])
+		"sv_bigeye": Services.mull(s, "bigeye", ["It's an eye the size of a melon. It comes apart. I looked in it. It was looking out.", "There's a piece marked \"C\". I put it back. There's a hole marked \"D\". I'm not saying anything.", "We looked at each other for a while. It won. It doesn't have a lid."])
 		_: return false
 	return true
 
@@ -76,7 +76,7 @@ static func test(_s: Story, bad: Callable) -> void:
 class Lenses extends ShJob:
 	const HARD := [4.2, 3.4, 2.8, 2.2, 1.8, 1.5] # how far apart they are
 	const YES := ["\"Mm-hm.\" She writes something down.", "\"Good. That's what I'd have said.\"", "\"Mm.\" That's a GOOD \"mm\".", "\"Correct. Don't tell the other eye.\""]
-	const NOT := ["\"Mm.\" She writes for a long time. It was %s.", "\"Are you sure? ...No, no. It's fine.\" It was %s.", "\"Interesting.\" That's never GOOD. It was %s."]
+	const NOT := ["\"Mm.\" She writes for a long time. It was %s.", "\"Are you sure? ...No, no. It's fine.\" It was %s.", "\"Interesting.\" That's never good. It was %s."]
 	const ASKS := ["\"Better one...\nor two?\"", "\"And now?\nOne... or two?\"", "\"Take your time.\nOne, or two?\"", "\"How about...\nthese?\"", "\"Nearly done.\nOne? Or two?\"", "\"Last one.\nIt's a nasty one.\""]
 	var chart := 0
 	var blur: Array[float] = [0.0, 0.0]

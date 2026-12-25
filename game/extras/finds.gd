@@ -8,13 +8,13 @@ const SETS := {
 	## him: who. look: how they look, for somebody who isn't in cast.gd. notes: the three things they do on the way.
 	## where: "street", "store" or "woods". night. seed: which street. long: how far, 30 if it doesn't say.
 	"gasman": {"kind": "follow", "him": "Sheriff Buckley", "night": true, "seed": 4,
-		"notes": ["That's a KEY. That's the library's key. On HIS belt.", "He's brought his own coffee. He's SMELLING it. Decaf.", "He's practicing. In the air. With ONE FINGER."]},
+		"notes": ["That's a key. That's the library's key. On HIS belt.", "He's brought his own coffee. He's smelling it. Decaf.", "He's practicing. In the air. With one finger."]},
 	## things: [what, x, z, what he calls it, what he says if he rings it, turn]. clue: which one of them it is. folk: [who, x, z].
-	"ducks": {"kind": "photo", "title": "THE POND, THE DAY BEFORE", "ask": "What's in this picture that has no business near a POND?", "clue": 3,
-		"things": [["tree", -4.6, -1.8, "A tree.", "It's a TREE. It's allowed."], ["bench", -2.4, -0.9, "A bench. Nobody on it.", "Nobody's on it. Nobody's EVER on it. That's another case."],
-			["bin", 3.1, -1.2, "A trash can.", "Trash goes IN it. That's how they work."], ["cooler", 1.0, -1.7, "Is that a soda cooler?", "A soda cooler. In a PARK. And it's plugged into the POND."],
+	"ducks": {"kind": "photo", "title": "THE POND, THE DAY BEFORE", "ask": "What's in this picture that has no business near a pond?", "clue": 3,
+		"things": [["tree", -4.6, -1.8, "A tree.", "It's a tree. It's allowed."], ["bench", -2.4, -0.9, "A bench. Nobody on it.", "Nobody's on it. Nobody's EVER on it. That's another case."],
+			["bin", 3.1, -1.2, "A trash can.", "Trash goes IN it. That's how they work."], ["cooler", 1.0, -1.7, "Is that a soda cooler?", "A soda cooler. In a park. And it's plugged into the pond."],
 			["birdbath", 4.4, 0.5, "A birdbath.", "It's got a bird's name on it. It checks out."], ["bush", -0.6, 0.7, "A bush.", "I've BEEN in that bush. It's clean."]],
-		"folk": [["Dot", -3.4, 0.9, "Dot. On her break.", "She's allowed a BREAK. Is she? She's never had one."]]},
+		"folk": [["Dot", -3.4, 0.9, "Dot. On her break.", "She's allowed a break. Is she? She's never had one."]]},
 	## lines: [who, what's said], and false after it if it doesn't matter: that one's only said once. sign: what's on the door.
 	"book": {"kind": "listen", "title": "THE STAFF ROOM", "sign": "STAFF",
 		"lines": [["MS. QUILL", "No, it isn't in. It hasn't been in for six years."], ["SOMEBODY", "My cousin's got it till Friday."], ["SOMEBODY", "Did you try the soup today?", false], ["MS. QUILL", "Then it's promised to the bowling alley."], ["SOMEBODY", "I only got as far as step nine."]]},
@@ -359,7 +359,7 @@ class Door extends Mini:
 				stung = 1.3
 				back = false
 				Sound.play("bad")
-				say(["\"Can I help you?\" I'm inspecting this door. It's a GOOD door.", "I told them I was TIRED. So I was leaning. On my ear.", "\"You again.\" Yes. Me again. DOOR again.", "I said I was measuring. They said, \"With your FACE?\"", "I waved through the glass. I kept waving. I waved all the way down the STREET."][(caught - 1) % 5])
+				say(["\"Can I help you?\" I'm inspecting this door. It's a GOOD door.", "I told them I was tired. So I was leaning. On my ear.", "\"You again.\" Yes. Me again. Door again.", "I said I was measuring. They said, \"With your FACE?\"", "I waved through the glass. I kept waving. I waved all the way down the street."][(caught - 1) % 5])
 			elif kind == "cat" and not petted and absf(x) < 0.7 and lean > 0.8:
 				petted = true
 				got += 0.35
@@ -395,7 +395,7 @@ class Door extends Mini:
 			end(clampf(1.0 - caught * 0.12 - (pass_ - 1) * 0.07, 0.3, 1.0), 2.6)
 			return
 		pass_ += 1
-		say("One of them's a bit DEAF. They're saying that again.")
+		say("One of them's a bit deaf. They're saying that again.")
 
 	func garble(s: String, k: float) -> String:
 		var out := ""

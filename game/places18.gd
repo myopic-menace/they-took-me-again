@@ -20,19 +20,19 @@ static func museum(p: Place) -> void:
 	p.room("museum", "East Corridor", 42, 14, 6, 16, Color("4a4a58"), 5, Color("6a6a7a"), 0)
 	p.room("museum", "The Vault", 42, 6, 18, 8, Color("5a5a68"), 14, Color("7a7a8a"), 14)
 	p.room("museum", "Tea Room", 48, 14, 12, 16, Color("a88a6a"), 1, Color("e0c8b8"), 8)
-	p.door(17, 30, 0, {"id": "fj_d1", "name": "The front door", "lock": "Not the FRONT door. That's what they WANT.", "c": "5a3a24"})
+	p.door(17, 30, 0, {"id": "fj_d1", "name": "The front door", "lock": "Not the FRONT door. That's what they want.", "c": "5a3a24"})
 	p.door(24, 26, 1, {"id": "fj_d2", "name": "County History", "c": "5a3a24"})
 	p.door(27, 18, 0, {"id": "fj_d3", "name": "Hall Of Hats", "c": "5a3a24"})
 	p.door(30, 9, 1, {"id": "fj_d4", "name": "Staff", "c": "5a5a5a"})
 	p.door(42, 28, 1, {"id": "fj_d5", "name": "East Corridor", "lock": "Locked. There's a key in the guards' office. There's a SIGN saying there's a key in the guards' office.", "c": "3a3a4a"})
 	p.door(48, 27.6, 1, {"id": "fj_d7", "name": "Tea Room", "c": "8a5a4a"})
-	p.door(45, 14, 0, {"id": "fj_d6", "name": "The Vault", "lock": "It's a vault. It's SHUT. That's the whole idea of it.", "c": "5a5a68"})
+	p.door(45, 14, 0, {"id": "fj_d6", "name": "The Vault", "lock": "It's a vault. It's shut. That's the whole idea of it.", "c": "5a5a68"})
 	for x: float in [12.4, 21.6, 28.0, 34.0, 39.0, 52.0, 57.0]: p.window(x, 30, 0)
 	# ---- outside
 	p.put("fj_sign", 25.4, 32.6, 0, {}, u("fj_sign", "A sign", "\"PUDDING COUNTY MUSEUM. FREE.\" Free from WHAT?"))
 	p.put("rs_none", 17.0, 31.0, 0, {}, u("fj_front", "The front door", "", {"free": true, "reach": 1.8}))
 	p.put("fj_ladder", 40.6, 30.35, 0, {}, u("fj_ladder", "A ladder", "", {"reach": 2.0}))
-	p.put("fj_tow", 23.4, 38.8, 90, {}, u("fj_tow", "The getaway truck", "It's got an orange light on it. And a hook. It couldn't be more SUBTLE."))
+	p.put("fj_tow", 23.4, 38.8, 90, {}, u("fj_tow", "The getaway truck", "It's got an orange light on it. And a hook. It couldn't be more subtle."))
 	p.put("cow", 36.0, 34.0, 250, {}, u("fj_cow", "The distraction", "", {"reach": 1.9}))
 	p.put("fj_cannon", 12.0, 33.6, 30, {}, u("fj_cannon", "A cannon", "\"FIRED ONCE, IN 1863, AT A GOOSE. MISSED.\""))
 	for q: Array in [[31.0, 38.6, "6a8a5a"], [44.0, 39.0, "a8b0b8"], [50.0, 38.8, "8a3a3a"]]: p.put("car", q[0], q[1], 0, {"c": q[2]}, u("fj_car%d" % int(q[0]), "A parked car", "There's a lot of cars here, for an EMPTY museum. They're probably part of the exhibit.") if q[0] == 44.0 else {})
@@ -40,7 +40,7 @@ static func museum(p: Place) -> void:
 	for q: Array in [[4.0, 10.0], [5.0, 24.0], [6.0, 40.0], [65.0, 9.0], [66.0, 24.0], [64.0, 40.0]]: p.put("tree", q[0], q[1], q[0] * 31.0)
 	for i in 7: p.put("bush", 28.6 + i * 1.6, 31.2, i * 50.0)
 	# ---- the welcome desk
-	p.put("fj_desk", 15.0, 21.0, 0, {}, u("fj_desk", "The welcome desk", "Leaflets. A bell. A bowl for donations. It's got nine dollars and a button in it. They're FUNDED."))
+	p.put("fj_desk", 15.0, 21.0, 0, {}, u("fj_desk", "The welcome desk", "Leaflets. A bell. A bowl for donations. It's got nine dollars and a button in it. They're funded."))
 	p.put("fj_rack", 22.0, 19.0, 0, {}, u("fj_gifts", "Gift shop", "Pencils. Erasers. A very small tractor. \"MY MOM BROKE INTO THE MUSEUM AND ALL I GOT WAS THIS\"... no. It says \"WENT TO\"."))
 	p.put("plant", 11.0, 19.0)
 	p.put("ropeline", 17.0, 25.0, 0)
@@ -54,7 +54,7 @@ static func museum(p: Place) -> void:
 	p.put("waitbench", 33.0, 29.2, 180)
 	p.put("fj_case", 25.2, 21.6, 90, {"k": "none"}, u("hide_case2", "An empty case", "\"ON LOAN.\" Nobody'd look twice.", {"reach": 1.6}))
 	# ---- hats
-	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on BRANCHES."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even REAL. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all CORN."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
+	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on branches."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even REAL. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all CORN."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
 	for i in hats.size(): p.put("fj_case", 12.4 + i * 3.6, 7.2, 0, {"k": hats[i][0]}, u("fj_hat%d" % i, "A hat", hats[i][1]))
 	p.put("fj_case", 16.0, 13.0, 0, {"k": "cow"}, u("fj_hat8", "A hat", "\"A COW'S HAT. WORN BY A COW.\" That's the best one in here."))
 	p.put("fj_case", 23.4, 12.6, 0, {"k": "none"}, u("hide_case3", "An empty case", "\"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody's got a hat COMING.", {"reach": 1.6}))
@@ -63,7 +63,7 @@ static func museum(p: Place) -> void:
 	# ---- the office
 	p.put("fj_key", 36.0, 6.2, 0, {}, u("fj_key", "A key on a hook", "", {"free": true, "reach": 1.7}))
 	p.put("workbench", 33.4, 6.8, 0, {}, u("fj_kettle", "The kettle", "It's still hot. There's three mugs out. \"PHIL\". \"BILL\". \"MAN ON ROOF\"."))
-	p.put("fj_screens", 39.4, 7.0, 0, {}, u("fj_screens", "Security screens", "Six screens. Five of them are the parking lot. One's a soap OPERA."))
+	p.put("fj_screens", 39.4, 7.0, 0, {}, u("fj_screens", "Security screens", "Six screens. Five of them are the parking lot. One's a soap opera."))
 	p.put("waitbench", 41.2, 12.6, 270)
 	p.put("filing", 31.0, 16.8, 180)
 	# ---- the corridor

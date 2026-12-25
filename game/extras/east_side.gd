@@ -12,7 +12,7 @@ extends RefCounted
 ## beak, beard (the notes he's read), truce.
 
 const HATS := [["ew_truce", "The Armistice", "It's half of one and half of the other. It's the only NEUTRAL hat in town.", "won"]]
-const MEDALS := {"ew_peace": ["Peace In Our Time", "I know who's behind it. I'm not SAYING.", "Find out what goes on at night on the East Side."]}
+const MEDALS := {"ew_peace": ["Peace In Our Time", "I know who's behind it. I'm not saying.", "Find out what goes on at night on the East Side."]}
 const PINK := "Rosemary"
 const RED := "Sheldon"
 const NAMES := {"Rosemary": "f0a0b8", "Sheldon": "e89080", "Lady With A Cart": "b8d890", "Man With A Tape Measure": "e8d080", "Woman With A White Flag": "e8e8f0", "Man With A Flashlight": "a8b8d8"}
@@ -35,17 +35,17 @@ const OUT := {
 }
 
 const FACTS := [
-	["@Rosemary", "The first lawn flamingos came in PAIRS, Rosemary. One standing up, one eating. So one of them was always on WATCH."],
-	["@Sheldon", "Garden gnomes were invented to guard BURIED TREASURE, Sheldon. Nobody ever asks them how it's GOING."],
+	["@Rosemary", "The first lawn flamingos came in PAIRS, Rosemary. One standing up, one eating. So one of them was always on watch."],
+	["@Sheldon", "Garden gnomes were invented to guard BURIED TREASURE, Sheldon. Nobody ever asks them how it's going."],
 	["@Lady With A Cart", "The longest war in history was three hundred years. Nobody got shot. They forgot they were HAVING it."],
-	["@Man With A Tape Measure", "A foot was some king's FOOT. So was everybody just waiting for him to take his SHOE off?"],
+	["@Man With A Tape Measure", "A foot was some king's foot. So was everybody just waiting for him to take his SHOE off?"],
 ]
 
 const TALKS := {
 	"Rosemary": [
 		[["Rosemary", "State your lawn."], ["Norb", "I've got a driveway."], ["Rosemary", "A neutral. We had one of those. He put out a duck."]],
 		[["Norb", "How long's this been going on?"], ["Rosemary", "Since 1986."], ["Norb", "Who's winning?"], ["Rosemary", "The lady with the cart."]],
-		[["Rosemary", "They advance at night. Never while you look."], ["Norb", "That's what I say about the MOON."]],
+		[["Rosemary", "They advance at night. Never while you look."], ["Norb", "That's what I say about the moon."]],
 		[["Rosemary", "A flamingo stands on one leg so the other one's ready."], ["Norb", "Ready for what?"], ["Rosemary", "Now you're getting it."]],
 		[["Norb", "What do you know about him? The gnome man?"], ["Rosemary", "I have nothing to say about that man."], ["Rosemary", "He takes three marshmallows."], ["Norb", "..."], ["Rosemary", "We've got files."]],
 		[["Rosemary", "Eyes front, dear. They can smell slouching."]]],
@@ -58,7 +58,7 @@ const TALKS := {
 		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "Good talk."]]],
 	"Lady With A Cart": [
 		[["Lady With A Cart", "Pink's four dollars. Pointy's four dollars."], ["Norb", "Whose side are you on?"], ["Lady With A Cart", "The side with the four dollars."]],
-		[["Norb", "You're selling to BOTH of them!"], ["Lady With A Cart", "I put three kids through college on this street."], ["Norb", "That's... that's the whole thing. That's how ALL of it works."]],
+		[["Norb", "You're selling to BOTH of them!"], ["Lady With A Cart", "I put three kids through college on this street."], ["Norb", "That's... that's the whole thing. That's how all of it works."]],
 		[["Lady With A Cart", "Sold a paper beak, once. And a cotton beard. Same afternoon."], ["Norb", "Who to?"], ["Lady With A Cart", "One each. They both said it was for a nephew."]],
 		[["Lady With A Cart", "I had a cease fire in '94. Worst Christmas of my life."]]],
 	"Man With A Tape Measure": [
@@ -81,23 +81,23 @@ const PASSING := {
 	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn.", "Beaks front. BEAKS front.", "If you hear a clink, that's theirs. Ours are quiet."],
 	"Sheldon": ["Hm.", "As you were.", "At ease.", "I've got my eye on number forty."],
 	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you.", "Slightly chipped! Very proud!", "I don't take sides! I take cash!"],
-	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?", "It's moved. It's moved a THUMB.", "I only came out here to hang a gate."],
+	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?", "It's moved. It's moved a thumb.", "I only came out here to hang a gate."],
 	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!", "Eggs! I'm only here for EGGS!", "It's a pillowcase! It's all I had!"],
 	"Man With A Flashlight": ["Who goes there? ...Evening.", "A hundred and nine. A hundred and ten.", "One of them blinked. I've written it down.", "Halt! ...Oh, it's a mailbox."],
 }
 
 ## Said behind doors nobody's going to open, and what he makes of it.
 const MURMUR := [
-	["\"There's a gnome on the step.\" \"Is he one of OURS?\"", "They've got a way of TELLING. I need to know the way of telling."],
-	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's FAMILY.\"", "It's split them right down the MIDDLE."],
+	["\"There's a gnome on the step.\" \"Is he one of OURS?\"", "They've got a way of telling. I need to know the way of telling."],
+	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's FAMILY.\"", "It's split them right down the middle."],
 	["\"I only went out for the paper. I came back with nine of them.\"", "That's RECRUITMENT."],
-	["\"Don't mow by the fence. That's the front.\"", "And they say nobody respects a FENCE."],
+	["\"Don't mow by the fence. That's the front.\"", "And they say nobody respects a fence."],
 	["\"He looked at me.\" \"He's concrete, Hubert.\" \"He LOOKED at me.\"", "I believe Hubert."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
 	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "You don't look out of a BATH unless you've been told to."],
 ]
-const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], ["\"I heard a thermos.\" \"Go to sleep.\"", "Who hears a THERMOS? ...I'd hear a thermos."], ["\"Zzz. ...Flank them. ...Zzz.\"", ""]]
+const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], ["\"I heard a thermos.\" \"Go to sleep.\"", "Who hears a thermos? ...I'd hear a thermos."], ["\"Zzz. ...Flank them. ...Zzz.\"", ""]]
 ## And when he knocks.
 const HEARD := {
 	"me1": ["Friend or feather? ...That's not one of the ANSWERS!", "We gave at the nest!"], "me3": ["If it's about the flamingos, there's only forty!"], "me4": ["You'll have to use the back door! ...There isn't a back door!"],
@@ -144,22 +144,22 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	Strollers.clear(p, Rect2(c.x, c.y - 6, 14, 20))
 	p.put("ew_big", c.x + 7.0, c.y + 4.4, 0, {}, {"free": true})
 	for x: float in [3.7, 10.5]: p.block(Vector3(c.x + x, 0, c.y + 4.4), Vector3(2.4, 1, 2.2))
-	p.put("ew_plaque", c.x + 12.6, c.y + 12.7, 0, {}, u("ew_big", "The big ones", ["They're the size of a HOUSE. They've been looking at each other since 1986. Neither of them's BLINKED.", "\"NO MAN'S LAWN. KEEP OFF.\" It's signed by both sides. It's the only thing they've ever AGREED on.", "Hers went up on a Saturday. His went up on the Sunday. That's not a weekend. That's a DOCTRINE."]))
+	p.put("ew_plaque", c.x + 12.6, c.y + 12.7, 0, {}, u("ew_big", "The big ones", ["They're the size of a house. They've been looking at each other since 1986. Neither of them's blinked.", "\"NO MAN'S LAWN. KEEP OFF.\" It's signed by both sides. It's the only thing they've ever AGREED on.", "Hers went up on a Saturday. His went up on the Sunday. That's not a weekend. That's a doctrine."]))
 	p.put("ew_grass", c.x + 6.2, c.y + 10.6, 0, {}, {"free": true})
 	p.put("ew_pinks", c.x + 2.0, c.y + 10.8, 0, {"n": 1, "to": 90.0})
 	p.put("ew_gnomes", c.x + 10.6, c.y + 10.8, 0, {"n": 1, "to": -90.0})
 	var on: Array = [ # [what, whose yard, how far across it, how far down it, options, what it is]
-		["ew_welcome", "me1", 1.4, 12.8, {}, u("ew_welcome", "The sign", ["\"WELCOME TO THE EAST SIDE. PICK ONE.\" Pick one WHAT?", "There's a flamingo painted on one end of it, and a gnome on the other. They're not FACING each other. That's a CHOICE somebody made."])],
-		["ew_nest", "be1", 2.4, 12.7, {}, u("ew_nest", "A nest", ["There's an egg in it. It's a LIGHT BULB. ...They're trying. You've got to give them that.", "It's sixty watts. It says so on the shell."])],
-		["ew_poster", "ge4", 2.0, 12.9, {}, u("ew_poster", "A poster", ["\"YOUR LAWN NEEDS YOU.\" He's pointing right AT me. I moved. He's STILL pointing at me.", "Somebody's drawn a beak on him. That's a WAR CRIME."])],
+		["ew_welcome", "me1", 1.4, 12.8, {}, u("ew_welcome", "The sign", ["\"WELCOME TO THE EAST SIDE. PICK ONE.\" Pick one WHAT?", "There's a flamingo painted on one end of it, and a gnome on the other. They're not FACING each other. That's a choice somebody made."])],
+		["ew_nest", "be1", 2.4, 12.7, {}, u("ew_nest", "A nest", ["There's an egg in it. It's a light bulb. ...They're trying. You've got to give them that.", "It's sixty watts. It says so on the shell."])],
+		["ew_poster", "ge4", 2.0, 12.9, {}, u("ew_poster", "A poster", ["\"YOUR LAWN NEEDS YOU.\" He's pointing right AT me. I moved. He's STILL pointing at me.", "Somebody's drawn a beak on him. That's a war crime."])],
 		["ew_board", "be2", 11.8, 12.9, {}, u("ew_board", "The board", ["\"DAYS WITHOUT AN INCIDENT: 0.\" The zero's PAINTED on.", "There's a hook for a second number. It's never been used. It's still got the sticker on."])],
-		["ew_gate", "be4", 2.0, 12.7, {}, u("ew_gate", "A checkpoint", ["It's a croquet hoop. There's a flamingo on it, checking PAPERS. I showed him my library card. He didn't say anything. I'm IN.", "You've got to be a foot tall to get under it. I went around it. NOBODY stopped me. That's a hole in their security."])],
-		["ew_bags", "be3", 7.0, 24.4, {}, u("ew_bags", "The front line", ["They're sandbags. They're BIRDSEED bags. Both sides hide behind the same bags.", "There's a little hole to look out of. I looked out of it. Something with a BEARD was looking in."])],
-		["ew_ward", "ce4", 2.2, 12.7, {}, u("ew_ward", "A field hospital", ["Three gnomes, lying down. One's lost his nose. One's got a chip. One's just TIRED.", "There's a chart. \"NOSE: STILL OFF. SPIRITS: PAINTED ON.\""])],
-		["ew_duck", "pe4", 11.6, 12.7, {}, u("ew_duck", "One plastic duck", ["\"THIS LAWN IS NEUTRAL.\" There's a fence around it, four inches high. There's one duck. He's got a very hard JOB.", "He's looking straight ahead. He's got no opinions. You can see what it's COSTING him."])],
+		["ew_gate", "be4", 2.0, 12.7, {}, u("ew_gate", "A checkpoint", ["It's a croquet hoop. There's a flamingo on it, checking papers. I showed him my library card. He didn't say anything. I'm in.", "You've got to be a foot tall to get under it. I went around it. NOBODY stopped me. That's a hole in their security."])],
+		["ew_bags", "be3", 7.0, 24.4, {}, u("ew_bags", "The front line", ["They're sandbags. They're BIRDSEED bags. Both sides hide behind the same bags.", "There's a little hole to look out of. I looked out of it. Something with a beard was looking in."])],
+		["ew_ward", "ce4", 2.2, 12.7, {}, u("ew_ward", "A field hospital", ["Three gnomes, lying down. One's lost his nose. One's got a chip. One's just tired.", "There's a chart. \"NOSE: STILL OFF. SPIRITS: PAINTED ON.\""])],
+		["ew_duck", "pe4", 11.6, 12.7, {}, u("ew_duck", "One plastic duck", ["\"THIS LAWN IS NEUTRAL.\" There's a fence around it, four inches high. There's one duck. He's got a very hard job.", "He's looking straight ahead. He's got no opinions. You can see what it's COSTING him."])],
 		["ew_beak", "me3", 2.2, 12.8, {}, {"id": "ew_beak", "name": "Another flamingo"}],
 		["ew_beard", "pe2", 11.4, 12.8, {}, {"id": "ew_beard", "name": "Another gnome"}],
-		["ew_pinks", "ge1", 2.4, 12.8, {"n": 0}, u("ew_pinks", "Flamingos", ["Six of them, in a V. That's FLYING formation. They can't fly. So what are they TELLING us?", "A group of them's called a FLAMBOYANCE. I'm surrounded by a flamboyance.", "They've all got the same number on the leg. It's four ninety five."])],
+		["ew_pinks", "ge1", 2.4, 12.8, {"n": 0}, u("ew_pinks", "Flamingos", ["Six of them, in a V. That's FLYING formation. They can't fly. So what are they telling us?", "A group of them's called a flamboyance. I'm surrounded by a flamboyance.", "They've all got the same number on the leg. It's four ninety five."])],
 		["ew_gnomes", "ne1", 11.4, 12.8, {"n": 0}, u("ew_gnomes", "Gnomes", ["Two rows. Tall ones at the back. They've had their PICTURE taken.", "None of them's fishing. Every gnome I've ever met was fishing. These ones have been called UP.", "I saluted. It just HAPPENED."])],
 	]
 	for q: Array in on:
@@ -227,7 +227,7 @@ static func _posts(p: Place, first := false) -> void:
 			_out.walks.erase(who)
 		if up and at.distance_to(me) >= sight: p.person(who, at.x, at.z, (90.0 if who == PINK else 270.0) if late() else 20.0)
 	if mid.distance_to(me) < sight: return
-	if late() and not p.things.has("ew_table"): p.put("ew_table", mid.x, mid.z, 0, {}, {"id": "ew_table", "name": "A little table", "look": "Two cups. One thermos. There's a tablecloth. It's been IRONED."})
+	if late() and not p.things.has("ew_table"): p.put("ew_table", mid.x, mid.z, 0, {}, {"id": "ew_table", "name": "A little table", "look": "Two cups. One thermos. There's a tablecloth. It's been ironed."})
 	elif not late() and p.things.has("ew_table"): p.remove("ew_table")
 
 
@@ -283,9 +283,9 @@ static func use(s: Story, id: String) -> bool:
 		"ew_beak": await _note(g, "beak", n)
 		"ew_beard": await _note(g, "beard", n)
 		"ew_daisy":
-			if num("truce"): g.bark(["It's doing well. It gets a lot of COCOA.", "It's got a friend. There's TWO now."][n % 2])
+			if num("truce"): g.bark(["It's doing well. It gets a lot of cocoa.", "It's got a friend. There's TWO now."][n % 2])
 			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's HERE. And it's MIDNIGHT. I'll be ready. I'm ALWAYS up at midnight.")
-			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells like CHOCOLATE. Daisies don't smell like chocolate. I've smelled a lot of things for the FILE."][n % 2])
+			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's flat. That's two pairs of feet.", "It smells like chocolate. Daisies don't smell like chocolate. I've smelled a lot of things for the file."][n % 2])
 		_:
 			var l: Array = UpPlaces.says[id]
 			g.bark(l[n % l.size()])
@@ -295,13 +295,13 @@ static func use(s: Story, id: String) -> bool:
 ## There's somebody on each side who shouldn't be, and they've got something in the paperwork.
 static func _note(g: Game, which: String, n: int) -> void:
 	if num(which):
-		g.bark((["That's HUMPHREY. In a paper beak. He's deep under. I didn't see you, Humphrey.", "He's still in there. He hasn't cracked. You've got to respect the TRAINING."] if which == "beak" else ["It's a flamingo in a cotton beard. She's holding up very well. She's a foot too TALL.", "Every gnome on this lawn knows. Nobody wants to be the one to SAY it."])[n % 2])
+		g.bark((["That's Humphrey. In a paper beak. He's deep under. I didn't see you, Humphrey.", "He's still in there. He hasn't cracked. You've got to respect the training."] if which == "beak" else ["It's a flamingo in a cotton beard. She's holding up very well. She's a foot too tall.", "Every gnome on this lawn knows. Nobody wants to be the one to SAY it."])[n % 2])
 		return
 	put(which, 1)
 	Sound.play("paper")
 	var second := num("beak") + num("beard") == 2
-	await g.talk([["Norb", "That's not a flamingo. That's a GNOME. In a paper beak."], ["Norb", "There's a note tucked in his belt. \"MIDNIGHT. BY THE DAISY. BRING THE BIG THERMOS.\""]] if which == "beak" else [["Norb", "That's not a gnome. That's a FLAMINGO. In a cotton beard."], ["Norb", "There's a note, under her wing. \"SAME TIME, SAME DAISY. HE'S ASLEEP BY TEN. THEY ALL ARE.\""]])
-	await g.talk([["Norb", "One on each side. Same place. Same hour."], ["Norb", "There's a leak. And It goes all the way to the TOP."]] if second else [["Norb", "There's a spy. In the FLOWER BED. So if one side's got one..."]])
+	await g.talk([["Norb", "That's not a flamingo. That's a gnome. In a paper beak."], ["Norb", "There's a note tucked in his belt. \"MIDNIGHT. BY THE DAISY. BRING THE BIG THERMOS.\""]] if which == "beak" else [["Norb", "That's not a gnome. That's a flamingo. In a cotton beard."], ["Norb", "There's a note, under her wing. \"SAME TIME, SAME DAISY. HE'S ASLEEP BY TEN. THEY ALL ARE.\""]])
+	await g.talk([["Norb", "One on each side. Same place. Same hour."], ["Norb", "There's a leak. And It goes all the way to the top."]] if second else [["Norb", "There's a spy. In the flower bed. So if one side's got one..."]])
 	G.save()
 
 
@@ -343,14 +343,14 @@ static func _truce(s: Story) -> void:
 		_out.hush = 8.0
 		return
 	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Rosemary", "Oh, fiddle."], ["Sheldon", "Stand down, Rosemary. He's seen the thermos."], ["Norb", "You're CONSPIRING."], ["Rosemary", "We're having cocoa."],
-		["Norb", "You're at WAR. There's a board."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ornaments."], ["Rosemary", "He had a lot to say."]])
-	await g.talk([["Norb", "So why don't you just stop?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
+		["Norb", "You're at war. There's a board."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ornaments."], ["Rosemary", "He had a lot to say."]])
+	await g.talk([["Norb", "So why don't you just stop?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being nice."]])
 	g.lock()
 	await g.say("Sheldon", "You'll be putting it in that notebook.")
 	var i := await g.ask(["I never saw a THING", "I've got to write SOMETHING"])
 	g.hush()
 	g.loose()
-	await g.talk([["Norb", "I never saw a THING. I'm not even up."], ["Sheldon", "Hm."], ["Rosemary", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Rosemary", "That's very good."], ["Norb", "It's the nicest thing I've ever covered up."]])
+	await g.talk([["Norb", "I never saw a thing. I'm not even up."], ["Sheldon", "Hm."], ["Rosemary", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Rosemary", "That's very good."], ["Norb", "It's the nicest thing I've ever covered up."]])
 	put("truce", 1)
 	Sound.play("win")
 	await g.talk([["Rosemary", "We made something, for whoever caught us. It's been in the drawer since 1991."], ["Sheldon", "She did her half. I did mine."]])

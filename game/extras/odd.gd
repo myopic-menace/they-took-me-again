@@ -9,18 +9,18 @@ extends RefCounted
 ## last), best_<id> (stars, 1 to 3, or 4 for a mess that he was paid for anyway), jobs (how many he's done), met (he's read
 ## his own card).
 
-const FACTS := ["There's a math problem about getting a couch around a corner. It took them fifty eight YEARS. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my GRANDMOTHER'S.",
-	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she WON.", "Eggs go on top. That isn't a rule. That's GRAVITY.",
-	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I don't have a job. I've got a CARD.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
-	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a BADGE."], "You can't tie a knot in anything with more than three dimensions. It's been PROVED. That's where I'm keeping my cables.", "There's more of a lawn under the ground than on top of it. We're only seeing its HAIR.",
+const FACTS := ["There's a math problem about getting a couch around a corner. It took them fifty eight years. I did it on Tuesday.", "\"Sofa\" is Arabic. \"Couch\" is French. \"Settee\" is my grandmother's.",
+	"A woman named Margaret Knight invented the machine for flat paper bags. A man tried to steal it. She took him to COURT, and she won.", "Eggs go on top. That isn't a rule. That's gravity.",
+	"A dollar bill's mostly cotton. You can put it through the wash. I've put it through by ACCIDENT, for science.", "I don't have a job. I've got a card.", ["@Dot", "A bag's got five sides, Dot. You're only ever looking at two of them."],
+	["@Gary", "Security's from the Latin for \"without care\", Gary. You could put that on a badge."], "You can't tie a knot in anything with more than three dimensions. It's been proved. That's where I'm keeping my cables.", "There's more of a lawn under the ground than on top of it. We're only seeing its hair.",
 	["pudding", "That wall's got a wall under it. They ALL have."]]
 const KINDS := ["couch", "bag", "wash", "mow", "knot"]
 const TITLE := {"couch": "Something to shift", "bag": "Something to pack", "wash": "Something to wash", "mow": "Something to mow", "knot": "Something to undo"}
 const WAIT := 150.0 # seconds of play before there's another slip where the last one was
 const NEWS := {"odd": {"when": ["card", 6], "in": "pudding", "thing": "od_board", "after": ["shop", "book"], "say": ["Odd jobs", "My card's up outside the Gulp 'n' Go. Somebody's put a slip under it."], "c": "9ad07a"}}
-const MEDALS := {"od_all": ["Self-Employed", "Every couch, bag, wall, lawn and knot. He doesn't have a boss. He's got a TOWN.", "Do every odd job on the board."],
+const MEDALS := {"od_all": ["Self-Employed", "Every couch, bag, wall, lawn and knot. He doesn't have a boss. He's got a town.", "Do every odd job on the board."],
 	"od_best": ["Odd Is Fine", "Three stars on the lot. He's put it on the card.", "Do every odd job on the board as well as it can be done."]}
-const HATS := [["od_bag", "The Sack Cap", "It's a paper bag. I folded it. It's got a BRIM. It says \"THANK YOU\" on the inside, to me.", "won"]]
+const HATS := [["od_bag", "The Sack Cap", "It's a paper bag. I folded it. It's got a brim. It says \"THANK YOU\" on the inside, to me.", "won"]]
 
 ## kind, who wants it done, what's on the slip, the game's own options, what gets said before, and after
 const JOBS := {
@@ -49,7 +49,7 @@ const JOBS := {
 		[["Brad", "Okay, so it's going in the bathroom."], ["Norb", "Why's it going in the bathroom?"], ["Brad", "Because I've got a TV in the bathroom. There's a perfectly rational explanation, Norb. That was it."]],
 		[["Brad", "See? Totally normal."], ["Norb", "You can't open the DOOR now."], ["Brad", "I can open it a bit."]]],
 	"b_steve": ["bag", "Regular Steve", "MY WEEKLY SHOPPING. IT IS THE SAME AS LAST WEEK. IT IS THE SAME AS EVERYBODY'S.", {"list": ["can", "can", "can", "can", "can", "can", "can", "can", "bread", "bread", "chips", "milk", "milk", "eggs"]},
-		[["Regular Steve", "I HAVE A LIST. IT SAYS \"GROCERIES\"."], ["Norb", "That's eight cans of BEANS."], ["Regular Steve", "PERHAPS IT SHOULD BE MORE. I WILL PUT ONE IN THE CAR, FOR NEXT TIME."]],
+		[["Regular Steve", "I HAVE A LIST. IT SAYS \"GROCERIES\"."], ["Norb", "That's eight cans of beans."], ["Regular Steve", "PERHAPS IT SHOULD BE MORE. I WILL PUT ONE IN THE CAR, FOR NEXT TIME."]],
 		[["Regular Steve", "THANK YOU. I WILL CARRY IT IN THE ARMS THAT I HAVE."]]],
 	"b_ida": ["bag", "Mrs. Hendershot", "GROCERIES. TWO BAGS OF CAT LITTER. NO REMARKS.", {"list": ["litter", "litter", "peach", "peach", "peach", "peach", "cake", "milk", "jar", "jar", "eggs"]},
 		[["Mrs. Hendershot", "Not one word, Norbert."], ["Norb", "You don't HAVE a cat."], ["Mrs. Hendershot", "That was five words."]],
@@ -64,41 +64,41 @@ const JOBS := {
 		[["Gary", "One bag. The other hand's for the flashlight."], ["Norb", "What are all the bulbs for?"], ["Gary", "The flashlight."]],
 		[["Gary", "Good, tight bag. If you ever want to work in a mall, don't. There's only one of us, and it's me."]]],
 	"b_carl": ["bag", "Carl", "FIVE PIZZAS, FLAT. THEY'VE GOT TO STAY FLAT.", {"list": ["pizza", "pizza", "pizza", "pizza", "pizza", "soda", "soda", "cake", "peach", "peach", "jar"]},
-		[["Carl", "It's hole five. The windmill's gone. I thought, what else is round?"], ["Norb", "You're making a windmill out of PIZZA?"], ["Carl", "Only the sails."]],
+		[["Carl", "It's hole five. The windmill's gone. I thought, what else is round?"], ["Norb", "You're making a windmill out of pizza?"], ["Carl", "Only the sails."]],
 		[["Carl", "They've gone in lovely. That's a shame, really, I'll have to take them out again."]]],
 	"b_lou": ["bag", "Lonesome Lou", "THIS ONE GOES OUT TO WHOEVER'S ON THE REGISTER. HEAVY ON THE BREAD.", {"list": ["stick", "stick", "bread", "bread", "turkey", "jar", "jar", "jar", "eggs", "eggs", "can"]},
 		[["Lonesome Lou", "That's a long, long bread, friends. It's coming up on the belt now."], ["Norb", "Who are you talking to?"], ["Lonesome Lou", "I've been on my own a good while."]],
 		[["Lonesome Lou", "And that was \"One Bag\", by Norbert. We'll be hearing more from him."], ["Norb", "...WILL we?"]]],
 	"b_mom": ["bag", "Mom", "Norbert, it's your groceries. You can pack them yourself this once. Mom x", {"list": ["chips", "chips", "soda", "soda", "soda", "pizza", "pizza", "cereal", "bulb", "peach", "bread"]},
-		[["Mom", "It's all yours, sweetheart. There's a peach in there."], ["Norb", "I didn't ask for a PEACH."], ["Mom", "No, you didn't, did you?"]],
+		[["Mom", "It's all yours, sweetheart. There's a peach in there."], ["Norb", "I didn't ask for a peach."], ["Mom", "No, you didn't, did you?"]],
 		[["Norb", "You're paying me? For packing my own chips?"], ["Mom", "Well, you did it very nicely."], ["Mom", "Don't sit on the peach."]]],
-	"w_dot": ["wash", "Dot", "SIDE WALL WANTS A WASH. YOU CAN'T READ IT. I'D LIKE TO KNOW WHAT I'M ADVERTISING.", {"wall": "dot", "found": "It's an advertisement for what's in there NOW. It's the same PRICE."},
+	"w_dot": ["wash", "Dot", "SIDE WALL WANTS A WASH. YOU CAN'T READ IT. I'D LIKE TO KNOW WHAT I'M ADVERTISING.", {"wall": "dot", "found": "It's an advertisement for what's in there now. It's the same price."},
 		[["Dot", "There's writing under there. It was here before I was."], ["Norb", "What does it say?"], ["Dot", "It says \"wash me\". That's a newer one."]],
 		[["Dot", "\"Some cold.\" Well. At least they were honest."]]],
-	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. THE WALL NEEDS A WASH.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third PIE."},
+	"w_wanda": ["wash", "Wanda", "BACK OF THE DINER, HON. THE WALL NEEDS A WASH.", {"wall": "wanda", "found": "There's a doctor on it. He's having the third pie."},
 		[["Wanda", "My aunt had something painted back there. Nobody remembers what."], ["Norb", "Somebody ALWAYS remembers. They're just not talking."], ["Wanda", "She ran out of wall, hon. That's all I know."]],
 		[["Wanda", "Well, I'm not putting it back to a nickel."]]],
 	"w_quill": ["wash", "Ms. Quill", "THE NORTH WALL OF THE LIBRARY. QUIETLY.", {"wall": "quill", "found": "It doesn't say PLEASE."},
 		[["Ms. Quill", "Could you do it quietly?"], ["Norb", "It's a PRESSURE WASHER."], ["Ms. Quill", "Could you do it quietly for a pressure washer?"]],
 		[["Ms. Quill", "The first librarian painted that herself. She only lent out four books."], ["Norb", "In a year?"], ["Ms. Quill", "She got them all back, though."]]],
-	"w_dale": ["wash", "Sheriff Buckley", "OUTSIDE WALL. THERE'S AN OLD POSTER. I'VE BEEN MEANING TO FOLLOW IT UP.", {"wall": "dale", "found": "It wasn't a poster of a CRIMINAL. It was a job."},
+	"w_dale": ["wash", "Sheriff Buckley", "OUTSIDE WALL. THERE'S AN OLD POSTER. I'VE BEEN MEANING TO FOLLOW IT UP.", {"wall": "dale", "found": "It wasn't a poster of a criminal. It was a job."},
 		[["Sheriff Buckley", "There's a WANTED on there, under the moss. It's an open case."], ["Norb", "Since when?"], ["Sheriff Buckley", "Since before me. I'd sure like to bring somebody in for it."]],
-		[["Sheriff Buckley", "Well, I'll be. That's how I got here. I saw that wall."], ["Norb", "So you're the GUY."], ["Sheriff Buckley", "I've closed it, then. That's four this year."]]],
-	"w_carl": ["wash", "Carl", "WALL BY HOLE NINE. PEOPLE KEEP HITTING IT. I'D LIKE IT TO BE A NICER WALL.", {"wall": "carl", "found": "It's a hole. It's PAINTED. How many people have aimed at that?"},
+		[["Sheriff Buckley", "Well, I'll be. That's how I got here. I saw that wall."], ["Norb", "So you're the guy."], ["Sheriff Buckley", "I've closed it, then. That's four this year."]]],
+	"w_carl": ["wash", "Carl", "WALL BY HOLE NINE. PEOPLE KEEP HITTING IT. I'D LIKE IT TO BE A NICER WALL.", {"wall": "carl", "found": "It's a hole. It's painted. How many people have aimed at that?"},
 		[["Carl", "It's a good wall. It's only that it's never been looked after."], ["Norb", "There's about two hundred DENTS in it. They're all in the same place."], ["Carl", "Are they? That's good shooting."]],
 		[["Carl", "Oh, that's my dad's. He did love a joke. He never told anybody it was one."]]],
-	"w_gary": ["wash", "Gary", "MALL, LOADING DOCK. THERE'S A FACE ON THE WALL. I DON'T LIKE HOW IT'S LOOKING AT ME.", {"wall": "gary", "found": "It's GARY. It's Gary with FIVE different mustaches."},
-		[["Gary", "There's an eye, by the drainpipe. It follows you."], ["Norb", "ALL eyes follow you, Gary. That's what they're FOR."]],
+	"w_gary": ["wash", "Gary", "MALL, LOADING DOCK. THERE'S A FACE ON THE WALL. I DON'T LIKE HOW IT'S LOOKING AT ME.", {"wall": "gary", "found": "It's Gary. It's Gary with FIVE different mustaches."},
+		[["Gary", "There's an eye, by the drainpipe. It follows you."], ["Norb", "ALL eyes follow you, Gary. That's what they're for."]],
 		[["Gary", "1985, 1986, 1987... I'd forgotten 1987."], ["Norb", "What happened in 1988?"], ["Gary", "They ran out of paint. I kept the mustache in case."]]],
-	"w_gus": ["wash", "Gus", "NORTH SIDE OF THE BARN. THERE'S A COW UNDER THERE. A PAINTED ONE.", {"wall": "gus", "found": "It's a wanted poster for a COW. It's got the wrong number of legs."},
+	"w_gus": ["wash", "Gus", "NORTH SIDE OF THE BARN. THERE'S A COW UNDER THERE. A PAINTED ONE.", {"wall": "gus", "found": "It's a wanted poster for a cow. It's got the wrong number of legs."},
 		[["Gus", "My granddad painted it. So folks'd know who to bring back."], ["Norb", "Did it work?"], ["Gus", "They brought back everybody else's."]],
 		[["Gus", "Five legs. He always said that one was the tail. We never liked to say."]]],
-	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was SIX. I got the lights right and EVERYTHING."},
-		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a PROFESSIONAL. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
-		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your MIND."], ["Mom", "I know, sweetheart."]]],
+	"w_mom": ["wash", "Mom", "The side of the garage, sweetheart. Take your time over it. Mom x", {"wall": "mom", "found": "That's MINE. I did that. I was six. I got the lights right and everything."},
+		[["Mom", "It's only the garage, Norbert. It's gone a bit green."], ["Norb", "I'm a professional. I'll be the judge of how green it is."], ["Mom", "Go gently at the bottom. It's only chalk paint."]],
+		[["Norb", "You never painted OVER it."], ["Mom", "Well, no. I had the ladder out once."], ["Mom", "You'd put your hat on me. In the picture. I've always liked that."], ["Norb", "...That's so they couldn't read your mind."], ["Mom", "I know, sweetheart."]]],
 	"m_mom": ["mow", "Mom", "The back lawn, sweetheart. The mower's a little eager. Mom x", {"lawn": "mom"},
 		[["Mom", "It doesn't have a brake, Norbert. Your father took it off to save weight."], ["Norb", "How do you stop it?"], ["Mom", "You run into something, hon."]],
-		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a SNAKE. I've been going around that since April."]]],
+		[["Mom", "That's lovely. You can see the hose."], ["Norb", "I thought that was a snake. I've been going around that since April."]]],
 	"m_dale": ["mow", "Sheriff Buckley", "STATION LAWN. IT'S OVER THE LEGAL HEIGHT. I'D HAVE TO WRITE MYSELF UP.", {"lawn": "dale"},
 		[["Sheriff Buckley", "Four inches is the limit. I measured it with a doughnut."], ["Norb", "A doughnut's THREE inches."], ["Sheriff Buckley", "Then I've been awful hard on folks."]],
 		[["Sheriff Buckley", "That's legal. I'll tear up the ticket."], ["Norb", "You wrote it?"], ["Sheriff Buckley", "I wasn't going to play favorites."]]],
@@ -115,17 +115,17 @@ const JOBS := {
 		[["Regular Steve", "I USED TO DO IT BY HAND. ONE AT A TIME. THE NEIGHBORS LOOKED OVER."], ["Norb", "With SCISSORS?"], ["Regular Steve", "BY ASKING."]],
 		[["Regular Steve", "IT IS ALL THE SAME NOW. HOW RESTFUL. PLEASE LET ME KNOW IF YOU DO CARPETS."]]],
 	"m_carl": ["mow", "Carl", "HOLE SEVEN. IT'S MEANT TO BE FELT. IT ISN'T FELT ANY MORE.", {"lawn": "carl"},
-		[["Carl", "It was plastic when I bought it."], ["Norb", "Plastic doesn't GROW."], ["Carl", "Well, that's what I told it."]],
+		[["Carl", "It was plastic when I bought it."], ["Norb", "Plastic doesn't grow."], ["Carl", "Well, that's what I told it."]],
 		[["Carl", "There's eleven balls in there. There's a putter. That's Dennis's putter."], ["Norb", "Who's Dennis?"], ["Carl", "He finished on eighteen, that's all I know."]]],
 	"m_gus": ["mow", "Gus", "TOP FIELD. THE COWS SAID NO.", {"lawn": "gus"},
-		[["Norb", "It's a field full of COWS, Gus. That's what they're FOR."], ["Gus", "They've had some of it. They say it's a bit samey."]],
-		[["Gus", "That's a nice straight line you've got there."], ["Norb", "They're ALL straight. It can't do CORNERS."], ["Gus", "Same as Geraldine."]]],
+		[["Norb", "It's a field full of COWS, Gus. That's what they're for."], ["Gus", "They've had some of it. They say it's a bit samey."]],
+		[["Gus", "That's a nice straight line you've got there."], ["Norb", "They're ALL straight. It can't do corners."], ["Gus", "Same as Geraldine."]]],
 	"n_mom": ["knot", "Mom", "The Christmas lights, dear. I know what month it is. Mom x", {"knot": "lights"},
 		[["Mom", "I put them away so carefully."], ["Norb", "They're in a BALL."], ["Mom", "It was a very careful ball."]],
 		[["Mom", "Oh, and they all come on! We never had them all come on."], ["Norb", "One of them's still FLASHING."], ["Mom", "That one's always been like that. It's happy."]]],
 	"n_brad": ["knot", "Brad", "dog walking. it went fine. need a second person asap", {"knot": "leads"},
 		[["Brad", "Okay, so I'm walking eight dogs."], ["Norb", "You're lying DOWN, Brad."], ["Brad", "There's a rational explanation. There was a squirrel."]],
-		[["Brad", "Thanks. Seriously. I thought I lived there now."], ["Norb", "That big one's not on a LEASH."], ["Brad", "That one's not mine. He's just been really supportive."]]],
+		[["Brad", "Thanks. Seriously. I thought I lived there now."], ["Norb", "That big one's not on a leash."], ["Brad", "That one's not mine. He's just been really supportive."]]],
 	"n_ida": ["knot", "Mrs. Hendershot", "MY WOOL. IT WAS NOT THE CAT. I HAVE NOT GOT A CAT.", {"knot": "wool"},
 		[["Mrs. Hendershot", "It was wound, and I turned my back."], ["Norb", "I've got string at home. I've got a BOARD of it. Nobody touches mine."], ["Mrs. Hendershot", "Nobody'd dare, Norbert."]],
 		[["Mrs. Hendershot", "Very neat. I'll make you something with it."], ["Norb", "Make me a VEST."], ["Mrs. Hendershot", "I'll make you a small square."]]],
@@ -133,7 +133,7 @@ const JOBS := {
 		[["Kiran", "Every one of these is plugged into another one of these."], ["Norb", "So where's the power coming from?"], ["Kiran", "I'd rather not say it out loud in case it stops."]],
 		[["Kiran", "There's one left over. It's still on."], ["Norb", "What's it plugged into?"], ["Kiran", "Let's leave that one."]]],
 	"n_wanda": ["knot", "Wanda", "SPAGHETTI NIGHT, HON. IT'S SET. I NEED SOMEBODY WITH PATIENCE, OR A FORK.", {"knot": "pasta"},
-		[["Wanda", "I left it for one minute. It was the wrong minute."], ["Norb", "You want me to untangle SPAGHETTI."], ["Wanda", "Wash your hands, hon."]],
+		[["Wanda", "I left it for one minute. It was the wrong minute."], ["Norb", "You want me to untangle spaghetti."], ["Wanda", "Wash your hands, hon."]],
 		[["Wanda", "Look at that. Now THAT'S served in a line. I could charge double."], ["Norb", "Did I hear \"charge DOUBLE\"?"], ["Wanda", "Not to you, hon."]]],
 	"n_lou": ["knot", "Lonesome Lou", "CABLES AT THE STATION. ONE OF THEM IS THE STATION.", {"knot": "radio"},
 		[["Lonesome Lou", "Don't unplug the gray one, friend."], ["Norb", "They're ALL gray."], ["Lonesome Lou", "Then you see my trouble."]],
@@ -144,12 +144,12 @@ const JOBS := {
 	"n_gary": ["knot", "Gary", "MALL LIGHTS. ALL OF THEM. THE OTHER GUY PUT THEM AWAY. THERE ISN'T ANOTHER GUY.", {"knot": "more"},
 		[["Gary", "Three hundred feet. I wound it around my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
 		[["Gary", "I'm going to write down how you did that."], ["Norb", "I moved the ENDS."], ["Gary", "Slower."]]]}
-const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new CARPET. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've talked it over. It's facing the wrong WAY."],
-	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've SEEN this list. I'm going to pack it better.", "They asked for me. By NAME. Well, by \"him\"."],
-	"wash": ["It's gone green again. It's a wall. It's OUTSIDE.", "There's been weather. There's been a BIRD. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."],
-	"mow": ["It's grown BACK. That's all grass knows how to do.", "Same lawn. Same mower. The gnomes have been MOVED. They've been moved back.", "It's an inch too long. I didn't measure it. They did."],
-	"knot": ["It was straight when I LEFT it.", "Somebody's put it in a drawer. That's all it takes. Everybody knows about DRAWERS.", "It's done it again. I think it likes the COMPANY."]}
-const PAID := ["It's a mess. They paid me ANYWAY. I think it was to stop.", "It's done. Nobody said it was GOOD. Somebody said \"oh\".", "That's good work. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
+const AGAIN := {"couch": ["It's got to go back. I've changed my mind. It was better there. I THINK it was.", "It's the same couch. It's a new carpet. Nobody moves twice for a carpet, I said. They're moving twice.", "They've sat on it. They've talked it over. It's facing the wrong way."],
+	"bag": ["It's the same groceries. They've EATEN the other ones.", "Same list as before. I know this list. I've seen this list. I'm going to pack it better.", "They asked for me. By name. Well, by \"him\"."],
+	"wash": ["It's gone green again. It's a wall. It's outside.", "There's been weather. There's been a bird. I'm needed.", "It's the same wall, and I've got a fresh tank, and I know where the WINDOW is."],
+	"mow": ["It's grown back. That's all grass knows how to do.", "Same lawn. Same mower. The gnomes have been moved. They've been moved back.", "It's an inch too long. I didn't measure it. They did."],
+	"knot": ["It was straight when I LEFT it.", "Somebody's put it in a drawer. That's all it takes. Everybody knows about drawers.", "It's done it again. I think it likes the company."]}
+const PAID := ["It's a mess. They paid me anyway. I think it was to stop.", "It's done. Nobody said it was good. Somebody said \"oh\".", "That's good work. I'd have had ME back.", "PERFECT. They don't make them like me. There was only the one."]
 const PAY := [4, 8, 11, 15] # by stars
 const FIRST := 5 # and that much more the first time
 const FAR := 8 # and up to that much for going to see them, instead of doing it from the card
@@ -249,8 +249,8 @@ static func verb(id: String) -> String:
 static func use(s: Story, id: String) -> bool:
 	if id != "od_board": return false
 	if at("met") == 0:
-		await Workshop.say(s, [["Norb", "\"ODD JOBS. ODD IS FINE. ASK FOR NORBERT. NO MORNINGS.\""], ["Norb", "That's my card. That's been up since MARCH. It's had one reply, and it was the gas bill."], ["Norb", "...There's slips under it. There's THREE. With MONEY on them."],
-			["Norb", "\"MORE IF YOU COME AND SEE US.\" It's on all of them. ...That's a LOT to ask."], ["Norb", "I'm not getting a JOB. I want that understood. A job's every day. This is only NOW and THEN."]])
+		await Workshop.say(s, [["Norb", "\"ODD JOBS. ODD IS FINE. ASK FOR NORBERT. NO MORNINGS.\""], ["Norb", "That's my card. That's been up since March. It's had one reply, and it was the gas bill."], ["Norb", "...There's slips under it. There's three. With MONEY on them."],
+			["Norb", "\"MORE IF YOU COME AND SEE US.\" It's on all of them. ...That's a LOT to ask."], ["Norb", "I'm not getting a job. I want that understood. A job's every day. This is only NOW and then."]])
 		put("met")
 		var back := owed()
 		if back > 0:
@@ -308,7 +308,7 @@ static func work(s: Story, k: String, extra := 0) -> void:
 			box().erase("slip_%d" % i)
 			box()["wait_%d" % i] = WAIT
 	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
-	Purse.earn(g, PAY[n] + (FIRST if first else 0) + extra, "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n] + (" And $%d for coming all this WAY." % extra if extra > 0 else ""))
+	Purse.earn(g, PAY[n] + (FIRST if first else 0) + extra, "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n] + (" And $%d for coming all this way." % extra if extra > 0 else ""))
 	G.points += 1 + (2 if first else 0)
 	if j[1] in Astir.FOLK and (n == 3 or n == 0): Astir.nudge(j[1], 1 if n == 3 else -1) # they talk
 	if done() == JOBS.size() and "od_bag" not in G.owned: await s._new_hat("od_bag")

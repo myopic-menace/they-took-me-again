@@ -20,9 +20,9 @@ const NO := {"Woman With A Cash Box": "Honey, I've got to look at it if you don'
 const OUT := {"Woman With A Cash Box": "You've cleaned me out! There's only the table, and I borrowed the table.", "Man With Too Many Radios": "That's everything. There's only the radios left. They're not for sale.", "Girl In Charge Of Prices": "We're sold out. I'm going to tell them I did it all."}
 const BYE := {"Woman With A Cash Box": "It'll be here. That's what I'm afraid of.", "Man With Too Many Radios": "Tell your friends. Tell them to bring a truck.", "Girl In Charge Of Prices": "Browsing is free until three."}
 const SHORT := {"Woman With A Cash Box": "You're a little short, honey. So was the last fella.", "Man With Too Many Radios": "That's not quite it, friend. I counted twice.", "Girl In Charge Of Prices": "That's not enough. We did this in math."}
-const ASIDES_ := ["Everything's got a sticker on it. Even the STICKERS.", "People's whole lives, on a folding table. For a QUARTER. It's the best archive in town.", "Somebody's selling the instructions, and somebody else bought the thing.", "I'm only looking. I've got one hand on my wallet, and it's MY hand."]
+const ASIDES_ := ["Everything's got a sticker on it. Even the stickers.", "People's whole lives, on a folding table. For a quarter. It's the best archive in town.", "Somebody's selling the instructions, and somebody else bought the thing.", "I'm only looking. I've got one hand on my wallet, and it's MY hand."]
 const MEDALS := {"lf_sale": ["Priced To Move", "Ten things, off ten tables. I've never paid the sticker. I've paid it NINE times.", "Buy ten things at yard sales."]}
-const FACTS := ["A yard sale's called a tag sale in Connecticut. A garage sale, in Texas. It's the same LAMP.", "Somebody bought a picture at a flea market for four dollars. There was a Declaration of Independence BEHIND it. I check behind EVERYTHING.", ["@Man With Too Many Radios", "The first car radio cost a quarter of the CAR. People thought it'd put drivers to sleep."]]
+const FACTS := ["A yard sale's called a tag sale in Connecticut. A garage sale, in Texas. It's the same lamp.", "Somebody bought a picture at a flea market for four dollars. There was a Declaration of Independence BEHIND it. I check behind everything.", ["@Man With Too Many Radios", "The first car radio cost a quarter of the car. People thought it'd put drivers to sleep."]]
 
 
 static func box() -> Dictionary: return Extras.box("lf_sale")
@@ -154,7 +154,7 @@ static func hello(s: Story, who: String) -> bool:
 			if j == 1:
 				if absi(hash([k, TownDays.day(), "no"])) % 5 < 3:
 					b.firm.append(k)
-					await g.talk([["Norb", Fresh.of(["One dollar. I'm not made of COATS.", "I'll give you a dollar. It's a GOOD dollar.", "How about one? I've got it right here. It's WARM."])], [who, NO[who]]])
+					await g.talk([["Norb", Fresh.of(["One dollar. I'm not made of coats.", "I'll give you a dollar. It's a GOOD dollar.", "How about one? I've got it right here. It's warm."])], [who, NO[who]]])
 					first = true
 					continue
 				cost = 1

@@ -31,7 +31,7 @@ static func sim(p: Place) -> void:
 	p.put("sm_bench", 18.4, 21.4, 180, {}, u("sm_bench", "A bench", "\"PRESS TO SIT.\" Press WHAT?"))
 	p.put("sm_fence", 23.5, 33.4, 0, {"w": 40.0})
 	p.put("sm_fence", 44.2, 25.6, 90, {"w": 16.0})
-	p.put("sm_gap", 43.2, 16.6, 0, {}, u("sm_gap", "The corner", "The fence and the wall don't MEET. There's a little gap. It's humming.", {"reach": 1.9}))
+	p.put("sm_gap", 43.2, 16.6, 0, {}, u("sm_gap", "The corner", "The fence and the wall don't meet. There's a little gap. It's humming.", {"reach": 1.9}))
 	p.put("sm_sun", 30.0, 12.0, 0, {}, {"free": true, "y": 6.6})
 	for q: Array in [[4.0, 12.0, 6.2], [18.6, 11.6, 7.4], [42.0, 12.0, 6.4]]: p.put("sm_cloud", q[0], q[1], 0, {}, {"free": true, "y": q[2]})
 	p.block(Vector3(2.4, 0, 23.0), Vector3(1.0, 1, 24.0))
@@ -43,12 +43,12 @@ static func sim(p: Place) -> void:
 	p.put("sm_grid", 65.5, 13.5, 0, {"w": 29.0, "d": 21.0}, {"free": true})
 	for q: Array in [[55.0, 6.0, 4.4, "DINER", "FRONT ONLY"], [62.0, 5.8, 4.8, "LIBRARY", "DRAW BOOKS LATER"], [69.0, 6.0, 4.2, "NORB'S HOUSE", "BASEMENT GOES UNDER"], [76.0, 5.6, 4.6, "NICE HOUSE", "TOO NICE. CUT"]]:
 		p.put("sm_backs", q[0], 4.2, 0, {"w": q[1], "h": q[2], "t": q[3], "u": q[4]})
-	p.put("sm_moon", 73.4, 7.0, 0, {}, u("sm_moon", "The moon", "It's on a STICK. I've been saying that since I was nine. My teacher called my MOTHER."))
+	p.put("sm_moon", 73.4, 7.0, 0, {}, u("sm_moon", "The moon", "It's on a stick. I've been saying that since I was nine. My teacher called my mother."))
 	p.put("sm_clouds", 53.2, 9.2, 90, {}, u("sm_clouds", "Spare clouds", "\"CLOUDS. ASSORTED.\" There's one shaped like a rabbit. I KNEW they did that on purpose."))
 	p.put("sm_box", 56.0, 20.6, 10, {"t": "JOKES", "u": "NOT USED"}, u("sm_jokes", "A box of jokes", "\"JOKES. NOT USED.\" I've read some. ...No. No, that was RIGHT."))
 	p.put("sm_box", 58.0, 21.4, 340, {"t": "GNOMES", "u": "x 400", "c": "c8605a"})
 	p.put("sm_box", 53.4, 17.4, 80, {"t": "PLOT", "u": "FRAGILE", "c": "8a7ac8"}, u("sm_plot", "A box", "\"PLOT. FRAGILE.\" It's mostly packing paper."))
-	p.put("sm_hats", 62.6, 9.4, 0, {}, u("sm_hats", "A rail of hats", "\"HATS. REJECTED.\" There's a bucket hat. There's a BERET. I could've been a man in a beret. I'd have been unBEARABLE."))
+	p.put("sm_hats", 62.6, 9.4, 0, {}, u("sm_hats", "A rail of hats", "\"HATS. REJECTED.\" There's a bucket hat. There's a beret. I could've been a man in a beret. I'd have been unBEARABLE."))
 	p.put("sm_letters", 71.6, 19.4, 0, {}, u("sm_title", "Big letters", "\"NORB'S BIG ADV\". They ran out. They've saved the \"ENTURE\" for something else."))
 	for q: Array in [[77.0, 10.0], [78.2, 11.6], [76.4, 12.2]]: p.put("sm_tree", q[0], q[1], 0, {"ok": 1, "bare": 1})
 	p.put("cow", 66.8, 15.8, 30, {}, u("sm_cow2", "A cow", "\"COW (MASTER COPY).\" They're all HER. Every cow I've ever met."))
@@ -59,7 +59,7 @@ static func sim(p: Place) -> void:
 	# where it's run from
 	p.house("sim", 51, 24, 29, 14, {"roof": "none", "c": "20303a", "p": 14})
 	p.room("sim", "Options", 51, 24, 29, 14, Color("1c2a34"), 14, Color("28404c"), 14)
-	p.door(62, 24, 0, {"id": "sm_gate", "name": "Options", "lock": "There's a yellow box in front of it. With EYES.", "c": "2a6a5a", "style": "ship"})
+	p.door(62, 24, 0, {"id": "sm_gate", "name": "Options", "lock": "There's a yellow box in front of it. With eyes.", "c": "2a6a5a", "style": "ship"})
 	var names := [["MOM VOLUME", "3", 56.4], ["BEING RIGHT", "2%", 72.0], ["NORBS", "1", 76.6], ["DIFFICULTY", "HARDEST", 67.4]]
 	for i in 4:
 		var x: float = names[i][2]

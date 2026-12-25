@@ -21,14 +21,14 @@ const SHIFTS := {
 	"Mrs. Hendershot": [
 		[0, 6, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your trash can, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
 		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they ANSWER?"], ["Mrs. Hendershot", "Eight of them do."]]],
-		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened TODAY?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
+		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened today?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
 	"Sheriff Buckley": [
-		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too LOUD."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking FOR?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
+		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too loud."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking for?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
 		[1, 4, 13.6, 56.0, 180, "stand", ["I'm not here, son. This isn't pie.", "It's... evidence. It's cherry evidence."], [["Sheriff Buckley", "Couldn't sleep."], ["Norb", "How's the PIE?"], ["Sheriff Buckley", "What pie?"], ["Norb", "It's on your BADGE again, Dale."], ["Sheriff Buckley", "...It's very good. Sit down, if you want. There's two forks. I don't know why there's always two forks."]]]],
 	"Ms. Quill": [
-		[20, 23, 95.0, 34.6, 200, "stand", ["They're in no ORDER. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
+		[20, 23, 95.0, 34.6, 200, "stand", ["They're in no order. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
 	"Kiran": [
-		[12, 13.2, 17.4, 58.2, 0, "stand", ["Lunch, man. It's grilled cheese. It's always grilled cheese.", "This jukebox only plays the B sides. I fixed it that way."], [["Norb", "Lunch AGAIN? You had it yesterday."], ["Kiran", "It's kind of a series, man."]]],
+		[12, 13.2, 17.4, 58.2, 0, "stand", ["Lunch, man. It's grilled cheese. It's always grilled cheese.", "This jukebox only plays the B sides. I fixed it that way."], [["Norb", "Lunch again? You had it yesterday."], ["Kiran", "It's kind of a series, man."]]],
 		[21, 24, 113.6, 27.6, 90, "stand", ["One more life. ONE more, man.", "The raccoon can smell fear."], [["Norb", "The store's SHUT."], ["Kiran", "The store is. The raccoon isn't."], ["Norb", "What's the high score?"], ["Kiran", "It says \"N.P.\", man. It's, like, haunted me for six years."], ["Norb", "...Wow. Whoever that is, he must be VERY good with his hands."]]]],
 	"Wanda": [
 		[5, 7, 22.0, 64.6, 180, "stand", ["Forty in, sugar. Ask me in the morning. It IS the morning.", "Best part of the day, hon. Nobody's hungry yet."], [["Norb", "You're up EARLY."], ["Wanda", "Pies don't bake themselves, sugar. I've left them alone with the oven and everything."], ["Norb", "How early?"], ["Wanda", "I passed you going to bed."]]]],
@@ -36,26 +36,26 @@ const SHIFTS := {
 		[21, 23, 37.6, 54.6, 200, "stand", ["Pump four's quieter at night. It's got nobody to show off to.", "Twenty five cents to stand there after nine."], [["Norb", "What are you DOING out here?"], ["Dot", "Tucking them in."], ["Norb", "The PUMPS?"], ["Dot", "They get cold. Then it's all ice, and then it's all complaints."]]]],
 	"Mom": [
 		[0, 6.5, 13.1, 25.6, 0, "lie", ["Zzz... two to one odds... zzz.", "Zzz... shoes, Norbert... zzz."], [["Mom", "Zzz... is that you, sweetie?"], ["Norb", "No."], ["Mom", "...That's nice... zzz."]]],
-		[22, 24, 13.1, 25.6, 0, "lie", ["Zzz... he's his own BROTHER... zzz.", "Zzz... there's meatloaf... zzz."], [["Mom", "Zzz... turn the light off, hon."], ["Norb", "In a MINUTE."], ["Mom", "...Good boy... zzz."]]],
+		[22, 24, 13.1, 25.6, 0, "lie", ["Zzz... he's his own brother... zzz.", "Zzz... there's meatloaf... zzz."], [["Mom", "Zzz... turn the light off, hon."], ["Norb", "In a MINUTE."], ["Mom", "...Good boy... zzz."]]],
 		[7, 9, 12.6, 36.4, 0, "stand", ["Norbert! It's MORNING! Are you coming or going?", "Look at that. The sun and everything."], [["Mom", "You're up with the birds, sweetie!"], ["Norb", "I haven't been to bed, Mother."], ["Mom", "Well, neither have the owls, and look how nice THEY are."]]],
-		[19.5, 22, 10.4, 30.8, 0, "stand", ["Shh, hon. Dr. Lance is taking his mask off.", "It's a two parter, sweetie. Somebody's in the wrong BODY."], [["Norb", "What's happened?"], ["Mom", "He's woken up, and he's his own brother."], ["Norb", "AGAIN?"], ["Mom", "The other brother, sweetie."]]]],
+		[19.5, 22, 10.4, 30.8, 0, "stand", ["Shh, hon. Dr. Lance is taking his mask off.", "It's a two parter, sweetie. Somebody's in the wrong body."], [["Norb", "What's happened?"], ["Mom", "He's woken up, and he's his own brother."], ["Norb", "AGAIN?"], ["Mom", "The other brother, sweetie."]]]],
 	"Regular Steve": [
-		[21, 24, 50.6, 36.8, 0, "stand", ["I AM ENJOYING THE LACK OF SUN. AS WE DO.", "THIS LAMP IS NOT MINE. I AM VISITING IT."], [["Norb", "Steve. It's the middle of the NIGHT. Why are you under a streetlight?"], ["Regular Steve", "IT WAS ON. I THOUGHT IT WAS LONELY."]]],
+		[21, 24, 50.6, 36.8, 0, "stand", ["I AM ENJOYING THE LACK OF SUN. AS WE DO.", "THIS LAMP IS NOT MINE. I AM VISITING IT."], [["Norb", "Steve. It's the middle of the night. Why are you under a streetlight?"], ["Regular Steve", "IT WAS ON. I THOUGHT IT WAS LONELY."]]],
 		[0, 5, 44.6, 35.8, 0, "stand", ["I AM ASLEEP. THIS IS HOW I SLEEP. GOOD NIGHT.", "SNORE. SNORE. HELLO, NORB HUMAN. SNORE."], [["Norb", "Are you sleeping STANDING UP?"], ["Regular Steve", "THE BOOK SAID \"UPRIGHT CITIZEN\"."]]]],
 	"Brad": [
 		[21, 24, 91.0, 35.8, 0, "point", ["What's UP, Debunkers! It's dark! It's FAKE dark!", "Night. Debunked. It's just day with the lights off."], [["Norb", "Who's WATCHING at this hour?"], ["Brad", "Night crew, bro. There's nine of them."], ["Norb", "Nine THOUSAND?"], ["Brad", "...They're super engaged."]]]],
 	"Gus": [
 		[4, 6.5, 91.8, 37.0, 180, "stand", ["Mornin'. Nearly.", "Quiet. Even the cows ain't up."], [["Norb", "Gus? It's four in the MORNING."], ["Gus", "Yep. Slept in."]]]]}
 ## What he makes of it, as it gets there: [from the hour of, till, the things he says].
-const TURNS := [[5.5, 6.5, ["It's getting LIGHT. Who authorized this?", "The sun. It's found me again.", "Birds. That's the day shift. They'll be wanting my REPORT."]],
+const TURNS := [[5.5, 6.5, ["It's getting light. Who authorized this?", "The sun. It's found me again.", "Birds. That's the day shift. They'll be wanting my report."]],
 	[12.0, 12.6, ["Noon. That's the middle of the NIGHT, where I'm from.", "Twelve o'clock. Breakfast."]],
-	[19.5, 20.4, ["Here it comes. The good half.", "The sun's going down. I didn't even have to ASK.", "Getting dark. My eyes have stopped shouting."]],
+	[19.5, 20.4, ["Here it comes. The good half.", "The sun's going down. I didn't even have to ask.", "Getting dark. My eyes have stopped shouting."]],
 	[0.0, 0.8, ["Midnight. It's nobody's day at all.", "It's tomorrow. They changed it while I was looking right AT it."]],
 	[2.0, 2.6, ["Two in the morning. Finally. Office hours.", "Two AM. The TRUTH keeps the same hours I do."]]]
 const COUNT := ["NO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN", "FIFTEEN", "SIXTEEN"]
-const FACTS := ["A bus is only late if somebody's WAITING. That's why I don't look at it.", "You can't look around a room. You can only look around IN it. Nobody's been able to tell me why.", "Snow falls on everybody's street at once. That takes a PHONE TREE.", "A suspect's never first on the list. People KNOW you check the first one.", "Most pens run out on the second to last letter. Watch for it. It's always the second to LAST.", "Noon used to be three in the afternoon. It MOVED. Nobody was ever charged.", "A sundial's never been wrong. It just won't discuss the EVENING.",
-	"Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've LISTENED.", "The day's getting longer. By about two thousandths of a second every hundred years. I can FEEL it.",
-	"Owls can't move their eyes. They've got to turn the whole HEAD. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that UP. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same PEOPLE."]
+const FACTS := ["A bus is only late if somebody's waiting. That's why I don't look at it.", "You can't look around a room. You can only look around IN it. Nobody's been able to tell me why.", "Snow falls on everybody's street at once. That takes a phone tree.", "A suspect's never first on the list. People know you check the first one.", "Most pens run out on the second to last letter. Watch for it. It's always the second to last.", "Noon used to be three in the afternoon. It moved. Nobody was ever charged.", "A sundial's never been wrong. It just won't discuss the evening.",
+	"Midday's not at twelve. It's hardly ever at twelve. They ROUND it.", "There's no such thing as the crack of dawn. It doesn't crack. I've listened.", "The day's getting longer. By about two thousandths of a second every hundred years. I can feel it.",
+	"Owls can't move their eyes. They've got to turn the whole head. I've got a chair like that.", "In the old days they slept in two goes, with a bit in the middle for visiting. I've kept that up. Nobody visits.", "Some flowers shut at night. So does the library. It's all the same people."]
 
 
 static func box() -> Dictionary: return Extras.box("hours")
@@ -178,7 +178,7 @@ static func at(who: String) -> Array:
 
 
 ## Lying down till later: what it's called, and what time it is then.
-static func nap() -> Array: return ["Lie here till the sun goes away", 21.0] if G.hour >= 5.0 and G.hour < 20.0 else ["Lie here till it's light. If I MUST", 8.0]
+static func nap() -> Array: return ["Lie here till the sun goes away", 21.0] if G.hour >= 5.0 and G.hour < 20.0 else ["Lie here till it's light. If I must", 8.0]
 
 
 static func lie_down(g: Game) -> void:
@@ -200,7 +200,7 @@ static func lie_down(g: Game) -> void:
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(Vector3(3.2, 0, 7.2))
 	g.loose()
-	g.bark(Fresh.of(["Nine PM. Good MORNING.", "I slept through a whole afternoon. I hope it was a DULL one.", "Nine at night. The moon's already dressed.", "It's dark, and I'm rested. That's how OWLS feel.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."]) if to > 12.0 else Fresh.of(["Eight AM. I've never seen it from this SIDE.", "Morning. It smells like toast, and OTHER people.", "I was awake the whole time. My eyes were just INSIDE.", "Eight AM. The paper's still WARM.", "I'm up. So's a rooster. We're not friends, but we're both UP.", "That was a whole night, and nothing got me. I'll put it in the log.", "Morning. There's a bird out there with a LOT to say about it."]))
+	g.bark(Fresh.of(["Nine PM. Good MORNING.", "I slept through a whole afternoon. I hope it was a DULL one.", "Nine at night. The moon's already dressed.", "It's dark, and I'm rested. That's how owls feel.", "I didn't sleep. I PATROLLED, lying down.", "It's dark. I feel PRESENTABLE."]) if to > 12.0 else Fresh.of(["Eight AM. I've never seen it from this side.", "Morning. It smells like toast, and other people.", "I was awake the whole time. My eyes were just inside.", "Eight AM. The paper's still warm.", "I'm up. So's a rooster. We're not friends, but we're both up.", "That was a whole night, and nothing got me. I'll put it in the log.", "Morning. There's a bird out there with a LOT to say about it."]))
 
 
 static func robot(g: Game) -> void:

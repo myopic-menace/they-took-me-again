@@ -10,45 +10,45 @@ const WHO := ["Mom", "Mrs. Hendershot", "Sheriff Buckley", "Ms. Quill", "Kiran",
 ## Whose drawers are whose.
 const HOMES := {"norb": "Mom", "ida": "Mrs. Hendershot", "cops": "Sheriff Buckley", "library": "Ms. Quill", "circuit": "Kiran", "diner": "Wanda", "gulp": "Dot", "steve": "Regular Steve"}
 const NEWS := {"secrets": {"when": ["card", 5], "in": "pudding", "say": ["Everybody's hiding something", "Look in their drawers, and ask the neighbors. The notebook's in The Files ({board})."], "c": "c8b0ff"}}
-const HATS := [["sc_vault", "The Confidant", "There's a padlock on it. I know what's under it. I'm not SAYING.", "won"]]
-const MEDALS := {"sc_all": ["Soul Of Discretion", "I know everything about everybody. I've told NOBODY. I've told the hat.", "Find out what all eight of them are hiding."], "sc_one": ["Read Them Like A Book", "One look in a drawer. One. I KNEW.", "Name somebody's secret after only one trace."]}
+const HATS := [["sc_vault", "The Confidant", "There's a padlock on it. I know what's under it. I'm not saying.", "won"]]
+const MEDALS := {"sc_all": ["Soul Of Discretion", "I know everything about everybody. I've told nobody. I've told the hat.", "Find out what all eight of them are hiding."], "sc_one": ["Read Them Like A Book", "One look in a drawer. One. I knew.", "Name somebody's secret after only one trace."]}
 
 ## What it leaves behind: [the word for it, what's in the drawer, what the neighbors say]
 const TRACES := {
-	"wet": ["WET", ["There's a towel in here. It's DAMP. It hasn't rained since Tuesday.", "Everything in here's a bit wet. I've held it up to the light. It's not TEARS."], ["%s went by, dripping. It hadn't RAINED.", "Every time I see %s, there's a puddle left where they were."]],
-	"feathers": ["FEATHERS", ["A feather. And under it, another feather. That's not a feather, that's a PATTERN.", "Feathers. No bird. That's either very good news for a bird or very BAD news."], ["%s had a feather in their hair. They said it was a coupon.", "I saw %s buying birdseed. They don't have a bird."]],
-	"sparkles": ["SPARKLES", ["Glitter. In the SEAMS. You can wash a crime. You can't wash glitter.", "It's a sequin. Somebody's shed a SEQUIN."], ["The sun caught %s this morning. It caught them in about forty places.", "%s left a sparkle on my doorknob. I don't have a sparkly life."]],
+	"wet": ["WET", ["There's a towel in here. It's damp. It hasn't rained since Tuesday.", "Everything in here's a bit wet. I've held it up to the light. It's not tears."], ["%s went by, dripping. It hadn't rained.", "Every time I see %s, there's a puddle left where they were."]],
+	"feathers": ["FEATHERS", ["A feather. And under it, another feather. That's not a feather, that's a pattern.", "Feathers. No bird. That's either very good news for a bird or very BAD news."], ["%s had a feather in their hair. They said it was a coupon.", "I saw %s buying birdseed. They don't have a bird."]],
+	"sparkles": ["SPARKLES", ["Glitter. In the seams. You can wash a crime. You can't wash glitter.", "It's a sequin. Somebody's shed a sequin."], ["The sun caught %s this morning. It caught them in about forty places.", "%s left a sparkle on my doorknob. I don't have a sparkly life."]],
 	"paint": ["PAINT", ["There's paint on the handle. It's still a bit tacky. So am I. We've both been left out too long.", "A brush. It's been cleaned. Who cleans a brush, if they're PROUD of it?"], ["%s had paint on one elbow. Just the one. It was a very good color.", "%s asked me what dries fastest. I said toast."]],
-	"crumbs": ["CRUMBS", ["Crumbs. In with the PAPERWORK. I've put two in an envelope. They're FRESH.", "There's flour in here. It's either baking, or it's a very bad ghost."], ["%s buys more flour than a person has a mouth for.", "I shook hands with %s, and I came away with a crumb."]],
-	"hair": ["HAIR", ["There's hair in here. It isn't attached. It's got a little LABEL.", "A mustache. In a box. It's resting."], ["%s had a different forehead on Monday.", "The wind got up, and %s held on to their hair with both hands."]],
-	"music": ["MUSIC", ["It's sheet music. It's got a coffee ring on the sad part.", "Something in here just went \"plink\". I didn't TOUCH it."], ["There's music coming out of %s's place. It stops if you clap.", "%s was humming. Not like a person hums. Like a person PRACTICES."]],
+	"crumbs": ["CRUMBS", ["Crumbs. In with the paperwork. I've put two in an envelope. They're fresh.", "There's flour in here. It's either baking, or it's a very bad ghost."], ["%s buys more flour than a person has a mouth for.", "I shook hands with %s, and I came away with a crumb."]],
+	"hair": ["HAIR", ["There's hair in here. It isn't attached. It's got a little label.", "A mustache. In a box. It's resting."], ["%s had a different forehead on Monday.", "The wind got up, and %s held on to their hair with both hands."]],
+	"music": ["MUSIC", ["It's sheet music. It's got a coffee ring on the sad part.", "Something in here just went \"plink\". I didn't TOUCH it."], ["There's music coming out of %s's place. It stops if you clap.", "%s was humming. Not like a person hums. Like a person practices."]],
 	"late": ["UP LATE", ["A flashlight. A thermos. A list of times, and they're all AM.", "There's a night-light, a nightcap, and a map with one little X. That's a NIGHT person."], ["%s's shoes go past my window at three in the morning. %s is in them.", "I got up for a glass of water at four. %s was already having one. OUTSIDE."]],
-	"tickets": ["TICKETS", ["Ticket stubs. Eleven. Same seat. That's not a hobby, that's a POST.", "A bus ticket. Return. They CAME BACK. Why would you come back?"], ["%s was at the bus stop with a suitcase. Then they were back by supper.", "%s tears things in half and keeps the half. I've seen the halves."]],
-	"string": ["STRING", ["Forty yards of string. I've got string. I know what string MEANS.", "There's a knot in here I've never seen before. I've saluted it."], ["%s bought all the string at the Gulp 'n' Go. ALL of it. I needed some string.", "%s has got rope burn. In a small, neat way."]],
-	"ink": ["INK", ["There's ink on everything in here. There's a thumbprint. It's got BETTER HANDWRITING than me.", "An envelope, full of envelopes. Somebody's writing to SOMEBODY."], ["%s's got ink on their fingers. Nobody's owned a pen here since March.", "%s mails something every Thursday. They kiss it first. The mailman's asked me what to do."]],
-	"glue": ["GLUE", ["There's glue. I'm not stuck. I'm just CHOOSING to leave my hand here a minute.", "It's a model glue. There's no model. So where's the MODEL?"], ["I tried to take a cup off %s. It wouldn't come off %s.", "%s smells like glue, and success."]],
+	"tickets": ["TICKETS", ["Ticket stubs. Eleven. Same seat. That's not a hobby, that's a post.", "A bus ticket. Return. They came back. Why would you come back?"], ["%s was at the bus stop with a suitcase. Then they were back by supper.", "%s tears things in half and keeps the half. I've seen the halves."]],
+	"string": ["STRING", ["Forty yards of string. I've got string. I know what string means.", "There's a knot in here I've never seen before. I've saluted it."], ["%s bought all the string at the Gulp 'n' Go. ALL of it. I needed some string.", "%s has got rope burn. In a small, neat way."]],
+	"ink": ["INK", ["There's ink on everything in here. There's a thumbprint. It's got BETTER HANDWRITING than me.", "An envelope, full of envelopes. Somebody's writing to somebody."], ["%s's got ink on their fingers. Nobody's owned a pen here since March.", "%s mails something every Thursday. They kiss it first. The mailman's asked me what to do."]],
+	"glue": ["GLUE", ["There's glue. I'm not stuck. I'm just CHOOSING to leave my hand here a minute.", "It's a model glue. There's no model. So where's the model?"], ["I tried to take a cup off %s. It wouldn't come off %s.", "%s smells like glue, and success."]],
 }
 
 ## [id, what it is, its three traces, what they say when they're found out, what Norb writes down, what they say when he asks how it's going]
 const LIST := [
 	["duck", "HAS A DUCK IN THE BATH", ["wet", "feathers", "late"], ["He followed me home. In April.", "I only meant to give him a towel. Now he's got his own towel. It's got his INITIALS on."], "There's a duck in the tub. His name's Rupert. I've met him. He's got a firm wing.", "Rupert says hello. He says it very loudly, at five in the morning."],
-	["swim", "SWIMS IN THE FOUNTAIN AT NIGHT", ["wet", "late", "sparkles"], ["It's the only pool for thirty miles. It's nine inches deep.", "I do laps. Well. I do A lap. I've got a suit. It's got sequins, so the traffic can see me."], "Nine inches of water, one sequined swimsuit, and nobody hurt. I offered to be the lifeguard. I can't swim. It's nine INCHES.", "Eleven laps last night. A pigeon timed me."],
+	["swim", "SWIMS IN THE FOUNTAIN AT NIGHT", ["wet", "late", "sparkles"], ["It's the only pool for thirty miles. It's nine inches deep.", "I do laps. Well. I do A lap. I've got a suit. It's got sequins, so the traffic can see me."], "Nine inches of water, one sequined swimsuit, and nobody hurt. I offered to be the lifeguard. I can't swim. It's nine inches.", "Eleven laps last night. A pigeon timed me."],
 	["wrestle", "WRESTLES ON WEEKENDS", ["sparkles", "tickets", "glue"], ["In Akron. In a mask. I'm called The Casserole.", "I'm the one everybody boos. It's lovely. They really mean it."], "They're The Casserole. Undefeated since 2011. The finishing move is called \"It's Very Hot In The Middle\".", "I threw a man called Kevin over a rope on Saturday. He sent a card."],
-	["pageant", "WON A BEAUTY PAGEANT BY MISTAKE", ["sparkles", "hair", "tickets"], ["I was looking for the restroom. There was a stage. People were clapping.", "They asked me what I'd want for the world. I said, \"the restroom\". I got a standing ovation."], "They were looking for the restroom, and they won. There's a sash. They still don't know where the restroom WAS.", "They've asked me back, to hand over the crown. I can't get it off."],
-	["gnomes", "MOVES ONE GNOME AN INCH A NIGHT", ["late", "paint", "string"], ["I measure it. With string. An inch. Every night.", "It started as a joke. I've forgotten who it was on. He's nearly at the church. He isn't a MEMBER."], "One gnome. One inch. Every night. Since 2006. He'll be in Canada by the year 9000. I've asked if I can have a TURN.", "He did an inch and a quarter last night. I think he's helping."],
-	["band", "IS IN A POLKA BAND", ["music", "late", "tickets"], ["It's just the three of us. And the van.", "We've got one fan. He's in Dayton. He faints."], "It's a polka band. They're called Um, Pah. They've played Dayton TWICE. I've heard the tape. My foot's still doing it. In TIME.", "We've got a gig. It's a funeral. They asked for the fast ones."],
+	["pageant", "WON A BEAUTY PAGEANT BY MISTAKE", ["sparkles", "hair", "tickets"], ["I was looking for the restroom. There was a stage. People were clapping.", "They asked me what I'd want for the world. I said, \"the restroom\". I got a standing ovation."], "They were looking for the restroom, and they won. There's a sash. They still don't know where the restroom was.", "They've asked me back, to hand over the crown. I can't get it off."],
+	["gnomes", "MOVES ONE GNOME AN INCH A NIGHT", ["late", "paint", "string"], ["I measure it. With string. An inch. Every night.", "It started as a joke. I've forgotten who it was on. He's nearly at the church. He isn't a member."], "One gnome. One inch. Every night. Since 2006. He'll be in Canada by the year 9000. I've asked if I can have a turn.", "He did an inch and a quarter last night. I think he's helping."],
+	["band", "IS IN A POLKA BAND", ["music", "late", "tickets"], ["It's just the three of us. And the van.", "We've got one fan. He's in Dayton. He faints."], "It's a polka band. They're called Um, Pah. They've played Dayton twice. I've heard the tape. My foot's still doing it. In time.", "We've got a gig. It's a funeral. They asked for the fast ones."],
 	["sweaters", "KNITS SWEATERS FOR PIGEONS", ["feathers", "string", "crumbs"], ["They look cold. Don't they look cold to you?", "It's four little holes. Two for the wings, one for the head, and one that I'm not going to talk about."], "Every pigeon in the square's got a sweater for winter. I thought they'd JOINED something.", "I'm doing scarves next. One of them's asked for a poncho. With his eyes."],
 	["boat", "IS BUILDING A BOAT INDOORS", ["glue", "paint", "wet"], ["It's thirty feet. The door's three.", "I'll think of something. Or it'll rain a lot. I'm fine either way."], "There's a boat in there. It's never getting out. They said, \"It's not about that.\" I said, \"I LIVE IN A BASEMENT. I know.\"", "I've done the anchor. It went through the floor. So that's working."],
 	["stars", "WRITES THE TOWN'S HOROSCOPES", ["ink", "late", "crumbs"], ["I just look out the window. I put down whoever goes by.", "You're Taurus. You've been Taurus for six years. I don't know when your birthday is."], "All of it. Every star sign. \"You will find something in your coat.\" I DID, though. I did find something.", "You've got a good week coming. Watch out for a Tuesday."],
-	["novel", "WRITES ROMANCE NOVELS", ["ink", "music", "hair"], ["Fourteen of them. I use another name. And another face, for the photo.", "There's a man with a hat in the new one. He's very brave. He doesn't come out of the cellar till chapter nine."], "\"The Duke Of The Downstairs.\" I've read it. It's about a man in a hat. I don't know where they get their IDEAS.", "I'm on chapter twelve. He's just met a woman. He's explained the hat to her. She's still there."],
+	["novel", "WRITES ROMANCE NOVELS", ["ink", "music", "hair"], ["Fourteen of them. I use another name. And another face, for the photo.", "There's a man with a hat in the new one. He's very brave. He doesn't come out of the cellar till chapter nine."], "\"The Duke Of The Downstairs.\" I've read it. It's about a man in a hat. I don't know where they get their ideas.", "I'm on chapter twelve. He's just met a woman. He's explained the hat to her. She's still there."],
 	["santa", "IS THE SANTA FROM THE OLD MALL", ["hair", "glue", "crumbs"], ["I only did it for two winters. But you never really stop.", "I've still got the beard. It's still got the cookies in. You asked me for the truth, you know. When you were six."], "It was THEM. On the chair. In 1990. I asked for the truth, and they gave me a coloring book. ...It was a good coloring book.", "A little girl asked me for a tractor. I'm still thinking about it. That was 1991."],
-	["contest", "ENTERS CONTESTS AS SIX PEOPLE", ["ink", "hair", "tickets"], ["There's me, there's Mr. Me, there's the twins...", "We've won a canoe, two canoes, and a year's supply of a thing they don't make now."], "They're six people. By MAIL. Two of them aren't speaking. I've never seen paperwork like it. I wept.", "The twins won a toaster. They've stopped speaking about it."],
-	["magic", "IS LEARNING MAGIC, AND LOST THE DOVE", ["feathers", "string", "sparkles"], ["He went up the sleeve on Friday. He never came down the other one.", "It's meant to be the easy trick. Now I don't have a dove, OR my watch."], "The dove's still in there somewhere. I shook the sleeve. It cooed. It's got a WATCH on.", "I found the dove. I've lost the table."],
-	["choir", "HAS TAUGHT THE HOUSEPLANTS TO SING", ["music", "wet", "glue"], ["I only said \"la\" to the fern. I was being friendly.", "The cactus is flat. I've had a word. You can't push a cactus."], "It's a choir. It's plants. I stood there for ten minutes, and I didn't hear a thing, and at the end I CLAPPED.", "The fern's got a solo. The others are being very big about it."],
-	["treehouse", "HAS A SECRET TREEHOUSE", ["string", "paint", "ink"], ["It's for thinking. There's a rule on the door.", "It says, \"NO GROWN UPS\". So I have to stand outside, mostly."], "It's got a rope, a bell, and a list of members. It's got one member. ...It's got two. I'm the TREASURER.", "We had a meeting. You weren't there, so you've been voted snacks."],
-	["raccoons", "RUNS A SOUP KITCHEN FOR RACCOONS", ["crumbs", "late", "wet"], ["They wash up after. That's more than I can say for my family.", "It was one. He had such little hands. Then he told people."], "Forty raccoons, every night, in a LINE. They've each got a bowl. I had the soup. It's really good soup.", "It was minestrone last night. One of them left a tip. It was my own spoon."],
-	["mural", "PAINTS TINY DOORS ON THINGS", ["paint", "glue", "sparkles"], ["They're about so high. I do the hinges with a pin.", "I like to think that somebody'll walk past one and think, \"oh, who lives THERE?\""], "It's THEM. I've been knocking on those doors since SPRING. I've been leaving MAIL.", "I did a door on Thursday, and on Friday there was a tiny mat outside it. I didn't do the mat."],
-	["letters", "ANSWERS OTHER PEOPLE'S LOST LETTERS", ["ink", "string", "late"], ["They come here by mistake. There's nobody at the address. I couldn't leave them like that.", "There's a lady in Maine who thinks I'm her uncle. I'm a very good uncle."], "All the letters that got lost, they've been writing BACK. For years. I read one. I'm not going to say anything clever about it.", "Maine's had a baby. I'm a great uncle now."],
+	["contest", "ENTERS CONTESTS AS SIX PEOPLE", ["ink", "hair", "tickets"], ["There's me, there's Mr. Me, there's the twins...", "We've won a canoe, two canoes, and a year's supply of a thing they don't make now."], "They're six people. By mail. Two of them aren't speaking. I've never seen paperwork like it. I wept.", "The twins won a toaster. They've stopped speaking about it."],
+	["magic", "IS LEARNING MAGIC, AND LOST THE DOVE", ["feathers", "string", "sparkles"], ["He went up the sleeve on Friday. He never came down the other one.", "It's meant to be the easy trick. Now I don't have a dove, OR my watch."], "The dove's still in there somewhere. I shook the sleeve. It cooed. It's got a watch on.", "I found the dove. I've lost the table."],
+	["choir", "HAS TAUGHT THE HOUSEPLANTS TO SING", ["music", "wet", "glue"], ["I only said \"la\" to the fern. I was being friendly.", "The cactus is flat. I've had a word. You can't push a cactus."], "It's a choir. It's plants. I stood there for ten minutes, and I didn't hear a thing, and at the end I clapped.", "The fern's got a solo. The others are being very big about it."],
+	["treehouse", "HAS A SECRET TREEHOUSE", ["string", "paint", "ink"], ["It's for thinking. There's a rule on the door.", "It says, \"NO GROWN UPS\". So I have to stand outside, mostly."], "It's got a rope, a bell, and a list of members. It's got one member. ...It's got two. I'm the treasurer.", "We had a meeting. You weren't there, so you've been voted snacks."],
+	["raccoons", "RUNS A SOUP KITCHEN FOR RACCOONS", ["crumbs", "late", "wet"], ["They wash up after. That's more than I can say for my family.", "It was one. He had such little hands. Then he told people."], "Forty raccoons, every night, in a line. They've each got a bowl. I had the soup. It's really good soup.", "It was minestrone last night. One of them left a tip. It was my own spoon."],
+	["mural", "PAINTS TINY DOORS ON THINGS", ["paint", "glue", "sparkles"], ["They're about so high. I do the hinges with a pin.", "I like to think that somebody'll walk past one and think, \"oh, who lives THERE?\""], "It's THEM. I've been knocking on those doors since spring. I've been leaving mail.", "I did a door on Thursday, and on Friday there was a tiny mat outside it. I didn't do the mat."],
+	["letters", "ANSWERS OTHER PEOPLE'S LOST LETTERS", ["ink", "string", "late"], ["They come here by mistake. There's nobody at the address. I couldn't leave them like that.", "There's a lady in Maine who thinks I'm her uncle. I'm a very good uncle."], "All the letters that got lost, they've been writing back. For years. I read one. I'm not going to say anything clever about it.", "Maine's had a baby. I'm a great uncle now."],
 	["dance", "TANGOES AT DAWN, ALONE", ["music", "tickets", "sparkles"], ["It takes two. I've read that. I haven't found it to be true.", "I hold my arms out, and I lead, and I follow. I'm very good at both. I step on nobody."], "They dance. By themselves. They said, \"Do you want to learn?\" I've got one foot that knows it now. It's the LEFT one.", "I dipped too far on Sunday. I had to wait for the mail."],
 	["egg", "IS SITTING ON AN EGG", ["feathers", "crumbs", "glue"], ["I found it. It was cold. What was I meant to do?", "It's been since August. It might be a rock. We've got past that now."], "It's an egg. It might be a rock. I took a shift. I was on it for an hour. I felt something. It was my LEG, but still.", "It moved! Or I did. One of us moved."],
 ]
@@ -56,9 +56,9 @@ const LIST := [
 ## The moment it comes out: what each of them does about it.
 const CAUGHT := {
 	"Mom": ["Oh, sweetheart. Sit down. Have you eaten?", "I was going to tell you when you were older."],
-	"Mrs. Hendershot": ["Close the curtain. No. The OTHER curtain.", "I log everybody on this street, Norbert. I never thought anybody'd log ME."],
+	"Mrs. Hendershot": ["Close the curtain. No. The OTHER curtain.", "I log everybody on this street, Norbert. I never thought anybody'd log me."],
 	"Sheriff Buckley": ["...Son, I'm going to need you to un-know that.", "I've been meaning to turn myself in. The line's always busy. It's me on the other end."],
-	"Ms. Quill": ["Lower your voice, Mr. Plunkett. This is a library, and that is TRUE.", "I'd filed that under fiction."],
+	"Ms. Quill": ["Lower your voice, Mr. Plunkett. This is a library, and that is true.", "I'd filed that under fiction."],
 	"Kiran": ["Aw, man. Who told you? Was it the drawer?", "Okay. Okay. It's not as weird as it sounds. It's a bit weirder."],
 	"Wanda": ["Well, hon. Took you long enough.", "Sit down. I'm going to top that up, and then I'm going to tell you."],
 	"Dot": ["Huh.", "Somebody was going to say it one day. I'd have liked it to be somebody taller."],
@@ -66,7 +66,7 @@ const CAUGHT := {
 }
 ## When he's got it wrong.
 const WRONG := {
-	"Mom": "No, hon. But I'd like to have. Have a sandwich, and try again later.", "Mrs. Hendershot": "I have never been so insulted. I'm writing it down. With the TIME.", "Sheriff Buckley": "That's a serious thing to say to a man with a badge. It's also wrong. Go for a walk.",
+	"Mom": "No, hon. But I'd like to have. Have a sandwich, and try again later.", "Mrs. Hendershot": "I have never been so insulted. I'm writing it down. With the time.", "Sheriff Buckley": "That's a serious thing to say to a man with a badge. It's also wrong. Go for a walk.",
 	"Ms. Quill": "No. And I'll thank you to check your sources.", "Kiran": "What? No. That'd be AWESOME, though.", "Wanda": "Not me, sugar. Go and think about it. I'll be here. I'm always here.", "Dot": "No.", "Regular Steve": "THAT IS NOT MY SECRET. IT SOUNDS LIKE A GOOD ONE. I WILL TAKE IT, IF IT IS SPARE.",
 }
 const KEPT := {
@@ -74,7 +74,7 @@ const KEPT := {
 	"Kiran": "You're a real one. Here, this fell off a shelf. I pushed it.", "Wanda": "I knew you could, hon. You've got an honest hat.", "Dot": "Good. Take a snack.", "Regular Steve": "WE HAVE A SECRET TOGETHER. THIS IS MY FAVORITE THING THAT HAS HAPPENED.",
 }
 const FILED := {
-	"Mom": "On the computer? With my NAME? ...Did you use the nice photo?", "Mrs. Hendershot": "Put it in, then. Spell it right. And say I looked well.", "Sheriff Buckley": "Well. It's off my chest. It's on everybody else's.", "Ms. Quill": "If it must be written down, Mr. Plunkett, I'll want to see a draft.",
+	"Mom": "On the computer? With my name? ...Did you use the nice photo?", "Mrs. Hendershot": "Put it in, then. Spell it right. And say I looked well.", "Sheriff Buckley": "Well. It's off my chest. It's on everybody else's.", "Ms. Quill": "If it must be written down, Mr. Plunkett, I'll want to see a draft.",
 	"Kiran": "Honestly? That's kind of a relief. Can you link the shop?", "Wanda": "Oh, let 'em read. It'll be good for the pie.", "Dot": "Nobody's going to believe you. That's what I like about you.", "Regular Steve": "NOW I AM KNOWN. IT IS ITCHY. I LIKE IT.",
 }
 ## Nothing more to tell him for a bit.
@@ -87,13 +87,13 @@ const ASKED := {
 	"Kiran": "Okay, so. You didn't get this from me.", "Wanda": "Everybody talks at the counter, sugar.", "Dot": "You buying anything? ...Fine.", "Regular Steve": "I HAVE MADE AN OBSERVATION.",
 }
 ## For when he's explaining things (explain.gd).
-const FACTS := ["The average person's got thirteen secrets. Five of them, they've never told ANYBODY. I've told my hat all of mine.", "You can tell a lot from a drawer. That's why mine's got a sign on it.", "Everybody's got one drawer with batteries, string, and a key. It's the same key. It's the same DRAWER.",
+const FACTS := ["The average person's got thirteen secrets. Five of them, they've never told anybody. I've told my hat all of mine.", "You can tell a lot from a drawer. That's why mine's got a sign on it.", "Everybody's got one drawer with batteries, string, and a key. It's the same key. It's the same drawer.",
 	"The word \"sleuth\" used to mean a dog. I'm not offended.", "Glitter's never been fully cleaned up. Any of it. Anywhere. EVER.", "A fingerprint lasts for years on paper. That's why I use a spork.", "A group of witnesses is called a brunch.",
 	"The first detectives were burglars. They just swapped which side of the window they were on.", "A secret weighs more than a normal thought. It's why I need the big chair.", "Invisible ink's older than the pencil. People had something to HIDE before they had anything to write it with.",
 	["@Mrs. Hendershot", "Your logbook's evidence, legally. So's your casserole. I've got it in a bag."], ["@Mrs. Hendershot", "Curtains were invented so that people would wonder."],
 	["@Sheriff Buckley", "The longest police stakeout in history was four years. It turned out to be a coat."], ["@Kiran", "I know there's something in that drawer. The drawer knows I know."], ["@Dot", "Nobody blinks less than you. I've timed it. I blinked."],
 	["@Wanda", "You hear eleven secrets an hour at a diner counter. Nine of them are about gravy."], ["@Ms. Quill", "Somebody's checked out the book on keeping secrets, Ms. Quill. I notice you haven't said WHO."],
-	["@Regular Steve", "Regular people hide things in the freezer. Behind the peas. I'm just saying what's REGULAR."], ["@Mom", "A mother can hear a cookie tin through two floors and a radio. It's been tested. It was tested on ME."], ["night", "Seventy percent of secrets happen after dark. The rest are lunch."]]
+	["@Regular Steve", "Regular people hide things in the freezer. Behind the peas. I'm just saying what's regular."], ["@Mom", "A mother can hear a cookie tin through two floors and a radio. It's been tested. It was tested on ME."], ["night", "Seventy percent of secrets happen after dark. The rest are lunch."]]
 const AGAIN := 150.0 # seconds till somebody's got something new to say
 const CROSS := 120.0 # and till they've got over what he said
 const REST := 900.0 # and till there's a new lot
@@ -211,7 +211,7 @@ static func searched(s: Story, id: String) -> void:
 static func chat(s: Story, who: String) -> Array:
 	if not ready() or not on() or who not in WHO: return []
 	var l: Array = []
-	if not tip_from(who).is_empty(): l.append(["Is anybody acting STRANGE?", _ask.bind(s, who)])
+	if not tip_from(who).is_empty(): l.append(["Is anybody acting strange?", _ask.bind(s, who)])
 	if out().has(who): l.append(["How's it going? You KNOW what.", _how.bind(s, who)])
 	elif not got(who).is_empty(): l.append(["I know what you're hiding", accuse.bind(s, who)])
 	return l
@@ -224,7 +224,7 @@ static func _ask(s: Story, who: String) -> void:
 	var q := tip_from(who)
 	var said: Array = TRACES[q[1]][2]
 	var line: String = said[(int(box().seed) + WHO.find(who)) % said.size()]
-	await s.g.talk([["Norb", Fresh.of(["Has anybody been acting strange? Besides me. Besides ALWAYS.", "I'm asking everybody. Who's up to something?", "Hypothetically. If somebody had a SECRET. Whose would it be?", "If you saw something odd, would you SAY? You're saying it now. With your eyebrows.", "I'm not accusing anybody. I'm going around and not accusing them one at a TIME.", "Who's been smiling? For no reason? I need a NAME."])], [who, ASKED[who]], [who, line.replace("%s", q[0])]])
+	await s.g.talk([["Norb", Fresh.of(["Has anybody been acting strange? Besides me. Besides always.", "I'm asking everybody. Who's up to something?", "Hypothetically. If somebody had a secret. Whose would it be?", "If you saw something odd, would you say? You're saying it now. With your eyebrows.", "I'm not accusing anybody. I'm going around and not accusing them one at a time.", "Who's been smiling? For no reason? I need a name."])], [who, ASKED[who]], [who, line.replace("%s", q[0])]])
 	box().told[who] = int(box().told.get(who, 0)) + 1
 	box().asked[who] = G.seconds + AGAIN
 	learn(s, q[0], q[1])
@@ -245,7 +245,7 @@ static func accuse(s: Story, who: String) -> void:
 	if _named == "": return
 	var named := _named # the notebook's closed by now
 	var it := find(named)
-	await g.talk([["Norb", "I've got evidence. I've got a NOTEBOOK."], ["Norb", "%s %s." % ["You're the one who" if randi() % 2 else "It's you. The one who", (it[1] as String).to_lower()]]])
+	await g.talk([["Norb", "I've got evidence. I've got a notebook."], ["Norb", "%s %s." % ["You're the one who" if randi() % 2 else "It's you. The one who", (it[1] as String).to_lower()]]])
 	if named != box().who[who]:
 		Sound.play("bonk")
 		box().tries[who] = int(box().tries.get(who, 0)) + 1
@@ -261,7 +261,7 @@ static func accuse(s: Story, who: String) -> void:
 	g.stage.shake = 0.3
 	await s._case_talk([[who, CAUGHT[who][0]], [who, CAUGHT[who][1]], [who, it[3][0]], [who, it[3][1]]])
 	g.lock()
-	await s.say("Norb", Fresh.of(["The truth's got to go SOMEWHERE.", "I know something. I've never known something that was TRUE before.", "This is what the notebook's FOR.", "I've got it. I've got the actual thing. It's so much SMALLER than I drew it.", "That's real. I checked it twice. I feel a bit sick."]))
+	await s.say("Norb", Fresh.of(["The truth's got to go SOMEWHERE.", "I know something. I've never known something that was TRUE before.", "This is what the notebook's for.", "I've got it. I've got the actual thing. It's so much smaller than I drew it.", "That's real. I checked it twice. I feel a bit sick."]))
 	s.right = 0
 	var i := await g.ask(["Keep it. Some truths are just theirs.", "Put it in The Files. With a photo."])
 	s.right = -1
@@ -290,7 +290,7 @@ static func _all(s: Story) -> void:
 	box()["full"] = int(box().get("full", 0)) + 1
 	box()["done_at"] = G.seconds
 	if G.follow == "hiding": G.follow = Cases.unfinished()
-	await s.g.talk([["Norb", "That's everybody. That's the whole TOWN."], ["Norb", "I thought they were hiding it from me. They were hiding it from each OTHER."], ["Norb", "...Nobody's asked what I'M hiding. It's fine. It's the hats."]])
+	await s.g.talk([["Norb", "That's everybody. That's the whole town."], ["Norb", "I thought they were hiding it from me. They were hiding it from each other."], ["Norb", "...Nobody's asked what I'M hiding. It's fine. It's the hats."]])
 	if "sc_vault" not in G.owned: await s._new_hat("sc_vault")
 
 

@@ -6,14 +6,14 @@ extends RefCounted
 const INFO := {"name": "Off Key", "sign": "OFF KEY", "wide": 4.6, "who": "Inez", "hours": [11, 20, "\"IF YOU PLAY THAT SONG, YOU BOUGHT IT.\""], "stands": [7.6, 2.0, 0],
 	"wall": "a8483a", "trim": "26262c", "floor": "6a4a34", "paint": "c8a058", "paint_p": 8, "glow": "ffe8b0", "light": "ffe0b0", "roof": "3a2c2c",
 	"shut": "Shut. Somebody's left one string humming. It's a G. It's lonely.", "poor": "That's $%d short, kid. I can't take it in applause.",
-	"quiet": "Everybody's in tune. Listen to that. It won't last.", "wants": "You don't touch it, and it makes a noise like a ghost who's been told some NEWS. I waved at it, and it told me EVERYTHING.",
+	"quiet": "Everybody's in tune. Listen to that. It won't last.", "wants": "You don't touch it, and it makes a noise like a ghost who's been told some news. I waved at it, and it told me everything.",
 	"verbs": {"sh_tune": "Tune something", "sh_piano": "Play one note", "sh_wail": "Wave at the theremin", "sh_guitars": "Look at the guitars", "lr_wail": "Play it"}}
 const NAMES := {"Inez": "ffd078"}
 const LOOKS := {"Inez": {"skin": "c08a60", "hair": "1e1a1c", "hair_style": "long", "top": "26262c", "legs": "6a2a3a", "glasses": "26262c", "tall": 1.02}}
 const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it."], "c": "ffd078"}}
-const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built CATHEDRALS.", "Play the whole tune on the piano at Off Key, one note at a time."]}
-const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's PARLORS.", "The theremin came out of a lab in Russia. They'd been trying to measure GAS. It started singing.",
-	"There's a hum in the key of A in most places. It's the electricity. We've all been listening to the same SONG.", ["@Inez", "She tuned the church organ by phone. She said, \"Hold it up to the pipe.\""], ["@Inez", "She's got perfect pitch. She says it's like having a dog that only she can hear, and it's always RIGHT."]]
+const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built cathedrals.", "Play the whole tune on the piano at Off Key, one note at a time."]}
+const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's parlors.", "The theremin came out of a lab in Russia. They'd been trying to measure gas. It started singing.",
+	"There's a hum in the key of A in most places. It's the electricity. We've all been listening to the same song.", ["@Inez", "She tuned the church organ by phone. She said, \"Hold it up to the pipe.\""], ["@Inez", "She's got perfect pitch. She says it's like having a dog that only she can hear, and it's always right."]]
 const HELLO := [["Inez", "Don't touch the cymbals."], ["Norb", "I wasn't going to."], ["Inez", "You were looking at them. That's how it begins."], ["Norb", "What do you sell?"], ["Inez", "Hope, mainly. And strings."], ["Norb", "I don't play anything."], ["Inez", "Everybody plays something. Some people haven't been introduced."]]
 const TALK := [
 	[["Inez", "A man bought a trumpet on Saturday. On Sunday, his neighbor bought a drum kit."], ["Norb", "And on Monday?"], ["Inez", "On Monday, their wives came in together. I sold them earplugs."]],
@@ -31,7 +31,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "3a2c2c", "till": 1, "wood": 1})
 	p.put("sh_tune", x + 4.4, z + 3.8, 0, {}, Shops.u("sh_tune", "Things to tune"))
 	p.put("sh_wail", x + 2.8, z + 6.0, 0, {}, Shops.u("sh_wail", "The theremin"))
-	p.put("sh_drums", x + 8.6, z + 6.6, 200, {}, Shops.u("sh_drums", "The drums", "\"DO NOT.\" It doesn't say do not WHAT. It doesn't need to. We both KNOW."))
+	p.put("sh_drums", x + 8.6, z + 6.6, 200, {}, Shops.u("sh_drums", "The drums", "\"DO NOT.\" It doesn't say do not what. It doesn't need to. We both know."))
 
 
 static func job() -> ShJob: return Tune.new()
@@ -42,29 +42,29 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_tune": await Shops.work(s, "mu", Tune.new(), ["They're all a little off. If they play together, it might cancel.", "That's not bad. There's a ukulele crying, but they do that.", "Every one. You've got an EAR, friend. Now you'll never enjoy a parade again."])
 		"sh_wail": await Shops.buy(s, "wail")
-		"sh_guitars": g.bark(Fresh.of(["They're on the wall so people can't TOUCH them. It's a museum of not yet.", "That one's got twelve strings. That's six for him, and six for his LAWYER.", "I plucked one. Inez said, \"E.\" She was in the BACK."]))
+		"sh_guitars": g.bark(Fresh.of(["They're on the wall so people can't TOUCH them. It's a museum of not yet.", "That one's got twelve strings. That's six for him, and six for his lawyer.", "I plucked one. Inez said, \"E.\" She was in the back."]))
 		"sh_piano":
 			var n := Shops.num("mu_notes")
 			var next := int(Shops.box().get("mu_next", 0))
 			if n < TUNE.size() and next > int(G.seconds) and next < int(G.seconds) + 91:
-				g.bark(Fresh.of(["One note a visit. That's the DEAL. She was very clear.", "I've had my note. It was a good one. I'm not going to be GREEDY."]))
+				g.bark(Fresh.of(["One note a visit. That's the deal. She was very clear.", "I've had my note. It was a good one. I'm not going to be greedy."]))
 				return true
 			if n >= TUNE.size():
 				for k: int in TUNE:
 					Sound.play("ding", -6.0, pow(2.0, (k - 5) / 12.0))
 					if not Sound.quiet: await g.get_tree().create_timer(0.24).timeout
-				g.bark(Fresh.of(["I played the whole THING. Inez didn't say anything. She turned the radio down.", "That's a TUNE. I'm a man who plays a TUNE."]))
+				g.bark(Fresh.of(["I played the whole thing. Inez didn't say anything. She turned the radio down.", "That's a tune. I'm a man who plays a tune."]))
 				return true
 			Shops.box()["mu_next"] = int(G.seconds) + 90
 			Shops.add("mu_notes")
 			Sound.play("ding", -4.0, pow(2.0, (TUNE[n] - 5) / 12.0))
 			if n == 0: await g.talk([["Inez", "One."], ["Norb", "One what?"], ["Inez", "One note. Everybody gets one note a visit. If I let them have two, it's always the same two."]])
-			elif n == TUNE.size() - 1: await g.talk([["Inez", "That was the last one."], ["Norb", "The last one of what?"], ["Inez", "You've been playing the same song for sixteen visits, kid."], ["Norb", "...I was just pressing the one that was NEXT."], ["Inez", "That's all anybody's doing. Go on. You can play the whole thing now."]])
-			else: g.bark(Fresh.of(["That's my note. That's a GOOD one.", "It goes with the last one. They KNOW each other.", "Ding. I meant that.", "It's still going. It's still going. ...There it goes.", "Inez nodded. She didn't look up. But she NODDED."]))
+			elif n == TUNE.size() - 1: await g.talk([["Inez", "That was the last one."], ["Norb", "The last one of what?"], ["Inez", "You've been playing the same song for sixteen visits, kid."], ["Norb", "...I was just pressing the one that was next."], ["Inez", "That's all anybody's doing. Go on. You can play the whole thing now."]])
+			else: g.bark(Fresh.of(["That's my note. That's a GOOD one.", "It goes with the last one. They know each other.", "Ding. I meant that.", "It's still going. It's still going. ...There it goes.", "Inez nodded. She didn't look up. But she nodded."]))
 			G.save()
 		"lr_wail":
 			for k in 5: Sound.play("hum", -8.0, 0.8 + randf() * 1.1)
-			g.bark(Fresh.of(["I waved at it. It WAILED. We understand each other.", "I played it a sad thing. It was sadder than me. That's what it's FOR.", "Mother shouted down, \"Is that you?\" I don't know. I don't KNOW any more."]))
+			g.bark(Fresh.of(["I waved at it. It wailed. We understand each other.", "I played it a sad thing. It was sadder than me. That's what it's for.", "Mother shouted down, \"Is that you?\" I don't know. I don't KNOW any more."]))
 		_: return false
 	return true
 
@@ -84,7 +84,7 @@ static func test(s: Story, bad: Callable) -> void:
 class Tune extends ShJob:
 	## Two notes: the right one, and theirs. He turns the peg till they're the same. The line wobbles less the closer it is, so it can be
 	## done with the sound off.
-	const THINGS := [["A ukulele", "It's been in a car. In JULY."], ["A guitar", "It's my ex-husband's. I'd like it to sound better than he did."], ["A banjo", "People leave the room. I'd like to know if it's the banjo."], ["A violin", "It's for a recital. It's tonight. It's in ten minutes."], ["A cello", "He fell down some stairs. The cello, I mean. I'm fine."], ["A mandolin", "My grandfather made it. He'd never seen one."], ["A bass", "I don't think anybody'll notice. I'D notice."], ["A harp", "Just the one string. I haven't told it about the others."]]
+	const THINGS := [["A ukulele", "It's been in a car. In July."], ["A guitar", "It's my ex-husband's. I'd like it to sound better than he did."], ["A banjo", "People leave the room. I'd like to know if it's the banjo."], ["A violin", "It's for a recital. It's tonight. It's in ten minutes."], ["A cello", "He fell down some stairs. The cello, I mean. I'm fine."], ["A mandolin", "My grandfather made it. He'd never seen one."], ["A bass", "I don't think anybody'll notice. I'D notice."], ["A harp", "Just the one string. I haven't told it about the others."]]
 	var them: Array = []
 	var off := 0 # quarter tones out
 	var base := 1.0

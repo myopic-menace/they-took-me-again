@@ -8,8 +8,8 @@ const GLOOB := "Professor Gloob"
 const HATS := [["pq_cap", "Curator's Cap", "It says \"ASK ME\". People have been ASKING me.", "won"]]
 const MEDALS := {"pq_all": ["Primary Source", "I'm in the museum. Under glass. More or less.", "Write every plaque in the Museum of Man."]}
 const FACTS := [
-	"Museums only put out about a twentieth of what they've got. The rest's in a BASEMENT. That's where the good stuff always is.",
-	"The first museum labels were written by a princess, on little clay drums. She wrote them in three languages. For NOBODY.",
+	"Museums only put out about a twentieth of what they've got. The rest's in a basement. That's where the good stuff always is.",
+	"The first museum labels were written by a princess, on little clay drums. She wrote them in three languages. For nobody.",
 	"If you put a rope around something, people will look at it for four times as long. I've tried it with a chair."]
 
 ## For each case: what's in it, and three ways to put it: [the words on the button, what's on the glass, what's under that, what he says as it goes up,
@@ -17,45 +17,45 @@ const FACTS := [
 const CASES_ := [
 	["A stapler", [
 		["Say what it IS", "STAPLER", "\"Stapler. It joins paper. It's always just run OUT.\"", "It's the truth. It's a very plain truth.",
-			"Vleem", [["Vleem", "Somebody read your plaque. And then they went to the big one, in the square, and they put PAPER in it."], ["Norb", "And?"], ["Vleem", "It WORKS. We've all had to sit down."]]],
+			"Vleem", [["Vleem", "Somebody read your plaque. And then they went to the big one, in the square, and they put PAPER in it."], ["Norb", "And?"], ["Vleem", "It works. We've all had to sit down."]]],
 		["Leave them the magic", "THE BINDER.\nIT JAMS", "\"The Binder. It joins what was apart. Some days, it jams.\"", "It's the most honest thing anybody's ever written about a god.",
 			"Vleem", [["Vleem", "It says it JAMS. The Binder. Some days."], ["Norb", "I'm sorry. I thought you should know."], ["Vleem", "No, no. It's been a great comfort. I've had a week like that."]]],
-		["Say what they're FOR", "LENT ONCE", "\"Lent to a coworker, in 2006. Never seen again.\"", "He knows who he IS.",
+		["Say what they're for", "LENT ONCE", "\"Lent to a coworker, in 2006. Never seen again.\"", "He knows who he is.",
 			"Vleem", [["Vleem", "\"Never seen again.\" We held a moment of silence. For your stapler."], ["Norb", "...It was a RED one."], ["Vleem", "We thought it might have been."]]]]],
 	["A remote", [
 		["Say what it IS", "REMOTE\nCONTROL", "\"Remote control. It changes the channel. It's never where you left it.\"", "There's nothing in there about the batteries. I'm not getting INTO the batteries.",
 			"Vleem 3", [["Vleem 3", "I LOST MINE ON PURPOSE. SO THAT I COULD FEEL HUMAN."], ["Norb", "How was it?"], ["Vleem 3", "HORRIBLE. IT WAS IN THE COUCH. I'M DOING IT AGAIN TONIGHT."]]],
-		["Leave them the magic", "MAGIC WAND.\nHIT IT", "\"Magic wand. If it doesn't work, hit it. If it still doesn't work, point it HARDER.\"", "That's not even a lie. That's the MANUAL.",
-			"Vleem 3", [["Vleem 3", "I HAVE HIT EVERYTHING IN MY HOUSE."], ["Norb", "I only meant the WAND."], ["Vleem 3", "TWO THINGS WORK NOW THAT NEVER WORKED BEFORE. ONE OF THEM IS MY BROTHER."]]],
+		["Leave them the magic", "MAGIC WAND.\nHIT IT", "\"Magic wand. If it doesn't work, hit it. If it still doesn't work, point it HARDER.\"", "That's not even a lie. That's the manual.",
+			"Vleem 3", [["Vleem 3", "I HAVE HIT EVERYTHING IN MY HOUSE."], ["Norb", "I only meant the wand."], ["Vleem 3", "TWO THINGS WORK NOW THAT NEVER WORKED BEFORE. ONE OF THEM IS MY BROTHER."]]],
 		["Say where to look", "LOOK UNDER\nMOTHER", "\"Missing since 2011. If lost, look under Mother.\"", "It's where it was. It was where it ALWAYS was.",
 			"Vleem 3", [["Vleem 3", "I LOOKED UNDER MY MOTHER."], ["Norb", "What did she say?"], ["Vleem 3", "NOTHING I CAN REPEAT. BUT IT WAS THERE."]]]]],
 	["One sock", [
-		["Say what it IS", "ONE SOCK", "\"One sock. There used to be two. Nobody knows.\"", "It's short. It's TRUE. I've never been so sad.",
+		["Say what it IS", "ONE SOCK", "\"One sock. There used to be two. Nobody knows.\"", "It's short. It's true. I've never been so sad.",
 			"Little Vleem", [["Little Vleem", "WHERE IS THE OTHER ONE?"], ["Norb", "Nobody KNOWS."], ["Little Vleem", "..."], ["Little Vleem", "I HAVE STARTED A BOARD. I'VE GOT STRING."], ["Norb", "...Good KID."]]],
 		["Ask for it BACK", "NORB'S", "\"This one's Norb's. He'd like it back, when you're done with it.\"", "It's worth a try. My left foot's been cold since May.",
 			"Little Vleem", [["Little Vleem", "DO YOU REALLY WANT IT BACK?"], ["Norb", "It's all right. You can keep it."], ["Little Vleem", "YOU CAN HAVE ONE OF MINE. I HAVE SIX."]]],
-		["Give it a job", "PUPPET,\nRESTING", "\"Puppet, resting. Please don't wake it.\"", "Look at it. It's worn OUT.",
+		["Give it a job", "PUPPET,\nRESTING", "\"Puppet, resting. Please don't wake it.\"", "Look at it. It's worn out.",
 			"Little Vleem", [["Little Vleem", "I DID A PUPPET SHOW. IT WAS ABOUT A MAN WHO WANTS EVERYBODY TO BE QUIET."], ["Norb", "How does it end?"], ["Little Vleem", "THE SOCK WINS."]]]]],
 	["A plunger", [
 		["Say what it IS", "PLUNGER", "\"Plunger. It's for when it's blocked. You'll know.\"", "Somebody had to TELL them.",
-			"Vleem 2", [["Vleem 2", "Is it true? What it's FOR?"], ["Norb", "I'm afraid so."], ["Vleem 2", "We've been giving them out at WEDDINGS."]]],
+			"Vleem 2", [["Vleem 2", "Is it true? What it's for?"], ["Norb", "I'm afraid so."], ["Vleem 2", "We've been giving them out at weddings."]]],
 		["Leave them the magic", "ROYAL\nSCEPTER", "\"Royal scepter. Whoever's holding it has to deal with it.\"", "That's exactly how it works at MY house.",
-			"Vleem 2", [["Vleem 2", "I held it. For a photograph. Only for a second."], ["Norb", "Oh no."], ["Vleem 2", "Four people have asked me about their PIPES."]]],
+			"Vleem 2", [["Vleem 2", "I held it. For a photograph. Only for a second."], ["Norb", "Oh no."], ["Vleem 2", "Four people have asked me about their pipes."]]],
 		["Say it's a hat stand", "HAT STAND,\nSMALL", "\"Hat stand, small. For one hat, or none.\"", "I couldn't do it. I looked at their FACES, and I couldn't do it.",
-			"Vleem 2", [["Vleem 2", "It won't hold a hat."], ["Norb", "Have you tried it upside DOWN?"], ["Vleem 2", "It won't hold a hat upside down EITHER. But now it's holding the TABLE."]]]]],
+			"Vleem 2", [["Vleem 2", "It won't hold a hat."], ["Norb", "Have you tried it upside down?"], ["Vleem 2", "It won't hold a hat upside down either. But now it's holding the table."]]]]],
 	["A toaster", [
 		["Say what it IS", "TOASTER", "\"Toaster. It makes toast. You don't have to watch it. You WILL, though.\"", "Everybody does. It's the best show on in the mornings.",
 			"Glorna", [["Glorna", "So you don't have to lock them in FIRST, dear? I've been reading them their rights."], ["Norb", "What did they say?"], ["Glorna", "They were very quiet. It was toast."]]],
 		["Leave them the magic", "BREAD PRISON", "\"Bread prison. Most of them do two minutes. One of them did nine.\"", "I was there. I'm not ready to talk about the nine.",
-			"Glorna", [["Glorna", "I lay awake all night, dear. The one that got nine MINUTES. What did it do?"], ["Norb", "It was a bagel."], ["Glorna", "Oh, the poor thing. They never have a chance."]]],
-		["Say it's the sun", "SUN, INDOOR", "\"Sun, indoor. Seats two.\"", "It's warm, it's orange, and it comes UP. I'm not wrong.",
+			"Glorna", [["Glorna", "I lay awake all night, dear. The one that got nine minutes. What did it do?"], ["Norb", "It was a bagel."], ["Glorna", "Oh, the poor thing. They never have a chance."]]],
+		["Say it's the sun", "SUN, INDOOR", "\"Sun, indoor. Seats two.\"", "It's warm, it's orange, and it comes up. I'm not wrong.",
 			"Glorna", [["Glorna", "I've got mine in the window, dear. Next to the plants."], ["Norb", "How are they doing?"], ["Glorna", "One of them's lovely and brown."]]]]],
 	["Pants", [
 		["Say what they ARE", "PANTS", "\"Pants. One leg each side. Both at once is for experts.\"", "I'm not saying which one I am.",
-			"Guard", [["Guard", "It's LEGS, sir?"], ["Norb", "It's legs."], ["Guard", "..."], ["Guard", "I've been wearing mine on my EARS. Only on weekends."]]],
+			"Guard", [["Guard", "It's LEGS, sir?"], ["Norb", "It's legs."], ["Guard", "..."], ["Guard", "I've been wearing mine on my ears. Only on weekends."]]],
 		["Leave them the magic", "HATS FOR\nTWO FRIENDS", "\"Two hats, conjoined. For very close friends.\"", "I tried it once. With a goose.",
 			"Guard", [["Guard", "Me and my brother tried it, sir. The two hats."], ["Norb", "How far did you get?"], ["Guard", "As far as the door."]]],
-		["Say what they can DO", "SWAPPED", "\"Pants. Sometimes you get somebody else's. If yours come back pressed, you've made a friend.\"", "...It's only what HAPPENED.",
+		["Say what they can do", "SWAPPED", "\"Pants. Sometimes you get somebody else's. If yours come back pressed, you've made a friend.\"", "...It's only what HAPPENED.",
 			"Guard", [["Guard", "I pressed my brother's, sir. After I'd read that."], ["Norb", "What did he say?"], ["Guard", "He said, \"Who ARE you?\" But he said it nicely."]]]]]]
 
 const HUMAN := ["\"Rarely goes outside.\"", "\"Knows a lot about brims.\"", "\"Got out. Came back. Brought a friend.\""]
@@ -153,7 +153,7 @@ static func hello(s: Story, who: String) -> bool:
 	if who in [GLOOB, "Guard"] and box().has("asked") and await Afterwards.recall(s, who): return true
 	if who == GLOOB:
 		if not box().has("asked"):
-			await s._case_talk([[GLOOB, "Ah! The expert! I've had LETTERS. About my plaques."], ["Norb", "What do they say?"], [GLOOB, "\"Are you SURE?\" Mostly."], [GLOOB, "Would you look them over? All six cases. Just put down what you think people ought to know."], ["Norb", "The TRUTH?"], [GLOOB, "...If you've got nothing better."]])
+			await s._case_talk([[GLOOB, "Ah! The expert! I've had letters. About my plaques."], ["Norb", "What do they say?"], [GLOOB, "\"Are you SURE?\" Mostly."], [GLOOB, "Would you look them over? All six cases. Just put down what you think people ought to know."], ["Norb", "The TRUTH?"], [GLOOB, "...If you've got nothing better."]])
 			box()["asked"] = true
 			s.parted = true
 			return true
@@ -176,7 +176,7 @@ static func hello(s: Story, who: String) -> bool:
 ## The seventh.
 static func _human(s: Story) -> void:
 	var g: Game = s.g
-	await s._case_talk([[GLOOB, "There's a line, Norbert. To READ. I've had to put the rope out."], [GLOOB, "I've got one plaque left. I've had it since we opened. It says \"THE HUMAN, SOFT\", and there's nothing under it."], ["Norb", "What do you want me to put?"], [GLOOB, "Well, I don't know. I've only ever read ABOUT you."]])
+	await s._case_talk([[GLOOB, "There's a line, Norbert. To read. I've had to put the rope out."], [GLOOB, "I've got one plaque left. I've had it since we opened. It says \"THE HUMAN, SOFT\", and there's nothing under it."], ["Norb", "What do you want me to put?"], [GLOOB, "Well, I don't know. I've only ever read ABOUT you."]])
 	g.lock()
 	s.right = 2 if g.robot else -1
 	var k := await g.ask(HUMAN)
@@ -186,7 +186,7 @@ static func _human(s: Story) -> void:
 	box()["human"] = k
 	people(g.place)
 	Sound.play("stamp")
-	await s._case_talk([[GLOOB, ["Is that all?", "Is there a lot to KNOW?", "..."][k]], ["Norb", ["It's a work in progress.", "Have you got four HOURS?", "It's just the facts."][k]], [GLOOB, "I'll put it by the door. So that everybody sees it on their way OUT."]])
+	await s._case_talk([[GLOOB, ["Is that all?", "Is there a lot to know?", "..."][k]], ["Norb", ["It's a work in progress.", "Have you got four hours?", "It's just the facts."][k]], [GLOOB, "I'll put it by the door. So that everybody sees it on their way out."]])
 	if g.place.folk.has("Guard"):
 		await s._case_talk([["Guard", "I'll be locking up in a minute, sir."], ["Norb", "Right. I'll get my hat."], ["Guard", "Goodnight, human."], ["Norb", "..."], ["Norb", "Goodnight."]])
 	s._new_hat("pq_cap")

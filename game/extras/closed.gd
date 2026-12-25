@@ -12,9 +12,9 @@ extends RefCounted
 
 const BLACK := Color("060607")
 ## For a door with nothing of its own to say.
-const DOORS := ["It doesn't open. It's not that KIND of door.", "\"STAFF ONLY.\" I've asked to be staff. They said it's not a STATE OF MIND.", "I knocked. The door knocked back. No, that was the ECHO.",
-	"It's shut. Some things are just shut. That's what makes the OTHER things open.", "Nobody goes in there. I've watched. Nobody comes OUT, either. So that adds up."]
-const FACTS := ["Every shop's got a door you never see OPEN. If you added up all the rooms behind them, you'd have a second TOWN.", "I don't need to know what's in there. I need it to know that I'm not ASKING.",
+const DOORS := ["It doesn't open. It's not that KIND of door.", "\"STAFF ONLY.\" I've asked to be staff. They said it's not a STATE OF MIND.", "I knocked. The door knocked back. No, that was the echo.",
+	"It's shut. Some things are just shut. That's what makes the OTHER things open.", "Nobody goes in there. I've watched. Nobody comes out, either. So that adds up."]
+const FACTS := ["Every shop's got a door you never see open. If you added up all the rooms behind them, you'd have a second town.", "I don't need to know what's in there. I need it to know that I'm not asking.",
 	"\"Staff only\" means there's a thing only STAFF know. They get it on their first day. It's in an envelope."]
 
 

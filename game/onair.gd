@@ -8,7 +8,7 @@ const STATIONS := [
 	["police", 17.0, "The sheriff's band", 1, [["Sheriff Buckley, radio", "Dispatch, I've got a suspicious individual on Maple. Hat. Shorts. Muttering."], ["Dispatch", "That's Norbert, Sheriff."], ["Sheriff Buckley, radio", "...He's STILL suspicious."], ["Dispatch", "Sheriff, we've had a report of lights in the sky."], ["Sheriff Buckley, radio", "Close the curtains, Bernice."], ["Dispatch", "It's from YOU, Sheriff."]]],
 	["ida", 23.0, "The numbers", 1, [["The Numbers", "Seven. Nine. Four. Eggs. Milk. Four."], ["The Numbers", "Prunes. I repeat. Prunes."], ["The Numbers", "Six. Two. Not the cheap ones, Dot."]]],
 	["lance", 29.0, "Dr. Lance, Space Surgeon", 1, [["Announcer", "Tonight, on Dr. Lance, Space Surgeon!"], ["The Nurse", "Doctor! The patient has no heart!"], ["Dr. Lance", "Then he'll have to use mine. ...Again."], ["The Nurse", "But Doctor, that's how you lost your memory!"], ["Dr. Lance", "Who are you? Who am I? Whose LEG is this?"], ["Announcer", "Will Dr. Lance find the leg's owner? Tune in tomorrow. He won't remember to."]]],
-	["preach", 35.0, "The Church of the Holy Casserole", 1, [["The Preacher", "And LO, the casserole was WITHOUT PEAS."], ["The Preacher", "And the people said: FINALLY."], ["The Preacher", "And there were crumbs upon the top, and they were CRUNCHY. Can I get a \"crunch\"?"], ["The Preacher", "Today's collection is for a new collection plate. Somebody took the old one. To put CASSEROLE on."]]],
+	["preach", 35.0, "The Church of the Holy Casserole", 1, [["The Preacher", "And LO, the casserole was WITHOUT PEAS."], ["The Preacher", "And the people said: FINALLY."], ["The Preacher", "And there were crumbs upon the top, and they were crunchy. Can I get a \"crunch\"?"], ["The Preacher", "Today's collection is for a new collection plate. Somebody took the old one. To put CASSEROLE on."]]],
 	["swap", 41.0, "Swap Shop", 1, [["The Swap Man", "You're on Swap Shop. What have you got?"], ["Swap caller", "I've got a ladder. I want a shorter ladder."], ["The Swap Man", "Sir, have you tried not going all the way up?"], ["Swap caller", "...I'd like to swap this phone call."], ["The Swap Man", "Next caller. You've got a goose, and you want a glove. ...Hold on. HOLD ON."]]],
 	["baby", 47.0, "Somebody's baby monitor", 1, [["A tired dad", "Hush little baby, don't say a word. Papa's going to... Papa's going to refinance."], ["A tired dad", "And if that fixed rate doesn't stay low... Papa's going to sell the boat we never..."], ["A tired dad", "...Is somebody breathing? Karen, somebody's BREATHING on this thing."]]],
 	["drive", 53.0, "A drive-through window", 1, [["Drive-through", "Welcome to Burger Canoe, can I take your order?"], ["A hungry man", "Can I get a number four with no pickles?"], ["Drive-through", "Sir, the number four IS the pickles."], ["A hungry man", "Then what's the number five?"], ["Drive-through", "Sorry."], ["A hungry man", "...The number five's \"sorry\"?"], ["Drive-through", "It comes with a drink."]]],
@@ -34,21 +34,21 @@ const SHOWS := [
 				"a": [[1, [["Brad", "Night birds."], ["Norb", "That's not an ANSWER!"], ["Brad", "It's four billion birds, man. Look up."]]], [1, [["Brad", "You can't hang up on me. I'm also on line two."], ["Norb", "We don't HAVE a line two!"]]], [2, [["Brad", "I... what? No. That's not how we... Are you okay?"], ["Norb", "I'm WINNING, Brad."]]]]},
 			{"talk": [["The Radio", "HELLO. I AM A NORMAL CALLER, WITH A NORMAL MOUTH."], ["Norb", "Finally. Somebody serious. Go ahead, caller."], ["The Radio", "IS IT TRUE THAT HUMANS... THAT WE... EAT WITH THE SAME HOLE WE TALK WITH?"]], "q": ["\"It's a design flaw.\"", "\"Who's WE?\"", "\"Not at my mother's table.\""],
 				"a": [[2, [["Norb", "Yes. It's a design flaw. I've written to several people about it."], ["The Radio", "THAT IS THE BRAVEST THING I HAVE EVER HEARD."]]], [1, [["The Radio", "US. THE ABOVE GROUND PEOPLE. WITH THE ELBOWS."], ["Norb", "Okay. That checks out."]]], [2, [["The Radio", "YOU HAVE A MOTHER TOO?"], ["Norb", "Upstairs."], ["The Radio", "MINE ALSO. ALWAYS."]]]]}],
-		"close": [["Norb", "This hour was brought to you by Mountain Fizz. Mountain Fizz: it's legally a liquid."], ["Norb", "Keep your eyes up and your blinds down. This is Norbert Plunkett, signing off."], ["Norb", "...How do I turn this off? Mother? How do I turn this OFF?"]]},
+		"close": [["Norb", "This hour was brought to you by Mountain Fizz. Mountain Fizz: it's legally a liquid."], ["Norb", "Keep your eyes up and your blinds down. This is Norbert Plunkett, signing off."], ["Norb", "...How do I turn this off? Mother? How do I turn this off?"]]},
 
 	{"id": "air2", "from": 3, "title": "Things In The Sky",
-		"open": [["Norb", "Welcome back, Truth Hounds. Both of you."], ["Norb", "Last week broke every record. Somebody hung up and then CALLED BACK."], ["Norb", "Tonight: things in the sky. The phones are open. The window isn't."]],
+		"open": [["Norb", "Welcome back, Truth Hounds. Both of you."], ["Norb", "Last week broke every record. Somebody hung up and then called back."], ["Norb", "Tonight: things in the sky. The phones are open. The window isn't."]],
 		"calls": [
 			{"talk": [["Gus", "Evening."], ["Norb", "Go ahead, caller. What did you see in the sky?"], ["Gus", "Cow."]], "q": ["\"Going up, or coming down?\"", "\"What KIND of cow?\"", "\"How did that make you feel?\""],
 				"a": [[2, [["Gus", "Up. Then down. Then she had a mint."]]], [1, [["Gus", "Mine."], ["Norb", "...Folks, I've got CHILLS."]]], [2, [["Gus", "...Proud, I guess."], ["Norb", "There's not a dry eye in this basement. It's mostly the boiler."]]]]},
 			{"talk": [["Dale", "Hello. This is Dale. I'm a private citizen. I'd like to say, on the record, that it's swamp gas."], ["Norb", "How do you KNOW, Dale?"], ["Dale", "I'm reading it off a card."]], "q": ["\"WHO GAVE YOU THE CARD?\"", "\"What does it SMELL like?\"", "\"Blink twice, Dale.\""],
 				"a": [[2, [["Dale", "It says... \"Do not mention the card.\" Oh, shoot."]]], [2, [["Dale", "It doesn't say. Hang on, there's a back. ...\"Beige.\""]]], [1, [["Dale", "It's the radio. You can't see me."], ["Norb", "Did you BLINK, Dale?"], ["Dale", "...Yes."], ["Norb", "I KNEW it."]]]]},
-			{"talk": [["Mom", "Hi, honey! It's only me. I've got a story about the sky."], ["Norb", "Mother, no. We're LIVE."], ["Mom", "It's from when you were four, and you wore the bonnet to the bank."], ["Norb", "Folks, we've got a technical... where's the BLEEP button? WHERE'S THE BLEEP BUTTON?"]], "mini": "bleep",
+			{"talk": [["Mom", "Hi, honey! It's only me. I've got a story about the sky."], ["Norb", "Mother, no. We're live."], ["Mom", "It's from when you were four, and you wore the bonnet to the bank."], ["Norb", "Folks, we've got a technical... where's the BLEEP button? WHERE'S THE BLEEP BUTTON?"]], "mini": "bleep",
 				"then": [["Mom", "And that's why he's not allowed in that bank anymore."], ["Norb", "Thank you, caller. THANK you."]], "gain": 3}],
-		"close": [["Norb", "Tonight's show was brought to you by tinfoil. It's not just for leftovers. It IS for leftovers. But it's not JUST for leftovers."], ["Norb", "This is Norbert Plunkett. Stay inside. Stay strange. Good night."]]},
+		"close": [["Norb", "Tonight's show was brought to you by tinfoil. It's not just for leftovers. It IS for leftovers. But it's not just for leftovers."], ["Norb", "This is Norbert Plunkett. Stay inside. Stay strange. Good night."]]},
 
 	{"id": "air3", "from": 4, "title": "The Tender Hour",
-		"open": [["Norb", "Tonight, we go deep. We go golden. We go CRISPY. This is The Tender Hour."], ["Norb", "I've got a basket in front of me. For the listener at home: craggy. Glistening. One of them looks like Nebraska."]],
+		"open": [["Norb", "Tonight, we go deep. We go golden. We go crispy. This is The Tender Hour."], ["Norb", "I've got a basket in front of me. For the listener at home: craggy. Glistening. One of them looks like Nebraska."]],
 		"calls": [
 			{"talk": [["Wanda", "Sugar, it's Wanda. You left without your change. And I've had four calls asking what you're chewing."]], "q": ["\"Describe the breading. SLOWLY.\"", "\"Is the fryer listening?\"", "\"What's the SECRET, Wanda?\""],
 				"a": [[2, [["Wanda", "...Hon, this is a family diner."]]], [2, [["Wanda", "That fryer's heard things that'd curl your hat."]]], [1, [["Wanda", "Chicken."], ["Norb", "Chicken! Folks, she's CRACKED!"]]]]},
@@ -66,9 +66,9 @@ const SHOWS := [
 				"a": [[3, [["Norb", "This one goes out to Kevin, on the Moon. It's the smoke alarm. It's all I've got."], ["Kevin", "...It's beautiful."]]], [2, [["Kevin", "There isn't any. It's been very consistent."]]], [2, [["Kevin", "Not on Thursdays."], ["Norb", "What happens on Thursdays?"], ["Kevin", "Nothing. But it's always Thursday."]]]]},
 			{"talk": [["The Auditor", "LONG TIME LISTENER. FIRST TIME CALLER."], ["Norb", "Sir! Are we being AUDITED?"], ["The Auditor", "NO. I AM IN THE BATH."]], "q": ["\"Well, ACTUALLY, we didn't need to know that.\"", "\"What can we do for you, sir?\"", "\"Is there a FORM for this call?\""],
 				"a": [[3, [["The Auditor", "CORRECT. I WITHDRAW THE BATH."]]], [3, [["The Auditor", "I WISH TO HEAR THE TENDER EPISODE. AGAIN. IT HAS LAYERS."]]], [3, [["The Auditor", "THERE ARE TWO. I HAVE FILLED THEM IN. IT WAS THE BEST PART OF MY DAY."]]]]},
-			{"talk": [["Glorna", "Hello, love! It's only Glorna. Is your mother about?"], ["Mom", "I'm on the other line, Glorna!"], ["Glorna", "BARB!"], ["Norb", "Ladies. This is a NEWS program."]], "q": ["Let them talk", "Hang up on BOTH of them", "\"Zib, do something.\""],
-				"a": [[5, [["Glorna", "So I said to him, that's not a casserole, that's a CRIME SCENE."], ["Mom", "You did NOT!"], ["Norb", "...Folks, this is the best radio I've ever made."]]], [2, [["Mom", "Don't you dare, Norbert."], ["Glorna", "He wouldn't dare, Barb."], ["Norb", "...I wouldn't dare."]]], [3, [["Zib", "I am under the desk. It is comfortable. I am staying."], ["Norb", "That's my producer, everybody."]]]]}],
-		"close": [["Norb", "Tonight's show was brought to you by casserole dishes. The only dish with a lid AND a grudge."], ["Norb", "I've got listeners on two planets and a moon. And I STILL don't know how to turn this off."]]},
+			{"talk": [["Glorna", "Hello, love! It's only Glorna. Is your mother about?"], ["Mom", "I'm on the other line, Glorna!"], ["Glorna", "BARB!"], ["Norb", "Ladies. This is a NEWS program."]], "q": ["Let them talk", "Hang up on both of them", "\"Zib, do something.\""],
+				"a": [[5, [["Glorna", "So I said to him, that's not a casserole, that's a crime scene."], ["Mom", "You did NOT!"], ["Norb", "...Folks, this is the best radio I've ever made."]]], [2, [["Mom", "Don't you dare, Norbert."], ["Glorna", "He wouldn't dare, Barb."], ["Norb", "...I wouldn't dare."]]], [3, [["Zib", "I am under the desk. It is comfortable. I am staying."], ["Norb", "That's my producer, everybody."]]]]}],
+		"close": [["Norb", "Tonight's show was brought to you by casserole dishes. The only dish with a lid AND a grudge."], ["Norb", "I've got listeners on two planets and a moon. And I still don't know how to turn this off."]]},
 
 	{"id": "air5", "from": 7, "needs": ["deadair", "squeeze"], "place": "hill", "title": "Live From The Top",
 		"open": [["Lonesome Lou", "It's midnight on WPUD, and I'm resting my arms. Here's a fella who never rests his mouth."], ["Norb", "Thank you, Lou. This is The Basement Hour. Only I'm not IN the basement. I can see it from here. Mother's left the light on."],
@@ -76,11 +76,11 @@ const SHOWS := [
 		"calls": [
 			{"talk": [["Mrs. Hendershot", "This is Ida Hendershot, sitting in the dark, as usual. You're very clear tonight, Norbert."], ["Norb", "Is that good?"], ["Mrs. Hendershot", "It's NEW."]], "q": ["\"What's everybody DOING, Ida?\"", "\"Whose trash is it tomorrow?\"", "\"Aren't you cold, at that window?\""],
 				"a": [[30, [["Mrs. Hendershot", "They've got their lights on. Every house on Gravy Boulevard. Eleven minutes past midnight, and not one of them's gone to bed."], ["Norb", "...Are they all sick?"], ["Mrs. Hendershot", "They're listening, you goose."]]], [30, [["Mrs. Hendershot", "Yours. And you'll do it without being asked. I've already written it down."]]], [30, [["Mrs. Hendershot", "Somebody's got to keep an eye on things. ...It's nice to have the company."]]]]},
-			{"talk": [["Sheriff Buckley", "Dispatch, this is Buckley, I'm up on... is this the RADIO? Am I on the radio?"]], "q": ["\"Say it, Sheriff. Say it's not swamp gas.\"", "\"Do you have a request?\"", "\"License and registration.\""],
+			{"talk": [["Sheriff Buckley", "Dispatch, this is Buckley, I'm up on... is this the radio? Am I on the radio?"]], "q": ["\"Say it, Sheriff. Say it's not swamp gas.\"", "\"Do you have a request?\"", "\"License and registration.\""],
 				"a": [[50, [["Sheriff Buckley", "..."], ["Sheriff Buckley", "It was never swamp gas, son. I just didn't want anybody to worry."], ["Norb", "Can somebody RECORD this? Is anybody RECORDING this?"]]], [30, [["Sheriff Buckley", "Something slow. I'm parked."]]], [40, [["Sheriff Buckley", "Ha. Well, now. ...I left it at home."], ["Norb", "I'm going to let you off with a warning, Sheriff."]]]]},
 			{"talk": [["Zib", "Hello. Long time listener. Since the first one. I was the second listener."], ["Norb", "You were the only one who wasn't my mother."], ["Zib", "Do you remember what I asked you?"], ["Norb", "\"Is human real?\""], ["Zib", "And?"]], "q": ["\"Yeah. We're real.\"", "\"Some of us.\"", "\"Well, ACTUALLY...\""],
 				"a": [[100, [["Zib", "Good. I had a feeling."], ["Zib", "...Over."]]], [100, [["Zib", "You are. I checked."]]], [100, [["Zib", "I have missed this. Please explain it for one hour."]]]]}],
-		"close": [["Norb", "That's our show. If you're out there, in the dark, with your blinds down, thinking you're the only one..."], ["Norb", "You're not. I looked into it. It was a whole CASE."], ["Norb", "This is Norbert Plunkett. Signing off."], ["Lonesome Lou", "...You've got to press the red one, son."], ["Norb", "THAT'S how you turn it off?!"]]},
+		"close": [["Norb", "That's our show. If you're out there, in the dark, with your blinds down, thinking you're the only one..."], ["Norb", "You're not. I looked into it. It was a whole case."], ["Norb", "This is Norbert Plunkett. Signing off."], ["Lonesome Lou", "...You've got to press the red one, son."], ["Norb", "THAT'S how you turn it off?!"]]},
 ]
 
 
@@ -115,7 +115,7 @@ static func rig(s: Story) -> void:
 	g.norb.pose = "type"
 	var pick := 0
 	if not show.is_empty():
-		await s.say("Norb", Fresh.of(["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still.", "Nobody's listening yet. That's when you can say what you LIKE.", "Red light's on. My throat's cleared. My mother's vacuuming.", "This is it. I've got notes. They're upside down. They're still NOTES."]))
+		await s.say("Norb", Fresh.of(["The rig's warm. The hat's straight. The people are waiting.", "Testing. Testing. Is this... that's a hairbrush.", "Okay, world. Hold still.", "Nobody's listening yet. That's when you can say what you like.", "Red light's on. My throat's cleared. My mother's vacuuming.", "This is it. I've got notes. They're upside down. They're still notes."]))
 		pick = await g.ask(["Go on the air: \"%s\"" % show.title, "See what's out there tonight", "(Leave it)"])
 		g.hush()
 	else:
@@ -599,7 +599,7 @@ class Climb extends Mini:
 		get_viewport().set_input_as_handled()
 		bird = 0.99
 		Sound.play("flutter")
-		say(Fresh.of(["Shoo. PLEASE. Thank you.", "Excuse me, sir. SIR.", "Watch the gust. Safe FLIGHT."]))
+		say(Fresh.of(["Shoo. PLEASE. Thank you.", "Excuse me, sir. SIR.", "Watch the gust. Safe flight."]))
 		poof(size / 2 + Vector2(0, -96), "", Color("c8ccd8"), 12, "paper")
 
 	func say(s: String) -> void:

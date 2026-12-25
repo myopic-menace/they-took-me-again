@@ -12,8 +12,8 @@ const TILL := 330.0
 const LONG_ := 30.0 # from the first one to the last
 const BUCKET := 16 # and then the bucket's empty, and all that's left is the tuba
 const NEED := 25
-const MEDALS := {"lf_parade": ["Will March For Candy", "Twenty five pieces. I didn't PUSH. I was very well POSITIONED.", "Catch twenty five pieces of candy at the parade."]}
-const FACTS := ["Whoever's at the back of a parade has got the hardest job. He's seen what's been THROUGH.", "A tuba's eighteen feet long, if you straighten it out. They don't want you to straighten it OUT.", "They used to let the big parade balloons GO at the end. Just let them go. One of them met an AIRPLANE."]
+const MEDALS := {"lf_parade": ["Will March For Candy", "Twenty five pieces. I didn't push. I was very well positioned.", "Catch twenty five pieces of candy at the parade."]}
+const FACTS := ["Whoever's at the back of a parade has got the hardest job. He's seen what's been through.", "A tuba's eighteen feet long, if you straighten it out. They don't want you to straighten it out.", "They used to let the big parade balloons GO at the end. Just let them go. One of them met an airplane."]
 const KEEPS := ["lf_parade"]
 ## Who's in it: [how far behind the first, how far to the side, what they've got, how they look]
 const WHO := [
@@ -24,9 +24,9 @@ const WHO := [
 	[5.2, 0.65, "drum", {"skin": "a8704e", "hair": "2a2022", "hair_style": "bun", "glasses": "2a2a2a", "top": "c83a3a", "legs": "f4f0e8", "hat": "cap", "hat_c": "c83a3a", "tall": 0.95}],
 	[24.6, 0.0, "broom", {"skin": "ecc4a4", "hair": "d8d8d4", "hair_style": "ring", "top": "f0a030", "legs": "5a5a62", "belly": 0.3, "tall": 0.97}]]
 const FLOATS := [[10.4, "pudding"], [17.8, "hat"]]
-const SAID := ["That's a TUBA. You don't bring a tuba unless you want to cover up a NOISE.", "It's a parade. Everybody's looking at the road. So who's watching the BANK?", "They've closed a whole street, and nobody's said what it's FOR. I'm going to stand here and find out. With my hands OPEN.", "There's a man twirling a stick. He's looking straight ahead. He doesn't know where the stick IS. He's just got to BELIEVE.", "Everybody's waving at everybody. Nobody knows anybody. It's working ANYWAY.", "It's going about two miles an hour. That's my speed. I could be IN this."]
-const SAID_HAT := ["It's a HAT. It's a hat the size of a CAR. I've never felt so... REPRESENTED.", "They built a giant hat. MY kind of hat. That's either an honor, or it's a TRAP. I'd still get in it."]
-const CATCH := ["Got one. Butterscotch. That's a vote WINNER.", "That's MINE. I made eye contact with it.", "There was a child. He had plenty. I CHECKED.", "Peppermint. It's hard, it's loud, and it lasts. That's a good AGENT.", "It bounced off the hat. It still COUNTS."]
+const SAID := ["That's a tuba. You don't bring a tuba unless you want to cover up a noise.", "It's a parade. Everybody's looking at the road. So who's watching the bank?", "They've closed a whole street, and nobody's said what it's for. I'm going to stand here and find out. With my hands open.", "There's a man twirling a stick. He's looking straight ahead. He doesn't know where the stick is. He's just got to believe.", "Everybody's waving at everybody. Nobody knows anybody. It's working anyway.", "It's going about two miles an hour. That's my speed. I could be IN this."]
+const SAID_HAT := ["It's a HAT. It's a hat the size of a CAR. I've never felt so... REPRESENTED.", "They built a giant hat. MY kind of hat. That's either an honor, or it's a trap. I'd still get in it."]
+const CATCH := ["Got one. Butterscotch. That's a vote winner.", "That's MINE. I made eye contact with it.", "There was a child. He had plenty. I checked.", "Peppermint. It's hard, it's loud, and it lasts. That's a good agent.", "It bounced off the hat. It still counts."]
 
 static var _on := {} # {"p": the place, "x": how far the first one's got, "z", "folk", "floats", "throw", "beat", "held"}
 static var _wait := 6.0

@@ -7,32 +7,32 @@ const AWAY := 4.0 * 3600.0 # how long he has to have been gone
 ## [the step that has to be behind him, what he wrote down]. The last few of them are what's on the page.
 const STORY := [
 	["pie", "I solved the fortieth pie. NOBODY'S made me a plaque."],
-	["tune", "I fixed the radio with a coat hanger. And something ANSWERED."],
-	["waiting", "I got taken. They looked me in the EYE. For a whole minute."],
-	["pants", "I got put back. In somebody else's PANTS. They'd been ironed."],
-	["buy", "I had a job. For a DAY. I've got a camera, and I'm never doing it again."],
+	["tune", "I fixed the radio with a coat hanger. And something answered."],
+	["waiting", "I got taken. They looked me in the eye. For a whole minute."],
+	["pants", "I got put back. In somebody else's pants. They'd been ironed."],
+	["buy", "I had a job. For a day. I've got a camera, and I'm never doing it again."],
 	["post", "I got the photos, and I posted the proof. It went the way proof goes."],
 	["sneak2", "They took me again. There's a trust fall. I got off the ship by myself."],
-	["cow47", "I dressed as a cow and got taken on PURPOSE. I'd like that in the file."],
+	["cow47", "I dressed as a cow and got taken on purpose. I'd like that in the file."],
 	["records", "I've read my file. \"Get him out of the house.\" Sponsor: B.P."],
 	["snack", "I had a sandwich with somebody behind a curtain. It was a good sandwich."],
-	["busride", "There's a Bureau of Not Aliens, under the mattresses. They're FANS."],
+	["busride", "There's a Bureau of Not Aliens, under the mattresses. They're fans."],
 	["board", "I put it all on The Board. All the string goes to the same place."],
-	["bp_glass", "I went through the Tupperware. I listened through the ceiling. With a GLASS."],
+	["bp_glass", "I went through the Tupperware. I listened through the ceiling. With a glass."],
 	["bowl", "I followed Mom to the bowling alley. She went in. She wasn't IN it."],
 	["lane13", "I went through the door at Lane 13. It isn't a lane."],
 	["museum", "I'm on their planet. They've got a museum of US. There's a stapler."],
-	["meet_zib", "I met Zib. He's got a basement. He's got STRING."],
-	["moms", "The mothers have explained it. There was tea. There was a DIAGRAM."],
+	["meet_zib", "I met Zib. He's got a basement. He's got string."],
+	["moms", "The mothers have explained it. There was tea. There was a diagram."],
 	["moonhome", "I turned off the Moon. Then I turned it back on. Nobody noticed. ONE person noticed."],
-	["signs", "I went outside, and I got five signatures. From PEOPLE."],
-	["verdict", "I said \"well, ACTUALLY\" to a whole planet's paperwork. It WORKED."]]
+	["signs", "I went outside, and I got five signatures. From people."],
+	["verdict", "I said \"well, ACTUALLY\" to a whole planet's paperwork. It worked."]]
 ## The same, for the long ones that come after. A closed case.
-const LATER := [["ch7", "There was a TV crew. I've been on television. From the BACK."], ["ch8", "I hid a flying saucer. I was so BORING they left the room."], ["ch9", "I went live at nine. All of it. On purpose."],
-	["dayoff", "The Auditor had a day off. His FIRST. He spent it with me."], ["whospoon", "There was somebody else on the radio. The whole TIME. There was a spoon."], ["escaped", "The human got out. I walked it home. It was very well BEHAVED."],
-	["ch10", "October isn't only my birthday. I've put them in the right ORDER."], ["ch11", "They went, and I stayed. I was the responsible ADULT. Nobody trains you."], ["last", "I found out what N.P. stands for."]]
-const FACTS := ["The yellow pad's yellow so you'll notice it. I noticed it. I've bought FORTY.", "You forget half of what you've learned inside an hour. I don't. I write down the OTHER half.", "Leonardo wrote his notes backwards. I've tried it. It came out as somebody else's SECRETS.", "You can't remember being born. But somebody was THERE. Ask them what you said."]
-const EARLY := "It's early days. There's a computer, there's a radio, and there's something going ON."
+const LATER := [["ch7", "There was a TV crew. I've been on television. From the back."], ["ch8", "I hid a flying saucer. I was so BORING they left the room."], ["ch9", "I went live at nine. All of it. On purpose."],
+	["dayoff", "The Auditor had a day off. His first. He spent it with me."], ["whospoon", "There was somebody else on the radio. The whole time. There was a spoon."], ["escaped", "The human got out. I walked it home. It was very well behaved."],
+	["ch10", "October isn't only my birthday. I've put them in the right order."], ["ch11", "They went, and I stayed. I was the responsible adult. Nobody trains you."], ["last", "I found out what N.P. stands for."]]
+const FACTS := ["The yellow pad's yellow so you'll notice it. I noticed it. I've bought forty.", "You forget half of what you've learned inside an hour. I don't. I write down the OTHER half.", "Leonardo wrote his notes backwards. I've tried it. It came out as somebody else's secrets.", "You can't remember being born. But somebody was there. Ask them what you said."]
+const EARLY := "It's early days. There's a computer, there's a radio, and there's something going on."
 
 static var _of := "" # the save this is about
 static var _wait := 0.0

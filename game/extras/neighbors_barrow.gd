@@ -5,11 +5,11 @@ extends RefCounted
 ## by itself. It only ever moves when he isn't looking.
 
 const FACTS := ["The wheelbarrow was a MILITARY secret once. In China. They called it \"the wooden ox\", so nobody'd ask.",
-	"There's no law about lending. There's only a LOOK."]
-const MEDALS := {"barrow": ["No Rush", "One wheel, one letter, and a whole town that never asked. I asked EVERYBODY.", "Find out whose wheelbarrow it is."]}
+	"There's no law about lending. There's only a look."]
+const MEDALS := {"barrow": ["No Rush", "One wheel, one letter, and a whole town that never asked. I asked everybody.", "Find out whose wheelbarrow it is."]}
 
 const TALES := {
-	"barrow": {"title": "Whose Wheelbarrow Is It?", "slow": [3], "after": "after", "at": {6: "basement"}, "end": "It's out there somewhere. I've oiled the wheel. Only a LITTLE. You've got to be able to hear it coming.", "parts": [
+	"barrow": {"title": "Whose Wheelbarrow Is It?", "slow": [3], "after": "after", "at": {6: "basement"}, "end": "It's out there somewhere. I've oiled the wheel. Only a little. You've got to be able to hear it coming.", "parts": [
 		["Dot", [["Dot", "Is that your wheelbarrow? It's been at pump two since eight."], ["Norb", "I don't HAVE a wheelbarrow."], ["Dot", "I'm charging it for parking. It hasn't said anything."], ["Norb", "So somebody left it. Who leaves a wheelbarrow?"], ["Dot", "Somebody who walked home. It's got till noon. Then I call the Sheriff."]]],
 		["Sheriff Buckley", [["Norb", "You towed it?"], ["Sheriff Buckley", "I wheeled it, son. It's a very easy tow. It does half of it for you."], ["Norb", "Whose is it?"], ["Sheriff Buckley", "No plates. But I lay down and had a look underneath. There's paint. \"NO RUSH. W.\""], ["Norb", "...W."]],
 			["\"WANDA.\"", "\"It's an M. It's UPSIDE DOWN.\"", "\"W for WHEELBARROW.\""], [
@@ -27,8 +27,8 @@ const TALES := {
 				[["Regular Steve", "THE MAILBOX. AND HOME AGAIN. I STOPPED HALFWAY, FOR LUNCH."]],
 				[["Regular Steve", "MAY I FINISH MY TRIP?"], ["Norb", "Where are you going?"], ["Regular Steve", "HERE."]],
 				[["Regular Steve", "YES. TO WHOM?"], ["Norb", "That's the whole CASE, Steve."]]]],
-		["Mom", [["Norb", "Mother. Did you ever borrow a wheelbarrow?"], ["Mom", "Every spring, hon. For the mulch. It's out front now. I always leave it nice for the next person."], ["Norb", "There's a W on it. It's not Wanda. It's not Winona. I've looked into WEDNESDAY."], ["Mom", "Is it a W with a little tail on the end?"], ["Norb", "...How do you know that?"], ["Mom", "It's on my marriage license, sweetie."], ["Norb", "..."], ["Mom", "He's downstairs. Take him a muffin."]]],
-		["Dad", [["Norb", "Dad. Did you ever have a wheelbarrow?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole TOWN'S had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
+		["Mom", [["Norb", "Mother. Did you ever borrow a wheelbarrow?"], ["Mom", "Every spring, hon. For the mulch. It's out front now. I always leave it nice for the next person."], ["Norb", "There's a W on it. It's not Wanda. It's not Winona. I've looked into Wednesday."], ["Mom", "Is it a W with a little tail on the end?"], ["Norb", "...How do you know that?"], ["Mom", "It's on my marriage license, sweetie."], ["Norb", "..."], ["Mom", "He's downstairs. Take him a muffin."]]],
+		["Dad", [["Norb", "Dad. Did you ever have a wheelbarrow?"], ["Dad", "I've got one. Harold's got it. He had a stump."], ["Norb", "That was twenty four YEARS ago."], ["Dad", "I told him there was no rush."], ["Norb", "It's been to everybody, Dad. The whole town's had it. Nobody knew whose it was."], ["Dad", "Did they use it?"], ["Norb", "Every DAY."], ["Dad", "How's the wheel?"], ["Norb", "It squeaks."], ["Dad", "It always did. ...Did Harold get his stump out?"]],
 			["\"The stump's still THERE.\"", "\"Do you want it BACK?\"", "\"Steve DRIVES it.\""], [
 				[["Dad", "Well. There's no rush."]],
 				[["Dad", "What for? I'd only put it in the garage."], ["Norb", "We don't HAVE a garage."], ["Dad", "Then it's better where it is, champ."]],
@@ -38,12 +38,12 @@ const TALES := {
 
 ## Where it stands, what's in it, and what he makes of that. The first six go with the story.
 const SPOTS := [
-	[42.4, 62.7, 100, "", "A wheelbarrow, at a gas pump. It's got one tire. It wouldn't take LONG."],
-	[77.2, 36.3, 80, "", "It's between the lines. It's the best parked thing on this STREET."],
+	[42.4, 62.7, 100, "", "A wheelbarrow, at a gas pump. It's got one tire. It wouldn't take long."],
+	[77.2, 36.3, 80, "", "It's between the lines. It's the best parked thing on this street."],
 	[20.4, 64.7, 70, "potatoes", "Potatoes. They've all got their eyes on me."],
-	[21.4, 36.4, 100, "", "There's a handprint on the side, in old mud. It's a small one. Somebody about TEN."],
-	[53.0, 36.3, 250, "lamp", "There's a lamp in it, and a seat belt. The seat belt's for the LAMP."],
-	[29.6, 36.5, 90, "flowers", "It's been wiped. Somebody's tied a ribbon on the handle. That's not evidence. That's my MOTHER."],
+	[21.4, 36.4, 100, "", "There's a handprint on the side, in old mud. It's a small one. Somebody about ten."],
+	[53.0, 36.3, 250, "lamp", "There's a lamp in it, and a seat belt. The seat belt's for the lamp."],
+	[29.6, 36.5, 90, "flowers", "It's been wiped. Somebody's tied a ribbon on the handle. That's not evidence. That's my mother."],
 	[66.9, 36.5, 260, "books", "It's the encyclopedia. N to Z. She's come BACK for it."],
 	[45.2, 62.8, 80, "balls", "Golf balls. Forty of them. And one egg. I'm not going to be the one who TELLS him."]]
 
@@ -83,7 +83,7 @@ static func people(p: Place) -> void:
 	p.set_meta("barrow", n)
 	if n >= 0:
 		var q: Array = SPOTS[n]
-		p.put("nb_barrow", _beside(p, q), q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
+		p.put("nb_barrow", _beside(p, q), q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the street." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
 	p._mark_paths()
 
 

@@ -15,10 +15,10 @@ const INFO := {"name": "Spoon & Save", "sign": "SPOON & SAVE", "size": [W, D, DO
 	"verbs": {"gr_till": "Ask about the list", "gr_ce": "Look at the cereal", "gr_ca": "Look at the cans", "gr_ba": "Look at the baking things", "gr_ho": "Look at the soap and paper", "gr_co": "Look in the coolers", "gr_pr": "Look at the fruit", "gr_tray": "Have a sample", "gr_horse": "Ride the horse ($1)"}}
 const NAMES := {"Geneva": "90d8a0"}
 const LOOKS := {"Geneva": {"skin": "ecc4a8", "hair": "c84a2a", "hair_style": "beehive", "top": "4a8a5a", "sleeves": "f0ece0", "legs": "4a4a50", "glasses": "c8a040", "tall": 0.94}}
-const NEWS := {"sh_gr": {"when": ["card", 13], "in": "pudding", "thing": "sh_gr_door", "say": ["A grocery store", "Spoon & Save. My mother calls ahead, like it's a RAID."], "c": "90d8a0"}}
+const NEWS := {"sh_gr": {"when": ["card", 13], "in": "pudding", "thing": "sh_gr_door", "say": ["A grocery store", "Spoon & Save. My mother calls ahead, like it's a raid."], "c": "90d8a0"}}
 const MEDALS := {"sh_gr": ["Keep The Change", "Six lists. She said, \"You got the right one.\" She said it like she'd BET somebody.", "Do all six of Mom's shopping lists at Spoon & Save."]}
-const FACTS := ["The milk's at the back so that you walk past everything else. I go in looking at the FLOOR.", "The eggs are never in the same aisle twice. In France they're not even COLD. Somebody's wrong about eggs.",
-	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came IN."]]
+const FACTS := ["The milk's at the back so that you walk past everything else. I go in looking at the floor.", "The eggs are never in the same aisle twice. In France they're not even cold. Somebody's wrong about eggs.",
+	["@Geneva", "She can tell you the price of anything in the store with her eyes shut. She had them shut when I came in."]]
 
 const HELLO := [["Geneva", "Lane two's open."], ["Norb", "There's only ONE lane."], ["Geneva", "It's lane two, hon."], ["Norb", "What happened to..."], ["Geneva", "We don't open lane one."]]
 const TALK := [[["Norb", "How do they get the holes in the cheese?"], ["Geneva", "They don't. They get the cheese around the holes."], ["Norb", "Who's buying the holes?"]],
@@ -30,20 +30,20 @@ const TALK := [[["Norb", "How do they get the holes in the cheese?"], ["Geneva",
 ## id: [what it is, what he says with nothing on the list from here, and what there is. The labels are what the notes are about.]
 const AISLES := {
 	"ce": ["Cereal", ["The cartoon on that box is looking at the OTHER box. They know each other.", "\"PART OF A COMPLETE BREAKFAST.\" Which PART? They won't say."], ["Sugar Comets (free whistle inside)", "Sensible Comets, no sugar (free whistle inside)", "Plain flakes (family size)", "Plain flakes (for one)", "Oat circles (they're square)"]],
-	"ca": ["Cans", ["They've turned all the labels to face the front. Except ONE.", "Creamed corn. They took corn, which was already FINE."], ["Peach halves", "Peach quarters", "Peaches, whole", "Beans, plain", "Beans, spicy"]],
-	"ba": ["Baking", ["It's all powder, in this aisle. They only know which is which by the BAGS.", "Vanilla costs more than the cake. Somebody in vanilla is doing very WELL."], ["Flour, white", "Flour, brown", "Sugar", "Powdered sugar", "Birthday candles"]],
-	"ho": ["Soap and paper", ["This paper's \"twice as strong\". As WHAT?", "Mountain Fresh. I've smelled a mountain. It's mostly ROCK."], ["Paper towels, one roll", "Paper towels, twelve rolls", "Dish soap (lemon)", "Dish soap (no smell)", "A light bulb"]],
-	"co": ["Coolers", ["There's somebody BEHIND the milk. I saw a hand. It gave me a milk.", "The light goes on when I open it. I've tried to catch it OFF."], ["Eggs, a dozen", "Eggs, half a dozen", "Milk, whole", "Milk, skim", "Cheese, orange"]],
-	"pr": ["Fruit", ["They spray it so that it looks like it's been RAINING. In here. On the bananas.", "Every apple's got a sticker. They're all the same NUMBER. I've tried it on the ATM."], ["Bananas, green", "Bananas, yellow", "Apples, red and sweet", "Apples, green and sour", "One very large pumpkin"]]}
+	"ca": ["Cans", ["They've turned all the labels to face the front. Except one.", "Creamed corn. They took corn, which was already fine."], ["Peach halves", "Peach quarters", "Peaches, whole", "Beans, plain", "Beans, spicy"]],
+	"ba": ["Baking", ["It's all powder, in this aisle. They only know which is which by the bags.", "Vanilla costs more than the cake. Somebody in vanilla is doing very well."], ["Flour, white", "Flour, brown", "Sugar", "Powdered sugar", "Birthday candles"]],
+	"ho": ["Soap and paper", ["This paper's \"twice as strong\". As what?", "Mountain Fresh. I've smelled a mountain. It's mostly rock."], ["Paper towels, one roll", "Paper towels, twelve rolls", "Dish soap (lemon)", "Dish soap (no smell)", "A light bulb"]],
+	"co": ["Coolers", ["There's somebody BEHIND the milk. I saw a hand. It gave me a milk.", "The light goes on when I open it. I've tried to catch it off."], ["Eggs, a dozen", "Eggs, half a dozen", "Milk, whole", "Milk, skim", "Cheese, orange"]],
+	"pr": ["Fruit", ["They spray it so that it looks like it's been raining. In here. On the bananas.", "Every apple's got a sticker. They're all the same number. I've tried it on the ATM."], ["Bananas, green", "Bananas, yellow", "Apples, red and sweet", "Apples, green and sour", "One very large pumpkin"]]}
 
 ## [what it's for, {aisle: [what she wrote, which one she meant, what Geneva says if it's another one]}, how she takes it when it's all right]
-const LISTS := [["SATURDAY", {"ce": ["Flakes. There are two of us, and you have seconds.", 2, "She wanted the big box of flakes, hon. She's met you."], "co": ["Eggs. I only need six. Don't let them talk you into more.", 1, "Half a dozen eggs. She was firm about it."], "ho": ["Dish soap. NOT the one that smells like a cough drop.", 3, "The soap with no smell. She says the lemon follows her around."]}, "She said, \"Well! Look at that.\" She's put it on the CALENDAR."],
-	["PIE", {"pr": ["Apples. The ones that make your face do that.", 3, "Sour apples, for a pie. The sweet ones go to mush."], "ba": ["Flour. The regular one. Pie isn't supposed to be good for you.", 0, "White flour. That's what's IN a pie, hon."], "co": ["Milk. The kind that tastes like milk.", 2, "Whole milk. She told me once what she thinks of skim. I had customers."]}, "There was PIE. I got the first piece. That's never happened. There's an ORDER."],
-	["BIRTHDAY (NOT YOURS)", {"ba": ["Something for the top. He's turning six. It has to be on FIRE.", 4, "Candles, hon. Six of them, and one for luck."], "ca": ["Peaches. Cut in two. Not in four. We're not a restaurant.", 0, "Halves. A peach only needs cutting once."], "ce": ["He's allowed sugar today. And he'd like a whistle.", 0, "The Comets with the sugar in. It's the boy's birthday."]}, "She said he blew that whistle for four HOURS. She said it was worth it. She was speaking quite loudly."],
-	["THINGS I CAN HEAR FROM UP HERE", {"ho": ["For the basement stairs. I can hear you missing the last one.", 4, "A light bulb. So that you can see the last step."], "ca": ["Beans. You got the exciting ones last time. I don't want an exciting bean.", 3, "Plain beans. She says you'd know why."], "pr": ["Bananas I can use TODAY.", 1, "Yellow ones, hon. Green's for people with plans."]}, "I can SEE the last step. It's been there all along. It's got a face drawn on it. I think I did that."],
-	["BAKE SALE", {"ba": ["Sugar. The one that looks like it snowed.", 3, "Powdered sugar. It goes on the top, and on everybody's sweater."], "co": ["Twelve eggs. Open the lid and look at them. Every one.", 0, "A full dozen. She'll be looking at them too."], "pr": ["Something for the table. Don't get carried away. All right, get a little carried away.", 4, "The pumpkin, hon. She said you'd be carried away."]}, "We came SECOND. She says second's fine. She's asked me to find out what was in the first one."],
-	["COMPANY'S COMING", {"ho": ["Paper towels. ONE. They're only here for lunch.", 0, "Just the one roll. It's lunch, not a flood."], "co": ["Cheese. They only have the one kind. It's fine. It's orange.", 4, "The orange cheese. It's the only one we've got."], "ce": ["Something sensible that's still a little bit of fun. They're from Ohio.", 1, "The sensible Comets. No sugar, and you still get a whistle."]}, "They said it was a lovely lunch. She said, \"My son did the shopping.\" Out LOUD. In front of OHIO."]]
-const RIDES := ["It says \"FOR AGES 3 TO 7.\" It doesn't say how many times you can have BEEN seven.", "He goes up. He goes down. He doesn't go ANYWHERE. And he looks so determined.", "A little girl's waiting. I've told her he's called Lieutenant. She says he's called Pretzel. ...He's called Pretzel.", "I waved to nobody in particular. Three people waved BACK.", "It played the song all the way to the end. There's a second VERSE. Nobody's ever stayed for it."]
+const LISTS := [["SATURDAY", {"ce": ["Flakes. There are two of us, and you have seconds.", 2, "She wanted the big box of flakes, hon. She's met you."], "co": ["Eggs. I only need six. Don't let them talk you into more.", 1, "Half a dozen eggs. She was firm about it."], "ho": ["Dish soap. NOT the one that smells like a cough drop.", 3, "The soap with no smell. She says the lemon follows her around."]}, "She said, \"Well! Look at that.\" She's put it on the calendar."],
+	["PIE", {"pr": ["Apples. The ones that make your face do that.", 3, "Sour apples, for a pie. The sweet ones go to mush."], "ba": ["Flour. The regular one. Pie isn't supposed to be good for you.", 0, "White flour. That's what's IN a pie, hon."], "co": ["Milk. The kind that tastes like milk.", 2, "Whole milk. She told me once what she thinks of skim. I had customers."]}, "There was pie. I got the first piece. That's never happened. There's an order."],
+	["BIRTHDAY (NOT YOURS)", {"ba": ["Something for the top. He's turning six. It has to be on fire.", 4, "Candles, hon. Six of them, and one for luck."], "ca": ["Peaches. Cut in two. Not in four. We're not a restaurant.", 0, "Halves. A peach only needs cutting once."], "ce": ["He's allowed sugar today. And he'd like a whistle.", 0, "The Comets with the sugar in. It's the boy's birthday."]}, "She said he blew that whistle for four hours. She said it was worth it. She was speaking quite loudly."],
+	["THINGS I CAN HEAR FROM UP HERE", {"ho": ["For the basement stairs. I can hear you missing the last one.", 4, "A light bulb. So that you can see the last step."], "ca": ["Beans. You got the exciting ones last time. I don't want an exciting bean.", 3, "Plain beans. She says you'd know why."], "pr": ["Bananas I can use today.", 1, "Yellow ones, hon. Green's for people with plans."]}, "I can SEE the last step. It's been there all along. It's got a face drawn on it. I think I did that."],
+	["BAKE SALE", {"ba": ["Sugar. The one that looks like it snowed.", 3, "Powdered sugar. It goes on the top, and on everybody's sweater."], "co": ["Twelve eggs. Open the lid and look at them. Every one.", 0, "A full dozen. She'll be looking at them too."], "pr": ["Something for the table. Don't get carried away. All right, get a little carried away.", 4, "The pumpkin, hon. She said you'd be carried away."]}, "We came second. She says second's fine. She's asked me to find out what was in the first one."],
+	["COMPANY'S COMING", {"ho": ["Paper towels. ONE. They're only here for lunch.", 0, "Just the one roll. It's lunch, not a flood."], "co": ["Cheese. They only have the one kind. It's fine. It's orange.", 4, "The orange cheese. It's the only one we've got."], "ce": ["Something sensible that's still a little bit of fun. They're from Ohio.", 1, "The sensible Comets. No sugar, and you still get a whistle."]}, "They said it was a lovely lunch. She said, \"My son did the shopping.\" Out loud. In front of Ohio."]]
+const RIDES := ["It says \"FOR AGES 3 TO 7.\" It doesn't say how many times you can have BEEN seven.", "He goes up. He goes down. He doesn't go anywhere. And he looks so determined.", "A little girl's waiting. I've told her he's called Lieutenant. She says he's called Pretzel. ...He's called Pretzel.", "I waved to nobody in particular. Three people waved back.", "It played the song all the way to the end. There's a second verse. Nobody's ever stayed for it."]
 
 
 static func medal(id: String) -> bool: return id == "sh_gr" and Shops.num("gr_n") >= LISTS.size()
@@ -67,7 +67,7 @@ static func street(p: Place) -> void:
 static func build(p: Place, x: int, z: int) -> void:
 	p.house("sh_gr", x, z, W, D, {"c": INFO.wall, "p": 9, "rc": INFO.roof, "roof": "flat"})
 	p.room("sh_gr", INFO.name, x, z + BACK, W, D - BACK, Color(INFO.floor), INFO.floor_p, Color(INFO.paint), 0)
-	Closed.area(p, "sh_gr", Rect2i(x, z, W, BACK), {"name": "The stock room", "door": [x + 22, z + BACK, 0], "id": "gr_staff", "t": "STAFF", "says": ["\"EMPLOYEES ONLY.\" It's a swinging door. It isn't swinging for ME.", "It opened a crack. It's all black in there. Somebody said, \"We're out of those.\" I hadn't ASKED.", "I pushed. It pushed BACK. Very politely."]})
+	Closed.area(p, "sh_gr", Rect2i(x, z, W, BACK), {"name": "The stock room", "door": [x + 22, z + BACK, 0], "id": "gr_staff", "t": "STAFF", "says": ["\"EMPLOYEES ONLY.\" It's a swinging door. It isn't swinging for ME.", "It opened a crack. It's all black in there. Somebody said, \"We're out of those.\" I hadn't asked.", "I pushed. It pushed back. Very politely."]})
 	p.door(x + DOOR, z + D, 0, {"id": "sh_gr_door", "name": INFO.name, "c": INFO.trim})
 	for i: int in [1, 6, 15, 20]: p.window(x + i, z + D, 0, 4)
 	p.window(x + W, z + 7, 1, 4)
@@ -76,7 +76,7 @@ static func build(p: Place, x: int, z: int) -> void:
 	for q: Array in [[4.0, 6.0], [13.0, 6.0], [21.5, 6.0], [4.0, 11.0], [13.0, 11.0], [21.5, 11.0]]: p.put("tube", x + q[0], z + q[1], 0, {"lc": INFO.light}, {"free": true})
 	inside(p, x, z)
 	p.put("gr_horse", x + 8.0, z + D + 0.9, 90, {}, Shops.u("gr_horse", "A horse"))
-	p.put("gr_carts", x + 17.4, z + D + 0.8, 90, {}, Shops.u("gr_carts", "The carts", "They've all got one wheel that wants to go somewhere ELSE. One day I'm going to let it CHOOSE."))
+	p.put("gr_carts", x + 17.4, z + D + 0.8, 90, {}, Shops.u("gr_carts", "The carts", "They've all got one wheel that wants to go somewhere else. One day I'm going to let it choose."))
 	p.spots["sh_gr"] = Vector3(x + DOOR + 0.5, 0, z + D + 1.6)
 	p.spots["sh_gr_in"] = Vector3(x + DOOR + 0.5, 0, z + D - 1.4)
 	var here: Dictionary = p.get_meta("shops", {})
@@ -114,8 +114,8 @@ static func uses(s: Story, id: String) -> bool:
 			if Shops.rested("gr_tray", 420.0):
 				Sound.play("item", -8.0)
 				G.nerve = minf(1.0, G.nerve + 0.25)
-				g.bark(Fresh.of(["It's a cube of cheese, on a stick. For FREE. I ate it slowly, so that they'd get their money's worth.", "It's a cracker with something on it. The sign says \"SOMETHING NEW.\" That's all it SAYS.", "One grape. It had its own little CUP."]))
-			else: g.bark(Fresh.of(["\"ONE EACH, PLEASE.\" I've had my one. I'm walking past it. I'm a man walking PAST.", "I could go out and come in with a different hat. Geneva says she'd know."]))
+				g.bark(Fresh.of(["It's a cube of cheese, on a stick. For free. I ate it slowly, so that they'd get their money's worth.", "It's a cracker with something on it. The sign says \"SOMETHING NEW.\" That's all it says.", "One grape. It had its own little cup."]))
+			else: g.bark(Fresh.of(["\"ONE EACH, PLEASE.\" I've had my one. I'm walking past it. I'm a man walking past.", "I could go out and come in with a different hat. Geneva says she'd know."]))
 		"gr_horse":
 			if await Shops.pick(g, ["Norb", "It's a horse. It's a dollar. (He's got $%d.)" % Purse.cash()], ["Get on the horse: $1"], "(Leave him be)") < 0: return true
 			if await Shops.short(s, "gr", 1): return true
@@ -138,7 +138,7 @@ static func _aisle(g: Game, k: String) -> void:
 	l.cart[k] = i
 	Sound.play("item", -6.0)
 	var more: int = q.size() - l.cart.size()
-	g.bark("%s. In the cart. %s" % [(AISLES[k][2][i] as String).get_slice(" (", 0), "That's everything. Geneva's at the REGISTER." if more == 0 else "%s: that's still to get." % _still(q, l.cart)])
+	g.bark("%s. In the cart. %s" % [(AISLES[k][2][i] as String).get_slice(" (", 0), "That's everything. Geneva's at the register." if more == 0 else "%s: that's still to get." % _still(q, l.cart)])
 	G.save()
 
 

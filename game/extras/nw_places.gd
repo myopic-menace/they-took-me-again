@@ -221,7 +221,7 @@ static func inn(p: Place) -> void:
 	p.put("nw_books", 4.0, 7.0, 0, {}, u("nw_g_book", "Phone books", "", {"reach": 1.7}))
 	# ---- behind the wallpaper
 	p.put("armchair", 36.2, 5.4, 0, {"c": "8a4a3a"})
-	p.put("nw_pull", 37.4, 6.6, 0, {}, u("nw_cord", "A bell pull", "It's been pulled so often, it's gone THIN."))
+	p.put("nw_pull", 37.4, 6.6, 0, {}, u("nw_cord", "A bell pull", "It's been pulled so often, it's gone thin."))
 	p.put("picture", 36.9, 4.08, 0, {"c": "c8a888", "w": 0.7}, u("nw_wife", "A photo", "She's behind the desk downstairs. She's laughing at whoever's holding the camera."))
 	p.put("lamp", 35.4, 4.6)
 	for q: Array in [[6.0, 11.6], [14.0, 10.5], [21.0, 10.5], [28.0, 10.5], [35.0, 10.5]]: light(p, q[0], q[1], "ffc890", 0.7, 6.0)

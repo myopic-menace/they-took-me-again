@@ -8,16 +8,16 @@ const FINDS := {
 	"fizzcan": ["Half a Mountain Fizz", "It's flat. It's warm. It's mine now.", "food"],
 	"cookie": ["Raisin cookie", "It let me believe it was chocolate. This is why I've got trust issues.", "food"],
 	"jerky": ["Gas station jerky", "Best before a year that doesn't have enough numbers in it.", "food"],
-	"lemonbar": ["Lemon bar", "Mom's. I'd know that zest in the DARK.", "food"],
+	"lemonbar": ["Lemon bar", "Mom's. I'd know that zest in the dark.", "food"],
 	"soup": ["Can with no label", "It's either peaches or dog. Tonight, we find out.", "food"],
 	"cheese": ["Emergency cheese", "It's got a little door in the wrapper.", "food"],
 	"grape": ["One grape", "THE grape. It's followed me here.", "food"],
 	"moonpie": ["Moon cheese", "It's only cheddar. Don't tell the forum.", "food"],
-	"goo": ["Snack goo, green", "It tastes like PINK.", "food"],
+	"goo": ["Snack goo, green", "It tastes like pink.", "food"],
 	"bottlecap": ["Bottle cap", "\"SORRY, TRY AGAIN.\" It's been saying that to me my whole life.", "shiny"],
 	"spoon": ["A nice spoon", "You can see yourself in it. Upside down. More accurate.", "shiny"],
 	"button": ["Brass button", "Off a uniform. Whose? I've got nine theories. They're all Gary.", "shiny"],
-	"key": ["Key to nothing", "I've tried it on EVERYTHING. That's how I know it's important.", "shiny"],
+	"key": ["Key to nothing", "I've tried it on everything. That's how I know it's important.", "shiny"],
 	"nickel": ["Wet nickel", "It's very clean. Somebody's been WASHING it.", "shiny"],
 	"bell": ["Bicycle bell", "Ding. ...It's the most power I've ever had.", "shiny"],
 	"trophyarm": ["Arm from a trophy", "It's still trying to bowl.", "shiny"],
@@ -26,7 +26,7 @@ const FINDS := {
 	"saucerkey": ["Keys to a saucer", "There's a rabbit's foot on them. It's got four toes and a thumb.", "shiny"],
 	"lint": ["Museum quality lint", "Gray. Soft. It's got LAYERS.", ""],
 	"tape": ["Unmarked VHS tape", "It says \"DO NOT TAPE OVER\". Somebody's taped over it. With GOLF.", ""],
-	"sock": ["Left sock", "They always leave the left one. It's a MESSAGE.", ""],
+	"sock": ["Left sock", "They always leave the left one. It's a message.", ""],
 	"coupon": ["Expired coupon", "\"ONE FREE ANYTHING.\" It ran out yesterday.", ""],
 	"glove": ["One glove", "The other one's out there. Waving.", ""],
 	"map": ["Map of a different town", "Same streets. Same names. No BOWLING ALLEY.", ""],
@@ -35,21 +35,21 @@ const FINDS := {
 	"dentures": ["Somebody's teeth", "They're smiling. They KNOW something.", ""],
 	"password": ["A password", "\"password\". It's genius. Nobody'd ever THINK of it.", ""],
 	"mousetrap": ["Mousetrap, sprung", "There's a tiny note in it. \"NICE TRY.\"", ""],
-	"rubberband": ["Rubber band ball", "The size of a fist. The weight of a SECRET.", ""],
+	"rubberband": ["Rubber band ball", "The size of a fist. The weight of a secret.", ""],
 	"batterydead": ["Dead battery", "I put it in the radio. Nothing. I took my hat OFF to it.", ""],
 	"diary": ["Page from a diary", "\"Saw N. outside today. He looked surprised too.\"", ""],
 	"photo": ["Blurry photo", "It's a thumb. Or it's a very tall man, a long way away, who LOOKS like a thumb.", ""],
 	"yoyo": ["Yo-yo", "It goes down. It doesn't come back. That's just a ROCK, on a string.", ""],
-	"cdrom": ["900 free hours", "Of the internet. It's from 1996. That's how it all STARTED.", ""],
+	"cdrom": ["900 free hours", "Of the internet. It's from 1996. That's how it all started.", ""],
 	"stapler": ["Red stapler", "It's got somebody's name scratched off it.", ""],
 	"spork": ["A spork", "Neither one thing nor the other. It gets asked to everything, and it's not the best at any of it. Hello.", ""],
 	"manual": ["Manual: how to use manuals", "Chapter one's called \"STOP\".", ""],
 	"whistle": ["Dog whistle", "I can hear it. I'm not going to think about why.", ""],
-	"pog": ["A pog", "Do you know what this was WORTH, in 1995? Nothing. But we didn't KNOW.", ""],
+	"pog": ["A pog", "Do you know what this was WORTH, in 1995? Nothing. But we didn't know.", ""],
 	"tie": ["Clip-on tie", "Dad wore these. He said a real one's just a leash with ambition.", ""],
 	"candle": ["Birthday candle", "Half burnt. It smells like a wish.", ""],
 	"balloon": ["Balloon, popped", "There are a LOT of these about lately.", ""],
-	"glitter": ["Glitter", "I touched it once. I'll have it for the rest of my LIFE.", ""],
+	"glitter": ["Glitter", "I touched it once. I'll have it for the rest of my life.", ""],
 	"horoscope": ["Torn out horoscope", "\"You'll be going on a long trip. Pack a jacket.\"", ""],
 	"earplug": ["One earplug", "Used. Underneath, somebody's written \"NORB\", and a date.", ""],
 	"flyer": ["Lost cat flyer", "\"LOST: CAT. ROUND.\" That's Commander Biscuits. He isn't lost. He's UNDERCOVER.", ""],
@@ -57,9 +57,9 @@ const FINDS := {
 	"compass": ["Broken compass", "It only points at the bowling alley.", ""],
 	"tooth": ["Very large tooth", "Cow. Or a cow's BIG BROTHER.", ""],
 	"feather": ["A feather", "It's got a serial number.", ""],
-	"instructions": ["Page 4 of 9", "\"...and that's how you put the sky back.\" What was on page THREE?", ""],
-	"doll": ["Action figure of me", "It's a guy in a hat. It's from 1974. That's before I had the HAT.", ""],
-	"goowrench": ["Wrench, three handed", "You'd need a friend. Or a different BODY.", ""],
+	"instructions": ["Page 4 of 9", "\"...and that's how you put the sky back.\" What was on page three?", ""],
+	"doll": ["Action figure of me", "It's a guy in a hat. It's from 1974. That's before I had the hat.", ""],
+	"goowrench": ["Wrench, three handed", "You'd need a friend. Or a different body.", ""],
 	"zcoupon": ["Vleem coupon", "\"BUY ONE HUMAN, GET ONE JACKET.\"", ""],
 	"eyedrops": ["Eye drops, stalk size", "There's a straw in the box.", ""],
 	"zbadge": ["Employee of the Eon", "It's Plorb. He's crying in the photo. Happy crying. I think.", ""],
@@ -81,7 +81,7 @@ const FINDS := {
 	"spike": ["Receipt spike", "Wanda calls it filing. I call it a warning to the other receipts.", "shiny"],
 	"voidstamp": ["Rubber stamp", "It says VOID. I've got the whole night free.", ""],
 	"mildsauce": ["Mild sauce", "So mild I apologized to it.", "food"],
-	"creamer": ["Coffee creamer", "Best before yesterday. How'd they know I'd be here TODAY?", "food"],
+	"creamer": ["Coffee creamer", "Best before yesterday. How'd they know I'd be here today?", "food"],
 	"trickcandle": ["Trick candle", "We buried it lit.", ""],
 	"lunchbag": ["Lunch bag", "My name's on both sides. Mom knows I approach from the rear.", "food"],
 	"felt": ["Felt samples", "Midnight, and Deeper Midnight. I can tell. Give me a minute.", ""],
@@ -91,15 +91,15 @@ const FINDS := {
 	"gatekey": ["Gate key", "Gus keeps it under a rock marked NO KEY.", "shiny"],
 	"doorchain": ["Door chain", "It lets in exactly one eye and a sales pitch.", "shiny"],
 	"housekey": ["House key", "It was under the fake rock. The fake rock was in the safe.", "shiny"],
-	"libcard": ["Library card", "The photo's from before the hat. Good luck proving ANYTHING.", ""],
+	"libcard": ["Library card", "The photo's from before the hat. Good luck proving anything.", ""],
 	"townmap": ["Map of this town", "\"YOU ARE HERE.\" I moved. It still says it.", ""],
 	"dogflyer": ["Lost dog flyer", "Answers to \"Buddy\". So do I, if a guy sounds mad enough.", ""],
 	"transfer": ["Bus transfer", "Good for one hour. The next bus is in seventy minutes.", ""],
-	"phonebook": ["Page from a phone book", "Somebody's circled PLUNKETT. In my pencil. ...Oh.", ""],
+	"phonebook": ["Page from a phone book", "Somebody's circled Plunkett. In my pencil. ...Oh.", ""],
 	"onecamera": ["Disposable camera", "Twenty seven chances. Twenty six, if you want to know if it works.", ""],
 	"taxes": ["Floppy disk", "I labeled it TAXES, so nobody'd open it. Please don't let it be taxes.", ""],
-	"modem": ["Modem manual", "Page one says to go online for help. I'll wait HERE.", ""],
-	"padlock": ["Padlock", "Still locked. They took the SHED.", "shiny"],
+	"modem": ["Modem manual", "Page one says to go online for help. I'll wait here.", ""],
+	"padlock": ["Padlock", "Still locked. They took the shed.", "shiny"],
 	"comb": ["Beard comb", "It's got 31 teeth. It had 32 before the beard.", ""],
 	"ketchup": ["19 ketchup packets", "I've got a system. One a month. I'm good till the summer after next.", "food"],
 	"magnet": ["Fridge magnet", "I've had it on the fridge, the boiler, and one of Brad's fillings. It held.", "shiny"],
@@ -172,22 +172,22 @@ const CALLED := {"fridge": "Fridge", "stove": "Oven", "sink": "Under the sink", 
 ## Hats to find: [id, name, words, where it is]
 const OWN_HATS := [
 	["dayfedora", "The Day Fedora", "Cream. For weddings, boats, and lying.", "pudding:momdresser"],
-	["camofedora", "The Camo Fedora", "I put it down once. It took me a WEEK.", "farm:"],
-	["denimfedora", "The Denim Fedora", "It's got a pocket. On the HAT.", "east:"],
+	["camofedora", "The Camo Fedora", "I put it down once. It took me a week.", "farm:"],
+	["denimfedora", "The Denim Fedora", "It's got a pocket. On the hat.", "east:"],
 	["doublefedora", "The Double Fedora", "A fedora, with a fedora on. For when one brim's not ENOUGH brim.", "mall:"],
 	["leopardfedora", "The Leopard Fedora", "Somebody's aunt is missing this.", "hill:"],
-	["hivisfedora", "The Safety Fedora", "You can see it from space. I ASKED.", "under:"],
+	["hivisfedora", "The Safety Fedora", "You can see it from space. I asked.", "under:"],
 	["tenderfedora", "The Breaded Fedora", "Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons.", "lake:"],
 	["pizzafedora", "The Corrugated Fedora", "Handmade, from one extra large pepperoni. It's still a bit warm.", "basement:"],
-	["mothership", "The Mothership", "The lights go around. Mine is the only head with a landing PAD.", "ship:"],
+	["mothership", "The Mothership", "The lights go around. Mine is the only head with a landing pad.", "ship:"],
 	["woolfedora", "The Knitted Fedora", "Mom made it. She says it's a hat, hon, not a \"statement\".", "pudding:"],
 	["goofedora", "The Goo Fedora", "It's alive. It LIKES me.", "home:"],
 	["moonfedora", "The Crater Fedora", "One small brim for man.", "moon:"],
-	["beigefedora", "The Beige Fedora", "I forget I'm wearing it. So does everyone. That's how it WORKS.", "bunker:"],
+	["beigefedora", "The Beige Fedora", "I forget I'm wearing it. So does everyone. That's how it works.", "bunker:"],
 	["cone", "Traffic cone", "People drive around me now. It's a kind of respect.", "east:"],
 	["colander", "Colander", "It lets the bad thoughts drain.", "con:"],
-	["lampshade", "Lampshade", "I'm the life of the party. There's no party. I'm just the LIFE.", "zib:"],
-	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got STYLE.", "fair:"],
+	["lampshade", "Lampshade", "I'm the life of the party. There's no party. I'm just the life.", "zib:"],
+	["flossfedora", "The Candy Floss Fedora", "It's pink. It's sticky. I've got a wasp, and I've got style.", "fair:"],
 	["operator", "The Operator", "It's got a headset. For taking calls. And for looking like I've got SOMEBODY to call.", "won"],
 	["partyfedora", "The Fifth Birthday Fedora", "It's pointy. It's got a pompom. I'm thirty four, and I've EARNED this.", "won"],
 	["gradfedora", "The Graduate", "It's a trilby with a mortarboard on. It's the most qualified hat I own.", "won"],
@@ -195,16 +195,16 @@ const OWN_HATS := [
 	["rainfedora", "The Forecaster", "It's yellow. It's waterproof. It's the only hat I own that WANTS to go outside.", "won"],
 	["duckfedora", "The Procedure", "There's a rubber duck on it. The duck's part of the procedure. Nobody will say which part.", "won"],
 	["wigfedora", "The Barrister", "It's a fedora with a WIG in it. It's a hat that's got its own hair. It's further ahead than I am.", "won"],
-	["cornfedora", "The Buckeye", "There's corn on it. It's from Ohioland. In real Ohio, that's just called a HAT.", "won"],
-	["loopfedora", "The Tuesday", "It's got a clock on it. It always says nine. Twice a day, it's a WARNING.", "won"],
+	["cornfedora", "The Buckeye", "There's corn on it. It's from Ohioland. In real Ohio, that's just called a hat.", "won"],
+	["loopfedora", "The Tuesday", "It's got a clock on it. It always says nine. Twice a day, it's a warning.", "won"],
 	["ladyfedora", "The Princess", "It's a copy of the First Fedora. It's a ladies' hat. They're ALL ladies' hats.", "won"],
-	["rollfedora", "The Basement Master's Fedora", "Purple. It's plus two to EVERYTHING. I decided.", "won"],
-	["beanfedora", "The Morning Fedora", "Brown. Warm. It smells like being on TIME.", "won"],
+	["rollfedora", "The Basement Master's Fedora", "Purple. It's plus two to everything. I decided.", "won"],
+	["beanfedora", "The Morning Fedora", "Brown. Warm. It smells like being on time.", "won"],
 	["wingfedora", "The Frequent Fedora", "It's got wings on. I've been up three feet, and I've been DOWN again.", "won"],
 	["cubefedora", "The First Fedora", "It's all corners. It doesn't fit any known head. It was made for a BETTER one.", "won"],
 	["noirfedora", "The Private Fedora", "It's the same hat, but it's seen things. Mostly it's seen ME.", "won"],
-	["thimble", "The Fountain", "It's a thimble. They took it off the town square and gave it to me. It fits my THUMB. I wear it on my head. I've earned that.", "won"],
-	["goldfedora", "The Golden Fedora", "It isn't gold. It's batter. It's got a best before date. It's the best before date of my LIFE.", "won"],
+	["thimble", "The Fountain", "It's a thimble. They took it off the town square and gave it to me. It fits my thumb. I wear it on my head. I've earned that.", "won"],
+	["goldfedora", "The Golden Fedora", "It isn't gold. It's batter. It's got a best before date. It's the best before date of my life.", "won"],
 	["goosefedora", "The Aide's Fedora", "White felt. Blue band. One real feather. He gave it to me himself. He was biting me at the time.", "won"],
 	["stratoliner", "The Stratoliner", "1958. One owner. Two heads, now. It smells like cedar, and other people's Christmases.", "won"],
 	["spotter", "The Spotter's Cap", "It's got binoculars on it. For looking at OTHER hats.", "won"],
@@ -212,7 +212,7 @@ const OWN_HATS := [
 	["hat54", "The Careful Hat", "\"One careful head.\" There's a note in the band. \"Good luck. It's yours now.\"", "won"],
 	["pillow", "The Pillow Hat", "First prize for not buying a mattress. It's a small mattress.", "won"],
 	["asbestos", "The Flameproof Fedora", "For the comments. It's rated up to three hundred replies.", "won"],
-	["petder", "His Own Small Hat", "He sent it from Florida. He's doing well. He's very GOLDEN.", "won"],
+	["petder", "His Own Small Hat", "He sent it from Florida. He's doing well. He's very golden.", "won"],
 	["clausfedora", "The Claus", "It was in the chimney. It's warm. It's ALWAYS warm.", "won"],
 	["stargazer", "The Astronomer", "It's got the whole sky on. Dale's near the back.", "won"],
 	["nightcap", "The Nightcap", "It's for sleeping in. I've gone to the STORE in it.", "won"],
@@ -278,19 +278,19 @@ static func pool(p: Place, id: String) -> Array:
 const LIKELY := {"kitchen": 0.25, "clothes": 0.3, "paper": 0.2, "garage": 0.35, "trash": 0.35, "couch": 0.35, "junk": 0.4, "shop": 0.25, "alien": 0.3, "moon": 0.35, "bureau": 0.25, "woods": 0.35, "below": 0.35}
 ## What he says when there's nothing.
 const NOTHING := {
-	"kitchen": ["Nothing. Just kitchen things, being USED.", "It's all plates. Not one SECRET plate.", "Oven mitts. A left and a left. Somebody's got a SYSTEM.", "It's a whisk, and nothing to whisk. I know the feeling.", "Four measuring cups. They all agree with each other. That's REHEARSED.", "There's a drawer liner. Under it, there's more drawer.", "Clean. All the way to the back. Mom would like these people."],
-	"clothes": ["It's just clothes. They're FOLDED. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells like lavender. Somebody's hiding something, or somebody's TIDY.", "Sweaters. They're in order. Light to dark. It's like a sunset that BUTTONS.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're WAITING.", "It's all beige. That's either no secrets or ONE secret."],
-	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing.", "A warranty. For a toaster. They kept the ENVELOPE.", "Blank paper. Or very, very faint writing. ...No. Blank.", "It's a folder marked \"MISC\". There's a smaller folder in it, marked \"MISC\".", "Rubber stamps. \"PAID.\" \"PAID.\" \"PAID.\" Good for them.", "Somebody's kept every receipt since they moved in. None of them's for anything GOOD."],
-	"garage": ["Just tools. And they're all where they GO.", "Sawdust. Ordinary sawdust.", "Nails, by size. In baby food jars. This is the most honest man in town.", "An extension cord. Wound up PROPERLY. I closed it again, out of respect.", "There's an outline where a wrench goes. The wrench is in it. Nothing to see here.", "Half a can of white paint. I looked under it. It's a ring of white paint.", "Twine. A lot of twine. Not enough to be suspicious. I checked with my HANDS."],
-	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY.", "It's been rinsed. They rinse their TRASH here.", "Newspaper. Yesterday's. The crossword's done, in pen. Show-off.", "A pizza box, folded flat. No clues. No pizza either.", "It's a new bag. Somebody got here before the evidence did.", "Junk mail. They didn't even open it. That's how you MISS things."],
+	"kitchen": ["Nothing. Just kitchen things, being used.", "It's all plates. Not one SECRET plate.", "Oven mitts. A left and a left. Somebody's got a system.", "It's a whisk, and nothing to whisk. I know the feeling.", "Four measuring cups. They all agree with each other. That's rehearsed.", "There's a drawer liner. Under it, there's more drawer.", "Clean. All the way to the back. Mom would like these people."],
+	"clothes": ["It's just clothes. They're folded. Who does that?", "Nothing in the pockets. I checked them twice.", "It smells like lavender. Somebody's hiding something, or somebody's tidy.", "Sweaters. They're in order. Light to dark. It's like a sunset that buttons.", "Everything in here has been ironed. Even the sleeves of the scarf.", "Hangers. All facing the same way. Like they're waiting.", "It's all beige. That's either no secrets or ONE secret."],
+	"paper": ["It's bills. It's only bills. Poor guy.", "Nothing. It's in alphabetical order, and it's STILL nothing.", "A warranty. For a toaster. They kept the envelope.", "Blank paper. Or very, very faint writing. ...No. Blank.", "It's a folder marked \"MISC\". There's a smaller folder in it, marked \"MISC\".", "Rubber stamps. \"PAID.\" \"PAID.\" \"PAID.\" Good for them.", "Somebody's kept every receipt since they moved in. None of them's for anything good."],
+	"garage": ["Just tools. And they're all where they go.", "Sawdust. Ordinary sawdust.", "Nails, by size. In baby food jars. This is the most honest man in town.", "An extension cord. Wound up properly. I closed it again, out of respect.", "There's an outline where a wrench goes. The wrench is in it. Nothing to see here.", "Half a can of white paint. I looked under it. It's a ring of white paint.", "Twine. A lot of twine. Not enough to be suspicious. I checked with my hands."],
+	"trash": ["It's just trash. I've got STANDARDS.", "Somebody's already been through this. PROFESSIONALLY.", "It's been rinsed. They rinse their trash here.", "Newspaper. Yesterday's. The crossword's done, in pen. Show-off.", "A pizza box, folded flat. No clues. No pizza either.", "It's a new bag. Somebody got here before the evidence did.", "Junk mail. They didn't even open it. That's how you MISS things."],
 	"couch": ["Crumbs. I'll leave them for the next guy.", "Nothing down there but springs.", "A cushion, and under it, the other side of the cushion.", "It's warm. I don't have any other findings.", "Somebody's vacuumed under here. Who VACUUMS under here?", "A zipper. It goes to more cushion.", "My hand went in up to the elbow. My hand came back. That's all I've got."],
-	"junk": ["It's packing paper. All the way DOWN.", "Empty. Somebody's keeping a box of NOTHING.", "It's a box for a lamp. There's no lamp. There's a drawing of a lamp.", "Bubble wrap. Every one's been popped. There's nothing left for ANYBODY.", "It says \"FRAGILE\". It's air. It was very well protected.", "There's a smaller box inside. I got my hopes up. It's boxes from here on.", "Cables. They don't go to anything. I've got the same box at home."],
-	"shop": ["It's all for sale. I'm not a THIEF.", "Just stock. In rows.", "There's a price on it. There's a price on ALL of it.", "It's the back of the shelf. The front was better.", "Eight of the same thing. The eighth one's facing the wall. I turned it around.", "Somebody's dusted. That's a store with nothing to hide, or a good DUSTER.", "The one behind it is the same as the one in front. I went four deep."],
-	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean.", "It closed by itself. It was very polite about it.", "There's a hum in here. It stopped when I leaned in. It's SHY.", "It's a drawer inside a drawer inside a drawer. The last one's too small for my hand.", "It lit up. It looked at me. It went off again. I've had dates like that.", "There's a label. It's just a shape. It's a very STERN shape."],
+	"junk": ["It's packing paper. All the way down.", "Empty. Somebody's keeping a box of nothing.", "It's a box for a lamp. There's no lamp. There's a drawing of a lamp.", "Bubble wrap. Every one's been popped. There's nothing left for anybody.", "It says \"FRAGILE\". It's air. It was very well protected.", "There's a smaller box inside. I got my hopes up. It's boxes from here on.", "Cables. They don't go to anything. I've got the same box at home."],
+	"shop": ["It's all for sale. I'm not a thief.", "Just stock. In rows.", "There's a price on it. There's a price on ALL of it.", "It's the back of the shelf. The front was better.", "Eight of the same thing. The eighth one's facing the wall. I turned it around.", "Somebody's dusted. That's a store with nothing to hide, or a good duster.", "The one behind it is the same as the one in front. I went four deep."],
+	"alien": ["Nothing. Or it's something, and I can't SEE it.", "Empty. Very clean. Suspiciously clean.", "It closed by itself. It was very polite about it.", "There's a hum in here. It stopped when I leaned in. It's shy.", "It's a drawer inside a drawer inside a drawer. The last one's too small for my hand.", "It lit up. It looked at me. It went off again. I've had dates like that.", "There's a label. It's just a shape. It's a very STERN shape."],
 	"moon": ["Nothing. It's the Moon. It's MOSTLY nothing.", "Just more Moon.", "Dust. It's got one footprint in it. It's mine. Just now.", "It's a checklist. Everything's checked. They were very thorough about leaving.", "I opened it and nothing fell out. Nothing falls much, up here.", "A flag, folded. I folded it again. Tighter.", "It's cold, and it's empty, and it's got a great view. I've stayed in worse."],
 	"bureau": ["It's empty. There's a form in it that says it's empty.", "Nothing. They're very good at nothing.", "There's a sheet that says who opened it last. It's blank. That's a LIE, as of now.", "Paper clips. They're chained together. Then they're chained to the drawer.", "It's a tab that says \"P\". There's nothing behind it. I tried \"N\" too.", "A ruler. It's got the numbers blacked out.", "Two identical ties. Neither one of them would talk."],
-	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a PLAN.", "It's damp, and it smells like pencils. That's just wood. That's what wood smells like.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the WOODS. I'd like to meet them."],
-	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961.", "A light bulb. It doesn't work. I put it back. It's got enough problems.", "It's a drip. I waited for the next one. It was the same drip.", "There's a chalk mark. It says \"CHECKED\". Well, now it's been checked TWICE.", "Nothing. But it echoes, so it sounds like more.", "A spare fuse box, for the fuse box. There's no spare fuse."]}
+	"woods": ["Pine needles. I'm not falling for that.", "Nothing but a moth. He's got it nice in there.", "Acorns. In a row. Somebody small has got a plan.", "It's damp, and it smells like pencils. That's just wood. That's what wood smells like.", "A leaf. I held it up to the light. It's a leaf.", "There's a spider. We looked at each other. We both had other things to do.", "Somebody's swept it. In the woods. I'd like to meet them."],
+	"below": ["Dust. And a bit of dark.", "Nothing. Somebody got here before me. In about 1961.", "A light bulb. It doesn't work. I put it back. It's got enough problems.", "It's a drip. I waited for the next one. It was the same drip.", "There's a chalk mark. It says \"CHECKED\". Well, now it's been checked twice.", "Nothing. But it echoes, so it sounds like more.", "A spare fuse box, for the fuse box. There's no spare fuse."]}
 
 
 ## Something to eat, or to build with. There's one of each in town to find, and after that they're rarer than the rest.
@@ -526,7 +526,7 @@ class Pockets extends Mini:
 			filling = false
 			return
 		if page == 3:
-			said = "I pinned it on myself. There was a CEREMONY." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
+			said = "I pinned it on myself. There was a ceremony." if G.looked.has("medal_" + id) else "I've already picked the ribbon."
 			return
 		if page == 4:
 			if G.traits.is_empty():
@@ -540,14 +540,14 @@ class Pockets extends Mini:
 				Sound.play("item", -8.0)
 				return
 			if G.fizz > 0.98 and G.nerve > 0.98:
-				said = "I couldn't. I'm FULL. It can wait in there with the others."
+				said = "I couldn't. I'm full. It can wait in there with the others."
 				return
 			G.finds[id] = int(G.finds[id]) - 1
 			G.fizz = minf(1.0, G.fizz + 0.35 * Traits.food())
 			G.nerve = minf(1.0, G.nerve + 0.35 * Traits.food())
 			Traits.learn("snack", 3.0)
 			Sound.play("fizz")
-			said = Fresh.of(["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing UP.", "It needed salt. I found some. It was already ON there.", "I'd planned to save half. I saved the WRAPPER.", "That was meant for later. It's later NOW.", "I chewed it forty times. A man on the radio said to. He sounded thin."])
+			said = Fresh.of(["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing up.", "It needed salt. I found some. It was already ON there.", "I'd planned to save half. I saved the wrapper.", "That was meant for later. It's later now.", "I chewed it forty times. A man on the radio said to. He sounded thin."])
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
 		elif id in G.owned:
 			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id

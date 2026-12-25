@@ -5,26 +5,26 @@ extends RefCounted
 
 const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "Ansel", "hours": [10, 17, "\"OR SO.\""], "stands": [7.6, 2.0, 0],
 	"wall": "6a5a48", "trim": "2a5a4a", "floor": "7a5a3e", "paint": "a8b8a0", "paint_p": 8, "glow": "e8f0c8", "light": "fff0d0", "roof": "3a4a44",
-	"shut": "Shut. I can hear them all ticking in there. They're not together. They're ARGUING.", "poor": "That's $%d short. I can wait. I'm famous for it.",
-	"quiet": "They're all wound. Now we wait. That's most of the job.", "wants": "It's seven feet tall, and it's WRONG. Once every hour. On PURPOSE. I've got to have it.",
+	"shut": "Shut. I can hear them all ticking in there. They're not together. They're arguing.", "poor": "That's $%d short. I can wait. I'm famous for it.",
+	"quiet": "They're all wound. Now we wait. That's most of the job.", "wants": "It's seven feet tall, and it's wrong. Once every hour. On purpose. I've got to have it.",
 	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_granddad": "Ask it the time"}}
 const NAMES := {"Ansel": "a8d8b0"}
 const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
-const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something DIFFERENT."], "c": "a8d8b0"}}
-const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. He'd have had me with TWO.", "Ask Ansel why he was late until he runs out of reasons."]}
-const FACTS := ["If you're one minute slow, you're right once every two YEARS. Broken clocks do better. Think about who you TRUST.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's DOING.",
-	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a LOAF."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
+const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something different."], "c": "a8d8b0"}}
+const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. He'd have had me with two.", "Ask Ansel why he was late until he runs out of reasons."]}
+const FACTS := ["If you're one minute slow, you're right once every two years. Broken clocks do better. Think about who you trust.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's doing.",
+	"Railroads made up time zones. Before that it was whatever time you SAID it was.", ["@Ansel", "He's fixed every clock in town. He doesn't wear a watch. He says it'd be like a baker wearing a loaf."], ["@Ansel", "He was born two weeks late. He says he's been trying to make it up ever since."]]
 const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "...I need a chair. Is that one right?"]]
 const TALK := [
 	[["Norb", "Do you ever get one fixed, and it breaks again?"], ["Ansel", "A clock doesn't break. It gets tired of being looked at."]],
-	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
+	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city hall."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
 	[["Norb", "Daylight saving. Where does the hour go?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]
 const LATE := ["I left early. I got so far ahead of myself that I had to wait for me.", "The clock by my bed said six. It's said six since April. I like it.", "I stopped for a turtle. He was crossing. We went at his pace.", "I was on time. Then I came back for my hat.", "There was a very good cloud.",
 	"I met a man who asked me the time. I said, \"How long have you got?\" He had an hour.", "I got here at ten. I couldn't find the key. It was in the door. I'd been in for an hour.", "My wife said, \"You'll be late.\" I didn't like to make a liar of her.", "I wound the rooster. He's not one of mine. He's a real rooster. It took a while.",
 	"I came the pretty way. There isn't one. I had to look.", "I dreamed I was here already. I'd done half the day.", "I'm not late. I've been thinking about it, and I'm just very early for tomorrow."]
-const LATE_NORB := ["That's... that ADDS UP.", "I've got one like that.", "You did the right thing.", "I'd have gone back for the hat TWICE.", "What kind of cloud? ...No. You're right. You had to be THERE."]
+const LATE_NORB := ["That's... that ADDS UP.", "I've got one like that.", "You did the right thing.", "I'd have gone back for the hat twice.", "What kind of cloud? ...No. You're right. You had to be there."]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -33,7 +33,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "2a5a4a", "till": 1, "wood": 1})
 	p.put("sh_card", x + 7.6, z + 0.12, 0, {}, Shops.u("sh_card", "\"BACK IN 5 MINUTES\"", "", 3.4).merged({"free": true}))
 	p.put("sh_bench", x + 3.6, z + 4.6, 0, {}, Shops.u("sh_bench", "The bench"))
-	p.put("sh_cuckoo", x + 0.12, z + 6.4, 90, {}, Shops.u("sh_cuckoo", "A cuckoo clock", "I waited for the cuckoo. He looked out. He went back IN. He's seen something.", 2.0).merged({"free": true}))
+	p.put("sh_cuckoo", x + 0.12, z + 6.4, 90, {}, Shops.u("sh_cuckoo", "A cuckoo clock", "I waited for the cuckoo. He looked out. He went back in. He's seen something.", 2.0).merged({"free": true}))
 
 
 static func job() -> ShJob: return Hands.new()
@@ -42,9 +42,9 @@ static func job() -> ShJob: return Hands.new()
 static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
-		"sh_bench": await Shops.work(s, "ck", Hands.new(), ["Well, they're all going. They're not going to the same PLACE.", "That's close. Close is all time ever is.", "All on the dot! I've never seen that. I don't think I LIKE it."])
+		"sh_bench": await Shops.work(s, "ck", Hands.new(), ["Well, they're all going. They're not going to the same place.", "That's close. Close is all time ever is.", "All on the dot! I've never seen that. I don't think I LIKE it."])
 		"sh_tall": await Shops.buy(s, "granddad")
-		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. They've all agreed. I wasn't CONSULTED." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody KNOWS." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
+		"sh_wall": g.bark(Fresh.of(["Twelve of them say it's %s. They've all agreed. I wasn't consulted." % Shops.clock(float(1 + int(G.hour + 4.0) % 11)), "There's one going backwards. It's not wrong. It's going to MEET us.", "I've averaged them. It's %s. It's right! It's right, and nobody knows." % Shops.clock(floorf(clampf(G.hour, 1.0, 23.0))), "They all ticked at once. Just the one time. They've noticed me."]))
 		"sh_card":
 			if not g.place.folk.has("Ansel"):
 				g.bark("\"BACK IN 5 MINUTES.\" He's not in. I'll give him SIX.")
@@ -53,7 +53,7 @@ static func uses(s: Story, id: String) -> bool:
 			await g.talk([["Norb", Fresh.of(["You were late this morning.", "The sign says five minutes. It's been up since I got here.", "Where WERE you?", "I've been here since nine. I've been ON TIME, with nobody to see it."])], ["Ansel", LATE[n % LATE.size()]], ["Norb", LATE_NORB[n % LATE_NORB.size()]]] + ([["Ansel", "That's all of them, son. I'll have to be late again tomorrow."]] if n == LATE.size() - 1 else []))
 			Shops.add("ck_late")
 			G.save()
-		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past WHAT. That's all you'll get out of it.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
+		"lr_granddad": g.bark(Fresh.of(["It struck thirteen. I said, \"THANK you.\"", "It says it's ten past. It won't say ten past what. That's all you'll get out of it.", "Mother came down. She said, \"Was that thirteen?\" I said, \"You COUNTED.\""]))
 		_: return false
 	return true
 
@@ -74,8 +74,8 @@ class Hands extends ShJob:
 	## [what they say, minutes past twelve]. The first ones say it nearly straight.
 	const SAYS := [
 		["A woman in a hurry", "Quarter to three. That's when the school lets out.", 165], ["A baker", "Ten past four. In the morning. It doesn't matter to the clock.", 250], ["A man with a whistle", "Six thirty. The whistle's for something else.", 390], ["Somebody's landlord", "Twenty to nine. That's when I start knocking.", 520], ["A polite boy", "Five past one, please. I'd like lunch to be over.", 65],
-		["A man in a tie", "I've got a meeting at two. Set it for ten minutes before, so I'm early.", 110], ["The same man", "I've got a meeting at four. Set it for ten minutes after, so it's over.", 250], ["A woman with a cake", "It goes in at five. It takes forty minutes. Set it for when it comes OUT.", 340], ["A tired father", "She has to be asleep by eight. It takes her an hour and a half. When do I START?", 390], ["A bus driver", "I leave at seven. I'm always a quarter of an hour late. When do I really leave?", 435],
-		["A man up to his elbows in paint", "The two hands point the same way. It's just past one.", 65], ["A very old lady", "The little one's straight down. The big one's straight up. That's when I have my sherry.", 360], ["A girl with a kite", "Noon. But an hour and ten minutes AFTER that.", 70], ["A retired sailor", "Four hours before midnight. Give or take. Don't take.", 480], ["A piano teacher", "Her lesson's at three, and it's half an hour. It FEELS like two hours. Set it for when it feels like it's over.", 300],
+		["A man in a tie", "I've got a meeting at two. Set it for ten minutes before, so I'm early.", 110], ["The same man", "I've got a meeting at four. Set it for ten minutes after, so it's over.", 250], ["A woman with a cake", "It goes in at five. It takes forty minutes. Set it for when it comes out.", 340], ["A tired father", "She has to be asleep by eight. It takes her an hour and a half. When do I start?", 390], ["A bus driver", "I leave at seven. I'm always a quarter of an hour late. When do I really leave?", 435],
+		["A man up to his elbows in paint", "The two hands point the same way. It's just past one.", 65], ["A very old lady", "The little one's straight down. The big one's straight up. That's when I have my sherry.", 360], ["A girl with a kite", "Noon. But an hour and ten minutes AFTER that.", 70], ["A retired sailor", "Four hours before midnight. Give or take. Don't take.", 480], ["A piano teacher", "Her lesson's at three, and it's half an hour. It feels like two hours. Set it for when it feels like it's over.", 300],
 		["A man who won't sit down", "My show's at nine. It's on for half an hour. I only like the last five minutes.", 565], ["A woman with twins", "One of them wakes up at five. The other one's twenty minutes later. When do I get up?", 300], ["A magician", "Think of ten. Take away one hour. Take away five minutes. Is THIS your time?", 535]]
 	var them: Array = []
 	var at := 0 # minutes past twelve

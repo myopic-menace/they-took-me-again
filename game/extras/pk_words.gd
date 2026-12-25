@@ -81,27 +81,27 @@ const TALKS := {
 		[["Norb", "I could catch you."], ["Woman On Skates", "That's how I met my husband!"], ["Norb", "He caught you?"], ["Woman On Skates", "No! I caught HIM!"]],
 		[["Woman On Skates", "I'm getting better! I turned LEFT yesterday!"], ["Norb", "On purpose?"], ["Woman On Skates", "Don't ruin it!"]]],
 	"Man In A Teacup": [
-		[["Man In A Teacup", "Ahoy. Could you throw me a line? I've been out here since lunch."], ["Norb", "You're four feet from the EDGE."], ["Man In A Teacup", "Is that all? It feels like more."]],
+		[["Man In A Teacup", "Ahoy. Could you throw me a line? I've been out here since lunch."], ["Norb", "You're four feet from the edge."], ["Man In A Teacup", "Is that all? It feels like more."]],
 		[["Norb", "It's KNEE deep."], ["Man In A Teacup", "I've only got the one pair of knees."]],
-		[["Norb", "Where are the OARS?"], ["Man In A Teacup", "You're supposed to get a spoon. They were out of spoons."], ["Norb", "And you went ANYWAY."], ["Man In A Teacup", "I'd paid."]],
+		[["Norb", "Where are the oars?"], ["Man In A Teacup", "You're supposed to get a spoon. They were out of spoons."], ["Norb", "And you went ANYWAY."], ["Man In A Teacup", "I'd paid."]],
 		[["Man In A Teacup", "I've been thinking, out here. About my life."], ["Norb", "And?"], ["Man In A Teacup", "I should've gone before I got in."]],
 		[["Man In A Teacup", "If I don't make it back, tell my wife. She's on that bench. She's waving."]]],
 	"Tuba Player": [
 		[["Tuba Player", "We're the Custard Three."], ["Norb", "There's more of you some nights."], ["Tuba Player", "It's a waltz. It's named after the beat."]],
 		[["Norb", "Do you know anything faster?"], ["Tuba Player", "We know this one. We know it faster."]],
-		[["Norb", "Which one's the tune?"], ["Tuba Player", "I'm the oom. He's the pah. We share the other pah."], ["Norb", "That's the best thing anybody's ever told me about TEAMWORK."]],
+		[["Norb", "Which one's the tune?"], ["Tuba Player", "I'm the oom. He's the pah. We share the other pah."], ["Norb", "That's the best thing anybody's ever told me about teamwork."]],
 		[["Tuba Player", "It's good to have somebody listening."], ["Norb", "I'm not LISTENING. I'm monitoring."], ["Tuba Player", "You're tapping your foot, hon."]]],
 	"Man With A Triangle": [
-		[["Norb", "How long did it take you to learn that?"], ["Man With A Triangle", "Nineteen years."], ["Norb", "It's got ONE note."], ["Man With A Triangle", "It's got one note NOW."]],
-		[["Man With A Triangle", "It's not the ding. It's all the times you don't."], ["Norb", "...I've got to write that DOWN."]],
-		[["Norb", "Three sides. Three players. THREE beats."], ["Man With A Triangle", "Huh."], ["Norb", "I'm only saying what everybody's THINKING."], ["Man With A Triangle", "I've got a gap at one corner."], ["Norb", "That's how they get IN."]],
+		[["Norb", "How long did it take you to learn that?"], ["Man With A Triangle", "Nineteen years."], ["Norb", "It's got ONE note."], ["Man With A Triangle", "It's got one note now."]],
+		[["Man With A Triangle", "It's not the ding. It's all the times you don't."], ["Norb", "...I've got to write that down."]],
+		[["Norb", "Three sides. Three players. THREE beats."], ["Man With A Triangle", "Huh."], ["Norb", "I'm only saying what everybody's thinking."], ["Man With A Triangle", "I've got a gap at one corner."], ["Norb", "That's how they get in."]],
 		[["Man With A Triangle", "Shh. I'm on in nine bars."]]],
 	"The Fourth One": [
 		[["Norb", "What do YOU play?"], ["The Fourth One", "I'm the manager."], ["Norb", "What do you manage?"], ["The Fourth One", "Just about."]],
 		[["The Fourth One", "I'm the reason we're called the Three."], ["Norb", "How?"], ["The Fourth One", "I did the sign."]],
 		[["The Fourth One", "Requests are a dollar."], ["Norb", "What if I just want quiet?"], ["The Fourth One", "That's two."]]],
 	"Lady With A Full Cup": [
-		[["Lady With A Full Cup", "Don't make me laugh, dear. It's full."], ["Norb", "I wasn't going to be FUNNY."], ["Lady With A Full Cup", "You weren't going to mean to."]],
+		[["Lady With A Full Cup", "Don't make me laugh, dear. It's full."], ["Norb", "I wasn't going to be funny."], ["Lady With A Full Cup", "You weren't going to mean to."]],
 		[["Norb", "How long have you been carrying that?"], ["Lady With A Full Cup", "Since 1988."], ["Norb", "It'll be COLD."], ["Lady With A Full Cup", "I'm not drinking it. I'm winning."]],
 		[["Norb", "Winning what?"], ["Lady With A Full Cup", "There were nine of us at the start, dear."], ["Norb", "What HAPPENED to them?"], ["Lady With A Full Cup", "Stairs, mostly."]],
 		[["Norb", "What do you get, if you win?"], ["Lady With A Full Cup", "I get to put it down."]],
@@ -109,11 +109,11 @@ const TALKS := {
 	"Man In A Long Coat": [
 		[["Man In A Long Coat", "Psst. You look like a man who takes it black."], ["Norb", "Takes what black?"], ["Man In A Long Coat", "Keep your voice down. This is a TEA park."]],
 		[["Man In A Long Coat", "I've got decaf. I've got the other stuff."], ["Norb", "SHOW me."], ["Man In A Long Coat", "Not here. There's doilies."]],
-		[["Norb", "What if they catch you?"], ["Man In A Long Coat", "They'd make me sit down. With a plate on my knee. For HOURS."]]],
+		[["Norb", "What if they catch you?"], ["Man In A Long Coat", "They'd make me sit down. With a plate on my knee. For hours."]]],
 	"Saucer Counter": [
 		[["Saucer Counter", "Nine. That's all of them in."], ["Norb", "You count them?"], ["Saucer Counter", "Every night. Some nights there's ten."], ["Norb", "Where does the TENTH one come from?"], ["Saucer Counter", "We don't ask. We dry it."]],
 		[["Norb", "What do you do, if you SEE one?"], ["Saucer Counter", "Wash it."], ["Norb", "...With WHAT?"], ["Saucer Counter", "Warm water. Never in the dishwasher."]],
-		[["Norb", "I've been looking for saucers for twenty YEARS."], ["Saucer Counter", "Where do you look?"], ["Norb", "UP."], ["Saucer Counter", "Oh, no. You want to look in the sink."]],
+		[["Norb", "I've been looking for saucers for twenty years."], ["Saucer Counter", "Where do you look?"], ["Norb", "UP."], ["Saucer Counter", "Oh, no. You want to look in the sink."]],
 		[["Norb", "Do you keep records?"], ["Saucer Counter", "Four filing cabinets. Date, size, and what was on it."], ["Norb", "What was on them?"], ["Saucer Counter", "Shortbread."], ["Norb", "That's the first real DATA anybody's ever given me."]],
 		[["Saucer Counter", "All quiet. Two in the sink, one in the air."], ["Norb", "In the air?"], ["Saucer Counter", "My husband's juggling."]]],
 	"Woman With Three Leashes": [
@@ -123,24 +123,24 @@ const TALKS := {
 		[["Norb", "The little white one's been staring at me."], ["Woman With Three Leashes", "She does that. She's deciding."], ["Norb", "Deciding what?"], ["Woman With Three Leashes", "You'd know if she'd decided."]]],
 	"Man Walked By A Dog": [
 		[["Man Walked By A Dog", "He's not mine. I'm his."], ["Norb", "Who feeds who?"], ["Man Walked By A Dog", "It's more of a partnership."]],
-		[["Norb", "Why's he called Judge?"], ["Man Walked By A Dog", "Look at him."], ["Norb", "..."], ["Norb", "I've straightened my HAT."]],
+		[["Norb", "Why's he called Judge?"], ["Man Walked By A Dog", "Look at him."], ["Norb", "..."], ["Norb", "I've straightened my hat."]],
 		[["Man Walked By A Dog", "We come here so he can think."], ["Norb", "What does he think about?"], ["Man Walked By A Dog", "He's never said. It's not about us."]],
 		[["Man Walked By A Dog", "He let me choose the bench today. Big day."]]],
 	"Park Keeper": [
 		[["Park Keeper", "Evening. Or whatever it is."], ["Norb", "There's a CANOE in your tree."], ["Park Keeper", "There's a lot of things in my tree. Fifty years, I've never had the heart to pull one down."], ["Norb", "Why NOT?"], ["Park Keeper", "Somebody might come back for it."]],
 		[["Norb", "How did half a SOFA get up there?"], ["Park Keeper", "There was a wind. There was a sofa."], ["Norb", "Where's the other half?"], ["Park Keeper", "That's the kind of question that'd spoil it."]],
-		[["Park Keeper", "Some of it's still got a string on it. Runs right down the trunk and off through the grass."], ["Norb", "Where do they go?"], ["Park Keeper", "I don't pull. You never know who's on the other end of somebody's string."], ["Norb", "...I could just LOOK."]],
-		[["Park Keeper", "I count the ducks at noon. Six."], ["Norb", "Five of them are WOOD."], ["Park Keeper", "Keep your voice down. Lambert doesn't know."]],
+		[["Park Keeper", "Some of it's still got a string on it. Runs right down the trunk and off through the grass."], ["Norb", "Where do they go?"], ["Park Keeper", "I don't pull. You never know who's on the other end of somebody's string."], ["Norb", "...I could just look."]],
+		[["Park Keeper", "I count the ducks at noon. Six."], ["Norb", "Five of them are wood."], ["Park Keeper", "Keep your voice down. Lambert doesn't know."]],
 		[["Park Keeper", "Best tree in the county. It's never once let anybody down."]]],
 	"Man With His Arm Up": [
 		[["Norb", "What are you POINTING at?"], ["Man With His Arm Up", "I'm not pointing. I'm about to catch it."], ["Norb", "Catch what?"], ["Man With His Arm Up", "It's the yellow one. 1977. Great throw."]],
 		[["Norb", "Who threw it?"], ["Man With His Arm Up", "Homer."], ["Norb", "Where's Homer?"], ["Man With His Arm Up", "He's got grandchildren. He waves."]],
-		[["Norb", "You could just get a new one."], ["Man With His Arm Up", "And let go of a throw like THAT?"], ["Norb", "...No. You're right. I withdraw the question."]],
+		[["Norb", "You could just get a new one."], ["Man With His Arm Up", "And let go of a throw like that?"], ["Norb", "...No. You're right. I withdraw the question."]],
 		[["Man With His Arm Up", "It moved. It definitely moved. Any year now."]]],
 	"Woman With A Leash": [
 		[["Norb", "Is your dog in the tree?"], ["Woman With A Leash", "No, he's at home. It's the leash that's up there."], ["Norb", "You're HOLDING a leash."], ["Woman With A Leash", "This is the spare. I bring it so the other one can see it."]],
 		[["Woman With A Leash", "It was a birthday present."], ["Norb", "For the dog?"], ["Woman With A Leash", "From him."]],
-		[["Norb", "What kind of throw gets a leash up THERE?"], ["Woman With A Leash", "I was waving."]]],
+		[["Norb", "What kind of throw gets a leash up there?"], ["Woman With A Leash", "I was waving."]]],
 	"Kid In A Cape": [
 		[["Kid In A Cape", "I can fly."], ["Norb", "How high?"], ["Kid In A Cape", "About as high as jumping."], ["Norb", "...It's a good place to begin."]],
 		[["Kid In A Cape", "What's YOUR power?"], ["Norb", "I notice things."], ["Kid In A Cape", "What did you notice?"], ["Norb", "Your cape's a towel."], ["Kid In A Cape", "WOW."]],
@@ -148,17 +148,17 @@ const TALKS := {
 		[["Kid In A Cape", "The floor's lava on weekends."], ["Norb", "What is it the REST of the time?"], ["Kid In A Cape", "Hot."]]],
 	"Kid With A Clipboard": [
 		[["Kid With A Clipboard", "Name?"], ["Norb", "That's CLASSIFIED."], ["Kid With A Clipboard", "How do you spell it?"]],
-		[["Kid With A Clipboard", "There's a line for the swings."], ["Norb", "There's nobody HERE."], ["Kid With A Clipboard", "Then you're next. See how well it works?"]],
+		[["Kid With A Clipboard", "There's a line for the swings."], ["Norb", "There's nobody here."], ["Kid With A Clipboard", "Then you're next. See how well it works?"]],
 		[["Norb", "What are you writing down?"], ["Kid With A Clipboard", "Everything."], ["Norb", "...Do you want a job? It doesn't pay. There's a badge. You'd have to make it."], ["Kid With A Clipboard", "Send me something in writing."]],
 		[["Kid With A Clipboard", "The big duck's out of three stars. It's got four."], ["Norb", "That's NEVER been done."]]],
 	"Grandpa On A Bench": [
 		[["Grandpa On A Bench", "One of them's mine."], ["Norb", "Which ONE?"], ["Grandpa On A Bench", "I'll know when it's time to go. It'll be the one that's still here."]],
 		[["Grandpa On A Bench", "I built that rocket. 1969. Me and six other fellas, and a lot of pipe."], ["Norb", "Did it ever go anywhere?"], ["Grandpa On A Bench", "Every day after school."]],
-		[["Norb", "I used to hold the record on the swings."], ["Grandpa On A Bench", "For height?"], ["Norb", "For staying on them. Mom had to bring my DINNER."]],
+		[["Norb", "I used to hold the record on the swings."], ["Grandpa On A Bench", "For height?"], ["Norb", "For staying on them. Mom had to bring my dinner."]],
 		[["Grandpa On A Bench", "Sit down any time. There's always room, and I've got all the names wrong already."]]],
 	"Groundskeeper": [
-		[["Groundskeeper", "Quiet bunch, these."], ["Norb", "Do you ever hear anything? At NIGHT?"], ["Groundskeeper", "Owls. A man with a thermos. A compliment, now and then."]],
-		[["Groundskeeper", "There's five at the edges with nobody left to visit. The ivy gets there before I do."], ["Norb", "Nobody comes at ALL?"], ["Groundskeeper", "They don't complain."], ["Norb", "...Is it all right if I do some WEEDING?"]],
+		[["Groundskeeper", "Quiet bunch, these."], ["Norb", "Do you ever hear anything? At night?"], ["Groundskeeper", "Owls. A man with a thermos. A compliment, now and then."]],
+		[["Groundskeeper", "There's five at the edges with nobody left to visit. The ivy gets there before I do."], ["Norb", "Nobody comes at all?"], ["Groundskeeper", "They don't complain."], ["Norb", "...Is it all right if I do some weeding?"]],
 		[["Norb", "What's in the big one?"], ["Groundskeeper", "The Puddings. It's their own key, and it's on the inside."], ["Norb", "The INSIDE."], ["Groundskeeper", "They were a private sort of family."]],
 		[["Groundskeeper", "The angel's holding a cup of tea. It was meant to be a harp. The fella had never seen a harp."]],
 		[["Groundskeeper", "Take care, now. No hurry, though. That's the thing about here."]]],
@@ -170,10 +170,10 @@ const TALKS := {
 	"Man With Two Cups": [
 		[["Man With Two Cups", "Evening."], ["Norb", "Who's the other cup for?"], ["Man With Two Cups", "She likes to hold it. She never drank it, either."]],
 		[["Man With Two Cups", "We had our first date on this bench. It was in the park then. She made them move it."], ["Norb", "They can do that?"], ["Man With Two Cups", "You never met her."]],
-		[["Norb", "I'm up most nights. If you ever want..."], ["Norb", "...a second opinion. On ANYTHING."], ["Man With Two Cups", "That's kind, son. Scoot over. It's only cocoa."]],
+		[["Norb", "I'm up most nights. If you ever want..."], ["Norb", "...a second opinion. On anything."], ["Man With Two Cups", "That's kind, son. Scoot over. It's only cocoa."]],
 		[["Man With Two Cups", "Clear tonight. She'd know what they were all called."], ["Norb", "That one's a satellite."], ["Man With Two Cups", "Ha. She'd have said that, too."]]],
 	"Plot Seven": [
-		[["Plot Seven", "That's a fine zucchini I've got coming. Not a word to Plot Eight."], ["Norb", "They're standing right THERE."], ["Plot Seven", "We don't speak."], ["Plot Seven", "...Tell Plot Eight I don't speak."]],
+		[["Plot Seven", "That's a fine zucchini I've got coming. Not a word to Plot Eight."], ["Norb", "They're standing right there."], ["Plot Seven", "We don't speak."], ["Plot Seven", "...Tell Plot Eight I don't speak."]],
 		[["Norb", "What do you FEED it?"], ["Plot Seven", "Encouragement. And what's in this bucket. Don't look in the bucket."]],
 		[["Plot Seven", "Nine's nobody's. Been nobody's for years. Go ahead, there's seeds in the shed. It wants water, and then it wants leaving alone."], ["Norb", "I'm GOOD at being left alone."]],
 		[["Plot Seven", "Somebody's been singing to my zucchini at night. In a beautiful voice. I'd know that voice anywhere."], ["Norb", "Whose is it?"], ["Plot Seven", "We don't speak."]]],
@@ -184,22 +184,22 @@ const TALKS := {
 		[["Plot Eight", "Biggest thing I ever grew was that zucchini. Second biggest was a grudge. I'm not feeding it anymore."]]],
 	"Man With One Tomato": [
 		[["Man With One Tomato", "It's my first one."], ["Norb", "It's PERFECT."], ["Man With One Tomato", "I know. I can't eat it. I've named it."]],
-		[["Norb", "What's it called?"], ["Man With One Tomato", "Tom."], ["Norb", "...That's the best one there IS."]],
+		[["Norb", "What's it called?"], ["Man With One Tomato", "Tom."], ["Norb", "...That's the best one there is."]],
 		[["Man With One Tomato", "I added it up. With the shed, and the fence, and the hose, it cost me four hundred and twelve dollars."], ["Norb", "What would it be at the store?"], ["Man With One Tomato", "It wouldn't. That's not Tom."]],
 		[["Man With One Tomato", "We're going to the movies later."]]],
 	"Falls Painter": [
 		[["Falls Painter", "I've painted this waterfall every day for nineteen years."], ["Norb", "You must have HUNDREDS."], ["Falls Painter", "One. I'm nearly done."]],
 		[["Norb", "It keeps MOVING."], ["Falls Painter", "Nobody told me that until I'd bought the paint."]],
-		[["Norb", "You've made it bigger."], ["Falls Painter", "I've made it how it feels."], ["Norb", "It feels like four FEET."], ["Falls Painter", "Then stand closer."]],
+		[["Norb", "You've made it bigger."], ["Falls Painter", "I've made it how it feels."], ["Norb", "It feels like four feet."], ["Falls Painter", "Then stand closer."]],
 		[["Falls Painter", "At nine o'clock it stops, and I get to do the rocks."]]],
 	"Newlywed": [
-		[["Newlywed", "We wanted Niagara."], ["Other Newlywed", "We got as far as the gas."], ["Norb", "This one's got shorter LINES."]],
-		[["Newlywed", "Would you take our picture?"], ["Norb", "I'm a trained OBSERVER. Say \"evidence\"."], ["Newlywed", "Evidence!"], ["Norb", "It's perfect. There's a thumb in it. It's a very STEADY thumb."]],
+		[["Newlywed", "We wanted Niagara."], ["Other Newlywed", "We got as far as the gas."], ["Norb", "This one's got shorter lines."]],
+		[["Newlywed", "Would you take our picture?"], ["Norb", "I'm a trained observer. Say \"evidence\"."], ["Newlywed", "Evidence!"], ["Norb", "It's perfect. There's a thumb in it. It's a very STEADY thumb."]],
 		[["Newlywed", "Is it always this small?"], ["Norb", "It's the BIGGEST one we've got."], ["Newlywed", "...That's so romantic."]]],
 	"Other Newlywed": [
 		[["Other Newlywed", "Do people go over it in a barrel?"], ["Norb", "The barrel's TALLER."]],
 		[["Other Newlywed", "She cried when she saw it."], ["Norb", "Because it's beautiful?"], ["Other Newlywed", "She thought we'd parked in front of it."]],
-		[["Other Newlywed", "We're coming back every year."], ["Norb", "I'll tell them to leave it ON."]]],
+		[["Other Newlywed", "We're coming back every year."], ["Norb", "I'll tell them to leave it on."]]],
 }
 
 const PASSING := {
@@ -208,19 +208,19 @@ const PASSING := {
 	"Man In A Teacup": ["Ahoy!", "Is that land?", "She handles well, for a cup.", "Steady as she goes. Round, mostly."],
 	"Tuba Player": ["And a one, two, three. One, two, three.", "Oompah. That was a big one.", "It's not heavy. It's just all in one place."],
 	"The Fourth One": ["They're good, aren't they?", "That bit where they all stopped? That was me.", "I booked the grass. That was a month of phone calls."],
-	"Lady With A Full Cup": ["Milk goes in AFTER. Remember that, dear.", "Steady. STEADY.", "Don't bump me. I'm in the lead.", "Not a drop, dear. Not one drop.", "Is that a slope? Whose idea was a SLOPE?"],
+	"Lady With A Full Cup": ["Milk goes in after. Remember that, dear.", "Steady. STEADY.", "Don't bump me. I'm in the lead.", "Not a drop, dear. Not one drop.", "Is that a slope? Whose idea was a slope?"],
 	"Man In A Long Coat": ["Psst.", "Whatever you do, don't STIR hers.", "You didn't see me.", "The biscuits know.", "I'm a tree. Keep walking."],
 	"Saucer Counter": ["Fourteen sugars, for the old girl. Signed for.", "Seven. Eight. Where's nine?", "That's a chip. I'll have to start a new column.", "Nine cups went out. I've got ten back."],
-	"Woman With Three Leashes": ["Two! TWO! ...No, just the one of you.", "Drop it. Whose IS that?", "One of these is a jump rope.", "Left! LEFT! ...Fine. Right."],
+	"Woman With Three Leashes": ["Two! TWO! ...No, just the one of you.", "Drop it. Whose is that?", "One of these is a jump rope.", "Left! LEFT! ...Fine. Right."],
 	"Man Walked By A Dog": ["Coming, sir.", "He says hello. In his way.", "We're stopping, are we? We're stopping.", "He's got a meeting at the big tree."],
 	"Park Keeper": ["Watch the strings.", "Six. All present.", "Off the grass, please. Except that bit. It's lonely.", "One of them's tugging today."],
-	"Man With His Arm Up": ["Here it comes.", "I've GOT it.", "Any minute now. I can feel it.", "Don't stand there. That's where it LANDS."],
+	"Man With His Arm Up": ["Here it comes.", "I've GOT it.", "Any minute now. I can feel it.", "Don't stand there. That's where it lands."],
 	"Kid In A Cape": ["WHOOSH!", "Up, up, and... wait there.", "I can't talk. I'm INVISIBLE.", "It's a towel. Don't tell anybody."],
 	"Kid With A Clipboard": ["Walking. That's one check mark.", "Keep the line moving.", "No swinging sideways. That's a rule now.", "You didn't sign in."],
 	"Grandpa On A Bench": ["Nice day. Whichever it is.", "You're letting the breeze out.", "I've got the pigeons for company. They don't say much. I like that."],
 	"Groundskeeper": ["Morning, Mrs. Tuttle. Morning, Mr. Tuttle.", "No hurry.", "I've done your edges, Mr. Beamish.", "Nobody ever complains. It's a good crowd."],
 	"Man With Two Cups": ["Evening, son.", "She always had that end.", "Still warm. She'll like that."],
-	"Plot Seven": ["Grow. GROW.", "I can SEE you looking, Eight.", "Mine have got NAMES, Eight.", "Is that a slug? That's one of HIS."],
+	"Plot Seven": ["Grow. GROW.", "I can SEE you looking, Eight.", "Mine have got names, Eight.", "Is that a slug? That's one of HIS."],
 	"Plot Eight": ["Tell Seven I'm not looking.", "La la la. ...Nothing.", "I bought a bigger trowel. No reason.", "Do beans gossip? Hers do."],
 	"Man With One Tomato": ["Isn't he something?", "He had some sun this morning. He loved it.", "I'm not going to eat him. We've talked about it."],
 	"Falls Painter": ["Hold still.", "Nearly. NEARLY.", "It keeps MOVING.", "I've run out of blue. I'm using up the brown."],
@@ -228,16 +228,16 @@ const PASSING := {
 }
 
 const FACTS := [
-	"New York's biggest park isn't nature. They built it. Every hill. They dynamited it into looking NATURAL.",
-	"An oak can live a thousand years. It spends the first three hundred growing up. I'm ahead of SCHEDULE.",
-	"A sunflower follows the sun when it's young. When it's older it picks a side and stays there. My grandfather did that, with a CHAIR.",
-	"A tomato's a fruit. The Supreme Court said it was a vegetable. In 1893. For TAXES.",
-	["@Groundskeeper", "They used to picnic in graveyards. Before there were parks. Whole families, with a HAM."],
-	["@Woman With Three Leashes", "Everybody goes around a park the same way. Nobody decided it. There's no SIGN. I went the other way once, and I met EVERYBODY."],
-	["@Kid With A Clipboard", "The jungle gym was invented by a man who wanted kids to understand the fourth DIMENSION. It's in the patent."],
-	["@Man With One Tomato", "They thought tomatoes were poison for two hundred years. It was the PLATES."],
+	"New York's biggest park isn't nature. They built it. Every hill. They dynamited it into looking natural.",
+	"An oak can live a thousand years. It spends the first three hundred growing up. I'm ahead of schedule.",
+	"A sunflower follows the sun when it's young. When it's older it picks a side and stays there. My grandfather did that, with a chair.",
+	"A tomato's a fruit. The Supreme Court said it was a vegetable. In 1893. For taxes.",
+	["@Groundskeeper", "They used to picnic in graveyards. Before there were parks. Whole families, with a ham."],
+	["@Woman With Three Leashes", "Everybody goes around a park the same way. Nobody decided it. There's no sign. I went the other way once, and I met everybody."],
+	["@Kid With A Clipboard", "The jungle gym was invented by a man who wanted kids to understand the fourth dimension. It's in the patent."],
+	["@Man With One Tomato", "They thought tomatoes were poison for two hundred years. It was the plates."],
 	["@Old Man At The Board", "The first chess machine beat everybody in Europe. There was a man inside it. There's ALWAYS a man inside it."],
-	["@Falls Painter", "Niagara's been turned off. Twice. Once by ice, and once by the ARMY."],
+	["@Falls Painter", "Niagara's been turned off. Twice. Once by ice, and once by the army."],
 ]
 
 ## On the stones. [shape, name, what it says]. One line of nine or ten letters fits; the rest he reads out.
@@ -255,9 +255,9 @@ const STONES := [
 ]
 ## The ones with nobody left to visit: what he finds under the ivy.
 const FORGOTTEN := [
-	[0, "EDWINA\nMARSH", [["Norb", "\"EDWINA MARSH. RAN THE SWITCHBOARD. NEVER LISTENED IN.\""], ["Norb", "Forty years, and she never LISTENED IN. She's the best of us."]]],
+	[0, "EDWINA\nMARSH", [["Norb", "\"EDWINA MARSH. RAN THE SWITCHBOARD. NEVER LISTENED IN.\""], ["Norb", "Forty years, and she never listened in. She's the best of us."]]],
 	[1, "TOBIAS\nREED", [["Norb", "\"TOBIAS REED. LAMPLIGHTER.\""], ["Norb", "He walked this whole town every night, and left it brighter. And nobody's left a light on for HIM."], ["Norb", "...I'll have a word with the lantern."]]],
 	[2, "PEARL\nOSGOOD", [["Norb", "\"PEARL OSGOOD. SHE SAW SOMETHING.\""], ["Norb", "..."], ["Norb", "I believe you, Pearl."]]],
-	[1, "A. MOLE", [["Norb", "\"ALFRED MOLE. LIVED AT HOME. HAD A WONDERFUL TIME.\""], ["Norb", "Well, there you GO."]]],
+	[1, "A. MOLE", [["Norb", "\"ALFRED MOLE. LIVED AT HOME. HAD A WONDERFUL TIME.\""], ["Norb", "Well, there you go."]]],
 	[0, "A FRIEND", [["Norb", "It doesn't have a name. It just says \"A FRIEND\"."], ["Norb", "That'd do me."]]],
 ]

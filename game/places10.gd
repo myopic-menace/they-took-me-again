@@ -87,7 +87,7 @@ static func dream(p: Place) -> void:
 	add.call(5, "balloons", 16.4, 4.4)
 	add.call(5, "mirrorball", 9, 8.4, 0, {}, {"free": true, "s": 1.8})
 	# the forum
-	add.call(6, "replywall", 9, 1.4, 0, {}, u("dreamwall", "The Forum", "\"41,207 posts. 41,207 by me. One view.\" WHO?"))
+	add.call(6, "replywall", 9, 1.4, 0, {}, u("dreamwall", "The Forum", "\"41,207 posts. 41,207 by me. One view.\" who?"))
 	for k in 2:
 		add.call(6, "seats", 4.4 + k * 9.2, 4.4, 180, {"n": 7, "rows": 2}, {"free": true})
 		add.call(6, "seats", 4.4 + k * 9.2, 7.2, 180, {"n": 7, "rows": 2}, {"free": true})
@@ -134,17 +134,17 @@ static func school(p: Place) -> void:
 	p.put("blackboard", 26.0, 5.0, 0, {"w": 5.0, "t": "TODAY: BIRDS\nARE THEY?"}, Places.u("n_birds", "Blackboard", "\"BIRDS. ARE THEY?\" FINALLY. A real curriculum.", {"reach": 1.7}))
 	p.put("bigshelf", 30.8, 8.0, 270, {}, Places.u("n_jars", "Jars", "Things in jars. One of them's pickles. I had two before I read the others."))
 	# lunch
-	p.put("lunchcounter", 41.0, 7.4, 0, {"w": 9.0}, Places.u("n_counter", "Lunch counter", "Tender Friday. It's Wednesday. RULES mean something ELSE after dark.", {"reach": 1.3}))
+	p.put("lunchcounter", 41.0, 7.4, 0, {"w": 9.0}, Places.u("n_counter", "Lunch counter", "Tender Friday. It's Wednesday. RULES mean something else after dark.", {"reach": 1.3}))
 	p.put("clothbanner", 41.0, 5.0, 0, {"t": "EVERY DAY IS TENDER FRIDAY", "w": 6.6, "c": "b8602a"}, {"free": true})
-	for i in 3: p.put("lunchtable", 35.8 + i * 5.4, 11.4, 0, {"tray": 1, "c": ["c8602a", "3a8a6a", "4a6ab0"][i]}, Places.u("n_table%d" % i, "Lunch table", ["Brad's table. It's got a DRESS code.", "My gum's still under here. It's gone HARD. Like me.", "The quiet table. It's the best one. You can hear EVERYTHING from here."][i], {"reach": 1.7}))
+	for i in 3: p.put("lunchtable", 35.8 + i * 5.4, 11.4, 0, {"tray": 1, "c": ["c8602a", "3a8a6a", "4a6ab0"][i]}, Places.u("n_table%d" % i, "Lunch table", ["Brad's table. It's got a DRESS code.", "My gum's still under here. It's gone hard. Like me.", "The quiet table. It's the best one. You can hear everything from here."][i], {"reach": 1.7}))
 	for i in 2: p.put("lunchtable", 38.4 + i * 5.4, 15.0, 0, {"c": ["4a6ab0", "c8602a"][i]})
-	p.put("milkcrate", 48.0, 7.2, 0, {}, Places.u("n_milk", "Milk cartons", "School milk. It's two percent milk. It's ninety eight percent SECRETS."))
+	p.put("milkcrate", 48.0, 7.2, 0, {}, Places.u("n_milk", "Milk cartons", "School milk. It's two percent milk. It's ninety eight percent secrets."))
 	p.put("vending", 50.8, 6.2, 0, {"t": "FRUIT?", "c": "4a8a4a"}, Places.u("n_vend", "Vending machine", "It only sells apples. One's been in there since I was fifteen. I named him."))
 	# the office
 	p.put("mayordesk", 60.0, 9.0, 0, {}, Places.u("n_pdesk", "Principal's desk", "\"PRINCIPAL.\" There's no name on it. There's a smudge where a name was.", {"reach": 1.6}))
-	p.put("mixdesk", 55.0, 6.2, 0, {}, Places.u("n_pa", "The PA", "The microphone. The VOICE. There's a cough drop stuck to it.", {"reach": 1.5}))
+	p.put("mixdesk", 55.0, 6.2, 0, {}, Places.u("n_pa", "The PA", "The microphone. The voice. There's a cough drop stuck to it.", {"reach": 1.5}))
 	p.put("filing", 65.6, 6.2, 0, {}, Places.u("n_files", "Filing cabinet", "\"P: PARKING. PENCILS. PLUNKETT.\" Plunkett's the thick one."))
-	p.put("caprack", 60.4, 5.0, 0, {}, Places.u("n_caps", "Five hats on pegs", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five JOBS. ...And they're all the same SIZE.", {"free": true, "reach": 1.8}))
+	p.put("caprack", 60.4, 5.0, 0, {}, Places.u("n_caps", "Five hats on pegs", "Teacher. Coach. Lunch. Science. Principal. Five hats. Five jobs. ...And they're all the same size.", {"free": true, "reach": 1.8}))
 	p.put("plant", 53.0, 16.6)
 	p.put("waitbench", 56.0, 16.4, 0)
 	# the hall
@@ -169,7 +169,7 @@ static func school(p: Place) -> void:
 	p.put("seats", 37.6, 36.0, 0, {"n": 7, "rows": 3}, {"free": true})
 	# downstairs, except that it isn't
 	p.put("recordwall", 48.0, 25.0, 0, {"w": 8.0}, Places.u("n_records", "Permanent records", "The PERMANENT RECORD. It's REAL. They always said it was real. I thought it was a THREAT.", {"reach": 1.7}))
-	p.put("boiler", 45.2, 30.4, 90, {}, Places.u("n_boiler", "Boiler", "It knocks. I used to have my lunch in here. I knocked BACK."))
+	p.put("boiler", 45.2, 30.4, 90, {}, Places.u("n_boiler", "Boiler", "It knocks. I used to have my lunch in here. I knocked back."))
 	p.put("couch", 51.0, 38.0, 0, {}, Places.u("n_couch", "Couch", "It's got a cushion. It's got TWO cushions. Somebody sleeps here."))
 	p.put("boxes", 45.4, 39.0, 0, {"t": "CHAIRS\nT & RETURN"})
 	# the way out

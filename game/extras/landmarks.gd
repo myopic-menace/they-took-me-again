@@ -19,27 +19,27 @@ const LOOKS := {
 const NAMES := {PASTOR: "c8b0f0", DARLENE: "ff9ab8", SLOT: "e8d0a0", HAND: "a8c8d8"}
 const TALK := {
 	PASTOR: [
-		[[PASTOR, "Norbert Plunkett! Sit anywhere. The front row's still got the plastic on."], ["Norb", "I'm only looking at the WINDOW."], [PASTOR, "Everybody's only looking at the window, dear. Have a roll."]],
+		[[PASTOR, "Norbert Plunkett! Sit anywhere. The front row's still got the plastic on."], ["Norb", "I'm only looking at the window."], [PASTOR, "Everybody's only looking at the window, dear. Have a roll."]],
 		[["Norb", "Why's it called Second Helpings?"], [PASTOR, "The first church burned down in 1911. It was the potluck."], ["Norb", "What did they do?"], [PASTOR, "They built this one. And then they had the potluck."]],
 		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a SHELF for it."]],
 		[["Norb", "What's behind that door?"], [PASTOR, "Folding chairs."], ["Norb", "How MANY?"], [PASTOR, "Two hundred and six. We're a church of forty. We like to be ready."]],
 		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell. It's for ringing."]]],
 	DARLENE: [
-		[[DARLENE, "You're Mom Plunkett's boy. With the RADIO."], ["Norb", "How do you know about the radio?"], [DARLENE, "Hon, I live in a tin box. I pick you up on my TOASTER."]],
+		[[DARLENE, "You're Mom Plunkett's boy. With the radio."], ["Norb", "How do you know about the radio?"], [DARLENE, "Hon, I live in a tin box. I pick you up on my toaster."]],
 		[["Norb", "It says Shady Acres. There isn't any shade."], [DARLENE, "There aren't any acres, either. It's the \"and\" that's holding it up."], ["Norb", "There isn't an \"and\"."], [DARLENE, "Well, THERE you go."]],
-		[[DARLENE, "Thirteen homes. Every one of them's got wheels. You know how many have ever moved?"], ["Norb", "None?"], [DARLENE, "One. Four inches. We don't know who did it. We don't know which WAY."]],
+		[[DARLENE, "Thirteen homes. Every one of them's got wheels. You know how many have ever moved?"], ["Norb", "None?"], [DARLENE, "One. Four inches. We don't know who did it. We don't know which way."]],
 		[["Norb", "Did you see the lights? Over the corn?"], [DARLENE, "That's Rudy, looking for his other boot."], ["Norb", "For three NIGHTS?"], [DARLENE, "It's a good boot, hon."]],
 		[[DARLENE, "Number six is quiet. Number six has always been quiet. I like number six."], ["Norb", "Who lives there?"], [DARLENE, "I never like to ask. It might stop."]]],
 }
-const FACTS := ["Every town's got a factory where you know what they make, and you've never MET anybody who bought one.", "A crop circle's got no corners. So that's where I'd START.",
-	"A mobile home's only been mobile once. It's like me with the HIGH JUMP.", "They say a church bell can be heard for two miles. It must get an awful lot of CARS.",
-	"If you make lids, and somebody else makes jars, one of you has to go FIRST. That's how wars start.", ["night", "There's a factory that's been shut since 1971. It's got a very clean DOORSTEP."]]
+const FACTS := ["Every town's got a factory where you know what they make, and you've never MET anybody who bought one.", "A crop circle's got no corners. So that's where I'd start.",
+	"A mobile home's only been mobile once. It's like me with the high jump.", "They say a church bell can be heard for two miles. It must get an awful lot of cars.",
+	"If you make lids, and somebody else makes jars, one of you has to go first. That's how wars start.", ["night", "There's a factory that's been shut since 1971. It's got a very clean doorstep."]]
 
 ## The trailers: [across, down, paint, trim, what's heard when he knocks].
 const HOMES := [
 	[3, 5, "d8d2c0", "4a8a90", ["Is it about the goat? We don't HAVE a goat!", "It's still not about the goat, is it?"]],
 	[16, 5, "9ab8b0", "e8e0cc", ["We gave at the office! We don't have an office! We gave ANYWAY!"]],
-	[29, 5, "c8a878", "7a3a30", ["Shhh! I just got him DOWN!", "...He's up. Are you happy? He's UP."]],
+	[29, 5, "c8a878", "7a3a30", ["Shhh! I just got him DOWN!", "...He's up. Are you happy? He's up."]],
 	[42, 5, "b8c0c8", "3a5a8a", ["Rudy! Somebody's out here in a trench COAT!", "Rudy! He's still there! He BUTTONED it!"]],
 	[55, 5, "e0c0b0", "8a4a5a", ["Leave it with number three! Whatever it is!"]],
 	[68, 5, "8a8a84", "5a5a54", []],
@@ -48,13 +48,13 @@ const HOMES := [
 	[16, 18, "c0c8a8", "8a6a2a", []],
 	[29, 18, "b0c4d0", "c86a4a", ["I can't come to the door! I'm ON something! ...It's a chair, on a table!"]],
 	[55, 18, "e8d8a0", "a86a2a", ["Who is it? ...That's what I'd say, if I was in!"]],
-	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you GOT?"]],
+	[68, 18, "c8b8a0", "3a6a4a", ["We don't want any! ...What have you got?"]],
 	[81, 18, "9aa8b8", "e8c050", []],
 ]
-const HUSH := ["Nobody. There's a light on, and a fan going, and NOBODY.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being RUDE.", "I said it was only me. That usually WORKS.", "There's a kettle going. Somebody's about to be IN.", "A curtain moved. I moved my hat. We've got a DIALOGUE.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
-const ASKED := ["What's the word?", "That's not the word.", "That was the word in MARCH.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
-const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I KNOW things about you.", "...Yes. It's Clifford.", "Clifford's got a COLD.", "What FLAVOR?"]
-const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good PLAN."]
+const HUSH := ["Nobody. There's a light on, and a fan going, and nobody.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being rude.", "I said it was only me. That usually works.", "There's a kettle going. Somebody's about to be in.", "A curtain moved. I moved my hat. We've got a dialogue.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
+const ASKED := ["What's the word?", "That's not the word.", "That was the word in March.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
+const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I know things about you.", "...Yes. It's Clifford.", "Clifford's got a cold.", "What FLAVOR?"]
+const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good plan."]
 
 
 static func box() -> Dictionary: return Extras.box("landmarks")
@@ -102,7 +102,7 @@ static func _church(p: Place, x: int, z: int) -> void:
 	for i: int in [x + 1, x + 10]: p.window(i, z + 12, 0, 3)
 	_welcome(p, x + 6.5, z + 12, "SIT")
 	p.put("ld_steeple", x + 7.0, z + 9.6, 0, {}, {"free": true, "y": 2.95})
-	p.put("ld_glass", x + 7.0, z + 3.08, 0, {}, u("ld_glass", "The big window", "It's a covered dish. There's light coming off it. Everybody in the picture's got a PLATE. ...I've never seen myself in a window before.", {"free": true, "reach": 2.2})).set_meta("wall", true)
+	p.put("ld_glass", x + 7.0, z + 3.08, 0, {}, u("ld_glass", "The big window", "It's a covered dish. There's light coming off it. Everybody in the picture's got a plate. ...I've never seen myself in a window before.", {"free": true, "reach": 2.2})).set_meta("wall", true)
 	p.put("ld_lectern", x + 7.0, z + 4.9, 0, {}, u("ld_lectern", "The lectern", "There's a card on it. \"1. WELCOME. 2. ROLLS. 3. IS THE OVEN OFF.\" Number three's been underlined since 1911."))
 	p.put("piano", x + 1.6, z + 4.2, 0, {}, u("ld_piano", "The piano", "The middle key's gone. So they sing AROUND it. I've heard them. It's like a stair that isn't there."))
 	p.put("ld_potluck", x + 3.0, z + 10.6, 0, {}, u("ld_potluck", "The table", "Fourteen dishes. Thirteen of them are beans. The last one's got a note on it. \"ALSO BEANS.\""))
@@ -130,8 +130,8 @@ static func _lodge(p: Place, x: int, z: int) -> void:
 	p.put("board", x + 6.0, z + 12.1, 0, {"t": "LADLE", "w": 4.0, "c": "2a2420", "tc": "e8c050", "px": 0.5, "glow": "ffe0a0"}, {"free": true})
 	for i in 4:
 		p.put("ld_grand", x + [2.2, 3.4, 8.7, 9.9][i], z + 7.07, 0, {"n": i}, u("ld_grand%d" % i, "A Grand Ladle", ["\"GRAND LADLE, 1904 TO 1911.\" He's holding it like a SWORD.", "\"GRAND LADLE, 1911 TO 1911.\" It doesn't say what happened. It says \"SEE BELOW\". There's no BELOW.",
-			"\"GRAND LADLE, 1912 TO 1968.\" He's the same age in all of it. It's one PICTURE, but still.", "\"GRAND LADLE, 1968.\" There's no end on it. Either he's still in there, or they ran out of BRASS."][i], {"free": true, "reach": 1.6})).set_meta("wall", true)
-	p.put("ld_coats", x + 1.5, z + 9.4, 90, {}, u("ld_coats", "The hats", "Nine hooks. Nine hats, all the same. With a TASSEL. I tried to work out who's in there from the hats. They've THOUGHT of that."))
+			"\"GRAND LADLE, 1912 TO 1968.\" He's the same age in all of it. It's one PICTURE, but still.", "\"GRAND LADLE, 1968.\" There's no end on it. Either he's still in there, or they ran out of brass."][i], {"free": true, "reach": 1.6})).set_meta("wall", true)
+	p.put("ld_coats", x + 1.5, z + 9.4, 90, {}, u("ld_coats", "The hats", "Nine hooks. Nine hats, all the same. With a tassel. I tried to work out who's in there from the hats. They've THOUGHT of that."))
 	p.put("guestbook", x + 9.8, z + 10.2, 0, {}, u("ld_book", "The visitors' book", "\"NAME. DATE. PUNCH.\" Under \"PUNCH\", everybody's put \"YES\"."))
 	p.put("armchair", x + 3.2, z + 10.6, 180, {"c": "5a2a24"})
 	p.put("tube", x + 6.0, z + 9.5, 0, {"lc": "ffcf90"}, {"free": true})
@@ -148,7 +148,7 @@ static func _works(p: Place, x: int, z: int) -> void:
 	_yard(p, x, f, 48, 11)
 	for r: Array in [[3, 2, 7, 3], [20, 5, 11, 2], [36, 1, 5, 6]]: p.ground(x + r[0], f + r[1], r[2], r[3], Color("6a7048"), 6) # it's growing back
 	Closed.building(p, "ld_works", Rect2i(x + 1, z + 1, 46, 18), {"c": "8a5a48", "p": 2, "rc": "4a4440", "roof": "flat", "tall": 4.8, "doors": [
-		[x + 21, f, 0, "ld_w_main", {"name": "The big doors", "style": "shutter", "wide": 4, "c": "7a6a58", "says": ["Welded. Somebody welded it. You don't weld a door because you're finished with it. You weld it because IT'S not.", "I shook it. It's not a door anymore. It's a wall that REMEMBERS."]}],
+		[x + 21, f, 0, "ld_w_main", {"name": "The big doors", "style": "shutter", "wide": 4, "c": "7a6a58", "says": ["Welded. Somebody welded it. You don't weld a door because you're finished with it. You weld it because IT'S not.", "I shook it. It's not a door anymore. It's a wall that remembers."]}],
 		[x + 34, f, 0, "ld_w_side", {"name": "Where there was a door", "bricked": true, "says": ["There was a door here. They bricked it up. They used NICER bricks.", "It's bricked. I said hello to it. You never know who's leaning on the other side."]}]]})
 	p.put("ld_boards", x, f + 0.07, 0, {}, {"free": true})
 	p.put("ld_faded", x + 23.0, f + 0.08, 0, {"t": "PUDDING"}, {"free": true})
@@ -156,9 +156,9 @@ static func _works(p: Place, x: int, z: int) -> void:
 	p.put("ld_stack", x + 8.0, z + 14.0, 0, {"tall": 4.0}, {"free": true})
 	p.put("ld_vents", x + 28.0, z + 9.0, 0, {}, {"free": true, "y": 4.8})
 	p.put("ld_lit", x + 12.0, f + 0.1, 0, {}, u("ld_window", "A window", "Boards. There's a gap in them. It's dark in there. It's a very TIDY dark.", {"free": true, "reach": 1.7}))
-	p.put("ld_vat", x + 17.4, f + 4.0, 20, {}, u("ld_vat", "A vat, on its side", "It says \"BUTTERSCOTCH\". You could park a car in it. Somebody HAS. There's a mirror."))
-	p.put("ld_spoon", x + 41.0, f + 4.2, 0, {}, u("ld_spoon", "A very big spoon", "It's nine feet long. It's bent. It stirred something that didn't want STIRRING."))
-	p.put("ld_drums", x + 4.0, f + 6.6, 0, {}, u("ld_w_drums", "Old drums", "They're empty. I knocked on all five. The fourth one's empty a bit too QUICKLY."))
+	p.put("ld_vat", x + 17.4, f + 4.0, 20, {}, u("ld_vat", "A vat, on its side", "It says \"BUTTERSCOTCH\". You could park a car in it. Somebody has. There's a mirror."))
+	p.put("ld_spoon", x + 41.0, f + 4.2, 0, {}, u("ld_spoon", "A very big spoon", "It's nine feet long. It's bent. It stirred something that didn't want stirring."))
+	p.put("ld_drums", x + 4.0, f + 6.6, 0, {}, u("ld_w_drums", "Old drums", "They're empty. I knocked on all five. The fourth one's empty a bit too quickly."))
 	for q: Array in [[0, 21], [25, 23]]: p.put("ld_fence", x + q[0] + q[1] / 2.0, f + 10.6, 0, {"w": q[1]})
 	p.put("sign", x + 20.0, f + 10.0, 0, {"t": "OUT", "w": 1.2, "h": 0.8, "y": 1.2, "px": 0.5, "c": "c8a040", "tc": "2a2420"}, u("ld_keepout", "Sign", "It said \"KEEP OUT\". The \"KEEP\"'s fallen off. So now it's just ADVICE.", {"reach": 1.3}))
 	for q: Array in [[2.0, 3.6], [28.6, 2.0], [46.0, 8.4], [33.0, 7.6]]: p.put("bush", x + q[0], f + q[1])
@@ -169,11 +169,11 @@ static func _lids(p: Place, x: int, z: int) -> void:
 	_yard(p, x, f, 56, 11)
 	Closed.building(p, "ld_lids", Rect2i(x + 1, z + 1, 54, 16), {"c": "8a98a0", "p": 9, "rc": "5a6068", "roof": "flat", "tall": 4.2, "windows": [[x + 2, f, 0, 5], [x + 44, f, 0, 9]], "doors": [
 		[x + 9, f, 0, "ld_l_door", {"name": "The staff door", "style": "steel", "c": "4a5a6a", "t": "STAFF", "verb": "Knock", "who": HAND, "answer": ["WHAT?", "I CAN'T HEAR YOU! IT'S THE LIDS!", "COME BACK WHEN IT'S QUIET! IT'S NEVER QUIET!"]}],
-		[x + 20, f, 0, "ld_l_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "9aa4a8", "says": ["Forty trucks a week go in there. They come out FULL. I've never seen anybody buy a lid.", "Lids. They only do lids. So somebody, somewhere, is sitting on all the JARS."]}],
-		[x + 27, f, 0, "ld_l_dock2", {"name": "The other loading door", "style": "shutter", "wide": 4, "c": "9aa4a8", "says": ["It's the same as the other one. That's how you can tell it's IMPORTANT."]}]]})
+		[x + 20, f, 0, "ld_l_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "9aa4a8", "says": ["Forty trucks a week go in there. They come out full. I've never seen anybody buy a lid.", "Lids. They only do lids. So somebody, somewhere, is sitting on all the jars."]}],
+		[x + 27, f, 0, "ld_l_dock2", {"name": "The other loading door", "style": "shutter", "wide": 4, "c": "9aa4a8", "says": ["It's the same as the other one. That's how you can tell it's important."]}]]})
 	p.put("board", x + 14.6, f + 0.1, 0, {"t": "LIDS", "w": 5.0, "y": 3.2, "c": "2a4a6a", "tc": "f0f4f0", "px": 0.8}, {"free": true})
 	for q: Array in [[12.0, 6.0], [32.0, 5.0], [47.0, 7.0]]: p.put("ld_vents", x + q[0], z + q[1], 0, {}, {"free": true, "y": 4.2})
-	p.put("ld_truck", x + 22.0, f + 3.4, 0, {"c": "2a4a6a", "t": "LIDS"}, u("ld_l_truck", "A truck", "It says \"LIDS\". The back's open a crack. It's lids. ...I had my whole face READY."))
+	p.put("ld_truck", x + 22.0, f + 3.4, 0, {"c": "2a4a6a", "t": "LIDS"}, u("ld_l_truck", "A truck", "It says \"LIDS\". The back's open a crack. It's lids. ...I had my whole face ready."))
 	p.put("ld_truck", x + 36.0, f + 6.0, 90, {"c": "2a4a6a", "t": "LIDS"})
 	p.put("ld_drums", x + 41.4, f + 2.0, 0, {}, u("ld_l_drums", "Drums", "\"THIS WAY UP.\" They're drums. They're the same BOTH ways. Somebody's hiding something, or somebody's very careful."))
 	p.put("bench", x + 5.0, f + 1.0, 0)
@@ -185,12 +185,12 @@ static func _boxes(p: Place, x: int, z: int) -> void:
 	_yard(p, x, f, 58, 6)
 	p.ground(x + 57, z - 2, 2, 12, Color("7c7a74"), 13) # round from Skillet Road, which is behind it
 	Closed.building(p, "ld_boxes", Rect2i(x + 1, z + 3, 56, 7), {"c": "b89a6a", "p": 13, "rc": "6a5a48", "roof": "flat", "tall": 3.4, "windows": [[x + 24, f, 0, 7], [x + 46, f, 0, 8]], "doors": [
-		[x + 3, f, 0, "ld_b_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "a8744a", "says": ["They make boxes. The boxes go out in a bigger BOX. I followed one once. It went to a box shop.", "I asked what goes in them. They said \"whatever you like\". That's a lot of PRESSURE."]}],
-		[x + 20, f, 0, "ld_b_door", {"name": "The office door", "c": "6a4a30", "says": ["There's a bell. It says \"RING FOR BOXES\". I don't need boxes. I walked away. It was HARD."]}]]})
+		[x + 3, f, 0, "ld_b_dock", {"name": "The loading door", "style": "shutter", "wide": 4, "c": "a8744a", "says": ["They make boxes. The boxes go out in a bigger box. I followed one once. It went to a box shop.", "I asked what goes in them. They said \"whatever you like\". That's a lot of pressure."]}],
+		[x + 20, f, 0, "ld_b_door", {"name": "The office door", "c": "6a4a30", "says": ["There's a bell. It says \"RING FOR BOXES\". I don't need boxes. I walked away. It was hard."]}]]})
 	p.put("board", x + 13.6, f + 0.1, 0, {"t": "BOXES", "w": 6.0, "y": 2.7, "c": "7a4a2a", "tc": "ffe8c0", "px": 0.8}, {"free": true})
 	for q: float in [10.0, 40.0]: p.put("ld_vents", x + q, z + 7.0, 0, {}, {"free": true, "y": 3.4})
-	p.put("ld_flat", x + 12.4, f + 1.6, 0, {}, u("ld_b_flat", "Flat boxes", "A thousand boxes, and not one of them's a box YET. They're just waiting to be told."))
-	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. Who's shipping the boxes to the BOXES?"))
+	p.put("ld_flat", x + 12.4, f + 1.6, 0, {}, u("ld_b_flat", "Flat boxes", "A thousand boxes, and not one of them's a box yet. They're just waiting to be told."))
+	p.put("ld_truck", x + 5.0, f + 3.2, 0, {"c": "7a4a2a", "t": "BOXES"}, u("ld_b_truck", "A truck", "It's a box. With wheels. Full of boxes. Who's shipping the boxes to the boxes?"))
 	p.put("ld_bigbox", x + 37.6, f + 2.4, 0, {}, u("ld_b_big", "A very big box", "It's the first one they ever made. \"DO NOT OPEN.\" It's been here since 1922. Everybody walks past it. EVERYBODY."))
 
 
@@ -218,8 +218,8 @@ static func _park(p: Place, x: int, z: int) -> void:
 		["tree", 100.6, 18.4, 0], ["bench", 45.0, 32.6, 180], ["tree", 70.0, 35.0, 0], ["bush", 30.0, 36.0, 0], ["bush", 84.0, 35.4, 0]]:
 		p.put(q[0], x + q[1], z + q[2], q[3])
 	for q: Array in [[34.0, 12.0, 90, "7a8a6a"], [60.0, 12.0, 270, "8a94a4"], [21.0, 26.6, 270, "a86a4a"], [75.0, 26.6, 90, "c8b070"]]: p.put("car", x + q[0], z + q[1], q[2], {"c": q[3]})
-	p.put("ld_mailbox", x + 91.4, z + 31.0, 0, {}, u("ld_mail", "The mailboxes", "Thirteen mailboxes. Number six is FULL. Number six is always full. It's all from number six."))
-	p.put("sign", x + 101.0, z + 37.4, 0, {"t": "SHADY", "w": 3.4, "h": 1.0, "y": 1.3, "px": 0.62, "c": "3a6a4a", "tc": "fff0c0"}, u("ld_shady", "Sign", "\"SHADY ACRES.\" They put it on a SIGN. You'd think they'd whisper."))
+	p.put("ld_mailbox", x + 91.4, z + 31.0, 0, {}, u("ld_mail", "The mailboxes", "Thirteen mailboxes. Number six is full. Number six is always full. It's all from number six."))
+	p.put("sign", x + 101.0, z + 37.4, 0, {"t": "SHADY", "w": 3.4, "h": 1.0, "y": 1.3, "px": 0.62, "c": "3a6a4a", "tc": "fff0c0"}, u("ld_shady", "Sign", "\"SHADY ACRES.\" They put it on a sign. You'd think they'd whisper."))
 
 
 # ================================================================ the field
@@ -255,7 +255,7 @@ static func _field(p: Place, x: int, z: int) -> void:
 			var l := up.filter(func(q: Vector2) -> bool: return int(q.x) / 16 == cx / 16 and int(q.y) / 16 == cz / 16)
 			if not l.is_empty(): p.add_child(_corn(l, Vector3(x, 0, z)))
 	p.put("ld_tower", x + 28.0, z + 26.2, 0, {}, u("ld_tower", "A lookout", "", {"reach": 1.6}))
-	p.put("ld_plank", x + 35.4, z + 26.0, 0, {}, u("ld_plank", "A plank, and some rope", "A plank and a rope. Somebody left them here, so we'd think it was done with a plank and a ROPE."))
+	p.put("ld_plank", x + 35.4, z + 26.0, 0, {}, u("ld_plank", "A plank, and some rope", "A plank and a rope. Somebody left them here, so we'd think it was done with a plank and a rope."))
 	p.put("sign", x + 30.6, z + 26.2, 0, {"t": "NO", "w": 1.0, "h": 0.8, "y": 1.1, "px": 0.5, "c": "d8c8a0", "tc": "7a2a20"}, u("ld_no", "Sign", "\"NO.\" That's all it says. The farmer's had a LOT of people ask."))
 
 
@@ -335,22 +335,22 @@ static func use(s: Story, id: String) -> bool:
 			var n := int(box().get("bell", 0))
 			box()["bell"] = n + 1
 			Sound.play("bell", 0.0, 0.5)
-			g.bark(["DONG. That's me. That's ALL of town that heard me.", "DONG. Somebody out there just looked at their WATCH.", "DONG. I could stop. I'm not GOING to.", "DONG. A pigeon left. It'll be back. It KNOWS me."][n % 4])
+			g.bark(["DONG. That's me. That's all of town that heard me.", "DONG. Somebody out there just looked at their watch.", "DONG. I could stop. I'm not GOING to.", "DONG. A pigeon left. It'll be back. It knows me."][n % 4])
 			return true
 		"ld_tower":
 			await g.play(View.new())
 			if not box().get("up", false):
 				box()["up"] = true
-				await g.talk([["Norb", "It's a circle. With a ring around it. And a long, straight..."], ["Norb", "It's a SPOON."], ["Norb", "They came four hundred light years, and they want DESSERT."]])
+				await g.talk([["Norb", "It's a circle. With a ring around it. And a long, straight..."], ["Norb", "It's a SPOON."], ["Norb", "They came four hundred light years, and they want dessert."]])
 				G.save()
-			else: g.bark("Still a spoon. I waved. You've got to be POLITE.")
+			else: g.bark("Still a spoon. I waved. You've got to be polite.")
 			return true
 		"ld_board":
 			g.bark(BOARD[int(G.seconds / 600.0) % BOARD.size()])
 			return true
 		"ld_window":
 			if lit():
-				g.bark("There's a LIGHT on. In THERE. ...Somebody's reading. You can tell. It's a READING light.")
+				g.bark("There's a LIGHT on. In there. ...Somebody's reading. You can tell. It's a reading light.")
 				return true
 	return false
 

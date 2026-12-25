@@ -11,7 +11,7 @@ const MARKS := [ # his bookmarks: [page, what he calls it, from which chapter]
 	["tenderrank", "TenderRank", 0],
 	["brimwatch", "BrimWatch: hats in the wild", 0],
 	["gascast", "Swamp gas forecast (LIES)", 0],
-	["mattress", "Mattress Kingdom (WHY?)", 1],
+	["mattress", "Mattress Kingdom (why?)", 1],
 	["skyeye", "SkyEye, live from Gus's roof", 1],
 	["bidbarn", "BidBarn. DON'T LOOK. You'll bid", 1],
 	["pet", "My tender. FEED HIM", 1],
@@ -95,13 +95,13 @@ static func page(id: String) -> Dictionary:
 			b.append_array([["h", "TOP REVIEWER", "c86a10"], ["p", "CrunchDaddy: \"There is a moment, just before the bite, when the whole world holds its breath. The tender knows. You know. And then... thunder.\"\n\nTruthHound_88: who IS this guy"], ["a", "The Code of Honor", "code"]])
 			return {"url": "www.tenderrank.web", "bg": "fff4d8", "b": b}
 		"code":
-			return {"url": "www.tenderrank.web/honor", "bg": "fff4d8", "b": [["h", "THE CODE OF HONOR", "c86a10"], ["p", "I. A nugget is not a tender.\n\nII. A strip is a tender that's lost its way.\n\nIII. Never review hungry. Never review full. Review at the moment of truth.\n\nIV. One sauce per tender. Two is a cry for help. Three is Tuesday.\n\nV. If they're shaped like dinosaurs, you eat the head first. It's KINDER."], ["a", "Back. With honor", "tenderrank"]]}
+			return {"url": "www.tenderrank.web/honor", "bg": "fff4d8", "b": [["h", "THE CODE OF HONOR", "c86a10"], ["p", "I. A nugget is not a tender.\n\nII. A strip is a tender that's lost its way.\n\nIII. Never review hungry. Never review full. Review at the moment of truth.\n\nIV. One sauce per tender. Two is a cry for help. Three is Tuesday.\n\nV. If they're shaped like dinosaurs, you eat the head first. It's kinder."], ["a", "Back. With honor", "tenderrank"]]}
 		"brimwatch":
 			return {"url": "www.brimwatch.web", "bg": "e0dcd0", "b": [
 				["h", "BRIMWATCH", "5a2a2a"], ["c", "Spotting hats in the wild since 2003", "5a4a3a"], ["pic", "hats", 130],
-				["p", "Is it a fedora? Is it a trilby? Is it a man standing in front of a lamp? 94% of the public can't tell. And they VOTE."],
+				["p", "Is it a fedora? Is it a trilby? Is it a man standing in front of a lamp? 94% of the public can't tell. And they vote."],
 				["a", "TAKE THE EXAM" + (". (Best: %d of 10)" % int(G.looked.get("brimbest", 0)) if G.looked.has("brimbest") else ""), "play:hats"],
-				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll TALK.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
+				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll talk.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
 				["a", "The Hat Owner's Pledge", "pledge"]]}
 		"pledge":
 			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the mail slot.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
@@ -120,7 +120,7 @@ static func page(id: String) -> Dictionary:
 			var k := int(G.looked.get("web_skyeye", 0)) % 6
 			return {"url": "www.skyeye.web/gus", "bg": "0c1018", "ink": "c8d8e8", "b": [
 				["h", "SKYEYE: LIVE", "ff5a4a"], ["c", "From the roof of Gus's barn. A new picture every time you look", "8a9aaa"], ["pic", "sky%d" % k, 230],
-				["c", ["Nothing. Gus says it's \"mostly sky\".", "A cow. Where a cow SHOULDN'T be.", "It's Gus. He's cleaning the lens. He's using his TONGUE.", "Nothing again. A SUSPICIOUS amount of nothing.", "Three lights. In a TRIANGLE. And it's stopped to wave.", "There's a goose. It's looking right down the camera. It KNOWS."][k], "ffe08a"],
+				["c", ["Nothing. Gus says it's \"mostly sky\".", "A cow. Where a cow SHOULDN'T be.", "It's Gus. He's cleaning the lens. He's using his tongue.", "Nothing again. A SUSPICIOUS amount of nothing.", "Three lights. In a triangle. And it's stopped to wave.", "There's a goose. It's looking right down the camera. It knows."][k], "ffe08a"],
 				["a", "Look again", "skyeye"], ["p", "247 people are watching. Two of them blink sideways."]]}
 		"bidbarn":
 			return {"url": "www.bidbarn.web", "bg": "e8ecf8", "b": [
@@ -130,7 +130,7 @@ static func page(id: String) -> Dictionary:
 		"pet":
 			var a := age()
 			var n := int(G.looked.get("pet", 0))
-			var said: String = {"": "He's looking at you.", "feed": "He ate it. It was a smaller tender. I've told him it was a CRACKER.", "pat": "He's warm. He's left a little oil on the screen.", "talk": "You told him about the mattress stores. He went limp. He's a very good listener."}[G.looked.get("petdid", "")]
+			var said: String = {"": "He's looking at you.", "feed": "He ate it. It was a smaller tender. I've told him it was a cracker.", "pat": "He's warm. He's left a little oil on the screen.", "talk": "You told him about the mattress stores. He went limp. He's a very good listener."}[G.looked.get("petdid", "")]
 			var b := [["h", "MY TENDER", "c86a10"], ["c", {"nugget": "Stage one: NUGGET. He's just a baby", "tender": "Stage two: TENDER. They grow up so fast", "drumstick": "Stage three: DRUMSTICK. He slams doors now", "retired": "He's all grown up. He's bought a small hat, and moved to Florida"}[a], "6a4a2a"], ["pic", "pet_" + a, 190], ["c", said if a != "retired" else "He writes. Every week. It's mostly grease.", "4a3a2a"]]
 			if a != "retired":
 				b.append_array([["a", "Feed him", "do:feed"], ["a", "Pat him", "do:pat"], ["a", "Explain something to him", "do:talk"]])
@@ -138,7 +138,7 @@ static func page(id: String) -> Dictionary:
 			return {"url": "www.tendergarden.web/mine", "bg": "fff0d0", "b": b}
 		"gnomes":
 			return {"url": "www.gnomespotters.web/ohio", "bg": "d8e8d8", "b": [
-				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's DISCIPLINE.\n\nFacing: up. Always up. One of them turned around in March. We don't discuss March."],
+				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's discipline.\n\nFacing: up. Always up. One of them turned around in March. We don't discuss March."],
 				["h", "Frequently Whispered Questions", "2a5a2a"], ["p", "Q: Do they move?\nA: Not while you're reading this.\n\nQ: Can I buy one?\nA: You can pay for one."]]}
 		"debunk":
 			return {"url": "www.debunkd.web/brad", "bg": "d8ecf8", "b": [
@@ -159,7 +159,7 @@ static func page(id: String) -> Dictionary:
 		"cow":
 			return {"url": "www.grassreviews.web", "bg": "e4f0d4", "b": [
 				["h", "GRASS: A BLOG", "3a7a2a"], ["c", "By 47", "4a5a3a"], ["pic", "cow", 160],
-				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who CAN."],
+				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who can."],
 				["p", "Comments:\n\n46: moo\n\nTruthHound_88: WHO IS TYPING THIS\n\n47: Who do you think, Norbert."]]}
 		"humans":
 			return {"url": "goo://surface.vl/top-humans", "bg": "2a1840", "ink": "f0c8ff", "b": [
@@ -167,7 +167,7 @@ static func page(id: String) -> Dictionary:
 				["p", "1. THE BARB. (Eleventh year.) She brought a casserole.\n2. DOLPHIN. (We're told this isn't one.)\n3. Gus. Soft hands. No complaints.\n4. The Hat One. He bit the lanyard.\n5. Whoever invented \"lamp\"."],
 				["pic", "hatone", 160], ["c", "The Hat One. In the wild. Being wrong about the hat", "c08aff"],
 				["p", "Comments:\n\nHumanFan: HE IS SO TALL WITH IT ON\n\nBlad: humans are just birds that are close\n\nTruthHound_88: FOURTH?!"]]}
-	return {"url": "www.404.web", "bg": "ffffff", "b": [["h", "404", "a02020"], ["p", "This page has been TAKEN. Or I spelled it wrong."], ["a", "Bookmarks", "marks"]]}
+	return {"url": "www.404.web", "bg": "ffffff", "b": [["h", "404", "a02020"], ["p", "This page has been taken. Or I spelled it wrong."], ["a", "Bookmarks", "marks"]]}
 
 
 ## Pressing something on a page that isn't a link to another one.
@@ -199,9 +199,9 @@ const TALKS := [
 	["mom", 7, "", ["LOOK AT US CHATTING", "I'M IN THE NEXT ROOM"], [["You could just come in", "I COULD. BUT I LIKE THE LITTLE NOISE IT MAKES"], ["Do you miss it? Up there?", "ONLY THE BOWLING. THE BALLS COME BACK BY THEMSELVES"]]],
 	["zib", 0, "", ["HELLO FELLOW SURFACE PERSON", "IT IS I. A MAN OF THE UPSTAIRS WORLD"], [["What do you do for a living?", "I LIVE. YOU?"], ["Prove you're human", "I HAVE TWO KNEES AND A REGRET"], ["Finally, someone normal", "THANK YOU. I PRACTICED"]], ["QUESTION. WHEN YOU GO OUTSIDE. WHERE DO YOU KEEP THE FLOOR"], [["I don't go outside", "...ME EITHER"], ["It comes with it", "INCREDIBLE. I AM WRITING THIS DOWN"]], ["MOTHER IS CALLING. I MUST GO AND BE NORMAL"]],
 	["zib", 2, "", ["ARE YOU ALSO IN TROUBLE WITH YOUR MOTHER"], [["Always", "SAME. WHAT DID YOU DO. I TOUCHED THE BIG LEVER"], ["I'm a grown man", "I AM ALSO A GROWN MAN. I AM 34 OF WHATEVER YOU HAVE"]], ["DO YOU EVER THINK SOMEBODY IS OUT THERE. ALSO IN A BASEMENT. ALSO TYPING"], [["Every night", "I HOPE HE HAS SNACKS"], ["That's statistically certain", "THAT IS THE KINDEST NUMBER ANYONE HAS TOLD ME"]]],
-	["zib", 7, "", ["NORB. IT'S ZIB", "I LIVE NEXT TO YOUR PRINTER"], [["I can hear you typing", "I CAN HEAR YOU READING"], ["Why are you on THIS?", "IT FEELS MORE PRIVATE"]], ["DO YOU WANT TO COME OVER HERE AND LOOK AT THE SAME SCREEN"], [["Give me nine years", "OK. I WILL PUT THE KETTLE ON"], ["...Yes", "BRING THE TENDERS"]]],
+	["zib", 7, "", ["NORB. IT'S ZIB", "I LIVE NEXT TO YOUR PRINTER"], [["I can hear you typing", "I CAN HEAR YOU READING"], ["Why are you on this?", "IT FEELS MORE PRIVATE"]], ["DO YOU WANT TO COME OVER HERE AND LOOK AT THE SAME SCREEN"], [["Give me nine years", "OK. I WILL PUT THE KETTLE ON"], ["...Yes", "BRING THE TENDERS"]]],
 	["kiran", 0, "", ["hey its kiran from circuit barn", "you left your umbrella here", "its indoors umbrella weather i guess"], [["It's not an umbrella", "its got a handle and it opens"], ["It's an ANTENNA", "its got ducks on it man"]], ["also my manager says you cant return tapes because they \"didnt hear anything\""], [["That's the DEFECT", "ill tell him you said that"], ["What do THEY know?", "about tapes? weirdly little"]]],
-	["kiran", 3, "", ["ok weird one", "do normal people buy 40 lamps"], [["Who's asking?", "a guy. steve. hes in here now. hes smelling them"], ["Lamps are how they SEE", "bro thats how everyone sees"]], ["he just winked at me. one eye at a time. then a third time"], [["A THIRD time?", "im closing early"], ["Did you wink BACK?", "i panicked. yes. hes coming back thursday"]]],
+	["kiran", 3, "", ["ok weird one", "do normal people buy 40 lamps"], [["Who's asking?", "a guy. steve. hes in here now. hes smelling them"], ["Lamps are how they see", "bro thats how everyone sees"]], ["he just winked at me. one eye at a time. then a third time"], [["A THIRD time?", "im closing early"], ["Did you wink back?", "i panicked. yes. hes coming back thursday"]]],
 	["kiran", 7, "", ["im doing a degree now", "in space stuff", "your fault"], [["I can teach you everything I know", "it says you have to pass"], ["...Proud of you", "whoa", "ok i screenshotted that"]]],
 	["brad", 1, "", ["bro did u comment on my video 212 times"], [["213", "ok i missed one"], ["It was the TRUTH, 212 times", "it was \"trilby\" 212 times"]], ["its good for the numbers tho. keep going"], [["I won't be USED, Brad", "that ones 214. nice"], ["Is it?", "ur like 40% of my channel bro"]]],
 	["brad", 4, "bingo", ["hey. random. are u free tuesday"], [["Why?", "no reason. forget it. is that a bird"], ["I'm never free. I'm VIGILANT", "cool cool. so like 7?"]], ["also whats ur favorite color. for a vid"], [["Black", "they dont do balloons in black"], ["What KIND of vid?", "a vid about colors bro. go to bed"]]],
@@ -214,19 +214,19 @@ const TALKS := [
 	["lurk", 7, "", ["same"], [["...Who IS this?", "sorry", "i've been typing that since 2009"], ["Hello, one view", "hi"]], ["are you up tomorrow"], [["I'm always up", "same"], ["Are you?", "i will be now"]]],
 	["mom", 3, "", ["I'VE PUT A NOTE ON THE STAIRS", "IT SAYS LOOK AT THE COMPUTER"], [["I'm AT the computer", "THEN YOU CAN TAKE THE NOTE DOWN"], ["What did the computer say?", "IT SAYS DINNER"]]],
 	["quill", 7, "", ["You left something in a book. It was a tender."], [["That's my BOOKMARK", "It's on page 212. I've left it in. I didn't want to lose your place."], ["Is it still good?", "I'm a librarian, Norbert. I don't give reviews."]]],
-	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write WITH?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
-	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to HEAR?", "Gas. I just said."]]],
+	["gus", 7, "", ["cow wants your address"], [["Which cow?", "you know which"], ["WHY?", "christmas card"]], ["shes done one for everybody. took her since march"], [["What does she write with?", "takes her time"], ["Tell her thank you", "she's standing right here norb"]]],
+	["dale", 4, "", ["Whatever you hear tonight, Norbert, it's gas."], [["Nothing's happened yet", "Good. Then I'm early."], ["What am I going to hear?", "Gas. I just said."]]],
 	["kiran", 5, "", ["ur printer called the shop", "like, it dialed us"], [["What did it SAY?", "printer noises. it sounded tired"], ["It's defecting", "it asked if we had any openings"]]],
 	["mom", 2, "+highscore", ["THEY SENT ME A TROPHY NORBERT", "IT'S A LITTLE GNOME WITH HIS HANDS UP"], [["He's SURRENDERING, Mother", "WELL HE SHOULD"], ["You never TOLD me", "YOU NEVER ASKED HON. YOU ASKED WHO MOVED YOUR CHAIR"]], ["DO YOU WANT A GAME AFTER DINNER"], [["Is it a TRAP?", "IT'S PLAYER TWO"], ["I'll bring the quarters", "BRING ONE. YOU WON'T BE LONG"]]],
 	["mom", 4, "+bingo", ["THERE'S STILL CAKE"], [["How MUCH cake?", "IT'S GOT ITS OWN SHELF NOW"], ["I'm coming UP", "BRING TWO FORKS. BRAD'S STILL HERE"]]],
 	["mom", 2, "+loaf", ["THE FROZEN FOOD MAN CALLED. HE WANTS TO KNOW WHAT I HUM"], [["DON'T tell him", "I SAID IT WAS THE FRIDGE"], ["What DO you hum?", "I DON'T KNOW HON. YOU'D HAVE TO ASK THE MEATLOAF"]]],
 	["dale", 2, "+pie", ["Norbert. How does a fella get cherry out of a cuff."], [["Is there cherry on your CUFF, Dale?", "It's gas."], ["Cold water. Then salt.", "...Much obliged."]], ["Asking for a friend."], [["You've got a FRIEND?", "I thought I might, yes."], ["Tell him to use a napkin", "He does. He runs out of napkin before he runs out of pie."]]],
 	["dale", 2, "+forecast", ["Your weather was right today, Norbert."], [["Say that AGAIN", "Fair. With a chance of gas."], ["I looked UP", "That'll do it."]]],
-	["brad", 2, "+crunch", ["bro", "do u ever eat something and just", "cry a little"], [["Every FRIDAY", "ok good. me neither"], ["Is this about a TENDER?", "its about a guy i know. who had a tender"]], ["the code of honor is sick btw"], [["I wrote it in one NIGHT", "u can tell. in a good way"], ["Which rule?", "the dinosaur one. nobody ever thinks about the dinosaur bro"]]],
-	["kiran", 2, "+deadair", ["heard ur show last night", "by accident. i was looking for static"], [["What did you THINK?", "u said \"dead air\" and then there was like four minutes of it", "best part"], ["Are you the one who COUGHS?", "its dusty in here man. its all ur returns"]]],
+	["brad", 2, "+crunch", ["bro", "do u ever eat something and just", "cry a little"], [["Every FRIDAY", "ok good. me neither"], ["Is this about a TENDER?", "its about a guy i know. who had a tender"]], ["the code of honor is sick btw"], [["I wrote it in one night", "u can tell. in a good way"], ["Which rule?", "the dinosaur one. nobody ever thinks about the dinosaur bro"]]],
+	["kiran", 2, "+deadair", ["heard ur show last night", "by accident. i was looking for static"], [["What did you THINK?", "u said \"dead air\" and then there was like four minutes of it", "best part"], ["Are you the one who coughs?", "its dusty in here man. its all ur returns"]]],
 	["gus", 2, "+geese", ["goose is in the truck"], [["Are YOU in the truck?", "was"], ["WHICH goose?", "the one"]], ["hes got the radio on"], [["What's he LISTENING to?", "talk"], ["Give him the truck, Gus", "yep. already signed it over"]]],
-	["quill", 4, "", ["Someone has returned a book you never borrowed."], [["It's a FRAME", "It's a novel, Norbert."], ["What's it ABOUT?", "A man builds a boat in his basement, and can't get it out."]], ["I've put it aside for you."], [["Is that a WARNING?", "It's a recommendation."], ["...How does it END?", "He takes the wall down."]]],
-	["zib", 7, "", ["NORB. WHAT IS A 'NAP'"], [["It's sleeping on PURPOSE", "ON PURPOSE. BOLD"], ["You've WATCHED me do it", "I THOUGHT YOU WERE READING THE CEILING"]], ["I TRIED ONE. I WOKE UP AND IT WAS STILL TODAY"], [["That's the DANGER", "I SAID GOOD MORNING TO EVERYBODY. NOBODY STOPPED ME"], ["Then you did it RIGHT", "I WILL DO ANOTHER. THERE IS SO MUCH TODAY LEFT"]]],
+	["quill", 4, "", ["Someone has returned a book you never borrowed."], [["It's a FRAME", "It's a novel, Norbert."], ["What's it ABOUT?", "A man builds a boat in his basement, and can't get it out."]], ["I've put it aside for you."], [["Is that a WARNING?", "It's a recommendation."], ["...How does it end?", "He takes the wall down."]]],
+	["zib", 7, "", ["NORB. WHAT IS A 'NAP'"], [["It's sleeping on PURPOSE", "ON PURPOSE. BOLD"], ["You've WATCHED me do it", "I THOUGHT YOU WERE READING THE CEILING"]], ["I TRIED ONE. I WOKE UP AND IT WAS STILL TODAY"], [["That's the DANGER", "I SAID GOOD MORNING TO EVERYBODY. NOBODY STOPPED ME"], ["Then you did it right", "I WILL DO ANOTHER. THERE IS SO MUCH TODAY LEFT"]]],
 	["lurk", 7, "", ["i posted something", "my first one"], [["I'm so PROUD", "i deleted it"], ["What did it SAY?", "\"first\"", "it was ninth"]], ["i might do another one"], [["Take your TIME", "i'm very good at that"], ["I'll read it. One view", "two. i'll look too"]]],
 ]
 
@@ -257,14 +257,14 @@ static func threads() -> Array:
 		l.append({"title": "ok so norb was right", "from": "everyone, 11,204 replies", "text": "> FirstGuy: first to say it\n\n> SourceGuy: Source? ...Actually, never mind. I can see it from here.\n\n> Brad_Debunks: he was right about ONE thing",
 			"re": [["\"Thank you. I'd like to thank me.\"", "FirstGuy: speech!\nSourceGuy: source?"], ["\"I was right about ALL the things.\"", "Brad_Debunks: birds, bro. you said the birds were cameras.\nTruthHound_88: Say that a little LOUDER, near a bird."], ["Post nothing. Just tip the hat.", "Everyone: nice fedora\n\nThis thread was locked by TruthHound_88."]]})
 	if ch >= 4:
-		l.append({"title": "The dead mall is NOT DEAD", "from": "TruthHound_88, 3 replies", "text": "The fountain's running. Who's paying the WATER BILL.\n\n> SourceGuy: Source?\n\n> TruthHound_88: The FOUNTAIN.\n\n> SourceGuy: That's a source, to be fair.",
+		l.append({"title": "The dead mall is NOT DEAD", "from": "TruthHound_88, 3 replies", "text": "The fountain's running. Who's paying the water bill.\n\n> SourceGuy: Source?\n\n> TruthHound_88: The fountain.\n\n> SourceGuy: That's a source, to be fair.",
 			"re": [["\"Was that a JOKE, Source Guy?\"", "SourceGuy: Source?\nSourceGuy: ...yes."], ["\"I've got a water bill HERE.\"", "MOM_55: NORBERT THAT'S OURS. PUT IT BACK ON THE FRIDGE"]]})
 	if ch >= 2:
 		l.append({"title": "Poll: what are the birds charging on", "from": "TruthHound_88, 6 votes", "text": "Power lines .......... 4 votes\nThe sun .............. 1 vote\nThey're birds ........ 1 vote (DALE)\n\nI can see who voted, Dale.",
-			"re": [["Vote again. As \"TruthHound_89\"", "Power lines: 5 votes.\n\nTruthHound_89: I also think this. And I'm TALLER."], ["Ban Dale", "GasMan_Dale has been banned for 4 minutes.\n\nGasMan_Dale: I'm parked outside, Norbert."]]})
+			"re": [["Vote again. As \"TruthHound_89\"", "Power lines: 5 votes.\n\nTruthHound_89: I also think this. And I'm taller."], ["Ban Dale", "GasMan_Dale has been banned for 4 minutes.\n\nGasMan_Dale: I'm parked outside, Norbert."]]})
 	l.append({"title": "What do you all look like?", "from": "FirstGuy, 88 replies", "text": "> FirstGuy: first. im normal looking\n\n> SourceGuy: 5'11\". (Source: my mother.)\n\n> BelieverInSurface: I HAVE A HEAD, AND ALSO THE REST",
-		"re": [["\"Six foot. With the hat.\"", "FirstGuy: how tall is the hat\n\nTruthHound_88: That's PERSONAL."], ["\"I'm the one you don't notice.\"", "MOM_55: HE'S IN A CAPE. YOU CAN'T MISS HIM"], ["Post a photo", "Your photo didn't upload. It's 98% thumb."]]})
-	l.append({"title": "Tenders: head first or tail first", "from": "TruthHound_88, 412 replies", "text": "Dinosaur shaped. Asking for a friend. The friend's a DINOSAUR.\n\n> FirstGuy: feet\n\n> SourceGuy: FEET?!\n\n> FirstGuy: i said what i said",
+		"re": [["\"Six foot. With the hat.\"", "FirstGuy: how tall is the hat\n\nTruthHound_88: That's personal."], ["\"I'm the one you don't notice.\"", "MOM_55: HE'S IN A CAPE. YOU CAN'T MISS HIM"], ["Post a photo", "Your photo didn't upload. It's 98% thumb."]]})
+	l.append({"title": "Tenders: head first or tail first", "from": "TruthHound_88, 412 replies", "text": "Dinosaur shaped. Asking for a friend. The friend's a dinosaur.\n\n> FirstGuy: feet\n\n> SourceGuy: FEET?!\n\n> FirstGuy: i said what i said",
 		"re": [["\"Head. So it doesn't have to SEE.\"", "SourceGuy: That's the nicest thing anybody's ever typed here."], ["Ban FirstGuy for \"feet\"", "FirstGuy: first ban!!"]]})
 	return l
 
@@ -859,7 +859,7 @@ static func play(which: String) -> Mini:
 
 class Hats extends Mini:
 	## Is it a fedora? Left for fedora, up for trilby, right for neither.
-	const ASK := [["fedora", "That's a fedora. The brim's a PORCH."], ["trilby", "Trilby. Narrow. Proud. Misunderstood."], ["pie", "That's a PIE. Somebody's WEARING a pie."], ["bowler", "Bowler. For men who say \"hm\"."], ["cat", "That's a cat. It's asleep. Don't MOVE."], ["lamp", "That's a lamp. That's how Steve got in."], ["cone", "That's a cone. It's keeping something OUT."], ["saucer", "That's a CRAFT! That's an actual... it's gone."], ["pan", "That's a pan. I've worn it. I don't recommend it."]]
+	const ASK := [["fedora", "That's a fedora. The brim's a porch."], ["trilby", "Trilby. Narrow. Proud. Misunderstood."], ["pie", "That's a PIE. Somebody's WEARING a pie."], ["bowler", "Bowler. For men who say \"hm\"."], ["cat", "That's a cat. It's asleep. Don't move."], ["lamp", "That's a lamp. That's how Steve got in."], ["cone", "That's a cone. It's keeping something out."], ["saucer", "That's a CRAFT! That's an actual... it's gone."], ["pan", "That's a pan. I've worn it. I don't recommend it."]]
 	var deal: Array = []
 	var i := 0
 	var good := 0
@@ -916,7 +916,7 @@ class Hats extends Mini:
 		return Rect2(area.position + Vector2(60 + k * 260, 400), Vector2(240, 70))
 
 	func _draw() -> void:
-		frame("THE BRIMWATCH EXAM", "Left, up, right. Look at the BRIM.")
+		frame("THE BRIMWATCH EXAM", "Left, up, right. Look at the brim.")
 		var a: Array = deal[i]
 		draw_rect(Rect2(area.position + Vector2(200, 70), Vector2(480, 260)), Color("d8d0b8"))
 		Pic.hat(self, area.position + Vector2(440, 260), 2.6, a[0][0], a[1])
@@ -925,7 +925,7 @@ class Hats extends Mini:
 			draw_rect(slot(k), Color("24352d")); draw_rect(slot(k), UI.GREEN, false, 2)
 			middle(slot(k).get_center() + Vector2(0, 9), ["< FEDORA", "^ TRILBY", "NEITHER >"][k], 27, UI.TEXT, Kit.bold)
 		if show_ > 0.0:
-			middle(area.position + Vector2(440, 382), a[0][1] if show_ < 50 else ("PERFECT. They're sending a CERTIFICATE." if good == 10 else "%d of 10. %s" % [good, "I taught them half of this." if good > 6 else "The light was BAD."]), 25, UI.GREEN if was else Net.RED if show_ < 50 else UI.AMBER, Kit.bold)
+			middle(area.position + Vector2(440, 382), a[0][1] if show_ < 50 else ("PERFECT. They're sending a CERTIFICATE." if good == 10 else "%d of 10. %s" % [good, "I taught them half of this." if good > 6 else "The light was bad."]), 25, UI.GREEN if was else Net.RED if show_ < 50 else UI.AMBER, Kit.bold)
 		text(area.position + Vector2(760, 40), "%d of 10" % good, 26, UI.AMBER, Kit.bold)
 
 
@@ -1078,13 +1078,13 @@ class Flame extends Mini:
 	func press(k: int) -> void:
 		if ended: return
 		if k != now_[0]:
-			_miss(["You \"ok\"ed THAT?", "Forty links. For WHAT?", "Your mom doesn't say hi.", "You've locked the wrong thread."][k])
+			_miss(["You \"ok\"ed THAT?", "Forty links. For what?", "Your mom doesn't say hi.", "You've locked the wrong thread."][k])
 			return
 		run += 1
 		glow = 1.0
 		poof(area.position + Vector2(440, 150), "%d WON" % run if run % 6 == 0 else "", UI.AMBER if run % 6 == 0 else UI.GREEN, 18 if run % 6 == 0 else 5)
 		Sound.play("key", 0.0)
-		last = [["They've deleted their account.", "Devastating.", "He's typing. He's stopped."], ["They're reading all forty.", "Link nineteen got them.", "One of them was a recipe."], ["She does say hi.", "They've said hi back.", "Now they're all chatting. It's LOVELY."], ["Locked. Swept. Mopped.", "Peace has been restored.", "And stay first."]][k][randi() % 3]
+		last = [["They've deleted their account.", "Devastating.", "He's typing. He's stopped."], ["They're reading all forty.", "Link nineteen got them.", "One of them was a recipe."], ["She does say hi.", "They've said hi back.", "Now they're all chatting. It's lovely."], ["Locked. Swept. Mopped.", "Peace has been restored.", "And stay first."]][k][randi() % 3]
 		if run >= GOAL: _out()
 		else: deal()
 

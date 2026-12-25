@@ -9,14 +9,14 @@ static func play(_which := "") -> Mini:
 
 static func go(g: Game) -> void:
 	g.lock()
-	await g.say("Norb", "Then it was SUNNY. For four days. Nobody got waved at. Kiran stopped singing. ...There's a hose behind our hedge.")
+	await g.say("Norb", "Then it was sunny. For four days. Nobody got waved at. Kiran stopped singing. ...There's a hose behind our hedge.")
 	g.hush()
 	await g.ui.fade(1.0, 0.5)
 	await g.ui.fade(0.0, 0.1)
 	var k := await g.play(Sunny.new())
 	Neighbors.box()["wave_hose"] = k
 	g.lock()
-	await g.say("Norb", "It rained on Friday. I put the hose back. I've never been so glad to see a CLOUD.")
+	await g.say("Norb", "It rained on Friday. I put the hose back. I've never been so glad to see a cloud.")
 	g.hush()
 	g.loose()
 
@@ -107,7 +107,7 @@ class Sunny extends Mini:
 			Sound.play("whoosh", -8.0, 1.3)
 
 	func _draw() -> void:
-		frame("FOUR SUNNY DAYS", "%s squirts his windshield. Make him wipe it at somebody: that's a WAVE." % Controls.key("use"))
+		frame("FOUR SUNNY DAYS", "%s squirts his windshield. Make him wipe it at somebody: that's a wave." % Controls.key("use"))
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 380))
 		draw_rect(r, Color("8accec"))
