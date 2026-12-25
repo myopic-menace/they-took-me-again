@@ -6,7 +6,7 @@ extends RefCounted
 ## Extras.box("homes"): eve_<home>_<id> (an odd evening that came to two stars or more).
 
 const FACTS := [["hm_court", "Most people hide the spare key within six feet of the door. I'm not saying that to be HELPFUL. I'm saying MOVE it."],
-	["@Lady With A Leash", "A dog can tell what time you'll be home by how much of your smell is LEFT. You run out at about five thirty."],
+	["@Lady With A Leash", "A dog knows it's going for a walk before you do. He's seen how you look at your SHOES."],
 	"One letter in every thirty goes to the wrong house. Somewhere out there, a man's got all my COUPONS.",
 	"There was a parrot who called a cab. It CAME. Nobody's ever explained the tip.",
 	"Lightning's hotter than the sun. For about as long as it takes to say \"ow\"."]

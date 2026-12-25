@@ -309,7 +309,7 @@ func race(i: int) -> int:
 		_prize()
 		if firsts().size() >= DerbyGames.HILLS.size() and "dy_helmet" not in G.owned:
 			G.owned.append("dy_helmet")
-			g.ui.toast("They've given me a CRASH HAT", "For all five hills. It's in the wardrobe.", UI.GREEN)
+			g.ui.toast("They've given me a HELMET", "For all five hills. It's in the wardrobe.", UI.GREEN)
 	g.loose()
 	_on = false
 	var who: String = ["Some Kid", "Dolores"].pick_random()

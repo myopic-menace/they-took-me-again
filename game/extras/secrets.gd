@@ -89,10 +89,10 @@ const ASKED := {
 ## For when he's explaining things (explain.gd).
 const FACTS := ["The average person's got thirteen secrets. Five of them, they've never told ANYBODY. I've told my hat all of mine.", "You can tell a lot from a drawer. That's why mine's got a sign on it.", "Everybody's got one drawer with batteries, string, and a key. It's the same key. It's the same DRAWER.",
 	"The word \"sleuth\" used to mean a dog. I'm not offended.", "Glitter's never been fully cleaned up. Any of it. Anywhere. EVER.", "A fingerprint lasts for years on paper. That's why I use a spork.", "A group of witnesses is called a brunch.",
-	"The first detectives were burglars. They just swapped which side of the window they were on.", "A secret weighs more than a normal thought. It's why I need the big chair.", "Koalas have fingerprints. They look just like ours. There are koalas in PRISON.",
+	"The first detectives were burglars. They just swapped which side of the window they were on.", "A secret weighs more than a normal thought. It's why I need the big chair.", "Invisible ink's older than the pencil. People had something to HIDE before they had anything to write it with.",
 	["@Mrs. Hendershot", "Your logbook's evidence, legally. So's your casserole. I've got it in a bag."], ["@Mrs. Hendershot", "Curtains were invented so that people would wonder."],
 	["@Sheriff Buckley", "The longest police stakeout in history was four years. It turned out to be a coat."], ["@Kiran", "I know there's something in that drawer. The drawer knows I know."], ["@Dot", "Nobody blinks less than you. I've timed it. I blinked."],
-	["@Wanda", "You hear eleven secrets an hour at a diner counter. Nine of them are about gravy."], ["@Ms. Quill", "The oldest library fine in the world was two hundred and eighty eight years late. They let him OFF."],
+	["@Wanda", "You hear eleven secrets an hour at a diner counter. Nine of them are about gravy."], ["@Ms. Quill", "Somebody's checked out the book on keeping secrets, Ms. Quill. I notice you haven't said WHO."],
 	["@Regular Steve", "Regular people hide things in the freezer. Behind the peas. I'm just saying what's REGULAR."], ["@Mom", "A mother can hear a cookie tin through two floors and a radio. It's been tested. It was tested on ME."], ["night", "Seventy percent of secrets happen after dark. The rest are lunch."]]
 const AGAIN := 150.0 # seconds till somebody's got something new to say
 const CROSS := 120.0 # and till they've got over what he said

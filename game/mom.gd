@@ -32,13 +32,13 @@ const LOOKS := {
 	"goovend": "\"Exact feelings only.\" I've got a purse full.",
 	"yogurt": "Somebody's name's on it. That's just MANNERS.",
 	"hab_couch": "It's a couch, facing the wall. I've been to houses like that.",
-	"hab_stove": "There's a shoe in it. It wants another ten minutes.",
+	"hab_stove": "There's a shoe in it. It needs another ten minutes.",
 	"hab_fridge": "A smaller fridge. They're doing their best.",
 	"helm": "\"GO\" and \"APOLOGIZE\". I could use one of those in the kitchen.",
 	"globe": "There's nothing on it but Ohio. That's about right.",
 	"porthole": "That's everybody I've ever met. Down there. And I left the iron on.",
 	"lostfound": "They could do with a system.",
-	"files": "It wants alphabetizing. It wants an ALPHABET.",
+	"files": "It needs alphabetizing. It needs an ALPHABET.",
 	"incident": "\"Days since last incident: 0.\" Is that me? I'm so sorry.",
 	"gusreview": "\"Five stars. - Gus.\" So THAT'S where he goes.",
 	"fountain": "It threw a coin at me. I threw it back. We did that for a while.",
@@ -58,7 +58,7 @@ const LOOKS := {
 	"zibdown": "It's dark down there. Somebody ought to put a boy in it.",
 	"contube": "No, thank you. I get dizzy on an escalator.",
 }
-const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That wants a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that."]
+const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that."]
 const ACTUALLYS := ["I don't like to say anything. But since you ASK.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand HERE.", "You know what'd fix that? A lid."]
 const FILES := "I've got my purse, hon. That's all the files I need."
 const TEAM := {"@Wanda, 1989": "b_wanda", "@Ida, 1989": "b_ida", "@Walt, 1989": "b_walt"}
@@ -371,7 +371,7 @@ func steps() -> Array:
 				["Blurna", "Thirty years I've fed this ship. Nobody's ever fed ME."], ["Barb", "I know, sweetie. I know. It's always the cook."], ["Blurna", "...The pilot's boss wants to see you. On the bridge. She's in a mood. It's her boy's hatch day."]])
 			s.done("b_blurna")}},
 
-	{"id": "b_bridge", "hero": "Barb", "no_cases": true, "place": "ship", "back": "lunch", "goal": "Meet the boss", "sub": "The bridge. End of the main corridor. She's got rollers in.", "at": "@Glorna", "need": ["b_glorna"], "cast": cast,
+	{"id": "b_bridge", "hero": "Barb", "no_cases": true, "place": "ship", "back": "lunch", "goal": "Meet the boss", "sub": "The bridge. End of the main corridor. She's got her curlers in.", "at": "@Glorna", "need": ["b_glorna"], "cast": cast,
 		"on": {"@Glorna": func() -> void:
 			g.lock()
 			var o: Person = g.place.folk["Glorna"]
@@ -456,8 +456,8 @@ func steps() -> Array:
 			g.hush()
 			await g.wait(1.0)
 			await say("Little Zib", "...What are you?")
-			var i := await g.ask(["\"I'm a mom.\"", "\"I'm a human, hon.\"", "\"I'm a bit lost, to be honest.\""])
-			await say("Barb", ["I'm a mom.", "I'm a human, hon.", "I'm a bit lost, to be honest with you."][i])
+			var i := await g.ask(["\"I'm a mom.\"", "\"I'm a human, hon.\"", "\"I'm a little lost, to be honest.\""])
+			await say("Barb", ["I'm a mom.", "I'm a human, hon.", "I'm a little lost, to be honest with you."][i])
 			await say("Little Zib", ["We've got one of those.", "No, you're not. Humans have WHEELS. ...That's a very good costume, though.", "You can be lost here. It's a base."][i])
 			await say("Little Zib", "It's too loud out there. And everybody looks at you.")
 			await say("Barb", "...")
@@ -635,7 +635,7 @@ class Sew extends Mini:
 	const HOLES := {"g_left": Vector2(-1, 0), "g_up": Vector2(0, -1), "g_right": Vector2(1, 0), "g_down": Vector2(0, 1)}
 	const WAY := ["g_left", "g_right", "g_up", "g_down", "g_right", "g_left", "g_down", "g_up"]
 	const TALK := ["Barb: \"Cold out?\"  Guard: \"...It's SPACE.\"", "Barb: \"Have they got you on nights?\"  Guard: \"What's a night?\"", "Barb: \"You must get to meet people.\"  Guard: \"I tell them to HALT.\"", "Barb: \"And do they?\"  Guard: \"...Yes. And then nobody knows what to say.\"",
-		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Have another go.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
+		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Try again.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
 	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for LOOKS.\"", "Guard: \"Is it meant to go through the PANTS?\""]
 	var n := 0
 	var slips := 0

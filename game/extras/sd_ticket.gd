@@ -14,7 +14,7 @@ const DOT := "Dot"
 const NAMES := {HIM: "b8c0e8"}
 const LOOKS := {HIM: {"skin": "a87a5a", "hair": "2e2a2a", "hair_style": "short", "beard": "tache", "top": "3a4a78", "legs": "2a3048", "hat": "cap", "hat_c": "2a3458", "badge": true, "tie": "1e2230", "tall": 1.12, "wide": 0.86}}
 const FACTS := ["The first parking meter was in Oklahoma City, in 1935. It was a nickel. The first guy to get a ticket was a REVEREND. He said he'd gone to get change.",
-	"A car's parked ninety-five percent of its life. So it isn't transportation. It's a very small ROOM.", "A stop sign's got eight sides so you can tell it from BEHIND. Somebody thought about the people behind it."]
+	"A meter maid walks ten miles a day, and everybody she meets is LATE.", "A stop sign's got eight sides so you can tell it from BEHIND. Somebody thought about the people behind it."]
 const AT := [72.4, 36.7]
 const PLATES := ["NOTACAR", "HAT 1", "TRUTH 88"]
 const PLATED := [

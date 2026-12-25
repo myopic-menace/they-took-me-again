@@ -17,7 +17,7 @@ const FACTS := [
 	"Niagara Falls moves back about a foot a year. It's LEAVING. It's just being polite about it.",
 	"If the Sun went out, it'd be eight minutes before anybody knew. I'd want it in WRITING.",
 	"There's a man whose job is to call the Moon and see how far away it is. It's always \"a little farther\".",
-	"It rains diamonds on Saturn. Nobody's got a BUCKET that far.",
+	"The sunsets on Mars are BLUE. So one of us has got it the wrong way around.",
 	"A shepherd moon is a little one that keeps a planet's rings tidy. Nobody ASKED it to. It just goes around.",
 	["@Mom", "The first babysitter's list had two things on it. They were both \"don't\"."],
 	["@Mrs. Hendershot", "A night watchman used to shout \"All's well\", every hour. It woke EVERYBODY up. But they felt better."],

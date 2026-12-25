@@ -138,7 +138,7 @@ func _evening() -> void:
 	var first := not box().has("ups")
 	if first or ups < int(box().ups): box()["ups"] = ups
 	if ups == 0 and not g.robot: box()["sat"] = true
-	await talk([["Mom", ["I never got up ONCE. I've gone a bit numb.", "I only got up one time. That's as good as a holiday.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
+	await talk([["Mom", ["I never got up ONCE. I've gone a bit numb.", "I only got up one time. That's as good as a vacation.", "That was very restful, hon. I got quite a lot done."][mini(ups, 2)]]])
 	if not first and ups > 0: g.bark("The best I've done is %s. She's FAST, for somebody who's sitting down." % ("one" if int(box().ups) == 1 else str(int(box().ups)) if int(box().ups) else "NONE"))
 
 
@@ -323,7 +323,7 @@ func _sheriff() -> void:
 	if G.did("cn_j_dale"):
 		_again(["He's got his hand over his mouth. He's doing REALLY well.", "He winked. He's no good at it. It's BOTH eyes."])
 		return
-	await talk([["Norb", "Dale. Can you keep a secret?"], ["Sheriff Buckley", "No."], ["Norb", "It's a BIRTHDAY."], ["Sheriff Buckley", "Oh, don't tell me whose. I'll go red."], ["Norb", "It's Mother's."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Barb's? But Barb does MINE. She does everybody's. There's a card through that door every March, with a five in it. I'm sixty three."], ["Norb", "And when's HERS?"], ["Sheriff Buckley", "I never asked. I've got a badge, Norbert. It's my whole job. And I never even ASKED."]])
+	await talk([["Norb", "Dale. Can you keep a secret?"], ["Sheriff Buckley", "No."], ["Norb", "It's a BIRTHDAY."], ["Sheriff Buckley", "Oh, don't tell me whose. I'll go red."], ["Norb", "It's Mother's."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Barb's? But Barb does MINE. She does everybody's. There's a card through that door every March, with a five in it. I'm forty eight."], ["Norb", "And when's HERS?"], ["Sheriff Buckley", "I never asked. I've got a badge, Norbert. It's my whole job. And I never even ASKED."]])
 	var i := await pick("cn_dale", ["\"What would she LIKE, Dale?\"", "\"Nobody did. It's not just you.\"", "\"You're not going to CRY, are you?\""])
 	await talk([[["Sheriff Buckley", "She likes to know you've got a coat."], ["Norb", "That's not a PRESENT."], ["Sheriff Buckley", "No. I suppose it's one she gives."]], [["Sheriff Buckley", "That's worse. That's a whole TOWN of us."], ["Norb", "...Yeah."]], [["Sheriff Buckley", "It's the DUST. It's dusty, in the law."]]][i])
 	await talk([["Sheriff Buckley", "She'll be by at noon, with my sandwich. She'll look right at me, and I'll go."], ["Norb", "Then don't BE here. Go and guard something."], ["Sheriff Buckley", "Guard what?"], ["Norb", "Wanda's got an oven."], ["Sheriff Buckley", "...I could guard an oven."]])

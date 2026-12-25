@@ -12,7 +12,7 @@ const INFO := {"name": "Paws & Effect", "sign": "PAWS & EFFECT", "wide": 6.6, "w
 const NAMES := {"Dr. Pawlowski": "b8e08a"}
 const LOOKS := {"Dr. Pawlowski": {"skin": "e0b090", "hair": "d8d0c0", "hair_style": "pony", "top": "6ab0a0", "legs": "4a6a70", "belly": 0.3, "tall": 1.08}}
 const NEWS := {"sv_vt": {"when": ["card", 14], "in": "pudding", "thing": "sv_vt_door", "say": ["A vet", "Paws & Effect. They need somebody the animals will TRUST. I've got one of those faces. I've got mustard on it, but still."], "c": "b8e08a"}}
-const FACTS := ["A group of cats is a clowder. A group of clowders is a PROBLEM.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with WHAT.",
+const FACTS := ["A dog gets a cone so that he can't make it worse. I just get TOLD. I'd sooner have the cone.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with WHAT.",
 	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never NOTICES."], ["@Dr. Pawlowski", "She's been bitten by nine kinds of animal, and one kind of parent."]]
 const HELLO := [["Dr. Pawlowski", "Shh. There's a hen asleep. What've you got?"], ["Norb", "Nothing. I'm not a PATIENT."], ["Dr. Pawlowski", "Have you got two hands?"], ["Norb", "That's a very personal question."], ["Dr. Pawlowski", "I can listen to a heart, or I can keep the animal calm. I can't do both. My last helper was allergic."],
 	["Norb", "To WHAT?"], ["Dr. Pawlowski", "To helping. Three dollars for each one that goes home happy. They'll tell you what they want. You've just got to know who's talking."]]

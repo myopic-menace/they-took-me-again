@@ -16,7 +16,7 @@ const MEDALS := {"sp_gear": ["Fully Equipped", "Everything in the catalog. I was
 	"sp_jobs": ["Discreet Inquiries", "Fifteen secrets. I've told NOBODY. I've told Biscuits.", "Do every job that's left behind the loose brick."],
 	"sp_state": ["A Government", "Population: one. Possibly two. She's thinking about it.", "Get allowed to order from the last page of the catalog."]}
 const FACTS := ["During the war they trained a cat to be a spy. It cost twenty million dollars. It went to look at a TAXI.", "Invisible ink's just lemon juice. Every lemon's a LETTER, if you think about it. I think about it.",
-	"No two people have the same fingerprints. A koala's look just like OURS. I'm not saying anything. I'm saying KOALA.", "Pigeons used to carry cameras. They'd take a hundred pictures. Ninety nine of them were of the OTHER pigeons.",
+	"The spy's never the man in the dark glasses. It's the one who holds the door. Say thank you. But say it SLOWLY.", "Pigeons used to carry cameras. They'd take a hundred pictures. Ninety nine of them were of the OTHER pigeons.",
 	"The first rule of tailing somebody is, don't look at them. The second rule is, don't look at anything ELSE for too long, either.", "A code's when you swap the words. A cipher's when you swap the letters. If you mix them up, that's a SANDWICH.",
 	["basement", "There's a loose tile in here with a secret behind it. It's more TILE."], ["night", "This is when the satellites are easiest to see. It's also when I'm easiest to see. By SATELLITE."], ["@Sheriff Buckley", "You leave prints on everything you touch. You could follow his from here to the DOUGHNUTS."]]
 

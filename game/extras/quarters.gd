@@ -17,7 +17,7 @@ const FACTS := [
 	"Wrapping paper is sold by the yard and regretted by the FOOT.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of QUARTERS."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my LOCKER."],
-	"A pigeon can tell a Monet from a Picasso. They've TESTED it. Nobody's asked the pigeon which one it likes.",
+	"A quarter's got a hundred and nineteen ridges on it. A dime's got a hundred and eighteen. And the dime KNOWS.",
 	"The first lawn mower was invented by a man who trimmed carpets. He looked outside and thought, \"That. But BIGGER.\"",
 	"Receipts fade. It's the heat. In five years nobody'll be able to prove I bought ANYTHING.",
 ]

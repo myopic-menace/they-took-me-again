@@ -22,7 +22,7 @@ const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. T
 	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see THEM. And they can see that I've SEEN them."]]
 const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a CHAIR.", "Ride the bicycle three miles."]}
 const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
-	"Popsicles were invented by an eleven year old who left his drink OUTSIDE. I've left lots of drinks outside.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
+	"A bicycle's the only thing on the road that runs on LUNCH.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
 const CASES := [
 	{"id": CASE, "from": 2, "sticker": "locked", "tell": 3, "post": ["BICYCLE FOUND IN HEDGE", "Hedge will not be charged", "A bicycle reported stolen thirty years ago has turned up next to the place it was left. \"We never stopped looking,\" said the Sheriff, who was then asked when he had started. The file has been closed. It was in crayon."],
 		"title": "The Bicycle Job", "lead": "Somebody took my bicycle, thirty years ago. The Sheriff's finally got to it. I was next in the PILE.",

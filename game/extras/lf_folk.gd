@@ -182,7 +182,7 @@ const RUMORS := [
 const MEDALS := {"lf_vine": ["A Reliable Source", "Everything I know, I heard from SOMEBODY. That's called a network.", "Hear seven rumors through to the end."]}
 const FACTS := ["Sidewalks get wider the closer you are to a bank. I've MEASURED.", "If two people walk side by side, one of them's always half a step ahead. That's the one who picked the RESTAURANT.", "A block isn't a length. It's an OPINION. In Portland it's two hundred feet.",
 	["@Piano Tuner", "There's twelve thousand parts in a piano. You only get to touch eighty eight. That's a COVER UP."], ["@Man Walking Backwards", "Somebody walked backward from California to New York. He had little mirrors. He never saw New York COMING."],
-	["@Retired Pilot", "The two pilots don't eat the same dinner. In case of the FISH."], ["@Baker On The Early Shift", "A baker's dozen's thirteen because of a LAW. Somebody got caught with a small loaf."], ["@Teenager", "Teenagers were invented in 1944. Before that you just got a JOB."]]
+	["@Retired Pilot", "The two pilots don't eat the same dinner. In case of the FISH."], ["@Baker On The Early Shift", "A neighborhood's as far as you can go and still know whose dog that IS."], ["@Teenager", "Teenagers were invented in 1944. Before that you just got a JOB."]]
 const DUE := 5 # how many times each rumor's told
 
 

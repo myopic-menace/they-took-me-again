@@ -71,7 +71,7 @@ const NAMES := {"Hollis": "a8c4d4", "Augie": "ff9a78", "Posy": "ffd460", "Moe": 
 	"Burt": "f0dca0", "Enid": "f0a8b8", "Mortimer": "e8c878", "Ivy": "b0dc88", "Wendell": "a8c8f0", "Candace": "ff9aa4", "Mr. Foley": "e0b080", "Arnie": "ffd060"}
 const FACTS := ["Moving is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
 	"Lava's about two thousand degrees. Carpet's about seventy. You can't tell by LOOKING.",
-	"A stopped clock's right twice a day. That's better than the NEWS.",
+	"People keep the box the TV came in. For years. They think one day it's going to want to go BACK.",
 	"The average house has three hundred thousand things in it. The basement's doing its share of that by ITSELF.",
 	["@Ivy", "Plants breathe out what we breathe in. We're in a LOOP with them. Nobody signed anything."],
 	["@Miss Delphine", "A piano's got two hundred and thirty strings. That's two hundred and thirty OPINIONS."],

@@ -9,7 +9,7 @@ const ENOUGH := 7 # stations heard to the end, and it's a night
 const LAST := ["swap", "golf"] # and on the last night, these two have to be among them: it's how it ends
 const GAP := 240.0
 
-const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Cows have a best friend. They get upset if you split them UP. Somebody did a STUDY.",
+const FACTS := ["Radio goes further at NIGHT. It bounces off the sky. So the sky's in on it.", "Some of the hiss between the stations is left over from the start of the UNIVERSE. So don't turn it off. It's in the middle of something.",
 	["@Gus", "A cow can tell north from south, Gus. All she needs is a CAR."]]
 
 const MEDALS := {"airwaves": ["It's All Connected", "Four nights, and I heard it ALL. I've been saying it for YEARS.", "Hear most of the radio stations out, four nights running."]}

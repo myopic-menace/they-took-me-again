@@ -233,7 +233,7 @@ const FACTS := [
 	"A sunflower follows the sun when it's young. When it's older it picks a side and stays there. RESPECT.",
 	"A tomato's a fruit. The Supreme Court said it was a vegetable. In 1893. For TAXES.",
 	["@Groundskeeper", "They used to picnic in graveyards. Before there were parks. Whole families, with a HAM."],
-	["@Woman With Three Leashes", "A dog's nose print is like a fingerprint. There's no two the same. So there could be a FILE."],
+	["@Woman With Three Leashes", "Everybody goes around a park the same way. Nobody decided it. There's no SIGN. I went the other way once, and I met EVERYBODY."],
 	["@Kid With A Clipboard", "The jungle gym was invented by a man who wanted kids to understand the fourth DIMENSION. It's in the patent."],
 	["@Man With One Tomato", "They thought tomatoes were poison for two hundred years. It was the PLATES."],
 	["@Old Man At The Board", "The first chess machine beat everybody in Europe. There was a man inside it. There's ALWAYS a man inside it."],

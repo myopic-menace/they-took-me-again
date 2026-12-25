@@ -17,7 +17,7 @@ const LOOKS := {
 	"Theo": {"skin": "e8c0a0", "hair": "e0c070", "hair_style": "short", "top": "4a7ac0", "pat": 16, "legs": "5a4a3a", "shorts": true, "tall": 0.62},
 	"Priya": {"skin": "a87450", "hair": "241c1c", "hair_style": "long", "top": "e06a8a", "legs": "4a4a7a", "glasses": "c84a3a", "tall": 0.65},
 	"Oscar": {"skin": "7a4e36", "hair": "1e1816", "hair_style": "short", "top": "e8a03a", "legs": "3a5a4a", "tall": 0.58}}
-const FACTS := ["Children ask about three hundred questions a day. Then somebody tells them to stop. I'd like to know WHO.", "\"Why?\" is the best question there is. It works on EVERYTHING. It even works on \"why?\"."]
+const FACTS := ["The fireman's pole was invented by a man who couldn't wait for the stairs. That's all a job IS. It's something you couldn't wait to do.", "\"Why?\" is the best question there is. It works on EVERYTHING. It even works on \"why?\"."]
 ## Each child's way down. What's asked, and three things he could say. It doesn't matter which: they'll ask why. Then the one that ends it.
 const DOWN := [
 	{"who": "Priya", "asks": "What do you DO?",
