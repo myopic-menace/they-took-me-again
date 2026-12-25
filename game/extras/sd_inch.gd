@@ -105,17 +105,21 @@ static func got() -> Array:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE or not can(p): return
-	if not p.things.has("sd_in_strip"): p.put("sd_in_strip", STRIP[0], STRIP[1], 0, {"pen": int(over())}, {"id": "sd_in_strip", "name": "A strip of numbers", "reach": 1.2, "free": true})
+	if not p.things.has("sd_in_strip"):
+		p.put("sd_in_strip", STRIP[0], STRIP[1], 0, {"pen": int(over())}, {"id": "sd_in_strip", "name": "A strip of numbers", "reach": 1.2, "free": true})
+		p.things.sd_in_strip.at = Vector3(STRIP[0], 0, STRIP[1] + 0.6)
 	if Sides.at(SIDE.id) == Sides.WAITING: return
 	if not p.things.has("sd_in_marks"):
 		p.put("sd_in_marks", MARKS[0], MARKS[1], 90, {}, {"id": "sd_in_marks", "name": "The door frame", "reach": 1.1, "free": true})
-		p.things.sd_in_marks.at = Vector3(MARKS[0] + 0.4, 0, MARKS[1])
+		p.things.sd_in_marks.at = Vector3(MARKS[0] + 0.7, 0, MARKS[1]) # where he stands, or there's wall in between
 	if has("strip") and not p.things.has("sd_in_hoops"):
 		p.put("sd_in_hoops", HOOPS[0], HOOPS[1], 0, {}, {"id": "sd_in_hoops", "name": "Craig's hoops", "reach": 2.2, "free": true})
 	if not p.things.has("sd_in_gate"):
 		var c := garden(p)
 		p.put("sd_in_gate", c.x + GATE[0], c.y + GATE[1], 0, {"hung": int(has("horse"))}, {"id": "sd_in_gate", "name": "A gate", "reach": 1.5, "free": true})
-	if not p.things.has("sd_in_master"): p.put("sd_in_master", MASTER[0], MASTER[1], 0, {}, {"id": "sd_in_master", "name": "The first yardstick", "reach": 1.2, "free": true})
+	if not p.things.has("sd_in_master"):
+		p.put("sd_in_master", MASTER[0], MASTER[1], 0, {}, {"id": "sd_in_master", "name": "The first yardstick", "reach": 1.2, "free": true})
+		p.things.sd_in_master.at = Vector3(MASTER[0], 0, MASTER[1] + 0.6)
 	if not p.things.has("sd_in_bench"): p.put("sd_in_bench", BENCH[0], BENCH[1], 0, {"mane": int(over()), "bare": int(has("horse"))}, {"id": "sd_in_bench", "name": "A workbench", "reach": 1.4, "free": true})
 	_out(p)
 
@@ -133,6 +137,7 @@ static func _who(p: Place) -> Array:
 
 static func _out(p: Place) -> void:
 	if Game.me == null or Game.me.norb == null or Game.me.place != p: return
+	if p.things.has("@Birdie") and on("store"): p.things["@Birdie"].reach = 2.4 # from the front of the counter, or it's the keys behind her that get the button
 	for q: Array in _who(p):
 		var d: float = Game.me.norb.position.distance_to(q[2])
 		if not p.folk.has(q[0]) and q[4] and light() and d < FAR:
@@ -651,8 +656,9 @@ class Measure extends Mini:
 		text(a + Vector2(140, 82), "MOTHER'S STICK", 18, Color("2a3420"), Kit.bold)
 		text(a + Vector2(140, 240), "HIS TAPE", 18, Color("2a3420"), Kit.bold)
 		if gone > 0.8:
-			middle(a + Vector2(706, 78), "36", 40, Color("fff4d8"), Kit.bold)
-			middle(a + Vector2(706, 262), "34", 40, Color("fff4d8"), Kit.bold)
+			for q: Array in [["36", 40.0], ["34", 224.0]]:
+				draw_rect(Rect2(a + Vector2(676, q[1]), Vector2(60, 48)), Color("1c1f20"))
+				middle(a + Vector2(706, q[1] + 38), q[0], 40, Color("fff4d8"), Kit.bold)
 
 
 class Toss extends Mini:
@@ -843,7 +849,7 @@ class Sort extends Mini:
 			var side := 0 if CARDS[i][2] else 1
 			_card(a + Vector2([142, 690][side], 76 + c[side] * 54), i, true)
 			c[side] += 1
-		if n < CARDS.size(): _card(a + Vector2(416 + way * slide * 260.0, 175), n, false)
+		if n < CARDS.size(): _card(a + Vector2(416 + way * slide * 120.0, 175), n, false)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
 		middle(a + Vector2(416, 385), says, 24, UI.GREEN if gone > 0.0 else UI.TEXT, Kit.hand)
 
@@ -857,6 +863,7 @@ class Heels extends Mini:
 	var left := 2.6
 	var in_ := 0.0 # how many sticks are under
 	var on := false
+	var looked := false
 	var seen := 0.0
 	var caught := 0
 	var told := 0.0
@@ -899,7 +906,8 @@ class Heels extends Mini:
 				left = 0.6 / kind
 				Sound.play("hum", -10.0)
 			Doing.HUM:
-				doing = Doing.UP if randf() < 0.25 else Doing.DOWN
+				doing = Doing.UP if looked and randf() < 0.25 else Doing.DOWN # he only fools him once he's seen him do it
+				looked = true
 				left = randf_range(0.8, 1.7)
 			_:
 				doing = Doing.UP
@@ -972,6 +980,13 @@ class StepBack extends Mini:
 	var k := 0.0 # how far back he is
 	var on := false
 	var gone := 0.0
+	var back: Bench
+
+	func begin() -> void:
+		back = Bench.new()
+		back.clip_contents = true
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(back)
 
 	func hold() -> bool: return Input.is_action_pressed("g_use") or Input.is_action_pressed("g_down") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
@@ -999,22 +1014,27 @@ class StepBack extends Mini:
 
 	func _draw() -> void:
 		frame("UNDER THE WORKBENCH", "Hold %s to step back" % Controls.key("use") if gone <= 0.0 else "")
-		var a := area.position + Vector2(24, 62)
 		var i := 0
 		while i < PATH.size() - 2 and k > PATH[i + 1][0]: i += 1
 		var w := smoothstep(PATH[i][0], PATH[i + 1][0], k)
-		var z := lerpf(PATH[i][3], PATH[i + 1][3], w)
-		var mid := Vector2(PATH[i][1], PATH[i][2]).lerp(Vector2(PATH[i + 1][1], PATH[i + 1][2]), w)
-		draw_set_transform(a + Vector2(416, 173) - mid * z, 0.0, Vector2(z, z))
-		_bench()
-		draw_set_transform(Vector2.ZERO)
-		for r: Rect2 in [Rect2(area.position, Vector2(880, 62)), Rect2(area.position + Vector2(0, 408), Vector2(880, 132)), Rect2(area.position, Vector2(24, 540)), Rect2(area.position + Vector2(856, 0), Vector2(24, 540))]: draw_rect(r, Color("121416"))
-		for r: Rect2 in [Rect2(-900, -900, size.x + 1800, area.position.y + 900), Rect2(-900, area.end.y, size.x + 1800, 900), Rect2(-900, -900, area.position.x + 900, size.y + 1800), Rect2(area.end.x, -900, 900, size.y + 1800)]: draw_rect(r, Color("08090a"))
-		text(area.position + Vector2(24, 40), top_line, 30, UI.GREEN, Kit.bold) # over the edge of it, which came out over the words
-		if gone <= 0.0: middle(Vector2(area.get_center().x, area.end.y - 18), "Hold %s to step back" % Controls.key("use"), 21, UI.TEXT)
-		middle(a + Vector2(416, 385), line(), 26, UI.GREEN if gone > 0.0 else UI.TEXT, Kit.hand)
+		var a := area.position + Vector2(24, 62)
+		back.position = a
+		back.size = Vector2(832, 346)
+		back.zoom = lerpf(PATH[i][3], PATH[i + 1][3], w)
+		back.mid = Vector2(PATH[i][1], PATH[i][2]).lerp(Vector2(PATH[i + 1][1], PATH[i + 1][2]), w)
+		back.glow = minf(1.0, gone)
+		back.queue_redraw()
+		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
+		middle(a + Vector2(416, 385), line(), 24, UI.GREEN if gone > 0.0 else UI.TEXT, Kit.hand)
 
-	func _bench() -> void:
+
+class Bench extends Control:
+	var zoom := 1.0
+	var mid := Vector2.ZERO
+	var glow := 0.0
+
+	func _draw() -> void:
+		draw_set_transform(size / 2 - mid * zoom, 0.0, Vector2(zoom, zoom))
 		draw_rect(Rect2(-600, -400, 2000, 730), Color("8a9a8c"))
 		for i in 12: draw_rect(Rect2(-60 + i * 84, 10, 74, 120), Color("7a5a3c"))
 		for i in 12: draw_circle(Vector2(-23 + i * 84, 74), 5, Color("c8a858"))
@@ -1030,7 +1050,6 @@ class StepBack extends Mini:
 		draw_string(Kit.hand, Vector2(538, 328), "WHOA", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("3a3430"))
 		draw_colored_polygon(PackedVector2Array([Vector2(210, 128), Vector2(290, 140), Vector2(390, 156), Vector2(480, 140), Vector2(560, 116), Vector2(566, 182), Vector2(212, 186)]), w) # it sits lower in the middle
 		for i in 3: draw_line(Vector2(222, 146 + i * 13), Vector2(556, 150 + i * 13), d, 1.5)
-		draw_line(Vector2(210, 128), Vector2(560, 116), Color(0, 0, 0, 0.0), 1)
 		draw_colored_polygon(PackedVector2Array([Vector2(520, 130), Vector2(566, 160), Vector2(650, 74), Vector2(606, 40)]), w) # where the tools hang
 		draw_colored_polygon(PackedVector2Array([Vector2(600, 36), Vector2(652, 44), Vector2(712, 92), Vector2(694, 116), Vector2(640, 92)]), w)
 		draw_circle(Vector2(700, 104), 13, Color("7a828a")) # a vise, for a nose
@@ -1038,7 +1057,7 @@ class StepBack extends Mini:
 		draw_circle(Vector2(650, 66), 5, Color("2a2018")) # a knot
 		for q: float in [606.0, 632.0]: draw_colored_polygon(PackedVector2Array([Vector2(q, 42), Vector2(q + 7, 12), Vector2(q + 18, 44)]), d)
 		for i in 7: draw_line(Vector2(212, 134), Vector2(160 + i * 5, 238 + (i % 3) * 9), Color("d8c090"), 4) # and a rope, for whatever that's for
-		if gone > 0.0: draw_arc(Vector2(416, 160), 300, 0, TAU, 60, Color("ffe8a8", 0.25 * minf(1.0, gone)), 8)
+		if glow > 0.0: draw_arc(Vector2(416, 160), 300, 0, TAU, 60, Color("ffe8a8", 0.25 * glow), 8)
 
 
 # ================================================================ what it all looks like
@@ -1121,6 +1140,8 @@ static func robot(g: Game) -> void:
 	G.hour = 11.0
 	g.set_hour(11.0, true)
 	await g.go("pudding", "porch")
+	g.ui.black.color.a = 0.0
+	g.ui.fade(0.0, 0.01)
 	var p := g.place
 	if not can(p):
 		if Streets.STAGE >= 3: bad.call("something it needs isn't there")
@@ -1132,6 +1153,13 @@ static func robot(g: Game) -> void:
 		Sides.nip(g, a)
 		if not p.things.has(id): bad.call("there's no %s" % id)
 		elif p.things[id].at.distance_to(g.norb.position) > float(p.things[id].reach) + 0.7: bad.call("%s is out of reach, %.1f" % [id, p.things[id].at.distance_to(g.norb.position)])
+		elif wants(id): # and he gets the button for it, whatever else is next to it
+			for i in 90: if g.tied(): await g.get_tree().process_frame
+			tick(g, 0.6)
+			g.norb.rotation.y = atan2(p.things[id].at.x - g.norb.position.x, p.things[id].at.z - g.norb.position.z)
+			g._about_for = 0
+			g._reach()
+			if g.near != id: bad.call("the button's for %s, not %s" % [g.near, id])
 	Sides.put(SIDE.id, Sides.WAITING)
 	people(p)
 	await there.call("sd_in_strip", Vector3(STRIP[0], 0, STRIP[1] + 0.7))
