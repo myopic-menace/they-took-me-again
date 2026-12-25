@@ -60,20 +60,34 @@ func show_through() -> void:
 		if m.material_override == Kit.solid: m.material_overlay = Kit.ghost
 
 
+## Everybody in town is made again each time he comes back to it, so the shapes are kept, by how they look.
+static var _shapes := {} # str(look) -> their parts, in the order they're made
+var _mine: Array
+var _nth := 0
+
+
 func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
 	parent.add_child(n)
-	var m := Kit.Mesher.new()
-	f.call(m)
-	if not m.v.is_empty():
-		var mesh := Kit.show(m.done())
+	if _nth == 0:
+		var key := str(look)
+		if not _shapes.has(key): _shapes[key] = []
+		_mine = _shapes[key]
+	if _nth == _mine.size():
+		var m := Kit.Mesher.new()
+		f.call(m)
+		_mine.append(null if m.v.is_empty() else m.done())
+	_nth += 1
+	if _mine[_nth - 1] != null:
+		var mesh := Kit.show(_mine[_nth - 1])
 		mesh.set_instance_shader_parameter("dry", 0.94)
 		n.add_child(mesh)
 	return n
 
 
 func _build() -> void:
+	_nth = 0
 	if alien:
 		_build_vleem()
 	elif look.has("goose"):
@@ -872,18 +886,24 @@ func wear(l: Dictionary) -> void:
 	if _ghost: show_through()
 
 
+var _away := false # he's been out of sight, so he needn't ease into anything
+
 func _process(dt: float) -> void:
 	_t += dt
 	if _turning:
 		rotation.y = lerp_angle(rotation.y, _turn_to, 1.0 - exp(-dt * 12.0))
 	talking = maxf(0.0, talking - dt)
+	if not visible: # round a corner, or indoors: nobody sees what his arms are doing
+		_away = true
+		return
 	if look.has("goose"):
 		_waddle(dt)
 		return
 	if look.has("sock") or look.has("cube"):
 		_hop(dt)
 		return
-	var k := 1.0 - exp(-dt * 14.0)
+	var k := 1.0 - exp(-dt * 14.0) if not _away else 1.0
+	_away = false
 	var walk := clampf(speed / 1.6, 0.0, 1.0)
 	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
 	var pace := (5.2 + run * 3.0) * (1.25 if alien else 1.0)

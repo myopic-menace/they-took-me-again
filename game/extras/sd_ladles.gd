@@ -12,7 +12,7 @@ const PERCY := "Percy Ludlow"
 const NAMES := {PERCY: "e8c890"}
 const LOOKS := {PERCY: {"skin": "e8b8a0", "hair": "f0eee8", "hair_style": "ring", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a"}}
 const MEDALS := {"sd_lid": ["Keeper Of The Lid", "I can't say what LID.", "Follow the handles to the end."]}
-const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a MASS grave. A cheerful one.",
+const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a very flat BEACH.",
 	"They say a secret handshake's got to have three parts. In, something, and OUT."]
 
 ## [x, z, which way the handle goes, what's in the bowl, its color, which street, what he says]

@@ -196,18 +196,15 @@ func title(shown := true) -> void:
 	_leave()
 	Said.lines.clear()
 	Sound.air("")
-	place = get_place("pudding")
+	_hover(Vector3.INF)
+	place = get_place("basement") # nobody sees it: there's a painting in front. So it's a small one, and it isn't drawn
 	stage.show_place(place)
-	place.enter(Vector3(11.5, 0, 36.5))
-	place.reveal()
+	place.enter(place.spots["start"])
+	stage.rest()
 	stage.light(22.0)
 	hour = 22.0
 	_light_to = 22.0
-	stage.want_zoom = 17.0
-	stage.zoom = 17.0
-	stage.focus = Vector3(18, 0, 30)
 	if shown: Sound.music("title")
-	_hover(Vector3(15.5, 7.2, 27.5))
 	story.tell("")
 	Saves.move_in()
 	_title = TitlePage.new({"rows": _rows(), "left": true, "shade": 0.0})
@@ -390,6 +387,8 @@ func begin() -> void:
 	busy = 0
 	_gone += places.values() # another game, so another town: whatever the last one put down or unlocked isn't in this one
 	places = {}
+	Extras.medal("") # looks up who has which, now, and not in the middle of a walk
+	Extras.table("MEDALS")
 	_past = G.hero in ["Barb", OneMore.KID]
 	story.start()
 
@@ -574,8 +573,10 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	torch.rotation_degrees = Vector3(-14, 180, 0)
 	G.place = which
 	G.flags["been_" + which] = true
-	place._mark_paths()
+	place.mark_new()
+	place.filling = true
 	story.people(which)
+	place.filling = false
 	place._mark_paths()
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
@@ -871,7 +872,7 @@ func _zoom(which: String) -> float:
 
 ## Whether he's only walking about: not on a mission, and not with somebody after him.
 func at_large() -> bool:
-	return not story.parting and G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and not Atlas.notes(place.key).is_empty()
+	return not story.parting and G.hero == "Norb" and G.special == "" and Dreams.on == "" and guards.is_empty() and not story.now.has("no_cases") and Atlas.mapped(place.key)
 
 
 ## What's in his coat, and off to wherever he's taking some of it.
@@ -1315,6 +1316,7 @@ var _medal := 0.0 # since he last looked in the mirror
 
 
 func _process(dt: float) -> void:
+	if not robot: Kit.get_ahead(20.0 if playing and ui.black.color.a > 0.99 else 2.0 if playing else 4.0)
 	if absf(hour - _light_to) > 0.01:
 		hour = move_toward(hour, _light_to, dt * 1.6) if ui.black.color.a < 0.99 else _light_to # nobody sees the hands go round in the dark
 	stage.light(hour)
@@ -1485,11 +1487,29 @@ func _in_reach(id: String) -> float:
 	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0)
 
 
+var _about: Array[String] = [] # what's close enough to bother with, out of the thousand things in town, and everybody
+var _about_was: Array = []
+var _about_for := 0
+
+func _look_about() -> void:
+	_about_for -= 1
+	var was := _about_was
+	if _about_for > 0 and was[0] == place and was[1] == place.things.size() and (was[2] as Vector3).distance_squared_to(norb.position) < 1.0: return
+	_about_for = 12
+	_about_was = [place, place.things.size(), norb.position]
+	_about.clear()
+	for id: String in place.things:
+		var q: Dictionary = place.things[id]
+		if id.begins_with("@") or Vector2(q.at.x - norb.position.x, q.at.z - norb.position.z).length() < q.reach + 3.0: _about.append(id)
+
+
 func _reach() -> void:
 	near = ""
 	if busy == 0 and locker == "":
 		var best := 90.0
-		for id: String in place.things:
+		_look_about()
+		for id in _about:
+			if not place.things.has(id): continue
 			var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) # whatever it's parked by comes first
 			if d < best and story.usable(id):
 				best = d
@@ -1610,7 +1630,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		bark(Fresh.of(["Not tonight. Tonight there's only ONE file.", "I don't need that. I need COCOA. I mean COFFEE."]))
 	elif G.hero != "Norb" and (e.is_action_pressed("g_board") or e.is_action_pressed("g_photo") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_map")):
 		bark(Story.other().FILES)
-	elif e.is_action_pressed("g_map") and not Atlas.notes(place.key).is_empty():
+	elif e.is_action_pressed("g_map") and Atlas.mapped(place.key):
 		_map()
 	elif e.is_action_pressed("g_bag"):
 		_coat()

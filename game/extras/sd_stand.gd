@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_stand"): asked {who: 1}, ok {who: 1}, said (what he told the kid), k (cups since).
 
-const SIDE := {"id": "sd_stand", "n": 4, "title": "A Stand For A Stand", "sticker": "locked",
+const SIDE := {"id": "sd_stand", "n": 5, "title": "A Stand For A Stand", "sticker": "locked",
 	"lead": "They've shut down a lemonade stand. A man came, with a CLIPBOARD. The owner's eight. He's under the table, and he isn't coming out.",
 	"truth": "Nobody ever needed a permit. They needed somebody to read down as far as the VERB."}
 const KID := "Some Kid"
@@ -218,12 +218,14 @@ static func robot(g: Game) -> void:
 	if not Sides.on(SIDE.id): bad.call("he can't take it on")
 	await s.use("sd_stand")
 	for who: String in WHO:
+		Sides.nip(g, g.place.spots["cv_%s_in" % WHO[who].id])
 		if not g.place.things.has(front(who)): bad.call("there's no front to %s" % WHO[who].where)
 		if not g.place.folk.has(who): return bad.call("%s isn't in at eleven in the morning" % who)
 		if note().at != "@" + who: bad.call("the arrow isn't on %s" % who)
 		await s.use("@" + who)
 		if not has("asked", who): bad.call("%s doesn't want to know" % who)
 	for who: String in ["Virgil", "Roberta", "Nurse Ginny"]: # any order will do
+		Sides.nip(g, g.place.spots["cv_%s_in" % WHO[who].id])
 		var had := {}
 		for i in 60:
 			if has("ok", who): break

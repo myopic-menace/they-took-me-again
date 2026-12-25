@@ -220,10 +220,7 @@ func _moved() -> void:
 	_drop_shape()
 	if not outside() or _where.snow: return
 	if not _roofs.has(_where.key):
-		var im := Image.create(_where.w, _where.d, false, Image.FORMAT_R8)
-		for z in _where.d:
-			for x in _where.w: im.set_pixel(x, z, Color.WHITE if _where.room_at[z * _where.w + x] < 0 else Color.BLACK)
-		_roofs[_where.key] = ImageTexture.create_from_image(im)
+		_roofs[_where.key] = _where.open_air()
 	RenderingServer.global_shader_parameter_set("snow_mask", _roofs[_where.key])
 
 

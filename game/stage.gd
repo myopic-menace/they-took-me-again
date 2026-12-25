@@ -127,7 +127,12 @@ func _fit() -> void:
 	_hour = -1.0
 
 
+## Behind something that covers all of it, until there's a place to see.
+func rest() -> void: view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
 func show_place(p: Place) -> void:
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	if place and place != p:
 		world.remove_child(place)
 	place = p

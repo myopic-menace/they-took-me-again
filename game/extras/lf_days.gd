@@ -15,7 +15,7 @@ const FACTS := ["The mail's never late. It's only ever early for TOMORROW.", "Th
 const TOPS := ["A pizza box. Two slices left. WHO stops at six?", "Nine light bulb boxes. That's either a big house, or a SIGNAL.", "It's all been flattened, and tied with string. I like whoever lives here.",
 	"A diet book. Under a cake box. That was a short WEEK.", "A broken umbrella. It did its best.", "Somebody's thrown out a perfectly good calendar. It's still got four months IN it.",
 	"An instruction book. \"Please read before you begin.\" It's still in the PLASTIC.", "One roller skate. ONE. There's a story there, and it's got a limp.", "Forty envelopes, all opened very neatly. This is somebody I could WORK with.",
-	"A trophy. Second place. I'm putting it back. That's between him and the BIN.", "Coffee filters. A lot of coffee filters. Nobody in this house is ASLEEP.", "A jigsaw puzzle. There's a note on it: \"One missing.\" They KNEW.",
+	"A trophy. Second place. I'm putting it back. That's between him and the CAN.", "Coffee filters. A lot of coffee filters. Nobody in this house is ASLEEP.", "A jigsaw puzzle. There's a note on it: \"One missing.\" They KNEW.",
 	"Nine pens, and none of them work. I've checked. I had to check them ALL.", "A box that says \"FRAGILE\". Whatever was in it, they've moved ON.", "Paper plates, washed. They'd WASHED them. And then they lost their nerve."]
 const TRUCK := ["That's the truck. He's got an ARM. I'd give anything for an arm.", "Trash day. It's the only day this town tells the TRUTH.", "They take it all away, and nobody asks where. I'VE asked. It's Zanesville."]
 const HANDED := [["Hold on. This one's for %s. I was just there.", "I know where that IS.", "You'd be doing me a favor. The numbers go up as you walk east."],
