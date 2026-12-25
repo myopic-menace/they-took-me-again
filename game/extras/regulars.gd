@@ -149,7 +149,7 @@ const MORE := {
 		[["Gladys", "I've got another volunteer."], ["Norb", "WHO?"], ["Gladys", "Young fella. He was on the other side of the window with a bucket. I waved, and he waved. That's how they got ME."]]],
 	"Otis": [
 		[["Otis", "I won one."], ["Norb", "Against YOURSELF?"], ["Otis", "He stood up. He shook my hand. I bought him a coffee."], ["Norb", "Who DRANK it?"], ["Otis", "We went halves."]],
-		[["Otis", "He's not back from the sandwich."], ["Norb", "How long's it BEEN?"], ["Otis", "Since Thursday. So I moved his bishop. I'm waiting to see if he says anything."]]],
+		[["Otis", "He's not back from the sandwich."], ["Norb", "How long's it BEEN?"], ["Otis", "Since August. So I moved his bishop. I'm waiting to see if he says anything."]]],
 	"Pastor Faye": [
 		[["Pastor Faye", "We used all the chairs, dear. All two hundred and six."], ["Norb", "Who CAME?"], ["Pastor Faye", "Everybody whose screen door he'd ever fixed. I had to stand."], ["Norb", "...That's a lot of DOORS."], ["Pastor Faye", "It was, wasn't it?"]],
 		[["Pastor Faye", "Somebody rang the bell at four this morning."], ["Norb", "It wasn't ME."], ["Pastor Faye", "I know, dear. It was only the once, and very politely. They left a roll on the step."]]],

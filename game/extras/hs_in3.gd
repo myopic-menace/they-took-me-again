@@ -280,7 +280,7 @@ static func _round(s: Story) -> void:
 	if n + 1 != 3: return
 	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
 		["Norb", "What did you SAY?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever RIGHT?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
-	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. I had to sit DOWN.")
+	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. We CLAPPED.")
 
 
 # ================================================================ two thousand pieces of sky

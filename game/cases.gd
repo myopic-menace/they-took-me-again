@@ -617,7 +617,7 @@ const TOWN := [
 		"wrong": ["We tried to decide on a dip once. It took four years.", "If we did that, Len's knee would be better.", ""],
 		"after": [["The Grand Brim", "Since 1911. A hundred years of men who said they were going out for a bit, and went and sat down."], ["Norb", "And the robes?"], ["The Grand Brim", "If you tell your wife you're going to go and sit in the woods, she's got questions. If you tell her it's a CULT, she says have a nice time."],
 			["Norb", "...Hang on. I know that voice. You're MISTER Hendershot. Mrs. Hendershot told me you were DEAD."], ["The Grand Brim", "She tells everybody that. It keeps the salesmen off."], ["Norb", "Can I join?"], ["The Grand Brim", "Is there going to be talking?"], ["Norb", "I've got SO much to say."], ["The Grand Brim", "We know, son. We took a vote. You can be a member by MAIL."]],
-		"truth": "The most secret society in Ohio is nineteen husbands, in hats, having a sit down. I'm an honorary member. By mail.", "gift": "brimrobe", "end": "It's in the minutes. \"MOTION: THAT NOBODY EVER TELLS IDA ABOUT THE WOODS. WITHDRAWN. IDA SEWED THE ROBES.\""},
+		"truth": "The most secret society in Ohio is nineteen husbands, in hats, taking the weight off. I'm an honorary member. By mail.", "gift": "brimrobe", "end": "It's in the minutes. \"MOTION: THAT NOBODY EVER TELLS IDA ABOUT THE WOODS. WITHDRAWN. IDA SEWED THE ROBES.\""},
 
 	{"id": "todd", "from": 7, "title": "The Counselor Who Vanished", "lead": "July 1986. Camp Soggy Bottom. A counselor walks into the woods, laughing. He's never seen again. They shut the camp. They kept the SIGN.",
 		"stops": [

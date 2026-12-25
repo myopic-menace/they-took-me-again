@@ -159,7 +159,7 @@ func steps() -> Array:
 			"jd_book": func() -> void:
 				await _find("jd_e_book", "book", [["Norb", "\"5:02 PM. W. PIKE, OUT.\" \"2:14 AM...\""], ["Norb", "\"A. CAT.\" In fountain PEN."], ["Norb", "That's lovely handwriting. That's the handwriting of a much older cat."]]),
 			"jd_lost": func() -> void:
-				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, the day before yesterday. And nobody's come for them."], ["Norb", "I looked through them. I've got to sit DOWN."]]),
+				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, the day before yesterday. And nobody's come for them."], ["Norb", "I looked through them. I need somebody to hold my HAT."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "Ten o'clock, Norbert. And tuck your shirt in."], ["Norb", "It's not a SHIRT, it's a robe."], ["Sheriff Buckley", "Then tuck your robe in."]]),
 			"@Brad": func() -> void: await talk([["Norb", "What've you got, Brad?"], ["Brad", "Two eyewitnesses, and a chart."], ["Norb", "What's the chart OF?"], ["Brad", "Cats. It goes up."]])},
 		"after": func() -> void:

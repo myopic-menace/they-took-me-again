@@ -67,7 +67,7 @@ const HAPPENS := [
 	{"id": "chair", "say": [["?", "Do you want to sit down a minute? You look like a coat on a hook."]], "ask": ["Sit", "I STAND for this"], "do": [{"warm": 1, "cheer": 1, "say": [["Norb", "It's got a cup holder. In the ARM. I've been standing up my whole LIFE."]]}, {"full": -1, "say": [["Norb", "I've shown them. I've shown my KNEES."]]}]},
 	{"id": "moon", "say": [["?", "Look at that moon."], ["Norb", "I've BEEN looking at it. It's the same side. It's ALWAYS the same side."]], "do": {"cheer": 1, "leave": 1, "say": [["?", "...I think I'll go home now."]]}},
 	{"id": "duck", "say": [["Norb", "A duck's walked past. It didn't even LOOK at us."]], "do": {"cheer": 1}},
-	{"id": "wind", "say": [["Norb", "That's the wind. That's come all the way from OHIO to do that."]], "do": {"warm": -1, "leave": 1, "say": [["?", "My HAT! It was nice to meet you all!"]]}},
+	{"id": "wind", "say": [["Norb", "That's the wind. That's come all the way from CANADA to do that."]], "do": {"warm": -1, "leave": 1, "say": [["?", "My HAT! It was nice to meet you all!"]]}},
 	{"id": "quiet", "say": [["Norb", "Nobody's said anything for a while. It's a GOOD quiet. We're all looking at the same door."]], "do": {"cheer": 2}},
 	# what he's told, the first night, if he'd only listen
 	{"id": "socks", "first": true, "say": [["Norb", "You've got a Circuit Barn bag. There's something IN it. It's square."], ["?", "It's socks."], ["Norb", "They're very SQUARE socks."], ["?", "I've got very square feet."]], "do": {"cheer": 1}},

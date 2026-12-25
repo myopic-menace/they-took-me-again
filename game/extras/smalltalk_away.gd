@@ -55,7 +55,7 @@ const AWAY := {
 	"Mom, version 1": [["SIT UP STRAIGHT, [NAME]."], ["YOU WILL CATCH YOUR DEATH. DEATH IS IN THE NEXT ROOM."], ["I LOVE YOU, SON. THIS LINE WAS NOT IN THE SCRIPT."]],
 	# the airport
 	"Lorraine": [["We've got you down for a two o'clock, hon. Don't fidget. It shows up in the back."], ["Magazines are on the side. They're all from the same week. It was a good week."], ["My first one ran out of here with the cape still on. He got as far as the parking lot. He looked FREE."]],
-	"Duane": [["Keep your elbows in, sir. And your sideburns."], ["Did you pack that beard yourself, sir?"], ["I found a comb in a comb last week. I had to sit down."]],
+	"Duane": [["Keep your elbows in, sir. And your sideburns."], ["Did you pack that beard yourself, sir?"], ["I found a comb in a comb last week. I've stopped looking in things."]],
 	"Mr. Olmstead": [["I packed for a week. I've worn the shirt a hundred and forty times. It's still got the pin in."], ["They've got very good peanuts. I've stopped asking where they come from."], ["My wife thinks I'm in Denver. She says it's done wonders for me."]],
 	"Mrs. Pell": [["I'm early. I'm four days early. I wanted to get the good chair."], ["I've brought a photo of what I want. It's a boat, dear. But look at the FEELING of it."]],
 	"Captain Marcel": [["Please keep your chin in the upright position."], ["We're expecting some light layering over the ears."], ["In thirty years I've never lost a passenger. I lost an eyebrow. We don't fly that route now."]],
@@ -90,7 +90,7 @@ const AWAY := {
 	"tr_lodge/Barb": [["The nuts are better this week. Hank thinks they're new nuts."], ["We're not here to win, hon. We're here because it's warm."]],
 	"tr_lodge/Kyle": [["Don't look at our sheet. ...You can look. It's mostly a drawing."], ["I knew that one. I knew it on the way home, last week."]],
 	"tr_lodge/Other Kyle": [["He never writes down what I say. I said \"Paris\". It wasn't Paris. But he should've WRITTEN it."], ["I'm in charge of the eraser."]],
-	"The Colonel": [["I was in a war, you know. It was a community theater. But the boots were real."], ["Don't sit there. I've got my eye on that chair. I've a feeling it's going to be IMPORTANT."]],
+	"The Colonel": [["I was in a war, you know. It was a community theater. But the boots were real."], ["Don't sit there. I've got my eye on that chair. I've got a feeling it's going to be IMPORTANT."]],
 	"Lady Cordelia": [["These pearls were my grandmother's. She wants them back by Monday."], ["Do let me know if I faint. I like to do it near the rug."]],
 	"Dr. Bole": [["I'm a real doctor, as it happens. Feet. It hasn't come up."], ["In my professional opinion, he'll be dead by nine. It's on the poster."]],
 	"Miss Thorn": [["I've got a poison ring. It's got mints in. Would you like one? ...You should've SEEN your face."], ["Nobody ever suspects the one who's having a nice time."]],

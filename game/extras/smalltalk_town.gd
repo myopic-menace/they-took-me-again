@@ -52,7 +52,7 @@ const NEIGHBORS := {
 		["I bought new curtains, dear.", ">What was wrong with the old ones?", "They closed."],
 		["A man rang my bell and asked if I was happy with my windows.", ">What did you TELL him?", "I said I've never been happier with anything in my life."],
 		["You've changed your robe.", ">I haven't.", "You've changed the hand you hold it shut with."],
-		["#day", "The mail's come. You've got a catalog, a coupon, and your aunt's still cross."],
+		["#day", "The mail's come. You've got a catalog, a coupon, and your aunt's still mad."],
 		["I had the eye doctor on Friday.", ">And?", "He said, \"How do you see so well?\" I said, \"How do you park so badly?\""],
 		["#night", "Your mother's kitchen light's on. She's making a sandwich. It's not for her."]],
 	"Regular Steve": [

@@ -98,7 +98,7 @@ const CRIMES := [
 ## Everybody who could have: [what they say, with {at} and {who}; what they say if they were by themselves; what they say when he gets it right; when he gets it wrong]
 const WHO := {
 	"Mom": ["Last night, sweetie? I was at {at}. With {who}. We stayed out till TEN.", "Last night? Just me and my stories, hon. Nobody else. ...Why do you ask?",
-		"Oh, Norbert. I was hoping it'd be you that found out. You've got such a good BRAIN.", "ME, Norbert? I'm your mother. ...I'm not cross. I'm just going to be quiet for a bit."],
+		"Oh, Norbert. I was hoping it'd be you that found out. You've got such a good BRAIN.", "ME, Norbert? I'm your mother. ...I'm not mad. I'm just going to be quiet for a bit."],
 	"Mrs. Hendershot": ["I was at {at}, with {who}. I've got it written down. I've got it written down TWICE.", "I was at home, watching out the window. Who was with me? The WINDOW, Norbert.",
 		"Well. I shall have to report myself. I'll need a fresh page.", "I report things, Norbert. I don't DO them. I shall be reporting this."],
 	"Ms. Quill": ["I was at {at}, Mr. Plunkett, with {who}. We didn't speak. It was perfect.", "I was alone, with a book. I'd rather not say which. It has a man on the cover.",

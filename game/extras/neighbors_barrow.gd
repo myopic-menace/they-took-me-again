@@ -71,7 +71,7 @@ static func people(p: Place) -> void:
 	p.set_meta("barrow", n)
 	if n >= 0:
 		var q: Array = SPOTS[n]
-		p.put("nb_barrow", q[0], q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. I had to lie down. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
+		p.put("nb_barrow", q[0], q[1], q[2], {"in": q[3]}, UpPlaces.u("nb_barrow", "A wheelbarrow", [q[4], "\"NO RUSH. W.\" It's painted on the bottom. You've got to get UNDER it. In the STREET." if not Neighbors.over("barrow") else "\"NO RUSH. W.\" I know that W. I've got it on a birthday card."]))
 	p._mark_paths()
 
 

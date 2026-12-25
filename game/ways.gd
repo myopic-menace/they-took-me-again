@@ -1,5 +1,5 @@
 class_name Ways
-## Every kind of Norb has his own ways. What he ticked on Form 1-A, what he put down as his job, and whatever he's got good at
+## Every kind of Norb has his own ways. What he checked on Form 1-A, what he put down as his job, and whatever he's got good at
 ## by doing it, each turn up twice over: as a way to rule out a name when it's time to say one, and as something only he would have noticed on the way.
 
 ## What each is called when it's offered, and how it goes. "@" is whoever he's talking to. A line with nobody saying it is a
@@ -185,7 +185,7 @@ static func solve(s: Story, c: Dictionary, out := -1) -> void:
 	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
-		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
+		g.ui.toast("That was HIS way", "What he checked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
 
 
 ## How a closed case was closed, for its page. Nothing, if he just worked it out.

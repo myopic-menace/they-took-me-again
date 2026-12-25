@@ -193,7 +193,7 @@ static func _concourse(p: Place) -> void:
 
 static func _hats(p: Place) -> void:
 	for i in 3:
-		p.put("hatwall", 6.4 + i * 3.9, 5.5, 0, {"n": i * 2}, u("hatwall%d" % i, "Hats", ["Fedoras. Hundreds. I can hear them. They're saying \"m'lady\".", "Homburgs. Porkpies. A bowler. I need to sit down.", "Every hat I've ever drawn in a margin. This is what heaven's like. It smells of felt."][i], {"reach": 1.8}))
+		p.put("hatwall", 6.4 + i * 3.9, 5.5, 0, {"n": i * 2}, u("hatwall%d" % i, "Hats", ["Fedoras. Hundreds. I can hear them. They're saying \"m'lady\".", "Homburgs. Porkpies. A bowler. I've gone all WARM.", "Every hat I've ever drawn in a margin. This is what heaven's like. It smells of felt."][i], {"reach": 1.8}))
 	p.put("hatstand", 7.0, 10.6, 0, {"c": "7a6a58", "wide": 1}, u("widehat", "Hat on a pillow", "\"THE FEDORA. Brim: 2 3/4 inches.\" It's bigger than mine. It's a LOT bigger than mine."))
 	p.put("hatstand", 14.6, 10.6, 0, {"c": "8a2f36"})
 	p.put("hatscale", 11.0, 9.4, 0, {}, u("hatscale", "Brim scale", "Brass. Swiss. It knows what you ARE.", {"reach": 1.7}))

@@ -251,7 +251,7 @@ const STONES := [
 	[0, "MISS\nWINTERS", "\"MISS WINTERS. SHE TAUGHT US ALL TO READ THIS.\"   ...That's a good one. That one got me."],
 	[2, "E. GRUBB", "\"E. GRUBB. MAGICIAN.\" It's got a date. It's got a second date. Then it's got a THIRD one."],
 	[1, "NOBODY", "\"RESERVED FOR NOBODY IN PARTICULAR.\" Everybody walks around it a little faster."],
-	[0, "WANDA'S\nOVEN", "\"HERE LIES WANDA'S FIRST OVEN. 41 YEARS OF PIE.\" There's a little stone pie. People leave FORKS."],
+	[0, "WANDA'S\nOVEN", "\"HERE LIES WANDA'S FIRST OVEN. 21 YEARS OF PIE.\" There's a little stone pie. People leave FORKS."],
 ]
 ## The ones with nobody left to visit: what he finds under the ivy.
 const FORGOTTEN := [

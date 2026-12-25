@@ -23,7 +23,7 @@ const HATS := [["wa_pins", "The Pin Hat", "Nine pins. It rattles when I think.",
 const MEDALS := {"wa_all": ["Oh, It's YOU Again", "I know EVERYBODY. At all of it. They all know my hat.", "See every weekend regular's story to the end."]}
 const FACTS := [["@Alvin", "The most common color for a car is white, Alvin. It's also the most common color for a car to be when you can't FIND it."], ["@Gail", "The front of a boat's the bow. The back's the stern. The middle's where you say SORRY, Gail."], ["@Roz", "A bass is only a guitar that's calmed DOWN, Roz."],
 	["@Maxine", "Four out of five people will say \"four out of five\", Maxine."], ["@Ralph", "North wasn't always at the top. On the old maps it was EAST. That's why it's called \"orienting\", Ralph."], ["@Duncan", "The cup holder was on wagons first, Duncan. It was called a LAP."],
-	["@Beryl", "The safety pin was invented in an afternoon, Beryl. He sold it for four hundred dollars. He's still CROSS."], ["@Milo", "If you're lost, stay where you are. If EVERYBODY'S lost, that's a parade, Milo."]]
+	["@Beryl", "The safety pin was invented in an afternoon, Beryl. He sold it for four hundred dollars. He's still MAD about it."], ["@Milo", "If you're lost, stay where you are. If EVERYBODY'S lost, that's a parade, Milo."]]
 
 ## Each part of somebody's story: what's said, what he could say, and what happens. "was" is said first instead, going by what he picked the time before.
 const TALES := {

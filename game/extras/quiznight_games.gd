@@ -193,7 +193,7 @@ class TrueNorb extends Round:
 		var words: String
 		if pick < 0: words = "Too slow. It's %s." % ["true" if q()[1] else "one of MINE"]
 		elif good: words = ["Told you.", "Obviously.", "I KNEW that.", "Next.", "I'm on FIRE."][i % 5] if q()[1] else ["I DID say that.", "How do they know I SAID that?", "That's MINE. That's word for word.", "I said that on a TUESDAY."][i % 4]
-		else: words = ["It's true? Since WHEN?", "It's TRUE. I need to sit down. I AM sitting down.", "Well, they've changed it."][i % 3] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong."][i % 3]
+		else: words = ["It's true? Since WHEN?", "It's TRUE. I've been telling people it isn't for TWENTY YEARS.", "Well, they've changed it."][i % 3] if q()[1] else ["It SHOULD be true.", "That's not a no. That's a \"Norb\".", "They're wrong. The CARD'S wrong."][i % 3]
 		mark(1 if good else 0, words, 1.7)
 
 	func step(dt: float) -> void:

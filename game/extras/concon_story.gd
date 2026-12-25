@@ -340,7 +340,7 @@ func _contest() -> void:
 	g.cam(Vector3(51.0, 0, 31.6), 9.0)
 	await say("Ms. Quill", "And... a great deal of foam. With a man showing through.")
 	await say("Some Kid", "It's got a hat on its hat.")
-	await say("Reginald", "I have to sit down.")
+	await say("Reginald", "Hold my cane. Hold ALL of my canes.")
 	Sound.play("cheer")
 	await g.wait(0.8)
 	await say("Ms. Quill", "The judges have conferred. One of them's asked for juice.")
