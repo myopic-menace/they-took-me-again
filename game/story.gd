@@ -168,7 +168,7 @@ func come_back() -> void:
 ## In the open parts of the story, "right where you left it" is exactly that: the same spot, at the same hour, with nothing
 ## said twice.
 const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle"] # how these begin has to happen again
-const ONLY_TALK := ["parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
+const ONLY_TALK := ["job", "parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
 
 
 func _where_he_was() -> void:
@@ -2020,6 +2020,9 @@ func _two() -> Array:
 			done("asked_kiran")}},
 
 	{"id": "job", "place": "pudding", "hour": 12.0, "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "The camera's eleven dollars, and she's hiring. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
+		"run": func() -> void:
+			g.ui.fade(0.0, 0.5)
+			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
 		"on": {"@Wanda": func() -> void:
 			await g.talk([["Wanda", "Norb, sugar, thank goodness. See that fella in the corner booth?"], ["Norb", "BRAD. My nemesis."], ["Wanda", "He's been filming his pancakes for six hours. He won't leave. He keeps telling people the syrup's fake."], ["Wanda", "I've seen what you do to people, hon. The talking. How their eyes go."],
 				["Norb", "It's called EDUCATION, Wanda."], ["Wanda", "I'll pay you eleven dollars to go educate that man until he stops."]])

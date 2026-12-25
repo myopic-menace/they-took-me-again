@@ -251,7 +251,7 @@ const MULLS := {
 	"bp_ask": ["B.P. Two letters. It could be anybody with a first name and a last name. That's MOST people.", "Everybody I ask gets a look on their face. It's the same LOOK."],
 	"bp_glass": ["One glass, one ceiling, one o'clock. I've had worse plans. I've had worse GLASSES."],
 	"plate": ["She writes down every car that goes by. Some people call that nosy. I call it a DATABASE."],
-	"bus": ["I haven't been past the lanes since the dentist. I was eleven. I still don't know what he was LOOKING for."],
+	"bus": ["I haven't been past the lanes on PURPOSE since the dentist. I was eleven. I still don't know what he was looking for."],
 	"beds": ["All these mattresses, and not one customer. Then who's it all FOR?"],
 	"blend": ["A whole minute without explaining anything. My TEETH hurt."],
 	"gas": ["Two hundred and twelve reports. They'll have given me a whole drawer. I hope it's a good DRAWER."],
