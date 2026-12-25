@@ -28,6 +28,7 @@ var goal_label: Label
 var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
+var about := Rect2() # what the prompt is about, on the screen, from the prompt down to the ground
 var toasts: VBoxContainer
 var _news_at := 0
 var black: ColorRect
@@ -1019,7 +1020,7 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
-		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)):
+		if prompt.visible and (Rect2(l.position, l.size).intersects(prompt.get_rect().grow(6)) or Rect2(l.position, l.size).intersects(about)): # nor over what he could be using
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
 		for c: Array in barks: # two people talking at once, one over the other and not on top of each other
 			if c == b: break
@@ -1069,6 +1070,7 @@ func _clear_of(l: Label, before: Array) -> Vector2:
 	var full: Array = before.map(func(c: Array) -> Rect2: return c[1].get_rect())
 	for box_: Control in [goal_box, case_box, prompt]:
 		if box_.visible: full.append(box_.get_rect())
+	if prompt.visible: full.append(about)
 	if moods.get_child_count() > 0: full.append(_mood_rect())
 	if warning.text != "": full.append(warning.get_rect())
 	if hint_box.visible and hints.text != "" and hint_box.modulate.a > 0.1: full.append(hint_box.get_rect())

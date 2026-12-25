@@ -1849,6 +1849,8 @@ func _prompt_at(p: Vector3) -> void:
 	var chin := stage.to_screen(norb.position + Vector3(0, 1.3, 0))
 	if Rect2(q, ui.prompt.size).intersects(Rect2(hat.x - 24, hat.y, 48, chin.y - hat.y)): # not over his face
 		q.y = hat.y - ui.prompt.size.y - 2
+	var top := stage.to_screen(p)
+	ui.about = Rect2(top.x - 40, top.y, 80, maxf(0.0, stage.to_screen(Vector3(p.x, 0, p.z)).y - top.y))
 	ui.prompt.position = q.clamp(Vector2(8, 8), size - ui.prompt.size - Vector2(8, 44)).round()
 
 
