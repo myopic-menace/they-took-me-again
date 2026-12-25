@@ -17,6 +17,9 @@ const TELL := 25
 const EXPLAINS := {
 	"any": [
 		"A sourdough starter gets fed every day, and it never leaves the house. Nobody calls IT a shut in.",
+		"The first photograph of a person was of a man getting his shoes shined. Everybody ELSE had moved.",
+		"A camera sees everything in front of it. That's its whole problem. It never says which bit to LOOK at.",
+		"A remote control has two batteries so that each one can blame the OTHER.",
 		"A street sign tells you where you are. It never says how it KNOWS.",
 		"Ring toss is just PARKING. For rings.",
 		"A sign-up sheet's only a sheet till the first name. Then it's a TREATY.",

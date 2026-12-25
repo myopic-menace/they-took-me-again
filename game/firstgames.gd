@@ -7,6 +7,9 @@ static func play(which: String) -> Mini:
 	match which:
 		"fall": return Fall.new()
 		"snack": return Snack.new()
+		"stories": return Stories.new()
+		"bore": return Bore.new()
+		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
 
@@ -29,6 +32,25 @@ static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0
 	Net.Pic._oval(on, Vector2(0, -114), Vector2(28, 5), Color("26242a"))
 	on.draw_rect(Rect2(-15, -130, 30, 15), Color("26242a"))
 	on.draw_rect(Rect2(-15, -119, 30, 4), Color("5a3a3a"))
+	on.draw_set_transform(Vector2.ZERO)
+
+
+## Mom, small, a long way off. `up` is for waving.
+static func mom(on: Mini, foot: Vector2, k: float, up := false, dishes := 0) -> void:
+	on.draw_set_transform(foot, 0.0, Vector2.ONE * k)
+	for q: float in [-6.0, 6.0]: on.draw_line(Vector2(q, -14), Vector2(q, 0), Color("d890a8"), 6)
+	on.draw_colored_polygon([Vector2(-11, -58), Vector2(11, -58), Vector2(19, -10), Vector2(-19, -10)], Color("b4687c"))
+	on.draw_colored_polygon([Vector2(-7, -50), Vector2(7, -50), Vector2(11, -16), Vector2(-11, -16)], Color("e8dcc0"))
+	if up:
+		on.draw_line(Vector2(9, -54), Vector2(24 + sin(on.t * 7.0) * 5.0, -92), Color("e6b498"), 6)
+		on.draw_line(Vector2(-10, -54), Vector2(-18, -32), Color("e6b498"), 6)
+	else:
+		for q: float in [-10.0, 10.0]: on.draw_line(Vector2(q, -52), Vector2(q * 1.5 + 6, -38), Color("e6b498"), 6)
+	for i in dishes: # they've all got lids
+		on.draw_rect(Rect2(-9, -47 - i * 9, 34, 8), Color("e8e4d8"))
+		on.draw_rect(Rect2(-11, -48 - i * 9, 38, 3), Color("4a9ac8"))
+	on.draw_circle(Vector2(0, -68), 11, Color("e6b498"))
+	for i in 5: on.draw_circle(Vector2(-11 + i * 5.5, -76 - 3.0 * sin(i * PI / 4.0)), 4.5, Color("a8a29c"))
 	on.draw_set_transform(Vector2.ZERO)
 
 
@@ -445,3 +467,486 @@ class Snack extends Mini:
 			bar(from + Vector2(-40, 96), 300, power, UI.GREEN if power * 1.18 > 0.78 and power * 1.18 < 1.0 else UI.AMBER)
 		if pushes < PUSH.size() and not back_ and rest <= 0.0:
 			text(from + Vector2(-60, -76), "\"%s\"" % PUSH[pushes][0], 22, UI.TEXT, Kit.hand)
+
+
+# ================================================================ Mom's stories
+
+class Stories extends Mini:
+	## The batteries are in the remote, the remote's on the arm of her chair, and she's in the chair. She only looks around when
+	## there's nothing on. So watch it: it's a good one.
+	## Each line: [who, what they say, is she gripped, what Mom does when she isn't]
+	const SHOW := [["Dr. Lance", "Nurse, this man's had nine operations. He's never paid for one.", true, ""], ["Nurse Vivian", "Somebody pays, Doctor. Every month. In cash.", true, ""],
+		["The Announcer", "Is YOUR floor as clean as you've been telling people?", false, "\"I don't tell people, hon. They can see it.\""], ["Dr. Lance", "In cash? Then somebody's behind ALL of this.", true, ""], ["Nurse Vivian", "She made me promise. She said he must never find out.", true, ""],
+		["Dr. Lance", "Hold my watch. Where's my watch?", false, "\"It's on your WRIST, sweetie. Norbert, tell him.\""], ["Nurse Vivian", "She only sends him in because she's worried about him.", true, ""], ["Dr. Lance", "Then I'll say it. I know who it is. It's...", true, ""],
+		["The Announcer", "It's SOAP! New Lather Day! Now with a corner!", false, "\"They ALWAYS do that. Where's my clicker?\""], ["Nurse Vivian", "Doctor, he's waking up. He mustn't see her here!", true, ""], ["Dr. Lance", "Quick! Into the closet! Not you, ma'am. Me.", true, ""],
+		["The Announcer", "Later: a man with a very large fish.", false, "\"I like the fish man. Is that a draft?\""]]
+	const JOBS := ["THE LITTLE HATCH", "BATTERY ONE", "BATTERY TWO"]
+	var n := 0
+	var on_ := 0.0
+	var job := 0
+	var k := 0.0
+	var caught := 0
+	var busted := 0.0
+	var let := true # he's let go of it since she caught him
+	var good := false
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func held() -> bool:
+		return Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+	func gripped() -> bool:
+		return SHOW[n][2]
+
+	func secs() -> float:
+		return Settings.by(3.6, 3.0) if gripped() else 2.7
+
+	func step(dt: float) -> void:
+		if ended or t < 0.6: return
+		if busted > 0.0:
+			busted -= dt
+			if busted <= 0.0 and caught >= 3: end(0.34, 0.1)
+			return
+		on_ += dt
+		if on_ > secs():
+			on_ = 0.0
+			n = (n + 1) % SHOW.size()
+			Sound.play("tick" if gripped() else "ding", -14.0, 0.7)
+		if not held(): let = true
+		if held() and let:
+			if not gripped() and on_ > Settings.by(0.75, 0.55):
+				busted = 2.4
+				let = false
+				caught += 1
+				k = 0.0
+				Sound.play("bonk")
+				return
+			var was := k
+			k += dt / 2.7
+			if int(was * 6.0) != int(k * 6.0): Sound.play("tick", -12.0, 1.4)
+			if k >= 1.0:
+				k = 0.0
+				job += 1
+				Sound.play("item")
+				if job >= JOBS.size():
+					job = JOBS.size() - 1
+					k = 1.0
+					good = true
+					end(1.0 - caught * 0.22, 0.5)
+		else: k = maxf(0.0, k - dt * 0.12)
+
+	func _draw() -> void:
+		frame("MOM'S STORIES", "Hold %s to work on the remote. Let go when she stops WATCHING." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
+		draw_rect(r, Color("4a3a40"))
+		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60, 0), Vector2(30, 300)), Color("54424a"))
+		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a4e3c"))
+		var tv := Rect2(r.position + Vector2(44, 40), Vector2(330, 226))
+		var watch := gripped() and busted <= 0.0
+		var glow := Color("9ad0e8") if gripped() else Color("f0dc8a")
+		draw_colored_polygon([tv.position + Vector2(330, 30), tv.position + Vector2(330, 200), r.position + Vector2(840, 360), r.position + Vector2(840, 10)], Color(glow, 0.06 + 0.02 * sin(t * 9.0)))
+		draw_rect(tv.grow(16), Color("5a3c26"))
+		draw_rect(tv, Color("22384a") if gripped() else Color("c8a83a"))
+		draw_set_transform(tv.position + Vector2(165, 226))
+		if gripped(): # two of them, very close to the camera
+			for q: Array in [[-70.0, "e0b090", "2a2422", "f4f6f6", "Dr. Lance"], [70.0, "e8c0a8", "b05a3a", "f0c8d8", "Nurse Vivian"]]:
+				var lit: float = 0.0 if SHOW[n][0] == q[4] else 0.35
+				var bob := sin(t * 11.0) * 2.0 if lit == 0.0 else 0.0
+				draw_rect(Rect2(q[0] - 46, -58, 92, 58), Color(q[3]).darkened(lit))
+				draw_circle(Vector2(q[0], -92 + bob), 38, Color(q[1]).darkened(lit))
+				draw_colored_polygon([Vector2(q[0] - 40, -96 + bob), Vector2(q[0] - 30, -134 + bob), Vector2(q[0] + 30, -134 + bob), Vector2(q[0] + 40, -96 + bob), Vector2(q[0] + 20, -112 + bob), Vector2(q[0] - 20, -112 + bob)], Color(q[2]).darkened(lit))
+				for e: float in [-13.0, 13.0]: draw_circle(Vector2(q[0] + e, -92 + bob), 4, Color.BLACK)
+				if q[4] == "Dr. Lance": draw_rect(Rect2(q[0] - 26, -84 + bob, 52, 24), Color("8ad8e8").darkened(lit))
+				else: draw_rect(Rect2(q[0] - 18, -146 + bob, 36, 14), Color("f8f0f0").darkened(lit))
+		elif SHOW[n][0] == "Dr. Lance": # just him, looking for it
+			draw_circle(Vector2(sin(t * 3.0) * 60.0, -92), 42, Color("e0b090")); draw_rect(Rect2(sin(t * 3.0) * 60.0 - 28, -84, 56, 26), Color("8ad8e8")); draw_rect(Rect2(sin(t * 3.0) * 60.0 - 40, -136, 80, 22), Color("2a2422"))
+		else:
+			for i in 10: draw_line(Vector2(0, -110), Vector2(0, -110) + Vector2.from_angle(i * TAU / 10.0 + t * 0.6) * 100.0, Color(1, 1, 1, 0.3), 12)
+			draw_rect(Rect2(-56, -140, 112, 66), Color("f8f4e8")); draw_rect(Rect2(-56, -140, 112, 18), Color("d8584a"))
+		draw_set_transform(Vector2.ZERO)
+		for i in 9: draw_line(tv.position + Vector2(0, 12 + i * 25), tv.position + Vector2(330, 12 + i * 25), Color(0, 0, 0, 0.1), 2)
+		draw_rect(tv, Color.BLACK, false, 4)
+		# the chair, and her in it, from the side
+		var c := r.position + Vector2(640, 320)
+		var lean := move_toward(0.0, 1.0, 1.0) * (18.0 if watch else -6.0)
+		draw_rect(Rect2(c + Vector2(20, -190), Vector2(70, 190)), Color("8a5a62"))
+		draw_rect(Rect2(c + Vector2(-90, -78), Vector2(150, 78)), Color("8a5a62").lightened(0.06))
+		var h := c + Vector2(-20 - lean, -176)
+		draw_colored_polygon([h + Vector2(-26, 32), h + Vector2(30, 32), c + Vector2(48, -60), c + Vector2(-60, -60)], Color("b4687c"))
+		draw_circle(h, 36, Color("e6b498"))
+		for i in 6: draw_circle(h + Vector2.from_angle(PI + 0.25 + i * 0.55) * 36.0, 13, Color("a8a29c"))
+		if watch: # one eye, and it's all television
+			draw_circle(h + Vector2(-20, -2), 9, Color.WHITE); draw_circle(h + Vector2(-24, -2), 4, Color.BLACK)
+			draw_circle(h + Vector2(-26, 17), 5, Color("8a3a3a"))
+		else:
+			for q: float in [-13.0, 11.0]:
+				draw_circle(h + Vector2(q, -2), 8, Color.WHITE)
+				draw_circle(h + Vector2(q + (3.0 if busted > 0.0 else sin(t * 4.0) * 4.0), 0), 4, Color.BLACK)
+			draw_line(h + Vector2(-9, 17), h + Vector2(8, 17), Color("8a3a3a"), 4)
+		for q: float in [-13.0, 11.0]: draw_circle(h + Vector2(q, -2), 12, Color("a8527a"), false, 3)
+		draw_rect(Rect2(c + Vector2(-96, -96), Vector2(120, 22)), Color("8a5a62").lightened(0.14)) # the arm of it
+		var rem := c + Vector2(-78, -116)
+		draw_rect(Rect2(rem, Vector2(84, 20)), Color("2a2a30"))
+		for i in 5: draw_circle(rem + Vector2(12 + i * 10, 10), 3, Color("8a8a94") if i else Color("d8584a"))
+		if job == 0: draw_rect(Rect2(rem + Vector2(58 + k * 18.0, 3), Vector2(22, 14)), Color("44444e"))
+		for i in 2:
+			if job <= i + 1 and not (good and i == 1): draw_rect(Rect2(rem + Vector2(60, 3 + i * 8 - (k * 22.0 if job == i + 1 else 0.0)), Vector2(18, 6)), Color("d8a03a"))
+		if held() and let and busted <= 0.0: # up from behind the chair
+			draw_line(c + Vector2(110, 20), rem + Vector2(76, 26), Color("2b2a30"), 20)
+			draw_circle(rem + Vector2(72, 22 + sin(t * 20.0) * 2.0), 13, Color("ecc4aa"))
+		var hat := c + Vector2(150, 4 - (18.0 if held() and let else 0.0)) # somebody's hat, behind the chair
+		Net.Pic._oval(self, hat, Vector2(38, 7), Color("26242a"))
+		draw_rect(Rect2(hat + Vector2(-20, -24), Vector2(40, 24)), Color("26242a"))
+		draw_rect(r, UI.LINE, false, 2)
+		text(r.position + Vector2(440, 34), JOBS[job], 20, UI.AMBER, Kit.bold)
+		bar(r.position + Vector2(440, 44), 260, k, UI.GREEN)
+		for i in 3: draw_circle(r.position + Vector2(736 + i * 28, 52), 9, Color("ff6a5a") if i < caught else Color("3a2e34"))
+		draw_rect(Rect2(r.position + Vector2(0, 336), Vector2(840, 84)), Color(0, 0, 0, 0.78))
+		middle(r.position + Vector2(420, 368), "%s: %s" % [SHOW[n][0], SHOW[n][1]], 23, Color("a8d8f0") if gripped() else Color("f0dc8a"))
+		var line := ""
+		if busted > 0.0: line = ["\"Norbert, are you touching my stories?\"", "\"Norbert. That's my CLICKER hand.\"", "\"Take them, sweetie. There's a whole drawer of them in the kitchen.\""][mini(caught, 3) - 1]
+		elif not gripped(): line = SHOW[n][3]
+		middle(r.position + Vector2(420, 402), line, 21, Color("f0b0c0"))
+
+
+# ================================================================ Brad
+
+class Bore extends Mini:
+	## Anybody can bore a man to sleep by accident. The trick's to do it when he's rolling. Of the two things he could say next, only
+	## one is dull enough.
+	## Each: [the dull one, how it goes on, the other one, what Brad says to that]
+	const PAIRS := [["How the brim of a hat is measured.", "There's the tape method. And there's the CALIPER method. I'll do both.", "The man who ate his own hat.", "He ATE it? Bro. Did he finish it?"],
+		["Who prints our parking signs.", "It's a firm in Dayton. They also do \"NO DIVING\".", "What's UNDER our parking signs.", "There's something UNDER them? Chat, are you hearing this?"],
+		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole TRAIN?"],
+		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned YOURSELF? What did you DO?"],
+		["Carpet tiles. A timeline.", "Before carpet tiles, there was only carpet.", "The carpet they won't let me describe.", "Okay, but like, what COLOR is it?"],
+		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out of the calendar.", "They took out a MONTH? Which one? Was it a good one?"],
+		["My chair. Its measurements.", "Seat to floor, eighteen inches. Seat to CEILING, though...", "Who had my chair before me.", "Who had it? Bro. WHO HAD IT?"],
+		["The proper way to wind a cable.", "Over, and under. Over, and under. Over...", "The cable that hums a tune.", "What tune? Hum it. Hum it into the mic."]]
+	const TURNS := 7
+	var deck: Array = []
+	var n := 0
+	var up := 0.8 # how far open his eyes are
+	var row := 0
+	var dull_left := true
+	var show_ := 0.0
+	var hit := false
+	var line := ""
+	var clock := 0.0
+	var bored := 0
+	var moved := false
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func begin() -> void:
+		deck = PAIRS.duplicate()
+		deck.shuffle()
+		dull_left = randf() < 0.5
+
+	func secs() -> float:
+		return Settings.by(12.0, 8.5)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		if show_ > 0.0:
+			show_ -= dt
+			if show_ <= 0.0:
+				if up <= 0.02 or n + 1 >= TURNS:
+					up = 0.0
+					end(clampf(1.0 - (n + 1 - bored) * 0.2, 0.3, 1.0), 0.2)
+					return
+				n += 1
+				clock = 0.0
+				dull_left = randf() < 0.5
+			return
+		var x := Controls.stick().x
+		if absf(x) > 0.5: row = int(x > 0.0)
+		clock += dt / secs()
+		if clock >= 1.0:
+			hit = false
+			line = "Brad: \"Bro? You froze. Is it buffering?\""
+			up = minf(1.0, up + 0.15)
+			show_ = 2.2
+			Sound.play("bonk")
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.8 or show_ > 0.0: return
+		if e is InputEventMouse:
+			for i in 2: if _card(i).has_point(mouse_at(e)): row = i
+		if not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		hit = (row == 0) == dull_left
+		var q: Array = deck[n % deck.size()]
+		if hit:
+			bored += 1
+			up = maxf(0.0, up - 0.21)
+			line = "Norb: \"%s\"" % q[1]
+			Sound.play("sleep")
+		else:
+			up = minf(1.0, up + 0.22)
+			line = "Brad: \"%s\"" % q[3]
+			Sound.play("bonk")
+		show_ = 2.9
+
+	func _card(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(30 + i * 420, 372), Vector2(400, 62))
+
+	func _draw() -> void:
+		frame("EXPLAINING", "Say the DULLER one. Left or right, then %s. Interesting wakes him up." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 298))
+		draw_rect(r, Color("3a5a5e"))
+		for i in 12: draw_rect(Rect2(r.position + Vector2(i * 70, 210), Vector2(35, 20)), Color("d8d0c0")); draw_rect(Rect2(r.position + Vector2(i * 70 + 35, 210), Vector2(35, 20)), Color("2a2a2e"))
+		draw_rect(Rect2(r.position + Vector2(170, 40), Vector2(500, 220)), Color("a83a3a"))
+		for i in 5: draw_line(r.position + Vector2(220 + i * 100, 40), r.position + Vector2(220 + i * 100, 260), Color("8a2a2e"), 5)
+		draw_rect(Rect2(r.position + Vector2(120, 246), Vector2(600, 52)), Color("d8c8a8"))
+		var nod := (1.0 - up) * 46.0 + (sin(t * 2.0) * 4.0 if up < 0.5 else 0.0)
+		var h := r.position + Vector2(420, 118 + nod)
+		draw_rect(Rect2(r.position + Vector2(350, 180 + nod * 0.4), Vector2(140, 70)), Color("e8e8ee"))
+		draw_rect(Rect2(r.position + Vector2(380, 200 + nod * 0.4), Vector2(80, 14)), Color("ff4a4a"))
+		draw_circle(h, 58, Color("e8b898"))
+		for i in 7: draw_colored_polygon([h + Vector2(-52 + i * 15, -34), h + Vector2(-38 + i * 15, -36), h + Vector2(-48 + i * 17, -78 + absf(i - 3) * 6)], Color("e0c070"))
+		var wide := 0.5 + up * 0.7
+		for q: float in [-22.0, 22.0]:
+			var e := h + Vector2(q, -4)
+			Net.Pic._oval(self, e, Vector2(16, 16 * minf(1.0, wide)), Color.WHITE)
+			draw_circle(e + Vector2(0, 2), 6, Color("2a4a6a"))
+			var lid := 32.0 * clampf(1.0 - up, 0.0, 1.0)
+			draw_rect(Rect2(e + Vector2(-17, -17), Vector2(34, lid)), Color("d8a486"))
+			draw_line(e + Vector2(-16, -17 + lid), e + Vector2(16, -17 + lid), Color("a87a5e"), 3)
+		if show_ > 0.0 and not hit: draw_circle(h + Vector2(0, 32), 13, Color("7a3a3a"))
+		else: draw_line(h + Vector2(-14, 32), h + Vector2(14, 32 + (1.0 - up) * 8.0), Color("7a3a3a"), 5)
+		var ph := r.position + Vector2(560, 150 + (1.0 - up) * 60.0) # the phone. It goes down as he does
+		draw_line(ph + Vector2(0, 44), r.position + Vector2(480, 236), Color("e8b898"), 22)
+		draw_rect(Rect2(ph + Vector2(-24, -44), Vector2(48, 88)), Color("1a1a20"))
+		draw_circle(ph + Vector2(10, -32), 6, Color("4a4a5a"))
+		if int(t * 1.5) % 2: draw_circle(ph + Vector2(-14, -34), 5, Color("ff3a3a"))
+		draw_circle(r.position + Vector2(230, 252), 44, Color("f0ece0")); for i in 4: Net.Pic._oval(self, r.position + Vector2(230, 248 - i * 9), Vector2(34, 9), Color("d89a4a").lightened(i * 0.05))
+		if up < 0.3: text(h + Vector2(66, -40 - fmod(t, 1.5) * 16.0), "Z z z", 24, Color("d8e8ff"), Kit.title)
+		draw_rect(r, UI.LINE, false, 2)
+		text(r.position + Vector2(16, 30), "AWAKE", 19, UI.TEXT, Kit.bold)
+		bar(r.position + Vector2(84, 16), 170, up, Color("ff8a5a") if up > 0.5 else UI.GREEN)
+		if show_ > 0.0: middle(area.position + Vector2(440, 412), line, 24, UI.GREEN if hit else Color("ff9a7a"))
+		else:
+			var q: Array = deck[n % deck.size()]
+			for i in 2:
+				var b := _card(i)
+				draw_rect(b, Color("22303a") if i == row else Color("171b20"))
+				draw_rect(b, UI.AMBER if i == row else UI.LINE, false, 3 if i == row else 2)
+				middle(b.get_center() + Vector2(0, 8), "%s" % (q[0] if (i == 0) == dull_left else q[2]), 22, UI.TEXT if i == row else UI.DIM)
+			draw_rect(Rect2(area.position + Vector2(30, 446), Vector2(820, 6)), Color("22262a")); draw_rect(Rect2(area.position + Vector2(30, 446), Vector2(820 * (1.0 - clampf(clock, 0, 1)), 6)), UI.AMBER)
+
+
+# ================================================================ three photographs
+
+class Shot extends Mini:
+	## Take it again, properly. There's a thing he wants in it, and something else that keeps getting in it. And there's always
+	## one more person in the picture. He never mentions her.
+	const WHAT := {
+		"duckpond": ["NO DUCKS", "Get the SIGN in the picture, and no ducks. Press %s.", ["That's a duck.", "Duck.", "Two ducks. They've brought a FRIEND.", "He's POSING now."], "There. A pond, with absolutely nothing in it. CHILLING."],
+		"stevebox": ["THE MAILBOX", "He leans in wherever you point. Lead him away, then whip back. Press %s.", ["AM I IN IT. I HOPED I WAS IN IT.", "I HAVE DONE MY BEST FACE. I HAVE THREE.", "THIS IS MY OUTDOOR FACE.", "SHALL I HOLD THE FLAG. I AM HOLDING THE FLAG."], "\"HUMAN.\" In his own HANDWRITING. And no Steve in it."],
+		"gnome0": ["NINE GNOMES", "It's dark under those hats. Hold %s and keep STILL till it clicks. Mind the sprinkler.", ["Water on the lens. It's the SPRINKLER.", "Now they're all SMEARED. They look like a parade.", "I moved. The gnomes didn't. That's how good they are.", "Drip. Drip."], "Nine gnomes. All looking up. Not ONE of them's told me why."]}
+	var view := Vector2(300, 210)
+	var clk := 0.0 # it all stops for a photograph
+	var of := ""
+	var at := Vector2(420, 210) # the middle of what he's pointing at
+	var it := Vector2.ZERO # what he wants
+	var ducks: Array = []
+	var steve := 420.0
+	var spray := 0.0
+	var hold := 0.0
+	var misses := 0
+	var rest := 0.0
+	var said := ""
+	var good := false
+	var easy := false # they've given up getting in the way
+	var ready_ := false
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	func begin() -> void:
+		of = o.of
+		it = {"duckpond": Vector2(300, 150), "stevebox": Vector2(280, 230), "gnome0": Vector2(420, 262)}[of]
+		if of == "gnome0": view = Vector2(540, 220)
+		at = Vector2(600, 200)
+		for i in 2: ducks.append(Vector2(randf_range(0.0, 3.0), 0.9 - i * 0.25))
+
+	func held() -> bool:
+		return Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+	func duck(i: int) -> Vector2:
+		var a: float = clk * ducks[i].y * Settings.by(0.75, 1.0) + ducks[i].x + i * 2.0
+		return Vector2(380 + sin(a) * 270.0, 262 + sin(a * 1.7 + i) * 34.0 + i * 16.0) if not easy else Vector2(700 + i * 50, 296)
+
+	func wet() -> bool:
+		return not easy and absf(sin(clk * 0.9)) < 0.42 # it goes over, and it comes back
+
+	func inside(p: Vector2, by: float) -> bool:
+		return Rect2(at - view / 2, view).grow(by).has_point(p)
+
+	func step(dt: float) -> void:
+		if ended: return
+		if rest <= 0.0: clk += dt
+		if rest > 0.0:
+			rest -= dt
+			if rest <= 0.0:
+				if good: end(clampf(1.0 - misses * 0.17, 0.3, 1.0), 0.1)
+				elif misses >= 4: easy = true
+			return
+		at = (at + Controls.stick() * dt * 430.0).clamp(view / 2, Vector2(840, 350) - view / 2)
+		if t > 40.0: easy = true
+		if easy: steve = move_toward(steve, 780.0, dt * 200.0)
+		else: steve = move_toward(steve, clampf(at.x + 30.0, 180.0, 720.0), dt * Settings.by(150.0, 190.0) * clampf(absf(at.x + 30.0 - steve) / 60.0, 0.15, 1.0))
+		if not held():
+			ready_ = true
+			if hold > 0.25 and of == "gnome0": _miss()
+			hold = 0.0
+		elif of == "gnome0" and ready_ and t > 0.6:
+			hold += dt / Settings.by(1.1, 1.4)
+			if wet() and hold > 0.1 or Controls.stick().length() > 0.3 and hold > 0.2: _miss()
+			elif hold >= 1.0:
+				if inside(it, -40): _got()
+				else: _miss()
+
+	func _input(e: InputEvent) -> void:
+		if ended or rest > 0.0: return
+		if e is InputEventMouseMotion and hold < 0.1: at = (mouse_at(e) - area.position - Vector2(20, 60)).clamp(view / 2, Vector2(840, 350) - view / 2)
+		if of == "gnome0" or t < 0.6 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		var clean := inside(it, -36)
+		if of == "duckpond": clean = clean and not range(2).any(func(i: int) -> bool: return inside(duck(i), 6))
+		else: clean = clean and absf(steve - at.x) > view.x / 2 + 34.0
+		if clean: _got()
+		else: _miss()
+
+	func _got() -> void:
+		good = true
+		hold = 0.0
+		said = WHAT[of][3]
+		rest = 2.6
+		Sound.play("camera")
+		Sound.play("clue")
+
+	func _miss() -> void:
+		hold = 0.0
+		ready_ = false
+		said = WHAT[of][2][misses % 4]
+		if of != "gnome0" and not inside(it, -36) and (of == "duckpond" and not inside(duck(0), 6) and not inside(duck(1), 6) or of == "stevebox"): said = "It isn't IN it. That's a very good picture of some grass."
+		misses += 1
+		rest = 1.9
+		Sound.play("camera")
+		Sound.play("bonk", -6.0)
+
+	func _draw() -> void:
+		frame(WHAT[of][0], WHAT[of][1] % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 350))
+		var a := r.position
+		draw_rect(r, Color("8ec4dc"))
+		match of:
+			"duckpond": _pond(a)
+			"stevebox": _box(a)
+			_: _gnomes(a)
+		var v := Rect2(a + at - view / 2, view)
+		var dim := Color(0.02, 0.03, 0.05, 0.5)
+		draw_rect(Rect2(a, Vector2(840, v.position.y - a.y)), dim)
+		draw_rect(Rect2(Vector2(a.x, v.end.y), Vector2(840, r.end.y - v.end.y)), dim)
+		draw_rect(Rect2(Vector2(a.x, v.position.y), Vector2(v.position.x - a.x, view.y)), dim)
+		draw_rect(Rect2(Vector2(v.end.x, v.position.y), Vector2(r.end.x - v.end.x, view.y)), dim)
+		if rest > 0.0: draw_rect(v, Color(1, 1, 1, clampf((rest - (2.3 if good else 1.6)) * 3.0, 0.0, 1.0)))
+		var c := UI.GREEN if good else UI.TEXT if rest <= 0.0 else Color("ff7a6a")
+		for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			var p := v.get_center() + q * view / 2
+			draw_line(p, p - Vector2(q.x * 34, 0), c, 4); draw_line(p, p - Vector2(0, q.y * 34), c, 4)
+		if hold > 0.0: draw_arc(v.get_center(), 26, -PI / 2, -PI / 2 + TAU * hold, 30, UI.GREEN, 6)
+		draw_rect(r, UI.LINE, false, 2)
+		var steve_talks := of == "stevebox" and rest > 0.0 and not good and said == said.to_upper()
+		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given UP. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
+
+	func _grass(a: Vector2, y: float) -> void:
+		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Color("7aa84e"))
+		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Color("5e8a3c"), 2)
+
+	func _pond(a: Vector2) -> void:
+		_grass(a, 110)
+		for i in 7:
+			draw_rect(Rect2(a + Vector2(40 + i * 124, 60), Vector2(12, 56)), Color("6a4a30"))
+			draw_circle(a + Vector2(46 + i * 124, 46), 38, Color("4a7a3e") if i % 2 else Color("56884a"))
+		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
+		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Color("4a90b0"))
+		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Color("66aecb"))
+		draw_rect(Rect2(a + Vector2(294, 170), Vector2(10, 54)), Color("6a4a30"))
+		draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("f0e8d0")); draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("6a4a30"), false, 3)
+		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
+		for i in 2:
+			var d := a + duck(i)
+			var way := 1.0 if duck(i).x < ducks_was(i) else -1.0
+			Net.Pic._oval(self, d + Vector2(0, 12), Vector2(34, 5), Color(1, 1, 1, 0.3))
+			Net.Pic._oval(self, d, Vector2(28, 15), Color("8a6a4a") if i else Color("d8d0c0"))
+			draw_circle(d + Vector2(-22 * way, -18), 11, Color("3a7a4a") if i == 0 else Color("7a5a3e"))
+			draw_line(d + Vector2(-31 * way, -16), d + Vector2(-42 * way, -14), Color("f0b03a"), 6)
+			draw_circle(d + Vector2(-25 * way, -21), 2.5, Color.BLACK)
+
+	func ducks_was(i: int) -> float:
+		clk -= 0.1
+		var x := duck(i).x
+		clk += 0.1
+		return x
+
+	func _box(a: Vector2) -> void:
+		draw_rect(Rect2(a + Vector2(130, 10), Vector2(560, 180)), Color("c8c0a8"))
+		draw_colored_polygon([a + Vector2(90, 20), a + Vector2(730, 20), a + Vector2(660, -0), a + Vector2(160, 0)], Color("7a5a5a"))
+		_grass(a, 186)
+		draw_rect(Rect2(a + Vector2(560, 66), Vector2(66, 122)), Color("6a4a3a")) # his door
+		draw_rect(Rect2(a + Vector2(330, 60), Vector2(130, 84)), Color("2a2a3a")); draw_rect(Rect2(a + Vector2(330, 60), Vector2(130, 84)), Color("f0ece0"), false, 5) # the window's open
+		draw_line(a + Vector2(352, 144), a + Vector2(372, 118), Color("a48cc4"), 9) # that isn't Steve. He's out here
+		for q in 3: draw_line(a + Vector2(372, 118), a + Vector2(380 + q * 5, 104 + q * 8), Color("a48cc4"), 5)
+		FirstGames.mom(self, a + Vector2(430, 206), 0.95, false, 3)
+		draw_rect(Rect2(a + Vector2(275, 220), Vector2(10, 84)), Color("6a4a30"))
+		draw_rect(Rect2(a + Vector2(228, 184), Vector2(104, 46)), Color("5a5a5a")); draw_circle(a + Vector2(228, 207), 23, Color("5a5a5a"))
+		draw_rect(Rect2(a + Vector2(322, 166), Vector2(6, 30)), Color("d84a3a")); draw_rect(Rect2(a + Vector2(322, 166), Vector2(20, 12)), Color("d84a3a"))
+		draw_string(Kit.bold, a + Vector2(226, 214), "HUMAN", HORIZONTAL_ALIGNMENT_CENTER, 104, 23, Color("f0f0e8"))
+		var s := a + Vector2(steve, 318)
+		for q: float in [-16.0, 16.0]: draw_line(s + Vector2(q, -40), s + Vector2(q, 0), Color("3a3a40"), 14)
+		draw_colored_polygon([s + Vector2(-30, -170), s + Vector2(30, -170), s + Vector2(46, -30), s + Vector2(-46, -30)], Color("b09a70"))
+		draw_line(s + Vector2(0, -166), s + Vector2(0, -34), Color("8a7850"), 4)
+		draw_circle(s + Vector2(0, -196), 32, Color("a48cc4"))
+		for q: float in [-12.0, 12.0]: draw_circle(s + Vector2(q, -202), 9, Color.WHITE); draw_circle(s + Vector2(q + clampf((at.x - steve) * 0.05, -4, 4), -202), 4, Color.BLACK)
+		Net.Pic._oval(self, s + Vector2(0, -184), Vector2(20, 6), Color("2a2220"))
+		Net.Pic._oval(self, s + Vector2(0, -222), Vector2(38, 7), Color("2a2624")); draw_circle(s + Vector2(0, -230), 22, Color("2a2624"))
+		var wave := sin(clk * 6.0) * 10.0
+		draw_line(s + Vector2(30, -156), s + Vector2(62, -190 + wave), Color("b09a70"), 15); draw_circle(s + Vector2(64, -196 + wave), 10, Color("a48cc4"))
+
+	func _gnomes(a: Vector2) -> void:
+		draw_rect(Rect2(a, Vector2(840, 190)), Color("9acbe0"))
+		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0"))
+		draw_rect(Rect2(a + Vector2(560, 40), Vector2(230, 150)), Color("d8ccb4")) # our house, next door
+		draw_colored_polygon([a + Vector2(530, 44), a + Vector2(820, 44), a + Vector2(760, 0), a + Vector2(590, 0)], Color("8a4a42"))
+		draw_rect(Rect2(a + Vector2(640, 92), Vector2(54, 98)), Color("5a3a2e"))
+		_grass(a, 186)
+		FirstGames.mom(self, a + Vector2(600, 200), 0.9, true)
+		draw_circle(a + Vector2(560 - fmod(clk * 6.0, 200.0), 26), 4, Color("f8fff8")) # and that's what she's waving at
+		for i in 9:
+			var g := a + Vector2(190 + i * 58, 292 + (i % 3) * 14)
+			var c: Color = [Color("a63a32"), Color("3a6aa6"), Color("4a8a4a"), Color("c8a03a")][i % 4]
+			draw_colored_polygon([g + Vector2(-17, 0), g + Vector2(17, 0), g + Vector2(11, -32), g + Vector2(-11, -32)], c.darkened(0.2))
+			draw_circle(g + Vector2(0, -40), 13, Color("e8c0a0"))
+			draw_circle(g + Vector2(0, -31), 10, Color("f0ece0"))
+			draw_colored_polygon([g + Vector2(-14, -44), g + Vector2(12, -50), g + Vector2(-13, -80)], c) # his head's right back
+			draw_circle(g + Vector2(3, -46), 2, Color.BLACK)
+		var on := 1.0 - clampf(absf(sin(clk * 0.9)) / 0.42, 0.0, 1.0) if not easy else 0.0
+		var side := signf(cos(clk * 0.9))
+		for i in 16:
+			var k := (i + fmod(t * 3.0, 1.0)) / 16.0
+			var x := lerpf(840.0, 60.0, k)
+			if on > 0.0: draw_line(a + Vector2(x, 320 - sin(k * PI) * 190.0), a + Vector2(x - 26, 320 - sin(minf(1.0, k + 0.04) * PI) * 190.0), Color(0.85, 0.95, 1.0, on * 0.8), 4)
+			else:
+				var y := 326.0 - sin(k * PI) * 26.0
+				draw_line(a + Vector2(840 - k * 130.0 * (1.0 + side * 0.4), y), a + Vector2(834 - k * 130.0 * (1.0 + side * 0.4), y + 5), Color(0.85, 0.95, 1.0, 0.5), 3)
