@@ -28,7 +28,9 @@ const STORY := [
 	["signs", "I went outside, and I got five signatures. From PEOPLE."],
 	["verdict", "I said \"well, ACTUALLY\" to a whole planet's paperwork. It WORKED."]]
 ## The same, for the long ones that come after. A closed case.
-const LATER := [["ch7", "There was a TV crew. I've been on television. From the BACK."], ["ch8", "I hid a flying saucer. I was so BORING they left the room."], ["ch9", "I went live at nine. All of it. On purpose."], ["last", "I found out what N.P. stands for."]]
+const LATER := [["ch7", "There was a TV crew. I've been on television. From the BACK."], ["ch8", "I hid a flying saucer. I was so BORING they left the room."], ["ch9", "I went live at nine. All of it. On purpose."],
+	["dayoff", "The Auditor had a day off. His FIRST. He spent it with me."], ["whospoon", "There was somebody else on the radio. The whole TIME. There was a spoon."], ["escaped", "The human got out. I walked it home. It was very well BEHAVED."],
+	["ch10", "October isn't only my birthday. I've put them in the right ORDER."], ["ch11", "They went, and I stayed. I was the responsible ADULT. Nobody trains you."], ["last", "I found out what N.P. stands for."]]
 const FACTS := ["The yellow pad's yellow so you'll notice it. I noticed it. I've bought FORTY.", "You forget half of what you've learned inside an hour. I don't. I write down the OTHER half.", "Leonardo wrote his notes backwards. I've tried it. It came out as somebody else's SECRETS.", "You can't remember being born. But somebody was THERE. Ask them what you said."]
 const EARLY := "It's early days. There's a computer, there's a radio, and there's something going ON."
 
@@ -97,7 +99,7 @@ static func lately() -> Array:
 	var l: Array = []
 	for k: String in box().get("did", []):
 		var c := Cases.find(k)
-		if not c.is_empty() and k not in ["ch7", "ch8", "ch9"]: l.append(c.title)
+		if not c.is_empty() and k == "last" or not LATER.any(func(q: Array) -> bool: return q[0] == k): l.append(c.title)
 	return l.slice(-3)
 
 
@@ -203,7 +205,7 @@ static func robot(g: Game) -> void:
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
 	for q: Array in STORY:
 		if q[0] not in ids: push_error("ROBOT FAILED: there's no step %s" % q[0])
-	for k: String in ["ch7", "ch8", "ch9"]:
+	for k: String in LATER.map(func(q: Array) -> String: return q[0]).slice(0, -1): # the last one has no page of its own
 		if Cases.find(k).is_empty(): push_error("ROBOT FAILED: there's no case %s" % k)
 	if so_far(g, 99).size() < STORY.size(): push_error("ROBOT FAILED: he's forgotten something: %d" % so_far(g, 99).size())
 	var was := G.step
