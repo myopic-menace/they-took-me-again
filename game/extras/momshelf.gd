@@ -23,6 +23,7 @@ const THINGS := {
 	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a PERMIT."],
 	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
 	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
+	"sd_slips": ["An Inspection Slip", "\"LEAN: FINE. WOBBLE: FINE. ATTITUDE:\" They'd left it blank, so I filled it in.", "What did you PUT?"],
 	"sd_awake": ["A Rubber Band", "It was in his cuff. It goes twang. I've only done it the once, and somebody on Syrup Street did it back.", "It's STARTING again."],
 	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't NEED it. It was in the way."],
 	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
@@ -220,8 +221,8 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_hydrants": m.cyl(Vector3.ZERO, 0.05, 0.05, 0.12, steel).bar(Vector3(0.01, 0.06, 0), Vector3(0.05, 0.26, 0), 0.012, Color("c8a06a")).box(Vector3(0.056, 0.28, 0), Vector3(0.05, 0.06, 0.02), Color("d83a3a"))
 		"sd_spare": m.cyl(Vector3.ZERO, 0.03, 0.055, 0.05, Color("ffffff")).ball(Vector3(0, 0.075, 0), Vector3(0.036, 0.034, 0.036), Color("7a3a8a"))
 		"sd_knock": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.24, Color("b87a4a")).cyl(Vector3(0, 0.09, 0), 0.05, 0.05, 0.05, Color("d89a5a"))
-		"sd_ticket", "sd_hour", "sd_career":
-			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("a8d8a0"))
+		"sd_ticket", "sd_hour", "sd_career", "sd_slips":
+			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("f4c04a") if id == "sd_slips" else Color("a8d8a0"))
 			for k in 3: m.box(Vector3(0, 0.19 - k * 0.04, -0.023), Vector3(0.1, 0.012, 0.004), Color("4a4a50"))
 		"sd_ladles": m.bar(Vector3(-0.05, 0.025, 0), Vector3(0.06, 0.025, 0.02), 0.022, Color("ffffff"))
 		"sd_paper": m.box(Vector3(0, 0.13, -0.02), Vector3(0.2, 0.18, 0.012), paper).say(Vector3(0, 0.13, -0.012), Vector3.ZERO, "TEW", 0.07, Color("3a8a4a"))
