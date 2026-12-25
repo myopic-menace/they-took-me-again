@@ -169,7 +169,8 @@ func _process(_dt: float) -> void:
 	var me := g.norb.position
 	if to.begins_with("@") and "{lecture}" in str(g.story.now.get("sub", "")) and (g.near == to or me.distance_to(spot) < 2.2):
 		stick(Vector2.ZERO)
-		if not Input.is_action_pressed("g_lecture"): event("g_lecture", true)
+		var down := "--goes" not in OS.get_cmdline_user_args() or Engine.get_process_frames() % 105 < 90 # with --goes, somebody who holds it in short goes
+		if down != Input.is_action_pressed("g_lecture"): event("g_lecture", down)
 		return
 	if Input.is_action_pressed("g_lecture") and not held.has("g_lecture"): event("g_lecture", false)
 	if to == "cork" and g.near == to and G.thoughts.is_empty(): G.thoughts.append("bp") # it can't do the thinking for itself

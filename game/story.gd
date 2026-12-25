@@ -3226,6 +3226,10 @@ func _keep_at(who: String, lines: Array, then: Callable, stopped := "") -> void:
 func _keep_on(dt: float) -> void:
 	if _hold.is_empty() or not g.place.folk.has(_hold.who): return
 	var p: Person = g.place.folk[_hold.who]
+	if p.position.distance_to(g.norb.position) <= 3.8: Explain.kept()
+	elif not Explain._rest.is_empty(): # too far off to hear it. It'll keep
+		Explain._rest = []
+		_hold.n -= 1
 	if g.norb.pose != "lecture" or p.position.distance_to(g.norb.position) > 3.8:
 		_hold.quiet += dt
 		if _hold.quiet > 6.0 and _hold.stopped != "":
@@ -3543,7 +3547,7 @@ func _six() -> Array:
 ## Why he's still down here, whichever of the three he picked.
 func _where_he_lives() -> Array:
 	match G.flags.get("ending", ""):
-		"zib": return [["Norb", "I thought we'd be at OUR place."], ["Zib", "There's no room, Norb. We put the string in."], ["Norb", "ALL of it?"], ["Zib", "It's very happy there. It's got two bedrooms."], ["Norb", "..."], ["Norb", "I've put a chair out for you. Down here. It's got your name on it."]]
+		"zib": return [["Norb", "I thought we'd be at OUR place."], ["Zib", "There's no room, Norb. We put the string in."], ["Norb", "ALL of it?"], ["Zib", "It's very happy there. It's got two bedrooms."], ["Zib", "But I saved you the couch. It faces the window. You've just got to go in sideways."], ["Norb", "...I've got my own COUCH."], ["Norb", "I've put a chair out for you. Down here. It's got your name on it."]]
 		"upstairs": return [["Zib", "But you moved back UPSTAIRS."], ["Norb", "I did. It's got a WINDOW, Zib. Things come OVER. I didn't shut my eyes for nine nights."], ["Zib", "So you moved back DOWN?"], ["Norb", "I live upstairs. I eat at the TABLE. I'm only down here to sleep."], ["Norb", "And to work. And for the hat."]]
 		"ambassador": return [["Zib", "And this is the EMBASSY?"], ["Norb", "They sent the sash. They said the desk was up to me."], ["Zib", "Have you had any visitors?"], ["Norb", "One. She wanted the laundry basket."], ["Zib", "Did you give it to her?"], ["Norb", "She had to SIGN for it."]]
 	return []

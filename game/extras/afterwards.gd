@@ -109,13 +109,17 @@ static func box() -> Dictionary: return Extras.box("afterwards")
 
 ## What came of where he said he'd live. He's still in the basement for every chapter after it, so there's a sign up, and it says why.
 const LIVES := {
-	"zib": ["BRANCH\nOFFICE", "\"BRANCH OFFICE.\" The main office is over Circuit Barn. It's got two bedrooms. The string's in both of them."],
+	"zib": ["BRANCH\nOFFICE", "\"BRANCH OFFICE.\" The main office is over Circuit Barn. The string's got both bedrooms. I've got a COUCH."],
 	"upstairs": ["BACK AT\nBEDTIME", "\"BACK AT BEDTIME.\" I've got a WINDOW up there. I look out of it in the daytime. There's a tree."],
 	"ambassador": ["EMBASSY\nOF EARTH", "\"EMBASSY OF EARTH. PLEASE WIPE YOUR FEET, IF ANY.\" Mother wipes hers. I didn't even have to ASK."]}
 
 
 static func people(p: Place) -> void:
-	if p.key != "basement" or not G.did("after_in") or not LIVES.has(G.flags.get("ending", "")) or p.things.has("af_lives") or G.special != "": return
+	if p.key != "basement" or not G.did("after_in") or not LIVES.has(G.flags.get("ending", "")) or G.special != "": return
+	if G.step_id != "after": # there's a party on, or a cover-up. It'd be in the way
+		if p.things.has("af_lives"): p.remove("af_lives")
+		return
+	if p.things.has("af_lives"): return
 	var q: Array = LIVES[G.flags["ending"]]
 	p.put("sign", 7.7, 7.4, 0, {"t": q[0], "w": 1.3, "h": 0.7, "y": 0.45, "px": 0.2, "c": "3a4a5a"}, Places.u("af_lives", "My sign", q[1], {"reach": 1.3}))
 	p._mark_paths()
