@@ -366,7 +366,7 @@ func _v4() -> void:
 func _add() -> void:
 	await talk([["Norb", "So. It goes WOO. In two parts. It's got four hands. It smells of tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "EVERYBODY'S mother makes tuna, Zib."]])
 	var i := await pick("he_guess", ["\"It's TEENAGERS.\"", "\"It's a cry for HELP.\"", "\"...You don't think it's...\""])
-	await talk([[["Zib", "Do teenagers put the cone back?"], ["Norb", "The really DANGEROUS ones do."]], [["Zib", "It sounded like it was having a nice time."], ["Norb", "That's how you know it's SERIOUS."]], [["Zib", "What?"], ["Norb", "No. Mother drives at NINETEEN. She's never gone WOO in her life."], ["Zib", "Mine said \"whee\" once. She was falling off a chair."], ["Norb", "There you go, then. It's NOT them."]]][i])
+	await talk([[["Zib", "Do teenagers put the cone back?"], ["Norb", "The really DANGEROUS ones do."]], [["Zib", "It sounded like it was having a nice time."], ["Norb", "That's how you know it's SERIOUS."]], [["Zib", "What?"], ["Norb", "No. She's got two hundred and fourteen miles on that car. She doesn't GO anywhere. And she's never said WOO in her life."], ["Zib", "Mine said \"whee\" once. She was falling off a chair."], ["Norb", "There you go, then. It's NOT them."]]][i])
 	await talk([["Norb", "It went east. Get behind me, Zib. I'm going to TRACK it."]])
 	s.done("he_asked")
 
