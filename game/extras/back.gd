@@ -19,7 +19,7 @@ const FACTS := [
 	"A map's only a drawing of where somebody's BEEN. So most of the world's a rumor.",
 	["bk_woods", "Moss grows on the north side of a tree. That's where it does its FILING."],
 	["bk_woods", "A tree makes about half a million leaves. It drops them all. It learns NOTHING."],
-	["bk_woods", "Sound carries in a wood. So do raccoons. They carry it OFF."],
+	["bk_woods", "Sound carries in the woods. So do raccoons. They carry it OFF."],
 	["bk_woods", "Trees talk to each other through the roots. It's the only network I'd TRUST."],
 	["alone", "The first drive-through had a rope on a bell. Now it's a box. We've lost the BELL."],
 ]
@@ -196,7 +196,7 @@ static func use(s: Story, id: String) -> bool:
 				put("gate", 1)
 				Sound.play("clunk")
 				people(g.place)
-				await g.talk([["Norb", "It's rusted. It's... there."], ["Norb", "That's MY shed. That's my DISH. That's the back of my mother's washing."], ["Norb", "I've been round the whole WORLD, and it came out at my house."]])
+				await g.talk([["Norb", "It's rusted. It's... there."], ["Norb", "That's MY shed. That's my DISH. That's the back of my mother's laundry."], ["Norb", "I've been around the whole WORLD, and it came out at my house."]])
 				g.ui.toast("A short cut", "This gate's open now, from both sides.", Color("9ad07a"))
 				G.save()
 			else:
@@ -237,7 +237,7 @@ static func use(s: Story, id: String) -> bool:
 			Sound.play("thud")
 			_lay(g.place)
 			g.stage.shake = 0.3
-			await g.talk([["Norb", "One. Two."], ["Norb", "HEAVE."], ["Norb", "...It landed the right way round. I'm going to say I did the MATH."]])
+			await g.talk([["Norb", "One. Two."], ["Norb", "HEAVE."], ["Norb", "...It landed the right way around. I'm going to say I did the MATH."]])
 			g.ui.toast("A short cut", "There's a way over the creek now.", Color("9ad07a"))
 			G.save()
 		"bk_box": await _book(g)
@@ -294,7 +294,7 @@ static func _door(g: Game, n: int) -> void:
 	Sound.play("ding")
 	match n % 4:
 		0: await g.talk([["Norb", "It's a front door. It's got a mat. The mat says \"NOT YET\"."], ["Norb", "..."], ["Norb", "I'll come back."]])
-		1: await g.talk([["Norb", "I rang the bell. Then I walked round the back, to see who'd ANSWER."], ["Norb", "...It was me. I looked busy."]])
+		1: await g.talk([["Norb", "I rang the bell. Then I walked around the back, to see who'd ANSWER."], ["Norb", "...It was me. I looked busy."]])
 		2: await g.talk([["Norb", "The mat says \"NOW\"."], ["Norb", "No. It says \"NOT YET\". I had my foot on it."]])
 		3: g.bark("Number twelve. There's no eleven. There's no STREET. The mailman must be in PIECES.")
 

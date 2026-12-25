@@ -57,7 +57,7 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 	n.set_meta("lot", id)
 	p.set_meta("hs_fronts", p.get_meta("hs_fronts", []) + [n])
 	solid(p, x0, z0, w, d, n)
-	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
+	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null, "shell": n} # for his map
 	lamps(p, id, mid, {"style": style})
 	var door := Vector3(mid.x + q.door, 0, z0 + d)
 	var u := {"id": "hs_k_" + id, "name": "A front door", "reach": 1.5}
@@ -76,6 +76,7 @@ static func lamps(p: Place, id: String, mid: Vector3, look: Dictionary) -> void:
 		n.visible = false
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		l.append(n)
+	if p.houses.has(id): p.houses[id].lamps = l
 	var on := 17.6 + _roll(id, "home", 30) / 12.0
 	var off := 21.4 + _roll(id, "bed", 30) / 12.0
 	p.set_meta("hs_lamps", p.get_meta("hs_lamps", []) + [[id, l[0], l[1], on, off, off + (0.0 if _roll(id, "owl", 3) else 1.0 + _roll(id, "late", 30) / 10.0), 5.6 + _roll(id, "up", 20) / 12.0]])
@@ -162,7 +163,7 @@ static func yard(p: Place, x: int, z: int, id: String, q: Dictionary, door: Vect
 			if b - a > 2.4: p.put("flowerbed", (a + b) / 2.0, wall, 0, {"w": 2.4})
 		2:
 			for i in int((b - a) / 1.5): p.put("bush", a + 0.8 + i * 1.5, wall, i * 70.0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][_roll(id, "bloom", 3)]} if _roll(id, "blooms", 2) else {})
-	if _roll(id, "tree", 3) == 0: p.put("tree", x + 0.9, z + 4.5, 0, {"n": _roll(id, "leaf", 6), "s": 0.8})
+	if _roll(id, "tree", 3) == 0 and o.get("home", "") == "": p.put("tree", x + 0.9, z + 4.5, 0, {"n": _roll(id, "leaf", 6), "s": 0.8})
 	elif _roll(id, "tree", 3) == 1: p.put("bush", x + 0.9, z + 6.2)
 	if _roll(id, "cans", 2): p.put("bin", floori(door.x - q.door - q.w / 2.0) - 0.55, z + 7.4, 0, {"c": ["6a7074", "4a6a8a", "5a6a50"][_roll(id, "can", 3)]})
 
@@ -278,4 +279,5 @@ static func robot(g: Game) -> void:
 			for h: float in [12.0, 12.0, 12.0, 12.0, 3.0, 3.0]:
 				g.hour = h
 				await g.story.use("hs_k_" + str(n.get_meta("lot")))
+				await g.get_tree().process_frame # or it's one long knock, all over town
 				if g.busy != 0: push_error("ROBOT FAILED, stuck at the door of " + str(n.get_meta("lot")))

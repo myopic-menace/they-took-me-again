@@ -14,7 +14,7 @@ static func ring(m: Kit.Mesher, at: Vector3, r: float, fat: float, c: Color, ice
 		var a := TAU * i / n
 		var b := TAU * (i + 1) / n
 		m.bar(at + Vector3(cos(a), sin(a), 0) * r, at + Vector3(cos(b), sin(b), 0) * r, fat, c, 0, 0.0, 8)
-		m.bar(at + Vector3(cos(a) * r, sin(a) * r, fat * 0.32), at + Vector3(cos(b) * r, sin(b) * r, fat * 0.32), fat * 0.82, ice, 0, 0.12, 8)
+		if ice != c: m.bar(at + Vector3(cos(a) * r, sin(a) * r, fat * 0.32), at + Vector3(cos(b) * r, sin(b) * r, fat * 0.32), fat * 0.82, ice, 0, 0.12, 8)
 	for i in sprinkles:
 		var a := i * 2.39
 		var w := r + sin(i * 1.7) * fat * 0.45
@@ -23,15 +23,31 @@ static func ring(m: Kit.Mesher, at: Vector3, r: float, fat: float, c: Color, ice
 
 static func donut(m: Kit.Mesher, at: Vector3, i: int) -> void:
 	var q: Array = ShDonuts.KINDS[i % 11]
-	m.cyl(at, 0.085, 0.085, 0.045, Color(q[2]), 0, 0, 10).cyl(at + Vector3(0, 0.045, 0), 0.075, 0.06, 0.015, Color(q[3]), 0, 0, 10).cyl(at + Vector3(0, 0.061, 0), 0.024, 0.024, 0.003, DARK, 0, 0, 6)
+	m.cyl(at, 0.085, 0.085, 0.045, Color(q[2]), 0, 0, 7).cyl(at + Vector3(0, 0.045, 0), 0.075, 0.06, 0.015, Color(q[3]), 0, 0, 7)
+	var y := at + Vector3(0, 0.063, 0)
+	m.quad(y + Vector3(-0.026, 0, 0), y + Vector3(0, 0, 0.026), y + Vector3(0.026, 0, 0), y + Vector3(0, 0, -0.026), DARK)
+
+
+## A flat bit of color facing out, for what nobody can see the sides of: 2 triangles, and a box is 12.
+static func card(m: Kit.Mesher, p: Vector3, w: float, h: float, col: Color, glow := 0.0) -> void:
+	var x := Vector3(w / 2, 0, 0)
+	var y := Vector3(0, h / 2, 0)
+	m.quad(p - x - y, p + x - y, p + x + y, p - x + y, col, 0, glow)
+
+
+## The same, but from one place to another: a stem, or the hand of a clock.
+static func line(m: Kit.Mesher, a: Vector3, b: Vector3, r: float, col: Color) -> void:
+	var x := (b - a).cross(Vector3.BACK).normalized() * r
+	m.quad(a - x, a + x, b + x, b - x, col)
 
 
 static func flower(m: Kit.Mesher, at: Vector3, i: int, tall := 0.4) -> void:
 	var q: Array = ShFlowers.KINDS[i % 10]
 	var top := at + Vector3(sin(i * 2.1) * 0.06, tall, cos(i * 1.7) * 0.06)
-	m.bar(at, top, 0.008, Color("4a7a3a"), 0, 0.0, 4)
+	line(m, at, top, 0.012, Color("4a7a3a"))
 	if q[0] in ["fern", "ivy"]: m.ball(top - Vector3(0, 0.08, 0), Vector3(0.07, 0.13, 0.07), Color(q[3]), 0, 0.0, 4, 6)
-	else: m.ball(top, Vector3(0.06, 0.045, 0.06), Color(q[3]), 0, 0.0, 4, 7).ball(top + Vector3(0, 0.03, 0.012), Vector3(0.026, 0.022, 0.026), Color(q[4]), 0, 0.0, 4, 6)
+	else: m.ball(top, Vector3(0.06, 0.045, 0.06), Color(q[3]), 0, 0.0, 3, 5)
+	if not q[0] in ["fern", "ivy"]: m.quad(top + Vector3(-0.026, 0.026, 0.05), top + Vector3(0.026, 0.026, 0.05), top + Vector3(0.026, 0.062, 0.01), top + Vector3(-0.026, 0.062, 0.01), Color(q[4]))
 
 
 static func trap(m: Kit.Mesher, at: Vector3, k: float) -> void:
@@ -90,8 +106,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v.call(0, 1.15, -0.03), v.call(4.2, 2.3, 0.4), WOOD.darkened(0.25), 1)
 			for y in 8: for x in 14:
 				var c := WOOD.lightened(0.06 * ((x * 7 + y * 5) % 4))
-				m.box(v.call(-1.9 + x * 0.292, 0.2 + y * 0.27, 0.18 + (0.09 if (x * 5 + y * 3) % 23 == 0 else 0.0)), v.call(0.265, 0.24, 0.05), c)
-				m.box(v.call(-1.9 + x * 0.292, 0.2 + y * 0.27, 0.215 + (0.09 if (x * 5 + y * 3) % 23 == 0 else 0.0)), v.call(0.05, 0.03, 0.03), Color("d8b050"))
+				var out := 0.09 if (x * 5 + y * 3) % 23 == 0 else 0.0 # a few aren't quite shut
+				if out: m.box(v.call(-1.9 + x * 0.292, 0.2 + y * 0.27, 0.18 + out), v.call(0.265, 0.24, 0.05), c)
+				else: card(m, v.call(-1.9 + x * 0.292, 0.2 + y * 0.27, 0.205), 0.265, 0.24, c)
+				card(m, v.call(-1.9 + x * 0.292, 0.2 + y * 0.27, 0.225 + out), 0.05, 0.03, Color("d8b050"))
 			m.light(v.call(0, 1.9, 0.7), Color("ffe8c0"), 0.6, 3.0)
 		"sh_pegs":
 			m.size = v.call(2.2, 2.0, 0.25)
@@ -107,7 +125,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"sh_keys":
 			m.size = v.call(0, 0, 0)
 			m.box(v.call(0, 1.6, 0.03), v.call(2.6, 0.9, 0.05), Color("a83a34"))
-			for i in 24: m.box(v.call(-1.15 + (i % 12) * 0.21, 1.74 - (i / 12) * 0.36, 0.07), v.call(0.05, 0.18, 0.015), Color("e0b848") if i % 3 else STEEL).ball(v.call(-1.15 + (i % 12) * 0.21, 1.85 - (i / 12) * 0.36, 0.07), v.call(0.05, 0.05, 0.012), Color("e0b848") if i % 3 else STEEL, 0, 0.0, 4, 8)
+			for i in 24: m.box(v.call(-1.15 + (i % 12) * 0.21, 1.74 - (i / 12) * 0.36, 0.07), v.call(0.05, 0.18, 0.015), Color("e0b848") if i % 3 else STEEL).ball(v.call(-1.15 + (i % 12) * 0.21, 1.85 - (i / 12) * 0.36, 0.07), v.call(0.05, 0.05, 0.012), Color("e0b848") if i % 3 else STEEL, 0, 0.0, 4, 6)
 		"sh_bins":
 			m.size = v.call(1.9, 0.9, 1.0)
 			for i in 6:
@@ -158,7 +176,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for x in 20:
 					var i := (x * 5 + y * 7) % 12
 					if (x * 3 + y * 5) % 17 == 0: continue
-					m.box(v.call(-2.07 + x * 0.218, 0.27 + y * 0.42, 0.06), v.call(0.18, 0.3, 0.06), Color(ShVideo.FILMS[i][1])).box(v.call(-2.07 + x * 0.218, 0.31 + y * 0.42, 0.092), v.call(0.13, 0.08, 0.004), CREAM)
+					m.box(v.call(-2.07 + x * 0.218, 0.27 + y * 0.42, 0.06), v.call(0.18, 0.3, 0.06), Color(ShVideo.FILMS[i][1]))
+					card(m, v.call(-2.07 + x * 0.218, 0.31 + y * 0.42, 0.092), 0.13, 0.08, CREAM)
 			if low: m.box(v.call(0, 0.98, 0), v.call(4.44, 0.05, 0.44), Color("e8a020"))
 			else: m.light(v.call(0, 1.7, 0.7), Color("e0d8ff"), 0.7, 3.2)
 		"sh_slot", "lr_slot":
@@ -172,8 +191,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.box(v.call(0, 0.15 + r * 0.17, 0.24 - r * 0.42), v.call(4.0, 0.3 + r * 0.34, 0.42), WOOD, 1)
 				for i in 8:
 					var at: Vector3 = v.call(-1.75 + i * 0.5, 0.3 + r * 0.36, 0.24 - r * 0.42)
-					m.cyl(at, 0.12, 0.16, 0.28, STEEL, 0, 0.0, 9)
-					for k in 6: flower(m, at + v.call(cos(k * 1.05) * 0.09, 0.2, sin(k * 1.05) * 0.09), i + r * 3, 0.34 + (k % 3) * 0.05)
+					m.cyl(at, 0.12, 0.16, 0.28, STEEL, 0, 0.0, 6)
+					for k in 5 - r: flower(m, at + v.call(cos(k * 1.26) * 0.1, 0.2, sin(k * 1.26) * 0.1), i + r * 3, 0.34 + (k % 3) * 0.05)
 			m.light(v.call(0, 1.7, 0.8), Color("f8ffe8"), 0.8, 3.2)
 		"sh_bunch":
 			m.size = v.call(1.7, 1.2, 0.8)

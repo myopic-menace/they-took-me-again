@@ -11,7 +11,7 @@ const RANKS := [
 	[20, "A Man With A Folder", "There's a brass plate on his filing cabinet.", "I've got a PLATE. You can't argue with a plate. It's screwed on."],
 	[60, "Heard Of, Locally", "People in town say hello, about his work.", "Somebody knew my name today. My REAL one. I stood up straighter."],
 	[120, "Taken Half Seriously", "A press hat. It's on his shelf, with the others.", "It says PRESS on it. I've pressed it. It doesn't DO anything. It's an honor."],
-	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it eleven times, in case it CHANGED."],
+	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it six times, in case it CHANGED."],
 	[300, "The Local Expert", "People tire him out 10% less.", "It's easier, when they already know who you are. I don't have to do the BEGINNING."],
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
 ]
@@ -249,7 +249,7 @@ static func tick(g: Game, dt: float) -> void:
 	if not g.story.cases_open(): return
 	if not box().has("rank") and rank() > 0 and G.cred > 25: # he'd earned it before anybody was counting
 		var n := risen()
-		g.ui.toast("Word's got round: \"%s\"" % RANKS[n][1], "That's his credibility, %d so far. %sIt's at the bottom of The Files." % [G.cred, "There's a hat with it, and more by the filing cabinet. " if n >= 3 else RANKS[n][2] + " "], GOLD)
+		g.ui.toast("Word's got around: \"%s\"" % RANKS[n][1], "That's his credibility, %d so far. %sIt's at the bottom of The Files." % [G.cred, "There's a hat with it, and more by the filing cabinet. " if n >= 3 else RANKS[n][2] + " "], GOLD)
 	var up := risen()
 	if up > 0:
 		Sound.play("win")

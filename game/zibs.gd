@@ -31,12 +31,12 @@ const LOOKS := {
 	"glornapic": "Mother and her bowling friend. She's got a very good human costume. She never takes it OFF.",
 	"glornafridge": "\"NOT YOURS.\" \"ZIB.\" And one with nothing on it. That one's the government's.",
 	"glornatupper": "Mother's boxes. Half of them say \"B. PLUNKETT\". It must be a brand.",
-	"glornatable": "Two cups. Mother has a friend round every Thursday. She shuts the door.",
+	"glornatable": "Two cups. Mother has a friend over every Thursday. She shuts the door.",
 	"customs": "Transit. People go through there. They come back smelling of SHOES.",
 	"homepad": "The far end of Lane 13. Mother says it's just for bowling. I don't bowl. Bowling's just gravity for quitters.",
 	"mothercar": "Mother's saucer. I'm not insured. I'm not insured for ANYTHING.",
 	"mildstreet": "Mild Street. I've lived here my whole life. I've been on it twice.",
-	"auditsign": "Office of Planetary Audit. They keep saying they'll get round to Earth. As if it EXISTS.",
+	"auditsign": "Office of Planetary Audit. They keep saying they'll get around to Earth. As if it EXISTS.",
 	"crossing": "\"Human Crossing.\" It's a joke sign. For tourists. ...I waited here for four hours once.",
 	"conkit": "\"Build your own human.\" Some bones may be missing.",
 	"kneebooth": "\"DO HUMANS HAVE KNEES?\" Two pamphlets. One says yes. One says \"KNEES\", and has a drawing of an elbow.",
@@ -95,7 +95,7 @@ func _forum() -> Array:
 	return [["DoYourOwn", [
 		{"title": "HUMAN-CON TODAY. CIVIC DOME.", "from": "Blad_Debunks, 9,014 replies", "text": "Costumes compulsory. Come and laugh at the believers.\n\nSPECIAL EXHIBIT: \"NEW FOOTAGE\" of the so called BASEMENT MAN.\n\nIt's a guy in a suit. It's ALWAYS a guy in a suit.\n\n> BelieverInSurface: THEN WHO MADE THE SUIT, BLAD.\n\n> Blad_Debunks: a suit guy"},
 		{"title": "Rules of the forum", "from": "BelieverInSurface, moderator", "text": "1. Humans are real.\n2. See rule 1.\n3. No cave gas. BLAD.\n4. Please do not tell my mother I post here."},
-		{"title": "Lights UNDER my house, night 3,290", "from": "BelieverInSurface, 0 replies", "text": "Three lights. In a row. Going round a small green planet.\n\nMy mother says it's \"probably just Ohio\".\n\nWHAT IS AN OHIO.\n\n(edit: bump)\n(edit: hello)"},
+		{"title": "Lights UNDER my house, night 3,290", "from": "BelieverInSurface, 0 replies", "text": "Three lights. In a row. Going around a small green planet.\n\nMy mother says it's \"probably just Ohio\".\n\nWHAT IS AN OHIO.\n\n(edit: bump)\n(edit: hello)"},
 		{"title": "I SAW A KNEE", "from": "Anonymous, 2 replies", "text": "It was in the distance. It bent.\n\n> BelieverInSurface: Which WAY?\n\n> Anonymous: i ran"}]],
 		["Mail", [
 		{"title": "DINNER", "from": "Mother (from upstairs)", "text": "ZIBBERT\n\nMEATLOAF AT SIX\n\nIT IS THE NEW RECIPE FROM BARB\n\nIT HAS A \"CRUST\"\n\nLOVE MOTHER\n\nPS WHY ARE MY LETTERS SO BIG"},
@@ -328,7 +328,7 @@ func steps() -> Array:
 			await say("Glorna", "He CALLED somebody. He went OUT, Barb. He talked to people. He came home, and he CALLED somebody.")
 			await say("Glorna", "...")
 			await say("Glorna", "No, I'm not crying. YOU'RE crying.")
-			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb round tonight, then. Tell him not to scream.")
+			await say("Glorna", "Is yours wearing a jacket? ...Well. I'll send Plorb over tonight, then. Tell him not to scream.")
 			g.hush()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:

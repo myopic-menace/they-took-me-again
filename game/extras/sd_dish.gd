@@ -16,21 +16,21 @@ const FACTS := ["A casserole's the only food that's named after its own FURNITUR
 
 ## How people put it, for each thing there can be in a yard (HsYards.LIST).
 const YARDS := {
-	"flamingos": "the ones with all the FLAMINGOS", "boat": "the folks with the BOAT. It's got flowers in it", "pool": "that house with the paddling POOL", "tarp": "the fella with the car under a SHEET", "birdhouses": "the one with all the BIRDHOUSES, up a pole",
-	"well": "the house with the wishing WELL", "veg": "the vegetable people. There's LABELS", "swan": "the ones with the SWAN. It used to be a tire", "washing": "whoever's always got their WASHING out", "hoop": "the family with the basketball HOOP",
+	"flamingos": "the ones with all the FLAMINGOS", "boat": "the folks with the BOAT. It's got flowers in it", "pool": "that house with the wading POOL", "tarp": "the fella with the car under a SHEET", "birdhouses": "the one with all the BIRDHOUSES, up a pole",
+	"well": "the house with the wishing WELL", "veg": "the vegetable people. There's LABELS", "swan": "the ones with the SWAN. It used to be a tire", "washing": "whoever's always got their LAUNDRY out", "hoop": "the family with the basketball HOOP",
 	"mower": "the guy with half a LAWN. He stopped for lunch", "snowman": "the people with a SNOWMAN up. All year", "chess": "the house where the GNOMES play chess", "ants": "the one with a TELESCOPE. It's pointing at the grass", "sale": "the place with too many SIGNS. Ask Don",
 	"sandbox": "the ones with a SANDBOX, and all the dinosaurs", "goose": "the lady with the concrete GOOSE. It's got a bonnet", "vanes": "the house with four WEATHER VANES", "bath": "the folks with a BATHTUB out front", "cards": "the ones with the giant CARD game",
 	"phone": "the house with a TELEPHONE in the flowerbed", "boots": "the guy with BOOTS sticking out of the leaves", "trampoline": "the ones with the TRAMPOLINE", "kennel": "the people with the very nice DOGHOUSE", "rocks": "the family that's painted themselves on ROCKS",
 	"tie": "the house with the SCARECROW. He's in a tie", "rocket": "wherever that kid with the ROCKET lives", "hose": "the ones whose garden HOSE has got eyes"}
 ## Shorter, for his notes.
 const NOTES := {
-	"flamingos": "flamingos", "boat": "a boat full of flowers", "pool": "a paddling pool", "tarp": "a car under a sheet", "birdhouses": "birdhouses on a pole", "well": "a wishing well", "veg": "vegetables, with labels", "swan": "a swan made of tire", "washing": "washing on the line",
+	"flamingos": "flamingos", "boat": "a boat full of flowers", "pool": "a wading pool", "tarp": "a car under a sheet", "birdhouses": "birdhouses on a pole", "well": "a wishing well", "veg": "vegetables, with labels", "swan": "a swan made of tire", "washing": "laundry on the line",
 	"hoop": "a basketball hoop", "mower": "half a mowed lawn", "snowman": "a plastic snowman", "chess": "two gnomes playing chess", "ants": "a telescope", "sale": "far too many signs", "sandbox": "a sandbox and dinosaurs", "goose": "a concrete goose", "vanes": "four weather vanes",
 	"bath": "a bathtub", "cards": "a giant card game", "phone": "a telephone on a post", "boots": "boots in a pile of leaves", "trampoline": "a trampoline", "kennel": "a very nice doghouse", "rocks": "painted rocks", "tie": "a scarecrow in a tie", "rocket": "a cardboard rocket", "hose": "a hose with eyes"}
 
 ## Behind each door, the last one to have it first. %s is who they had it from.
 const DOORS := [
-	[[VOICE, "Is that the DISH? Is it EMPTY?"], ["Norb", "...I was testing it."], [VOICE, "Good! That's what it's FOR, hon! We heard you'd been up all week with your aliens. We said, that boy wants FEEDING."], ["Norb", "This was for ME? On PURPOSE?"], [VOICE, "It's not ours, though! It came to us when the car died! We had it from %s!"]],
+	[[VOICE, "Is that the DISH? Is it EMPTY?"], ["Norb", "...I was testing it."], [VOICE, "Good! That's what it's FOR, hon! We heard you'd been up all week with your aliens. We said, that boy needs FEEDING."], ["Norb", "This was for ME? On PURPOSE?"], [VOICE, "It's not ours, though! It came to us when the car died! We had it from %s!"]],
 	[[VOICE, "Shh! They're ASLEEP. Both of them. At the same TIME."], ["Norb", "(Is this your DISH?)"], [VOICE, "(No! It came the week we had the twins! There was macaroni in it! I ate it standing up, and I CRIED!)"], ["Norb", "(Where did it come FROM?)"], [VOICE, "(From %s!)"]],
 	[[VOICE, "I know that dish! I broke my leg in 2011! Fell off the roof!"], ["Norb", "What were you DOING up there?"], [VOICE, "Putting up a sign! \"MIND THE ROOF\"!"], [VOICE, "It had tuna in it! I can't STAND tuna! I never told a soul! I had seconds!"], ["Norb", "Who MADE it?"], [VOICE, "Never knew! It was left by %s!"]],
 	[[VOICE, "Oh! It's still going AROUND!"], [VOICE, "That was our first night here. We didn't know anybody. We had one chair. We were taking turns in the chair."], [VOICE, "And there was a knock, and nobody there. Only that."], ["Norb", "How'd you find out who it WAS?"], [VOICE, "We gave it a year, and then we asked everybody. It was %s."]],
@@ -174,7 +174,7 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if id != "sd_dish": return false
 	g.place.remove("sd_dish")
-	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be ANYTHING. It could be a sample. It could be a TRAP."], ["Norb", "..."], ["Norb", "It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
+	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be from ANYBODY. There's no NAME on it. ...It's still warm."], ["Norb", "..."], ["Norb", "It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
 		["Norb", "There's tape on the lid. \"PLEASE RETURN TO\". And the rest's worn off."], ["Norb", "I can't keep it. It said PLEASE."]])
 	run()
 	Sides.begin(g, SIDE.id)
@@ -248,7 +248,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var blue := Color("5a86a8")
 	m.soft(Vector3(0, 0.1, 0), Vector3(0.56, 0.18, 0.36), 0.06, blue)
 	for x: float in [-0.31, 0.31]: m.soft(Vector3(x, 0.15, 0), Vector3(0.12, 0.05, 0.18), 0.02, blue.darkened(0.12))
-	for i in 5: m.ball(Vector3(-0.2 + i * 0.1, 0.09, 0.178), Vector3(0.022, 0.03, 0.012), Color("f0e6cc"))
+	for i in 5: m.ball(Vector3(-0.2 + i * 0.1, 0.09, 0.178), Vector3(0.022, 0.03, 0.012), Color("f0e6cc"), 0, 0.0, 4, 6)
 	if int(o.get("foil", 0)):
 		m.soft(Vector3(0, 0.205, 0), Vector3(0.58, 0.05, 0.38), 0.02, Color("c4ccd2"), 0, 0.12)
 		for i in 4: m.box(Vector3(-0.2 + i * 0.13, 0.232, 0.05 - (i % 2) * 0.1), Vector3(0.09, 0.012, 0.02), Color("e2e8ec"), 0, 0.15)

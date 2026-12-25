@@ -472,7 +472,7 @@ func clued() -> void:
 	await frames(3)
 	check(not g.ui.notes.get_rect().intersects(g.ui.talk.get_rect()) and Rect2(Vector2.ZERO, g.ui.size).encloses(g.ui.notes.get_rect()), "beside the names, not over them")
 	await _think()
-	await press(JOY_BUTTON_DPAD_DOWN)
+	for i in (Cases.dealt(c).find(int(c.right)) + 1) % c.q.size(): await press(JOY_BUTTON_DPAD_DOWN) # one that's wrong, wherever this town has it
 	await press(JOY_BUTTON_A)
 	check(not g.ui.notes.visible, "and gone when he's said one")
 	for i in 200:
@@ -1335,7 +1335,11 @@ func locks() -> void:
 		await frames(90)
 		check(shut.call() and Keys.closed(id), "but it does once he's gone")
 		g.set_hour(float(q.hours[1]) + 0.5, true)
-		await frames(90)
+		for i in 12: # somebody may be having a word with him, and doors wait for that
+			await frames(45)
+			if not shut.call(): break
+			if g.busy > 0: print("      busy, ", id)
+			await read_on()
 		check(not shut.call() and not Keys.closed(id), "and opens again in time")
 
 

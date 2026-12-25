@@ -48,9 +48,9 @@ const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
 	["under", "Under my basement", Vector2(150, 430), "Through the hatch, by Mom's laundry."],
 	["pudding", "Pudding Falls", Vector2(290, 250), "Up the stairs. Out the door. Sorry."],
-	["up_town", "Upper Pudding", Vector2(395, 222), "The east end of Maple Street, on foot."],
+	["up_town", "Upper Pudding", Vector2(395, 222), "The turn just past Circuit Barn, on foot."],
 	["bk_woods", "Out Back", Vector2(212, 206), "The gap in the trees, by the library."],
-	["farm", "Tillery Farm", Vector2(130, 180), "The west end of Maple Street, on foot."],
+	["farm", "Tillery Farm", Vector2(130, 180), "The turn by the house, on foot."],
 	["east", "Route 9", Vector2(470, 330), "The Number 9, from Gravy Boulevard."],
 	["mall", "Pudding Plaza", Vector2(620, 260), "The Number 9."],
 	["hill", "WPUD Hill", Vector2(520, 194), "The Number 9. It goes up."],
@@ -237,6 +237,7 @@ func _here() -> void:
 		if not Life.WHO.has(id):
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
+	Hum.sketch(self)
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
@@ -248,6 +249,8 @@ func _here() -> void:
 			var o := spot(a.x, a.z)
 			var long := 110.0
 			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
+	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
+	taken.append(Rect2(sheet.size.x - 330, sheet.size.y - 40, 330, 40))
 	_compass(ink)
 	for n: Array in notes(place.key) if not all else Streets.parts():
 		var s: String = n[2]
@@ -345,7 +348,7 @@ func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
 	var a: Variant = Game.me.story.target(_aim())
 	if a == null or Otherwise.lost(Game.me): return
-	var room := paper.grow(-60)
+	var room := paper.grow(-60).grow_individual(0, 0, 0, -20)
 	var to := spot(a.x, a.z)
 	var here := spot(me.x, me.z)
 	var by := to.clamp(room.position, room.end) - to

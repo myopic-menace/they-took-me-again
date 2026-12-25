@@ -14,10 +14,11 @@ static func coat(m: Kit.Mesher, at: Vector3, c: Color, tall := 0.8) -> void:
 
 ## A clock face, looking out of a wall. hour is whatever it thinks.
 static func face(m: Kit.Mesher, at: Vector3, r: float, c: Color, hour: float) -> void:
-	m.at(at, Vector3(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.05, c, 0, 0.0, 14).cyl(Vector3(0, 0.05, 0), r * 0.84, r * 0.84, 0.01, CREAM, 0, 0.12, 14).at()
+	var n := 8 if r < 0.23 else 12 if r < 0.3 else 16
+	m.at(at, Vector3(90, 0, 0)).cyl(Vector3.ZERO, r, r, 0.05, c, 0, 0.0, n).cyl(Vector3(0, 0.05, 0), r * 0.84, r * 0.84, 0.01, CREAM, 0, 0.12, n).at()
 	for q: Array in [[hour / 12.0 * TAU, 0.45, 0.07], [fposmod(hour, 1.0) * TAU, 0.7, 0.045]]:
 		var d := Vector3(sin(q[0]), cos(q[0]), 0)
-		m.bar(at + Vector3(0, 0, 0.07), at + d * r * float(q[1]) + Vector3(0, 0, 0.07), r * float(q[2]), DARK, 0, 0.0, 4)
+		ShProps.line(m, at + Vector3(0, 0, 0.075), at + d * r * float(q[1]) + Vector3(0, 0, 0.075), r * float(q[2]), DARK)
 
 
 static func fish(m: Kit.Mesher, at: Vector3, c: Color, way := 1.0) -> void:
@@ -25,7 +26,7 @@ static func fish(m: Kit.Mesher, at: Vector3, c: Color, way := 1.0) -> void:
 
 
 static func guitar(m: Kit.Mesher, at: Vector3, c: Color) -> void:
-	m.ball(at, Vector3(0.17, 0.19, 0.05), c, 0, 0.05, 5, 12).ball(at + Vector3(0, 0.22, 0), Vector3(0.13, 0.14, 0.05), c, 0, 0.05, 5, 12).ball(at + Vector3(0, 0.07, 0.045), Vector3(0.05, 0.05, 0.01), DARK, 0, 0.0, 4, 8)
+	m.ball(at, Vector3(0.17, 0.19, 0.05), c, 0, 0.05, 4, 9).ball(at + Vector3(0, 0.22, 0), Vector3(0.13, 0.14, 0.05), c, 0, 0.05, 4, 9).ball(at + Vector3(0, 0.07, 0.045), Vector3(0.05, 0.05, 0.01), DARK, 0, 0.0, 2, 8)
 	m.box(at + Vector3(0, 0.55, 0.03), Vector3(0.055, 0.6, 0.035), WOOD.darkened(0.3)).box(at + Vector3(0, 0.9, 0.03), Vector3(0.09, 0.15, 0.035), WOOD.darkened(0.45))
 
 
@@ -68,7 +69,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v.call(0, 0, 0)
 			for i in 12:
 				var at: Vector3 = v.call(-1.4 + (i % 6) * 0.56, 1.95 - (i / 6) * 0.55 + (i * 5 % 3) * 0.04, 0.02)
-				m.box(at, v.call(0.4, 0.44, 0.03), WOOD.lightened(0.1 * (i % 3))).box(at + v.call(0, 0, 0.018), v.call(0.32, 0.36, 0.004), Color("c8d8d0")).ball(at + v.call(0, 0.03, 0.02), v.call(0.06, 0.075, 0.01), Color(["e0b090", "8a5a44", "c89070"][i % 3])).box(at + v.call(0, -0.1, 0.02), v.call(0.16, 0.14, 0.01), Color.from_hsv(i * 0.17, 0.4, 0.6)).box(at + v.call(0, -0.08, 0.028), v.call(0.22, 0.05, 0.004), STEEL)
+				m.box(at, v.call(0.4, 0.44, 0.03), WOOD.lightened(0.1 * (i % 3))).box(at + v.call(0, 0, 0.018), v.call(0.32, 0.36, 0.004), Color("c8d8d0")).ball(at + v.call(0, 0.03, 0.02), v.call(0.06, 0.075, 0.01), Color(["e0b090", "8a5a44", "c89070"][i % 3]), 0, 0.0, 4, 6).box(at + v.call(0, -0.1, 0.02), v.call(0.16, 0.14, 0.01), Color.from_hsv(i * 0.17, 0.4, 0.6)).box(at + v.call(0, -0.08, 0.028), v.call(0.22, 0.05, 0.004), STEEL)
 		"sh_mugs":
 			m.size = v.call(2.6, 1.7, 0.4)
 			for y in 4: m.box(v.call(0, 0.25 + y * 0.45, 0), v.call(2.6, 0.04, 0.36), WOOD, 1)
@@ -77,7 +78,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				if i * 7 % 11 == 0: continue
 				var at: Vector3 = v.call(-1.12 + (i % 10) * 0.25, 0.27 + (i / 10) * 0.45, 0.04)
 				var c := Color.from_hsv(fposmod(i * 0.23, 1.0), 0.5 if i % 3 else 0.05, 0.85)
-				m.cyl(at, 0.07, 0.075, 0.16, c, 0, 0.0, 9).box(at + v.call(0.09, 0.08, 0), v.call(0.03, 0.09, 0.02), c)
+				m.cyl(at, 0.07, 0.075, 0.16, c, 0, 0.0, 6).box(at + v.call(0.09, 0.08, 0), v.call(0.03, 0.09, 0.02), c)
 		"sh_recline", "lr_recline":
 			m.size = v.call(1.0, 1.2, 1.1)
 			var c := Color("7a4a34")
@@ -97,7 +98,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r := 0.13 + (i * 7 % 5) * 0.028
 				face(m, v.call(-2.1 + (i % 8) * 0.59 + (0.24 if i / 8 == 1 else 0.0), 2.15 - (i / 8) * 0.56 + (i * 5 % 3) * 0.05, 0.03), r, Color(["8a5a3a", "b8482f", "2a5a4a", "d8b050", "4a5a8a"][i % 5]), 1.0 + i * 2.37)
 			m.light(v.call(0, 1.6, 0.9), Color("fff0d0"), 0.7, 3.0)
-		"sh_tall", "lr_tall":
+		"sh_tall", "lr_granddad":
 			m.size = v.call(0.7, 2.2, 0.5)
 			m.box(v.call(0, 0.25, 0), v.call(0.66, 0.5, 0.44), WOOD.darkened(0.3), 1).box(v.call(0, 1.05, 0), v.call(0.46, 1.15, 0.34), WOOD.darkened(0.2), 1).box(v.call(0, 1.85, 0), v.call(0.64, 0.56, 0.44), WOOD.darkened(0.3), 1).box(v.call(0, 2.16, 0), v.call(0.74, 0.08, 0.5), WOOD.darkened(0.4), 1)
 			m.box(v.call(0, 1.05, 0.172), v.call(0.28, 0.9, 0.01), Color("2a2a34")).bar(v.call(0.03, 1.45, 0.185), v.call(0.06, 0.82, 0.185), 0.012, Color("d8b050")).ball(v.call(0.06, 0.78, 0.19), v.call(0.08, 0.08, 0.015), Color("d8b050"), 0, 0.15)
@@ -123,7 +124,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v.call(0, 1.8, 0.225), v.call(0.13, 0.13, 0.01), DARK).ball(v.call(0, 1.79, 0.24), v.call(0.04, 0.045, 0.04), Color("e8c040")).box(v.call(0, 1.785, 0.285), v.call(0.02, 0.015, 0.05), Color("e8803a"))
 			for x: float in [-0.12, 0.1]: m.bar(v.call(x, 1.35, 0.12), v.call(x, 0.95 + x, 0.12), 0.006, DARK).cyl(v.call(x, 0.82 + x, 0.12), 0.025, 0.04, 0.14, WOOD.darkened(0.4), 0, 0.0, 6)
 		# ---------------------------------------------------------------- everybody who's looking
-		"sh_tank", "sh_shy", "lr_tank":
+		"sh_tank", "sh_shy", "lr_witness":
 			var big := kind == "sh_tank"
 			var w := 3.4 if big else 1.2
 			m.size = v.call(w, 1.6, 0.7)
@@ -143,7 +144,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 6:
 				var at: Vector3 = v.call(-0.86 + (i % 3) * 0.86, 0.1 + (i / 3) * 0.86, 0)
 				m.box(at + v.call(0, 0.04, 0), v.call(0.82, 0.08, 0.62), Color("e8803a")).box(at + v.call(0, 0.8, 0), v.call(0.82, 0.04, 0.62), STEEL).box(at + v.call(0, 0.4, -0.3), v.call(0.82, 0.76, 0.02), Color("88b0a8")).box(at + v.call(0, 0.11, 0), v.call(0.74, 0.06, 0.5), Color("e0c078"), 12)
-				for k in 9: m.bar(at + v.call(-0.38 + k * 0.095, 0.08, 0.3), at + v.call(-0.38 + k * 0.095, 0.8, 0.3), 0.008, STEEL, 0, 0.0, 4)
+				for k in 9: ShProps.line(m, at + v.call(-0.38 + k * 0.095, 0.08, 0.3), at + v.call(-0.38 + k * 0.095, 0.8, 0.3), 0.009, STEEL)
 				var c := Color(["c89060", "f0ece0", "6a6a74", "8a5a3a", "e0b870", "3a3438"][i])
 				m.ball(at + v.call(-0.12 + (i % 2) * 0.2, 0.24, 0.02), v.call(0.15, 0.11, 0.12), c, 0, 0.0, 5, 9).ball(at + v.call(0.02 + (i % 2) * 0.2, 0.31, 0.08), v.call(0.08, 0.08, 0.08), c.lightened(0.06), 0, 0.0, 5, 8)
 				if i % 2 == 0: m.at(at + v.call(0.24, 0.42, -0.12), v.call(90, 0, 0)).cyl(Vector3.ZERO, 0.17, 0.17, 0.1, Color("d8d8e0"), 0, 0.0, 10).at()

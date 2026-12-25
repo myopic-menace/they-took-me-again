@@ -6,6 +6,8 @@ extends RefCounted
 
 const BAY := 5.4 # metres to a car
 const MOVE := ["bush", "bench"] # what's only there to look nice gives way to them
+## Where somebody else has got something along the south side: the road, from x, to x. See noodle.gd and north.gd.
+const KEPT := [[150, -68, 120], [178, -26, 120], [10, 147, 155], [10, 165, 171], [10, 202, 210], [10, 318, 326], [-18, 222, 230], [-18, 266, 275], [-18, 331, 337], [-46, 210, 218], [-46, 326, 334]]
 const LINE := Color("b8b2a0")
 
 
@@ -52,6 +54,8 @@ static func busy(p: Place, at: Vector3) -> bool:
 static func _room(p: Place, net: Dictionary, used: Dictionary, x: float, z: float) -> bool:
 	for l: Dictionary in net.lanes:
 		if x < l.at + 11.0 and x + BAY > l.at - 7.0: return false
+	for q: Array in KEPT:
+		if q[0] == int(z) and x + BAY + 2.0 > q[1] and x - 2.0 < q[2]: return false
 	for i in range(floori(x), ceili(x + BAY)):
 		for j in range(4, 9):
 			for b: Array in p.blocks.get(Vector2i(i, int(z) + j), []):
@@ -118,5 +122,5 @@ static func robot(g: Game) -> void:
 		for q: Dictionary in Traffic.legs(p):
 			if Traffic.blocked(p, q.a, q.b): push_error("ROBOT FAILED: %s is standing in %s, between %s and %s" % [Traffic.culprit(p, q.a, q.b), q.name, q.a, q.b])
 		for n: Node3D in l:
-			if p.path(g.norb.position, n.position + Vector3(0, 0, 2.0)).is_empty(): push_error("ROBOT FAILED: nobody can walk round the car at %s" % n.position)
+			if p.path(g.norb.position, n.position + Vector3(0, 0, 2.0)).is_empty(): push_error("ROBOT FAILED: nobody can walk around the car at %s" % n.position)
 		print("LF: %d of %d bays full at %s" % [l.size(), p.get_meta("lf_bays").size(), h])

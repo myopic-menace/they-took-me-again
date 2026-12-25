@@ -22,7 +22,7 @@ const RAIDS := [
 		"says": ["...HELLO?", "...HELLO?", "YOU'LL HAVE HEARD THIS IN A MINUTE.", "I HIT YOU YESTERDAY."], "dies": "...WHAT DO YOU MEAN, \"DEAD\"?",
 		"loot": ["modem", "ghost"]},
 	{"id": "out", "name": "The Outside", "where": "THE LAST DOOR", "hp": 3300, "tile": ["4c7a4c", "457045"], "col": "ffd860", "moves": ["beam", "bunnies", "wind", "ring", "rain", "beam", "aim"], "gap": 2.8,
-		"about": "Nobody's ever beaten it. Nobody's been back to say so.", "tip": "Walk round ahead of the light. Lean into the wind.",
+		"about": "Nobody's ever beaten it. Nobody's been back to say so.", "tip": "Walk around ahead of the light. Lean into the wind.",
 		"says": ["NICE DAY.", "HAVE YOU TRIED A WALK?", "WE SHOULD GET COFFEE SOMETIME.", "IS THAT A PHONE TAN?"], "dies": "WELL. THE DOOR'S ALWAYS OPEN.",
 		"loot": ["sun", "cloak"]},
 	{"id": "terms", "name": "The Terms And Conditions", "where": "SCROLL DOWN", "hp": 2600, "tile": ["d8d2c0", "cfc8b4"], "col": "8a8478", "moves": ["agree", "steps", "aim", "agree", "rain", "line"], "gap": 2.8,

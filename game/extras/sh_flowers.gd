@@ -147,9 +147,9 @@ class Say extends ShJob:
 	## They say it in their own words, and he picks the flowers that say the same. A wrong one says something too, and so does a missing one.
 	const PEOPLE := [
 		["A man with a mailbox in his trunk", "It's for my wife. I backed over it again. She's a wonderful woman, and I'd like to go on living there.", ["daisy", "rose"]],
-		["A woman with two casserole dishes", "My neighbor cooked for me all week. She looks worn out. She should put her feet up.", ["tulip", "poppy"]],
+		["A woman with a clean pie plate", "My neighbor cooked for me all week. She looks worn out. She should put her feet up.", ["tulip", "poppy"]],
 		["A boy, on tiptoe", "It's for a girl in my class. She can't know it's from me. NOBODY can know. I think she's great.", ["rose", "fern"]],
-		["A woman in a very good suit", "My brother-in-law's got my ladder. And my drill. I'm not angry. I just want him to know that I can see his garage from here.", ["mari", "ivy"]],
+		["A woman in a very good suit", "My brother-in-law's got my rake. And my drill. I'm not angry. I just want him to know that I can see his garage from here.", ["mari", "ivy"]],
 		["A man with a trophy", "It's for my mother. She's eighty, and she just ran her first marathon. She lives a long way off, and the house is very quiet.", ["sun", "lily"]],
 		["A man holding a parking ticket", "It's for the fella who parks in my spot. I'd like him to stop. I'd like him to be somewhere else.", ["thistle"]],
 		["A woman with a cast on her arm", "My surgeon did a beautiful job. And I still haven't paid for lunch, so it's me who's grateful. That's all.", ["tulip", "sun"]],

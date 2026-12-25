@@ -10,7 +10,7 @@ const HOUR := 84.0 # seconds
 const PICKS := {
 	"hose": ["The long hose", "Coffee goes half as far again."],
 	"wide": ["The wide lid", "It splashes. Whoever's next to them gets it too."],
-	"flask": ["A bigger flask", "Four more cups, and they're full."],
+	"flask": ["A bigger thermos", "Four more cups, and they're full."],
 	"double": ["Extra strong", "Nobody needs a second cup. Hardly anybody."],
 	"slippers": ["Mom's slippers", "They can't hear you running. They're VERY fluffy."],
 	"pillow": ["A neck pillow", "Being leaned on is only half as nice."],

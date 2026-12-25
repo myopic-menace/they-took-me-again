@@ -29,3 +29,20 @@ pick from). In the morning he tells her "the Department" did it. She keeps a log
 him, two knocks in three. The dots stay on his map, and the hydrants stay painted.
 
 The places only make a face on his map, which is seen from the corner. The robot checks that they still do.
+
+## 3. The Handle Points The Way (sd_ladles.gd)
+Nine chalk ladles on the sidewalks, from Gravy Boulevard to Last Street. The handle points at the next one, a street or more off, and
+there's something in every bowl. One has a pickle in it and is crossed out. At the end is the lodge, and the slot in its inside door
+(landmarks.gd) asks two things: what goes in first (the onion), and what never does (the pickle). It's all on the mission's page, and
+he can try again as often as he likes.
+
+The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
+came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
+Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+## 4. A Stand For A Stand (sd_stand.gd)
+Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
+hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus station, and the bus station (Virgil) wants City Hall's
+permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
+people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
+A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.
