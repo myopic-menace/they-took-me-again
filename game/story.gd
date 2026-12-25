@@ -1662,7 +1662,7 @@ func _forum() -> Array:
 	if ch >= 3:
 		l.append({"title": "Has anyone else been given a MINT by them", "from": "GusT, 4 replies", "text": "Nice bunch. Soft hands. No complaints.\n\n> GasMan_Dale: swamp mint\n\n> TruthHound_88: GUS?!\n\n> GusT: hey norb"})
 	if ch >= 2:
-		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 1 reply", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same."})
+		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 2 replies", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same.\n\n> TruthHound_88: %s" % str(GNOMES[clampi(int(G.choices.get("gnome", 1)), 0, 2)]).trim_prefix("\"").trim_suffix("\"")})
 	l.append_array(Inbox.threads(self))
 	l.append_array(Photos.threads())
 	l.append({"title": "RULES (READ BEFORE POSTING)", "from": "TruthHound_88, moderator", "text": "1. All posts must be true.\n2. Truth is decided by the moderator.\n3. I am the moderator.\n4. No swamp gas. DALE.\n5. It is a trilby."})
@@ -1993,6 +1993,17 @@ func _again(id: String) -> void:
 
 
 ## The three he took, in the order he took them.
+const GNOMES := ["\"A small man who guards a LAWN.\"", "\"I'm looking INTO it.\"", "\"Who's ASKING?\"", "\"It's the finger that went its OWN way.\""]
+
+## Somebody wants to know, and Norb's the one who writes back. He'll be quoted, downstairs, in chapter five.
+func _answer_him(gnome: bool) -> void:
+	var first := 0 if gnome else 3
+	var i := await g.ask([GNOMES[first], GNOMES[1], GNOMES[2]])
+	G.choices["gnome"] = first if i == 0 else i
+	Sound.play("key")
+	await say("Norb", ["Sent. He's put \"THANK YOU\", and then a list of eleven more QUESTIONS.", "Sent. He says he'll WAIT. ...He's waiting. I can see the dots.", "Sent. He's put \"A NORMAL PERSON\". Then he's logged OFF."][i])
+
+
 func _proof() -> String:
 	var l := ""
 	var n := 0
@@ -2079,7 +2090,7 @@ func _two() -> Array:
 				else [["Norb", "I DO have money. It's all spoken for. It's for a FIGURINE."], ["Kiran", "So buy the camera instead."], ["Norb", "He's already got a space on the SHELF, Kiran."]] if Purse.cash() >= 11 else []
 			if not rich.is_empty(): await g.talk(rich)
 			var haggle := await g.ask(["\"What if I BORROW it?\"", "\"I've got a coupon.\"", "\"I'll trade you. I've got a CAPACITOR.\""])
-			await g.talk([[["Kiran", "You borrowed a toaster. In March."], ["Kiran", "It's for a car wash, Norbert. It's for a car wash in OHIO."], ["Kiran", "That's one of ours. It's, like, still got the sticker on."]][haggle], ["Norb", ["I'm not DONE with it.", "It says VALID, Kiran.", "...It's come HOME, then."][haggle]],
+			await g.talk([[["Kiran", "You borrowed a toaster. In March."], ["Kiran", "It's for a car wash, Norbert. It's for a car wash in TOLEDO."], ["Kiran", "That's one of ours. It's, like, still got the sticker on."]][haggle], ["Norb", ["I'm not DONE with it.", "It says VALID, Kiran.", "...It's come HOME, then."][haggle]],
 				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my CONDITION?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there for my lunch. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch ONE."], ["Kiran", "And no capacitors."], ["Norb", "I wasn't going to SAY anything about capacitors."], ["Kiran", "...I mean, there's a long red light. If you've GOT to."]])
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
@@ -2169,6 +2180,7 @@ func _two() -> Array:
 			else:
 				await say("Norb", "A reply! \"Nice thumb. - GasMan_Dale.\" ...DALE HAS AN ACCOUNT?")
 				await say("Norb", "Another one! \"WHAT IS A THUMB. PLEASE ANSWER.\" Finally, an intellectual.")
+			await _answer_him("gnome0" in G.photos.slice(0, 3))
 			await say("Mom", "NORBERT! DID YOU PACK A SNACK?")
 			await say("Norb", "For WHAT, Mother? I'm not going any...")
 			g.hush()
@@ -3024,6 +3036,7 @@ func _five() -> Array:
 			await say("Norb", "...You're the first person who's ever gotten that right.")
 			await say("Zib", "Your voice. Eats loudly. \"%s\" You're the voice on the radio! You're TruthHound_88!" % ["HUMAN HAS A TRILBY.", "IDENTIFY YOURSELF, OR I'LL KEEP LISTENING.", "IS THIS THE PIZZA PLACE."][int(G.choices.get("radio", 0))])
 			await say("Norb", "And you're... BelieverInSurface?!")
+			if G.choices.has("gnome"): await say("Zib", ["You WROTE to me! \"A small man who guards a lawn.\" I've put one by the stairs. It's a SOCK.", "You WROTE to me! You said you were looking INTO it! ...What did you find?", "You asked who was asking. ...It's ME, TruthHound. I was asking.", "You WROTE to me! \"The finger that went its OWN way.\" I read that out to my MOTHER."][int(G.choices.gnome)])
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
 			await say("Norb", "WE HAVE THE SAME SHERIFF.")
 			await say("Norb", "Hang on. On the treadmill. Those are MY pants.")
