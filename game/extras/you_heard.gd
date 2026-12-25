@@ -69,6 +69,10 @@ const HEARD := {
 		"Mom": [["Mom", "The school called, hon. About the bell. They say it wasn't you."], ["Norb", "I SAID it wasn't me!"], ["Mom", "I know, sweetie. I sent them a letter at the time."], ["Norb", "What did it SAY?"], ["Mom", "\"My son would never hurt that bell.\""]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Officer Tweed's been different since that detention. He puts his hand up."], ["Norb", "Do you CALL on him?"], ["Sheriff Buckley", "When it's his turn."]],
 		"Brad": [["Brad", "Bro, I did the hour. The whole thing. I've never FINISHED anything before."], ["Norb", "How does it FEEL?"], ["Brad", "Long."]]},
+	"sd_spare": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Your mother carried a chair out in March, dear. By herself. I had it down as a divorce."], ["Norb", "It was the SPARE, Ida."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "Has she got one of me?"]],
+		"Dot": [["Dot", "Your mom buys two of everything, hon. I always figured you were a big eater."], ["Norb", "It's for EMERGENCIES, Dot."], ["Dot", "One grape, though. Twice a week. I did wonder."]],
+		"Regular Steve": [["Regular Steve", "I ALSO HAVE A SPARE HOUSE. IT IS NOT UP THERE."], ["Norb", "Up WHERE, Steve?"], ["Regular Steve", "I SAID IT IS NOT."]]},
 }
 
 
