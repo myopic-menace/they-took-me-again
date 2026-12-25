@@ -65,7 +65,7 @@ const JOBS := {
 		[["Ranger Pip", "Three picnics! This week! They even folded the napkins!"], ["Norb", "What kind of a monster folds the NAPKINS?"], ["Ranger Pip", "I've got a print of everybody! They thought it was finger painting!"]],
 		[["Norb", "It's a raccoon. You did finger painting with a RACCOON?"], ["Ranger Pip", "He got in LINE!"], ["Norb", "Why's he called BITER?"], ["Ranger Pip", "He's really sorry about that."]]],
 	"p_mom": ["kit", "Mom", "Norbert, there's a mark on the inside of the pantry door. I know whose it is. See if you do. Mom x", {"on": "Inside the pantry door, quite low down", "what": "It's small. It's got jam in it.", "yes": "...That's MINE. That's mine from when I was SMALL.", "who": [["Me", [4, 0.0, 1.0, 0.0]], ["Mom", [2, 0.0, 1.0, -10.0]], ["Dad", [4, 0.0, 1.35, -10.0]], ["Mrs. Hendershot", [4, 0.3, 1.1, 0.6]], ["Sheriff Buckley", [0, 0.0, 1.2, 0.6]], ["Zib", [3, 0.0, 0.7, 1.2]]]},
-		[["Norb", "It's two feet off the floor, Mom. We're looking for somebody SHORT."], ["Mom", "Are we, dear?"], ["Norb", "Somebody short, with JAM."]],
+		[["Norb", "It's two feet off the floor, Mom. We're looking for somebody SHORT."], ["Mom", "Are we, hon?"], ["Norb", "Somebody short, with JAM."]],
 		[["Mom", "Strawberry. You'd had the whole jar. You told me it was a burglar."], ["Norb", "It could STILL have been a burglar."], ["Mom", "I've painted that door three times. I go around it."], ["Norb", "..."], ["Norb", "It's EVIDENCE. You did the right thing."]]],
 	"l_carl": ["ear", "Carl", "TWO PEOPLE BY THE WINDMILL. THEY STOP TALKING WHEN I COME. THEY LOOK AT THE WINDMILL.", {"looks": [{"skin": "e0ac88", "hair": "6a4a2a", "top": "3a7a9a", "legs": "c8b890", "hat": "visor"}, {"skin": "a87850", "hair": "2a1a14", "hair_style": "bun", "top": "e88a4a", "legs": "f0ece0"}],
 			"lines": [[0, "He can't know till Saturday."], [1, "Where will we hide it?"], [0, "In the windmill. Nobody looks up."], [1, "It goes AROUND, Pete."], [0, "Then it'll be a layer cake."], [1, "Does he even know it's his birthday?"]], "also": ["My ball's in the clown again.", "I don't think that IS par.", "Is that man wearing a dish?", "The snack bar's just a bar."]},
@@ -96,7 +96,7 @@ const AGAIN := ["It's happened again. It ALWAYS happens again. That's what keeps
 
 ## What people say to somebody they've never met before, with a big nose.
 const NOSE := {
-	"Mom": [["Mom", "Hello. Are you a friend of Norbert's?"], ["Norb", "...Yes. How did you KNOW?"], ["Mom", "You've got his socks on, dear."]],
+	"Mom": [["Mom", "Hello. Are you a friend of Norbert's?"], ["Norb", "...Yes. How did you KNOW?"], ["Mom", "You've got his socks on, hon."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "Evening, stranger."], ["Norb", "Evening."], ["Sheriff Buckley", "If you see Norbert, tell him his mustache is coming off."], ["Norb", "...Which ONE?"]],
 	"Wanda": [["Wanda", "What can I get you, sir?"], ["Norb", "The usual."], ["Wanda", "Tenders. No pickle. Coming up, Norbert."], ["Norb", "I walked right INTO that."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Eleven oh four. Strange man on the path. Norbert's shoes."], ["Norb", "Lots of people have these shoes."], ["Mrs. Hendershot", "Nobody has those shoes."]],
