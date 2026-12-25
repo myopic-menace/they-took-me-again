@@ -20,7 +20,7 @@ const SELLS := [["Orange On A Stick", "It's cold, it's orange, and it's got a ha
 	["Watermelon Slice", "The seeds are chocolate. They've put DECOY SEEDS in it. That's the best work I've seen all year."], ["The Double Stick", "It's meant for two people. You break it in half. ...I broke it in half."], ["Root Beer Float, Frozen", "They stopped it from floating. That's a lot of POWER for one freezer."]]
 const SAYS := ["What'll it be, chief?", "Take your time. The freezer's in no rush.", "Afternoon! It's all cold.", "Two dollars, any picture you like.", "The pictures are bigger than the ice cream. I tell everybody."]
 const NONE := ["No trouble. I come by again.", "Just looking's free, chief.", "I'll be around. That's the job."]
-const HEARD := ["That's the TUNE. Don't run. Nobody respects a man who runs. ...Walk FAST.", "There's a truck, and it's playing music so that people come OUT. ...It's working.", "I know that tune. I don't know where it's coming from. That's how they GET you. I've got two dollars."]
+const COMING := ["That's the TUNE. Don't run. Nobody respects a man who runs. ...Walk FAST.", "There's a truck, and it's playing music so that people come OUT. ...It's working.", "I know that tune. I don't know where it's coming from. That's how they GET you. I've got two dollars."]
 
 static var _t := {}
 static var _wait := 30.0
@@ -79,7 +79,7 @@ static func tick(g: Game, dt: float) -> void:
 	_sing(dt, far)
 	if far < 30.0 and _heard != TownDays.day() and g.norb.talking <= 0.0 and g.busy == 0:
 		_heard = TownDays.day()
-		g.bark(Fresh.of(HEARD))
+		g.bark(Fresh.of(COMING))
 	if _t.been == 0.0 and far < 10.0 and _clear(): _stop(g)
 
 
