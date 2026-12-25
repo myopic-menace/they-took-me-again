@@ -882,7 +882,7 @@ func tick(dt: float, at: Vector3) -> void:
 	for n: String in folk:
 		var p: Person = folk[n]
 		things["@" + n]["at"] = p.position
-		p.visible = seen(p.position) or p.has_meta("always")
+		p.visible = (seen(p.position) or p.has_meta("always")) and not p.has_meta("aside")
 
 
 ## What stands right in front of the one he's in comes down as well, or it'd hide a corner of the room.

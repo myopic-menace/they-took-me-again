@@ -219,7 +219,7 @@ static func _report(s: Story, who: String) -> void:
 
 ## Where they stand when they've been sent for, and what they are.
 const CROWD := {MOM: [93.4, 31.3], TWO: [94.8, 31.5], SIX: [96.0, 32.0], FIVE: [97.2, 32.5], THREE: [98.0, 33.5], FOUR: [98.5, 34.6]}
-const HIM := [94.0, 34.2]
+const HIM := [95.2, 33.3] # not on anybody's grass (the_line.gd)
 
 static func _statue(s: Story) -> void:
 	var g := s.g
@@ -254,6 +254,7 @@ static func _statue(s: Story) -> void:
 static func _gather(g: Game) -> void:
 	var p := g.place
 	for k: String in WHERE: p.drop(k)
+	Sides.aside(p, Vector3(96, 0, 32.5), 8.0, CROWD.keys())
 	g.norb.position = p.nearest_free(Vector3(HIM[0], 0, HIM[1]))
 	for k: String in CROWD:
 		var q := p.nearest_free(Vector3(CROWD[k][0], 0, CROWD[k][1]))
@@ -376,6 +377,7 @@ static func _home(s: Story, n: float) -> void:
 static func _scatter(p: Place) -> void:
 	for k: String in CROWD: p.drop(k)
 	p.drop(KID)
+	Sides.back()
 	for k: String in WHERE: sub().erase("in_" + k)
 	SdTicket.people(p) # he may have been at his meter
 	if Sides.on(SIDE.id): people(p)
@@ -588,7 +590,12 @@ static func robot(g: Game) -> void:
 	if not has("flock") or not p.things.has("sd_ra_top"): bad.call("an order wasn't carried out")
 	if asked() != 3 or note().at != "statue": return bad.call("he hasn't reported to everybody")
 	g.norb.position = p.nearest_free(p.things.statue.at + Vector3(0, 0, 1.6))
+	TheLine.put_out(p) # five people in line, right where everybody's going to stand
+	Sides.aside(p, Vector3(96, 0, 32.5), 8.0, [])
+	if p.things["@Otis, in line"].reach > 0.0 or not p.folk["Otis, in line"].has_meta("aside"): bad.call("Otis is in the way")
+	Sides.back()
 	await s.use("statue")
+	if p.things["@Otis, in line"].reach < 1.0 or p.folk["Otis, in line"].has_meta("aside"): bad.call("Otis hasn't come back")
 	if Sides.at(SIDE.id) != Sides.DONE: return bad.call("it isn't over")
 	for k: String in CROWD: if p.folk.has(k) and (k == MOM or p.folk[k].pose != "stand"): bad.call(k + " is still there")
 	if p.things.has("sd_ra_top") or p.things.has("sd_ra_box"): bad.call("something's been left out")

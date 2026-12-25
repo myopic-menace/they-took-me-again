@@ -326,3 +326,23 @@ static func robot(g: Game) -> void:
 			if echo(who) == "" or echo(who) == ECHO[id][who]: bad.call("%s doesn't say it once" % who)
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
+
+
+static var _aside: Array = [] # whoever's standing where a scene's going to be, out of the way till it's over
+
+## Everybody else within so many meters goes out of sight, so that nobody's standing in anybody. back() when it's done.
+static func aside(p: Place, at_: Vector3, r: float, keep: Array) -> void:
+	for who: String in p.folk.keys():
+		if who in keep or not p.things.has("@" + who) or p.folk[who].position.distance_to(at_) > r: continue
+		_aside.append([p, who, p.folk[who], p.things["@" + who].reach])
+		p.folk[who].visible = false
+		p.folk[who].set_meta("aside", true)
+		p.things["@" + who].reach = -9.0
+
+
+static func back() -> void:
+	for q: Array in _aside:
+		if not is_instance_valid(q[2]) or not is_instance_valid(q[0]) or q[0].folk.get(q[1]) != q[2]: continue
+		q[2].remove_meta("aside")
+		q[0].things["@" + q[1]].reach = q[3]
+	_aside.clear()
