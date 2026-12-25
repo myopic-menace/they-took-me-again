@@ -335,7 +335,7 @@ static func _next() -> void:
 		if l.is_empty(): return
 		var old: Dictionary = ends()
 		box()["ends_were"] = old.size()
-	if Seasons.at() > 2.5 or Seasons.at() < 0.15: l.erase("snow") # nobody would look twice, with snow on the ground or on the way
+	if Seasons.at() > 2.5 or Seasons.at() < 0.15 or RealDays.today() == "christmas": l.erase("snow") # nobody would look twice, with snow on the ground or on the way
 	if not Cases.find("line").is_empty() and Cases.is_open("line") and int(G.cases.get("line", 0)) >= 0: l.erase("line") # there's a case about another one, across the street
 	if l.is_empty():
 		box()["due"] = G.seconds + REST
