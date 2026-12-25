@@ -210,7 +210,7 @@ static func _job(s: Story, k: String) -> void:
 	var pay := 2 + roundi(how * 3.0) + hard / 2
 	var top: bool = roundi(how * 100) > int(sub("how").get(k, 0))
 	sub("how")[k] = maxi(int(sub("how").get(k, 0)), roundi(how * 100))
-	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["9:41 AM. He's getting QUICKER.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for FREE."]])
+	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["{clock}. He's getting QUICKER.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for FREE."]])
 	Purse.earn(g, pay, ("His best yet: %d%%. " % roundi(how * 100) if top and n > 0 else "") + "It'll want doing again in a while.")
 	G.save()
 

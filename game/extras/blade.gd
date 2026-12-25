@@ -271,7 +271,7 @@ static func _after(k: int) -> Array:
 	[["Master Doug", "You'll notice the fruit didn't draw at all. It never does. That's why it's so frightening."],
 		["Norb", "I'm faster than a LEMON. Put that on my stone."]],
 	[["Master Doug", "Beautiful. That last one's called Heron Returns A Sweater. Carol named it."],
-		["Mrs. Hendershot", "4:15 PM. He's dancing. I've put it under \"dancing\"."],
+		["Mrs. Hendershot", "{clock}. He's dancing. I've put it under \"dancing\"."],
 		["Norb", "It's a FORM, Ida!"]],
 	[["Master Doug", "That was too much fruit for one man. I've been leaving it on people's porches."],
 		["Master Doug", "They wave now. They never used to wave."],
