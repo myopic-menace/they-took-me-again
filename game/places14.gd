@@ -50,7 +50,7 @@ static func noir(p: Place) -> void:
 	# the club
 	p.put("clubstage", 47.0, 10.4, 0, {"w": 12.0, "d": 4.2}, {"free": true})
 	p.put("curtain_red", 47.0, 8.4, 0, {"w": 12.0})
-	p.put("micstand", 49.0, 10.6, 0, {}, u("nr_stand", "The mic", "It was still warm. It smelled of lemon bars."))
+	p.put("micstand", 49.0, 10.6, 0, {}, u("nr_stand", "The mic", "It was still warm. It smelled like lemon bars."))
 	p.put("piano", 41.6, 11.0, 90)
 	p.put("bigbass", 45.4, 9.8, 20, {}, u("nr_bass", "A bass", "Four strings, no waiting."))
 	p.put("drumkit", 52.0, 9.8, 340)

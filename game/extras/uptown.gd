@@ -60,7 +60,7 @@ const THANKS := {
 	"Kiran": [["Kiran", "Dude. It's a jacket."], ["Norb", "For Number Four. You said she gets cold."], ["Kiran", "You REMEMBERED that?"], ["Norb", "It's in the FILE."], ["Kiran", "...It's got her little window and everything. I'm not going to tell the other ones who it's from, man. They'd all want to meet you."]],
 	"Lonesome Lou": [["Lonesome Lou", "A strap. The old one's string, friend. It's been string since '91."], ["Norb", "I could HEAR it. There's a sort of twang. At four in the morning."], ["Lonesome Lou", "You're up at four?"], ["Norb", "SOMEBODY'S got to be."], ["Lonesome Lou", "..."], ["Lonesome Lou", "Well, then. This next one's for you."]],
 }
-const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I hadn't got that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
+const NOPE := [["For me? It's lovely. It's not for me, though, is it.", "It might be SOMEBODY'S."], ["What would I do with that?", "...I hadn't gotten that FAR."], ["That's very kind. No.", "It's a no with a KIND in it. I'll take it."]]
 
 ## What the people up there say, a bit at a time and then round again.
 const TALK := {
@@ -103,7 +103,7 @@ const TALK := {
 	"Gladys": [
 		[["Gladys", "Is it a FIRE?"], ["Norb", "No."], ["Gladys", "...Is it a CAT?"], ["Norb", "No."], ["Gladys", "Well, I've got my HAT on now."]],
 		[["Norb", "Are you the whole fire department?"], ["Gladys", "I volunteered. In 1952. They asked who else was volunteering, and I looked around, and it was a mirror."]],
-		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes as well. But BIG."]],
+		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes too. But BIG."]],
 		[["Gladys", "Ninety one, I am. I still go down the pole."], ["Norb", "There's no upstairs."], ["Gladys", "That's what makes it HARD, son."]]],
 	"Otis": [
 		[["Otis", "Shh. He's thinking."], ["Norb", "WHO'S thinking?"], ["Otis", "Black."], ["Norb", "There's nobody THERE."], ["Otis", "That's why it's taking him so long."]],
@@ -175,7 +175,7 @@ const CASES := [
 		"stops": [
 			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."], ["Norb", "I've written to Cleveland. That's where the head office is. Four PAGES. They ought to know they've been ROBBED."]]},
 			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle NINE?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
-			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your go, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
+			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your turn, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
 		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, in March."], ["Norb", "So where do you SIT?"], [GREET, "..."]],
 		"q": ["You've rented it to SOMEBODY", "You're testing things on the BEANS", "It's where you all sit down"], "right": 2,
 		"wrong": ["Who'd want it, son? It's got no window.", "The beans are all right. It's Tyler I worry about.", ""],

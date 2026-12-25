@@ -54,7 +54,7 @@ const AWAY := {
 	"Dog, unfinished": [["BA. BA. (THE \"RK\" IS IN THE NEXT UPDATE.)"], ["WOOF. PLACEHOLDER."], ["TAIL NOT FOUND. HAPPY ANYWAY."]],
 	"Mom, version 1": [["SIT UP STRAIGHT, [NAME]."], ["YOU WILL CATCH YOUR DEATH. DEATH IS IN THE NEXT ROOM."], ["I LOVE YOU, SON. THIS LINE WAS NOT IN THE SCRIPT."]],
 	# the airport
-	"Lorraine": [["We've got you down for a two o'clock, hon. Don't fidget. It shows up in the back."], ["Magazines are on the side. They're all from the same week. It was a good week."], ["My first one ran out of here with the cape still on. He got as far as the parking lot. He looked FREE."]],
+	"Lorraine": [["We've got you down for a two o'clock, hon. Don't fidget. It shows up in the back."], ["Magazines are on the table. They're all from the same week. It was a good week."], ["My first one ran out of here with the cape still on. He got as far as the parking lot. He looked FREE."]],
 	"Duane": [["Keep your elbows in, sir. And your sideburns."], ["Did you pack that beard yourself, sir?"], ["I found a comb in a comb last week. I've stopped looking in things."]],
 	"Mr. Olmstead": [["I packed for a week. I've worn the shirt a hundred and forty times. It's still got the pin in."], ["They've got very good peanuts. I've stopped asking where they come from."], ["My wife thinks I'm in Denver. She says it's done wonders for me."]],
 	"Mrs. Pell": [["I'm early. I'm four days early. I wanted to get the good chair."], ["I've brought a photo of what I want. It's a boat, dear. But look at the FEELING of it."]],

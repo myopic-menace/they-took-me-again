@@ -36,7 +36,7 @@ const NEIGHBORS := {
 		["You ever notice how nobody waves at a police car?", ">I wave.", "You salute, Norbert. It's worse."],
 		["I practiced saying \"freeze\" this morning. In the mirror.", ">And?", "I froze. I was late for work."],
 		["#day", "There's a goose in the drunk tank.", ">What did it DO?", "Nothing. It walked in. I think it needed a minute."],
-		["Do you know how to work a fax?", ">YES.", "Then keep it to yourself. I've told the county I haven't got one."],
+		["Do you know how to work a fax?", ">YES.", "Then keep it to yourself. I've told the county I don't have one."],
 		["I gave a fella a warning today.", ">How did you WORD it?", "\"Careful.\""]],
 	"Mrs. Hendershot": [
 		["A gray sedan. 3:40. It slowed down.", ">Did you get the plate?", "I got the plate, the hubcap, and what he had for lunch."],
@@ -45,7 +45,7 @@ const NEIGHBORS := {
 		["#night", "It's after nine, Norbert.", ">You're awake.", "I'm on DUTY."],
 		["#rain", "Eleven people have gone by without an umbrella. I've put them all down as \"optimists\"."],
 		["I've run out of page.", ">What do you do then?", "I write smaller. I've been writing smaller since 1991."],
-		["Somebody's cat has been sitting on my wall.", ">Whose cat?", "It hasn't got a collar. I've written down its general attitude."],
+		["Somebody's cat has been sitting on my wall.", ">Whose cat?", "It doesn't have a collar. I've written down its general attitude."],
 		["#busy", "You've been in and out of every house on this street.", ">I was SOLVING things.", "I've had to buy a second pencil. I hope you're pleased."],
 		["The mailman was four minutes late. I had his mother on the phone by three."],
 		["Do you want to know what you were doing on March the ninth?", ">...Was it good?", "You found a dollar. You looked very happy."],
@@ -408,7 +408,7 @@ const NEIGHBORS := {
 		["I DID YOU FOR SHOW AND TELL. I GOT A B. I FORGOT THE HAT."]],
 	"Glorna": [
 		["You've got a thread loose, dear. No, don't pull it. I had a neighbor who pulled it."],
-		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid as well."],
+		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid too."],
 		["Nobody has to eat, dear. I just stand in the doorway until they do."],
 		["I knitted you a scarf. I didn't know where your neck stopped, dear, so I kept going."]],
 	"Zib": [
@@ -547,7 +547,7 @@ const PASSING := {
 		["They called my name on the loudspeaker. My whole name. It was nice to hear it."]],
 	"Clown On A Break": [
 		["I went to a party last week. As a guest. They kept waiting."],
-		["These aren't big shoes. I've got big feet. Nobody's ever asked."],
+		["These aren't big shoes. I've got big feet. Everybody blames the shoes."],
 		["The flower squirts. I've been trying to water it."],
 		["I took the nose off for a minute. A lady screamed. I put it back on. She screamed again."],
 		["I've got a brother who's a mime. We don't talk. Well. I do."],

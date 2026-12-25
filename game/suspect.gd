@@ -70,7 +70,7 @@ func _glove() -> void:
 
 func _car() -> void:
 	if G.did("bp_car"):
-		g.bark("It smells of tuna, and pine, and somewhere ELSE.")
+		g.bark("It smells like tuna, and pine, and somewhere ELSE.")
 		return
 	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
 	_found("bp_car")
@@ -113,6 +113,7 @@ func _dale() -> void:
 
 func _listen() -> void:
 	await talk([[null, "ring"], ["Norb", "One o'clock. There it goes. She lets it ring five times. She ALWAYS lets it ring five times."], ["Norb", "I've got a glass. I've got a stepladder. It's got one step."]])
+	s.score("clues")
 	var sc := await g.play(Eaves.new())
 	await talk([["Norb", "\"He doesn't suspect a thing.\" \"Same as always. The staff door.\""] if sc > 0.45 else ["Norb", "\"He doesn't inspect a swing.\" \"Tame as hallways. The giraffe door.\" ...It's in CODE."], ["Norb", "And she's bringing the TUNA."], ["Norb", "You don't bring tuna to a hostage situation. You bring tuna to a MEETING."], ["Norb", "My own mother. She's not in trouble. Nobody's MAKING her."], ["Norb", "...She's the HOSTESS."],
 		["Mom", "NORBERT! Why's there a ring on my floor?"], ["Norb", "...The mail comes at two. The phone company writes everything DOWN."]])

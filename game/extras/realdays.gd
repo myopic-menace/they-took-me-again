@@ -52,7 +52,7 @@ const DAYS := {
 		"town": {"Wanda": "It's PIE day? Sugar, I've been getting ready for that my whole life.", "Mom": "Pie day! Well, isn't that nice. There ought to be one for meatloaf.",
 			"Ms. Quill": "Pi Day, Mr. Plunkett. We have a book of it. It's just the digits. It's been borrowed twice. Both times by you.", "Regular Steve": "THREE POINT ONE FOUR. I KNOW THE REST. I AM TOLD IT IS NOT A THING TO SAY OUT LOUD."}},
 	"pat": {"note": "Wore green. It was the robe. It's always been a bit green.", "say": ["It's March seventeenth. Everybody's wearing green, and they PINCH you if you don't.", "It's a uniform. With a PENALTY. I've read about places like that."],
-		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday as well.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
+		"town": {"Wanda": "Pie's green today, sugar. It's lime. It was lime yesterday too.", "Mom": "You've got green on, that's lovely. ...No, hon, don't scratch it.",
 			"Sheriff Buckley": "I put green in the coffee, for St. Patrick's. It's gone gray. Don't drink it.", "Regular Steve": "TODAY EVERYBODY IS PRETENDING TO BE GREEN. I HAVE NEVER FELT SO RELAXED."}},
 	"fools": {"note": "Trusted nobody. So, a Tuesday.", "say": ["April first. The one day of the year they ADMIT they're lying to you.", "I don't believe anything until midnight. That's the rule. I also don't believe THAT."],
 		"town": {"Mom": "There's a spider on you! ...No there isn't. Oh, your FACE. No, there is, hold still.", "Wanda": "We're out of pie. ...April Fools, sugar! Breathe. BREATHE. It's right there.",
@@ -104,7 +104,7 @@ const DAYS := {
 	"eve": {"note": "Christmas Eve. They put the lights up. I only MENTIONED it.", "say": ["My watch just beeped. It's December twenty fourth. It's Christmas EVE.", "The town's calendar says October. But the town's calendar's run by the TOWN.", "I trust the watch. It came out of a CEREAL box. It's got nothing to gain."],
 		"town": {"Mom": "Christmas Eve? Is it? Well, if your watch says so, sweetie. ...I'll get the boxes down. I'll call around and tell everybody.", "Wanda": "Your mom called, sugar. Christmas Eve, she says. I've put a hat on the pie.",
 			"Sheriff Buckley": "I hear it's Christmas Eve. I've put the lights on the car, son. They were already on the car. But now they're FESTIVE.", "Regular Steve": "IT IS THE NIGHT THE FAT MAN COMES DOWN THE PIPE. I HAVE LEFT HIM A SANDWICH AND A WAY OUT.",
-			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't got anybody anything. ...Do you want a cable?",
+			"Mrs. Hendershot": "I had October down, Norbert. I've crossed it out. I used PEN. I hope you're sure.", "Kiran": "Dude, it's Christmas Eve? I haven't gotten anybody anything. ...Do you want a cable?",
 			"Dot": "Christmas Eve. That's when they all come in for batteries. I'd better find the batteries.", "Ms. Quill": "Merry Christmas Eve, Mr. Plunkett. You may talk at a normal volume. Until five.",
 			"Gus": "Cows know. They've gone all quiet.", "Brad": "Christmas Eve? It's nowhere near, bro. ...Okay, it's snowing. I can explain the snow. Give me a minute."}},
 	"xmas": {"note": "Christmas. There was one under the tree with my name on it.", "say": ["It's December twenty fifth. It's CHRISTMAS.", "I'm not getting excited. I'm thirty four. I'm just going to look under the tree. For SECURITY reasons."],
@@ -207,10 +207,11 @@ static func tell(g: Game, k: String) -> void:
 	await g.talk(day(k).say.map(func(w: String) -> Array: return ["Norb", w]))
 	if k in ["eve", "xmas"]:
 		var here := g.place
+		var town := here.key == "pudding"
 		g.lock()
-		if here.key == "pudding": await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
+		if town: await g.ui.fade(1.0, 0.6) # a whole town's snow doesn't come down between two steps
 		if is_instance_valid(here) and g.place == here: people(here)
-		if here.key == "pudding":
+		if town: # and that place may be gone by now
 			await g.get_tree().create_timer(0.4).timeout
 			await g.ui.fade(0.0, 0.9)
 		g.loose()

@@ -163,8 +163,8 @@ const FACTS := [
 	["@Lady Cordelia", "High heels were for men first, m'lady. On horses. I've got the calves for BOTH."],
 	# the Derby
 	["dy_hill", "The soapbox derby started in Ohio, in 1933. A photographer saw three boys on a hill. Nobody's walked DOWN one since."],
-	["dy_hill", "Everything falls at the same speed. A feather, a hammer, a man in a bath. It's the AIR that's unfair."],
-	["dy_hill", "They only drove on soap boxes because soap came in WOOD. Mine's a bath. It's closer to the soap than any of them."],
+	["dy_hill", "Everything falls at the same speed. A feather, a hammer, a man in a tub. It's the AIR that's unfair."],
+	["dy_hill", "They only drove on soap boxes because soap came in WOOD. Mine's a bathtub. It's closer to the soap than any of them."],
 	["dy_hill", "The wheel came after the flute. Somebody sat there with a flute and nowhere to GO."],
 	["dy_hill", "Bigger wheels go over bumps. Smaller wheels go INTO them."],
 	["dy_hill", "The steepest street in the world's in New Zealand. They rolled chocolate down it. For CHARITY."],

@@ -172,7 +172,7 @@ func _steps() -> Array:
 		"cast": func() -> void:
 			if G.place != "basement": return
 			for n: String in g.place.folk.keys(): g.place.drop(n)
-			_put("Mom", 9.0, 6.8, 250)
+			_put("Mom", 7.6, 5.4, 250)
 			_put("Zib", 7.2, 3.4, 200),
 		"run": _home,
 		"after": func() -> void:
@@ -426,6 +426,7 @@ func _dark(z: Person) -> void:
 
 func _home() -> void:
 	g.lock()
+	g.cam(Vector3(6.4, 0, 5.6), 7.0)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
 	match G.choices.get("ending", "truth"):
@@ -463,6 +464,7 @@ func _home() -> void:
 	await say("Norb", "...")
 	await say("Norb", "Has anybody got any TENDERS?")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	s.done.call_deferred("lv_end")
 

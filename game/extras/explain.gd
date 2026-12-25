@@ -16,6 +16,9 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Every chair in town's got four legs. Three would do. Somebody's paying for the FOURTH one.",
+		"You can't hum with your nose shut. Go on. So who's TAUGHT you that? Me. Just now.",
+		"Music boxes only know one tune. So it had better be one you can live WITH.",
 		"Geese remember a face for years. So be polite. You don't know which one you're TALKING to.",
 		"People talk with their hands. Cover somebody's hands, and listen. You'll only get HALF of it.",
 		"The coat rack's the only thing in the house that's always got its arms out. And we hang WET things on it.",
@@ -325,7 +328,7 @@ const EXPLAINS := {
 		"I'm four feet below the street. I hear shoes. I know everybody in this town by the HEEL.",
 	],
 	"pudding": [
-		"Pudding Falls. There's no pudding, and there's no falls. The rest of the sign's TRUE.",
+		"Pudding Falls. There's no pudding, and the falls close at NINE. The rest of the sign's TRUE.",
 		"Every house on this street faces the street. Nobody finds that suspicious but ME.",
 		"That mailbox gets emptied at four. By a man. Who won't say where he TAKES it.",
 		"There are eleven streetlights on Maple. Ten of them flicker in order. The other one's LOOKING at me.",
@@ -409,6 +412,11 @@ const EXPLAINS := {
 
 static var _rest: Array = [] # the rest of what he was saying
 static var _wait := 0.0
+static var _kept := -9 # the last frame that a scene had him talking to somebody (Story._keep_on). Then he only says what's in _rest
+
+
+static func kept() -> void: _kept = Engine.get_process_frames()
+static func _keeping() -> bool: return Engine.get_process_frames() - _kept < 3
 static var _all := {}
 static var _round := {} # what he's said since he last ran out
 
@@ -477,7 +485,8 @@ static func pick(g: Game, to: Person) -> Variant:
 ## While he's holding the button. `first` is the moment he presses it.
 static func go(g: Game, to: Person, dt: float, first: bool) -> void:
 	_wait -= dt
-	if not first and _wait > 0.0: return
+	if _wait > 0.0 and (not first or _keeping()): return # in short goes, it all adds up
+	if _rest.is_empty() and _keeping(): return
 	var line: String
 	if not _rest.is_empty(): line = _rest.pop_front()
 	else:

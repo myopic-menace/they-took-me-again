@@ -83,7 +83,7 @@ const WRONG := {
 	"zib pants": "He had mine, and I had his. It was never a clue. It was LAUNDRY.",
 	"zib kindness": "Behind the curtain. That was the best sandwich of my LIFE.",
 	"zib tupperware": "We grew up on the same casserole. We're practically COUSINS.",
-	"zib file": "He's got one as well. It says \"INDOORS\" on it. In nicer handwriting.",
+	"zib file": "He's got one too. It says \"INDOORS\" on it. In nicer handwriting.",
 	"zib portrait": "Her son, and her best friend's son. And they kept us in separate BASEMENTS.",
 	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's OUT.",
 	"steve trophy": "He says he's never bowled. He's got forty pairs of the SHOES.",
@@ -267,6 +267,20 @@ const MULLS := {
 	"moonhome": ["It's only dark. I LIVE in the dark. I've got a lamp, but it's the same idea."],
 }
 const MULL_AT := [9.0, 34.0] # seconds on his feet
+
+
+## A cold one: from the basement's own fridge, and from the machine.
+const FIZZ := [
+	["Mountain Fizz. I can hear colors again.", "Eleven left. There's always eleven LEFT.", "That's breakfast.", "It went down the wrong way. It went down EVERY way.", "The grape's still in there. He's part of the fridge now.",
+		"Cold. Loud. GREEN.", "One more, and I'll see the back of my own HEAD.", "Best before... I've put my thumb over it.", "Ahh. My teeth are HUMMING.", "Four of my five food groups. The fifth's tenders."],
+	["It took my dollar and gave me two. Suspicious. Delicious.", "It's warm. It's from a COLD machine. Explain THAT.", "I pressed Lemon. It knew better.", "It hums when I pay. It's the only thing in town that's HAPPY to see my money.",
+		"It rolled out before I'd pressed anything. We've got an understanding.", "Mountain Fizz. Now with more MOUNTAIN.", "It tried to keep my dollar. I ironed it. The machine backed down.", "That one was dented. It's got a story. I drank the story."],
+]
+## A new hat: turned up in a search, or given to him by somebody.
+const HATTED := [
+	["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD."],
+	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today."],
+]
 
 
 static func mull(id: String, walked: float) -> String:

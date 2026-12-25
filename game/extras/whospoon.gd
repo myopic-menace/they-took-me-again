@@ -25,7 +25,7 @@ const CASES := [
 	{"id": "whospoon", "from": 7, "needs": ["dayoff"], "sticker": "broadcast", "gift": "wg_bowl", "tell": 0, "title": "Who's Got A Spoon?", "lead": "There's somebody with Zib. I heard them last night, behind him, on the radio. They were eating CEREAL. He's never mentioned any cereal.",
 		"post": ["HUM STOPS, THEN STARTS", "Street \"didn't know it had one\"", "A low hum that nobody on Maple Street had ever noticed stopped on Friday morning. Eleven people called this paper to say it was too quiet. It came back on Sunday, and they called again to say thank you."],
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a SPOON. Zib hasn't got a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole SENTENCES. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went CLINK."], ["Norb", "I know that noise. That's a SPOON. In a BOWL."], ["Norb", "Where he's from, they haven't got spoons. I've ASKED. They've got a small shovel."], ["Norb", "...He's got somebody over there."]], "story": "wg_call"}],
+			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a SPOON. Zib doesn't have a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole SENTENCES. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went CLINK."], ["Norb", "I know that noise. That's a SPOON. In a BOWL."], ["Norb", "Where he's from, they don't have spoons. I've ASKED. They've got a small shovel."], ["Norb", "...He's got somebody over there."]], "story": "wg_call"}],
 		"at": "cork", "place": "basement", "hint": "Three of us. Six walls. It goes up on The Board, in the basement.", "talk": [["Norb", "He heard a spoon. I heard a spoon. It was the SAME spoon."], ["Norb", "One question. That's all it would have taken. \"Zib, have you got a spoon?\""], ["Norb", "So why didn't I just ASK him?"]],
 		"q": ["I'm a PROFESSIONAL", "I was scared he'd say YES", "It would've been RUDE"], "right": 1,
 		"wrong": ["I spent four hours in somebody's bed being a LUMP. It wasn't that.", "", "I told HIM there was nothing behind my back. With a bow on it. It wasn't MANNERS."],
@@ -292,7 +292,7 @@ func _box() -> void:
 
 func _wrap() -> void:
 	if not G.did("wg_box"):
-		g.bark("I've got the paper. I've got the tape. I haven't got a BOX.")
+		g.bark("I've got the paper. I've got the tape. I don't have a BOX.")
 		return
 	if G.did("wg_wrap"): return
 	g.lock()
@@ -348,7 +348,7 @@ func _zib_run() -> void:
 	await g.wait(1.0)
 	if not G.did("wg_zboard"):
 		await say("Zib", "He's found somebody else.")
-		await say("Zib", "I heard them. On the radio. Behind him. They've got a SPOON. I haven't got a spoon. I've got a small shovel.")
+		await say("Zib", "I heard them. On the radio. Behind him. They've got a SPOON. I don't have a spoon. I've got a small shovel.")
 		await say("Zib", "And there was a BOX. With a bow. You don't put a bow on a box for NOBODY.")
 	g.hush()
 	g.loose()
@@ -394,7 +394,7 @@ func _zmic() -> void:
 
 func _zbox() -> void:
 	if not G.did("wg_zmic"):
-		g.bark("It's the best kind of box. I just haven't got anything to put IN it.")
+		g.bark("It's the best kind of box. I just don't have anything to put IN it.")
 		return
 	if G.did("wg_zbox"): return
 	g.lock()
@@ -625,7 +625,7 @@ func _table_run() -> void:
 	await g.wait(0.6)
 	await say("Zib", "It's POWER. It's all your POWER.")
 	await say("Zib", "I could talk for a hundred YEARS. I could say the BORING parts.")
-	await say("Zib", "...I haven't got a microphone.")
+	await say("Zib", "...I don't have a microphone.")
 	await say("Norb", "I KNOW. You were ROBBED.")
 	await say("Zib", "No. Um. Open yours.")
 	g.hush()
@@ -635,7 +635,7 @@ func _table_run() -> void:
 	await g.wait(0.6)
 	await say("Norb", "It's... This is the ONE. This is the one you said it into.")
 	await say("Zib", "It's so I could hear all of you. And not just the CAPITALS.")
-	await say("Norb", "But I can't plug it in. I haven't got a power pa...")
+	await say("Norb", "But I can't plug it in. I don't have a power pa...")
 	g.hush()
 	await g.wait(1.4)
 	await say("Norb", "...Oh.")
@@ -720,7 +720,7 @@ func _together() -> void:
 	g.loose()
 	var i := await pick("wg_ask", ["\"Do you want to say something? We'll LISTEN.\"", "\"You laughed. At the BRIM one.\"", "\"IS... SPOON... REAL...\""])
 	g.lock()
-	await say(SPOON, ["...I haven't got anything ready. ...Hello? Was that okay?", "It was funny. I've told it to the wall. It isn't as good when I do it.", "...I think so. ...Nobody's asked before."][i])
+	await say(SPOON, ["...I don't have anything ready. ...Hello? Was that okay?", "It was funny. I've told it to the wall. It isn't as good when I do it.", "...I think so. ...Nobody's asked before."][i])
 	await say("Norb", ["That was a GREAT one.", "...I've got forty MORE.", "Spoon real. Spoon VERY real."][i])
 	await say("Zib", "What's your NAME?")
 	await say(SPOON, "My mother calls me \"Come Down\".")
