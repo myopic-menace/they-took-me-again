@@ -13,12 +13,12 @@ extends RefCounted
 
 const HATS := [["ew_truce", "The Armistice", "It's half of one and half of the other. It's the only NEUTRAL hat in town.", "won"]]
 const MEDALS := {"ew_peace": ["Peace In Our Time", "I know who's behind it. I'm not SAYING.", "Find out what goes on at night on the East Side."]}
-const PINK := "Lucille"
-const RED := "Clifford"
-const NAMES := {"Lucille": "f0a0b8", "Clifford": "e89080", "Lady With A Cart": "b8d890", "Man With A Tape Measure": "e8d080", "Woman With A White Flag": "e8e8f0", "Man With A Flashlight": "a8b8d8"}
+const PINK := "Rosemary"
+const RED := "Sheldon"
+const NAMES := {"Rosemary": "f0a0b8", "Sheldon": "e89080", "Lady With A Cart": "b8d890", "Man With A Tape Measure": "e8d080", "Woman With A White Flag": "e8e8f0", "Man With A Flashlight": "a8b8d8"}
 const LOOKS := {
-	"Lucille": {"skin": "ecc4a8", "hair": "f0ece8", "hair_style": "curlers", "dress": "e07a94", "coat": "e8a0b0", "glasses": "c84a6a", "belly": 0.3, "tall": 0.92},
-	"Clifford": {"skin": "d8a080", "hair": "e0dcd4", "beard": "full", "top": "4a6a94", "legs": "4a4438", "hat": "cap", "hat_c": "b83a30", "belly": 0.5, "tall": 0.94},
+	"Rosemary": {"skin": "ecc4a8", "hair": "f0ece8", "hair_style": "curlers", "dress": "e07a94", "coat": "e8a0b0", "glasses": "c84a6a", "belly": 0.3, "tall": 0.92},
+	"Sheldon": {"skin": "d8a080", "hair": "e0dcd4", "beard": "full", "top": "4a6a94", "legs": "4a4438", "hat": "cap", "hat_c": "b83a30", "belly": 0.5, "tall": 0.94},
 	"Lady With A Cart": {"skin": "a87050", "hair": "3a2a26", "hair_style": "bun", "top": "5a8a4a", "legs": "5a4a3a", "belly": 0.4, "tall": 0.96},
 	"Man With A Tape Measure": {"skin": "e0b090", "hair": "6a5a48", "hair_style": "short", "beard": "tache", "top": "d8c060", "legs": "4a5a6a", "glasses": "26242a", "tall": 1.06},
 	"Woman With A White Flag": {"skin": "c89878", "hair": "8a4a2a", "hair_style": "bun", "dress": "8aa0b0", "coat": "c8c8c0", "tall": 0.97},
@@ -35,27 +35,27 @@ const OUT := {
 }
 
 const FACTS := [
-	["@Lucille", "The first lawn flamingos came in PAIRS, Lucille. One standing up, one eating. So one of them was always on WATCH."],
-	["@Clifford", "Garden gnomes were invented to guard BURIED TREASURE, Clifford. Nobody ever asks them how it's GOING."],
+	["@Rosemary", "The first lawn flamingos came in PAIRS, Rosemary. One standing up, one eating. So one of them was always on WATCH."],
+	["@Sheldon", "Garden gnomes were invented to guard BURIED TREASURE, Sheldon. Nobody ever asks them how it's GOING."],
 	["@Lady With A Cart", "The longest war in history was three hundred years. Nobody got shot. They forgot they were HAVING it."],
 	["@Man With A Tape Measure", "A foot was some king's FOOT. So was everybody just waiting for him to take his SHOE off?"],
 ]
 
 const TALKS := {
-	"Lucille": [
-		[["Lucille", "State your lawn."], ["Norb", "I've got a DRIVEWAY."], ["Lucille", "A neutral. We had one of those. He put out a duck."]],
-		[["Norb", "How long's this been GOING on?"], ["Lucille", "Since 1986."], ["Norb", "Who's WINNING?"], ["Lucille", "The lady with the cart."]],
-		[["Lucille", "They advance at night. Never while you look."], ["Norb", "That's what I say about the MOON."]],
-		[["Lucille", "A flamingo stands on one leg so the other one's ready."], ["Norb", "Ready for WHAT?"], ["Lucille", "Now you're getting it."]],
-		[["Norb", "What do you know about HIM? The gnome man?"], ["Lucille", "I have nothing to say about that man."], ["Lucille", "He takes three marshmallows."], ["Norb", "..."], ["Lucille", "We've got files."]],
-		[["Lucille", "Eyes front, dear. They can smell slouching."]]],
-	"Clifford": [
-		[["Clifford", "Hm."], ["Norb", "Is that a PASSWORD?"], ["Clifford", "It's a hum."]],
-		[["Norb", "How many have you GOT?"], ["Clifford", "Two hundred and six. And Humphrey."], ["Norb", "Who's HUMPHREY?"], ["Clifford", "He's away."]],
-		[["Clifford", "A gnome holds ground. That's all he does."], ["Norb", "I do that. In a BASEMENT."], ["Clifford", "You've got the build for it."]],
-		[["Norb", "What do you know about HER?"], ["Clifford", "Nothing."], ["Clifford", "She waters hers. Every morning. They're plastic."], ["Norb", "WHY?"], ["Clifford", "I expect it's so they don't feel left out."]],
-		[["Norb", "If you could say ONE thing to her."], ["Clifford", "..."], ["Clifford", "I'd put out another gnome."]],
-		[["Clifford", "Hm."], ["Norb", "...Hm."], ["Clifford", "Good talk."]]],
+	"Rosemary": [
+		[["Rosemary", "State your lawn."], ["Norb", "I've got a DRIVEWAY."], ["Rosemary", "A neutral. We had one of those. He put out a duck."]],
+		[["Norb", "How long's this been GOING on?"], ["Rosemary", "Since 1986."], ["Norb", "Who's WINNING?"], ["Rosemary", "The lady with the cart."]],
+		[["Rosemary", "They advance at night. Never while you look."], ["Norb", "That's what I say about the MOON."]],
+		[["Rosemary", "A flamingo stands on one leg so the other one's ready."], ["Norb", "Ready for WHAT?"], ["Rosemary", "Now you're getting it."]],
+		[["Norb", "What do you know about HIM? The gnome man?"], ["Rosemary", "I have nothing to say about that man."], ["Rosemary", "He takes three marshmallows."], ["Norb", "..."], ["Rosemary", "We've got files."]],
+		[["Rosemary", "Eyes front, dear. They can smell slouching."]]],
+	"Sheldon": [
+		[["Sheldon", "Hm."], ["Norb", "Is that a PASSWORD?"], ["Sheldon", "It's a hum."]],
+		[["Norb", "How many have you GOT?"], ["Sheldon", "Two hundred and six. And Humphrey."], ["Norb", "Who's HUMPHREY?"], ["Sheldon", "He's away."]],
+		[["Sheldon", "A gnome holds ground. That's all he does."], ["Norb", "I do that. In a BASEMENT."], ["Sheldon", "You've got the build for it."]],
+		[["Norb", "What do you know about HER?"], ["Sheldon", "Nothing."], ["Sheldon", "She waters hers. Every morning. They're plastic."], ["Norb", "WHY?"], ["Sheldon", "I expect it's so they don't feel left out."]],
+		[["Norb", "If you could say ONE thing to her."], ["Sheldon", "..."], ["Sheldon", "I'd put out another gnome."]],
+		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "Good talk."]]],
 	"Lady With A Cart": [
 		[["Lady With A Cart", "Pink's four dollars. Pointy's four dollars."], ["Norb", "Whose SIDE are you on?"], ["Lady With A Cart", "The side with the four dollars."]],
 		[["Norb", "You're selling to BOTH of them!"], ["Lady With A Cart", "I put three kids through college on this street."], ["Norb", "That's... that's the whole thing. That's how ALL of it works."]],
@@ -78,8 +78,8 @@ const TALKS := {
 		[["Man With A Flashlight", "All quiet. That's when I worry."], ["Norb", "I've got a whole WALL about that."]]],
 }
 const PASSING := {
-	"Lucille": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn."],
-	"Clifford": ["Hm.", "As you were."],
+	"Rosemary": ["Wings in, ladies.", "Steady. Hold the hedge.", "Nobody slouches on my lawn."],
+	"Sheldon": ["Hm.", "As you were."],
 	"Lady With A Cart": ["Beaks! Beards! Buckets!", "Pink's four dollars!", "Three for ten, and I never saw you."],
 	"Man With A Tape Measure": ["Twelve. Twelve. Twelve and a half.", "Who moved this one?"],
 	"Woman With A White Flag": ["Coming through! No opinions!", "Just the milk!"],
@@ -92,7 +92,7 @@ const MURMUR := [
 	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's FAMILY.\"", "It's split them right down the MIDDLE."],
 	["\"I only went out for the paper. I came back with nine of them.\"", "That's RECRUITMENT."],
 	["\"Don't mow by the fence. That's the front.\"", "And they say nobody respects a FENCE."],
-	["\"He looked at me.\" \"He's concrete, Edwin.\" \"He LOOKED at me.\"", "I believe Edwin."],
+	["\"He looked at me.\" \"He's concrete, Hubert.\" \"He LOOKED at me.\"", "I believe Hubert."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
 	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "That's how you know it's serious. You can see it from the BATH."],
@@ -320,10 +320,10 @@ static func hello(s: Story, who: String) -> bool:
 	Traits.learn("talk", 1.5)
 	var l: Array = TALKS[who]
 	if num("truce") and who in [PINK, RED]: l = [
-		[["Lucille", "I'll deny everything, dear. There's extra marshmallows in it for you."], ["Norb", "I never SAW any marshmallows."], ["Lucille", "You're a natural."]],
-		[["Lucille", "He's put another one out. With a little wheelbarrow."], ["Norb", "What does it MEAN?"], ["Lucille", "It means he's had a nice day."]]] if who == PINK else [
-		[["Clifford", "Hm."], ["Norb", "...Hm."], ["Clifford", "She says you're all right."]],
-		[["Norb", "I see she's put out four more."], ["Clifford", "I've read them twice."]]]
+		[["Rosemary", "I'll deny everything, dear. There's extra marshmallows in it for you."], ["Norb", "I never SAW any marshmallows."], ["Rosemary", "You're a natural."]],
+		[["Rosemary", "He's put another one out. With a little wheelbarrow."], ["Norb", "What does it MEAN?"], ["Rosemary", "It means he's had a nice day."]]] if who == PINK else [
+		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "She says you're all right."]],
+		[["Norb", "I see she's put out four more."], ["Sheldon", "I've read them twice."]]]
 	await g.talk(l[n % l.size() if num("truce") and who in [PINK, RED] else mini(n, l.size() - 1)])
 	_out.met(who)
 	return true
@@ -336,23 +336,23 @@ static func _truce(s: Story) -> void:
 		var n := num("w_night")
 		put("w_night", n + 1)
 		await g.talk([
-			[["Lucille", "Pull up a gnome, dear."], ["Norb", "I'm not HERE."], ["Clifford", "That's the spirit."]],
-			[["Clifford", "Three marshmallows."], ["Lucille", "I know, Clifford."], ["Norb", "It's in the FILES."]],
-			[["Norb", "Does Humphrey KNOW?"], ["Clifford", "Humphrey carries the cups."]]][n % 3])
+			[["Rosemary", "Pull up a gnome, dear."], ["Norb", "I'm not HERE."], ["Sheldon", "That's the spirit."]],
+			[["Sheldon", "Three marshmallows."], ["Rosemary", "I know, Sheldon."], ["Norb", "It's in the FILES."]],
+			[["Norb", "Does Humphrey KNOW?"], ["Sheldon", "Humphrey carries the cups."]]][n % 3])
 		_out.hush = 8.0
 		return
-	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Lucille", "Oh, fiddle."], ["Clifford", "Stand down, Lucille. He's seen the thermos."], ["Norb", "You're CONSPIRING."], ["Lucille", "We're having cocoa."],
-		["Norb", "You're at WAR. There's a BOARD."], ["Clifford", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Lucille", "He's not much of a talker, dear."], ["Norb", "That's four hundred ORNAMENTS."], ["Lucille", "He had a lot to say."]])
-	await g.talk([["Norb", "So why don't you just STOP?"], ["Clifford", "We did. One summer. Nobody came outside."], ["Lucille", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
+	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Rosemary", "Oh, fiddle."], ["Sheldon", "Stand down, Rosemary. He's seen the thermos."], ["Norb", "You're CONSPIRING."], ["Rosemary", "We're having cocoa."],
+		["Norb", "You're at WAR. There's a BOARD."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ORNAMENTS."], ["Rosemary", "He had a lot to say."]])
+	await g.talk([["Norb", "So why don't you just STOP?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
 	g.lock()
-	await g.say("Clifford", "You'll be putting it in that notebook.")
+	await g.say("Sheldon", "You'll be putting it in that notebook.")
 	var i := await g.ask(["I never saw a THING", "I've got to write SOMETHING"])
 	g.hush()
 	g.loose()
-	await g.talk([["Norb", "I never saw a THING. I'm not even up."], ["Clifford", "Hm."], ["Lucille", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Lucille", "That's very good."], ["Norb", "It's the nicest thing I've ever covered UP."]])
+	await g.talk([["Norb", "I never saw a THING. I'm not even up."], ["Sheldon", "Hm."], ["Rosemary", "That's him being very moved."]] if i == 0 else [["Norb", "\"LAWNS. INCONCLUSIVE.\""], ["Rosemary", "That's very good."], ["Norb", "It's the nicest thing I've ever covered UP."]])
 	put("truce", 1)
 	Sound.play("win")
-	await g.talk([["Lucille", "We made something, for whoever caught us. It's been in the drawer since 1991."], ["Clifford", "She did her half. I did mine."]])
+	await g.talk([["Rosemary", "We made something, for whoever caught us. It's been in the drawer since 1991."], ["Sheldon", "She did her half. I did mine."]])
 	await s._new_hat("ew_truce")
 	_out.hush = 8.0
 	G.save()
@@ -373,7 +373,7 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	people(p)
 	var from := Vector3(Streets.corner("me1").x + 4.0, 0, road("m") - 1.0)
-	for id: String in IDS + ["@Lucille", "@Clifford"]:
+	for id: String in IDS + ["@Rosemary", "@Sheldon"]:
 		if not p.things.has(id):
 			bad.call("there's no " + id)
 			continue
@@ -396,7 +396,7 @@ static func robot(g: Game) -> void:
 		g.norb.position = p.spots["porch"]
 		people(p)
 		if not p.things.has("ew_table"): bad.call("there's nobody there at %.1f" % h)
-		else: for i in 5: await s.use("@Lucille" if i % 2 else "@Clifford")
+		else: for i in 5: await s.use("@Rosemary" if i % 2 else "@Sheldon")
 		await s.use("ew_table")
 		for q: Array in _out.doors: for i in 5: _out.listen(g, q)
 	if not medal("ew_peace") or "ew_truce" not in G.owned: bad.call("there's no peace")
