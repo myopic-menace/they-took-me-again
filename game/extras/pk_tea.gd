@@ -18,8 +18,8 @@ const FACTS := [
 ## How she takes it: [what's asked, what he can say, which of them it is]
 const ORDER := [
 	["Milk?", ["First", "After", "Never. It's an INSULT"], 1],
-	["And how many sugars?", ["Two", "Four", "Eleven", "None. I'm sweet ENOUGH"], 2],
-	["And you'll give it a stir?", ["Once around", "Nobody's to STIR it", "Till it's DIZZY"], 1],
+	["And how many sugars?", ["Two", "Four", "Fourteen", "None. I'm sweet ENOUGH"], 2],
+	["And you'll give it a stir?", ["Once around", "Nobody STIRS it", "Till it's DIZZY"], 1],
 ]
 const SPOUT := Vector3(-3.75, 4.55, 0)
 const WHITE := Color("f0eadc")
@@ -125,9 +125,9 @@ static func tube(s: Story, n: int) -> void:
 		G.nerve = 0.0
 		G.fizz = minf(1.0, G.fizz + 0.35)
 		await g.talk([
-			[["The Tube", "One sugar, dear, or nine?"], ["Norb", "I'm trying to cut DOWN."], ["Norb", "...It's really good tea. I can hear COLORS. They're beige."]],
+			[["The Tube", "One sugar, dear, or nine?"], ["Norb", "I'm trying to cut DOWN."], ["Norb", "...It's really good tea. I asked what's IN it. They said tea. They answered very FAST."]],
 			[["Norb", "Any word? From the FIRST one?"], ["The Tube", "Nothing yet, dear. Have a cookie."]],
-			[["The Tube", "We've put your name on a cup, dear."], ["Norb", "It says \"NORMAN\"."], ["The Tube", "It was in the sale."]],
+			[["The Tube", "We've put your name on a cup, dear."], ["Norb", "It says \"NORMAN\"."], ["The Tube", "It was on sale."]],
 			[["Norb", "Do you ever come OUT?"], ["The Tube", "What for, dear? The tea's in here."], ["Norb", "...I've been trying to explain that to people for YEARS."]]][num("cups") % 4])
 		put("cups", num("cups") + 1)
 		return
@@ -160,13 +160,13 @@ static func let_in(s: Story) -> void:
 	g.stage.shake = 0.3
 	await g.talk([["The Tube", "...Oh, come IN, dear. What KEPT you?"], ["Norb", "There's a hatch. There's a LIGHT. There's nine of them in there. In a ring. They've got a cookie TIN."], ["Norb", "\"World's Second Largest Teapot.\" So where's the FIRST?"], ["The Tube", "..."], ["The Tube", "It left, dear."], ["Norb", "I KNEW IT."], ["The Tube", "That's why we keep the lights on. In case it's looking for a saucer."], ["Norb", "I've got SO many questions."], ["The Tube", "Drink your tea, dear. And put this on. You'll catch your death."]])
 	await s._new_hat("teacozy")
-	g.ui.toast("Member number twelve", "The Second Largest Teapot Society. There's always a cup on.", Color("f0b8c8"))
+	g.ui.toast("Member number ten", "The Second Largest Teapot Society. There's always a cup on.", Color("f0b8c8"))
 	G.save()
 
 
 static func cup(m: Kit.Mesher, at: Vector3, s: float, c: Color, tea := Color("a8642e")) -> void:
-	m.cyl(at, 0.13 * s, 0.17 * s, 0.025 * s, c, 0, 0, 14).cyl(at + v(0, 0.025, 0) * s, 0.05 * s, 0.105 * s, 0.12 * s, c, 0, 0, 12).cyl(at + v(0, 0.138, 0) * s, 0.09 * s, 0.09 * s, 0.01 * s, tea, 0, 0, 12)
-	m.bar(at + v(0.1, 0.12, 0) * s, at + v(0.155, 0.09, 0) * s, 0.012 * s, c, 0, 0, 5).bar(at + v(0.155, 0.09, 0) * s, at + v(0.08, 0.045, 0) * s, 0.012 * s, c, 0, 0, 5)
+	m.cyl(at, 0.13 * s, 0.17 * s, 0.025 * s, c, 0, 0, 9).cyl(at + v(0, 0.025, 0) * s, 0.05 * s, 0.105 * s, 0.12 * s, c, 0, 0, 8).cyl(at + v(0, 0.138, 0) * s, 0.09 * s, 0.09 * s, 0.01 * s, tea, 0, 0, 7)
+	m.bar(at + v(0.1, 0.12, 0) * s, at + v(0.155, 0.09, 0) * s, 0.012 * s, c, 0, 0, 3).bar(at + v(0.155, 0.09, 0) * s, at + v(0.08, 0.045, 0) * s, 0.012 * s, c, 0, 0, 3)
 
 
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
@@ -183,23 +183,23 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"tp_pot": # five yards of it, on a saucer
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0.12, 0), 2.6, 4.3, 0.55, CHINA, 0, 0, 36).cyl(v(0, 0.67, 0), 4.3, 4.3, 0.06, Color("d8a848"), 0, 0.1, 36).cyl(v(0, 0.69, 0), 4.12, 3.0, 0.05, CHINA.darkened(0.06), 0, 0, 36)
-			m.cyl(v(0, 0.7, 0), 1.6, 1.75, 0.3, Color("d8a848"), 0, 0.1, 28)
-			m.ball(v(0, 2.9, 0), v(2.55, 2.1, 2.55), CHINA, 0, 0.03, 14, 30)
-			m.cyl(v(0, 4.55, 0), 1.45, 1.3, 0.16, Color("d8a848"), 0, 0.1, 28).ball(v(0, 4.68, 0), v(1.28, 0.55, 1.28), CHINA, 0, 0.03, 8, 24).ball(v(0, 5.4, 0), v(0.32, 0.34, 0.32), ROSE, 0, 0.08)
-			for q: Array in [[-2.1, 2.3, -3.0, 2.9, 0.62, 0.42], [-3.0, 2.9, -3.45, 3.9, 0.42, 0.3], [-3.45, 3.9, -3.8, 4.4, 0.3, 0.26]]: m.bar(v(q[0], q[1], 0), v(q[2], q[3], 0), q[4], CHINA, 0, 0.03, 14, q[5])
-			m.ball(v(-3.0, 2.9, 0), v(0.44, 0.44, 0.44), CHINA, 0, 0.03).ball(v(-3.45, 3.9, 0), v(0.31, 0.31, 0.31), CHINA, 0, 0.03).bar(v(-3.76, 4.34, 0), v(-3.82, 4.43, 0), 0.29, Color("d8a848"), 0, 0.1, 14)
+			m.cyl(v(0, 0.7, 0), 1.6, 1.75, 0.3, Color("d8a848"), 0, 0.1, 20)
+			m.ball(v(0, 2.9, 0), v(2.55, 2.1, 2.55), CHINA, 0, 0.03, 10, 20)
+			m.cyl(v(0, 4.55, 0), 1.45, 1.3, 0.16, Color("d8a848"), 0, 0.1, 20).ball(v(0, 4.68, 0), v(1.28, 0.55, 1.28), CHINA, 0, 0.03, 5, 18).ball(v(0, 5.4, 0), v(0.32, 0.34, 0.32), ROSE, 0, 0.08)
+			for q: Array in [[-2.1, 2.3, -3.0, 2.9, 0.62, 0.42], [-3.0, 2.9, -3.45, 3.9, 0.42, 0.3], [-3.45, 3.9, -3.8, 4.4, 0.3, 0.26]]: m.bar(v(q[0], q[1], 0), v(q[2], q[3], 0), q[4], CHINA, 0, 0.03, 10, q[5])
+			m.ball(v(-3.0, 2.9, 0), v(0.44, 0.44, 0.44), CHINA, 0, 0.03, 5, 10).ball(v(-3.45, 3.9, 0), v(0.31, 0.31, 0.31), CHINA, 0, 0.03, 4, 9).bar(v(-3.76, 4.34, 0), v(-3.82, 4.43, 0), 0.29, Color("d8a848"), 0, 0.1, 14)
 			var h: Array = [[2.2, 4.0], [3.0, 4.3], [3.65, 3.9], [3.8, 3.1], [3.4, 2.3], [2.4, 1.9]]
 			for i in 5:
-				m.bar(v(h[i][0], h[i][1], 0), v(h[i + 1][0], h[i + 1][1], 0), 0.24, CHINA, 0, 0.03, 12)
-				m.ball(v(h[i][0], h[i][1], 0), v(0.24, 0.24, 0.24), CHINA, 0, 0.03)
+				m.bar(v(h[i][0], h[i][1], 0), v(h[i + 1][0], h[i + 1][1], 0), 0.24, CHINA, 0, 0.03, 8)
+				m.ball(v(h[i][0], h[i][1], 0), v(0.24, 0.24, 0.24), CHINA, 0, 0.03, 4, 8)
 			for i in 7: # roses, all round the front of her
 				var a := -0.5 + i * 0.43
 				var at := v(sin(a) * 2.42, 3.35 + sin(i * 2.4) * 0.22, cos(a) * 2.42)
-				m.ball(at, v(0.27, 0.27, 0.27), ROSE, 0, 0.1, 5, 9).ball(at + v(sin(a), 0.1, cos(a)) * 0.16, v(0.15, 0.15, 0.15), Color("f0a0b0"), 0, 0.1, 4, 7).ball(at + v(0.28, -0.14, 0), v(0.17, 0.09, 0.14), Color("5a9a5a"), 0, 0, 3, 6)
+				m.ball(at, v(0.27, 0.27, 0.27), ROSE, 0, 0.1, 4, 7).ball(at + v(sin(a), 0.1, cos(a)) * 0.16, v(0.15, 0.15, 0.15), Color("f0a0b0"), 0, 0.1, 3, 6).ball(at + v(0.28, -0.14, 0), v(0.17, 0.09, 0.14), Color("5a9a5a"), 0, 0, 3, 6)
 			for x: float in [-1.0, 1.0]: # somebody's in
-				m.ball(v(x * 1.05, 2.35, 2.2), v(0.34, 0.34, 0.16), Color("d8a848"), 0, 0.1).ball(v(x * 1.05, 2.35, 2.28), v(0.26, 0.26, 0.14), Color("ffd890"), 0, 1.1)
-			m.ball(v(0, 1.85, 2.18), v(0.5, 0.6, 0.12), Color("d8a848"), 0, 0.1).ball(v(0, 1.85, 2.23), v(0.42, 0.52, 0.12), ROSE.darkened(0.25))
-			m.ball(v(0.24, 1.85, 2.36), v(0.05, 0.05, 0.05), BRASS)
+				m.ball(v(x * 1.05, 2.35, 2.2), v(0.34, 0.34, 0.16), Color("d8a848"), 0, 0.1, 5, 12).ball(v(x * 1.05, 2.35, 2.28), v(0.26, 0.26, 0.14), Color("ffd890"), 0, 1.1, 4, 12)
+			m.ball(v(0, 1.85, 2.18), v(0.5, 0.6, 0.12), Color("d8a848"), 0, 0.1, 5, 12).ball(v(0, 1.85, 2.23), v(0.42, 0.52, 0.12), ROSE.darkened(0.25), 0, 0, 5, 12)
+			m.ball(v(0.24, 1.85, 2.36), v(0.05, 0.05, 0.05), BRASS, 0, 0, 3, 6)
 			for i in 4: m.box(v(0, 0.12 + i * 0.16, 4.75 - i * 0.55), v(1.15, 0.24 + i * 0.32, 0.55), WOOD.lightened(i * 0.05), 1)
 			m.light(v(0, 2.2, 3.6), Color("ffd890"), 1.0, 6.0)
 		"tp_rim":
@@ -247,15 +247,15 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(2.2, 1.4, 0.8)
 			for z: float in [-0.3, 0.3]: m.bar(v(-1.05, 0.3, z), v(1.05, 0.3, z), 0.03, GREY)
 			for x: float in [-1.05, 1.05]: for z: float in [-0.3, 0.3]: m.bar(v(x, 0, z), v(x, 0.6, z), 0.03, GREY)
-			for i in 4: m.at(v(-0.84 + i * 0.56, 0.78, 0), v(58, 38, 0)).cyl(v(0, 0, 0), 0.24, 0.42, 0.09, [CHINA, Color("c8e0e8")][i % 2], 0, 0.02, 20).cyl(v(0, 0.092, 0), 0.33, 0.33, 0.004, ROSE if i % 2 else Color("5a8ab8"), 0, 0, 20).cyl(v(0, 0.098, 0), 0.28, 0.28, 0.004, CHINA, 0, 0.02, 20).at()
+			for i in 4: m.at(v(-0.84 + i * 0.56, 0.78, 0), v(58, 38, 0)).cyl(v(0, 0, 0), 0.24, 0.42, 0.09, [CHINA, Color("c8e0e8")][i % 2], 0, 0.02, 14).cyl(v(0, 0.092, 0), 0.33, 0.33, 0.004, ROSE if i % 2 else Color("5a8ab8"), 0, 0, 14).cyl(v(0, 0.098, 0), 0.28, 0.28, 0.004, CHINA, 0, 0.02, 14).at()
 		"tp_spoons":
 			m.size = v(2.4, 0.95, 0.15)
 			for i in 8:
 				var x := -1.05 + i * 0.3
-				m.bar(v(x, 0, 0), v(x, 0.66, 0), 0.022, Color("b8c0c4"), 0, 0.02, 6).ball(v(x, 0.8, 0), v(0.085, 0.14, 0.03), Color("c8d0d4"), 0, 0.03, 6, 10)
+				m.bar(v(x, 0, 0), v(x, 0.66, 0), 0.022, Color("b8c0c4"), 0, 0.02, 6).ball(v(x, 0.8, 0), v(0.085, 0.14, 0.03), Color("c8d0d4"), 0, 0.03, 4, 8)
 			m.bar(v(-1.15, 0.45, -0.02), v(1.15, 0.45, -0.02), 0.02, ROSE)
 		"tp_stir":
 			m.size = v(0.9, 1.15, 0.9)
-			for i in 12: m.ball(v(cos(i * TAU / 12) * 0.42, 0.05, sin(i * TAU / 12) * 0.42), v(0.13, 0.09, 0.1), Color("9a968c"), 13, 0, 4, 7)
+			for i in 12: m.ball(v(cos(i * TAU / 12) * 0.42, 0.05, sin(i * TAU / 12) * 0.42), v(0.13, 0.09, 0.1), Color("9a968c"), 13, 0, 3, 6)
 			m.cyl(v(0, 0.01, 0), 0.38, 0.38, 0.03, Color("7a4a26"), 19, 0, 16).bar(v(0, 0, 0), v(0.22, 1.0, -0.1), 0.05, Color("b8c0c4"), 0, 0.02, 8).ball(v(0.24, 1.06, -0.11), v(0.09, 0.12, 0.05), Color("c8d0d4"), 0, 0.03)
 	return true

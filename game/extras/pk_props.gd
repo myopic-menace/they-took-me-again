@@ -24,7 +24,7 @@ static func v(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 
 
 static func flower(m: Kit.Mesher, at: Vector3, c: Color, tall := 0.26) -> void:
-	m.bar(at, at + v(0, tall, 0), 0.012, LEAF, 0, 0, 3).ball(at + v(0, tall, 0), v(0.058, 0.048, 0.058), c, 0, 0.05, 3, 5)
+	m.bar(at, at + v(0, tall, 0), 0.012, LEAF, 0, 0, 3).ball(at + v(0, tall, 0), v(0.062, 0.052, 0.062), c, 0, 0.05, 2, 5)
 
 
 static func ring(m: Kit.Mesher, at: Vector3, r: float, thick: float, c: Color, n := 16, pat := 0) -> void:
@@ -74,26 +74,26 @@ static func crop(m: Kit.Mesher, which: String, grown: int, at: Vector3, s := 1.0
 	var big := grown >= 3
 	match which:
 		"turnip":
-			for i in 5: m.bar(at + v(0, 0.05, 0) * s, at + v(cos(i * 1.26) * 0.11, 0.3 if big else 0.2, sin(i * 1.26) * 0.11) * s, 0.022 * s, LEAF.lightened(0.1), 0, 0, 5, 0.035 * s)
-			if big: m.ball(at + v(0, 0.05, 0) * s, v(0.12, 0.11, 0.12) * s, Color("e8dcec")).ball(at + v(0, 0.09, 0) * s, v(0.105, 0.075, 0.105) * s, Color("a85a9a"))
+			for i in 5: m.bar(at + v(0, 0.05, 0) * s, at + v(cos(i * 1.26) * 0.11, 0.3 if big else 0.2, sin(i * 1.26) * 0.11) * s, 0.022 * s, LEAF.lightened(0.1), 0, 0, 3, 0.035 * s)
+			if big: m.ball(at + v(0, 0.05, 0) * s, v(0.12, 0.11, 0.12) * s, Color("e8dcec"), 0, 0, 5, 8).ball(at + v(0, 0.09, 0) * s, v(0.105, 0.075, 0.105) * s, Color("a85a9a"), 0, 0, 4, 8)
 		"sunflower":
 			var tall := 1.75 if big else 0.8
 			m.bar(at, at + v(0.02, tall, 0) * s, 0.025 * s, LEAF, 0, 0, 5)
-			for i in 3: m.ball(at + v((i % 2) * 0.2 - 0.1, tall * (0.25 + i * 0.2), 0) * s, v(0.1, 0.02, 0.06) * s, LEAF, 0, 0, 4, 6)
+			for i in 3: m.ball(at + v((i % 2) * 0.2 - 0.1, tall * (0.25 + i * 0.2), 0) * s, v(0.1, 0.02, 0.06) * s, LEAF, 0, 0, 3, 5)
 			if big:
-				for i in 12: m.ball(at + v(0.02 + cos(i * TAU / 12) * 0.17, tall + sin(i * TAU / 12) * 0.17, 0.05) * s, v(0.06, 0.06, 0.02) * s, GOLD, 0, 0.05, 4, 6)
-				m.ball(at + v(0.02, tall, 0.06) * s, v(0.12, 0.12, 0.04) * s, Color("5a3a22"), 12)
+				for i in 12: m.ball(at + v(0.02 + cos(i * TAU / 12) * 0.17, tall + sin(i * TAU / 12) * 0.17, 0.05) * s, v(0.06, 0.06, 0.02) * s, GOLD, 0, 0.05, 2, 4)
+				m.ball(at + v(0.02, tall, 0.06) * s, v(0.12, 0.12, 0.04) * s, Color("5a3a22"), 12, 0, 3, 8)
 			else: m.ball(at + v(0.02, tall, 0) * s, v(0.06, 0.08, 0.06) * s, LEAF.lightened(0.1), 0, 0, 5, 7)
 		"pumpkin":
-			for i in 4: m.ball(at + v(cos(i * 1.7) * 0.24, 0.1, sin(i * 1.7) * 0.18) * s, v(0.12, 0.025, 0.1) * s, LEAF, 0, 0, 4, 6)
+			for i in 4: m.ball(at + v(cos(i * 1.7) * 0.24, 0.1, sin(i * 1.7) * 0.18) * s, v(0.12, 0.025, 0.1) * s, LEAF, 0, 0, 3, 5)
 			var r := 0.24 if big else 0.08
-			for i in 6: m.ball(at + v(cos(i * TAU / 6) * r * 0.42, r * 0.8, sin(i * TAU / 6) * r * 0.42) * s, v(r * 0.62, r * 0.82, r * 0.62) * s, Color("e08a34"), 0, 0, 6, 8)
+			for i in 6: m.ball(at + v(cos(i * TAU / 6) * r * 0.42, r * 0.8, sin(i * TAU / 6) * r * 0.42) * s, v(r * 0.62, r * 0.82, r * 0.62) * s, Color("e08a34"), 0, 0, 5, 7)
 			m.bar(at + v(0, r * 1.5, 0) * s, at + v(0.04, r * 1.5 + 0.09, 0) * s, 0.025 * s, LEAF)
 		"beans":
 			var tall := 1.3 if big else 0.6
-			for i in 3: m.bar(at + v(cos(i * 2.1) * 0.17, 0, sin(i * 2.1) * 0.17) * s, at + v(0, 1.4, 0) * s, 0.012 * s, PINE, 0, 0, 4)
-			for i in int(tall * 9): m.ball(at + v(cos(i * 2.0) * 0.16 * (1.0 - i * 0.07), 0.1 + i * 0.12, sin(i * 2.0) * 0.16 * (1.0 - i * 0.07)) * s, v(0.075, 0.05, 0.06) * s, LEAF.lightened(0.1 * (i % 2)), 0, 0, 4, 6)
-			if big: for i in 6: m.bar(at + v(cos(i * 1.4) * 0.15, 0.5 + i * 0.1, sin(i * 1.4) * 0.15) * s, at + v(cos(i * 1.4) * 0.17, 0.32 + i * 0.1, sin(i * 1.4) * 0.17) * s, 0.018 * s, Color("8ab84a"), 0, 0, 5)
+			for i in 3: m.bar(at + v(cos(i * 2.1) * 0.17, 0, sin(i * 2.1) * 0.17) * s, at + v(0, 1.4, 0) * s, 0.012 * s, PINE, 0, 0, 3)
+			for i in int(tall * 9): m.ball(at + v(cos(i * 2.0) * 0.16 * (1.0 - i * 0.07), 0.1 + i * 0.12, sin(i * 2.0) * 0.16 * (1.0 - i * 0.07)) * s, v(0.075, 0.05, 0.06) * s, LEAF.lightened(0.1 * (i % 2)), 0, 0, 3, 5)
+			if big: for i in 6: m.bar(at + v(cos(i * 1.4) * 0.15, 0.5 + i * 0.1, sin(i * 1.4) * 0.15) * s, at + v(cos(i * 1.4) * 0.17, 0.32 + i * 0.1, sin(i * 1.4) * 0.17) * s, 0.018 * s, Color("8ab84a"), 0, 0, 3)
 
 
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
@@ -130,7 +130,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			var w: float = o.get("w", 2.0)
 			m.size = v(0, 0, 0)
 			m.soft(v(0, 0.02, 0), v(w, 0.14, 0.7), 0.06, DIRT, 12)
-			for i in int(w * 9): flower(m, v(-w / 2 + 0.12 + i * (w - 0.24) / int(w * 9), 0.06, sin(i * 5.3) * 0.24), Color(BLOOMS[(i + int(o.get("n", 0))) % 5]), 0.18 + (i * 3 % 4) * 0.04)
+			for i in int(w * 7): flower(m, v(-w / 2 + 0.12 + i * (w - 0.24) / int(w * 7), 0.06, sin(i * 5.3) * 0.24), Color(BLOOMS[(i + int(o.get("n", 0))) % 5]), 0.18 + (i * 3 % 4) * 0.04)
 		"pk_board": # a map of it, or the rules
 			m.size = v(1.5, 1.6, 0.22)
 			for x: float in [-0.62, 0.62]: m.box(v(x, 0.8, 0), v(0.1, 1.6, 0.1), WOOD, 1)
@@ -167,7 +167,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"pk_chess":
 			m.size = v(1.0, 0.8, 1.0)
 			m.cyl(v(0, 0, 0), 0.25, 0.16, 0.7, STONE, 13).box(v(0, 0.74, 0), v(0.95, 0.08, 0.95), STONE.lightened(0.1), 13)
-			for i in 64: m.box(v(-0.35 + (i % 8) * 0.1, 0.785, -0.35 + i / 8 * 0.1), v(0.1, 0.012, 0.1), WHITE if (i + i / 8) % 2 == 0 else Color("6a4a3a"))
+			m.box(v(0, 0.782, 0), v(0.8, 0.012, 0.8), WHITE)
+			for i in 64: if (i + i / 8) % 2: m.quad(v(-0.4 + (i % 8) * 0.1, 0.79, -0.3 + i / 8 * 0.1), v(-0.3 + (i % 8) * 0.1, 0.79, -0.3 + i / 8 * 0.1), v(-0.3 + (i % 8) * 0.1, 0.79, -0.4 + i / 8 * 0.1), v(-0.4 + (i % 8) * 0.1, 0.79, -0.4 + i / 8 * 0.1), Color("6a4a3a"))
 			for q: Array in [[0, 0, 0, 0.14], [3, 1, 0, 0.1], [5, 1, 0, 0.1], [6, 2, 0, 0.12], [1, 5, 1, 0.1], [4, 5, 1, 0.1], [4, 7, 1, 0.16], [7, 6, 1, 0.12]]: m.cyl(v(-0.35 + q[0] * 0.1, 0.79, -0.35 + q[1] * 0.1), 0.035, 0.018, q[3], Color("3a2a26") if q[2] == 0 else WHITE, 0, 0, 7).ball(v(-0.35 + q[0] * 0.1, 0.79 + q[3], -0.35 + q[1] * 0.1), v(0.024, 0.024, 0.024), Color("3a2a26") if q[2] == 0 else WHITE, 0, 0, 4, 6)
 		"pk_stool":
 			m.size = v(0.42, 0.5, 0.42)
@@ -281,7 +282,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var k := i / float(n)
 				var at := to * k + side * sin(k * 9.0 + to.x) * 0.22 * (1.0 - k) + v(0, maxf(0.015, 1.7 - i * 0.75), 0)
 				m.bar(last, at, 0.009, WHITE, 0, 0.1, 3)
-				if o.get("socks", false) and i % 3 == 0 and at.y < 0.1: m.soft(at + v(0, 0.02, 0.06), v(0.07, 0.03, 0.2), 0.015, Color(["c8503e", "4a86b0", "e8b84a", "6a9a5a"][i / 3 % 4]), 15).soft(at + v(0.05, 0.02, 0.15), v(0.13, 0.03, 0.07), 0.015, Color(["c8503e", "4a86b0", "e8b84a", "6a9a5a"][i / 3 % 4]), 15)
+				if o.get("socks", false) and i % 3 == 0 and at.y < 0.1: m.box(at + v(0, 0.02, 0.06), v(0.07, 0.04, 0.2), Color(["c8503e", "4a86b0", "e8b84a", "6a9a5a"][i / 3 % 4]), 15).box(at + v(0.05, 0.02, 0.15), v(0.13, 0.036, 0.07), Color(["c8503e", "4a86b0", "e8b84a", "6a9a5a"][i / 3 % 4]), 15)
 				last = at
 		"pk_kite": # drawn when he was seven
 			m.size = v(0, 0, 0)
@@ -311,9 +312,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var x := -0.28 + i * 0.13
 				var y := 1.42 - (i * 2 % 3) * 0.12
 				m.bar(v(x, 1.98, 0), v(x, y, 0), 0.006, Color("d8ccb0"), 0, 0, 3).bar(v(x, y, 0), v(x, y - 0.2, 0), 0.013, Color("c8d0d8"), 0, 0.05, 4).ball(v(x, y - 0.25, 0), v(0.045, 0.065, 0.02), Color("d8e0e8"), 0, 0.08, 5, 8)
+		"pk_bush": # a plain one, for hedges
+			for q: Array in [[-0.28, 0.3, 0.4], [0.3, 0.28, 0.38], [0.02, 0.44, 0.42]]: m.ball(v(q[0], q[1], 0.05), v(q[2], q[2] * 0.85, q[2]), LEAF.darkened(q[1] * 0.25), 6, 0, 4, 7)
 		"pk_lamp":
 			m.size = v(0.3, 3.0, 0.3)
-			m.cyl(v(0, 0, 0), 0.16, 0.08, 0.35, IRON, 0, 0, 8).cyl(v(0, 0.3, 0), 0.055, 0.045, 2.4, IRON, 0, 0, 8).cyl(v(0, 2.7, 0), 0.09, 0.15, 0.06, IRON, 0, 0, 8).ball(v(0, 2.95, 0), v(0.19, 0.2, 0.19), Color("ffe6b0"), 0, 1.15, 6, 10).cyl(v(0, 3.12, 0), 0.12, 0.0, 0.12, IRON, 0, 0, 8)
+			m.cyl(v(0, 0, 0), 0.16, 0.08, 0.35, IRON, 0, 0, 6).cyl(v(0, 0.3, 0), 0.055, 0.045, 2.4, IRON, 0, 0, 6).cyl(v(0, 2.7, 0), 0.09, 0.15, 0.06, IRON, 0, 0, 6).ball(v(0, 2.95, 0), v(0.19, 0.2, 0.19), Color("ffe6b0"), 0, 1.15, 4, 8).cyl(v(0, 3.12, 0), 0.12, 0.0, 0.12, IRON, 0, 0, 6)
 		"pk_sundial":
 			m.size = v(0.9, 1.0, 0.9)
 			m.cyl(v(0, 0, 0), 0.4, 0.34, 0.14, STONE, 13).cyl(v(0, 0.14, 0), 0.2, 0.15, 0.66, STONE, 13).cyl(v(0, 0.8, 0), 0.42, 0.42, 0.08, STONE.lightened(0.1), 13, 0, 18)
@@ -321,8 +324,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.quad(v(0, 0.88, 0.2), v(0, 0.88, -0.2), v(0, 1.16, -0.2), v(0, 1.16, -0.19), GOLD).quad(v(0.012, 0.88, -0.2), v(0.012, 0.88, 0.2), v(0.012, 1.16, -0.19), v(0.012, 1.16, -0.2), GOLD)
 		"pk_roses":
 			m.size = v(1.8, 0.8, 0.8)
-			for i in 4: m.ball(v(-0.6 + i * 0.4, 0.34, sin(i * 2.0) * 0.12), v(0.34, 0.34, 0.32), LEAF.darkened(0.08 * (i % 2)), 6, 0, 5, 8)
-			for i in 13: m.ball(v(-0.75 + (i * 5 % 13) * 0.125, 0.42 + (i % 4) * 0.07, 0.12 + sin(i * 2.2) * 0.2), v(0.085, 0.08, 0.085), Color(["d8485a", "f0c8d0", "f0d070", "f4eee4"][int(o.get("n", 0))]), 0, 0.05, 3, 6)
+			for i in 4: m.ball(v(-0.6 + i * 0.4, 0.34, sin(i * 2.0) * 0.12), v(0.34, 0.34, 0.32), LEAF.darkened(0.08 * (i % 2)), 6, 0, 4, 7)
+			for i in 11: m.ball(v(-0.75 + (i * 5 % 13) * 0.125, 0.42 + (i % 4) * 0.07, 0.12 + sin(i * 2.2) * 0.2), v(0.085, 0.08, 0.085), Color(["d8485a", "f0c8d0", "f0d070", "f4eee4"][int(o.get("n", 0))]), 0, 0.05, 2, 5)
 		"pk_bin":
 			m.size = v(0.6, 0.95, 0.6)
 			for i in 12: m.box(v(cos(i * TAU / 12) * 0.25, 0.45, sin(i * TAU / 12) * 0.25), v(0.09, 0.82, 0.09), Color("4a6a4a"), 1)
@@ -437,7 +440,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(2.0, 1.0, 0.16)
 			m.box(v(0, 0.12, 0), v(2.0, 0.24, 0.2), STONE.darkened(0.1), 2)
 			for y: float in [0.36, 0.86]: m.bar(v(-1.0, y, 0), v(1.0, y, 0), 0.022, IRON, 0, 0, 4)
-			for i in 8: m.bar(v(-0.88 + i * 0.25, 0.2, 0), v(-0.88 + i * 0.25, 1.0, 0), 0.02, IRON, 0, 0, 3)
+			for i in 6: m.bar(v(-0.84 + i * 0.335, 0.2, 0), v(-0.84 + i * 0.335, 1.0, 0), 0.022, IRON, 0, 0, 3)
 		"pk_lantern":
 			m.size = v(0.4, 1.7, 0.4)
 			m.bar(v(0, 0, 0), v(0, 1.4, 0), 0.04, IRON).box(v(0, 1.55, 0), v(0.22, 0.28, 0.22), Color("ffd890"), 0, 1.1).cyl(v(0, 1.69, 0), 0.2, 0.0, 0.16, IRON, 0, 0, 4)
@@ -460,9 +463,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for i in 4:
 						var x := -0.72 + i * 0.48
 						m.bar(v(x, 0.3, 0), v(x, 1.25, 0), 0.015, PINE, 0, 0, 4)
-						for j in 5: m.ball(v(x + sin(j * 2.0) * 0.09, 0.5 + j * 0.16, cos(j * 2.4) * 0.09), v(0.13, 0.08, 0.12), LEAF.lightened(0.06 * (j % 2)), 0, 0, 3, 6)
-						for j in 4: m.ball(v(x + sin(j * 2.6) * 0.13, 0.5 + j * 0.18, 0.13), v(0.052, 0.052, 0.052), RED, 0, 0.05, 3, 5)
-				"cabbage": for i in 8: m.ball(v(-0.78 + (i % 4) * 0.52, 0.4, -0.25 + i / 4 * 0.5), v(0.17, 0.13, 0.17), Color("8ab86a").lightened(0.08 * (i % 2)), 0, 0, 5, 8).ball(v(-0.78 + (i % 4) * 0.52, 0.34, -0.25 + i / 4 * 0.5), v(0.23, 0.06, 0.23), LEAF, 0, 0, 4, 8)
+						for j in 5: m.ball(v(x + sin(j * 2.0) * 0.09, 0.5 + j * 0.16, cos(j * 2.4) * 0.09), v(0.13, 0.08, 0.12), LEAF.lightened(0.06 * (j % 2)), 0, 0, 3, 5)
+						for j in 4: m.ball(v(x + sin(j * 2.6) * 0.13, 0.5 + j * 0.18, 0.13), v(0.052, 0.052, 0.052), RED, 0, 0.05, 2, 5)
+				"cabbage": for i in 8: m.ball(v(-0.78 + (i % 4) * 0.52, 0.4, -0.25 + i / 4 * 0.5), v(0.17, 0.13, 0.17), Color("8ab86a").lightened(0.08 * (i % 2)), 0, 0, 4, 7).ball(v(-0.78 + (i % 4) * 0.52, 0.34, -0.25 + i / 4 * 0.5), v(0.23, 0.06, 0.23), LEAF, 0, 0, 4, 8)
 				"flowers": for i in 22: flower(m, v(-0.95 + (i % 11) * 0.19, 0.32, -0.28 + i / 11 * 0.5 + sin(i * 3.0) * 0.07), Color(BLOOMS[i % 5]), 0.24 + (i % 3) * 0.08)
 				"zucchini": m.soft(v(0, 0.62, 0.02), v(1.9, 0.62, 0.7), 0.3, Color("5a8a3a"), 8).bar(v(-0.92, 0.66, 0), v(-1.05, 0.85, 0), 0.05, LEAF)
 				_: for i in (2 if k == "pumpkin" else 3 if k == "beans" else 5): crop(m, k, far, v((i - ((2 if k == "pumpkin" else 3 if k == "beans" else 5) - 1) / 2.0) * (0.9 if k == "pumpkin" else 0.62 if k == "beans" else 0.4), 0.32, 0.05 * (1 if i % 2 else -1)))

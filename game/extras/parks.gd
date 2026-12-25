@@ -24,6 +24,7 @@ const DUCKS := Rect2(17.5, 21.5, 13, 8) # the small park's
 const YARD := Rect2(2, 2.4, 20.6, 13) # the dogs'
 const OAK := Vector2(10.6, 30.4)
 const TWINE := [[3.4, 38.8], [17.6, 39.6], [20.8, 43.0]] # where each string gets to
+const ROW := [[12.3, 27.9, 0], [15.4, 27.9, 1], [29.8, 27.9, 2], [32.7, 27.9, 0], [29.6, 33.8, 0], [33.1, 33.8, 2]]
 const IVY := [[4.1, 13.7], [34.8, 20.5], [4.5, 25.1], [34.2, 30.2], [25.5, 35.1]]
 const SWINGS := Vector2(9.0, 7.6)
 const SLIDE := Vector2(17.0, 9.8)
@@ -303,7 +304,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 		var to := Vector2(TWINE[i][0], TWINE[i][1])
 		_lay(p, "pk_twine", c.x + OAK.x, c.y + OAK.y, 0, {"x": to.x - OAK.x, "z": to.y - OAK.y, "socks": i == 2})
 		p.put("pk_post", c.x + to.x, c.y + to.y, 0, {"n": i}, u("pk_end%d" % i, ["A yo-yo", "A dog's stake", "A soup can"][i], "", {"free": true, "reach": 1.1}))
-	for q: Array in [[19.4, 43.8], [18.2, 43.2], [20.0, 44.6]]: _lay(p, "bush", c.x + q[0], c.y + q[1])
+	for q: Array in [[19.4, 43.8], [18.2, 43.2], [20.0, 44.6]]: _lay(p, "pk_bush", c.x + q[0], c.y + q[1])
 	for q: Array in [[18.0, 22.6], [29.6, 23.2], [30.0, 28.2]]: _lay(p, "pk_reeds", c.x + q[0], c.y + q[1])
 	_lay(p, "pk_lily", c.x + 28.0, c.y + 27.6)
 	p.put("pk_board", c.x + 32.8, c.y + 28.8, 0, {"t": "DUCKS\nSIX\n(PLEASE COUNT)", "c": "4a6a8a"}, u("pk_ducksign", "The duck sign", ["\"DUCKS: SIX. PLEASE COUNT.\" One. Two. Three. Four. Five. ...Five of those have got a GRAIN.", "One of them's real. He's telling the others a story. They're a very good AUDIENCE."]))
@@ -313,7 +314,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_lay(p, "pk_bin", c.x + 25.2, c.y + 18.0)
 	for q: Array in [[27.0, 43.0], [36.8, 27.4], [8.0, 19.4]]: _lay(p, "pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
 	_trees(p, c, [[2.4, 3.0], [15.0, 2.4], [41.6, 2.6, "pine"], [43.8, 14.4], [42.4, 20.0], [42.0, 30.6], [38.6, 36.0], [43.2, 40.4], [34.2, 42.0, "pine"], [3.0, 14.6], [1.8, 28.4], [2.6, 43.0], [9.6, 43.4, "pine"], [30.4, 40.4]])
-	for i in 8: _lay(p, "bush", c.x - 0.6, c.y + 4.0 + i * 4.8 + (3.4 if i > 3 else 0.0), 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})
+	for i in 8: _lay(p, "bush" if i % 2 else "pk_bush", c.x - 0.6, c.y + 4.0 + i * 4.8 + (3.4 if i > 3 else 0.0), 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][i % 3]} if i % 2 else {})
 
 
 # ---------------------------------------------------------------- the graveyard
@@ -330,7 +331,7 @@ static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	for i in 19:
 		_lay(p, "pk_iron", c.x + 0.3, c.y + 1.6 + i * 2.0, 90)
 		_lay(p, "pk_iron", c.x + 38.7, c.y + 1.6 + i * 2.0, 90)
-	for i in 13: _lay(p, "bush", c.x + 1.6 + i * 2.95, c.y + 39.2)
+	for i in 13: _lay(p, "pk_bush", c.x + 1.6 + i * 2.95, c.y + 39.2)
 	_gate(p, c, 19.5, 0.9, "REST EASY", 4.4, "3a4448", 0.4)
 	p.put("pk_angel", c.x + 19.5, c.y + 15, 0, {}, u("pk_angel", "The angel", ["She's holding a cup of TEA. She looks like she's got nowhere to be. It's the best angel I've ever seen.", "\"SIT DOWN, HON.\" That's all it says. That's the whole CARVING."]))
 	p.put("pk_tomb", c.x + 32, c.y + 9.5, 0, {}, u("pk_tomb", "The Pudding family", ["\"PUDDING.\" There's a doorbell. There's a MAT. It's locked from the INSIDE.", "I rang it. I heard it ring. Then I heard somebody NOT get up.", "It's all of the Puddings. Ezekiel's on top. He insisted. He'd gone over the falls. He wanted some HEIGHT."]))
@@ -338,7 +339,9 @@ static func _rest(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	for i in spots.size():
 		var q: Array = ParkWords.STONES[i]
 		p.put("pk_grave", c.x + spots[i][0], c.y + spots[i][1], 0, {"k": q[0], "t": q[1], "n": i, "nice": i in [0, 9]}, u("pk_g%d" % i, "A headstone", q[2], {"s": 1.25}))
-	for q: Array in [[4.3, 8.7, 1], [6.1, 5.3, 0], [9.9, 5.3, 2], [31.1, 4.8, 0], [35.2, 5.3, 1], [29.8, 27.9, 2], [32.7, 27.9, 0], [15.4, 27.9, 1], [12.3, 27.9, 0], [15.1, 33.2, 3], [11.5, 33.2, 1], [29.6, 33.8, 0], [33.1, 33.8, 2], [23.1, 30.4, 1], [35.7, 25.5, 0]]: _lay(p, "pk_grave", c.x + q[0], c.y + q[1], sin(q[0] * 9.0) * 4.0, {"k": q[2], "n": int(q[0]) % 4}, 1.25)
+	for q: Array in [[4.3, 8.7, 1], [6.1, 5.3, 0], [9.9, 5.3, 2], [31.1, 4.8, 0], [35.2, 5.3, 1], [15.1, 33.2, 3], [11.5, 33.2, 1], [23.1, 30.4, 1], [35.7, 25.5, 0]]: _lay(p, "pk_grave", c.x + q[0], c.y + q[1], sin(q[0] * 9.0) * 4.0, {"k": q[2], "n": int(q[0]) % 4}, 1.25)
+	for i in ROW.size(): # nobody's written on these yet: they're for whoever needs a stone
+		p.put("pk_grave", c.x + ROW[i][0], c.y + ROW[i][1], 0, {"k": ROW[i][2], "n": i % 4}, u("pk_row%d" % i, "A headstone", ["It's been rained on for a very long time. I can't read it. I said good evening ANYWAY.", "It's worn smooth. Somebody still cuts the grass around it. That's the important part."][i % 2], {"s": 1.25}))
 	_bench(p, c, 8.9, 29.6, 0, "pk_sit_rest")
 	_bench(p, c, 23.4, 22.8, 0)
 	for q: Array in [[17.3, 5.7], [21.9, 20.5], [17.1, 30.8], [28.3, 11.4]]: _lamp(p, c, q[0], q[1], "pk_lantern", 1.6)
@@ -999,14 +1002,15 @@ static func verb(id: String) -> String:
 static func _state() -> int: return 0 if box().get("seed", "") == "" else 1 if not box().has("wet") else 3 if grown() >= 3 else 2
 
 
+static func hello(s: Story, who: String) -> bool:
+	if not ParkWords.TALKS.has(who): return false
+	await _chat(s.g, who)
+	return true
+
+
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if not g.place.has_meta("parks"): return false
-	if id.begins_with("@"):
-		var who := id.substr(1)
-		if not ParkWords.TALKS.has(who): return false
-		await _chat(g, who)
-		return true
 	if not id.begins_with("pk_") and id not in ["tp_tube", "tp_plaque", "tp_watch", "tp_party", "tp_cups", "tp_sugar", "tp_rack", "tp_stir"]: return false
 	var n := num("n_" + id)
 	put("n_" + id, n + 1)
