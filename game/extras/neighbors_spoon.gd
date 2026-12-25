@@ -101,7 +101,7 @@ class Rounds extends Mini:
 				typed = 0.0
 				phase = "come"
 				clock = 1.2
-				Sound.play("knock", -4.0)
+				Sound.play("thump", -4.0)
 
 	func _draw() -> void:
 		frame("THE SPOON MAN", "Hold %s to go deeper. Let go, and you sound like you." % Controls.key("use"))
