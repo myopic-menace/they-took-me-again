@@ -53,21 +53,21 @@ const HEARD := {
 const TALKS := {
 	"Dudley": [
 		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong IS."], ["Dudley", "Not up here."]],
-		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the FALL?"], ["Dudley", "Nobody came by."]],
-		[["Norb", "So if I stand HERE, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What HAPPENS?"], ["Dudley", "You're still standing there. You're very happy about it."]],
+		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the fall?"], ["Dudley", "Nobody came by."]],
+		[["Norb", "So if I stand HERE, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
 		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you LAST have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
 		[["Dudley", "I wind it every morning. It takes till lunch."], ["Norb", "Whose lunch?"], ["Dudley", "...That's a very good question."]],
 		[["Dudley", "Look at that. It's later than you think."]]],
 	"Dudley, after": [
 		[["Dudley", "It's the same time as everybody else's. I keep checking. It keeps BEING it."]],
-		[["Dudley", "I got up this morning, and I had a whole hour. I didn't know what to do with it."], ["Norb", "What DID you do?"], ["Dudley", "I came out here and looked at the clock."]],
+		[["Dudley", "I got up this morning, and I had a whole hour. I didn't know what to do with it."], ["Norb", "What did you do?"], ["Dudley", "I came out here and looked at the clock."]],
 		[["Norb", "How do people like it?"], ["Dudley", "They were all early for church. They've never SEEN the start."]]],
 	"Prue": [
-		[["Prue", "Can't stop. I'm early."], ["Norb", "What FOR?"], ["Prue", "Thursday."]],
-		[["Norb", "Why are you walking so FAST?"], ["Prue", "If I slow down, I'm only on time."]],
+		[["Prue", "Can't stop. I'm early."], ["Norb", "What for?"], ["Prue", "Thursday."]],
+		[["Norb", "Why are you walking so fast?"], ["Prue", "If I slow down, I'm only on time."]],
 		[["Prue", "I was born three weeks early. I've been trying to keep it up."]],
 		[["Prue", "I saw you coming, so I've already said goodbye."], ["Norb", "I didn't hear it."], ["Prue", "You were late."]],
-		[["Norb", "Have you ever been late for ANYTHING?"], ["Prue", "Once. I got there, and they were all so pleased to see me."], ["Norb", "..."], ["Prue", "...I don't know why I never did it again."]],
+		[["Norb", "Have you ever been late for anything?"], ["Prue", "Once. I got there, and they were all so pleased to see me."], ["Norb", "..."], ["Prue", "...I don't know why I never did it again."]],
 		[["Prue", "Merry Christmas! ...I like to get it out of the way."]]],
 	"Prue, after": [
 		[["Prue", "I'm still early. But now it's on purpose."]],
@@ -355,7 +355,7 @@ static func _stand(g: Game, n: int) -> void:
 
 
 static func _fame(g: Game) -> void:
-	await g.talk([["Eunice", "I had fifteen minutes of fame, you know. In 1966."], ["Norb", "Have you still GOT them?"], ["Eunice", "...They're in my purse."], ["Eunice", "They're heavier than you'd think. You have to keep your chin up the whole time."], ["Norb", "I could take them off your hands."], ["Eunice", "...Would you? I'd love to go to the store in my slippers."]])
+	await g.talk([["Eunice", "I had fifteen minutes of fame, you know. In 1966."], ["Norb", "Have you still got them?"], ["Eunice", "...They're in my purse."], ["Eunice", "They're heavier than you'd think. You have to keep your chin up the whole time."], ["Norb", "I could take them off your hands."], ["Eunice", "...Would you? I'd love to go to the store in my slippers."]])
 	_quarter(g, "fame")
 
 

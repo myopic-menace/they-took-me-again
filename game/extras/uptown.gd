@@ -73,31 +73,31 @@ const TALK := {
 	BOSS: [
 		[[BOSS, "Hi there! Are you finding everything?"], ["Norb", "Not YET. I've been at it since 1994."], [BOSS, "...Have you tried aisle six?"]],
 		[[BOSS, "I've been on my feet since Tuesday."], ["Norb", "It IS Tuesday."], [BOSS, "Then I'm doing better than I thought."]],
-		[["Norb", "Who's in CHARGE here?"], [BOSS, "I am."], ["Norb", "Who's in charge of YOU?"], [BOSS, "Cleveland."], ["Norb", "The whole CITY?"], [BOSS, "It feels like it."]],
+		[["Norb", "Who's in charge here?"], [BOSS, "I am."], ["Norb", "Who's in charge of YOU?"], [BOSS, "Cleveland."], ["Norb", "The whole city?"], [BOSS, "It feels like it."]],
 		[[BOSS, "We've got a machine that tells us what people are going to buy."], ["Norb", "What am I going to buy?"], [BOSS, "It says \"no\"."], ["Norb", "...It's GOOD."]]],
 	"Tyler": [
 		[["Norb", "Do you work here?"], ["Tyler", "I've got the shirt."], ["Norb", "That's not an ANSWER."], ["Tyler", "Yeah, that's what Rhonda said."]],
 		[["Tyler", "I'm stacking the beans so you can't see me behind the beans."], ["Norb", "I can see you."], ["Tyler", "I need more beans."]],
-		[["Tyler", "Somebody asked me for a left handed spatula. So I went out back, and I stood there for five minutes, and I came in and said no."], ["Norb", "Did you LOOK?"], ["Tyler", "I looked at the sky. It was nice."]],
+		[["Tyler", "Somebody asked me for a left handed spatula. So I went out back, and I stood there for five minutes, and I came in and said no."], ["Norb", "Did you look?"], ["Tyler", "I looked at the sky. It was nice."]],
 		[["Tyler", "Are you the guy from the internet?"], ["Norb", "...I'm A guy from the internet."], ["Tyler", "My mom says you were right about the birds."], ["Norb", "Tell your mother there's a MEETING."]]],
 	"Lyle": [
 		[["Lyle", "Sit down."], ["Norb", "No."], ["Lyle", "I'd only tidy it up. Around the neck."], ["Norb", "It's INSULATION."], ["Lyle", "I dream about it, you know. In the dream I've got a RAKE."]],
 		[["Lyle", "Thirty one years I've cut this town. I've done everybody but you."], ["Norb", "And THAT'S why I'm the only one who knows anything."], ["Lyle", "..."], ["Lyle", "I can't rule it out."]],
-		[["Lyle", "The Sheriff has a trim. Gus has a trim. Your mother has a set, every Friday, and she talks about you the whole time."], ["Norb", "What does she SAY?"], ["Lyle", "That's between a woman and her barber."], ["Norb", "...Is it BAD?"], ["Lyle", "Takes me two hours to do forty minutes of hair. What do you think?"]],
+		[["Lyle", "The Sheriff has a trim. Gus has a trim. Your mother has a set, every Friday, and she talks about you the whole time."], ["Norb", "What does she say?"], ["Lyle", "That's between a woman and her barber."], ["Norb", "...Is it BAD?"], ["Lyle", "Takes me two hours to do forty minutes of hair. What do you think?"]],
 		[["Norb", "How much to NOT cut it?"], ["Lyle", "Four dollars."], ["Norb", "That's the same as cutting it."], ["Lyle", "It's a lot harder."]]],
 	"Marlene": [
 		[["Marlene", "Good {part}, and welcome to First Pudding Savings. Name?"], ["Norb", "I can't tell you that."], ["Marlene", "One dollar and twelve cents, Mr. Plunkett."], ["Norb", "...How did you KNOW?"], ["Marlene", "There's only the one account."]],
 		[["Norb", "Where do you keep the MONEY?"], ["Marlene", "What money?"], ["Norb", "MY money!"], ["Marlene", "It's in my purse, dear. I know which one's yours. It's got a sticker on it."]],
-		[["Marlene", "You've earned some interest."], ["Norb", "HOW much?"], ["Marlene", "I don't mean the money. I've been wondering how you are."]],
+		[["Marlene", "You've earned some interest."], ["Norb", "How much?"], ["Marlene", "I don't mean the money. I've been wondering how you are."]],
 		[["Marlene", "We were robbed once. 1967. He got as far as the vault."], ["Norb", "And then?"], ["Marlene", "He walked into the wall. I put ice on it. He opened an account."], ["Norb", "I thought there was only ONE account."], ["Marlene", "He closed it. He got the ice."]]],
 	"Monty": [
 		[["Monty", "One for the film, sir?"], ["Norb", "Which film?"], ["Monty", "The film, sir."], ["Norb", "How long's it been on?"], ["Monty", "Since it came out, sir. 1961. It'd be rude to stop it now."]],
 		[["Monty", "I know every word."], ["Norb", "Go on, then."], ["Monty", "\"Aaaaaaaah.\""], ["Norb", "...That's REALLY good."], ["Monty", "That's page one, sir."]],
-		[["Norb", "What happens at the END?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "Does it get to SEE the film?"]],
+		[["Norb", "What happens at the end?"], ["Monty", "They find it was only lonely, sir. It wanted to watch the film."], ["Norb", "..."], ["Norb", "Does it get to see the film?"]],
 		[["Monty", "I must ask you not to sit in Row F."], ["Norb", "There ISN'T a Row F."], ["Monty", "Thank you, sir. You'd be amazed how many try."]]],
 	"Noreen": [
 		[["Noreen", "Is that robe a WASH robe, or a robe you've WASHED?"], ["Norb", "It's a robe with a HISTORY."], ["Noreen", "I can see that, hon. That's a 1988 collar. They don't make them that KIND any more."]],
-		[["Noreen", "I've been in here nineteen years, and I've never found two that match."], ["Norb", "Two WHAT?"], ["Noreen", "Socks. People. Take your pick."]],
+		[["Noreen", "I've been in here nineteen years, and I've never found two that match."], ["Norb", "Two what?"], ["Noreen", "Socks. People. Take your pick."]],
 		[["Norb", "What does the \"Doctor\" stand for? In \"Spin Doctor\"?"], ["Noreen", "I got the stains out of a dentist, once. He said, \"You should have been a doctor.\" So I got a SIGN."]],
 		[["Noreen", "You can tell everything about a man from his pockets. Ticket stubs. Half a mint. You know what's in yours?"], ["Norb", "You've been in my POCKETS?"], ["Noreen", "Your mother brings them in. It's lists. It's all lists. And one drawing of your cat."]]],
 	"Gladys": [
@@ -106,7 +106,7 @@ const TALK := {
 		[["Gladys", "I've put out eleven fires. Nine were birthday cakes."], ["Norb", "And the other TWO?"], ["Gladys", "They were birthday cakes too. But BIG."]],
 		[["Gladys", "Ninety one, I am. I still go down the pole."], ["Norb", "There's no upstairs."], ["Gladys", "That's what makes it HARD, son."]]],
 	"Otis": [
-		[["Otis", "Shh. He's thinking."], ["Norb", "WHO'S thinking?"], ["Otis", "Black."], ["Norb", "There's nobody THERE."], ["Otis", "That's why it's taking him so long."]],
+		[["Otis", "Shh. He's thinking."], ["Norb", "Who's thinking?"], ["Otis", "Black."], ["Norb", "There's nobody THERE."], ["Otis", "That's why it's taking him so long."]],
 		[["Otis", "I play myself. I've lost four thousand games."], ["Norb", "So you've WON four thousand games."], ["Otis", "..."], ["Otis", "Well, now. I never once looked at it from over there."]],
 		[["Norb", "Who's better? You or you?"], ["Otis", "He's better. But I want it more."]],
 		[["Otis", "You want to sit in for Black? He's gone to get a sandwich."], ["Norb", "I'd have you in FOUR."], ["Otis", "Four moves?"], ["Norb", "Four HOURS. I move slowly. It's PSYCHOLOGICAL."], ["Otis", "...He's not going to like you."]]],
@@ -118,18 +118,18 @@ const STAND := {GREET: [62.8, 44.6, 200, "stand"], BOSS: [70.8, 43.4, 0, "stand"
 const KNOCKS := [
 	[["Norb", "*KNOCK KNOCK*"], ["Somebody At The Door", "We're full."], ["Norb", "There isn't a single CAR out here."], ["Somebody At The Door", "They didn't come by car."]],
 	[["Norb", "*KNOCK KNOCK*"], ["Somebody At The Door", "Do you snore?"], ["Norb", "No."], ["Somebody At The Door", "They ALL say that."], ["Norb", "I've got it in WRITING."], ["Somebody At The Door", "From who?"], ["Norb", "...From across the STREET."], ["Somebody At The Door", "Goodbye."]],
-	[["Norb", "Can I see a ROOM? I'm from the... Room Inspectorate."], ["Somebody At The Door", "Are you living?"], ["Norb", "Am I living WHERE?"], ["Somebody At The Door", "That's a yes. It's extra."]],
-	[["Norb", "What time's BREAKFAST?"], ["Somebody At The Door", "Midnight. There's soup. There's chili. There's a shake, but it's more of a shiver."], ["Norb", "...I've never wanted to be let in anywhere so MUCH."]],
-	[["Somebody At The Door", "You again."], ["Norb", "You KNOW me?"], ["Somebody At The Door", "We've got you down. You've got a table."], ["Norb", "When FOR?"], ["Somebody At The Door", "Oh, not for ages. AGES. You have a nice walk."]],
+	[["Norb", "Can I see a ROOM? I'm from the... Room Inspectorate."], ["Somebody At The Door", "Are you living?"], ["Norb", "Am I living where?"], ["Somebody At The Door", "That's a yes. It's extra."]],
+	[["Norb", "What time's breakfast?"], ["Somebody At The Door", "Midnight. There's soup. There's chili. There's a shake, but it's more of a shiver."], ["Norb", "...I've never wanted to be let in anywhere so MUCH."]],
+	[["Somebody At The Door", "You again."], ["Norb", "You know me?"], ["Somebody At The Door", "We've got you down. You've got a table."], ["Norb", "When FOR?"], ["Somebody At The Door", "Oh, not for ages. AGES. You have a nice walk."]],
 ]
-const PLUGS := [["Norb", "I've brought you EARPLUGS. For the snoring. Forty pairs."], ["Somebody At The Door", "...Oh. Oh, that's so thoughtful."], ["Somebody At The Door", "Hold on."], ["Norb", "What's HAPPENING?"], ["Somebody At The Door", "They've gone straight through. They're on the floor. All eighty."], ["Norb", "Through your EARS?"], ["Somebody At The Door", "Through everything, dear. But nobody's ever TRIED. We'll put you down for a room with a window."]]
+const PLUGS := [["Norb", "I've brought you EARPLUGS. For the snoring. Forty pairs."], ["Somebody At The Door", "...Oh. Oh, that's so thoughtful."], ["Somebody At The Door", "Hold on."], ["Norb", "What's happening?"], ["Somebody At The Door", "They've gone straight through. They're on the floor. All eighty."], ["Norb", "Through your ears?"], ["Somebody At The Door", "Through everything, dear. But nobody's ever TRIED. We'll put you down for a room with a window."]]
 
 ## The van. One visit each, and then they only ever drive by.
 const VAN_AT := [[24.0, 50.4, 90], [18.4, 41.8, 25], [62.2, 52.6, 96]]
 const VISITS := [
-	[[DRIVER, "It said \"NEXT EXIT\"."], [MAPS, "It said \"EXIT\". You added the \"NEXT\"."], [DRIVER, "Sir! Sir. Is this Ohio?"], ["Norb", "That's a very BIG question."], [MAPS, "I've got us on a lake."], [DRIVER, "The map's upside down."], [MAPS, "..."], [MAPS, "I've got us on a CLOUD."], ["Norb", "Which way are you GOING?"]],
+	[[DRIVER, "It said \"NEXT EXIT\"."], [MAPS, "It said \"EXIT\". You added the \"NEXT\"."], [DRIVER, "Sir! Sir. Is this Ohio?"], ["Norb", "That's a very BIG question."], [MAPS, "I've got us on a lake."], [DRIVER, "The map's upside down."], [MAPS, "..."], [MAPS, "I've got us on a CLOUD."], ["Norb", "Which way are you going?"]],
 	[[DRIVER, "Don't say it."], [MAPS, "I didn't say anything."], [DRIVER, "You were going to say \"fountain\"."], [MAPS, "I said \"left at the fountain\". I didn't say \"left, AT the fountain\"."], ["Norb", "You're IN the pudding."], [DRIVER, "We KNOW we're in the pudding."], [MAPS, "It's actually very refreshing."], ["Norb", "I'll push. On three. I don't do three. On FOUR."]],
-	[[MAPS, "We found the exit."], ["Norb", "You DID?"], [DRIVER, "It was the one before."], [MAPS, "It's ALWAYS the one before."], ["Norb", "What's that on the ROOF?"], [DRIVER, "That's a jackalope. It was here when we woke up."], [MAPS, "We've called it Exit."], ["Norb", "...So you HAVE found it."], [DRIVER, "..."], [MAPS, "He's been saving that. Look at his FACE. He's so happy."], [DRIVER, "Have this. It's off the dashboard. You've earned it."]],
+	[[MAPS, "We found the exit."], ["Norb", "You did?"], [DRIVER, "It was the one before."], [MAPS, "It's ALWAYS the one before."], ["Norb", "What's that on the ROOF?"], [DRIVER, "That's a jackalope. It was here when we woke up."], [MAPS, "We've called it Exit."], ["Norb", "...So you HAVE found it."], [DRIVER, "..."], [MAPS, "He's been saving that. Look at his FACE. He's so happy."], [DRIVER, "Have this. It's off the dashboard. You've earned it."]],
 ]
 const WAYS := ["\"Left. Then LEFT. Then keep an open mind.\"", "\"Follow the birds. They're government. They've got GPS.\"", "\"Nobody's ever left. It's never come UP.\""]
 const BYES := [[MAPS, "He said left."], [MAPS, "We're following a PIGEON now. This is what you wanted."], [MAPS, "Well, that's us, then. I'll unpack."]]
@@ -174,9 +174,9 @@ const CASES := [
 		"title": "The Missing Aisle", "lead": "Oodlemart's got ten aisles. I've COUNTED them. There are NINE. It goes seven, eight, TEN. You don't just lose an AISLE. That's forty feet of FLOOR. What did they have on it? And who's BUYING it?",
 		"stops": [
 			{"at": "up_aisle10", "place": "up_town", "hint": "Oodlemart, in Upper Pudding. The turn's just past Circuit Barn. Look at the sign that says 10.", "talk": [["Norb", "Eight. TEN. There's eight feet between them. I've paced it."], ["Norb", "There's a mark on the ceiling, where a sign used to hang. It was the same SIZE as the others."], ["Norb", "They didn't forget how to count. Somebody took nine DOWN."], ["Norb", "I've written to Cleveland. That's where the head office is. Four PAGES. They ought to know they've been ROBBED."]]},
-			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle NINE?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
-			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your turn, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up WHAT?"]]}],
-		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, in March."], ["Norb", "So where do you SIT?"], [GREET, "..."]],
+			{"at": "@Tyler", "place": "up_town", "hint": "Somebody stacks these shelves. The one with the hair, at the back.", "talk": [["Norb", "What was in aisle nine?"], ["Tyler", "There's no aisle nine."], ["Norb", "You said that very FAST."], ["Tyler", "We practiced."], ["Norb", "Who's \"WE\"?"], ["Tyler", "...Beans. I've got to do some beans."]]},
+			{"at": "up_staff", "place": "up_town", "hint": "There's a door at the back, with no sign on it. Put an EAR on it.", "talk": [["Norb", "It's locked. It's WARM. I can hear bubbling."], ["Norb", "And somebody just said, \"Your turn, Rhonda.\""], ["Norb", "...\"Twenty minutes, everybody. Feet UP.\""], ["Norb", "Feet up what?"]]}],
+		"at": "@Odell", "place": "up_town", "hint": "He's at the front door all day. He sees everybody go in. Ask Odell.", "talk": [["Norb", "Odell. There's no chair here."], [GREET, "No, son. Cleveland doesn't hold with chairs. No sitting, on the shop floor. It's in the book."], ["Norb", "You're eighty four."], [GREET, "Eighty five, in March."], ["Norb", "So where do you sit?"], [GREET, "..."]],
 		"q": ["You've rented it to SOMEBODY", "You're testing things on the BEANS", "It's where you all sit down"], "right": 2,
 		"wrong": ["Who'd want it, son? It's got no window.", "The beans are all right. It's Tyler I worry about.", ""],
 		"after": [[GREET, "Rhonda did it. Three winters back. She told Cleveland that aisle nine had flooded, and it was cheaper not to have one."], [GREET, "Tyler brought the couch in at two in the morning. In pieces. Under some beans."], ["Norb", "A whole aisle. So nine people could sit down for twenty minutes."], [GREET, "Three years. And nobody's ever told Cleveland."], ["Norb", "..."], ["Norb", "What if somebody HAD? What if they'd sent, say. Four pages?"], [null, "ring"], [GREET, "Welcome to Oodlemart! ...Yes, sir. ...He's right here, sir."], [GREET, "It's Cleveland, son. They want to know who N. Plunkett is."]],
@@ -322,7 +322,7 @@ static func use(s: Story, id: String) -> bool:
 			else: g.bark("\"CARTS SLEEP HERE. $2 EACH.\" %s" % ("There's %d of them still out there. In the DARK." % sub("strays").size() if not sub("strays").is_empty() else "They're all in. I counted them. I said good NIGHT to them."))
 		"up_inndoor": await _knock(g)
 		"up_ghost":
-			await g.talk([[["Norb", "Good evening."], ["Somebody At The Door", "Is it? I've lost track. I've lost track since 1911."], ["Norb", "I can see the DOOR through you."], ["Somebody At The Door", "It's a nice door."]], [["Norb", "Are you a GHOST?"], ["Somebody At The Door", "I'm on my BREAK."]], [["Somebody At The Door", "You're the one with the basement. We can hear you from here."], ["Norb", "The RADIO?"], ["Somebody At The Door", "The snoring, dear."]]][num("ghost") % 3])
+			await g.talk([[["Norb", "Good evening."], ["Somebody At The Door", "Is it? I've lost track. I've lost track since 1911."], ["Norb", "I can see the DOOR through you."], ["Somebody At The Door", "It's a nice door."]], [["Norb", "Are you a ghost?"], ["Somebody At The Door", "I'm on my BREAK."]], [["Somebody At The Door", "You're the one with the basement. We can hear you from here."], ["Norb", "The RADIO?"], ["Somebody At The Door", "The snoring, dear."]]][num("ghost") % 3])
 			put("ghost", num("ghost") + 1)
 		"up_machine": await _play(g)
 		"up_case": await _case(g)
@@ -501,7 +501,7 @@ static func _slope(g: Game) -> void:
 		g.face(g.norb, o)
 		await g.ui.fade(0.0, 0.3 if not g.robot else 0.01)
 	await g.talk([[GREET, "Four inches, from the door to the road. I had a rock under the first one, for a year."], ["Norb", "So put it BACK! It only needs a ROCK!"], [GREET, "Nobody came in, that year. Nobody had to tell me there was a cart in the pond."], ["Norb", "..."], ["Norb", "You pay TWO DOLLARS. For every one."],
-		[GREET, "It's cheaper than cable."], ["Norb", "And the LISTS?"], [GREET, "I say \"welcome to Oodlemart\" four hundred times a day, son. By the time I've said it, they've gone by. I had some left over."], ["Norb", "..."], ["Norb", "It was a very good pear."]])
+		[GREET, "It's cheaper than cable."], ["Norb", "And the lists?"], [GREET, "I say \"welcome to Oodlemart\" four hundred times a day, son. By the time I've said it, they've gone by. I had some left over."], ["Norb", "..."], ["Norb", "It was a very good pear."]])
 	if o:
 		await g.ui.fade(1.0, 0.3 if not g.robot else 0.01)
 		o.position = was

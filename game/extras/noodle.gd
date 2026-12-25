@@ -67,15 +67,15 @@ const HEARD := {
 const TALKS := {
 	"Herb": [
 		[["Norb", "That's a long dog."], ["Herb", "He's not all here yet."], ["Norb", "..."], ["Herb", "Give him a minute."]],
-		[["Norb", "What's he CALLED?"], ["Herb", "Lasagna."], ["Norb", "Because of the LAYERS?"], ["Herb", "Because he takes forty five minutes."]],
+		[["Norb", "What's he CALLED?"], ["Herb", "Lasagna."], ["Norb", "Because of the layers?"], ["Herb", "Because he takes forty five minutes."]],
 		[["Herb", "He wagged his tail on Thursday."], ["Norb", "What about?"], ["Herb", "Something that happened to him Wednesday."]],
 		[["Norb", "Does he do any tricks?"], ["Herb", "He sits."], ["Norb", "That's IT?"], ["Herb", "In stages. People bring chairs."]],
-		[["Herb", "We met ourselves at the corner this morning."], ["Norb", "What HAPPENED?"], ["Herb", "He growled. Then he wagged. Then he was very embarrassed."]],
+		[["Herb", "We met ourselves at the corner this morning."], ["Norb", "What happened?"], ["Herb", "He growled. Then he wagged. Then he was very embarrassed."]],
 		[["Herb", "The front of him says hello. The back'll be along."]],
 		[["Norb", "I petted him. All of him. I've missed LUNCH."], ["Herb", "He'll remember that. In about an hour."]]],
 	"Cora": [
 		[["Norb", "Ma'am, you've dropped your... It's still GOING."], ["Cora", "It's my to-do list, hon. Watch your feet. You're on March."]],
-		[["Norb", "What's at the TOP?"], ["Cora", "\"Make a list.\""], ["Norb", "So you've DONE one."], ["Cora", "I'm pacing myself."]],
+		[["Norb", "What's at the top?"], ["Cora", "\"Make a list.\""], ["Norb", "So you've DONE one."], ["Cora", "I'm pacing myself."]],
 		[["Cora", "Two hundred and six. \"Say hello to somebody.\""], ["Norb", "Hello."], ["Cora", "Oh, wonderful. Now, where's my pen? ...That's two hundred and seven."]],
 		[["Norb", "Who ELSE is on this? That's different handwriting."], ["Cora", "That end's my mother's. I'm working my way up to mine."], ["Norb", "...What was her last one?"], ["Cora", "\"Tell Cora to sit down for a minute.\""], ["Norb", "Did you?"], ["Cora", "I've put it on the list."]],
 		[["Cora", "I crossed something off today!"], ["Norb", "WHAT?"], ["Cora", "\"Cross something off.\""]],
@@ -83,22 +83,22 @@ const TALKS := {
 		[["Cora", "Don't tell me what's on the back of it. I've never turned it over."]]],
 	"Stan": [
 		[["Stan", "Well. I'd better get going."], ["Wilma", "You'd better. You'll hit the traffic."], ["Norb", "There ISN'T any traffic."], ["Stan", "Oh! You must be a neighbor."], ["Wilma", "He was just leaving."]],
-		[["Norb", "How long have you been LEAVING?"], ["Wilma", "Since lunch."], ["Norb", "TODAY'S lunch?"], ["Stan", "Easter's."]],
+		[["Norb", "How long have you been leaving?"], ["Wilma", "Since lunch."], ["Norb", "TODAY'S lunch?"], ["Stan", "Easter's."]],
 		[["Stan", "So how's your sister?"], ["Wilma", "I told you. At the door."], ["Stan", "That was the front door. This is the car door."]],
 		[["Wilma", "Take some potato salad."], ["Stan", "I couldn't."], ["Wilma", "It's already in the car."], ["Norb", "WHEN did you..."], ["Stan", "Which time?"]],
 		[["Stan", "Anyway."], ["Wilma", "Anyway."], ["Norb", "...Anyway?"], ["Stan", "Oh, are you off, too?"]],
 		[["Wilma", "Drive safe!"], ["Stan", "I will!"], ["Norb", "The engine's not ON."]]],
 	"Lyman": [
 		[["Norb", "There's a bucket on your foot."], ["Lyman", "Is there? That'd explain the stairs."]],
-		[["Norb", "How did it HAPPEN?"], ["Lyman", "I was trying to open a jar."], ["Norb", "With your FOOT?"], ["Lyman", "You haven't met this jar."]],
+		[["Norb", "How did it happen?"], ["Lyman", "I was trying to open a jar."], ["Norb", "With your foot?"], ["Lyman", "You haven't met this jar."]],
 		[["Norb", "Where's the jar NOW?"], ["Lyman", "I passed it on. There's a lady in a lawn chair, looking at a house. Don't ask her why."]],
-		[["Lyman", "Doctor says it'll come off by itself, in the fall."], ["Norb", "WHAT kind of doctor?"], ["Lyman", "Trees."]],
-		[["Norb", "Doesn't it BOTHER you?"], ["Lyman", "It did. Then it rained, and I had the only dry foot in town."], ["Norb", "...And after that?"], ["Lyman", "After that I had the only pond."]],
+		[["Lyman", "Doctor says it'll come off by itself, in the fall."], ["Norb", "What kind of doctor?"], ["Lyman", "Trees."]],
+		[["Norb", "Doesn't it bother you?"], ["Lyman", "It did. Then it rained, and I had the only dry foot in town."], ["Norb", "...And after that?"], ["Lyman", "After that I had the only pond."]],
 		[["Lyman", "I've stopped fighting it. You put your best foot forward. This one's the other one."]],
 		[["Norb", "Have you tried PULLING it?"], ["Lyman", "Every day. We're very close now."]]],
 	"Ned": [
 		[["Ned", "Forty one and a half. Have you seen a forty one and a half?"], ["Norb", "There's a forty one. There's a forty two."], ["Ned", "I've been to those. They were very nice about it."]],
-		[["Norb", "What's IN it?"], ["Ned", "It says \"THIS WAY UP\"."], ["Norb", "On which side?"], ["Ned", "All of them."]],
+		[["Norb", "What's in it?"], ["Ned", "It says \"THIS WAY UP\"."], ["Norb", "On which side?"], ["Ned", "All of them."]],
 		[["Ned", "I've had it since April. It's getting heavier."], ["Norb", "Or you're getting SADDER."], ["Ned", "...Could be both. There's room."]],
 		[["Ned", "I've looked at every house on this street. Front and back."], ["Norb", "Maybe it's a SMALL one."], ["Ned", "How small?"], ["Norb", "HALF."], ["Ned", "...I've been looking UP."]],
 		[["Ned", "I can't go home till it's delivered. They've sent me a birthday card. To the street."]],
@@ -108,21 +108,21 @@ const TALKS := {
 		[["Ned", "I've got nothing to carry. My arms keep going up by themselves."]],
 		[["Norb", "What are you walking up and down FOR?"], ["Ned", "I like it here. I've never seen it from in front of a box before."]]],
 	"Connie": [
-		[["Norb", "Are you all right out here?"], ["Connie", "I'm fine. I'm looking at my house."], ["Norb", "Why aren't you IN it?"], ["Connie", "You can't see it from in there."]],
-		[["Norb", "Are you locked OUT?"], ["Connie", "No. The house is locked in."]],
+		[["Norb", "Are you all right out here?"], ["Connie", "I'm fine. I'm looking at my house."], ["Norb", "Why aren't you in it?"], ["Connie", "You can't see it from in there."]],
+		[["Norb", "Are you locked out?"], ["Connie", "No. The house is locked in."]],
 		[["Connie", "I do have a spare key. I put it somewhere nobody'd ever get at it."], ["Norb", "WHERE?"], ["Connie", "..."], ["Connie", "...I can't get at it either."]],
 		[["Connie", "That's my phone ringing. I like to guess who it is."], ["Norb", "Who is it?"], ["Connie", "It's a wrong number. You can tell. They're so hopeful."]],
 		[["Connie", "I can see my couch from here. It looks comfortable."]],
-		[["Connie", "It's nearly time for my show. I can see it, if she leans to the left."], ["Norb", "If WHO does?"], ["Connie", "The lamp."]]],
+		[["Connie", "It's nearly time for my show. I can see it, if she leans to the left."], ["Norb", "If who does?"], ["Connie", "The lamp."]]],
 	"Connie, after": [
 		[["Connie", "I've been in. I had a sandwich. I came back out for the chair."], ["Norb", "And?"], ["Connie", "And I sat down in it."]],
 		[["Connie", "I've got a new place for the key. Nobody'll ever find it."], ["Norb", "Is it a JAR?"], ["Connie", "...It's a different jar."]],
 		[["Norb", "How's the house?"], ["Connie", "Smaller. It looks bigger from the front."]]],
 	"Gene": [
 		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch doesn't HAVE a left."], ["Arlene", "Don't say that in front of it."]],
-		[["Norb", "Which house is it FOR?"], ["Gene", "That one."], ["Arlene", "The other one."], ["Norb", "Have you two MET?"], ["Arlene", "We're married."]],
-		[["Norb", "Has there been a JAR through here?"], ["Gene", "We had it under the short leg. It's the only time she's been level."], ["Arlene", "Then a man took it. He said he had an idea."], ["Gene", "He had a bucket, too. I thought that was the idea."]],
-		[["Arlene", "Nineteen years we've been married."], ["Gene", "Thirteen of them, we've been moving this couch."], ["Norb", "What did you do BEFORE that?"], ["Arlene", "Argued."]],
+		[["Norb", "Which house is it for?"], ["Gene", "That one."], ["Arlene", "The other one."], ["Norb", "Have you two met?"], ["Arlene", "We're married."]],
+		[["Norb", "Has there been a jar through here?"], ["Gene", "We had it under the short leg. It's the only time she's been level."], ["Arlene", "Then a man took it. He said he had an idea."], ["Gene", "He had a bucket, too. I thought that was the idea."]],
+		[["Arlene", "Nineteen years we've been married."], ["Gene", "Thirteen of them, we've been moving this couch."], ["Norb", "What did you do before that?"], ["Arlene", "Argued."]],
 		[["Gene", "Right."], ["Arlene", "Right, right? Or right, correct?"], ["Gene", "...Right."]],
 		[["Norb", "Have you tried going STRAIGHT?"], ["Gene", "..."], ["Arlene", "..."], ["Gene", "He's got a lot to learn about couches."]]],
 	"Gene, at night": [
@@ -646,7 +646,7 @@ static func _welp(g: Game) -> void:
 		await g.talk([["Stan", "Well. If you insist."], ["Wilma", "I'll put some coffee on."], ["Norb", "I've made it WORSE."]])
 		return
 	if i == 2:
-		await g.talk([["Stan", "It's a quarter till."], ["Norb", "A quarter till WHAT?"], ["Stan", "Oh, all of it."]])
+		await g.talk([["Stan", "It's a quarter till."], ["Norb", "A quarter till what?"], ["Stan", "Oh, all of it."]])
 		return
 	await _said_it(g)
 
@@ -711,7 +711,7 @@ static func _open(g: Game) -> void:
 	put("jar", 1)
 	_changed(g.place)
 	await g.talk([["Norb", "..."]] + ([["Connie", "..."]] if her else []) + [["Norb", "The lid's on BACKWARDS. The whole street's been TIGHTENING it."], ["Norb", "There's a card in it, in a sandwich bag. \"THE CRANK GOES THE WRONG WAY, TOO. SORRY.\""], ["Norb", "And there's a KEY."]]
-		+ ([["Connie", "Oh, that's my... That's somebody's key. I'll look after it."], ["Norb", "Is it for your HOUSE?"], ["Connie", "It might be. I'll go and check. In a minute. I don't want to look eager."]] if her else []))
+		+ ([["Connie", "Oh, that's my... That's somebody's key. I'll look after it."], ["Norb", "Is it for your house?"], ["Connie", "It might be. I'll go and check. In a minute. I don't want to look eager."]] if her else []))
 	Purse.earn(g, 40, "Everybody who had a turn put a dollar in the pot. Forty of them had a turn.")
 	G.save()
 

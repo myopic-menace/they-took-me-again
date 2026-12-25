@@ -68,9 +68,9 @@ class Rest:
 	const HELLO := [["Mr. Merriweather", "Good DAY to you, sir! Come in out of the weather!"], ["Norb", "...Are you allowed to be this HAPPY?"], ["Mr. Merriweather", "Somebody ought to be. May I ask, is it for yourself?"], ["Norb", "I'm only LOOKING."], ["Mr. Merriweather", "Best way to visit. Folks mostly leave it till the last minute."],
 		["Mr. Merriweather", "Stay all afternoon, if it suits you. There's butterscotch. There's a book to sign. Nobody will sell you anything."], ["Norb", "...I'm holding my hat. I don't know WHEN I did that."], ["Mr. Merriweather", "It's the carpet, sir. It has that effect."]]
 	const TALK := [
-		[["Norb", "Doesn't it make you SAD?"], ["Mr. Merriweather", "Every day, sir. And then somebody tells a story about their uncle and a canoe, and the whole room's laughing."], ["Norb", "What happened with the CANOE?"], ["Mr. Merriweather", "It wasn't his."]],
-		[["Mr. Merriweather", "We've a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You PAY him?"], ["Mr. Merriweather", "We tried to stop. He kept coming."]],
-		[["Norb", "Do people ever come BACK?"], ["Mr. Merriweather", "Only for their umbrellas."]],
+		[["Norb", "Doesn't it make you sad?"], ["Mr. Merriweather", "Every day, sir. And then somebody tells a story about their uncle and a canoe, and the whole room's laughing."], ["Norb", "What happened with the canoe?"], ["Mr. Merriweather", "It wasn't his."]],
+		[["Mr. Merriweather", "We've a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You pay him?"], ["Mr. Merriweather", "We tried to stop. He kept coming."]],
+		[["Norb", "Do people ever come back?"], ["Mr. Merriweather", "Only for their umbrellas."]],
 		[["Mr. Merriweather", "People ask me what folks wish they'd done more of."], ["Norb", "What do they SAY?"], ["Mr. Merriweather", "Well, they're not in a position to, sir. But the families mostly say, \"called\"."], ["Norb", "..."], ["Norb", "I live with my mother. I'll go UPSTAIRS more."]],
 		[["Norb", "I've got a theory about where we go."], ["Mr. Merriweather", "I'd like to hear it."], ["Norb", "...Really? People usually have to be SOMEWHERE."], ["Mr. Merriweather", "I've got till eight."]]]
 	const LINES := ["I signed it. \"N. Plunkett. Just looking.\" The one above me says that too. It's in very old INK.", "There's a page where somebody only wrote, \"She'd have liked the sandwiches.\" I read it twice.", "I wrote, \"Nice carpet.\" It's TRUE. It's important to leave something true.", "Somebody's drawn a small dog. There isn't a name. There doesn't need to be.", "I signed for Steve, too. He'd want to have BEEN."]
@@ -106,14 +106,14 @@ class Ink_:
 		"back": ["BZZ", 2, ["Bzzzz. \"Ow.\" Bzzzz. \"Ow.\" \"You asked for a big one, hon.\"", "There's a man in there getting his wife's name. He's asked how it's spelled. TWICE.", "It's a curtain and a door. That's two kinds of \"no\"."]],
 		"shut": "Shut till noon. It's an evening sort of DECISION.", "poor": "$%d short, hon. They only stick on if they're paid for.",
 		"verbs": {"sv_flash": "Pick one that washes off", "sv_ttbook": "Look through the book", "sv_ttchair": "Look at the chair"}}
-	const HELLO := [["Bernadette", "Hello, hon. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOCKS twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a ROSE?"], ["Bernadette", "He had the ears for it."],
+	const HELLO := [["Bernadette", "Hello, hon. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOCKS twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a rose?"], ["Bernadette", "He had the ears for it."],
 		["Bernadette", "I've got some that wash off. Two dollars. It's how I start the nervous ones."], ["Norb", "I'm not nervous. I'm keeping my skin AVAILABLE."]]
 	const TALK := [
 		[["Norb", "What's the most popular one?"], ["Bernadette", "Hearts. Then names. Then roses, over the names."]],
 		[["Bernadette", "Fella wanted a map of the town on his back."], ["Norb", "That's BRILLIANT."], ["Bernadette", "He gets lost and he has to find a mirror."]],
-		[["Norb", "Did you ever spell one WRONG?"], ["Bernadette", "Once. \"NO REGERTS.\""], ["Norb", "What did he DO?"], ["Bernadette", "He went and changed his name to Regert. We still get a card."]],
+		[["Norb", "Did you ever spell one wrong?"], ["Bernadette", "Once. \"NO REGERTS.\""], ["Norb", "What did he do?"], ["Bernadette", "He went and changed his name to Regert. We still get a card."]],
 		[["Bernadette", "I knit, in the slow hours. It's the same job. You just can't undo this one."], ["Norb", "My mother knits."], ["Bernadette", "I know, hon. She's been in. ...No. I can't tell you which arm."]],
-		[["Norb", "Does it HURT?"], ["Bernadette", "Only the first one. After that, you only notice what you paid."]]]
+		[["Norb", "Does it hurt?"], ["Bernadette", "Only the first one. After that, you only notice what you paid."]]]
 	## [which, what's on the button, what he says once it's on, how it goes with Mom]
 	const PICS := [
 		["eye", "An eye", "It's an eye. It's on my wrist. I've finally got somebody watching my BACK. If I hold it right.", [["Mom", "Norbert. What's that on your arm?"], ["Norb", "It SEES, Mother."], ["Mom", "Can it see your laundry?"], ["Norb", "...It's looking the other way."]]],
@@ -279,7 +279,7 @@ class Wash:
 		[["Dunk", "Folks think it's the soap. It's not the soap. It's the waiting."], ["Norb", "That's what they say about BRISKET."]],
 		[["Norb", "What's the strangest thing you ever washed?"], ["Dunk", "A cow. She was on a trailer. She came out, looked at me, and got back in line."]],
 		[["Dunk", "It's half price when it rains."], ["Norb", "Does anybody COME when it rains?"], ["Dunk", "One guy. He waxes. I think it's how he copes."]],
-		[["Norb", "Where does all the WATER go?"], ["Dunk", "Down that drain."], ["Norb", "And where does THAT go?"], ["Dunk", "Man, I just do the waving."]],
+		[["Norb", "Where does all the water go?"], ["Dunk", "Down that drain."], ["Norb", "And where does that go?"], ["Dunk", "Man, I just do the waving."]],
 		[["Dunk", "I had a guy lose his hubcaps, his mirror and his temper in there."], ["Norb", "Did you find them?"], ["Dunk", "Two out of three. He came back for it Monday."]]]
 	const TRIPS := [
 		["Something large and soft has just asked me how I'm doing.", "Warm wind. From EVERY side. It's like being whispered at by a barn.", "The hat's fluffed up. It's twice the size. I look like a DANDELION."],

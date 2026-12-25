@@ -1301,13 +1301,13 @@ func muse() -> String:
 	if G.hero != "Norb":
 		return Fresh.of(other().SHRUGS)
 	if G.place == "east":
-		return Fresh.of(["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."])
+		return Fresh.of(Thinking.with(self, ["Nine miles from my chair. I can feel it from here.", "The fork's watching me.", "This is the furthest I've ever been from a couch."]))
 	if G.place == "pudding" and g.place != null and g.place.inside_house == "":
 		var t := Opinions.here(g.place, g.norb.position) # there may be something to say about where he's standing
 		if t != "": return t
 	if G.place == "bunker":
-		return Fresh.of(["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."])
-	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Eleven years I've trained for this. Mostly sitting.",
+		return Fresh.of(Thinking.with(self, ["I'm fitting in. I hate it.", "Everything's beige. I can taste it.", "Don't explain things. Don't explain things. Don't explain things."]))
+	var l := ["I check behind me every ninety seconds. So far it's been fine. That's how you know it WORKS.", "Is that a drone or a bird? Is there a difference?", "I could go for a cold meatloaf.", "Twenty years I've trained for this. Mostly sitting.",
 		"I'm not lost. I'm letting it come to ME.", "If I stand still for long enough, I'm SCENERY. It's how the pros do it.", "My left knee's picking something up. It's either rain or Cleveland.", "I had a thought. It was a good one. It had a HAT on.",
 		"I'm not tired. I'm conserving EVIDENCE.", "There's a pocket in this robe I've never found the BOTTOM of.", "Somebody's got to stand here. It might as well be somebody QUALIFIED.", "I've been practicing my signature. For when they need it. On the TREATY.",
 		"I could be in my chair right now. My chair could be wondering.", "I've counted the windows. There's one more than YESTERDAY.", "I wonder if the chair's still warm. I wonder if it's TOO warm.", "I'll just rest my eyes. One at a time. In SHIFTS."]
@@ -1319,6 +1319,7 @@ func muse() -> String:
 		l = ["It smells like a dentist's fish tank.", "Best day of my life. Worst day of my life. Tuesday.", "Nobody on the forum is going to believe the carpet."]
 	elif G.place == "home":
 		l = ["Another planet, and there's STILL a gift shop.", "My knees feel great here.", "I wish I'd charged something. Anything."]
+	l = Thinking.with(self, l)
 	var fresh := l.filter(func(t: String) -> bool: return t not in _mused)
 	if fresh.is_empty():
 		_mused.clear()

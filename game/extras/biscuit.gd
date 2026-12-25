@@ -52,7 +52,7 @@ const SAYS := {
 		[["Welcome Basket Lady", "If I ever put this down, I won't know where my hands go."], ["Norb", "...That's the most sensible thing anybody's said to me all day."]],
 		[["Welcome Basket Lady", "I'll do one more lap, dear. Somebody has to be new here."]]],
 	"Census Man": [
-		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's ASKING?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
+		[["Census Man", "Sir. How many people live at your address?"], ["Norb", "Who's asking?"], ["Census Man", "The county."], ["Norb", "Then it's between none and four."]],
 		[["Census Man", "I count the doors going up, and I count them coming back. It's never the same."], ["Norb", "How far out?"], ["Census Man", "One. It's always ONE."], ["Norb", "I've got a chair by a radio. You should come and sit in it."]],
 		[["Norb", "Have you tried counting the houses?"], ["Census Man", "I'm not in Houses. Houses is Linda."]],
 		[["Census Man", "I've found it. It was me. I kept counting the door I'd come out of."], ["Norb", "So there's one LESS of you. That's GOOD news."], ["Census Man", "I've got to do the whole county again."]],
@@ -64,8 +64,8 @@ const SAYS := {
 		[["Biscuit Street Emmett", "Pam's my sister. I don't talk about it."], ["Norb", "You just did."], ["Biscuit Street Emmett", "I said it to the hydrant. You were standing in the way."]],
 		[["Biscuit Street Emmett", "Forty one to forty. Every night I count sheep, and there's always one EXTRA."]]],
 	"Custard Street Pam": [
-		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it FOR?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
-		[["Norb", "Never been late for WHAT?"], ["Custard Street Pam", "My grandpa put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you DO?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
+		[["Custard Street Pam", "Isn't she lovely? Thirty four feet of solid spoon."], ["Norb", "What's it for?"], ["Custard Street Pam", "Hon. It's for looking at. And it's never been late."]],
+		[["Norb", "Never been late for what?"], ["Custard Street Pam", "My grandpa put it up. He said, \"Pamela, that spoon knows what time it is, and it knows what we did.\""], ["Norb", "What did you do?"], ["Custard Street Pam", "He never said. He looked at his shoes, though."]],
 		[["Custard Street Pam", "He used to come out here at five, and stand there. Every day. Not at the spoon. By where it POINTS."], ["Norb", "Spoons don't point."], ["Custard Street Pam", "They do if there's sun, hon."]],
 		[["Custard Street Pam", "Is my brother still telling people it was fixed?"], ["Norb", "He says one of you never owned up."], ["Custard Street Pam", "Forty one of us never owned up. We thought it was FUNNY."]],
 		[["Custard Street Pam", "Five o'clock, he'd say. Then he'd go in and have his dinner."]]]}

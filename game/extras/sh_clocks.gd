@@ -17,7 +17,7 @@ const FACTS := ["If you're one minute slow, you're right once every two YEARS. B
 const HELLO := [["Ansel", "Sorry, sorry. I'm here. What time is it?"], ["Norb", "You've got SIXTY CLOCKS."], ["Ansel", "Yes. That's the trouble with it."], ["Norb", "Which one's right?"], ["Ansel", "Oh, they're all right. They're just right about different things."], ["Norb", "..."], ["Norb", "I need a chair. Is that one RIGHT?"]]
 const TALK := [
 	[["Norb", "Do you ever get one fixed, and it breaks again?"], ["Ansel", "A clock doesn't break. It gets tired of being looked at."]],
-	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming FROM?"], ["Ansel", "Oh, dear."]],
+	[["Ansel", "The city hall clock's mine. I set it by the train."], ["Norb", "The train set its clock by city HALL."], ["Ansel", "Did it?"], ["Norb", "So who's it coming from?"], ["Ansel", "Oh, dear."]],
 	[["Ansel", "A woman wanted hers to run slow. She said she wasn't done with the afternoon."], ["Norb", "What did you do?"], ["Ansel", "I took ten minutes off the front. She sent me a pie."]],
 	[["Norb", "Daylight saving. Where does the hour GO?"], ["Ansel", "I keep it in the back."], ["Norb", "I KNEW it."], ["Ansel", "That was a joke, son."], ["Norb", "That's what they'd TELL you to say."]],
 	[["Ansel", "My father wound every clock in here on a Sunday. It took him till Monday."], ["Norb", "And then?"], ["Ansel", "Then it was nearly Sunday."]]]

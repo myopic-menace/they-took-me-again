@@ -53,7 +53,7 @@ const SAYS := {
 		[["Mrs. Pruitt", "Say hello to your mother. And button that coat."]]],
 	"Craig From School": [
 		[["Craig From School", "Norb! We were lab partners. You set fire to the SINK."], ["Norb", "It was already on fire. I just NOTICED it."]],
-		[["Craig From School", "I've got a mortgage now. And a gutter guy."], ["Norb", "You've got a guy for GUTTERS?"], ["Craig From School", "You've got to, with gutters."], ["Norb", "What do they KNOW, Craig?"]],
+		[["Craig From School", "I've got a mortgage now. And a gutter guy."], ["Norb", "You've got a guy for gutters?"], ["Craig From School", "You've got to, with gutters."], ["Norb", "What do they know, Craig?"]],
 		[["Craig From School", "You still in your mom's basement?"], ["Norb", "It's a headquarters."], ["Craig From School", "Is it warm?"], ["Norb", "It's by the BOILER."], ["Craig From School", "...Man."]],
 		[["Craig From School", "I never got into that club of yours. I stood under that tree for an hour."], ["Norb", "Did you say the password?"], ["Craig From School", "I said \"please\"."], ["Norb", "...That would've been a good one."]],
 		[["Craig From School", "If you ever need somebody to hold a flashlight. I'm just saying. I'm free most of... all of it."]]],
@@ -61,19 +61,19 @@ const SAYS := {
 		[["Jogging Janice", "Can't stop! Last lap!"], ["Norb", "You've STOPPED."], ["Jogging Janice", "I'm jogging on the INSIDE!"]],
 		[["Norb", "How many laps is it?"], ["Jogging Janice", "One! It's always just one more!"], ["Norb", "That's how they GOT me. With tenders."]],
 		[["Norb", "What are you running from?"], ["Jogging Janice", "My forties!"], ["Norb", "Are they GAINING?"], ["Jogging Janice", "I'm fifty two! I've LAPPED them!"]],
-		[["Jogging Janice", "There's a chalk hat on Waffle Street! I jump over it! Every lap!"], ["Norb", "What does it SAY?"], ["Jogging Janice", "I don't know! I'm always in the AIR!"]],
+		[["Jogging Janice", "There's a chalk hat on Waffle Street! I jump over it! Every lap!"], ["Norb", "What does it say?"], ["Jogging Janice", "I don't know! I'm always in the AIR!"]],
 		[["Jogging Janice", "This is it! Last one! See you in nine minutes!"]]],
 	"The Paper Kid": [
 		[["The Paper Kid", "Paper, mister?"], ["Norb", "What's the news?"], ["The Paper Kid", "I just throw it."]],
 		[["Norb", "I had this route. For a DAY."], ["The Paper Kid", "You're HIM? They still talk about you. You read everybody theirs. Through the MAIL SLOT."], ["Norb", "They needed to KNOW."]],
-		[["The Paper Kid", "You've got to watch number four. He throws it back."], ["Norb", "Every DAY?"], ["The Paper Kid", "We've got a real good rally going."]],
+		[["The Paper Kid", "You've got to watch number four. He throws it back."], ["Norb", "Every day?"], ["The Paper Kid", "We've got a real good rally going."]],
 		[["The Paper Kid", "Some kid's drawn hats on the sidewalk. One on every street. They've got words by them."], ["Norb", "What words?"], ["The Paper Kid", "I'm in a hurry, mister. I read HEADLINES."]],
 		[["The Paper Kid", "Thirty one houses. Forty papers. I don't ask."]]],
 	"Man With A Leash": [
 		[["Norb", "There's nothing on the end of that."], ["Man With A Leash", "He's gone on ahead."], ["Norb", "How far?"], ["Man With A Leash", "It's a long leash. It WAS a long leash."]],
 		[["Norb", "What's he called?"], ["Man With A Leash", "Stay."], ["Norb", "...So when you call him."], ["Man With A Leash", "I see it now. I didn't see it then."]],
-		[["Man With A Leash", "He's not lost. He sends cards."], ["Norb", "WHO writes them?"], ["Man With A Leash", "It's paw prints. I don't pry."]],
-		[["Norb", "So why do you still WALK him?"], ["Man With A Leash", "Well. The doctor says it's good for one of us."]],
+		[["Man With A Leash", "He's not lost. He sends cards."], ["Norb", "Who writes them?"], ["Man With A Leash", "It's paw prints. I don't pry."]],
+		[["Norb", "So why do you still walk him?"], ["Man With A Leash", "Well. The doctor says it's good for one of us."]],
 		[["Man With A Leash", "If you see him, tell him it's bath day. That's why he left, but tell him."]]],
 }
 const AFTER := {

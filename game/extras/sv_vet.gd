@@ -18,7 +18,7 @@ const HELLO := [["Dr. Pawlowski", "Shh. There's a hen asleep. What've you got?"]
 	["Norb", "To WHAT?"], ["Dr. Pawlowski", "To helping. Three dollars for each one that goes home happy. They'll tell you what they want. You've just got to know who's talking."]]
 const TALK := [
 	[["Norb", "What's the hardest animal?"], ["Dr. Pawlowski", "Tortoise. You can't tell if you've finished."]],
-	[["Dr. Pawlowski", "A lady brought in a parrot who'd stopped talking."], ["Norb", "What was WRONG with him?"], ["Dr. Pawlowski", "Nothing. He'd finished."]],
+	[["Dr. Pawlowski", "A lady brought in a parrot who'd stopped talking."], ["Norb", "What was wrong with him?"], ["Dr. Pawlowski", "Nothing. He'd finished."]],
 	[["Norb", "Could an animal tell you if it came from somewhere ELSE?"], ["Dr. Pawlowski", "They all do. It's the first thing on the form."]],
 	[["Dr. Pawlowski", "Man phoned. He says, \"My dog's eaten a clock.\" I says, \"When?\""], ["Norb", "And?"], ["Dr. Pawlowski", "He says, \"I can't tell NOW.\""]],
 	[["Norb", "Do they ever thank you?"], ["Dr. Pawlowski", "A goat ate my thank you card once. While I was reading it. I think it was from him."]]]
