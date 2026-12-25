@@ -163,13 +163,21 @@ const PASSING := {
 
 ## And once, by whoever's nearest, in the minutes after he's closed a case.
 const HEARD := {
-	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!"],
-	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand."],
-	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!"],
-	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight."],
-	"One Peterson": ["Heard you closed one. My brother'll say he knew."],
-	"The Other Peterson": ["Heard you closed one. I knew."],
-	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it."],
+	"Jogging Man": ["I heard you cracked it! I heard it while PASSING!", "Good work! Can't clap! Need my arms!", "Another one! You're FASTER than me!", "I ran past it! I didn't see a THING! Good job!", "That's how you finish something! I should TRY it!", "I told everybody! They were in CARS! They might not have heard!", "Case closed! Legs open! Got to GO!", "I had a theory! I left it back at the corner!"],
+	"Lady With A Leash": ["Duchess heard you solved it. She hears everything.", "Well done, dear. Duchess would shake your hand.", "We had our own suspicions, dear. Duchess wouldn't go near them.", "Duchess says she could smell it a mile off.", "We walked past there every day. She pulled. I should've listened.", "She'd like to help with the next one. She's very hard to spot.", "You've earned a treat, dear. ...That was for her. Well, you have it."],
+	"Paperboy": ["You're in the paper, mister! Page one! There's a page one!", "Case closed! I've got forty of these to throw!", "They've spelled your name right! I checked! It's a first!", "Late edition! I had to do the whole street TWICE!", "My mom cut you out! You're on the fridge! Next to the pizza place!", "They've moved the crossword for you! People are FURIOUS!", "You're under the fold! It's still good! It's warmer!", "Thirty four words, all about you! One of them's \"robe\"!"],
+	"Some Kid": ["You solved it! Did you use a magnifying glass?", "Can I help with the next one? I've got a flashlight.", "Did they cry? Did YOU cry?", "How did you know? HOW, though?", "I solved one too. It was the cat.", "We played you at recess. I was the hat.", "Did you get to say \"aha\"?", "What do you do with the clues, after?"],
+	"One Peterson": ["Heard you closed one. My brother'll say he knew.", "I was about to say it was them. My brother talked over me.", "We had a bet on it. I'm owed a rake.", "Good work. Don't start on us.", "They asked me about it. They'd asked the wrong one."],
+	"The Other Peterson": ["Heard you closed one. I knew.", "I had it down as the other fella. I usually do.", "We had a bet on it. I'm not discussing it.", "If you ever look into a missing rake, I'm available.", "You've closed another one. My brother still can't close a gate."],
+	"Man With A Ladder": ["Heard you got to the bottom of it. That's where I like it.", "I could've told you, from up here. Nobody asks up.", "You took it one step at a time. That's the only way I know.", "Case closed? Then I can fold this.", "I'd shake your hand, but I'm holding a ladder."],
+	"Big Lorraine": ["Heard it on the radio, hat. Four states know about you now.", "They were talking about you at the pumps. Ten four on that.", "You closed another one? I've got loads that take longer."],
+	"Bev": ["We heard you got them! We heard it by the shoes!", "That's the way! Finish strong, hon!"],
+	"Lorna": ["Bev says she knew. Bev did NOT know.", "You solved it standing still? I can't do anything standing still."],
+	"Birdwatcher": ["I had you in the book. \"Large brown hat. Solving.\"", "Nice work. Quietly, though."],
+	"Stargazer": ["You found out, man. That's heavy. How do you put it down?", "I heard. The grass told me. It was the wind. Same thing."],
+	"Balloon Lady": ["Heard about you, sir! News travels UP!", "You got to the bottom of it! I never do, sir!"],
+	"Clown On A Break": ["Heard you cracked one. I crack them all day. Nobody writes it up.", "Good for you. That's my serious face. It's under the other one."],
+	"Goldfish Winner": ["Kenneth heard. He's told himself about it nine times.", "Kenneth says well done. Then he went behind the plant."],
 }
 
 ## Things with no explanation. [id, name, words, where it can happen]

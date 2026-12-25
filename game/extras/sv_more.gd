@@ -69,7 +69,7 @@ class Rest:
 		["Mr. Merriweather", "Stay all afternoon, if it suits you. There's butterscotch. There's a book to sign. Nobody will sell you anything."], ["Norb", "...I'm holding my hat. I don't know WHEN I did that."], ["Mr. Merriweather", "It's the carpet, sir. It has that effect."]]
 	const TALK := [
 		[["Norb", "Doesn't it make you sad?"], ["Mr. Merriweather", "Every day, sir. And then somebody tells a story about their uncle and a canoe, and the whole room's laughing."], ["Norb", "What happened with the canoe?"], ["Mr. Merriweather", "It wasn't his."]],
-		[["Mr. Merriweather", "We've a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You pay him?"], ["Mr. Merriweather", "We tried to stop. He kept coming."]],
+		[["Mr. Merriweather", "We've got a gentleman who comes in to cry for us, when it's a small crowd."], ["Norb", "You pay him?"], ["Mr. Merriweather", "We tried to stop. He kept coming."]],
 		[["Norb", "Do people ever come back?"], ["Mr. Merriweather", "Only for their umbrellas."]],
 		[["Mr. Merriweather", "People ask me what folks wish they'd done more of."], ["Norb", "What do they SAY?"], ["Mr. Merriweather", "Well, they're not in a position to, sir. But the families mostly say, \"called\"."], ["Norb", "..."], ["Norb", "I live with my mother. I'll go UPSTAIRS more."]],
 		[["Norb", "I've got a theory about where we go."], ["Mr. Merriweather", "I'd like to hear it."], ["Norb", "...Really? People usually have to be SOMEWHERE."], ["Mr. Merriweather", "I've got till eight."]]]
