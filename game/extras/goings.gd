@@ -10,7 +10,7 @@ extends RefCounted
 ## Extras.box("goings"): "now" (which one), "part" 0 to 2, "due" when the next part starts, "a" what he said first, "e" how it ends,
 ## "found" [0, 1], "seen" he's been told about this part, "said" [what people have told him], "ends" {id: ending}, "all" [id + ending]
 
-const NEWS := {"goings": {"when": ["card", 8], "in": "pudding", "say": ["Something's always going on", "Things turn up in this town, and stay a while. What becomes of them depends on ME. That's a lot of PRESSURE."], "c": "c8b0ff"}}
+const NEWS := {"goings": {"when": ["card", 4], "in": "pudding", "say": ["Something's always going on", "Things turn up in this town, and stay a while. What becomes of them depends on ME. That's a lot of PRESSURE."], "c": "c8b0ff"}}
 const MEDALS := {"go_all": ["Man About Town", "Twelve things went on. I was in the WAY of all of them.", "See how all twelve goings on in town turn out."], "go_truth": ["There's Always A Reason", "It's never the reason you'd LIKE.", "Get to the truth of five goings on."]}
 const REST := 240.0 # seconds between one thing and the next
 const LATER := 170.0 # and between one part and the next
