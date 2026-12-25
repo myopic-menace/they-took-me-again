@@ -98,7 +98,7 @@ func _helped() -> void:
 	if s.tally == 2: g.ui.toast("Let go when it goes yellow", "That's somebody turning around. You've got a second to come to a stop. It's green for about four.", UI.AMBER)
 	elif s.tally >= Story.LET_BY and (s.tally - Story.LET_BY) % 3 == 0:
 		g.lock()
-		await say("Loudspeaker", "That's %d times, sir. We could ask for some cloud. We don't like to make a fuss." % s.tally)
+		await say("Loudspeaker", "That's %d times, sir. We could ask for some clouds. We don't like to make a fuss." % s.tally)
 		s.right = 1 if g.robot else -1
 		var i := await g.ask(["Once more. I've nearly got it.", "Some cloud would be lovely."])
 		s.right = -1
@@ -164,6 +164,15 @@ func steps() -> Array:
 			g.lock()
 			var k: Person = g.place.person("Kevin", 41.0, 19.0, 200, "stand")
 			await g.walk(k, Vector3(40.0, 0, 20.4), 2.4, 200)
+			await say("Kevin", "That's Glorna's car. Her and her friend take it for a spin, some Thursdays. The friend leaves me a casserole on the counter.")
+			await say("Norb", "...In CURLERS?")
+			await say("Kevin", "Hang on. The BEARD. You're NORBERT. She tells me about you the whole time I'm counting her change.")
+			await say("Kevin", "She says you'd love it up here. She says you'd love it, and you'd never come.")
+			g.hush()
+			await g.wait(0.9)
+			await say("Norb", "...Well. I'm HERE.")
+			await say("Kevin", "Put your money away. She's paid up till 2040.")
+			await say("Norb", "...In TUNA.")
 			await say("Kevin", "That'll get you there. But you can't take off like this. They'll SEE you.")
 			await say("Norb", "Who will?")
 			await say("Kevin", "Everybody. It's a full moon. The whole planet's looking right at it.")
@@ -215,6 +224,9 @@ func steps() -> Array:
 			await say("Kevin", "Is it still Monday down there?")
 			await say("Norb", "One day out of seven.")
 			await say("Kevin", "...I'll stay. Thursdays, up here. Every day.")
+			await say("Kevin", "You can see your town from the front desk. There's one light on, all night long.")
+			await say("Norb", "...That's ME.")
+			await say("Kevin", "And there's somebody with both arms up. Every night, at nine. I think it's a scarecrow. I wave back, in case.")
 			await say("Kevin", ["On a THURSDAY?", "Tell them the view's good. Tell them somebody's got the lights.", "Huh. That's the first one of those since 1972. It's a good one."][await g.ask(["\"Won't you get lonely?\"", "\"What do I tell them down there?\"", "(Shake his hand.)"])])
 			await say("Kevin", "But take this. It's a postcard, for my mom. I've been meaning to send it since 1972.")
 			await say("Norb", "What does it say?")
@@ -224,7 +236,7 @@ func steps() -> Array:
 			await g.wait(0.6)
 			await say("Zib", "Seat belts. I don't know how to land.")
 			await say("Norb", "You said you'd READ about it!")
-			await say("Zib", "I haven't got to that chapter.")
+			await say("Zib", "I haven't gotten to that chapter.")
 			g.hush()
 			await g.ui.fade(1.0, 0.6)
 			G.looks["hat"] = "fedora"

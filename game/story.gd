@@ -1958,7 +1958,7 @@ func _two() -> Array:
 			g.cam_back()
 			g.clue("gnomes")
 			await say("Norb", "This goes all the way to the top. I need the authorities.")
-			await say("Mrs. Hendershot", "You need a belt. And a sit down. I've got a dozen oatmeal cookies in the tin, dear.")
+			await say("Mrs. Hendershot", "You need a belt. And a chair. I've got a dozen oatmeal cookies in the tin, dear.")
 			await say("Norb", "I can't eat with a WITNESS, Mrs. Hendershot. It'd never stand up in court.")
 			g.hush()
 			g.loose()
@@ -2392,7 +2392,7 @@ func _three() -> Array:
 			g.loose()
 			done("met47")}},
 
-	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "They won't let a cow into Records. Try the lockers, two doors along. Mind the guard.", "at": "locker2", "need": ["lanyard"], "gives": ["lanyard"],
+	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "They won't let a cow into Records. Try the lockers, two doors down. Watch the guard.", "at": "locker2", "need": ["lanyard"], "gives": ["lanyard"],
 		"cast": func() -> void:
 			_ship_doors(["cow_door", "locker_door"])
 			g.guard("Guard", "Guard", [Vector3(24, 0, 13.6), Vector3(45, 0, 13.6)], {"speed": 1.7}),
@@ -2403,7 +2403,7 @@ func _three() -> Array:
 			await g.talk([["Norb", "Behind the lunch. One staff lanyard. \"MR. ELVER, PAYROLL.\" The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."], ["Loudspeaker", "WOULD MR. ELVER PLEASE COME TO PAYROLL. NOBODY HAS BEEN PAID."], ["Norb", "...Poor guy."]])
 			done("lanyard")}},
 
-	{"id": "records", "place": "ship", "back": "corridor", "goal": "Read your file in Records", "sub": "Why do they keep picking ME? Farther along the corridor, south side.", "at": "files", "need": ["file"], "gives": ["file"], "clues": ["file"],
+	{"id": "records", "place": "ship", "back": "corridor", "goal": "Read your file in Records", "sub": "Why do they keep picking ME? Farther down the hall, south side.", "at": "files", "need": ["file"], "gives": ["file"], "clues": ["file"],
 		"cast": func() -> void:
 			_ship_doors(["cow_door", "locker_door", "records_door"])
 			g.guard("Guard", "Guard", [Vector3(26, 0, 13.6), Vector3(42, 0, 13.6)], {"speed": 1.6})
@@ -2752,7 +2752,7 @@ func _five() -> Array:
 			await say("Zib", "AAAAAA... is that a TRILBY?")
 			z.pose = "stand"
 			g.norb.pose = "stand"
-			await say("Norb", "...You're the first person who's ever got that right.")
+			await say("Norb", "...You're the first person who's ever gotten that right.")
 			await say("Zib", "Your voice. Eats loudly. \"%s\" You're the voice on the radio! You're TruthHound_88!" % ["HUMAN HAS A TRILBY.", "IDENTIFY YOURSELF, OR I'LL KEEP LISTENING.", "IS THIS THE PIZZA PLACE."][int(G.choices.get("radio", 0))])
 			await say("Norb", "And you're... BelieverInSurface?!")
 			await say("Zib", "I've been looking for proof of you for NINE YEARS. Nobody believes me! The Sheriff says you're cave gas!")
@@ -2884,7 +2884,7 @@ func _truth() -> void:
 	await say("Mom, bowling", "We got to talking. Two moms, two little boys, both of them scared of birthday parties. We've had coffee every Thursday since.")
 	await say("Mom, bowling", ["Glorna can't get it out here, hon. She's tried. They sent her a boot.", "Only to look at. They'd never seen a glove box. They kept opening it and saying \"oh\".", "You, mostly. And Zib. And whether it's too late to get into pottery."][await g.ask(["\"THAT'S where the tuna goes?\"", "\"They wanted our CAR?\"", "\"What do you even TALK about?\""])])
 	await say("Mom, bowling", "And you both just stayed down there. Looking so hard for somebody. And never once upstairs.")
-	var i := await g.ask(["\"The experiments were a PLAYDATE?\"", "\"You could have just TOLD me.\"", "(Say nothing. Something in your eye.)"])
+	var i := await g.ask(["\"The experiments were a PLAYDATE?\"", "\"You could have just TOLD me.\"", "(Say nothing. Look at the tea.)"])
 	await say("Mom, bowling", ["Eye contact, small talk, trust, sharing. Plorb used to run a preschool.", "I did, hon. Every day. \"There's somebody nice I'd like you to meet.\" You said you were moderating.", "...There's a napkin in my purse, sweetheart. There's always a napkin."][i])
 	if G.looked.get("soap", false):
 		await say("Norb", "...The man on Dr. Lance. With the nine operations. It was his MOTHER.")

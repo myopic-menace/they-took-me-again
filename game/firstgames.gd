@@ -1482,8 +1482,8 @@ class Stairs extends Mini:
 class Rack extends Mini:
 	## The night shift comes in for lunch, and there's a man standing in the corner with his arms out. So they use him.
 	const BRINGS := [["coat", -1], ["scarf", 1], ["umbrella", 1], ["coat", -1], ["lunchbox", -1], ["coat", 1], ["hat", -1]]
-	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he getting on?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
-		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. He's not to have dairy after nine.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
+	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he doing?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
+		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. No dairy after nine, she says.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
 		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"Did the rack just BREATHE?\" \"They all do now. You get used to it.\""]
 	var th := 0.12
 	var v := 0.0
@@ -1737,7 +1737,7 @@ class Numberplate extends Mini:
 class Envelopes extends Mini:
 	## Evidence goes under the robe. Everything else goes back in the box, before she gets to the gate.
 	const POST := [["THE ELECTRIC COMPANY", "\"Your basement uses more than the bowling alley. Is everybody all right?\"", false, "That's CLASSIFIED."],
-		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only the one of you.\"", true, "She's a customer? She's THE customer?"],
+		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only one of you.\"", true, "She's a customer? She's THE customer?"],
 		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an APOLOGY. ...A small one."],
 		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't BRANSON."],
 		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the DATE.", false, "Still sealed. GOOD."],
