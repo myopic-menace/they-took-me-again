@@ -8,27 +8,6 @@ const FACTS := ["The birthday song was in COURT for years. Every waiter in the c
 	["@Loretta", "Everybody's teeth are different, Loretta. Even twins'. So a smile's a FINGERPRINT you leave on a sandwich."]]
 
 const TALES := {
-	"hush": {"title": "Why Is Everybody Whispering?", "slow": [6], "after": "after", "end": "There's a sign outside the library. \"THIS IS MY VOICE.\"", "parts": [
-		["Mom", [["Mom", "(Good morning, sweetie.)"], ["Norb", "(Why are we WHISPERING?)"], ["Mom", "(I don't know, hon. Ida was doing it.)"], ["Norb", "(Who's LISTENING?)"], ["Mom", "(I didn't like to ask. She seemed very sure.)"]]],
-		["Mrs. Hendershot", [["Norb", "(What do you KNOW?)"], ["Mrs. Hendershot", "(Nothing, dear.)"], ["Norb", "(Then why are you whispering?)"], ["Mrs. Hendershot", "(\"8:05. Sheriff at gate. Whispers 'good morning.'\" When a man with a badge whispers at you, you don't shout back.)"], ["Norb", "(Did he look WORRIED?)"], ["Mrs. Hendershot", "(He looked like he was carrying a cake.)"]],
-			["\"(It's a RAID.)\"", "\"(Somebody's ASLEEP.)\"", "\"(I've been ready for this for YEARS.)\""], [
-				[["Mrs. Hendershot", "(On whom, dear? I've got a wash on.)"]],
-				[["Mrs. Hendershot", "(All day? In the whole town? Well, I hope they feel better.)"]],
-				[["Mrs. Hendershot", "(I can tell. You're the only one who's any good at it.)"]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "(Mornin', son.)"], ["Norb", "(Dale. What's the SITUATION?)"], ["Sheriff Buckley", "(I was hoping you'd know. I stopped for gas, and Dot was whispering. I figured somebody was behind the counter with her.)"], ["Norb", "(Was there?)"], ["Sheriff Buckley", "(I looked. It was only the hot dogs. So I whispered at them, too, to be safe.)"]]],
-		["Dot", [["Norb", "(Dot. Blink twice if you're being ROBBED.)"], ["Dot", "(I've got a dollar ten in there. Be my guest.)"], ["Norb", "(So why are you WHISPERING?)"], ["Dot", "(Had a customer, first thing. She whispered. I whispered. It's good service.)"], ["Norb", "(WHO was it?)"], ["Dot", "(Ten dollars, regular, exact change. Told me my restroom sign has a comma in it.)"]]],
-		["Ms. Quill", [["Norb", "(It started with YOU.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You WHISPERED at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my MOTHER. The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
-			["\"(...ALWAYS?)\"", "\"(So nobody's LISTENING.)\"", "\"(How do you order at a DRIVE-THRU?)\""], [
-				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
-				[["Ms. Quill", "In thirty years, Mr. Plunkett, not one person. It's in the job description."]],
-				[["Ms. Quill", "I hold up a card."], ["Norb", "(What does it SAY?)"], ["Ms. Quill", "\"Shh. One small fries.\""]]]],
-		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll HEAR you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being POLITE.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just CURED it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
-		["Mom", [["Mom", "(Norbert.)"], ["Norb", "It's OVER, Mother. It was only Ms. Quill. That's how she TALKS."], ["Mom", "(I know, hon. Ida called.)"], ["Norb", "So why are you still WHISPERING?"], ["Mom", "(There's one piece of pie left.)"], ["Norb", "..."], ["Norb", "(Who KNOWS about this?)"]],
-			["\"(Two FORKS.)\"", "\"(It's yours, Mother.)\"", "\"(Is it the PEACH?)\""], [
-				[["Mom", "(They're already out, sweetie.)"]],
-				[["Mom", "(It was, hon. That's why there's one piece.)"]],
-				[["Mom", "(It's the peach.)"], ["Norb", "(SHUT THE DOOR.)"]]]],
-	]},
 	"beans": {"title": "How Many Beans?", "slow": [4, 5], "after": "after", "end": "The jar's back at the Gulp 'N' Blow. It's PICKLES now. I've put \"enough\".", "parts": [
 		["Dot", [["Dot", "Quarter a guess. How many beans in the jar. Closest one takes it home."], ["Norb", "Six inches across. Nineteen around. You've got to allow for the SHOULDERS of the jar."], ["Norb", "..."], ["Norb", "Four thousand and twelve."], ["Dot", "Write it down."], ["Norb", "Am I RIGHT?"], ["Dot", "That's what the quarter's for."]]],
 		["Kiran", [["Norb", "Did you do the BEANS?"], ["Kiran", "Oh, yeah, man. I put \"a lot\"."], ["Norb", "That's not a NUMBER, Kiran."], ["Kiran", "There was only a little line. I looked at the jar, and I thought, what do I really know for sure?"]]],
