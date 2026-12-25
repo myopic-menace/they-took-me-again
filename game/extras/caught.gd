@@ -32,10 +32,16 @@ static func use(s: Story, id: String) -> bool:
 	return true
 
 
+static var _hush := false
+## No traffic while they're at it: the road's right behind the bench.
+static func no_cars(_p: Place, _at: Vector3) -> bool: return _hush and Game.me != null and Game.me.busy > 0
+
+
 static func _fall(s: Story) -> void:
 	var g: Game = s.g
 	var p: Person = g.place.folk["Plorb"]
 	g.lock()
+	_hush = true
 	Sides.aside(g.place, HERE, 8.0, ["Plorb"]) # nobody going by stands in the middle of it
 	g.cam(BENCH + Vector3(0.4, 0, 1.6), 7.0)
 	await g.walk(g.norb, HERE, 2.4, 200)
@@ -67,6 +73,7 @@ static func _fall(s: Story) -> void:
 	g.hush()
 	s.score("")
 	await g.ui.fade(1.0, 0.9)
+	Traffic.clear(g) # and whoever was already on the way
 	await g.wait(0.5)
 	await g.say("Norb", "(He's over THERE. I can hear the pencil.)")
 	g.hush()
@@ -125,6 +132,7 @@ static func _fall(s: Story) -> void:
 	g.place.drop("Dad")
 	g.place.drop("Plorb")
 	Sides.back()
+	_hush = false
 	g.place.remove_meta("ct")
 	g.cam_back()
 	G.nerve = 1.0
