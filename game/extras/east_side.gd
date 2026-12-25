@@ -102,7 +102,7 @@ const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], [
 const HEARD := {
 	"me1": ["Friend or feather? ...That's not one of the ANSWERS!", "We gave at the nest!"], "me3": ["If it's about the flamingos, there's only forty!"], "me4": ["You'll have to use the back door! ...There isn't a back door!"],
 	"ge1": ["Slide your lawn under the door!"], "ge3": ["She's out front! She's ALWAYS out front!"],
-	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it as well!"],
+	"be2": ["Is it still today? The board says it's still today!", "We're on the FRONT here, you know! Put your head down!"], "be3": ["Go away! I'm a civilian!"], "be4": ["What's the password? ...No, I've forgotten it too!"],
 	"ce1": ["Hat on or hat off? Think before you answer!"], "ce4": ["He's resting! He's lost a nose!"],
 	"ne1": ["Hm!", "He's taught us all to say it!"], "ne3": ["Humphrey? ...Oh. Sorry. You sounded short."], "ne4": ["We're under strength! Can you stand still?"],
 	"pe1": ["Mind the little fella on the step!"], "pe2": ["Nobody under twelve inches!"], "pe3": ["We surrender! ...Oh, it's you! We don't, then!"]}

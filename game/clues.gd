@@ -30,7 +30,7 @@ const GOT := {
 	"deadair": [0, "A woman, on MY frequency, reading out who had what in the trash.", "The signal's coming from next door to my HOUSE."],
 	"squeeze": [2, "The same tune, through the wall, since before I was born.", "Four hundred record sleeves. They're all EMPTY.", "The record snapped in half. In 1983."],
 	"forecast": [2, "\"Showers at six, clearing at ten past.\" Who KNOWS that?", "It's raining on his TV. It's dry OUTSIDE. There's a gnome in it.", "The camera slipped. It's pointing DOWN.", "Six o'clock, every morning, ten minutes. It's on somebody's LAWN."],
-	"hangup": [1, "It's a couple in a parked car. They've been parked a WHILE.", "Earl's in a parked car as well. He says \"evening\", very CLOSE."],
+	"hangup": [1, "It's a couple in a parked car. They've been parked a WHILE.", "Earl's in a parked car too. He says \"evening\", very CLOSE."],
 	"human": [0, "Zib's whole story. There's a street in it, and a sky, and he HATES those."],
 	"lane89": [2, "1989. Mom's gone for a weekend. I'm under a table.", "A slipper, and a card: \"FIVE TODAY!\"", "By Monday I'd put a coat hanger on the roof. I forgot what FOR."],
 	"diploma": [1, "\"NOT PICTURED.\" Twice. It's like I wasn't even THERE.", "In the boiler room, where I hid, there was already a CHAIR."],
@@ -66,11 +66,11 @@ const GOT := {
 	"hatgnome": [1, "I had a perfect throw. It bounced OFF.", "The hats came in a crate: \"AGES THREE TO FIVE.\""],
 	"contest": [2, "Four pounds of chicken. Carl's mostly CARDIGAN.", "He ate sixty two. There isn't a CRUMB on him.", "The crumbs go under the tablecloth. There's a very SMALL napkin."],
 	"butter": [2, "It's me. In butter. It's got the MOLE.", "Folks VOTE for it. It wasn't close.", "Four hundred ballots. NORBERT. NORBERT. NORBERT."],
-	"geese": [2, "Goose Four always comes last. He doesn't MIND.", "Chuck says there's nothing special in the bread.", "Goose Two's packed a BAG. Goose Four's picture's to the WALL."],
+	"geese": [2, "Goose Four always comes in last. He doesn't MIND.", "Chuck says there's nothing special in the bread.", "Goose Two's packed a BAG. Goose Four's picture's to the WALL."],
 	"guess": [3, "She knew about MAJOR. There's only ONE person who knows about Major.", "The scale's a clock. It isn't the scale that's TELLING her.", "She got Skip right too. She LISTENS to people.", "Four lies, told to one person. She had somewhere to be at two. It's to do with the top of her HEAD."],
 	"spook": [1, "The bed's made. There's a towel swan, and a MINT.", "A guestbook. \"LOVELY VIEW OF THE SCREAMING.\""],
 	"wheel": [1, "Skip could stop it. Nobody's ASKED him to.", "Lunch goes up on a rope. \"NO MUSTARD. SHE KNOWS WHY.\""],
-	"star": [1, "The star doesn't go to any small print.", "One lady ate the lot. She came in ALONE. Did she?"],
+	"star": [1, "The star doesn't go to any small print.", "One lady ate everything. She came in ALONE. Did she?"],
 	"ranch": [1, "A big fella brings it. Long coat. He ate her WINDOW BOX.", "The coat buttons down the BACK. The truck's got no SEAT."],
 	"sniper": [2, "LuckyDuck_61 beat me by one dollar. AGAIN.", "The bids are coming from inside my HOUSE.", "BidBarn receipts, in the dresser. \"Hats he's nearly bought.\""],
 	"crunch": [2, "He posted it from the Greasy Comet. He's LOCAL.", "Hood up. Orders a salad, LOUD. Whispers \"the usual\".", "A protein shake, and a ticket for a truck with a crossed out SAUCER."],
@@ -99,7 +99,7 @@ const GOT := {
 	"shower": [0, "It wasn't the water. I came out in the quiet, and I'd run out of things to WATCH."],
 	"tookme": [0, "Four of them. FIVE chairs. They put it out every week."],
 	"swapmeet": [0, "He's kept that lunchbox. He's been bringing it here to give it BACK."],
-	"aisle9": [2, "There's a mark on the ceiling. Somebody took a nine DOWN.", "Tyler said \"there's no aisle nine\" very fast. They PRACTICED.", "It's warm in there. \"Your go, Rhonda.\" \"Feet UP.\""]}
+	"aisle9": [2, "There's a mark on the ceiling. Somebody took a nine DOWN.", "Tyler said \"there's no aisle nine\" very fast. They PRACTICED.", "It's warm in there. \"Your turn, Rhonda.\" \"Feet UP.\""]}
 
 ## The second time around, a case can go another way (extras/plus.gd). The clue that's different, in place of the one that was.
 const AGAIN := {

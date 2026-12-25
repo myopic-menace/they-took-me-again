@@ -35,7 +35,7 @@ const LIST := [
 			{"at": "dreamtoaster", "talk": [["Norb", "The toaster. It goes UP. That's all I need. I need UP. What's it set to?"]],
 				"ask": [["One", "Norb", "Barely warm. That's my whole SOCIAL life."], ["Three", "Norb", "Medium. Nobody's ever been hurt by MEDIUM."], ["\"Bagel\"", "Norb", "I don't know what \"bagel\" does. NOBODY knows what \"bagel\" does."]],
 				"then": [["Norb", "Three. Two. One. I REGRET THE HAT."], [null, "boom"]]}],
-		"wake": "DING.", "journal": "I was an inch tall. Mom still nearly tidied me."},
+		"wake": "DING.", "journal": "I was an inch tall. Mom nearly vacuumed me UP."},
 
 	{"id": "gnomes", "title": "The One With The Tenth Gnome", "goal": "Sit down by the fire", "sub": "There are nine of them, and ten logs' worth of quiet.",
 		"start": [["Norb", "Nine of them. Around a fire. And they've saved a SEAT."]],

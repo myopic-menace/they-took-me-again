@@ -294,7 +294,7 @@ func _label() -> void:
 	await say("Ms. Toque", "Yes. I think so too.")
 	await say("Ms. Toque", "Yours is a trilby, of course.")
 	await say("Norb", "I KNOW it's a trilby. The brim's NARROW.")
-	await say("Ms. Toque", "That's from a play as well. She was called Trilby. She couldn't sing a note, unless she was hypnotized.")
+	await say("Ms. Toque", "That's from a play too. She was called Trilby. She couldn't sing a note, unless she was hypnotized.")
 	await say("Norb", "My hat's named after a woman who could only sing in a TRANCE?")
 	await say("Ms. Toque", "I'm afraid so.")
 	await say("Norb", "That's the most ME thing I've ever HEARD.")

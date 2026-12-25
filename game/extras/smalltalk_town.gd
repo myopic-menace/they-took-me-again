@@ -408,7 +408,7 @@ const NEIGHBORS := {
 		["I DID YOU FOR SHOW AND TELL. I GOT A B. I FORGOT THE HAT."]],
 	"Glorna": [
 		["You've got a thread loose, dear. No, don't pull it. I had a neighbor who pulled it."],
-		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid as well."],
+		["I've made too much. I always make too much. Take a lid, dear. Take the thing under the lid too."],
 		["Nobody has to eat, dear. I just stand in the doorway until they do."],
 		["I knitted you a scarf. I didn't know where your neck stopped, dear, so I kept going."]],
 	"Zib": [

@@ -197,7 +197,7 @@ func _steps() -> Array:
 				if not g.place.folk.has(q[0]): g.place.person(q[0], q[1], q[2], q[3]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.9)
-			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In as well."]]),
+			await talk([["Wanda", "Evening, sugar. You're on four. She's early."], ["Norb", "Is that BAD?"], ["Wanda", "Breathe, hon. In too."]]),
 		"on": {
 			"@Wanda": func() -> void: await talk([["Wanda", "Soup's on the house if you ask her one question. That's my rule."]]),
 			"@Bernard": func() -> void: await talk([["Bernard", "I keep the lighthouse."], ["Norb", "WHAT lighthouse?"], ["Bernard", "Exactly."]]) if LastStreet.num("w_Bernard") == 0 else await talk([["Norb", "Who's WATCHING it?"], ["Bernard", "Leonard."], ["Norb", "...That's FAIR."]]),
@@ -209,7 +209,7 @@ func _steps() -> Array:
 	{"id": "ml_home", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.8, "goal": "Go in and tell Mom", "sub": "She's up. She's got the light on, and she's pretending to do the CROSSWORD.", "at": "@Mom", "need": ["ml_told"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
-			await talk([["Norb", "It's Friday next FRIDAY as well. I checked."]]),
+			await talk([["Norb", "It's Friday next FRIDAY too. I checked."]]),
 		"on": {"@Mom": func() -> void:
 			await talk([["Mom", "Well?"], ["Norb", "She did a cable for me. With her MOUTH. \"Wub, wub, wub, ting.\""], ["Mom", "That's lovely, hon."], ["Norb", "The \"ting\"'s the door."], ["Mom", "Is she your girlfriend?"], ["Norb", "No. She's my Friday."], ["Mom", "..."], ["Mom", "That's the best sort, honey."], ["Norb", "Did you look at the sky?"], ["Mom", "I looked every ten minutes. I wrote it down."], ["Norb", "...\"Seven ten. Dark. Seven twenty. Dark. Seven thirty. A plane, I waved.\""], ["Norb", "Mother. This is the best LOG I've ever read."]])
 			s.done("ml_told")},

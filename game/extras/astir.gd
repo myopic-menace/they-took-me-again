@@ -27,7 +27,7 @@ const ROWS := [
 	["recipe", "the secret ingredient", "{b} made my gravy. MY gravy. I never told anybody what's in it, and there it WAS.", "It's my grandmother's recipe. It says so. It's got her thumb on it.", "It's nutmeg. Everybody KNOWS it's nutmeg. Don't say I said.",
 		{"a": "A recipe card, in {b}'s writing. \"{a}'s gravy. LISTENED THROUGH THE WALL.\"", "b": "It's a very old card. There's a thumbprint in gravy, and it's dated 1931. {b}'s telling the TRUTH.", "n": "It's the back of a bouillon cube box. It's the same recipe. It's on EVERY box."},
 		"They're making it together. It's got twice as much nutmeg in it. I can't feel my TEETH."],
-	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it as well. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
+	["noise", "the noise", "There's a noise, from {b}'s. At night. It goes \"wub\".", "That's not me. I hear it too. I thought it was {a}.", "Wub? No. It's more of a \"wob\".",
 		{"a": "It's a receipt. {b} bought a TUBA. In the SALE.", "b": "It's a washing machine, with one shoe in it. It's {a}'s shoe.", "n": "It's a frog. He's in the drain. The drain makes him sound like a much bigger FROG."},
 		"They've agreed on ten o'clock. After that it's got to be a \"wib\"."],
 	["birthday", "the birthday", "It was my birthday. {b} said, \"Oh, is it?\" And then walked OFF.", "I walked off to get the CAKE. And when I came back, there was nobody there.", "I signed a card. I don't know whose it was. I put \"Sorry\", to be safe.",

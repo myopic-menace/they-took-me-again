@@ -1004,7 +1004,7 @@ class Goblins extends Mini:
 		else: bust()
 
 	func bust() -> void:
-		said = "THREE goblins! They take the lot: %d." % pot
+		said = "THREE goblins! They take it ALL: %d." % pot
 		if turn == 1: said = "%s's lost %d to the goblins. HA." % [who, pot]
 		Sound.play("thud")
 		over_()

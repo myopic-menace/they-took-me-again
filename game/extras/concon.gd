@@ -39,7 +39,7 @@ const CASES := [
 		"q": ["Recruiting an ARMY, one badge at a time", "The free pens", "Being a bit odd, NEXT to somebody"], "right": 2,
 		"wrong": ["I saw them try to line up for a photograph. It took an hour. It's not an army.", "I've tried them. They're out of ink. They were ALWAYS out of ink.", ""],
 		"after": [["Norb", "I kept looking for the secret room. With the secret people. In the secret HATS."], ["Norb", "I FOUND it. It was six chairs and a blanket."], ["Norb", "And nobody in there asked me what I was supposed to be."], ["Norb", "..."], ["Norb", "They all said \"See you next year, Norm.\" I nearly told them. But he's got so many FRIENDS."]],
-		"truth": "Two thousand people, and every one of them thought they were the only one. It takes about four hours, in a line, to find out.", "end": "Deb's got a clipboard of who's hired the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
+		"truth": "Two thousand people, and every one of them thought they were the only one. It takes about four hours, in a line, to find out.", "end": "Deb's got a clipboard of who's got the hall. After us there's a carpet sale. And then: \"TUESDAY. ONE BANNER, THIRTY FEET. COLLECT FROM LOADING BAY. N.P.\""},
 ]
 ## Who he plays on the weekend pass, one after the other: [who, their score out of three events, what they say first, and after]
 const LADDER := [
@@ -76,7 +76,7 @@ const TALK := {
 	"Nacho Man": [[["Nacho Man", "Cheese?"], ["Norb", "What KIND of cheese?"], ["Nacho Man", "Pump."]], [["Nacho Man", "Don't carry them across the hall, man. I've seen things. I've seen men come back with an empty tray."]]],
 	"Swag Lady": [[["Swag Lady", "Take one. Take two. I'm not allowed to bring any home. My husband's put his foot down, and it was on a stress cube."]], [["Swag Lady", "The tote's free. The tote inside the tote is a surprise."]]],
 	"Doug": [[["Doug", "KNEEL before Emperor Doug!"], ["Norb", "That's a very good Emperor Doug."], ["Doug", "Thanks. My name's Doug. It saved on the badge."]], [["Doug", "I rule the Evil Galaxy on weekdays. Weekends I've got the kids. That's them, in the asteroid."]]],
-	"Wing Lady": [[["Wing Lady", "Did I just hit you?"], ["Norb", "Twice."], ["Wing Lady", "I'm so sorry. I'll turn around."], [null, "bonk"], ["Wing Lady", "Was that you as well?"]], [["Wing Lady", "Four hundred hours. Every feather's a bank statement."]]],
+	"Wing Lady": [[["Wing Lady", "Did I just hit you?"], ["Norb", "Twice."], ["Wing Lady", "I'm so sorry. I'll turn around."], [null, "bonk"], ["Wing Lady", "Was that you too?"]], [["Wing Lady", "Four hundred hours. Every feather's a bank statement."]]],
 	"A Knight": [[["A Knight", "Good morrow."], ["Norb", "Is that REAL metal?"], ["A Knight", "It's real metal, it's real hot, and I've really needed the bathroom since ten."]], [["A Knight", "I can't sit down. I mean I CAN. But then that's where I live."]]],
 	"The Dinosaur": [[["The Dinosaur", "..."], ["Norb", "He's got a zipper. I'm not going to say anything. He KNOWS he's got a zipper."]], [["The Dinosaur", "Roar. Sorry. Is there a step? I can't see down."]]],
 	"Photographer": [[["Photographer", "Can I get one of you? Great. Now one with the costume ON."], ["Norb", "..."], ["Norb", "This is my COAT."]], [["Photographer", "Look like you're not cold."]]],

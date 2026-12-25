@@ -83,7 +83,7 @@ const WRONG := {
 	"zib pants": "He had mine, and I had his. It was never a clue. It was LAUNDRY.",
 	"zib kindness": "Behind the curtain. That was the best sandwich of my LIFE.",
 	"zib tupperware": "We grew up on the same casserole. We're practically COUSINS.",
-	"zib file": "He's got one as well. It says \"INDOORS\" on it. In nicer handwriting.",
+	"zib file": "He's got one too. It says \"INDOORS\" on it. In nicer handwriting.",
 	"zib portrait": "Her son, and her best friend's son. And they kept us in separate BASEMENTS.",
 	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's OUT.",
 	"steve trophy": "He says he's never bowled. He's got forty pairs of the SHOES.",
