@@ -8,8 +8,8 @@ const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
 const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town", "bk_woods"]
 ## Steps of the story with a time of day in them.
-const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "busride", "bp_glass", "bill", "tail", "bowl", "signs"]
-const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes round by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
+const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "cow_plan", "suit", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "bill", "tail", "bowl", "signs"]
+const NEWS := {"hours": {"when": ["after", 999], "in": "pudding", "say": ["It gets dark now", "The day goes around by itself, and people have places to be. Lie down in the basement to skip some of it."], "c": "8a9ae8"}}
 
 ## Who's where, and when: [from, till, x, z, turn, how he stands, [what he says as you pass], a few words if you stop].
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK

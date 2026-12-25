@@ -22,7 +22,7 @@ static func stand(p: Place) -> void:
 func began() -> void:
 	stand(g.place)
 	for i in NwPlaces.DUMMIES.size(): dolls.append({"n": g.place.things["nw_dum%d" % i].node, "i": i, "home": NwPlaces.DUMMIES[i], "path": PackedVector3Array(), "think": 0.0})
-	await say([["Norb", "Five watch boxes. Turn the key in every one. It tells the office you're AWAKE."], ["Norb", "There's no office. This IS the office. I'm telling MYSELF."], ["Norb", "\"They're fine when you're looking.\" That's just a thing people SAY. That's just Gary."], [null, "creak"], ["Norb", "...Who moved that ONE?"]] if not again else [["Norb", "Evening, everybody. I'm going to turn round now. BEHAVE."]])
+	await say([["Norb", "Five watch boxes. Turn the key in every one. It tells the office you're AWAKE."], ["Norb", "There's no office. This IS the office. I'm telling MYSELF."], ["Norb", "\"They're fine when you're looking.\" That's just a thing people SAY. That's just Gary."], [null, "creak"], ["Norb", "...Who moved that ONE?"]] if not again else [["Norb", "Evening, everybody. I'm going to turn around now. BEHAVE."]])
 	_sign()
 
 
@@ -129,7 +129,7 @@ func used(id: String) -> bool:
 		hours(turned / 5.0)
 		clear_for = by(2.5, 1.2)
 		_sign()
-		if turned < 5: g.bark(["", "One. That's one. Nobody's moved. Has anybody MOVED?", "Two. I'm not turning round. I'm going to turn ROUND.", "Three. There were two by the coats. There's ONE by the coats.", "Four. Don't run. They can smell a REFUND."][turned])
+		if turned < 5: g.bark(["", "One. That's one. Nobody's moved. Has anybody MOVED?", "Two. I'm not turning around. I'm going to turn AROUND.", "Three. There were two by the coats. There's ONE by the coats.", "Four. Don't run. They can smell a REFUND."][turned])
 		else: await _light()
 		return true
 	if id == "nw_windows" and turned >= 5:
@@ -146,7 +146,7 @@ func used(id: String) -> bool:
 
 func _light() -> void:
 	for d: Dictionary in dolls: d.n.rotation.y = atan2(35.0 - d.n.position.x, 22.0 - d.n.position.z)
-	await say([["Norb", "FIVE. That's all five. I'm DONE. I'm never buying a SHIRT again."], ["Norb", "..."], ["Norb", "They've all turned round. They're not looking at me. They're looking at that door. The one that says \"WINDOWS\"."], ["Norb", "There's a light on under it. It wasn't on before. And somebody's HUMMING."]])
+	await say([["Norb", "FIVE. That's all five. I'm DONE. I'm never buying a SHIRT again."], ["Norb", "..."], ["Norb", "They've all turned around. They're not looking at me. They're looking at that door. The one that says \"WINDOWS\"."], ["Norb", "There's a light on under it. It wasn't on before. And somebody's HUMMING."]])
 
 
 func _over() -> void:
@@ -160,7 +160,7 @@ func _over() -> void:
 		["Mr. Fabrice", "But you should have seen them stop. On a wet Tuesday, with their heads down. And they'd get to my window, and they'd stop. And they'd go off a bit taller."], ["Mr. Fabrice", "You can't just quit a thing like that. What if they come BACK?"], ["Norb", "And the dummies? They MOVE. When you're not looking!"], ["Mr. Fabrice", "Well, I've only got the two hands, and there's six of them. I couldn't possibly tell you."], ["Norb", "...Is that a no?"], ["Mr. Fabrice", "It's a pin, dear. Hold it."]])
 	var i := await choose(["\"Do one in town. In the open. I'll be the model.\"", "\"Do one of Maple Street. Everybody'd stop.\""])
 	Nights.put("end_store", i + 1)
-	await say([["Mr. Fabrice", "You?"], ["Mr. Fabrice", "Turn round. Hm. HM. The coat. The stoop. The terrible, terrible CONVICTION."], ["Mr. Fabrice", "It's the best window I've ever seen, and it's just been standing about in a MALL."]] if i == 0 else [["Mr. Fabrice", "The whole street?"], ["Norb", "There's a man who jogs. There's a lady with no dog. There's my mom. She'd stand there all DAY."], ["Mr. Fabrice", "...I'll need felt. I'll need so much felt."]])
+	await say([["Mr. Fabrice", "You?"], ["Mr. Fabrice", "Turn around. Hm. HM. The coat. The stoop. The terrible, terrible CONVICTION."], ["Mr. Fabrice", "It's the best window I've ever seen, and it's just been standing about in a MALL."]] if i == 0 else [["Mr. Fabrice", "The whole street?"], ["Norb", "There's a man who jogs. There's a lady with no dog. There's my mom. She'd stand there all DAY."], ["Mr. Fabrice", "...I'll need felt. I'll need so much felt."]])
 	await say([["Mr. Fabrice", "There's no brick out there, you know. In town. It'd be just the glass."], ["Mr. Fabrice", "I'd forgotten you could have just the glass."]])
 	await Nights.finish("store", slips)
 

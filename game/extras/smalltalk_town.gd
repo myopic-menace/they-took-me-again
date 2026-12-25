@@ -215,7 +215,7 @@ const NEIGHBORS := {
 		["They all took off at once this morning. That's not birds. That's a SHIFT CHANGE."],
 		["I put out a bird bath. Not one of them used soap."],
 		["Why do they sit on the wires? Think about it. You don't see me sitting on the TOASTER.", ">...I need to write that DOWN."],
-		["An owl looked at me last night. All the way round. Twice."]],
+		["An owl looked at me last night. All the way around. Twice."]],
 	"Soup Man": [
 		["If you leave cereal long enough, it's soup. Nobody wants to have that conversation."],
 		["Tea's soup.", ">Tea's NOT soup.", "It's leaf soup. Sit with it."],
@@ -322,7 +322,7 @@ const PASSING := {
 		["Somebody walked under it. He went pale. I said, \"It's horizontal, sir.\""],
 		["I did a second rung.", ">AND?", "It's just the first one again. But you're more worried."],
 		["I got it a smaller ladder. For company."],
-		["#rain", "It's a wet one. That's twelve rungs of rain. I've been round and dried them."]],
+		["#rain", "It's a wet one. That's twelve rungs of rain. I've been around and dried them."]],
 	"Town Mime": [
 		[">He's walking against the wind. There ISN'T any wind.", ">...What does he KNOW?"],
 		[">He's peeling a banana. It's not THERE. ...He's offered me half.", ">...It's DELICIOUS."],

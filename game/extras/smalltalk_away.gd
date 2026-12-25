@@ -21,7 +21,7 @@ const AWAY := {
 	"audit/Mom, bowling": [["Is he eating? Ask him if he's eating."], ["You've got lint on you, hon. Hold still. There. Now you look like you're from somewhere."], ["Just tell him what you tell the mailman, hon."], ["Your father'd be so proud. He'd be asking where they got the chairs."]],
 	"audit/Plorb": [["I'm not allowed to clap. I'm clapping on the inside. It's quite loud."], ["I've put in a good word for you. It was \"adequate\". It's the best one they let us use."], ["If it goes badly, I've got a very comfortable tube."]],
 	"audit/Blurna": [["I BROUGHT SNACKS. THEY ARE GREEN."], ["THIS IS BETTER THAN LUNCH."], ["HE HAS NEVER RETURNED A TRAY. NOT ONCE. I WANTED SOMEBODY TO KNOW."]],
-	"con/Blurna": [["Lanyard, dear. Round the neck. No. The OTHER neck."], ["We've had four hundred humans through here today. Two of them had the right number of thumbs."], ["Mind the panel on \"Sleep\", dear. Everybody's coming out of it upset."], ["Lost and found's one pant leg and a beard. If they're yours, don't tell me how."]],
+	"con/Blurna": [["Lanyard, dear. Around the neck. No. The OTHER neck."], ["We've had four hundred humans through here today. Two of them had the right number of thumbs."], ["Mind the panel on \"Sleep\", dear. Everybody's coming out of it upset."], ["Lost and found's one pant leg and a beard. If they're yours, don't tell me how."]],
 	"Human Fan 2": [["I've got the \"SMALL TALK\" deluxe edition! It's NINE HOURS!"], ["Have you done the elevator? You all stand in it! And nobody SPEAKS! I went four times!"], ["I'm saving up for a KNEE!"], ["My favorite's the one who says \"well, better let you go\"! And then STAYS!"]],
 	# running for mayor
 	"Some Kid, manager": [["You're up two points. One of them's my grandma."], ["Don't smile. We tested it."], ["I've promised somebody a bridge. We're going to need a river."], ["What's our position on bedtimes?", ">Against.", "That's the youth vote."]],
@@ -100,7 +100,7 @@ const AWAY := {
 	"Pearl": [["Take a chair. They all wobble. We think it helps."], ["I brought the lemon bars. Nobody has to talk about anything until they've had a lemon bar."]],
 	"Big Ron": [["I drive a truck. Did drive a truck. Do. It depends which week you ask."], ["You all right, buddy? You don't have to be."]],
 	"Neil": [["I didn't sign the sheet. I signed it, and then I crossed it out. And then I felt rude."], ["Does anybody else check the closet? ...Okay. Good. Me neither."]],
-	"Mo": [["There's coffee, love. It's terrible. It gives us something to agree on."], ["Everybody sits facing the door, the first time. You'll get round to the good chair."]],
+	"Mo": [["There's coffee, love. It's terrible. It gives us something to agree on."], ["Everybody sits facing the door, the first time. You'll get around to the good chair."]],
 	# October, 1994. He's nine.
 	"Mom, 1994": [["I'm right here, sweetheart. I'm just going to stand here a minute."], ["Have you got your shoes on the right feet? Oh, you have. Look at you."]],
 	"Ida, 1994": [["It's past eight, Norbert. I'm not counting. I'm just telling you what it is."], ["Look both ways. I'll look too."]],

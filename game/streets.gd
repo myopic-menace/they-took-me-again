@@ -104,7 +104,7 @@ const SIGNS := {
 	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
 	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
 	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. That's not a sale. That's a UNIFORM."],
-	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper round here. For a DAY. I had questions about the paper."],
+	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
 	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
 	"farm": ["\"FARM LANE.\" The farm's the other way. That's how you know it's a LANE.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
@@ -113,7 +113,7 @@ const SIGNS := {
 	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
 	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
 	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
-	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned round at the bowling.", "\"SPOON LANE.\" It stirs."],
+	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned around at the bowling.", "\"SPOON LANE.\" It stirs."],
 	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
 

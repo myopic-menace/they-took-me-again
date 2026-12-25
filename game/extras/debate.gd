@@ -51,7 +51,7 @@ const UM := ["Um.", "...I had it. I HAD it.", "The point is. The POINT is.", "Do
 const PEOPLE := {
 	"Mom": {"patience": 22, "of": [3, 3, 2, 2], "way": "feeds", "note": "Keeps handing him food",
 		"ask": ["Is that what you think, sweetie?", "And have you had something to eat, hon?", "Do you want to have this talk sitting down, hon?"],
-		"story": ["You said that when you were six. You were stood in the same spot.", "Carol's boy used to argue. He's in Denver now.", "Your grandmother had a hat like that. It was on a lamp."],
+		"story": ["You said that when you were six. You were standing in the same spot.", "Carol's boy used to argue. He's in Denver now.", "Your grandmother had a hat like that. It was on a lamp."],
 		"shrug": ["Well, that's lovely.", "If you say so, hon.", "Mm hm. Lift your feet."],
 		"dig": ["I've seen you cry at a mattress commercial.", "You still can't do your own top button.", "I know what you wrote in the Christmas letter, Norbert."],
 		"topics": [

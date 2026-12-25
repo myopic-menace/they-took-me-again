@@ -67,7 +67,7 @@ const THINGS := [
 	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
 	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life IS."],
 	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any TOOLS. It's a memorial."],
-	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "I've walked all the way around it. There's no front. There's no back. It's just DONUT."],
+	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "It's a donut the size of a door. I've walked all the way around it. There's no way IN."],
 	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a FRIEND."],
 	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a ZIPPER."],
 	["recline", "The Recliner", "floor", -5, 0, 3, 2, -1, "It leans back. You think that's all it does. Then it leans back MORE."],
@@ -734,7 +734,7 @@ static func hobbies() -> Array:
 		if not Blade.box().get("got", false): l.append(["look", "", "The Blade", "not yet", "There's a long box out in the yard. I ordered it myself. I signed for it as \"A Warlord\"."])
 		else:
 			add.call("The Blade: lessons", Blade.done(), Blade.TAPES.size(), "The next tape's out there. The Way is long, and it's on VHS.")
-			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a go. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
+			if Blade.done() >= Blade.TAPES.size(): add.call("The Blade: rivals", Blade.beaten(), Blade.RIVALS.size(), "%s wants a turn. At the TV in the yard." % Blade.RIVALS[mini(Blade.beaten(), Blade.RIVALS.size() - 1)][0], "I'll take on the whole street at once, if they ask NICELY.")
 	if Mint.ready():
 		var left: int = Mint.PACKS.size() - Mint.sub("packs").size()
 		add.call("Cards", Mint.found(), Mint.CARDS.size(), "%d pack%s still lying about. After that it's swaps, and beating people." % [left, "" if left == 1 else "s"] if left > 0 else "The packs are all found. The rest are in people's drawers. Talk to them about CARDS.")
@@ -790,7 +790,7 @@ class Plan extends Mini:
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -3: l.append(["cash", q[0], q[1], "$%d" % Lair.PRICES[q[0]], "It takes real money. They won't take a chart with STARS on it. I've asked."])
 			for q: Array in Lair.THINGS:
-				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't POST it. I've asked." % NerdShop.PRICES[q[0]]])
+				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't MAIL it. I've asked." % NerdShop.PRICES[q[0]]])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Shops.PRICES[q[0]], Shops.info(Shops.SOLD_AT[q[0]]).name]])
 			for q: Array in Lair.THINGS:

@@ -38,7 +38,7 @@ const LIST := [
 		"wake": "DING.", "journal": "I was an inch tall. Mom still nearly tidied me."},
 
 	{"id": "gnomes", "title": "The One With The Tenth Gnome", "goal": "Sit down by the fire", "sub": "There are nine of them, and ten logs' worth of quiet.",
-		"start": [["Norb", "Nine of them. Round a fire. And they've saved a SEAT."]],
+		"start": [["Norb", "Nine of them. Around a fire. And they've saved a SEAT."]],
 		"stops": [
 			{"at": "dreamgnome", "talk": [["The First Gnome", "You're late, Tenth."], ["Norb", "I'm not a gnome."], ["The First Gnome", "How tall are you?"], ["Norb", "It depends on the hat."], ["The First Gnome", "That's what a gnome would say."], ["Norb", "What do you all DO? Staring at the sky all day?"], ["The First Gnome", "We're watching."], ["Norb", "For WHAT?"], ["The First Gnome", "We were hoping YOU knew."]]},
 			{"at": "dreamlog", "talk": [["Norb", "It's got my name on it. It's a very small log."]],
@@ -61,7 +61,7 @@ const LIST := [
 			{"at": "dreamcrowd", "talk": [["Norb", "They're all mannequins. They've got name tags. \"HELLO. I'M DOING REALLY WELL.\""]]},
 			{"at": "dreampants", "talk": [["My Pants", "Thank you. Thank you all for coming."], ["Norb", "Those are my PANTS."], ["My Pants", "And there he is, everybody. Look what he came in."], ["Norb", "You were in the WASH!"], ["My Pants", "So, Norbert. What have you been DOING, all these years?"]],
 				"ask": [["\"I've been busy.\"", "My Pants", "Busy! He's got a CORKBOARD!"], ["\"I've been to space.\"", "My Pants", "Well. That's better than Kyle. Kyle does GUTTERS."], ["\"I've been fine, thank you.\"", "My Pants", "...You know what? You have, actually."]],
-				"then": [["My Pants", "I've been round those legs for nine years, ladies and gentlemen. He's walked further this month than he did in the whole of 2011."], ["Norb", "...You COUNTED?"], ["My Pants", "It's all I do. I'm pants."], ["My Pants", "He's got terrible pockets. But he's all right."], ["Norb", "...Thank you, pants."]]}],
+				"then": [["My Pants", "I've been around those legs for nine years, ladies and gentlemen. He's walked further this month than he did in the whole of 2011."], ["Norb", "...You COUNTED?"], ["My Pants", "It's all I do. I'm pants."], ["My Pants", "He's got terrible pockets. But he's all right."], ["Norb", "...Thank you, pants."]]}],
 		"wake": "I need to buy those pants something NICE.", "journal": "My pants gave a speech. They've got better posture without me."},
 
 	{"id": "forum", "title": "The One With One View", "goal": "Find out who's been reading", "sub": "It's The Forum. It's got chairs. Forty one thousand chairs.",

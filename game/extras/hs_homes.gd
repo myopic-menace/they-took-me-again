@@ -65,7 +65,7 @@ const LOOKS := {
 }
 const NAMES := {"Hollis": "a8c4d4", "Augie": "ff9a78", "Posy": "ffd460", "Moe": "9ae0a4", "Nora": "b8c8b0", "Luis": "f0b0a0", "Thelma": "d0b0e8", "Miss Delphine": "a0d0d4",
 	"Burt": "f0dca0", "Enid": "f0a8b8", "Mortimer": "e8c878", "Ivy": "b0dc88", "Wendell": "a8c8f0", "Candace": "ff9aa4", "Mr. Foley": "e0b080", "Arnie": "ffd060"}
-const FACTS := ["Moving house is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
+const FACTS := ["Moving is the third most stressful thing there is. I've never DONE it. I'm not CHANCING it.",
 	"Lava's about two thousand degrees. Carpet's about seventy. You can't tell by LOOKING.",
 	"A stopped clock's right twice a day. That's better than the NEWS.",
 	"The average house has three hundred thousand things in it. The basement's doing its share of that by ITSELF.",

@@ -28,7 +28,7 @@ const PETS := [
 	["rab", "It's a rabbit. One of her ears is up. The other one's off duty.", ["Antenna", "Margaret", "Sideways"], "%s went home with twins. They've got an ear each."],
 	["tor", "It's a tortoise. He's looking at you. He started on Wednesday.", ["Lightning", "Mr. Henderson", "Eventually"], "%s went home with a man of eighty. He said, \"At last, somebody my own AGE.\""],
 	["gui", "It's a guinea pig. Her hair's going in every direction at once. She's fine about it.", ["Static", "Your Honor", "Brenda"], "%s went to the school. She's in the third grade. She's doing WELL."],
-	["liz", "It's a lizard. He hasn't blinked. You've blinked four times.", ["The Witness's Brother", "Gary", "Stare Master"], "%s went home with a woman who does poker nights. She's stopped losing."],
+	["liz", "It's a lizard. He hasn't blinked. You've blinked nine times.", ["The Witness's Brother", "Gary", "Stare Master"], "%s went home with a woman who does poker nights. She's stopped losing."],
 	["kit", "It's a kitten. She's asleep in the food. She fell asleep EATING.", ["Lunch", "Professor Nap", "Doris"], "%s went to the fire station. She sleeps in a boot. Nobody's allowed to have a fire near that boot."],
 	["cra", "It's a hermit crab. He's between houses.", ["Landlord", "Studio Apartment", "Walter"], "%s went home with a man who sells houses. He's moved twice."],
 	["pup", "It's a puppy. He's brought you a shoe. It's YOUR shoe.", ["Detective Biscuit", "Return To Sender", "Dave"], "%s went home with the mailman. I know. They sat down and TALKED about it."]]

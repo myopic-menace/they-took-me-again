@@ -40,7 +40,7 @@ const FACTS := [
 ]
 ## What's said behind the door, when he knocks (extras/hs_lots.gd). It's all them, so none of it's his.
 const HEARD := {
-	"n1": ["Anyway, I'll let you go! ...Not you. I'm on the phone. ...Anyway. ...Well, anyway.", "No, YOU hang up. No, YOU. ...Are you on the phone in the KITCHEN?"],
+	"n1": ["Anyway, I'll let you go! ...Not you. I'm on the phone. ...Anyway. ...Well, anyway.", "No, YOU hang up. No, YOU. ...Wallace, are you on the other phone?"],
 	"n2": ["Coming! ...I'm in the hall! ...It's a long hall!", "Nearly there! ...I've stopped for a sandwich!"],
 	"n3": ["It says to simmer! ...It doesn't say when to stop!", "Come back when the chili's done! ...No, I don't know what YEAR!"],
 	"n5": ["That was the short song! Do you want the long one?", "There are nine more verses! You're going to want to sit down!"],
@@ -48,7 +48,7 @@ const HEARD := {
 	"n7": ["One minute! I'm in the middle of a note!", "It's a trombone! It takes a while to get to the BOTTOM of it!"],
 	"n8": ["Don't ring the bell! It's got four verses! ...Now we have to stand up!", "Ding dong, ding dong... Sorry! It gets in your HEAD!"],
 	"n9": ["Do you want the short version? ...There isn't one! Goodnight!", "It's a long story! ...It's about a short man!"],
-	"n10": ["We're watching the vacation slides! We've got to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
+	"n10": ["We're watching Ellis's slides! We've gotten to the parking lot!", "Help! ...I mean, hello! ...There are two more carousels!"],
 	"ne1": ["Who is it? ...And who's THAT? ...And who's behind HIM?", "Knock knock! ...No, you go. ...No, I insist."],
 	"ne3": ["We're only on the toast! ...It's a nine course breakfast!"],
 	"p1": ["I can't come to the door! I'm holding the shelf! ...I've been holding it since Saturday!", "If I let go, it falls! If SHE lets go, it falls! ...Have you got the pizza?"],
@@ -56,7 +56,7 @@ const HEARD := {
 	"p4": ["Don't knock! It's cards! It's forty floors of CARDS!", "...Thirty nine."],
 	"p5": ["They're both the hot one! ...Then what does the cold one do? ...That's the DOORBELL?", "I'm in the shower! ...It was a coat closet this morning!"],
 	"p6": ["I'm stuck in the sweater! ...I don't know which sweater! It's DARK!", "Now we're BOTH in it! ...It's actually very nice!"],
-	"p7": ["It's the game with the colored dots! ...We've been here since noon! ...Whose foot is this?", "Left foot, blue! ...I can't! ...Then we live here now!"],
+	"p7": ["It's the one with the colored dots! ...We've been here since noon! ...Whose foot is this?", "Left foot, blue! ...I can't! ...Then we live here now!"],
 	"p8": ["I told her I'd been to France! So she's bringing a FRENCHMAN! ...Bonjour! ...Go away!", "Baguette! ...Baguette. ...How do I sound?"],
 	"p9": ["He's glued it! ...Come and shake his hand! ...No, don't!", "There's three of us! We can all come, or none of us can!"],
 	"p10": ["It says to insert tab A! ...I think I'm SITTING on tab A!", "It was supposed to be a crib! ...It's got OARS!"],
@@ -122,7 +122,7 @@ const TALKS := {
 		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch hasn't GOT a left."], ["Arlene", "Don't say that in front of it."]],
 		[["Norb", "Which house is it FOR?"], ["Gene", "That one."], ["Arlene", "The other one."], ["Norb", "Have you two MET?"], ["Arlene", "We're married."]],
 		[["Norb", "Has there been a JAR through here?"], ["Gene", "We had it under the short leg. It's the only time she's been level."], ["Arlene", "Then a man took it. He said he had an idea."], ["Gene", "He had a bucket, too. I thought that was the idea."]],
-		[["Arlene", "Nineteen years we've been married."], ["Gene", "Twelve of them, we've been moving this couch."], ["Norb", "What did you do BEFORE that?"], ["Arlene", "Argued."]],
+		[["Arlene", "Nineteen years we've been married."], ["Gene", "Thirteen of them, we've been moving this couch."], ["Norb", "What did you do BEFORE that?"], ["Arlene", "Argued."]],
 		[["Gene", "Right."], ["Arlene", "Right, right? Or right, correct?"], ["Gene", "...Right."]],
 		[["Norb", "Have you tried going STRAIGHT?"], ["Gene", "..."], ["Arlene", "..."], ["Gene", "He's got a lot to learn about couches."]]],
 	"Gene, at night": [
@@ -144,7 +144,7 @@ const SAYS := {
 	"nk_hop2": ["Two hundred and twelve. It just says \"KEEP GOING\". That's the end of the CHALK.", "Some kid went through a whole box of chalk for this. That's not a game. That's a CAREER."],
 	"nk_house": ["It's a doghouse. It's got a front door, and a hallway. It says \"LASAGNA\". It says it TWICE.", "There's a window halfway along. So his middle can see OUT."],
 	"nk_scarf": ["It's a scarf. It goes all the way down the fence. There's a note. \"FOR THE BABY.\" It's dated 1983.", "The needles are still in it. It's got a row for every winter. The baby sells INSURANCE now. He's coming to pick it up when it's DONE."],
-	"nk_bench": ["It's a bench. It seats fourteen. There's a brass plate. \"FOR ELWOOD, WHO LIKED HIS SPACE.\"", "I sat at one end. Then I walked down, and I sat at the other end. It's a different VIEW."],
+	"nk_bench": ["It's a bench. It seats fourteen. There's a brass plate. \"FOR WALLACE, WHO LIKED HIS SPACE.\"", "I sat at one end. Then I walked down, and I sat at the other end. It's a different VIEW."],
 	"nk_rhyme0": ["\"THIS SIGN IS SHORT.\" There's another one. They're in a ROW."],
 	"nk_rhyme1": ["\"BUT NOT THE TALE.\" All right. I'm in."],
 	"nk_rhyme2": ["\"OF HOW I LOST.\" Lost WHAT? You can't stop THERE."],
@@ -158,7 +158,7 @@ const SAYS := {
 	"nk_stand": ["There's a shelf, with a ring on it where a jar was. \"THE JAR. STUCK SINCE 1991. HAD YOUR TURN? PASS IT ON.\" There's a list. It ends with \"THE YARD WITH THE BIRDS\".", "Nineteen names, all crossed out. One of them's just a drawing of a HAND. With a bandage on it."],
 	"nk_birds": ["Five flamingos. One's upside down. He's looking for something. There's a card on his foot. \"WE TRIED THE JAR. WE TRIED IT AS A FAMILY. GAVE IT TO THE TWO WITH THE COUCH.\"", "They're plastic. They're all looking the same way. Except for HIM. Every group's got one, and it's always the interesting one."],
 	"nk_paint": ["Somebody's painted a deck. He started at the edges. There's a stool in the middle, and a set of footprints that goes up to it and STOPS.", "There's a note, on a string. \"SEND LUNCH.\" It's dry now. It's been dry for YEARS. Nobody's had the heart to tell him."],
-	"nk_mower": ["It's a lawn mower, on a rope, on a post. It's gone around, and around, and around. That's the neatest circle in the COUNTY.", "They'll say it was a saucer. I'll say it was a saucer. But it was a man called Stu, and he went in to answer the PHONE."],
+	"nk_mower": ["It's a lawn mower, on a rope, on a post. It's gone around, and around, and around. That's the neatest circle in the COUNTY.", "They'll say it was a saucer. I'll say it was a saucer. But it was a man called Pete, and he went in to answer the PHONE."],
 	"nk_gate": ["It's a gate. There isn't a fence. It's LOCKED. There's a sign on it. \"LOST KEY. PLEASE USE OTHER GATE.\"", "I walked around it. I felt like a CRIMINAL."],
 	"nk_saw": ["It's a seesaw. There's a boulder on the other end. There's a very small shoe, a long way off.", "I pushed my end down. It pushed BACK. It's been waiting for somebody its own SIZE."],
 }
@@ -674,7 +674,7 @@ static func _plug(g: Game, n: int) -> void:
 	await g.wait(2.4)
 	await g.talk([["Norb", "...It's a NOODLE."], ["Norb", "It's been up there in the dark this whole time. It only needed an INCH."]])
 	g.cam_back()
-	Purse.earn(g, 40, "It was taped under the socket. \"FOR WHOEVER GETS ROUND TO IT.\"")
+	Purse.earn(g, 40, "It was taped under the socket. \"FOR WHOEVER GETS AROUND TO IT.\"")
 	G.save()
 
 
@@ -823,7 +823,7 @@ static func robot(g: Game) -> void:
 		if num("jar") == 0: await s.use("nk_jar")
 	if num("jar") == 0: await _open(g)
 	await s.use("nk_crank")
-	if num("face") == 0 or not medal("nk_jar"): bad.call("it never turned round")
+	if num("face") == 0 or not medal("nk_jar"): bad.call("it never turned around")
 	# the parcel
 	await s.use("nk_half")
 	await s.use("@Ned")
