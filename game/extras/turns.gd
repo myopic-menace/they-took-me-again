@@ -323,6 +323,10 @@ const SETS := {
 		"says": [[[0.7], "Short one. That's \"hello\". I'm nearly sure it's \"hello\".", "Hello. We've said hello. My mother doesn't know about THIS."], [[1.6], "That's a long one. It's had a long DAY.", "Me too. I had to talk to a mailman."],
 			[[0.5, 0.5, 1.2], "That's a QUESTION. It went up at the end.", "I don't know what I just said yes to."], [[2.3], "That's the big one. It's got a whistle on the end. That's \"good night\".", "Good NIGHT. ...It bubbled. It's never BUBBLED before."]],
 		"no": ["It's gone quiet. I think I said something about its MOTHER.", "That wasn't a word. You can tell. It's thinking.", "I had something in my throat. PARDON me. Go again."], "won": "That's the best conversation I've had all WEEK."},
+	"trays": {"kind": "duck", "title": "SATURDAY, TWELVE NOON", "ask": "They're all LOOKING at me. Somebody's brought a folding chair. What do I DO?", "signs": ["NUGGET NATION", "TAMMY'S TENDERS"], "what": ["tray"],
+		"yells": ["\"You call that a NUGGET?\"", "\"My mother WARNED me about you!\"", "\"You've got crumbs in your BEARD, Hank!\"", "\"Twenty six YEARS I've been looking at that apron!\"", "\"You said you'd fix the FAUCET!\"", "\"I know what you put in the COLESLAW!\"",
+			"\"Hold STILL, so I can miss you!\"", "\"That's for the BOAT, Hank!\"", "\"You SNORE! In the CAR! While you're DRIVING it!\"", "\"Your sauce is only KETCHUP with a JOB!\"", "\"And don't forget it's TRASH night!\"", "\"And I'd do it all AGAIN, you big LUMP!\""],
+		"hit": ["OW! That's a TRAY! That's a real TRAY!", "That one had COLESLAW on it!", "He never SAID they'd be this fast!", "I've lost my HAT! ...I've got it. Go AGAIN."], "won": "They're standing up! They're CLAPPING! I took a BOW, and one went over that too!", "lost": "I got most of them with my HEAD. They loved it. They're asking what time I'm on TOMORROW."},
 }
 
 
@@ -350,6 +354,7 @@ static func play(which: String) -> Mini:
 		"pose": return Doing.Pose.new(o)
 		"putt": return Doing.Putt.new(o)
 		"growl": return Doing.Growl.new(o)
+		"duck": return Doing.Duck.new(o)
 		"form": return RoastLine.Form.new(o)
 		"slide": return RoastLine.Slide.new(o)
 		"jacks": return RoastLine.Jacks.new(o)

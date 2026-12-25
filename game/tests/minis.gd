@@ -171,6 +171,9 @@ func _ready() -> void:
 			elif m is Doing.Growl:
 				m.auto()
 				for i in 60: m.step(0.05)
+			elif m is Doing.Duck:
+				m.auto()
+				for i in 78: m.step(0.05)
 			elif m is Doing.Putt: m.step(0.4)
 			elif m is RoastLine.Form:
 				m.step(1.0)

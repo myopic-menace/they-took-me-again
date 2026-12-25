@@ -360,7 +360,7 @@ func _offer() -> void:
 	s.right = -1
 	match i:
 		0:
-			await say("Norb", "It's gold. It's heavy. It smells of paprika. I've dreamed about this. I've dreamed about THIS EXACT KEY.")
+			await say("Norb", "It's gold. It's heavy. It smells like paprika. I've dreamed about this. I've dreamed about THIS EXACT KEY.")
 			await say("Norb", "...Who'd watch the Lights, though? Who'd do the RULES thread?")
 			await say("Norb", "And Mom's doing the dino ones, Sunday. She does the faces in ketchup.")
 		1:

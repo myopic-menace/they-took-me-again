@@ -410,7 +410,7 @@ static func name_(s: Story, who: String) -> void:
 		c.wrong = int(c.wrong) + 1
 		if who == NOBODY_FITS: await s._case_talk([["Norb", "It wasn't ANY of them. It was somebody we've never even MET."], ["Sheriff Buckley", "It wasn't, son. It was somebody on that list."]])
 		else:
-			await s._case_talk([["Norb", "It was %s. I'd stake my HAT on it." % ("my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][3]], [null, "click"], ["Norb", "..."]])
+			await s._case_talk([["Norb", "It was %s. I'd stake my HAT on it." % ("my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][3]], [null, "tick"], ["Norb", "..."]])
 			if who not in c.out: c.out.append(who)
 		if int(c.wrong) < 2:
 			await s._case_talk([["Sheriff Buckley", "You get one more, son. Then I've got to send out apology casseroles."]])
@@ -427,7 +427,7 @@ static func name_(s: Story, who: String) -> void:
 		var n: Array = NOBODY[int(c.nobody)]
 		await s._case_talk([["Norb", n[1]], ["Norb", "It was %s." % n[0]], ["Sheriff Buckley", n[2]]])
 	else:
-		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][2]], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "click"]]
+		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, WHO[who][2]], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
 		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ASK."]]
 		await s._case_talk(l)
 	await s._case_talk([["Sheriff Buckley", ["Well, that's one less.", "Good work, son. Don't tell anybody I said so.", "I'll have a stern word. ...I'll have a word.", "Huh. I had it down as gas."][solved() % 4]]])

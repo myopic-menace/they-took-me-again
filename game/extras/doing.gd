@@ -38,7 +38,7 @@ class Pose extends Turns.Desk:
 		var was: int = me[i]
 		me[i] = clampi(v, -1, 1)
 		if me[i] == was: return
-		Sound.play("blip", -10.0)
+		Sound.play("tick", -10.0)
 		check()
 
 	func check() -> void: if me == o.rounds[on][1]: judged(true)
@@ -216,7 +216,7 @@ class Putt extends Turns.Desk:
 		if ball.y < 26.0 or ball.y > 350.0:
 			ball.y = clampf(ball.y, 26.0, 350.0)
 			v.y = -v.y * 0.8
-			Sound.play("blip", -12.0)
+			Sound.play("tick", -12.0)
 		if ball.x < 20.0:
 			ball.x = 20.0
 			v.x = -v.x * 0.7
@@ -230,7 +230,7 @@ class Putt extends Turns.Desk:
 			ball.x = FACE - 10.0
 			v.x = -absf(v.x) * 0.6
 			hit_ = 0.5
-			Sound.play("clang", -8.0, 1.5)
+			Sound.play("clunk", -8.0, 1.5)
 			say(o.tooth[mini(stroke, o.tooth.size()) - 1], false)
 		if v.length() > 5.0: return
 		rolls_ = false
@@ -441,3 +441,116 @@ class Growl extends Turns.Desk:
 				for i in n: pts.append(at + Vector2(4 + minf(x * PER + i * 4.0, (x + w) * PER), 10 + sin(i * 1.7 + (t * 18.0)) * 11.0 * sin(PI * clampf(float(i) / n + 0.12, 0.0, 1.0))))
 				draw_polyline(pts, c, 5.0)
 			x += d + (0.25 if who == "ME" else GAP) * (1.0 if who == "IT" else GAP / 0.25)
+
+
+# ================================================================ Saturday, at noon
+class Duck extends Turns.Desk:
+	## She throws, and he isn't there. High ones he ducks, low ones he hops. yells: what she says with each of them.
+	const MANY := 12
+	const HIM := 208.0
+	var pose := 0 # -1 he's down, 1 he's up
+	var held := 0.0 # for how much longer
+	var tray := {} # {low, x, spin, what}
+	var n := 0
+	var wait := 1.4
+	var hat := 1.0 # where it is: 1 is on
+	var hits := 0
+	var bot := false
+	var done := false
+
+	func begin() -> void: said = o.get("ask", "")
+
+	func auto() -> void: bot = true
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		var w := way(e)
+		if w.y != 0: go(-w.y)
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: go(1 if mouse_at(e).y < area.position.y + 250.0 else -1)
+
+	func go(p: int) -> void:
+		if held > 0.12: return
+		pose = p
+		held = 0.62
+		Sound.play("whoosh", -16.0, 1.3 if p > 0 else 0.8)
+
+	func step(dt: float) -> void:
+		super(dt)
+		if done: return
+		hat = move_toward(hat, 1.0, dt * 0.9)
+		held -= dt
+		if held <= 0.0: pose = 0
+		if tray.is_empty():
+			wait -= dt
+			if wait > 0.0: return
+			if n >= MANY:
+				done = true
+				said = o.won if hits < 4 else o.lost
+				good = true
+				Sound.play("cheer", -6.0)
+				end(clampf(1.0 - hits * 0.1, 0.4, 1.0), 4.0)
+				return
+			tray = {"low": randf() < 0.5, "x": 690.0, "spin": 0.0, "met": false, "what": o.what[n % o.what.size()]}
+			said = o.yells[n % o.yells.size()]
+			good = true
+			n += 1
+			Sound.play("whoosh", -8.0)
+			return
+		tray.x -= (330.0 + n * 26.0) * dt
+		tray.spin += dt * 9.0
+		if bot and tray.x < HIM + 130.0 and pose == 0 and not tray.met: go(1 if tray.low else -1)
+		if not tray.met and tray.x < HIM + 22.0:
+			tray.met = true
+			if pose != (1 if tray.low else -1):
+				hits += 1
+				hat = 0.0
+				Sound.play("clunk", -3.0)
+				say(o.hit[(hits - 1) % o.hit.size()], false)
+		if tray.x < -40.0:
+			tray = {}
+			wait = maxf(0.22, 0.75 - n * 0.045)
+
+	func _draw() -> void:
+		frame(o.title, "" if done else "%s: DOWN for a high one, UP for a low one     %d of %d" % [Controls.key("move"), n, MANY])
+		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
+		var z := r.position
+		draw_rect(r, Color("d8c8a8"))
+		for i in 21: draw_circle(z + Vector2(22 + i * 40, 128 + sin(i * 2.3) * 8.0 + (absf(sin(t * 5.0 + i)) * -5.0 if n > 0 else 0.0)), 17, [Color("8a6a5a"), Color("5a6a8a"), Color("a8886a"), Color("6a8a6a")][i % 4]) # they've driven a long way for this
+		draw_rect(Rect2(z + Vector2(0, 134), Vector2(848, 22)), Color("8a4a3a"))
+		draw_rect(Rect2(z + Vector2(0, 300), Vector2(848, 76)), Color("b8a488"))
+		for q: Array in [[0.0, Color("e8b040"), o.signs[0]], [640.0, Color("d8503a"), o.signs[1]]]:
+			draw_rect(Rect2(z + Vector2(q[0], 14), Vector2(208, 62)), q[1])
+			block(Rect2(z + Vector2(q[0] + 6, 18), Vector2(196, 54)), q[2], 24, Color("fff8e8"), Kit.bold, true)
+		var her := z + Vector2(742, 214)
+		var back := 0.0 if tray.is_empty() or tray.x < 600.0 else -0.9
+		draw_colored_polygon(PackedVector2Array([her + Vector2(-32, 130), her + Vector2(-24, 26), her + Vector2(24, 26), her + Vector2(32, 130)]), Color("d8503a"))
+		draw_line(her + Vector2(-20, 40), her + Vector2(-20, 40) + Vector2.from_angle(PI + 0.5 + back) * 52, Color("e8b898"), 11)
+		draw_circle(her, 25, Color("e8b898"))
+		draw_circle(her + Vector2(0, -20), 23, Color("f0d070"))
+		draw_circle(her + Vector2(-10, -1), 3, INK)
+		draw_line(her + Vector2(-15, 11), her + Vector2(-4, 9), Color("a83a3a"), 4)
+		var up := 0.0
+		if pose > 0: up = sin(PI * clampf(1.0 - held / 0.62, 0.0, 1.0)) * 74.0
+		var low := 46.0 if pose < 0 else 0.0
+		var f := z + Vector2(HIM, 346 - up) # him, from his feet up
+		var kn := low * 0.55
+		for s: float in [-1.0, 1.0]: draw_polyline(PackedVector2Array([f + Vector2(9 * s, -52 + low * 0.9), f + Vector2(9 * s + 14 + kn * 0.5, -28 + kn * 0.4), f + Vector2(10 * s, 0)]), Color("4a4a58"), 12)
+		var b := f + Vector2(0, -52 + low)
+		draw_colored_polygon(PackedVector2Array([b + Vector2(-28, 8), b + Vector2(-20, -62), b + Vector2(20, -62), b + Vector2(28, 8)]), Color("8a7a5a"))
+		draw_line(b + Vector2(-14, -54), b + Vector2(-36, -30 - up * 0.5), Color("7a6a4a"), 10)
+		draw_line(b + Vector2(14, -54), b + Vector2(38, -34 - up * 0.5), Color("9a8a6a"), 10)
+		var h := b + Vector2(3, -82)
+		draw_circle(h, 21, Color("e8bc9c"))
+		draw_colored_polygon(PackedVector2Array([h + Vector2(20, 4), h + Vector2(-16, 4), h + Vector2(-4, 27), h + Vector2(13, 29)]), Color("5a4030"))
+		draw_arc(h + Vector2(10, -3), 7, 0, TAU, 16, INK, 2.5)
+		var hp := h + Vector2(0, -14) + Vector2(-90, -70) * sin(PI * (1.0 - hat)) # it comes back. It's on elastic
+		draw_line(hp + Vector2(-31, 0), hp + Vector2(31, 0), Color("3a322c"), 6)
+		draw_rect(Rect2(hp + Vector2(-19, -24), Vector2(38, 23)), Color("4a4038"))
+		if not tray.is_empty() and tray.x > 10.0 and tray.x < 830.0:
+			var p := z + Vector2(tray.x, 322.0 if tray.low else 196.0)
+			draw_set_transform(p, sin(tray.spin) * 0.35, Vector2.ONE)
+			draw_rect(Rect2(-36, -5, 72, 10), Color("b04a3a") if tray.low else Color("4a7ab0"))
+			draw_rect(Rect2(-36, -8, 72, 4), Color("e8d8c0"))
+			for i in 3: draw_circle(Vector2(-18 + i * 18, -13 - absf(sin(tray.spin + i)) * 7.0), 7, Color("d8963a"))
+			draw_set_transform(Vector2.ZERO)
+		speaks(436)

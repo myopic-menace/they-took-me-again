@@ -187,7 +187,7 @@ class Form extends Turns.Desk:
 			return
 		got.append([f[0], f[1][i]])
 		say(f[3][i])
-		Sound.play("scribble", -4.0)
+		Sound.play("paper", -4.0)
 		pick = 0
 		box_ += 1
 		if box_ + 1 < o.calls[call].size(): return
@@ -325,7 +325,7 @@ class Slide extends Turns.Desk:
 
 	func landed(s: String, right: bool) -> void:
 		say(s, right)
-		Sound.play("thump" if right else "clang", -3.0)
+		Sound.play("thump" if right else "clunk", -3.0)
 		rest = 2.6
 
 	func _draw() -> void:

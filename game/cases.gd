@@ -239,7 +239,8 @@ const TOWN := [
 		"q": ["You're both working for BIG CHICKEN", "You're the same PERSON", "You're MARRIED"], "right": 2,
 		"wrong": ["Hon, I'm a medium chicken at best.", "Have you SEEN his ankles?", ""],
 		"after": [["Tammy", "Twenty six years in June."], ["Norb", "Then what's the WAR for?"], ["Tammy", "Nobody drives to a mall for lunch anymore. But folks'll cross a county to watch a FIGHT."], ["Hank", "We do the yelling at noon and at six. Saturdays, she throws a tray."], ["Tammy", "He ducks so beautiful."],
-			["Norb", "I took SIDES, Tammy. I made a BANNER."], ["Hank", "It's a great banner."], ["Norb", "I'm keeping the banner."]],
+			["Norb", "I took SIDES, Tammy. I made a BANNER."], ["Hank", "It's a great banner."], ["Norb", "I'm keeping the banner."], ["Hank", "You doing anything at noon? My knee's gone. And somebody's got to get YELLED at."]],
+		"encore": {"mini": "turns:trays", "then": [["Norb", "She MISSED me. Nearly every time. On PURPOSE."], ["Tammy", "Twenty six years, hon. I've never hit him once."], ["Hank", "...Once."], ["Tammy", "That was our anniversary."]]},
 		"truth": "Tammy and Hank are married. The war's just how they flirt, and how they pay the rent.", "end": "I've still got my banner. There's a label sewn in the corner. \"HAND WASH ONLY. LOVE, HANK.\" He'd made it for HER side."},
 
 	{"id": "santa", "from": 4, "title": "He Never Left", "lead": "Santa's been at the mall since December. December 1993. What's he WAITING for?",
@@ -273,7 +274,7 @@ const TOWN := [
 			{"at": "hutshutter", "place": "mall", "hint": "Circuit Hut, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "\"BACK IN 5 MINUTES.\" And a rope. And one man, at the front of the line."], ["Norb", "That's my hat. No, that's my hat's BROTHER. And under it, that's... that's my chin."]]}],
 		"at": "@Dad", "place": "mall", "hint": "Talk to the man waiting at Circuit Hut.", "talk": [["Dad", "There's a line, son."], ["Norb", "You're the only one IN it."], ["Dad", "Well. Somebody's got to be first."]],
 		"q": ["The aliens dropped you HERE", "You're in witness protection", "You've been in LINE since 1994"], "right": 2,
-		"wrong": ["Aliens? No. Nice fellas, though. They asked if I was being served.", "Who from? The MILK?", ""],
+		"wrong": ["Aliens? No. Nice fellas, though. They asked if I was being helped.", "Who from? The MILK?", ""],
 		"after": [["Dad", "It said five minutes."], ["Norb", "TWENTY FOUR YEARS, Dad!"], ["Dad", "You can't leave a line, Norbert. You'd lose your place."], ["Norb", "I thought you'd been TAKEN. I bought a DISH."], ["Dad", "Taken? Your mother brings me a casserole every Monday. Didn't she say?"], ["Norb", "...She said you were at the store."], ["Dad", "I'm AT the store."],
 			["Norb", "Dad. I've got some solder."], ["Dad", "..."], ["Dad", "Is that sixty forty? With the rosin core?"], ["Norb", "Yeah."], ["Dad", "Well, then. I suppose I can come home."], ["Dad", "...You grew into the hat."]],
 		"truth": "Nobody took Dad. Dad was in line.", "end": "There are six invitations in his cooler, one for every year. \"TUESDAY. N.P. WOULD LOVE YOU THERE.\" He'd have lost his place."},
@@ -287,7 +288,7 @@ const TOWN := [
 		"at": "@Mom", "hint": "I need to talk to Mom about some old drawings.", "talk": [["Norb", "Mother. Hypothetically. Who drew a lot of wizards in 1998?"], ["Mom", "Oh, sweetie. I've still got them all."]],
 		"q": ["\"Carol's REAL, isn't she?\"", "\"It was the GOVERNMENT.\"", "\"It was me. I started it.\""], "right": 2,
 		"wrong": ["She was real to you, honey.", "They don't have your eye for hats, hon.", ""],
-		"after": [["Mom", "You were thirteen. You'd just got your email address, and nobody'd written to it."], ["Norb", "So I wrote to EVERYBODY."], ["Mom", "You said if you sent out enough of them, one would have to come back."], ["Norb", "..."], ["Norb", "It took TWENTY YEARS."], ["Mom", "Well, it's a very small town, but the internet's quite big."], ["Norb", "...I should forward it to ten people."], ["Mom", "I'll be one, sweetheart."]],
+		"after": [["Mom", "You were thirteen. You'd just gotten your email address, and nobody'd written to it."], ["Norb", "So I wrote to EVERYBODY."], ["Mom", "You said if you sent out enough of them, one would have to come back."], ["Norb", "..."], ["Norb", "It took TWENTY YEARS."], ["Mom", "Well, it's a very small town, but the internet's quite big."], ["Norb", "...I should forward it to ten people."], ["Mom", "I'll be one, sweetheart."]],
 		"truth": "I started it. I was thirteen. I just wanted somebody to write back.", "end": "A reply came in while I was standing there. \"hi its carol. im 71. is this still going\""},
 
 	{"id": "deadair", "from": 4, "title": "Dead Air", "lead": "Every time I go on the radio, somebody talks over me. Same frequency. A woman's voice. Reading out TRASH DAYS.",
@@ -416,7 +417,7 @@ const TOWN := [
 
 	{"id": "smallhat", "from": 3, "gift": "thimble", "title": "The Small Hat", "lead": "It was on the hook. It's ALWAYS on the hook. Now there's just a hook, and a smell. LAVENDER.",
 		"stops": [
-			{"at": "laundry", "place": "basement", "hint": "Something smells of lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's NINE YEARS of thinking in that hat."]]},
+			{"at": "laundry", "place": "basement", "hint": "Something smells like lavender. The laundry basket, by the washer.", "talk": [["Norb", "It's a note. \"NORBERT. I washed your hat, for a surprise. Love, Mom.\""], ["Norb", "She WASHED it. You don't WASH a hat. You BRUSH it. On Sundays. With the NAP. There's NINE YEARS of thinking in that hat."]]},
 			{"at": "washer", "place": "basement", "hint": "It's still in there. The washing machine.", "talk": [["Norb", "\"DO NOT CLIMB IN.\" I'm not climbing. I'm LEANING."], ["Norb", "I can see it. It's right at the back. It looks... far AWAY. It looks... SMALL."], ["Norb", "I'll just lean a bit more. It's fine. I've got excellent..."], [null, "meow"], ["Norb", "Biscuits. No. Biscuits, that's the DIAL. Don't SIT on the..."], [null, "splash"]], "story": "lt_town"}],
 		"at": "@Mom", "hint": "Mom's got a sock in her hand. ONE sock. She'll be in the kitchen.", "talk": [["Mom", "That's another odd one. Where do they all GO, Norbert?"], ["Norb", "..."]],
 		"q": ["\"The dryer eats them.\"", "\"They're waiting for somebody.\"", "\"It's the GOVERNMENT.\""], "right": 1,
@@ -435,7 +436,7 @@ const TOWN := [
 
 	{"id": "notreal", "from": 4, "gift": "cubefedora", "title": "None Of This Is Real", "lead": "Kiran's made a video game. It's about a man in a town, and nothing in the town makes SENSE. ...Kiran. That's just MONDAY.",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's got something to show you, at Circuit Barn. It goes on your HEAD.", "talk": [["Kiran", "So you put it on, man, and you're IN it. It's the whole town. I did it from memory."], ["Norb", "Have you done my HOUSE?"], ["Kiran", "I've done the front."], ["Norb", "What about the people?"], ["Kiran", "They've got two lines each. I ran out of tapes."], ["Norb", "I'll know. I'll know STRAIGHT away. You can't fool a man who's been watching reality this closely for thirty four years."], ["Kiran", "Okay, man. Hold still. Mind your glasses."], [null, "clunk"]], "story": "sm_street"}],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's got something to show you, at Circuit Barn. It goes on your HEAD.", "talk": [["Kiran", "So you put it on, man, and you're IN it. It's the whole town. I did it from memory."], ["Norb", "Have you done my HOUSE?"], ["Kiran", "I've done the front."], ["Norb", "What about the people?"], ["Kiran", "They've got two lines each. I ran out of tapes."], ["Norb", "I'll know. I'll know RIGHT away. You can't fool a man who's been watching reality this closely for thirty four years."], ["Kiran", "Okay, man. Hold still. Mind your glasses."], [null, "clunk"]], "story": "sm_street"}],
 		"at": "@Kiran", "place": "pudding", "hint": "He wants a review. Kiran, at Circuit Barn. Out of ten.", "talk": [["Kiran", "So? What do I put on the box? I need a quote. From a gamer."], ["Norb", "..."]],
 		"q": ["\"It isn't real.\"", "\"It needs a better tree.\"", "\"9 out of 10. The hat's not right.\""], "right": 2,
 		"wrong": ["He knows. He MADE it. That's like telling a baker about bread.", "He's got a list of trees. He got upset about the trees.", ""],
@@ -669,7 +670,7 @@ const TOWN := [
 		"stops": [
 			{"at": "sockpile", "place": "moon", "hint": "Lost Property, on the Moon. Start at the top of the pile.", "talk": [["Norb", "They're all left socks. ALL of them. Somebody's choosing."], ["Norb", "And they've been WASHED. And there's a tag. \"CEDRIC. BIT SHY.\" They've NAMED them."]], "mini": "turns:socks", "turn": true, "then": [["Norb", "Folded. Washed. Name tags. You don't do that to a thing you've STOLEN."]]},
 			{"at": "lostshelf", "place": "moon", "hint": "Look through the labeled boxes at the back.", "talk": [["Norb", "\"PLUNKETT, N.\" There's a box with my name on it."], ["Norb", "\"BIRTHDAY WISHES, UNUSED. 1996 TO NOW.\""], ["Norb", "...I didn't lose those. I just stopped making them."]]}],
-		"at": "@Vleem", "place": "moon", "hint": "There's a Vleem in the Moon's parking lot who smells of fabric softener.", "talk": [["Norb", "Ma'am. You've got fluff on your lanyard."], ["Vleem", "Oh! I'm only here for the parking."]],
+		"at": "@Vleem", "place": "moon", "hint": "There's a Vleem in the Moon's parking lot who smells like fabric softener.", "talk": [["Norb", "Ma'am. You've got fluff on your lanyard."], ["Vleem", "Oh! I'm only here for the parking."]],
 		"q": ["You're running a DATING agency", "You're building a giant FOOT", "You felt sorry for them"], "right": 2,
 		"wrong": ["They're all left ones! We did hold a dance. It just went around in a circle!", "Not any MORE.", ""],
 		"after": [["Vleem", "They were all by themselves! Behind the machine! In the dark!"], ["Norb", "So you brought them HERE."], ["Vleem", "Now they've got forty thousand friends."], ["Norb", "...That's the nicest crime I've ever solved."], ["Vleem", "We think everybody should get picked up, eventually."]],

@@ -248,7 +248,7 @@ func _phone() -> void:
 		return
 	await talk([["Norb", "..."], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "Who wants to KNOW?"], ["Voice", "It's only for the form."], ["Norb", "..."], ["Norb", "(She said don't tell them there's nobody HOME. She never said what to do if they asked for an ADULT.)"]])
 	var i := await pick("ev_said", ["\"No. There isn't one.\"", "\"Not HERE. There never has been.\"", "\"That's CLASSIFIED. It's a no.\""])
-	await talk([["Voice", ["Not one? Not even a small one?", "Never? Goodness. How have you all managed?", "Is that the \"no\", at the end there?"][i]], ["Norb", ["You heard me. It's just some GUY.", "We've been LUCKY.", "That's a matter of public RECORD."][i]], ["Voice", "Then I'll put \"none\". Sorry to have bothered you. Somebody will be along."], ["Norb", "Who'll be along?"], [null, "click"], ["Norb", "They hung UP."],
+	await talk([["Voice", ["Not one? Not even a small one?", "Never? Goodness. How have you all managed?", "Is that the \"no\", at the end there?"][i]], ["Norb", ["You heard me. It's just some GUY.", "We've been LUCKY.", "That's a matter of public RECORD."][i]], ["Voice", "Then I'll put \"none\". Sorry to have bothered you. Somebody will be along."], ["Norb", "Who'll be along?"], [null, "tick"], ["Norb", "They hung UP."],
 		["Norb", "Ha. They got NOTHING out of me. Name, rank, nothing."], ["Norb", "...Number three. Bed."]])
 	s.done("ev_rang")
 

@@ -39,3 +39,6 @@
 - lakesays, "It Said It Back" (`game/extras/lake_says.gd`): the lake answers him. It's a lumber grader on his day off, testing the lake for an echo, and he thinks it's Norb. An echo can't go first, so the way through "jinx" is to say nothing. And then there's a third one. "shouts", "swan" and "jinx" are its games.
 - holdthis, "Don't Let Go" (`game/extras/hold_this.gd`): a man in a hard hat hands him a string. It's Some Kid, and it's how long grown-ups will hold a string, for the science fair. He's across the street with a notebook the whole time. "hold" is really held, and the poster at the end ("chart") has the player's own time on it. Regular Steve never lets go.
 - ransom, "Exact Change" (`game/extras/give_it_back.gd`): somebody has his harpsichord, and he never had one. Dot could not give hers away, so she kidnapped it. He pays, pushes it home, and then he sends Brad the same letter. "clips", "harp" and "clips2" are its games.
+
+## Doing (`game/extras/doing.gd`)
+- truthcon: he has to match Desmond's official drawing of him (tillery). hole9: real mini golf, with teeth that open and shut (putt). gator: he growls back at the toilet for as long as it growled (growl). tenderwar: after the answer he stands in for Hank and ducks Tammy's trays (trays).
