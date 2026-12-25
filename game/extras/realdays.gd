@@ -440,7 +440,7 @@ class Year extends Mini:
 		var y := area.position.y + 452
 		text(Vector2(area.position.x + 26, y), YEAR[at_][2] if seen.has(k) else "Something happens. My watch'll know.", 25, INK, Kit.bold)
 		text(Vector2(area.position.x + 26, y + 34), RealDays.day(k).note if seen.has(k) else "I haven't been up for that one yet.", 27, RED if seen.has(k) else Color("6a6450"), Kit.hand)
-		middle(Vector2(area.get_center().x, area.end.y - 14), "%s: look around      %s: close" % [Controls.key("move"), Controls.key("back")], 20, Color("5a5442"))
+		middle(Vector2(area.get_center().x, area.end.y - 14), "%s: close" % Controls.key("back"), 20, Color("5a5442"))
 
 
 ## For the picture of it: tests/minis.tscn --only=realdays:year

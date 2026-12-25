@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.63.1"
+const VERSION := "0.63.2"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -508,6 +508,7 @@ func settings() -> void:
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
 		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up. Hold %s to hurry a whole talk along. Each save keeps its own." % Controls.key("use")],
 		[func() -> String: return "Button hints: " + ["while they're new", "always", "never"][Settings.hints], func(way: int) -> void: Settings.hints = posmod(Settings.hints + way, 3); Settings.save(), 1, "What each button does, along the bottom. \"While they're new\" brings them back if you stand still for a bit."],
+		[func() -> String: return "Green arrow: " + ("on" if Settings.arrow else "off"), func(_w: int) -> void: Settings.arrow = not Settings.arrow; Settings.save(), 1, "Off, and you find your own way by the map (%s). It still shows where there's no map to go by." % Controls.key("map")],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking. Each save keeps its own."],
 		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, "Thunder, bonks and abductions, in a controller."],
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
@@ -1022,6 +1023,7 @@ func leads(to: Array) -> bool:
 func lead(to: Array) -> void:
 	if not leads(to): return
 	errand = to
+	if not UI.arrowed(): return bark(Fresh.of(["Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "It's on the map. So it's REAL."]))
 	bark(Fresh.of(["The arrow knows. I've had a WORD with it.", "Right. I've got a heading. I've got a PURPOSE.", "On foot. It's how the pigeons did it.", "Thataway. I'd have gone thataway ANYWAY.", "I'm not lost. I'm being ESCORTED.", "Follow the arrow. It hasn't lied to me YET.", "It's pointing at it. It's a bit rude, but it's CLEAR.", "All right. Lead on. Not too fast.", "I've got the coat, I've got the legs, I've got the direction. That's all three."]))
 
 
