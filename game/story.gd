@@ -2925,13 +2925,19 @@ func _five() -> Array:
 
 	{"id": "alarm", "place": "home", "spot": "tea", "hour": 12.0, "need": ["alarmed"], "title": ["MEANWHILE, UPSTAIRS FROM EVERYONE", "The Audit"], "gives": ["form"],
 		"cast": func() -> void:
-			g.place.person("Glorna", 65.4, 12.7, 150)
-			g.place.person("Mom, bowling", 67.8, 12.7, 200)
-			g.place.person("Zib", 63.7, 12.5, 60),
+			g.place.person("Glorna", 67.3, 10.75, 0, "sit") # round the table, like people do
+			g.place.person("Mom, bowling", 65.7, 11.6, 90, "sit")
+			g.place.person("Zib", 66.2, 10.75, 0, "sit")
+			for i in 4:
+				if G.place == "home" and not g.place.things.has("teachair%d" % i):
+					g.place.put("chair", [67.3, 65.7, 66.2, 67.0][i], [10.7, 11.6, 10.7, 12.6][i], [0, 90, 0, 180][i], {}, {"id": "teachair%d" % i, "free": true, "name": "", "look": "Four chairs. I've only ever needed the ONE."}),
 		"run": func() -> void:
 			g.lock()
+			g.norb.position = Vector3(67.0, 0, 12.55)
+			g.norb.turn(PI, true)
+			g.norb.pose = "sit"
 			g.ui.fade(0.0, 0.6)
-			g.cam(Vector3(66.4, 0, 12.4), 9.0)
+			g.cam(Vector3(67.2, 0, 12.4), 7.5)
 			await g.wait(0.6)
 			await say("Mom, bowling", "So you see, honey, it was only ever a playdate.")
 			await say("Glorna", "More tuna, Zib? Norbert's had three.")
@@ -2946,7 +2952,7 @@ func _five() -> Array:
 			await say("Glorna", "Since NINETEEN EIGHTY NINE. Boys, hide the tuna!")
 			var a := g.place.person("The Auditor", 68.4, 15.6, 200)
 			a.set_meta("always", true)
-			await g.walk(a, Vector3(69.3, 0, 12.8), 1.6, 270) # where he can be seen, and everybody else can too
+			await g.walk(a, Vector3(70.1, 0, 12.1), 1.6, 270) # where he can be seen, and everybody else can too
 			await say("The Auditor", "Good afternoon. I have wiped my feet. Please do not get up. I will only be looking at everything.")
 			g.hush()
 			g.loose()
@@ -2990,6 +2996,8 @@ func _five() -> Array:
 			await say("Norb", "Then how do I GET there?")
 			await say("Zib", "...We could take Mother's car.")
 			g.hush()
+			g.norb.pose = "stand"
+			for i in 4: g.place.remove("teachair%d" % i)
 			g.give("form", true)
 			g.cam_back()
 			g.loose()
