@@ -939,7 +939,7 @@ func look(id: String) -> void:
 		var shrugs: Array = other().SHRUGS
 		g.bark(other().LOOKS.get(id, shrugs[absi(id.hash()) % shrugs.size()]))
 		return
-	g.bark(q.look if q.look != "" else Glances.of(id))
+	g.bark(LookedTwice.of(id, q.look) if q.look != "" else Glances.of(id))
 	if q.look != "" and not G.looked.has(id):
 		G.looked[id] = true
 

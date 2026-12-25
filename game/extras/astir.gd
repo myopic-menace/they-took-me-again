@@ -19,7 +19,7 @@ const ROWS := [
 		{"a": "A casserole dish, with a plant in it. There's a label. \"PROPERTY OF {b}.\" It's been written over ANOTHER label.", "b": "It's the dish. It's in {a}'s own recycling. The ribbon's still ON.", "n": "The dish. It's in the bushes. A goose is SITTING in it. He looks settled."},
 		"They're sharing it. It goes back and forth on Sundays."],
 	["wave", "the wave", "I waved at {b}. A FULL wave. From the shoulder. And I got nothing.", "I nodded! I had both hands full. It was a really BIG nod.", "Somebody waved, and somebody didn't. That's how WARS start.",
-		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a shop dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
+		{"a": "A diary page, in the grass. \"Saw {a}. Pretended to be a HEDGE.\" It's signed. It's {b}'s.", "b": "It's a photo, from the Post. That's {b}, in the back. That's the biggest nod I've ever SEEN. There's motion blur.", "n": "It's a store dummy, in a coat like {b}'s. Somebody's left it by the road. {a} waved at a DUMMY."},
 		"They wave at each other now. It's gone too far. They can't STOP."],
 	["park", "the parking space", "That's my space. Everybody knows it's my space. {b} was in it for ELEVEN MINUTES.", "There's no name on it. I looked. I looked for a name for eleven minutes.", "It's about a space. I don't think it's about the space.",
 		{"a": "There's a name on it. It's under a leaf. It says \"{a}\". The leaf's been TAPED DOWN.", "b": "I've measured it. This isn't the space. {a}'s space is the NEXT one over.", "n": "It's not a parking space. It's a loading bay for the library. They've BOTH got a ticket."},
@@ -55,7 +55,7 @@ const ROWS := [
 		{"a": "There's a clothespin on it. Socks don't PIN themselves. {b} was using the line.", "b": "The weather report. \"Gusts. Hold on to your socks.\" It's in the Post. {b}'s in the clear.", "n": "It's MY sock. ...Oh no. It's my sock. I've been looking for him since JUNE."},
 		"The socks are a pair now. One each. They're trying it."],
 	["advice", "the haircut", "I asked {b} what they thought of my hair. And they said, \"It's hair.\"", "It IS hair. I panicked. It was a compliment by the time I got home.", "Is it different? I didn't like to say it was different. Is it?",
-		{"a": "It's a note. {b} wrote it. \"THINGS TO SAY INSTEAD OF 'MY GOD'.\" Number four's \"It's hair.\"", "b": "A letter, not posted. \"Dear {a}. I think your hair's WONDERFUL. I only said it's hair.\" It's four pages long.", "n": "It's a hat. It's not hair. {a} had a brown HAT on. All DAY."},
+		{"a": "It's a note. {b} wrote it. \"THINGS TO SAY INSTEAD OF 'MY GOD'.\" Number four's \"It's hair.\"", "b": "A letter, never mailed. \"Dear {a}. I think your hair's WONDERFUL. I only said it's hair.\" It's four pages long.", "n": "It's a hat. It's not hair. {a} had a brown HAT on. All DAY."},
 		"They've got the same haircut. It suits one of them."],
 ]
 
