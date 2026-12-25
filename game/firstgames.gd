@@ -15,6 +15,7 @@ static func play(which: String, with := {}) -> Mini:
 		"rack": return Rack.new()
 		"numberplate": return Numberplate.new()
 		"mail": return Envelopes.new()
+		"aloud": return Aloud.new(with)
 		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
@@ -1902,3 +1903,170 @@ class Envelopes extends Mini:
 		draw_rect(r, UI.LINE, false, 2)
 		if show_ > 0.0: middle(area.position + Vector2(440, 454), "Norb: \"%s\"" % (POST[order[n]][3] if ok else "...No. That one's the other one. FOCUS."), 22, UI.GREEN if ok else Color("ff9a7a"))
 		else: middle(area.position + Vector2(440, 454), "%d of %d" % [n + 1, POST.size()], 20, UI.TEXT)
+
+
+# ================================================================ reading one out loud
+
+## The Reading Room. He reads a report the way he wrote it, and he picks which words get SAID. Two a line, that's all the breath he's got.
+class Aloud extends Mini:
+	## For each report, three lines: [the words, the ones they came for, who can't stand it, and what they say].
+	const REPORTS := [
+		[["There is a hum under Maple Street.", ["hum", "under"], "Taupe", "It's UNDER us?"],
+			["I asked the road, and the road said nothing.", ["nothing."], "Beige", "That's what WE say."],
+			["And that is exactly what a road would say.", ["exactly", "would"], "Taupe", "It IS. It IS what it'd say."]],
+		[["The mail carrier says he walks alone.", ["says", "alone."], "Taupe", "He SAYS."],
+			["But I found two sets of footprints in the snow.", ["two"], "Beige", "I've gone cold."],
+			["And one of them was skipping.", ["skipping."], "Taupe", "WHO SKIPS?"]],
+		[["Figure one is a perfectly ordinary duck.", ["ordinary", "perfectly"], "Beige", "It never is."],
+			["Figure two is the same duck, from underneath.", ["same", "underneath."], "Taupe", "How did he get UNDERNEATH?"],
+			["I drew figure three while I was running.", ["running."], "Beige", "So THAT'S what the lines are."]]]
+	const SMALL := ["the", "a", "is", "of", "and", "i", "in", "he", "but", "that", "from", "one", "there"]
+	var line := 0
+	var word := -1
+	var clock := 0.0
+	var said: Array = [[], [], []] # which words he leaned on, line by line
+	var got: Array = [0.0, 0.0, 0.0]
+	var show_ := 0.0
+	var who := ""
+	var remark := ""
+	var lean := 0.0
+
+	func matters() -> int: return 1
+
+	func auto() -> void: end(1.0)
+
+	func lines() -> Array: return REPORTS[clampi(int(o.get("n", 0)), 0, 2)]
+
+	func words() -> PackedStringArray: return String(lines()[line][0]).split(" ")
+
+	func secs() -> float: return Settings.by(0.95, 0.66)
+
+	func breath() -> int: return 2 - said[line].size()
+
+	func step(dt: float) -> void:
+		if ended or t < 1.0: return
+		if show_ > 0.0:
+			show_ -= dt
+			if show_ <= 0.0:
+				if line == 2:
+					end(maxf(0.3, (got[0] + got[1] + got[2]) / 3.0), 0.1)
+					return
+				line += 1
+				word = -1
+				clock = 0.0
+				remark = ""
+			return
+		clock += dt
+		var w := words()
+		# they can feel a good one coming
+		var near := false
+		for q in [word, word + 1]: near = near or (q >= 0 and q < w.size() and w[q].to_lower() in lines()[line][1])
+		lean = move_toward(lean, 1.0 if near else 0.0, dt * 4.0)
+		if clock < (secs() * 1.6 if word == -1 else secs()): return
+		clock = 0.0
+		word += 1
+		if word >= w.size(): _hear_it()
+		else: Sound.play("blip", -14.0)
+
+	## What the two of them make of that one.
+	func _hear_it() -> void:
+		var l: Array = lines()[line]
+		var w := words()
+		var best := false
+		var small := ""
+		for q: int in said[line]:
+			if w[q].to_lower() in l[1]: best = true
+			elif w[q].to_lower().trim_suffix(".").trim_suffix(",") in SMALL: small = w[q].to_upper().trim_suffix(".").trim_suffix(",")
+		got[line] = 1.0 if best else (0.5 if said[line].size() else 0.3)
+		who = l[2]
+		remark = l[3]
+		if not best:
+			who = "Taupe" if l[2] == "Beige" else "Beige"
+			if small != "": remark = "He said \"%s\". Like it OWED him something." % small
+			elif said[line].size(): remark = ["That isn't where I'd have put it. ...It's BETTER.", "I've been reading that one all WRONG.", "Nobody else would've gone for that word."][line]
+			else: remark = ["He's holding back. There's something COMING.", "So QUIET. I can't bear it.", "He just let it lie there. What a PROFESSIONAL."][line]
+		show_ = Settings.by(2.8, 2.2)
+		Sound.play("good" if best else "blip", -8.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 1.0 or show_ > 0.0 or not Mini.pressed(e): return
+		get_viewport().set_input_as_handled()
+		if word < 0 or word >= words().size() or word in said[line]: return
+		if breath() <= 0:
+			Sound.play("bonk", -12.0)
+			return
+		said[line].append(word)
+		Sound.play("alert", -10.0)
+		var at := _spots()[word] as Rect2
+		poof(at.get_center(), "", UI.AMBER, 8)
+
+	## Where every word goes. Each has room for itself in capitals, so nothing moves when he leans on one.
+	func _spots() -> Array:
+		var px := 36
+		var gap := 15.0
+		var w := words()
+		var rows: Array = [[]]
+		var long := 0.0
+		for q in w.size():
+			var wide := Kit.bold.get_string_size(w[q].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			if long + wide > 700.0:
+				rows.append([])
+				long = 0.0
+			rows[-1].append([q, wide])
+			long += wide + gap
+		var l: Array = []
+		l.resize(w.size())
+		for r in rows.size():
+			var sum := -gap
+			for q: Array in rows[r]: sum += q[1] + gap
+			var x := area.position.x + 440.0 - sum / 2.0
+			for q: Array in rows[r]:
+				l[q[0]] = Rect2(x, area.position.y + (104.0 if rows.size() == 1 else 82.0) + r * 46.0, q[1], 42)
+				x += q[1] + gap
+		return l
+
+	func _agent(at: Vector2, c: Color, side: float, talks: bool) -> void:
+		var up := show_ > 0.0 and talks
+		var tip := side * (0.05 + lean * 0.16) + (sin(t * 22.0) * 0.03 if up else 0.0)
+		draw_rect(Rect2(at + Vector2(-62, -96), Vector2(124, 96)), Color("6a3a34")) # an armchair
+		draw_circle(at + Vector2(-52, -96), 14, Color("6a3a34")); draw_circle(at + Vector2(52, -96), 14, Color("6a3a34"))
+		draw_set_transform(at + Vector2(0, -14), tip, Vector2.ONE)
+		draw_rect(Rect2(-34, -76, 68, 80), c)
+		draw_colored_polygon([Vector2(-10, -76), Vector2(10, -76), Vector2(0, -44)], Color("efe8d8"))
+		draw_line(Vector2(0, -72), Vector2(0, -46), c.darkened(0.3), 5)
+		Net.Pic._oval(self, Vector2(0, -102), Vector2(21, 25), Color("e2c6a8"))
+		draw_rect(Rect2(-21, -126, 42, 12), c.darkened(0.25)) # the hair. It's hard to say what color
+		for q: float in [-1.0, 1.0]:
+			draw_circle(Vector2(q * 8, -102), 2.4 + lean * 1.6 + (1.5 if up else 0.0), Color("2a2420"))
+			draw_line(Vector2(q * 30, -58), Vector2(q * (20 - lean * 14), -24 - lean * 60), c.lightened(0.08), 11)
+		if up: Net.Pic._oval(self, Vector2(0, -89), Vector2(5, 7), Color("5a2a24"))
+		else: draw_line(Vector2(-5, -89), Vector2(5, -89), Color("5a2a24"), 2.5)
+		draw_set_transform(Vector2.ZERO)
+
+	func _draw() -> void:
+		frame("OUT LOUD", "%s on a word to SAY it. Two to a line, that's all the breath he's got." % Controls.key("use"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
+		var a := r.position
+		draw_rect(r, Color("7a4a3a"))
+		for q in 3: # his reports, bound
+			draw_rect(Rect2(a + Vector2(0, 178 + q * 62), Vector2(840, 6)), Color("4a2a20"))
+			for i in 52: draw_rect(Rect2(a + Vector2(4 + i * 16, 136 + q * 62 + (i * 7 + q * 5) % 9), Vector2(13, 42 - (i * 7 + q * 5) % 9)), Color("c8b088").darkened(0.12 * ((i * 5 + q) % 4)))
+		draw_rect(Rect2(a + Vector2(0, 322), Vector2(840, 44)), Color("5a3a2c"))
+		draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("f4eedc")); draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("a89c80"), false, 3)
+		_agent(a + Vector2(150, 344), Color("cdb896"), 1.0, who == "Beige")
+		_agent(a + Vector2(690, 344), Color("a99a86"), -1.0, who == "Taupe")
+		var big: float = 1.0 if show_ <= 0.0 and word in said[line] else 0.0
+		FirstGames.norb(self, a + Vector2(420, 352), sin(t * 2.0) * 0.03, false, big, 1.3)
+		draw_colored_polygon([a + Vector2(384, 278), a + Vector2(420, 288), a + Vector2(456, 278), a + Vector2(456, 306), a + Vector2(420, 316), a + Vector2(384, 306)], Color("8a5a44")) # the book
+		draw_line(a + Vector2(420, 288), a + Vector2(420, 316), Color("5a3428"), 2)
+		var w := words()
+		var l := _spots()
+		for q in w.size():
+			var on: bool = q in said[line]
+			var b: Rect2 = l[q]
+			if q == word and show_ <= 0.0: draw_rect(b.grow_individual(6, 0, 6, 2), Color("f0c050"))
+			middle(Vector2(b.get_center().x, b.position.y + 33), w[q].to_upper() if on else w[q], 36, Color("b02418") if on else (Color("2a2a34") if q <= word else Color("6a6458")), Kit.bold)
+		if remark != "":
+			middle(area.position + Vector2(440, 454), "Agent %s: \"%s\"" % [who, remark], 22, UI.GREEN if got[line] >= 1.0 else UI.TEXT)
+		else:
+			for q in 2: draw_circle(area.position + Vector2(426 + q * 28, 447), 8, UI.AMBER if q < breath() else Color("3a3e44"))

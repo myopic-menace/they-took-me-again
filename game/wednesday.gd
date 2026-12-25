@@ -277,6 +277,12 @@ func steps() -> Array:
 			await say("Norb", ["The one you want is report 140. The hum. I did voices.", "The one you want is report 62. The mail carrier. You've got to do the WALK.", "The one you want is report 203. There's a diagram. It only works if it's read out LOUD."][i])
 			await say("Agent Taupe", ["He did VOICES.", "There's a WALK.", "We've had it upside DOWN."][i])
 			g.hush()
+			g.loose()
+			var how := await g.play(FirstGames.play("aloud", {"n": i}))
+			g.lock()
+			await say("Agent Taupe", "I felt that in my LANYARD." if how > 0.7 else "I know that one by heart. I've never heard it with THOSE words in it.")
+			await say("Agent Beige", "Could you do another? ...Could you do FOUR?")
+			g.hush()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
 				await g.ui.title("FOUR REPORTS LATER", "He did all the voices", 2.0)
