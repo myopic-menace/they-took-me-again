@@ -328,7 +328,7 @@ func _steps() -> Array:
 				await talk([["Makeup Lady", "There. You look like yourself, but on purpose."], ["Norb", "...My neck feels SEEN."]])
 				G.flags["tv_powder"] = true
 				G.cred += 2,
-			"@Snack Guy": func() -> void: await talk([["Snack Guy", "It's just the one table."], ["Norb", "Is it FREE?"], ["Snack Guy", "It's for crew."], ["Norb", "I've got a BADGE."], ["Snack Guy", "...That's a good badge."], [null, "munch"], ["Norb", "It's CELERY. It's a table of CELERY. Who HURT you?"]]),
+			"@Snack Guy": func() -> void: await talk([["Snack Guy", "It's just the one table."], ["Norb", "Is it free?"], ["Snack Guy", "It's for crew."], ["Norb", "I've got a BADGE."], ["Snack Guy", "...That's a good badge."], [null, "munch"], ["Norb", "It's CELERY. It's a table of CELERY. Who HURT you?"]]),
 			"@" + PAM: func() -> void: await talk([[PAM, "You're on at six. You'll say what you know, and we'll cut out most of it."], ["Norb", "Which bits?"], [PAM, "The bits with facts in."]]),
 			"@" + MIKE: func() -> void: await talk([[MIKE, "I've been recording this parking lot for an hour. There's a second hum."], ["Norb", "What did Rex say?"], [MIKE, "He said take it out."]]),
 			"@" + REX: _faced,
@@ -434,7 +434,7 @@ func _meet() -> void:
 	await talk([[REX, "You must be Norbert."], ["Norb", "..."], ["Norb", "...Hhhhhh."], [PAM, "Is he all right?"], [REX, "They all do it. Give him a second."], ["Norb", "I've got your MUG."]])
 	var i := await pick("tv_hello", ["\"I've seen every episode. TWICE.\"", "\"There was a mistake in episode forty one.\"", "\"Is that the REAL scarf?\""])
 	await talk([[REX, ["Twice! Pam. That's MORE than us. He's the one.", "...There was. Nobody ever wrote in. Pam, he's the one.", "...Pam. He's the one."][i]],
-		[REX, "Every town's got a man who KNOWS, Norbert. He's usually in a basement."], ["Norb", "I've got a DEHUMIDIFIER down there."], ["Norb", "And you READ them. All of them. You read my POSTS."], [PAM, "They come in the mail. Printed out. An envelope every Friday, for nine years."], ["Norb", "...From WHO?"], [PAM, "There's never a name. We thought it was you."], ["Norb", "I'd have used a better ENVELOPE."],
+		[REX, "Every town's got a man who KNOWS, Norbert. He's usually in a basement."], ["Norb", "I've got a DEHUMIDIFIER down there."], ["Norb", "And you READ them. All of them. You read my POSTS."], [PAM, "They come in the mail. Printed out. An envelope every Friday, for nine years."], ["Norb", "...From who?"], [PAM, "There's never a name. We thought it was you."], ["Norb", "I'd have used a better ENVELOPE."],
 		[REX, "I want you on the show. My Local Expert."], [PAM, "Here's your badge. It's laminated."],
 		[null, "item"], ["Norb", "It's LAMINATED."], [REX, "Show us three things this town's hiding, and we'll shoot tonight."], ["Norb", "Only THREE?"]])
 	g.cam_back()
