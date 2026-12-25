@@ -69,7 +69,7 @@ const SAYS := [
 	["Blurna", [], ["Have a nice time, dear. The panel's in the back. The coffee's on the left. I'd pick the panel.", "If you're sick, there's a bucket. If you're having fun, there's a form."]],
 	["Costume seller", [], ["Very convincing, sir. Slouch a little. ...Oh, you ARE.", "The beard's machine washable. The hat isn't. The hat's a commitment."]],
 	["Blad", [], ["ZIB? You came OUTSIDE? Is there a fire?", "I've got nine million viewers. It's my mom. She's got a lot of screens."]],
-	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first year."]],
+	["Professor Gloob", [], ["Thirty years I've taught humans. I'd give anything to MEET one. But where would you even look?", "The knee, the elbow, and the other knee. That's the whole first semester."]],
 	["Human Fan", [], ["I'm dressed as a \"Kevin\". It took me nine weeks. Do I look TIRED?", "I stood in a line for an hour! There was nothing at the end of it! It was so REAL!"]],
 	["Human Fan 2", [], ["I can't talk. I'm in character. I'm in a MEETING.", "How about this WEATHER? ...I've been practicing that since the spring."]],
 	["Mom", ["z_stage"], ["Are you nervous, sweetie? Look at the back wall. That's what my boy does. He's never been on a stage. He just likes a WALL."]],
