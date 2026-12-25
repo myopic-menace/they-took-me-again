@@ -2969,7 +2969,7 @@ func _five() -> Array:
 			await say("Glorna", "Take off that silly headband, dear. Shoes too. We're not animals.")
 			var shoes := await g.ask(["(Take them off.)", "\"My socks don't MATCH.\"", "\"It's a DISGUISE.\""])
 			await say("Glorna", ["Good boy. They can go by the door, next to hers.", "Nobody's do, dear. That's what the rug's for.", "And it's a very good one. I'd never have known, except for all of you."][shoes])
-			if shoes == 0: await say("Norb", "(There's a pair there already. They're BOWLING shoes. They're size SEVEN.)")
+			if shoes == 0: await say("Norb", "(There's a pair there already. They're BOWLING shoes. They're size FIVE.)")
 			await say("Glorna", "Your... that is, a certain SOMEONE is busy in the kitchen, and it's a surprise. So go on down to the basement and say hello to my Zib.")
 			await say("Norb", "Who's Zib?")
 			await say("Glorna", "Thirty four years old, lovely boy, never leaves his room. Always on that radio, going on about HUMANS.")
