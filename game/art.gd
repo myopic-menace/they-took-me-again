@@ -88,10 +88,13 @@ static func avatar(from: String) -> Texture2D:
 	return _kept[who]
 
 
-## A view for the way there, or nothing.
-static func view(place: String, spot := "") -> Texture2D:
-	if SPOTS.has(spot) and place == "pudding":
-		return pic("go-" + SPOTS[spot])
+## A view for the way there, or nothing. The ones with a window or a sky in them only come up when it looks like that outside.
+static func view(place: String, spot: String, hour: float) -> Texture2D:
+	var day := Hours.light(hour)
+	if place == "basement" and day: return pic("title-string") # no window in it
+	if place == "pudding":
+		if not day: return pic("go-" + SPOTS[spot]) if SPOTS.has(spot) else null
+		return pic("go-crossing")
 	if not VIEWS.has(place):
 		return null
 	var l: Array = VIEWS[place]

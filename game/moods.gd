@@ -57,7 +57,7 @@ static func small(id: String) -> String:
 static func now(g: Game) -> Array:
 	var l: Array = []
 	if G.fizz <= 0.05: l.append(["dry", "Out of fizz: can't run", "6fbf5f", "F"])
-	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Dangerously hydrated", "6fbf5f", "F"])
+	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Nearly out of fizz", "6fbf5f", "F"])
 	if on("sun"): l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
 	if on("damp"): l.append(["damp", "Damp" if g._damp < 0.6 else ("Moist" if g._damp < 0.95 else "Soggy, below the hat"), "6a9ad8", "W"])
 	if on("nerve"): l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])
