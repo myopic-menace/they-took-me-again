@@ -72,7 +72,7 @@ const TALK := {
 	},
 }
 ## His own forecasts, once WPUD has given him the job.
-const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having a row with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do ANYWAY.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I SAY.", "The sky's having an argument with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do ANYWAY.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
 var g: Game

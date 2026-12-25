@@ -11,7 +11,7 @@ const SAID := [
 	["ch8", "Regular Steve", [["Regular Steve", "HELLO, NORBERT. HOW ARE YOU."], ["Norb", "Fine. And yourself?"], ["Regular Steve", "..."], ["Regular Steve", "NOBODY HAS EVER GOT THAT FAR. I DID NOT LEARN THE NEXT PART."]]],
 	["ch8", "Kiran", [["Kiran", "I left the pigeon off an extra day. He just seemed really into it."], ["Norb", "He's a CAMERA, Kiran."], ["Kiran", "Everybody needs a weekend, man."]]],
 	["ch8", "Wanda", [["Wanda", "I've joined the league, hon. Thursdays, lane six."], ["Norb", "You didn't know which END to hold!"], ["Wanda", "I still don't. They've made me captain."]]],
-	["ch8", "Ms. Quill", [["Ms. Quill", "Somebody asked for the tax section. I've had to move everything again."], ["Norb", "Move it WHERE?"], ["Ms. Quill", "Poetry."], ["Norb", "Is it SAFE there?"], ["Ms. Quill", "Nobody's come in for poetry since 1988, Norbert. ...I'd made a display."]]],
+	["ch8", "Ms. Quill", [["Ms. Quill", "Somebody asked for the tax section. I've had to move everything again."], ["Norb", "Move it WHERE?"], ["Ms. Quill", "Poetry."], ["Norb", "Is it SAFE there?"], ["Ms. Quill", "Nobody's come in for poetry since 1998, Norbert. ...I'd made a display."]]],
 	["dayoff", "Mrs. Hendershot", [["Mrs. Hendershot", "I've had it framed, dear. \"STAYED ANYWAY.\" It's over the fireplace."], ["Norb", "Next to Harold?"], ["Mrs. Hendershot", "Over Harold. He'd have wanted to read it."]]],
 	["dayoff", "Sheriff Buckley", [["Sheriff Buckley", "I kept the duck, son."], ["Norb", "The WOODEN one?"], ["Sheriff Buckley", "He rides in the front. He's got his own seat belt."]]],
 	["dayoff", "Wanda", [["Wanda", "He mailed me the rest of that tip, sugar. In triplicate."], ["Norb", "How much WAS it?"], ["Wanda", "Three times too much."]]],

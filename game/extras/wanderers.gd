@@ -123,7 +123,7 @@ const TALES := {
 			"ask": ["He WAITS for you", "He's never on TIME"], "say": [
 			[["Duncan", "Waits?"], ["Norb", "If you're late. He just sits there. He's got a BOOK."], ["Duncan", "...I leave at four. On the dot."], ["Norb", "That's the PLUS, Duncan. That's what's WRONG with it."]],
 			[["Duncan", "And people LIKE that?"], ["Norb", "You get to see how things END."], ["Duncan", "...I've never seen how anything ends."]]]},
-		{"hi": [["Duncan", "I've packed it in. I asked Kiran for a job."], ["Norb", "What did he SAY?"], ["Duncan", "He said, \"Sure, man, get in.\""], ["Duncan", "So now there's two of us, and one van. And Gary."], ["Norb", "Who gets GARY?"], ["Duncan", "We take turns."], ["Duncan", "I brought the cup holders."], ["Norb", "...One EACH."]]}],
+		{"hi": [["Duncan", "I've closed the company. I asked Kiran for a job."], ["Norb", "What did he SAY?"], ["Duncan", "He said, \"Sure, man, get in.\""], ["Duncan", "So now there's two of us, and one van. And Gary."], ["Norb", "Who gets GARY?"], ["Duncan", "We take turns."], ["Duncan", "I brought the cup holders."], ["Norb", "...One EACH."]]}],
 		"after": [[["Duncan", "I waited for a man today. Twenty minutes. He CRIED."]], [["Duncan", "Gary's getting worse. I love him."]], [["Duncan", "I've got a book now. It's about vans."]]]},
 	"Milo": {"call": "I'm not lost.", "parts": [
 		{"hi": [["Milo", "I'm not lost."], ["Norb", "Who SAID you were?"], ["Milo", "My mom's lost. I know where I am."]],

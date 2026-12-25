@@ -131,7 +131,7 @@ const MORE := {
 		[["Rhonda", "I sat down today."], ["Norb", "WHERE?"], ["Rhonda", "Patio furniture. Eleven minutes. I very nearly bought it."]]],
 	"Tyler": [
 		[["Tyler", "I found the left handed spatulas."], ["Norb", "There ARE some?"], ["Tyler", "It's the same box. You just turn it around."]],
-		[["Tyler", "They finally gave me a name tag. It says \"TRAINEE\"."], ["Norb", "How long have you WORKED here?"], ["Tyler", "Two years. There's a lady who calls me Tray."]]],
+		[["Tyler", "They finally gave me a name tag. It says \"TAYLOR\"."], ["Norb", "Did you TELL them?"], ["Tyler", "It's been two years. He's kind of getting a raise."]]],
 	"Lyle": [
 		[["Lyle", "I had the dream again."], ["Norb", "With the RAKE?"], ["Lyle", "I got the rake out. I looked at you. And I said, \"No. He's not ready.\""], ["Norb", "...Thank you, Lyle."]],
 		[["Lyle", "Your mother brought you in once. You were six."], ["Norb", "I stayed in the CAR. You had to cut the air next to me, through the window."], ["Lyle", "I only charged her half."]]],
