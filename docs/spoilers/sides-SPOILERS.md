@@ -202,6 +202,17 @@ A painting's been thrown out, near the library. There's a lantern on the boat in
 - "Well, I hope they wiped their feet," says Mom. There are seven pairs of wet shoes on the mat. "Norbert? Did you use all the towels?"
 - Nobody ever explains it, and nobody should. Look at the one at home a few times afterward.
 - The small game (`Glass`) is a reading glass, moved over a dark painting.
+## The Other Basement (sd_spare.gd)
+There's a light on under Unit 2 at Stow & Go, and a bit of rug sticking out. It's his rug, with the burn on it. He follows it in, and he's in his basement.
+- A place of its own, `sd_spare`. It has his wallpaper and floor, whatever he's done to the real one lately (Paint.now). He needs three of six things that are wrong
+  with it: the tape's too neat, the grape's fresh, the label's in pencil, the bed's made, the poster was two for five dollars, and there's a blue cup he hasn't had since
+  he was five. All six point at Mom: she writes in pencil, and somebody's always made his bed.
+- Then he lays it over his own, in his head (`Same`: which one's different? No clock. After two misses, or a while, the right shelf glows).
+- Somebody's coming, and there's a basement with no Norb in it, so he sits down and he's the spare Norb. She dusts him. "Sit up, hon. You'll crease."
+- It's the spare. He lost a blue cup when he was five, and didn't drink anything till Friday, so ever since then she's bought one of everything to keep. "You think
+  they're REAL?" "I think you'd want your chair." There's no spare of her. That one he'll have to look after.
+- Home. Eleven cans, and one grape. It's a fresh one. "(Which one am I IN?)"
+- He can go back in whenever he likes. The string on the spare Board joins the Moon to the pharmacy, by mistake. Nobody follows that up.
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

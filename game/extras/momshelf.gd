@@ -15,6 +15,7 @@ const THINGS := {
 	"sd_knock": ["A Bit Of Pipe", "Two knocks means good night. I thought he knew.", "And the OTHER two?"],
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
 	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see ANYBODY."],
+	"sd_spare": ["A Grape", "This is the old one. He asked me to keep it, so he can compare.", "It's the CONTROL grape."],
 	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
 	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in FIRST. That's all I can say."],
 	"sd_sender": ["A Canceled Stamp", "He says it's been proved that he isn't him. I told him to eat something.", "I had to be SURE."],
@@ -191,7 +192,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var i := 0
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.72 + (i % 7) * 0.24, 1.025 - (i / 7) * 0.45, 0.0))
+		m.at(Vector3(-0.735 + (i % 8) * 0.21, 1.025 - (i / 8) * 0.45, 0.0))
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
@@ -211,6 +212,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_radio": m.box(Vector3(0, 0.1, 0), Vector3(0.11, 0.2, 0.07), Color("2a2a30")).box(Vector3(0, 0.165, 0), Vector3(0.115, 0.07, 0.075), Color("d8963a")).cyl(Vector3(-0.025, 0.2, 0), 0.015, 0.015, 0.02, steel).cyl(Vector3(0.025, 0.2, 0), 0.015, 0.015, 0.02, steel)
 		"sd_ducks": m.ball(Vector3(0, 0.08, 0), Vector3(0.075, 0.065, 0.06), Color("e8c83a")).ball(Vector3(0.05, 0.17, 0), Vector3(0.045, 0.045, 0.045), Color("e8c83a")).box(Vector3(0.1, 0.165, 0), Vector3(0.05, 0.015, 0.035), Color("e0762a")).cyl(Vector3(0.05, 0.1, 0), 0.045, 0.045, 0.02, steel)
 		"sd_hydrants": m.cyl(Vector3.ZERO, 0.05, 0.05, 0.12, steel).bar(Vector3(0.01, 0.06, 0), Vector3(0.05, 0.26, 0), 0.012, Color("c8a06a")).box(Vector3(0.056, 0.28, 0), Vector3(0.05, 0.06, 0.02), Color("d83a3a"))
+		"sd_spare": m.cyl(Vector3.ZERO, 0.03, 0.055, 0.05, Color("ffffff")).ball(Vector3(0, 0.075, 0), Vector3(0.036, 0.034, 0.036), Color("7a3a8a"))
 		"sd_knock": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.24, Color("b87a4a")).cyl(Vector3(0, 0.09, 0), 0.05, 0.05, 0.05, Color("d89a5a"))
 		"sd_ticket", "sd_hour", "sd_career":
 			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("a8d8a0"))
