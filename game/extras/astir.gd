@@ -112,7 +112,7 @@ const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.",
 
 ## They come in after him.
 const COMING := {"Mrs. Hendershot": "I saw you go in, dear. I saw me not be here.", "Sheriff Buckley": "I'm in, son. I was out being seen.", "Ms. Quill": "I was gone for six minutes. Nothing was misfiled, I hope.", "Kiran": "Hey, man. I was, like, right outside.",
-	"Wanda": "Coming, sugar. I was only getting some air.", "Dot": "Hands where I can see them.", "Mom": "I'm back, hon! Are you hungry?"}
+	"Wanda": "Coming, sugar. I was only getting some air.", "Dot": "I leave for four minutes.", "Mom": "I'm back, hon! Are you hungry?"}
 
 static var _in := 0.0
 static var _after := "" # what he was looking for, when he last looked

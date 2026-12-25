@@ -62,7 +62,7 @@ const SAW := {
 		"Ms. Quill": [["Ms. Quill", "You went through that very thoroughly {day}, Mr. Plunkett."], ["Norb", "Thank you."], ["Ms. Quill", "You put it back in no order whatsoever. I had to walk away."]],
 		"Kiran": [["Kiran", "Get any loot, man? I saw you digging."], ["Norb", "It's called EVIDENCE."], ["Kiran", "That's what I tell my mom, dude. She still wants it off the floor."]],
 		"Wanda": [["Wanda", "You had your whole arm in there {day}, sugar."], ["Norb", "I was WORKING."], ["Wanda", "Then you'll wash like a working man, before you touch my counter."]],
-		"Dot": [["Dot", "Saw you digging. Find anything?"], ["Norb", "It's EVIDENCE now."], ["Dot", "I'll give you a dollar for it."]],
+		"Dot": [["Dot", "Saw you digging. Find anything?"], ["Norb", "It's EVIDENCE now."], ["Dot", "I'd go to fifty cents."]],
 		"Regular Steve": [["Regular Steve", "YOU PUT YOUR ARM IN THE THING. THE THING DID NOT BITE YOU."], ["Norb", "They don't usually."], ["Regular Steve", "USUALLY. I WILL KEEP USING THE STICK."]],
 		"Brad": [["Brad", "What were you digging for {day}, bro?"], ["Norb", "The TRUTH."], ["Brad", "Was it at the bottom?"], ["Norb", "...It was mostly receipts."]],
 		"Gus": [["Gus", "Lose a calf?"], ["Norb", "WHAT?"], ["Gus", "That's how far in you were."]]},
