@@ -210,7 +210,7 @@ func rematch() -> void:
 	Flyer.tell("tub", {"n": roundi(sum * 100)})
 	Sound.play("win" if sum > was else "good")
 	g.ui.toast("Clean: %d out of 300" % roundi(sum * 100), "My best EVER. Somebody should be told." if sum > was else "Best: %d. I left a bit behind the ears." % roundi(was * 100), UI.AMBER)
-	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell of a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
+	g.bark(Fresh.of(["I SQUEAK. Listen. I squeak!", "I smell like a small pink shell. It's very DIGNIFIED.", "I'm pruney. I've got the hands of a WIZARD.", "I had another idea in there. It's gone. It was about HATS."]))
 	G.save()
 
 
@@ -266,7 +266,7 @@ func _steps() -> Array:
 	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me. It isn't her EYES I'm worried about. I've got Dad's aftershave on.", "at": "table", "need": ["sh_caught"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
-			await talk([[MOM, "I'm only popping these on the side. For nobody."], ["Norb", "Tenders. She's made TENDERS."], ["Norb", "And I don't NEED a shower. I found Dad's old aftershave. \"Stag At Dusk.\" It said to use a dab. I did a dab on EVERYTHING."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a stag in it."]]),
+			await talk([[MOM, "I'm only setting these on the counter. For nobody."], ["Norb", "Tenders. She's made TENDERS."], ["Norb", "And I don't NEED a shower. I found Dad's old aftershave. \"Stag At Dusk.\" It said to use a dab. I did a dab on EVERYTHING."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a stag in it."]]),
 		"on": {
 			"@Mom": func() -> void: await talk([[MOM, "I'm not looking, hon. I don't need to look."]]),
 			"table": func() -> void:
@@ -330,7 +330,7 @@ func _steps() -> Array:
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Norbert. I didn't shush it."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "Dude. Do you take REQUESTS?"]]),
 			"@Mrs. Hendershot": func() -> void:
-				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the side. I made double."]])
+				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the counter. I made double."]])
 				s.done("sh_done")},
 		"after": func() -> void:
 			box()["beaten"] = true

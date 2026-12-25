@@ -25,7 +25,7 @@ const CASES := [
 			{"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff knows about it. He KNOWS, and he's doing NOTHING.", "talk": [["Norb", "Sheriff. There's a man being murdered at the Plumley Arms. EVERY SATURDAY."], ["Sheriff Buckley", "Yep."], ["Norb", "And you've done NOTHING?"], ["Sheriff Buckley", "I went once. It was the cook. I had the lamb."], ["Norb", "You let her GO?"], ["Sheriff Buckley", "It's a dinner, Norbert. With actors. Take a tie."], ["Norb", "That's what they'd WANT you to think. Over LAMB."]], "story": "ca_in"}],
 		"at": "@Mom", "place": "pudding", "hint": "Mom's seen everything there is on television with a body in it. I'll ask Mom.", "talk": [["Mom", "Was it nice, honey? Did you have the lamb?"], ["Norb", "I solved a MURDER. And the dead man was CRYING, Mother. Under the sheet. I saw his shoes."], ["Mom", "Oh, the poor thing."], ["Norb", "He gets murdered every week. He says he LIKES it. So why's he crying?"]],
 		"q": ["It's the ONIONS. He dies next to the kitchen", "He really IS dead", "Nobody's ever told him how it ends"], "right": 2,
-		"wrong": ["They had the onions off, honey. It was on the board.", "He had soup, honey. You said he had soup.", ""],
+		"wrong": ["They were out of onions, honey. It was on the board.", "He had soup, honey. You said he had soup.", ""],
 		"after": [["Mom", "Well, he's under a sheet. And then they carry him out."], ["Norb", "And his script stops on page FOUR. \"He dies.\" That's all it SAYS."], ["Mom", "Imagine only ever getting the start of a thing."], ["Norb", "Two hundred nights. He's never found out who DID it."], ["Mom", "You could call him, honey. You like telling people things."], ["Norb", "..."], ["Norb", "I told him the whole thing. It took forty minutes. He GASPED, Mother. In the right place. Nobody's EVER gasped."]],
 		"truth": "Lester gets murdered at five past nine, and carried out. In four years nobody had told him who did it.", "end": "He calls on Sundays now. He's got theories. They're all wrong. They're WONDERFUL."},
 ]
@@ -139,7 +139,7 @@ func suspect(who: String) -> void:
 	night.talked.append(who)
 	var is_: Array = night.is[who]
 	var them: String = night.tells[who]
-	await talk([[who, MANNER[who]], ["Norb", "WHERE were you at nine o'clock?"], [who, claim(who)], ["Norb", "And who'd want to hurt HIM?"], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell of %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
+	await talk([[who, MANNER[who]], ["Norb", "WHERE were you at nine o'clock?"], [who, claim(who)], ["Norb", "And who'd want to hurt HIM?"], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell like %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
 	await spend("In the casebook: %s" % who)
 
 
@@ -515,7 +515,7 @@ func _steps() -> Array:
 			await talk([["Mrs. Applegate", "Good EVENING! Welcome to the Plumley Arms!"], ["Norb", "Where IS he? The man who gets MURDERED?"]]),
 		"on": {
 			"@Mrs. Applegate": func() -> void:
-				await talk([["Mrs. Applegate", "That's Lord Plumley, by the stairs. We don't have stairs. We say it for the mood."], ["Norb", "He's in TERRIBLE danger."], ["Mrs. Applegate", "At nine, my love. You've time for soup."], ["Norb", "I'm going to STAND by him. I'm not going to take my eyes off him."], ["Mrs. Applegate", "That's the spirit! Oh, is it nine?"]])
+				await talk([["Mrs. Applegate", "That's Lord Plumley, by the stairs. We don't have stairs. We say it for the mood."], ["Norb", "He's in TERRIBLE danger."], ["Mrs. Applegate", "At nine, my love. You've got time for soup."], ["Norb", "I'm going to STAND by him. I'm not going to take my eyes off him."], ["Mrs. Applegate", "That's the spirit! Oh, is it nine?"]])
 				await murder()
 				s.done("ca_told"),
 			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be MURDERED."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Watch the rug, I need the rug."]])}},

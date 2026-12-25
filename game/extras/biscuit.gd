@@ -483,7 +483,7 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	_find(p)
 	for id: String in HEARD:
-		if not _doors.has(id): bad.call("%s hasn't got a door" % id)
+		if not _doors.has(id): bad.call("%s doesn't have a door" % id)
 	if _doors.has("b1"):
 		for i in HEARD.b1.size():
 			if not hear(g, "b1"): bad.call("nothing's heard through a door")

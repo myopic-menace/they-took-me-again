@@ -285,7 +285,7 @@ static func use(s: Story, id: String) -> bool:
 		"ew_daisy":
 			if num("truce"): g.bark(["It's doing well. It gets a lot of COCOA.", "It's got a friend. There's TWO now."][n % 2])
 			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's HERE. And it's MIDNIGHT. I'll be ready. I'm ALWAYS up at midnight.")
-			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells of CHOCOLATE. Daisies don't smell of chocolate. I've smelled a lot of things for the FILE."][n % 2])
+			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's FLAT. That's two pairs of FEET.", "It smells like CHOCOLATE. Daisies don't smell like chocolate. I've smelled a lot of things for the FILE."][n % 2])
 		_:
 			var l: Array = UpPlaces.says[id]
 			g.bark(l[n % l.size()])

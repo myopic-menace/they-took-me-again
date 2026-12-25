@@ -1124,7 +1124,7 @@ class Balance extends Mini:
 
 
 class Dig extends Mini:
-	## Something's buried. Each hole smells of how far off it is.
+	## Something's buried. Each hole smells like how far off it is.
 	const W := 8
 	const H := 4
 	const JUNK := ["A stick.", "Another stick.", "One shoe. It's the Sheriff's.", "A ball. THE ball?", "The remote.", "A hot dog. It's been THROUGH things.", "More dirt. It's good dirt.", "A sock. A LEFT sock.", "A bone. I'm putting that BACK.", "A smaller hole."]

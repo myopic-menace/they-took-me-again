@@ -522,7 +522,7 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	_find(p)
 	for id: String in HEARD:
-		if not _doors.has(id): bad.call("%s hasn't got a door to knock at" % id)
+		if not _doors.has(id): bad.call("%s doesn't have a door to knock at" % id)
 	if _doors.has("u1") and not hear(g, "u1"): bad.call("nothing's heard through a door")
 	for id: String in Streets.LOTS:
 		if id[0] in ["u", "y", "w", "m", "g"] and id.length() < 4 and Streets.LOTS[id] == "locked" and Streets.corner(id).x < 52 and not HEARD.has(id): bad.call("nobody's in at " + id)

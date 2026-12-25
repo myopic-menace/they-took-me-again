@@ -26,7 +26,7 @@ const TRACES := {
 	"tickets": ["TICKETS", ["Ticket stubs. Eleven. Same seat. That's not a hobby, that's a POST.", "A bus ticket. Return. They CAME BACK. Why would you come back?"], ["%s was at the bus stop with a suitcase. Then they were back by supper.", "%s tears things in half and keeps the half. I've seen the halves."]],
 	"string": ["STRING", ["Forty yards of string. I've got string. I know what string MEANS.", "There's a knot in here I've never seen before. I've saluted it."], ["%s bought all the string at the Gulp 'n' Go. ALL of it. I needed some string.", "%s has got rope burn. In a small, neat way."]],
 	"ink": ["INK", ["There's ink on everything in here. There's a thumbprint. It's got BETTER HANDWRITING than me.", "An envelope, full of envelopes. Somebody's writing to SOMEBODY."], ["%s's got ink on their fingers. Nobody's owned a pen here since March.", "%s mails something every Thursday. They kiss it first. The mailman's asked me what to do."]],
-	"glue": ["GLUE", ["There's glue. I'm not stuck. I'm just CHOOSING to leave my hand here a minute.", "It's a model glue. There's no model. So where's the MODEL?"], ["I tried to take a cup off %s. It wouldn't come off %s.", "%s smells of glue, and success."]],
+	"glue": ["GLUE", ["There's glue. I'm not stuck. I'm just CHOOSING to leave my hand here a minute.", "It's a model glue. There's no model. So where's the MODEL?"], ["I tried to take a cup off %s. It wouldn't come off %s.", "%s smells like glue, and success."]],
 }
 
 ## [id, what it is, its three traces, what they say when they're found out, what Norb writes down, what they say when he asks how it's going]

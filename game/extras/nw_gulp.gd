@@ -90,7 +90,7 @@ func every(dt: float) -> void:
 	var was := left
 	left -= dt
 	if int(was) != int(left): _sign()
-	if was > 12.0 and left <= 12.0: g.bark("I haven't got all NIGHT. ...Well. I have.", who)
+	if was > 12.0 and left <= 12.0: g.bark("I don't have all NIGHT. ...Well. I do.", who)
 	if left <= 0.0:
 		slip("%s went away without anything." % queue[i][0])
 		g.bark("I'll try the other place.", who)
