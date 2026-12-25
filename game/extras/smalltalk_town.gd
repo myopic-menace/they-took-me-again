@@ -5,7 +5,7 @@ extends RefCounted
 const NEIGHBORS := {
 	"Mom": [
 		["I found a mug behind the couch. It's not one of ours.", ">Whose IS it?", "Well, it's ours now, hon."],
-		["What do you want for dinner?", ">Surprise me.", "It's meatloaf.", ">...I'm SURPRISED."],
+		["What do you want for supper?", ">Surprise me.", "It's meatloaf.", ">...I'm SURPRISED."],
 		["I called your cousin. I told her you're self employed.", ">I'm an INVESTIGATOR.", "I didn't want to worry her, hon."],
 		["#night", "You're up late.", ">I'm on a case.", "There's a plate in the oven. It's on a case too. Don't let it dry out."],
 		["#rain", "Take the umbrella, Norbert.", ">I've got a HAT.", "Then take it for the hat."],

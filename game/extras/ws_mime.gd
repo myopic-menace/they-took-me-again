@@ -25,7 +25,7 @@ const ACTS := [
 	["violin", "Playing the violin", ["Sawing his own arm off", "Putting on a long glove"], "That was the sad one. I did the happy one once, and everybody asked what was wrong."],
 	["window", "Cleaning a window", [BOX, "Stopping the traffic"], "Everybody says box! I put a little squeak in for you. Could you hear my squeak?"],
 	["umbrella", "An umbrella, in a wind", ["Hailing a cab", "Holding on to a balloon"], "I lost it. It went over the Gulp 'n' Go. It was my good one."],
-	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Gerald. He isn't there. He's never once been there, and I still miss him on weekends."],
+	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Philippe. He isn't there. He's never once been there, and I still miss him on weekends."],
 	["jar", "A jar that won't open", ["Wringing out a sock", "Giving a snake a hug"], "And then somebody ELSE does it, first go, and they say \"you must've loosened it\". I DID loosen it!"],
 	["bowl", "Bowling, badly", ["Letting a cat out", "Feeding a duck"], "Straight in the gutter! We're right above it, you know. I can hear them being better than me."],
 	["baby", "Getting a baby to sleep", ["Carrying the shopping", "Polishing a trophy"], "Shh. SHH! ...Sorry. I got carried away. Don't wake him. He's got my eyes."],

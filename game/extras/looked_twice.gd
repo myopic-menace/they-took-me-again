@@ -20,7 +20,7 @@ const AGAIN := {
 	"Dad's old workbench.": ["Everything's got an outline drawn around it. There's one outline with nothing in it. That's the iron.", "I dust it. I don't move anything. I just dust AROUND it."],
 	"It hums in B flat. I": ["I hummed back. We did a whole VERSE.", "It's warm, it's always in, and it's never asked me what I'm doing with my life."],
 	"A note from Mom: \"NO": ["There's another note under it. \"NEITHER IS THE HAMPER.\"", "It's empty. It's been empty since the note. We're both making a POINT."],
-	"It's so stuffy, it's": ["Hello, Gerald. ...He's thinking about it.", "I let him out once. He was back before I'd shut the door."],
+	"It's so stuffy, it's": ["Hello, Roland. ...He's thinking about it.", "I let him out once. He was back before I'd shut the door."],
 	"Me, age nine, in a c": ["There's a thumb in the corner. That's Dad's. It's a good one of him.", "I remember that day. I'd just found out about SATURN."],
 	"Plastic cover still ": ["I sat on it. It CRACKLED. Mom said \"Norbert\", from another room.", "There's a spot on the plastic. So it's WORKING."],
 	"Mom's stories. Dr. L": ["Now he's got a twin. The twin's got amnesia as well. They've been introduced four TIMES.", "It's an ad for mattresses. He looked right at me when he said \"tired\"."],

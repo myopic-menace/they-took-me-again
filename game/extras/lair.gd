@@ -312,7 +312,7 @@ static func people(p: Place) -> void:
 					sub("at").erase(q[0])
 		if sub("at").has("fort"): _put(p, "fort", sub("at").fort[0], sub("at").fort[1], sub("at").fort[2])
 	_throne(p)
-	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Gerald. He's a good listener.", "reach": 0.9})
+	if score().s > 85 and not p.things.has("lr_flies"): p.put("lr_flies", 4.7, 7.6, 0, {}, {"id": "lr_flies", "name": "The air", "free": true, "look": "It's so stuffy, it's got a SHAPE. I've named it Roland. He's a good listener.", "reach": 0.9})
 
 
 ## He's got a plan.

@@ -29,7 +29,7 @@ const PATIENTS := [
 	["Biscuit", "dog", [["His tail's wagging.", 2], ["He's showing you his paw.", 3], ["He's tilted his head.", 0], ["He's gone very stiff.", 1]]],
 	["Henrietta", "hen", [["She's fluffed right up.", 1], ["She's pecking your sleeve.", 3], ["She said \"bok?\"", 0], ["She's sitting down.", 2]]],
 	["Speedy", "tortoise", [["His head's gone in.", 1], ["His neck's coming out.", 2], ["He's taken a step.", 0], ["His mouth's open.", 3]]],
-	["Gerald", "goat", [["He's put his head down.", 1], ["He's eating your button.", 3], ["He's yelled.", 0], ["His tail's up.", 2]]],
+	["Milton", "goat", [["He's put his head down.", 1], ["He's eating your button.", 3], ["He's yelled.", 0], ["His tail's up.", 2]]],
 	["Captain", "parrot", [["He's fluffed right up.", 2], ["He said \"HELLO\".", 0], ["He's walking sideways.", 1], ["He's biting the table.", 3]]]]
 
 
