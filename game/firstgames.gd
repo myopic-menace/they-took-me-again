@@ -1803,7 +1803,7 @@ class Numberplate extends Mini:
 
 class Envelopes extends Mini:
 	## Evidence goes under the robe. Everything else goes back in the box, before she gets to the gate.
-	const POST := [["THE ELECTRIC COMPANY", "\"Your basement uses more than the bowling alley. Is everybody all right?\"", false, "That's CLASSIFIED."],
+	const POST := [["THE ELECTRIC COMPANY", "\"Your bill is MINUS nine dollars. Again. Is everybody all right?\"", false, "That's CLASSIFIED."],
 		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only one of you.\"", true, "She's a customer? She's THE customer?"],
 		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an APOLOGY. ...A small one."],
 		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't BRANSON."],
