@@ -182,6 +182,7 @@ static func _pass(s: Story) -> void:
 		g.loose()
 		return
 	Sound.play("paper")
+	if i == 3: await g.talk([["Norb", "(She passed it ON. Is she ALLOWED to do that?)"]])
 	await g.talk([[NOTES[i][1], NOTES[i][2]], ["Norb", "(%s)" % NOTES[i][3]]])
 	sub()["n"] = i + 1
 	miss.turn(0.0)
@@ -216,7 +217,7 @@ static func _hand_up(s: Story) -> void:
 	for c: Array in CLASS: g.face(p.folk[c[0] + AS], miss)
 	await g.wait(0.6)
 	await g.talk([["Everybody", "Ooooooooh."], [MISS, "..."], [MISS, "It was my first week. There were thirty of you, all sharpening. And I'd left the test on the BUS."], [MISS, "So I rang the bell. And you all ran outside, and it was the loveliest morning."],
-		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an UNDERSTANDING."], [MISS, "You'd given it a name."], ["Norb", "...Gerald."], ["Norb", "Gerald wouldn't go off for NOTHING. I TOLD them that."],
+		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an UNDERSTANDING."], [MISS, "You'd given it a name."], ["Norb", "...Belinda."], ["Norb", "Belinda wouldn't go off for NOTHING. I TOLD them that."],
 		["Norb", "That's ONE HOUR, Miss Frye."], [MISS, "...That's fair."]])
 	await g.ui.fade(1.0, 0.4)
 	for c: Array in CLASS: p.drop(c[0] + AS)
@@ -261,6 +262,7 @@ class Pass extends Mini:
 	## She's writing on the board. Hold the button, and the note goes along the row. When the chalk stops, let go, because she may turn around.
 	const NEED := 7.2 # seconds of passing, all told
 	const CAUGHT := ["She's reading it out. \"'Who rang the bell?' You've spelled 'bell' with a hat on it.\"", "She's reading it out. \"'Did anybody leave?' Nobody's leaving NOW, Norbert.\"", "She's reading it out. \"'Where's Miss Frye?' ...Eyes FRONT.\"", "She's kept that one. She's put it in a drawer. There's a drawer."]
+	const OVER_HERE := ["\"AND WHAT DID YOU DO?\"", "The chalk's stopped...", "She's coming OVER.", "She's got it. She's READING it.", "She's... passed it ON."] # the last one
 	const LINES := ["I WILL NOT RING THE BELL.", "I WILL NOT EAT WITH THE BELL.", "THE BELL IS NOT A PERSON.", "I WILL NOT PASS NOTES."]
 	enum Doing {WRITE, HUSH, LOOK}
 	var n := 0
@@ -274,6 +276,9 @@ class Pass extends Mini:
 	var wrote := 0.0
 	var kind := 1.0
 	var sent := 0.0
+	var part := 0 # how far along the last one is, and since when
+	var stage_t := 0.0
+	var miss_x := 522.0
 
 	func helped() -> void: kind = 0.7
 	func begin() -> void:
@@ -288,6 +293,9 @@ class Pass extends Mini:
 		if sent > 0.0:
 			sent += dt
 			if sent > 0.9 and is_inside_tree(): end(clampf(1.0 - caught * 0.2, 0.2, 1.0))
+			return
+		if n == 3:
+			_walk(dt)
 			return
 		told = maxf(0.0, told - dt)
 		if not robot: on = hold() and t > 0.5 and told <= 1.6
@@ -304,6 +312,20 @@ class Pass extends Mini:
 			told = 3.4
 			along = maxf(0.0, along - 0.3)
 			Sound.play("bonk", -6.0)
+		if along >= 1.0:
+			sent = 0.01
+			Sound.play("good", -4.0)
+
+	## The last one. She turns around, and she comes over, and she takes it. And then she passes it on.
+	func _walk(dt: float) -> void:
+		stage_t += dt
+		var was := part
+		for i in 4: if stage_t > [1.6, 2.3, 4.2, 6.6][i]: part = i + 1
+		doing = [Doing.WRITE, Doing.HUSH, Doing.LOOK, Doing.LOOK, Doing.LOOK][part]
+		if part == 0: wrote += dt
+		along = minf(0.42, stage_t * 0.2) if part < 4 else minf(1.0, along + dt * 0.45)
+		miss_x = lerpf(522.0, 440.0, smoothstep(2.4, 4.0, stage_t)) if part < 4 else lerpf(440.0, 706.0, along * 1.72 - 0.72)
+		if part != was and part in [1, 3]: Sound.play("tick" if part == 1 else "paper", -8.0)
 		if along >= 1.0:
 			sent = 0.01
 			Sound.play("good", -4.0)
@@ -334,7 +356,7 @@ class Pass extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("PASS IT ON", "Hold %s to pass it. Let go when the chalk stops" % Controls.key("use"))
+		frame("PASS IT ON", "Hold %s to pass it. Let go when the chalk stops" % Controls.key("use") if part < 2 else "")
 		var a := area.position + Vector2(24, 62)
 		draw_rect(Rect2(a, Vector2(832, 346)), Color("b8c89a"))
 		draw_rect(Rect2(a, Vector2(832, 150)), Color("a8c8d8"))
@@ -343,7 +365,7 @@ class Pass extends Mini:
 		for i in 4: # what she's written so far
 			var k := clampi(int(wrote * 7.0) - i * 26, 0, 26)
 			text(a + Vector2(176, 46 + i * 25), LINES[(i + n) % 4].left(k), 18, Color("e8ece0"), Kit.hand)
-		_miss(a + Vector2(522, 176))
+		if part < 2: _miss(a + Vector2(522, 176))
 		var from := Vector2(96, 262)
 		var to := Vector2([330.0, 500.0, 670.0, 756.0][n], 262)
 		var pal := [Color("2a2a2e"), Color("e8e8ee"), Color("3a4a78"), Color("e8e4dc"), Color("c8a878")]
@@ -356,10 +378,12 @@ class Pass extends Mini:
 		draw_line(Vector2(-17, -11), Vector2(0, 3), Color("c8c0a8"), 2)
 		draw_line(Vector2(17, -11), Vector2(0, 3), Color("c8c0a8"), 2)
 		draw_set_transform(Vector2.ZERO)
-		if doing == Doing.LOOK: draw_colored_polygon(PackedVector2Array([a + Vector2(522, 120), a + Vector2(0, 330), a + Vector2(832, 330)]), Color(1, 0.85, 0.5, 0.16 if not on else 0.4))
+		if part >= 2: _miss(a + Vector2(miss_x, 176 + 70.0 * smoothstep(2.4, 4.0, stage_t)))
+		if doing == Doing.LOOK and n < 3: draw_colored_polygon(PackedVector2Array([a + Vector2(522, 120), a + Vector2(0, 330), a + Vector2(832, 330)]), Color(1, 0.85, 0.5, 0.16 if not on else 0.4))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
-		if told > 0.0: middle(a + Vector2(416, 394), CAUGHT[(caught - 1 + n) % 4], 23, Color("ffb08a"), Kit.hand)
+		if told > 0.0: middle(a + Vector2(416, 394), CAUGHT[n] if caught == 1 else CAUGHT[3], 23, Color("ffb08a"), Kit.hand)
 		elif sent > 0.0: middle(a + Vector2(416, 394), "%s's got it." % ["Brad", "Officer Tweed", "The man with the ladder", "Steve"][n], 24, UI.GREEN, Kit.hand)
+		elif n == 3: middle(a + Vector2(416, 394), OVER_HERE[part], 24, UI.TEXT if part < 4 else UI.GREEN, Kit.hand)
 		else: middle(a + Vector2(416, 394), ["\"%s\"" % NOTES[n][0], "The chalk's stopped...", "She's LOOKING."][doing], 24, [UI.TEXT, Color("ffe08a"), Color("ff7a5a")][doing], Kit.hand)
 
 	## Mrs. Crisp, from the back, or not.
@@ -464,7 +488,7 @@ static func robot(g: Game) -> void:
 	for how in 3: # somebody a bit slow, somebody who never lets go, and somebody who never starts
 		var worst := 0
 		for go in 8:
-			var m := Pass.new({"n": go % 4})
+			var m := Pass.new({"n": go % 3})
 			m.robot = true
 			m.begin()
 			var late: Array = []
@@ -483,5 +507,11 @@ static func robot(g: Game) -> void:
 		if how == 1 and worst < 12: bad.call("he can just hold the button")
 		if how == 2 and worst > 0: bad.call("it passes itself")
 		print("ROBOT caught ", worst)
+	var last := Pass.new({"n": 3})
+	last.robot = true
+	last.begin()
+	for i in 600: last.step(0.02)
+	if last.sent <= 0.0 or last.caught > 0: bad.call("she's kept the last one")
+	last.free()
 	print("ROBOT one time")
 	G.extra.erase("sides")

@@ -50,12 +50,57 @@ const ECHO := {
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
+## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
+const WORD := {
+	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
+	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
+	"sd_hydrants": "Have you SEEN the hydrant on Maple Street? The west end. Go and look.",
+	"sd_knock": "There's a new sign up on Biscuit Street. The east end. It's got a TONE.",
+	"sd_ticket": "There's a ticket on that meter on Maple Street. There isn't a car.",
+	"sd_ladles": "Somebody's been drawing on Gravy Boulevard. In chalk.",
+	"sd_paper": "There's some paper on the green bench by the statue. I didn't like to look.",
+	"sd_lodge": "They're arguing at the lodge again. Something about 1904.",
+	"sd_sender": "The mailman's left you a slip. It's on a stick, outside your house.",
+	"sd_stand": "They've shut the lemonade stand. Maple Street, just west of you. There was a CLIPBOARD.",
+	"sd_radio": "There's a gnome on Gravy Boulevard, and he's facing the wrong way.",
+	"sd_boat": "Somebody's thrown out a painting on Maple Street. It's a boat.",
+	"sd_four": "There's a man on his own at the football field. He's been there a while.",
+	"sd_misprint": "There's still an old paper in that yellow box on Gravy Boulevard.",
+	"sd_key": "Something's shining in the fountain at City Hall. It's not a dime.",
+	"sd_whoever": "Has anybody looked in on Gunnar, at the flower shop? He's gone a bit pale.",
+	"sd_hour": "The middle school's calling your name. Out LOUD. The far end of Last Street.",
+	"sd_dog": "There's a dog waiting outside the pet shop. Maple Street, downtown. He looks like he's got a list.",
+	"sd_stood": "There's a man with some photographs, near Custard Street. The west end. He keeps holding them up.",
+	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
+	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
+}
+const QUIET := 240.0 # seconds that one waits, before anybody mentions it
+const STALE := 900.0 # and after this long it doesn't hold up the next one
+
 
 static func box() -> Dictionary: return Extras.box("sides")
+static func waited(id: String) -> float: return G.seconds - float(box().get("since", {}).get(id, 0.0))
+static func waiting() -> Array: return _sorted().map(func(f: GDScript) -> String: return f.SIDE.id).filter(func(k: String) -> bool: return at(k) == WAITING)
+
+
+## Somebody's mentioned it: it's in what's left to do, from then on.
+static func word() -> String:
+	if not Pace.open("sides"): return ""
+	for id: String in waiting():
+		if waited(id) < QUIET or not WORD.has(id) or G.seconds - float(box().get("word", {}).get(id, -9999.0)) < STALE or not file(id).can(Game.me.place): continue
+		if not box().has("word"): box()["word"] = {}
+		box().word[id] = G.seconds
+		return WORD[id]
+	return ""
+
+
+static func heard() -> Array: return waiting().filter(func(k: String) -> bool: return box().get("word", {}).has(k))
 
 
 ## What whoever's going by has to say about something he's finished, if they haven't said it yet.
 static func echo(who: String) -> String:
+	var news := word()
+	if news != "": return news
 	var said: Array = box().get("echo", [])
 	for id: String in ECHO:
 		if at(id) != DONE or not ECHO[id].has(who) or id + who in said: continue
@@ -95,6 +140,9 @@ static func done() -> int: return _sorted().filter(func(f: GDScript) -> bool: re
 static func put(id: String, how: int) -> void:
 	if not box().has("at"): box()["at"] = {}
 	box().at[id] = how
+	if how == WAITING:
+		if not box().has("since"): box()["since"] = {}
+		box().since[id] = G.seconds
 
 
 ## He's come across it.
@@ -125,7 +173,8 @@ static func finish(g: Game, id: String) -> void:
 	G.save()
 
 
-## When he gets to town, there may be something new in it. One at a time, and never more than two he hasn't finished.
+## When he gets to town, there may be something new in it. One at a time, and never more than two he hasn't finished. One he hasn't found
+## for a long while still waits, but it doesn't count.
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
 	if G.seconds < float(box().get("next", 0.0)): return
@@ -136,7 +185,8 @@ static func people(p: Place) -> void:
 			box()["next"] = G.seconds + REST * 2.0
 			f.call("people", p)
 			return
-	if l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
+	var out := l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == WAITING)
+	if out.size() > 5 or out.filter(func(f: GDScript) -> bool: return waited(f.SIDE.id) < STALE).size() > 2 or l.filter(func(f: GDScript) -> bool: return at(f.SIDE.id) == ON).size() > 1: return
 	for f: GDScript in l:
 		if at(f.SIDE.id) == NONE:
 			put(f.SIDE.id, WAITING)
@@ -205,7 +255,7 @@ static func medal(id: String) -> bool: return id == "sd_three" and done() >= 3
 
 static func left() -> Array:
 	if not Pace.open("sides") or _sorted().is_empty(): return []
-	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk around.", "Have a look around town, on the way to somewhere else."]]
+	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk around." if heard().is_empty() else "Somebody told me: \"%s\"" % WORD[heard()[0]], "Have a look around town, on the way to somewhere else."]]
 
 
 # ================================================================ for the missions
@@ -253,6 +303,21 @@ static func robot(g: Game) -> void:
 		if not Cases.next(id).is_empty(): bad.call("%s won't shut" % id)
 	for f: GDScript in _sorted(): put(f.SIDE.id, ON if f.can(g.place) else NONE)
 	if done() + listed().size() > 0: await g.play(Cases.Files.new())
+	for f: GDScript in _sorted():
+		if not WORD.has(f.SIDE.id): bad.call("nobody would mention %s" % f.SIDE.id)
+		elif not f.can(g.place): continue
+		G.extra.erase("sides")
+		put(f.SIDE.id, WAITING)
+		if word() != "" and G.seconds > QUIET: bad.call("they can't wait to tell him")
+		box().since[f.SIDE.id] = G.seconds - QUIET - 1.0
+		if word() != WORD[f.SIDE.id] or word() != "" or heard().size() != 1: bad.call("nobody mentions %s, or they never stop" % f.SIDE.id)
+	G.extra.erase("sides")
+	for i in 5: # he never finds a thing, and there's still something new
+		for f: GDScript in _sorted(): if at(f.SIDE.id) == WAITING: box().since[f.SIDE.id] = G.seconds - STALE - 1.0
+		box()["next"] = 0.0
+		people(g.place)
+	if waiting().size() != 5: bad.call("the ones he can't find hold up the rest: %d" % waiting().size())
+	G.extra.erase("sides")
 	for id: String in ECHO:
 		if file(id) == null: bad.call("nobody knows what %s is" % id)
 		for who: String in ECHO[id]:
