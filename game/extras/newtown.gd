@@ -10,7 +10,7 @@ const FEEL := ["Something's different. They've MOVED things. They think I won't 
 ## Or one of these, if it's the only game there's ever been, and there's nothing for it to be different from.
 const FIRST := ["Upstairs. It's got WINDOWS. Anybody could look out of one and see something.", "It's very BRIGHT up here. I don't know how she stands it.", "It's a normal day. That's the first thing that's wrong with it."]
 
-const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got eleven drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that."]
+const FACTS := ["Most drawers are empty. The other ones are the ones they WANT you to open.", "The average house has got eleven drawers and one battery. The battery's always DEAD.", "An empty box isn't empty. It's got a box's worth of nothing in it. They SHIP it like that.", "The junk drawer was invented by accident. Somebody put a battery down for a minute, in 1951. It's STILL there."]
 
 
 static func box() -> Dictionary: return Extras.box("newtown")
@@ -89,6 +89,41 @@ static func sure(p: Place, id: String) -> Array:
 				out.get_or_add(mine[0], []).append(l[j])
 		_sure[p.key] = out
 	return _sure[p.key].get(id, [])
+
+
+## How many of the drawers in any part of a place have got something in. The rest are empty.
+const SHARE := 0.34
+const BLOCK := 48.0 # how big a part is, in metres, where it's all one big place outdoors
+
+static var _odd := {} # place: {drawer: 1}, the ones with something in by chance
+
+## Whether there's something in this one, besides what's got to be. It's chance which, but not how many: every part of
+## every place has its share, so there's no street with nothing on it, and none with something in every drawer.
+static func by_chance(p: Place, id: String) -> bool:
+	sure(p, id)
+	if not is_same(_odd.get("sure"), _sure): _odd = {"sure": _sure}
+	if not _odd.has(p.key):
+		var parts := {}
+		for x: String in p.things:
+			if not Loot.full(p, x) or not Loot.KINDS.has(p.things[x].kind): continue # what he's been through doesn't count, or they'd fill up behind him
+			var at: Vector3 = p.things[x].at
+			parts.get_or_add(Vector2i(floori(at.x / BLOCK), floori(at.z / BLOCK)) if p.sky else Vector2i.ZERO, []).append(x)
+		var out := {}
+		var spare := 0.5 # what's left over from one part goes on to the next one
+		var keys := parts.keys()
+		keys.sort()
+		for part: Vector2i in keys:
+			var l: Array = parts[part]
+			var free := l.filter(func(x: String) -> bool: return sure(p, x).is_empty())
+			var due: float = l.size() * SHARE + spare
+			var n := clampi(floori(due) - (l.size() - free.size()), 0, free.size())
+			spare = clampf(due - floorf(due), 0.0, 1.0)
+			var turn := {}
+			for x: String in free: turn[x] = -log((_turn("chance%s/%s" % [p.key, x]) % 100000 + 1) / 100001.0) / Loot.LIKELY.get(Loot.sort(p, x), 0.3)
+			free.sort_custom(func(a: String, b: String) -> bool: return turn[a] < turn[b] if turn[a] != turn[b] else a < b)
+			for x: String in free.slice(0, n): out[x] = 1
+		_odd[p.key] = out
+	return _odd[p.key].has(id)
 
 
 ## Which of those places a thing is dealt to: they take turns, but not if there's nowhere there for it.
@@ -216,30 +251,40 @@ static func robot(g: Game) -> void:
 ## Whichever town it is, every last thing is in a drawer somewhere.
 static func _all_there(g: Game) -> void:
 	var was: Variant = G.extra.get("newtown")
-	var ps: Array = ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib"].map(func(k: String) -> Place: return g.get_place(k))
+	var ps: Array = ["basement", "pudding", "farm", "east", "mall", "hill", "bunker", "lake", "fair", "under", "con", "ship", "home", "moon", "zib", "up_town", "school"].map(func(k: String) -> Place: return g.get_place(k))
 	var short := {}
 	var odd := {}
 	var many := 0
 	var none := 0
 	var boxes := 0
+	var bare := {}
 	var first: Variant = G.flags.get("first_finds")
 	G.flags["first_finds"] = true
 	for n in 60:
 		begin(2000 + n)
 		var got := {}
 		for p: Place in ps:
+			var some := 0
+			var of := 0
 			for id: String in p.things:
 				if p.things[id].has("kind") and Loot.KINDS.has(p.things[id].kind):
 					var l := Loot.inside(p, id)
+					some += int(not l.is_empty())
+					of += 1
 					if l.any(func(k: String) -> bool: return Loot.FINDS.has(k) and k not in Loot.pool(p, id)): odd[id] = l
 					many += l.size()
 					none += int(l.is_empty())
 					boxes += 1
 					if l.size() > 5: push_error("ROBOT FAILED %d things in one drawer: %s %s" % [l.size(), p.key, id])
 					for k: String in l: got[k] = 1
+			var had: Array = bare.get_or_add(p.key, [of, some, some])
+			bare[p.key] = [of, mini(had[1], some), maxi(had[2], some)]
 		for k: String in Loot.FINDS:
 			if not got.has(k): short[k] = int(short.get(k, 0)) + 1
 	if not short.is_empty(): push_error("ROBOT FAILED not in every town: %s" % [short])
+	for k: String in bare:
+		if bare[k][0] >= 6 and bare[k][1] < bare[k][0] * 0.2: push_error("ROBOT FAILED %s is nearly bare: %d of %d" % [k, bare[k][1], bare[k][0]])
+	print("How many drawers there are in each, and the fewest and the most with something in: ", bare)
 	if not odd.is_empty(): push_error("ROBOT FAILED things that don't belong where they are: %s" % [odd])
 	print("%.2f things in a drawer, and %d in 100 of them empty" % [float(many) / boxes, none * 100 / boxes])
 	if many > boxes * 0.75 or none < boxes * 0.4 or none > boxes * 0.75: push_error("ROBOT FAILED there's too much in the drawers, or too little") # he said there was far too much
