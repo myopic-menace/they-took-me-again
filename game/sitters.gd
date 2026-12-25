@@ -17,7 +17,7 @@ const SAME := {
 
 ## Who's only heard. Whoever isn't here, and isn't anybody, is a speaker.
 const HEARD := {
-	"The Radio": "radio", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
+	"The Radio": "radio", "The Jukebox": "radio", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
 	"Norbs": "crowd", "Another voice": "dark", "A voice from above": "dark", "Somebody": "dark", "Somebody else": "dark",
 	"A Voice Under The Table": "dark", "Voice behind the curtain": "dark", "Somebody At The Door": "dark", "A human": "dark", "Winston": "dark"}
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]

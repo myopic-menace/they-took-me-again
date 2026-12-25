@@ -66,7 +66,7 @@ static func use(s: Story, id: String) -> bool:
 	box()["best"] = maxi(num("best"), good)
 	if good < m.need():
 		G.save()
-		await g.talk([Fresh.of([["Nurse Ginny", "There's a man asleep in the doctor's chair, hon, and a broken arm in the parking lot. It's all right. I went and got him."], ["Nurse Ginny", "You sent a walnut in to surgery."] if "WALNUT" in str(m.sent_in) else ["Nurse Ginny", "Well, they've all been somewhere. Don't listen so hard. Look at them."]])])
+		await g.talk([Fresh.of([["Nurse Ginny", "The doctor's had a long talk with a man about his walnut, hon. And there was a broken arm in the parking lot. It's all right. I went and got him."], ["Nurse Ginny", "You sent a walnut in to surgery."] if "WALNUT" in str(m.sent_in) else ["Nurse Ginny", "Well, they've all been somewhere. Don't listen so hard. Look at them."]])])
 		return true
 	var n := num("shifts") + 1
 	box()["shifts"] = n
