@@ -232,7 +232,7 @@ func steps() -> Array:
 			await say("Norb", "Okay. OKAY. Good evening, low orbit! Why did the chicken cross the road?")
 			await pick(["\"To get to the other SIDE!\"", "\"It was BREADED, and it RAN!\"", "\"I don't know. I gave up roads in April.\""],
 				[["Vleem", "And did it? ...Is it all right?"], ["Blurna", "THAT IS NOT A JOKE. THAT IS A RECIPE."], [""]])
-			await say("Norb", "I don't KNOW if it's all right. I gave up roads in April. I've only just gone back. They're very WIDE.")
+			await say("Norb", "I don't KNOW if it's all right. I gave up roads in April. I've only just gone back. They're very wide.")
 			await _roar()
 			await say("Norb", "...That wasn't the joke.")
 			await say("Plorb", "Subject... gave up... roads. Audience... delighted. Please continue.")
