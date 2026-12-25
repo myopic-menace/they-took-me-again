@@ -393,6 +393,7 @@ static func _grade(s: Story) -> void:
 	var out := {"pay": 0, "clean": 0, "done": 0}
 	await g.play(Grade.new({"out": out}))
 	if int(out.done) == 0: return
+	g.fair_pay(out, 5)
 	box()["graded"] = num("graded") + int(out.done)
 	box()["next"] = G.seconds + 300.0
 	if out.pay > 0: Purse.earn(g, out.pay, "For grading comics.")

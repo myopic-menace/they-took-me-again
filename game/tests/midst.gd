@@ -66,6 +66,9 @@ func _ready() -> void:
 	await away()
 	await news()
 	await held()
+	await cards()
+	await sidetracked()
+	await skips()
 	print("MIDST PASSED" if bad == 0 else "MIDST FAILED: %d" % bad)
 	Game.leave(0 if bad == 0 else 1)
 
@@ -210,3 +213,53 @@ func held() -> void:
 	check(g.busy == 0 and t < 60 * 8, "and after using something, %.0f s" % (t / 60.0))
 	get_tree().process_frame.disconnect(strolls)
 	g.place.drop("Dot")
+
+
+## A card on black isn't somebody who forgot the lights, and neither is one step turning into the next.
+func cards() -> void:
+	await g.ui.fade(1.0, 0.0)
+	g.ui.title("", "AN HOUR LATER", 1.5)
+	await frames(100)
+	check(g.busy == 0 and g.ui.black.color.a == 1.0, "it stays dark behind a card")
+	await frames(90)
+	g.story.parting = true
+	await frames(120)
+	check(g.ui.black.color.a == 1.0, "and from one step to the next")
+	g.story.parting = false
+	await frames(120)
+	check(g.ui.black.color.a == 0.0, "but not for good")
+
+
+## Off on a mission in the middle of something, and back.
+func sidetracked() -> void:
+	await jump("photos")
+	var s := g.story
+	s.go_aside("gt_crumbs")
+	await frames(30)
+	await read_on()
+	check(G.step_id == "gt_crumbs", "he's off on a mission")
+	s.come_back()
+	G.step += 1
+	s._enter()
+	await frames(30)
+	await read_on()
+	check(G.step_id == "photos" and str(s.now.get("sub", "")) != "", "and what he was in the middle of still says how it's done")
+
+
+## Norb can do a job by himself, but not for three stars.
+func skips() -> void:
+	var m := SpyGames.Decode.new({"msg": "TELL NOBODY"})
+	var over := []
+	var plays := func() -> void: over.append(await g.play(m))
+	plays.call()
+	await frames(5)
+	m.robot = true
+	for i in 3000:
+		if not over.is_empty(): break
+		await frames(1)
+	check(g.skipped and g.fair(3) == 1 and g.fair(0) == 0, "a job he skipped pays the least there is")
+	var out := {"pay": 9, "good": 5, "clean": 5}
+	g.fair_pay(out, 5)
+	check(out == {"pay": 2, "good": 4, "clean": 4}, "and so does a shift")
+	g.skipped = false
+	check(g.fair(3) == 3, "and one he did himself pays in full")
