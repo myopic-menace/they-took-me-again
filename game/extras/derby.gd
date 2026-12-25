@@ -240,7 +240,7 @@ static func hello(st: Story, who: String) -> bool:
 	var n := num("runs")
 	match who:
 		"Mavis":
-			await c.talk([["Mavis", ["Feet in, elbows in, and don't argue with the hay.", "There's two rules. Go down. Stop.", "The ducks have been told. They don't care.", "The brakes are your shoes. Wear good shoes.", "Last week a wardrobe won it. Nobody was in it."][n % 5]]])
+			await c.talk([["Mavis", ["Feet in, elbows in, and don't argue with the hay.", "There's two rules. Go down. Stop.", "The ducks have been told. They don't care."][n % 3]]])
 			await c.enter()
 		"Elmer":
 			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "That's a good fast run. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
