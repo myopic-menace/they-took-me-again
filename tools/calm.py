@@ -24,7 +24,7 @@ low, cap = collections.Counter(), collections.Counter()
 
 
 def files() -> list:
-    return sorted(glob.glob(ROOT + "/*.gd") + glob.glob(ROOT + "/extras/*.gd"))
+    return sorted(f for f in glob.glob(ROOT + "/*.gd") + glob.glob(ROOT + "/extras/*.gd") if os.path.basename(f) != "noel.gd")  # The Claus File stays as it is
 
 
 def learn() -> None:
