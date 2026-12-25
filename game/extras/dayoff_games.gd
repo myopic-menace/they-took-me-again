@@ -7,6 +7,11 @@ static func play(which: String) -> Mini:
 	match which:
 		"line": return Line.new()
 		"clouds": return Clouds.new()
+		"clouds2":
+			var m := Clouds.new()
+			m.sky = Clouds.MORE
+			m.said = "The Auditor: \"There is a good one coming. I have been SAVING it.\""
+			return m
 	return null
 
 
@@ -117,6 +122,12 @@ class Clouds extends Mini:
 		["hat", ["\"A fedora.\"", "\"A bowl of soup.\"", "\"A trilby.\""], ["Norb: \"We don't use that word in this YARD.\"", "The Auditor: \"It is upside down. That is how you lose soup.\"", "The Auditor: \"It is the same as yours. Is it FOLLOWING you?\""], 2],
 		["dish", ["\"A drum.\"", "\"A casserole.\"", "\"A class four saucer.\""], ["The Auditor: \"I have been told that before.\"", "The Auditor: \"With the lid on. ...I still have the lid.\"", "The Auditor: \"It is parked illegally. I will let it GO. It is my day off.\""], 1],
 		["blob", ["\"It's whatever you LIKE.\"", "\"It's a stapler.\"", "\"...\""], ["The Auditor: \"Then it is another duck. I decide. It is a DUCK.\"", "The Auditor: \"It is a STAPLER. It is going away. ...Goodbye, stapler.\"", "The Auditor: \"...\"  Norb: \"...\"  The Auditor: \"This is nice.\""], -1]]
+	## On his other days off.
+	const MORE := [
+		["boat", ["\"A waste.\"", "\"A sandwich.\"", "\"A boat.\""], ["The Auditor: \"THANK you.\"", "The Auditor: \"With a flag in it. For the owner.\"", "The Auditor: \"It is one of MINE. It got OUT.\""], 2],
+		["cow", ["\"A couch.\"", "\"A cow.\"", "\"EVIDENCE.\""], ["The Auditor: \"It has legs. It is coming for us very SLOWLY.\"", "The Auditor: \"Is it lost?\"  Norb: \"No. That's just how they look.\"", "The Auditor: \"Not today.\"  Norb: \"...Not today.\""], 1],
+		["dish", ["\"A lid.\"", "\"A saucer.\"", "\"...\""], ["The Auditor: \"I should be going.\"  Norb: \"You've got till MIDNIGHT.\"", "The Auditor: \"Yes. That one IS a saucer. It has been there since noon.\"", "Norb: \"...He's ASLEEP.\""], -1]]
+	var sky: Array = SKY
 	var n := 0
 	var at := 1
 	var tried := {}
@@ -134,19 +145,19 @@ class Clouds extends Mini:
 		if ended or on <= 0.0: return
 		on -= dt
 		if on > 0.0: return
-		if n >= SKY.size() - 1:
+		if n >= sky.size() - 1:
 			end(1.0, 0.2)
 			return
 		n += 1
 		tried = {}
 		good = false
-		said = ["", "The Auditor: \"There is another one. Who is SENDING them?\"", "Norb: \"Take your time. That's the whole POINT.\"", "The Auditor: \"I do not know what that one is.\"  Norb: \"Nobody does.\""][n]
+		said = ["", "The Auditor: \"Here comes another.\"", "Norb: \"No hurry.\"  The Auditor: \"None at ALL.\""][n] if sky == MORE else ["", "The Auditor: \"There is another one. Who is SENDING them?\"", "Norb: \"Take your time. That's the whole POINT.\"", "The Auditor: \"I do not know what that one is.\"  Norb: \"Nobody does.\""][n]
 
 	func _say(i: int) -> void:
 		if tried.has(i): return
 		tried[i] = true
-		said = SKY[n][2][i]
-		good = SKY[n][3] in [i, -1]
+		said = sky[n][2][i]
+		good = sky[n][3] in [i, -1]
 		Sound.play("chime" if good else "tick", -6.0)
 		if good: on = 3.4
 
@@ -185,12 +196,14 @@ class Clouds extends Mini:
 			"duck": [[-20, 26, 46], [30, 30, 48], [74, 24, 34], [104, 6, 18], [-58, -6, 24], [-70, -34, 34], [-112, -30, 11], [-126, -27, 8], [4, 8, 34]],
 			"hat": [[-120, 44, 16], [-90, 46, 18], [-60, 46, 20], [-20, 46, 22], [20, 46, 22], [60, 46, 20], [90, 46, 18], [120, 44, 16], [-44, 6, 32], [-40, -28, 30], [0, 0, 40], [0, -26, 30], [44, 6, 32], [40, -28, 30]],
 			"dish": [[-90, 34, 30], [-50, 40, 32], [-10, 42, 32], [30, 42, 32], [70, 38, 32], [96, 30, 26], [-126, 16, 13], [130, 14, 13], [-76, -2, 20], [-40, -8, 24], [0, -12, 26], [40, -8, 24], [76, -2, 20], [0, -46, 14]],
-			"blob": [[-60, 10, 34], [-20, -14, 40], [30, 6, 44], [70, 22, 28], [0, 30, 36], [-94, 24, 20]]}[SKY[n][0]]
+			"boat": [[-80, 30, 22], [-50, 40, 26], [-15, 44, 28], [20, 44, 28], [55, 40, 26], [84, 30, 22], [0, 4, 22], [-14, 8, 18], [16, 8, 18], [2, -24, 16], [2, -48, 10]],
+			"cow": [[-60, 0, 34], [-20, -4, 36], [20, -2, 36], [56, 2, 32], [96, -18, 24], [116, -10, 15], [84, -40, 8], [104, -42, 8], [-64, 40, 12], [-64, 56, 12], [-34, 40, 12], [-34, 56, 12], [34, 40, 12], [34, 56, 12], [62, 40, 12], [62, 56, 12], [-94, 2, 8], [-102, 14, 7]],
+			"blob": [[-60, 10, 34], [-20, -14, 40], [30, 6, 44], [70, 22, 28], [0, 30, 36], [-94, 24, 20]]}[sky[n][0]]
 		var a := clampf(on / 0.8, 0.0, 1.0) if on > 0.0 else 1.0
 		_puffs(l, c, Color(0.62, 0.74, 0.84, a), Vector2(4, 9))
 		_puffs(l, c, Color(1, 1, 1, a), Vector2.ZERO)
-		if good and SKY[n][0] == "duck": draw_circle(c + Vector2(-78, -42), 4, Color(0.3, 0.4, 0.5, a)) # once you've seen it
-		if good and SKY[n][0] == "hat": draw_rect(Rect2(c + Vector2(-70, 20), Vector2(140, 10)), Color(0.55, 0.68, 0.8, a))
+		if good and sky[n][0] == "duck": draw_circle(c + Vector2(-78, -42), 4, Color(0.3, 0.4, 0.5, a)) # once you've seen it
+		if good and sky[n][0] == "hat": draw_rect(Rect2(c + Vector2(-70, 20), Vector2(140, 10)), Color(0.55, 0.68, 0.8, a))
 		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(840, 42)), Color("4a8a3a"))
 		for i in 42: draw_line(r.position + Vector2(i * 20 + 6, 272), r.position + Vector2(i * 20 + 9 + (i % 3) * 2, 260), Color("4a8a3a"), 4)
 		var left := r.position + Vector2(300, 286) # the backs of two heads
@@ -206,4 +219,4 @@ class Clouds extends Mini:
 			var q := rect(i)
 			var here := i == at and on <= 0.0
 			draw_rect(q, Color("3a5a4a") if here else Color("22262a")); draw_rect(q, UI.GREEN if here else UI.LINE, false, 3)
-			middle(q.get_center() + Vector2(0, 8), SKY[n][1][i], 23, UI.DIM if tried.has(i) and not good else UI.TEXT, Kit.bold)
+			middle(q.get_center() + Vector2(0, 8), sky[n][1][i], 23, UI.DIM if tried.has(i) and not good else UI.TEXT, Kit.bold)

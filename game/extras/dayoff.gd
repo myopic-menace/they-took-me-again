@@ -62,16 +62,53 @@ static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or not over() or G.flags.has("resume") or G.special != "": return
 	if not p.things.has("ao_kept"): p.put("ao_note", 93.9, 32.9, 90, {"no": "5"}, Places.u("ao_kept", "Notice No. 5", "\"BENCH. ADEQUATE.\" And that's crossed out. \"NICE.\" ...He means ME.", {"free": true}))
 	if not p.folk.has(MEL): p.person(MEL, 95.4, 35.6, 20, "stand")
+	if G.seconds >= float(box().get("due", 0.0)) and not p.folk.has(AUD): # he put in for another day
+		var a := p.person(AUD, 93.2, 32.0, 90, "sit")
+		a.wear(_dressed(true))
+		if not p.things.has("ao_his"): p.put("ao_lid", 93.3, 33.1, 0, {}, {"id": "ao_his", "free": true, "y": 0.5})
+
+
+## His other days off, in order. He's getting better at it. After that they go around, a bit shorter.
+const VISITS := [
+	[[AUD, "Day Off, Two. I was late."], ["Norb", "YOU were late?"], [AUD, "There was a cloud. I pulled over."], ["Norb", "What did it look like?"], [AUD, "I am not at liberty to... No. I am. It was a DUCK."]],
+	[[AUD, "Day Off, Three. I have brought the stapler."], ["Norb", "To do some STAPLING?"], [AUD, "No. It is also having a day off."], ["Norb", "..."], ["Norb", "Hello, stapler."], [AUD, "It does not have to answer."]],
+	[[AUD, "Day Off, Four. I said \"some weather\" to a man at the bus stop."], ["Norb", "What did he SAY?"], [AUD, "He said, \"You can say that again.\""], ["Norb", "So what did you do?"], [AUD, "I said it again."]],
+	[[AUD, "Day Off, Five. I turned one down."], ["Norb", "One of YOURS?"], [AUD, "No. A cloud. It was not very good."], ["Norb", "You're getting PICKY."], [AUD, "I am getting picky. ...I will put that on the form. Under \"progress\"."]],
+	[[AUD, "Day Off, Six. Somebody in Filing asked me for one."], ["Norb", "A day OFF? What did you say?"], [AUD, "I said, \"Who will cover?\" It is what I always say."], ["Norb", "..."], [AUD, "And then I said that I would."], ["Norb", "..."], [AUD, "There is a chart now. It has stickers. Some of them are ducks."]]]
+const LATER := [
+	[[AUD, "I wasted a stamp this morning. I stamped the TABLE."], ["Norb", "How was it?"], [AUD, "Approved."]],
+	[[AUD, "Mrs. Hendershot kept me for forty minutes."], ["Norb", "What ABOUT?"], [AUD, "I could not tell you. It was marvelous."]],
+	[[AUD, "I have to be back by midnight."], ["Norb", "What happens at midnight?"], [AUD, "It is somebody else's turn."]]]
 
 
 static func hello(s_: Story, who: String) -> bool:
-	if who != MEL or not over() or s_.g.place.key != "pudding": return false
+	if not over() or s_.g.place.key != "pudding": return false
+	if who == AUD: return await _visit(s_)
+	if who != MEL: return false
 	var l := [[[MEL, "I'm not here officially. I just thought I'd stand where I stood."], ["Norb", "Is there anything to READ?"], [MEL, "No. ...Somebody waved, though."]],
 		[[MEL, "I did a street in Dayton this morning. Forty houses. One lady said, \"Oh. It's you.\""], ["Norb", "That's nearly a PARADE."], [MEL, "That's what I thought."]],
 		[[MEL, "Your numbers are still going down, by the way."], ["Norb", "That's classified."], [MEL, "I put \"windy\"."]]]
 	var n := int(box().get("len", 0))
 	box()["len"] = n + 1
 	await s_._case_talk(l[n % l.size()])
+	return true
+
+
+## He's on the bench again. A few words the first time, and then the clouds, for as long as anybody likes.
+static func _visit(s_: Story) -> bool:
+	var n := int(box().get("days", 0))
+	if G.seconds >= float(box().get("due", 0.0)):
+		box()["days"] = n + 1
+		box()["due"] = G.seconds + 1500.0
+		await s_._case_talk(VISITS[n] if n < VISITS.size() else LATER[(n - VISITS.size()) % LATER.size()])
+		return true
+	s_.g.lock()
+	await s_.say(AUD, "There is room.")
+	var i := await s_.g.ask(["(Sit down for a bit.)", "\"I won't keep you.\""])
+	s_.g.hush()
+	s_.g.loose()
+	if i == 0: await s_.g.play(DayOffGames.play("clouds2"))
+	else: await s_._case_talk([[AUD, "TAKE CARE."], ["Norb", "Of what?"], [AUD, "They never say."]])
 	return true
 
 
@@ -127,11 +164,7 @@ func _next(l: Array) -> String:
 ## Three eyes, a sash, and somebody's cardigan.
 func _auditor(x: float, z: float, turn: float, pose := "stand") -> Person:
 	var p := _put(AUD, x, z, turn, pose)
-	var l: Dictionary = Cast.look(AUD).duplicate()
-	l.erase("sash")
-	l["coat"] = "d8b04a"
-	if G.did("ao_wasted"): l["hat"] = "ao_form"
-	p.wear(l)
+	p.wear(_dressed(G.did("ao_wasted")))
 	return p
 
 
@@ -392,7 +425,7 @@ func _pond() -> void:
 	g.set_hour(17.7, true)
 	Sound.play("splash", -4.0)
 	if not g.robot: await g.ui.title("FOUR HOURS LATER.", "", 1.8)
-	_auditor(36.4, 44.0, 0).wear(_hatted())
+	_auditor(36.4, 44.0, 0).wear(_dressed(true))
 	await g.ui.fade(0.0, 0.8)
 	await g.wait(0.9)
 	await say("Sheriff Buckley", "Norbert? There's a FLEET on the duck pond.")
@@ -416,11 +449,11 @@ func _boat(k: int) -> void:
 	g.place.put("ao_boat", q[0], q[1], q[2], {}, {"id": "ao_b%d" % k, "free": true})
 
 
-func _hatted() -> Dictionary:
+static func _dressed(hat_: bool) -> Dictionary:
 	var l: Dictionary = Cast.look(AUD).duplicate()
 	l.erase("sash")
 	l["coat"] = "d8b04a"
-	l["hat"] = "ao_form"
+	if hat_: l["hat"] = "ao_form"
 	return l
 
 
@@ -510,6 +543,7 @@ func _supper() -> void:
 	if not g.robot: await g.ui.title("NO FURTHER ACTION", "Day Off, One. Approved.", 3.2)
 	g.cam_back()
 	g.loose()
+	box()["due"] = G.seconds + 900.0
 	s.done.call_deferred("ao_fed")
 
 
@@ -548,4 +582,8 @@ static func robot(g_: Game) -> void:
 	st.people("pudding")
 	if not g_.place.things.has("ao_kept") or not g_.place.folk.has(MEL): push_error("ROBOT FAILED: nobody kept the notice, or the sash")
 	for i in 4: if not await hello(st, MEL): push_error("ROBOT FAILED: Melvin has nothing to say")
+	for k in 8:
+		box()["due"] = 0.0
+		if not await hello(st, AUD) or int(box().get("days", 0)) != k + 1: push_error("ROBOT FAILED: he didn't get his day off")
+	await hello(st, AUD)
 	if not medal("ao_done"): push_error("ROBOT FAILED: it wasn't approved")
