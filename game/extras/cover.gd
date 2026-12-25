@@ -16,7 +16,7 @@ const CASES := [
 		"at": "cork", "place": "basement", "hint": "Something went wrong at the end. Take it to The Board, in the basement.", "talk": [["Norb", "It was perfect. It was the most boring thing I've ever done. And then Zib walked out and waved."], ["Norb", "Nobody made him. He knew. So why'd he DO it?"]],
 		"q": ["He was HYPNOTIZED", "For the MONEY", "He wanted somebody to wave BACK"], "right": 2,
 		"wrong": ["I've tried to hypnotize him. He just gets hungry.", "He thinks money's a kind of lettuce. He had six dollars, and he dressed it.", ""],
-		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his own."], ["Norb", "And there was the man. With the scarf. And a camera. Asking if anybody was there."], ["Norb", "..."], ["Norb", "I'd have waved. I'd have waved with both hands."], ["Norb", "Hold on, Zib."]],
+		"after": [["Norb", "He's watched that show his whole life. In a basement. In the dark. On his own."], ["Norb", "And there was the man. With the scarf. And a camera. Asking if anybody was there."], ["Norb", "...I'd have waved. I'd have waved with both hands."], ["Norb", "Hold on, Zib."]],
 		"truth": "The whole town told one lie, all night, for me and for Mom. And it worked. And then my best friend got lonely, on camera.", "end": "There's a message on Mom's machine. It's Pam. \"We can't stay for the Tuesday thing. But you can borrow the big lights.\""},
 ]
 const AGENT := "Agent Taupe"
@@ -211,7 +211,6 @@ func _steps() -> Array:
 			await g.wait(1.0)
 			await say("Norb", "Look at them. The whole town. In BATHROBES.")
 			await say("Sheriff Buckley", "Your mother called around. Nobody asked what for.")
-			await say("Norb", "...")
 			await say("Norb", "Right. It's got to be hidden, it's got to be NORMAL, and it's got to be done by dawn.")
 			g.hush()
 			g.cam_back()
@@ -360,7 +359,7 @@ func _lesson() -> void:
 		["Regular Steve", "BUT WHAT IF I AM NOT?"], ["Mrs. Hendershot", "Then it's \"can't complain\"."], ["Norb", "WHAT? You can't complain? Since when?"], ["Regular Steve", "QUESTION TWO. HE SAYS \"SOME WEATHER WE'RE HAVING\"."]])
 	var b := await pick("cu_q2", ["\"Sure is.\"", "\"WHO'S having it?\"", "\"It's made in a building in Dayton.\""])
 	await talk([["Norb", ["\"Sure is.\" And then you both look up.", "\"WHO'S having it? You? Is it YOURS?\"", "It IS made in a building in Dayton."][b]], ["Mrs. Hendershot", ["That's very good, Norbert.", "It's \"sure is\". And then you look up.", "It's \"sure is\". Nobody wants to hear about Dayton."][b]],
-		["Norb", "..."], ["Norb", "Is THAT how you do it? You just... Agree with them? And then it's over?"], ["Mrs. Hendershot", "That's all it is, dear. That's the whole thing."], ["Norb", "I've been doing it wrong for THIRTY FOUR YEARS."],
+		["Norb", "...Is THAT how you do it? You just... Agree with them? And then it's over?"], ["Mrs. Hendershot", "That's all it is, dear. That's the whole thing."], ["Norb", "I've been doing it wrong for THIRTY FOUR YEARS."],
 		["Regular Steve", "\"FINE.\" \"SURE IS.\" \"AND YOURSELF.\""], ["Regular Steve", "NORBERT. WE ARE BOTH LEARNING SO MUCH."]])
 	s.done("cu_j_steve")
 
@@ -396,11 +395,13 @@ func _call() -> void:
 	g.cam(Vector3(60.0, 0, 11.0), 9.5)
 	await g.wait(0.6)
 	await say(REX, "No, Ma. No. Not yet.")
-	await say("Rex's Ma", "Well, it's only a Wednesday.")
+	await say("Rex's Ma", "Well, it's early.")
+	await say(REX, "It's three in the morning, Ma.")
+	await say("Rex's Ma", "That's what I said, hon.")
 	await say(REX, "I think this is the one. There's a door. There's a fella here who KNOWS things, Ma. You can see it on him. He's all lit up with it.")
 	await say("Rex's Ma", "You said that about Utah.")
 	await say(REX, "...I know I did.")
-	await say("Rex's Ma", "Greg's here. Do you want to talk to Greg?")
+	await say("Rex's Ma", "Greg's here. He's always up. Do you want to talk to Greg?")
 	await say(REX, "Is he... has he said anything? About it?")
 	await say("Rex's Ma", "Not since he was eleven, hon. He holds up an envelope, Fridays. When he's out of stamps.")
 	await say(REX, "Tell him I'm still looking.")
@@ -409,9 +410,8 @@ func _call() -> void:
 	g.hush()
 	Sound.play("clunk")
 	await g.wait(0.9)
-	await say("Norb", "...")
-	await say("Norb", "Rocket sheets. He's got ROCKET sheets.")
-	await say("Norb", "And his brother goes through envelopes. Every Friday. That's... No. FOCUS.")
+	await say("Norb", "Rocket sheets. He's got rocket sheets.")
+	await say("Norb", "And his brother gets through a lot of envelopes. On Fridays.")
 	await say("Norb", "I came here to hate him. I had a list.")
 	g.hush()
 	g.norb.sneaking = false
@@ -476,8 +476,7 @@ func _dull() -> void:
 			await say("Norb", "There's a gift shop. It's the can.")
 	await say(REX, "Fourteen seasons.")
 	await say(REX, "I really thought... I really thought this was it.")
-	await say("Norb", "...")
-	await say("Norb", "I'm SORRY, Mr. Verity.")
+	await say("Norb", "...I'm SORRY, Mr. Verity.")
 	await say(REX, "Pack it up, Pam. Cancel tonight.")
 	g.hush()
 	await g.wait(0.8)

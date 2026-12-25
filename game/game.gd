@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.67.1"
+const VERSION := "0.68.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -1984,6 +1984,9 @@ func _click(at: Vector2) -> void:
 
 
 func photo() -> void:
+	if story.no_camera():
+		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
+		return
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)
@@ -2036,7 +2039,7 @@ func photo() -> void:
 		G.cred += 1
 		# while the story wants three, that's all he's told. The other seventeen can wait till he's got them
 		var three: bool = story.now.get("id", "") == "photos"
-		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
+		if not three or hit not in Story.ERRANDS: ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER) # or he's got to take it again first
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))

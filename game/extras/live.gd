@@ -19,14 +19,14 @@ const CASES := [
 		"at": "@Mom", "place": "pudding", "hint": "It's over. Go and tell Mom. She was there, but go and tell her.", "talk": [["Mom", "Well, that was a lovely evening. What was he after, that poor man? In the end?"]],
 		"q": ["ALIENS. It's in the name of the show", "Something to tell his BROTHER", "The scarf was the whole thing"], "right": 1,
 		"wrong": ["Was it, hon? He had one stood in front of him, and he was looking at the telephone.", "", "It was a nice scarf. But no, hon."],
-		"after": [["Norb", "Greg saw a light, and nobody believed him. So Rex went to look for it. For FORTY YEARS."], ["Norb", "He didn't want to be famous. He wanted to go home and say, \"You were right.\""], ["Mom", "That's a good brother."], ["Norb", "..."], ["Norb", "Did you ever go looking, Mother? For ME? When I said I'd seen things?"], ["Mom", "I went first, sweetheart. I just didn't know how to TELL you."]],
+		"after": [["Norb", "Greg saw a light, and nobody believed him. So Rex went to look for it. For FORTY YEARS."], ["Norb", "He didn't want to be famous. He wanted to go home and say, \"You were right.\""], ["Mom", "That's a good brother."], ["Norb", "...Did you ever go looking, Mother? For ME? When I said I'd seen things?"], ["Mom", "I went first, sweetheart. I just didn't know how to TELL you."]],
 		"truth": "Rex Verity was looking for one true thing, to bring home to his brother. I know somebody like that. He's got my hat on.", "end": "The big lights are still in the Sheriff's garage. There's a tag on them. \"KEEP TILL TUES. FOR N.P.\""},
 ]
 const ENDINGS := {
 	"truth": ["THE TRUTH", "He told everybody everything. Nobody believed a word."],
 	"hoax": ["THE BIGGEST LIAR IN OHIO", "He said he'd made it all up. It was the only lie he ever told."],
 	"camera": ["THE OTHER END OF THE CAMERA", "He showed them what Rex was hiding. It wasn't what he thought."],
-	"dark": ["OFF THE AIR", "He pulled out the plug. Four people know what happened next."]}
+	"dark": ["OFF THE AIR", "He pulled out the plug. The rest of the world missed it."]}
 const ASKS := [["lv_a_mom", "Ask Mom what to do", "She's by the bleachers. She's brought a cushion. She's brought TWO cushions.", "@Mom"], ["lv_a_steve", "Ask Regular Steve what to do", "He's got more to lose than anybody. He's got a hundred and seven lamps.", "@Regular Steve"], ["lv_a_pam", "Ask Pam what she wants", "She's by the cameras. She's holding a box.", "@Pam"], ["lv_a_rex", "Ask Rex what he's looking for", "He's in his trailer. The door's open.", "@Rex Verity"]]
 
 
@@ -108,7 +108,7 @@ func _full(on_stage := false) -> void:
 	_put(PAM, 34.6, 30.9, 180, "arms")
 	_put(MIKE, 26.4, 31.2, 180, "hold")
 	_put("Mom", 30.6, 32.6, 180)
-	for q: Array in [["Sheriff Buckley", 22.6, 32.6], ["Wanda", 24.2, 32.6], ["Mrs. Hendershot", 32.0, 32.6], ["Ms. Quill", 36.4, 32.6], ["Kiran", 37.8, 32.6], ["Gus", 39.4, 32.6], ["Regular Steve", 41.0, 32.6], ["Dot", 21.0, 32.6]]: _put(q[0], q[1], q[2], 180)
+	for q: Array in [["Sheriff Buckley", 22.6, 32.6], ["Wanda", 24.2, 32.6], ["Mrs. Hendershot", 32.0, 32.6], ["Ms. Quill", 36.4, 32.6], ["Kiran", 37.8, 32.6], ["Gus", 39.4, 32.6], ["Regular Steve", 41.0, 32.6], ["Dot", 21.0, 32.6]] + ([["Dad", 28.4, 32.6]] if dad_home() else []): _put(q[0], q[1], q[2], 180)
 	if not g.place.things.has("lv_card"):
 		g.place.put("tv_note", 58.6, 5.12, 0, {}, Places.u("lv_card", "A birthday card", "\"STILL LOOKING? G.\" There's one for every year, under it. They're all in GREEN PEN."))
 		g.place._mark_paths()
@@ -137,6 +137,7 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.9)
 			await g.wait(1.0)
 			await say("Norb", "Two hours. In two hours, he's on every television in the country.")
+			g.cam(Vector3(28.6, 0, 33.6), 10.0)
 			await say("Wanda", "Evening, sugar! We've saved you a seat!")
 			await say("Norb", "They've brought blankets. It's not a PICNIC, Wanda!")
 			await say("Mrs. Hendershot", "I've brought a thermos.")
@@ -160,7 +161,7 @@ func _steps() -> Array:
 			"@Mom": func() -> void: await _asked("lv_a_mom", [["Mom", "Sit down, hon. You've gone gray."], ["Norb", "What do I DO, Mother? You've kept it quiet since 1989. Do you want me to stop it?"], ["Mom", "..."], ["Mom", "She's my best friend, Norbert. All these years, she's come in by the mops."], ["Mom", "I'd like to walk down Maple Street with her. Just the once. In the daytime. With our handbags."], ["Norb", "...You want me to tell them?"], ["Mom", "I want you to do what you think's right. But you asked."]]),
 			"@Regular Steve": func() -> void: await _asked("lv_a_steve", [["Regular Steve", "THE TOWN KNOWS WHAT I AM. OHIO DOES NOT."], ["Regular Steve", "THERE IS A MAN AT THE POST OFFICE. HE SAYS \"MORNING, STEVE\". HE DOES NOT LOOK UP."], ["Regular Steve", "IT IS THE BEST PART OF MY WEEK."], ["Norb", "You want it kept quiet."], ["Regular Steve", "IT IS TOO LATE FOR QUIET. NOW SOMEBODY WOULD HAVE TO SAY IT WAS ALL A LIE. AND EVERYBODY WOULD LAUGH AT THEM. FOREVER."], ["Norb", "..."], ["Regular Steve", "IT IS TOO MUCH TO ASK. SO I AM NOT ASKING."]]),
 			"@" + PAM: func() -> void: await _asked("lv_a_pam", [["Norb", "What's in the box?"], [PAM, "Fourteen years. Everything I ever cut out."], [PAM, "The feet. The fishing line. Greg's zipper. Him asking a man in Utah to look MORE scared."], ["Norb", "You kept it?"], [PAM, "I was going to be a journalist, Norbert. I had a hat and everything."], [PAM, "One word from you, and this goes out instead. Nobody'd look at your friend twice. They'd all be looking at Rex."], ["Norb", "...That'd FINISH him."], [PAM, "I know. That's why it's still in the box."]]),
-			"@" + REX: func() -> void: await _asked("lv_a_rex", [["Norb", "You know what he is. You KNOW he's real."], [REX, "I knew the second he liked the foot. Nobody'd fake that."], ["Norb", "So what do you want?"], [REX, "..."], [REX, "I had a brother. HAVE a brother. Greg. He was eleven, and I was nine."], [REX, "He saw a light. Over the reservoir. He ran home and told everybody. They laughed for a year. And then he sort of... stopped. Telling anybody anything."], [REX, "I said, \"I'll find it, Greg. I'll find it, and I'll show them.\""], ["Norb", "\"Property of Greg.\" He's the Bigfoot."], [REX, "He liked it in there. Nobody could see him."], [REX, "I don't even need it on TV, son. The TV's just how I pay for the gas."], ["Norb", "..."], ["Norb", "I need to go and stand somewhere."]])},
+			"@" + REX: func() -> void: await _asked("lv_a_rex", [["Norb", "You know what he is. You KNOW he's real."], [REX, "I knew the second he liked the foot. Nobody'd fake that."], ["Norb", "So what do you want?"], [REX, "..."], [REX, "I had a brother. HAVE a brother. Greg. He was eleven, and I was nine."], [REX, "He saw a light. Over the reservoir. He ran home and told everybody. They laughed for a year. And then he sort of... stopped. Telling anybody anything."], [REX, "I said, \"I'll find it, Greg. I'll find it, and I'll show them.\""], ["Norb", "\"Property of Greg.\" He's the Bigfoot."], [REX, "He liked it in there. Nobody could see him."], [REX, "I don't even need it on TV, son. The TV's just how I pay for the gas."], ["Norb", "...I need to go and stand somewhere."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 0.5)},
 
 	{"id": "lv_live", "aside": true, "no_cases": true, "place": "lot", "spot": "chair", "turn": 90.0, "hour": 21.0, "title": ["9 PM.", "You're On"], "goal": "", "sub": "", "need": ["lv_done"],
@@ -216,8 +217,7 @@ func _live() -> void:
 	await say(PAM, "We're live. Norbert. Fill.")
 	await say("Norb", "Fill what?")
 	await say(PAM, "The time! TALK! Just keep talking, and don't stop!")
-	await say("Norb", "...")
-	await say("Norb", "Nobody's EVER said that to me before.")
+	await say("Norb", "...Nobody's EVER said that to me before.")
 	g.hush()
 	Sound.play("ding")
 	var k := await g.play(Filibuster.new())
@@ -296,8 +296,7 @@ func _truth(z: Person) -> void:
 	await say("Mom", "...Did anybody say anything?")
 	await say("Glorna", "A man said \"nice outfit\". He held the gate.")
 	await say("Mom", "Oh, Glorna.")
-	await say("Norb", "...")
-	await say("Norb", "Nobody ever believes me.")
+	await say("Norb", "...Nobody ever believes me.")
 	await say("Norb", "It's the best thing that's ever happened to us.")
 
 
@@ -310,8 +309,7 @@ func _hoax(z: Person) -> void:
 	await say("Zib", "...")
 	await say("Zib", "I'm from Toledo. I'm rubber.")
 	await say(REX, "Why, son? Why would anybody do that?")
-	await say("Norb", "...")
-	await say("Norb", "I wanted somebody to come over.")
+	await say("Norb", "...I wanted somebody to come over.")
 	g.hush()
 	await g.wait(1.6)
 	await say("Everyone at home", "HA HA HA HA!")
@@ -360,8 +358,7 @@ func _camera(z: Person) -> void:
 	await say(REX, "\"Greg. It's Rex. Day four hundred. Nothing. It's a nice sky, though.\"")
 	await say(REX, "\"Greg. It's Rex. I'm in Utah. It was only a light. I'm sorry. I'll try again tomorrow.\"")
 	await say(PAM, "There's fourteen years of them. One for every night.")
-	await say("Norb", "...")
-	await say("Norb", "I thought there'd be something BAD in it.")
+	await say("Norb", "...I thought there'd be something BAD in it.")
 	g.hush()
 	await g.wait(0.9)
 	Sound.play("ring")
@@ -462,8 +459,6 @@ func _home() -> void:
 	g.hush()
 	await g.wait(0.8)
 	await _friday()
-	await say("Norb", "...")
-	await say("Norb", "Has anybody got any tenders?")
 	g.hush()
 	g.cam_back()
 	g.loose()

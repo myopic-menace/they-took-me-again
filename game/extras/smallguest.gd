@@ -65,7 +65,7 @@ static func tick(g: Game, dt: float) -> void:
 	if not now.is_empty():
 		_go(g, dt)
 		return
-	if g.robot or g.place.key != "basement" or G.hero != "Norb" or G.special != "" or G.chapter < 2 or not g.story.cases_open() or g.story.now.get("no_cases", false) or not g.guards.is_empty() or g.ui.toasts.get_child_count() > 0: return
+	if g.robot or g.place.key != "basement" or G.hero != "Norb" or G.special != "" or G.chapter < 2 or not g.story.cases_open() or g.story.now.get("no_cases", false) or g.story.now.get("id", "") == "card" or not g.guards.is_empty() or g.ui.toasts.get_child_count() > 0: return
 	if not box().has("next"): box()["next"] = G.seconds + 45.0
 	if G.seconds >= float(box().next) and g.hour > 7.0 and g.hour < 20.5: start(g)
 
