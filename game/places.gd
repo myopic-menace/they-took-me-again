@@ -368,7 +368,7 @@ static func _square(p: Place) -> void:
 	p.put("flowerbed", 96.5, 27.0, 0, {"w": 3.0})
 	p.put("tree", 93.4, 25.6, 0, {"n": 11, "s": 0.9})
 	p.put("tree", 99.6, 25.8, 0, {"n": 12, "s": 0.9})
-	p.spots.merge({"square": Vector3(96.5, 0, 33.5)})
+	p.spots.merge({"square": Vector3(96.5, 0, 33.5), "square2": Vector3(82.4, 0, 65.6)})
 
 
 static func _circuit(p: Place) -> void:

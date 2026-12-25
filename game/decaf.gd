@@ -184,7 +184,6 @@ const ASLEEP := [["Sheriff Buckley", "Swamp... GAS! What? Who? What time's it?"]
 func _props() -> void:
 	var p := g.place
 	var id: String = s.now.id
-	p.spots["square2"] = Vector3(82.4, 0, 65.6)
 	if id in ["dc_wake", "dc_kit"] and not p.things.has("dc_kit"):
 		p.put("dc_kit", 13.7, 33.3, 0, {}, Places.u("dc_kit", "A crate", "\"IN CASE OF END.\" It's not the end YET. I'm not allowed to open it till it's the end.", {"reach": 1.7}))
 	if id in ["dc_beans", "dc_siege"] and not p.things.has("dc_sacks"):
@@ -359,7 +358,7 @@ func _long() -> void:
 	var first: bool = _alone() and not Saves.card("decaf", Saves.at("decaf")).get("taught", false) and not g.robot
 	if _alone(): G.flags["files"] = false
 	for who: String in g.place.folk.keys(): g.place.drop(who) # they're out there. They're just not UP
-	g.place.spots.merge({"square2": Vector3(82.4, 0, 65.6), "dc_east": Vector3(104.0, 0, 40.0)}, true)
+	g.place.spots.merge({"dc_east": Vector3(104.0, 0, 40.0)}, true)
 	if not first and _alone(): # somewhere else, now that he knows how it goes
 		var at: Array = STARTS.pick_random()
 		g.norb.position = g.place.nearest_free(g.place.spots[at[0]])
