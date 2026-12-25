@@ -155,3 +155,12 @@ A sign on Biscuit Street: "WHOEVER IS KNOCKING AT NIGHT: PLEASE FINISH IT." Ever
 - Brad says there's nobody behind his own wall, only a garage. Norb knocks five on the spot, and Brad does two.
 - In bed, Norb does the five on the pipe over his bed, as he does every night, and Mom does two on the floor. He'd always thought it meant turn it down. He does it again. Two from Mom, and then two more. "Mother? Was that YOU?" "The first one was, sweetie." The other two are never explained.
 - $15 from the street, "FOR THE SLEEP". The sign says THANK YOU afterward, and "I TOLD YOU. NELL."
+
+## Return To Sender (sd_sender.gd)
+A slip by his own mailbox: a package, held at the post office for eighteen years, to N. Plunkett, from N. Plunkett. When he was sixteen he mailed it to himself, with a note: "DO NOT GIVE THIS TO ANYBODY CLAIMING TO BE ME. THEY'LL BE VERY GOOD."
+- Odessa goes by the note. So he can only have it if he's not him. He takes a false mustache off a wanted poster in there, has to go outside with it, and come back in.
+- He'd thought of that, too. She reads out a list of wrong facts, and he mustn't correct one (`Tongue`: hold to keep it in, let go to breathe. The last is "Nice fedora."). Three goes at the most, and then he passes anyway.
+- He passes. So he isn't Norbert Plunkett. So it isn't his package.
+- The way out has been on the slip from the start: refused mail goes back to the sender. He refuses it, and then he's the sender. His notes don't say anything about the sender.
+- In it there's a very rude questionnaire. Do we live at Mom's (then does she still do tenders on Fridays, then don't you dare move), do we have a car (lame), did they ever come (I KNEW IT, underlined till the pen went through, and no line for a no).
+- He mails the next one to himself at fifty-two. Odessa puts it with the other one. There's one there already, in his own handwriting, only better: "YOU HAVEN'T SENT THIS YET. LEAVE IT ALONE." Never explained. $10, "FOR A CAB, IN CASE YOU'RE STILL HIDING".
