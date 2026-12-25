@@ -33,7 +33,7 @@ const CASES := [
 		"at": "@Mom", "place": "pudding", "hint": "One page left in the file. It says \"WHY NOT ME?\" Mom's in the kitchen. It's peas.", "talk": [["Mom", "Pencil out at the table, hon?"], ["Norb", "It's the last question. I've got everything but the last question."], ["Norb", "They took the whole TOWN. They took BRAD. Why didn't they want me?"], ["Mom", "Well. What did you put?"]],
 		"q": ["They just forgot", "I'm the responsible ADULT", "I know too MUCH"], "right": 1,
 		"wrong": ["Nobody forgot you, sweetheart. Have another look at it.", "", "You know a great deal, hon. It isn't that."],
-		"after": [["Mom", "There. That wasn't so hard to spell."], ["Norb", "You could have TOLD me it was me."], ["Mom", "I did, hon. By the door."], [null, "ring"], ["Mom", "Would you get that? My hands are wet."], ["Norb", "..."], ["Norb", "Hello?"], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "..."], ["Norb", "Speaking."], ["Voice", "Oh, good. It's only that we're one SHORT."], ["Norb", "One what?"], ["Mom", "Who'd like some more peas?"], ["Little Vleem", "ME."], ["Norb", "..."], ["Norb", "Can I call you BACK?"]],
+		"after": [["Mom", "There. That wasn't so hard to spell."], ["Norb", "You could have TOLD me it was me."], ["Mom", "I did, hon. By the door."], [null, "ring"], ["Mom", "Would you get that? My hands are wet."], ["Norb", "..."], ["Norb", "Hello?"], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "..."], ["Norb", "Speaking."], ["Voice", "Oh, good. It's only that we're one SHORT."], ["Norb", "One what?"], ["Mom", "Who'd like some more peas?"], ["Little Vleem", "ME."], ["Norb", "..."], ["Norb", "Can I call you back?"]],
 		"truth": "They can't take whoever's in charge. It goes around them. It went around me TWICE.", "end": "Zib came for the little one on Sunday. It didn't want to go. It said, \"Well, ACTUALLY.\" I had to go and stand in the yard."},
 ]
 const LIST := [
@@ -97,7 +97,7 @@ static func hello(s: Story, who: String) -> bool:
 
 const AFTER := {
 	"Brad": [["Brad", "Hey. Random question. If somebody found a rabbit. Like, a stuffed one."], ["Norb", "I'd say it was in good hands."], ["Brad", "..."], ["Brad", "Cool. Cool cool. It's for a friend."]],
-	"Dot": [["Dot", "I slept through my break."], ["Norb", "How WAS it?"], ["Dot", "Somebody was humming."]],
+	"Dot": [["Dot", "I slept through my break."], ["Norb", "How was it?"], ["Dot", "Somebody was humming."]],
 	"Wanda": [["Wanda", "I sat down yesterday. On my stool. In the middle of LUNCH."], ["Norb", "What happened?"], ["Wanda", "Nothing, sugar. They all got their own coffee. I've been furious ever since."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "Somebody turned my lights off, Friday."], ["Norb", "Did they leave the little one on?"], ["Sheriff Buckley", "...That's for the prisoners."], ["Norb", "I know, Dale."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "There's a gap in my book, dear. Friday. It only says \"Norbert is wrong,\" and I don't know what about."], ["Norb", "It was probably a TYPO."], ["Mrs. Hendershot", "I've framed it."]]}
@@ -131,7 +131,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at(Vector3(0, 0.92, 0.01), Vector3(-12, 0, 4)).box(Vector3.ZERO, Vector3(0.44, 0.32, 0.015), Color("ff9ac0")).say(Vector3(0, 0.04, 0.012), Vector3.ZERO, "UNATTENDED", 0.062, Color("5a1a3a"), "bold").say(Vector3(0, -0.07, 0.012), Vector3.ZERO, "we've got them", 0.05, Color("5a1a3a"), "hand").at()
 		"ev_x": # an X, in chalk
 			m.size = Vector3(1.2, 0.02, 1.2)
-			for a: float in [45.0, -45.0]: m.at(Vector3(0, 0.012, 0), Vector3(0, a, 0)).box(Vector3.ZERO, Vector3(1.3, 0.008, 0.14), Color("f4f4f0")).at()
+			m.swept(Vector3(0, 0.004, 0), 1.8, 1.8)
+			for a: float in [45.0, -45.0]: m.at(Vector3(0, 0.012, 0), Vector3(0, a, 0)).box(Vector3.ZERO, Vector3(1.3, 0.008, 0.14), Color("f4f4f0"), 0, 0.03).at()
 		"ev_lump": # somebody small, under a blanket
 			m.size = Vector3(0.9, 0.5, 0.5)
 			m.soft(Vector3(0, 0.14, 0), Vector3(0.8, 0.26, 0.42), 0.12, Color("c8a05a")).soft(Vector3(-0.2, 0.24, 0), Vector3(0.3, 0.26, 0.3), 0.12, Color("d0a862"))
@@ -197,7 +198,7 @@ func _list_run() -> void:
 
 
 func _bye() -> void:
-	await talk([["Mom", "There's meatloaf in the blue one. There's meatloaf in the other blue one. The list's on the fridge."], ["Norb", "What if something HAPPENS?"], ["Mom", "It's Pudding Falls, hon."], ["Norb", "That's what I'm SAYING."], ["Mom", "You're in charge."], ["Norb", "Of WHAT?"], ["Mom", "Well. Everybody."], ["Norb", "Ha. HA. Good one, Mother."], ["Mom", "..."]])
+	await talk([["Mom", "There's meatloaf in the blue one. There's meatloaf in the other blue one. The list's on the fridge."], ["Norb", "What if something happens?"], ["Mom", "It's Pudding Falls, hon."], ["Norb", "That's what I'm SAYING."], ["Mom", "You're in charge."], ["Norb", "Of WHAT?"], ["Mom", "Well. Everybody."], ["Norb", "Ha. HA. Good one, Mother."], ["Mom", "..."]])
 	var i := await pick("ev_bye", ["\"What do I do if it RAINS?\"", "\"Define 'everybody'.\"", "\"Have a nice time.\""])
 	await talk([[["Mom", "You let it, hon."]], [["Mom", "You'll know them when you see them."]], [["Mom", "..."], ["Mom", "Walt, did you hear that? Get in the car before he takes it back."]]][i])
 	await talk([["Mom", "And if the phone rings, you don't tell them there's nobody home."], ["Norb", "I KNOW, Mother. I'm thirty four."], ["Mom", "I know you are. Look at you. With your own key."], ["Dad", "Two hundred and fourteen miles, on that car. She'll want to stretch her legs."]])
@@ -246,7 +247,7 @@ func _phone() -> void:
 	if not G.did("ev_read"):
 		g.bark("It's not ringing. I'm not going to START something.")
 		return
-	await talk([["Norb", "..."], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "Who wants to KNOW?"], ["Voice", "It's only for the form."], ["Norb", "..."], ["Norb", "(She said don't tell them there's nobody HOME. She never said what to do if they asked for an ADULT.)"]])
+	await talk([["Norb", "..."], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "Who wants to know?"], ["Voice", "It's only for the form."], ["Norb", "..."], ["Norb", "(She said don't tell them there's nobody HOME. She never said what to do if they asked for an ADULT.)"]])
 	var i := await pick("ev_said", ["\"No. There isn't one.\"", "\"Not HERE. There never has been.\"", "\"That's CLASSIFIED. It's a no.\""])
 	await talk([["Voice", ["Not one? Not even a small one?", "Never? Goodness. How have you all managed?", "Is that the \"no\", at the end there?"][i]], ["Norb", ["You heard me. It's just some GUY.", "We've been LUCKY.", "That's a matter of public RECORD."][i]], ["Voice", "Then I'll put \"none\". Sorry to have bothered you. Somebody will be along."], ["Norb", "Who'll be along?"], [null, "tick"], ["Norb", "They hung UP."],
 		["Norb", "Ha. They got NOTHING out of me. Name, rank, nothing."], ["Norb", "...Number three. Bed."]])
@@ -533,7 +534,7 @@ func _elver() -> void:
 	if G.did("ev_paid"):
 		_again(["He's writing checks. He's got such small HANDS for it.", "He says I'm owed for one shift. I'm not going to ask which."])
 		return
-	await talk([["Mr. Elver", "Good morning. I don't suppose you've seen a lanyard."], ["Norb", "What's it LOOK like?"], ["Mr. Elver", "It's got a photograph of me on it. It's a good likeness. I'm smiling."], ["Norb", "..."], ["Norb", "What do you NEED it for?"], ["Mr. Elver", "It opens the Payroll office. I can't get in without it. I've had number forty since the spring."]])
+	await talk([["Mr. Elver", "Good morning. I don't suppose you've seen a lanyard."], ["Norb", "What's it look like?"], ["Mr. Elver", "It's got a photograph of me on it. It's a good likeness. I'm smiling."], ["Norb", "..."], ["Norb", "What do you need it for?"], ["Mr. Elver", "It opens the Payroll office. I can't get in without it. I've had number forty since the spring."]])
 	if "lanyard" not in G.items:
 		await talk([["Norb", "I'll keep an eye out. Is it a photo of an EEL?"], ["Mr. Elver", "It's a photo of ME."]])
 		return
@@ -567,7 +568,7 @@ func _desk() -> void:
 	await _wrong()
 	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "10:52 AM. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],
 		["Vleem", "Lovely. Then I just need the responsible adult to sign them out."], ["Norb", "I TOLD you. She's in Niagara. She's in a LINE."], ["Vleem", "Not her, sir. The other one. The one she put."], ["Norb", "WHAT other one?"], ["Vleem", "There's always another one, when she's away. The beam can't pick them up. It's for safety. It goes right around."],
-		["Vleem", "It went around somebody last night, sir. In a basement. Twice."], ["Norb", "..."], ["Norb", "Who did she PUT?"], ["Vleem", "It'd be on her list."], ["Norb", "All she left ME was one that says \"Eat something.\""], ["Norb", "..."], ["Norb", "...Number eleven."]])
+		["Vleem", "It went around somebody last night, sir. In a basement. Twice."], ["Norb", "..."], ["Norb", "Who did she put?"], ["Vleem", "It'd be on her list."], ["Norb", "All she left ME was one that says \"Eat something.\""], ["Norb", "..."], ["Norb", "...Number eleven."]])
 	await g.play(play("gravy"))
 	g.lock()
 	await g.wait(0.6)

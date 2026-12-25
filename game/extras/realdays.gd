@@ -280,6 +280,7 @@ static func confetti(g: Game) -> void:
 
 ## Everybody has one thing to say about it.
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	if not told(): return false
 	var l: Dictionary = day(today()).town
 	if not l.has(who) or str(sub("said").get(who, "")) == date(): return false
@@ -325,7 +326,7 @@ static func put_out(p: Place, want: String) -> void:
 		return
 	for q: Array in LIGHTS: l.append(p.put("eaves", q[0], q[1], 0, {"w": q[2], "out": 0.42, "all": q[3]} if q.size() > 3 else {"w": q[2], "out": 0.42}, {"free": true, "y": 0.05}))
 	for q: Array in [[12.5, 34.08], [30.5, 34.08], [79.0, 35.4]]: l.append(p.put("wreath", q[0], q[1], 0, {}, {"free": true}))
-	p.put("bigtree", 95.2, 34.9, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
+	p.put("bigtree", 92.0, 30.0, 0, {}, Places.u("rd_square", "The town tree", "They keep it in the fire station. It was up in nine MINUTES. They've been WAITING for somebody to say it.", {"free": true, "s": 1.5}))
 
 
 ## It lies on whatever faces up. (world.gdshader)

@@ -615,6 +615,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"es_dig":
 			m.size = v(0, 0, 0)
 			var sand := Color("d8c08a")
+			m.swept(v(0, 0.004, 0), 2.1, 1.6)
 			if int(o.get("dug", 0)) > 0:
 				m.cyl(v(0, 0.008, 0), 0.5, 0.42, 0.012, Color("7a6440"), 12, 0, 16)
 				m.ball(v(0.55, 0.02, 0.1), v(0.35, 0.22, 0.32), sand, 12).ball(v(-0.5, 0.02, -0.2), v(0.25, 0.13, 0.22), sand, 12)

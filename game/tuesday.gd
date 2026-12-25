@@ -415,6 +415,7 @@ func _bill() -> void:
 	g.face(g.norb, g.place.folk["Wanda"])
 	for who: String in ["Wanda", "Sheriff Buckley", "Brad", "Ms. Quill", "Some Kid"]: g.face(g.place.folk[who], g.norb)
 	g.lock()
+	g.cam(Vector3(97.0, 0, 38.0), 8.0)
 	await say("Norb", "Wanda! You won't believe it. You won't remember. But I've lived this same day FIVE TIMES, and...")
 	await say("Wanda", "Thirty nine tenders.")
 	await say("Norb", "...What?")
@@ -448,6 +449,7 @@ func _bill() -> void:
 	await say("Norb", "...")
 	await say("Norb", "It was FINE, Brad.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	s.done("lo_told")
 

@@ -14,7 +14,7 @@ const HEARD := {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say PINE.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},
 	"sd_hydrants": {
-		"Sheriff Buckley": [["Sheriff Buckley", "There's a hydrant out there that looks like me."], ["Norb", "It's a very good likeness."], ["Sheriff Buckley", "A dog went up to it this morning. He thought about it. Then he sat."], ["Norb", "That's respect, Dale."], ["Sheriff Buckley", "I gave him a badge."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "There's a hydrant out there that looks like me."], ["Norb", "It's a very good likeness."], ["Sheriff Buckley", "A dog went up to it this morning. He thought about it. Then he sat."], ["Norb", "That's RESPECT, Dale."], ["Sheriff Buckley", "I gave him a badge."]],
 		"Ms. Quill": [["Ms. Quill", "Somebody's painted a bee on a hydrant, Mr. Plunkett. It has the correct number of legs."], ["Norb", "SIX. I checked."], ["Ms. Quill", "Did you?"], ["Norb", "...I'd ASSUME."]]},
 	"sd_ladles": {
 		"Sheriff Buckley": [["Sheriff Buckley", "You see anybody you know, at that supper?"], ["Norb", "I didn't see ANYBODY, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Good man."]],
@@ -27,8 +27,8 @@ const HEARD := {
 		"Ms. Quill": [["Ms. Quill", "The town clock's right, Mr. Plunkett. I've had to move the library by six minutes."], ["Norb", "You've been running late?"], ["Ms. Quill", "I've been running consistently."]],
 		"Mom": [["Mom", "I heard that clock strike six, hon, and supper was ready. That's never happened before."], ["Norb", "Supper's ALWAYS ready at six."], ["Mom", "It's always ready when you come upstairs, sweetie."]]},
 	"sd_lodge": {
-		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the tenth, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody knows."], ["Gus", "Good hat."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an oath, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
+		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the tenth, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody KNOWS."], ["Gus", "Good hat."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an OATH, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
 	"sd_four": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to seven, Dale."], ["Sheriff Buckley", "There's a second left."]],
 		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you know?"], ["Gus", "He had soup."]]},

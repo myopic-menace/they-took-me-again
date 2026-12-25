@@ -48,7 +48,7 @@ func _sides() -> Array:
 func _again(p: String, k: int) -> void:
 	var was: Array = g.place.folk.keys()
 	var back := {}
-	for i in 5: # some only come by now and then
+	for i in 15: # some only come by now and then
 		g.story.people(G.place)
 		for who: String in g.place.folk: back[who] = true
 	for who: String in was:

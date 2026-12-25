@@ -592,7 +592,7 @@ static func _jogs(s: Story, id: String) -> void:
 				return
 			await say(s, [["Norb", "It's five years of mail. Somewhere in here there's a NAME."], ["Norb", "I'll keep what's got handwriting on it. The rest wants to sell him a gutter."]])
 			await g.play(HmMinis.Mail.new({}))
-			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's miles?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2015. He's been around this street every day SINCE. He just doesn't know which one's his."]])
+			await say(s, [["Norb", "\"Dear Miles.\" \"Happy birthday, Miles.\" \"MILES, YOUR LIBRARY BOOK.\""], ["Norb", "Who's Miles?"], ["Norb", "There's a photo in this one. He's in little shorts. He's got a mustache. He's waving with BOTH hands, and he's..."], ["Norb", "He's RUNNING."], ["Norb", "...This is the Jogging Man's house. He went out for ten minutes, in 2015. He's been around this street every day SINCE. He just doesn't know which one's his."]])
 			put("home")
 			await _card(s, "jog")
 			await say(s, [["Norb", "Somebody's got to tell him. Somebody's got to CATCH him first."]])

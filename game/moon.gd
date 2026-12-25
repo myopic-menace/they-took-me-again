@@ -159,7 +159,7 @@ func steps() -> Array:
 
 	{"id": "moonfuel", "no_cases": true, "place": "moon", "back": "lost", "goal": "Fill her up", "sub": "Pump one, in front of the shop.", "at": "moonpump", "need": ["fueled"], "takes": ["pumpkey"], "cast": folk, "verbs": {"moonpump": "Pump gas"},
 		"on": {"moonpump": func() -> void:
-			await g.talk([["Norb", "\"SWAMP GAS, UNLEADED.\" It's swamp gas. The ships run on SWAMP GAS."], ["Norb", "So when Dale wrote \"swamp gas\"... I'm not telling him. He'd be unbearable."], ["Norb", "Nineteen dollars and eighty nine cents. That's all we've got. Exactly that. Steady, Norbert."]])
+			await g.talk([["Norb", "\"SWAMP GAS, UNLEADED.\" It's swamp gas. The ships run on SWAMP GAS."], ["Norb", ["So when Dale wrote \"swamp gas\"... I'm not telling him. He'd be unbearable.", "Swamp gas. The BLANK one, on Dale's chart. ...I'm not telling him. He'd be unbearable."][int(G.choices.get("gas", 0) == 2)]], ["Norb", "Nineteen dollars and eighty nine cents. That's all we've got. Exactly that. Steady, Norbert."]])
 			var paid := await g.play(Mini2.Gauge.new())
 			await g.talk([["Norb", "To the PENNY. On the MOON. And there's nobody here to see it."]] if paid > 0.9 else [["Norb", "That's not nineteen eighty nine. That's NEAR nineteen eighty nine. I'll have to wash some dishes. Do they have DISHES?"]])
 			g.lock()

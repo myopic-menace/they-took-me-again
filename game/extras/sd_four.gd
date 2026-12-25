@@ -226,7 +226,8 @@ static func _tell(p: Place, t: String) -> void:
 static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if kind == "sd_turf":
 		m.size = Vector3(0.6, 0.05, 0.6)
-		for q: Array in [[0.0, 0.0, 0.3], [0.22, 0.12, 0.17], [-0.2, 0.16, 0.14]]: m.cyl(Vector3(q[0], 0.004, q[1]), q[2], q[2] * 0.8, 0.02, Color("7a6a44"), 6, 0, 9)
+		m.swept(Vector3(0, 0.003, 0.06), 1.4, 1.2)
+		for q: Array in [[0.0, 0.0, 0.3], [0.22, 0.12, 0.17], [-0.2, 0.16, 0.14]]: m.cyl(Vector3(q[0], 0.004, q[1]), q[2], q[2] * 0.8, 0.02, Color("7a6a44"), 6, 0.02, 9)
 		return true
 	if kind != "sd_score": return false
 	m.size = Vector3.ZERO

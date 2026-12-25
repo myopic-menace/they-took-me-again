@@ -116,6 +116,8 @@ static func num(k: String, of: String) -> int: return int(sub(k).get(of, 0))
 
 ## The time of year: 0 is when spring begins, 1 summer, 2 autumn, 3 winter, and it goes round at 4.
 static func at() -> float: return hold if hold >= 0.0 else fposmod(START + float(box().get("t", 0.0)) / YEAR * 4.0, 4.0)
+## Whether there's snow lying about.
+static func white(p: Place) -> bool: return p.snow or here(p) and _of(SNOW, at()) >= 0.35
 static func now() -> String: return NAMES_[int(at()) % 4]
 static func cold() -> bool: return at() > 3.1 or at() < 0.08
 ## When the sun comes up and goes down. The longest day's when the summer begins, and it's an ordinary one when the game does.

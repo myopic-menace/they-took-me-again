@@ -81,7 +81,7 @@ const PAIRS := {
 				[["Eloise", "Well, that leaves us with a cold hand each."], ["Woodrow", "I hadn't thought of that."], ["Eloise", "No. Me neither."]],
 				[["Woodrow", "Not like these."], ["Norb", "There's a WHOLE BIN of them, at the..."], ["Eloise", "Not like these, dear."]]]},
 		{"hear": [[0, "Are you warm enough?"], [1, "I'm all right on this side."], [0, "I'm all right on that one."]],
-			"say": [["Norb", "You're only wearing one each. Where's your other hand?"], ["Woodrow", "Well. It's here."], ["Eloise", "It's in his pocket. With mine."], ["Norb", "..."], ["Norb", "Oh. It's a whole system."]],
+			"say": [["Norb", "You're only wearing one each. Where's your other hand?"], ["Woodrow", "Well. It's here."], ["Eloise", "It's in his pocket. With mine."], ["Norb", "..."], ["Norb", "Oh. It's a whole SYSTEM."]],
 			"ask": ["Who really DROPPED it?", "What happens in the SPRING?"], "then": [
 				[["Eloise", "I did. Friday."], ["Woodrow", "I did, too. I saw hers go. So I dropped mine."], ["Eloise", "...You had your own?"], ["Woodrow", "They're in the car. They've been in the car for a month."]],
 				[["Woodrow", "I've been worrying about that."], ["Eloise", "I've got an umbrella, Woodrow. It's a small one."]]]}]},

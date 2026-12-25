@@ -79,15 +79,15 @@ const PAIRS := {
 				[["Opaline", "Finally. Somebody who's thought it through."], ["Norb", "I HAVEN'T."], ["Opaline", "That's all right. It's early."]]]},
 		{"hear": [[1, "YES!"], [0, "NO!"], [1, "Oh, that feels nice."], [0, "It's heavier than it looks."]],
 			"was": [[["Marvin", "Here he is! We nearly had it through, the two of us."]], [["Opaline", "Here he is. We nearly had it stopped, the two of us."]]],
-			"say": [["Norb", "You've swapped."], ["Marvin", "Her arm got tired. And while I was holding hers, she made some very good points."], ["Opaline", "So did he. I felt terrible about my old sign."], ["Norb", "And you still don't know what it is."], ["Opaline", "I think that's why it's been so friendly."]],
+			"say": [["Norb", "You've SWAPPED."], ["Marvin", "Her arm got tired. And while I was holding hers, she made some very good points."], ["Opaline", "So did he. I felt terrible about my old sign."], ["Norb", "And you still don't know what it is."], ["Opaline", "I think that's why it's been so friendly."]],
 			"ask": ["Go HALF AND HALF", "Tell the PAPER"], "then": [
-				[["Marvin", "Half of mine, and half of yours. That comes out \"YO\"."], ["Opaline", "YO!"], ["Marvin", "YO!"], ["Norb", "...People are waving."]],
+				[["Marvin", "Half of mine, and half of yours. That comes out \"YO\"."], ["Opaline", "YO!"], ["Marvin", "YO!"], ["Norb", "...People are WAVING."]],
 				[["Marvin", "They came. They took our picture. \"FEELINGS RUN HIGH.\""], ["Opaline", "It doesn't say about what. I think they were hoping we'd tell them."]]]},
 		{"hear": [[0, "We found out."], [1, "Don't tell him, Marvin. He'll only laugh."]],
 			"say": [["Norb", "What is it? What's it about?"], ["Opaline", "It's a bench. They were going to vote on putting in a bench."], ["Marvin", "Right here. Right on this spot."], ["Norb", "And? Did it pass?"], ["Opaline", "They never got to it. There was a protest in the way."]],
 			"ask": ["So do you WANT a bench?", "SIT DOWN, the pair of you"], "then": [
 				[["Marvin", "Well, I do now. I've been on my feet for weeks."], ["Opaline", "I'm against it."], ["Marvin", "Opaline."], ["Opaline", "...I'd be just as against it sitting down."]],
-				[["Marvin", "What, on the signs?"], ["Opaline", "...Oh, that's better. What's yours say?"], ["Marvin", "I can't see. I'm sitting on it."], ["Norb", "That's called compromise."]]]}]},
+				[["Marvin", "What, on the signs?"], ["Opaline", "...Oh, that's better. What's yours say?"], ["Marvin", "I can't see. I'm sitting on it."], ["Norb", "That's called COMPROMISE."]]]}]},
 }
 const NAMES := {"Howard": "e8c890", "Lenny": "a8d0c0", "Francine": "f0a8c8", "The Instructor": "c8c8a0", "Cornelius": "b8b0e8", "Adele": "f0c0a0", "Mr. Pruitt": "d8c8a0", "The Tail": "a0b0c0", "Marvin": "a8d890", "Opaline": "f0a098"}
 const LOOKS := {

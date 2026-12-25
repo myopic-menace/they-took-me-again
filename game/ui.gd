@@ -841,6 +841,12 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
 
 
+## Nobody says two things at once: what was over their head goes when they start on a line of their own.
+func unbark(who: Node3D) -> void:
+	for b: Array in barks:
+		if b[0] == who: b[2] = minf(b[2], 0.25)
+
+
 ## How long what isn't waited for stays up. Unhurried is for everything, not only for talks.
 func linger() -> float: return 1.6 if Settings.reading == 0 else 1.0
 

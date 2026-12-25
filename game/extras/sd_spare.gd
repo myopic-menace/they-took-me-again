@@ -177,7 +177,7 @@ static func _begin(s: Story) -> void:
 	await g.go(KEY, "in", 180.0)
 	g.norb.turn(PI, true)
 	await g.wait(0.5)
-	await g.talk([["Norb", "That's my chair."], ["Norb", "That's my RADIO."], ["Norb", "I just came FROM here. I went up the stairs, and I went out, and I walked all the way across town. And I'm HOME."], ["Norb", "...Hello?"], ["Norb", "(It smells of fabric softener. So it isn't me.)"]])
+	await g.talk([["Norb", "That's my chair."], ["Norb", "That's my RADIO."], ["Norb", "I just came FROM here. I went up the stairs, and I went out, and I walked all the way across town. And I'm HOME."], ["Norb", "...Hello?"], ["Norb", "(It smells like fabric softener. So it isn't me.)"]])
 	Sides.begin(g, SIDE.id)
 	g.loose()
 

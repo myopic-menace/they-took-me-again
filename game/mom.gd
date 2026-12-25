@@ -16,7 +16,7 @@ const LOOKS := {
 	"b_lost": "Lost property. Eleven left mittens and somebody's uncle.",
 	"b_door13": "\"STAFF ONLY.\" There's a draft. And it hums. Somebody ought to put a towel along that.",
 	"b_snacks": "Tenders. A dollar ten. They're not as good as mine, but they're TRYING.",
-	"b_wagon": "My car. It's paid off in 1997.",
+	"b_wagon": "My car. It'll be paid off in 1997.",
 	"slab": "It's got a crease in the paper. I'll just turn it over.",
 	"probe": "It's a thermometer, isn't it? Bless them. They've gone and frightened everybody.",
 	"duck": "Well, he's happy in his work.",
@@ -43,7 +43,7 @@ const LOOKS := {
 	"gusreview": "\"Five stars. - Gus.\" So THAT'S where he goes.",
 	"fountain": "It threw a coin at me. I threw it back. We did that for a while.",
 	"snackstall": "Gravel. In a cone. Well, there's a jar of pickles in the car.",
-	"giftshop": "Little houses, in snow. I'll take one. Do you take Diners Club?",
+	"giftshop": "Little houses, in snow. I'll take one. Do you take a CHECK?",
 	"shoestall": "Left shoes. So THAT'S... oh, Dale's going to be livid.",
 	"museumcar": "That's my CAR. They've put a rope around it. It still needs an oil change.",
 	"glornacouch": "She's kept the plastic on. I like her.",
@@ -57,9 +57,59 @@ const LOOKS := {
 	"crossing": "\"HUMAN CROSSING.\" I look both ways. It's just good sense.",
 	"zibdown": "It's dark down there. Somebody ought to put a boy in it.",
 	"contube": "No, thank you. I get dizzy on an escalator.",
+	"b_counter": "Dale keeps it very neat. He's got a ruler back there. He's got a ruler for the RULER.",
+	"b_lane": "Lane five. It pulls to the left. So does Walt.",
+	"ticket": "I took a number. It's four hundred and six billion. That's all right, hon. I brought a crossword.",
+	"formrack": "Fifty slots, and one form. And somebody dusts around it. Every day, by the look of it.",
+	"locker0": "A tiny umbrella, and eleven left socks. And nobody's PAIRED them. Well, you couldn't.",
+	"locker1": "Somebody's vacation picture. It waved. I waved back.",
+	"locker2": "Somebody's lunch. It looks worried. I've told it he'll probably get a sandwich out.",
+	"locker3": "\"HANG IN THERE.\" It's a man on a table. He's got no blanket. That's what I'D have put on the poster.",
+	"locker4": "A hook, with nothing on it. That's where a cardigan goes.",
+	"locker5": "Deodorant, for nine armpits. Well, good for HIM.",
+	"cellbed0": "They've left a battery on the pillow. It's meant to be a mint. I've put a real one next to it, so they can see.",
+	"cellbed1": "Hospital corners. Somebody's mother did a nice job on whoever does these.",
+	"cellbed2": "This one's been slept in by somebody who worried all night. You can tell by the blanket.",
+	"lamppod": "\"HUMAN CHIEFTAIN. SHY.\" It's a lamp, hon. He's got lovely posture, though.",
+	"gnomepod": "\"SMALL GENERAL.\" That's IDA'S! She's been blaming the paperboy since Easter.",
+	"hab_tv": "There's a man on there, watching television. I told him he's sitting too close. He moved BACK.",
+	"hab_toilet": "They've put flowers in it. I don't have the heart.",
+	"hab_pic": "It's a family photo. It's four mops. Everybody's looking at the camera. We've never once managed that.",
+	"shippad": "Is that how you get off? There isn't even a HANDRAIL.",
+	"hide1": "You could fit a whole person in there. I've propped it open. Somebody'd only get STUCK.",
+	"hide2": "There's a uniform in here with a button off. I've got a needle. I'm not made of stone.",
+	"hide3": "Room for one. And a sandwich.",
+	"case0": "A little stapler. It's all right. I like one with some WEIGHT to it.",
+	"case1": "\"Humans point it at the box and become still.\" Well, that's Walter, all right.",
+	"case2": "\"Food bag, worn.\" It's a sock. I could darn that.",
+	"case3": "\"Royal scepter. Kept near the throne.\" I'm not going to be the one to TELL them.",
+	"case4": "\"The bread is released when it has changed.\" I've known people like that.",
+	"case5": "\"Two hats, conjoined.\" ...I hope he's got a large family.",
+	"glornatable": "One chair pulled out, and two cups. She lives with a little boy. I think she sets the other one just in case.",
+	"homepad": "Lane 13, from the other end. If you're very quiet, you can hear Ida reading out the rules.",
 }
 const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that.", "I had one of those. Somebody sat on it.", "That's lovely. It could stand to be somewhere else.", "Somebody's proud of that. You can always tell.", "I won't touch it, hon. I'll just move it an inch.", "That'll be there when I get back.", "My knees have an opinion about that."]
 const ACTUALLYS := ["I don't like to say anything. But since you ASK.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand HERE.", "You know what'd fix that? A lid."]
+## What people say to her, and not to Norb: [name, which steps ([] for all of them), lines].
+const SAYS := [
+	["Vleem", ["b_bridge"], ["I've been asleep. In PEAS. Don't tell the boss."]],
+	["Vleem", ["b_exam", "b_crew"], ["The pilot's BUSY. He's looking at a map. He's looking at it very hard."]],
+	["Vleem", [], ["There's cake, and nobody's SHOUTED. I've had two.", "I put a napkin on my lap. It stayed there. I feel like a KING."]],
+	["Vleem 2", ["b_staple"], ["THE BANNER FALLS DOWN. IT HAS ALWAYS FALLEN DOWN. WE CLAP."]],
+	["Vleem 2", [], ["IT JOINS WHAT WAS APART. IT GOES \"KA-CHUNK\". I HAVE NOT STOPPED THINKING ABOUT IT.", "I HAVE STAPLED TWO NAPKINS. NOW THEY HAVE EACH OTHER."]],
+	["Vleem 3", [], ["I CAME FOR THE CAKE. I STAYED FOR THE CORNER PIECE.", "WE WERE GOING TO PLAY A GAME. BUT THE BOY WITH THE RULES IS UNDER THE TABLE."]],
+	["Glorna", ["b_exam", "b_crew"], ["One minute, dear, whoever you are. I had a red light and a green light, and they've SWAPPED."]],
+	["Glorna", ["b_staple"], ["Those are the good napkins, Barb. I've been saving them for four PLANETS."]],
+	["Glorna", ["b_zib"], ["He's been under there since the candles, Barb. I don't know what to DO with him."]],
+	["Glorna", ["b_door"], ["It's that one, Barb. The one that smells like shoes."]],
+	["Little Zib", ["b_staple"], ["There's nobody under here."]],
+	["Little Zib", [], ["Is he REALLY five?", "I turned the light off, to save it. Then I turned it on, to see if it was off."]],
+	["Dale, 1989", ["b_home"], ["It came out of the WALL, Mrs. Plunkett. I'm writing it up. I've put \"swamp gas\"."]],
+	["Wanda, 1989", ["b_home"], ["Three days, Barb. I've had a lot of time to think about that gravy. The pie STAYS."]],
+	["Ida, 1989", ["b_home"], ["Sixty one hours, Barbara. I've got every one of them written down. I left a space for you."]],
+	["Walt, 1989", ["b_home"], ["He wouldn't come out, Barb. So I didn't go home."]],
+	["The Mattress Prince", ["b_home"], ["I'm going to lie down. I'm going to lie down for a LIVING."]],
+]
 const FILES := "I've got my purse, hon. That's all the files I need."
 const TEAM := {"@Wanda, 1989": "b_wanda", "@Ida, 1989": "b_ida", "@Walt, 1989": "b_walt"}
 const CREW := {"@Guard": "b_guard", "@Vleem": "b_vleem", "@Blurna": "b_blurna"}
@@ -161,19 +211,26 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Little Norb": func() -> void:
-			g.face(g.norb, g.place.folk["Little Norb"])
+			var n: Person = g.place.folk["Little Norb"]
+			g.face(g.norb, n)
+			g.cam(n.position + Vector3(0.4, 0, 0.6), 7.0)
 			await g.talk([["Barb", "Knock knock. Is there a birthday boy in there?"], ["Little Norb", "No."], ["Barb", "Oh. That's a shame. I've got a chicken tender for him."], ["Little Norb", "..."], ["Little Norb", "How MANY chicken tender?"],
 				["Barb", "It's your party, sweetheart. Don't you want to come out and see your friends?"], ["Little Norb", "It's not friends. It's Brad."], ["Little Brad", "HE'S BEING WEIRD AGAIN!"]])
 			g.lock()
 			await say("Little Norb", "It's too loud out there. And everybody LOOKS at you.")
 			var i := await g.ask(["\"What's it like under there?\"", "\"What if I sit on THIS side?\"", "\"Is there room for one more?\""])
 			await say("Barb", ["What's it like under there?", "What if I just sit here, on THIS side?", "Is there room for one more?"][i])
+			g.norb.pose = "sit" # the way she'll do it again, a long way from here
+			g.face(g.norb, n)
+			await g.wait(0.6)
 			await say("Little Norb", ["Good. It's a base. You can see everybody's SHOES.", "...Okay. But you have to be quiet. It's a base.", "No. ...Maybe. You'd have to know the password. It's \"password\"."][i])
 			await say("Little Norb", "Well, ACTUALLY, there's something else. It's dark in the back. I need my flashlight.")
 			await say("Barb", "It's in the car, hon. I'll fetch it as soon as I've bowled.")
 			await say("Little Norb", "Promise?")
 			await say("Barb", "I promise.")
 			g.hush()
+			g.norb.pose = "stand"
+			g.cam_back()
 			g.loose()
 			s.done("b_hello")}},
 
@@ -461,6 +518,7 @@ func steps() -> Array:
 			await say("Little Zib", ["We've got one of those.", "No, you're not. Humans have WHEELS. ...That's a very good costume, though.", "You can be lost here. It's a base."][i])
 			await say("Little Zib", "It's too loud out there. And everybody looks at you.")
 			await say("Barb", "...")
+			s.score("mom")
 			await say("Barb", "I know a boy who says that. Word for word.")
 			await say("Little Zib", "Is he under a table?")
 			await say("Barb", "He is. He's five. He likes shoes, and dials, and being right.")
@@ -607,6 +665,7 @@ func steps() -> Array:
 			await say("Walt, 1989", "Is that... Barb, is that a CRYSTAL? That's a GOOD one. Where on EARTH did you...")
 			await say("Barb", "Not on Earth, no.")
 			await say("Little Norb", "What does it do?")
+			s.score("mom")
 			await say("Barb", "It hears far away things. You've just got to keep listening.")
 			g.hush()
 			await g.wait(1.0)

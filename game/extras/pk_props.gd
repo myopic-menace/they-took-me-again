@@ -194,7 +194,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for z: float in [-1.3, 1.3]: m.cyl(v(x, 0, z), 0.08, 0.07, 0.5, WOOD, 1, 0, 8)
 		"pk_stones": # flat ones, the good kind
 			m.size = v(0, 0, 0)
-			for i in 9: m.ball(v(sin(i * 2.2) * 0.3, 0.02 + i % 3 * 0.02, cos(i * 1.7) * 0.22), v(0.11, 0.025, 0.08), STONE.darkened(0.05 * (i % 4)), 13, 0, 4, 8)
+			m.swept(v(0, 0.004, 0), 1.4, 1.1)
+			for i in 9: m.ball(v(sin(i * 2.2) * 0.3, 0.02 + i % 3 * 0.02, cos(i * 1.7) * 0.22), v(0.11, 0.025, 0.08), STONE.darkened(0.05 * (i % 4)), 13, 0.02, 4, 8)
 		"pk_rings": # on the water
 			m.size = v(0, 0, 0)
 			ring(m, Vector3.ZERO, 0.3, 0.02, Color("d8ecf0"), 14)
@@ -401,10 +402,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 1.38, 0), 0.8, 0.8, 0.05, PINE, 1, 0, 12).cyl(v(0, 3.75, 0), 0.16, 0.0, 0.5, RED).box(v(0, 1.75, 0.5), v(0.5, 0.35, 0.05), IRON).ball(v(-0.12, 1.78, 0.54), v(0.05, 0.05, 0.03), GOLD, 0, 0.5).ball(v(0.1, 1.78, 0.54), v(0.05, 0.05, 0.03), RED, 0, 0.5)
 		"pk_hop": # chalk
 			m.size = v(0, 0, 0)
+			m.swept(v(-0.25, 0.002, 0), 4.7, 1.9)
 			var x := -2.0
 			for i in 7:
 				for z: float in ([-0.28, 0.28] if i in [2, 5] else [0.0]):
-					for q: Array in [[0, -0.26, 0.54, 0.03], [0, 0.26, 0.54, 0.03], [-0.26, 0, 0.03, 0.54], [0.26, 0, 0.03, 0.54]]: m.box(v(x + q[0], 0.008, z + q[1]), v(q[2], 0.012, q[3]), WHITE)
+					for q: Array in [[0, -0.26, 0.54, 0.03], [0, 0.26, 0.54, 0.03], [-0.26, 0, 0.03, 0.54], [0.26, 0, 0.03, 0.54]]: m.box(v(x + q[0], 0.008, z + q[1]), v(q[2], 0.012, q[3]), WHITE, 0, 0.03)
 					m.say(v(x, 0.02, z), v(-90, 0, 0), str([1, 2, 3, 4, 5, 6, 8][i]), 0.3, [WHITE, Color("f0c0d0"), Color("c0e0f0")][i % 3], "hand")
 				x += 0.58
 		# ---- the graveyard

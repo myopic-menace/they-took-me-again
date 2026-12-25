@@ -69,7 +69,7 @@ static func verb(id: String) -> String:
 const RIDES := [
 	[["Mom", "Shoes off the seat, Norbert."], ["Norb", "I'm standing out of the ROOF, Mother."], ["Mom", "Then off the headrest, hon."]],
 	[["Zib", "Can we go down the hill again?"], ["Glorna", "We've been down it six times, dear."], ["Zib", "Can we, though?"], [null, "horn"], ["Mom", "Hold on to your hats."]],
-	[["Norb", "How fast are we GOING?"], ["Mom", "Fifty one, hon."], ["Norb", "..."], ["Norb", "Woo."]],
+	[["Norb", "How fast are we going?"], ["Mom", "Fifty one, hon."], ["Norb", "..."], ["Norb", "Woo."]],
 	[["Glorna", "I put the good goo in. It's got BITS."], ["Mom", "It's purring."], ["Norb", "That's Zib."]],
 	[["Zib", "Which one's yours?"], ["Mom", "That one, sweetie. The little blue one. It looks like a mint."], ["Norb", "I can see my HOUSE from here."], ["Mom", "No, you can't, hon."], ["Norb", "I can see where it'd BE."]]]
 
@@ -281,7 +281,7 @@ func _guard() -> void:
 		return
 	var w: Person = g.place.folk["Guard"]
 	g.face(w, g.norb)
-	await talk([["Norb", "When did you last SEE it?"], ["Guard", "Half past seven. It was at rest."], ["Norb", "And at eight?"], ["Guard", "...I went and had my sandwich."], ["Norb", "And who else knows when you have your sandwich?"], ["Guard", "Nobody. It's only Thursdays."],
+	await talk([["Norb", "When did you last see it?"], ["Guard", "Half past seven. It was at rest."], ["Norb", "And at eight?"], ["Guard", "...I went and had my sandwich."], ["Norb", "And who else knows when you have your sandwich?"], ["Guard", "Nobody. It's only Thursdays."],
 		["Norb", "How long does it TAKE you, to eat a sandwich?"], ["Guard", "About an hour and a half."]])
 	var i := await pick("he_ask", ["\"What's IN it?\"", "\"You're sweating.\"", "\"You LIKED it, didn't you?\""])
 	await talk([[["Guard", "Cheese."], ["Norb", "That's a ten minute sandwich."], ["Guard", "I'm a slow chewer, sir."]], [["Guard", "It's a warm museum."], ["Norb", "I can see my BREATH."]], [["Guard", "..."], ["Guard", "It's got a kind face."]]][i])
@@ -353,7 +353,7 @@ func _v3() -> void:
 	if G.did("he_v3"):
 		_again(["He's still waving. I waved back. Now I'm INVOLVED.", "He's picked out a ring. It's a gasket."])
 		return
-	await _saw("he_v3", [["Vleem 3", "IT WAVED AT ME. I WAVED BACK. I THINK WE'RE ENGAGED."], ["Norb", "What did it wave WITH?"], ["Vleem 3", "A HAND. THEN ANOTHER HAND. THEN TWO MORE. IT WAS VERY FRIENDLY."], ["Vleem 3", "IT SMELLED LIKE TUNA."]])
+	await _saw("he_v3", [["Vleem 3", "IT WAVED AT ME. I WAVED BACK. I THINK WE'RE ENGAGED."], ["Norb", "What did it wave with?"], ["Vleem 3", "A HAND. THEN ANOTHER HAND. THEN TWO MORE. IT WAS VERY FRIENDLY."], ["Vleem 3", "IT SMELLED LIKE TUNA."]])
 
 
 func _v4() -> void:

@@ -52,6 +52,7 @@ func _brief() -> void:
 		p.put("fj_easel", 7.2, 3.5, -30, {}, Places.u("fj_easel", "A drawing", "It's to SCALE. It's not a scale anybody else USES.", {"reach": 1.4}))
 		p._mark_paths()
 	for who: String in CREW: _put(who, CREW[who][0], CREW[who][1], CREW[who][2])
+	if CREW.keys().all(func(q: String) -> bool: return G.did("fj_met_" + q)): _all_in() # he's come back to it
 
 
 func _hired(who: String, lines: Array) -> void:
@@ -61,10 +62,13 @@ func _hired(who: String, lines: Array) -> void:
 	Sound.play("item", -5.0)
 	for q: String in CREW:
 		if not G.did("fj_met_" + q): return
+	_all_in()
+	g.ui.goal(s.now.goal, s.now.sub)
+
+
+func _all_in() -> void:
 	s.now["goal"] = "Go over the plan"
 	s.now["sub"] = "It's got nine steps. Six of them are ME."
-	s.now["at"] = "fj_model"
-	g.ui.goal(s.now.goal, s.now.sub)
 
 
 # ================================================================ the museum
@@ -82,6 +86,14 @@ func folk() -> void:
 	if id in ["fj_vault", "fj_label"]:
 		p.unlock("fj_d5")
 		p.unlock("fj_d6")
+	if id == "fj_vault" and G.did("fj_open"): _opened()
+
+
+## The vault's open, and it still is when he comes back to it.
+func _opened() -> void:
+	if g.place.things.has("fj_safe"): g.place.remove("fj_safe")
+	s.now["goal"] = "Take the First Fedora"
+	s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the SAME."
 
 
 func _watch() -> void:
@@ -199,7 +211,7 @@ func steps() -> Array:
 				g.place.unlock("fj_d6")
 				s.done("fj_past")}},
 
-	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": "fj_safe", "need": ["fj_swapped"], "tick": _beams,
+	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
 		"cast": folk,
 		"on": {"fj_safe": func() -> void:
 				if not G.did("fj_open"):
@@ -207,11 +219,8 @@ func steps() -> Array:
 					G.flags["fj_open"] = true
 					Sound.play("clunk")
 					await talk([["Norb", "One. Two. Three."], ["Norb", "The combination's ONE, TWO, THREE. That's so stupid, nobody would ever... that's GENIUS."]])
-					g.place.remove("fj_safe")
 					Sound.play("creak")
-					s.now["goal"] = "Take the First Fedora"
-					s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the SAME."
-					s.now["at"] = "fj_first"
+					_opened()
 					g.ui.goal(s.now.goal, s.now.sub),
 			"fj_first": func() -> void:
 				if not G.did("fj_open"):

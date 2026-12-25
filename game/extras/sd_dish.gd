@@ -174,6 +174,7 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if id != "sd_dish": return false
 	g.place.remove("sd_dish")
+	if Seasons.white(g.place): await g.talk([["Norb", "Something's melted a hole in the snow. It's the exact shape of SUPPER."]])
 	await g.talk([["Norb", "It's a casserole. Right next to our own MAILBOX. There's nobody THERE."], ["Norb", "It could be from ANYBODY. There's no NAME on it. ...It's still warm."], ["Norb", "..."], ["Norb", "It was noodles, with the crunchy bits on. I'd just like that WRITTEN DOWN."],
 		["Norb", "There's tape on the lid. \"PLEASE RETURN TO\". And the rest's worn off."], ["Norb", "I can't keep it. It said PLEASE."]])
 	run()
@@ -246,13 +247,14 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if kind != "sd_dish": return false
 	m.size = Vector3(0.6, 0.2, 0.4)
 	var blue := Color("5a86a8")
+	m.swept(Vector3(0, 0.008, 0), 1.5, 1.3) # it's warm
 	m.soft(Vector3(0, 0.1, 0), Vector3(0.56, 0.18, 0.36), 0.06, blue)
 	for x: float in [-0.31, 0.31]: m.soft(Vector3(x, 0.15, 0), Vector3(0.12, 0.05, 0.18), 0.02, blue.darkened(0.12))
 	for i in 5: m.ball(Vector3(-0.2 + i * 0.1, 0.09, 0.178), Vector3(0.022, 0.03, 0.012), Color("f0e6cc"), 0, 0.0, 4, 6)
 	if int(o.get("foil", 0)):
 		m.soft(Vector3(0, 0.205, 0), Vector3(0.58, 0.05, 0.38), 0.02, Color("c4ccd2"), 0, 0.12)
 		for i in 4: m.box(Vector3(-0.2 + i * 0.13, 0.232, 0.05 - (i % 2) * 0.1), Vector3(0.09, 0.012, 0.02), Color("e2e8ec"), 0, 0.15)
-		m.box(Vector3(0.05, 0.238, 0.08), Vector3(0.3, 0.012, 0.1), Color("e8d8a8"))
+		m.box(Vector3(0.05, 0.238, 0.08), Vector3(0.3, 0.012, 0.1), Color("e8d8a8"), 0, 0.05)
 	return true
 
 

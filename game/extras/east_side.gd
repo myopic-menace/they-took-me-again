@@ -301,11 +301,12 @@ static func _note(g: Game, which: String, n: int) -> void:
 	Sound.play("paper")
 	var second := num("beak") + num("beard") == 2
 	await g.talk([["Norb", "That's not a flamingo. That's a GNOME. In a paper beak."], ["Norb", "There's a note tucked in his belt. \"MIDNIGHT. BY THE DAISY. BRING THE BIG THERMOS.\""]] if which == "beak" else [["Norb", "That's not a gnome. That's a FLAMINGO. In a cotton beard."], ["Norb", "There's a note, under her wing. \"SAME TIME, SAME DAISY. HE'S ASLEEP BY TEN. THEY ALL ARE.\""]])
-	await g.talk([["Norb", "One on each side. Same place. Same hour."], ["Norb", "There's a leak. And it goes all the way to the top."]] if second else [["Norb", "There's a spy. In the FLOWER BED. So if one side's got one..."]])
+	await g.talk([["Norb", "One on each side. Same place. Same hour."], ["Norb", "There's a leak. And It goes all the way to the TOP."]] if second else [["Norb", "There's a spy. In the FLOWER BED. So if one side's got one..."]])
 	G.save()
 
 
 static func hello(s: Story, who: String) -> bool:
+	if not s.g.place.folk.has(who): return false # just gone home
 	var g := s.g
 	if g.place.key != "pudding" or not out() or not TALKS.has(who): return false
 	if who in [PINK, RED] and g.place.things.has("ew_table") and late():
@@ -341,7 +342,7 @@ static func _truce(s: Story) -> void:
 			[["Norb", "Does Humphrey know?"], ["Sheldon", "Humphrey carries the cups."]]][n % 3])
 		_out.hush = 8.0
 		return
-	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Rosemary", "Oh, fiddle."], ["Sheldon", "Stand down, Rosemary. He's seen the thermos."], ["Norb", "You're conspiring."], ["Rosemary", "We're having cocoa."],
+	await g.talk([["Norb", "That's the general. That's the OTHER general."], ["Rosemary", "Oh, fiddle."], ["Sheldon", "Stand down, Rosemary. He's seen the thermos."], ["Norb", "You're CONSPIRING."], ["Rosemary", "We're having cocoa."],
 		["Norb", "You're at WAR. There's a board."], ["Sheldon", "I put one gnome out, in 1986. She put out one flamingo. So I put out two."], ["Rosemary", "He's not much of a talker, dear."], ["Norb", "That's four hundred ornaments."], ["Rosemary", "He had a lot to say."]])
 	await g.talk([["Norb", "So why don't you just stop?"], ["Sheldon", "We did. One summer. Nobody came outside."], ["Rosemary", "They had nothing to argue about. Now they're out there every evening. They know each other's names."], ["Norb", "...It's a cover up. It's a cover up for being NICE."]])
 	g.lock()

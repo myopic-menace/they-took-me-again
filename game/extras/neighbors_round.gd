@@ -9,7 +9,7 @@ const FACTS := ["A photocopier can't copy anything it hasn't SEEN. So it's a wit
 
 const TALES := {
 	"poster": {"title": "Have You Seen This?", "slow": [6], "after": "after", "end": "There's one still up, by the diner. Nine people have written \"YES\" on it.", "parts": [
-		["Sheriff Buckley", [["Sheriff Buckley", "Somebody put forty of these up in the night. It wasn't me."], ["Norb", "\"HAVE YOU SEEN THIS?\" And there's a picture. Who is it?"], ["Sheriff Buckley", "I was hoping you'd know him. You don't forget a nose like that."], ["Norb", "That's a chin."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Turn it around. No. Go back."]],
+		["Sheriff Buckley", [["Sheriff Buckley", "Somebody put forty of these up in the night. It wasn't me."], ["Norb", "\"HAVE YOU SEEN THIS?\" And there's a picture. Who is it?"], ["Sheriff Buckley", "I was hoping you'd know him. You don't forget a nose like that."], ["Norb", "That's a CHIN."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Turn it around. No. Go back."]],
 			["\"What's he WANTED for?\"", "\"Is there a REWARD?\"", "\"He looks like he KNOWS.\""], [
 				[["Sheriff Buckley", "Doesn't say. That's how you know it's bad."]],
 				[["Sheriff Buckley", "Doesn't say. I'd go as high as nine dollars, to know what I'm looking at."]],
@@ -23,7 +23,7 @@ const TALES := {
 				[["Kiran", "It's a smudge, man."], ["Norb", "It's a smudge with a chin."], ["Kiran", "...Whoa. It is, though."]],
 				[["Kiran", "To a smudge?"], ["Norb", "For six years."], ["Kiran", "That's rough. He looks like a good listener."]],
 				[["Kiran", "I tried. Everybody says I can't have theirs. Dot's got hers behind the register. She yells at it."]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "Well? Who is he?"], ["Norb", "It's a smudge. The copier's dirty."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "I've had nineteen calls. He's been seen in Dayton. He bought a boat."], ["Norb", "He's a smudge, Sheriff."], ["Sheriff Buckley", "Then he's a smudge with a boat, son. I'm leaving it open."]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "Well? Who is he?"], ["Norb", "It's a smudge. The copier's dirty."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "I've had nineteen calls. He's been seen in Dayton. He bought a boat."], ["Norb", "He's a SMUDGE, Sheriff."], ["Sheriff Buckley", "Then he's a smudge with a boat, son. I'm leaving it open."]]],
 	]},
 	"dish": {"title": "The Dish", "slow": [5], "after": "after", "end": "There's a sign up, outside the library. You can borrow a pan. You can't EVER give it back.", "parts": [
 		["Wanda", [["Wanda", "Do me a favor, sugar? Tell Ida I've still got her dish. She sent it over with a coffee cake in it, and I can't send it back empty."], ["Norb", "What are you putting in it?"], ["Wanda", "Macaroni."], ["Norb", "Then SHE can't send it back empty."], ["Wanda", "That's how it works, hon."], ["Norb", "How long's this been going on?"], ["Wanda", "I was thinner."]]],
@@ -55,7 +55,7 @@ const TALES := {
 				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
 				[["Ms. Quill", "In twenty four years, Mr. Plunkett, not one person. It's in the job description."]],
 				[["Ms. Quill", "I hold up a card."], ["Norb", "(What does it say?)"], ["Ms. Quill", "\"Shh. One small fries.\""]]]],
-		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll hear you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being polite.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just cured it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
+		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll hear you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being polite.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just CURED it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
 		["Mom", [["Mom", "(Norbert.)"], ["Norb", "It's over, Mother. It was only Ms. Quill. That's how she talks."], ["Mom", "(I know, hon. Ida called.)"], ["Norb", "So why are you still whispering?"], ["Mom", "(There's one piece of pie left.)"], ["Norb", "..."], ["Norb", "(Who knows about this?)"]],
 			["\"(Two FORKS.)\"", "\"(It's yours, Mother.)\"", "\"(Is it the PEACH?)\""], [
 				[["Mom", "(They're already out, sweetie.)"]],
