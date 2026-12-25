@@ -105,6 +105,12 @@ const SETS := {
 		"early": "\"YOU HAVE FINISHED. WE HAVE A PICTURE OF A MAN WHO HAS FINISHED.\"", "late": "\"YOU LOOK CALM. WE CAN GET CALM AT HOME.\"",
 		"yes": ["\"OH, YOU CAN SEE HIS BREAKFAST.\"", "\"BEAUTIFUL. THE HAT HAS LIFTED.\"", "\"THAT ONE IS REAL. THAT ONE IS FOR MOTHER.\""],
 		"last": "Three pictures, and I'm not blinking in ANY of them. That's never happened. Not even in the yearbook."},
+	"stroll": {"kind": "stroll", "title": "SLOW ENOUGH", "ask": "Three geese and nine hundred races, and nobody's ever just WALKED with him.",
+		"ahead": "Not so FAST. He'll think I'm leaving too.", "behind": "He's looking around for me. Hang ON, I've got one speed.",
+		"says": [["honk.", "\"Norbert. Hi.\" He's looking at my hat. He LIKES it."],
+			["honk honk.", "I said I don't do much running either. It's mostly the coat."],
+			["...honk.", "I didn't get that one. I said \"me too\". It felt like the right THING."],
+			["HONK.", "He's touched me on the knee. With one wing. Very GENTLY."]]},
 	"voice": {"kind": "tries", "title": "BE IDA HENDERSHOT", "need": 3, "ask": "The light's on. The whole town's listening. I've only got to sound like HER.",
 		"tries": [["Go up HIGHER.", "\"Hellooo.\" Something out on Maple Street's started howling back."],
 			["Tap a gnome with a spoon.", "Clink. ...That's very good. That's about half of her, RIGHT there."],
@@ -178,6 +184,7 @@ static func play(which: String) -> Mini:
 		"pairs": return Pairs.new(o)
 		"ride": return FairGames.Ride.new(o)
 		"scream": return FairGames.Scream.new(o)
+		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
 
 

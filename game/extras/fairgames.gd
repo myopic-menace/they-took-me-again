@@ -291,3 +291,148 @@ class Scream extends Turns.Desk:
 			_norb(p.position + Vector2(33, 36), 0.38, 1.0 if got[i] else 0.0)
 		if said != "": block(Rect2(room.position + Vector2(28, 318 if not done else 306), Vector2(356, 54)) if done else Rect2(room.position + Vector2(400, 230), Vector2(430, 54)), said, 23, PAPER if good else UI.AMBER, Kit.hand, true)
 		if flash > 0.0: draw_rect(room, Color(1, 1, 1, flash * (0.7 if Settings.jolts else 0.12)))
+
+
+# ================================================================ keep him company
+class Stroll extends Turns.Desk:
+	## says: [[what the goose says, what he says back], ...]. ahead, behind: what he thinks when they're not side by side.
+	## Hold to walk faster. The goose goes at his own speed, and stops to look at things.
+	const NEAR := 92.0
+	const EACH := 3.4 # how long side by side before one of them says something
+	const THINGS := ["cap", "feather", "crumb", "cap"]
+	var him := 380.0 # the goose, along the screen. He stays about there, and the track goes by
+	var me := 190.0
+	var went := 0.0 # how far along the track
+	var quick := 0.0
+	var pace := 0.0
+	var hold := false
+	var together := 0.0
+	var apart := 0.0
+	var at_ := 0
+	var stopped := 0.0
+	var next_stop := 5.0
+	var seen := 0
+	var spoke := 0.0
+	var done := false
+
+	func begin() -> void: said = o.get("ask", "")
+
+	func close() -> bool: return absf(him - me) < NEAR
+
+	func auto() -> void: hold = me < him - 40.0
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		if Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			hold = true
+		elif e.is_action_released("g_use") or e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT: hold = false
+
+	func step(dt: float) -> void:
+		super(dt)
+		if done: return
+		if stopped > 0.0: stopped -= dt
+		elif went > next_stop * 60.0:
+			stopped = 1.7
+			seen += 1
+			next_stop += 5.0 + (seen % 2) * 2.0
+		var want := 0.0 if stopped > 0.0 else 70.0 + 22.0 * sin(t * 0.8)
+		pace = move_toward(pace, want, dt * 220.0)
+		quick = move_toward(quick, 135.0 if hold else 0.0, dt * 260.0)
+		went += pace * dt
+		me = clampf(me + (quick - pace) * dt, 70.0, 700.0)
+		spoke = maxf(0.0, spoke - dt)
+		if close():
+			together += dt
+			apart = 0.0
+			if said == o.ahead or said == o.behind: said = ""
+		else:
+			apart += dt
+			if apart > 1.2 and spoke <= 0.0:
+				good = false
+				said = o.ahead if me > him else o.behind
+		if together < EACH: return
+		together = 0.0
+		if at_ < o.says.size():
+			spoke = 3.6
+			say(o.says[at_][1])
+			at_ += 1
+			Sound.play("honk", -8.0, 1.1 + at_ * 0.05)
+		if at_ >= o.says.size():
+			done = true
+			end(1.0, 4.2)
+
+	func _goose(p: Vector2, down: bool) -> void:
+		var bob := absf(sin(went * 0.12)) * 4.0 if pace > 4.0 else 0.0
+		p.y -= bob
+		for x: float in [-7.0, 7.0]: draw_line(p + Vector2(x, -22), p + Vector2(x + sin(went * 0.12 + x) * 7.0 * float(pace > 4.0), bob), Color("e08a30"), 4)
+		draw_set_transform(p + Vector2(0, -36), 0.0, Vector2(1.5, 1.0))
+		draw_circle(Vector2.ZERO, 20, Color("f4f2ea"))
+		draw_set_transform(Vector2.ZERO)
+		draw_colored_polygon(PackedVector2Array([p + Vector2(-26, -44), p + Vector2(-44, -54), p + Vector2(-24, -30)]), Color("f4f2ea"))
+		var h := p + (Vector2(44, -14) if down else Vector2(28, -86))
+		draw_line(p + Vector2(18, -42), h, Color("f4f2ea"), 11)
+		draw_circle(h, 10, Color("f4f2ea"))
+		draw_colored_polygon(PackedVector2Array([h + Vector2(7, -5), h + Vector2(24, 1), h + Vector2(7, 5)]), Color("e08a30"))
+		draw_circle(h + Vector2(2, -3), 2.4, INK)
+		draw_rect(Rect2(p + Vector2(-9, -47), Vector2(18, 20)), Color("3a6aa8"))
+		draw_string(Kit.bold, p + Vector2(-5, -31), "4", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+
+	func _man(p: Vector2) -> void:
+		var bob := absf(sin(t * 9.0)) * 4.0 if quick > 8.0 else 0.0
+		p.y -= bob
+		for x: float in [-10.0, 10.0]: draw_line(p + Vector2(x, -30), p + Vector2(x + sin(t * 9.0 + x) * 10.0 * float(quick > 8.0), bob), Color("4a4440"), 9)
+		draw_set_transform(p + Vector2(0, -68), 0.0, Vector2(0.85, 1.15))
+		draw_circle(Vector2.ZERO, 42, Color("8a7a5a"))
+		draw_set_transform(Vector2.ZERO)
+		var h := p + Vector2(4, -128)
+		draw_circle(h, 24, Color("e8c4a0"))
+		draw_circle(h + Vector2(4, 12), 18, Color("6a4a30"))
+		draw_circle(h + Vector2(10, -2), 4, Color.WHITE)
+		draw_circle(h + Vector2(11, -1), 2, INK)
+		draw_rect(Rect2(h + Vector2(-30, -20), Vector2(60, 5)), Color("3a3430"))
+		draw_rect(Rect2(h + Vector2(-19, -37), Vector2(38, 18)), Color("3a3430"))
+		draw_rect(Rect2(h + Vector2(-19, -24), Vector2(38, 4)), Color("8a3a30"))
+
+	func _draw() -> void:
+		frame(o.title, "Hold %s: walk a bit faster     let go: slow down     %d of %d" % [Controls.key("use"), at_, o.says.size()])
+		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
+		draw_rect(r, Color("3a4a78"))
+		for i in 5: draw_rect(Rect2(r.position + Vector2(0, i * 34), Vector2(848, 34)), Color("3a4a78").lerp(Color("e89a6a"), i / 5.0))
+		draw_rect(Rect2(r.position + Vector2(0, 170), Vector2(848, 206)), Color("6a8a4a"))
+		draw_rect(Rect2(r.position + Vector2(0, 204), Vector2(848, 104)), Color("b08a5a"))
+		for i in 8: # bunting, and the posts it's on
+			var x := fposmod(i * 122.0 - went * 0.8, 976.0) - 64.0
+			if x < 0.0 or x > 838.0: continue
+			draw_rect(Rect2(r.position + Vector2(x, 120), Vector2(8, 84)), Color("e8e0d0"))
+		for i in 34:
+			var x := fposmod(i * 28.7 - went * 0.8, 976.0) - 64.0
+			if x < 4.0 or x > 828.0: continue
+			var y := 124.0 + 14.0 * sin(fposmod(x + went * 0.8, 122.0) / 122.0 * PI)
+			draw_colored_polygon(PackedVector2Array([r.position + Vector2(x, y), r.position + Vector2(x + 16, y), r.position + Vector2(x + 8, y + 18)]), [UI.AMBER, Color("c84a40"), Color("e8e0d0"), Color("4a8ac8")][i % 4])
+		for i in 12:
+			var x := fposmod(i * 84.0 - went, 1008.0) - 80.0
+			if x > 0.0 and x < 806.0: draw_rect(Rect2(r.position + Vector2(x, 300), Vector2(40, 4)), Color("e8dcc0", 0.7))
+		var ground := r.position.y + 290.0
+		if stopped > 0.0: # something in the road
+			var q := Vector2(r.position.x + him + 62, ground - 2)
+			match THINGS[seen % THINGS.size()]:
+				"cap": draw_circle(q, 6, Color("c8d0d8"))
+				"feather": draw_line(q, q + Vector2(14, -8), Color("f4f2ea"), 4)
+				"crumb": draw_circle(q, 4, Color("d8a050"))
+		if close():
+			draw_set_transform(Vector2(r.position.x + (him + me) / 2.0, ground + 4), 0.0, Vector2(1.0, 0.12))
+			draw_circle(Vector2.ZERO, 90, Color(UI.GREEN, 0.28))
+			draw_set_transform(Vector2.ZERO)
+		var man := Vector2(r.position.x + me, ground)
+		var goose := Vector2(r.position.x + him, ground + 10)
+		_man(man)
+		_goose(goose, stopped > 0.2)
+		if at_ > 0 and spoke > 0.0:
+			var b := Rect2(goose + Vector2(24, -196), Vector2(230, 70))
+			paper(b, Color("f4f2ea"))
+			block(b.grow(-8), o.says[at_ - 1][0], 24, INK, Kit.bold, true)
+		if not done:
+			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280, 10)), Color(0, 0, 0, 0.35))
+			draw_rect(Rect2(r.position + Vector2(284, 12), Vector2(280 * clampf(together / EACH, 0.0, 1.0), 10)), UI.GREEN)
+		if said != "": block(Rect2(r.position + Vector2(24, 318), Vector2(800, 50)), said, 25, PAPER if good else UI.AMBER, Kit.hand, true)

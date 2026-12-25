@@ -96,7 +96,7 @@ const TOWN := [
 		"q": ["The Sheriff", "Everybody", "The book has itself"], "right": 1,
 		"wrong": ["He had it in March. He didn't finish it. He cried at step four.", "", "That's rather good. No."],
 		"after": [["Ms. Quill", "...It's been around the whole town. Twice."], ["Norb", "They're ALL reading it. Every one of them. How to throw a surprise... COUP."], ["Ms. Quill", "Mr. Plunkett."], ["Norb", "A surprise COUP, Ms. Quill! With CATERING!"], ["Ms. Quill", "Shh."], ["Norb", "...Is it a GOOD book?"], ["Ms. Quill", "It's a little hopeful."]],
-		"truth": "The whole town is passing around one book. In secret. Smiling.", "end": "\"How To Throw A Surprise ____\". A name's pencilled inside the cover: N.P."},
+		"truth": "The whole town is passing around one book. In secret. Smiling.", "end": "\"How To Throw A Surprise ____\". There's a name inside the cover, in pencil: N.P."},
 
 	{"id": "numbers", "from": 3, "title": "The Numbers Station", "lead": "Every morning at six, a voice on the radio reads out numbers. \"Seven. Nine. Four. Eggs. Milk. Four.\"",
 		"stops": [
@@ -656,10 +656,10 @@ const TOWN := [
 		"stops": [
 			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size nine. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."]]},
 			{"at": "lander", "place": "moon", "hint": "Check the lander.", "talk": [["Norb", "There's a note under the clamp. \"BACK IN FIVE. PLEASE WAIT. K.\""], ["Norb", "They didn't leave him behind by ACCIDENT. They didn't see the NOTE."]]}],
-		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's in the shop.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
+		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's behind the register.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
 		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
 		"wrong": ["I dust them once a week. It's in the job. But I didn't fake them.", "", "...There WAS a duck. That's another story."],
-		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"OI\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
+		"after": [["Kevin", "I heard the engine. I had soap in my eyes. I ran out in my slippers."], ["Kevin", "They were already up there. You could see them waving. So I waved."], ["Norb", "They thought you were saying GOODBYE."], ["Kevin", "I was saying \"WAIT\"."], ["Norb", "..."], ["Kevin", "It's all right. The job came with a pension. Forty more years and it's mine."]],
 		"truth": "The landing was real. So were the slippers. Kevin wasn't saying goodbye.", "end": "There's a dial on the wall, by Kevin's register. DAY. NIGHT. PARTY. There's a sticky note on PARTY. \"CLOSE EARLY. N.P.\""},
 
 	{"id": "socks", "from": 7, "title": "Big Sock", "lead": "One sock from every pair, on every planet. That's not carelessness. That's an INDUSTRY.",
@@ -690,7 +690,7 @@ const TOWN := [
 			{"at": "@Lonnie", "place": "fair", "hint": "The Harvest Fair's on. The Number 9 goes there. Find the stall with the gnomes.", "talk": [["Lonnie", "Step right up. Hat a gnome, win a prize."], ["Norb", "What's the prize?"], ["Lonnie", "It's under the cloth, pal."], ["Norb", "What's under the CLOTH?"], ["Lonnie", "The prize."], ["Norb", "...He's GOOD."]],
 				"mini": "toss", "then": [["Norb", "That didn't count. He DUCKED. That gnome DUCKED."], ["Lonnie", "They're ceramic, pal."], ["Norb", "Then he ducked CERAMICALLY."]]},
 			{"at": "hatcrate", "place": "fair", "hint": "Something's off about those hats. There's a crate beside the stall.", "talk": [["Norb", "\"FEDORAS. BLACK. ONE GROSS.\" That's a good, honest crate."], ["Norb", "And then there's a sticker. \"AGES THREE TO FIVE.\""]]}],
-		"at": "@Lonnie", "place": "fair", "hint": "Go back to the stall. Tell him what you know.", "talk": [["Norb", "I've cracked it, Lonnie. I know why nobody ever wins."], ["Lonnie", "Go on then, pal. Dazzle me."]],
+		"at": "@Lonnie", "place": "fair", "hint": "Go back to the stall. Tell him what you know.", "talk": [["Norb", "I've cracked it, Lonnie. I know why nobody ever wins."], ["Lonnie", "Go ahead, pal. Dazzle me."]],
 		"q": ["The gnomes are ALIVE", "The hats are too SMALL", "There's nothing under the CLOTH"], "right": 1,
 		"wrong": ["If they were, I'd have to pay them.", "", "There is, though. It's lovely. I look at it when I'm sad."],
 		"after": [["Lonnie", "So throw a bigger one. If you've got one."], ["Norb", "...No."], ["Lonnie", "That's a nice hat you've got there."], ["Norb", "No. Not HER."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! First since 1988!"], ["Norb", "I DID it! What is it? What's under the cloth?"], ["Lonnie", "One gentleman's fedora. Black. Slightly warm."], ["Norb", "...That's MINE. That's MY HAT."], ["Lonnie", "Congratulations, pal. It suits you."]],
@@ -729,8 +729,9 @@ const TOWN := [
 		"at": "@Chuck", "place": "fair", "hint": "You know why they're so fast. Tell Chuck.", "talk": [["Norb", "Nine hundred world records. And Goose Four's come last in every single one."], ["Chuck", "HE'S JUST HAPPY TO TAKE PART, SIR!"]],
 		"q": ["They're on BREAD", "They're DRONES", "They're not RACING"], "right": 2,
 		"wrong": ["WE TEST FOR BREAD, SIR!", "DRONES DON'T HISS, SIR!", ""],
-		"after": [["Norb", "They're not racing. They're RUNNING AWAY. From HIM."], ["Chuck", "..."], ["Chuck", "FOLKS, THERE'LL BE A SHORT DELAY!"], ["Norb", "What does he do if he CATCHES them?"], ["Chuck", "WE DON'T KNOW, SIR! NOBODY'S EVER BEEN SLOW ENOUGH!"]],
-		"truth": "Nine hundred world records, and it's three geese trying to get away from a fourth one. He only wants to TALK to them.", "end": "They've listened to the tape from the finish line. Goose Four says something. It's one honk. They've sent it to a woman in Toledo."},
+		"after": [["Norb", "They're not racing. They're RUNNING AWAY. From HIM."], ["Chuck", "..."], ["Chuck", "FOLKS, THERE'LL BE A SHORT DELAY!"], ["Norb", "What does he do if he CATCHES them?"], ["Chuck", "WE DON'T KNOW, SIR! NOBODY'S EVER BEEN SLOW ENOUGH!"], ["Norb", "..."], ["Norb", "...I'M slow enough."]],
+		"encore": {"mini": "turns:stroll", "then": [["Norb", "He's gone. He touched my knee, and he honked, and he RAN. He's never run in his life."], ["Chuck", "NEW WORLD RECORD, SIR!"], ["Norb", "He's standing over there. He's LOOKING at me. ...What did I SAY?"]]},
+		"truth": "Nine hundred world records, and it's three geese trying to get away from a fourth one. I let him catch me. He's very good company.", "end": "They've listened to the tape from the finish line. Goose Four says something. It's one honk. They've sent it to a woman in Toledo."},
 
 	{"id": "guess", "from": 5, "title": "How Does She KNOW?", "lead": "Madame Ounce, at the fair. She guesses your weight, your age, and your SECRETS. She got all three. I've never told ANYBODY all three.",
 		"stops": [
