@@ -2509,7 +2509,7 @@ func _three() -> Array:
 		"cast": func() -> void:
 			_ship_doors([])
 			if G.place != "ship" or g.place.things.has("snackcurtain0"): return
-			for i in 9: g.place.put("curtain", 17.2 + i * 0.42, 18.7, 0, {"c": "8a5a9a"}, {"id": "snackcurtain%d" % i, "free": true, "name": "", "look": "It's a curtain. It's BREATHING."})
+			for i in 8: g.place.put("curtain", 17.4 + (i % 4) * 0.21 + (i >> 2) * 1.68, 18.7, 0, {"c": "8a5a9a"}, {"id": "snackcurtain%d" % i, "free": true, "name": "", "look": "It's a curtain. It's BREATHING."})
 			g.place.person("Plorb", 22.0, 20.6, 260),
 		"run": func() -> void:
 			g.take("cowsuit")
@@ -2541,7 +2541,7 @@ func _three() -> Array:
 			g.cam_back()
 			g.loose()
 			await g.taken()
-			for i in 9: g.place.remove("snackcurtain%d" % i)
+			for i in 8: g.place.remove("snackcurtain%d" % i)
 			done("snacked")},
 	]
 
