@@ -91,7 +91,7 @@ const EXPLAINS := {
 		"The can came out in 1810. The can opener came out in 1858. That's forty eight years of men going \"HM\".",
 		"Pretzels were invented by a monk. They're arms, folded in prayer. I've eaten so many tiny PRAYERS.",
 		"White chocolate's got no chocolate in it. It's just standing NEAR the chocolate, hoping nobody asks for ID.",
-		"You can't hum while you hold your nose. Go on. ...I'll wait. ...Yes. You've got that forever now.",
+		"A potato chip was invented to annoy a man who kept sending back his fries. He LOVED them. So nobody won, and everybody did.",
 		"A grilled cheese is only a sandwich that's had a FEVER.",
 		"Popcorn's five thousand years old. Movies are about a hundred. That's a long time to stand around holding a BUCKET.",
 		"It takes three hundred and fifty squirts to milk a gallon. I'm told. By a man who'd COUNTED.",

@@ -31,7 +31,7 @@ const SETS := {
 		"last": "The report's got one name on it. It's at the bottom. He SIGNED it."},
 	"mom": {"kind": "sink", "title": "THE ONLY SUSPECT", "who": "Mom", "ask": "Three papers against one woman in an apron. She's going to SLIP.",
 		"papers": ["Mrs. Hendershot's log. \"9:40 PM. Barb's light goes out.\"", "The comics are in order of how much I like them. She thinks they're all the same one.", "Bare footprints, from the bed to the washer. Size ten."],
-		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meat loaf. You held out till the gravy."],
+		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meatloaf. You held out till the gravy."],
 			["And I've got very small feet.", -1, "Size five, honey. You borrowed my slippers once. They went on your thumbs."]],
 		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in the oven."]},
 	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my LIFE.",
