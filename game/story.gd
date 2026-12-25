@@ -675,6 +675,7 @@ func _wanted() -> Dictionary:
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
+		if k != G.follow and int(G.cases.get(k, 0)) == 0 and at.begins_with("@") and Astir.strolling(g.place, at.substr(1)): continue # not in the street. When they're back where it is
 		if not _want.has(at): _want[at] = k
 		if n.has("either"):
 			var other: String = Cases.find(k).stops[int(G.cases.get(k, 0)) + 1].at

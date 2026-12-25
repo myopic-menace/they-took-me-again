@@ -110,6 +110,12 @@ const ODD := ["Eleven past nine. A light in the sky. It was looking for its keys
 const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.", "Most feuds start over a dish. The Romans had one. It was an EMPIRE.", "Nobody's ever returned the right umbrella. There's only one. It goes AROUND.", "A nod's a wave with the brakes on.",
 	["@Mrs. Hendershot", "A telescope's only rude if it's POINTING."], ["@Dot", "The nickel costs more to make than a nickel, Dot. We're all being robbed by a COIN."], ["@Kiran", "A microwave's a radio that got HUNGRY."], ["@Mom", "Casserole's French for \"saucepan\". You've been serving us the PAN."]]
 
+## They come in after him.
+const COMING := {"Mrs. Hendershot": "I saw you go in, dear. I saw me not be here.", "Sheriff Buckley": "I'm in, son. I was out being seen.", "Ms. Quill": "I was gone for six minutes. Nothing was misfiled, I hope.", "Kiran": "Hey, man. I was, like, right outside.",
+	"Wanda": "Coming, sugar. I was only getting some air.", "Dot": "Hands where I can see them.", "Mom": "I'm back, hon! Are you hungry?"}
+
+static var _in := 0.0
+static var _after := "" # what he was looking for, when he last looked
 static var _shown: Array = [] # who's been moved, for this place
 
 
@@ -248,6 +254,10 @@ static func tick(g: Game, _dt: float) -> void:
 		box()["next"] = G.seconds + TURN
 		turn()
 	if g.place.key != "pudding" or g.story.now.get("no_cases", false): return
+	come_in(g, _dt)
+	var after := g.story.goal_id() + G.follow
+	if after != _after: box()["furnished"] = -1 # whoever he's just been sent to had better go home
+	_after = after
 	if num("furnished") != num("turn") or _part != Hours.part() or _wet != wet(g):
 		_wet = wet(g)
 		_furnish(g)
@@ -275,9 +285,40 @@ static func off_duty(g: Game, w: String) -> bool:
 	return true
 
 
-## Nobody wanders off who's wanted for something.
+## Nobody wanders off who's wanted for something. A case he hasn't heard of yet can wait: there's nearly always one of those, so with
+## it nobody would ever leave the shop. It doesn't start in the street, either (Story._wanted), and if he comes in, so do they.
 static func free_to_go(g: Game, w: String) -> bool:
-	return g.story.goal_id() != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
+	if not off_duty(g, w) or Extras.wants("@" + w) or int(_sub("in").get(w, -1)) == num("turn"): return false
+	var k := g.story.case_at("@" + w)
+	return k == "" or k not in ["petty", "tip", "daily", "last"] and not Cases.find(k).is_empty() and int(G.cases.get(k, 0)) == 0 and G.follow != k
+
+
+static func strolling(p: Place, w: String) -> bool: return p != null and is_instance_valid(p.folk.get(w)) and p.folk[w].has_meta("stroll")
+
+
+## He's standing in somebody's shop, and they're out. They saw him go in.
+static func come_in(g: Game, dt: float) -> void:
+	_in = _in + dt if g.place.inside >= 0 and g.busy == 0 else 0.0
+	if _in < 1.2: return
+	_in = 0.0
+	for w: String in FOLK:
+		if not strolling(g.place, w) or WeeHours.away(g.place.folk[w]): continue
+		var who: Person = g.place.folk[w]
+		var home: Array = who.get_meta("home")
+		if g.place.room_of(home[0]) != g.place.inside or g.place.room_of(who.position) == g.place.inside: continue
+		_sub("in")[w] = num("turn")
+		var at := home[0] as Vector3
+		if at.distance_to(g.norb.position) < 0.9: at = g.place.nearest_free(at + Vector3(1.3, 0, 0))
+		who.position = at
+		who.pose = home[2]
+		who.turn(home[1], true)
+		if g.place.things.has("@" + w): g.place.things["@" + w]["at"] = at
+		who.remove_meta("out")
+		who.remove_meta("stroll")
+		box()["furnished"] = -1
+		Sound.play("door", -8.0)
+		g.face(who, g.norb)
+		g.bark(COMING[w], who)
 
 
 ## He's only just come in, so they can go straight where they'd be by now.
@@ -316,6 +357,9 @@ static func _furnish(g: Game, now := false) -> void:
 		who.pose = o[3] if go else home[2]
 		who.turn(deg_to_rad(o[2]) if go else home[1], true)
 		if p.things.has("@" + w): p.things["@" + w]["at"] = to
+		var stroll: bool = go and Hours.at(w).is_empty()
+		if stroll: who.set_meta("stroll", true)
+		elif who.has_meta("stroll"): who.remove_meta("stroll")
 		if go: who.set_meta("out", o)
 		elif who.has_meta("out"): who.remove_meta("out")
 	# and whatever's been left lying about

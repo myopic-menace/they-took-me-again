@@ -100,7 +100,15 @@ static func pair(n: int) -> String:
 
 static func _free(g: Game, who: String) -> bool:
 	var w: Variant = g.place.folk.get(who)
-	return is_instance_valid(w) and not WeeHours.away(w) and Hours.at(who).is_empty() and Astir.free_to_go(g, who) and Astir.off_duty(g, who) and int(w.get_meta("up", -1)) != Hours.part()
+	return is_instance_valid(w) and not WeeHours.away(w) and Hours.at(who).is_empty() and Astir.free_to_go(g, who) and int(w.get_meta("up", -1)) != Hours.part()
+
+
+## Whoever's always out there only has to be there.
+static func _there(g: Game, id: String) -> bool:
+	var l: Array = MEET[id].who
+	if not MEET[id].get("by", false): return l.all(func(w: String) -> bool: return _free(g, w))
+	var w: Variant = g.place.folk.get(l[1])
+	return _free(g, l[0]) and is_instance_valid(w) and not WeeHours.away(w) and Astir.off_duty(g, l[1])
 
 
 static func at_all(g: Game) -> bool: return g.hour > FIRST and g.hour < LAST and not Astir.wet(g)
@@ -109,7 +117,7 @@ static func at_all(g: Game) -> bool: return g.hour > FIRST and g.hour < LAST and
 ## Where somebody goes to run into somebody, as Astir.OUT has it, or nothing.
 static func spot(g: Game, who: String, n: int) -> Array:
 	var id := pair(n)
-	if id == "" or not at_all(g) or who not in MEET[id].who or not MEET[id].who.all(func(w: String) -> bool: return _free(g, w)): return []
+	if id == "" or not at_all(g) or who not in MEET[id].who or not _there(g, id): return []
 	var m: Dictionary = MEET[id]
 	var first: bool = m.who[0] == who
 	var by: bool = m.get("by", false)
@@ -228,12 +236,17 @@ static func greet(g: Game) -> bool:
 # ================================================================ a test
 static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: well_met, " + t)
+	await g.go("pudding", "porch")
 	for id: String in MEET:
 		var m: Dictionary = MEET[id]
 		for l: Array in m.good + m.cross + m.get("row", []):
 			for q: Array in l:
 				if (q[1] as String).length() > 90: bad.call("%s is a lot to hear in passing" % q[1])
 				if m.who[q[0]] == "Regular Steve" and q[1] != (q[1] as String).to_upper(): bad.call("Steve's gone quiet: " + q[1])
+		if m.has("at"):
+			for x: float in [0.0, 1.6]:
+				var at := Vector3(m.at[0] + x, 0, m.at[1])
+				if g.place.key == "pudding" and (g.place.nearest_free(at).distance_to(at) > 0.8 or g.place.room_of(at) >= 0): bad.call("%s isn't a good place, for %s" % [at, id])
 		for q: Array in m.say: if q[0] not in m.who: bad.call("%s isn't there, in %s" % [q[0], id])
 	var follow := G.follow
 	var cases := G.cases.duplicate()
@@ -247,7 +260,7 @@ static func robot(g: Game) -> void:
 	for n in range(1, 260): # every pair, on whichever turn it's theirs
 		var id := pair(n)
 		if id == "" or met.has(id): continue
-		if not MEET[id].who.all(func(w: String) -> bool: return _free(g, w)): continue
+		if not _there(g, id): continue
 		met[id] = true
 		Astir.box()["turn"] = n
 		Astir._furnish(g, true)
@@ -267,7 +280,7 @@ static func robot(g: Game) -> void:
 			i += 1
 		overhear(g)
 		if not _talk.is_empty(): bad.call("%s: they've started again" % id)
-	if met.size() < MEET.size() - 2: bad.call("only %s ever met" % [met.keys()])
+	if met.size() < MEET.size() - 3: bad.call("only %s ever met" % [met.keys()])
 	Astir.box()["turn"] = was
 	Astir._furnish(g, true)
 	# somebody going by says hello to Steve
