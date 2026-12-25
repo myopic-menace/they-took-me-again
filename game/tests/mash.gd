@@ -59,8 +59,10 @@ func _mash(key: String, n: int) -> bool:
 			down[a] = not down.get(a, false)
 	_up(down)
 	var long := 90
+	var trail := []
 	for t in 12: # back opens the pause page, or shuts a page, and there may be a question about another go
 		var menu := _menu()
+		trail.append([menu.rows.map(func(q: Array) -> String: return q[0] if q[0] is String else "?") if menu else [], g.game_on != null and g.game_on.ended, get_tree().paused, g.ui.over.get_children().map(func(c: Node) -> String: return c.get_class() + str(c.get_script().get_global_name() if c.get_script() else ""))])
 		if menu:
 			var rows: Array = menu.rows.filter(func(q: Array) -> bool: return q.size() > 1 and q[1] is Callable)
 			var skip := rows.filter(func(q: Array) -> bool: return q[0] is String and q[0] == "Skip this bit")
@@ -78,6 +80,7 @@ func _mash(key: String, n: int) -> bool:
 				return true
 			if _menu() and _menu() != menu: break
 	print("MASH: no way out of %s, time %d" % [key, n + 1])
+	for q: Array in trail: print("MASH: ", q)
 	return false
 
 
