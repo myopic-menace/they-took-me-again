@@ -33,9 +33,12 @@ const NOTES := {
 
 
 static func notes(which: String) -> Array:
-	if which == "bk_woods": return Back.notes() # as he finds them
-	if which == "pudding": return NOTES[which] + Streets.notes()
-	return NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	if which == "bk_woods": return Back.notes() + Bike.notes(which) # as he finds them
+	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which)
+	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
+	return l if l.is_empty() else l + Bike.notes(which)
+
+
 ## Everywhere: [place, name, where on the page, how you get there]
 const WORLD := [
 	["basement", "My basement", Vector2(150, 330), "You're never far from it. In your heart."],
@@ -210,6 +213,11 @@ func _here() -> void:
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
 		if not opened and paper.size.x > 1.0: _open_at(paper, me)
+		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if drawn.z > 0.0: # what he's marked on it, all at once
+			k = drawn.z
+			mid = Vector2.ZERO
+			mid = paper.get_center() - spot(drawn.x, drawn.y)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
@@ -247,6 +255,7 @@ func _here() -> void:
 		q = room_for(q, wide)
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
+	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
 	_others(st)
 	if c != st.goal_id(): _flag(st.goal_id(), Color("a83028"), "STORY")
 	_flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")

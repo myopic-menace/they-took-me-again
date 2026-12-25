@@ -15,6 +15,8 @@ var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
 var puffed := false # out of breath: hands on his knees, if he stops
+var crank := 0.0 # on a bicycle (extras/bike.gd): how far round the pedals are
+var stood := 0.0 # and how far up off the seat he is
 var who := ""
 var tall := 1.0
 
@@ -886,7 +888,7 @@ func _process(dt: float) -> void:
 	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
 	var pace := (5.2 + run * 3.0) * (1.25 if alien else 1.0)
 	var before := _step
-	if speed > 0.1:
+	if speed > 0.1 and pose != "ride":
 		_step += dt * pace * clampf(speed / 2.0, 0.7, 1.3)
 		if floorf(before / PI) != floorf(_step / PI):
 			stepped.emit()
@@ -936,6 +938,18 @@ func _process(dt: float) -> void:
 			hip.y = 0.52 if not alien else 0.42
 			l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)
 			a0 = Vector3(-0.35, 0, -0.1); a1 = Vector3(-0.35, 0, 0.1); f0.x = -0.8; f1.x = -0.8
+		"ride": # his feet go where the pedals are
+			hip = Vector3(0, 0.79 + stood * 0.16, -0.2 + stood * 0.16)
+			tor = Vector3(0.1 + stood * 0.3, 0, sin(crank) * (0.02 + stood * 0.07))
+			head.x = -0.06 - stood * 0.2
+			a0 = Vector3(-0.96 - stood * 0.12, 0, -0.16); a1 = Vector3(-0.96 - stood * 0.12, 0, 0.16); f0 = Vector3(-0.12, 0, 0); f1 = Vector3(-0.12, 0, 0)
+			var bent := [Vector2.ZERO, Vector2.ZERO]
+			for i in 2:
+				var to := Vector2(sin(crank + i * PI) * 0.12, 0.27 + cos(crank + i * PI) * 0.12 + 0.05) - Vector2(hip.z, hip.y - 0.02) # forward, and up
+				var far := clampf(to.length(), 0.2, 0.72)
+				bent[i] = Vector2(-(atan2(to.x, -to.y) + acos(far / 0.74)), 2.0 * acos(far / 0.74))
+			l0 = Vector3(bent[0].x, 0, -0.16); l1 = Vector3(bent[1].x, 0, 0.16); s0 = Vector3(bent[0].y, 0, 0); s1 = Vector3(bent[1].y, 0, 0)
+			_leg[0].rotation = l0; _leg[1].rotation = l1; _shin[0].rotation = s0; _shin[1].rotation = s1 # they'd never keep up
 		"type":
 			hip.y = 0.52
 			l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)

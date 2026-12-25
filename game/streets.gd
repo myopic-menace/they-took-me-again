@@ -47,7 +47,7 @@ const LOTS := {
 	"u1": "locked", "u2": "home", "u3": "locked", "u4": "locked", "u5": "locked", "u6": "home:plants", "u7": "locked", "u8": "locked", "u9": "locked", "u10": "food:bb",
 	"y1": "locked", "y2": "locked", "y3": "home:ball", "y4": "locked", "y5": "locked", "y6": "locked", "y7": "home:dot", "y8": "locked", "y9": "locked", "y10": "locked",
 	"w1": "locked", "w2": "locked", "w3": "locked", "w4": "home:kiran", "w5": "locked", "w6": "home:hide", "w7": "locked",
-	"m1": "home:polls", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "locked",
+	"m1": "home:polls", "m2": "locked", "m3": "locked", "m4": "locked", "m5": "home:wanda", "m6": "locked", "m7": "green",
 	"g1": "locked", "g2": "home:quiz", "g3": "locked", "g4": "locked", "g5": "locked", "g6": "home", "g7": "locked",
 	"b1": "locked", "b2": "locked", "b3": "home:boxes", "b4": "locked", "b5": "locked", "b6": "locked", "b7": "home:lava",
 	"c1": "home:table", "c2": "locked", "c3": "locked", "c4": "green", "c5": "locked", "c6": "locked", "c7": "locked",
@@ -104,7 +104,7 @@ const SIGNS := {
 	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
 	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
 	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. That's not a sale. That's a UNIFORM."],
-	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper round here. For a DAY. I had questions about the paper."],
+	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
 	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
 	"farm": ["\"FARM LANE.\" The farm's the other way. That's how you know it's a LANE.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
@@ -113,7 +113,7 @@ const SIGNS := {
 	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
 	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
 	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
-	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned round at the bowling.", "\"SPOON LANE.\" It stirs."],
+	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned around at the bowling.", "\"SPOON LANE.\" It stirs."],
 	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
 
@@ -162,6 +162,8 @@ static func build(p: Place) -> void:
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
+	for q: Array in lots(): # it's all sidewalk, downtown
+		if q[0] == (q[0] as String).to_upper() and q[0][0] not in ["U", "Y", "W"]: p.ground(corner(q[0]).x, corner(q[0]).y + 11, 12, 3, WALK, 13)
 	_furnish(p)
 	for k: String in SPOTS:
 		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])

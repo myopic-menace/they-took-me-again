@@ -50,8 +50,10 @@ static func _corner(p: Place, q: Dictionary) -> Vector3:
 	for d: Vector2 in [Vector2(-1.3, -1.3), Vector2(-1.3, 5.3), Vector2(5.3, -1.3)]:
 		var at := Vector3(q.x + d.x, 0, q.z + d.y)
 		var free := p.underfoot(at) == 13 and p.room_of(at) < 0
-		for m: Node in p._still.get_children():
-			if free and m is Node3D and m.position.distance_to(at) < 0.9 and (m.get_meta("size", Vector3.ZERO) as Vector3).y > 0.3: free = false
+		for i in range(-1, 2):
+			for j in range(-1, 2):
+				for k: Array in p.blocks.get(Vector2i(floori(at.x) + i, floori(at.z) + j), []):
+					if (k[0] as Rect2).grow(0.45).has_point(Vector2(at.x, at.z)): free = false
 		if free: return at
 	return Vector3.INF
 
