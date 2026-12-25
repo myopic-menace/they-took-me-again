@@ -55,15 +55,15 @@ const CASES := [
 			["Norb", "You KNEW? For thirty YEARS?"], ["Mom", "You made me sign something, sweetie."], ["Norb", "...That's good. That's what I'd have DONE."]],
 		"truth": "I built the perfect defense against bicycle thieves. It's never been beaten. It beat ME, and I only turned my back for one popsicle.", "end": "Mom's still got what she signed. Clause four: \"IF I FORGET, DON'T TELL ME. IT MEANS IT'S WORKING.\" What ELSE have I hidden?"},
 ]
-const BONK := ["It came out of NOWHERE.", "I meant to do that. I was testing the FRONT.", "That's been there since 1974. It's never been in my WAY before.", "The brakes work. They're just very POLITE.", "Nobody saw that. ...The gnomes saw that."]
-const WHOA := ["On your LEFT, citizen!", "Coming THROUGH! It's official!", "Ding! I'm saying it AND ringing it!", "Pardon me! Momentum!"]
+const BONK := ["It came out of NOWHERE.", "I meant to do that. I was testing the FRONT.", "That's been there since 1974. It's never been in my WAY before.", "The brakes work. They're just very POLITE.", "Nobody saw that. ...The gnomes saw that.", "I've stopped. It wasn't my idea, but I've STOPPED.", "The bell didn't even get a CHANCE.", "It's fine. It was already bent. It was bent the OTHER way.", "I looked at it, and I thought, 'Don't hit that.' That's how they GET you."]
+const WHOA := ["On your LEFT, citizen!", "Coming THROUGH! It's official!", "Ding! I'm saying it AND ringing it!", "Pardon me! Momentum!", "Watch the coat! It STEERS!", "I can stop! I just can't stop HERE!", "Good day! Can't wave! Need both hands!"]
 const EEK := ["Norbert! There are SIDEWALKS!", "Is that a FLAG?", "Oh! ...Oh, he's got a bicycle.", "Slow down! ...Is that BUTTER?", "I'm walking HERE. Well. I was.", "He's got WHEELS now. Tell the others."]
 const SKID := ["It's not skidding. It's DRIFTING.", "Wet leaves. Nature's BANANAS."]
 ## What he says to whatever was going on in the street, when he'd rather go for a ride. By what it was (trouble.gd).
 const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's READ it by now.", "chicks": "The chickens know where they live.",
 	"duchess": "She'll come home. I'll keep an ear out for PANTING.", "power": "The lights will come back. They always want to know who's WATCHING.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
 	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "I don't join parades. I overtake them. On the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
-const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT."]
+const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT.", "Guard the street.", "We both need a minute.", "I've got my land legs back. I never liked them.", "There. If anybody asks, it's mine. ASK me."]
 const BACK := ["That's the bicycle. I left that on the other side of TOWN. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
 
 static var on := false

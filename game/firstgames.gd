@@ -278,8 +278,8 @@ const FIZZ := [
 ]
 ## A new hat: turned up in a search, or given to him by somebody.
 const HATTED := [
-	["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD."],
-	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today."],
+	["A HAT. A hat I don't HAVE.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD.", "Come here. You're safe now. You're with a PROFESSIONAL.", "I only came in to look. I'm leaving with a BRIM.", "It was just lying there. Being a hat. With nobody to be a hat ON.", "That's a good one. I'm going to need a bigger SUNDAY."],
+	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today.", "Somebody looked at a hat, and thought of ME.", "I don't know what to say. I'll let the hat say it."],
 ]
 
 
