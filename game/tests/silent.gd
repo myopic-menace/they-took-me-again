@@ -47,7 +47,7 @@ func _ready() -> void:
 		g.place.put("bench", 74, 36, 0, {}, Places.u("busstop", "Bench", ""))
 		g.story.now = {"id": "camera", "on": {"busstop": func() -> void: pass}}
 		var heard := 0
-		for i in 3: heard += int(await _use("busstop")) # somebody going by can say something once, and not every time
+		for k in 3: heard += int(await _use("busstop")) # somebody going by can say something once, and not every time
 		if heard == 3: bad["test"] = 1; print("SILENT: this test can't hear")
 	print("USED %d things" % tried.size())
 	if part == 0 and only == "": await _hidden()
