@@ -1228,7 +1228,7 @@ const ROUND := 24.0 # how close a building has to be to be in the way of anythin
 
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands]
 var _whose := {} # a tile -> the house on it
-var _round := {} # the ones he's near
+var _round := {} # the ones he's near -> how far its back has gone, 0 to 1
 var _round_from := [] # where he was when that was worked out
 
 
@@ -1253,11 +1253,12 @@ func _tucked(p: Vector3) -> bool:
 	return at.x < q.position.x or at.y < q.position.y
 
 
-## The buildings near him leave out whatever's in front of something outside that he can see (building.gdshader does that).
+## The buildings near him leave out whatever's in front of what's outside behind them, when he's round the back (building.gdshader does that).
 ## Not when he's indoors: then the one he's in is open, and so are the ones in front of it.
 func _see_round(at: Vector3) -> void:
 	if not sky or key == "quest": return
 	if _parts.is_empty(): return
+	_part(at)
 	var now := [inside_house, floori(at.x * 2.0), floori(at.z * 2.0)]
 	if now == _round_from: return
 	_round_from = now
@@ -1265,26 +1266,44 @@ func _see_round(at: Vector3) -> void:
 	for id: String in _parts:
 		var r: Rect2 = _parts[id][2]
 		var on := inside_house == "" and r.grow(ROUND if _round.has(id) else ROUND - 2.0).has_point(Vector2(at.x, at.z))
-		if on != _round.has(id): _swap(id, on)
+		if on != _round.has(id): _swap(id, on, at)
 		if not on: continue
 		for l: Array in _parts[id][1]: # words can't have half of them left out
 			if not is_instance_valid(l[0]): continue
 			var q := behind(l[0].global_position)
-			var hides := not r.has_point(q) and q.distance_to(Vector2(at.x, at.z)) < 15.0
+			var hides := not r.has_point(q) and _behind_it(r, at, true)
 			if hides != l[1]:
 				l[1] = hides
 				l[0].transparency = 1.0 if hides else 0.0
 
 
-func _swap(id: String, on: bool) -> void:
-	if on: _round[id] = true
-	else: _round.erase(id)
+## Whether he's to the west or the north of it, where it stands between him and the camera.
+static func _behind_it(r: Rect2, at: Vector3, already := false) -> bool:
+	var over := 1.2 if already else 0.5 # he sees round a corner a little before he's at it, and it doesn't flicker as he stands there
+	return at.x < r.position.x + over or at.z < r.position.y + over
+
+
+## The backs of the buildings near him go and come back, all of a back at once.
+func _part(at: Vector3) -> void:
+	if inside_house != "": return
+	for id: String in _round:
+		var want := 1.0 if _behind_it(_parts[id][2], at, _round[id] > 0.5) else 0.0
+		if _round[id] == want: continue
+		_round[id] = move_toward(_round[id], want, get_process_delta_time() * 5.0)
+		for n: Variant in _parts[id][0]:
+			if is_instance_valid(n): (n as GeometryInstance3D).set_instance_shader_parameter("parted", _round[id])
+
+
+func _swap(id: String, on: bool, at := Vector3.ZERO) -> void:
+	if not on: _round.erase(id)
+	elif not _round.has(id): _round[id] = 1.0 if _behind_it(_parts[id][2], at) else 0.0
 	var r: Rect2 = _parts[id][2]
 	for n: Variant in _parts[id][0]:
 		if not is_instance_valid(n): continue
 		var m: GeometryInstance3D = n
 		m.material_override = Kit.building if on else Kit.solid
 		if on: m.set_instance_shader_parameter("stands", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+		if on: m.set_instance_shader_parameter("parted", _round[id])
 	if on: return
 	for l: Array in _parts[id][1]:
 		if l[1] and is_instance_valid(l[0]): l[0].transparency = 0.0
