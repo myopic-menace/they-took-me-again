@@ -587,7 +587,7 @@ class Greeting extends Mini:
 
 	func _hand(p: Vector2, k: int, side: float, skin: Color, sleeve: Color) -> void:
 		var from := Vector2(area.get_center().x + side * 412.0, p.y) # out of the picture, at that side
-		from.y += absf(from.x - p.x) * 0.27
+		from.y = minf(from.y + absf(from.x - p.x) * 0.27, area.position.y + 292.0) # and over the words, not on them
 		draw_line(from, p, sleeve, 54)
 		draw_line(from.lerp(p, 0.72), p, skin, 38)
 		match k:
