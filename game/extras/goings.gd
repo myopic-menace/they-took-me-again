@@ -335,6 +335,10 @@ static func _next() -> void:
 		if l.is_empty(): return
 		var old: Dictionary = ends()
 		box()["ends_were"] = old.size()
+	if Seasons.at() > 2.5 or Seasons.at() < 0.15: l.erase("snow") # nobody would look twice, with snow on the ground or on the way
+	if l.is_empty():
+		box()["due"] = G.seconds + REST
+		return
 	begin(l[0])
 
 
@@ -770,6 +774,13 @@ static func robot(g: Game) -> void:
 		whys[str(ALL.keys().map(func(k: String) -> int: return why(k)))] = 1
 	Astir.box()["seed"] = was
 	if orders.size() < 35 or whys.size() < 20: bad.call("towns are too much alike: %d orders, %d reasons" % [orders.size(), whys.size()])
+	Seasons.hold = 3.5
+	for i in 40:
+		box()["round"] = i
+		_next()
+		if now() == "snow": bad.call("there's a mystery snowman, with snow on the ground")
+	Seasons.hold = -1.0
+	box().clear()
 	for id: String in ALL:
 		var d: Dictionary = ALL[id]
 		if d.ends.size() != 4 or d.left.size() != 4 or d.after.size() != 4: bad.call("%s hasn't got four endings" % id)

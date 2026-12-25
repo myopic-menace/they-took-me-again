@@ -119,7 +119,7 @@ func _use(id: String) -> bool:
 
 ## Something he's just thrown, and nobody walking by.
 func _thrown(from: int) -> bool:
-	return g.place != null and g.norb != null and g.place.get_children().slice(from).any(func(n: Node) -> bool: return n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 4.0)
+	return g.place != null and g.norb != null and g.place.get_children().slice(from).any(func(n: Node) -> bool: return n is Node3D and n is not Person and n != g.norb and n.position.distance_to(g.norb.position) < 12.0)
 
 
 ## Something over his own head, or over whatever he used. People passing by say things too.

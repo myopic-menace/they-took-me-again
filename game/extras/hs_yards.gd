@@ -22,7 +22,7 @@ const LIST := {
 	"washing": ["Somebody's laundry", ["Five shirts. All the SAME shirt. Either he's a cartoon, or there's five of him.", "Still here. Still damp. It's always the same five. I've started a CHART."]],
 	"hoop": ["A basketball hoop", ["It's a foot too low. Everybody who lives here thinks they're GOOD.", "I threw a pinecone in. From HERE. Nobody saw. It's fine. I saw."]],
 	"mower": ["Half a mowed lawn", ["It stops HALFWAY. The mower's still there. So what happened to whoever was PUSHING it?", "There's a note on the handle. \"LUNCH.\" It's dated. It was in JUNE."]],
-	"snowman": ["A plastic snowman", ["It's not even winter. He's the only one on this street who's PREPARED.", "He's plugged in. He's on a timer. Somebody's worried he'll get lonely after eight."]],
+	"snowman": ["A plastic snowman", ["He's out all year. The other kind MELT. He's the only one on this street who's PREPARED.", "He's plugged in. He's on a timer. Somebody's worried he'll get lonely after eight."]],
 	"chess": ["Two gnomes, and a chessboard", ["It's been the red one's move since April. You can see it in his SHOULDERS.", "The board's changed. ...The board's CHANGED."]],
 	"ants": ["A telescope", ["It's a telescope. It's pointed at the LAWN. Somebody's watching the ANTS.", "I had a look. They're very busy. One of them's carrying a whole chip. That's a CAREER."]],
 	"sale": ["A sign. Several signs", ["\"FOR SALE.\" \"NOT FOR SALE.\" \"ASK DON.\" I can't tell whose house it is. I can't tell if DON'S what's for sale.", "There's a phone number. It's got nine digits. Don's not even TRYING."]],

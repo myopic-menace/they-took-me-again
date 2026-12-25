@@ -1153,6 +1153,9 @@ func wheels() -> void:
 		Bike._show(g.place)
 		await frames(3)
 		await press(JOY_BUTTON_A)
+	for c: Dictionary in g.life.cars: # he brakes for them, and this is about how fast he goes
+		if is_instance_valid(c.n): c.n.queue_free()
+	g.life.cars.clear()
 	await again.call()
 	check(Bike.on and g.norb.pose == "ride", "A gets on")
 	var from := g.norb.position

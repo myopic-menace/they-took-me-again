@@ -31,6 +31,17 @@ func go():
 			if f.ends_with(".gd"):
 				for m in named.search_all(FileAccess.get_file_as_string(dir + f)):
 					if not ResourceLoader.exists("res://sounds/%s.ogg" % m.get_string(1)): print(f, " plays a sound that isn't there: ", m.get_string(1)); failed = true
+	var asked := RegEx.create_from_string("(table|lists)\\(\"([A-Z_]+)\"")
+	var kinds := {} # a name that's collected from every file in extras: is it a table in there, or a list?
+	for dir in ["res://", "res://extras/"]:
+		for f in DirAccess.get_files_at(dir):
+			if f.ends_with(".gd"):
+				for m in asked.search_all(FileAccess.get_file_as_string(dir + f)): kinds[m.get_string(2)] = TYPE_DICTIONARY if m.get_string(1) == "table" else TYPE_ARRAY
+	for f in DirAccess.get_files_at("res://extras"): # one that isn't stops all the others from being heard
+		if not f.ends_with(".gd"): continue
+		var has = load("res://extras/" + f).get_script_constant_map()
+		for k in kinds: if has.has(k) and typeof(has[k]) != kinds[k]: print(f, " uses the name ", k, " for something else"); failed = true
+	print("NAMES ", kinds.keys())
 	var P=load("res://places.gd")
 	for n in ["ship","basement","pudding","farm","home","zib","audit","east","bunker","moon","mall","hill","con","lake","fair","office","lanes89","up_town","dream","school","under","noel","noelbase","noelroof","plant","lint","noir","sim","airport","quest","museum","ohioland","court"] + load("res://extras.gd").table("PLACES").keys():
 		var p=P.make(n); root.add_child(p)

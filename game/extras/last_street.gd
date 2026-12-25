@@ -352,7 +352,7 @@ static func use(s: Story, id: String) -> bool:
 
 
 static func hello(s: Story, who: String) -> bool:
-	if s.g.place.key != "pudding" or green().x < 0: return false
+	if s.g.place.key != "pudding": return false
 	if who == "Bernard": await _bernard(s)
 	elif TALKS.has(who): await _chat(s.g, who)
 	else: return false

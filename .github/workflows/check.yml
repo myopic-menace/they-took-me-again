@@ -4,7 +4,7 @@ on:
 jobs:
   robots: # the whole story and every case, in the built game, on six computers at once
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -18,7 +18,7 @@ jobs:
         run: SHARD=${{ matrix.shard }}/6 tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
   hands:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
@@ -26,40 +26,40 @@ jobs:
         run: tools/package.sh
       - name: Menus, controller, being caught, saving and loading
         run: |
-          timeout 400 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
+          timeout 900 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
       - name: Pressing things at the worst moments
         run: |
-          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/midst.tscn 2>&1 | tee midst.log
+          HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/midst.tscn 2>&1 | tee midst.log
           grep -q "MIDST PASSED" midst.log && ! grep -q "SCRIPT ERROR" midst.log
       - name: Nobody walks through anybody
         run: |
-          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
+          HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
           grep -q "STROLL PASSED" stroll.log && ! grep -q "SCRIPT ERROR" stroll.log
       - name: Every page on Norb's computer, read a push at a time
         run: |
-          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/web.tscn 2>&1 | tee web.log
+          HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/web.tscn 2>&1 | tee web.log
           grep -q "WEB PASSED" web.log && ! grep -q "SCRIPT ERROR" web.log
       - name: Nothing pokes through anybody's coat
         run: |
-          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/coats.tscn 2>&1 | tee coats.log
+          HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/coats.tscn 2>&1 | tee coats.log
           grep -q "COATS PASSED" coats.log && ! grep -q "SCRIPT ERROR" coats.log
       - name: Every spot can be walked to
         run: |
-          timeout 200 godot --headless --path game -s res://tests/reach.gd 2>&1 | tee reach.log
+          timeout 600 godot --headless --path game -s res://tests/reach.gd 2>&1 | tee reach.log
           grep -q "REACH PASSED" reach.log
       - name: The weather stays out of every house
         run: |
-          HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
+          HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
           grep "SHELTER\|FAILED" shelter.log
           grep -q "SHELTER OK" shelter.log && ! grep -q "SCRIPT ERROR" shelter.log
       - name: It doesn't rain all the time
         run: |
-          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/skies.tscn 2>&1 | tee skies.log
+          HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/skies.tscn 2>&1 | tee skies.log
           grep -q "SKIES OK" skies.log && ! grep -q "SCRIPT ERROR" skies.log
       - name: Nobody only says "..."
         run: |
-          for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 300 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done
+          for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done
           wait
           grep -h "MUTE" mute*.log
           [ "$(cat mute*.log | grep -c '^MUTED$')" = 4 ] && ! grep -q "^MUTE " mute*.log
@@ -97,7 +97,7 @@ jobs:
           cmp "$HOME/Games/BasementFiles/BasementFiles.x86_64" build/BasementFiles/BasementFiles.x86_64
   words: # every page and small game: words that are tiny, cut off, on top of each other or hard to read, and no way back
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:

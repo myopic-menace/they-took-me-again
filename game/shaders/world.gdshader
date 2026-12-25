@@ -17,6 +17,8 @@ void vertex() {
 
 void fragment() {
 	int kind = int(UV2.x + 0.5);
+	float over = world_at.z; // across the road
+	if (kind == 24) { kind = 7; over = world_at.x; } // one that goes north to south
 	vec3 paint = COLOR.rgb;
 	if (world_at.y < 500.0) paint = kind == 20 ? leaf(paint) : kind == 6 && world_at.y < 0.35 ? lawn(paint) : kind == 23 ? dried(paint) : paint;
 	vec3 c = pattern(kind, paint, UV);
@@ -26,7 +28,7 @@ void fragment() {
 		vec2 grit = floor(world_at.xz * 14.0);
 		float lie = smoothstep(0.42, 0.62, world_n.y + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		if (kind == 7) { // roads get driven on
-			float rut = smoothstep(0.18, 0.4, abs(fract(world_at.z * 0.5 + 0.25) - 0.5));
+			float rut = smoothstep(0.18, 0.4, abs(fract(over * 0.5 + 0.25) - 0.5));
 			lie *= 0.35 + 0.6 * rut * (0.7 + 0.3 * hash(floor(world_at.xz * 1.5)));
 		}
 		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= trodden(); // so that he can see where the paths go

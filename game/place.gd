@@ -344,6 +344,24 @@ func finish() -> void:
 			add_child(mi)
 
 
+## The pattern to draw a square of ground with. A road that goes north to south is 24 in place of 7, so that the snow on it gets
+## tire tracks the way the cars go.
+func _laid(i: int, j: int, p: int) -> int:
+	if p != 7: return p
+	var across := 1
+	var along := 1
+	for q: int in [-1, 1]:
+		var k := i + q
+		while across <= 6 and k >= x0 and k < x0 + w and _ground_p[tile(k, j)] == 7:
+			across += 1
+			k += q
+		k = j + q
+		while along <= 7 and k >= z0 and k < z0 + d and _ground_p[tile(i, k)] == 7:
+			along += 1
+			k += q
+	return 24 if across <= 6 and along > across else 7
+
+
 func _make_ground() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key)
@@ -359,7 +377,7 @@ func _make_ground() -> void:
 					var p := _ground_p[n]
 					var long := 1 # as far as it's all the same
 					while i + long < mini(cx + 32, x0 + w) and _ground_p[n + long] == p and _ground_c[n + long] == c: long += 1
-					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, p, 0.0, Vector2(i, -j - 1))
+					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, _laid(i, j, p), 0.0, Vector2(i, -j - 1))
 					if p == 6 and c.a > 0.0:
 						for q in long:
 							if room_at[n + q] < 0 and rng.randf() < 0.3:
@@ -383,7 +401,7 @@ func _make_beyond() -> void:
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, _laid(i, j, p), 0.0, Vector2(x, -z - dd))
 	var x1 := x0 + w
 	var z1 := z0 + d
 	for i in range(x0, x1):
@@ -601,6 +619,9 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 ## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
 func _mark_paths(near := Rect2i()) -> void:
 	if filling: return # once, when everything is in
+	_pockets.clear()
+	_instead.clear()
+	paths_made += 1
 	var over := grid.region
 	var tiles: Array = blocks.keys()
 	if near.has_area():
@@ -685,9 +706,14 @@ func nearest_free(p: Vector3) -> Vector3:
 	return best
 
 
+## The way from one to the other, or to as near as there's a way to.
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
+	var from := cell(nearest_free(a))
+	var to := _open_to(from, cell(nearest_free(b)))
+	# a long way is looked for more straight ahead: ten times as quick across the whole town, and a few steps longer at most
+	grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN if Vector2(from).distance_to(to) > 80.0 else AStarGrid2D.HEURISTIC_EUCLIDEAN
+	for q in grid.get_point_path(from, to, true):
 		out.append(Vector3(q.x, 0, q.y))
 	if out.size() > 2: # not back to the middle of the square he's in, if he can set straight off
 		var way := (out[1] - a) * Vector3(1, 0, 1)
@@ -695,6 +721,66 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 		for i in 5: ok = ok and not hits(a + way * (i + 1) / 5.0, 0.24)
 		if ok: out.remove_at(0)
 	return out
+
+
+var paths_made := 0 # goes up when a door's unlocked or something's put down, and a way that was right may not be
+var _pockets := {} # Vector2i -> the room or rooms it's in, once looked at: {cell: true} when they're closed off, {} when he can get out of doors
+var _under := PackedByteArray() # 1 where there's a building
+var _instead := {} # Vector2i in a closed one -> the nearest there is outside
+
+
+## Where to head for to get to `to`. For what's in a building that's shut that's the nearest spot this side of it: looking
+## for a way in would go over every corner of town before it gave up.
+func _open_to(from: Vector2i, to: Vector2i) -> Vector2i:
+	var shut := _pocket(to)
+	if shut.has(from) or shut.is_empty() and not grid.is_point_solid(to): return to # it's solid in the middle of a shop that never opens
+	if _instead.has(to): return _instead[to]
+	var best := to
+	var far := INF
+	for r in range(1, 60):
+		if r > far: break
+		for j in range(-r, r + 1):
+			for i in ([-r, r] if absi(j) < r else range(-r, r + 1)):
+				var c := to + Vector2i(i, j)
+				var l := Vector2(i, j).length()
+				if l >= far or not grid.is_in_boundsv(c) or grid.is_point_solid(c) or shut.has(c): continue
+				var other := _pocket(c)
+				if other.is_empty() or other.has(from):
+					far = l
+					best = c
+	_instead[to] = best
+	return best
+
+
+## What's closed off together with that spot, or nothing when there's a way out of doors.
+func _pocket(c: Vector2i) -> Dictionary:
+	if _pockets.has(c): return _pockets[c]
+	if not sky or grid.is_point_solid(c): return {}
+	if _under.is_empty():
+		_under.resize(w * d)
+		for h: String in houses:
+			var r: Rect2i = houses[h].rect
+			for z in range(maxi(r.position.y, z0), mini(r.end.y, z0 + d)):
+				for x in range(maxi(r.position.x, x0), mini(r.end.x, x0 + w)): _under[tile(x, z)] = 1
+	if _under[tile(c.x >> 1, c.y >> 1)] == 0: return {}
+	var all := {c: true}
+	var list: Array[Vector2i] = [c]
+	var out := false
+	var n := 0
+	while n < list.size() and not out:
+		var q := list[n]
+		n += 1
+		for s: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var k := q + s
+			if all.has(k) or not grid.is_in_boundsv(k) or grid.is_point_solid(k): continue
+			if _under[tile(k.x >> 1, k.y >> 1)] == 0 or _pockets.has(k): # this one gets out, or that one's been to and did
+				out = true
+				break
+			all[k] = true
+			list.append(k)
+	var is_: Dictionary = {} if out else all
+	for q in list: _pockets[q] = is_
+	return is_
 
 
 ## The pattern of the floor there.
