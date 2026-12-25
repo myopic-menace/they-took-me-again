@@ -397,7 +397,7 @@ class Lamp extends Mini:
 
 class Song extends Mini:
 	## Up and down, along with the tune. Nobody minds if it isn't. The better it goes, the more of them join in.
-	const WORDS := ["It was dark. It was late. There was ONE on the plate.", "And I swore that I'd leave it alone.", "But the lights, they went out, and there wasn't a doubt", "that the tender was calling me HOME.", "So forgive me, the town. I have let you all down.", "It was crisp. It was golden. Like DAWN.", "And I'd do it again! I'd do ALL of it again!", "...With some ranch. And the little flag on."]
+	const WORDS := ["It was dark. It was late. There was ONE on the plate.", "And I swore that I'd leave it alone.", "But the lights, they went out, and there wasn't a doubt", "that the tender was calling me HOME.", "So forgive me, the town. I have let you all down.", "It was crisp. It was golden. Like DAWN.", "And I'd do it again! I'd do ALL of it again!", "...With some ranch. And the little flag."]
 	const TUNE := [[4, 4, 5, 7, 7, 5, 4, 2], [2, 2, 4, 5, 5, 4, 2, 0], [4, 4, 5, 7, 7, 9, 7, 5], [5, 5, 7, 9, 7, 5, 4, 4], [9, 9, 7, 5, 9, 9, 7, 5], [7, 7, 5, 4, 5, 4, 2, 2], [4, 5, 7, 9, 11, 11, 12, 12], [7, 7, 5, 4, 4, 2, 0, 0]]
 	const BEAT := 0.5
 	const SINGS := [["Mom", "d890a8"], ["Wanda", "f0b0c0"], ["Mrs. Hendershot", "c8d0e8"], ["Sheriff", "c8a870"], ["Steve", "a48cc4"], ["Brad", "ffe08a"], ["Gus", "8ab0c8"]]

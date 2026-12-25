@@ -258,7 +258,7 @@ func rest(id: String) -> void:
 		return
 	if night.pals.is_empty() and not g.robot:
 		if await ask(["Leave my place. It'll be FINE", "Stay in the line"]) != 0: return
-	await talk([["Norb", {"warm": ["It's a barrel, with a fire in. It's the best room in the HOUSE.", "I've done my front. I'm doing my BACK."], "full": ["\"SOUP.\" That's all the sign says. That's all it NEEDS.", "It's tomato. It's been tomato since SIX."], "cheer": ["There's a television in the window. It's the shopping channel. With the sound OFF. I'm doing the voices.", "It's a man selling a knife. He's cut a SHOE in half. Why did he need half a SHOE?"]}[k].pick_random()]])
+	await talk([["Norb", {"warm": ["It's a barrel, with a fire in it. It's the best room in the HOUSE.", "I've done my front. I'm doing my BACK."], "full": ["\"SOUP.\" That's all the sign says. That's all it NEEDS.", "It's tomato. It's been tomato since SIX."], "cheer": ["There's a television in the window. It's the shopping channel. With the sound OFF. I'm doing the voices.", "It's a man selling a knife. He's cut a SHOE in half. Why did he need half a SHOE?"]}[k].pick_random()]])
 	do({k: 3})
 	await pass_time(true)
 
@@ -385,7 +385,7 @@ static func stand(p: Place) -> void:
 	var l: Array = night.line if not night.is_empty() else NAMES.keys().slice(1, 9) if G.step_id != "mn_after" else []
 	for i in l.size():
 		var q := slot(i)
-		if l[i] == "Norb": p.put("mn_chair", q.x, q.y, 0, {}, u("mn_mine", "My place", "It's got my NAME on. That's the law, with chairs."))
+		if l[i] == "Norb": p.put("mn_chair", q.x, q.y, 0, {}, u("mn_mine", "My place", "It's got my NAME on it. That's the law, with chairs."))
 		else: p.person(l[i], q.x, q.y + [0.0, 0.25, -0.15][i % 3], [270.0, 300.0, 250.0, 20.0][(i * 7) % 4])
 	p._mark_paths()
 

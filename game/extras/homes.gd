@@ -413,7 +413,7 @@ static func _door(s: Story, id: String) -> void:
 		Sound.play("lock")
 		await say(s, [["Norb", "It's open."], ["Norb", "Six people. One empty house. A different night each. I've got a really GOOD theory about this."], ["Norb", "It's a cult. Or a book club. It's a cult with a BOOK."]])
 		return
-	await say(s, {"pet": [["Norb", "I'll look under the mat. There's a key. It's got a label on. \"SPARE\"."], ["Norb", "I'll look under the OTHER mat."], ["Norb", "..."], ["Norb", "It's the same KEY."], [null, "key"]],
+	await say(s, {"pet": [["Norb", "I'll look under the mat. There's a key. It's got a label on it. \"SPARE\"."], ["Norb", "I'll look under the OTHER mat."], ["Norb", "..."], ["Norb", "It's the same KEY."], [null, "key"]],
 		"cop": [["Norb", "It's not locked. It's the Sheriff's house. There's a note."], ["Norb", "\"DEAR BURGLAR. I'M AT WORK. MY NUMBER'S ON THE FRIDGE.\""], [null, "door"], ["Norb", "I'm not a BURGLAR. I'm going to ignore that note, on PRINCIPLE."]],
 		"led": [["Norb", "Locked. But there's a dog door. I'm bigger than a dog."], ["Norb", "How much bigger, though?"], [null, "squeak"], ["Norb", "Arms. Head. HAT. ...And that's my belly."], [null, "creak"], ["Norb", "I'm half a man in, and half a man OUT. If anybody asks, I'm a very bad centaur."], [null, "pop"], ["Norb", "I'm IN. I'll use the big one next time."]],
 		"jog": [["Norb", "It isn't locked. It's FULL."], [null, "rustle"], ["Norb", "It's mail. It's pushing BACK. Come on. Put your shoulder in it, Norb. You've only got the two."], [null, "door"]],

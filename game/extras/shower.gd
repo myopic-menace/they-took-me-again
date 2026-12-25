@@ -283,7 +283,7 @@ func _steps() -> Array:
 			await talk([["Norb", "Nobody goes in there without EQUIPMENT."]]),
 		"on": {
 			"@Mom": func() -> void: await talk([[MOM, "Seven across. \"Long overdue.\" Six letters."], ["Norb", "..."], ["Norb", "Very FUNNY, mother."]]),
-			"mombed": func() -> void: await _fetch("sh_k_towel", [["Norb", "The good towel. It's got an anchor on. Nobody's dried anything on this since the bicentennial."], ["Norb", "It's a CAPE. I'm just saying what everybody's thinking."]], "The Good Towel"),
+			"mombed": func() -> void: await _fetch("sh_k_towel", [["Norb", "The good towel. It's got an anchor on it. Nobody's dried anything on this since the bicentennial."], ["Norb", "It's a CAPE. I'm just saying what everybody's thinking."]], "The Good Towel"),
 			"momdresser": func() -> void: await _fetch("sh_k_soap", [["Norb", "It's a shell. It's pink. There's a card: \"GUESTS ONLY\"."], ["Norb", "I've lived here thirty four years. I think I'm nearly a GUEST."]], "The Guest Soap"),
 			"couch": func() -> void: await _fetch("sh_k_duck", [["Norb", "A pen. A pretzel. A smaller pretzel. ...There you are."], [null, "squeak"], ["Norb", "Sergeant Quackers. They told me you'd RETIRED."], [null, "squeak"], ["Norb", "One last job, old friend."]], "Sergeant Quackers"),
 			"sh_tub": func() -> void:

@@ -84,7 +84,7 @@ const LINES := {
 	"oh_fposter": "It's my poster. It's straight. Mine's never been straight.",
 	# and a Tuesday
 	"lo_cart": "The tender cart's shut. There's still a warm patch on the sidewalk. I stood in it.",
-	"lo_x": "A chalk mark. With a name on. Somebody's meant to be standing there.",
+	"lo_x": "A chalk mark. With a name by it. Somebody's meant to be standing there.",
 	# here and there
 	"bp_cup": "A glass, and a ceiling. She's not on the phone. I can only hear myself LISTENING.",
 	"cow47": "A cow. In a corridor. In SPACE. She's got the good spot, by the vent. She got here EARLY.",

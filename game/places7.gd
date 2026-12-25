@@ -89,7 +89,7 @@ static func _hoa(p: Place) -> void:
 	p.put("trophycup", 26.2, 7.0, 0, {}, u("hoacup", "Trophy", "\"TIDIEST CEILING, 1988.\""))
 	p.put("waitbench", 17.2, 9.0, 90, {}, u("hoabench", "Waiting area", "There's a skeleton in the end seat. It's got a ticket. It's number FOUR. ...It's plastic. It's plastic, right?"))
 	p.put("deadplant", 26.2, 11.0, 0)
-	p.put("copier", 17.2, 6.6, 90, {}, u("hoacopier", "Copier", "It's copying fines. It hasn't stopped since I came in. They've all got my FACE on."))
+	p.put("copier", 17.2, 6.6, 90, {}, u("hoacopier", "Copier", "It's copying fines. It hasn't stopped since I came in. They've all got my FACE on them."))
 	p.put("coatrack", 25.8, 9.0, 0)
 	p.put("cooler", 24.8, 3.6, 0)
 	p.put("rug", 21.6, 8.8, 0, {"w": 3.4, "d": 2.2, "c": "6a4a6a"}, {"free": true})

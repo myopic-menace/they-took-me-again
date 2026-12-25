@@ -424,7 +424,8 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		c.said = randf_range(14.0, 30.0)
 		var just := Cases.closed() > _closed and HEARD.has(c.who)
 		if just: _closed = Cases.closed()
-		g.bark(Fresh.of((HEARD if just else PASSING)[c.who]), p)
+		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.5 else Sides.echo(c.who) # something small he's seen through to the end
+		g.bark(side if side != "" else Fresh.of((HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:

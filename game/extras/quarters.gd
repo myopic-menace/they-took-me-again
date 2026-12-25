@@ -163,7 +163,7 @@ static func hello(s: Story, who: String) -> bool:
 		var id: String = box().news
 		box().erase("news")
 		await s.g.talk([["Mom", "I popped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
-			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole on."]])
+			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole in the oven."]])
 		return true
 	return false
 

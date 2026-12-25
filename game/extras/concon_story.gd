@@ -6,7 +6,7 @@ const TRENT := "Trent"
 const KYLE := "Kyle"
 const OTHER := "Other Kyle"
 const CANE := "Kyle With A Cane"
-const DAY := [["cc_nach", "Get nachos to your seat", "The panel's in Ballroom B. I'm not going in there UNFED.", "cc_nachos"], ["cc_comm", "Ask Captain Quasar a question", "Ballroom B. There's a microphone. I've got it all written DOWN.", "cc_mic"], ["cc_quizzed", "Beat Trent at the Quasar Quiz", "In the Hall of Quasar. The exhibits have got the ANSWERS on. Nobody else reads the signs.", "cc_quiz"]]
+const DAY := [["cc_nach", "Get nachos to your seat", "The panel's in Ballroom B. I'm not going in there UNFED.", "cc_nachos"], ["cc_comm", "Ask Captain Quasar a question", "Ballroom B. There's a microphone. I've got it all written DOWN.", "cc_mic"], ["cc_quizzed", "Beat Trent at the Quasar Quiz", "In the Hall of Quasar. The exhibits have got the ANSWERS on them. Nobody else reads the signs.", "cc_quiz"]]
 
 var c: ConCon
 var s: Story

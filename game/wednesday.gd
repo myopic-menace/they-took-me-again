@@ -60,9 +60,9 @@ func steps() -> Array:
 	{"id": "plate", "place": "pudding", "goal": "Ask Mrs. Hendershot what she saw", "sub": "Next door. She'll have the time, the plate, and an opinion.", "at": "pudding:@Mrs. Hendershot", "need": ["plate"],
 		"on": {"@Mrs. Hendershot": func() -> void:
 			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked PROPERLY. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing."], ["Norb", "Show me EVERYTHING."]])
-			await g.play(FirstGames.play("numberplate"))
-			await g.talk([["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it WRITTEN DOWN?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
-				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
+			var saw := await g.play(FirstGames.play("numberplate"))
+			await g.talk(([["Mrs. Hendershot", "It took ME one look, dear. But I've had the practice."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "I've got it written down here too, dear. In ink. With the time."], ["Norb", "You had it WRITTEN DOWN?"], ["Mrs. Hendershot", "You were enjoying yourself."], ["Norb", "...Ida, you're wasted on begonias."],
+				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've ALWAYS known it. I've got a PAMPHLET."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no TIME."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
 	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, south of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
@@ -154,7 +154,9 @@ func steps() -> Array:
 			G.flags["coat"] = true
 			g.dress("coat", "beige")
 			Sound.play("item")
-			await g.talk([["Norb", "Beige coat. Beige lining. A tag: \"ONE SIZE FITS NOBODY YOU'D REMEMBER\"."], ["Norb", "I can feel my personality leaving."], ["Norb", "There's a card in the pocket. \"WALK. DON'T RUN. DON'T SNEAK. DON'T EXPLAIN THINGS.\" ...Oh, this is going to be HARD."]])
+			await g.talk([["Norb", "Beige coat. Beige lining. A tag: \"ONE SIZE FITS NOBODY YOU'D REMEMBER\"."], ["Norb", "I can feel my personality leaving."]])
+			await _unseen()
+			await g.talk([["Norb", "There's a card in the pocket. \"WALK. DON'T RUN. DON'T SNEAK. DON'T EXPLAIN THINGS.\" ...Oh, this is going to be HARD."]])
 			s._check()}},
 
 	{"id": "blend", "place": "bunker", "back": "cloak", "goal": "Find out where they keep my file", "sub": "Department of Denials. Walk like a normal person. Don't run, and DON'T sneak.", "at": "@Agent Ecru", "need": ["blend"],
@@ -167,6 +169,7 @@ func steps() -> Array:
 			g.lock()
 			await say("Agent Ecru", "Good morning. I don't recognize you. Well done.")
 			await say("Norb", "Thank you. I've been practicing.")
+			var first := true
 			for q: Array in [["How was your weekend?", ["\"It had two days in it.\"", "\"I was TAKEN by a SHIP.\"", "\"I learned to juggle.\""], ["", "Hm. That's a lot of capital letters.", "Juggling. That's... quite interesting."]],
 					["Did you see anything in the sky last night?", ["\"Three lights and a mothership.\"", "\"No. It was up.\"", "\"Define 'sky'.\""], ["Three WHAT?", "", "I'd rather not. It's above my pay grade."]],
 					["And how do you take your coffee?", ["\"With truth.\"", "\"Iced, with a flake.\"", "\"In a cup.\""], ["We don't stock that.", "A FLAKE? Are you all right?", ""]]]:
@@ -176,6 +179,8 @@ func steps() -> Array:
 					s.right = ok
 					var i := await g.ask(q[1])
 					s.right = -1
+					if first: G.choices["weekend"] = i # it gets around
+					first = false
 					if i == ok:
 						break
 					Sound.play("bonk", -8.0)
@@ -214,6 +219,8 @@ func steps() -> Array:
 			Sound.play("fizz")
 			g.stage.shake = 0.5
 			await say("Loudspeaker", "Attention. There is a smell. It is not a smell. Please leave in an ordinary manner.")
+			if int(G.choices.get("weekend", 0)) == 1: await say("Loudspeaker", "Attention. Nobody was taken by a ship this weekend. If you were, please use the other stairs.")
+			elif int(G.choices.get("weekend", 0)) == 2: await say("Loudspeaker", "Attention. If you have learned to juggle, please do not do it on the stairs.")
 			await say("Norb", "Oh, that's RIPE. That's an alibi and a HALF.")
 			g.hush()
 			g.cam_back()
@@ -277,6 +284,13 @@ func steps() -> Array:
 			await say("Norb", ["The one you want is report 140. The hum. I did voices.", "The one you want is report 62. The mail carrier. You've got to do the WALK.", "The one you want is report 203. There's a diagram. It only works if it's read out LOUD."][i])
 			await say("Agent Taupe", ["He did VOICES.", "There's a WALK.", "We've had it upside DOWN."][i])
 			g.hush()
+			g.loose()
+			G.choices["report"] = i # it comes up through the beds
+			var how := await g.play(FirstGames.play("aloud", {"n": i}))
+			g.lock()
+			await say("Agent Taupe", "I felt that in my LANYARD." if how > 0.7 else "I know that one by heart. I've never heard it with THOSE words in it.")
+			await say("Agent Beige", "Could you do another? ...Could you do FOUR?")
+			g.hush()
 			await g.ui.fade(1.0, 1.0)
 			if not g.robot:
 				await g.ui.title("FOUR REPORTS LATER", "He did all the voices", 2.0)
@@ -312,7 +326,7 @@ func _first_bus() -> void:
 	g.loose()
 	await g.talk([[HIM, "Is this where the Nine stops?"], ["Norb", "(He's talking. There's nobody else here. He means ME.)"], ["Norb", "(It's Experiment Two. You've had TRAINING for this, Norbert.)"]])
 	var i := await g.ask(["\"How about that weather?\"", "\"Do you have any hobbies?\"", "(Look at your sandals.)"])
-	await g.talk([[[HIM, "I can't complain. My knees would, but I don't ask them."], ["Norb", "I've got knees."], [HIM, "Well, there you go."]], [[HIM, "Birds. I'm no good at it. They see me coming."], ["Norb", "They see EVERYBODY coming. That's what they're FOR."], [HIM, "Is that so."]],
+	await g.talk([[[HIM, "I can't complain. My knees would, but I don't ask them."], ["Norb", "I've got knees."], [HIM, "Well, there you go."]], [[HIM, "Birds. I'm no good at it. They see me coming."], ["Norb", "They see EVERYBODY coming. That's what they're FOR."], [HIM, "Is that so. And yourself?"], ["Norb", ["I hunt aliens.", "I moderate.", "...Who's ASKING?"][int(G.choices.get("hobby", 0)) % 3]], [HIM, "Well. It's good to keep busy."]],
 		[[HIM, "Those are good sandals."], ["Norb", "...Thank you. I've had them since they were NEW."], [HIM, "That's the time to get them."]]][i])
 	await g.talk([["Norb", "(That was a whole CONVERSATION. Nobody was hurt.)"], ["Norb", "Here it comes. After you, sir."], [HIM, "Oh, I'm not going anywhere, son. I just like to ask."]])
 	G.looked["chatted"] = true
@@ -329,12 +343,26 @@ func _last_bus() -> void:
 	g.face(k, g.norb)
 	g.face(g.norb, k)
 	g.loose()
-	await g.talk([["The Mattress King", "Is this the line?"], ["Norb", "It's a bench."], ["The Mattress King", "You lay down on all of them today. I went home at lunch and told my mother."], ["Norb", "Do you ever SELL one?"],
+	await g.talk([["The Mattress King", "Is this the line?"], ["Norb", "It's a bench."], ["The Mattress King", ["Somebody was HUMMING under bed four. All afternoon. I didn't sell a thing.", "Somebody was walking around under bed four. Then they were SKIPPING.", "Somebody was shouting about a duck. Under bed four. For an HOUR."][int(G.choices.get("report", 0)) % 3]], ["Norb", "...There's nothing under there."], ["The Mattress King", "That's what the two gentlemen said."],
+		["The Mattress King", "You lay down on all of them today. I went home at lunch and told my mother."], ["Norb", "Do you ever SELL one?"],
 		["The Mattress King", "Once. In 1989. A lady came in at midnight, in curlers. She wanted eight and a half feet of it."], ["Norb", "Who's eight and a half feet TALL?"], ["The Mattress King", "A friend who was staying over, she said. She paid in casserole."], ["Norb", "...In CURLERS."]])
 	G.looked["nine"] = true
 	var i := await g.ask(["\"What kind of casserole?\"", "\"Which way did she go?\"", "\"It was a good store today.\""])
 	await g.talk([[["The Mattress King", "Tuna, sir. I wrote it on the receipt."], ["Norb", "Lots of people make tuna. It's a very popular FISH."]], [["The Mattress King", "Up, sir. I've always said \"up the road\". But it was more just up."]],
 		[["The Mattress King", "..."], ["The Mattress King", "I'll leave the light on over The King Himself, sir. In case you're ever tired."]]][i])
+
+
+## He tries it out on somebody. It works, and he'd rather it didn't.
+func _unseen() -> void:
+	var at: Vector3 = g.place.nearest_free(g.norb.position + Vector3(4.0, 0, 1.0))
+	var a: Person = g.place.person("Agent Flax", at.x, at.z, 270, "stand")
+	g.lock()
+	if not g.robot: await g.walk(a, g.place.nearest_free(g.norb.position + Vector3(1.4, 0, 0.3)), 3.4)
+	g.face(a, g.norb)
+	g.face(g.norb, a)
+	g.loose()
+	await g.talk([["Agent Flax", "Was there a man in here just now? Hat, sandals, opinions?"], ["Norb", "...No."], ["Agent Flax", "Thought not. Thank you, nobody."], ["Norb", "It WORKS. ...He looked right at me. I had things to SAY to him."]])
+	g.place.drop("Agent Flax")
 
 
 func patrol() -> void:

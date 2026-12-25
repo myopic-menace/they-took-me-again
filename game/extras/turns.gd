@@ -33,7 +33,7 @@ const SETS := {
 		"papers": ["Mrs. Hendershot's log. \"9:40 PM. Barb's light goes out.\"", "The comics are in order of how much I like them. She thinks they're all the same one.", "Bare footprints, from the bed to the washer. Size ten."],
 		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meat loaf. You held out till the gravy."],
 			["And I've got very small feet.", -1, "Size five, honey. You borrowed my slippers once. They went on your thumbs."]],
-		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in."]},
+		"no": ["That doesn't say I did, hon. It says I DIDN'T. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in the oven."]},
 	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my LIFE.",
 		"ask": "I wrote these people four pages. Now I've got to talk them out of ME.",
 		"papers": ["The flood report. \"Aisle nine. EIGHT FEET of water.\" Signed, Rhonda.", "My hearing test. \"HEARS THINGS.\" Mom had it framed.", "The rule book. \"Say WELCOME TO OODLEMART to every customer. Four hundred a day.\""],

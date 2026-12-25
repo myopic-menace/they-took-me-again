@@ -40,7 +40,7 @@ const CASES := [
 ]
 ## What Susan can wear: name, what it says, then speed, grip, weight, bite, reach. Later ones are won.
 const PARTS := [
-	["ON THE FRONT", [["A spatula", "It FLIPS. It was born to flip.", 0, 0, 0, 0.5, 1.0], ["A pizza wheel", "It's sharp. It's still got cheese on.", 0, 0, 0, 1.0, 0.0], ["A hair dryer", "You don't have to touch them. You just make them UNCOMFORTABLE.", 0, 0, 0, 0.2, 1.9], ["Mom's rolling pin", "It's been in the family for three FIGHTS.", 0, 0, 0.35, 0.9, 0.7]]],
+	["ON THE FRONT", [["A spatula", "It FLIPS. It was born to flip.", 0, 0, 0, 0.5, 1.0], ["A pizza wheel", "It's sharp. It's still got cheese on it.", 0, 0, 0, 1.0, 0.0], ["A hair dryer", "You don't have to touch them. You just make them UNCOMFORTABLE.", 0, 0, 0, 0.2, 1.9], ["Mom's rolling pin", "It's been in the family for three FIGHTS.", 0, 0, 0.35, 0.9, 0.7]]],
 	["ON THE OUTSIDE", [["Just Susan", "She's perfect as she is.", 0, 0, 0, 0, 0], ["A colander", "It's armor. It DRAINS.", -0.1, 0, 0.4, 0, 0], ["A sofa cushion", "They'll bounce right off. So will SHE.", 0.05, -0.1, 0.25, 0, 0], ["A wok", "It's the wok of a KING.", -0.05, 0.05, 0.55, 0, 0]]],
 	["UNDERNEATH", [["Roller skates", "Fast. She can't stop. She doesn't WANT to.", 0.35, -0.3, 0, 0, 0], ["Chair wheels", "From my own chair. I'm standing for THIS.", 0, 0.15, 0, 0, 0], ["Mower wheels", "Slow. But she goes where she's GOING.", -0.15, 0.4, 0.2, 0, 0], ["Shopping cart wheels", "Three good ones. One with its own IDEAS.", 0.25, 0.1, 0.1, 0, 0]]]]
 ## Who's to beat: whose, the machine, colour, speed, weight, bite, trick, before, after.

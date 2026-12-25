@@ -216,7 +216,7 @@ static func mom(s: Story) -> void:
 	s.g.ui.toast("The Decoder Ring", "It fits. It's adjustable. It's ALWAYS been adjustable.", Color("7ad8c8"))
 	await Workshop.say(s, [["Norb", "There's a bit of paper in the box! It's in CODE! It's a message from HEADQUARTERS!"]])
 	await s.g.play(SpyGames.Decode.new({"msg": "TELL NOBODY EXCEPT YOUR MOTHER"}))
-	await Workshop.say(s, [["Norb", "\"TELL NOBODY EXCEPT YOUR MOTHER.\""], ["Mom", "That'll be Colin."], ["Norb", "Mom. There's a form, in the back of the catalog. It says I've got to have a signed note. From you."], ["Mom", "\"My son is allowed to have a newspaper with holes in.\" Well, I don't see why not. You've been very patient."]])
+	await Workshop.say(s, [["Norb", "\"TELL NOBODY EXCEPT YOUR MOTHER.\""], ["Mom", "That'll be Colin."], ["Norb", "Mom. There's a form, in the back of the catalog. It says I've got to have a signed note. From you."], ["Mom", "\"My son is allowed to have a newspaper with holes in it.\" Well, I don't see why not. You've been very patient."]])
 	put("level")
 	G.cred += 1
 	s.g.ui.toast("Allowed: a boy with a note from his mother", "That's three more things in the catalog. All I need now is MONEY.", UI.GREEN)

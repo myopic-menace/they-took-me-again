@@ -335,7 +335,7 @@ func steps() -> Array:
 			await say("Barb", "Hold still.")
 			g.hush()
 			g.loose()
-			await g.play(Mini.Timing.new({"title": "ONE BUTTON", "yes": "THERE.", "no": "SORRY, LOVE.", "rounds": [["Through the first hole. Talk about the weather.", 0.24, 0.8], ["And back. Don't mention the gun.", 0.2, 1.0], ["Bite the thread. Pat him on the chest.", 0.16, 1.15]]}))
+			await g.play(Sew.new())
 			g.lock()
 			await say("Guard", "You SEWED it. They just give you a new uniform. And then a new guard.")
 			await say("Barb", "What's your name?")
@@ -626,6 +626,82 @@ func steps() -> Array:
 			G.flags["after_in"] = true
 			G.place = "pudding"
 			G.step = s.index("after") - 1}]
+
+
+# ================================================================ a button
+
+class Sew extends Mini:
+	## The Guard's button. The needle goes where the thread's pointing, and there's a bit of small talk with every stitch.
+	const HOLES := {"g_left": Vector2(-1, 0), "g_up": Vector2(0, -1), "g_right": Vector2(1, 0), "g_down": Vector2(0, 1)}
+	const WAY := ["g_left", "g_right", "g_up", "g_down", "g_right", "g_left", "g_down", "g_up"]
+	const TALK := ["Barb: \"Cold out?\"  Guard: \"...It's SPACE.\"", "Barb: \"Have they got you on nights?\"  Guard: \"What's a night?\"", "Barb: \"You must get to meet people.\"  Guard: \"I tell them to HALT.\"", "Barb: \"And do they?\"  Guard: \"...Yes. And then nobody knows what to say.\"",
+		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Have another go.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
+	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for LOOKS.\"", "Guard: \"Is it meant to go through the PANTS?\""]
+	var n := 0
+	var slips := 0
+	var pull := 0.0
+	var jab := 0.0
+	var idle := 0.0
+	var said := "Barb: \"Hold still. This won't hurt. I've done this on a moving BUS.\""
+
+	func matters() -> int: return 1
+
+	func auto() -> void:
+		end(1.0)
+
+	func step(dt: float) -> void:
+		pull = maxf(0.0, pull - dt)
+		jab = maxf(0.0, jab - dt)
+		idle += dt
+
+	func at(k: String) -> Vector2: return area.position + Vector2(440, 226) + HOLES[k] * 62.0
+
+	func _put(k: String) -> void:
+		if k == WAY[n]:
+			said = TALK[n]
+			n += 1
+			pull = 1.3 # long enough to hear it
+			idle = 0.0
+			Sound.play("rustle", -8.0, 1.0 + n * 0.05)
+			if n >= WAY.size():
+				Sound.play("win")
+				end(clampf(1.0 - slips * 0.15, 0.0, 1.0), 2.2)
+		else:
+			said = OUCH[slips % OUCH.size()]
+			slips += 1
+			jab = 0.4
+			Sound.play("bonk", -8.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.9 or pull > 0.2: return
+		for k: String in HOLES:
+			if e.is_action_pressed(k) or e is InputEventMouseButton and Mini.pressed(e) and at(k).distance_to(mouse_at(e)) < 34.0:
+				_put(k)
+				get_viewport().set_input_as_handled()
+				return
+
+	func _draw() -> void:
+		frame("ONE BUTTON", "Left, up, right, down. Take the needle to the hole that's lit.")
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
+		draw_rect(r, Color("5a4a7a"))
+		for i in 22: draw_line(r.position + Vector2(i * 40, 0), r.position + Vector2(i * 40, 340), Color("645486"), 3) # his uniform
+		draw_line(r.position + Vector2(300, 0), r.position + Vector2(300, 340), Color("4a3c66"), 6)
+		var c := area.position + Vector2(440, 226)
+		var j := Vector2(sin(t * 70.0) * 5.0, 0) * jab
+		draw_circle(c + j + Vector2(5, 8), 122, Color(0, 0, 0, 0.3)); draw_circle(c + j, 120, Color("d8b04a")); draw_circle(c + j, 102, Color("c89a38")); draw_arc(c + j, 110, 0, TAU, 40, Color("f0d070"), 5)
+		for i in range(1, n): draw_line(at(WAY[i - 1]) + j, at(WAY[i]) + j, Color("f4f0e6"), 9) if i % 2 == 1 else draw_line(at(WAY[i - 1]) + j, at(WAY[i]) + j, Color(0.3, 0.2, 0.1, 0.35), 5) # over the top, and then under
+		for k: String in HOLES:
+			var lit: bool = not ended and k == WAY[mini(n, WAY.size() - 1)]
+			if lit: draw_circle(at(k) + j, 25 + sin(t * 6.0) * 3.0, Color(0.5, 1.0, 0.6, 0.55))
+			draw_circle(at(k) + j, 15, Color("2a2034"))
+		if n > 0:
+			for i in range(0, n - 1, 2): draw_circle(at(WAY[i]) + j, 7, Color("f4f0e6")); draw_circle(at(WAY[i + 1]) + j, 7, Color("f4f0e6"))
+		var from := at(WAY[n - 1]) if n > 0 else c + Vector2(-210, 80)
+		var to := from.lerp(c + Vector2(240, -120), 0.42 + sin(t * 2.0) * 0.03) if not ended else c + Vector2(260, -150)
+		draw_line(from + j, to, Color("f4f0e6"), 4) # the needle, and whose hand it's in
+		draw_line(to, to + Vector2(58, -28), Color("e8ecf0"), 5); draw_circle(to + Vector2(84, -38), 25, Color("ecb8a0")); draw_line(to + Vector2(84, -38), to + Vector2(250, -110), Color("d86a8a"), 46); draw_circle(to + Vector2(62, -24), 11, Color("ecb8a0"))
+		middle(Vector2(area.get_center().x, area.position.y + 434), said, mini(23, int(1750.0 / said.length())), UI.AMBER if jab <= 0.0 else Color("ff8a6a"), Kit.bold)
+		bar(area.position + Vector2(660, 26), 196, float(n) / WAY.size(), UI.GREEN)
 
 
 # ================================================================ eleven strikes, and everything else

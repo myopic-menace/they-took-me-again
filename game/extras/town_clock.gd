@@ -3,7 +3,7 @@ extends RefCounted
 ## SPOILERS. The bus is twenty seven minutes early, every day. Every clock in town agrees with every other clock, and that's the trouble.
 
 const CASES := [
-	{"id": "clocks", "from": 3, "sticker": "toaster", "tell": 4, "title": "What Time Is It?", "lead": "I missed the bus. I was at the stop at 4:10, and every clock in town said 4:10. The driver says it was 4:37. Somebody's got twenty seven minutes of MINE.",
+	{"id": "clocks", "from": 3, "sticker": "toaster", "tell": 3, "title": "What Time Is It?", "lead": "I missed the bus. I was at the stop at 4:10, and every clock in town said 4:10. The driver says it was 4:37. Somebody's got twenty seven minutes of MINE.",
 		"stops": [
 			{"at": "@Dot", "place": "pudding", "hint": "Dot can see the bus stop from her counter, at the Gulp 'n' Go. Ask her what TIME it left. Ask her how she KNOWS.", "got": "The bus is 27 minutes early. EVERY day. Dot sets her clock by Wanda's sign.",
 				"talk": [["Dot", "The bus is always early. Twenty seven minutes. My dad used to write to them about it."], ["Norb", "The SAME twenty seven? Every day?"], ["Dot", "You could set your clock by it."], ["Norb", "DO you?"], ["Dot", "No. It's early."], ["Norb", "There's a whole clock STORE, Dot."], ["Dot", "Ansel's are always a little different, hon. We don't like to say anything."], ["Dot", "I set mine by Wanda. When she flips her sign to OPEN, it's ten."]]},

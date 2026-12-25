@@ -180,7 +180,7 @@ func _steps() -> Array:
 				s.done("ml_talk"),
 			"@Kiran": func() -> void:
 				if G.did("ml_gift"):
-					await talk([["Kiran", "No returns, man. It's got a bow on."]])
+					await talk([["Kiran", "No returns, man. It's got a bow on it."]])
 					return
 				await talk([["Norb", "I need a gift. It's for a lady of the SHAFTS."], ["Kiran", "The what?"], ["Norb", "She fixes elevators."], ["Kiran", "That's so cool. Okay, so I've got three things."]])
 				var i := maxi(await ask(GIFTS), 0)

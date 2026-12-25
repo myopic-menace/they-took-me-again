@@ -3,7 +3,7 @@ extends RefCounted
 ## SPOILERS. Somebody's left four hundred reviews of everything in town, all of them at noon. It isn't somebody. It's a pigeon.
 
 const CASES := [
-	{"id": "stars", "from": 2, "sticker": "television", "tell": 4, "title": "Two Stars", "lead": "Somebody's been reviewing this town. EVERYTHING in it. The bench got five stars. The statue got five stars. I got TWO.",
+	{"id": "stars", "from": 2, "sticker": "television", "tell": 3, "title": "Two Stars", "lead": "Somebody's been reviewing this town. EVERYTHING in it. The bench got five stars. The statue got five stars. I got TWO.",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Kiran looks after the town's web page. He'll know who's been doing it. He's at Circuit Barn.", "got": "They're all posted at noon, from the tablet on Kiran's counter. He's at LUNCH at noon. The door's propped open.",
 				"talk": [["Norb", "I've been REVIEWED, Kiran. \"MAN IN HAT. Two stars.\" Who does that?"], ["Kiran", "Oh, yeah, that guy. He's done, like, four hundred. He did the MOON."], ["Norb", "What did the moon get?"], ["Kiran", "Three. \"Far.\""], ["Norb", "...That's FAIR."],
