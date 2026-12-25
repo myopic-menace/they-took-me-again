@@ -64,13 +64,17 @@ static func spend(n: int, what := "") -> bool:
 
 const NEAR := 110.0 # metres. The old town's all closer to his house than this
 const BLOCK := 12.0
+const AWAY := 10 # dollars for anywhere on the bus
 
-## What a case or a tip is worth on top, for how far across town it sent him: nothing near home, about $12 for downtown, and $30 at most.
+## What a case or a tip is worth on top, for how far across town it sent him: nothing near home, about $12 for downtown,
+## $10 for anywhere he leaves town for, and $30 at most. Other planets don't take the Post.
 static func fare(g: Game, stops: Array) -> int:
 	var p := g.get_place("pudding")
 	var far := 0.0
 	for s: Dictionary in stops:
-		if s.get("place", "pudding") != "pudding" or not s.get("at") is String: continue
+		var where: String = s.get("place", "pudding")
+		if where not in ["pudding", "basement"] + Story.SPACE: far = maxf(far, AWAY * BLOCK)
+		if where != "pudding" or not s.get("at") is String: continue
 		var at: String = s.at
 		var v: Vector3 = p.things[at].at if p.things.has(at) else p.folk[at.substr(1)].position if at.begins_with("@") and p.folk.has(at.substr(1)) else p.things.down.at
 		far = maxf(far, Vector2(v.x - p.things.down.at.x, v.z - p.things.down.at.z).length())

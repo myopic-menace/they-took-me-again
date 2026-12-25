@@ -8,6 +8,7 @@
 - **Good Boy Points** used to run out of things to buy at 65 points, after about 25 cases. The chart now goes on: an allowance and a raise
   (today's list pays $6, then $8), new soles (10% more breath), air in the bicycle's tires (6% faster), three scenes with Mom (cards,
   cocoa, a cake), about 100 points in all. After that the jar: 4 points for $5, for good.
+- **Closing a case or a tip** pays for how far across town it went (Purse.fare): up to $30, $10 for anywhere outside town, nothing near home.
 - **Odd jobs**: $4 or $8 more for going to see whoever wants it done, by how far that is from the card.
 
 Test: `--from=after --extra=treats`.
