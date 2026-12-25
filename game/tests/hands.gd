@@ -100,6 +100,7 @@ func _ready() -> void:
 	await shaped()
 	parts()
 	await bound()
+	await arrow()
 	await hinted()
 	await moods()
 	await small_games()
@@ -438,7 +439,7 @@ func standing() -> void:
 		Kit.grow_text(large)
 		for c: Dictionary in Cases.LIST:
 			if not c.has("q"): continue
-			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "was": 100, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
 			g.ui.over.add_child(m)
 			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
 			m.free()
@@ -697,11 +698,58 @@ func bound() -> void:
 	f.free()
 
 
+## The arrow points straight at the thing, walls or no walls, and turns no more than he moves. It can be turned off, and then there's the map.
+func arrow() -> void:
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await read_on()
+	var off := ""
+	var most := 0.0
+	var walked := 0.0
+	for id: String in ["up", "lanepad", "farmsign", "busstop"]:
+		if not g.place.things.has(id): continue
+		var at: Vector3 = g.story.target(id)
+		var was := Vector2.ZERO
+		for i in 40:
+			var l := g.ui.points(at)
+			var d: Vector2 = l[1]
+			if d != Vector2.ZERO:
+				var line := g.stage.to_screen(at) - (l[0] as Vector2)
+				if line.length() > 1.0 and absf(d.angle_to(line)) > 0.02: off = id
+				if was != Vector2.ZERO: most = maxf(most, absf(d.angle_to(was)))
+			was = d
+			var from := g.norb.position
+			stick(Vector2.from_angle(i * 0.3))
+			await frames(4)
+			walked += from.distance_to(g.norb.position)
+	stick(Vector2.ZERO)
+	check(off == "", "the arrow points straight at the thing " + off)
+	check(most < 0.2 and walked > 5.0, "and doesn't jump about: %.3f in %.1f m" % [most, walked])
+	check(UI.arrowed(), "there is one, to begin with")
+	g.errand = ["farm", "townsign", "there"]
+	Settings.arrow = false
+	check(not UI.arrowed(), "it can be turned off")
+	var m := Atlas.new()
+	g.ui.over.add_child(m)
+	check(m._aim() != "" and g.story.target(m._aim()) != null, "and the map still says where to go: " + m._aim())
+	m.free()
+	g.errand = []
+	await g.go("bk_woods", "in")
+	g.ui.fade(0.0, 0.0)
+	await read_on()
+	check(UI.arrowed() != Atlas.mapped("bk_woods"), "where there's no map of all that yet, it's still there")
+	Settings.arrow = true
+	await g.go("pudding", "busstop")
+	g.ui.fade(0.0, 0.0)
+	await read_on()
+
+
 ## The buttons along the bottom: there while they're new, gone once he knows them, and back when he stands about.
 func hinted() -> void:
 	await jump("sheriff")
 	G.flags["files"] = true
 	G.extra.erase("hints")
+	Hints._on = "" # not in between two of them, from walking about before
 	G.seconds = 10.0
 	await frames(30)
 	check(g.ui.hint_box.modulate.a == 1.0 and "pockets" in Hints.line(g) and "run" in Hints.line(g), "a new game says what the buttons do")
@@ -1167,8 +1215,10 @@ func wheels() -> void:
 		Bike._show(g.place)
 		await frames(3)
 		await press(JOY_BUTTON_A)
-	var alone := func(n: int) -> void: # he brakes for a car, and this is about how fast he goes
+	var alone := func(n: int) -> void: # he brakes for a car, and goes round people, and this is about how fast he goes
 		for i in n:
+			for q: Variant in g.place.folk.values() + g.life.crew.map(func(c: Dictionary) -> Variant: return c.get("p")):
+				if is_instance_valid(q) and q is Person and q != g.norb and q.position.distance_to(g.norb.position) < 6.0: q.position.z += 12.0
 			for c: Dictionary in g.life.cars:
 				if is_instance_valid(c.n): c.n.queue_free()
 			g.life.cars.clear()

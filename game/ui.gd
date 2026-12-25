@@ -200,18 +200,18 @@ func _ready() -> void:
 	warning.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	warning.add_theme_constant_override("shadow_outline_size", 8)
 	_place(warning, [0, 0, 1, 0], [0, 92, 0, 132])
-	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 5)
+	hint_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(GREEN, 0.5), 3)
 	var round_: StyleBoxFlat = hint_box.get_theme_stylebox("panel")
 	round_.set_corner_radius_all(24)
-	round_.content_margin_left = 14
-	round_.content_margin_right = 16
+	round_.content_margin_left = 10
+	round_.content_margin_right = 12
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hints = words("", 23, TEXT)
+	hints = words("", 17, TEXT)
 	hint_box.add_child(hints)
 	add_child(hint_box)
 	hint_box.modulate.a = 0.0
-	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 7)
-	prompt_label = words("", 21)
+	prompt = panel(Color(0.03, 0.03, 0.04, 0.86), Color(0.54, 1.0, 0.78, 0.6), 4)
+	prompt_label = words("", 17)
 	prompt.add_child(prompt_label)
 	add_child(prompt)
 	prompt.visible = false
@@ -1090,8 +1090,15 @@ func _mood_rect() -> Rect2:
 	return Rect2(Vector2(moods.get_rect().end.x - s.x, moods.position.y), s)
 
 
+## Whether there's an arrow. With it off, there still is one where he couldn't open a map to go by instead.
+static func arrowed() -> bool:
+	if Settings.arrow: return true
+	var g := Game.me
+	return G.special != "" or G.hero != "Norb" or Dreams.on != "" or g.place != null and minf(g.place.w, g.place.d) > 60.0 and not Atlas.mapped(g.place.key)
+
+
 func _draw_arrow() -> void:
-	if talk.visible or over.get_child_count() > 0:
+	if talk.visible or over.get_child_count() > 0 or not arrowed():
 		return
 	if second: # one arrow, and it's for what he picked
 		if target_case != null: _point(target_case, GREEN)
@@ -1099,27 +1106,36 @@ func _draw_arrow() -> void:
 
 
 func _point(at: Vector3, col: Color) -> void:
+	var l := points(at)
+	var q: Vector2 = l[0]
+	var d: Vector2 = l[1]
+	var bob := sin(Time.get_ticks_msec() / 1000.0 * 4.0)
+	var tri: PackedVector2Array
+	if d == Vector2.ZERO:
+		q.y += bob * 5.0
+		tri = [q + Vector2(-11, -14), q + Vector2(11, -14), q]
+	else:
+		q += d * bob * 4.0
+		var s := d.orthogonal() * 10.5
+		tri = [q - d * 10 + s, q - d * 10 - s, q + d * 17] # long enough to see which end's the front
+	_arrow.draw_colored_polygon(tri, col)
+	_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+
+
+## Where the arrow is, and which way it points: straight at the thing, whatever's in between. Going round the wall is up to him.
+## Once the thing's on the screen it's right over it, and points nowhere but down.
+func points(at: Vector3) -> Array:
 	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
-	var t := Time.get_ticks_msec() / 1000.0
 	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().grow(20))
 	var under := func(v: Vector2) -> bool: return boxes.any(func(b: Rect2) -> bool: return b.has_point(v))
-	if r.has_point(p) and not under.call(p - Vector2(0, 14)):
-		var y := p.y - 14 + sin(t * 4.0) * 5.0
-		var tri := PackedVector2Array([Vector2(p.x - 11, y - 14), Vector2(p.x + 11, y - 14), Vector2(p.x, y)])
-		_arrow.draw_colored_polygon(tri, col)
-		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
-	else:
-		var c := size / 2
-		var d := Way.toward(stage, at, p - c)
-		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
-		if r.has_point(p): k = minf(k, p.distance_to(c))
-		while k > 60.0 and under.call(c + d * k): k -= 6.0 # not behind what it says in the corner
-		var q := Way.sits(c + d * k, r, under) + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 10.5
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 17]) # long enough to see which end's the front
-		_arrow.draw_colored_polygon(tri, col)
-		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+	if r.has_point(p) and not under.call(p - Vector2(0, 14)): return [p - Vector2(0, 14), Vector2.ZERO]
+	var c := size / 2
+	var d := (p - c).normalized()
+	var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
+	if r.has_point(p): k = minf(k, p.distance_to(c))
+	while k > 60.0 and under.call(c + d * k): k -= 6.0 # not behind what it says in the corner
+	return [c + d * k, d]
 
 
 ## One line across the top, for while something is watching.

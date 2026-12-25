@@ -640,7 +640,6 @@ func _mark_paths(near := Rect2i()) -> void:
 	if filling: return # once, when everything is in
 	_pockets.clear()
 	_instead.clear()
-	paths_made += 1
 	var over := grid.region
 	var tiles: Array = blocks.keys()
 	if near.has_area():
@@ -742,7 +741,6 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	return out
 
 
-var paths_made := 0 # goes up when a door's unlocked or something's put down, and a way that was right may not be
 var _pockets := {} # Vector2i -> the room or rooms it's in, once looked at: {cell: true} when they're closed off, {} when he can get out of doors
 var _under := PackedByteArray() # 1 where there's a building
 var _instead := {} # Vector2i in a closed one -> the nearest there is outside

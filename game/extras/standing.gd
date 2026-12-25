@@ -43,12 +43,6 @@ static func rank() -> int:
 static func name_of() -> String: return RANKS[rank()][1]
 
 
-## What comes next, in a few words.
-static func ahead() -> String:
-	var n := rank() + 1
-	return "%d more for \"%s\"" % [int(RANKS[n][0]) - G.cred, RANKS[n][1]] if n < RANKS.size() else "There's nothing above that"
-
-
 ## How far along he is to the next one, from 0 to 1.
 static func along(cred: int) -> float:
 	var n := 0
@@ -79,7 +73,7 @@ static func risen() -> int:
 
 ## Everything he gets for it, and then the card.
 static func close(s: Story, c: Dictionary, first: bool) -> void:
-	var o := {"c": c, "first": first, "points": pays(c.id) + (1 if first else 0), "was": G.cred, "loose": "LOOSE END"}
+	var o := {"c": c, "first": first, "points": pays(c.id) + (1 if first else 0), "loose": "LOOSE END"}
 	var ends := s.ends().size()
 	if s.ENDS.has(c.id) and G.did("party"): o.loose = "LOOSE END. I KNOW THIS ONE"
 	elif s.ENDS.has(c.id) and not G.cases.has("last") and ends > 1: o.loose = "LOOSE END. THAT'S %d, UP ON THE BOARD" % ends
@@ -99,11 +93,6 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	Sound.play("win")
 	await s.g.play(Card.new(o))
 	if o.rank > 0: s.g.bark(RANKS[o.rank][3])
-
-
-## What the file says it pays, before he's closed it.
-static func offer(id: String) -> String:
-	return "Pays %d point%s, 1 more for a first try." % [pays(id), "" if pays(id) == 1 else "s"]
 
 
 ## The end of a chapter. He never sees who does it.
@@ -146,12 +135,13 @@ class Card extends Mini:
 		if draws: draw_multiline_string(f, top() + Vector2(x, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, wide, px, -1, c)
 		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, wide, px).y
 
-	## What he got, a line each.
+	## What he got, on one line, and anything that doesn't come with every case under it.
 	func got() -> Array:
-		var l: Array = ["+%d Good Boy Point%s%s" % [o.points, "" if o.points == 1 else "s", ", with 1 for RIGHT FIRST TIME" if o.first else ""]]
-		if o.keep: l.append("Something to keep. It's in his pockets.")
-		if o.level > 0: l.append("Detecting: level %d. Each case is worth 1 more credibility." % o.level)
+		var l: Array = ["+%d Good Boy Point%s     +%d credibility" % [o.points, "" if o.points == 1 else "s", o.cred]]
+		if o.keep: l.append("Something new in his pockets")
+		if o.level > 0: l.append("Detecting: level %d" % o.level)
 		if o.paper: l.append("He's in the paper! The box is on Maple Street.")
+		if o.rank > 0: l.append("New rank: %s" % Standing.RANKS[o.rank][1])
 		return l
 
 	## Works out how tall it is, or draws it.
@@ -161,23 +151,12 @@ class Card extends Mini:
 		y = _say(y, Kit.bold, "CASE CLOSED", 20, RED, wide_ - 200, draws)
 		y = maxf(_say(y, Kit.bold, c.title, 30, INK, wide_ - 200, draws) + 10, 132.0)
 		y = _say(y, Kit.hand, c.truth, 23, INK, wide_ - 52, draws) + 10
-		y = _say(y, Kit.bold, o.loose, 19, RED, wide_ - 52, draws)
+		y = _say(y, Kit.bold, "LOOSE END", 19, RED, wide_ - 52, draws)
 		y = _say(y, Kit.hand, c.end, 22, RED, wide_ - 52, draws) + 10
 		if draws: draw_line(top() + Vector2(26, y), top() + Vector2(wide_ - 26, y), Color(INK, 0.25), 2.0)
 		y += 8
 		for s: String in got(): y = _say(y, Kit.bold, s, 21, GREEN, wide_ - 52, draws) + 2
-		y = _say(y, Kit.bold, "+%d credibility" % o.cred, 21, GREEN, wide_ - 52, draws) + 6
-		if draws: _bar(top() + Vector2(26, y))
-		y += 20
-		y = _say(y, Kit.bold, "New rank: %s. %s" % [Standing.RANKS[o.rank][1], Standing.RANKS[o.rank][2]] if o.rank > 0 else "%s. %s." % [Standing.name_of(), Standing.ahead()], 19, RED if o.rank > 0 else Color(INK, 0.75), wide_ - 52, draws)
 		return y + 18
-
-	func _bar(at: Vector2) -> void:
-		var r := Rect2(at, Vector2(wide_ - 52, 12))
-		var k := clampf((t - 0.7) / 0.9, 0.0, 1.0)
-		draw_rect(r, Color(INK, 0.14))
-		draw_rect(Rect2(at, Vector2(r.size.x * Standing.along(roundi(lerpf(o.was, o.was + o.cred, k))), 12)), GREEN)
-		draw_rect(r, Color(INK, 0.5), false, 1.5)
 
 	func _draw() -> void:
 		grow(maxf(600.0, tall + 90.0))
