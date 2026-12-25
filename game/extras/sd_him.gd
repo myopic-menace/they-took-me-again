@@ -482,8 +482,9 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	var white := Color("f4f0e4")
 	match kind:
 		"sd_him_note":
-			m.box(Vector3(0, 0.02, 0), Vector3(0.34, 0.012, 0.26), white)
-			m.box(Vector3(0.1, 0.05, 0.02), Vector3(0.15, 0.012, 0.25), white.darkened(0.06))
+			m.swept(Vector3(0.03, 0.004, 0), 1.1, 1.0)
+			m.box(Vector3(0, 0.02, 0), Vector3(0.34, 0.012, 0.26), white, 0, 0.03)
+			m.box(Vector3(0.1, 0.05, 0.02), Vector3(0.15, 0.012, 0.25), white.darkened(0.06), 0, 0.03)
 			for i in 3: m.box(Vector3(-0.08, 0.029, -0.07 + i * 0.06), Vector3(0.14, 0.004, 0.018), Color("5a5650"))
 		"sd_him_bush":
 			m.size = Vector3(1.3, 1.0, 0.8)

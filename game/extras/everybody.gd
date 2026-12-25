@@ -131,7 +131,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at(Vector3(0, 0.92, 0.01), Vector3(-12, 0, 4)).box(Vector3.ZERO, Vector3(0.44, 0.32, 0.015), Color("ff9ac0")).say(Vector3(0, 0.04, 0.012), Vector3.ZERO, "UNATTENDED", 0.062, Color("5a1a3a"), "bold").say(Vector3(0, -0.07, 0.012), Vector3.ZERO, "we've got them", 0.05, Color("5a1a3a"), "hand").at()
 		"ev_x": # an X, in chalk
 			m.size = Vector3(1.2, 0.02, 1.2)
-			for a: float in [45.0, -45.0]: m.at(Vector3(0, 0.012, 0), Vector3(0, a, 0)).box(Vector3.ZERO, Vector3(1.3, 0.008, 0.14), Color("f4f4f0")).at()
+			m.swept(Vector3(0, 0.004, 0), 1.8, 1.8)
+			for a: float in [45.0, -45.0]: m.at(Vector3(0, 0.012, 0), Vector3(0, a, 0)).box(Vector3.ZERO, Vector3(1.3, 0.008, 0.14), Color("f4f4f0"), 0, 0.03).at()
 		"ev_lump": # somebody small, under a blanket
 			m.size = Vector3(0.9, 0.5, 0.5)
 			m.soft(Vector3(0, 0.14, 0), Vector3(0.8, 0.26, 0.42), 0.12, Color("c8a05a")).soft(Vector3(-0.2, 0.24, 0), Vector3(0.3, 0.26, 0.3), 0.12, Color("d0a862"))
