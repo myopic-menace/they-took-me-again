@@ -161,19 +161,26 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {"@Little Norb": func() -> void:
-			g.face(g.norb, g.place.folk["Little Norb"])
+			var n: Person = g.place.folk["Little Norb"]
+			g.face(g.norb, n)
+			g.cam(n.position + Vector3(0.4, 0, 0.6), 7.0)
 			await g.talk([["Barb", "Knock knock. Is there a birthday boy in there?"], ["Little Norb", "No."], ["Barb", "Oh. That's a shame. I've got a chicken tender for him."], ["Little Norb", "..."], ["Little Norb", "How MANY chicken tender?"],
 				["Barb", "It's your party, sweetheart. Don't you want to come out and see your friends?"], ["Little Norb", "It's not friends. It's Brad."], ["Little Brad", "HE'S BEING WEIRD AGAIN!"]])
 			g.lock()
 			await say("Little Norb", "It's too loud out there. And everybody LOOKS at you.")
 			var i := await g.ask(["\"What's it like under there?\"", "\"What if I sit on THIS side?\"", "\"Is there room for one more?\""])
 			await say("Barb", ["What's it like under there?", "What if I just sit here, on THIS side?", "Is there room for one more?"][i])
+			g.norb.pose = "sit" # the way she'll do it again, a long way from here
+			g.face(g.norb, n)
+			await g.wait(0.6)
 			await say("Little Norb", ["Good. It's a base. You can see everybody's SHOES.", "...Okay. But you have to be quiet. It's a base.", "No. ...Maybe. You'd have to know the password. It's \"password\"."][i])
 			await say("Little Norb", "Well, ACTUALLY, there's something else. It's dark in the back. I need my flashlight.")
 			await say("Barb", "It's in the car, hon. I'll fetch it as soon as I've bowled.")
 			await say("Little Norb", "Promise?")
 			await say("Barb", "I promise.")
 			g.hush()
+			g.norb.pose = "stand"
+			g.cam_back()
 			g.loose()
 			s.done("b_hello")}},
 
