@@ -21,7 +21,7 @@ const MOODS := {
 	"dark": ["THE BULB'S GONE", "BOO.", "It's all right. I'm used to it. I live in a BASEMENT."],
 	"duck": ["THE DUCK'S IN CHARGE", "WHOSE DUCK IS THAT.", "The Sergeant's fetching the suds. I just have to stand near his BEAK."]}
 const CASES := [
-	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Spoon Lane reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. He has asked if there's one on Thursday."], "title": "The Great Shower", "lead": "I wash at the kitchen sink. Like a COWBOY. Mom's shut the kitchen. She's got a chart. I've been told there's something I have to do, and it's in the BATHROOM.",
+	{"id": "shower", "from": 2, "sticker": "slime", "post": ["WATER PRESSURE DROPS ACROSS TOWN", "Two hour event \"not a burst main\"", "Residents of Maple Street reported low pressure, steam, and singing. The water company sent a man. He stood in the street with his hat off. \"I didn't like to interrupt,\" he said. He has asked if there's one on Thursday."], "title": "The Great Shower", "lead": "I wash at the kitchen sink. Like a COWBOY. Mom's shut the kitchen. She's got a chart. I've been told there's something I have to do, and it's in the BATHROOM.",
 		"stops": [
 			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen. She's standing in front of the sink. With her arms out.", "talk": [["Mom", "Norbert, honey. Step away from the sink."], ["Norb", "I'm having my WASH."], ["Mom", "I know, hon. You've been having it since the summer. I've got a colander to do."], ["Norb", "PRESIDENTS washed in a basin."], ["Mom", "We've got a shower, hon. You haven't been near it for forty one days. I've done a chart."], ["Norb", "..."], ["Norb", "That's a very HIGH bar."], ["Mom", "There'll be no more tenders in this house till you've been in that shower."], [null, "thunder"], ["Norb", "...You wouldn't."], ["Mom", "It's bathing or it's bologna."]], "story": "sh_out"}],
 		"at": "pc", "place": "basement", "hint": "Write it up, on the computer, while I'm still warm. The world should know what's in there.", "talk": [["Norb", "I've been inside. I was in there for two HOURS. I've looked right up into the holes."], ["Norb", "So why have I been scared of it since I was TWELVE?"]],
@@ -235,7 +235,7 @@ func _fetch(flag: String, lines: Array, item: String) -> void:
 
 func _steps() -> Array:
 	return [
-	{"id": "sh_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 15.0, "title": ["SPOON LANE, 3 PM. NO SINK.", "The Great Shower"], "goal": OUT[0][1], "sub": OUT[0][2], "goals": OUT, "need": ["sh_ida", "sh_law", "sh_note"], "at": func() -> String: return _after(OUT),
+	{"id": "sh_out", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 15.0, "title": ["MAPLE STREET, 3 PM. NO SINK.", "The Great Shower"], "goal": OUT[0][1], "sub": OUT[0][2], "goals": OUT, "need": ["sh_ida", "sh_law", "sh_note"], "at": func() -> String: return _after(OUT),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)
 			await talk([["Norb", "Bathing or BOLOGNA. My own mother."], ["Norb", "I'm perfectly CLEAN. I do it at the sink, a bit at a time, with a cloth. That's how they do CATHEDRALS."], ["Norb", "There'll be a way out of it. There's three people in this town who owe me a favor. They don't know they do."]]),
@@ -251,13 +251,13 @@ func _steps() -> Array:
 				if G.did("sh_law"):
 					await talk([["Sheriff Buckley", "It's a family matter, son. I'm staying out of it. I've met your mother."]])
 					return
-				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "..."], ["Norb", "What did she SAY?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
+				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "..."], ["Norb", "What did she say?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
 				s.done("sh_law"),
 			"@Ms. Quill": func() -> void:
 				if G.did("sh_note"):
 					await talk([["Ms. Quill", "Shh. It still ends the same way, Mr. Plunkett."]])
 					return
-				await talk([["Norb", "Have you got anything on how showers are BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a DIFFERENT one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
+				await talk([["Norb", "Have you got anything on how showers are BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a different one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
 				s.done("sh_note")},
 		"after": func() -> void:
 			await talk([["Norb", "Nobody. NOBODY'S on my side. Not even the DUCK."], ["Norb", "...I'll just have to get the tenders another way."]])
@@ -277,7 +277,7 @@ func _steps() -> Array:
 				s.done("sh_caught")},
 		"after": func() -> void: await g.ui.fade(1.0, 0.4)},
 
-	{"id": "sh_arm", "aside": true, "no_cases": true, "place": "pudding", "spot": "hall", "turn": 0.0, "hour": 19.0, "title": ["SPOON LANE, 7 PM.", "The Gathering Of Things"], "goal": KIT[0][1], "sub": KIT[0][2], "goals": KIT + [["sh_go", "Get in", "The bathroom's across the hall. It's humming. It KNOWS.", "sh_tub"]], "need": ["sh_k_towel", "sh_k_soap", "sh_k_duck", "sh_go"], "at": func() -> String: return _after(KIT + [["sh_go", "", "", "sh_tub"]]),
+	{"id": "sh_arm", "aside": true, "no_cases": true, "place": "pudding", "spot": "hall", "turn": 0.0, "hour": 19.0, "title": ["MAPLE STREET, 7 PM.", "The Gathering Of Things"], "goal": KIT[0][1], "sub": KIT[0][2], "goals": KIT + [["sh_go", "Get in", "The bathroom's across the hall. It's humming. It KNOWS.", "sh_tub"]], "need": ["sh_k_towel", "sh_k_soap", "sh_k_duck", "sh_go"], "at": func() -> String: return _after(KIT + [["sh_go", "", "", "sh_tub"]]),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
 			await talk([["Norb", "Nobody goes in there without EQUIPMENT."]]),
@@ -315,19 +315,19 @@ func _steps() -> Array:
 			"sh_ducky": func() -> void: await talk([[null, "squeak"], ["Norb", "He says to go for the HANDLES."] if not G.did("sh_f_knobs") else ["Norb", "He says he's proud of me. He says not to let it go to my HAT."]])},
 		"after": func() -> void: await g.ui.fade(1.0, 1.0, Color("dff4ff"))},
 
-	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON SPOON LANE.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
+	{"id": "sh_dry", "aside": true, "no_cases": true, "place": "pudding", "spot": "porch", "turn": 90.0, "hour": 21.6, "title": ["TWO HOURS LATER. THERE'S NO HOT WATER LEFT ON MAPLE STREET.", "Squeaky"], "goal": "See what the noise is", "sub": "There's people in the street. They've brought CHAIRS.", "at": "@Mrs. Hendershot", "need": ["sh_done"],
 		"cast": func() -> void:
 			if G.place != "pudding": return
 			for q: Array in [[MOM, 12.9, 34.9, 220], ["Mrs. Hendershot", 14.0, 38.2, 320], ["Regular Steve", 12.4, 38.8, 0], ["Sheriff Buckley", 15.6, 38.0, 310], ["Ms. Quill", 10.6, 38.6, 30], ["Kiran", 9.2, 38.0, 40]]: g.place.person(q[0], q[1], q[2], q[3], "cheer" if q[0] == "Regular Steve" else "stand"),
 		"run": func() -> void:
 			g.norb.wear(Game.norb_look())
 			g.ui.fade(0.0, 0.9)
-			await talk([[null, "cheer"], ["Norb", "What's everybody DOING here?"], [MOM, "The window was open, hon."], ["Norb", "What window?"], [MOM, "You did eleven songs."]]),
+			await talk([[null, "cheer"], ["Norb", "What's everybody doing here?"], [MOM, "The window was open, hon."], ["Norb", "What window?"], [MOM, "You did eleven songs."]]),
 		"on": {
 			"@Mom": func() -> void: await talk([[MOM, "There he is. You did the high bit, hon. Your dad never got the high bit."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "YOU WENT INTO THE WATER BY CHOICE. AND YOU CAME OUT WITH A SONG. IS THAT WHERE THEY ARE KEPT."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I came about the noise. I stayed for the second verse."]]),
-			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Norbert. I didn't shush it."]]),
+			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "It was very loud, Mr. Plunkett. I didn't shush it."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "Dude. Do you take REQUESTS?"]]),
 			"@Mrs. Hendershot": func() -> void:
 				await talk([["Mrs. Hendershot", "\"October. Norbert. Eleven songs.\" I've had to start a new page."], ["Mrs. Hendershot", "Do the one about the moon again, dear."], ["Norb", "That was PRIVATE. That was for the DUCK."], [MOM, "Your dad used to sing in there. I'd do my crossword."], ["Norb", "..."], ["Norb", "Did you finish it?"], [MOM, "All but one."], ["Norb", "\"Long overdue.\" Six letters. It's SHOWER, mother."], [MOM, "So it is."], [null, "cheer"], [MOM, "There's tenders on the counter. I made double."]])
@@ -354,7 +354,7 @@ func _knobs() -> void:
 	if G.did("sh_f_knobs"):
 		g.bark("It's JUST right. I'm not touching it. Nobody touch it.")
 		return
-	await talk([[BOSS, "HOT IS COLD. COLD IS HOT. THERE IS A DELAY."], ["Norb", "How LONG a delay?"], [BOSS, "LONG ENOUGH."]])
+	await talk([[BOSS, "HOT IS COLD. COLD IS HOT. THERE IS A DELAY."], ["Norb", "How long a delay?"], [BOSS, "LONG ENOUGH."]])
 	await g.play(Knobs.new())
 	await talk([["Norb", "It's... nice. It's actually sort of NICE."], [BOSS, "..."], ["Norb", "It didn't like that."]])
 	s.done("sh_f_knobs")

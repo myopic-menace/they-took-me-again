@@ -26,7 +26,7 @@ const CASES := [
 		"post": ["HUM STOPS, THEN STARTS", "Street \"didn't know it had one\"", "A low hum that nobody on Maple Street had ever noticed stopped on Friday morning. Eleven people called this paper to say it was too quiet. It came back on Sunday, and they called again to say thank you."],
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a SPOON. Zib doesn't have a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole SENTENCES. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went CLINK."], ["Norb", "I know that noise. That's a SPOON. In a BOWL."], ["Norb", "Where he's from, they don't have spoons. I've ASKED. They've got a small shovel."], ["Norb", "...He's got somebody over there."]], "story": "wg_call"}],
-		"at": "cork", "place": "basement", "hint": "Three of us. Six walls. It goes up on The Board, in the basement.", "talk": [["Norb", "He heard a spoon. I heard a spoon. It was the SAME spoon."], ["Norb", "One question. That's all it would have taken. \"Zib, have you got a spoon?\""], ["Norb", "So why didn't I just ASK him?"]],
+		"at": "cork", "place": "basement", "hint": "Three of us. Six walls. It goes up on The Board, in the basement.", "talk": [["Norb", "He heard a spoon. I heard a spoon. It was the SAME spoon."], ["Norb", "One question. That's all it would have taken. \"Zib, have you got a spoon?\""], ["Norb", "So why didn't I just ask him?"]],
 		"q": ["I'm a PROFESSIONAL", "I was scared he'd say YES", "It would've been RUDE"], "right": 1,
 		"wrong": ["I spent four hours in somebody's bed being a LUMP. It wasn't that.", "", "I told HIM there was nothing behind my back. With a bow on it. It wasn't MANNERS."],
 		"after": [["Norb", "If you don't ask, nobody can say it."], ["Norb", "He had it up on HIS board, too. Same string. He'd drawn a tall one with a bowl."], ["Norb", "..."], ["Norb", "I'm putting up three pins. Me. Zib. And there's no picture for the third one."], ["Norb", "I'll put a spoon."]],
@@ -711,7 +711,7 @@ func _together() -> void:
 	await say(SPOON, "Since \"human real\". I dropped my bowl.")
 	await say("Norb", "Where are you?")
 	await say(SPOON, "In the attic.")
-	await say("Norb", "...In the ATTIC?")
+	await say("Norb", "...In the attic?")
 	await say(SPOON, "Everybody here lives in a cellar. It's normal. I just like it up here. My mother says I'll get sun on me.")
 	g.hush()
 	await g.wait(0.9)
@@ -737,7 +737,7 @@ func _together() -> void:
 	await say("Mom", "I know, hon.")
 	await say("Glorna", "How will Zibbert get his radio back?")
 	await say("Mom", "Oh, there's eleven of those packs under the stairs. Microphones, too. His dad could never say no to a box.")
-	await say("Norb", "...Since WHEN?")
+	await say("Norb", "...Since when?")
 	await say("Mom", "You never ASKED, sweetheart.")
 	g.hush()
 	await g.wait(0.9)

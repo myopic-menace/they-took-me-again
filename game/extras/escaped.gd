@@ -23,7 +23,7 @@ const CASES := [
 		"post": ["STREET LAMP \"FELT WATCHED\"", "\"By something with its lights on low,\" says lamp's owner", "No, this paper doesn't know either. The Sheriff has put it down as swamp gas. The lamp's fine."],
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday, so Mother's out.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Nobody's in. Mother's at bowling. It's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
-		"at": "cork", "place": "basement", "hint": "Nine miles, and a WOO. It goes up on The Board, in the basement.", "talk": [["Norb", "Every Thursday. Nine miles. Tuna. A blinker. And a WOO."], ["Norb", "I had ALL of it. I had it in a list. I read it out LOUD."], ["Norb", "So why didn't I SEE it?"]],
+		"at": "cork", "place": "basement", "hint": "Nine miles, and a WOO. It goes up on The Board, in the basement.", "talk": [["Norb", "Every Thursday. Nine miles. Tuna. A blinker. And a WOO."], ["Norb", "I had ALL of it. I had it in a list. I read it out LOUD."], ["Norb", "So why didn't I see it?"]],
 		"q": ["They'd covered their TRACKS", "I never thought she'd have somewhere to GO", "It was DARK"], "right": 1,
 		"wrong": ["There was a groove in the FLOOR. They've been wearing a groove in it since 1989.", "", "It had its lights on. It put its blinker on. For a whole BLOCK."],
 		"after": [["Norb", "I said, it can't be Mother. She doesn't go WOO."], ["Norb", "Thirty four years, I've lived under that woman. She says, \"I'm off, hon.\" And I say, \"Okay.\""], ["Norb", "I'm supposed to be the one who asks QUESTIONS."], ["Norb", "...I asked her this morning. I said, \"What are you doing today?\" She had to sit DOWN."]],
@@ -346,7 +346,7 @@ func _v2() -> void:
 	if G.did("he_v2"):
 		_again(["It's getting drawn, for the police. It's been given a lovely SMILE.", "Two heads. On top. I've written that down TWICE."])
 		return
-	await _saw("he_v2", [["Vleem 2", "It's got two HEADS! They're on the TOP! They were laughing!"], ["Norb", "Laughing at WHAT?"], ["Vleem 2", "At a CONE! It knocked over a cone! And then it stopped, and it put the cone back UP!"]])
+	await _saw("he_v2", [["Vleem 2", "It's got two HEADS! They're on the TOP! They were laughing!"], ["Norb", "Laughing at what?"], ["Vleem 2", "At a CONE! It knocked over a cone! And then it stopped, and it put the cone back UP!"]])
 
 
 func _v3() -> void:
@@ -429,7 +429,7 @@ func _look_run() -> void:
 	await say("Norb", "Every Thursday. You said it was BOWLING.")
 	await say("Zib", "You said it was COFFEE.")
 	await say("Mom", "It is, hon. We've got a thermos.")
-	await say("Norb", "Since WHEN?")
+	await say("Norb", "Since when?")
 	await say("Glorna", "We only went to look at it. In 1989. She missed it. And the big doors were open, and that nice guard had gone for his sandwich.")
 	await say("Mom", "It's four and a half miles, out to here. And then it's four and a half back. We've never once been late.")
 	await say("Glorna", "I got the wrong goo tonight. I didn't read the can. It's DECAF.")

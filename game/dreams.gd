@@ -4,7 +4,7 @@ class_name Dreams
 
 const LIST := [
 	{"id": "agree", "title": "The One Where Everybody Agrees", "goal": "Find somebody who'll argue", "sub": "They've all gone quiet. They're NODDING.",
-		"start": [["Norb", "It's Main Street. Somebody's put the rest of it away."]],
+		"start": [["Norb", "It's Maple Street. Somebody's put the rest of it away."]],
 		"stops": [
 			{"at": "@Sheriff Buckley", "talk": [["Sheriff Buckley", "Norbert. I've looked into it. It wasn't swamp gas."], ["Norb", "...What?"], ["Sheriff Buckley", "It was never swamp gas. Here. Have my badge."], ["Norb", "I don't WANT the badge. I want you to say GAS."]]},
 			{"at": "@Mrs. Hendershot", "talk": [["Mrs. Hendershot", "I've burned the log, dear. You were right the whole time."], ["Norb", "You BURNED it? What am I going to do without the LOG?"]]},

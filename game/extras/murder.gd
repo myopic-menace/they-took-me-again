@@ -42,6 +42,17 @@ const DENT := {"long": "Something long", "round": "Something round", "square": "
 ## Why anybody would: the words in the casebook, and how somebody else puts it.
 const WHYS := [["a debt", "lost a HORSE to him, at cards. The horse was very upset."], ["the will", "was in the will. And then, on Tuesday, WASN'T."], ["a letter", "wrote him a letter once. He read it out. At BREAKFAST."], ["a recipe", "gave him a recipe for pie. He told everybody it was HIS."], ["a hat", "had a new hat, and he laughed at it. In FRONT of people."], ["a secret", "has got a secret, and he knew it. He'd started to HUM about it."]]
 const MANNER := {"The Colonel": "Now look here.", "Lady Cordelia": "How very tiresome.", "Dr. Bole": "Scientifically speaking...", "Miss Thorn": "Am I a suspect? How FUN.", "Baxter": "If I may, sir.", "The Cook": "I've got pies in."}
+## What he asks them. It's the same two things, and he knows it.
+const ASKS := [["Where were you at nine o'clock?", "And who'd want to hurt HIM?"], ["Nine o'clock. Where were you? Don't look at the others.", "Who didn't LIKE him?"],
+	["I'm asking everybody this. So it isn't rude. Nine o'clock.", "And who'd he upset?"], ["You know what's coming. Nine o'clock.", "Everybody had a reason. Who had a GOOD one?"],
+	["Nine o'clock. In your own words. I'll be checking them against OTHER words.", "And whose reason would you like to tell me about?"], ["I've saved you for last. Nine o'clock.", "If you had to point. Don't POINT. Just say."]]
+## Where they say they were: with somebody, and on their own.
+const CLAIMS := {"The Colonel": ["The {r}. With {w}. The whole evening.", "The {r}. Alone. Nobody came in. A man's allowed."],
+	"Lady Cordelia": ["In the {r}, with {w}. I was being POLITE.", "In the {r}, on my own. It was the best part of the day."],
+	"Dr. Bole": ["The {r}, with {w}. That's called a control.", "The {r}. By myself. I've noted it as a weakness."],
+	"Miss Thorn": ["In the {r}, with {w}! Isn't that GOOD?", "In the {r}, all by myself. Oh, that sounds TERRIBLE."],
+	"Baxter": ["In the {r}, sir, with {w}. All evening.", "In the {r}, sir. By myself. I dusted it. Twice."],
+	"The Cook": ["The {r}. With {w}. All evening. Ask.", "The {r}. By myself. Nobody ever comes in."]}
 const CAUGHT := {"The Colonel": "Dash it. I'd have got away with it, if it weren't for the FLOUR.", "Lady Cordelia": "Yes. And I'd do it again. In better shoes.", "Dr. Bole": "I had a hypothesis. I hypothesized him with it.", "Miss Thorn": "Oh, WELL done! Yes! I hit him ever so hard!", "Baxter": "Guilty, sir. Will there be anything else?", "The Cook": "He had it coming. He put ketchup on it. On ALL of it."}
 
 static var night := {} # tonight's: who did it, what everybody's like, what they say, and what he's found out
@@ -137,14 +148,15 @@ func suspect(who: String) -> void:
 		await talk([[who, MANNER[who]], ["Norb", "No more questions. I've got to point at somebody."]])
 		return
 	night.talked.append(who)
+	var ask_: Array = ASKS[(night.talked.size() - 1) % ASKS.size()]
 	var is_: Array = night.is[who]
 	var them: String = night.tells[who]
-	await talk([[who, MANNER[who]], ["Norb", "Where were you at nine o'clock?"], [who, claim(who)], ["Norb", "And who'd want to hurt HIM?"], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell like %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
+	await talk([[who, MANNER[who]], ["Norb", ask_[0]], [who, claim(who)], ["Norb", ask_[1]], [who, "%s %s" % [them, WHYS[night.why[them]][1]]], ["Norb", "%s. %s handed. And you smell like %s." % [is_[0].capitalize(), is_[1].capitalize(), is_[2]]]])
 	await spend("In the casebook: %s" % who)
 
 
 static func claim(who: String) -> String:
-	return "I was in the %s, with %s. All evening." % [night.where[who], night.with[who].replace("The ", "the ")] if night.with.has(who) else "I was in the %s. By myself. Nobody came in." % night.where[who]
+	return CLAIMS[who][0 if night.with.has(who) else 1].format({"r": night.where[who], "w": night.with.get(who, "").replace("The ", "the ")})
 
 
 func machine(who: String) -> void:

@@ -1901,5 +1901,5 @@ func photo() -> void:
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
-		bark("Got it. In focus and everything.")
+		bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
 		story.photographed(hit)

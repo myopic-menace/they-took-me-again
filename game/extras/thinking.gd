@@ -20,7 +20,7 @@ const ANY := [
 	"I'm a people person. I just like them one at a time. With a table in BETWEEN.",
 	"I should call somebody. ...I'll think about who. That'll be most of the day.",
 	"\"Have a nice day.\" That's an ORDER. Listen to it. That's got no \"please\" in it.",
-	"I once stared at a word so long it stopped being a word. It was \"spoon\". I live on that LANE.",
+	"I once stared at a word so long it stopped being a word. It was \"spoon\". They've got a whole LANE of it.",
 	"They say you use ten percent of your brain. I'd like to see the RECEIPT for the rest.",
 	"It's always \"the authorities\". Nobody's ever \"an authority\". They travel in GROUPS.",
 	"I'm not slouching. I'm giving the satellites less to work with.",

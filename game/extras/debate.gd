@@ -394,10 +394,10 @@ const PYM := {"patience": 20, "of": [3, 1, 2, 3], "way": "diary", "note": "He's 
 	"before": [
 		[["Leonard Pym", "Well, technically, it's MY turn."], ["Norb", "...What did you say?"], ["Leonard Pym", "\"Technically.\""], ["Norb", "Wanda. WANDA. There's another one."], ["Wanda", "I see him, sugar."]],
 		[["Leonard Pym", "I've been home. I've typed it up. You made two errors on Tuesday."], ["Norb", "I made ONE. The other one was a TRAP."], ["Leonard Pym", "It's a bowler, by the way. You were looking."]],
-		[["Leonard Pym", "I ought to have said. You're arguing with the county champion."], ["Norb", "There's a CHAMPION?"], ["Leonard Pym", "There's a cup."], ["Norb", "There's a CUP?!"]],
+		[["Leonard Pym", "I ought to have said. You're arguing with the county champion."], ["Norb", "There's a champion?"], ["Leonard Pym", "There's a cup."], ["Norb", "There's a CUP?!"]],
 		[["Leonard Pym", "I told my aunt there was somebody. She said \"a girl?\" I said no. Better. He's got SOURCES."], ["Norb", "What's in the bag, Leonard?"], ["Leonard Pym", "It wants a polish. I didn't like to, till I knew who for."]]],
 	"after": [
-		[["Norb", "Who WAS that?"], ["Wanda", "Leonard Pym. Lives with his aunt, over the bridge. He sent back a glass of water once."], ["Norb", "...What was WRONG with it?"], ["Wanda", "He told me, sugar. At length."]],
+		[["Norb", "Who WAS that?"], ["Wanda", "Leonard Pym. Lives with his aunt, over the bridge. He sent back a glass of water once."], ["Norb", "...What was wrong with it?"], ["Wanda", "He told me, sugar. At length."]],
 		[["Norb", "He's INSUFFERABLE."], ["Wanda", "Mm hm."], ["Norb", "He's got a CARD INDEX, Wanda. In his COAT. It's got TABS."], ["Wanda", "You want me to tell him you're here Thursdays?"], ["Norb", "...I'm here Thursdays."]],
 		[["Norb", "Leonard. I'd have come."], ["Leonard Pym", "You'd have been a child."], ["Norb", "I'd have had NOTES."], ["Leonard Pym", "...I believe you would."]],
 		[["Leonard Pym", "It's yours. Keep it dry. The little man on top comes off, so don't let anybody hold him."], ["Norb", "I'm not KEEPING it."], ["Leonard Pym", "It's a cup. You won it. That's what they're for."], ["Norb", "It's a CUP, Leonard. You've got to come and try and get it BACK. Every WEEK. That's what they're FOR."],

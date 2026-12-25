@@ -313,7 +313,7 @@ func _mate(who: String) -> void:
 			spend(12.0)
 			var p: Dictionary = live.ps[left.pick_random()]
 			var right := randf() < 0.65
-			await talk([["Trent", "%s is %d. Obviously." % [COLORS[p.col][0].capitalize(), p.digit if right else posmod(p.digit + randi_range(1, 7), 9) + 1]], ["Norb", "How do you KNOW?"], ["Trent", ["One simply does.", "I've read ahead.", "I've got a FEELING for numbers. It's right most of the time."][t]]])
+			await talk([["Trent", "%s is %d. Obviously." % [COLORS[p.col][0].capitalize(), p.digit if right else posmod(p.digit + randi_range(1, 7), 9) + 1]], ["Norb", "How do you know?"], ["Trent", ["One simply does.", "I've read ahead.", "I've got a FEELING for numbers. It's right most of the time."][t]]])
 		"Regular Steve":
 			var shut: Array = range(6).filter(func(i: int) -> bool: return not live.seen[i] and live.hide[i] != -1)
 			if shut.is_empty():
@@ -321,7 +321,7 @@ func _mate(who: String) -> void:
 				return
 			spend(10.0)
 			var i: int = shut.pick_random()
-			await talk([["Regular Steve", "THERE IS PAPER INSIDE %s." % theme().things[i][0].to_upper()], ["Norb", "Did you OPEN it?"], ["Regular Steve", "...YES. THAT IS HOW I KNOW."]])
+			await talk([["Regular Steve", "THERE IS PAPER INSIDE %s." % theme().things[i][0].to_upper()], ["Norb", "Did you open it?"], ["Regular Steve", "...YES. THAT IS HOW I KNOW."]])
 
 
 ## Out, or out of time. Either way somebody opens the door.
@@ -411,7 +411,7 @@ func _steps() -> Array:
 			await talk([["Trent", "Norm."], ["Norb", "Trent."], ["Regular Steve", "I HAVE BEEN IN MANY ROOMS. I EXPECT TO DO WELL."]]),
 		"on": {
 			"@Tasha": func() -> void:
-				await talk([["Tasha", "Welcome to Locked In. I'm Tasha. I'm your, like, game master."], ["Norb", "Who do you WORK for?"], ["Tasha", "My aunt."], ["Norb", "And what happens to the people who DON'T get out?"], ["Tasha", "They get out. I let them out. I've got a shift at the yogurt place."], ["Trent", "I should say, I've done eleven of these."], ["Norb", "How many did you ESCAPE?"], ["Trent", "I said I've done eleven."], ["Tasha", "So there's four puzzles. Each one's a color, and it gives you a number. The clues are, like, in the furniture. Then you type it in by the door. You've got till the clock stops."], ["Tasha", "Okay so there's a professor, and he's dead or whatever. Bye."]])
+				await talk([["Tasha", "Welcome to Locked In. I'm Tasha. I'm your, like, game master."], ["Norb", "Who do you work for?"], ["Tasha", "My aunt."], ["Norb", "And what happens to the people who DON'T get out?"], ["Tasha", "They get out. I let them out. I've got a shift at the yogurt place."], ["Trent", "I should say, I've done eleven of these."], ["Norb", "How many did you escape?"], ["Trent", "I said I've done eleven."], ["Tasha", "So there's four puzzles. Each one's a color, and it gives you a number. The clues are, like, in the furniture. Then you type it in by the door. You've got till the clock stops."], ["Tasha", "Okay so there's a professor, and he's dead or whatever. Bye."]])
 				s.done("lk_told"),
 			"@Trent": func() -> void: await talk([["Trent", "I'll lead. I've brought a magnifying glass."], ["Norb", "I've brought TWO."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "IS IT CHEATING TO GO THROUGH THE WALL."], ["Norb", "...HYPOTHETICALLY?"], ["Regular Steve", "YES. THE HYPOTHETICAL WALL."]])},
@@ -432,11 +432,11 @@ func _steps() -> Array:
 			if G.place == ROOM: people(g.place),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
-			await talk([["Tasha", "Hey. Sorry. Somebody left their yogurt."], ["Norb", "How did you get IN?"], ["Tasha", "The door?"]]),
+			await talk([["Tasha", "Hey. Sorry. Somebody left their yogurt."], ["Norb", "How did you get in?"], ["Tasha", "The door?"]]),
 		"on": {
 			"@Tasha": func() -> void:
 				await talk([["Norb", "It was LOCKED. We heard it CLICK."], ["Tasha", "That's a speaker. It plays a click."], ["Trent", "I pushed it. I pushed it twice."], ["Tasha", "Yeah. It's a pull."], ["Norb", "..."], ["Trent", "..."], ["Regular Steve", "I KNEW THIS."], ["Norb", "You KNEW?"], ["Regular Steve", "YOU WERE HAVING SUCH A NICE TIME."],
-					["Tasha", "It's never locked. You're not allowed. It's, like, the law. It's on the wall and everything."], ["Norb", "So anybody could just LEAVE?"], ["Tasha", "Any time. Nobody ever tries it. They're always looking behind the painting."],
+					["Tasha", "It's never locked. You're not allowed. It's, like, the law. It's on the wall and everything."], ["Norb", "So anybody could just leave?"], ["Tasha", "Any time. Nobody ever tries it. They're always looking behind the painting."],
 					["Trent", "I haven't been out on a Saturday since March."], ["Norb", "What about the hat club?"], ["Trent", "It's an online hat club. It's mostly me. ...I told my mother my door sticks."], ["Norb", "..."], ["Norb", "Mine sticks TOO."], ["Tasha", "Did you try pulling it?"], [null, "good"], ["Norb", "Same time next week?"], ["Trent", "I'll bring the magnifying glass."], ["Norb", "I'll bring TWO."]])
 				s.done("lk_done"),
 			"@Trent": func() -> void: await talk([["Trent", "It says PULL. It's embossed."]]),

@@ -107,7 +107,7 @@ func steps() -> Array:
 		"on": {
 			"@Mrs. Hendershot": func() -> void:
 				var h: Person = g.place.folk["Mrs. Hendershot"]
-				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Your porch light's on. It's two in the AFTERNOON."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times SEVEN?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What ABOUT the sewers?"], [func() -> void:
+				await talk([["Norb", "Mrs. Hendershot. You've got your arms out."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "Your porch light's on. It's two in the AFTERNOON."], ["Mrs. Hendershot", "Nice weather we're having."], ["Norb", "What's nine times seven?"], ["Mrs. Hendershot", "Have you heard about the sewers?"], ["Norb", "...What about the sewers?"], [func() -> void:
 					h.turn(h.rotation.y + PI)
 					await g.wait(0.7)], ["Mrs. Hendershot", "Nice weather we're having."]])
 				await _odd("sm_loop"),
@@ -121,7 +121,7 @@ func steps() -> Array:
 				await talk([["Norb", "There's a cow on the roof."], ["Norb", "That's normal. That's happened. She's SIDEWAYS, though."], [null, "moo"], ["Norb", "She's not even looking where she's FALLING."]])
 				await _odd("sm_cow"),
 			"@Wanda": func() -> void: await talk([["Wanda", "WANDA GREETING 3."], ["Norb", "...What did you say?"], ["Wanda", "WANDA GREETING 3. CHECK WITH KIRAN."]]),
-			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I'm the law in these parts. I'm the law in these parts. I'm the law in these parts."], ["Norb", "How MANY parts?"], ["Sheriff Buckley", "Swamp gas."], ["Norb", "Okay. That one's just HIM."]]),
+			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I'm the law in these parts. I'm the law in these parts. I'm the law in these parts."], ["Norb", "How many parts?"], ["Sheriff Buckley", "Swamp gas."], ["Norb", "Okay. That one's just HIM."]]),
 			"@Jogging Man": func() -> void: await talk([["Norb", "He's jogging into a lamppost. He's not getting anywhere. He looks HAPPY."]])}},
 
 	{"id": "sm_corner", "aside": true, "no_cases": true, "place": "sim", "back": "street", "goal": "Get out through the corner", "sub": "Where the fence meets the wall, by the mailbox. They never finish the corners.", "at": "sm_gap", "need": ["sm_through"],
@@ -199,7 +199,7 @@ func steps() -> Array:
 			g.loose(),
 		"on": {"@Kiran": func() -> void:
 			await talk([["Norb", "I took it OFF, Kiran. After four seconds. I took it off, and I walked out."], ["Kiran", "You took off your GLASSES, man."], ["Norb", "..."], ["Kiran", "You've been standing there for nine hours. I've had to dust around you. Mrs. Hendershot came in for batteries. She said you were walking into my shelf."], ["Norb", "That was HER? ...That was the third line."], ["Kiran", "And a lady tried to buy you."],
-				["Norb", "How MUCH?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
+				["Norb", "How much?"], ["Kiran", "Eleven dollars."], ["Norb", "...So it's all real. The town. The cows. The whole..."], ["Kiran", "I mean, I THINK so. How'd you like the game?"], ["Norb", "It's about a man who won't stop explaining things, and he gets on everybody's nerves."], ["Kiran", "Yeah."],
 				["Norb", "It's not very REALISTIC."], ["Kiran", "..."], ["Kiran", "No. I'll fix that."], ["Norb", "You put a note on Mrs. Hendershot. About her porch light."], ["Kiran", "I just wrote down what it does, man. I drive home past it. It's on, and then you go in, and it's off."], ["Norb", "When WHO goes in?"], ["Kiran", "...It's eleven o'clock, Norb. Go look."], ["Norb", "Kiran. There's a guy in there. Behind everything. He's called Blorb. He's got no neck."], ["Kiran", "The first one? I thought I DELETED him."], ["Norb", "Put him in. Give him a hat. A GOOD one."], ["Kiran", "...Okay, man. Sure."]])
 			s.done("sm_told")}},
 
@@ -351,7 +351,7 @@ func _slide(i: int) -> void:
 			g.stage.shake = 0.5
 			Sound.play("ding")
 			await talk([["Norb", "There. A hundred. Blorb! The moon's a LID."], ["Blorb", "It is."], ["Norb", "...Pigeons run on batteries."], ["Blorb", "Two each."], ["Norb", "They put something in the TENDERS."], ["Blorb", "They do. It's love."],
-				["Norb", "..."], ["Norb", "Aren't you going to ARGUE?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
+				["Norb", "..."], ["Norb", "Aren't you going to argue?"], ["Blorb", "You're right. I should."], ["Norb", "I hadn't finished! I've got a PAMPHLET! There's a DIAGRAM!"], ["Blorb", "I don't need it. You're right."]])
 			await say("Norb", "...Put it back. Put it back to two. I've got nothing to DO in here.")
 			Sound.play("clunk")
 			_knob(1, false)
@@ -370,7 +370,7 @@ func _slide(i: int) -> void:
 			for q in many: q.pose = "lecture"
 			await say("Norbs", "Well, ACTUALLY...")
 			await g.wait(0.5)
-			await say("Norb", "...Is this what it's LIKE?")
+			await say("Norb", "...Is this what it's like?")
 			Sound.play("whoosh")
 			for q in many: q.queue_free()
 			many.clear()

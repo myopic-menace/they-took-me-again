@@ -29,7 +29,7 @@ const CASES := [
 		"post": ["NOTHING HAPPENED FRIDAY", "Everybody agrees", "Nobody can remember a thing about Friday. The Sheriff says that's how you know it was quiet. A man on Maple Street, asked if he saw anything, said \"No,\" and then said it again."],
 		"stops": [
 			{"at": "momcar", "place": "pudding", "hint": "Mom's car, in the driveway. The trunk's open. There's 214 miles on it, and somebody's planning a 215th.", "got": "A map, a thermos, and two tickets for a boat.", "talk": [["Norb", "There's a map in here. There's a thermos. There's a sandwich with \"WALT\" on it."], ["Norb", "And two tickets. \"The Lady Of The Fog. Bring a coat.\" ...It's a BOAT."], ["Norb", "They're not bringing a chair in. They're not going to the dump. They're going OUT."]]},
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, with her good coat on. INDOORS.", "got": "\"You're in charge.\" That's what she said. I LAUGHED.", "talk": [["Norb", "Mother. There's a suitcase in the hall."], ["Mom", "I know, hon. It's mine."], ["Norb", "Is it for the CASSEROLES?"], ["Mom", "It's Niagara Falls. Your father got it for my birthday. It's only the one night."], ["Mom", "We were going to go the week after the wedding. He's had it on his list."], ["Norb", "That's thirty five YEARS, Mother."], ["Mom", "He was in a line, hon."]], "story": "ev_list"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, with her good coat on. INDOORS.", "got": "\"You're in charge.\" That's what she said. I LAUGHED.", "talk": [["Norb", "Mother. There's a suitcase in the hall."], ["Mom", "I know, hon. It's mine."], ["Norb", "Is it for the casseroles?"], ["Mom", "It's Niagara Falls. Your father got it for my birthday. It's only the one night."], ["Mom", "We were going to go the week after the wedding. He's had it on his list."], ["Norb", "That's thirty five YEARS, Mother."], ["Mom", "He was in a line, hon."]], "story": "ev_list"}],
 		"at": "@Mom", "place": "pudding", "hint": "One page left in the file. It says \"WHY NOT ME?\" Mom's in the kitchen. It's peas.", "talk": [["Mom", "Pencil out at the table, hon?"], ["Norb", "It's the last question. I've got everything but the last question."], ["Norb", "They took the whole TOWN. They took BRAD. Why didn't they want me?"], ["Mom", "Well. What did you put?"]],
 		"q": ["They just forgot", "I'm the responsible ADULT", "I know too MUCH"], "right": 1,
 		"wrong": ["Nobody forgot you, sweetheart. Have another look at it.", "", "You know a great deal, hon. It isn't that."],
@@ -194,11 +194,11 @@ func _house() -> void:
 func _list_run() -> void:
 	await _open()
 	if G.did("ev_bye"): return
-	await talk([["Dad", "There's a line for the boat, champ. They say it goes all the way around the gift shop."], ["Norb", "And you WANT to be in it?"], ["Dad", "I've had my eye on it for years."]])
+	await talk([["Dad", "There's a line for the boat, champ. They say it goes all the way around the gift shop."], ["Norb", "And you want to be in it?"], ["Dad", "I've had my eye on it for years."]])
 
 
 func _bye() -> void:
-	await talk([["Mom", "There's meatloaf in the blue one. There's meatloaf in the other blue one. The list's on the fridge."], ["Norb", "What if something happens?"], ["Mom", "It's Pudding Falls, hon."], ["Norb", "That's what I'm SAYING."], ["Mom", "You're in charge."], ["Norb", "Of WHAT?"], ["Mom", "Well. Everybody."], ["Norb", "Ha. HA. Good one, Mother."], ["Mom", "..."]])
+	await talk([["Mom", "There's meatloaf in the blue one. There's meatloaf in the other blue one. The list's on the fridge."], ["Norb", "What if something happens?"], ["Mom", "It's Pudding Falls, hon."], ["Norb", "That's what I'm SAYING."], ["Mom", "You're in charge."], ["Norb", "Of what?"], ["Mom", "Well. Everybody."], ["Norb", "Ha. HA. Good one, Mother."], ["Mom", "..."]])
 	var i := await pick("ev_bye", ["\"What do I do if it RAINS?\"", "\"Define 'everybody'.\"", "\"Have a nice time.\""])
 	await talk([[["Mom", "You let it, hon."]], [["Mom", "You'll know them when you see them."]], [["Mom", "..."], ["Mom", "Walt, did you hear that? Get in the car before he takes it back."]]][i])
 	await talk([["Mom", "And if the phone rings, you don't tell them there's nobody home."], ["Norb", "I KNOW, Mother. I'm thirty four."], ["Mom", "I know you are. Look at you. With your own key."], ["Dad", "Two hundred and fourteen miles, on that car. She'll want to stretch her legs."]])
@@ -522,7 +522,7 @@ func _settle(who: String) -> void:
 
 func _others(who: String) -> void:
 	await talk({"Kiran": [["Kiran", "I've had my phone up this whole time, man. There's one bar. It's not OURS."], ["Norb", "Whose is it?"], ["Kiran", "It says \"Mom's saucer\". It wants a password."]],
-		"Ms. Quill": [["Ms. Quill", "Their magazines are nine years overdue, Mr. Plunkett. I've started a file."], ["Norb", "Against WHO?"], ["Ms. Quill", "Against everyone. It's a waiting room."]],
+		"Ms. Quill": [["Ms. Quill", "Their magazines are nine years overdue, Mr. Plunkett. I've started a file."], ["Norb", "Against who?"], ["Ms. Quill", "Against everyone. It's a waiting room."]],
 		"Gus": [["Gus", "Fourth time I been up. It's busier than it was."], ["Norb", "How many stars?"], ["Gus", "They've changed the mint. Four and a half."]],
 		"Zib": [["Zib", "I only hit the ONE satellite."], ["Norb", "It was two."], ["Zib", "The second one was already like that."]],
 		"Regular Steve": [["Regular Steve", "I AM NOT ENJOYING THIS, AS A HUMAN. ALTHOUGH THE CHAIRS ARE FINALLY THE RIGHT SHAPE."]],
@@ -603,7 +603,7 @@ func _saturn() -> void:
 	var i := await pick("ev_saturn", ["\"...No.\"", "\"...Who HAS got the cows?\"", "\"...Supper's at SIX.\""])
 	await talk([[["Everybody", "AWWWW."]], [["Gus", "Nobody. That's what I'm sayin'."], ["Norb", "...Then no. We're going home."], ["Everybody", "AWWWW."]], [["Everybody", "AWWWW."]]][i])
 	await talk([["Norb", "There's forty pies down there. There's a library. There's four hundred dollars of gas in a BUCKET. You've all got things to be."], ["Brad", "Aw, man. WHY, though?"], ["Norb", "Because I SAID so."], ["Everybody", "..."], ["Norb", "..."], ["Norb", "That was MOTHER. That came out of ME."], ["Vleem", "That's him, all right."],
-		["Zib", "Norb? I'll take you. When I've got my P."], ["Norb", "What's the P?"], ["Zib", "It's what comes after the L."], ["Norb", "...I'll keep the bag packed."], ["Vleem", "They'll go down asleep, sir. It's easier on the knees. You'll just need to put them back."], ["Norb", "Back WHERE?"], ["Vleem", "Where they go, sir. You'd know."]])
+		["Zib", "Norb? I'll take you. When I've got my P."], ["Norb", "What's the P?"], ["Zib", "It's what comes after the L."], ["Norb", "...I'll keep the bag packed."], ["Vleem", "They'll go down asleep, sir. It's easier on the knees. You'll just need to put them back."], ["Norb", "Back where?"], ["Vleem", "Where they go, sir. You'd know."]])
 	s.done("ev_signed")
 
 
@@ -649,7 +649,7 @@ func _home() -> void:
 	var i := await pick("ev_happen", ["\"No.\"", "\"It was quiet.\"", "\"I ate something. And something else.\""])
 	await talk([[["Mom", "Isn't that nice."]], [["Mom", "Was it? That's hard work, quiet."]], [["Mom", "Good boy. That's the main two."]]][i])
 	await talk([["Mom", "And did you get to number eleven?"], ["Norb", "There was GRAVY on it."], ["Mom", "Oh, there wasn't. Oh, I am sorry."], ["Norb", "I got there."], ["Mom", "..."], ["Mom", "And were they good for you?"], ["Norb", "One of them needed a rabbit."], ["Mom", "He does, hon."],
-		["Norb", "You KNOW about the rabbit?"], ["Mom", "I sewed the ear on. Twice."], ["Norb", "..."], ["Norb", "You do that. Every time. You go to bowling, and you do ALL of them. In your HEAD."], ["Mom", "Somebody's got to, sweetie. It's only for a bit. And then it's somebody else's turn."], ["Norb", "WHOSE turn?"], ["Mom", "..."], ["Mom", "Set the table, hon."]])
+		["Norb", "You know about the rabbit?"], ["Mom", "I sewed the ear on. Twice."], ["Norb", "..."], ["Norb", "You do that. Every time. You go to bowling, and you do ALL of them. In your HEAD."], ["Mom", "Somebody's got to, sweetie. It's only for a bit. And then it's somebody else's turn."], ["Norb", "WHOSE turn?"], ["Mom", "..."], ["Mom", "Set the table, hon."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.6)
 	var mom: Person = g.place.folk["Mom"]

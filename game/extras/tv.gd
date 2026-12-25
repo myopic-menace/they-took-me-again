@@ -357,7 +357,7 @@ func _steps() -> Array:
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
 			await say(PAM, "Local expert, take one. Norbert, when he talks, you just nod.")
-			await say("Norb", "What if he gets something WRONG?")
+			await say("Norb", "What if he gets something wrong?")
 			await say(PAM, "He'll get all of it wrong. You just nod.")
 			await say("Norb", "...ALL of it?")
 			await say(MIKE, "Rolling.")

@@ -270,7 +270,7 @@ func steps() -> Array:
 			await g.talk([["Norb", "That's the best Tuesday yet. And nobody'll ever know. That's the only sad PART."]])
 			await g.ui.fade(1.0, 0.8)}),
 
-	_step({"id": "lo_four", "title": ["TUESDAY", "Somebody Has To Believe Me."], "goal": "Prove it to Kiran", "sub": "He's by the bus stop on Maple Street. He's seen all the same films.", "at": "@Kiran", "need": ["lo_proved"],
+	_step({"id": "lo_four", "title": ["TUESDAY", "Somebody Has To Believe Me."], "goal": "Prove it to Kiran", "sub": "He's by the stop sign on Maple Street. He's seen all the same films.", "at": "@Kiran", "need": ["lo_proved"],
 		"run": func() -> void: await _morning([["Norb", "...Yeah."], ["Mom", "Are you all right, hon?"], ["Norb", "I had thirty six tenders yesterday, Mother. And I'll never be able to TELL anybody."]]),
 		"on": {
 			"lo_cart": func() -> void: g.bark("I can't. Not today. I never thought I'd SAY that."),
