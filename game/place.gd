@@ -239,6 +239,9 @@ func unblock(n: Node) -> void:
 	if grid.region.size.x > 0: _mark_paths(over.grow(1))
 
 
+var filling := false # while the people and their things are being put in, which ends with one look at where he can walk
+
+
 func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:
 	var p := Person.make(name_ if name_ != "" else who, Otherwise.look(who, Cast.look(who)))
 	p.position = Vector3(x, 0, z)
@@ -597,6 +600,7 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 
 ## Where people can walk: everywhere, or, when only one thing has changed, in the tiles round it. A big town takes a while.
 func _mark_paths(near := Rect2i()) -> void:
+	if filling: return # once, when everything is in
 	var over := grid.region
 	var tiles: Array = blocks.keys()
 	if near.has_area():

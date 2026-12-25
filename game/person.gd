@@ -60,20 +60,34 @@ func show_through() -> void:
 		if m.material_override == Kit.solid: m.material_overlay = Kit.ghost
 
 
+## Everybody in town is made again each time he comes back to it, so the shapes are kept, by how they look.
+static var _shapes := {} # str(look) -> their parts, in the order they're made
+var _mine: Array
+var _nth := 0
+
+
 func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
 	parent.add_child(n)
-	var m := Kit.Mesher.new()
-	f.call(m)
-	if not m.v.is_empty():
-		var mesh := Kit.show(m.done())
+	if _nth == 0:
+		var key := str(look)
+		if not _shapes.has(key): _shapes[key] = []
+		_mine = _shapes[key]
+	if _nth == _mine.size():
+		var m := Kit.Mesher.new()
+		f.call(m)
+		_mine.append(null if m.v.is_empty() else m.done())
+	_nth += 1
+	if _mine[_nth - 1] != null:
+		var mesh := Kit.show(_mine[_nth - 1])
 		mesh.set_instance_shader_parameter("dry", 0.94)
 		n.add_child(mesh)
 	return n
 
 
 func _build() -> void:
+	_nth = 0
 	if alien:
 		_build_vleem()
 	elif look.has("goose"):

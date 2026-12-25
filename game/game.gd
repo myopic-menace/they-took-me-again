@@ -574,7 +574,9 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	G.place = which
 	G.flags["been_" + which] = true
 	place.mark_new()
+	place.filling = true
 	story.people(which)
+	place.filling = false
 	place._mark_paths()
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
