@@ -2930,7 +2930,13 @@ func _five() -> Array:
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
 			await say("The Auditor", "The town will be collected at dawn. The rest, when we find a bigger bag. Bring the mothers.")
-			await say("Norb", "You can't do that! There must be a FORM!")
+			match await g.ask(["\"There must be a FORM!\"", "\"You can't put a TOWN in a BAG!\"", "\"Take ME instead! ...Is there lunch?\""]):
+				1:
+					await say("The Auditor", "It is a very good bag.")
+					await say("Norb", "...There must be a FORM.")
+				2:
+					await say("The Auditor", "You are already in it. Lunch is at noon.")
+					await say("Norb", "...There must be a FORM.")
 			await say("The Auditor", "...There is a form. 88-B. \"Proof That A Place Is Worth Keeping.\" Signed by five residents who can STAND the applicant.")
 			await say("Norb", "88-B. The DUSTY one. The rack was FULL.")
 			await say("The Auditor", "We had four million printed. We've got four million left.")
