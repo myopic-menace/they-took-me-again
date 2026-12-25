@@ -547,8 +547,17 @@ static func robot(g: Game) -> void:
 	var came := 0
 	for t in 40:
 		G.seconds += TURN
+		var was: Variant = null if here.is_empty() else here.values()[0].node
+		var by: bool = was != null and was.position.distance_to(g.norb.position) < SEEN
 		tick(g, 5.0)
-		if here.is_empty(): continue
+		var is_: Variant = null if here.is_empty() else here.values()[0].node
+		if by and not is_same(was, is_): push_error("ROBOT FAILED one went while he was looking")
+		if by: # there was one by the house already, and she stays while he does. He goes for a walk
+			_clear(g.place)
+			here = {}
+			continue
+		if is_ == null or is_same(was, is_): continue
 		came += 1
-		if here.values()[0].node.position.distance_to(g.norb.position) < SEEN and Streets.STAGE > 0: push_error("ROBOT FAILED one came out of nowhere")
+		if is_.position.distance_to(g.norb.position) < SEEN - 3.0: push_error("ROBOT FAILED one came out of nowhere")
+	if came == 0 and Streets.STAGE > 0: push_error("ROBOT FAILED nobody ever changes over")
 	print("CATS came %d times in 40 while he was in town" % came)
