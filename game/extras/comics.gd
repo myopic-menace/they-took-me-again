@@ -355,7 +355,7 @@ static func _shop(s: Story, at: int, k_ := "") -> void:
 		if whole(k) and not sub("done").has(k):
 			sub("done")[k] = true
 			G.points += 1
-			g.ui.toast("All six: %s" % SERIES[k][0], "%d of %d. A Good Boy Point, for finishing something." % [sub("done").size(), ORDER.size() + MORE.size()], Color("ffb070"))
+			g.ui.toast("All six: %s" % SERIES[k][0], "%d of %d. +1 Good Boy Point" % [sub("done").size(), ORDER.size() + MORE.size()], Color("ffb070"))
 	if toy(last): g.bark(toy(last)[6])
 	else: g.bark(SERIES[last.left(-1)][7])
 	if toys() > 0 and k_ == "" and not Lair.has("case") and not box().has("case"):
@@ -1011,7 +1011,7 @@ class Longbox extends Mini:
 		Sound.play("tick", -12.0)
 
 	func _draw() -> void:
-		frame("COMICS. DO NOT BREATHE: %d of 48" % ComicBooks.books() if at_ < 48 else "THE SHOP'S OWN: %d of 24" % ComicBooks.books2(), ("[%s] [%s]: the other box. " % [Controls.key("prev"), Controls.key("next")] if shop() else "") + "%s: which one? %s: read it. %s: put the lid on" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		frame("COMICS. DO NOT BREATHE: %d of 48" % ComicBooks.books() if at_ < 48 else "THE SHOP'S OWN: %d of 24" % ComicBooks.books2(), ("[%s] [%s]: the other box. " % [Controls.key("prev"), Controls.key("next")] if shop() else "") + "%s: which one? %s: read it. %s: close" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		for i in range(first(), first() + many()):
 			var r := spot(i)
 			var q := id(i)

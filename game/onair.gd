@@ -276,7 +276,7 @@ class Dial extends Mini:
 				dial = (mouse_at(e).x - d.position.x) / 8.2
 
 	func _draw() -> void:
-		frame("WHAT'S OUT THERE", "%s tunes. %s / %s jump between stations he knows. %s switches off." % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("back")])
+		frame("WHAT'S OUT THERE", "%s tunes. %s / %s: stations he knows. %s switches off." % [Controls.key("move"), Controls.key("prev"), Controls.key("next"), Controls.key("back")])
 		var d := Rect2(area.position + Vector2(30, 84), Vector2(820, 70))
 		var glow := 0.86 + 0.14 * sin(t * 2.0)
 		draw_rect(d.grow(6), Color("3a2a1a"))
@@ -492,7 +492,7 @@ class Hunt extends Mini:
 			pause = 0.7
 
 	func _draw() -> void:
-		frame("DIRECTION FINDER", "%s turns the loop. The faster it ticks, the closer you are. %s marks the line." % [Controls.key("move"), Controls.key("use")])
+		frame("DIRECTION FINDER", "%s turns the loop. Faster ticks mean closer. %s marks the line." % [Controls.key("move"), Controls.key("use")])
 		var at := area.position + Vector2(80, 62)
 		var paper := Rect2(at, Vector2(720, 380))
 		draw_rect(paper, Color("e8dfc4"))

@@ -246,7 +246,7 @@ func _close() -> void:
 	G.flags["party"] = true
 	if first:
 		G.cred += 34
-		g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now, and there's cake. It's chicken.", UI.AMBER)
+		g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now.", UI.AMBER)
 
 
 # ---- in the dark

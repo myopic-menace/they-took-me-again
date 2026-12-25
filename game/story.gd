@@ -763,7 +763,7 @@ func _case(k: String) -> void:
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "It's in The Files. I'm still on \"%s\". %s to switch." % [Track.title(Track.now()), Controls.key("board")], UI.AMBER)
+			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk)
 		if s.has("play") or s.has("mini"):
@@ -776,7 +776,7 @@ func _case(k: String) -> void:
 			if G.follow == k: G.follow = Cases.unfinished()
 			G.points += int(c.chore)
 			Sound.play("win")
-			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s. Spend them at Mom's chart, in the kitchen." % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
+			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s" % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
 			G.save()
 			return
 		G.cases[k] = n + 1
@@ -1005,7 +1005,7 @@ func _rummage(id: String) -> void:
 	await Extras.searched(self, id)
 	if not G.did("first_finds") and now.id != "photos": # he's being told enough, that hour
 		G.flags["first_finds"] = true
-		g.ui.toast("Found things", "They're in the coat. Open it with %s, and turn the page. Each one says what it's for." % Controls.key("bag"))
+		g.ui.toast("Found things", "They're in the coat (%s)." % Controls.key("bag"))
 	G.save()
 
 
@@ -1243,7 +1243,7 @@ func let_him_by() -> void:
 func _helped() -> void:
 	if not now.has("caught") or now.has("horde") or G.special not in ["", "claus"]: return
 	if tally == 2: await g.talk([["Norb", "They walk to the end, they stop, and they turn AROUND. So I go when I can see the BACK of somebody's head."]])
-	elif tally == 3: g.ui.toast("The yellow's what they can see", "Walk behind it, not in front. A \"?\" means step back, there's still time. From behind, hold %s and he'll nod right off." % Controls.key("lecture"), UI.AMBER)
+	elif tally == 3: g.ui.toast("The yellow's what they can see", "Stay behind it. On a \"?\", step back. From behind, hold %s and he'll nod right off." % Controls.key("lecture"), UI.AMBER)
 	elif tally >= LET_BY and (tally - LET_BY) % 3 == 0:
 		g.lock()
 		await say("Norb", "That's %d times. There's no shame in a professional courtesy." % tally)

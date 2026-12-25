@@ -9,13 +9,13 @@ const WHAT := {
 	"fizz": ["At zero he can't run.", "A soda or a snack fills it."],
 	"dry": ["Have a soda, a snack or a rest.", ""],
 	"sun": ["Running uses more fizz.", "Go indoors."],
-	"damp": ["Cooler: running uses less fizz.", "Dries off out of the rain."],
-	"nerve": ["Slower at explaining people to sleep.", "Rest in the basement, or eat."],
-	"probed": ["Light gravity: he's a bit quicker.", "Ends at home."],
-	"pants": ["They stare: people tire him out faster.", "They come off later."],
-	"beige": ["Guards ignore him till he runs, sneaks or explains.", "It comes off later."],
+	"damp": ["Running uses less fizz.", "Dries off out of the rain."],
+	"nerve": ["Explaining takes longer.", "Rest in the basement, or eat."],
+	"probed": ["Light gravity: he's a bit quicker.", ""],
+	"pants": ["They stare: people tire him out faster.", ""],
+	"beige": ["Guards ignore him till he runs, sneaks or explains.", ""],
 	"foil": ["People tire him out less.", "Comes off with the hat."],
-	"cow": ["Guards notice him from less far.", "It comes off later."],
+	"cow": ["Guards have to be closer to notice him.", ""],
 }
 
 
@@ -120,5 +120,5 @@ class Page extends Mini:
 			draw_rect(Rect2(at, Vector2(38, 38)), c.darkened(0.45) if not off else Color("1b1e20"))
 			draw_rect(Rect2(at, Vector2(38, 38)), c, false, 2)
 			middle(at + Vector2(19, 27), m[3], 24, UI.TEXT if not off else UI.DIM, Kit.bold)
-			text(at + Vector2(54, 16), m[1] + ("" if not off else " (not just now)"), 21, UI.TEXT if not off else UI.DIM, Kit.bold)
+			text(at + Vector2(54, 16), m[1], 21, UI.TEXT if not off else UI.DIM, Kit.bold)
 			text(at + Vector2(54, 39), Moods.small(m[0]), 19, Color("d2d8cf") if not off else UI.DIM)

@@ -559,7 +559,7 @@ class Dodge extends Mini:
 		draw_circle(at + Vector2(0, -20), 11, skin); draw_arc(at + Vector2(0, -22), 9, PI, TAU, 10, hair, 5)
 
 	func _draw() -> void:
-		frame("DODGEBALL", "Move. %s: hands up to catch it, then again to throw it back. Last until the bell." % Controls.key("use"))
+		frame("DODGEBALL", "%s to catch, and again to throw. Last until the bell." % Controls.key("use"))
 		var o_ := area.position
 		draw_rect(Rect2(o_ + BOX.position, BOX.size), Color("c8924a"))
 		for i in 21: draw_line(o_ + Vector2(20 + i * 42, 60), o_ + Vector2(20 + i * 42, 480), Color("b87e3a"), 1)

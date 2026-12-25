@@ -474,7 +474,7 @@ class Safe extends Mini:
 			Sound.play("bad", -8.0)
 
 	func _draw() -> void:
-		frame("THE VAULT", "Left and right to turn. %s when the click's as loud as it gets." % Controls.key("use"))
+		frame("THE VAULT", "Left and right to turn. %s when the click's loudest." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("5a6470"))
 		for i in 6:

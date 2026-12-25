@@ -424,7 +424,7 @@ static func _book(s: Story) -> void:
 		put("book")
 		await say(s, [["Norb", "It's Dad's. It's his handwriting. It's got a coffee ring on it from NINETEEN NINETY FOUR."], ["Norb", "\"THINGS TO BUILD WITH NORB. WHEN HE'S TEN.\""], ["Norb", "..."], ["Norb", "There's six pages. They're DRAWINGS. They're treasure maps, for somebody who never reads the INSTRUCTIONS."], ["Norb", "He went out for solder the week before I was ten."],
 			["Norb", "All right. I'm thirty four. I'll read SOME of it."]])
-		g.ui.toast("The junk workshop", "Each page wants three things. They're in drawers, bins and boxes, all over town. The tin on the bench finds one now and then.", UI.AMBER)
+		g.ui.toast("The junk workshop", "Each page wants three things, from drawers, bins and boxes around town.", UI.AMBER)
 		G.save()
 	if parts() == 6 and at("radio") == 0:
 		await _finish(s)
@@ -585,7 +585,7 @@ static func _roof(s: Story, id: String) -> void:
 			if at("iou") == 0:
 				put("iou")
 				await say(s, [["Norb", "It's got a bow on it. \"FOR CHAMP.\" This is IT."], [null, "clunk"], ["Norb", "It's empty. There's a piece of paper."], ["Norb", "\"I.O.U. ONE AERIAL. IT WAS THE FINALS. I DIDN'T SAY THIS OUT LOUD.\""], ["Norb", "There's no name. It's just got a little drawing of a man, leaning on nothing."]])
-				g.ui.toast("I.O.U. one aerial", "Somebody up here borrowed it. Somebody who doesn't say things out loud. There's another roof, the other way.", UI.AMBER)
+				g.ui.toast("I.O.U. one aerial", "Somebody quiet borrowed it. There's another roof, the other way.", UI.AMBER)
 			else: g.bark("Paid in full. I've kept the bow." if at("part_hook") > 0 else "\"I.O.U. ONE AERIAL.\" Signed by a man leaning on nothing.")
 		"ws_aerial":
 			g.bark("He's gone back to a coat hanger. I've told him. NINETY PERCENT of aerials are secretly that." if at("part_hook") > 0 else "It's a tiny television. It's got a really NICE aerial on. There's a sticker on the aerial. \"FOR CHAMP.\"")
@@ -1239,7 +1239,7 @@ class Nod extends Mini:
 		tip = 1.0
 
 	func _draw() -> void:
-		frame("ANY OTHER BUSINESS", "%s: nod. Or don't. Never nod at work that doesn't have a name on it." % Controls.key("use"))
+		frame("ANY OTHER BUSINESS", "%s: nod. Never nod at work without a name on it." % Controls.key("use"))
 		var c := area.get_center()
 		draw_rect(Rect2(area.position + Vector2(24, 62), Vector2(832, 340)), Color("a89a7c"))
 		draw_rect(Rect2(area.position + Vector2(24, 300), Vector2(832, 102)), Color("7a5636"))

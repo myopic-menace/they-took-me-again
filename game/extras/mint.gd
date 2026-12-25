@@ -407,7 +407,7 @@ static func duel(s: Story, q: Array) -> void:
 	elif not first:
 		var d := 1 + randi() % 28
 		gain(d)
-		g.ui.toast("A spare %s" % CARDS[d - 1][0], "Won from %s. Three spares put a gold edge on a card: see the binder." % q[0], Color("ffb070"))
+		g.ui.toast("A spare %s" % CARDS[d - 1][0], "Won from %s. Three spares make a gold edge." % q[0], Color("ffb070"))
 	elif first: g.ui.toast("Beat %s" % q[0], "%d of %d people in town." % [beaten(), TABLE.size()], Color("ffb070"))
 	_all(s)
 	G.save()

@@ -121,7 +121,7 @@ func supper() -> void:
 	await talk(q[2])
 	if news and SupperClub.got(w) < 2:
 		SupperClub.far()[w] = SupperClub.got(w) + 1
-		if SupperClub.ready(): g.ui.toast("Everybody's told me everything", "They should MEET each other. There's a big table by the pie.", UI.GREEN)
+		if SupperClub.ready(): g.ui.toast("Everybody's told me everything", "They should MEET. There's a big table by the pie.", UI.GREEN)
 	var k := snappedf((a + c) / 2.0, 0.01)
 	var was := float(best.get(w, 0.0))
 	best[w] = maxf(was, k)
@@ -308,7 +308,7 @@ class Card extends Mini:
 			return
 
 	func _draw() -> void:
-		frame("A FEW WORDS ABOUT YOU", "Left cuts it. Right keeps it. Keep what's TRUE. Cut anything that sounds like a duel.")
+		frame("A FEW WORDS ABOUT YOU", "Left cuts it. Right keeps it. Keep what's TRUE.")
 		var a := area.position
 		var paper := Rect2(a + Vector2(556, 66), Vector2(300, 404)) # the card
 		draw_rect(paper, Color("f0e8d4")); draw_rect(paper.grow(-8), Color("c87a8a"), false, 2)
@@ -411,7 +411,7 @@ class Tip extends Mini:
 			held = true
 
 	func _draw() -> void:
-		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough. Everybody gets a different amount." % Controls.key("use"))
+		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9ab8c8")); draw_rect(Rect2(a + Vector2(2, 330), Vector2(876, 148)), Color("a8a294")); draw_rect(Rect2(a + Vector2(2, 326), Vector2(876, 8)), Color("8a8478"))
 		for i in 6: draw_rect(Rect2(a + Vector2(20 + i * 146, 206), Vector2(126, 120)), Color(["c8a88a", "a8b8a0", "d0c0a0", "b89aa0", "a0a8b8", "c0b090"][i])); draw_rect(Rect2(a + Vector2(66 + i * 146, 256), Vector2(30, 70)), Color("5a4a40"))
@@ -539,7 +539,7 @@ class Talk extends Mini:
 			return
 
 	func _draw() -> void:
-		frame(o.get("title", "SMALL TALK"), "They're telling you something: LISTEN. They've stopped: ASK. They've asked: TELL them, then %s to STOP." % Controls.key("use"))
+		frame(o.get("title", "SMALL TALK"), "LISTEN while they talk, ASK when they stop, TELL when they ask. %s to STOP." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 230)), Color("64423e"))
@@ -659,7 +659,7 @@ class Dinner extends Mini:
 			elif smile > 0.0: _say("I smiled at the SOUP.")
 
 	func _draw() -> void:
-		frame("SUPPER", "Left and right: where he's looking. Keep all three in the green. If they smile, look UP and %s to smile back." % Controls.key("use"))
+		frame("SUPPER", "Left and right: look around. Keep all three in the green. If they smile, look UP and %s." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 190)), Color("64423e"))

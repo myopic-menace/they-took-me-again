@@ -336,7 +336,7 @@ static func finish(s: Story) -> void:
 	if first and not old: G.daily["clean"] = int(G.daily.get("clean", 0)) + 1
 	Traits.learn("detect", 6.0)
 	Sound.play("win")
-	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s. She's proud. She doesn't know what of." % [pay, "" if pay == 1 else "s"], UI.AMBER)
+	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s" % [pay, "" if pay == 1 else "s"], UI.AMBER)
 	G.save()
 
 

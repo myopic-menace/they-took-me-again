@@ -480,7 +480,7 @@ class Downwind extends Mini:
 			end(got.size() / 5.0 * 0.6 + 0.05, 1.2)
 
 	func _draw() -> void:
-		frame("DOWNWIND", "%s: stay by a plate to eat it. Watch the fan. Don't let the aftershave reach HER." % Controls.key("move"))
+		frame("DOWNWIND", "%s: stand by a plate to eat. Keep the aftershave away from HER." % Controls.key("move"))
 		var a := area.position
 		var r := Rect2(a + Vector2(10, 62), Vector2(860, 360))
 		draw_rect(r, Color("c4bfa6"))
@@ -566,7 +566,7 @@ class Knobs extends Mini:
 	func wide() -> float: return Shower.by(0.15, 0.12)
 
 	func _draw() -> void:
-		frame("HOT AND COLD", "%s left and right turns the handle. The water takes a moment to HEAR about it." % Controls.key("move"))
+		frame("HOT AND COLD", "%s turns the handle. The water's a little SLOW." % Controls.key("move"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9fc4cc"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("8ab4be"), 2)
@@ -759,7 +759,7 @@ class Spray extends Mini:
 		if not Worn.on(self, f + Vector2(0, -67), 42): draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a")); draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
 
 	func _draw() -> void:
-		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Keep the HAT dry. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
+		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
@@ -928,7 +928,7 @@ class Bottle extends Mini:
 			return
 
 	func _draw() -> void:
-		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. Take as long as you like." % Controls.key("move"))
+		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. No hurry." % Controls.key("move"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
 		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)

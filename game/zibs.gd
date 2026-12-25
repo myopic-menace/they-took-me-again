@@ -838,7 +838,7 @@ class Footage extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
-		frame("THE BASEMENT MAN (0:40)", "%s winds the film. %s stops it. Find a knee, a face, and the truth." % [Controls.key("move"), Controls.key("use")])
+		frame("THE BASEMENT MAN (0:40)", "%s winds the film. %s stops it. Find a knee and a face." % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(100, 60), Vector2(680, 360))
 		draw_rect(r, Color("5a6a48"))
 		var sh := Vector2(sin(at * 7.0) * 6 + sin(at * 3.1) * 10, cos(at * 5.3) * 6) if pause <= 0.0 else Vector2.ZERO

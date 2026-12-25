@@ -317,7 +317,7 @@ class Tongue extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("DON'T SAY IT", "Hold %s to keep it in. Let go to breathe, or he'll burst" % Controls.key("use"))
+		frame("DON'T SAY IT", "Hold %s to keep it in. Let go to breathe." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("28303c"))
 		var held := down and gasp <= 0.0 and gap <= 0.0

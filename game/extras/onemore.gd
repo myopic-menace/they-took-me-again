@@ -427,7 +427,7 @@ class Tally extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("HOW MANY?", ("Left and right, and %s." % Controls.key("use")) if asking else "Count them. Out loud, if it helps. He does.")
+		frame("HOW MANY?", ("Left and right, and %s." % Controls.key("use")) if asking else "Count them.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 320))
 		draw_rect(r, Color("3a2e2a"))
 		for k in 3:

@@ -417,7 +417,7 @@ class Rummage extends Mini:
 				draw_multiline_string(Kit.ui, q.position + Vector2(86, 51), it[1], HORIZONTAL_ALIGNMENT_LEFT, 524, 19, 2, UI.TEXT)
 			elif i == shown:
 				bar(q.position + Vector2(86, 36), 460, clock / EACH, UI.DIM)
-		middle(Vector2(r.get_center().x, r.end.y - 18), ("%s takes it all. For safekeeping." % Controls.key("use")) if shown >= list.size() else "Going through it...", 20, UI.DIM)
+		middle(Vector2(r.get_center().x, r.end.y - 18), ("%s takes it all." % Controls.key("use")) if shown >= list.size() else "Going through it...", 20, UI.DIM)
 
 
 ## A small drawing for anything in the pockets.
@@ -695,16 +695,15 @@ class Pockets extends Mini:
 		if at_ < l.size() and page < 2: # what it is, and what to do with it
 			var id: String = l[at_]
 			var u := Uses.of(id) if page == 1 else Uses.thing(id)
-			var kind: Array = Uses.KINDS[u.kind if page == 1 else "STORY"]
+			var kind: Array = Uses.KINDS[u.kind] if page == 1 else []
 			x.y = para(x, Loot.FINDS[id][0] if page == 1 else u.name, 26, UI.AMBER, 2, Kit.bold) + 6
-			if u.say != "":
-				x.y = para(x, kind[0], 21, Color(kind[1]), 1, Kit.bold)
-				para(x, u.say, 21, UI.TEXT, Uses.LINES)
+			if page == 1: x.y = para(x, kind[0], 21, Color(kind[1]), 1, Kit.bold)
+			if u.say != "": para(x, u.say, 21, UI.TEXT, Uses.LINES)
 			para(Vector2(x.x, does_at().end.y + 30), said if said != "" else Loot.FINDS[id][1] if page == 1 else u.words, 21, UI.GREEN if said != "" else UI.DIM, 5)
 		elif at_ < l.size():
 			var it: Array
 			var id: String = l[at_]
-			if page == 5: it = [Prints.LIST[id][0], "%d of %d found" % [Prints.found(), Prints.LIST.size()]] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
+			if page == 5: it = [Prints.LIST[id][0], ""] if G.looked.has("pr_" + id) else ["Something to read", Prints.rough(id)]
 			elif page == 6: it = Photos.words(id)
 			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.hint(id)]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
@@ -712,14 +711,14 @@ class Pockets extends Mini:
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
-			else: it = ["A hat I don't have", "It's out there. " + hint(id)]
+			else: it = ["A hat I don't have", hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
-			if said == "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
+			if said == "" and it[1] != "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
-		for q: Array in [[348, "Medals: %d of %d" % [Medals.won(), Medals.LIST.size()]], [396, "Hats: %d of %d" % [Loot.hats_found(), Loot.HATS.size()]], [420, "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()]], [444, "Cases closed: %d of %d" % [Cases.closed(), Cases.LIST.size()]], [372, "Unexplained: %d of %d" % [Life.odd_count(), Life.ODD.size()]], [468, "Oddities photographed: %d of %d" % [G.photos.size(), Story.ODDITIES.size()]]]:
-			if page > 1: text(area.position + Vector2(562, q[0] + 24), q[1], 20, UI.DIM)
-		if page == 1: text(area.position + Vector2(562, 502), "Kinds of thing found: %d of %d" % [G.finds.size(), Loot.FINDS.size()], 20, UI.DIM)
+		var tally: String = {1: "%d of %d found" % [G.finds.size(), Loot.FINDS.size()], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
+			5: "%d of %d read" % [Prints.found(), Prints.LIST.size()], 6: "%d of %d oddities" % [G.photos.size(), Story.ODDITIES.size()]}.get(page, "") # what this page counts. "What's left to find" has the rest
+		if tally != "": text(area.position + Vector2(562, 502), tally, 20, UI.DIM)
 
 	## Words over as many lines as they need. Where the next ones go.
 	func para(at: Vector2, s: String, px: int, c: Color, most: int, f: Font = null) -> float:

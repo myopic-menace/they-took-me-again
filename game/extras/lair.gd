@@ -220,7 +220,7 @@ static func matched(g: Game) -> void:
 			sub("sets")[q[0]] = true
 			G.points += 1
 			Sound.play("win")
-			g.ui.toast("A matching set: " + q[1], "%d of %d. A Good Boy Point, for sticking at something." % [sub("sets").size(), SETS.size()], Color("ffb070"))
+			g.ui.toast("A matching set: " + q[1], "%d of %d. +1 Good Boy Point" % [sub("sets").size(), SETS.size()], Color("ffb070"))
 			g.bark(q[4])
 
 
@@ -261,7 +261,7 @@ static func _cover(s: Story) -> void:
 	G.points += 1
 	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
 	Sound.play("win")
-	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. Mom bought six copies, and gave him a Good Boy Point." % [num("issue"), ISSUES.size()], Color("ffb070"))
+	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. +1 Good Boy Point" % [num("issue"), ISSUES.size()], Color("ffb070"))
 
 
 static func _got(id: String) -> bool:

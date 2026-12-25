@@ -110,7 +110,7 @@ static func _won(g: Game) -> void:
 	over(g)
 	Sound.play("win")
 	g.ui.toast("Everybody's up", "%d Good Boy Points. Nobody said thank you. One of them said \"Mom\"." % pay, UI.GREEN)
-	if first: g.ui.toast("Wanda could use somebody like that", "She's got an early shift going, at the Greasy Comet. Four in the morning till nine.", UI.AMBER)
+	if first: g.ui.toast("Wanda could use somebody like that", "An early shift at the Greasy Comet, four till nine.", UI.AMBER)
 
 
 ## Puts it all back as it was. The street, the story, the button.

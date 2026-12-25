@@ -55,7 +55,7 @@ var _level := 1
 
 
 static func modes(g_: Game) -> Array:
-	return [["gamenight", "Game Night", open.bind(g_), "One to four people on one couch, taking turns at the best of the small games. Whoever's missing, the town plays. It touches no save.", true]]
+	return [["gamenight", "Game Night", open.bind(g_), "One to four people taking turns at the small games.", true]]
 
 
 static func open(g_: Game) -> void:

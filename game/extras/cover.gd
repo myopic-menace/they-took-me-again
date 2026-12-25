@@ -578,7 +578,7 @@ class Bland extends Mini:
 		_on()
 
 	func _draw() -> void:
-		frame("SAY NOTHING INTERESTING", "%s to swallow a word before it gets out. Let the boring ones go." % Controls.key("use"))
+		frame("SAY NOTHING INTERESTING", "%s to swallow a word. Let the boring ones go." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("3a3428"))
 		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 420)), Color("40392c"))

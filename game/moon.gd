@@ -95,7 +95,7 @@ func _spotted() -> void:
 
 ## The second time, how it's done. After five, a kindness.
 func _helped() -> void:
-	if s.tally == 2: g.ui.toast("Let go when it goes yellow", "That's somebody turning around. You've got a second to come to a stop. It's green for about four.", UI.AMBER)
+	if s.tally == 2: g.ui.toast("Let go when it goes yellow", "Yellow means they're turning around. Stop within a second.", UI.AMBER)
 	elif s.tally >= Story.LET_BY and (s.tally - Story.LET_BY) % 3 == 0:
 		g.lock()
 		await say("Loudspeaker", "That's %d times, sir. We could ask for some clouds. We don't like to make a fuss." % s.tally)

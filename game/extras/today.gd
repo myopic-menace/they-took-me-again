@@ -287,7 +287,7 @@ static func look(g: Game) -> void:
 static func cross(g: Game, i: int) -> void:
 	box().ok[i] = 1
 	Purse.earn(g, Treats.daily())
-	if all_done(): g.ui.toast("That's the whole list", "There's supper on the kitchen table. Tonight it's %s." % (Supper.MENU[num("menu")][0] as String).to_lower(), UI.AMBER)
+	if all_done(): g.ui.toast("That's the whole list", "Supper's on the kitchen table: %s." % (Supper.MENU[num("menu")][0] as String).to_lower(), UI.AMBER)
 	else: g.ui.toast("Crossed off: %d of 3" % done(), "%s  +$%d" % [words(list()[i]), Treats.daily()], Color("f0e2a0"))
 	G.save()
 

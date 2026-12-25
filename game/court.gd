@@ -499,7 +499,7 @@ class Cross extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: what you've got. %s: that's a LIE." % Controls.key("use"))
+		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a LIE." % Controls.key("use"))
 		var a := area.position + Vector2(24, 58)
 		for i in 4:
 			var r := Rect2(a + Vector2(0, i * 52), Vector2(832, 46))

@@ -503,7 +503,7 @@ func _steps() -> Array:
 				s.done("mn_read")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. The small one. It goes to the big one, any night there's a line. There's always a line.", UI.AMBER)
+			g.ui.toast("Kiran's van", "The small one, outside Circuit Barn. It goes to the big one, any night.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			night = {}
 			G.flags["resume_spot"] = "circuit"

@@ -125,7 +125,7 @@ func stamp(n: int) -> void:
 	if n < 2 or been(sit.k, id): return
 	Homes.put("eve_%s_%s" % [sit.k, id])
 	G.points += 2
-	sit.g.ui.toast("An odd evening: %s" % row[1], "%d of %d. They'll have thought of something else by TOMORROW." % [seen(), total()], UI.AMBER)
+	sit.g.ui.toast("An odd evening: %s" % row[1], "%d of %d" % [seen(), total()], UI.AMBER)
 	if seen() == total(): await sit.s._new_hat("matfedora")
 
 

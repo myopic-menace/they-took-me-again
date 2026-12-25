@@ -859,7 +859,7 @@ class Grade extends Mini:
 
 	func _draw() -> void:
 		if ids.is_empty(): return
-		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all that's wrong. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
+		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
 		var p := Rect2(area.position + PAGE.position, PAGE.size)
 		draw_rect(p.grow(16), Color("2a3a34"))
 		ComicBooks.cover(self, p, ids[mini(n, 4)])
