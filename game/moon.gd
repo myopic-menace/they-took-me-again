@@ -170,7 +170,7 @@ func steps() -> Array:
 			await say("Norb", "Then what do we DO?")
 			await say("Kevin", "What I do every month. Turn it off.")
 			await say("Norb", "...Turn WHAT off?")
-			await say("Kevin", "The switch is round the front. Staff door's in the ridge. And when the red light's on, don't move. You're a rock.")
+			await say("Kevin", "The switch is around the front. Staff door's in the ridge. And when the red light's on, don't move. You're a rock.")
 			await say("Norb", "Sir. I've been a rock my whole life.")
 			g.place.unlock("staffin")
 			g.hush()

@@ -2,7 +2,7 @@ class_name Streets
 extends RefCounted
 ## The rest of Pudding Falls: the streets that were always there, all the way round the ones he knew. It's all one map with the
 ## old town ("pudding"), which hasn't moved: what's west and north of it is below nought. The roads, the lots and what's on each
-## are here, in districts. A picture of it all is made by docs/town/draw_map.py.
+## are here, in districts. How a building gets onto it: docs/town.md.
 ## What's on a lot comes from somebody else: stores from extras/shops.gd, houses and homes from extras/hs_lots.gd, and what's
 ## between them (and the schools, the parks and the rest) from any file in extras/ with a `static func street(p: Place)`.
 ##
@@ -84,6 +84,8 @@ const GROUNDS := {
 	"middle": [Rect2i(306, 184, 60, 20), 3, "Middle school"], "preschool": [Rect2i(306, 232, 24, 28), 3, "Preschool"], "water_tower": [Rect2i(336, 232, 20, 28), 3, "Water tower"],
 	"power": [Rect2i(130, 270, 50, 16), 3, "Power station"], "water": [Rect2i(186, 270, 48, 16), 3, "Water works"], "factory2": [Rect2i(246, 270, 60, 16), 3, "Factory"], "radio": [Rect2i(312, 270, 40, 16), 3, "Radio station"],
 }
+## Bits of open ground that somebody else's story needs, kept clear: [x, z, stage]. Ask before moving one.
+const SPOTS := {"bi_hedge": [22.5, 28.5, 1], "bi_home": [20.8, 36.0, 1], "bi_wheel": [-98.0, 65.0, 1], "bi_chain": [182.0, 120.0, 2], "bi_seat": [242.0, 232.0, 3]}
 ## Who builds what: each has a `static func build(p: Place, key: String, x: int, z: int)`, for a building of 10 by 8 with its door
 ## in the south side, and does nothing for a key it hasn't got.
 const BUILDERS := {"shop": "res://extras/shops.gd", "food": "res://extras/eats.gd", "service": "res://extras/services.gd"}
@@ -102,7 +104,7 @@ const SIGNS := {
 	"l": ["\"LAST STREET.\" There's another one after it. NOBODY'S fixed the sign.", "\"LAST STREET.\" It was the first one built. So somebody KNEW."],
 	"u": ["\"BUTTER STREET.\" It's the top one. Everything ends up below it. Think about THAT.", "It was going to be Margarine Street. There was a LAWSUIT."],
 	"y": ["\"SYRUP STREET.\" The paper's always late here. It's in the NAME.", "Six people on Syrup Street have the same doormat. SIX. That's not a sale. That's a UNIFORM."],
-	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper round here. For a DAY. I had questions about the paper."],
+	"w": ["\"WAFFLE STREET.\" It's all little squares, from above. They don't want you to know that.", "I had a paper route here. For a DAY. I had questions about the paper."],
 	"m": ["It's still Maple Street. It goes on west. Nobody TOLD me.", "\"MAPLE STREET.\" There's one maple. I've counted it."],
 	"whisk": ["\"WHISK LANE.\" You're meant to go down it fast. In CIRCLES.", "\"WHISK LANE.\" The school bus takes it at eleven miles an hour. I've clocked it."],
 	"farm": ["\"FARM LANE.\" The farm's the other way. That's how you know it's a LANE.", "It runs right past our house. We've lived here thirty years and I'm still getting used to it."],
@@ -111,7 +113,7 @@ const SIGNS := {
 	"k": ["\"SKILLET ROAD.\" It's the last road with a name. After that they're just NUMBERS.", "It's all chimneys, down here. I like to know what's coming OUT of them. Nobody will say."],
 	"grater": ["\"GRATER LANE.\" There's a Lesser Lane somewhere. They won't say WHERE.", "\"GRATER LANE.\" It's got a rough SURFACE. Somebody was very pleased with that."],
 	"colander": ["\"COLANDER LANE.\" Somebody on the council thinks he's FUNNY.", "It's full of holes. I've written to them. They said, \"Well, yes.\""],
-	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned round at the bowling.", "\"SPOON LANE.\" It stirs."],
+	"spoon": ["Spoon Lane goes ALL the way down. I'd always turned around at the bowling.", "\"SPOON LANE.\" It stirs."],
 	"fork": ["\"FORK LANE.\" There isn't one. It's STRAIGHT. I've written to them.", "\"FORK LANE.\" North, it's Upper Pudding. South, it's more. It's the \"MORE\" that bothers me."],
 }
 
@@ -151,16 +153,20 @@ static func _pieces(of: Dictionary) -> Array:
 	return l
 
 
-## Everything but the old town. places.gd calls it, once that's up.
+## Everything but the old town, which starts at 0: the streets go straight on into it. places.gd calls it, once that's up.
 static func build(p: Place) -> void:
 	if STAGE < 1: return
-	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
+	for q: Array in _pieces(ROWS): p.ground(q[2] - (2 if q[2] > edge().position.x and q[2] < 118 else 0), q[1] - 2, q[3] - q[2] + (2 if q[3] < edge().end.x and q[3] != 0 else 0) + (2 if q[2] > edge().position.x and q[2] < 118 else 0), 8, WALK, 13)
 	for q: Array in _pieces(LANES): p.ground(q[1] - 2, q[2], 8, q[3] - q[2] + (2 if q[3] > 60 else 0), WALK, 13)
 	for q: Array in _pieces(ROWS):
 		p.ground(q[2], q[1], q[3] - q[2], 4, ROAD, 7)
 		for i in range(q[2] + 2, q[3], 6): p.put("zebra", i + 1.0, q[1] + 2.0, 90, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	for q: Array in _pieces(LANES): p.ground(q[1], q[2], 4, q[3] - q[2], ROAD, 7)
+	for q: Array in lots(): # it's all sidewalk, downtown
+		if q[0] == (q[0] as String).to_upper() and q[0][0] not in ["U", "Y", "W"]: p.ground(corner(q[0]).x, corner(q[0]).y + 11, 12, 3, WALK, 13)
 	_furnish(p)
+	for k: String in SPOTS:
+		if SPOTS[k][2] <= STAGE: p.spots[k] = Vector3(SPOTS[k][0], 0, SPOTS[k][1])
 	for q: Array in lots(): _lot(p, q[0], q[1])
 	for f: GDScript in Extras.having("street"): f.call("street", p)
 	for k: String in STANDING: # until somebody's built it
@@ -224,18 +230,13 @@ static func _furnish(p: Place) -> void:
 				_: p.put("bush", at, z + 8.0 + far * 2.0, 0, {"flowers": ["d87a9a", "e8d05a", "e8e4d8"][n % 3]} if n % 2 else {})
 		if not named.has(q[0]):
 			named[q[0]] = true
-			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 49.4)
-			p.put("sign", x, z - 2.6, 0, {"t": (ROWS[q[0]][0] as String).to_upper(), "w": 2.8, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], ROWS[q[0]][0], SIGNS[q[0]]))
+			var x: float = {"u": -58.6, "y": -58.6, "w": -58.6, "m": -58.6, "g": -58.6}.get(q[0], 46.4)
 			p.put("hydrant", x + 3.0, z - 1.4)
 	for q: Array in _pieces(LANES):
 		for r: Array in _pieces(ROWS): # where they cross
 			if r[1] < q[2] or r[1] > q[3] or q[1] + 4 <= r[2] or q[1] >= r[3]: continue
 			if q[1] + 8 < r[3]: p.put("stop", q[1] + 6.6, r[1] - 1.4)
 			if q[1] - 4 > r[2]: p.put("zebra", q[1] - 3.0, r[1] + 2.0, 0)
-		if named.has(q[0]): continue
-		named[q[0]] = true
-		var z: float = {"whisk": 46.0, "farm": 28.0, "ladle": 46.0}.get(q[0], 74.0)
-		p.put("sign", q[1] + 7.4 if q[0] != "farm" else q[1] - 3.6, z, 0, {"t": (LANES[q[0]][0] as String).to_upper(), "w": 2.0, "h": 0.5, "y": 1.5, "px": 0.26}, u("st_sign_" + q[0], LANES[q[0]][0], SIGNS[q[0]]))
 	# where nobody lives, there are trees
 	var e := Rect2(edge())
 	for r: Rect2 in [Rect2(e.position.x + 2, e.end.y - 11.5, e.size.x - 4, 10), Rect2(e.position.x + 2, e.position.y + 1, e.size.x - 4, 4), Rect2(e.position.x + 1, e.position.y, 3, e.size.y), Rect2(e.end.x - 6, e.position.y, 5, e.size.y),
@@ -260,4 +261,11 @@ static func notes() -> Array:
 	for k: String in GROUNDS:
 		var at: Vector2i = GROUNDS[k][0].get_center()
 		if out(k): l.append([at.x, at.y, GROUNDS[k][2]])
+	for q: Array in lots(): # the shops
+		if FRONTS.has(q[1]): l.append([corner(q[0]).x + 6, corner(q[0]).y + 6, (FRONTS[q[1]] as String).capitalize()])
 	return l
+
+
+## The parts of town, for the page of his map with all of it on: what he calls them, not what they're called.
+static func parts() -> Array:
+	return [[52, 27, "HOME BASE"], [-100, -10, "Our side"], [212, 84, "Downtown"], [212, -20, "The nice end"], [336, 110, "The far end"], [30, 160, "Down the hill"], [-100, 150, "SCHOOL"], [-90, 208, "Graves"], [184, 238, "Big park"], [90, 238, "Factory"], [-6, 238, "Trailers"], [270, 26, "Hospital"], [270, 194, "Motel"]]

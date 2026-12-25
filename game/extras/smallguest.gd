@@ -7,7 +7,7 @@ const KID := "Somebody Small"
 const LOOKS := {KID: {"skin": "d8a078", "hair": "3a2a22", "hair_style": "short", "top": "e8c83a", "pat": 16, "legs": "4a5a8a", "shorts": true, "shoes": "d84a4a", "tall": 0.5}}
 const NAMES := {KID: "ffd86a"}
 const EVERY := 1300.0 # seconds between visits
-const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER lets him in. He's just IN.", "Show somebody small round the basement, three times."]}
+const MEDALS := {"smallguest": ["Open House", "Nobody let him in. Nobody EVER lets him in. He's just IN.", "Show somebody small around the basement, three times."]}
 
 ## [what he's looking at, what he says, how it goes if he's talked to]
 const TOUR := [
@@ -20,7 +20,7 @@ const TOUR := [
 	["washer", "It's looking at me.", [["Norb", "It's a WASHING machine."], [KID, "What's it washing?"], ["Norb", "Nothing. It's been off since Sunday."], [KID, "Then why's it looking?"], ["Norb", "...I'll put a towel over it."]]],
 	["bed", "You've got a spaceship bed.", [["Norb", "It's an ADULT spaceship bed."], [KID, "I had one. I got too big."], ["Norb", "That's not a thing that HAPPENS to you. That's a thing you ALLOW."]]],
 	["redphone", "Hello? ...It's for you.", [["Norb", "WHO is it?"], [KID, "It's nobody."], ["Norb", "Did they SAY they were nobody?"], [KID, "They went \"mmmmmm\"."], ["Norb", "That's them. That's THEM."]]],
-	["gamechair", "This is my chair now.", [["Norb", "That's the THRONE."], [KID, "It goes round."], ["Norb", "I know it goes round."], [KID, "You do it, then."], ["Norb", "..."], [KID, "You went round really good."], ["Norb", "I've had YEARS."]]],
+	["gamechair", "This is my chair now.", [["Norb", "That's the THRONE."], [KID, "It goes around."], ["Norb", "I know it goes around."], [KID, "You do it, then."], ["Norb", "..."], [KID, "You went around really good."], ["Norb", "I've had YEARS."]]],
 	["oldtrophies", "Did you win?", [["Norb", "I TOOK PART."], [KID, "My mom says that's when you lose."], ["Norb", "It's when you lose with a LID on it."]]],
 	["litter", "You've got a sandbox!", [["Norb", "That's NOT a sandbox."], [KID, "There's somebody in it."], ["Norb", "He's BUSY. We don't look at him when he's busy."]]],
 	["boiler", "Is that the monster?", [["Norb", "That's the BOILER. The monster's a different corner."], [KID, "Okay."], ["Norb", "You're very calm about it."], [KID, "I've got one too. He's called Dennis."]]],
@@ -99,7 +99,7 @@ static func _go(g: Game, dt: float) -> void:
 		now.wait = 2.6
 		Sound.play("steps")
 		g.bark("Hi.", now.kid)
-		if num("n") == 0: g.ui.toast("Somebody small", "Nobody let him in. He's having a look round. Talk to him when he stops at something.", Color("ffd86a"))
+		if num("n") == 0: g.ui.toast("Somebody small", "Nobody let him in. He's having a look around. Talk to him when he stops at something.", Color("ffd86a"))
 		return
 	var kid: Person = now.kid
 	if g.busy > 0: # he's being spoken to
@@ -136,7 +136,7 @@ static func _there(g: Game) -> void:
 		return
 	kid.face_to(g.place.things[now.l[now.i][0]].at)
 	g.bark(now.l[now.i][1], kid)
-	if kid.position.x > 10.0 and g.norb.position.x < 10.0: g.bark("He's gone round the CORNER.")
+	if kid.position.x > 10.0 and g.norb.position.x < 10.0: g.bark("He's gone around the CORNER.")
 	now.wait = 7.5
 
 

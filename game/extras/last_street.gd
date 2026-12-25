@@ -43,10 +43,10 @@ const TALKS := {
 		[["Norb", "What if it comes in while you're ASLEEP?"], ["Man With A Deck Chair", "It's a deck chair. It'll be on a deck. I've thought it through."]],
 		[["Man With A Deck Chair", "About the same today."], ["Norb", "I'll put it in the LOG."]]],
 	"Woman In Flippers": [
-		[["Norb", "Are you going IN?"], ["Woman In Flippers", "Not for an hour. I've just eaten."]],
+		[["Norb", "Are you going IN?"], ["Woman In Flippers", "Not for an hour. I just ate."]],
 		[["Norb", "It's been an HOUR."], ["Woman In Flippers", "I had a sandwich."], ["Norb", "...WHEN?"], ["Woman In Flippers", "I have one every hour."]],
-		[["Norb", "What if the sea never COMES?"], ["Woman In Flippers", "Then I'll never drown. There's not many can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
-		[["Woman In Flippers", "I did a length this morning."], ["Norb", "Of WHAT?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your TIME?"]],
+		[["Norb", "What if the sea never COMES?"], ["Woman In Flippers", "Then I'll never drown. Not many people can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
+		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of WHAT?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your TIME?"]],
 		[["Woman In Flippers", "I'm in no hurry. I've got sandwiches."]]],
 	"Man On The Pier": [
 		[["Norb", "Any BITES?"], ["Man On The Pier", "One. In March."], ["Norb", "What WAS it?"], ["Man On The Pier", "A mole. I put him back."]],
@@ -135,7 +135,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	var sheet := Kit.show(sand.done())
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.add_child(sheet)
-	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter tray. We don't talk about it."]))
+	p.put("es_board", c.x + 4.6, c.y + 11.6, 0, {"t": "BEACH", "u": "(SAMPLE)"}, u("es_beach", "The beach", ["\"BEACH (SAMPLE).\" It's nine feet across. There's a RULES board. It's bigger than the beach.", "\"NO RUNNING. NO DIVING. NO SURFING.\" They've all been VERY good.", "I built a sandcastle once. In the litter box. We don't talk about it."]))
 	p.put("es_anchor", c.x + 12.6, c.y + 12.6, 0, {}, u("es_anchor", "The anchor", ""))
 	p.put("es_horn", c.x + 1.9, c.y + 9.6, 0, {}, u("es_horn", "The foghorn", ""))
 	# along the street: [what, which lot from the west, how far across it, how far down it, options, what it is]
