@@ -261,6 +261,7 @@ static func finish(s: Story) -> void:
 	g.hush()
 	g.loose()
 	var title: String = now().get("title", "")
+	Purse.walked(g, now().get("stops", []))
 	G.cases["tip"] = -1
 	G.follow = ""
 	G.cred += 2

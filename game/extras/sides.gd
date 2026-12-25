@@ -21,7 +21,7 @@ const WAITING := 1 # it's out there, and he hasn't come across it
 const ON := 2
 const DONE := 3
 const REST := 200.0 # seconds from the end of one to the start of the next
-const NEWS := {"sides": {"when": ["card", 4], "in": "pudding", "say": ["Small things are going on", "Not CASES. Just people. When I've picked one up, it's in The Files ({board}), under AROUND TOWN."], "c": "9ad0c8"}}
+const NEWS := {"sides": {"when": ["camera", 3], "in": "pudding", "say": ["Small things are going on", "Not CASES. Just people. When I've picked one up, it's in The Files ({board}), under AROUND TOWN."], "c": "9ad0c8"}}
 const MEDALS := {"sd_three": ["Good Neighbor", "I'm not HELPING. I'm investigating people until they feel better.", "See three things around town through to the end."]}
 const FACTS := ["A good deed's the only crime with no motive. So I look into ALL of them.", "Every street's got somebody who takes in everybody's packages. That's not kindness. That's INTELLIGENCE.",
 	"In the old days a town had one telephone, and one person who listened in. We've still got the PERSON."]

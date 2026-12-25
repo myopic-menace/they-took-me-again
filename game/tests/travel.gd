@@ -67,5 +67,23 @@ func _ready() -> void:
 		if Tips.pool(g.story).any(func(q: Array) -> bool: return int(Tips.FAR.get(q[0], 0)) > ch):
 			bad += 1
 			print("FAIL: too far for chapter ", ch)
+	for k: Array in [["loaf", 0, 0], ["mayor", 10, 16], ["bi_job", 24, 30]]: # and what the walk's worth
+		var c := Cases.find(k[0])
+		var n := Purse.fare(g, c.stops + [c])
+		print("FARE %s $%d" % [k[0], n])
+		if n < k[1] or n > k[2]:
+			bad += 1
+			print("FAIL: a silly fare")
+	G.wipe() # a new game, just back from the ship for the first time, with three cases closed: small things turn up around town
+	Extras.box("pace")["new"] = true
+	g.story.jump("camera")
+	for id: String in ["pie", "tenders", "loaf"]: G.cases[id] = -1
+	G.flags["files"] = true
+	Pace.look_round(g.story)
+	if not Pace.open("sides"):
+		bad += 1
+		print("FAIL: nothing's going on around town yet")
+	var up := Cases.LIST.filter(func(c: Dictionary) -> bool: return int(G.cases.get(c.id, 0)) == 0 and Cases.could(c.id) and Pace.sub("off").has(c.id)).map(func(c: Dictionary) -> String: return c.id)
+	print("WAITING at the first abduction: ", up)
 	print("TRAVEL %s" % ("DONE" if bad == 0 else "FAIL"))
 	get_tree().quit(mini(bad, 1))
