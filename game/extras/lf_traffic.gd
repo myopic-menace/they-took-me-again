@@ -329,6 +329,12 @@ static func _drive(g: Game, c: Dictionary, dt: float, folk: Array) -> bool:
 			if off > LONG and off - LONG - 0.8 < room and _touches(o, q, 1.62):
 				room = off - LONG - 0.8
 				why = "car"
+	# somebody's still squeezing past it: it doesn't pull off with them there, unless they've stopped for good
+	var by: bool = c.v < 0.5 and mind.any(func(f: Vector2) -> bool: return _touches(n, f, 1.15))
+	c.by = float(c.get("by", 0.0)) + dt if by else 0.0
+	if by and c.by < 8.0:
+		room = 0.0
+		why = "folk"
 	# the next crossing, if it hasn't got it yet
 	for k: Dictionary in c.gates.duplicate():
 		if c.i > k.end:
