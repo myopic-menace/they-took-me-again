@@ -22,7 +22,7 @@ const GOT := {
 	"truthcon": [2, "Four other people signed in as me.", "I came third. At being ME.", "Forty names on a sheet: \"PRACTICE ROUND.\""],
 	"room6": [2, "In his car: blankets, batteries, \"So You've Seen A Light\".", "He's been in there a month, and he hides when you knock.", "Six hundred hours of film. It's all SKY."],
 	"trilby": [2, "Reginald made this hat. He KNEW it.", "The customer wanted room in it for WIRES.", "The hat book, 1993: \"Sold to W. PLUNKETT.\""],
-	"tenderwar": [1, "Tammy says a nugget's a tender that gave up.", "Hank wants to know how she's DOING. He said it ANGRY.", "It's the same chicken, out of the same box. For NINE YEARS."],
+	"tenderwar": [1, "Tammy says a nugget's a tender that gave up.", "Hank wants to know how she's DOING. He said it ANGRY.", "It's the same chicken, out of the same box. For SEVEN YEARS."],
 	"santa": [1, "He's been in that chair since 1993. He won't say why.", "Every name in town's checked off but one. With MY diagram.", "He remembers me. I got as far as the fountain."],
 	"highscore": [2, "The top ten's all M.O.M. I'm not even ON it.", "Four million tickets. Comes in on Mondays, with a CASSEROLE.", "A photo from 1989. A jacket that says \"COUNTY CHAMPION\"."],
 	"solder": [2, "His list: \"SOLDER. MILK. BACK IN FIVE.\"", "In 1994 you bought solder at Circuit Hut. It never reopened.", "\"BACK IN 5 MINUTES.\" And one man, first at the rope."],

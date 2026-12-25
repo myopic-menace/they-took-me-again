@@ -550,7 +550,7 @@ static func use(s: Story, id: String) -> bool:
 		if not TALK.has(who): return false
 		if who == "Roberta" and num("number") > 0 and _up(): await _form(s)
 		else:
-			await g.talk(TALK[who][num("t_" + who) % TALK[who].size()])
+			await g.talk(Regulars.says(who, TALK[who], int(num("t_" + who)) + 1))
 			box()["t_" + who] = num("t_" + who) + 1
 		return true
 	if id == "cv_hall_number":
@@ -624,7 +624,7 @@ static func robot(g: Game) -> void:
 				if not p.folk.has(who):
 					bad.call("nobody's in at " + id)
 					continue
-				for n in TALK[who].size() + 1: await s.use("@" + who)
+				for n in Regulars.turns(who, TALK[who]) + 1: await s.use("@" + who)
 			if i.hours[1] - i.hours[0] >= 24: continue
 			g.set_hour(fposmod(i.hours[1] + 0.5, 24.0), true)
 			_see_to(p, id, in_)

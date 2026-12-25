@@ -561,7 +561,7 @@ static func hello(s: Story, who: String) -> bool:
 	g.face(g.place.folk[who], g.norb)
 	var i := num("t_" + who)
 	put("t_" + who, i + 1)
-	await g.talk(TALK[who][i % TALK[who].size()])
+	await g.talk(Regulars.says(who, TALK[who], i + 1))
 	return true
 
 
@@ -632,7 +632,7 @@ static func robot(g: Game) -> void:
 	for w: String in STAND:
 		if not g.place.folk.has(w): bad.call("no " + w)
 		else:
-			for i in TALK[w].size(): await s.use("@" + w)
+			for i in Regulars.turns(w, TALK[w]): await s.use("@" + w)
 	for i in KNOCKS.size() + 1: await s.use("up_inndoor")
 	for id: String in ["up_case", "up_massage", "up_fountain", "up_milk", "up_corral"]: await s.use(id)
 	G.flags["case_aisle9"] = true

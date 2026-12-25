@@ -25,12 +25,12 @@ const AWAY := {
 	"Human Fan 2": [["I've got the \"SMALL TALK\" deluxe edition! It's NINE HOURS!"], ["Have you done the elevator? You all stand in it! And nobody SPEAKS! I went four times!"], ["I'm saving up for a KNEE!"], ["My favorite's the one who says \"well, better let you go\"! And then STAYS!"]],
 	# running for mayor
 	"Some Kid, manager": [["You're up two points. One of them's my grandma."], ["Don't smile. We tested it."], ["I've promised somebody a bridge. We're going to need a river."], ["What's our position on bedtimes?", ">Against.", "That's the youth vote."]],
-	"fair/Madame Ounce": [["You've lost four ounces since you came in. It's the worry."], ["You're going to ask me something. No. You've changed your mind. ...There it is again."]],
-	"fair/Lonnie": [["I'd vote for you, pal. But I'd want to see you throw first."], ["The big bear's not for sale, pal. The big bear's holding up the tent."]],
-	"fair/Nan": [["You'd look lovely in butter, dear. It's the beard. It holds."], ["I did the last mayor. We had him on toast."]],
-	"fair/Skip": [["Whatever. I'm voting for the wheel."], ["Some lady's been on six times. She says it's cheaper than her apartment."]],
-	"fair/Chuck": [["TESTING! TESTING! IT ISN'T ON, SIR! THIS IS JUST ME!"], ["I LOST MY VOICE IN MARCH, SIR! THIS IS WHAT CAME BACK!"]],
-	"fair/Carl, fair": [["Politics, Norbert? I'd sooner eat."], ["Shake my hand if you like. It's mostly mustard."]],
+	"fair/Madame Ounce": [["You've lost four ounces since you came in. It's the worry."], ["You're going to ask me something. No. You've changed your mind. ...There it is again."], ["Your hat weighs six ounces. Your opinion of it weighs nine."], ["I guessed a baby this morning. I was out by a sock."]],
+	"fair/Lonnie": [["I'd vote for you, pal. But I'd want to see you throw first."], ["The big bear's not for sale, pal. The big bear's holding up the tent."], ["It's all skill, pal. Mostly mine."], ["The bottles aren't glued down. Who said glued? ...It's jam."]],
+	"fair/Nan": [["You'd look lovely in butter, dear. It's the beard. It holds."], ["I did the last mayor. We had him on toast."], ["Nobody breathe on the cow."], ["It's a cold room, it's quiet, and it's full of butter. I've been asked to Paris, dear. Why would I GO?"]],
+	"fair/Skip": [["Whatever. I'm voting for the wheel."], ["Some lady's been on six times. She says it's cheaper than her apartment."], ["There's a green button and a red button. I've got, like, a really good relationship with the green one."], ["You can see the whole county from the top. It's the same as down here. But nobody asks you stuff."]],
+	"fair/Chuck": [["TESTING! TESTING! IT ISN'T ON, SIR! THIS IS JUST ME!"], ["I LOST MY VOICE IN MARCH, SIR! THIS IS WHAT CAME BACK!"], ["MY WIFE SAYS I SHOUT, SIR! I SAID, \"WHAT?\""], ["THIS IS MY INDOOR VOICE, SIR! I'VE GOT AN OUTDOOR ONE! WE'RE SAVING IT FOR A FOG!"]],
+	"fair/Carl, fair": [["Politics, Norbert? I'd sooner eat."], ["Shake my hand if you like. It's mostly mustard."], ["I've done nine holes today. They were doughnuts."], ["There's a hole by the parking lot. No flag. I played it anyway. It's for a fence post."]],
 	# a Thursday in 1989
 	"Little Norb": [["I'm a SPY."], ["This is my TABLE."], ["Did you know a spider has eight eyes? It only needs TWO."]],
 	"Little Brad": [["I had FOUR cakes."], ["He won't come OUT. I said I was SORRY. I wasn't, but I SAID it."], ["That balloon's FAKE."]],

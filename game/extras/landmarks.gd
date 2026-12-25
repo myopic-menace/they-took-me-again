@@ -320,7 +320,7 @@ static func hello(s: Story, who: String) -> bool:
 	s.g.face(s.g.place.folk[who], s.g.norb)
 	var i := int(box().get("t_" + who, 0))
 	box()["t_" + who] = i + 1
-	await s.g.talk(TALK[who][i % TALK[who].size()])
+	await s.g.talk(Regulars.says(who, TALK[who], i + 1))
 	return true
 
 
@@ -392,7 +392,7 @@ static func robot(g: Game) -> void:
 	for w: String in TALK:
 		if not g.place.folk.has(w): bad.call("no " + w)
 		else:
-			for i in TALK[w].size(): await s.use("@" + w)
+			for i in Regulars.turns(w, TALK[w]): await s.use("@" + w)
 	for id: String in g.place.things.keys():
 		if id.begins_with("ld_") and not id.begins_with("ld_d_"):
 			for i in 2: await s.use(id)
