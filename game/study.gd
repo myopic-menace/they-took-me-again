@@ -531,7 +531,7 @@ func _doors(_dt: float) -> void:
 			g.bark("...What did I come in here for?")
 		else:
 			g.ui.goal(["Get the... brumella. The bumbershoe?", "My hand says \"UM\". Um WHAT?", "There's string on my finger. WHY?"][trick], "It's one of these. It's the FIRST one. I don't know how I know that.")
-			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SWEATED on it. It just says \"UM\".", "Who tied this on? Is it a CLUE?"][trick])
+			g.bark(["Umbrella umbrella umbrella brumella bramble... BANANA?", "It says \"UM\". I've SLEPT on it. It just says \"UM\".", "Who tied this on? Is it a CLUE?"][trick])
 	elif at.x > 44.0 and forgot:
 		forgot = false
 		if trick < 0: _remind()

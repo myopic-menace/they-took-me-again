@@ -329,7 +329,7 @@ func steps() -> Array:
 			await g.play(Press.new())
 			g.norb.pose = "honk"
 			Sound.play("cheer", -4.0)
-			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one, dear. And he was flat."],
+			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one. And he was flat."],
 				["Regular Steve", "I ALSO SUPPORT THE LARGE DUCK."], ["Norb", "Not ONE slip. Five questions, and he never once said \"no comment\". He's either honest, or he's the best I've ever SEEN."]])
 			g.norb.pose = "stand"
 			s.done("h_pressed")}},
