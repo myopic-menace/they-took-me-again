@@ -138,7 +138,7 @@ static func use(s: Story, id: String) -> bool:
 			put("got", 1)
 			Sound.play("item")
 			people(g.place)
-			g.ui.toast("The radio", "Hold it to a telephone pole, and turn it till it's loudest. Any pole in town will do.", Color("8ad0e8"))
+			g.ui.toast("The radio", "Hold it to any telephone pole, and turn it till it's loudest.", Color("8ad0e8"))
 			G.save()
 		"hu_spot": await _found(g)
 		"hu_box": _count(g, n)

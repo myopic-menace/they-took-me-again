@@ -4,7 +4,7 @@ extends RefCounted
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down.
 
-const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "Things turn up, in this town. You can help, or you can walk on. I don't think I CAN walk on."], "c": "ffb070"}}
+const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "People get in trouble in this town. I can help, or walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the ROAD.", "Sort out ten bits of trouble in the street."]}
 
 ## A goose has got it: [whose, what, what they shout, what he says, what they say when it's back]

@@ -102,6 +102,10 @@ func go():
 				for i in range(int(pen["in"].position.x * 2), int(pen["in"].end.x * 2)):
 					if pen.shut and not seen.has(p.cell(p.nearest_free(Vector3(i * .5 + .25, 0, j * .5 + .25)))): bad.append("shut in at %d, %d" % [i, j])
 		bad.append_array(load("res://extras/closed.gd").wrong(p))
+		var once := {} # two files each building the same place puts two of everything in it
+		for r in p.rooms:
+			if once.has([r.house, r.rect]): bad.append("two of the room " + r.name)
+			once[[r.house, r.rect]] = true
 		for k in p._still.get_children(): # bars and fences stop him
 			if k.has_meta("kind") and k.get_meta("kind") in p.BARS and not p.hits(k.position, 0.1): bad.append("walks through " + k.get_meta("kind"))
 		for h in load("res://loot.gd").HATS:

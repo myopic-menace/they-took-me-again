@@ -249,7 +249,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"et_shade":
 			m.size = Vector3.ZERO
 			m.box(v(0, 0.1, 0), v(1.7, 0.18, 0.5), Color("2a6a4a"), 0, 0.15).box(v(0, 0.0, 0), v(1.6, 0.03, 0.42), Color("fff0c0"), 0, 1.6)
-			for x: float in [-0.7, 0.7]: m.bar(v(x, 0.18, 0), v(x, 0.7, 0), 0.012, Color("c8a040"))
+			for x: float in [-0.7, 0.7]: m.bar(v(x, 0.18, 0), v(x, 0.7, 0), 0.025, Color("c8a040"))
 			m.light(v(0, -0.1, 0), Color("ffe8b0"), 1.2, 3.6)
 		"et_cues":
 			m.size = Vector3.ZERO

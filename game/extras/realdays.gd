@@ -196,6 +196,7 @@ static func tick(g: Game, dt: float) -> void:
 	# somewhere quiet, a few seconds after the last thing
 	_quiet = _quiet + 0.25 if ready_(g) and g.norb.speed < 5.0 and g.ui.toasts.get_child_count() == 0 and Trouble.ev.is_empty() else 0.0
 	if _quiet < 6.0: return
+	if k in ["eve", "xmas"] and g.place.key == "pudding" and g.place.inside_house == "": return # it snows while he's in somewhere, never while he's looking
 	_quiet = 0.0
 	await tell(g, k)
 

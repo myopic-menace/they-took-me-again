@@ -193,7 +193,7 @@ func steps() -> Array:
 			s.done.call_deferred("ap_landed"),
 		"on": {}},
 
-	{"id": "ap_show", "aside": true, "no_cases": true, "place": "airport", "spot": "runway", "turn": 0.0, "hour": 21.0, "goal": "Escape down the runway", "sub": "There's lights. There's a crowd. There's got to be a plane at the end of it.", "at": "ap_strip", "need": ["ap_strutted"],
+	{"id": "ap_show", "aside": true, "no_cases": true, "place": "airport", "spot": "runway", "turn": 0.0, "hour": 21.0, "goal": "Escape down the runway", "sub": "There's got to be a plane at the end of it.", "at": "ap_strip", "need": ["ap_strutted"],
 		"cast": folk,
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.8)

@@ -773,6 +773,7 @@ func case_line(text: String, sub: String) -> void:
 		return
 	case_label.text = text
 	case_sub.text = sub
+	case_sub.visible = sub != ""
 	if case_box.size.y > case_box.get_combined_minimum_size().y:
 		case_box.size.y = 0
 
@@ -1127,8 +1128,8 @@ func _point(at: Vector3, col: Color) -> void:
 ## Once the thing's on the screen it's right over it, and points nowhere but down.
 func points(at: Vector3) -> Array:
 	var p := stage.to_screen(at)
-	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
-	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().grow(20))
+	var r := Rect2(Vector2(70, 90), (size - Vector2(140, 170)).max(Vector2.ONE))
+	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().abs().grow(20))
 	var under := func(v: Vector2) -> bool: return boxes.any(func(b: Rect2) -> bool: return b.has_point(v))
 	if r.has_point(p) and not under.call(p - Vector2(0, 14)): return [p - Vector2(0, 14), Vector2.ZERO]
 	var c := size / 2

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.64.0"
+const VERSION := "0.65.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -449,7 +449,7 @@ func pause(why := "") -> void:
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
-			m_.robot = true # it knows how to finish by itself
+			skip(m_)
 			back.call(), 0, "The story goes on just the same."])
 		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Easier, for this one only."])
 	elif story.skippable():
@@ -834,6 +834,12 @@ func hush() -> void:
 
 ## Whether he had Norb finish the last one by himself ("Skip this bit"). It counts as done, but nobody pays full price for it.
 var skipped := false
+
+
+## It knows how to finish by itself, as long as nobody goes on pressing things.
+func skip(m: Mini) -> void:
+	m.robot = true
+	m.set_process_input(false)
 
 
 ## Stars for a paid job: whoever skipped it gets the least there is for having done it.
@@ -1536,17 +1542,24 @@ func _process(dt: float) -> void:
 		G.save(true)
 	_medal += dt
 	if _medal > 7.0 and not tied() and G.special == "":
-		_medal = 0.0
-		if G.hero == "Norb": Medals.give(self)
+		if G.hero != "Norb": _medal = 0.0
+		elif robot:
+			_medal = 0.0
+			Medals.give(self)
+		elif Medals.some(self): _medal = 0.0
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
-	_reach()
+	_reach(dt)
+	if norb == null or place == null: return
 	_moods(dt)
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):
-		to += Bike.look(dt) if Bike.on else norb.facing() * minf(norb.speed, 3.0) * 0.18
+		_ahead = _ahead.lerp(norb.facing() * minf(norb.speed, 4.8) * 0.36, 1.0 - exp(-dt * 2.4)) if not Bike.on else Vector3.ZERO
+		to += Bike.look(dt) if Bike.on else _ahead
+	else: _ahead = Vector3.ZERO
+	stage.wide = lerpf(stage.wide, 0.13 * clampf(Bike.speed / Bike.TOP, 0.0, 1.0) if Bike.on and not tied() else 0.0, 1.0 - exp(-dt * 1.6))
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * 5.0))
 	RenderingServer.global_shader_parameter_set("player_at", norb.position)
 	torch.light_energy = lerpf(torch.light_energy, (3.0 if G.did("torch_on") else 0.0) * (1.0 if sin(Time.get_ticks_msec() * 0.011) > -0.985 else 0.4), 0.3)
@@ -1562,10 +1575,10 @@ func _process(dt: float) -> void:
 	var on_case := Track.on_case() or way_to != ""
 	var todays := Today.corner() if way_to == "" and G.follow == "" and Track.story_goal() == "" else ["", ""]
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
-	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "Till I'm there. Then it's back to what I was doing.")
+	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "")
 	elif todays[0] != "": ui.case_line(todays[0], todays[1])
 	else: ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
-	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s Change") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
+	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s The Files") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
@@ -1583,6 +1596,7 @@ func _process(dt: float) -> void:
 
 
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
+var _ahead := Vector3.ZERO # what's in front of him matters more than what's behind, so the camera leans that way
 var _running := false
 var _puffing := false # he ran, this step
 var _stood := Vector3.ZERO # where he was, a frame ago
@@ -1643,7 +1657,7 @@ func _move(dt: float) -> void:
 			return
 	if step.length() > 0.0001:
 		var before := norb.position
-		norb.position = place.slide(norb.position, step)
+		norb.position = place.round_off(norb.position, step) if not robot else place.slide(norb.position, step)
 		norb.speed = (norb.position - before).length() / maxf(dt, 0.0001)
 		if norb.speed > 0.4: norb.turn(atan2(step.x, step.z))
 		if norb.pose in ["sit", "lie", "type"]:
@@ -1691,6 +1705,9 @@ func _excuse_me(dt: float) -> void:
 const ROUND := 0.5 # how close he gets to anybody
 
 
+const SECOND := ["sp_catalog"] # it's right up against something he'd rather have: the cat
+
+
 func _in_reach(id: String) -> float:
 	var q: Dictionary = place.things[id]
 	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
@@ -1701,36 +1718,92 @@ func _in_reach(id: String) -> float:
 	var there: Vector3 = q.at + (norb.position - q.at).limit_length(q.get("near", 0.1))
 	if not q.has("door") and not place.clear(norb.position, there):
 		return 99.0
-	return d.length() - (0.55 if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0)
+	return d.length() - (0.4 + 0.4 * smoothstep(0.6, 0.95, norb.facing().dot(d.normalized())) if norb.facing().dot(d.normalized()) > 0.5 else 0.0) - ((1.0 if norb.facing().dot(d.normalized()) > 0.3 else 0.25) if story.wants(id) else 0.0) - (0.8 if id in _aims else 0.0) - (0.2 if id.begins_with("@") else 0.0) + (0.5 if id.begins_with("x_") or id.begins_with("so_") or Life.WHO.has(id.substr(1)) else 0.0) + (0.45 if id in SECOND else 0.0)
 
 
 var _about: Array[String] = [] # what's close enough to bother with, out of the thousand things in town, and everybody
 var _about_was: Array = []
-var _about_for := 0
+var _about_ids: Array = []
+var _about_next: Array[String] = [] # what's been found of the next lot, and how far through them all it's got
+var _about_at := 0
+var _about_from := Vector3.ZERO # where he was when it began on them
 
 func _look_about() -> void:
-	_about_for -= 1
 	var was := _about_was
-	if _about_for > 0 and was[0] == place and was[1] == place.things.size() and (was[2] as Vector3).distance_squared_to(norb.position) < 1.0: return
-	_about_for = 12
-	_about_was = [place, place.things.size(), norb.position]
-	_about.clear()
-	for id: String in place.things:
-		var q: Dictionary = place.things[id]
-		if id.begins_with("@") or Vector2(q.at.x - norb.position.x, q.at.z - norb.position.z).length() < q.reach + 3.0: _about.append(id)
+	if was.is_empty() or was[0] != place or robot and was[1] != place.things.size() or (was[2] as Vector3).distance_squared_to(norb.position) > 9.0: # all of them
+		_about_was = [place, place.things.size(), norb.position]
+		_about_ids = place.things.keys()
+		_about = _close_by(0, _about_ids.size())
+		_about_next = []
+		_about_at = 0
+		_about_from = norb.position
+		place.fresh.clear()
+		return
+	if not place.fresh.is_empty(): # what's only just been put down, straight away
+		for id in place.fresh:
+			if id not in _about: _about.append(id)
+			if id not in _about_next: _about_next.append(id)
+		place.fresh.clear()
+	var each := ceili(_about_ids.size() / 8.0) # or else an eighth of them each frame: all of them every so often is a hitch
+	_about_next += _close_by(_about_at, _about_at + each)
+	_about_at += each
+	if _about_at < _about_ids.size(): return
+	if was[1] != place.things.size():
+		was[1] = place.things.size()
+		_about_ids = place.things.keys()
+	was[2] = _about_from
+	_about_from = norb.position
+	_about = _about_next
+	_about_next = []
+	_about_at = 0
 
 
-func _reach() -> void:
+func _close_by(from: int, till: int) -> Array[String]:
+	var l: Array[String] = []
+	var x := norb.position.x
+	var z := norb.position.z
+	for i in range(from, mini(till, _about_ids.size())):
+		var id: String = _about_ids[i]
+		var q: Variant = place.things.get(id)
+		if q == null: continue
+		var far: float = q.reach + 3.0
+		var at: Vector3 = q.at
+		if absf(at.x - x) < far and absf(at.z - z) < far or id.begins_with("@"): l.append(id)
+	return l
+
+
+var _verb := ""
+var _verb_of := ""
+var _verb_for := 0
+
+## Which one he'd use from here, facing this way. What it was a moment ago stays, unless something's clearly nearer, so it
+## doesn't flicker between two of them.
+func _nearest(was := "") -> String:
+	var got := ""
+	var best := 90.0
+	for id in _about:
+		if not place.things.has(id): continue
+		var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) - (0.12 if id == was else 0.0) # whatever it's parked by comes first
+		if d < best and story.usable(id):
+			best = d
+			got = id
+	return got
+
+
+var _pressed := 0.0 # he pressed the button a step too soon: it still counts for this long
+
+func _reach(dt := 0.0) -> void:
+	var was := near
 	near = ""
+	_pressed = maxf(0.0, _pressed - dt)
 	if not tied() and locker == "":
-		var best := 90.0
 		_look_about()
-		for id in _about:
-			if not place.things.has(id): continue
-			var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) # whatever it's parked by comes first
-			if d < best and story.usable(id):
-				best = d
-				near = id
+		near = _nearest(was)
+		if _pressed > 0.0 and near != "" and not Bike.on and ui.over.get_child_count() == 0:
+			_pressed = 0.0
+			use(near)
+			return
+	else: _pressed = 0.0
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on):
@@ -1744,7 +1817,12 @@ func _reach() -> void:
 		_prompt_at(norb.position + Vector3(0, 2.3, 0))
 	elif near != "" and not (Bike.on and Bike.speed > 3.0):
 		ui.prompt.visible = ui.over.get_child_count() == 0
-		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), story.verb(near)]
+		_verb_for -= 1
+		if near != _verb_of or _verb_for <= 0 or robot: # there are ninety files to ask, and it hardly ever changes
+			_verb_of = near
+			_verb_for = 12
+			_verb = story.verb(near)
+		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
 		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
 	else:
 		ui.prompt.visible = false
@@ -1775,11 +1853,12 @@ func _prompt_at(p: Vector3) -> void:
 
 
 func _tint(n: Node3D, a: float) -> void:
+	var c := Color(1.0, 0.95, 0.85, a) if n is Person else Color(0.75, 1.0, 0.85, a) # green looks ill on a face
 	if n is MeshInstance3D:
-		n.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+		n.set_instance_shader_parameter("flash", c)
 	else:
 		for m in n.find_children("*", "MeshInstance3D", true, false):
-			m.set_instance_shader_parameter("flash", Color(0.75, 1.0, 0.85, a))
+			m.set_instance_shader_parameter("flash", c)
 
 
 func use(id: String) -> void:
@@ -1844,6 +1923,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			Sound.play("door")
 		elif near != "":
 			use(near)
+		elif norb.speed > 0.5: _pressed = 0.22
 	elif e.is_action_pressed("g_sneak"):
 		norb.sneaking = not norb.sneaking
 	elif e.is_action_pressed("g_pause"):

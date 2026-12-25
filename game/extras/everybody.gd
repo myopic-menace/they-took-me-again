@@ -304,7 +304,7 @@ func _turn_off(k: String) -> void:
 	G.flags["ev_off_" + k] = true
 	box()["off"] = maxi(int(box().get("off", 0)), _off())
 	g.bark(ON[k][1])
-	if _off() == ON.size(): g.ui.toast("Everything's off", "The gas, the lights, the lawn and the music. Somebody had to.", UI.GREEN)
+	if _off() == ON.size(): g.ui.toast("Everything's off", "The gas, the lights, the lawn and the music.", UI.GREEN)
 	_sub()
 
 

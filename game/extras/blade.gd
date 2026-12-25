@@ -181,7 +181,7 @@ static func _open(s: Story) -> void:
 		["Norb", "It's a DISCIPLINE, Mother!"],
 		["Mom", "Well, do it out past the car, where it won't get on the laundry."]])
 	Sound.play("clue")
-	g.ui.toast("The Way of the Blade", "There's a television at the top of the driveway now. Seven tapes. One of them's in it.", UI.AMBER)
+	g.ui.toast("The Way of the Blade", "There's a television at the top of the driveway now. Seven tapes.", UI.AMBER)
 	G.save()
 
 
@@ -215,7 +215,7 @@ static func _television(s: Story) -> void:
 	box()["done"] = k + 1
 	await g.talk(_after(k))
 	Sound.play("win")
-	g.ui.toast("He's earned the %s" % TAPES[k].tape, "Lesson %d of %d. He's wearing it around his bathrobe cord." % [k + 1, TAPES.size()] if k < 6 else "There's nothing after duct tape.", Color("ffd27a"))
+	g.ui.toast("He's earned the %s" % TAPES[k].tape, "Lesson %d of %d" % [k + 1, TAPES.size()] if k < 6 else "That's all of them", Color("ffd27a"))
 	Traits.learn("cardio", 4.0)
 	G.save()
 	people(g.place) # the next one might be round the corner

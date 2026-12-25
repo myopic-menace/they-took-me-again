@@ -9,7 +9,7 @@ const NIGHT := 60.0
 ## Places where time goes by. Everywhere else has a time of its own.
 const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school", "longbox", "up_town", "bk_woods"]
 ## Steps of the story with a time of day in them.
-const HOLD := ["cf_ask", "cf_show", "post", "cows_look", "circle", "card", "plate", "bus", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "tail", "bowl", "lane13", "signs"]
+const HOLD := ["cf_show", "post", "cows_look", "circle", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "tail", "bowl", "lane13", "signs"]
 ## Steps where the day goes all the way round. In the rest of them it waits in the evening, for what happens next.
 const ROUND := ["pie", "parts", "tune", "sheriff", "camera", "photos", "cow_plan", "suit", "after"]
 ## Steps that want the dark, and between when. If it's dark already, it stays as late as it is.
@@ -148,7 +148,7 @@ static func pass_(g: Game, dt: float) -> void:
 	if light(was) != light(h): g.retune()
 	if dark(h) and not dark(was) and whole() and not box().get("told", false) and not Pace.sub("told").has("hours") and G.place == "pudding":
 		box()["told"] = true
-		Pace.later("It gets dark now", "People go home, and some of the shops shut. Anybody you need stays up. Lying down in the basement skips the rest of it.", Color("8a9ae8"))
+		Pace.later("It gets dark now", "Some of the shops shut. Anybody you need stays up. Lying down in the basement skips it.", Color("8a9ae8"))
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])
@@ -207,6 +207,8 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	var p := g.place
 	if not whole(): push_error("ROBOT FAILED: there's no night")
+	for id: String in ["card", "plate", "bus", "cf_ask"]: # he does cases in these, so the day goes by
+		if id in HOLD: push_error("ROBOT FAILED: the clock stands still in " + id)
 	for who: String in SHIFTS:
 		if who not in Astir.FOLK and who not in MORE: push_error("ROBOT FAILED: nobody moves %s" % who)
 		for q: Array in SHIFTS[who]:

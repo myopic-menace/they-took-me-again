@@ -678,6 +678,7 @@ func _wanted() -> Dictionary:
 		var n := Cases.next(k)
 		if n.is_empty() or not _here(n): continue
 		var at: String = (n.at as String).get_slice(":", (n.at as String).count(":"))
+		if k != G.follow and int(G.cases.get(k, 0)) == 0 and at.begins_with("@") and Astir.strolling(g.place, at.substr(1)): continue # not in the street. When they're back where it is
 		if not _want.has(at): _want[at] = k
 		if n.has("either"):
 			var other: String = Cases.find(k).stops[int(G.cases.get(k, 0)) + 1].at
@@ -1042,7 +1043,21 @@ func usable(id: String) -> bool:
 
 func wants(id: String) -> bool:
 	var c := case_at(id)
-	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or Extras.wants(id)
+	return now.get("on", {}).has(id) or c != "" and Pace.marks(c) and id not in TWINS.values() or (id == "radio" and G.did("heard") and not OnAir.next("basement").is_empty()) or (id == "wpudmic" and not OnAir.next("hill").is_empty()) or _they_want(id)
+
+
+## The files in extras/ get asked a few times a second, and not every frame: there are a lot of them, and it's for everybody he
+## stands near.
+var _asked := {}
+var _asked_at: Array = []
+func _they_want(id: String) -> bool:
+	if g.robot: return Extras.wants(id)
+	var at := [int(G.seconds * 4.0), G.place, G.step, g.busy]
+	if at != _asked_at:
+		_asked_at = at
+		_asked.clear()
+	if not _asked.has(id): _asked[id] = Extras.wants(id)
+	return _asked[id]
 
 
 func verb(id: String) -> String:
@@ -1371,6 +1386,7 @@ func muse() -> String:
 		l = ["It smells like a dentist's fish tank.", "Best day of my life. Worst day of my life. Tuesday.", "Nobody on the forum is going to believe the carpet."]
 	elif G.place == "home":
 		l = ["Another planet, and there's STILL a gift shop.", "My knees feel great here.", "I wish I'd charged something. Anything."]
+	if G.place == "basement": l = l.filter(func(t: String) -> bool: return "chair" not in t and "drone" not in t) # it's right there, and there's no sky
 	l = Thinking.with(self, l)
 	var fresh := l.filter(func(t: String) -> bool: return t not in _mused)
 	if fresh.is_empty():
@@ -1654,7 +1670,7 @@ func _hello(who: String) -> void:
 	if who == "Sheriff Buckley" and Petty.ready() and cases_open() and not G.petty.has("solved") and not G.did("petty_told"):
 		G.flags["petty_told"] = true
 		await g.talk([["Sheriff Buckley", "You've got time on your hands, son. I've got a drawer."], ["Norb", "What kind of drawer?"], ["Sheriff Buckley", "The petty kind. Bottom of the filing cabinet. Little things. Nobody ever solves them."], ["Norb", "...Nobody?"], ["Sheriff Buckley", "Help yourself."]])
-		g.ui.toast("The Petty Drawer", "The filing cabinet, in the Sheriff's office. There's a different one in there every time.", UI.AMBER)
+		g.ui.toast("The Petty Drawer", "The filing cabinet, in the Sheriff's office. A different one every time.", UI.AMBER)
 		return
 	if not wx.is_empty():
 		g.face(g.place.folk[who], g.norb)
@@ -1951,8 +1967,9 @@ func _one() -> Array:
 			done("eyes")},
 
 	{"id": "waiting", "place": "ship", "back": "exam", "goal": "Take a number", "sub": "Through the sliding door. This is still a dream come true.", "at": func() -> String: return "ticket" if not G.has("ticket") else "@Vleem", "need": ["served"], "gives": ["ticket"],
-		"goals": [["served", "Take a number", "Through the sliding door. This is still a dream come true."]],
+		"goals": [["numbered", "Take a number", "Through the sliding door. This is still a dream come true."], ["served", "Talk to the receptionist", "There's a line. You're all of it."]],
 		"cast": func() -> void:
+			if G.has("ticket"): G.flags["numbered"] = true
 			g.place.person("Plorb", 5.2, 8.6, 60)
 			g.place.person("Vleem", 20.4, 9.6, 180 + 180, "stand")
 			g.place.person("Vleem 2", 14.2, 5.2, 0, "sit")
@@ -1963,7 +1980,7 @@ func _one() -> Array:
 					return
 				g.give("ticket")
 				await g.talk([["Norb", "Number 812,556,071. Now serving... 4."], ["Norb", "I've been to this DMV."], ["Norb", "There's a rack of forms, all taken. Except one slot. 88-B. That's full to the TOP. It's got dust on."]])
-				g.ui.goal("Talk to the receptionist", "There's a line. You're all of it."),
+				done("numbered"),
 			"@Vleem 2": func() -> void:
 				await g.talk([["Vleem 2", "Number five. I'm next. I've been next since I was little."]]),
 			"@Vleem": func() -> void:
@@ -2136,7 +2153,7 @@ func _two() -> Array:
 			g.loose()
 			done("told")}},
 
-	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "The Sheriff wants a photo, in focus. East on Maple Street, past the square, by the sign that buzzes.", "at": "@Kiran", "need": ["asked_kiran"],
+	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "The Sheriff wants a photo, in focus. East on Maple Street, past the square.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
 			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you EXPOSURE. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."]])
 			var taped := RealDays.today() == "xmas" and str(RealDays.box().get("gift", "")) != "" and Purse.cash() >= 11 # he may well have it on him, today of all days
@@ -2149,7 +2166,7 @@ func _two() -> Array:
 			await g.ui.fade(1.0, 0.4)
 			done("asked_kiran")}},
 
-	{"id": "job", "place": "pudding", "hour": 12.0, "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "The camera's eleven dollars, and she's hiring. She's got an apron out. It's my SIZE.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
+	{"id": "job", "place": "pudding", "hour": 12.0, "spot": "diner", "turn": 180.0, "goal": "See Wanda at The Greasy Comet", "sub": "The camera's eleven dollars, and she's hiring.", "at": "@Wanda", "need": ["hired"], "cast": func() -> void: _brad_booth(),
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.5)
 			await g.talk([["Norb", "(That was a VERY long red light. I got through capacitors, and most of resistors.)"], ["Norb", "(He said \"huh\" twice. I think that's how it STARTS, with people.)"]]),
@@ -2505,7 +2522,7 @@ func _three() -> Array:
 			g.loose()
 			done("stack")}},
 
-	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "sub": "They've got Mom's Tupperware, up there. Gus would know how they pick a cow. He's never far from one.", "at": "@Gus", "need": ["plan"],
+	{"id": "cow_plan", "place": "farm", "hour": 12.0, "back": "gus", "goal": "Ask Gus how they pick the cows", "sub": "They've got Mom's Tupperware. Gus would know how they pick a cow.", "at": "@Gus", "need": ["plan"],
 		"on": {"@Gus": func() -> void:
 			await g.talk([["Norb", "Gus, I've got to get back up there. They've got my mother's Tupperware."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"], ["Norb", "Never mind. I've got a PLAN. I'm going up there in DISGUISE."]])
 			var as_ := await g.ask(["\"I'll go up as a CHAIR.\"", "\"I'll go up as a RANGER.\"", "\"I'll go up as ME. Again.\""])
@@ -2585,7 +2602,7 @@ func _three() -> Array:
 			g.loose()
 			done("met47")}},
 
-	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "They won't let a cow into Records. Try the lockers, two doors down. Watch the guard.", "at": func() -> String: return "locker0" if not G.looked.has("locker_0") and not g.robot else ("locker4" if not G.looked.has("locker_4") and not g.robot else "locker2"), "need": ["lanyard"], "gives": ["lanyard"],
+	{"id": "lanyard", "place": "ship", "back": "cow", "goal": "Find a staff lanyard", "sub": "Try the lockers, two doors down. Watch the guard.", "at": func() -> String: return "locker0" if not G.looked.has("locker_0") and not g.robot else ("locker4" if not G.looked.has("locker_4") and not g.robot else "locker2"), "need": ["lanyard"], "gives": ["lanyard"],
 		"cast": func() -> void:
 			_ship_doors(["cow_door", "locker_door"])
 			g.guard("Guard", "Guard", [Vector3(24, 0, 13.6), Vector3(45, 0, 13.6)], {"speed": 1.7}),
@@ -2744,7 +2761,7 @@ func _four() -> Array:
 			"@Mom": func() -> void:
 				await g.talk([["Mom", "Don't get the mail, hon. I'll get the mail. I like the mail."], ["Norb", "...I bet you do."]])}},
 
-	{"id": "tail", "tune": "noir", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true, "verbs": {"tailcookie": "Look at the evidence"}, "on": {"tailcookie": _dead_drop, "@Mom, bowling": func() -> void: g.bark("If I say hello now, I'll never KNOW.")},
+	{"id": "tail", "tune": "noir", "no_cases": true, "place": "pudding", "spot": "table", "turn": 180.0, "hour": 19.4, "goal": "Follow Mom to the bowling alley", "at": func() -> String: return "@Mom, bowling" if g.place.folk.has("Mom, bowling") and not g.robot else "lanesdoor", "need": ["tailed"], "mom_away": true, "verbs": {"tailcookie": "Look at the evidence"}, "on": {"tailcookie": _dead_drop, "@Mom, bowling": func() -> void: g.bark(Fresh.of(["If I say hello now, I'll never KNOW.", "No. You don't TAP a suspect.", "Close enough to smell the casserole. That's TOO close.", "Not a word, Norbert. Not even \"hi\"."]))},
 		"cast": func() -> void: _mom_walk(),
 		"run": func() -> void:
 			g.norb.position = g.place.spots["porch"] + Vector3(-2.2, 0, -0.2)

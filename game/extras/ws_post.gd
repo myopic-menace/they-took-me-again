@@ -78,7 +78,7 @@ static func use(s: Story, id: String) -> bool:
 	put("rounds", at("rounds") + 1)
 	put("best", maxi(at("best"), stars))
 	G.points += stars
-	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters have got there." % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
+	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters" % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
 	if stars == 0: g.bark("The wind had other ideas. I've got other ideas TOO.")
 	G.save()
 	return true

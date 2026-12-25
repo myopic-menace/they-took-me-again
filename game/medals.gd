@@ -147,13 +147,43 @@ const APART := 45.0 # seconds between them
 static var _at := -INF
 
 static func give(g: Game) -> void:
+	if not _first(g): _hand_out(g, LIST.keys().filter(_due))
+
+
+static func _due(id: String) -> bool: return not G.looked.has("medal_" + id) and earned(id)
+
+
+## What comes before any medal. True if there was something.
+static func _first(g: Game) -> bool:
 	if Settings.claus and "clausfedora" not in G.owned and G.did("daylight"):
 		G.owned.append("clausfedora")
 		Sound.play("win")
 		g.ui.toast("New hat: The Claus", "It's in his coat. He doesn't know how it got there.", Color("ff8a7a"))
-		return
-	if _recount(g): return
-	var due := LIST.keys().filter(func(k: String) -> bool: return not G.looked.has("medal_" + k) and earned(k))
+		return true
+	return _recount(g)
+
+
+static var _on := 0 # how far down the list he's got
+static var _so_far: Array = []
+
+## The same thing while he's out walking, a few of them to a frame: there are hundreds, and all of them at once is a hitch, every
+## few seconds. True when he's been through them all.
+static func some(g: Game) -> bool:
+	if _on == 0:
+		_so_far = []
+		if _first(g): return true
+	var l: Array = LIST.keys()
+	var till := Time.get_ticks_usec() + 300
+	while _on < l.size() and Time.get_ticks_usec() < till:
+		if _due(l[_on]): _so_far.append(l[_on])
+		_on += 1
+	if _on < l.size(): return false
+	_on = 0
+	_hand_out(g, _so_far.filter(_due)) # it may be another save by now
+	return true
+
+
+static func _hand_out(g: Game, due: Array) -> void:
 	if due.is_empty() or not g.robot and G.seconds >= _at and G.seconds - _at < APART: return # any more of them can wait, and come together
 	_at = G.seconds
 	if due.size() > 4: # a coat that's older than the medals are

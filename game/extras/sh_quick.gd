@@ -16,7 +16,7 @@ const LOOKS := {
 	"Edith": {"skin": "ecc8b0", "hair": "f0f0f0", "hair_style": "short", "top": "5a6a3a", "pat": 14, "legs": "4a5030", "wide": 1.12, "tall": 0.82},
 	"Mabel": {"skin": "f4c8b0", "hair": "e8c870", "hair_style": "pony", "top": "4a7ac0", "sleeves": "f8f0f0", "legs": "4a7ac0", "belly": 0.4, "tall": 0.95},
 	"Juno": {"skin": "6a4434", "hair": "201a1c", "hair_style": "pony", "top": "3a6a9a", "legs": "2a2e3a", "badge": true, "tall": 1.0},
-	"Mr. Fenn": {"skin": "ecccb8", "hair": "6a6460", "hair_style": "short", "top": "f4f4f0", "legs": "4a4a50", "tie": "8a3a3a", "glasses": "3a3a40", "tall": 1.05},
+	"Mr. Fenn": {"skin": "ecccb8", "hair_style": "short", "top": "f4f4f0", "legs": "4a4a50", "tie": "8a3a3a", "tall": 1.05, "hair": "c4bcae"},
 	"Bruno": {"skin": "c89470", "hair": "1e1a1c", "hair_style": "short", "beard": "tache", "top": "c8483a", "apron": "f4f0e8", "legs": "3a3a44", "belly": 0.5, "wide": 1.1, "tall": 1.03},
 	"Odessa": {"skin": "5e3c2e", "hair": "c0c0c8", "hair_style": "bun", "top": "4a6090", "legs": "2a3450", "badge": true, "glasses": "c8a040", "tall": 0.97}}
 const MEDALS := {"sh_pocket": ["Deep Pockets", "Six new pockets. I'm not carrying anything else. I'm just carrying it in more PLACES.", "Have six pockets sewn into the coat at Let It Out."],

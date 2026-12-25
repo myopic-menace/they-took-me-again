@@ -76,7 +76,7 @@ static func plant(p: Place) -> void:
 	p.put("mixer", 77.6, 11.2, 0, {"t": "DOUGH", "c": "f0dca0"})
 	p.put("boxes", 57.0, 23.2, 0, {"t": "TAMMY"})
 	p.put("boxes", 59.4, 23.6, 0, {"t": "HANK"}, u("gt_boxes", "Boxes", "One for Tammy. One for Hank. Same box. I KNEW it."))
-	p.put("notice", 55.6, 8.0, 0, {"t": "THIS IS A WALL", "w": 1.4, "h": 0.6, "px": 0.18}, u("gt_notice", "A notice", "\"THIS IS A WALL. PLEASE TREAT IT AS A WALL.\" There's an arrow.", {"free": true, "reach": 1.8}))
+	p.put("notice", 55.1, 8.0, 0, {"t": "THIS IS A WALL", "w": 1.4, "h": 0.6, "px": 0.18}, u("gt_notice", "A notice", "\"THIS IS A WALL. PLEASE TREAT IT AS A WALL.\" There's an arrow.", {"free": true, "reach": 1.8}))
 	# accounts
 	for q: Array in [[36.0, 13.0, "type", "gt_hen", {"glasses": 1, "knit": "7a9ab8"}], [41.6, 13.0, "phone", "gt_hen2", {"phone": 1, "c": "e8dcc8"}], [47.2, 13.0, "sum", "", {"c": "8a4a2a", "tie": 1}], [36.0, 18.6, "sum", "", {"c": "e8dcc8", "hat": 1}], [41.6, 18.6, "type", "", {"knit": "c87a9a"}]]:
 		var o: Dictionary = {"job": q[2]}

@@ -204,7 +204,7 @@ func steps() -> Array:
 				["Glorna", "..."], ["Glorna", "You'll be home by supper. Whatever a supper is. You explained it twice."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, dear. She's got a VERY good costume."]])
 			s.done("z_leave")}},
 
-	{"id": "z_tube", "hero": "Zib", "no_cases": true, "place": "home", "back": "hall", "goal": "Go to Human-Con", "sub": "The tube to the Civic Dome's on the plaza. Outside. Past all the sky.", "at": "home:contube", "need": ["z_there"],
+	{"id": "z_tube", "hero": "Zib", "no_cases": true, "place": "home", "back": "hall", "goal": "Go to Human-Con", "sub": "The tube to the Civic Dome's on the plaza. Outside.", "at": "home:contube", "need": ["z_there"],
 		"cast": folk,
 		"arrive": func(p: String) -> void:
 			if p == "home" and not G.did("z_sky"):
@@ -328,7 +328,7 @@ func steps() -> Array:
 			g.ui.toast("Coat hanger", "Copper core. It smells like a different planet.", UI.AMBER)
 			s.done("z_hanger")}},
 
-	{"id": "z_wand", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Find double A batteries", "sub": "The only two on the planet are in the Museum of Man. In the Magic Wand. It's shut.", "at": "home:case1", "need": ["z_batteries"], "hour": 22.0,
+	{"id": "z_wand", "hero": "Zib", "no_cases": true, "place": "con", "back": "door", "goal": "Find double A batteries", "sub": "The only two are in the Museum of Man. It's shut.", "at": "home:case1", "need": ["z_batteries"], "hour": 22.0,
 		"cast": func() -> void:
 			folk()
 			if G.place == "home":

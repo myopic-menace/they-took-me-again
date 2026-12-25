@@ -484,7 +484,7 @@ func _steps() -> Array:
 			await begin()
 			s.done("mn_told")}},
 
-	{"id": "mn_night", "aside": true, "no_cases": true, "place": LOT, "back": "line", "goal": "Get to the front of the line by midnight", "sub": "Everything takes half an hour. The ones who'd rather be home will SAY so, if I listen. The big fans will save my place, if I know my facts.", "at": func() -> String: return next(), "need": ["mn_doors"],
+	{"id": "mn_night", "aside": true, "no_cases": true, "place": LOT, "back": "line", "goal": "Get to the front of the line by midnight", "sub": "Everything takes half an hour. Some want to go home, and some will save my place.", "at": func() -> String: return next(), "need": ["mn_doors"],
 		"cast": func() -> void:
 			if G.place != LOT: return
 			if night.is_empty(): deal()
@@ -503,7 +503,7 @@ func _steps() -> Array:
 				s.done("mn_read")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "The small one, outside Circuit Barn. It goes to the big one, any night.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to the big one, any night.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			night = {}
 			G.flags["resume_spot"] = "circuit"

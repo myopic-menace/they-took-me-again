@@ -10,7 +10,7 @@ extends RefCounted
 ## Extras.box("goings"): "now" (which one), "part" 0 to 2, "due" when the next part starts, "a" what he said first, "e" how it ends,
 ## "found" [0, 1], "seen" he's been told about this part, "said" [what people have told him], "ends" {id: ending}, "all" [id + ending]
 
-const NEWS := {"goings": {"when": ["card", 4], "in": "pudding", "say": ["Something's always going on", "Things turn up in this town, and stay a while. What becomes of them depends on ME. That's a lot of PRESSURE."], "c": "c8b0ff"}}
+const NEWS := {"goings": {"when": ["card", 4], "in": "pudding", "say": ["Something's always going on", "Things turn up, and stay a while. What becomes of them depends on ME."], "c": "c8b0ff"}}
 const MEDALS := {"go_all": ["Man About Town", "Twelve things went on. I was in the WAY of all of them.", "See how all twelve goings on in town turn out."], "go_truth": ["There's Always A Reason", "It's never the reason you'd LIKE.", "Get to the truth of five goings on."]}
 const REST := 240.0 # seconds between one thing and the next
 const LATER := 170.0 # and between one part and the next
@@ -412,6 +412,7 @@ static func _furnish(g: Game, p: Place = null) -> void:
 	var key := str(w)
 	if _put == key: return
 	var all := true
+	var up: Array[Node3D] = [] # what's new
 	for t: String in p.things.keys(): # away with what's old, if he isn't looking
 		if not (t.begins_with("go_was_") or t.begins_with("go_clue") or t == "go_it"): continue
 		if w.has(t) and p.things[t].get("go", "") == str(w[t]): continue
@@ -437,11 +438,9 @@ static func _furnish(g: Game, p: Place = null) -> void:
 			p.put(d.prop, at.x, at.z, 0.0, o, {"id": t, "name": d.name, "reach": 2.3 if w[t].id == "knit" else 1.9, "free": true})
 			if t == "go_it" and o.n < 2: _crowd(p, int(d.get("crowd", 0)) * (1 + int(o.n)))
 		p.things[t]["go"] = str(w[t])
+		up.append(p.things[t].node)
 	if all: _put = key
-	if not first: # and if he's indoors, he can't read the new signs through the wall
-		var shut := p._hushed
-		p._find_writing()
-		p.hush(shut)
+	if not first: for n in up: p._note_writing(n) # and if he's indoors, he can't read the new signs through the wall
 
 
 static func _unseen(g: Game, p: Place, at: Vector3) -> bool: return g.robot or at.distance_to(g.norb.position) > 15.0 or not p.seen(at)
@@ -699,7 +698,7 @@ static func use(s: Story, id: String) -> bool:
 			if first:
 				G.cred += 1
 				G.points += 3 if e >= 2 else 1
-			g.ui.toast(d.name, ("That's the truth of it. " if e >= 2 else "That's how it turned out. ") + "%d of %d goings on." % [ends().size(), ALL.size()], UI.GREEN)
+			g.ui.toast(d.name, ("The truth of it. " if e >= 2 else "") + "%d of %d goings on" % [ends().size(), ALL.size()], UI.GREEN)
 			Medals.give(g)
 	G.save()
 	return true

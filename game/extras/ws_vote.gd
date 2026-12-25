@@ -76,16 +76,19 @@ static func people(p: Place) -> void:
 ## Whoever's about, in what's been carried. People come and go, so it has another look every second or so.
 static func _dress(p: Place) -> void:
 	var i := 0
+	var hats := on("hats")
+	var cloud := on("cloud")
+	var balloons := on("balloons")
 	for q: Person in p.folk.values():
 		i += 1
 		if not is_instance_valid(q) or q.is_queued_for_deletion(): continue
-		if on("hats") and not q.has_meta("mt_hat") and str(q.look.get("hat", "")) in ["", "cap"] and not (q.look.has("goose") or q.look.has("cow") or q.look.has("sock") or q.look.has("cube")):
+		if hats and not q.has_meta("mt_hat") and str(q.look.get("hat", "")) in ["", "cap"] and not (q.look.has("goose") or q.look.has("cow") or q.look.has("sock") or q.look.has("cube")):
 			q.set_meta("mt_hat", q.look)
 			q.wear(q.look.merged({"hat": "fedora"}, true))
-		elif not on("hats") and q.has_meta("mt_hat"):
+		elif not hats and q.has_meta("mt_hat"):
 			q.wear(q.get_meta("mt_hat"))
 			q.remove_meta("mt_hat")
-		var want := "mt_cloud" if on("cloud") and q.who == "Brad" else "mt_balloon" if on("balloons") and not q.look.has("goose") and not q.look.has("cow") else ""
+		var want := "mt_cloud" if cloud and q.who == "Brad" else "mt_balloon" if balloons and not q.look.has("goose") and not q.look.has("cow") else ""
 		var has_ := str(q.get_meta("mt_has", ""))
 		if want == has_: continue
 		q.set_meta("mt_has", want)

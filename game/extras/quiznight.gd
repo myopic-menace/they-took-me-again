@@ -391,7 +391,7 @@ func _steps() -> Array:
 				s.done("tr_hand")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the Otter Lodge, any time I like. It's always Thursday.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to the Otter Lodge, any time.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			G.flags["resume_spot"] = "circuit"
 			s.come_back()},

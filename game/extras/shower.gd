@@ -263,7 +263,7 @@ func _steps() -> Array:
 			await talk([["Norb", "Nobody. NOBODY'S on my side. Not even the DUCK."], ["Norb", "...I'll just have to get the tenders another way."]])
 			await g.ui.fade(1.0, 0.5)},
 
-	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me. It isn't her EYES I'm worried about. I've got Dad's aftershave on.", "at": "table", "need": ["sh_caught"],
+	{"id": "sh_wind", "aside": true, "no_cases": true, "place": "pudding", "spot": "living", "turn": 90.0, "hour": 18.0, "goal": "Get into the kitchen", "sub": "There's a plate on the table. I can hear it COOLING. She can't see me.", "at": "table", "need": ["sh_caught"],
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.7)
 			await talk([[MOM, "I'm only setting these on the counter. For nobody."], ["Norb", "Tenders. She's made TENDERS."], ["Norb", "And I don't NEED a shower. I found Dad's old aftershave. \"Stag At Dusk.\" It said to use a dab. I did a dab on EVERYTHING."], ["Norb", "I can do this. I'm silent. I'm a SHADOW. ...I'm a shadow with a stag in it."]]),

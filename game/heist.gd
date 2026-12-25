@@ -211,7 +211,7 @@ func steps() -> Array:
 				g.place.unlock("fj_d6")
 				s.done("fj_past")}},
 
-	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. There are a million combinations. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
+	{"id": "fj_vault", "aside": true, "no_cases": true, "place": "museum", "back": "beams", "goal": "Open the vault", "sub": "It's a three number lock. I'm going to LISTEN to it.", "at": func() -> String: return "fj_first" if G.did("fj_open") else "fj_safe", "need": ["fj_swapped"], "tick": _beams,
 		"cast": folk,
 		"on": {"fj_safe": func() -> void:
 				if not G.did("fj_open"):

@@ -54,7 +54,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and p.things.has("s
 
 
 static func note() -> Dictionary:
-	if has("back"): return {"hint": "I've got to put it back on that bench before anybody finds out who took it. It was ME. I'm never saying that again.", "at": "sd_pa_bench"}
+	if has("back"): return {"hint": "I've got to put it back on that bench before anybody finds out who took it.", "at": "sd_pa_bench"}
 	if asked() == 3: return {"hint": "I've asked everybody. Now I've got to stand still, by the bench, and THINK.", "at": "sd_pa_bench"}
 	var p: Place = Game.me.place
 	var l := WHERE.keys().filter(func(k: String) -> bool: return not has(KEYS[k]))

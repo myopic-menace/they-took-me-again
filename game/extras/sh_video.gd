@@ -11,7 +11,7 @@ const INFO := {"name": "Rewind Or Else", "sign": "REWIND OR ELSE", "wide": 6.4, 
 	"verbs": {"sh_tapes": "Help people pick a tape", "sh_demo": "Put a dollar in the demo set", "sh_slot": "Look at the returns box", "sh_back": "Peek behind the curtain", "lr_slot": "Drop something in"}}
 const NAMES := {"Rory": "ffc860"}
 const LOOKS := {"Rory": {"skin": "c89070", "hair": "2a2024", "hair_style": "long", "top": "e8a020", "legs": "2a3050", "badge": true, "tall": 1.05}}
-const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. You take them home, and then you have to bring them BACK. It's like a library with threats."], "c": "ffc860"}}
+const NEWS := {"sh_vi": {"when": ["card", 8], "in": "pudding", "thing": "sh_vi_door", "say": ["A video store", "Rewind Or Else. TAPES. It's like a library with threats."], "c": "ffc860"}}
 const MEDALS := {"sh_endings": ["Spoiled", "I've seen how everything ends. I'm very calm now.", "See the last five minutes of every film at Rewind Or Else."]}
 const FACTS := ["If you pause a tape, it isn't still. It's running on the SPOT.", "There's more than a mile of tape in some of those. If you got lost, you could follow it OUT.", "Every time you watch a tape, it wears out a bit. I've got one that's mostly my MOTHER, taping over it.",
 	["@Rory", "He's got a shelf called \"STAFF PICKS\". It's empty. He says he's still thinking."], ["@Rory", "He's never been late with a tape. He's never TAKEN one."]]
