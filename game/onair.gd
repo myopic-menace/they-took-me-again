@@ -178,7 +178,7 @@ static func broadcast(s: Story, show: Dictionary) -> void:
 	Sound.play("slam")
 	g.ui.banner("", Color.WHITE)
 	Sound.music(g.place.tune)
-	g.set_hour(hour)
+	if not Hours.whole(): g.set_hour(hour) # once days and nights go by, it just stays dark
 	G.flags[show.id] = true
 	G.points += 1
 	G.cred += 3
