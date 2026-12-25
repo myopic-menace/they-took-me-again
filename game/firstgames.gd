@@ -2008,7 +2008,7 @@ class Aloud extends Mini:
 		clock = 0.0
 		word += 1
 		if word >= w.size(): _hear_it()
-		else: Sound.play("blip", -14.0)
+		else: Sound.play("tick", -14.0)
 
 	## What the two of them make of that one.
 	func _hear_it() -> void:
@@ -2028,7 +2028,7 @@ class Aloud extends Mini:
 			elif said[line].size(): remark = ["That isn't where I'd have put it. ...It's BETTER.", "I've been reading that one all WRONG.", "Nobody else would've gone for that word."][line]
 			else: remark = ["He's holding back. There's something COMING.", "So QUIET. I can't bear it.", "He just let it lie there. What a PROFESSIONAL."][line]
 		show_ = Settings.by(2.8, 2.2)
-		Sound.play("good" if best else "blip", -8.0)
+		Sound.play("good" if best else "tick", -8.0)
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 1.0 or show_ > 0.0 or not Mini.pressed(e): return
