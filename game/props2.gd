@@ -532,9 +532,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for i in 4:
 				var p := v(-0.25 + (i % 2) * 0.5, 0, -0.25 + (i / 2) * 0.5) + v(sin(i * 9.1 + float(o.get("n", 0))) * 0.1, 0, cos(i * 7.3 + float(o.get("n", 0))) * 0.1)
 				var tall := 1.7 + sin(i * 3.3 + float(o.get("n", 0)) * 2.0) * 0.2
-				m.bar(p, p + v(0.03, tall, 0), 0.02, Color("7a9a4a"), 0, 0, 4)
+				m.bar(p, p + v(0.03, tall, 0), 0.02, Color("7a9a4a"), 23, 0, 4)
 				for j in 5:
-					m.at(p + v(0, 0.3 + j * 0.28, 0), v(0, j * 137 + i * 40, 0)).quad(v(0, 0, -0.04), v(0, 0, 0.04), v(0.34, 0.24, 0.02), v(0.34, 0.24, -0.02), Color("6a8c3c").lightened(j * 0.03)).quad(v(0, 0, 0.04), v(0, 0, -0.04), v(0.34, 0.24, -0.02), v(0.34, 0.24, 0.02), Color("6a8c3c").lightened(j * 0.03)).at()
+					m.at(p + v(0, 0.3 + j * 0.28, 0), v(0, j * 137 + i * 40, 0)).quad(v(0, 0, -0.04), v(0, 0, 0.04), v(0.34, 0.24, 0.02), v(0.34, 0.24, -0.02), Color("6a8c3c").lightened(j * 0.03), 23).quad(v(0, 0, 0.04), v(0, 0, -0.04), v(0.34, 0.24, -0.02), v(0.34, 0.24, 0.02), Color("6a8c3c").lightened(j * 0.03), 23).at()
 				m.bar(p + v(0.03, tall, 0), p + v(0.03, tall + 0.2, 0), 0.03, Color("c8b060"), 0, 0, 4, 0.005)
 				m.ball(p + v(0.06, 1.0, 0.03), v(0.045, 0.13, 0.045), Color("d8b848"), 0, 0, 4, 6)
 		"silo":

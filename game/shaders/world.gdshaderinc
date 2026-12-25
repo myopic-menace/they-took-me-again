@@ -15,7 +15,7 @@ global uniform vec4 home_rect; // that house: x, z, and the far corner
 global uniform vec4 fog_colour;
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 global uniform vec4 leaves; // the time of year (seasons.gd): turned, fallen, in blossom, and lying on the grass
-global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes
+global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes, and how hard the sun's on the snow
 instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
@@ -161,6 +161,12 @@ vec3 leaf(vec3 c) {
 	return c;
 }
 
+// Corn (23) turns to straw, and stands there all winter.
+vec3 dried(vec3 c) {
+	float l = dot(c, vec3(0.3, 0.5, 0.2)) / 0.45;
+	return mix(c, vec3(0.66, 0.53, 0.30) * l, max(turf.x, leaves.x));
+}
+
 vec3 lawn(vec3 c) {
 	float l = dot(c, vec3(0.3, 0.5, 0.2)) / 0.40;
 	c = mix(c, vec3(0.56, 0.50, 0.33) * l, turf.x * (c.g > c.r && c.g > c.b ? 1.0 : 0.0));
@@ -180,6 +186,19 @@ float patchy() {
 	vec2 q = world_at.xz * 0.5; vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);
 	float lump = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 	return step(lump * 0.8 + hash(floor(world_at.xz * 14.0)) * 0.2, snow * 1.02);
+}
+
+// Paths, sidewalks and flower beds get walked on and dug out: what's under the snow shows through.
+float trodden() {
+	return 0.34 + 0.36 * step(0.62, hash(floor(world_at.xz * 9.0))) * step(0.35, hash(floor(world_at.xz * 1.1) + 5.0));
+}
+
+// Water freezes over, and stays bare. There are skate marks on it.
+vec3 ice(vec3 white) {
+	vec2 g = floor(world_at.xz * 14.0) / 14.0;
+	vec3 c = white * vec3(0.58, 0.76, 0.90) * (0.94 + 0.12 * hash(floor(g * 1.7)));
+	float mark = abs(sin(g.x * 1.3 + sin(g.y * 0.9) * 1.7) * 1.4 + g.y * 0.55 - floor(g.y * 0.55 + 0.5));
+	return mark < 0.03 && hash(floor(g * 2.3)) > 0.35 ? mix(c, white, 0.6) : c;
 }
 
 // Rain on whatever faces up, out of doors: darker, and lying about in the road.

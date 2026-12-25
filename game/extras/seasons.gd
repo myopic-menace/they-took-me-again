@@ -99,6 +99,7 @@ const HATS := [["sn_wreath", "The Year Hat", "It's got a bit of each season in t
 const FACTS := ["Leaves don't turn orange. They were orange all ALONG. The green goes, and there it is. It's the biggest cover-up in the WOODS.",
 	["pudding", "The seasons aren't about how close the sun is. It's closest in JANUARY. It's all in the tilt. Everything's all in the TILT."],
 	"One tree can drop two hundred thousand leaves. Nobody's ever charged it with ANYTHING.", "Snow isn't white. It's clear. It just won't let you see it that way.",
+	["pudding", "A pond freezes from the top DOWN. The fish are underneath the whole time, with a lid on. They've got a ROOF, and they never paid for it."],
 	["@Mrs. Hendershot", "Crickets chirp faster when it's hot. You can count them and work out the TEMPERATURE. She does."]]
 
 static var hold := -1.0 # for tests and pictures: a time of year to stay at
@@ -146,8 +147,14 @@ static func show(p: Place) -> void:
 		return
 	var t := at()
 	rs.global_shader_parameter_set("leaves", Vector4(_of(TURNED, t), _of(FALLEN, t), _of(FRESH, t), _of(LITTER, t)))
-	rs.global_shader_parameter_set("turf", Vector4(_of(STRAW, t), _of(DAISIES, t), _of(PETALS, t), 0))
+	rs.global_shader_parameter_set("turf", Vector4(_of(STRAW, t), _of(DAISIES, t), _of(PETALS, t), _glare()))
 	rs.global_shader_parameter_set("snow", _of(SNOW, t))
+
+
+## How hard the sun is on the snow, 0 to 1: in the middle of the day it has to be painted darker, or it's all one white.
+static func _glare() -> float:
+	var s := Game.me.stage if Game.me else null
+	return smoothstep(0.35, 1.3, s.sun.light_energy) if s and s.sun and s.sun.visible else 0.0
 
 
 static func tick(g: Game, dt: float) -> void:
