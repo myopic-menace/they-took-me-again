@@ -108,7 +108,8 @@ func _ready() -> void:
 		Sides.nip(g, q[3])
 		if G.hour > 17.0: g.set_hour(11.0, true)
 		var in_it := func() -> bool:
-			var at := int(kept("extra/sides/at/sd_inch"))
+			var raw: Variant = kept("extra/sides/at/sd_inch")
+			var at := 0 if raw == null else int(raw)
 			return at > Sides.WAITING if q[0] == "at" else at == Sides.DONE if q[0] == "done" else kept("extra/sides/sd_inch/" + q[0]) != null or kept("extra/sides/sd_inch/west/" + q[0]) != null
 		await through("inches, the " + q[2], func() -> void: await s.use(q[1]), func() -> bool: return g.busy > 0 and in_it.call())
 		check(in_it.call(), "and the save's got it")
@@ -126,7 +127,8 @@ func _ready() -> void:
 		if q[0] != "at": SdSample._out(g.place)
 		else: SdSample.people(g.place)
 		var in_it := func() -> bool:
-			var at := int(kept("extra/sides/at/sd_sample"))
+			var raw: Variant = kept("extra/sides/at/sd_sample")
+			var at := 0 if raw == null else int(raw)
 			return at > Sides.WAITING if q[0] == "at" else at == Sides.DONE if q[0] == "done" else kept("extra/sides/sd_sample/" + q[0]) != null or kept("extra/sides/sd_sample/seen/" + q[0]) != null
 		await through("the example, the " + q[2], func() -> void: await s.use(q[1]), func() -> bool: return g.busy > 0 and in_it.call())
 		check(in_it.call(), "and the save's got it")

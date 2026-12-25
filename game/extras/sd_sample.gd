@@ -590,7 +590,7 @@ static func robot(g: Game) -> void:
 		if not wants(id): return
 		for i in 90: if g.tied(): await g.get_tree().process_frame
 		g.norb.rotation.y = atan2(p.things[id].at.x - g.norb.position.x, p.things[id].at.z - g.norb.position.z)
-		g._about_for = 0
+		g.set("_about_for" if "_about_for" in g else "_about_was", 0 if "_about_for" in g else []) # look again, he was just put here
 		g._reach()
 		if g.near != id: bad.call("the button's for '%s', not %s, %.1f off" % [g.near, id, p.things[id].at.distance_to(g.norb.position)])
 	await there.call("sd_sa_notice", Vector3(NOTICE[0], 0, NOTICE[1] + 0.8))
