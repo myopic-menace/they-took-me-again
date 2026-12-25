@@ -240,7 +240,7 @@ func _reunion() -> void:
 			q.face_to(k.position)
 			k.face_to(q.position)
 			await g.wait(0.8)],
-		["Priscilla", "..."], ["Priscilla", "Eleven years, Argie. I've been to a comic convention. I've been to NINE."], ["King Argyle", "Priscilla. You've got a hole."], ["Priscilla", "So have you, love."], [func() -> void:
+		["Priscilla", "..."], ["Priscilla", "Eleven years, Argie. I've been to a comic convention. I've been to NINE."], ["King Argyle", "Priscilla. You've got a hole."], ["Priscilla", "So have you, hon."], [func() -> void:
 			var q: Person = g.place.folk["Priscilla"]
 			k.pose = "cheer"
 			q.pose = "cheer"

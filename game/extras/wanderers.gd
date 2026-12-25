@@ -100,7 +100,7 @@ const TALES := {
 		{"was": [[["Ralph", "It's the map police."]], [["Paula", "It's the man who's against UP."]]], "hi": [["Paula", "We're not speaking."], ["Ralph", "SHE'S not speaking."], ["Paula", "HE'S not speaking."]],
 			"ask": ["What's it ABOUT?", "Good. It's nice and QUIET"], "say": [
 			[["Paula", "I said, how's the soup? He said, \"it's fine\"."], ["Norb", "And WAS it?"], ["Paula", "It was my MOTHER'S soup."], ["Ralph", "It was fine!"]],
-			[["Ralph", "...It is, isn't it?"], ["Paula", "It's quite nice."], ["Ralph", "Are we speaking?"], ["Paula", "Don't ruin it."]]]},
+			[["Ralph", "...It is, isn't it?"], ["Paula", "It's kind of nice."], ["Ralph", "Are we speaking?"], ["Paula", "Don't ruin it."]]]},
 		{"hi": [["Ralph", "It's our anniversary. Thirty years."], ["Paula", "Thirty ONE, Ralph."], ["Norb", "What did you GET her?"], ["Ralph", "...This. This is it. We're in it."]],
 			"ask": ["It's PERFECT", "Go and get her a CORN DOG"], "say": [
 			[["Paula", "It's a Saturday, hon."], ["Ralph", "You like Saturdays."], ["Paula", "..."], ["Paula", "I do like Saturdays."]],
@@ -113,7 +113,7 @@ const TALES := {
 	"Duncan": {"call": "Nice van. Is that your ride?", "parts": [
 		{"hi": [["Duncan", "Came with the yellow one, did you? I'm Duncan. Weekends PLUS. We've got cup holders."]],
 			"ask": ["How MANY?", "I ride with KIRAN"], "say": [
-			[["Duncan", "One each."], ["Norb", "One EACH?"], ["Duncan", "Have a think about it."]],
+			[["Duncan", "One each."], ["Norb", "One EACH?"], ["Duncan", "You think about it."]],
 			[["Duncan", "Loyal. I like it. We've got a card for that. There's a hole in it already."]]]},
 		{"was": [[["Duncan", "You've been thinking about it."], ["Norb", "I've been thinking about it NIGHTS."]], [["Duncan", "It's the loyal guy."]]], "hi": [["Duncan", "Free trial. One seat. It RECLINES."]],
 			"ask": ["How far BACK?", "Kiran's seat has got a spring in it"], "say": [

@@ -15,7 +15,7 @@ const PLACES := {HILL: {"door": "gate", "zoom": 12.5, "clock": "IT'S ALL DOWNHIL
 const MEDALS := {"dy_hills": ["Downhill From Here", "All five. In a BATHTUB. Mostly in a bathtub.", "Win on all five of the derby's hills."], "dy_long": ["The Long Way Down", "Three hills. One cart. NO brakes.", "Win three hills in a row at the derby."], "dy_last": ["Last, Beautifully", "Not a bump. He had a cup of TEA in his hand.", "Bring Cart 13 down without a single bump."]}
 const HATS := [["dy_helmet", "The Crash Hat", "It's a colander. It's got a number on it. That makes it SAFETY equipment.", "won"]]
 const CASES := [
-	{"id": "derby", "from": 2, "needs": ["concon"], "sticker": "question", "post": ["EMPTY CART LAST AGAIN", "Forty sixth year running", "Cart 13 came last in the Gravy Hill Derby on Saturday, as it has every year since 1979. There was nobody in it. \"There's never anybody in it,\" said a spokesman. \"It's a lovely tidy finish, though.\""], "title": "Cart 13", "lead": "The same cart's come LAST in the soapbox derby for forty six years. And there's NOBODY IN IT.",
+	{"id": "derby", "from": 2, "needs": ["concon"], "sticker": "question", "post": ["EMPTY CART LAST AGAIN", "Forty sixth year running", "Cart 13 came last in the Gravy Hill Derby on Saturday, as it has every year since 1972. There was nobody in it. \"There's never anybody in it,\" said a spokesman. \"It's a lovely tidy finish, though.\""], "title": "Cart 13", "lead": "The same cart's come LAST in the soapbox derby for forty six years. And there's NOBODY IN IT.",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's outside Circuit Barn. There's a BATHTUB on his van.", "talk": [["Kiran", "Dude. Do you want a bathtub?"], ["Norb", "What's WRONG with it?"], ["Kiran", "Nothing. It's got wheels on. It's for the soapbox derby. My cousin was going to drive it, but he saw the hill."], ["Norb", "The derby with the EMPTY CART? Cart THIRTEEN?"], ["Kiran", "I guess? It comes last every year. It's kind of nice."], ["Norb", "It's kind of a GHOST, Kiran."], ["Kiran", "...So do you want the bathtub?"]], "story": "dy_in"}],
 		"at": "@Mom", "place": "pudding", "hint": "Elmer won't say WHY. I'll ask Mom. She knows everybody who's ever had a cart.", "talk": [["Mom", "There's hay in your hat, honey."], ["Norb", "I came LAST, Mother. On PURPOSE. With a man called Elmer."], ["Mom", "Oh, how IS he?"], ["Norb", "He's done it for forty six years. He could WIN. Why would anybody want to come LAST?"]],
@@ -37,7 +37,7 @@ const RACERS := {
 ## What there is to win, in this order: which row, and which one.
 const PRIZES := [[1, "skates"], [0, "trolley"], [2, "plunger"], [1, "mower"], [0, "couch"], [2, "horn"], [0, "cabinet"], [1, "office"], [0, "trilby"]]
 const POINTS := [10, 6, 3, 1]
-const SAYS := [[0.05, "Elmer: That's it. Like you're carrying soup."], [0.2, "Elmer: First one was '79. A little girl came last."], [0.33, "Elmer: She put her cart in the pond."], [0.48, "Elmer: This is the bit where they wave. Wave."], [0.63, "Norb: They've all WAITED."], [0.77, "Elmer: They always wait for Thirteen."], [0.9, "Elmer: Here we go. Last again. BEAUTIFUL."]]
+const SAYS := [[0.05, "Elmer: That's it. Like you're carrying soup."], [0.2, "Elmer: First one was '72. A little girl came last."], [0.33, "Elmer: She put her cart in the pond."], [0.48, "Elmer: This is the bit where they wave. Wave."], [0.63, "Norb: They've all WAITED."], [0.77, "Elmer: They always wait for Thirteen."], [0.9, "Elmer: Here we go. Last again. BEAUTIFUL."]]
 
 static var _on := false
 
@@ -243,7 +243,7 @@ static func hello(st: Story, who: String) -> bool:
 			await c.talk([["Mavis", ["Feet in, elbows in, and don't argue with the hay.", "There's two rules. Go down. Stop.", "The ducks have been told. They don't care."][n % 3]]])
 			await c.enter()
 		"Elmer":
-			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "Good fast run, that. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
+			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "That's a good fast run. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
 		"Kiran": await c.talk([["Kiran", ["I put the bath back on the van, and then I took it off again. It's been a day.", "I had three cups of gravy. I can hear colors.", "My cousin says hi. He's still in the car."][n % 3]]])
 		_:
 			if who not in RACERS: return false
@@ -314,7 +314,7 @@ func race(i: int) -> int:
 	_on = false
 	var who: String = ["Some Kid", "Dolores"].pick_random()
 	if at == 1: await talk([["Mavis", Fresh.of(["First! In THAT!", "Well, I'll be. The bath wins.", "He's done it! Somebody stop him, he can't!"]) if cart().tub == "tub" else "First! What IS that thing?"], [who, RACERS[who][4]]])
-	else: await talk([["Mavis", ["Second! Lovely! Mind the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", Fresh.of(["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."])]])
+	else: await talk([["Mavis", ["Second! Lovely! Watch the pond!", "Third! That's a ribbon! It's a small ribbon.", "Fourth. But look who's behind you."][at - 2]], ["Norb", Fresh.of(["The hill was LEANING.", "I was carrying more HAT than they were.", "I'd have won if it had been UP."])]])
 	if hills() > all: g.ui.toast("Another hill's open", "%s. %s" % [DerbyGames.HILLS[hills() - 1][0], DerbyGames.HILLS[hills() - 1][8]], UI.AMBER)
 	G.save()
 	return at

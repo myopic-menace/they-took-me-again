@@ -50,7 +50,7 @@ const QUESTIONS := [ # [the card, three answers with the right one first, what h
 	["What's the hardest thing in your body?", ["Tooth enamel", "Your skull", "Your knee"], "Teeth. That's why I keep them where I can SEE them."]]
 
 const TRUMAN := [
-	[["Truman", "Mind the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture OF?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No LIGHTS?"], ["Truman", "I'll let you know. I'm not done."]],
+	[["Truman", "Watch the edge. It's two thousand pieces, and they're all sky."], ["Norb", "What's it a picture OF?"], ["Truman", "Sky."], ["Norb", "Nothing in it? No planes? No LIGHTS?"], ["Truman", "I'll let you know. I'm not done."]],
 	[["Truman", "I flew mail for thirty years. You'd think I'd recognize some of it."]],
 	[["Norb", "How do you tell them APART?"], ["Truman", "By the shape. You stop seeing the blue after a week. Then you go outdoors, and there it is again."]],
 	[["Truman", "There's a man upstate doing the ocean. We write to each other. He's got a boat in his. We don't discuss it."]]]
@@ -106,7 +106,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 		"polls":
 			for x: float in [2.6, 7.6]: r.put("bulb", x, 3.2, 0, {"e": 1.3})
 			r.put("rug", 5.0, 3.4, 0, {"w": 3.6, "d": 2.2, "c": "4a5a7a"}, "", "", "", {"free": true})
-			r.put("armchair", 1.0, 5.2, 90, {"c": "6a7a9a"}, "wchair", "The chair by the window", "It's a very good chair. It knows it's in the RUNNING.")
+			r.put("armchair", 1.0, 5.2, 90, {"c": "6a7a9a"}, "wchair", "The chair by the window", "It's sitting up very straight. It knows it's in the RUNNING.")
 			r.put("armchair", 9.1, 4.6, 270, {"c": "9a7a5a"}, "dchair", "The chair by the door", "It's a chair. It's got nothing to be ashamed of.")
 			r.put("shelf", 0.35, 2.4, 90, {"of": "books", "n": 4}, "results", "The results", "Every result since she started. They're all bound. \"ONIONS: YES.\" \"HATS: UNDECIDED.\" I could stay here all DAY.")
 			r.put("dresser", 9.0, 0.4, 0, {}, "pencils", "A drawer of pencils", "Little short pencils. HUNDREDS. They're all on strings. They're all on the same string.")
@@ -280,7 +280,7 @@ static func _round(s: Story) -> void:
 	if n + 1 != 3: return
 	await Workshop.say(s, [["Norb", "You knew ALL of those. You could go on the real one."], ["Rhoda", "..."], ["Rhoda", "I did. That's the tape that's in backward."], ["Rhoda", "I buzzed first. Every single time. I was so quick, I hadn't read the question."],
 		["Norb", "What did you SAY?"], ["Rhoda", "\"Toaster.\" Nine times."], ["Norb", "..."], ["Norb", "Was it ever RIGHT?"], ["Rhoda", "Once. They gave me the toaster."], ["Rhoda", "I've learned them all since. I only needed somebody to play."]])
-	_won(s, "quiz", "Half right", "It's a very good toaster. She made me some TOAST. It did all four at once.")
+	_won(s, "quiz", "Half right", "She made me some TOAST. It did all four at once. I had to sit DOWN.")
 
 
 # ================================================================ two thousand pieces of sky

@@ -31,7 +31,7 @@ const MORE := {
 			[["Norb", "I know about words that come out by themselves."], ["Ozzie", "What did you do?"], ["Norb", "I had some soup."], ["Ozzie", "...Did it help?"], ["Norb", "It's helping NOW."]]],
 		[[["Ozzie", "The widow called. The canoe man's."], ["Norb", "Oh no."], ["Ozzie", "She wants to book me for her sister. She said, \"Bring the honk.\""]],
 			[[0, "She said he'd planned it. He KNEW it wouldn't fit."], [0, "He wanted one person to go. Just one. And then they all could."], [2, "What would you want them to laugh at, at yours?"], [1, "I've had cards printed."], [0, "\"Ozzie. Tears. Also the other thing.\""], [2, "Would you check my spelling?"], [0, "I've got nine bookings. I cried when I saw. Real ones. I didn't charge."], [1, "Lovely mustard."]],
-			[["Ozzie", "About yours. I've had a think. I'd do both."], ["Norb", "In which ORDER?"], ["Ozzie", "I'd wait and see how the hat goes in."]]]]}
+			[["Ozzie", "About yours. I thought it over. I'd do both."], ["Norb", "In which ORDER?"], ["Ozzie", "I'd wait and see how the hat goes in."]]]]}
 ## For every Friday after that.
 const ANY := {
 	"Joyce": [[["Joyce", "I've put a second stool in."], ["Norb", "Who's it for?"], ["Joyce", "Whoever's talking."]], [["Joyce", "Somebody pressed all the buttons, Tuesday."], ["Norb", "...It was a TEST."]]],

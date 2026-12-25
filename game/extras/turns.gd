@@ -1,8 +1,8 @@
 class_name Turns
 extends RefCounted
-## SPOILERS. Working it out, for a case that would only have been "walk up to it and press the button". Three small games made of
-## what he's really found: cross out everybody it can't be, put what happened in the right order, and hold what somebody says up
-## against what's in the file. They can't be lost, only done better or worse, and nothing's in a hurry.
+## SPOILERS. Working it out, for a case that would only have been "walk up to it and press the button". Five small games made of
+## what he's really found: cross out everybody it can't be, put what happened in the right order, hold what somebody says up
+## against what's in the file, try things on somebody till one of them gives, and tie things to whoever they belong to. They can't be lost, only done better or worse, and nothing's in a hurry.
 ##
 ## A stop has "mini": "turns:key", and the key's in SETS. What goes in each is written out over the class that plays it.
 
@@ -50,6 +50,158 @@ const SETS := {
 			["It follows him home, to a house with a BASEMENT.", ["Regular Steve"], "He's got a hat, a basement, and nowhere to be. He sounds like my kind of person."]],
 		"no": {"Norb": "I can't cross out ME. I haven't been anywhere. That's my whole alibi."},
 		"last": "That only leaves me. And I'm not a suspect. So it's somebody I haven't MET."},
+	"mayor": {"kind": "tries", "title": "MAKE HIM TURN AROUND", "need": 3, "ask": "I only need to see the BACK of him. Three goes ought to do it.",
+		"tries": [["\"Free PIE, Mr. Mayor! Right behind you!\"", "The whole LINE turned around. Not HIM. That's willpower."],
+			["Drop a dollar. Loudly.", "Nothing. He looked straight past it. A politician who doesn't want a DOLLAR."],
+			["Ask him what he's going to do about the potholes.", "He's thinking. He's still thinking. That's the longest anybody's ever thought about POTHOLES."],
+			["Walk around behind him, very fast.", "He went THIN. For a second there wasn't any mayor at all. Then I ran out of breath."],
+			["\"Is that your opponent?\"", "He hasn't got one. He's never HAD one. I felt bad for bringing it up."]],
+		"last": "He won't turn, he won't blink, and he can't be bought. He's either a saint, or he's hiding something."},
+	"knows": {"kind": "tries", "title": "ISNORBERTUP.COM", "need": 3, "ask": "Fine. Let's see it guess THIS.",
+		"tries": [["Stand on one leg.", "\"2:17 PM. NORBERT IS ON ONE LEG. HE'S HOLDING THE DESK.\" I'm only TOUCHING the desk."],
+			["Do nothing. Do nothing at ALL.", "\"2:19 PM. NORBERT IS DOING NOTHING, ON PURPOSE.\" How can it tell it's on PURPOSE?"],
+			["Eat a cracker. Under the blanket.", "\"2:21 PM. BLANKET. CRUNCHING.\""],
+			["Say something I've never said before.", "I said \"marmalade\". \"2:22 PM. NORBERT WOULD LIKE SOME MARMALADE.\" ...I WOULD, though."],
+			["Hide the hat.", "\"2:24 PM. HAT'S OFF. IT'LL BE BACK ON BY 2:30.\" It was back on by 2:25."]],
+		"last": "\"2:26 PM. HE'S STOPPED TESTING IT. HE'S GOING TO LOOK FOR A CAMERA.\""},
+	"crow": {"kind": "tries", "title": "ONE MAN, ONE SCARECROW", "need": 3, "ask": "Everybody talks in the end. You've only got to ask it the right WAY.",
+		"tries": [["\"Where were you last night?\"", "On that pole. Forty witnesses. He's got a better alibi than I'VE ever had."],
+			["\"That's a very nice hat for a man with no POCKETS.\"", "A crow's just landed on his shoulder. It's looking at MY pockets."],
+			["The long, hard stare.", "He won. It's the buttons. He never needs to blink. Two more crows sat down to watch."],
+			["\"I'm your friend. Tell me who bought it.\"", "A crow dropped a bottle cap on my foot. It's still WARM. ...Is that for ME?"],
+			["\"BOO!\"", "He didn't jump. None of them jumped. One of them went and stood BEHIND him, like you would for a friend."]],
+		"last": "He hasn't said a word. But he's not alone up there. He's got a whole TABLE of them."},
+	"dessie": {"kind": "tries", "title": "HOW DO YOU CALL A MONSTER?", "need": 3, "ask": "She's in there somewhere. I've got a dock, a whistle, and half a sandwich.",
+		"tries": [["Whistle for her.", "A duck came. And another duck. That's not a monster. That's a FOLLOWING."],
+			["Throw in the sandwich.", "It floated. Nothing came up for it. What sort of monster doesn't like EGG SALAD?"],
+			["\"I don't believe in you!\"", "Something under the water went CLANK. She heard me. She's HURT."],
+			["Knock on the lake. With a paddle.", "It knocked back. It sounded like a hubcap. Lakes don't have HUBCAPS."],
+			["Read her the sign.", "\"No monster.\" There was a long, slow bubble. It smelled of paint."]],
+		"last": "She clanks, she doesn't eat, and she won't come when she's called. I'm going to have to go out THERE."},
+	"butter": {"kind": "pairs", "title": "WHOSE WRITING IS THAT?", "ask": "They didn't sign them. They didn't have to.",
+		"left": ["\"Norbert. 9:04 AM. Voted. 9:05 AM. Still in robe.\"", "\"One Norbert. To be returned by Monday.\"", "\"HUMAN NORBERT. HE IS VERY NORMAL. I WOULD KNOW.\"", "\"Norb, hon. And tell him he's too thin.\"", "\"Put me down for swamp gas. No. Put me down for the boy.\""],
+		"right": ["Mrs. Hendershot", "Ms. Quill", "Regular Steve", "Wanda", "Sheriff Buckley"],
+		"yes": ["She's voted for me, and she's still timed it.", "There's a LATE FEE on it. I'm flattered.", "He's drawn me. I'm a circle, with a smaller circle. It's a very good likeness.", "There's gravy on it. That's as good as a signature.", "He's crossed out \"swamp gas\". He's never crossed out swamp gas for ANYBODY."],
+		"last": "That's five. There are three hundred and ninety more. And they're all in different PENS."},
+	"lost": {"kind": "pairs", "title": "WHO LOST THAT?", "ask": "Doris says I've got a good eye. She's got a tray of things that nobody's come for.",
+		"left": ["A whistle, on a cord. It's full of cherry pie.", "A speech. \"Thank you for this award.\" It's never been unfolded.", "A list. \"1. Close early.\" It's from 1998. Nothing's checked off.", "A pencil. It's an inch long. It's been sharpened every day of its LIFE.", "A pamphlet. \"SO YOU ARE A HUMAN NOW.\" Page one's very well read."],
+		"right": ["Sheriff Buckley", "Brad", "Dot", "Mrs. Hendershot", "Regular Steve"],
+		"yes": ["He told me he'd given it to a kid. He was too embarrassed to say.", "It thanks his mom, and it thanks \"Norb, for all the content\". ...I'm CONTENT?", "She didn't lose that. She just hasn't gotten around to it.", "Doris says there's a box of these. She keeps the short ones for GOOD.", "Everybody's got to start somewhere."],
+		"last": "Doris hasn't written any of it down. She just nodded. She KNEW whose they were."},
+	"spook": {"kind": "tries", "title": "HOW TO GET RID OF A GHOST", "need": 3, "ask": "Stay back. I've read a BOOK about this.",
+		"tries": [["Throw salt at them.", "\"OH. THERE IS SEASONING.\" The small one's opened its mouth for more."],
+			["\"Knock once for YES!\"", "They've both knocked. They've knocked quite a lot. The tall one's got RHYTHM."],
+			["\"What do you WANT?\"", "\"A LATE BREAKFAST. AND IS THE SCREAMING EVERY NIGHT, OR ONLY WEEKENDS?\""],
+			["Walk through them.", "They're not see-through. They're quite firm. I've said SORRY."],
+			["Hold up a mirror.", "They took turns. The tall one fixed its hair. It came off, and it put it back ON."]],
+		"last": "They made the bed. They're asking about breakfast. That isn't how you HAUNT."},
+	"wheel": {"kind": "ride", "title": "CAR EIGHT TO CAR NINE", "ask": "I'll have to SHOUT. There's twelve feet of nothing between us.",
+		"lines": [["Are you two being held up here against your will?", "ARE YOU TWO BEING HELD", "\"Only the one hand, hon.\"", "\"Whose will?\" \"He hasn't GOT one. I've told him about that.\""],
+			["Do you want me to get somebody to stop the wheel?", "DO YOU WANT ME TO GET SOMEBODY", "\"We've got somebody. Thanks, though.\"", "They've both gone very quiet. They're looking at me as if I'd offered to stop the MOON."],
+			["Which one of you actually wants to get off first?", "WHICH ONE OF YOU ACTUALLY WANTS", "\"The pickle.\" They BOTH said the pickle.", "\"HER.\" \"HIM.\" It came out at exactly the same time."]],
+		"last": "There's one blanket over there. There's two people under it. HOSTAGES don't tuck each other in."},
+	"scream": {"kind": "scream", "title": "ONE FOR THE ALBUM", "ask": "\"ON THREE. YOU WILL BE SCREAMING WHEN IT FLASHES.\"",
+		"shots": [["ONE.", "TWO.", "THREE."], ["ONE.", "TWO.", "SEVEN.", "THREE."], ["NO COUNTING THIS TIME. WATCH THE RED LIGHT."]],
+		"early": "\"YOU HAVE FINISHED. WE HAVE A PICTURE OF A MAN WHO HAS FINISHED.\"", "late": "\"YOU LOOK CALM. WE CAN GET CALM AT HOME.\"",
+		"yes": ["\"OH, YOU CAN SEE HIS BREAKFAST.\"", "\"BEAUTIFUL. THE HAT HAS LIFTED.\"", "\"THAT ONE IS REAL. THAT ONE IS FOR MOTHER.\""],
+		"last": "Three pictures, and I'm not blinking in ANY of them. That's never happened. Not even in the yearbook."},
+	"stroll": {"kind": "stroll", "title": "SLOW ENOUGH", "ask": "Three geese and nine hundred races, and nobody's ever just WALKED with him.",
+		"ahead": "Not so FAST. He'll think I'm leaving too.", "behind": "He's looking around for me. Hang ON, I've got one speed.",
+		"says": [["honk.", "\"Norbert. Hi.\" He's looking at my hat. He LIKES it."],
+			["honk honk.", "I said I don't do much running either. It's mostly the coat."],
+			["...honk.", "I didn't get that one. I said \"me too\". It felt like the right THING."],
+			["HONK.", "He's touched me on the knee. With one wing. Very GENTLY."]]},
+	"voice": {"kind": "tries", "title": "BE IDA HENDERSHOT", "need": 3, "ask": "The light's on. The whole town's listening. I've only got to sound like HER.",
+		"tries": [["Go up HIGHER.", "\"Hellooo.\" Something out on Maple Street's started howling back."],
+			["Tap a gnome with a spoon.", "Clink. ...That's very good. That's about half of her, RIGHT there."],
+			["Think about a leaf blower.", "My whole face has gone thin. I can feel both my EYEBROWS. Keep that."],
+			["Sit up straight.", "I've gone up two inches, and I've never been so sure I'm right. And I'm ALWAYS sure."],
+			["Be disappointed in somebody.", "I thought about Brad. It came out PERFECT. A dog in the yard just sat down."]],
+		"last": "\"Seven. Nine. Four. Eggs. Milk. ...MARSHMALLOWS.\" Nobody could tell. I'm not even sure I could."},
+	"lies": {"kind": "tries", "title": "FOUR THINGS THAT AREN'T TRUE", "need": 4, "ask": "I've never lied to her before. I've left things OUT. This is different.",
+		"tries": [["\"I've joined the Navy.\"", "\"That's nice, hon. Will you be home for supper?\""],
+			["\"I'm moving out.\"", "She laughed for quite a while. Then she looked at me, and went and got a tissue, and laughed some MORE."],
+			["\"There's no such thing as aliens.\"", "She felt my forehead. She's gone to get the good thermometer."],
+			["\"I've taken up jogging.\"", "She didn't say anything. She put down her cup. Her eyes went all SHINY."]],
+		"last": "Four lies. Nobody on Earth knows them except my mother. If the fair knows by tonight, I've got my LEAK."},
+	"hangup": {"kind": "tries", "title": "MAKE SOMEBODY HANG UP", "need": 3, "ask": "Fifty three years. It ends TONIGHT. Somebody's got to go first.",
+		"tries": [["Tell Earl that June's gone.", "\"No she hasn't. I can hear her not saying anything.\""],
+			["Count to three for them.", "One. Two. Three. \"Are you still there?\" \"Are YOU?\" I got to forty."],
+			["Do a dial tone.", "I did it for a whole minute. June says it's very good, and can I do the busy one?"],
+			["Take out the batteries.", "They didn't stop. They just leaned in a bit CLOSER."],
+			["Say good night for BOTH of them.", "\"Good night, dear.\" \"Good night, dear.\" They were talking to ME. I said it back."]],
+		"last": "Nobody's hanging up. And whoever they're talking to, they can hear them just fine without the RADIO."},
+	"snooze": {"kind": "tries", "title": "HOW DO YOU CATCH A MINUTE?", "need": 3, "ask": "Six thousand mornings, and I slept through all of them. Not THIS one.",
+		"tries": [["String across the stairs.", "It's been untied. It's been wound up in a neat little ball. With a BOW."],
+			["Flour on the third step.", "There's one footprint. It's a slipper. It's stopped, and it's turned around."],
+			["Leave out a cracker, as BAIT.", "The cracker's gone. There's a better cracker."],
+			["Pretend to be asleep.", "I heard the creak. Then somebody BREATHED. Then I was asleep. I'm very convincing."],
+			["Set two alarms.", "They both went off. Somebody'd put a sock on the second one, so it wouldn't startle me."]],
+		"last": "Somebody comes down the stairs, every morning. They stop halfway. And they don't TAKE anything."},
+	"loaf": {"kind": "tries", "title": "WHAT'S THE HEART?", "need": 3, "ask": "Beef, onion, egg, ketchup, and SOMETHING. Let's find out what's missing.",
+		"tries": [["Nothing. Just what's on the card.", "It's meatloaf. It's perfectly good meatloaf. It isn't HERS."],
+			["Cinnamon.", "It tastes like Christmas, but at a gas station. I've opened a window."],
+			["Twice the ketchup.", "That's not a loaf. That's a DRINK."],
+			["Make it in the shape of a heart.", "It tastes just the same. And now I feel bad about cutting it."],
+			["Say something nice to it.", "I told it that it was a good loaf. I felt like an idiot. It was a TINY bit better. That can't be right."]],
+		"last": "Everything in that oven's the same as in ours. So what's she doing that isn't IN it?"},
+	"klaus": {"kind": "pairs", "title": "FIVE KINDS OF GLUE", "ask": "Everybody fixes a thing with whatever's in their pocket. So whose POCKET was it?",
+		"left": ["Meringue. It's set like concrete. It's been piped on, with little PEAKS.", "Evidence tape. There's a case number on it. It says \"PENDING\".", "Solder. Somebody's SOLDERED a gnome.", "Library paste. It's perfectly straight. You can hardly see it. It's a bit SMUG.", "Something purple. It's still warm. It's humming."],
+		"right": ["Wanda", "Sheriff Buckley", "Kiran", "Ms. Quill", "Regular Steve"],
+		"yes": ["She's even browned it. That took a BLOWTORCH.", "He opened a case on himself. And then he didn't solve it. That's INTEGRITY.", "His ear conducts electricity now. That could come in useful.", "She's put the elbow back a tiny bit better than it was.", "He's put the left hand on the right arm. He'd have thought that was how they CAME."],
+		"last": "Five breaks. Five repairs. And five people who've been walking past this house a bit too FAST."},
+	"chain": {"kind": "order", "title": "FWD: FWD: FWD: FWD:", "ask": "Five of them, all the same letter. Everybody who sent it on made it a little WORSE. So which came first?",
+		"cards": ["\"Hello. If you get this, please write back. It can be short. Carol's a ghost, and she likes mail.\"", "\"Please write back. Carol is a ghost, and she would like some mail.\"", "\"Write back. Carol is a ghost, and she is WAITING.\"", "\"Pass this on. Carol is a ghost. She knows if you DIDN'T.\"", "\"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED IN YOU.\""],
+		"tight": {1: "Somebody's taken out \"it can be short\". That was the nicest BIT.", 3: "And that's where it stopped asking for a letter, and started asking for TEN."},
+		"last": "It didn't start out as a threat. It was somebody saying please."},
+	"todd": {"kind": "sink", "title": "IT'S STILL GOING ON", "who": "Todd", "pic": "tree", "ask": "He thinks it's been an afternoon. I've got three things on me that say it HASN'T.",
+		"papers": ["A Pudding Post. It's today's. It's got the YEAR on it.", "The camp sign. \"CLOSED. AUGUST, 1986.\"", "Doug's business card. \"D. FENN. DENTIST. TWO LOCATIONS.\""],
+		"says": [["It hasn't been THAT long. They'll be putting lunch out.", 0, "...That's a very big number. Is that the PRICE?"],
+			["I can hear the other kids. They're just over there.", 1, "Then those are owls. ...They've been very good owls."],
+			["I've got to stay put. Doug's ten. He never gives up.", 2, "Doug's got a TIE? In this picture, he's got a tie."],
+			["I haven't been lonely. I've had the game.", -1, "There's two cups in there. One's for whoever finds him."]],
+		"no": ["SHH. He'll hear you unfolding it.", "That's a trick. That's what a TRICK looks like.", "I can't read that from here. I'm not leaning OUT."]},
+	"socks": {"kind": "pairs", "title": "WHO'S GOT THE OTHER ONE?", "ask": "I know feet. I've had to. So who's walking around with the RIGHT ones?",
+		"left": ["Tan. Ironed. There's cherry pie on it.", "White, or it used to be. There's cherry pie on this one TOO.", "Gray. Ironed. Somebody's sewn a NUMBER in it. It's got a decimal point.", "It says \"NO DAYS OFF\". It looks exhausted.", "Somebody's written LEFT on it. And FOOT. And an arrow."],
+		"right": ["Sheriff Buckley", "Wanda", "Ms. Quill", "Brad", "Regular Steve"],
+		"yes": ["He reported it missing, in 2004. He wrote \"FOUL PLAY\".", "She's worn one green one ever since. I thought it was a STATEMENT.", "She's got her socks in order. There's a gap at 646.4. She'll never forgive it.", "He tells people he only NEEDS the one.", "He's hung the other one on his door. I think he thought it was a FLAG."],
+		"last": "Forty thousand of them, and somebody's darned every HOLE."},
+	"record": {"kind": "pairs", "title": "WHO DID I ASK?", "ask": "There's no names on these. Just the question. Who'd I go and BOTHER?",
+		"left": ["Age seven. How does the gravy get INSIDE?", "Age eight. What's the siren saying, and is it all right?", "Age ten. Where does a book go, when nobody's reading it?", "Age eleven. Do the crows know it isn't a man?", "Age twelve. Can I be picked up later? I'm not done."],
+		"right": ["Wanda", "Sheriff Buckley", "Ms. Quill", "Gus", "Mom"],
+		"yes": ["She let me watch. I was in there four hours. I've never told a SOUL.", "He turned it off, and we sat and listened. He said, \"It's better now.\"", "\"It waits,\" she said. And she gave me a card. It's the first one I ever HAD.", "\"Yep,\" he said. That was the whole field trip.", "She brought a flashlight and a sandwich. She sat in the car till I was DONE."],
+		"last": "There's an answer next to every one of them, in pencil. Somebody went and looked them all UP."},
+	"pages": {"kind": "who", "title": "WHO'S GOT THE ENDINGS?", "ask": "She's typed out everything about them. It's a very thorough list. I'm almost SUSPICIOUS.",
+		"them": [["Sheriff Buckley", "Safety scissors. Here every day at three. Brings a cushion."], ["Gus", "Has a hoof knife. Everything he cuts looks startled."], ["Kiran", "Owns forty screwdrivers. Opens his mail with his teeth."],
+			["Wanda", "Good scissors. Can't leave the grill until five."], ["Mrs. Hendershot", "Good scissors. On her porch from two to four. Since 1961."], ["Regular Steve", "Good scissors. Returned his last book to the mailbox."]],
+		"facts": [["The cuts are dead straight. Whoever it was has a pair of SCISSORS, and knows how to use them.", ["Gus", "Kiran"], "I've seen Kiran open a birthday card. It wasn't him. There'd be MARKS."],
+			["It's done in the AFTERNOON. The glue on the spines is still a bit soft by supper.", ["Wanda", "Mrs. Hendershot"], "Two more down. One's got a grill, and one's got a CHAIR. You can't argue with a chair."],
+			["Every book's been put back on the right SHELF. In order. Facing out.", ["Regular Steve"], "He did try. It got as far as Dayton."]],
+		"last": "He's got the scissors, he's got the time, and he's got a CUSHION. This one's premeditated."},
+	"pagesback": {"kind": "pairs", "title": "PUT THE ENDINGS BACK", "bits": true, "ask": "Five to go. She says I can do these, if I've washed my HANDS. I've washed them twice.",
+		"left": ["\"Death Takes the Bus\"", "\"The Butler Wept\"", "\"Murder at the Pie Contest\"", "\"The Lighthouse Has No Stairs\"", "\"Who Shot the Weatherman?\""],
+		"right": ["\"...and he had the exact change.\"", "\"...so I dried my eyes, sir, and rang for the police.\"", "\"...and there was no BAKING in it at all.\"", "\"...then how did you get DOWN, Miss Vane?\"", "\"...a forty percent chance of ME.\""],
+		"yes": ["The driver knew the whole time. The driver ALWAYS knows.", "It wasn't him! He was just SAD! I've been so unfair to that man.", "Store bought. They took his ribbon, and THEN they took him away.", "There's a gasp there. She's written \"gasp\" in the margin. In 1988.", "I guessed that one. I'd like that written DOWN somewhere."],
+		"no": ["No. That'd be a very different BOOK.", "It nearly fits. Then there'd be a lighthouse on a BUS.", "I'd read that. But nobody WROTE that."],
+		"last": "Forty one endings, all back where they go. I feel like I've closed forty one CASES."},
+	"missed": {"kind": "loop", "title": "AFTER HIM", "ask": "He's only a minute ahead. If I'm quick, I'll come up behind him.",
+		"shops": [["CIRCUIT BARN", "\"Dude. You just missed him.\""], ["LIBRARY", "\"He went that way, Mr. Plunkett.\""], ["DINER", "\"Just missed him, hon!\""], ["POLICE", "\"He's looking for you, son!\""]],
+		"laps": ["That's the whole block. He's STILL in front. How's he still in front?", "I went faster, and so did HE. It's like he knows exactly where I've BEEN."],
+		"lace": "My shoelace has come undone. I've got to STOP. In the open. By a MAILBOX.",
+		"still": ["Hold on. Nobody ever just misses the STATUE.", "There's somebody behind me. I can hear a RAINCOAT.", "Don't run. Don't run. My legs have already STARTED."],
+		"bolt": "I ran. I'm sorry. It's a REFLEX.", "last": "\"Excuse me,\" said somebody. Very politely. From behind."},
+	"crunch": {"kind": "duet", "title": "TENDER 405", "who": "Brad", "head": "TENDER 405. THE GREASY COMET.", "signed": "CrunchDaddy, with TruthHound_88", "ask": "One tender. Two pens. He says I can start.",
+		"lines": [["It came out of the basket", ["like a sunrise, but salty.", "\"Salty SUNRISE. Bro.\""], ["without an appointment.", "\"It just showed UP. That's so real.\""], ["and it looked right at me.", "\"They DO that? I thought it was only me!\""]],
+			["The crust was", ["loud.", "\"One word. ONE WORD. I've got chills.\""], ["a small, brave roof.", "\"What's it keeping OUT, man? What's it keeping out?\""], ["a door, in a dream I had once.", "\"I've been through that door. It was a push.\""]],
+			["I thought about", ["everybody I've ever blocked.", "\"...I'm going to go unblock some people.\""], ["the chicken. Then I stopped.", "\"Good call. You don't go in there.\""], ["lettuce, and I laughed.", "\"They're going to drop me, bro. Keep it IN.\""]],
+			["And then,", ["thunder.", "\"You're using my THUNDER? ...Yeah. Okay. Yeah.\""], ["it was gone, and I was taller.", "\"I need a second. I'm going to look at the parking lot.\""], ["somebody asked if I was finished.", "\"And the answer's no, bro. The answer's always NO.\""]]]},
+	"carton": {"kind": "carton", "title": "AROUND THE BACK", "ask": "\"Short carton. It goes around the back.\" Okay. Slowly.", "sticker": 1, "price": "29 CENTS",
+		"sides": [["MISSING. NORBERT PLUNKETT", "CALL 555-0147", "That's where it stops. That's where EVERYBODY stopped.", "hat"], ["'S", "", "There's an S. \"Norbert Plunkett'S.\" And then a price sticker, right on TOP of it."],
+			["ONE COW'S BEST", "SHE WAS ASKED NICELY", "That's not the notice. That's just manners."], ["CONTAINS: MILK", "SHAKE IT IF YOU WANT TO", "Sixteen years, I've warned people about this milk. That's all it SAYS."]]},
+	"hoa": {"kind": "pull", "title": "SIX FEET OF CARROT", "ask": "Midnight. Ida's flower bed. Marjorie's underneath, with a broom. Three knocks. I pull on THREE.",
+		"ups": ["That's a foot. It's a perfectly normal carrot, so far.", "Two feet. It's got SHOULDERS.", "Three. It's as big as a dog now. I've started calling it \"sir\".", "Four. There's a coat hook on it. There's a COAT.", "Five. I've lost a shoe. I don't want to know where it WENT.", "It's OUT! And it's brought the DOORMAT!"],
+		"miss": ["Too soon. I pulled a leaf off. It was a nice leaf.", "There was a cough from under the lawn. It was a very POLITE cough.", "I said three. She said three. My ARMS said two."],
+		"late": "That was three. I was listening to it. I forgot I was IN it."},
 }
 
 
@@ -59,6 +211,15 @@ static func play(which: String) -> Mini:
 		"who": return Who.new(o)
 		"order": return Order.new(o)
 		"sink": return Sink.new(o)
+		"tries": return Tries.new(o)
+		"pairs": return Pairs.new(o)
+		"ride": return FairGames.Ride.new(o)
+		"scream": return FairGames.Scream.new(o)
+		"duet": return HomeMade.Duet.new(o)
+		"carton": return HomeMade.Carton.new(o)
+		"pull": return HomeMade.Pull.new(o)
+		"loop": return FairGames.Loop.new(o)
+		"stroll": return FairGames.Stroll.new(o)
 	return Mini.new()
 
 
@@ -68,7 +229,7 @@ const BLUE := Color("23407a")
 const RED := Color("a83028")
 
 
-## What all three have in common: somewhere to pin things, and what he says about it along the bottom.
+## What they all have in common: somewhere to pin things, and what he says about it along the bottom.
 class Desk extends Mini:
 	var said := ""
 	var good := true
@@ -343,7 +504,7 @@ class Order extends Desk:
 class Sink extends Desk:
 	## who: who's talking. papers: what's in the file, up to three, a line each.
 	## says: [[what they say, which paper shows it isn't so, or -1 if it's true, what they say to that], ...]
-	## no: [what they say to the wrong paper]
+	## no: [what they say to the wrong paper]. pic: "tree", for somebody who's in one. With no face and no pic, it's the phone
 	const TRUE := "That one's TRUE. Let them have it."
 	var pick := 0
 	var n := 0
@@ -368,6 +529,28 @@ class Sink extends Desk:
 		draw_circle(c + Vector2(0, 8), 9, Color("a83028"))
 		draw_rect(Rect2(c + Vector2(-70, -62 - hop), Vector2(140, 20)), Color("8a2620"))
 		for x: float in [-1.0, 1.0]: draw_rect(Rect2(c + Vector2(x * 62 - 20, -58 - hop), Vector2(40, 30)), Color("8a2620"))
+
+	## Two eyes, in a hole, in a tree.
+	func _tree(r: Rect2) -> void:
+		draw_rect(r, Color("2c4a34"))
+		for i in 26: draw_circle(r.position + Vector2(absi(hash(i * 5 + 2)) % int(r.size.x - 24) + 12, absi(hash(i * 11 + 3)) % int(r.size.y - 24) + 12), 9, Color("3d6a44", 0.6))
+		var w := r.size.x
+		var c := r.get_center()
+		draw_rect(Rect2(r.position + Vector2(w * 0.12, 0), Vector2(w * 0.76, r.size.y)), Color("6a4a30"))
+		for x: float in [0.2, 0.3, 0.71, 0.8]: draw_line(r.position + Vector2(w * x, 0), r.position + Vector2(w * (x + 0.02), r.size.y), Color("543a24"), 4)
+		draw_set_transform(c, 0.0, Vector2(1.0, 1.2))
+		draw_circle(Vector2.ZERO, w * 0.27, Color("8a6844"))
+		draw_circle(Vector2.ZERO, w * 0.23, Color("140e0a"))
+		draw_set_transform(Vector2.ZERO)
+		var shut := fmod(t, 3.1) < 0.14
+		var look := Vector2(sin(t * 1.7) * 4.0, 1.0)
+		for x: float in [-1.0, 1.0]:
+			var e := c + Vector2(x * w * 0.09, -12)
+			if shut: draw_line(e - Vector2(9, 0), e + Vector2(9, 0), Color("c8a888"), 3)
+			else:
+				draw_circle(e, 11, Color("f4f0e0"))
+				draw_circle(e + look, 5, INK)
+		for i in 7: draw_line(c + Vector2((i - 3) * 8, 16), c + Vector2((i - 3) * 9, 54 - absf(i - 3) * 5), Color("9a8a78"), 10) # that's a beard
 
 	func which() -> int: return pick if pick < o.papers.size() else -1
 
@@ -439,6 +622,7 @@ class Sink extends Desk:
 		var shake := sin(t * 60.0) * 8.0 * clampf(0.5 - since, 0.0, 0.5) if back != "" and not fine else 0.0
 		var f := Rect2(area.position + Vector2(32 + shake, 72), Vector2(212, 212))
 		if Art.FACES.has(o.who): face(o.who, f)
+		elif o.get("pic", "") == "tree": _tree(f)
 		else: _phone(f)
 		draw_rect(f, UI.LINE, false, 2)
 		var b := Rect2(area.position + Vector2(268, 72), Vector2(580, 150))
@@ -465,4 +649,207 @@ class Sink extends Desk:
 			var last: bool = i == o.papers.size()
 			paper(p, Color("dce8cc") if last else PAPER, on)
 			block(p.grow_individual(-10, -10, -10, -6), o.get("true", TRUE) if last else o.papers[i], 20, Color("2f6a38") if last else BLUE, Kit.hand, last)
+		speaks(436)
+
+
+# ================================================================ see what gives
+class Tries extends Desk:
+	## tries: [[what he could do, what comes of it], ...], up to five. need: how many before he's seen enough.
+	## None of them's wrong. last: what he makes of it all.
+	var pick := 0
+	var did: Array = []
+	var shown := 0.0
+	var clock := 0.0
+	var done := false
+
+	func matters() -> int: return 0
+
+	func begin() -> void: said = o.get("ask", "")
+
+	func many() -> int: return o.tries.size()
+
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 68 + i * 48), Vector2(396, 42))
+
+	func auto() -> void:
+		if clock > 0.0: clock = 0.0
+		else:
+			for i: int in many():
+				if i not in did:
+					pick = i
+					go()
+					return
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		var w := way(e)
+		if w.y != 0 or w.x != 0: pick = posmod(pick + (w.y if w.y != 0 else w.x), many())
+		elif e is InputEventMouseMotion:
+			for i in many(): if spot(i).has_point(mouse_at(e)): pick = i
+		elif Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			if e is InputEventMouseButton and not spot(pick).has_point(mouse_at(e)): return
+			if not did.is_empty() and shown < (o.tries[did[-1]][1] as String).length(): shown = 999.0
+			elif hush <= 0.0 and pick not in did: go()
+
+	func go() -> void:
+		did.append(pick)
+		shown = 0.0
+		hush = 0.6
+		clock = 4.0
+		said = ""
+		Sound.play("item")
+
+	func step(dt: float) -> void:
+		super(dt)
+		shown += dt * 46.0
+		if did.is_empty() or done: return
+		if shown < (o.tries[did[-1]][1] as String).length(): return
+		clock -= dt * (6.0 if robot else 1.0)
+		if did.size() < int(o.get("need", 3)) or clock > 1.0: return
+		done = true
+		say(o.last)
+		Sound.play("win")
+		end(1.0, 3.4)
+
+	func _draw() -> void:
+		frame(o.title, "%s: pick     %s: try it     %d of %d" % [Controls.key("move"), Controls.key("use"), mini(did.size(), int(o.get("need", 3))), int(o.get("need", 3))])
+		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
+		for i in many():
+			var r := spot(i)
+			var gone := i in did
+			paper(r, PAPER.darkened(0.35 if gone else 0.0), i == pick and not done)
+			block(r.grow_individual(-12, -4, -12, -4), o.tries[i][0], 21, Color(INK, 0.6) if gone else BLUE, Kit.hand)
+			if gone: draw_line(r.position + Vector2(8, 22), r.position + Vector2(8 + 380 * clampf((t - 0.0) if i != did[-1] else shown / 12.0, 0.0, 1.0), 22), Color(RED, 0.7), 3.0)
+		var b := Rect2(area.position + Vector2(456, 68), Vector2(392, 234))
+		paper(b, Color("f4ecc0"))
+		tack(b.position + Vector2(b.size.x / 2, 6))
+		if did.is_empty(): block(b.grow(-20), "WHAT HAPPENED:", 24, Color(INK, 0.35), Kit.bold)
+		else:
+			var words: String = o.tries[did[-1]][1]
+			var px := 27
+			while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 40, px).y > b.size.y - 40: px -= 1
+			block(b.grow(-20), words.left(int(shown)), px, INK)
+		for i in int(o.get("need", 3)): draw_circle(area.position + Vector2(470 + i * 26, 326), 8, UI.GREEN if i < did.size() else Color(0, 0, 0, 0.35))
+		if said != "": block(Rect2(area.position + Vector2(40, 346), Vector2(800, 76)), said, 26, PAPER, Kit.hand, true)
+
+
+# ================================================================ whose is it?
+class Pairs extends Desk:
+	## left: what there is, up to five. right: whose each one is, in the same order, and they've all been painted.
+	## bits: they're torn off things, and there's nobody to have a face.
+	## yes: what he says when he's tied one to the right person. no: [what he says when he hasn't]
+	const NOPE := ["No. That's not them. The string knew. It went LIMP.", "They'd never. Not on a weekday.", "I'd LIKE it to be them. That isn't the same thing."]
+	var pick := 0
+	var to := 0
+	var held := false
+	var tied: Array = [] # which on the left are done
+	var order: Array = [] # who's in each place on the right
+	var done := false
+	var since := 0.0 # it was finished
+
+	func begin() -> void:
+		said = o.get("ask", "")
+		order = range(many())
+		var tries := 0
+		while tries < 40 and (tries == 0 or order.any(func(i: int) -> bool: return order[i] == i)):
+			order.shuffle()
+			tries += 1
+
+	func many() -> int: return o.left.size()
+
+	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 62 + i * 73), Vector2(470, 66))
+
+	func seat(i: int) -> Rect2: return Rect2(area.position + Vector2(590, 62 + i * 73), Vector2(258, 66))
+
+	func _free(i: int, by: int, on: bool) -> int:
+		for k in many():
+			i = posmod(i + by, many())
+			if (order[i] if on else i) not in tied: return i
+		return i
+
+	func auto() -> void:
+		if pick in tied: pick = _free(pick, 1, false)
+		held = true
+		to = order.find(pick)
+		tie()
+
+	func _input(e: InputEvent) -> void:
+		if ended or done: return
+		var w := way(e)
+		if w.y != 0:
+			if held: to = _free(to, w.y, true)
+			else: pick = _free(pick, w.y, false)
+		elif w.x != 0:
+			if (w.x > 0) != held: _take(w.x > 0)
+		elif e is InputEventMouseMotion:
+			for i in many():
+				if spot(i).has_point(mouse_at(e)) and i not in tied and not held: pick = i
+				if seat(i).has_point(mouse_at(e)) and order[i] not in tied and held: to = i
+		elif Mini.pressed(e):
+			get_viewport().set_input_as_handled()
+			if hush > 0.0: return
+			if e is InputEventMouseButton:
+				for i in many():
+					if spot(i).has_point(mouse_at(e)) and i not in tied:
+						pick = i
+						_take(true)
+						return
+				if not held or not seat(to).has_point(mouse_at(e)): return
+			if held: tie()
+			else: _take(true)
+
+	func _take(on: bool) -> void:
+		held = on
+		if on and order[to] in tied: to = _free(to, 1, true)
+		Sound.play("item" if on else "tick", -6.0)
+
+	func tie() -> void:
+		if order[to] != pick:
+			var l: Array = o.get("no", NOPE)
+			say(l[slips % l.size()], false)
+			hush = 0.2
+			return
+		held = false
+		tied.append(pick)
+		say(o.yes[pick])
+		hush = 0.4
+		if tied.size() < many():
+			pick = _free(pick, 1, false)
+			to = _free(to, 1, true)
+			return
+		done = true
+		Sound.play("win")
+		end(marks(), 6.0 if o.has("last") else 3.0)
+
+	func step(dt: float) -> void:
+		super(dt)
+		if not done: return
+		since += dt
+		if since > 2.6 and o.has("last") and said != o.last: say(o.last)
+
+	func _string(a: Vector2, b: Vector2, sag: float, c: Color) -> void:
+		var pts := PackedVector2Array()
+		for k in 13: pts.append(a.lerp(b, k / 12.0) + Vector2(0, sag * sin(PI * k / 12.0)))
+		draw_polyline(pts, c, 4.0)
+
+	func _draw() -> void:
+		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), ("tie it to that" if o.has("bits") else "tie it to them") if held else "take the string"])
+		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
+		if order.size() < many(): return
+		for i in many():
+			var r := spot(i)
+			paper(r, PAPER.darkened(0.2 if i in tied else 0.0), i == pick and not held and not done)
+			block(r.grow_individual(-12, -6, -22, -4), o.left[i], 21, Color(BLUE, 0.7) if i in tied else BLUE, Kit.hand, true)
+			var q := seat(i)
+			paper(q, PAPER.darkened(0.2 if order[i] in tied else 0.0), i == to and held and not done)
+			if o.has("bits"): # torn off something, and not a person
+				block(Rect2(q.position + Vector2(24, 4), Vector2(228, 58)), o.right[order[i]], 20, INK, Kit.bold, true)
+				continue
+			face(o.right[order[i]], Rect2(q.position + Vector2(24, 4), Vector2(58, 58)))
+			block(Rect2(q.position + Vector2(92, 4), Vector2(160, 58)), o.right[order[i]], 20, INK, Kit.bold, true)
+		for i: int in tied: _string(spot(i).position + Vector2(460, 33), seat(order.find(i)).position + Vector2(10, 33), 0.0, Color("ff5a48"))
+		if held: _string(spot(pick).position + Vector2(460, 33), seat(to).position + Vector2(-8, 33), 26.0 + 4.0 * sin(t * 5.0), Color("c83028"))
+		for i in many():
+			tack(spot(i).position + Vector2(460, 33))
+			tack(seat(i).position + Vector2(10, 33))
 		speaks(436)

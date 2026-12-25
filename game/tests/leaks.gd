@@ -67,6 +67,7 @@ func _main(data: Dictionary) -> Dictionary:
 	f.store_string(JSON.stringify(data))
 	f.close()
 	seed(7)
+	Overheard._look = 1e9 # the two on the sidewalk with a couch come and go by themselves
 	g._continue()
 	return await _look_and_leave(TOWNS)
 

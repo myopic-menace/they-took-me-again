@@ -47,8 +47,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 # ================================================================ the board
 
 ## What the loose ends say about HIM. He reads them out. He doesn't hear it.
-const KNOWN := {"birds": "He hasn't left the house.", "mayor": "They try it every single year, and he never turns up.", "tenders": "He must really like tenders.", "record": "He's thirty four.",
-	"trilby": "He takes an extra large hat.", "hole9": "He's got an enormous head.", "knows": "Everybody's got an alarm set, for if he ever goes OUT.", "fedorajob": "They've made room for him in a MUSEUM."}
+const KNOWN := {"birds": "He hasn't left the house.", "mayor": "They try it every single year, and he never turns up.", "tenders": "He must really like tenders.", "record": "He's thirty four.", "hole9": "He's got an enormous head."}
 
 
 func theory() -> void:
@@ -145,10 +144,10 @@ const SAYS := {
 		["", [["Brad", "I've known about this for SIX YEARS, man. My whole thing is telling people stuff."], ["Norb", "You debunked my own birthday to my FACE."], ["Brad", "And it HURT."]]]],
 	"Regular Steve": [["", [["Regular Steve", "I WAS THE LAMP."], ["Norb", "You were very good. I nearly hung my coat on you."], ["Regular Steve", "THAT IS A DIFFERENT PART. I ALSO AUDITIONED FOR THAT."]]],
 		["", [["Regular Steve", "I HAVE BROUGHT YOU A GIFT. IT IS A LAMP. HIS NAME IS ALSO STEVE."]]]],
-	"Zib": [["smallstep", [["Zib", "Norb! Look out of the window! Somebody's turned your Moon to PARTY! It's PINK!"], ["Norb", "That's Kevin. He's closed early for us."]]],
+	"Zib": [["smallstep", [["Zib", "Norb! Look out the window! Somebody's turned your Moon to PARTY! It's PINK!"], ["Norb", "That's Kevin. He's closed early for us."]]],
 		["", [["Zib", "I've never seen one of these from the TOP side of the table."], ["Norb", "I keep wanting to get under it."], ["Zib", "We could go under it for a BIT."]]]],
 	"Glorna": [["", [["Glorna", "Is this the one where you hit something with a stick till candy falls out? I've brought a stick."], ["Norb", "That's a different party."], ["Glorna", "I'll keep it by me, love. You never know."]]]],
-	"Dad": [["", [["Dad", "I got you a present, champ. I got it on the way home."], ["Norb", "...It's solder."], ["Dad", "It's the RIGHT solder. I was quite a while choosing."]]],
+	"Dad": [["", [["Dad", "I got you a present, champ. I got it on the way home."], ["Norb", "...It's solder."], ["Dad", "It's the RIGHT solder. I took my time."]]],
 		["", [["Dad", "There's a line for the cake. I'm first."], ["Norb", "How long have you been in it?"], ["Dad", "I don't like to say."]]]],
 	"Vern": [["", [["Vern", "We came down."], ["Ruthie", "Both feet."], ["Vern", "Both at once. She counted to three."], ["Ruthie", "HE went on two."]]]],
 	"Ruthie": [["", [["Ruthie", "It's very low, isn't it? The ground. You forget."], ["Vern", "She's waved at everybody. From about a foot away."]]]],
@@ -426,7 +425,7 @@ func _cake() -> void:
 	await say("Norb", "Yeah. He was in here the whole time.")
 	await say("Mom", "What's he like?")
 	i = await g.ask(["\"Jumpy.\"", "\"He's all right, actually.\"", "\"He's got a great hat.\""])
-	await say("Mom", ["He always was. We thought about just switching a small lamp on.", "That's what I've been telling everybody.", "It took them two years to find one that size."][i])
+	await say("Mom", ["He always was. We thought about just turning on a small lamp.", "That's what I've been telling everybody.", "It took them two years to find one that size."][i])
 	await say("Norb", "...Is there any cake left?")
 	await say("Mom", "There's a whole tier, hon. I sat on the lid.")
 	g.hush()

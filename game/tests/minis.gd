@@ -38,7 +38,7 @@ func _ready() -> void:
 	top.add_child(ui)
 	ui.size = Vector2(1280, 800)
 	for w: String in only if not only.is_empty() else ["hands", "toss", "eat", "race", "dip", "mustard", "dishes", "line", "map0", "map1", "rummage", "pockets0", "pockets1", "pockets2", "pockets3", "pockets4", "sky", "form", "tiptoe", "train", "row", "tip", "cups", "marsh", "footage", "bowl", "board", "dial", "bleep", "hunt", "climb", "invaders", "claw", "mow", "pairs", "catch", "stack", "cables", "chart", "shop", "files"]:
-		var m: Mini = load("res://extras/%s.gd" % w.get_slice(":", 0)).call("play", w.get_slice(":", 1)) if ":" in w else FirstGames.play(w.substr(3)) if w.begins_with("fg_") else Flock.play(w.substr(2)) if w.begins_with("h_") else Plant.play(w.substr(3)) if w.begins_with("gt_") else Lint.play(w.substr(3)) if w.begins_with("lt_") else Noir.play(w.substr(3)) if w.begins_with("nr_") else Sim.play(w.substr(3)) if w.begins_with("sm_") else Hair.play(w.substr(3)) if w.begins_with("ap_") else Quest.play(w.substr(3)) if w.begins_with("rs_") else Heist.play(w.substr(3)) if w.begins_with("fj_") else Tuesday.play(w.substr(3)) if w.begins_with("lo_") else Ohio.play(w.substr(3)) if w.begins_with("oh_") else Court.play(w.substr(3)) if w.begins_with("jd_") else Study.play(w.substr(3)) if w.begins_with("ex_") else Petty.Book.new({"tell": w == "tell"}) if w in ["book", "tell"] else Mini.Bowl.new({}) if w == "bowl" else Mini.Board.new({}) if w == "board" else Noel.play(w.substr(3)) if w.begins_with("xm_") else NightSky.new() if w == "sky" else PressDay.Slides.new({"photos": ["gnome0", "duckpond", "stevebox"]}) if w == "cf_slides" else Suspect.Eaves.new() if w == "bp_eaves" else Suspect.Tongue.new() if w == "bp_tongue" else School.play(w.substr(4)) if w.begins_with("sch_") else Net.play(w.substr(4)) if w.begins_with("net_") else Net.Browser.new({"where": w.substr(4) if w.begins_with("web_") else "marks", "apps": [["DoYourOwn", g.story._forum() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies (%d)" % Net.unread(), []]]}) if w.begins_with("web_") or w.begins_with("pc") else Traits.Form.new() if w == "form" else Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
+		var m: Mini = load("res://extras/%s.gd" % w.get_slice(":", 0)).call("play", w.get_slice(":", 1)) if ":" in w else FirstGames.play(w.substr(3)) if w.begins_with("fg_") else Flock.play(w.substr(2)) if w.begins_with("h_") else Plant.play(w.substr(3)) if w.begins_with("gt_") else Lint.play(w.substr(3)) if w.begins_with("lt_") else Noir.play(w.substr(3)) if w.begins_with("nr_") else Sim.play(w.substr(3)) if w.begins_with("sm_") else Hair.play(w.substr(3)) if w.begins_with("ap_") else Quest.play(w.substr(3)) if w.begins_with("rs_") else Heist.play(w.substr(3)) if w.begins_with("fj_") else Tuesday.play(w.substr(3)) if w.begins_with("lo_") else Ohio.play(w.substr(3)) if w.begins_with("oh_") else Court.play(w.substr(3)) if w.begins_with("jd_") else Study.play(w.substr(3)) if w.begins_with("ex_") else Petty.Book.new({"tell": w == "tell"}) if w in ["book", "tell"] else Mini.Bowl.new({}) if w == "bowl" else Mini.Board.new({}) if w == "board" else Noel.play(w.substr(3)) if w.begins_with("xm_") else NightSky.new() if w == "sky" else PressDay.Slides.new({"photos": ["gnome0", "duckpond", "stevebox"]}) if w == "cf_slides" else Suspect.Eaves.new() if w == "bp_eaves" else Suspect.Tongue.new() if w == "bp_tongue" else School.play(w.substr(4)) if w.begins_with("sch_") else Net.play(w.substr(4)) if w.begins_with("net_") else Net.Browser.new({"where": w.substr(4) if w.begins_with("web_") else "marks", "apps": [["DoYourOwn", g.story._forum() + Net.threads()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies (%d)" % Net.unread(), []]]}) if w.begins_with("web_") or w.begins_with("pc") else Traits.Form.new() if w == "form" else Atlas.new() if w.begins_with("map") else Loot.Rummage.new({"name": "Mom's dresser", "list": ["dayfedora", "sock", "nickel"]}) if w == "rummage" else Loot.Pockets.new() if w.begins_with("pockets") else Zibs.Footage.new() if w == "footage" else Zibs.AtRest.new() if w == "atrest" else OnAir.Dial.new() if w == "dial" else Cases.Files.new() if w == "files" else Chores.Page.new() if w in ["chart", "shop"] else Chores.play(w)
 		ui.add_child(m)
 		m.size = Vector2(1280, 800)
 		await get_tree().process_frame
@@ -54,6 +54,8 @@ func _ready() -> void:
 		if w == "fg_snack": m.x = 0.42; m.t = 3.0
 		if w == "bowl": m.mine = 6; m.his = 7; m.turn = 1; m.t = 0.8
 		if w == "board": G.clues = G.CLUES.keys(); G.thoughts = [G.THOUGHTS[0][2], G.THOUGHTS[1][2]]
+		if w == "atrest": m.lit = 1; m.doing = 1; m.show_ = 0.5; m.left = 1.8; m.t = 2.0; m.said = "He's pressed \"LOOKS FOR ITS GLASSES\"."
+		if w == "tv:margins": m.at = 3; m.found = true; m.said = "That pen's gone right THROUGH. It's been folded up small, and it's been opened a hundred times."
 		if w == "ex_reply": m.n = 4; m.typed = 24.0; m.t = 2.0; m.sent = 1
 		if w == "ex_after": m.x = -0.9; m.gx = -0.9; m.bumps = 5; m.said = 1.2; m.t = 2.0; m.side = -1.0
 		if w == "pc_forum": m.app = 0; m.row = 1; m.open = true
@@ -108,6 +110,24 @@ func _ready() -> void:
 			if m is Turns.Who:
 				for i in 3 if w.ends_with("+") else 1: m.auto()
 			elif m is Turns.Sink: m.auto(); m.t += 0.4
+			elif m is FairGames.Ride: m.auto(); m.step(0.7 if w.ends_with("+") else 0.9)
+			elif m is FairGames.Scream: m._go(true); m.step(0.8)
+			elif m is FairGames.Stroll:
+				for i in 420: m.auto(); m.step(0.02)
+			elif m is HomeMade.Duet: m.auto(); m.step(2.0); m.auto()
+			elif m is HomeMade.Carton:
+				m.turn(1)
+				for i in 24: m.step(0.05)
+			elif m is HomeMade.Pull:
+				for i in 420:
+					m.auto()
+					if m.up < 5: m.step(0.05)
+			elif m is FairGames.Loop:
+				for i in 260:
+					m.hold = m.went < 1300.0
+					if m.gap > 120.0: m.step(0.03)
+			elif m is Turns.Tries: m.auto(); m.shown = 999.0; m.auto(); m.auto(); m.shown = 999.0
+			elif m is Turns.Pairs: m.auto(); m.auto(); m._take(true)
 			elif m is Turns.Order:
 				m.row = [0, 1, 3, 2, 4].slice(0, m.row.size()); m.check()
 				for i in 90: m.step(0.05)

@@ -6,7 +6,11 @@ extends RefCounted
 const WAIT := 150.0 # seconds since he closed it
 const REST := 100.0 # and since the last one he was told
 
+## The ones that end quietly. Never two of those running, if there's anybody with a silly one to tell first.
+const QUIET := ["smallstep", "record", "solder", "lasttender", "todd", "knock", "snooze", "highscore", "postcard", "star", "book", "metro", "geese", "lost", "aisle9"]
+
 ## By case: who, what they call out, and what's said. "till": the step after which it wouldn't make sense any more.
+## One that goes on from another isn't named for a case: "of" is the cases it needs shut, and "then" the one that has to be told first.
 const CODA := {
 	"pie": {"who": "Wanda", "call": "Norbert! I got a tip.", "talk": [["Wanda", "Dale left a dollar last night. Under the plate. First time since Easter."], ["Norb", "Then he knows that you KNOW."], ["Wanda", "Don't be silly, hon. There was a note with it."], ["Norb", "What did it SAY?"], ["Wanda", "\"For the thief.\""]]},
 	"tenders": {"who": "Wanda", "till": "party", "call": "Sugar? You're good with numbers.", "talk": [["Wanda", "How tall's my freezer? On the inside?"], ["Norb", "Six foot one. I've stood in it. It was August."], ["Wanda", "Huh."], ["Norb", "Why?"], ["Wanda", "No reason, hon. ...Six foot ONE?"]]},
@@ -28,14 +32,60 @@ const CODA := {
 	"decaf": {"who": "Wanda", "call": "Sugar? The bean man called.", "talk": [["Wanda", "Sleepy Joe himself. He wanted to know how we liked them."], ["Norb", "What did you SAY?"], ["Wanda", "I said the whole town slept like babies."], ["Norb", "They slept like MAILBOXES. They were standing UP."], ["Wanda", "He's putting it on the bag, hon."]]},
 	"rumble": {"who": "Mom", "call": "Hon? Susan's got an invitation.", "talk": [["Mom", "That little boy with the triangle. He's five on Saturday. He'd like her to come."], ["Norb", "What do you get for a boy who's got a DEATH machine?"], ["Mom", "Batteries, sweetie."], ["Norb", "..."], ["Norb", "What does Susan WEAR?"]]},
 	"concon": {"who": "Regular Steve", "call": "NORBERT. THERE IS A LETTER FOR NORM.", "talk": [["Regular Steve", "IT IS FROM THE KNIGHT. HE ASKS IF NORM IS ALSO TIRED."], ["Norb", "..."], ["Norb", "What's his NAME? The knight?"], ["Regular Steve", "HE HAS SIGNED IT \"A KNIGHT\"."], ["Norb", "Write back. Say Norm's fine. Say Norm's bringing a second blanket."]]},
-	"aisle9": {"who": "Odell", "call": "Son! Cleveland sent a man.", "talk": [["Norb", "WHAT? What did he DO?"], ["Odell", "He counted the aisles. Seven, eight, ten. He ticked a box. Then he asked if there was anywhere a fella could sit down."], ["Norb", "What did you TELL him?"], ["Odell", "He was in there two hours. Rhonda gave him the footstool."]]},
-	"snooze": {"who": "Mom", "call": "You were up before me, hon.", "talk": [["Norb", "I set it a minute EARLY."], ["Mom", "I came halfway down. There was a light on."], ["Norb", "I wanted to see what you DO with it."], ["Mom", "I stood on the stairs, sweetie. You were stood at the bottom."], ["Norb", "It's a good minute."], ["Mom", "It's crowded, with two."]]},
+	"aisle9": {"who": "Odell", "call": "Son! Cleveland sent a man.", "talk": [["Norb", "WHAT? What did he DO?"], ["Odell", "He counted the aisles. Seven, eight, ten. He checked a box. Then he asked if there was anywhere a fella could sit down."], ["Norb", "What did you TELL him?"], ["Odell", "He was in there two hours. Rhonda gave him the footstool."]]},
+	"snooze": {"who": "Mom", "call": "You were up before me, hon.", "talk": [["Norb", "I set it a minute EARLY."], ["Mom", "I came halfway down. There was a light on."], ["Norb", "I wanted to see what you DO with it."], ["Mom", "I stood on the stairs, sweetie. You were standing at the bottom."], ["Norb", "It's a good minute."], ["Mom", "It's crowded, with two."]]},
 	"numbers": {"who": "Mrs. Hendershot", "call": "Norbert. Somebody's ANSWERED.", "talk": [["Mrs. Hendershot", "This morning. I read out my list, and a voice came back. A man. In Norway."], ["Norb", "What did he SAY?"], ["Mrs. Hendershot", "\"Eggs, two. Fish.\""], ["Norb", "It's a CODE."], ["Mrs. Hendershot", "It's supper, dear. He sounds as if he lives alone. I've told him to get some greens."]]},
-	"falls": {"who": "Dot", "call": "Quit telling people I'm nice.", "talk": [["Norb", "I never SAID anything!"], ["Dot", "There was nine dollars in the mailbox this morning. In an envelope. \"FOR THE RIVER.\""], ["Norb", "That's a full MONTH."], ["Dot", "It's in quarters. It smells of basement."], ["Norb", "Lots of people have a BASEMENT, Dot."]]},
+	"falls": {"who": "Dot", "call": "Quit telling people I'm nice.", "talk": [["Norb", "I never SAID anything!"], ["Dot", "There was fourteen dollars in the mailbox this morning. In an envelope. \"FOR THE RIVER.\""], ["Norb", "That's a full MONTH."], ["Dot", "It's in quarters. It smells like basement."], ["Norb", "Lots of people have a BASEMENT, Dot."]]},
 	"hoa": {"who": "Mrs. Hendershot", "call": "I've had a note from downstairs, dear.", "talk": [["Mrs. Hendershot", "\"Dear upstairs. The carrot has stopped growing. We find we miss it.\""], ["Norb", "They FINED you for that carrot."], ["Mrs. Hendershot", "Eleven times. I've planted another one. I've aimed it at the dining room."]]},
 	"smallhat": {"who": "Mom", "call": "Hon? I'm doing a wash.", "talk": [["Norb", "WHAT'S in it?"], ["Mom", "Towels."], ["Norb", "Just TOWELS?"], ["Mom", "You can check, sweetie. I'll wait."], ["Norb", "..."], ["Norb", "I'm not checking because I don't trust you. I'm checking because I trusted you LAST time."], ["Mom", "That's fair, hon."]]},
 	"dice": {"who": "Sheriff Buckley", "call": "Son. You left something on my desk.", "talk": [["Sheriff Buckley", "A set of dice. In a sock. With a badge drawn on it."], ["Norb", "You can't be the law with BORROWED dice."], ["Sheriff Buckley", "I rolled 'em all night. I got a four."], ["Norb", "Which TIME?"], ["Sheriff Buckley", "All night, son."]]},
 	"star": {"who": "Mom", "call": "Hon? Wanda says you were asking.", "talk": [["Norb", "Have you still got it? The PHOTO?"], ["Mom", "It's in my purse, sweetie. It's behind the coupons."], ["Norb", "You can't even see me in it."], ["Mom", "I can."], ["Norb", "..."], ["Norb", "You've got gravy on your chin."], ["Mom", "That was you too, hon."]]},
+	"truthcon": {"who": "Brad", "till": "party", "call": "Bro! I've been working on my YOU.", "talk": [["Brad", "Listen. \"Well, ACK-shully.\""], ["Norb", "It's \"ACTUALLY\". There's a T in it."], ["Brad", "There's no T when you do it, bro."], ["Norb", "There's ABSOLUTELY a... say it again."], ["Brad", "\"Say it AGAIN.\""], ["Norb", "...That's very good. I hate that."]]},
+	"drivein": {"who": "Mom", "call": "You waved this morning, hon.", "talk": [["Norb", "I was reaching for the CEREAL."], ["Mom", "It was both arms."], ["Norb", "It was a high SHELF."], ["Mom", "I know, sweetie. I moved it up there last night."]]},
+	"trilby": {"who": "Mom", "call": "Hon? That hat man telephoned.", "talk": [["Mom", "He's found a box. It's been on his shelf since 1993. It's blue. It's all paid for."], ["Norb", "Well? Does it FIT?"], ["Mom", "I haven't tried it, sweetie. I've only looked at it."], ["Norb", "For how LONG?"], ["Mom", "...It's a very nice blue."]]},
+	"santa": {"who": "Kiran", "call": "Dude, that Santa guy came IN.", "talk": [["Norb", "He got UP? He left the CHAIR?"], ["Kiran", "He bought batteries. Double A. He asked if I'd wrap them."], ["Norb", "Who are they FOR?"], ["Kiran", "Some kid. He said that's half of it, and the other half's upstairs already."], ["Norb", "..."], ["Norb", "He could've just MAILED them."]]},
+	"chain": {"who": "Ms. Quill", "call": "Mr. Plunkett. You have mail. I believe you're \"The Wizard\".", "talk": [["Norb", "It's from CAROL. \"I forwarded it to ten people, like it said. Seven of them wrote back.\""], ["Norb", "\"I hadn't heard from Jean since 1988. We're all having lunch.\""], ["Ms. Quill", "And the other three?"], ["Norb", "\"The other three will be DISAPPOINTED.\""]]},
+	"deadair": {"who": "Mom", "call": "I heard your show last night, hon.", "talk": [["Norb", "It's on at one in the MORNING."], ["Mom", "Well, Ida did the trash days, and then she said \"don't touch that dial\". So nobody did."], ["Norb", "How many's nobody?"], ["Mom", "I went out on the step, sweetie. All the lights were off, and you were coming out of every window on the street."], ["Norb", "..."], ["Norb", "Did I MUMBLE?"], ["Mom", "Only the ending, honey."]]},
+	"squeeze": {"who": "Ms. Quill", "call": "A question, Mr. Plunkett. About the radio.", "talk": [["Ms. Quill", "The accordion missed a note last night. At twenty six minutes. I sat straight up in bed."], ["Norb", "It's YOU. You're the lady on Maple who can't SLEEP."], ["Ms. Quill", "I couldn't say who you mean. Is he well?"], ["Norb", "He was eating a sandwich."], ["Ms. Quill", "...Good. He never used to leave himself time."]]},
+	"forecast": {"who": "Mrs. Hendershot", "call": "There's a man in my sprinkler, dear.", "talk": [["Mrs. Hendershot", "It's Lou, from the radio. He's brought a folding chair."], ["Norb", "He's OUTSIDE? He hasn't been outside since '96!"], ["Mrs. Hendershot", "He held out his hand, and he said \"showers\". He was very moved."], ["Norb", "What did you DO?"], ["Mrs. Hendershot", "I turned it up."]]},
+	"hangup": {"who": "Kiran", "call": "Hey man. You know those old people in the car?", "talk": [["Kiran", "He came in and bought batteries for her walkie talkie. He said, don't tell her."], ["Norb", "That's very sweet."], ["Kiran", "Then she came in and bought batteries for his."], ["Norb", "And she said \"don't tell him\"?"], ["Kiran", "They were in the store at the same TIME, dude. They were in the same LINE."]]},
+	"carton": {"who": "Gus", "call": "Norbert. Folks keep bringing the milk back.", "talk": [["Norb", "Is it OFF?"], ["Gus", "Nope. They say they've found you."], ["Norb", "I'm not LOST. It's only the PHOTO that was lost."], ["Gus", "I told 'em. One lady said she'd seen you by a bush."], ["Norb", "...Was there a REWARD?"], ["Gus", "Milk."]]},
+	"loaf": {"who": "Mom", "call": "Hon? You were humming.", "talk": [["Norb", "I was READING."], ["Mom", "You were humming at the oven, sweetie. I was only heating up a bun."], ["Norb", "It needed the TIME."], ["Mom", "It did. It came out lovely."]]},
+	"todd": {"who": "Mom", "call": "Hon? There's a dentist on the phone.", "talk": [["Mom", "It's Doug, from the camp. He says there's a man with a beard behind his fish tank."], ["Norb", "TODD. So he's FOUND him."], ["Mom", "He says no, hon. He says he hasn't started looking. He's only on sixty."]]},
+	"brim": {"who": "Mrs. Hendershot", "call": "My husband sent you this, dear.", "talk": [["Norb", "You said he was DEAD."], ["Mrs. Hendershot", "He's very quiet. It comes to the same thing. It's the minutes, from the woods."], ["Norb", "\"Brother Plunkett's letter was read aloud. It ran to nineteen pages. It took the whole sit.\""], ["Norb", "And? Did they LIKE it?"], ["Mrs. Hendershot", "They've asked if the next one could be on quieter paper."]]},
+	"rustle": {"who": "Sheriff Buckley", "call": "Son. You haven't seen a badge, have you?", "talk": [["Sheriff Buckley", "I've been wearing one out of a cereal box all week. Nobody's said anything."], ["Norb", "...What shape's the real one in?"], ["Sheriff Buckley", "Bit grubby. Why?"], ["Norb", "It won't be. Leave a plate out on Monday. Something breaded. And don't ask me who I KNOW."]]},
+	"postcard": {"who": "Mrs. Hendershot", "call": "He's written BACK, Norbert.", "talk": [["Mrs. Hendershot", "\"Dear Mom. I can see your porch light. It's the little one, next to the big round roof.\""], ["Norb", "What big round roof? That's my HOUSE."], ["Norb", "...That's my DISH."], ["Mrs. Hendershot", "I've put in a brighter bulb, dear. You might want to draw your curtains."]]},
+	"contest": {"who": "Carl", "call": "Kid. Somebody left me a carrot.", "talk": [["Carl", "On the step, this morning. It'd been washed. It was very, very clean."], ["Norb", "They KNOW. They know you don't eat the tenders."], ["Carl", "Sixty two of 'em, and they never let on. How long do you think they've known?"], ["Norb", "What did you do with it?"], ["Carl", "I folded the napkin."]]},
+	"butter": {"who": "Mom", "call": "Hon? Nan sent us the hand.", "talk": [["Norb", "WHICH hand?"], ["Mom", "The one you point with. It's in the freezer. I had to take the peas out."], ["Norb", "Why's the thumb gone?"], ["Mom", "I had a muffin, sweetie."], ["Norb", "..."], ["Norb", "Was it GOOD?"], ["Mom", "It was very you."]]},
+	"guess": {"who": "Mom", "call": "I had my hair done, honey.", "talk": [["Norb", "What did you TELL her?"], ["Mom", "Hardly anything. She asked how the rabbit was."], ["Norb", "There's no RABBIT, Mother. I've never MET a rabbit."], ["Mom", "I said you'd say that. She turned the book around, and she'd already written it down."]]},
+	"gator": {"who": "Dot", "call": "Friend of yours came in last night.", "talk": [["Dot", "Big coat. Big hat. Green. Bought four bags of bath salts and a magazine."], ["Norb", "LINDA. Did she PAY?"], ["Dot", "Exact change. It was damp."], ["Norb", "And you didn't SAY anything?"], ["Dot", "I said \"have a good one\". She held the door for Gus."]]},
+	"lost": {"who": "Regular Steve", "call": "NORBERT. I HAVE BEEN SENT AN UMBRELLA.", "talk": [["Regular Steve", "IT IS FROM A DORIS. SHE SAYS IT IS MINE. I HAVE NOT LOST AN UMBRELLA."], ["Norb", "Then what's it FOR?"], ["Regular Steve", "SHE SAYS I WILL LOSE IT ON FRIDAY. SHE THOUGHT I WOULD LIKE SOME TIME WITH IT FIRST."], ["Norb", "So keep HOLD of it, Steve."], ["Regular Steve", "I DO NOT WANT TO LET HER DOWN."]]},
+	"ducks": {"who": "Dot", "call": "Hey. One of yours came down.", "talk": [["Dot", "A duck. Six this morning. He walked up to the slush machine, and he just looked at it."], ["Norb", "What did he WANT?"], ["Dot", "He put down a bottle cap."], ["Norb", "You didn't SERVE him?"], ["Dot", "A small. He's been doing so well, Norbert."]]},
+	"knock": {"who": "Mr. Underhill", "call": "Norbert? Is everything all right up there?", "talk": [["Mr. Underhill", "You didn't explain anything to anybody last night."], ["Norb", "I went to bed EARLY."], ["Mr. Underhill", "I know. I sat up. I'd made a sandwich."], ["Norb", "...I could knock. When I'm turning in. So you'd KNOW."], ["Mr. Underhill", "I would SLEEP, Norbert."]]},
+	"sniper": {"who": "Mom", "call": "Hon? There's a man on the computer about a hat.", "talk": [["Mom", "He's in Akron. He wants to buy one off LuckyDuck."], ["Norb", "You're SELLING them?"], ["Mom", "I told him no. I said I'm only looking after them."], ["Norb", "What did he offer?"], ["Mom", "Ninety dollars."], ["Norb", "...WHICH hat?"], ["Mom", "Well, you're not supposed to know there's a brown one."]]},
+	"crow": {"who": "Gus", "call": "He's got a job.", "talk": [["Norb", "Who has?"], ["Gus", "Him. On the pole."], ["Norb", "Doing WHAT?"], ["Gus", "Scaring."], ["Norb", "Does he scare anybody?"], ["Gus", "Nope."], ["Gus", "Crows come and watch."]]},
+	"highscore": {"who": "Kiran", "call": "Dude. There's a new name on Gnome Invaders.", "talk": [["Kiran", "It goes M.O.M., and then it goes N.O.R. Second place."], ["Norb", "That could be ANYBODY."], ["Kiran", "Four hundred and ten points, man. The other nine M.O.M.s are gone. She had the guy take them off."], ["Norb", "WHY?"], ["Kiran", "She said she wanted to see you two on the same page."]]},
+	"hatgnome": {"who": "Lonnie", "call": "Pal. PAL. You've started something.", "talk": [["Lonnie", "They're all throwing their own hats now. Nobody's missed since Friday."], ["Norb", "What are they WINNING?"], ["Lonnie", "Their hat."], ["Norb", "That's a PERFECT business, Lonnie."], ["Lonnie", "I haven't made a dime, pal. There's a line around the goat."]]},
+	"knows": {"who": "Ms. Quill", "call": "There's been a complaint, Mr. Plunkett. About the website.", "talk": [["Ms. Quill", "It was out of date last night. For twenty five minutes."], ["Norb", "I was in the TUB."], ["Ms. Quill", "Yes. I didn't feel I could put that."], ["Norb", "What DID you put?"], ["Ms. Quill", "\"He's all right. He's singing.\""]]},
+	"tenderwar": {"who": "Hank", "call": "Keep walking. Look like I'm mad at you.", "talk": [["Norb", "What did I DO?"], ["Hank", "Nothing. It's our anniversary, and I've lost my voice, and she's got a CROWD over there."], ["Norb", "What do you want ME to do?"], ["Hank", "Tell her she's dry. Tell her LOUD."], ["Norb", "TAMMY! YOU'RE DRY!"], ["Hank", "...Look at that. She's all lit up."]]},
+	"geese": {"who": "Chuck", "call": "SIR! IT'S ABOUT GOOSE FOUR, SIR!", "talk": [["Chuck", "HE'S STOPPED RACING, SIR! HE'S AT THE BUS STOP!"], ["Norb", "Where's he GOING?"], ["Chuck", "NOWHERE, SIR! HE LOOKS AT EVERYBODY WHO GETS OFF THE NUMBER 9!"], ["Norb", "..."], ["Norb", "How long's he been doing THAT?"], ["Chuck", "SINCE THE DAY YOU GOT ON IT, SIR!"]]},
+	"wheel": {"who": "Skip", "call": "Car nine sent something down.", "talk": [["Skip", "There was a note in the basket. It's for you."], ["Norb", "What's it SAY?"], ["Skip", "\"Which one of us looks like they're winning?\""], ["Norb", "Which one of them WROTE it?"], ["Skip", "It's in two handwritings. They took turns."]]},
+	"smallstep": {"of": ["smallstep", "postcard"], "who": "Kevin", "call": "Excuse me. Did you deliver my card?", "talk": [["Kevin", "She's written back. Forty six years, and it got here in two days."], ["Norb", "What did she SAY?"], ["Kevin", "\"Put a coat on.\""], ["Norb", "It's the MOON, Kevin. There's no weather."], ["Kevin", "I know."], ["Kevin", "I've put it on."]]},
+	"metro": {"who": "Clarence", "call": "Good evening, sir. We've had a passenger.", "talk": [["Norb", "ANOTHER one? Who?"], ["Clarence", "The gentleman from beneath your basement, sir. He asked if there was a quiet car."], ["Norb", "There's only ONE car."], ["Clarence", "Quite so, sir."], ["Clarence", "I stopped humming."]]},
+	"record": {"who": "Mr. Moss", "call": "Plunkett. There's one I never got.", "talk": [["Mr. Moss", "\"Age seven. Who decided it was Monday?\" I've been through that whole library."], ["Norb", "I never got that one EITHER."], ["Mr. Moss", "Twenty seven years, I've been looking."], ["Norb", "..."], ["Norb", "Do you want to look TOGETHER?"], ["Mr. Moss", "Bring a pencil."]]},
+	"spook": {"who": "Gleeb", "call": "ROUND MAN. WE HAVE EXTENDED.", "talk": [["Gleeb", "ANOTHER WEEK. THE MANAGER SAID IT IS EXTRA."], ["Norb", "There isn't a MANAGER."], ["Gleeb", "HE WAS SHORT. HE HAD A MASK. HE TOOK IT IN CORN."], ["Norb", "...That's a RACCOON."], ["Gleeb", "HE CARRIED THE BAGS."]]},
+	"fedorajob": {"who": "Reginald", "call": "Sir. A moment. It's about the princess.", "talk": [["Reginald", "I've put a card in the window. \"A LADY'S HAT. ANYBODY MAY TRY IT.\""], ["Norb", "And how's it GOING?"], ["Reginald", "I sold one to a truck driver this morning, sir. Six foot four. He looked in the mirror for some time."], ["Norb", "What did he SAY?"], ["Reginald", "\"There she is,\" sir."]]},
+	"vote": {"who": "Sheriff Buckley", "call": "Son. The mayor's fixed the stoplight.", "talk": [["Norb", "HOW? He's a GOOSE."], ["Sheriff Buckley", "He stands in the middle, and he looks at you. When he's done looking, you can go."], ["Norb", "That's not a STOPLIGHT, Dale. That's a goose in the road."], ["Sheriff Buckley", "Nobody's run it yet, son."]]},
+	"solder": {"who": "Dad", "call": "Norbert. Got a minute? It's about some milk.", "talk": [["Dad", "Your mother's asked me to pick some up."], ["Norb", "DON'T GO, Dad."], ["Dad", "I've thought about that. I think it's the lines. I'm no good with a line."], ["Dad", "So if you came, you could stand in front."], ["Norb", "..."], ["Norb", "I'll get my COAT."]]},
+	"socks": {"who": "Vleem", "call": "Oh! It's you! We've had a strange one!", "talk": [["Vleem", "Two of them came in! Together! They're a PAIR!"], ["Norb", "Then they're not LOST."], ["Vleem", "That's what I said! I said, there's nothing wrong with either of you!"], ["Norb", "So what did they WANT?"], ["Vleem", "I think they only came to visit! They stayed for the dance!"]]},
+	"lasttender": {"who": "Wanda", "call": "Sugar? I tried something.", "talk": [["Wanda", "Karaoke night. I put out TWO last tenders."], ["Norb", "Then neither one's the LAST one."], ["Wanda", "That's what I figured. They sat there till closing, hon. Side by side."], ["Norb", "NOBODY took them?"], ["Wanda", "Dale said it'd be like splitting up a couple."]]},
+	"dessie": {"who": "Ranger Peg", "call": "Don't get excited. There's been a sighting.", "talk": [["Norb", "She's come up AGAIN?"], ["Ranger Peg", "It isn't her. She's on the bottom. I went out and knocked on her."], ["Norb", "Then what did they SEE?"], ["Ranger Peg", "Lady from Akron got a picture. It's got a long neck, and it's a long way out."], ["Ranger Peg", "Hon, this one was CHEWING."]]},
+	"missed": {"who": "Mrs. Hendershot", "call": "Your raincoat's written to you, dear!", "talk": [["Mrs. Hendershot", "From Portugal. It came to me by mistake. I read it by mistake."], ["Norb", "Murray's in PORTUGAL? What about the gutters?"], ["Mrs. Hendershot", "\"Very sunny. Left my glasses on a bus. A young man has been chasing me with them since lunch. I don't know what came over me.\""], ["Norb", "He RAN? Did he STOP?"], ["Mrs. Hendershot", "There's a second card, dear. It's from behind a hedge."]]},
+	"pages": {"who": "Sheriff Buckley", "call": "Son! I did the thing with the room!", "talk": [["Sheriff Buckley", "I got them all in one room. I cleared my throat. I said, \"The culprit is in this room.\""], ["Norb", "What was the CRIME?"], ["Sheriff Buckley", "I didn't have one yet. I just wanted to see how it felt."], ["Norb", "...And?"], ["Sheriff Buckley", "Four people confessed. One of them was Dot, and she'd only come in for change. It was the best night of my career."]]},
+	"klaus": {"who": "Mrs. Hendershot", "call": "There's been another confession, dear.", "talk": [["Mrs. Hendershot", "A young man. I've never seen him before in my life. He'd come on the bus. He said he was so sorry about the gnome."], ["Norb", "WHICH gnome?"], ["Mrs. Hendershot", "That's what I asked. He said, \"All of them.\" And then he bowed."], ["Norb", "...Did you get his NAME?"], ["Mrs. Hendershot", "I got a very nice fruit basket."]]},
+	"pie2": {"of": ["pie", "mayor"], "then": "pie", "who": "Sheriff Buckley", "call": "Son. What do you wear to a diner?", "talk": [["Norb", "You go to the diner EVERY..."], ["Norb", "I mean, I wouldn't know how often you go."], ["Sheriff Buckley", "Through the front, I mean. With a chair."], ["Norb", "..."], ["Norb", "I'd wear the badge. I'd get the cherry off it first."]]},
+	"pie3": {"of": ["pie"], "then": "pie2", "who": "Wanda", "call": "Forty, hon. You're the first one I've told.", "talk": [["Wanda", "Forty pies this morning. Nobody'd touched a one."], ["Norb", "He's STOPPED? Is he sick?"], ["Wanda", "He came in at two, same as always. He sat out FRONT, sugar. He ordered it."], ["Norb", "What did you DO?"], ["Wanda", "I charged him. He looked so proud."], ["Wanda", "...He left me a napkin. It's a swan."]]},
+	"brad2": {"of": ["room6", "golden"], "who": "Brad", "call": "Bro. Hypothetically. How good's that flashlight?", "talk": [["Brad", "The night I logged a light over the fork. That was you, right? With a flashlight?"], ["Norb", "When?"], ["Brad", "The ninth. Quarter past three."], ["Norb", "I was home on the ninth, Brad. I was on the RADIO."], ["Brad", "..."], ["Norb", "..."], ["Brad", "I'm going to go and charge my batteries."], ["Norb", "All of them, Brad. Charge ALL of them."]]},
 }
 
 const FACTS := ["The first bingo hall in the world was a tent. The numbers were beans. You could EAT the evidence.",
@@ -53,11 +103,23 @@ static func box() -> Dictionary: return Extras.box("afters")
 static func due(who: String) -> String:
 	if G.hero != "Norb" or G.special != "" or G.seconds < float(box().get("last", -REST)) + REST: return ""
 	for k: String in CODA:
-		var c: Dictionary = CODA[k]
-		if c.who != who or box().has("told_" + k) or int(G.cases.get(k, 0)) != -1 or Plus.changed(k): continue
-		if c.has("till") and G.did(c.till): continue
-		if G.seconds >= float(box().get("shut_" + k, INF)) + WAIT: return k
+		if CODA[k].who != who or not _ripe(k): continue
+		if k in QUIET and box().get("quiet", false) and CODA.keys().any(func(q: String) -> bool: return q not in QUIET and _ripe(q)): continue
+		return k
 	return ""
+
+
+static func _ripe(k: String) -> bool:
+	var c: Dictionary = CODA[k]
+	if box().has("told_" + k) or not _shut(k) or c.has("till") and G.did(c.till): return false
+	return G.seconds >= float(box().get("shut_" + k, INF)) + WAIT
+
+
+## Everything it's about is over and done with, and it's still the way he remembers it.
+static func _shut(k: String) -> bool:
+	var c: Dictionary = CODA[k]
+	if c.has("then") and not box().has("told_" + c.then): return false
+	return c.get("of", [k]).all(func(q: String) -> bool: return int(G.cases.get(q, 0)) == -1 and not Plus.changed(q))
 
 
 static func hello(s: Story, who: String) -> bool:
@@ -69,6 +131,7 @@ static func hello(s: Story, who: String) -> bool:
 	if k == "": return false
 	box()["told_" + k] = 1
 	box()["last"] = G.seconds
+	box()["quiet"] = k in QUIET
 	await s._case_talk(CODA[k].talk)
 	return true
 
@@ -77,7 +140,7 @@ static func tick(g: Game, dt: float) -> void:
 	_next -= dt
 	if _next > 0.0: return
 	_next = 1.0
-	for k: String in CODA: if int(G.cases.get(k, 0)) == -1 and not box().has("shut_" + k): box()["shut_" + k] = G.seconds
+	for k: String in CODA: if not box().has("shut_" + k) and _shut(k): box()["shut_" + k] = G.seconds
 	if g.robot or g.busy > 0 or g.norb == null or g.place == null or not g.story.cases_open(): return
 	for w: String in g.place.folk:
 		var p: Variant = g.place.folk[w]
@@ -93,11 +156,11 @@ static func tick(g: Game, dt: float) -> void:
 static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED: afters, " + t)
 	for k: String in CODA:
-		if Cases.find(k).is_empty(): bad.call("there's no case called " + k)
+		for q: String in CODA[k].get("of", [k]): if Cases.find(q).is_empty(): bad.call("there's no case called " + q)
 		for l: Array in CODA[k].talk: if (l[1] as String).length() > 175: bad.call("%s goes on for %d letters" % [k, (l[1] as String).length()])
 	for k: String in CODA:
 		var c: Dictionary = CODA[k]
-		G.cases[k] = -1
+		for q: String in c.get("of", [k]): G.cases[q] = -1
 		var had := G.flags.duplicate()
 		if c.has("till"): G.flags.erase(c.till)
 		box()["shut_" + k] = G.seconds - WAIT - 1.0

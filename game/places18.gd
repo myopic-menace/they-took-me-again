@@ -54,7 +54,7 @@ static func museum(p: Place) -> void:
 	p.put("waitbench", 33.0, 29.2, 180)
 	p.put("fj_case", 25.2, 21.6, 90, {"k": "none"}, u("hide_case2", "An empty case", "\"ON LOAN.\" Nobody'd look twice.", {"reach": 1.6}))
 	# ---- hats
-	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on BRANCHES."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even REAL. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. That's how it STARTS."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
+	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on BRANCHES."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even REAL. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all CORN."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
 	for i in hats.size(): p.put("fj_case", 12.4 + i * 3.6, 7.2, 0, {"k": hats[i][0]}, u("fj_hat%d" % i, "A hat", hats[i][1]))
 	p.put("fj_case", 16.0, 13.0, 0, {"k": "cow"}, u("fj_hat8", "A hat", "\"A COW'S HAT. WORN BY A COW.\" That's the best one in here."))
 	p.put("fj_case", 23.4, 12.6, 0, {"k": "none"}, u("hide_case3", "An empty case", "\"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody's got a hat COMING.", {"reach": 1.6}))

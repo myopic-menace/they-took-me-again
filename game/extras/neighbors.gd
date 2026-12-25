@@ -32,7 +32,7 @@ const FIRST := {
 		["Mrs. Hendershot", [["Mrs. Hendershot", "Somebody measured my hedge in the night. They left the tape measure. It's got \"N.P.\" on it."], ["Norb", "That could be ANYBODY."], ["Mrs. Hendershot", "Such as?"]],
 			["\"Nigel. Nigel Pipes.\"", "\"It stands for NO PROBLEM.\"", "\"...Can I have it back?\""], [[["Mrs. Hendershot", "And where does Mr. Pipes live?"], ["Norb", "...Underground. It's a PIPE thing."]], [["Mrs. Hendershot", "It is a problem. It was four in the morning, and you sang."]], [["Mrs. Hendershot", "You can have it back when it's level."]]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "I've had a letter. From a lawyer. \"A. Lawyer.\""], ["Norb", "He's very GOOD."], ["Mrs. Hendershot", "It's in green crayon. He's asking for a million dollars, or a cookie."], ["Norb", "He's prepared to SETTLE."], ["Mrs. Hendershot", "They're oatmeal."], ["Norb", "...He'll need to speak to his client."], [null, "munch"], ["Norb", "His client says it's a START."]]],
-		["Mrs. Hendershot", [["Norb", "You've CUT it! It's five foot two! I had it at five foot FOUR!"], ["Mrs. Hendershot", "I wanted to see your window."], ["Norb", "That's SPYING."], ["Mrs. Hendershot", "You didn't put your light on, on Sunday. It's always on by six. I'd got the telephone in my hand."], ["Norb", "I'd fallen asleep in the BEANBAG."], ["Mrs. Hendershot", "Well. I didn't know that, did I?"], ["Norb", "..."], ["Norb", "I'll put it on by six."]]],
+		["Mrs. Hendershot", [["Norb", "You've CUT it! It's five foot two! I had it at five foot FOUR!"], ["Mrs. Hendershot", "I wanted to see your window."], ["Norb", "That's SPYING."], ["Mrs. Hendershot", "You didn't put your light on, on Sunday. It's always on by six. I had the telephone in my hand."], ["Norb", "I'd fallen asleep in the BEANBAG."], ["Mrs. Hendershot", "Well. I didn't know that, did I?"], ["Norb", "..."], ["Norb", "I'll put it on by six."]]],
 		["Mrs. Hendershot", [["Norb", "I've been counting. It's forty one steps for you to come around by the road. And you've got a hip."], ["Mrs. Hendershot", "I've got two, dear."], ["Norb", "It'd be six if you came THROUGH. I've drawn a plan."]],
 			["\"A gate.\"", "\"A tunnel.\"", "\"A zip line.\""], [[["Mrs. Hendershot", "A gate would be very nice."]], [["Mrs. Hendershot", "Shall we start with a gate, and see how we feel?"]], [["Mrs. Hendershot", "I did that in the war. Let's have a gate."], ["Norb", "You did WHAT in the war?"]]]],
 		["Mrs. Hendershot", [["Norb", "It's done. There's a latch and everything. ...It's not LEVEL."], ["Mrs. Hendershot", "No."], ["Norb", "I can fix it. I've got a wedge. I've got a DIAGRAM."], ["Mrs. Hendershot", "Leave it, Norbert."], ["Norb", "But you've got a spirit LEVEL."], ["Mrs. Hendershot", "I've put it away, dear. 4:06 PM. \"Norbert built me a gate.\" I've underlined it. Twice."]]]]},
@@ -55,11 +55,13 @@ const FIRST := {
 		["Ms. Quill", [["Ms. Quill", "Little Maisie wouldn't go home until she'd heard the end."], ["Norb", "It goes to SLEEP. That's all it is. It isn't a cover-up. It's had a long day, and somebody turns its lights off."], ["Norb", "I did the voice."], ["Ms. Quill", "I heard the voice. I had to go and stand in Biography."]]],
 		["Ms. Quill", [["Ms. Quill", "That's the last Saturday. You're paid up. I'll take the book now, please."], ["Norb", "...Do I HAVE to?"], ["Ms. Quill", "It belongs to the library, Mr. Plunkett."], ["Norb", "Okay. Okay. Mind his CORNER. It's soft. I used to... it got chewed."], [null, "stamp"], ["Ms. Quill", "There. Look inside."], ["Norb", "\"WITHDRAWN. PROPERTY OF N. PLUNKETT. TO BE READ OUT LOUD.\""], ["Norb", "..."], ["Ms. Quill", "Saturday, then. Ten o'clock. Shh."]]]]}}
 
-static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TALES)
+static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TALES).merged(NeighborsRound.TALES).merged(NeighborsCrossed.TALES)
 
 const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to ALL of it. I hardly corrected anybody.", "See the first five neighbors' stories to the end."],
 	"block": ["The Whole Block", "Ten of them. I know about the lettuce. I know about the SNEEZE.", "See the first ten neighbors' stories to the end."],
-	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."]}
+	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."],
+	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the time."],
+	"crossed": ["Crossed Wires", "A spoon, a sleeve, and a man called Don. Nobody in this town ASKS. I'm the only one who ASKS.", "Find out about the spoons, the man who waves, and Don."]}
 
 
 static func box() -> Dictionary:
@@ -75,7 +77,7 @@ static func over(id: String) -> bool:
 
 
 static func medal(id: String) -> bool:
-	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and NeighborsMore.TALES.keys().all(over) and FIRST.keys().all(over) or id == "across" and NeighborsAcross.TALES.keys().all(over)
+	return id == "neighbors" and FIRST.keys().all(over) or id == "block" and NeighborsMore.TALES.keys().all(over) and FIRST.keys().all(over) or id == "across" and NeighborsAcross.TALES.keys().all(over) or id == "around" and NeighborsRound.TALES.keys().all(over) or id == "crossed" and NeighborsCrossed.TALES.keys().all(over)
 
 
 ## Which place the next bit of it's told in.
@@ -85,7 +87,7 @@ static func where(id: String) -> String:
 
 ## One he's carrying from one of them to the next: it can go straight on, if he does.
 static func _warm(id: String) -> bool:
-	return NeighborsAcross.TALES.has(id) and at(id) > 0 and at(id) not in TALES[id].slow
+	return (NeighborsAcross.TALES.has(id) or NeighborsRound.TALES.has(id) or NeighborsCrossed.TALES.has(id)) and at(id) > 0 and at(id) not in TALES[id].slow
 
 
 ## The story somebody's got the next bit of, if it's time for it.
@@ -94,6 +96,7 @@ static func ready(who: String) -> String:
 	var breath := G.seconds < float(box().get("breath", 0.0))
 	for id: String in TALES:
 		if over(id) or breath and not _warm(id) or where(id) != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
+		if at(id) == 0 and NeighborsCrossed.TALES.has(id) and NeighborsCrossed.TALES.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k)): continue # these three go one at a time
 		if TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
 	return ""
 
@@ -120,7 +123,7 @@ static func hello(s: Story, who: String) -> bool:
 	var g := s.g
 	if id == "dog" and n == 4: await _bury(g)
 	g.face(g.place.folk[who], g.norb)
-	await s._case_talk(part[1])
+	await s._case_talk(NeighborsCrossed.told(id, n, part[1]))
 	if part.size() > 2:
 		g.lock()
 		var i := await g.ask(part[2])
@@ -128,6 +131,9 @@ static func hello(s: Story, who: String) -> bool:
 		g.loose()
 		box()["%s_%d" % [id, n]] = i
 		await s._case_talk(part[3][i])
+	if id == "spoon" and n == 5: await NeighborsSpoon.go(g)
+	if id == "don" and n == 5: await NeighborsDon.go(g)
+	if id == "wave" and n == 4: await NeighborsHose.go(g)
 	box()[id] = n + 1
 	box()["t_" + id] = G.seconds + (3.0 if not over(id) and _warm(id) else GAP)
 	box()["breath"] = G.seconds + BREATH
@@ -168,6 +174,8 @@ static func people(p: Place) -> void:
 		p._mark_paths()
 	NeighborsMore.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	NeighborsAcross.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
+	NeighborsRound.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
+	NeighborsCrossed.furnish(p, add, over, func(k: String) -> int: return int(box().get(k, 0)))
 	if p.key != "pudding": return
 	if at("dog") >= 5 or G.did("nb_grave"):
 		var n := clampi(at("dog") - 4, 0, 3)
@@ -231,8 +239,10 @@ static func robot(g: Game) -> void:
 		print("TALE ", id)
 	await g.go("basement", "room")
 	await g.go("pudding", "square")
-	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers"]:
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don"]:
 		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
 	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
+	if not Medals.earned("around"): push_error("ROBOT FAILED: no medal for the three that go in a circle")
+	if not Medals.earned("crossed"): push_error("ROBOT FAILED: no medal for the three that never happened")
 	if not Medals.earned("block"): push_error("ROBOT FAILED: no medal for all ten")
 	if not Medals.earned("neighbors"): push_error("ROBOT FAILED: no medal")

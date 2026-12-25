@@ -232,7 +232,7 @@ func _wrong() -> void:
 	var i := await g.ask(["\"Put your name back on the list.\"", "\"What would you SING?\"", "\"I do everything badly in public. It's fine.\""])
 	G.choices["nr_gus"] = i
 	await talk([[["Gus", "Now?"], ["Norb", "I'll go first. Then whatever you do, it's BETTER."], ["Gus", "...That's the nicest thing anybody's ever said to me."]], [["Gus", "It's one about my mother. It's got four verses. She's in three of them."], ["Norb", "I'd listen to that."], ["Gus", "Would you?"], ["Norb", "I'm SITTING DOWN, aren't I?"]], [["Gus", "And nobody minds?"], ["Norb", "They ALL mind. You just carry on. After about eleven years, they save you a chair."]]][i])
-	await talk([["Gus", "So... am I under arrest?"], ["Norb", "What did you have for dinner?"], ["Gus", "The soup."], [ME, "The soup. Nobody'd make that up. I'd got the wrong man."], [ME, "I'd been wrong before. I'd read about it. It was my first time doing it in PERSON."]])
+	await talk([["Gus", "So... am I under arrest?"], ["Norb", "What did you have for dinner?"], ["Gus", "The soup."], [ME, "The soup. Nobody'd make that up. I had the wrong man."], [ME, "I'd been wrong before. I'd read about it. It was my first time doing it in PERSON."]])
 	gus.pose = "type"
 	g.loose()
 	s.done("nr_wrong")

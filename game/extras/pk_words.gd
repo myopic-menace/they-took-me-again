@@ -82,7 +82,7 @@ const TALKS := {
 		[["Woman On Skates", "I'm getting better! I turned LEFT yesterday!"], ["Norb", "On PURPOSE?"], ["Woman On Skates", "Don't ruin it!"]]],
 	"Man In A Teacup": [
 		[["Man In A Teacup", "Ahoy. Could you throw me a line? I've been out here since lunch."], ["Norb", "You're four feet from the EDGE."], ["Man In A Teacup", "Is that all? It feels like more."]],
-		[["Norb", "It's KNEE deep."], ["Man In A Teacup", "That's how it starts."]],
+		[["Norb", "It's KNEE deep."], ["Man In A Teacup", "I've only got the one pair of knees."]],
 		[["Norb", "Where are the OARS?"], ["Man In A Teacup", "You're supposed to get a spoon. They were out of spoons."], ["Norb", "And you went ANYWAY."], ["Man In A Teacup", "I'd paid."]],
 		[["Man In A Teacup", "I've been thinking, out here. About my life."], ["Norb", "And?"], ["Man In A Teacup", "I should've gone before I got in."]],
 		[["Man In A Teacup", "If I don't make it back, tell my wife. She's on that bench. She's waving."]]],
@@ -142,7 +142,7 @@ const TALKS := {
 		[["Woman With A Leash", "It was a birthday present."], ["Norb", "For the dog?"], ["Woman With A Leash", "From him."]],
 		[["Norb", "What kind of throw gets a leash up THERE?"], ["Woman With A Leash", "I was waving."]]],
 	"Kid In A Cape": [
-		[["Kid In A Cape", "I can fly."], ["Norb", "How HIGH?"], ["Kid In A Cape", "About as high as jumping."], ["Norb", "That's how it STARTS."]],
+		[["Kid In A Cape", "I can fly."], ["Norb", "How HIGH?"], ["Kid In A Cape", "About as high as jumping."], ["Norb", "...It's a good place to begin."]],
 		[["Kid In A Cape", "What's YOUR power?"], ["Norb", "I notice things."], ["Kid In A Cape", "What did you notice?"], ["Norb", "Your cape's a towel."], ["Kid In A Cape", "WOW."]],
 		[["Kid In A Cape", "You can go on the slide. There's no age limit. I checked the sign."], ["Norb", "What does it SAY?"], ["Kid In A Cape", "\"NO AGE LIMIT.\" I wrote it."]],
 		[["Kid In A Cape", "The floor's lava on weekends."], ["Norb", "What is it the REST of the time?"], ["Kid In A Cape", "Hot."]]],
@@ -213,7 +213,7 @@ const PASSING := {
 	"Saucer Counter": ["Fourteen sugars, for the old girl. Signed for.", "Seven. Eight. Where's nine?"],
 	"Woman With Three Leashes": ["Two! TWO! ...No, just the one of you.", "Drop it. Whose IS that?"],
 	"Man Walked By A Dog": ["Coming, sir.", "He says hello. In his way."],
-	"Park Keeper": ["Mind the strings.", "Six. All present."],
+	"Park Keeper": ["Watch the strings.", "Six. All present."],
 	"Man With His Arm Up": ["Here it comes.", "I've GOT it."],
 	"Kid In A Cape": ["WHOOSH!", "Up, up, and... wait there."],
 	"Kid With A Clipboard": ["Walking. That's one tick.", "Keep the line moving."],

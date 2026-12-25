@@ -264,12 +264,12 @@ static func hello(st: Story, who: String) -> bool:
 	var n := num("n")
 	match who:
 		"Gordy":
-			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Mind the otter."][n % 3]]])
+			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
 			await c.sit()
 		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been about for most of it."]], [["Norb", "How do you know about the MOON?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
 		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came second in 1994. It was in the program."][n % 2]]])
 		"Hank", "Barb": await c.talk([[["Barb", "We do it for the nuts."], ["Hank", "They're free. All of them."]], [["Hank", "I put \"Belgium\" for all of them. One day it'll BE Belgium."]]][n % 2])
-		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got the one pencil."], ["Other Kyle", "It's my turn."]])
+		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got one pencil."], ["Other Kyle", "It's my turn."]])
 		_: return false
 	return true
 
@@ -360,7 +360,7 @@ func _steps() -> Array:
 				await talk([["Gordy", "Welcome to the Loyal Order of the Otter! I'm Gordy! I'm your QUIZMASTER!"], ["Norb", "Who writes the questions, Gordy?"], ["Gordy", "No idea, friend. There's an envelope under the door, every Thursday. I just do the voice."], ["Norb", "And who WINS?"], ["Gordy", "Table One. Eleven years."], ["Norb", "Table One's an old LADY."], ["Gordy", "That's Agnes. She's ninety one."], ["Ms. Quill", "She was there for most of it, Mr. Plunkett."],
 					["Gordy", "Four rounds, ten points each. Then one last question, and you can bet on that. Stuck? Ask your friend. ONCE a round."]])
 				s.done("tr_told"),
-			"@Agnes": func() -> void: await talk([["Agnes", "Hello, dear. Are you Norbert? You've got tall. You'll do well tonight, I think. It's very much your sort of thing."], ["Norb", "What do you MEAN, my sort of thing?"], ["Agnes", "Have a nut."]]),
+			"@Agnes": func() -> void: await talk([["Agnes", "Hello, dear. Are you Norbert? You got tall. You'll do well tonight, I think. It's very much your sort of thing."], ["Norb", "What do you MEAN, my sort of thing?"], ["Agnes", "Have a nut."]]),
 			"@Reginald": func() -> void: await talk([["Reginald", "Norbert. I hear there may be a round on hats. I've had my hand up since six."]]),
 			"@Hank": func() -> void: await talk([["Hank", "We're just here for the nuts."]]),
 			"@Barb": func() -> void: await talk([["Barb", "We're just here for the nuts, hon."]]),

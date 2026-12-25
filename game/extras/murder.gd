@@ -518,7 +518,7 @@ func _steps() -> Array:
 				await talk([["Mrs. Applegate", "That's Lord Plumley, by the stairs. We haven't got stairs. We say it for the mood."], ["Norb", "He's in TERRIBLE danger."], ["Mrs. Applegate", "At nine, my love. You've time for soup."], ["Norb", "I'm going to STAND by him. I'm not going to take my eyes off him."], ["Mrs. Applegate", "That's the spirit! Oh, is it nine?"]])
 				await murder()
 				s.done("ca_told"),
-			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be MURDERED."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Mind the rug, I need the rug."]])}},
+			"@Lester": func() -> void: await talk([["Norb", "Sir. You're going to be MURDERED."], ["Lester", "I say! What a beastly thing to say to a chap!"], ["Lester", "...About five past. Watch the rug, I need the rug."]])}},
 
 	{"id": "ca_night", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Find out who did it, before the gong", "sub": "The body, the flour, the glove. Then everybody. Every question's a minute. When I know, it's the casebook, in the hall.", "at": func() -> String: return next(), "need": ["ca_accused"],
 		"cast": func() -> void:
