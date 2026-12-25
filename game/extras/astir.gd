@@ -299,8 +299,10 @@ static func _furnish(g: Game, now := false) -> void:
 		var go := not o.is_empty() and off_duty(g, w) and not (wet(g) and p.room_of(Vector3(o[0], 0, o[1])) < 0) # nobody stands about in the rain
 		if not go and w in FOLK:
 			var r := dice(w, n)
-			o = OUT[w][r.randi() % 2]
-			go = r.randf() < 0.3 and G.hour > 7.0 and G.hour < 20.5 and not wet(g) and free_to_go(g, w)
+			o = WellMet.spot(g, w, n) # or he's run into somebody
+			var met := not o.is_empty()
+			if not met: o = OUT[w][r.randi() % 2]
+			go = (met or r.randf() < 0.3) and G.hour > 7.0 and G.hour < 20.5 and not wet(g) and free_to_go(g, w)
 		var who: Person = p.folk[w]
 		if not who.has_meta("home"): who.set_meta("home", [who.position, who.rotation.y, who.pose])
 		var home: Array = who.get_meta("home")
@@ -337,8 +339,9 @@ static func _mutter(g: Game) -> void:
 	for w: String in FOLK + Hours.MORE:
 		var who: Person = g.place.folk.get(w)
 		if who == null or not who.has_meta("out") or who.position.distance_to(g.norb.position) > 4.2 or WeeHours.away(who) or not g.place.clear(who.position, g.norb.position): continue
-		if who.pose != "lie": who.face_to(g.norb.position)
 		var l: Array = who.get_meta("out")[4]
+		if l.is_empty(): continue # he's talking to somebody else (well_met.gd)
+		if who.pose != "lie": who.face_to(g.norb.position)
 		g.bark(Fresh.of(l), who)
 		box()["hush"] = G.seconds + 22.0
 		return
