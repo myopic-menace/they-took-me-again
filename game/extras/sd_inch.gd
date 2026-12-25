@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_inch"): how far he's got, a key each, see step(). west {arnie, craig, field}: which of the three he's measured. named (she's told him the name).
 
-const SIDE := {"id": "sd_inch", "n": 1.8, "long": true, "title": "Inches", "sticker": "idea",
+const SIDE := {"id": "sd_inch", "n": 1.9, "long": true, "title": "Inches", "sticker": "idea",
 	"lead": "I've been six foot since I was NINETEEN. The strip on Dot's door says I'm five foot eight. Somebody's got four of my inches.",
 	"truth": "Nobody took them. The whole town's two inches short, and everybody's been standing up straight so nobody'd notice."}
 const NAMES := {}
