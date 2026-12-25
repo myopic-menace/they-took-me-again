@@ -176,10 +176,20 @@ On Maple Street, by the statue, by day. Norb won't pick up a piece of paper that
 - The small game (`Behind`) is getting the sign back to the bench with his front to whoever's looking.
 - He leans on it, so as to look natural, and gets away with it: "There's not a MARK on me." It's printed on his coat, backward. Mom reads it out: "Who's Tew Tniap?"
 
+## Copy That (sd_radio.gd)
+Norb says somebody ought to turn a gnome around, and his coat pocket says "Copy that." There's a walkie talkie in there, with an 8 on it.
+- There's an organization, and it takes orders from One, who nobody's ever seen. Five (Big Lorraine) minds a cone, Three (the Birdwatcher) writes down
+  everything One says, and Two and Six (the Petersons) are best friends by radio, twelve feet apart. Any order, by day.
+- Whatever Norb grumbles gets done: the gnome's turned around, the cone goes on the statue's head, the flamingo gets forty friends, and the Petersons get told.
+- At the statue he sends for everybody, and says "Nobody MOVE", and nobody does. He's One. The button's stuck on his. They've heard everything since Tuesday, the singing too.
+  The player can give a few orders.
+- They're Some Kid's. Nobody'd play, so he put them in people's pockets. There's no One: One's in the pond.
+- The small game (`Quiet`) is the walk home without saying anything. Whatever gets out, they do. The lid goes on. "And THAT'S the end of that." "COPY THAT."
+
 ## The Same Boat (sd_boat.gd)
 A painting's been thrown out, near the library. There's a lantern on the boat in it, and it blinks. It's 1 of 5, "for waiting rooms".
 - Post office: nearer, and seven people looking this way. One's waving. City Hall: suitcases, and a map. The dentist's: at the dock, and somebody's holding a card
-  that says 300 MAPLE ST. ("It used to be a bowl of fruit," says Loretta.) Any order.
+  that says 300 MAPLE ST. ("It used to be a bowl of fruit," says Loretta.) In whatever order he goes: the picture's nearer in each one he looks at.
 - The last one's in a private home: it's been over Norb's own couch his whole life. There's nobody in it. There are wet footprints, and they go off the edge.
 - "Well, I hope they wiped their feet," says Mom. There are seven pairs of wet shoes on the mat. "Norbert? Did you use all the towels?"
 - Nobody ever explains it, and nobody should. Look at the one at home a few times afterward.

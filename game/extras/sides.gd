@@ -29,7 +29,7 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My FIRST.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
-	"sd_ducks": {"Some Kid": "I can do a duck. QUACK. Are you hiring?", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
+	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit DOWN.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_hydrants": {"Lady With A Leash": "Duchess won't go near the hydrants now, dear. She thinks they're ART."},
 	"sd_knock": {"One Peterson": "Somebody on Biscuit Street's doing percussion. All NIGHT.", "The Other Peterson": "I tapped on our wall last night. He tapped back. We're not discussing it."},
 	"sd_ticket": {"Jogging Man": "Can't stop! They TICKET you!", "Man With A Ladder": "I got a ticket for my ladder. Under \"make\", it says \"tall\"."},
@@ -38,8 +38,9 @@ const ECHO := {
 	"sd_lodge": {"Man With A Ladder": "I've painted that lodge twice. They never let me do the back room. They passed the paint IN."},
 	"sd_sender": {"Some Kid": "I mailed myself a frog.", "One Peterson": "I'm refusing all my mail now. It's very FREEING."},
 	"sd_stand": {"Jogging Man": "Had the lemonade! I can't FEEL my knees!", "Man With A Ladder": "There was only one chair, so I got up the ladder. He says that's STANDING."},
+	"sd_radio": {"Man With A Ladder": "Lorraine had my ladder. She said it was orders. I didn't ask WHOSE.", "Lady With A Leash": "Forty flamingos, dear. Duchess tried to herd them.", "Paperboy": "Man sings Tuesday! Town harmonizes! Page ONE!"},
 	"sd_boat": {"Lady With A Leash": "Duchess growled at the dentist's wall, dear. She LIKES walls.", "Man With A Ladder": "I hang all the pictures for City Hall. I never hung THAT one.", "Paperboy": "Lost! One bowl of fruit! Ask at the dentist's!"},
-	"sd_four": {"One Peterson": "Sixty-one to seven. One second left. I've got a good FEELING.", "Jogging Man": "I'm running it back! The whole FIELD!"},
+	"sd_four": {"One Peterson": "I dreamed we won it. I had the ball. HE wasn't in it at all.", "Jogging Man": "I'm running it back! The whole FIELD!"},
 	"sd_misprint": {"Paperboy": "No mistakes today! I read it TWICE! It's awful!"},
 	"sd_key": {"Man With A Ladder": "I heard you've got the key to the city. Does it do GUTTERS?"},
 	"sd_whoever": {"Lady With A Leash": "Somebody left flowers on our step, dear. \"For whoever.\" We had a VOTE."},

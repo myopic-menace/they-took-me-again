@@ -56,7 +56,8 @@ static func note() -> Dictionary:
 		if sub().get("first", "") == "a": return {"hint": "Alma's at the bus station, and she's not to MOVE. So Virgil's by the statue, in the square."}
 		return {"hint": "It's in the paper. V. was at the bus, and A. was at the bust. They'll both have READ it. Go and look."}
 	if has("v") and has("a"): return {"hint": "V.'s Virgil. A.'s Alma. Neither of them knows. Tell Rosalind Tibbs, at the newspaper.", "at": "@" + ROSA}
-	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the BUS. She was at the BUST." + (" So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if not has("a") else "")}
+	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)
+	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the BUS. She was at the BUST." + (" There can't be many Vs in this town, or many As. And they'd remember it." if not slow else "") + ("" if not slow else " So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if slow and not has("a") else "")}
 	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "sv_nw_door"}
 	var l: Array = []
 	for i in 5: if not found(i): l.append(BOXES[i][2])
@@ -170,8 +171,9 @@ static func first(s: Story, id: String) -> bool:
 
 
 static func _known(g: Game, words: String) -> void:
+	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, words)
-	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same TOWN. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be put right in the PAPER."]])
+	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same TOWN. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be fixed in the PAPER."]])
 
 
 # ================================================================ Rosalind
@@ -185,9 +187,10 @@ static func _rosa(s: Story) -> void:
 	elif has("set"): await g.talk([[ROSA, "Well? Did they read it?"], ["Norb", "I'm going to go and LOOK."]])
 	elif not has("rosa"):
 		await g.talk([["Norb", "S, O, R, R, Y."], [ROSA, "..."], [ROSA, "Well. It only took sixty years for somebody to read it properly."], ["Norb", "Sorry for WHAT?"], [ROSA, "1961. I was nineteen, and it was late. It was the little ads. There was a sweet one. It came in an envelope, with fifty cents."],
-			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a BUST?"], [ROSA, "Ezekiel, in the square. He was only a bust, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
+			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a BUST?"], [ROSA, "Ezekiel, in the square. That's what we all called him, the Bust. He was only a head, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
 			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
 		sub()["rosa"] = true
+		sub()["t"] = G.seconds
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
 	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
