@@ -138,6 +138,10 @@ static func word() -> String:
 	return ""
 
 
+## The grass in a small game's picture, or a roof: under snow when the street he's standing in is.
+static func ground(c: Color) -> Color: return Color("e4ebf2") if Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) else c
+
+
 static var _hush := 0
 
 ## He notices one on his way past, so it's not only for whoever tries every single thing in town. It's in what's left to do, from then on.

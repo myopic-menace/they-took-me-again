@@ -264,7 +264,7 @@ class Hands extends Mini:
 		frame("ONE AT A TIME", "Pick a hand before they forget: left, up or right")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 250)), Color("a8c8d8"))
-		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Color("7aa860"))
+		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Sides.ground(Color("7aa860")))
 		for i in 3:
 			var c: Vector2 = a + WHERE[i]
 			var l: Dictionary = LOOKS[KIDS[i]]
