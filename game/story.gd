@@ -1502,7 +1502,9 @@ func people(p: String) -> void:
 			pl.person("Santa", 11.4, 36.5, 0, "sit")
 			pl.person("Gary", 54.4, 30.6, 300)
 			if int(G.cases.get("solder", 0)) >= 0:
-				pl.person("Dad", 24.6, 11.5, 0, "sit")
+				var knows := int(G.cases.get("solder", 0)) > 2 # till he's had a look at that chin, it's only somebody in a line
+				pl.drop(Caught.LINE if knows else "Dad")
+				pl.person("Dad", 24.6, 11.5, 0, "sit", "" if knows else Caught.LINE)
 		"hill":
 			pl.person("Lonesome Lou", 39.0, 8.9, 180, "sit")
 			pl.person("The Guru", 3.6, 16.9, 60, "sit")
@@ -1634,6 +1636,7 @@ const CHATS := {
 	"Hank": [["Nugget? Go on. It's a circle. It's infinity.", "What's she saying about me? Is it mean? ...Good.", "She's wiped that counter eleven times. I've done two. I'm SAVING it."]],
 	"Santa": [["Ho. Ho. Knees.", "I've had one cookie since 1993. I'm pacing it.", "A kid asked me for a pony. I wrote down \"pony\". I've still got the list. It's the only one on it."]],
 	"Gary": [["Unit One to Unit One. I have eyes on a hat. Over.", "Subject is walking. Subject is walking normally. I don't like it. Over.", "Forty two stores, and I've got keys to all six. That's classified. Over.", "I do my rounds at two, four, and six. At five, I do a secret one. You didn't get that from me. Out."]],
+	"Man In Line": [["It says five minutes.", "You can go ahead of me, if you're in a hurry.", "I like a line. You always know where you are.", "It moved, once. That was a big day.", "They'll have what I need. It's a very good store."]],
 	"Dad": [["It's a good radio. It only needed a little solder.", "Is milk still a dollar? Don't tell me. Let me have this.", "I like what you've done with the basement. It's very... down.", "Thirteen screws came out of that radio. Twelve went back. It works better. Don't tell your mother.", "I was second in line for eleven years, you know. Then the fella in front went for a sandwich. BIG day."]],
 	"Moon Lady": [["The first one was better. Bigger, too.", "I gave it two stars. One of them's for the parking."]],
 }
@@ -4019,8 +4022,17 @@ func _lull(n: int) -> void:
 		[_he_checks, _he_yawns, _he_sleeps][n], ["You have stopped. I feel refreshed.", "Is that all? Which cabinet?", "...And then what?"][n])
 
 
+## Whoever's walked up to the bench stands between him and everybody looking. So he steps to one side for it, and we look closer.
+func _beside_him(zoom: float) -> void:
+	var a: Person = g.place.folk["The Auditor"]
+	g.cam(Vector3(16.6, 0, 8.6), zoom)
+	await g.walk(g.norb, g.place.nearest_free(Vector3(17.7, 0, 7.3)), 2.4)
+	g.face(g.norb, a)
+
+
 func _he_checks() -> void:
 	g.lock()
+	await _beside_him(9.0)
 	var a: Person = g.place.folk["The Auditor"]
 	a.pose = "point"
 	Sound.play("slam")
@@ -4037,12 +4049,14 @@ func _he_checks() -> void:
 	await _topic(["How many rivets there are in a saucer.", "What the bus has cost, year by year.", "The sound of Mom doing the dishes."], 2, ["Four thousand and six. I counted them one weekend. It was a WONDERFUL weekend.", "You have left out the surcharge of 1981. I would never have forgiven myself."], ["Something he can't look UP, Norb.", "What do you hear, hon, when you're on the couch, and I'm in the kitchen?"])
 	await say("Norb", "...I've never told anybody this one. It doesn't have a point.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	_lull(1)
 
 
 func _he_yawns() -> void:
 	g.lock()
+	await _beside_him(7.5)
 	await say("The Auditor", "Which... what date was this?")
 	await say("Norb", "I didn't write it down.")
 	await say("The Auditor", "You didn't write it down? Then how would anybody... how would one...")
@@ -4054,6 +4068,7 @@ func _he_yawns() -> void:
 	await say("The Auditor", "...What happened... on Sunday?")
 	await say("Norb", "Oh, you'll love this.")
 	g.hush()
+	g.cam_back()
 	g.loose()
 	_lull(2)
 
@@ -4061,6 +4076,7 @@ func _he_yawns() -> void:
 func _he_sleeps() -> void:
 	g.lock()
 	var a: Person = g.place.folk["The Auditor"]
+	await _beside_him(6.0)
 	await say("The Auditor", "...And then what?")
 	await say("Norb", "Then it was Monday.")
 	a.pose = "asleep"

@@ -25,11 +25,11 @@ const CASES := [
 	{"id": "whospoon", "from": 7, "needs": ["dayoff"], "sticker": "broadcast", "gift": "wg_bowl", "tell": 0, "title": "Who's Got A Spoon?", "lead": "There's somebody with Zib. I heard them last night, behind him, on the radio. They were eating cereal. He's never mentioned any cereal.",
 		"post": ["HUM STOPS, THEN STARTS", "Street \"didn't know it had one\"", "A low hum that nobody on Maple Street had ever noticed stopped on Friday morning. Eleven people called this paper to say it was too quiet. It came back on Sunday, and they called again to say thank you."],
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a spoon. Zib doesn't have a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole sentences. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went clink."], ["Norb", "I know that noise. That's a spoon. In a bowl."], ["Norb", "Where he's from, they don't have spoons. I've asked. They've got a small shovel."], ["Norb", "...He's got somebody over there."]], "story": "wg_call"}],
+			{"at": "radio", "place": "basement", "hint": "He's on at ten every night. 1280, on the radio rig. It's in the basement.", "got": "CLINK. That's a spoon. Zib doesn't have a spoon.", "talk": [["Norb", "Every night at ten. Me, and Zib, and 1280 on the dial. We've never missed one."], ["Norb", "He used to talk in whole sentences. Now I get about nine words, and he's gone."], ["Norb", "And last night there was a noise. Behind him. It went clink."], ["Norb", "I know that noise. That's a spoon. In a bowl."], ["Norb", "Where he's from, they don't have spoons. I've asked. They've got a small shovel."], ["Norb", "...He's got somebody over there."], ["Norb", "And I can't ask Dad. He went out for a battery on Tuesday. He rang. He's third.", "dad"]], "story": "wg_call"}],
 		"at": "cork", "place": "basement", "hint": "Three of us. Six walls. It goes up on The Board, in the basement.", "talk": [["Norb", "He heard a spoon. I heard a spoon. It was the SAME spoon."], ["Norb", "One question. That's all it would have taken. \"Zib, have you got a spoon?\""], ["Norb", "So why didn't I just ask him?"]],
 		"q": ["I'm a PROFESSIONAL", "I was scared he'd say YES", "It would've been RUDE"], "right": 1,
 		"wrong": ["I spent four hours in somebody's bed being a lump. It wasn't that.", "", "I told HIM there was nothing behind my back. With a bow on it. It wasn't manners."],
-		"after": [["Norb", "If you don't ask, nobody can say it."], ["Norb", "He had it up on HIS board, too. Same string. He'd drawn a tall one with a bowl."], ["Norb", "..."], ["Norb", "I'm putting up three pins. Me. Zib. And there's no picture for the third one."], ["Norb", "I'll put a spoon."]],
+		"after": [["Norb", "If you don't ask, nobody can say it."], ["Norb", "He had it up on HIS board, too. Same string. He'd drawn a tall one with a bowl."], ["Norb", "I'm putting up three pins. Me. Zib. And there's no picture for the third one."], ["Norb", "I'll put a spoon."]],
 		"truth": "He took his radio apart for me, and I took mine apart for him. And all that time there was somebody in an attic, trying to eat quietly.", "end": "Its mother called ours. They were on for two hours. Nobody will tell us what it was ABOUT."},
 ]
 ## What he does on Friday morning, and what Zib does on Friday night.
@@ -215,7 +215,6 @@ func _call() -> void:
 	await g.wait(1.4)
 	g.norb.pose = "stand"
 	g.norb.turn(0.0)
-	await say("Norb", "...")
 	await say("Norb", "Saturday's a hundred days. Since \"IS HUMAN REAL.\" I've got it on The Board. With a RING around it.")
 	await say("Norb", "He never said. He's forgotten. He's got somebody with a bowl.")
 	g.hush()
@@ -270,8 +269,7 @@ func _pack() -> void:
 	Sound.music("")
 	_gap()
 	await g.wait(1.3)
-	await say("Norb", "...")
-	await say("Norb", "That hum's been behind me for eleven years. I didn't know it was a hum till it stopped.")
+	await say("Norb", "...That hum's been behind me for eleven years. I didn't know it was a hum till it stopped.")
 	await say("Norb", "It weighs as much as a dog.")
 	g.hush()
 	g.loose()
@@ -419,8 +417,8 @@ func _zbox() -> void:
 	g.hush()
 	g.loose()
 	var i := await pick("wg_zlie", ["\"It's my SUPPER.\"", "\"It's a hat. For a very flat man.\"", "\"It's private.\""])
-	await talk([["Norb", ["...Is there enough for two?", "...Do I KNOW him?", "...Oh."][i]], ["Zib", ["There's enough for one. It's for... ONE.", "You'd like him. He's very level.", "(That's what HE said. That's exactly what he said. I see how it happens now.)"][i]], ["Norb", "..."],
-		["Norb", "I only came to see if there was somebody... if you'd... Never mind."], ["Norb", "I'd better go. There's a thing I'm not doing."]])
+	await talk([["Norb", ["...Is there enough for two?", "...Do I KNOW him?", "...Oh."][i]], ["Zib", ["There's enough for one. It's for... ONE.", "You'd like him. He's very level.", "(That's what HE said. That's exactly what he said. I see how it happens now.)"][i]],
+		["Norb", "I only came to see if there was somebody... if you'd..."], ["Norb", "I'd better go. There's a thing I'm not doing."]])
 	g.lock()
 	n = g.place.folk.get("Norb")
 	if n: await g.walk(n, Vector3(9.6, 0, 5.6), 2.0)
@@ -655,8 +653,7 @@ func _table_run() -> void:
 	await say("Norb", "Well, I eat it out of the BOX!")
 	g.hush()
 	await g.wait(1.6)
-	await say("Norb", "...")
-	await say("Norb", "Then whose spoon is it?")
+	await say("Norb", "...Then whose spoon is it?")
 	g.hush()
 	g.loose()
 	await _whose()

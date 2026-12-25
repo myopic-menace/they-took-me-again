@@ -13,6 +13,18 @@ const HERE := Vector3(61.3, 0, 37.3) # where he stands to do it, so that falling
 const THERE := Vector3(66.2, 0, 36.6) # by the library door, too far off to have caught anybody
 
 
+const LINE := "Man In Line" # who he is to anybody who goes by Circuit Hut before "Where Dad Went" has gotten there
+const MET := [[LINE, "You can go ahead of me, if you're in a hurry."], ["Norb", "It's shut."], [LINE, "It says five minutes."], ["Norb", "...That's a good hat."], [LINE, "So's yours."], ["Norb", "(What a nice man. I hope his family knows where he is.)"]]
+
+
+## The first time he goes by. They don't know each other from Adam.
+static func hello(s: Story, who: String) -> bool:
+	if who != LINE or box().has("met"): return false
+	box()["met"] = true
+	await s._case_talk(MET)
+	return true
+
+
 static func box() -> Dictionary: return Extras.box("ct")
 static func ready() -> bool:
 	return not box().has("done") and G.hero == "Norb" and G.special == "" and not G.flags.has("resume") and int(G.cases.get("solder", 0)) < 0 and Study.learned() >= Study.LIST.size() and Game.me != null and Game.me.story.now.get("id", "") == "after"
@@ -142,6 +154,13 @@ static func _fall(s: Story) -> void:
 
 
 static func robot(g: Game) -> void:
+	await g.go("mall", "bus")
+	if g.place.folk.has("Dad") or not g.place.folk.has(LINE): push_error("ROBOT FAILED: anybody can see who's in the line")
+	await hello(g.story, LINE)
+	if not box().has("met") or await hello(g.story, LINE): push_error("ROBOT FAILED: he says it twice, or never")
+	G.cases["solder"] = 3
+	g.story.people("mall")
+	if g.place.folk.has(LINE) or not g.place.folk.has("Dad"): push_error("ROBOT FAILED: he's seen the chin, and there's still a stranger under it")
 	G.cases["solder"] = -1
 	if ready(): push_error("ROBOT FAILED: the experiments aren't done")
 	for k in Study.LIST.size(): G.looked["study_%d" % k] = 1

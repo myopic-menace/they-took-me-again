@@ -15,6 +15,10 @@ func _init(story: Story) -> void:
 	s = story
 
 
+## Dad's only back if he's closed the case that brings him. These chapters don't need it, so he may be there or he may not.
+static func dad_home() -> bool: return int(G.cases.get("solder", 0)) < 0
+
+
 func say(who: String, words: String) -> void:
 	await s.say(who, words)
 

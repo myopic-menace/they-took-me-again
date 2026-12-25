@@ -47,7 +47,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 # ================================================================ the board
 
 ## What the loose ends say about HIM. He reads them out. He doesn't hear it.
-const KNOWN := {"birds": "He hasn't left the house.", "mayor": "They try it every single year, and he never turns up.", "tenders": "He must really like tenders.", "record": "He's thirty four.", "hole9": "He's got an enormous head."}
+const KNOWN := {"birds": "He's never left the house when they want him to.", "mayor": "They try it every single year, and he never turns up.", "tenders": "He must really like tenders.", "record": "He's thirty four.", "hole9": "He's got an enormous head."}
 
 
 func theory() -> void:
@@ -138,7 +138,7 @@ const SAYS := {
 		["", [["Mrs. Hendershot", "8:41 PM. Norbert has a second slice."], ["Norb", "I haven't had a FIRST one."], ["Mrs. Hendershot", "I like to get ahead, dear."]]]],
 	"Ms. Quill": [["book", [["Ms. Quill", "You had our only copy of \"How To Throw A Surprise Party\" for nine weeks, Mr. Plunkett."], ["Norb", "I thought it was about AMBUSHES."], ["Ms. Quill", "We had to do it from memory. That'll be four dollars ten."]]],
 		["", [["Ms. Quill", "Five rehearsals. I gave notes. The Sheriff was early at every one of them."], ["Norb", "He's very consistent."], ["Ms. Quill", "You may be as loud as you like tonight. I've brought earplugs. I've brought them for the street."]]]],
-	"Kiran": [["birds", [["Kiran", "Six years, Gerald's sent me the same thing. \"N.P. HAS NOT LEFT.\" Tonight I got the other one. I had to pull the van over."], ["Norb", "What did it say?"], ["Kiran", "It said \"BRING ICE\"."]]],
+	"Kiran": [["birds", [["Kiran", "Six parties, Gerald's sent me the same thing. \"N.P. HAS NOT LEFT.\" Tonight I got the other one. I had to pull the van over."], ["Norb", "What did it say?"], ["Kiran", "It said \"BRING ICE\"."]]],
 		["stars", [["Kiran", "Gerald reviewed you again. He went right across the keys while I was tying balloons."], ["Norb", "How many stars?"], ["Kiran", "Five, man. And then it just says \"GRAVEL\"."]]],
 		["", [["Kiran", "You come in every day, man. EVERY day. I had two hundred balloons behind the counter."], ["Norb", "You said they were batteries."], ["Kiran", "And then you explained batteries to me."]]]],
 	"Dot": [["gator", [["Dot", "There's two toilets for all of us. I've put a hubcap on each key. Nobody's walking off with it."]]],
@@ -335,6 +335,8 @@ func _chair() -> void:
 	await say("Norb", "Whose birthday is it?")
 	await say("Mom", "It's YOURS, honey. It was yours six years ago. We've been trying to get you up here ever since.")
 	await say("Wanda", "Every October, sugar. We blow up the balloons, we get down behind the pews, and we wait. And then we eat the cake in the parking lot.")
+	await say("Norb", "But my birthday's been and gone.")
+	await say("Mom", "We did try it on the day, hon. You said you had a lot of string on.")
 	var np := Extras.box("np")
 	if np.has("sent"):
 		await say("Mom", "We got your letter. It's been on the fridge.")
