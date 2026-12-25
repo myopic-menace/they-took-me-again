@@ -24,6 +24,7 @@ const THINGS := {
 	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
 	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
 	"sd_slips": ["An Inspection Slip", "\"LEAN: FINE. WOBBLE: FINE. ATTITUDE:\" They'd left it blank, so I filled it in.", "What did you PUT?"],
+	"sd_acre": ["A Cocktail Umbrella", "He came home with a tan on one side. He says he was standing in for somebody.", "I was standing in for ME."],
 	"sd_awake": ["A Rubber Band", "It was in his cuff. It goes twang. I've only done it the once, and somebody on Syrup Street did it back.", "It's STARTING again."],
 	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't NEED it. It was in the way."],
 	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
@@ -235,6 +236,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_key": m.cyl(Vector3.ZERO, 0.06, 0.03, 0.03, wood_(), 0, 0, 10).ball(Vector3(0, 0.09, 0), Vector3(0.06, 0.06, 0.01), Color("c8703a"))
 		"sd_whoever": m.box(Vector3(0, 0.13, -0.03), Vector3(0.17, 0.22, 0.012), Color("8a6a42")).box(Vector3(0, 0.13, -0.022), Vector3(0.14, 0.19, 0.006), paper).bar(Vector3(0, 0.06, -0.016), Vector3(0, 0.15, -0.016), 0.006, Color("5a8a4a")).ball(Vector3(0, 0.17, -0.014), Vector3(0.035, 0.035, 0.008), Color("e88ab0"))
 		"sd_dog": m.box(Vector3(0, 0.1, -0.02), Vector3(0.18, 0.12, 0.012), Color("ffffff")).box(Vector3(0, 0.14, -0.012), Vector3(0.18, 0.04, 0.006), Color("3a6ab8")).bar(Vector3(0, 0.16, -0.02), Vector3(0, 0.24, -0.04), 0.006, Color("3a6ab8"))
+		"sd_acre": m.cyl(Vector3(0, 0.16, 0), 0.09, 0.0, 0.06, Color("e0762a"), 0, 0, 8).bar(Vector3(0.03, 0, 0), Vector3(0, 0.2, 0), 0.006, Color("d8c090"))
 		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 

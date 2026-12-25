@@ -14,6 +14,7 @@ extends RefCounted
 ##   a line in START below    optional: where it begins, so that somebody can send him there when he's wandering a long way from home. And one in WORD
 ##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
+## In here it also needs a line in WORD (who goes by says where it is) and one in PASSING (what he says when he is about to walk past it).
 ##
 ## Extras.box("sides"): at {id: WAITING, ON or DONE}, next (when another can turn up), and a table for each mission under its id.
 
@@ -45,6 +46,7 @@ const ECHO := {
 	"sd_boat": {"Lady With A Leash": "Duchess growled at the dentist's wall, dear. She LIKES walls.", "Man With A Ladder": "I hang all the pictures for City Hall. I never hung THAT one.", "Paperboy": "Lost! One bowl of fruit! Ask at the dentist's!"},
 	"sd_four": {"One Peterson": "I dreamed we won it. I had the ball. HE wasn't in it at all.", "Jogging Man": "I'm running it back! The whole FIELD!"},
 	"sd_slips": {"One Peterson": "I've been inspected. HE'S still pending.", "Lady With A Leash": "Duchess passed, dear. She's wearing the slip.", "Some Kid": "What did you give the ROCKET?"},
+	"sd_acre": {"Man With A Ladder": "I sat in your shade on Sunday. It's a good coat, that.", "Jogging Man": "I got passed by a HOUSE!", "Paperboy": "I've got thirteen papers for Shady Acres, and they keep MOVING!"},
 	"sd_awake": {"Jogging Man": "Best sleep of my LIFE! I don't know what you SAID!", "Lady With A Leash": "You were on the radio, dear. Duchess was out before the fly.", "Paperboy": "Whole town sleeps in! Nobody bought a PAPER!"},
 	"sd_misprint": {"Paperboy": "No mistakes today! I read it TWICE! It's awful!"},
 	"sd_key": {"Man With A Ladder": "I heard you've got the key to the city. Does it do GUTTERS?"},
@@ -73,6 +75,7 @@ const WORD := {
 	"sd_boat": "Somebody's thrown out a painting on Maple Street. It's a boat.",
 	"sd_four": "There's a man on his own at the football field. He's been there a while.",
 	"sd_slips": "Somebody's left a chair on the sidewalk. Custard Street, out on the East Side. It's been MEASURED.",
+	"sd_acre": "Something's run over a flamingo, out at Shady Acres. It's off Skillet Road. They say it took a WEEK.",
 	"sd_awake": "There's a bed out on a lawn, on Syrup Street. The west end. It's MADE.",
 	"sd_misprint": "There's still an old paper in that yellow box on Gravy Boulevard.",
 	"sd_key": "Something's shining in the fountain at City Hall. It's not a dime.",
@@ -83,6 +86,36 @@ const WORD := {
 	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
+## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
+const PASSING := {
+	"sd_dish": ["sd_dish", "That's a DISH. With nobody holding it."],
+	"sd_echo": ["sd_ec_0", "What's that sign want? It says SHOUT."],
+	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
+	"sd_hydrants": ["sd_hy0", "What have they done to that HYDRANT?"],
+	"sd_knock": ["sd_kn_sign", "That's a new sign. That's a lot of CAPITALS."],
+	"sd_ticket": ["sd_ticket", "That meter's got a ticket. And no CAR."],
+	"sd_spare": ["sd_sp_light", "There's a light on under that door. Who STORES a light?"],
+	"sd_ladles": ["sd_la0", "Is that CHALK? On a grown-up's wall?"],
+	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it QUIETLY."],
+	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
+	"sd_slips": ["sd_sl_chair", "There's a chair on the sidewalk. FACING me."],
+	"sd_paper": ["sd_pa_bench", "There's a paper on that bench. Face UP."],
+	"sd_acre": ["sd_ac_bird", "That flamingo's FLAT."],
+	"sd_stand": ["sd_stand", "They've shut the LEMONADE?"],
+	"sd_awake": ["sd_aw_bed", "There's a bed on that lawn. It's MADE."],
+	"sd_four": ["@Delmar Fitch", "There's a man over there, looking at an empty field."],
+	"sd_radio": ["sd_ra_gnome", "That gnome's got his back to me. On PURPOSE."],
+	"sd_misprint": ["sd_news0", "There's still a paper in that box. How OLD is it?"],
+	"sd_boat": ["sd_bo0", "Somebody's thrown out a picture. It's a BOAT."],
+	"sd_key": ["sd_key", "Something's shining in the fountain. It's not a DIME."],
+	"sd_dog": ["sd_dog", "That dog's waiting for somebody. He just checked the TIME."],
+	"sd_stood": ["@Clement Abernathy", "He's holding a photograph up to the whole TOWN."],
+	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
+	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
+}
+const SEES := 15.0 # meters
+const SAYS_AGAIN := 300.0 # seconds till he says the same one again
+
 const QUIET := 240.0 # seconds that one waits, before anybody mentions it
 const STALE := 900.0 # and after this long it doesn't hold up the next one
 
@@ -100,6 +133,32 @@ static func word() -> String:
 		if not box().has("word"): box()["word"] = {}
 		box().word[id] = G.seconds
 		return WORD[id]
+	return ""
+
+
+static var _hush := 0
+
+## He notices one on his way past, so it's not only for whoever tries every single thing in town. It's in what's left to do, from then on.
+static func notice(g: Game) -> bool:
+	_hush -= 1
+	if _hush > 0 or G.hero != "Norb" or G.special != "" or not Pace.open("sides"): return false
+	var id := passing(g.place, g.norb.position)
+	if id == "" or g.ui.barks.any(func(l: Array) -> bool: return l[0] == g.norb): return false # he's still saying something else
+	_hush = 20
+	for k: String in ["seen", "word"]:
+		if not box().has(k): box()[k] = {}
+		box()[k][id] = G.seconds
+	Sound.play("clue", -12.0)
+	g.bark(PASSING[id][1])
+	return true
+
+
+## The one that's waiting within a few yards of there, if he hasn't just said so.
+static func passing(p: Place, from: Vector3) -> String:
+	for id: String in waiting():
+		if not PASSING.has(id) or G.seconds - float(box().get("seen", {}).get(id, -9999.0)) < SAYS_AGAIN: continue
+		var t: Dictionary = p.things.get(PASSING[id][0], {})
+		if not t.is_empty() and from.distance_to(t.at) < SEES and (PASSING[id][0][0] == "@" or p.clear(from, t.at)) and file(id).can(p): return id # an argument goes through a wall
 	return ""
 
 
@@ -219,9 +278,10 @@ static func _indoors(g: Game, dt: float) -> void:
 	g.place.hush(true)
 
 
-## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn.
+## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
 const START := {"sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
-	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119]}
+	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
+	"sd_slips": [322, 127], "sd_acre": [6, 229]}
 const OUT := 95.0 # metres from his own front door that count as a long way
 const NEAR := 100.0 # and how far off it can begin from where he's standing
 const SIGHT := 22.0 # any closer, and he'd see it turn up
@@ -245,6 +305,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _answer > 0:
 		_answer -= 1
 		if _answer == 0: g.bark(Fresh.of(ALL_RIGHT))
+	if notice(g): return # nobody has to call over about what he's looking at
 	_out = _out + 1 if g.norb.position.distance_to(p.things.down.at) > OUT else 0
 	if _out > 6 and call_over(g, _out > 25) != "": _answer = 5
 
@@ -425,6 +486,23 @@ static func robot(g: Game) -> void:
 			put(id, DONE)
 			if echo(who) == "" or echo(who) == ECHO[id][who]: bad.call("%s doesn't say it once" % who)
 	G.extra.erase("sides")
+	var was := G.hour
+	for f: GDScript in _sorted(): # he notices each of them as he goes by, and says so once
+		var id: String = f.SIDE.id
+		if not WORD.has(id): bad.call("nobody going by ever says where %s is" % id)
+		if not PASSING.has(id) or not f.can(g.place): continue
+		put(id, WAITING)
+		for h: float in [11.0, 22.0]:
+			g.set_hour(h)
+			f.call("people", g.place)
+			if g.place.things.has(PASSING[id][0]): break
+		var t: Dictionary = g.place.things.get(PASSING[id][0], {})
+		if t.is_empty(): bad.call("%s isn't there to be noticed: %s" % [id, PASSING[id][0]])
+		elif passing(g.place, t.at + Vector3(1, 0, 1.5)) != id: bad.call("he walks right past %s" % id)
+		elif passing(g.place, t.at + Vector3(300, 0, 300)) == id: bad.call("he sees %s from across town" % id)
+		if (PASSING[id][1] as String).length() > 62: bad.call("%s is a lot to say on the way past" % id)
+		put(id, NONE)
+	g.set_hour(was)
 	for id: String in START: # it begins where it says, and somebody a street away can send him there
 		var f := file(id)
 		if f == null or not f.can(g.place): continue
