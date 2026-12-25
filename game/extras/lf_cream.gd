@@ -49,21 +49,25 @@ static func tick(g: Game, dt: float) -> void:
 	if g.place.key != "pudding" or Streets.STAGE < 1 or G.hero != "Norb": return
 	if _t.is_empty() or _t.n == null or not is_instance_valid(_t.n) or _t.n.get_parent() != g.place:
 		if not _t.is_empty():
+			_wait = randf_range(200.0, 340.0) if _t.get("been", 0.0) > 0.0 else 12.0 # it never found him
 			_t = {}
-			_wait = randf_range(200.0, 340.0)
 			g.place.remove("lf_cream")
 		_wait -= dt
 		if _wait > 0.0 or not about() or g.place.inside >= 0: return
 		_wait = 8.0 # if there's no room for it just now
-		_t = Traffic.send(g, "lf_cream", {})
+		_t = _start(g)
 		if _t.is_empty(): return
 		_t.top = 3.0
-		_t.merge({"left": 0.0, "been": 0.0, "keep_off": 0.0})
+		_t.merge({"left": 0.0, "been": 0.0})
 		_t.pick = func(c: Dictionary, l: Array) -> Dictionary: # toward him, till it's been
 			if c.been > 0.0 or Game.me == null: return {}
-			var me := Vector2(Game.me.norb.position.x, Game.me.norb.position.z)
-			var best: Dictionary = l[0]
-			for q: Dictionary in l: if q.a.lerp(q.b, 0.4).distance_to(me) < best.a.lerp(best.b, 0.4).distance_to(me): best = q
+			var best: Dictionary = {}
+			var least := FAR_OFF
+			for q: Dictionary in l:
+				var k := _steps(Game.me, q)
+				if k < least:
+					least = k
+					best = q
 			return best
 		return
 	var n: Node3D = _t.n
@@ -76,7 +80,37 @@ static func tick(g: Game, dt: float) -> void:
 	if far < 30.0 and _heard != TownDays.day() and g.norb.talking <= 0.0 and g.busy == 0:
 		_heard = TownDays.day()
 		g.bark(Fresh.of(HEARD))
-	if _t.been == 0.0 and far < 8.5 and _clear(): _stop(g)
+	if _t.been == 0.0 and far < 10.0 and _clear(): _stop(g)
+
+
+const FAR_OFF := 5
+
+## How many corners there are between this stretch of road and him, going that way. FAR_OFF if it's no way to get to him.
+static func _steps(g: Game, leg: Dictionary, from := 0.0) -> int:
+	var me := Vector2(g.norb.position.x, g.norb.position.z)
+	var at: Array = [leg]
+	for n in FAR_OFF:
+		var on: Array = []
+		for q: Dictionary in at:
+			var a: Vector2 = q.a + q.d * from
+			if Geometry2D.get_closest_point_to_segment(me, a, q.b).distance_to(me) < 8.0 and (me - a).dot(q.d) > 0.0: return n
+			for k: Dictionary in Traffic.legs(g.place): if k.from == q.to and q.to >= 0 and k.d.dot(q.d) > -0.5 and not k in on: on.append(k)
+		at = on
+		from = 0.0
+	return FAR_OFF
+
+
+## Out of his sight, on a street that leads to him.
+static func _start(g: Game) -> Dictionary:
+	var best: Array = []
+	var least := FAR_OFF
+	for i in 6:
+		var q := Traffic._somewhere(g)
+		var k := FAR_OFF if q.is_empty() else _steps(g, q[0], q[1])
+		if k < least:
+			least = k
+			best = q
+	return {} if best.is_empty() else Traffic.start(g, best[0], best[1], "lf_cream", {"c": "f4ece0"})
 
 
 ## Not on a crossing, nor so near one that it'd be in anybody's way.
@@ -169,10 +203,11 @@ static func robot(g: Game) -> void:
 	var stops := 0
 	for at: Vector3 in [Vector3(20, 0, 94.6), Vector3(-60, 0, 100), Vector3(200, 0, 99)]:
 		g.norb.position = g.place.nearest_free(at)
+		Traffic.clear(g)
 		_t = {}
 		_wait = 0.0
 		var got := false
-		for i in 30 * 100:
+		for i in 30 * 150:
 			Traffic.tick(g, 1.0 / 30.0)
 			tick(g, 1.0 / 30.0)
 			if g.place.things.has("lf_cream"):
