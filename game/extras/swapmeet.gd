@@ -22,7 +22,7 @@ const CASES := [
 	{"id": "swapmeet", "from": 2, "needs": ["realm"], "sticker": "question", "post": ["ECONOMY OPERATING IN FIELD", "No money found at scene", "Several hundred goods changed hands on Saturday without a single dollar being seen. \"A man gave me an accordion for a ladder,\" said one witness. \"I don't know which of us is in trouble.\" The bank has asked that people stop calling it."], "title": "The Field Where Nothing Costs Anything", "lead": "There's a field, on Saturdays. People go in with a thing and come out with a DIFFERENT thing. No money. No receipts. That's how you launder a TOASTER.",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Kiran went out with a fax machine and came back with a tuba. He's at Circuit Barn.", "talk": [["Norb", "Where'd you get the tuba, Kiran?"], ["Kiran", "The swap meet. I had a fax machine. Now I've got a tuba."], ["Norb", "Do you PLAY the tuba?"], ["Kiran", "I didn't fax, either."], ["Norb", "And how much did it COST?"], ["Kiran", "A fax machine, man. That's what I'm saying."], ["Norb", "So there's a whole economy, in a FIELD, and nobody's told the GOVERNMENT."], ["Kiran", "You just need one thing to get in with."], ["Norb", "I've got a spoon."]], "story": "sw_gate"}],
-		"at": "cork", "place": "basement", "hint": "It goes on The Board, in the basement. With a raisin next to it.", "talk": [["Norb", "Thirty years I've been telling people about that trade. The worst trade in HISTORY. It's in my notes. It's got its own TAB."], ["Norb", "So who got robbed?"]],
+		"at": "cork", "place": "basement", "hint": "It goes on The Board, in the basement. With a raisin next to it.", "talk": [["Norb", "Twenty five years I've been telling people about that trade. The worst trade in HISTORY. It's in my notes. It's got its own TAB."], ["Norb", "So who got robbed?"]],
 		"q": ["ME. For RAISINS", "Curtis. That box has got a dent in it", "Nobody"], "right": 2,
 		"wrong": ["That's what it says in my notes. In CAPITALS. I'm going to need a new tab.", "He put the dent there himself. He dropped it, running to find me on the Monday.", ""],
 		"after": [["Norb", "I had the best lunchbox in the third grade. And there was a kid with nobody to sit with, and a bag of raisins."], ["Norb", "So I said \"SWAP you.\" So I'd have a reason to sit DOWN."], ["Norb", "And then he moved. And I forgot that bit. I only remembered the raisins."], ["Norb", "..."], ["Norb", "He's brought it every Saturday for six years. In case I came."]],
@@ -53,7 +53,7 @@ const ITEMS := {
 	"beanbag": ["A beanbag", 8, "soft", "I sat in it. I was in there for a WHILE."],
 	"robot": ["A tin robot", 9, "weird", "He goes forward till there's a wall. Then he goes forward MORE."],
 	"gong": ["A gong", 9, "loud", "I looked at it and it HUMMED."],
-	"mower": ["A riding mower", 9, "useful", "I'd ride it to the mailbox. I'd ride it to OHIO."],
+	"mower": ["A riding mower", 9, "useful", "I'd ride it to the mailbox. I'd ride it to NEBRASKA."],
 	"quilt": ["A family quilt", 10, "soft", "It's somebody's whole family. There's an uncle in the corner. He's coming UNSTITCHED."],
 	"canoe": ["A canoe", 10, "useful", "It's got one hole. It's a hole for GETTING IN."],
 	"armor": ["A suit of armor", 11, "shiny", "It's my size. It's my actual SIZE."],

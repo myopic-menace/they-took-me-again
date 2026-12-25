@@ -244,7 +244,7 @@ const ALL := {
 		"truth": ["It's a PARROT. He's called Norbert.", "It's Mother's. It's from when I was SEVEN."],
 		"ends": [
 			[["Norb", "I took it down. And then I thought, what if he comes back, and there's nothing here to say they were LOOKING?"], ["Norb", "I've put it up again. I've drawn a door on it."]],
-			[["Norb", "I've made it twelve dollars. I've had calls. There's a man in Ohio who says he's ME."], ["Norb", "He knew my shoe size. He knew about the HAMSTER. I've sent him two dollars, to stop."]],
+			[["Norb", "I've made it twelve dollars. I've had calls. There's a man in Toledo who says he's ME."], ["Norb", "He knew my shoe size. He knew about the HAMSTER. I've sent him two dollars, to stop."]],
 			[["Norb", "He was on the library roof. He's green. He looked at me, and he said, \"They're LISTENING.\""], ["Norb", "I said, \"Who's listening?\" He said, \"WHO'S LISTENING?\" We went on till dark. We're on the same PAGE. There's no writing on it."], ["Norb", "I took him home to his lady. She said, \"Thank you, Norbert.\" We both said, \"You're WELCOME.\""]],
 			[["Mom", "I had two hundred made, sweetie. You were only gone twenty minutes. You were under the coats."], ["Norb", "Then why's there one up NOW?"], ["Mom", "I never could throw the last one away. It blew off the fridge. Somebody kind must've thought I still needed it."], ["Norb", "...I was in the COATS because I was looking for YOU."], ["Mom", "I know, sweetie."]]],
 		"left": ["\"MISSING.\" And a little door. I check it on Sundays. In case I'm IN.", "\"REWARD: $12.\" I walk past it slowly. Nobody's TRIED.", "\"FOUND.\" There's a feather on it. He writes to me. It's mostly my own letters, but LOUDER.", "\"FOUND. UNDER THE COATS.\" It's her writing. She's put the date."],
