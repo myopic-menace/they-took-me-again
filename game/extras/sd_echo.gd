@@ -314,8 +314,8 @@ class Late extends Mini:
 			var c := [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i % 4] as Color
 			var wall := Rect2(a + Vector2(x, 270 - 34 * k), Vector2(40 * k, 34 * k))
 			draw_rect(wall, Color("e8dcc4").darkened(0.05 * (i % 3)))
-			draw_colored_polygon(PackedVector2Array([wall.position + Vector2(-5, 0), wall.position + Vector2(20 * k, -24 * k), wall.position + Vector2(40 * k + 5, 0)]), c)
-		draw_rect(Rect2(a + Vector2(0, 268), Vector2(832, 78)), Color("7a9a5a"))
+			draw_colored_polygon(PackedVector2Array([wall.position + Vector2(-5, 0), wall.position + Vector2(20 * k, -24 * k), wall.position + Vector2(40 * k + 5, 0)]), Sides.ground(c))
+		draw_rect(Rect2(a + Vector2(0, 268), Vector2(832, 78)), Sides.ground(Color("7a9a5a")))
 		_norb(a + Vector2(110, 300))
 		if clock > -0.2 and told_t <= 0.0:
 			var k := clampf(clock / due, 0.0, 1.0)
@@ -451,7 +451,7 @@ class Shift extends Mini:
 		var a := area.position + Vector2(24, 62)
 		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8cce0"))
 		draw_circle(a + Vector2(700, 60), 30, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 128), Vector2(832, 40)), Color("8aa86a"))
+		draw_rect(Rect2(a + Vector2(0, 128), Vector2(832, 40)), Sides.ground(Color("8aa86a")))
 		_them(a + Vector2(96, 128))
 		draw_rect(Rect2(a + Vector2(0, 168), Vector2(832, 178)), Color("d8d2c2")) # her front room, this side of the window
 		draw_rect(Rect2(a + Vector2(0, 162), Vector2(832, 12)), Color("f4f0e4"))

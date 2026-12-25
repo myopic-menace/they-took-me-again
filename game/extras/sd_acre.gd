@@ -292,7 +292,7 @@ class Backs extends Mini:
 		frame("I'M NOT LOOKING", "%s when a HOUSE moves" % Controls.key("use") if n < 1 or fails > 1 else "")
 		var a := area.position + Vector2(24, 62)
 		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8d0e4"))
-		draw_rect(Rect2(a + Vector2(0, 110), Vector2(832, 236)), Color("86a85c"))
+		draw_rect(Rect2(a + Vector2(0, 110), Vector2(832, 236)), Sides.ground(Color("86a85c")))
 		draw_rect(Rect2(a + Vector2(0, 196), Vector2(832, 26)), Color("c0b498"))
 		for i in 7: _home(a + (Vector2(34 + i * 270, 104) if i < 3 else Vector2(10 + (i - 3) * 207, 214)) + Vector2(sin(roll[i] * 0.12) * 26.0 + (sin(t * 40.0 + i) * 1.4 if going > 0.0 and i in HOW[n] else 0.0), 0), i)
 		if fake == "cat": _cat(a + Vector2(60 + fake_t * 330.0, 214))
