@@ -772,6 +772,7 @@ func say(who: String, text: String, alias := "") -> void:
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
+		ui.unbark(p)
 		p.talking = 0.2 + text.length() / ui.speed
 		p.act = Person.acting(text)
 	_heed(p)
