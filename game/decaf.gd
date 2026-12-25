@@ -120,7 +120,7 @@ func steps() -> Array:
 			night.on_wake = func(p: Person) -> void:
 				if p.who == "Mom": _mom_up()}),
 
-	_step({"id": "dc_out", "back": "porch", "goal": "Get to the Greasy Comet", "sub": "Bottom of town, on Gravy Boulevard. Fill up at the hot pots.", "at": "diner", "need": ["dc_there"],
+	_step({"id": "dc_out", "back": "porch", "goal": "Get to the Greasy Comet", "sub": "Across from home, on Gravy Boulevard. Fill up at the hot pots.", "at": "diner", "need": ["dc_there"],
 		"cast": func() -> void: _props(),
 		"run": func() -> void:
 			_fresh(8)

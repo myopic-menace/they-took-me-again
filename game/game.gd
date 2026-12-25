@@ -424,6 +424,7 @@ func pause(why := "") -> void:
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
 	ui.hint_box.modulate.a = 0.0 # those buttons do nothing in here
+	ui.prompt.visible = false # and it's back by itself, once he is
 	ui.heads.hide() # or it's read through the rows. ui.gd puts it back
 	var back := func() -> void:
 		get_tree().paused = false
@@ -1002,6 +1003,9 @@ func papers(which: String) -> void:
 		if m is Cases.Files and m.again != "":
 			await story.again(m.again)
 			return
+		if m is Cases.Files and m.onto != "":
+			await play(Atlas.new({"show": m.onto}))
+			return
 		if not m.flip:
 			return
 		if which in ["book", "secrets"]: which = "files"
@@ -1506,8 +1510,9 @@ func _process(dt: float) -> void:
 		if norb: _excuse_me(dt)
 		var by := Input.get_axis("g_near", "g_farther") if ui.over.get_child_count() == 0 else 0.0
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
-	elif norb.speed > 0.0 and route.is_empty() and not norb.has_meta("led"):
+	elif norb.speed > 0.0 and route.is_empty() and ((norb.position - _stood) * Vector3(1, 0, 1)).is_zero_approx(): # unless a scene is walking him somewhere: he slid there with his legs together
 		norb.speed = 0.0
+	_stood = norb.position if norb else Vector3.ZERO
 	if not robot: Wind.tick(self, dt, _puffing)
 	_let_go(dt)
 	_lights_on(dt)
@@ -1580,6 +1585,7 @@ func _process(dt: float) -> void:
 var _going := Vector3.ZERO # he takes a moment to get up to speed, and another to stop
 var _running := false
 var _puffing := false # he ran, this step
+var _stood := Vector3.ZERO # where he was, a frame ago
 
 
 func _move(dt: float) -> void:

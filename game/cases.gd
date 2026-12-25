@@ -1048,6 +1048,8 @@ class Files extends Mini:
 	var lines: Array = [] # a number for each case, its place in ids(), and words for what's over them
 	var again := "" # a mission he wants to do over
 	var stickers: Texture2D = Art.pic("stickers")
+	var onto := "" # the one he wants to see on the map
+	var by := {} # a word on where each of them goes
 
 	func begin() -> void:
 		sheet = Control.new()
@@ -1057,6 +1059,8 @@ class Files extends Mini:
 		sheet.draw.connect(func() -> void: trails_off(sheet, tall, scroll))
 		add_child(sheet)
 		var rows := ids()
+		for k: String in rows:
+			if not _shut(k) and k in rows and Game.me.story.case_wait(k) == "" and not Otherwise.lost(Game.me): by[k] = Atlas.word(k)
 		at_ = maxi(0, rows.find(Track.now()))
 
 	func auto() -> void:
@@ -1149,6 +1153,10 @@ class Files extends Mini:
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			choose()
+		elif e.is_action_pressed("g_map") and mappable():
+			onto = ids()[at_]
+			get_viewport().set_input_as_handled()
+			end()
 		elif e.is_action_pressed("g_next") or e.is_action_pressed("g_prev") or e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
 			flip = true
 			leaf = 1 if e.is_action_pressed("g_next") or e.is_action_pressed("g_right") else -1
@@ -1188,6 +1196,12 @@ class Files extends Mini:
 			id = Track.STORY
 		Track.pick(id)
 
+	## Whether the map has somewhere to point to, for the one he's reading.
+	func mappable() -> bool:
+		if ids().is_empty() or _shut(ids()[at_]) or not Atlas.mapped(Game.me.place.key) or Otherwise.lost(Game.me): return false
+		var p := Track.where(ids()[at_])
+		return Game.me.story.target(_thing(ids()[at_])) != null if p == Game.me.place.key else Atlas.named(p) != ""
+
 	func _shut(id: String) -> bool: return id != Track.STORY and Cases.next(id).is_empty()
 
 	func _draw() -> void:
@@ -1216,12 +1230,16 @@ class Files extends Mini:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			var name_ := Track.title(id)
 			var px := 23
-			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 268.0): px -= 1
+			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 238.0): px -= 1
 			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
-			if got.y > 0 and not shut:
-				var words := "%d of %d" % [got.x, got.y]
-				text(r.position + Vector2(r.size.x - 34 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 23), words, 19, Color("6a3a20"), Kit.bold)
+			var where: String = by.get(id, "")
+			var begun := got.y > 0 and got.x > 0 and not shut
+			if where != "":
+				var small := 16
+				while small > 11 and Kit.bold.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > 92.0: small -= 1
+				_right(r.position + Vector2(r.size.x - 30, 14 if begun else 22), where, small, Color("2f5a38"))
+			if begun: _right(r.position + Vector2(r.size.x - 30, 29 if where != "" else 23), "%d of %d" % [got.x, got.y], 15 if where != "" else 19, Color("6a3a20"))
 			if not shut and Track.where(id) == Game.me.place.key: # the next bit's in this very place
 				draw_colored_polygon(PackedVector2Array([r.position + Vector2(2, 9), r.position + Vector2(9, 16), r.position + Vector2(2, 23)]), Color("2a7a4a"))
 			if Track.now() == id:
@@ -1229,7 +1247,7 @@ class Files extends Mini:
 		if l.any(func(k: String) -> bool: return not _shut(k) and Track.where(k) == Game.me.place.key):
 			var o := area.position + Vector2(32, 516)
 			draw_colored_polygon(PackedVector2Array([o + Vector2(0, -14), o + Vector2(7, -7), o]), UI.GREEN)
-			text(o + Vector2(14, 0), "next bit's right here", 17 if Settings.large else 20, UI.DIM)
+			text(o + Vector2(14, 0), "next bit's %s" % ("in town" if Game.me.place.key == "pudding" else "right here"), 17 if Settings.large else 20, UI.DIM)
 		if top > 0:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 54), area.position + Vector2(390, 54), area.position + Vector2(380, 42)]), UI.AMBER)
 		if not spot(lines.size() - 1).has_area():
@@ -1249,8 +1267,14 @@ class Files extends Mini:
 			var on := Track.now() == id
 			draw_rect(Rect2(page.position + Vector2(12, 374), Vector2(426, 32)), Color("a83028") if on else Color("3a6a3a"))
 			text(page.position + Vector2(24, 397), does(id), 20, Color("f4efdc"), Kit.bold)
+			if mappable():
+				var see := "%s Map" % Controls.key("map")
+				text(page.position + Vector2(428 - Kit.bold.get_string_size(see, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x, 397), see, 20, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, page.position.y + 6 + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
+
+	func _right(at: Vector2, s: String, px: int, c: Color) -> void:
+		draw_string(Kit.bold, at - Vector2(Kit.bold.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 	## What the button does to this one, or what it's done already.
 	func does(id: String) -> String:
@@ -1261,10 +1285,15 @@ class Files extends Mini:
 		if not Track.on_case(): return "Tracking this one, as soon as I can"
 		return "Tracking this one.  %s: %s" % [use, "stop" if Track.story_goal() == "" else "main story instead"]
 
+	## What there is to go to for it, in the place he's in.
+	func _thing(id: String) -> String:
+		var st := Game.me.story
+		return st.goal_id() if id == Track.STORY else str(Cases.next(id).get("at", "")).get_slice(":", str(Cases.next(id).get("at", "")).count(":")) if st.case_wait(id) == "" else ""
+
 	## Where that is, if it's somewhere he knows.
 	func _where_is(y: float, id: String) -> float:
 		var p := Track.where(id)
-		var words := "Right here." if p == Game.me.place.key else Atlas.named(p) + "." if Atlas.named(p) != "" else ""
+		var words := Atlas.whereabouts(_thing(id), p) if p == Game.me.place.key and _thing(id) != "" else "Right here." if p == Game.me.place.key else Atlas.whereabouts("", p, id) if Atlas.named(p) != "" else ""
 		return y if words == "" else _para(y, Kit.bold, words, 19, Color("3a6a3a"))
 
 	## The page itself. It's as long as it needs to be, so it slides.
@@ -1285,9 +1314,10 @@ class Files extends Mini:
 		if id == Track.STORY:
 			_story(y, ink)
 			return
-		y = _para(y, Kit.hand, c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing."), 22, Color("23407a")) + 12
+		var lead: String = c.get("lead", "The pie. The balloons. The hats. The TENDERS. It's all ONE thing. It's always been one thing.")
 		var n := Cases.next(id)
 		if n.is_empty():
+			y = _para(y, Kit.hand, lead, 22, Color("23407a")) + 12
 			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
 			if Ways.note(id) != "": y = _para(y, Kit.hand, Ways.note(id), 21, Color("3a6a3a")) + 12
 			if c.has("end"):
@@ -1299,6 +1329,9 @@ class Files extends Mini:
 			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
 			sheet.draw_set_transform(Vector2.ZERO)
 		else:
+			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
+			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)
+			y = _where_is(y, id) + 12
 			var got := Cases.clues(id)
 			if got.y > 0:
 				var words := Cases.tally(id).to_upper() + (": TIME TO NAME NAMES" if got.x == got.y else "")
@@ -1307,13 +1340,12 @@ class Files extends Mini:
 				for i in got.y:
 					sheet.draw_circle(Vector2(28 + i * 24 if under else 418 - (got.y - 1 - i) * 24, down), 8, red if i < got.x else Color(red, 0.2))
 				y = _para(y, Kit.bold, words, 19, red) + (36 if under else 10)
-			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
-			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)
-			y = _where_is(y, id) + 12
 			var have := [] if Clues.from_memory(id) else Clues.got(id)
 			if not have.is_empty():
 				y = _para(y, Kit.bold, "WHAT I'VE GOT", 19, red)
 				for q: String in have: y = _para(y, Kit.hand, q, 22, Color("23407a")) + 5
+				y += 7
+			y = _para(y, Kit.hand, lead, 22, Color("23407a"))
 		tall = y + scroll
 
 	## What they make of him, along the bottom.
