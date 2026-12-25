@@ -1686,9 +1686,11 @@ class Stairs extends Mini:
 class Rack extends Mini:
 	## The night shift comes in for lunch, and there's a man standing in the corner with his arms out. So they use him.
 	const BRINGS := [["coat", -1], ["scarf", 1], ["umbrella", 1], ["coat", -1], ["lunchbox", -1], ["coat", 1], ["hat", -1]]
+	## Halfway through, one of them stays behind. He's had a long night, and a rack's a good listener.
 	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he doing?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
-		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. No dairy after nine, she says.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
-		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"Did the rack just BREATHE?\" \"They all do now. You get used to it.\""]
+		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"She called again. No dairy after nine, she says.\"", "\"You all go on. I'll catch up.  ...You don't mind if I LEAN, do you, rack?\"",
+		"\"I'm on the human tonight. He walks right into me. I've started looking FORWARD to it.\"", "\"Between you and me, I leave the pad switched on. She likes him home by breakfast.\""]
+	const STAYS := 4 # which one it is
 	var th := 0.12
 	var v := 0.0
 	var b := 0.0 # how much more's on one side than the other
@@ -1711,9 +1713,13 @@ class Rack extends Mini:
 			down -= dt
 			th = move_toward(th, 0.0, dt * 0.9)
 			v = 0.0
+			if down <= 0.0 and n >= STAYS: # he goes on where he was
+				said = SAYS[n]
+				c_ = Color("c8b8f0")
+				if drops < 5: clock = minf(clock, 2.0)
 			return
 		clock += dt
-		if clock > 3.6 or n < 0:
+		if clock > (3.6 if n < STAYS else 4.8) or n < 0:
 			clock = 0.0
 			n += 1
 			if n >= BRINGS.size():
@@ -1729,6 +1735,7 @@ class Rack extends Mini:
 			Sound.play("item", -10.0)
 		var push := Controls.stick().x
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): push = clampf((get_local_mouse_position().x - area.position.x - 440.0) / 120.0, -1.0, 1.0)
+		if n >= STAYS and on.size() > STAYS: v += sin(t * 1.5) * Settings.by(0.22, 0.42) * dt # he shifts about while he talks
 		v += (b + sin(th) * Settings.by(1.3, 2.0) + push * 1.9) * dt
 		v *= 1.0 - dt * Settings.by(1.6, 0.9)
 		th += v * dt
@@ -1792,12 +1799,14 @@ class Rack extends Mini:
 			spots[side] += 1
 			draw_set_transform(Vector2.ZERO)
 			_thing(foot + at.rotated(th), on[i][0], i)
+		if n > STAYS or n == STAYS and clock > 1.2: # he's the one who hasn't gone
+			_crew(a + Vector2(262 + sin(t * 1.5) * 9.0, 340), STAYS, "hat" if n == BRINGS.size() - 1 and on.size() <= n else "")
 		if n >= 0 and n < BRINGS.size() and down <= 0.0 and not ended: # whoever's got the next thing
 			var side: int = BRINGS[n][1]
 			var from := 420.0 + side * 500.0
 			var to := 420.0 + side * 185.0
 			var x := lerpf(from, to, clampf(clock / 1.2, 0, 1)) if clock < 1.5 else lerpf(to, from, clampf((clock - 1.5) / 1.6, 0, 1))
-			if x > -20 and x < 860: _crew(a + Vector2(x, 340 - absf(sin(clock * 8.0)) * 5.0), n, BRINGS[n][0] if on.size() <= n else "")
+			if n != BRINGS.size() - 1 and not (n == STAYS and clock > 1.2) and x > -20 and x < 860: _crew(a + Vector2(x, 340 - absf(sin(clock * 8.0)) * 5.0), n, BRINGS[n][0] if on.size() <= n else "")
 		edges(r)
 		draw_rect(r, UI.LINE, false, 2)
 		draw_arc(area.position + Vector2(440, 330), 210, -PI / 2 - 0.62, -PI / 2 + 0.62, 24, Color(1, 1, 1, 0.12), 6)
