@@ -92,8 +92,8 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 	if over.call("jar") and p.spots.has("et_ba"):
 		var b: Vector3 = p.spots["et_ba"]
 		add.call("nb_jars", "nb_jars", b.x + 2.1, b.z - 0.7, {}, "A crate of jars", ["\"TAKE ONE HOME. HE EATS FRIDAYS.\" I've got one, thanks. I've had one since I was FIFTEEN.", "They all went up a bit when I leaned in. They KNOW me.", "One of them's got a junior deputy badge on it. He's only VISITING."])
-	if over.call("third"): add.call("nb_ends", "sign", 63.4, 66.2, {"t": "HOW IT ENDED\n(FOR HUGH)", "w": 1.6, "h": 0.8, "y": 0.6, "px": 0.2, "c": "4a5a6a"}, "A board, for Hugh", ["\"HUGH: THE STAMP WINS. MS. Q.\" \"HUGH: AND THEN WE ALL SAID AMEN. P.F.\"", "\"HUGH: IT WAS SWAMP GAS, BRO.\" Somebody's crossed that out. It was ME.", "\"DEAR ALL. PLEASE DON'T TELL ME ABOUT THURSDAY. I'M GOING TO STAY FOR IT. HUGH.\""])
-	if over.call("tone"): add.call("nb_tone", "sign", 58.8, 36.2, {"t": "NEED THE TIME?\nCALL HER.\nSHE'S UP.", "w": 1.5, "h": 0.9, "y": 0.5, "px": 0.19, "c": "3a5a7a"}, "A sign about the time", ["\"NEED THE TIME? CALL HER. SHE'S UP.\" It's in the Sheriff's handwriting. He's underlined \"HER\".", "I called. She said, \"At the tone, you'll be standing in front of my SIGN.\""])
+	if over.call("third"): add.call("nb_ends", "sign", 63.9, 65.2, {"t": "HOW IT ENDED\n(FOR HUGH)", "w": 1.6, "h": 0.8, "y": 0.6, "px": 0.2, "c": "4a5a6a"}, "A board, for Hugh", ["\"HUGH: THE STAMP WINS. MS. Q.\" \"HUGH: AND THEN WE ALL SAID AMEN. P.F.\"", "\"HUGH: IT WAS SWAMP GAS, BRO.\" Somebody's crossed that out. It was ME.", "\"DEAR ALL. PLEASE DON'T TELL ME ABOUT THURSDAY. I'M GOING TO STAY FOR IT. HUGH.\""])
+	if over.call("tone"): add.call("nb_tone", "sign", 52.8, 36.2, {"t": "NEED THE TIME?\nCALL HER.\nSHE'S UP.", "w": 1.5, "h": 0.9, "y": 0.5, "px": 0.19, "c": "3a5a7a"}, "A sign about the time", ["\"NEED THE TIME? CALL HER. SHE'S UP.\" It's in the Sheriff's handwriting. He's underlined \"HER\".", "I called. She said, \"At the tone, you'll be standing in front of my SIGN.\""])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
