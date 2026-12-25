@@ -25,6 +25,7 @@ const FACES := {"Norb": "norb", "Mom": "mom", "Sheriff Buckley": "sheriff-buckle
 	"Odessa": "odessa", "Pastor Faye": "pastor-faye", "Geneva": "geneva", "Henrietta": "henrietta", "Rhoda": "rhoda", "Truman": "truman", "Floyd": "floyd", "Harriet": "harriet",
 	"Cecil": "cecil", "Rosemary": "rosemary", "Sheldon": "sheldon", "Lady With A Cart": "lady-with-a-cart", "Man With A Tape Measure": "man-with-a-tape-measure", "Woman With A White Flag": "woman-with-a-white-flag", "Man With A Flashlight": "man-with-a-flashlight", "Bernard": "bernard",
 	"Mrs. Pruitt": "mrs-pruitt", "Craig From School": "craig-from-school", "Jogging Janice": "jogging-janice", "The Paper Kid": "the-paper-kid", "Man With A Leash": "man-with-a-leash", "Dudley": "dudley", "Prue": "prue", "Howie": "howie",
+	"John Sample": "leonard-pym", # he looks like somebody. He gets that a lot
 	"Winslow": "winslow", "Eunice": "eunice", "Park Keeper": "park-keeper", "Groundskeeper": "groundskeeper", "Old Man At The Board": "old-man-at-the-board", "Saucer Counter": "saucer-counter", "Woman On Skates": "woman-on-skates"}
 
 ## What there is to look at on the way to each place. It takes turns.

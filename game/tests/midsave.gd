@@ -113,6 +113,23 @@ func _ready() -> void:
 		await through("inches, the " + q[2], func() -> void: await s.use(q[1]), func() -> bool: return g.busy > 0 and in_it.call())
 		check(in_it.call(), "and the save's got it")
 	check(G.saved().extra.get("purse", {}).get("cash", 0) >= 25, "and what he got for it")
+	# and the other long one
+	for i in SdSample.ENOUGH: G.cases[Cases.LIST[i].id] = -1
+	Sides.put("sd_sample", Sides.WAITING)
+	Sides.sub("sd_sample").clear()
+	g.set_hour(15.0, true)
+	var shops := {"@Rory": g.place.spots.sh_vi_in, "@Cal": g.place.spots.et_mt_in}
+	for q: Array in [["at", "sd_sa_notice", "notice", Vector3(154.2, 0, 90.4)], ["hall", "@Roberta", "clerk", Vector3(152, 0, 81.9)], ["lib", "@Ms. Quill", "library", Vector3(70.4, 0, 34)], ["vid", "@Rory", "video store", shops["@Rory"]], ["mot", "@Cal", "motel", shops["@Cal"]],
+			["told", "@Census Man", "count", Vector3(95, 0, 122)], ["read", "@Census Man, at Golden Hours", "reading", g.place.spots.cv_old_in], ["done", "@Census Man, seeing somebody off", "bus", g.place.spots.cv_bus + Vector3(3, 0, 2.2)]]:
+		Sides.nip(g, q[3])
+		if G.hour > 18.0: g.set_hour(15.0, true)
+		if q[0] != "at": SdSample._out(g.place)
+		else: SdSample.people(g.place)
+		var in_it := func() -> bool:
+			var at := int(kept("extra/sides/at/sd_sample"))
+			return at > Sides.WAITING if q[0] == "at" else at == Sides.DONE if q[0] == "done" else kept("extra/sides/sd_sample/" + q[0]) != null or kept("extra/sides/sd_sample/seen/" + q[0]) != null
+		await through("the example, the " + q[2], func() -> void: await s.use(q[1]), func() -> bool: return g.busy > 0 and in_it.call())
+		check(in_it.call(), "and the save's got it")
 	# the log at Number 7
 	G.save(true)
 	await through("the log", func() -> void: await Homes._finale(s), func() -> bool: return kept("extra/homes/done_sev") != null and "watchfedora" not in G.saved().owned)

@@ -18,3 +18,4 @@ MurderGames.Casebook: NO WAY BACK
 LockGames.Safe: ON TOP
 SdBoat.Glass: TINY (14) "300 MAPLE ST."
 SvPaper.Heads: CUT OFF
+SdSample.Hands: ON TOP

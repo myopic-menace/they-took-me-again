@@ -30,6 +30,7 @@ const THINGS := {
 	"sd_stood": ["A Tiny Yellow Umbrella", "I've got four hundred pictures of Norbert. He's blinking in every one.", "I wasn't BLINKING. I was being careful."],
 	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been ANYTHING."],
 	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it IS."],
+	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever WROTE. He knew it was cold."],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her LIFE. ...She underlined it."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's DUSTING.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never SAID."]
@@ -232,6 +233,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_whoever": m.box(Vector3(0, 0.13, -0.03), Vector3(0.17, 0.22, 0.012), Color("8a6a42")).box(Vector3(0, 0.13, -0.022), Vector3(0.14, 0.19, 0.006), paper).bar(Vector3(0, 0.06, -0.016), Vector3(0, 0.15, -0.016), 0.006, Color("5a8a4a")).ball(Vector3(0, 0.17, -0.014), Vector3(0.035, 0.035, 0.008), Color("e88ab0"))
 		"sd_dog": m.box(Vector3(0, 0.1, -0.02), Vector3(0.18, 0.12, 0.012), Color("ffffff")).box(Vector3(0, 0.14, -0.012), Vector3(0.18, 0.04, 0.006), Color("3a6ab8")).bar(Vector3(0, 0.16, -0.02), Vector3(0, 0.24, -0.04), 0.006, Color("3a6ab8"))
 		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
+		"sd_sample": m.box(Vector3(0, 0.1, 0), Vector3(0.17, 0.2, 0.01), paper).box(Vector3(0, 0.03, 0.02), Vector3(0.19, 0.1, 0.01), Color("a8c0d8"))
 		"sd_inch": m.box(Vector3(0, 0.2, 0), Vector3(0.045, 0.4, 0.015), Color("e0b868")).box(Vector3(0.008, 0.1, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.2, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.3, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 

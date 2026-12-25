@@ -49,6 +49,9 @@ const HEARD := {
 	"sd_inch": {
 		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the BALLPOINT?"], ["Dot", "That's what Dale asked."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Letter from the state. I'm officially five foot eight."], ["Norb", "Congratulations, Dale."], ["Sheriff Buckley", "I've got to wear the sticks home."]]},
+	"sd_sample": {
+		"Regular Steve": [["Regular Steve", "I HAVE JOINED THE LIBRARY."], ["Norb", "As YOU?"], ["Regular Steve", "THEY HAVE GIVEN ME MY OWN ROOM."]],
+		"Mom": [["Mom", "Did your friend find the bus all right, hon?"], ["Norb", "What friend?"], ["Mom", "Never mind, sweetie. Is that the blue one? Good."]]},
 	"sd_him": {
 		"Wanda": [["Wanda", "You STAYED, sugar. I won the pool."], ["Norb", "There was a pool?"], ["Wanda", "Dale had one minute. I had four. Your mother had \"all night\", hon. She always does."]]},
 	"sd_ticket": {
