@@ -178,7 +178,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"@Agent Taupe": func() -> void:
 			g.lock()
-			await say("Agent Taupe", "Mr. Plunkett. Shall we go round?")
+			await say("Agent Taupe", "Mr. Plunkett. Shall we go around?")
 			await g.ui.fade(1.0, 0.4)
 			g.norb.visible = false
 			if g.place.folk.has("Agent Taupe"): g.place.folk["Agent Taupe"].visible = false

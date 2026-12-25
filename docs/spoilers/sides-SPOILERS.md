@@ -29,3 +29,44 @@ pick from). In the morning he tells her "the Department" did it. She keeps a log
 him, two knocks in three. The dots stay on his map, and the hydrants stay painted.
 
 The places only make a face on his map, which is seen from the corner. The robot checks that they still do.
+
+## 3. The Handle Points The Way (sd_ladles.gd)
+Nine chalk ladles on the sidewalks, from Gravy Boulevard to Last Street. The handle points at the next one, a street or more off, and
+there's something in every bowl. One has a pickle in it and is crossed out. At the end is the lodge, and the slot in its inside door
+(landmarks.gd) asks two things: what goes in first (the onion), and what never does (the pickle). It's all on the mission's page, and
+he can try again as often as he likes.
+
+The Loyal Order of the Ladle gives supper to anybody who's short that week. Under a banner nobody came. As a secret society, thirty
+came the first week. He sees somebody he knows in there, and says he didn't see anybody, which is the oath. The door stays shut to him,
+Percy Ludlow comes out. Afterwards every other knock on the slot is Percy's, and the rest are what they always were.
+
+## 4. A Stand For A Stand (sd_stand.gd)
+Some Kid's lemonade stand on Maple Street has been shut for want of a permit, and he's under the table. City Hall (Roberta) wants the
+hospital's stamp, the hospital (Nurse Ginny) wants a stop number from the bus station, and the bus station (Virgil) wants City Hall's
+permit. He sees it goes in a circle once he's asked all three, in any order. Then each can be talked around, by one word on its form:
+people don't STAND at it if there's a chair, it isn't SOLD if it's free with a jar next to it, and nobody WAITS if there's only one chair.
+A wrong answer costs nothing. The stand opens, and stays: he can have a cup there, and the three from the offices have been by.
+
+## The Key To The City (sd_key.gd)
+A big key in the City Hall fountain, with a tag. It doesn't fit any shut door in town (he may try five, three on Gentle): it has no teeth,
+and a square hole in the end. It fits a peg behind a little brass door in the wall of City Hall. Ansel, at the clock shop, knows it at
+once: his father wound the clock with it every Sunday for forty-four years. The last time, he came home laughing and said he'd tell Ansel
+why at breakfast, and there wasn't one. He'd thrown the key in with a wish by mistake. The wish was that Ansel would be on time.
+
+Ansel's early, for once. Norb winds: twelve turns, not thirteen, counted in his head while Ansel says numbers (marks show after two misses,
+or on Gentle). Then nobody knows what time to set it to, because every clock in town is set by another one. Norb does: the man on the
+short wave. He'd thought it was a code. From then on the clock on City Hall is right, and strikes the hour if he's near.
+
+## Sixty-Four Years (sd_lodge.gd)
+Everett's ask, Dec 25 2026: the lodge as a source of conspiracy theories. It comes once the ladles are done. The supper's from 1968 and
+the lodge is from 1904, so what were they doing for sixty-four years? Percy never asked. Three theories, in any order:
+1. They don't get old: four portraits of the same man. Only the ladle changes. The Grand Ladle was never a man, it's the ladle.
+2. They built the town: five brass studs, one to a street, in a line from the lodge to Maple Street. On the map it's a ladle with Norb's
+   house in the bowl. Read in order, they're how to get home after the punch.
+3. They're everywhere: things left in four of the nine hats. He asks people "What goes in first?" Pastor Faye, Virgil, Gunnar and Alma say
+   "an onion". They all inherited the hat, and nobody told them what it's for.
+
+Then the minutes. They'd agreed it was a secret, and Walter asked what the secret was, and they put it off for sixty-four years. In 1968
+somebody said there were folks without supper, and Walter said, "Is that it, then?" Norb gets the tenth hat, on a nail. The last line is
+about the door past the kitchen: "It likes it shut." **Nobody ever finds out what's behind it, and nothing should say.** After that Percy
+hears a new theory each time (eight of them).

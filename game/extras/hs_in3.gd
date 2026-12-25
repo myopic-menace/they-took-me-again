@@ -30,7 +30,7 @@ const POLLS := [ # [the question, what can be ticked, what she says to each]
 	["\"Should the stop sign say please?\"", ["Yes", "No"], ["Yes. One hundred percent. I'll tell the sign.", "No. One hundred percent. That's a strong feeling about a sign."]],
 	["\"Which is the better chair?\"", ["The one by the window", "The one by the door"], ["The window. I'll let the other one down gently.", "The door. That's an upset. The window's been ahead since spring."]],
 	["\"Is four o'clock the afternoon, or the evening?\"", ["The afternoon", "The evening", "It depends on the month"], ["The afternoon. Good. I've got plans that depend on it.", "The evening. Then I've missed supper by an hour.", "You wrote that in. There wasn't a box for that. There is now."]],
-	["\"Has this town got enough benches?\"", ["Yes", "No", "Who's asking?"], ["Yes. I'll tell the man with the bench.", "No. I'll tell the man with the bench. He'll be so pleased.", "I am. It's written on my shirt."]],
+	["\"Does this town have enough benches?\"", ["Yes", "No", "Who's asking?"], ["Yes. I'll tell the man with the bench.", "No. I'll tell the man with the bench. He'll be so pleased.", "I am. It's written on my shirt."]],
 	["\"Do you trust this poll?\"", ["Yes", "No"], ["Yes. That's the first time that one's come out in front.", "No. And you came all the way here to say so. That's what it's for."]]]
 
 const RHODA := [
@@ -41,7 +41,7 @@ const RHODA := [
 const QUESTIONS := [ # [the card, three answers with the right one first, what he says about it]
 	["How many states touch Ohio?", ["Five", "Four", "Six"], "Five. I check the BORDERS every night."],
 	["Which has the shortest day?", ["Jupiter", "Mars", "The moon"], "Jupiter. Ten hours. You'd never get anything DONE."],
-	["How many hearts has an octopus got?", ["Three", "One", "Eight"], "Three. One each for love, and one for EMERGENCIES."],
+	["How many hearts does an octopus have?", ["Three", "One", "Eight"], "Three. One each for love, and one for EMERGENCIES."],
 	["Which is further west?", ["Reno", "Los Angeles", "They're level"], "Reno. The coast LEANS. Nobody mentions it."],
 	["How many bones in a giraffe's neck?", ["Seven", "Twenty", "One long one"], "Seven. I've got seven. His are just more COMMITTED."],
 	["Which of these is a berry?", ["A banana", "A strawberry", "A raspberry"], "A banana. A strawberry's been LYING to us since breakfast."],
@@ -392,7 +392,7 @@ static func _color(s: Story) -> void:
 		_wall(HsHomes.at_home(g.place, "paint"))
 		await Workshop.say(s, [["Harriet", l[i][2]], ["Harriet", ["No. We'll try another one when that's dry.", "It isn't that. Leave it with me a few minutes.", "I don't think it's the color."][n]]])
 		return
-	await Workshop.say(s, [["Norb", "There's a bit you keep going AROUND."], ["Harriet", "Where?"], ["Norb", "There. By the door frame. Nineteen colors, and there's a stripe with NONE of them on it."], ["Harriet", "..."], ["Harriet", "That was behind the dresser."],
+	await Workshop.say(s, [["Norb", "There's a part you keep going AROUND."], ["Harriet", "Where?"], ["Norb", "There. By the door frame. Nineteen colors, and there's a stripe with NONE of them on it."], ["Harriet", "..."], ["Harriet", "That was behind the dresser."],
 		["Norb", "It's pencil. \"THREE.\" \"FOUR.\" \"FOUR, IN SHOES.\" It goes up to..."], ["Harriet", "Six foot one. He's in Denver."], ["Norb", "..."], ["Norb", "You don't have to pick a color that goes over it. You can STOP. You just paint up to the edge."],
 		["Harriet", "And leave it showing?"], ["Norb", "It's a MEASUREMENT. You don't paint over your data."], ["Harriet", "..."], ["Harriet", "Hand me the little brush."]])
 	HsHomes.put("coats", 4)

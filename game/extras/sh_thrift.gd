@@ -7,7 +7,7 @@ extends RefCounted
 const INFO := {"name": "Second Helpings", "sign": "SECOND HELPINGS", "wide": 6.8, "who": "Bernadine", "hours": [9, 18, "\"NO, YOU CAN'T HAVE IT BACK.\""], "stands": [7.7, 2.0, 0],
 	"wall": "8a6a8a", "trim": "4a3a5a", "floor": "a08868", "paint": "d8c8a8", "paint_p": 8, "glow": "f8e0c0", "light": "ffe8c8", "roof": "4a4250",
 	"shut": "Shut. Everything in there's been in somebody else's house. It knows how to wait.", "poor": "You're $%d short, sugar. I'd haggle, but I'd win.",
-	"quiet": "That's the bags done. Somebody'll clean out a garage by tonight. Somebody always does.", "wants": "It's got a lever. It's got a FOOTREST. It's got one owner, and he only got up twice.",
+	"quiet": "That's the bags done. Somebody'll clean out a garage by tonight. Somebody always does.", "wants": "It's had one owner. He bought it in the spring, and he got up in the FALL. That's a review.",
 	"verbs": {"sh_bags": "Sort the bags", "sh_coat": "Look in the coat pocket", "sh_recline": "Look at the recliner", "sh_mugs": "Read the mugs", "lr_recline": "Lean back"}}
 const NAMES := {"Bernadine": "d8a8e0"}
 const LOOKS := {"Bernadine": {"skin": "8a5a44", "hair": "4a3a3c", "hair_style": "bun", "top": "b8689a", "pat": 16, "legs": "4a3a5a", "glasses": "e8c040", "belly": 0.3, "tall": 0.96}}
@@ -15,10 +15,10 @@ const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_d
 const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a LIBRARY.", "Read all ten notes in the brown coat at Second Helpings."]}
 const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one BEAR.", "Every lost sock's got a brother somewhere, telling people he's an only CHILD.",
 	["@Bernadine", "She can tell you who gave anything in here, and why. She doesn't. She just raises one EYEBROW."], ["@Bernadine", "She's never thrown out a photograph. There's a whole wall of other people's uncles. She says good morning to them."]]
-const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this STOLEN?"], ["Bernadine", "It's donated."], ["Norb", "That's what somebody would say if they'd been told to."],
+const HELLO := [["Bernadine", "Come in, sugar. Are you dropping off, or picking up?"], ["Norb", "I'm investigating."], ["Bernadine", "Picking up, then."], ["Norb", "Is any of this STOLEN?"], ["Bernadine", "It's donated."], ["Norb", "And nobody's ASKED for any of it back?"],
 	["Bernadine", "Sugar, your mother brings me a bag every spring."], ["Norb", "...What's in it?"], ["Bernadine", "Things you haven't noticed."]]
 const TALK := [
-	[["Bernadine", "A man bought a lamp on Monday. He donated it on Tuesday. He bought it again this morning."], ["Norb", "What does he WANT?"], ["Bernadine", "I think he likes the drive."]],
+	[["Bernadine", "A man bought a lamp on Monday. He donated it on Wednesday. He bought it again this morning."], ["Norb", "What does he WANT?"], ["Bernadine", "I think he likes the drive."]],
 	[["Norb", "What's the oldest thing in here?"], ["Bernadine", "That's a rude question, and the answer's the toaster."]],
 	[["Bernadine", "People say \"it's just stuff\". I've seen a grown man hug a waffle iron."], ["Norb", "Was it a GOOD one?"], ["Bernadine", "It was his mother's. I gave it to him for a dollar. He'd come in to give me things."]],
 	[["Norb", "I've got a lot of boxes at home. If I wanted to give one away."], ["Bernadine", "Do you?"], ["Norb", "No."], ["Bernadine", "You let me know, sugar. There's no hurry. Some folks take thirty years."]],
@@ -28,15 +28,15 @@ const NOTES := [
 	["M", "Whoever tries this on next: it looks good on you. I'm just guessing. M."],
 	["J", "It was too short in the arms. But thank you. Nobody'd said that in a while. J."],
 	["M", "Then I hope you've got short sleeves and a nice day. M."],
-	["J", "I have now. I came in for a casserole dish. I came back for the coat. J."],
+	["J", "I have now. I came in for a cake tin. I came back for the coat. J."],
 	["M", "What are you cooking? M."],
 	["J", "Nothing. It was for my hats. J."],
 	["M", "I laughed in the store and had to pretend it was the toaster. M."],
 	["J", "I was by the toaster. J."],
 	["M", "Green scarf? M."],
 	["J", "Green scarf. Thursday, two o'clock, by the coat. I'll be the one who isn't trying it on. J."]]
-const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I'm going to put it back just how it was. I'm a professional.", "It's a casserole dish NOW. That's how it starts.",
-	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a casserole dish. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
+const SAID := ["There's a note. In a pocket. It's not to me. It's to WHOEVER. That's also me.", "Somebody ANSWERED. In the same pocket. It's a mail system. It's got no stamps. It's PERFECT.", "I folded it back up. Same creases. You'd never KNOW.", "It's a cake tin NOW. That's how it starts.",
+	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cake tin. That's... that would WORK.", "They were in the same ROOM. They were both in the ROOM.", "He was by the toaster. HE WAS BY THE TOASTER.", "She KNOWS. She's put it together from a SCARF. She's better than me.",
 	"Thursday. I'm not going to come and look. That's THEIRS. ...I've written down that it's Thursday."]
 
 
@@ -46,9 +46,10 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("sh_uncles", x + 7.4, z + 0.12, 0, {}, Shops.u("sh_uncles", "Other people's uncles", "Forty photographs of men holding fish. It's the same fish. It has to be the same FISH.", 3.4).merged({"free": true}))
 	p.put("sh_mugs", x + 0.4, z + 3.6, 90, {}, Shops.u("sh_mugs", "The mugs"))
 	p.put("sh_recline", x + 3.9, z + 4.1, 0, {}, Shops.u("sh_recline", "The Recliner"))
-	p.put("lamp", x + 5.1, z + 4.0, 0, {}, {"free": true})
+	p.put("lamp", x + 5.1, z + 4.0)
 	p.put("sh_bags", x + 1.6, z + 6.8, 180, {}, Shops.u("sh_bags", "Bags to sort"))
-	p.put("boxes", x + 9.2, z + 6.8, 0, {}, {"free": true})
+	var full := p.put("boxes", x + 9.2, z + 6.8, 0, {}, {"free": true}) # nothing in them to find, but he can't walk through them
+	p.block(full.position, full.get_meta("size"), 0, full)
 
 
 static func job() -> ShJob: return Sort.new()
@@ -59,7 +60,7 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it ON.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have thought it was the hat."])
 		"sh_recline": await Shops.buy(s, "recline")
-		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's eleven of them. There can't be eleven. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
+		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be SIX. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, TODD?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
 		"sh_coat": await _coat(s)
 		"lr_recline": g.bark(Fresh.of(["I leaned back. I can see the ceiling. It's been up there this whole TIME.", "It's got a lever. I'm not lazy. I'm being OPERATED.", "Whoever had this before me had very good opinions. I can feel them."]))
 		_: return false
@@ -108,9 +109,9 @@ class Sort extends ShJob:
 	## Something comes out of the bag. Left's clothes, up's books, right's the kitchen, and down's what nobody meant to give away.
 	const PILES := [["Clothes", "g_left"], ["Books", "g_up"], ["Kitchen", "g_right"], ["Give it back", "g_down"]]
 	const THINGS := [["A sweater with a duck on it", 0], ["One glove", 0], ["Very loud pants", 0], ["A bow tie", 0], ["A robe, nearly new", 0], ["A raincoat for a dog", 0], ["Bowling shoes", 0], ["A scarf, still being knitted", 0],
-		["\"Soup For One\"", 1], ["\"Know Your Moss\"", 1], ["A phone book from 1986", 1], ["\"So You've Bought A Boat\"", 1], ["A diary with nothing in it", 1], ["Half of an encyclopedia. A to M", 1], ["\"Teach Yourself Silence\"", 1], ["An atlas with Ohio torn out", 1],
-		["A colander", 2], ["Eleven spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cake tin", 2], ["A very serious ladle", 2],
-		["Somebody's car keys", 3], ["A wedding ring, in a sock", 3], ["A wallet, with a man in it", 3], ["A cat. She's fine", 3], ["Somebody's homework", 3], ["A hearing aid", 3], ["The TV remote", 3], ["A casserole. There's still dinner in it", 3]]
+		["\"Pasta For One\"", 1], ["\"Know Your Moss\"", 1], ["A phone book from 1986", 1], ["\"So You've Bought A Boat\"", 1], ["A diary with nothing in it", 1], ["Half of an encyclopedia. A to M", 1], ["\"Teach Yourself Silence\"", 1], ["An atlas with Ohio torn out", 1],
+		["A colander", 2], ["Fourteen spoons, tied up with string", 2], ["A gravy boat", 2], ["A waffle iron", 2], ["An egg timer that's given up", 2], ["A mug that says \"TODD\"", 2], ["A cake tin", 2], ["A very serious ladle", 2],
+		["Somebody's car keys", 3], ["A wedding ring, in a sock", 3], ["A wallet, with a man in it", 3], ["A cat. She's fine", 3], ["Somebody's homework", 3], ["A hearing aid", 3], ["The TV remote", 3], ["A lunch box. There's still lunch in it", 3]]
 	var bag: Array = []
 	var left_ := 3.0
 	var told := 0.0

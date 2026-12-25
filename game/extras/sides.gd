@@ -9,6 +9,7 @@ extends RefCounted
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
 ##   door(s, lot) -> bool      optional: he knocked at a house that doesn't open, while this one's on, or once it's over. True if it answered. It can await
+##   first(s, id) -> bool      optional: he used something, or talked to somebody ("@Name"), of anybody's. True if this one's dealt with it
 ##   sketch(atlas)             optional: what he's drawn on his map of town (Atlas.spot says where)
 ##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
@@ -102,11 +103,20 @@ static func people(p: Place) -> void:
 			return
 
 
-## Somebody's front door. hs_lots.gd asks before anybody in there says one of the usual things.
+## Somebody's front door, or a shut one (closed.gd). They ask before anybody in there says one of the usual things.
 static func door(s: Story, lot: String) -> bool:
 	for f: GDScript in _sorted():
 		if at(f.SIDE.id) >= ON and has(f, "door"):
 			if await f.call("door", s, lot): return true
+	return false
+
+
+## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
+static func first(s: Story, id: String) -> bool:
+	if G.special != "" or G.hero != "Norb": return false
+	for f: GDScript in _sorted():
+		if at(f.SIDE.id) >= ON and has(f, "first"):
+			if await f.call("first", s, id): return true
 	return false
 
 
@@ -147,7 +157,7 @@ static func medal(id: String) -> bool: return id == "sd_three" and done() >= 3
 
 static func left() -> Array:
 	if not Pace.open("sides") or _sorted().is_empty(): return []
-	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk about.", "Have a look around town, on the way to somewhere else."]]
+	return [["Around town", done(), _sorted().size(), "Somebody's got something small going on. Walk around.", "Have a look around town, on the way to somewhere else."]]
 
 
 # ================================================================ for the missions
@@ -160,6 +170,12 @@ static func bearing(from: Vector3, to: Vector3) -> String:
 	var far := maxi(10, int(roundf(d.length() / 0.75 / 10.0)) * 10)
 	var way := "%s, and a bit %s" % [ns, ew] if absf(d.y) > absf(d.x) * 2.5 else "%s, and a bit %s" % [ew, ns] if absf(d.x) > absf(d.y) * 2.5 else ns + " " + ew
 	return "about %d steps %s" % [far, way]
+
+
+## For the robots: he goes and stands somewhere. Plenty of people only come out once he's near.
+static func nip(g: Game, at: Vector3) -> void:
+	g.norb.position = g.place.nearest_free(at)
+	Extras.people(g.place)
 
 
 # ================================================================ a test

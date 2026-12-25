@@ -135,7 +135,7 @@ func _steps() -> Array:
 	for q: Array in TELL: on_who[q[0]] = _floor.bind(q)
 	on_who["tt_board"] = _accuse
 	return [
-	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. I've been round it TWICE.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
+	{"id": "tt_meet", "aside": true, "no_cases": true, "place": ROOM, "spot": "door", "turn": 180.0, "hour": 19.0, "title": ["THE READING ANNEX. TUESDAY.", "They Took Me Too"], "goal": "Take the fifth chair", "sub": "It's a circle. You can't sit at the back of a circle. I've been around it TWICE.", "at": "tt_chair", "need": ["tt_sat"], "verbs": {"tt_chair": "Sit down"},
 		"cast": func() -> void: _circle(),
 		"run": func() -> void:
 			g.lock()
@@ -146,9 +146,9 @@ func _steps() -> Array:
 			g.loose(),
 		"on": {"tt_chair": _meet, "@" + PRIS: func() -> void: await talk([[PRIS, "Sit by me, dear. I've got mints."]]), "@" + RON: func() -> void: await talk([[RON, "Evening."]]), "@" + NEIL: func() -> void: await talk([[NEIL, "Hello. I'm Neil. I've been taken. By aliens."], ["Norb", "...Right. That's what it's FOR."], [NEIL, "Yes."]]), "@" + MAUREEN: func() -> void: await talk([[MAUREEN, "Take a chair! Well. Take THE chair."]])}},
 
-	{"id": "tt_pearl", "hero": PRIS, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 0.0, "hour": 14.0, "title": ["WHAT PEARL REMEMBERS", "A Lovely Break"], "goal": "Hand in your towel", "sub": "Fourth trip. You get to know the staff.", "goals": [["tt_p_towel", "Hand in your towel", "To the nice young man with the lanyard. He's in the corridor.", "@Plorb"], ["tt_p_book", "Sign the guest book", "It's a clipboard. They're not very good at stationery.", "tt_book"], ["tt_p_quoits", "Play a round of quoits", "He says it's not on the schedule. He says that every time.", "tt_ring"]],
+	{"id": "tt_pearl", "hero": PRIS, "aside": true, "no_cases": true, "place": "ship", "spot": "corridor", "turn": 0.0, "hour": 14.0, "title": ["WHAT PEARL REMEMBERS", "A Lovely Break"], "goal": "Hand in your towel", "sub": "Fourth trip. You get to know the staff.", "goals": [["tt_p_towel", "Hand in your towel", "To the nice young man with the lanyard. He's in the corridor.", "@Plorb"], ["tt_p_book", "Sign the guest book", "It's a clipboard. They're not very good at stationery.", "tt_book"], ["tt_p_quoits", "Play a round of ring toss", "He says it's not on the schedule. He says that every time.", "tt_ring"]],
 		"need": ["tt_p_towel", "tt_p_book", "tt_p_quoits"], "at": func() -> String: return _next([["tt_p_towel", "", "", "@Plorb"], ["tt_p_book", "", "", "tt_book"], ["tt_p_quoits", "", "", "tt_ring"]]),
-		"cast": _cruise, "verbs": {"tt_book": "Sign the guest book", "tt_ring": "Deck quoits"},
+		"cast": _cruise, "verbs": {"tt_book": "Sign the guest book", "tt_ring": "Deck ring toss"},
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
@@ -220,7 +220,7 @@ func _meet() -> void:
 		[MAUREEN, "And who are you, love?"], ["Norb", "..."], ["Norb", "I've never said this in a ROOM before."]])
 	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying ANYTHING. You could be ANYBODY.\"", "\"Is that lemon?\""])
 	await talk([[[MAUREEN, "Hello, Norb."], [RON, "Hello, Norb."], [PRIS, "Hello, dear."], ["Norb", "...You're not going to LAUGH?"], [MAUREEN, "Were we meant to? Was there a funny bit?"]], [[RON, "Fair."], [MAUREEN, "That's how I did my first six months, love. I came as \"a friend\"."]], [[PRIS, "It IS lemon."], ["Norb", "They took me. They took me four times."], [PRIS, "I know, dear. You've got the look. Have the end piece."]]][i])
-	await talk([[MAUREEN, "We go round the circle. Everybody tells one. Nobody says \"well, actually\". It's the only rule."], ["Norb", "That's a very SPECIFIC rule."], [MAUREEN, "Ms. Quill said you might come."], [MAUREEN, "Pearl, love? Do you want to start us off?"], [PRIS, "Ooh. Well. It was a Thursday..."]])
+	await talk([[MAUREEN, "We go around the circle. Everybody tells one. Nobody says \"well, actually\". It's the only rule."], ["Norb", "That's a very SPECIFIC rule."], [MAUREEN, "Ms. Quill said you might come."], [MAUREEN, "Pearl, love? Do you want to start us off?"], [PRIS, "Ooh. Well. It was a Thursday..."]])
 	await g.ui.fade(1.0, 0.7)
 	g.norb.pose = "stand"
 	g.loose()
@@ -247,7 +247,7 @@ func _cruise() -> void:
 
 func _towel() -> void:
 	if G.did("tt_p_towel"):
-		await talk([["Plorb", "Please go back to your cell, Pearl."], [PRIS, "After the quoits, dear."]])
+		await talk([["Plorb", "Please go back to your cell, Pearl."], [PRIS, "After the ring toss, dear."]])
 		return
 	await talk([[PRIS, "Here you are, Plorb. I've folded it."], ["Plorb", "This is not a towel. This is the sheet from the examination table."], [PRIS, "It's very absorbent."], ["Plorb", "Pearl. You are our CAPTIVE. We have talked about this."], [PRIS, "I know, dear. And is it the fish tonight?"],
 		["Plorb", "..."], ["Plorb", "It is the fish."], [PRIS, "Lovely. I'll be down at seven."]])
@@ -511,7 +511,7 @@ class Quoits extends Mini:
 			Sound.play("whoosh", -6.0)
 
 	func _draw() -> void:
-		frame("DECK QUOITS", "%s stops the aim. Again, for how hard. The eyes are worth more than the floor." % Controls.key("use"))
+		frame("DECK RING TOSS", "%s stops the aim. Again, for how hard. The eyes are worth more than the floor." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("8f86a8")); draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a3a5a"))
 		for i in 7: draw_circle(r.position + Vector2(70 + i * 118, 60), 26, Color("3a3458")); draw_circle(r.position + Vector2(66 + i * 118, 54), 3, Color.WHITE)

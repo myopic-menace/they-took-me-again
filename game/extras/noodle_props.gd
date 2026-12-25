@@ -24,7 +24,7 @@ static func line(from: int, to: int) -> PackedVector3Array:
 	for i in range(from, mini(to, q.size()) - 1):
 		var a: Vector2 = at.call(i)
 		var b: Vector2 = at.call(i + 1)
-		var n := maxi(2, ceili(a.distance_to(b) / 0.4))
+		var n := maxi(2, ceili(a.distance_to(b) / 0.55))
 		for k in n:
 			var c: Vector2 = a.cubic_interpolate(b, at.call(i - 1), at.call(i + 2), k / float(n))
 			l.append(v(c.x, 0.05, c.y + sin(c.x * 2.1) * 0.12))
@@ -33,12 +33,12 @@ static func line(from: int, to: int) -> PackedVector3Array:
 	return l
 
 
-static func ring(m: Kit.Mesher, p: Vector3, r: float, thick: float, c: Color, glow := 0.0, tilt := Vector3.ZERO, n := 16) -> void:
+static func ring(m: Kit.Mesher, p: Vector3, r: float, thick: float, c: Color, glow := 0.0, tilt := Vector3.ZERO, n := 16, sides := 4) -> void:
 	m.at(p, tilt)
 	for i in n:
 		var a := i * TAU / n
 		var b := (i + 1) * TAU / n
-		m.bar(v(cos(a) * r, 0, sin(a) * r), v(cos(b) * r, 0, sin(b) * r), thick, c, 0, glow, 6)
+		m.bar(v(cos(a) * r, 0, sin(a) * r), v(cos(b) * r, 0, sin(b) * r), thick, c, 0, glow, sides)
 	m.at()
 
 
@@ -51,39 +51,39 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			var on := int(o.get("lit", 0))
 			m.size = v(6.0, 13.0, 6.0)
 			m.cyl(v(0, 0, 0), 2.5, 3.1, 0.85, WHITE, 0, 0, 24).cyl(v(0, 0.85, 0), 2.85, 2.85, 0.02, Color("b8402a"), 12, 0, 24)
-			ring(m, v(0, 0.82, 0), 3.05, 0.1, Color("4a7a9a"), 0, Vector3.ZERO, 24)
-			for i in 5: ring(m, v(cos(i * 1.3) * 1.1, 0.92 + i * 0.03, sin(i * 1.3) * 1.1), 0.9 + (i % 3) * 0.25, 0.13, PASTA.darkened((i % 2) * 0.06), 0, v(4 * (i % 2), 0, 5), 14)
-			for q: Array in [[1.7, -1.1], [-1.5, 1.3]]: m.ball(v(q[0], 1.05, q[1]), v(0.5, 0.45, 0.5), Color("7a4228"), 12)
+			ring(m, v(0, 0.82, 0), 3.05, 0.1, Color("4a7a9a"), 0, Vector3.ZERO, 20, 3)
+			for i in 5: ring(m, v(cos(i * 1.3) * 1.1, 0.92 + i * 0.03, sin(i * 1.3) * 1.1), 0.9 + (i % 3) * 0.25, 0.13, PASTA.darkened((i % 2) * 0.06), 0, v(4 * (i % 2), 0, 5), 11, 3)
+			for q: Array in [[1.7, -1.1], [-1.5, 1.3]]: m.ball(v(q[0], 1.05, q[1]), v(0.5, 0.45, 0.5), Color("7a4228"), 12, 0, 5, 9)
 			# the fork
 			m.bar(v(0, 0.6, 0), v(0, 8.2, 0), 0.24, STEEL, 0, 0.05, 10, 0.19).soft(v(0, 8.7, 0), v(2.0, 1.4, 0.36), 0.17, STEEL, 0, 0.05)
 			for i in 4: m.bar(v(-0.81 + i * 0.54, 9.2, 0), v(-0.81 + i * 0.54, 12.9, 0.2), 0.14, STEEL, 0, 0.05, 7, 0.05)
 			# round, and round, and round
 			var last := Vector3.ZERO
-			for i in 127:
-				var a := i * TAU / 14
-				var up := i / 126.0
+			for i in 67: # eleven to a turn
+				var a := i * TAU / 11
+				var up := i / 66.0
 				var r := 1.15 + sin(up * PI) * 0.75 + sin(i * 0.9) * 0.08
 				var at := v(cos(a) * r, 9.35 + up * 2.3 + sin(i * 0.55) * 0.12, sin(a) * r * 0.8)
-				if i > 0: m.bar(last, at, 0.17, PASTA.darkened((i / 14 % 2) * 0.07), 0, 0.22 if on else 0.02, 6)
-				if i % 5 == 2: m.ball(at + v(cos(a), 0.1, sin(a) * 0.8) * 0.2, v(0.12, 0.12, 0.12), Color(LAMPS[i % 5 if i % 2 else (i / 5) % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 5, 8)
+				if i > 0: m.bar(last, at, 0.21, PASTA.darkened((i / 11 % 2) * 0.07), 0, 0.22 if on else 0.02, 4)
+				if i % 5 == 2: m.ball(at + v(cos(a), 0.1, sin(a) * 0.8) * 0.2, v(0.12, 0.12, 0.12), Color(LAMPS[i % 5 if i % 2 else (i / 5) % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 3, 6)
 				last = at
 			# and the end of it, which comes all the way down
 			var was := v(1.2, 9.4, 0.4)
-			for i in 20:
-				var at := v(1.45 + sin(i * 0.8) * 0.28, 9.0 - i * 0.41, 0.5 + cos(i * 0.6) * 0.2)
-				m.bar(was, at, 0.15, PASTA, 0, 0.22 if on else 0.02, 6)
-				if i % 3 == 1: m.ball(at + v(0.16, 0, 0.12), v(0.11, 0.11, 0.11), Color(LAMPS[i % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 5, 8)
+			for i in 14:
+				var at := v(1.45 + sin(i * 1.14) * 0.28, 9.0 - i * 0.6, 0.5 + cos(i * 0.86) * 0.2)
+				m.bar(was, at, 0.15, PASTA, 0, 0.22 if on else 0.02, 4)
+				if i % 3 == 1: m.ball(at + v(0.16, 0, 0.12), v(0.11, 0.11, 0.11), Color(LAMPS[i % 5]) if on else Color("6a665e"), 0, 0.85 if on else 0.0, 3, 6)
 				was = at
-			m.ball(v(-0.1, 12.0, 0.1), v(0.95, 0.85, 0.9), Color("7a4228"), 12)
+			m.ball(v(-0.1, 12.0, 0.1), v(0.95, 0.85, 0.9), Color("7a4228"), 12, 0, 6, 10)
 			if on: m.light(v(0, 8.0, 3.4), Color("ffd08a"), 4.0, 16.0)
 		"nk_cord":
 			var on := int(o.get("lit", 0))
 			var l := line(o.from, o.to)
-			for i in l.size() - 1: m.bar(l[i], l[i + 1], 0.045, ORANGE, 0, 0.12, 5)
-			for i in range(3, l.size() - 1, 6):
-				var c := Color(LAMPS[(i / 6 + int(o.from)) % 5])
-				var side := 0.12 if i % 4 < 2 else -0.12
-				m.bar(l[i], l[i] + v(0, 0.1, side), 0.03, INKY, 0, 0, 5).ball(l[i] + v(0, 0.17, side), v(0.085, 0.1, 0.085), c if on else c.darkened(0.45).lerp(Color("6a665e"), 0.5), 0, 0.85 if on else 0.0, 5, 8)
+			for i in l.size() - 1: m.bar(l[i], l[i + 1], 0.045, ORANGE, 0, 0.12, 3)
+			for i in range(2, l.size() - 1, 4):
+				var c := Color(LAMPS[(i / 4 + int(o.from)) % 5])
+				var side := 0.12 if i % 8 < 4 else -0.12
+				m.bar(l[i], l[i] + v(0, 0.1, side), 0.03, INKY, 0, 0, 5).ball(l[i] + v(0, 0.17, side), v(0.085, 0.1, 0.085), c if on else c.darkened(0.45).lerp(Color("6a665e"), 0.5), 0, 0.85 if on else 0.0, 3, 6)
 		"nk_gnome":
 			m.size = v(0.5, 0.9, 0.5)
 			m.at(v(0, 0, 0), Vector3.ZERO, Vector3.ONE * 1.35)
@@ -91,7 +91,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at()
 			m.size = v(0.5, 0.9, 0.5)
 			if int(o.get("n", 0)) == 0:
-				for i in 8: ring(m, v(0, 0.08 + i * 0.075, 0), 0.25 - i * 0.008, 0.035, ORANGE, 0.12, v(6 * (i % 2), 0, 5 - i % 3 * 5), 12)
+				for i in 6: ring(m, v(0, 0.08 + i * 0.1, 0), 0.25 - i * 0.01, 0.035, ORANGE, 0.12, v(6 * (i % 2), 0, 5 - i % 3 * 5), 10, 3)
 		"nk_bow":
 			Props.build("bench", m, {})
 			if int(o.get("n", 0)) == 0:
@@ -150,13 +150,13 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.36, -0.04), v(0.09, 0.13, 0.09), WHITE).box(v(0, 0.36, -0.04), v(0.095, 0.04, 0.095), Color("4a7ab0"))
 		"nk_pickle":
 			var c := GREEN
-			for q: Array in [[-1.9, 0.42, 1.55, 1.12], [-0.7, 0.1, 1.75, 1.32], [0.7, 0.1, 1.75, 1.32], [1.9, 0.42, 1.55, 1.12]]: m.ball(v(q[0], q[1], 0), v(q[2], q[3], q[3]), c, 0, 0.16, 10, 18)
+			for q: Array in [[-1.9, 0.42, 1.55, 1.12], [-0.7, 0.1, 1.75, 1.32], [0.7, 0.1, 1.75, 1.32], [1.9, 0.42, 1.55, 1.12]]: m.ball(v(q[0], q[1], 0), v(q[2], q[3], q[3]), c, 0, 0.16, 6, 12)
 			for i in 26: # warts
 				var a := i * 2.4
 				var x := -2.6 + (i * 0.618 - floorf(i * 0.618)) * 5.2
 				if cos(a) > 0.55 and absf(x) < 1.6: continue # not on his face
 				var r := 1.28 - x * x * 0.05
-				m.ball(v(x, 0.1 + x * x * 0.08 + sin(a) * r, cos(a) * r), v(0.15, 0.15, 0.15), c.lightened(0.1), 0, 0.16, 4, 7)
+				m.ball(v(x, 0.1 + x * x * 0.08 + sin(a) * r, cos(a) * r), v(0.15, 0.15, 0.15), c.lightened(0.1), 0, 0.16, 3, 5)
 			m.cyl(v(0, -1.5, 0), 0.12, 0.2, 0.3, Color("5a7a30"))
 			for x: float in [-0.62, 0.62]:
 				m.ball(v(x, 0.5, 1.14), v(0.34, 0.42, 0.2), WHITE, 0, 0.35).ball(v(x * 0.9, 0.44, 1.31), v(0.16, 0.22, 0.09), INKY).ball(v(x * 0.9 + 0.05, 0.54, 1.39), v(0.05, 0.06, 0.03), WHITE, 0, 0.8)
@@ -192,10 +192,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var c := Color("f08aa8").lightened((i % 2) * 0.06)
 				var z := (i % 2) * 0.35 - 0.15
 				if i == 3: # him
-					m.ball(v(x, 0.32, z), v(0.17, 0.14, 0.25), c, 0, 0.1).bar(v(x, 0.3, z + 0.2), v(x, 0.03, z + 0.3), 0.04, c, 0, 0.1).bar(v(x - 0.05, 0.42, z), v(x - 0.08, 1.02, z), 0.014, INKY).bar(v(x + 0.05, 0.42, z), v(x + 0.1, 0.96, z + 0.06), 0.014, INKY).box(v(x - 0.08, 0.92, z + 0.03), v(0.2, 0.15, 0.015), WHITE)
+					m.ball(v(x, 0.32, z), v(0.17, 0.14, 0.25), c, 0, 0.1, 4, 7).bar(v(x, 0.3, z + 0.2), v(x, 0.03, z + 0.3), 0.04, c, 0, 0.1).bar(v(x - 0.05, 0.42, z), v(x - 0.08, 1.02, z), 0.014, INKY).bar(v(x + 0.05, 0.42, z), v(x + 0.1, 0.96, z + 0.06), 0.014, INKY).box(v(x - 0.08, 0.92, z + 0.03), v(0.2, 0.15, 0.015), WHITE)
 					continue
-				m.bar(v(x, 0, z), v(x, 0.55, z), 0.014, INKY).bar(v(x + 0.06, 0, z + 0.05), v(x + 0.02, 0.55, z), 0.014, INKY).ball(v(x, 0.62, z), v(0.15, 0.14, 0.25), c, 0, 0.1)
-				m.bar(v(x, 0.66, z + 0.18), v(x, 0.84, z + 0.3), 0.045, c, 0, 0.1).bar(v(x, 0.84, z + 0.3), v(x, 1.0, z + 0.2), 0.04, c, 0, 0.1).ball(v(x, 1.03, z + 0.24), v(0.06, 0.06, 0.08), c, 0, 0.1).bar(v(x, 1.02, z + 0.3), v(x, 0.95, z + 0.38), 0.025, INKY)
+				m.bar(v(x, 0, z), v(x, 0.55, z), 0.014, INKY).bar(v(x + 0.06, 0, z + 0.05), v(x + 0.02, 0.55, z), 0.014, INKY).ball(v(x, 0.62, z), v(0.15, 0.14, 0.25), c, 0, 0.1, 4, 7)
+				m.bar(v(x, 0.66, z + 0.18), v(x, 0.84, z + 0.3), 0.045, c, 0, 0.1).bar(v(x, 0.84, z + 0.3), v(x, 1.0, z + 0.2), 0.04, c, 0, 0.1).ball(v(x, 1.03, z + 0.24), v(0.06, 0.06, 0.08), c, 0, 0.1, 4, 7).bar(v(x, 1.02, z + 0.3), v(x, 0.95, z + 0.38), 0.025, INKY)
 		"nk_paint":
 			m.box(v(0, 0.05, 0), v(4.0, 0.1, 2.8), Color("7a9ab0"), 1).box(v(0, 0.052, 0), v(0.8, 0.1, 0.8), Color("a08a62"), 1)
 			m.cyl(v(0, 0.36, 0), 0.2, 0.2, 0.05, WOOD, 1)
@@ -204,16 +204,16 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0.62, 0.1, 0.2), 0.12, 0.13, 0.22, STEEL).cyl(v(0.62, 0.3, 0.2), 0.115, 0.115, 0.03, Color("7a9ab0")).bar(v(0.62, 0.32, 0.2), v(0.86, 0.5, 0.2), 0.02, WOOD)
 			m.box(v(1.75, 0.45, 1.3), v(0.05, 0.9, 0.05), WOOD, 1).box(v(1.75, 0.8, 1.34), v(0.62, 0.34, 0.03), WHITE).say(v(1.75, 0.8, 1.36), v(0, 0, 0), "WET", 0.2, Color("a83a30"))
 		"nk_mower":
-			for i in 3: ring(m, v(0, 0.012, 0), 1.0 + i * 0.55, 0.02, Color("86a052"), 0, Vector3.ZERO, 26)
+			for i in 3: ring(m, v(0, 0.012, 0), 1.0 + i * 0.55, 0.02, Color("86a052"), 0, Vector3.ZERO, 20, 3)
 			m.cyl(v(0, 0, 0), 2.35, 2.35, 0.015, Color("748f45"), 6, 0, 26)
 			m.bar(v(0, 0, 0), v(0, 0.9, 0), 0.06, WOOD, 1)
-			for i in 4: ring(m, v(0, 0.35 + i * 0.05, 0), 0.08, 0.02, Color("d8c89a"), 0, Vector3.ZERO, 8)
+			for i in 4: ring(m, v(0, 0.35 + i * 0.05, 0), 0.08, 0.02, Color("d8c89a"), 0, Vector3.ZERO, 6, 3)
 			m.bar(v(0.08, 0.45, 0), v(0.85, 0.6, 0.35), 0.018, Color("d8c89a"))
 			m.at(v(1.1, 0.0, 0.5), v(0, 25, 0)).soft(v(0, 0.22, 0.2), v(0.56, 0.22, 0.7), 0.06, Color("a83a30")).cyl(v(0, 0.32, 0.2), 0.14, 0.12, 0.14, INKY)
 			for x: float in [-0.22, 0.22]: m.bar(v(x, 0.25, -0.1), v(x, 0.95, -0.6), 0.02, STEEL)
 			m.bar(v(-0.22, 0.95, -0.6), v(0.22, 0.95, -0.6), 0.025, INKY)
 			for x: float in [-0.29, 0.29]:
-				for z: float in [-0.05, 0.45]: m.ball(v(x, 0.1, z), v(0.04, 0.1, 0.1), INKY)
+				for z: float in [-0.05, 0.45]: m.ball(v(x, 0.1, z), v(0.04, 0.1, 0.1), INKY, 0, 0, 4, 6)
 			m.at()
 		"nk_jar":
 			m.size = v(0.6, 1.0, 0.6)
@@ -242,6 +242,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.soft(v(1.45, 0.5, 0), v(0.85, 0.75, 0.75), 0.32, Color("8a8a84"), 13)
 		"nk_parcel":
 			if int(o.get("here", 0)):
+				m.size = v(0.56, 0.4, 0.4)
 				m.box(v(0, 0.2, 0), v(0.56, 0.4, 0.4), Color("b08a5a"), 0).box(v(0, 0.2, 0), v(0.1, 0.41, 0.41), Color("d8c090")).box(v(0.18, 0.26, 0.201), v(0.14, 0.1, 0.01), WHITE)
 		"nk_bucket": # upside up
 			m.cyl(v(0, -0.12, 0), 0.15, 0.2, 0.3, Color("8a9ca4"), 0, 0.04, 14).cyl(v(0, 0.17, 0), 0.205, 0.205, 0.02, STEEL, 0, 0.05, 14)
@@ -253,8 +254,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if part != "head": m.ball(v(0, 0.27, 0), v(0.115, 0.115, 0.2), c, 0, 0, 6, 9)
 			match part:
 				"head":
-					m.ball(v(0, 0.29, -0.06), v(0.12, 0.13, 0.17), c).ball(v(0, 0.4, 0.1), v(0.1, 0.1, 0.12), c).bar(v(0, 0.38, 0.16), v(0, 0.35, 0.33), 0.055, c.lightened(0.1), 0, 0, 7, 0.035).ball(v(0, 0.37, 0.34), v(0.03, 0.025, 0.025), INKY)
-					for x: float in [-1.0, 1.0]: m.ball(v(x * 0.1, 0.37, 0.06), v(0.03, 0.1, 0.065), c.darkened(0.3)).ball(v(x * 0.05, 0.43, 0.19), v(0.016, 0.018, 0.012), INKY).bar(v(x * 0.08, 0.22, -0.08), v(x * 0.08, 0.02, -0.06), 0.035, c.darkened(0.1))
+					m.ball(v(0, 0.29, -0.06), v(0.12, 0.13, 0.17), c, 0, 0, 4, 7).ball(v(0, 0.4, 0.1), v(0.1, 0.1, 0.12), c, 0, 0, 4, 7).bar(v(0, 0.38, 0.16), v(0, 0.35, 0.33), 0.055, c.lightened(0.1), 0, 0, 7, 0.035).ball(v(0, 0.37, 0.34), v(0.03, 0.025, 0.025), INKY, 0, 0, 4, 7)
+					for x: float in [-1.0, 1.0]: m.ball(v(x * 0.1, 0.37, 0.06), v(0.03, 0.1, 0.065), c.darkened(0.3), 0, 0, 4, 7).ball(v(x * 0.05, 0.43, 0.19), v(0.016, 0.018, 0.012), INKY, 0, 0, 4, 7).bar(v(x * 0.08, 0.22, -0.08), v(x * 0.08, 0.02, -0.06), 0.035, c.darkened(0.1))
 					ring(m, v(0, 0.33, 0.0), 0.11, 0.018, Color("a83a30"), 0, v(55, 0, 0), 9)
 				"legs":
 					for x: float in [-1.0, 1.0]: m.bar(v(x * 0.08, 0.22, 0), v(x * 0.09, 0.02, 0.02), 0.035, c.darkened(0.1))

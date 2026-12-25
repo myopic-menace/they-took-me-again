@@ -1,3 +1,4 @@
 build/
 game/.godot/
 __pycache__/
+game/ahead.dat
