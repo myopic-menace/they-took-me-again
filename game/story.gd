@@ -1333,6 +1333,7 @@ func people(p: String) -> void:
 	var night: bool = g._light_to > 20.0 or g._light_to < 6.0
 	match p:
 		"pudding":
+			Places.moms_car(pl)
 			if not now.get("mom_away", false):
 				pl.person("Mom", 18.6, 29.5, 180 if ch < 3 else 200, "stand")
 			pl.person("Mrs. Hendershot", 30.4, 32.0, 20)
