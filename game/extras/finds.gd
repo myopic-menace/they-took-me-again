@@ -195,7 +195,7 @@ class Photo extends Mini:
 		said_t = 3.6
 
 	func _draw() -> void:
-		frame(o.title, "%s: move the glass     %s: put a ring round it" % [Controls.key("move"), Controls.key("use")])
+		frame(o.title, "%s: move the glass     %s: circle it" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(16, 60), PIC)
 		var tint := Color("f0dcb8")
 		draw_texture_rect(soft if soft != null else view.get_texture(), r, false, tint)
@@ -282,7 +282,7 @@ class Door extends Mini:
 		var hall := Kit.show(m.done())
 		SpyGames.stand(view, hall, 0, 0)
 		if o.get("sign", "") != "":
-			view.add_child(Kit.label(Transform3D(Basis(), Vector3(0, 1.98, -0.72) + Vector3(0, 1000, 0)), o.sign, 0.24, Color("f4e8c0")))
+			view.add_child(Kit.label(Transform3D(Basis(), Vector3(0, 1.98 - (0.1 if (o.sign as String).length() < 3 else 0.0), -0.72) + Vector3(0, 1000, 0)), o.sign, 0.42 if (o.sign as String).length() < 3 else 0.24, Color("f4e8c0")))
 		SpyGames.stand(view, Kit.prop("plant"), 2.5, -0.5)
 		me = Person.make("Norb", Game.norb_look())
 		view.add_child(me)
@@ -393,7 +393,7 @@ class Door extends Mini:
 
 	func garble(s: String, k: float) -> String:
 		var out := ""
-		for i in s.length(): out += s[i] if s[i] == " " or (i * 7919 % 100) / 100.0 < k else "m" if i % 3 else "f"
+		for i in s.length(): out += s[i] if s[i] == " " or (i * 7919 % 100) / 100.0 < k else "m" if i % 3 else "h" # not f, or "in" comes out as "inf", and the word check takes that for a number
 		return out
 
 	func _draw() -> void:
