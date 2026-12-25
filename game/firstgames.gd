@@ -882,7 +882,7 @@ class Bore extends Mini:
 		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole TRAIN?"],
 		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned YOURSELF? What did you DO?"],
 		["Carpet tiles. A timeline.", "Before carpet tiles, there was only carpet.", "The carpet they won't let me describe.", "Okay, but like, what COLOR is it?"],
-		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out of the calendar.", "They took out a MONTH? Which one? Was it a good one?"],
+		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out.", "They took out a MONTH? Which one? Was it a good one?"],
 		["My chair. Its measurements.", "Seat to floor, eighteen inches. Seat to CEILING, though...", "Who had my chair before me.", "Who had it? Bro. WHO HAD IT?"],
 		["The proper way to wind a cable.", "Over, and under. Over, and under. Over...", "The cable that hums a tune.", "What tune? Hum it. Hum it into the mic."]]
 	const TURNS := 7
