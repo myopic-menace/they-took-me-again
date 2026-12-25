@@ -1462,6 +1462,7 @@ func locks() -> void:
 		check(not shut.call(), "nor when he comes back in there")
 		g.norb.position = g.place.nearest_free(g.place.spots.values()[0])
 		for go in 5: # somebody may have been on the way in
+			await read_on() # or somebody may have started talking to him, and no door shuts in the middle of that
 			if q.has("empty"): # once they've all gone home
 				for who: String in g.place.folk.keys():
 					if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):
