@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_slips"): f (which slips he's read, a bit each), t (when he got the book, in seconds), by (the time on it), tags {yard: 1 pass, 0 fail}, told (whose answer he's read), late.
 
-const SIDE := {"id": "sd_slips", "n": 5.0, "title": "Inspected By 9", "sticker": "print",
+const SIDE := {"id": "sd_slips", "n": 5.3, "title": "Inspected By 9", "sticker": "print",
 	"lead": "I sat on a chair, and now there's a slip on my coat. \"INSPECTED BY 9.\" So who's NINE? Where are the other EIGHT?",
 	"truth": "There aren't nine of them. There aren't twelve. There's ONE, and he's got a tape measure, and he slept in."}
 const HIM := "Man With A Tape Measure"
