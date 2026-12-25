@@ -18,6 +18,7 @@ WORD = re.compile(r"[A-Za-z][A-Za-z']*")
 MINE = ("I'M", "I'VE", "I'LL", "I'D")
 SHORT = set("AM PM TV DMV UFO UFOS HOA VHS VCR DJ ID OK PS PO AA RV CD ETA DIY MC USA US II III IV VI VII NP BP BLT ATM WPUD LPHOA CB FM ZIP FAQ".split())
 NAMES = {"mars": "Mars", "peg": "peg", "i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "mom": "Mom", "mother": "Mother", "todd": "Todd", "merv": "Merv", "nick": "Nick", "zib's": "Zib's", "zib": "Zib", "birdie": "Birdie", "acres": "Acres", "china": "China", "god": "God", "dad": "Dad", "moon": "Moon", "bigfoot": "Bigfoot", "polo": "Polo", "regular": "regular", "hon": "hon"}
+NAMES.update({k: k.capitalize() for k in "megatrent shakespeare sid dan winthrop english spain sweden switzerland wales france french german germany italy italian canada canadian mexico japan japanese russia russian european europe africa america american iowa texas florida idaho utah nevada kansas indiana kentucky michigan delaware nebraska chicago dayton akron".split()})
 ASKED = set("who what why how when where me you him her it that this us them they he she we mine yours is do did does are was now here one".split())
 low, cap = collections.Counter(), collections.Counter()
 
@@ -44,7 +45,8 @@ def short(w: str) -> bool: return w in SHORT or low[w.lower()] + cap[w.lower()] 
 
 def plain(w: str, first: bool, left: str) -> str:
     k = w.lower()
-    if k in ("mom", "mother", "dad") and re.search(r"\b(my|your|his|her|their|our|a|the) $", left, re.I): return k
+    if k in ("mom", "mother", "dad") and re.search(r"\b(my|your|his|her|its|their|our|a|the|own|ninety) $|'s $", left, re.I): return k
+    if k in ("sheriff", "cliff", "lance", "lane", "barmaid") and re.search(r"\b(a|got a) $", left, re.I) and not left.endswith("It's a ") or k == "lance" and left.endswith("a ") or k == "dot" and left.endswith("the "): return k
     if k in ("king", "king's") and left.endswith("Mattress "): return k.capitalize()
     if k in NAMES and not first: return NAMES[k]
     return w[0] + w[1:].lower() if first or cap[k] > 3 * low[k] and cap[k] > 1 else k
