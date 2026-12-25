@@ -19,7 +19,7 @@ const FACTS := [
 ]
 
 const CASES := [
-	{"id": "escaped", "from": 7, "needs": ["whospoon"], "sticker": "truck", "gift": "he_net", "tell": 0, "title": "The Human Has Escaped", "lead": "Zib says there's a human loose on his planet. I told him, it's all right, I'm right HERE. He said not THAT one.",
+	{"id": "escaped", "from": 7, "needs": ["whospoon"], "sticker": "footprint", "gift": "he_net", "tell": 0, "title": "The Human Has Escaped", "lead": "Zib says there's a human loose on his planet. I told him, it's all right, I'm right HERE. He said not THAT one.",
 		"post": ["STREET LAMP \"FELT WATCHED\"", "\"By something with its lights on low,\" says lamp's owner", "No, this paper doesn't know either. The Sheriff has put it down as swamp gas. The lamp's fine."],
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday, so Mother's out.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Nobody's in. Mother's at bowling. It's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
