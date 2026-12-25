@@ -99,6 +99,45 @@ const WRONG := {
 }
 
 
+## And what he makes of something that isn't what he's looking for, once each. {step: {thing: what he says}}
+const ODD := {
+	"parts": {"couch": "Down the back: a dime, and a raffle ticket. \"PUDDING LANES. FIRST PRIZE: A TRIP.\" No batteries.",
+		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's how you know it's the phone company.",
+		"photo": "There's a wire holding this up. ...No. It's holding MOTHER up.",
+		"fridge": "Some people keep batteries in the fridge. Mother keeps a list of who's borrowed LIDS.",
+		"microwave": "It says 88:88. If there's a battery in there, it's seen some THINGS.",
+		"redphone": "The Tip Line takes four batteries. It's got NONE in. ...That explains the last six years.",
+		"toys": "Fourteen figures, and nine of them light up. I couldn't. They're MINT.",
+		"treadmill": "There's a wire in there. It's attached to the part that makes you RUN. Forget it."},
+	"bp_home": {"momchair": "Her crossword. Six letters: \"An old friend.\" She's put GLORNA. That's not even a WORD. ...It fits.",
+		"stove": "One plate. Foil on. It's got my NAME on it. That isn't evidence. That's just dinner.",
+		"phone": "I dialed the last number she dialed. You can't. It's ROTARY. It doesn't remember. That's why she LIKES it.",
+		"mombed": "Nothing under the bed. Not even DUST. Who's got nothing under the bed? Somebody who KNEW I'd look.",
+		"couch": "The plastic's still on. \"For guests\", she says. WHAT guests? What kind of a guest needs to be WIPED DOWN?",
+		"mirror": "You. Where were you on the night of... no. You were with ME."},
+	"cow_plan": {"scarecrow": "I could go as HIM. He's got the hat for it. ...They've never taken one, though. He's been waiting for YEARS."},
+	"suit": {"scarecrow": "Don't look at me like that. It's the COW they want."},
+	"lanyard": {"ticket": "I took a number. With a HOOF. That's the most believable thing I've done all day.",
+		"magazines": "\"Probe Monthly.\" I'm a cow. I'll just look at the PICTURES.",
+		"goovend": "It takes exact feelings. I put in what a cow would feel. It gave me GRASS."},
+	"coat": {"fakeplant": "I could go as a plant. ...No. It feels like somebody's already DOING that one.",
+		"beigesofa": "If I took off the cover, I could WEAR it. And then somebody would sit on me. That's how I'd go.",
+		"bureausign": "I can't wear a SIGN. People would READ me."},
+}
+
+
+## He's in the middle of a step, and he's tried something that isn't it.
+static func odd(s: Story, id: String) -> bool:
+	var step: String = s.now.get("id", "")
+	var said: String = ODD.get(step, {}).get(id, "")
+	if said == "" or G.special != "" or G.hero != "Norb" or Track.now() != Track.STORY: return false
+	if step == "parts" and not G.did("radio_dead"): return false
+	if G.looked.has("odd_%s_%s" % [step, id]): return false
+	G.looked["odd_%s_%s" % [step, id]] = true
+	s.g.bark(said)
+	return true
+
+
 static func wrong_pair(a: String, b: String) -> String:
 	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
 

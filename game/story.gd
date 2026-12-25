@@ -414,6 +414,7 @@ func _use(id: String) -> void:
 	if id.begins_with("@"):
 		if not (G.hero == "Norb" and await Extras.use(self, id)): await _chat(id.substr(1))
 		return
+	if FirstGames.odd(self, id): return
 	if G.hero in ["Barb", "Goose"] or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
 		look(id)
 		return
