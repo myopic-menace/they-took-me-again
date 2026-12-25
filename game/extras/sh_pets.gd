@@ -7,7 +7,7 @@ const INFO := {"name": "Fur The Time Being", "sign": "FUR THE TIME BEING", "wide
 	"wall": "5a9a9a", "brick": 9, "trim": "e8803a", "floor": "b8b0a0", "floor_p": 5, "paint": "c8e0d0", "glow": "ffe0b0", "light": "f0fff0", "roof": "3a5a5a",
 	"shut": "Shut. Something in there barked, and something else said \"shh\".", "poor": "You're $%d short. They'll wait for you. That one won't, he's a mayfly. He's sorry.",
 	"quiet": "The fish need a minute. They've been chased around a castle.", "wants": "It's a tank. He's in there. He's behind the castle, and he's not coming OUT. I've never related to a fish before.",
-	"verbs": {"sh_tank": "Catch a fish for somebody", "sh_pen": "Name somebody", "sh_shy": "Look at the tank with nobody in it", "sh_book": "See who's been named", "lr_tank": "Talk to Witness"}}
+	"verbs": {"sh_tank": "Catch a fish for somebody", "sh_pen": "Name somebody", "sh_shy": "Look at the tank with nobody in it", "sh_book": "See who's been named", "lr_witness": "Talk to Witness"}}
 const NAMES := {"Marlow": "ffb878"}
 const LOOKS := {"Marlow": {"skin": "b07850", "hair": "3a2620", "hair_style": "short", "top": "e8803a", "legs": "5a5a48", "apron": "4a8a8a", "badge": true, "tall": 1.0}}
 const NEWS := {"sh_pt": {"when": ["card", 7], "in": "pudding", "thing": "sh_pt_door", "say": ["A pet shop", "Fur The Time Being. They're all in there, behind glass, WATCHING people. I'd like to know who's reporting back."], "c": "ffb878"}}
@@ -51,7 +51,7 @@ static func uses(s: Story, id: String) -> bool:
 	var g := s.g
 	match id:
 		"sh_tank": await Shops.work(s, "pt", Scoop.new(), ["They've all gone home with a fish. It's not THEIR fish. The fish are being very good about it.", "Nice netting! That one lady's happy with the wrong fish. We won't say.", "Every single one! You watched the FISH. Most people watch the net."])
-		"sh_shy": await Shops.buy(s, "tank")
+		"sh_shy": await Shops.buy(s, "witness")
 		"sh_pen": await _name(s)
 		"sh_book":
 			var l := Shops.sub("pt_named")
@@ -59,7 +59,7 @@ static func uses(s: Story, id: String) -> bool:
 			else:
 				var q: Array = PETS[(Shops.add("pt_read") - 1) % l.size()]
 				g.bark(q[3] % l.get(q[0], "The hamster"))
-		"lr_tank": g.bark(Fresh.of(["I said, \"You've got the right to remain silent.\" He WAS. That's RIGHTS.", "There was a bubble. It was one bubble. It means YES.", "I saw a fin. He knows I saw it. Neither of us said ANYTHING."]))
+		"lr_witness": g.bark(Fresh.of(["I said, \"You've got the right to remain silent.\" He WAS. That's RIGHTS.", "There was a bubble. It was one bubble. It means YES.", "I saw a fin. He knows I saw it. Neither of us said ANYTHING."]))
 		_: return false
 	return true
 

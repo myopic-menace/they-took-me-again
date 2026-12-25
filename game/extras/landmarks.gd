@@ -148,7 +148,7 @@ static func _works(p: Place, x: int, z: int) -> void:
 	_yard(p, x, f, 48, 11)
 	for r: Array in [[3, 2, 7, 3], [20, 5, 11, 2], [36, 1, 5, 6]]: p.ground(x + r[0], f + r[1], r[2], r[3], Color("6a7048"), 6) # it's growing back
 	Closed.building(p, "ld_works", Rect2i(x + 1, z + 1, 46, 18), {"c": "8a5a48", "p": 2, "rc": "4a4440", "roof": "flat", "tall": 4.8, "doors": [
-		[x + 21, f, 0, "ld_w_main", {"name": "The big doors", "style": "shutter", "wide": 4, "c": "7a6a58", "says": ["Welded. Somebody welded it. You don't weld a door because you're finished with it. You weld it because IT'S not.", "I shook it. It's not a door any more. It's a wall that REMEMBERS."]}],
+		[x + 21, f, 0, "ld_w_main", {"name": "The big doors", "style": "shutter", "wide": 4, "c": "7a6a58", "says": ["Welded. Somebody welded it. You don't weld a door because you're finished with it. You weld it because IT'S not.", "I shook it. It's not a door anymore. It's a wall that REMEMBERS."]}],
 		[x + 34, f, 0, "ld_w_side", {"name": "Where there was a door", "bricked": true, "says": ["There was a door here. They bricked it up. They used NICER bricks.", "It's bricked. I said hello to it. You never know who's leaning on the other side."]}]]})
 	p.put("ld_boards", x, f + 0.07, 0, {}, {"free": true})
 	p.put("ld_faded", x + 23.0, f + 0.08, 0, {"t": "PUDDING"}, {"free": true})

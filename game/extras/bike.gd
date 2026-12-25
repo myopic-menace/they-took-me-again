@@ -21,7 +21,7 @@ const PAINT := [["red", "Factory red", "d23a2e"], ["blue", "Undercover blue", "2
 const BITS := [["bi_stream", "Streamers", 8, "They come out of the handlebars. They're for measuring WIND."], ["bi_horn", "A big horn", 14, "It says HONK. The bell only ever said \"ding\". It wasn't being HEARD."],
 	["bi_cards", "Cards for the spokes", 6, "It makes a noise like a motorcycle. A very SMALL motorcycle."], ["bi_lamp", "A headlight", 18, "So I can see THEM. And they can see that I've SEEN them."]]
 const MEDALS := {"bi_far": ["Three Miles, Sitting Down", "It's the most exercise I've ever had on a CHAIR.", "Ride the bicycle three miles."]}
-const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle hadn't got any pedals. It was just a man, RUNNING, with extra steps.",
+const FACTS := ["A bicycle stays up by itself, as long as it's MOVING. Nobody's completely sure why. I've asked it.", "The first bicycle didn't have any pedals. It was just a man, RUNNING, with extra steps.",
 	"Popsicles were invented by an eleven year old who left his drink OUTSIDE. I've left lots of drinks outside.", ["pudding", "A hedge grows about a foot a year. You can't hear it. I've SAT there."]]
 const CASES := [
 	{"id": CASE, "from": 2, "sticker": "locked", "tell": 3, "post": ["BICYCLE FOUND IN HEDGE", "Hedge will not be charged", "A bicycle reported stolen thirty years ago has turned up next to the place it was left. \"We never stopped looking,\" said the Sheriff, who was then asked when he had started. The file has been closed. It was in crayon."],
@@ -32,13 +32,13 @@ const CASES := [
 				["Norb", "The FACT FINDER. Banana seat. A flag on the back. A crate, for EVIDENCE. I was NINE, Dale."], ["Sheriff Buckley", "Says you left it by the hedge at home, and went in for a popsicle."],
 				["Norb", "Cherry. And when I came out, it was GONE. That was thirty YEARS ago."], ["Sheriff Buckley", "Well. I've been busy, son."], ["Norb", "And what did you find, when you looked in the hedge?"], ["Sheriff Buckley", "In it?"], ["Norb", "..."], ["Sheriff Buckley", "..."]]},
 			{"at": "bi_hedge", "place": "pudding", "hint": "The hedge at home. It's had thirty years to think about what it's done.", "got": "It's IN the hedge. No wheel, no chain, no seat. And a note, for the thief.", "talk": [
-				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew round it. Like a HUG."], ["Norb", "Somebody's had the front wheel off. And the chain. And the SEAT."],
+				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew around it. Like a HUG."], ["Norb", "Somebody's had the front wheel off. And the chain. And the SEAT."],
 				["Norb", "There's a sandwich bag, tied to the frame. With a note in it."], ["Norb", "\"DEAR THIEF. HA HA. YOU CAN'T RIDE IT NOW. THE WHEEL IS HELPING SOME BEANS.\""], ["Norb", "He's TAUNTING me. In crayon. What sort of a MANIAC uses crayon?"]]},
 			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel.", "got": "The wheel was helping some beans. Who hides a thing, and leaves DIRECTIONS?", "talk": [
 				["Norb", "Beans. And they're growing up a bicycle WHEEL."], ["Norb", "Excuse me, beans. ...They let go. They were very nice about it."], ["Norb", "There's another bag. \"WRONG AGAIN, THIEF. THE CHAIN IS GUARDING A GATE.\""],
 				["Norb", "Who hides something, and then leaves DIRECTIONS?"], ["Norb", "...I would. But I'm THOROUGH."]]},
 			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town.", "got": "He dots his I's. They're CAPITALS. Nobody dots a capital. Nobody but ME.", "talk": [
-				["Norb", "One gate. No fence. And it's chained SHUT."], ["Norb", "Thirty years, and nobody's got through it. They've all gone ROUND."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
+				["Norb", "One gate. No fence. And it's chained SHUT."], ["Norb", "Thirty years, and nobody's got through it. They've all gone AROUND."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
 				["Norb", "And he dots his I's. They're CAPITALS. Nobody dots a capital."], ["Norb", "...I do."], ["Norb", "So he's been STUDYING me."]]},
 			{"at": "bi_seat", "place": "pudding", "hint": "\"UNDER A SMALL MAN.\" He'll be very small. And very comfortable.", "got": "\"YOU ARE VERY SMART. NOW PUT IT BACK.\" That's a very supportive THIEF.", "talk": [
 				["Norb", "Excuse me, sir. You're on my SEAT."], ["Norb", "He's not budging. He's a professional."], ["Norb", "I've given him a brick instead. He's higher up. He can see more CRIME."],
@@ -48,7 +48,7 @@ const CASES := [
 				["Norb", "There's one screw left over. There's ALWAYS one left over. That's how you know it's finished."], ["Norb", "The FACT FINDER rides again."], ["Norb", "It's smaller than I remember. ...EVERYTHING was bigger, then."], ["Norb", "Now. Who TOOK it?"]]},
 		],
 		"at": "@Mom", "place": "pudding", "hint": "Mom was home that day. Mom sees everything. She just doesn't SAY.", "talk": [
-			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it to bits, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
+			["Norb", "Mother. The bicycle. I've got a suspect."], ["Mom", "You FOUND it! Oh, honey."], ["Norb", "Somebody took it apart, and hid it in a hedge, and left NOTES."], ["Mom", "Mm hm. And who do you think that was, hon?"]],
 		"q": ["A raccoon", "ME", "The gnomes"], "right": 1,
 		"wrong": ["With a sandwich bag, sweetie? He'd have eaten the sandwich.", "", "Oh, they were home all day, hon. They don't get out."],
 		"after": [["Mom", "You'd read a book about bicycle thieves. So you hid it, where NOBODY could find it."], ["Norb", "..."], ["Norb", "And then I had a popsicle."], ["Mom", "And then you had a popsicle. And you came back out, and you screamed."],
@@ -769,7 +769,7 @@ class Fix extends Mini:
 		if wound >= 4.0 and stage_ == 1:
 			stage_ = 2
 			Sound.play("good")
-			said = "It goes ROUND. Now for the tire. It's flat."
+			said = "It goes AROUND. Now for the tire. It's flat."
 
 	func pump(down: bool) -> void:
 		if down == up or stage_ != 2 or air >= 1.0: return

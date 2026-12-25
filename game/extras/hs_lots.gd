@@ -57,7 +57,7 @@ static func lot(p: Place, x: int, z: int, _facing: String, id: String, o := {}) 
 	n.set_meta("lot", id)
 	p.set_meta("hs_fronts", p.get_meta("hs_fronts", []) + [n])
 	solid(p, x0, z0, w, d, n)
-	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
+	p.houses[id] = {"rect": Rect2i(x0, z0, w, d), "o": {"roof": "none"}, "lines": [], "roof": null, "shell": n} # for his map
 	lamps(p, id, mid, {"style": style})
 	var door := Vector3(mid.x + q.door, 0, z0 + d)
 	var u := {"id": "hs_k_" + id, "name": "A front door", "reach": 1.5}
@@ -76,6 +76,7 @@ static func lamps(p: Place, id: String, mid: Vector3, look: Dictionary) -> void:
 		n.visible = false
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		l.append(n)
+	if p.houses.has(id): p.houses[id].lamps = l
 	var on := 17.6 + _roll(id, "home", 30) / 12.0
 	var off := 21.4 + _roll(id, "bed", 30) / 12.0
 	p.set_meta("hs_lamps", p.get_meta("hs_lamps", []) + [[id, l[0], l[1], on, off, off + (0.0 if _roll(id, "owl", 3) else 1.0 + _roll(id, "late", 30) / 10.0), 5.6 + _roll(id, "up", 20) / 12.0]])

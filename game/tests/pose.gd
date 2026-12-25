@@ -25,7 +25,9 @@ func _ready() -> void:
 		if c is CanvasLayer or c == g.ui:
 			c.visible = false
 	g.ui.visible = false
-	var p := g.place
+	var p := g.get_place("pudding")
+	g.place = p
+	g.stage.show_place(p)
 	var norb := p.person("Norb", 12.4, 37.4, 45)
 	norb.wear(Game.norb_look())
 	norb.position.y = 2.1

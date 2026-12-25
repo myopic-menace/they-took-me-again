@@ -113,6 +113,7 @@ static func door(s: Story, lot: String) -> bool:
 
 ## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
 static func first(s: Story, id: String) -> bool:
+	if G.special != "" or G.hero != "Norb": return false
 	for f: GDScript in _sorted():
 		if at(f.SIDE.id) >= ON and has(f, "first"):
 			if await f.call("first", s, id): return true
@@ -169,6 +170,12 @@ static func bearing(from: Vector3, to: Vector3) -> String:
 	var far := maxi(10, int(roundf(d.length() / 0.75 / 10.0)) * 10)
 	var way := "%s, and a bit %s" % [ns, ew] if absf(d.y) > absf(d.x) * 2.5 else "%s, and a bit %s" % [ew, ns] if absf(d.x) > absf(d.y) * 2.5 else ns + " " + ew
 	return "about %d steps %s" % [far, way]
+
+
+## For the robots: he goes and stands somewhere. Plenty of people only come out once he's near.
+static func nip(g: Game, at: Vector3) -> void:
+	g.norb.position = g.place.nearest_free(at)
+	Extras.people(g.place)
 
 
 # ================================================================ a test

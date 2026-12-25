@@ -60,7 +60,7 @@ const LOTS := {
 	"me1": "locked", "me2": "home", "me3": "locked", "me4": "locked",
 	"ge1": "locked", "ge2": "folk:rhonda", "ge3": "locked", "ge4": "home",
 	"be1": "home", "be2": "locked", "be3": "locked", "be4": "locked",
-	"ce1": "locked", "ce2": "locked", "ce3": "home:odell", "ce4": "locked",
+	"ce1": "locked", "ce2": "green", "ce3": "home:odell", "ce4": "locked",
 	"ne1": "locked", "ne2": "home:fish", "ne3": "locked", "ne4": "locked",
 	"pe1": "locked", "pe2": "locked", "pe3": "locked", "pe4": "home",
 	"M1": "shop:hw", "M2": "shop:do", "M3": "shop:vi", "M4": "shop:mu", "M5": "shop:th", "M6": "shop:ck", "M7": "shop:pt", "M8": "shop:fl",
