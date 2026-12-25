@@ -56,7 +56,7 @@ const AGAIN := {
 	"Local history. Four ": ["There's a whole chapter on the falls. They're four feet tall. It's a short CHAPTER.", "I'm in the index. \"Plunkett, N.: see Complaints.\""],
 	"UFOs. Filed under Fi": ["I moved one to Nonfiction. She'd moved it back before I sat DOWN.", "I've made notes in the margins. Somebody's made notes on my notes. They say \"Shh\"."],
 	"Ten cents a page. I'": ["It's warm. Somebody was just here. What did they need TWO of?", "There's one left in the tray. It's half of my chin."],
-	"212 files. Every one": ["I read the bicycle one. \"FOUND. DAMP. NO FURTHER QUESTIONS.\"", "There's one at the front with today's date on, and nothing else. He's getting AHEAD."],
+	"212 files. Every one": ["I read the bicycle one. \"FOUND. DAMP. NO FURTHER QUESTIONS.\"", "There's one at the front with today's date on it, and nothing else. He's getting AHEAD."],
 	"\"WANTED: A MAN.\" The": ["He's given him eyebrows. If I had eyebrows like that, I'd be in MOVIES.", "Somebody's drawn a pipe on him. He looks INNOCENT now."],
 	"Decaf, made at 6:05 ": ["I gave it a stir. The spoon's still going around.", "There's a second pot, behind it. It says \"BACKUP\"."],
 	"There's a pillow on ": ["There's a bumper sticker. \"MY OTHER CAR'S SLOWER.\"", "There's a box of donuts on the back seat. It's BUCKLED IN."],

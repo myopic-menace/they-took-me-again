@@ -150,15 +150,17 @@ const INSIDE := [
 
 ## What he could be thinking here and now, on top of what's already on the list.
 static func with(s: Story, l: Array) -> Array:
-	return l + _now(s, ANY) + _now(s, AT.get(G.place, []) if s.g.place == null or s.g.place.inside_house == "" else INSIDE)
+	return l + _now(s, ANY, s.g.weather.outside() and s.g.place.inside < 0) + _now(s, AT.get(G.place, []) if s.g.place == null or s.g.place.inside_house == "" else INSIDE)
 
 
-static func _now(s: Story, l: Array) -> Array:
+## sky: whether there's any day, night or rain to see where he is.
+static func _now(s: Story, l: Array, sky := true) -> Array:
 	var out: Array = []
 	for i in l.size():
 		if l[i][0] == "#": continue
 		var mark: String = l[i - 1] if i > 0 and l[i - 1][0] == "#" else ""
 		if mark == "#dad" and int(G.cases.get("solder", 0)) >= 0 or mark != "" and mark != "#dad" and not SmallTalk.now(s.g, mark): continue
+		if not sky and mark in ["#day", "#night", "#rain"]: continue
 		out.append(l[i])
 	return out
 
