@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_ladles"): f {n: 1} (found), t (when he last found one), in (he's been let in on it), job (what he does there), k (knocks since).
 
 const SIDE := {"id": "sd_ladles", "n": 3, "title": "The Handle Points The Way", "sticker": "pyramid",
-	"lead": "A ladle. In CHALK. There's an onion in the bowl, and the handle's pointing somewhere. That's not a drawing. That's DIRECTIONS.",
+	"lead": "A ladle. In CHALK. There's an onion in the bowl, and the handle's pointing somewhere. You don't give a drawing a HANDLE like that. It's DIRECTIONS.",
 	"truth": "It's a secret society, and I'm in it. That's all I'm saying. That's the OATH."}
 const PERCY := "Percy Ludlow"
 const SPOON := "Man With A Spoon"
@@ -26,13 +26,13 @@ const FACTS := ["Every secret society starts with somebody who couldn't get into
 ## [x, z, which way the handle goes, what's in the bowl, its color, which street, what he says]
 const ALL := [
 	[30.0, 71.0, "east", "an onion", "e8d8a8", "Gravy Boulevard", ""],
-	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "Another one. It's got a CARROT in it. Same hand. Whoever it is, they draw a very confident carrot."],
+	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "A CARROT. And there's something by the handle, in very small letters. \"NOT THAT WAY.\" I WAS looking that way. How did it KNOW?"],
 	[51.0, 121.0, "east", "a potato", "b08a5a", "Custard Street, at Spoon Lane", "There's a potato in this one. It might be a rock. It's got a FACE, so it's a potato."],
 	[88.0, 121.0, "east", "an ear of corn", "f0d04a", "Custard Street, the middle", "Somebody's done a hopscotch right over it. I had to do the hopscotch. It's the only way to READ it. Corn."],
 	[121.0, 121.0, "south", "a green bean", "6ab85a", "Custard Street, at Fork Lane", "A green bean. ONE. That's a very careful amount."],
 	[121.0, 149.0, "east", "a mushroom", "d8c8b8", "Noodle Street, at Fork Lane", "There's TWO here. This one's got a mushroom. The other one's got a pickle in it, and it's been crossed OUT. Hard."],
 	[177.0, 149.0, "south", "peas", "7ac84a", "Noodle Street, at Ladle Lane", "Peas. And it's on LADLE LANE. They're not even hiding it. That's how good they ARE."],
-	[177.0, 177.0, "south", "a slice of bread", "d8b078", "Pickle Street, at Ladle Lane", "It's a slice of bread. That's not an ingredient. That's a SIDE. So we're nearly there."],
+	[177.0, 177.0, "south", "a slice of bread", "d8b078", "Pickle Street, at Ladle Lane", "It's a slice of bread. You don't bring out the bread till the bowls are on the TABLE. So we're nearly there."],
 	[177.0, 205.0, "west", "a bay leaf", "5a8a4a", "Last Street", "A bay leaf. You put it in, and nobody knows what it does, and you take it OUT. It's a PASSWORD you can cook."],
 ]
 const WRONG := [118.2, 149.0] # the one that's crossed out, beside number five

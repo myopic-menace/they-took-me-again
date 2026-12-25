@@ -4,7 +4,7 @@ extends RefCounted
 ## turns up at a time, and it waits. If he doesn't come across it, there's another, up to three. Most have no arrow: what he knows so far is in the corner and in The Files, in his words.
 ##
 ## One mission, one file, sd_<name>.gd, hooked in by having these (all static). Plans and endings: docs/spoilers/sides-SPOILERS.md
-##   const SIDE := {"id": "sd_x", "n": 1 (its turn, 2.5 comes between two and three), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
+##   const SIDE := {"id": "sd_x", "n": 1 (its turn, 2.7 comes between two and three), "title", "lead", "sticker", "truth"}, and "ahead" if it comes as soon as it can
 ##   can(p) -> bool            whether everything it needs is on the map. Until then it isn't offered
 ##   note() -> Dictionary      what to do next: {"hint": words, "at": a thing's id if there's to be an arrow, "place": where}
 ##   got() -> Array            what he's found out, a line each, for its page
@@ -26,8 +26,41 @@ const MEDALS := {"sd_three": ["Good Neighbor", "I'm not HELPING. I'm investigati
 const FACTS := ["A good deed's the only crime with no motive. So I look into ALL of them.", "Every street's got somebody who takes in everybody's packages. That's not kindness. That's INTELLIGENCE.",
 	"In the old days a town had one telephone, and one person who listened in. We've still got the PERSON."]
 
+## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
+const ECHO := {
+	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My FIRST.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
+	"sd_ducks": {"Some Kid": "I can do a duck. QUACK. Are you hiring?", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
+	"sd_hydrants": {"Lady With A Leash": "Duchess won't go near the hydrants now, dear. She thinks they're ART."},
+	"sd_knock": {"One Peterson": "Somebody on Biscuit Street's doing percussion. All NIGHT.", "The Other Peterson": "I tapped on our wall last night. He tapped back. We're not discussing it."},
+	"sd_ticket": {"Jogging Man": "Can't stop! They TICKET you!", "Man With A Ladder": "I got a ticket for my ladder. Under \"make\", it says \"tall\"."},
+	"sd_ladles": {"Paperboy": "There's a chalk spoon on my own PORCH! What did I DO?", "One Peterson": "I went to the supper. I sat next to him. By accident."},
+	"sd_paper": {"The Other Peterson": "Have I got something on my back?", "Lady With A Leash": "Duchess has stripes, dear. It doesn't come out.", "Jogging Man": "Can't sit down! Don't TRUST it!"},
+	"sd_lodge": {"Man With A Ladder": "I've painted that lodge twice. They never let me do the back room. They passed the paint IN."},
+	"sd_sender": {"Some Kid": "I mailed myself a frog.", "One Peterson": "I'm refusing all my mail now. It's very FREEING."},
+	"sd_stand": {"Jogging Man": "Had the lemonade! I can't FEEL my knees!", "Man With A Ladder": "There was only one chair, so I got up the ladder. He says that's STANDING."},
+	"sd_boat": {"Lady With A Leash": "Duchess growled at the dentist's wall, dear. She LIKES walls.", "Man With A Ladder": "I hang all the pictures for City Hall. I never hung THAT one.", "Paperboy": "Lost! One bowl of fruit! Ask at the dentist's!"},
+	"sd_four": {"One Peterson": "Sixty-one to seven. One second left. I've got a good FEELING.", "Jogging Man": "I'm running it back! The whole FIELD!"},
+	"sd_misprint": {"Paperboy": "No mistakes today! I read it TWICE! It's awful!"},
+	"sd_key": {"Man With A Ladder": "I heard you've got the key to the city. Does it do GUTTERS?"},
+	"sd_whoever": {"Lady With A Leash": "Somebody left flowers on our step, dear. \"For whoever.\" We had a VOTE."},
+	"sd_stood": {"The Other Peterson": "Somebody took my picture. I hope they got the side that ISN'T his."},
+	"sd_career": {"Some Kid": "How do you KNOW?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
+	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
+}
+
 
 static func box() -> Dictionary: return Extras.box("sides")
+
+
+## What whoever's going by has to say about something he's finished, if they haven't said it yet.
+static func echo(who: String) -> String:
+	var said: Array = box().get("echo", [])
+	for id: String in ECHO:
+		if at(id) != DONE or not ECHO[id].has(who) or id + who in said: continue
+		if not box().has("echo"): box()["echo"] = []
+		box().echo.append(id + who)
+		return ECHO[id][who]
+	return ""
 static func files() -> Array: return Extras.files().filter(func(f: GDScript) -> bool: return f.get_script_constant_map().has("SIDE"))
 
 
@@ -218,5 +251,11 @@ static func robot(g: Game) -> void:
 		if not Cases.next(id).is_empty(): bad.call("%s won't shut" % id)
 	for f: GDScript in _sorted(): put(f.SIDE.id, ON if f.can(g.place) else NONE)
 	if done() + listed().size() > 0: await g.play(Cases.Files.new())
+	for id: String in ECHO:
+		if file(id) == null: bad.call("nobody knows what %s is" % id)
+		for who: String in ECHO[id]:
+			if not Life.PASSING.has(who): bad.call("%s never goes by" % who)
+			put(id, DONE)
+			if echo(who) == "" or echo(who) == ECHO[id][who]: bad.call("%s doesn't say it once" % who)
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
