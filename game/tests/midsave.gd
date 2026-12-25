@@ -166,6 +166,26 @@ func about_town() -> void:
 		await g.go("pudding", "square")
 		await secs(1.0)
 	check(all.call() < had + 12, "the parks aren't put out again on top of themselves: %d things, and it was %d" % [all.call(), had])
+	# a night job he only looks in on isn't a day gone by
+	g.set_hour(14.0, true)
+	await secs(3.0)
+	var days := func() -> Array: return [Eats.day(), int(Services.box().get("day", 0)), TownDays.day()]
+	var before: Array = days.call()
+	pressing = true
+	await Nights.go_to(g.story, "lib")
+	pressing = false # or he clocks in
+	await secs(3.0)
+	pressing = true
+	await Nights._leave(g.story)
+	pressing = false
+	await secs(3.0)
+	check(G.hour > 13.9 and G.hour < 14.5 and days.call() == before, "looking in on a night job takes no time in town: %s, and it was %s, at %.1f in %s" % [days.call(), before, G.hour, g.place.key])
+	# what there is to do in the yard turns up while he's in town
+	g.norb.position = g.place.nearest_free(Vector3(100, 0, 68))
+	for q: Array in [[3.05, false], [3.5, true], [4.05, false], [4.3, true]]:
+		Seasons.box()["t"] = fposmod(q[0] - Seasons.START, 4.0) / 4.0 * Seasons.YEAR
+		await secs(1.5)
+		check(g.place.things.has("sn_yard") == q[1], "%s in the yard at %.2f" % ["something" if q[1] else "nothing", q[0]])
 	# two jobs that both have something to say at doors
 	Sides.put("sd_dish", Sides.ON)
 	Sides.put("sd_hydrants", Sides.ON)

@@ -36,6 +36,7 @@ static func letter() -> Dictionary: return box().get("letter", {})
 ## Which day it is. A new one starts at midnight, wherever he was, and whenever the clock's gone back.
 static func day() -> int:
 	var b := box()
+	if Extras.box("nights").has("hour"): return int(b.get("d", 0)) # a night job has a clock of its own, and he may walk out
 	var slept := Hours.days() - int(b.get("m", Hours.days()))
 	b.m = Hours.days()
 	if slept > 0: b.d = int(b.get("d", 0)) + slept
