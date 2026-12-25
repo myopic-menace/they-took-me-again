@@ -21,9 +21,9 @@ const TALK := {
 	PASTOR: [
 		[[PASTOR, "Norbert Plunkett! Sit anywhere. The front row's still got the plastic on."], ["Norb", "I'm only looking at the WINDOW."], [PASTOR, "Everybody's only looking at the window, dear. Have a roll."]],
 		[["Norb", "Why's it called Second Helpings?"], [PASTOR, "The first church burned down in 1911. It was the potluck."], ["Norb", "What did they do?"], [PASTOR, "They built this one. And then they had the potluck."]],
-		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a shelf for it, dear."]],
+		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a SHELF for it."]],
 		[["Norb", "What's behind that door?"], [PASTOR, "Folding chairs."], ["Norb", "How MANY?"], [PASTOR, "Two hundred and six. We're a church of forty. We like to be ready."]],
-		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell, dear."]]],
+		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell. It's for ringing."]]],
 	DARLENE: [
 		[[DARLENE, "You're Mom Plunkett's boy. With the RADIO."], ["Norb", "How do you know about the radio?"], [DARLENE, "Hon, I live in a tin box. I pick you up on my TOASTER."]],
 		[["Norb", "It says Shady Acres. There isn't any shade."], [DARLENE, "There aren't any acres, either. It's the \"and\" that's holding it up."], ["Norb", "There isn't an \"and\"."], [DARLENE, "Well, THERE you go."]],

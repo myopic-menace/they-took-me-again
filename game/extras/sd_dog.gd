@@ -37,7 +37,7 @@ const BOOK := [
 const AFTER := [
 	[[HIM, "We did the whole route on Tuesday. It took us till Wednesday."], ["Norb", "Did you get to the BUTCHER?"], [HIM, "He came out to meet us. He'd shut the shop."]],
 	[["Norb", "Does he like it in here?"], [HIM, "He's got four laps. He only had the one, before."], [HIM, "Alma's been giving him her sandwich. He's playing her."]],
-	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "Son, I'd say he'd want his privacy."]],
+	[[HIM, "He still goes off on his own, now and then. I don't ask."], ["Norb", "Do you want me to TAIL him?"], [HIM, "I'd say he'd want his privacy."]],
 ]
 const PATS := ["He's a very serious dog. He gave me one wag. I felt like I'd been PROMOTED.", "He's got a quarter in his collar. I didn't touch it. It's OPERATIONAL.", "He leaned on me. He's heavy. It's like being TRUSTED by a sofa."]
 
@@ -220,7 +220,7 @@ static func _him(s: Story) -> void:
 		await g.talk(AFTER[k % AFTER.size()])
 		return
 	if not has("knows"):
-		await g.talk([[HIM, "Mind the window, son. I'm expecting somebody."]])
+		await g.talk([[HIM, "Mind the window. I'm expecting somebody."]])
 		return
 	g.lock()
 	await g.talk([["Norb", "Is that your DOG?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."]] + ([] if not has("holds") else [["Norb", "He gave me the LEASH. At the fire house. I didn't ask for it."], [HIM, "Did he, now? He doesn't do that for just anybody."], [HIM, "He did it to me, the first day. I'd thought I was the one getting a dog."]]) + [

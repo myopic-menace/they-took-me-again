@@ -25,7 +25,7 @@ const NEAR := 2.2
 const AFTER := [
 	[[HIM, "I've put them up in the hall. In order. I go for a walk every morning, and I don't get wet."]],
 	[["Norb", "Did you ever get the house?"], [HIM, "We got a smaller one. She said the other had too much roof."], ["Norb", "It DOES. It leaks."], [HIM, "She'd have liked to know that."]],
-	[[HIM, "Would you take one of me, son? With the umbrella?"], ["Norb", "I haven't got a CAMERA."], [HIM, "That's all right. You just look, and I'll hold still."]],
+	[[HIM, "Would you take one of me, young man? With the umbrella?"], ["Norb", "I haven't got a CAMERA."], [HIM, "That's all right. You just look, and I'll hold still."]],
 ]
 
 static var _prints := {} # {which: its picture}, made from the town when it's first wanted
@@ -126,7 +126,7 @@ static func _clement(s: Story) -> void:
 		sub()["k"] = k + 1
 		await g.talk(AFTER[k % AFTER.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[HIM, "Do you know this town, son?"], ["Norb", "I've been WATCHING it. For years."], [HIM, "Then maybe you can tell me what these are of. They were my wife's. Estelle's. She always had a camera. She took hundreds."], [HIM, "And not one of me. I did ask. She'd say, \"I've got plenty of you.\" Then she'd laugh."],
+		await g.talk([[HIM, "Young man. Do you know this town?"], ["Norb", "I've been WATCHING it. For years."], [HIM, "Then maybe you can tell me what these are of. They were my wife's. Estelle's. She always had a camera. She took hundreds."], [HIM, "And not one of me. I did ask. She'd say, \"I've got plenty of you.\" Then she'd laugh."],
 			["Norb", "There's something on the backs."], [HIM, "Oh, she wrote on everything. But I can't make out what she was pointing it AT. There's a street, and there's a bit of sky. My eyes aren't up to it."], ["Norb", "Then somebody's got to go and STAND there."], [HIM, "Would you? It's a lot of walking."], ["Norb", "Sir, this is what I'm FOR."]])
 		Sides.begin(g, SIDE.id)
 	elif out(): await g.talk([[HIM, "Any luck?"], ["Norb", ["I've only just STARTED.", "There's a man in one. With an umbrella. It's probably NOTHING.", "There's TWO of them. In matching umbrellas. Did Estelle have any ENEMIES?", "It's a network. Three men, that I know of. Sir, you might want to sit DOWN.", "There's a fourth. They've got a LUNCH program. Don't answer the door."][mini(done(), 4)]], [HIM, ["She'd have liked you. She liked a person who stood still.", "In this town? You'd be surprised how many there were.", "She wasn't fond of her hairdresser.", "I'm on a bench, son.", "I never do. It's generally for her."][mini(done(), 4)]]])

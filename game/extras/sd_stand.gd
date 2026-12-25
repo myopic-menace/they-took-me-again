@@ -15,7 +15,7 @@ const AT := [-13.0, 43.0]
 
 const WHO := {
 	"Roberta": {"id": "hall", "where": "City Hall", "form": "Form 12-B", "word": "STAND", "print": "\"Form 12-B. For any stand. That is, anything that folks stand at.\"",
-		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B, hon. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you SIGN it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's WRONG with it?"], ["Roberta", "That's what they'd be clearing."]],
+		"ask": [["Norb", "I'm here about a lemonade stand."], ["Roberta", "Form 12-B. That's any stand. A stand's anything that folks stand at. It's right there in the print."], ["Norb", "And you SIGN it?"], ["Roberta", "Soon as the hospital's cleared the lemonade."], ["Norb", "What's WRONG with it?"], ["Roberta", "That's what they'd be clearing."]],
 		"can": ["Make the table shorter", "Put out a CHAIR", "Move it next door"], "right": 1,
 		"no": ["Then they'd stoop, hon. Stooping's still standing. It's just sadder.", "", "Then next door needs a permit. And they've only just painted."],
 		"yes": [["Norb", "What if there's a CHAIR?"], ["Roberta", "Then they'd be..."], ["Norb", "They'd be SITTING."], ["Roberta", "..."], ["Roberta", "Well, that isn't a stand at all. That's furniture."], ["Roberta", "Thirty-one years I've handed that form out. You're the first one who ever read down as far as the verb."]]},

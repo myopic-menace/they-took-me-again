@@ -189,7 +189,7 @@ static func _rosa(s: Story) -> void:
 			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
 		sub()["rosa"] = true
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
-	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient, hon. Or somebody who worked there."]])
+	elif not (has("v") and has("a")): await g.talk([[ROSA, "I've looked at everybody in this town who starts with a V. There's a Vernon. He's six."], ["Norb", "Who'd wait at a bus for sixty YEARS?"], [ROSA, "Somebody very patient. Or somebody who worked there."]])
 	else:
 		if not has("told"):
 			sub()["told"] = true
@@ -214,7 +214,7 @@ static func _there(s: Story, w: String) -> void:
 	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody HERE."], ["Alma", "No. I'm used to that part."]])
 	if one == "":
 		sub()["first"] = w
-		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "Son, it's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
+		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "It's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
 		Sides.found(g, SIDE.id, "One of them's staying put. Now for the other one.")
 		return
 	g.lock()

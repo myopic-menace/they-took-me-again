@@ -176,7 +176,7 @@ static func _inspect(s: Story) -> void:
 		[DOT, "What do you want on your plate?"]])
 	var i := await g.ask(PLATES)
 	g.hush()
-	await g.talk(PLATED[i] + [[DOT, "Hold still. It's just the two screws."], ["Norb", "SCREWS?"], [DOT, "Into the COAT, hon."]])
+	await g.talk(PLATED[i] + [[DOT, "Hold still. It's just the two screws."], ["Norb", "SCREWS?"], [DOT, "Into the COAT."]])
 	Sound.play("whir")
 	sub()["plate"] = i + 1
 	_screw(g)
@@ -251,7 +251,7 @@ class Inspection extends Mini:
 	const CALLS := ["HORN!", "BRAKES!", "LEFT SIGNAL!", "RIGHT SIGNAL!", "WIPERS!"]
 	const KEYS := ["g_up", "g_down", "g_left", "g_right", "g_use"]
 	const RIGHT := ["Huh. That's a horn.", "They work. I'd get them looked at.", "Good. I can see that from here.", "Good. Other cars should do that.", "That's the wipers. I've seen worse on a bus."]
-	const WRONG := ["Nope. That's your %s.", "That was a %s, hon.", "I said one thing. I got a %s."]
+	const WRONG := ["Nope. That's your %s.", "That was a %s.", "I said one thing. I got a %s."]
 	const IS := ["horn", "brake", "left signal", "right signal", "wiper"]
 	const MANY := 14
 	const LATE := "Slow off the line. Next."
