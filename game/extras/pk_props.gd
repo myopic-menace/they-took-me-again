@@ -194,7 +194,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for z: float in [-1.3, 1.3]: m.cyl(v(x, 0, z), 0.08, 0.07, 0.5, WOOD, 1, 0, 8)
 		"pk_stones": # flat ones, the good kind
 			m.size = v(0, 0, 0)
-			for i in 9: m.ball(v(sin(i * 2.2) * 0.3, 0.02 + i % 3 * 0.02, cos(i * 1.7) * 0.22), v(0.11, 0.025, 0.08), STONE.darkened(0.05 * (i % 4)), 13, 0, 4, 8)
+			m.swept(v(0, 0.004, 0), 1.4, 1.1)
+			for i in 9: m.ball(v(sin(i * 2.2) * 0.3, 0.02 + i % 3 * 0.02, cos(i * 1.7) * 0.22), v(0.11, 0.025, 0.08), STONE.darkened(0.05 * (i % 4)), 13, 0.02, 4, 8)
 		"pk_rings": # on the water
 			m.size = v(0, 0, 0)
 			ring(m, Vector3.ZERO, 0.3, 0.02, Color("d8ecf0"), 14)

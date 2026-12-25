@@ -83,5 +83,7 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
   0.3 across the middle is `Color(green, 0.15)`. Pattern 6 stays green all year, for hedges and pines.
 - In winter pattern 19 (water) freezes over and stays free of snow, so a pond he can't cross can always be seen: use it for all water. Ground that
   isn't grass shows through the snow, so give a path a pattern of its own (12, 13, 14). Pattern 23 is corn: green, and then straw.
+- Anything small and flat, or white, is lost in the snow: put `m.swept(mid, wide, deep)` under it, a bare patch that's only there while there's snow, and give
+  the thing itself a glow of 0.02 or more, which snow doesn't settle on. `Seasons.white(place)` says whether there's any about.
   Paint roads with pattern 7 whichever way they go: the ground works out which way the tire tracks run.
 - Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
