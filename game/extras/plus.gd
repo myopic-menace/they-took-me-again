@@ -195,7 +195,7 @@ const MIXED := {
 		"after": [["Gleeb", "WE HAVE A MAILBOX NOW. WE HAVE A LIBRARY CARD."], ["Norb", "But you were FRIGHTENED of this town."], ["Sploosh", "YES. THEY ASKED HOW WE WERE. EVERY DAY. AND ONE DAY WE TOLD THEM."], ["Norb", "What happened?"], ["Sploosh", "THERE WAS A PIE."], ["Norb", "..."], ["Norb", "It's always a PIE."]],
 		"truth": "They came for a weekend, and somebody was nice to them, and now they've painted the hall. That's the most frightening thing that's ever happened in that house.",
 		"post": ["HAUNTED HOUSE NOW JUST A HOUSE", "\"We like the ceiling,\" say residents", "The fair has lost its scariest ride to a couple who only wanted somewhere quiet. Visitors may still go around, if they take their shoes off, and ask about the hall."]},
-	"star": {"clue": [1, [["Norb", "I need the star again. I know, the asterisk. July, 1990. It was Mom. It was ME."], ["Ms. Quill", "That was the old star, Norbert. It fell off in the spring. This one's new. Second drawer."], ["Norb", "\"DINER OWNER SEEN ON LADDER WITH GLITTER.\" ...GLITTER?"]]],
+	"star": {"clue": [1, [["Norb", "I need the star again. I know, the asterisk. July, 1984. It was Mom. It was ME."], ["Ms. Quill", "That was the old star, Norbert. It fell off in the spring. This one's new. Second drawer."], ["Norb", "\"DINER OWNER SEEN ON LADDER WITH GLITTER.\" ...GLITTER?"]]],
 		"q": ["It's MY MOTHER. And technically me.", "It's a REAL star. It FELL.", "It's a GOLD star. It's for being GOOD."], "right": 2, "wrong": ["We took that one down, sugar. She's paid it off.", "It's from the craft store, hon. It fell off a shelf.", ""],
 		"after": [["Wanda", "The health man gave us ten out of ten. First time ever. He said it was the coleslaw."], ["Norb", "So you put up a STAR."], ["Wanda", "I never got one at school, sugar. I thought, well, I've got a ladder."], ["Norb", "..."], ["Norb", "It's a bit crooked."], ["Wanda", "I know it is."], ["Norb", "Leave it. It's EXCELLENT."]],
 		"truth": "It isn't hiding anything. Wanda gave herself a gold star. She'd waited forty years for somebody else to do it.",
@@ -350,8 +350,11 @@ static func mix(c: Dictionary) -> Dictionary:
 			if m.has(f): n[f] = m[f]
 		n.stops = c.stops.duplicate()
 		var s: Dictionary = c.stops[m.clue[0]].duplicate()
+		if s.has("turn"): # it's all in what he works out there, and he's worked it out
+			for f: String in ["mini", "play", "then"]: s.erase(f)
 		s["then" if s.has("then") else "talk"] = m.clue[1]
 		n.stops[m.clue[0]] = s
+		n.erase("doubt")
 	else: # the same as it was, but not in the same order
 		var l: Array = range(c.q.size())
 		var by := absi(k.hash())

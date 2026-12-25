@@ -1,0 +1,16 @@
+# What came of the quick cases (SPOILERS)
+
+**N.P.** After three loose ends he wonders who that is. After six he's sure: some poor man the whole town is plotting against. He mails him a warning. It's delivered to his own house. Anybody he asks tries very hard not to say (`game/extras/np.gd`).
+
+**A few minutes after** (`game/extras/afters.gd`):
+- pie: the Sheriff left a dollar under the plate. The note says "For the thief."
+- tenders: Wanda asks how tall her freezer is.
+- fedora: Steve can't see the sky.
+- pump: why there's no pump three. The sign man charged by the number.
+- mayor: Dobbs is still in line for that sandwich.
+- book: somebody's pencilled "He'll like this part."
+- birds: Gerald went up three times today.
+- bingo: gold glitter in the cruiser's vents.
+- star: the photo's in Mom's purse. She can see him in it.
+
+**Working it out** (`game/extras/turns.gd`): crossing out who it can't be, putting it in order, holding a lie up against the file.

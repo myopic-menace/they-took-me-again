@@ -788,6 +788,9 @@ func _case(k: String) -> void:
 		await Tips.finish(self)
 		return
 	await _case_talk(c.talk)
+	if c.has("doubt"): # one last thing to work out, before he says it
+		await g.play(Chores.play(c.doubt.mini))
+		await _case_talk(c.doubt.then)
 	g.lock()
 	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
 	var first := true
@@ -826,6 +829,7 @@ func _case(k: String) -> void:
 	G.flags["case_" + k] = true
 	G.looked.erase("either_" + k)
 	await Standing.close(self, c, first)
+	await Np.think(self)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
