@@ -60,10 +60,10 @@ static func sim(p: Place) -> void:
 	p.house("sim", 51, 24, 29, 14, {"roof": "none", "c": "20303a", "p": 14})
 	p.room("sim", "Options", 51, 24, 29, 14, Color("1c2a34"), 14, Color("28404c"), 14)
 	p.door(62, 24, 0, {"id": "sm_gate", "name": "Options", "lock": "There's a yellow box in front of it. With EYES.", "c": "2a6a5a", "style": "ship"})
-	var names := [["MOM VOLUME", "3", 56.4], ["GRAVITY", "ON", 72.0], ["NORBS", "1", 76.6], ["DIFFICULTY", "HARDEST", 67.4]]
+	var names := [["MOM VOLUME", "3", 56.4], ["BEING RIGHT", "2%", 72.0], ["NORBS", "1", 76.6], ["DIFFICULTY", "HARDEST", 67.4]]
 	for i in 4:
 		var x: float = names[i][2]
-		p.put("sm_slider", x, 25.4, 0, {"t": names[i][0], "u": names[i][1]}, u("sm_s%d" % i, ["Mom volume", "Gravity", "Number of Norbs", "Difficulty"][i], "", {"reach": 1.9}))
+		p.put("sm_slider", x, 25.4, 0, {"t": names[i][0], "u": names[i][1]}, u("sm_s%d" % i, ["Mom volume", "Being right", "Number of Norbs", "Difficulty"][i], "", {"reach": 1.9}))
 		var hold := Node3D.new()
 		hold.position = Vector3(x, 0, 25.4)
 		p.add_child(hold)
