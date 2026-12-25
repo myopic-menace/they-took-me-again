@@ -386,7 +386,7 @@ func _cake() -> void:
 	if shut("butter"): await say("Norb", "There's a little me on the top. In BUTTER. He's holding up very well.")
 	if shut("people"):
 		await say("Kiran", "Okay. Everybody shut up. He only does it once.")
-		Sound.play("click")
+		Sound.play("tick")
 		g.hush()
 		await g.wait(0.6)
 		await say("Big Dennis", "HAPPY BIRTHDAY. DEAR. NAME. GOES. HERE.")
