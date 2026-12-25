@@ -342,7 +342,7 @@ static func _go(g: Game, dt: float) -> void:
 				if ev.got >= 6:
 					g.bark(ev.q[4] if g.place.folk.has(ev.q[0]) and g.place.folk[ev.q[0]].position.distance_to(me) < 9.0 else "That's %d. I'll put them through the mail slot." % ev.got)
 					won(g, ev.q[0], "%d of 10" % ev.got, "%s: \"%s\"" % [ev.q[0], ev.q[4]])
-				else: missed(g, "It was windy. %s lost %s. They're in the pond. The ducks have been going through them." % [ev.q[0], ev.q[1]], "They've gone. The wind's got them. The wind's got EVERYTHING on us now." if ev.got > 0 else "")
+				else: missed(g, "It was windy. %s lost %s. They're in the pond. The frogs have been going through them." % [ev.q[0], ev.q[1]], "They've gone. The wind's got them. The wind's got EVERYTHING on us now." if ev.got > 0 else "")
 		"chicks":
 			for b: Dictionary in (ev.birds as Array).duplicate():
 				var n: Node3D = b.n

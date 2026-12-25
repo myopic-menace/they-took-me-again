@@ -28,7 +28,7 @@ const CALLED := {"feet": "ON THEIR FEET", "food": "BEEN EATING", "fluff": "ON TH
 ## [id, the name of the case, what the Sheriff says, [where it happened, what he sees], [where the trail goes, what he sees], what it was for, in anybody's words]
 const CRIMES := [
 	["gnome", "The Gnome That Went Swimming", "Somebody put one of Ida's gnomes in the duck pond. In a little life jacket.",
-		["idapic", "There's a portrait of him, on the wall. And a gap on the lawn. And a very small towel, folded."], ["duckpond", "He's in the middle. He's on an inflatable ring. The ducks have made him their KING."],
+		["idapic", "There's a portrait of him, on the wall. And a gap on the lawn. And a very small towel, folded."], ["duckpond", "He's in the middle. He's on an inflatable ring. He's the best duck that pond's ever HAD."],
 		"He'd been looking at that pond for forty years. Somebody had to take him."],
 	["flamingo", "Lamp, Interrupted", "Steve's reported a lamp. Not missing. EXTRA. He's got one more than he had.",
 		["stevelamps", "Eleven, twelve, thirteen. Thirteen lamps. One of them's got a bow on it."], ["stevebox", "There's a receipt in the mailbox. \"ONE LAMP. NO REASON.\""],
@@ -40,7 +40,7 @@ const CRIMES := [
 		["statue", "It's been wrapped around him four times. It's been tucked IN. That's not vandalism, that's PARENTING."], ["pigeon", "The pigeon's got one too. It's to scale."],
 		"He's out there in all kinds of weather. He's got nobody. He's BRONZE."],
 	["milk", "Who Moved The Dumpster?", "The diner's dumpster's gone six feet to the left. It weighs a ton. Nobody heard a thing.",
-		["dinerbin", "Six feet, exactly. There's a chalk line. There's a chalk line, and a little \"X\", and \"BETTER VIEW\"."], ["alleycat", "The alley cat saw it all. He's sitting where the dumpster was. He's in the SUN."],
+		["dinerbin", "Six feet, exactly. There's a chalk line. There's a chalk line, and a little \"X\", and \"BETTER VIEW\"."], ["alleycat", "The alley cat saw it all. He went over, and he sat where the dumpster was. He's come back PLEASED."],
 		"The cat likes the sun there. It was in his way. That's all it was. It took me till four."],
 	["swings", "The Swing's Been Oiled", "The swing at the pond doesn't squeak anymore. We've had complaints. People liked the squeak.",
 		["swing", "It's silent. It's so SMOOTH. I went back and forth nine times, to be sure. That's evidence."], ["busstop", "There's an oil can under the bench at the bus stop. It's got a label. \"SWING. DOOR. KNEE.\""],
@@ -165,7 +165,7 @@ const ASKS := ["Where were you last night? And who SAW you?", "Routine questions
 const SECRETS := ["I was at a dance class. I'm the one who holds the coats. Don't tell anybody.", "I was in the car, singing. For two hours. I did the high part.", "I was practicing my signature. In case.",
 	"I went to the drive-in, and I cried at the snack ad.", "I was learning to whistle. I'm nearly there. Don't make me show you.", "I was at home, writing a poem. It's about soup. It isn't FINISHED.",
 	"I was lying on the kitchen floor. It's cool, and it's quiet. You should try it.", "I was trying on hats. ...I look terrible in hats. You're so LUCKY.", "I was in the ball pit, at the mall. It shuts at nine. I was in it till ten past.",
-	"I was getting a haircut. I didn't like it. This is the second one.", "I was at the pond. I read to the ducks. We're on chapter four.", "I was lost. I was one street from home. I'd rather it didn't get around.",
+	"I was getting a haircut. I didn't like it. This is the second one.", "I was at the park. I read to the ducks. We're on chapter four.", "I was lost. I was one street from home. I'd rather it didn't get around.",
 	"I was at the drugstore, reading all the birthday cards. I had something in my eye.", "I was asleep by seven. On a FRIDAY.", "I was driving around with a cake on the seat. I'd put the seat belt on it. I ate it in the end.",
 	"I was learning to juggle. That's where the eggs went.", "I was calling a radio show. I hung up. I called back to say sorry."]
 ## When it wasn't anybody. [what it was, how he knows, what the Sheriff says]
@@ -306,7 +306,7 @@ static func thing(id: String) -> String:
 
 
 const THINGS := {"idapic": "Mrs. Hendershot's front room", "duckpond": "the duck pond", "stevelamps": "Regular Steve's lamps", "stevebox": "Steve's mailbox", "copier": "the library copier", "microfilm": "the microfilm reader, in the library",
-	"statue": "the statue, in the square", "pigeon": "the pigeon in the square", "dinerbin": "the dumpster behind the diner", "alleycat": "the alley cat, by the lanes", "swing": "the swings, by the pond", "busstop": "the bus stop",
+	"statue": "the statue, in the square", "pigeon": "the pigeon in the square", "dinerbin": "the dumpster by the diner", "alleycat": "the alley cat, by the lanes", "swing": "the swings, by the pond", "busstop": "the bus stop",
 	"newsbox": "the newspaper box, on Maple Street", "trophies": "the trophy case, at the lanes", "watertower": "the water tower", "pump4": "pump four, at the gas station", "copcar": "the Sheriff's cruiser", "fizz": "the Fizz machine, outside Circuit Barn",
 	"balls": "the bowling balls, at the lanes", "lanepad": "lane thirteen", "mayor": "the mayor, in the square", "parts": "the parts, in Circuit Barn", "gassign": "the gas station sign", "dinerfridge": "the diner's refrigerator", "jukebox": "the jukebox, in the diner",
 	"mower": "Steve's mower", "gnome0": "Mrs. Hendershot's gnomes", "normbin": "our own trash can", "cooler": "the cooler, in the gas station", "shed": "our own shed", "dish": "my own satellite dish", "tapes": "the tapes, in Circuit Barn", "arcade": "Space Raccoon, in Circuit Barn",

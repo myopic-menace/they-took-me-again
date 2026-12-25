@@ -6,7 +6,7 @@ extends Verity
 const GUIDE := "Museum Guide"
 const DIG := [["bp_lids", "Go through the Tupperware", "In the kitchen. Right behind her. ACT NATURAL.", "tupper"],
 	["bp_glove", "Search her dresser", "Her room. Hospital corners. Leave no TRACE.", "momdresser"],
-	["bp_car", "Look over her car", "In the driveway. 214 miles. In THIRTY years.", "momcar"]]
+	["bp_car", "Look over her car", "In the driveway. 214 miles. In TWENTY SEVEN years.", "momcar"]]
 const ASK := [["bp_ida", "Ask Mrs. Hendershot about Mom", "Next door. She's got it in WRITING.", "@Mrs. Hendershot"],
 	["bp_quill", "Ask Ms. Quill what Mom reads", "At the library, on Maple Street. You are what you BORROW.", "@Ms. Quill"],
 	["bp_dale", "Ask the Sheriff if she's got a record", "Next to the library. EVERYBODY'S got a record.", "@Sheriff Buckley"]]
@@ -72,7 +72,7 @@ func _car() -> void:
 	if G.did("bp_car"):
 		g.bark("It smells like tuna, and pine, and somewhere ELSE.")
 		return
-	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. Both of them."]])
+	await talk([["Norb", "Two hundred and fourteen miles. Since 1991. And they're all to the hairdresser."], ["Norb", "So how's she getting to BOWLING? It's every WEEK."], ["Norb", "There's something under the visor. It's a parking permit. It's round. It's PURPLE."], ["Norb", "\"MILD STREET. GUEST. NO HOVERING.\""], ["Norb", "There's no Mild Street in Pudding Falls. I've got every street on a MAP. ALL of them."]])
 	_found("bp_car")
 
 
