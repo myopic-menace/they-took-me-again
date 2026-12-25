@@ -13,6 +13,7 @@ const SIDE := {"id": "sd_key", "n": 9, "title": "The Key To The City", "sticker"
 const FACTS := ["For nine years, City Hall was twenty minutes from LUNCH. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no AGENDA.",
 	"A key's only a very short map, of ONE thing."]
 const TURNS := 12
+const HIM := "Ansel, at City Hall" # the shop sends its own one home when nobody's near
 const WINDS := ["It won't go in. It's too BIG. This is a key for a door you'd have to walk UP to.", "It went in a bit, and stopped. I said \"sorry\". I don't know who TO.", "No. That's one lock I can cross off. It's a big TOWN.",
 	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right SHAPE. It's like trying to post a trumpet."]
 const ROBERTA := [["Roberta", "Folks have started looking up, on the way in."], ["Norb", "And?"], ["Roberta", "Now they know how long they've been waiting. I've had four complaints."], ["Norb", "...I'm sorry."], ["Roberta", "Don't be. I've been here since before it stopped, hon. It's nice to know when it's five."]]
@@ -156,11 +157,10 @@ static func _wind(s: Story) -> void:
 	g.lock()
 	g.ui.fade(1.0, 0.4)
 	await g.wait(0.5)
-	p.drop("Ansel")
 	var at := p.nearest_free(Vector3(c.x + 13.0, 0, c.y + 14.6))
-	p.person("Ansel", at.x, at.z, 30)
+	p.person("Ansel", at.x, at.z, 30, "stand", HIM)
 	g.norb.position = p.nearest_free(Vector3(c.x + 14.8, 0, c.y + 14.4))
-	g.face(g.norb, p.folk.Ansel)
+	g.face(g.norb, p.folk[HIM])
 	g.ui.fade(0.0, 0.5)
 	if not sub().has("met"): await g.talk([["Ansel", "There you are! I was starting to wonder."], ["Norb", "You're EARLY."], ["Ansel", "I'm what?"], ["Norb", "You got here before ME."], ["Ansel", "..."], ["Ansel", "You know what he wished for? Every week, for forty-four years?"], ["Norb", "What?"], ["Ansel", "That I'd be on time."],
 		["Norb", "..."], ["Ansel", "Don't tell him. He'll want his dimes back."], ["Ansel", "Go on. Twelve turns. You count. I'm no good at it, I get to talking."]])
@@ -168,7 +168,7 @@ static func _wind(s: Story) -> void:
 	var how := await g.play(Winding.new())
 	if how <= 0.0:
 		await g.talk([["Ansel", "Take your time, son. It's not going anywhere. It's famous for it."]])
-		p.drop("Ansel")
+		p.drop(HIM)
 		g.loose()
 		return
 	Sound.play("clunk")
@@ -191,7 +191,7 @@ static func _wind(s: Story) -> void:
 		await g.wait(0.9)
 	g.cam_back()
 	await g.talk([["Ansel", "Would you listen to that."], ["Norb", "It isn't on the hour. Why's it RINGING?"], ["Ansel", "It's got nine years to say, son. Let it."], ["Ansel", "..."], ["Ansel", "You hang on to that key. I'd only be late."], ["Norb", "You WEREN'T, though."], ["Ansel", "No."], ["Ansel", "I wasn't, was I?"]])
-	p.drop("Ansel")
+	p.drop(HIM)
 	g.loose()
 	Purse.earn(g, 12, "A dollar a turn. It's what they paid his father.")
 	Sides.finish(g, SIDE.id)
