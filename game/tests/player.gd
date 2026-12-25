@@ -162,7 +162,6 @@ func _process(_dt: float) -> void:
 		return
 	var to := g.story.goal_id()
 	if part != "" and id == "after": to = g.story.case_id()
-	if id == "dc_siege": to = "dc_pot_in" # nobody nods off next to the coffee
 	var spot: Variant = g.place.things[to].at if g.place.things.has(to) else g.place.spots.get(to)
 	if spot == null:
 		stick(Vector2.ZERO)

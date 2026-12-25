@@ -518,7 +518,7 @@ const TOWN := [
 		"at": "@Wanda", "place": "pudding", "hint": "Wanda wants a word about the beans. At the Greasy Comet.", "talk": [["Wanda", "I've got thirty eight pounds of this stuff left, hon. What do I DO with it?"]],
 		"q": ["\"BURN it.\"", "\"Sell it after eight PM.\"", "\"Give it to Brad.\""], "right": 1,
 		"wrong": ["It won't burn. I tried a bit. It just SIGHED.", "", "He'd stop altogether. He's only just running as it IS."],
-		"after": [["Wanda", "\"Goodnight Joe.\" With a biscuit. Oh, that's lovely. That's a whole MENU."], ["Norb", "I'll want a cut."], ["Wanda", "You can have a biscuit."], ["Norb", "...That's a cut."]],
+		"after": [["Wanda", "\"Goodnight Joe.\" With a cookie. Oh, that's lovely. That's a whole MENU."], ["Norb", "I'll want a cut."], ["Wanda", "You can have a cookie."], ["Norb", "...That's a cut."]],
 		"truth": "It wasn't the end of the world. It was half price beans. But for about two hours, the only thing between this town and a very long nap was ME, with a water cannon and a brick of coffee from 1999. Nobody's going to put up a statue. I checked.", "end": "Nobody will say what they were all doing up at four in the morning. Mom said bingo. Dot said bowling. There's glitter on the Sheriff. GLITTER. And a note on the bingo hall door. \"REHEARSAL 2. EVERYBODY SHOUT IT TOGETHER THIS TIME. N.P.\" Shout WHAT?"},
 
 	{"id": "goose", "from": 7, "needs": ["vote"], "gift": "goosefedora", "title": "A Day In Office", "lead": "Where does the mayor GO all day? Nobody knows. Nobody's asked. I'm going to follow him, from dawn till dusk. Undercover. I've got a BUSH.",
