@@ -17,7 +17,7 @@ const CASES := [
 		"doubt": {"mini": "turns:mom", "then": [["Norb", "They're all TRUE. Every one. She's INNOCENT."], ["Mom", "Is that good, sweetie?"], ["Norb", "It's a disaster. I used the big paper."]]},
 		"q": ["It's a very tidy BURGLAR", "The basement's doing it ITSELF", "It's ME. In my SLEEP."], "right": 2,
 		"wrong": ["He'd have taken something, hon. He wouldn't have left a coaster.", "It's had thirty years to start, sweetie.", ""],
-		"after": [["Norb", "Who knows which \"Law Duck\" I like? ME. Who's got feet like that? ME."], ["Mom", "You did the dishes in March. With your eyes shut. You did the insides of the cups."], ["Norb", "Why didn't you SAY anything?"], ["Mom", "Well, you'd have stopped."],
+		"after": [["Norb", "Who knows which \"Law Duck\" I like? ME. Who's got feet like that? ME."], ["Mom", "You did the dishes in March. With your eyes shut. You did the insides of the cups."], ["Norb", "Why didn't you say anything?"], ["Mom", "Well, you'd have stopped."],
 			["Norb", "..."], ["Mom", "You could've asked me to help, you know. With the case. Before you did the chart."], ["Norb", "You were the SUSPECT."], ["Mom", "I'd have been good, though."], ["Norb", "...You can hold the string on the next one."], ["Mom", "I'll get my coat."]],
 		"truth": "It's me. I get up at three, I put everything away, and I've never once thanked myself. I accused my mother, with a chart. She's asked to keep it.",
 		"end": "There was a note in my sandal this morning. \"DO YOUR SOCKS. N.P.\" So now he's been in my HOUSE.",

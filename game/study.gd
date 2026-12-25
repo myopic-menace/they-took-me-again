@@ -16,13 +16,13 @@ const LIST := [
 ]
 ## Regular Steve reads everything they send home.
 const HEARD := [
-	[["Regular Steve", "I HAVE HEARD ABOUT LAUGHTER. HA. HA. HA. WHERE DO YOU PUT IT WHEN YOU ARE DONE."], ["Norb", "...Who TOLD you about that?"]],
+	[["Regular Steve", "I HAVE HEARD ABOUT LAUGHTER. HA. HA. HA. WHERE DO YOU PUT IT WHEN YOU ARE DONE."], ["Norb", "...Who told you about that?"]],
 	[["Regular Steve", "THAT IS A NICE FEDORA."], ["Norb", "It's a TRILBY."], ["Regular Steve", "ONE SECOND. I WILL TELL THEM ONE SECOND."]],
 	[["Regular Steve", "AFTER YOU."], ["Norb", "We're OUTSIDE, Steve."], ["Regular Steve", "I HAVE THE WHOLE DAY FREE."]],
 	[["Regular Steve", "I CAME TO THIS TOWN FOR A REASON. THEN I WENT THROUGH A DOOR."], ["Norb", "When was that?"], ["Regular Steve", "EIGHT YEARS AGO."]],
 	[["Regular Steve", "WELP."], ["Norb", "You're off, then?"], ["Regular Steve", "NO. I JUST LIKE TO SAY IT."]],
 	[["Regular Steve", "I AM HIDING."], ["Norb", "You're standing right in FRONT of me."], ["Regular Steve", "AND YET IT TOOK YOU ALL DAY."]],
-	[["Regular Steve", "HOW WAS HE. DID HE LIKE THE TENDER."], ["Norb", "How do you know about the TENDER?"], ["Regular Steve", "WHAT TENDER. WELP."]],
+	[["Regular Steve", "HOW WAS HE. DID HE LIKE THE TENDER."], ["Norb", "How do you know about the tender?"], ["Regular Steve", "WHAT TENDER. WELP."]],
 ]
 const MAT := Vector3(7.4, 0, 32.4)
 
@@ -252,9 +252,9 @@ func steps() -> Array:
 			_stood(Vector3(57.0, 0, 5.6), 180.0)
 			await _open(Vector3(55.8, 0, 6.6), 8.5)
 			await say("Plorb", "Experiment Five. Restraint. There is a screen. On the screen, somebody will be wrong.")
-			await say("Norb", "Wrong about WHAT?")
+			await say("Norb", "Wrong about what?")
 			await say("Plorb", "Everything. And you will not correct them.")
-			await say("Norb", "For how LONG?")
+			await say("Norb", "For how long?")
 			await say("Plorb", "One minute.")
 			await say("Norb", "...I'd like to speak to my MOTHER.")
 			g.hush()

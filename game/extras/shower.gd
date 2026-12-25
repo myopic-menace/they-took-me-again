@@ -251,13 +251,13 @@ func _steps() -> Array:
 				if G.did("sh_law"):
 					await talk([["Sheriff Buckley", "It's a family matter, son. I'm staying out of it. I've met your mother."]])
 					return
-				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "..."], ["Norb", "What did she SAY?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
+				await talk([["Norb", "Dale. I've been at that sink since the summer. I've got squatter's RIGHTS."], ["Sheriff Buckley", "It's not a crime to wash in a sink, Norbert. I looked into it."], ["Norb", "HA!"], ["Sheriff Buckley", "I looked into it because your mother called."], ["Norb", "..."], ["Norb", "What did she say?"], ["Sheriff Buckley", "She said you'd be along at ten past, and would I be kind about it."]])
 				s.done("sh_law"),
 			"@Ms. Quill": func() -> void:
 				if G.did("sh_note"):
 					await talk([["Ms. Quill", "Shh. It still ends the same way, Mr. Plunkett."]])
 					return
-				await talk([["Norb", "Have you got anything on how showers are BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a DIFFERENT one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
+				await talk([["Norb", "Have you got anything on how showers are BAD for you? It's for a friend. He's a cathedral."], ["Ms. Quill", "\"A History of Soap.\" Seven hundred pages."], ["Norb", "And how does it end?"], ["Ms. Quill", "Everyone lives longer."], ["Norb", "...Have you got a different one?"], [null, "stamp"], ["Norb", "You've stamped my SLEEVE. It says \"OVERDUE\"."], ["Ms. Quill", "Does it."]])
 				s.done("sh_note")},
 		"after": func() -> void:
 			await talk([["Norb", "Nobody. NOBODY'S on my side. Not even the DUCK."], ["Norb", "...I'll just have to get the tenders another way."]])
@@ -322,7 +322,7 @@ func _steps() -> Array:
 		"run": func() -> void:
 			g.norb.wear(Game.norb_look())
 			g.ui.fade(0.0, 0.9)
-			await talk([[null, "cheer"], ["Norb", "What's everybody DOING here?"], [MOM, "The window was open, hon."], ["Norb", "What window?"], [MOM, "You did eleven songs."]]),
+			await talk([[null, "cheer"], ["Norb", "What's everybody doing here?"], [MOM, "The window was open, hon."], ["Norb", "What window?"], [MOM, "You did eleven songs."]]),
 		"on": {
 			"@Mom": func() -> void: await talk([[MOM, "There he is. You did the high bit, hon. Your dad never got the high bit."]]),
 			"@Regular Steve": func() -> void: await talk([["Regular Steve", "YOU WENT INTO THE WATER BY CHOICE. AND YOU CAME OUT WITH A SONG. IS THAT WHERE THEY ARE KEPT."]]),
@@ -354,7 +354,7 @@ func _knobs() -> void:
 	if G.did("sh_f_knobs"):
 		g.bark("It's JUST right. I'm not touching it. Nobody touch it.")
 		return
-	await talk([[BOSS, "HOT IS COLD. COLD IS HOT. THERE IS A DELAY."], ["Norb", "How LONG a delay?"], [BOSS, "LONG ENOUGH."]])
+	await talk([[BOSS, "HOT IS COLD. COLD IS HOT. THERE IS A DELAY."], ["Norb", "How long a delay?"], [BOSS, "LONG ENOUGH."]])
 	await g.play(Knobs.new())
 	await talk([["Norb", "It's... nice. It's actually sort of NICE."], [BOSS, "..."], ["Norb", "It didn't like that."]])
 	s.done("sh_f_knobs")

@@ -17,7 +17,7 @@ const HATS := [["dy_helmet", "The Crash Hat", "It's a colander. It's got a numbe
 const CASES := [
 	{"id": "derby", "from": 2, "needs": ["concon"], "sticker": "question", "post": ["EMPTY CART LAST AGAIN", "Forty sixth year running", "Cart 13 came in last in the Gravy Hill Derby on Saturday, as it has every year since 1972. There was nobody in it. \"There's never anybody in it,\" said a spokesman. \"It's a lovely tidy finish, though.\""], "title": "Cart 13", "lead": "The same cart's come LAST in the soapbox derby for forty six years. And there's NOBODY IN IT.",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's outside Circuit Barn. There's a BATHTUB on his van.", "talk": [["Kiran", "Dude. Do you want a bathtub?"], ["Norb", "What's WRONG with it?"], ["Kiran", "Nothing. It's got wheels. It's for the soapbox derby. My cousin was going to drive it, but he saw the hill."], ["Norb", "The derby with the EMPTY CART? Cart THIRTEEN?"], ["Kiran", "I guess? It comes in last every year. It's kind of nice."], ["Norb", "It's kind of a GHOST, Kiran."], ["Kiran", "...So do you want the bathtub?"]], "story": "dy_in"}],
+			{"at": "@Kiran", "place": "pudding", "hint": "Kiran's outside Circuit Barn. There's a BATHTUB on his van.", "talk": [["Kiran", "Dude. Do you want a bathtub?"], ["Norb", "What's wrong with it?"], ["Kiran", "Nothing. It's got wheels. It's for the soapbox derby. My cousin was going to drive it, but he saw the hill."], ["Norb", "The derby with the EMPTY CART? Cart THIRTEEN?"], ["Kiran", "I guess? It comes in last every year. It's kind of nice."], ["Norb", "It's kind of a GHOST, Kiran."], ["Kiran", "...So do you want the bathtub?"]], "story": "dy_in"}],
 		"at": "@Mom", "place": "pudding", "hint": "Elmer won't say WHY. I'll ask Mom. She knows everybody who's ever had a cart.", "talk": [["Mom", "There's hay in your hat, honey."], ["Norb", "I came LAST, Mother. On PURPOSE. With a man called Elmer."], ["Mom", "Oh, how IS he?"], ["Norb", "He's done it for forty six years. He could WIN. Why would anybody want to come LAST?"]],
 		"q": ["He's measuring the hill. For THEM", "He's old. It doesn't go any faster", "So that nobody else has to"], "right": 2,
 		"wrong": ["With a cushion, honey?", "He drove an ambulance for thirty years. He goes slow when he wants to.", ""],
@@ -386,10 +386,10 @@ func _steps() -> Array:
 			await talk([["Norb", "That's a hill."], ["Kiran", "Yeah. It's mostly hill."]]),
 		"on": {
 			"@Mavis": func() -> void:
-				await talk([["Mavis", "Name?"], ["Norb", "Norb Plunkett. I'm here about Cart THIRTEEN."], ["Mavis", "Everybody is, hon. You racing, or standing in the way?"], ["Norb", "Who drives it?"], ["Mavis", "Nobody. It's on the list when I get here, and it's last when I go home. I've got a stamp for it."], ["Norb", "And you've never LOOKED?"], ["Mavis", "I've got forty kids and nine ducks to look at."],
+				await talk([["Mavis", "Name?"], ["Norb", "Norb Plunkett. I'm here about Cart THIRTEEN."], ["Mavis", "Everybody is, hon. You racing, or standing in the way?"], ["Norb", "Who drives it?"], ["Mavis", "Nobody. It's on the list when I get here, and it's last when I go home. I've got a stamp for it."], ["Norb", "And you've never looked?"], ["Mavis", "I've got forty kids and nine ducks to look at."],
 					["Mavis", "You're number twenty four. Get your cart right at the bench, then come to the line."]])
 				s.done("dy_told"),
-			"@Elmer": func() -> void: await talk([["Elmer", "Don't mind me. I'm just the hay."], ["Norb", "Have you seen who's in THIRTEEN?"], ["Elmer", "Can't say I have. And I've been here since the first one."]]),
+			"@Elmer": func() -> void: await talk([["Elmer", "Don't mind me. I'm just the hay."], ["Norb", "Have you seen who's in thirteen?"], ["Elmer", "Can't say I have. And I've been here since the first one."]]),
 			"@Trent": func() -> void: await talk([["Trent", "Norm. Is that a bathtub?"], ["Norb", "It's a RACING bath."]]),
 			"@Dolores": func() -> void: await talk([["Dolores", "Is there somebody in Thirteen? I've always been in front of it, dear. I couldn't tell you."]]),
 			"@Some Kid": func() -> void: await talk([["Some Kid", "It's a ghost. My cousin touched it and he got a COLD."], ["Norb", "Finally. A witness."]]),
@@ -405,7 +405,7 @@ func _steps() -> Array:
 				if not G.did("dy_built"):
 					g.bark("Bench first. The front's only on with HOPE.")
 					return
-				await talk([["Mavis", "Feet in, elbows in! Ready!"], ["Norb", "How do I STOP?"], ["Mavis", "GO!"]])
+				await talk([["Mavis", "Feet in, elbows in! Ready!"], ["Norb", "How do I stop?"], ["Mavis", "GO!"]])
 				g.lock()
 				var at := await down(0, ["Some Kid", "Trent", "Dolores"], {"short": 0.85})
 				if at == 1: _prize()

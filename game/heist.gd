@@ -133,8 +133,8 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {
-			"@Ms. Quill": func() -> void: await _hired("Ms. Quill", [["Norb", "You're the BRAIN. I need blueprints. Guard rotations. Every way in and out."], ["Ms. Quill", "I've got the leaflet."], ["Norb", "Where did you GET that?"], ["Ms. Quill", "The front desk. It's got a map on it. There's a word search."], ["Norb", "She's ALREADY been inside. She's TERRIFYING."]]),
-			"@Dot": func() -> void: await _hired("Dot", [["Norb", "You're the wheels. You keep the engine running. When I come out, we GO."], ["Dot", "I'm not leaving it running. That's four dollars an hour."], ["Norb", "What do you DRIVE?"], ["Dot", "A tow truck."], ["Norb", "How fast does it go?"], ["Dot", "Depends what's on the back."]]),
+			"@Ms. Quill": func() -> void: await _hired("Ms. Quill", [["Norb", "You're the BRAIN. I need blueprints. Guard rotations. Every way in and out."], ["Ms. Quill", "I've got the leaflet."], ["Norb", "Where did you get that?"], ["Ms. Quill", "The front desk. It's got a map on it. There's a word search."], ["Norb", "She's ALREADY been inside. She's TERRIFYING."]]),
+			"@Dot": func() -> void: await _hired("Dot", [["Norb", "You're the wheels. You keep the engine running. When I come out, we GO."], ["Dot", "I'm not leaving it running. That's four dollars an hour."], ["Norb", "What do you drive?"], ["Dot", "A tow truck."], ["Norb", "How fast does it go?"], ["Dot", "Depends what's on the back."]]),
 			"@Gus": func() -> void: await _hired("Gus", [["Norb", "Gus. You're the MUSCLE."], ["Gus", "I've got a bad shoulder."], ["Norb", "Then you're the DISTRACTION."], ["Gus", "I could bring a cow."], ["Norb", "..."], ["Norb", "What would the cow DO?"], ["Gus", "Same as she always does."], ["Norb", "It's PERFECT. They'll never see it coming. It'll be right THERE."]]),
 			"fj_model": func() -> void:
 				if G.did("fj_planned"): return
@@ -169,7 +169,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": {
-			"@Dot": func() -> void: await talk([["Dot", "You've got till midnight. Then I'm going to bed."], ["Norb", "What happens at MIDNIGHT?"], ["Dot", "I go to bed."]]),
+			"@Dot": func() -> void: await talk([["Dot", "You've got till midnight. Then I'm going to bed."], ["Norb", "What happens at midnight?"], ["Dot", "I go to bed."]]),
 			"@Gus": func() -> void: await talk([["Gus", "She's in position."], ["Norb", "She's eating the lawn."], ["Gus", "That's the position."]]),
 			"fj_front": func() -> void: await talk([["Norb", "The front door. There's a sign on it. \"WELCOME.\" ...That's a THREAT."], ["Norb", "And there's a light on. Somebody's left it on to make it look like somebody's IN. That's what WE do."]]),
 			"fj_cow": func() -> void: await talk([[null, "moo"], ["Norb", "She's a PROFESSIONAL."]]),
@@ -292,7 +292,7 @@ func _label() -> void:
 	await say("Ms. Toque", "Princess Fedora. It was a ladies' hat, for thirty years. The men copied it.")
 	await say("Norb", "It's a TRAP!")
 	await say("Ms. Toque", "It's a museum, dear. We're open till midnight. It's Late Night Thursday.")
-	await say("Norb", "...What about the GUARDS?")
+	await say("Norb", "...What about the guards?")
 	await say("Night Guard Phil", "We've been trying to give you a map.")
 	await say("Night Guard Bill", "You were doing so well with the crawling. We didn't like to say.")
 	await say("Norb", "The First Fedora was for a LADY.")

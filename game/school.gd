@@ -71,7 +71,7 @@ func steps() -> Array:
 			await say("Mr. Moss", "Ah. Plunkett. Sit down, sit down. We kept your desk.")
 			await say("Norb", "I'm just here for my diploma.")
 			await say("Mr. Moss", "And you'll have it. You're one credit short.")
-			await say("Norb", "In WHAT?")
+			await say("Norb", "In what?")
 			await say("Mr. Moss", "Gym.")
 			await say("Norb", "...I'll take the case to the SUPREME COURT.")
 			await say("Mr. Moss", "One night. Quiz, lunch, and gym. Everybody here's short of something.")
@@ -91,7 +91,7 @@ func steps() -> Array:
 			g.lock()
 			await say("Norb", "\"N.P. WAS HERE.\" ...\"N.P. IS STILL HERE.\" I wrote that in DETENTION.")
 			await say("Mr. Moss", "Pencils up. It's a pop quiz.")
-			await say("Norb", "What's it ON?")
+			await say("Norb", "What's it on?")
 			await say("Mr. Moss", "Everything.")
 			g.hush()
 			await g.play(Exam.new())
@@ -134,7 +134,7 @@ func steps() -> Array:
 			if G.did("n_tray"):
 				g.bark("He's given me five. The rule's THREE. He winked.")
 				return
-			await g.talk([["Mr. Moss", "Next. Tenders, or tenders?"], ["Norb", "...Aren't you my TEACHER?"], ["Mr. Moss", "Teacher's gone home. I'm lunch."], ["Norb", "You've got the same MUSTACHE."], ["Mr. Moss", "It's a popular mustache. Keep the line moving."], ["Norb", "I'm the only one IN it."]])
+			await g.talk([["Mr. Moss", "Next. Tenders, or tenders?"], ["Norb", "...Aren't you my teacher?"], ["Mr. Moss", "Teacher's gone home. I'm lunch."], ["Norb", "You've got the same MUSTACHE."], ["Mr. Moss", "It's a popular mustache. Keep the line moving."], ["Norb", "I'm the only one IN it."]])
 			s.done("n_tray"),
 		"@Brad": func() -> void: await g.talk([["Brad", "Uh. This table's for guys who lift, bro."], ["Regular Steve", "I HAVE LIFTED A LAMP."], ["Brad", "...Steve's in. You can have the end, if you want. Nobody ever takes the end."], ["Norb", "I'll think about it."]]),
 		"@Dot": func() -> void: await g.talk([["Dot", "I'm writing a poem. \"Pump four. There is no more.\""], ["Norb", "That's beautiful, Dot."], ["Dot", "It's a stock report."]]),
@@ -176,7 +176,7 @@ func steps() -> Array:
 			await say("Mr. Moss", "Dodgeball. You don't have to win, Plunkett. You've just got to still be in the room when the bell rings.")
 			await say("Norb", "I've never been in the room when the bell RANG.")
 			await say("Mr. Moss", "I know. I've got the notes.")
-			await say("Norb", "What NOTES?")
+			await say("Norb", "What notes?")
 			Sound.play("ring")
 			g.hush()
 			var n := await g.play(Dodge.new())
@@ -221,7 +221,7 @@ func steps() -> Array:
 			await say("Mr. Moss", "Then somebody knocked. Wanted to finish her math. And I thought, well. I've HEARD all the lessons. I've been mopping behind them since 1996.")
 			await say("Norb", "Eleven years. On your OWN?")
 			await say("Mr. Moss", "Sixty three graduates. You'd make sixty four.")
-			await say("Norb", "Who PAYS you?")
+			await say("Norb", "Who pays you?")
 			await say("Mr. Moss", "Folks leave casseroles.")
 			await say("Norb", "Does the town know?")
 			await say("Mr. Moss", "Who do you think does the heating, son? Your mother's had the boiler going since Christmas.")
