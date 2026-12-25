@@ -47,6 +47,7 @@ static func make(which: String) -> Place:
 		_: Extras.place(which, p)
 	if G.hero != "Barb": # none of it had been printed yet
 		Prints.hang(p)
+	Streets.settle(p)
 	p.finish()
 	return p
 

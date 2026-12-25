@@ -193,6 +193,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		var id := "x_%s_%d_%d" % [kind, int(x * 10.0), int(z * 10.0)]
 		add_thing(id, n, Loot.CALLED.get(kind, kind.capitalize()), "", 0.75 + maxf(s.x, s.z) * 0.5)
 		things[id].kind = kind
+	if grid.region.size.x > 0 and _hangs(n): _hang_up(n) # it's all standing already
 	if not _parts.is_empty() and room_of(n.position + n.basis.z.normalized() * 0.3) < 0: # something new, since he got here
 		_sort_part(n)
 		for id: String in _round: _swap(id, true)
@@ -201,6 +202,35 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 
 func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -> void:
 	things[id] = {"node": n, "at": n.position, "name": name_, "reach": reach, "look": look}
+
+
+## Whether it hangs on a wall with nothing under it: a lamp by the door, a number, a sign. When the wall's cut down it can't stay.
+func _hangs(n: Node3D) -> bool:
+	if n.has_meta("wall"): return true
+	if not n is MeshInstance3D: return false
+	var box := (n as MeshInstance3D).get_aabb()
+	if n.position.y + box.position.y * n.scale.y < 0.6 or n.position.y >= 2.9 or box.size.z * n.scale.z > 0.9: return false
+	var out := n.basis.z.normalized()
+	var side := absf(out.x) > 0.7
+	var line := n.position.x if side else n.position.z
+	if absf(line - roundf(line)) > 0.26: return false
+	if not edges.has(Vector3i(roundi(line), floori(n.position.z), 1) if side else Vector3i(floori(n.position.x), roundi(line), 0)): return false
+	n.set_meta("wall", true)
+	return true
+
+
+## Which wall a thing that's been hung up since finish() goes with.
+func _hang_up(n: Node3D) -> void:
+	var out := n.basis.z.normalized() * 0.3
+	var r := room_of(n.position + out)
+	if r >= 0:
+		_indoors.append(_indoor(n, r))
+		if not _img.is_empty(): _hide_unseen(cell(n.position), 1)
+		return
+	var back := room_of(n.position - out)
+	if back < 0: return
+	_outdoors.append([n, rooms[back].house])
+	if rooms[back].house == inside_house: n.visible = false
 
 
 var _new := Rect2i() # round everything that's been put down since the paths were last worked out
@@ -309,7 +339,7 @@ func finish() -> void:
 		_tex.append(ImageTexture.create_from_image(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img)))
 	for n: Node3D in _still.get_children():
 		var over := false
-		if n.has_meta("wall") and room_of(n.position + n.basis.z.normalized() * 0.3) < 0:
+		if _hangs(n) and room_of(n.position + n.basis.z.normalized() * 0.3) < 0:
 			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
 			if back >= 0:
 				_outdoors.append([n, rooms[back].house])
@@ -328,11 +358,7 @@ func finish() -> void:
 		var r := room_of(at)
 		if r < 0 and (key != "lint" or n.find_children("*", "Label3D", true, false).is_empty() or (n.get_meta("size", Vector3.ONE) as Vector3).x > 7.0): # no rooms down there, but writing shows in the dark
 			continue
-		var hang: Variant = null
-		if n.has_meta("wall") and r >= 0:
-			var side := absf(n.basis.z.normalized().x) > 0.7
-			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
-		_indoors.append([n, cell(at), hang, n.find_children("*", "Label3D", true, false).map(func(l: Label3D) -> Array: return [l, l.modulate]), r >= 0 and houses[rooms[r].house].roof != null and _stands_out(n, houses[rooms[r].house].rect), rooms[r].house if r >= 0 else ""])
+		_indoors.append(_indoor(n, r))
 	if snow:
 		_white = open_air()
 		_tufts.clear()
@@ -345,6 +371,15 @@ func finish() -> void:
 			var mi := _many(tuft, l)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mi)
+
+
+## What _hide_unseen has to know about a thing: where it's seen from, the wall it's on, its words, and the house it's in.
+func _indoor(n: Node3D, r: int) -> Array:
+	var hang: Variant = null
+	if n.has_meta("wall") and r >= 0:
+		var side := absf(n.basis.z.normalized().x) > 0.7
+		hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
+	return [n, cell(n.position + n.basis.z.normalized() * 0.3), hang, n.find_children("*", "Label3D", true, false).map(func(l: Label3D) -> Array: return [l, l.modulate]), r >= 0 and houses[rooms[r].house].roof != null and _stands_out(n, houses[rooms[r].house].rect), rooms[r].house if r >= 0 else ""]
 
 
 ## The pattern to draw a square of ground with. A road that goes north to south is 24 in place of 7, so that the snow on it gets
@@ -895,10 +930,10 @@ func _fold(id: String, down: bool) -> void:
 		var q: Rect2i = houses[k].rect
 		var east: bool = q.position.x - r.end.x in range(-1, 5) and q.position.y < r.end.y and q.end.y > r.position.y
 		var south: bool = q.position.y - r.end.y in range(-1, 4) and q.position.x < r.end.x and q.end.x > r.position.x
-		if k == id or not east and not south: continue
+		if k == id or not east and not south and not _covers(houses[k], Rect2(r)): continue
 		var h: Dictionary = houses[k]
 		for o: Array in _outdoors:
-			if o[1] == k: (o[0] as Node3D).visible = not down
+			if o[1] == k and is_instance_valid(o[0]): (o[0] as Node3D).visible = not down
 		for n: Variant in [h.roof, h.get("shell")]:
 			if n is GeometryInstance3D: (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		for n: Variant in h.get("lamps", []): (n as Node3D).position.y = -50.0 if down else 0.0
@@ -906,6 +941,50 @@ func _fold(id: String, down: bool) -> void:
 			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
+
+
+	if not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
+	for n: Variant in houses[id].front: # what stands there casts its shadow, and that's all
+		if is_instance_valid(n): (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+## Whether a house is tall enough, and near enough, to be in the way of a room. The higher up its roof goes, the narrower it is.
+func _covers(h: Dictionary, r: Rect2) -> bool:
+	var shell: Variant = h.get("shell")
+	if h.roof == null and not is_instance_valid(shell): return false
+	var q := Rect2(h.rect).grow(0.45) # the roof hangs over
+	if r.position.x > q.end.x or r.position.y > q.end.y or q.position.x > r.end.x + 11.0 or q.position.y > r.end.y + 11.0: return false
+	var top: float = h.o.get("tall", TALL)
+	var peak := top + 0.5
+	var along := q.size.x >= q.size.y
+	if h.roof == null:
+		peak = ((shell as Node3D).transform * (shell as GeometryInstance3D).get_aabb()).end.y
+		top = maxf(TALL, peak - 3.0)
+	elif h.o.get("roof", "gable") == "gable": peak = top + minf(q.size.x, q.size.y) * 0.36
+	var over := r.grow(-0.1)
+	for i in 9:
+		var up := lerpf(0.0, top, i / 4.0) if i < 5 else lerpf(top, peak, (i - 4) / 4.0)
+		var in_ := 0.0 if i < 5 else (i - 4) / 8.2 * (q.size.y if along else q.size.x)
+		var part := q.grow_individual(0, -in_, 0, -in_) if along else q.grow_individual(-in_, 0, -in_, 0)
+		if over.intersects(Rect2(behind(Vector3(part.position.x, up, part.position.y)), part.size)): return true
+	return false
+
+
+## The trees and poles out of doors that he'd have to look through to see this house's floor.
+func _in_front(r: Rect2) -> Array:
+	var found := []
+	for n: Node3D in _still.get_children():
+		if not n is GeometryInstance3D or (n as GeometryInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON or n.position.x < r.position.x or n.position.z < r.position.y or n.position.x > r.end.x + 9.0 or n.position.z > r.end.y + 9.0: continue
+		if room_of(n.position) >= 0: continue
+		var box: AABB = n.transform * (n as GeometryInstance3D).get_aabb()
+		if box.end.y < 1.8: continue
+		var foot := Rect2(box.position.x, box.position.z, box.size.x, box.size.z).grow(-minf(box.size.x, box.size.z) * 0.15)
+		for i in 5:
+			var up := lerpf(maxf(box.position.y, 0.5), box.end.y * 0.9, i / 4.0)
+			if r.intersects(Rect2(foot.position - Vector2.ONE * 1.1316 * up, foot.size)):
+				found.append(n)
+				break
+	return found
 
 
 ## A line of a house's walls: whole, or cut down so he can be seen behind it. Cut down it still keeps the sun out.
@@ -926,7 +1005,7 @@ func _open_house(id: String, open: bool) -> void:
 	var h: Dictionary = houses[id]
 	if sky: _fold(id, open)
 	for q: Array in _outdoors:
-		if q[1] == id:
+		if q[1] == id and is_instance_valid(q[0]):
 			(q[0] as Node3D).visible = not open
 	if h.roof:
 		(h.roof as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if open else GeometryInstance3D.SHADOW_CASTING_SETTING_ON

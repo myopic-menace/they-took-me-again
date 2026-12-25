@@ -122,7 +122,7 @@ static func _spook(p: Place) -> void:
 	p.gap(12, 12, 1, 1)
 	p.window(6, 16, 0)
 	p.window(14, 16, 0, 2)
-	p.put("board", 11.6, 16.1, 0, {"t": "HAUNTED HOUSE (CLOSED: HAUNTED)", "w": 9.0, "c": "2a1a34", "tc": "8affc8", "px": 0.34}, {"free": true})
+	p.put("board", 9.1, 16.1, 0, {"t": "HAUNTED HOUSE (CLOSED: HAUNTED)", "w": 8.0, "c": "2a1a34", "tc": "8affc8", "px": 0.27}, {"free": true})
 	p.put("skeleton", 6.4, 7.6, 0, {}, u("skeleton", "Skeleton", "Plastic. There's a price tag on his hip. He was REDUCED."))
 	p.put("coffin", 10.0, 8.2, 0, {}, u("coffin", "Coffin", "Somebody's put a pillow in it. And a mint. On the pillow."))
 	p.put("cobweb", 5.4, 7.2, 0, {}, {"free": true})
@@ -137,7 +137,7 @@ static func _spook(p: Place) -> void:
 
 static func _stage(p: Place) -> void:
 	p.put("bandstand", 60.4, 40.8, 0, {}, {"free": true})
-	p.put("board", 60.4, 38.9, 0, {"t": "PUDDING FALLS HARVEST FAIR", "w": 8.6, "y": 2.4, "h": 0.8, "px": 0.44, "c": "2a4a3a", "tc": "ffe08a"}, {"free": true})
+	p.put("board", 60.4, 39.22, 0, {"t": "PUDDING FALLS HARVEST FAIR", "w": 8.6, "y": 2.4, "h": 0.8, "px": 0.44, "c": "2a4a3a", "tc": "ffe08a"}, {"free": true})
 	p.put("podium", 60.4, 41.8, 180, {}, u("fairpodium", "Podium", "There's a mic. It's on. Anybody could say ANYTHING.", {"reach": 1.7}))
 	for z: float in [46.0, 48.0]:
 		for x: float in [55.6, 58.8, 62.0, 65.2]:

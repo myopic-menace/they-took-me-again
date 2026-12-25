@@ -141,7 +141,7 @@ static func yard(p: Place, x: int, z: int, id: String, q: Dictionary, door: Vect
 	var side := -1 if dx - x > right - dx - 1 else 1 # where there's the most room
 	var a := x + 0.4 if side < 0 else dx + 1.4
 	var b := dx - 0.4 if side < 0 else right - 0.4
-	p.put("mailbox", dx + 1.6 if side < 0 else dx - 0.6, z + SIZE - 0.5, 0, {"c": ["50687c", "7a4a4a", "5a6a50", "3e3e48", "a88a4a"][_roll(id, "mail", 5)]})
+	p.put("mailbox", minf(dx + 1.6, right + 0.2) if side < 0 else dx - 0.6, z + SIZE - 0.5, 0, {"c": ["50687c", "7a4a4a", "5a6a50", "3e3e48", "a88a4a"][_roll(id, "mail", 5)]})
 	var fence: String = o.get("fence", HsParts.FENCES[_roll(id, "fence", HsParts.FENCES.size())])
 	if fence != "":
 		var c: String = ["d8d2c2", "d8d2c2", "b8a888", "8fa0a0"][_roll(id, "white", 4)]
