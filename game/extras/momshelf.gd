@@ -59,10 +59,13 @@ static func people(p: Place) -> void:
 
 
 static var _out := 0 # how many of them are on it
+static var _t := 0.0
 
 ## It fills up while he's out. Never while he's looking.
-static func tick(g: Game, _dt: float) -> void:
-	if g.place.key != "pudding": return
+static func tick(g: Game, dt: float) -> void:
+	_t -= dt
+	if _t > 0.0 or g.place.key != "pudding": return
+	_t = 1.0
 	var n := have().size()
 	if n == _out and (n == 0 or g.place.things.has(ID)): return
 	if g.norb.position.distance_to(Vector3(AT[0], 0, AT[1])) < 16.0: return
@@ -244,7 +247,7 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "square")
 	if g.place.things.has(ID): bad.call("it's there before there's anything on it")
 	Sides.put("sd_dish", Sides.DONE)
-	tick(g, 0.1)
+	tick(g, 2.0)
 	if not g.place.things.has(ID): bad.call("it isn't there")
 	g.norb.position = g.place.nearest_free(Vector3(AT[0] + 1.0, 0, AT[1]))
 	if g._in_reach(ID) > 90.0: bad.call("he can't reach it")
@@ -252,7 +255,7 @@ static func robot(g: Game) -> void:
 	await g.story.use(ID)
 	if fresh() != 0 or wants(ID) or mine() != 0: bad.call("he's looked at it, and it doesn't know")
 	Sides.put("sd_ducks", Sides.DONE)
-	tick(g, 0.1)
+	tick(g, 2.0)
 	if _out != 1: bad.call("it filled up while he was looking")
 	for id: String in THINGS: Sides.put(id, Sides.DONE)
 	if fresh() != THINGS.size() - 1: bad.call("%d new" % fresh())
