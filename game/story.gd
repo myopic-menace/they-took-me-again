@@ -2043,7 +2043,7 @@ func _two() -> Array:
 
 	{"id": "paid", "place": "pudding", "back": "diner", "goal": "Collect your wages from Wanda", "sub": "She's behind the counter, at the diner.", "at": "@Wanda", "need": ["paid"], "gives": ["cash"], "cast": func() -> void: _brad_booth("asleep"),
 		"on": {"@Wanda": func() -> void:
-			await g.talk([["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
+			await g.talk([[func() -> void: g.cam(Vector3(19.2, 0, 61.4), 7.0)], ["Wanda", "Well, he didn't leave."], ["Norb", "But he's not TALKING."], [func() -> void: g.cam_back()], ["Wanda", "Best eleven dollars I ever spent."], ["Norb", "My first paycheck. I should frame it. I should spend it immediately."]])
 			g.give("cash")
 			var k: Person = g.place.folk.get("Kiran")
 			if k == null:
