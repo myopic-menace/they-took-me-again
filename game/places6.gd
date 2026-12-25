@@ -43,7 +43,7 @@ static func lake(p: Place) -> void:
 static func _water(p: Place) -> void:
 	p.put("dockposts", 26.0, 15.0, 0, {}, {"free": true})
 	p.put("rowboat", 22.7, 16.4, 12, {}, u("rowboat", "Rowboat", "\"THE UNSINKABLE III\".", {"reach": 2.7, "free": true}))
-	p.put("swanboat", 30.6, 15.4, 200, {}, {"free": true})
+	p.put("swanboat", 29.0, 16.6, 200, {}, u("lakeswan", "Swan boat", "\"FOUR DOLLARS. SHE PULLS TO THE LEFT.\" She's got one eye on me. I can't see what the OTHER one's doing.", {"reach": 3.0, "free": true}))
 	p.put("swanboat", 33.2, 12.6, 160, {"c": "e8a8c0"}, {"free": true})
 	p.put("dessie", 10.6, 7.4, 60, {}, {"free": true})
 	for q: Array in [[6.0, 13.0], [15.6, 14.8], [33.4, 6.8], [22.0, 4.6]]:

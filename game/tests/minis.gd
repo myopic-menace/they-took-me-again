@@ -143,6 +143,15 @@ func _ready() -> void:
 				if m.three[0][2]: m.pick = 1
 				m.put()
 				m.step(0.1)
+			elif m is HoldThis.Hold:
+				m.auto()
+				for i in 200: m.step(0.05)
+			elif m is LakeSays.Shouts: m.auto(); m.step(2.4)
+			elif m is LakeSays.Swan:
+				for i in 160:
+					m.auto()
+					m.step(0.02)
+			elif m is LakeSays.Jinx: m.auto(); m.step(0.3)
 			elif m is HatSlips:
 				for i in 3:
 					m.auto()

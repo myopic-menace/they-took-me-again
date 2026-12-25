@@ -260,6 +260,27 @@ const SETS := {
 		"says": ["PLEASE WAIT", "UNTIL THIS GRASS IS UP.", "THERE IS NO NEED", "TO FORM A LINE."], "stray": ["LOST: ONE GLOVE. HAVE THE OTHER.", "PIANO LESSONS. BRING A PIANO.", "FREE KITTENS. ALL GONE.", "FOUND: ONE GLOVE.", "YARD SALE. YARD NOT FOR SALE.", "HAVE YOU SEEN THIS SIGN?"],
 		"good": ["It FITS. I knew it. I said GRASS, and it's grass.", "\"There is no need.\" No need for WHAT? Don't stop THERE!", "...Oh, for..."],
 		"no": ["That's off a different sign. This square's FULL of opinions.", "It doesn't fit. There's a gap you could mail a LETTER through.", "No. Follow the edge along. It goes up where the other one goes UP."]},
+	"shouts": {"kind": "shouts", "title": "SAY SOMETHING ELSE", "ask": "I've got about five good shouts in me. Then it's just WHEEZING. Pick the ones it can't fake.",
+		"last": "I've got ONE left.",
+		"says": [["TESTING! ONE! TWO!", "TESTING! ONE! TWO! THREE!", "It went AHEAD of me. It couldn't wait."], ["SHE SELLS SEASHELLS!", "SHE SHELLS... HELLO!", "It gave UP. An echo can't give up. It hasn't got the option."], ["BLESS YOU!", "THANK YOU!", "I heard it SNIFF. That's twice today I've been polite to a lake."],
+			["YOU'RE NOT AN ECHO!", "YOU'RE NOT AN ECHO!", "...That could go either WAY."], ["HA HA HA!", "HA.", "It didn't think that was FUNNY."], ["WHAT'S FOR LUNCH?", "WHAT'S FOR LUNCH? ...HAM!", "HAM. It's got HAM. There's a SANDWICH out there."], ["MARCO!", "POLO!", "...POLO. It said POLO. I never said POLO!"]]},
+	"swan": {"kind": "swan", "title": "FOG", "ask": "It's out there. I shout MARCO, and it has to say POLO. The louder it is, the nearer I am. That's SCIENCE.",
+		"far": ["That was a long way off. It sounded like a man in a CUPBOARD.", "It's getting LOUDER. I can hear it pedaling.", "That was right in my EAR!"], "weeds": [[250, 200], [400, 310], [560, 90], [330, 80]], "neck": [450, 200],
+		"bump": ["Excuse me. ...That was a LOG. It had a very long neck, for a log.", "It's that log again. It's LOOKING at me."], "found": "MARCO! ...POLO! ...OW!"},
+	"jinx": {"kind": "jinx", "title": "ONE OF US IS AN ECHO", "ask": "I just need to say ONE thing he wasn't about to say. How hard can it BE?",
+		"rounds": [["YOU COPIED ME!", "I WAS HERE FIRST!", "STOP DOING THAT!", "He said it WITH me. At the same TIME. He didn't even look up."], ["PINEAPPLE!", "FORTY ONE AND A HALF!", "MY MOM MAKES A GOOD HAM!", "How did he KNOW? He's always there, the second I open my MOUTH."],
+			["RUTABAGA! SIDEWAYS! BLUE!", "QUACK!", "I GOT STUCK IN A PHOTO BOOTH!", "He can only do it when I TALK. An echo can't go FIRST. It's got to wait for me."], ["WHAT AM I GOING TO SAY NEXT?", "SAY SOMETHING ELSE!", "NO, YOU SAY SOMETHING ELSE!", "It's no good. Every time I SAY something. If I'd only shut UP for a minute."], ["AAAAAAAAA!", "OOOOOOOOO!", "BANANAS!", "That's it. That's everything I KNOW."]],
+		"out": "(There's nothing left to say.)", "first": "...I HAD A SANDWICH IN THAT BOAT.", "won": "He went FIRST! I never said a WORD!"},
+	"hold": {"kind": "hold", "title": "HOLDING A STRING", "ask": "\"Hold this. Don't let go.\" That's all he said. I'm very good at INSTRUCTIONS.", "first": "This is EASY. I could do this all day.",
+		"wants": [["MY NOSE ITCHES.", "Let go to scratch it", "It's moved. It's behind my EAR now. It's TESTING me.", "It wasn't even an ITCH. It was a decoy. I've got it back."], ["A PAY PHONE'S RINGING.", "Let go to answer it", "Twenty rings. Somebody really wants to talk to a WALL.", "It was for somebody named Carol. I've got the string back."],
+			["FREE SAMPLES. ONE EACH.", "Let go to take one", "It was cheese. I could SMELL it. It was on a little STICK.", "It was cheese! It was WORTH it! I've got the string back."], ["A MAN'S WAVING AT ME.", "Let go to wave back", "He's stopped. He looks hurt. I NODDED, sir. I nodded as hard as I could.", "He wasn't waving at me. It was a TAXI. I've got it back."],
+			["IT MOVED. IT TUGGED.", "Let go if that was you", "It wasn't me. I'd have FELT it.", "It nearly got AWAY! It's got a head for corners!"], ["THERE'S A BUTTERFLY ON MY HAT.", "Let go to look at it", "I couldn't look. An old lady said it was BLUE.", "It's gone. It was only a leaf. I've got the string back."],
+			["WELL DONE! THAT'S IT!", "You can let go now", "It WASN'T it! Nobody SAID that! I nearly fell for my own THUMB!", "It WASN'T it! Who SAID that? Give me that STRING!"]],
+		"won": "That's my whole arm gone. He's left his CONE here. I'll just...", "lost": "I'm not built for this. But I know who IS. That CONE."},
+	"heldit": {"kind": "order", "title": "FIVE PAGES OF A NOTEBOOK", "ask": "No names. No times. Just who had it, and why they let GO. Put the shortest one first.",
+		"cards": ["LADY WITH A SANDWICH. She said no thank you. She wiped my face.", "MAN WITH A PHONE. Held it for one video. It was a video of him.", "WAITRESS. Longer than the phone man. Then her pie was done.", "POLICEMAN. Longer than a pie. He let go for lunch. He said sorry.", "TALL MAN, VERY LOUD. Lunch came. He didn't have any. STILL GOING."],
+		"last": "It's how LONG. It's how long they all held ON.", "no": ["No. Somebody on here had a PIE in, and somebody never even took the string.", "It isn't that. One of them let go for lunch, and one of them DIDN'T."]},
+	"chart": {"kind": "chart", "title": "SOME KID, GRADE THREE", "long": "That's ME. With an itchy NOSE. And it's not even near the TOP.", "short": "That's me. There was a lot going ON. There was a BUTTERFLY."},
 }
 
 
@@ -282,6 +303,11 @@ static func play(which: String) -> Mini:
 		"wish": return Suggest.Wish.new(o)
 		"shuffle": return TheLine.Shuffle.new(o)
 		"torn": return TheLine.Torn.new(o)
+		"hold": return HoldThis.Hold.new(o)
+		"chart": return HoldThis.Chart.new(o)
+		"shouts": return LakeSays.Shouts.new(o)
+		"swan": return LakeSays.Swan.new(o)
+		"jinx": return LakeSays.Jinx.new(o)
 		"slips": return HatSlips.new(o)
 		"reviews": return TwoStars.Reviews.new(o)
 		"peck": return TwoStars.Peck.new(o)
