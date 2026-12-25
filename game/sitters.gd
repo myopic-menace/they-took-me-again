@@ -3,7 +3,7 @@ class_name Sitters
 ## Somebody new: put a line in NEW and the painting in art/face-FILE.webp. tests/hands.tscn fails for anybody who has neither.
 
 ## Whoever is in NEW and hasn't been painted yet still has the drawn face. When they're all in, this goes to 0 and stays there.
-const WAITING := 231
+const WAITING := 226
 
 ## The same person at another time, in other clothes or on the phone.
 const SAME := {
