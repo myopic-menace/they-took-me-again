@@ -10,3 +10,5 @@
 **The end.** "So did you find him, hon? Your N.P.?" "Yeah. He was in here the whole time." The last card is Mrs. Hendershot's log: the basement light is off.
 
 Chapter ten needs 34 candles on that cake and a hole at the back nobody mentions. Wanda's "It's only iced on the front" is the clue.
+
+**Afterwards.** `Np.knew()`: every loose end in The Files that mentions N.P. gets his answer under it, in green. His birthday was already past (it's in October, before the party), and Mom says so.

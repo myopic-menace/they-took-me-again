@@ -4,7 +4,7 @@ extends Verity
 ## from Mom's yard sale, and her vacation is still in it. Story._all puts it in.
 
 const ASK := [["cf_kiran", "Borrow Kiran's slide projector", "By the jukebox, in the diner. He says it \"came with stuff in it\".", "@Kiran"],
-	["cf_dale", "Invite the Sheriff", "Next to the library. The authorities have to HEAR it.", "@Sheriff Buckley"],
+	["cf_dale", "Invite the Sheriff", "At the counter, in the diner. The authorities have to HEAR it.", "@Sheriff Buckley"],
 	["cf_ida", "Invite the press", "Mrs. Hendershot. Next door to home. She writes EVERYTHING down.", "@Mrs. Hendershot"]]
 const HINT := {"gnome0": ["NINE GNOMES", "Behold: NINE GNOMES. All looking up."], "duckpond": ["NO DUCKS", "This is a duck pond. Look how many DUCKS there aren't."], "stevebox": ["THE MAILBOX", "What kind of man's MAILBOX has to say he's human?"], "jukebox": ["ONE SONG", "Ninety nine buttons. Only ONE SONG."], "dinerfridge": ["THE PIES", "Exhibit P. For pies."], "stevetoilet": ["THE PLACE MAT", "That's a toilet. That's a PLACE MAT."]}
 
@@ -15,13 +15,19 @@ static func label(id: String, n: int) -> Array:
 
 func steps() -> Array:
 	return [
-		{"id": "cf_ask", "place": "pudding", "back": "diner", "hour": 14.0, "cast": s._lunch, "goal": ASK[0][1], "sub": ASK[0][2], "goals": ASK, "need": ASK.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return Suspect.next_of(ASK),
+		{"id": "cf_ask", "place": "pudding", "back": "diner", "hour": 14.0, "cast": _coffee, "goal": ASK[0][1], "sub": ASK[0][2], "goals": ASK, "need": ASK.map(func(q: Array) -> String: return q[0]), "at": func() -> String: return Suspect.next_of(ASK),
 			"run": func() -> void: g.bark("You don't just post proof like this. You hold a PRESS CONFERENCE."),
 			"on": {"@Kiran": _kiran, "@Sheriff Buckley": _dale, "@Mrs. Hendershot": _ida}},
-		{"id": "cf_show", "place": "pudding", "back": "porch", "hour": 20.0, "no_cases": true, "goal": "Start the press conference", "sub": "Outside the house. I've closed the road. I had a cone.", "at": "cf_proj", "need": ["cf_shown"], "cast": _stage, "verbs": {"cf_proj": "Dim the sun"}, "on": {"cf_proj": _show},
+		{"id": "cf_show", "place": "pudding", "spot": "porch", "title": ["TEN CHAIRS LATER", "The Press Conference"], "hour": 20.0, "no_cases": true, "goal": "Start the press conference", "sub": "Outside the house. I've closed the road. I had a cone.", "at": "cf_proj", "need": ["cf_shown"], "cast": _stage, "verbs": {"cf_proj": "Dim the sun"}, "on": {"cf_proj": _show},
 			"after": func() -> void:
 				if g.place.folk.has("Regular Steve"): g.place.drop("Regular Steve")
 				for id: String in ["cf_sheet", "cf_seats", "cf_proj", "cf_cone"]: if g.place.things.has(id): g.place.remove(id)}]
+
+
+## Everybody he needs, all in one place. It never happens again.
+func _coffee() -> void:
+	s._lunch()
+	if G.place == "pudding": _put("Sheriff Buckley", 14.6, 59.5, 180)
 
 
 func _kiran() -> void:
@@ -70,6 +76,23 @@ func _stage() -> void:
 	for q: Array in [["Mom", 13.4, 39.4, "sit"], ["Mrs. Hendershot", 15.0, 39.4, "sit"], ["Sheriff Buckley", 16.6, 40.35, "sit"]]: _put(q[0], q[1], q[2] - 0.02, 180, q[3])
 
 
+## The one she'd like to go back to: his own photograph, on Mom's bedsheet, eight feet tall. He took it. She's in it.
+func _throw(id: String) -> void:
+	var pic: Texture2D = Photos.tex(id) if id != "" else null
+	if pic == null or not g.place.things.has("cf_sheet"): return
+	var m := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(2.6, 2.08)
+	m.mesh = q
+	var lit := StandardMaterial3D.new()
+	lit.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED # it's got a lamp behind it
+	lit.albedo_texture = pic
+	m.material_override = lit
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.position = Vector3(0, 1.63, 0.06)
+	(g.place.things["cf_sheet"].node as Node3D).add_child(m)
+
+
 func _show() -> void:
 	g.lock()
 	await g.ui.fade(1.0, 0.4)
@@ -81,6 +104,7 @@ func _show() -> void:
 	await talk([["Norb", "Ladies. Gentlemen. Members of the press."], ["Mom", "Hi, sweetheart!"]] + _top(["I've got it at the top here, dear. \"NORBERT HAS GROWN.\"", "I've still got that space, dear. After \"right about\".", "I've counted, dear. There's four of us. You were quite correct."]) + [["Norb", "What you're about to see will change how you see everything."], ["Mrs. Hendershot", "Are these the only chairs, dear?"], ["Norb", "Hold your questions. First slide."], [null, "tick"], ["Mom", "Oh, it's BRANSON!"], ["Norb", "It's... no. No, that isn't..."], ["Norb", "(Her whole vacation's in here. It's all MIXED UP.)"]])
 	var sc := await g.play(Slides.new({"photos": G.photos.slice(0, 3)}))
 	s.score("mom")
+	_throw("gnome0" if "gnome0" in G.photos.slice(0, 3) else str(G.photos[0]) if not G.photos.is_empty() else "")
 	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."]])
 	_put("Regular Steve", 18.6, 38.2, 230)
 	await talk([["Norb", "And that... is the truth. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])

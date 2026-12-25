@@ -42,7 +42,7 @@ const CLUES := {
 	"kindness": ["The experiments are nice", "Eye contact. Trust falls. Small talk. What kind of torture is this?"],
 	"file": ["My file: ENRICHMENT", "\"Goal: get him out of the house.\" Sponsor: B.P."],
 	"steve": ["Regular Steve", "Human. Allegedly."],
-	"beige": ["The Bureau's photo", "\"PUDDING LANES, 1989. NOTHING HAPPENED.\" Nothing's underlined. Twice."],
+	"beige": ["The Bureau's photo", "\"PUDDING LANES. A THURSDAY, 1989. NOTHING HAPPENED.\" Nothing's underlined. Twice."],
 	"trophy": ["The 1989 league photo", "Team name: \"The Abductees\". Mom's in the front row."],
 	"phone": ["Thursday phone calls", "4.3 light years, every Thursday, 40 minutes."],
 	"lane13": ["Lane 13", "It isn't a bowling lane."],
