@@ -25,7 +25,7 @@ const MEDALS := {"onemore": ["And One For Luck", "Ten's a number. Eleven's a LIG
 const SHRUGS := ["That's a grown up thing. I'll leave it.", "I'd look at that properly, but I'm BUSY.", "Dad'd know what that is.", "It looks different in the dark. It looks like it's THINKING.", "Not now. I'm on a mission."]
 const ACTUALLYS := ["Well, ACTUALLY, I'm nearly ten.", "Did you know a light year isn't a YEAR? It's really far.", "Dad says you can fix anything with solder. Except soup.", "I know eleven kinds of screw.", "Actually, bats aren't blind. They're just LISTENING."]
 const HINTS := {}
-const FILES := "I haven't got any files. I've got a crayon."
+const FILES := "I don't have any files. I've got a crayon."
 
 const CASES := [
 	{"id": "el1", "from": 2, "sticker": "eye", "title": "The Number Eleven", "lead": "Eleven dollars. Eleven minutes. Eleven seconds. I've been writing them down. It's always ELEVEN. Somebody in this town has picked a NUMBER.",
@@ -326,7 +326,7 @@ func _now() -> void:
 		["Norb", "..."], ["Norb", "If I'd done TWELVE..."], ["Mom", "No. No, hon. You did just right."], ["Dad", "They kept a pie for me. For twenty four years. Dale's been eating it, so it wouldn't go to waste."], ["Norb", "There's four plates. There's three of us."], ["Mom", "There's always one more. I've never known how to lay it any other way."]])
 	var i := await pick("el_after", ["\"Tell them they can stop now.\"", "\"Don't tell them why. Let them just DO it.\"", "\"Tell them all to keep going.\""])
 	await talk([[["Mom", "I did. When your father came home, I called around. I said, \"He's back. You can stop at ten.\""], ["Norb", "What did they SAY?"], ["Mom", "They said, \"All right, Barb.\" And then Wanda put another pie in."]], [["Mom", "They'd only go shy."], ["Dad", "Best things in this town, nobody knows why they're doing them."]], [["Mom", "They will, hon. You couldn't stop them with a TRUCK."], ["Dad", "I'd like to see the one that says \"please\"."]]][i])
-	await talk([[null, "knock"], ["Norb", "...Who's THAT?"], ["Mom", "I don't know. But we've got a plate."]])
+	await talk([[null, "thud"], [null, "thud"], ["Norb", "...Who's THAT?"], ["Mom", "I don't know. But we've got a plate."]])
 	g.lock()
 	await g.ui.fade(1.0, 1.0)
 	if not g.robot: await g.ui.title("ONE MORE", "Just in case.", 3.0)

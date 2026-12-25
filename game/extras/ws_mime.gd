@@ -25,7 +25,7 @@ const ACTS := [
 	["violin", "Playing the violin", ["Sawing his own arm off", "Putting on a long glove"], "That was the sad one. I did the happy one once, and everybody asked what was wrong."],
 	["window", "Cleaning a window", [BOX, "Stopping the traffic"], "Everybody says box! I put a little squeak in for you. Could you hear my squeak?"],
 	["umbrella", "An umbrella, in a wind", ["Hailing a cab", "Holding on to a balloon"], "I lost it. It went over the Gulp 'n' Go. It was my good one."],
-	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Gerald. He isn't there. He's never once been there, and I still miss him at weekends."],
+	["dog", "Walking a big dog", ["Water skiing", "Opening a stuck door"], "His name's Gerald. He isn't there. He's never once been there, and I still miss him on weekends."],
 	["jar", "A jar that won't open", ["Wringing out a sock", "Giving a snake a hug"], "And then somebody ELSE does it, first go, and they say \"you must've loosened it\". I DID loosen it!"],
 	["bowl", "Bowling, badly", ["Letting a cat out", "Feeding a duck"], "Straight in the gutter! We're right above it, you know. I can hear them being better than me."],
 	["baby", "Getting a baby to sleep", ["Carrying the shopping", "Polishing a trophy"], "Shh. SHH! ...Sorry. I got carried away. Don't wake him. He's got my eyes."],
@@ -90,7 +90,7 @@ static func offer(s: Story) -> bool:
 	G.nerve = 1.0
 	if stars > 0: G.points += stars
 	Sound.play("cheer" if stars > 1 else "clunk")
-	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to lie down and TALK about it!"][stars]]])
+	await Workshop.say(s, [[WHO, ["You got THREE of them wrong. That's not you, that's me. It's me. Is it my elbows? It's my elbows.", "You got there! I could see you getting there. It was like watching somebody park.", "Oh, you're GOOD. Did you see my knees go? You did. You're looking right at my knees.", "You had it before I'd STARTED! I've never been so understood in my life! I'm going to have to go home and TALK about it!"][stars]]])
 	g.ui.toast("The act: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The act", "%d of %d, he's got you down as knowing." % [got(), ACTS.size()] if got() < ACTS.size() else "That's all of them. He's gone a bit quiet. Talk to him.", UI.GREEN if stars > 1 else UI.AMBER)
 	G.save()
 	return true

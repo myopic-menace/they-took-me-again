@@ -32,7 +32,7 @@ const TOUR := [
 ## What he thinks of it, on the way out: hardly shown round, shown some of it, shown all of it.
 const SAYS := [
 	[[KID, "It's dark."], [KID, "Bye."]],
-	[[KID, "It's good. It smells like a dog."], ["Norb", "We haven't GOT a dog."], [KID, "Okay. Bye."]],
+	[[KID, "It's good. It smells like a dog."], ["Norb", "We don't HAVE a dog."], [KID, "Okay. Bye."]],
 	[[KID, "When I'm big, I'm going to live in a basement."], ["Norb", "..."], ["Norb", "You'll want to start saving for the FIZZ."], [KID, "Bye, basement man."]]]
 const FACTS := [["@Somebody Small", "You're standing next to an EXPERT. Don't lean on anything."], ["@Somebody Small", "When I was your size, I was bigger. They don't make sizes like that now."], "A child asks three hundred questions a day. I've kept mine UP."]
 

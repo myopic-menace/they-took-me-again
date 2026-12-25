@@ -48,7 +48,7 @@ const TALKS := {
 		[["Norb", "Aren't you a bit old for this?"], ["Paperboy", "I've got a five year plan."], ["Norb", "What year are you in?"], ["Paperboy", "Thirty four."]],
 		[["Paperboy", "I've never once hit a porch."], ["Norb", "That's statistically impossible."], ["Paperboy", "That's what the dentist said. About his window."]],
 		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
-		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You haven't got a bike."], ["Paperboy", "That's year forty."]]],
+		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You don't have a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
 		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very GOOD at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
@@ -424,7 +424,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		c.said = randf_range(14.0, 30.0)
 		var just := Cases.closed() > _closed and HEARD.has(c.who)
 		if just: _closed = Cases.closed()
-		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.5 else Sides.echo(c.who) # something small he's seen through to the end
+		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.4 else Sides.echo(c.who) # something small he's seen through to the end, or hasn't found
 		g.bark(side if side != "" else Fresh.of((HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
@@ -694,7 +694,7 @@ const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's go
 const GOOSE_BITES := ["OW! I haven't got ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to SPACE.", "Again? What did I DO? Was it the HAT?"]
 const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this BEFORE.", "That's a toll. That's what that is. It's a toll GOOSE."]
 const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's FOR.", "Fine! KEEP it! ...I'd like it back, please."]
-const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going round. The LONG way.", "He let me by. I think I'm on a list. The good one."]
+const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]
 const TRUCE := 600 # seconds of play that two bites are good for
 
 
@@ -830,7 +830,7 @@ func happen(id: String) -> void:
 			n.rotation.x = 0.0
 			Sound.play("thud", -8.0)
 			await g.wait(0.7)
-			g.bark("A tender. From the SKY. ...It's still WARM.")
+			g.bark("A tender. From the SKY. ...I ASKED for a sign.")
 			G.finds["tender"] = int(G.finds.get("tender", 0)) + 1
 			await g.wait(2.2)
 			if is_instance_valid(n): n.queue_free()

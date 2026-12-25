@@ -75,7 +75,7 @@ static func use(s: Story, id: String) -> bool:
 			return true
 		var all := met()
 		Sound.play("pop")
-		await g.talk([["Norb", q[4]], ["Norb", "That's all TEN of them. Nobody's guarding ANYTHING." if all == GONE.size() else "Somebody's walked off the job. I respect that." if all == 1 else "That's %s who've walked off." % COUNT[all - 1]]])
+		await g.talk([["Norb", q[4]], ["Norb", "That's all TEN of them. Nobody's guarding ANYTHING." if all == GONE.size() else "Somebody's walked off the job. Good for HIM." if all == 1 else "That's %s who've walked off." % COUNT[all - 1]]])
 		people(g.place)
 		G.save()
 		return true

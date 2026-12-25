@@ -159,7 +159,7 @@ func steps() -> Array:
 			"jd_book": func() -> void:
 				await _find("jd_e_book", "book", [["Norb", "\"5:02 PM. W. PIKE, OUT.\" \"2:14 AM...\""], ["Norb", "\"A. CAT.\" In fountain PEN."], ["Norb", "That's lovely handwriting. That's the handwriting of a much older cat."]]),
 			"jd_lost": func() -> void:
-				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, the day before yesterday. And nobody's come for them."], ["Norb", "I looked through them. I've got to sit DOWN."]]),
+				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, the day before yesterday. And nobody's come for them."], ["Norb", "I looked through them. I need somebody to hold my HAT."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "Ten o'clock, Norbert. And tuck your shirt in."], ["Norb", "It's not a SHIRT, it's a robe."], ["Sheriff Buckley", "Then tuck your robe in."]]),
 			"@Brad": func() -> void: await talk([["Norb", "What've you got, Brad?"], ["Brad", "Two eyewitnesses, and a chart."], ["Norb", "What's the chart OF?"], ["Brad", "Cats. It goes up."]])},
 		"after": func() -> void:
@@ -220,7 +220,7 @@ func steps() -> Array:
 				g.lock()
 				await say("Norb", "Four screws, Steve. Undone. With a SCREWDRIVER. Commander, show the court your hands.")
 				await say(CAT, "...")
-				await say("Norb", "He hasn't GOT any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
+				await say("Norb", "He doesn't HAVE any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
 				await say("Regular Steve", "THEN IT WAS A DIFFERENT CAT. SIX FEET. BLACK DRESS. GRAY FUR ON HIS CHIN.")
 				await say("Norb", "Steve. That's not a cat. That's a MAN. That's a man in a...")
 				await say("Judge Pike", "RECESS!")
@@ -411,7 +411,7 @@ func _closing() -> void:
 	var k := await g.play(Dot.new())
 	g.lock()
 	g.cam(Vector3(24.0, 0, 18.4), 8.5)
-	await say("Norb", "They WATCHED. All of them. That one's CRYING." if k > 0.7 else "Most of them watched. One of them watched the WALL. I respect that.")
+	await say("Norb", "They WATCHED. All of them. That one's CRYING." if k > 0.7 else "Most of them watched. One of them watched the WALL. He's my HOLDOUT.")
 	await say("Judge Pike", "Has the jury reached a verdict?")
 	Sound.play("meow")
 	await g.wait(0.7)

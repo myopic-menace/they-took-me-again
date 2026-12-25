@@ -40,7 +40,7 @@ func thursday() -> Array:
 
 ## After the portrait.
 func museum() -> Array:
-	return [{"id": "exhibit", "no_cases": true, "place": "home", "back": "museum", "goal": "Hide!", "sub": "They're checking everybody's elbows. I haven't got ENOUGH.", "at": "bp_chair", "need": ["exhibited"], "cast": _hall, "run": _raid, "verbs": {"bp_chair": "Be an exhibit"}, "on": {"bp_chair": _exhibit},
+	return [{"id": "exhibit", "no_cases": true, "place": "home", "back": "museum", "goal": "Hide!", "sub": "They're checking everybody's elbows. I don't have ENOUGH.", "at": "bp_chair", "need": ["exhibited"], "cast": _hall, "run": _raid, "verbs": {"bp_chair": "Be an exhibit"}, "on": {"bp_chair": _exhibit},
 		"after": func() -> void:
 			for w: String in [GUIDE, "Guard", "Tourist", "Other Tourist", "Little Vleem"]:
 				if g.place.folk.has(w): g.place.drop(w)}]

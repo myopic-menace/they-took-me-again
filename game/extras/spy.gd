@@ -210,7 +210,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func mom(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "Mom. When I was seven, I sent off for a ring. It said to allow six weeks."], ["Mom", "Oh, Norbert."], ["Mom", "It came, sweetheart. It came on the first day of the seventh week. You'd stopped waiting by the mailbox the night before."],
-		["Norb", "WHAT?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It hasn't got a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for THIRTY YEARS?"], ["Mom", "They're very nice. One of them's called Colin."]])
+		["Norb", "WHAT?"], ["Mom", "It had a chip in it. I sent it back. They sent another one, and that had a chip in it too. I've been writing to them ever since."], ["Mom", "This one came on Tuesday. It doesn't have a chip."], ["Norb", "..."], ["Norb", "You've been writing to them for THIRTY YEARS?"], ["Mom", "They're very nice. One of them's called Colin."]])
 	put("got_ring")
 	Sound.play("win")
 	s.g.ui.toast("The Decoder Ring", "It fits. It's adjustable. It's ALWAYS been adjustable.", Color("7ad8c8"))
@@ -227,7 +227,7 @@ static func mom(s: Story) -> void:
 static func dale(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "I want a license, Dale. To investigate. PRIVATELY."], ["Sheriff Buckley", "I've been hearing about you. I've been hearing it from people who told me not to tell you they'd told me."], ["Sheriff Buckley", "There's an exam. It's one question. What's the first thing you do, when you get to the scene?"]])
 	await Workshop.quiz(s, ["\"Dust EVERYTHING.\"", "\"Tell everybody not to touch the donuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. I found a sandwich under H through K. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
-	await Workshop.say(s, [["Sheriff Buckley", "That's right. You'd be amazed how many get that wrong."], ["Sheriff Buckley", "There. \"PRIVATE INVESTIGATOR.\" I've laminated it. The laminator's the best thing in this building."], ["Norb", "There's a hair in it."], ["Sheriff Buckley", "That's so nobody can forge it."]])
+	await Workshop.say(s, [["Sheriff Buckley", "That's right. You'd be amazed how many get that wrong."], ["Sheriff Buckley", "There. \"PRIVATE INVESTIGATOR.\" I've laminated it. I've laminated the laminator's INSTRUCTIONS. I had the afternoon."], ["Norb", "There's a hair in it."], ["Sheriff Buckley", "That's so nobody can forge it."]])
 	_up(s, 2, "Allowed: a licensed investigator", "The Big Ear. The Mouse Car. I've got a LICENSE. I'm going to read it in the bath.")
 
 

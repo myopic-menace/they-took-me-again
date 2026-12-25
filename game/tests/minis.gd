@@ -164,6 +164,45 @@ func _ready() -> void:
 				if m.three[0][2]: m.pick = 1
 				m.put()
 				m.step(0.1)
+			elif m is GiveItBack.Clips:
+				for i in 3 if w.ends_with("clips") else 9:
+					m.pick = i % 3
+					m.auto()
+					m.step(1.0)
+			elif m is GiveItBack.Harp:
+				for i in 600:
+					m.auto()
+					m.step(0.02)
+			elif m is Doing.Pose:
+				for i in 3: m.auto()
+				for i in 20: m.step(0.05)
+			elif m is Doing.Growl:
+				m.auto()
+				for i in 60: m.step(0.05)
+			elif m is Doing.Duck:
+				m.auto()
+				for i in 78: m.step(0.05)
+			elif m is Doing.Putt: m.step(0.4)
+			elif m is RoastLine.Form:
+				m.step(1.0)
+				for i in 5:
+					m.auto()
+					m.step(1.2)
+			elif m is RoastLine.Slide:
+				m.auto()
+				for i in 330: m.step(0.02)
+			elif m is RoastLine.Jacks:
+				m.auto()
+				m.step(1.0)
+			elif m is HoldThis.Hold:
+				m.auto()
+				for i in 200: m.step(0.05)
+			elif m is LakeSays.Shouts: m.auto(); m.step(2.4)
+			elif m is LakeSays.Swan:
+				for i in 160:
+					m.auto()
+					m.step(0.02)
+			elif m is LakeSays.Jinx: m.auto(); m.step(0.3)
 			elif m is HatSlips:
 				for i in 3:
 					m.auto()

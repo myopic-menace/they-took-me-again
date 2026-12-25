@@ -1245,7 +1245,7 @@ class Raid extends Mini:
 		m.hp -= n * Settings.by(0.8, 1.0)
 		if m.hp <= 0.0:
 			m.hp = 0.0
-			_log(m.n, Realm.DOWNS.get(m.n, "I'M HAVING A LIE DOWN"))
+			_log(m.n, Realm.DOWNS.get(m.n, "I'M HAVING A NAP"))
 			Sound.play("bonk", -10.0)
 
 	func _others(dt: float) -> void:

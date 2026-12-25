@@ -121,6 +121,59 @@ const MORE := {
 		[["Cal", "It happened, man. The ice machine said it."], ["Norb", "WHAT did it say?"], ["Cal", "\"Clunk.\""], ["Norb", "..."], ["Cal", "I know. I thought it'd be longer."]]],
 	"Mrs. Crimm": [
 		[["Mrs. Crimm", "Mrs. Hendershot's been back, dear. She makes it two hundred and twelve."], ["Norb", "So you've made THREE."], ["Mrs. Crimm", "No, dear. She brought those with her. She said she couldn't leave it at a number like that."]]],
+	# around town, up town, and out by the edges
+	"Odell": [
+		[["Odell", "The man in Cleveland called. He's lost count."], ["Norb", "What did you SAY?"], ["Odell", "I said, \"Welcome to Oodlemart.\" He said, \"One.\""]],
+		[["Odell", "A lady stopped today. She said, \"Hello, Odell. How are YOU?\""], ["Norb", "And?"], ["Odell", "Well, I had nothing ready, son. I told her where the bathrooms were."]]],
+	"Rhonda": [
+		[["Norb", "I tried aisle six. It's LIGHT BULBS."], ["Rhonda", "Well? Did anything come to you?"]],
+		[["Rhonda", "They've moved the machine to Cleveland. The one that knows what people are going to buy."], ["Norb", "WHY?"], ["Rhonda", "It told them what THEY were going to buy."], ["Norb", "What was it?"], ["Rhonda", "A machine."]],
+		[["Rhonda", "I sat down today."], ["Norb", "WHERE?"], ["Rhonda", "Patio furniture. Eleven minutes. I very nearly bought it."]]],
+	"Tyler": [
+		[["Tyler", "I found the left handed spatulas."], ["Norb", "There ARE some?"], ["Tyler", "It's the same box. You just turn it around."]],
+		[["Tyler", "They finally gave me a name tag. It says \"TAYLOR\"."], ["Norb", "Did you TELL them?"], ["Tyler", "It's been two years. He's kind of getting a raise."]]],
+	"Lyle": [
+		[["Lyle", "I had the dream again."], ["Norb", "With the RAKE?"], ["Lyle", "I got the rake out. I looked at you. And I said, \"No. He's not ready.\""], ["Norb", "...Thank you, Lyle."]],
+		[["Lyle", "Your mother brought you in once. You were six."], ["Norb", "I stayed in the CAR. You had to cut the air next to me, through the window."], ["Lyle", "I only charged her half."]]],
+	"Marlene": [
+		[["Marlene", "The man who robbed us came in. He'd be ninety."], ["Norb", "To rob you AGAIN?"], ["Marlene", "To bring back the ice pack, dear. He'd had it cleaned."]],
+		[["Norb", "Do you keep SECRETS here?"], ["Marlene", "In the vault, dear."], ["Norb", "How many have you GOT?"], ["Marlene", "They're nearly all yours. You talk while you fill in the slip."]]],
+	"Monty": [
+		[["Monty", "The projector stopped last night, sir. For four seconds."], ["Norb", "What HAPPENED?"], ["Monty", "Nobody knew what to do, sir. The creature and I just looked at each other."]],
+		[["Monty", "We had a second person in on Friday, sir. He laughed at the sad part."], ["Norb", "That's OUTRAGEOUS."], ["Monty", "So I listened to it again, sir. And do you know, he's right."]]],
+	"Noreen": [
+		[["Noreen", "I found two that match!"], ["Norb", "Two WHAT?"], ["Noreen", "SOCKS, hon! Nineteen years! I've framed them!"], ["Norb", "Whose ARE they?"], ["Noreen", "Some fella's. He's been in twice. I can't give them back NOW."]],
+		[["Noreen", "That dentist came back. Gravy, all down the front."], ["Norb", "Did you get it OUT?"], ["Noreen", "Four minutes. He calls me \"Doctor\" now. So I told him to floss."]]],
+	"Gladys": [
+		[["Gladys", "I had a call! A real one! SMOKE!"], ["Norb", "Was it a FIRE?"], ["Gladys", "It was a barbecue. I stood next to it with the hose for three hours. They made me a plate."]],
+		[["Gladys", "I've got another volunteer."], ["Norb", "WHO?"], ["Gladys", "Young fella. He was on the other side of the window with a bucket. I waved, and he waved. That's how they got ME."]]],
+	"Otis": [
+		[["Otis", "I won one."], ["Norb", "Against YOURSELF?"], ["Otis", "He stood up. He shook my hand. I bought him a coffee."], ["Norb", "Who DRANK it?"], ["Otis", "We went halves."]],
+		[["Otis", "He's not back from the sandwich."], ["Norb", "How long's it BEEN?"], ["Otis", "Since August. So I moved his bishop. I'm waiting to see if he says anything."]]],
+	"Pastor Faye": [
+		[["Pastor Faye", "We used all the chairs, dear. All two hundred and six."], ["Norb", "Who CAME?"], ["Pastor Faye", "Everybody whose screen door he'd ever fixed. I had to stand."], ["Norb", "...That's a lot of DOORS."], ["Pastor Faye", "It was, wasn't it?"]],
+		[["Pastor Faye", "Somebody rang the bell at four this morning."], ["Norb", "It wasn't ME."], ["Pastor Faye", "I know, dear. It was only the once, and very politely. They left a roll on the step."]]],
+	"Darlene": [
+		[["Darlene", "It moved again, hon. Four inches."], ["Norb", "Which WAY?"], ["Darlene", "BACK. I think it only wanted to see."]],
+		[["Darlene", "Rudy found the boot."], ["Norb", "WHERE?"], ["Darlene", "On his foot. It's the OTHER one he'd lost. He's gone back out, hon."]]],
+	"Roberta": [
+		[["Norb", "I came on THURSDAY. To see who's in charge."], ["Roberta", "And?"], ["Norb", "There was a sign on the window. \"BACK FRIDAY.\""], ["Roberta", "That's me. I'm very hard to get hold of."]],
+		[["Roberta", "We've got a tenth flag."], ["Norb", "Whose IS it?"], ["Roberta", "It's got a sandwich on it, and a phone number. We think it's a menu."], ["Norb", "But you put it UP?"], ["Roberta", "It's doing very well up there."]]],
+	"Nurse Ginny": [
+		[["Norb", "How are your FEET?"], ["Nurse Ginny", "...You're the first person who's ever asked twice."], ["Norb", "I wrote it DOWN."], ["Nurse Ginny", "They're better. Thank you, Norbert."]],
+		[["Nurse Ginny", "We found your radio dial. It was behind the cabinet. You never swallowed it."], ["Norb", "..."], ["Norb", "Then what's been HUMMING?"]]],
+	"Virgil": [
+		[["Virgil", "Another ski came in."], ["Norb", "The RIGHT one?"], ["Virgil", "Another left. I've strapped them together. They'll go fine, as long as you want to go around."]],
+		[["Virgil", "One of the spares got out on Tuesday."], ["Norb", "It DROVE?"], ["Virgil", "It rolled. Eleven feet. We're thinking of giving it a number."]]],
+	"Lucille": [
+		[["Lucille", "The man who does owls was asking about you."], ["Norb", "What did he SAY?"], ["Lucille", "\"Who?\""]],
+		[["Lucille", "Your mom finished the mug."], ["Norb", "In LETTING GO?"], ["Lucille", "Well, that's the last class. She's still holding the handle."]]],
+	"Morty": [
+		[["Morty", "I found out whose turn it is."], ["Norb", "WHOSE?"], ["Morty", "Mine. Since March. I've been very rude."]],
+		[["Morty", "We had a reunion. The navy. Four of us stood on a pier, and looked for Ohio."], ["Norb", "Did you SEE it?"], ["Morty", "We thought we did. It was a boat."]]],
+	"Alma": [
+		[["Alma", "He took one card. Watch the ears."], ["Norb", "They haven't MOVED."], ["Alma", "I know. It's either a flush, or he's asleep."]],
+		[["Alma", "My husband came out of the garage, once. For my birthday."], ["Norb", "What did he SAY?"], ["Alma", "He said, \"It's bigger out here.\" And then we danced, dear."]]]
 }
 
 
@@ -158,6 +211,7 @@ static func robot(_g: Game) -> void:
 	for id: String in Eats.all():
 		had[Eats.info(id).who] = Eats.all()[id].TALK
 		if "THEIRS" in Eats.all()[id]: had.merge(Eats.all()[id].THEIRS)
+	for d: Dictionary in [Uptown.TALK, Landmarks.TALK, CvTown.TALK]: had.merge(d)
 	for w: String in MORE:
 		if not had.has(w):
 			push_error("ROBOT FAILED: nobody in a store is called " + w)

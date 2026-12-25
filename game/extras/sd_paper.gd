@@ -22,7 +22,7 @@ const LOOKS := {
 }
 const FACTS := ["Most park benches are green because somebody decided it, once, and nobody's checked.", "The yo-yo went to space in 1985. It works up there. You can throw it, but it won't SLEEP.",
 	"The Earl of Sandwich didn't invent it. He just wouldn't put his cards DOWN."]
-const BENCH := [95.6, 34.6]
+const BENCH := [100.4, 34.0] # clear of the line (the_line.gd)
 const WHERE := {LUNCH: [91.2, 36.4, 40], RUSH: [73.6, 36.6, 300], YOYO: [105.4, 36.6, 330]} # all on the one sidewalk
 const KEYS := {LUNCH: "lunch", RUSH: "rush", YOYO: "yoyo"}
 const PAINT := Color("2c8f4a")

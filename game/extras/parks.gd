@@ -768,7 +768,7 @@ static func _fetching(g: Game, dt: float) -> void:
 				if n + 1 >= 8: _done(g, "fetch")
 
 
-const BROUGHT := ["He brought it BACK. I throw it away, and he brings it BACK. That's the most loyal thing I've ever seen.", "That's not the ball. That's a SLIPPER. It's still warm.", "That's a tree. That's most of a TREE.",
+const BROUGHT := ["He brought it BACK. I throw it away, and he brings it BACK. That's the most loyal thing I've ever seen.", "That's not the ball. That's a SLIPPER. It's a LEFT. So somebody's hopping.", "That's a tree. That's most of a TREE.",
 	"It's a hubcap. There's a car out there going \"tink, tink, tink\".", "It's a GNOME. He's looking UP. They've got the dogs working on it, too.", "It's a sandwich. It's still WRAPPED. It's got a receipt. I'm going to have to find a man named Phil.",
 	"A traffic cone. So somebody, somewhere, has just driven into a HOLE.", "It's a sign. \"KEEP DOGS ON LEASHES.\" He carried it in his MOUTH. He's making a POINT."]
 const AGAIN := ["It's the ball. It's the ACTUAL ball. My face is doing something. I think it's a SMILE.", "That's the OTHER slipper. Somebody's floor is very cold right now.", "He dropped it on my foot. He looked at it. He looked at ME. It's a contract.", "I threw it. He sat down. He watched me go and get it. ...GOOD boy."]
