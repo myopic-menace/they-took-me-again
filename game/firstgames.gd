@@ -1488,7 +1488,7 @@ class Cupboards extends Mini:
 		draw_line(m + Vector2(-8, -139), m + Vector2(8, -139), Color("2a2036"), 3)
 		draw_rect(Rect2(m + Vector2(24, -96), Vector2(26, 34)), Color("d8b070")); draw_rect(Rect2(m + Vector2(27, -90), Vector2(20, 25)), Color("f4f0e4"))
 		for i in 5: # over everybody, so they can always be read
-			draw_rect(Rect2(a + Vector2(x_of(i) - 72, 246), Vector2(144, 21)), Color(0.1, 0.09, 0.11, 0.82))
+			draw_rect(Rect2(a + Vector2(x_of(i) - (82 if Settings.large else 72), 244), Vector2(164 if Settings.large else 144, 24)), Color(0.1, 0.09, 0.11, 0.82))
 			middle(a + Vector2(x_of(i), 262), AT[i][0], 17, UI.AMBER if i == pick else Color("f0e8dc"), Kit.bold)
 		draw_rect(r, UI.LINE, false, 2)
 		var line := said if show_ > 0.0 else "The Auditor: \"%s\"" % riddle
