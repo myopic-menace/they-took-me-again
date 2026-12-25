@@ -98,7 +98,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r := 0.13 + (i * 7 % 5) * 0.028
 				face(m, v.call(-2.1 + (i % 8) * 0.59 + (0.24 if i / 8 == 1 else 0.0), 2.15 - (i / 8) * 0.56 + (i * 5 % 3) * 0.05, 0.03), r, Color(["8a5a3a", "b8482f", "2a5a4a", "d8b050", "4a5a8a"][i % 5]), 1.0 + i * 2.37)
 			m.light(v.call(0, 1.6, 0.9), Color("fff0d0"), 0.7, 3.0)
-		"sh_tall", "lr_tall":
+		"sh_tall", "lr_granddad":
 			m.size = v.call(0.7, 2.2, 0.5)
 			m.box(v.call(0, 0.25, 0), v.call(0.66, 0.5, 0.44), WOOD.darkened(0.3), 1).box(v.call(0, 1.05, 0), v.call(0.46, 1.15, 0.34), WOOD.darkened(0.2), 1).box(v.call(0, 1.85, 0), v.call(0.64, 0.56, 0.44), WOOD.darkened(0.3), 1).box(v.call(0, 2.16, 0), v.call(0.74, 0.08, 0.5), WOOD.darkened(0.4), 1)
 			m.box(v.call(0, 1.05, 0.172), v.call(0.28, 0.9, 0.01), Color("2a2a34")).bar(v.call(0.03, 1.45, 0.185), v.call(0.06, 0.82, 0.185), 0.012, Color("d8b050")).ball(v.call(0.06, 0.78, 0.19), v.call(0.08, 0.08, 0.015), Color("d8b050"), 0, 0.15)
@@ -124,7 +124,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v.call(0, 1.8, 0.225), v.call(0.13, 0.13, 0.01), DARK).ball(v.call(0, 1.79, 0.24), v.call(0.04, 0.045, 0.04), Color("e8c040")).box(v.call(0, 1.785, 0.285), v.call(0.02, 0.015, 0.05), Color("e8803a"))
 			for x: float in [-0.12, 0.1]: m.bar(v.call(x, 1.35, 0.12), v.call(x, 0.95 + x, 0.12), 0.006, DARK).cyl(v.call(x, 0.82 + x, 0.12), 0.025, 0.04, 0.14, WOOD.darkened(0.4), 0, 0.0, 6)
 		# ---------------------------------------------------------------- everybody who's looking
-		"sh_tank", "sh_shy", "lr_tank":
+		"sh_tank", "sh_shy", "lr_witness":
 			var big := kind == "sh_tank"
 			var w := 3.4 if big else 1.2
 			m.size = v.call(w, 1.6, 0.7)
