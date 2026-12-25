@@ -61,7 +61,7 @@ class Dial extends Mini:
 			var up: bool = ended or no > 0.0 and set_[i] == o.code[i]
 			draw_rect(r, Color("16181c"))
 			for y: int in [-1, 0, 1]:
-				middle(r.get_center() + Vector2(0, 20 + y * 58), str(posmod(set_[i] - y, 10)), 56 if y == 0 else 34, (UI.GREEN if up else UI.TEXT) if y == 0 else Color(0.5, 0.5, 0.52, 0.5), Kit.bold)
+				middle(r.get_center() + Vector2(0, 20 + y * 58), str(posmod(set_[i] - y, 10)), 56 if y == 0 else 34, (UI.GREEN if up else UI.TEXT) if y == 0 else Color(0.64, 0.64, 0.68), Kit.bold)
 			draw_rect(r, UI.GREEN if i == at_ else UI.LINE, false, 4.0 if i == at_ else 2.0)
 			middle(Vector2(r.get_center().x, r.end.y + 30), o.under[i], 20, UI.DIM, Kit.bold)
 		if not o.notes.is_empty():
