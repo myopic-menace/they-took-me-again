@@ -104,15 +104,15 @@ class Ink_:
 	const INFO := {"name": "Permanent Record", "sign": "PERMANENT RECORD", "wide": 7.6, "px": 0.34, "who": "Bernadette", "hours": [12, 24, "\"THINK ABOUT IT. NOW THINK ABOUT IT AT SIXTY.\""], "stands": [7.4, 4.0, 0],
 		"wall": "3a3440", "trim": "c83a4a", "floor": "2e2a34", "floor_p": 5, "paint": "6a3a48", "paint_p": 8, "light": "ffd8d0", "glow": "ff90a0", "roof": "2a2830",
 		"back": ["BZZ", 2, ["Bzzzz. \"Ow.\" Bzzzz. \"Ow.\" \"You asked for a big one, hon.\"", "There's a man in there getting his wife's name. He's asked how it's spelled. TWICE.", "It's a curtain and a door. That's two kinds of \"no\"."]],
-		"shut": "Shut till noon. It's an evening sort of DECISION.", "poor": "$%d short, love. They only stick on if they're paid for.",
+		"shut": "Shut till noon. It's an evening sort of DECISION.", "poor": "$%d short, hon. They only stick on if they're paid for.",
 		"verbs": {"sv_flash": "Pick one that washes off", "sv_ttbook": "Look through the book", "sv_ttchair": "Look at the chair"}}
-	const HELLO := [["Bernadette", "Hello, love. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOCKS twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a ROSE?"], ["Bernadette", "He'd got the ears for it."],
+	const HELLO := [["Bernadette", "Hello, hon. What are we having?"], ["Norb", "NOTHING. Nothing permanent. I've changed my mind about SOCKS twice this week."], ["Bernadette", "Very wise. My first husband's on my left arm. He's a rose now."], ["Norb", "You turned him into a ROSE?"], ["Bernadette", "He had the ears for it."],
 		["Bernadette", "I've got some that wash off. Two dollars. It's how I start the nervous ones."], ["Norb", "I'm not nervous. I'm keeping my skin AVAILABLE."]]
 	const TALK := [
 		[["Norb", "What's the most popular one?"], ["Bernadette", "Hearts. Then names. Then roses, over the names."]],
 		[["Bernadette", "Fella wanted a map of the town on his back."], ["Norb", "That's BRILLIANT."], ["Bernadette", "He gets lost and he has to find a mirror."]],
 		[["Norb", "Did you ever spell one WRONG?"], ["Bernadette", "Once. \"NO REGERTS.\""], ["Norb", "What did he DO?"], ["Bernadette", "He went and changed his name to Regert. We still get a card."]],
-		[["Bernadette", "I knit, in the slow hours. It's the same job. You just can't undo this one."], ["Norb", "My mother knits."], ["Bernadette", "I know, love. She's been in. ...No. I can't tell you which arm."]],
+		[["Bernadette", "I knit, in the slow hours. It's the same job. You just can't undo this one."], ["Norb", "My mother knits."], ["Bernadette", "I know, hon. She's been in. ...No. I can't tell you which arm."]],
 		[["Norb", "Does it HURT?"], ["Bernadette", "Only the first one. After that, you only notice what you paid."]]]
 	## [which, what's on the button, what he says once it's on, how it goes with Mom]
 	const PICS := [
@@ -143,10 +143,10 @@ class Ink_:
 				for i in PICS.size(): l.append(i)
 				l.sort_custom(func(a: int, b: int) -> bool: return int(Services.sub("tt_had").has(PICS[a][0])) * 10 + a < int(Services.sub("tt_had").has(PICS[b][0])) * 10 + b)
 				l = l.slice(0, 3) # three at a time, the ones he hasn't had first
-				var i := await Shops.pick(g, ["Bernadette", "They come off in the bath, love. Two dollars. Which arm?"], l.map(func(k: int) -> String: return PICS[k][1] + ": $2"), "(Keep my arms the way they are)")
+				var i := await Shops.pick(g, ["Bernadette", "They come off in the tub, hon. Two dollars. Which arm?"], l.map(func(k: int) -> String: return PICS[k][1] + ": $2"), "(Keep my arms the way they are)")
 				if i < 0 or await Services.short(s, "tt", 2): return true
 				await put_on(s, l[i])
-			"sv_ttbook": Services.mull(s, "ttbook", ["Anchors. Four pages of anchors. We're six hundred miles from a SHIP.", "There's one that's just a barcode. I asked what it scans as. She said, \"Ham.\"", "\"CUSTOMERS, 1971 TO NOW.\" There's the Sheriff. There's... That's PRIVATE. I've shut it. It was a duckling."])
+			"sv_ttbook": Services.mull(s, "ttbook", ["Anchors. Four pages of anchors. We're three hundred miles from a SHIP.", "There's one that's just a barcode. I asked what it scans as. She said, \"Ham.\"", "\"CUSTOMERS, 1971 TO NOW.\" There's the Sheriff. There's... That's PRIVATE. I've shut it. It was a duckling."])
 			"sv_ttchair": Services.mull(s, "ttchair", ["It's got armrests. They're very WORN. Those aren't from resting.", "There's a jar of lollipops next to it. For after. They're all for GROWN MEN."])
 			_: return false
 		return true
