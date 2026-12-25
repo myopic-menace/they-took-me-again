@@ -150,7 +150,7 @@ const MESSAGES := [
 	["Gus", "...Yep."],
 	["Odell", "Welcome to Oodlemart! ...Sorry, son. Habit. It's Odell. There's a cart in the pond."],
 	["Marlene", "Good {part}, this is First Pudding Savings. Your balance is one dollar and twelve cents. I'm just calling everybody. That's everybody."],
-	["Gladys", "This is the fire department. There's no fire. I'm testing the line. ...If there was a fire, this is how I'd sound. FIRE!! ...See? Anyway."],
+	["Gladys", "This is the fire department. There's no fire. I'm testing the line. ...If there was a fire, this is how I'd sound. FIRE!!"],
 	["Somebody At The Door", "This is The Last Inn. We could hear you snoring last night. You were in your own bed. It's four miles."],
 	["Mom", "It's Mom again, hon. I've made too much meatloaf. I've made the right amount of meatloaf. I've made meatloaf. Come up."],
 	["A Beep", "Beeeeeeeeeep. ...Beep beep. Beeeep."],
