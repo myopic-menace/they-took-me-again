@@ -320,7 +320,7 @@ func finish() -> void:
 					_outdoors.append([n, id])
 					over = true
 		if over: continue # on the roof, not in the room under it
-		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
+		if sky and (big.y >= 1.7 or n.get_meta("kind", "") == "el_note") and room_of(n.position) < 0: # a stall, a tree or a lamppost by the front wall would hide who's in the rooms behind it
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)
 				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])

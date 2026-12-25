@@ -1948,5 +1948,5 @@ func photo() -> void:
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
-		bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
+		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
 		story.photographed(hit)
