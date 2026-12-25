@@ -10,7 +10,7 @@ const MOST := 14 # letters kept
 
 const MAIL := [
 	["signin", "step:cows_look", "New sign-in to your account", "DoYourOwn Security", "Somebody signed in to your account.\n\nPlace: a basement\nTime: 3:04 AM\n\nWas this you?\n\n[ YES ]   [ IT WAS ALSO ME ]"],
-	["pie", "case:pie", "INVOICE: 1 slice", "WandaAtTheComet", "To: Sheriff's Office\nFor: one slice, cherry, 2 AM\nAmount: $2.75\n\nSTATUS: NOT SENT\n\nI only typed it up to see how it looked, sugar. Don't you dare."],
+	["pie", "case:pie", "INVOICE: 1 slice", "WandaAtTheComet", "To: Sheriff's Office\nFor: one slice, cherry, 2 AM\nAmount: $3.00\n\nSTATUS: NOT SENT\n\nI only typed it up to see how it looked, sugar. Don't you dare."],
 	["fedora", "case:fedora", "About your town's order", "Drizzle & Dusk, Hatters", "Dear Pudding Falls,\n\nThank you for your order of 212 hats, all in the same size.\n\nWe assumed it was one man with a problem. We've sent HIM a coupon.\n\n(Your coupon: $1 off.)"],
 	["loaf", "case:loaf", "RE: your mother's meatloaf", "Frozen Food, Head Office", "Dear Mr. Plunkett,\n\nWe've made it exactly as listed. There's something missing.\n\nThe laboratory says it's \"about four minutes long\", and that it goes up at the end.\n\nPlease advise."],
 	["pump", "case:pump", "Dear Mr. P. Four", "Balloon & Party Wholesale", "Dear Mr. Four,\n\nYou're our best customer, twenty years running, and we've never once spoken on the phone.\n\nWe'd love to have you up to the city for lunch. Do you need a parking space, or are you attached to something?"],
