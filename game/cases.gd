@@ -351,11 +351,11 @@ const TOWN := [
 
 	{"id": "lane89", "from": 7, "gift": "partyfedora", "title": "Vanishes For Weekend", "lead": "1989. My mother bowls a perfect game, and disappears for a WEEKEND. It was in the PAPER. I was five. Where was I? Where was SHE?",
 		"stops": [
-			{"at": "microfilm", "hint": "The old papers, in the library. Look up 1989.", "talk": [["Norb", "\"LOCAL MOTHER BOWLS PERFECT GAME, VANISHES FOR WEEKEND, WINS TROPHY.\""], ["Norb", "There's a picture of the parking lot. There's a clean rectangle in it. The size of a BUICK."], ["Norb", "\"FAMILY UNAVAILABLE FOR COMMENT. SON UNDER TABLE.\" ...That's me. I'm SON UNDER TABLE."]]},
+			{"at": "microfilm", "hint": "The old papers, in the library. Look up 1989.", "talk": [["Norb", "\"LOCAL MOTHER BOWLS PERFECT GAME, VANISHES FOR WEEKEND, WINS TROPHY.\""], ["Norb", "There's a picture of the parking lot. There's a clean rectangle in it. The size of a BURDICK."], ["Norb", "\"FAMILY UNAVAILABLE FOR COMMENT. SON UNDER TABLE.\" ...That's me. I'm SON UNDER TABLE."]]},
 			{"at": "crate89", "place": "basement", "hint": "Mom's crate, marked 1989. It's in her storage room, in the basement.", "talk": [["Norb", "One bowling shoe. Right foot. One slipper. A program: \"LEAGUE FINAL. THURSDAY.\""], ["Norb", "And a birthday card. \"FIVE TODAY!\" It's got a rocket on it."], ["Norb", "That was my BIRTHDAY. She went to space on my BIRTHDAY?"]]},
 			{"at": "@Mom", "hint": "Ask Mom. She's in the kitchen. Ask her NICELY.", "talk": [["Norb", "Mother. 1989. Lane five. Start talking."], ["Mom", "Oh, honey. You've found the slipper."], ["Norb", "You left me under a TABLE."], ["Mom", "...I did, sweetheart. Sit down. I'll put the tenders in. It's a long one."]], "story": "b_party"}],
 		"at": "@Mom", "hint": "Talk to Mom.", "talk": [["Norb", "..."], ["Norb", "I don't remember ANY of that."], ["Mom", "You wouldn't, hon. You had a lot of frosting."], ["Mom", "By Monday, you had a coat hanger on the roof. I asked what it was for. You said you'd forgotten. But it was IMPORTANT."]],
-		"q": ["\"So I got the crystal from ZIB?\"", "\"They've still got the Buick.\"", "\"I was looking for YOU.\""], "right": 2,
+		"q": ["\"So I got the crystal from ZIB?\"", "\"They've still got the Burdick.\"", "\"I was looking for YOU.\""], "right": 2,
 		"wrong": ["Your father soldered it in himself. It's never once picked up the ball game.", "It's in a museum, hon. They dust it. It's never been so clean.", ""],
 		"after": [["Norb", "All this time. The dish. The string. Eleven thousand posts. I thought I was looking for ALIENS."], ["Mom", "You said you'd find them. And tell them to give me back."], ["Norb", "...You were upstairs."], ["Mom", "I was upstairs, sweetheart."], ["Norb", "..."],
 			["Mom", "Do you know what I thought, every night, when I heard that radio go on? I thought: he's still coming to get me."], ["Norb", "There's a lot of dust in this kitchen."], ["Mom", "I know, hon. I'll get a rag."], ["Mom", "Here. You never wore your party hat."]],
@@ -618,7 +618,7 @@ const TOWN := [
 		"wrong": ["We tried to decide on a dip once. It took four years.", "If we did that, Len's knee would be better.", ""],
 		"after": [["The Grand Brim", "Since 1911. A hundred years of men who said they were going out for a bit, and went and sat down."], ["Norb", "And the robes?"], ["The Grand Brim", "If you tell your wife you're going to go and sit in the woods, she's got questions. If you tell her it's a CULT, she says have a nice time."],
 			["Norb", "...Hang on. I know that voice. You're MISTER Hendershot. Mrs. Hendershot told me you were DEAD."], ["The Grand Brim", "She tells everybody that. It keeps the salesmen off."], ["Norb", "Can I join?"], ["The Grand Brim", "Is there going to be talking?"], ["Norb", "I've got SO much to say."], ["The Grand Brim", "We know, son. We took a vote. You can be a member by MAIL."]],
-		"truth": "The most secret society in Ohio is nineteen husbands, in hats, having a sit down. I'm an honorary member. By mail.", "gift": "brimrobe", "end": "It's in the minutes. \"MOTION: THAT NOBODY EVER TELLS IDA ABOUT THE WOODS. WITHDRAWN. IDA SEWED THE ROBES.\""},
+		"truth": "The most secret society in Ohio is nineteen husbands, in hats, taking the weight off. I'm an honorary member. By mail.", "gift": "brimrobe", "end": "It's in the minutes. \"MOTION: THAT NOBODY EVER TELLS IDA ABOUT THE WOODS. WITHDRAWN. IDA SEWED THE ROBES.\""},
 
 	{"id": "todd", "from": 7, "title": "The Counselor Who Vanished", "lead": "July 1986. Camp Soggy Bottom. A counselor walks into the woods, laughing. He's never seen again. They shut the camp. They kept the SIGN.",
 		"stops": [
@@ -1026,7 +1026,7 @@ static func mission(id: String) -> String:
 ## Which part of The Files it goes in: the main story, something he can do in a few minutes, or something that'll take a while.
 ## The main story's chapters after the ending are cases, but nobody'd call them that.
 static func part(id: String) -> int:
-	if id in ["ch7", "ch8", "ch9", "dayoff", "whospoon", "ch10", "ch11", "last"]: return 0
+	if id in ["ch7", "ch8", "ch9", "dayoff", "whospoon", "escaped", "ch10", "ch11", "last"]: return 0
 	if id == Track.STORY: return part(Track._mission().get("id", "")) if Track.kind(id) == "MISSION" else 0 # a mission goes where its case does
 	if id == "": return 2
 	if Sides.mine(id): return 3

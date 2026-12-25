@@ -281,7 +281,7 @@ func _maurice() -> void:
 		["Maurice", "Hello, Norbert."], ["Norb", "...You know my name."], ["Maurice", "You used to say goodnight. You'd say it very fast, and then you'd jump."], ["Norb", "I thought you were going to grab my ANKLES."],
 		["Maurice", "I was going to say goodnight BACK. I've got a quiet voice. You were always under the blanket by then."], ["Norb", "..."], ["Maurice", "Then one day you were eight, and you stopped checking. That's all right. They all do. It means it's going well."],
 		["Norb", "You've been here the whole TIME? What do you DO?"], ["Maurice", "I keep the bad dreams off, mostly. They come in along the floor. I sit on them."], ["Maurice", "There was a big one in 1994. When your dad went out. I sat on that one for a year."], ["Norb", "..."], ["Norb", "What's your name?"], ["Maurice", "Maurice."],
-		["Norb", "Goodnight, Maurice."], ["Maurice", "It's half past three, Norbert."], ["Norb", "I owe you about nine thousand five hundred."]])
+		["Norb", "Goodnight, Maurice."], ["Maurice", "It's three thirty, Norbert."], ["Norb", "I owe you about nine thousand five hundred."]])
 	g.stage.want_zoom = Game.ZOOM.lint
 	G.flags["lt_maurice"] = true
 	g.loose()

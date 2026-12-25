@@ -24,7 +24,7 @@ const RECIPES := [
 	["mile", "The Green Mile An Hour", "fizz", "ranch", "puffs", "Bright green, bright white, bright orange. It should have a siren.", "pace", "squeak", "My legs are ahead of me. WAIT for me, legs."],
 	["ahem", "Grape Expectations", "grape", "onion", "pretzel", "The purple one, the one that makes you cry, and a knot.", "learn", "hiccup", "I'm learning. I can feel it going IN. Hic."],
 	["queso", "Queso Mundo", "fizz", "queso", "chips", "Green, gold and plain. Like the flag of somewhere hot.", "food", "truth", "I could eat a whole bench. I've looked at the bench. We've TALKED."],
-	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need ANYTHING. I need a lie down."],
+	["weekend", "The Long Weekend", "cola", "onion", "puffs", "Flat, sad and orange. It's Monday tomorrow.", "thirst", "yawn", "I don't need water. I don't need ANYTHING. I need a FLOOR."],
 	["squared", "Cheese Squared", "cola", "queso", "puffs", "Cheese. And then, for balance, cheese. With bubbles that aren't trying.", "bores", "orange", "I can explain cheese. I can explain ALL of it."],
 	["ledger", "The Accountant", "grape", "ranch", "pretzel", "Purple ink, white paper, and a clip.", "learn", "numbers", "I've understood TAX. Quick, somebody ask me about TAX."],
 	["reign", "Purple Rain Check", "grape", "queso", "chips", "Purple and gold and plain. He'll be king, but not today.", "people", "tall", "Everybody seems further down. It's respect. It's DOWNWARD respect."],

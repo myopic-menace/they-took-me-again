@@ -89,7 +89,7 @@ func steps() -> Array:
 				await say("The Mattress King", ["That sounds stressful for both of us.", "We don't have a bell. We have a button. We're not allowed to press the button.", "The King. I'm... I'm the King. I work for me. It's a small business."][i])
 				await say("Norb", "Whose beige car is that?")
 				await say("The Mattress King", "What car? What's beige? I've never seen a color in my life.")
-				await say("Norb", "Then I'll just have a lie down. On ALL of them.")
+				await say("Norb", "Then I'll just take a nap. On ALL of them.")
 				g.hush()
 				g.loose()
 				s.done("king"),

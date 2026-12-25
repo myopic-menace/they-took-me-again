@@ -23,7 +23,7 @@ const STORY := [
 	["lane13", "I went through the door at Lane 13. It isn't a lane."],
 	["museum", "I'm on their planet. They've got a museum of US. There's a stapler."],
 	["meet_zib", "I met Zib. He's got a basement. He's got STRING."],
-	["moms", "The mothers have explained it. There was tea. I had to sit down."],
+	["moms", "The mothers have explained it. There was tea. There was a DIAGRAM."],
 	["moonhome", "I turned off the Moon. Then I turned it back on. Nobody noticed. ONE person noticed."],
 	["signs", "I went outside, and I got five signatures. From PEOPLE."],
 	["verdict", "I said \"well, ACTUALLY\" to a whole planet's paperwork. It WORKED."]]

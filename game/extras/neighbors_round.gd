@@ -53,7 +53,7 @@ const TALES := {
 		["Ms. Quill", [["Norb", "(It started with YOU.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You WHISPERED at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my MOTHER.)"], ["Norb", "(The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
 			["\"(...ALWAYS?)\"", "\"(So nobody's LISTENING.)\"", "\"(How do you order at a DRIVE-THRU?)\""], [
 				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
-				[["Ms. Quill", "In thirty years, Mr. Plunkett, not one person. It's in the job description."]],
+				[["Ms. Quill", "In twenty four years, Mr. Plunkett, not one person. It's in the job description."]],
 				[["Ms. Quill", "I hold up a card."], ["Norb", "(What does it SAY?)"], ["Ms. Quill", "\"Shh. One small fries.\""]]]],
 		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll HEAR you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being POLITE.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just CURED it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
 		["Mom", [["Mom", "(Norbert.)"], ["Norb", "It's OVER, Mother. It was only Ms. Quill. That's how she TALKS."], ["Mom", "(I know, hon. Ida called.)"], ["Norb", "So why are you still WHISPERING?"], ["Mom", "(There's one piece of pie left.)"], ["Norb", "..."], ["Norb", "(Who KNOWS about this?)"]],

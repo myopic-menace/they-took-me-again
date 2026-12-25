@@ -49,7 +49,7 @@ const CRIMES := [
 		["newsbox", "Forty papers. Forty crosswords. And they've got seven across wrong in all of them."], ["trophies", "There's one more, folded up on the trophy case. This one's got it right. There's a little star next to it."],
 		"I got one wrong. I couldn't leave it like that, for everybody to see. So I did them again. And then I got it wrong AGAIN."],
 	["tower", "Something's Been In The Water Tower", "The tap water tastes like lemon. It's lovely. We've got to put a stop to it.",
-		["watertower", "There's a ladder. There's lemon seeds. There's a sign: \"STIR.\""], ["pump4", "There's a crate behind pump four. \"LEMONS, 200\". It's empty. It's been empty since TUESDAY."],
+		["watertower", "There's a ladder. There are lemon SEEDS. There's a sign: \"STIR.\""], ["pump4", "There's a crate behind pump four. \"LEMONS, 200\". It's empty. It's been empty since TUESDAY."],
 		"Everybody looked tired. I thought: lemons."],
 	["cruiser", "They Washed My Car, Son", "It was dirty when I went to bed. Now it's clean. And there's an air freshener. It's a little PINE.",
 		["copcar", "They've done the wheels. They've done inside the HUBCAPS. There's a note: \"YOU DESERVE NICE THINGS.\""], ["fizz", "There's a bucket behind the Fizz machine. It's all suds. There's a sponge in it, shaped like a heart."],
@@ -441,7 +441,7 @@ static func name_(s: Story, who: String) -> void:
 	_close(s)
 	Sound.play("win")
 	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First try. That's %d in a row." % int(G.petty.streak) if first else "Second try. It still counts. I've checked.", UI.AMBER)
-	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. He held ON.", UI.GREEN)
+	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. He used BOTH hands.", UI.GREEN)
 	if solved() >= 5 and "sleuthfedora" not in G.owned: await s._new_hat("sleuthfedora")
 	G.save()
 

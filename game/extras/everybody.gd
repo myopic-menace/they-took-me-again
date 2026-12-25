@@ -343,7 +343,7 @@ func _dale() -> void:
 
 func _dot() -> void:
 	if G.did("ev_dot"):
-		_again(["\"BACK IN 5. (I won't be.)\" She KNEW.", "I've listened to side two. It's still pump four. There's a bit where a truck goes past. It's quite MOVING."])
+		_again(["\"BACK IN 5. (I won't be.)\" She KNEW.", "I've listened to side two. It's still pump four. There's a part where a truck goes past. It's really MOVING."])
 		return
 	await talk([["Norb", "\"BACK IN 5. (I won't be.)\" That one isn't theirs. That's DOT'S. She's got a stack of them."], ["Norb", "She's left her tape player going. It's not even music. It's just a HUM."], ["Norb", "\"PUMP FOUR. 60 MIN. FOR SLEEPING.\" It's in her writing. It's nearly worn OUT."], ["Norb", "She's taped a gas PUMP. ...It's the only thing in there that never asks her for a KEY."]])
 	await _found("ev_dot")
@@ -562,7 +562,7 @@ func _desk() -> void:
 	await g.wait(0.9)
 	g.loose()
 	var i := await pick("ev_who", ["\"It could have been ANYBODY.\"", "\"What did he sound like?\"", "\"...That was me.\""])
-	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A bit like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
+	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A little like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
 	await talk([["Wanda", "Sugar. You told them there was NOBODY?"], ["Norb", "I thought it was a TRAP."], ["Vleem", "It's only a correction, sir. There's a form. It's one line. It says \"I was\", and then you put what you were."]])
 	await _wrong()
 	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "10:52 AM. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],

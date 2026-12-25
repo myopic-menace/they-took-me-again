@@ -72,7 +72,7 @@ static func people(p: Place) -> void:
 			"He wrote BACK. \"MEDIUM POINT. GREEN. IT WAS THE COLOR. G.\" He's taped one to the page."][clampi(int(G.choices.lv_reply), 0, 2)], {"reach": 1.4}))
 		p._mark_paths()
 	if p.key == "basement" and e == "dark" and not p.things.has("lv_drawer"):
-		p.put("tv_real", 11.4, 8.9, 180, {}, Places.u("lv_drawer", "A drawer marked REAL EVIDENCE", "Rex left it here. It's locked. The note doesn't say \"ONE DAY\" any more. It says \"THURSDAY, 9:14 PM\"."))
+		p.put("tv_real", 11.4, 8.9, 180, {}, Places.u("lv_drawer", "A drawer marked REAL EVIDENCE", "Rex left it here. It's locked. The note doesn't say \"ONE DAY\" anymore. It says \"THURSDAY, 9:14 PM\"."))
 		p._mark_paths()
 
 
@@ -88,7 +88,7 @@ static func hello(s_: Story, who: String) -> bool:
 		"Superfan": [[["Superfan", "I love your costume!"], ["Norb", "It's not a costume. It's my CLOTHES."], ["Superfan", "He's so in CHARACTER."]], [["Superfan", "I've been the Zib for three conventions."], ["Norb", "What's it like?"], ["Superfan", "People are nice to you. You just wave."]]],
 		"Glorna": [[["Glorna", "I've been to the SHOPS, dear. In the daytime. I held a melon."], ["Norb", "What did people say?"], ["Glorna", "\"Great costume.\" I said, \"Thank you, it's my skin.\" They LAUGHED."]], [["Glorna", "Barbara's showing me the mailbox."], ["Mom", "It's got a little flag, look."]]],
 		REX: [[[REX, "We're calling it \"What Were We Hiding?\" It's mostly me saying sorry to Utah."], ["Norb", "Is it popular?"], [REX, "It's on at four in the morning, Norbert. It's the best thing I've ever made."]], [[REX, "Greg said eleven words yesterday."], ["Norb", "What were they?"], [REX, "\"That scarf's silly. It's always been silly. Can I have it?\""], ["Norb", "...That IS eleven."]]],
-		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a bit."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]], [["Greg", "Your one about the dishwasher."], ["Norb", "I counted AGAIN."], ["Greg", "And?"], ["Norb", "...It was on rinse."], ["Greg", "Still. Good one."]]]}.get(who, [])
+		"Greg": [[["Greg", "..."], ["Greg", "It was green."], ["Norb", "I believe you."], ["Greg", "...Yeah. Everyone keeps saying."]], [["Greg", "Miss the suit, a little."], ["Norb", "I've got a coat you could try."], ["Greg", "...That's nice in there."]], [["Greg", "Your one about the dishwasher."], ["Norb", "I counted AGAIN."], ["Greg", "And?"], ["Norb", "...It was on rinse."], ["Greg", "Still. Good one."]]]}.get(who, [])
 	if l.is_empty(): return false
 	s_.g.face(s_.g.place.folk[who], s_.g.norb)
 	var k := "lv_chat_" + who
@@ -194,7 +194,7 @@ func _asked(flag: String, lines: Array) -> void:
 func _found() -> void:
 	await talk([["Norb", "ZIB! Don't PANIC! I'm breaking you OUT!"], ["Zib", "Out of what? They gave me a ROBE."], ["Zib", "And there's a basket. It's got a pineapple in it. I've called him Kevin."],
 		["Norb", "They're going to put you on TELEVISION, Zib."], ["Zib", "I KNOW."], ["Norb", "The whole PLANET'S going to look at you."], ["Zib", "That's, um. That's what I'd like."], ["Norb", "..."],
-		["Zib", "I got so good at nobody seeing me. Thirty one years. I was the BEST at it. I don't think I want to be good at it any more."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
+		["Zib", "I got so good at nobody seeing me. Thirty one years. I was the BEST at it. I don't think I want to be good at it anymore."], ["Norb", "They might be MEAN, Zib."], ["Zib", "Were they mean to you?"], ["Norb", "Every day. Since 2009."], ["Zib", "And you still went back on."],
 		["Norb", "...Yeah."], ["Zib", "What would you do? If you were the one who gets to decide?"], ["Norb", "Nobody's ever let me DECIDE anything. I'm going to need to ask EVERYBODY."]])
 	s.done("lv_found")
 
@@ -454,7 +454,7 @@ func _home() -> void:
 			await say("Zib", "He shook all my hands. He did them in ORDER.")
 			await say("Norb", "He'll never tell anybody. It'd be the biggest story in the WORLD, and he'll never say a word.")
 			await say("Mom", "How do you know, hon?")
-			await say("Norb", "He gave me his drawer. The one that says REAL EVIDENCE. He said he doesn't need it any more.")
+			await say("Norb", "He gave me his drawer. The one that says REAL EVIDENCE. He said he doesn't need it anymore.")
 			await say("Norb", "...He LOCKED it, Mother. There's something IN it.")
 	g.hush()
 	await g.wait(0.8)

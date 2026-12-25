@@ -410,7 +410,7 @@ func _steps() -> Array:
 				var at := await down(0, ["Some Kid", "Trent", "Dolores"], {"short": 0.85})
 				if at == 1: _prize()
 				g.loose()
-				await talk([["Mavis", ["FIRST! The BATH! I'll have to sit down!", "Second! In a bath!", "Third! That's a ribbon!", "Fourth! Good and careful!"][at - 1]], ["Norb", "Why's everybody still HERE? Why's nobody going HOME?"], ["Mavis", "Shh. Thirteen's still coming."],
+				await talk([["Mavis", ["FIRST! The BATH! Somebody turn the taps OFF!", "Second! In a bath!", "Third! That's a ribbon!", "Fourth! Good and careful!"][at - 1]], ["Norb", "Why's everybody still HERE? Why's nobody going HOME?"], ["Mavis", "Shh. Thirteen's still coming."],
 					["Norb", "...That was ELEVEN MINUTES. It came down like a LEAF. And it stopped right on the line."], ["Norb", "And there's NOBODY IN IT. I'm going to look. While it's still WARM."]])
 				s.done("dy_raced")}},
 

@@ -58,7 +58,7 @@ static func lanes(p: Place) -> void:
 	# outside
 	p.put("neon", 2.4, 23.4, 0, {"t": "PUDDING LANES", "sub": "LEAGUE FINAL TONIGHT", "w": 5.4})
 	p.put("board", 13.9, 21.1, 0, {"t": "BOWL", "w": 3.0, "h": 0.8, "px": 0.55, "c": "3a2a5a", "tc": "ff9ad0", "glow": "ff7ac0"}, {"free": true})
-	p.put("wagon", 26.4, 25.8, 0, {}, u("b_wagon", "The Buick", "", {"reach": 2.2}))
+	p.put("wagon", 26.4, 25.8, 0, {}, u("b_wagon", "The Burdick", "", {"reach": 2.2}))
 	for q: Array in [[7.0, "5a7a4a", 25.6], [11.0, "b0a890", 25.8], [31.2, "3a5a8a", 25.7], [36.0, "a84a3a", 25.6]]:
 		p.put("car", q[0], q[2], 0, {"c": q[1]})
 	for x in 9:

@@ -44,7 +44,7 @@ const HIS := [
 	["As I wrote in 2011, in a comment.", "Source: a pamphlet. It was LAMINATED.", "Footnote: I was there. Footnote to that: near there.", "It's in the encyclopedia. Volume M. We've only GOT volume M.", "Page 212. Paragraph four. The bit I underlined.", "Citation: a man on the bus. He had a BADGE."],
 	["*tips the hat*", "*tips the hat, two inches. That's one more than you'd give a STRANGER*", "I'll allow it.", "M'opponent.", "*tips the hat. Something falls out. Nobody mentions it.*", "Let us remain civil. I'LL go first."],
 ]
-const WHEEZE := ["Well, ac... hhh. Hang on. HANG on.", "Well... I need to sit DOWN.", "Well, actu... *cough* ...it's the DUST."]
+const WHEEZE := ["Well, ac... hhh. Hang on. HANG on.", "Well... no. It's gone. It was a GOOD one, too.", "Well, actu... *cough* ...it's the DUST."]
 const UM := ["Um.", "...I had it. I HAD it.", "The point is. The POINT is.", "Don't tell me. Don't TELL me."]
 
 ## Who's got what in them. of: how often they ask, tell, shrug and dig. "has" is the thing about arguing with them.
@@ -198,7 +198,7 @@ const ANY_TOPICS := [
 	{"it": "IF ELEVATOR BUTTONS DO ANYTHING", "says": "I press it twice, to be safe.", "well": ["Well, ACTUALLY, the CLOSE DOOR one isn't even PLUGGED IN.", "Well, ACTUALLY, it comes when it LIKES. You're only telling it you're SAD."], "note": ["I pressed one for an hour. The building had one FLOOR.", "There's no thirteen. So who's on FOURTEEN?"],
 		"won": "Not plugged in. All those years. All that pressing.", "lost": "This is my floor. This is a parking lot, but it's my floor."},
 	{"it": "WHAT'S IN A HOT DOG", "says": "I try not to think about it.", "well": ["Well, ACTUALLY, that's step ONE. Of what THEY want.", "Well, ACTUALLY, it's not hot, and it's not a DOG. That's two lies in one BUN."], "note": ["Ten in a pack. Eight buns. Somebody's EATING the other two.", "It says \"meat\". In QUOTES. On the PACKET."],
-		"won": "Two lies in one bun. I'm going to have to sit down.", "lost": "Mustard, mostly."},
+		"won": "Two lies in one bun. And I PAID for it.", "lost": "Mustard, mostly."},
 ]
 
 ## What Mom's got ready, when he's beaten nearly everybody else.

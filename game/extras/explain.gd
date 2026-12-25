@@ -16,6 +16,9 @@ const TELL := 25
 
 const EXPLAINS := {
 	"any": [
+		"Geese remember a face for years. So be polite. You don't know which one you're TALKING to.",
+		"People talk with their hands. Cover somebody's hands, and listen. You'll only get HALF of it.",
+		"The coat rack's the only thing in the house that's always got its arms out. And we hang WET things on it.",
 		"Benches are bolted down so they won't wander. Somebody must've SEEN one.",
 		"A song gets stuck in your head because your brain wants the END. It'll wait. It's got nowhere to BE.",
 		"There's a drawer in every kitchen with one key in it. Nobody knows the door. The DOOR knows.",
@@ -155,7 +158,7 @@ const EXPLAINS := {
 		"One hundred and eleven million, one hundred and eleven thousand, one hundred and eleven, times itself, is one to nine and back again. Go home. Try it. Tell NOBODY.",
 		"If you shuffle a deck of cards, nobody's ever had them in that order before. EVER. So I've done at least one new thing.",
 		"There are more ways to play a game of chess than there are atoms. And I've still lost in all of them.",
-		"Eleven plus two is twelve plus one. It's the same LETTERS, too. Eleven plus two. Twelve plus one. I had to lie down.",
+		"Eleven plus two is twelve plus one. It's the same LETTERS, too. Eleven plus two. Twelve plus one. I haven't trusted a dozen SINCE.",
 		"A \"moment\" used to be ninety seconds. So \"just a moment\" is a CONTRACT.",
 		"In a room of twenty three people, two of them have the same birthday. Probably. I've never been in a room with twenty three people. I'd need to be INVITED.",
 		"Forty is the only number with its letters in order. I've checked them all. I haven't. But I WILL.",

@@ -69,7 +69,7 @@ const DAYS := {
 			"Gus": "Cards are three dollars now. For a DAD.", "Regular Steve": "MY SON HAS GIVEN ME A TIE. I HAVE PUT IT WITH THE OTHERS. I DO NOT KNOW WHAT THEY ARE FOR, BUT THEY ARE FROM HIM."}},
 	"longday": {"note": "The longest day. I slept through the first half.", "say": ["June twenty first. It's the longest day of the YEAR.", "It isn't any longer. It's twenty four hours. It just doesn't get DARK. It's a mower salesman's CHRISTMAS."],
 		"town": {"Mom": "Longest day of the year! You could get some sun, hon. Just a bit. Just your hands.", "Wanda": "I've been on my feet since five, sugar. You don't have to tell ME it's the longest day.",
-			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to have a lie down. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
+			"Mrs. Hendershot": "Fifteen hours of daylight, Norbert. I've had to start a second pen. There's just so much to SEE.", "Regular Steve": "THE SUN IS STAYING LATE. I HAVE OFFERED IT A SNACK."}},
 	"saucer": {"note": "World UFO Day. Nobody else came. That we KNOW of.", "say": ["July second. World UFO Day. This is it. This is MY Christmas.", "Everybody looks up today. One day a year I'm not strange. I'm FESTIVE."],
 		"town": {"Mom": "Happy Saucer Day, sweetie! I got you a paper plate. You can draw the windows on.", "Wanda": "UFO Day, sugar? I've put an egg on the ceiling fan. That's about as good as I can do.",
 			"Sheriff Buckley": "World Swamp Gas Day. Same to you, son.", "Regular Steve": "THERE IS NOTHING UP THERE TODAY. I CALLED AHEAD. I MEAN, I LOOKED.",

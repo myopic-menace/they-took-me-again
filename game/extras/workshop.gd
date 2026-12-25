@@ -740,7 +740,7 @@ static func _meet(s: Story, id: String) -> void:
 static func _seat(s: Story, who: String) -> void:
 	var g := s.g
 	if at("adjourned") > 0:
-		await say(s, {"The Chair, 1978": [["The Chair, 1978", "We're not in a meeting. We're having a sit down. It's completely different. Nobody's taking minutes."], ["Joan, minutes", "I'm taking a few."]], "Joan, minutes": [["Joan, minutes", "I went to the window. There's a parking lot. I've written it down. \"PARKING LOT.\""]],
+		await say(s, {"The Chair, 1978": [["The Chair, 1978", "We're not in a meeting. We're having a PAUSE. It's completely different. Nobody's taking minutes."], ["Joan, minutes", "I'm taking a few."]], "Joan, minutes": [["Joan, minutes", "I went to the window. There's a parking lot. I've written it down. \"PARKING LOT.\""]],
 			"Roger": [["Roger", "I called my wife. She said, \"You're early.\""]], "The Intern": [["The Intern", "I'm sixty four. I've had a performance review. They said I've got potential."]], "Somebody's Husband": [["Somebody's Husband", "I only came in to pick her up. In 1991. I've grown very fond of Roger."]]}[who])
 		return
 	if at("sat") == 0:

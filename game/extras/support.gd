@@ -268,7 +268,7 @@ func _book() -> void:
 
 func _quoits() -> void:
 	if G.did("tt_p_quoits"):
-		g.bark("He's gone for a lie down. He's got a ring on one of his eyes. He says it's fine.")
+		g.bark("He's gone for a nap. He's got a ring on one of his eyes. He says it's fine.")
 		return
 	await talk([[PRIS, "Now. I've brought my own rings. Who's going to be the post?"], ["Plorb", "No. Pearl. No. Not AGAIN."], [PRIS, "Stand up straight, dear. Both eyes."]])
 	var sc := await g.play(Quoits.new())
