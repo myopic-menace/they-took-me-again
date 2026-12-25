@@ -65,8 +65,8 @@ class Pizza:
 		var g := s.g
 		match id:
 			"et_slice": await _slice(s)
-			"et_oven": g.bark(["It's nine hundred degrees in there. The pizza's in it for ninety SECONDS. That's all it needs to know.", "There's a little door, and a fire, and it's all brick. If I was a wizard, that's where I'd be."].pick_random())
-			"et_wall": g.bark(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to need another WALL.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."].pick_random())
+			"et_oven": g.bark(Fresh.of(["It's nine hundred degrees in there. The pizza's in it for ninety SECONDS. That's all it needs to know.", "There's a little door, and a fire, and it's all brick. If I was a wizard, that's where I'd be."]))
+			"et_wall": g.bark(Fresh.of(["\"TRUE. TRUE. NOT TRUE.\" But the third one's true. So it's... I'm going to need another WALL.", "Under it, very small: \"THIS POSTER IS UPSIDE DOWN.\" It isn't. I turned my head anyway."]))
 		return true
 
 	static func _slice(s: Story) -> void:
@@ -87,7 +87,7 @@ class Pizza:
 		var a := await g.ask(said)
 		var right: bool = a >= 0 and l[a] == 2
 		Sound.play("win" if right else "bonk", -6.0)
-		if right: await g.say("Paulie", ["Ahh! He's got me! Take a slice.", "You'd be no fun to be married to. Take a slice.", "That's the one! How'd you KNOW? Take a slice."].pick_random())
+		if right: await g.say("Paulie", Fresh.of(["Ahh! He's got me! Take a slice.", "You'd be no fun to be married to. Take a slice.", "That's the one! How'd you KNOW? Take a slice."]))
 		else: await g.say("Paulie", "That one's true! Look it up. The lie was, \"%s\"" % r[2])
 		await g.say("Norb", r[3])
 		g.hush()
@@ -143,7 +143,7 @@ class Coffee:
 				if i < 0 or await Eats.short(s, "gr", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
 			"et_cups": await _shift(s, EtGames.Cups.new())
-			"et_corkboard": g.bark(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting INVOLVED.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at WAR.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."].pick_random())
+			"et_corkboard": g.bark(Fresh.of(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting INVOLVED.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at WAR.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."]))
 		return true
 
 	static func _shift(s: Story, m: ShJob) -> void:
@@ -201,7 +201,7 @@ class Cones:
 		if id == "et_tubs": await _spoon(s)
 		else:
 			Sound.play("bell", -6.0)
-			s.g.bark(["\"RING IF YOU'RE HAPPY.\" I rang it a bit. I rang it to a CERTAIN EXTENT.", "Everybody in here clapped. It was one person. It was Flo. It still COUNTS."].pick_random())
+			s.g.bark(Fresh.of(["\"RING IF YOU'RE HAPPY.\" I rang it a bit. I rang it to a CERTAIN EXTENT.", "Everybody in here clapped. It was one person. It was Flo. It still COUNTS."]))
 		return true
 
 	static func _spoon(s: Story) -> void:
@@ -258,7 +258,7 @@ class Bread:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		if id == "et_flour":
-			g.bark(["It's a sack of flour. I patted it. There's a hand on it now. It'll be there LONGER than me.", "Fifty pounds. I lifted one corner. I put the corner BACK."].pick_random())
+			g.bark(Fresh.of(["It's a sack of flour. I patted it. There's a hand on it now. It'll be there LONGER than me.", "Fifty pounds. I lifted one corner. I put the corner BACK."]))
 			return true
 		var q: Array = LOAVES[Eats.day() % LOAVES.size()]
 		if int(Eats.box().get("ba_day", -1)) == Eats.day():
@@ -335,7 +335,7 @@ class Noodles:
 				await g.talk([["Vivian", "And your cookie."], ["Norb", COOKIES[(Eats.add("ch_ate") - 1) % COOKIES.size()]]])
 				G.save()
 			"et_cookies": await _write(s)
-			"et_fish": g.bark(["There's five of them. They all turned around at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."].pick_random())
+			"et_fish": g.bark(Fresh.of(["There's five of them. They all turned around at ONCE. They've had a meeting.", "One of them's got a little castle. He never goes in. He just wants people to know he's GOT it."]))
 		return true
 
 	static func _write(s: Story) -> void:
@@ -402,10 +402,10 @@ class Soda:
 		var g := s.g
 		match id:
 			"et_taps": await _mix(s)
-			"et_straws": g.bark(["Paper straws. You've got about four MINUTES. It's the only drink with a deadline.", "They're all bendy. Every one. They've all been THROUGH something."].pick_random())
+			"et_straws": g.bark(Fresh.of(["Paper straws. You've got about four MINUTES. It's the only drink with a deadline.", "They're all bendy. Every one. They've all been THROUGH something."]))
 			"et_box":
 				Sound.play("ding", -6.0)
-				g.bark(["It's a song about a CAR. The next one's about a car, too. They were very worried about cars.", "Everybody in this song's called \"Baby\". It must've been CHAOS."].pick_random())
+				g.bark(Fresh.of(["It's a song about a CAR. The next one's about a car, too. They were very worried about cars.", "Everybody in this song's called \"Baby\". It must've been CHAOS."]))
 		return true
 
 	static func key(a: int, b: int) -> String: return "%d%d" % [mini(a, b), maxi(a, b)]
@@ -489,7 +489,7 @@ class Yard:
 			"et_salsa":
 				var n := Eats.num("ta_heat")
 				if n >= HEAT.size():
-					g.bark(["I go straight to Seven now. It says \"HELLO, NORB\".", "I had a bit of One. It was like seeing an old school PHOTO."].pick_random())
+					g.bark(Fresh.of(["I go straight to Seven now. It says \"HELLO, NORB\".", "I had a bit of One. It was like seeing an old school PHOTO."]))
 					return true
 				if await Eats.pick(g, ["Norb", "There's seven. They go UP."], ["Try number %d" % (n + 1)], "(Not without a WILL)") < 0: return true
 				Eats.add("ta_heat")
@@ -511,7 +511,7 @@ class Yard:
 			Eats.had(g, ["It's a burger. It knows it's a burger. There's a lot of PEACE in that.", "It's the other one. I had them both, once. I couldn't tell them APART. Nobody can. That's the joke."][i])
 			return
 		var who_: String = told[i - 2]
-		await g.talk([["Norb", "...\"%s.\"" % SECRET[who_][0]], ["Bunny", ["(She looks left. She looks right.)", "...Who told you that?", "Well, well. Coming up, hon."].pick_random()]])
+		await g.talk([["Norb", "...\"%s.\"" % SECRET[who_][0]], ["Bunny", Fresh.of(["(She looks left. She looks right.)", "...Who told you that?", "Well, well. Coming up, hon."])]])
 		Eats.had(g, SECRET[who_][1])
 		Eats.got(g, "bu_had", who_, SECRET[who_][0], SECRET.size(), "that aren't on the board")
 

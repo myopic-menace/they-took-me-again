@@ -61,8 +61,8 @@ class Bar:
 				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Just lean on it)")
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
-			"et_tunes": g.bark(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."].pick_random())
-			"et_stool": g.bark(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."].pick_random())
+			"et_tunes": g.bark(Fresh.of(["Every song on it's about LEAVING. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."]))
+			"et_stool": g.bark(Fresh.of(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."]))
 		return true
 
 	## One piece a night. After that he starts again: it's a good story.
@@ -116,8 +116,8 @@ class Pool:
 		var g := s.g
 		match id:
 			"et_table": await play(s)
-			"et_cues": g.bark(["They're all a bit bent. He says it's the FLOOR. The floor's a bit bent, too. So they come out STRAIGHT.", "One of them's got a name on it. \"BRENDA\". It's got its own HOOK."].pick_random())
-			"et_photo": g.bark(["It's a team. 1974. They're all looking at the camera. The ball isn't. The ball's looking at the POCKET.", "There's one of them with his head cut out. It's just a hole. Chalky says that was the frame. I'm not ruling out the FRAME."].pick_random())
+			"et_cues": g.bark(Fresh.of(["They're all a bit bent. He says it's the FLOOR. The floor's a bit bent, too. So they come out STRAIGHT.", "One of them's got a name on it. \"BRENDA\". It's got its own HOOK."]))
+			"et_photo": g.bark(Fresh.of(["It's a team. 1974. They're all looking at the camera. The ball isn't. The ball's looking at the POCKET.", "There's one of them with his head cut out. It's just a hole. Chalky says that was the frame. I'm not ruling out the FRAME."]))
 		return true
 
 	static func play(s: Story) -> void:
@@ -132,7 +132,7 @@ class Pool:
 		await g.play(EtGames.Pool.new({"rack": i, "out": out}))
 		if not out.shot: return
 		if not out.won:
-			await g.talk([["Chalky", ["You asked it wrong. Set it up again?", "Close. The table's still there, kid. So am I.", "That's how you learn. That, and doing it four hundred times."].pick_random()]])
+			await g.talk([["Chalky", Fresh.of(["You asked it wrong. Set it up again?", "Close. The table's still there, kid. So am I.", "That's how you learn. That, and doing it four hundred times."])]])
 			return
 		Eats.add("po_at")
 		var new := not done.has(str(i))
@@ -195,7 +195,7 @@ class Pictures:
 		match id:
 			"et_ticket": await _go_in(s)
 			"et_poster": g.bark("\"%s\" %s" % [EtGames.Hush.FILMS[on()].name, EtGames.Hush.FILMS[on()].says])
-			"et_corn": g.bark(["It comes in a bag. The bag's made of the loudest paper there IS. Somebody chose that. Somebody HATED us.", "Small, medium and large. They're all the same bag. The LARGE one's full."].pick_random())
+			"et_corn": g.bark(Fresh.of(["It comes in a bag. The bag's made of the loudest paper there IS. Somebody chose that. Somebody HATED us.", "Small, medium and large. They're all the same bag. The LARGE one's full."]))
 		return true
 
 	static func _go_in(s: Story) -> void:
@@ -265,8 +265,8 @@ class Fancy:
 		var g := s.g
 		match id:
 			"et_list": await _table(s)
-			"et_coats": g.bark(["Six coats, and I've never seen six PEOPLE. Somebody's paying for those hooks.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."].pick_random())
-			"et_fmenu": g.bark(["\"A pea.\" \"Another pea, in memory of the first.\" \"Foam.\" ...Foam of WHAT?", "\"Chicken, considered.\" They didn't COOK it. They just thought about it."].pick_random())
+			"et_coats": g.bark(Fresh.of(["Six coats, and I've never seen six PEOPLE. Somebody's paying for those hooks.", "One of these has got a name in it. \"PROPERTY OF LE SPOON\". They're the restaurant's OWN coats. They're for SHOW."]))
+			"et_fmenu": g.bark(Fresh.of(["\"A pea.\" \"Another pea, in memory of the first.\" \"Foam.\" ...Foam of WHAT?", "\"Chicken, considered.\" They didn't COOK it. They just thought about it."]))
 		return true
 
 	static func _table(s: Story) -> void:
@@ -343,11 +343,11 @@ class Motel:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		match id:
-			"et_rooms": g.bark(["One, two, three, four. Every one's out. There's four rooms, and there's FORTY hooks. He's an optimist.", "There's a hook marked \"13\". There's a little NOTE on it. \"Nice try.\""].pick_random())
+			"et_rooms": g.bark(Fresh.of(["One, two, three, four. Every one's out. There's four rooms, and there's FORTY hooks. He's an optimist.", "There's a hook marked \"13\". There's a little NOTE on it. \"Nice try.\""]))
 			"et_postcards": g.bark(CARDS[(Eats.add("mt_card") - 1) % CARDS.size()])
 			"et_ice":
 				Sound.play("rustle")
-				g.bark(["I got some ice. I didn't have anything to put it IN. I'm holding it. We're both WORSE OFF.", "It's going to say something. It's going to... no. It's THINKING about it."].pick_random())
+				g.bark(Fresh.of(["I got some ice. I didn't have anything to put it IN. I'm holding it. We're both WORSE OFF.", "It's going to say something. It's going to... no. It's THINKING about it."]))
 		return true
 
 	static func test(s: Story, _bad: Callable) -> void: for i in 4: await s.use("et_room%d" % (i + 1))
@@ -387,7 +387,7 @@ class Doilies:
 				var i := (Eats.add("bb_n") - 1) % COUNTS.size()
 				var words: String = SAYS[i]
 				g.bark(words % ([COUNTS[i]] if i < 5 else [COUNTS[i], COUNTS[i]]))
-			"et_gbook": g.bark(["\"Lovely. Very clean. We counted 190.\" \"Charming! 226.\" \"We came for one night. 304. We can't stop.\" They're still UP there.", "\"The bed had a doily. I had a doily. In the morning I was a little bit starched.\" Four STARS."].pick_random())
+			"et_gbook": g.bark(Fresh.of(["\"Lovely. Very clean. We counted 190.\" \"Charming! 226.\" \"We came for one night. 304. We can't stop.\" They're still UP there.", "\"The bed had a doily. I had a doily. In the morning I was a little bit starched.\" Four STARS."]))
 		return true
 
 	static func test(s: Story, _bad: Callable) -> void: for i in 6: await uses(s, "et_doily")

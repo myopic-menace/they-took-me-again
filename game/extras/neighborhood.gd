@@ -426,7 +426,7 @@ static func tick(g: Game, dt: float) -> void:
 	for who: String in PASSING:
 		var q: Person = g.place.folk.get(who)
 		if q != null and q.position.distance_to(g.norb.position) < 3.2:
-			g.bark((PASSING[who] as Array).pick_random(), q)
+			g.bark(Fresh.of(PASSING[who]), q)
 			_rest = randf_range(14.0, 24.0)
 			return
 	for id: String in _doors:

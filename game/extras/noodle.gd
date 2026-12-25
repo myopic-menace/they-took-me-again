@@ -503,7 +503,7 @@ static func _stroll(g: Game, who: String, c: Dictionary, dt: float, me: Vector3)
 	c.said = maxf(0.0, c.said - dt)
 	if far < 3.2 and c.said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		c.said = randf_range(16.0, 34.0)
-		g.bark(PASSING[who][randi() % PASSING[who].size()], p)
+		g.bark(Fresh.of(PASSING[who]), p)
 	if not WALKERS.has(who): return
 	_follow(c, who)
 	var w: Array = WALKERS[who]

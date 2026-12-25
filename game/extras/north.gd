@@ -251,7 +251,7 @@ static func _stroll(g: Game, who: String, p: Variant, dt: float, me: Vector3) ->
 	var said: float = maxf(0.0, p.get_meta("said") - dt)
 	if far < 3.2 and said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0:
 		said = randf_range(16.0, 34.0)
-		g.bark(PASSING[who][randi() % PASSING[who].size()], p)
+		g.bark(Fresh.of(PASSING[who]), p)
 	p.set_meta("said", said)
 	if not WALKERS.has(who): return
 	var w: Array = WALKERS[who]

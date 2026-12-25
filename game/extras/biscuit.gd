@@ -418,7 +418,7 @@ static func tick(g: Game, dt: float) -> void:
 	for who: String in PASSING:
 		var q: Person = g.place.folk.get(who)
 		if q != null and q.position.distance_to(g.norb.position) < 3.2:
-			g.bark((PASSING[who] as Array).pick_random(), q)
+			g.bark(Fresh.of(PASSING[who]), q)
 			_rest = randf_range(14.0, 24.0)
 			return
 	for id: String in _doors:
@@ -431,7 +431,7 @@ static func hear(g: Game, id: String) -> bool:
 	var dd: Dictionary = _doors[id]
 	if not is_instance_valid(dd.node): return false
 	if Hours.dark(g.hour):
-		g.bark((NIGHTS as Array).pick_random(), dd.node)
+		g.bark(Fresh.of(NIGHTS), dd.node)
 		return true
 	var l: Array = HEARD[id]
 	var n := num("d_" + id)

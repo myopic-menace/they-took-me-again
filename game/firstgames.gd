@@ -1622,7 +1622,7 @@ class Stairs extends Mini:
 			next = randf_range(2.4, 3.6)
 			if k == 1:
 				stop = Settings.by(1.3, 1.6)
-				_say(["She's seen a bird.", "She's lookin' at the barn. She LIVES in the barn.", "She's thinkin'. Let her."].pick_random(), UI.AMBER)
+				_say(Fresh.of(["She's seen a bird.", "She's lookin' at the barn. She LIVES in the barn.", "She's thinkin'. Let her."]), UI.AMBER)
 			elif k == 2:
 				lunge = Settings.by(1.0, 0.75)
 				Sound.play("moo", -8.0)

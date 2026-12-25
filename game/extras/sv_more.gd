@@ -45,7 +45,7 @@ class Teeth:
 		match id:
 			"sv_brushes":
 				if Services.num("dn_got") > 0 and Services.num("dn_on") == Services.day():
-					s.g.bark(["One a day. I've had today's. She's got a CHART.", "I reached for it. Loretta cleared her throat. It was a very clean sound."].pick_random())
+					s.g.bark(Fresh.of(["One a day. I've had today's. She's got a CHART.", "I reached for it. Loretta cleared her throat. It was a very clean sound."]))
 					return true
 				Services.box()["dn_on"] = Services.day()
 				var n := Services.add("dn_got")

@@ -93,7 +93,7 @@ static func ads(s: Story) -> void:
 		return
 	var q: Array = ADS[placed()]
 	if await Shops.pick(g, ["Norb", "A dollar for an ad. The whole TOWN reads this. (He's got $%d.)" % Purse.cash()], ["Put it in: \"%s\"" % q[0]], "(Just read the others)") < 0:
-		g.bark(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."].pick_random())
+		g.bark(Fresh.of(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
 		return
 	if await Services.short(s, "nw", 1): return
 	Services.box()["nw_ad"] = placed()
