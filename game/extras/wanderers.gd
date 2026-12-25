@@ -109,7 +109,7 @@ const TALES := {
 			"ask": ["Then do what it SAYS", "Turn it OFF"], "say": [
 			[["Paula", "We turned around. We went right back to where we first met."], ["Ralph", "It's a bank now."], ["Paula", "We had lunch in the bank."]],
 			[["Ralph", "We turned it off, and we got lost."], ["Paula", "For three days. It's the best vacation we've ever had."], ["Ralph", "I've still got the map. It's got mustard on it."]]]}],
-		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Thirty one years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
+		"after": [[["Ralph", "Tell her she's right. I've got my mouth full."]], [["Paula", "We're not lost. We're EARLY."]], [["Paula", "Twenty eight years. Tell him."], ["Norb", "Thirty ONE, Ralph."], ["Ralph", "I KNOW."]]]},
 	"Duncan": {"call": "Nice van. Is that your ride?", "parts": [
 		{"hi": [["Duncan", "Came with the yellow one, did you? I'm Duncan. Weekends PLUS. We've got cup holders."]],
 			"ask": ["How MANY?", "I ride with KIRAN"], "say": [

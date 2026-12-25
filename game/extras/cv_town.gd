@@ -48,7 +48,7 @@ const TALK := {
 	"Roberta": [
 		[["Norb", "I'd like to speak to whoever's in CHARGE."], ["Roberta", "Of what?"], ["Norb", "All of it."], ["Roberta", "That's Thursdays."]],
 		[["Norb", "What's down that hallway?"], ["Roberta", "Zoning."], ["Norb", "It's DARK."], ["Roberta", "It's residential."]],
-		[["Roberta", "I've been at this window for twenty six years. I've seen nine flags."], ["Norb", "Who changes the FLAGS?"], ["Roberta", "Wind, mostly."]],
+		[["Roberta", "I've been at this window for thirty one years. I've seen nine flags."], ["Norb", "Who changes the FLAGS?"], ["Roberta", "Wind, mostly."]],
 		[["Norb", "The clock on the roof says twenty to twelve."], ["Roberta", "It's right twice a day."], ["Norb", "I've checked. It's right ONCE. It's got no idea about the other one."], ["Roberta", "...There's a form for that."]]],
 	"Nurse Ginny": [
 		[["Nurse Ginny", "What seems to be the trouble?"], ["Norb", "Nothing. I came to see if YOU'RE all right."], ["Nurse Ginny", "...That's not on the form."], ["Norb", "And?"], ["Nurse Ginny", "My feet hurt."]],

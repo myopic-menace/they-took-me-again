@@ -50,7 +50,7 @@ const LIST := [
 		"start": [["Norb", "It's a courtroom. Everybody in it's a HAT. ...I've had this dream. I usually WIN it."]],
 		"stops": [
 			{"at": "dreamjury", "talk": [["Norb", "Twelve hats. There's a traffic cone. There's a BUCKET. This jury's been RIGGED."]]},
-			{"at": "dreamjudge", "talk": [["The Judge", "Norbert Plunkett. Twenty six years. One head. And you've never once had us CLEANED."], ["Norb", "Objection."], ["The Judge", "To WHAT?"], ["Norb", "I don't know. I've just always wanted to say it."], ["The Judge", "How do you plead?"]],
+			{"at": "dreamjudge", "talk": [["The Judge", "Norbert Plunkett. Thirty four years. One head. And you've never once had us CLEANED."], ["Norb", "Objection."], ["The Judge", "To WHAT?"], ["Norb", "I don't know. I've just always wanted to say it."], ["The Judge", "How do you plead?"]],
 				"ask": [["\"Not guilty.\"", "The Judge", "The band's given evidence, Norbert. The BAND."], ["\"It's called PATINA.\"", "The Judge", "It's called SOUP."], ["\"You can't wash felt!\"", "The Judge", "There are BRUSHES. There are people who CARE."]],
 				"then": [["Norb", "I love you. All of you. I talk to you more than I talk to people."], ["The Judge", "We know. We're on your HEAD."], ["The Judge", "The sentence is one gentle brush. Every Sunday."], ["Norb", "For how long?"], ["The Judge", "LIFE."]]}],
 		"wake": "Where's my lint roller? WHERE'S MY LINT ROLLER?", "journal": "Found guilty by twelve hats and a bucket. The bucket wept."},

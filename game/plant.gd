@@ -89,7 +89,7 @@ func _chat_on() -> Dictionary:
 		"@Brad": func() -> void: await g.talk([["Brad", "It's flour, Norb. It's flour and MARKETING. I've got six minutes of footage, and it's all my own face."]]),
 		"@Regular Steve": func() -> void: await g.talk([["Regular Steve", "I HAVE STUDIED THE TENDER. IT IS A SMALL BED FOR A CHICKEN."]]),
 		"@Some Kid": func() -> void: await g.talk([["Some Kid", "I ate the ticket. They let me in ANYWAY."]]),
-		"@Mrs. Hendershot": func() -> void: await g.talk([["Mrs. Hendershot", "There's no handrail. I've counted the places there should be a handrail. Forty one."]]),
+		"@Mrs. Hendershot": func() -> void: await g.talk([["Mrs. Hendershot", "There's no handrail. I've counted the places there should be a handrail. Fifty three."]]),
 		"@Mr. Batterby": func() -> void: await g.talk([["Mr. Batterby", "Keep up, keep up! Hands in! Tongues in!"]])}
 
 

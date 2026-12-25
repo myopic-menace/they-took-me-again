@@ -43,7 +43,7 @@ const BITS := [
 	["band", -0.4, 1.2, "There's a brass band. If you put your ear down, you can hear GORDON, humming."],
 ]
 const TALK := {
-	"Gordon": [[["Gordon", "Forty one years I drove a bus. It never once ran on time. Then I built one that does."], ["Norb", "And does it?"], ["Gordon", "There's a cat."]], [["Gordon", "Don't lean on the county."]], [["Gordon", "My wife said it was the trains or her. So we made her a bakery. She's in it Thursdays."]]],
+	"Gordon": [[["Gordon", "Thirty nine years I drove a bus. It never once ran on time. Then I built one that does."], ["Norb", "And does it?"], ["Gordon", "There's a cat."]], [["Gordon", "Don't lean on the county."]], [["Gordon", "My wife said it was the trains or her. So we made her a bakery. She's in it Thursdays."]]],
 	"Winnie": [[["Winnie", "That oak took me nine evenings. It's a bath sponge."], ["Norb", "What about the grass?"], ["Winnie", "That's a different bath sponge."]], [["Winnie", "I used to do the real gardens, for the city. These ones stay how you left them."], ["Norb", "Is that BETTER?"], ["Winnie", "It's quieter."]]],
 	"Lionel": [[["Lionel", "One to eighty seven."], ["Norb", "What is?"], ["Lionel", "Everything. If it's done properly."]], [["Lionel", "That man there is one to eighty SIX."], ["Norb", "Does he KNOW?"], ["Lionel", "I've put him behind a bush."]]],
 	"Pete": [[["Pete", "..."], ["Norb", "..."], ["Norb", "This is NICE."], ["Pete", "Mm."]], [["Pete", "I did your friend's jacket again. He had a new pen."], ["Norb", "You SAW that?"], ["Pete", "It was a good pen."]], [["Pete", "I don't talk much. I look."]]],
@@ -508,7 +508,7 @@ func _bench() -> void:
 
 func _pete() -> void:
 	if G.did("ry_done"): return
-	await talk([["Norb", "It was YOU. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who SENT you?"], ["Pete", "I drove the night bus. The 9. Twenty six years."], ["Pete", "There's nobody on it, after one. You just drive around in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come around the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a HE."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
+	await talk([["Norb", "It was YOU. You did me."], ["Pete", "Mm."], ["Norb", "WHY? Who SENT you?"], ["Pete", "I drove the night bus. The 9. Eighteen years."], ["Pete", "There's nobody on it, after one. You just drive around in the dark. And everybody's asleep."], ["Pete", "And there was this one window."], ["Norb", "..."], ["Pete", "Every night. I'd come around the corner of Spoon Lane, and I'd think, please be on. And it was always on."], ["Pete", "So I wasn't the only one up."], ["Norb", "I thought that bus was following me."], ["Pete", "It sort of was."], [null, "tick"], ["Norb", "I used to look up, when it went by. I used to think, there he goes. I never knew there was a HE."], ["Pete", "I'm retired now. So I leave yours on for me."], ["Norb", "..."], ["Pete", "Here. You've had a big day. Where do you want to go?"]])
 	var i := await ask(["Back in my window", "On the platform, with everybody", "In line, at the hat shop"]) if not g.robot else 1
 	i = clampi(i, 0, 2)
 	box()["where"] = i

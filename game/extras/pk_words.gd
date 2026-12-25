@@ -71,7 +71,7 @@ const TALKS := {
 	"Old Man At The Board": [
 		[["Old Man At The Board", "Sit down, if you like. It's your move."], ["Norb", "We're not PLAYING."], ["Old Man At The Board", "Then it's a good time to start."], ["Norb", "...Knight to the one next to the horse."], ["Old Man At The Board", "That IS the horse."]],
 		[["Old Man At The Board", "Your move."], ["Norb", "I'm thinking nine moves ahead."], ["Old Man At The Board", "There's only four moves left."], ["Norb", "So I'm well PREPARED."]],
-		[["Norb", "Who do you play when I'm not here?"], ["Old Man At The Board", "Leroy. Thursdays. Twenty six years."], ["Norb", "It IS Thursday, sometimes."], ["Old Man At The Board", "He moved to be near his daughter."], ["Norb", "...Pawn forward. Take your time."]],
+		[["Norb", "Who do you play when I'm not here?"], ["Old Man At The Board", "Leroy. Thursdays. Fourteen years."], ["Norb", "It IS Thursday, sometimes."], ["Old Man At The Board", "He moved to be near his daughter."], ["Norb", "...Pawn forward. Take your time."]],
 		[["Norb", "I've moved my castle."], ["Old Man At The Board", "Your king's wide open, son."], ["Norb", "IS he? Oh no. That's TERRIBLE for me."], ["Old Man At The Board", "Ha! Checkmate in two."], ["Norb", "You're too GOOD."]],
 		[["Old Man At The Board", "Same again tomorrow?"], ["Norb", "I'll have to check my schedule."], ["Norb", "...Yes."]],
 		[["Old Man At The Board", "I wrote to Leroy. I told him I've got a new fella."], ["Norb", "What did he SAY?"], ["Old Man At The Board", "He says to watch your left side. Your move."]]],
@@ -188,7 +188,7 @@ const TALKS := {
 		[["Man With One Tomato", "I added it up. With the shed, and the fence, and the hose, it cost me four hundred and twelve dollars."], ["Norb", "What would it be at the STORE?"], ["Man With One Tomato", "It wouldn't. That's not Tom."]],
 		[["Man With One Tomato", "We're going to the movies later."]]],
 	"Falls Painter": [
-		[["Falls Painter", "I've painted this waterfall every day for thirty one years."], ["Norb", "You must have HUNDREDS."], ["Falls Painter", "One. I'm nearly done."]],
+		[["Falls Painter", "I've painted this waterfall every day for nineteen years."], ["Norb", "You must have HUNDREDS."], ["Falls Painter", "One. I'm nearly done."]],
 		[["Norb", "It keeps MOVING."], ["Falls Painter", "Nobody told me that until I'd bought the paint."]],
 		[["Norb", "You've made it bigger."], ["Falls Painter", "I've made it how it feels."], ["Norb", "It feels like four FEET."], ["Falls Painter", "Then stand closer."]],
 		[["Falls Painter", "At nine o'clock it stops, and I get to do the rocks."]]],

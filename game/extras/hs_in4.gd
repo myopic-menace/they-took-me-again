@@ -32,7 +32,7 @@ const UNPACK := [ # [what she says first, what can come out of the suitcase, wha
 
 const ABNER := [
 	[["Abner", "Step in, please. Watch the doors."], ["Norb", "This is a LIVING ROOM."], ["Abner", "First floor. Living room. Going up?"]],
-	[["Abner", "Thirty one years at Hadley's, downtown. Four floors and a basement. Then they got the escalator."], ["Norb", "What's wrong with an ESCALATOR?"], ["Abner", "Nobody says good morning to it."]],
+	[["Abner", "Forty three years at Hadley's, downtown. Four floors and a basement. Then they got the escalator."], ["Norb", "What's wrong with an ESCALATOR?"], ["Abner", "Nobody says good morning to it."]],
 	[["Norb", "This house has only got one FLOOR."], ["Abner", "Then we'll have it to ourselves."]],
 	[["Abner", "You always face the doors. It isn't a rule. People just do it. I had the back of every head in town."]]]
 const ABNER_AFTER := [
@@ -40,7 +40,7 @@ const ABNER_AFTER := [
 	[["Abner", "I go up there myself now, some nights. I tell myself to watch my step."]]]
 const FLOORS := [ # [what he calls out, what's said once the doors are open]
 	["Second floor. Linens, luggage, ladies' gloves.", [["Norb", "It's the same ROOM."], ["Abner", "Look again, sir."], ["Norb", "...There's LAUNDRY. There wasn't any laundry on the first floor."]]],
-	["Third floor. Toys, lamps, and the complaints window.", [["Norb", "The laundry's GONE. There's boxes. How are you doing this?"], ["Abner", "Thirty one years, sir. You learn to move while they're looking at the numbers."]]],
+	["Third floor. Toys, lamps, and the complaints window.", [["Norb", "The laundry's GONE. There's boxes. How are you doing this?"], ["Abner", "Forty three years, sir. You learn to move while they're looking at the numbers."]]],
 	["Fourth floor. Garden furniture. Offices. This is as far as we go.", [["Norb", "There's a button over that one. It says \"R.\""], ["Abner", "Roof. That was for the staff."], ["Norb", "YOU were the staff."], ["Abner", "..."], ["Abner", "Going down."]]]]
 
 const LENORE := [
@@ -85,7 +85,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 		"lift":
 			r.put("bulb", 4.5, 3.2, 0, {"e": 1.5, "lc": "ffe0b0"})
 			r.put("rug", 4.5, 3.0, 0, {"w": 4.0, "d": 2.6, "c": "6a2430"}, "", "", "", {"free": true})
-			r.put("stool", 6.4, 0.8, 0, {}, "stool", "His stool", "It folds. It's got a dent in it exactly the size of thirty one YEARS.")
+			r.put("stool", 6.4, 0.8, 0, {}, "stool", "His stool", "It folds. It's got a dent in it exactly the size of forty three YEARS.")
 			r.put("coatrack", 0.5, 0.6, 0, {}, "coat", "His uniform", "There's another one just like it. It's pressed. There's still a day's worth of mints in the POCKET.")
 			r.put("picture", 7.8, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "b8a888"}, "photo", "A photograph", "It's everybody at the store, out front. He's at the end. You can only see his GLOVE.")
 			r.put("couch", 0.65, 3.4, 90, {"c": "7a3a42"})

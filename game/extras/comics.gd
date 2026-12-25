@@ -314,7 +314,7 @@ static func use(s: Story, id: String) -> bool:
 			g.ui.fade(0.0, 0.4)
 			if not box().has("met"):
 				box()["met"] = true
-				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty six years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
+				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty two years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
 		"cx_out":
 			Sound.play("door")
 			await g.go("pudding", Vector3(54.0, 0, 36.9), 0.0)

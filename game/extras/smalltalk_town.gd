@@ -129,7 +129,7 @@ const NEIGHBORS := {
 		["I vacuumed the vacuums today. It felt like a family thing."],
 		["This guy asked me what the best TV is. I said, \"For what?\" He said, \"To not watch.\" Dude. I gave him my whole discount."],
 		["I've got a guy who comes in just to return things. He's never bought anything. I don't know where he's GETTING them, man."],
-		["I organized the cable drawer.", ">All of it?", "It took eleven hours. I opened it this morning, and it was back how it was. It LIKES it like that."],
+		["I organized the cable drawer.", ">All of it?", "It took six hours. I opened it this morning, and it was back how it was. It LIKES it like that."],
 		["They want us to say \"Have a barn good day\".", ">Do you?", "I say it with my eyes, man."]],
 	"Wanda": [
 		["Somebody left a spoon on table four. A wooden one.", ">What did they ORDER?", "Soup, hon. Came prepared."],
@@ -170,7 +170,7 @@ const NEIGHBORS := {
 		["The sandwiches are two for five. One's four. Nobody's ever asked me what's wrong with the second one."],
 		["You want a receipt?", ">I didn't BUY anything.", "It's a dime. It says that."],
 		["Two dollars to use the phone. Three if I don't listen."],
-		["Fella left without his change. Eleven cents. I drove it over.", ">That's NICE, Dot.", "I charged him for the gas."],
+		["Fella left without his change. Fourteen cents. I drove it over.", ">That's NICE, Dot.", "I charged him for the gas."],
 		["I had a robber once. He wanted everything in the register.", ">Did you GIVE it to him?", "I told him what the tax would be. He's an accountant now."],
 		["Lottery ticket's a dollar. Not buying one's free. That's the winner, right there. I've got a whole roll of them."]],
 	"Brad": [
@@ -237,7 +237,7 @@ const NEIGHBORS := {
 		["Found a wedding ring in the trap today.", ">Whose IS it?", "I put it on a string and hung it by the ladder. They always come back for the ring."],
 		["You know what's in a drain, son? Everybody's Tuesday."],
 		["Linda's shedding. I found a whole tail tip. I'm keeping it with her baby ones."],
-		["#rain", "It's raining up there. I'll have it down here in nine minutes. I like to be ready for it."],
+		["#rain", "It's raining up there. I'll have it down here in twenty minutes. I like to be ready for it."],
 		["A goldfish came through. Alive. He looked at me like I was LATE."],
 		["They built me a break room. It's got a bench and a dry bit. I eat on the bench. Linda gets the dry bit."],
 		["#busy", "Heard you've been unclogging things up top. It's all the same job, son."]],
@@ -575,7 +575,7 @@ const PASSING := {
 		[">He's walking a dog. ...There's a lady across the street doing it BETTER."],
 		[">He's got his hand out. He wants a tip. I haven't got any change.", ">...He's given me change."]],
 	"Big Lorraine": [
-		["Nine hundred miles today, hat. I saw one cow twice.", ">The SAME cow?", "She nodded."],
+		["Seven hundred miles today, hat. I saw one cow twice.", ">The SAME cow?", "She nodded."],
 		["I don't get lonely. I've got the dashboard hula girl. She agrees with everything."],
 		["What's the weirdest thing you ever hauled?", ">I haven't hauled ANYTHING.", "Mine was applause. Four tons. For a TV studio. It was so QUIET."],
 		["#night", "I like the road at night. It's just you, and the paint, and whatever that was."],
@@ -586,7 +586,7 @@ const PASSING := {
 	"Hitchhiker": [
 		["I've changed the sign.", ">What's it say?", "\"WHENEVER.\""],
 		["A bus slowed down. I pretended I was scratching my ear."],
-		["Somebody gave me a dollar. I was only STANDING. I made nine bucks by lunch."],
+		["Somebody gave me a dollar. I was only STANDING. I made twelve bucks by lunch."],
 		["I'm thinking of trying the other side of the road. I hear it goes somewhere else."],
 		["#rain", "A lady stopped and gave me an umbrella. Then she drove off. We both felt we'd done enough."],
 		["A man pulled over and asked me for directions. I said, \"Pal, I've been here since April. This is all I know.\""],
@@ -598,7 +598,7 @@ const PASSING := {
 		["We tried going the other way around, once! We met a whole different set of BENCHES!"],
 		["Lorna's got a stone in her shoe! She's had it since March! She's NAMED it!"],
 		["There's forty one cents in that fountain! There WAS forty two! I needed a STAMP!"],
-		["We got here before they'd opened, hon! We did nine laps of the DOOR!"]],
+		["We got here before they'd opened, hon! We did six laps of the DOOR!"]],
 	"Lorna": [
 		["She's ahead by a nose. I lent her the nose."],
 		["My doctor said to take up walking. That was in 1996. I haven't been back to tell him how it's going."],
@@ -617,7 +617,7 @@ const PASSING := {
 		["I brought a chair once. I spent the whole night looking at the chair."]],
 	"Birdwatcher": [
 		["Forty minutes on that branch. It hasn't moved once.", ">That's a LEAF.", "...That's what they'd want you to say."],
-		["They've got a bird call that sounds exactly like a phone. I've answered nine of them. One was my sister."],
+		["They've got a bird call that sounds exactly like a phone. I've answered five of them. One was my sister."],
 		["Crows hold a meeting at five. I was let in once. It's mostly about shiny things, and Dennis."],
 		["#night", "Owls. Finally. Somebody who'll look me in the EYE."],
 		["I've got a book with every bird I've ever seen. They've got one with every time they've seen ME. Theirs has pictures."],
@@ -655,7 +655,7 @@ const PASSING := {
 		["Kenneth says I'm his best friend. He says it every four seconds."]],
 	"Balloon Lady": [
 		["Somebody let one go this morning, sir. We all took our hats off."],
-		["The trick's in the shoes, sir. I've got nine pounds in each."],
+		["The trick's in the shoes, sir. I've got eight pounds in each."],
 		["I had one shaped like a horse. It got away. They say you can still see it, over Elmore, being free."],
 		["A bird landed on me, sir. He asked how the view was."],
 		["I can't go in anywhere, sir. I've tried. I get as far as the ceiling."],

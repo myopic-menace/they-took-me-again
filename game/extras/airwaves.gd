@@ -53,7 +53,7 @@ const NIGHTS := [
 	},
 	{
 		"lou": [["Lonesome Lou", "Forty minutes of accordion, and nobody asked me to stop. I think you're all asleep."], ["Lonesome Lou", "Traffic. There's one station wagon out. There's a man at the wheel, and a cow showing him the way."], ["Lonesome Lou", "Lost and found. ...It's empty, folks. That's the first time since I took this job."]],
-		"truck": [["Big Cheryl", "What's behind you, Tiny?"], ["Tiny", "Just road."], ["Big Cheryl", "You miss her?"], ["Tiny", "She let me merge, Cheryl. Twenty six years, I've been trying to merge."], ["Big Cheryl", "...Come on over, hon. I'm making a third breakfast."]],
+		"truck": [["Big Cheryl", "What's behind you, Tiny?"], ["Tiny", "Just road."], ["Big Cheryl", "You miss her?"], ["Tiny", "She let me merge, Cheryl. Nineteen years, I've been trying to merge."], ["Big Cheryl", "...Come on over, hon. I'm making a third breakfast."]],
 		"police": [["Sheriff Buckley", "Dispatch, it's all quiet."], ["Dispatch", "Did you arrest anybody?"], ["Sheriff Buckley", "I gave the goose a ride home."], ["Dispatch", "Front seat or back seat?"], ["Sheriff Buckley", "He asked for the front, Bernice. I'm not made of stone."]],
 		"ida": [["The Numbers", "Eggs. Milk. Butter. You can get across the road again."], ["The Numbers", "Oats. The large bag."], ["The Numbers", "They aren't for me. Don't ask, Dot."]],
 		"lance": [["Dr. Lance", "Nurse! I remember everything! It's MY leg!"], ["The Nurse", "Then whose are you standing on?"], ["Dr. Lance", "..."], ["Dr. Lance", "Tune in tomorrow!"], ["Announcer", "That's MY line."]],

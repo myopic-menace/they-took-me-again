@@ -67,7 +67,7 @@ const LIST := [
 	["townline", "The Town's Getting Smaller", "Night driver", "The \"leaving town\" sign. It used to be by the big tree. I'm leaving four feet EARLIER now.", "And did you feel any different, sir? Sooner?",
 		["east", "leaving", "The town line sign, out on Route 9.", "There's a trench. There's a row of little trenches. It isn't being moved. It's WALKING."],
 		["east", "crow9", "There's a scarecrow out there. It'll have gone right past him.", "He's stopped pointing at the corn. He's pointing at the SIGN. And he's keeping a tally. In CORN."]],
-	["bench", "Somebody Shortened The Bench", "Old timer", "There's a bench up the hill. I've sat on it for thirty one years. Today it's an inch and a half shorter.", "Is the bench shorter, sir? Or are you an inch and a half WIDER? ...I have to ASK.",
+	["bench", "Somebody Shortened The Bench", "Old timer", "There's a bench up the hill. I've sat on it for forty four years. Today it's an inch and a half shorter.", "Is the bench shorter, sir? Or are you an inch and a half WIDER? ...I have to ASK.",
 		["hill", "lookbench", "The bench, up on WPUD Hill.", "I measured it with my own back. An inch and a half, gone. It's a very clean cut. It's been SANDED."],
 		["hill", "hillbin", "The rest of it went somewhere. Check the trash can.", "An inch and a half of bench. With a bow on it. \"SAVE FOR THE NEXT ONE.\""]],
 	["snore", "The Lake Was Snoring", "Old timer", "I fish at the lake, nights. Last night it was snoring. Then it stopped. Then it said, \"What?\"", "And what did YOU say? Word for WORD, sir.",

@@ -10,7 +10,7 @@ const HEAT := [
 	[["Enid", "I got married in a sweater."], ["Burt", "It was JULY."]],
 	[["Burt", "I sleep on top of the covers."], ["Enid", "I sleep under them, and his."], ["Norb", "That's a perfectly good SYSTEM."], ["Burt", "Whose side are you on?"]],
 	[["Norb", "Have you thought about two houses?"], ["Enid", "And who'd I tell to turn it up?"]],
-	[["Burt", "Thirty one years. I've never once won."], ["Enid", "Neither have I."], ["Norb", "Then who's WINNING?"], ["Burt", "...The gas company."]]]
+	[["Burt", "Twenty nine years. I've never once won."], ["Enid", "Neither have I."], ["Norb", "Then who's WINNING?"], ["Burt", "...The gas company."]]]
 const HEAT_AFTER := [
 	[["Enid", "We've stopped arguing about the heat."], ["Norb", "How is it?"], ["Burt", "Quiet. We didn't care for it."], ["Enid", "So we've started on the curtains."]],
 	[["Burt", "They're OPEN."], ["Enid", "They're CLOSED."], ["Norb", "They're halfway."], ["Enid", "You see what I live with?"]],
@@ -73,7 +73,7 @@ const NOISES := [
 	["flutter", 1.0, "(FWP FWP FWP FWP)", "A bird taking off", "A pair of gloves", "Somebody shuffling cards", "Gloves! A pair of leather gloves. I've flown the whole Atlantic in those gloves."],
 	["bell", 1.0, "(DINNNNNG)", "A bicycle", "A hotel desk", "A very good idea", "It's a bicycle bell. But if I'd told you it was a good idea, you'd have HAD one."]]
 const FOLEY := [
-	[["Mr. Foley", "Shhh! ...All right. Clear. Come in."], ["Norb", "What are you DOING?"], ["Mr. Foley", "Forty one years, radio. Sound effects. Every door you ever heard shut, that was me."], ["Norb", "Every DOOR?"], ["Mr. Foley", "And the horses. And the kiss at the end. That was a sponge."], ["Norb", "..."], ["Norb", "What's REAL?"], ["Mr. Foley", "The applause, mostly. Come over to the bench. I'll do you a few, and you tell me what they are."]],
+	[["Mr. Foley", "Shhh! ...All right. Clear. Come in."], ["Norb", "What are you DOING?"], ["Mr. Foley", "Thirty seven years, radio. Sound effects. Every door you ever heard shut, that was me."], ["Norb", "Every DOOR?"], ["Mr. Foley", "And the horses. And the kiss at the end. That was a sponge."], ["Norb", "..."], ["Norb", "What's REAL?"], ["Mr. Foley", "The applause, mostly. Come over to the bench. I'll do you a few, and you tell me what they are."]],
 	[["Mr. Foley", "Nobody wants the real thing. I played them a real punch once. They wrote in. They said it sounded fake."]],
 	[["Norb", "Have you ever done a flying saucer?"], ["Mr. Foley", "Once. I used the vacuum, and a lid. Then a fellow in a gray suit came and asked me how I KNEW."], ["Norb", "..."], ["Mr. Foley", "He was from the vacuum company."]],
 	[["Mr. Foley", "I did a whole blizzard with a bag of cornstarch. Folks in Cleveland put on a coat."]],
@@ -270,11 +270,11 @@ static func _wire(s: Story) -> void:
 	if HsHomes.num("ties") < 2:
 		g.bark("It's a plant. There's a bit of wire behind it. It's probably nothing. ...It's NEVER nothing.")
 		return
-	await Workshop.say(s, [["Norb", "There's the wire. It comes out of the thermostat, it goes behind the plant, and it..."], ["Norb", "..."], ["Norb", "It stops. It isn't connected to ANYTHING."], ["Norb", "Thirty one years. It's been seventy degrees the whole TIME."], ["Enid", "What have you found, dear?"], ["Burt", "Is it bad?"]])
+	await Workshop.say(s, [["Norb", "There's the wire. It comes out of the thermostat, it goes behind the plant, and it..."], ["Norb", "..."], ["Norb", "It stops. It isn't connected to ANYTHING."], ["Norb", "Twenty nine years. It's been seventy degrees the whole TIME."], ["Enid", "What have you found, dear?"], ["Burt", "Is it bad?"]])
 	var i := await Workshop.choose(s, ["\"It's not connected.\"", "\"It's a very nice plant.\""])
 	if i == 0:
 		HsHomes.put("heat_told", 1)
-		await Workshop.say(s, [["Norb", "It's not connected. To anything. It never was."], ["Burt", "..."], ["Enid", "..."], ["Burt", "Then what have we been arguing about?"], ["Norb", "NOTHING. For thirty one years."], ["Enid", "..."], ["Enid", "It's been lovely, though."], ["Burt", "It has, hasn't it?"]])
+		await Workshop.say(s, [["Norb", "It's not connected. To anything. It never was."], ["Burt", "..."], ["Enid", "..."], ["Burt", "Then what have we been arguing about?"], ["Norb", "NOTHING. For twenty nine years."], ["Enid", "..."], ["Enid", "It's been lovely, though."], ["Burt", "It has, hasn't it?"]])
 		g.ui.toast("Seventy degrees", "They're holding hands. His is hot. Hers is cold. It comes out about RIGHT.", UI.AMBER)
 	else:
 		HsHomes.put("heat_told", 2)

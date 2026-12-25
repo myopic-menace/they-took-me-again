@@ -93,7 +93,7 @@ const DAYS := {
 	"hallow": {"note": "Went as myself. Won second prize.", "say": ["My watch and the town AGREE. It's October. It's the thirty first. It's HALLOWEEN.", "One night a year I can walk down this street and people say \"nice costume\"."],
 		"town": {"Mom": "I've got the big bowl out, hon. They're for the CHILDREN. ...I counted them. I've got a number in my head.", "Wanda": "Nice costume, sugar. ...I know. I KNOW. It gets me every year.",
 			"Sheriff Buckley": "There's nine little sheriffs out there tonight. I had to go and stand behind the cruiser. One of them gave me a ticket.", "Regular Steve": "I AM DRESSED AS AN ALIEN. IT TOOK NO TIME AT ALL.",
-			"Mrs. Hendershot": "Forty one trick or treaters, Norbert. Two of them were tall. One was the Sheriff.", "Kiran": "Boo, dude. That's it. That's all I've got. It's been a long shift."}},
+			"Mrs. Hendershot": "Twenty six trick or treaters, Norbert. Two of them were tall. One was the Sheriff.", "Kiran": "Boo, dude. That's it. That's all I've got. It's been a long shift."}},
 	"clocks": {"note": "I've had the same hour twice. I wasted both of them.", "say": ["The clocks went back. It was two in the morning, and then it was ONE in the morning.", "They took an hour in the spring. They kept it all SUMMER. What did they USE it for?"],
 		"town": {"Mom": "I changed all the clocks, hon. Not the microwave. Nobody can do the microwave.", "Wanda": "Extra hour, sugar. I spent it asleep. Best tip I've had all year.",
 			"Sheriff Buckley": "Somebody robbed the Gulp at 1:30 last night. Or they didn't yet. I've got two reports.", "Regular Steve": "I HAVE AN HOUR LEFT OVER. WHERE DOES IT GO. I HAVE PUT IT IN THE FREEZER."}},
