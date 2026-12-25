@@ -517,6 +517,119 @@ class AtRest extends Mini:
 		if lit >= 0: bar(area.position + Vector2(34, 456), 810, clampf(left / 2.6, 0, 1), UI.GREEN if left > 0.7 else Color("ff6a5a"))
 
 
+# ================================================================ the first ever human to Vleem high five
+
+class Greeting extends Mini:
+	## Two people who've never met anybody. Each goes for what the other one did last time. Somebody has to do the same thing TWICE.
+	const DOES := [["g_left", "HIGH FIVE"], ["g_up", "FIST BUMP"], ["g_right", "HANDSHAKE"]]
+	const MISS := [["", "You've high fived a FIST. It's like slapping a potato.", "You've slapped the air. He's shaking your ELBOW."],
+		["You've punched his palm. He says it's a CUSTOM now.", "", "He's shaking your FIST. Up. And down."],
+		["You're shaking hands with nobody. He's up THERE.", "He's bumped your handshake. You're both SORRY.", ""]]
+	const SORRY := ["Both: \"Sorry.\" \"No, me.\"", "Zib: \"I'll do what YOU did!\"", "Both: \"Okay. Okay. Same AGAIN.\"", "Zib: \"I keep doing the one you just DID!\"", "Norb: \"Nobody MOVE. Nobody be POLITE.\""]
+	const MOST := 7
+	var mine := -1
+	var his := -1
+	var last := -1
+	var goes := 0
+	var show_ := 0.0
+	var met := false
+	var said := "Zib: \"I've read about this. You go first. No, I'LL go first.\""
+
+	func matters() -> int: return 1
+
+	func auto() -> void:
+		end(1.0)
+
+	func rect(i: int) -> Rect2:
+		return Rect2(area.position + Vector2(34 + i * 274, 384), Vector2(262, 62))
+
+	func step(dt: float) -> void:
+		if ended or show_ <= 0.0: return
+		show_ -= dt
+		if show_ > 0.0: return
+		if met or goes >= MOST:
+			end(1.0 if goes <= 3 else 0.8 if met else 0.5, 0.1)
+			return
+		said = SORRY[mini(goes - 1, SORRY.size() - 1)]
+		mine = -1
+		his = -1
+
+	func _go(i: int) -> void:
+		mine = i
+		his = last if last >= 0 else (i + 1 + randi() % 2) % 3 # what he saw last time. The first time, it can't go right
+		last = i
+		goes += 1
+		met = mine == his
+		show_ = 2.2 if not met else 2.4
+		if met:
+			said = ["It LANDED. It echoed.", "Knuckles. Across FOUR LIGHT YEARS.", "A firm one. Up. Down. DONE."][i]
+			Sound.play("slam")
+			Sound.play("cheer", -6.0)
+		elif goes >= MOST:
+			said = "It's turned into a HUG. Neither of them knows how it happened."
+			Sound.play("chime")
+		else:
+			said = MISS[i][his]
+			Sound.play("bonk", -6.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 1.0: return
+		if show_ > 0.0:
+			if Mini.pressed(e) and show_ < 1.4:
+				show_ = 0.01
+				get_viewport().set_input_as_handled()
+			return
+		for i in 3:
+			if e.is_action_pressed(DOES[i][0]) or e is InputEventMouseButton and Mini.pressed(e) and rect(i).has_point(mouse_at(e)):
+				_go(i)
+				get_viewport().set_input_as_handled()
+				return
+
+	func _hand(p: Vector2, k: int, side: float, skin: Color, sleeve: Color) -> void:
+		var from := Vector2(area.get_center().x + side * 412.0, p.y) # out of the picture, at that side
+		from.y += absf(from.x - p.x) * 0.27
+		draw_line(from, p, sleeve, 54)
+		draw_line(from.lerp(p, 0.72), p, skin, 38)
+		match k:
+			0: # flat, and up
+				draw_circle(p, 34, skin)
+				for i in 4: draw_line(p + Vector2(-24 + i * 16, -14), p + Vector2(-28 + i * 19, -70 + absf(i - 1.5) * 8), skin, 14); draw_circle(p + Vector2(-28 + i * 19, -70 + absf(i - 1.5) * 8), 7, skin)
+				draw_line(p, p + Vector2(side * 46, -24), skin, 15)
+			1:
+				draw_circle(p, 36, skin); draw_circle(p + Vector2(-side * 14, 0), 32, skin)
+				for i in 4: draw_circle(p + Vector2(-side * 34, -22 + i * 15), 11, skin.lightened(0.08))
+			2:
+				draw_circle(p, 30, skin)
+				for i in 4: draw_line(p + Vector2(0, -16 + i * 11), p + Vector2(-side * 62, -14 + i * 10), skin.darkened(i * 0.03), 11)
+				draw_line(p + Vector2(0, -14), p + Vector2(-side * 26, -44), skin, 14)
+			_: # not sure yet
+				draw_circle(p, 32, skin); for i in 4: draw_line(p, p + Vector2(-side * (30 + i * 4), -28 + i * 16), skin, 12)
+
+	func _draw() -> void:
+		frame("THE FIRST EVER HELLO", "Left, up, or right. You've both got to do the SAME one.")
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 310))
+		draw_rect(r, Color("2a3a38"))
+		for i in 21: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 310), Color("304440"), 3)
+		var c := r.position + Vector2(420, 150)
+		var in_ := clampf((2.2 - show_) * 5.0, 0.0, 1.0) if show_ > 0.0 else 0.0
+		var shake := Vector2(sin(t * 60.0), cos(t * 47.0)) * 5.0 * maxf(0.0, 1.0 - absf(in_ - 1.0) * 4.0) * clampf(show_ - 1.6, 0.0, 1.0)
+		var gap := lerpf(210.0, 26.0, in_) + sin(t * 3.0) * 8.0 * (1.0 - in_)
+		_hand(c + Vector2(-gap, 0 if mine != 0 or his == 0 else -16) + shake, mine, -1.0, Color("ecc4aa"), Color("2b2a30"))
+		_hand(c + Vector2(gap, (0 if his == mine else -46 if his == 0 else 40) * in_) - shake, his, 1.0, Color("8fc49a"), Color("7a5a8a"))
+		if met and show_ > 1.2:
+			for i in 14: draw_line(c + Vector2.from_angle(i * TAU / 14) * 96, c + Vector2.from_angle(i * TAU / 14) * (126 + (i % 2) * 24), Color("ffe08a"), 7)
+			shout(c + Vector2(0, -98), "SMACK!" if mine == 0 else "BUMP!" if mine == 1 else "SHAKE!", 44, Color("ffe08a"), Kit.title)
+		draw_rect(Rect2(r.position + Vector2(0, 268), Vector2(840, 42)), Color(0, 0, 0, 0.75)); middle(r.position + Vector2(420, 297), said, 23, UI.AMBER if met else UI.TEXT, Kit.bold)
+		for i in 3:
+			var q := rect(i)
+			var on := i == mine
+			draw_rect(q, Color("d8a840") if on else Color("2a2c30")); draw_rect(q, Color("fff0b0") if on else UI.LINE, false, 3)
+			var mid := q.position + Vector2(30, 31)
+			var d: Vector2 = [Vector2.LEFT, Vector2.UP, Vector2.RIGHT][i]
+			draw_colored_polygon(PackedVector2Array([mid + d * 13, mid - d * 8 + d.orthogonal() * 12, mid - d * 8 - d.orthogonal() * 12]), Color("1a1610") if on else UI.TEXT)
+			middle(q.position + Vector2(150, 40), DOES[i][1], 25, Color("1a1610") if on else UI.TEXT, Kit.bold)
+
+
 # ================================================================ be a person
 
 class BePerson extends Mini:
