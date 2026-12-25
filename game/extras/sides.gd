@@ -13,6 +13,7 @@ extends RefCounted
 ##   sketch(atlas)             optional: what he's drawn on his map of town (Atlas.spot says where)
 ##   frame() -> Vector3        optional: while he's following it, his map opens on x, z, this big (0: as usual)
 ## The mission puts its own things out in people(), by asking Sides.at("sd_x").
+## In here it also needs a line in WORD (who goes by says where it is) and one in PASSING (what he says when he is about to walk past it).
 ##
 ## Extras.box("sides"): at {id: WAITING, ON or DONE}, next (when another can turn up), and a table for each mission under its id.
 
@@ -84,6 +85,36 @@ const WORD := {
 	"sd_career": "They want a grown-up at the elementary school, out on Custard Street. They're not being picky.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
+## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
+const PASSING := {
+	"sd_dish": ["sd_dish", "That's a DISH. With nobody holding it."],
+	"sd_echo": ["sd_ec_0", "What's that sign want? It says SHOUT."],
+	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
+	"sd_hydrants": ["sd_hy0", "What have they done to that HYDRANT?"],
+	"sd_knock": ["sd_kn_sign", "That's a new sign. That's a lot of CAPITALS."],
+	"sd_ticket": ["sd_ticket", "That meter's got a ticket. And no CAR."],
+	"sd_spare": ["sd_sp_light", "There's a light on under that door. Who STORES a light?"],
+	"sd_ladles": ["sd_la0", "Is that CHALK? On a grown-up's wall?"],
+	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it QUIETLY."],
+	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
+	"sd_slips": ["sd_sl_chair", "There's a chair on the sidewalk. FACING me."],
+	"sd_paper": ["sd_pa_bench", "There's a paper on that bench. Face UP."],
+	"sd_acre": ["sd_ac_bird", "That flamingo's FLAT."],
+	"sd_stand": ["sd_stand", "They've shut the LEMONADE?"],
+	"sd_awake": ["sd_aw_bed", "There's a bed on that lawn. It's MADE."],
+	"sd_four": ["@Delmar Fitch", "There's a man over there, looking at an empty field."],
+	"sd_radio": ["sd_ra_gnome", "That gnome's got his back to me. On PURPOSE."],
+	"sd_misprint": ["sd_news0", "There's still a paper in that box. How OLD is it?"],
+	"sd_boat": ["sd_bo0", "Somebody's thrown out a picture. It's a BOAT."],
+	"sd_key": ["sd_key", "Something's shining in the fountain. It's not a DIME."],
+	"sd_dog": ["sd_dog", "That dog's waiting for somebody. He just checked the TIME."],
+	"sd_stood": ["@Clement Abernathy", "He's holding a photograph up to the whole TOWN."],
+	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
+	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
+}
+const NEAR := 15.0 # meters
+const AGAIN := 300.0 # seconds till he says the same one again
+
 const QUIET := 240.0 # seconds that one waits, before anybody mentions it
 const STALE := 900.0 # and after this long it doesn't hold up the next one
 
@@ -101,6 +132,32 @@ static func word() -> String:
 		if not box().has("word"): box()["word"] = {}
 		box().word[id] = G.seconds
 		return WORD[id]
+	return ""
+
+
+static var _look := 0.0
+
+## He notices one on his way past, so it's not only for whoever tries every single thing in town. It's in what's left to do, from then on.
+static func tick(g: Game, dt: float) -> void:
+	_look -= dt
+	if _look > 0.0 or g.busy > 0 or g.norb == null or g.place == null or g.place.key != "pudding" or G.hero != "Norb" or G.special != "" or g.robot or not Pace.open("sides"): return
+	_look = 0.7
+	var id := passing(g.place, g.norb.position)
+	if id == "" or g.ui.barks.any(func(b: Array) -> bool: return b[0] == g.norb): return # he's still saying something else
+	_look = 20.0
+	for k: String in ["seen", "word"]:
+		if not box().has(k): box()[k] = {}
+		box()[k][id] = G.seconds
+	Sound.play("clue", -12.0)
+	g.bark(PASSING[id][1])
+
+
+## The one that's waiting within a few yards of there, if he hasn't just said so.
+static func passing(p: Place, from: Vector3) -> String:
+	for id: String in waiting():
+		if not PASSING.has(id) or G.seconds - float(box().get("seen", {}).get(id, -9999.0)) < AGAIN: continue
+		var t: Dictionary = p.things.get(PASSING[id][0], {})
+		if not t.is_empty() and from.distance_to(t.at) < NEAR and (PASSING[id][0][0] == "@" or p.clear(from, t.at)) and file(id).can(p): return id # an argument goes through a wall
 	return ""
 
 
@@ -334,6 +391,24 @@ static func robot(g: Game) -> void:
 			if not Life.PASSING.has(who): bad.call("%s never goes by" % who)
 			put(id, DONE)
 			if echo(who) == "" or echo(who) == ECHO[id][who]: bad.call("%s doesn't say it once" % who)
+	G.extra.erase("sides")
+	var was := G.hour
+	for f: GDScript in _sorted(): # he notices each of them as he goes by, and says so once
+		var id: String = f.SIDE.id
+		if not WORD.has(id): bad.call("nobody going by ever says where %s is" % id)
+		if not PASSING.has(id) or not f.can(g.place): continue
+		put(id, WAITING)
+		for h: float in [11.0, 22.0]:
+			g.set_hour(h)
+			f.call("people", g.place)
+			if g.place.things.has(PASSING[id][0]): break
+		var t: Dictionary = g.place.things.get(PASSING[id][0], {})
+		if t.is_empty(): bad.call("%s isn't there to be noticed: %s" % [id, PASSING[id][0]])
+		elif passing(g.place, t.at + Vector3(1, 0, 1.5)) != id: bad.call("he walks right past %s" % id)
+		elif passing(g.place, t.at + Vector3(300, 0, 300)) == id: bad.call("he sees %s from across town" % id)
+		if (PASSING[id][1] as String).length() > 62: bad.call("%s is a lot to say on the way past" % id)
+		put(id, NONE)
+	g.set_hour(was)
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
 
