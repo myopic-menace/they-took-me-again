@@ -166,7 +166,7 @@ static func _seven(p: Place) -> void:
 	p.put("table", 57.0, 11.6, 0, {"w": 0.9, "d": 0.7}, u("hm_7_flask", "Six mugs and a thermos", "Six mugs. They've got the days of the week on them. There's a seventh one, at the back. It's got a HAT on it."))
 	p.put("desk", 59.4, 5.6, 0, {}, u("hm_7_log", "The log", "", {"reach": 1.8}))
 	p.put("chair", 59.4, 6.6, 180)
-	p.put("filing", 61.0, 5.5, 0, {}, u("hm_7_files", "Thirty years of logs", "It goes back to October, 1994. There's not a night missing. There's not ONE."))
+	p.put("filing", 61.0, 5.5, 0, {}, u("hm_7_files", "Thirty years of logs", "The one on top's October, 1994. There's not a night missing. There's not ONE."))
 	p.put("filing", 61.8, 5.5)
 	p.put("hm_rota", 57.2, 5.07, 0, {}, u("hm_7_rota", "The schedule", "", {"free": true, "reach": 2.0}))
 	p.put("coatrack", 62.4, 12.9, 0, {}, u("hm_7_coat", "A coat, for whoever's cold", "It's got six people's tissues in it."))
