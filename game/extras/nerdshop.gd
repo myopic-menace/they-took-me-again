@@ -60,7 +60,7 @@ const HEAD_COST := 5
 ## Real ones. [id, name, dollars, the box's colors, what it says on the front, what he says about it, and again]
 const GAMES := [
 	["envoy", "Envoy", 35, ["1c2a4a", "e8b870"], "TALK FIRST", ["Envoy. It's about going to other worlds, and being POLITE to them. I'd have to bring a manual.", "You win it by LISTENING. I skipped that part. It turned out that was all the parts.", "I shook hands with a cloud. It took me NINE tries. We're pen pals now."]],
-	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bath. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
+	["fleet", "Fleet", 35, ["12181f", "5ad0ff"], "SPACE. WITH SHIPS IN IT", ["Fleet. You're in charge of SHIPS. I've been in charge of a bathtub. I know what I'm DOING.", "I've got to the first screen nine times. I just like the first SCREEN.", "It's still in the wrap. Two of me are arguing about it. One of them's got SCISSORS."]],
 ]
 const PRICES := {"tall": 30, "bigdie": 25, "tapes": 25, "vexman": 30, "grail": 120}
 const TITLES := {"nd_shelf": "The good shelf", "nd_games": "Boxed games"}

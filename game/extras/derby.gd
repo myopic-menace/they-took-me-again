@@ -244,7 +244,7 @@ static func hello(st: Story, who: String) -> bool:
 			await c.enter()
 		"Elmer":
 			await c.talk([[["Elmer", "You put your hay down soft side out. Folks forget that."]], [["Elmer", "That's a good fast run. I shut my eyes for it."]], [["Elmer", "There's a little fella here today with a cardboard box. He'll do all right."], ["Norb", "He'll come next to LAST."], ["Elmer", "...That's right. He will."]]][n % 3])
-		"Kiran": await c.talk([["Kiran", ["I put the bath back on the van, and then I took it off again. It's been a day.", "I had three cups of gravy. I can hear colors.", "My cousin says hi. He's still in the car."][n % 3]]])
+		"Kiran": await c.talk([["Kiran", ["I put the tub back on the van, and then I took it off again. It's been a day.", "I had three cups of gravy. I can hear colors.", "My cousin says hi. He's still in the car."][n % 3]]])
 		_:
 			if who not in RACERS: return false
 			await c.talk([[who, RACERS[who][2]]])
@@ -309,7 +309,7 @@ func race(i: int) -> int:
 		_prize()
 		if firsts().size() >= DerbyGames.HILLS.size() and "dy_helmet" not in G.owned:
 			G.owned.append("dy_helmet")
-			g.ui.toast("They've given me a CRASH HAT", "For all five hills. It's in the wardrobe.", UI.GREEN)
+			g.ui.toast("They've given me a CRASH HAT", "For all five hills. It's in the closet.", UI.GREEN)
 	g.loose()
 	_on = false
 	var who: String = ["Some Kid", "Dolores"].pick_random()
@@ -390,7 +390,7 @@ func _steps() -> Array:
 					["Mavis", "You're number twenty four. Get your cart right at the bench, then come to the line."]])
 				s.done("dy_told"),
 			"@Elmer": func() -> void: await talk([["Elmer", "Don't mind me. I'm just the hay."], ["Norb", "Have you seen who's in THIRTEEN?"], ["Elmer", "Can't say I have. And I've been here since the first one."]]),
-			"@Trent": func() -> void: await talk([["Trent", "Norm. Is that a bath?"], ["Norb", "It's a RACING bath."]]),
+			"@Trent": func() -> void: await talk([["Trent", "Norm. Is that a bathtub?"], ["Norb", "It's a RACING bath."]]),
 			"@Dolores": func() -> void: await talk([["Dolores", "Is there somebody in Thirteen? I've always been in front of it, dear. I couldn't tell you."]]),
 			"@Some Kid": func() -> void: await talk([["Some Kid", "It's a ghost. My cousin touched it and he got a COLD."], ["Norb", "FINALLY. A witness."]]),
 			"@Kiran": func() -> void: await talk([["Kiran", "There's a plug in it. I don't know what it does if you pull it."]])}},
@@ -410,7 +410,7 @@ func _steps() -> Array:
 				var at := await down(0, ["Some Kid", "Trent", "Dolores"], {"short": 0.85})
 				if at == 1: _prize()
 				g.loose()
-				await talk([["Mavis", ["FIRST! The BATH! Somebody turn the taps OFF!", "Second! In a bath!", "Third! That's a ribbon!", "Fourth! Good and careful!"][at - 1]], ["Norb", "Why's everybody still HERE? Why's nobody going HOME?"], ["Mavis", "Shh. Thirteen's still coming."],
+				await talk([["Mavis", ["FIRST! The BATH! Somebody turn the taps OFF!", "Second! In a BATHTUB!", "Third! That's a ribbon!", "Fourth! Good and careful!"][at - 1]], ["Norb", "Why's everybody still HERE? Why's nobody going HOME?"], ["Mavis", "Shh. Thirteen's still coming."],
 					["Norb", "...That was ELEVEN MINUTES. It came down like a LEAF. And it stopped right on the line."], ["Norb", "And there's NOBODY IN IT. I'm going to look. While it's still WARM."]])
 				s.done("dy_raced")}},
 

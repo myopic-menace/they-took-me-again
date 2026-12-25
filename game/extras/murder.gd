@@ -248,7 +248,7 @@ func accuse(who: String, thing: String, why: int) -> void:
 			["Mrs. Applegate", "All THREE! Nobody gets all three!" if b and c else "He's got them! Pie, everybody!"]])
 		if "ca_topper" not in G.owned and num("solved") >= 3:
 			G.owned.append("ca_topper")
-			g.ui.toast("Lord Plumley's hat", "He's got another one. It's in the wardrobe.", UI.GREEN)
+			g.ui.toast("Lord Plumley's hat", "He's got another one. It's in the closet.", UI.GREEN)
 	else:
 		o["run"] = 0
 		Sound.play("groan")
