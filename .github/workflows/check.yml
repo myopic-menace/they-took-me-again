@@ -44,6 +44,7 @@ jobs:
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
           grep -q "STROLL PASSED" stroll.log && ! grep -q "SCRIPT ERROR" stroll.log
       - name: He doesn't catch on door frames, on foot or by bicycle, and gets what he walks up to
+        if: matrix.part == 4
         run: |
           for a in "--only=basement,pudding,lake,ws_dogs" --bike --pick; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- $a > snag$a.log 2>&1 & done
           wait
