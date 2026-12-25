@@ -5,7 +5,7 @@ class_name Tips
 ## [id, title, who's calling, what they say, what he says, [place, thing, where to look, what he makes of it], [the same again]]
 const LIST := [
 	["bin", "My Trash Is Being SORTED", "Worried caller", "Hello? Somebody's going through my trash. And they're... recycling it.", "Don't touch ANYTHING. Is it sorted by COLOR?",
-		["pudding", "dinerbin", "Start with the biggest dumpster in town, behind the diner.", "It's been sorted. Cardboard. Glass. And a third pile, just marked \"SAD\"."],
+		["pudding", "dinerbin", "Start with the biggest dumpster in town, around the side of the diner.", "It's been sorted. Cardboard. Glass. And a third pile, just marked \"SAD\"."],
 		["pudding", "alleycat", "Somebody saw it happen. There's a cat who works that alley.", "He won't talk. But he's got a tiny reflective VEST on. In spirit."]],
 	["swing", "The Swing Swings Itself", "Worried caller", "It's the swings, at the pond. They go by themselves. At night. HIGH.", "How high? Would you say... ORBITAL?",
 		["pudding", "swing", "The swings, by the duck pond.", "There's a dent in the seat. It's the size of an egg. And there's a very small amount of bread."],
