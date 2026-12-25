@@ -38,3 +38,21 @@ static func spend(n: int) -> bool:
 	b["cash"] = cash() - n
 	b["spent"] = spent() + n
 	return true
+
+
+const NEAR := 110.0 # metres. The old town's all closer to his house than this
+const BLOCK := 12.0
+
+## What a case or a tip is worth on top, for how far across town it sent him: nothing near home, about $12 for downtown, and $30 at most.
+static func fare(g: Game, stops: Array) -> int:
+	var p := g.get_place("pudding")
+	var far := 0.0
+	for s: Dictionary in stops:
+		if s.get("place", "pudding") != "pudding" or not s.get("at") is String: continue
+		var at: String = s.at
+		var v: Vector3 = p.things[at].at if p.things.has(at) else p.folk[at.substr(1)].position if at.begins_with("@") and p.folk.has(at.substr(1)) else p.things.down.at
+		far = maxf(far, Vector2(v.x - p.things.down.at.x, v.z - p.things.down.at.z).length())
+	return 0 if far < NEAR else mini(roundi(far / BLOCK), 30)
+
+
+static func walked(g: Game, stops: Array) -> void: earn(g, fare(g, stops), "The Post pays by the block, for anything from across town.")
