@@ -296,7 +296,7 @@ func beryl() -> void:
 		await talk([["Beryl", "So it is. Here you are."], ["Norb", PINS[key]]])
 		if pins().size() >= PINS.size() and "wa_pins" not in G.owned:
 			G.owned.append("wa_pins")
-			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the wardrobe.", UI.GREEN)
+			s.g.ui.toast("All nine pins", "They're on a hat now. It's in the closet.", UI.GREEN)
 			await talk([["Beryl", "That's all of us. We'll have to start telling the truth now, and none of us are any good at it."], ["Norb", "What do I DO now?"], ["Beryl", "You wear the hat, dear. And people ask."]])
 		else: s.g.ui.toast("A pin: %d of %d" % [pins().size(), PINS.size()], "Beryl's got one for every weekend there is.", UI.GREEN)
 	else: await talk([["Beryl", "Ooh. No, dear. Everybody thinks that one."], ["Norb", "I've got it in a BOOK."], ["Beryl", "Try me next time."]])

@@ -1,7 +1,7 @@
 class_name Overheard
 extends RefCounted
 ## Two people having it out on a sidewalk, somewhere near him. He can walk past and get the gist, or stop, and be asked what he thinks.
-## Five pairs, three goes each: they turn up again another day, further along, and they remember whose side he took. Nobody has to be
+## Five pairs here and five in overheard_more.gd, three goes each: they turn up again another day, further along, and they remember whose side he took. Nobody has to be
 ## talked to: one that's been heard as he goes by carries on without him.
 ## Extras.box("overheard"): {pair: how many goes are over}, "<pair>_<go>" what he told them, "breath" when the next can start.
 
@@ -115,21 +115,22 @@ const FACTS := ["Two people arguing on a sidewalk burn more calories than ONE pe
 	["@Boggs", "\"Couch\" is from the French for \"lie down\", Boggs. The couch has been TELLING you."], ["@Lamar", "Mapmakers put in a town that isn't there, Lamar, to catch people COPYING. You may have been to it."],
 	["@Mitch", "A fish keeps growing its whole life, Mitch. So does a STORY about one."], ["@Mr. Applewhite", "Penguins stand on the edge and wait for somebody else to go first, Mr. Applewhite. It isn't MANNERS. It's seals."]]
 
+static var ALL := PAIRS.merged(OverheardMore.PAIRS)
 static var _on := {} # the ones who are out: {"id", "n", "who": [names], "p": [people], "i": how much has been heard, "wait", "told", "place"}
 static var _look := 0.0
 
 
 static func box() -> Dictionary: return Extras.box("overheard")
 static func at(id: String) -> int: return int(box().get(id, 0))
-static func over(id: String) -> bool: return at(id) >= PAIRS[id].goes.size()
-static func medal(id: String) -> bool: return id == "overheard" and PAIRS.keys().all(over)
-static func names(id: String, n: int) -> Array: return PAIRS[id].get("as", {}).get(n, PAIRS[id].who)
+static func over(id: String) -> bool: return at(id) >= ALL[id].goes.size()
+static func medal(id: String) -> bool: return id == "overheard" and PAIRS.keys().all(over) or id == "hearsay" and OverheardMore.PAIRS.keys().all(over)
+static func names(id: String, n: int) -> Array: return ALL[id].get("as", {}).get(n, ALL[id].who)
 
 
-## Whose turn it is: the pair that's had the fewest goes.
+## Whose turn it is: the pair that's had the fewest goes, and the first five before the others.
 static func next() -> String:
 	var best := ""
-	for id: String in PAIRS:
+	for id: String in ALL if PAIRS.keys().all(over) else PAIRS:
 		if not over(id) and (best == "" or at(id) < at(best)): best = id
 	return best
 
@@ -154,7 +155,7 @@ static func tick(g: Game, dt: float) -> void:
 		_away(g)
 		return
 	_on.wait -= dt
-	var hear: Array = PAIRS[_on.id].goes[_on.n].hear
+	var hear: Array = ALL[_on.id].goes[_on.n].hear
 	if _on.i >= hear.size() or _on.wait > 0.0 or far > 7.5 or _on.told or g.place.inside >= 0 or g.busy > 0: return
 	var q: Array = hear[_on.i]
 	g.bark(q[1], _on.p[q[0]])
@@ -168,7 +169,7 @@ static func _come(g: Game) -> void:
 	if id == "": return
 	var w := Walks._somewhere(g)
 	if w.is_empty(): return
-	var apart := 1.5 if PAIRS[id].has("prop") else 0.75
+	var apart := 1.5 if ALL[id].has("prop") else 0.75
 	var way := Vector3(apart, 0, 0) if w.along else Vector3(0, 0, apart)
 	for s: float in [-1.6, -1.0, -0.5, 0.5, 1.0, 1.6]: if g.place.hits(w.at + way * s, 0.4): return
 	start(g, id, w.at, way)
@@ -181,8 +182,9 @@ static func start(g: Game, id: String, spot: Vector3, way: Vector3) -> void:
 	for i in 2:
 		var to: Vector3 = spot + way * (i * 2 - 1)
 		l.append(p.person(who[i], to.x, to.z, rad_to_deg(atan2(way.x, way.z)) + 180.0 * i))
-	if PAIRS[id].has("prop"):
-		p.put(PAIRS[id].prop, spot.x, spot.z, 0.0 if way.x > 0.0 else 90.0, {"c": "b86a4a"}, Places.u("ov_couch", "The couch", "It's got one cushion on it already. Somebody at the factory had HOPES."))
+	if ALL[id].has("prop"):
+		var thing: Array = ALL[id].get("thing", ["The couch", "It's got one cushion on it already. Somebody at the factory had HOPES."])
+		p.put(ALL[id].prop, spot.x, spot.z, 0.0 if way.x > 0.0 else 90.0, {"c": "b86a4a"}, Places.u("ov_couch", thing[0], thing[1]))
 		p._mark_paths()
 	_on = {"id": id, "n": at(id), "who": who, "p": l, "i": 0, "wait": 0.6, "told": false, "place": p}
 
@@ -196,7 +198,7 @@ static func _away(g: Game) -> void:
 		g.place.remove("ov_couch")
 		g.place._mark_paths()
 	if o.told: return
-	if o.i >= PAIRS[o.id].goes[o.n].hear.size(): _done(o.id, o.n)
+	if o.i >= ALL[o.id].goes[o.n].hear.size(): _done(o.id, o.n)
 	else: box()["breath"] = G.seconds + 60.0
 
 
@@ -209,7 +211,7 @@ static func hello(s: Story, who: String) -> bool:
 	if _on.is_empty() or who not in _on.who: return false
 	var g := s.g
 	var o := _on
-	var t: Dictionary = PAIRS[o.id]
+	var t: Dictionary = ALL[o.id]
 	var part: Dictionary = t.goes[o.n]
 	for i in 2: g.face(o.p[i], g.norb)
 	if o.told:
@@ -235,21 +237,21 @@ static func hello(s: Story, who: String) -> bool:
 
 ## Every go of every pair, both ways: stopping to talk, and only walking by.
 static func robot(g: Game) -> void:
-	for id: String in PAIRS:
-		for part: Dictionary in PAIRS[id].goes:
+	for id: String in ALL:
+		for part: Dictionary in ALL[id].goes:
 			for q: Array in part.hear: if q[1].length() > 90: push_error("ROBOT FAILED: too long to shout: " + q[1])
 			if part.ask.size() != part.then.size(): push_error("ROBOT FAILED: %s has an answer with nothing after it" % id)
 	await g.go("pudding", "square")
 	box().clear()
 	var turns := 0
-	while next() != "" and turns < 20:
+	while next() != "" and turns < 40:
 		var id := next()
 		var n := at(id)
-		start(g, id, g.place.nearest_free(g.norb.position + Vector3(3, 0, 0)), Vector3(1.5 if PAIRS[id].has("prop") else 0.75, 0, 0))
+		start(g, id, g.place.nearest_free(g.norb.position + Vector3(3, 0, 0)), Vector3(1.5 if ALL[id].has("prop") else 0.75, 0, 0))
 		var o := _on
 		if (turns + n) % 3 == 1: # he only walks by
 			for i in 60 * 40:
-				if o.i >= PAIRS[id].goes[n].hear.size(): break
+				if o.i >= ALL[id].goes[n].hear.size(): break
 				tick(g, 1.0 / 30.0)
 		else:
 			await g.story.use("@" + str(o.who[turns % 2]))
@@ -259,7 +261,7 @@ static func robot(g: Game) -> void:
 		if g.place.folk.has(o.who[0]) or g.place.things.has("ov_couch"): push_error("ROBOT FAILED: %s didn't leave" % id)
 		G.extra = JSON.parse_string(JSON.stringify(G.extra))
 		turns += 1
-	if not medal("overheard"): push_error("ROBOT FAILED: it doesn't end")
+	if not medal("overheard") or not medal("hearsay"): push_error("ROBOT FAILED: it doesn't end")
 	# and by itself, wherever he happens to be
 	box().clear()
 	g.set_hour(14.0, true)

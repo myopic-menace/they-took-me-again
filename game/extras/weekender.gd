@@ -227,7 +227,7 @@ func compete(cup: int) -> void:
 		g.ui.toast("The Open: %d in a row" % (run + 1), "They've all got a bit BETTER. I can hear them practicing." , UI.AMBER)
 	elif cup == int(b.get("cups", 0)):
 		b["cups"] = cup + 1
-		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a TOASTER. It's a toaster that's WON something.", "I've always wanted a ladle with my name on. It says \"SUSAN'S LADLE\". I'll scratch it OFF.", "She's GOLD. She's a gold COW. I don't know where to look.", "It's a real one. It's got HANDLES.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
+		await talk([["Kiran", "And the winner of %s is... oh, it's Norb." % (CUPS[cup][0][0].to_lower() + CUPS[cup][0].substr(1))], ["Norb", ["It's a TOASTER. It's a toaster that's WON something.", "I've always wanted a ladle with my name on it. It says \"SUSAN'S LADLE\". I'll scratch it OFF.", "She's GOLD. She's a gold COW. I don't know where to look.", "It's a real one. It's got HANDLES.", "I can see why it was on the high shelf. It's TERRIFYING."][cup]]])
 		if g.place and g.place.things.has("wk_table"):
 			g.place.remove("wk_table")
 			people(g.place)

@@ -266,7 +266,7 @@ static func hello(st: Story, who: String) -> bool:
 		"Gordy":
 			await c.talk([["Gordy", ["It's THURSDAY, it's the OTTER, and it's NORB!", "There's an envelope. There's ALWAYS an envelope.", "Grab a chair, friend. Watch the otter."][n % 3]]])
 			await c.sit()
-		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been about for most of it."]], [["Norb", "How do you know about the MOON?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
+		"Agnes": await c.talk([[["Agnes", "I don't know much, dear. I've just been around for most of it."]], [["Norb", "How do you know about the MOON?"], ["Agnes", "I had a very good seat, dear. It was on the television."]], [["Agnes", "Don't rush. I never do. The clock's only a clock."]], [["Agnes", "I knew your grandmother. She was wrong about things too. It was lovely."]]][n % 4])
 		"Reginald": await c.talk([["Reginald", ["One doesn't GUESS, Norbert. One recalls.", "I came second in 1994. It was in the program."][n % 2]]])
 		"Hank", "Barb": await c.talk([[["Barb", "We do it for the nuts."], ["Hank", "They're free. All of them."]], [["Hank", "I put \"Belgium\" for all of them. One day it'll BE Belgium."]]][n % 2])
 		"Kyle", "Other Kyle": await c.talk([["Kyle", "We've got one pencil."], ["Other Kyle", "It's my turn."]])
@@ -336,7 +336,7 @@ func night(mate: String, first := false) -> bool:
 		if num("wins") <= 3: G.cred += 2
 		if "tr_fez" not in G.owned:
 			G.owned.append("tr_fez")
-			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the wardrobe, with the others.", UI.GREEN)
+			g.ui.toast("They've given me a FEZ", "It's for winners. It's in the closet, with the others.", UI.GREEN)
 	if end > best and best > 0: g.ui.toast("My best yet: %d" % end, "It was %d. I'm getting SMARTER." % best, UI.GREEN)
 	g.loose()
 	_on = false
@@ -365,7 +365,7 @@ func _steps() -> Array:
 			"@Hank": func() -> void: await talk([["Hank", "We're just here for the nuts."]]),
 			"@Barb": func() -> void: await talk([["Barb", "We're just here for the nuts, hon."]]),
 			"@Kyle": func() -> void: await talk([["Kyle", "Trent's not coming. He said it was beneath him."], ["Other Kyle", "He's in the parking lot."]]),
-			"@Other Kyle": func() -> void: await talk([["Other Kyle", "Is it my go with the pencil?"]]),
+			"@Other Kyle": func() -> void: await talk([["Other Kyle", "Is it my turn with the pencil?"]]),
 			"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "I'll take words, places and history. You take... the rest."]])}},
 
 	{"id": "tr_quiz", "aside": true, "no_cases": true, "place": ROOM, "back": "door", "goal": "Sit down at table five", "sub": "With Ms. Quill. Pencils up.", "at": "tr_sit", "need": ["tr_played"],
