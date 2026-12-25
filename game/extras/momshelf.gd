@@ -200,7 +200,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var i := 0
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.735 + (i % 8) * 0.21, 1.025 - (i / 8) * 0.45, 0.0))
+		m.at(Vector3(-0.748 + (i % 9) * 0.187, 1.025 - (i / 9) * 0.45, 0.0)) # nine on each, so it holds 27
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
