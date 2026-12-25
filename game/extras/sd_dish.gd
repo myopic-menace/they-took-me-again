@@ -8,7 +8,7 @@ extends RefCounted
 
 const SIDE := {"id": "sd_dish", "n": 1, "any_door": true, "title": "Whose Dish Is This?", "sticker": "dish",
 	"lead": "A casserole dish. It says \"PLEASE RETURN TO\", and then it's worn OFF. I've eaten what was in it. So now I'm INVOLVED.",
-	"truth": "Thirty years, all over town, and nobody ever once sent it back empty. It was Mom's. It isn't now. It's everybody's."}
+	"truth": "Twenty-four years, all over town, and nobody ever once sent it back empty. It was Mom's. It isn't now. It's everybody's."}
 const VOICE := HsLots.VOICE
 const STOPS := 6
 const HOME := [12.7, 36.9] # by his own mailbox, and a bit along from it
@@ -225,7 +225,7 @@ static func chat(s: Story, who_: String) -> Array:
 static func _home(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "Mother. I've got something of YOURS."], ["Mom", "What is it, hon?"], ["Mom", "...Oh."], ["Mom", "Well, look at THAT. I did wonder where that got to."], ["Norb", "It's been around the whole TOWN. It's been to everybody. It's been going for thirty YEARS."],
+	await g.talk([["Norb", "Mother. I've got something of YOURS."], ["Mom", "What is it, hon?"], ["Mom", "...Oh."], ["Mom", "Well, look at THAT. I did wonder where that got to."], ["Norb", "It's been around the whole TOWN. It's been to everybody. It's been going for twenty-four YEARS."],
 		["Norb", "You were... it was the week that... why'd you make supper for somebody ELSE?"], ["Mom", "She'd hurt her back, sweetie."], ["Norb", "But WE didn't have..."], ["Mom", "I know what we didn't have. I'd have only sat and looked at it."], ["Mom", "It's a good dish. It ought to be OUT."]])
 	g.lock()
 	var i := await g.ask(FILL.map(func(q: Array) -> String: return q[0]))
