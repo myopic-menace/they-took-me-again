@@ -2293,6 +2293,23 @@ func _brad_wakes() -> void:
 	g.loose()
 
 
+## Gus has seen better cows.
+func _cow_school() -> void:
+	var gus: Person = g.place.folk.get("Gus")
+	if gus == null or WeeHours.away(gus): return
+	g.lock()
+	if gus.position.distance_to(g.norb.position) > 3.0 and not g.robot:
+		gus.position = g.place.nearest_free(g.norb.position + Vector3(2.4, 0, 1.8))
+	g.face(gus, g.norb)
+	g.face(g.norb, gus)
+	g.loose()
+	await g.talk([["Gus", "Three Christmases runnin'. She did the front half. Then she took up bowlin'."], ["Norb", "And who was the BACK half?"], ["Gus", "Friend of hers. Never got a name. Tall fella, or a tall lady. Real good knees."], ["Norb", "...I'll look into that. I've got a ship to catch."],
+		["Gus", "Not walkin' like that, you ain't. You walk like a fella who's late. Come stand in with the girls. If they buy it, anybody will."]])
+	var s := await g.play(FirstGames.play("herd"))
+	G.looked["half"] = true
+	await g.talk([["Gus", "Well, I'll be. I'd have milked you." if s > 0.75 else "They think you're from another county. But they think you're a COW." if s > 0.4 else "Number Eight's goin' to have nightmares. You'll do in the dark."]])
+
+
 func _wait_asleep(who: String, flag: String, then := Callable()) -> void:
 	# do not hold the step up while waiting
 	(func() -> void:
@@ -2365,7 +2382,9 @@ func _three() -> Array:
 		"on": {"farmbench": func() -> void:
 			g.give("cowsuit")
 			g.dress("hat", "cow")
-			await g.talk([["Norb", "It fits. It fits too well. Did somebody take my measurements?"], ["Norb", "Udder: magnificent. Dignity: elsewhere."]])
+			await g.talk([["Norb", "It fits. It fits too well. Did somebody take my measurements?"], ["Norb", "There's a name sewn in the collar. \"B. PLUNKETT. RETURN TO.\" ...MOTHER was the cow?"]])
+			await _cow_school()
+			await g.talk([["Norb", "There's no udder. It's on the OTHER half. I'll keep my back to the wall."]])
 			done("suited")}},
 
 	{"id": "circle", "place": "farm", "hour": 23.5, "back": "barn", "goal": "Wait in the crop circle", "sub": "Through the corn maze. The way in is by the sign.", "at": "sorry", "need": ["mooed"], "clues": ["apology"],
@@ -2425,7 +2444,7 @@ func _three() -> Array:
 			await _march("cow", [["Guard", "Bad cow. Back to the cow room."], ["Guard", "Who keeps letting this cow out?"], ["Guard", "This cow has sandals. I'm not paid enough to notice."]]),
 		"on": {"locker2": func() -> void:
 			g.give("lanyard")
-			await g.talk([["Norb", "Behind the lunch. One staff lanyard. The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."]])
+			await g.talk([["Norb", "Behind the lunch. One staff lanyard. \"MR. ELVER, PAYROLL.\" The photo's of an eel."], ["Norb", "Close enough. I've had worse photos."], ["Loudspeaker", "WOULD MR. ELVER PLEASE COME TO PAYROLL. NOBODY HAS BEEN PAID."], ["Norb", "...Poor guy."]])
 			done("lanyard")}},
 
 	{"id": "records", "place": "ship", "back": "corridor", "goal": "Read your file in Records", "sub": "Farther along the corridor, south side.", "at": "files", "need": ["file"], "gives": ["file"], "clues": ["file"],
@@ -2434,7 +2453,7 @@ func _three() -> Array:
 			g.guard("Guard", "Guard", [Vector3(26, 0, 13.6), Vector3(42, 0, 13.6)], {"speed": 1.6})
 			g.guard("Guard 2", "Guard", [Vector3(56, 0, 13.4), Vector3(48.6, 0, 13.4)], {"turns": true}),
 		"caught": func() -> void:
-			await _march("cow", [["Guard", "Nice lanyard, cow. Back you go."], ["Guard", "I'm going to start charging you rent."]]),
+			await _march("cow", [["Guard", "Mr. Elver! You've been working too hard. You've got HOOVES. Go and lie down."], ["Guard", "Is it about our wages, Mr. Elver? No? Then back you go."], ["Guard", "I'm going to start charging you rent."]]),
 		"on": {"files": func() -> void:
 			g.lock()
 			g.guards.clear()
@@ -2449,7 +2468,7 @@ func _three() -> Array:
 			var p := g.place.person("Plorb", 45.4, 15.9, 180)
 			g.face(p, g.norb)
 			g.face(g.norb, p)
-			await say("Plorb", "There you are! You're early. You aren't scheduled until... why are you a cow?")
+			await say("Plorb", "Mr. Elver! At last. My check's three weeks... oh. You're early, Norbert. Why are you a cow?")
 			await say("Norb", "Moo.")
 			await say("Plorb", "Well, since you're here. Experiment Three has been waiting behind that wall for an HOUR, and he's very nervous.")
 			await say("Norb", "...HE?")
@@ -2685,7 +2704,10 @@ func _five() -> Array:
 		"on": {"giftshop": func() -> void:
 			g.lock()
 			g.face(g.norb, g.place.folk["Vleem 3"])
-			await say("Vleem 3", "WELCOME! ARE YOU LOCAL?")
+			await say("Vleem 3", "WELCOME! ARE YOU... MR. ELVER? FROM PAYROLL?" if G.has("lanyard") else "WELCOME! ARE YOU LOCAL?")
+			if G.has("lanyard"):
+				await say("Norb", "(I'm still WEARING it.)  Yes. That's me. The eel.")
+				await say("Vleem 3", "YOU'VE HAD WORK DONE. SO YOU'LL BE LOCAL.")
 			var i := await g.ask(["\"Very local.\"", "\"I'm from the... other dome.\"", "\"I'm here for the bones.\""])
 			await say("Vleem 3", ["YOU HAVE ONLY TWO EYES AND THEY ARE BOTH ON YOUR FACE. ARE YOU ILL?", "OH, THE OTHER DOME. THAT EXPLAINS THE NECK.", "SAME, FRIEND. SAME."][i])
 			await say("Vleem 3", "EYESTALK HEADBAND! LOOK LIKE A LOCAL! SIX NINETY NINE!")
@@ -2726,7 +2748,8 @@ func _five() -> Array:
 			await say("Norb", "Who's Zib?")
 			await say("Glorna", "Thirty four years old, lovely boy, never leaves his room. Always on that radio, going on about HUMANS.")
 			await say("Norb", "...He lives in his mother's basement?")
-			await say("Glorna", "SUB-basement, dear. Don't be rude.")
+			await say("Glorna", "SUB-basement, dear. Don't be rude. And don't sit on his mattress. It came all the way from OHIO.")
+			if G.looked.get("nine", false): await say("Norb", "...Eight and a half FEET of it?")
 			g.hush()
 			g.loose()
 			done("glorna")}},
@@ -2869,6 +2892,12 @@ func _truth() -> void:
 	await say("Norb", "The gnomes? The cows?")
 	await say("Glorna", "The boys on the ship like to tidy up before they visit. They're so nervous. They want you to like them.")
 	await say("Glorna", ["So they'd have something nice to look at. They worried about them all night.", "That's what I SAID! I said, he'll be down there with a duster. ...Don't make that face, Zib.", "They've got your picture up, honey. It's a little blurry. You were running."][await g.ask(["\"They turned the gnomes to face the SKY.\"", "\"I'd have tidied up, too.\"", "\"They want ME to like THEM?\""])])
+	if G.looked.get("half", false):
+		await say("Norb", "And who was the back half of the COW?")
+		await say("Glorna", "Three Christmases, dear. I never missed a cue. I couldn't see one, but I never missed it.")
+	if G.did("tailed"):
+		await say("Norb", "I FOLLOWED you. All the way to the lanes. You never saw a thing.")
+		await say("Mom, bowling", "I walked so slow, sweetheart. I stopped at every corner. I thought you'd got lost.")
 	await say("Norb", "Eleven years, I've been telling everybody the aliens were out there.")
 	await say("Mom, bowling", "And you were right, Norbert. You were right the whole time.")
 	g.hush()

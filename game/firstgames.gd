@@ -9,6 +9,7 @@ static func play(which: String) -> Mini:
 		"snack": return Snack.new()
 		"stories": return Stories.new()
 		"bore": return Bore.new()
+		"herd": return Herd.new()
 		"duckpond", "stevebox", "gnome0": return Shot.new({"of": which})
 	return Mini.new()
 
@@ -950,3 +951,164 @@ class Shot extends Mini:
 			else:
 				var y := 326.0 - sin(k * PI) * 26.0
 				draw_line(a + Vector2(840 - k * 130.0 * (1.0 + side * 0.4), y), a + Vector2(834 - k * 130.0 * (1.0 + side * 0.4), y + 5), Color(0.85, 0.95, 1.0, 0.5), 3)
+
+
+# ================================================================ standing in a field, convincingly
+
+class Herd extends Mini:
+	## Four cows and a man. Whatever the first one does goes along the line, one at a time, and he's on the end of it. What he
+	## does doesn't matter much. WHEN he does it does.
+	const DOES := {"left": Vector2(-1, 0), "right": Vector2(1, 0), "up": Vector2(0, -1), "down": Vector2(0, 1)}
+	const COWS := 4
+	const WAVES := 12
+	const WHERE := [150.0, 292.0, 434.0, 576.0, 722.0]
+	const NAMES := ["12", "31", "8", "40"]
+	var waves: Array = [] # [which way, when it began]
+	var sent := 0
+	var done_ := 0
+	var hits := 0
+	var clk := 0.0
+	var next := 0.6
+	var heads: Array = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO] # where they're each looking
+	var till: Array = [0.0, 0.0, 0.0, 0.0, 0.0]
+	var stare := 0.0
+	var said := "Watch the FIRST one. It comes down the line."
+	var c_ := UI.TEXT
+	var last := ""
+
+	func matters() -> int: return 2
+
+	func auto() -> void:
+		end(1.0)
+
+	## How long it takes to get from one to the next.
+	func pass_() -> float:
+		return Settings.by(0.62, 0.5) * (1.0 - 0.025 * done_)
+
+	func wide() -> float:
+		return Settings.by(0.36, 0.27)
+
+	func step(dt: float) -> void:
+		if ended or t < 0.8: return
+		if stare > 0.0:
+			stare -= dt
+			return
+		clk += dt
+		for i in 5:
+			if clk > till[i]: heads[i] = Vector2.ZERO
+		if sent < WAVES and clk > next:
+			var ks := DOES.keys().filter(func(k: String) -> bool: return k != last)
+			last = ks.pick_random()
+			waves.append([last, clk, pass_(), 0])
+			sent += 1
+			next = clk + pass_() * ([5.6, 4.4, 5.0, 3.4][sent % 4] if sent > 3 else 6.0) # later on, there's another one before this one's done
+		for w: Array in waves.duplicate():
+			while w[3] < COWS and clk >= w[1] + w[3] * w[2]:
+				heads[w[3]] = DOES[w[0]]
+				till[w[3]] = clk + w[2] * 1.3
+				w[3] += 1
+				Sound.play("tick", -12.0, 0.6 + w[3] * 0.12)
+			if clk > w[1] + COWS * w[2] + wide():
+				waves.erase(w)
+				_wrong("You've STOPPED. They've noticed you stopping.")
+				return
+		if done_ >= WAVES and waves.is_empty(): end(hits / float(WAVES), 0.3)
+
+	func _wrong(why: String) -> void:
+		done_ += 1
+		said = why
+		c_ = Color("ff9a7a")
+		stare = 1.3
+		Sound.play("bonk")
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.8 or stare > 0.0: return
+		var way := ""
+		for k: String in DOES:
+			if e.is_action_pressed("g_" + k): way = k
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: # whichever side of his own nose
+			var d := mouse_at(e) - area.position - Vector2(20 + WHERE[4], 60 + 190)
+			way = ("left" if d.x < 0 else "right") if absf(d.x) > absf(d.y) else ("up" if d.y < 0 else "down")
+		if way == "": return
+		get_viewport().set_input_as_handled()
+		heads[4] = DOES[way]
+		till[4] = clk + 0.5
+		if waves.is_empty() or waves[0][3] < 1: return # nobody minds a cow having a look about
+		var w: Array = waves[0]
+		var off: float = clk - (w[1] + COWS * w[2])
+		if way == w[0] and absf(off) <= wide():
+			waves.erase(w)
+			hits += 1
+			done_ += 1
+			said = ["One of 'em's sighed. That's GOOD.", "You're a cow.", "She's leanin' on you. Let her.", "That's it. Don't think."][hits % 4]
+			c_ = UI.GREEN
+			Sound.play("good", -8.0)
+			poof(area.position + Vector2(20 + WHERE[4], 190), "", UI.GREEN, 6)
+		elif off < -wide():
+			waves.erase(w)
+			_wrong("Too soon. A cow ain't never EARLY.")
+		else:
+			waves.erase(w)
+			_wrong("Other way. Now they're ALL lookin'.")
+
+	func _draw() -> void:
+		frame("BE A COW", "Do what the cow next to you just did: %s, when it's your turn." % Controls.key("move"))
+		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
+		var a := r.position
+		draw_rect(r, Color("9acbe0"))
+		draw_circle(a + Vector2(720, 60), 30, Color("fff0b0"))
+		draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32")) # the barn
+		draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
+		draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("7aa84e"))
+		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
+		for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
+		for i in 5: _cow(a + Vector2(WHERE[i], 190), i)
+		if stare <= 0.0 and not waves.is_empty() and not ended: # his turn's coming
+			var w: Array = waves[0]
+			var off: float = clk - (w[1] + COWS * w[2])
+			if off > -w[2]:
+				draw_arc(a + Vector2(WHERE[4], 190), 74 + maxf(0.0, -off) * 70.0, 0, TAU, 40, UI.GREEN if absf(off) < wide() else Color(1, 1, 1, 0.4), 5 if absf(off) < wide() else 3)
+		draw_rect(r, UI.LINE, false, 2)
+		draw_rect(Rect2(a + Vector2(0, 318), Vector2(840, 42)), Color(0, 0, 0, 0.75))
+		middle(a + Vector2(420, 346), said if c_ == UI.TEXT else "Gus: \"%s\"" % said, 23, c_)
+		for i in WAVES: draw_circle(area.position + Vector2(282 + i * 28, 446), 8, Color("3a4650") if i >= done_ else UI.GREEN if i < hits else Color("ff6a5a"))
+
+	func _cow(at: Vector2, i: int) -> void:
+		var him := i == 4
+		var hide: Color = Color("e8e0d0") if him else [Color("d8c8b0"), Color("f0ece4"), Color("c8a888"), Color("e8e4dc")][i]
+		var spot: Color = Color("3a3230") if i != 2 else Color("8a5a3a")
+		draw_rect(Rect2(at + Vector2(-44, 10), Vector2(88, 84)), hide.darkened(0.08))
+		draw_circle(at + Vector2(-24, 44), 17, spot); draw_circle(at + Vector2(28, 68), 13, spot)
+		if him: # it's only the front half
+			for q: float in [-18.0, 18.0]:
+				draw_line(at + Vector2(q, 92), at + Vector2(q, 118), Color("ecc4aa"), 15)
+				draw_rect(Rect2(at + Vector2(q - 13, 112), Vector2(26, 9)), Color("6a4a30"))
+		else:
+			for q: float in [-32.0, 32.0]: draw_rect(Rect2(at + Vector2(q - 9, 90), Vector2(18, 32)), hide.darkened(0.2)); draw_rect(Rect2(at + Vector2(q - 9, 116), Vector2(18, 8)), Color("3a3230"))
+		var v: Vector2 = heads[i]
+		if stare > 0.0 and not him: v = Vector2(1, 0)
+		var h := at + v * Vector2(20, 22) + Vector2(0, sin(t * 2.0 + i) * 2.0)
+		if v.y > 0: h.y += 14
+		for q: float in [-1.0, 1.0]:
+			Net.Pic._oval(self, h + Vector2(q * 48, -14), Vector2(18, 9), hide.darkened(0.15))
+			draw_line(h + Vector2(q * 22, -36), h + Vector2(q * 30, -54), Color("d8d0b8"), 8)
+		Net.Pic._oval(self, h, Vector2(38, 44), hide)
+		if i % 2 == 0: draw_circle(h + Vector2(14, -14), 16, spot)
+		var n := h + v * Vector2(12, 9) + Vector2(0, 22)
+		Net.Pic._oval(self, n, Vector2(28, 19), Color("e0a8a0"))
+		for q: float in [-10.0, 10.0]: draw_circle(n + Vector2(q, -2), 4, Color("8a5a58"))
+		var up := v.y < 0
+		if up: Net.Pic._oval(self, n + Vector2(0, 12), Vector2(12, 8), Color("7a3a3a"))
+		else: draw_line(n + Vector2(-9, 10), n + Vector2(9 + sin(t * 5.0 + i) * 3.0, 10), Color("8a5a58"), 3)
+		for q: float in [-15.0, 15.0]:
+			draw_circle(h + Vector2(q, -10), 8, Color.WHITE)
+			draw_circle(h + Vector2(q, -10) + v * 4.0, 4.5, Color.BLACK)
+			if him: draw_circle(h + Vector2(q, -10), 11, Color("20202a"), false, 3)
+		if him:
+			Net.Pic._oval(self, h + Vector2(0, 46), Vector2(20, 10), Color("6a4a2c")) # that's his own beard
+			if stare > 0.0: draw_circle(h + Vector2(44, -34 + fmod(t * 20.0, 14.0)), 5, Color("8ad0f0"))
+		else:
+			draw_rect(Rect2(h + Vector2(36, -12), Vector2(20, 16)), Color("f0c03a"))
+			draw_string(Kit.bold, h + Vector2(36, 1), NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 20, 13, Color("3a3020"))
