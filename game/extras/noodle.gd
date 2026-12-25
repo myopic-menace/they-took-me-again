@@ -74,7 +74,7 @@ const TALKS := {
 		[["Herb", "The front of him says hello. The back'll be along."]],
 		[["Norb", "I petted him. All of him. I've missed LUNCH."], ["Herb", "He'll remember that. In about an hour."]]],
 	"Cora": [
-		[["Norb", "Ma'am, you've dropped your... It's still GOING."], ["Cora", "It's my to-do list, hon. Mind your feet. You're on March."]],
+		[["Norb", "Ma'am, you've dropped your... It's still GOING."], ["Cora", "It's my to-do list, hon. Watch your feet. You're on March."]],
 		[["Norb", "What's at the TOP?"], ["Cora", "\"Make a list.\""], ["Norb", "So you've DONE one."], ["Cora", "I'm pacing myself."]],
 		[["Cora", "Two hundred and six. \"Say hello to somebody.\""], ["Norb", "Hello."], ["Cora", "Oh, wonderful. Now, where's my pen? ...That's two hundred and seven."]],
 		[["Norb", "Who ELSE is on this? That's different handwriting."], ["Cora", "That end's my mother's. I'm working my way up to mine."], ["Norb", "...What was her last one?"], ["Cora", "\"Tell Cora to sit down for a minute.\""], ["Norb", "Did you?"], ["Cora", "I've put it on the list."]],

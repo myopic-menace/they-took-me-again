@@ -162,7 +162,7 @@ static func hello(s: Story, who: String) -> bool:
 	if who == "Mom" and G.special == "" and G.hero == "Norb" and box().has("news") and not s.now.has("no_cases"):
 		var id: String = box().news
 		box().erase("news")
-		await s.g.talk([["Mom", "I popped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
+		await s.g.talk([["Mom", "I stopped by the arcade, hon. Somebody'd been on my machine."], ["Norb", "Which... which machine?"], ["Mom", "%s. They did very WELL." % str(BOARDS[id][1]).capitalize()], ["Norb", "And you left it alone."], ["Mom", "Oh, I had a quarter in my pocket, sweetie."]] if int(sub("times").get(id, 0)) < 3
 			else [["Mom", "I took another turn at %s." % str(BOARDS[id][1]).capitalize()], ["Norb", "Mother. PLEASE."], ["Mom", "Just the one. If you beat that, honey, it's yours. I've got a casserole in the oven."]])
 		return true
 	return false
@@ -178,7 +178,7 @@ static func chat(s: Story, who: String) -> Array:
 
 const JOBS := {
 	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always BACK. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
-	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Mind your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
+	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Watch your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
 	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to WATCH.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
 }
 

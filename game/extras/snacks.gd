@@ -32,7 +32,7 @@ const RECIPES := [
 	["bog", "The Bog Standard", "swamp", "ranch", "pickle", "From the lake, past the salad bar, to the jar. Nearly all green.", "learn", "green", "The swamp's very old. It's told me THINGS. They're mostly about mud."],
 	["feast", "Thanksgiving, Compressed", "ginger", "gravy", "pretzel", "The whole holiday through a straw: a settled stomach, a brown river, and bread.", "food", "yawn", "I'm full. I'm grateful. I'm having an argument with my UNCLE."],
 	["travel", "The Time Traveler", "expired", "onion", "jerky", "An eighties drink, a seventies meat, and something to cry about.", "find", "olden", "I can see the past. It's got a lot of CARPET."],
-	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Mind your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
+	["camp", "Campfire Incident", "cola", "fluff", "pretzel", "Something white, on a stick, over something dark. Watch your eyebrows.", "bores", "sparks", "I know a story. It's about a man with a HOOK. It's four hours long."],
 	["breakfast", "Breakfast, Allegedly", "ginger", "jam", "chips", "Toast, jam, and something for the stomach. There's no toast.", "thirst", "cluck", "It's the most important meal. I've had it at ELEVEN PM."],
 	["ride", "Fair Warning", "grape", "fluff", "candy", "Purple, sticky, and from October. Go around twice.", "pace", "small", "WHEEE. I mean, noted."],
 	["cow", "Cow 49", "ginger", "ranch", "jerky", "For the stomach, from the dairy, and from the cow herself.", "people", "moo", "I feel calm. I feel four stomachs' worth of CALM."],

@@ -85,7 +85,7 @@ const TALKS := {
 	"Eunice": [
 		[["Eunice", "You'll have heard of me."], ["Norb", "...Have I?"], ["Eunice", "I was on the radio in 1966. I guessed how many beans were in a jar."], ["Norb", "How many WERE there?"], ["Eunice", "Fewer."]],
 		[["Eunice", "They told me I'd get fifteen minutes. I've still got them. I never knew where to put them down."]],
-		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Mind your foot. That's the E."]],
+		[["Norb", "Can I have your autograph?"], ["Eunice", "It's in the cement. Watch your foot. That's the E."]],
 		[["Eunice", "People still stop me on the street. Mostly it's Prue. She walks right into me."]]],
 	"Eunice, after": [
 		[["Eunice", "I gave it up, you know. The fame. I've got so much more time."], ["Norb", "You've got fifteen minutes LESS."], ["Eunice", "And look how well I'm spending them."]],

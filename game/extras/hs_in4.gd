@@ -208,7 +208,7 @@ static func _ride(s: Story) -> void:
 		g.bark(Fresh.of(["\"ROOF.\" We're already here. I can feel the ALTITUDE.", "The hand's all the way over. He's polished that end of the dial."]))
 		return
 	if not await _ready_for(s, "Abner", "floor", ["Next car in a few minutes, sir.", "We're holding for the lobby. It's a busy lobby.", "She needs to rest between floors. So do I."]): return
-	await Workshop.say(s, [["Abner", ["Going up. Mind your coat.", "Going up. Face the doors, please.", "Going up. Top floor.", "Lobby again. Where to?"][n]]])
+	await Workshop.say(s, [["Abner", ["Going up. Watch your coat.", "Going up. Face the doors, please.", "Going up. Top floor.", "Lobby again. Where to?"][n]]])
 	if n == 3: await Workshop.say(s, [["Norb", "R."], ["Abner", "That's for the staff, sir."], ["Norb", "What's UP there?"], ["Abner", "I couldn't say. I took forty people an hour to every floor there was. Nobody ever told me to get out and look."], ["Norb", "..."], ["Norb", "I'm telling you NOW."]])
 	g.lock()
 	Sound.play("whoosh", -14.0, 0.6)

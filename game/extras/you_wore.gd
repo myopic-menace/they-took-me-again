@@ -100,7 +100,7 @@ const WORE := {
 	"td_napkin": ["Wanda", "Did your mother fold that?", "It's a boat. It's ALSO a hat.", "Keep it away from the gravy, sugar. You'd go down with all hands."],
 	"wa_pins": ["Gus", "You rattle.", "That's THINKING, Gus.", "Had a tractor did that. Sold it."],
 	"wk_stack": ["Kiran", "Which one's, like, the main one?", "The BOTTOM one. The rest are management."],
-	"tinkerfedora": ["Mom", "There's a burn on that, right where your father's has one.", "It's the same IRON, Mother.", "Then mind your sleeve, hon. That was next."],
+	"tinkerfedora": ["Mom", "There's a burn on that, right where your father's has one.", "It's the same IRON, Mother.", "Then watch your sleeve, hon. That was next."],
 	"wg_bowl": ["Mom", "That's the good bowl, sweetie.", "It's UPSIDE DOWN, Mother.", "So I see. Is that my spoon?", "...It's STRUCTURAL."],
 	"he_net": ["Brad", "What do you catch in that, bro?", "The wild HUMAN.", "...Is there, like, a season?"],
 	"pq_cap": ["Mrs. Hendershot", "\"ASK ME.\" Very well. Where were you on Thursday?", "It's only for MUSEUM questions, Ida.", "\"Would not say.\" Thank you, dear. That's all I needed."],

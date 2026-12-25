@@ -56,7 +56,7 @@ func _lids() -> void:
 		g.bark("She's watching me not look at it.")
 		return
 	await talk([["Mom", "Are you after something, hon?"], ["Norb", "No. ...A LID. I'm after a lid."], ["Mom", "Second shelf. Sign for it."], ["Norb", "There's a ledger. \"IDA: ONE LID, BLUE. DALE: TWO LIDS. RETURNED ONE. DISAPPOINTED.\""],
-		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "..."], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, pop them all back when you're done."]])
+		["Norb", "And then there's one that's just a letter. \"G.\" It goes on for PAGES. \"TUNA. TUNA. HAM. TUNA.\" Every Thursday. Since 1989."], ["Norb", "Who's G? Who eats that much TUNA?"], ["Norb", "..."], ["Norb", "The GOVERNMENT. They've got her FEEDING them."], ["Mom", "Did you find the blue one?"], ["Norb", "I've found MORE than that, Mother."], ["Mom", "Well, put them all back when you're done."]])
 	_found("bp_lids")
 
 

@@ -21,7 +21,7 @@ const CASES := [
 		"at": "@Mom", "place": "pudding", "hint": "I've got to talk to Mom. She might have heard something. She hears EVERYTHING.", "talk": [["Mom", "How was the quiz, honey?"], ["Norb", "Somebody's been writing down what I SAY, Mother. For ELEVEN YEARS."], ["Mom", "Mm hm."]],
 		"q": ["It's Agnes. She's had the answers all along", "It's Gordy. He does the VOICE", "It's... YOU. You write them"], "right": 2,
 		"wrong": ["Agnes came to my baby shower, honey. She knitted you that hat.", "Gordy can't spell \"quiz\". He called to ask me.", ""],
-		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your dinner, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't LISTENING."], ["Mom", "I was writing."]],
+		"after": [["Mom", "Well. Somebody had to. Old Mr. Abbott gave it up, and they needed a hand."], ["Norb", "ELEVEN YEARS?"], ["Mom", "You come up for your supper, and you tell me things. And I think, now, is that right? So I go to the library and I look it up."], ["Norb", "...And WAS it?"], ["Mom", "About half, honey."], ["Norb", "You only ever say \"mm hm\". I thought you weren't LISTENING."], ["Mom", "I was writing."]],
 		"truth": "Mom writes the quiz. For eleven years she's been writing down what I say at dinner, and going to check.", "end": "There's a shoebox on top of the fridge, with every card in it. The very first one says: \"N. says nobody listens to him.\" She's put FALSE."},
 ]
 ## The other tables: who's at them, how good they are, and which round they're best at.

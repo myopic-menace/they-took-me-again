@@ -168,7 +168,7 @@ func steps() -> Array:
 			g.hush()
 			g.loose(),
 		"on": _on({"gt_form": func() -> void:
-			await talk([["Norb", "\"I, THE UNDERSIGNED, WILL NOT ASK.\" Ask WHAT?"], ["Norb", "There's a second line. \"THAT'S ASKING.\""], ["Norb", "\"IN THE EVENT OF BREADING, THE GUEST AGREES TO BE DELICIOUS.\" ...Fine. That's fair."], [null, "stamp"], ["Mr. Batterby", "Marvelous! To the river!"], [null, "cluck"], ["Norb", "Your hat just CLUCKED."], ["Mr. Batterby", "It's new."], ["Norb", "It's got a DENT in it from the war."], ["Mr. Batterby", "It's new to YOU. Mind your cuffs!"]])
+			await talk([["Norb", "\"I, THE UNDERSIGNED, WILL NOT ASK.\" Ask WHAT?"], ["Norb", "There's a second line. \"THAT'S ASKING.\""], ["Norb", "\"IN THE EVENT OF BREADING, THE GUEST AGREES TO BE DELICIOUS.\" ...Fine. That's fair."], [null, "stamp"], ["Mr. Batterby", "Marvelous! To the river!"], [null, "cluck"], ["Norb", "Your hat just CLUCKED."], ["Mr. Batterby", "It's new."], ["Norb", "It's got a DENT in it from the war."], ["Mr. Batterby", "It's new to YOU. Watch your cuffs!"]])
 			s.done("gt_signed")})},
 
 	{"id": "gt_river", "aside": true, "no_cases": true, "place": "plant", "back": "river", "goal": "Get in the gravy boat", "sub": "Through the double doors. Down the steps. Follow the smell.", "at": "gt_boat", "need": ["gt_crossed"],
