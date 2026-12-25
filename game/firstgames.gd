@@ -3,13 +3,13 @@ extends RefCounted
 ## SPOILERS. Small games that belong to one scene each in the first chapters of the story, and to nothing else.
 
 
-static func play(which: String) -> Mini:
+static func play(which: String, with := {}) -> Mini:
 	match which:
 		"fall": return Fall.new()
 		"snack": return Snack.new()
 		"stories": return Stories.new()
 		"bore": return Bore.new()
-		"herd": return Herd.new()
+		"herd": return Herd.new(with)
 		"cupboards": return Cupboards.new()
 		"stairs": return Stairs.new()
 		"rack": return Rack.new()
@@ -39,6 +39,67 @@ static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0
 	on.draw_rect(Rect2(-15, -130, 30, 15), Color("26242a"))
 	on.draw_rect(Rect2(-15, -119, 30, 4), Color("5a3a3a"))
 	on.draw_set_transform(Vector2.ZERO)
+
+
+## What he makes of two clues that don't go together, before he works it out and after. He's nearly right about a good many.
+const WRONG := {
+	"signal pants": "So the voice on the radio's got my PANTS? ...No. That'd be INSANE.",
+	"signal gnomes": "The gnomes are listening to my SHOW. ...They've got the hats for it.",
+	"signal cows": "Somebody asked if humans were real. Nobody's thought to ask the COWS.",
+	"signal apology": "\"Sorry, I have to go.\" \"Sorry about the cow.\" Everybody up there's SORRY.",
+	"signal tupperware": "\"IS HUMAN REAL?\" \"Is the LID real?\" ...I was onto something. It's gone.",
+	"signal kindness": "It did have a nice voice. A bit nervous. It had to ask its MOTHER for the line.",
+	"signal file": "One of them's asking if I'm real, and another one's got pages on me. They should TALK.",
+	"signal beige": "The Bureau's been in my RADIO. ...No. They'd have put the stations in order.",
+	"pants gnomes": "Gnomes don't wear pants. ...Some of them do. Moving ON.",
+	"pants cows": "Did the COWS get the wrong pants? ...I'd have noticed.",
+	"pants apology": "There's no sign about my PANTS. I'd like a sign.",
+	"pants tupperware": "Whoever pressed these would burp a lid. ...So would half of Ohio.",
+	"pants file": "\"Get him out of the house.\" In somebody else's PANTS? Where would I GO?",
+	"pants beige": "The Bureau doesn't do pleats. It'd be MEMORABLE.",
+	"gnomes apology": "They're all looking UP. The sign's on the ground. They don't even know who's sorry.",
+	"gnomes tupperware": "There's a gnome in the Tupperware. ...No. I'd have heard it.",
+	"gnomes kindness": "It's nicer for them, facing up. There's more to look at. ...Who'd think of THAT?",
+	"gnomes file": "The gnomes haven't talked. If it was them, one of them would've cracked by now.",
+	"gnomes beige": "Nine gnomes. Nine people in the Bureau. ...I'm not looking into that one at NIGHT.",
+	"cows apology": "Four cows up, and only one apology. Somebody's behind on the PAPERWORK.",
+	"cows tupperware": "Beef. ...No. It's tuna. It's always been tuna.",
+	"cows kindness": "Those cows did look RESTED.",
+	"cows file": "\"Get him out of the house.\" I've met four cows and a farmer this week. Whatever it is, it's WORKING.",
+	"cows beige": "Where were the cows in 1989? Where was ANYBODY?",
+	"apology tupperware": "\"SORRY ABOUT THE COW.\" Not one word about the CASSEROLE.",
+	"apology kindness": "Who invades a planet and LAMINATES something?",
+	"apology file": "I'd like one of those in my file. \"SORRY ABOUT THE NORBERT.\"",
+	"apology beige": "The Bureau would never say sorry. They only say \"no\".",
+	"tupperware kindness": "So they're kind to me, and they've got Mom's dish. Who's ever been kind to me with a DISH? ...I'm drawing a blank.",
+	"tupperware beige": "That lid's from 1989. ...Lots of things are from 1989.",
+	"kindness file": "Somebody's PAYING for this. For me to have a nice time. Who'd DO that?",
+	"kindness beige": "The Bureau clapped. The aliens share their chips. What kind of a conspiracy has MANNERS?",
+	"file beige": "\"Enrichment.\" \"Nothing happened.\" Two different people wrote those. One of them LIKES me.",
+	"zib pants": "He had mine, and I had his. It was never a clue. It was LAUNDRY.",
+	"zib kindness": "Behind the curtain. That was the best sandwich of my LIFE.",
+	"zib tupperware": "We grew up on the same casserole. We're practically COUSINS.",
+	"zib file": "He's got one as well. It says \"INDOORS\" on it. In nicer handwriting.",
+	"zib portrait": "Her son, and her best friend's son. And they kept us in separate BASEMENTS.",
+	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's OUT.",
+	"steve trophy": "He says he's never bowled. He's got forty pairs of the SHOES.",
+	"steve cows": "Steve waved at a cow once. It waved BACK.",
+	"steve pants": "His come up to his armpits. He says that's where humans KEEP them.",
+	"steve lane13": "He's guarding a door in his own mustache. That's DEDICATION.",
+	"phone signal": "She gets forty minutes, every Thursday. I got four SECONDS.",
+	"phone file": "Somebody's on the phone to space about ME. At LOCAL RATES.",
+	"phone tupperware": "\"I'll bring the tuna.\" I thought she meant the CHURCH.",
+	"phone lane13": "She calls ahead, and then she walks over. That's just good MANNERS.",
+	"trophy tupperware": "The Abductees. I bet nobody in that league ever went home HUNGRY.",
+	"portrait tupperware": "They hung her in a museum. In curlers. Over a DISH.",
+	"portrait file": "She's the First Friend of Vleem. I'm the ENRICHMENT.",
+	"portrait trophy": "Same year. Same curlers. Same SMILE. How did I miss the smile?",
+	"lane13 cows": "You'd never get a cow through it. I've measured the door. I've measured the COW.",
+}
+
+
+static func wrong_pair(a: String, b: String) -> String:
+	return WRONG.get(a + " " + b, WRONG.get(b + " " + a, ""))
 
 
 ## Mom, small, a long way off. `up` is for waving.
@@ -1060,15 +1121,21 @@ class Herd extends Mini:
 		frame("BE A COW", "Do what the cow next to you just did: %s, when it's your turn." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
-		draw_rect(r, Color("9acbe0"))
-		draw_circle(a + Vector2(720, 60), 30, Color("fff0b0"))
-		draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32")) # the barn
-		draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
-		draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("7aa84e"))
+		var night: bool = o.get("night", false)
+		draw_rect(r, Color("1c2440") if night else Color("9acbe0"))
+		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
+		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
+		if night: # in the corn
+			for i in 55: draw_line(a + Vector2(i * 15.2 + 5, 154), a + Vector2(i * 15.2 + 4 + sin(i * 2.1 + t) * 4.0, 78 + fmod(i * 37.0, 34)), Color("3a5a3a") if i % 2 else Color("466a40"), 7)
+		else: # the barn
+			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
+			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
+			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("5a6a48") if night else Color("7aa84e"))
 		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
-		for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
+		if not night:
+			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
+			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
 		for i in 5: _cow(a + Vector2(WHERE[i], 190), i)
 		if stare <= 0.0 and not waves.is_empty() and not ended: # his turn's coming
 			var w: Array = waves[0]
@@ -1482,8 +1549,8 @@ class Stairs extends Mini:
 class Rack extends Mini:
 	## The night shift comes in for lunch, and there's a man standing in the corner with his arms out. So they use him.
 	const BRINGS := [["coat", -1], ["scarf", 1], ["umbrella", 1], ["coat", -1], ["lunchbox", -1], ["coat", 1], ["hat", -1]]
-	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he getting on?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
-		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. He's not to have dairy after nine.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
+	const SAYS := ["\"Have we always had a coat rack?\" \"It's the new budget.\"", "\"How's he doing?\" \"He looked at Plorb. For ELEVEN SECONDS.\" \"No!\"",
+		"\"My umbrella's dripping.\" \"Hang it on the low one.\"", "\"She called again. No dairy after nine, she says.\"", "\"He walks into the guards, you know. Every night.\" \"They look forward to it.\"",
 		"\"Nice hat on it.\" \"That's a trilby.\"   Norb: (FINALLY.)", "\"Did the rack just BREATHE?\" \"They all do now. You get used to it.\""]
 	var th := 0.12
 	var v := 0.0
@@ -1521,12 +1588,12 @@ class Rack extends Mini:
 		if on.size() <= n and clock > 1.3:
 			on.append(BRINGS[n])
 			b += BRINGS[n][1] * 0.42
-			v += BRINGS[n][1] * 0.22
+			v += BRINGS[n][1] * Settings.by(0.11, 0.22)
 			Sound.play("item", -10.0)
 		var push := Controls.stick().x
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): push = clampf((get_local_mouse_position().x - area.position.x - 440.0) / 120.0, -1.0, 1.0)
 		v += (b + sin(th) * Settings.by(1.3, 2.0) + push * 1.9) * dt
-		v *= 1.0 - dt * 0.9
+		v *= 1.0 - dt * Settings.by(1.6, 0.9)
 		th += v * dt
 		if absf(th) > 0.62:
 			drops += 1
@@ -1736,14 +1803,14 @@ class Numberplate extends Mini:
 
 class Envelopes extends Mini:
 	## Evidence goes under the robe. Everything else goes back in the box, before she gets to the gate.
-	const POST := [["THE ELECTRIC COMPANY", "\"Your basement uses more than the bowling alley. Is everybody all right?\"", false, "That's CLASSIFIED."],
-		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only the one of you.\"", true, "She's a customer? She's THE customer?"],
+	const POST := [["THE ELECTRIC COMPANY", "\"Your bill is MINUS nine dollars. Again. Is everybody all right?\"", false, "That's CLASSIFIED."],
+		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only one of you.\"", true, "She's a customer? She's THE customer?"],
 		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an APOLOGY. ...A small one."],
 		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't BRANSON."],
 		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the DATE.", false, "Still sealed. GOOD."],
 		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take CASSEROLE?"],
 		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
-		["THE HAIRDRESSER", "\"We've got you down for Thursdays, Barb. We've had you down since 1991. Are you coming?\"", true, "She said she was at the HAIRDRESSER."]]
+		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come TUESDAYS.\"", true, "She TOLD me Thursdays."]]
 	var order: Array = []
 	var n := 0
 	var clock := 0.0
