@@ -301,7 +301,7 @@ func _leap() -> void:
 	Sound.play("ding")
 	await g.wait(0.6)
 	for q: Array in SAID: g.place.folk[q[0]].pose = "shamble"
-	await talk([["Wanda", "That's the urn! It's DONE!"], ["Norb", "SUR? Sur WHAT? They never finished it!"], ["Norb", "...SURRENDER. They were going to tell him to SURRENDER."], ["Wanda", "..."], ["Wanda", "That'll be it, hon. Help me with this. It goes out the back."], ["Norb", "Is there a BACK?"], ["Wanda", "There's a hatch. For the pies."]])
+	await talk([["Wanda", "That's the urn! It's DONE!"], ["Norb", "SUR? Sur WHAT? They never finished it!"], ["Norb", "...SURRENDER. They were going to tell him to SURRENDER."], ["Wanda", "..."], ["Wanda", "That'll be it, hon. Help me with this. It goes out the back."], ["Norb", "Is there a back?"], ["Wanda", "There's a hatch. For the pies."]])
 	g.loose()
 	await g.ui.fade(1.0, 0.5)
 	s.done("dc_held")
@@ -345,7 +345,7 @@ func _rain() -> void:
 	await say("Sheriff Buckley", "Swamp gas.")
 	await say("Norb", "ONE of those isn't true. And you all talk in your SLEEP. I've got it on my hand. \"Is he on the step? Not yet. NOW.\"")
 	await say("Mrs. Hendershot", "That's a very old lullaby, dear.")
-	await say("Norb", "Who's the man in the BASEMENT?")
+	await say("Norb", "Who's the man in the basement?")
 	await say("Sheriff Buckley", "...It's a very sad lullaby, son.")
 	g.hush()
 	f.queue_free()

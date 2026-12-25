@@ -331,7 +331,7 @@ func _show() -> void:
 	await say("Mom", "The clock's nine minutes fast.")
 	await say("Glorna", "I know, dear.")
 	await say("Mom", "I'll put the kettle on.")
-	await say("Norb", "In front of all these PEOPLE?")
+	await say("Norb", "In front of all these people?")
 	Sound.play("whoosh", -6.0)
 	await g.wait(0.8)
 	Sound.play("cheer")

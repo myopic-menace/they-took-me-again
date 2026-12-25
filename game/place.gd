@@ -258,7 +258,7 @@ func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_
 
 func drop(who: String) -> void:
 	if folk.has(who):
-		folk[who].queue_free()
+		if is_instance_valid(folk[who]): folk[who].queue_free() # the built game stops dead if it's asked of somebody who's gone already
 		folk.erase(who)
 		things.erase("@" + who)
 

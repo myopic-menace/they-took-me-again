@@ -5,17 +5,17 @@ class_name SupperClub
 ## who: for the second and third Friday, [what's said first, what they talk about, what's said after]. The talk is as in Mlady.FOLK.
 const MORE := {
 	"Joyce": [
-		[[["Joyce", "There's a job going. Capital City. Forty floors."], ["Norb", "FORTY? That's... that's a lot of numbers."], ["Joyce", "They've got one with a glass side. You can see out."], ["Norb", "Why would you want to see OUT?"]],
+		[[["Joyce", "There's a job going. Capital City. Forty floors."], ["Norb", "FORTY? That's... that's a lot of numbers."], ["Joyce", "They've got one with a glass side. You can see out."], ["Norb", "Why would you want to see out?"]],
 			[[0, "I've done the two in the county for nineteen years."], [0, "The bank's got a shudder. I like the shudder."], [2, "Would you go? If it were you?"], [1, "Forty floors."], [0, "My mother says take it. She's never been above a second floor."], [2, "Have you ever moved anywhere?"], [1, "I don't know."], [0, "I haven't told them no. I haven't told them anything."]],
 			[["Joyce", "Everybody else said \"congratulations\"."], ["Norb", "What did I say?"], ["Joyce", "You said \"what's wrong with the shudder\"."]]],
 		[[["Joyce", "I went up there. To have a look."], ["Norb", "And?"], ["Joyce", "Forty floors, and nobody says a word. It goes \"ting\", and they look at their shoes."]],
 			[[0, "I rode it seven times. Top to bottom."], [2, "What would you say to people, if you were stuck?"], [0, "There was a boy on nine who wanted to press all of them. So I let him."], [1, "His mother was livid."], [0, "And I thought about the bank. Mrs. Orr brings me a cookie."], [2, "Is it silly, staying for a cookie?"], [1, "Hm."], [0, "I've put a stool in mine now. In the corner. People sit."]],
-			[["Joyce", "I called them Thursday. I said I've got a Friday thing."], ["Norb", "What THING?"], ["Joyce", "Eat your soup, Norbert."]]]],
+			[["Joyce", "I called them Thursday. I said I've got a Friday thing."], ["Norb", "What thing?"], ["Joyce", "Eat your soup, Norbert."]]]],
 	"Bernard": [
 		[[["Bernard", "They're turning Leonard off."], ["Norb", "They can't turn off LEONARD."], ["Bernard", "County's found out there's no sea."]],
 			[[0, "Letter came Tuesday. \"Surplus to coastline.\""], [2, "Did you know there was no sea?"], [0, "I did know. I took it as a sign I was doing well."], [1, "Aye."], [0, "Forty one years. He's never once blinked. Well. He blinks. That's his job."], [2, "Who'd you write to, about a thing like that?"], [1, "Hm."], [0, "Moths'll be heartbroken."]],
 			[["Norb", "I'm going to write to them. I've written to them four hundred TIMES. They know my name."], ["Bernard", "Is that good?"], ["Norb", "They've got a DRAWER for me."]]],
-		[[["Bernard", "They've come back. The county."], ["Norb", "They read my LETTER?"], ["Bernard", "They said to tell you please stop. And Leonard can stay."]],
+		[[["Bernard", "They've come back. The county."], ["Norb", "They read my letter?"], ["Bernard", "They said to tell you please stop. And Leonard can stay."]],
 			[[0, "He's down as a \"heritage bulb\" now. There's a plaque."], [2, "What did you put in the letter?"], [0, "Fella from the county came to look. Stood there till two in the morning."], [1, "Didn't say a word."], [0, "Then he says, \"My dad drove trucks. He'd have liked this.\""], [2, "Was your dad one for lights?"], [0, "Truckers use him. All this time. They come over the hill, and there's Leonard."], [1, "I never knew."]],
 			[["Bernard", "Forty one years I thought nobody was out there."], ["Norb", "I look at him. From the lawn. Every NIGHT."], ["Bernard", "...Do you?"], ["Norb", "I thought he was a SATELLITE."]]]],
 	"Philippa": [
@@ -31,11 +31,11 @@ const MORE := {
 			[["Norb", "I know about words that come out by themselves."], ["Ozzie", "What did you do?"], ["Norb", "I had some soup."], ["Ozzie", "...Did it help?"], ["Norb", "It's helping NOW."]]],
 		[[["Ozzie", "The widow called. The canoe man's."], ["Norb", "Oh no."], ["Ozzie", "She wants to book me for her sister. She said, \"Bring the honk.\""]],
 			[[0, "She said he'd planned it. He KNEW it wouldn't fit."], [0, "He wanted one person to go. Just one. And then they all could."], [2, "What would you want them to laugh at, at yours?"], [1, "I've had cards printed."], [0, "\"Ozzie. Tears. Also the other thing.\""], [2, "Would you check my spelling?"], [0, "I've got nine bookings. I cried when I saw. Real ones. I didn't charge."], [1, "Lovely mustard."]],
-			[["Ozzie", "About yours. I thought it over. I'd do both."], ["Norb", "In which ORDER?"], ["Ozzie", "I'd wait and see how the hat goes in."]]]]}
+			[["Ozzie", "About yours. I thought it over. I'd do both."], ["Norb", "In which order?"], ["Ozzie", "I'd wait and see how the hat goes in."]]]]}
 ## For every Friday after that.
 const ANY := {
 	"Joyce": [[["Joyce", "I've put a second stool in."], ["Norb", "Who's it for?"], ["Joyce", "Whoever's talking."]], [["Joyce", "Somebody pressed all the buttons, Tuesday."], ["Norb", "...It was a TEST."]]],
-	"Bernard": [[["Bernard", "Leonard says hello."], ["Norb", "How does he SAY it?"], ["Bernard", "Same way he says everything."]], [["Bernard", "Eleven trucks last night. One flashed back."]]],
+	"Bernard": [[["Bernard", "Leonard says hello."], ["Norb", "How does he say it?"], ["Bernard", "Same way he says everything."]], [["Bernard", "Eleven trucks last night. One flashed back."]]],
 	"Philippa": [[["Philippa", "The team's asking when you're coming back. They got as far as the word \"carbon\"."]], [["Philippa", "Nationals are in March. We're in training. I had to be woken up to come here."]]],
 	"Ozzie": [[["Ozzie", "Did a double yesterday. Cried at the first, honked at the second. Other way around from what they'd ordered."]], [["Ozzie", "Somebody asked for a \"medium\". I did a sort of hum."]]]}
 const TABLE := [

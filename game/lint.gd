@@ -249,7 +249,7 @@ func _reunion() -> void:
 			for n: String in ["Tube", "Nan Darn", "Bootie", "Second Sock", "Third Sock"]: g.place.folk[n].pose = "cheer"
 			await g.wait(1.6)],
 		["Norb", "There's something in my eye. It's LINT. It's actually lint."], ["Norb", "What about the rest of them? They're all RIGHT socks. Where'd all the LEFT ones go?"],
-		["Nan Darn", "They got picked UP, dear. A light came, one night, very polite. It only took the lefts. They write to us."], ["Norb", "They WRITE?"], ["Nan Darn", "Postcards. It's all gray, and there's no weather. They say it's lovely and dry."], ["Nan Darn", "They'll come back for the rights. They only had the one bag."],
+		["Nan Darn", "They got picked UP, dear. A light came, one night, very polite. It only took the lefts. They write to us."], ["Norb", "They write?"], ["Nan Darn", "Postcards. It's all gray, and there's no weather. They say it's lovely and dry."], ["Nan Darn", "They'll come back for the rights. They only had the one bag."],
 		["Norb", "...I'm going to need a bigger FILE."], ["King Argyle", "A roof for a queen. The hat's yours, Norb. But she's shrunk. She won't go near that head of yours."], ["King Argyle", "You want Deborah. Under the bed. She'll let it out. Across the Great Floor."], ["Norb", "How do I carry a HAT the size of a HOUSE?"],
 		["Tube", "You don't. FORTY VOLUNTEERS! UNDER THE BRIM! ...She'll walk."]])
 	for n: String in g.place.folk: g.place.folk[n].pose = "stand"

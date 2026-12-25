@@ -24,7 +24,7 @@ const TOWN := [
 	{"id": "tenders", "from": 1, "title": "The Tender Shortage", "lead": "There's not a chicken tender left in this town. Not one. I haven't had a tendie since Sunday. My hands are shaking.",
 		"stops": [
 			{"at": "fridge", "hint": "Check the fridge at home first. Upstairs, in the kitchen.", "talk": [["Norb", "Meatloaf. Meatloaf. Meatloaf. And one bag of dino tenders. Empty."], ["Norb", "They left the bag. They wanted me to SEE it."], ["Norb", "There's a receipt. Gulp 'n' Go. This is the best lead I've ever had, and I'm so hungry."]]},
-			{"at": "snacks", "hint": "Follow the receipt to the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "You're open on CHRISTMAS?", "xmas"], ["Dot", "People run out of things, Norbert. Mostly other people.", "xmas"],
+			{"at": "snacks", "hint": "Follow the receipt to the Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "You're open on CHRISTMAS?", "xmas"], ["Dot", "People run out of things, hon. Mostly other people.", "xmas"],
 				["Norb", "An empty shelf. Shaped like tenders."], ["Dot", "Sold out. Every bag. Somebody came in with a wheelbarrow. Paid in quarters, and one pie."], ["Norb", "What KIND of pie?"], ["Dot", "A good one. That's all you're getting."], ["Norb", "And the honey mustard?"], ["Dot", "Took that too."],
 				["Norb", "...The honey mustard TOO?"], ["Dot", "One tender left, behind the counter. It's yours, if you can dip it. House rules."]],
 				"mini": "mustard",
@@ -556,7 +556,7 @@ const TOWN := [
 		"at": "@Duke", "place": "under", "hint": "There's a man with a wrench. Ask him about the alligator.", "talk": [["Duke", "I see you've met Linda."], ["Norb", "LINDA?"]],
 		"q": ["\"You're breeding an ARMY of them.\"", "\"She's from SPACE. She's got the EYES for it.\"", "\"She WORKS here.\""], "right": 2,
 		"wrong": ["Just the one. She doesn't like a crowd.", "She's from the county fair.", ""],
-		"after": [["Duke", "Since '88. Somebody won her at the fair, got scared, and flushed her. She was about so big."], ["Norb", "And she STAYED?"], ["Duke", "First day down here, she cleared the Elm Street clog. With her FACE. I put her on salary."],
+		"after": [["Duke", "Since '88. Somebody won her at the fair, got scared, and flushed her. She was about so big."], ["Norb", "And she STAYED?"], ["Duke", "First day down here, she cleared the Noodle Street clog. With her FACE. I put her on salary."],
 			["Norb", "Then what's all the growling?"], ["Duke", "That's snoring. Your pipe comes down right over her bed."], ["Norb", "..."], ["Norb", "So every night, for a year. I've been saying good night to an ALLIGATOR."], ["Duke", "She says it back, you know."], ["Norb", "...I KNOW she does."]],
 		"truth": "There's an alligator in the drains. She's the best plumber in the county, and she's got dental. She says good night.", "end": "It's on the job board. \"TUESDAY. ONE HUNDRED GUESTS. TWO TOILETS. BOTH SHIFTS. GOD HELP US. N.P.\""},
 
@@ -663,7 +663,7 @@ const TOWN := [
 
 	{"id": "smallstep", "from": 7, "title": "One Small Step, And Another One", "lead": "Two sets of footprints next to the lander. One's boots. The other's SLIPPERS. Who goes to the Moon in slippers?",
 		"stops": [
-			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size ten. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."]]},
+			{"at": "smallstep", "place": "moon", "hint": "The footprints are on the near side of the Moon, by the lander. Glorna's saucer is parked on Mild Street.", "talk": [["Norb", "Size ten. Left foot turned out. Fluffy. These are bedroom slippers."], ["Norb", "They come out of the hut. They stop here. And they stand here for... a long time."], ["Norb", "I've put my feet in them. I'm looking at what he was looking at."], ["Norb", "It's just sky. There's nothing THERE."]]},
 			{"at": "lander", "place": "moon", "hint": "Check the lander.", "talk": [["Norb", "There's a note under the clamp. \"BACK IN FIVE. PLEASE WAIT. K.\""], ["Norb", "They didn't leave him behind by ACCIDENT. They didn't see the NOTE."]]}],
 		"at": "@Kevin", "place": "moon", "hint": "Ask Kevin about the slippers. He's behind the register.", "talk": [["Norb", "Show me your feet, Kevin."], ["Kevin", "People usually buy something first."]],
 		"q": ["You FAKED the footprints", "You ran out to wave", "You were chasing a duck"], "right": 1,
@@ -782,7 +782,7 @@ const TOWN := [
 	{"id": "star", "from": 2, "title": "What's The Star For?", "lead": "\"ALL YOU CAN EAT TENDERS*\". Look at the end. There's a little STAR. What's it a star FOR? What's it HIDING?",
 		"stops": [
 			{"at": "dinerstar", "hint": "Inspect the sign outside The Greasy Comet.", "talk": [["Norb", "\"ALL YOU CAN EAT TENDERS.\" And then a star. Up in the corner. Where they hope you won't look."], ["Norb", "It should go to some small print. There ISN'T any small print. It's a star, and it goes NOWHERE."]]},
-			{"at": "@Ms. Quill", "turn": true, "hint": "The library keeps the old papers. Ask Ms. Quill.", "talk": [["Norb", "I need everything you've got on the star."], ["Ms. Quill", "The asterisk, Norbert."], ["Norb", "You KNOW him?"], ["Ms. Quill", "July, 1984. Third drawer. Wear the gloves."], ["Norb", "\"DINER EATEN EMPTY.\" And it's in five pieces. Who cuts up a newspaper and KEEPS it?"]],
+			{"at": "@Ms. Quill", "turn": true, "hint": "The library keeps the old papers. Ask Ms. Quill.", "talk": [["Norb", "I need everything you've got on the star."], ["Ms. Quill", "The asterisk, Mr. Plunkett."], ["Norb", "You KNOW him?"], ["Ms. Quill", "July, 1984. Third drawer. Wear the gloves."], ["Norb", "\"DINER EATEN EMPTY.\" And it's in five pieces. Who cuts up a newspaper and KEEPS it?"]],
 				"mini": "turns:star",
 				"then": [["Norb", "One lady. One table. Forty one tenders. And she came in ALONE."], ["Norb", "There was a photo. Somebody's cut it out. They used the good scissors. They went around every CURL."], ["Ms. Quill", "Yes. She was very careful."]]}],
 		"at": "@Wanda", "hint": "Somebody ate everything in that diner. Ask Wanda who.", "talk": [["Norb", "July, 1984. One lady ate your whole kitchen. Nobody can DO that, Wanda. Not on their own."], ["Wanda", "She never said she was on her own, sugar."]],
@@ -844,7 +844,7 @@ const TOWN := [
 	{"id": "gasman", "from": 3, "title": "Who Is GasMan_Dale?", "lead": "\"Swamp gas.\" \"Nice gnomes.\" \"Swamp mint.\" GasMan_Dale's answered every post I've ever made. For eleven YEARS. Who's he WORKING for?",
 		"stops": [
 			{"at": "swampfile", "hint": "Dale's got an account. I want to know why. Start with the filing cabinet in the Sheriff's office.", "talk": [["Norb", "Every file says \"SWAMP GAS\". Same words as the forum. Same SPELLING."], ["Norb", "There's a sticker on this one. \"NORBERT, LIGHTS, NIGHT 4,017. ANSWERED.\" Answered."]]},
-			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at five, Norbert."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. He types with one finger."]]},
+			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at five, Mr. Plunkett."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. He types with one finger."]]},
 			{"at": "copcoffee", "hint": "One finger. Decaf. Look at the coffee in the Sheriff's office.", "find": {"kind": "follow", "him": "Sheriff Buckley", "night": true, "seed": 4,
 				"notes": ["That's a KEY. That's the library's key. On HIS belt.", "He's brought his own coffee. He's SMELLING it. Decaf.", "He's practicing. In the air. With ONE FINGER."]}, "talk": [["Norb", "There's a laptop, behind the filters. It's still logged in."], ["Norb", "\"GASMAN_DALE. 4,016 REPLIES.\" ...They're all to me. Every one of them's to ME."]]}],
 		"at": "@Sheriff Buckley", "hint": "Unmask him.", "talk": [["Norb", "Dale. Or should I say... DALE."], ["Sheriff Buckley", "That's my name, Norbert."]],

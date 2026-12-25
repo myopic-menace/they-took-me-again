@@ -43,7 +43,7 @@ const FILES := [
 		"end": [["Norb", "She went to Nebraska and back, and never left the PARKING LOT. That's how you do it."]]},
 	{"id": "tub", "ask": "WHO'S IN THE BATHTUB?", "note": "IT'S DOWN THE PLUG HOLE. IT KNOWS ONE SONG. IT KNOWS IT WRONG.",
 		"a": ["pudding", 22.6, 38.6, 0, "A drain", "If you get right down on the ground, you can hear our bathtub. I can hear a DUCK.", ["DRAIN", "DUCK"]],
-		"b": ["hill", 36.0, 14.2, 0, "A small black case", "It's the shape of a squeezebox. A very SMALL squeezebox. There's a label on, in a grown up's writing. \"LOUIS. OUTSIDE.\"", ["SQUEEZEBOX", "OUTSIDE"]],
+		"b": ["hill", 36.0, 14.2, 0, "A small black case", "It's the shape of a squeezebox. A very SMALL squeezebox. There's a label on it, in a grown up's writing. \"LOUIS. OUTSIDE.\"", ["SQUEEZEBOX", "OUTSIDE"]],
 		"who": "Lonesome Lou", "where": "Somebody on the hill still plays it.",
 		"talk": [["Norb", "Lou. Did you ever play down a DRAIN?"], ["Lonesome Lou", "..."], ["Lonesome Lou", "I was six. I wasn't allowed to do it in the house. So I walked till I found a hole nobody minded."], ["Lonesome Lou", "I only knew the one song. I'd get to the end, and I'd wait. And one night, way down there, somebody clapped."], ["Lonesome Lou", "I've been on the radio ever since, buddy. I'm still waiting on the second one."]], "c": ["LOU", "CLAPPED", "WAITED"],
 		"line": [0, " had to play his ", 1, " ", 2, ". He played it down the ", 3, ". And somebody ", 4, "."], "fill": ["LOU", "SQUEEZEBOX", "OUTSIDE", "DRAIN", "CLAPPED"],

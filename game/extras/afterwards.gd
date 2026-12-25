@@ -7,14 +7,14 @@ const SAID := [
 	["ch7", "Dot", [["Dot", "They filmed me. For the TV."], ["Norb", "What did you have to do?"], ["Dot", "\"Act natural.\""], ["Norb", "And what did you do?"], ["Dot", "Nothing."], ["Dot", "They said, \"Less.\""]]],
 	["ch7", "Mrs. Hendershot", [["Mrs. Hendershot", "That television man never paid his ticket, dear."], ["Norb", "They've left town, Ida."], ["Mrs. Hendershot", "I know. I've written to Nebraska."]]],
 	["ch7", "Brad", [["Brad", "I was in it, you know. In the background. Four seconds."], ["Norb", "I saw. You BLINKED."], ["Brad", "..."], ["Brad", "You saw it?"]]],
-	["ch7", "Sheriff Buckley", [["Sheriff Buckley", "The TV folks left a light stand behind. By the crosswalk."], ["Norb", "What's it DOING?"], ["Sheriff Buckley", "Directing traffic, son. People slow right down for it. I've given it a whistle."]]],
+	["ch7", "Sheriff Buckley", [["Sheriff Buckley", "The TV folks left a light stand behind. By the crosswalk."], ["Norb", "What's it doing?"], ["Sheriff Buckley", "Directing traffic, son. People slow right down for it. I've given it a whistle."]]],
 	["ch8", "Regular Steve", [["Regular Steve", "HELLO, NORBERT. HOW ARE YOU."], ["Norb", "Fine. And yourself?"], ["Regular Steve", "..."], ["Regular Steve", "NOBODY HAS EVER GOTTEN THAT FAR. I DID NOT LEARN THE NEXT PART."]]],
 	["ch8", "Kiran", [["Kiran", "I left the pigeon off an extra day. He just seemed really into it."], ["Norb", "He's a CAMERA, Kiran."], ["Kiran", "Everybody needs a weekend, man."]]],
 	["ch8", "Wanda", [["Wanda", "I've joined the league, hon. Thursdays, lane six."], ["Norb", "You didn't know which END to hold!"], ["Wanda", "I still don't. They've made me captain."]]],
 	["ch8", "Ms. Quill", [["Ms. Quill", "Somebody asked for the tax section. I've had to move everything again."], ["Norb", "Move it where?"], ["Ms. Quill", "Poetry."], ["Norb", "Is it safe there?"], ["Ms. Quill", "Nobody's come in for poetry since 1998, Norbert. ...I'd made a display."]]],
 	["dayoff", "Mrs. Hendershot", [["Mrs. Hendershot", "I've had it framed, dear. \"STAYED ANYWAY.\" It's over the fireplace."], ["Norb", "Next to Harold?"], ["Mrs. Hendershot", "Over Harold. He'd have wanted to read it."]]],
-	["dayoff", "Sheriff Buckley", [["Sheriff Buckley", "I kept the duck, son."], ["Norb", "The WOODEN one?"], ["Sheriff Buckley", "He rides in the front. He's got his own seat belt."]]],
-	["dayoff", "Wanda", [["Wanda", "Your friend mailed me the rest of that tip, sugar. In TRIPLICATE."], ["Norb", "Three FORMS?"], ["Wanda", "Three TIPS. I hope he never learns."]]],
+	["dayoff", "Sheriff Buckley", [["Sheriff Buckley", "I kept the duck, son."], ["Norb", "The wooden one?"], ["Sheriff Buckley", "He rides in the front. He's got his own seat belt."]]],
+	["dayoff", "Wanda", [["Wanda", "Your friend mailed me the rest of that tip, sugar. In TRIPLICATE."], ["Norb", "Three forms?"], ["Wanda", "Three TIPS. I hope he never learns."]]],
 	["dayoff", "Gus", [["Gus", "They asked me back. On the kazoo."], ["Norb", "WHO did?"], ["Gus", "The electric company."]]],
 	["whospoon", "Mrs. Hendershot", [["Mrs. Hendershot", "Your hum stopped on Friday, dear. I've got it down as a power cut."], ["Norb", "It was a PRESENT."], ["Mrs. Hendershot", "Oh. Then it's in the wrong column."]]],
 	["whospoon", "Some Kid", [["Some Kid", "My walkie-talkie said \"clink\"."], ["Norb", "What did you say?"], ["Some Kid", "Nothing. I'm not supposed to talk to strangers."], ["Norb", "...You could clink BACK."]]],
@@ -31,10 +31,10 @@ const DURING := [
 	[["tv_arrive", "tv_tour"], "Gus", [["Gus", "They want one of my cows. For the background."], ["Norb", "Which one?"], ["Gus", "Thirty Two. I told her, just stand there, like you always do."], ["Gus", "...She's OVERTHINKING it."]]],
 	[["cn_town"], "Kiran", [["Kiran", "I'd go with batteries. Nobody ever GIVES you batteries, man. You've always got to get your own."], ["Norb", "It's her BIRTHDAY, Kiran."], ["Kiran", "The good ones, then."]]],
 	[["cn_town"], "Some Kid", [["Some Kid", "I made my mom a card. It had a horse on it."], ["Norb", "Does she like horses?"], ["Some Kid", "It was supposed to be HER."]]],
-	[["cn_town"], "Ms. Quill", [["Ms. Quill", "Your mother's had the same book out since 1994. \"A Quiet Weekend In Vermont.\""], ["Norb", "Is it any GOOD?"], ["Ms. Quill", "I couldn't say, Mr. Plunkett. She's on page nine."]]],
+	[["cn_town"], "Ms. Quill", [["Ms. Quill", "Your mother's had the same book out since 1994. \"A Quiet Weekend In Vermont.\""], ["Norb", "Is it any good?"], ["Ms. Quill", "I couldn't say, Mr. Plunkett. She's on page nine."]]],
 	[["cn_town"], "Dot", [["Dot", "She comes in for the paper, your mom. Asks me how I am."], ["Norb", "And how ARE you?"], ["Dot", "..."], ["Dot", "She waits for the answer, is what I mean."]]],
 	[["cn_town"], "Brad", [["Brad", "I get my mom socks, bro. Every year."], ["Norb", "Does she like them?"], ["Brad", "She puts them all on at once. For the whole day."]]],
-	[["cn_town"], "Gus", [["Gus", "You can't go wrong with a calf."], ["Norb", "Where would she PUT it?"], ["Gus", "Well. You've got a basement."]]],
+	[["cn_town"], "Gus", [["Gus", "You can't go wrong with a calf."], ["Norb", "Where would she put it?"], ["Gus", "Well. You've got a basement."]]],
 	[["ao_off"], "Kiran", [["Kiran", "Who's the tall dude, man? He asked me if I was adequate."], ["Norb", "What did you say?"], ["Kiran", "I said I'd get back to him. I've been thinking about it ever since."]]],
 	[["ao_off"], "Some Kid", [["Some Kid", "Your friend says I'm a minor irregularity."], ["Norb", "Are you all right?"], ["Some Kid", "I'm getting it on a SHIRT."]]],
 	[["ao_off"], "Ms. Quill", [["Ms. Quill", "The gentleman in the cardigan has put my card index in order."], ["Norb", "I'm SORRY, Ms. Quill."], ["Ms. Quill", "It was in order already. It's in order TWICE now. I've never felt so understood."]]],
@@ -61,8 +61,8 @@ const RECALL := [
 		[["Regular Steve", "YOU SAID I AM AN ACCOUNTANT. THREE PEOPLE HAVE BROUGHT ME A SHOEBOX OF RECEIPTS."], ["Norb", "What did you do?"], ["Regular Steve", "I COUNTED THEM. THREE."]],
 		[["Regular Steve", "YOU SAID I AM SHY. NOW EVERYBODY WAVES FROM FARTHER AWAY."], ["Norb", "Is that all right?"], ["Regular Steve", "IT IS MY FAVORITE DISTANCE."]]]],
 	["ch8", "Regular Steve", "cu_q1", [
-		[["Regular Steve", "I HAVE SAID \"FINE\" ELEVEN TIMES TODAY."], ["Norb", "And WERE you?"], ["Regular Steve", "SEVEN."]],
-		[["Regular Steve", "THE MAILMAN SAID \"HOW ARE YOU\". I SAID, \"COMPARED TO WHAT?\""], ["Norb", "And what did HE say?"], ["Regular Steve", "HE SAT DOWN. WE ARE UP TO HIS CHILDHOOD."]],
+		[["Regular Steve", "I HAVE SAID \"FINE\" ELEVEN TIMES TODAY."], ["Norb", "And were you?"], ["Regular Steve", "SEVEN."]],
+		[["Regular Steve", "THE MAILMAN SAID \"HOW ARE YOU\". I SAID, \"COMPARED TO WHAT?\""], ["Norb", "And what did he say?"], ["Regular Steve", "HE SAT DOWN. WE ARE UP TO HIS CHILDHOOD."]],
 		[["Regular Steve", "I TOLD WANDA ABOUT THE KNEE."], ["Norb", "How did it go?"], ["Regular Steve", "SHE HAS ONE TOO."]]]],
 	["ch9", "Mom", "lv_reply", [ # the second one. The first's pinned up in the basement (live.gd)
 		[["Mom", "There's another one for you, hon. It's got Nebraska on it."], ["Norb", "It's GREG. He writes on Fridays."], ["Norb", "\"It WAS green.\" That's the whole letter. He's underlined it nine times."], ["Mom", "Well. He's had nobody to say it to."]],
@@ -74,20 +74,20 @@ const RECALL := [
 		[["Wanda", "I dropped a soup on Tuesday, sugar. Just the one. And your mother looked at it, and she looked at me."], ["Norb", "What did you say?"], ["Wanda", "I said, \"Barb, don't you DARE.\""]]]],
 	["ch10", "Sheriff Buckley", "cn_dale", [
 		[["Sheriff Buckley", "I've been asking folks that, son. What they'd LIKE."], ["Norb", "What do they say?"], ["Sheriff Buckley", "Mostly they'd like me to move the car."]],
-		[["Sheriff Buckley", "I've been telling folks that, son. \"It's not just you.\""], ["Norb", "When you're giving them a TICKET?"], ["Sheriff Buckley", "One fella hugged me."]],
+		[["Sheriff Buckley", "I've been telling folks that, son. \"It's not just you.\""], ["Norb", "When you're giving them a ticket?"], ["Sheriff Buckley", "One fella hugged me."]],
 		[["Sheriff Buckley", "I wasn't crying, son. At your mother's party."], ["Norb", "I never said you WERE."], ["Sheriff Buckley", "It was the onions."], ["Norb", "It was CAKE, Dale."], ["Sheriff Buckley", "Well. Then somebody ought to look into that."]]]],
 	["ch10", "Mrs. Hendershot", "cn_ida", [
 		[["Mrs. Hendershot", "You asked me if she ever looked sad, dear. So I went back and checked."], ["Norb", "In the notebook?"], ["Mrs. Hendershot", "Thirty Octobers. I'd put \"fine\". I've crossed them out, and put \"waiting\"."]],
 		[["Mrs. Hendershot", "I think I know what she wished for, dear."], ["Norb", "WHAT?"], ["Mrs. Hendershot", "Oh, I'm not going to say."], ["Mrs. Hendershot", "It took you long enough."]],
 		[["Mrs. Hendershot", "I went over, dear. On Sunday. In my slippers."], ["Norb", "What for?"], ["Mrs. Hendershot", "That's what she said. I said, \"Nothing.\" And she put the kettle on."]]]],
 	["ch10", "Glorna", "cn_glorna", [
-		[["Glorna", "I ask her now, dear. What she'd LIKE. Every Thursday."], ["Norb", "What does she say?"], ["Glorna", "Last week it was a left turn."], ["Norb", "...At BOWLING?"], ["Glorna", "It's a very long lane, dear."]],
-		[["Glorna", "She finished one, dear! On Thursday. \"I'd like...\" And I held my breath."], ["Norb", "And WHAT?"], ["Glorna", "\"...the window down.\""], ["Norb", "There's no windows at the BOWLING."], ["Glorna", "No, dear. That's what I said."]],
-		[["Glorna", "Your mother liked something on Thursday, dear. Right out loud."], ["Norb", "What was it?"], ["Glorna", "A cone."], ["Norb", "At BOWLING?"], ["Glorna", "They're like pins, dear. For slower people."]]], "DRIVE"],
+		[["Glorna", "I ask her now, dear. What she'd LIKE. Every Thursday."], ["Norb", "What does she say?"], ["Glorna", "Last week it was a left turn."], ["Norb", "...At bowling?"], ["Glorna", "It's a very long lane, dear."]],
+		[["Glorna", "She finished one, dear! On Thursday. \"I'd like...\" And I held my breath."], ["Norb", "And what?"], ["Glorna", "\"...the window down.\""], ["Norb", "There's no windows at the BOWLING."], ["Glorna", "No, dear. That's what I said."]],
+		[["Glorna", "Your mother liked something on Thursday, dear. Right out loud."], ["Norb", "What was it?"], ["Glorna", "A cone."], ["Norb", "At bowling?"], ["Glorna", "They're like pins, dear. For slower people."]]], "DRIVE"],
 	["ch11", "Vleem", "ev_mine", [
 		[["Vleem", "We've kept your signature, sir. From the desk. It's in the big drawer."], ["Norb", "What for?"], ["Vleem", "So that there's always somebody to call."]],
-		[["Vleem", "I ran into the cone, sir. The other candidate."], ["Norb", "How's it TAKING it?"], ["Vleem", "Very upright, sir."]],
-		[["Vleem", "I say it myself now, sir. \"They're with me.\" I said it to a parking attendant."], ["Norb", "Who was WITH you?"], ["Vleem", "Nobody. It was just nice to say."]]]],
+		[["Vleem", "I ran into the cone, sir. The other candidate."], ["Norb", "How's it taking it?"], ["Vleem", "Very upright, sir."]],
+		[["Vleem", "I say it myself now, sir. \"They're with me.\" I said it to a parking attendant."], ["Norb", "Who was with you?"], ["Vleem", "Nobody. It was just nice to say."]]]],
 	["dayoff", "Some Kid", "ao_fold", [
 		[["Some Kid", "Your friend gave me a boat. It says \"WAIT, HOLD ON\" on the side."], ["Norb", "That's its NAME."], ["Some Kid", "It's a good name for a boat."]],
 		[["Some Kid", "Your friend gave me a paper hat. It's got a hole in the bottom."], ["Norb", "That's where YOU go."], ["Some Kid", "...Ohhh."]],
@@ -95,7 +95,7 @@ const RECALL := [
 	["dayoff", "Mrs. Hendershot", "ao_hint", [
 		[["Mrs. Hendershot", "The hedge has been different, dear. Since your friend said it was a nice one."], ["Norb", "It looks the SAME."], ["Mrs. Hendershot", "It's standing up straighter."]],
 		[["Mrs. Hendershot", "Nobody'd ever asked how the hedge has been, dear. I've given it its own page."], ["Norb", "What does it say?"], ["Mrs. Hendershot", "\"Tuesday. Up.\""]],
-		[["Mrs. Hendershot", "I said \"some weather\" to the mailman, dear. The way your friend does it."], ["Norb", "All in CAPITALS?"], ["Mrs. Hendershot", "He saluted."]]]],
+		[["Mrs. Hendershot", "I said \"some weather\" to the mailman, dear. The way your friend does it."], ["Norb", "All in capitals?"], ["Mrs. Hendershot", "He saluted."]]]],
 	["escaped", "Guard", "he_who", [
 		[["Guard", "I heard you thought it was me, sir. Because I was sweating."], ["Norb", "I'm sorry. It was only a THEORY."], ["Guard", "It WAS me, sir."], ["Guard", "...I'd never been in a theory before."]], [], []]],
 	["escaped", "Professor Gloob", "he_who", [

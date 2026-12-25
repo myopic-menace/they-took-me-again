@@ -16,8 +16,8 @@ const MEDALS := {"np_other": ["Something Was Off", "The WHOLE story, and there w
 
 const HATTED := [
 	[["@", "Nice hat."], ["Norb", "It's MY hat."], ["@", "They all are, now."]],
-	[["Norb", "Where did you GET that?"], ["@", "Get what?"], ["Norb", "On your HEAD."], ["@", "I've always had this."]],
-	[["Norb", "It's a trilby, you know. Not a fedora."], ["@", "It's a fedora."], ["Norb", "...Who TOLD you that?"], ["@", "You did."]],
+	[["Norb", "Where did you get that?"], ["@", "Get what?"], ["Norb", "On your HEAD."], ["@", "I've always had this."]],
+	[["Norb", "It's a trilby, you know. Not a fedora."], ["@", "It's a fedora."], ["Norb", "...Who told you that?"], ["@", "You did."]],
 	[["@", "I tip it now. Watch."], ["Norb", "That's too FAST. It's from the wrist."], ["@", "M'lady."], ["Norb", "Don't. Don't do that. ...Is that what it SOUNDS like?"]],
 	[["Norb", "I wore it first."], ["@", "It suits you."], ["Norb", "It suits me BECAUSE I wore it first."], ["@", "It's a bit small on you."]],
 	[["Norb", "Take it off."], ["@", "It's keeping my head warm."], ["Norb", "That isn't what it's FOR."], ["@", "What's it for?"], ["Norb", "...Presence."]],
@@ -25,7 +25,7 @@ const HATTED := [
 const HATS_ON := ["Eleven hats. I've counted eleven. Two more and it's a COUNTRY.", "I used to be the only one. I used to be SOMEBODY.", "Is this what it's like? Being NORMAL? I hate it.", "They're wearing it too far BACK. All of them."]
 const HONKS := [
 	[["The goose", "HONK."], ["Norb", "I'm THINKING."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
-	[["Norb", "Report."], ["The goose", "HONK."], ["Norb", "Four of them? By the MAILBOX?"], ["The goose", "..."], ["Norb", "Good work."]],
+	[["Norb", "Report."], ["The goose", "HONK."], ["Norb", "Four of them? By the mailbox?"], ["The goose", "..."], ["Norb", "Good work."]],
 	[["Norb", "Why are you following me?"], ["The goose", "HONK."], ["Norb", "Well, I'm following somebody ELSE."]],
 	[["Norb", "One of us has to be the good cop."], ["The goose", "HONK. HONK HONK."], ["Norb", "All right. I'LL do it."]],
 	[["Norb", "That's my sandwich."], ["The goose", "..."], ["Norb", "That WAS my sandwich."]],
@@ -40,12 +40,12 @@ const ASKED := [
 	[["Norb", "I'm not lost."], ["@", "I didn't say anything."], ["Norb", "If I WERE lost."]],
 	[["Norb", "Which way would YOU go? As an experiment."]],
 	[["Norb", "They've moved everything. Overnight. ALL of it."], ["@", "It's where it's always been, Norbert."]],
-	[["Norb", "Hypothetically. Where am I?"], ["@", "Here."], ["Norb", "And where should I BE?"]]]
+	[["Norb", "Hypothetically. Where am I?"], ["@", "Here."], ["Norb", "And where should I be?"]]]
 const ENOUGH := {
 	"hats": [["Norb", "Mother. Make them all take it OFF."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked LOUDLY."], ["Mom", "I'll ring around."]],
 	"goose": [["Norb", "Mother. The goose has got to go."], ["Mom", "Oh, but he's just had his supper."], ["Norb", "He had MY supper."], ["Mom", "...I'll have a word with him."]],
 	"map": [["Norb", "Mother. Where IS everything?"], ["Mom", "Where it was, hon. Here. I drew you a map."], ["Norb", "This is just an arrow."], ["Mom", "It's the RIGHT arrow."]],
-	"sure": [["Norb", "Mother. What if I'm wrong TWICE?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the ALIENS?"], ["Mom", "Especially them."]]}
+	"sure": [["Norb", "Mother. What if I'm wrong TWICE?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the aliens?"], ["Mom", "Especially them."]]}
 
 static var _trail: Array = [] # where he's been, for the goose
 static var _next := 20.0

@@ -329,7 +329,7 @@ func steps() -> Array:
 			await g.play(Press.new())
 			g.norb.pose = "honk"
 			Sound.play("cheer", -4.0)
-			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one, dear. And he was flat."],
+			await talk([["Wanda", "He just GETS it, you know?"], ["Brad", "It's a GOOSE! It's a goose at a MICROPHONE! He doesn't know what he's SAYING!"], ["Ms. Quill", "Neither did the last one. And he was flat."],
 				["Regular Steve", "I ALSO SUPPORT THE LARGE DUCK."], ["Norb", "Not ONE slip. Five questions, and he never once said \"no comment\". He's either honest, or he's the best I've ever SEEN."]])
 			g.norb.pose = "stand"
 			s.done("h_pressed")}},
@@ -445,7 +445,7 @@ func _paverly() -> void:
 	await say("Norb", "...")
 	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four POTHOLES. I've fallen in every one.")
 	await say("Mr. Paverly", "Forty ONE?")
-	await say("Norb", "Nobody's touched them since 1996. There's one on Elm with a FISH in it.")
+	await say("Norb", "Nobody's touched them since 1996. There's one on Pickle Street with a FISH in it.")
 	p.pose = "stand"
 	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for NOTHING.")
 	g.norb.pose = "cheer"
@@ -690,7 +690,7 @@ class Press extends Mini:
 class Budget extends Mini:
 	## Sit on what's good for the town. Bite what isn't.
 	const P := [
-		["Fill the pothole on Elm Street", "$40. Fish to be rehomed.", true, "SAT ON. The fish says thank you."],
+		["Fill the pothole on Pickle Street", "$40. Fish to be rehomed.", true, "SAT ON. The fish says thank you."],
 		["A fence, around the duck pond", "To keep the public safe from \"whatever's in there\".", false, "BITTEN. He's what's in there."],
 		["A new lamp for the library", "Ms. Quill's been reading by toaster.", true, "SAT ON."],
 		["A solid gold statue of Brad", "From: Brad.", false, "BITTEN. Twice."],

@@ -135,7 +135,7 @@ func steps() -> Array:
 		if _next_drift() != "@Mr. Batterby":
 			await talk([["Mr. Batterby", "Three PERFECT crumbs, my boy! Not good. Not nice. Perfect! I've had men in here for a WEEK."]])
 			return
-		await talk([["Norb", "Three crumbs. Here."], ["Mr. Batterby", "Let me get my glass."], [null, "cluck"], ["Mr. Batterby", "She says they're... I say they're PERFECT."], ["Norb", "Who's SHE?"], ["Mr. Batterby", "The glass. ...Oh. Oh, MY. No cracks. No flat bits. You've done this before."], ["Norb", "Nine thousand tenders. No napkins."],
+		await talk([["Norb", "Three crumbs. Here."], ["Mr. Batterby", "Let me get my glass."], [null, "cluck"], ["Mr. Batterby", "She says they're... I say they're PERFECT."], ["Norb", "Who's she?"], ["Mr. Batterby", "The glass. ...Oh. Oh, MY. No cracks. No flat bits. You've done this before."], ["Norb", "Nine thousand tenders. No napkins."],
 			["Some Kid", "I'm staying here. I live here now. This is Breadman. He's in charge."], ["Mr. Batterby", "He'll be fine. His mother's coming at four. She's bringing jam."], ["Norb", "That's two down. They're going one by ONE. I've seen this MOVIE."]])
 		s.done("gt_perfect")
 	on_drifts["@Some Kid"] = func() -> void: await talk([["Some Kid", "It's SNOWING! It's snowing BREAD!"], ["Norb", "Don't eat the yellow... no. It's all yellow. Go ahead."]])
@@ -188,7 +188,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 0.5)
 			await g.wait(0.6)
-			await talk([["Mr. Batterby", "The Sauce Vault! Four hundred and twelve sauces! Try any of them. Except Nineteen."], ["Norb", "What's NINETEEN?"], ["Mr. Batterby", "Honest Mustard. One drop, and you can't tell a lie for an hour. We made it by accident. It ended my marriage."], ["Mr. Batterby", "And two others."]]),
+			await talk([["Mr. Batterby", "The Sauce Vault! Four hundred and twelve sauces! Try any of them. Except Nineteen."], ["Norb", "What's nineteen?"], ["Mr. Batterby", "Honest Mustard. One drop, and you can't tell a lie for an hour. We made it by accident. It ended my marriage."], ["Mr. Batterby", "And two others."]]),
 		"on": _on({"gt_pumps": _sauce,
 			"gt_nineteen": func() -> void: await talk([["Norb", "\"19. HONEST MUSTARD.\" I'm not touching it. I've got SECRETS. I've got a DRAWER."]]),
 			"@Brad": func() -> void: await talk([["Brad", "\"Honest mustard.\" It's a JAR, Norb. It's yellow stuff in a JAR."]])})},
@@ -249,11 +249,11 @@ func _knows(k: String) -> void:
 	await say("Norb", "That's a CHICKEN! In a CARDIGAN!")
 	await say("Mr. Batterby", "They answered the ad, my boy. In 1961. \"CHICKENS WANTED.\" They'd all brought a resume. What was I going to do?")
 	await say("Norb", "...")
-	await say("Norb", "Were they GOOD?")
+	await say("Norb", "Were they good?")
 	await say("Mr. Batterby", "They were EXCELLENT.")
 	Sound.play("cluck")
 	await say("Mr. Batterby", "Come through. Doreen wants a word.")
-	await say("Norb", "Who's DOREEN?")
+	await say("Norb", "Who's Doreen?")
 	g.hush()
 	g.loose()
 	s.done("gt_knows")
@@ -278,7 +278,7 @@ func _sail() -> void:
 		await tw.finished
 		Sound.play("splash")
 		st.visible = false],
-		["Some Kid", "Steve's gone IN!"], ["Mr. Batterby", "Nobody panic! He'll come out at the fryer!"], ["Norb", "At the FRYER?"], ["Mr. Batterby", "It's a Monday. It's lukewarm."], [null, "fizz"],
+		["Some Kid", "Steve's gone IN!"], ["Mr. Batterby", "Nobody panic! He'll come out at the fryer!"], ["Norb", "At the fryer?"], ["Mr. Batterby", "It's a Monday. It's lukewarm."], [null, "fizz"],
 		[func() -> void:
 		await g.wait(0.8)
 		var l: Dictionary = Cast.look("Regular Steve").duplicate()
@@ -379,7 +379,7 @@ func _offer() -> void:
 	g.norb.pose = "cheer"
 	await g.wait(1.0)
 	g.norb.pose = "stand"
-	await say("Norb", "...It's GOLD. Is it real gold?")
+	await say("Norb", "...It's gold. Is it REAL gold?")
 	await say("Mr. Batterby", "It's batter. Don't wear it in the rain.")
 	g.hush()
 	d.queue_free()

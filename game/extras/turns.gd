@@ -208,7 +208,7 @@ const SETS := {
 			["SHERIFF BUCKLEY", "\"He looks right at you, and he looks right at the pie.\"", ["Both at the pie", "One each", "He's enjoying it"], 1, "So one's on ME. And one's on dessert. That's a man who's been burgled."],
 			["MRS. HENDERSHOT", "\"Red. Very long. It looked ironed.\"", ["Red, and bouncy", "Red, and FLAT", "Long, gray and wise"], 1, "I've ironed a beard. You've got to use the WOOL setting."],
 			["WANDA, ON THE PHONE", "\"There was a lot of quacking on the line.\"", ["A duck", "A horn", "A briefcase"], 0, "He takes it WITH him. He took it to the phone. In 1987."]],
-		"no": ["No. That's not what they said. I've got it written on my HAND.", "I rubbed it out. He looks relieved.", "That'd be a normal person. We're way past THAT."]},
+		"no": ["No. That's not what they said. I've got it written on my HAND.", "I erased it. He looks relieved.", "That'd be a normal person. We're way past THAT."]},
 	"pottle": {"kind": "meet", "title": "TABLE FOR ONE", "ask": "There's a man in the door. I've still got the sketch. I'm going to hold it UP.",
 		"checks": [["FACE", "Long. And then round. He had to turn sideways for one of them."], ["EYEBROW", "One. It came in a bit before he did."], ["EYES", "One's on me. One's on the PIE."], ["BEARD", "It's red. It's IRONED. There's a CREASE."], ["DUCK", "..."]]},
 	"clockchain": {"kind": "order", "title": "WHO WINDS WHO?", "ask": "Everybody sets their clock by somebody else. So who goes FIRST?",

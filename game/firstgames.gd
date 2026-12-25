@@ -179,7 +179,7 @@ const TWICE := {
 	"boxkite": ["I knocked. Somebody said \"kite\"."],
 	"boxkite2": ["It stopped humming when I got close. It's being POLITE."],
 	"notgnome": ["He blinked. The label's changed. \"PROBABLY A GNOME.\""],
-	"golfballs": ["One's got a name on. \"KEVIN.\" Who's KEVIN?"],
+	"golfballs": ["One's got a name on it. \"KEVIN.\" Who's KEVIN?"],
 	"notme": ["He's got better posture than I have. They could've ASKED me to stand up."],
 	"decaf": ["There's a petition to bring back regular. It's got one signature. It's been crossed out by the same pen."],
 	"bfridge": ["The seventh one says \"THIS ONE IS A SANDWICH\". Nobody's touched it. It's obviously a TRAP."],

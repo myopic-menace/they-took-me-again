@@ -35,7 +35,7 @@ const LIST := [
 	["swim", "SWIMS IN THE FOUNTAIN AT NIGHT", ["wet", "late", "sparkles"], ["It's the only pool for thirty miles. It's nine inches deep.", "I do laps. Well. I do A lap. I've got a suit. It's got sequins, so the traffic can see me."], "Nine inches of water, one sequined swimsuit, and nobody hurt. I offered to be the lifeguard. I can't swim. It's nine INCHES.", "Eleven laps last night. A pigeon timed me."],
 	["wrestle", "WRESTLES ON WEEKENDS", ["sparkles", "tickets", "glue"], ["In Akron. In a mask. I'm called The Casserole.", "I'm the one everybody boos. It's lovely. They really mean it."], "They're The Casserole. Undefeated since 2011. The finishing move is called \"It's Very Hot In The Middle\".", "I threw a man called Kevin over a rope on Saturday. He sent a card."],
 	["pageant", "WON A BEAUTY PAGEANT BY MISTAKE", ["sparkles", "hair", "tickets"], ["I was looking for the restroom. There was a stage. People were clapping.", "They asked me what I'd want for the world. I said, \"the restroom\". I got a standing ovation."], "They were looking for the restroom, and they won. There's a sash. They still don't know where the restroom WAS.", "They've asked me back, to hand over the crown. I can't get it off."],
-	["gnomes", "MOVES ONE GNOME AN INCH A NIGHT", ["late", "paint", "string"], ["I measure it. With string. An inch. Every night.", "It started as a joke. I've forgotten who it was on. He's nearly at the church. He's never been INVITED."], "One gnome. One inch. Every night. Since 2006. He'll be in Canada by the year 9000. I've asked if I can have a TURN.", "He did an inch and a quarter last night. I think he's helping."],
+	["gnomes", "MOVES ONE GNOME AN INCH A NIGHT", ["late", "paint", "string"], ["I measure it. With string. An inch. Every night.", "It started as a joke. I've forgotten who it was on. He's nearly at the church. He isn't a MEMBER."], "One gnome. One inch. Every night. Since 2006. He'll be in Canada by the year 9000. I've asked if I can have a TURN.", "He did an inch and a quarter last night. I think he's helping."],
 	["band", "IS IN A POLKA BAND", ["music", "late", "tickets"], ["It's just the three of us. And the van.", "We've got one fan. He's in Dayton. He faints."], "It's a polka band. They're called Um, Pah. They've played Dayton TWICE. I've heard the tape. My foot's still doing it. In TIME.", "We've got a gig. It's a funeral. They asked for the fast ones."],
 	["sweaters", "KNITS SWEATERS FOR PIGEONS", ["feathers", "string", "crumbs"], ["They look cold. Don't they look cold to you?", "It's four little holes. Two for the wings, one for the head, and one that I'm not going to talk about."], "Every pigeon in the square's got a sweater for winter. I thought they'd JOINED something.", "I'm doing scarves next. One of them's asked for a poncho. With his eyes."],
 	["boat", "IS BUILDING A BOAT INDOORS", ["glue", "paint", "wet"], ["It's thirty feet. The door's three.", "I'll think of something. Or it'll rain a lot. I'm fine either way."], "There's a boat in there. It's never getting out. They said, \"It's not about that.\" I said, \"I LIVE IN A BASEMENT. I know.\"", "I've done the anchor. It went through the floor. So that's working."],
@@ -62,29 +62,29 @@ const CAUGHT := {
 	"Kiran": ["Aw, man. Who told you? Was it the drawer?", "Okay. Okay. It's not as weird as it sounds. It's a bit weirder."],
 	"Wanda": ["Well, hon. Took you long enough.", "Sit down. I'm going to top that up, and then I'm going to tell you."],
 	"Dot": ["Huh.", "Somebody was going to say it one day. I'd have liked it to be somebody taller."],
-	"Regular Steve": ["I am a regular man, with a regular secret.", "I had read that humans have one each. I did not want to be left out."],
+	"Regular Steve": ["I AM A REGULAR MAN, WITH A REGULAR SECRET.", "I HAD READ THAT HUMANS HAVE ONE EACH. I DID NOT WANT TO BE LEFT OUT."],
 }
 ## When he's got it wrong.
 const WRONG := {
 	"Mom": "No, hon. But I'd like to have. Have a sandwich, and try again later.", "Mrs. Hendershot": "I have never been so insulted. I'm writing it down. With the TIME.", "Sheriff Buckley": "That's a serious thing to say to a man with a badge. It's also wrong. Go for a walk.",
-	"Ms. Quill": "No. And I'll thank you to check your sources.", "Kiran": "What? No. That'd be AWESOME, though.", "Wanda": "Not me, sugar. Go and think about it. I'll be here. I'm always here.", "Dot": "No.", "Regular Steve": "That is not my secret. Is it a good one? May I have it?",
+	"Ms. Quill": "No. And I'll thank you to check your sources.", "Kiran": "What? No. That'd be AWESOME, though.", "Wanda": "Not me, sugar. Go and think about it. I'll be here. I'm always here.", "Dot": "No.", "Regular Steve": "THAT IS NOT MY SECRET. IT SOUNDS LIKE A GOOD ONE. I WILL TAKE IT, IF IT IS SPARE.",
 }
 const KEPT := {
 	"Mom": "That's my good boy. There's a lemon bar in it.", "Mrs. Hendershot": "Then I'll lose the page about you and the wheelbarrow. We'll call it even.", "Sheriff Buckley": "That's decent of you, son. I'll un-write a ticket.", "Ms. Quill": "Thank you. I shall forget about the pudding on page thirty four.",
-	"Kiran": "You're a real one. Here, this fell off a shelf. I pushed it.", "Wanda": "I knew you could, hon. You've got an honest hat.", "Dot": "Good. Take a snack.", "Regular Steve": "We have a secret together. This is my favorite thing that has happened.",
+	"Kiran": "You're a real one. Here, this fell off a shelf. I pushed it.", "Wanda": "I knew you could, hon. You've got an honest hat.", "Dot": "Good. Take a snack.", "Regular Steve": "WE HAVE A SECRET TOGETHER. THIS IS MY FAVORITE THING THAT HAS HAPPENED.",
 }
 const FILED := {
 	"Mom": "On the computer? With my NAME? ...Did you use the nice photo?", "Mrs. Hendershot": "Put it in, then. Spell it right. And say I looked well.", "Sheriff Buckley": "Well. It's off my chest. It's on everybody else's.", "Ms. Quill": "If it must be written down, Mr. Plunkett, I'll want to see a draft.",
-	"Kiran": "Honestly? That's kind of a relief. Can you link the shop?", "Wanda": "Oh, let 'em read. It'll be good for the pie.", "Dot": "Nobody's going to believe you. That's what I like about you.", "Regular Steve": "Now I am known. It is itchy. I like it.",
+	"Kiran": "Honestly? That's kind of a relief. Can you link the shop?", "Wanda": "Oh, let 'em read. It'll be good for the pie.", "Dot": "Nobody's going to believe you. That's what I like about you.", "Regular Steve": "NOW I AM KNOWN. IT IS ITCHY. I LIKE IT.",
 }
 ## Nothing more to tell him for a bit.
 const HUSH := {
 	"Mom": "I don't gossip, sweetie. Not twice before lunch.", "Mrs. Hendershot": "I've told you mine. Now I have to go and look out the window for some more.", "Sheriff Buckley": "I can't discuss an ongoing window, son.", "Ms. Quill": "I've said too much. It's due back, too.",
-	"Kiran": "I'll keep an eye out, man. It's that or stock.", "Wanda": "Let me pour a few more coffees, hon. It loosens them up.", "Dot": "That's your one.", "Regular Steve": "I am watching everybody. Regularly.",
+	"Kiran": "I'll keep an eye out, man. It's that or stock.", "Wanda": "Let me pour a few more coffees, hon. It loosens them up.", "Dot": "That's your one.", "Regular Steve": "I AM WATCHING EVERYBODY. REGULARLY.",
 }
 const ASKED := {
 	"Mom": "I'm not one to talk, hon. But since you ask.", "Mrs. Hendershot": "I thought you'd never ask. I've got it in the book.", "Sheriff Buckley": "You didn't hear it from me. You heard it from a man who looks like me.", "Ms. Quill": "I'll say this once, and quietly.",
-	"Kiran": "Okay, so. You didn't get this from me.", "Wanda": "Everybody talks at the counter, sugar.", "Dot": "You buying anything? ...Fine.", "Regular Steve": "I have made an observation.",
+	"Kiran": "Okay, so. You didn't get this from me.", "Wanda": "Everybody talks at the counter, sugar.", "Dot": "You buying anything? ...Fine.", "Regular Steve": "I HAVE MADE AN OBSERVATION.",
 }
 ## For when he's explaining things (explain.gd).
 const FACTS := ["The average person's got thirteen secrets. Five of them, they've never told ANYBODY. I've told my hat all of mine.", "You can tell a lot from a drawer. That's why mine's got a sign on it.", "Everybody's got one drawer with batteries, string, and a key. It's the same key. It's the same DRAWER.",

@@ -177,7 +177,7 @@ func _brad() -> void:
 	g.lock()
 	await talk([[ME, "They called him the Weasel. His name was Brad. I don't know which was worse."], ["Brad", "It was a blown FUSE, Norb. The power's out. It's just WEATHER."], [ME, "He was sweating. I turned the lamp on him. It's battery operated. So am I."]])
 	await g.play(Lamp.new())
-	await talk([["Brad", "OKAY! Okay! I heard something! In the dark! It was right NEXT to me!"], ["Norb", "What did you HEAR?"], ["Brad", "BREATHING! Through the NOSE! Like a kettle that's given UP! And then a sort of... \"mmf\"!"], [ME, "\"Mmf.\" I wrote it down. I'd heard that sound before. I couldn't place it."]])
+	await talk([["Brad", "OKAY! Okay! I heard something! In the dark! It was right NEXT to me!"], ["Norb", "What did you hear?"], ["Brad", "BREATHING! Through the NOSE! Like a kettle that's given UP! And then a sort of... \"mmf\"!"], [ME, "\"Mmf.\" I wrote it down. I'd heard that sound before. I couldn't place it."]])
 	g.loose()
 	await _fact("nr_brad")
 
@@ -200,7 +200,7 @@ func _steve() -> void:
 		await talk([["Regular Steve", "I AM LIFTING THE BOX. NOW I AM NOT. THIS IS A JOB."]])
 		return
 	await talk([[ME, "The docks. Fog. Brushes the size of trees. A sign said \"WAX, $4\". Everybody's got a price."], ["Regular Steve", "I AM THE MUSCLE. I HAVE SEVERAL."], ["Norb", "You were in there, when it went dark. What did you SEE?"], ["Regular Steve", "MY EYES ARE VERY GOOD IN THE DARK. THEY ARE REGULAR EYES."],
-		["Regular Steve", "I SAW A HAT. IT WAS A GOOD HAT. IT WENT TO THE TENDER. THERE WAS A MEETING. ONLY THE HAT LEFT."], ["Norb", "Did you see a FACE?"], ["Regular Steve", "YES."], ["Norb", "WHOSE?"], ["Regular Steve", "IS THIS A TRICK."],
+		["Regular Steve", "I SAW A HAT. IT WAS A GOOD HAT. IT WENT TO THE TENDER. THERE WAS A MEETING. ONLY THE HAT LEFT."], ["Norb", "Did you see a face?"], ["Regular Steve", "YES."], ["Norb", "WHOSE?"], ["Regular Steve", "IS THIS A TRICK."],
 		[ME, "He wouldn't talk. He just looked at me. Right at me. For a long, long time."], ["Regular Steve", "I AM POINTING."], [ME, "He was pointing at me. I looked behind me. There was nobody there. Clever."]])
 	await _fact("nr_steve")
 
@@ -230,7 +230,7 @@ func _wrong() -> void:
 			gus.pose = "panic"
 			await g.wait(0.5)],
 		["Gus", "Oh no."], ["Norb", "You wear a HAT. You breathe through your NOSE. You're a man and three quarters, if you count the stool."], ["Gus", "Oh NO."], ["Norb", "And when the lights went out, the note STOPPED. What did you TAKE, Gus?"],
-		["Gus", "..."], ["Gus", "All right. I took it. I take it every WEEK."], [ME, "There it was. They always talk. You just have to stand there, and be large."], ["Norb", "Where's the TENDER?"], ["Gus", "What tender? I took the MICROPHONE."], [func() -> void:
+		["Gus", "..."], ["Gus", "All right. I took it. I take it every WEEK."], [ME, "There it was. They always talk. You just have to stand there, and be large."], ["Norb", "Where's the tender?"], ["Gus", "What tender? I took the MICROPHONE."], [func() -> void:
 			gus.pose = "sit"
 			Sound.play("item")
 			await g.wait(0.5)],
@@ -299,7 +299,7 @@ func _lineup() -> void:
 			g.norb.pose = "cower"
 			g.place.folk[ME].pose = "cower"
 			await g.wait(1.2)],
-		["Wanda", "We know, hon."], ["Norb", "You KNEW?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out LOUD."], ["Norb", "Then why'd you HIRE me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
+		["Wanda", "We know, hon."], ["Norb", "You KNEW?"], ["Brad", "Everybody knew! You went \"mmf\"!"], ["Mrs. Hendershot", "You said \"I'll just have the one\". Out LOUD."], ["Norb", "Then why'd you hire me?"], ["Wanda", "Well, you'd put the hat on, and gone in the closet. You seemed to be having such a nice time."],
 		[null, "clunk"], [func() -> void:
 			g.norb.pose = "stand"
 			g.place.folk[ME].pose = "stand"
@@ -309,7 +309,7 @@ func _lineup() -> void:
 			g.stage.want_zoom = Game.ZOOM.noir
 			await tw.finished
 			await g.wait(0.5)],
-		["Mom, singing", "Oh, good! The lights are back! Whose turn is it?"], ["Norb", "...It's a karaoke night."], ["Wanda", "It's always been a karaoke night, Norb."], ["Norb", "And the DOCKS?"], ["Sheriff Buckley", "That's the car wash."], ["Norb", "And the RAIN?"], ["Regular Steve", "ALSO THE CAR WASH. I PRESSED THE BUTTON. IT WAS A GOOD BUTTON."],
+		["Mom, singing", "Oh, good! The lights are back! Whose turn is it?"], ["Norb", "...It's a karaoke night."], ["Wanda", "It's always been a karaoke night, Norb."], ["Norb", "And the docks?"], ["Sheriff Buckley", "That's the car wash."], ["Norb", "And the rain?"], ["Regular Steve", "ALSO THE CAR WASH. I PRESSED THE BUTTON. IT WAS A GOOD BUTTON."],
 		["Norb", "But the flag. \"RESERVED, N.P.\" If I ate it, then whose tender WAS it? Who's N.P.?"], [func() -> void:
 			for n: String in ["Wanda", "Brad", "Sheriff Buckley", "Mrs. Hendershot"]: (g.place.folk[n] as Person).face_to(g.place.folk["Mom, singing"].position)
 			await g.wait(1.4)],

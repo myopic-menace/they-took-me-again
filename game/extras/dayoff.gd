@@ -71,9 +71,9 @@ static func people(p: Place) -> void:
 ## His other days off, in order. He's getting better at it. After that they go around, a bit shorter.
 const VISITS := [
 	[[AUD, "Day Off, Two. I was late."], ["Norb", "YOU were late?"], [AUD, "There was a cloud. I pulled over."], ["Norb", "What did it look like?"], [AUD, "I am not at liberty to... No. I am. It was a DUCK."]],
-	[[AUD, "Day Off, Three. I have brought the stapler."], ["Norb", "To do some STAPLING?"], [AUD, "No. It is also having a day off."], ["Norb", "..."], ["Norb", "Hello, stapler."], [AUD, "It does not have to answer."]],
+	[[AUD, "Day Off, Three. I have brought the stapler."], ["Norb", "To do some stapling?"], [AUD, "No. It is also having a day off."], ["Norb", "..."], ["Norb", "Hello, stapler."], [AUD, "It does not have to answer."]],
 	[[AUD, "Day Off, Four. I said \"some weather\" to a man at the bus stop."], ["Norb", "What did he say?"], [AUD, "He said, \"You can say that again.\""], ["Norb", "So what did you do?"], [AUD, "I said it again."]],
-	[[AUD, "Day Off, Five. I turned one down."], ["Norb", "One of YOURS?"], [AUD, "No. A cloud. It was not very good."], ["Norb", "You're getting PICKY."], [AUD, "I am getting picky. ...I will put that on the form. Under \"progress\"."]],
+	[[AUD, "Day Off, Five. I turned one down."], ["Norb", "One of yours?"], [AUD, "No. A cloud. It was not very good."], ["Norb", "You're getting PICKY."], [AUD, "I am getting picky. ...I will put that on the form. Under \"progress\"."]],
 	[[AUD, "Day Off, Six. Somebody in Filing asked me for one."], ["Norb", "A day OFF? What did you say?"], [AUD, "I said, \"Who will cover?\" It is what I always say."], ["Norb", "..."], [AUD, "And then I said that I would."], ["Norb", "..."], [AUD, "There is a chart now. It has stickers. Some of them are ducks."]]]
 const LATER := [
 	[[AUD, "I wasted a stamp this morning. I stamped the TABLE."], ["Norb", "How was it?"], [AUD, "Approved."]],
@@ -213,7 +213,7 @@ func _n3() -> void:
 		_again(["\"LEFT BREAD.\" He did, too. It's been cut into very EVEN squares.", "The Sheriff's duck has got a price on it. It's facing the wrong WAY."])
 		return
 	await _note("ao_n3", [["Norb", "\"NO. 3. DUCK POND. COUNTED THE DUCKS. NONE. COUNTED THEM AGAIN. NONE. LEFT BREAD.\""], ["Norb", "What are you doing, Dale?"], ["Sheriff Buckley", "Putting a duck in. I'm not getting written up for an empty pond."], ["Norb", "That one's WOOD."], ["Sheriff Buckley", "It's a start."],
-		["Norb", "What kind of inspector leaves BREAD?"], ["Sheriff Buckley", "The kind that's planning on ducks."], ["Norb", "..."], ["Norb", "That's the smartest thing you've ever SAID."], ["Sheriff Buckley", "I read it on one of your posters."], ["Norb", "\"NEXT: WAS TOLD THERE IS PIE.\""]])
+		["Norb", "What kind of inspector leaves bread?"], ["Sheriff Buckley", "The kind that's planning on ducks."], ["Norb", "..."], ["Norb", "That's the smartest thing you've ever SAID."], ["Sheriff Buckley", "I read it on one of your posters."], ["Norb", "\"NEXT: WAS TOLD THERE IS PIE.\""]])
 
 
 func _n4() -> void:
@@ -286,7 +286,7 @@ func _noon_run() -> void:
 	g.hush()
 	g.loose()
 	var i := await pick("ao_ask", ["\"Is there anything ELSE you'd like, sir?\"", "\"How are we DOING, sir?\"", "\"Can I see your PEN, sir?\""])
-	await talk([[[MEL, "Well. If it's no trouble. ...Is there a band?"], ["Gus", "I've got a kazoo."], [MEL, "I'd love a kazoo."]], [[MEL, "You're doing GREAT. This is the best house on my route."], ["Norb", "We're the best HOUSE?"]], [[MEL, "It's a ballpoint. It says \"PUDDING POWER & LIGHT\"."], ["Norb", "...That's a big department."]]][i])
+	await talk([[[MEL, "Well. If it's no trouble. ...Is there a band?"], ["Gus", "I've got a kazoo."], [MEL, "I'd love a kazoo."]], [[MEL, "You're doing GREAT. This is the best house on my route."], ["Norb", "We're the best house?"]], [[MEL, "It's a ballpoint. It says \"PUDDING POWER & LIGHT\"."], ["Norb", "...That's a big department."]]][i])
 	await talk([["Norb", "...The notices are pink. That form's YELLOW. Sir. What does it SAY on your clipboard?"], [MEL, "\"300 Maple Street. Read meter. Beware of hat.\""], ["Norb", "..."], ["Norb", "He's the METER man."], ["Everybody", "..."],
 		["Sheriff Buckley", "You mean I bought a DUCK for the electric company?"], [MEL, "Do I have to give back the sash?"], ["Mrs. Hendershot", "No, dear. It's got your measurements."], ["Norb", "Then who's been sitting on our BENCH?"], [MEL, "Oh. Is it a tall fella? Yellow cardigan?"], [MEL, "He's on your porch. He's been there since I pulled up. I thought he was a coat rack."]])
 	s.done("ao_wrongman")
@@ -320,7 +320,7 @@ func _met() -> void:
 	g.face(a, g.norb)
 	await talk([[AUD, "Good afternoon. I have been here since eleven. I do not have an appointment."], ["Norb", "It's YOU. It's the... WE'RE ADEQUATE! It SAYS so! It's on the TRASH CAN!"], [AUD, "I know. I wrote it."], ["Norb", "You're closing the TOWN."], [AUD, "No."], ["Norb", "You're closing the BENCH."], [AUD, "I would not touch the bench."], ["Norb", "Then what do you want?"], [AUD, "I am returning a lid."], [null, "clunk"], ["Norb", "..."]])
 	await talk([["Norb", "\"B. PLUNKETT.\" That's not a clipboard. That's TUPPERWARE."], [AUD, "It said to. It was on the tuna."], ["Norb", "Then what's all THIS? The gnomes! The BREAD! You were on that bench for two HOURS!"], [AUD, "I was early. I had not planned for that. I looked at things. Then I wrote down that I had."],
-		["Norb", "In what CAPACITY?"], [AUD, "None. It is my day off."]])
+		["Norb", "In what capacity?"], [AUD, "None. It is my day off."]])
 	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the AUDITING?\""])
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it DOWN?"], [AUD, "I did."], ["Norb", "..."], [AUD, "There was nobody to cover."], ["Norb", "So what changed?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
@@ -549,7 +549,7 @@ func _supper() -> void:
 	await say(AUD, "Then I would have to come again.")
 	await say("Mom", "I suppose you would.")
 	await say(AUD, "I would have to put in for another day.")
-	await say("Norb", "Will they GIVE you one?")
+	await say("Norb", "Will they give you one?")
 	await say(AUD, "...I know the man.")
 	g.hush()
 	Sound.play("stamp")

@@ -225,6 +225,7 @@ func _enter(fresh := false) -> void:
 			if not now.has("hour"): now = now.duplicate()
 			now.hour = float(G.flags.resume_hour)
 			G.flags.erase("resume_hour")
+		if now.id != "after": now.goal_in = now.place # he's come out in town, and what's next can still be on the farm
 		now.place = home
 		now.spot = str(G.flags.get("resume_spot", "gulp")) if home == "pudding" else _door_of(home)
 		G.flags.erase("resume_spot")
@@ -596,7 +597,7 @@ func _bus() -> void:
 	var stops: Array = ([["pudding", "Pudding Falls", "busstop"], ["east", "Route 9", "bus"], ["mall", "Pudding Plaza", "bus"], ["hill", "WPUD Hill", "bus"], ["lake", "Lake Disappointment", "bus"], ["fair", "The Harvest Fair", "bus"]] + ([["school", "Pudding Falls High", "door"]] if G.did("diploma") else [])).filter(func(q: Array) -> bool: return q[0] != G.place)
 	g.lock()
 	var n := Cases.next(G.follow) if case_id() != "" else {}
-	var want: String = n.get("place", "pudding") if not n.is_empty() else now.place
+	var want: String = n.get("place", "pudding") if not n.is_empty() else now.get("goal_in", now.place)
 	var on := stops.map(func(q: Array) -> String: return q[0])
 	if not g.errand.is_empty(): want = g.errand[0]
 	if want not in on and want != G.place: want = "east" if want == "bunker" else "pudding" # it doesn't go there, but that's where he'd get off
@@ -1078,7 +1079,7 @@ func goal_id() -> String:
 		a = a.call()
 	if a == "":
 		return ""
-	return _way(now.place, a)
+	return _way(now.get("goal_in", now.place), a)
 
 
 ## Turns "place:thing" into the thing itself, or the way there from here.
@@ -1115,7 +1116,7 @@ func _way(p: String, a: String) -> String:
 			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup",
 			"basement>home": "up", "pudding>home": "lanepad", "east>home": "busback", "farm>home": "townsign", "zib>pudding": "zup", "zib>basement": "zup", "home>pudding": "homepad", "home>basement": "homepad", "home>east": "homepad", "home>farm": "homepad",
 			"pudding>mall": "busstop", "basement>mall": "up", "farm>mall": "townsign", "east>mall": "busback", "mall>pudding": "mallbus", "mall>basement": "mallbus", "mall>farm": "mallbus", "mall>east": "mallbus", "mall>home": "mallbus", "mall>moon": "mallbus",
-			"home>mall": "homepad", "moon>mall": "mooncar", "zib>mall": "zup",
+			"home>mall": "homepad", "moon>mall": "mooncar", "zib>mall": "zup", "zib>farm": "zup", "zib>east": "zup",
 			"home>moon": "mothercar", "moon>home": "mooncar", "basement>moon": "up", "pudding>moon": "lanepad", "east>moon": "busback", "farm>moon": "townsign", "zib>moon": "zup", "moon>pudding": "mooncar", "moon>basement": "mooncar", "moon>east": "mooncar", "moon>farm": "mooncar"}.get(G.place + ">" + p, "")
 	return a
 

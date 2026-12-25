@@ -178,7 +178,7 @@ static func _come(g: Game) -> void:
 static func start(g: Game, who: String, w: Dictionary) -> void:
 	w.who = who
 	var kept: Dictionary = g.place.get_meta("lf_kept", {})
-	if kept.has(who) and is_instance_valid(kept[who]): # it takes a moment to make somebody, so nobody's made twice
+	if kept.has(who) and is_instance_valid(kept[who]) and not kept[who].is_queued_for_deletion(): # it takes a moment to make somebody, so nobody's made twice
 		w.p = kept[who]
 		w.p.position = w.at
 		w.p.visible = true
@@ -306,4 +306,15 @@ static func try_out(g: Game) -> void:
 		if _out.size() < want(p, g.norb.position, g.hour) - 1: short += 1 # one may just have gone home
 	for k: String in over: push_error("ROBOT FAILED: " + k)
 	if most < 4 or short > 0 or moved < 500.0: push_error("ROBOT FAILED: hardly anybody's out: %d of them, %d metres" % [most, moved])
+	var again: String = PassersBy.WHO.keys().filter(func(q: String) -> bool: return not p.folk.has(q))[0] # home, out again, and everybody's sent off just as they're wanted back
+	var w := {"at": g.norb.position + Vector3(9, 0, 0), "along": true}
+	start(g, again, w)
+	_away(p, w)
+	start(g, again, {"at": w.at, "along": true})
+	p.drop(again)
+	start(g, again, {"at": w.at, "along": true})
+	_out.clear()
+	await g.get_tree().process_frame
+	await g.get_tree().process_frame
+	if p.folk.has(again) and not is_instance_valid(p.folk[again]): push_error("ROBOT FAILED: somebody's out who isn't there any more")
 	print("WALKS: %d out at the most, %d metres between them" % [most, moved])
