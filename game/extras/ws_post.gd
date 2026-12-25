@@ -74,6 +74,7 @@ static func use(s: Story, id: String) -> bool:
 	old.shuffle()
 	var m := Round.new({"for": (left + old).slice(0, 4)})
 	var stars := int(await g.play(m))
+	stars = g.fair(stars)
 	put("rounds", at("rounds") + 1)
 	put("best", maxi(at("best"), stars))
 	G.points += stars

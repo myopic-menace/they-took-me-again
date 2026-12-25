@@ -219,7 +219,7 @@ func _enter(fresh := false) -> void:
 		G.flags.erase("resumed")
 		if now.id != "after" or not G.did("after_in"):
 			now = now.duplicate()
-			for k: String in ["title", "run", "hour"]:
+			for k: String in ["title", "hour"] + ([] if now.id in SETS_UP else ["run"]): # what a step can't be finished without has to be set up again
 				now.erase(k)
 		if G.flags.has("resume_hour"): # it's as late as it was when he left
 			if not now.has("hour"): now = now.duplicate()
@@ -1518,7 +1518,12 @@ func people(p: String) -> void:
 	if p == "dream":
 		Dreams.people(pl)
 	elif now.has("cast"):
+		var was := {}
+		for n: String in pl.folk: was[n] = pl.folk[n].position
 		now.cast.call()
+		if now.has("need"): # the story's put them there, so they don't wander off till it's done with them (astir.gd)
+			for n: String in pl.folk:
+				if not was.has(n) or was[n] != pl.folk[n].position: pl.folk[n].set_meta("cast", now.id)
 	var pl_doors := {"wait_door": "waiting_done", "exam_door": "", "cow_door": "", "records_door": "", "bridge_door": ""}
 	if p == "pudding" and at_least("lane13"):
 		pl.unlock("staffdoor")
