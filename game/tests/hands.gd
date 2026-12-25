@@ -445,9 +445,12 @@ func standing() -> void:
 		await frames(1)
 	var was := G.cred
 	var owned: Array = G.owned.duplicate()
+	g.ui.toast("Something else") # so that whatever comes next has to wait where it can be counted
+	g.ui._news_at = Time.get_ticks_msec() + 60000
 	G.extra.erase("standing")
 	G.cred = 250
 	await frames(4)
+	g.ui._news_at = 0
 	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and g.ui._later.filter(func(q: Array) -> bool: return q[2] == Standing.GOLD and "Quoted" in q[0]).size() == 1, "an old save gets its rank at once, and one notice about it")
 	G.cred = 299
 	check(Standing.risen() == 0, "not a minute early")
@@ -1065,6 +1068,8 @@ func wheels() -> void:
 	stick(Vector2(0.707, 0.707))
 	await frames(75)
 	check(Bike.speed > 6.5 and g.norb.position.distance_to(from) > 3.5, "a push of the stick and he's off: %.1f m/s" % Bike.speed)
+	Extras.box("trouble")["next"] = G.seconds + 9000.0 # with something going on in the street he'd forget he's tired
+	Trouble.ev = {}
 	Wind.reset()
 	Input.action_press("g_run")
 	await frames(40)

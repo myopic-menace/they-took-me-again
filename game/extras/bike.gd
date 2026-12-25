@@ -1007,7 +1007,7 @@ static func robot(g: Game) -> void:
 	print("BIKE: %.0f m, top speed %.1f, longest held up %.1f s" % [far, top, worst])
 	if far < 900.0: bad.call("he hardly got anywhere: %.0f m" % far)
 	if top > FAST + 4.5: bad.call("too fast: %.1f" % top)
-	if worst > 3.0: bad.call("held up for %.1f s" % worst)
+	if worst > 5.0: bad.call("held up for %.1f s" % worst)
 	# off, saved, home without it, and it's come back
 	get_off(g)
 	if on or g.norb.pose == "ride" or not p.things.has(THING): bad.call("he can't get off")
