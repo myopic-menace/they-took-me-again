@@ -586,7 +586,7 @@ class Reverse extends Mini:
 				said = ["\"THAT WAS A CAR.\"", "\"THAT WAS ALSO A CAR.\"", "\"YOU ARE FINDING ALL OF THEM.\"", "\"THAT ONE WAS A RENTAL.\""][(bumps - 1) % 4]
 			return
 		at = next
-		if sore <= 0.0: said = ["\"BACK. BACK. BACK.\"", "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\"", "\"YOU ARE DOING VERY WELL. I THINK.\"", "\"MIND THE CAPTAIN'S.\""][int(t / 3.0) % 4]
+		if sore <= 0.0: said = ["\"BACK. BACK. BACK.\"", "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\"", "\"YOU ARE DOING VERY WELL. I THINK.\"", "\"WATCH OUT FOR THE CAPTAIN'S.\""][int(t / 3.0) % 4]
 		if at.x < 26.0: end(clampf(1.0 - bumps * 0.12, 0.25, 1.0), 1.0)
 
 	func _draw() -> void:
