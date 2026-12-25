@@ -51,7 +51,7 @@ const LOOKS := {
 	"glornafridge": "One meatloaf. No crust on it. We'll have to have a TALK.",
 	"glornatupper": "Bowls. All sizes. And not one lid. This woman needs ME.",
 	"customs": "I've nothing to declare, hon. I've got mints.",
-	"mothercar": "Parked across two spaces. I'm not judging. I drove a Buick.",
+	"mothercar": "Parked across two spaces. I'm not judging. I drove a Burdick.",
 	"mildstreet": "Mild Street. It looks it.",
 	"auditsign": "\"Is your planet worth keeping?\" That's a bit personal.",
 	"crossing": "\"HUMAN CROSSING.\" I look both ways. It's just good sense.",
@@ -263,7 +263,7 @@ func steps() -> Array:
 			await g.wait(0.8)
 			await say("A voice from above", "THERE IT IS. FOUR WHEELS. HARD SHELL. THAT'S A HUMAN, ALL RIGHT.")
 			await say("Vleem", "It's a BIG one. Look at its EYES. It's got a little tree in it.")
-			await say("Barb", "Excuse me? That's my BUICK!")
+			await say("Barb", "Excuse me? That's my BURDICK!")
 			g.hush()
 			var t := g.create_tween()
 			t.tween_property(car, "position:y", 1.7, 1.8).set_trans(Tween.TRANS_SINE)
@@ -303,7 +303,7 @@ func steps() -> Array:
 			var p: Person = g.place.folk["Plorb"]
 			g.face(g.norb, p)
 			g.face(p, g.norb)
-			await say("Barb", "Excuse me, hon. It's a Buick.")
+			await say("Barb", "Excuse me, hon. It's a Burdick.")
 			p.pose = "panic"
 			await say("Plorb", "AAAAAH! SOMETHING'S COME OUT OF THE HUMAN!")
 			await say("Barb", "There, there. Deep breath. In through the... whichever one of those is a nose.")
