@@ -54,6 +54,7 @@ func _ready() -> void:
 		if w == "fg_snack": m.x = 0.42; m.t = 3.0
 		if w == "bowl": m.mine = 6; m.his = 7; m.turn = 1; m.t = 0.8
 		if w == "board": G.clues = G.CLUES.keys(); G.thoughts = [G.THOUGHTS[0][2], G.THOUGHTS[1][2]]
+		if w == "tv:margins": m.at = 3; m.found = true; m.said = "That pen's gone right THROUGH. It's been folded up small, and it's been opened a hundred times."
 		if w == "ex_reply": m.n = 4; m.typed = 24.0; m.t = 2.0; m.sent = 1
 		if w == "ex_after": m.x = -0.9; m.gx = -0.9; m.bumps = 5; m.said = 1.2; m.t = 2.0; m.side = -1.0
 		if w == "pc_forum": m.app = 0; m.row = 1; m.open = true

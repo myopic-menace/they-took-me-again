@@ -16,7 +16,7 @@ const NEWS := {"ch11": {"when": ["after", 999], "case": "ch11", "say": ["There's
 const FACTS := [
 	"Niagara Falls moves back about a foot a year. It's LEAVING. It's just being polite about it.",
 	"If the Sun went out, it'd be eight minutes before anybody knew. I'd want it in WRITING.",
-	"There's a man whose job is to call the Moon and see how far away it is. It's always \"a bit further\".",
+	"There's a man whose job is to call the Moon and see how far away it is. It's always \"a little farther\".",
 	"It rains diamonds on Saturn. Nobody's got a BUCKET that far.",
 	"A shepherd moon is a little one that keeps a planet's rings tidy. Nobody ASKED it to. It just goes around.",
 	["@Mom", "The first babysitter's list had two things on it. They were both \"don't\"."],
@@ -29,10 +29,10 @@ const CASES := [
 		"post": ["NOTHING HAPPENED FRIDAY", "Everybody agrees", "Nobody can remember a thing about Friday. The Sheriff says that's how you know it was quiet. A man on Maple Street, asked if he saw anything, said \"No,\" and then said it again."],
 		"stops": [
 			{"at": "momcar", "place": "pudding", "hint": "Mom's car, in the driveway. The trunk's open. There's 214 miles on it, and somebody's planning a 215th.", "got": "A map, a thermos, and two tickets for a boat.", "talk": [["Norb", "There's a map in here. There's a thermos. There's a sandwich with \"WALT\" on it."], ["Norb", "And two tickets. \"The Lady Of The Fog. Bring a coat.\" ...It's a BOAT."], ["Norb", "They're not bringing a chair in. They're not going to the dump. They're going OUT."]]},
-			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, with her good coat on. INDOORS.", "got": "\"You're in charge.\" That's what she said. I LAUGHED.", "talk": [["Norb", "Mother. There's a suitcase in the hall."], ["Mom", "I know, hon. It's mine."], ["Norb", "Is it for the CASSEROLES?"], ["Mom", "It's Niagara Falls. Your father got it for my birthday. It's only the one night."], ["Mom", "We were going to go the week after the wedding. He's had it on his list."], ["Norb", "That's thirty five YEARS, Mother."], ["Mom", "He was in a line, love."]], "story": "ev_list"}],
+			{"at": "@Mom", "place": "pudding", "hint": "Mom's in the kitchen, with her good coat on. INDOORS.", "got": "\"You're in charge.\" That's what she said. I LAUGHED.", "talk": [["Norb", "Mother. There's a suitcase in the hall."], ["Mom", "I know, hon. It's mine."], ["Norb", "Is it for the CASSEROLES?"], ["Mom", "It's Niagara Falls. Your father got it for my birthday. It's only the one night."], ["Mom", "We were going to go the week after the wedding. He's had it on his list."], ["Norb", "That's thirty five YEARS, Mother."], ["Mom", "He was in a line, hon."]], "story": "ev_list"}],
 		"at": "@Mom", "place": "pudding", "hint": "One page left in the file. It says \"WHY NOT ME?\" Mom's in the kitchen. It's peas.", "talk": [["Mom", "Pencil out at the table, hon?"], ["Norb", "It's the last question. I've got everything but the last question."], ["Norb", "They took the whole TOWN. They took BRAD. Why didn't they want me?"], ["Mom", "Well. What did you put?"]],
 		"q": ["I know too MUCH", "I didn't fit in the beam", "They couldn't. I was in charge"], "right": 2,
-		"wrong": ["You know a great deal, love. It isn't that.", "They got a cow in it, hon. Four at a time.", ""],
+		"wrong": ["You know a great deal, hon. It isn't that.", "They got a cow in it, hon. Four at a time.", ""],
 		"after": [["Mom", "There. That wasn't so hard to spell."], ["Norb", "You could have TOLD me it was me."], ["Mom", "I did, hon. By the door."], [null, "ring"], ["Mom", "Would you get that? My hands are wet."], ["Norb", "..."], ["Norb", "Hello?"], ["Voice", "Good evening. This is a courtesy call. Is there a responsible adult at this address?"], ["Norb", "..."], ["Norb", "Speaking."], ["Voice", "Oh, good. It's only that we're one SHORT."], ["Norb", "One what?"], ["Mom", "Who'd like some more peas?"], ["Little Vleem", "ME."], ["Norb", "..."], ["Norb", "Can I call you BACK?"]],
 		"truth": "They can't take whoever's in charge. It goes around them. It went around me TWICE.", "end": "Zib came for the little one on Sunday. It didn't want to go. It said, \"Well, ACTUALLY.\" I had to go and stand in the yard."},
 ]
@@ -335,7 +335,7 @@ func _ida() -> void:
 
 func _dale() -> void:
 	if G.did("ev_dale"):
-		_again(["\"FOR PRISONERS.\" It's shaped like a little moon. It's warm.", "The cell's empty. It's got a mint on the pillow. He does turn DOWN."])
+		_again(["\"FOR PRISONERS.\" It's shaped like a little moon. It's warm.", "The cell's empty. It's got a mint on the pillow. He does TURNDOWN SERVICE."])
 		return
 	await talk([["Norb", "It's a pink card. \"UNATTENDED. WE'VE GOT THEM.\" It's where his chair's gone cold."], ["Norb", "Unattended? He's a SHERIFF. He's the one who ATTENDS."], ["Norb", "His hat's gone. His little pillow's gone. The top drawer's open."], ["Norb", "There's a night-light in it. It's a moon. There's a label. \"FOR PRISONERS.\""], ["Norb", "..."], ["Norb", "He hasn't had a prisoner since 1988. It's PLUGGED IN."]])
 	await _found("ev_dale")
@@ -398,7 +398,7 @@ func _be_taken() -> void:
 	g.loose()
 	await talk([["Zib", "Norb! Did you SEE? I parked! There was a whole park, and I got it IN there!"], ["Norb", "They took everybody."], [func() -> void: z.pose = "stand"], ["Zib", "I know! It's really full! They sent me down for a last look around. In case we'd left somebody."], ["Norb", "You left ME."], ["Zib", "..."], ["Zib", "No. I asked. You're not on the list."]])
 	var i := await pick("ev_theory", ["\"It's because I know too MUCH.\"", "\"I'm still filed as a COW.\"", "\"They couldn't get the beam around me.\""])
-	await talk([["Zib", ["It doesn't say that. I looked under \"MUCH\".", "They fixed that. You got a card. It had a cow on it.", "It went around you. I saw it on the screen. It went around you TWICE."][i]], ["Zib", "It doesn't say anything. Everybody's got a name and a tick. And then at the bottom there's just a line. With nothing on it."], ["Norb", "They've left me BLANK."], ["Norb", "Take me up there. I want to speak to somebody. I want to be ASKED."],
+	await talk([["Zib", ["It doesn't say that. I looked under \"MUCH\".", "They fixed that. You got a card. It had a cow on it.", "It went around you. I saw it on the screen. It went around you TWICE."][i]], ["Zib", "It doesn't say anything. Everybody's got a name and a check mark. And then at the bottom there's just a line. With nothing on it."], ["Norb", "They've left me BLANK."], ["Norb", "Take me up there. I want to speak to somebody. I want to be ASKED."],
 		["Zib", "I can't. I've only got the L. I'm not allowed to fly it without somebody next to me."], ["Norb", "Without who?"], ["Zib", "A responsible adult."], ["Norb", "..."], [func() -> void:
 			g.norb.turn(deg_to_rad(90))
 			await g.wait(0.7)
@@ -514,7 +514,7 @@ func _settle(who: String) -> void:
 
 
 func _others(who: String) -> void:
-	await talk({"Kiran": [["Kiran", "I've had my phone up this whole time, man. There's one bar. It's not OURS."], ["Norb", "Who's is it?"], ["Kiran", "It says \"Mom's saucer\". It wants a password."]],
+	await talk({"Kiran": [["Kiran", "I've had my phone up this whole time, man. There's one bar. It's not OURS."], ["Norb", "Whose is it?"], ["Kiran", "It says \"Mom's saucer\". It wants a password."]],
 		"Ms. Quill": [["Ms. Quill", "Their magazines are nine years overdue, Mr. Plunkett. I've started a file."], ["Norb", "Against WHO?"], ["Ms. Quill", "Against everyone. It's a waiting room."]],
 		"Gus": [["Gus", "Fourth time I been up. It's busier than it was."], ["Norb", "How many stars?"], ["Gus", "They've changed the mint. Four and a half."]],
 		"Zib": [["Zib", "I only hit the ONE satellite."], ["Norb", "It was two."], ["Zib", "The second one was already like that."]],
@@ -533,7 +533,7 @@ func _elver() -> void:
 		return
 	var i := await pick("ev_elver", ["(Give it back.)", "\"I've never seen it in my LIFE.\""])
 	if i == 1:
-		await talk([["Mr. Elver", "No. Well. You're very kind to say so."], ["Norb", "(It's around my NECK.)"]])
+		await talk([["Mr. Elver", "No. Well. It's a common sort of lanyard."], ["Norb", "(It's around my NECK.)"]])
 		return
 	G.items.erase("lanyard")
 	Sound.play("item")
@@ -549,15 +549,15 @@ func _desk() -> void:
 		await talk([["Vleem", "I can't do anything for you till they're settled, sir. It's the noise. I've stamped my own hand."]])
 		return
 	await talk([["Vleem", "Nine hundred years I've been on this desk. I've never heard it like this. I can hear the CARPET."], ["Norb", "I want to make a complaint."], ["Vleem", "Of course, sir. What about?"], ["Norb", "You took everybody. You took the whole town. You took BRAD."], ["Norb", "Why didn't you take ME?"],
-		["Vleem", "Oh, we don't TAKE them, sir. We mind them. You can't leave a town with nobody in charge. They get into things."], ["Norb", "There's always somebody in charge. There's MOTHER."], ["Vleem", "She's away, sir. It's all right. We called first. I've got it here."]])
+		["Vleem", "Oh, we don't TAKE them, sir. We mind them. You can't leave a town with nobody in charge. They get into things."], ["Vleem", "And your mother's away, sir. It's all right. We called first. I've got it here."]])
 	Sound.play("paper")
 	await talk([["Vleem", "\"9:14 PM. Asked if there was a responsible adult at the address.\""], ["Vleem", "\"Heard breathing.\""], ["Vleem", "\"The voice said, '%s'\"" % ["No. There isn't one.", "Not here. There never has been.", "That's CLASSIFIED. It's a no."][clampi(int(G.choices.get("ev_said", 0)), 0, 2)]], ["Norb", "..."], ["Norb", "What kind of an IDIOT would..."], ["Norb", "..."]])
 	g.lock()
 	await g.wait(0.9)
 	g.loose()
 	var i := await pick("ev_who", ["\"It could have been ANYBODY.\"", "\"What did he sound like?\"", "\"...That was me.\""])
-	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A bit like you, sir. A bit further from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
-	await talk([["Wanda", "Sugar. You told them there was NOBODY?"], ["Norb", "I thought it was a TRAP."], ["Sheriff Buckley", "I've been up here eleven hours, son. In my socks."], ["Norb", "They were asking QUESTIONS, Dale."], ["Vleem", "It's only a correction, sir. There's a form. It's one line. It says \"I was\", and then you put what you were."]])
+	if i < 2: await talk([["Vleem", ["It was your number, sir.", "A bit like you, sir. A little farther from the phone."][i]], ["Norb", "..."], ["Norb", "That was me."]])
+	await talk([["Wanda", "Sugar. You told them there was NOBODY?"], ["Norb", "I thought it was a TRAP."], ["Vleem", "It's only a correction, sir. There's a form. It's one line. It says \"I was\", and then you put what you were."]])
 	await _wrong()
 	await talk([["Norb", "\"I was wrong.\" There. It's in PEN."], ["Mrs. Hendershot", "10:52 AM. Norbert is wrong."], ["Norb", "You don't have to write it DOWN."], ["Mrs. Hendershot", "I've had that page ready since 1994, dear."],
 		["Vleem", "Lovely. Then I just need the responsible adult to sign them out."], ["Norb", "I TOLD you. She's in Niagara. She's in a LINE."], ["Vleem", "Not her, sir. The other one. The one she put."], ["Norb", "WHAT other one?"], ["Vleem", "There's always another one, when she's away. The beam can't pick them up. It's for safety. It goes right around."],
@@ -639,11 +639,11 @@ func _supper() -> void:
 
 func _home() -> void:
 	await _open()
-	await talk([["Mom", "We're home, hon! Oh, it was lovely. It was ever so loud."], ["Dad", "We were ninth in line. And then they closed the boat."], ["Norb", "You drove four hours, and you didn't get on the BOAT?"], ["Dad", "It was a good line, though. We've all swapped numbers."], ["Mom", "And did anything happen?"], ["Norb", "..."]])
+	await talk([["Mom", "We're home, hon! Oh, it was lovely. It was so loud."], ["Dad", "We were ninth in line. And then they closed the boat."], ["Norb", "You drove four hours, and you didn't get on the BOAT?"], ["Dad", "It was a good line, though. We all traded numbers."], ["Mom", "And did anything happen?"], ["Norb", "..."]])
 	var i := await pick("ev_happen", ["\"No.\"", "\"It was quiet.\"", "\"I ate something. And something else.\""])
 	await talk([[["Mom", "Isn't that nice."]], [["Mom", "Was it? That's hard work, quiet."]], [["Mom", "Good boy. That's the main two."]]][i])
-	await talk([["Mom", "And did you get to number eleven?"], ["Norb", "There was GRAVY on it."], ["Mom", "Oh, there never was. Oh, I am sorry."], ["Norb", "I got there."], ["Mom", "..."], ["Mom", "And were they good for you?"], ["Norb", "One of them needed a rabbit."], ["Mom", "He does, hon."],
-		["Norb", "You KNOW about the rabbit?"], ["Mom", "I sewed the ear on. Twice."], ["Norb", "..."], ["Norb", "You do that. Every time. You go to bowling, and you do ALL of them. In your HEAD."], ["Mom", "Somebody's got to, love. It's only for a bit. And then it's somebody else's turn."], ["Norb", "WHOSE turn?"], ["Mom", "..."], ["Mom", "Set the table, hon."]])
+	await talk([["Mom", "And did you get to number eleven?"], ["Norb", "There was GRAVY on it."], ["Mom", "Oh, there wasn't. Oh, I am sorry."], ["Norb", "I got there."], ["Mom", "..."], ["Mom", "And were they good for you?"], ["Norb", "One of them needed a rabbit."], ["Mom", "He does, hon."],
+		["Norb", "You KNOW about the rabbit?"], ["Mom", "I sewed the ear on. Twice."], ["Norb", "..."], ["Norb", "You do that. Every time. You go to bowling, and you do ALL of them. In your HEAD."], ["Mom", "Somebody's got to, sweetie. It's only for a bit. And then it's somebody else's turn."], ["Norb", "WHOSE turn?"], ["Mom", "..."], ["Mom", "Set the table, hon."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.6)
 	var mom: Person = g.place.folk["Mom"]
