@@ -182,7 +182,8 @@ func steps() -> Array:
 			await g.ui.fade(1.0, 0.4)
 			g.norb.visible = false
 			if g.place.folk.has("Agent Taupe"): g.place.folk["Agent Taupe"].visible = false
-			g.cam(Vector3(62.0, 6.0, 13.0), 13.0)
+			var wheel: Props11.Ride = g.place.find_children("*", "", false, false).filter(func(n: Node) -> bool: return n is Props11.Ride and n.kind == "wheel")[0]
+			g.cam(wheel.board(["Norb", "Agent Taupe"], 3), 4.6)
 			Sound.play("whoosh")
 			await g.ui.fade(0.0, 0.6)
 			await say("Agent Taupe", "Nice evening. If you go in for those.")
@@ -212,6 +213,7 @@ func steps() -> Array:
 			await say("Agent Taupe", "What month is it?")
 			g.hush()
 			await g.ui.fade(1.0, 0.5)
+			wheel.empty(3)
 			g.norb.visible = true
 			g.place.drop("Agent Taupe")
 			g.cam_back()
