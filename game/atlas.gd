@@ -388,12 +388,13 @@ func _here() -> void:
 		var me := Game.me.norb.position
 		mid = Vector2.ZERO
 		mid = paper.get_center() - spot(lerpf(place.x0 + w / 2, me.x, 0.8 if w + d < 200.0 else 1.0), lerpf(place.z0 + d / 2, me.z, 0.8 if w + d < 200.0 else 1.0))
-		if not opened and paper.size.x > 1.0: _open_at(paper, me)
-		var drawn := Sides.frame() if place.key == "pudding" else Vector3.ZERO
+		if not opened: drawn = Sides.frame() if place.key == "pudding" and sel == 0 and Game.me.errand.is_empty() else Vector3.ZERO
 		if drawn.z > 0.0: # what he's marked on it, all at once
+			opened = true
 			k = drawn.z
 			mid = Vector2.ZERO
 			mid = paper.get_center() - spot(drawn.x, drawn.y)
+		elif not opened and paper.size.x > 1.0: _open_at(paper, me)
 		mid += look
 	quad(Rect2(place.x0, place.z0, w, d), Color("dccfae"))
 	if place.key == "bk_woods": Back.sketch(self) # only what he's walked on
@@ -463,7 +464,7 @@ func _here() -> void:
 func _names(ink: Color) -> void:
 	var over := (spot(1, 0) - spot(0, 0)).angle()
 	var up := (spot(0, -1) - spot(0, 0)).angle()
-	if page == 2:
+	if page == 2 or k < 2.5: # too small to write along every block
 		for n: Array in Streets.ends():
 			var long := Kit.hand.get_string_size(n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			for i in 5: taken.append(Rect2(spot(n[0], n[1]) + Vector2.from_angle(up if n[3] else over) * long * (i / 4.0) * (-1 if n[3] else 1) - Vector2(8, 7), Vector2(16, 14)))
@@ -544,6 +545,7 @@ func _aim() -> String:
 
 ## It's opened so that where he's going is on it, as long as he still is too.
 var opened := false
+var drawn := Vector3.ZERO # or on what he's drawn, for a mission: the middle of it, and how big
 
 func _open_at(paper: Rect2, me: Vector3) -> void:
 	opened = true
@@ -587,6 +589,7 @@ func _flag(id: String, c: Color, words: String) -> void:
 		return
 	var to := spot(a.x, a.z)
 	var q := on_paper(to)
+	if q != to and page == 0 and drawn.z > 0.0 and look == Vector2.ZERO: return # it's what he's drawn that matters, till he looks around
 	if q == to: sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
 	else: # off the edge of the paper, that way
 		var d := (to - q).normalized()

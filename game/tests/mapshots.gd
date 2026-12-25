@@ -78,6 +78,20 @@ func _ready() -> void:
 	Track.pick("sd_ducks")
 	await wait(30)
 	await page(Atlas.new(), "s_side")
+	Extras.box("sides")["at"] = {"sd_echo": Sides.ON, "sd_hydrants": Sides.ON, "sd_lodge": Sides.ON} # and the three that open on what he's drawn
+	Extras.box("sides")["sd_echo"] = {"s": 7}
+	Extras.box("sides")["sd_hydrants"] = {"f": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1}}
+	var studs := {}
+	for i in SdLodge.STUDS.size(): studs[str(i)] = 1
+	Extras.box("sides")["sd_lodge"] = {"st": studs}
+	for id: String in ["sd_echo", "sd_hydrants", "sd_lodge"]:
+		Track.pick(id)
+		await page(Atlas.new(), "s_" + id)
+	Track.pick("sd_echo")
+	m = Atlas.new()
+	await page(m, "s_moved", func() -> void: m.look = Vector2(90, 0))
+	Track.pick(Track.STORY)
+	Extras.box("sides").erase("at")
 	g.story.jump("after")
 	for c: Dictionary in Cases.LIST: G.cases[c.id] = 0
 	G.cases["loaf"] = 2
