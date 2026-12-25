@@ -815,7 +815,11 @@ func ask(options: Array, first := 0) -> int:
 		var i := story.robot_pick(options)
 		ui._pick(i)
 		return i
-	return await ui.picked
+	if busy > 0: return await ui.picked
+	lock() # asked between two bits of a talk: he stands still for it, and no button hint pops up behind it
+	var got: int = await ui.picked
+	loose()
+	return got
 
 
 ## If somebody else was still in the middle of a line, they carry on, instead of waiting for a button that's gone.
