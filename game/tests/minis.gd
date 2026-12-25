@@ -131,6 +131,18 @@ func _ready() -> void:
 				m.at_ = [2, 0, 0, 0]
 				m.drop()
 				m.step(1.0)
+			elif m is TheLine.Shuffle:
+				for i in 700:
+					if m.went < 3 or not m.cut:
+						if m.went < 3: m.auto()
+						m.step(0.02)
+			elif m is TheLine.Torn:
+				m.auto()
+				m.step(1.0)
+				m.pick = 0
+				if m.three[0][2]: m.pick = 1
+				m.put()
+				m.step(0.1)
 			elif m is HatSlips:
 				for i in 3:
 					m.auto()

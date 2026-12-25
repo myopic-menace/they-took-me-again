@@ -18,7 +18,7 @@ const CASES := [
 		"at": "@Kiran", "place": "pudding", "hint": "He sits on shoulders. He pays in sticks. He can get through a door that's open four inches. Tell Kiran who's been using his tablet.", "talk": [["Norb", "I know who it is, Kiran. I know why it's always NOON."]],
 		"q": ["It's BRAD. He reviews everything", "It's a tiny MAN. He lives on the roof", "It's a PIGEON"], "right": 2,
 		"wrong": ["Brad gives everything three, dude. He says it's balanced.", "...Like, how tiny?", ""],
-		"after": [["Kiran", "A PIGEON?"], ["Norb", "You go to lunch. He comes in for the crumbs. He walks up and down on the TABLET."], ["Kiran", "Oh, dude. Oh, it's just walking. And the autocorrect's doing the rest."], ["Norb", "\"Good shoulders\" is AUTOCORRECT?"], ["Kiran", "I mean... it's really GOOD autocorrect."],
+		"after": [["Kiran", "A PIGEON?"], ["Norb", "You go to lunch. He comes in for the crumbs. He goes right across the KEYS."], ["Kiran", "Oh, dude. So that's his FEET. And the autocorrect's doing the rest."], ["Norb", "\"Good shoulders\" is AUTOCORRECT?"], ["Kiran", "I mean... it's really GOOD autocorrect."],
 			["Norb", "Four hundred reviews, and I've been to see. There's not one of them WRONG."], ["Kiran", "So do I take it down?"], ["Norb", "No! He gave the Sheriff's lunch a FIVE. He gave me a TWO. I want to know what I've got to DO."]],
 		"encore": {"mini": "turns:peck", "then": [["Norb", "\"MAN IN HAT. Five stars. Stood still. Had a cracker. Would sit on again.\""], ["Kiran", "...Sit ON?"], ["Norb", "It was only for a MINUTE."]]},
 		"truth": "The toughest critic in Pudding Falls is eight inches tall, and he walks with his neck. I've never worked so hard for anybody's approval. And it went UP.",
