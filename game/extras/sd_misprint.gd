@@ -132,7 +132,7 @@ static func _paper(s: Story, i: int) -> void:
 	if Sides.at(SIDE.id) == Sides.DONE or found(i):
 		g.bark("\"%s.\" I've read this one. It's got a %s in it." % [PAPERS[i][0], PAPERS[i][4]] if found(i) else "It's last year's.")
 		return
-	if Sides.at(SIDE.id) != Sides.ON: await g.talk([["Norb", "It's one of the old boxes. Nobody's emptied it. There's one paper left."], ["Norb", "I'll just have a look at the..."], ["Norb", "Hold on. There's something WRONG with this."]])
+	if Sides.at(SIDE.id) != Sides.ON: await g.talk([["Norb", "It's one of the old boxes. Nobody's emptied it. There's one paper left."], ["Norb", "I'll just take a look at the..."], ["Norb", "Hold on. There's something WRONG with this."]])
 	if await g.play(Proof.new({"i": i})) <= 0.0: return
 	await g.talk([["Norb", PAPERS[i][5]]])
 	if Sides.at(SIDE.id) != Sides.ON:

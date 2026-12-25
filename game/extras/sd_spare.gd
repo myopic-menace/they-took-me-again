@@ -268,7 +268,6 @@ static func _home(s: Story) -> void:
 	await g.wait(1.0)
 	Sound.play("creak", -8.0)
 	await g.talk([["Norb", "Home. The real one."], ["Norb", "Eleven cans of Mountain Fizz, and one grape."], ["Norb", "..."], ["Norb", "It's a FRESH one."], ["Norb", "..."], ["Norb", "(Which one am I IN?)"]])
-	Sound.play("knock", -8.0)
 	await g.talk([["Mom", "Norbert! %s!" % ("Breakfast" if G.hour < 10.5 else "Lunch" if G.hour < 16.0 else "Supper")], ["Norb", "...It's the real one."]])
 	g.cam_back()
 	Sides.finish(g, SIDE.id)

@@ -183,7 +183,7 @@ static func _look(s: Story) -> void:
 		_on(g)
 		return
 	g.lock()
-	await g.talk([["Norb", "He's stopped. He's sitting down. He's looking up at that window."], ["Norb", "A bone at ten after ten. Mind the hydrant. Both ways at the curb. Four minutes on the bench, on the LEFT."], ["Norb", "A dog doesn't make that up. That's somebody's WALK. So whose?"]])
+	await g.talk([["Norb", "He's stopped. He's sitting down. He's looking up at that window."], ["Norb", "A bone at ten after ten. Around the hydrant. Both ways at the curb. Four minutes on the bench, on the LEFT."], ["Norb", "A dog doesn't make that up. That's somebody's WALK. So whose?"]])
 	for n in 6:
 		var j := await g.ask(WHOSE)
 		if g.robot and n > 0: j = 2
@@ -220,7 +220,7 @@ static func _him(s: Story) -> void:
 		await g.talk(AFTER[k % AFTER.size()])
 		return
 	if not has("knows"):
-		await g.talk([[HIM, "Mind the window. I'm expecting somebody."]])
+		await g.talk([[HIM, "Not in front of the window, son. I'm expecting somebody."]])
 		return
 	g.lock()
 	await g.talk([["Norb", "Is that your DOG?"], [HIM, "Colonel. How was he? I had him at ten twenty-nine. He's usually ten thirty."], ["Norb", "I think I made him hurry."], [HIM, "Did he do the bench?"], ["Norb", "Four minutes. On the left."], [HIM, "..."], [HIM, "That's my boy."]] + ([] if not has("holds") else [["Norb", "He gave me the LEASH. At the fire house. I didn't ask for it."], [HIM, "Did he, now? He doesn't do that for just anybody."], [HIM, "He did it to me, the first day. I'd thought I was the one getting a dog."]]) + [
