@@ -222,8 +222,8 @@ static func robot(g: Game) -> void:
 				await g.get_tree().process_frame
 			print("NODDED OFF %d %s: %d woken in %d s" % [i, KINDS[i], n.woken, n.gone])
 			if n.woken < 4: push_error("ROBOT FAILED they wouldn't wake up: %s" % KINDS[i])
-			for k: String in g.place.things:
-				if not k.begins_with("@") and k not in things and not k.begins_with("x_"): push_error("ROBOT FAILED still there: " + k)
+			for k: String in g.place.things: # his own things. The town puts out signs and trucks as it likes
+				if k not in things and (k.begins_with("dc_") or k.begins_with("nd_")): push_error("ROBOT FAILED still there: " + k)
 			if s.now != was: push_error("ROBOT FAILED the story isn't back where it was")
 		if not on.is_empty() or s.now.has("among"): push_error("ROBOT FAILED it never ended")
 	await g.go("pudding", "square")
