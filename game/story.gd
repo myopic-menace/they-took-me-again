@@ -1596,8 +1596,8 @@ func _hello(who: String) -> void:
 	G.looked[k] = n + 1
 	G.nerve = maxf(0.0, G.nerve - 0.03 * Traits.people())
 	Traits.learn("talk", 1.5)
-	var said: Array = [[who, l[n % l.size()]]]
-	if not CHATS.has(who) or n >= l.size() and (not SmallTalk.dry(self, who) or n % 3 > 0): # he's heard all of that
+	var said: Array = [[who, l[(n if n < l.size() else n / 8) % l.size()]]]
+	if not CHATS.has(who) or n >= l.size() and (not SmallTalk.dry(self, who) or n % 8 > 0): # he's heard all of that, so it comes around as seldom as the rest
 		var more := SmallTalk.next(self, who)
 		if not more.is_empty(): said = more
 	await g.talk(said)
