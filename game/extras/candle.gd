@@ -12,6 +12,8 @@ const MEDALS := {
 	"cn_sit": ["She Never Got Up", "A whole evening. She had her FEET up. I've got a PHOTO.", "Give Mom a whole evening off without her once getting up."]}
 const NEWS := {"ch10": {"when": ["after", 999], "case": "ch10", "say": ["There's something wrong with my cake", "I've had another look at it. I've COUNTED. It's in The Files ({board})."]}}
 const FACTS := [
+	"The heat from ONE person is about a hundred watt bulb. A surprise party's an OVEN with hats on.",
+	"Most of the light in a candle flame is glowing SOOT. For a thousand years, people read by DIRT.",
 	"\"Happy Birthday\" was by two sisters from Kentucky. It was called \"Good Morning To All\". It didn't have a CAKE in it.",
 	"Put twenty three people in a room, and it's about EVENS that two of them share a birthday. That's MATH.",
 	"The candle doesn't burn. The wax turns into GAS, and the gas burns. I've been saying it's gas for YEARS.",
