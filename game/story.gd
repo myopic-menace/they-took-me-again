@@ -1428,7 +1428,7 @@ func people(p: String) -> void:
 			pl.person("Kiran", 111.4, 28.5, 0)
 			pl.person("Wanda", 12.4, 56.9, 0)
 			pl.person("Dot", 37.3, 59.0, 270)
-			if not night and ch < 4:
+			if ch < 4 and (not night or Hours.whole()) or ch == 4 and not at_least("tail"): # and then he's bowling
 				pl.person("Regular Steve", 47.4, 35.0, 0)
 			if ch == 1:
 				pl.person("Brad", 41.0, 60.6, 0, "point")
