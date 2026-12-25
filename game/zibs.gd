@@ -50,7 +50,7 @@ const LOOKS := {
 	"coatman": "Contestant one. It hasn't moved. It's in its HEAD.",
 	"contoilet": "\"HUMANS\" and \"OTHER\". ...It's a TRICK.",
 }
-const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal."]
+const SHRUGS := ["It's probably nothing. That's what they WANT.", "I'll look that up. When I get home. Soon.", "Outside is so big. Who's it all FOR?", "I've read about these.", "Normal. SUSPICIOUSLY normal.", "I'll put that down as \"unexplained\". With a question mark. Two.", "There's a whole forum about those. It's mostly me.", "I'm not touching it. It might be a tradition.", "I should've brought gloves. And a different pair of gloves.", "Everything here is so close to the GROUND."]
 const ACTUALLYS := ["Well, ACTUALLY, it's a Homo sapiens. Sapiens means \"with pants\".", "A common misconception. They have two eyes. TWO.", "There are nine kinds of human. One: Kevin.", "First, some background on the elbow.", "I'll keep it brief. It began with a duck.", "It's pronounced \"Ohio\". I have a chart."]
 const FILES := "My files are at home. On the wall. With the string."
 

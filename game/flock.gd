@@ -11,7 +11,7 @@ const LOOKS := {
 	"nbush": "This bush has knees.", "redphone": "Loud egg.", "bradvan": "Slept on it. Did other things on it.", "bench": "Mine.", "tree": "Tall. Dirty. Full of cousins.", "helium": "Bird food? No. Bad.", "pump": "Not a drink. Checked.",
 	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
-const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses."]
+const SHRUGS := ["Not bread.", "Mine.", "I'll allow it.", "Fought it. Won.", "Hm. No.", "Looks at me. I look at it. It loses.", "Seen it from above. Better.", "Could sit on it. Won't.", "That's going to be mine later.", "Shiny. Not shiny enough.", "Turned my back on it. That's an insult."]
 const ACTUALLYS := ["HONK."]
 const FILES := "No pockets."
 const CRUSTS := [[37.0, 47.0], [40.6, 46.8], [39.0, 49.2], [41.6, 48.3], [36.3, 48.6]]

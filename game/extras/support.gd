@@ -21,7 +21,7 @@ const LOOKS := {
 }
 const MEDALS := {"tookme": ["Not The Only One", "There's five of us. There's CAKE. I've been doing this on my OWN.", "Find out who's making it up, on a Tuesday."]}
 ## What they make of things, when he's one of them (see Story.other)
-const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been BIGGER.", "They had one of those. They had one of everything."]
+const SHRUGS := ["Oh, that's nice.", "I didn't look at that properly. I was on my way somewhere.", "I don't remember that bit very well. It might have been BIGGER.", "They had one of those. They had one of everything.", "Now that I think about it, there might've been two of them.", "I've told people about that. They always ask about the wrong part.", "It was just like that. Or it was at my cousin's house.", "I meant to ask somebody about that at the time.", "That was nice. I'd forgotten that."]
 const ACTUALLYS := ["I don't like to go on.", "Anyway. Where was I?", "I told my sister this one. She put the phone down."]
 const HINTS := {}
 const FILES := "I didn't keep notes. I just REMEMBER it."

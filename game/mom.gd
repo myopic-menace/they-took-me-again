@@ -58,7 +58,7 @@ const LOOKS := {
 	"zibdown": "It's dark down there. Somebody ought to put a boy in it.",
 	"contube": "No, thank you. I get dizzy on an escalator.",
 }
-const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that."]
+const SHRUGS := ["Well, isn't that something.", "I'll just give that a wipe.", "That needs a coaster.", "I'm sure it's very good, hon. I don't know what it IS.", "Somebody's put work into that.", "I had one of those. Somebody sat on it.", "That's lovely. It could stand to be somewhere else.", "Somebody's proud of that. You can always tell.", "I won't touch it, hon. I'll just move it an inch.", "That'll be there when I get back.", "My knees have an opinion about that."]
 const ACTUALLYS := ["I don't like to say anything. But since you ASK.", "My sister had one of those. It was her hip, in the end.", "You'll want a cardigan. It turns.", "It's all in the wrist, hon. And the grudge.", "I'm not telling you how to do it. I'm just going to stand HERE.", "You know what'd fix that? A lid."]
 const FILES := "I've got my purse, hon. That's all the files I need."
 const TEAM := {"@Wanda, 1989": "b_wanda", "@Ida, 1989": "b_ida", "@Walt, 1989": "b_walt"}
