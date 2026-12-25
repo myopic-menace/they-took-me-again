@@ -344,6 +344,24 @@ func finish() -> void:
 			add_child(mi)
 
 
+## The pattern to draw a square of ground with. A road that goes north to south is 24 in place of 7, so that the snow on it gets
+## tire tracks the way the cars go.
+func _laid(i: int, j: int, p: int) -> int:
+	if p != 7: return p
+	var across := 1
+	var along := 1
+	for q: int in [-1, 1]:
+		var k := i + q
+		while across <= 6 and k >= x0 and k < x0 + w and _ground_p[tile(k, j)] == 7:
+			across += 1
+			k += q
+		k = j + q
+		while along <= 7 and k >= z0 and k < z0 + d and _ground_p[tile(i, k)] == 7:
+			along += 1
+			k += q
+	return 24 if across <= 6 and along > across else 7
+
+
 func _make_ground() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key)
@@ -359,7 +377,7 @@ func _make_ground() -> void:
 					var p := _ground_p[n]
 					var long := 1 # as far as it's all the same
 					while i + long < mini(cx + 32, x0 + w) and _ground_p[n + long] == p and _ground_c[n + long] == c: long += 1
-					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, p, 0.0, Vector2(i, -j - 1))
+					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, _laid(i, j, p), 0.0, Vector2(i, -j - 1))
 					if p == 6 and c.a > 0.0:
 						for q in long:
 							if room_at[n + q] < 0 and rng.randf() < 0.3:
@@ -383,7 +401,7 @@ func _make_beyond() -> void:
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, _laid(i, j, p), 0.0, Vector2(x, -z - dd))
 	var x1 := x0 + w
 	var z1 := z0 + d
 	for i in range(x0, x1):

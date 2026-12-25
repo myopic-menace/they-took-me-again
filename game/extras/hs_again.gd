@@ -110,6 +110,23 @@ const INSIDE := {
 	"hs_fish_drawer": "The lease has got two signatures. One's just a wet SPOT. It's been notarized.",
 	"hs_fish_aunt": "The fish is in the middle of the picture. She's sort of off to the SIDE. She knew who she was leaving it to.",
 	"hs_fish_table": "There's a place card on the little one. \"MR. P.\" Cecil does the cooking. Mr. Prentiss does the LOOKING.",
+	"hs_sitter_couch": "I looked under the cushion. There's an IOU for a nickel. It's from HER, to THEM.",
+	"hs_sitter_rules": "\"4. ONE THING AT A TIME.\" \"5. DON'T ANSWER THE PHONE AS THEM.\" The last two are in different handwriting.",
+	"hs_sitter_ivy": "It's got a foot in the kitchen. It didn't ask ANYBODY.",
+	"hs_sitter_chair": "It looks very comfortable. I kept my hands behind my BACK.",
+	"hs_sitter_drawers": "I knocked on the empty one. It's got a nice sound. It's READY.",
+	"hs_lift_stool": "I sat on it. I said \"Third floor.\" It just comes OUT of you.",
+	"hs_lift_coat": "The buttons say \"HADLEY'S.\" He shines them. The store's a parking lot now.",
+	"hs_lift_photo": "I looked closer. He's holding the door for the PHOTOGRAPHER.",
+	"hs_museum_page": "I had a dentist on a Thursday once. I bet I got theirs.",
+	"hs_museum_chair": "I got down level with the seat. It DOES look comfortable. I can see how it made the news.",
+	"hs_museum_supper": "There's only room for two of the plates. She's ironed all five NAPKINS.",
+	"hs_museum_files": "\"THINGS LOST: ONE GLOVE. THINGS FOUND: ONE GLOVE.\" I read that twice.",
+	"hs_museum_lamp": "I timed it. It's been on for years. And the power company's never said a WORD.",
+	"hs_weather_coats": "It's moved a foot to the left. That's the jet stream. Or it's the CAT. He hasn't got a cat.",
+	"hs_weather_tv": "He's just winked at somebody off to the side. That's Channel Six for \"RAIN.\"",
+	"hs_weather_logs": "\"HALL: DARK. HALL: DARK. HALL: DARK.\" You can't say he isn't THOROUGH.",
+	"hs_weather_chair": "Sixty nine on the left. Seventy on the right. There's a storm in the MIDDLE of that.",
 }
 
 

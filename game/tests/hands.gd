@@ -456,7 +456,7 @@ func standing() -> void:
 	G.cred = 250
 	await frames(4)
 	g.ui._news_at = 0
-	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" told: int = g.ui._later.filter(func(q: Array) -> bool: return "Quoted" in q[0]).size() # up already, or waiting for room
+	var told: int = g.ui._later.filter(func(q: Array) -> bool: return "Quoted" in q[0]).size() # up already, or waiting for room
 	for l: Label in g.ui.toasts.find_children("*", "Label", true, false): told += int("Quoted" in l.text)
 	check(int(Standing.box().get("rank", 0)) == 4 and "cr_press" in G.owned and told == 1, "an old save gets its rank at once, and one notice about it")
 	G.cred = 299
@@ -1465,6 +1465,7 @@ func locks() -> void:
 		check(not shut.call(), "nor when he comes back in there")
 		g.norb.position = g.place.nearest_free(g.place.spots.values()[0])
 		for go in 5: # somebody may have been on the way in
+			await read_on() # or somebody may have started talking to him, and no door shuts in the middle of that
 			if q.has("empty"): # once they've all gone home
 				for who: String in g.place.folk.keys():
 					if (q["in"] as Rect2).has_point(Vector2(g.place.folk[who].position.x, g.place.folk[who].position.z)):

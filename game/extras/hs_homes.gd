@@ -44,6 +44,10 @@ const HOMES := {
 		"side": {"z": 5, "name": "The hall", "verb": "Knock", "says": ["\"WET PAINT.\" The sign's dry. The sign's been PAINTED.", "There's a brush balanced on top of it. That's either a trap or a very busy WOMAN."]}},
 	"fish": {"style": "salt", "paint": 7, "mat": "WIPE\nYOUR FINS", "room": "Mr. Prentiss's front room", "f": ["5e6e6a", 4], "w": ["8ab0b0", 8],
 		"side": {"z": 5, "name": "The owner's rooms", "verb": "Knock", "says": ["\"MR. PRENTISS. PRIVATE.\" He's got the best room in the house, and he can't get to it.", "Cecil's never been in. He says it's in the LEASE."]}},
+	"sitter": {"style": "cottage", "paint": 3, "mat": "THE\nHALLORANS", "room": "The Hallorans' front room", "f": ["846848", 1], "w": ["c0b8a0", 0]},
+	"lift": {"style": "tudor", "paint": 5, "mat": "WATCH\nYOUR STEP", "room": "The first floor", "f": ["5e4434", 1], "w": ["a88a70", 8]},
+	"museum": {"style": "brick", "paint": 9, "mat": "OPEN\n(QUIETLY)", "room": "The museum", "f": ["7a6048", 1], "w": ["b4bca4", 0]},
+	"weather": {"style": "cabin", "paint": 1, "mat": "MILD", "room": "Channel Otha", "f": ["7e6044", 1], "w": ["a8b8c4", 0]},
 }
 const LOOKS := {
 	"Hollis": {"skin": "e0b090", "hair": "8a6a4a", "hair_style": "short", "beard": "full", "top": "6a8a9a", "pat": 16, "legs": "4a4a58", "tall": 1.02, "belly": 0.3},
@@ -159,6 +163,7 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 	if HOMES.has(home):
 		HsIn2.fit(home, r)
 		HsIn3.fit(home, r)
+		HsIn4.fit(home, r)
 	for f: GDScript in Extras.having("inside"):
 		if f.get_script_constant_map().get("INSIDES", {}).has(home): f.call("inside", home, r)
 
@@ -227,6 +232,7 @@ static func people(p: Place) -> void:
 		HsIn1.fill(home, r)
 		HsIn2.fill(home, r)
 		HsIn3.fill(home, r)
+		HsIn4.fill(home, r)
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -242,7 +248,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 static func verb(id: String) -> String:
 	if not id.begins_with("hs_"): return ""
-	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, HsIn3.VERBS.get(id, "")))
+	return HsIn1.VERBS.get(id, HsIn2.VERBS.get(id, HsIn3.VERBS.get(id, HsIn4.VERBS.get(id, ""))))
 
 
 static func use(s: Story, id: String) -> bool:
@@ -251,17 +257,17 @@ static func use(s: Story, id: String) -> bool:
 	if more != "":
 		s.g.bark(more)
 		return true
-	return await HsIn1.go(s, id) or await HsIn2.go(s, id) or await HsIn3.go(s, id)
+	return await HsIn1.go(s, id) or await HsIn2.go(s, id) or await HsIn3.go(s, id) or await HsIn4.go(s, id)
 
 
 ## Whether it's somebody who lives in one of these.
-static func mine(who: String) -> bool: return LOOKS.has(who) or HsIn3.LOOKS.has(who)
+static func mine(who: String) -> bool: return LOOKS.has(who) or HsIn3.LOOKS.has(who) or HsIn4.LOOKS.has(who)
 
 
 static func hello(s: Story, who: String) -> bool:
 	if not mine(who): return false
 	s.g.face(s.g.place.folk[who], s.g.norb)
-	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who) or await HsIn3.meet(s, who)
+	return await HsIn1.meet(s, who) or await HsIn2.meet(s, who) or await HsIn3.meet(s, who) or await HsIn4.meet(s, who)
 
 
 ## The next thing somebody has to say. The first is only said once, and the others come round again.
@@ -307,6 +313,16 @@ static func _visit(g: Game, home: String) -> void:
 		if go % 2 == 1: # out, and back in
 			g.norb.position = p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0))
 			for i in 40: await g.get_tree().process_frame
+	g.norb.position = p.nearest_free(Vector3(from.x, 0, rect.end.y + 3.0)) # in from the street, with the lights on
+	g.set_hour(20.0, true)
+	for i in 90: await g.get_tree().process_frame
+	var lit := func() -> bool: return p.get_meta("hs_lamps", []).any(func(q: Array) -> bool: return q[0] == h.id and (q[1].visible or q[2].visible))
+	if p.inside_house == "" and not lit.call(): bad.call("nobody puts a light on")
+	g.norb.position = from
+	for i in 6: await g.get_tree().process_frame
+	if p.inside_house == h.id and lit.call(): bad.call("the lit windows stay up without a wall")
+	if p.inside_house != h.id: bad.call("he walked in, and he isn't inside")
+	g.set_hour(12.0, true)
 	if home == "lava": await HsIn1.cross(g, bad)
 	for id: String in HsAgain.INSIDE:
 		if id.begins_with("hs_%s_" % home) and int(p.things.get(id, {}).get("again", 0)) < 2: bad.call("there's no %s to say a second thing about" % id)
