@@ -417,7 +417,7 @@ static func name_(s: Story, who: String) -> void:
 			G.save()
 			return
 		var by: String = c.by if c.by != "" else NOBODY[int(c.nobody)][0].capitalize()
-		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard come for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little FACE on it."]])
+		await s._case_talk([["Sheriff Buckley", "That's two. I'll put it down as swamp gas."], ["Norb", "They're still OUT there."], ["Sheriff Buckley", "There's a postcard here for you."], ["Norb", "\"DEAR NORB. IT WAS ME. HA HA. LOVE, %s.\"" % by.to_upper()], ["Norb", "...They've drawn a little FACE on it."]])
 		G.petty.gone = int(G.petty.gone) + 1
 		G.petty.streak = 0
 		_close(s)
@@ -440,8 +440,8 @@ static func name_(s: Story, who: String) -> void:
 	Traits.learn("detect", 6.0 if first else 3.0)
 	_close(s)
 	Sound.play("win")
-	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First go. That's %d in a row." % int(G.petty.streak) if first else "Second go. It still counts. I've checked.", UI.AMBER)
-	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. It was MOIST.", UI.GREEN)
+	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First try. That's %d in a row." % int(G.petty.streak) if first else "Second try. It still counts. I've checked.", UI.AMBER)
+	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. There was a handshake. He held ON.", UI.GREEN)
 	if solved() >= 5 and "sleuthfedora" not in G.owned: await s._new_hat("sleuthfedora")
 	G.save()
 

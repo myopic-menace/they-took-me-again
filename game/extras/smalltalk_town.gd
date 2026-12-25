@@ -437,7 +437,7 @@ const PASSING := {
 		["Somebody's kid asked me where the restrooms were. I KNEW. I've still got it."]],
 	"Clown On A Break": [
 		["I went to a party last week. As a guest. They kept waiting."],
-		["These aren't big shoes. I've got big feet. Nobody's ever asked."],
+		["These aren't big shoes. I've got big feet. Everybody blames the shoes."],
 		["The flower squirts. I've been trying to water it."],
 		["I took the nose off for a minute. A lady screamed. I put it back on. She screamed again."]],
 	"Goldfish Winner": [

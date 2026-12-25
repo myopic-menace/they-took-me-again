@@ -76,7 +76,7 @@ const SETS := {
 			["Throw in the sandwich.", "It floated. Nothing came up for it. What sort of monster doesn't like EGG SALAD?"],
 			["\"I don't believe in you!\"", "Something under the water went CLANK. She heard me. She's HURT."],
 			["Knock on the lake. With a paddle.", "It knocked back. It sounded like a hubcap. Lakes don't have HUBCAPS."],
-			["Read her the sign.", "\"No monster.\" There was a long, slow bubble. It smelled of paint."]],
+			["Read her the sign.", "\"No monster.\" There was a long, slow bubble. It smelled like paint."]],
 		"last": "She clanks, she doesn't eat, and she won't come when she's called. I'm going to have to go out THERE."},
 	"butter": {"kind": "pairs", "title": "WHOSE WRITING IS THAT?", "ask": "They didn't sign them. They didn't have to.",
 		"left": ["\"Norbert. 9:04 AM. Voted. 9:05 AM. Still in robe.\"", "\"One Norbert. To be returned by Monday.\"", "\"HUMAN NORBERT. HE IS VERY NORMAL. I WOULD KNOW.\"", "\"Norb, hon. And tell him he's too thin.\"", "\"Put me down for swamp gas. No. Put me down for the boy.\""],

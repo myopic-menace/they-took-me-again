@@ -189,7 +189,7 @@ static func _oodle(p: Place) -> void:
 	p.put("up_case", 75.6, 38.4, 0, {}, u("up_case", "The Security counter", "", {"reach": 1.9}))
 	for i in 3: p.put("up_till", 48.6 + i * 3.0, 42.8, 0, {"n": i + 1, "on": 1 if i == 1 else 0}, {} if i != 1 else u("up_till", "Checkout two", "It's the only one that's open. It's got nobody at it. There are three checkouts and they've agreed on NOBODY."))
 	p.put("up_self", 57.6, 41.6, 0, {}, u("up_self", "Self checkout", ["\"UNEXPECTED PERSON IN THE BAGGING AREA.\" That's the most anybody's ever UNDERSTOOD me.", "\"PLEASE WAIT FOR ASSISTANCE.\" I've been waiting for assistance since 1994.", "\"HAVE YOU BROUGHT YOUR OWN BAG?\" ...I'm WEARING it."]))
-	for q: Array in [[65.4, 42.6, 0, "BUY ONE.\nTHAT'S IT."], [68.6, 42.6, 0, "WAS $5.\nWAS."], [66.4, 39.0, 90, ""]]: p.put("up_pallet", q[0], q[1], q[2], {"t": q[3]}, {} if q[3] != "WAS $5.\nWAS." else u("up_deal", "Special offer", "\"WAS $5. WAS.\" It doesn't say what it IS. I respect that. That's a sign that's keeping its options OPEN."))
+	for q: Array in [[65.4, 42.6, 0, "BUY ONE.\nTHAT'S IT."], [68.6, 42.6, 0, "WAS $5.\nWAS."], [66.4, 39.0, 90, ""]]: p.put("up_pallet", q[0], q[1], q[2], {"t": q[3]}, {} if q[3] != "WAS $5.\nWAS." else u("up_deal", "Special offer", "\"WAS $5. WAS.\" It doesn't say what it IS. That's a sign that's keeping its options OPEN."))
 	for x: float in [49.0, 55.0, 61.0, 67.0, 75.6]:
 		p.put("tube", x, 32.0 if x < 70.0 else 31.0, 0, {}, {"free": true})
 		p.put("tube", x, 42.0, 0, {}, {"free": true})

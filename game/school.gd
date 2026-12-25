@@ -58,7 +58,7 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 1.0)
 			await g.wait(0.7)
-			await say("Norb", "Pudding Falls High. It's smaller. It's dark. It STILL smells of dodgeball.")
+			await say("Norb", "Pudding Falls High. It's smaller. It's dark. It STILL smells like dodgeball.")
 			Sound.play("ring")
 			await g.wait(0.6)
 			await say("The PA", "WOULD NORBERT PLUNKETT PLEASE REPORT TO ROOM THREE.")
