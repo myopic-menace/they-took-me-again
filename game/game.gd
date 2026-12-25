@@ -1549,7 +1549,7 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	run = run and G.fizz > 0.05 and Wind.can(self)
+	run = run and (G.fizz > 0.05 or G.hero != "Norb") and Wind.can(self)
 	if Bike.on:
 		Bike.ride(self, dt, run)
 		return
@@ -1597,6 +1597,7 @@ func _move(dt: float) -> void:
 		_idle = 0.0
 		if run and norb.speed > 2.8:
 			_puffing = true
+		if run and norb.speed > 2.8 and G.hero == "Norb": # nobody else runs on his soda
 			G.fizz = maxf(0.0, G.fizz - dt * 0.006 * Traits.thirst() * Moods.running() * (1.0 - Traits.level("cardio") * 0.05))
 			Traits.learn("cardio", dt * 0.25)
 		if norb.sneaking and norb.speed > 0.5:
@@ -1744,6 +1745,11 @@ func use(id: String) -> void:
 
 func _moods(dt: float) -> void:
 	_mood_t -= dt
+	if G.hero != "Norb": # how he's doing keeps till he's back
+		if _mood_t <= 0.0:
+			_mood_t = 0.5
+			ui.show_moods([])
+		return
 	if norb.pose in ["sit", "type"]:
 		Traits.learn("sit", dt * 0.4)
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())

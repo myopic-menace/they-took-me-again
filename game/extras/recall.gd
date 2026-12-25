@@ -205,7 +205,7 @@ static func robot(g: Game) -> void:
 	var ids := g.story.steps.map(func(q: Dictionary) -> String: return q.id)
 	for q: Array in STORY:
 		if q[0] not in ids: push_error("ROBOT FAILED: there's no step %s" % q[0])
-	for k: String in LATER.map(func(q: Array) -> String: return q[0]):
+	for k: String in LATER.map(func(q: Array) -> String: return q[0]).slice(0, -1): # the last one has no page of its own
 		if Cases.find(k).is_empty(): push_error("ROBOT FAILED: there's no case %s" % k)
 	if so_far(g, 99).size() < STORY.size(): push_error("ROBOT FAILED: he's forgotten something: %d" % so_far(g, 99).size())
 	var was := G.step
