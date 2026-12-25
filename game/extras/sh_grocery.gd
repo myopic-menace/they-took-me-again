@@ -29,7 +29,7 @@ const TALK := [[["Norb", "How do they get the holes in the cheese?"], ["Geneva",
 
 ## id: [what it is, what he says with nothing on the list from here, and what there is. The labels are what the notes are about.]
 const AISLES := {
-	"ce": ["Cereal", ["The cartoon on that box is looking at the OTHER box. They know each other.", "\"PART OF A COMPLETE BREAKFAST.\" Which PART? They won't say."], ["Sugar Comets (free whistle inside)", "Sensible Comets, no sugar (free whistle inside)", "Plain flakes (family size)", "Plain flakes (for one)", "Oat circles (they're square)"]],
+	"ce": ["Cereal", ["The cartoon on that box is looking at the OTHER box. They know each other.", "\"PART OF A COMPLETE BREAKFAST.\" Which part? They won't say."], ["Sugar Comets (free whistle inside)", "Sensible Comets, no sugar (free whistle inside)", "Plain flakes (family size)", "Plain flakes (for one)", "Oat circles (they're square)"]],
 	"ca": ["Cans", ["They've turned all the labels to face the front. Except one.", "Creamed corn. They took corn, which was already fine."], ["Peach halves", "Peach quarters", "Peaches, whole", "Beans, plain", "Beans, spicy"]],
 	"ba": ["Baking", ["It's all powder, in this aisle. They only know which is which by the bags.", "Vanilla costs more than the cake. Somebody in vanilla is doing very well."], ["Flour, white", "Flour, brown", "Sugar", "Powdered sugar", "Birthday candles"]],
 	"ho": ["Soap and paper", ["This paper's \"twice as strong\". As what?", "Mountain Fresh. I've smelled a mountain. It's mostly rock."], ["Paper towels, one roll", "Paper towels, twelve rolls", "Dish soap (lemon)", "Dish soap (no smell)", "A light bulb"]],
@@ -67,7 +67,7 @@ static func street(p: Place) -> void:
 static func build(p: Place, x: int, z: int) -> void:
 	p.house("sh_gr", x, z, W, D, {"c": INFO.wall, "p": 9, "rc": INFO.roof, "roof": "flat"})
 	p.room("sh_gr", INFO.name, x, z + BACK, W, D - BACK, Color(INFO.floor), INFO.floor_p, Color(INFO.paint), 0)
-	Closed.area(p, "sh_gr", Rect2i(x, z, W, BACK), {"name": "The stock room", "door": [x + 22, z + BACK, 0], "id": "gr_staff", "t": "STAFF", "says": ["\"EMPLOYEES ONLY.\" It's a swinging door. It isn't swinging for ME.", "It opened a crack. It's all black in there. Somebody said, \"We're out of those.\" I hadn't asked.", "I pushed. It pushed back. Very politely."]})
+	Closed.area(p, "sh_gr", Rect2i(x, z, W, BACK), {"name": "The stock room", "door": [x + 22, z + BACK, 0], "id": "gr_staff", "t": "STAFF", "says": ["\"EMPLOYEES ONLY.\" It's a swinging door. It isn't swinging for me.", "It opened a crack. It's all black in there. Somebody said, \"We're out of those.\" I hadn't asked.", "I pushed. It pushed back. Very politely."]})
 	p.door(x + DOOR, z + D, 0, {"id": "sh_gr_door", "name": INFO.name, "c": INFO.trim})
 	for i: int in [1, 6, 15, 20]: p.window(x + i, z + D, 0, 4)
 	p.window(x + W, z + 7, 1, 4)

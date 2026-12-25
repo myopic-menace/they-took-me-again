@@ -7,10 +7,10 @@ extends RefCounted
 ## Sides.sub("sd_inch"): how far he's got, a key each, see step(). west {arnie, craig, field}: which of the three he's measured. named (she's told him the name).
 
 const SIDE := {"id": "sd_inch", "n": 1.9, "long": true, "title": "Inches", "sticker": "idea",
-	"lead": "I've been six foot since I was NINETEEN. The strip on Dot's door says I'm five foot eight. Somebody's got four of my inches.",
+	"lead": "I've been six foot since I was nineteen. The strip on Dot's door says I'm five foot eight. Somebody's got four of my inches.",
 	"truth": "Nobody took them. The whole town's two inches short, and everybody's been standing up straight so nobody'd notice."}
 const NAMES := {}
-const FACTS := ["A foot was somebody's FOOT, once. Nobody ever says whose. I'd want to be TOLD.", "Every ruler was measured with another ruler. You go back far enough, and there's just a man with his hands apart."]
+const FACTS := ["A foot was somebody's FOOT, once. Nobody ever says whose. I'd want to be told.", "Every ruler was measured with another ruler. You go back far enough, and there's just a man with his hands apart."]
 
 const JAN := "Jogging Janice, at the field"
 const TAPE := "Man With A Tape Measure, at the gate"
@@ -64,7 +64,7 @@ static func point(l: Array) -> String:
 
 static func note() -> Dictionary:
 	match step():
-		"marks": return {"hint": "I'm six foot at HOME. It's on the kitchen door frame, in Mother's writing. I'm going to go and stand by it.", "at": "sd_in_marks"}
+		"marks": return {"hint": "I'm six foot at home. It's on the kitchen door frame, in Mother's writing. I'm going to go and stand by it.", "at": "sd_in_marks"}
 		"strip": return {"hint": "I've got Mother's good yardstick. Now I'm going to measure the strip on DOT'S door.", "at": "sd_in_strip"}
 		"west":
 			var l: Array = []
@@ -74,10 +74,10 @@ static func note() -> Dictionary:
 				l.append(q[1])
 				if at == "" or Game.me.norb != null and Game.me.place.things.has(at) and Game.me.place.things.has(point(q[2])) and _far(point(q[2])) < _far(at): at = point(q[2])
 			return {"hint": "Three things in town have got their size WRITTEN on them. " + ". ".join(l.map(func(t: String) -> String: return t.left(1).to_upper() + t.substr(1))) + ".", "at": at}
-		"sort": return {"hint": "I've got it all written down. I've only got to stand still for a minute and THINK."}
+		"sort": return {"hint": "I've got it all written down. I've only got to stand still for a minute and think."}
 		"gate": return {"hint": "There's a man with a tape measure who gets pie. He's hanging a gate, at the community garden. That's Noodle Street, the far EAST end. (By day.)", "at": point(["@" + TAPE, "sd_in_gate"])}
 		"fire": return {"hint": "One of his pies had a little fire hat in it. The fire station's on Biscuit Street, the far east end. (By day.)", "at": point(["@" + GLAD, "cv_fire_out"])}
-		"court": return {"hint": "I've got eight paint sticks, for the Sheriff's HEELS. He's on the courthouse steps, on Gravy Boulevard. The east end. (By day.)", "at": point(["@" + DALE, "cv_court_out"])}
+		"court": return {"hint": "I've got eight paint sticks, for the Sheriff's heels. He's on the courthouse steps, on Gravy Boulevard. The east end. (By day.)", "at": point(["@" + DALE, "cv_court_out"])}
 		"store": return {"hint": "The very first yardstick's on the wall at Grommet & Daughter. Maple Street, downtown." + ("" if Shops.open("hw") else " It opens at 7 AM."), "at": point(["@Birdie", "sh_hw_door"])}
 	return {"hint": "So how tall am I? There's a door frame at home that's got some EXPLAINING to do.", "at": "sd_in_marks"}
 
@@ -88,16 +88,16 @@ static func _far(id: String) -> float: return Game.me.place.things[id].at.distan
 static func got() -> Array:
 	var l: Array = ["The strip on Dot's door: I'm five foot eight. It came from CINCINNATI."]
 	if has("stick"): l.append("The door frame at home: I'm six foot. Same as always.")
-	if has("strip"): l.append("I measured the strip with Mother's yardstick. Its six foot is six foot FOUR.")
+	if has("strip"): l.append("I measured the strip with Mother's yardstick. Its six foot is six foot four.")
 	if been("arnie"): l.append("Arnie's ball: four foot, by the yardstick. A man from Florida said three foot nine. Arnie gave him a glass of water.")
 	if been("craig"): l.append("Craig's two hoops: they both say ten foot. One's higher. He's only good on the OLD one.")
 	if been("field"): l.append("The football field: a hundred yards, by the yardstick. Janice ran it in ten seconds. The Olympics asked what kind of WATCH she had.")
-	if has("sort"): l.append("Everything from Pudding Falls is right. Everything from anywhere ELSE is too big. It isn't the things. It's the STICK.")
+	if has("sort"): l.append("Everything from Pudding Falls is right. Everything from anywhere ELSE is too big. It isn't the things. It's the stick.")
 	if has("gate"): l.append("The man with the tape measure isn't broken. Every yard in town is two inches short. Whenever he tells somebody, he gets a pie.")
-	if has("fire"): l.append("Gladys: there was a MEETING. There's somebody it would finish, if they heard.")
+	if has("fire"): l.append("Gladys: there was a meeting. There's somebody it would finish, if they heard.")
 	if has("court"): l.append("On the back of the stick: \"COMPLIMENTS OF GROMMET & DAUGHTER.\" The whole town voted not to tell Birdie.")
 	if has("horse"): l.append("Her dad cut two inches off the yardstick, so a horse wouldn't rock. She's always known. I'm NOT to tell them she knows.")
-	if over(): l.append("Me: five foot NINE. It's in Mother's writing. On both sides.")
+	if over(): l.append("Me: five foot nine. It's in Mother's writing. On both sides.")
 	return l
 
 
@@ -186,28 +186,28 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"sd_in_strip":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _begin(g)
-			elif over(): g.bark(Fresh.of(["Somebody's written \"6 FT\" on it, in ballpoint. Four inches down from the other one. It's DOT'S writing.", "I'm six foot. It's in PEN."]))
+			elif over(): g.bark(Fresh.of(["Somebody's written \"6 FT\" on it, in ballpoint. Four inches down from the other one. It's DOT'S writing.", "I'm six foot. It's in pen."]))
 			elif on("strip"): await _strip(g)
-			else: g.bark("\"5, 8.\" It isn't even SORRY.")
+			else: g.bark("\"5, 8.\" It isn't even sorry.")
 		"sd_in_marks":
 			if on("marks"): await _marks(g)
 			elif on("home"): await _home(g)
-			elif over(): g.bark(Fresh.of(["Five foot NINE. On both sides. I check it when I go by.", "There's room above it. She's LEFT room."]))
-			else: g.bark("Six foot. In pencil, with the DATE. That's a legal document.")
+			elif over(): g.bark(Fresh.of(["Five foot nine. On both sides. I check it when I go by.", "There's room above it. She's LEFT room."]))
+			else: g.bark("Six foot. In pencil, with the date. That's a legal document.")
 		"sd_in_hoops":
 			if on("west") and not been("craig"): await _craig(g)
 			else: g.bark(Fresh.of(["\"10 FT.\" And \"10 FT.\" They're not even LOOKING at each other.", "The old one's got a net like a sock. He loves that net."]))
 		"sd_in_gate":
 			if on("gate") and g.place.folk.has(TAPE): await _gate(g)
-			elif has("horse"): g.bark(Fresh.of(["It SHUTS. There's a little sign on it. \"THIRTY SIX INCHES. LOCAL.\"", "He's done it. It took nine years, and a hinge."]))
-			else: g.bark("It's a gate. It's leaning on the hole it's supposed to go IN." + (" There's nobody here at night." if on("gate") and not light() else ""))
+			elif has("horse"): g.bark(Fresh.of(["It shuts. There's a little sign on it. \"THIRTY SIX INCHES. LOCAL.\"", "He's done it. It took nine years, and a hinge."]))
+			else: g.bark("It's a gate. It's leaning on the hole it's supposed to go in." + (" There's nobody here at night." if on("gate") and not light() else ""))
 		"sd_in_master":
 			if on("store"): await _store(g)
 			else: g.bark("That's the first one. Everybody's came off THAT one." if has("horse") else "It's a yardstick. It's got a NAIL of its own. That's respect.")
 		"sd_in_bench":
 			if on("store"): await _store(g)
 			elif not over(): g.bark("It's a workbench. It's got a coat on it, and a box of tools. It's a bit LOW, for a workbench." if not has("horse") else "He's looking at me. ...He's got a VISE for a nose.")
-			else: g.bark(Fresh.of(["He's got a mane now. It's yarn. There's a sign round his neck. \"NOT A WORKBENCH.\"", "He doesn't rock. I CHECKED."]))
+			else: g.bark(Fresh.of(["He's got a mane now. It's yarn. There's a sign round his neck. \"NOT A WORKBENCH.\"", "He doesn't rock. I checked."]))
 	return true
 
 
@@ -256,11 +256,11 @@ static func _marks(g: Game) -> void:
 	g.norb.turn(deg_to_rad(90))
 	await g.talk([["Norb", "Mother! I need a witness. And a book."], ["Mom", "Stand up straight, hon."]])
 	Sound.play("bonk", -8.0)
-	await g.talk([["Mom", "Six foot. Same as always."], ["Norb", "I'm six foot HERE, and I'm five foot eight at the gas station. That's forty yards. I'm losing an inch every ten YARDS."], ["Mom", "Oh, dear."], ["Norb", "If I'd ever gone to Chicago, there'd have been nothing LEFT of me."], ["Mom", "Is that why you never went, sweetie?"], ["Norb", "..."], ["Norb", "It is NOW."],
+	await g.talk([["Mom", "Six foot. Same as always."], ["Norb", "I'm six foot HERE, and I'm five foot eight at the gas station. That's forty yards. I'm losing an inch every ten yards."], ["Mom", "Oh, dear."], ["Norb", "If I'd ever gone to Chicago, there'd have been nothing LEFT of me."], ["Mom", "Is that why you never went, sweetie?"], ["Norb", "..."], ["Norb", "It is now."],
 		["Norb", "I need to measure that door. Have we got a yardstick?"], ["Mom", "Which one, hon? There's the good one, and there's the one for pants."], ["Norb", "The GOOD one. It's evidence."], ["Mom", "That's what I thought you'd want."]])
 	sub()["stick"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "At home I'm six foot. It's in WRITING. I've got the good yardstick, and I'm going back to that door.")
+	Sides.found(g, SIDE.id, "At home I'm six foot. It's in writing. I've got the good yardstick, and I'm going back to that door.")
 
 
 static func _strip(g: Game) -> void:
@@ -269,13 +269,13 @@ static func _strip(g: Game) -> void:
 	if await g.play(Measure.new({"how": "up"})) <= 0.0:
 		g.loose()
 		return
-	await g.talk([["Norb", "That's six foot, on the stick. And the DOOR doesn't get to six foot till up HERE."], ["Norb", "There's four extra inches in this door. I KNOW those inches."], ["Dot", "You're standing in the way of the robbers."],
+	await g.talk([["Norb", "That's six foot, on the stick. And the DOOR doesn't get to six foot till up here."], ["Norb", "There's four extra inches in this door. I KNOW those inches."], ["Dot", "You're standing in the way of the robbers."],
 		["Norb", "They come off me, and they turn up on a door. What else in town's got its size written on it?"], ["Dot", "Arnie's rubber band ball, on Syrup Street. Four foot. Craig's hoop, down the west end of Maple. Ten."], ["Dot", "And the football field. That's a hundred yards, or it was."],
 		["Norb", "If they're taking inches off a FOOTBALL FIELD, they'd need a truck."], ["Dot", "Gum's sixty cents."]])
 	sub()["strip"] = true
 	people(g.place)
 	g.loose()
-	Sides.found(g, SIDE.id, "The door's six foot is six foot FOUR. Somebody's moving inches around this town. I'm going to measure everything.")
+	Sides.found(g, SIDE.id, "The door's six foot is six foot four. Somebody's moving inches around this town. I'm going to measure everything.")
 
 
 # ================================================================ the west side
@@ -291,38 +291,38 @@ static func _one(g: Game, k: String, words: String) -> void:
 
 static func _arnie(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "The chart says she's four foot. I've got to check."], ["Arnie", "No."], ["Norb", "It's only a NUMBER."], ["Arnie", "I had a man here from Florida. From the record people. He brought a tape measure, and it was broken."], ["Norb", "Broken HOW?"], ["Arnie", "It said three foot nine."],
+	await g.talk([["Norb", "The chart says she's four foot. I've got to check."], ["Arnie", "No."], ["Norb", "It's only a number."], ["Arnie", "I had a man here from Florida. From the record people. He brought a tape measure, and it was broken."], ["Norb", "Broken HOW?"], ["Arnie", "It said three foot nine."],
 		["Arnie", "He got quite upset. I gave him a glass of water, and he went home without it."], ["Norb", "Have you still got it?"], ["Arnie", "It's in that drawer. I don't like it looking at her."]])
 	if await g.play(Measure.new({"how": "wide"})) <= 0.0:
 		g.loose()
 		return
-	await g.talk([["Norb", "It says three foot nine. And Mother's stick says four."], ["Arnie", "Shh. Don't tell her."], ["Norb", "The BALL?"], ["Arnie", "..."], ["Arnie", "Her too."],
+	await g.talk([["Norb", "It says three foot nine. And Mother's stick says four."], ["Arnie", "Shh. Don't tell her."], ["Norb", "The ball?"], ["Arnie", "..."], ["Arnie", "Her too."],
 		["Norb", "How tall are you, Arnie?"], ["Arnie", "Six foot. My whole family's six foot."],
 		["Arnie", "There's another one, you know. Right here in town. Man with a broken tape. He's been hanging a gate at the community garden for nine years."], ["Norb", "What did you do?"], ["Arnie", "I gave him a pie. You give a man a pie, he stops talking."]])
-	await _one(g, "arnie", "Three foot nine, by the Florida tape. Four, by ours. And when Arnie met another man with a broken tape, he gave him a PIE.")
+	await _one(g, "arnie", "Three foot nine, by the Florida tape. Four, by ours. And when Arnie met another man with a broken tape, he gave him a pie.")
 	g.loose()
 
 
 static func _craig(g: Game) -> void:
 	g.lock()
 	g.cam(Vector3(HOOPS[0], 1.6, HOOPS[1] + 0.8), 9.0)
-	await g.talk([["Craig From School", "Hey! Norb! You came to see my hoops?"], ["Norb", "You've got TWO."], ["Craig From School", "That one came with the house. I'm unbelievable on it. So I sent away for a real one."], ["Norb", "They both say ten foot."], ["Craig From School", "They're both ten foot."], ["Norb", "They're not the same HEIGHT, Craig."], ["Craig From School", "It's the slope."], ["Norb", "There isn't a slope."], ["Craig From School", "...Go on. Throw one."]])
+	await g.talk([["Craig From School", "Hey! Norb! You came to see my hoops?"], ["Norb", "You've got two."], ["Craig From School", "That one came with the house. I'm unbelievable on it. So I sent away for a real one."], ["Norb", "They both say ten foot."], ["Craig From School", "They're both ten foot."], ["Norb", "They're not the same HEIGHT, Craig."], ["Craig From School", "It's the slope."], ["Norb", "There isn't a slope."], ["Craig From School", "...Go on. Throw one."]])
 	if await g.play(Toss.new()) <= 0.0:
 		g.cam_back()
 		g.loose()
 		return
 	await g.talk([["Norb", "I can't miss on the old one. And I can't even REACH the new one."], ["Craig From School", "Yeah. The new one's defective."], ["Norb", "How do you know it's the NEW one?"], ["Craig From School", "Because I'm good at basketball, Norb."],
-		["Norb", "How tall are you?"], ["Craig From School", "Six foot. Why, how tall are you?"], ["Norb", "It's under INVESTIGATION."],
+		["Norb", "How tall are you?"], ["Craig From School", "Six foot. Why, how tall are you?"], ["Norb", "It's under investigation."],
 		["Craig From School", "Hey. Don't tell anybody about the hoop. It'd break somebody's heart."], ["Norb", "Whose?"], ["Craig From School", "..."], ["Craig From School", "Mine, a little bit."]])
 	g.cam_back()
-	await _one(g, "craig", "Two hoops, and they both say ten foot. The new one's seven inches higher. Craig says it's DEFECTIVE.")
+	await _one(g, "craig", "Two hoops, and they both say ten foot. The new one's seven inches higher. Craig says it's defective.")
 	g.loose()
 
 
 static func _field(g: Game) -> void:
 	var p := g.place
 	g.lock()
-	await g.talk([["Jogging Janice", "Did you see that? A hundred yards! Ten seconds FLAT!"], ["Norb", "Is it a hundred, though? Has anybody checked it LATELY?"], ["Jogging Janice", "It's painted ON!"], ["Norb", "So's my door."], ["Norb", "I'm going to need you to stand on that end."]])
+	await g.talk([["Jogging Janice", "Did you see that? A hundred yards! Ten seconds FLAT!"], ["Norb", "Is it a hundred, though? Has anybody checked it lately?"], ["Jogging Janice", "It's painted ON!"], ["Norb", "So's my door."], ["Norb", "I'm going to need you to stand on that end."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	for i in 3:
@@ -332,7 +332,7 @@ static func _field(g: Game) -> void:
 	g.set_hour(minf(G.hour + 1.0, 18.5), true)
 	g.ui.fade(0.0, 0.6)
 	await g.wait(0.5)
-	await g.talk([["Norb", "Ninety eight. Ninety nine."], ["Norb", "A HUNDRED."], ["Norb", "It's exactly a hundred. It's a hundred to the INCH. Nobody's touched it."], ["Jogging Janice", "Of course it is! I'm the fastest woman in the state on this!"], ["Norb", "Have you told anybody?"], ["Jogging Janice", "I wrote to the Olympics! They wrote BACK!"], ["Norb", "What did they say?"], ["Jogging Janice", "\"What kind of watch have you got?\""],
+	await g.talk([["Norb", "Ninety eight. Ninety nine."], ["Norb", "A HUNDRED."], ["Norb", "It's exactly a hundred. It's a hundred to the inch. Nobody's touched it."], ["Jogging Janice", "Of course it is! I'm the fastest woman in the state on this!"], ["Norb", "Have you told anybody?"], ["Jogging Janice", "I wrote to the Olympics! They wrote BACK!"], ["Norb", "What did they say?"], ["Jogging Janice", "\"What kind of watch have you got?\""],
 		["Jogging Janice", "I ran one in Upper Pudding once! It was LONGER there!"], ["Norb", "The race?"], ["Jogging Janice", "The YARDS!"],
 		["Norb", "How tall are you, Janice?"], ["Jogging Janice", "Six foot! In these shoes!"], ["Jogging Janice", "Don't you spread it around! There's somebody who'd take it hard!"], ["Norb", "WHO?"], ["Jogging Janice", "Can't stop!"]])
 	await _one(g, "field", "I laid that yardstick down a hundred times. The football field's exactly right. So why does she only win HERE?")
@@ -342,17 +342,17 @@ static func _field(g: Game) -> void:
 ## All of it on the ground in front of him, and what the two heaps have in common.
 static func _sort(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "That's everything in town with its size written on it. Half of it's right, and half of it's too BIG."], ["Norb", "Nobody only steals half an inch. There's a SYSTEM."]])
+	await g.talk([["Norb", "That's everything in town with its size written on it. Half of it's right, and half of it's too big."], ["Norb", "Nobody only steals half an inch. There's a system."]])
 	await g.play(Sort.new())
-	await g.talk([["Norb", "Everything that's right came from HERE. Everything that's wrong came on a TRUCK."], ["Norb", "So either somebody's been stretching the whole rest of the world..."], ["Norb", "..."], ["Norb", "What was there EVERY time?"]])
+	await g.talk([["Norb", "Everything that's right came from here. Everything that's wrong came on a truck."], ["Norb", "So either somebody's been stretching the whole rest of the world..."], ["Norb", "..."], ["Norb", "What was there EVERY time?"]])
 	var i := await g.ask(["Me", "The yardstick", "A pie"])
 	g.hush()
 	if i == 0: await g.talk([["Norb", "Me. I was there every time. I've been following myself since MAPLE STREET."], ["Norb", "But I haven't got numbers on me. What's got numbers on it?"]])
-	elif i == 2: await g.talk([["Norb", "There was only the one pie. I wasn't even OFFERED any."], ["Norb", "What was in my HAND?"]])
-	await g.talk([["Norb", "It's the STICK. It's Mother's good yardstick."], ["Norb", "It says six foot. It says a hundred yards. It's always right, because I've only ever checked it on things that were made with one just LIKE it."], ["Norb", "So the man in the garden hasn't got a broken tape."], ["Norb", "He's got the only one in town that WORKS."]])
+	elif i == 2: await g.talk([["Norb", "There was only the one pie. I wasn't even OFFERED any."], ["Norb", "What was in my hand?"]])
+	await g.talk([["Norb", "It's the stick. It's Mother's good yardstick."], ["Norb", "It says six foot. It says a hundred yards. It's always right, because I've only ever checked it on things that were made with one just LIKE it."], ["Norb", "So the man in the garden hasn't got a broken tape."], ["Norb", "He's got the only one in town that works."]])
 	sub()["sort"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "Nothing's too big. We're too SMALL. All of us. And there's a man in the community garden who knows it.")
+	Sides.found(g, SIDE.id, "Nothing's too big. We're too small. All of us. And there's a man in the community garden who knows it.")
 
 
 # ================================================================ the east side
@@ -361,28 +361,28 @@ static func _gate(g: Game) -> void:
 	g.lock()
 	var p := g.place
 	g.face(p.folk[TAPE], g.norb)
-	await g.talk([[MAN, "Thirty six. ...Thirty six. ...Thirty six."], ["Norb", "It doesn't FIT."], [MAN, "It's a thirty six inch gate. They told me it's a thirty six inch gap."], [MAN, "I only came out here to hang it. That was nine years ago."], ["Norb", "What does your tape say?"], [MAN, "You don't want to know what my tape says."], ["Norb", "I've got a STICK."]])
+	await g.talk([[MAN, "Thirty six. ...Thirty six. ...Thirty six."], ["Norb", "It doesn't fit."], [MAN, "It's a thirty six inch gate. They told me it's a thirty six inch gap."], [MAN, "I only came out here to hang it. That was nine years ago."], ["Norb", "What does your tape say?"], [MAN, "You don't want to know what my tape says."], ["Norb", "I've got a stick."]])
 	if await g.play(Measure.new({"how": "gate"})) <= 0.0:
 		g.loose()
 		return
-	await g.talk([[MAN, "Two inches."], ["Norb", "Every yard. Every yard in TOWN."], [MAN, "So it isn't me."], ["Norb", "It isn't you."], [MAN, "I thought I'd lost it. I've been measuring gnomes, to see if I'd still got the knack."],
+	await g.talk([[MAN, "Two inches."], ["Norb", "Every yard. Every yard in town."], [MAN, "So it isn't me."], ["Norb", "It isn't you."], [MAN, "I thought I'd lost it. I've been measuring gnomes, to see if I'd still got the knack."],
 		["Norb", "Who've you told?"], [MAN, "Everybody. They go very quiet. And in the morning there's a pie on my step. No name on it."], ["Norb", "How MANY pies?"], [MAN, "Fourteen."], [MAN, "One had a little fire hat stuck in it. One came in an evidence bag."],
-		["Norb", "How tall are you?"], [MAN, "Five eleven and a quarter."], ["Norb", "...You're the first person I've BELIEVED."],
-		[MAN, "I've got the Sheriff to do next. On the courthouse steps. State rule. He's got to be five foot eight."], ["Norb", "He says he's five TEN."], [MAN, "They all say something."]])
+		["Norb", "How tall are you?"], [MAN, "Five eleven and a quarter."], ["Norb", "...You're the first person I've believed."],
+		[MAN, "I've got the Sheriff to do next. On the courthouse steps. State rule. He's got to be five foot eight."], ["Norb", "He says he's five ten."], [MAN, "They all say something."]])
 	sub()["gate"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "Our yard's two inches short. Fourteen people know it, and they're saying it with PIE. One of them's got a fire hat.")
+	Sides.found(g, SIDE.id, "Our yard's two inches short. Fourteen people know it, and they're saying it with pie. One of them's got a fire hat.")
 
 
 static func _fire(g: Game) -> void:
 	g.lock()
 	g.face(g.place.folk[GLAD], g.norb)
-	await g.talk([["Norb", "Your engine's sticking OUT."], ["Gladys", "It likes the air!"], ["Norb", "It's twenty inches too long for the station."], ["Gladys", "It was always a big BABY!"], ["Norb", "Gladys. Did you send a man a pie?"], ["Gladys", "..."], ["Gladys", "Is there a FIRE?"], ["Norb", "No."], ["Gladys", "I wish there WAS one."],
+	await g.talk([["Norb", "Your engine's sticking out."], ["Gladys", "It likes the air!"], ["Norb", "It's twenty inches too long for the station."], ["Gladys", "It was always a big BABY!"], ["Norb", "Gladys. Did you send a man a pie?"], ["Gladys", "..."], ["Gladys", "Is there a fire?"], ["Norb", "No."], ["Gladys", "I wish there WAS one."],
 		["Gladys", "It was cherry. We had a meeting. Thirteen of us."], ["Norb", "He got FOURTEEN pies."], ["Gladys", "Well, I only sent the ONE!"], ["Gladys", "There's somebody in this town it'd finish, if they ever heard."], ["Norb", "Is it ME?"], ["Gladys", "No! ...Why? What have YOU got?"], ["Norb", "How tall are you, Gladys?"], ["Gladys", "I was six foot in 1952!"],
-		["Gladys", "Dale's up on those steps right now, two inches short, with that tape man coming. You take him these."], ["Norb", "These are PAINT STICKS."], ["Gladys", "Eight of them! They were FREE! Get them under his heels!"], ["Norb", "That's tampering with a SHERIFF."], ["Gladys", "It's HARDWARE, son! GO!"]])
+		["Gladys", "Dale's up on those steps right now, two inches short, with that tape man coming. You take him these."], ["Norb", "These are PAINT STICKS."], ["Gladys", "Eight of them! They were FREE! Get them under his heels!"], ["Norb", "That's tampering with a sheriff."], ["Gladys", "It's hardware, son! GO!"]])
 	sub()["fire"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "There was a MEETING. It's somebody it would finish. She wouldn't say who. She gave me eight paint sticks, for the Sheriff's heels.")
+	Sides.found(g, SIDE.id, "There was a meeting. It's somebody it would finish. She wouldn't say who. She gave me eight paint sticks, for the Sheriff's heels.")
 
 
 static func _court(g: Game) -> void:
@@ -397,16 +397,16 @@ static func _court(g: Game) -> void:
 	if await g.play(Heels.new()) <= 0.0:
 		g.loose()
 		return
-	await g.talk([[MAN, "Five foot eight. Right on the line."], ["Sheriff Buckley", "Five TEN."], [MAN, "..."], [MAN, "I'll put eight."]])
+	await g.talk([[MAN, "Five foot eight. Right on the line."], ["Sheriff Buckley", "Five ten."], [MAN, "..."], [MAN, "I'll put eight."]])
 	var man: Person = p.folk.get(TAPE2)
 	if man: await g.walk(man, p.nearest_free(man.position + Vector3(5.0, 0, 1.0)), 3.0)
 	await g.talk([["Norb", "You're five foot SIX, Dale."], ["Sheriff Buckley", "Keep your voice down."], ["Norb", "It's ME, isn't it? I'm the one it'd finish."], ["Sheriff Buckley", "No, son."], ["Norb", "I'm really five foot EIGHT!"], ["Sheriff Buckley", "I know. It's in your file."], ["Sheriff Buckley", "In pen."], ["Norb", "..."], ["Norb", "Then WHO?"], ["Sheriff Buckley", "Turn your stick over."],
-		["Norb", "\"COMPLIMENTS OF GROMMET & DAUGHTER.\""], ["Sheriff Buckley", "Her dad made the first one himself. 1956. He gave a copy to every house in town. We built the place with them. Then somebody bought a door from Cleveland."], ["Norb", "And nobody told BIRDIE?"], ["Sheriff Buckley", "It's his yard, son. It's about the last thing of his that's still going. You want to walk in there and tell her it's wrong?"], ["Sheriff Buckley", "So we voted."],
-		["Norb", "I tell everybody EVERYTHING, Dale. It's the only thing I DO."], ["Sheriff Buckley", "I know it."]])
+		["Norb", "\"COMPLIMENTS OF GROMMET & DAUGHTER.\""], ["Sheriff Buckley", "Her dad made the first one himself. 1956. He gave a copy to every house in town. We built the place with them. Then somebody bought a door from Cleveland."], ["Norb", "And nobody told Birdie?"], ["Sheriff Buckley", "It's his yard, son. It's about the last thing of his that's still going. You want to walk in there and tell her it's wrong?"], ["Sheriff Buckley", "So we voted."],
+		["Norb", "I tell everybody EVERYTHING, Dale. It's the only thing I do."], ["Sheriff Buckley", "I know it."]])
 	sub()["court"] = true
 	people(p)
 	g.loose()
-	Sides.found(g, SIDE.id, "It's Birdie. They've all been standing up straight for BIRDIE. ...But nobody cuts a yardstick short for no reason. What was he DOING?")
+	Sides.found(g, SIDE.id, "It's Birdie. They've all been standing up straight for Birdie. ...But nobody cuts a yardstick short for no reason. What was he doing?")
 
 
 # ================================================================ downtown
@@ -414,32 +414,32 @@ static func _court(g: Game) -> void:
 static func _store(g: Game) -> void:
 	var p := g.place
 	g.lock()
-	await g.talk([["Birdie", "Watch the rake. You've brought your own stick. Is something the matter with it?"], ["Norb", "NO. It's perfect. It's exactly as long as it IS."], ["Birdie", "Hm."], ["Norb", "Is that the first one? On the wall?"], ["Birdie", "That's Dad's. Everybody's came off that one."]])
+	await g.talk([["Birdie", "Watch the rake. You've brought your own stick. Is something the matter with it?"], ["Norb", "NO. It's perfect. It's exactly as long as it is."], ["Birdie", "Hm."], ["Norb", "Is that the first one? On the wall?"], ["Birdie", "That's Dad's. Everybody's came off that one."]])
 	g.cam(Vector3(MASTER[0], 1.6, MASTER[1] + 0.4), 5.0)
 	await g.wait(0.8)
-	await g.talk([["Norb", "(One end's painted. The other end's been SAWN. And all thirty six lines are squeezed in after.)"], ["Norb", "(So there's two inches missing. And a man like that never threw away a piece of wood in his LIFE.)"], ["Norb", "...That's a nice workbench."]])
+	await g.talk([["Norb", "(One end's painted. The other end's been SAWN. And all thirty six lines are squeezed in after.)"], ["Norb", "(So there's two inches missing. And a man like that never threw away a piece of wood in his life.)"], ["Norb", "...That's a nice workbench."]])
 	g.cam(Vector3(BENCH[0], 0.7, BENCH[1]), 6.0)
 	await g.talk([["Birdie", "It used to rock. I was six. I'd be up there, and it'd go clunk, clunk. Then one day it didn't."]])
 	g.norb.position = p.nearest_free(Vector3(BENCH[0] - 0.4, 0, BENCH[1] + 1.1))
 	g.face(g.norb, p.things.sd_in_bench.node)
 	g.norb.pose = "crouch"
 	await g.wait(0.6)
-	await g.talk([["Norb", "There's a block of wood under this leg. It's got lines on it. It's two INCHES."], ["Norb", "There's something written on it. In pencil."]])
+	await g.talk([["Norb", "There's a block of wood under this leg. It's got lines on it. It's two inches."], ["Norb", "There's something written on it. In pencil."]])
 	var ok := await g.play(StepBack.new())
 	g.norb.pose = "stand"
 	if ok <= 0.0:
 		g.cam_back()
 		g.loose()
 		return
-	await g.talk([["Norb", "..."], ["Norb", "Birdie. This isn't a workbench."], ["Birdie", "It's got a vise on it."], ["Norb", "It's got a TAIL."], ["Norb", "It's got EARS."], ["Birdie", "I hang my coat on those."]])
+	await g.talk([["Norb", "..."], ["Norb", "Birdie. This isn't a workbench."], ["Birdie", "It's got a vise on it."], ["Norb", "It's got a tail."], ["Norb", "It's got ears."], ["Birdie", "I hang my coat on those."]])
 	await g.wait(1.0)
 	await g.talk([["Birdie", "..."], ["Norb", "You asked him for a horse. And he brought you this, and he said..."], ["Birdie", "He said, \"There.\""], ["Birdie", "I thought he'd just run out of words. He only ever had about nine."], ["Norb", "And it rocked. So he cut the end off his yardstick."],
-		["Birdie", "He was out here every night, with his hand on it. I thought he was checking the VARNISH."], ["Birdie", "..."], ["Birdie", "Well. So that's why they're short."], ["Norb", "You KNEW?"], ["Birdie", "Hon, I've sold lumber in this town for fifty years. They come in, and they say, \"It's too long, Birdie.\" Then they look at me. And then they say, \"It's fine.\""],
+		["Birdie", "He was out here every night, with his hand on it. I thought he was checking the VARNISH."], ["Birdie", "..."], ["Birdie", "Well. So that's why they're short."], ["Norb", "You knew?"], ["Birdie", "Hon, I've sold lumber in this town for fifty years. They come in, and they say, \"It's too long, Birdie.\" Then they look at me. And then they say, \"It's fine.\""],
 		["Birdie", "I thought it was nice of them not to say."], ["Norb", "They had a MEETING! There were fourteen PIES!"], ["Birdie", "I know. The rhubarb was me."], ["Birdie", "Now, don't you tell them I know. It'd break their hearts."]])
 	var i := await g.ask(["I won't say a word", "I tell everybody everything", "What do I say?"])
 	g.hush()
-	await g.talk([[["Norb", "I won't say a word."], ["Birdie", "You'll burst."], ["Norb", "I'll do it in the BASEMENT."]], [["Norb", "I tell everybody EVERYTHING."], ["Birdie", "And do they believe you?"], ["Norb", "..."], ["Norb", "No."], ["Birdie", "Then you go right ahead, hon."]], [["Norb", "What do I say, if somebody ASKS?"], ["Birdie", "You say, \"It's fine.\""]]][i])
-	await g.talk([["Norb", "I'll put this back under him."], ["Birdie", "Him?"], ["Norb", "I'm only going by the EARS."], ["Norb", "What's he called?"], ["Birdie", "Give me a minute, hon. I'm only six."]])
+	await g.talk([[["Norb", "I won't say a word."], ["Birdie", "You'll burst."], ["Norb", "I'll do it in the basement."]], [["Norb", "I tell everybody everything."], ["Birdie", "And do they believe you?"], ["Norb", "..."], ["Norb", "No."], ["Birdie", "Then you go right ahead, hon."]], [["Norb", "What do I say, if somebody asks?"], ["Birdie", "You say, \"It's fine.\""]]][i])
+	await g.talk([["Norb", "I'll put this back under him."], ["Birdie", "Him?"], ["Norb", "I'm only going by the ears."], ["Norb", "What's he called?"], ["Birdie", "Give me a minute, hon. I'm only six."]])
 	sub()["horse"] = true
 	g.cam_back()
 	for k: String in ["sd_in_gate", "sd_in_bench"]: p.remove(k)
@@ -453,8 +453,8 @@ static func _store(g: Game) -> void:
 static func _home(g: Game) -> void:
 	var p := g.place
 	g.lock()
-	await g.talk([["Norb", "Mother. That's a Grommet stick. So this isn't six foot. NOTHING'S six foot."], ["Mom", "Come around this side, hon."], ["Norb", "There's marks on the OTHER side."], ["Norb", "\"NORBERT. FIVE FOOT EIGHT.\""], ["Norb", "..."], ["Norb", "You KNEW?"], ["Mom", "I've always done you twice, sweetie. One's for you, and one's for the pants."],
-		["Norb", "Why didn't you SAY?"], ["Mom", "You came up to supper so straight that night."]])
+	await g.talk([["Norb", "Mother. That's a Grommet stick. So this isn't six foot. NOTHING'S six foot."], ["Mom", "Come around this side, hon."], ["Norb", "There's marks on the OTHER side."], ["Norb", "\"NORBERT. FIVE FOOT EIGHT.\""], ["Norb", "..."], ["Norb", "You knew?"], ["Mom", "I've always done you twice, sweetie. One's for you, and one's for the pants."],
+		["Norb", "Why didn't you say?"], ["Mom", "You came up to supper so straight that night."]])
 	await g.wait(1.0)
 	await g.talk([["Mom", "Stand there. No, this side. Let me get the book."]])
 	Sound.play("bonk", -8.0)
@@ -512,7 +512,7 @@ class Measure extends Mini:
 			"up":
 				var d := at - mark
 				if absf(d) > (4.5 if Settings.easy else 3.0):
-					says = "That's leaving a GAP." if d > 0.0 else "That's counting some of it TWICE."
+					says = "That's leaving a gap." if d > 0.0 else "That's counting some of it twice."
 					off += 4.0
 					Sound.play("tick", -8.0)
 					return
@@ -525,12 +525,12 @@ class Measure extends Mini:
 				if n == 2: _done()
 			"wide":
 				if absf(y) > (18.0 if Settings.easy else 11.0):
-					says = "\"%s.\" She's wider than THAT." % _feet(_chord())
+					says = "\"%s.\" She's wider than that." % _feet(_chord())
 					off += 5.0
 					Sound.play("tick", -8.0)
 					return
 				y = 0.0
-				says = "\"3 ft 9.\" And the yardstick says FOUR."
+				says = "\"3 ft 9.\" And the yardstick says four."
 				_done()
 			"gate":
 				if absf(x) > (12.0 if Settings.easy else 7.0):
@@ -671,8 +671,8 @@ class Toss extends Mini:
 	const FLY := 0.9
 	const OLD := Vector2(330, 128)
 	const NEW := Vector2(650, 62)
-	const HIT := ["In.", "In AGAIN.", "I'm a NATURAL."]
-	const LOW := ["It's SHORT.", "I threw it as high as a person CAN.", "That hoop's in the SKY."]
+	const HIT := ["In.", "In again.", "I'm a natural."]
+	const LOW := ["It's short.", "I threw it as high as a person can.", "That hoop's in the sky."]
 	var n := 0
 	var force := 0.0
 	var held := false
@@ -712,12 +712,12 @@ class Toss extends Mini:
 		t = 0.0
 		if n < 3 and not goes_in():
 			short_ += 1
-			says = "Harder. I was being POLITE."
+			says = "Harder. I was being polite."
 			if short_ < 4: return
 		if n < 3: says = HIT[n]
 		else: says = LOW[n - 3]
 		n += 1
-		if n == 3: says = "Three out of three. Now the new one. It's the same HEIGHT."
+		if n == 3: says = "Three out of three. Now the new one. It's the same height."
 		if n == 6: end(1.0, 1.4)
 
 	func auto() -> void:
@@ -805,7 +805,7 @@ class Sort extends Mini:
 				if n < CARDS.size(): says = SAID[n]
 				else:
 					gone = 0.01
-					says = "And on the back it says where they're FROM."
+					says = "And on the back it says where they're from."
 
 	func put(right: bool) -> void:
 		if ended or gone > 0.0 or slide > 0.0: return
@@ -863,7 +863,7 @@ class Heels extends Mini:
 	## Eight paint sticks have to go under the Sheriff's heels while the man's reading the top of his tape. Hold to slide, let go when he hums.
 	enum Doing {UP, HUM, DOWN}
 	const NEED := 1.0 # seconds a stick
-	const COVER := ["\"Lace,\" I said. He hasn't GOT laces.", "I said I'd dropped a mint. He helped me LOOK.", "I said it was a very nice STEP.", "I waved. He waved back."]
+	const COVER := ["\"Lace,\" I said. He hasn't GOT laces.", "I said I'd dropped a mint. He helped me look.", "I said it was a very nice step.", "I waved. He waved back."]
 	var doing := Doing.UP
 	var left := 2.6
 	var in_ := 0.0 # how many sticks are under
@@ -946,7 +946,7 @@ class Heels extends Mini:
 		draw_rect(Rect2(a + Vector2(620, 14), Vector2(196, 40)), Color("1c1f20"))
 		middle(a + Vector2(718, 41), "%d of 8 sticks" % int(in_), 21, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
-		middle(a + Vector2(416, 385), "\"Five foot EIGHT.\"" if gone > 0.0 else COVER[(caught - 1) % 4] if told > 0.0 else ["He's reading the top.", "\"Hmmmm...\"", "He's looking DOWN."][doing], 24, UI.GREEN if gone > 0.0 else [UI.TEXT, UI.AMBER, Color("ff8a78")][doing] if told <= 0.0 else UI.TEXT, Kit.hand)
+		middle(a + Vector2(416, 385), "\"Five foot EIGHT.\"" if gone > 0.0 else COVER[(caught - 1) % 4] if told > 0.0 else ["He's reading the top.", "\"Hmmmm...\"", "He's looking down."][doing], 24, UI.GREEN if gone > 0.0 else [UI.TEXT, UI.AMBER, Color("ff8a78")][doing] if told <= 0.0 else UI.TEXT, Kit.hand)
 
 	func _sheriff(f: Vector2) -> void:
 		draw_rect(Rect2(f + Vector2(-32, -10), Vector2(30, 10)), Color("4a3020"))
@@ -980,7 +980,7 @@ class Heels extends Mini:
 
 class StepBack extends Mini:
 	## He's got his nose right up against it. Hold to step back, and see what it's the foot of.
-	const LINES := ["\"WHOA.\"", "It's under the short LEG.", "It dips in the middle. Who builds a bench with a DIP?", "There's a rope on the back. It's been COMBED.", "Those aren't coat hooks.", "..."]
+	const LINES := ["\"WHOA.\"", "It's under the short leg.", "It dips in the middle. Who builds a bench with a dip?", "There's a rope on the back. It's been combed.", "Those aren't coat hooks.", "..."]
 	const PATH := [[0.0, 556, 322, 5.2], [0.08, 556, 318, 4.6], [0.28, 470, 262, 2.4], [0.36, 470, 262, 2.4], [0.48, 390, 185, 1.9], [0.57, 390, 185, 1.9], [0.67, 236, 210, 1.9], [0.75, 236, 210, 1.9], [0.86, 632, 110, 1.9], [0.93, 632, 110, 1.9], [1.0, 416, 173, 1.0]] # how far back, where he's looking, and how close it is
 	var k := 0.0 # how far back he is
 	var on := false

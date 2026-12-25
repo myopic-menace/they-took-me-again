@@ -4,13 +4,13 @@ class_name Tips
 
 ## [id, title, who's calling, what they say, what he says, [place, thing, where to look, what he makes of it], [the same again]]
 const LIST := [
-	["bin", "My Trash Is Being SORTED", "Worried caller", "Hello? Somebody's going through my trash. And they're... recycling it.", "Don't touch ANYTHING. Is it sorted by COLOR?",
+	["bin", "My Trash Is Being SORTED", "Worried caller", "Hello? Somebody's going through my trash. And they're... recycling it.", "Don't touch anything. Is it sorted by color?",
 		["pudding", "dinerbin", "Start with the biggest dumpster in town, around the side of the diner.", "It's been sorted. Cardboard. Glass. And a third pile, just marked \"SAD\"."],
 		["pudding", "alleycat", "Somebody saw it happen. There's a cat who works that alley.", "He won't talk. But he's got a tiny reflective VEST on. In spirit."]],
 	["swing", "The Swing Swings Itself", "Worried caller", "It's the swings, at the pond. They go by themselves. At night. HIGH.", "How high? Would you say... ORBITAL?",
 		["pudding", "swing", "The swings, by the duck pond.", "There's a dent in the seat. It's the size of an egg. And there's a very small amount of bread."],
 		["pudding", "duckpond", "Bread means ducks. Have a word with the ducks.", "They've all stopped quacking. The one at the back's got wood chips on his feet."]],
-	["statuehat", "The Founder Changed Hats", "Old timer", "I've walked past that statue every day for sixty years. Yesterday he had a different HAT on.", "What KIND of hat, sir? Think. BRIMS.",
+	["statuehat", "The Founder Changed Hats", "Old timer", "I've walked past that statue every day for sixty years. Yesterday he had a different HAT on.", "What kind of hat, sir? Think. BRIMS.",
 		["pudding", "statue", "Take a good look at Ezekiel Pudding.", "Bronze head. Real hat. It's a seven and a quarter. And it's been brushed."],
 		["mall", "widehat", "Seven and a quarter, wide brim. There's one place that sells those.", "There's an empty stand next to it. \"ON LOAN. TO A MAN OF BRONZE.\""]],
 	["gum", "The Gum Never Runs Out", "Bored teenager", "So there's a gumball machine at the mall? And, like, nobody fills it? And it's always full?", "Always? ALWAYS full? Step away from the gum.",
@@ -19,12 +19,12 @@ const LIST := [
 	["phonebox", "It Says My Name", "Worried caller", "The library copier. I pressed \"copy\", and it said \"Hello, Janet.\" I'm not even Janet.", "Did you TELL it that, ma'am? Don't tell it that.",
 		["pudding", "copier", "The photocopier, in the library.", "I pressed the button. It made a copy of the room. I'm not in it."],
 		["pudding", "microfilm", "Look up JANET in the old papers.", "1974. \"LIBRARY BUYS COPIER. LOCAL WOMAN, JANET, WELCOMES RIVAL.\" ...Oh, Janet."]],
-	["silohum", "The Silo Knows A Tune", "Old timer", "Gus's silo. It hums. Tuesday it was a waltz.", "A WALTZ? In THIS economy?",
+	["silohum", "The Silo Knows A Tune", "Old timer", "Gus's silo. It hums. Tuesday it was a waltz.", "A WALTZ? In this economy?",
 		["farm", "silo", "Tillery Farm. Put your ear on the silo.", "It is. It's humming. It's humming the hold music from the bank."],
 		["farm", "cow46", "Somebody else out there must have heard it.", "Forty six is chewing in three four time. She's not even HIDING it."]],
 	["crowmail", "Crows Are Getting Mail", "Bored teenager", "My crow got a letter. Like, addressed. To the crow.", "Do NOT open it. Opening a crow's mail's a federal crime. Probably.",
 		["farm", "scarecrow", "If crows get mail, the scarecrow's the post office.", "There's a slot in his chest. There's a stamp in his hat. It's got a WORM on it."],
-		["pudding", "mailbox", "Check the other end. My own mailbox.", "\"TO THE OCCUPANT OF THE BIG PINE.\" We've been getting their catalogs. For YEARS."]],
+		["pudding", "mailbox", "Check the other end. My own mailbox.", "\"TO THE OCCUPANT OF THE BIG PINE.\" We've been getting their catalogs. For years."]],
 	["dino", "The Dinosaur Moved", "Worried caller", "The dinosaur at the mini golf. It was facing left. It's facing RIGHT now.", "Did it look hungry? Did it look like it had a plan?",
 		["east", "dino", "Route 9. The dinosaur at the mini golf.", "It's been moved, all right. There's a scrape. There's a scrape, and a little pencil line that says \"BETTER\"."],
 		["east", "clown", "It used to be looking at hole nine. Find out why it stopped.", "I see it now. It's the clown. I wouldn't want to look at him either."]],
@@ -39,14 +39,14 @@ const LIST := [
 		["mall", "malldirectory", "Check the map. See where it used to go.", "\"SECOND FLOOR.\" There's no second floor. There's never BEEN a second floor. Where did they go?"]],
 	["summit", "There's A Second Summit", "Old timer", "I climbed the hill. I got to the top. And there was a sign that said \"NEARLY\".", "Nearly WHAT? NEARLY WHAT?",
 		["hill", "summit", "Go up WPUD Hill. All the way.", "This is the top. I'm at the top. And it still goes up a bit, if you look at it sideways."],
-		["hill", "hillscope", "Use the binoculars. Look for a higher bit.", "There's a man on another hill. With binoculars. He's looking at ME. ...He's waving a sign. \"NEARLY.\""]],
+		["hill", "hillscope", "Use the binoculars. Look for a higher bit.", "There's a man on another hill. With binoculars. He's looking at me. ...He's waving a sign. \"NEARLY.\""]],
 	["records", "The Accordion Records Are Multiplying", "Worried caller", "I returned one accordion record to WPUD. They sent me back two.", "It's how they breed, ma'am. Did you put them in the dark?",
 		["hill", "records", "The record shelves, at WPUD.", "\"A TO M.\" It's got four hundred M's in it. They're all medleys."],
 		["hill", "records3", "There's one shelf that isn't accordion. Compare.", "It's one record. It's shaking. It's surrounded. I've put it nearer the door."]],
 	["canoe", "The Canoes Are Leaving", "Old timer", "There were nine canoes on that rack. Now there's eight. Nobody rows out there.", "They're not being rowed, sir. They're escaping.",
 		["lake", "canoes", "The canoe rack, at Lake Disappointment.", "Eight. And there's a gap, and a note in the gap. \"GONE OVER THE FALLS. WORTH IT.\""],
 		["lake", "lakescope", "Scan the water. There's a pair of pay binoculars.", "There it is. Upside down, in the middle. There's a family of ducks living in it. They've got a deck."]],
-	["bigprint", "Something Big Is Shy", "Night driver", "I saw it cross the road. Eight foot tall. It put its hand up and said \"sorry\".", "...It said SORRY? Then it's CANADIAN.",
+	["bigprint", "Something Big Is Shy", "Night driver", "I saw it cross the road. Eight foot tall. It put its hand up and said \"sorry\".", "...It said sorry? Then it's Canadian.",
 		["lake", "bigprint", "There's a footprint in the woods, at the lake.", "It's enormous. And it's gone around the flowers. It's tiptoed."],
 		["lake", "outhouse", "Everything out there uses the same outhouse. Check it.", "Somebody very tall's been in here. They've knocked the lamp. They've left a five dollar bill, and \"FOR LAMP\"."]],
 	["fishstare", "The Goldfish Are Watching", "Worried caller", "I won a goldfish. It's been staring at my husband for a week. It's never once blinked at him.", "Fish can't BLINK, ma'am. ...That we know of.",
@@ -58,7 +58,7 @@ const LIST := [
 	["ladder", "There's Music Under The Street", "Bored teenager", "So I dropped my phone down a drain? And somebody, like, picked it up and changed my ringtone?", "To WHAT? Was it a FOLK song?",
 		["under", "canalsign", "Down the hatch. The drain's under everything. Follow the canal.", "\"NO DIVING. NO DUMPING. CHOIR PRACTICE: THURSDAY.\""],
 		["under", "turnstile", "Sound carries down here. Listen at the metro.", "It goes click, click, click, ding. That's not a turnstile. That's percussion."]],
-	["popcorn", "The Popcorn Won't Pop", "Night driver", "I bought popcorn at the drive-in. It was corn. I've been driving around with it for two days.", "Is it STILL corn? Look at it now. SLOWLY.",
+	["popcorn", "The Popcorn Won't Pop", "Night driver", "I bought popcorn at the drive-in. It was corn. I've been driving around with it for two days.", "Is it still corn? Look at it now. SLOWLY.",
 		["east", "popcorn", "The popcorn machine, at the drive-in on Route 9.", "It isn't broken. There's a switch. \"POP\", and \"NOT YET\". It's been on \"NOT YET\" since 1978."],
 		["east", "projector", "If it isn't popping, where's the SOUND coming from? Try the projector.", "There's a reel marked \"POPPING, SOUND OF, FORTY MINUTES\". It's the most used one here."]],
 	["wishes", "My Wish Got Sent Back", "Worried caller", "I threw a penny in the fountain at the mall. When I got home, it was in my shoe. With a receipt.", "What did you WISH for, ma'am? Was it out of stock?",
@@ -94,7 +94,7 @@ const LIST := [
 	["butterscotch", "Somebody's Using The Old Works", "Worried caller", "They haven't made butterscotch out there since I was a girl. Last night there was somebody in the vat. He was whistling.", "In the vat, or ON the vat? Take your time.",
 		["pudding", "ld_vat", "The vat, at the old works. That's all the way out by Skillet Road, past the big park.", "It's been swept. There's a chair in there, a radio, and a calendar from the year it shut. Somebody's still on shift."],
 		["pudding", "ld_spoon", "They'd need something to stir it with. The biggest spoon in town's a few steps away.", "There's a dish towel on the handle, and it's damp. Somebody's doing the DISHES, for a factory that's closed."]],
-	["tank", "The Other Tower Says Bless You", "Night driver", "I park by the water tower to eat my sandwich. The far one. Last night I sneezed, and it said, \"Bless you.\"", "The one by the bowling, sir, or the one that says SPARE?",
+	["tank", "The Other Tower Says Bless You", "Night driver", "I park by the water tower to eat my sandwich. The far one. Last night I sneezed, and it said, \"Bless you.\"", "The one by the bowling, sir, or the one that says spare?",
 		["pudding", "cv_tower_gate", "The other water tower. It's as far southeast as town goes.", "I sneezed. On purpose. ...\"Bless you.\" It's got a very kind voice. There's a wire coming out of the bottom."],
 		["pudding", "sv_rahorn", "Follow the wire. It goes to the old radio station, on Skillet Road.", "The loudspeaker's wired in backward. It isn't talking. It's listening. And somebody with good manners is on the other end."]],
 ]
@@ -103,7 +103,7 @@ const FAR := {"kite": 2, "snail": 2, "hopscotch": 3, "tide": 3, "chess": 4, "por
 ## What it could be: [the choice, what he says, what the forum makes of it]
 const CULPRITS := [
 	["It's the MOLES", "It's the moles. It's always been the moles. They've had centuries to plan.", "TruthHound_88's moles theory: 41 replies, 40 of them from moles."],
-	["It's BIG TENDER", "It's Big Tender. They're in everything. They're in ME.", "Somebody replied \"what about nuggets\". They've been asked to leave."],
+	["It's BIG TENDER", "It's Big Tender. They're in everything. They're in me.", "Somebody replied \"what about nuggets\". They've been asked to leave."],
 	["It's a WARNING", "It's a warning. I don't know what about. That's what makes it such a good one.", "Six people have boarded up their windows. One's boarded up his neighbor's."],
 	["It's a guy named Doug", "It's just a guy. A guy named Doug. That's the scariest one of all.", "Four Dougs have come forward. None of them know what they did."],
 	["It's TIME TRAVEL", "It's time travel. I'll prove it yesterday.", "The first reply was posted before the question."],
@@ -157,7 +157,7 @@ const BACK := {
 	"butterscotch": "Me again. It's the old foreman. He does the spoon on Sundays. He gave me one out of his pocket, from the last batch. I'm KEEPING it.",
 	"tank": "I'm under it now. I said good night. It said good night. Then somebody else said it, from about a mile off. I think we're a club."}
 const HUNG_UP := ["...That's EXACTLY what I said it was. More or less.", "I'm putting that in the file. In a different pen.", "That doesn't change anything. ...It changes it a bit.", "Thank you for calling the Tip Line. You've been a caller.", "...They never call the POLICE back.", "They sounded happy. People don't call a hotline to sound happy.", "Click. That's how most of my conversations end.", "I was close. In a wide sort of a way.", "I'd like it noted that I was the one who answered."]
-const DONE := ["Case closed. That's the sound of justice. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing back.", "Solved it. Nobody'll ever know. I'll tell everybody.", "And THAT'S how it's done. In sandals.", "Closed. Twelve minutes. Nine of them were looking for my pen.", "Done. And they said it'd take a PROFESSIONAL.", "That's one less thing keeping one person up. That's the job.", "Shut. Stamped. I made the stamp out of a potato.", "Next. ...There's no next. I'll sit here in case there's a next.", "I should get a bell. For when I've solved one. A small, humble bell.", "Closed. I didn't even have to stand up. My legs never knew a thing."]
+const DONE := ["Case closed. That's the sound of justice. And my knees.", "Filed. Under \"F\". For \"FINALLY\".", "Another one for the drawer. The drawer's started pushing back.", "Solved it. Nobody'll ever know. I'll tell everybody.", "And THAT'S how it's done. In sandals.", "Closed. Twelve minutes. Nine of them were looking for my pen.", "Done. And they said it'd take a professional.", "That's one less thing keeping one person up. That's the job.", "Shut. Stamped. I made the stamp out of a potato.", "Next. ...There's no next. I'll sit here in case there's a next.", "I should get a bell. For when I've solved one. A small, humble bell.", "Closed. I didn't even have to stand up. My legs never knew a thing."]
 
 
 static func ready() -> bool:

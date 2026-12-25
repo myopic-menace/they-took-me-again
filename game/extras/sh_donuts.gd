@@ -17,7 +17,7 @@ const FACTS := ["A donut hole isn't a hole. It's the only part of the donut that
 const HELLO := [["Dutch", "Morning! Before you order, let me ask you something."], ["Norb", "I'm listening."], ["Dutch", "When you eat a donut, what happens to the hole?"], ["Norb", "..."], ["Norb", "I've been waiting my whole LIFE for somebody to ask me that."],
 	["Dutch", "Twenty two years I've been making them. I roll it out. I cut the middle. And I think, \"Where am I putting that?\""], ["Norb", "You sell them. In a bag. It says \"HOLES\"."], ["Dutch", "Those are the bits that were IN the holes. It's not the same."], ["Norb", "...It's not the same."]]
 const TALK := [
-	[["Dutch", "If I made one with no hole, is it a donut?"], ["Norb", "It's a bun with a SECRET."], ["Dutch", "See, my wife says \"bun\". She doesn't get to the second part."]],
+	[["Dutch", "If I made one with no hole, is it a donut?"], ["Norb", "It's a bun with a secret."], ["Dutch", "See, my wife says \"bun\". She doesn't get to the second part."]],
 	[["Norb", "Does the Sheriff come in here?"], ["Dutch", "Never. He came in once, in 1996. He looked at the case. He said, \"I'm a pie man,\" and he took his hat off to me, and he left."], ["Norb", "That took GUTS."], ["Dutch", "I've always respected it."]],
 	[["Dutch", "I weigh them, before and after. With the hole, and without."], ["Norb", "And?"], ["Dutch", "Same."], ["Norb", "So the hole weighs nothing."], ["Dutch", "Or the scale's in on it."], ["Norb", "I LIKE you."]],
 	[["Norb", "Why do you shut at noon?"], ["Dutch", "Nobody's ever been happy to see a donut at four in the afternoon."], ["Norb", "I would."], ["Dutch", "I know. I'm protecting you."]],

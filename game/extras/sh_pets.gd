@@ -41,7 +41,7 @@ static func inside(p: Place, x: int, z: int) -> void:
 	p.put("sh_pen", x + 4.2, z + 4.6, 0, {}, Shops.u("sh_pen", "Whoever's new"))
 	p.put("sh_shy", x + 7.0, z + 0.6, 0, {}, Shops.u("sh_shy", "The other tank"))
 	p.put("sh_book", x + 5.4, z + 0.12, 0, {}, Shops.u("sh_book", "The board of names", "", 3.4).merged({"free": true}))
-	p.put("sh_food", x + 1.6, z + 6.9, 180, {}, Shops.u("sh_food", "Bags of food", "\"NOW WITH REAL CHICKEN.\" What was it BEFORE?"))
+	p.put("sh_food", x + 1.6, z + 6.9, 180, {}, Shops.u("sh_food", "Bags of food", "\"NOW WITH REAL CHICKEN.\" What was it before?"))
 
 
 static func job() -> ShJob: return Scoop.new()
@@ -55,11 +55,11 @@ static func uses(s: Story, id: String) -> bool:
 		"sh_pen": await _name(s)
 		"sh_book":
 			var l := Shops.sub("pt_named")
-			if l.is_empty(): g.bark("It says \"THE HAMSTER (?)\". Marlow needs HELP.")
+			if l.is_empty(): g.bark("It says \"THE HAMSTER (?)\". Marlow needs help.")
 			else:
 				var q: Array = PETS[(Shops.add("pt_read") - 1) % l.size()]
 				g.bark(q[3] % l.get(q[0], "The hamster"))
-		"lr_witness": g.bark(Fresh.of(["I said, \"You've got the right to remain silent.\" He was. That's rights.", "There was a bubble. It was one bubble. It means yes.", "I saw a fin. He knows I saw it. Neither of us said ANYTHING."]))
+		"lr_witness": g.bark(Fresh.of(["I said, \"You've got the right to remain silent.\" He was. That's rights.", "There was a bubble. It was one bubble. It means yes.", "I saw a fin. He knows I saw it. Neither of us said anything."]))
 		_: return false
 	return true
 

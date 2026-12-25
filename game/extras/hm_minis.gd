@@ -131,7 +131,7 @@ class Drums extends Mini:
 		kick = maxf(0.0, kick - dt * 5.0)
 		if ended: return
 		clock += dt * speed()
-		if n < BEATS.size() and clock > BEATS[n] + LEAD + window(): next("Missed. That was a REST. That's jazz.")
+		if n < BEATS.size() and clock > BEATS[n] + LEAD + window(): next("Missed. That was a rest. That's jazz.")
 
 	func next(what: String) -> void:
 		said = what
@@ -151,7 +151,7 @@ class Drums extends Mini:
 		if absf(off) <= window():
 			good += 1
 			next(["YES.", "THERE it is.", "My wrists were BORN for this.", "LOUDER.", "I'm the quiet one? YOU'RE the quiet one."][n % 5])
-		else: next(["Early. I'm EAGER.", "That was the stool.", "That was my KNEE."][n % 3])
+		else: next(["Early. I'm eager.", "That was the stool.", "That was my knee."][n % 3])
 
 	func _draw() -> void:
 		frame("SHH (REPRISE)", "%s: hit it when the ring lands" % Controls.key("use"))
@@ -172,12 +172,12 @@ class Drums extends Mini:
 
 class Mail extends Mini:
 	## Five years of it. Left's the trash, right's the pile.
-	const L := [["CURRENT RESIDENT", "GUTTERS! GUTTERS!", false], ["Miles", "(it's a birthday card)", true], ["THE HOMEOWNER", "YOU MAY ALREADY HAVE WON", false], ["YOU, YES, YOU", "Half price clams", false], ["M. Walker, No. 5", "From the library. It's thick.", true], ["VALUED RUNNER", "Shoes. Shoes. Shoes.", false], ["Miles", "From \"Your Sister\"", true], ["OCCUPANT", "Is your roof SAD?", false], ["Our Miles", "In crayon. There's a horse on it.", true], ["DEAR SIR", "Final notice. Final final notice.", false], ["M.W.", "Smells like cookies", true], ["TO WHOM IT MAY CONCERN", "It doesn't", false], ["Miles, if you're there", "It's got a stamp from every year", true]]
+	const L := [["CURRENT RESIDENT", "GUTTERS! GUTTERS!", false], ["Miles", "(it's a birthday card)", true], ["THE HOMEOWNER", "YOU MAY ALREADY HAVE WON", false], ["YOU, YES, YOU", "Half price clams", false], ["M. Walker, No. 5", "From the library. It's thick.", true], ["VALUED RUNNER", "Shoes. Shoes. Shoes.", false], ["Miles", "From \"Your Sister\"", true], ["OCCUPANT", "Is your roof sad?", false], ["Our Miles", "In crayon. There's a horse on it.", true], ["DEAR SIR", "Final notice. Final final notice.", false], ["M.W.", "Smells like cookies", true], ["TO WHOM IT MAY CONCERN", "It doesn't", false], ["Miles, if you're there", "It's got a stamp from every year", true]]
 	var n := 0
 	var good := 0
 	var way := 0.0
 	var clock := 0.0
-	var said := "Handwriting's a person. Capitals want MONEY."
+	var said := "Handwriting's a person. Capitals want money."
 
 	func matters() -> int: return 1
 
@@ -198,7 +198,7 @@ class Mail extends Mini:
 				if n >= L.size():
 					n = L.size() - 1
 					way = 1.0
-					said = "That's all of it. %d out of %d. The post office has done WORSE." % [good, L.size()]
+					said = "That's all of it. %d out of %d. The post office has done worse." % [good, L.size()]
 					Sound.play("win")
 					end(good / float(L.size()), 1.0)
 			return
@@ -214,7 +214,7 @@ class Mail extends Mini:
 		var ok: bool = (d > 0.0) == L[n][2]
 		good += 1 if ok else 0
 		Sound.play("paper")
-		said = late if late != "" else (["That's a PERSON.", "Keep. KEEP.", "They used the GOOD stamp."][n % 3] if d > 0.0 else ["Trash.", "Nobody's roof's SAD.", "Into the trash with the clams."][n % 3]) if ok else ("That was a COUPON. I've kept a coupon." if d > 0.0 else "No! That had a STAMP on! ...Got it. It's a bit damp.")
+		said = late if late != "" else (["That's a person.", "Keep. KEEP.", "They used the GOOD stamp."][n % 3] if d > 0.0 else ["Trash.", "Nobody's roof's sad.", "Into the trash with the clams."][n % 3]) if ok else ("That was a coupon. I've kept a coupon." if d > 0.0 else "No! That had a STAMP on! ...Got it. It's a bit damp.")
 		if not ok: Sound.play("bonk", -10.0)
 
 	func _input(e: InputEvent) -> void:

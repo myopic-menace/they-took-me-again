@@ -4,8 +4,8 @@ class_name LockGames
 
 ## What each is called, and what it says along the bottom.
 const SORTS := {
-	"fuse": ["The fuse box", "%s to move, %s flips a light, and the ones beside it. Get them all ON."],
-	"tiles": ["The broken picture", "%s to move, %s turns a piece. It's a picture of a NUMBER."],
+	"fuse": ["The fuse box", "%s to move, %s flips a light, and the ones beside it. Get them all on."],
+	"tiles": ["The broken picture", "%s to move, %s turns a piece. It's a picture of a number."],
 	"safe": ["The safe", "%s turns the dial, %s picks. The right pictures, in the right order."],
 	"books": ["The bookshelf", "%s to move along, %s pulls a book. Only one of them's hollow."],
 	"liars": ["The four portraits", "%s to move, %s looks behind one. ONE of them is telling the truth."],
@@ -240,7 +240,7 @@ class Lock extends Mini:
 		elif oops_t > 0.0: middle(area.position + Vector2(440, 454), oops, 25, ConGames.RED, Kit.bold)
 		elif p.card != "":
 			if o.get("card", false): _card()
-			else: middle(area.position + Vector2(440, 454), "I'm missing something. There'll be a CARD.", 23, UI.DIM)
+			else: middle(area.position + Vector2(440, 454), "I'm missing something. There'll be a card.", 23, UI.DIM)
 
 	func _card() -> void:
 		draw_rect(Rect2(area.position + Vector2(90, 424), Vector2(700, 46)), Color("f0e8d4"))
@@ -327,7 +327,7 @@ class Safe extends Lock:
 			if p.got >= p.code.size(): done()
 			return
 		p.got = 0
-		wrong("It's gone back to the START.")
+		wrong("It's gone back to the start.")
 
 	func _draw() -> void:
 		page()
@@ -358,7 +358,7 @@ class Books extends Lock:
 
 	func press() -> void:
 		if at_ == int(p.right): done()
-		else: wrong(Fresh.of(["It's just a book. It's a book about SHEEP.", "It's a real one. I've read it. It gets SAD.", "Not hollow. Just BORING."]))
+		else: wrong(Fresh.of(["It's just a book. It's a book about sheep.", "It's a real one. I've read it. It gets sad.", "Not hollow. Just boring."]))
 
 	func _draw() -> void:
 		page()
@@ -384,7 +384,7 @@ class Liars extends Lock:
 
 	func press() -> void:
 		if at_ == int(p.right): done()
-		else: wrong("There's nothing behind it but WALL.", 20.0)
+		else: wrong("There's nothing behind it but wall.", 20.0)
 
 	func words(i: int) -> String:
 		var q: Array = p.say[i]
@@ -420,7 +420,7 @@ class Clock extends Lock:
 
 	func press() -> void:
 		if int(p.at[0]) % 12 == int(p.h) and int(p.at[1]) == int(p.m): done()
-		else: wrong(Fresh.of(["It went \"bong\". It was a WRONG bong.", "Nothing. It's not that time YET."]))
+		else: wrong(Fresh.of(["It went \"bong\". It was a WRONG bong.", "Nothing. It's not that time yet."]))
 
 	func _draw() -> void:
 		page()
@@ -444,7 +444,7 @@ class Count extends Lock:
 			oops_t = 1.5
 			return
 		if int(p.at) == int(p.digit): done()
-		else: wrong(Fresh.of(["Nope. One of them MOVED.", "I'll count again. Out LOUD."]))
+		else: wrong(Fresh.of(["Nope. One of them moved.", "I'll count again. Out loud."]))
 
 	func _draw() -> void:
 		page()

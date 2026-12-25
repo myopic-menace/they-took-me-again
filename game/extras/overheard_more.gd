@@ -3,10 +3,10 @@ extends RefCounted
 ## Five more pairs for overheard.gd, for once he's heard the first five out.
 
 const PAIRS := {
-	"case": {"who": ["Mr. Stubbs", "Mrs. Lumley"], "prop": "suitcase", "thing": ["The suitcase", "It's purple. It's got four stickers on it. Not one of them says WHOSE."], "again": [["Mr. Stubbs", "We're not opening it."], ["Mrs. Lumley", "We've agreed on that. It's the only thing we've agreed on."]], "goes": [
+	"case": {"who": ["Mr. Stubbs", "Mrs. Lumley"], "prop": "suitcase", "thing": ["The suitcase", "It's purple. It's got four stickers on it. Not one of them says whose."], "again": [["Mr. Stubbs", "We're not opening it."], ["Mrs. Lumley", "We've agreed on that. It's the only thing we've agreed on."]], "goes": [
 		{"hear": [[0, "Madam, that's my suitcase."], [1, "It's mine. It's purple."], [0, "Mine's purple."], [1, "Mine has a handle."], [0, "...Now you're just describing it."]],
 			"say": [["Norb", "What's in it?"], ["Mrs. Lumley", "I'd rather not say, in the street."], ["Mr. Stubbs", "I'd rather not, either."], ["Norb", "Then how do you know it's yours?"], ["Mrs. Lumley", "Because I'd rather not say."]],
-			"ask": ["SHAKE it", "Whisper it. To ME"], "then": [
+			"ask": ["SHAKE it", "Whisper it. To me"], "then": [
 				[["Mr. Stubbs", "It went \"clonk\"."], ["Mrs. Lumley", "Mine goes \"clonk\"."], ["Mr. Stubbs", "Mine's never made a sound. It sounds upset."]],
 				[["Mrs. Lumley", "(It's nine wooden spoons, and a photograph of a horse.)"], ["Mr. Stubbs", "(It's a wedding suit. It's not that kind of wedding.)"], ["Norb", "...I can't help you people."]]]},
 		{"hear": [[1, "Yours is the blue toothbrush."], [0, "I'd have said I was the green."], [1, "The green's got a chew mark."], [0, "Yes."]],
@@ -24,7 +24,7 @@ const PAIRS := {
 			"say": [["Norb", "How long's he been standing there?"], ["Man With A Stopwatch", "Six hours, ten minutes. I'm going to see him move."], ["Norb", "What's he a statue of?"], ["Living Statue", "A man who's waiting for a bus."], ["Norb", "..."], ["Norb", "That's the most realistic thing I've ever seen."]],
 			"ask": ["Tell him his SHOE'S untied", "WAIT with them"], "then": [
 				[["Living Statue", "They're bronze."], ["Man With A Stopwatch", "He looked, though. With his whole face."]],
-				[["Norb", "..."], ["Norb", "..."], ["Norb", "I itch. I itch EVERYWHERE."], ["Living Statue", "That's the job, kid."]]]},
+				[["Norb", "..."], ["Norb", "..."], ["Norb", "I itch. I itch everywhere."], ["Living Statue", "That's the job, kid."]]]},
 		{"hear": [[0, "You swayed."], [1, "I'm allowed to sway."], [0, "I saw your knee go."], [1, "...Who's holding the watch?"], [0, "I am. You asked me to."]],
 			"say": [["Man With A Stopwatch", "I said I could do it better than him."], ["Living Statue", "He's at nineteen minutes. It's not bad."], ["Man With A Stopwatch", "There's a bee."], ["Living Statue", "There's always a bee."]],
 			"ask": ["Be the BEE", "Give them both a dollar"], "then": [
@@ -55,7 +55,7 @@ const PAIRS := {
 	"tour": {"who": ["Tour Guide", "The Whole Group"], "again": [["Tour Guide", "Stay together, please."], ["The Whole Group", "There's just me."], ["Tour Guide", "And you're doing very well."]], "goes": [
 		{"hear": [[0, "And on your left, the historic mailbox."], [1, "What's historic about it?"], [0, "It's been here since this morning."], [1, "How do you know?"], [0, "So have I."]],
 			"say": [["Tour Guide", "And here we have a local. Look at the coat. You won't see that in Cleveland."], ["The Whole Group", "Does it talk?"], ["Norb", "That mailbox is from 1962. They moved it eight feet, so it couldn't see the bank."], ["The Whole Group", "Oh, he's good. Is he extra?"]],
-			"ask": ["Follow ME. I know EVERYTHING", "Where's the rest of the group?"], "then": [
+			"ask": ["Follow me. I know everything", "Where's the rest of the group?"], "then": [
 				[["Tour Guide", "Sir, I've got the umbrella."], ["Norb", "..."], ["Norb", "He's got the umbrella. I can't argue with that. That's a system."]],
 				[["Tour Guide", "I lost seven at the donut place."], ["The Whole Group", "They looked happy. I nearly went."]]]},
 		{"hear": [[0, "This is the oldest bench in Ohio."], [1, "It says 2009."], [0, "It's had a hard life."]],
@@ -77,11 +77,11 @@ const PAIRS := {
 				[["Woodrow", "Where?"], ["Norb", "That's what THEY'D like to know."], ["Eloise", "Who's he with?"], ["Woodrow", "I thought he was with you."]]]},
 		{"hear": [[1, "You had them both Monday."], [0, "And you had them both Wednesday."], [1, "So it's a Thursday."], [0, "Nobody said anything about a Thursday."]],
 			"say": [["Eloise", "We take turns. It's all worked out."], ["Woodrow", "I bring them over at eight. She gives me an egg."], ["Eloise", "I take them back to him the next night. He's got a little dog."], ["Norb", "You could just buy another pair."], ["Woodrow", "..."], ["Eloise", "..."], ["Woodrow", "They don't make them."]],
-			"ask": ["One each. On THURSDAYS", "They DO make them"], "then": [
+			"ask": ["One each. On Thursdays", "They DO make them"], "then": [
 				[["Eloise", "Well, that leaves us with a cold hand each."], ["Woodrow", "I hadn't thought of that."], ["Eloise", "No. Me neither."]],
 				[["Woodrow", "Not like these."], ["Norb", "There's a WHOLE BIN of them, at the..."], ["Eloise", "Not like these, dear."]]]},
 		{"hear": [[0, "Are you warm enough?"], [1, "I'm all right on this side."], [0, "I'm all right on that one."]],
-			"say": [["Norb", "You're only wearing one each. Where's your other hand?"], ["Woodrow", "Well. It's here."], ["Eloise", "It's in his pocket. With mine."], ["Norb", "..."], ["Norb", "Oh. It's a whole SYSTEM."]],
+			"say": [["Norb", "You're only wearing one each. Where's your other hand?"], ["Woodrow", "Well. It's here."], ["Eloise", "It's in his pocket. With mine."], ["Norb", "..."], ["Norb", "Oh. It's a whole system."]],
 			"ask": ["Who really DROPPED it?", "What happens in the spring?"], "then": [
 				[["Eloise", "I did. Friday."], ["Woodrow", "I did, too. I saw hers go. So I dropped mine."], ["Eloise", "...You had your own?"], ["Woodrow", "They're in the car. They've been in the car for a month."]],
 				[["Woodrow", "I've been worrying about that."], ["Eloise", "I've got an umbrella, Woodrow. It's a small one."]]]}]},

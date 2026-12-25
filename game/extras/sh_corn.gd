@@ -9,9 +9,9 @@ const FACTS := ["There's one bit of silk for every bit of corn. EVERY one. It's 
 const NEWS := {"sh_corn": {"when": ["card", 16], "in": "pudding", "thing": "corn_box", "say": ["Somebody's selling corn", "The far west end of Skillet Road. No people. Just corn, and a note."], "c": "f0d860"}}
 ## [the note, the two things he can write, what comes back]
 const NOTES := [["CORN, $1. PUT IT IN THE BOX. WE TRUST YOU.", ["Who's WE?", "You shouldn't trust anybody."], ["IT'S JUST ME. \"WE\" SOUNDED LIKE MORE CORN.", "TOO LATE. I'VE STARTED."]],
-	["SOMEBODY PAID WITH A BUTTON. I LEFT THEM CHANGE.", ["What's the change from a button?", "It wasn't ME."], ["A SMALLER BUTTON.", "I KNOW. YOURS ARE ALL ON."]],
+	["SOMEBODY PAID WITH A BUTTON. I LEFT THEM CHANGE.", ["What's the change from a button?", "It wasn't me."], ["A SMALLER BUTTON.", "I KNOW. YOURS ARE ALL ON."]],
 	["THE SCARECROW QUIT. I'M NOT UPSET. I'D JUST LIKE TO KNOW HOW.", ["Which way did he go?", "Did he leave a note?"], ["THE POST IS STILL HERE. SO, UP.", "YES, BUT IT WAS STRAW."]],
-	["DO YOU LIKE THE CORN? NOBODY EVER SAYS.", ["It's very HONEST.", "It's the best corn in town."], ["I'LL TELL IT.", "IT'S THE ONLY CORN IN TOWN. THANK YOU, THOUGH."]],
+	["DO YOU LIKE THE CORN? NOBODY EVER SAYS.", ["It's very honest.", "It's the best corn in town."], ["I'LL TELL IT.", "IT'S THE ONLY CORN IN TOWN. THANK YOU, THOUGH."]],
 	["I'VE NEVER SEEN YOU. I SEE A HAT GO BY, OVER THE CORN.", ["What does the hat look like?", "I've never seen you either."], ["LIKE IT'S THINKING.", "LET'S KEEP IT LIKE THIS. IT'S GOING WELL."]],
 	["THERE'S A DOLLAR TOO MANY IN THE BOX. WAS THAT YOU?", ["Yes.", "No. (It was.)"], ["THOUGHT SO. THERE'S A SPARE EAR UNDER THE TABLE. IT'S GOT A HAT ON.", "THAT'S WHAT YOU'D SAY IF IT WAS. THERE'S A SPARE EAR UNDER THE TABLE. IT'S GOT A HAT ON."]]]
 const LAST := "YOU KNOW THE ONE WHO WAVES, FROM THE TRACTOR? THAT'S ME. YOU CAN WAVE BACK."
@@ -55,7 +55,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "corn_box": return false
 	var n := Shops.num("corn_n")
 	if n > NOTES.size():
-		g.bark(Fresh.of(["\"CORN, $1.\" And there's a little drawing of a hat.", "I heard a tractor. I WAVED. It went BEEP."]))
+		g.bark(Fresh.of(["\"CORN, $1.\" And there's a little drawing of a hat.", "I heard a tractor. I waved. It went beep."]))
 		return true
 	if not Shops.rested("corn_next", 150.0):
 		g.bark(Fresh.of(["No answer yet. It's got to get all the way to the tractor.", "My note's still there. I read it again. It's good."]))

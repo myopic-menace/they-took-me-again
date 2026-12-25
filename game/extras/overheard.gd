@@ -13,30 +13,30 @@ const FAR := 44.0
 const PAIRS := {
 	"couch": {"who": ["Boggs", "Rudy"], "prop": "couch", "again": [["Boggs", "We're on the clock, pal."], ["Rudy", "We've been on the clock since Friday. It's a good clock."]], "goes": [
 		{"hear": [[1, "Is it this one?"], [0, "Does it look like this one?"], [1, "They all look like this one."], [0, "It says a green house."], [1, "That's green."], [0, "That's teal, Rudy. I'm not losing my job over a teal."]],
-			"say": [["Norb", "That's a COUCH."], ["Rudy", "Since Friday."], ["Norb", "Whose IS it?"], ["Boggs", "Couldn't tell you. The name got wet. It's going to a green house in Pudding Falls."], ["Rudy", "There's six. We've done four."], ["Norb", "And the other two?"], ["Boggs", "One's my place. The other one's teal."]],
+			"say": [["Norb", "That's a couch."], ["Rudy", "Since Friday."], ["Norb", "Whose IS it?"], ["Boggs", "Couldn't tell you. The name got wet. It's going to a green house in Pudding Falls."], ["Rudy", "There's six. We've done four."], ["Norb", "And the other two?"], ["Boggs", "One's my place. The other one's teal."]],
 			"ask": ["Knock on EVERY door", "Put it down. Let it decide"], "then": [
 				[["Boggs", "We did that on the last street. A lady gave us a second couch."], ["Norb", "Where's it NOW?"], ["Rudy", "In the truck. We've had to put them back to back."]],
 				[["Rudy", "That's what I said."], ["Boggs", "That's how we lost the piano, Rudy."]]]},
 		{"hear": [[1, "I'm only saying. It's a good couch."], [0, "We don't sit on the couch, Rudy."], [1, "You slept on it."], [0, "I was guarding it."], [1, "You had a pillow."]],
 			"was": [[["Boggs", "You. We knocked on every door. One fella thought we were his sons. We stayed for lunch."]], [["Rudy", "We put it down, like you said. It's been deciding ever since."]]],
-			"say": [["Boggs", "The paper's dried out. You can read some of it now."], ["Norb", "WELL?"], ["Boggs", "B. O. G. And then it's mustard."], ["Norb", "...The BOG. It's for the BOG."], ["Rudy", "What's a bog want with a couch?"], ["Norb", "Have you ever BEEN in one? There's nowhere to sit."]],
+			"say": [["Boggs", "The paper's dried out. You can read some of it now."], ["Norb", "WELL?"], ["Boggs", "B. O. G. And then it's mustard."], ["Norb", "...The bog. It's for the bog."], ["Rudy", "What's a bog want with a couch?"], ["Norb", "Have you ever BEEN in one? There's nowhere to sit."]],
 			"ask": ["Look for somebody who's standing", "Get the MUSTARD off"], "then": [
 				[["Boggs", "That's everybody, pal."], ["Rudy", "That fella's leaning."], ["Boggs", "Write him down."]],
 				[["Boggs", "Now THAT'S evidence."], ["Rudy", "That's my lunch."]]]},
 		{"hear": [[0, "Read it again."], [1, "C. Boggs."], [0, "There can't be two of us, Rudy."], [1, "Well, who's the other one?"], [0, "That's what I'd like to know."]],
 			"say": [["Boggs", "Somebody's going around with my name. He's bought himself a couch with it."], ["Norb", "And he lives in a GREEN house."], ["Boggs", "I live in a green house!"], ["Rudy", "He knows where you live, Boggs."], ["Norb", "...Did YOU ever order a couch?"], ["Boggs", "In March. It never came. I've left them nine messages. It's a terrible company."], ["Rudy", "...That's you? In the messages? You're very rude."]],
-			"ask": ["Sit DOWN, Boggs. It's YOURS", "He'll have to SIGN for it"], "then": [
+			"ask": ["Sit DOWN, Boggs. It's yours", "He'll have to SIGN for it"], "then": [
 				[["Boggs", "..."], ["Boggs", "It's a good couch."], ["Rudy", "I've been saying."], ["Boggs", "It's five months late, though. I'm going to call them again."]],
 				[["Boggs", "I'll need to see some identification."], ["Rudy", "You know who you are, Boggs."], ["Boggs", "It's policy."], ["Boggs", "..."], ["Boggs", "Yeah. That's him, all right."]]]}]},
 	"lost": {"who": ["Darla", "Lamar"], "again": [["Darla", "We're fine, hon. We know exactly where we are. It's everything else."], ["Lamar", "Don't tell him that, Darla."]], "goes": [
 		{"hear": [[0, "We're on a lake, Lamar."], [1, "We're not on a lake."], [0, "The map's got us on a lake."], [1, "That's coffee, Darla."], [0, "Then we're in the coffee."]],
-			"say": [["Norb", "Where are you trying to get?"], ["Lamar", "Toledo."], ["Norb", "This is Pudding Falls."], ["Darla", "That's what they said in the last town."], ["Norb", "Which town was that?"], ["Lamar", "Pudding Falls."], ["Norb", "How many TIMES?"], ["Darla", "We thought it was a chain."]],
+			"say": [["Norb", "Where are you trying to get?"], ["Lamar", "Toledo."], ["Norb", "This is Pudding Falls."], ["Darla", "That's what they said in the last town."], ["Norb", "Which town was that?"], ["Lamar", "Pudding Falls."], ["Norb", "How many times?"], ["Darla", "We thought it was a chain."]],
 			"ask": ["Go LEFT at the water tower", "Throw the map away"], "then": [
 				[["Lamar", "We went right at it. Every time."], ["Darla", "I said left."], ["Lamar", "You said \"your other right\"."], ["Darla", "That's left, Lamar."]],
 				[["Darla", "We can't, hon. It's rented."]]]},
 		{"hear": [[1, "There's that water tower."], [0, "It's a different one."], [1, "It's got the same name on it."], [0, "It's a popular name, Lamar."]],
 			"was": [[["Lamar", "We went left. It's very pretty, left."], ["Darla", "It comes back."]], [["Darla", "We gave the map back. They charged us for the lake."]]],
-			"say": [["Darla", "We like this Pudding Falls better than the other four. The people are friendlier."], ["Norb", "It's ME. I'm the SAME PERSON."], ["Darla", "See? The last one was nervous."], ["Norb", "I'm NERVOUS."], ["Darla", "Not like him, hon."]],
+			"say": [["Darla", "We like this Pudding Falls better than the other four. The people are friendlier."], ["Norb", "It's me. I'm the SAME PERSON."], ["Darla", "See? The last one was nervous."], ["Norb", "I'm nervous."], ["Darla", "Not like him, hon."]],
 			"ask": ["There's a BUS", "Try it BACKWARDS"], "then": [
 				[["Lamar", "We were on the bus. We only got off to ask."]],
 				[["Darla", "Backwards?"], ["Norb", "The road thinks you're coming. It lets you go."], ["Lamar", "...Get the mirror, Darla."]]]},
@@ -45,7 +45,7 @@ const PAIRS := {
 			"say": [["Norb", "You're STILL here."], ["Darla", "We got to Toledo, hon."], ["Norb", "And?"], ["Lamar", "Nobody knew us."], ["Darla", "So we came home. Well. We came here."], ["Lamar", "First time we've ever done it on purpose."]],
 			"ask": ["Welcome to Pudding Falls. AGAIN", "What was in Toledo?"], "then": [
 				[["Darla", "Now, that's nice. None of the others ever said that."]],
-				[["Darla", "My sister. She'd moved."], ["Norb", "Where TO?"], ["Lamar", "She left a map."], ["Darla", "It's got coffee on it."]]]}]},
+				[["Darla", "My sister. She'd moved."], ["Norb", "Where to?"], ["Lamar", "She left a map."], ["Darla", "It's got coffee on it."]]]}]},
 	"fish": {"who": ["Ernie", "Mitch"], "again": [["Mitch", "Did I say it could whistle?"], ["Ernie", "You're scaring him, Mitch."]], "goes": [
 		{"hear": [[0, "It was this big."], [1, "That's a bait. Mine was this big."], [0, "That's as far as your arms go."], [1, "That's why I stopped."]],
 			"say": [["Norb", "How big IS this fish?"], ["Ernie", "Three foot."], ["Mitch", "Five. And it gave me a look."], ["Norb", "What kind of look?"], ["Mitch", "Like it knew my brother."]],
@@ -54,12 +54,12 @@ const PAIRS := {
 				[["Mitch", "My brother's a mechanic. I think it was about a bill."]]]},
 		{"hear": [[0, "Eight foot, nose to tail."], [1, "Mine didn't have a tail."], [0, "How'd it steer?"], [1, "It leaned."]],
 			"was": [[["Ernie", "Here's the man who believes me. Tell him it was eight."]], [["Mitch", "You believed the look. I went back. It's still got it."]]],
-			"say": [["Norb", "WHERE was this?"], ["Ernie", "The creek."], ["Norb", "The creek's FOUR FEET across."], ["Ernie", "It had to turn around in sections."], ["Mitch", "Mine had a hat."], ["Norb", "...What BRIM?"], ["Mitch", "About two inches."], ["Norb", "That's nearly a TRILBY."], ["Ernie", "You're not going to ask about my sections?"]],
+			"say": [["Norb", "WHERE was this?"], ["Ernie", "The creek."], ["Norb", "The creek's FOUR FEET across."], ["Ernie", "It had to turn around in sections."], ["Mitch", "Mine had a hat."], ["Norb", "...What brim?"], ["Mitch", "About two inches."], ["Norb", "That's nearly a trilby."], ["Ernie", "You're not going to ask about my sections?"]],
 			"ask": ["Show me the ROD", "Show me the HAT"], "then": [
 				[["Ernie", "It ate the rod."], ["Mitch", "It ate mine first."], ["Ernie", "...Is yours blue?"], ["Mitch", "Is yours called Alan?"]],
 				[["Mitch", "It went back for it."], ["Norb", "I'd have gone back for it too."]]]},
 		{"hear": [[0, "I've never told anybody this."], [1, "Go on."], [0, "I can't swim. I don't go near the water."], [1, "I'm allergic to fish."], [0, "...So the eight foot one."], [1, "There was never any foot, Ernie."]],
-			"say": [["Norb", "There's no FISH?"], ["Ernie", "I was buying worms. For the garden. And he said, \"Are they biting?\""], ["Mitch", "I only wanted somebody to talk to. So I said five foot."], ["Norb", "..."], ["Norb", "I run a whole FORUM like that."]],
+			"say": [["Norb", "There's no fish?"], ["Ernie", "I was buying worms. For the garden. And he said, \"Are they biting?\""], ["Mitch", "I only wanted somebody to talk to. So I said five foot."], ["Norb", "..."], ["Norb", "I run a whole FORUM like that."]],
 			"ask": ["Then keep TALKING", "It's still a good fish"], "then": [
 				[["Ernie", "What about?"], ["Mitch", "..."], ["Mitch", "I saw a bird once."], ["Ernie", "How big?"], ["Mitch", "This big."]],
 				[["Mitch", "It was, wasn't it?"], ["Ernie", "I'll miss him."], ["Norb", "I'd have known him anywhere. He had a hat."]]]}]},
@@ -68,21 +68,21 @@ const PAIRS := {
 			"say": [["Glenda", "Nine months I've been after this man. All I have to do is hand him an envelope."], ["Norris", "I'm only a fella in a shirt."], ["Norb", "Don't TAKE it. It's always an envelope. Nobody was ever ruined by a bag."], ["Norris", "See, he understands. Norris would've liked him."]],
 			"ask": ["RUN, Norris", "What's IN the envelope?"], "then": [
 				[["Norris", "I can't run. I'm not Norris, and I've got a knee."]],
-				[["Glenda", "I'm not allowed to look. I'm allowed to wonder."], ["Norb", "What do you WONDER?"], ["Glenda", "If I should've been a dentist."]]]},
+				[["Glenda", "I'm not allowed to look. I'm allowed to wonder."], ["Norb", "What do you wonder?"], ["Glenda", "If I should've been a dentist."]]]},
 		{"hear": [[0, "Nice weather, for a Norris."], [1, "I would not know. I am French."], [0, "Say something French."], [1, "Croissant."], [0, "...Oh, he's good."]],
 			"say": [["Norb", "I know a disguise when I SEE one. You're Norris."], ["Not Norris", "Bonjour. We have never met. How's the hat?"], ["Norb", "It's fine, thank y... How do you know about the hat?"], ["Not Norris", "It is on you."], ["Not Glenda", "Would either of you gentlemen care for a free envelope?"]],
 			"ask": ["NOBODY gives away envelopes", "What if Norris wants it?"], "then": [
 				[["Not Glenda", "It's a promotion."], ["Not Norris", "What's the catch?"], ["Not Glenda", "You'd have to be Norris."], ["Not Norris", "There is always something."]],
 				[["Not Norris", "He does not. He told me so himself. In French."]]]},
 		{"hear": [[0, "I'm tired, Norris. I've got a blister."], [1, "I'm tired of being French."], [0, "Then take it."], [1, "Is it bad?"], [0, "I don't know. It's an envelope."]],
-			"say": [["Norris", "Nine months. I've missed two birthdays. One of them was mine."], ["Norb", "...I've got a drawer of mail I never opened. I tell people it's evidence."], ["Norris", "What do you do about it?"], ["Norb", "I got a bigger DRAWER."]],
+			"say": [["Norris", "Nine months. I've missed two birthdays. One of them was mine."], ["Norb", "...I've got a drawer of mail I never opened. I tell people it's evidence."], ["Norris", "What do you do about it?"], ["Norb", "I got a bigger drawer."]],
 			"ask": ["Open it. We'll stand RIGHT HERE", "Give it here. I'LL read it"], "then": [
 				[["Norris", "\"Dear Mr. Dunphy. In March, we charged you four dollars for a dog license. You do not have a dog.\""], ["Norris", "\"We are sorry. Here is four dollars.\""], ["Norb", "...That's IT?"], ["Glenda", "I've gone through two pairs of shoes."], ["Norris", "I've been living in a shed."], ["Norris", "Do you want a coffee? I've got four dollars."]],
 				[["Norb", "\"Dear Mr. Dunphy. We charged you for a dog license. You don't have a dog. Here's four dollars.\""], ["Norris", "Is that all of it?"], ["Norb", "There's a P.S. \"WOULD you like a dog?\""], ["Norris", "..."], ["Norris", "You know, it's been a long nine months."], ["Glenda", "I know a dog, Norris."]]]}]},
 	"after": {"who": ["Mrs. Teagarden", "Mr. Applewhite"], "again": [["Mr. Applewhite", "Don't let us keep you."], ["Mrs. Teagarden", "No, no. Don't let us keep you."]], "goes": [
 		{"hear": [[1, "After you."], [0, "No, no. After you."], [1, "I insist."], [0, "I insisted first."], [1, "Then after your insisting."]],
 			"say": [["Norb", "How long have you BEEN here?"], ["Mr. Applewhite", "Since the light changed."], ["Norb", "There ISN'T a light."], ["Mrs. Teagarden", "There was when we started, dear."]],
-			"ask": ["On THREE. Both of you", "I'LL go first"], "then": [
+			"ask": ["On three. Both of you", "I'LL go first"], "then": [
 				[["Norb", "One. Two. THREE."], ["Mrs. Teagarden", "..."], ["Mr. Applewhite", "..."], ["Mrs. Teagarden", "I thought I'd let you have the three."], ["Mr. Applewhite", "I was going to take the four."]],
 				[["Mrs. Teagarden", "Well! Did you hear that? Straight out with it."], ["Mr. Applewhite", "Not so much as a \"may I\"."], ["Mrs. Teagarden", "He'll go far."]]]},
 		{"hear": [[1, "Sandwich?"], [0, "Oh, you have it."], [1, "I brought it for you."], [0, "I brought you one."], [1, "Then nobody can start."]],
@@ -95,7 +95,7 @@ const PAIRS := {
 			"say": [["Mr. Applewhite", "She was going to cross. In front of me."], ["Mrs. Teagarden", "You said \"after you\"."], ["Mr. Applewhite", "I've said it four hundred times. You never took it personally."]],
 			"ask": ["Go together. Hold on to something", "You two just like STANDING here"], "then": [
 				[["Mrs. Teagarden", "His arm, do you mean?"], ["Mr. Applewhite", "..."], ["Mr. Applewhite", "After you."]],
-				[["Mrs. Teagarden", "It is a very nice corner."], ["Mr. Applewhite", "I've written to the town about a bench."], ["Norb", "How WIDE?"], ["Mr. Applewhite", "I put \"two\"."]]]}]},
+				[["Mrs. Teagarden", "It is a very nice corner."], ["Mr. Applewhite", "I've written to the town about a bench."], ["Norb", "How wide?"], ["Mr. Applewhite", "I put \"two\"."]]]}]},
 }
 const NAMES := {"Boggs": "e8b078", "Rudy": "a8d0a0", "Darla": "ffb0c0", "Lamar": "b8c8e8", "Ernie": "d8d090", "Mitch": "a0d0d8", "Glenda": "d0b0e8", "Norris": "e0c0a0", "Not Glenda": "d0b0e8", "Not Norris": "e0c0a0", "Mrs. Teagarden": "e8c8d8", "Mr. Applewhite": "c0d8b8"}
 const LOOKS := {

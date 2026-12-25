@@ -5,7 +5,7 @@ extends RefCounted
 const PAIRS := {
 	"old": {"who": ["Howard", "Lenny"], "again": [["Howard", "(Still nothing.)"], ["Lenny", "(It'll come to me.)"]], "goes": [
 		{"hear": [[0, "It's YOU!"], [1, "It's ME! It's... you!"], [0, "How are the... how are they?"], [1, "Oh, you know. Bigger."]],
-			"say": [["Howard", "(Psst. Do you know who this is?)"], ["Norb", "(You just hugged him.)"], ["Howard", "(He hugged me back. I'm in too deep.)"], ["Lenny", "(Psst. What's his name?)"], ["Norb", "(You don't know EITHER?)"], ["Lenny", "(He asked after my kids. I don't have kids.)"]],
+			"say": [["Howard", "(Psst. Do you know who this is?)"], ["Norb", "(You just hugged him.)"], ["Howard", "(He hugged me back. I'm in too deep.)"], ["Lenny", "(Psst. What's his name?)"], ["Norb", "(You don't know either?)"], ["Lenny", "(He asked after my kids. I don't have kids.)"]],
 			"ask": ["How do you two know each other?", "Say NOTHING"], "then": [
 				[["Howard", "How do we know each other! Ha!"], ["Lenny", "Ha! Tell him, buddy."], ["Howard", "...No, no. You tell it better."]],
 				[["Norb", "..."], ["Howard", "(Thank you.)"], ["Lenny", "(Thank you.)"], ["Norb", "(I'll be taking this to my grave.)"]]]},
@@ -40,7 +40,7 @@ const PAIRS := {
 	"game": {"who": ["Cornelius", "Adele"], "again": [["Cornelius", "Please. I'm nine moves ahead."], ["Adele", "He's nine moves ahead of the wrong thing."]], "goes": [
 		{"hear": [[0, "Bishop to B4."], [1, "Miss."], [0, "What do you mean, miss?"], [1, "There's nothing there. Go again."]],
 			"say": [["Norb", "What are you playing?"], ["Cornelius", "Chess. In our heads. There's no board. It's very pure."], ["Adele", "It's Battleship."], ["Cornelius", "..."], ["Adele", "..."], ["Norb", "How long have you been going?"], ["Cornelius", "Since April."]],
-			"ask": ["So who's WINNING?", "You'll have to FINISH it"], "then": [
+			"ask": ["So who's winning?", "You'll have to FINISH it"], "then": [
 				[["Cornelius", "I am. I've got her king in the corner."], ["Adele", "I don't have a king. I have a submarine."], ["Cornelius", "...So that's how it got out."]],
 				[["Adele", "Well, we can't stop now. I've got him on the ropes."], ["Norb", "That's a third game."], ["Adele", "Don't tell Cornelius."]]]},
 		{"hear": [[1, "G7."], [0, "That's my horse!"], [1, "Did I hit it?"], [0, "...It says it's all right."]],
@@ -56,14 +56,14 @@ const PAIRS := {
 				[["Adele", "Pass."], ["Cornelius", "Pass."], ["Norb", "You can't pass, in..."], ["Norb", "..."], ["Norb", "Carry on."]]]}]},
 	"tail": {"who": ["Mr. Pruitt", "The Tail"], "again": [["The Tail", "You never saw me."], ["Mr. Pruitt", "He's right here. He's in the hat."]], "goes": [
 		{"hear": [[0, "You're following me."], [1, "I'm not following you. I'm behind you."], [0, "You've been behind me since breakfast."], [1, "You're a slow walker."]],
-			"say": [["Norb", "I knew somebody was being followed. I always thought it'd be ME."], ["The Tail", "I'm a professional, sir. I'll ask you not to look at me."], ["Norb", "Who hired you?"], ["The Tail", "I can't discuss that."], ["Mr. Pruitt", "I wouldn't push him. He's had a long day. We've been to the bank."]],
+			"say": [["Norb", "I knew somebody was being followed. I always thought it'd be me."], ["The Tail", "I'm a professional, sir. I'll ask you not to look at me."], ["Norb", "Who hired you?"], ["The Tail", "I can't discuss that."], ["Mr. Pruitt", "I wouldn't push him. He's had a long day. We've been to the bank."]],
 			"ask": ["Lose him in a HEDGE", "Teach me to TAIL"], "then": [
 				[["Mr. Pruitt", "I tried that. He got stuck. I had to go back for him."]],
 				[["The Tail", "You stay ten feet back, and he never knows you're there."], ["Mr. Pruitt", "You're on my foot."], ["The Tail", "That's the advanced class."]]]},
 		{"hear": [[1, "I've lost him."], [0, "I'm right here."], [1, "Sir, please. I'm working."]],
-			"was": [[["The Tail", "No more hedges. I've still got a bird."]], [["The Tail", "You've been practicing. I saw you behind me on Tuesday."], ["Norb", "That wasn't ME."], ["The Tail", "..."]]],
+			"was": [[["The Tail", "No more hedges. I've still got a bird."]], [["The Tail", "You've been practicing. I saw you behind me on Tuesday."], ["Norb", "That wasn't me."], ["The Tail", "..."]]],
 			"say": [["Mr. Pruitt", "I took my hat off for a minute. It was warm."], ["Norb", "That's all it took?"], ["The Tail", "The man I'm after has a brown hat."], ["Mr. Pruitt", "I put it back on, and he was so relieved. Then I had to scratch."]],
-			"ask": ["He went THAT way", "What's in the NOTEBOOK?"], "then": [
+			"ask": ["He went THAT way", "What's in the notebook?"], "then": [
 				[["The Tail", "Much obliged. ...He's quick."], ["Mr. Pruitt", "I'd better go, too. He gets worried."]],
 				[["The Tail", "\"9:10. Subject feeds a duck. 9:20. Same duck.\""], ["Mr. Pruitt", "That was a different duck."], ["The Tail", "...This is why I'm not supposed to show people."]]]},
 		{"hear": [[1, "Well, that's the last page."], [0, "You've spelled \"Pruitt\" wrong."], [1, "I didn't want you to know it was you."]],
@@ -76,12 +76,12 @@ const PAIRS := {
 			"say": [["Marvin", "I'm for it."], ["Opaline", "I'm against it."], ["Norb", "For what?"], ["Marvin", "A lady handed me a sign. I was looking for the restroom."], ["Opaline", "I was in line behind him. She'd run out of yes."]],
 			"ask": ["I'm FOR it. Whatever it is", "I'm AGAINST it. On principle"], "then": [
 				[["Marvin", "That's two of us!"], ["Opaline", "I'd like a recount."]],
-				[["Opaline", "Finally. Somebody who's thought it through."], ["Norb", "I HAVEN'T."], ["Opaline", "That's all right. It's early."]]]},
+				[["Opaline", "Finally. Somebody who's thought it through."], ["Norb", "I haven't."], ["Opaline", "That's all right. It's early."]]]},
 		{"hear": [[1, "YES!"], [0, "NO!"], [1, "Oh, that feels nice."], [0, "It's heavier than it looks."]],
 			"was": [[["Marvin", "Here he is! We nearly had it through, the two of us."]], [["Opaline", "Here he is. We nearly had it stopped, the two of us."]]],
-			"say": [["Norb", "You've SWAPPED."], ["Marvin", "Her arm got tired. And while I was holding hers, she made some very good points."], ["Opaline", "So did he. I felt terrible about my old sign."], ["Norb", "And you still don't know what it is."], ["Opaline", "I think that's why it's been so friendly."]],
+			"say": [["Norb", "You've swapped."], ["Marvin", "Her arm got tired. And while I was holding hers, she made some very good points."], ["Opaline", "So did he. I felt terrible about my old sign."], ["Norb", "And you still don't know what it is."], ["Opaline", "I think that's why it's been so friendly."]],
 			"ask": ["Go HALF AND HALF", "Tell the PAPER"], "then": [
-				[["Marvin", "Half of mine, and half of yours. That comes out \"YO\"."], ["Opaline", "YO!"], ["Marvin", "YO!"], ["Norb", "...People are WAVING."]],
+				[["Marvin", "Half of mine, and half of yours. That comes out \"YO\"."], ["Opaline", "YO!"], ["Marvin", "YO!"], ["Norb", "...People are waving."]],
 				[["Marvin", "They came. They took our picture. \"FEELINGS RUN HIGH.\""], ["Opaline", "It doesn't say about what. I think they were hoping we'd tell them."]]]},
 		{"hear": [[0, "We found out."], [1, "Don't tell him, Marvin. He'll only laugh."]],
 			"say": [["Norb", "What is it? What's it about?"], ["Opaline", "It's a bench. They were going to vote on putting in a bench."], ["Marvin", "Right here. Right on this spot."], ["Norb", "And? Did it pass?"], ["Opaline", "They never got to it. There was a protest in the way."]],

@@ -9,32 +9,32 @@ const POST := [-84.0, -20.9]
 const BAG := [-44.0, 6.6]
 
 const CASES := [
-	{"id": "forty", "from": 4, "sticker": "print", "tell": 2, "turn": 58, "title": "Forty Papers", "lead": "There are thirty one houses on the paper route, up in the northwest. He throws FORTY papers. I had that route. For a DAY. I'd have noticed nine extra people.",
+	{"id": "forty", "from": 4, "sticker": "print", "tell": 2, "turn": 58, "title": "Forty Papers", "lead": "There are thirty one houses on the paper route, up in the northwest. He throws FORTY papers. I had that route. For a day. I'd have noticed nine extra people.",
 		"stops": [
 			{"at": "tq_shrub", "place": "pudding", "hint": "Butter Street's the top one, and I want the far west end of it. The last paper goes to the last house. This one goes PAST the last house.", "got": "Two weeks of papers, in a hedge. Every one's labeled: \"MR. A. HEDGE, BUTTER STREET.\"",
-				"talk": [["Norb", "There are fourteen papers in this hedge. They're all in ORDER."], ["Norb", "They've got labels. \"MR. A. HEDGE, BUTTER STREET.\" So where's he LIVE?"], ["Norb", "Mr. Hedge! MR. HEDGE!"], ["Norb", "..."],
+				"talk": [["Norb", "There are fourteen papers in this hedge. They're all in order."], ["Norb", "They've got labels. \"MR. A. HEDGE, BUTTER STREET.\" So where's he live?"], ["Norb", "Mr. Hedge! MR. HEDGE!"], ["Norb", "..."],
 					["Norb", "He's in there. He's not answering. He's read the sports section."]]},
-			{"at": "tq_post2", "place": "pudding", "hint": "The next one's on Syrup Street, two streets of houses down, still out west. \"MS. L. POST.\" I'll look for a NAME by a door.", "got": "\"MS. L. POST. PAID UP TILL JUNE.\" She's never home, but her light's always ON.",
-				"talk": [["Norb", "It's tied on with string. \"MS. L. POST, SYRUP STREET. PAID UP TILL JUNE.\""], ["Norb", "There isn't a door. There isn't a HOUSE. They've left her paper out here, on a lamppost, and she's never come to GET it."],
-					["Norb", "Mr. Hedge. Ms. Post. Nobody's ever seen either of them, and they've both got a SUBSCRIPTION."], ["Norb", "And there's one for a MR. F. HYDRANT. That's three. That's a CELL."]]},
-			{"at": "tq_bag", "place": "pudding", "hint": "A paper bag's been left on Waffle Street, by the sidewalk. It'll have the route book in it. I'll only read the parts that are OPEN.", "got": "Nine customers all pay in NICKELS. And the flyer says, \"40 CUSTOMERS WINS A TELESCOPE.\"",
-				"talk": [["Norb", "It's the route book. There are forty names. Thirty one of them pay by check."], ["Norb", "The other nine pay in nickels. Hedge, Post, Hydrant, Barrow, Drain. All NICKELS. All in the same envelope."],
-					["Norb", "And they all signed up on the same afternoon."], ["Norb", "There's a flyer. \"BOYS AND GIRLS! 40 CUSTOMERS WINS A TELESCOPE!\" It's got a check mark on it."], ["Norb", "So nine people with no house, and one piggy bank, got together, and they all wanted a NEWSPAPER."]]}],
-		"at": "@" + KID, "place": "pudding", "hint": "He throws all forty of them himself. He's always on his route, between Butter Street and Syrup Street. Ask the Paper Kid who the other nine ARE.",
+			{"at": "tq_post2", "place": "pudding", "hint": "The next one's on Syrup Street, two streets of houses down, still out west. \"MS. L. POST.\" I'll look for a NAME by a door.", "got": "\"MS. L. POST. PAID UP TILL JUNE.\" She's never home, but her light's always on.",
+				"talk": [["Norb", "It's tied on with string. \"MS. L. POST, SYRUP STREET. PAID UP TILL JUNE.\""], ["Norb", "There isn't a door. There isn't a house. They've left her paper out here, on a lamppost, and she's never come to GET it."],
+					["Norb", "Mr. Hedge. Ms. Post. Nobody's ever seen either of them, and they've both got a subscription."], ["Norb", "And there's one for a Mr. F. HYDRANT. That's three. That's a cell."]]},
+			{"at": "tq_bag", "place": "pudding", "hint": "A paper bag's been left on Waffle Street, by the sidewalk. It'll have the route book in it. I'll only read the parts that are open.", "got": "Nine customers all pay in nickels. And the flyer says, \"40 CUSTOMERS WINS A TELESCOPE.\"",
+				"talk": [["Norb", "It's the route book. There are forty names. Thirty one of them pay by check."], ["Norb", "The other nine pay in nickels. Hedge, Post, Hydrant, Barrow, Drain. All nickels. All in the same envelope."],
+					["Norb", "And they all signed up on the same afternoon."], ["Norb", "There's a flyer. \"BOYS AND GIRLS! 40 CUSTOMERS WINS A TELESCOPE!\" It's got a check mark on it."], ["Norb", "So nine people with no house, and one piggy bank, got together, and they all wanted a newspaper."]]}],
+		"at": "@" + KID, "place": "pudding", "hint": "He throws all forty of them himself. He's always on his route, between Butter Street and Syrup Street. Ask the Paper Kid who the other nine are.",
 		"talk": [["Norb", "Who's Mr. HEDGE?"], [KID, "He's a customer."], ["Norb", "What does he look like?"], [KID, "...Green?"]],
 		"q": ["They've all changed their NAMES. It's a cult", "They used to be PEOPLE. Now they're hedges", "You made them UP. You wanted the telescope"], "right": 2,
 		"wrong": ["Do cults get the paper? How many do they get?", "No, mister. Mr. Hedge has always been a hedge.", ""],
 		"after": [[KID, "..."], [KID, "You can't tell the Post."], ["Norb", "You've been paying for nine papers YOURSELF!"], [KID, "In nickels."], ["Norb", "And did you win it?"], [KID, "Two years ago."],
 			["Norb", "Then why are you still DELIVERING them?"], [KID, "They're paid up till June, mister."], ["Norb", "They're HEDGES!"], [KID, "They've never missed a payment. You should see the people in the houses."],
 			["Norb", "..."], [KID, "And now the Post wants to see my list. They're sending everybody a calendar."], ["Norb", "Give me the list."]],
-		"encore": {"mini": "turns:roll", "then": [[KID, "That's all of them. ...You left Rose Busch."], ["Norb", "Rose Busch is a PERSON. She's at number 12. She's got a little dog."], [KID, "..."], [KID, "I've been throwing hers in the bush."],
+		"encore": {"mini": "turns:roll", "then": [[KID, "That's all of them. ...You left Rose Busch."], ["Norb", "Rose Busch is a person. She's at number 12. She's got a little dog."], [KID, "..."], [KID, "I've been throwing hers in the bush."],
 			["Norb", "What do you even LOOK at? With a telescope?"], [KID, "There's this one house. The light's on in the basement all night. There's a guy with yarn all over his wall."], ["Norb", "..."], [KID, "I think he's really onto something."], ["Norb", "...That's a very good use of a telescope."]]},
-		"truth": "He made up nine people, and he's looked after every one of them for two years. The government's got nine people that it made up, and it's never sent them so much as a COUPON.",
+		"truth": "He made up nine people, and he's looked after every one of them for two years. The government's got nine people that it made up, and it's never sent them so much as a coupon.",
 		"end": "I signed up for one of my own. I'm number 32. He throws it at my window at six, and then he goes home and looks to see if I got it.",
 		"post": ["POST LOSES NINE LOYAL READERS", "\"They never complained,\" says boy", "The Post has said goodbye to nine customers in the northwest of town. They'd been with us for two years. One of them has already asked to come back. It was the hydrant."]},
 ]
 
-const FACTS := ["A newspaper's only good for a day. Then it's good for a WALL.", ["@The Paper Kid", "He's got a better arm than anybody at the high school, and he's got forty chances a DAY."]]
+const FACTS := ["A newspaper's only good for a day. Then it's good for a wall.", ["@The Paper Kid", "He's got a better arm than anybody at the high school, and he's got forty chances a day."]]
 
 
 static func at() -> int: return int(G.cases.get("forty", 0)) if G.hero == "Norb" else 0
@@ -44,9 +44,9 @@ static func out(p: Place) -> bool: return p.key == "pudding" and G.hero == "Norb
 static func people(p: Place) -> void:
 	if not out(p) or p.things.has("tq_shrub") or at() >= 0 and not Cases.is_open("forty"): return
 	var done := at() < 0
-	p.put("tq_shrub", HEDGE[0], HEDGE[1], 0, {} if done else {"n": 14}, {"id": "tq_shrub", "name": "Mr. Hedge" if done else "A hedge", "look": "There's a sign on it. \"MR. HEDGE HAS MOVED.\" He HASN'T." if done else "\"MR. A. HEDGE.\" I said good morning. He RUSTLED."})
-	p.put("tq_post2", POST[0], POST[1], 0, {} if done else {"n": 1}, {"id": "tq_post2", "name": "Ms. Post" if done else "A lamppost", "look": "Her light's on. She'll be doing the crossword from MEMORY." if done else "\"MS. L. POST.\" She's very TALL."})
-	if not done: p.put("tq_bag", BAG[0], BAG[1], 20, {}, {"id": "tq_bag", "name": "A paper bag, with a book in it", "look": "\"THE POST.\" It's as big as he IS."})
+	p.put("tq_shrub", HEDGE[0], HEDGE[1], 0, {} if done else {"n": 14}, {"id": "tq_shrub", "name": "Mr. Hedge" if done else "A hedge", "look": "There's a sign on it. \"MR. HEDGE HAS MOVED.\" He hasn't." if done else "\"MR. A. HEDGE.\" I said good morning. He rustled."})
+	p.put("tq_post2", POST[0], POST[1], 0, {} if done else {"n": 1}, {"id": "tq_post2", "name": "Ms. Post" if done else "A lamppost", "look": "Her light's on. She'll be doing the crossword from memory." if done else "\"MS. L. POST.\" She's very tall."})
+	if not done: p.put("tq_bag", BAG[0], BAG[1], 20, {}, {"id": "tq_bag", "name": "A paper bag, with a book in it", "look": "\"THE POST.\" It's as big as he is."})
 
 
 static var _wait := 0.0

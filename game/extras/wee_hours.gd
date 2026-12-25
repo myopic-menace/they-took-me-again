@@ -29,7 +29,7 @@ const FAR := 15.0
 
 ## In bed. What they say when he talks to them, before he says whether he'll wake them.
 const WAKE := {
-	"Mom": [["Mom", "Mm? Norbert? Is it a FIRE?"], ["Norb", "It's a QUESTION."], ["Mom", "...Hang on, sweetie. Let me find my face."]],
+	"Mom": [["Mom", "Mm? Norbert? Is it a fire?"], ["Norb", "It's a question."], ["Mom", "...Hang on, sweetie. Let me find my face."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "I wasn't asleep. I was resting my eyes, one at a time."], ["Norb", "They were both shut."], ["Mrs. Hendershot", "I'm up, Norbert. I'm up. I'll be writing this down."]]}
 const FACTS := [["night", "Half the planet's asleep right now. The OTHER half's covering for them."], ["night", "A town this quiet weighs about four pounds less. It's all the talking that's gone."],
 	["night", "Dolphins sleep with one half of the brain at a time. My mother does it with one ear."]]
@@ -154,7 +154,7 @@ static func asleep(s: Story, who: String) -> bool:
 	g.lock()
 	await g.talk(p.get_meta("out")[5])
 	s.right = 1 if g.robot else -1
-	var i := await g.ask(["Let them sleep", "Wake them up. It's IMPORTANT"])
+	var i := await g.ask(["Let them sleep", "Wake them up. It's important"])
 	s.right = -1
 	g.hush()
 	if i == 1:

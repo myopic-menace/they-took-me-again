@@ -12,13 +12,13 @@ const HEARD := {
 		"Gus": [["Gus", "Dish came."], ["Norb", "Did you fill it?"], ["Gus", "Eggs."], ["Norb", "How many eggs?"], ["Gus", "It's a big dish."]]},
 	"sd_ducks": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
-		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say PINE.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},
+		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say pine.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},
 	"sd_echo": {
-		"Brad": [["Brad", "Bro, I went up to that echo. I said my thing, and the whole hill said it BACK."], ["Norb", "I KNOW what it said, Brad."], ["Brad", "How?"], ["Norb", "..."], ["Norb", "I read lips."]],
+		"Brad": [["Brad", "Bro, I went up to that echo. I said my thing, and the whole hill said it back."], ["Norb", "I KNOW what it said, Brad."], ["Brad", "How?"], ["Norb", "..."], ["Norb", "I read lips."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been shouting at that sign for years, Norbert. It's a very good listener."], ["Norb", "What do you shout?"], ["Mrs. Hendershot", "What the neighbors are up to, dear. I like to be sure somebody's got it down."]]},
 	"sd_hydrants": {
 		"Sheriff Buckley": [["Sheriff Buckley", "There's a hydrant out there that looks like me."], ["Norb", "It's a very good likeness."], ["Sheriff Buckley", "A dog went up to it this morning. He thought about it. Then he sat."], ["Norb", "That's RESPECT, Dale."], ["Sheriff Buckley", "I gave him a badge."]],
-		"Ms. Quill": [["Ms. Quill", "Somebody's painted a bee on a hydrant, Mr. Plunkett. It has the correct number of legs."], ["Norb", "SIX. I checked."], ["Ms. Quill", "Did you?"], ["Norb", "...I'd ASSUME."]]},
+		"Ms. Quill": [["Ms. Quill", "Somebody's painted a bee on a hydrant, Mr. Plunkett. It has the correct number of legs."], ["Norb", "SIX. I checked."], ["Ms. Quill", "Did you?"], ["Norb", "...I'd assume."]]},
 	"sd_ladles": {
 		"Sheriff Buckley": [["Sheriff Buckley", "You see anybody you know, at that supper?"], ["Norb", "I didn't see ANYBODY, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Good man."]],
 		"Wanda": [["Wanda", "I hear there's a supper, at that lodge."], ["Norb", "I couldn't say."], ["Wanda", "That's right, sugar. And you couldn't say who sends over the rolls."]],
@@ -30,21 +30,21 @@ const HEARD := {
 		"Ms. Quill": [["Ms. Quill", "The town clock's right, Mr. Plunkett. I've had to move the library by six minutes."], ["Norb", "You've been running late?"], ["Ms. Quill", "I've been running consistently."]],
 		"Mom": [["Mom", "I heard that clock strike six, hon, and supper was ready. That's never happened before."], ["Norb", "Supper's ALWAYS ready at six."], ["Mom", "It's always ready when you come upstairs, sweetie."]]},
 	"sd_lodge": {
-		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the tenth, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody KNOWS."], ["Gus", "Good hat."]],
+		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the tenth, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody knows."], ["Gus", "Good hat."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an OATH, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
 	"sd_four": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to seven, Dale."], ["Sheriff Buckley", "There's a second left."]],
 		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you know?"], ["Gus", "He had soup."]]},
 	"sd_slips": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "A man's measured my hedge, Norbert. He wrote \"PASSED\", and he left."], ["Norb", "By nine?"], ["Mrs. Hendershot", "By twenty past, dear. I've written that down as well."]],
-		"Dot": [["Dot", "Some fella put a slip on my hot dogs. \"WOBBLE: SOME.\""], ["Norb", "Did they PASS?"], ["Dot", "They've been here since Sunday, hon. They've passed everybody."]]},
+		"Dot": [["Dot", "Some fella put a slip on my hot dogs. \"WOBBLE: SOME.\""], ["Norb", "Did they pass?"], ["Dot", "They've been here since Sunday, hon. They've passed everybody."]]},
 	"sd_acre": {
 		"Gus": [["Gus", "House went past me, Tuesday."], ["Norb", "How fast?"], ["Gus", "I waved. Wednesday, they waved back."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "I pulled over a trailer last night, son. Out at Shady Acres."], ["Norb", "Was it SPEEDING, Dale?"], ["Sheriff Buckley", "I couldn't tell you. I walked alongside it till it stopped."]]},
 	"sd_awake": {
 		"Kiran": [["Kiran", "I had the radio on last night, man. For, like, a minute. And then it was Thursday."], ["Norb", "What did you think of it?"], ["Kiran", "There was a fly. I think I was the fly."]],
 		"Wanda": [["Wanda", "I heard you on the radio, sugar."], ["Norb", "How much of it?"], ["Wanda", "\"Attention.\""]],
-		"Ms. Quill": [["Ms. Quill", "I found your broadcast very clear, Mr. Plunkett. I made notes."], ["Norb", "You stayed AWAKE?"], ["Ms. Quill", "They're one line long. The line goes down the page, and off the desk."]]},
+		"Ms. Quill": [["Ms. Quill", "I found your broadcast very clear, Mr. Plunkett. I made notes."], ["Norb", "You stayed awake?"], ["Ms. Quill", "They're one line long. The line goes down the page, and off the desk."]]},
 	"sd_misprint": {
 		"Ms. Quill": [["Ms. Quill", "There's a correction in the Post, Mr. Plunkett. It's fifty seven years late."], ["Norb", "It was only one letter."], ["Ms. Quill", "It generally is."]],
 		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had two."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
@@ -53,14 +53,14 @@ const HEARD := {
 		"Mom": [["Mom", "Where did you get flowers, hon?"], ["Norb", "They're for whoever, Mother. And that's me. It's official."], ["Mom", "Well, tell whoever they want water."]]},
 	"sd_dog": {
 		"Kiran": [["Kiran", "A dog went by the store, man. He was walking himself. He had the leash and everything."], ["Norb", "He's got a route. He's got five stops."], ["Kiran", "I don't have five stops."], ["Norb", "..."], ["Norb", "He'd let you come, Kiran. He goes slow."]],
-		"Sheriff Buckley": [["Sheriff Buckley", "That dog waited at the crosswalk. Then he looked both ways."], ["Norb", "He always DOES."], ["Sheriff Buckley", "I'm having Officer Tweed follow him for a week. See what he picks up."]]},
+		"Sheriff Buckley": [["Sheriff Buckley", "That dog waited at the crosswalk. Then he looked both ways."], ["Norb", "He always does."], ["Sheriff Buckley", "I'm having Officer Tweed follow him for a week. See what he picks up."]]},
 	"sd_stood": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I know that yellow umbrella, Norbert. It's all through my logs. \"Yellow. Standing about.\""], ["Norb", "And you never asked why?"], ["Mrs. Hendershot", "I thought he was lost, dear. I'd put the porch light on for him."]]},
 	"sd_career": {
 		"Ms. Quill": [["Ms. Quill", "Three small children came in, Mr. Plunkett. They asked me how I know."], ["Norb", "What did you say?"], ["Ms. Quill", "I showed them the shelves. Now they're asking the shelves."]],
 		"Brad": [["Brad", "Bro. This kid asked me what I do. I said I debunk stuff. She said, \"Why?\""], ["Norb", "And what did you say?"], ["Brad", "I was there an HOUR, bro."]]},
 	"sd_inch": {
-		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the BALLPOINT?"], ["Dot", "That's what Dale asked."]],
+		"Dot": [["Dot", "Got robbed this morning."], ["Norb", "WHAT? How tall was he?"], ["Dot", "Six foot."], ["Norb", "By the strip, or by the ballpoint?"], ["Dot", "That's what Dale asked."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Letter from the state. I'm officially five foot eight."], ["Norb", "Congratulations, Dale."], ["Sheriff Buckley", "I've got to wear the sticks home."]]},
 	"sd_sample": {
 		"Regular Steve": [["Regular Steve", "I HAVE JOINED THE LIBRARY."], ["Norb", "As YOU?"], ["Regular Steve", "THEY HAVE GIVEN ME MY OWN ROOM."]],

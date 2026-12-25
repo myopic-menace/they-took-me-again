@@ -9,11 +9,11 @@ extends RefCounted
 ## [what it's called, what's said when he sits down, the color of it]
 const MENU := [
 	["MEATLOAF", [["Mom", "It's meatloaf, hon."], ["Norb", "It was meatloaf on Monday."], ["Mom", "That was a different one. That one had raisins."]], "8a5030"],
-	["MEATLOAF, BUT ROUND", [["Mom", "The loaf pan was in the sink, so I used the cake pan."], ["Norb", "So it's a CAKE."], ["Mom", "You can blow on it if you like, sweetie."]], "8a5030"],
-	["BREAKFAST", [["Norb", "This is breakfast."], ["Mom", "It is."], ["Norb", "It's SUPPERTIME."], ["Mom", "I know that, hon. The eggs don't."]], "f0d050"],
+	["MEATLOAF, BUT ROUND", [["Mom", "The loaf pan was in the sink, so I used the cake pan."], ["Norb", "So it's a cake."], ["Mom", "You can blow on it if you like, sweetie."]], "8a5030"],
+	["BREAKFAST", [["Norb", "This is breakfast."], ["Mom", "It is."], ["Norb", "It's suppertime."], ["Mom", "I know that, hon. The eggs don't."]], "f0d050"],
 	["DINOSAUR TENDERS", [["Mom", "I made you the dinosaurs."], ["Norb", "...These are all STEGOSAURUSES."], ["Mom", "I went through the bag."]], "d09040"],
 	["SOUP", [["Norb", "What's in it?"], ["Mom", "Everything that was on the second shelf."], ["Norb", "And what's on the second shelf now?"], ["Mom", "A lovely clean shelf."]], "c86a30"],
-	["SPAGHETTI", [["Norb", "It's STRING. It's a board you can EAT."], ["Mom", "Don't pin it to anything, hon."]], "e0b860"],
+	["SPAGHETTI", [["Norb", "It's string. It's a board you can eat."], ["Mom", "Don't pin it to anything, hon."]], "e0b860"],
 	["FISH STICKS", [["Norb", "What kind of fish is a stick?"], ["Mom", "A tidy one."]], "d8a050"],
 	["IDA'S CASSEROLE", [["Mom", "Ida sent a casserole over."], ["Norb", "What does she want to know?"], ["Mom", "What time you went to bed."], ["Norb", "...It's a GOOD casserole. Tell her two."]], "b8a060"],
 	["GRILLED CHEESE", [["Mom", "I cut it in triangles."], ["Norb", "Triangles are the strongest SHAPE, Mother."], ["Mom", "I can cut you squares, hon."], ["Norb", "No. It's what they'd use for a bridge."]], "e0a848"],
@@ -23,7 +23,7 @@ const MENU := [
 	["POT PIE", [["Norb", "There's a lid on it."], ["Mom", "That's the crust, sweetie."], ["Norb", "I'll go in through the roof."]], "d0a058"],
 	["TACOS", [["Mom", "It's tacos. You build your own."], ["Norb", "Are there plans?"], ["Mom", "You put it in the thing, hon."], ["Norb", "And who signs off on it?"]], "d8a030"],
 	["ROAST CHICKEN", [["Norb", "What's the occasion?"], ["Mom", "The pan was on sale. And then I had a pan."]], "c88038"],
-	["SALAD", [["Mom", "Don't make that face."], ["Norb", "This is my face for EVIDENCE."], ["Mom", "There's bacon under it."], ["Norb", "...I'd like to REOPEN the salad."]], "6a9a40"],
+	["SALAD", [["Mom", "Don't make that face."], ["Norb", "This is my face for evidence."], ["Mom", "There's bacon under it."], ["Norb", "...I'd like to REOPEN the salad."]], "6a9a40"],
 	["STUFFED PEPPERS", [["Mom", "It's a pepper with supper in it."], ["Norb", "So the bowl's a vegetable."], ["Mom", "You can eat the bowl, hon."], ["Norb", "That's the most efficient thing you've ever made."]], "4a8a3a"],
 	["CORN DOGS", [["Norb", "It's on a stick."], ["Mom", "It's Friday."], ["Norb", "It's Wednesday."], ["Mom", "It felt like a Friday, so I got the sticks out."]], "c08038"],
 	["TUNA MELT", [["Mom", "Watch it, it's hot."], ["Norb", "How hot?"], ["Mom", "I said \"ooh\" when I took it out."], ["Norb", "...I'll give it a minute."]], "d8a860"],
@@ -38,25 +38,25 @@ const MENU := [
 
 ## What he tells her about it, one way or the other.
 const DID := {
-	"odd": [[["Norb", "I had a JOB today, Mother. A small one."], ["Mom", "Did they pay you?"], ["Norb", "In MONEY."]], [["Norb", "Somebody hired me. On purpose."], ["Mom", "Did you wear the nice shirt?"], ["Norb", "I wore the HAT."]],
-		[["Norb", "I got paid today. I gave the man a receipt."], ["Mom", "Did he want one?"], ["Norb", "He does NOW."]]],
+	"odd": [[["Norb", "I had a JOB today, Mother. A small one."], ["Mom", "Did they pay you?"], ["Norb", "In money."]], [["Norb", "Somebody hired me. On purpose."], ["Mom", "Did you wear the nice shirt?"], ["Norb", "I wore the hat."]],
+		[["Norb", "I got paid today. I gave the man a receipt."], ["Mom", "Did he want one?"], ["Norb", "He does now."]]],
 	"round": [[["Norb", "I delivered the paper. To people's actual houses."], ["Mom", "I heard one land, hon. I thought, that's my boy."]], [["Norb", "I know what everybody on this street READS now."], ["Mom", "What do they read?"], ["Norb", "The paper, Mother. I gave it to them."]],
 		[["Norb", "Somebody waved at me from a porch. In a robe."], ["Mom", "Was it Mr. Henry?"], ["Norb", "It was a brown robe. Good stitching. We nodded."]]],
 	"cross": [[["Norb", "I stopped a truck today. With a sign."], ["Mom", "You've always had a good firm arm."]], [["Norb", "I got people across the road. They wouldn't tell me where they were going."], ["Mom", "Across the road, sweetie."]],
 		[["Norb", "A duck used my crosswalk."], ["Mom", "On its own?"], ["Norb", "It had two behind it. I held everybody. I'd hold them again."]]],
 	"lost": [[["Norb", "I gave a man back his umbrella."], ["Mom", "Was he pleased?"], ["Norb", "He said, \"That's not how I remember it.\" I've made a NOTE of that."]], [["Norb", "Everybody's lost something, Mother. There's a whole table of it."], ["Mom", "Did you see my good scissors?"], ["Norb", "...I'll open a file."]],
 		[["Norb", "There was one glove. Nobody came for it."], ["Mom", "Somebody will, hon. It's got a partner."], ["Norb", "That's what I told it."]]],
-	"night": [[["Norb", "I worked a whole night."], ["Mom", "And you're still sitting up straight. Look at you."]], [["Norb", "I've been up since yesterday. For wages."], ["Mom", "You've been up since yesterday before, hon."], ["Norb", "Never for WAGES."]],
+	"night": [[["Norb", "I worked a whole night."], ["Mom", "And you're still sitting up straight. Look at you."]], [["Norb", "I've been up since yesterday. For wages."], ["Mom", "You've been up since yesterday before, hon."], ["Norb", "Never for wages."]],
 		[["Norb", "You know who's up at four in the morning, Mother?"], ["Mom", "Bakers."], ["Norb", "Bakers and me."], ["Mom", "I left the porch light on for the both of you."]]],
 	"stand": [[["Norb", "I served the public. They stood in a line."], ["Mom", "Did they say thank you?"], ["Norb", "One of them said \"more\"."]], [["Norb", "I'm a businessman now. I sold snacks."], ["Mom", "Did you have any yourself?"], ["Norb", "I did the quality control."]],
 		[["Norb", "A boy paid me in pennies. He counted them out."], ["Mom", "How long did that take?"], ["Norb", "We had a very nice talk."]]],
-	"petty": [[["Norb", "I closed a file for the Sheriff. A real crime. With a NUMBER on it."], ["Mom", "Was anybody hurt?"], ["Norb", "Somebody's FEELINGS."]], [["Norb", "I solved something today that Dale couldn't."], ["Mom", "Don't tell him, hon. He tries so hard."], ["Norb", "I left it on his desk. He can FIND it."]],
+	"petty": [[["Norb", "I closed a file for the Sheriff. A real crime. With a NUMBER on it."], ["Mom", "Was anybody hurt?"], ["Norb", "Somebody's feelings."]], [["Norb", "I solved something today that Dale couldn't."], ["Mom", "Don't tell him, hon. He tries so hard."], ["Norb", "I left it on his desk. He can FIND it."]],
 		[["Norb", "It was the smallest crime I've ever seen."], ["Mom", "Did you get to the bottom of it?"], ["Norb", "It didn't have a bottom. It was about a rake."]]],
 	"cart": [[["Norb", "I took a shopping cart home."], ["Mom", "To ours?"], ["Norb", "To ITS home, Mother."]], [["Norb", "There was a cart out there, all by itself."], ["Mom", "And you walked it back."], ["Norb", "We went at its pace."]],
 		[["Norb", "One of the wheels squeaked. All the way there."], ["Mom", "Did you oil it?"], ["Norb", "I got used to it. I kept the conversation going."]]],
 	"chore": [[["Norb", "I did something on the chart."], ["Mom", "I saw, sweetie. I went and stood in front of it for a bit."]], [["Norb", "I did a chore. Nobody ASKED me."], ["Mom", "I asked you in March, hon."], ["Norb", "And I've been THINKING about it."]],
 		[["Norb", "That's done. It's DONE done."], ["Mom", "I noticed, sweetie. I used the good sponge to celebrate."]]],
-	"tip": [[["Norb", "The red phone rang. I dealt with it."], ["Mom", "Is that what that was? I took a pie out."]], [["Norb", "Somebody saw something, and they called ME."], ["Mom", "Well, who else would they call?"], ["Norb", "That's what I SAID."]],
+	"tip": [[["Norb", "The red phone rang. I dealt with it."], ["Mom", "Is that what that was? I took a pie out."]], [["Norb", "Somebody saw something, and they called me."], ["Mom", "Well, who else would they call?"], ["Norb", "That's what I said."]],
 		[["Norb", "I told the caller to stay calm."], ["Mom", "Was he calm?"], ["Norb", "He was very calm. He was asking for the pizza place."]]],
 	"daily": [[["Norb", "I did today's conspiracy."], ["Mom", "All of it?"], ["Norb", "There's another one tomorrow. They don't rest."]], [["Norb", "It was in the calendar, Mother. It was right there on the page."], ["Mom", "Mine's got kittens on it."], ["Norb", "...Which kittens?"]],
 		[["Norb", "Today's was a big one. I had to sit down."], ["Mom", "You were already sitting down, hon."], ["Norb", "I had to sit down harder."]]],
@@ -64,9 +64,9 @@ const DID := {
 		[["Norb", "I think I've found a new flavor."], ["Mom", "What's it like?"], ["Norb", "It's like if a tender went to college."]]],
 	"tape": [[["Norb", "Master Doug says I've got good feet."], ["Mom", "You get those from my side."]], [["Norb", "I trained today. With the blade."], ["Mom", "Out past the car?"], ["Norb", "WELL past the car."], ["Mom", "That's all I ask."]],
 		[["Norb", "I bowed to the lamp."], ["Mom", "That's good manners."], ["Norb", "It didn't bow back. I respect a lamp that knows its rank."]]],
-	"pinball": [[["Norb", "I got a very high number, Mother."], ["Mom", "What do you win?"], ["Norb", "You get to KNOW."]], [["Norb", "I've been at the pinball."], ["Mom", "Oh, good. I brought the laundry in. I thought it was hail."]],
+	"pinball": [[["Norb", "I got a very high number, Mother."], ["Mom", "What do you win?"], ["Norb", "You get to know."]], [["Norb", "I've been at the pinball."], ["Mom", "Oh, good. I brought the laundry in. I thought it was hail."]],
 		[["Norb", "The ball went down the middle."], ["Mom", "That's not your fault, hon."], ["Norb", "That's what I said. To the ball."]]],
-	"forum": [[["Norb", "I posted something today. People nodded."], ["Mom", "How can you tell, on a computer?"], ["Norb", "There's a NUMBER."]], [["Norb", "Somebody on the forum agreed with me."], ["Mom", "Did you write down the date?"], ["Norb", "I wrote down the minute."]],
+	"forum": [[["Norb", "I posted something today. People nodded."], ["Mom", "How can you tell, on a computer?"], ["Norb", "There's a number."]], [["Norb", "Somebody on the forum agreed with me."], ["Mom", "Did you write down the date?"], ["Norb", "I wrote down the minute."]],
 		[["Norb", "Forty people read my post."], ["Mom", "Forty!"], ["Norb", "One of them was me. I read it a few times."], ["Mom", "Well, I'd read it, sweetie."]]],
 	"radio": [[["Norb", "I found a new station. It's right in between two others."], ["Mom", "What do they play?"], ["Norb", "They were about to say."]], [["Norb", "There's somebody new on the radio. I said hello."], ["Mom", "Did he say it back?"], ["Norb", "He gave me the weather. It was friendly."]],
 		[["Norb", "I heard a man reading out numbers."], ["Mom", "Were they nice ones?"], ["Norb", "There was a seven. He said it like he MEANT it."]]],
@@ -76,15 +76,15 @@ const DID := {
 		[["Norb", "They ended it on a door opening."], ["Mom", "Who was at the door?"], ["Norb", "That's TOMORROW, Mother."], ["Mom", "I'll move my hair appointment."]]],
 	"mile": [[["Norb", "I went on the treadmill."], ["Mom", "I felt it in the plates, hon."], ["Norb", "A TENTH of a mile."], ["Mom", "They did move about that far."]], [["Norb", "My legs are tired. From using them on purpose."], ["Mom", "I'll put you down for the bigger half."]],
 		[["Norb", "I could see the kitchen from there. The whole time."], ["Mom", "It didn't get any closer?"], ["Norb", "It never does. I've spoken to it."]]],
-	"comic": [[["Norb", "I bought something today. It goes in a sleeve."], ["Mom", "Are you going to read it?"], ["Norb", "Mother. It's in a SLEEVE."]], [["Norb", "I had a talk with a man at a truck, about a price."], ["Mom", "Your grandfather was like that with melons."]],
+	"comic": [[["Norb", "I bought something today. It goes in a sleeve."], ["Mom", "Are you going to read it?"], ["Norb", "Mother. It's in a sleeve."]], [["Norb", "I had a talk with a man at a truck, about a price."], ["Mom", "Your grandfather was like that with melons."]],
 		[["Norb", "There's a page missing. I counted."], ["Mom", "Can you get another one?"], ["Norb", "I'm going to imagine it. It'll be better."]]],
 	"tale": [[["Norb", "Somebody told me something today. I listened."], ["Mom", "All the way to the end?"], ["Norb", "I only corrected one date."]], [["Norb", "People keep telling me things, Mother."], ["Mom", "You've got a face that stays put, sweetie. People like that."]],
 		[["Norb", "He'd been waiting to tell somebody that for years."], ["Mom", "And you were there."], ["Norb", "I was only holding a sandwich."]]],
-	"cat": [[["Norb", "I met with a cat. We came to an UNDERSTANDING."], ["Mom", "Did it sit on you?"], ["Norb", "It sat NEAR me."]], [["Norb", "There's a cat who knows something. I asked it twice."], ["Mom", "What did it do?"], ["Norb", "It shut its eyes. SLOWLY."], ["Mom", "That means it likes you, hon."]],
+	"cat": [[["Norb", "I met with a cat. We came to an understanding."], ["Mom", "Did it sit on you?"], ["Norb", "It sat NEAR me."]], [["Norb", "There's a cat who knows something. I asked it twice."], ["Mom", "What did it do?"], ["Norb", "It shut its eyes. SLOWLY."], ["Mom", "That means it likes you, hon."]],
 		[["Norb", "I think we've got a cat who's working for somebody."], ["Mom", "Is it the one with the bell?"], ["Norb", "He TAKES IT OFF, Mother."]]],
-	"debate": [[["Norb", "I won a debate today."], ["Mom", "Did they know they were in one?"], ["Norb", "By the END."]], [["Norb", "I said \"well, actually\", and somebody said \"go on\"."], ["Mom", "Oh, sweetie."]],
+	"debate": [[["Norb", "I won a debate today."], ["Mom", "Did they know they were in one?"], ["Norb", "By the end."]], [["Norb", "I said \"well, actually\", and somebody said \"go on\"."], ["Mom", "Oh, sweetie."]],
 		[["Norb", "I ran out of things to say."], ["Mom", "What did you do?"], ["Norb", "I listened to him. It's a very aggressive move."]]],
-	"goings": [[["Norb", "There's something going on in town."], ["Mom", "I know, hon. We all went and had a look at it."], ["Norb", "Did you take notes?"], ["Mom", "I took a sandwich."]], [["Norb", "I've been looking into that thing in town."], ["Mom", "Everybody says you're being very thorough."], ["Norb", "Who's EVERYBODY?"]],
+	"goings": [[["Norb", "There's something going on in town."], ["Mom", "I know, hon. We all went and had a look at it."], ["Norb", "Did you take notes?"], ["Mom", "I took a sandwich."]], [["Norb", "I've been looking into that thing in town."], ["Mom", "Everybody says you're being very thorough."], ["Norb", "Who's everybody?"]],
 		[["Norb", "Half the town's out there looking at it."], ["Mom", "Is it doing anything?"], ["Norb", "It's being looked at. It's very GOOD at it."]]],
 	"arcade": [[["Norb", "I went to the arcade."], ["Mom", "Did you see my name up there?"], ["Norb", "...We don't have to talk about that."]], [["Norb", "I gave a machine a quarter, and it gave me a lesson."], ["Mom", "That's what your father said about parking meters."]],
 		[["Norb", "There was a line behind me."], ["Mom", "Were they waiting?"], ["Norb", "They were WATCHING, Mother. There's a difference. One of them had a pretzel."]]],
@@ -130,10 +130,10 @@ const NOTES := [
 ## The letters on the fridge. One for every supper, and what he makes of it so far.
 const WORDS := "PROUDOFYOUSWEETIE"
 const READS := ["There's a P on the fridge. In red. P, for pattern.", "P, R. Public relations. She's hired somebody.", "\"PRO.\" Well. It's about time somebody noticed.", "\"PROU.\" That's not a word. That's a code.",
-	"\"PROUD.\" Of WHAT, Mother? You can't just leave that there.", "\"PROUD O.\" He sounds Irish. I'd trust him.", "\"PROUD OF.\" She's building up to something.", "\"PROUD OF Y.\" It's a fridge. It's going to be YOGURT.",
+	"\"PROUD.\" Of WHAT, Mother? You can't just leave that there.", "\"PROUD O.\" He sounds Irish. I'd trust him.", "\"PROUD OF.\" She's building up to something.", "\"PROUD OF Y.\" It's a fridge. It's going to be yogurt.",
 	"\"PROUD OF YO.\" I KNEW it. Yogurt.", "\"PROUD OF YOU.\" Who's been in the kitchen? Who's she TALKING to?", "There's an S now. \"PROUD OF YOUS.\" There's more than ONE of them.", "S, W. Southwest. It's a heading. What's southwest of the fridge?",
-	"S, W, E. Sweden. She's proud of SWEDEN.", "\"SWEE.\" That's the noise the kettle makes.", "\"SWEET.\" It's about the pie. It's been about the pie this whole time.", "\"SWEETI.\" She's run out of E's. I know where there's an E. It's in my cereal.", "..."]
-const AFTER := ["That's supper. With a person. I'll go and write it up.", "I had seconds. I'm not going to say what of. It's between me and the dish.", "She said \"same time tomorrow\". Just like that. Like it's a thing.", "I'm full. I'm going to stand here and be full.", "I ate it at a table. Like in a movie.", "She cut mine in half without asking. I'm thirty four. I didn't say ANYTHING.", "There's nothing on that plate. There's barely a PATTERN on that plate.", "We didn't talk for a whole minute there. It was a good minute.", "I put my own plate in the sink. She looked at it. She looked at ME."]
+	"S, W, E. Sweden. She's proud of Sweden.", "\"SWEE.\" That's the noise the kettle makes.", "\"SWEET.\" It's about the pie. It's been about the pie this whole time.", "\"SWEETI.\" She's run out of E's. I know where there's an E. It's in my cereal.", "..."]
+const AFTER := ["That's supper. With a person. I'll go and write it up.", "I had seconds. I'm not going to say what of. It's between me and the dish.", "She said \"same time tomorrow\". Just like that. Like it's a thing.", "I'm full. I'm going to stand here and be full.", "I ate it at a table. Like in a movie.", "She cut mine in half without asking. I'm thirty four. I didn't say anything.", "There's nothing on that plate. There's barely a PATTERN on that plate.", "We didn't talk for a whole minute there. It was a good minute.", "I put my own plate in the sink. She looked at it. She looked at me."]
 const PAY := 8
 const NORB := Vector3(17.6, 0, 32.55)
 const MOM := Vector3(16.6, 0, 30.9)
@@ -250,7 +250,7 @@ static func sit(s: Story) -> void:
 	Purse.earn(g, PAY, "Supper, and a Good Boy Point. Mom's put it by his plate.")
 	if n <= WORDS.length(): await g.play(Door.new({"n": n, "new": true}))
 	if n > WORDS.length(): g.bark(AFTER[n % AFTER.size()])
-	elif n == WORDS.length(): await Workshop.say(s, [["Norb", "\"PROUD OF YOU, SWEETIE.\""], ["Norb", "..."], ["Norb", "It wasn't YOGURT."]] + ([["Mom", "I only put one up at a time, hon."], ["Norb", "Why?"], ["Mom", "I wanted you to come up for the next one."]] if in_ else [["Norb", "It was never about the yogurt. It was ME. I've been reading my own mail."]]))
+	elif n == WORDS.length(): await Workshop.say(s, [["Norb", "\"PROUD OF YOU, SWEETIE.\""], ["Norb", "..."], ["Norb", "It wasn't yogurt."]] + ([["Mom", "I only put one up at a time, hon."], ["Norb", "Why?"], ["Mom", "I wanted you to come up for the next one."]] if in_ else [["Norb", "It was never about the yogurt. It was me. I've been reading my own mail."]]))
 	if n == 10 and "td_napkin" not in G.owned: await s._new_hat("td_napkin")
 	Today.deal()
 	Medals.give(g)

@@ -24,7 +24,7 @@ static func airport(p: Place) -> void:
 	p.door(33, 14, 0, {"id": "ap_d7", "name": "Baggage claim", "c": "3a5a7a"})
 	p.door(41, 14, 0, {"id": "ap_d4", "name": "Gate 1", "c": "8a4a5a"})
 	p.door(49, 14, 0, {"id": "ap_d5", "name": "Staff only", "lock": "\"GATE 2. STAFF ONLY.\" I need PROOF first. Then I'll need a run-up.", "c": "5a4a3a"})
-	p.door(58, 20, 1, {"id": "ap_d6", "name": "Gate 3. Runway", "lock": "\"RUNWAY. EVENINGS ONLY.\" That's when the planes SLEEP.", "c": "8a4a5a"})
+	p.door(58, 20, 1, {"id": "ap_d6", "name": "Gate 3. Runway", "lock": "\"RUNWAY. EVENINGS ONLY.\" That's when the planes sleep.", "c": "8a4a5a"})
 	for q: Array in [[13, 8], [30, 5], [38, 6], [47, 9]]: p.window(q[0], 26, 0, q[1])
 	# outside
 	p.put("hp_sign", 38.0, 26.2, 0, {}, u("ap_sign", "The sign", "", {"free": true, "reach": 3.4}))
@@ -41,7 +41,7 @@ static func airport(p: Place) -> void:
 	p.put("busstop", 44.0, 29.0, 0)
 	p.put("newsbox", 47.4, 27.4, 0, {}, u("ap_news", "The Pudding Falls Gazette", "\"AIRPORT VOTED BEST IN COUNTY. NINTH YEAR. 'I FEEL LIKE A NEW PERSON,' SAY NINE PEOPLE.\""))
 	for i in 8: p.put("car", 8.0 + i * 6.0, 37.6 + (i % 3) * 0.3, 0 if i % 2 else 180, {"c": ["8a3a3a", "3a5a8a", "d8d4c8", "4a4a50", "6a8a5a", "c8a040", "7a5a8a", "a8b0b8"][i]})
-	p.put("hp_lot", 14.0, 31.4, 0, {}, u("ap_lot", "A sign", "\"SHORT STAY: 40 MINUTES. LONG STAY: HIGHLIGHTS.\" They light you UP?"))
+	p.put("hp_lot", 14.0, 31.4, 0, {}, u("ap_lot", "A sign", "\"SHORT STAY: 40 MINUTES. LONG STAY: HIGHLIGHTS.\" They light you up?"))
 	for q: Array in [[4.0, 30.6], [24.0, 30.8], [52.0, 30.8]]: p.put("lamppost", q[0], q[1], 0)
 	for q: Array in [[4.0, 12.0], [9.0, 4.0], [82.0, 30.0], [84.0, 12.0], [76.0, 38.0], [64.0, 40.0]]: p.put("tree", q[0], q[1], q[0] * 31.0)
 	for i in 6: p.put("bush", 62.6 + i * 1.7, 31.6 + sin(i * 2.0) * 0.3, i * 50.0)
@@ -49,7 +49,7 @@ static func airport(p: Place) -> void:
 	# check-in
 	p.put("hp_desk", 18.0, 17.4, 0, {"w": 5.0}, u("ap_desk", "Check-in", "There's a bell, a big book, and a bowl of mints. The mints say \"FRESH FROM THE COCKPIT\"."))
 	p.put("hp_poster", 14.6, 14.1, 0, {"t": "GO SHORTER", "u": "see more neck", "c": "3a7ac8"}, u("ap_p1", "A poster", "\"GO SHORTER. SEE MORE NECK.\" Is that the flight or the LEGROOM?", {"free": true}))
-	p.put("hp_poster", 22.6, 14.1, 0, {"t": "TWO INCHES", "u": "is all it takes", "c": "c85a7a"}, u("ap_p2", "A poster", "\"TWO INCHES IS ALL IT TAKES.\" That's not even off the GROUND.", {"free": true}))
+	p.put("hp_poster", 22.6, 14.1, 0, {"t": "TWO INCHES", "u": "is all it takes", "c": "c85a7a"}, u("ap_p2", "A poster", "\"TWO INCHES IS ALL IT TAKES.\" That's not even off the ground.", {"free": true}))
 	p.put("hp_board", 26.0, 14.12, 0, {"s": 1}, {"free": true})
 	p.put("waitbench", 13.0, 22.0, 90)
 	p.put("plant", 13.0, 15.0)
@@ -59,12 +59,12 @@ static func airport(p: Place) -> void:
 	p.put("ropeline", 18.0, 20.2, 0)
 	# security
 	p.put("hp_arch", 32.2, 20.4, 90, {}, {"free": true})
-	p.put("hp_belt", 32.0, 16.4, 90, {}, u("ap_belt", "The belt", "\"PLACE ALL METAL, KEYS AND PINS HERE.\" There's a LOT of pins. They're all bent the same WAY."))
+	p.put("hp_belt", 32.0, 16.4, 90, {}, u("ap_belt", "The belt", "\"PLACE ALL METAL, KEYS AND PINS HERE.\" There's a LOT of pins. They're all bent the same way."))
 	p.put("hp_poster", 30.0, 14.1, 0, {"t": "NO", "u": "gum. seriously", "c": "a83a3a"}, u("ap_p3", "A poster", "\"NO GUM. SERIOUSLY.\" There's a photo. I wish there wasn't.", {"free": true}))
 	p.put("bin", 34.8, 24.8)
 	# baggage claim
 	p.put("hp_carousel", 21.6, 8.4, 0, {}, u("ap_bags", "The carousel", "One suitcase. It's been around so many times it's got a favorite bit."))
-	p.put("hp_poster", 15.0, 4.1, 0, {"t": "LOST IT?", "u": "it grows back", "c": "8a5ac8"}, u("ap_p4", "A poster", "\"LOST IT? IT GROWS BACK.\" My LUGGAGE?", {"free": true}))
+	p.put("hp_poster", 15.0, 4.1, 0, {"t": "LOST IT?", "u": "it grows back", "c": "8a5ac8"}, u("ap_p4", "A poster", "\"LOST IT? IT GROWS BACK.\" My luggage?", {"free": true}))
 	p.put("hp_cart", 31.0, 6.0, 90)
 	p.put("washer", 28.6, 4.7, 0, {}, u("ap_towels", "Washing machines", "It's full of towels. Hundreds of towels. What are they wiping?"))
 	p.put("washer", 29.8, 4.7, 0)

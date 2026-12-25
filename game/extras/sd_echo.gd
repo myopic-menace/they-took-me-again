@@ -6,13 +6,13 @@ extends RefCounted
 ## Sides.sub("sd_echo"): s (which signs he's counted at, a bit each), met (he's been in there), k (looks since).
 
 const SIDE := {"id": "sd_echo", "n": 1.8, "title": "Who's Asking?", "sticker": "broadcast",
-	"lead": "I shouted at a scenic echo. \"WHO'S THERE?\" And it said, \"WHO'S ASKING?\" That's not how those WORK.",
-	"truth": "The echo's a TOWN JOB. It comes with dental. And there's another one behind it, farther out, and nobody's paying THAT one."}
+	"lead": "I shouted at a scenic echo. \"WHO'S THERE?\" And it said, \"WHO'S ASKING?\" That's not how those work.",
+	"truth": "The echo's a TOWN JOB. It comes with dental. And there's another one behind it, farther out, and nobody's paying that one."}
 const ECHO := "The Echo"
 const HER := "Harriet"
 const NAMES := {ECHO: "b8d8e8"}
-const FACTS := ["Bats steer by shouting and listening. So does my MOTHER.", "The longest echo ever measured went on for over a minute. They were in an oil tank. Nobody's explained WHY they were in an oil tank.",
-	"If you count from the lightning to the thunder, and you divide by five, that's the miles. If you can't count that high, stay THERE."]
+const FACTS := ["Bats steer by shouting and listening. So does my mother.", "The longest echo ever measured went on for over a minute. They were in an oil tank. Nobody's explained WHY they were in an oil tank.",
+	"If you count from the lightning to the thunder, and you divide by five, that's the miles. If you can't count that high, stay there."]
 ## Where the signs are, and what's on each of them.
 const SIGNS := [[172.4, -41.9], [241.8, 14.1], [301.9, -41.9]]
 const STREET := ["Butter Street, by Ladle Lane", "Waffle Street, by Colander Lane", "Butter Street, by Grater Lane"]
@@ -22,18 +22,18 @@ const HOURS := [8.0, 21.0]
 ## At each of them, after the first hello: [what he can shout, what comes back]
 const TRY := [
 	[["MARCO!", [[ECHO, "MARCO!"], [ECHO, "..."], [ECHO, "...POLO."], ["Norb", "(It couldn't help itself.)"]]],
-		["WHO'S THERE?", [[ECHO, "WHO'S ASKING?"], ["Norb", "..."], ["Norb", "(That's not what I SAID.)"]]],
-		["I KNOW YOU'RE UP THERE!", [[ECHO, "I KNOW YOU'RE UP THERE!"], [ECHO, "..."], [ECHO, "UP WHERE?"], ["Norb", "(It's trying to find out what I KNOW.)"]]]],
-	[["ACHOO!", [[ECHO, "BLESS YOU!"], ["Norb", "Thank you!"], ["Norb", "..."], ["Norb", "(It said it before I'd FINISHED.)"]]],
-		["KNOCK KNOCK!", [[ECHO, "KNOCK KNOCK!"], [ECHO, "..."], [ECHO, "OH, FOR... WHO'S THERE?"], ["Norb", "(I haven't got one. I never thought I'd get this FAR.)"]]],
+		["WHO'S THERE?", [[ECHO, "WHO'S ASKING?"], ["Norb", "..."], ["Norb", "(That's not what I said.)"]]],
+		["I KNOW YOU'RE UP THERE!", [[ECHO, "I KNOW YOU'RE UP THERE!"], [ECHO, "..."], [ECHO, "UP WHERE?"], ["Norb", "(It's trying to find out what I know.)"]]]],
+	[["ACHOO!", [[ECHO, "BLESS YOU!"], ["Norb", "Thank you!"], ["Norb", "..."], ["Norb", "(It said it before I'd finished.)"]]],
+		["KNOCK KNOCK!", [[ECHO, "KNOCK KNOCK!"], [ECHO, "..."], [ECHO, "OH, FOR... WHO'S THERE?"], ["Norb", "(I haven't got one. I never thought I'd get this far.)"]]],
 		["TWO PLUS TWO!", [[ECHO, "TWO PLUS TWO!"], [ECHO, "..."], [ECHO, "...FOUR."], ["Norb", "(It's had SCHOOLING.)"]]]],
-	[["ARE YOU REAL?", [[ECHO, "ARE YOU REAL?"], ["Norb", "I asked you FIRST!"], [ECHO, "I ASKED YOU FIRST!"], ["Norb", "(It's GOOD.)"]]],
-		["IS THIS A RECORDING?", [[ECHO, "IS THIS A RECORDING?"], [ECHO, "..."], [ECHO, "I WISH."], ["Norb", "(It WISHES.)"]]],
+	[["ARE YOU REAL?", [[ECHO, "ARE YOU REAL?"], ["Norb", "I asked you FIRST!"], [ECHO, "I ASKED YOU FIRST!"], ["Norb", "(It's good.)"]]],
+		["IS THIS A RECORDING?", [[ECHO, "IS THIS A RECORDING?"], [ECHO, "..."], [ECHO, "I wish."], ["Norb", "(It wishes.)"]]],
 		["BRAD'S A GENIUS!", [[ECHO, "BRAD'S A..."], [ECHO, "REALLY?"], ["Norb", "No! I was TESTING you!"], [ECHO, "OH, GOOD."]]]],
 ]
 ## What else can be heard, once the count's right. None of it's anything an echo would have.
-const CLUE := [["Norb", "(There's something else, in behind it. A sort of slop, slop, slop. It's got a BRUSH in it.)"], ["Norb", "(There's a crunch in it. That's CELERY. Echoes don't have LUNCH.)"], ["Norb", "(There's a telephone ringing. In the ECHO.)"]]
-const RANG := [[ECHO, "I CAN'T TALK, MARJORIE. I'M AT WORK."], ["Norb", "..."], ["Norb", "(It's got a JOB.)"]]
+const CLUE := [["Norb", "(There's something else, in behind it. A sort of slop, slop, slop. It's got a BRUSH in it.)"], ["Norb", "(There's a crunch in it. That's celery. Echoes don't have lunch.)"], ["Norb", "(There's a telephone ringing. In the echo.)"]]
+const RANG := [[ECHO, "I CAN'T TALK, MARJORIE. I'M AT WORK."], ["Norb", "..."], ["Norb", "(It's got a job.)"]]
 const FOUND := ["Butter Street, by Ladle Lane: FAR. And there was a brush going, slop, slop.", "Waffle Street, by Colander Lane: nearer. It was having celery.", "Butter Street, by Grater Lane: CLOSE. It had a phone call. It said it was at work."]
 const AFTER := [["HELLO!", "HELLO!", "(...hello...)", "That's ALL of them."], ["NICE DAY!", "NICE DAY!", "(...is it...)", "I'm not going to answer that."], ["HOW'S THE WALL?", "STILL WET!", "(...wet...)", "It's got an INTEREST in it."]]
 
@@ -67,10 +67,10 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["It's supposed to say what I SAID. That one asked a QUESTION."]
-	if not open_() or sub().has("shut"): l.append("It's got HOURS. They're on the sign. What does an echo do at night?")
+	var l: Array = ["It's supposed to say what I said. That one asked a question."]
+	if not open_() or sub().has("shut"): l.append("It's got hours. They're on the sign. What does an echo do at night?")
 	for i in SIGNS.size(): if heard(i): l.append(FOUND[i])
-	if sub().has("met"): l.append("It's Harriet, on Waffle Street. She's got a horn, and a contract. I owe her a SHIFT.")
+	if sub().has("met"): l.append("It's Harriet, on Waffle Street. She's got a horn, and a contract. I owe her a shift.")
 	return l
 
 
@@ -122,8 +122,8 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == "sd_ec_horn":
 		if Sides.on(SIDE.id) and many() == 3 and g.place.folk.has(HER): await _home(s)
-		elif Sides.at(SIDE.id) == Sides.DONE: g.bark(Fresh.of(["HELLO! ...Nobody's asked. I just like the FEEL of it.", "She's let me have Sundays. I'm the RELIEF.", "There's a note on it. \"NORBERT. NO FACTS.\""]))
-		else: g.bark("It's a big brass horn, and it's pointing out of the window. She says it came with the HOUSE.")
+		elif Sides.at(SIDE.id) == Sides.DONE: g.bark(Fresh.of(["HELLO! ...Nobody's asked. I just like the feel of it.", "She's let me have Sundays. I'm the relief.", "There's a note on it. \"NORBERT. NO FACTS.\""]))
+		else: g.bark("It's a big brass horn, and it's pointing out of the window. She says it came with the house.")
 		return true
 	var i := int(id.right(1))
 	if Sides.at(SIDE.id) == Sides.DONE:
@@ -131,8 +131,8 @@ static func use(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		var l: Array = AFTER[k % AFTER.size()]
 		if open_(): await s._case_talk([["Norb", l[0]], [ECHO, l[1]], ["...", l[2]], ["Norb", l[3]]])
-		else: await s._case_talk([["Norb", "HELLO!"], ["Norb", "..."], ["...", "(...hello...)"], ["Norb", "She's gone HOME. She went home at NINE."]])
-	elif heard(i): g.bark(Fresh.of(["%d steps. I've counted this one. I've got it on my MAP." % paces(i), "I've done this one. It'll think I'm LONELY."]))
+		else: await s._case_talk([["Norb", "HELLO!"], ["Norb", "..."], ["...", "(...hello...)"], ["Norb", "She's gone home. She went home at nine."]])
+	elif heard(i): g.bark(Fresh.of(["%d steps. I've counted this one. I've got it on my map." % paces(i), "I've done this one. It'll think I'm lonely."]))
 	elif not open_(): await _shut(s)
 	else: await _count(s, i)
 	return true
@@ -145,7 +145,7 @@ static func _shut(s: Story) -> void:
 	var new := Sides.at(SIDE.id) == Sides.WAITING
 	sub()["shut"] = 1
 	g.lock()
-	await g.talk([["Norb", "HELLO!"], ["Norb", "..."], ["Norb", "Nothing. It says, \"ECHO HOURS: 8 TO 9.\""], ["Norb", "What kind of echo goes HOME?"]] if new else [["Norb", "HELLO!"], ["Norb", "..."], ["Norb", "It's gone home. I'll come back after EIGHT."]])
+	await g.talk([["Norb", "HELLO!"], ["Norb", "..."], ["Norb", "Nothing. It says, \"ECHO HOURS: 8 TO 9.\""], ["Norb", "What kind of echo goes home?"]] if new else [["Norb", "HELLO!"], ["Norb", "..."], ["Norb", "It's gone home. I'll come back after eight."]])
 	g.loose()
 	if new: Sides.begin(g, SIDE.id)
 
@@ -156,24 +156,24 @@ static func _count(s: Story, i: int) -> void:
 	g.lock()
 	g.norb.turn(PI * 0.5)
 	if new:
-		await g.talk([["Norb", "\"SCENIC ECHO. NUMBER %d OF 3. PLEASE SHOUT CLEARLY.\"" % (i + 1)], ["Norb", "...HELLO!"], [ECHO, "HELLO!"], ["Norb", "(It WORKS.)"], ["Norb", "WHO'S THERE?"], [ECHO, "WHO'S ASKING?"], ["Norb", "..."], ["Norb", "(That's a very good question. That's what's WRONG with it.)"]])
+		await g.talk([["Norb", "\"SCENIC ECHO. NUMBER %d OF 3. PLEASE SHOUT CLEARLY.\"" % (i + 1)], ["Norb", "...HELLO!"], [ECHO, "HELLO!"], ["Norb", "(It works.)"], ["Norb", "WHO'S THERE?"], [ECHO, "WHO'S ASKING?"], ["Norb", "..."], ["Norb", "(That's a very good question. That's what's WRONG with it.)"]])
 		Sides.begin(g, SIDE.id)
-		await g.talk([["Norb", "It takes a while to get there, and a while to get back. If I count how LATE it is, I know how FAR it is."], ["Norb", "One shout only gets me a circle. But there's THREE signs."]])
+		await g.talk([["Norb", "It takes a while to get there, and a while to get back. If I count how LATE it is, I know how far it is."], ["Norb", "One shout only gets me a circle. But there's THREE signs."]])
 	else:
-		await g.talk([["Norb", "HELLO!"], [ECHO, "HELLO!"], ["Norb", "(It's being good. Let's see how LONG.)"]])
+		await g.talk([["Norb", "HELLO!"], [ECHO, "HELLO!"], ["Norb", "(It's being good. Let's see how long.)"]])
 		var l: Array = TRY[i]
 		var k := await g.ask(l.map(func(q: Array) -> String: return q[0]))
 		g.hush()
 		await g.talk([["Norb", l[k][0]]] + l[k][1])
 	var how := await g.play(Late.new({"n": i}))
 	if how <= 0.0:
-		await g.talk([["Norb", "I lost COUNT. It knows I'm here now. That's all right. I know IT's there."]])
+		await g.talk([["Norb", "I lost count. It knows I'm here now. That's all right. I know IT's there."]])
 		g.loose()
 		return
 	await g.talk([CLUE[i]] + (RANG if i == 2 else []))
 	sub()["s"] = int(sub().get("s", 0)) | (1 << i)
 	g.loose()
-	Sides.found(g, SIDE.id, ["%d steps. I've drawn a circle around the sign. It's on that circle SOMEWHERE." % paces(i), "%d steps. That's two circles, and they cross. One more, and it's got nowhere to HIDE." % paces(i), "%d steps. Three circles, and they all go through ONE house. I'm looking at my map." % paces(i)][many() - 1])
+	Sides.found(g, SIDE.id, ["%d steps. I've drawn a circle around the sign. It's on that circle somewhere." % paces(i), "%d steps. That's two circles, and they cross. One more, and it's got nowhere to hide." % paces(i), "%d steps. Three circles, and they all go through ONE house. I'm looking at my map." % paces(i)][many() - 1])
 
 
 # ================================================================ whoever's asking
@@ -188,13 +188,13 @@ static func _home(s: Story) -> void:
 	g.face(g.norb, her)
 	if not sub().has("met"):
 		await g.talk([["Norb", "HELLO!"], [HER, "HELLO!"], [HER, "..."], ["Norb", "..."], ["Norb", "MARCO."], [HER, "..."], [HER, "Don't."], ["Norb", "Marco."], [HER, "..."], [HER, "...Polo. DRAT."]])
-		await g.talk([["Norb", "You're the ECHO!"], [HER, "I'm on the clock, is what I am. Shut that door. There's a draft on my wall."], ["Norb", "There's supposed to be a HILL! It's supposed to bounce OFF something!"],
+		await g.talk([["Norb", "You're the ECHO!"], [HER, "I'm on the clock, is what I am. Shut that door. There's a draft on my wall."], ["Norb", "There's supposed to be a HILL! It's supposed to bounce off something!"],
 			[HER, "It's flat as a plate out there. They put the signs up first, in 1931. Then folks started asking for their nickel back."], ["Norb", "So the town HIRED one?"], [HER, "It's days, eight to nine. It comes with dental."],
-			["Norb", "I KNEW it. I said somebody was ANSWERING."], [HER, "You did. You were right."], ["Norb", "..."], ["Norb", "Say that AGAIN."], [HER, "You were right."], ["Norb", "(It's even better the SECOND time.)"], ["Norb", "But you asked who was ASKING."],
+			["Norb", "I KNEW it. I said somebody was answering."], [HER, "You did. You were right."], ["Norb", "..."], ["Norb", "Say that again."], [HER, "You were right."], ["Norb", "(It's even better the SECOND time.)"], ["Norb", "But you asked who was asking."],
 			[HER, "I was up a ladder. Some days a person just wants to know."]])
 		sub()["met"] = 1
-		await g.talk([[HER, "Well, you've got a voice on you, and I've got four minutes till this coat dries in stripes. Get on that horn."], ["Norb", "What do I DO?"], [HER, "Say what they say. As long as they say it. And NOTHING else."], ["Norb", "...Nothing ELSE?"], [HER, "No facts, Norbert."]])
-	else: await g.talk([[HER, "There you are. It's going to dry in STRIPES. Get on that horn."]])
+		await g.talk([[HER, "Well, you've got a voice on you, and I've got four minutes till this coat dries in stripes. Get on that horn."], ["Norb", "What do I DO?"], [HER, "Say what they say. As long as they say it. And NOTHING else."], ["Norb", "...Nothing else?"], [HER, "No facts, Norbert."]])
+	else: await g.talk([[HER, "There you are. It's going to dry in stripes. Get on that horn."]])
 	var horn := Vector3(r.x + LOCAL.x, 0, r.z + LOCAL.y)
 	g.norb.position = p.nearest_free(horn + Vector3(0.9, 0, 0.1))
 	g.norb.turn(-PI * 0.5, true)
@@ -207,7 +207,7 @@ static func _home(s: Story) -> void:
 		await g.talk([[HER, "Where are you off to? There's people out there with nobody to agree with them."]])
 		g.loose()
 		return
-	await g.talk([["Norb", "I had to say it. I had to say it in BRAD'S VOICE."], [HER, "That's the job."], [HER, "There. That's one coat. I'm taking my break. Stay on the horn."], ["Norb", "Where are you GOING?"], [HER, "Out. I've never heard it from the front."]])
+	await g.talk([["Norb", "I had to say it. I had to say it in BRAD'S VOICE."], [HER, "That's the job."], [HER, "There. That's one coat. I'm taking my break. Stay on the horn."], ["Norb", "Where are you going?"], [HER, "Out. I've never heard it from the front."]])
 	await g.ui.fade(1.0, 0.4)
 	p.drop(HER)
 	Sound.play("door", -6.0)
@@ -233,7 +233,7 @@ static func _home(s: Story) -> void:
 	g.face(g.norb, her)
 	g.cam_back()
 	g.ui.fade(0.0, 0.4)
-	await g.talk([["Norb", "Is there somebody who does WEEKENDS?"], [HER, "Lou does, from up the hill. He's always late."], ["Norb", "Was that LOU?"], [HER, "Lou's at the dentist."], ["Norb", "..."], [HER, "I'm shutting the window."]])
+	await g.talk([["Norb", "Is there somebody who does weekends?"], [HER, "Lou does, from up the hill. He's always late."], ["Norb", "Was that Lou?"], [HER, "Lou's at the dentist."], ["Norb", "..."], [HER, "I'm shutting the window."]])
 	Sides.finish(g, SIDE.id)
 	g.loose()
 	Purse.earn(g, 18, "From the town. \"ECHO, RELIEF, ONE SHIFT.\"")
@@ -244,8 +244,8 @@ static func _home(s: Story) -> void:
 class Late extends Mini:
 	## He shouts, and it goes off over the roofs. He presses when it gets back, and not when he thinks it ought to.
 	const NEAR := 0.42
-	const EARLY := ["I stopped it before it got BACK. That's cheating, and I'd KNOW.", "Too soon. I was leaning.", "I heard it coming. I didn't hear it ARRIVE."]
-	const SLOW := ["I was listening so hard, I forgot to STOP.", "It's been and GONE.", "Too late. I was admiring it."]
+	const EARLY := ["I stopped it before it got back. That's cheating, and I'd know.", "Too soon. I was leaning.", "I heard it coming. I didn't hear it arrive."]
+	const SLOW := ["I was listening so hard, I forgot to stop.", "It's been and gone.", "Too late. I was admiring it."]
 	var n := 0
 	var due := 3.0
 	var clock := -1.4 # it starts when he's got his breath

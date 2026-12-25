@@ -167,7 +167,7 @@ static func thing(id: String) -> Dictionary:
 			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
 		"mail":
-			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't MINE. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
+			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't mine. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
 		"hum":
 			return {"name": "The radio, and the hanger", "words": "It's humming. It isn't MY hum.", "say": ("The strings cross. It's on the map." if Hum.num("met") else "Hold it to a telephone pole, and turn it till it's loudest. Two poles, a good way apart, and the strings cross."), "to": []}
 		"jar":

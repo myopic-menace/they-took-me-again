@@ -52,7 +52,7 @@ const TALKS := {
 	"Sheldon": [
 		[["Sheldon", "Hm."], ["Norb", "Is that a password?"], ["Sheldon", "It's a hum."]],
 		[["Norb", "How many have you got?"], ["Sheldon", "Two hundred and six. And Humphrey."], ["Norb", "Who's Humphrey?"], ["Sheldon", "He's away."]],
-		[["Sheldon", "A gnome holds ground. That's all he does."], ["Norb", "I do that. In a BASEMENT."], ["Sheldon", "You've got the build for it."]],
+		[["Sheldon", "A gnome holds ground. That's all he does."], ["Norb", "I do that. In a basement."], ["Sheldon", "You've got the build for it."]],
 		[["Norb", "What do you know about her?"], ["Sheldon", "Nothing."], ["Sheldon", "She waters hers. Every morning. They're plastic."], ["Norb", "Why?"], ["Sheldon", "I expect it's so they don't feel left out."]],
 		[["Norb", "If you could say one thing to her."], ["Sheldon", "..."], ["Sheldon", "I'd put out another gnome."]],
 		[["Sheldon", "Hm."], ["Norb", "...Hm."], ["Sheldon", "Good talk."]]],
@@ -62,12 +62,12 @@ const TALKS := {
 		[["Lady With A Cart", "Sold a paper beak, once. And a cotton beard. Same afternoon."], ["Norb", "Who to?"], ["Lady With A Cart", "One each. They both said it was for a nephew."]],
 		[["Lady With A Cart", "I had a cease fire in '94. Worst Christmas of my life."]]],
 	"Man With A Tape Measure": [
-		[["Man With A Tape Measure", "Twelve and a quarter. Regulation's twelve."], ["Norb", "He's a GNOME."], ["Man With A Tape Measure", "It's mostly the hat."]],
+		[["Man With A Tape Measure", "Twelve and a quarter. Regulation's twelve."], ["Norb", "He's a gnome."], ["Man With A Tape Measure", "It's mostly the hat."]],
 		[["Norb", "Which side are you on?"], ["Man With A Tape Measure", "Vertical."]],
 		[["Man With A Tape Measure", "This one's moved four inches."], ["Norb", "I KNEW they moved."], ["Man With A Tape Measure", "Or the street has. I've written to the street."]],
 		[["Man With A Tape Measure", "Stand up straight a second. ...No, that's fine. That's within limits."]]],
 	"Woman With A White Flag": [
-		[["Woman With A White Flag", "Don't shoot. I'm only getting milk."], ["Norb", "With what? They're ORNAMENTS."], ["Woman With A White Flag", "That's how it starts."]],
+		[["Woman With A White Flag", "Don't shoot. I'm only getting milk."], ["Norb", "With what? They're ornaments."], ["Woman With A White Flag", "That's how it starts."]],
 		[["Woman With A White Flag", "I had one pot of pansies. ONE. By Friday I'd been annexed."], ["Norb", "By who?"], ["Woman With A White Flag", "They're very well meaning. They water in shifts."]],
 		[["Norb", "Does the flag work?"], ["Woman With A White Flag", "Six years. I've only been pecked one time."], ["Norb", "They're plastic."], ["Woman With A White Flag", "I tripped. But it was the timing."]],
 		[["Woman With A White Flag", "It's a pillowcase. Don't tell either of them."]]],
@@ -151,7 +151,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 	var on: Array = [ # [what, whose yard, how far across it, how far down it, options, what it is]
 		["ew_welcome", "me1", 1.4, 12.8, {}, u("ew_welcome", "The sign", ["\"WELCOME TO THE EAST SIDE. PICK ONE.\" Pick one WHAT?", "There's a flamingo painted on one end of it, and a gnome on the other. They're not FACING each other. That's a choice somebody made."])],
 		["ew_nest", "be1", 2.4, 12.7, {}, u("ew_nest", "A nest", ["There's an egg in it. It's a light bulb. ...They're trying. You've got to give them that.", "It's sixty watts. It says so on the shell."])],
-		["ew_poster", "ge4", 2.0, 12.9, {}, u("ew_poster", "A poster", ["\"YOUR LAWN NEEDS YOU.\" He's pointing right AT me. I moved. He's STILL pointing at me.", "Somebody's drawn a beak on him. That's a war crime."])],
+		["ew_poster", "ge4", 2.0, 12.9, {}, u("ew_poster", "A poster", ["\"YOUR LAWN NEEDS YOU.\" He's pointing right AT me. I moved. He's still pointing at me.", "Somebody's drawn a beak on him. That's a war crime."])],
 		["ew_board", "be2", 11.8, 12.9, {}, u("ew_board", "The board", ["\"DAYS WITHOUT AN INCIDENT: 0.\" The zero's PAINTED on.", "There's a hook for a second number. It's never been used. It's still got the sticker on."])],
 		["ew_gate", "be4", 2.0, 12.7, {}, u("ew_gate", "A checkpoint", ["It's a croquet hoop. There's a flamingo on it, checking papers. I showed him my library card. He didn't say anything. I'm in.", "You've got to be a foot tall to get under it. I went around it. NOBODY stopped me. That's a hole in their security."])],
 		["ew_bags", "be3", 7.0, 24.4, {}, u("ew_bags", "The front line", ["They're sandbags. They're BIRDSEED bags. Both sides hide behind the same bags.", "There's a little hole to look out of. I looked out of it. Something with a beard was looking in."])],
@@ -160,7 +160,7 @@ static func street(p: Place) -> void: # with the map, before it's finished
 		["ew_beak", "me3", 2.2, 12.8, {}, {"id": "ew_beak", "name": "Another flamingo"}],
 		["ew_beard", "pe2", 11.4, 12.8, {}, {"id": "ew_beard", "name": "Another gnome"}],
 		["ew_pinks", "ge1", 2.4, 12.8, {"n": 0}, u("ew_pinks", "Flamingos", ["Six of them, in a V. That's FLYING formation. They can't fly. So what are they telling us?", "A group of them's called a flamboyance. I'm surrounded by a flamboyance.", "They've all got the same number on the leg. It's four ninety five."])],
-		["ew_gnomes", "ne1", 11.4, 12.8, {"n": 0}, u("ew_gnomes", "Gnomes", ["Two rows. Tall ones at the back. They've had their PICTURE taken.", "None of them's fishing. Every gnome I've ever met was fishing. These ones have been called UP.", "I saluted. It just HAPPENED."])],
+		["ew_gnomes", "ne1", 11.4, 12.8, {"n": 0}, u("ew_gnomes", "Gnomes", ["Two rows. Tall ones at the back. They've had their PICTURE taken.", "None of them's fishing. Every gnome I've ever met was fishing. These ones have been called up.", "I saluted. It just happened."])],
 	]
 	for q: Array in on:
 		for i in 4: # or next door, if they've got a car in the way
@@ -284,7 +284,7 @@ static func use(s: Story, id: String) -> bool:
 		"ew_beard": await _note(g, "beard", n)
 		"ew_daisy":
 			if num("truce"): g.bark(["It's doing well. It gets a lot of cocoa.", "It's got a friend. There's TWO now."][n % 2])
-			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's HERE. And it's MIDNIGHT. I'll be ready. I'm ALWAYS up at midnight.")
+			elif num("beak") and num("beard"): g.bark("This is it. \"BY THE DAISY.\" So it's here. And it's midnight. I'll be ready. I'm ALWAYS up at midnight.")
 			else: g.bark(["One daisy. Nobody's set foot here since 1986. ...The grass around it's flat. That's two pairs of feet.", "It smells like chocolate. Daisies don't smell like chocolate. I've smelled a lot of things for the file."][n % 2])
 		_:
 			var l: Array = UpPlaces.says[id]
@@ -337,7 +337,7 @@ static func _truce(s: Story) -> void:
 		var n := num("w_night")
 		put("w_night", n + 1)
 		await g.talk([
-			[["Rosemary", "Pull up a gnome, dear."], ["Norb", "I'm not HERE."], ["Sheldon", "That's the spirit."]],
+			[["Rosemary", "Pull up a gnome, dear."], ["Norb", "I'm not here."], ["Sheldon", "That's the spirit."]],
 			[["Sheldon", "Three marshmallows."], ["Rosemary", "I know, Sheldon."], ["Norb", "It's in the files."]],
 			[["Norb", "Does Humphrey know?"], ["Sheldon", "Humphrey carries the cups."]]][n % 3])
 		_out.hush = 8.0

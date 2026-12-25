@@ -12,8 +12,8 @@ const HATS := [["ql_crown", "The Ticket Crown", "It's three hundred tickets. It'
 const MEDALS := {"ql_mom": ["Sorry, Mother", "She said she was proud. She said it through her teeth.", "Beat Mom's score on the four machines where it can be done."],
 	"ql_all": ["Quarter Life Crisis", "Five machines. One me. My thumbs have got their own pulse.", "Play every machine at the arcade."]}
 const FACTS := [
-	"Pigeons can recognize a face. That one on the tower knows MINE.",
-	"A bowling ball can't feel you lean. I lean anyway. I'd want somebody to lean for ME.",
+	"Pigeons can recognize a face. That one on the tower knows mine.",
+	"A bowling ball can't feel you lean. I lean anyway. I'd want somebody to lean for me.",
 	"Wrapping paper is sold by the yard and regretted by the foot.",
 	["mall", "The first arcade game was in a bar in 1972. It broke in two weeks. It was too full of quarters."],
 	["mall", "Raccoons can remember how to open a lock for three years. I can't remember my locker."],
@@ -42,7 +42,7 @@ const PRIZES := [
 const NORB := {
 	"record": ["That's my best. That's my best ever. Is anybody WRITING this down?", "New record. My thumbs have gone numb. It's a good numb.", "Look at that. That's a number I made."],
 	"close": ["%d short. That's nothing. That's one more go.", "I was %d away. I could SMELL it.", "%d points. I had it. The machine flinched."],
-	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of evidence.", "It's my thumbs. They've been in my pockets.", "It ate my quarter, and then it ate ME.", "I blinked. That's when they get you.", "Again. I'm not ANGRY. Again."],
+	"else": ["I was only warming up. In front of everybody.", "The joystick's sticky. Everything's sticky. It's all one big piece of evidence.", "It's my thumbs. They've been in my pockets.", "It ate my quarter, and then it ate me.", "I blinked. That's when they get you.", "Again. I'm not angry. Again."],
 }
 const JOB_EVERY := 600.0
 
@@ -138,7 +138,7 @@ static func _sit(s: Story, id: String) -> void:
 			sub("back")[id] = G.seconds + 300.0
 		var again := await g.play(Board.new({"id": id, "score": score, "won": won, "was": was})) > 0.5
 		if again and not g.robot: continue
-		if above.is_empty() and score > was: g.bark("I beat mother. ...I'll have to tell her. I'll have to tell her gently." if list("beat").size() == 1 else "Mother's second. MOTHER'S SECOND. I feel TERRIBLE. I feel AMAZING.")
+		if above.is_empty() and score > was: g.bark("I beat mother. ...I'll have to tell her. I'll have to tell her gently." if list("beat").size() == 1 else "Mother's second. MOTHER'S SECOND. I feel terrible. I feel amazing.")
 		elif score > was: g.bark(Fresh.of(NORB.record))
 		elif not above.is_empty() and above[-1][1] - score < above[-1][1] * 0.12: g.bark(Fresh.of(NORB.close) % (above[-1][1] - score))
 		else: g.bark(Fresh.of(NORB["else"]))
@@ -210,7 +210,7 @@ static func _job(s: Story, k: String) -> void:
 	var pay := 2 + roundi(how * 3.0) + hard / 2
 	var top: bool = roundi(how * 100) > int(sub("how").get(k, 0))
 	sub("how")[k] = maxi(int(sub("how").get(k, 0)), roundi(how * 100))
-	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["{clock}. He's getting QUICKER.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for free."]])
+	await g.talk([[q[1], (["That'll do, hon. That'll more than do.", "You've got a gift, sugar. Don't tell your mother."] if q[1] == "Wanda" else ["{clock}. He's getting quicker.", "I've measured it. I've nothing to say. That's never HAPPENED before."])[n % 2] if how > 0.75 else "Well. It's more than there was, hon." if q[1] == "Wanda" else "I've seen a goat do it better. I've seen a goat do it for free."]])
 	Purse.earn(g, pay, ("His best yet: %d%%. " % roundi(how * 100) if top and n > 0 else "") + "It'll want doing again in a while.")
 	G.save()
 
@@ -648,7 +648,7 @@ class Lawn extends Mini2.Mow:
 		left += Settings.by(34.0, 27.0) - minf(lawn * 1.2, 9.0)
 		o["gnomes"] = mini(4 + lawn, 10)
 		_place()
-		said = ["ANOTHER ONE.", "It grew BACK?", "This street goes on forever.", "I can hear more grass."][lawn % 4]
+		said = ["ANOTHER ONE.", "It grew back?", "This street goes on forever.", "I can hear more grass."][lawn % 4]
 		said_t = 1.8
 
 	func auto() -> void:

@@ -4,7 +4,7 @@ extends RefCounted
 ## town's sure of something that never happened: a man who counts spoons, a man who waves, and a man called Don.
 
 const FACTS := ["Forks were banned from some tables once. People said God had already given them fingers. He gave them ten.",
-	"A woman invented the windshield wiper in 1903. Every car company said NO. They couldn't SEE it.",
+	"A woman invented the windshield wiper in 1903. Every car company said no. They couldn't SEE it.",
 	["@Dot", "The first price tags were so people would stop ASKING, Dot. It hasn't worked once."]]
 
 const TALES := {
@@ -64,7 +64,7 @@ const TALES := {
 				[["Ms. Quill", "It's been run by worse. I've read the minutes."]],
 				[["Ms. Quill", "They settled it themselves, I suppose. They only wanted somebody to go home and blame."]],
 				[["Ms. Quill", "I was hoping you'd say that. I've got a chair out there I would rather not discuss."]]]],
-		["Dot", [["Dot", "Hey. I met Don."], ["Norb", "You CAN'T have! He's half a SENTENCE!"], ["Dot", "New guy, on Ladle Lane. Moved in last week, from Toledo. He's a dentist. He came in for gas, and he said, \"Hi, I'm Don.\""], ["Dot", "Nine people got in line."], ["Norb", "He doesn't know anything! He can't have known what they were talking about!"], ["Dot", "They show him the thing. He looks at it. He says, \"Forty bucks.\" They go away happy. He's done two couches and a canoe."]],
+		["Dot", [["Dot", "Hey. I met Don."], ["Norb", "You can't have! He's half a SENTENCE!"], ["Dot", "New guy, on Ladle Lane. Moved in last week, from Toledo. He's a dentist. He came in for gas, and he said, \"Hi, I'm Don.\""], ["Dot", "Nine people got in line."], ["Norb", "He doesn't know anything! He can't have known what they were talking about!"], ["Dot", "They show him the thing. He looks at it. He says, \"Forty bucks.\" They go away happy. He's done two couches and a canoe."]],
 			["\"Somebody has to TELL him.\"", "\"What did he say about MY things?\"", "\"So the signs were EARLY.\""], [
 				[["Dot", "I told him he was expected. He got kind of choked up. Nobody in Toledo ever asked him squat."]],
 				[["Dot", "Didn't come up. I asked him about your tab, though."], ["Norb", "What did he say?"], ["Dot", "\"Forty bucks.\""]],
@@ -77,7 +77,7 @@ const TALES := {
 ## The Sheriff's got an opinion on how he sounded, and on how Don's been. They're kinder if he did it well.
 static func told(id: String, n: int, lines: Array) -> Array:
 	if id == "dish" and n == 0 and Sides.at("sd_dish") == Sides.DONE: # there's been one before
-		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's TWO. There's a NETWORK."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
+		return lines.slice(0, 1) + [["Norb", "ANOTHER dish. That's two. There's a network."], ["Wanda", "It's a small town, sugar. There's about four dishes."]] + lines.slice(1)
 	if id == "wave" and n == 5 and float(Neighbors.box().get("wave_hose", 0.0)) >= 0.6:
 		return lines + [["Mom", "He waved on Wednesday, too. There wasn't a cloud in the sky. You were very good, sweetie."], ["Norb", "...I was in BED on Wednesday."], ["Mom", "You were in the hedge, hon."]]
 	if id == "don" and n == 6 and Neighbors.box().has("don_chair"):

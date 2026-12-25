@@ -18,7 +18,7 @@ const LOOKS := {
 const HATS := [["nd_visor", "The Dealer's Visor", "Everything's green. I can see who's lying. It's everybody.", "won"]]
 const MEDALS := {
 	"nd_all": ["The Other Twenty Four", "Every one the shop's got. I've got no closure left.", "Collect every comic that only the shop sells."],
-	"nd_heads": ["Head Of The Collection", "Twelve big heads. Thirteen, counting MINE.", "Collect every Big Head."],
+	"nd_heads": ["Head Of The Collection", "Twelve big heads. Thirteen, counting mine.", "Collect every Big Head."],
 	"nd_tax": ["Goblin Accountant", "I've beaten a man, a child and a businesswoman. In THAT order of difficulty.", "Beat everybody at the table at Goblin Tax."],
 	"nd_true": ["Verified", "Barnaby's put it in writing. It says \"He's all right.\"", "Answer eight of Barnaby's questions."],
 }
@@ -36,7 +36,7 @@ const FACTS := [
 	["@Tilly", "Never play a child at dice. They've got nothing to lose. I've got a TENDER riding on it."],
 	["up_town", "This street wasn't here. I'm not saying it's new. I'm saying nobody TOLD me."],
 ]
-const EXPLAINS := {"@Barnaby": [["There are three kinds of fan. The ones who read it. The ones who've read it TWICE.", "And the ones who wrote in, to say that a cape can't DO that. I've had two replies."]]}
+const EXPLAINS := {"@Barnaby": [["There are three kinds of fan. The ones who read it. The ones who've read it twice.", "And the ones who wrote in, to say that a cape can't DO that. I've had two replies."]]}
 
 ## Big Heads: [id, name, how heavy (0 to 2), what it does when it's shaken (0 to 3), colors, what he says]. No two are alike.
 const HEADS := [
@@ -52,7 +52,7 @@ const HEADS := [
 	["salt", "The Salt", 2, 1, ["f4f4f0", "9aa0a6"], "It's a salt shaker with a face. It's worse with a face."],
 	["gramp", "Robot Grandpa", 2, 2, ["a8b0b8", "f0ece0"], "One of the bits that rattles isn't meant to. It's traditional."],
 	["ham", "Detective Ham", 2, 3, ["e89aa0", "4a4850"], "A big head. On a ham. The ham was ALL head."],
-	["norb", "...Him", 3, 4, ["e0b090", "2a2a30"], "It's ME. It's got the coat. It's got the robe. Who's making these?"],
+	["norb", "...Him", 3, 4, ["e0b090", "2a2a30"], "It's me. It's got the coat. It's got the robe. Who's making these?"],
 ]
 const WEIGHS := ["light", "middling", "heavy", "warm"]
 const SOUNDS := ["nothing", "a clink", "a rattle", "a thud", "a HUM"]
@@ -108,7 +108,7 @@ static func build(p: Place, x := AT.x, z := AT.y) -> void:
 	p.window(x + 12, z + 3, 1, 3)
 	p.put("board", x + 6.0, z + 8.1, 0, {"t": "THE LONGEST BOX", "w": 7.0, "c": "d83a6a", "tc": "ffe8a0", "glow": "ffc0d8"}, {"free": true})
 	p.set_meta("nd_roof", p.put("nd_roof", x + 6.0, z + 8.2, 0, {}, {"free": true, "y": 3.05}))
-	p.put("sign", x + 1.6, z + 10.2, 0, {"t": "THE TRUCK\nGREW UP", "w": 2.0, "h": 1.0, "px": 0.3, "c": "d83a6a"}, u.call("nd_sign", "Sign", "\"THE TRUCK GREW UP.\" Nobody asked the TRUCK."))
+	p.put("sign", x + 1.6, z + 10.2, 0, {"t": "THE TRUCK\nGREW UP", "w": 2.0, "h": 1.0, "px": 0.3, "c": "d83a6a"}, u.call("nd_sign", "Sign", "\"THE TRUCK GREW UP.\" Nobody asked the truck."))
 	p.put("cx_rack", x + 1.5, z + 0.45, 0, {"n": 2}, u.call("nd_rack", "The shop's rack", "", {"reach": 1.7}))
 	p.put("cx_rack", x + 3.7, z + 0.45, 0, {"n": 3}, u.call("nd_rack2", "The shop's rack", "", {"reach": 1.7}))
 	p.put("nd_glass", x + 6.1, z + 0.45, 0, {}, u.call("nd_glass", "The tall glass", "", {"reach": 1.7}))
@@ -171,7 +171,7 @@ static func use(s: Story, id: String) -> bool:
 		"nd_desk": await _grade(s)
 		"nd_table": await _table(s)
 		"lr_tall":
-			if sub("heads").is_empty() and sub("games").is_empty() and ComicBooks.toys2() == 0: g.bark("It's very tall, and there's nothing on it. Like ME.")
+			if sub("heads").is_empty() and sub("games").is_empty() and ComicBooks.toys2() == 0: g.bark("It's very tall, and there's nothing on it. Like me.")
 			else:
 				var l: Array = []
 				for k: String in sub("heads"): l.append(head(k)[5])
@@ -203,7 +203,7 @@ static func _comics(s: Story, at: int) -> void:
 static func _met(s: Story) -> void:
 	if box().has("met"): return
 	box()["met"] = true
-	await s.g.talk([["Odile", "WELCOME! To The Longest Box! Don't be shy! You've got the look of a man with a LIST!"], ["Norb", "...You look like the lady in the truck."], ["Odile", "That's Odette! My sister! She went to work in a museum, and I went to work in a CIRCUS!"], ["Norb", "And then you both sold comics."], ["Odile", "We both wanted to see people's FACES! She just doesn't want to HEAR them!"]])
+	await s.g.talk([["Odile", "WELCOME! To The Longest Box! Don't be shy! You've got the look of a man with a LIST!"], ["Norb", "...You look like the lady in the truck."], ["Odile", "That's Odette! My sister! She went to work in a museum, and I went to work in a CIRCUS!"], ["Norb", "And then you both sold comics."], ["Odile", "We both wanted to see people's FACES! She just doesn't want to hear them!"]])
 
 
 static func _odile(s: Story) -> void:
@@ -290,7 +290,7 @@ static func _sell(s: Story, games: bool) -> void:
 	g.lock()
 	var again: bool = box().has("shelf_games" if games else "shelf")
 	box()["shelf_games" if games else "shelf"] = true
-	await g.say("Norb", ((Fresh.of(["I'm only LOOKING.", "I can hear them. They're shrink-wrapped, and I can hear them.", "One more. For BALANCE.", "I'm not opening them all. I'm opening them all slowly.", "Statistically, it's this one. I did the math on my hand."]) if again else "Real games. In boxes. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's room.", "They've moved one an inch to the left. I've moved it back.", "I don't need anything. I'm visiting."]) if again else "This is the good shelf. I can tell. I stopped breathing.") + " (He's got $%d.)" % Purse.cash())
+	await g.say("Norb", ((Fresh.of(["I'm only looking.", "I can hear them. They're shrink-wrapped, and I can hear them.", "One more. For balance.", "I'm not opening them all. I'm opening them all slowly.", "Statistically, it's this one. I did the math on my hand."]) if again else "Real games. In boxes. You can smell the manual.") if games else Fresh.of(["The good shelf. It's still good.", "I'm just seeing if it's all still here.", "I've measured the basement. There's room.", "They've moved one an inch to the left. I've moved it back.", "I don't need anything. I'm visiting."]) if again else "This is the good shelf. I can tell. I stopped breathing.") + " (He's got $%d.)" % Purse.cash())
 	var i := await g.ask(l.map(func(q: Array) -> String: return "%s: $%d" % [q[1], q[2]]) + ["(Keep his $%d)" % Purse.cash()])
 	g.hush()
 	g.loose()
@@ -318,13 +318,13 @@ static func _heads(s: Story) -> void:
 	await _met(s)
 	if not box().has("shown_heads"):
 		box()["shown_heads"] = true
-		await g.talk([["Odile", "BIG HEADS! Twelve to collect! You don't know which one's in the box!"], ["Norb", "That's GAMBLING."], ["Odile", "It's five dollars! And you can lift it! And you can SHAKE it!"], ["Norb", "...That's SCIENCE."]])
+		await g.talk([["Odile", "BIG HEADS! Twelve to collect! You don't know which one's in the box!"], ["Norb", "That's gambling."], ["Odile", "It's five dollars! And you can lift it! And you can SHAKE it!"], ["Norb", "...That's science."]])
 	var got: Array = []
 	await g.play(Boxes.new({"got": got}))
 	if got.is_empty(): return
 	g.bark(head(got[-1])[5])
 	if "norb" in got:
-		await g.talk([["Norb", "It's ME."], ["Odile", "Is it? OH! So it is!"], ["Norb", "There were meant to be TWELVE!"], ["Odile", "I get one of those in every crate! I thought it was a WIZARD!"]])
+		await g.talk([["Norb", "It's me."], ["Odile", "Is it? OH! So it is!"], ["Norb", "There were meant to be TWELVE!"], ["Odile", "I get one of those in every crate! I thought it was a WIZARD!"]])
 	if not Lair.has("tall") and not box().has("said_tall"):
 		box()["said_tall"] = true
 		await g.talk([["Odile", "You'll want The Tall Shelf for those! It's thirty dollars! It's on the good shelf! It IS a shelf!"]])
@@ -398,7 +398,7 @@ static func _grade(s: Story) -> void:
 	box()["next"] = G.seconds + 300.0
 	if out.pay > 0: Purse.earn(g, out.pay, "For grading comics.")
 	Traits.learn("detect", 1.0 + float(out.clean))
-	g.bark(Fresh.of(["Five out of five. I've got the eyes of a hawk. A hawk that's disappointed in paper.", "I found everything. I found things that aren't THERE yet."]) if out.clean == 5 else (Fresh.of(["$%d. For LOOKING. This is the job I was BORN for." % out.pay, "One got past me. I'll be thinking about it on my deathbed."]) if out.pay > 0 else "I put a thumb on every one of them. They're MINE now, in a way."))
+	g.bark(Fresh.of(["Five out of five. I've got the eyes of a hawk. A hawk that's disappointed in paper.", "I found everything. I found things that aren't THERE yet."]) if out.clean == 5 else (Fresh.of(["$%d. For looking. This is the job I was BORN for." % out.pay, "One got past me. I'll be thinking about it on my deathbed."]) if out.pay > 0 else "I put a thumb on every one of them. They're MINE now, in a way."))
 	G.save()
 
 
@@ -584,7 +584,7 @@ class Boxes extends Mini:
 		wobble = 0.5
 		var w := who(at_)
 		if bit == 1:
-			said = ["It's light. Like a THOUGHT.", "It's middling. It's the weight of a sandwich.", "It's heavy. There's something SERIOUS in there.", "It's... warm."][w[2]]
+			said = ["It's light. Like a thought.", "It's middling. It's the weight of a sandwich.", "It's heavy. There's something SERIOUS in there.", "It's... warm."][w[2]]
 			Sound.play("thump", -10.0)
 		else:
 			said = ["Nothing. Not a sound. It's holding its breath.", "It clinks. Like a very small toast.", "It rattles. That's coming off.", "It thuds. It's all one piece, and the piece is cross.", "It's humming. It's humming a tune I hum."][w[3]]
@@ -751,7 +751,7 @@ static func head_flat(m: Mini, at: Vector2, k: float, q: Array, a := 1.0) -> voi
 class Grade extends Mini:
 	## Five comics under the lamp, and a lens. Mark what's wrong with each, and send it on. A mark where there's nothing's a smudge.
 	const KINDS := ["crease", "thumb", "crumb", "ring", "tear", "ink"]
-	const PRAISE := {"crease": "A crease. Somebody sat.", "thumb": "A thumbprint. I hope they're happy.", "crumb": "A crumb. It's a cheese one.", "ring": "A coffee ring! On her FACE!", "tear": "It's torn. So am I.", "ink": "Somebody's drawn a MUSTACHE."}
+	const PRAISE := {"crease": "A crease. Somebody sat.", "thumb": "A thumbprint. I hope they're happy.", "crumb": "A crumb. It's a cheese one.", "ring": "A coffee ring! On her FACE!", "tear": "It's torn. So am I.", "ink": "Somebody's drawn a mustache."}
 	var ids: Array = []
 	var n := 0
 	var flaws: Array = [] # [where, what, found]
@@ -1005,7 +1005,7 @@ class Goblins extends Mini:
 		else: bust()
 
 	func bust() -> void:
-		said = "THREE goblins! They take it ALL: %d." % pot
+		said = "THREE goblins! They take it all: %d." % pot
 		if turn == 1: said = "%s's lost %d to the goblins. HA." % [who, pot]
 		Sound.play("thud")
 		over_()

@@ -24,7 +24,7 @@ const CALLS := [
 	["Gus, radio", "What's the goin' rate for a crop circle?"], ["Lonesome Lou, radio", "Have you got one?"], ["Gus, radio", "Got an estimate. Seems high, for just layin' down corn."],
 	["Sheriff Buckley, radio", "A reminder, folks. You can't reserve a parking spot with a traffic cone."], ["Lonesome Lou, radio", "Not even an official one?"], ["Sheriff Buckley, radio", "ESPECIALLY an official one. We're down to a hat and a carrot."],
 	["Norb, radio", "I've invented a sauce you can eat in total darkness."], ["Lonesome Lou, radio", "Can't you do that with any sauce?"], ["Norb, radio", "...Please don't run this call."],
-	["Kiran, radio", "Hey. There's a line of people outside my store. For the midnight release."], ["Lonesome Lou, radio", "Which game?"], ["Kiran, radio", "No, I locked myself in. They're waiting for ME."],
+	["Kiran, radio", "Hey. There's a line of people outside my store. For the midnight release."], ["Lonesome Lou, radio", "Which game?"], ["Kiran, radio", "No, I locked myself in. They're waiting for me."],
 	["Dot, radio", "Can you say \"you're almost there\"? Real soft?"], ["Lonesome Lou, radio", "...You're almost there."], ["Dot, radio", "Thanks. That got the bolt loose."],
 	["Gus, radio", "Somebody's left a big silver disk in the north pasture."], ["Lonesome Lou, radio", "Any markings on it?"], ["Gus, radio", "Says \"SIDE B\". I could use a hand turnin' it over."],
 	["Mrs. Hendershot, radio", "That wasn't thunder. That was me. I dropped my button tin."], ["Lonesome Lou, radio", "It went on for twenty minutes, Ida."], ["Mrs. Hendershot, radio", "I have a lot of stairs."],
@@ -58,7 +58,7 @@ const MOM := [
 
 ## An ordinary day on the forum. A few at a time: which ones moves on with the story, and then with the cases he's closed.
 const POSTS := [
-	["Enhanced the photo", "TruthHound_88, 1 reply", "The blur's got a smaller blur inside it.\n\nIt looks like it's holding its hand.\n\n> MOM_55: THATS SWEET"],
+	["Enhanced the photo", "TruthHound_88, 1 reply", "The blur's got a smaller blur inside it.\n\nIt looks like it's holding its hand.\n\n> Mom_55: THATS SWEET"],
 	["How do I leave a group", "GusT, 0 replies", "I mean physically. There's six guys at my gate with matching shirts. I just wanted to talk about tractors."],
 	["FOUND: black hat", "WandaAtTheComet, 5 replies", "Booth four. Describe the lining.\n\n> TruthHound_88: burgundy\n\n> WandaAtTheComet: What's on it\n\n> TruthHound_88: please check your private messages"],
 	["Etiquette", "BelieverInSurface, 1 reply", "WHEN A HUMAN SAYS \"PULL UP A CHAIR\", HOW FAR UP DO THEY USUALLY LIKE IT?\n\n> GusT: Depends on the chair"],
@@ -69,7 +69,7 @@ const POSTS := [
 	["FIELD REPORT", "TruthHound_88, 1 reply", "Made it to the end of the block. Completely undetected.\n\n> Ida_On_Maple: You left your drink on my wall again."],
 	["Why is it always 3 AM", "ThirdShift, 1 reply", "Every blurry photo. Every haunting. Does nothing ever happen at lunch?\n\n> WandaAtTheComet: Come and stand by my fryer at 12:15."],
 	["Chicken fingers", "BelieverInSurface, 412 replies", "HOW MANY OF THESE MUST I COLLECT BEFORE I HAVE A CHICKEN?\n\nI HAVE BEEN AT THIS SINCE SPRING."],
-	["Brim angle poll", "TruthHound_88, 21 votes", "A. Inviting ........ 19 votes\nB. Dangerous ....... 1 vote\nC. A secret third way  1 vote\n\n> MOM_55: I VOTED FOR A"],
+	["Brim angle poll", "TruthHound_88, 21 votes", "A. Inviting ........ 19 votes\nB. Dangerous ....... 1 vote\nC. A secret third way  1 vote\n\n> Mom_55: I VOTED FOR A"],
 	["No more returns", "KiranAtWork, 1 reply", "If the disposable camera comes back full of pictures of my counter getting further away, I KNOW you used it.\n\n> TruthHound_88: That was a test roll."],
 	["Anyone else hearing tapping", "TinRoofTed, 1 reply", "Three short. Three long. Three short. It's been going since Sunday.\n\n> DotFixes: Let me out of the attic, Ted."],
 	["We are being MONITORED", "TruthHound_88, 1 reply", "Somebody's printed out every post I've made since Tuesday.\n\n> MsQuill: You clicked \"Print Entire Thread\". It's $48."],

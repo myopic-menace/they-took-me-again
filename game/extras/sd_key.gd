@@ -8,14 +8,14 @@ extends RefCounted
 ## Sides.sub("sd_key"): tried {door: 1}, t (when he last got anywhere), peg (he's found where it goes), told (he's talked to Ansel).
 
 const SIDE := {"id": "sd_key", "any_door": true, "n": 4.7, "title": "The Key To The City", "sticker": "locked",
-	"lead": "It was in the FOUNTAIN. It's got a tag on it. \"KEY TO THE CITY.\" Anybody could've had the whole CITY. I'm going to find out what it opens.",
+	"lead": "It was in the fountain. It's got a tag on it. \"KEY TO THE CITY.\" Anybody could've had the whole city. I'm going to find out what it opens.",
 	"truth": "It never opened a thing. It winds the clock. He threw in the KEY, and went home with the dime, and he laughed all the way."}
-const FACTS := ["For nine years, City Hall was twenty minutes from LUNCH. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no AGENDA.",
+const FACTS := ["For nine years, City Hall was twenty minutes from lunch. That does something to a government.", "There's a man on the short wave who says what time it is, every minute, all night. He's the only broadcaster with no agenda.",
 	"A key's only a very short map, of ONE thing."]
 const TURNS := 12
 const HIM := "Ansel, at City Hall" # the shop sends its own one home when nobody's near
-const WINDS := ["It won't go in. It's too BIG. This is a key for a door you'd have to walk UP to.", "It went in a bit, and stopped. I said \"sorry\". I don't know who TO.", "No. That's one lock I can cross off. It's a big TOWN.",
-	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right SHAPE. It's like trying to mail a trumpet."]
+const WINDS := ["It won't go in. It's too big. This is a key for a door you'd have to walk UP to.", "It went in a bit, and stopped. I said \"sorry\". I don't know who to.", "No. That's one lock I can cross off. It's a big town.",
+	"It rattled. Somebody inside turned the TV down. We both stood there.", "Not this one. It's not even the right shape. It's like trying to mail a trumpet."]
 const ROBERTA := [["Roberta", "Folks have started looking up, on the way in."], ["Norb", "And?"], ["Roberta", "Now they know how long they've been waiting. I've had four complaints."], ["Norb", "...I'm sorry."], ["Roberta", "Don't be. I've been here since before it stopped. It's nice to know when it's five."]]
 const BACK := [
 	[["Ansel", "I go by on a Sunday, and I look up. And then I look at my watch."], ["Norb", "You don't WEAR a watch."], ["Ansel", "No. I like to do the arm."]],
@@ -39,8 +39,8 @@ static func note() -> Dictionary:
 	var shop := "Ask at the clock shop, About Time. It's downtown."
 	if sub().has("peg"): return {"hint": "It fits a peg, in the wall at City Hall. Something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
 	if tries() >= enough(): return {"hint": "It isn't for a lock. It goes over a square peg. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= 2: return {"hint": "%d locks, and none of them. It's got no TEETH. On the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
-	return {"hint": "It's the key to the CITY. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
+	if tries() >= 2: return {"hint": "%d locks, and none of them. It's got no teeth. On the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
+	return {"hint": "It's the key to the city. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
 
 
 static func got() -> Array:
@@ -73,7 +73,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == "sd_key":
 		Sound.play("splash", -8.0)
-		await g.talk([["Norb", "There's something in there with the wishes. It's not a PENNY."], ["Norb", "...It's a KEY. It's as long as my hand. There's a tag. \"KEY TO THE CITY.\""], ["Norb", "They keep it in the FOUNTAIN. That's either very stupid or very, very CLEVER."]])
+		await g.talk([["Norb", "There's something in there with the wishes. It's not a penny."], ["Norb", "...It's a key. It's as long as my hand. There's a tag. \"KEY TO THE CITY.\""], ["Norb", "They keep it in the fountain. That's either very stupid or very, very clever."]])
 		g.place.remove("sd_key")
 		sub()["t"] = G.seconds
 		Sides.begin(g, SIDE.id)
@@ -83,9 +83,9 @@ static func use(s: Story, id: String) -> bool:
 		elif sub().has("told"): await _wind(s)
 		elif sub().has("peg"): g.bark("I'm not turning that any further till I know what it's ATTACHED to.")
 		else:
-			await g.talk([["Norb", "There's a little door in the wall. There's a peg in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE." if tries() < enough() else "A square peg. I know what THOSE do. I'm going to stand well BACK."]])
+			await g.talk([["Norb", "There's a little door in the wall. There's a peg in there. It's square."], ["Norb", "A square peg. And I've got a key with a square hole." if tries() < enough() else "A square peg. I know what THOSE do. I'm going to stand well back."]])
 			Sound.play("clunk")
-			await g.talk([["Norb", "It FITS! It TURNS! It..."], ["Norb", "Something went CLUNK. It was a long way UP."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that WAS."]])
+			await g.talk([["Norb", "It FITS! It TURNS! It..."], ["Norb", "Something went clunk. It was a long way up."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that was."]])
 			sub()["peg"] = 1
 			sub()["t"] = G.seconds
 			Sides.found(g, SIDE.id, "It fits a peg, in the wall at City Hall.")
@@ -100,10 +100,10 @@ static func door(s: Story, at: String) -> bool:
 	sub().tried[at] = 1
 	var n := tries()
 	Sound.play("locked")
-	await s.g.talk([["Norb", WINDS[(n - 1) % WINDS.size()]]] + ([["Norb", "Hold on. It's got no TEETH. And there's something on the back of the tag."], ["Norb", "\"TWELVE TURNS. NOT THIRTEEN.\" ...What happens at THIRTEEN?"]] if n == 2 else []))
+	await s.g.talk([["Norb", WINDS[(n - 1) % WINDS.size()]]] + ([["Norb", "Hold on. It's got no teeth. And there's something on the back of the tag."], ["Norb", "\"TWELVE TURNS. NOT THIRTEEN.\" ...What happens at thirteen?"]] if n == 2 else []))
 	if n == enough(): await _sprinkle(s.g)
 	sub()["t"] = G.seconds
-	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It goes over a square peg. That one was the sprinklers. There's got to be one for the CITY.")
+	if n == 2 or n == enough(): Sides.found(s.g, SIDE.id, "It's got no teeth, and there's more on the tag." if n == 2 else "It goes over a square peg. That one was the sprinklers. There's got to be one for the city.")
 	G.save()
 	return true
 
@@ -111,20 +111,20 @@ static func door(s: Story, at: String) -> bool:
 ## There's a peg by the step. It's square, and so's the hole in the end of the key.
 static func _sprinkle(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "And now something's sticking in my LEG."], ["Norb", "It's a little brass peg, by the step. It's SQUARE. It doesn't seem to be holding anything up."]])
+	await g.talk([["Norb", "And now something's sticking in my leg."], ["Norb", "It's a little brass peg, by the step. It's square. It doesn't seem to be holding anything up."]])
 	var l := ["Try the door again, HARDER", "Step over it, politely", "Look at the END of the key"]
 	while true:
 		var i := await g.ask(l)
 		if g.robot: i = l.size() - 1
 		g.hush()
 		if i == l.size() - 1: break
-		if (l[i] as String).begins_with("Try"): await g.talk([["Norb", "I gave it everything I've got. Something went CRACK."], ["Norb", "It was ME."]])
+		if (l[i] as String).begins_with("Try"): await g.talk([["Norb", "I gave it everything I've got. Something went crack."], ["Norb", "It was me."]])
 		else: await g.talk([["Norb", "I've stepped over it. ...I've stepped BACK over it."], ["Norb", "I can't leave it. It's looking at me."]])
 		l.remove_at(i)
-	await g.talk([["Norb", "There's a hole in the end of the key. It's SQUARE."], ["Norb", "It FITS! It TURNS! It's..."]])
+	await g.talk([["Norb", "There's a hole in the end of the key. It's square."], ["Norb", "It FITS! It TURNS! It's..."]])
 	Sound.play("splash", -4.0)
 	await _spray(g)
-	await g.talk([["Norb", "It's the SPRINKLERS."], ["Norb", "So it doesn't go into something. Something goes into IT. And that was half of ONE turn."], ["Norb", "What does twelve do?"]])
+	await g.talk([["Norb", "It's the sprinklers."], ["Norb", "So it doesn't go into something. Something goes into it. And that was half of ONE turn."], ["Norb", "What does twelve do?"]])
 	g.loose()
 
 
@@ -157,13 +157,13 @@ static func first(s: Story, id: String) -> bool:
 	if Sides.at(SIDE.id) == Sides.DONE: return await _after(s, id)
 	if id != "@Ansel" or not Sides.on(SIDE.id): return false
 	if sub().has("told"):
-		await g.talk([["Ansel", "I'll be along. I'll be right behind you."], ["Norb", "You're always right behind EVERYBODY."]])
+		await g.talk([["Ansel", "I'll be along. I'll be right behind you."], ["Norb", "You're always right behind everybody."]])
 		return true
-	await g.talk([["Norb", "I need to know what this is a key to."], ["Ansel", "Let's have a... "], ["Ansel", "..."], ["Ansel", "Where did you get that? No, don't tell me. Tell me. Where did you GET that?"], ["Norb", "The fountain, at City Hall. It's the key to the CITY. It doesn't fit ANYTHING."],
-		["Ansel", "No. It wouldn't. That was a joke of his."], ["Ansel", "It's for the clock. The big one. My father wound it every Sunday, forty-four years. Twelve turns. Then he'd come home for his eggs."], ["Norb", "That clock's STOPPED."],
+	await g.talk([["Norb", "I need to know what this is a key to."], ["Ansel", "Let's have a... "], ["Ansel", "..."], ["Ansel", "Where did you get that? No, don't tell me. Tell me. Where did you GET that?"], ["Norb", "The fountain, at City Hall. It's the key to the city. It doesn't fit anything."],
+		["Ansel", "No. It wouldn't. That was a joke of his."], ["Ansel", "It's for the clock. The big one. My father wound it every Sunday, forty-four years. Twelve turns. Then he'd come home for his eggs."], ["Norb", "That clock's stopped."],
 		["Ansel", "Nine years ago. He wound it on the Sunday, and he came home laughing. I asked him what was so funny. He patted his pockets. He said he'd tell me at breakfast."], ["Ansel", "Well. There wasn't one."], ["Ansel", "It's an eight day clock. It did its eight days, and it stopped. Twenty to twelve."], ["Norb", "..."],
-		["Ansel", "I had the floor up, looking for that key. How'd it get in a FOUNTAIN?"], ["Norb", "...Did he ever make a wish?"], ["Ansel", "Every week. He'd put his hand in his pocket on the way past, and throw in a..."], ["Ansel", "..."],
-		["Norb", "I think that week he threw in the wrong THING."], ["Ansel", "Oh, Dad."], ["Ansel", "He threw in the KEY. That's what was so FUNNY."], ["Norb", "..."], ["Ansel", "Nine years I've waited for that one. It's good, too."],
+		["Ansel", "I had the floor up, looking for that key. How'd it get in a fountain?"], ["Norb", "...Did he ever make a wish?"], ["Ansel", "Every week. He'd put his hand in his pocket on the way past, and throw in a..."], ["Ansel", "..."],
+		["Norb", "I think that week he threw in the wrong thing."], ["Ansel", "Oh, Dad."], ["Ansel", "He threw in the key. That's what was so funny."], ["Norb", "..."], ["Ansel", "Nine years I've waited for that one. It's good, too."],
 		["Ansel", "You go on ahead. There's a little brass door by the front steps. I'll be two minutes. I say two."]])
 	sub()["told"] = 1
 	sub()["t"] = G.seconds
@@ -177,7 +177,7 @@ static func _after(s: Story, id: String) -> bool:
 	var k := int(sub().get("k_" + id, 0))
 	match id:
 		"cv_hall_out":
-			g.bark(["It says %s. It IS %s. I've checked it against the radio. We're in AGREEMENT." % [said(G.hour), said(G.hour)], "Two of the columns still aren't touching anything. But they're not touching it ON TIME."][k % 2])
+			g.bark(["It says %s. It IS %s. I've checked it against the radio. We're in agreement." % [said(G.hour), said(G.hour)], "Two of the columns still aren't touching anything. But they're not touching it ON TIME."][k % 2])
 		"@Roberta":
 			if k > 0 or CvTown.num("number") > 0: # what she's always said about the clock isn't so any more
 				if CvTown.num("t_Roberta") % CvTown.TALK.Roberta.size() == CvTown.TALK.Roberta.size() - 1 and CvTown.num("number") == 0: CvTown.box()["t_Roberta"] = CvTown.num("t_Roberta") + 1
@@ -205,7 +205,7 @@ static func _wind(s: Story) -> void:
 	g.norb.position = p.nearest_free(Vector3(c.x + 14.8, 0, c.y + 14.4))
 	g.face(g.norb, p.folk[HIM])
 	g.ui.fade(0.0, 0.5)
-	if not sub().has("met"): await g.talk([["Ansel", "There you are! I was starting to wonder."], ["Norb", "You're EARLY."], ["Ansel", "I'm what?"], ["Norb", "You got here before ME."], ["Ansel", "..."], ["Ansel", "You know what he wished for? Every week, for forty-four years?"], ["Norb", "What?"], ["Ansel", "That I'd be on time."],
+	if not sub().has("met"): await g.talk([["Ansel", "There you are! I was starting to wonder."], ["Norb", "You're early."], ["Ansel", "I'm what?"], ["Norb", "You got here before me."], ["Ansel", "..."], ["Ansel", "You know what he wished for? Every week, for forty-four years?"], ["Norb", "What?"], ["Ansel", "That I'd be on time."],
 		["Norb", "..."], ["Ansel", "Don't tell him. He'll want his dimes back."], ["Ansel", "Go on. Twelve turns. You count. I'm no good at it, I get to talking."]])
 	sub()["met"] = 1
 	var how := await g.play(Winding.new())
@@ -215,9 +215,9 @@ static func _wind(s: Story) -> void:
 		g.loose()
 		return
 	Sound.play("clunk")
-	await g.talk([["Norb", "Twelve. It's TICKING."], ["Ansel", "Now we tell it the time. What is it?"], ["Norb", "What do you mean, what IS it? You've got sixty CLOCKS."], ["Ansel", "I set those by the train."], ["Norb", "And who does the train set ITS by?"], ["Ansel", "City Hall."],
+	await g.talk([["Norb", "Twelve. It's ticking."], ["Ansel", "Now we tell it the time. What is it?"], ["Norb", "What do you mean, what IS it? You've got sixty clocks."], ["Ansel", "I set those by the train."], ["Norb", "And who does the train set ITS by?"], ["Ansel", "City Hall."],
 		["Norb", "...So nobody in this whole town knows what TIME it is."], ["Ansel", "I suppose we've all been being polite about it."], ["Norb", "I do."],
-		["Norb", "There's a man on the short wave. Every minute, all night, he says what time it is. That's ALL he says. I've been writing him down since I was twelve. I thought he was a CODE."], ["Ansel", "What does he say?"], ["Norb", "The time."], ["Norb", "...He was just saying the TIME."], ["Norb", "It's %s, Ansel. I'd put my HAT on it." % said(G.hour)]])
+		["Norb", "There's a man on the short wave. Every minute, all night, he says what time it is. That's ALL he says. I've been writing him down since I was twelve. I thought he was a code."], ["Ansel", "What does he say?"], ["Norb", "The time."], ["Norb", "...He was just saying the time."], ["Norb", "It's %s, Ansel. I'd put my HAT on it." % said(G.hour)]])
 	var face := _hang(p)
 	_point(face, 11.0 + 40.0 / 60.0)
 	g.cam(Vector3(c.x + 19.0, 3.0, c.y + 12.0), 17.0)

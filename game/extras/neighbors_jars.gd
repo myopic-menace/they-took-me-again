@@ -13,7 +13,7 @@ static func go(g: Game) -> void:
 	g.lock()
 	await g.ui.fade(1.0, 0.5)
 	await g.say("Otto", "Good, you came. Everybody put him down here, and then everybody took off his lid. Now nobody knows whose is whose.")
-	await g.say("Norb", "They're all BERTRAM.")
+	await g.say("Norb", "They're all Bertram.")
 	await g.say("Otto", "Yes. But they want their own.")
 	g.hush()
 	await g.ui.fade(0.0, 0.1)

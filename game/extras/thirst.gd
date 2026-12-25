@@ -13,13 +13,13 @@ const MACHINES := {
 	"gumvend": ["Behind the gum there's a can. It's been there since the mall opened. So it's vintage.", "Another vintage. A dry one. No, that's dust."],
 	"n_vend": ["I pressed for an apple. I got a can. The apple's still in there. He waved.", "Same button. Same can. Thank you, old friend."],
 	"metrovend": ["\"FIZZ, 1961.\" It's got a cork in it. It's got more fizz than anything they make now.", "One more from the sixties. I feel like I could land on something."],
-	"jd_vend": ["\"MISTRIAL MIST.\" It's green. It's cold. The jury's IN.", "Another Mist. I'll allow it."],
+	"jd_vend": ["\"MISTRIAL MIST.\" It's green. It's cold. The jury's in.", "Another Mist. I'll allow it."],
 }
 const WHERE := {"basement": "Running low. There's a can in my mini fridge. There's ALWAYS a can in my mini fridge.", "home": "Running low. There's a can in my mini fridge, downstairs. If I can get to the stairs.",
 	"pudding": "I'm nearly out of fizz. There's my fridge, and there's the machine outside Circuit Barn. It takes my dollar and gives me two."}
 const AWAY := "I'm nearly out of fizz. If I stop for a minute it comes back a bit. Or there's vending machines. THEY get thirsty too."
 ## He's said where the cans are, twice. After that it's only a grumble.
-const LOW := ["Fizz. I need FIZZ.", "The tank's nearly empty. I can hear it echo."]
+const LOW := ["Fizz. I need fizz.", "The tank's nearly empty. I can hear it echo."]
 const FACTS := ["A human being is sixty percent water. I'm sixty percent fizz. I've had it looked at.", "The bubbles in soda were an accident. Somebody hung water over a beer vat, in 1767. And then he DRANK it. My people."]
 
 

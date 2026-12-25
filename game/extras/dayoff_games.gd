@@ -20,14 +20,14 @@ static func play(which: String) -> Mini:
 class Line extends Mini:
 	## Five of them in a row, and every one's about to come out with something. Go to whoever's nearest to it, and press till they've got it down.
 	const WHO := [["Sheriff Buckley", "SWAMP GAS!"], ["Brad", "IT'S A HOLOGRAM!"], ["Regular Steve", "THIS IS NOT AN ARM."], ["Wanda", "MORE PIE? MORE PIE?"], ["Gus", "THEY TOOK ME FOUR TIMES!"]]
-	const HUSH := ["Shh. SHH.", "Think about CARPET.", "Not NOW.", "Swallow it. SWALLOW it.", "You're doing GREAT. Stop it."]
+	const HUSH := ["Shh. SHH.", "Think about carpet.", "Not now.", "Swallow it. SWALLOW it.", "You're doing great. Stop it."]
 	const LONG := 32.0
 	var at := 2
 	var full := [0.1, 0.25, 0.0, 0.2, 0.05]
 	var fast := [1.0, 1.0, 1.0, 1.0, 1.0]
 	var out := [0.0, 0.0, 0.0, 0.0, 0.0] # it's out, for this long
 	var slips := 0
-	var said := "He's looking. Keep them all DOWN."
+	var said := "He's looking. Keep them all down."
 	var pat := 0.0
 
 	func matters() -> int: return 1
@@ -53,10 +53,10 @@ class Line extends Mini:
 				full[i] = 0.0
 				fast[i] = randf_range(0.7, 1.5)
 				slips += 1
-				said = "It's OUT. Somebody COUGH."
+				said = "It's out. Somebody cough."
 				Sound.play("alert", -4.0)
 		if gone() >= LONG:
-			said = "He's put his pen DOWN. We did it."
+			said = "He's put his pen down. We did it."
 			Sound.play("win" if slips < 3 else "ding")
 			end(clampf(1.0 - slips * 0.17, 0.0, 1.0), 1.0)
 
@@ -87,7 +87,7 @@ class Line extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("NOBODY SAY ANYTHING", "Left and right, and %s. Get to them before they TALK." % Controls.key("use"))
+		frame("NOBODY SAY ANYTHING", "Left and right, and %s. Get to them before they talk." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
 		draw_rect(r, Color("7ab0c8")); draw_rect(Rect2(r.position + Vector2(0, 200), Vector2(840, 140)), Color("9a968a"))
 		draw_rect(Rect2(r.position + Vector2(200, 12), Vector2(440, 40)), Color("8a2f3a")); middle(r.position + Vector2(420, 41), "WELCOME, SIR. EVERYTHING'S FINE", 23, Color("ffe8c0"), Kit.bold)

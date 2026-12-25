@@ -52,7 +52,7 @@ const HEARD := {
 }
 const TALKS := {
 	"Dudley": [
-		[["Norb", "Your clock's WRONG."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong is."], ["Dudley", "Not up here."]],
+		[["Norb", "Your clock's wrong."], ["Dudley", "No, sir. It's an hour ahead."], ["Norb", "That's what wrong is."], ["Dudley", "Not up here."]],
 		[["Dudley", "April, 1966. They said to set the clocks ahead. So I did."], ["Norb", "And in the fall?"], ["Dudley", "Nobody came by."]],
 		[["Norb", "So if I stand here, it's an hour from now?"], ["Dudley", "That's right."], ["Norb", "What happens?"], ["Dudley", "You're still standing there. You're very happy about it."]],
 		[["Dudley", "I can't put it back. We had an hour to put back, and somebody lost it."], ["Norb", "Where did you last have it?"], ["Dudley", "All over. That's the trouble. It came apart. There's a sign."]],
@@ -74,9 +74,9 @@ const TALKS := {
 		[["Prue", "I was on time for something yesterday. I met the nicest people. They're there every week."]]],
 	"Howie": [
 		[["Howie", "It's all in the paper. It says there's going to be some weather."], ["Norb", "That's TODAY'S paper."], ["Howie", "I know. I got it an hour before you did."]],
-		[["Norb", "What does it say about ME?"], ["Howie", "\"Man in hat asks question.\""], ["Norb", "It does NOT."], ["Howie", "Page nine. It's a slow day."]],
+		[["Norb", "What does it say about ME?"], ["Howie", "\"Man in hat asks question.\""], ["Norb", "It does not."], ["Howie", "Page nine. It's a slow day."]],
 		[["Howie", "Don't get the ham."], ["Norb", "What ham? Where?"], ["Howie", "I've said too much."]],
-		[["Norb", "Who wins the game?"], ["Howie", "I can't tell you that. It wouldn't be right."], ["Norb", "You don't KNOW."], ["Howie", "It says \"see tomorrow's paper\"."]],
+		[["Norb", "Who wins the game?"], ["Howie", "I can't tell you that. It wouldn't be right."], ["Norb", "You don't know."], ["Howie", "It says \"see tomorrow's paper\"."]],
 		[["Norb", "Why are you in your pajamas?"], ["Howie", "I got up. Then it was an hour later. I'd missed the part with the pants."]],
 		[["Howie", "Your horoscope says you'll meet a man in pajamas. ...I read them all. I like to be useful."]]],
 	"Howie, after": [
@@ -93,7 +93,7 @@ const TALKS := {
 }
 const PASSING := {"Dudley": ["Tick. ...Go on. Tick.", "It's later than you think!", "Hear that? That's four seconds you'll never see again.", "I'm winding down. You go ahead."], "Prue": ["Early! Coming through!", "Good evening! Good NIGHT!", "Merry spring! I like to get ahead!", "I've done tomorrow! It was fine!"], "Howie": ["Well, well. So that's how it ends.", "Huh. Says here I trip on a...", "Oh, that's a nice bit. You'll like Thursday.", "Don't tell me. I'm only up to lunch."], "Eunice": ["No pictures, please!", "Yes. It's me.", "You may look. Everybody does.", "Not my left side, dear."]}
 const SAYS := {
-	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a car jack.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just TIRED."],
+	"ah_dial": ["It's a sundial. Somebody's turned the whole thing around by an hour. With a car jack.", "It's got a little umbrella. \"CLOSED ON ACCOUNT OF CLOUD.\" It's sunny. It's just tired."],
 	"ah_slow": ["\"SLOW CHILDREN.\" It's been up since 1966. They'll be in their fifties. They'll be nearly at the corner.", "Somebody's added \"AND GEORGE\". George is a grown man. He sounds like a very RELAXED one."],
 	"ah_table": ["It's breakfast. It's all laid out. It's for tomorrow. Two eggs, two forks, and a card. \"DON'T LET IT GET COLD.\"", "I didn't touch it. That's somebody's future."],
 	"ah_bird": ["It's a statue of a bird. \"THE EARLY BIRD. 1966.\" There's a much smaller statue, next to it. That's the worm. He looks furious.", "Somebody's left flowers. For the worm."],
@@ -291,7 +291,7 @@ static func use(s: Story, id: String) -> bool:
 	put("n_" + id, n + 1)
 	match id:
 		"ah_lost":
-			if num("back"): g.bark(["\"FOUND. ONE HOUR. THANK YOU TO WHOEVER IT WAS.\" It was ME. I've written it on. It's a small ME.", "Somebody's put, \"HAS ANYBODY SEEN MY UMBRELLA?\" I'm not made of TIME."][n % 2])
+			if num("back"): g.bark(["\"FOUND. ONE HOUR. THANK YOU TO WHOEVER IT WAS.\" It was ME. I've written it on. It's a small ME.", "Somebody's put, \"HAS ANYBODY SEEN MY UMBRELLA?\" I'm not made of time."][n % 2])
 			elif n == 0: await g.talk([["Norb", "\"LOST. ONE HOUR. LAST SEEN APRIL 1966, AT ABOUT TWO IN THE MORNING.\""], ["Norb", "\"MAY BE IN QUARTERS. IF FOUND, BRING TO CLOCK.\""], ["Norb", "...I KNEW there was one missing. I've been saying it for years."]])
 			else: g.bark("\"LOST. ONE HOUR. MAY BE IN QUARTERS.\" %s" % _tally())
 		"ah_key": await _clock(g, n)
@@ -342,7 +342,7 @@ static func _stand(g: Game, n: int) -> void:
 	if num("q_sign"):
 		g.bark(["There's a new sign. \"BACK.\" That's all it says. There's nobody here.", "The lemonade's from 1966. It's not yellow any more. It's more of a warning."][n % 2])
 		return
-	await g.talk([["Norb", "\"BACK IN FIFTEEN MINUTES.\" The sun's bleached it. The tape's gone to POWDER."]])
+	await g.talk([["Norb", "\"BACK IN FIFTEEN MINUTES.\" The sun's bleached it. The tape's gone to powder."]])
 	g.lock()
 	var i := await g.ask(["Take the sign down", "WAIT"])
 	g.hush()
@@ -383,7 +383,7 @@ static func _clock(g: Game, n: int) -> void:
 	_look_again = 1.0
 	Sound.play("bell")
 	await g.wait(0.8)
-	await g.talk([["Norb", "...SIXTY."], ["Norb", "It's now NOW."]])
+	await g.talk([["Norb", "...SIXTY."], ["Norb", "It's now now."]])
 	g.cam_back()
 	g.loose()
 	Purse.earn(g, 60, "It came out of the slot, in dimes. A dollar for every minute. They've been saving up.")

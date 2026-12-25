@@ -161,7 +161,7 @@ static func _shopper(s: Story) -> void:
 		b.got = []
 		b.n = num("n") + 1
 		if n == 3: b.right = num("right") + 1
-		await g.talk([["Norb", "One basket. As DESCRIBED."]] + ([[SHOPPER, "That's it! That's all of it! It was in my other coat, you know. The list."], [SHOPPER, Fresh.of(["You'd be surprised how many people bring me a cabbage.", "How did you do that? My husband's had forty years, and he brings me string.", "You listen. Nobody listens. They all just start naming vegetables."])]] if n == 3 else \
+		await g.talk([["Norb", "One basket. As described."]] + ([[SHOPPER, "That's it! That's all of it! It was in my other coat, you know. The list."], [SHOPPER, Fresh.of(["You'd be surprised how many people bring me a cabbage.", "How did you do that? My husband's had forty years, and he brings me string.", "You listen. Nobody listens. They all just start naming vegetables."])]] if n == 3 else \
 			[[SHOPPER, "%s? Well. That's very nice, too." % of(wrong[0])[0]], [SHOPPER, "%s" % ["I'll have to think of another dinner. All of it.", "One of them's right. That's a side dish.", "Two out of three! That's nearly a meal."][n]]]))
 		if PAY[n] > 0: Purse.earn(g, PAY[n], "She let him keep the change")
 		G.save()

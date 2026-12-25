@@ -13,8 +13,8 @@ const FACTS := [["@Quincy", "Three gold balls over a door means a pawn shop. It'
 
 const MORE := {
 	"Ansel": [
-		[["Ansel", "The pie lady's been back. She'd like her ten minutes taken off again."], ["Norb", "So she's done with the AFTERNOON?"], ["Ansel", "She's met a gentleman. He comes by at six."]],
-		[["Ansel", "I asked the train where it gets the time. The driver says he looks in my window."], ["Norb", "So it's YOU. It all comes from you."], ["Ansel", "I'd been hoping it was somebody older."]]],
+		[["Ansel", "The pie lady's been back. She'd like her ten minutes taken off again."], ["Norb", "So she's done with the afternoon?"], ["Ansel", "She's met a gentleman. He comes by at six."]],
+		[["Ansel", "I asked the train where it gets the time. The driver says he looks in my window."], ["Norb", "So it's you. It all comes from you."], ["Ansel", "I'd been hoping it was somebody older."]]],
 	"Dutch": [
 		[["Dutch", "My daughter came home for the weekend. She ate six."], ["Norb", "Six holes?"], ["Dutch", "Six edges. She says she's thinking of changing her major."]],
 		[["Dutch", "My wife's put a label on the breadbox. \"BUNS.\" So I put one under it. \"UNFINISHED.\""], ["Norb", "What did SHE do?"], ["Dutch", "She finished them."]]],
@@ -38,7 +38,7 @@ const MORE := {
 		[["Marlow", "The tortoise opened his mouth on Friday. He looked right at me. Then he shut it again."], ["Norb", "He's working UP to it."], ["Marlow", "I've moved my chair."]]],
 	"Bernadine": [
 		[["Bernadine", "The lamp man came for his lamp, and a lady had bought it. She'd just put it in her car."], ["Norb", "What did he do?"], ["Bernadine", "Now he buys it Mondays, and she buys it Wednesdays. They meet at the register, sugar. I take my time with the change."]],
-		[["Norb", "I brought a box."], ["Bernadine", "Well, look at you, sugar. What's in it?"], ["Norb", "A smaller box."], ["Bernadine", "..."], ["Bernadine", "That's a start. Put it down anywhere."], ["Norb", "I'll need it BACK."]]],
+		[["Norb", "I brought a box."], ["Bernadine", "Well, look at you, sugar. What's in it?"], ["Norb", "A smaller box."], ["Bernadine", "..."], ["Bernadine", "That's a start. Put it down anywhere."], ["Norb", "I'll need it back."]]],
 	"Winona": [
 		[["Winona", "The man with the wedding suit has written a book. It is called \"I Altered Myself\"."], ["Norb", "But it was YOU! You altered the SUIT!"], ["Winona", "I am thanked on page one. For the hanger."]],
 		[["Winona", "Your mother was in. I told her about the corners."], ["Norb", "You said nobody ELSE would notice."], ["Winona", "She drops that stitch on purpose. She says it's how she'd know your coat from anybody's."]]],
@@ -54,22 +54,22 @@ const MORE := {
 		[["Roscoe", "The fifty year couple came back. It's about the little table between the beds."], ["Norb", "What's wrong with it?"], ["Roscoe", "It's in the way."]],
 		[["Norb", "You're not working now. Sing it."], ["Roscoe", "..."], ["Roscoe", "\"Mattress.\""], ["Norb", "..."], ["Roscoe", "\"Mattress.\""], ["Norb", "The second one goes down. I didn't see that coming."]]],
 	"Quincy": [
-		[["Quincy", "The man with the trumpet didn't pawn it this year."], ["Norb", "Why NOT?"], ["Quincy", "His neighbors chipped in, my friend. They bought him lessons."]],
-		[["Quincy", "I bought my watch back."], ["Norb", "From YOURSELF?"], ["Quincy", "I started high. I came down a little. I threw in the chain."], ["Quincy", "My wife says I was robbed."]]],
+		[["Quincy", "The man with the trumpet didn't pawn it this year."], ["Norb", "Why not?"], ["Quincy", "His neighbors chipped in, my friend. They bought him lessons."]],
+		[["Quincy", "I bought my watch back."], ["Norb", "From yourself?"], ["Quincy", "I started high. I came down a little. I threw in the chain."], ["Quincy", "My wife says I was robbed."]]],
 	"Edith": [
-		[["Norb", "It HAPPENED. The something."], ["Edith", "And?"], ["Norb", "..."], ["Norb", "It was socks."], ["Edith", "Dismissed."]],
+		[["Norb", "It happened. The something."], ["Edith", "And?"], ["Norb", "..."], ["Norb", "It was socks."], ["Edith", "Dismissed."]],
 		[["Edith", "A fella from my old company wrote. He's found out what was in the second pot."], ["Norb", "What was it?"], ["Edith", "He'll only tell the ones who asked for more."]]],
 	"Mabel": [
 		[["Mabel", "I had the idea! For the shoeboxes!"], ["Norb", "What is it?"], ["Mabel", "SHOES!"]],
-		[["Mabel", "The warranty ran out on the register!"], ["Norb", "So what's it called?"], ["Mabel", "Patrick."], ["Norb", "That was FAST."], ["Mabel", "I've had it picked out since May."]]],
+		[["Mabel", "The warranty ran out on the register!"], ["Norb", "So what's it called?"], ["Mabel", "Patrick."], ["Norb", "That was fast."], ["Mabel", "I've had it picked out since May."]]],
 	"Juno": [
 		[["Juno", "The guy who hums came back. He says the bike's stopped making the noise."], ["Norb", "What did you do?"], ["Juno", "He's got a sore throat. I told him give it a week."]],
-		[["Juno", "The tandem people were in. Both seats are worn exactly the same now."], ["Norb", "So it's FAIR."], ["Juno", "Yep. It's the pedals. They're brand new. They each thought it was the other one."]]],
+		[["Juno", "The tandem people were in. Both seats are worn exactly the same now."], ["Norb", "So it's fair."], ["Juno", "Yep. It's the pedals. They're brand new. They each thought it was the other one."]]],
 	"Mr. Fenn": [
 		[["Mr. Fenn", "I SIGNED YOUR MOTHER'S CARD, TOO! THE ONE FOR YOUR BIRTHDAY!"], ["Norb", "The one I'm not supposed to know about?"], ["Mr. Fenn", "..."], ["Mr. Fenn", "(What card?)"]]],
 	"Bruno": [
 		[["Bruno", "It was the butler."], ["Norb", "..."], ["Norb", "It's NEVER the butler."], ["Bruno", "Thirty years I say the butler! The one night I say the gardener!"], ["Norb", "He was WAITING for you, Bruno."]],
-		[["Bruno", "Last night my wife gets to page ten, and she doesn't say \"huh\"."], ["Norb", "What did she SAY?"], ["Bruno", "\"Oh, no.\" And then she puts the light out, chief. She puts the light out."]]],
+		[["Bruno", "Last night my wife gets to page ten, and she doesn't say \"huh\"."], ["Norb", "What did she say?"], ["Bruno", "\"Oh, no.\" And then she puts the light out, chief. She puts the light out."]]],
 	"Odessa": [
 		[["Odessa", "Mr. Alvarez's dog got a letter today."], ["Norb", "From who?"], ["Odessa", "From me. We're working it out."]],
 		[["Odessa", "That boy who mailed himself to his grandma? She sent him home."], ["Norb", "How?"], ["Odessa", "Same way. She put a bow on him. She asked me what it'd cost to insure him, and we both had to stand there a minute."]]],
@@ -78,9 +78,9 @@ const MORE := {
 	"Loretta": [
 		[["Loretta", "The doctor came in!"], ["Norb", "The one who was due on Thursday?"], ["Loretta", "He's got a toothache, sweetie. He wanted to know if there was anybody who could see him."], ["Norb", "What did you tell him?"], ["Loretta", "I said the doctor's running late."]]],
 	"Mr. Merriweather": [
-		[["Mr. Merriweather", "A gentleman stopped in about a canoe, sir."], ["Norb", "The uncle's canoe?"], ["Mr. Merriweather", "His own, as it turns out. He'd been looking for it since he was a young man. The family asked if he'd care to say a few words."], ["Norb", "What did he SAY?"], ["Mr. Merriweather", "\"So THAT'S where.\" It brought the house down."]]],
+		[["Mr. Merriweather", "A gentleman stopped in about a canoe, sir."], ["Norb", "The uncle's canoe?"], ["Mr. Merriweather", "His own, as it turns out. He'd been looking for it since he was a young man. The family asked if he'd care to say a few words."], ["Norb", "What did he say?"], ["Mr. Merriweather", "\"So THAT'S where.\" It brought the house down."]]],
 	"Bernadette": [
-		[["Bernadette", "The fella with the map on his back was in. He wanted a \"YOU ARE HERE\"."], ["Norb", "But he MOVES. Where did you PUT it?"], ["Bernadette", "Between the shoulders, hon. Wherever he goes, that's where he is."], ["Norb", "...That's the most accurate map in Ohio."]]],
+		[["Bernadette", "The fella with the map on his back was in. He wanted a \"YOU ARE HERE\"."], ["Norb", "But he moves. Where did you PUT it?"], ["Bernadette", "Between the shoulders, hon. Wherever he goes, that's where he is."], ["Norb", "...That's the most accurate map in Ohio."]]],
 	"Randy": [
 		[["Randy", "My manager quit."], ["Norb", "I thought you MADE UP your manager."], ["Randy", "..."], ["Randy", "We had a cake. It was a very nice send off. I had to eat for two."]],
 		[["Randy", "That fella came back to thank me again."], ["Norb", "Was he yelling?"], ["Randy", "Friend, this time he brought his wife. She's got more range."]]],
@@ -92,7 +92,7 @@ const MORE := {
 		[["*", "I found the form for coming back."], ["Norb", "Is it blank?"], ["*", "No. They're all filled in. There's one for every Monday."], ["*", "...That's my handwriting."]]],
 	"Dr. Pawlowski": [
 		[["Dr. Pawlowski", "The dog who ate the clock's back in."], ["Norb", "Is he sick?"], ["Dr. Pawlowski", "No. He's early."]],
-		[["Dr. Pawlowski", "That parrot's started talking again."], ["Norb", "What did he SAY?"], ["Dr. Pawlowski", "\"And another thing.\""]]],
+		[["Dr. Pawlowski", "That parrot's started talking again."], ["Norb", "What did he say?"], ["Dr. Pawlowski", "\"And another thing.\""]]],
 	"Paulie": [
 		[["Paulie", "The guy from the health department wrote to me. \"Your Holiness.\""], ["Norb", "You've got to TELL him."], ["Paulie", "I did! He said that's just what the Pope would say."]]],
 	"Juniper": [
@@ -102,7 +102,7 @@ const MORE := {
 	"Otto": [
 		[["Otto", "Bertram asked for you."], ["Norb", "He did?"], ["Otto", "I say many names to him, while I work. For most, nothing. For yours, a bubble."], ["Norb", "..."], ["Otto", "Also for \"butter\"."]]],
 	"Vivian": [
-		[["Vivian", "My husband came out from behind the curtain."], ["Norb", "What HAPPENED?"], ["Vivian", "A new review. \"The man behind the curtain has a kind cough.\""], ["Norb", "So where is he now?"], ["Vivian", "Back there. He's working on the cough."]]],
+		[["Vivian", "My husband came out from behind the curtain."], ["Norb", "What happened?"], ["Vivian", "A new review. \"The man behind the curtain has a kind cough.\""], ["Norb", "So where is he now?"], ["Vivian", "Back there. He's working on the cough."]]],
 	"Fitz": [
 		[["Fitz", "Somebody ordered a diet yesterday, mister. I served it. I said, \"There you go, sir.\" I smiled."], ["Norb", "You smiled at it?"], ["Fitz", "Then I went in back, and I drank a root beer, standing up, like a man in a western."]]],
 	"Bunny": [
@@ -114,7 +114,7 @@ const MORE := {
 	"Chalky": [
 		[["Chalky", "The lady in the raincoat came by."], ["Norb", "Did she play?"], ["Chalky", "Didn't take the coat off. She looked at the table, she moved one ball half an inch, and she said good night."], ["Norb", "WHY?"], ["Chalky", "I've been trying to sink it since. It can't be done, String."]]],
 	"Imogen": [
-		[["Imogen", "Somebody clapped last night, darling. Not at the picture. At the curtain."], ["Norb", "At your HAND?"], ["Imogen", "I put it back out."], ["Imogen", "I took a bow with it. From the wrist."]]],
+		[["Imogen", "Somebody clapped last night, darling. Not at the picture. At the curtain."], ["Norb", "At your hand?"], ["Imogen", "I put it back out."], ["Imogen", "I took a bow with it. From the wrist."]]],
 	"Anton": [
 		[["Anton", "The Comet has given me a mug, monsieur."], ["Norb", "With your name on it?"], ["Anton", "It says \"TONY\"."], ["Anton", "It is an outrage. I keep it in the safe."]]],
 	"Cal": [
@@ -139,20 +139,20 @@ const MORE := {
 		[["Marlene", "The man who robbed us came in. He'd be ninety."], ["Norb", "To rob you again?"], ["Marlene", "To bring back the ice pack, dear. He'd had it cleaned."]],
 		[["Norb", "Do you keep secrets here?"], ["Marlene", "In the vault, dear."], ["Norb", "How many have you got?"], ["Marlene", "They're nearly all yours. You talk while you fill in the slip."]]],
 	"Monty": [
-		[["Monty", "The projector stopped last night, sir. For four seconds."], ["Norb", "What HAPPENED?"], ["Monty", "Nobody knew what to do, sir. The creature and I just looked at each other."]],
+		[["Monty", "The projector stopped last night, sir. For four seconds."], ["Norb", "What happened?"], ["Monty", "Nobody knew what to do, sir. The creature and I just looked at each other."]],
 		[["Monty", "We had a second person in on Friday, sir. He laughed at the sad part."], ["Norb", "That's OUTRAGEOUS."], ["Monty", "So I listened to it again, sir. And do you know, he's right."]]],
 	"Noreen": [
 		[["Noreen", "I found two that match!"], ["Norb", "Two what?"], ["Noreen", "SOCKS, hon! Nineteen years! I've framed them!"], ["Norb", "Whose are they?"], ["Noreen", "Some fella's. He's been in twice. I can't give them back now."]],
 		[["Noreen", "That dentist came back. Gravy, all down the front."], ["Norb", "Did you get it out?"], ["Noreen", "Four minutes. He calls me \"Doctor\" now. So I told him to floss."]]],
 	"Gladys": [
 		[["Gladys", "I had a call! A real one! SMOKE!"], ["Norb", "Was it a fire?"], ["Gladys", "It was a barbecue. I stood next to it with the hose for three hours. They made me a plate."]],
-		[["Gladys", "I've got another volunteer."], ["Norb", "WHO?"], ["Gladys", "Young fella. He was on the other side of the window with a bucket. I waved, and he waved. That's how they got ME."]]],
+		[["Gladys", "I've got another volunteer."], ["Norb", "WHO?"], ["Gladys", "Young fella. He was on the other side of the window with a bucket. I waved, and he waved. That's how they got me."]]],
 	"Otis": [
-		[["Otis", "I won one."], ["Norb", "Against YOURSELF?"], ["Otis", "He stood up. He shook my hand. I bought him a coffee."], ["Norb", "Who drank it?"], ["Otis", "We went halves."]],
+		[["Otis", "I won one."], ["Norb", "Against yourself?"], ["Otis", "He stood up. He shook my hand. I bought him a coffee."], ["Norb", "Who drank it?"], ["Otis", "We went halves."]],
 		[["Otis", "He's not back from the sandwich."], ["Norb", "How long's it been?"], ["Otis", "Since August. So I moved his bishop. I'm waiting to see if he says anything."]]],
 	"Pastor Faye": [
 		[["Pastor Faye", "We used all the chairs, dear. All two hundred and six."], ["Norb", "Who came?"], ["Pastor Faye", "Everybody whose screen door he'd ever fixed. I had to stand."], ["Norb", "...That's a lot of doors."], ["Pastor Faye", "It was, wasn't it?"]],
-		[["Pastor Faye", "Somebody rang the bell at four this morning."], ["Norb", "It wasn't ME."], ["Pastor Faye", "I know, dear. It was only the once, and very politely. They left a roll on the step."]]],
+		[["Pastor Faye", "Somebody rang the bell at four this morning."], ["Norb", "It wasn't me."], ["Pastor Faye", "I know, dear. It was only the once, and very politely. They left a roll on the step."]]],
 	"Darlene": [
 		[["Darlene", "It moved again, hon. Four inches."], ["Norb", "Which way?"], ["Darlene", "BACK. I think it only wanted to see."]],
 		[["Darlene", "Rudy found the boot."], ["Norb", "WHERE?"], ["Darlene", "On his foot. It's the OTHER one he'd lost. He's gone back out, hon."]]],
@@ -160,11 +160,11 @@ const MORE := {
 		[["Norb", "I came on Thursday. To see who's in charge."], ["Roberta", "And?"], ["Norb", "There was a sign on the window. \"BACK FRIDAY.\""], ["Roberta", "That's me. I'm very hard to get hold of."]],
 		[["Roberta", "We've got a tenth flag."], ["Norb", "Whose IS it?"], ["Roberta", "It's got a sandwich on it, and a phone number. We think it's a menu."], ["Norb", "But you put it up?"], ["Roberta", "It's doing very well up there."]]],
 	"Nurse Ginny": [
-		[["Norb", "How are your feet?"], ["Nurse Ginny", "...You're the first person who's ever asked twice."], ["Norb", "I wrote it DOWN."], ["Nurse Ginny", "They're better. Thank you, Norbert."]],
+		[["Norb", "How are your feet?"], ["Nurse Ginny", "...You're the first person who's ever asked twice."], ["Norb", "I wrote it down."], ["Nurse Ginny", "They're better. Thank you, Norbert."]],
 		[["Nurse Ginny", "We found your radio dial. It was behind the cabinet. You never swallowed it."], ["Norb", "..."], ["Norb", "Then what's been humming?"]]],
 	"Virgil": [
 		[["Virgil", "Another ski came in."], ["Norb", "The right one?"], ["Virgil", "Another left. I've strapped them together. They'll go fine, as long as you want to go around."]],
-		[["Virgil", "One of the spares got out on Tuesday."], ["Norb", "It DROVE?"], ["Virgil", "It rolled. Fourteen feet. We're thinking of giving it a number."]]],
+		[["Virgil", "One of the spares got out on Tuesday."], ["Norb", "It drove?"], ["Virgil", "It rolled. Fourteen feet. We're thinking of giving it a number."]]],
 	"Lucille": [
 		[["Lucille", "The man who does owls was asking about you."], ["Norb", "What did he say?"], ["Lucille", "\"Who?\""]],
 		[["Lucille", "Your mom finished the mug."], ["Norb", "In LETTING GO?"], ["Lucille", "Well, that's the last class. She's still holding the handle."]]],
@@ -172,7 +172,7 @@ const MORE := {
 		[["Morty", "I found out whose turn it is."], ["Norb", "WHOSE?"], ["Morty", "Mine. Since March. I've been very rude."]],
 		[["Morty", "We had a reunion. The navy. Four of us stood on a pier, and looked for Ohio."], ["Norb", "Did you see it?"], ["Morty", "We thought we did. It was a boat."]]],
 	"Alma": [
-		[["Alma", "He took one card. Watch the ears."], ["Norb", "They haven't MOVED."], ["Alma", "I know. It's either a flush, or he's asleep."]],
+		[["Alma", "He took one card. Watch the ears."], ["Norb", "They haven't moved."], ["Alma", "I know. It's either a flush, or he's asleep."]],
 		[["Alma", "My husband came out of the garage, once. For my birthday."], ["Norb", "What did he say?"], ["Alma", "He said, \"It's bigger out here.\" And then we danced, dear."]]]
 }
 

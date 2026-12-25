@@ -20,7 +20,7 @@ const TOPS := ["A pizza box. Two slices left. WHO stops at six?", "Nine light bu
 const TRUCK := ["That's the truck. He's got an arm. I'd give anything for an arm.", "Trash day. It's the only day this town tells the truth.", "They take it all away, and nobody asks where. I'VE asked. It's Zanesville."]
 const HANDED := [["Hold on. This one's for %s. I was just there.", "I know where that is.", "You'd be doing me a favor. The numbers go up as you walk east."],
 	["You've got a coat with pockets. This is for %s.", "How did it end up here?", "It was stuck to a catalog. It happens to the best of them."],
-	["Would you take one off my hands? It's for %s.", "Is it URGENT?", "It's a birthday card. So it depends on the birthday."],
+	["Would you take one off my hands? It's for %s.", "Is it urgent?", "It's a birthday card. So it depends on the birthday."],
 	["I've got one for %s, and I've got a bad knee.", "I've got two GOOD ones.", "I've noticed that about you."],
 	["Do me a kindness? This belongs at %s.", "What's IN it?", "I never ask. It feels like a coupon."]]
 const THANKS := ["\"Is that the mail? It's never this late! ...It's never this EARLY!\"", "\"Oh, it's from my sister! Leave it! ...No, take it back! ...No, leave it!\"", "\"Thank you! You're not the regular man! He's shorter!\"", "\"A card! It's not even my birthday! It was in March!\"",

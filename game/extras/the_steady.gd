@@ -10,29 +10,29 @@ const HER := [198.3, 91.0, -20]
 const CASES := [
 	{"id": "steady", "from": 2, "sticker": "eye", "tell": 2, "turn": 5, "title": "A Very Good Customer", "lead": "There's a man outside the coffee shop, downtown. Same chair, same cup, three days. Somebody's PAYING him to sit there.",
 		"stops": [
-			{"at": "tq_man0", "place": "pudding", "hint": "Downtown's a long way east. It's on Gravy Boulevard, past Ladle Lane. He's outside the coffee shop. I'll act NATURAL.", "got": "He never blinked. He never touched his coffee. There's a cobweb from the cup to his THUMB.",
-				"talk": [["Norb", "Nice day for it."], ["Norb", "..."], ["Norb", "\"For what,\" you're thinking. Good. You're a LISTENER."], ["Norb", "Who are you waiting for, pal? Is it ME?"], ["Norb", "..."], ["Norb", "He's giving me NOTHING. Well, I can do nothing. I've done it for YEARS."]],
-				"mini": "turns:stare", "then": [["Norb", "Twenty minutes. My eyes are like two raisins. His aren't even WET."], ["Norb", "And there's a cobweb on his coffee. It goes from the cup to his thumb."], ["Norb", "He's the best they've GOT."]]},
-			{"at": "tq_man1", "place": "pudding", "hint": "I went around the block to throw him off, and his chair's EMPTY. There's a coat like that farther west on Gravy Boulevard. It's outside the barber's.", "got": "He beat me here, and he never PASSED me. His newspaper's from 2011.",
-				"talk": [["Norb", "YOU. I came straight down the street. You never PASSED me."], ["Norb", "..."], ["Norb", "He's got a newspaper now. He's been on page four since I sat down."], ["Norb", "\"BEANS EXPECTED.\" This is from 2011. The beans have been and GONE."],
-					["Norb", "And it says \"BACK IN 10 MINUTES\" on that door. The tape's gone yellow. You're waiting for a man who's never coming BACK."], ["Norb", "...Is it sad, or is it a really good COVER?"]]},
-			{"at": "tq_man2", "place": "pudding", "hint": "Gone AGAIN. But he's left two thin tracks, from the bench to Biscuit Street. It's one street south. They stop outside the movies.", "got": "The tracks go right up to his shoes. And there's a card in his pocket, in four people's HANDWRITING.",
-				"talk": [["Norb", "He's first in line. And there isn't a LINE."], ["Norb", "These are wheels. Two of them. They go right up to his shoes, and then they stop."], ["Norb", "He doesn't walk anywhere. He gets DELIVERED."],
-					["Norb", "There's a card in his top pocket. \"Coffee, till somebody sits with him. Then the barber's. Then the movies. Pizza, if dry.\""], ["Norb", "It's in four different people's writing. So he's got four BOSSES. I haven't even got ONE."]]}],
-		"at": "@Imogen, outside", "place": "pudding", "hint": "There's a lady coming out of the movies, on Biscuit Street, with a hand truck. She walked straight up to him. She didn't even say HELLO. Tell her who he really is.",
-		"talk": [["Imogen", "Would you mind, darling? He's due somewhere else."], ["Norb", "He's not going ANYWHERE. I've got some questions for him."], ["Imogen", "You'll find him very discreet."]],
+			{"at": "tq_man0", "place": "pudding", "hint": "Downtown's a long way east. It's on Gravy Boulevard, past Ladle Lane. He's outside the coffee shop. I'll act natural.", "got": "He never blinked. He never touched his coffee. There's a cobweb from the cup to his thumb.",
+				"talk": [["Norb", "Nice day for it."], ["Norb", "..."], ["Norb", "\"For what,\" you're thinking. Good. You're a listener."], ["Norb", "Who are you waiting for, pal? Is it ME?"], ["Norb", "..."], ["Norb", "He's giving me nothing. Well, I can do nothing. I've done it for years."]],
+				"mini": "turns:stare", "then": [["Norb", "Twenty minutes. My eyes are like two raisins. His aren't even wet."], ["Norb", "And there's a cobweb on his coffee. It goes from the cup to his thumb."], ["Norb", "He's the best they've got."]]},
+			{"at": "tq_man1", "place": "pudding", "hint": "I went around the block to throw him off, and his chair's empty. There's a coat like that farther west on Gravy Boulevard. It's outside the barber's.", "got": "He beat me here, and he never PASSED me. His newspaper's from 2011.",
+				"talk": [["Norb", "YOU. I came straight down the street. You never passed me."], ["Norb", "..."], ["Norb", "He's got a newspaper now. He's been on page four since I sat down."], ["Norb", "\"BEANS EXPECTED.\" This is from 2011. The beans have been and gone."],
+					["Norb", "And it says \"BACK IN 10 MINUTES\" on that door. The tape's gone yellow. You're waiting for a man who's never coming back."], ["Norb", "...Is it sad, or is it a really good cover?"]]},
+			{"at": "tq_man2", "place": "pudding", "hint": "Gone again. But he's left two thin tracks, from the bench to Biscuit Street. It's one street south. They stop outside the movies.", "got": "The tracks go right up to his shoes. And there's a card in his pocket, in four people's handwriting.",
+				"talk": [["Norb", "He's first in line. And there isn't a line."], ["Norb", "These are wheels. Two of them. They go right up to his shoes, and then they stop."], ["Norb", "He doesn't walk anywhere. He gets delivered."],
+					["Norb", "There's a card in his top pocket. \"Coffee, till somebody sits with him. Then the barber's. Then the movies. Pizza, if dry.\""], ["Norb", "It's in four different people's writing. So he's got four BOSSES. I haven't even got one."]]}],
+		"at": "@Imogen, outside", "place": "pudding", "hint": "There's a lady coming out of the movies, on Biscuit Street, with a hand truck. She walked straight up to him. She didn't even say hello. Tell her who he really is.",
+		"talk": [["Imogen", "Would you mind, darling? He's due somewhere else."], ["Norb", "He's not going anywhere. I've got some questions for him."], ["Imogen", "You'll find him very discreet."]],
 		"q": ["He's a professional. He's here to watch ME", "There are THREE of him. They're brothers", "He's a DUMMY. You all SHARE him"], "right": 2,
 		"wrong": ["You, darling? He's fully booked.", "Three? We can hardly keep one in socks.", ""],
 		"after": [["Imogen", "Sh! Not in front of the street."], ["Norb", "He's PLASTER! I told that man about my MOTHER!"], ["Imogen", "Nobody goes into an empty place, darling. They look in the window, they see nobody, and they keep walking."], ["Imogen", "So four of us went in together. He was $40 each."],
 			["Norb", "The barber's isn't even OPEN!"], ["Imogen", "No, darling. But he'd paid his share."], ["Norb", "So the whole street thinks you've got a customer. And you've NEVER had a customer."], ["Imogen", "It works on everybody. You sat down next to him."],
-			["Norb", "..."], ["Imogen", "We did ask Wanda to come in on it, at the Comet. She said no, thank you, she's got one."], ["Norb", "Wanda's got one TOO? Where?"], ["Imogen", "On a stool, darling. Right where you can see him from the road. Beard. Old brown hat. She says he talks."],
-			["Norb", "He TALKS?"], ["Imogen", "All day. She says he runs on tenders."], ["Norb", "I've never seen him. And I'm in there every..."], ["Norb", "..."], ["Norb", "I'm a REGULAR."], ["Imogen", "That's what it says on his card, darling."]],
-		"truth": "He's got four jobs, and he's made of plaster. I've been doing the same work for years, for NOTHING. I asked Wanda about it. She refilled my coffee, and she turned my stool to face the road.",
+			["Norb", "..."], ["Imogen", "We did ask Wanda to come in on it, at the Comet. She said no, thank you, she's got one."], ["Norb", "Wanda's got one too? Where?"], ["Imogen", "On a stool, darling. Right where you can see him from the road. Beard. Old brown hat. She says he talks."],
+			["Norb", "He talks?"], ["Imogen", "All day. She says he runs on tenders."], ["Norb", "I've never seen him. And I'm in there every..."], ["Norb", "..."], ["Norb", "I'm a regular."], ["Imogen", "That's what it says on his card, darling."]],
+		"truth": "He's got four jobs, and he's made of plaster. I've been doing the same work for years, for nothing. I asked Wanda about it. She refilled my coffee, and she turned my stool to face the road.",
 		"end": "I still say hello to him. He knows more about me than anybody in town, and he's never told a SOUL. You can't buy that. Well, you can. It was $40 each.",
 		"post": ["DOWNTOWN IS BUSY, SAYS DOWNTOWN", "\"He never complains,\" say four stores", "Trade is up on Gravy Boulevard and Biscuit Street, and owners are thanking one loyal customer. Asked for his secret, he said nothing, and he went on saying it until our reporter left."]},
 ]
 
-const FACTS := ["There's a kind of statue that's only a statue when you LOOK at it. I read that on a bus. The other passengers were very still.", ["@Imogen", "She's shared a man with three other stores for years, and nobody's said a THING."]]
+const FACTS := ["There's a kind of statue that's only a statue when you LOOK at it. I read that on a bus. The other passengers were very still.", ["@Imogen", "She's shared a man with three other stores for years, and nobody's said a thing."]]
 
 
 static func at() -> int: return int(G.cases.get("steady", 0)) if G.hero == "Norb" else 0
@@ -52,8 +52,8 @@ static func put_out(p: Place, n: int) -> void:
 	var id := "tq_man%d" % n
 	if not p.things.has(id):
 		p.put("tq_man", WHERE[n][0], WHERE[n][1], WHERE[n][2], {"n": n}, {"id": id, "name": "A man" if at() >= 0 else "A very good customer", "reach": 1.8,
-			"look": ["He's looking right through me. That takes TRAINING.", "He hasn't turned the page. Maybe it's a very good page.", "He's first in line. He'll be first tomorrow, too."][n] if at() >= 0 else
-				["\"Morning.\" ...He's a good LISTENER.", "Page four. I told him how it ends. The beans COME.", "I told him about the thing with the moon. He took it very WELL."][n]})
+			"look": ["He's looking right through me. That takes training.", "He hasn't turned the page. Maybe it's a very good page.", "He's first in line. He'll be first tomorrow, too."][n] if at() >= 0 else
+				["\"Morning.\" ...He's a good listener.", "Page four. I told him how it ends. The beans come.", "I told him about the thing with the moon. He took it very well."][n]})
 	if at() == 3:
 		if not p.folk.has(LADY):
 			p.person("Imogen", HER[0], HER[1], HER[2], "stand", LADY)

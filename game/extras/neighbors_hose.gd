@@ -28,7 +28,7 @@ class Sunny extends Mini:
 		["TUESDAY. SUNNIER.", 156.0, [["Mrs. Hendershot", 230.0, "8:02. WAVED.", "I see. Like that, is it."], ["Sheriff Buckley", 470.0, "That's my DEPUTY!", "...Is he mad at me?"], ["Mom", 720.0, "Yoo hoo!", "Poor man. He's tired."]]],
 		["WEDNESDAY. NOT ONE CLOUD.", 178.0, [["Kiran", 200.0, "Looking good, man!", "Was it something I sang?"], ["Regular Steve", 440.0, "I AM WAVING BACK. WITH ONE.", "HE IS SAVING HIS ARM."], ["Mrs. Hendershot", 680.0, "And a very good morning!", "\"8:03. Nothing.\""]]],
 		["THURSDAY. THE WHOLE STREET'S OUT.", 172.0, [["Sheriff Buckley", 160.0, "Carry on, son!", "I'll hold off on the medal."], ["Dot", 350.0, "...Hi.", "Fine."], ["Mom", 545.0, "Drive safe, hon!", "He'll have his reasons."], ["Kiran", 735.0, "He's the BEST!", "He's got other nephews."]]]]
-	const EMPTY := ["He's waving at a MAILBOX.", "That was a TREE.", "He's washed his WHOLE arm. For nobody."]
+	const EMPTY := ["He's waving at a mailbox.", "That was a tree.", "He's washed his WHOLE arm. For nobody."]
 	const FAR := 62.0
 	var day := 0
 	var x := -150.0

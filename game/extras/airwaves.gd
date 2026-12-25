@@ -163,7 +163,7 @@ static func off(g: Game) -> void:
 		return
 	b["over"] = 1
 	for l: Array in [["Norb", "A whole dial full of stations. One cow."], ["Norb", "They all had a little piece of it. And nobody had the WHOLE thing. Nobody but me."], ["Norb", "I've been saying it for twenty years. It's all connected."],
-			["Mom", "Did she get home all right, hon?"], ["Norb", "..."], ["Norb", "You were LISTENING?"], ["Mom", "I had it on in the kitchen. I made a pie."]]:
+			["Mom", "Did she get home all right, hon?"], ["Norb", "..."], ["Norb", "You were listening?"], ["Mom", "I had it on in the kitchen. I made a pie."]]:
 		await g.say(l[0], l[1])
 	g.hush()
 	G.cred += 3
@@ -174,7 +174,7 @@ static func off(g: Game) -> void:
 static func hello(s: Story, who: String) -> bool:
 	if who != "Gus" or not over() or box().has("gus") or G.hero != "Norb" or G.special != "": return false
 	box()["gus"] = 1
-	await s._case_talk([["Gus", "Thirty one's back."], ["Norb", "I KNOW. I heard the whole THING. How IS she?"], ["Gus", "Signals."], ["Norb", "When she's turning?"], ["Gus", "When she's thinkin' about it."]])
+	await s._case_talk([["Gus", "Thirty one's back."], ["Norb", "I know. I heard the whole thing. How IS she?"], ["Gus", "Signals."], ["Norb", "When she's turning?"], ["Gus", "When she's thinkin' about it."]])
 	G.save()
 	return true
 

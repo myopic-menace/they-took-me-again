@@ -11,7 +11,7 @@ static func go(g: Game) -> void:
 	await g.play(Counter.new())
 	g.lock()
 	await g.say("Wanda", "I've changed that bulb nine times this year, sugar. There was never a thing wrong with it.")
-	await g.say("Norb", "...That's STRANGE.")
+	await g.say("Norb", "...That's strange.")
 	await g.say("Wanda", "I keep the candles under the register now. It saves me a trip.")
 	await g.say("Norb", "You knew?")
 	await g.say("Wanda", "He tips double on his birthday, hon. What'd you wish for?")
@@ -28,8 +28,8 @@ class Counter extends Mini:
 	const THEM := [["Wanda", 0.17, ["More coffee?", "Now where's that pen.", "Who had the slaw?"], "Something wrong with the light, sugar?"],
 		["Sheriff Buckley", 0.5, ["Say, Norbert.", "Is that rain?", "Hm."], "What've you got up there, son?"],
 		["Gus", 0.83, ["Howdy.", "Yep.", "Pie's good."], "Other way."]]
-	const EXCUSES := ["I'm ADMIRING it.", "I'm STRETCHING.", "There was a MOTH.", "I'm checking it for wires."]
-	const SONG := ["LA la la LA...", "...la LA la LA...", "...la la la LA, dear NORBERT...", "(Second verse.)", "...and a COW, and a COW..."]
+	const EXCUSES := ["I'm ADMIRING it.", "I'm stretching.", "There was a moth.", "I'm checking it for wires."]
+	const SONG := ["LA la la la...", "...la LA la la...", "...la la la LA, dear Norbert...", "(Second verse.)", "...and a COW, and a cow..."]
 	var turned := 0.0
 	var holding := false
 	var who := -1 # who's next to look

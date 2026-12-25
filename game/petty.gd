@@ -11,7 +11,7 @@ class_name Petty
 ## What gives them away: [what he writes about somebody, what he finds, how it looks in the notebook]
 const SIGNS := {
 	"feet": [["Mud on the boots.", "A boot print. Muddy. Whoever it was, they walked like they had somewhere to be.", "muddy boots"],
-		["Slippers. In the DAYTIME.", "That's a slipper. It's shuffled. Nobody shuffles when they're innocent.", "slippers"],
+		["Slippers. In the daytime.", "That's a slipper. It's shuffled. Nobody shuffles when they're innocent.", "slippers"],
 		["Clogs. Actual clogs.", "A clog. You can tell by the confidence.", "clogs"],
 		["New sneakers. They squeak.", "There's a squeak mark. That's rubber. That's a new sneaker.", "new sneakers"]],
 	"food": [["Smells like pickles.", "A drop of brine. I'd know it in the dark. That's pickle.", "pickles"],
@@ -73,7 +73,7 @@ const CRIMES := [
 		["normbin", "I've got one. \"THAT'S A LOT OF TENDERS. YOU KEEP GOING.\" ...I'm going to frame it."], ["cooler", "There's a pad behind the cooler at the gas station. Same paper. The top one says \"BE NICE TO WANDA'S COFFEE GROUNDS\"."],
 		"Nobody ever says anything nice to anybody's trash. You do your best with it, all week, and then it's just gone."],
 	["shed", "The Shed's Got A Doorbell", "Your shed, son. Somebody's put a doorbell on it. It's wired up right and everything.",
-		["shed", "I called it. It went \"ding dong\". It's a shed. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than MINE."],
+		["shed", "I called it. It went \"ding dong\". It's a shed. ...I waited. I don't know what for."], ["dish", "They ran the wire off my satellite dish. It's very neat. It's neater than mine."],
 		"You can't just walk in on a shed. It might be busy."],
 	["tapes", "All The Blank Tapes Are Full", "Kiran sells blank tapes. They're not blank. Somebody's recorded on every one of them. It's humming.",
 		["tapes", "I've got one here. It's humming. It's a tune. It's nearly a tune. It stops, and it says \"no\", and it starts again."], ["arcade", "There's a tape recorder on top of Space Raccoon. It's still running. It's got ME on it now."],
@@ -352,7 +352,7 @@ static func open(s: Story) -> void:
 		return
 	if not G.petty.has("solved"):
 		await s._case_talk([["Sheriff Buckley", "Not that one, son. That's the swamp gas. You want the one underneath."], ["Norb", "\"PETTY.\""], ["Sheriff Buckley", "It's the ones nobody's got time for. Somebody washed my car. Somebody knitted a scarf for the statue."], ["Norb", "And you want ME to..."],
-			["Sheriff Buckley", "It's not deputy work. There's no badge. There's no pay. I'd just like it to be able to shut."], ["Norb", "..."], ["Norb", "I'll need a NOTEBOOK."],
+			["Sheriff Buckley", "It's not deputy work. There's no badge. There's no pay. I'd just like it to be able to shut."], ["Norb", "..."], ["Norb", "I'll need a notebook."],
 			["Sheriff Buckley", "Look at where it happened. Have a word with folks. See what they've got on them, and who says they were with who. Then come and tell me a name."]])
 		G.petty = {"solved": 0, "gone": 0, "streak": 0, "best": 0, "seen": []}
 	var seen: Array = G.petty.seen
@@ -439,7 +439,7 @@ static func _tell(s: Story) -> void:
 	var c: Dictionary = G.petty.now
 	var q := crime(c.id)
 	if not c.found[1] and c.met.is_empty():
-		await s._case_talk([["Sheriff Buckley", "Got a name for me, son?"], ["Norb", "I've got a FEELING."], ["Sheriff Buckley", "Start with where it happened."]])
+		await s._case_talk([["Sheriff Buckley", "Got a name for me, son?"], ["Norb", "I've got a feeling."], ["Sheriff Buckley", "Start with where it happened."]])
 		return
 	g.lock()
 	await s.say("Sheriff Buckley", "Got a name for me, son?")
@@ -483,8 +483,8 @@ static func name_(s: Story, who: String) -> void:
 		var n: Array = NOBODY[int(c.nobody)]
 		await s._case_talk([["Norb", n[1]], ["Norb", "It was %s." % n[0]], ["Sheriff Buckley", n[2]]])
 	else:
-		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own MOTHER" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 2)], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
-		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ASK."]]
+		var l: Array = [["Norb", "It was %s." % ("Mom. It was my own mother" if who == "Mom" else who)], ["Sheriff Buckley", "I'll give them a call."], [null, "ring"], [who, _says(who, 2)], [who, q[5].to_upper() if who == "Regular Steve" else q[5]], [null, "tick"]]
+		if c.shy != "": l += [["Sheriff Buckley", "And %s called in. Wants to clear something up." % ("your mother" if c.shy == "Mom" else c.shy)], [c.shy, SECRETS[int(c.secret)].to_upper() if c.shy == "Regular Steve" else SECRETS[int(c.secret)]], ["Norb", "I didn't ask."]]
 		await s._case_talk(l)
 	await s._case_talk([["Sheriff Buckley", ["Well, that's one less.", "Good work, son. Don't tell anybody I said so.", "I'll have a stern word. ...I'll have a word.", "Huh. I had it down as gas.", "I'll stamp it. I don't get to use the stamp much.", "That's the nicest crime we've had all month.", "Drawer's lighter already. I can feel it.", "I'll let them off with a wave.", "You want the pencil back in the cup, son. ...Thank you.", "I'll tell the mayor. He won't say anything."][solved() % 10]]])
 	var had := rank()

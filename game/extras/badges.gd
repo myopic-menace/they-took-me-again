@@ -121,7 +121,7 @@ static func _over(g: Game) -> void:
 	var best := float(sub("best").get(k, 0.0))
 	r["quick"] = best > 0.0 and float(r.t) < best
 	if best <= 0.0 or r.t < best: sub("best")[k] = snappedf(r.t, 0.1)
-	if g.robot and (r.has("guards") != (k in WATCHED) or r.has("games") == (k in IDLE)) and r.t > 1.0 and k != "gt": print("Badges.WATCHED or IDLE could do with %s: %s" % [k, r])
+	if g.robot and (r.has("guards") != (k in WATCHED) or r.has("games") == (k in IDLE)) and r.t > 1.0 and k != "gt": print("Badges.WATCHED or idle could do with %s: %s" % [k, r])
 	var mine: Dictionary = won(k)
 	var new: Array = of(k).filter(func(b: String) -> bool: return r.get(b, false) and not mine.has(b))
 	for b: String in new: mine[b] = true

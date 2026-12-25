@@ -20,7 +20,7 @@ const THINGS := [
 	["trees", "Sixteen little paper trees", "wall", 1, 0, 0, 1, -14, "One's for a car. Sixteen's a forest."],
 	["globe", "Globe", "floor", 2, 2, 0, 2, 0, "It's got one country too many. I've counted. I've written to the country."],
 	["knight", "Suit of armor", "floor", 3, 5, 0, 1, 0, "He's got one arm. He's never complained. That's chivalry."],
-	["couch", "Half a couch", "floor", 0, 0, 4, 1, 6, "It's the left half. The right half's with HER."],
+	["couch", "Half a couch", "floor", 0, 0, 4, 1, 6, "It's the left half. The right half's with her."],
 	["cone", "Traffic cone lamp", "floor", 0, 0, 2, 3, 0, "It was a cone. I put a bulb in it. Now it's a cone that KNOWS something."],
 	["barrel", "Barrel table", "floor", 0, 1, 2, 1, 0, "It says \"PICKLES 1974\". I haven't looked. I'm not ready."],
 	["sign", "Road sign: NO OUTLET", "wall", 0, 0, 0, 3, 0, "It was lying down. A sign that's lying down is just a metal."],
@@ -28,7 +28,7 @@ const THINGS := [
 	["fishy", "A fish on a board", "wall", 0, 1, 0, 3, 4, "You press the button, and he sings. I've lost the button. He still sings."],
 	["stain", "Rug in the shape of a stain", "flat", 0, 0, 3, 1, 0, "It's covering a stain. In the shape of a rug."],
 	["signal", "Traffic light", "floor", 0, 1, 0, 3, 0, "It still works. I waited fifteen minutes to get to bed."],
-	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for WASHING. I THINK in it."],
+	["tub", "A bathtub", "floor", 0, 1, 3, 2, -6, "There's no taps. It isn't for washing. I THINK in it."],
 	["tapestry", "Tapestry of a hunt", "wall", 2, 4, 1, 0, 0, "Six men and a dog, chasing a pig. If you look closely, the pig's winning."],
 	["portrait", "Portrait of him", "wall", 3, 5, 0, 1, 0, "I posed for it. The painter asked me to stop talking. I said nobody'd know who it was."],
 	["map", "Map of the county, with string", "wall", 1, 1, 0, 2, 0, "The red string means it's connected. The blue string means I ran out of red."],
@@ -36,7 +36,7 @@ const THINGS := [
 	["moat", "The Moat", "flat", 1, 3, 1, 1, 0, "It's a blue rug. You have to go around. I can't stop you. But you'd know."],
 	["popcorn", "Popcorn cart", "floor", 2, 0, 3, 0, -4, "It's from a movie theater that closed. There's one piece left in it, from the last show."],
 	["bubble", "Bubble lamp", "floor", 1, 0, 2, 2, 0, "It's just water that's had some good news."],
-	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see ME."],
+	["periscope", "Periscope", "floor", 1, 1, 0, 3, 0, "It goes up through the flowerbed. I can see a snail. The snail can see me."],
 	["jukebox", "Jukebox", "floor", 0, 1, 3, 1, 0, "It's got one record. It's the B side. It's the B side on BOTH sides."],
 	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
 	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
@@ -61,14 +61,14 @@ const THINGS := [
 	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing into."],
 	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on low."],
 	["cooler", "Water cooler", "floor", -3, 0, 2, 1, 0, "It's where people talk at work. I stand here. I'm ready."],
-	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first CLUE."],
+	["pinball", "Pinball table", "floor", -3, 1, 5, 3, 0, "It's called THE TRUTH IS UP HERE. It's down here. That's the first clue."],
 	["tall", "The Tall Shelf", "floor", -4, 2, 0, 2, 0, "It's for the ones that don't fit in the case. Socially."],
 	["bigdie", "A die, to sit on", "floor", -4, 0, 2, 3, 0, "It's got twenty sides. I've sat on eleven of them. Seventeen's the COMFY one."],
 	["tapes", "Tower of tapes", "floor", -4, 0, 1, 2, 0, "Forty hours of a show that ran for thirty. There's a lot of WEATHER on them."],
 	["vexman", "Captain Vex, in cardboard", "floor", -4, 3, 0, 3, 0, "He's life size. We don't know what size his life is."],
 	["pegs", "Wall for tools", "wall", -5, 2, 0, 2, 0, "There's an outline for every tool. There aren't any tools. It's a memorial."],
 	["ring", "The Big One", "floor", -5, 1, 1, 4, 0, "I've walked all the way around it. There's no front. There's no back. It's just donut."],
-	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a FRIEND."],
+	["slot", "Returns box", "floor", -5, 1, 0, 3, 0, "\"RETURNS. WE KNOW.\" It's in MY house now. It's stopped being a threat. It's a friend."],
 	["trap", "Carol", "floor", -5, 0, 1, 3, -2, "She's a flytrap. She keeps the air moving. She's got more teeth than a zipper."],
 	["recline", "The Recliner", "floor", -5, 0, 3, 2, -1, "It leans back. You think that's all it does. Then it leans back more."],
 	["granddad", "Grandfather clock", "floor", -5, 2, 1, 3, 1, "It strikes thirteen. Everybody else's clock is just too scared to SAY it."],
@@ -259,7 +259,7 @@ static func _cover(s: Story) -> void:
 	box()["issue"] = num("issue") + 1
 	box()["post"] = G.seconds + 600.0
 	G.points += 1
-	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
+	await g.talk([["Norb", "I'm on the cover. It says:"], ["Norb", q[3]]])
 	Sound.play("win")
 	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. +1 Good Boy Point" % [num("issue"), ISSUES.size()], Color("ffb070"))
 
@@ -457,7 +457,7 @@ static func _thing(g: Game, id: String) -> void:
 		"signal": Sound.play("clunk", -6.0)
 		"tub":
 			G.nerve = minf(1.0, G.nerve + 0.2)
-			line = [line, "No water. Water's a DISTRACTION.", "Eureka. ...No. It's gone."].pick_random()
+			line = [line, "No water. Water's a distraction.", "Eureka. ...No. It's gone."].pick_random()
 		"couch", "booth": G.nerve = minf(1.0, G.nerve + 0.2)
 	g.bark(line)
 
@@ -550,7 +550,7 @@ static func _sniff(g: Game) -> void:
 	await g.play(m)
 	for k: String in m.found: sub("cleaned")[k] = G.seconds
 	if m.found.is_empty():
-		g.bark("I couldn't find it. It's found ME.")
+		g.bark("I couldn't find it. It's found me.")
 		return
 	box()["sniffs"] = num("sniffs") + 1
 	var n: int = score().s

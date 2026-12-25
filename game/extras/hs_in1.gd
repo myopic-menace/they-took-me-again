@@ -7,10 +7,10 @@ const VERBS := {"hs_lava_jar": "Get a cookie", "hs_piano_keys": "Look for the ba
 
 ## [what's written on it, what turns out to be in it (a prop), its name, what he says about that afterwards, the talk]
 const BOXES := [
-	["KITCHEN", "coatrack", "A coat rack", "It said KITCHEN. It's a coat rack. That box LIED for nine years.",
+	["KITCHEN", "coatrack", "A coat rack", "It said kitchen. It's a coat rack. That box LIED for nine years.",
 		[["Hollis", "Here we go! Plates! I've been eating off a map."], ["Norb", "It's a coat rack."], ["Hollis", "...Where have my coats been?"], ["Norb", "You're wearing them. You're wearing four."]]],
 	["MISC.", "lavalamp", "A lava lamp", "\"MISC.\" That's the most honest box in here.",
-		[["Norb", "It says MISC."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's stopped mid blob."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
+		[["Norb", "It says misc."], ["Hollis", "That's how you know I was tired."], ["Norb", "It's a lava lamp. ...It's stopped mid blob."], ["Hollis", "Oh, THAT'S what the electric bill is."]]],
 	["FRAGILE", "beanbag", "A beanbag", "It was marked FRAGILE. It's a BEAN BAG.",
 		[["Norb", "Careful. It says FRAGILE."], ["Hollis", "I've been walking around that one on tiptoe. Since the first week."], ["Norb", "It's a beanbag."], ["Hollis", "...I've been sitting on the stairs."], ["Norb", "You don't have any stairs."], ["Hollis", "Other people's."]]],
 	["DO NOT\nOPEN", "globe", "A globe", "There's a pin in it, and it isn't in Ohio.",
@@ -25,10 +25,10 @@ const BOXES := [
 		[["Norb", "Papers. It's just papers. Electric. A pizza menu. ...This is your lease."], ["Hollis", "Great! I've been wondering who to call about the faucet."], ["Norb", "Hollis. What number is this house?"], ["Hollis", "Why?"], ["Norb", "...You've been in the wrong house for nine years."],
 		["Hollis", "Well, that explains the lady."], ["Norb", "What lady?"], ["Hollis", "She came by the first night. She had a key. She was very nice about it. She said, \"You look settled.\""], ["Norb", "You had EIGHT BOXES in the hall."], ["Hollis", "I know! It's the kindest thing anybody's ever said to me."], ["Hollis", "...I'm not moving again. I'll have it framed."]]]]
 const HOLLIS := [
-	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Nine years ago in March."], ["Norb", "That's not \"just.\" That's a RESIDENT."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
+	[["Hollis", "Come in, come in! Excuse the boxes. I've only just moved in."], ["Norb", "When?"], ["Hollis", "Nine years ago in March."], ["Norb", "That's not \"just.\" That's a resident."], ["Hollis", "I do one box, and I have to lie down. You pick. I can't look at them all at once."]],
 	[["Hollis", "The trick is not to rush it."], ["Norb", "You're averaging NO boxes a year."], ["Hollis", "And I haven't broken anything."]],
 	[["Hollis", "People say a house isn't a home till you've unpacked."], ["Norb", "Who says that?"], ["Hollis", "It's printed on the boxes."]],
-	[["Norb", "What are you sleeping on?"], ["Hollis", "There's one that says BEDDING."], ["Norb", "Is it bedding?"], ["Hollis", "I haven't opened it. I sleep on TOP of it. It's very supportive."]],
+	[["Norb", "What are you sleeping on?"], ["Hollis", "There's one that says bedding."], ["Norb", "Is it bedding?"], ["Hollis", "I haven't opened it. I sleep on TOP of it. It's very supportive."]],
 	[["Hollis", "Do you want a coffee? I think it's in one of these."], ["Norb", "Which one?"], ["Hollis", "You'd be amazed how little that narrows it down."]]]
 const HOLLIS_DONE := [
 	[["Hollis", "Look at that! You can see the floor. It's nice. Who picked it?"], ["Norb", "Somebody next door."]],
@@ -40,8 +40,8 @@ const LAVA_WITHOUT := [[], [1, 6], [1, 3, 6, 8]] # which cushions they take away
 const KIDS := ["Augie", "Posy", "Moe"]
 const BURNT := [["Augie", "TSSSSS! That's your FOOT!"], ["Posy", "You're DEAD! You're dead, and you have to go back!"], ["Moe", "Dead."], ["Augie", "You touched it! It's a thousand degrees!"], ["Posy", "That was your GOOD shoe!"], ["Moe", "Dead again."]]
 const LAVA_TALK := [
-	[["Augie", "MISTER! Get off the FLOOR!"], ["Norb", "What's wrong with the floor?"], ["Posy", "It's LAVA."], ["Norb", "...How long has it been lava?"], ["Augie", "Since Mom went to the store."], ["Moe", "You're on fire."], ["Norb", "I know I'm on fire. What's the way across?"],
-		["Posy", "You can only go on the cushions. The cookies are over there. We can't get to them. We've been here for hours."], ["Augie", "It's ten minutes."], ["Posy", "It's lava HOURS."]],
+	[["Augie", "MISTER! Get off the FLOOR!"], ["Norb", "What's wrong with the floor?"], ["Posy", "It's lava."], ["Norb", "...How long has it been lava?"], ["Augie", "Since Mom went to the store."], ["Moe", "You're on fire."], ["Norb", "I know I'm on fire. What's the way across?"],
+		["Posy", "You can only go on the cushions. The cookies are over there. We can't get to them. We've been here for hours."], ["Augie", "It's ten minutes."], ["Posy", "It's lava hours."]],
 	[["Augie", "It came back. The lava."], ["Norb", "It always comes back. That's geology."], ["Posy", "Can you get the cookies again?"]],
 	[["Posy", "Moe fell in."], ["Moe", "I live in it now."], ["Norb", "How is it?"], ["Moe", "Warm."]],
 	[["Norb", "Who's in charge here?"], ["Augie", "Me."], ["Posy", "Me."], ["Moe", "The lava."], ["Norb", "...He's going to go far."]]]
@@ -55,7 +55,7 @@ const FOUND := {
 	"laundry": [["Nora", "I folded myself."], ["Norb", "You're in with the towels."], ["Nora", "I'm a medium."]],
 	"clock": [["Nora", "Tick."], ["Norb", "..."], ["Nora", "Tock?"], ["Norb", "It was very good. It's the cardigan."]],
 	"plant": [["Norb", "That plant's got glasses."], ["Nora", "It's reading."], ["Norb", "..."], ["Nora", "All right."]]}
-const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a trophy. \"CHAMPION, 1987.\"", "Nope. It's a decoy. It's a decoy with nothing in it.", "She's been here. There's lipstick on it.", "Nothing. She's GOOD.", "A note. \"NO.\" It's signed and everything."]
+const NOT_THERE := ["Nobody. That's what she WANTS me to think.", "Dust. And a trophy. \"CHAMPION, 1987.\"", "Nope. It's a decoy. It's a decoy with nothing in it.", "She's been here. There's lipstick on it.", "Nothing. She's good.", "A note. \"NO.\" It's signed and everything."]
 
 ## [what it's called on the menu, what turns up, how it is]
 const DISHES := [
@@ -63,7 +63,7 @@ const DISHES := [
 	["A Noodle", [["Luis", "Tonight, sir. A noodle."], ["Norb", "One noodle?"], ["Luis", "ONE noodle. It's nineteen feet long. I made it in the hall."], ["Norb", "Where does it start?"], ["Luis", "That's between you and it."]]],
 	["Stew of Friday", [["Norb", "What's in the Stew of Friday?"], ["Luis", "Thursday."], ["Norb", "That's very good. ...That's VERY good. What's in the Stew of Saturday?"], ["Luis", "We're closed Saturdays."]]],
 	["Eggs, Unannounced", [["Luis", "Eggs."], ["Norb", "I didn't hear anything."], ["Luis", "No."], ["Norb", "How do you want them eaten?"], ["Luis", "...Nobody has ever ASKED me that."]]],
-	["The Potato", [["Luis", "I have cooked a potato. I did nothing to it. I stood next to it."], ["Norb", "It's got a CONFIDENCE."], ["Luis", "I told it things."]]],
+	["The Potato", [["Luis", "I have cooked a potato. I did nothing to it. I stood next to it."], ["Norb", "It's got a confidence."], ["Luis", "I told it things."]]],
 	["What I'm Having", [["Luis", "I made this for me. But you came."], ["Norb", "What is it?"], ["Luis", "Cereal."], ["Norb", "It's the good kind. It's got the shapes."], ["Luis", "Leave the marshmallows for last. That's the whole of what I know."]]]]
 const LUIS := [
 	[["Luis", "Good evening. Do you have a reservation?"], ["Norb", "It's a living room."], ["Luis", "It is the smallest restaurant in Ohio. Do you have a reservation?"], ["Norb", "Can I make one?"], ["Luis", "For when?"], ["Norb", "Now."], ["Luis", "...Let me see. Now, now, now. You're in luck. We've had a cancellation."], ["Norb", "Who canceled?"], ["Luis", "Everybody. Please, the table. It's the one that's a table."]],
@@ -116,7 +116,7 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("plant", 8.3, 3.4, 0, {}, "plant", "A plant", "")
 			r.put("trophies", 1.2, 0.4, 0, {}, "cups", "Her trophies", "\"HIDE AND SEEK, COUNTY CHAMPION, 1987.\" \"1988.\" \"1989.\" After that they couldn't find her to GIVE her one.")
 			r.put("armchair", 7.4, 5.2, 225, {"c": "8a6a4a"}, "chair", "A chair", "I checked it. It's a chair. She's done a chair BEFORE, apparently.")
-			r.put("poster", 3.3, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up HERSELF.")
+			r.put("poster", 3.3, 0.07, 0, {"t": "HAVE YOU\nSEEN ME?\n(NO)", "px": 0.16}, "poster", "A poster", "It's her. She put it up herself.")
 		"table":
 			r.put("bulb", 4, 3.2, 0, {"lc": "ffc070", "e": 1.4})
 			r.put("rug", 4.0, 3.7, 0, {"w": 2.6, "d": 2.2, "c": "7a2e2e"}, "", "", "", {"free": true})
@@ -134,8 +134,8 @@ static func fit(home: String, r: HsHomes.Fit) -> bool:
 			r.put("bulb", 4.5, 3.2)
 			for i in 4: r.put("hs_in_shelf", 1.2 + i * 1.75, 0.3, 0, {"n": i}, "shelf%d" % i, ["Shelf one", "Shelf two", "Shelf three", "Shelf four"][i], [
 				"\"UMBRELLA, SORRY FOR ITSELF.\" \"UMBRELLA, FINE.\" \"SOMEBODY'S LUNCH, 1991. (EMPTY, DON'T PANIC.)\"", "\"ONE ICE SKATE. HOPING FOR ANOTHER.\" She's put a BOW on it.",
-				"\"KEY TO SOMETHING.\" \"KEY TO SOMETHING ELSE.\" I could be in here for WEEKS.", "\"GLASSES. (WALTER'S. HE CAN'T FIND THE SHELF.)\""][i])
-			for i in 2: r.put("hs_in_shelf", 0.3, 2.0 + i * 1.75, 90, {"n": 5 + i}, "side%d" % i, "Another shelf", ["\"BALLOON. (WAS.)\"", "\"A GOOD IDEA, ON A NAPKIN. CAN'T READ IT.\" I can't read it EITHER. I feel sick."][i])
+				"\"KEY TO SOMETHING.\" \"KEY TO SOMETHING ELSE.\" I could be in here for weeks.", "\"GLASSES. (WALTER'S. HE CAN'T FIND THE SHELF.)\""][i])
+			for i in 2: r.put("hs_in_shelf", 0.3, 2.0 + i * 1.75, 90, {"n": 5 + i}, "side%d" % i, "Another shelf", ["\"BALLOON. (WAS.)\"", "\"A GOOD IDEA, ON A NAPKIN. CAN'T READ IT.\" I can't read it either. I feel sick."][i])
 			r.put("armchair", 7.9, 2.0, 270, {"c": "8a6a7a"})
 			r.put("rug", 5.6, 3.4, 0, {"w": 3.2, "d": 2.2, "c": "6a5a7a"}, "", "", "", {"free": true})
 		"piano":
@@ -289,7 +289,7 @@ static func _seek(g: Game, home: String, dt: float) -> void:
 	if _tell > 0.0: return
 	_tell = 7.0
 	var d: float = g.place.things["hs_hide_" + _spot].at.distance_to(g.norb.position)
-	g.bark("\"Cold.\" ...That came from EVERYWHERE." if d > 4.5 else "\"Warmer.\" She can't HELP herself." if d > 2.4 else "\"Hot.\" It was a very small \"hot.\"")
+	g.bark("\"Cold.\" ...That came from everywhere." if d > 4.5 else "\"Warmer.\" She can't HELP herself." if d > 2.4 else "\"Hot.\" It was a very small \"hot.\"")
 
 
 static func _look_in(s: Story, spot: String) -> void:
@@ -401,7 +401,7 @@ static func _cookie(s: Story) -> void:
 	HsHomes.put("lava_n", n + 1)
 	Sound.play("cheer", -6.0)
 	match n:
-		0: await Workshop.say(s, [["Augie", "He DID it! He did it, and he's only a BIT dead!"], ["Norb", "It's all in the knees."], ["Posy", "Throw them! Throw us the cookies!"], [null, "munch"], ["Moe", "I dropped mine in the lava."], ["Norb", "...It's gone, Moe. You have to let it go."], ["Augie", "You can come back. We're going to make it harder."]])
+		0: await Workshop.say(s, [["Augie", "He DID it! He did it, and he's only a bit dead!"], ["Norb", "It's all in the knees."], ["Posy", "Throw them! Throw us the cookies!"], [null, "munch"], ["Moe", "I dropped mine in the lava."], ["Norb", "...It's gone, Moe. You have to let it go."], ["Augie", "You can come back. We're going to make it harder."]])
 		1: await Workshop.say(s, [["Posy", "We took TWO cushions away!"], ["Norb", "I noticed. I noticed with my shins."], ["Augie", "Are you a grown up?"], ["Norb", "Opinions differ."], [null, "munch"], ["Moe", "He's not a grown up."]])
 		2: await Workshop.say(s, [["Augie", "Nobody's EVER done it with four gone."], ["Posy", "Dad tried. He's got a bad back now."], ["Norb", "What did he do wrong?"], ["Moe", "He got a job."], ["Norb", "..."], ["Posy", "We made you a certificate. It's a napkin."], ["Norb", "\"THIS MAN IS FIRE PROOF.\" It's got a gold star on it."], ["Norb", "I've been to night school. I never got a star."]])
 		_: await Workshop.say(s, [[null, "munch"], ["Moe", "He's still got it."], ["Norb", "I never put it down."]])
@@ -434,7 +434,7 @@ static func _dine(s: Story) -> void:
 		await Workshop.say(s, [["Luis", "That's the whole menu. You've had all of it. Nobody has ever had all of it."], ["Norb", "What happens now?"], ["Luis", "Now you're a regular. Regulars don't order. They say \"the usual,\" and I get to guess."], ["Norb", "I've never HAD a usual."]])
 		HsHomes.done("table")
 		G.cred += 1
-		g.ui.toast("A regular", "There's a little card on the table now. It says NORB.", UI.AMBER)
+		g.ui.toast("A regular", "There's a little card on the table now. It says Norb.", UI.AMBER)
 
 
 static func _mitten(s: Story) -> void:
@@ -443,10 +443,10 @@ static func _mitten(s: Story) -> void:
 		g.bark("\"NORB'S. HE KNOWS WHERE IT IS.\"")
 		return
 	if HsHomes.num("t_thelma") == 0: await meet(s, "Thelma")
-	await Workshop.say(s, [["Norb", "It's a mitten. It's a small one. The label says \"BOY, WORRIED.\""], ["Norb", "..."], ["Norb", "That's MINE."], ["Thelma", "I can't just hand it over, dear. Anybody could say that. Tell me about it."], ["Thelma", "Where did you lose it?"]])
+	await Workshop.say(s, [["Norb", "It's a mitten. It's a small one. The label says \"BOY, WORRIED.\""], ["Norb", "..."], ["Norb", "That's mine."], ["Thelma", "I can't just hand it over, dear. Anybody could say that. Tell me about it."], ["Thelma", "Where did you lose it?"]])
 	await Workshop.quiz(s, ["By the Falls, looking up", "In a snowball fight", "At a party"], [["Thelma", ""], ["Thelma", "I don't think you were in many of those, dear."], ["Thelma", "You didn't stay long enough to take them off."]], 0)
 	await Workshop.say(s, [["Thelma", "Looking up. Yes. You stood there till your nose went blue. I was on the bench. What's written inside?"]])
-	await Workshop.quiz(s, ["My name", "A secret code", "\"L\""], [["Thelma", ""], ["Thelma", "It says NORB. If that's a code, it's not a good one."], ["Thelma", "There's an L on the other hand, I expect."]], 0)
+	await Workshop.quiz(s, ["My name", "A secret code", "\"L\""], [["Thelma", ""], ["Thelma", "It says Norb. If that's a code, it's not a good one."], ["Thelma", "There's an L on the other hand, I expect."]], 0)
 	await Workshop.say(s, [["Thelma", "In your mother's writing. I'd have brought it over, but I only had a first name. And then you got so tall."], ["Thelma", "One more. What were you worried about?"]])
 	await Workshop.choose(s, ["That they'd come", "That they wouldn't"])
 	await Workshop.say(s, [["Thelma", "..."], ["Thelma", "Well. It's yours. Would you like it back?"], ["Norb", "..."], ["Norb", "It won't fit. And I'd only LOSE it."], ["Norb", "Can it stay here? It's the only thing I've ever lost that somebody was looking after."], ["Thelma", "I'll change the label."]])
@@ -471,7 +471,7 @@ static func _tune(s: Story) -> void:
 		0:
 			await Workshop.say(s, [["Miss Delphine", "There. Hear that? That's a scale. It goes up, and nobody gets hurt."], ["Norb", "What was wrong with them?"], ["Miss Delphine", "They'd been listening to the radio."], ["Miss Delphine", "Here. Eight dollars. It's what I charge, so it's what I pay."]])
 			Purse.earn(g, 8, "For having ears.")
-		1: await Workshop.say(s, [["Miss Delphine", "You've got an ear."], ["Norb", "I've got TWO."], ["Miss Delphine", "Don't spoil it."]])
+		1: await Workshop.say(s, [["Miss Delphine", "You've got an ear."], ["Norb", "I've got two."], ["Miss Delphine", "Don't spoil it."]])
 		2:
 			await Workshop.say(s, [["Miss Delphine", "All eight of them, in tune, on the same day. Sit down. I was saving this."], [null, "cn_pin"], ["Norb", "...What's it called?"], ["Miss Delphine", "I never named it. I wrote it when I was nineteen. You're the second person to hear it."], ["Norb", "Who was the first?"], ["Miss Delphine", "I was, dear."], ["Norb", "..."], ["Miss Delphine", "This is where the applause goes."], [null, "cheer"]])
 			HsHomes.done("piano")

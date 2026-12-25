@@ -18,13 +18,13 @@ const HELLO := [["Dr. Iris", "Come in, come in. Can you see me all right?"], ["N
 	["Norb", "What does it do?"], ["Dr. Iris", "It shows you a thing two ways and asks which one's clearer."], ["Norb", "I've wanted that machine since I was nine."], ["Dr. Iris", "I'll pay a dollar an answer. Two for the hard ones."]]
 const TALK := [
 	[["Norb", "What's the smallest line on the chart?"], ["Dr. Iris", "The printer's address."], ["Norb", "Akron."], ["Dr. Iris", "...That's a different eye test. That's one I'd have to take."]],
-	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I FOCUS."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],
+	[["Dr. Iris", "Your mother was in. She said, \"I see fine, hon, it's Norbert who squints.\""], ["Norb", "I don't squint. I focus."], ["Dr. Iris", "At what?"], ["Norb", "I'll know when it's clearer."]],
 	[["Dr. Iris", "The Sheriff failed his test. He read the whole chart, perfectly."], ["Norb", "Then how'd he fail?"], ["Dr. Iris", "He was in the parking lot. He was reading the back of a truck."]],
 	[["Norb", "Do people ever lie to you?"], ["Dr. Iris", "Every day. \"I can see it, I just don't want to say it.\""], ["Norb", "That's how I feel about MOST things."]],
 	[["Dr. Iris", "A man asked me for glasses that make him look smart."], ["Norb", "Did you have any?"], ["Dr. Iris", "I sold him the ones he had on. I cleaned them first. Forty dollars."]]]
 ## What the chart says, a word at a time.
 const CHARTS := [["THE", "CHART", "KNOWS", "YOU ARE", "READING", "IT"], ["NOBODY", "EVER", "ASKS", "THE", "CHART", "ANYTHING"], ["PLEASE", "TELL HER", "I CAN", "ONLY", "SPELL", "SO MUCH"], ["FIVE", "MORE", "OF THESE", "THEN", "WE GET", "LUNCH"], ["E", "IS NOT", "THE ONLY", "LETTER", "WITH", "FEELINGS"]]
-const AFTER := ["\"THE CHART KNOWS YOU ARE READING IT.\" I KNEW it. I've always read them POLITELY.", "\"NOBODY EVER ASKS THE CHART ANYTHING.\" How ARE you? ...It doesn't have an \"F\" for \"fine\".", "\"I CAN ONLY SPELL SO MUCH.\" It's doing its BEST.", "\"THEN WE GET LUNCH.\" The chart gets LUNCH?", "I've had this wrong for years. I thought E was the HAPPY one."]
+const AFTER := ["\"THE CHART KNOWS YOU ARE READING IT.\" I KNEW it. I've always read them POLITELY.", "\"NOBODY EVER ASKS THE CHART ANYTHING.\" How ARE you? ...It doesn't have an \"F\" for \"fine\".", "\"I CAN ONLY SPELL SO MUCH.\" It's doing its best.", "\"THEN WE GET LUNCH.\" The chart gets lunch?", "I've had this wrong for years. I thought E was the HAPPY one."]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -50,7 +50,7 @@ static func uses(s: Story, id: String) -> bool:
 			if float(Services.box().get("next_ey", 0.0)) != had:
 				Services.add("ey_chart")
 				s.g.bark(AFTER[c])
-		"sv_chart": Services.mull(s, "chart", ["E. F P. T O Z. It's not a word YET.", "The bottom line says \"MADE IN AKRON\". It's the smallest writing in the room. So that's what they don't want read.", "I closed one eye. I closed the other one. The chart moved. It went left."])
+		"sv_chart": Services.mull(s, "chart", ["E. F P. T O Z. It's not a word yet.", "The bottom line says \"MADE IN AKRON\". It's the smallest writing in the room. So that's what they don't want read.", "I closed one eye. I closed the other one. The chart moved. It went left."])
 		"sv_frames": Services.mull(s, "frames", ["I tried a pair on. I looked like somebody who RETURNS things.", "Round ones. I looked wise. I said, \"Hmm.\" It worked.", "These ones have no glass in them. They're the most honest pair here. They're not promising anything."])
 		"sv_bigeye": Services.mull(s, "bigeye", ["It's an eye the size of a melon. It comes apart. I looked in it. It was looking out.", "There's a piece marked \"C\". I put it back. There's a hole marked \"D\". I'm not saying anything.", "We looked at each other for a while. It won. It doesn't have a lid."])
 		_: return false
@@ -75,7 +75,7 @@ static func test(_s: Story, bad: Callable) -> void:
 # ================================================================ "better one... or two?"
 class Lenses extends ShJob:
 	const HARD := [4.2, 3.4, 2.8, 2.2, 1.8, 1.5] # how far apart they are
-	const YES := ["\"Mm-hm.\" She writes something down.", "\"Good. That's what I'd have said.\"", "\"Mm.\" That's a GOOD \"mm\".", "\"Correct. Don't tell the other eye.\""]
+	const YES := ["\"Mm-hm.\" She writes something down.", "\"Good. That's what I'd have said.\"", "\"Mm.\" That's a good \"mm\".", "\"Correct. Don't tell the other eye.\""]
 	const NOT := ["\"Mm.\" She writes for a long time. It was %s.", "\"Are you sure? ...No, no. It's fine.\" It was %s.", "\"Interesting.\" That's never good. It was %s."]
 	const ASKS := ["\"Better one...\nor two?\"", "\"And now?\nOne... or two?\"", "\"Take your time.\nOne, or two?\"", "\"How about...\nthese?\"", "\"Nearly done.\nOne? Or two?\"", "\"Last one.\nIt's a nasty one.\""]
 	var chart := 0

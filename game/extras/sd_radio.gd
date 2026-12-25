@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_radio"): five, three, two (who he's reported to), out (they've all been called to the statue), box (it's to go back in the box), k (talks since).
 
 const SIDE := {"id": "sd_radio", "n": 1.2, "title": "Copy That", "sticker": "broadcast",
-	"lead": "My coat pocket said \"copy that\". There's a walkie talkie in there, and it isn't MINE. It's got a number on it. I'm Eight.",
+	"lead": "My coat pocket said \"copy that\". There's a walkie talkie in there, and it isn't mine. It's got a number on it. I'm Eight.",
 	"truth": "I took orders all day from a man with very good judgment. He agreed with EVERYTHING I said."}
 const POCKET := "My Pocket"
 const FIVE := "Big Lorraine"
@@ -17,8 +17,8 @@ const FOUR := "Officer Tweed"
 const KID := "Some Kid"
 const MOM := "Mom, by the statue"
 const NAMES := {POCKET: "9ae0b0"}
-const FACTS := ["\"Roger\" is just R. It stood for \"received\". There was never a ROGER. I looked.", "The first walkie talkies weighed as much as a big dog. So you'd walk, OR you'd talk.",
-	"A person says about sixteen thousand words a day. Nobody's checked who's LISTENING."]
+const FACTS := ["\"Roger\" is just R. It stood for \"received\". There was never a Roger. I looked.", "The first walkie talkies weighed as much as a big dog. So you'd walk, OR you'd talk.",
+	"A person says about sixteen thousand words a day. Nobody's checked who's listening."]
 const GNOME := [21.0, 72.1]
 const CONE := [45.4, 69.7]
 const BIRD := [65.6, 101.0]
@@ -33,11 +33,11 @@ const AGAIN := {
 }
 const WHO := ["He's been right behind me all DAY", "He's up HIGH, where he can see it all", "It's ME"]
 const GUESS := [
-	[["Norb", "He was at the gnome. He was at the cone. He was at the flamingo."], ["Norb", "So was I. So he's been right BEHIND me. All DAY. And I never heard a THING."]],
-	[["Norb", "He saw the gnome, and the cone, and the flamingo. You'd need a TOWER."], ["Norb", "There isn't a tower. ...That's how GOOD he is."]],
-	[["Norb", "It's ME."], ["Norb", "...No. I'd have TOLD me."]],
+	[["Norb", "He was at the gnome. He was at the cone. He was at the flamingo."], ["Norb", "So was I. So he's been right BEHIND me. All day. And I never heard a thing."]],
+	[["Norb", "He saw the gnome, and the cone, and the flamingo. You'd need a tower."], ["Norb", "There isn't a tower. ...That's how GOOD he is."]],
+	[["Norb", "It's me."], ["Norb", "...No. I'd have TOLD me."]],
 ]
-const ORDERS := ["CHEER.", "Point at a PETERSON.", "Everybody turn AROUND.", "As you WERE."]
+const ORDERS := ["CHEER.", "Point at a Peterson.", "Everybody turn around.", "As you were."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -135,14 +135,14 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"sd_ra_gnome":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _begin(s)
-			elif Sides.on(SIDE.id) and not has("gnome"): g.bark("He's still facing the HEDGE. They said they'd COPIED that.")
+			elif Sides.on(SIDE.id) and not has("gnome"): g.bark("He's still facing the hedge. They said they'd COPIED that.")
 			else: g.bark("He's facing the STREET now. He looks ten years younger.")
-		"sd_ra_cone": g.bark("It's ONE cone. It's holding the whole street up by ITSELF.")
+		"sd_ra_cone": g.bark("It's ONE cone. It's holding the whole street up by itself.")
 		"sd_ra_bird":
-			if Sides.at(SIDE.id) == Sides.DONE: g.bark("They left him ONE friend. They don't talk. They don't HAVE to.")
-			elif has("flock"): g.bark("It's a flock. It's got a FRONT and a BACK. I only said he looked lonely.")
-			elif Sides.on(SIDE.id): g.bark("It's plastic. It's the calmest bird I've ever MET.")
-			else: g.bark("A flamingo. In OHIO. He'll have his reasons.")
+			if Sides.at(SIDE.id) == Sides.DONE: g.bark("They left him ONE friend. They don't talk. They don't have to.")
+			elif has("flock"): g.bark("It's a flock. It's got a FRONT and a back. I only said he looked lonely.")
+			elif Sides.on(SIDE.id): g.bark("It's plastic. It's the calmest bird I've ever met.")
+			else: g.bark("A flamingo. In Ohio. He'll have his reasons.")
 	return true
 
 
@@ -167,14 +167,14 @@ static func _crackle() -> void: Sound.play("static", -14.0)
 static func _begin(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "There's a gnome here, and he's facing the HEDGE."], ["Norb", "What did he DO? Somebody ought to turn that poor man AROUND."]])
+	await g.talk([["Norb", "There's a gnome here, and he's facing the hedge."], ["Norb", "What did he DO? Somebody ought to turn that poor man around."]])
 	_crackle()
 	await g.wait(0.5)
 	await g.talk([[POCKET, "Copy that."], ["Norb", "My POCKET said something."]])
 	Sound.play("rustle")
 	await g.wait(0.5)
-	await g.talk([["Norb", "It's a walkie talkie. It isn't MINE. There's a number on it. \"8.\""], [POCKET, "Eight? Come in, Eight. Are you in position?"], ["Norb", "...YES."], [POCKET, "Good. One's just given the word."], ["Norb", "Who's ONE?"], [POCKET, "Nobody knows. That's how good he is."],
-		[POCKET, "Go and report to the others, Eight. Five's got a cone. Three's got a bird. Two's got a brother. Over."], ["Norb", "(It's a whole ORGANIZATION.)"], ["Norb", "(And they think I'm IN it.)"]])
+	await g.talk([["Norb", "It's a walkie talkie. It isn't mine. There's a number on it. \"8.\""], [POCKET, "Eight? Come in, Eight. Are you in position?"], ["Norb", "...YES."], [POCKET, "Good. One's just given the word."], ["Norb", "Who's ONE?"], [POCKET, "Nobody knows. That's how good he is."],
+		[POCKET, "Go and report to the others, Eight. Five's got a cone. Three's got a bird. Two's got a brother. Over."], ["Norb", "(It's a whole organization.)"], ["Norb", "(And they think I'm IN it.)"]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 	people(g.place)
@@ -187,33 +187,33 @@ static func _report(s: Story, who: String) -> void:
 	g.lock()
 	match k:
 		"five":
-			await g.talk([["Norb", "(Act NATURAL.)"], ["Norb", "I'm Eight."], [FIVE, "Ten four, hat. I'm Five."], ["Norb", "Who do you work for?"], [FIVE, "Same as you. One. He came on a while back: \"Somebody ought to turn that poor man around.\" So I'm on my way to turn a man around." if not has("gnome") else "Same as you. One. He came on a while back: \"Somebody ought to turn that poor man around.\" So I went and turned him around."],
-				["Norb", "What's he sound like?"], [FIVE, "Put out. Like a fella who ordered fries, and got a salad."], ["Norb", "I know the TYPE."], ["Norb", "What's the cone for?"], [FIVE, "Couldn't say. It was here."],
-				["Norb", "ONE cone. That's not a road closing. It's a HAT. It ought to be up on somebody's HEAD."]])
+			await g.talk([["Norb", "(Act natural.)"], ["Norb", "I'm Eight."], [FIVE, "Ten four, hat. I'm Five."], ["Norb", "Who do you work for?"], [FIVE, "Same as you. One. He came on a while back: \"Somebody ought to turn that poor man around.\" So I'm on my way to turn a man around." if not has("gnome") else "Same as you. One. He came on a while back: \"Somebody ought to turn that poor man around.\" So I went and turned him around."],
+				["Norb", "What's he sound like?"], [FIVE, "Put out. Like a fella who ordered fries, and got a salad."], ["Norb", "I know the type."], ["Norb", "What's the cone for?"], [FIVE, "Couldn't say. It was here."],
+				["Norb", "ONE cone. That's not a road closing. It's a hat. It ought to be up on somebody's head."]])
 			_crackle()
 			await g.wait(0.4)
-			await g.talk([[FIVE, "There he goes! You get that? He wants it up on somebody's HEAD."], ["Norb", "I didn't hear him say ANYTHING."], [FIVE, "Well, no. You were talking."]] + ([["Norb", "(He did it AGAIN. Every time I open my MOUTH.)"]] if again else []) + [[FIVE, "Biggest head in town's Ezekiel. I'll get my ladder. Over."]])
+			await g.talk([[FIVE, "There he goes! You get that? He wants it up on somebody's head."], ["Norb", "I didn't hear him say anything."], [FIVE, "Well, no. You were talking."]] + ([["Norb", "(He did it again. Every time I open my mouth.)"]] if again else []) + [[FIVE, "Biggest head in town's Ezekiel. I'll get my ladder. Over."]])
 		"three":
-			await g.talk([[THREE, "Shh."], ["Norb", "What is it?"], [THREE, "Nine days. It hasn't moved. It's the best I've ever SEEN."], ["Norb", "It's PLASTIC."], [THREE, "That's what it wants you to think."], ["Norb", "...(He's GOOD.)"], ["Norb", "I'm Eight."],
+			await g.talk([[THREE, "Shh."], ["Norb", "What is it?"], [THREE, "Nine days. It hasn't moved. It's the best I've ever seen."], ["Norb", "It's plastic."], [THREE, "That's what it wants you to think."], ["Norb", "...(He's good.)"], ["Norb", "I'm Eight."],
 				[THREE, "Three. I log One. Every word. It's eleven pages. \"Who LEAVES a shoe?\" \"That cloud's been there since LUNCH.\" And on Wednesday he said \"aha\". Forty times."], ["Norb", "What's it mean?"], [THREE, "Nobody knows. It's beautiful."],
-				["Norb", "And look at this poor bird. A flamingo's a FLOCK animal. Where are his FRIENDS?"]])
+				["Norb", "And look at this poor bird. A flamingo's a FLOCK animal. Where are his friends?"]])
 			_crackle()
 			await g.wait(0.4)
-			await g.talk([[THREE, "\"Where... are his... friends.\" Page twelve! Did you HEAR that? He's KIND, too."], ["Norb", "When? When did he say that?"], [THREE, "Just now. You talked right over him."]] + ([["Norb", "(He did it AGAIN. Every time I open my MOUTH.)"]] if again else [["Norb", "(I've got to stop doing that.)"]]))
+			await g.talk([[THREE, "\"Where... are his... friends.\" Page twelve! Did you HEAR that? He's kind, too."], ["Norb", "When? When did he say that?"], [THREE, "Just now. You talked right over him."]] + ([["Norb", "(He did it again. Every time I open my mouth.)"]] if again else [["Norb", "(I've got to stop doing that.)"]]))
 		"two":
 			var a := who
 			var b := SIX if who == TWO else TWO
 			await g.talk([["Norb", "I'm Eight. I'm looking for Two."], [a, "I'm %s. Hold on, I'm on with %s. He's a wonderful man." % (["Two", "Six"] if a == TWO else ["Six", "Two"])], [b, "Is that somebody with you, %s? Over." % ("Two" if a == TWO else "Six")], [a, "Just a hat. You were saying. About the rake. Over."],
-				[b, "My brother's had it since May. Over."], [a, "Some people. Mine's just the same. Over."], ["Norb", "...Have you ever met him?"], [a, "Oh, no. It'd spoil it."], ["Norb", "(He's twelve feet AWAY.)"],
-				["Norb", "What about One? Have you met HIM?"], [a, "No one's met One. He hums, though. When he thinks nobody's on."], ["Norb", "Hums what?"], [a, "The tender jingle. He does all the parts."], ["Norb", "...Well, it's a good JINGLE."],
+				[b, "My brother's had it since May. Over."], [a, "Some people. Mine's just the same. Over."], ["Norb", "...Have you ever met him?"], [a, "Oh, no. It'd spoil it."], ["Norb", "(He's twelve feet away.)"],
+				["Norb", "What about One? Have you met HIM?"], [a, "No one's met One. He hums, though. When he thinks nobody's on."], ["Norb", "Hums what?"], [a, "The tender jingle. He does all the parts."], ["Norb", "...Well, it's a good jingle."],
 				["Norb", "(Somebody ought to TELL these two.)"]])
 			_crackle()
 			await g.wait(0.4)
-			await g.talk([[POCKET, "Copy that."], ["Norb", "I only THOUGHT it! I thought it QUIETLY!"]])
+			await g.talk([[POCKET, "Copy that."], ["Norb", "I only thought it! I thought it QUIETLY!"]])
 	sub()[k] = 1
 	g.loose()
 	Sides.found(g, SIDE.id, "Two, Three, Five and Six. And nobody's ever SEEN him. I've got to get One out in the open. By the statue." if asked() == 3 else
-		{"five": "One wants a cone on somebody's HEAD. Nobody knows WHY.", "three": "Eleven pages of him. \"Aha.\" Forty TIMES.", "two": "He HUMS. When he thinks nobody's on."}[k])
+		{"five": "One wants a cone on somebody's head. Nobody knows why.", "three": "Eleven pages of him. \"Aha.\" Forty times.", "two": "He hums. When he thinks nobody's on."}[k])
 	people(g.place)
 
 
@@ -226,11 +226,11 @@ static func _statue(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	if not has("out"):
-		await g.talk([["Norb", "They got the cone UP there. He looks taller."], ["Norb", "One says a thing, and it HAPPENS. And nobody's ever seen him. So who IS he?"]])
+		await g.talk([["Norb", "They got the cone UP there. He looks taller."], ["Norb", "One says a thing, and it happens. And nobody's ever seen him. So who IS he?"]])
 		var i := await g.ask(WHO)
 		g.hush()
 		await g.talk(GUESS[i])
-		await g.talk([["Norb", "But if he can hear ME, he can hear THIS."], ["Norb", "ONE! I want everybody who's in on this right HERE, by this statue, right NOW!"]])
+		await g.talk([["Norb", "But if he can hear ME, he can hear this."], ["Norb", "ONE! I want everybody who's in on this right here, by this statue, right NOW!"]])
 		_crackle()
 		await g.wait(0.4)
 		await g.talk([[POCKET, "Copy that."]])
@@ -275,22 +275,22 @@ static func _orders(g: Game) -> void:
 	var p := g.place
 	await g.talk([[FIVE, "Five. Reporting."], [THREE, "Three."], [FOUR, "Four, sir. I thought it was the Sheriff."], ["Mom", "Seven, hon."], ["Norb", "MOTHER?"], ["Mom", "It was in my apron. He's got such a nice voice. He reminds me of you."],
 		[TWO, "Two."], [SIX, "Six."], [TWO, "...We've been told."], [SIX, "It was a good week."], [TWO, "It was. Over."],
-		["Norb", "So where's ONE?"], [FOUR, "He said right now, sir."], ["Norb", "Then it's a TRAP. Nobody MOVE!"]])
+		["Norb", "So where's ONE?"], [FOUR, "He said right now, sir."], ["Norb", "Then it's a trap. Nobody MOVE!"]])
 	await g.wait(1.3)
 	await g.talk([["Norb", "...Officer?"], [FOUR, "Can't, sir."], ["Norb", "Why not?"], [FOUR, "One said not to."], ["Norb", "When?"], [FOUR, "Just now."], ["Norb", "Everybody point at something."]])
 	_all(p, "point")
 	Sound.play("whoosh", -10.0)
 	await g.wait(1.1)
-	await g.talk([["Norb", "..."], ["Norb", "Sit DOWN."]])
+	await g.talk([["Norb", "..."], ["Norb", "Sit down."]])
 	_all(p, "sit")
 	Sound.play("bonk", -10.0)
 	await g.wait(1.1)
-	await g.talk([["Norb", "...Get UP."]])
+	await g.talk([["Norb", "...Get up."]])
 	_all(p, "stand")
 	await g.wait(0.9)
-	await g.talk([["Norb", "Oh, NO."]])
+	await g.talk([["Norb", "Oh, no."]])
 	await g.wait(0.6)
-	await g.talk([["Norb", "It's me. I'm One. I've been giving ORDERS. I've been giving them to MOTHER."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
+	await g.talk([["Norb", "It's me. I'm One. I've been giving orders. I've been giving them to Mother."], ["Mom", "I did wonder why One wanted tenders, hon."], ["Norb", "(They'll do ANYTHING I say.)"], ["Norb", "(I've got to be very, very RESPONSIBLE about this.)"]])
 	var poked := false
 	var spun := false
 	for go in 6:
@@ -303,23 +303,23 @@ static func _orders(g: Game) -> void:
 				_all(p, "cheer")
 				Sound.play("good")
 				await g.wait(1.4)
-				await g.talk([["Norb", ["(That's the most anybody's ever...)", "(I should STOP. ...One more.)", "(It doesn't get old. I thought it would get OLD.)"][mini(go, 2)]]])
+				await g.talk([["Norb", ["(That's the most anybody's ever...)", "(I should stop. ...One more.)", "(It doesn't get old. I thought it would get old.)"][mini(go, 2)]]])
 			1:
 				for k: String in CROWD:
 					g.face(p.folk[k], p.folk[SIX if k != SIX else TWO])
 					p.folk[k].pose = "point"
 				await g.wait(1.0)
-				await g.talk([[SIX, "Which one?"], [TWO, "HIM."], [SIX, "I thought so."]] if not poked else [[TWO, "Still him."], [SIX, "It's been him for YEARS."]])
+				await g.talk([[SIX, "Which one?"], [TWO, "HIM."], [SIX, "I thought so."]] if not poked else [[TWO, "Still him."], [SIX, "It's been him for years."]])
 				poked = true
 			2:
 				for k: String in CROWD: p.folk[k].face_to(p.folk[k].position * 2.0 - g.norb.position)
 				await g.wait(1.1)
-				await g.talk([["Norb", "(I could just LEAVE.)"], ["Mom", "I can hear you thinking, hon."]] if not spun else [["Norb", "(I'm on TIPTOE.)"], [FIVE, "We know, hat."]])
+				await g.talk([["Norb", "(I could just leave.)"], ["Mom", "I can hear you thinking, hon."]] if not spun else [["Norb", "(I'm on tiptoe.)"], [FIVE, "We know, hat."]])
 				spun = true
 		_all(p, "stand")
 		for k: String in CROWD: g.face(p.folk[k], g.norb)
 		await g.wait(0.5)
-	await g.talk([["Norb", "As you WERE."], [FOUR, "As we were WHEN, sir?"], ["Norb", "...TUESDAY."], [FIVE, "You were singing, Tuesday."], ["Norb", "You heard that?"], ["Mom", "We all did, hon. I did the harmonies."]])
+	await g.talk([["Norb", "As you were."], [FOUR, "As we were WHEN, sir?"], ["Norb", "...TUESDAY."], [FIVE, "You were singing, Tuesday."], ["Norb", "You heard that?"], ["Mom", "We all did, hon. I did the harmonies."]])
 	var at := p.nearest_free(Vector3(92.0, 0, 33.0))
 	p.person(KID, at.x, at.z, 0)
 	g.face(p.folk[KID], g.norb)
@@ -343,11 +343,11 @@ static func _home(s: Story, n: float) -> void:
 	g.cam(at + Vector3(-1.2, 0.0, 1.1), 5.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await g.talk([["Norb", "\"SPY TALK. SET OF EIGHT. AGES SIX AND UP.\""], ["Norb", "I'm thirty FOUR. That's still UP." if n > 0.6 else "And I only said a FEW things. They'll have forgotten about the siren."]])
+	await g.talk([["Norb", "\"SPY TALK. SET OF EIGHT. AGES SIX AND UP.\""], ["Norb", "I'm thirty four. That's still up." if n > 0.6 else "And I only said a FEW things. They'll have forgotten about the siren."]])
 	Sound.play("rustle")
 	await g.wait(0.5)
 	Sound.play("bonk", -8.0)
-	await g.talk([["Norb", "In the box. Lid ON. ...And THAT'S the end of that."]])
+	await g.talk([["Norb", "In the box. Lid on. ...And THAT'S the end of that."]])
 	await g.wait(0.9)
 	var i := 0
 	for k: String in CROWD: # they've all come along behind him
@@ -392,18 +392,18 @@ class Quiet extends Mini:
 	const THOUGHTS := [
 		["That pigeon's STARING at me.", "Six people are staring at a pigeon."],
 		["Somebody ought to paint that fence.", "Officer Tweed's gone to get a brush."],
-		["I could go for some TENDERS.", "Mom's on it. Over."],
+		["I could go for some tenders.", "Mom's on it. Over."],
 		["Who left THAT there?", "They've all owned up to it."],
-		["This street's too QUIET.", "It isn't any more."],
-		["Is that a SIREN?", "Officer Tweed's doing one. With his mouth."],
+		["This street's too quiet.", "It isn't any more."],
+		["Is that a siren?", "Officer Tweed's doing one. With his mouth."],
 		["I should've worn a BIGGER hat.", "They're all sharing one. It's a tablecloth."],
 		["DUCK!", "Five people duck. One's gone to GET one."],
-		["What's that SMELL?", "They're sniffing. In order of size."],
+		["What's that smell?", "They're sniffing. In order of size."],
 		["Is it HOT, or is it me?", "\"It's you,\" says everybody."],
-		["Is anybody LISTENING?", "\"Yes.\" \"Yes.\" \"Ten four.\" \"Yes, hon.\""],
+		["Is anybody listening?", "\"Yes.\" \"Yes.\" \"Ten four.\" \"Yes, hon.\""],
 		["That cloud's in the WRONG place.", "They're blowing on it."],
-		["I'd like to see somebody TRY.", "The Petersons are trying. We don't know what."],
-		["Let's call it a DAY.", "\"A day,\" says everybody."],
+		["I'd like to see somebody try.", "The Petersons are trying. We don't know what."],
+		["Let's call it a day.", "\"A day,\" says everybody."],
 	]
 	var hand := 1
 	var y := 174.0

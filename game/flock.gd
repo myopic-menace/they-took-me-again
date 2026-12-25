@@ -7,7 +7,7 @@ extends RefCounted
 const LOOKS := {
 	"duckpond": "Office.", "statue": "Man. Hard. Sat on him.", "newsbox": "Paper. My face. Ate it.", "pigeon": "Staff.", "swing": "No.", "copcar": "Warm lid. Good lid.", "busstop": "They wait here. For me? For me.",
 	"mailbox": "Bit this. Would again.", "stevebox": "\"NO JUNK MAIL.\" Is a man in a coat. Is four of something in a coat. Don't care.", "fizz": "Hums. I hum back.", "watertower": "High pond. Cruel.", "gnome0": "Small men. All stopped. Good.",
-	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under GLASS. Who does this. WHO DOES THIS.",
+	"townflag": "Not bread.", "mayordesk": "Desk. Mine.", "oldmayors": "All the ones before. None of them could swim.", "holemap": "Holes. Every one's a small pond. FIX SOME. KEEP SOME.", "lawbooks": "Ate nine. Now I am the law.", "oldsandwich": "Sandwich. Under glass. Who does this. WHO DOES THIS.",
 	"nbush": "This bush has knees.", "redphone": "Loud egg.", "bradvan": "Slept on it. Did other things on it.", "bench": "Mine.", "tree": "Tall. Dirty. Full of cousins.", "helium": "Bird food? No. Bad.", "pump": "Not a drink. Checked.",
 	"dinerbin": "Second office.", "dinerstar": "\"ALL YOU CAN EAT.\" They changed the sign. After me.", "jukebox": "It starts. I scream. It stops.", "bingodoor": "Something in there smells like cake.", "watersign": "Danger? Yes. Me.", "gazebo": "Good roof.",
 }
@@ -260,7 +260,7 @@ func _greet(who: String) -> void:
 	var l: Array = {
 		"Gus": [["Gus", "Mornin', Mr. Mayor."], ["Goose", "HONK."], ["Gus", "Yep. ...Yep. You're not wrong."], ["Gus", "That's the best talk I've had all week."]],
 		"Dot": [["Dot", "Morning, hon. I sorted your mail. It's mostly birdseed, and one from the Governor. I ate the birdseed."], ["Goose", "HONK?"], ["Dot", "It was dark."]],
-		"Some Kid": [["Some Kid", "Is it true you've got teeth on your tongue?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's TRUE. Best mayor EVER."]],
+		"Some Kid": [["Some Kid", "Is it true you've got teeth on your tongue?"], ["Goose", "HONK!"], [null, "shake"], ["Some Kid", "..."], ["Some Kid", "It's true. Best mayor ever."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "You stepped on my begonias, Mr. Mayor."], ["Goose", "HONK."], ["Mrs. Hendershot", "Well. If it's for the town."], ["Mrs. Hendershot", "There's a bush behind you, dear. It wasn't there a minute ago. It's got a hat on."]]}[who]
 	await talk(l)
 	s.done(VOTERS[who])
@@ -322,7 +322,7 @@ func steps() -> Array:
 
 	{"id": "h_press", "hero": "Goose", "no_cases": true, "place": "pudding", "spot": Vector3(92.4, 0, 33.6), "turn": 60.0, "hour": 9.0, "goal": "Face the press", "sub": "The town square. There are microphones. They're about beak height.", "at": "h_stand", "need": ["h_pressed"],
 		"cast": folk,
-		"on": {"nbush": func() -> void: await talk([["Norb", "Ask him about the PENSION. Somebody. ANYBODY. I can't. I'm FLORA."]]),
+		"on": {"nbush": func() -> void: await talk([["Norb", "Ask him about the pension. Somebody. ANYBODY. I can't. I'm FLORA."]]),
 			"h_stand": func() -> void:
 			g.norb.position = Vector3(97.2, 0, 31.9)
 			g.norb.turn(0, true)
@@ -448,7 +448,7 @@ func _paverly() -> void:
 	await say("Mr. Paverly", "Forty ONE?")
 	await say("Norb", "Nobody's touched them since 1996. There's one on Pickle Street with a FISH in it.")
 	p.pose = "stand"
-	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for NOTHING.")
+	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for nothing.")
 	g.norb.pose = "cheer"
 	await say("Goose", "HONK.")
 	Sound.play("stamp")
@@ -531,7 +531,7 @@ func _dusk() -> void:
 	cop.speed = 0.0
 	cop.face_to(g.norb.position)
 	await say("Sheriff Buckley", "Evenin', Mr. Mayor. Got you the heel off the... oh. Norbert.")
-	await say("Norb", "It's YOU. You're the BREAD.")
+	await say("Norb", "It's you. You're the bread.")
 	await say("Sheriff Buckley", "I had ducks here, once. I got to likin' it. Then they went. I wrote down that it was gas.")
 	await say("Sheriff Buckley", "...You didn't see me here, son.")
 	await say("Norb", "See who? I'm a bush.")
@@ -760,7 +760,7 @@ class Budget extends Mini:
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: deal(-1 if mouse_at(e).x < area.get_center().x else 1)
 
 	func _draw() -> void:
-		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: SIT on it, if it's good.")
+		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: Sit on it, if it's good.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("4a3222"))
 		for i in 7: draw_line(r.position + Vector2(0, 30 + i * 60), r.position + Vector2(840, 26 + i * 60), Color("3e2a1c"), 3)

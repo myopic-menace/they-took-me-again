@@ -47,17 +47,17 @@ static func museum(p: Place) -> void:
 	p.put("waitbench", 11.2, 25.6, 90)
 	# ---- county history
 	p.put("fj_twine", 33.0, 23.4, 0, {}, u("fj_twine", "A ball of string", "\"THE WORLD'S NINTH LARGEST BALL OF STRING.\" There's a note. \"It was fourth. Then we needed some string.\""))
-	p.put("fj_case", 30.0, 19.0, 0, {"k": "spoon"}, u("fj_c1", "An exhibit", "\"THE FOUNDER'S SPOON. HE FELL IN THE FALLS WITH IT.\" They're four feet TALL. The falls."))
-	p.put("fj_case", 34.0, 19.0, 0, {"k": "bone"}, u("fj_c2", "An exhibit", "\"A DINOSAUR BONE. (IT IS A DRUMSTICK. WE FOUND OUT LATER.)\" They kept it anyway. I'd have kept it TOO."))
+	p.put("fj_case", 30.0, 19.0, 0, {"k": "spoon"}, u("fj_c1", "An exhibit", "\"THE FOUNDER'S SPOON. HE FELL IN THE FALLS WITH IT.\" They're four feet tall. The falls."))
+	p.put("fj_case", 34.0, 19.0, 0, {"k": "bone"}, u("fj_c2", "An exhibit", "\"A DINOSAUR BONE. (IT IS A DRUMSTICK. WE FOUND OUT LATER.)\" They kept it anyway. I'd have kept it too."))
 	p.put("fj_case", 38.0, 19.0, 0, {"k": "none"}, u("hide_case1", "An empty case", "\"LOCAL MAN. CIRCA NOW.\" I could get IN that.", {"reach": 1.6}))
 	p.put("fj_churn", 40.8, 24.0, 270, {}, u("fj_churn", "A butter churn", "\"PLEASE DO NOT CHURN.\" Now I WANT to."))
 	p.put("waitbench", 33.0, 29.2, 180)
 	p.put("fj_case", 25.2, 21.6, 90, {"k": "none"}, u("hide_case2", "An empty case", "\"ON LOAN.\" Nobody'd look twice.", {"reach": 1.6}))
 	# ---- hats
-	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on branches."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even REAL. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all CORN."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
+	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on branches."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even real. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all corn."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
 	for i in hats.size(): p.put("fj_case", 12.4 + i * 3.6, 7.2, 0, {"k": hats[i][0]}, u("fj_hat%d" % i, "A hat", hats[i][1]))
 	p.put("fj_case", 16.0, 13.0, 0, {"k": "cow"}, u("fj_hat8", "A hat", "\"A COW'S HAT. WORN BY A COW.\" That's the best one in here."))
-	p.put("fj_case", 23.4, 12.6, 0, {"k": "none"}, u("hide_case3", "An empty case", "\"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody's got a hat COMING.", {"reach": 1.6}))
+	p.put("fj_case", 23.4, 12.6, 0, {"k": "none"}, u("hide_case3", "An empty case", "\"RESERVED. ONE HAT, EXTRA LARGE. N.P. TUES.\" Somebody's got a hat coming.", {"reach": 1.6}))
 	p.put("fj_mannequin", 11.2, 16.2, 90, {}, u("fj_man1", "A mannequin", "\"A GENTLEMAN, 1890.\" He's got no face. He's got a lovely vest."))
 	p.put("fj_mannequin", 19.6, 16.6, 0, {"c": "7a4a5a"}, {})
 	# ---- the office
@@ -82,7 +82,7 @@ static func museum(p: Place) -> void:
 	p.put("tube", 51.7, 10.2, 0, {"lc": "fff4d8", "e": 2.2, "r": 14.0}, u("fj_lights", "Lights", "", {"free": true, "reach": 0.0}))
 	p.things["fj_lights"]["node"].hide()
 	# ---- tea
-	p.put("rs_bar", 54.6, 15.2, 0, {"w": 5.0, "plain": 1}, u("fj_scones", "Scones", "Scones. At MIDNIGHT. In a VAULT. ...Next to a vault. There's an honesty jar. It says \"HONESTLY\"."))
+	p.put("rs_bar", 54.6, 15.2, 0, {"w": 5.0, "plain": 1}, u("fj_scones", "Scones", "Scones. At midnight. In a vault. ...Next to a vault. There's an honesty jar. It says \"HONESTLY\"."))
 	for q: Array in [[53.0, 21.2], [56.6, 25.0]]: p.put("coffee", q[0], q[1], 0)
 	p.put("chair", 54.4, 21.2, 270)
 	p.put("plant", 59.0, 15.4)

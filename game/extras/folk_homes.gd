@@ -27,15 +27,15 @@ const WHO := {
 			[["Kiran", "You want popcorn? I can do fourteen bags at once. The lights go out, but, like, briefly."]],
 			[["Kiran", "The high score's mine. The one under it's mine. I'm really worried about third."]]]},
 	"wanda": {"who": "Wanda", "bed": [6.9, 1.6], "up": [23, 23.8, 2.3, 1.5, 180, "stand"],
-		"zzz": [["Wanda", "Zzz... order up, hon..."], ["Norb", "I didn't order ANYTHING."], ["Wanda", "...Zzz... it comes with fries."]],
+		"zzz": [["Wanda", "Zzz... order up, hon..."], ["Norb", "I didn't order anything."], ["Wanda", "...Zzz... it comes with fries."]],
 		"woken": [["Wanda", "What'll it be, sugar?"], ["Norb", "You're in BED, Wanda."], ["Wanda", "So I am. The kitchen's closed, then. What do you need?"]],
 		"say": [[["Norb", "You're cooking. At home."], ["Wanda", "It's one egg, sugar. For me. I've waited all day to hear nobody send it back."]],
 			[["Wanda", "Sit down. No, not there, that's section two. I'm not on section two."]],
-			[["Norb", "There's a MENU."], ["Wanda", "I like to know what I'm having, hon. It's always the egg."]],
+			[["Norb", "There's a menu."], ["Wanda", "I like to know what I'm having, hon. It's always the egg."]],
 			[["Wanda", "You know what I tip myself? Nothing. I'm a terrible customer."]]]},
 	"dot": {"who": "Dot", "bed": [7.8, 1.6], "up": [5, 5.7, 2.6, 1.05, 0, "sit"],
 		"zzz": [["Dot", "Zzz... that's extra..."], ["Norb", "What is?"], ["Dot", "...Zzz... asking."]],
-		"woken": [["Dot", "It's a dollar to wake me."], ["Norb", "I've got a BUTTON."], ["Dot", "...I'll take the button. What?"]],
+		"woken": [["Dot", "It's a dollar to wake me."], ["Norb", "I've got a button."], ["Dot", "...I'll take the button. What?"]],
 		"say": [[["Norb", "There's a price on the couch."], ["Dot", "There's a price on everything, hon. That's just the one I'd take."]],
 			[["Norb", "Has anybody ever bought anything?"], ["Dot", "My sister bought the lamp. She doesn't live here. It was a long visit."]],
 			[["Dot", "You're standing on a two dollar rug. It isn't a charge. It's just nice to know."]],
@@ -48,8 +48,8 @@ const WHO := {
 			[["Norb", "Who does the filming?"], ["Brad", "Me. I press it, and I run. I've done a whole season out of breath."]],
 			[["Brad", "Between us? The night light's for the plant."], ["Norb", "The plant's plastic."], ["Brad", "Then he's really going to need it, bro."]]]},
 	"marlene": {"who": "Marlene", "bed": [8.8, 1.6], "up": [18.2, 22, 6.2, 1.5, 180, "stand"], "home": [18.2, 7.7],
-		"zzz": [["Marlene", "Zzz... insufficient funds..."], ["Norb", "She's dreaming about ME."], ["Marlene", "...Zzz... one dollar and twelve cents."]],
-		"woken": [["Marlene", "The bank opens at eight, Mr. Plunkett."], ["Norb", "This is your BEDROOM."], ["Marlene", "Then you may skip the line. Yes?"]],
+		"zzz": [["Marlene", "Zzz... insufficient funds..."], ["Norb", "She's dreaming about me."], ["Marlene", "...Zzz... one dollar and twelve cents."]],
+		"woken": [["Marlene", "The bank opens at eight, Mr. Plunkett."], ["Norb", "This is your bedroom."], ["Marlene", "Then you may skip the line. Yes?"]],
 		"say": [[["Marlene", "Good {part}, and welcome to my house. Name?"], ["Norb", "You KNOW my name."], ["Marlene", "I do, Mr. Plunkett. But there's a line, and you're in it."]],
 			[["Norb", "The piggy bank's got a time lock."], ["Marlene", "He's very well run. He's never lost a penny. He's never been given one."]],
 			[["Marlene", "I count the spoons at night. There are twelve. It's nice to have something that comes out right."]],
@@ -165,7 +165,7 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 	match home:
 		"kiran":
 			r.put("bed", 6.7, 1.2, 0, {"c": "4a5a7a"}, "bed", "His bed", "The blanket's got a plug on it. It's not plugged in. I checked. It's a long way from the wall.")
-			for i in 2: r.put("counter", 0.5, 1.2 + i * 1.02, 90, {"on": "microwave"}, "mw%d" % i, "Microwaves", ["They're all set to a different time. He's got the whole WORLD in here.", "This one says \"GRAVY ONLY.\" This is a man with RULES."][i])
+			for i in 2: r.put("counter", 0.5, 1.2 + i * 1.02, 90, {"on": "microwave"}, "mw%d" % i, "Microwaves", ["They're all set to a different time. He's got the whole WORLD in here.", "This one says \"GRAVY ONLY.\" This is a man with rules."][i])
 			r.put("fk_waves", 0.4, 4.0, 90, {}, "waves", "More microwaves", "Twelve more. They all beep at once, at noon. It's how the neighbors know it's noon.")
 			r.put("arcade", 4.3, 0.5, 0, {}, "game", "An arcade game", "The top ten's all him. Number ten's called \"KIRAN WHEN HE HAD A COLD.\"")
 			r.put("shelf", 2.4, 0.3, 0, {"of": "books", "n": 3}, "shelf", "His shelf", "Manuals. For things he doesn't have. He says he likes the endings.")
@@ -178,12 +178,12 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("sink", 1.35, 0.4, 0)
 			r.put("stove", 2.3, 0.45, 0, {}, "stove", "Her stove", "It's the cleanest stove I've ever seen. It's got a \"CLOSED\" sign on it.")
 			r.put("counter", 3.3, 0.4, 0, {"on": "coffee"}, "coffee", "Coffee", "It's decaf. She's been keeping that very quiet.")
-			r.put("booth", 0.85, 3.9, 0, {"c": "a04038"}, "booth", "A booth", "It's a booth. From the diner. There's a sign. \"PLEASE WAIT TO BE SEATED.\" She lives ALONE.")
+			r.put("booth", 0.85, 3.9, 0, {"c": "a04038"}, "booth", "A booth", "It's a booth. From the diner. There's a sign. \"PLEASE WAIT TO BE SEATED.\" She lives alone.")
 			r.put("jukebox", 0.6, 6.1, 90, {}, "juke", "A jukebox", "It's only got one song in it. It's rain on a roof. It's six minutes long.")
 			r.put("poster", 4.8, 0.07, 0, {"t": "TODAY'S\nSPECIAL:\nEGG", "px": 0.13, "c": "2e4a3a", "tc": "f0e8d0"}, "menu", "A menu", "\"TODAY'S SPECIAL: EGG.\" It's been an egg since 1998. You can see all the other eggs underneath.")
 			r.put("armchair", 5.4, 5.8, 180, {"c": "b86a5a"}, "chair", "Her chair", "There's a footstool. There's a footstool for the footstool. She's earned both.")
 		"dot":
-			r.put("bed", 7.7, 1.2, 0, {"c": "6a7a5a"}, "bed", "Her bed", "\"$1 AN HOUR. $1.50 WITH PILLOW.\" That's very REASONABLE.")
+			r.put("bed", 7.7, 1.2, 0, {"c": "6a7a5a"}, "bed", "Her bed", "\"$1 AN HOUR. $1.50 WITH PILLOW.\" That's very reasonable.")
 			r.put("couch", 3.0, 0.7, 0, {"c": "8a7a4a"}, "couch", "The couch", "\"$14.\" It's been crossed out. \"$15.\" She must've had it cleaned.")
 			r.put("tv", 3.0, 5.6, 180, {}, "tv", "The TV", "There's a coin slot. There's a jar of coins next to it. It's the same coins, over and over.")
 			r.put("rug", 3.0, 3.6, 0, {"w": 3.0, "d": 1.8, "c": "7a4a3a"}, "", "", "", {"free": true})
@@ -201,14 +201,14 @@ static func inside(home: String, r: HsHomes.Fit) -> void:
 			r.put("fk_cam", 3.0, 4.2, 180, {}, "cam", "His camera", "There's a list taped to it. \"SMILE. NOT LIKE THAT. SMILE LESS. BLINK.\"")
 			r.put("lamp", 1.2, 4.6)
 			r.put("lamp", 5.4, 2.6)
-			r.put("trophies", 7.0, 0.5, 0, {}, "award", "A trophy", "\"WORLD'S BEST SON.\" It's from his mom. It's the only one he's DUSTED.")
+			r.put("trophies", 7.0, 0.5, 0, {}, "award", "A trophy", "\"WORLD'S BEST SON.\" It's from his mom. It's the only one he's dusted.")
 			r.put("minifridge", 8.3, 0.5, 0, {}, "fridge", "A small fridge", "Protein. More protein. A juice box with \"BRAD\" on it, in somebody ELSE'S handwriting.")
 			r.put("plant", 10.3, 3.4, 0, {}, "plant", "A plant", "It's plastic. It's facing the camera too. Everybody in here's trying so hard.")
 		"marlene":
 			r.put("bulb", 7.6, 3.4, 0, {"e": 0.9})
 			r.put("bed", 8.7, 1.2, 0, {"c": "5a6a4a"}, "bed", "Her bed", "It's got a little chain on it, for the pen. There's a pen.")
 			r.put("filing", 0.5, 0.5, 0)
-			r.put("filing", 1.1, 0.5, 0, {}, "files", "Filing cabinets", "\"SPOONS, A TO F.\" She doesn't have any other KIND.")
+			r.put("filing", 1.1, 0.5, 0, {}, "files", "Filing cabinets", "\"SPOONS, A TO F.\" She doesn't have any other kind.")
 			r.put("fk_pig", 2.4, 0.5, 0, {}, "pig", "A piggy bank", "He's got a lock on him. He's got a CAMERA on him. He's the safest pig in the county.")
 			r.put("bar", 6.2, 0.8, 0, {"w": 2.4, "c": "6a4a34", "p": 17, "wood": 1, "till": 1}, "", "", "", {"free": false})
 			r.put("fk_ropes", 4.4, 3.6, 0, {}, "rope", "Velvet ropes", "It goes to the kitchen. I've never lined up for a sink before.")

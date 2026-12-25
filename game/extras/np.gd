@@ -28,12 +28,12 @@ const MAILED := [["Norb", "Signed, \"A FRIEND\". And on the front, just \"N.P., 
 ## Each of them's been asked not to say. None of them's any good at it.
 const SAYS := {
 	"Wanda": [["Wanda", "N.P.? Oh. That's... Nice Pie, sugar."], ["Norb", "You'd write that on a pie?"], ["Wanda", "I would if it was nice."]],
-	"Sheriff Buckley": [["Sheriff Buckley", "No Parking."], ["Norb", "On a CALENDAR?"], ["Sheriff Buckley", "You can't park there either, son."]],
+	"Sheriff Buckley": [["Sheriff Buckley", "No Parking."], ["Norb", "On a calendar?"], ["Sheriff Buckley", "You can't park there either, son."]],
 	"Dot": [["Dot", "Not Paid."], ["Norb", "What hasn't he paid for?"], ["Dot", "You'd be amazed."]],
 	"Kiran": [["Kiran", "No problem, man."], ["Norb", "I haven't asked you for anything yet."], ["Kiran", "No, that's... N.P. No Problem. That's what it is. Phew."], ["Norb", "Why did you say \"phew\"?"]],
 	"Ms. Quill": [["Ms. Quill", "New Paperbacks."], ["Norb", "It was on a hat, Ms. Quill."], ["Ms. Quill", "They're very popular, Mr. Plunkett."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "I couldn't tell you, Norbert."], ["Norb", "You've told me what's in Steve's recycling."], ["Mrs. Hendershot", "And I'd do it again. But I couldn't tell you that."]],
-	"Regular Steve": [["Regular Steve", "THAT IS EASY. IT IS NORBERT PLUN."], ["Regular Steve", "..."], ["Regular Steve", "IT IS NOT EASY. I DO NOT KNOW. GOODBYE."], ["Norb", "He thinks everybody's ME. It's sort of sweet."]],
+	"Regular Steve": [["Regular Steve", "THAT IS EASY. IT IS NORBERT PLUN."], ["Regular Steve", "..."], ["Regular Steve", "IT IS NOT EASY. I DO NOT KNOW. GOODBYE."], ["Norb", "He thinks everybody's me. It's sort of sweet."]],
 	"Mom": [["Mom", "Nap. ...Please."], ["Norb", "\"Nap Please\"?"], ["Mom", "I'm not very good at this, hon. Are you hungry?"]],
 	"Gus": [["Gus", "Nope."], ["Norb", "Nope, you don't know? Or it STANDS for \"Nope\"?"], ["Gus", "Yep."]],
 	"Brad": [["Brad", "Bro, I was told to say \"New Protein\". Was that good? Did I do it good?"], ["Norb", "TOLD by who?"], ["Brad", "New Protein, bro."]]}
@@ -41,7 +41,7 @@ const SAYS := {
 const STEVE := [["Regular Steve", "I HAVE BEEN ASKED NOT TO BE ASKED."], ["Norb", "By WHO?"], ["Regular Steve", "I HAVE ALSO BEEN ASKED THAT."]]
 const PATTERN := [["Norb", "That's four of them. They all know who he is, and they all went the same shade of pink."], ["Norb", "It's like the whole town's been reading the same book."]]
 
-const LETTER := [["Mom", "There's a letter for you, honey. It came this morning."], ["Norb", "That's MY letter. That's my WRITING. \"N.P., PUDDING FALLS.\" It's come back!"], ["Mom", "Well, it says N.P., sweetie."],
+const LETTER := [["Mom", "There's a letter for you, honey. It came this morning."], ["Norb", "That's MY letter. That's my writing. \"N.P., PUDDING FALLS.\" It's come back!"], ["Mom", "Well, it says N.P., sweetie."],
 	["Norb", "I know what it says! They couldn't FIND him. So they just put it through the nearest door!"], ["Mom", "..."], ["Norb", "He's further underground than I thought."], ["Mom", "Yes, hon. He's right down there. I'll do you a sandwich."]]
 
 

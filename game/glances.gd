@@ -51,7 +51,7 @@ const LINES := {
 	"h_stand": "Microphones. Down at BEAK height. I'd have to kneel. I don't kneel.",
 	"h_sign": "\"COMING SOON.\" It doesn't say what. My dentist says that.",
 	"h_truck": "It's full of hot tar. Somebody's fixing the road, and nobody asked for my notes.",
-	"nbush": "That bush is five foot eleven. In a hat, it's ME.",
+	"nbush": "That bush is five foot eleven. In a hat, it's me.",
 	# the mystery in the rain
 	"nr_boss": "He was big. He was wet. He wasn't in a mood to be looked at.",
 	"nr_desk": "My desk. The bottle in the drawer was Mountain Fizz. It was nearly flat. So was I.",

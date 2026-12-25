@@ -62,85 +62,85 @@ static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0
 
 ## What he makes of two clues that don't go together, before he works it out and after. He's nearly right about a good many.
 const WRONG := {
-	"signal pants": "So the voice on the radio's got my PANTS? ...No. That'd be INSANE.",
-	"signal gnomes": "The gnomes are listening to my SHOW. ...They've got the hats for it.",
-	"signal cows": "Somebody asked if humans were real. Nobody's thought to ask the COWS.",
-	"signal apology": "\"Sorry, I have to go.\" \"Sorry about the cow.\" Everybody up there's SORRY.",
+	"signal pants": "So the voice on the radio's got my pants? ...No. That'd be INSANE.",
+	"signal gnomes": "The gnomes are listening to my show. ...They've got the hats for it.",
+	"signal cows": "Somebody asked if humans were real. Nobody's thought to ask the cows.",
+	"signal apology": "\"Sorry, I have to go.\" \"Sorry about the cow.\" Everybody up there's sorry.",
 	"signal tupperware": "\"IS HUMAN REAL?\" \"Is the LID real?\" ...I was onto something. It's gone.",
 	"signal kindness": "It did have a nice voice. A bit nervous. It had to ask its MOTHER for the line.",
-	"signal file": "One of them's asking if I'm real, and another one's got pages on me. They should TALK.",
-	"signal beige": "The Bureau's been in my RADIO. ...No. They'd have put the stations in order.",
-	"pants gnomes": "Gnomes don't wear pants. ...Some of them do. Moving ON.",
+	"signal file": "One of them's asking if I'm real, and another one's got pages on me. They should talk.",
+	"signal beige": "The Bureau's been in my radio. ...No. They'd have put the stations in order.",
+	"pants gnomes": "Gnomes don't wear pants. ...Some of them do. Moving on.",
 	"pants cows": "Did the COWS get the wrong pants? ...I'd have noticed.",
-	"pants apology": "There's no sign about my PANTS. I'd like a sign.",
+	"pants apology": "There's no sign about my pants. I'd like a sign.",
 	"pants tupperware": "Whoever pressed these would burp a lid. ...So would half of Ohio.",
-	"pants file": "\"Get him out of the house.\" In somebody else's PANTS? Where would I GO?",
+	"pants file": "\"Get him out of the house.\" In somebody else's pants? Where would I go?",
 	"pants beige": "The Bureau doesn't do pleats. It'd be MEMORABLE.",
-	"gnomes apology": "They're all looking UP. The sign's on the ground. They don't even know who's sorry.",
+	"gnomes apology": "They're all looking up. The sign's on the ground. They don't even know who's sorry.",
 	"gnomes tupperware": "There's a gnome in the Tupperware. ...No. I'd have heard it.",
 	"gnomes kindness": "It's nicer for them, facing up. There's more to look at. ...Who'd think of THAT?",
 	"gnomes file": "The gnomes haven't talked. If it was them, one of them would've cracked by now.",
-	"gnomes beige": "Nine gnomes. Nine people in the Bureau. ...I'm not looking into that one at NIGHT.",
-	"cows apology": "Four cows up, and only one apology. Somebody's behind on the PAPERWORK.",
+	"gnomes beige": "Nine gnomes. Nine people in the Bureau. ...I'm not looking into that one at night.",
+	"cows apology": "Four cows up, and only one apology. Somebody's behind on the paperwork.",
 	"cows tupperware": "Beef. ...No. It's tuna. It's always been tuna.",
-	"cows kindness": "Those cows did look RESTED.",
-	"cows file": "\"Get him out of the house.\" I've met four cows and a farmer this week. Whatever it is, it's WORKING.",
-	"cows beige": "Where were the cows in 1989? Where was ANYBODY?",
-	"apology tupperware": "\"SORRY ABOUT THE COW.\" Not one word about the CASSEROLE.",
+	"cows kindness": "Those cows did look rested.",
+	"cows file": "\"Get him out of the house.\" I've met four cows and a farmer this week. Whatever it is, it's working.",
+	"cows beige": "Where were the cows in 1989? Where was anybody?",
+	"apology tupperware": "\"SORRY ABOUT THE COW.\" Not one word about the casserole.",
 	"apology kindness": "Who invades a planet and LAMINATES something?",
 	"apology file": "I'd like one of those in my file. \"SORRY ABOUT THE NORBERT.\"",
 	"apology beige": "The Bureau would never say sorry. They only say \"no\".",
-	"tupperware kindness": "So they're kind to me, and they've got Mom's dish. Who's ever been kind to me with a DISH? ...I'm drawing a blank.",
+	"tupperware kindness": "So they're kind to me, and they've got Mom's dish. Who's ever been kind to me with a dish? ...I'm drawing a blank.",
 	"tupperware beige": "That lid's from 1989. ...Lots of things are from 1989.",
-	"kindness file": "Somebody's PAYING for this. For me to have a nice time. Who'd DO that?",
-	"kindness beige": "The Bureau clapped. The aliens share their chips. What kind of a conspiracy has MANNERS?",
+	"kindness file": "Somebody's PAYING for this. For me to have a nice time. Who'd do that?",
+	"kindness beige": "The Bureau clapped. The aliens share their chips. What kind of a conspiracy has manners?",
 	"file beige": "\"Enrichment.\" \"Nothing happened.\" Two different people wrote those. One of them LIKES me.",
-	"zib pants": "He had mine, and I had his. It was never a clue. It was LAUNDRY.",
-	"zib kindness": "Behind the curtain. That was the best sandwich of my LIFE.",
-	"zib tupperware": "We grew up on the same casserole. We're practically COUSINS.",
+	"zib pants": "He had mine, and I had his. It was never a clue. It was laundry.",
+	"zib kindness": "Behind the curtain. That was the best sandwich of my life.",
+	"zib tupperware": "We grew up on the same casserole. We're practically cousins.",
 	"zib file": "He's got one too. It says \"INDOORS\" on it. In nicer handwriting.",
-	"zib portrait": "Her son, and her best friend's son. And they kept us in separate BASEMENTS.",
-	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's OUT.",
-	"steve trophy": "He says he's never bowled. He's got forty pairs of the SHOES.",
-	"steve cows": "Steve waved at a cow once. It waved BACK.",
+	"zib portrait": "Her son, and her best friend's son. And they kept us in separate basements.",
+	"steve signal": "\"IS HUMAN REAL?\" In Steve's case, the jury's out.",
+	"steve trophy": "He says he's never bowled. He's got forty pairs of the shoes.",
+	"steve cows": "Steve waved at a cow once. It waved back.",
 	"steve pants": "His come up to his armpits. He says that's where humans KEEP them.",
 	"steve lane13": "He's guarding a door in his own mustache. That's DEDICATION.",
-	"phone signal": "She gets forty minutes, every Thursday. I got four SECONDS.",
-	"phone file": "Somebody's on the phone to space about ME. At LOCAL RATES.",
-	"phone tupperware": "\"I'll bring the tuna.\" I thought she meant the CHURCH.",
-	"phone lane13": "She calls ahead, and then she walks over. That's just good MANNERS.",
-	"trophy tupperware": "The Abductees. I bet nobody in that league ever went home HUNGRY.",
-	"portrait tupperware": "They hung her in a museum. In curlers. Over a DISH.",
+	"phone signal": "She gets forty minutes, every Thursday. I got four seconds.",
+	"phone file": "Somebody's on the phone to space about me. At LOCAL RATES.",
+	"phone tupperware": "\"I'll bring the tuna.\" I thought she meant the church.",
+	"phone lane13": "She calls ahead, and then she walks over. That's just good manners.",
+	"trophy tupperware": "The Abductees. I bet nobody in that league ever went home hungry.",
+	"portrait tupperware": "They hung her in a museum. In curlers. Over a dish.",
 	"portrait file": "She's the First Friend of Vleem. I'm the ENRICHMENT.",
-	"portrait trophy": "Same year. Same curlers. Same SMILE. How did I miss the smile?",
-	"lane13 cows": "You'd never get a cow through it. I've measured the door. I've measured the COW.",
+	"portrait trophy": "Same year. Same curlers. Same smile. How did I miss the smile?",
+	"lane13 cows": "You'd never get a cow through it. I've measured the door. I've measured the cow.",
 }
 
 
 ## And what he makes of something that isn't what he's looking for, once each. {step: {thing: what he says}}
 const ODD := {
 	"parts": {"couch": "Down the back: a dime, and a raffle ticket. \"PUDDING LANES. FIRST PRIZE: A TRIP.\" No batteries.",
-		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's the phone company all OVER.",
+		"phone": "No batteries in it. It runs on SOMEBODY ELSE'S power. That's the phone company all over.",
 		"photo": "There's a wire holding this up. ...No. It's holding MOTHER up.",
-		"fridge": "Some people keep batteries in the fridge. Mother keeps a list of who's borrowed LIDS.",
-		"microwave": "It says 88:88. If there's a battery in there, it's seen some THINGS.",
+		"fridge": "Some people keep batteries in the fridge. Mother keeps a list of who's borrowed lids.",
+		"microwave": "It says 88:88. If there's a battery in there, it's seen some things.",
 		"redphone": "The Tip Line takes four batteries. It's got NONE in. ...That explains the last six years.",
-		"toys": "Fourteen figures, and nine of them light up. I couldn't. They're MINT.",
-		"treadmill": "There's a wire in there. It's attached to the part that makes you RUN. Forget it."},
-	"bp_home": {"momchair": "Her crossword. Six letters: \"An old friend.\" She's put GLORNA. That's not even a WORD. ...It fits.",
+		"toys": "Fourteen figures, and nine of them light up. I couldn't. They're mint.",
+		"treadmill": "There's a wire in there. It's attached to the part that makes you run. Forget it."},
+	"bp_home": {"momchair": "Her crossword. Six letters: \"An old friend.\" She's put Glorna. That's not even a word. ...It fits.",
 		"stove": "One plate. Foil on. It's got my NAME on it. That isn't evidence. That's just dinner.",
 		"phone": "I dialed the last number she dialed. You can't. It's ROTARY. It doesn't remember. That's why she LIKES it.",
-		"mombed": "Nothing under the bed. Not even DUST. Who's got nothing under the bed? Somebody who KNEW I'd look.",
-		"couch": "The plastic's still on. \"For guests\", she says. WHAT guests? What kind of a guest needs to be WIPED DOWN?",
-		"mirror": "You. Where were you on the night of... no. You were with ME."},
-	"cow_plan": {"scarecrow": "I could go as HIM. He's got the hat for it. ...They've never taken one, though. He's been waiting for YEARS."},
+		"mombed": "Nothing under the bed. Not even dust. Who's got nothing under the bed? Somebody who KNEW I'd look.",
+		"couch": "The plastic's still on. \"For guests\", she says. What guests? What kind of a guest needs to be WIPED DOWN?",
+		"mirror": "You. Where were you on the night of... no. You were with me."},
+	"cow_plan": {"scarecrow": "I could go as him. He's got the hat for it. ...They've never taken one, though. He's been waiting for years."},
 	"suit": {"scarecrow": "Don't look at me like that. It's the COW they want."},
-	"lanyard": {"ticket": "I took a number. With a HOOF. That's the most believable thing I've done all day.",
-		"magazines": "\"Probe Monthly.\" I'm a cow. I'll just look at the PICTURES.",
-		"goovend": "It takes exact feelings. I put in what a cow would feel. It gave me GRASS."},
+	"lanyard": {"ticket": "I took a number. With a hoof. That's the most believable thing I've done all day.",
+		"magazines": "\"Probe Monthly.\" I'm a cow. I'll just look at the pictures.",
+		"goovend": "It takes exact feelings. I put in what a cow would feel. It gave me grass."},
 	"coat": {"fakeplant": "I could go as a plant. ...No. It feels like somebody's already DOING that one.",
 		"beigesofa": "If I took off the cover, I could WEAR it. And then somebody would sit on me. That's how I'd go.",
-		"bureausign": "I can't wear a SIGN. People would READ me."},
+		"bureausign": "I can't wear a sign. People would READ me."},
 }
 
 
@@ -159,60 +159,60 @@ static func odd(s: Story, id: String) -> bool:
 ## Looked at again. He goes past the same things three or four times, and they don't always stay put. The last one's the one that stays.
 const TWICE := {
 	"slab": ["It's sunk in the middle. That's MY middle.", "There's a mint on the pillow. There wasn't a pillow."],
-	"probe": ["Ninety eight point six. I'm keeping it off the RECORD."],
-	"duck": ["I squeezed it. Somebody down the hall squeaked BACK."],
+	"probe": ["Ninety eight point six. I'm keeping it off the record."],
+	"duck": ["I squeezed it. Somebody down the hall squeaked back."],
 	"cone": ["It's looking well. Better than on the interstate."],
 	"scream": ["Somebody's written \"THANK YOU\" underneath. In the same handwriting."],
 	"waitbench": ["Two dents. One's mine. The other one's about as wide as a traffic cone."],
-	"alienplant": ["It's leaning on my shoulder. I've stopped moving. I don't want to be RUDE."],
+	"alienplant": ["It's leaning on my shoulder. I've stopped moving. I don't want to be rude."],
 	"magazines": ["\"Ten Ways To Tell If It's A Hat.\" I've read worse.", "I did the quiz. I'm \"MOSTLY DOME\"."],
 	"labtable": ["Red's winning. There's nobody playing red."],
 	"hand": ["...Fine. There. Nobody SAW that.", "It wants another one. I've started something."],
 	"labgoal": ["Under it, small: \"OR A CONE, IF PUSHED.\""],
 	"labconsole": ["It went up again. I only LOOKED at it."],
-	"lamppod": ["Somebody's given it a little hat. Now I'm not sure EITHER."],
+	"lamppod": ["Somebody's given it a little hat. Now I'm not sure either."],
 	"gusreview": ["There's a second page. \"P.S. Better breakfast than the motel.\""],
 	"hab_couch": ["I sat on it. It walked me closer to the TV."],
 	"hab_tv": ["He's still there. He's got a snack now. It's MY snack."],
 	"hab_stove": ["Somebody's basted it."],
 	"hab_toilet": ["They've changed the flowers. They've put a CARD in."],
 	"hab_fridge": ["I closed it. I opened it. Two grapes. I'm not doing that again."],
-	"hab_pic": ["Left to right: Judy, me, Mop, Other Mop, Judy's sister. They've got us standing by HEIGHT."],
+	"hab_pic": ["Left to right: Judy, me, Mop, Other Mop, Judy's sister. They've got us standing by height."],
 	"slimebar": ["Regret's nearly empty. Corn hasn't been touched."],
 	"yogurt": ["It's moved closer to the front."],
 	"recdesk": ["I filled in the \"why\". I put \"why not\". It's been stamped."],
 	"helm": ["\"APOLOGIZE\" is worn right down. \"GO\" still has the sticker on."],
 	"globe": ["I gave it a spin. Everybody grabbed something. I put it back."],
-	"lostfound": ["Somebody's paired up the shoes. By how they'd get ALONG."],
+	"lostfound": ["Somebody's paired up the shoes. By how they'd get along."],
 	"gnomepod": ["He's facing me now. He was facing the wall."],
 	"porthole": ["There's our street. There's one light on, in a basement. I LEFT it on. She'll have a fit."],
 	"incident": ["It's gone up by one since I last looked. I was only STANDING here."],
 	"mindland": ["Somebody's added \"SORRY\", in pencil. They've been talking to somebody."],
 	"beigesofa": ["There's another man on it. No, that's the arm."],
 	"dayssince": ["It still says ALL OF THEM. The eraser's warm."],
-	"monitors": ["Mother's on number six. She's looking right at the camera. She's holding up a SANDWICH.", "They've got one just for Brad. It's on mute."],
+	"monitors": ["Mother's on number six. She's looking right at the camera. She's holding up a sandwich.", "They've got one just for Brad. It's on mute."],
 	"boxkite": ["I knocked. Somebody said \"kite\"."],
-	"boxkite2": ["It stopped humming when I got close. It's being POLITE."],
+	"boxkite2": ["It stopped humming when I got close. It's being polite."],
 	"notgnome": ["He blinked. The label's changed. \"PROBABLY A GNOME.\""],
-	"golfballs": ["One's got a name on it. \"KEVIN.\" Who's KEVIN?"],
+	"golfballs": ["One's got a name on it. \"KEVIN.\" Who's Kevin?"],
 	"notme": ["He's got better posture than I have. They could've ASKED me to stand up."],
 	"decaf": ["There's a petition to bring back regular. It's got one signature. It's been crossed out by the same pen."],
-	"bfridge": ["The seventh one says \"THIS ONE IS A SANDWICH\". Nobody's touched it. It's obviously a TRAP."],
-	"hangin": ["You can still tell it's hanging in there. You can tell from the BRANCH."],
-	"beigevend": ["I bought the diet ones. I ate one. I couldn't tell you WHEN."],
+	"bfridge": ["The seventh one says \"THIS ONE IS A SANDWICH\". Nobody's touched it. It's obviously a trap."],
+	"hangin": ["You can still tell it's hanging in there. You can tell from the branch."],
+	"beigevend": ["I bought the diet ones. I ate one. I couldn't tell you when."],
 	"trufflepic": ["There's a little card. \"Artist unknown.\" I SIGNED it."],
 	"walknotice": ["I read it twice. That's too interesting. I'll walk on."],
 	"tractor": ["It's a foot to the left of where it was."],
 	"cow46": ["She blinked. ...I take it back. That was the other eye."],
 	"silo": ["There's a scorch mark. That was 2011. I'd like to thank Gus for not mentioning it."],
-	"cowstack": ["The top one's asleep. The bottom one's a SAINT."],
+	"cowstack": ["The top one's asleep. The bottom one's a saint."],
 	"scarecrow": ["He's got my sleeves. He's got a better crow problem."],
 	"mazesign": ["Under the four dollars: \"FIVE FOR NORBERT.\" That's for the search party."],
 	"viewsign": ["Somebody's written \"parking was good\"."],
 	"moonscope": ["She's still waving. ...I'll wave back. It'd be RUDE not to."],
-	"mooncar2": ["It's an open juice box. On the Moon. Not one drop's gone anywhere. It doesn't know it CAN."],
+	"mooncar2": ["It's an open juice box. On the Moon. Not one drop's gone anywhere. It doesn't know it can."],
 	"mooncar3": ["There's a ticket on it. \"PARKED TOO WELL.\""],
-	"moonbin": ["...No. It's a historic sandwich. It belongs to EVERYBODY."],
+	"moonbin": ["...No. It's a historic sandwich. It belongs to everybody."],
 }
 
 
@@ -226,15 +226,15 @@ static func twice(id: String, first: String) -> String:
 ## Word gets around about the story, too. [who, from this step, until this one, what's said], once each.
 const WORD := [
 	["Wanda", "sheriff", "paid", [["Wanda", "Ida says you came down in her begonias, sugar."], ["Norb", "From SPACE, Wanda."], ["Wanda", "Well, sit down, then. That's a long way on an empty stomach."]]],
-	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did what have cup holders?"], ["Some Kid", "The SHIP."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
+	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did what have cup holders?"], ["Some Kid", "The ship."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
 	["Ms. Quill", "sheriff", "sneak1", [["Ms. Quill", "I've moved the books on flying saucers, Mr. Plunkett. They're at your height now."], ["Norb", "So you BELIEVE me."], ["Ms. Quill", "I believe you've been using the globe as a stepstool."]]],
-	["Brad", "paid", "board", [["Brad", "Bro. How does it END?"], ["Norb", "How does what end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
+	["Brad", "paid", "board", [["Brad", "Bro. How does it end?"], ["Norb", "How does what end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
 	["Dot", "paid", "board", [["Dot", "I hear you had a job, hon. How was it?"], ["Norb", "It was a whole DAY, Dot."], ["Dot", "They do come like that."]]],
 	["Wanda", "post", "board", [["Wanda", "Dale can't stop talking about your slides, sugar."], ["Norb", "Finally. Which one?"], ["Wanda", "The otter."], ["Norb", "The otter wasn't PART of it!"], ["Wanda", "I'd have opened with the otter, hon."]]],
 	["Sheriff Buckley", "post", "board", [["Sheriff Buckley", "Your photographs went in the good drawer, son."], ["Norb", "And who's going to look at them in there?"], ["Sheriff Buckley", "Me. It's where I keep the forks."]]],
 	["Mrs. Hendershot", "post", "board", [["Mrs. Hendershot", "I kept the chair, dear."], ["Norb", "That's OUR chair."], ["Mrs. Hendershot", "I know. I've got it written down."]]],
-	["Kiran", "post", "board", [["Kiran", "How'd the presentation go, man?"], ["Norb", "They asked about the CHAIRS."], ["Kiran", "Dude. They asked QUESTIONS? That's huge."]]],
-	["Some Kid", "post", "board", [["Some Kid", "Who won?"], ["Norb", "It was a press conference. It isn't a CONTEST."], ["Some Kid", "My mom says it was the sausages."]]],
+	["Kiran", "post", "board", [["Kiran", "How'd the presentation go, man?"], ["Norb", "They asked about the chairs."], ["Kiran", "Dude. They asked questions? That's huge."]]],
+	["Some Kid", "post", "board", [["Some Kid", "Who won?"], ["Norb", "It was a press conference. It isn't a contest."], ["Some Kid", "My mom says it was the sausages."]]],
 	["Gus", "card", "lane13", [["Gus", "You see Forty Seven, while you were up there?"], ["Norb", "She goes by DENISE now. She's got a parking spot."], ["Gus", "..."], ["Gus", "I always said she'd do well."]]],
 	["Sheriff Buckley", "board", "lane13", [["Sheriff Buckley", "There's a smell out on Route 9, son. I've had six calls."], ["Norb", "It's swamp gas, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Is that what it's like, when I say it?"]]],
 	["Wanda", "board", "lane13", [["Wanda", "We had two fellas in from out of town. Or one. I know I poured a coffee."], ["Norb", "What did they say?"], ["Wanda", "\"No.\" To everything. I asked if they'd like the check. They tipped lovely, though."]]],
@@ -252,32 +252,32 @@ static func word(s: Story, who: String) -> Array:
 
 ## What he turns over on the way from one part to the next, out loud, once each. He has to have been walking for a bit.
 const MULLS := {
-	"sheriff": ["I'm outdoors. In PUBLIC. In another man's pants. This is what the TRUTH costs.", "Is it \"THEY'RE real\", or \"they're REAL\"? I'll only get one shot at it."],
-	"camera": ["Swamp gas. Gas doesn't give you a NUMBER and a seat.", "In focus, he said. They won't hold STILL. That's not my thumb's fault."],
-	"photos": ["A pond, a mailbox, and nine gnomes. Three points. That's a TRIANGLE.", "One for the Sheriff. One for the forum. One for the FRIDGE."],
-	"post": ["Don't run, Norbert. A man running home with a camera's got something to LOSE.", "They'll say, \"Where's the duck?\" And I'll say, \"EXACTLY.\""],
-	"sneak1": ["The carpet's nicer than ours. I'm walking on the EVIDENCE."],
+	"sheriff": ["I'm outdoors. In public. In another man's pants. This is what the TRUTH costs.", "Is it \"THEY'RE real\", or \"they're REAL\"? I'll only get one shot at it."],
+	"camera": ["Swamp gas. Gas doesn't give you a NUMBER and a seat.", "In focus, he said. They won't hold still. That's not my thumb's fault."],
+	"photos": ["A pond, a mailbox, and nine gnomes. Three points. That's a triangle.", "One for the Sheriff. One for the forum. One for the fridge."],
+	"post": ["Don't run, Norbert. A man running home with a camera's got something to lose.", "They'll say, \"Where's the duck?\" And I'll say, \"EXACTLY.\""],
+	"sneak1": ["The carpet's nicer than ours. I'm walking on the evidence."],
 	"sneak2": ["\"B. PLUNKETT.\" In her own handwriting. They must've made her LABEL it."],
 	"cow_plan": ["Carpets. Mattresses. Tupperware. They're not invading us. They're FURNISHING."],
 	"suit": ["A barn's just a basement that's lost its nerve."],
-	"circle": ["I'm half a cow, in the dark, in a maze. If Brad sees this I'll have to MOVE.", "Moo. MOO. ...Moo? It's all in the middle."],
-	"lanyard": ["Walk like a cow. Think like a cow. ...I've had the same thought for a whole MINUTE. It works."],
-	"records": ["My own file. I hope there's a photo. I hope they got the HAT."],
-	"bp_ask": ["B.P. Two letters. It could be anybody with a first name and a last name. That's MOST people.", "Everybody I ask gets a look on their face. It's the same LOOK."],
-	"bp_glass": ["One glass, one ceiling, one o'clock. I've had worse plans. I've had worse GLASSES."],
+	"circle": ["I'm half a cow, in the dark, in a maze. If Brad sees this I'll have to move.", "Moo. MOO. ...Moo? It's all in the middle."],
+	"lanyard": ["Walk like a cow. Think like a cow. ...I've had the same thought for a whole minute. It works."],
+	"records": ["My own file. I hope there's a photo. I hope they got the hat."],
+	"bp_ask": ["B.P. Two letters. It could be anybody with a first name and a last name. That's MOST people.", "Everybody I ask gets a look on their face. It's the same look."],
+	"bp_glass": ["One glass, one ceiling, one o'clock. I've had worse plans. I've had worse glasses."],
 	"plate": ["She writes down every car that goes by. Some people call that nosy. I call it a DATABASE."],
 	"bus": ["I haven't been past the lanes on PURPOSE since the dentist. I was eleven. I still don't know what he was looking for."],
-	"beds": ["All these mattresses, and not one customer. Then who's it all FOR?"],
+	"beds": ["All these mattresses, and not one customer. Then who's it all for?"],
 	"blend": ["A whole minute without explaining anything. My TEETH hurt."],
-	"gas": ["Two hundred and twelve reports. They'll have given me a whole drawer. I hope it's a good DRAWER."],
-	"reading": ["They all left in a LINE. They held the door for each other. That's the neatest panic I ever caused."],
+	"gas": ["Two hundred and twelve reports. They'll have given me a whole drawer. I hope it's a good drawer."],
+	"reading": ["They all left in a line. They held the door for each other. That's the neatest panic I ever caused."],
 	"arrive": ["A plaza, a shuttle, and a parking problem. It's Cleveland, with an extra moon."],
-	"museum": ["Mom's somewhere on this planet with a hot dish. It'll be getting COLD.", "They stand in line here. With GAPS. We could learn from these people."],
-	"mild": ["They've got a Mild Street. We've got a Gravy Boulevard. I'm in no position to JUDGE.", "I should've brought something. You don't show up to a rescue EMPTY HANDED."],
-	"signs": ["Eleven years I've been telling this town to look up. Now it's looking up, and I'd like it to STOP.", "Five names. I've got six friends on the forum, and four of them are me. I'll have to try the REAL ones."],
-	"moonpark": ["The Moon. And I'm in SANDALS."],
-	"moonlost": ["One small step for a man. A whole lot of them for these KNEES."],
-	"moonfuel": ["No wind, no neighbors, nobody at the door. I could live here. I'd need a longer extension CORD."],
+	"museum": ["Mom's somewhere on this planet with a hot dish. It'll be getting cold.", "They stand in line here. With gaps. We could learn from these people."],
+	"mild": ["They've got a Mild Street. We've got a Gravy Boulevard. I'm in no position to judge.", "I should've brought something. You don't show up to a rescue EMPTY HANDED."],
+	"signs": ["Eleven years I've been telling this town to look up. Now it's looking up, and I'd like it to stop.", "Five names. I've got six friends on the forum, and four of them are me. I'll have to try the REAL ones."],
+	"moonpark": ["The Moon. And I'm in sandals."],
+	"moonlost": ["One small step for a man. A whole lot of them for these knees."],
+	"moonfuel": ["No wind, no neighbors, nobody at the door. I could live here. I'd need a longer extension cord."],
 	"moonswitch": ["It's got an OFF switch. The forum's going to want to know who pays the bill."],
 	"moonhome": ["It's only dark. I LIVE in the dark. I've got a lamp, but it's the same idea."],
 }
@@ -286,15 +286,15 @@ const MULL_AT := [9.0, 34.0] # seconds on his feet
 
 ## A cold one: from the basement's own fridge, and from the machine.
 const FIZZ := [
-	["Mountain Fizz. I can hear colors again.", "Eleven left. There's always eleven LEFT.", "That's breakfast.", "It went down the wrong way. It went down EVERY way.", "The grape's still in there. He's part of the fridge now.",
-		"Cold. Loud. GREEN.", "One more, and I'll see the back of my own HEAD.", "Best before... I've put my thumb over it.", "Ahh. My teeth are HUMMING.", "Four of my five food groups. The fifth's tenders."],
-	["It took my dollar and gave me two. Suspicious. Delicious.", "It's warm. It's from a COLD machine. Explain THAT.", "I pressed Lemon. It knew better.", "It hums when I pay. It's the only thing in town that's HAPPY to see my money.",
-		"It rolled out before I'd pressed anything. We've got an understanding.", "Mountain Fizz. Now with more MOUNTAIN.", "It tried to keep my dollar. I ironed it. The machine backed down.", "That one was dented. It's got a story. I drank the story."],
+	["Mountain Fizz. I can hear colors again.", "Eleven left. There's always eleven left.", "That's breakfast.", "It went down the wrong way. It went down EVERY way.", "The grape's still in there. He's part of the fridge now.",
+		"Cold. Loud. GREEN.", "One more, and I'll see the back of my own head.", "Best before... I've put my thumb over it.", "Ahh. My teeth are humming.", "Four of my five food groups. The fifth's tenders."],
+	["It took my dollar and gave me two. Suspicious. Delicious.", "It's warm. It's from a COLD machine. Explain that.", "I pressed Lemon. It knew better.", "It hums when I pay. It's the only thing in town that's HAPPY to see my money.",
+		"It rolled out before I'd pressed anything. We've got an understanding.", "Mountain Fizz. Now with more mountain.", "It tried to keep my dollar. I ironed it. The machine backed down.", "That one was dented. It's got a story. I drank the story."],
 ]
 ## A new hat: turned up in a search, or given to him by somebody.
 const HATTED := [
-	["A HAT. A hat I don't HAVE.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary HEAD.", "Come here. You're safe now. You're with a PROFESSIONAL.", "I only came in to look. I'm leaving with a BRIM.", "It was just lying there. Being a hat. With nobody to be a hat ON.", "That's a good one. I'm going to need a bigger SUNDAY."],
-	["A HAT. For ME.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my HEAD.", "It's official. It's got a BRIM.", "I'd like to thank my head.", "I'll wear it on Sundays. And today.", "Somebody looked at a hat, and thought of ME.", "I don't know what to say. I'll let the hat say it."],
+	["A HAT. A hat I don't have.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a drawer? Monsters.", "Somebody LEFT this. Somebody's walking around with an ordinary head.", "Come here. You're safe now. You're with a professional.", "I only came in to look. I'm leaving with a brim.", "It was just lying there. Being a hat. With nobody to be a hat on.", "That's a good one. I'm going to need a bigger Sunday."],
+	["A HAT. For me.", "It fits. Hats always fit me. It's my one gift.", "I EARNED that. With my head.", "It's official. It's got a brim.", "I'd like to thank my head.", "I'll wear it on Sundays. And today.", "Somebody looked at a hat, and thought of me.", "I don't know what to say. I'll let the hat say it."],
 ]
 
 
@@ -336,9 +336,9 @@ class Fall extends Mini:
 	const ROUNDS := [
 		["ONE: EYES OPEN", 3.2, [[0.0, "Plorb", "Right behind you."], [1.7, "Plorb", "Still right behind you."]], -1.0, ""],
 		["TWO: HE MIGHT SNEEZE", 4.8, [[0.0, "Plorb", "Both arms out. Look at these arms."], [1.4, "Plorb", "Ah. AH. Aaah..."], [3.5, "Plorb", "...No. It went."]], 1.7, "HE'S GOING TO SNEEZE!  %s!  GRAB THE TABLE!"],
-		["THREE: EYES SHUT", 6.8, [[0.0, "Plorb", "Both eyes, please. I can see that one."], [1.5, "Plorb", "Oh, is that where I left my pen?"], [3.0, "Norb", "(That was from over THERE. He's over THERE!)"], [5.0, "Plorb", "Mm? Yes, yes. Arms."]], 3.2, "LOOK!  %s!  JUST A QUICK LOOK!"]]
+		["THREE: EYES SHUT", 6.8, [[0.0, "Plorb", "Both eyes, please. I can see that one."], [1.5, "Plorb", "Oh, is that where I left my pen?"], [3.0, "Norb", "(That was from over there. He's over THERE!)"], [5.0, "Plorb", "Mm? Yes, yes. Arms."]], 3.2, "LOOK!  %s!  JUST A QUICK LOOK!"]]
 	const GRABBED := ["He grabbed the table. The table wasn't ready either.", "That was a sit. Plorb has written down \"sit\".", "He looked. Plorb was right there. Plorb looks hurt."]
-	const CAUGHT := ["Caught. By somebody. On PURPOSE.", "Caught. Bless you. \"I didn't sneeze.\" \"In advance.\"", "Caught. With a pillow. That's where he went. He went for a PILLOW."]
+	const CAUGHT := ["Caught. By somebody. On purpose.", "Caught. Bless you. \"I didn't sneeze.\" \"In advance.\"", "Caught. With a pillow. That's where he went. He went for a pillow."]
 	var n := 0
 	var lean := 0.0
 	var fall := -1.0 # how long he's been going, or he's still holding on
@@ -432,7 +432,7 @@ class Fall extends Mini:
 
 	func _draw() -> void:
 		var use := Controls.key("use")
-		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then touch NOTHING." % use)
+		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then touch nothing." % use)
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("22303a"))
 		for i in 6: draw_rect(Rect2(r.position + Vector2(20 + i * 138, 16), Vector2(126, 250)), Color("2a3a46"))
@@ -457,7 +457,7 @@ class Fall extends Mini:
 		if rest > 0.0:
 			line = said
 			c = UI.GREEN if good else Color("ff8a7a")
-		elif fall < 0.0: line = "Now let GO." if lean >= 1.0 and wait_ < 5.5 else "I AM letting go. This is what it looks like when I let go." if lean >= 1.0 else "Leaning. I'm leaning." if lean > 0.05 else "Again. Everybody gets another one." if again else "One hand on the table. For the TABLE'S sake."
+		elif fall < 0.0: line = "Now let go." if lean >= 1.0 and wait_ < 5.5 else "I AM letting go. This is what it looks like when I let go." if lean >= 1.0 else "Leaning. I'm leaning." if lean > 0.05 else "Again. Everybody gets another one." if again else "One hand on the table. For the TABLE'S sake."
 		else:
 			for q: Array in ROUNDS[n][2]:
 				if fall >= float(q[0]):
@@ -476,7 +476,7 @@ class Fall extends Mini:
 class Snack extends Mini:
 	## He cuts, and the hand behind the curtain picks. Then the other way round. And then there's one chip left, and two people with manners.
 	const V := "The curtain"
-	const PUSH := [["After you.", "No, no. After YOU."], ["I couldn't POSSIBLY.", "But I had the first pick of the sandwich."], ["You're the GUEST.", "...I thought YOU were the guest."]]
+	const PUSH := [["After you.", "No, no. After you."], ["I couldn't possibly.", "But I had the first pick of the sandwich."], ["You're the guest.", "...I thought YOU were the guest."]]
 	var part := 0 # the sandwich, the pickle, the chip
 	var x := 0.3 # the knife, or which half
 	var tall: Array = [] # how thick it is, all the way along
@@ -574,7 +574,7 @@ class Snack extends Mini:
 		Sound.play("tick")
 		if off < Settings.by(0.07, 0.045):
 			got += 1.0
-			speak(V, "They're the SAME. I can't tell which one to be sorry about.")
+			speak(V, "They're the same. I can't tell which one to be sorry about.")
 			poof(area.position + Vector2(440, 220))
 		elif off < 0.14:
 			got += 0.5
@@ -603,7 +603,7 @@ class Snack extends Mini:
 		part += 1
 		if part == 1:
 			x = 0.75
-			speak(V, "My turn to cut. Sorry. My hand does this when there's PEOPLE.")
+			speak(V, "My turn to cut. Sorry. My hand does this when there's people.")
 		elif part == 2: speak("", "One chip left. The LAST chip. Nobody move.")
 		else:
 			end(clampf(got / 3.0, 0.0, 1.0), 0.2)
@@ -619,7 +619,7 @@ class Snack extends Mini:
 		var ok := to > 0.78 and to < 1.0
 		if ok: got += 1.0 / PUSH.size()
 		Sound.play("good" if ok else "bonk", -6.0)
-		speak(V, str(PUSH[pushes][1]) if ok else "OW. That's my elbow. ...After YOU." if to >= 1.0 else "It didn't reach. I'll meet it halfway. ...After YOU.")
+		speak(V, str(PUSH[pushes][1]) if ok else "OW. That's my elbow. ...After you." if to >= 1.0 else "It didn't reach. I'll meet it halfway. ...After you.")
 		pushes += 1
 		back_ = true
 		get_tree().create_timer(1.7, false).timeout.connect(func() -> void: to = 0.0)
@@ -813,7 +813,7 @@ class Stories extends Mini:
 		else: k = maxf(0.0, k - dt * 0.12)
 
 	func _draw() -> void:
-		frame("MOM'S STORIES", "Hold %s to work on the remote. Let go when she stops WATCHING." % Controls.key("use"))
+		frame("MOM'S STORIES", "Hold %s to work on the remote. Let go when she stops watching." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("4a3a40"))
 		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60, 0), Vector2(30, 300)), Color("54424a"))
@@ -894,10 +894,10 @@ class Bore extends Mini:
 	## Each: [the dull one, how it goes on, the other one, what Brad says to that]
 	const PAIRS := [["How the brim of a hat is measured.", "There's the tape method. And there's the CALIPER method. I'll do both.", "The man who ate his own hat.", "He ATE it? Bro. Did he finish it?"],
 		["Who prints our parking signs.", "It's a company in Dayton. They also do \"NO DIVING\".", "What's UNDER our parking signs.", "There's something UNDER them? Chat, are you hearing this?"],
-		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole TRAIN?"],
-		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned YOURSELF? What did you DO?"],
+		["The three kinds of string.", "There's twine. There's cord. And then there's string.", "The string that stopped a train.", "One string? A whole train?"],
+		["My forum's rules, in order.", "Rule one. Rule one has four parts.", "The day I banned myself.", "You banned yourself? What did you DO?"],
 		["Carpet tiles. A timeline.", "Before carpet tiles, there was only carpet.", "The carpet they won't let me describe.", "Okay, but like, what COLOR is it?"],
-		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out.", "They took out a MONTH? Which one? Was it a good one?"],
+		["Which months have five Mondays.", "January does, some years. I've got a list of the years.", "The month they took out.", "They took out a month? Which one? Was it a good one?"],
 		["My chair. Its measurements.", "Seat to floor, eighteen inches. Seat to CEILING, though...", "Who had my chair before me.", "Who had it? Bro. WHO HAD IT?"],
 		["The proper way to wind a cable.", "Over, and under. Over, and under. Over...", "The cable that hums a tune.", "What tune? Hum it. Hum it into the mic."]]
 	const TURNS := 7
@@ -1022,9 +1022,9 @@ class Shot extends Mini:
 	## Take it again, properly. There's a thing he wants in it, and something else that keeps getting in it. And there's always
 	## one more person in the picture. He never mentions her.
 	const WHAT := {
-		"duckpond": ["NO DUCKS", "Get the SIGN in the picture, and no ducks. Press %s.", ["That's a duck.", "Duck.", "Two ducks. They've brought a FRIEND.", "He's POSING now."], "There. A pond, with absolutely nothing in it. CHILLING."],
-		"stevebox": ["THE MAILBOX", "He leans in wherever you point. Lead him away, then whip back. Press %s.", ["AM I IN IT. I HOPED I WAS IN IT.", "I HAVE DONE MY BEST FACE. I HAVE THREE.", "THIS IS MY OUTDOOR FACE.", "SHALL I HOLD THE FLAG. I AM HOLDING THE FLAG."], "\"HUMAN.\" In his own HANDWRITING. And no Steve in it."],
-		"gnome0": ["NINE GNOMES", "It's dark under those hats. Hold %s and keep STILL till it clicks. Mind the sprinkler.", ["Water on the lens. It's the SPRINKLER.", "Now they're all SMEARED. They look like a parade.", "I moved. The gnomes didn't. That's how good they are.", "Drip. Drip."], "Nine gnomes. All looking up. Not ONE of them's told me why."]}
+		"duckpond": ["NO DUCKS", "Get the SIGN in the picture, and no ducks. Press %s.", ["That's a duck.", "Duck.", "Two ducks. They've brought a friend.", "He's POSING now."], "There. A pond, with absolutely nothing in it. CHILLING."],
+		"stevebox": ["THE MAILBOX", "He leans in wherever you point. Lead him away, then whip back. Press %s.", ["AM I IN IT. I HOPED I WAS IN IT.", "I HAVE DONE MY BEST FACE. I HAVE THREE.", "THIS IS MY OUTDOOR FACE.", "SHALL I HOLD THE FLAG. I AM HOLDING THE FLAG."], "\"HUMAN.\" In his own handwriting. And no Steve in it."],
+		"gnome0": ["NINE GNOMES", "It's dark under those hats. Hold %s and keep STILL till it clicks. Mind the sprinkler.", ["Water on the lens. It's the sprinkler.", "Now they're all smeared. They look like a parade.", "I moved. The gnomes didn't. That's how good they are.", "Drip. Drip."], "Nine gnomes. All looking up. Not ONE of them's told me why."]}
 	var view := Vector2(300, 210)
 	var clk := 0.0 # it all stops for a photograph
 	var of := ""
@@ -1143,7 +1143,7 @@ class Shot extends Mini:
 		if hold > 0.0: draw_arc(v.get_center(), 26, -PI / 2, -PI / 2 + TAU * hold, 30, UI.GREEN, 6)
 		draw_rect(r, UI.LINE, false, 2)
 		var steve_talks := of == "stevebox" and rest > 0.0 and not good and said == said.to_upper()
-		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given UP. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
+		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given up. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
 
 	func _grass(a: Vector2, y: float) -> void:
 		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")))
@@ -1285,7 +1285,7 @@ class Herd extends Mini:
 				Sound.play("tick", -12.0, 0.6 + w[3] * 0.12)
 			if clk > w[1] + COWS * w[2] + wide():
 				waves.erase(w)
-				_wrong("You've STOPPED. They've noticed you stopping.")
+				_wrong("You've stopped. They've noticed you stopping.")
 				return
 		if done_ >= WAVES and waves.is_empty(): end(hits / float(WAVES), 0.3)
 
@@ -1315,13 +1315,13 @@ class Herd extends Mini:
 			waves.erase(w)
 			hits += 1
 			done_ += 1
-			said = ["One of 'em's sighed. That's GOOD.", "You're a cow.", "She's leanin' on you. Let her.", "That's it. Don't think."][hits % 4]
+			said = ["One of 'em's sighed. That's good.", "You're a cow.", "She's leanin' on you. Let her.", "That's it. Don't think."][hits % 4]
 			c_ = UI.GREEN
 			Sound.play("good", -8.0)
 			poof(area.position + Vector2(20 + WHERE[4], 190), "", UI.GREEN, 6)
 		elif off < -wide():
 			waves.erase(w)
-			_wrong("Too soon. A cow ain't never EARLY.")
+			_wrong("Too soon. A cow ain't never early.")
 		else:
 			waves.erase(w)
 			_wrong("Other way. Now they're ALL lookin'.")
@@ -1510,7 +1510,7 @@ class Cupboards extends Mini:
 		draw_string(Kit.bold, at + Vector2(-34, -2), "B.P.", HORIZONTAL_ALIGNMENT_CENTER, 68, 17, Color("4a6a8a"))
 
 	func _draw() -> void:
-		frame("NOTHING TO DECLARE", "%s: pick up, put down. Keep both dishes away from where he looks NEXT." % Controls.key("use"))
+		frame("NOTHING TO DECLARE", "%s: pick up, put down. Keep both dishes away from where he looks next." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("b0a8b8"))
@@ -1578,7 +1578,7 @@ class Stairs extends Mini:
 	const FLOOR := 336.0
 	const HIGH := 62.0
 	const ASKS := ["That's Daisy. She'll go anywhere. Nice and steady.", "Pearl likes a look around. When she stops, YOU stop.", "Big June don't wait to be asked. If she drops her head, get it AWAY from her."]
-	const ATE := ["She's ate it. Hold on, I've got more.", "That was the good hay.", "That's her breakfast. This is her LUNCH."]
+	const ATE := ["She's ate it. Hold on, I've got more.", "That was the good hay.", "That's her breakfast. This is her lunch."]
 	var k := 0 # which cow
 	var at_ := 0.0 # how far along she is, and how far along the hay is
 	var hay := 0.16
@@ -1676,7 +1676,7 @@ class Stairs extends Mini:
 		if at_ >= 0.92:
 			gone.append(k)
 			rest = 1.7
-			_say(["That's one. Look at her. She's TINY.", "That's two. Good girl, Pearl.", "And that's June. ...That last one ain't stacked, son. She's just STANDIN' there."][k], UI.GREEN)
+			_say(["That's one. Look at her. She's tiny.", "That's two. Good girl, Pearl.", "And that's June. ...That last one ain't stacked, son. She's just STANDIN' there."][k], UI.GREEN)
 			Sound.play("good")
 
 	func _say(w: String, c: Color) -> void:
@@ -1721,7 +1721,7 @@ class Stairs extends Mini:
 		draw_circle(h + Vector2(3, -4), 4.5, Color.WHITE); draw_circle(h + Vector2(3 + 2.0 * (1.0 - look * 2.0), -4 - look * 2.0), 2.6, Color.BLACK)
 
 	func _draw() -> void:
-		frame("THE WAY DOWN", "%s holds the hay out. Close, but not close enough to EAT." % Controls.key("move"))
+		frame("THE WAY DOWN", "%s holds the hay out. Close, but not close enough to eat." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		draw_rect(r, Color("f0c8a0"))
@@ -1771,7 +1771,7 @@ class Rack extends Mini:
 	var clock := 0.0
 	var drops := 0
 	var down := 0.0
-	var said := "(Arms out. Eyes shut. I'm FURNITURE.)"
+	var said := "(Arms out. Eyes shut. I'm furniture.)"
 	var c_ := UI.TEXT
 
 	func matters() -> int: return 2
@@ -2021,12 +2021,12 @@ class Numberplate extends Mini:
 
 class Envelopes extends Mini:
 	## Evidence goes under the robe. Everything else goes back in the box, before she gets to the gate.
-	const POST := [["THE ELECTRIC COMPANY", "\"Your bill is MINUS nine dollars. Again. Is everybody all right?\"", false, "That's CLASSIFIED."],
+	const POST := [["THE ELECTRIC COMPANY", "\"Your bill is MINUS nine dollars. Again. Is everybody all right?\"", false, "That's classified."],
 		["MATTRESS KING, ROUTE 9", "\"Dear Valued Customer. There's only one of you.\"", true, "She's a customer? She's THE customer?"],
-		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an APOLOGY. ...A small one."],
-		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't BRANSON."],
-		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the DATE.", false, "Still sealed. GOOD."],
-		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take CASSEROLE?"],
+		["BIG PASTA", "\"Buy one, get one. Buy two, get a bigger pot.\"", false, "Big Pasta. I owe you an apology. ...A small one."],
+		["A POSTCARD", "A purple sky. Two moons. \"Bring the tuna. Can't wait. X\"", true, "That isn't branson."],
+		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the date.", false, "Still sealed. GOOD."],
+		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take casserole?"],
 		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
 		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come TUESDAYS.\"", true, "She TOLD me Thursdays."]]
 	var order: Array = []
@@ -2089,7 +2089,7 @@ class Envelopes extends Mini:
 		_put(to)
 
 	func _draw() -> void:
-		frame("MOM'S MAIL", "%s, left or right. Is it EVIDENCE? Mom's on her way." % Controls.key("move"))
+		frame("MOM'S MAIL", "%s, left or right. Is it evidence? Mom's on her way." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Looker.sky(Color("8ec0dc")))
@@ -2132,12 +2132,12 @@ class Aloud extends Mini:
 	const REPORTS := [
 		[["There is a hum under Maple Street.", ["hum", "under"], "Taupe", "It's UNDER us?"],
 			["I asked the road, and the road said nothing.", ["nothing."], "Beige", "That's what WE say."],
-			["And that is exactly what a road would say.", ["exactly", "would"], "Taupe", "It IS. It IS what it'd say."]],
-		[["The mail carrier says he walks alone.", ["says", "alone."], "Taupe", "He SAYS."],
+			["And that is exactly what a road would say.", ["exactly", "would"], "Taupe", "It is. It IS what it'd say."]],
+		[["The mail carrier says he walks alone.", ["says", "alone."], "Taupe", "He says."],
 			["But I found two sets of footprints in the snow.", ["two"], "Beige", "I've gone cold."],
 			["And one of them was skipping.", ["skipping."], "Taupe", "WHO SKIPS?"]],
 		[["Figure one is a perfectly ordinary duck.", ["ordinary", "perfectly"], "Beige", "It never is."],
-			["Figure two is the same duck, from underneath.", ["same", "underneath."], "Taupe", "How did he get UNDERNEATH?"],
+			["Figure two is the same duck, from underneath.", ["same", "underneath."], "Taupe", "How did he get underneath?"],
 			["I drew figure three while I was running.", ["running."], "Beige", "So THAT'S what the lines are."]]]
 	const SMALL := ["the", "a", "is", "of", "and", "i", "in", "he", "but", "that", "from", "one", "there"]
 	var line := 0
@@ -2202,8 +2202,8 @@ class Aloud extends Mini:
 		if not best:
 			who = "Taupe" if l[2] == "Beige" else "Beige"
 			if small != "": remark = "He said \"%s\". Like it OWED him something." % small
-			elif said[line].size(): remark = ["That isn't where I'd have put it. ...It's BETTER.", "I've been reading that one all WRONG.", "Nobody else would've gone for that word."][line]
-			else: remark = ["He's holding back. There's something COMING.", "So QUIET. I can't bear it.", "He just let it lie there. What a PROFESSIONAL."][line]
+			elif said[line].size(): remark = ["That isn't where I'd have put it. ...It's better.", "I've been reading that one all wrong.", "Nobody else would've gone for that word."][line]
+			else: remark = ["He's holding back. There's something coming.", "So quiet. I can't bear it.", "He just let it lie there. What a professional."][line]
 		show_ = Settings.by(2.8, 2.2)
 		Sound.play("good" if best else "tick", -8.0)
 
@@ -2296,7 +2296,7 @@ class Aloud extends Mini:
 ## What it asks, what he can put, and what the receptionist makes of each.
 const FORM := [
 	["visit", "REASON FOR YOUR VISIT", ["Kidnapped", "Business", "Pleasure"], ["Kidnapped. Is that one P or two?", "Which business? ...Never mind. I've put \"hat\".", "Oh! Nobody ever puts pleasure. You get a sticker."]],
-	["enjoyed", "DID YOU ENJOY YOUR EXPERIMENT? (FROM ONE TO GREEN)", ["One", "Three", "Green"], ["One. Out of GREEN. I'm so sorry. I'll be gentle with him.", "Three's a good solid number. It's got a top and a bottom.", "GREEN? Oh, Plorb's going to need a minute."]],
+	["enjoyed", "DID YOU ENJOY YOUR EXPERIMENT? (FROM ONE TO GREEN)", ["One", "Three", "Green"], ["One. Out of green. I'm so sorry. I'll be gentle with him.", "Three's a good solid number. It's got a top and a bottom.", "GREEN? Oh, Plorb's going to need a minute."]],
 	["declare", "ANYTHING TO DECLARE?", ["A hat", "A duck", "The truth"], ["There's no box for a trilby. I'll draw one.", "So THAT'S where it went. Would you put it back, please?", "Is it more than three ounces of truth? You're allowed three ounces."]],
 	["kin", "WHO SHOULD WE CALL, IF IT COMES TO THAT?", ["Mother", "The forum", "Nobody"], ["Yes. ...I mean, IS there one? I'll write that down. For the first time.", "Six people. And four of them live at your address.", "...I'll leave that one open, sir. In pencil."]]]
 ## And what somebody's added by the time it's in his file.
@@ -2442,8 +2442,8 @@ class Likeness extends Mini:
 		["COLORING", "A soft green. You know. Like the good bathroom.", ["Green", "Pink", "Beige"], 0],
 		["HAIR", "She had MY hair. I said, where did you get that? She said, just now.", ["A hat", "Mom's", "None"], 1],
 		["MOUTH", "Such a nice smile. I don't think anybody'd told her how many teeth.", ["Stern", "None", "A smile"], 2],
-		["WEARING", "My apron. Well, I'd said, if you're STAYING.", ["An apron", "A suit", "A cape"], 0]]
-	const NO := ["Son, that's ME.", "That's the fella from the bank.", "That's just a man. I've got a drawer of those.", "Your mother wouldn't have given that one a RIDE.", "Now it looks like it wants a loan."]
+		["WEARING", "My apron. Well, I'd said, if you're staying.", ["An apron", "A suit", "A cape"], 0]]
+	const NO := ["Son, that's me.", "That's the fella from the bank.", "That's just a man. I've got a drawer of those.", "Your mother wouldn't have given that one a ride.", "Now it looks like it wants a loan."]
 	var n := 0
 	var pick := 0
 	var on: Array = [0, 1, 0, 0, 1] # what's on the paper

@@ -6,19 +6,19 @@ extends RefCounted
 ## Sides.sub("sd_ticket"): form (he's asked at City Hall), plate (what's on it, from 1), won (it's thrown out), how (the inspection, 0 to 1), k, t.
 
 const SIDE := {"id": "sd_ticket", "n": 2.9, "title": "Left Standing", "sticker": "question",
-	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I don't have a CAR.",
-	"truth": "I've always wanted to meet whoever makes the rules around here. He's got very good HANDWRITING."}
+	"lead": "It's a parking ticket. \"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT.\" I don't have a car.",
+	"truth": "I've always wanted to meet whoever makes the rules around here. He's got very good handwriting."}
 const HIM := "Officer Tweed"
 const CLERK := "Roberta"
 const DOT := "Dot"
 const NAMES := {HIM: "b8c0e8"}
 const LOOKS := {HIM: {"skin": "a87a5a", "hair": "2e2a2a", "hair_style": "short", "beard": "tache", "top": "3a4a78", "legs": "2a3048", "hat": "cap", "hat_c": "2a3458", "badge": true, "tie": "1e2230", "tall": 1.12, "wide": 0.86}}
 const FACTS := ["The first parking meter was in Oklahoma City, in 1935. It was a nickel. The first guy to get a ticket was a REVEREND. He said he'd gone to get change.",
-	"A meter maid walks ten miles a day, and everybody she meets is LATE.", "A stop sign's got eight sides so you can tell it from BEHIND. Somebody thought about the people behind it."]
+	"A meter maid walks ten miles a day, and everybody she meets is late.", "A stop sign's got eight sides so you can tell it from behind. Somebody thought about the people behind it."]
 const AT := [72.4, 36.7]
 const PLATES := ["NOTACAR", "HAT 1", "TRUTH 88"]
 const PLATED := [
-	[["Norb", "\"NOT A CAR.\""], [DOT, "Won't fit. I can give you \"NOTACAR\"."], ["Norb", "That looks like a kind of CAR."], [DOT, "Italian."]],
+	[["Norb", "\"NOT A CAR.\""], [DOT, "Won't fit. I can give you \"NOTACAR\"."], ["Norb", "That looks like a kind of car."], [DOT, "Italian."]],
 	[["Norb", "\"HAT 1.\""], [DOT, "One. You sure?"], ["Norb", "Is there another one?"], [DOT, "Somebody's got \"HAT 2\". They've been waiting."]],
 	[["Norb", "\"TRUTH 88.\""], [DOT, "What's the eighty-eight for?"], ["Norb", "There were eighty-seven others."], [DOT, "Well, somebody's got to go last."]],
 ]
@@ -27,15 +27,15 @@ const NO := [
 	[[HIM, "That's a repair, sir. That's not a defense."]],
 	[["Norb", "HONK."], [HIM, "Very nice. Clear tone. It's still twelve dollars."]],
 ]
-const ROAD := ["A man waved me through. I've never been waved THROUGH before.", "Somebody honked at me. I honked BACK. It's a whole language.", "I signaled. Left arm. There was nobody there. That's when it COUNTS.",
-	"I stopped at the corner. A squirrel went first. We both nodded.", "There's chalk on my shoe again. I only stopped to read a LEAF.", "A little kid said, \"Look, Mom, a TRUCK.\" I sat up straighter."]
+const ROAD := ["A man waved me through. I've never been waved THROUGH before.", "Somebody honked at me. I honked back. It's a whole language.", "I signaled. Left arm. There was nobody there. That's when it counts.",
+	"I stopped at the corner. A squirrel went first. We both nodded.", "There's chalk on my shoe again. I only stopped to read a leaf.", "A little kid said, \"Look, Mom, a TRUCK.\" I sat up straighter."]
 const AFTER := [
-	[[HIM, "Move along, sir."], ["Norb", "I'm IDLING."], [HIM, "So you are."]],
+	[[HIM, "Move along, sir."], ["Norb", "I'm idling."], [HIM, "So you are."]],
 	[["Norb", "Who paid for all that time on the meter?"], [HIM, "I do the chalk, sir. I don't do the dimes."], ["Norb", "Did you see anybody?"], [HIM, "It's always somebody who's just leaving."]],
-	[[HIM, "I ticketed a van on Friday."], ["Norb", "A VAN? What color? Where IS it?"], [HIM, "It moved."], ["Norb", "...They always DO."]],
+	[[HIM, "I ticketed a van on Friday."], ["Norb", "A VAN? What color? Where is it?"], [HIM, "It moved."], ["Norb", "...They always do."]],
 	[["Norb", "Do you ever let anybody off?"], [HIM, "My mother."], ["Norb", "Really?"], [HIM, "Half."]],
 ]
-const METER := ["\"PAID TILL 2041.\" I've got a SPOT. I've never had a spot.", "I stood here for a while. Nobody asked me why. It's PAID for.", "I put in a dime. It gave it back. It's got enough of mine."]
+const METER := ["\"PAID TILL 2041.\" I've got a spot. I've never had a spot.", "I stood here for a while. Nobody asked me why. It's PAID for.", "I put in a dime. It gave it back. It's got enough of mine."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -48,16 +48,16 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	if has("won"): return {"hint": "I'm a free vehicle. I just want one more look at that meter. I never put anything IN it.", "at": "sd_ticket"}
 	var hall := "@" + CLERK if Game.me == null or Game.me.place.key != "pudding" or Game.me.place.folk.has(CLERK) else SdStand.front(CLERK)
-	if plate(): return {"hint": "I've got a plate. Now I can go back to City Hall, and prove I'm not a CAR. (8 to 5.)", "at": hall}
+	if plate(): return {"hint": "I've got a plate. Now I can go back to City Hall, and prove I'm not a car. (8 to 5.)", "at": hall}
 	if has("form"): return {"hint": "To prove I'm not a car, I've got to BE one. So I need an inspection. Dot does those, at the Gulp 'n' Go.", "at": "@" + DOT}
-	return {"hint": "I'm contesting it. That's City Hall. It's open 8 to 5. I'll go on the SIDEWALK.", "at": hall}
+	return {"hint": "I'm contesting it. That's City Hall. It's open 8 to 5. I'll go on the sidewalk.", "at": hall}
 
 
 static func got() -> Array:
 	var l: Array = ["\"LEFT STANDING: TWO HOURS, TEN MINUTES.\" I was WATCHING something."]
-	if has("form"): l.append("Only a vehicle can contest a parking ticket. It's airtight. Whoever wrote that knew what he was DOING.")
+	if has("form"): l.append("Only a vehicle can contest a parking ticket. It's airtight. Whoever wrote that knew what he was doing.")
 	if plate(): l.append("My plate's %s. Dot's sheet says: pulls to the left, horn works, idles a little high." % PLATES[plate() - 1])
-	if has("won"): l.append("It's called the Plunkett Rule. It was about a VAN.")
+	if has("won"): l.append("It's called the Plunkett Rule. It was about a van.")
 	return l
 
 
@@ -119,7 +119,7 @@ static func use(s: Story, id: String) -> bool:
 		s.g.bark(Fresh.of(METER))
 	elif not Sides.on(SIDE.id): await _ticket(s)
 	elif has("won"): await _paid(s)
-	else: s.g.bark("I'm keeping MOVING. I'm walking in place. You can't chalk a man who's walking in PLACE.")
+	else: s.g.bark("I'm keeping moving. I'm walking in place. You can't chalk a man who's walking in place.")
 	return true
 
 
@@ -139,13 +139,13 @@ static func _ticket(s: Story) -> void:
 	var p := g.place
 	g.lock()
 	Sound.play("paper")
-	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "I don't have a CAR."]])
+	await g.talk([["Norb", "There's a parking ticket on this meter."], ["Norb", "\"VEHICLE: LARGE. BLACK. MAKE: PLUNKETT. LEFT STANDING: TWO HOURS, TEN MINUTES.\""], ["Norb", "I don't have a car."]])
 	Sound.play("beep")
 	var him := _him(p, g.norb.position + Vector3(1.7, 0, 0.3), 270)
 	g.face(him, g.norb)
 	g.face(g.norb, him)
-	await g.talk([[HIM, "Is this your vehicle, sir?"], ["Norb", "Where?"], [HIM, "Under your hat."], ["Norb", "That's ME. I'm a PERSON."], [HIM, "That's for the city to decide. I only do the chalk."], ["Norb", "...There's chalk on my SHOE."],
-		[HIM, "Two hours and ten minutes, right there on that spot. I went and had a sandwich. I came back. You'd blinked once."], ["Norb", "I was WATCHING something."], [HIM, "That's twelve dollars. Or you can contest it, at City Hall."], ["Norb", "I'm going to contest it so HARD."], [HIM, "Careful pulling out."]])
+	await g.talk([[HIM, "Is this your vehicle, sir?"], ["Norb", "Where?"], [HIM, "Under your hat."], ["Norb", "That's me. I'm a person."], [HIM, "That's for the city to decide. I only do the chalk."], ["Norb", "...There's chalk on my shoe."],
+		[HIM, "Two hours and ten minutes, right there on that spot. I went and had a sandwich. I came back. You'd blinked once."], ["Norb", "I was WATCHING something."], [HIM, "That's twelve dollars. Or you can contest it, at City Hall."], ["Norb", "I'm going to contest it so hard."], [HIM, "Careful pulling out."]])
 	p.drop(HIM)
 	p.remove("sd_ticket")
 	Sides.begin(g, SIDE.id)
@@ -155,11 +155,11 @@ static func _ticket(s: Story) -> void:
 
 static func _form(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I don't HAVE a plate. That's the whole POINT."],
+	await g.talk([["Norb", "I'm here to contest a parking ticket. I'm not a car."], [CLERK, "Have you got proof?"], ["Norb", "LOOK at me."], [CLERK, "I see all sorts, hon. That's form 22. What's your plate number?"], ["Norb", "I don't HAVE a plate. That's the whole point."],
 		[CLERK, "Then I can't open the file. Only a vehicle can contest a parking ticket."], ["Norb", "So, to prove I'm not a car..."], [CLERK, "You'd have to be one."], ["Norb", "..."],
-		["Norb", "That's airtight. There isn't a gap in it ANYWHERE. Who WROTE this?"], [CLERK, "I'd have to look it up. You go and get your inspection. Dot does those, at the Gulp 'n' Go."]])
+		["Norb", "That's airtight. There isn't a gap in it anywhere. Who WROTE this?"], [CLERK, "I'd have to look it up. You go and get your inspection. Dot does those, at the Gulp 'n' Go."]])
 	sub()["form"] = 1
-	Sides.found(g, SIDE.id, "To prove I'm not a car, I have to be one. I need an INSPECTION.")
+	Sides.found(g, SIDE.id, "To prove I'm not a car, I have to be one. I need an inspection.")
 
 
 static func _inspect(s: Story) -> void:
@@ -172,11 +172,11 @@ static func _inspect(s: Story) -> void:
 		g.loose()
 		return
 	sub()["how"] = how
-	await g.talk([[DOT, "You pull to the left."], ["Norb", "That's my good EAR."], [DOT, "Horn works. Wipers are a disgrace." if how < 0.95 else "Horn works. Best wipers I've seen on a man."], [DOT, "And you idle a little high."], ["Norb", "I do what?"], [DOT, "When you're standing still. You hum."], ["Norb", "That's THINKING."], [DOT, "Well, it's on the sheet. I signed it. You pass."],
+	await g.talk([[DOT, "You pull to the left."], ["Norb", "That's my good ear."], [DOT, "Horn works. Wipers are a disgrace." if how < 0.95 else "Horn works. Best wipers I've seen on a man."], [DOT, "And you idle a little high."], ["Norb", "I do what?"], [DOT, "When you're standing still. You hum."], ["Norb", "That's thinking."], [DOT, "Well, it's on the sheet. I signed it. You pass."],
 		[DOT, "What do you want on your plate?"]])
 	var i := await g.ask(PLATES)
 	g.hush()
-	await g.talk(PLATED[i] + [[DOT, "Hold still. It's just the two screws."], ["Norb", "Screws?"], [DOT, "Into the COAT."]])
+	await g.talk(PLATED[i] + [[DOT, "Hold still. It's just the two screws."], ["Norb", "Screws?"], [DOT, "Into the coat."]])
 	Sound.play("whir")
 	sub()["plate"] = i + 1
 	_screw(g)
@@ -191,10 +191,10 @@ static func _court(s: Story) -> void:
 	var g := s.g
 	var p := g.place
 	g.lock()
-	await g.talk([[CLERK, "Plate?"], ["Norb", "It's on my BACK."], [CLERK, "\"%s.\" There you are. You're in the system. And what grounds are you contesting on?" % PLATES[plate() - 1]], ["Norb", "I'm not a CAR."], [CLERK, "You've got a plate, hon."], ["Norb", "You TOLD me to get a plate!"], [CLERK, "And an inspection. You passed."], ["Norb", "..."],
-		["Norb", "I want to know who wrote this LAW."], [CLERK, "I looked it up for you. It's called the Plunkett Rule."], ["Norb", "The what?"],
+	await g.talk([[CLERK, "Plate?"], ["Norb", "It's on my back."], [CLERK, "\"%s.\" There you are. You're in the system. And what grounds are you contesting on?" % PLATES[plate() - 1]], ["Norb", "I'm not a car."], [CLERK, "You've got a plate, hon."], ["Norb", "You TOLD me to get a plate!"], [CLERK, "And an inspection. You passed."], ["Norb", "..."],
+		["Norb", "I want to know who wrote this law."], [CLERK, "I looked it up for you. It's called the Plunkett Rule."], ["Norb", "The what?"],
 		[CLERK, "\"Nothing's to be left standing on a public street for over two hours, if nobody can say what it's DOING there.\" You wrote in about it. Nineteen times."], ["Norb", "That was about a VAN!"], [CLERK, "They never did find a van. But they all said it was a beautiful letter."], ["Norb", "..."],
-		["Norb", "It IS good. I used a RULER."]])
+		["Norb", "It IS good. I used a ruler."]])
 	Sound.play("beep")
 	var him := _him(p, g.norb.position + Vector3(-1.4, 0, 0.5), 90)
 	g.face(him, g.norb)
@@ -205,36 +205,36 @@ static func _court(s: Story) -> void:
 	boot.position = Vector3(0.13, 0.0, 0.05)
 	g.norb.add_child(boot)
 	g.cam(g.norb.position, 5.0)
-	await g.talk([["Norb", "He's put a BOOT on me! It's YELLOW!"], [HIM, "You'll need to move it."], ["Norb", "I can't move it! You've put a BOOT on!"], [HIM, "People do say that."],
-		["Norb", "There's a way out. There's got to be. I ALWAYS leave myself a way out."], [CLERK, "There's a line at the bottom, in smaller writing. \"Unless its engine's running. Then it's only passing through.\""], ["Norb", "...I need Dot's SHEET."]])
+	await g.talk([["Norb", "He's put a boot on me! It's YELLOW!"], [HIM, "You'll need to move it."], ["Norb", "I can't move it! You've put a BOOT on!"], [HIM, "People do say that."],
+		["Norb", "There's a way out. There's got to be. I ALWAYS leave myself a way out."], [CLERK, "There's a line at the bottom, in smaller writing. \"Unless its engine's running. Then it's only passing through.\""], ["Norb", "...I need Dot's sheet."]])
 	for n in 8:
 		var i := await g.ask(SHEET)
 		if g.robot and n > 1: i = 2
 		g.hush()
 		if i == 2: break
 		await g.talk(NO[i])
-	await g.talk([["Norb", "\"IDLES A LITTLE HIGH.\" It's SIGNED. There's a thumbprint on it. I HUM."], ["Norb", "I was never PARKED! I was RUNNING! The whole two hours and ten minutes!"], [HIM, "..."], [HIM, "Hum something."], ["Norb", "Hmm hmm hm-hmmm."], [HIM, "..."], [HIM, "That's an engine."]])
+	await g.talk([["Norb", "\"IDLES A LITTLE HIGH.\" It's signed. There's a thumbprint on it. I hum."], ["Norb", "I was never PARKED! I was RUNNING! The whole two hours and ten minutes!"], [HIM, "..."], [HIM, "Hum something."], ["Norb", "Hmm hmm hm-hmmm."], [HIM, "..."], [HIM, "That's an engine."]])
 	boot.queue_free()
 	Sound.play("clunk")
 	g.norb.pose = "cheer"
-	await g.talk([[HIM, "I never saw anybody beat the Plunkett Rule."], ["Norb", "Nobody knows it like I DO."], [HIM, "Drive safely, sir."]])
+	await g.talk([[HIM, "I never saw anybody beat the Plunkett Rule."], ["Norb", "Nobody knows it like I do."], [HIM, "Drive safely, sir."]])
 	g.norb.pose = "stand"
 	p.drop(HIM)
 	g.face(g.norb, p.folk.get(CLERK))
-	await g.talk([[CLERK, "That's your ticket thrown out. I can take you off the books, too, and you'd be a person again. It's four dollars."], ["Norb", "What do I get if I stay a CAR?"], [CLERK, "You can use the drive-thru."], ["Norb", "Leave it how it IS."]])
+	await g.talk([[CLERK, "That's your ticket thrown out. I can take you off the books, too, and you'd be a person again. It's four dollars."], ["Norb", "What do I get if I stay a car?"], [CLERK, "You can use the drive-thru."], ["Norb", "Leave it how it is."]])
 	sub()["won"] = true
 	g.cam_back()
 	g.loose()
-	Sides.found(g, SIDE.id, "Thrown out. I beat the best law in town, and it was MINE.")
+	Sides.found(g, SIDE.id, "Thrown out. I beat the best law in town, and it was mine.")
 
 
 ## The one thing nobody's explained.
 static func _paid(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "The plate's in my pocket. It's for EMERGENCIES."], ["Norb", "I never put a dime in this. So how come it isn't flashing?"], ["Norb", "...There's time on it. That's not minutes. That isn't HOURS."], ["Norb", "\"PAID TILL 2041.\""]])
+	await g.talk([["Norb", "The plate's in my pocket. It's for emergencies."], ["Norb", "I never put a dime in this. So how come it isn't flashing?"], ["Norb", "...There's time on it. That's not minutes. That isn't hours."], ["Norb", "\"PAID TILL 2041.\""]])
 	Sound.play("ding", -8.0)
-	await g.talk([["Norb", "It's all in dimes. You can see them through the little window. They go all the way DOWN."], ["Norb", "Somebody's been paying for me to stand here."], ["Norb", "..."], ["Norb", "Well, I'm not going to WASTE it."]])
+	await g.talk([["Norb", "It's all in dimes. You can see them through the little window. They go all the way down."], ["Norb", "Somebody's been paying for me to stand here."], ["Norb", "..."], ["Norb", "Well, I'm not going to WASTE it."]])
 	g.norb.turn(0.0)
 	g.cam(g.norb.position + Vector3(0, 0.3, 0), 13.0)
 	await g.wait(2.6)

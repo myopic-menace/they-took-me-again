@@ -75,16 +75,16 @@ const TALKS := {
 		["We're first in line for the crosswalk.", ">There ISN'T a line.", "Then we're making excellent time."],
 		["Thirty years I flew. Cleveland to Dayton.", ">What was it LIKE up there?", "Cleveland was on the left."],
 		["If you look to your right, you'll see a garage.", ">What's in it?", "We don't have that information at this time."],
-		["We're expecting a few bumps by the driveways. Please stay seated.", ">I'm STANDING.", "Yes, sir. We've discussed it up front."]],
+		["We're expecting a few bumps by the driveways. Please stay seated.", ">I'm standing.", "Yes, sir. We've discussed it up front."]],
 	"Real Estate Agent": [
 		["That house has a lot of potential.", ">What's wrong with it?", "It's next to a house with more."],
 		["I've sold that one twice. Same couple.", ">Why'd they buy it back?", "They missed the closet."],
-		["What are you looking for in a home?", ">A second EXIT.", "I'll put \"open floor plan.\""],
+		["What are you looking for in a home?", ">A second exit.", "I'll put \"open floor plan.\""],
 		["I've got a two bedroom with a view.", ">A view of what?", "The house you wanted."]],
 	"Retired Crossing Guard": [
 		["I've been retired for nine years.", ">You're still wearing the orange.", "Nobody's told the cars."],
 		["You cross like somebody who was taught.", ">My MOM taught me.", "You tell her it took."],
-		["I stopped a parade once. The whole thing. Tubas and all.", ">What FOR?", "One duckling. They sent me a thank you card. It wasn't from the parade."],
+		["I stopped a parade once. The whole thing. Tubas and all.", ">What for?", "One duckling. They sent me a thank you card. It wasn't from the parade."],
 		["You want to wear something light if you're walking after dark.", ">The coat's SUPPOSED to be dark.", "It works, hon. That's my point."]],
 	"Substitute Teacher": [
 		["I'm taking attendance. Say \"here.\"", ">Here.", "Thank you. That's everybody."],
@@ -97,10 +97,10 @@ const TALKS := {
 		["They asked if I work well with others.", ">What did you say?", "I asked the man next to me. He said yes. We're both through to the next round."],
 		["I got the job.", ">Which ONE?", "They're going to call me back about that part."]],
 	"Woman Who's New Here": [
-		["We moved in a month ago. I've found the kitchen.", ">What ELSE?", "That's been plenty."],
-		["A lady brought us a pie. Do I have to give the dish back?", ">Is there a name on it?", "On the bottom. In marker.", ">Then she's WAITING."],
+		["We moved in a month ago. I've found the kitchen.", ">What else?", "That's been plenty."],
+		["A lady brought us a pie. Do I have to give the dish back?", ">Is there a name on it?", "On the bottom. In marker.", ">Then she's waiting."],
 		["Where does everybody get their light bulbs?", ">You ask your Mom.", "My mom's in Akron.", ">That's a long way to go for a bulb."],
-		["Somebody told me this was Spoon Street.", ">It's a LANE.", "I thought she was being friendly. Now I don't know what to think."]],
+		["Somebody told me this was Spoon Street.", ">It's a Lane.", "I thought she was being friendly. Now I don't know what to think."]],
 	"Teenager": [
 		["My mom said go outside.", ">And?", "This is it. This is outside."],
 		["What are you doing?", ">INVESTIGATING.", "Cool.", ">...Do you really think so?", "I already said it."],
@@ -108,14 +108,14 @@ const TALKS := {
 		["I had a hat like that.", ">What happened to it?", "I saw a picture."]],
 	"Woman With A Petition": [
 		["Would you sign this? It's for a crosswalk.", ">There's a crosswalk right there.", "It's four inches too far to the left."],
-		["I need one more name.", ">You can have MINE.", "I have yours. You signed for the other side, too."],
+		["I need one more name.", ">You can have mine.", "I have yours. You signed for the other side, too."],
 		["They moved the crosswalk.", ">You WON!", "Four inches too far to the right."],
 		["This one's a petition to have fewer petitions.", ">How's it going?", "Everybody signed. We're on page nine."]],
 	"Piano Tuner": [
 		["Your left sandal's flat.", ">It's SUPPOSED to be flat.", "I meant the note."],
 		["I tuned a doorbell this morning.", ">Did they ask you to?", "They'll thank me when somebody visits."],
 		["Every street's in a key. This one's in D.", ">WHY?", "Refrigerators, mostly."],
-		["I have perfect pitch. I've been to one birthday party.", ">What HAPPENED?", "Forty people. Forty keys. I had the cake to go."]],
+		["I have perfect pitch. I've been to one birthday party.", ">What happened?", "Forty people. Forty keys. I had the cake to go."]],
 	"Grandpa With A Thermos": [
 		["I filled this at six this morning. Go on. Guess.", ">Is it still hot?", "It's a good thermos."],
 		["My wife gave me this the year we met.", ">That's a long time for a thermos.", "It's on its third lid. We're still on our first argument."],
@@ -123,9 +123,9 @@ const TALKS := {
 		["My grandson got me a mug that keeps itself warm. You plug it in.", ">Do you use it?", "I keep pencils in it. They're very comfortable."]],
 	"Night Nurse": [
 		["I just came off a double.", ">A double what?", "You're sweet. A double shift."],
-		["You're out late. Did you eat something?", ">I had a PRETZEL.", "That's a bread. I asked about dinner."],
+		["You're out late. Did you eat something?", ">I had a pretzel.", "That's a bread. I asked about dinner."],
 		["A man came in with a key ring stuck on his finger.", ">What was the key to?", "His car. He drove himself in. I've been thinking about it all night."],
-		["Take your pulse for me. Two fingers, on the wrist.", ">It's going THUD.", "That's the one we like."]],
+		["Take your pulse for me. Two fingers, on the wrist.", ">It's going thud.", "That's the one we like."]],
 	"Man Walking Backwards": [
 		["It's for my knees. The doctor said to do the opposite of whatever I was doing.", ">What were you doing?", "This, but the other way."],
 		["People wave at you after you've gone by. You'd never know it, walking the regular way.", ">That's the best INTEL I've had all week."],
@@ -142,8 +142,8 @@ const TALKS := {
 		["I've got a tomato the size of a softball.", ">Can I see it?", "It's resting."],
 		["I talk to my plants. My sister says they can't hear me.", ">What do the plants say?", "They think she should call more."]],
 	"Boy Selling Candy Bars": [
-		["Do you want to buy a candy bar? It's for band.", ">What do you PLAY?", "If we sell enough, the tuba."],
-		["My mom bought ten.", ">That's a good START.", "She ate them. Now she wants to know who's behind this."],
+		["Do you want to buy a candy bar? It's for band.", ">What do you play?", "If we sell enough, the tuba."],
+		["My mom bought ten.", ">That's a good start.", "She ate them. Now she wants to know who's behind this."],
 		["I sold one! To a man in a suit.", ">What did he say?", "He asked if we were hiring."],
 		["I'm getting the tuba.", ">You sold them?", "There was one in a closet at school. Nobody had looked."]],
 	"Baker On The Early Shift": [
@@ -152,31 +152,31 @@ const TALKS := {
 		["You smell that? That's nothing yet.", ">When's it something?", "About five fifteen."],
 		["I know what everybody in this town has for breakfast. I'd never say.", ">What do I have?", "Two rolls. One's for later. There's never been a later."]],
 	"Mail Carrier": [
-		["People think it's the dogs.", ">It ISN'T?", "It's the gravel. Nobody warns you about gravel."],
+		["People think it's the dogs.", ">It isn't?", "It's the gravel. Nobody warns you about gravel."],
 		["You're 300 Maple.", ">Who told you that?", "It's on your mailbox."],
 		["I read the postcards. We all do.", ">What do they say?", "The weather's nice. It's always nice. You'd think one person would get rain."],
 		["Somebody on my route gets a letter from Norway every week.", ">What's in Norway?", "A dentist. It's a long story, and I've only read the outside."]],
 	"Bus Driver Off Duty": [
-		["I drive all day, and then I walk home.", ">There's a BUS.", "I know who's driving it."],
+		["I drive all day, and then I walk home.", ">There's a bus.", "I know who's driving it."],
 		["Forty one years old, and I've never been asked where I'm going.", ">Where are you going?", "...Huh. Home, I guess. Thank you."],
-		["A lady got on this morning with a grandfather clock.", ">Did it need a TICKET?", "Senior rate."],
-		["I still pull over every four blocks.", ">You're WALKING.", "Somebody might want to get on."]],
+		["A lady got on this morning with a grandfather clock.", ">Did it need a ticket?", "Senior rate."],
+		["I still pull over every four blocks.", ">You're walking.", "Somebody might want to get on."]],
 }
 ## What's going around: each is told five times, by five people. [what's said, what Norb says]
 const RUMORS := [
 	[["Somebody on Syrup Street bought a second mop.", "What's wrong with the one they had?"], ["There are four mops in that house on Syrup Street. Nobody's seen the floor.", "That's a mop for every corner."], ["They're opening a mop store on Syrup Street. The sign's been ordered.", "Who's going to buy ALL those mops?"],
-		["The mop store on Syrup Street is closing. It's a shame. It was a landmark.", "It never OPENED."], ["The last mop went to a man on Butter Street. He's got two now.", "...It's starting again."]],
-	[["The bench on Custard Street has moved six inches.", "Which WAY?"], ["That bench is halfway down Custard Street by now. It only goes at night.", "I'd do the SAME."], ["They want the bench to run for council. It's a good listener.", "I'd have to hear where it stands on the issues."],
+		["The mop store on Syrup Street is closing. It's a shame. It was a landmark.", "It never opened."], ["The last mop went to a man on Butter Street. He's got two now.", "...It's starting again."]],
+	[["The bench on Custard Street has moved six inches.", "Which way?"], ["That bench is halfway down Custard Street by now. It only goes at night.", "I'd do the same."], ["They want the bench to run for council. It's a good listener.", "I'd have to hear where it stands on the issues."],
 		["The bench lost by two votes. It took it very well.", "It's hard to TELL, with a bench."], ["The bench never moved. Somebody measured. It was the sidewalk.", "That's what I'd have said. If I'd thought of it."]],
 	[["A family moved in on Waffle Street. They've got nine lamps.", "NINE? What are they looking for?"], ["The lamp people had an electrician over. He stayed for dinner.", "What did they serve?"], ["The electrician lives there now. They gave him his own lamp.", "Did they give him a key?"],
-		["They're down to eight lamps. He took his to work with him.", "I'd want a RECEIPT."], ["It's one lamp. It was only ever one lamp. They've got mirrors.", "...That's how you make it look like somebody's home."]],
+		["They're down to eight lamps. He took his to work with him.", "I'd want a receipt."], ["It's one lamp. It was only ever one lamp. They've got mirrors.", "...That's how you make it look like somebody's home."]],
 	[["A man on Pickle Street got a letter with no stamp on it.", "Then somebody brought it on foot."], ["It was from next door. He won't say what was in it.", "That means it was good."], ["He wrote back. They've been writing to each other for a week. They wave, too.", "They could talk. There's a fence. That's what it's for."],
 		["They're finally going to meet. They've picked a restaurant in Toledo.", "They live NEXT DOOR."], ["It didn't go well. They're back to letters. They're both much happier.", "Some people are better on paper."]],
-	[["Somebody put raisins in the potato salad at the block party.", "On PURPOSE?"], ["It's down to three people. One of them was seen with a raisin.", "One raisin's not proof. It takes a box."], ["All three of them confessed. Nobody believes any of them.", "I'd have to see them all in a row."],
-		["They weren't raisins. They were olives. Somebody needs glasses, and it's being passed along very gently.", "WHO needs glasses?"], ["Now everybody wants the olives in it. There's a list.", "Put me DOWN."]],
-	[["A man got the wrong haircut. It was supposed to be somebody else's.", "How do you give it back?"], ["The man it belonged to saw it from across the street. He knew it right away.", "You WOULD."], ["They've worked it out. They're each getting it every other month.", "That's very ADULT of them."],
+	[["Somebody put raisins in the potato salad at the block party.", "On purpose?"], ["It's down to three people. One of them was seen with a raisin.", "One raisin's not proof. It takes a box."], ["All three of them confessed. Nobody believes any of them.", "I'd have to see them all in a row."],
+		["They weren't raisins. They were olives. Somebody needs glasses, and it's being passed along very gently.", "WHO needs glasses?"], ["Now everybody wants the olives in it. There's a list.", "Put me down."]],
+	[["A man got the wrong haircut. It was supposed to be somebody else's.", "How do you give it back?"], ["The man it belonged to saw it from across the street. He knew it right away.", "You would."], ["They've worked it out. They're each getting it every other month.", "That's very ADULT of them."],
 		["There are five of them with that haircut now. They've started a softball team.", "How do they tell who's on second?"], ["They've never lost a game. The other side can't tell who's on second, either.", "That's not cheating. That's grooming."]],
-	[["There's a man in a long coat going around asking questions.", "What KIND of questions?"], ["He's very tall, the man in the coat. They say he never sleeps.", "He sounds like a PROFESSIONAL."], ["I heard there are two of them, in coats. One of them does the talking.", "Which one's got the hat?"],
+	[["There's a man in a long coat going around asking questions.", "What KIND of questions?"], ["He's very tall, the man in the coat. They say he never sleeps.", "He sounds like a professional."], ["I heard there are two of them, in coats. One of them does the talking.", "Which one's got the hat?"],
 		["He cracked something wide open in Dayton. They gave him his own parking space.", "I'd like to MEET this man."], ["It's you, isn't it? The man in the coat. I heard you were taller.", "That's part of the cover."]],
 ]
 const MEDALS := {"lf_vine": ["A Reliable Source", "Everything I know, I heard from somebody. That's called a network.", "Hear seven rumors through to the end."]}

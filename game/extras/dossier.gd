@@ -258,7 +258,7 @@ class Page extends Mini:
 		var words := "%d %s on file" % [who.size(), "person" if who.size() == 1 else "people"]
 		text(area.position + Vector2(196, 39), words, 20, UI.DIM)
 		if who.is_empty():
-			middle(area.get_center(), "Nobody yet. I should go UPSTAIRS.", 26, UI.TEXT, Kit.hand)
+			middle(area.get_center(), "Nobody yet. I should go upstairs.", 26, UI.TEXT, Kit.hand)
 			sheet.hide()
 			return
 		for i in who.size():

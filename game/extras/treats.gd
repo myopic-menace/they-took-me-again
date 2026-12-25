@@ -17,9 +17,9 @@ const LIST := [
 const JAR := 5
 const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
 const SCENES := {
-	"tr_cards": [["Mom", "Have you got any sevens, sweetheart?"], ["Norb", "..."], ["Norb", "How did you KNOW?"], ["Mom", "You looked at your sevens, hon."], ["Norb", "I've got my hat DOWN now. ...Have you got any queens?"], ["Mom", "Go fish."],
-		["Norb", "You've got three. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a LAWYER."]],
-	"tr_cocoa": [["Mom", "There. Two marshmallows. I counted."], ["Norb", "You've got THREE."], ["Mom", "I made it, hon."], ["Norb", "What are we watching?"], ["Mom", "The street."], ["Norb", "What's it DOING?"], ["Mom", "Nothing. That's the nice part."],
+	"tr_cards": [["Mom", "Have you got any sevens, sweetheart?"], ["Norb", "..."], ["Norb", "How did you know?"], ["Mom", "You looked at your sevens, hon."], ["Norb", "I've got my hat DOWN now. ...Have you got any queens?"], ["Mom", "Go fish."],
+		["Norb", "You've got three. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a lawyer."]],
+	"tr_cocoa": [["Mom", "There. Two marshmallows. I counted."], ["Norb", "You've got three."], ["Mom", "I made it, hon."], ["Norb", "What are we watching?"], ["Mom", "The street."], ["Norb", "What's it doing?"], ["Mom", "Nothing. That's the nice part."],
 		["Norb", "That car's gone by twice. Either it's a tail, or he's lost."], ["Mom", "Which do you think?"], ["Norb", "..."], ["Norb", "Can he be lost? Just while there's cocoa?"], ["Mom", "Of course he can, sweetheart."]],
 	"tr_cake": [["Mom", "It's lemon. It's got your name on."], ["Norb", "It says \"NORBE\"."], ["Mom", "I ran out of cake, hon."], ["Norb", "What's it for? It isn't my birthday. I've checked."], ["Mom", "It isn't for anything."], ["Norb", "Nobody bakes for NOTHING, Mother. What do you want?"],
 		["Mom", "A corner piece."], ["Norb", "..."], ["Norb", "Have the \"N\". It's got the most icing."]]}

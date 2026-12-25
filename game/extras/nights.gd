@@ -197,7 +197,7 @@ static func use(s: Story, id: String) -> bool:
 			if on == null: await start(s, job_at(G.place))
 			else: g.bark("%s. It's a long time till six." % ["Ten past twelve", "Twenty to two", "Quarter past three", "Ten to five"][clampi(int(on.done * 4.0), 0, 3)])
 		"nw_window":
-			g.bark(["", "It's ME. It's me, looking through a dish at a paper moon. He's got the belly right.", "It's Maple Street, all in felt. There's Mom, at the sink. The sink's got real water in it."][at("end_store")])
+			g.bark(["", "It's me. It's me, looking through a dish at a paper moon. He's got the belly right.", "It's Maple Street, all in felt. There's Mom, at the sink. The sink's got real water in it."][at("end_store")])
 		_:
 			if on == null or not await on.used(id): _idle(s, id)
 	return true
@@ -208,7 +208,7 @@ static func _idle(s: Story, id: String) -> void:
 	if id.begins_with("nw_cow"): s.g.bark(["Evening.", "She's off the clock. So am I.", "That's a cow. I've got a CERTIFICATE now."][Workshop._next("nwcow", 3)] if stars("farm") > 0 else "It's a cow. I'd better clock in before I start having opinions.")
 	elif G.place == "nw_inn" and id == "nw_bells": s.g.bark("Eleven bells. I've counted the doors.")
 	elif on == null: s.g.bark("%s. I haven't clocked in. I don't touch ANYTHING for free." % name_)
-	else: s.g.bark("Not now. I'm WORKING.")
+	else: s.g.bark("Not now. I'm working.")
 
 
 static func _board(s: Story) -> void:
@@ -305,7 +305,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Merv", "I sold a gum. I've framed the wrapper."], ["Norb", "What did you do with the gum?"], ["Merv", "He took it. That's how SELLING works."]],
 				[["Merv", "I still do the hats. Not to fool anybody. It's nice to have a busy day."]]]
 			if at("end_gulp") == 1: l.append([["Merv", "Dot comes Thursdays. She buys a milk. I give her a coupon. Then I go over there and buy it back."], ["Norb", "That's just the economy."]])
-			else: l.append([["Merv", "You came in on Tuesday. In the sombrero."], ["Norb", "That was a RANCHER."], ["Merv", "...Course it was. He tipped very well."]])
+			else: l.append([["Merv", "You came in on Tuesday. In the sombrero."], ["Norb", "That was a rancher."], ["Merv", "...Course it was. He tipped very well."]])
 		"Gary":
 			if G.place != "pudding": return false
 			l = [[["Gary", "I'M ON A BREAK."], ["Norb", "Who's watching the mall?"], ["Gary", "NOBODY. IT'S BEEN FINE."], ["Gary", "I'VE BEEN SHOUTING. SORRY. I WRITE LIKE THIS, TOO."]],
@@ -325,7 +325,7 @@ static func _said(s: Story, who: String) -> bool:
 				[["Mr. Hobb", "Somebody called at three. I answered it. Do you know how good that is? Being the one who answers?"]],
 				[["Mr. Hobb", "I've put you down for Room 11. Whenever you like. The bell works."], ["Norb", "What if nobody comes?"], ["Mr. Hobb", "I'm right downstairs, son."]]]
 		"Opal":
-			l = [[["Opal", "At the tone, the time will be... oh, it's you. It'll be five past YOU."]],
+			l = [[["Opal", "At the tone, the time will be... oh, it's you. It'll be five past you."]],
 				[["Opal", "I had a whole night's sleep. I got up, and I didn't know what time it was."], ["Norb", "Was it terrible?"], ["Opal", "I had TOAST, baby."]],
 				[["Opal", "You said \"three seventeen\" like you were telling on it."], ["Norb", "It KNEW what it did."]]]
 		"Regular Steve":

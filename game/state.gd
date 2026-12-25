@@ -23,12 +23,12 @@ const ITEMS := {
 	"pumpkey": ["Pump key", "Found under forty thousand socks. It was on a hook the whole time. A SOCK hook."],
 	"postcard": ["Kevin's postcard", "\"Running late.\" No stamp. It's from the Moon. How much IS that?"],
 	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
-	"cellkey": ["Key to the cell", "It's got a tag. \"KEY TO THE CELL\". That's not a clue. That's a CONFESSION."],
+	"cellkey": ["Key to the cell", "It's got a tag. \"KEY TO THE CELL\". That's not a clue. That's a confession."],
 	"libkey": ["Library key", "It was in a rock. It's due back in 1997."],
 	"boothkey": ["Projection booth key", "It smells like corn. Just corn. No pop."],
 	"transkey": ["Transmitter room key", "It hums. It's humming the ACCORDION one."],
 	"barnkey": ["Circuit Barn key", "It was by the dish. It gets a better signal there."],
-	"lylekey": ["Barber shop key", "There's one hair on it. It's not mine. I CHECKED."],
+	"lylekey": ["Barber shop key", "There's one hair on it. It's not mine. I checked."],
 	"washkey": ["Laundry key", "It's very clean."],
 	"comickey": ["Comic shop key", "It's in a little plastic bag. With a little board behind it."],
 }
@@ -51,10 +51,10 @@ const CLUES := {
 }
 ## Pairs on the board that make a thought. [clue, clue, thought id, the thought]
 const THOUGHTS := [
-	["gnomes", "cows", "tidy", "The gnomes, the cows. It's not an attack. They're TIDYING. Somebody up there likes things neat."],
+	["gnomes", "cows", "tidy", "The gnomes, the cows. It's not an attack. They're tidying. Somebody up there likes things neat."],
 	["pants", "kindness", "care", "Pressed pants, kind experiments. These are the politest kidnappers in the galaxy."],
-	["tupperware", "file", "bp", "B.P. isn't Big Pasta. B.P. is on the TUPPERWARE. Barb. Plunkett."],
-	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling AHEAD."],
+	["tupperware", "file", "bp", "B.P. isn't Big Pasta. B.P. is on the tupperware. Barb. Plunkett."],
+	["trophy", "phone", "thursday", "Thursday is bowling night. The calls are on Thursday. Mom isn't calling FROM the lanes. She's calling ahead."],
 	["beige", "trophy", "nothing", "\"Nothing happened\" in 1989, and there's a team photo of it happening. Mom's in the front row."],
 	["steve", "apology", "steveguy", "Same handwriting. Regular Steve made the \"sorry\" sign. Regular Steve is not regular."],
 	["signal", "zib", "friend", "The voice on the radio was a guy in a basement. Looking for proof. All that time, we were each other's proof."],

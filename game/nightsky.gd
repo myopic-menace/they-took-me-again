@@ -23,7 +23,7 @@ const JOINS := {"tender": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0
 ## Things that go by: [id, name, what he writes down]
 const PASSING := [
 	["sat", "A Satellite", "It blinked. I blinked back."],
-	["geese", "Geese, In Formation", "Nine of them. In a V. For VICTORY? ...Whose?"],
+	["geese", "Geese, In Formation", "Nine of them. In a V. For victory? ...Whose?"],
 	["balloon", "An Actual Weather Balloon", "It's a weather balloon. It's a REAL one. I don't know what to believe in any more."],
 	["saucer", "A Craft", "It stopped. It waved. I waved. We've got a relationship."],
 	["sock", "One Sock", "Left foot. Going up. SO THAT'S HOW."],

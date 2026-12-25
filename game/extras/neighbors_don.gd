@@ -32,7 +32,7 @@ class Chair extends Mini:
 			["", "The first couch was Egyptian. It was for being BURIED on.", [[1, "...I don't want it now."], [0, "Me neither."]], 0.0],
 			["\"Forty bucks.\"", "Forty bucks.", [[0, "Huh."], [1, "...That's exactly in the middle. How does he DO that?"]], 1.0],
 			["Just look at the couch.", "...", [[1, "All right! Thirty! Forty! Make him STOP!"], [0, "Forty's good."]], 1.0]]],
-		["canoe", ["Ranger Pip", "Kiran"], [[0, "He's had my canoe since June, Don."], [1, "She said I could, man."], [0, "I said good NIGHT."]], [
+		["canoe", ["Ranger Pip", "Kiran"], [[0, "He's had my canoe since June, Don."], [1, "She said I could, man."], [0, "I said good night."]], [
 			["", "A canoe's only a hat for a lake.", [[0, "...Is he all right?"], [1, "I think that's a yes."]], 0.2],
 			["\"Forty bucks.\"", "Forty bucks.", [[1, "I'd have to sell the canoe, man."], [0, "MY canoe?"]], 0.4],
 			["Just look at the canoe.", "...", [[1, "...Okay. It was May."], [0, "...And I did say he could."]], 1.0]]],
@@ -206,5 +206,5 @@ class Chair extends Mini:
 				draw_rect(b, UI.AMBER if on else UI.LINE, false, 3.0 if on else 1.5)
 				var s: String = URGE if i == 0 else now()[3][i][0]
 				middle(b.get_center() + Vector2(0, 8), s, fit(Kit.bold, s, 21, 260), UI.TEXT, Kit.bold)
-			if phase == "pick" and urge > 0.55: text(a + Vector2(18, 470), "It's coming UP.", 19, UI.AMBER)
+			if phase == "pick" and urge > 0.55: text(a + Vector2(18, 470), "It's coming up.", 19, UI.AMBER)
 		for k in LINE.size(): draw_circle(a + Vector2(401 + k * 26, 466), 7, UI.GREEN if k < at_ else UI.AMBER if k == at_ else Color("3a3f4a"))

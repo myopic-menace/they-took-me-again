@@ -8,9 +8,9 @@ const GOODS := {"towel": "towels", "pillow": "a pillow", "soap": "soap", "ice": 
 ## room, what's shouted through the door, what it means, what they say
 const RINGS := [
 	[3, "I'm WET! I'm just standing here being WET!", "towel", "Oh, that's soft. That's a towel with a past."],
-	[6, "Bro! My soda's WARM! I'm on in five! I'm LIVE in five!", "ice", "You're a legend, bro. ...Wait. Norb?"],
+	[6, "Bro! My soda's WARM! I'm on in five! I'm live in five!", "ice", "You're a legend, bro. ...Wait. Norb?"],
 	[1, "I need something for under my head! That isn't my ARM!", "pillow", "Bless you. My arm says thank you, too."],
-	[5, "The bed's got a short LEG! I need something THICK, and BORING!", "book", "Perfect. It's stopped. It's a boat with no sea."],
+	[5, "The bed's got a short LEG! I need something thick, and BORING!", "book", "Perfect. It's stopped. It's a boat with no sea."],
 	[8, "I smell like the BUS!", "soap", "It's shaped like a shell! They've put a SHELL in it!"],
 	[2, "I'm on a diet! I'm not on it NOW!", "snack", "You never saw me. I never saw you. Is that the cheese one?"],
 	[7, "Don't come in! There's nobody here! Leave something COLD, for the... for the nobody!", "ice", "The nobody thanks you."],
@@ -25,7 +25,7 @@ const POOL := [
 	[6, "Bro! I did a push up! I need something for my ELBOW!", "ice", "It was a big one, bro. It was one, but it was big."],
 	[7, "Nobody's here! And nobody's had any DINNER!", "snack", "Nobody says thanks. Leave it on the mat."],
 	[8, "I've got ink on me! It's a long story! It's on my BACK!", "soap", "It's coming off. The story isn't."],
-	[3, "I'm dry! I'm finally dry! And it's TOO dry! I need something to CRUNCH!", "snack", "Mmf. Crumbs. I'm going to need a shower."],
+	[3, "I'm dry! I'm finally dry! And it's too dry! I need something to CRUNCH!", "snack", "Mmf. Crumbs. I'm going to need a shower."],
 	[5, "I'm building a fort! I'm FIFTY! I need a WALL!", "pillow", "You can come in. You need a password. It's \"fort\"."],
 	[1, "The faucet's stuck on hot! My tea's fine! My FEET aren't!", "ice", "Ohhh. That's a foot again."],
 	[2, "There's a spider! He's on the ceiling! I need something heavy, with a lot of NAMES in it!", "book", "I couldn't do it. I'm reading to him."],
@@ -178,7 +178,7 @@ func _wall() -> void:
 
 func _hobb() -> void:
 	g.ui.banner("", Color.WHITE)
-	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You CALLED."], ["Mr. Hobb", "I call every night. Nobody's ever come up."], ["Norb", "There's no Room 11. It's not on the plan."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
+	await say([["Mr. Hobb", "Oh. You came."], ["Norb", "You called."], ["Mr. Hobb", "I call every night. Nobody's ever come up."], ["Norb", "There's no Room 11. It's not on the plan."], ["Mr. Hobb", "It wouldn't be. I drew the plan. It was only for us. Hobb's Inn, it was. Thirty eight years."],
 		["Mr. Hobb", "She did nights, on the desk. I did days. So we were never up at the same time. I'd wake at three, and I'd pull this. And it'd ring, down there. And she'd pick up, and she'd say, \"Front desk.\""], ["Norb", "What did you want?"], ["Mr. Hobb", "Nothing. I'd say, \"Just checking.\" And she'd say, \"Still here.\""], ["Norb", "..."],
 		["Mr. Hobb", "I sold up, after. But they never found this room. So I thought I'd stop on. I know she won't pick up. I'm not confused, son."], ["Mr. Hobb", "I just like to hear it ring."]])
 	var i := await choose(["Go down to the desk. Pick up.", "\"Who's on the desk, days?\""])

@@ -9,7 +9,7 @@ const FACTS := ["A photocopier can't copy anything it hasn't seen. So it's a wit
 
 const TALES := {
 	"poster": {"title": "Have You Seen This?", "slow": [6], "after": "after", "end": "There's one still up, by the diner. Nine people have written \"YES\" on it.", "parts": [
-		["Sheriff Buckley", [["Sheriff Buckley", "Somebody put forty of these up in the night. It wasn't me."], ["Norb", "\"HAVE YOU SEEN THIS?\" And there's a picture. Who is it?"], ["Sheriff Buckley", "I was hoping you'd know him. You don't forget a nose like that."], ["Norb", "That's a CHIN."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Turn it around. No. Go back."]],
+		["Sheriff Buckley", [["Sheriff Buckley", "Somebody put forty of these up in the night. It wasn't me."], ["Norb", "\"HAVE YOU SEEN THIS?\" And there's a picture. Who is it?"], ["Sheriff Buckley", "I was hoping you'd know him. You don't forget a nose like that."], ["Norb", "That's a chin."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Turn it around. No. Go back."]],
 			["\"What's he WANTED for?\"", "\"Is there a REWARD?\"", "\"He looks like he KNOWS.\""], [
 				[["Sheriff Buckley", "Doesn't say. That's how you know it's bad."]],
 				[["Sheriff Buckley", "Doesn't say. I'd go as high as nine dollars, to know what I'm looking at."]],
@@ -42,7 +42,7 @@ const TALES := {
 				[["Ms. Quill", "Where would I go? They know where I live. They've brought me a casserole."]]]],
 	]},
 	"time": {"title": "Why Is Everybody Whispering?", "slow": [6], "after": "after", "end": "There's a sign outside the library. \"THIS IS MY VOICE.\"", "parts": [
-		["Mom", [["Mom", "(Good morning, sweetie.)"], ["Norb", "(Why are we WHISPERING?)"], ["Mom", "(I don't know, hon. Ida was doing it.)"], ["Norb", "(Who's listening?)"], ["Mom", "(I didn't like to ask. She seemed very sure.)"]]],
+		["Mom", [["Mom", "(Good morning, sweetie.)"], ["Norb", "(Why are we whispering?)"], ["Mom", "(I don't know, hon. Ida was doing it.)"], ["Norb", "(Who's listening?)"], ["Mom", "(I didn't like to ask. She seemed very sure.)"]]],
 		["Mrs. Hendershot", [["Norb", "(What do you know?)"], ["Mrs. Hendershot", "(Nothing, dear.)"], ["Norb", "(Then why are you whispering?)"], ["Mrs. Hendershot", "(\"8:05. Sheriff at gate. Whispers 'good morning.'\" When a man with a badge whispers at you, you don't shout back.)"], ["Norb", "(Did he look worried?)"], ["Mrs. Hendershot", "(He looked like he was carrying a cake.)"]],
 			["\"(It's a RAID.)\"", "\"(Somebody's ASLEEP.)\"", "\"(I've been ready for this for YEARS.)\""], [
 				[["Mrs. Hendershot", "(On whom, dear? I've got a load in.)"]],
@@ -50,7 +50,7 @@ const TALES := {
 				[["Mrs. Hendershot", "(I can tell. You're the only one who's any good at it.)"]]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "(Mornin', son.)"], ["Norb", "(Dale. What's the situation?)"], ["Sheriff Buckley", "(I was hoping you'd know. I stopped for gas, and Dot was whispering. I figured somebody was behind the counter with her.)"], ["Norb", "(Was there?)"], ["Sheriff Buckley", "(I looked. It was only the hot dogs. So I whispered at them, too, to be safe.)"]]],
 		["Dot", [["Norb", "(Dot. Blink twice if you're being robbed.)"], ["Dot", "(I've got a dollar ten in there. Be my guest.)"], ["Norb", "(So why are you whispering?)"], ["Dot", "(Had a customer, first thing. She whispered. I whispered. It's good service.)"], ["Norb", "(Who was it?)"], ["Dot", "(Ten dollars, regular, exact change. Told me my restroom sign has a comma in it.)"]]],
-		["Ms. Quill", [["Norb", "(It started with YOU.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You whispered at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my mother.)"], ["Norb", "(The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
+		["Ms. Quill", [["Norb", "(It started with you.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You whispered at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my mother.)"], ["Norb", "(The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
 			["\"(...ALWAYS?)\"", "\"(So nobody's LISTENING.)\"", "\"(How do you order at a DRIVE-THRU?)\""], [
 				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
 				[["Ms. Quill", "In twenty four years, Mr. Plunkett, not one person. It's in the job description."]],
@@ -70,7 +70,7 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 	if p.key != "pudding": return
 	if over.call("poster"): add.call("nb_poster", "nb_poster", 22.4, 64.6, {}, "A poster", ["\"HAVE YOU SEEN THIS?\" Somebody's written \"YES\". So has everybody else. In nine different pens.", "It's a smudge. I KNOW it's a smudge. ...He's got kind eyes."])
 	if over.call("dish"): add.call("nb_pans", "sign", 59.8, 36.2, {"t": "PANS.\nTWO WEEKS.\nDO NOT BRING\nBACK EMPTY.", "w": 1.6, "h": 1.0, "y": 0.6, "px": 0.18, "c": "4a5a7a"}, "The pan shelf", ["\"DO NOT BRING BACK EMPTY.\" She's written it down. It's LAW now.", "Fourteen pans out. None of them back. She says it's a very popular shelf."])
-	if over.call("time"): add.call("nb_voice", "sign", 71.9, 36.4, {"t": "THIS IS\nMY VOICE.\nMS. QUILL", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a5a7a"}, "Ms. Quill's sign", ["\"THIS IS MY VOICE.\" It's in very small LETTERS. Of course it is.", "I said good morning to her at a normal volume. She held on to the desk."])
+	if over.call("time"): add.call("nb_voice", "sign", 71.9, 36.4, {"t": "THIS IS\nMY VOICE.\nMS. QUILL", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a5a7a"}, "Ms. Quill's sign", ["\"THIS IS MY VOICE.\" It's in very small letters. Of course it is.", "I said good morning to her at a normal volume. She held on to the desk."])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

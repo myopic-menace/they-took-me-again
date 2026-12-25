@@ -55,7 +55,7 @@ static func _beds(p: Place) -> void:
 	p.window(16, 16, 1, 3)
 	p.put("board", 10.0, 24.1, 0, {"t": "MATTRESS KING", "w": 6.6, "c": "8a2f36", "tc": "ffe08a", "glow": "ffd890"}, {"free": true})
 	p.put("crown", 10.0, 24.0, 0, {}, {"free": true, "y": 3.1})
-	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" Then it's just the price. It's the price, in a COSTUME."))
+	p.put("sign", 6.0, 26.4, 0, {"t": "SALE ENDS\nNEVER", "w": 2.0, "h": 1.0, "px": 0.34, "c": "8a2f36"}, u("kingsign", "Sign", "\"SALE ENDS NEVER.\" Then it's just the price. It's the price, in a costume."))
 	p.put("tube_man", 13.4, 26.6, 20, {"c": "d8502a"}, u("tubeman", "Wobbly man", "He's been dancing here since 2009. Nobody has ever stopped him. Nobody has ever checked."))
 	var beds := [["bed1", 5.6, 15.4, {"c": "d8d2c4", "price": "$99"}, "The Budget"], ["bed2", 8.4, 15.4, {"c": "8fa8b8", "head": "4a5a6a", "price": "$299"}, "The Baron"], ["bed3", 11.2, 15.4, {"c": "b87a7a", "p": "check", "price": "$499"}, "The Duke"], ["bed4", 14.0, 15.4, {"c": "e0d8c0", "wrap": 1, "price": "$212"}, "The Agent"], ["bed5", 14.0, 20.4, {"c": "7a6aa0", "head": "c8a040", "price": "$9,999"}, "The King Himself"]]
 	for q: Array in beds:
@@ -120,7 +120,7 @@ static func _motel(p: Place) -> void:
 	p.put("riser", 56.6, 13.4, 0, {"w": 5.0, "d": 3.0}, {"free": true})
 	p.put("podium", 57.8, 12.8, 0, {}, u("constage", "The stage", "A stage. A microphone. A sign: \"ONE TRUTH AT A TIME\"."))
 	p.put("mannequin", 55.0, 12.4, 10, {}, u("mannequin", "Mannequin in a trilby", "It's wearing MY coat. My hat. It's standing up straighter than me. I hate it."))
-	p.put("notice", 56.6, 11.08, 0, {"t": "TRUTHHOUND_88\nLOOKALIKE CONTEST", "w": 3.4, "h": 1.0, "px": 0.27}, u("lookbanner", "Banner", "A lookalike contest. For ME. Finally, a competition I've trained for.", {"free": true, "reach": 2.0}))
+	p.put("notice", 56.6, 11.08, 0, {"t": "TRUTHHOUND_88\nLOOKALIKE CONTEST", "w": 3.4, "h": 1.0, "px": 0.27}, u("lookbanner", "Banner", "A lookalike contest. For me. Finally, a competition I've trained for.", {"free": true, "reach": 2.0}))
 	p.put("conbooth", 45.4, 12.3, 0, {"t": "BIRDS: NO", "c": "7a4a3a", "n": 0}, u("booth1", "Booth: BIRDS: NO", "Pamphlets. \"WAKE UP: BIRDS ARE ASLEEP. INSIDE. AT HEADQUARTERS.\""))
 	p.put("conbooth", 48.4, 12.3, 0, {"t": "IS SOUP REAL?", "c": "3a6a5a", "n": 2, "px": 0.18}, u("booth2", "Booth: IS SOUP REAL?", "He's asking the right questions. He's just asking them about soup."))
 	p.put("conbooth", 51.4, 12.3, 0, {"t": "THE MOON (PT. 2)", "c": "4a4a7a", "n": 4, "px": 0.16}, u("booth3", "Booth: THE MOON (PT. 2)", "I missed part one. Nobody will tell me what happened to the first one."))
@@ -313,12 +313,12 @@ static func bunker(p: Place) -> void:
 	p.put("gasmachine", 32.4, 21.4, 0, {}, u("gasmachine", "The machine", "", {"reach": 3.0}))
 	p.put("valve", 28.6, 21.0, 90, {}, u("valve1", "Valve", "\"STRENGTH: FAINT / EGGY / ALIBI\"."))
 	p.put("valve", 36.6, 21.0, 270)
-	p.put("shelf", 28.2, 26.4, 90, {"of": "books", "n": 2}, u("gaslog", "Gas log", "\"LIGHTS OVER PLUNKETT HOUSE. RELEASED 40 LITERS. SHERIFF SATISFIED.\" Every single time. Dale was RIGHT. Dale was right because they MADE him right."))
+	p.put("shelf", 28.2, 26.4, 90, {"of": "books", "n": 2}, u("gaslog", "Gas log", "\"LIGHTS OVER PLUNKETT HOUSE. RELEASED 40 LITERS. SHERIFF SATISFIED.\" Every single time. Dale was right. Dale was right because they MADE him right."))
 	p.put("beigebox", 36.8, 27.8, 0, {"t": "SMELL,\nSPARE", "px": 0.11})
 	p.put("notice", 35.4, 19.08, 0, {"t": "IF YOU CAN\nSMELL IT, IT'S\nWORKING", "w": 1.7, "h": 0.8, "px": 0.15}, {"free": true})
 	p.put("tube", 32.4, 24.6, 0, {"lc": "d8f0b0", "e": 1.2}, {"free": true})
 	# the reading room
-	p.put("reportwall", 41.0, 19.4, 0, {}, u("reportwall", "Leather bound books", "TRUTHHOUND_88, VOLUMES 1 TO 212. In gold. They're in GOLD."))
+	p.put("reportwall", 41.0, 19.4, 0, {}, u("reportwall", "Leather bound books", "TRUTHHOUND_88, volumes 1 to 212. In gold. They're in gold."))
 	p.put("reportwall", 46.4, 19.4, 0)
 	p.put("armchair", 42.0, 23.6, 40, {"c": "7a3a30"})
 	p.put("armchair", 46.0, 23.6, 320, {"c": "7a3a30"})

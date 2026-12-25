@@ -62,7 +62,7 @@ static func place(key: String, p: Place) -> void:
 		p.put("chair", 8.5 + cos(a) * 2.2, 6.4 + sin(a) * 1.9, rad_to_deg(atan2(-cos(a), -sin(a))), {}, Places.u("tt_chair", "The fifth chair", "", {"reach": 1.7}) if i == 0 else {"id": "tt_c%d" % i})
 	p.put("rug", 8.5, 6.4, 0, {"w": 3.4, "d": 2.8, "c": "7a3a4a"}, {"free": true})
 	p.put("blackboard", 8.5, 2.08, 0, {"w": 3.6}, Places.u("tt_board", "The blackboard", "\"TODAY: SHARING.\" Under it, rubbed out, \"TODAY: WHO TOOK THE GOOD SCISSORS.\"", {"reach": 1.9}))
-	p.put("tt_table", 13.2, 4.6, 270, {}, Places.u("tt_cake", "The cake", "Lemon. There's five slices gone, and there's four of THEM.", {"reach": 1.9}))
+	p.put("tt_table", 13.2, 4.6, 270, {}, Places.u("tt_cake", "The cake", "Lemon. There's five slices gone, and there's four of them.", {"reach": 1.9}))
 	p.put("coatrack", 4.0, 3.0, 0)
 	p.put("plant", 14.2, 10.8)
 	p.put("tt_poster", 3.4, 2.1, 0, {}, Places.u("tt_poster", "The poster", "\"HAVE YOU BEEN TAKEN? So have we. Tuesdays.\" The T's a little saucer. That's quite GOOD, actually.", {"reach": 1.7}))
@@ -270,7 +270,7 @@ func _quoits() -> void:
 	if G.did("tt_p_quoits"):
 		g.bark("He's gone for a nap. He's got a ring on one of his eyes. He says it's fine.")
 		return
-	await talk([[PRIS, "Now. I've brought my own rings. Who's going to be the post?"], ["Plorb", "No. Pearl. No. Not AGAIN."], [PRIS, "Stand up straight, dear. Both eyes."]])
+	await talk([[PRIS, "Now. I've brought my own rings. Who's going to be the post?"], ["Plorb", "No. Pearl. No. Not again."], [PRIS, "Stand up straight, dear. Both eyes."]])
 	var sc := await g.play(Quoits.new())
 	await talk([["Plorb", "That was all of them. How was that ALL of them?" if sc > 0.75 else "One of those went down my lanyard."], [PRIS, "And you didn't blink once! You're getting so good."], ["Plorb", "..."], ["Plorb", "Same time in the spring?"], [PRIS, "I'll bring fudge."]])
 	s.done("tt_p_quoits")
@@ -349,7 +349,7 @@ func _made_up(i: int) -> void:
 	var then: Array = [
 		[[[PRIS, "Ooh. We never had a robot."], [NEIL, "It was a DIFFERENT ship."]], [[RON, "Nine?"], [NEIL, "Ten."]], [[MAUREEN, "Your boss, love? From the carpet warehouse?"], [NEIL, "It was an alien that LOOKED like him. It had his... it had his sigh."]]],
 		[[[RON, "Who did you say?"], [NEIL, "I said I'd have to look it up."]], [[NEIL, "I don't think it had thought it through."], [PRIS, "They don't always, dear."]], [[NEIL, "Nobody'd said it in a while. So I went with it."], [MAUREEN, "..."], [MAUREEN, "Go on, love."]]],
-		[[[NEIL, "With a... chair. I've got a bad shoulder, so I used the other one."], [RON, "The other chair?"], [NEIL, "...Yes."]], [[NEIL, "In a closet. I'm good at it. You'd be surprised how long before anybody looks."]], [[NEIL, "They said there'd been a restructure."], [MAUREEN, "The ALIENS did?"], [NEIL, "..."], [NEIL, "With LASERS."]]]]
+		[[[NEIL, "With a... chair. I've got a bad shoulder, so I used the other one."], [RON, "The other chair?"], [NEIL, "...Yes."]], [[NEIL, "In a closet. I'm good at it. You'd be surprised how long before anybody looks."]], [[NEIL, "They said there'd been a restructure."], [MAUREEN, "The ALIENS did?"], [NEIL, "..."], [NEIL, "With lasers."]]]]
 	await talk(then[i][c])
 	g.loose()
 	G.flags["tt_n%d" % (i + 1)] = true
@@ -371,7 +371,7 @@ func _made_up(i: int) -> void:
 func _floor(q: Array) -> void:
 	var flag: String = "tt_f_" + q[1]
 	if G.did(flag):
-		g.bark("I've got their floor. I've written it DOWN.")
+		g.bark("I've got their floor. I've written it down.")
 		return
 	await talk({
 		PRIS: [["Norb", "The waiting room. On the ship. What was the FLOOR like?"], [PRIS, "Carpet, dear! Wall to wall. A sort of plum. I took my shoes off."], ["Norb", "...It IS plum."]],
@@ -393,7 +393,7 @@ func _accuse() -> void:
 	while i != 3:
 		i = await g.ask(["It's Pearl.", "It's Ron.", "It's Mo.", "It's Neil."])
 		if i == 3: break
-		await talk([[[PRIS, "Me, dear? I've got a loyalty card."], [null, "item"], ["Norb", "...It's got ten STAMPS on it."]], [[RON, "I've got a photo. Me and the fella. He's got one of the big ones."], ["Norb", "That's... that's a very nice photo."]], [[MAUREEN, "I've still got the leaflet, love. \"SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "I've got the same LEAFLET."]]][i])
+		await talk([[[PRIS, "Me, dear? I've got a loyalty card."], [null, "item"], ["Norb", "...It's got ten STAMPS on it."]], [[RON, "I've got a photo. Me and the fella. He's got one of the big ones."], ["Norb", "That's... that's a very nice photo."]], [[MAUREEN, "I've still got the leaflet, love. \"SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "I've got the same leaflet."]]][i])
 		g.lock()
 		await say("Norb", "All right. Not them. Who had the wrong floor?")
 		g.loose()

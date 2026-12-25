@@ -37,7 +37,7 @@ static func hill(p: Place) -> void:
 	p.put("sign", 6.2, 3.0, 0, {"t": "SCENIC OVERLOOK\nELEVATION 212 FT", "w": 2.6, "h": 0.9, "px": 0.24}, u("overlooksign", "Scenic overlook", "\"MAY CAUSE ALTITUDE SICKNESS.\" I felt it. Around a hundred and ninety.", {"reach": 1.8}))
 	p.put("bench", 8.2, 4.8, 180, {}, u("lookbench", "Bench", "\"IN MEMORY OF THE OTHER BENCH.\""))
 	p.put("bench", 13.4, 4.8, 180)
-	p.put("picnic", 4.6, 9.4, 0, {"n": 1}, u("picnic1", "Picnic table", "A whole picnic, and nobody near it. Six deviled eggs, all facing ME. It's a trap. A delicious trap."))
+	p.put("picnic", 4.6, 9.4, 0, {"n": 1}, u("picnic1", "Picnic table", "A whole picnic, and nobody near it. Six deviled eggs, all facing me. It's a trap. A delicious trap."))
 	p.put("picnic", 9.6, 10.8, 20, {})
 	p.put("bin", 12.4, 9.2, 0, {}, u("hillbin", "Trash can", "Four hundred bus transfers and a pizza box. The box says \"FOR LOU. LEAVE AT DOOR. DO NOT LOOK AT LOU.\""))
 	# the smallest mountain in Ohio

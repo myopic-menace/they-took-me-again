@@ -14,9 +14,9 @@ const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "c8ccd4", "hair_style": "bu
 const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things."], "c": "8ab8e8"}}
 const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I don't have any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
 const FACTS := ["A screw's just a ramp that's been wrapped around a nail. They don't put that on the box.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",
-	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us off.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are twelve hundred drawers in here. One of them's got a sandwich in it. She won't say WHICH."]]
+	"Duct tape doesn't work on ducts. It works on everything else. Somebody named it to throw us off.", ["@Birdie", "The sign says \"& Daughter\". She IS the daughter. She's outlasted the ampersand."], ["@Birdie", "There are twelve hundred drawers in here. One of them's got a sandwich in it. She won't say which."]]
 const HELLO := [["Birdie", "Watch the rake. What's broken?"], ["Norb", "Nothing's broken. I'm browsing."], ["Birdie", "In a hardware store? Something's broken, hon. You just haven't been told."], ["Norb", "Are you Grommet?"], ["Birdie", "I'm the daughter. I've been the daughter for sixty eight years."],
-	["Birdie", "I know every drawer in that wall. I can't see one of them. My glasses are in a drawer."], ["Norb", "Which drawer?"], ["Birdie", "Well, if I could read the LABELS."]]
+	["Birdie", "I know every drawer in that wall. I can't see one of them. My glasses are in a drawer."], ["Norb", "Which drawer?"], ["Birdie", "Well, if I could read the labels."]]
 const TALK := [
 	[["Birdie", "Man came in this morning. He says, \"I need a thing.\" I says, \"What's it do?\" He says, \"Well, nothing NOW.\""], ["Norb", "Did you find it?"], ["Birdie", "It was in his hand."]],
 	[["Norb", "What's the most important tool a man can own?"], ["Birdie", "A bucket."], ["Norb", "I'd have said a level."], ["Birdie", "And when the level's wrong, what do you catch the water in?"]],
@@ -51,7 +51,7 @@ static func uses(s: Story, id: String) -> bool:
 			Shops.box()["hw_next"] = int(G.seconds) + 90
 			var n := Shops.add("hw_sticks")
 			Sound.play("item")
-			g.bark(STICKS[0] if n == 1 else "Twenty. That's a FENCE." if n == 20 else STICKS[1 + n % 5] % n)
+			g.bark(STICKS[0] if n == 1 else "Twenty. That's a fence." if n == 20 else STICKS[1 + n % 5] % n)
 			G.save()
 		"sh_keys": g.bark(Fresh.of(["Blank keys. They don't open anything yet. They've got their whole lives ahead of them.", "Every one of these could be to MY house. Nobody's worried about it but me."]))
 		"lr_pegs": g.bark(Fresh.of(["I put a hand on the hammer. It's a drawing of a hammer. It's still the best one I've owned.", "Everything's where it should be. There's nothing here. It's PERFECTLY organized.", "Dad looked at it for a long time. He said, \"Good layout.\""]))

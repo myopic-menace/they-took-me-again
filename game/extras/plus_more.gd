@@ -16,7 +16,7 @@ const MEDALS := {"np_other": ["Something Was Off", "The WHOLE story, and there w
 
 const HATTED := [
 	[["@", "Nice hat."], ["Norb", "It's MY hat."], ["@", "They all are, now."]],
-	[["Norb", "Where did you get that?"], ["@", "Get what?"], ["Norb", "On your HEAD."], ["@", "I've always had this."]],
+	[["Norb", "Where did you get that?"], ["@", "Get what?"], ["Norb", "On your head."], ["@", "I've always had this."]],
 	[["Norb", "It's a trilby, you know. Not a fedora."], ["@", "It's a fedora."], ["Norb", "...Who told you that?"], ["@", "You did."]],
 	[["@", "I tip it now. Watch."], ["Norb", "That's too fast. It's from the wrist."], ["@", "M'lady."], ["Norb", "Don't. Don't do that. ...Is that what it SOUNDS like?"]],
 	[["Norb", "I wore it first."], ["@", "It suits you."], ["Norb", "It suits me BECAUSE I wore it first."], ["@", "It's a bit small on you."]],
@@ -24,7 +24,7 @@ const HATTED := [
 	[["@", "There was a fella on the bus with two on."], ["Norb", "TWO? At ONCE?"], ["@", "He seemed very sure of himself."]]]
 const HATS_ON := ["Eleven hats. I've counted eleven. Two more and it's a country.", "I used to be the only one. I used to be somebody.", "Is this what it's like? Being normal? I hate it.", "They're wearing it too far back. All of them."]
 const HONKS := [
-	[["The goose", "HONK."], ["Norb", "I'm THINKING."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
+	[["The goose", "HONK."], ["Norb", "I'm thinking."], ["The goose", "Honk."], ["Norb", "That's what I was thinking."]],
 	[["Norb", "Report."], ["The goose", "HONK."], ["Norb", "Four of them? By the mailbox?"], ["The goose", "..."], ["Norb", "Good work."]],
 	[["Norb", "Why are you following me?"], ["The goose", "HONK."], ["Norb", "Well, I'm following somebody else."]],
 	[["Norb", "One of us has to be the good cop."], ["The goose", "HONK. HONK HONK."], ["Norb", "All right. I'LL do it."]],
@@ -42,7 +42,7 @@ const ASKED := [
 	[["Norb", "They've moved everything. Overnight. ALL of it."], ["@", "It's where it's always been, Norbert."]],
 	[["Norb", "Hypothetically. Where am I?"], ["@", "Here."], ["Norb", "And where should I be?"]]]
 const ENOUGH := {
-	"hats": [["Norb", "Mother. Make them all take it off."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked LOUDLY."], ["Mom", "I'll ring around."]],
+	"hats": [["Norb", "Mother. Make them all take it off."], ["Mom", "Did you ask nicely?"], ["Norb", "I asked loudly."], ["Mom", "I'll ring around."]],
 	"goose": [["Norb", "Mother. The goose has got to go."], ["Mom", "Oh, but he's just had his supper."], ["Norb", "He had MY supper."], ["Mom", "...I'll have a word with him."]],
 	"map": [["Norb", "Mother. Where IS everything?"], ["Mom", "Where it was, hon. Here. I drew you a map."], ["Norb", "This is just an arrow."], ["Mom", "It's the RIGHT arrow."]],
 	"sure": [["Norb", "Mother. What if I'm wrong twice?"], ["Mom", "Then you try again, sweetie. Everybody does."], ["Norb", "Everybody? Even the aliens?"], ["Mom", "Especially them."]]}

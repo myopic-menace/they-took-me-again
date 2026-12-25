@@ -137,7 +137,7 @@ static func _quill(p: Place) -> void:
 	p.put("rug", 43.2, 11.6, 0, {"w": 3.4, "d": 2.2, "c": "5a4a6a"})
 	p.put("hm_parrot", 44.4, 9.7, 0, {}, u("hm_dewey", "A parrot", "", {"reach": 1.7}))
 	p.put("bigshelf", 48.2, 13.0, 0, {"w": 2.2, "of": "books", "n": 3, "c": "5a4030"}, u("hm_q_shelf", "Her own books", "They're in order. Then they're in order of how good the order is."))
-	p.put("notice", 45.8, 9.08, 0, {"t": "RUNNING IS\nA KIND OF\nSHOUTING", "w": 0.9, "h": 0.6, "px": 0.12}, u("hm_q_rule", "A house rule", "\"RUNNING IS A KIND OF SHOUTING.\" I'm on my TOES. My toes aren't used to it.", {"free": true, "reach": 1.8}))
+	p.put("notice", 45.8, 9.08, 0, {"t": "RUNNING IS\nA KIND OF\nSHOUTING", "w": 0.9, "h": 0.6, "px": 0.12}, u("hm_q_rule", "A house rule", "\"RUNNING IS A KIND OF SHOUTING.\" I'm on my toes. My toes aren't used to it.", {"free": true, "reach": 1.8}))
 	p.put("bed", 40.2, 6.4, 0, {"c": "8a6a9a"})
 	p.put("desk", 43.6, 5.5, 0, {}, u("hm_q_desk", "Her diary", "", {"reach": 1.6}))
 	p.put("locker", 44.4, 7.7, 270, {"c": "5a4030"}, u("hide_hm_qui", "Her closet", "", {"reach": 1.1}))

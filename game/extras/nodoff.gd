@@ -72,7 +72,7 @@ static func start(g: Game) -> void:
 	g.place._mark_paths()
 	Sound.play("alert", -8.0)
 	Sound.music("decaf")
-	g.bark("They've gone. They're all asleep. Standing up." if nth == 0 else Fresh.of(["Not AGAIN.", "They're leaning. I can see them leaning.", "I've got a thermos for this."]))
+	g.bark("They've gone. They're all asleep. Standing up." if nth == 0 else Fresh.of(["Not again.", "They're leaning. I can see them leaning.", "I've got a thermos for this."]))
 	g.ui.toast("Half the street's nodded off", "%s %s throws coffee, in the face. Or walk away. They'll be all right." % [WHY[nth % WHY.size()], Controls.key("lecture")], Color("ffb070"))
 	box()["times"] = nth + 1
 
@@ -146,7 +146,7 @@ static func _nodded(g: Game) -> void:
 	Astir.note("You fell asleep in the street, with six people leaning on you. Mrs. Hendershot says you looked peaceful.")
 	g.loose()
 	await g.ui.fade(0.0, 0.6)
-	g.bark("I wasn't asleep. I was UNDERCOVER.")
+	g.bark("I wasn't asleep. I was undercover.")
 
 
 static func people(_p: Place) -> void:
@@ -168,7 +168,7 @@ static func chat(s: Story, who: String) -> Array:
 
 static func _ask(s: Story) -> void:
 	var best := num("best")
-	await s.g.talk([["Wanda", "Four till nine, sugar. The whole town's in my window, and not one of them's got their eyes open."], ["Norb", "What does it PAY?"], ["Wanda", "Pie. And you did %d last time." % best if best > 0 else "Pie, hon. And points, if your mother asks me how you did."]])
+	await s.g.talk([["Wanda", "Four till nine, sugar. The whole town's in my window, and not one of them's got their eyes open."], ["Norb", "What does it pay?"], ["Wanda", "Pie. And you did %d last time." % best if best > 0 else "Pie, hon. And points, if your mother asks me how you did."]])
 	var rows: Array = Decaf.HARD.map(func(q: Array) -> String: return q[0])
 	var i := await s.g.ask(rows + ["\"I'll be ASLEEP at four.\""])
 	s.g.hush()

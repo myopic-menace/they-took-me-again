@@ -25,8 +25,8 @@ const WHO := [
 	[24.6, 0.0, "broom", {"skin": "ecc4a4", "hair": "d8d8d4", "hair_style": "ring", "top": "f0a030", "legs": "5a5a62", "belly": 0.3, "tall": 0.97}]]
 const FLOATS := [[10.4, "pudding"], [17.8, "hat"]]
 const SAID := ["That's a tuba. You don't bring a tuba unless you want to cover up a noise.", "It's a parade. Everybody's looking at the road. So who's watching the bank?", "They've closed a whole street, and nobody's said what it's for. I'm going to stand here and find out. With my hands open.", "There's a man twirling a stick. He's looking straight ahead. He doesn't know where the stick is. He's just got to believe.", "Everybody's waving at everybody. Nobody knows anybody. It's working anyway.", "It's going about two miles an hour. That's my speed. I could be IN this."]
-const SAID_HAT := ["It's a HAT. It's a hat the size of a CAR. I've never felt so... REPRESENTED.", "They built a giant hat. MY kind of hat. That's either an honor, or it's a trap. I'd still get in it."]
-const CATCH := ["Got one. Butterscotch. That's a vote winner.", "That's MINE. I made eye contact with it.", "There was a child. He had plenty. I checked.", "Peppermint. It's hard, it's loud, and it lasts. That's a good agent.", "It bounced off the hat. It still counts."]
+const SAID_HAT := ["It's a hat. It's a hat the size of a car. I've never felt so... REPRESENTED.", "They built a giant hat. MY kind of hat. That's either an honor, or it's a trap. I'd still get in it."]
+const CATCH := ["Got one. Butterscotch. That's a vote winner.", "That's mine. I made eye contact with it.", "There was a child. He had plenty. I checked.", "Peppermint. It's hard, it's loud, and it lasts. That's a good agent.", "It bounced off the hat. It still counts."]
 
 static var _on := {} # {"p": the place, "x": how far the first one's got, "z", "folk", "floats", "throw", "beat", "held"}
 static var _wait := 6.0
@@ -114,7 +114,7 @@ static func step(g: Game, dt: float) -> void:
 					g.norb.position = g.place.slide(me, Vector3(0, 0, (-1.0 if me.z < _on.z + 0.4 else 1.0) * dt * 1.6))
 					if not _on.moved and g.norb.talking <= 0.0:
 						_on.moved = true
-						g.bark("All right. I'm MOVING. I'm being moved. By MUSIC.")
+						g.bark("All right. I'm moving. I'm being moved. By music.")
 	for c: Dictionary in g.life.cars: # a car that hasn't got out of the way yet
 		if c.has("lf") and c.n != null and is_instance_valid(c.n) and absf(c.n.position.z - _on.z) < 2.6:
 			for k: float in [0.0, FLOATS[0][0] - 2.1, FLOATS[1][0] - 2.1]:

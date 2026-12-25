@@ -7,7 +7,7 @@ extends NwShift
 ## the shelf, what's written there, where it sends him
 const TRAIL := [
 	["ships", [["Norb", "\"THE OLD MAN AND THE SEA (AND THE OTHER MAN)\". It's in pencil. Page four."], ["Norb", "\"I TRIED THE KNOT. IT HELD A VENDING MACHINE. DO YOU EVER READ AT NIGHT. I DO. I GET HUNGRY.\""], ["Norb", "And in green, underneath: \"Oh, honey. Look where the GRAVY is.\""]], "Something to do with gravy."],
-	["cook", [["Norb", "\"ONE HUNDRED THINGS TO DO WITH BROTH.\" It's fallen open. It's been open here a LOT."], ["Norb", "\"I HAVE SOUP. I HAVE IT AT TWO, FOUR AND SIX. THERE IS A SKYLIGHT. I LOOK UP. WHAT DO YOU LOOK AT.\""], ["Norb", "Green: \"Same thing as you, I guess. Only mine goes by at sixty.\""]], "They're both looking UP at something."],
+	["cook", [["Norb", "\"ONE HUNDRED THINGS TO DO WITH BROTH.\" It's fallen open. It's been open here a lot."], ["Norb", "\"I HAVE SOUP. I HAVE IT AT TWO, FOUR AND SIX. THERE IS A SKYLIGHT. I LOOK UP. WHAT DO YOU LOOK AT.\""], ["Norb", "Green: \"Same thing as you, I guess. Only mine goes by at sixty.\""]], "They're both looking UP at something."],
 	["space", [["Norb", "Somebody's been in MY section."], ["Norb", "\"I've got the whole windshield for it, out past Nebraska. My daddy wanted me on the railroad. I said, what if I want to turn LEFT?\""], ["Norb", "And in pencil: \"HA.\" Just that. \"HA.\" You can see he meant it. It's gone through the page."]], "The railroad. It only goes one way."],
 	["trains", [["Norb", "\"GREAT BRITISH PLATFORMS.\" It's never been borrowed. It's had forty CONVERSATIONS in it."], ["Norb", "\"PAGE 11. NO RUNNING ON THE PLATFORM. GOOD. I LIKE THIS BOOK. I CANNOT SLEEP IN THE DAY. CAN YOU.\""], ["Norb", "Green: \"Never could, hon. I've got a book for that. It doesn't work. It's just nice to hold.\""]], "A book for people who can't drop off."],
 	["sleep", [["Norb", "\"COUNTING SHEEP: A WORKBOOK.\" They've both had a try. They've got the same number."], ["Norb", "\"Some nights I pull up outside that old mall. There's one light goes round and round in there. I don't know who he is. It helps.\""], ["Norb", "\"I wrote you something. It doesn't rhyme. Don't laugh.\""]], "It doesn't rhyme. It'll be in with the ones that do."],
@@ -16,23 +16,23 @@ const TRAIL := [
 const MORE := [
 	["The Soup Feud", [["Norb", "There's a new one in the box. \"BROTH, AND WHY\". Two sets of handwriting. They're not in love, these two. They're furious."], ["Norb", "\"You don't put a bay leaf in it.\" \"You DO.\" \"See my notes under what's owed.\""]], "What's owed. To the government.",
 		[["taxes", [["Norb", "\"FORM 9, AND YOU.\" There's a recipe on the back. \"ONE BAY LEAF. ONE. I've written it where nobody'd ever look.\""], ["Norb", "And under it: \"I looked. It tastes like a HEDGE. Ask anything with a beak.\""]], "Something with a beak."],
-		["birds", [["Norb", "\"THE OWL, IN HER OWN WORDS.\" Page six. \"A chicken would WANT a bay leaf.\" \"A chicken wants to go HOME, Barbara.\""], ["Norb", "BARBARA? There's only one Barbara. There's only one woman who fights about leaves."], ["Norb", "That's my MOM."]], "\"It's a crime,\" she's put. She's underlined \"crime\"."],
-		["crime", [["Norb", "\"FAMOUS POISONINGS.\" She's put a bay leaf in it. An actual LEAF. As a bookmark."], ["Norb", "And the other one's written: \"I've fed this town since 1988, hon. Lie down and think about it.\""]], "She's been sent to BED. By a RECIPE."],
+		["birds", [["Norb", "\"THE OWL, IN HER OWN WORDS.\" Page six. \"A chicken would WANT a bay leaf.\" \"A chicken wants to go HOME, Barbara.\""], ["Norb", "BARBARA? There's only one Barbara. There's only one woman who fights about leaves."], ["Norb", "That's my mom."]], "\"It's a crime,\" she's put. She's underlined \"crime\"."],
+		["crime", [["Norb", "\"FAMOUS POISONINGS.\" She's put a bay leaf in it. An actual leaf. As a bookmark."], ["Norb", "And the other one's written: \"I've fed this town since 1988, hon. Lie down and think about it.\""]], "She's been sent to bed. By a recipe."],
 		["sleep", [["Norb", "\"I lay down. You're still wrong. Come over Sunday, and I'll SHOW you.\""], ["Norb", "\"What time?\""], ["Norb", "\"Five. Bring the big pan.\""]], ""]],
 		[["Norb", "It's Mom, and Wanda from the Greasy Comet. That's not a feud. That's a SUPPER, with footnotes."], ["Norb", "I've had that soup. Both of them. I've told each of them hers was best. I'll take that to my grave."]]],
-	["The Treasure Hunt", [["Norb", "It's a book about ropes, and there's a sticky note on it. It's in crayon. \"SECRIT. ONLY FOR SPYS.\""], ["Norb", "\"CLOO 1. IT GOES ON YORE HED.\""], ["Norb", "I'm a spy. I've got a HED."]], "It goes on your head.",
+	["The Treasure Hunt", [["Norb", "It's a book about ropes, and there's a sticky note on it. It's in crayon. \"SECRIT. ONLY FOR SPYS.\""], ["Norb", "\"CLOO 1. IT GOES ON YORE HED.\""], ["Norb", "I'm a spy. I've got a hed."]], "It goes on your head.",
 		[["hats", [["Norb", "\"HATS OF THE PLAINS.\" Crayon. \"GOOD. YOU ARE SMART. OR YOU ARE THE HAT MAN. IF YOU ARE THE HAT MAN, HI.\""], ["Norb", "...Hi."], ["Norb", "\"CLOO 2. CHOO CHOO.\""]], "\"CHOO CHOO.\" That's all it says."],
 		["trains", [["Norb", "\"CLOO 3. THERE IS NO AIR THERE. MY MOM SAYS THAT IS WHY WE CANT GO.\""], ["Norb", "He's nine. He's nine, and he's thought about the air."]], "There's no air there."],
-		["space", [["Norb", "\"CLOO 4. ITS WHERE WE LIVE.\" That's DEEP. Is it Earth? It's not Earth. There's no shelf for Earth."], ["Norb", "There's a shelf for where we LIVE, though."]], "\"ITS WHERE WE LIVE.\""],
+		["space", [["Norb", "\"CLOO 4. ITS WHERE WE LIVE.\" That's deep. Is it Earth? It's not Earth. There's no shelf for Earth."], ["Norb", "There's a shelf for where we LIVE, though."]], "\"ITS WHERE WE LIVE.\""],
 		["ohio", [["Norb", "It's the big one. It's hollow. He's cut a HOLE in it. He's cut a hole in \"OHIO\"."], ["Norb", "There's a piece of gum in here. And a badge, made of a bottle top. It says \"PARTNER\"."]], ""]],
 		[["Norb", "\"IF YOU FOUND THIS YOU ARE A GOOD DETECTIVE. YOU CAN HAVE THE GUM. IT IS A BIT USED.\""], ["Norb", "I'm not going to chew it. I'm going to have it framed."]]],
-	["Mr. Plunkett, Overdue", [["Norb", "This one's got my NAME on it. \"PLUNKETT, N.\" It's a card. It's in Ms. Quill's writing. It's in pen."], ["Norb", "\"You will open this, because it says not to. You'll then look under 'boats', out of spite.\""], ["Norb", "I would NOT."]], "I'm going to look at the boats. Not because she said.",
-		[["ships", [["Norb", "\"Good evening. You're humming.\""], ["Norb", "I'm not HUMMING."], ["Norb", "...I've stopped."], ["Norb", "\"Try something that rhymes. It would do you good.\""]], "Something that rhymes."],
+	["Mr. Plunkett, Overdue", [["Norb", "This one's got my NAME on it. \"PLUNKETT, N.\" It's a card. It's in Ms. Quill's writing. It's in pen."], ["Norb", "\"You will open this, because it says not to. You'll then look under 'boats', out of spite.\""], ["Norb", "I would not."]], "I'm going to look at the boats. Not because she said.",
+		[["ships", [["Norb", "\"Good evening. You're humming.\""], ["Norb", "I'm not humming."], ["Norb", "...I've stopped."], ["Norb", "\"Try something that rhymes. It would do you good.\""]], "Something that rhymes."],
 		["poems", [["Norb", "\"There was a young man with a hat, / who thought that the library sat / on top of a base. / I've looked. It's a case / of MICE, Mr. Plunkett. That's that.\""], ["Norb", "She wrote me a LIMERICK. She RESEARCHED it."]], "\"P.S. You've missed supper. Again.\""],
 		["cook", [["Norb", "\"Page 12 is a sandwich. You can make it with what's in your coat. I've seen what's in your coat.\""], ["Norb", "It's... it's a really good sandwich."], ["Norb", "\"Last one. You tied your first one of these at the corner table. You were seven. You cried. I helped.\""]], "Something I tied, when I was seven."],
 		["knots", [["Norb", "It's the book. It's the SAME one. My name's on the card. \"1991. N. PLUNKETT, AGE 7.\" It's the first thing I ever took out."], ["Norb", "There's something tucked in the back. It's a slip. It's stamped \"FINES: NONE\"."]], ""]],
 		[["Norb", "\"You're the only person who's read the whole of the science section. I notice who reads. Don't let it go to your hat. Q.\""], ["Norb", "...It's gone to my hat."]]]]
-const MISS := {"birds": "\"BIRDS: ARE THEY?\" I've got my own copy. I've got my own ANSWER.", "crime": "Nobody's written in these. They've UNDERLINED things. That's worse.", "taxes": "Nobody's ever been in love in a tax book. I checked. It was quick.", "knots": "That's where the first one lived. I need the next one.", "hats": "I'll be back for you. Not tonight. I'm working.", "ohio": "It's one book. It's very thick. It's mostly the word \"Ohio\"."}
+const MISS := {"birds": "\"BIRDS: ARE THEY?\" I've got my own copy. I've got my own answer.", "crime": "Nobody's written in these. They've UNDERLINED things. That's worse.", "taxes": "Nobody's ever been in love in a tax book. I checked. It was quick.", "knots": "That's where the first one lived. I need the next one.", "hats": "I'll be back for you. Not tonight. I'm working.", "ohio": "It's one book. It's very thick. It's mostly the word \"Ohio\"."}
 
 var n := -1 # how far along the notes he is
 var polite := 0
@@ -118,10 +118,10 @@ func used(id: String) -> bool:
 
 func nabbed() -> void:
 	g.lock()
-	slip("I've been POLISHED.")
+	slip("I've been polished.")
 	Sound.play("vacuum", -8.0)
 	polite += 1
-	await say([["The Buffer", "BEEP. FEET."], ["Norb", "They're MINE!"], ["The Buffer", "FEET. ON. FLOOR."], ["Norb", "Where else would I keep them?"]] if polite == 1 else [["The Buffer", "FEET."], ["Norb", "I'm GOING. I'm so SHINY."]])
+	await say([["The Buffer", "BEEP. FEET."], ["Norb", "They're MINE!"], ["The Buffer", "FEET. ON. FLOOR."], ["Norb", "Where else would I keep them?"]] if polite == 1 else [["The Buffer", "FEET."], ["Norb", "I'm going. I'm so shiny."]])
 	await shown_out(g)
 	g.loose()
 

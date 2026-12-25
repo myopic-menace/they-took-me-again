@@ -16,6 +16,6 @@ static func build(p: Place, id: String, x: int, z: int) -> void:
 		p.put("sh_pillars", x + 5.0, z + 8.35, 0, {}, {"free": true})
 		p.put("board", x + 5.0, z + 8.62, 0, {"t": "FIRST PUDDING SAVINGS", "y": 3.3, "h": 0.5, "w": 9.0, "c": "4a5a4a", "tc": "e8d8a0", "px": 0.34, "glow": "ffe8b0"}, {"free": true})
 	else:
-		Closed.building(p, "sh_cm", r, COMICS.merged({"windows": [[x + 1, z + 8, 0, 3], [x + 7, z + 8, 0, 2]], "doors": [[x + 5, z + 8, 0, "sh_cm_door", {"name": "Issue One", "c": "3a3448", "t": "MOVED", "says": ["\"WE'VE MOVED. SEE US AT THE LONGEST BOX, IN UPPER PUDDING.\" It's the same three guys. They've just got a longer BOX.",
+		Closed.building(p, "sh_cm", r, COMICS.merged({"windows": [[x + 1, z + 8, 0, 3], [x + 7, z + 8, 0, 2]], "doors": [[x + 5, z + 8, 0, "sh_cm_door", {"name": "Issue One", "c": "3a3448", "t": "MOVED", "says": ["\"WE'VE MOVED. SEE US AT THE LONGEST BOX, IN UPPER PUDDING.\" It's the same three guys. They've just got a longer box.",
 			"There's one comic left in the window. The sun's gotten to it. He used to be red.", "\"ISSUE ONE.\" It shut after issue one. That's what they CALLED it. Nobody can say they weren't warned."]}]]}))
 		p.put("board", x + 5.0, z + 8.1, 0, {"t": "ISSUE ONE", "w": 5.0, "c": "4a4458", "tc": "a8a0b0", "px": 0.36}, {"free": true})

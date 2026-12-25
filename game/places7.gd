@@ -61,7 +61,7 @@ static func _street(p: Place) -> void:
 		p.put("lamppost", x, 14.4, 0)
 	for i in 8:
 		p.put("roots", 5.6 + i * 7.6, 12.5 + (i % 3) * 1.6, i * 50.0, {"n": i}, {"free": true})
-	p.put("sign", 12.4, 13.4, 0, {"t": "LOWER MAPLE ST", "w": 1.9, "h": 0.45, "y": 1.1, "px": 0.24, "c": "2a6a4a"}, u("undersign", "Street sign", "\"LOWER MAPLE STREET.\" There's a LOWER one. My whole life, I've been UPPER.", {"reach": 1.7}))
+	p.put("sign", 12.4, 13.4, 0, {"t": "LOWER MAPLE ST", "w": 1.9, "h": 0.45, "y": 1.1, "px": 0.24, "c": "2a6a4a"}, u("undersign", "Street sign", "\"LOWER MAPLE STREET.\" There's a LOWER one. My whole life, I've been Upper.", {"reach": 1.7}))
 	p.put("mailbox", 11.4, 13.4, 0, {}, u("undermail", "Mailbox", "\"0B. UNDERHILL. NO CIRCULARS. NO TROMBONES.\""))
 	p.put("mailbox", 23.6, 13.4, 0)
 	p.put("gnome", 14.6, 13.2, 200, {"c": "a63a32"}, u("undergnome", "Gnome", "He's facing up. The ones upstairs are facing down. They're in contact."))
@@ -73,7 +73,7 @@ static func _street(p: Place) -> void:
 	p.put("bench", 41.0, 13.0, 0, {}, u("underbench", "Bench", "\"ENJOY THE VIEW.\" It's a wall."))
 	p.put("newsbox", 47.0, 13.0, 0, {}, u("undernews", "The Lower Post", "\"CEILING STILL UP. FULL STORY, PAGE 2.\""))
 	p.put("hydrant", 50.6, 13.4, 0)
-	p.put("board", 59.5, 12.1, 0, {"t": "METRO  >", "w": 2.6, "h": 0.6, "c": "2a4a8a", "tc": "ffffff", "glow": "8ab8ff", "px": 0.36}, u("metroarrow", "Metro sign", "\"METRO.\" We've got a METRO? We don't have a TRAFFIC LIGHT.", {"reach": 2.4}))
+	p.put("board", 59.5, 12.1, 0, {"t": "METRO  >", "w": 2.6, "h": 0.6, "c": "2a4a8a", "tc": "ffffff", "glow": "8ab8ff", "px": 0.36}, u("metroarrow", "Metro sign", "\"METRO.\" We've got a metro? We don't have a TRAFFIC LIGHT.", {"reach": 2.4}))
 	p.put("bin", 45.0, 18.2, 0)
 
 
@@ -83,8 +83,8 @@ static func _hoa(p: Place) -> void:
 		p.put("counter", x, 5.8, 0)
 	p.put("filing", 17.0, 3.6, 0, {}, u("hoafiles", "Filing cabinet", "\"GRUDGES, A to M.\""))
 	p.put("filing", 17.9, 3.6, 0)
-	p.put("filing", 26.2, 3.6, 0, {}, u("hoafiles2", "Another filing cabinet", "\"GRUDGES, N to Z.\" The P drawer's got its own LIGHT."))
-	p.put("notice", 16.1, 9.6, 90, {"t": "RULE 1: SHH\nRULE 2: SEE RULE 1\nRULE 3: NO SKY", "w": 2.0, "h": 1.2, "px": 0.2}, u("hoarules", "The rules", "\"RULE 1: SHH. RULE 2: SEE RULE 1. RULE 3: NO SKY.\" There are ninety. Number forty's just my NAME.", {"reach": 1.8}))
+	p.put("filing", 26.2, 3.6, 0, {}, u("hoafiles2", "Another filing cabinet", "\"GRUDGES, N to Z.\" The P drawer's got its own light."))
+	p.put("notice", 16.1, 9.6, 90, {"t": "RULE 1: SHH\nRULE 2: SEE RULE 1\nRULE 3: NO SKY", "w": 2.0, "h": 1.2, "px": 0.2}, u("hoarules", "The rules", "\"RULE 1: SHH. RULE 2: SEE RULE 1. RULE 3: NO SKY.\" There are ninety. Number forty's just my name.", {"reach": 1.8}))
 	p.put("lawnmap", 20.0, 3.1, 0, {}, u("lawnmap", "Map of the lawns", "It's every garden on Maple Street. From below. There's a red ring around ours. \"MOSS. AGAIN.\"", {"reach": 1.8}))
 	p.put("trophycup", 26.2, 7.0, 0, {}, u("hoacup", "Trophy", "\"TIDIEST CEILING, 1988.\""))
 	p.put("waitbench", 17.2, 9.0, 90, {}, u("hoabench", "Waiting area", "There's a skeleton in the end seat. It's got a ticket. It's number four. ...It's plastic. It's plastic, right?"))
@@ -142,7 +142,7 @@ static func _metro(p: Place) -> void:
 			p.block(Vector3(i + 0.5, 0, j + 0.5), Vector3(1, 1, 1))
 	p.ground(3, 26, 54, 1, Color("e8c83a"), 13)
 	p.put("rails", 30.0, 24.6, 0, {"w": 54.0}, {"free": true})
-	p.put("traincar", 36.0, 24.5, 0, {}, u("traincar", "The train", "One carriage. It's SPOTLESS. It's got little CURTAINS.", {"reach": 2.9}))
+	p.put("traincar", 36.0, 24.5, 0, {}, u("traincar", "The train", "One carriage. It's spotless. It's got little curtains.", {"reach": 2.9}))
 	for x: float in [10.0, 22.0, 48.5]:
 		p.put("board", x, 22.1, 0, {"t": "MAPLE ST", "w": 3.4, "h": 0.8, "y": 1.7, "c": "2a4a8a", "tc": "ffffff", "px": 0.42}, {"free": true})
 	p.put("metromap", 16.0, 22.1, 0, {}, {"free": true})

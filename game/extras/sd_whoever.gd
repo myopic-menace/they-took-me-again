@@ -7,8 +7,8 @@ extends RefCounted
 ## Sides.sub("sd_whoever"): sw (0 to 4: how far it's got with somebody swapping Harold's flowers and Doris's), read {stone: 1}, put {stone: 1}, wrote (what he put on the last card), told (Gunnar's said who pays), k.
 
 const SIDE := {"id": "sd_whoever", "n": 5.8, "title": "Flowers For Whoever", "sticker": "question",
-	"lead": "Five bunches of flowers, five cards, and not one NAME. They're for the graveyard. Somebody down there's expecting them.",
-	"truth": "It said \"for whoever\". It turns out that's somebody. It's always SOMEBODY."}
+	"lead": "Five bunches of flowers, five cards, and not one name. They're for the graveyard. Somebody down there's expecting them.",
+	"truth": "It said \"for whoever\". It turns out that's somebody. It's always somebody."}
 const MAN := "Gunnar"
 const BEEM := "Mrs. Beem"
 const PELL := "Mr. Pell"
@@ -16,29 +16,29 @@ const NAMES := {BEEM: "e0a8c8", PELL: "a8c0e0"}
 const LOOKS := {
 	BEEM: {"skin": "e8c4a8", "hair": "b8a8c8", "hair_style": "curl", "dress": "7a4a78", "glasses": "c8a050", "belly": 0.25, "tall": 0.84},
 	PELL: {"skin": "c89a78", "hair": "e0dcd4", "hair_style": "ring", "top": "6a8a9a", "straps": "8a3a30", "legs": "5a5248", "beard": "tache", "tall": 0.95}}
-const SETTLE := ["Half and half. On BOTH of them", "They take TURNS. By the week", "I'll MEASURE them"]
+const SETTLE := ["Half and half. On BOTH of them", "They take turns. By the week", "I'll MEASURE them"]
 const SETTLED := [
 	[["Norb", "Half poppies, half daisies. Him AND her. Then nobody's got more, and nobody's got better."], [BEEM, "Doris would hate that."], [PELL, "So would Harold."], [BEEM, "..."], [PELL, "Let's do it."]],
-	[["Norb", "Harold has the daisies this week. Doris has them next week. It'll be on a CHART."], [BEEM, "And who keeps the chart?"], [PELL, "Not HER."], [BEEM, "Not HIM."], ["Norb", "I've already LAMINATED it."]],
-	[["Norb", "Nine and a quarter inches. And... nine and a quarter inches. It's a TIE."], [BEEM, "It's never been a tie."], [PELL, "I'd want that done with a PROPER tape measure."], [BEEM, "For once in his life, he's right."]],
+	[["Norb", "Harold has the daisies this week. Doris has them next week. It'll be on a chart."], [BEEM, "And who keeps the chart?"], [PELL, "Not her."], [BEEM, "Not him."], ["Norb", "I've already LAMINATED it."]],
+	[["Norb", "Nine and a quarter inches. And... nine and a quarter inches. It's a tie."], [BEEM, "It's never been a tie."], [PELL, "I'd want that done with a PROPER tape measure."], [BEEM, "For once in his life, he's right."]],
 ]
-const FACTS := ["Whoever leaves the flowers never waits to see if they LIKED them. That's either manners, or it's a drop.", "People talk more in a graveyard than on a bus. And they get better ANSWERS."]
+const FACTS := ["Whoever leaves the flowers never waits to see if they LIKED them. That's either manners, or it's a drop.", "People talk more in a graveyard than on a bus. And they get better answers."]
 ## What's on each stone, which flowers are for it (ShFlowers.KINDS), the card, and what he says when they're down.
 const STONES := [
-	{"t": "HAROLD\nBEEM", "says": "\"HAROLD BEEM. BACK IN FIVE MINUTES.\" ...I'll give him another five.", "f": "poppy", "n": "Poppies", "card": "It's still in the oven, hon. No hurry.", "yes": "He said five minutes. She's still keeping it WARM."},
-	{"t": "DORIS\nPELL", "says": "\"DORIS PELL. SHE DID SAY.\"", "f": "daisy", "n": "Daisies", "card": "All right. It WAS the roof.", "yes": "Doris. He says it was the roof. ...I think you can rest NOW."},
-	{"t": "OPAL\n& EDIE", "says": "\"OPAL AND EDIE. TWINS.\" There's a line down the middle. It looks like it was ASKED for.", "f": "fern", "n": "Ferns", "card": "Half each. Don't tell the other one she's got some.", "yes": "One half on this side. One half on that side. I didn't say a WORD."},
-	{"t": "J. MOSS", "says": "\"J. MOSS. ALWAYS MEANT TO SEE THE OCEAN.\"", "f": "sun", "n": "Sunflowers", "card": "It's big, and it's loud. I brought you some. It's in the envelope.", "yes": "It's SAND. It's a whole envelope of sand. Somebody went and LOOKED, for him."},
-	{"t": "BERNARD\nBAKER", "says": "\"BERNARD BAKER. NOT A BAKER. PEOPLE ASKED.\"", "f": "tulip", "n": "Tulips", "card": "Thank you for all the bread.", "yes": "He WASN'T one. He just didn't like to say no. ...Somebody ate a lot of terrible BREAD."},
+	{"t": "HAROLD\nBEEM", "says": "\"HAROLD BEEM. BACK IN FIVE MINUTES.\" ...I'll give him another five.", "f": "poppy", "n": "Poppies", "card": "It's still in the oven, hon. No hurry.", "yes": "He said five minutes. She's still keeping it warm."},
+	{"t": "DORIS\nPELL", "says": "\"DORIS PELL. SHE DID SAY.\"", "f": "daisy", "n": "Daisies", "card": "All right. It WAS the roof.", "yes": "Doris. He says it was the roof. ...I think you can rest now."},
+	{"t": "OPAL\n& EDIE", "says": "\"OPAL AND EDIE. TWINS.\" There's a line down the middle. It looks like it was ASKED for.", "f": "fern", "n": "Ferns", "card": "Half each. Don't tell the other one she's got some.", "yes": "One half on this side. One half on that side. I didn't say a word."},
+	{"t": "J. MOSS", "says": "\"J. MOSS. ALWAYS MEANT TO SEE THE OCEAN.\"", "f": "sun", "n": "Sunflowers", "card": "It's big, and it's loud. I brought you some. It's in the envelope.", "yes": "It's sand. It's a whole envelope of sand. Somebody went and LOOKED, for him."},
+	{"t": "BERNARD\nBAKER", "says": "\"BERNARD BAKER. NOT A BAKER. PEOPLE ASKED.\"", "f": "tulip", "n": "Tulips", "card": "Thank you for all the bread.", "yes": "He WASN'T one. He just didn't like to say no. ...Somebody ate a lot of terrible bread."},
 ]
 const LAST := 5
 const LAST_SAYS := "\"NAME NOT KNOWN. FOUND SMILING.\""
-const WRONG := ["\"%s.\" ...No. That's not for them. I'm picking it up again, very quietly.", "\"%s.\" That'd only CONFUSE them.", "\"%s.\" I read it out loud, and it sounded like I'd got the wrong HOUSE."]
+const WRONG := ["\"%s.\" ...No. That's not for them. I'm picking it up again, very quietly.", "\"%s.\" That'd only CONFUSE them.", "\"%s.\" I read it out loud, and it sounded like I'd got the wrong house."]
 const WRITE := ["\"Somebody came.\"", "\"I don't know you EITHER.\"", "\"What did you FIND OUT?\""]
-const WROTE := ["\"Somebody came.\" It's only two words. I had a longer one. It didn't need it.", "\"I don't know you EITHER.\" So that's two of us. That's practically a CLUB.", "\"What did you FIND OUT?\" You don't go smiling like that over NOTHING. I'll check back."]
+const WROTE := ["\"Somebody came.\" It's only two words. I had a longer one. It didn't need it.", "\"I don't know you EITHER.\" So that's two of us. That's practically a club.", "\"What did you FIND OUT?\" You don't go smiling like that over nothing. I'll check back."]
 const AFTER := [
 	[[MAN, "Greta says you have good handwriting."], ["Norb", "How does she know?"], [MAN, "She went in her slippers. In the dark. With the knee."], ["Norb", "..."], [MAN, "I said the same."]],
-	[[MAN, "Man came in today. He says, \"I want some for whoever.\" I didn't tell him about it. He just wants some."], ["Norb", "It's SPREADING."]],
+	[[MAN, "Man came in today. He says, \"I want some for whoever.\" I didn't tell him about it. He just wants some."], ["Norb", "It's spreading."]],
 	[[MAN, "This week, there were fourteen of them. Bunches. On that one stone."], ["Norb", "Fourteen? Who from?"], [MAN, "Whoever."]],
 ]
 
@@ -61,12 +61,12 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	if down(LAST): return {"hint": "That's all six. Tell Gunnar. And ask who's been paying for the one with no name on it.", "at": "sh_fl_door"}
 	if many("put") == 5 and swaps() < 4:
-		return [{"hint": "That's five. There's one bunch left, and one stone left. Easy."}, {"hint": "Harold's got the DAISIES, and Doris has got the POPPIES. I didn't do that. Put them back the right way around."},
-			{"hint": "Back how they were. Now for the last one."}, {"hint": "They've been swapped AGAIN. I was four steps away. There's somebody HERE. Get behind the angel, and wait.", "at": "pk_angel"}][swaps()]
+		return [{"hint": "That's five. There's one bunch left, and one stone left. Easy."}, {"hint": "Harold's got the DAISIES, and Doris has got the poppies. I didn't do that. Put them back the right way around."},
+			{"hint": "Back how they were. Now for the last one."}, {"hint": "They've been swapped again. I was four steps away. There's somebody here. Get behind the angel, and wait.", "at": "pk_angel"}][swaps()]
 	if many("put") == 5: return {"hint": "There's one bunch left, and nothing on the card. \"For whoever.\" There's one stone left, too."}
 	var l: Array = []
 	for i in 5: if not down(i): l.append(STONES[i].n)
-	return {"hint": ("The graveyard's the one with \"REST EASY\" on the gate. " if many("read") == 0 else "") + "I've got %s. The cards don't say who, so I'll have to read the STONES." % (" and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]).to_lower(), "at": "pk_angel" if many("read") == 0 else ""}
+	return {"hint": ("The graveyard's the one with \"REST EASY\" on the gate. " if many("read") == 0 else "") + "I've got %s. The cards don't say who, so I'll have to read the stones." % (" and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]).to_lower(), "at": "pk_angel" if many("read") == 0 else ""}
 
 
 static func got() -> Array:
@@ -74,7 +74,7 @@ static func got() -> Array:
 	for i in 5:
 		if down(i): l.append("%s, for %s. \"%s\"" % [STONES[i].n, (STONES[i].t as String).replace("\n", " ").capitalize().replace("J. moss", "J. Moss"), STONES[i].card])
 		else: l.append("%s. \"%s\"" % [STONES[i].n, STONES[i].card])
-	if swaps() >= 4 and has("who"): l.append("Mrs. Beem and Mr. Pell. They've been at it over a window box since before I was BORN.")
+	if swaps() >= 4 and has("who"): l.append("Mrs. Beem and Mr. Pell. They've been at it over a window box since before I was born.")
 	if down(LAST): l.append("And one for whoever. %s" % WRITE[int(sub().get("wrote", 0))])
 	return l
 
@@ -107,9 +107,9 @@ static func wants(id: String) -> bool: return id == "@" + MAN and Sides.at(SIDE.
 ## He asks, once Norb's somebody he's met.
 static func use(s: Story, id: String) -> bool:
 	if not wants(id): return false
-	await s.g.talk([[MAN, "Mister Norb. Hold this."], ["Norb", "It's FLOWERS. There's a card. \"FOR WHOEVER.\" Whoever WHAT?"], [MAN, "There is no name. There is never a name. But every week, somebody pays."], ["Norb", "Who pays?"], [MAN, "Greta won't tell me. I am only the husband."],
+	await s.g.talk([[MAN, "Mister Norb. Hold this."], ["Norb", "It's flowers. There's a card. \"FOR WHOEVER.\" Whoever WHAT?"], [MAN, "There is no name. There is never a name. But every week, somebody pays."], ["Norb", "Who pays?"], [MAN, "Greta won't tell me. I am only the husband."],
 		[MAN, "It goes to the graveyard, with these five. Greta walks them over. But today is the knee."], ["Norb", "And who are THESE for?"], [MAN, "Also she doesn't write. She just knows."], ["Norb", "And you can't ask her?"], [MAN, "She is asleep. First time since Sunday. I would sooner wake a bear."],
-		[MAN, "You read the card, you read the stone, you use your head."], ["Norb", "It's a CODE."], [MAN, "...Sure."]])
+		[MAN, "You read the card, you read the stone, you use your head."], ["Norb", "It's a code."], [MAN, "...Sure."]])
 	Sides.begin(s.g, SIDE.id)
 	return true
 
@@ -124,9 +124,9 @@ static func first(s: Story, id: String) -> bool:
 			await g.talk(AFTER[k])
 			return true
 		if down(LAST):
-			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found SMILING. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "Thirty years, I ask this. She won't tell me. Today I ask when she is half asleep. She says, \"It's in the sandwich money.\""],
+			await g.talk([["Norb", "They're all down. Nobody complained."], [MAN, "Good. And the last one?"], ["Norb", "He was found smiling. Nobody ever got his name."], ["Norb", "Who pays for that one? There's four dollars in it. EVERY week. That's a paper trail."], [MAN, "Thirty years, I ask this. She won't tell me. Today I ask when she is half asleep. She says, \"It's in the sandwich money.\""],
 				["Norb", "Whose sandwich money?"], [MAN, "Mine. Thirty years I think, this is a small sandwich."], ["Norb", "...Are you angry?"], [MAN, "..."], [MAN, "No. I think it's the best thing I ever did, and I was only hungry."],
-				[MAN, "Here. There is one more."], ["Norb", "That's SEVEN. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the card?"], [MAN, "It never says."], ["Norb", "I'm WHOEVER."]])
+				[MAN, "Here. There is one more."], ["Norb", "That's seven. You said six."], [MAN, "Six is for the graveyard. This one Greta says goes home with whoever carried them."], ["Norb", "What's it say on the card?"], [MAN, "It never says."], ["Norb", "I'm whoever."]])
 			Purse.earn(g, 12, "He says it's what a sandwich costs, these days.")
 			Sides.finish(g, SIDE.id)
 			return true
@@ -146,12 +146,12 @@ static func first(s: Story, id: String) -> bool:
 static func _stone(s: Story, i: int) -> void:
 	var g := s.g
 	if i < 2 and swapped():
-		if swaps() == 3: g.bark("No. They'd only do it AGAIN. I need to see who it IS. From behind the angel.")
+		if swaps() == 3: g.bark("No. They'd only do it again. I need to see who it is. From behind the angel.")
 		else:
 			sub()["sw"] = 2
 			Sound.play("rustle")
 			people(g.place)
-			await g.talk([["Norb", "Poppies on Harold. Daisies on Doris. There. Nobody touch ANYTHING."]])
+			await g.talk([["Norb", "Poppies on Harold. Daisies on Doris. There. Nobody touch anything."]])
 			await _swap(s)
 		return
 	if down(i):
@@ -194,13 +194,13 @@ static func _stone(s: Story, i: int) -> void:
 static func _last(s: Story) -> void:
 	var g := s.g
 	if many("put") < 5:
-		await g.talk([["Norb", "Nobody's sent this one a CARD. I'll do the others first. Then we'll see."]])
+		await g.talk([["Norb", "Nobody's sent this one a card. I'll do the others first. Then we'll see."]])
 		return
 	if swaps() < 4:
 		await _swap(s)
 		return
 	g.lock()
-	await g.talk([["Norb", "\"For whoever.\""], ["Norb", "Well. You're whoever."], ["Norb", "They've left the card for me to do. I don't know what you say to somebody you've never MET."]])
+	await g.talk([["Norb", "\"For whoever.\""], ["Norb", "Well. You're whoever."], ["Norb", "They've left the card for me to do. I don't know what you say to somebody you've never met."]])
 	var i := await g.ask(WRITE)
 	g.hush()
 	sub()["wrote"] = i
@@ -220,7 +220,7 @@ static func _swap(s: Story) -> void:
 	var g := s.g
 	var again := swaps() >= 2
 	if swapped():
-		await g.talk([["Norb", "Not yet. Harold's got Doris's flowers, and Doris has got HAROLD'S. I can't leave it like that."]])
+		await g.talk([["Norb", "Not yet. Harold's got Doris's flowers, and Doris has got Harold's. I can't leave it like that."]])
 		return
 	sub()["sw"] = 3 if again else 1
 	await g.wait(0.8)
@@ -228,10 +228,10 @@ static func _swap(s: Story) -> void:
 	people(g.place)
 	if g.place.key == "pudding": g.cam(g.place.things.pk_row0.at + Vector3(1.5, 0.3, 0.6), 6.0)
 	await g.wait(0.7)
-	await g.talk([["Norb", "They've done it AGAIN. I turned around ONCE. To make sure nobody was LOOKING."], ["Norb", "Harold hasn't moved. I'd have HEARD."], ["Norb", "There's somebody in this graveyard with very strong OPINIONS."]] if again
-		else [["Norb", "Hold on. Harold had the POPPIES."], ["Norb", "Now he's got daisies. And Doris has got poppies. They've SWAPPED."], ["Norb", "Either I did that, or THEY did."], ["Norb", "...I'm going to put them back, and we'll all say it was me."]])
+	await g.talk([["Norb", "They've done it again. I turned around once. To make sure nobody was looking."], ["Norb", "Harold hasn't moved. I'd have heard."], ["Norb", "There's somebody in this graveyard with very strong opinions."]] if again
+		else [["Norb", "Hold on. Harold had the poppies."], ["Norb", "Now he's got daisies. And Doris has got poppies. They've swapped."], ["Norb", "Either I did that, or THEY did."], ["Norb", "...I'm going to put them back, and we'll all say it was me."]])
 	g.cam_back()
-	Sides.found(g, SIDE.id, "Swapped again. Somebody's hiding in here. So I'll hide BETTER." if again else "Somebody's swapped Harold's flowers with Doris's.")
+	Sides.found(g, SIDE.id, "Swapped again. Somebody's hiding in here. So I'll hide better." if again else "Somebody's swapped Harold's flowers with Doris's.")
 
 
 static func _caught(s: Story) -> void:
@@ -260,20 +260,20 @@ static func _caught(s: Story) -> void:
 	g.norb.pose = "stand"
 	g.face(g.norb, p.folk[BEEM])
 	g.face(p.folk[BEEM], g.norb)
-	await g.talk([["Norb", "FREEZE. Put down the DAISIES."], [BEEM, "I will not. Look at them! He's got poppies. Poppies look like somebody sneezed."], ["Norb", "They're from YOU. It's on the card. \"It's still in the oven, hon.\" You're Mrs. BEEM."], [BEEM, "That was before I saw what SHE was getting."],
-		["Norb", "DORIS?"], [BEEM, "Thirty years next door to that woman. Whatever I put in my window box, she'd have it in hers by Friday. Only bigger."], ["Norb", "Mrs. Beem. She's passed ON."], [BEEM, "And look! She's STILL at it!"]])
+	await g.talk([["Norb", "FREEZE. Put down the daisies."], [BEEM, "I will not. Look at them! He's got poppies. Poppies look like somebody sneezed."], ["Norb", "They're from you. It's on the card. \"It's still in the oven, hon.\" You're Mrs. BEEM."], [BEEM, "That was before I saw what SHE was getting."],
+		["Norb", "DORIS?"], [BEEM, "Thirty years next door to that woman. Whatever I put in my window box, she'd have it in hers by Friday. Only bigger."], ["Norb", "Mrs. Beem. She's passed on."], [BEEM, "And look! She's STILL at it!"]])
 	var two := p.nearest_free(b + Vector3(0.7, 0, 1.1))
 	p.person(PELL, two.x, two.z, 260)
 	Sound.play("rustle")
 	g.face(p.folk[BEEM], p.folk[PELL])
 	g.face(p.folk[PELL], p.folk[BEEM])
-	await g.talk([[PELL, "I KNEW it! That's my Doris's daisies!"], ["Norb", "Where did YOU come from?"], [PELL, "Behind the big one. I've been here since ten. I put them back twice."], ["Norb", "So did I!"], [PELL, "Then who's been putting them back WRONG?"], ["Norb", "...I think we were taking TURNS."],
-		[BEEM, "She copied my window box, Stanley Pell, and you know it!"], [PELL, "Your Harold copied my ROOF!"], ["Norb", "(\"All right. It WAS the roof.\")"], [BEEM, "He improved it!"], [PELL, "It came off in the wind! It's in MY yard!"], ["Norb", "STOP. People are trying to REST. I'm going to settle this."]])
+	await g.talk([[PELL, "I KNEW it! That's my Doris's daisies!"], ["Norb", "Where did YOU come from?"], [PELL, "Behind the big one. I've been here since ten. I put them back twice."], ["Norb", "So did I!"], [PELL, "Then who's been putting them back wrong?"], ["Norb", "...I think we were taking turns."],
+		[BEEM, "She copied my window box, Stanley Pell, and you know it!"], [PELL, "Your Harold copied my ROOF!"], ["Norb", "(\"All right. It WAS the roof.\")"], [BEEM, "He improved it!"], [PELL, "It came off in the wind! It's in MY yard!"], ["Norb", "STOP. People are trying to rest. I'm going to settle this."]])
 	var i := await g.ask(SETTLE)
 	g.hush()
 	sub()["who"] = i + 1
 	await g.talk(SETTLED[i])
-	await g.talk([[BEEM, "Next Thursday, then."], [PELL, "Ten o'clock. And I'll be bringing LILIES."], [BEEM, "You wouldn't DARE."]])
+	await g.talk([[BEEM, "Next Thursday, then."], [PELL, "Ten o'clock. And I'll be bringing lilies."], [BEEM, "You wouldn't dare."]])
 	sub()["sw"] = 4
 	await g.ui.fade(1.0, 0.5)
 	p.drop(BEEM)
@@ -281,7 +281,7 @@ static func _caught(s: Story) -> void:
 	people(p)
 	g.cam_back()
 	g.ui.fade(0.0, 0.5)
-	await g.talk([["Norb", "They've gone out by the same gate. They're still at it. He's holding it open for her, and she says he's holding it WRONG."], ["Norb", "Anyway. There's one left."]])
+	await g.talk([["Norb", "They've gone out by the same gate. They're still at it. He's holding it open for her, and she says he's holding it wrong."], ["Norb", "Anyway. There's one left."]])
 	g.loose()
 	Sides.found(g, SIDE.id, "It's settled. It won't STAY settled.")
 

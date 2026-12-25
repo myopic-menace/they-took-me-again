@@ -48,8 +48,8 @@ class Still extends Mini:
 	const HAPPENS := [
 		[1.6, 3.2, "powder", "She's going in with the powder."],
 		[5.0, 2.8, "button", "What does THIS do?"],
-		[8.2, 3.6, "fly", "There's a FLY. It's on the nose. It's MOVING IN."],
-		[12.2, 3.2, "comb", "She's got a COMB. Nobody's combed it since 2009."],
+		[8.2, 3.6, "fly", "There's a fly. It's on the nose. It's MOVING IN."],
+		[12.2, 3.2, "comb", "She's got a comb. Nobody's combed it since 2009."],
 		[15.8, 4.2, "say", "\"Nice FEDORA, honey.\""]]
 	const FLINCH := ["\"You moved.\"", "\"You moved AGAIN.\"", "\"Honey, that's your EYEBROW now.\"", "\"I'll just do the other side to match.\"", "\"...We'll put you further back.\""]
 	var moved := 0
@@ -97,7 +97,7 @@ class Still extends Mini:
 		for i in 5: _puff()
 
 	func _draw() -> void:
-		frame("HOLD STILL", "Don't press %s. Don't press ANYTHING." % Controls.key("use"))
+		frame("HOLD STILL", "Don't press %s. Don't press anything." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		draw_rect(r, Color("5a4a54")); draw_rect(Rect2(r.position + Vector2(210, 14), Vector2(420, 332)), Color("a8c4cc")) # the mirror
 		for i in 7:
@@ -182,7 +182,7 @@ class Key extends Mini:
 			if stops < 2 and up > [0.3, 0.68][stops] and fmod(was, TAU) < PI and fmod(phase, TAU) >= PI: # right at the top of one
 				stops += 1
 				stop = 2.2 if stops == 1 else 3.2
-				_say("He's STOPPED. Hold it. HOLD it.", stop)
+				_say("He's stopped. Hold it. HOLD it.", stop)
 			elif fmod(was, TAU) > fmod(phase, TAU): Sound.play("sleep", -14.0)
 		him_ = 0.5 - cos(phase) * 0.5
 		me = clampf(me + (0.86 if CoverGames.holding() else -0.86) * dt * (1.0 + up * 0.2), 0.0, 1.0)
@@ -201,7 +201,7 @@ class Key extends Mini:
 			Sound.play("key")
 			_say(["Mike: \"Mmf. ...Tambourine.\"", "Mike: \"...Wrong key.\"", "Mike: \"...Come in on the FOUR.\""][(jingles - 1) % 3], 2.0)
 		if up >= 1.0 or t > 55.0:
-			_say("Got it. He's SMILING." if up >= 1.0 else "He's rolled over. He's... HANDED it to me.", 9.0)
+			_say("Got it. He's smiling." if up >= 1.0 else "He's rolled over. He's... HANDED it to me.", 9.0)
 			Sound.play("win")
 			end(clampf(1.0 - jingles * 0.2, 0.0, 1.0), 1.2)
 
@@ -245,8 +245,8 @@ class Key extends Mini:
 class Tied extends Mini:
 	## It's in park, but it's still a saucer. Lean on the ropes to keep it level, and it gets dressed up as something else.
 	const NAMES := ["A WATER FEATURE", "A BOUNCY CASTLE", "THE BIGGEST HAT IN OHIO"]
-	const DO := [["Rocks. More rocks.", "Hose. On. Not THAT much.", "A cherub. From my mother's bathroom."], ["Pump. Pump. PUMP.", "Four towers. One's only a HALF tower.", "Shoes off. There's a SIGN."], ["Every bedspread in the motel.", "Pin the brim. It's a NARROW brim.", "The band. It's Mrs. Hendershot's curtains."]]
-	const TIPS := ["It BEEPED! Get it down, get it DOWN!", "Glorna: \"It does that, dear. It's HAPPY.\"", "That's a rock through a windshield. It's Dale's.", "Nobody look UP."]
+	const DO := [["Rocks. More rocks.", "Hose. On. Not THAT much.", "A cherub. From my mother's bathroom."], ["Pump. Pump. PUMP.", "Four towers. One's only a HALF tower.", "Shoes off. There's a sign."], ["Every bedspread in the motel.", "Pin the brim. It's a NARROW brim.", "The band. It's Mrs. Hendershot's curtains."]]
+	const TIPS := ["It BEEPED! Get it down, get it DOWN!", "Glorna: \"It does that, dear. It's HAPPY.\"", "That's a rock through a windshield. It's Dale's.", "Nobody look up."]
 	var what := 0
 	var lean := 0.0
 	var v := 0.0
@@ -287,7 +287,7 @@ class Tied extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("IT'S JUST " + NAMES[what], "Left and right to lean on the ropes. Keep it LEVEL.")
+		frame("IT'S JUST " + NAMES[what], "Left and right to lean on the ropes. Keep it level.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		draw_rect(r, Color("1c2444")); draw_rect(Rect2(r.position + Vector2(0, 268), Vector2(840, 92)), Color("4a4a50"))
 		for i in 8: draw_rect(Rect2(r.position + Vector2(20 + i * 108, 320), Vector2(60, 8)), Color("e8c84a")) # it's on a yellow line
@@ -525,7 +525,7 @@ class Cookie extends Mini:
 		return l
 
 	func _draw() -> void:
-		frame("THE LAST OATMEAL COOKIE", "Left and right to keep the crack down the MIDDLE.")
+		frame("THE LAST OATMEAL COOKIE", "Left and right to keep the crack down the middle.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 352))
 		draw_rect(r, Color("28304e"))
 		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 352)), Color("2e385a")) # the napkin it came out in
@@ -559,7 +559,7 @@ class Cookie extends Mini:
 		else: draw_circle(c + rq, 16, Color("3a2030")); draw_circle(c + rq + Vector2(-4, -5), 4, Color("6a4258"))
 		var words: String = WORDS[mini(int(done_ * WORDS.size()), WORDS.size() - 1)]
 		if done_ >= 1.0:
-			words = "%d and %d. " % [hers(), 100 - hers()] + ("And half a RAISIN each." if absf(_at(0.62)) < 0.1 else "The raisin's HERS. He didn't even look at it." if _even() > 0.6 else "He's giving her the BIG one.")
+			words = "%d and %d. " % [hers(), 100 - hers()] + ("And half a RAISIN each." if absf(_at(0.62)) < 0.1 else "The raisin's hers. He didn't even look at it." if _even() > 0.6 else "He's giving her the BIG one.")
 		middle(Vector2(area.get_center().x, area.position.y + 446), words, 23, UI.GREEN if done_ >= 1.0 else UI.AMBER, Kit.bold)
 
 	func _bits() -> Array[Vector2]:

@@ -6,14 +6,14 @@ extends RefCounted
 ## Sides.sub("sd_hour"): n (how many notes have come back, 0 to 4), no (how often he's blamed the wrong one), k (looks since).
 
 const SIDE := {"id": "sd_hour", "n": 10.5, "title": "One Hour Owed", "sticker": "wanted",
-	"lead": "The middle school called my name, on a LOUDSPEAKER, in front of the whole street. I'm thirty FOUR. They say I owe them an hour.",
+	"lead": "The middle school called my name, on a LOUDSPEAKER, in front of the whole street. I'm thirty four. They say I owe them an hour.",
 	"truth": "I did the hour. I was on the other side of the desk. It's a lot LONGER from there."}
 const MISS := "Mrs. Crisp"
 const HORN := "The Loudspeaker"
 const NAMES := {MISS: "f0b8a0", HORN: "e8d890"}
 const LOOKS := {MISS: {"skin": "e4b898", "hair": "b8743a", "hair_style": "bun", "top": "8a4a3a", "legs": "4a4038", "glasses": "2a2a2a", "tall": 0.98}}
-const FACTS := ["School bells used to be rung by hand, by whichever kid was the most TRUSTED. I'd have been so GOOD at it.", "There are schools with thirteen on the clock. It's a misprint. They still have to stay till three.",
-	"Chalk's made of very small sea creatures. So everything I ever learned was written in SHRIMP."]
+const FACTS := ["School bells used to be rung by hand, by whichever kid was the most trusted. I'd have been so GOOD at it.", "There are schools with thirteen on the clock. It's a misprint. They still have to stay till three.",
+	"Chalk's made of very small sea creatures. So everything I ever learned was written in shrimp."]
 const SPEAKER := [338.8, 206.4]
 const DESK := [334.4, 217.4]
 const BOARD := [335.8, 213.5]
@@ -21,17 +21,17 @@ const AS := ", owing an hour" # so that they can be somewhere else as well
 const CLASS := [["Brad", 336.2, 217.4], ["Officer Tweed", 338.0, 217.4], ["Man With A Ladder", 339.8, 217.4], ["Regular Steve", 338.9, 219.2]]
 ## [what he asks, who it's for, what he gets back, what he makes of it, for his page]
 const NOTES := [
-	["WHO RANG THE BELL? (CHECK ONE.)", "Brad", "\"not me. i was gonna copy off you. but we never even got the test. what was it on\"", "There was a TEST? Nobody ever gave us a test. We just SAT there. And then the bell rang.", "Brad: there was going to be a big spelling test. They never got it."],
-	["DID ANYBODY LEAVE THE ROOM?", "Officer Tweed", "\"I was Door Monitor. I've still got the log. MISS FRYE, OUT, 10:02. BELL, 10:10. MISS FRYE, IN, 10:11. She was out of breath.\"", "He was TWELVE. He wrote it in PEN.", "Officer Tweed was Door Monitor. Miss Frye went out at 10:02, and the bell rang at 10:10."],
+	["WHO RANG THE BELL? (CHECK ONE.)", "Brad", "\"not me. i was gonna copy off you. but we never even got the test. what was it on\"", "There was a test? Nobody ever gave us a test. We just SAT there. And then the bell rang.", "Brad: there was going to be a big spelling test. They never got it."],
+	["DID ANYBODY LEAVE THE ROOM?", "Officer Tweed", "\"I was Door Monitor. I've still got the log. MISS FRYE, OUT, 10:02. BELL, 10:10. MISS FRYE, IN, 10:11. She was out of breath.\"", "He was twelve. He wrote it in pen.", "Officer Tweed was Door Monitor. Miss Frye went out at 10:02, and the bell rang at 10:10."],
 	["WHERE'S MISS FRYE NOW?", "Man With A Ladder", "\"I did her roof. She married one of the Crisps.\"", "One of the Crisps.", "Miss Frye got married. The man with the ladder did the roof. It's a Crisp roof."],
-	["AND WHAT DID YOU DO?", "Regular Steve", "\"I WAS NOT AT THIS SCHOOL. I SAW THE CHAIRS. I AM VERY SORRY FOR WHAT I DID. PLEASE TELL ME WHAT IT WAS.\"", "He just wanted to JOIN in.", "Regular Steve isn't from here. He saw the chairs, and he felt GUILTY."],
+	["AND WHAT DID YOU DO?", "Regular Steve", "\"I WAS NOT AT THIS SCHOOL. I SAW THE CHAIRS. I AM VERY SORRY FOR WHAT I DID. PLEASE TELL ME WHAT IT WAS.\"", "He just wanted to JOIN in.", "Regular Steve isn't from here. He saw the chairs, and he felt guilty."],
 ]
-const BLAME := ["It was BRAD.", "It was Steve. He's SORRY.", "It was Miss FRYE."]
+const BLAME := ["It was Brad.", "It was Steve. He's sorry.", "It was Miss Frye."]
 const WRONG := [
-	[["Norb", "It was BRAD."], ["Brad", "Dude."], [MISS, "Bradley had his hand in a jar at the time, Norbert. It took three of us."], ["Brad", "There was a marble."], ["Norb", "...I withdraw the BRAD."]],
-	[["Norb", "It was Steve. He's SORRY."], ["Regular Steve", "I AM."], [MISS, "Did you go to this school, dear?"], ["Regular Steve", "NOT YET."], ["Norb", "...I withdraw the STEVE."]],
+	[["Norb", "It was Brad."], ["Brad", "Dude."], [MISS, "Bradley had his hand in a jar at the time, Norbert. It took three of us."], ["Brad", "There was a marble."], ["Norb", "...I withdraw the Brad."]],
+	[["Norb", "It was Steve. He's sorry."], ["Regular Steve", "I AM."], [MISS, "Did you go to this school, dear?"], ["Regular Steve", "NOT YET."], ["Norb", "...I withdraw the Steve."]],
 ]
-const AFTER := ["\"PLUNKETT, N. ONE HOUR. PAID.\" It's on the sign. For the whole STREET.", "It's quiet. She's got it switched off. I said \"testing\" at it, and somebody in there said \"NO, Norbert.\""]
+const AFTER := ["\"PLUNKETT, N. ONE HOUR. PAID.\" It's on the sign. For the whole street.", "It's quiet. She's got it switched off. I said \"testing\" at it, and somebody in there said \"NO, Norbert.\""]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -116,11 +116,11 @@ static func use(s: Story, id: String) -> bool:
 		else: g.bark("It's humming. It KNOWS I'm here.")
 	elif id == "sd_ho_board": g.bark("\"I WILL NOT RING THE BELL.\" A hundred times. She's numbered them.")
 	elif id == "sd_ho_desk":
-		if not g.place.folk.has(MISS): g.bark("Nobody's here. I could just LEAVE. ...It's still got my name on it.")
+		if not g.place.folk.has(MISS): g.bark("Nobody's here. I could just leave. ...It's still got my name on it.")
 		elif done() == 4: await _hand_up(s)
 		else: await _pass(s)
 	elif id.begins_with("sd_ho_"): return true
-	elif id == "@" + MISS: await g.talk([[MISS, "Sit down, Norbert."], ["Norb", "I've got a few QUESTIONS."], [MISS, "Sitting down, they're quieter."]])
+	elif id == "@" + MISS: await g.talk([[MISS, "Sit down, Norbert."], ["Norb", "I've got a few questions."], [MISS, "Sitting down, they're quieter."]])
 	elif id.ends_with(AS): g.bark(Fresh.of({"Brad": ["This desk's like a KEYCHAIN, dude.", "She called me Bradley. I got chills."], "Officer Tweed": ["I came straight here, sir. I left the car running.", "I've been waiting for this call for twenty two years."],
 		"Man With A Ladder": ["They made me leave the ladder at the front.", "I never did hand in my volcano."], "Regular Steve": ["I LOVE BEING IN TROUBLE.", "I HAVE SAT DOWN CORRECTLY."]}[id.trim_prefix("@").trim_suffix(AS)]), g.place.folk[id.trim_prefix("@")])
 	else: return false
@@ -133,7 +133,7 @@ static func _begin(s: Story) -> void:
 	var g := s.g
 	var p := g.place
 	g.lock()
-	await g.talk([[HORN, "NORBERT PLUNKETT. STAND UP STRAIGHT."], ["Norb", "I'm thirty FOUR."], [HORN, "THEN YOU'VE HAD TIME TO PRACTICE."]])
+	await g.talk([[HORN, "NORBERT PLUNKETT. STAND UP STRAIGHT."], ["Norb", "I'm thirty four."], [HORN, "THEN YOU'VE HAD TIME TO PRACTICE."]])
 	var at := p.nearest_free(Vector3(SPEAKER[0] - 1.6, 0, SPEAKER[1] + 0.2))
 	Sound.play("creak")
 	p.person(MISS, at.x, at.z, 60)
@@ -143,7 +143,7 @@ static func _begin(s: Story) -> void:
 	await g.talk([[MISS, "Vice Principal Crisp. The old detention book has to be signed off, every line. There are four of you who never finished."], ["Norb", "Never finished what?"], [MISS, "\"Plunkett, N. Seventh grade. Rang the bell in the middle of a test. One hour.\""],
 		["Norb", "I didn't ring it! I said so at the TIME!"], [MISS, "Everybody says so at the time."], ["Norb", "Nobody ever found out who DID!"], [MISS, "..."], [MISS, "It's an hour, Norbert. The room's being painted, so you'll all be on the grass."]]
 		+ ([["Norb", "There's SNOW on the grass."], [MISS, "Then nobody will be tempted to nap."]] if Seasons.white(p) else []) + [
-		["Norb", "What if I just go home?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I KNEW it.)"]])
+		["Norb", "What if I just go home?"], [MISS, "It goes on your permanent record."], ["Norb", "..."], ["Norb", "(There IS one. I knew it.)"]])
 	p.drop(MISS)
 	Sides.begin(g, SIDE.id)
 	people(p)
@@ -173,17 +173,17 @@ static func _pass(s: Story) -> void:
 	miss.turn(PI, true)
 	await g.wait(0.5)
 	if i == 0 and not sub().has("sat"):
-		await g.talk([["Norb", "It's the same DESK. It's got \"N.P.\" on it. ...And under that, it's got \"NO TALKING.\" I wrote that MYSELF."], [MISS, "No talking."], ["Norb", "(So we'll do it the old way.)"]])
+		await g.talk([["Norb", "It's the same desk. It's got \"N.P.\" on it. ...And under that, it's got \"NO TALKING.\" I wrote that myself."], [MISS, "No talking."], ["Norb", "(So we'll do it the old way.)"]])
 		sub()["sat"] = 1
 	var n := await g.play(Pass.new({"n": i}))
 	if n <= 0.0:
 		_seat(g, false)
 		miss.turn(0.0)
-		await g.talk([["Norb", "May I be excused?"], [MISS, "You may be excused. You may not be FINISHED."]])
+		await g.talk([["Norb", "May I be excused?"], [MISS, "You may be excused. You may not be finished."]])
 		g.loose()
 		return
 	Sound.play("paper")
-	if i == 3: await g.talk([["Norb", "(She passed it ON. Is she ALLOWED to do that?)"]])
+	if i == 3: await g.talk([["Norb", "(She passed it on. Is she ALLOWED to do that?)"]])
 	await g.talk([[NOTES[i][1], NOTES[i][2]], ["Norb", "(%s)" % NOTES[i][3]]])
 	sub()["n"] = i + 1
 	miss.turn(0.0)
@@ -203,7 +203,7 @@ static func _hand_up(s: Story) -> void:
 	g.norb.pose = "cheer" # as near as he gets to a hand up
 	await g.wait(0.6)
 	g.norb.pose = "sit"
-	await g.talk([[MISS, "Yes, Norbert?"], ["Norb", "I know who rang the BELL."]] if not sub().has("no") else [[MISS, "Yes, Norbert. AGAIN."]])
+	await g.talk([[MISS, "Yes, Norbert?"], ["Norb", "I know who rang the bell."]] if not sub().has("no") else [[MISS, "Yes, Norbert. AGAIN."]])
 	var i := await g.ask(BLAME)
 	if g.robot and sub().has("no"): i = 2
 	g.hush()
@@ -213,12 +213,12 @@ static func _hand_up(s: Story) -> void:
 		_seat(g, false)
 		g.loose()
 		return
-	await g.talk([["Norb", "It was Miss FRYE."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a Crisp."]])
+	await g.talk([["Norb", "It was Miss Frye."], [MISS, "..."], ["Norb", "There was a big test. And nobody ever got it. She went out at 10:02. And at 10:10 there's a BELL, and everybody's on the grass."], [MISS, "And where's Miss Frye now, Norbert?"], ["Norb", "She married a Crisp."]])
 	Sound.play("clue")
 	for c: Array in CLASS: g.face(p.folk[c[0] + AS], miss)
 	await g.wait(0.6)
-	await g.talk([["Everybody", "Ooooooooh."], [MISS, "..."], [MISS, "It was my first week. There were thirty of you, all sharpening. And I'd left the test on the BUS."], [MISS, "So I rang the bell. And you all ran outside, and it was the loveliest morning."],
-		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an UNDERSTANDING."], [MISS, "You'd given it a name."], ["Norb", "...Belinda."], ["Norb", "Belinda wouldn't go off for NOTHING. I TOLD them that."],
+	await g.talk([["Everybody", "Ooooooooh."], [MISS, "..."], [MISS, "It was my first week. There were thirty of you, all sharpening. And I'd left the test on the bus."], [MISS, "So I rang the bell. And you all ran outside, and it was the loveliest morning."],
+		["Norb", "You wrote down ME!"], [MISS, "You were standing right next to it. You were having your lunch."], ["Officer Tweed", "At ten past ten, sir?"], ["Norb", "I ate with the bell. We had an understanding."], [MISS, "You'd given it a name."], ["Norb", "...Belinda."], ["Norb", "Belinda wouldn't go off for nothing. I TOLD them that."],
 		["Norb", "But if you KNEW, why did you call me back?"], [MISS, "I got to your line, and I couldn't sign it. Twenty two years, I've been meaning to say so."], [MISS, "I got as far as the loudspeaker. And then I said it was an hour."], [MISS, "I did rather hope somebody would put a hand up."],
 		["Norb", "That's ONE HOUR, Miss Frye."], [MISS, "...That's fair."]])
 	await g.ui.fade(1.0, 0.4)
@@ -232,7 +232,7 @@ static func _hand_up(s: Story) -> void:
 	g.cam(Vector3(335.6, 0.4, 216.0), 6.5)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await g.talk([["Norb", "Everybody else can GO. Class DISMISSED. I've waited twenty two years to say that."], ["Norb", "And I'm going HOME."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "...For how long?"], [MISS, "It's an hour. It's in the book."]])
+	await g.talk([["Norb", "Everybody else can go. Class DISMISSED. I've waited twenty two years to say that."], ["Norb", "And I'm going home."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "...For how long?"], [MISS, "It's an hour. It's in the book."]])
 	await g.ui.fade(1.0, 0.5)
 	await g.wait(0.5)
 	g.ui.fade(0.0, 0.5)
@@ -264,7 +264,7 @@ class Pass extends Mini:
 	## She's writing on the board. Hold the button, and the note goes along the row. When the chalk stops, let go, because she may turn around.
 	const NEED := 7.2 # seconds of passing, all told
 	const CAUGHT := ["She's reading it out. \"'Who rang the bell?' You've spelled 'bell' with a hat on it.\"", "She's reading it out. \"'Did anybody leave?' Nobody's leaving NOW, Norbert.\"", "She's reading it out. \"'Where's Miss Frye?' ...Eyes FRONT.\"", "She's kept that one. She's put it in a drawer. There's a drawer."]
-	const OVER_HERE := ["\"AND WHAT DID YOU DO?\"", "The chalk's stopped...", "She's coming OVER.", "She's got it. She's READING it.", "She's... passed it ON."] # the last one
+	const OVER_HERE := ["\"AND WHAT DID YOU DO?\"", "The chalk's stopped...", "She's coming over.", "She's got it. She's READING it.", "She's... passed it on."] # the last one
 	const LINES := ["I WILL NOT RING THE BELL.", "I WILL NOT EAT WITH THE BELL.", "THE BELL IS NOT A PERSON.", "I WILL NOT PASS NOTES."]
 	enum Doing {WRITE, HUSH, LOOK}
 	var n := 0
@@ -386,7 +386,7 @@ class Pass extends Mini:
 		if told > 0.0: middle(a + Vector2(416, 394), CAUGHT[n] if caught == 1 else CAUGHT[3], 23, Color("ffb08a"), Kit.hand)
 		elif sent > 0.0: middle(a + Vector2(416, 394), "%s's got it." % ["Brad", "Officer Tweed", "The man with the ladder", "Steve"][n], 24, UI.GREEN, Kit.hand)
 		elif n == 3: middle(a + Vector2(416, 394), OVER_HERE[part], 24, UI.TEXT if part < 4 else UI.GREEN, Kit.hand)
-		else: middle(a + Vector2(416, 394), ["\"%s\"" % NOTES[n][0], "The chalk's stopped...", "She's LOOKING."][doing], 24, [UI.TEXT, Color("ffe08a"), Color("ff7a5a")][doing], Kit.hand)
+		else: middle(a + Vector2(416, 394), ["\"%s\"" % NOTES[n][0], "The chalk's stopped...", "She's looking."][doing], 24, [UI.TEXT, Color("ffe08a"), Color("ff7a5a")][doing], Kit.hand)
 
 	## Mrs. Crisp, from the back, or not.
 	func _miss(c: Vector2) -> void:

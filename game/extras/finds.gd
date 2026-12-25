@@ -180,7 +180,7 @@ class Photo extends Mini:
 		elif on == spots.size() - 1: # nobody asked him to find that
 			gnome = true
 			on = -1
-			say("A GNOME. In the BACKGROUND. How long have they been in PHOTOS?")
+			say("A GNOME. In the background. How long have they been in photos?")
 			Sound.play("good")
 			poof(c, "THERE'S ALWAYS ONE", UI.AMBER, 14, "star")
 		elif on == int(o.clue):

@@ -24,7 +24,7 @@ static func lint(p: Place) -> void:
 	for i in 4: p.put("t_skirt", 2.8, 8.6 + i * 9.4, 90, {"w": 9.4}, {"free": true})
 	p.put("t_blanket", 71.0, 4.0, 0, {"w": 26.0}, {"free": true})
 	# behind the washer
-	p.put("t_washer", 21.0, 5.0, 0, {}, u("lt_washer", "The washing machine", "\"DO NOT CLIMB IN. LOVE, MOM.\" That sign's been there since I was... it's been there a WHILE.", {"reach": 6.6}))
+	p.put("t_washer", 21.0, 5.0, 0, {}, u("lt_washer", "The washing machine", "\"DO NOT CLIMB IN. LOVE, MOM.\" That sign's been there since I was... it's been there a while.", {"reach": 6.6}))
 	p.put("t_hose", 13.0, 6.4, 0)
 	for q: Array in [[5.4, 6.6, 1.5], [27.6, 8.4, 1.2], [5.6, 38.0, 2.2], [12.4, 39.0, 1.5], [21.6, 38.6, 1.9], [27.6, 36.6, 1.3], [28.0, 14.2, 0.9], [4.8, 28.8, 1.2]]: p.put("t_lint", q[0], q[1], q[0] * 40, {"r": q[2]})
 	p.put("t_lint", 17.2, 34.6, 0, {"r": 1.1}, u("lt_fluff", "A hill", "It's lint. It's all lint. It goes down for years. That layer's the nineties."))
@@ -34,7 +34,7 @@ static func lint(p: Place) -> void:
 	p.put("t_pencil", 12.6, 35.8, 24)
 	p.put("t_die", 7.8, 32.2, 0, {"t": "20"}, u("lt_die", "A die", "It's a twenty. It's been sitting here, being a twenty, for years. With nobody looking."))
 	# the town of Odd
-	p.put("t_hathall", 8.6, 10.4, 0, {}, u("lt_hall", "The town hall", "That's my FEDORA. There's a door in it. There's a WELCOME MAT.", {"reach": 3.2}))
+	p.put("t_hathall", 8.6, 10.4, 0, {}, u("lt_hall", "The town hall", "That's my fedora. There's a door in it. There's a WELCOME MAT.", {"reach": 3.2}))
 	p.put("t_shoe", 21.4, 14.6, 0, {}, u("lt_shoe", "A shoe", "It's flats. \"NO HOPPING AFTER TEN.\" I lost that shoe in ninth grade. I went home in one shoe.", {"reach": 3.8}))
 	p.put("t_shoe", 6.2, 25.4, 90, {"c": "3a6a5a"}, {})
 	p.put("t_thimble", 14.6, 20.6, 0, {}, u("lt_fount", "The fountain", "It's a thimble. There's a dime at the bottom. The dime's bigger than the wish."))
@@ -80,7 +80,7 @@ static func lint(p: Place) -> void:
 	p.block(Vector3(57.6, 0, 23.6), Vector3(1.4, 1, 9.0))
 	# under the bed
 	p.put("t_leg", 60.4, 6.4, 0, {}, {})
-	p.put("t_leg", 82.0, 6.4, 0, {}, u("lt_bedleg", "The bed", "It's the leg of my bed. I carved my initials in it. \"N.P.\" Oh, no. It's ME. No. It can't be me.", {"reach": 2.0}))
+	p.put("t_leg", 82.0, 6.4, 0, {}, u("lt_bedleg", "The bed", "It's the leg of my bed. I carved my initials in it. \"N.P.\" Oh, no. It's me. No. It can't be me.", {"reach": 2.0}))
 	p.put("t_leg", 82.0, 39.0)
 	p.put("t_night", 76.6, 11.0, 40, {}, u("lt_night", "A night light", "I had this when I was four. I thought it broke. He's just been... using it."))
 	p.put("t_maurice", 72.0, 12.4, 20, {}, u("lt_monster", "The monster", "", {"reach": 2.9}))
@@ -89,7 +89,7 @@ static func lint(p: Place) -> void:
 	p.put("t_spider", 77.0, 26.4, 340, {}, u("lt_deborah", "Deborah", "", {"reach": 2.3}))
 	p.put("t_hatrack", 73.0, 24.6, 0)
 	p.put("t_hatrack", 80.8, 25.0, 0, {}, u("lt_rack", "Hats", "There's one for a beetle. It's got a little chinstrap."))
-	p.put("t_order", 73.6, 28.4, 0, {}, u("lt_orders", "The order book", "It's full. She's BUSY.", {"reach": 1.7}))
+	p.put("t_order", 73.6, 28.4, 0, {}, u("lt_orders", "The order book", "It's full. She's busy.", {"reach": 1.7}))
 	p.put("t_battery", 71.0, 26.0, 0, {"lit": 1})
 	p.put("t_battery", 81.8, 28.6, 0, {"lit": 1})
 	for q: Array in [[64.4, 14.0, 40], [66.0, 15.2, 300], [80.0, 18.4, 250], [62.4, 28.8, 90], [68.6, 38.6, 160], [79.4, 36.0, 200]]: p.put("t_bunny", q[0], q[1], q[2])

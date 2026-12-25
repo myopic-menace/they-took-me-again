@@ -19,7 +19,7 @@ const CASES_ := [
 		["Say what it IS", "STAPLER", "\"Stapler. It joins paper. It's always just run OUT.\"", "It's the truth. It's a very plain truth.",
 			"Vleem", [["Vleem", "Somebody read your plaque. And then they went to the big one, in the square, and they put PAPER in it."], ["Norb", "And?"], ["Vleem", "It works. We've all had to sit down."]]],
 		["Leave them the magic", "THE BINDER.\nIT JAMS", "\"The Binder. It joins what was apart. Some days, it jams.\"", "It's the most honest thing anybody's ever written about a god.",
-			"Vleem", [["Vleem", "It says it JAMS. The Binder. Some days."], ["Norb", "I'm sorry. I thought you should know."], ["Vleem", "No, no. It's been a great comfort. I've had a week like that."]]],
+			"Vleem", [["Vleem", "It says it jams. The Binder. Some days."], ["Norb", "I'm sorry. I thought you should know."], ["Vleem", "No, no. It's been a great comfort. I've had a week like that."]]],
 		["Say what they're for", "LENT ONCE", "\"Lent to a coworker, in 2006. Never seen again.\"", "He knows who he is.",
 			"Vleem", [["Vleem", "\"Never seen again.\" We held a moment of silence. For your stapler."], ["Norb", "...It was a RED one."], ["Vleem", "We thought it might have been."]]]]],
 	["A remote", [
@@ -31,7 +31,7 @@ const CASES_ := [
 			"Vleem 3", [["Vleem 3", "I LOOKED UNDER MY MOTHER."], ["Norb", "What did she say?"], ["Vleem 3", "NOTHING I CAN REPEAT. BUT IT WAS THERE."]]]]],
 	["One sock", [
 		["Say what it IS", "ONE SOCK", "\"One sock. There used to be two. Nobody knows.\"", "It's short. It's true. I've never been so sad.",
-			"Little Vleem", [["Little Vleem", "WHERE IS THE OTHER ONE?"], ["Norb", "Nobody KNOWS."], ["Little Vleem", "..."], ["Little Vleem", "I HAVE STARTED A BOARD. I'VE GOT STRING."], ["Norb", "...Good KID."]]],
+			"Little Vleem", [["Little Vleem", "WHERE IS THE OTHER ONE?"], ["Norb", "Nobody knows."], ["Little Vleem", "..."], ["Little Vleem", "I HAVE STARTED A BOARD. I'VE GOT STRING."], ["Norb", "...Good kid."]]],
 		["Ask for it BACK", "NORB'S", "\"This one's Norb's. He'd like it back, when you're done with it.\"", "It's worth a try. My left foot's been cold since May.",
 			"Little Vleem", [["Little Vleem", "DO YOU REALLY WANT IT BACK?"], ["Norb", "It's all right. You can keep it."], ["Little Vleem", "YOU CAN HAVE ONE OF MINE. I HAVE SIX."]]],
 		["Give it a job", "PUPPET,\nRESTING", "\"Puppet, resting. Please don't wake it.\"", "Look at it. It's worn out.",
@@ -55,7 +55,7 @@ const CASES_ := [
 			"Guard", [["Guard", "It's LEGS, sir?"], ["Norb", "It's legs."], ["Guard", "..."], ["Guard", "I've been wearing mine on my ears. Only on weekends."]]],
 		["Leave them the magic", "HATS FOR\nTWO FRIENDS", "\"Two hats, conjoined. For very close friends.\"", "I tried it once. With a goose.",
 			"Guard", [["Guard", "Me and my brother tried it, sir. The two hats."], ["Norb", "How far did you get?"], ["Guard", "As far as the door."]]],
-		["Say what they can do", "SWAPPED", "\"Pants. Sometimes you get somebody else's. If yours come back pressed, you've made a friend.\"", "...It's only what HAPPENED.",
+		["Say what they can do", "SWAPPED", "\"Pants. Sometimes you get somebody else's. If yours come back pressed, you've made a friend.\"", "...It's only what happened.",
 			"Guard", [["Guard", "I pressed my brother's, sir. After I'd read that."], ["Norb", "What did he say?"], ["Guard", "He said, \"Who ARE you?\" But he said it nicely."]]]]]]
 
 const HUMAN := ["\"Rarely goes outside.\"", "\"Knows a lot about brims.\"", "\"Got out. Came back. Brought a friend.\""]
@@ -153,7 +153,7 @@ static func hello(s: Story, who: String) -> bool:
 	if who in [GLOOB, "Guard"] and box().has("asked") and await Afterwards.recall(s, who): return true
 	if who == GLOOB:
 		if not box().has("asked"):
-			await s._case_talk([[GLOOB, "Ah! The expert! I've had letters. About my plaques."], ["Norb", "What do they say?"], [GLOOB, "\"Are you SURE?\" Mostly."], [GLOOB, "Would you look them over? All six cases. Just put down what you think people ought to know."], ["Norb", "The TRUTH?"], [GLOOB, "...If you've got nothing better."]])
+			await s._case_talk([[GLOOB, "Ah! The expert! I've had letters. About my plaques."], ["Norb", "What do they say?"], [GLOOB, "\"Are you SURE?\" Mostly."], [GLOOB, "Would you look them over? All six cases. Just put down what you think people ought to know."], ["Norb", "The truth?"], [GLOOB, "...If you've got nothing better."]])
 			box()["asked"] = true
 			s.parted = true
 			return true

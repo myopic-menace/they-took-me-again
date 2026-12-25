@@ -6,37 +6,37 @@ extends RefCounted
 ## Sides.sub("sd_slips"): f (which slips he's read, a bit each), t (when he got the book, in seconds), by (the time on it), tags {yard: 1 pass, 0 fail}, told (whose answer he's read), late.
 
 const SIDE := {"id": "sd_slips", "n": 5.3, "title": "Inspected By 9", "sticker": "print",
-	"lead": "I sat on a chair, and now there's a slip on my coat. \"INSPECTED BY 9.\" So who's Nine? Where are the other EIGHT?",
+	"lead": "I sat on a chair, and now there's a slip on my coat. \"INSPECTED BY 9.\" So who's Nine? Where are the other eight?",
 	"truth": "There aren't nine of them. There aren't twelve. There's ONE, and he's got a tape measure, and he slept in."}
 const HIM := "Man With A Tape Measure"
-const FACTS := ["Somebody's got a ruler that all the other rulers are measured AGAINST. It's in a vault. In FRANCE. What if they drop it?", "A lawn's the only crop you cut every week and never EAT.",
-	"Every elevator's got a slip in it that says who inspected it. I read them all the way UP. I never get off where I meant to."]
+const FACTS := ["Somebody's got a ruler that all the other rulers are measured against. It's in a vault. In France. What if they drop it?", "A lawn's the only crop you cut every week and never eat.",
+	"Every elevator's got a slip in it that says who inspected it. I read them all the way up. I never get off where I meant to."]
 const CHAIR := [321.6, 126.9]
 ## The slips: whose yard it's in, and what it says, and what he makes of it.
 const SLIPS := [
 	["hs_y_ge2", "Gravy Boulevard, on a rocket", "\"INSPECTED BY 12. SEATS: GOOD.\"", "Twelve. There's at least TWELVE of them."],
-	["hs_y_be1", "Biscuit Street, on a bathtub", "\"INSPECTED BY 4. SORRY.\"", "Four's SORRY. What did Four DO?"],
-	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED. HALF AN INCH.\"", "Half an INCH? Who checks? And it's straight NOW. So Nine came BACK."],
+	["hs_y_be1", "Biscuit Street, on a bathtub", "\"INSPECTED BY 4. SORRY.\"", "Four's sorry. What did Four DO?"],
+	["hs_y_pe2", "Pickle Street, on a scarecrow", "\"INSPECTED BY 9. TIE: CROOKED. HALF AN INCH.\"", "Half an inch? Who checks? And it's straight now. So Nine came back."],
 ]
 const MANY := 6
 const SECS := 120.0 # to do six in. An hour's 84
 ## Why it passes, and why it doesn't, by what's in the yard (hs_yards.gd).
 const WHY := {
-	"hose": ["It's got its eyes OPEN. That's more than most hoses.", "It LOOKED at me."], "goose": ["Raincoat. Bonnet. That goose is READY.", "It knows what it did."],
-	"well": ["I got my wish. I wished it'd pass.", "It's a bucket. It's been LYING to people."], "trampoline": ["It said \"boing\". That's the correct ANSWER.", "It says \"NO JUMPING\". Then what IS it?"],
-	"hoop": ["I got one in. It's a very fair hoop.", "I didn't get one in. It's CROOKED."], "rocket": ["It's got a blanket. NASA never thinks of a blanket.", "There's only one sandwich, and it's a long way to Mars."],
-	"sandbox": ["The trial was fair. The triceratops had a LAWYER.", "The judge was a LEAF."], "birdhouses": ["There's a balcony. Somebody CARES.", "\"NO GULLS.\" That's how it starts."],
-	"bath": ["Roses, up to the neck. That's what a bath's FOR.", "There's no curtain. Those roses are just OUT there."], "swan": ["It used to be a tire. I believe in second CHANCES.", "It's a tire. I'm not going to be told it's a swan."],
-	"rocks": ["The whole family's here, and nobody's fighting. They're ROCKS.", "There's two Kevins. One of them's got some EXPLAINING to do."], "snowman": ["He's out here all YEAR. That's DEDICATION.", "He's PLUGGED IN. Who's on the other end?"],
-	"mower": ["He got halfway. That's further than I'VE ever got.", "Half. I can only pass HALF."], "cards": ["Everybody's got four aces. So it's FAIR.", "Everybody's got four aces. So it's a TRAP."],
-	"washing": ["Five shirts. All clean. I couldn't do that in a YEAR.", "It was damp LAST time. What's it been DOING?"], "phone": ["No ring. No calls. No bill. It's the perfect PHONE.", "I said hello, and it hung up. It isn't even PLUGGED IN."],
-	"chess": ["They're both still thinking. I respect that.", "It's been his move since APRIL."], "boat": ["It's a boat, and nobody's ever drowned in it.", "It doesn't float. It's got DAISIES in it."],
-	"boots": ["That's exactly how I'd sit in a pile of leaves.", "Whose boots ARE those? I'm not signing for it."], "ants": ["Somebody's keeping an eye on the ANTS. Finally.", "It's pointed DOWN. That's where they WANT us to look."],
-	"tie": ["Tie. Briefcase. On time. He's better dressed than the MAYOR.", "He's got one job, and there's a crow on his HEAD."], "sale": ["It's for sale, and it's not for sale. That covers EVERYTHING.", "I don't know who Don is. I don't think DON knows."],
-	"pool": ["Four inches, and it SAYS four inches. That's honest water.", "No lifeguard. There's a DUCK."]}
-const PLAIN := ["I looked at it. It looked at me. We're both FINE.", "I don't like its general ATTITUDE."]
+	"hose": ["It's got its eyes open. That's more than most hoses.", "It LOOKED at me."], "goose": ["Raincoat. Bonnet. That goose is ready.", "It knows what it did."],
+	"well": ["I got my wish. I wished it'd pass.", "It's a bucket. It's been LYING to people."], "trampoline": ["It said \"boing\". That's the correct answer.", "It says \"NO JUMPING\". Then what IS it?"],
+	"hoop": ["I got one in. It's a very fair hoop.", "I didn't get one in. It's crooked."], "rocket": ["It's got a blanket. NASA never thinks of a blanket.", "There's only one sandwich, and it's a long way to Mars."],
+	"sandbox": ["The trial was fair. The triceratops had a lawyer.", "The judge was a leaf."], "birdhouses": ["There's a balcony. Somebody CARES.", "\"NO GULLS.\" That's how it starts."],
+	"bath": ["Roses, up to the neck. That's what a bath's for.", "There's no curtain. Those roses are just OUT there."], "swan": ["It used to be a tire. I believe in second chances.", "It's a tire. I'm not going to be told it's a swan."],
+	"rocks": ["The whole family's here, and nobody's fighting. They're rocks.", "There's two Kevins. One of them's got some EXPLAINING to do."], "snowman": ["He's out here all year. That's DEDICATION.", "He's PLUGGED IN. Who's on the other end?"],
+	"mower": ["He got halfway. That's further than I'VE ever got.", "Half. I can only pass half."], "cards": ["Everybody's got four aces. So it's fair.", "Everybody's got four aces. So it's a trap."],
+	"washing": ["Five shirts. All clean. I couldn't do that in a year.", "It was damp LAST time. What's it been doing?"], "phone": ["No ring. No calls. No bill. It's the perfect phone.", "I said hello, and it hung up. It isn't even PLUGGED IN."],
+	"chess": ["They're both still thinking. I respect that.", "It's been his move since April."], "boat": ["It's a boat, and nobody's ever drowned in it.", "It doesn't float. It's got DAISIES in it."],
+	"boots": ["That's exactly how I'd sit in a pile of leaves.", "Whose boots ARE those? I'm not signing for it."], "ants": ["Somebody's keeping an eye on the ants. Finally.", "It's pointed down. That's where they WANT us to look."],
+	"tie": ["Tie. Briefcase. On time. He's better dressed than the mayor.", "He's got one job, and there's a crow on his head."], "sale": ["It's for sale, and it's not for sale. That covers everything.", "I don't know who Don is. I don't think DON knows."],
+	"pool": ["Four inches, and it SAYS four inches. That's honest water.", "No lifeguard. There's a duck."]}
+const PLAIN := ["I looked at it. It looked at me. We're both fine.", "I don't like its general attitude."]
 ## What's on the tag, when he comes by again.
-const REPLY := [["\"WHAT'S WRONG WITH IT?\"", "\"IT'S BEEN FIXED.\" It hasn't been fixed. It's been DUSTED.", "\"WE'RE TRYING.\" ...I should've put that they were trying."], ["They've FRAMED it. They've framed a TAG.", "\"THANK YOU. IT'S HAD A HARD YEAR.\"", "Somebody's drawn a little star on it. I didn't draw that. I WANTED to."]]
+const REPLY := [["\"WHAT'S WRONG WITH IT?\"", "\"IT'S BEEN FIXED.\" It hasn't been fixed. It's been dusted.", "\"WE'RE TRYING.\" ...I should've put that they were trying."], ["They've FRAMED it. They've framed a tag.", "\"THANK YOU. IT'S HAD A HARD YEAR.\"", "Somebody's drawn a little star on it. I didn't draw that. I WANTED to."]]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -63,15 +63,15 @@ static func note() -> Dictionary:
 		var i: int = range(SLIPS.size()).filter(func(k: int) -> bool: return not read(k))[0]
 		return {"hint": "There's more slips. I can see them from here. There's one on %s. East Side. (%d of 3.)" % [SLIPS[i][1], many()], "at": "sd_sl_%d" % i}
 	if not booked(): return {"hint": "Whoever's leaving these has got a tape measure. He's around Noodle Street and Pickle Street, on the East Side. (By day.)", "at": "@" + HIM}
-	if tags().size() < MANY: return {"hint": "PASS or FAIL. Any six yards on the East Side, whatever's in them. By %s. (%d of 6.)" % [sub().get("by", "9:00"), tags().size()], "at": ""}
+	if tags().size() < MANY: return {"hint": "PASS or fail. Any six yards on the East Side, whatever's in them. By %s. (%d of 6.)" % [sub().get("by", "9:00"), tags().size()], "at": ""}
 	return {"hint": "That's six. He'll be around Noodle Street and Pickle Street, measuring somebody. (By day.)", "at": "@" + HIM}
 
 
 static func got() -> Array:
-	var l: Array = ["\"INSPECTED BY 9.\" It's on my COAT. I only sat down."]
+	var l: Array = ["\"INSPECTED BY 9.\" It's on my coat. I only sat down."]
 	for i in SLIPS.size(): if read(i): l.append("%s: %s" % [SLIPS[i][1], SLIPS[i][2]])
-	if sub().has("t"): l.append("Nine isn't a who. Nine's a WHEN.")
-	if not tags().is_empty(): l.append("I've passed %d, and I've failed %d. I was FIRM." % [_passed(), tags().size() - _passed()])
+	if sub().has("t"): l.append("Nine isn't a who. Nine's a when.")
+	if not tags().is_empty(): l.append("I've passed %d, and I've failed %d. I was firm." % [_passed(), tags().size() - _passed()])
 	return l
 
 
@@ -149,8 +149,8 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == "sd_sl_chair":
 		if Sides.at(SIDE.id) == Sides.WAITING: await _sit(s)
-		elif Sides.at(SIDE.id) == Sides.DONE: g.bark(Fresh.of(["I sat on it again. Nothing. He'll have been by at NINE.", "It's a good chair. It's PASSED."]))
-		else: g.bark("I'm not sitting on that AGAIN.")
+		elif Sides.at(SIDE.id) == Sides.DONE: g.bark(Fresh.of(["I sat on it again. Nothing. He'll have been by at nine.", "It's a good chair. It's passed."]))
+		else: g.bark("I'm not sitting on that again.")
 	elif id.length() == 7 and not read(int(id.right(1))):
 		var i := int(id.right(1))
 		g.lock()
@@ -167,7 +167,7 @@ static func use(s: Story, id: String) -> bool:
 static func _sit(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "It's a chair. On the SIDEWALK. Facing the ROAD."], ["Norb", "There's a slip on it. \"INSPECTED BY 9.\" ...Well, if it's been INSPECTED."]])
+	await g.talk([["Norb", "It's a chair. On the sidewalk. Facing the road."], ["Norb", "There's a slip on it. \"INSPECTED BY 9.\" ...Well, if it's been inspected."]])
 	g.norb.position = Vector3(CHAIR[0], 0, CHAIR[1] + 0.06)
 	g.norb.turn(deg_to_rad(15.0), true)
 	g.norb.pose = "sit"
@@ -176,7 +176,7 @@ static func _sit(s: Story) -> void:
 	g.norb.position = g.place.nearest_free(Vector3(CHAIR[0], 0, CHAIR[1] + 1.0))
 	Sound.play("paper")
 	g.place.remove("sd_sl_chair")
-	await g.talk([["Norb", "It's very STURDY."], ["Norb", "..."], ["Norb", "Where's the slip?"], ["Norb", "..."], ["Norb", "It's on ME. I've been INSPECTED."]])
+	await g.talk([["Norb", "It's very sturdy."], ["Norb", "..."], ["Norb", "Where's the slip?"], ["Norb", "..."], ["Norb", "It's on me. I've been inspected."]])
 	Sides.begin(g, SIDE.id)
 	people(g.place)
 	g.loose()
@@ -188,11 +188,11 @@ static func _hired(s: Story) -> void:
 		[HIM, "Nine's not a who. Nine's a when."], ["Norb", "..."], [HIM, "\"Inspected by nine.\" In the morning. I like to get them done early."], ["Norb", "And Twelve?"], [HIM, "I slept in."], ["Norb", "And Four?"], [HIM, "There was a goose."],
 		["Norb", "..."], ["Norb", "I had a board. I had photographs of all TWELVE of you."], [HIM, "Were any of them me?"], ["Norb", "...Three."]])
 	var by := _clock(G.hour + SECS / 84.0)
-	await g.talk([["Norb", "What do you inspect them FOR?"], [HIM, "Lean. Wobble. General attitude."], ["Norb", "Who ASKED you to?"], [HIM, "Nobody's ever told me to stop."],
-		[HIM, "And I'm behind. I've got six more to do by %s, and there's a gnome on Noodle Street who's come back at twelve and three quarters. Have you got a pen?" % by], ["Norb", "I've got NINE pens."], [HIM, "Then you're qualified. Here's the book. Any six yards on the East Side. Pass or fail."], ["Norb", "How do I KNOW?"], [HIM, "You'll know. By %s. I'd run." % by]])
+	await g.talk([["Norb", "What do you inspect them for?"], [HIM, "Lean. Wobble. General attitude."], ["Norb", "Who ASKED you to?"], [HIM, "Nobody's ever told me to stop."],
+		[HIM, "And I'm behind. I've got six more to do by %s, and there's a gnome on Noodle Street who's come back at twelve and three quarters. Have you got a pen?" % by], ["Norb", "I've got NINE pens."], [HIM, "Then you're qualified. Here's the book. Any six yards on the East Side. Pass or fail."], ["Norb", "How do I know?"], [HIM, "You'll know. By %s. I'd run." % by]])
 	sub()["t"] = G.seconds
 	sub()["by"] = by
-	Sides.found(g, SIDE.id, "I've got the BOOK. Six yards. PASS or FAIL. By %s." % by)
+	Sides.found(g, SIDE.id, "I've got the book. Six yards. PASS or fail. By %s." % by)
 
 
 ## The way it's said: "3:40".
@@ -222,7 +222,7 @@ static func _inspect(s: Story, id: String) -> void:
 	g.loose()
 	if tags().size() >= MANY:
 		sub()["late"] = int(G.seconds - float(sub().get("t", 0.0)) > SECS * Settings.by(1.4, 1.0))
-		Sides.found(g, SIDE.id, "That's six. I'll take the book back." if int(sub().late) == 0 else "That's six. It's a bit AFTER %s. I'll walk slowly, and he'll think I MEANT it." % sub().get("by", "nine"))
+		Sides.found(g, SIDE.id, "That's six. I'll take the book back." if int(sub().late) == 0 else "That's six. It's a bit AFTER %s. I'll walk slowly, and he'll think I meant it." % sub().get("by", "nine"))
 	else: G.save()
 
 
@@ -232,18 +232,18 @@ static func _report(s: Story) -> void:
 	var l: Array = tags().keys().filter(func(id: String) -> bool: return p.things.has(id))
 	var no := l.filter(func(id: String) -> bool: return int(tags()[id]) == 0)
 	await g.talk([["Norb", "Six yards. INSPECTED."], [HIM, "By %s?" % sub().get("by", "nine")], ["Norb", "By %s." % sub().get("by", "nine")], [HIM, "Good man."]] if int(sub().get("late", 0)) == 0 else [["Norb", "Six yards. INSPECTED."], [HIM, "By %s?" % sub().get("by", "nine")], ["Norb", "..."], [HIM, "I'll put \"ish\"."]])
-	if no.is_empty(): await g.talk([[HIM, "Six passes."], ["Norb", "They were all doing their BEST."], [HIM, "That's not an inspection. That's a hug."]])
+	if no.is_empty(): await g.talk([[HIM, "Six passes."], ["Norb", "They were all doing their best."], [HIM, "That's not an inspection. That's a hug."]])
 	else:
 		var it: Dictionary = p.things[no[0]]
-		if no.size() == l.size(): await g.talk([[HIM, "You've failed all six."], ["Norb", "I was FIRM."]])
+		if no.size() == l.size(): await g.talk([[HIM, "You've failed all six."], ["Norb", "I was firm."]])
 		await g.talk([[HIM, "\"%s. FAILED.\" On what grounds?" % it.name], ["Norb", why(p, no[0], 0)], [HIM, "..."], [HIM, "I've had my doubts about that one."]])
-	await g.talk([["Norb", "And who inspects YOU?"], [HIM, "Me? Nobody. I've got the tape."], ["Norb", "And I've got the BOOK."]])
+	await g.talk([["Norb", "And who inspects YOU?"], [HIM, "Me? Nobody. I've got the tape."], ["Norb", "And I've got the book."]])
 	var i := await g.ask(["PASS", "FAIL"])
 	g.hush()
 	Sound.play("stamp")
 	if i == 0: await g.talk([[HIM, "\"INSPECTED BY ME.\" ...Me's not a time."], ["Norb", "It's ABOUT time, though."], [HIM, "Hm."], [HIM, "I'll wear it on the inside."]])
-	else: await g.talk([[HIM, "On what grounds?"], ["Norb", "Your mustache LEANS."], [HIM, "..."], [HIM, "Which way?"], ["Norb", "Left."], [HIM, "It's been like that since the gate."]])
-	await g.talk([["Norb", "What about MINE? You inspected me. It's on my COAT."], [HIM, "You passed."], ["Norb", "On WHAT?"], [HIM, "Lean. Wobble."], ["Norb", "And general ATTITUDE?"], [HIM, "I left that one blank."]])
+	else: await g.talk([[HIM, "On what grounds?"], ["Norb", "Your mustache leans."], [HIM, "..."], [HIM, "Which way?"], ["Norb", "Left."], [HIM, "It's been like that since the gate."]])
+	await g.talk([["Norb", "What about MINE? You inspected me. It's on my coat."], [HIM, "You passed."], ["Norb", "On WHAT?"], [HIM, "Lean. Wobble."], ["Norb", "And general attitude?"], [HIM, "I left that one blank."]])
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 18, "Six yards, three dollars a yard. He MEASURED it.")
 

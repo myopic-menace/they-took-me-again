@@ -7,27 +7,27 @@ extends RefCounted
 ## Sides.sub("sd_misprint"): got {n: 1}, rosa (he's heard about the T), v, a (he's asked them), set (it's printed), first (who he's told to stay put), k.
 
 const SIDE := {"id": "sd_misprint", "n": 5.5, "title": "The Misprint", "sticker": "print",
-	"lead": "There's one wrong letter in the paper. ONE. Nobody gets ONE letter wrong. You get them all right, or you're telling somebody something.",
-	"truth": "It was one letter. It's always one letter. That's why I CHECK."}
+	"lead": "There's one wrong letter in the paper. ONE. Nobody gets one letter wrong. You get them all right, or you're telling somebody something.",
+	"truth": "It was one letter. It's always one letter. That's why I check."}
 const ROSA := "Rosalind Tibbs"
 const V := "Virgil, by the statue"
 const A := "Alma, by the buses"
 const NAMES := {ROSA: "c0b8e8"}
 const LOOKS := {ROSA: {"skin": "8a5a3e", "hair": "c8c4c0", "hair_style": "bun", "top": "5a5a8a", "legs": "3a3a48", "apron": "4a4a4e", "glasses": "c8a050", "tall": 0.9}}
-const FACTS := ["\"Mind your P's and Q's\" is from printing. The letters are all backward, and those two look like each OTHER.", "There used to be a letter for \"th\". It looked like a Y. So \"ye olde\" was always just \"the\". They've been LYING on signs."]
+const FACTS := ["\"Mind your P's and Q's\" is from printing. The letters are all backward, and those two look like each other.", "There used to be a letter for \"th\". It looked like a Y. So \"ye olde\" was always just \"the\". They've been LYING on signs."]
 const DAYS := ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]
 const BOXES := [[21.0, 65.0, "Gravy Boulevard"], [-30.0, 121.0, "Custard Street"], [150.0, 37.0, "the downtown end of Maple Street"], [204.0, 149.0, "Noodle Street"], [92.0, 205.0, "Last Street"]]
 ## The headline, the story, the word that's wrong, what it should have been, the letter that's in there, and what he makes of it.
 const PAPERS := [
-	["SOCIAL A SUCCESS", "Everybody came to the church social on Friday. There was a hot seal for all. A man sang. He had been asked to. Then he was asked not to. The chairs have been counted, and there is one more than before.", "seal", "meal", "S", "A hot SEAL. For ALL. ...No. It's \"meal\". There's an S where the M goes."],
-	["HOME BY SUPPER", "The fire crew got a cot down from a very tall tree. It had been up there since lunch. It was given a bowl of milk, and it slept in the truck. The crew says it was no trouble. It went back up at six.", "cot", "cat", "O", "They got a COT out of a tree. And gave it MILK. ...It's a cat. There's an O in the cat."],
-	["BIG WIN AT FAIR", "First prize went to a very large bear. It was green, and it was four feet long. The man who grew it cried. He said it was mostly water. Second prize went to a smaller one, which was his brother's.", "bear", "bean", "R", "You don't GROW a bear. You grow a BEAN. Somebody's put an R on the end of it."],
-	["WINDY ON SUNDAY", "It blew all day. The mayor lost his rat on the bridge. A small girl caught it, and gave it back to him. He put it on, and said it was still warm. The wind has said nothing.", "rat", "hat", "R", "He lost his RAT. And put it ON. ...His HAT. That's an R. That's ANOTHER R."],
-	["ONE HUNDRED TODAY", "She was a hundred on Friday. There was cake, and a slice of hay for everyone. She ate hers standing up. She says that the secret is to sit down first. Nobody has asked her what she means.", "hay", "ham", "Y", "A slice of HAY? It's \"ham\". There's a Y in the ham."],
+	["SOCIAL A SUCCESS", "Everybody came to the church social on Friday. There was a hot seal for all. A man sang. He had been asked to. Then he was asked not to. The chairs have been counted, and there is one more than before.", "seal", "meal", "S", "A hot seal. For all. ...No. It's \"meal\". There's an S where the M goes."],
+	["HOME BY SUPPER", "The fire crew got a cot down from a very tall tree. It had been up there since lunch. It was given a bowl of milk, and it slept in the truck. The crew says it was no trouble. It went back up at six.", "cot", "cat", "O", "They got a COT out of a tree. And gave it milk. ...It's a cat. There's an O in the cat."],
+	["BIG WIN AT FAIR", "First prize went to a very large bear. It was green, and it was four feet long. The man who grew it cried. He said it was mostly water. Second prize went to a smaller one, which was his brother's.", "bear", "bean", "R", "You don't GROW a bear. You grow a bean. Somebody's put an R on the end of it."],
+	["WINDY ON SUNDAY", "It blew all day. The mayor lost his rat on the bridge. A small girl caught it, and gave it back to him. He put it on, and said it was still warm. The wind has said nothing.", "rat", "hat", "R", "He lost his rat. And put it on. ...His hat. That's an R. That's ANOTHER R."],
+	["ONE HUNDRED TODAY", "She was a hundred on Friday. There was cake, and a slice of hay for everyone. She ate hers standing up. She says that the secret is to sit down first. Nobody has asked her what she means.", "hay", "ham", "Y", "A slice of hay? It's \"ham\". There's a Y in the ham."],
 ]
 const AFTER := [
 	[[ROSA, "I set the whole front page last night. Not one mistake."], ["Norb", "I know. I went through it twice. What are you hiding?"]],
-	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page THREE."], [ROSA, "Page three."]],
+	[["Norb", "Do you miss putting them in?"], [ROSA, "I put a comma in upside down this week. Just for you."], ["Norb", "...Page three."], [ROSA, "Page three."]],
 	[[ROSA, "Those two came by. She's got him wearing a scarf."], ["Norb", "Is he all right?"], [ROSA, "He's leaning into it."]],
 ]
 
@@ -52,12 +52,12 @@ static func letters() -> String:
 
 static func note() -> Dictionary:
 	if has("set"):
-		if sub().get("first", "") == "v": return {"hint": "Virgil's at the statue, and he's not to MOVE. So Alma's at the bus station. OUTSIDE it, by the buses."}
-		if sub().get("first", "") == "a": return {"hint": "Alma's at the bus station, and she's not to MOVE. So Virgil's by the statue, in the square."}
+		if sub().get("first", "") == "v": return {"hint": "Virgil's at the statue, and he's not to move. So Alma's at the bus station. OUTSIDE it, by the buses."}
+		if sub().get("first", "") == "a": return {"hint": "Alma's at the bus station, and she's not to move. So Virgil's by the statue, in the square."}
 		return {"hint": "It's in the paper. V. was at the bus, and A. was at the bust. They'll both have READ it. Go and look."}
 	if has("v") and has("a"): return {"hint": "V.'s Virgil. A.'s Alma. Neither of them knows. Tell Rosalind Tibbs, at the newspaper.", "at": "@" + ROSA}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)
-	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the BUS. She was at the BUST." + (" There can't be many Vs in this town, or many As. And they'd remember it." if not slow else "") + ("" if not slow else " So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if slow and not has("a") else "")}
+	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the bus. She was at the bust." + (" There can't be many Vs in this town, or many As. And they'd remember it." if not slow else "") + ("" if not slow else " So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if slow and not has("a") else "")}
 	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "sv_nw_door"}
 	var l: Array = []
 	for i in 5: if not found(i): l.append(BOXES[i][2])
@@ -76,7 +76,7 @@ static func _near() -> String:
 static func got() -> Array:
 	var l: Array = []
 	for i in 5: if found(i): l.append("%s: \"%s\", for \"%s\". %s." % [DAYS[i].capitalize(), PAPERS[i][2], PAPERS[i][3], PAPERS[i][4]])
-	if has("rosa"): l.append("1961. \"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" It should have said BUS.")
+	if has("rosa"): l.append("1961. \"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" It should have said bus.")
 	if has("v"): l.append("V.: Virgil. He waited by the bus till Monday. So they had him drive it.")
 	if has("a"): l.append("A.: Alma. She waited by the bust. It rained.")
 	return l
@@ -136,14 +136,14 @@ static func _paper(s: Story, i: int) -> void:
 	if await g.play(Proof.new({"i": i})) <= 0.0: return
 	await g.talk([["Norb", PAPERS[i][5]]])
 	if Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([["Norb", "Whoever did this did every other word RIGHT. So it isn't a mistake. It's a LETTER."], ["Norb", "It's a %s's paper. There'll be one for every day." % DAYS[i].capitalize()]])
+		await g.talk([["Norb", "Whoever did this did every other word right. So it isn't a mistake. It's a letter."], ["Norb", "It's a %s's paper. There'll be one for every day." % DAYS[i].capitalize()]])
 		Sides.begin(g, SIDE.id)
 	if not sub().has("got"): sub()["got"] = {}
 	sub().got[str(i)] = 1
 	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, "%s. %d of 5." % [letters(), count()])
 	if count() == 5:
-		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an ACRONYM. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "...No. I think it's just \"sorry\"."], ["Norb", "Sorry for what? To who?"]])
+		await g.talk([["Norb", "S. O. R. R. Y."], ["Norb", "It's an acronym. Secret... Operations... Regarding..."], ["Norb", "Regarding..."], ["Norb", "...No. I think it's just \"sorry\"."], ["Norb", "Sorry for what? To who?"]])
 		people(g.place)
 
 
@@ -183,7 +183,7 @@ static func first(s: Story, id: String) -> bool:
 static func _known(g: Game, words: String) -> void:
 	sub()["t"] = G.seconds
 	Sides.found(g, SIDE.id, words)
-	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same TOWN. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be fixed in the PAPER."]])
+	if has("v") and has("a"): await g.talk([["Norb", "They've lived in the same town. For SIXTY YEARS. And it was a T."], ["Norb", "I can't just TELL them. It was in the paper. It's got to be fixed in the paper."]])
 
 
 # ================================================================ Rosalind
@@ -194,11 +194,11 @@ static func _rosa(s: Story) -> void:
 		var k := int(sub().get("k", 0))
 		sub()["k"] = k + 1
 		await g.talk(AFTER[k % AFTER.size()])
-	elif has("set"): await g.talk([[ROSA, "Well? Did they read it?"], ["Norb", "I'm going to go and LOOK."]])
+	elif has("set"): await g.talk([[ROSA, "Well? Did they read it?"], ["Norb", "I'm going to go and look."]])
 	elif not has("rosa"):
 		await g.talk([["Norb", "S, O, R, R, Y."], [ROSA, "..."], [ROSA, "Well. It only took sixty years for somebody to read it properly."], ["Norb", "Sorry for what?"], [ROSA, "1961. I was nineteen, and it was late. It was the little ads. There was a sweet one. It came in an envelope, with fifty cents."],
 			[ROSA, "\"A. MEET ME AT THE BUS. SUNDAY, NOON. V.\""], [ROSA, "And I set \"BUST\"."], ["Norb", "There's a bust?"], [ROSA, "Ezekiel, in the square. That's what we all called him, the Bust. He was only a head, back then. They bought the rest of him in 1970."], ["Norb", "So V. was at the bus..."], [ROSA, "And A. was at the bust. And I found the T in the wrong box on Monday morning."],
-			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so SMALL."]])
+			[ROSA, "I never knew who they were. So I put it in the paper, one letter a day, in case they still took it. I didn't like to make a fuss."], ["Norb", "That's the WORST way to tell anybody anything."], ["Norb", "It's the way I'D have done it."], [ROSA, "I've still got it. Look. In my apron."], ["Norb", "...It's so small."]])
 		sub()["rosa"] = true
 		sub()["t"] = G.seconds
 		Sides.found(g, SIDE.id, "Two people. A V. and an A. One of them went to the bus, and one went to the bust.")
@@ -206,10 +206,10 @@ static func _rosa(s: Story) -> void:
 	else:
 		if not has("told"):
 			sub()["told"] = true
-			await g.talk([["Norb", "It's Virgil. And it's Alma."], [ROSA, "...I've been buying my ticket from him for years."], ["Norb", "I want to put in a CORRECTION."], [ROSA, "You'd better do it, then. I've had my turn. Mind, it's all backward. What looks like a D is a B."], [ROSA, "And if there's a T left over, I want it."]])
+			await g.talk([["Norb", "It's Virgil. And it's Alma."], [ROSA, "...I've been buying my ticket from him for years."], ["Norb", "I want to put in a correction."], [ROSA, "You'd better do it, then. I've had my turn. Mind, it's all backward. What looks like a D is a B."], [ROSA, "And if there's a T left over, I want it."]])
 		if await g.play(Setting.new()) <= 0.0: return
 		sub()["set"] = true
-		await g.talk([["Norb", "\"CORRECTION. JUNE 1961. FOR 'BUST', READ 'BUS'. V. WAS AT THE BUS. A. WAS AT THE BUST. THE POST IS SORRY.\""], [ROSA, "Read it again."], ["Norb", "I read it four TIMES."], [ROSA, "...All right. Pull the lever."], [ROSA, "He was at the bus, and she was at the bust. Well, now they'll both know right where to go."], ["Norb", "Yes."], ["Norb", "Oh, NO."]])
+		await g.talk([["Norb", "\"CORRECTION. JUNE 1961. FOR 'BUST', READ 'BUS'. V. WAS AT THE BUS. A. WAS AT THE BUST. THE POST IS SORRY.\""], [ROSA, "Read it again."], ["Norb", "I read it four times."], [ROSA, "...All right. Pull the lever."], [ROSA, "He was at the bus, and she was at the bust. Well, now they'll both know right where to go."], ["Norb", "Yes."], ["Norb", "Oh, no."]])
 		Sides.found(g, SIDE.id, "It's in the paper. They'll both have read it. That's what I'm worried about.")
 		people(g.place)
 
@@ -224,10 +224,10 @@ static func _there(s: Story, w: String) -> void:
 		await g.talk([["Virgil" if v else "Alma", "I haven't moved."], ["Norb", "GOOD."]])
 		return
 	if v: await g.talk([["Virgil", "It says she was at the bust. In the paper. All that time. So I thought, well. I'll go to the bust."], ["Norb", "And where are the buses?"], ["Virgil", "They'll keep."]])
-	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody HERE."], ["Alma", "No. I'm used to that part."]])
+	else: await g.talk([["Alma", "He was at the bus, dear. It's in the paper. So I've come to the bus."], ["Norb", "There's nobody here."], ["Alma", "No. I'm used to that part."]])
 	if one == "":
 		sub()["first"] = w
-		await g.talk([["Norb", "She's read it TOO."] if v else ["Norb", "He's read it TOO."], ["Norb", "Listen to me. Stay HERE. Don't move. Don't be POLITE. Just stand there."], ["Virgil", "It's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
+		await g.talk([["Norb", "She's read it too."] if v else ["Norb", "He's read it too."], ["Norb", "Listen to me. Stay here. Don't move. Don't be polite. Just stand there."], ["Virgil", "It's what I'm best at."] if v else ["Alma", "I've got a new coat on. I'm not going anywhere."]])
 		Sides.found(g, SIDE.id, "One of them's staying put. Now for the other one.")
 		return
 	g.lock()
@@ -249,7 +249,7 @@ static func _there(s: Story, w: String) -> void:
 	g.ui.fade(0.0, 0.8)
 	await g.wait(1.0)
 	await g.talk([["Virgil", "..."], ["Alma", "You're late."], ["Virgil", "I was early."], ["Alma", "..."], ["Virgil", "It's a nice coat."], ["Alma", "It's the second one. I wore the first one out."], ["Virgil", "I drove by your house, I expect. Twice a day. Three times when they cut the 14."], ["Alma", "The Number 9? You always slowed down."], ["Virgil", "..."], ["Alma", "I thought it was the brakes."],
-		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "No bus. No BUST. Just the two of them, going the same WAY. I'd print that."]])
+		["Virgil", "There's a place does a decent cup of coffee. It's a bit of a walk."], ["Alma", "Is there a bus?"], ["Virgil", "It doesn't stop here."], ["Alma", "Well, then. We'll walk."], ["Norb", "No bus. No bust. Just the two of them, going the same way. I'd print that."]])
 	g.ui.fade(1.0, 0.5)
 	await g.wait(0.7)
 	g.cam_back()
@@ -277,12 +277,12 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 # ================================================================ one old paper
 class Proof extends Mini:
 	## A page of the Post, read a word at a time. One of them's got the wrong letter in it.
-	const NOT_IT := ["It's spelled right. It's just a strange thing to SAY.", "No. That's how it goes. I checked it against my own head.", "That's a real word, and it's MEANT to be there.", "There's nothing wrong with that one. I looked at it until it went funny."]
+	const NOT_IT := ["It's spelled right. It's just a strange thing to say.", "No. That's how it goes. I checked it against my own head.", "That's a real word, and it's MEANT to be there.", "There's nothing wrong with that one. I looked at it until it went funny."]
 	var i := 0
 	var words: PackedStringArray
 	var at_ := 0
 	var boxes: Array[Rect2] = []
-	var said := "One of these words isn't the word they MEANT."
+	var said := "One of these words isn't the word they meant."
 	var miss := 0
 	var right := false
 
@@ -370,12 +370,12 @@ class Setting extends Mini:
 	var got := 0
 	var tray: Array = []
 	var pick := 0
-	var said := "One letter at a time. Read the LEAD, and think of the INK."
+	var said := "One letter at a time. Read the LEAD, and think of the ink."
 	var miss := 0
 
 	func begin() -> void: _next()
 	func rolls() -> Array: return ["left", "right"]
-	func helped() -> void: said = "Hold it up to a mirror. In your head. The mirror's in your HEAD."
+	func helped() -> void: said = "Hold it up to a mirror. In your head. The mirror's in your head."
 
 	func _next() -> void:
 		while got < LINE.length() and LINE[got] in GIVEN: got += 1

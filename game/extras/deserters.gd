@@ -6,25 +6,25 @@ extends RefCounted
 ##
 ## Extras.box("loose"): <id> (times looked), card (it's been read).
 
-const MEDALS := {"dz_out": ["Leave Of Absence", "They didn't run away. They went OUT. There's a difference. I'm looking into it.", "Find everybody who's walked off from the lawns of the East Side."]}
+const MEDALS := {"dz_out": ["Leave Of Absence", "They didn't run away. They went out. There's a difference. I'm looking into it.", "Find everybody who's walked off from the lawns of the East Side."]}
 const FACTS := [
-	"A real flamingo's pink because of what it eats. A plastic one's pink because of a MEETING.",
+	"A real flamingo's pink because of what it eats. A plastic one's pink because of a meeting.",
 	"Garden gnomes used to be hired. An actual man, with a beard, living in your garden. You'd have to be VERY sure about him.",
 ]
 const COUNT := ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 
 ## [what, where: a lot and how far across it, or "" and a spot on the map (x, and how far south of a street), what it's called, the first time, after that]
 const GONE := [
-	["dz_fish", "U11", 3.0, "A gnome, on his own", "He's FISHING. In a bucket. He's miles from the others, and he's never looked so WELL.", ["He's had a bite. It was a leaf. He's keeping it.", "I asked if they were biting. He's concrete. That's a no."]],
-	["dz_pool", "Y10", 11.0, "A flamingo, on her own", "She's got a wading pool. She's standing in ACTUAL WATER. It took her since 1986 to get here.", ["Both feet in. That's not leave. That's RETIREMENT.", "There's a rubber ring. It's a flamingo. That must be STRANGE for her."]],
-	["dz_sun", "Y13", 3.0, "Somebody in a lawn chair", "It's a gnome. In SUNGLASSES. He's got a drink with an umbrella in it. He's not even hiding.", ["He's caught the sun. It's come off on the chair.", "I stood in his light. He didn't say anything. I MOVED."]],
-	["dz_thumb", "W12", 11.0, "A gnome, by the curb", "He's got his thumb out. The sign says \"ANYWHERE\". That's the best thing I've ever seen on a SIGN.", ["Nobody's stopped. They can't see him. He's below the WINDOW.", "He's got a snack in a hanky. He's planned this."]],
-	["dz_bag", "W10", 3.0, "A flamingo, with luggage", "She's got a suitcase. It's got a sticker on it from FLORIDA. She's not going. She's coming BACK.", ["It's locked. I didn't try it. I just looked at the lock for a while.", "There's one shoe in it, going by the RATTLE. I've thought about that a lot."]],
-	["dz_hole", "me4", 3.0, "A hole", "It's a TUNNEL. There's a spoon. There's a little heap of dirt, and a hat coming up out of it. He's nearly on Gravy Boulevard.", ["I looked down it. He was looking up it. We both said NOTHING.", "It goes under the fence. The fence is four inches high. He could've stepped OVER it."]],
-	["dz_wash", "ne4", 3.0, "A clothesline", "It's hats. Red ones, pinned up in a row. So somewhere there's a gnome with no HAT on. You wouldn't know him.", ["That's how you'd do it. You hang up the hat, and you walk out as a very short MAN.", "They're nearly dry. He'd better be quick."]],
-	["dz_band", "l2", 11.5, "A gnome with an accordion", "He's got an accordion, and a cup, and thirty cents. He's gone into MUSIC.", ["He knows one song. It's the pause BEFORE a song.", "I put a nickel in. It's thirty five now. That's a CAREER."]],
-	["dz_cross", "", 345.0, "A flamingo in a sash", "She's a crossing guard. She's got the sash, and the sign. She's outside a school, on one leg, and nobody's ever been late.", ["It says SLOW. I went slow. She's got a lot of AUTHORITY.", "A car waved her on. She stayed. She's a professional."], "l", 7.2],
-	["dz_camp", "", 368.0, "A very small tent", "It's one gnome and one flamingo. They've got a tent. They've got ONE marshmallow, on ONE stick. Nobody's told them they're enemies.", ["There's two little chairs out. There's a view. They walked till there wasn't any more TOWN.", "I'd ask which side they're on. They're on the same side. It's the side with the FIRE."], "k", -3.4],
+	["dz_fish", "U11", 3.0, "A gnome, on his own", "He's fishing. In a bucket. He's miles from the others, and he's never looked so well.", ["He's had a bite. It was a leaf. He's keeping it.", "I asked if they were biting. He's concrete. That's a no."]],
+	["dz_pool", "Y10", 11.0, "A flamingo, on her own", "She's got a wading pool. She's standing in ACTUAL WATER. It took her since 1986 to get here.", ["Both feet in. That's not leave. That's retirement.", "There's a rubber ring. It's a flamingo. That must be STRANGE for her."]],
+	["dz_sun", "Y13", 3.0, "Somebody in a lawn chair", "It's a gnome. In sunglasses. He's got a drink with an umbrella in it. He's not even hiding.", ["He's caught the sun. It's come off on the chair.", "I stood in his light. He didn't say anything. I moved."]],
+	["dz_thumb", "W12", 11.0, "A gnome, by the curb", "He's got his thumb out. The sign says \"ANYWHERE\". That's the best thing I've ever seen on a sign.", ["Nobody's stopped. They can't see him. He's below the window.", "He's got a snack in a hanky. He's planned this."]],
+	["dz_bag", "W10", 3.0, "A flamingo, with luggage", "She's got a suitcase. It's got a sticker on it from Florida. She's not going. She's coming back.", ["It's locked. I didn't try it. I just looked at the lock for a while.", "There's one shoe in it, going by the rattle. I've thought about that a lot."]],
+	["dz_hole", "me4", 3.0, "A hole", "It's a tunnel. There's a spoon. There's a little heap of dirt, and a hat coming up out of it. He's nearly on Gravy Boulevard.", ["I looked down it. He was looking up it. We both said nothing.", "It goes under the fence. The fence is four inches high. He could've stepped OVER it."]],
+	["dz_wash", "ne4", 3.0, "A clothesline", "It's hats. Red ones, pinned up in a row. So somewhere there's a gnome with no HAT on. You wouldn't know him.", ["That's how you'd do it. You hang up the hat, and you walk out as a very short man.", "They're nearly dry. He'd better be quick."]],
+	["dz_band", "l2", 11.5, "A gnome with an accordion", "He's got an accordion, and a cup, and thirty cents. He's gone into music.", ["He knows one song. It's the pause BEFORE a song.", "I put a nickel in. It's thirty five now. That's a career."]],
+	["dz_cross", "", 345.0, "A flamingo in a sash", "She's a crossing guard. She's got the sash, and the sign. She's outside a school, on one leg, and nobody's ever been late.", ["It says slow. I went slow. She's got a lot of authority.", "A car waved her on. She stayed. She's a professional."], "l", 7.2],
+	["dz_camp", "", 368.0, "A very small tent", "It's one gnome and one flamingo. They've got a tent. They've got ONE marshmallow, on one stick. Nobody's told them they're enemies.", ["There's two little chairs out. There's a view. They walked till there wasn't any more town.", "I'd ask which side they're on. They're on the same side. It's the side with the fire."], "k", -3.4],
 ]
 
 
@@ -75,7 +75,7 @@ static func use(s: Story, id: String) -> bool:
 			return true
 		var all := met()
 		Sound.play("pop")
-		await g.talk([["Norb", q[4]], ["Norb", "That's all TEN of them. Nobody's guarding ANYTHING." if all == GONE.size() else "Somebody's walked off the job. Good for HIM." if all == 1 else "That's %s who've walked off." % COUNT[all - 1]]])
+		await g.talk([["Norb", q[4]], ["Norb", "That's all TEN of them. Nobody's guarding anything." if all == GONE.size() else "Somebody's walked off the job. Good for him." if all == 1 else "That's %s who've walked off." % COUNT[all - 1]]])
 		people(g.place)
 		G.save()
 		return true
@@ -84,11 +84,11 @@ static func use(s: Story, id: String) -> bool:
 
 static func _card(g: Game) -> void:
 	if num("card"):
-		g.bark(Fresh.of(["\"NOBODY'S IN A ROW.\" I think about that ONE a lot.", "Somebody's turned it around, so both sides can read it.", "Ten signatures. Four of them are BEAKS."]))
+		g.bark(Fresh.of(["\"NOBODY'S IN A ROW.\" I think about that ONE a lot.", "Somebody's turned it around, so both sides can read it.", "Ten signatures. Four of them are beaks."]))
 		return
 	Sound.play("paper")
-	await g.talk([["Norb", "It's a postcard. It's to EVERYBODY."], ["Norb", "\"DEAR ALL. THE WEATHER'S LOVELY. NOBODY'S IN A ROW. COME WHEN YOU LIKE.\""], ["Norb", "Ten signatures. ...They didn't run away. They just went OUT."],
-		["Norb", "You can do that. You can just go out. And then you send a CARD."], ["Norb", "There's a price on the back. \"FOUR DOLLARS.\" I know somebody who charges four dollars. I'm not saying a WORD."]])
+	await g.talk([["Norb", "It's a postcard. It's to everybody."], ["Norb", "\"DEAR ALL. THE WEATHER'S LOVELY. NOBODY'S IN A ROW. COME WHEN YOU LIKE.\""], ["Norb", "Ten signatures. ...They didn't run away. They just went out."],
+		["Norb", "You can do that. You can just go out. And then you send a card."], ["Norb", "There's a price on the back. \"FOUR DOLLARS.\" I know somebody who charges four dollars. I'm not saying a word."]])
 	box()["card"] = 1
 	Sound.play("win")
 	Purse.earn(g, 25, "Taped to the back. \"FOR WHOEVER WENT LOOKING.\"")

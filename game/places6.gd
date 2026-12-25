@@ -94,7 +94,7 @@ static func _camp(p: Place) -> void:
 	p.put("archery", 60.4, 28.6, 270, {}, u("archery", "Archery target", "Every arrow's in the tree behind it."))
 	p.put("tent", 53.6, 32.4, 20, {}, u("tent1", "Tent", "It's up. It's INSIDE OUT. But it's up."))
 	p.put("tent", 45.2, 33.2, -30, {"c": "c8803a"}, u("tent2", "Tent", "\"SLEEPS TWO.\" Two what?"))
-	p.put("outhouse", 62.4, 29.4, 0, {}, u("outhouse", "Outhouse", "There's a moon cut in the door. So they can watch it. Or so it can watch THEM."))
+	p.put("outhouse", 62.4, 29.4, 0, {}, u("outhouse", "Outhouse", "There's a moon cut in the door. So they can watch it. Or so it can watch them."))
 	p.put("lamppost", 56.0, 24.4, 0)
 
 
@@ -125,7 +125,7 @@ static func _woods(p: Place) -> void:
 	p.put("rock", 27.0, 40.8, 0, {"n": 1})
 	p.put("rock", 22.6, 31.6, 0, {"n": 2})
 	p.put("notice", 24.4, 30.2, 0, {"post": 1, "t": "BIGFOOT\nCROSSING\nNEXT 2 MI", "w": 1.3, "h": 1.0, "px": 0.2, "c": "e8c83a"}, u("bigfootsign", "Road sign", "\"BIGFOOT CROSSING.\" Somebody's crossed out \"BIG\" and put \"AVERAGE\".", {"reach": 1.7}))
-	p.put("bigprint", 24.6, 33.8, 30, {}, u("bigprint", "Enormous footprint", "Size THIRTY. Five toes. There's a price sticker in the heel. \"NOVELTY SLIPPERS, $9.\"", {"reach": 1.5, "free": true}))
+	p.put("bigprint", 24.6, 33.8, 30, {}, u("bigprint", "Enormous footprint", "Size thirty. Five toes. There's a price sticker in the heel. \"NOVELTY SLIPPERS, $9.\"", {"reach": 1.5, "free": true}))
 	p.put("stumpseat", 21.0, 42.6, 0, {}, u("chessstump", "Chess on a stump", "Somebody's playing chess against a squirrel. The squirrel's got BOTH queens.", {"reach": 1.6}))
 	# trees, and plenty of them, but never in the way
 	var rng := RandomNumberGenerator.new()

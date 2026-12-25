@@ -147,7 +147,7 @@ const SAYS := {
 	"Duke": "Get the bowling in.",
 }
 const WHO := ["They blinked. Or they were TOLD to blink.", "Acting natural. A little too natural.", "They said \"cheese\". Nobody asked them to say cheese.", "I said it was for a school project. I'm thirty four.", "Front view. I'll need the side, the back, and the back again.", "Taken from behind a mailbox. I was the mailbox.", "They waved. That's what you'd do.", "One of these days that'll be worth something. To them, probably.", "Nobody stands like that by accident."]
-const PLAIN := ["For comparison.", "Look closely. No, closer. There. Nothing.", "Ordinary. On the SURFACE.", "I'll know why I took it in about fifteen years.", "Mostly thumb. Some of my best work.", "Nothing happened here at 4:15. I can PROVE it.", "It's a picture of a day. I like to keep a few.", "There's a smudge. It's on the lens. ...It's on all of them.", "I'll file it under \"Before\". In case there's an \"After\"."]
+const PLAIN := ["For comparison.", "Look closely. No, closer. There. Nothing.", "Ordinary. On the surface.", "I'll know why I took it in about fifteen years.", "Mostly thumb. Some of my best work.", "Nothing happened here at 4:15. I can PROVE it.", "It's a picture of a day. I like to keep a few.", "There's a smudge. It's on the lens. ...It's on all of them.", "I'll file it under \"Before\". In case there's an \"After\"."]
 
 
 static func rough(id: String) -> String:
@@ -160,7 +160,7 @@ static func rough(id: String) -> String:
 
 ## What the forum makes of each one, once he's posting them. Six people, and one of them's his mother.
 const REPLIES := {
-	"gnome0": ["They're all facing the same way. ALL of them. Why.", "GasMan_Dale: nice gnomes", "SourceGuy: Source?", "TruthHound_88: The LAWN.", "BelieverInSurface: WHICH ONE IS THE LEADER"],
+	"gnome0": ["They're all facing the same way. ALL of them. Why.", "GasMan_Dale: nice gnomes", "SourceGuy: Source?", "TruthHound_88: The lawn.", "BelieverInSurface: WHICH ONE IS THE LEADER"],
 	"duckpond": ["What's missing from this picture?", "FirstGuy: first", "GusT: ducks", "TruthHound_88: Thank you, Gus. THANK you.", "Brad_Debunks: ducks aren't missing bro. they're just somewhere else"],
 	"stevebox": ["What kind of person labels their mailbox \"HUMAN\"?", "BelieverInSurface: A NORMAL ONE", "GusT: my cousin labels his. he's got four", "TruthHound_88: Four mailboxes?", "GusT: four cousins"],
 	"dinerfridge": ["Count the pies.", "FirstGuy: 39", "SourceGuy: 39. Confirmed.", "GasMan_Dale: 39. dont count them again", "TruthHound_88: You SEEM nervous, Dale."],
@@ -174,8 +174,8 @@ const REPLIES := {
 	"hab_tv": ["This is footage of a man watching footage of a man. Who's watching HIM?", "FirstGuy: me", "SourceGuy: Also me.", "MOM_55: IS THAT WHAT YOU WORE", "TruthHound_88: I've stopped sleeping."],
 	"cow47": ["Cow 47. Last seen in a corridor, going faster than a cow should.", "GusT: GIRL", "GusT: that's my girl", "GusT: is she eating", "TruthHound_88: She's eating the CARPET, Gus.", "GusT: that's my GIRL"],
 	"lostfound": ["Every left shoe in town. In one room. In orbit.", "GasMan_Dale: is there a brown one, size 11", "TruthHound_88: I thought it was GAS, Dale.", "GasMan_Dale: gas took my shoe"],
-	"gnomepod": ["It's a pod. For a gnome. It says \"SMALL GENERAL\".", "BelieverInSurface: SO THERE IS A LEADER", "Brad_Debunks: cute. where'd you buy it", "TruthHound_88: I didn't BUY it. I was HELD there. For NINE MINUTES."],
-	"museumcar": ["According to this plaque, this is a human. It's a station wagon.", "SourceGuy: Source?", "TruthHound_88: The PLAQUE.", "FirstGuy: looks like my uncle", "GusT: good mileage on him"],
+	"gnomepod": ["It's a pod. For a gnome. It says \"SMALL GENERAL\".", "BelieverInSurface: SO THERE IS A LEADER", "Brad_Debunks: cute. where'd you buy it", "TruthHound_88: I didn't buy it. I was held there. For NINE MINUTES."],
+	"museumcar": ["According to this plaque, this is a human. It's a station wagon.", "SourceGuy: Source?", "TruthHound_88: The plaque.", "FirstGuy: looks like my uncle", "GusT: good mileage on him"],
 	"idol": ["They worship a stapler. I've been to the temple. I've seen the staples.", "Brad_Debunks: ok that one's from an office", "BelieverInSurface: DO NOT SAY THAT ABOUT HIM", "TruthHound_88: See? There's a FEELING about it."],
 	"shoestall": ["Left shoes. Half price. If you know, you know.", "GasMan_Dale: brown? size 11?", "TruthHound_88: Forty dollars, Dale. It's a seller's market."],
 	"zcat": ["This cat has six legs, and he looked at me like I'D got it wrong.", "MOM_55: OH HE'S LOVELY. IS HE EATING", "BelieverInSurface: HE IS THE BEST CAT. I HAVE HEARD", "Brad_Debunks: two cats", "TruthHound_88: ONE HEAD, BRAD."],

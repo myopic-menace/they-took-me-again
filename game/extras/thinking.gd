@@ -43,7 +43,7 @@ const ANY := [
 const AT := {
 	"basement": [
 		"The boiler's got four noises. Three of them are weather. I'm still working on the fourth.",
-		"If I move the chair two inches left, I can see the stairs, the screen and the snacks. That's called COMMAND.",
+		"If I move the chair two inches left, I can see the stairs, the screen and the snacks. That's called Command.",
 		"That's a good wall. You can say anything to that wall. It just takes the thumbtack.",
 		"It's always sixty four degrees down here. You know who else lives at sixty four degrees? WINE.",
 		"I know every step on those stairs by the creak. Mom's is a G. The laundry's is a G with a sigh.",
@@ -93,7 +93,7 @@ const AT := {
 		"There's fish in there who've never heard of me. It's sort of a relief."],
 	"hill": [
 		"You can see the whole town from here. It's smaller than my CHART of it.",
-		"That's my house. That's my dish. It's pointing at ME.",
+		"That's my house. That's my dish. It's pointing at me.",
 		"It's quiet up here. That's just what quiet would say."],
 	"fair": [
 		"Everything's on a stick. They've put a whole MEAL on a stick. Nobody's asked what happened to the plates.",
@@ -102,7 +102,7 @@ const AT := {
 	"school": [
 		"It's the smell. It's floor wax and pencils. My shoulders just went up by themselves.",
 		"I sat right there. They called on me once. I had the answer. I had TOO MUCH of the answer.",
-		"They've got the same clock. It's still slow. It was never ME."],
+		"They've got the same clock. It's still slow. It was never me."],
 	"con": [
 		"There's a whole room full of people in hats. I don't have to EXPLAIN anything. I might need to sit down.",
 		"Somebody said \"nice coat\", and it wasn't a joke.",
@@ -123,7 +123,7 @@ const AT := {
 		"The sky's the wrong color, and everybody's being very NORMAL about it.",
 		"I'm the alien. I'm the one they've got a blurry PICTURE of.",
 		"They've got sidewalks. They've got mailboxes. They came all that way, and we've got the same hedges.",
-		"Somebody asked if I was from around here. I've waited my whole life to say NO."],
+		"Somebody asked if I was from around here. I've waited my whole life to say no."],
 	"bunker": [
 		"There's a cooler, and everybody stands around it. It's the only warm spot in the building.",
 		"They've all got the same shoes. I looked at mine. They looked at mine.",

@@ -23,24 +23,24 @@ const FACTS := ["Pool balls used to be made of elephant. People complained. Most
 # ================================================================ The Last Drop
 class Bar:
 	const INFO := {"name": "The Last Drop", "sign": "THE LAST DROP", "wide": 5.8, "d": 10, "who": "Hattie", "hours": [16, 26, "\"WE KNOW WHERE YOU LIVE. WE'LL WALK YOU.\""], "stands": [6.0, 4.4, 0], "too": [["Amos", [2.6, 6.0, 120], 17, 26]],
-		"back": {"d": 3, "at": 1, "name": "The cellar door", "t": "BARRELS", "says": ["\"BARRELS.\" I put my ear on it. It's just DRIPPING. It's called The Last Drop. They're COUNTING them.", "It's shut. It's cold. There's a draft. No, that's what's IN there. That's what it's called."]},
+		"back": {"d": 3, "at": 1, "name": "The cellar door", "t": "BARRELS", "says": ["\"BARRELS.\" I put my ear on it. It's just dripping. It's called The Last Drop. They're COUNTING them.", "It's shut. It's cold. There's a draft. No, that's what's IN there. That's what it's called."]},
 		"wall": "4a3a34", "trim": "3a1a1e", "ink": "f0c870", "floor": "4a3428", "paint": "6a3a34", "paint_p": 1, "roof": "2a2426", "light": "ffb060", "bright": 1.0, "glow": "ffb060",
 		"shut": "Shut till four. There's a light on. It's the one that says \"SHUT\".", "poor": "You're $%d short, baby. The water's free. So's the listening.",
 		"quiet": "", "verbs": {"et_bottles": "Order a drink", "et_tunes": "Look at the jukebox", "et_stool": "Look at the empty stool"}}
-	const HELLO := [["Hattie", "Evening. What'll it be?"], ["Norb", "A milk. In a dirty glass."], ["Hattie", "..."], ["Norb", "...Could you CLEAN the glass?"], ["Hattie", "I like you. Sit anywhere. Not there, that's Amos's elbow."], ["Norb", "Do people tell you things, in here?"], ["Hattie", "Baby, people tell me EVERYTHING."],
+	const HELLO := [["Hattie", "Evening. What'll it be?"], ["Norb", "A milk. In a dirty glass."], ["Hattie", "..."], ["Norb", "...Could you CLEAN the glass?"], ["Hattie", "I like you. Sit anywhere. Not there, that's Amos's elbow."], ["Norb", "Do people tell you things, in here?"], ["Hattie", "Baby, people tell me everything."],
 		["Norb", "I run a forum. It's the same, but nobody BUYS anything."]]
 	const TALK := [
 		[["Norb", "What's the strangest thing you've ever heard?"], ["Hattie", "\"I'll just have the one.\""]],
-		[["Hattie", "You've got the face of a man who doesn't get out."], ["Norb", "I'm out NOW."], ["Hattie", "That's the face."]],
+		[["Hattie", "You've got the face of a man who doesn't get out."], ["Norb", "I'm out now."], ["Hattie", "That's the face."]],
 		[["Norb", "How do you know when somebody's had enough?"], ["Hattie", "They start telling me I should open a bar."]],
 		[["Hattie", "My grandmother opened this place on the day it was allowed again."], ["Norb", "What did she do the day before?"], ["Hattie", "Same thing, baby. Quieter."]]]
 	## Amos's got one story, and it's long. A piece of it at a time, one a night.
 	const TALE := [
-		[["Amos", "I was forty years on the ferry. Did I ever tell you about the ferry?"], ["Norb", "There isn't a FERRY."], ["Amos", "Not NOW there isn't."], ["Amos", "That's the story. Come back tomorrow. I'm slow, but I'm thorough."]],
-		[["Amos", "So. It went from this side of the falls to the other side. Thirteen cents."], ["Norb", "THIRTEEN?"], ["Amos", "Twelve for you, and one for the goat."], ["Norb", "What GOAT?"], ["Amos", "...I'm getting ahead of myself."]],
-		[["Amos", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it GOING?"], ["Amos", "I asked. It's a goat."], ["Norb", "And it came BACK?"], ["Amos", "Every night, on the six fifteen. Wearing a scarf."]],
-		[["Amos", "One day, no goat."], ["Norb", "..."], ["Amos", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And THEN?"], ["Amos", "And then it's late, son, and that's my glass."]],
-		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little GOAT?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "...Did it GET there?"], ["Amos", "Got there Tuesday. It had its hoof on the rail the whole way."]],
+		[["Amos", "I was forty years on the ferry. Did I ever tell you about the ferry?"], ["Norb", "There isn't a ferry."], ["Amos", "Not NOW there isn't."], ["Amos", "That's the story. Come back tomorrow. I'm slow, but I'm thorough."]],
+		[["Amos", "So. It went from this side of the falls to the other side. Thirteen cents."], ["Norb", "THIRTEEN?"], ["Amos", "Twelve for you, and one for the goat."], ["Norb", "What goat?"], ["Amos", "...I'm getting ahead of myself."]],
+		[["Amos", "The goat had a ticket. Every day. Same time. On its own."], ["Norb", "Where was it going?"], ["Amos", "I asked. It's a goat."], ["Norb", "And it came back?"], ["Amos", "Every night, on the six fifteen. Wearing a scarf."]],
+		[["Amos", "One day, no goat."], ["Norb", "..."], ["Amos", "I held the boat. Twenty minutes. Forty people on it. Nobody said a word. They all looked at the hill."], ["Norb", "And then?"], ["Amos", "And then it's late, son, and that's my glass."]],
+		[["Amos", "She came over the hill at a run. No scarf. There was a little one behind her."], ["Norb", "A little goat?"], ["Amos", "A little goat. It was wearing it."], ["Norb", "..."], ["Norb", "...Did it GET there?"], ["Amos", "Got there Tuesday. It had its hoof on the rail the whole way."]],
 		[["Norb", "What happened to the ferry?"], ["Amos", "They built the bridge. You could walk it, for nothing. Last trip, there were three of us on it. Me, and two goats."], ["Norb", "Did you charge them?"], ["Amos", "Thirteen cents."], ["Amos", "Then I gave them the change. One, for the goat."], ["Norb", "..."], ["Norb", "I believe every WORD of that. I'd like that written down."]]]
 	const THEIRS := {"Amos": TALE}
 	const DRINKS := [["Milk", 1, "It's milk. In a bar. I've never felt so dangerous."], ["Ginger ale", 2, "I had it neat. It went up my nose. I told her it was emotion."], ["\"The usual\"", 2, "I don't HAVE a usual. She made me one anyway. It's got a cherry in it. I've got a usual."]]
@@ -61,8 +61,8 @@ class Bar:
 				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Just lean on it)")
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
-			"et_tunes": g.bark(Fresh.of(["Every song on it's about leaving. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a POET.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."]))
-			"et_stool": g.bark(Fresh.of(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn SMOOTH.", "Nobody sits there. Nobody says why. I took my hat off to it."]))
+			"et_tunes": g.bark(Fresh.of(["Every song on it's about leaving. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a poet.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."]))
+			"et_stool": g.bark(Fresh.of(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn smooth.", "Nobody sits there. Nobody says why. I took my hat off to it."]))
 		return true
 
 	## One piece a night. After that he starts again: it's a good story.
@@ -90,14 +90,14 @@ class Pool:
 		"shut": "Shut till three. I can hear one ball rolling. It's been rolling since I GOT here.", "poor": "You're $%d short, kid.",
 		"quiet": "Let me set the table, kid. You can't rush a table.",
 		"verbs": {"et_table": "Try Chalky's table", "et_cues": "Look at the cues", "et_photo": "Look at the photograph"}}
-	const HELLO := [["Chalky", "You play?"], ["Norb", "I've played it on a COMPUTER."], ["Chalky", "What's it like?"], ["Norb", "There's no chalk."], ["Chalky", "Then you haven't played it."], ["Norb", "It's only angles. Everything's angles. I've got a wall of them at home, with string."], ["Chalky", "Ha! All right, String. I'll set one up, you knock it down."]]
+	const HELLO := [["Chalky", "You play?"], ["Norb", "I've played it on a computer."], ["Chalky", "What's it like?"], ["Norb", "There's no chalk."], ["Chalky", "Then you haven't played it."], ["Norb", "It's only angles. Everything's angles. I've got a wall of them at home, with string."], ["Chalky", "Ha! All right, String. I'll set one up, you knock it down."]]
 	const TALK := [
 		[["Chalky", "I lost this place once. In a game."], ["Norb", "How did you get it back?"], ["Chalky", "The fella took one look at the roof, and he gave it back the same night."]],
-		[["Norb", "Who's the best you've ever seen?"], ["Chalky", "A lady in a raincoat. Came in one night, ran nine tables, had half a ginger ale, and went home."], ["Norb", "...What was her name?"], ["Chalky", "Didn't say. She paid in quarters."], ["Norb", "..."], ["Norb", "QUARTERS. That's somebody with a LAUNDRY schedule."]],
+		[["Norb", "Who's the best you've ever seen?"], ["Chalky", "A lady in a raincoat. Came in one night, ran nine tables, had half a ginger ale, and went home."], ["Norb", "...What was her name?"], ["Chalky", "Didn't say. She paid in quarters."], ["Norb", "..."], ["Norb", "QUARTERS. That's somebody with a laundry schedule."]],
 		[["Chalky", "Don't hit it hard. Everybody hits it hard. You want to ask it."], ["Norb", "Ask it WHAT?"], ["Chalky", "If it'd mind."]],
 		[["Norb", "Why's one of the balls got TEETH marks?"], ["Chalky", "Slim lost. He's a big fella. He gets hungry."]]]
 	const THEIRS := {"Slim": [
-		[["Slim", "I'm not playing. I'm watching."], ["Norb", "There's nobody PLAYING."], ["Slim", "I'm early."]],
+		[["Slim", "I'm not playing. I'm watching."], ["Norb", "There's nobody playing."], ["Slim", "I'm early."]],
 		[["Norb", "Why do they call you slim?"], ["Slim", "It was that or \"Chances\"."]],
 		[["Slim", "You know what I like about this place? Nobody asks you how you are."], ["Norb", "How ARE you?"], ["Slim", "..."], ["Slim", "I'm pretty good. Huh."]]]}
 
@@ -165,14 +165,14 @@ class Pool:
 class Pictures:
 	const INFO := {"name": "The Bijou-ish", "d": 10, "who": "Imogen", "hours": [13, 25, "\"TWO THIRTY, SEVEN, AND WHEN WE FEEL LIKE IT.\""], "stands": [2.4, 7.4, 0],
 		"wall": "5a2a3a", "trim": "c8a040", "floor": "6a1a2a", "floor_p": 4, "paint": "8a4a50", "paint_p": 8, "roof": "2a2028", "light": "ffc890", "bright": 1.0,
-		"shut": "\"NEXT SHOWING: LATER.\" That's the most suspense I've had all YEAR.", "poor": "You're $%d short, darling. You can stand out here and listen. It's mostly violins.",
+		"shut": "\"NEXT SHOWING: LATER.\" That's the most suspense I've had all year.", "poor": "You're $%d short, darling. You can stand out here and listen. It's mostly violins.",
 		"quiet": "We're rewinding, darling. It's very old. It likes a rest.",
 		"verbs": {"et_ticket": "Buy a ticket", "et_poster": "See what's on", "et_corn": "Look at the popcorn"}}
-	const HELLO := [["Imogen", "Welcome to The Bijou-ish."], ["Norb", "There's already a Bijou. It's up the hill."], ["Imogen", "Yes, darling. That's why we're ish."], ["Norb", "What's the DIFFERENCE?"], ["Imogen", "They've got one film, and they've had it since 1961. We've got four. We've had them since 1962."],
+	const HELLO := [["Imogen", "Welcome to The Bijou-ish."], ["Norb", "There's already a Bijou. It's up the hill."], ["Imogen", "Yes, darling. That's why we're ish."], ["Norb", "What's the difference?"], ["Imogen", "They've got one film, and they've had it since 1961. We've got four. We've had them since 1962."],
 		["Norb", "That's nearly a RIVALRY."], ["Imogen", "One thing. The popcorn's loud, and Row C is louder. Eat when the film's making a noise. When it goes quiet, darling, so do you."]]
 	const TALK := [
 		[["Norb", "Who's always in ROW C?"], ["Imogen", "The Hushers. They've got season tickets. I don't believe they like films."]],
-		[["Imogen", "I wanted to be in the pictures."], ["Norb", "What HAPPENED?"], ["Imogen", "I'm in this one. I'm the hand that shuts the curtain. Every night. Two shows."], ["Norb", "...It's a very good hand."]],
+		[["Imogen", "I wanted to be in the pictures."], ["Norb", "What happened?"], ["Imogen", "I'm in this one. I'm the hand that shuts the curtain. Every night. Two shows."], ["Norb", "...It's a very good hand."]],
 		[["Norb", "Do people ever cry?"], ["Imogen", "Only at the prices, darling."]]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -217,7 +217,7 @@ class Pictures:
 		if out.ate >= 1.0 and out.shh == 0:
 			if Eats.got(g, "mo_clean", str(which), f.name, EtGames.Hush.FILMS.size(), "films without a \"shh\""): await g.talk([["Imogen", "A whole bag. And nobody turned around. Darling, I've worked here for nineteen years."]])
 		elif out.shh >= 3: await g.talk([["Imogen", "They've asked me to speak to you. So I'm speaking to you. Hello, darling."]])
-		elif out.ate < 1.0: await g.talk([["Imogen", "You've left some."], ["Norb", "I was being POLITE."], ["Imogen", "I heard. I mean, I didn't."]])
+		elif out.ate < 1.0: await g.talk([["Imogen", "You've left some."], ["Norb", "I was being polite."], ["Imogen", "I heard. I mean, I didn't."]])
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:
@@ -236,11 +236,11 @@ class Fancy:
 		"wall": "e8e0d0", "brick": 13, "trim": "2a2a30", "ink": "e8d8a0", "floor": "e0dcd4", "floor_p": 14, "paint": "3a4038", "roof": "3a3a40", "light": "fff0d0",
 		"shut": "Shut. There's a menu in the window. There aren't any PRICES on it. That's the price.", "poor": "Monsieur is $%d short. We shall say no more about it. We shall say it to each other, later.",
 		"quiet": "", "verbs": {"et_list": "Ask for a table", "et_coats": "Look at the coats", "et_fmenu": "Read the menu"}}
-	const HELLO := [["Anton", "Good evening. Monsieur has a reservation?"], ["Norb", "I've got LOTS of reservations. I've got them about the carpet."], ["Anton", "..."], ["Anton", "We are full, monsieur."], ["Norb", "I can't hear ANYBODY."], ["Anton", "They are very well brought up."]]
+	const HELLO := [["Anton", "Good evening. Monsieur has a reservation?"], ["Norb", "I've got LOTS of reservations. I've got them about the carpet."], ["Anton", "..."], ["Anton", "We are full, monsieur."], ["Norb", "I can't hear anybody."], ["Anton", "They are very well brought up."]]
 	const TALK := [
-		[["Norb", "Is that a real ACCENT?"], ["Anton", "It is really mine, monsieur. I have paid for it."]],
-		[["Anton", "Monsieur is wearing a robe."], ["Norb", "It's a COAT."], ["Anton", "It has a cord."], ["Norb", "So does the PHONE."]],
-		[["Norb", "Do you ever go to the Comet?"], ["Anton", "...Thursdays. After midnight. By the back."], ["Norb", "What do you HAVE?"], ["Anton", "The tenders, monsieur. If you repeat this, I shall say that you were never tall."]]]
+		[["Norb", "Is that a real accent?"], ["Anton", "It is really mine, monsieur. I have paid for it."]],
+		[["Anton", "Monsieur is wearing a robe."], ["Norb", "It's a coat."], ["Anton", "It has a cord."], ["Norb", "So does the phone."]],
+		[["Norb", "Do you ever go to the Comet?"], ["Anton", "...Thursdays. After midnight. By the back."], ["Norb", "What do you have?"], ["Anton", "The tenders, monsieur. If you repeat this, I shall say that you were never tall."]]]
 	const WAITS := 4 # days on the list
 
 	static func waits() -> int: return clampi(WAITS - (Eats.day() - int(Eats.box().get("fa_on", Eats.day()))), 0, WAITS)
@@ -288,7 +288,7 @@ class Fancy:
 		G.nerve = 1.0
 		Sound.play("ding", -6.0)
 		if not first:
-			await g.talk([["Anton", ["Tonight, a carrot. It has been told about you.", "Tonight, a soup. It is in the spoon. That is all of it.", "Tonight, chicken. In strips. In a crumb. ...The chef has been going out, on Thursdays."][Eats.num("fa_been") % 3]], ["Norb", ["It's nodding at me.", "It was over so fast. I miss it already.", "...That's a TENDER. That's a tender on a big WHITE PLATE."][Eats.num("fa_been") % 3]]])
+			await g.talk([["Anton", ["Tonight, a carrot. It has been told about you.", "Tonight, a soup. It is in the spoon. That is all of it.", "Tonight, chicken. In strips. In a crumb. ...The chef has been going out, on Thursdays."][Eats.num("fa_been") % 3]], ["Norb", ["It's nodding at me.", "It was over so fast. I miss it already.", "...That's a tender. That's a tender on a big WHITE PLATE."][Eats.num("fa_been") % 3]]])
 			G.save()
 			return
 		await g.talk([["Anton", "For the first course, a pea."], ["Norb", "ONE?"], ["Anton", "It is a very good one."], ["Norb", "..."], ["Norb", "It IS a very good one."],
@@ -317,12 +317,12 @@ class Fancy:
 class Motel:
 	const INFO := {"name": "The Second Wind", "w": 24, "front": 7, "who": "Cal", "hours": [14, 34, "\"RING THE BELL. THEN WAIT. THEN RING IT NICELY.\""], "stands": [20.6, 1.7, 0],
 		"wall": "c8b088", "brick": 9, "trim": "2a7a70", "floor": "7a6a50", "floor_p": 4, "paint": "a8c0b0", "roof": "7a4a34", "light": "ffe0b0",
-		"shut": "\"OFFICE SHUT. OUT CATCHING MY BREATH.\" It's in the NAME.", "poor": "You're $%d short, man. You want to just sit for a bit? Sitting's free.",
+		"shut": "\"OFFICE SHUT. OUT CATCHING MY BREATH.\" It's in the name.", "poor": "You're $%d short, man. You want to just sit for a bit? Sitting's free.",
 		"quiet": "", "verbs": {"et_rooms": "Look at the board", "et_postcards": "Read a postcard", "et_ice": "Get some ice"}}
 	const HELLO := [["Cal", "Hey, man. Need a room?"], ["Norb", "I live in this town."], ["Cal", "Yeah. We get a lot of that."], ["Norb", "What do they DO here?"], ["Cal", "They lie on a bed that nobody they know has ever sat on. Then they go home, and they're nicer."], ["Norb", "..."], ["Norb", "That's the first thing anybody's said all day that I couldn't argue with."]]
 	const TALK := [
-		[["Norb", "What time's CHECKOUT?"], ["Cal", "Whenever, man. There's a place out on the highway that's really strict about it."]],
-		[["Cal", "The ice machine's been making the same noise since I started."], ["Norb", "What NOISE?"], ["Cal", "Like it's about to say something."]],
+		[["Norb", "What time's checkout?"], ["Cal", "Whenever, man. There's a place out on the highway that's really strict about it."]],
+		[["Cal", "The ice machine's been making the same noise since I started."], ["Norb", "What noise?"], ["Cal", "Like it's about to say something."]],
 		[["Norb", "Have you ever had anybody famous?"], ["Cal", "A guy who looked like a guy. We put up a plaque. It says \"A GUY\"."]],
 		[["Cal", "Sometimes I put the \"NO\" on, on the sign. Even when it's empty."], ["Norb", "WHY?"], ["Cal", "It gives the rooms a night off, man."]]]
 	const DOORS := [["1", ["\"No, thank you! We've got towels!\"", "\"We've still got towels!\""]], ["2", ["\"Is that you, Paulette?\"", "\"...You don't sound like Paulette.\""]], ["3", ["(Somebody's practicing the trombone. They stop. They wait for me to go.)", "(One very quiet \"parp\".)"]], ["4", ["\"I'm asleep.\"", "\"I'm STILL asleep.\""]]]
@@ -358,11 +358,11 @@ class Doilies:
 	const INFO := {"name": "Doilies", "sign": "DOILIES", "wide": 4.0, "who": "Mrs. Crimm", "hours": [7, 21, "\"BED. BREAKFAST. BOTH, IF YOU LIKE.\""], "stands": [6.6, 4.6, 0],
 		"back": {"d": 3, "at": 1, "name": "The stairs", "t": "GUESTS", "says": ["\"GUESTS.\" That's upstairs. There's a lot of lace. It goes up into the dark.", "Somebody's walking around up there. In slippers. I can hear how clean it is."]},
 		"wall": "e8d8e0", "brick": 9, "trim": "8a5a80", "floor": "8a6048", "paint": "e0d0d8", "paint_p": 8, "roof": "6a5068", "light": "ffe8d8",
-		"shut": "\"GUESTS ARE ASLEEP. SO IS EVERYBODY NICE.\" That was AIMED.", "poor": "You're $%d short, dear. I won't tell a soul. Except at bridge.",
+		"shut": "\"GUESTS ARE ASLEEP. SO IS EVERYBODY NICE.\" That was aimed.", "poor": "You're $%d short, dear. I won't tell a soul. Except at bridge.",
 		"quiet": "", "verbs": {"et_tea": "Have some tea", "et_doily": "Count the doilies", "et_gbook": "Read the guest book"}}
-	const HELLO := [["Mrs. Crimm", "Wipe your feet, dear."], ["Norb", "I DID."], ["Mrs. Crimm", "Now wipe the mat."], ["Norb", "..."], ["Mrs. Crimm", "There. Welcome to Doilies. I made them all myself."], ["Norb", "How MANY are there?"], ["Mrs. Crimm", "Do you know, nobody's ever got the same number twice."], ["Norb", "That's not possible. They're doilies."], ["Mrs. Crimm", "Count them, dear. I'll put the kettle on."]]
+	const HELLO := [["Mrs. Crimm", "Wipe your feet, dear."], ["Norb", "I did."], ["Mrs. Crimm", "Now wipe the mat."], ["Norb", "..."], ["Mrs. Crimm", "There. Welcome to Doilies. I made them all myself."], ["Norb", "How MANY are there?"], ["Mrs. Crimm", "Do you know, nobody's ever got the same number twice."], ["Norb", "That's not possible. They're doilies."], ["Mrs. Crimm", "Count them, dear. I'll put the kettle on."]]
 	const TALK := [
-		[["Mrs. Crimm", "Mrs. Hendershot came for tea. She counted two hundred and nine."], ["Norb", "She'd be RIGHT."], ["Mrs. Crimm", "Then she counted again, dear. She hasn't been back."]],
+		[["Mrs. Crimm", "Mrs. Hendershot came for tea. She counted two hundred and nine."], ["Norb", "She'd be right."], ["Mrs. Crimm", "Then she counted again, dear. She hasn't been back."]],
 		[["Norb", "What do you put UNDER a doily?"], ["Mrs. Crimm", "A table, dear. Or a smaller doily."]],
 		[["Mrs. Crimm", "Mr. Crimm used to say there were too many."], ["Norb", "What happened to Mr. CRIMM?"], ["Mrs. Crimm", "He's in the garden, dear."], ["Norb", "..."], ["Mrs. Crimm", "He's doing the beans."]]]
 	const COUNTS := [214, 209, 214, 231, 198, 7]

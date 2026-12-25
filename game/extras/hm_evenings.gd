@@ -10,15 +10,15 @@ const FACTS := [["hm_court", "Most people hide the spare key within six feet of 
 	"One letter in every thirty goes to the wrong house. Somewhere out there, a man's got all my coupons.",
 	"There was a parrot who called a cab. It came. Nobody's ever explained the tip.",
 	"Lightning's hotter than the sun. For about as long as it takes to say \"ow\"."]
-const HATS := [["matfedora", "The Welcome Mat", "It says WELCOME. There's a spare key under the brim. Everybody KNOWS there's a key under the brim.", "won"]]
+const HATS := [["matfedora", "The Welcome Mat", "It says welcome. There's a spare key under the brim. Everybody KNOWS there's a key under the brim.", "won"]]
 const MEDALS := {"hm_evenings": ["Twelve Odd Evenings", "I've minded six houses on the WRONG night. Twice each. Nothing died. One plant's plastic.", "See everything that can be the matter with an evening on Teaspoon Court, and come out with two stars."]}
 
 ## [id, what it's called, the P.S. on the note, what he makes of it, and what's said at the door]
 const ODD := {
-	"pet": [["sides", "WHO WENT FIRST", "\"P.S. HE SAYS I ALWAYS GET DONE FIRST. SO I'VE WRITTEN DOWN WHOSE TURN IT IS. DO THAT SIDE FIRST. HE CHECKS.\"", "It says LEFT, or it says RIGHT. I've got to start on the side it says.",
+	"pet": [["sides", "WHO WENT FIRST", "\"P.S. HE SAYS I ALWAYS GET DONE FIRST. SO I'VE WRITTEN DOWN WHOSE TURN IT IS. DO THAT SIDE FIRST. HE CHECKS.\"", "It says LEFT, or it says right. I've got to start on the side it says.",
 			[["One Peterson", "Did he go first?"], ["Norb", "Half the time."], ["One Peterson", "Which half?"], ["Norb", "...The first half."], ["One Peterson", "I KNEW it."]]],
 		["home", "ONE OF THEM STAYED IN", "\"P.S. I'M OUT. HE ISN'T. HE SAYS HE WON'T BE ANY TROUBLE. HE'S NEVER BEEN ANY TROUBLE. THAT'S WHAT'S WRONG WITH HIM.\"", "He's in. He's standing in front of things. If he's in the way, I'll have to ask him nicely.",
-			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" nine times. I said it ten."], ["One Peterson", "He's never said it to ME."], ["The Other Peterson", "I've never been in front of you."]]]],
+			[["One Peterson", "Was he in your way?"], ["Norb", "He said \"after you\" nine times. I said it ten."], ["One Peterson", "He's never said it to me."], ["The Other Peterson", "I've never been in front of you."]]]],
 	"cop": [["cans", "HE'S BEEN SAVING CANS", "\"P.S. I'VE PUT DOWN A FEW MORE CANS. I'VE BEEN HAVING A LOT OF PEACHES.\"", "That's not a few more. That's every can there is. I'll have to go on tiptoe, the whole way.",
 			[["Sheriff Buckley", "Find the cans all right?"], ["Norb", "I found SOME of them, Dale."], ["Sheriff Buckley", "A man rests easy, behind that many peaches."], ["Norb", "You could just get a better lock."], ["Sheriff Buckley", "I've got a lock. The peaches are for company."]]],
 		["walk", "THE PRISONER'S WALKING", "\"P.S. HE WALKS IN HIS SLEEP. YOU CAN'T WAKE HIM. I DON'T KNOW WHY. IT'S IN THE MANUAL.\"", "He's up. His eyes are shut. He's on patrol. I've got to keep out of his way. Or creep.",

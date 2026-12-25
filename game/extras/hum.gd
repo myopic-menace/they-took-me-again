@@ -21,12 +21,12 @@ const FACTS := [
 
 ## What's humming: [id, where (or the nearest bit of open ground), what it's called in the museum, what he says when he sees it, what he says about it at home].
 const FINDS := [
-	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a REFRIGERATOR. It's standing on the grass. It's ON."], ["Norb", "It's plugged into the ground. Not a socket. The ground."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this pickle."]],
+	["fridge", -59.0, -28.0, "The Fridge That's On", [["Norb", "It's a refrigerator. It's standing on the grass. It's on."], ["Norb", "It's plugged into the ground. Not a socket. The ground."], ["Norb", "There's a pickle in it. There's a light on it. Somebody wants me to have this pickle."]],
 		["It's still on. I haven't plugged it in. I haven't told it that it's moved.", "The pickle's looking well. I check on it. We've got an understanding."]],
 	["bulb", 113.0, 92.0, "The Big Idea", [["Norb", "It's a light bulb. It's the size of a pig."], ["Norb", "It isn't screwed into anything. It's just... thinking it over."], ["Norb", "I'm not saying it was somebody's idea. I'm saying it's an idea. And it was lying around."]],
 		["It gets brighter when I'm near it. That's not physics. That's manners.", "I've stood next to it for an hour. I've had two ideas. One of them was stand nearer."]],
 	["bees", 206.0, 60.0, "It Was Bees", [["Norb", "It's a box. It's humming. It's got a label on it. \"THIS IS NOT A TRANSMITTER.\""], ["Norb", "That's exactly what a transmitter would say."], ["Norb", "I opened it."], ["Norb", "..."], ["Norb", "It was bees."], ["Norb", "They were very nice about it. They moved. They left me the box."]],
-		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in TOWN.", "There's one bee left. He's the security guard."]],
+		["\"THIS IS NOT A TRANSMITTER.\" It's the only honest sign in town.", "There's one bee left. He's the security guard."]],
 	["open", -104.0, 62.0, "Open", [["Norb", "It's a sign. It says \"OPEN\". It's lit up. It's in the grass."], ["Norb", "What's open? Is the grass open?"], ["Norb", "I stood on it. I bought nothing. I felt very welcome."]],
 		["We're open. It says so. I can't get it to say anything else.", "A man knocked at our door because of that sign. Mom sold him a lamp."]],
 	["juke", 58.0, 238.0, "The One Song", [["Norb", "A jukebox. Out here. It's got one button."], ["Norb", "It says \"THE SONG\"."], ["Norb", "I pressed it. It cleared its throat. It's a hum. It's just somebody humming, for three minutes."], ["Norb", "...It's really catchy."]],
@@ -192,7 +192,7 @@ static func _crosses() -> bool:
 static func _found(g: Game) -> void:
 	if num("met") == 0 or num("n") >= FINDS.size():
 		g.place.remove("hu_spot")
-		return g.bark("It's STOPPED.")
+		return g.bark("It's stopped.")
 	var q: Array = FINDS[num("n")]
 	Sound.play("creak", -6.0)
 	await g.talk(q[4])
@@ -228,7 +228,7 @@ static func _chord(g: Game) -> void:
 static func _count(g: Game, n: int) -> void:
 	var due := mini(int((G.seconds - float(box().get("paid", 0.0))) / 240.0) * num("n"), num("n") * 4)
 	if due <= 0:
-		g.bark(["It's empty. It's EARLY.", "There's a button in it, and a note. \"LOVELY FRIDGE.\"", "Nobody's been since last time. I've counted the footprints. They're MINE."][n % 3])
+		g.bark(["It's empty. It's early.", "There's a button in it, and a note. \"LOVELY FRIDGE.\"", "Nobody's been since last time. I've counted the footprints. They're mine."][n % 3])
 		return
 	put("paid", G.seconds)
 	Purse.earn(g, due, ["It's all in quarters. They're warm. People really thought about it.", "And a note. \"IS THE PICKLE FOR SALE?\" No.", "And a note. \"VERY GOOD. A LITTLE CLOSE TO THE LAUNDRY.\""][n % 3])
@@ -321,7 +321,7 @@ class Dial extends Mini:
 		if d <= Settings.by(Hum.WIDE * 1.5, Hum.WIDE):
 			a = o.way
 			Sound.play("pin")
-			said = "Right THERE."
+			said = "Right there."
 			end(1.0, 0.5)
 		else:
 			off = 0.4
@@ -353,7 +353,7 @@ class Dial extends Mini:
 		draw_polyline(wave, UI.GREEN, 3.0, true)
 		text(w.position + Vector2(0, 186), "HOW LOUD", 20, UI.DIM)
 		for i in 12: draw_rect(Rect2(w.position.x + i * 21.0, w.end.y + 48.0, 16, 22), Color("c8402e") if i < roundi(shown * 12.0) and i > 9 else UI.GREEN if i < roundi(shown * 12.0) else Color(UI.DIM, 0.25))
-		var far := "It's CLOSE." if o.far < 70.0 else "It's a few streets off." if o.far < 180.0 else "It's right across town."
+		var far := "It's close." if o.far < 70.0 else "It's a few streets off." if o.far < 180.0 else "It's right across town."
 		text(w.position + Vector2(0, 262), far if shown > 0.75 else "", 24, UI.TEXT, Kit.hand)
 		if said != "": middle(area.position + Vector2(440, 478), said, 24, Color("f0d890"), Kit.hand)
 

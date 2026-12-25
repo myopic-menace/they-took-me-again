@@ -13,7 +13,7 @@ const NO_BAG := ["", "fishbowl", "cow", "santa", "nightcap", "wigfedora", "lamps
 const SAID := {
 	"rain": [["Norb", "NOT the hat. Not the hat. Where's my bread bag?"], ["Norb", "It's raining. On the one day I go outside. Somebody's got my schedule."], ["Norb", "Bag's on. Hat's dry. Everything else can fend for itself."], ["Norb", "The government can't do rain. It's too organized."], ["Norb", "I'm waterproof from the chin up. That's the part that matters."]],
 	"storm": [["Norb", "That wasn't thunder. That was somebody moving a very big filing cabinet."], ["Norb", "I'm the tallest thing out here. I've never been the tallest thing anywhere."], ["Norb", "One Mississippi. Two Mississippi. ...I've lost count. It's close."], ["Norb", "The sky's taking photos of me. With the FLASH on."]],
-	"fog": [["Norb", "Fog. It came in low and it didn't knock. It's had training."], ["Norb", "I can't see a thing. That means they can't see ME. We're even."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town out."]],
+	"fog": [["Norb", "Fog. It came in low and it didn't knock. It's had training."], ["Norb", "I can't see a thing. That means they can't see me. We're even."], ["Norb", "It's not fog. It's a cloud that's come down for something."], ["Norb", "Somebody's rubbed the town out."]],
 	"snow": [["Norb", "It's snowing. It's landing on my hat, and it's not even asking."], ["Norb", "More of it. Somebody up there's shredding documents."], ["Norb", "I've caught one on my tongue. It tasted like the sky."], ["Norb", "It's coming down sideways. It's found the side door."]],
 	"nuggets": [["Norb", "It's raining nuggets. Nobody panic. Nobody else look up."], ["Norb", "It's HAPPENING again. I've washed my hands for this."], ["Norb", "I've prayed for this. I didn't know who to. I just left it open."]],
 }
@@ -26,7 +26,7 @@ const OVER := {
 const SHAPES := [
 	["bin", [["Norb", "There's somebody there. Tall. Wide. In a hat. He's not moving."]], [["Norb", "It's a trash can. ...With a fedora on. It's wearing it better than BRAD does."]]],
 	["gnome", [["Norb", "There's a very big man over there. In a pointed hood. Oh, no. It's a wizard."]], [["Norb", "It's a gnome. He was closer than I thought. And I was more scared than I'll ever admit."]]],
-	["cow", [["Norb", "Four legs. Huge head. It's BREATHING. Tell my mother I was BRAVE."]], [["Norb", "It's a cow. She's lost too. Neither of us is going to mention it."]]],
+	["cow", [["Norb", "Four legs. Huge head. It's breathing. Tell my mother I was brave."]], [["Norb", "It's a cow. She's lost too. Neither of us is going to mention it."]]],
 ]
 ## What the town's got to say about it. Once each.
 const TALK := {
@@ -36,7 +36,7 @@ const TALK := {
 		"Sheriff Buckley": [["Sheriff Buckley", "Just a bit of moisture, son. Nothing up there to look at."], ["Norb", "I wasn't looking at anything."], ["Sheriff Buckley", "Good. Keep not doing that."]],
 		"Gus": [["Gus", "Good for the corn."], ["Norb", "You've got corn?"], ["Gus", "No."]],
 		"Mom": [["Mom", "You'll catch your DEATH, Norbert. Where's your coat?"], ["Norb", "I'm wearing a coat, Mom. I'm always wearing a coat."], ["Mom", "Your OTHER coat."]],
-		"Brad": [["Brad", "Rain's a myth. It's just wet air. I did a whole video."], ["Norb", "You're holding an umbrella."], ["Brad", "It's for the BRAND."]],
+		"Brad": [["Brad", "Rain's a myth. It's just wet air. I did a whole video."], ["Norb", "You're holding an umbrella."], ["Brad", "It's for the brand."]],
 		"Kiran": [["Kiran", "We've sold nine umbrellas today."], ["Norb", "That's good, isn't it?"], ["Kiran", "They were antennas. Nobody's noticed yet."]],
 		"Wanda": [["Wanda", "Wipe your feet, hon."], ["Norb", "I haven't come IN yet."], ["Wanda", "I'm getting ahead of it."]],
 		"Agent Taupe": [["Agent Taupe", "Your feet are wet, sir. The Bureau is aware."], ["Norb", "What's the Bureau going to DO about it?"], ["Agent Taupe", "Remain aware."]],
@@ -45,12 +45,12 @@ const TALK := {
 		"Kid": [["Some Kid", "There's worms OUT!"], ["Norb", "How many?"], ["Some Kid", "ALL of them!"]],
 	},
 	"storm": {
-		"Mrs. Hendershot": [["Mrs. Hendershot", "That one hit the water tower at 4:12."], ["Norb", "It's only just HAPPENED."], ["Mrs. Hendershot", "I like to be prompt."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "That one hit the water tower at 4:12."], ["Norb", "It's only just happened."], ["Mrs. Hendershot", "I like to be prompt."]],
 		"Regular Steve": [["Regular Steve", "DO NOT WORRY. THAT IS NOT MY COUSIN PARKING."], ["Norb", "What isn't?"], ["Regular Steve", "WHAT IS NOT WHAT."]],
-		"Sheriff Buckley": [["Sheriff Buckley", "That's swamp gas."], ["Norb", "That was LIGHTNING."], ["Sheriff Buckley", "Lightning's just swamp gas in a hurry."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "That's swamp gas."], ["Norb", "That was lightning."], ["Sheriff Buckley", "Lightning's just swamp gas in a hurry."]],
 		"Mom": [["Mom", "Unplug the computer, Norbert. You'll get a shock."], ["Norb", "I'll lose my UPTIME."], ["Mom", "You'll lose your eyebrows. Again."]],
 		"Gus": [["Gus", "Cow got struck once."], ["Norb", "Was she all right?"], ["Gus", "She does MATH now."]],
-		"Brad": [["Brad", "Statistically, you can't be hit by lightning twice."], ["Norb", "You've been hit by LIGHTNING?"], ["Brad", "No. So I've got both of them left."]],
+		"Brad": [["Brad", "Statistically, you can't be hit by lightning twice."], ["Norb", "You've been hit by lightning?"], ["Brad", "No. So I've got both of them left."]],
 	},
 	"fog": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I can't see a thing, Norbert. Forty years, and I can't see a thing."], ["Norb", "What are you going to write?"], ["Mrs. Hendershot", "\"Probably fine.\" I feel sick."]],
@@ -72,7 +72,7 @@ const TALK := {
 	},
 }
 ## His own forecasts, once WPUD has given him the job.
-const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I say.", "The sky's having an argument with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to SOMETHING.", "It's snowing. Walk like a penguin. I do anyway.", "Cold, with bits in."], "nuggets": ["Oh my GOD.", "Golden, with a light breading."]}
+const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I say.", "The sky's having an argument with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to something.", "It's snowing. Walk like a penguin. I do anyway.", "Cold, with bits in."], "nuggets": ["Oh my God.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
 var g: Game

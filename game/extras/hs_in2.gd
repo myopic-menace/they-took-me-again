@@ -6,15 +6,15 @@ const VERBS := {"hs_heat_dial": "Look at the thermostat", "hs_heat_plant": "Look
 	"hs_noises_bench": "Guess the noise", "hs_ball_ball": "Add a rubber band", "hs_show_fridge": "Look in it", "hs_show_couch": "Look behind it", "hs_show_oven": "Look in it"}
 
 const HEAT := [
-	[["Enid", "It's FREEZING in here."], ["Burt", "It's an OVEN."], ["Enid", "You. In the hat. Tell him it's freezing."], ["Burt", "Tell her I'm in SHORTS, and I'm still losing."], ["Norb", "What's it set to?"], ["Enid", "Seventy."], ["Burt", "SEVENTY."], ["Norb", "...How long has this been going on?"], ["Burt", "What year is it?"]],
-	[["Enid", "I got married in a sweater."], ["Burt", "It was JULY."]],
+	[["Enid", "It's FREEZING in here."], ["Burt", "It's an oven."], ["Enid", "You. In the hat. Tell him it's freezing."], ["Burt", "Tell her I'm in SHORTS, and I'm still losing."], ["Norb", "What's it set to?"], ["Enid", "Seventy."], ["Burt", "SEVENTY."], ["Norb", "...How long has this been going on?"], ["Burt", "What year is it?"]],
+	[["Enid", "I got married in a sweater."], ["Burt", "It was July."]],
 	[["Burt", "I sleep on top of the covers."], ["Enid", "I sleep under them, and his."], ["Norb", "That's a perfectly good system."], ["Burt", "Whose side are you on?"]],
 	[["Norb", "Have you thought about two houses?"], ["Enid", "And who'd I tell to turn it up?"]],
 	[["Burt", "Twenty nine years. I've never once won."], ["Enid", "Neither have I."], ["Norb", "Then who's winning?"], ["Burt", "...The gas company."]]]
 const HEAT_AFTER := [
 	[["Enid", "We've stopped arguing about the heat."], ["Norb", "How is it?"], ["Burt", "Quiet. We didn't care for it."], ["Enid", "So we've started on the curtains."]],
-	[["Burt", "They're OPEN."], ["Enid", "They're CLOSED."], ["Norb", "They're halfway."], ["Enid", "You see what I live with?"]],
-	[["Enid", "He made me a cup of coffee."], ["Norb", "That's nice."], ["Enid", "It was COLD."], ["Burt", "It was ROOM TEMPERATURE."]]]
+	[["Burt", "They're open."], ["Enid", "They're closed."], ["Norb", "They're halfway."], ["Enid", "You see what I live with?"]],
+	[["Enid", "He made me a cup of coffee."], ["Norb", "That's nice."], ["Enid", "It was cold."], ["Burt", "It was ROOM TEMPERATURE."]]]
 
 ## Where they hang: [x, z, turn, how it's made, how far out it is in hours, what he says about it]
 const DIALS := [
@@ -39,9 +39,9 @@ const BEHIND := [
 	["the phone", [["Norb", "There's a phone. It's got a tendril around it. It's dialing."], ["Ivy", "It does that. It calls the garden center."], ["Norb", "What does it say?"], ["Ivy", "It breathes. They know who it is."]]],
 	["the television", [["Norb", "It's a TV. It's on. It's a gardening show."], ["Ivy", "They found the remote before I did."], ["Norb", "They're WATCHING it. They're leaning."], ["Ivy", "They like the one with the shears. It's a horror movie, to them."]]],
 	["the mailman", [["Norb", "There's a FACE in here."], ["Wendell", "Hi. Is it still Thursday?"], ["Norb", "...Who are you?"], ["Wendell", "Wendell. I had something that needed signing. I took a left at the ficus."], ["Ivy", "Wendell! I thought you were a hat rack."], ["Wendell", "It's fine. It's very peaceful. One of them's been holding my bag."]]],
-	["the back door", [["Norb", "It's a door. You've got a back door."], ["Ivy", "I've got a back yard?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell THEM. ...They heard. They all just turned around."]]]]
+	["the back door", [["Norb", "It's a door. You've got a back door."], ["Ivy", "I've got a back yard?"], ["Norb", "..."], ["Ivy", "Is there room in it?"], ["Norb", "Don't tell them. ...They heard. They all just turned around."]]]]
 const IVY := [
-	[["Ivy", "Watch the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a JUNGLE."], ["Ivy", "It was a spider plant. Somebody gave me one. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
+	[["Ivy", "Watch the... yes. That one bites. Not you. It's more of a general policy."], ["Norb", "This is a jungle."], ["Ivy", "It was a spider plant. Somebody gave me one. For the windowsill."], ["Norb", "Where's the windowsill?"], ["Ivy", "Now you're asking. There's a whole front room in here somewhere. If you find any of it, sing out."]],
 	[["Ivy", "I talk to them. They say it helps."], ["Norb", "Who says?"], ["Ivy", "They do."]],
 	[["Norb", "What do you feed them?"], ["Ivy", "Water, light, and the crossword. They won't touch the sports pages."]],
 	[["Ivy", "That big one's leaning toward you."], ["Norb", "Is that good?"], ["Ivy", "It leaned toward the last fellow. He's got a lovely tan now."]]]
@@ -53,7 +53,7 @@ const WENDELL := [
 const CANDACE := [
 	[["Candace", "Welcome HOME! That's just what I say. This is a three bed, two bath, one of everything. Nobody lives here!"], ["Norb", "Somebody's living here."], ["Candace", "Nobody lives here!"], ["Norb", "...That's fake fruit."], ["Candace", "Everything's fake! It's the FUTURE!"]],
 	[["Norb", "The books are all called \"BOOK.\""], ["Candace", "Buyers don't like to feel judged."]],
-	[["Norb", "Who's the family in the picture?"], ["Candace", "They came with the frame."], ["Norb", "They look HAPPY."], ["Candace", "They've never had to refinance."]],
+	[["Norb", "Who's the family in the picture?"], ["Candace", "They came with the frame."], ["Norb", "They look happy."], ["Candace", "They've never had to refinance."]],
 	[["Candace", "What would it take to get you into this home today?"], ["Norb", "I'm IN it."], ["Candace", "...You're good."]]]
 const CANDACE_AFTER := [
 	[["Candace", "I've put a real plant in. Look. It's dying. It's wonderful."]],
@@ -80,9 +80,9 @@ const FOLEY := [
 	[["Norb", "What does quiet sound like?"], ["Mr. Foley", "Ah. That's the hard one. You've got to put something in it. A clock. A dog, two streets away. Or nobody believes you."]]]
 
 const ARNIE := [
-	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks ENORMOUS."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "Why?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
+	[["Arnie", "Careful! She's bigger than she looks."], ["Norb", "She looks enormous."], ["Arnie", "Thank you. Nine thousand rubber bands. I started with the one off the newspaper."], ["Norb", "Why?"], ["Arnie", "..."], ["Arnie", "You know, you're the first person to ask, and I don't have anything ready."], ["Arnie", "Here. Put one on. Go on. Everybody who comes in puts one on."]],
 	[["Norb", "Does it bounce?"], ["Arnie", "We don't know. We only get to find out once."]],
-	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "Did it say PLEASE?"]],
+	[["Arnie", "I dream about it. It rolls up to the bed, and it says, \"Arnie. More.\""], ["Norb", "Did it say please?"]],
 	[["Norb", "How will you get it out of the house?"], ["Arnie", "Out?"], ["Norb", "It won't go through the door."], ["Arnie", "...I hadn't thought about out."]],
 	[["Arnie", "The fellow in Kansas has got twine. It's not the same. Twine just sits there. This wants to GO somewhere."]]]
 ## What's said when it gets to so many of his.
@@ -141,7 +141,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("bulb", 7.6, 3.2, 0, {"lc": "fff0d8"})
 			r.put("couch", 3.0, 1.5, 0, {"c": "e4ddd0"}, "couch", "The couch", "")
 			r.put("rug", 3.0, 3.2, 0, {"w": 3.0, "d": 1.8, "c": "8a9aa4"}, "", "", "", {"free": true})
-			r.put("shelf", 0.35, 2.0, 90, {"of": "books", "c": "e8e0d0", "n": 5}, "books", "The bookshelf", "\"BOOK.\" \"BOOK.\" \"BOOK.\" \"BOOK 2.\" I'd like to know what happened at the end of BOOK.")
+			r.put("shelf", 0.35, 2.0, 90, {"of": "books", "c": "e8e0d0", "n": 5}, "books", "The bookshelf", "\"BOOK.\" \"BOOK.\" \"BOOK.\" \"BOOK 2.\" I'd like to know what happened at the end of book.")
 			r.put("picture", 4.6, 0.07, 0, {"w": 0.8, "h": 0.6, "c": "a8c0c8"}, "photo", "The family", "It says \"8 x 10, $4.99\" across the baby.")
 			r.put("tv", 0.5, 4.2, 90, {}, "tv", "The TV", "It's cardboard. It's a PICTURE of a TV. ...It's still better than channel nine.")
 			r.put("fridge", 6.0, 0.45, 0, {}, "fridge", "The fridge", "")
@@ -250,7 +250,7 @@ static func _dial(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "It's at %d. They're both watching my hands." % t]])
 	var i := await Workshop.choose(s, ["Turn it up", "Turn it down", "Leave it at %d" % t])
 	if i == 2:
-		await Workshop.say(s, [["Burt", "He's a coward."], ["Enid", "He's a coward, and he's freezing."], ["Norb", "I'm SWITZERLAND."]])
+		await Workshop.say(s, [["Burt", "He's a coward."], ["Enid", "He's a coward, and he's freezing."], ["Norb", "I'm Switzerland."]])
 		return
 	t = clampi(t + (2 if i == 0 else -2), 62, 78)
 	HsHomes.put("temp", t)
@@ -278,7 +278,7 @@ static func _wire(s: Story) -> void:
 		g.ui.toast("Seventy degrees", "They're holding hands. It comes out about right.", UI.AMBER)
 	else:
 		HsHomes.put("heat_told", 2)
-		await Workshop.say(s, [["Norb", "It's a very nice plant."], ["Enid", "It's PLASTIC."], ["Burt", "It's WILTING. It's the heat."], ["Enid", "It's the COLD."], ["Norb", "...I know a cover up when I see one. This one's holding up the house."]])
+		await Workshop.say(s, [["Norb", "It's a very nice plant."], ["Enid", "It's plastic."], ["Burt", "It's WILTING. It's the heat."], ["Enid", "It's the cold."], ["Norb", "...I know a cover up when I see one. This one's holding up the house."]])
 		g.ui.toast("A secret, kept", "I tell everybody everything. I'm not telling anybody this.", UI.AMBER)
 	HsHomes.done("heat")
 	G.cred += 1
@@ -370,15 +370,15 @@ static func _real(s: Story, what: String) -> void:
 		return
 	HsHomes.put("real", got | bit)
 	Sound.play("creak", -6.0)
-	await Workshop.say(s, {"fridge": [["Norb", "Cardboard milk. Cardboard ham. ...And half a sandwich. With a BITE in it."], ["Candace", "That's a sample!"], ["Norb", "It's got a name on it. It says CANDACE. It says PLEASE."]],
+	await Workshop.say(s, {"fridge": [["Norb", "Cardboard milk. Cardboard ham. ...And half a sandwich. With a BITE in it."], ["Candace", "That's a sample!"], ["Norb", "It's got a name on it. It says CANDACE. It says please."]],
 		"couch": [["Norb", "There's a sleeping bag behind the couch."], ["Candace", "That's for scale!"], ["Norb", "It's got a teddy bear in it."], ["Candace", "He's ALSO for scale."]],
-		"oven": [["Norb", "It's a cardboard turkey. And a toothbrush. In a mug."], ["Candace", "It's a very flexible kitchen!"], ["Norb", "It's WET."]]}[what])
+		"oven": [["Norb", "It's a cardboard turkey. And a toothbrush. In a mug."], ["Candace", "It's a very flexible kitchen!"], ["Norb", "It's wet."]]}[what])
 	if HsHomes.num("real") < 7: return
 	await Workshop.say(s, [["Norb", "Candace."], ["Candace", "Nobody lives here!"], ["Norb", "I live in a basement. My mother's upstairs. I know what it looks like when somebody LIVES somewhere and doesn't want to say."], ["Candace", "..."], ["Candace", "It didn't sell. Three years. I kept coming to turn on the lights, and then I didn't see the point of going home to turn them on there."]])
 	var i := await Workshop.choose(s, ["\"It's a nice house.\"", "\"I'll give you forty dollars.\""])
 	if i == 0: await Workshop.say(s, [["Norb", "It's a nice house."], ["Candace", "It IS, isn't it? It gets the sun in the morning. I never put that in the listing. I didn't want anybody to know."], ["Norb", "You should buy it."]])
-	else: await Workshop.say(s, [["Norb", "I'll give you forty dollars."], ["Candace", "It's eighty nine thousand."], ["Norb", "Forty ONE."], ["Candace", "...You know, that's the first offer. That's the first offer I've ever had."], ["Norb", "You should take a better one. YOURS."]])
-	await Workshop.say(s, [["Candace", "..."], ["Candace", "Can I do that? Can I sell it to me?"], ["Norb", "What would it take to get you into this home today?"], ["Candace", "...You're GOOD."], [null, "stamp"]])
+	else: await Workshop.say(s, [["Norb", "I'll give you forty dollars."], ["Candace", "It's eighty nine thousand."], ["Norb", "Forty one."], ["Candace", "...You know, that's the first offer. That's the first offer I've ever had."], ["Norb", "You should take a better one. YOURS."]])
+	await Workshop.say(s, [["Candace", "..."], ["Candace", "Can I do that? Can I sell it to me?"], ["Norb", "What would it take to get you into this home today?"], ["Candace", "...You're good."], [null, "stamp"]])
 	HsHomes.done("show")
 	G.cred += 1
 	g.ui.toast("Sold", "Eighty nine thousand dollars. She knocked herself down to eighty five.", UI.AMBER)

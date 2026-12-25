@@ -20,7 +20,7 @@ const FOLK := [
 	["Sheriff", "d8a888", "8a6a4a", "hat", "a88a58", "I'm going to need to impound this.", "I'm walking away. Officially."],
 	["Ms. Quill", "e8d0b8", "b8b4ac", "bun", "6a5a7a", "Adequate. Astonishingly.", "I have waited, and I have NOTED it."],
 	["Regular Steve", "e8c8a8", "4a3a2a", "flat", "c8b48a", "IT HAS THREE LAYERS. LIKE A PERSON.", "I MUST GO AND BE SOMEWHERE."],
-	["Little Brad", "f0c8a0", "f0d050", "mop", "5ab84a", "My teeth HURT. YES.", "I'm telling."],
+	["Little Brad", "f0c8a0", "f0d050", "mop", "5ab84a", "My teeth hurt. YES.", "I'm telling."],
 	["Gus", "c89070", "d8d4cc", "cap", "8a4a3a", "Cow'd like that.", "I've got a cow in the truck, son."],
 	["Tammy", "e8b898", "8a3a2a", "curls", "e8c848", "Now that takes me back.", "Break's over, hon."],
 ]
@@ -252,7 +252,7 @@ class Rush extends Mini:
 		for p: Dictionary in pay: p.t += dt
 		pay = pay.filter(func(p: Dictionary) -> bool: return p.t < 1.2)
 		if q[3] > 0.0 and clock >= q[3] and line.is_empty():
-			finish("CLOSED. I've got no more CUPS.")
+			finish("CLOSED. I've got no more cups.")
 			return
 		next -= dt
 		if next <= 0.0 and line.size() < 5 and (q[3] <= 0.0 or clock < q[3]):
@@ -297,7 +297,7 @@ class Rush extends Mini:
 
 	func put(i: int, k: int) -> void:
 		if stolen(i, k):
-			say("Give it BACK.")
+			say("Give it back.")
 			noise("honk", -6.0)
 			return
 		cup[i] = k

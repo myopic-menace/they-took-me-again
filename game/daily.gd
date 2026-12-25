@@ -25,16 +25,16 @@ const WHO := [
 const KINDS := [["SIZE", ["SMALL", "HUGE"]], ["WHEN", ["BY DAY", "AT NIGHT"]], ["NOISE", ["QUIET", "LOUD"]], ["LEFT BEHIND", ["DIRT", "CRUMBS", "WATER", "LINT"]]]
 ## What gives it away: KINDS, then which, then ways of saying it. %s is whatever he's looking at.
 const SIGNS := [
-	[["There's a handprint on the %s. It's the size of a STAMP.", "Somebody stood on a thimble to reach this. The thimble's still HERE.", "It went under the %s. There's a gap of an inch and a half. It didn't even DUCK.", "There's a tiny ladder propped on the %s. It's got three rungs. Two of them are toothpicks.", "I found where it was sitting. It's a bottle cap. With a CUSHION on it."],
-		["The %s has been leaned on. By something the size of a GARAGE.", "Something blocked out the light here. There's a tan line on the GROUND.", "It stepped OVER the %s. It didn't even break its stride. I've measured the stride. I ran out of tape.", "There's a dent. I got in the dent. There was room for my MOTHER.", "The %s has moved a foot to the left. Something squeezed PAST."]],
-	[["There's a shadow still on the %s. It's from about noon. Shadows don't just LEAVE.", "It had sunglasses. It's left them behind. They're FOLDED.", "The %s was fine at breakfast, and wrong by lunch. I've got that window down to a SANDWICH.", "There's a parking ticket here. 2:15 PM. Whoever it was, they were out in broad DAYLIGHT.", "There's half an ice cream. It melted. That's a DAYTIME crime."],
-		["There's a candle stub by the %s. And a very small nightcap.", "The dew's been stepped in. BEFORE it was dew. This was three in the MORNING.", "There's a moth here who looks like he's seen something.", "Somebody drew a little moon on the %s, and checked it off.", "There's a thermos, a blanket, and a book called \"What To Do Till Dawn\"."]],
-	[["Everything around the %s has been wrapped in felt. EVERYTHING.", "There's a sign, face down. \"SHHH.\" It was for the OTHERS.", "The cat next to it slept right through. I've asked him. He's ASHAMED.", "It oiled the hinge on the %s. It was thinking AHEAD.", "There's a pair of slippers. Whoever it was, they brought their SLIPPERS."],
-		["Every dog for two streets has been up and asked to speak to a MANAGER.", "The %s is still ringing. I put my ear on it. It's in F SHARP.", "There's a crack in the glass. It's the kind you get from a really good HIGH note.", "Somebody's written a complaint and taped it to the %s. It just says \"PLEASE\".", "There's a pair of cymbals. They didn't take the CYMBALS. They were done with the cymbals."]],
-	[["There's DIRT on the %s. It isn't from around here. I've got SAMPLES of around here.", "A trail of dirt. It's in little piles. Somebody was being TIDY about it.", "There's grit in the corners. I've bagged some. I've labeled it \"GRIT (EVIDENCE)\"."],
-		["CRUMBS. On the %s. I've identified most of them. One's not TALKING.", "There's crumbs in a line. It stops, and then there's a bigger crumb. That's where it sat DOWN.", "Crumbs, right up to the edge. And then a napkin. UNUSED."],
-		["The %s is WET. Nothing next to it is. Rain's never been that PICKY.", "There's a puddle. There's a ring in the puddle. Something was IN the puddle.", "Drips. All the way along. I followed them, and now one of my socks is a WITNESS."],
-		["LINT. On the %s. Gray. Soft. It's come a long way from a pocket.", "There's a ball of fluff. I thought it was alive. I've given it a NAME. It's still evidence.", "It snagged on the %s. There's a thread. I pulled it, and it's still COMING."]],
+	[["There's a handprint on the %s. It's the size of a stamp.", "Somebody stood on a thimble to reach this. The thimble's still here.", "It went under the %s. There's a gap of an inch and a half. It didn't even duck.", "There's a tiny ladder propped on the %s. It's got three rungs. Two of them are toothpicks.", "I found where it was sitting. It's a bottle cap. With a CUSHION on it."],
+		["The %s has been leaned on. By something the size of a garage.", "Something blocked out the light here. There's a tan line on the ground.", "It stepped OVER the %s. It didn't even break its stride. I've measured the stride. I ran out of tape.", "There's a dent. I got in the dent. There was room for my mother.", "The %s has moved a foot to the left. Something squeezed past."]],
+	[["There's a shadow still on the %s. It's from about noon. Shadows don't just leave.", "It had sunglasses. It's left them behind. They're folded.", "The %s was fine at breakfast, and wrong by lunch. I've got that window down to a sandwich.", "There's a parking ticket here. 2:15 PM. Whoever it was, they were out in broad daylight.", "There's half an ice cream. It melted. That's a DAYTIME crime."],
+		["There's a candle stub by the %s. And a very small nightcap.", "The dew's been stepped in. BEFORE it was dew. This was three in the morning.", "There's a moth here who looks like he's seen something.", "Somebody drew a little moon on the %s, and checked it off.", "There's a thermos, a blanket, and a book called \"What To Do Till Dawn\"."]],
+	[["Everything around the %s has been wrapped in felt. EVERYTHING.", "There's a sign, face down. \"SHHH.\" It was for the others.", "The cat next to it slept right through. I've asked him. He's ashamed.", "It oiled the hinge on the %s. It was thinking ahead.", "There's a pair of slippers. Whoever it was, they brought their slippers."],
+		["Every dog for two streets has been up and asked to speak to a manager.", "The %s is still ringing. I put my ear on it. It's in F SHARP.", "There's a crack in the glass. It's the kind you get from a really good HIGH note.", "Somebody's written a complaint and taped it to the %s. It just says \"PLEASE\".", "There's a pair of cymbals. They didn't take the cymbals. They were done with the cymbals."]],
+	[["There's DIRT on the %s. It isn't from around here. I've got samples of around here.", "A trail of dirt. It's in little piles. Somebody was being TIDY about it.", "There's grit in the corners. I've bagged some. I've labeled it \"GRIT (EVIDENCE)\"."],
+		["CRUMBS. On the %s. I've identified most of them. One's not talking.", "There's crumbs in a line. It stops, and then there's a bigger crumb. That's where it sat down.", "Crumbs, right up to the edge. And then a napkin. UNUSED."],
+		["The %s is wet. Nothing next to it is. Rain's never been that picky.", "There's a puddle. There's a ring in the puddle. Something was IN the puddle.", "Drips. All the way along. I followed them, and now one of my socks is a witness."],
+		["LINT. On the %s. Gray. Soft. It's come a long way from a pocket.", "There's a ball of fluff. I thought it was alive. I've given it a name. It's still evidence.", "It snagged on the %s. There's a thread. I pulled it, and it's still coming."]],
 ]
 ## And when it's somebody who saw it: the same, in anybody's words.
 const HEARD := [
@@ -58,7 +58,7 @@ const PAGES := [
 	["coffeering", "Rings On The Table", "Look at the rings on any diner table. Now look at Saturn. They are laughing at us.", "dinerfridge", "Wanda doesn't wipe that one. It's where her husband put his cup. It's a good ring."],
 	["fourtwenty", "The Clock Is Four Minutes Fast", "Somebody in your town has set ONE clock four minutes fast. They are living in the future. They know what you're about to do.", "newsbox", "The Sheriff set it. So that Norb Plunkett'd be on time for once in his life. It's never worked. I was four minutes late to finding out."],
 	["snackbell", "The Bell On The Shop Door", "It rings when you come in. It rings when you go out. Has it ever rung when nobody did either? Ask yourself WHO THAT WAS.", "snacks", "Dot rings it herself. When it's been quiet too long. She says, \"Hello, welcome to the Gulp 'n' Go,\" and then she feels better."],
-	["gnomecount", "Lawn Ornaments: A Head Count", "Nobody BUYS the last one. It ARRIVES.", "gnome2", "It was a present, with no name on it. Mrs. Hendershot's logged who she thinks it was. It says \"N. PLUNKETT? NO. SURELY NOT.\" ...It was a really good gnome."],
+	["gnomecount", "Lawn Ornaments: A Head Count", "Nobody BUYS the last one. It arrives.", "gnome2", "It was a present, with no name on it. Mrs. Hendershot's logged who she thinks it was. It says \"N. PLUNKETT? NO. SURELY NOT.\" ...It was a really good gnome."],
 	["mayorshade", "Who Dusts The Mayor?", "Public officials do not stay clean by themselves.", "mayor", "It's a schedule. There's eleven people on it. There's a gap on Fridays. ...I've put my name down for Fridays."],
 	["wrongtape", "The Tape That Isn't Labeled", "Every home has one tape with nothing written on it. Do not play it. Have you played it? What was ON it?", "tapes", "It's four hours of Kiran's grandmother telling him to eat something. He plays it when the shop's empty. He ate something."],
 	["dumpsterlid", "The Lid Was Shut", "You left it open. Ask yourself who has the MANNERS to close a dumpster.", "dinerbin", "There's a man who walks around town at night, closing lids and picking up cans. It's Regular Steve. He thought it was the law."],
@@ -77,11 +77,11 @@ const PAGES := [
 	["thirdtap", "Hot, Cold, And WHAT?", "Some sinks have a third handle. Nobody has ever turned it. YOU have been looking at it for years.", "sink", "It's soap. It's a soap thing. I turned it. I'm very clean, and I'm very let down."],
 	["samecar", "The Same Car, Every Night", "It goes past at 9:15. Every night. SLOWLY. What does it know about your house?", "mailbox", "It's Wanda, going home. She slows down to see if the basement light's on. Then she goes home."],
 	["ducksleft", "It Always Goes To The Left", "Pond water. Clockwise. ALWAYS. What is it WINDING UP?", "duckpond", "There's a rock on the right. The water goes around it. So would you."],
-	["labelless", "The Can With No Label", "It's at the back of every cabinet. It has always BEEN there. NOBODY WILL OPEN IT.", "snacks", "Peaches. They were really good peaches. Dot had some. We didn't say much."],
+	["labelless", "The Can With No Label", "It's at the back of every cabinet. It has always been there. NOBODY WILL OPEN IT.", "snacks", "Peaches. They were really good peaches. Dot had some. We didn't say much."],
 	["hum", "The Hum", "Stop. LISTEN. Under everything else, there is a hum. It is in B flat. It has been there since 1974.", "watertower", "It's the freezers at the Gulp 'n' Go. They've never been turned off. If they were, nobody'd sleep."],
-	["bookmark", "Somebody Else's Bookmark", "It's in YOUR book. On page 34. You never got to page 34. WHO DID?", "libshelf1", "Mom's been reading what I read. She's nearly caught up. She's got questions about the lizards."],
+	["bookmark", "Somebody Else's Bookmark", "It's in your book. On page 34. You never got to page 34. WHO DID?", "libshelf1", "Mom's been reading what I read. She's nearly caught up. She's got questions about the lizards."],
 	["knock", "Three Knocks, Then Nothing", "It is not the pipes. They TOLD you it was the pipes. Who told the pipes?", "tapes", "It's Kiran's upstairs neighbor, dancing. She does three steps, and then she remembers she's seventy."],
-	["lostglove", "One Glove On A Railing", "There is ALWAYS one glove. There is NEVER a hand. DO THE MATH.", "newsbox", "Somebody puts them there so they'll be found. It's been the same glove since March. It's Gus's. He's too shy to take it."],
+	["lostglove", "One Glove On A Railing", "There is always one glove. There is never a hand. DO THE MATH.", "newsbox", "Somebody puts them there so they'll be found. It's been the same glove since March. It's Gus's. He's too shy to take it."],
 	["stampface", "The Man On The Stamp Has Moved", "He used to look left. Get out an old letter. What did he hear?", "mailbox", "They're two different men. Brothers. They don't talk. I've put them on the same envelope."],
 	["mapedge", "What Is Just Off The Map?", "Every map has an edge. Somebody DECIDED that. Somebody stopped, and folded it, and never said why.", "microfilm", "It's Route 9. It's more of Route 9. The man who drew it had run out of table."],
 	["pumpnine", "The Nine-Tenths Of A Cent", "Gas has cost nine-tenths of a cent since BEFORE YOU WERE BORN. Where are the TENTHS? Who has the TENTHS?", "pump", "Dot keeps them in a jar. It's got four dollars in it. She says it's for emergencies, and to ask if I'm ever short."],
@@ -95,8 +95,8 @@ const AFTER := ["That's today's. I could look at tomorrow's. That's how you go b
 ## Things about him that tell him one more thing about them: [which of KINDS, why]
 const NOSE := {"stride": [0, "I paced it out."], "flat": [0, "I put my foot in its footprint."], "thick": [0, "I let it size ME up."], "Independent Researcher": [0, "It's in my research."],
 	"beige": [1, "I was there. Nobody noticed."], "pale": [1, "My ear can tell what the sun was doing."], "Night Watchman (his own house)": [1, "It's in the night log."], "shy": [1, "I know when nobody's about. It's when I go."], "Between Things (11 years)": [1, "I've been here all day. And all night."],
-	"soft": [2, "It takes one to know one."], "breather": [2, "I know what I can hear over MYSELF."], "lecturer": [2, "I asked it a question, and I listened. It was horrible."], "mutter": [2, "I heard it answer me."], "Gifted Child (retired)": [2, "I have perfect pitch. There's a certificate."],
-	"magpie": [3, "I've got some of it in my pocket."], "fussy": [3, "I'd know that TEXTURE anywhere."], "stomach": [3, "I know that CRUNCH."], "camel": [3, "I notice what people spill."], "thirsty": [3, "I thought it was a drink. I looked twice."], "hathair": [3, "There's some in my hat."], "Forum Moderator (unpaid)": [3, "I've seen its posts. It leaves a mess."]}
+	"soft": [2, "It takes one to know one."], "breather": [2, "I know what I can hear over myself."], "lecturer": [2, "I asked it a question, and I listened. It was horrible."], "mutter": [2, "I heard it answer me."], "Gifted Child (retired)": [2, "I have perfect pitch. There's a certificate."],
+	"magpie": [3, "I've got some of it in my pocket."], "fussy": [3, "I'd know that TEXTURE anywhere."], "stomach": [3, "I know that crunch."], "camel": [3, "I notice what people spill."], "thirsty": [3, "I thought it was a drink. I looked twice."], "hathair": [3, "There's some in my hat."], "Forum Moderator (unpaid)": [3, "I've seen its posts. It leaves a mess."]}
 ## People who'd say something about it, and are in when he calls.
 const FOLK := ["Mrs. Hendershot", "Ms. Quill", "Kiran", "Wanda", "Dot"]
 ## Places a clue could turn up. Always somewhere he's already been able to go.
@@ -262,7 +262,7 @@ static func verb() -> String:
 static func use(s: Story) -> void:
 	var g := s.g
 	if not ready():
-		g.bark("\"365 CONSPIRACIES. ONE A DAY.\" Mother got it at a yard sale. I'm saving it for when I'm QUALIFIED.")
+		g.bark("\"365 CONSPIRACIES. ONE A DAY.\" Mother got it at a yard sale. I'm saving it for when I'm qualified.")
 		return
 	if not s.cases_open():
 		g.bark("Not now. I can only do one enormous thing at a time.")
@@ -398,7 +398,7 @@ class Page extends Mini:
 		var q := Daily.who(id)
 		for k: Array in Daily.known():
 			if q[3][k[0]] != k[1]:
-				said = "It can't be. Whoever did this %s. I've got it written DOWN." % [["is SMALL", "is HUGE"], ["came BY DAY", "came AT NIGHT"], ["was QUIET", "was LOUD"], ["left DIRT", "left CRUMBS", "left WATER", "left LINT"]][k[0]][k[1]]
+				said = "It can't be. Whoever did this %s. I've got it written down." % [["is SMALL", "is HUGE"], ["came BY DAY", "came AT NIGHT"], ["was QUIET", "was LOUD"], ["left DIRT", "left CRUMBS", "left WATER", "left LINT"]][k[0]][k[1]]
 				return
 
 	func _draw() -> void:

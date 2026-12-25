@@ -69,7 +69,7 @@ class Tailor extends Small:
 		"verbs": {"sh_mirror": "Have a pocket put in", "sh_dummy": "Look at the man with no head"}}
 	const HELLO := [["Winona", "Thirty-six sleeve. Don't move."], ["Norb", "I only came in to look."], ["Winona", "Everyone who comes in to look has a loose button. Yours is the third one down."], ["Norb", "How long has it been like that?"], ["Winona", "Since a year ago October."]]
 	const TALK := [[["Norb", "Can you make a coat bigger?"], ["Winona", "I can let it out one inch. After that, it's a tent."], ["Norb", "What's wrong with a tent?"], ["Winona", "The sleeves."]], [["Winona", "A man wanted his wedding suit to fit again. I offered to alter the suit. He said he would alter himself."], ["Norb", "Did he?"], ["Winona", "I altered the suit. He thinks he did it."]],
-		[["Norb", "What's the hardest thing you've ever sewn?"], ["Winona", "A parachute. The customer was in a hurry."]], [["Winona", "That is a good coat. Whose was it?"], ["Norb", "It's MINE."], ["Winona", "The left cuff was turned by hand. Twice. Somebody looks after you."], ["Norb", "...That'd be my mother."], ["Winona", "She drops a stitch on the corners. Tell her nobody else would notice."]]]
+		[["Norb", "What's the hardest thing you've ever sewn?"], ["Winona", "A parachute. The customer was in a hurry."]], [["Winona", "That is a good coat. Whose was it?"], ["Norb", "It's mine."], ["Winona", "The left cuff was turned by hand. Twice. Somebody looks after you."], ["Norb", "...That'd be my mother."], ["Winona", "She drops a stitch on the corners. Tell her nobody else would notice."]]]
 	## [what it's for, what he says]
 	const POCKETS := [["receipts", "A pocket for receipts. I can prove where I've been. Nobody's asked. When they do, I'll be there all afternoon."], ["the other pocket's list", "There's a list in this one, of what's in the other one. If I lose the list, I'll know which pocket to blame."],
 		["something flat", "It's a flat pocket. I don't own anything flat. I'm going to start."], ["string", "It's only for string. It's got a little hole, and the string comes OUT of it. I'm a dispenser."],
@@ -114,8 +114,8 @@ class Laundry extends Small:
 		"verbs": {"sh_washers": "Watch a load go around: $1"}}
 	const HELLO := [["Irma", "Sit anywhere, honey. Not there. That's Russell's."], ["Norb", "There's nobody in it."], ["Irma", "He'll be back. He's got a load in."], ["Norb", "When did he put it in?"], ["Irma", "August."]]
 	const TALK := [[["Irma", "You learn a lot about folks from their laundry. I don't repeat it."], ["Norb", "That's very professional."], ["Irma", "Somebody on Butter Street owns forty-one napkins."], ["Norb", "..."], ["Irma", "That's not repeating. That's arithmetic."]],
-		[["Norb", "Where do the socks go?"], ["Irma", "Behind number four. I moved it once. There was a whole other person back there, from the ankles down."]], [["Irma", "My husband and I met at that dryer. He'd taken my towels out. They were still damp."], ["Norb", "That's TERRIBLE."], ["Irma", "Thirty-eight years I let him make it up to me."]],
-		[["Irma", "Does your mother still do yours?"], ["Norb", "We've got a SYSTEM."], ["Irma", "Does the system fold?"], ["Norb", "...The system folds."]]]
+		[["Norb", "Where do the socks go?"], ["Irma", "Behind number four. I moved it once. There was a whole other person back there, from the ankles down."]], [["Irma", "My husband and I met at that dryer. He'd taken my towels out. They were still damp."], ["Norb", "That's terrible."], ["Irma", "Thirty-eight years I let him make it up to me."]],
+		[["Irma", "Does your mother still do yours?"], ["Norb", "We've got a system."], ["Irma", "Does the system fold?"], ["Norb", "...The system folds."]]]
 	const SHOWS := ["It's towels. White ones. They're all in it together, and then one goes pink. I won't say who did it. It was the sock.", "It's one sneaker. Just the one. It goes up. It comes down. You find yourself hoping it'll make it THIS time.", "It's somebody's whole bedroom. The sheet's in charge. The pillowcases do what they're told.",
 		"It's jeans. It's very slow. It's more of an art film.", "There's a red sweater in there with a blanket. They went around forever. At the end, they were both a little smaller. That's marriage.", "It stopped. That's the end. It just stops. You sit there. You think about your own life, and then it buzzes."]
 
@@ -197,7 +197,7 @@ class Antiques extends Small:
 		if k >= 0 and l[k] == q[1][0]:
 			had[str(i)] = true
 			Sound.play("win", -6.0)
-			await g.say("Tilda", ["YES. Thank you. That's been driving me up the wall.", "That's it! Oh, that's it.", "Of course it is. I had it upside down.", "Oh, you're GOOD.", "That's been under my nose since March."][i % 5])
+			await g.say("Tilda", ["YES. Thank you. That's been driving me up the wall.", "That's it! Oh, that's it.", "Of course it is. I had it upside down.", "Oh, you're good.", "That's been under my nose since March."][i % 5])
 			await g.say("Norb", q[2])
 			g.hush()
 			Purse.earn(g, 2, "Old News. That's %d of %d worked out." % [had.size(), WHAT.size()])
@@ -226,7 +226,7 @@ class Cards extends Small:
 		"verbs": {"sh_cards": "Turn over a card: $2", "sh_rocks": "Hold a rock", "sh_ball": "Look in the ball"}}
 	const HELLO := [["Ramona", "Hi. Before you ask, no, I can't."], ["Norb", "Can't what?"], ["Ramona", "Any of it. I do it for the rent. I'm very good at the voice."], ["Norb", "But the cards are real."], ["Ramona", "They're printed in Dayton."], ["Norb", "...That's where I'd print them. If they were real."]]
 	const TALK := [[["Ramona", "A lady asked if her husband would ever change. I said, \"The cards see a new shirt.\""], ["Norb", "And?"], ["Ramona", "She bought him a shirt. They're very happy."]], [["Norb", "What does this crystal do?"], ["Ramona", "Four ninety-nine."], ["Norb", "What does it do to the energy?"], ["Ramona", "It sits on it."]],
-		[["Ramona", "I took one of those tests, for being psychic. I got exactly what you'd get by guessing."], ["Norb", "Exactly?"], ["Ramona", "To the decimal."], ["Norb", "What are the odds of that?"], ["Ramona", "...Don't do this to me."]], [["Ramona", "You believe in everything else. Why do you squint at my cards?"], ["Norb", "I need EVIDENCE."], ["Ramona", "You have a map with yarn on it."], ["Norb", "That's yarn BETWEEN evidence."]]]
+		[["Ramona", "I took one of those tests, for being psychic. I got exactly what you'd get by guessing."], ["Norb", "Exactly?"], ["Ramona", "To the decimal."], ["Norb", "What are the odds of that?"], ["Ramona", "...Don't do this to me."]], [["Ramona", "You believe in everything else. Why do you squint at my cards?"], ["Norb", "I need evidence."], ["Ramona", "You have a map with yarn on it."], ["Norb", "That's yarn BETWEEN evidence."]]]
 	## [the card, what she says it means, what he says]
 	const DECK := [["The Mailbox", "News is coming. It's mostly coupons.", "I got a coupon on Monday. How far ahead can these things see?"], ["The Two Chairs", "One of them's for you.", "Who's the other one for? ...I'll keep it free."], ["The Fool, With A Map", "You're on a journey, and you're holding it upside down.", "I turned it over. It's still me. He's got my coat."], ["The Closed Door", "It's a pull.", "I've been pushing. For years. This card's worth more than two dollars."],
 		["The Patient Dog", "Somebody's waiting for you to get home.", "He's a cat. Otherwise, that's very good."], ["The Six Lamps", "You left something on.", "...I've got to call my mother."], ["The King Of Sandwiches", "You'll have what you want. Then you'll want chips.", "How did it KNOW about the chips?"], ["The Moon, Winking", "Somebody knows something.", "I knew it. Wait. Is it me? Do I know it?"],
@@ -285,7 +285,7 @@ class Beds extends Small:
 	const TALK := [[["Norb", "Is it hard, being next in line after the king?"], ["Roscoe", "He's got a jingle. I've got a jingle. Mine's just the word \"mattress\", sung twice."], ["Norb", "Sing it."], ["Roscoe", "Not while I'm working."]], [["Roscoe", "Hundred nights, free trial. If you don't love it, bring it back."], ["Norb", "What do you do with the ones that come back?"], ["Roscoe", "I've never had one fit through the door twice."]],
 		[["Roscoe", "Between you and me, I sleep on a couch."], ["Norb", "Why?"], ["Roscoe", "You work at an ice cream place, you stop wanting ice cream."], ["Norb", "I wouldn't."], ["Roscoe", "No. I can see that about you."]], [["Roscoe", "A couple came in, married fifty years. They each lay down on a different one. Then they looked at each other."], ["Norb", "And?"], ["Roscoe", "Two singles, and a very small table for between."]]]
 	## [name, what he says lying on it]
-	const BEDS := [["The Commoner", "It's a mattress. I can feel the floor through it. I can feel OHIO through it."], ["The Duke", "It knew where my shoulders were. I never told it."], ["The Slab", "\"EXTRA FIRM.\" I lay down, and it lay down on ME. We parted as equals."],
+	const BEDS := [["The Commoner", "It's a mattress. I can feel the floor through it. I can feel OHIO through it."], ["The Duke", "It knew where my shoulders were. I never told it."], ["The Slab", "\"EXTRA FIRM.\" I lay down, and it lay down on me. We parted as equals."],
 		["The Cloud", "I've gone in. I can't see the store. Tell my mother I was comfortable."], ["The Adjustable", "I pushed a button. My feet went up. I pushed the other one. EVERYTHING went up. I've been a letter V. Roscoe came and got me."], ["The Archduke", "It's so wide. I rolled over, and I was still on it. I rolled over again. I met nobody."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -343,7 +343,7 @@ class Pawn extends Small:
 				return true
 			Shops.add("pw_read")
 			Sound.play("rustle")
-			await g.talk([["Quincy", "You've got something. It came with the %s's compliments." % (SHELF[note][0] as String).trim_prefix("A pair of ").trim_prefix("A ").to_lower()], ["A note", "\"%s\"" % SHELF[note][3]], ["Norb", ["At the window. So the whole street could hear it.", "She'd DUSTED it.", "Six in the morning. On her own.", "Fourteen moves. That's a CONVERSATION.", "Thirty-six. That's the right number.", "Twice. ...I'd like a minute."][note]]])
+			await g.talk([["Quincy", "You've got something. It came with the %s's compliments." % (SHELF[note][0] as String).trim_prefix("A pair of ").trim_prefix("A ").to_lower()], ["A note", "\"%s\"" % SHELF[note][3]], ["Norb", ["At the window. So the whole street could hear it.", "She'd DUSTED it.", "Six in the morning. On her own.", "Fourteen moves. That's a conversation.", "Thirty-six. That's the right number.", "Twice. ...I'd like a minute."][note]]])
 			G.save()
 			return true
 		if n >= SHELF.size():
@@ -373,7 +373,7 @@ class Surplus extends Small:
 		"wall": "5a6040", "trim": "3a3a2a", "floor": "706850", "paint": "8a8c68", "glow": "f0f0c0", "roof": "34382a",
 		"shut": "Shut. There's a light on, and it's moving. I think she does patrols.", "poor": "You are $%d short, private.",
 		"verbs": {"sh_cans": "Buy a can with no label: $1", "sh_tent": "Look in the tent"}}
-	const HELLO := [["Edith", "Shoulders."], ["Norb", "...What about them?"], ["Edith", "Better. What do you need?"], ["Norb", "I'm preparing for SOMETHING."], ["Edith", "Good. What?"], ["Norb", "I don't know YET."], ["Edith", "Then you'll want socks. It's nearly always socks."]]
+	const HELLO := [["Edith", "Shoulders."], ["Norb", "...What about them?"], ["Edith", "Better. What do you need?"], ["Norb", "I'm preparing for something."], ["Edith", "Good. What?"], ["Norb", "I don't know yet."], ["Edith", "Then you'll want socks. It's nearly always socks."]]
 	const TALK := [[["Norb", "What do I wear if I don't want to be seen?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the other one?"], ["Edith", "We had a vote. It was inconclusive."]],
 		[["Norb", "What's the most useful thing in here?"], ["Edith", "A second blanket."], ["Norb", "What's the first one for?"], ["Edith", "Whoever's next to you."]], [["Edith", "Whose canteen is that? It's not regulation."], ["Norb", "It's got a cat on it. It was a gift."], ["Edith", "Then it's regulation."]]]
 	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the experts.", "Gravy. Just gravy. Cold. I stood there and went over my choices. They were good.", "It's pudding. In THIS town. They've been hiding it in the army.",
@@ -444,7 +444,7 @@ class Crafts extends Small:
 			var pay := 3 + n % 4
 			var called: String = it.name
 			it.clear()
-			await g.talk([["Mabel", "Guess what sold! \"%s\"!" % called], ["Mabel", SOLD[(n - 1) % SOLD.size()]], ["Norb", ["I'm in a COLLECTION.", "I hope they've got a good shelf.", "It's out there now. On its own."][n % 3]]])
+			await g.talk([["Mabel", "Guess what sold! \"%s\"!" % called], ["Mabel", SOLD[(n - 1) % SOLD.size()]], ["Norb", ["I'm in a collection.", "I hope they've got a good shelf.", "It's out there now. On its own."][n % 3]]])
 			Purse.earn(g, pay, "Hot Glue. That's %d of his out in the world." % n)
 			G.save()
 			return true
@@ -480,10 +480,10 @@ class Bikes extends Small:
 		"wall": "4a7a9a", "trim": "e8e4d8", "ink": "2a4a60", "floor": "908880", "floor_p": 5, "paint": "c8d4d8", "glow": "e0f4ff", "light": "f0f8ff", "roof": "2a3a48",
 		"shut": "Shut. There's thirty wheels in there, and not one of them's going anywhere.", "poor": "That's $%d short. No rush. It's not like they've got engines.",
 		"verbs": {"sh_bells": "Ring a bell", "sh_rack": "Look at the bicycles"}}
-	const HELLO := [["Juno", "Hey. Helmet?"], ["Norb", "It's a HAT."], ["Juno", "What's it rated for?"], ["Norb", "Compliments."], ["Juno", "...Okay, I'm keeping that."]]
+	const HELLO := [["Juno", "Hey. Helmet?"], ["Norb", "It's a hat."], ["Juno", "What's it rated for?"], ["Norb", "Compliments."], ["Juno", "...Okay, I'm keeping that."]]
 	const TALK := [[["Juno", "Guy came in, said his bike was making a noise. I rode it around. Nothing."], ["Norb", "What was it?"], ["Juno", "He hums."]], [["Norb", "Can you ride one with no hands?"], ["Juno", "Yep."], ["Norb", "With no feet?"], ["Juno", "Downhill."]],
 		[["Juno", "I fixed up a tandem last week. Only one of the seats was worn."], ["Norb", "That's the saddest thing I've ever heard."], ["Juno", "They'd been swapping. They wanted it to be fair, and they'd bought a new seat. It's fine. You're fine."]], [["Norb", "How far do you think somebody could go on one of these?"], ["Juno", "Farther than they think. It's coming back that gets you."]]]
-	const BELLS := [["Ding.", 1.0, "It's a bell. It says, \"Excuse me.\" That's all it says. That's all ANYBODY needs."], ["Ding ding.", 1.35, "That one says it TWICE. That's a bell with a grievance."], ["Dong.", 0.6, "That's too big for a bicycle. That's a bell that wants a church."], ["Tink.", 1.8, "It was so small. I said, \"After you.\""], ["...", 0.0, "Nothing came out. Juno looked up anyway. She said, \"Who's there?\""]]
+	const BELLS := [["Ding.", 1.0, "It's a bell. It says, \"Excuse me.\" That's all it says. That's all ANYBODY needs."], ["Ding ding.", 1.35, "That one says it twice. That's a bell with a grievance."], ["Dong.", 0.6, "That's too big for a bicycle. That's a bell that wants a church."], ["Tink.", 1.8, "It was so small. I said, \"After you.\""], ["...", 0.0, "Nothing came out. Juno looked up anyway. She said, \"Who's there?\""]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("bar", x + 7.6, z + 3.0, 0, {"w": 2.6, "c": "3a5a78", "till": 1})
@@ -513,9 +513,9 @@ class Drugs extends Small:
 		"shut": "Shut. There's a cardboard man in the window with a headache. He's had it since spring.", "poor": "That's $%d short, I'm afraid.",
 		"verbs": {"sh_cuff": "Put an arm in the machine", "sh_greet": "Read a greeting card"}}
 	const HELLO := [["Mr. Fenn", "WELCOME TO PILL HILL. IS IT PERSONAL?"], ["Norb", "...It's cough drops."], ["Mr. Fenn", "COUGH DROPS! AISLE ONE! FOR HIS COUGH!"], ["Norb", "I don't have a cough. I like the HONEY ones."], ["Mr. Fenn", "NO COUGH! HE JUST LIKES THEM!"], ["Mr. Fenn", "(It's all quite confidential.)"]]
-	const TALK := [[["Mr. Fenn", "YOUR MOTHER'S PRESCRIPTION IS READY."], ["Norb", "Is she all right?"], ["Mr. Fenn", "(It's a birthday card. She has me hold it, so you won't find it.)"], ["Norb", "...When's my BIRTHDAY?"]], [["Norb", "What's behind the counter that you can't have out front?"], ["Mr. Fenn", "(My lunch.)"]],
+	const TALK := [[["Mr. Fenn", "YOUR MOTHER'S PRESCRIPTION IS READY."], ["Norb", "Is she all right?"], ["Mr. Fenn", "(It's a birthday card. She has me hold it, so you won't find it.)"], ["Norb", "...When's my birthday?"]], [["Norb", "What's behind the counter that you can't have out front?"], ["Mr. Fenn", "(My lunch.)"]],
 		[["Mr. Fenn", "SIDE EFFECTS MAY INCLUDE A FEELING OF WELL-BEING."], ["Norb", "How do you get rid of that?"], ["Mr. Fenn", "(The bill.)"]], [["Mr. Fenn", "My father had this store. He used to shout everything."], ["Norb", "You don't say."], ["Mr. Fenn", "(I promised myself I'd be different.)"]]]
-	const PRESSURE := ["It says I'm calm. Somebody's gotten to the machine.", "It squeezed my arm and let go. That's the longest anybody's held my arm in a year. It says I'm fine.", "\"120 OVER 80.\" Over 80 what? You can't just stop there.", "It says \"PLEASE REMAIN STILL.\" I'm the stillest man in Ohio. I've got REFERENCES.", "\"NORMAL.\" I asked it to check again."]
+	const PRESSURE := ["It says I'm calm. Somebody's gotten to the machine.", "It squeezed my arm and let go. That's the longest anybody's held my arm in a year. It says I'm fine.", "\"120 OVER 80.\" Over 80 what? You can't just stop there.", "It says \"PLEASE REMAIN STILL.\" I'm the stillest man in Ohio. I've got references.", "\"NORMAL.\" I asked it to check again."]
 	const GREET := ["\"SORRY I FORGOT YOUR BIRTHDAY.\" There's a whole SHELF of those. There's one card that says \"HAPPY BIRTHDAY\".", "\"THINKING OF YOU.\" It doesn't say WHAT they're thinking. That's a threat with a daisy on it.", "\"TO A SPECIAL NEPHEW.\" So there's a REGULAR nephew card somewhere. I bet it's blank.",
 		"\"CONGRATULATIONS ON YOUR NEW BOAT.\" They've got four of those. They KNOW something.", "\"GET WELL SOON.\" Under it, there's one that says \"WELL?\"", "It plays a song when you open it. I can't get it to stop. I've put it back. I'm walking away. I'm walking normally."]
 
@@ -543,7 +543,7 @@ class Butcher extends Small:
 	const HELLO := [["Bruno", "You. In the hat. You ever do detective work?"], ["Norb", "...Who told you?"], ["Bruno", "Nobody. It's the hat. Listen. Every night I read a mystery. Every night I guess the butler. It's never the butler!"], ["Norb", "It's never the butler BECAUSE you'd guess the butler."],
 		["Bruno", "See, this. This is what I need. I got customers. They all did it, or nobody did it. You sort it out, there's two bucks in it."]]
 	const TALK := [[["Bruno", "I read one where it was the horse."], ["Norb", "Did the horse confess?"], ["Bruno", "He tapped it out. I cried like a baby."]], [["Norb", "What's in the sausage?"], ["Bruno", "You read the last page first, too?"]],
-		[["Bruno", "My wife knows who did it by page ten. She won't tell me. She just goes, \"Huh.\""], ["Norb", "That's TORTURE."], ["Bruno", "Thirty years, chief. I married the detective."]], [["Bruno", "You want to know the secret of a good steak?"], ["Norb", "I want to know ALL the secrets."], ["Bruno", "You leave it alone. That's it. That's most of 'em."]]]
+		[["Bruno", "My wife knows who did it by page ten. She won't tell me. She just goes, \"Huh.\""], ["Norb", "That's torture."], ["Bruno", "Thirty years, chief. I married the detective."]], [["Bruno", "You want to know the secret of a good steak?"], ["Norb", "I want to know ALL the secrets."], ["Bruno", "You leave it alone. That's it. That's most of 'em."]]]
 	const WHO := ["Mrs. Lindqvist", "Coach Barlow", "The new dentist", "Little Franklin", "Pastor Dunleavy", "The piano tuner"]
 	const DID := ["Somebody took the last pork chop, and left a button.", "Somebody's been in the free cheese, with a straw.", "Somebody took number 40 and number 41. So nobody got called.", "Somebody drew a mustache on my poster of the cow.", "Somebody put a fork back in the case. Used.", "Somebody leaned on the bell. For a whole minute."]
 
@@ -552,7 +552,7 @@ class Butcher extends Small:
 		p.put("bar", x + 3.6, z + 2.8, 0, {"w": 2.0, "c": "a83030", "till": 1})
 		p.put("sh_hams", x + 6.2, z + 0.2, 0, {}, Shops.u("sh_hams", "The hams", "Seven of them, all lined up. Number four's the one I'd watch.", 4.0).merged({"free": true}))
 		p.put("sh_slicer", x + 8.4, z + 5.4, 0, {}, Shops.u("sh_slicer", "The scale", "I put my hat on it. Six ounces. I'd always thought of it as more."))
-		p.put("sh_block", x + 1.6, z + 5.4, 0, {}, Shops.u("sh_block", "Bruno's paperbacks", "\"THE COLD CUT.\" \"DEATH AT THE DELI.\" \"IT WAS THE HORSE.\" That one's given it AWAY."))
+		p.put("sh_block", x + 1.6, z + 5.4, 0, {}, Shops.u("sh_block", "Bruno's paperbacks", "\"THE COLD CUT.\" \"DEATH AT THE DELI.\" \"IT WAS THE HORSE.\" That one's given it away."))
 		p.put("poster", x + 0.1, z + 3.4, 90, {"c": "f0e8d8", "tc": "8a2a2a", "t": "KNOW\nYOUR\nCOW", "px": 0.24}, Shops.u("sh_cow", "A poster of a cow", "She's got dotted lines on her. She looks like she's been told it's a haircut.").merged({"free": true}))
 
 	## Three people, and what each of them says: [who it's about, whether they did it]. How many of them are telling the truth, and who
@@ -634,7 +634,7 @@ class Mail extends Small:
 	static func uses(s: Story, id: String) -> bool:
 		var g := s.g
 		if id == "sh_wanted":
-			g.bark(Fresh.of(["\"WANTED: A GOOD HOME FOR A PIANO.\" There's a picture of the piano. It looks INNOCENT.", "\"LOST: ONE MITTEN.\" \"FOUND: ONE MITTEN.\" They're next to each OTHER. I've drawn an arrow.", "\"HAVE YOU SEEN THIS MAN?\" It's a mirror. That's a very good PRANK. ...It's a mirror, isn't it?"]))
+			g.bark(Fresh.of(["\"WANTED: A GOOD HOME FOR A PIANO.\" There's a picture of the piano. It looks innocent.", "\"LOST: ONE MITTEN.\" \"FOUND: ONE MITTEN.\" They're next to each other. I've drawn an arrow.", "\"HAVE YOU SEEN THIS MAN?\" It's a mirror. That's a very good PRANK. ...It's a mirror, isn't it?"]))
 			return true
 		if id != "sh_dead": return false
 		var n := Shops.num("po_n")

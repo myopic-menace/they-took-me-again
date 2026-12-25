@@ -21,21 +21,21 @@ const SITS := {
 			["couch", "Plump the cushions. Leave the dents.", "You go around the dent. You RESPECT the dent.", "I've lost a dent. That took him eight years."],
 			["bed", "Turn the beds down. Same corner.", "It's like a hotel, for one man, twice.", "One bed's down. He'll think he's being hurried."],
 			["dresser", "One clean shirt each. The gray.", "Gray, and the other gray.", "They're going to go out in different grays."]],
-		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it seven."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't HERE."], ["One Peterson", "No. ...But he would've."]],
-		"more": [[["One Peterson", "We went to the movies. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big STEP."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
+		"end": [["One Peterson", "How was it?"], ["Norb", "I've been in the same room fourteen times, and I've only been in it seven."], ["One Peterson", "Did he ask about me?"], ["Norb", "He wasn't here."], ["One Peterson", "No. ...But he would've."]],
+		"more": [[["One Peterson", "We went to the movies. We sat at opposite ends."], ["Norb", "Was it good?"], ["One Peterson", "He laughed at the same bits. I could hear him."]], [["One Peterson", "We split a dessert."], ["Norb", "That's a big step."], ["One Peterson", "We split it before we ordered it. Two spoons. Two plates. Two desserts."]]]},
 	"cop": {"in": Vector3(28.5, 0, 13.0), "back": "Sheriff Buckley", "how": "Watch the cans. There's a man asleep in the cell.",
 		"note": "\"NORBERT. THERE'S A MAN IN THE CELL. HE HANDED HIMSELF IN. I DON'T KNOW WHAT FOR, AND NEITHER DOES HE. HE'S ASLEEP. KEEP IT THAT WAY. FEED THE FISH.\"",
-		"first": [["Norb", "I'm in charge of a PRISONER. Me. With a KEY."], ["Norb", "It's Steve. He's lying to attention. He's got all six pillows."], ["Norb", "And there's still cans on the floor. So: slow past the cans."]],
+		"first": [["Norb", "I'm in charge of a prisoner. Me. With a key."], ["Norb", "It's Steve. He's lying to attention. He's got all six pillows."], ["Norb", "And there's still cans on the floor. So: slow past the cans."]],
 		"wants": [["hm_c_fish", "Feed the fish. Four flakes.", "One, two, three, four. The big one looked at me. FIVE.", "The fish are up at the glass. They're all looking at the same bit of me."],
 			["hm_c_hats", "Turn the hats a quarter. They fade.", "A quarter turn. That's how you keep a hat even. I'm going to go home and turn mine.", "One of his hats has gone pale on the left. He'll have to face the other way."],
-			["hm_c_tv", "Tape the ball game.", "It's taping. It's taping over \"CAR CHASES (SLOW), PART TWO\". It's how it would've ENDED.", "There was a game on. There isn't now."],
+			["hm_c_tv", "Tape the ball game.", "It's taping. It's taping over \"CAR CHASES (SLOW), PART TWO\". It's how it would've ended.", "There was a game on. There isn't now."],
 			["hm_c_bed", "Hospital corners, please.", "I've done one hospital corner. The others are more of a clinic.", "He'll have to sleep in an unmade bed. Like an animal."],
-			["hm_c_book", "Sign the book on the hour.", "\"ALL QUIET. HE'S SMILING.\" Signed, me. In the BOOK. On the other side of the pen, for once.", "I've missed the hour. There's a gap. In a legal document."],
+			["hm_c_book", "Sign the book on the hour.", "\"ALL QUIET. HE'S SMILING.\" Signed, me. In the book. On the other side of the pen, for once.", "I've missed the hour. There's a gap. In a legal document."],
 			["hm_c_table", "Set the table for breakfast. One.", "One plate. One fork. ...I've put two. He can say no.", "There's no plate out. He'll have it over the sink."],
 			["hm_c_dresser", "Iron the Hawaiian one. (Don't ask.)", "It's ironed. I didn't ask. There's a tag. It says \"SOMEDAY\". I didn't ask.", "It's creased. Someday's going to be creased."]],
-		"again": ["hm_c_bunk", "Settle the prisoner. Tuck in the feet.", "\"THANK YOU, OFFICER.\" He called me OFFICER. He was asleep, but he still SAID it.", "He's sat up. He's confessing. He's doing it in alphabetical order."],
+		"again": ["hm_c_bunk", "Settle the prisoner. Tuck in the feet.", "\"THANK YOU, OFFICER.\" He called me officer. He was asleep, but he still SAID it.", "He's sat up. He's confessing. He's doing it in alphabetical order."],
 		"end": [["Sheriff Buckley", "He give you any trouble?"], ["Norb", "He asked if he could stay."], ["Sheriff Buckley", "What'd you say?"], ["Norb", "I said that isn't how it works. Then I found him another blanket."], ["Sheriff Buckley", "You'd make a terrible sheriff, Norbert."], ["Sheriff Buckley", "I mean it nicely. So do I."]],
-		"more": [[["Sheriff Buckley", "Where's my prisoner?"], ["Norb", "He's made the bed. He's left a tip."], ["Sheriff Buckley", "In a CELL?"], ["Norb", "It's a hubcap."]], [["Sheriff Buckley", "I went line dancing."], ["Norb", "Was it good?"], ["Sheriff Buckley", "Everybody kept in line. I didn't have to say a word."]]]},
+		"more": [[["Sheriff Buckley", "Where's my prisoner?"], ["Norb", "He's made the bed. He's left a tip."], ["Sheriff Buckley", "In a cell?"], ["Norb", "It's a hubcap."]], [["Sheriff Buckley", "I went line dancing."], ["Norb", "Was it good?"], ["Sheriff Buckley", "Everybody kept in line. I didn't have to say a word."]]]},
 	"qui": {"in": Vector3(44.5, 0, 13.0), "back": "Ms. Quill", "how": "No running. And don't believe the parrot.",
 		"note": "\"MR. PLUNKETT. THE LATE FEES HAVE A SHOW. DEWEY WILL TELL YOU WHAT NEEDS DOING. HE WILL BE LYING. THE LIST IS CORRECT. I WROTE IT.\"",
 		"first": [["Dewey", "SHE SAID I'M IN CHARGE!"], ["Norb", "She said you'd SAY that."], ["Dewey", "FEED THE COUCH!"], ["Norb", "She said you'd say that, too."], ["Norb", "I've got to go by the list. Nothing's going to light up and help me."]],
@@ -43,29 +43,29 @@ const SITS := {
 			["hm_q_shelf", "Shelf: one book is in backwards.", "Got him. A book about knots. He'd gotten himself turned around.", "She'll know. She'll walk in, and she'll know."],
 			["hm_q_drums", "Drums: loosen the snare. QUIETLY.", "Half a turn. It went \"ting\". It was a very respectful ting.", "The snare's too tight. If a moth lands on it, we'll all go deaf."],
 			["hm_q_poster", "Poster: it's lost a corner.", "It's back up. She's in the middle. She's got her tongue out. It's a very QUIET tongue.", "The poster's come off. It's facing the wall. It's sulking."],
-			["hm_q_rule", "The rule, on the wall: dust it.", "\"RUNNING IS A KIND OF SHOUTING.\" You could eat off it. In SILENCE.", "The rule's dusty. That's how RULES go."],
+			["hm_q_rule", "The rule, on the wall: dust it.", "\"RUNNING IS A KIND OF SHOUTING.\" You could eat off it. In silence.", "The rule's dusty. That's how RULES go."],
 			["hm_dewey", "Dewey: a seed. ONE.", "\"TWO!\" One. \"TWO!\" ...Two. We're not telling her about two.", "He's eaten the list. He's eaten the bit about seeds."]],
 		"again": ["hm_dewey", "Dewey: calm him down. A whisper.", "Shh. Shh. Overdue. Overdue. That's it. He LIKES that word.", "He's told the whole street my shoe size."],
 		"end": [["Ms. Quill", "We were called back for a second song, Mr. Plunkett. We didn't have one. We did the first one louder."], ["Norb", "Dewey was fine."], ["Dewey", "HE CRIED!"], ["Norb", "I did not. It was dust."], ["Ms. Quill", "He lies. ...There's a tissue, by the lamp."]],
 		"more": [[["Ms. Quill", "Somebody threw a shoe."], ["Norb", "At you?"], ["Ms. Quill", "TO me. It's my size. It was very thoughtful."]], [["Dewey", "HE GAVE ME TWO!"], ["Ms. Quill", "He's lying, of course."], ["Norb", "...Of course."], ["Ms. Quill", "Mr. Plunkett. There's a seed on your lapel."]]]},
 	"led": {"in": Vector3(11.5, 0, 32.8), "back": "Lady With A Leash", "how": "She takes things. Out of your hand.",
 		"note": "\"HON. SHE'S HAD HER SUPPER. SHE'LL SAY SHE HASN'T. SHE TAKES THINGS, SO HOLD ON TIGHT. IF SHE'S IN A MOOD THERE'S TREATS IN THE JAR.\"",
-		"first": [[null, "ding"], ["Norb", "Hello, Duchess. I can hear you. I can't see you. That's how most of my relationships go."], ["Norb", "I'm carrying things tonight. They're not for YOU."], [null, "squeak"], ["Norb", "That's a very worrying squeak."]],
+		"first": [[null, "ding"], ["Norb", "Hello, Duchess. I can hear you. I can't see you. That's how most of my relationships go."], ["Norb", "I'm carrying things tonight. They're not for you."], [null, "squeak"], ["Norb", "That's a very worrying squeak."]],
 		"wants": [["hm_l_bed", "Her blanket goes on the bed. It's on the couch.", "There. It's tucked in. It's gone UP a bit, in the middle. She's good.", "She's on a cold bed. I can hear her being brave.", "hm_l_couch", "the blanket"],
 			["hm_l_bowl", "Fresh water. The jug's by the treats.", "It's going down. The water. All by itself. It's horrible. Good girl.", "The bowl's dry. It's been pushed at my foot. Twice.", "hm_l_treats", "the jug"],
 			["hm_l_ribbon", "Polish the rosette. The cloth's by the bed.", "\"BEST NOT IN SHOW.\" You could see your FACE in it. I couldn't see hers.", "The rosette's gone dull. She earned that by not being there.", "hm_l_bed", "the cloth"],
 			["hm_l_tv", "Her show's on. The remote's in her bowl.", "Squirrels. She's sat down. I can tell, because I'm not being pulled.", "She's missed the squirrels. There's a whole episode of nothing she'll never catch.", "hm_l_bowl", "the remote"],
 			["hm_l_album", "New photo for the album. It's on the TV.", "It's a very nice picture of a lawn. She looks happy.", "The photo's on the floor. It's got a tooth in it. There's no TOOTH in it.", "hm_l_tv", "the photo"],
-			["hm_l_couch", "Her squeaky goes on the couch. Try the album.", "It's down. It's gone. It's squeaking, going away.", "She's lost her squeaky. She's telling me about it. Nobody can hear it but ME.", "hm_l_album", "the squeaky"]],
+			["hm_l_couch", "Her squeaky goes on the couch. Try the album.", "It's down. It's gone. It's squeaking, going away.", "She's lost her squeaky. She's telling me about it. Nobody can hear it but me.", "hm_l_album", "the squeaky"]],
 		"end": [["Lady With A Leash", "Was she good, hon?"], ["Norb", "She took a blanket out of my hands. She took a remote. She took my left sandal, and I haven't seen it since eight."], ["Lady With A Leash", "She doesn't do that with people she can't stand."], ["Norb", "..."], ["Norb", "She can keep the sandal."]],
-		"more": [[["Lady With A Leash", "She's put on weight."], ["Norb", "How can you TELL?"], ["Lady With A Leash", "The leash is heavier, hon."]], [["Lady With A Leash", "I went dancing. First time in years. I kept looking down so I wouldn't step on her."], ["Norb", "She was here."], ["Lady With A Leash", "I know, hon. Force of habit."]]]},
+		"more": [[["Lady With A Leash", "She's put on weight."], ["Norb", "How can you tell?"], ["Lady With A Leash", "The leash is heavier, hon."]], [["Lady With A Leash", "I went dancing. First time in years. I kept looking down so I wouldn't step on her."], ["Norb", "She was here."], ["Lady With A Leash", "I know, hon. Force of habit."]]]},
 	"jog": {"in": Vector3(27.5, 0, 32.8), "back": "Jogging Man", "how": "The mail won't stop. And he'll call for directions.",
 		"note": "\"HI NORBERT! JUST RUNNING OUT! BACK IN TEN MINS! IF I CALL, TELL ME WHICH WAY HOME IS! THEY'VE STARTED SENDING ALL THE MAIL AT ONCE! MILES!\"",
 		"first": [["Norb", "\"Back in ten mins.\" He said that in 2015."], [null, "rustle"], ["Norb", "And that's the mail. It's coming in on its own. They must have a chute."]],
 		"wants": [["hm_j_tea", "Pour the tea. He likes it ready.", "One tea. Milk in. He'll be back for it. I believe that. I put a saucer on TOP, though.", "There's no tea. He'll go straight back out."],
 			["hm_j_shoes", "Shoes by the door. Left foot first.", "He only turns left. So the left one's done twice the miles. ...Miles.", "He's got nothing by the door. He'll go in his socks."],
 			["hm_j_medals", "Dust the medals. Say well done.", "Well done, Miles. Well done, Miles. Well done, Miles. There's a lot of these.", "Nobody's told his medals anything. They look a bit second."],
-			["hm_j_bed", "New note on the pillow.", "\"BACK IN TEN MINS!\" I've put a question mark. Then I took it OFF.", "There's no note. If he comes in now, he'll think he's still out."],
+			["hm_j_bed", "New note on the pillow.", "\"BACK IN TEN MINS!\" I've put a question mark. Then I took it off.", "There's no note. If he comes in now, he'll think he's still out."],
 			["hm_j_mill", "Run the treadmill in. One minute.", "I did it with my hand. I walked it with two fingers. I'm out of breath.", "It's seized up. It's a clothes rail now. It always wanted to be."]],
 		"again": ["hm_j_mail", "MAIL. Before it gets to the ceiling.", "That's the gutters. That's the gutters again. That's a man who's very worried about gutters.", "The mail's reached the light switch. It's turned it off."],
 		"ring": ["hm_j_phone", "The phone's ringing. It'll be him.", "", "He hung up. He'll be in Utah by now."],
@@ -80,7 +80,7 @@ const SITS := {
 			["@Some Kid", "He wants the true book about owls.", "\"They can turn their heads all the way around.\" \"Can YOU?\" I tried. I heard a click.", "There's no story. So he's told ME one. I won't sleep.", "?", "the owl book"],
 			["@Some Kid", "He wants his magnifying glass.", "He's looking at my nose. He's writing something down.", "He's had to look at things the ordinary size. He's very DISAPPOINTED in them.", "?", "the magnifying glass"],
 			["@Some Kid", "He wants Exhibit C.", "It's a rock. \"It was in our yard. It's not from our yard.\" ...Good work.", "Exhibit C's gone missing. A and B are being very QUIET about it.", "?", "Exhibit C"]],
-		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you had anybody to look after YOU."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you had a whole street, hon."]],
+		"end": [["Some Kid's Mom", "Was he any trouble?"], ["Norb", "He hid a rock from me for four minutes, and I've never respected anybody more."], ["Some Kid's Mom", "He asked if you had anybody to look after you."], ["Norb", "What did you tell him?"], ["Some Kid's Mom", "I told him you had a whole street, hon."]],
 		"more": [[["Some Kid's Mom", "He's written you up. You got a B."], ["Norb", "What did I lose points for?"], ["Some Kid's Mom", "\"LOOKED IN THE SAME PLACE TWICE.\""], ["Norb", "That's called being thorough."]], [["Some Kid's Mom", "I sat in the car for an hour. In the driveway. I just sat there. Nobody asked me one thing."], ["Norb", "Did you like it?"], ["Some Kid's Mom", "I lasted an hour. Then I wanted to know what he'd found."]]]}}
 ## Round No. 6, somewhere to have put it.
 const NOOKS := [["Under the couch", 41.0, 30.5], ["Behind the television", 41.0, 32.7], ["The coffee table", 43.6, 31.6], ["In the coat closet", 40.4, 32.6], ["The pantry", 50.7, 30.4], ["Under the kitchen table", 49.6, 32.9], ["Behind the fridge", 48.3, 32.4], ["The bottom bunk", 50.2, 27.2], ["Inside the colander", 48.8, 26.6], ["The cooler", 45.2, 26.8]]
@@ -353,7 +353,7 @@ func _warm(dt: float) -> void:
 	var far := INF
 	for q: Dictionary in want: far = minf(far, g.place.things[q.from].at.distance_to(g.norb.position))
 	if odd and odd.id == "opposite": far = 11.2 - far
-	g.ui.bark(kid, "Freezing." if far > 9.0 else "Cold." if far > 6.0 else "Warmer." if far > 4.0 else "WARM." if far > 2.2 else "You're BOILING.", Color("8ac8ff") if far > 6.0 else Color("ffd080") if far > 2.2 else Color("ff8a6a"))
+	g.ui.bark(kid, "Freezing." if far > 9.0 else "Cold." if far > 6.0 else "Warmer." if far > 4.0 else "WARM." if far > 2.2 else "You're boiling.", Color("8ac8ff") if far > 6.0 else Color("ffd080") if far > 2.2 else Color("ff8a6a"))
 
 
 # ================================================================ what he does about it
@@ -403,7 +403,7 @@ func used(id: String) -> bool:
 			if q.a != q.b:
 				q.pair = by(15.0, 11.0)
 				Sound.play("item", -4.0)
-				g.bark(Fresh.of(["That's one. Now the SAME, over THERE.", "Done. Now his brother's.", "Half done. Quick. Before the other side notices."]))
+				g.bark(Fresh.of(["That's one. Now the SAME, over there.", "Done. Now his brother's.", "Half done. Quick. Before the other side notices."]))
 				return true
 		want.erase(q)
 		did += 1
@@ -421,7 +421,7 @@ func used(id: String) -> bool:
 			return true
 		hand = f.what
 		Sound.play("item")
-		g.bark("Got %s. %s" % [hand, "Now, before she hears." if k == "led" else Fresh.of(["It was right THERE.", "He's GOOD.", "Not there. He's laughing somewhere.", "I've been beaten by a person with a bedtime.", "That's where I'd have put it."])])
+		g.bark("Got %s. %s" % [hand, "Now, before she hears." if k == "led" else Fresh.of(["It was right there.", "He's good.", "Not there. He's laughing somewhere.", "I've been beaten by a person with a bedtime.", "That's where I'd have put it."])])
 		return true
 	if id == "hm_l_treats":
 		busy_dog = by(14.0, 10.0)
@@ -548,7 +548,7 @@ class Note extends Control:
 		draw_rect(Rect2(r.position + Vector2(w / 2 - 34, -8), Vector2(68, 16)), Color(0.85, 0.8, 0.55, 0.85))
 		draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 32), "No. %d: %s" % [Homes.HOMES[sit.k].n, "nearly done" if sit.clock >= sit.long else "please"], HORIZONTAL_ALIGNMENT_LEFT, 200, 24, Color("8a2a2a"))
 		if sit.hand != "": draw_string(Kit.plain(Kit.hand), r.position + Vector2(140, 32), "(I've got %s)" % sit.hand, HORIZONTAL_ALIGNMENT_RIGHT, w - 154, 18, Color("2a6a3a"))
-		if l.is_empty(): draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 76), "All done. For NOW.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
+		if l.is_empty(): draw_string(Kit.plain(Kit.hand), r.position + Vector2(16, 76), "All done. For now.", HORIZONTAL_ALIGNMENT_LEFT, w - 30, 21, Color("7a7a7a"))
 		if sit.odd and sit.odd.heard != "": draw_string(Kit.plain(Kit.hand), Vector2(r.position.x + 16, r.end.y - 14), "Dewey: " + sit.odd.heard, HORIZONTAL_ALIGNMENT_LEFT, w - 30, 18, Color("2a7a3a"))
 		for i in l.size():
 			var q: Dictionary = l[i]

@@ -28,16 +28,16 @@ const KINDS := [["rose", "Rose", "I love you", "d83a4a", "a02030"], ["daisy", "D
 	["sun", "Sunflower", "Well done", "f0c020", "5a3a20"], ["fern", "Fern", "Don't tell anyone", "4a8a4a", "3a6a3a"], ["thistle", "Thistle", "Go away", "9a6ac8", "5a7a4a"], ["ivy", "Ivy", "I'm watching you", "3a6a4a", "2a4a34"], ["mari", "Marigold", "You owe me", "e88a1a", "b85a10"]]
 ## Who he can take a bunch to, and how that goes.
 const GIVE := {
-	"Mom": [["Mom", "Norbert. Are these from the yard?"], ["Norb", "They're from a SHOP. I paid MONEY."], ["Mom", "What did you do?"], ["Norb", "NOTHING. That's the whole POINT."], ["Mom", "..."], ["Mom", "I'll get the good vase, hon. I've never had anything to put in it."]],
+	"Mom": [["Mom", "Norbert. Are these from the yard?"], ["Norb", "They're from a shop. I paid money."], ["Mom", "What did you do?"], ["Norb", "NOTHING. That's the whole point."], ["Mom", "..."], ["Mom", "I'll get the good vase, hon. I've never had anything to put in it."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Flowers, dear? At 2:15 on a weekday?"], ["Norb", "You can log it."], ["Mrs. Hendershot", "I've put \"ROMEO\", with a question mark."], ["Norb", "Take off the ROMEO."], ["Mrs. Hendershot", "I'll keep the question mark, dear. They're lovely."]],
-	"Ms. Quill": [["Norb", "They're for the desk."], ["Ms. Quill", "Mr. Plunkett. These aren't overdue. They aren't sticky. There's nothing wrong with them."], ["Norb", "I KNOW."], ["Ms. Quill", "I don't have a form for this."], ["Ms. Quill", "...I'll make one. I'll put it under \"N\", for \"nice\"."]],
-	"Wanda": [["Wanda", "Sugar, who died?"], ["Norb", "Nobody. They're for YOU."], ["Wanda", "Honey, I've been handing things across this counter since I was nineteen."], ["Wanda", "You know nobody's ever handed me anything back but a plate?"], ["Norb", "...Do you want me to take a plate too?"], ["Wanda", "You sit down. You're having pie."]],
+	"Ms. Quill": [["Norb", "They're for the desk."], ["Ms. Quill", "Mr. Plunkett. These aren't overdue. They aren't sticky. There's nothing wrong with them."], ["Norb", "I know."], ["Ms. Quill", "I don't have a form for this."], ["Ms. Quill", "...I'll make one. I'll put it under \"N\", for \"nice\"."]],
+	"Wanda": [["Wanda", "Sugar, who died?"], ["Norb", "Nobody. They're for you."], ["Wanda", "Honey, I've been handing things across this counter since I was nineteen."], ["Wanda", "You know nobody's ever handed me anything back but a plate?"], ["Norb", "...Do you want me to take a plate too?"], ["Wanda", "You sit down. You're having pie."]],
 	"Dot": [["Dot", "I didn't order these."], ["Norb", "It's a gift."], ["Dot", "How much is it to put them in water?"], ["Norb", "It's YOUR water."], ["Dot", "...So it is. I'm giving myself a discount."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "Son, is this a bribe?"], ["Norb", "What would it be a bribe for?"], ["Sheriff Buckley", "I don't know. I've never been offered one. I always wondered what they'd look like."], ["Sheriff Buckley", "It's nice. I'm going to put it by the window, where the prisoner can see it."], ["Norb", "There ISN'T a prisoner."], ["Sheriff Buckley", "Then he won't mind if I look."]],
 	"Regular Steve": [["Regular Steve", "YOU HAVE BROUGHT ME THE HEADS OF PLANTS."], ["Norb", "It's what people do."], ["Regular Steve", "WHAT HAVE THE PLANTS DONE."], ["Norb", "Nothing. It's to say you like somebody."], ["Regular Steve", "I WILL KEEP THEM NEXT TO THE LAMPS. THEY CAN TALK. ...THEY CANNOT TALK. I KNOW THAT."]],
-	"Kiran": [["Kiran", "Whoa. Are these for me, or for the microwaves?"], ["Norb", "They're for YOU."], ["Kiran", "Nobody's ever got me flowers, man. I thought you had to be, like, in a hospital."], ["Norb", "You work in RETAIL."], ["Kiran", "...That's so kind. That's so dark. Thank you."]],
+	"Kiran": [["Kiran", "Whoa. Are these for me, or for the microwaves?"], ["Norb", "They're for you."], ["Kiran", "Nobody's ever got me flowers, man. I thought you had to be, like, in a hospital."], ["Norb", "You work in retail."], ["Kiran", "...That's so kind. That's so dark. Thank you."]],
 	"Gus": [["Gus", "Flowers."], ["Norb", "Yes."], ["Gus", "Cows'll eat those."], ["Norb", "They're for YOU, Gus. Not the cows."], ["Gus", "..."], ["Gus", "I'll hold them up high, then."]],
-	"Odell": [["Odell", "Welcome to... well, now. What's this?"], ["Norb", "You say hello to everybody. I thought something ought to say it BACK."], ["Odell", "..."], ["Odell", "Son, there's a man in Cleveland who's just going to have to wait a minute."]],
+	"Odell": [["Odell", "Welcome to... well, now. What's this?"], ["Norb", "You say hello to everybody. I thought something ought to say it back."], ["Odell", "..."], ["Odell", "Son, there's a man in Cleveland who's just going to have to wait a minute."]],
 }
 
 
@@ -195,7 +195,7 @@ class Say extends ShJob:
 		var says := PackedStringArray()
 		for q: Array in ShFlowers.KINDS: if picked.has(q[0]): says.append(q[2] + ".")
 		var it := "The card says: \"%s\" " % " ".join(says)
-		served(3 if off == 0 else 1 if off == 1 else 0, it + ("That's it. That's what I meant. $3." if off == 0 else ("It's nearly right. $1." if miss == 0 or extra == 0 else "")) if off < 2 else it + ["That's a different family.", "I can't send THAT.", "They'll think I've been kidnapped."].pick_random(), off == 0)
+		served(3 if off == 0 else 1 if off == 1 else 0, it + ("That's it. That's what I meant. $3." if off == 0 else ("It's nearly right. $1." if miss == 0 or extra == 0 else "")) if off < 2 else it + ["That's a different family.", "I can't send that.", "They'll think I've been kidnapped."].pick_random(), off == 0)
 
 	func _draw() -> void:
 		if them.is_empty(): return

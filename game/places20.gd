@@ -45,7 +45,7 @@ static func court(p: Place) -> void:
 	p.put("notice", 9.6, 21.12, 0, {}, u("jd_board", "Bulletin board", "\"TODAY: THE PEOPLE V. A CAT. TOMORROW: THE PEOPLE V. PARKING.\" They've been trying parking since 1988."))
 	# ---- records
 	p.put("jd_lost", 18.4, 14.2, 0, {}, u("jd_lost", "Lost and found", "", {"reach": 1.7}))
-	for i in 4: p.put("filing", 8.6, 14.6 + i * 0.9, 90, {}, u("jd_files", "Old cases", "\"THE PEOPLE V. A HILL.\" \"SMITH V. SMITH V. OTHER SMITH.\" \"IN RE: THE SMELL.\" This is better than TELEVISION.") if i == 1 else {})
+	for i in 4: p.put("filing", 8.6, 14.6 + i * 0.9, 90, {}, u("jd_files", "Old cases", "\"THE PEOPLE V. A HILL.\" \"SMITH V. SMITH V. OTHER SMITH.\" \"IN RE: THE SMELL.\" This is better than television.") if i == 1 else {})
 	p.put("boxes", 17.6, 19.2, 0)
 	# ---- the cell
 	for i in 4: p.put("cellbars", 16.0, 7.5 + i, 90)
@@ -69,11 +69,11 @@ static func court(p: Place) -> void:
 	for z: float in [26.0, 28.0]:
 		for x: float in [26.4, 28.8, 32.4, 34.8]: p.put("pew", x, z, 180)
 	for i in 4: p.put("jd_rail", 25.8 + i * 1.5 + (2.3 if i > 1 else 0.0), 24.2, 0)
-	p.put("vending", 47.2, 14.0, 270, {}, u("jd_vend", "Justice snacks", "\"HUNG JERKY.\" \"PLEA BARGAIN PRETZELS.\" \"NOTHING BUT THE FRUIT.\" That's the best thing in this BUILDING."))
+	p.put("vending", 47.2, 14.0, 270, {}, u("jd_vend", "Justice snacks", "\"HUNG JERKY.\" \"PLEA BARGAIN PRETZELS.\" \"NOTHING BUT THE FRUIT.\" That's the best thing in this building."))
 	p.put("waitbench", 41.0, 18.0, 90)
 	p.put("plant", 47.0, 28.6)
 	p.put("table", 44.0, 8.0, 0)
-	p.put("jd_bowl", 42.0, 8.0, 0, {}, u("jd_tuna", "Twelve bowls", "\"SEQUESTERED JURY. DO NOT PET.\" I petted. I'd do it AGAIN."))
+	p.put("jd_bowl", 42.0, 8.0, 0, {}, u("jd_tuna", "Twelve bowls", "\"SEQUESTERED JURY. DO NOT PET.\" I petted. I'd do it again."))
 	# ---- the chambers
 	p.put("jd_desk", 27.0, 8.0, 0, {}, u("jd_desk", "The judge's desk", "", {"reach": 2.0}))
 	p.put("coatrack", 21.2, 7.0, 0, {}, {})

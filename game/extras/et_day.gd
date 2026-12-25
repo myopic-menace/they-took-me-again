@@ -17,7 +17,7 @@ const LOOKS := {
 const FACTS := ["The first pizza delivery was to a queen. She didn't tip. It's not in the books. I'm READING between them.", "Coffee was discovered by goats. A goatherd saw them dancing. We've been chasing those goats ever since.", "Fortune cookies are from California. The cookie never said it wasn't. Nobody asked the cookie.",
 	"A baker's dozen is thirteen because of the law. You could be fined for a light loaf. Bread used to be serious.", "A crouton's just bread that's been told it can't go home.", "Brain freeze has got a real name. It's twenty six letters long. By the time you've said it, it's gone.",
 	["@Paulie", "He tells everybody two true things and a lie. My whole FORUM can't manage that ratio."], ["@Juniper", "She writes the names wrong on purpose. I've got a cup at home that says \"NOR\". Nor what?"], ["@Otto", "He talks to the dough. The dough rises. I'm only saying what I saw."],
-	["@Vivian", "She writes all the fortunes herself. She's never read her own. I'd want to know."], ["@Fitz", "He's got a hat that's only for paper. No. It's a paper hat. It's only for HIM."], ["@Juan", "The truck's never got parking tickets. The Sheriff has a \"tab\". It's all connected. By salsa."]]
+	["@Vivian", "She writes all the fortunes herself. She's never read her own. I'd want to know."], ["@Fitz", "He's got a hat that's only for paper. No. It's a paper hat. It's only for him."], ["@Juan", "The truck's never got parking tickets. The Sheriff has a \"tab\". It's all connected. By salsa."]]
 ## The four words that get him something that isn't on the board at Bun Intended, and who lets on.
 const TIPS := {
 	"Juan": [["Juan", "You eat next door too, my friend? It's OK. I'm not hurt."], ["Norb", "I'm keeping an eye on BOTH of you."], ["Juan", "Then ask her for one \"on the roof\". She'll know. You didn't hear it from the truck."]],
@@ -33,7 +33,7 @@ class Pizza:
 		"shut": "Shut. \"BACK AT NOON.\" One of those three words is a lie. That's how he GETS you.", "poor": "You're $%d short, pal. And that one's true.",
 		"quiet": "Let me think up another one. Good lies take time. The bad ones, you just say.",
 		"verbs": {"et_oven": "Look into the oven", "et_slice": "Get a slice", "et_wall": "Read the wall"}}
-	const HELLO := [["Paulie", "Welcome! We've been here since 1911. We've got forty kinds. I'm wearing a wig."], ["Norb", "..."], ["Norb", "It's not the WIG."], ["Paulie", "Ooh. Which one, then?"], ["Norb", "There's six kinds on the board. I COUNTED them."],
+	const HELLO := [["Paulie", "Welcome! We've been here since 1911. We've got forty kinds. I'm wearing a wig."], ["Norb", "..."], ["Norb", "It's not the wig."], ["Paulie", "Ooh. Which one, then?"], ["Norb", "There's six kinds on the board. I COUNTED them."],
 		["Paulie", "He's good! Two true things and a lie. That's how we say hello here."], ["Norb", "So it IS a wig."], ["Paulie", "Come back any time. Catch me out, and the slice is on the house."]]
 	const TALK := [
 		[["Paulie", "My grandfather started this place with a dollar and a lemon."], ["Norb", "What was the lemon for?"], ["Paulie", "See, you're supposed to ask about the dollar."]],
@@ -75,7 +75,7 @@ class Pizza:
 		if i < 0: return
 		if i == 1:
 			if await Eats.short(s, "pz", 3): return
-			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with most things.", "It's hot. It's too hot. I've had some anyway. That's called COURAGE."].pick_random())
+			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with most things.", "It's hot. It's too hot. I've had some anyway. That's called courage."].pick_random())
 			return
 		if not await Eats.rested(s, "pz"): return
 		var r: Array = ROUNDS[Eats.num("pz_at") % ROUNDS.size()]
@@ -116,7 +116,7 @@ class Coffee:
 		"quiet": "It's gone quiet. Everybody's had theirs. You can hear them, all down the street. Typing.",
 		"verbs": {"et_machine": "Order something", "et_cups": "Hand out the cups", "et_corkboard": "Read the board"}}
 	const HELLO := [["Juniper", "Hi! What can I get you, and what's the name?"], ["Norb", "I'm not giving you my name."], ["Juniper", "It's only for the cup."], ["Norb", "That's what they'd put it on."], ["Juniper", "OK. I'll write \"Man\"."],
-		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for DAN?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
+		["Norb", "...That's very discreet. Thank you."], ["Juniper", "Order for Dan?"], ["Norb", "..."], ["Norb", "I'm Dan."]]
 	const TALK := [
 		[["Norb", "Do you get them wrong on purpose?"], ["Juniper", "I used to be a court reporter. I got every word right for sixteen years."], ["Norb", "And?"], ["Juniper", "And now I don't have to."]],
 		[["Juniper", "There's a man who's been on that laptop since we opened."], ["Norb", "What's he writing?"], ["Juniper", "It's a screenplay about a man in a coffee shop."], ["Norb", "How does it end?"], ["Juniper", "He's waiting to see."]],
@@ -143,7 +143,7 @@ class Coffee:
 				if i < 0 or await Eats.short(s, "gr", DRINKS[i][1]): return true
 				Eats.had(g, DRINKS[i][2], "fizz")
 			"et_cups": await _shift(s, EtGames.Cups.new())
-			"et_corkboard": g.bark(Fresh.of(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting INVOLVED.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at WAR.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."]))
+			"et_corkboard": g.bark(Fresh.of(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting involved.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at war.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."]))
 		return true
 
 	static func _shift(s: Story, m: ShJob) -> void:
@@ -179,7 +179,7 @@ class Cones:
 		"shut": "Shut. Good. They'll sell you ice cream in JANUARY, but not now. Somebody's got a schedule.", "poor": "You're $%d short, sweetheart. You've had ten free ones. I've been keeping count.",
 		"quiet": "Let them thaw a minute, sweetheart.",
 		"verbs": {"et_tubs": "Look at the flavors", "et_bell": "Ring the bell"}}
-	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it cost?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's NOTHING."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
+	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it cost?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's nothing."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
 		["Flo", "Ten flavors, ten spoons. I've never had anybody do all ten. They get embarrassed."], ["Norb", "I don't."]]
 	const TALK := [
 		[["Flo", "People say, \"Ice cream, in this weather?\" I say, \"What's the weather got to do with it?\""], ["Norb", "Everything. It melts."], ["Flo", "So does everybody, sweetheart."]],
@@ -234,7 +234,7 @@ class Cones:
 # ================================================================ Loaf at First Sight
 class Bread:
 	const INFO := {"name": "Loaf at First Sight", "sign": "LOAF AT FIRST SIGHT", "wide": 7.4, "px": 0.33, "who": "Otto", "hours": [5, 15, "\"UNTIL IT IS GONE.\""], "stands": [6.6, 4.6, 0],
-		"back": {"d": 3, "at": 2, "name": "The kitchen door", "t": "SHH", "says": ["\"NO ENTRY. IT IS RISING.\" It smells WONDERFUL. I'm not going in. I'm just STANDING here.", "There's something breathing in there. Slowly. That's Bertram."]},
+		"back": {"d": 3, "at": 2, "name": "The kitchen door", "t": "SHH", "says": ["\"NO ENTRY. IT IS RISING.\" It smells wonderful. I'm not going in. I'm just STANDING here.", "There's something breathing in there. Slowly. That's Bertram."]},
 		"wall": "d8b888", "trim": "6a4428", "floor": "c0a078", "paint": "f0e0c0", "roof": "6a5040", "light": "ffe4b8",
 		"shut": "It's all gone. He bakes it, and we eat it, and he does it again. Somebody should give that man a statue.", "poor": "It is $%d too little. I am sorry. The flour, it also has a family.",
 		"quiet": "It is resting. So am I.",
@@ -245,7 +245,7 @@ class Bread:
 		[["Norb", "How's Bertram?"], ["Otto", "He doubled in the night."], ["Norb", "Is that good?"], ["Otto", "For bread, yes. For anything else, you call somebody."]],
 		[["Otto", "When I go on vacation, my sister comes to feed him."], ["Norb", "How long have you been on vacation?"], ["Otto", "One time. In 1998. He sulked. We had flat bread until May."]],
 		[["Norb", "Can I see him?"], ["Otto", "No."], ["Norb", "Can he see ME?"], ["Otto", "..."], ["Otto", "He knows when the door opens."]],
-		[["Otto", "You smell the bread, you feel at home. It is chemistry."], ["Norb", "It's a TRICK."], ["Otto", "Yes. It is a nice trick."], ["Norb", "...It's a VERY nice trick."]]]
+		[["Otto", "You smell the bread, you feel at home. It is chemistry."], ["Norb", "It's a trick."], ["Otto", "Yes. It is a nice trick."], ["Norb", "...It's a VERY nice trick."]]]
 	const LOAVES := [["Sourdough", "That's a piece of Bertram. He's a hundred and nine, and he's crunchy."], ["Rye", "It's heavy. It's a serious bread. You couldn't tell a joke near this bread."], ["A long one", "It's as long as my arm. I carried it like a sword. A child saluted me. I saluted back."], ["Cinnamon loaf", "It's got a spiral in it. All the way down. I followed it. I ate my way to the middle."], ["Rolls", "There's twelve. They were holding on to each other. I had to pull them apart. I said sorry."], ["Cornbread", "It isn't really bread. It isn't really cake. It's never had to choose. I envy it."], ["Yesterday's", "It's yesterday's. It's a dollar off. It's bread with experience."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -274,7 +274,7 @@ class Bread:
 			Sound.play("item")
 			G.nerve = 1.0
 			g.bark(["It's in the coat. It's warm. It's like carrying a very quiet friend.", "She'll say, \"You shouldn't have.\" She'll have the butter out already.", "I left it on the kitchen table, with a note. The note says \"BREAD\"."][mini(n - 1, 2)])
-			if n == 3: await g.talk([["Otto", "Your mother, she telephoned."], ["Norb", "What did she want?"], ["Otto", "She said I should tell you that she likes the bread. And that you are a good boy."], ["Norb", "..."], ["Norb", "She could've told ME."], ["Otto", "She said you'd say that."]])
+			if n == 3: await g.talk([["Otto", "Your mother, she telephoned."], ["Norb", "What did she want?"], ["Otto", "She said I should tell you that she likes the bread. And that you are a good boy."], ["Norb", "..."], ["Norb", "She could've told me."], ["Otto", "She said you'd say that."]])
 		G.save()
 		return true
 
@@ -296,16 +296,16 @@ class Noodles:
 	const HELLO := [["Vivian", "Table for one?"], ["Norb", "How did you know?"], ["Vivian", "There's one of you."], ["Norb", "..."], ["Norb", "Are you the one who writes the fortunes?"], ["Vivian", "Thirty a night. I've run out of nice things that might happen to people."],
 		["Norb", "I'm full of things that might happen."], ["Vivian", "I can see that. There's a pencil by the cookies. Keep it short, and don't mention anybody's death."]]
 	const TALK := [
-		[["Vivian", "I wrote \"A stranger will knock\" once. The mailman's been a hero ever since."], ["Norb", "You've got POWER."], ["Vivian", "I've got a very small printer."]],
-		[["Norb", "What does YOUR cookie say?"], ["Vivian", "I don't open mine."], ["Norb", "I'd have to KNOW."], ["Vivian", "That's why you get two."]],
+		[["Vivian", "I wrote \"A stranger will knock\" once. The mailman's been a hero ever since."], ["Norb", "You've got power."], ["Vivian", "I've got a very small printer."]],
+		[["Norb", "What does YOUR cookie say?"], ["Vivian", "I don't open mine."], ["Norb", "I'd have to know."], ["Vivian", "That's why you get two."]],
 		[["Vivian", "My son says we should put it all on an app."], ["Norb", "You can't eat an app."], ["Vivian", "That's what I said. He said, \"Not yet.\""]],
 		[["Norb", "Where's the kitchen?"], ["Vivian", "Behind the curtain. My husband's in there. He's shy."], ["Norb", "How long's he been in there?"], ["Vivian", "Since the review."]]]
 	const DISHES := [["The long noodle", 4, "It's one noodle. It's the whole bowl. I couldn't stop. There wasn't anywhere TO stop."], ["Dumplings, six", 4, "There's something folded up inside every one. It's like getting six letters."], ["Soup, for thinking", 3, "It's clear. I can see right to the bottom. I wish everything was this soup."]]
-	const COOKIES := ["\"YOU ARE BEING WATCHED. BY SOMEBODY WHO THINKS YOU'RE DOING FINE.\" ...Oh.", "\"THE ANSWER IS IN THE OTHER COAT.\" I've only got ONE coat. I've got one coat. ...Which one's the OTHER coat?", "\"CALL YOUR MOTHER.\" She's upstairs. I'll SHOUT.", "\"A SMALL THING WILL TURN OUT TO BE LARGE.\" That's my whole FORUM. That's the motto.", "\"HELP. I AM VERY WELL. PLEASE SEND NOBODY.\" ...That's EXACTLY what they'd make you write.",
-		"\"YOUR LUCKY NUMBERS ARE 4.\" That's one number. That's a lot of pressure on FOUR.", "\"YOU WERE RIGHT ABOUT ONE OF THEM.\" WHICH ONE? VIVIAN! WHICH ONE?", "\"NOTHING WILL HAPPEN TODAY.\" I've never been so FRIGHTENED."]
+	const COOKIES := ["\"YOU ARE BEING WATCHED. BY SOMEBODY WHO THINKS YOU'RE DOING FINE.\" ...Oh.", "\"THE ANSWER IS IN THE OTHER COAT.\" I've only got ONE coat. I've got one coat. ...Which one's the other coat?", "\"CALL YOUR MOTHER.\" She's upstairs. I'll shout.", "\"A SMALL THING WILL TURN OUT TO BE LARGE.\" That's my whole forum. That's the motto.", "\"HELP. I AM VERY WELL. PLEASE SEND NOBODY.\" ...That's EXACTLY what they'd make you write.",
+		"\"YOUR LUCKY NUMBERS ARE 4.\" That's one number. That's a lot of pressure on four.", "\"YOU WERE RIGHT ABOUT ONE OF THEM.\" WHICH ONE? VIVIAN! WHICH ONE?", "\"NOTHING WILL HAPPEN TODAY.\" I've never been so frightened."]
 	## Somebody who's coming in, and three things he could give them: [who, [what it says, how that went], ...]
 	const THEM := [
-		["A man who's afraid of his new boss", ["BE BRAVE. ASK.", "He asked. His boss was afraid of HIM. They're bowling together now."], ["TAKE THE STAIRS.", "He took the stairs. The elevator got stuck for six hours, with the boss in it. He slid sandwiches under the door. He's been promoted."], ["IT'S THE SHOES.", "He changed his shoes. Nothing happened. But they're very good shoes."]],
+		["A man who's afraid of his new boss", ["BE BRAVE. ASK.", "He asked. His boss was afraid of him. They're bowling together now."], ["TAKE THE STAIRS.", "He took the stairs. The elevator got stuck for six hours, with the boss in it. He slid sandwiches under the door. He's been promoted."], ["IT'S THE SHOES.", "He changed his shoes. Nothing happened. But they're very good shoes."]],
 		["A woman who can't pick a paint color", ["THE SECOND ONE.", "She'd only written down one. She had to think of another. It's orange. The whole street's cheered up."], ["LEAVE IT.", "She left it. It was a relief. She sat on the porch, in front of the wall, and had a lemonade."], ["ASK A CHILD.", "The child said \"DINOSAUR\". She came in to show me. The dinosaur's in the kitchen now. It's got the good wall."]],
 		["Two people who aren't speaking", ["SHE KNOWS.", "They both got the same one. They both apologized. For DIFFERENT things."], ["PASS THE SOY SAUCE.", "He passed it. She said thank you. It took off from there."], ["ONE OF YOU HAS SOMETHING ON YOUR CHIN.", "They both did. They laughed so hard that I had to move table four."]],
 		["A boy with a spelling test", ["I BEFORE E.", "He got nine out of ten. The one he missed was \"weird\". That's hardly his fault."], ["YOU KNOW THIS.", "He did know it. He got ten. He's had it framed. The fortune, not the test."], ["SIT NEAR THE WINDOW.", "He saw a hawk. He got four out of ten. He says it was worth it."]],
@@ -346,7 +346,7 @@ class Noodles:
 		var last := int(Eats.box().get("ch_gave", -1))
 		if last >= 0 and n > 0: # what came of the last one
 			var was: Array = THEM[(n - 1) % THEM.size()]
-			await g.talk([["Vivian", "You remember. %s." % was[0]], ["Norb", "What happened?"], ["Vivian", was[last + 1][1]], ["Norb", ["I did that. With a PENCIL.", "I'm shaping LIVES in here.", "That's better than I meant it to be."][n % 3]]])
+			await g.talk([["Vivian", "You remember. %s." % was[0]], ["Norb", "What happened?"], ["Vivian", was[last + 1][1]], ["Norb", ["I did that. With a pencil.", "I'm shaping LIVES in here.", "That's better than I meant it to be."][n % 3]]])
 			Eats.box()["ch_gave"] = -1
 		var q: Array = THEM[n % THEM.size()]
 		var i := await Eats.pick(g, ["Vivian", "Somebody's coming in at seven. %s. What should it say?" % q[0]], [1, 2, 3].map(func(k: int) -> String: return "\"%s\"" % q[k][0]), "(It's too much POWER)")
@@ -448,7 +448,7 @@ class Yard:
 	const HELLO := [["Bunny", "Welcome to Bun Intended! What can I get you?"], ["Norb", "Is that a joke?"], ["Bunny", "It's a bun."], ["Norb", "..."], ["Bunny", "There's the burger, there's the other burger, and there's what's not on the board."], ["Norb", "What's not on the board?"], ["Bunny", "You'd have to know what to say, hon."],
 		["Norb", "Who knows what to say?"], ["Bunny", "People who've been talked to a few times. By people who like them."]]
 	const TALK := [
-		[["Bunny", "Lettuce be honest, hon. It's a slow day."], ["Norb", "I'm not going to laugh."], ["Bunny", "I relish the challenge."], ["Norb", "...That was TWO."]],
+		[["Bunny", "Lettuce be honest, hon. It's a slow day."], ["Norb", "I'm not going to laugh."], ["Bunny", "I relish the challenge."], ["Norb", "...That was two."]],
 		[["Norb", "Aren't you and Juan rivals?"], ["Bunny", "He borrows my onions, I borrow his limes. It's a very bitter feud."]],
 		[["Bunny", "My ex husband's a vegetarian."], ["Norb", "Is that why..."], ["Bunny", "It was the puns, hon."]]]
 	const THEIRS := {"Juan": [

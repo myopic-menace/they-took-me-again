@@ -44,7 +44,7 @@ const TALKS := {
 		[["Man With A Deck Chair", "About the same today."], ["Norb", "I'll put it in the log."]]],
 	"Woman In Flippers": [
 		[["Norb", "Are you going in?"], ["Woman In Flippers", "Not for an hour. I just ate."]],
-		[["Norb", "It's been an HOUR."], ["Woman In Flippers", "I had a sandwich."], ["Norb", "...WHEN?"], ["Woman In Flippers", "I have one every hour."]],
+		[["Norb", "It's been an hour."], ["Woman In Flippers", "I had a sandwich."], ["Norb", "...WHEN?"], ["Woman In Flippers", "I have one every hour."]],
 		[["Norb", "What if the sea never comes?"], ["Woman In Flippers", "Then I'll never drown. Not many people can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
 		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of what?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your time?"]],
 		[["Woman In Flippers", "I'm in no hurry. I've got sandwiches."]]],
@@ -52,7 +52,7 @@ const TALKS := {
 		[["Norb", "Any bites?"], ["Man On The Pier", "One. In March."], ["Norb", "What was it?"], ["Man On The Pier", "A mole. I put him back."]],
 		[["Norb", "What are you using for bait?"], ["Man On The Pier", "Patience."], ["Norb", "...Where do you buy that?"]],
 		[["Norb", "There was a sea here, you know. Eighty million years ago."], ["Man On The Pier", "Huh."], ["Man On The Pier", "I must have just missed it."]],
-		[["Man On The Pier", "This is a good spot."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
+		[["Man On The Pier", "This is a good spot."], ["Norb", "You haven't caught anything."], ["Man On The Pier", "No. But there's nobody in my way."]],
 		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "Who is?"], ["Man On The Pier", "The mole."]]],
 }
 const PASSING := {
@@ -68,7 +68,7 @@ const MURMUR := [
 	["\"We paid for the view. I'm going to sit here till I see it.\"", "I respect that. I've got a chair like that."],
 	["\"That's not waves, dear. That's the fridge.\"", "That's what the FRIDGE wants her to think."],
 	["\"Did you lock up the beach?\"", "You can lock up a beach?"],
-	["\"Shut that window. You'll let the sea in.\"", "It'd be a START."],
+	["\"Shut that window. You'll let the sea in.\"", "It'd be a start."],
 	["\"I'm not selling the boat. We've never even been OUT in it.\"", "It's never been IN, either. It's a boat with no enemies."],
 	["\"If it's not here by Thursday, I'm painting the fence.\"", "She's giving it till Thursday. That's a warning."],
 	["\"There's sand in my shoe.\" \"There ISN'T.\" \"There is! There's a bit!\"", "They're CHEERING in there."],
@@ -392,16 +392,16 @@ static func _bernard(s: Story) -> void:
 	put("w_Bernard", n + 1)
 	G.nerve = maxf(0.0, G.nerve - 0.02 * Traits.people())
 	var l: Array = [
-		[["Bernard", "Mind the tide."], ["Norb", "What tide?"], ["Bernard", "Exactly."], ["Norb", "...Is that a LIGHTHOUSE?"], ["Bernard", "Well, it's not for the moths. They think it is."]],
-		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "Where is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
+		[["Bernard", "Mind the tide."], ["Norb", "What tide?"], ["Bernard", "Exactly."], ["Norb", "...Is that a lighthouse?"], ["Bernard", "Well, it's not for the moths. They think it is."]],
+		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "Where is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no sea."], ["Bernard", "Aye. So it'll not have got far."]],
 		[["Norb", "How far is the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which way?"], ["Bernard", "That's never been settled."]],
 		[["Norb", "What does it do, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
 		[["Bernard", "The bulb's called Ignatius. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
 	if num("hat"): l = [
 		[["Bernard", "She's been standing up straighter, since."], ["Norb", "It's the brim. It does that."]],
-		[["Bernard", "Truck stopped last night. Fella got out. He took his own hat off."], ["Norb", "That's just MANNERS."]],
-		[["Bernard", "Wind got under it last night. She tipped it."], ["Norb", "At who?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it COUNTS."]]]
-	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "What water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good WORK."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
+		[["Bernard", "Truck stopped last night. Fella got out. He took his own hat off."], ["Norb", "That's just manners."]],
+		[["Bernard", "Wind got under it last night. She tipped it."], ["Norb", "At who?"], ["Bernard", "There was nobody there."], ["Norb", "That's when it counts."]]]
+	elif n >= l.size(): l = [[["Bernard", "Have you looked in the water, for that bottle?"], ["Norb", "What water?"], ["Bernard", "Whatever there is."]], [["Bernard", "No ships."], ["Norb", "Good work."]]] if not num("bottle") else [[["Bernard", "Ten steps from the anchor. He'd short legs, mind."]], [["Bernard", "It'll be under the sand. That's what sand's for."]]]
 	await g.talk(l[n % l.size()])
 	_out.hush = 8.0
 
@@ -429,7 +429,7 @@ static func _dig(s: Story, id: String) -> void:
 		g.bark("I've had what's under THIS beach. I'm leaving the rest for the public." if q[4] == "" else "It's somebody's day at the beach. It's been going since 1962.")
 		return
 	if not num("bottle"):
-		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I don't have the evidence."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than MINE.")
+		g.bark(["It's a nice bit of sand. I'd need a REASON to dig in it.", "I could dig. I've got the hands for it. I don't have the evidence."][num("n_" + id) % 2] if q[4] != DIGS[1][4] else "It's got a moat. It's got a flag. It's got better windows than mine.")
 		return
 	Sound.play("rustle")
 	if q[4] != "":
@@ -440,7 +440,7 @@ static func _dig(s: Story, id: String) -> void:
 	_redig(g.place, q, 1)
 	g.stage.shake = 0.3
 	Sound.play("thud")
-	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a CAR. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet across. It's got a silk band. It's got a little feather."], ["Norb", "It's been in there forty years. Somebody kept it out of the damp."]])
+	await g.talk([["Norb", "Sand. Sand. More sand. A crab. It's a PLASTIC crab. Sand."], ["Norb", "CLUNK."], ["Norb", "It's a trunk. It's the size of a car. \"HAT, LIGHTHOUSE, ONE. DO NOT BEND.\""], ["Norb", "It's a trilby. It's nine feet across. It's got a silk band. It's got a little feather."], ["Norb", "It's been in there forty years. Somebody kept it out of the damp."]])
 	G.save()
 
 
@@ -455,7 +455,7 @@ static func _redig(p: Place, q: Array, dug: int) -> void:
 
 static func _crown(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "I've got something of HERS."], ["Bernard", "..."], ["Bernard", "Forty one years I've had her out in the wind."], ["Norb", "It's a size nine HUNDRED."], ["Bernard", "She's got a big lamp room."]])
+	await g.talk([["Norb", "I've got something of hers."], ["Bernard", "..."], ["Bernard", "Forty one years I've had her out in the wind."], ["Norb", "It's a size nine hundred."], ["Bernard", "She's got a big lamp room."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.4)
 	put("hat", 1)

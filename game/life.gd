@@ -36,21 +36,21 @@ const TALKS := {
 		[["Jogging Man", "Can't stop! Heart rate!"], ["Norb", "What happens if you stop?"], ["Jogging Man", "I don't KNOW! I've never stopped!"]],
 		[["Norb", "How long have you been running?"], ["Jogging Man", "Since 2015!"], ["Norb", "What happened in 2015?"], ["Jogging Man", "A really big DOG!"]],
 		[["Norb", "The dog's gone. I looked."], ["Jogging Man", "He's gone? ...Then who's been breathing on my neck?"]],
-		[["Jogging Man", "It was me. It was my own breath. I've been running from ME."], ["Norb", "How's that going?"], ["Jogging Man", "It's neck and neck!"]]],
+		[["Jogging Man", "It was me. It was my own breath. I've been running from me."], ["Norb", "How's that going?"], ["Jogging Man", "It's neck and neck!"]]],
 	"Lady With A Leash": [
 		[["Lady With A Leash", "Don't mind Duchess. She's friendly."], ["Norb", "There's no dog."], ["Lady With A Leash", "Not with THAT attitude."]],
 		[["Norb", "Ma'am. Where's the dog?"], ["Lady With A Leash", "She's cloaked, hon."], ["Norb", "...Finally. Somebody who'll SAY it."]],
 		[["Norb", "What kind of dog is she?"], ["Lady With A Leash", "Half poodle."], ["Norb", "What's the other half?"], ["Lady With A Leash", "We're waiting for her to bring it up."]],
-		[["Norb", "Can I pet her?"], ["Lady With A Leash", "Hon. You ARE petting her."], ["Norb", "...She's so SOFT."]],
+		[["Norb", "Can I pet her?"], ["Lady With A Leash", "Hon. You ARE petting her."], ["Norb", "...She's so soft."]],
 		[["Lady With A Leash", "She likes you. She doesn't like anybody. She bit the mime."]]],
 	"Paperboy": [
 		[["Paperboy", "Paper, mister?"], ["Norb", "I've got my own sources."], ["Paperboy", "It's got the crossword."], ["Norb", "Four down's a trap."]],
 		[["Norb", "Aren't you a bit old for this?"], ["Paperboy", "I've got a five year plan."], ["Norb", "What year are you in?"], ["Paperboy", "Thirty four."]],
 		[["Paperboy", "I've never once hit a porch."], ["Norb", "That's statistically impossible."], ["Paperboy", "That's what the dentist said. About his window."]],
-		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as YESTERDAY."], ["Paperboy", "It's been a slow century."]],
+		[["Norb", "What's the headline?"], ["Paperboy", "\"NOTHING HAPPENS.\""], ["Norb", "That's the same as yesterday."], ["Paperboy", "It's been a slow century."]],
 		[["Paperboy", "They've made me REGIONAL paperboy."], ["Norb", "What's that mean?"], ["Paperboy", "Same bike. More hills."], ["Norb", "You don't have a bike."], ["Paperboy", "That's year forty."]]],
 	"Some Kid": [
-		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're CLASSIFIED."], ["Some Kid", "Why?"], ["Norb", "...You're very good at this. Who do you work for?"]],
+		[["Some Kid", "Why have you got a hat?"], ["Norb", "To keep my thoughts in."], ["Some Kid", "Why?"], ["Norb", "They're classified."], ["Some Kid", "Why?"], ["Norb", "...You're very good at this. Who do you work for?"]],
 		[["Some Kid", "Are you a wizard?"], ["Norb", "I'm an investigator."], ["Some Kid", "My mom says you're a cautionary tale."], ["Norb", "Is that higher, or lower?"]],
 		[["Some Kid", "Why's the sky blue?"], ["Norb", "Paint."], ["Some Kid", "Who painted it?"], ["Norb", "That's the right question, kid. That's the ONLY question."]],
 		[["Some Kid", "There's a noise in our basement."], ["Norb", "What kind of noise?"], ["Some Kid", "It goes \"drip\"."], ["Norb", "Write that down. Write EVERYTHING down."]],
@@ -61,7 +61,7 @@ const TALKS := {
 		[["One Peterson", "We're twins."], ["Norb", "Who came first?"], ["One Peterson", "He says he did."], ["Norb", "So one of you is lying. With the same face."]],
 		[["Norb", "What's your brother's name?"], ["One Peterson", "Peterson."], ["Norb", "And yours?"], ["One Peterson", "Peterson."], ["Norb", "It's like talking to a mirror that's got a job."]]],
 	"The Other Peterson": [
-		[["The Other Peterson", "If you see my brother, tell him hello."], ["Norb", "Tell him YOURSELF. You've got the same mouth."]],
+		[["The Other Peterson", "If you see my brother, tell him hello."], ["Norb", "Tell him yourself. You've got the same mouth."]],
 		[["Norb", "Prove there's two of you."], ["The Other Peterson", "How?"], ["Norb", "Stand next to each other."], ["The Other Peterson", "...We don't get along."]],
 		[["The Other Peterson", "We made up. We had lunch."], ["Norb", "What did you have?"], ["The Other Peterson", "The same."]]],
 	"Man With A Ladder": [
@@ -76,7 +76,7 @@ const TALKS := {
 		[["Norb", "Here. I brought a pencil. Write it down."], ["Norb", "...He's MIMING writing it down."]],
 		[["Town Mime", "Thanks for the pencil."], ["Norb", "...I'll take it to my grave."]]],
 	"Big Lorraine": [
-		[["Big Lorraine", "You ever driven through Nebraska, hat?"], ["Norb", "Nobody has. It's a loading screen."], ["Big Lorraine", "...You KNOW?"]],
+		[["Big Lorraine", "You ever driven through Nebraska, hat?"], ["Norb", "Nobody has. It's a loading screen."], ["Big Lorraine", "...You know?"]],
 		[["Big Lorraine", "I've been hauling the same crate since March."], ["Norb", "What's in it?"], ["Big Lorraine", "Another crate."]],
 		[["Norb", "Anything strange on the CB?"], ["Big Lorraine", "Just a fella asking if humans are real."], ["Norb", "What'd you tell him?"], ["Big Lorraine", "Depends on the truck stop."]],
 		[["Big Lorraine", "I opened the second crate."], ["Norb", "And?"], ["Big Lorraine", "Packing peanuts. And a note. \"Thanks, Lorraine.\""], ["Norb", "...That's either beautiful, or a tracker."]]],
@@ -121,7 +121,7 @@ const TALKS := {
 		[["Goldfish Winner", "Kenneth says don't trust the cider."], ["Norb", "What's in the cider?"], ["Goldfish Winner", "His cousin."]],
 		[["Norb", "Does Kenneth know anything about aliens?"], ["Goldfish Winner", "He says he'll forget it if you tell him. He says that's why they talk to him."]]],
 	"Balloon Lady": [
-		[["Balloon Lady", "Balloon, sir? Dollar each. Two hundred for two hundred."], ["Norb", "That isn't a DEAL."], ["Balloon Lady", "Somebody took it, sir."]],
+		[["Balloon Lady", "Balloon, sir? Dollar each. Two hundred for two hundred."], ["Norb", "That isn't a deal."], ["Balloon Lady", "Somebody took it, sir."]],
 		[["Balloon Lady", "I used to have more. I used to be higher."]],
 		[["Norb", "What's in them?"], ["Balloon Lady", "Mostly me, sir. I've been here since six."]]],
 	"Tour Guide": [
@@ -192,7 +192,7 @@ const ODD := [
 	["me", "The Other Me", "I saw myself. Across the street. He tipped his hat. I've got to stand up straighter.", ["pudding", "east", "farm", "lake"]],
 	["gnome", "Gnome Now, Gnome Later", "There was a gnome. I looked away. Then there wasn't.", ["pudding", "farm", "hill", "lake", "under", "fair"]],
 	["ducks", "Nine Ducks", "Nine ducks, in step. The last one had a lanyard.", ["pudding", "lake", "fair"]],
-	["wave", "Everybody Waved", "They all stopped, and waved. At ME. What do they know?", ["pudding", "mall", "fair"]],
+	["wave", "Everybody Waved", "They all stopped, and waved. At me. What do they know?", ["pudding", "mall", "fair"]],
 	["hum", "The Hum", "The Hum's back. It's in the key of G. I hummed along, and it got embarrassed.", ["pudding", "farm", "east", "hill", "lake", "under", "fair"]],
 	["confetti", "Light Confetti", "It rained confetti. For about a second. One piece said \"SOON\".", ["pudding", "farm", "mall", "fair"]],
 ]
@@ -706,10 +706,10 @@ func _go(b: Dictionary, to: Vector3, pace: float, dt: float) -> void:
 
 const GOOSE_LOOKS := ["It's looking at me.", "Nice goose. Nice... it's not a nice goose.", "Don't run. They can smell running.", "He's got his neck down. That's the BUSINESS end.", "I'm only passing, sir. It's a public pond.", "Same goose. Same look."]
 const GOOSE_LEAVES := ["That's right. Walk away. ...PLEASE walk away.", "He's gone. I'll wait until my knees have heard.", "And STAY by your pond. If that suits you.", "I won that. On points."]
-const GOOSE_BITES := ["OW! I don't have ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my GOOD elbow!", "OW! I only LOOKED at you!", "He got the coat. The coat's seen worse. The coat's been to space.", "Again? What did I do? Was it the hat?"]
-const GOOSE_SNACKS := ["It BIT me. And it's got my SNACK.", "He went straight for the food. He's done this before.", "That's a toll. That's what that is. It's a toll goose."]
+const GOOSE_BITES := ["OW! I don't have ANYTHING! I LIVE WITH MY MOTHER!", "OW! That's my good elbow!", "OW! I only looked at you!", "He got the coat. The coat's seen worse. The coat's been to space.", "Again? What did I do? Was it the hat?"]
+const GOOSE_SNACKS := ["It BIT me. And it's got my snack.", "He went straight for the food. He's done this before.", "That's a toll. That's what that is. It's a toll goose."]
 const GOOSE_ROBS := ["It's a MUGGING! I'm being mugged by a GOOSE!", "He's taken it. He doesn't even know what it's for.", "Fine! KEEP it! ...I'd like it back, please."]
-const GOOSE_PEACE := ["He nodded. I nodded. We've come to an UNDERSTANDING.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]
+const GOOSE_PEACE := ["He nodded. I nodded. We've come to an understanding.", "Evening, sir. Just going around. The LONG way.", "He let me by. I think I'm on a list. The good one."]
 const TRUCE := 600 # seconds of play that two bites are good for
 
 
@@ -936,7 +936,7 @@ func happen(id: String) -> void:
 						l[0].pose = "hold"
 						await g.wait(1.6)
 						if is_instance_valid(l[0]): l[0].pose = "stand"
-						g.bark("That's ME. ...I've got to stand up STRAIGHTER.")
+						g.bark("That's me. ...I've got to stand up straighter.")
 					elif id == "cow":
 						Sound.play("moo", -8.0)
 						g.bark("A cow. Walking like she's got an appointment.")
@@ -965,7 +965,7 @@ func happen(id: String) -> void:
 						g.bark("NOTHING TO SEE.", c.n)
 						await g.wait(2.4)
 						c.top = 7.0
-						g.bark("It's got a very nice VOICE. I've told it my BIRTHDAY.")
+						g.bark("It's got a very nice voice. I've told it my birthday.")
 		"gnome":
 			var n := _bit(Kit.prop("gnome", {}), _near(2.4))
 			n.rotation.y = atan2(me.x - n.position.x, me.z - n.position.z)
@@ -988,7 +988,7 @@ func happen(id: String) -> void:
 				c.p.face_to(me)
 				c.p.pose = "cheer"
 			await g.wait(1.0)
-			g.bark("They're WAVING. ALL of them. What do they KNOW?")
+			g.bark("They're waving. ALL of them. What do they know?")
 			await g.wait(2.6)
 			for c: Dictionary in crew:
 				if is_instance_valid(c.p): c.p.pose = c.w.get("pose", "stand")
@@ -996,7 +996,7 @@ func happen(id: String) -> void:
 			for i in 5:
 				Sound.play("hum", -9.0)
 				await g.wait(0.75)
-				if i == 2: g.bark("The Hum. It's BACK.")
+				if i == 2: g.bark("The Hum. It's back.")
 			await g.wait(1.0)
 		"confetti":
 			var l: Array = []

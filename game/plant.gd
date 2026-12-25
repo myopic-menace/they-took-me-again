@@ -135,7 +135,7 @@ func steps() -> Array:
 		if _next_drift() != "@Mr. Batterby":
 			await talk([["Mr. Batterby", "Three PERFECT crumbs, my boy! Not good. Not nice. Perfect! I've had men in here for a week."]])
 			return
-		await talk([["Norb", "Three crumbs. Here."], ["Mr. Batterby", "Let me get my glass."], [null, "cluck"], ["Mr. Batterby", "She says they're... I say they're perfect."], ["Norb", "Who's she?"], ["Mr. Batterby", "The glass. ...Oh. Oh, MY. No cracks. No flat bits. You've done this before."], ["Norb", "Nine thousand tenders. No napkins."],
+		await talk([["Norb", "Three crumbs. Here."], ["Mr. Batterby", "Let me get my glass."], [null, "cluck"], ["Mr. Batterby", "She says they're... I say they're perfect."], ["Norb", "Who's she?"], ["Mr. Batterby", "The glass. ...Oh. Oh, my. No cracks. No flat bits. You've done this before."], ["Norb", "Nine thousand tenders. No napkins."],
 			["Some Kid", "I'm staying here. I live here now. This is Breadman. He's in charge."], ["Mr. Batterby", "He'll be fine. His mother's coming at four. She's bringing jam."], ["Norb", "That's two down. They're going one by one. I've seen this movie."]])
 		s.done("gt_perfect")
 	on_drifts["@Some Kid"] = func() -> void: await talk([["Some Kid", "It's SNOWING! It's snowing BREAD!"], ["Norb", "Don't eat the yellow... no. It's all yellow. Go ahead."]])
@@ -159,7 +159,7 @@ func steps() -> Array:
 			Sound.play("slam")
 			g.stage.shake = 0.5
 			await g.wait(0.7)
-			await say("Some Kid", "He's fallen OVER.")
+			await say("Some Kid", "He's fallen over.")
 			await say("Norb", "He's faking. I know how this goes. He's about to do a somersault.")
 			await g.wait(1.0)
 			await say("Mr. Batterby", "I'm not. That's my hip.")
@@ -190,7 +190,7 @@ func steps() -> Array:
 			await g.wait(0.6)
 			await talk([["Mr. Batterby", "The Sauce Vault! Four hundred and twelve sauces! Try any of them. Except Nineteen."], ["Norb", "What's nineteen?"], ["Mr. Batterby", "Honest Mustard. One drop, and you can't tell a lie for an hour. We made it by accident. It ended my marriage."], ["Mr. Batterby", "And two others."]]),
 		"on": _on({"gt_pumps": _sauce,
-			"gt_nineteen": func() -> void: await talk([["Norb", "\"19. HONEST MUSTARD.\" I'm not touching it. I've got SECRETS. I've got a DRAWER."]]),
+			"gt_nineteen": func() -> void: await talk([["Norb", "\"19. HONEST MUSTARD.\" I'm not touching it. I've got secrets. I've got a drawer."]]),
 			"@Brad": func() -> void: await talk([["Brad", "\"Honest mustard.\" It's a JAR, Norb. It's yellow stuff in a jar."]])})},
 
 	{"id": "gt_shapes", "aside": true, "no_cases": true, "place": "plant", "spot": "shapes", "turn": 0.0, "goal": "Work the shape machine", "sub": "Up through the vault. It goes thump.", "at": "gt_stamper", "need": ["gt_toured"],
@@ -198,18 +198,18 @@ func steps() -> Array:
 		"on": _on({"gt_stamper": _shapes,
 			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "This whole line's running backwards. Who's in CHARGE here?"], ["Mr. Batterby", "Ida Hendershot. You haven't changed."], ["Mrs. Hendershot", "You've got flour on your chin, Crispin. It was there in 1961."]])})},
 
-	{"id": "gt_staff", "aside": true, "no_cases": true, "place": "plant", "back": "staff", "goal": "Go through the door that isn't a door", "sub": "\"STAFF ONLY. NO, REALLY.\" He said it was a wall. It's got a HANDLE.", "at": _next_look, "need": ["gt_hen", "gt_vat", "gt_orders", "gt_knows"],
+	{"id": "gt_staff", "aside": true, "no_cases": true, "place": "plant", "back": "staff", "goal": "Go through the door that isn't a door", "sub": "\"STAFF ONLY. NO, REALLY.\" He said it was a wall. It's got a handle.", "at": _next_look, "need": ["gt_hen", "gt_vat", "gt_orders", "gt_knows"],
 		"cast": folk,
 		"on": {"gt_hen": func() -> void:
 				g.stage.want_zoom = 6.5
-				await talk([["Norb", "...That's a chicken. That's a chicken at a desk."], [null, "cluck"], ["Norb", "She's got GLASSES. She's doing the PAYROLL."]])
+				await talk([["Norb", "...That's a chicken. That's a chicken at a desk."], [null, "cluck"], ["Norb", "She's got glasses. She's doing the payroll."]])
 				g.stage.want_zoom = Game.ZOOM.plant
 				_knows("gt_hen"),
 			"gt_vat": func() -> void:
 				await talk([["Norb", "The mix. The actual mix. It's orange. It's not pink. Why isn't it pink?"], ["Norb", "It's turnip. It's turnip, and butter, and some paprika. There's a sack."]])
 				_knows("gt_vat"),
 			"gt_orders": func() -> void:
-				await talk([["Norb", "Orders. \"TAMMY, 200 BOXES. HANK, 200 BOXES. DOT, ALL OF THEM.\""], ["Norb", "\"ONE TENDER. SIX FEET LONG. TUESDAY. N.P.\" ...What's it FOR? Is it a BRIDGE?"]])
+				await talk([["Norb", "Orders. \"TAMMY, 200 BOXES. HANK, 200 BOXES. DOT, ALL OF THEM.\""], ["Norb", "\"ONE TENDER. SIX FEET LONG. TUESDAY. N.P.\" ...What's it for? Is it a bridge?"]])
 				_knows("gt_orders"),
 			"gt_hen2": func() -> void: await talk([["Norb", "She's answering the phone. She's not SAYING much. ...Neither would I."]]),
 			"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I'm staying on till five, dear. They had the DINOSAURS facing the wrong way."]])}},
@@ -250,7 +250,7 @@ func _knows(k: String) -> void:
 	await say("Mr. Batterby", "They answered the ad, my boy. In 1961. \"CHICKENS WANTED.\" They'd all brought a resume. What was I going to do?")
 	await say("Norb", "...")
 	await say("Norb", "Were they good?")
-	await say("Mr. Batterby", "They were EXCELLENT.")
+	await say("Mr. Batterby", "They were excellent.")
 	Sound.play("cluck")
 	await say("Mr. Batterby", "Come through. Doreen wants a word.")
 	await say("Norb", "Who's Doreen?")
@@ -289,7 +289,7 @@ func _sail() -> void:
 		st.pose = "cheer"
 		st.visible = true
 		Sound.play("item")],
-		["Regular Steve", "I HAVE BEEN COATED. IT IS FORMAL. I AM GOING HOME TO SHOW MY LAMPS."], ["Brad", "That's just... that's a guy in BREADCRUMBS."], ["Norb", "He looks AMAZING."]])
+		["Regular Steve", "I HAVE BEEN COATED. IT IS FORMAL. I AM GOING HOME TO SHOW MY LAMPS."], ["Brad", "That's just... that's a guy in BREADCRUMBS."], ["Norb", "He looks amazing."]])
 	g.loose()
 	s.done("gt_crossed")
 
@@ -301,7 +301,7 @@ func _sauce() -> void:
 	await talk([["Mr. Batterby", "That's it! That's a SEVEN! I haven't tasted a Seven like that since I had both hips!"], ["Brad", "Okay, this is ridiculous. \"Honest mustard.\" It's condiments, people. Watch. I'll debunk it live."],
 		[func() -> void: br.pose = "hold"], [null, "munch"], ["Norb", "He drank the NINETEEN!"], [func() -> void: br.pose = "stand"], ["Brad", "See? Nothing. I feel completely... I've seen a UFO."], ["Norb", "What?"],
 		["Brad", "I've seen three. One of them waved. I went home and made a forty minute video saying it was a bird. I cried the whole way through. I cut that bit."],
-		["Brad", "I read all your posts, Norb. ALL of them. The one about the toaster was beautiful."], [func() -> void: br.pose = "panic"], ["Brad", "Why am I saying this? I've got LIFTS in my shoes! I don't know what \"debunk\" MEANS!"], [null, "whoosh"],
+		["Brad", "I read all your posts, Norb. ALL of them. The one about the toaster was beautiful."], [func() -> void: br.pose = "panic"], ["Brad", "Why am I saying this? I've got lifts in my shoes! I don't know what \"debunk\" MEANS!"], [null, "whoosh"],
 		[func() -> void:
 		var tw := g.create_tween()
 		br.speed = 5.0
@@ -309,7 +309,7 @@ func _sauce() -> void:
 		tw.tween_property(br, "position", Vector3(68.0, 0, 40.0), 0.9)
 		await tw.finished
 		g.place.drop("Brad")],
-		["Norb", "Will he remember any of that?"], ["Mr. Batterby", "Every word."], ["Norb", "I'd like a small jar. To go."], ["Mr. Batterby", "No."], [null, "pop"], ["Norb", "An EGG just rolled out of your collar."], ["Mr. Batterby", "That's my lunch."], ["Norb", "It's WARM."], ["Mr. Batterby", "I like a warm lunch."],
+		["Norb", "Will he remember any of that?"], ["Mr. Batterby", "Every word."], ["Norb", "I'd like a small jar. To go."], ["Mr. Batterby", "No."], [null, "pop"], ["Norb", "An EGG just rolled out of your collar."], ["Mr. Batterby", "That's my lunch."], ["Norb", "It's warm."], ["Mr. Batterby", "I like a warm lunch."],
 		["Norb", "He stops before he answers. EVERY time. He tips his head, like somebody's telling him. It's the hat. They're running him from the hat."]])
 	g.loose()
 	s.done("gt_mixed")
@@ -364,7 +364,7 @@ func _offer() -> void:
 			await say("Norb", "...Who'd watch the Lights, though? Who'd do the RULES thread?")
 			await say("Norb", "And Mom's doing the dino ones, Sunday. She does the faces in ketchup.")
 		1:
-			await say("Norb", "\"TENDERS: THE TRUTH.\" It'd be the biggest thread there's ever BEEN. I'd be FAMOUS.")
+			await say("Norb", "\"TENDERS: THE TRUTH.\" It'd be the biggest thread there's ever been. I'd be famous.")
 			await say("Norb", "...There's a kid in there, making a breadman. He thinks it's the best place in the world.")
 			await say("Norb", "It IS the best place in the world. Some files stay shut.")
 		2:
@@ -689,7 +689,7 @@ class Belt extends Mini:
 						combo += 1
 						best = maxi(best, combo)
 						q[2] = ["dino", "star", "plain", "ufo", "hat"][good % 5]
-						if absf(q[1] - 420.0) < 14.0: say_("PERFECT. Look at his little FACE.")
+						if absf(q[1] - 420.0) < 14.0: say_("PERFECT. Look at his little face.")
 						if combo in [5, 9, 13]:
 							Sound.play("win", -8.0)
 							say_("%d in a row! I was BORN for this!" % combo)
@@ -697,7 +697,7 @@ class Belt extends Mini:
 						combo = 0
 						q[2] = "flat"
 						Sound.play("bonk", -4.0)
-						say_({"turnip": "That was a TURNIP. Why's there a TURNIP?", "shoe": "That was a shoe. It's a left one. It's STILL a left one.", "egg": "That was an egg. ...Whose egg?"}[q[0]])
+						say_({"turnip": "That was a turnip. Why's there a turnip?", "shoe": "That was a shoe. It's a left one. It's STILL a left one.", "egg": "That was an egg. ...Whose egg?"}[q[0]])
 					return
 			say_("Nothing there. Just the belt. The belt's a star now.")
 

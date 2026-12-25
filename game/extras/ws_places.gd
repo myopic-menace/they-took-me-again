@@ -65,18 +65,18 @@ static func storage(p: Place) -> void:
 	p.put("tv", 8.0, 5.2, 270, {}, u("wl_onetv", "His television", "It isn't plugged in. There's no plug. He says it's a good one tonight."))
 	p.put("bed", 5.0, 6.7, 90, {"c": "5a6a7a"})
 	# ---- two: there's a rota
-	p.put("ws_ties", 11.6, 3.7, 0, {}, u("wl_ties", "The same outfit, six times", "Three for the week. Three for the wash. It's a UNIFORM. They're a TEAM."))
+	p.put("ws_ties", 11.6, 3.7, 0, {}, u("wl_ties", "The same outfit, six times", "Three for the week. Three for the wash. It's a uniform. They're a team."))
 	p.put("board", 10.0, 3.1, 0, {"t": "MON: A   TUE: B\nWED: C   THU: A", "w": 1.4, "h": 0.8, "px": 0.12, "c": "f0ece0", "tc": "3a3a5a"}, u("ws_rota", "A schedule", "", {"free": true, "reach": 1.8}))
 	p.put("table", 11.6, 6.0, 0, {"w": 1.0, "d": 0.8})
 	p.put("bunk", 9.7, 5.8, 0)
 	# ---- three: they're his
 	p.put("ws_cones", 16.6, 4.4, 0, {}, u("ws_cones", "A lot of traffic cones", "", {"reach": 2.4}))
-	p.put("sign", 18.2, 6.9, 0, {"t": "PLEASE DO NOT\nMOVE THIS SIGN", "w": 1.0, "h": 0.6, "y": 0.6, "px": 0.12}, u("wl_threesign", "A road sign", "\"PLEASE DO NOT MOVE THIS SIGN.\" Somebody took that as a CHALLENGE."))
+	p.put("sign", 18.2, 6.9, 0, {"t": "PLEASE DO NOT\nMOVE THIS SIGN", "w": 1.0, "h": 0.6, "y": 0.6, "px": 0.12}, u("wl_threesign", "A road sign", "\"PLEASE DO NOT MOVE THIS SIGN.\" Somebody took that as a challenge."))
 	# ---- four: nothing at all
 	p.put("chair", 21.5, 5.4, 0, {}, u("wl_chair", "A chair", "It's facing the wall. It's a good wall."))
 	p.put("podium", 23.2, 6.6, 270, {}, u("ws_visitors", "Visitors' book", "", {"reach": 1.7}))
 	# ---- five: Dad's
-	p.put("ws_fort", 13.4, 13.0, 0, {}, u("wl_fort", "A fort", "It's two chairs and a sheet. The stars are in the right PLACES. He's done Orion. He's done the little one nobody does.", {"reach": 2.0}))
+	p.put("ws_fort", 13.4, 13.0, 0, {}, u("wl_fort", "A fort", "It's two chairs and a sheet. The stars are in the right places. He's done Orion. He's done the little one nobody does.", {"reach": 2.0}))
 	p.put("ws_tin", 15.7, 13.6, 0, {}, u("ws_tin", "A tin with a bow on", "", {"reach": 1.7}))
 	p.put("ws_arrow", 14.6, 14.9, 210, {"t": "HERE, CHAMP"}, {"free": true})
 	# ---- six: it isn't for sale
@@ -108,9 +108,9 @@ static func roofs(p: Place) -> void:
 	p.block(Vector3(51.0, 0, 9), Vector3(2.2, 1, 18))
 	# ---- the middle one
 	out(p, "ws_rope", 25.4, 12.6, 0, "Back down the rope", {}, {"free": true})
-	p.put("ws_frisbees", 22.0, 5.6, 0, {}, u("wl_frisbees", "Everything anybody ever threw", "Nineteen frisbees. Five balls. One shoe. This is where fun goes when it's OVER."))
+	p.put("ws_frisbees", 22.0, 5.6, 0, {}, u("wl_frisbees", "Everything anybody ever threw", "Nineteen frisbees. Five balls. One shoe. This is where fun goes when it's over."))
 	p.put("lawnchair", 29.0, 6.0, 210, {}, u("wl_roofchair", "A lawn chair", "Somebody comes up here to watch the pumps. There's a notebook. \"1.08. 1.08. 1.09!!!\" That's MY notebook. I left it at the diner."))
-	p.put("coatrack", 21.0, 11.4, 0, {}, u("wl_coat", "A coat rack", "There's one coat on it. The label says \"GREG\". So he came UP."))
+	p.put("coatrack", 21.0, 11.4, 0, {}, u("wl_coat", "A coat rack", "There's one coat on it. The label says \"GREG\". So he came up."))
 	p.put("ws_arrow", 28.6, 9.6, 0, {"t": "HOLD A GROWN UP'S HAND"}, u("ws_chalk", "Chalk, on the roof", "", {"free": true, "reach": 1.4}))
 	# ---- the bowling alley: a man, and a tin with nothing in it
 	p.put("ws_tin", 47.6, 5.6, 0, {}, u("ws_iou", "A tin with a bow on", "", {"reach": 1.7}))
@@ -121,14 +121,14 @@ static func roofs(p: Place) -> void:
 	p.put("pigeon", 42.4, 7.4, 200, {}, {"free": true})
 	# ---- the diner: his place
 	p.put("ws_aerial", 4.2, 5.4, 60, {}, u("ws_aerial", "A television", "", {"reach": 1.7}))
-	p.put("armchair", 6.6, 6.8, 240, {"c": "2a2a30"}, u("wl_mimechair", "An armchair", "It's a real one. I sat on it to CHECK."))
+	p.put("armchair", 6.6, 6.8, 240, {"c": "2a2a30"}, u("wl_mimechair", "An armchair", "It's a real one. I sat on it to check."))
 	p.put("bed", 10.6, 5.6, 0, {"c": "e8e8ea"}, u("wl_mimebed", "His bed", "Black and white sheets. He has to mime being asleep first. It's a warm up."))
 	p.put("rug", 6.4, 7.8, 0, {"w": 3.0, "d": 2.4, "c": "3a3a40"})
 	p.put("stove", 13.4, 4.9, 0)
 	p.put("table", 11.6, 10.6, 0, {"w": 1.0, "d": 0.8})
 	p.put("lamp", 3.2, 10.0)
 	p.put("stringlights", 8.5, 12.4, 0, {"w": 10.0}, {"free": true})
-	p.put("sign", 13.2, 11.8, 0, {"t": "PLEASE USE\nTHE DOOR", "w": 0.9, "h": 0.5, "y": 0.6, "px": 0.12}, u("wl_mimedoor", "A sign", "\"PLEASE USE THE DOOR.\" There isn't a door. ...I've opened it anyway. I wiped my FEET."))
+	p.put("sign", 13.2, 11.8, 0, {"t": "PLEASE USE\nTHE DOOR", "w": 0.9, "h": 0.5, "y": 0.6, "px": 0.12}, u("wl_mimedoor", "A sign", "\"PLEASE USE THE DOOR.\" There isn't a door. ...I've opened it anyway. I wiped my feet."))
 	p.spots = {"in": Vector3(25.4, 0, 11.4), "east": Vector3(38.0, 0, 9.0), "west": Vector3(12.6, 0, 9.0), "tin": Vector3(46.6, 0, 7.0)}
 
 
@@ -151,10 +151,10 @@ static func hollow(p: Place) -> void:
 	for q: Array in [["buddy", 15.0, 6.6, 0], ["princess", 11.8, 8.0, 40], ["gravy", 10.6, 11.6, 80], ["business", 18.4, 8.2, 320], ["clerk", 19.6, 11.8, 285]]:
 		p.put("ws_dog_" + q[0], q[1], q[2], q[3], {}, u("ws_dog_" + q[0], {"buddy": "Buddy", "princess": "Princess", "gravy": "Gravy", "business": "Mr. Business", "clerk": "The Clerk"}[q[0]], "", {"reach": 1.5}))
 	for i in 3: p.put("ws_dogdish", 21.6 + i * 0.7, 9.4 + i * 0.5, 0, {"n": i}, u("wl_dish", "Refreshments", "Three bowls. \"WATER.\" \"WATER.\" \"TOILET.\" That's the good stuff.", {"free": true}) if i == 1 else {"free": true})
-	p.put("doghouse", 22.6, 13.8, 300, {}, u("wl_doghouse", "The archive", "Eleven generations of sticks. They're in ORDER."))
+	p.put("doghouse", 22.6, 13.8, 300, {}, u("wl_doghouse", "The archive", "Eleven generations of sticks. They're in order."))
 	p.put("ws_trophies", 8.6, 14.6, 40, {}, u("ws_lost", "Things that have been buried", "", {"reach": 1.7}))
 	p.put("pole", 12.0, 4.4, 0, {"t": "MISSING:\nTHE BALL"}, u("wl_dogpole", "The bulletin board", "It isn't for reading. He's... signing it."))
-	p.put("hydrant", 18.6, 4.8, 0, {}, u("wl_hydrant", "A hydrant", "It's got a plaque. It's a MEMORIAL. I took my hat off. ...I put it back ON."))
+	p.put("hydrant", 18.6, 4.8, 0, {}, u("wl_hydrant", "A hydrant", "It's got a plaque. It's a memorial. I took my hat off. ...I put it back on."))
 	p.spots = {"in": Vector3(15.0, 0, 21.4), "ring": Vector3(15.0, 0, 12.6)}
 
 
@@ -187,7 +187,7 @@ static func cave(p: Place) -> void:
 	p.put("ws_arrow", 16.0, 10.8, 90, {"glow": 1.6, "t": "CLUBHOUSE"}, {"free": true})
 	for q: Array in [[8.4, 12.6, "8affc8"], [22.4, 13.6, "8affc8"], [16.0, 12.8, "8affc8"], [16.0, 8.0, "8affc8"]]: p.put("bulb", q[0], q[1], 0, {"lc": q[2], "e": 0.35, "r": 4.0}, {"free": true})
 	# the spiders, who are nice
-	p.put("ws_spiderhome", 6.4, 5.0, 0, {}, u("wl_spiders", "Four spiders, sitting down", "They've got chairs. They've got a TABLE. They stopped talking when I came in."))
+	p.put("ws_spiderhome", 6.4, 5.0, 0, {}, u("wl_spiders", "Four spiders, sitting down", "They've got chairs. They've got a table. They stopped talking when I came in."))
 	p.put("ws_kidnote", 8.6, 4.14, 0, {"t": "CASE 1\nWHO TAKES THE SOCKS?\nTHE DRYER. I SAT IN\nTHERE AND WAITED.", "px": 0.1}, u("ws_case1", "A note, pinned up", "", {"free": true, "reach": 1.9}))
 	p.put("bulb", 6.4, 7.4, 0, {"lc": "ffc0a0", "e": 0.7, "r": 5.0}, {"free": true})
 	p.put("crate", 4.0, 8.4, 20)
@@ -231,7 +231,7 @@ static func meeting(p: Place) -> void:
 	p.put("chair", 5.6, 6.4, 90, {}, {"free": true})
 	p.put("ws_weight", 8.3, 6.3, 20, {}, u("ws_weight", "The paperweight", "", {"free": true, "y": 0.79, "reach": 1.9}))
 	p.put("podium", 14.8, 3.2, 320, {}, u("wl_flip", "A flip chart, sort of", "\"SYNERGY\". It's been crossed out. Under it, it says \"FRANK\"."))
-	p.put("counter", 3.0, 2.5, 0, {"on": "coffee"}, u("wl_urn", "Coffee", "It isn't hot. It isn't cold. It's got a SKIN. It's got a skin on the skin."))
+	p.put("counter", 3.0, 2.5, 0, {"on": "coffee"}, u("wl_urn", "Coffee", "It isn't hot. It isn't cold. It's got a skin. It's got a skin on the skin."))
 	p.put("clock", 9.4, 2.06, 0, {}, u("wl_meetclock", "The clock", "It stopped at five to five. In 1978. They're all still looking at it."))
 	p.put("window", 12.6, 2.05, 0, {}, {"free": true})
 	p.put("plant", 16.2, 9.9)

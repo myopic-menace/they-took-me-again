@@ -89,7 +89,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"n_desk": func() -> void:
 			g.lock()
-			await say("Norb", "\"N.P. WAS HERE.\" ...\"N.P. IS STILL HERE.\" I wrote that in DETENTION.")
+			await say("Norb", "\"N.P. WAS HERE.\" ...\"N.P. IS STILL HERE.\" I wrote that in detention.")
 			await say("Mr. Moss", "Pencils up. It's a pop quiz.")
 			await say("Norb", "What's it on?")
 			await say("Mr. Moss", "Everything.")
@@ -111,7 +111,7 @@ func steps() -> Array:
 		"on": {"n_locker": func() -> void:
 			await g.play(Combo.new())
 			g.lock()
-			await say("Norb", "I'm in. Oh, no. It's PRESERVED.")
+			await say("Norb", "I'm in. Oh, no. It's preserved.")
 			await say("Norb", "One pair of gym shorts. Still folded. One tender. Still crisp. How is that... never mind. I'll have it later.")
 			await say("Norb", "And a letter. It's in my handwriting. \"To me. When I'm old. If they've gotten me.\"")
 			var i := await g.ask(["Read it", "Read it, but suspiciously", "Smell it first"])
@@ -134,7 +134,7 @@ func steps() -> Array:
 			if G.did("n_tray"):
 				g.bark("He's given me five. The rule's three. He winked.")
 				return
-			await g.talk([["Mr. Moss", "Next. Tenders, or tenders?"], ["Norb", "...Aren't you my teacher?"], ["Mr. Moss", "Teacher's gone home. I'm lunch."], ["Norb", "You've got the same MUSTACHE."], ["Mr. Moss", "It's a popular mustache. Keep the line moving."], ["Norb", "I'm the only one IN it."]])
+			await g.talk([["Mr. Moss", "Next. Tenders, or tenders?"], ["Norb", "...Aren't you my teacher?"], ["Mr. Moss", "Teacher's gone home. I'm lunch."], ["Norb", "You've got the same mustache."], ["Mr. Moss", "It's a popular mustache. Keep the line moving."], ["Norb", "I'm the only one IN it."]])
 			s.done("n_tray"),
 		"@Brad": func() -> void: await g.talk([["Brad", "Uh. This table's for guys who lift, bro."], ["Regular Steve", "I HAVE LIFTED A LAMP."], ["Brad", "...Steve's in. You can have the end, if you want. Nobody ever takes the end."], ["Norb", "I'll think about it."]]),
 		"@Dot": func() -> void: await g.talk([["Dot", "I'm writing a poem. \"Pump four. There is no more.\""], ["Norb", "That's beautiful, Dot."], ["Dot", "It's a stock report."]]),
@@ -184,7 +184,7 @@ func steps() -> Array:
 			await say("Norb", "Is it over? Am I dead? Is my hat all right?")
 			await say("Mr. Moss", "You're standing up." if n > 0.5 else "You're lying down. But you're lying down in the room.")
 			await say("Norb", "...I did gym.")
-			await say("Zib", "You did GYM! I also did gym! I was hit nine times! I LOVE it!")
+			await say("Zib", "You did GYM! I also did gym! I was hit nine times! I love it!")
 			await say("Brad", "Nice arm, bro. For, like, a coat with a man in it.")
 			await say("Mr. Moss", "One credit. Come and see the principal. He'll sign it off.")
 			g.hush()
@@ -255,7 +255,7 @@ func steps() -> Array:
 			await say("Mr. Moss", "Class of 2002. Norbert Plunkett. One credit. Gym.")
 			await say("Mr. Moss", "He'd like to say a few words. I've asked him to keep it under an hour.")
 			var i := await g.ask(["\"I'd like to thank me.\"", "\"The truth is in THIS ROOM.\"", "\"...I didn't prepare anything.\""])
-			await say("Norb", ["I'd like to thank me. I did most of it. In the LAST FOUR HOURS.", "The truth's in this room! It's in ALL of us! It's mostly in ME!", "I didn't prepare anything. I've been saying that for sixteen years."][i])
+			await say("Norb", ["I'd like to thank me. I did most of it. In the LAST FOUR HOURS.", "The truth's in this room! It's in all of us! It's mostly in ME!", "I didn't prepare anything. I've been saying that for sixteen years."][i])
 			await say("Norb", "I used to have my lunch in the boiler room. I thought it was because nobody wanted me at the table.")
 			await say("Norb", "It turns out, nobody knew where I was.")
 			await say("Norb", "So. If anybody's in a boiler room. Come out. There's tenders.")
@@ -263,7 +263,7 @@ func steps() -> Array:
 			await g.wait(0.6)
 			await say("Gus", "...That was good. Short.")
 			await say("Mr. Moss", "Turn your tassel, son.")
-			await say("Norb", "It's a HAT. You don't TURN a hat. You TIP it.")
+			await say("Norb", "It's a hat. You don't TURN a hat. You tip it.")
 			g.hush()
 			Sound.play("win")
 			g.stage.flash(0.5) if g.stage.has_method("flash") else null
@@ -296,7 +296,7 @@ class Exam extends Mini:
 	## Everything has a right answer. These aren't them.
 	const ASK := [
 		["What is the capital of Ohio?", [["O", "Technically true. I hate it."], ["Mom's house", "I'll allow it."], ["That's what they WANT you to think", "Who? Who, Plunkett?"]]],
-		["A train leaves at 4:00. Another leaves at 5:00. When do they meet?", [["They're the same train", "...I've checked. You're right."], ["Who's DRIVING?", "Good question. Nobody asked it."], ["When they're ready", "Lovely. Wrong. But lovely."]]],
+		["A train leaves at 4:00. Another leaves at 5:00. When do they meet?", [["They're the same train", "...I've checked. You're right."], ["Who's driving?", "Good question. Nobody asked it."], ["When they're ready", "Lovely. Wrong. But lovely."]]],
 		["What do birds eat?", [["Batteries", "See me."], ["Seeds (as COVER)", "See me again."], ["Whatever they're told", "I've moved your desk away from the window."]]],
 		["Use \"however\" in a sentence.", [["However.", "It IS a sentence. Darn."], ["It's not a fedora, however", "However what?"], ["However did you find me?", "Your coat was in the hall."]]],
 		["What is mitochondria?", [["The powerhouse of the cell", "Everybody gets this one. NOBODY knows why."], ["A village near Cleveland", "Nice people. Bad roads."], ["I'd have to ask my mother", "She said \"the powerhouse of the cell\"."]]],
@@ -402,7 +402,7 @@ class Combo extends Mini:
 	func press() -> void:
 		if ended: return
 		if off() < near_():
-			said = ["Clunk. That's ONE.", "Clunk. I've still GOT it.", "It's OPEN."][got]
+			said = ["Clunk. That's one.", "Clunk. I've still GOT it.", "It's open."][got]
 			got += 1
 			Sound.play("good")
 			if got == 3: end(1.0, 1.2)
@@ -468,7 +468,7 @@ class Dodge extends Mini:
 	var hurt := 0.0
 	var said := "Hands up to catch. Or run. RUN's good."
 	var said_t := 4.0
-	const LOST := ["That's a SANDAL. I was USING that.", "My GLASSES! Everything's a SMUDGE!", "NOT THE HAT!"]
+	const LOST := ["That's a sandal. I was USING that.", "My GLASSES! Everything's a SMUDGE!", "NOT THE HAT!"]
 	const BOX := Rect2(20, 60, 840, 420)
 
 	func matters() -> int: return 2
@@ -518,7 +518,7 @@ class Dodge extends Mini:
 				balls.erase(b)
 				held = true
 				Sound.play("win", -8.0)
-				speak("I CAUGHT it! What do I DO with it? THROW it?")
+				speak("I CAUGHT it! What do I do with it? Throw it?")
 			elif b[0].distance_to(me) < 27 and hurt <= 0.0:
 				balls.erase(b)
 				Sound.play("bad")

@@ -37,7 +37,7 @@ const NOTES := [
 	["J", "Green scarf. Thursday, two o'clock, by the coat. I'll be the one who isn't trying it on. J."]]
 const SAID := ["There's a note. In a pocket. It's not to me. It's to whoever. That's also me.", "Somebody answered. In the same pocket. It's a mail system. It's got no stamps. It's perfect.", "I folded it back up. Same creases. You'd never know.", "It's a cookie tin now. It doesn't talk about the war.",
 	"They're asking questions. That's good technique. I'd have asked about the coat.", "He keeps his hats in a cookie tin. That's... that would work.", "They were in the same room. They were both in the room.", "He was by the toaster. HE WAS BY THE TOASTER.", "She knows. She's put it together from a scarf. She's better than me.",
-	"Thursday. I'm not going to come and look. That's THEIRS. ...I've written down that it's Thursday."]
+	"Thursday. I'm not going to come and look. That's theirs. ...I've written down that it's Thursday."]
 
 
 static func inside(p: Place, x: int, z: int) -> void:
@@ -60,7 +60,7 @@ static func uses(s: Story, id: String) -> bool:
 	match id:
 		"sh_bags": await Shops.work(s, "th", Sort.new(), ["You've put a lamp in with the pants. Somebody's going to try it on.", "That's a good clean pile, sugar. I'll fish the spoon out of the books.", "Not one thing out of place. You've got a gift. I'd have guessed it was the hat."])
 		"sh_recline": await Shops.buy(s, "recline")
-		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be SIX. Somebody's LYING.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, Todd?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the EVIDENCE."]))
+		"sh_mugs": g.bark(Fresh.of(["\"WORLD'S BEST DAD.\" There's six of them. There can't be six. Somebody's lying.", "\"I HATE MONDAYS.\" It doesn't say why. It's scared to.", "This one says \"TODD\". Just \"TODD\". He gave it away. What happened, Todd?", "\"WORLD'S OKAYEST GOLFER.\" That's a man who's looked at the evidence."]))
 		"sh_coat": await _coat(s)
 		"lr_recline": g.bark(Fresh.of(["I leaned back. I can see the ceiling. It's been up there this whole time.", "It's got a lever. I'm not lazy. I'm being operated.", "Whoever had this before me had very good opinions. I can feel them."]))
 		_: return false

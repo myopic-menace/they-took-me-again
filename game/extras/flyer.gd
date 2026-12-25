@@ -174,7 +174,7 @@ static func use(st: Story, id: String) -> bool:
 func read() -> void:
 	var b := box()
 	if not b.get("read", false):
-		await ConCon.new(s).talk([["Norb", "\"WEEKENDS. One thing to do every week. Get a stamp.\" It's in Kiran's writing. It's got a drawing of a van."], ["Norb", "\"Five stamps, you get a hat.\""], ["Norb", "...Go ON."]])
+		await ConCon.new(s).talk([["Norb", "\"WEEKENDS. One thing to do every week. Get a stamp.\" It's in Kiran's writing. It's got a drawing of a van."], ["Norb", "\"Five stamps, you get a hat.\""], ["Norb", "...Go on."]])
 		b["read"] = true
 	if goal().is_empty(): s.g.bark("There's nothing on this week. It says \"RESTING\". The VAN'S resting.")
 	while true:

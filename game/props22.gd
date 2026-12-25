@@ -140,7 +140,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			var c := col if has else Color("e8e4da")
 			m.cyl(v(0, 0, 0), 1.1, 1.15, 2.4, c, 0, 0, 24).cyl(v(0, 2.3, 0), 1.02, 1.02, 0.08, Color("4a2a18"), 0, 0, 24)
 			for i in 6: m.bar(v(-1.05 - sin(i * PI / 6) * 0.65, 0.5 + i * 0.25, 0), v(-1.05 - sin((i + 1) * PI / 6) * 0.65, 0.5 + (i + 1) * 0.25, 0), 0.15, c)
-			m.say(v(0, 1.3, 1.14), v(0, 0, 0), tag if tag else "No. 1 MOM", 0.36, Color("a83a5a"))
+			m.say(v(0, 1.3, 1.14), v(0, 0, 0), tag if tag else "No. 1 Mom", 0.36, Color("a83a5a"))
 			m.box(v(0, 0.45, 1.12), v(0.55, 0.9, 0.08), Color("5a3a24"), 1)
 		"rs_die":
 			m.size = v(1.0, 1.0, 1.0)

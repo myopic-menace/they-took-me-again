@@ -43,7 +43,7 @@ const STORY := {
 	"beige": [
 		["Nobody Saw A Thing", "Midnight. The bank. Six men in masks. And a seventh man, by the plant.", "\"How long's he been there?\" says one. \"Who?\" says another. There's six masks, and nobody's brought a list.", "They're all in handcuffs by page nine. The police thank the plant."],
 		["A Man Of Average Height", "The villain has a sketch of the hero. It's an oval.", "\"It could be ANYBODY!\" he cries. \"It could be ME!\" He arrests himself, to be sure.", "The Beige Avenger has a sandwich. It's cheese. It's fine."],
-		["Enter: MAGENTA", "She's loud. She's bright. She lands on a car. Everybody looks at her.", "So nobody's looking at HIM. They stop four robberies before lunch.", "\"We make a good team,\" says Magenta. \"Sorry, who ARE you?\""],
+		["Enter: MAGENTA", "She's loud. She's bright. She lands on a car. Everybody looks at her.", "So nobody's looking at him. They stop four robberies before lunch.", "\"We make a good team,\" says Magenta. \"Sorry, who ARE you?\""],
 		["Date Night", "He's told her where he'll be sitting. He's told her what he'll be wearing.", "She walks past him six times. He waves. A waiter hangs a coat on him.", "He pays for both dinners, and he leaves a tip. It's fifteen percent. EXACTLY fifteen."],
 		["The Accent Wall", "His nemesis has painted ONE WALL of the city. It's called \"Terracotta Dream\".", "Against it, for the first time ever, you can see him. A child points.", "\"He's just a man,\" says the child. \"Yes,\" says the Avenger. \"That's the whole POWER.\""],
 		["Eggshell", "Magenta comes to the wall. She puts her hand on his. There's a smudge.", "Where they touch, it's a sort of a dusty rose.", "\"I can see you,\" she says. He's got no idea what to do with his face. THE END."]],
@@ -67,14 +67,14 @@ const STORY := {
 		["Swan Lake City", "The new prosecutor's a swan. She's got a neck like a question.", "She tells the court that he was once a swan himself. An ugly one. It's a different duck. It's a different story.", "He says nothing. He's got water on his back. It rolls off."],
 		["The People Vs. The Pond", "They want to fill it in. They want to put up a mattress shop.", "He calls the pond to the stand. They bring it in, in buckets. It takes all morning.", "\"Still waters,\" says the judge, very quietly, and she puts down her gavel."],
 		["Out Of Season", "It's October. There's a man in the gallery with a hat with flaps on.", "Law Duck does the whole summing up from under the table.", "It's his best ever. You can only see the wig."],
-		["Migration", "They all go south in the end. He's got his briefcase. He can't fly with it. He's tried.", "The whole court's come out on the steps. The swan's holding his wig.", "She keeps it. She puts it on. \"Quack,\" she says, to nobody. She MEANS it. THE END."]],
+		["Migration", "They all go south in the end. He's got his briefcase. He can't fly with it. He's tried.", "The whole court's come out on the steps. The swan's holding his wig.", "She keeps it. She puts it on. \"Quack,\" she says, to nobody. She means it. THE END."]],
 	"tales": [
 		["The Extra Stair", "A man goes down to his cellar every night. Twelve stairs. One night, there are thirteen.", "He measures them. He gets a carpenter. The carpenter says, \"It's a nice job, that.\"", "He got used to it. That's the horror. HE GOT USED TO IT."],
 		["Somebody Else's Leftovers", "She lives alone. There's a tub in the fridge. It says \"DAVE\".", "She doesn't know a Dave. She eats it. It's lasagna. It's VERY good.", "The next night, there's a note. \"No problem,\" it says. \"DAVE.\""],
 		["The Polite Knock", "Three knocks at the door. At three in the morning. He doesn't answer.", "\"Sorry,\" says a voice. \"Wrong house.\" The footsteps go away.", "Then, from the CLOSET: \"Was that for me?\""],
 		["It Came From The Lost And Found", "One glove. It's in the box every morning. Whoever takes it brings it back.", "They won't say why. They all say the same thing. \"It holds ON.\"", "The last panel's just the box. It's got TWO gloves in it."],
 		["The Portrait Blinks", "The painting's eyes follow you around the room. Then, one day, they don't.", "They're looking at something behind you.", "It turned out to be a very nice lamp. But he never sat with his back to it again."],
-		["The Reader", "This one's about somebody reading a comic. In a basement. It's late.", "They get to the last picture. They think, \"This is about ME.\"", "It isn't. It's about the fellow standing BEHIND you. THE END."]],
+		["The Reader", "This one's about somebody reading a comic. In a basement. It's late.", "They get to the last picture. They think, \"This is about ME.\"", "It isn't. It's about the fellow standing behind you. THE END."]],
 	"gramp": [
 		["Reboot", "They built him to end all wars. He's eighty now. He's got a cardigan.", "\"GRANDPA, ALIENS!\" says the boy. \"In MY day,\" says Robot Grandpa, \"we had PROPER aliens.\"", "He gets up. It takes nine pages. The aliens wait. They're not animals."],
 		["The Wrong Button", "The laser's on the left arm. Or that's the soup. One of them's the soup.", "The alien queen's covered in minestrone. She's never been so angry. She's never been so warm.", "\"There's more in the elbow,\" says Robot Grandpa."],
@@ -85,7 +85,7 @@ const STORY := {
 	"no": [
 		["You Didn't Notice", "Here's a picture of a park. Gary's in it. He's by the bench.", "Here's the bench again. He's sat down now. You can tell by the pigeon's face.", "\"Nice day,\" says Gary. Nobody answers. It WAS a nice day."],
 		["The Interview", "Three chairs. Two people in suits. One chair that's slightly pulled out.", "\"And where do you see yourself in five years?\" they ask.", "There's a very, very long silence. He got the job. He's still never been paid."],
-		["Gary Fights Crime", "The burglar's looking at a vase. The vase is looking at HIM. It's floating.", "\"Put it back,\" says the vase. The burglar's a priest now.", "It was Gary's vase. It was Gary's house. He's on every page of this one."],
+		["Gary Fights Crime", "The burglar's looking at a vase. The vase is looking at him. It's floating.", "\"Put it back,\" says the vase. The burglar's a priest now.", "It was Gary's vase. It was Gary's house. He's on every page of this one."],
 		["The Birthday", "A cake. One candle. Eleven empty chairs. Or are they? They ARE, though.", "The candle goes out.", "\"I'm not telling you what I wished for,\" says nobody."],
 		["Somebody Else", "Another park. Another bench. This time there are TWO dents in it.", "\"I can't see you,\" says a voice. \"I can't see YOU,\" says Gary.", "The pigeon doesn't know where to look."],
 		["The Wedding", "It's a very expensive photograph of a very empty church.", "Two rings, about four feet off the ground. The minister's looking somewhere in the middle.", "If you hold the last page up to a lamp, there's nothing there. They look so happy. THE END."]],
@@ -101,7 +101,7 @@ const STORY := {
 		["Shh", "She's only got the one power. It goes through walls.", "She shushed an avalanche, in 1971. It went back up.", "In the reading room, a man's opening a bag of chips. One finger at a time. He's been at it since noon."],
 		["The Man Who Folded Corners", "Page 212. Page 340. He's left a trail. He WANTS to be caught.", "\"It's only a corner,\" he says. \"So's this,\" she says, and she puts him in it.", "His cell's got one book in it, and no bookmark. She isn't a monster. She's told him the page."],
 		["Large Print", "Something's been eating the letters. It started with the vowels.", "\"T'S BHND Y,\" says the sign. She's a professional. She TURNS AROUND.", "It's a moth. It's read everything. It only wanted somebody to TALK to. She gives it a card."],
-		["The Restricted Section", "There's a door with a chain on it. Behind it there's another door. Behind that, there's a shelf.", "There's one book on it. It's about HER. There's a bookmark in it. It's at today.", "She doesn't read on. She puts it back where it goes. Under fiction."],
+		["The Restricted Section", "There's a door with a chain on it. Behind it there's another door. Behind that, there's a shelf.", "There's one book on it. It's about her. There's a bookmark in it. It's at today.", "She doesn't read on. She puts it back where it goes. Under fiction."],
 		["Closing Time", "\"The library will close in ten minutes.\" She's said it every night for fifty years.", "Nobody's leaving. They've all come in. The Warlord. The moth. The man with the chips. He's brought her some.", "\"...Fifteen minutes,\" she says. THE END."]],
 	"foot": [
 		["Out Of Focus", "He gets one day off a year. He puts on the good scarf. He's going to town.", "Everybody points. Everybody's got a camera. And every single picture comes out blurry.", "He only wanted one nice one. For his mother."],
@@ -148,7 +148,7 @@ const TOYS := [
 	["gary", "The Invisible Gary", 30, ["26262c", "26262c"], "...Nobody says anything. It's Gary.", "\"I've been here the whole time,\" says a voice.", "I paid thirty dollars for a stand. He's ON it. She said he's on it."],
 	["queen", "The Alien Queen (Soup Damage)", 22, ["6a3a8a", "e8782a"], "\"KNEEL. Not there. That's where the SOUP was.\"", "\"I have ended worlds for less. ...Is there more?\"", "She smells faintly of minestrone. That's a feature."],
 	["knightf", "A Knight With One Line", 12, ["9aa0a6", "6a4a34"], "\"Verily.\"", "\"Verily?\"", "He's got the one line. He's never wasted it."],
-	["goosef", "Goose (Weapon Not Shown)", 16, ["f4f4f0", "e8902a"], "\"Honk.\" Everybody takes one step back.", "The goose has the keys. How has the goose got the keys?", "It says \"AGES 8 AND UP\". It means the GOOSE."],
+	["goosef", "Goose (Weapon Not Shown)", 16, ["f4f4f0", "e8902a"], "\"Honk.\" Everybody takes one step back.", "The goose has the keys. How has the goose got the keys?", "It says \"AGES 8 AND UP\". It means the goose."],
 	["lunchf", "Lunch Lady Supreme", 14, ["f0ece0", "8a3a4a"], "\"You'll have what you're GIVEN.\"", "\"That's not a portion. THAT'S a portion.\"", "She's got a ladle. It's not removable. I've read that it's emotional."],
 	["weather", "The Weatherman (Wrong)", 12, ["3a5a9a", "e8e0d0"], "\"It'll be dry. All week. You've got my WORD.\"", "\"Nobody could have seen this coming. I'm the one who's MEANT to.\"", "He points at things. He's pointing at the damp patch. He's RIGHT for once."],
 	["mimef", "Mime In A Box (No Box)", 14, ["f4f0ec", "1c1a1e"], "(He's opened a door. There's no door. There's a draft.)", "(He's crying. He's leaning on it. It's holding.)", "The box is empty. The box was ALWAYS empty. You pay extra for that."],
@@ -285,7 +285,7 @@ static func place(which: String, p: Place) -> void:
 	p.put("cx_rack", 6.0, 1.45, 0, {}, Places.u("cx_rack", "The rack", "", {"reach": 1.7}))
 	p.put("cx_rack", 8.4, 1.45, 0, {"n": 1}, Places.u("cx_rack2", "The other rack", "", {"reach": 1.7}))
 	p.put("bar", 11.2, 3.8, 0, {"w": 2.6, "c": "3a4a5a", "till": 1, "p": 1})
-	for i in 3: p.put("cx_long", 4.4 + i * 1.6, 4.9, 180, {"n": i}, Places.u("cx_long%d" % i, "A longbox", ["\"DAMAGED.\" By what? By EYES?", "They're in order. There's an order UNDER the order. He's done it by how much they'd miss each other.", "\"A TO B.\" That's the whole box. There's a lot of B."][i]))
+	for i in 3: p.put("cx_long", 4.4 + i * 1.6, 4.9, 180, {"n": i}, Places.u("cx_long%d" % i, "A longbox", ["\"DAMAGED.\" By what? By eyes?", "They're in order. There's an order UNDER the order. He's done it by how much they'd miss each other.", "\"A TO B.\" That's the whole box. There's a lot of B."][i]))
 	p.put("cx_sign", 9.9, 1.06, 0, {}, Places.u("cx_sign", "A sign", "\"LOOK WITH YOUR EYES.\" I was GOING to.", {"free": true}))
 	p.put("stool", 9.6, 3.4, 0)
 	p.put("cx_exit", 1.1, 3.5, 90, {}, Places.u("cx_out", "Out of the truck", "", {"free": true, "reach": 1.6}))
@@ -314,7 +314,7 @@ static func use(s: Story, id: String) -> bool:
 			g.ui.fade(0.0, 0.4)
 			if not box().has("met"):
 				box()["met"] = true
-				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my OWN."], ["Odette", "I worked in a museum for twenty two years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
+				await g.talk([["Odette", "Gloves are on the hook."], ["Norb", "I've got my own."], ["Odette", "I worked in a museum for twenty two years. Nobody ever ran in. Nobody ever said \"FINALLY\"."], ["Odette", "So I bought a truck."], ["Norb", "How much is Detective Ham?"], ["Odette", "Three dollars. He was worth three dollars in 1988. It's been a hard life for both of you."]])
 		"cx_out":
 			Sound.play("door")
 			await g.go("pudding", Vector3(54.0, 0, 36.9), 0.0)
@@ -360,7 +360,7 @@ static func _shop(s: Story, at: int, k_ := "") -> void:
 	else: g.bark(SERIES[last.left(-1)][7])
 	if toys() > 0 and k_ == "" and not Lair.has("case") and not box().has("case"):
 		box()["case"] = true
-		await g.talk([["Odette", "Where will you keep it?"], ["Norb", "In a SAFE place. In my HAND."], ["Odette", "You want a case. With a light in it. Your catalog has one."], ["Norb", "Everybody knows about the catalog?"]])
+		await g.talk([["Odette", "Where will you keep it?"], ["Norb", "In a SAFE place. In my hand."], ["Odette", "You want a case. With a light in it. Your catalog has one."], ["Norb", "Everybody knows about the catalog?"]])
 	if medal("cx_all") and "cx_beanie" not in G.owned: await s._new_hat("cx_beanie")
 	G.save()
 
@@ -380,7 +380,7 @@ static func _read(s: Story) -> void:
 		await g.play(Reader.new({"id": pick}))
 		G.nerve = minf(1.0, G.nerve + 0.15)
 		if first: Traits.learn("sit", 1.0)
-		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the same.", "And that's IT? That's how it ENDS? ...It's perfect. I'm FURIOUS.", "I need to go and stand somewhere.", "He SAID he'd come back. It's right there in the bubble.", "I've got a theory about page nine. I've got nobody to tell. I'll tell everybody.", "To be continued. They've always got to do that. I've got a life to live, in between."]))
+		if first and pick.ends_with("6"): g.bark(Fresh.of(["I've closed it. I've opened it again. It ends the same.", "And that's IT? That's how it ends? ...It's perfect. I'm furious.", "I need to go and stand somewhere.", "He SAID he'd come back. It's right there in the bubble.", "I've got a theory about page nine. I've got nobody to tell. I'll tell everybody.", "To be continued. They've always got to do that. I've got a life to live, in between."]))
 		if g.robot: return
 
 
@@ -427,7 +427,7 @@ static func _case(s: Story) -> void:
 	l.append(["Norb", "%s: %s" % [c[0][0], c[0][2]]])
 	l.append(["Norb", "And from behind the sock, %s: %s" % [c[2][0], c[2][1] if randf() < 0.5 else c[2][2]]])
 	l.append(["Norb", Fresh.of(TWIST) % c.pick_random()[0]])
-	if n % 3 == 2: l += [["Mom", "Who's down there with you, hon?"], ["Norb", "NOBODY, Mother. It's a TABLE READ."], ["Mom", "Well, the horse was very good."]] if c.any(func(q: Array) -> bool: return "Horse" in q[0]) else [["Mom", "I liked the ending, sweetie!"], ["Norb", "It's a CLOSED REHEARSAL, Mother!"]]
+	if n % 3 == 2: l += [["Mom", "Who's down there with you, hon?"], ["Norb", "Nobody, Mother. It's a TABLE READ."], ["Mom", "Well, the horse was very good."]] if c.any(func(q: Array) -> bool: return "Horse" in q[0]) else [["Mom", "I liked the ending, sweetie!"], ["Norb", "It's a CLOSED REHEARSAL, Mother!"]]
 	await g.talk(l)
 	if n + 1 <= 5: Traits.learn("talk", 2.0)
 	G.save()
@@ -833,7 +833,7 @@ class Rack extends Mini:
 	var said := "Look with your eyes."
 	## What she says, and then what her sister in the shop says instead
 	const LINES := {
-		"hi": ["Look with your eyes.", "ROLL up! Look with your HANDS! Look with your ELBOWS!"],
+		"hi": ["Look with your eyes.", "Roll up! Look with your HANDS! Look with your ELBOWS!"],
 		"got": ["You have that one. I remember the way you held it.", "You've got that one, sweetheart! I'll sell it to you twice, I've no SHAME!"],
 		"poor": ["That's more than you've got. I can hear it. It's mostly pennies.", "You don't have it! I can tell! I used to guess people's WEIGHT!"],
 		"deaf": ["I've gone deaf. It's the full price, until the rack changes.", "The clown's gone HOME, sweetheart! Full price, till the rack changes!"],

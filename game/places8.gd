@@ -42,7 +42,7 @@ static func _gate(p: Place) -> void:
 	p.block(Vector3(41.1, 0, 47.4), Vector3(0.6, 1, 0.6))
 	p.put("stop", 43.4, 50.0, 0, {}, u("fairbus", "Bus stop"))
 	p.put("bench", 45.8, 49.8, 0)
-	p.put("ticketbooth", 46.6, 46.4, 0, {}, u("fairtickets", "Ticket booth", "\"ADULTS $4. CHILDREN $2. NORBERT: FREE.\" ...Why? What do they WANT?", {"reach": 1.8}))
+	p.put("ticketbooth", 46.6, 46.4, 0, {}, u("fairtickets", "Ticket booth", "\"ADULTS $4. CHILDREN $2. NORBERT: FREE.\" ...Why? What do they want?", {"reach": 1.8}))
 	p.put("cornstook", 33.6, 48.0)
 	p.put("cornstook", 42.4, 48.0)
 	p.put("pumpkins", 43.6, 47.4, 0, {}, u("fairpumpkins", "Pumpkins", "One of them's been carved to look like me. It's got better posture."))
@@ -57,7 +57,7 @@ static func _gate(p: Place) -> void:
 static func _midway(p: Place) -> void:
 	p.put("fairstall", 14.0, 17.6, 0, {"t": "HAT A GNOME", "c": "3a7a5a", "of": "gnomes"}, u("toss", "Hat A Gnome", "Six rings. Five gnomes. \"EVERYONE'S A WINNER.\" Nobody's ever won.", {"reach": 2.0}))
 	p.put("hatcrate", 11.8, 19.0, 10, {}, u("hatcrate", "Crate of hats", "A CRATE of fedoras. This is what Heaven's got in the stock room."))
-	p.put("fairstall", 20.0, 17.6, 0, {"t": "WIN A FISH", "c": "3a5a9a", "of": "fish"}, u("fishgame", "Win A Fish", "Forty goldfish in forty bowls. They're all looking at the same thing. ...It's me. They're looking at ME.", {"reach": 2.0}))
+	p.put("fairstall", 20.0, 17.6, 0, {"t": "WIN A FISH", "c": "3a5a9a", "of": "fish"}, u("fishgame", "Win A Fish", "Forty goldfish in forty bowls. They're all looking at the same thing. ...It's me. They're looking at me.", {"reach": 2.0}))
 	p.put("weighscale", 26.6, 17.6, 0, {}, u("weighscale", "The scale", "It goes up to \"OOF\"."))
 	p.put("sign", 24.6, 17.2, 0, {"t": "I GUESS\nYOUR WEIGHT\nYOUR AGE\nYOUR SECRETS", "w": 1.7, "h": 1.7, "px": 0.26, "y": 0.4, "c": "5a2a5a", "tc": "ffe08a"}, u("guesssign", "Sign", "\"YOUR SECRETS\" is in much smaller letters."))
 	p.put("fairstall", 46.6, 17.6, 0, {"t": "TENDER ON A STICK", "c": "a8432e", "of": "sticks"}, u("sticks", "Tender On A Stick", "It's a tender. On a stick. It's got a handle. This is the moon landing. The REAL one.", {"reach": 2.0}))
@@ -107,7 +107,7 @@ static func _tents(p: Place) -> void:
 	p.door(11, 37, 0, {"id": "butterdoor", "name": "The Butter Room", "c": "e0c860"})
 	p.window(7, 37, 0, 2)
 	p.put("board", 11.4, 37.1, 0, {"t": "THE BUTTER ROOM", "w": 5.4, "c": "e0c860", "tc": "5a4010"}, {"free": true})
-	p.put("butternorb", 10.4, 30.6, 0, {}, u("butternorb", "Butter sculpture", "It's ME. In butter. They've been generous with the chin.", {"reach": 2.0}))
+	p.put("butternorb", 10.4, 30.6, 0, {}, u("butternorb", "Butter sculpture", "It's me. In butter. They've been generous with the chin.", {"reach": 2.0}))
 	p.put("buttercow", 6.8, 31.0, 30, {}, u("buttercow", "Butter cow", "Last year's cow. She's been licked."))
 	p.put("fridge", 12.2, 28.5, 0, {"c": "d8e0e4"}, u("butterfridge", "Refrigerator", "Two hundred pounds of butter, in beige paper. BEIGE."))
 	p.put("counter", 13.8, 28.4, 0)
@@ -138,7 +138,7 @@ static func _spook(p: Place) -> void:
 static func _stage(p: Place) -> void:
 	p.put("bandstand", 60.4, 40.8, 0, {}, {"free": true})
 	p.put("board", 60.4, 39.22, 0, {"t": "PUDDING FALLS HARVEST FAIR", "w": 8.6, "y": 2.4, "h": 0.8, "px": 0.44, "c": "2a4a3a", "tc": "ffe08a"}, {"free": true})
-	p.put("podium", 60.4, 41.8, 180, {}, u("fairpodium", "Podium", "There's a mic. It's on. Anybody could say ANYTHING.", {"reach": 1.7}))
+	p.put("podium", 60.4, 41.8, 180, {}, u("fairpodium", "Podium", "There's a mic. It's on. Anybody could say anything.", {"reach": 1.7}))
 	for z: float in [46.0, 48.0]:
 		for x: float in [55.6, 58.8, 62.0, 65.2]:
 			p.put("baleblock", x, z)

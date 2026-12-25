@@ -46,7 +46,7 @@ const PASSING := {
 }
 const SAYS := {
 	"Mrs. Pruitt": [
-		[["Mrs. Pruitt", "Norbert. I had you in kindergarten."], ["Norb", "I remember, Mrs. Pruitt."], ["Mrs. Pruitt", "You asked who was watching the class pet. I said you were. You said, \"And who's watching ME?\""], ["Norb", "You never ANSWERED."]],
+		[["Mrs. Pruitt", "Norbert. I had you in kindergarten."], ["Norb", "I remember, Mrs. Pruitt."], ["Mrs. Pruitt", "You asked who was watching the class pet. I said you were. You said, \"And who's watching ME?\""], ["Norb", "You never answered."]],
 		[["Mrs. Pruitt", "You wouldn't nap. Twenty two children asleep, and one sitting up with a clipboard."], ["Norb", "Somebody had to."]],
 		[["Mrs. Pruitt", "I kept your drawing. \"My Family And The Van Outside.\""], ["Norb", "Did you ever find out about the van?"], ["Mrs. Pruitt", "It was the milkman, dear."], ["Norb", "That's what it SAID on it."]],
 		[["Mrs. Pruitt", "That's my old maple, down there. The children say it's got a club in it."], ["Norb", "I know. I STARTED it."], ["Mrs. Pruitt", "Then you'll know the password."], ["Norb", "...It's been a while."]],
@@ -54,20 +54,20 @@ const SAYS := {
 	"Craig From School": [
 		[["Craig From School", "Norb! We were lab partners. You set fire to the sink."], ["Norb", "It was already on fire. I just NOTICED it."]],
 		[["Craig From School", "I've got a mortgage now. And a gutter guy."], ["Norb", "You've got a guy for gutters?"], ["Craig From School", "You've got to, with gutters."], ["Norb", "What do they know, Craig?"]],
-		[["Craig From School", "You still in your mom's basement?"], ["Norb", "It's a headquarters."], ["Craig From School", "Is it warm?"], ["Norb", "It's by the BOILER."], ["Craig From School", "...Man."]],
+		[["Craig From School", "You still in your mom's basement?"], ["Norb", "It's a headquarters."], ["Craig From School", "Is it warm?"], ["Norb", "It's by the boiler."], ["Craig From School", "...Man."]],
 		[["Craig From School", "I never got into that club of yours. I stood under that tree for an hour."], ["Norb", "Did you say the password?"], ["Craig From School", "I said \"please\"."], ["Norb", "...That would've been a good one."]],
 		[["Craig From School", "If you ever need somebody to hold a flashlight. I'm just saying. I'm free most of... all of it."]]],
 	"Jogging Janice": [
-		[["Jogging Janice", "Can't stop! Last lap!"], ["Norb", "You've STOPPED."], ["Jogging Janice", "I'm jogging on the INSIDE!"]],
+		[["Jogging Janice", "Can't stop! Last lap!"], ["Norb", "You've stopped."], ["Jogging Janice", "I'm jogging on the INSIDE!"]],
 		[["Norb", "How many laps is it?"], ["Jogging Janice", "One! It's always just one more!"], ["Norb", "That's how they GOT me. With tenders."]],
-		[["Norb", "What are you running from?"], ["Jogging Janice", "My forties!"], ["Norb", "Are they GAINING?"], ["Jogging Janice", "I'm fifty two! I've LAPPED them!"]],
+		[["Norb", "What are you running from?"], ["Jogging Janice", "My forties!"], ["Norb", "Are they gaining?"], ["Jogging Janice", "I'm fifty two! I've LAPPED them!"]],
 		[["Jogging Janice", "There's a chalk hat on Waffle Street! I jump over it! Every lap!"], ["Norb", "What does it say?"], ["Jogging Janice", "I don't know! I'm always in the AIR!"]],
 		[["Jogging Janice", "This is it! Last one! See you in nine minutes!"]]],
 	"The Paper Kid": [
 		[["The Paper Kid", "Paper, mister?"], ["Norb", "What's the news?"], ["The Paper Kid", "I just throw it."]],
 		[["Norb", "I had this route. For a day."], ["The Paper Kid", "You're HIM? They still talk about you. You read everybody theirs. Through the mail slot."], ["Norb", "They needed to know."]],
 		[["The Paper Kid", "You've got to watch number four. He throws it back."], ["Norb", "Every day?"], ["The Paper Kid", "We've got a real good rally going."]],
-		[["The Paper Kid", "Some kid's drawn hats on the sidewalk. One on every street. They've got words by them."], ["Norb", "What words?"], ["The Paper Kid", "I'm in a hurry, mister. I read HEADLINES."]],
+		[["The Paper Kid", "Some kid's drawn hats on the sidewalk. One on every street. They've got words by them."], ["Norb", "What words?"], ["The Paper Kid", "I'm in a hurry, mister. I read headlines."]],
 		[["The Paper Kid", "Thirty one houses. Forty papers. I don't ask."]]],
 	"Man With A Leash": [
 		[["Norb", "There's nothing on the end of that."], ["Man With A Leash", "He's gone on ahead."], ["Norb", "How far?"], ["Man With A Leash", "It's a long leash. It WAS a long leash."]],
@@ -128,7 +128,7 @@ const YARDS := {
 	"nb_golf": ["A golf hole", ["One hole. With a windmill. I'd have started with the HOLE too.", "\"PAR 9.\" It's six feet. So something happens in the middle."]],
 	"nb_fire": ["A fire pit", ["Four stumps, and one's got a cushion. So that's who's in charge.", "There's a marshmallow on a stick. Somebody LEFT it. I don't know what could make a person do that."]],
 	"nb_topiary": ["A hedge. It's a hat", ["Somebody's cut a hedge into a fedora. I don't know who you are. But I know who you are.", "It needs a trim. Along the brim. ...I'm not going to touch it. You don't touch a man's hat."]],
-	"nb_drums": ["A drum kit", ["\"BY REQUEST.\" It doesn't say who asked for it to be OUTSIDE.", "I hit it. Once. ...Every curtain on the street moved."]],
+	"nb_drums": ["A drum kit", ["\"BY REQUEST.\" It doesn't say who asked for it to be outside.", "I hit it. Once. ...Every curtain on the street moved."]],
 	"nb_croquet": ["Croquet", ["Six little gates, and nothing's keeping anything in.", "There's a scorecard. \"GRANDMA 41. EVERYBODY ELSE.\" It just stops."]],
 	"nb_pumpkin": ["A pumpkin", ["That's a big one. It's got its own blanket.", "There's a chart on a stick. \"HIM. DAY 90.\" They've stopped calling it a pumpkin."]],
 	"nb_robot": ["A robot, out of boxes", ["He's cardboard. He's got a dial that goes from \"GOOD\" to \"BEDTIME\".", "Somebody's turned the dial. He's nearly at bedtime."]],
@@ -162,7 +162,7 @@ static func street(p: Place) -> void:
 	p.put("nb_maple", t.x, t.y, 0, {}, u("nb_maple", "The maple", "", {"reach": 2.6}))
 	_crown = p.put("nb_crown", t.x, t.y, 0, {}, {"free": true}) as MeshInstance3D
 	_open = false
-	p.put("nb_rules", t.x + 3.0, t.y + 3.0, 0, {}, u("nb_rules", "The club rules", ["\"CLUB. PASSWORD ONLY. THE HATS KNOW IT. ONE ON EVERY STREET. READ THEM FROM THE TOP OF TOWN TO THE BOTTOM.\"", "\"NO TELLING. NO SHOES. BRING SNACKS.\" ...That's my SPELLING."]))
+	p.put("nb_rules", t.x + 3.0, t.y + 3.0, 0, {}, u("nb_rules", "The club rules", ["\"CLUB. PASSWORD ONLY. THE HATS KNOW IT. ONE ON EVERY STREET. READ THEM FROM THE TOP OF TOWN TO THE BOTTOM.\"", "\"NO TELLING. NO SHOES. BRING SNACKS.\" ...That's my spelling."]))
 	for q: Array in [[-4.6, 2.4, 200.0], [4.6, 0.4, 250.0]]:
 		if Biscuit._free(p, t.x + q[0], t.y + q[1], 0.7): p.put("bench", t.x + q[0], t.y + q[1], q[2])
 	p.put("bsc_stone", CHALK.g[1], CHALK.g[2], 0, {"n": 0}, {"free": true, "s": 2.2})
@@ -472,13 +472,13 @@ static func _shout(s: Story) -> void:
 	if num("up") > 0:
 		var n := num("again")
 		box().again = n + 1
-		await g.talk([[["Norb", "It's the FOUNDER."], [UPTHERE, "We know. We can see the hat."]], [[UPTHERE, "We voted. You can come to meetings."], ["Norb", "When are they?"], [UPTHERE, "Bedtime."]], [["Norb", "Anything to REPORT?"], [UPTHERE, "Bird."], ["Norb", "Good work."]]][n % 3])
+		await g.talk([[["Norb", "It's the founder."], [UPTHERE, "We know. We can see the hat."]], [[UPTHERE, "We voted. You can come to meetings."], ["Norb", "When are they?"], [UPTHERE, "Bedtime."]], [["Norb", "Anything to report?"], [UPTHERE, "Bird."], ["Norb", "Good work."]]][n % 3])
 		return
 	var n := words()
 	if n == 0:
 		var t := num("tried")
 		box().tried = t + 1
-		await g.talk([[["Norb", "Hello? That's MY tree."], [UPTHERE, "Password."], ["Norb", "I BUILT that. I was SEVEN."], [UPTHERE, "That's not it."]], [[UPTHERE, "Password."], ["Norb", "I'm thinking."], [UPTHERE, "It's on the hats. It says on the sign."]]][mini(t, 1)])
+		await g.talk([[["Norb", "Hello? That's MY tree."], [UPTHERE, "Password."], ["Norb", "I BUILT that. I was seven."], [UPTHERE, "That's not it."]], [[UPTHERE, "Password."], ["Norb", "I'm thinking."], [UPTHERE, "It's on the hats. It says on the sign."]]][mini(t, 1)])
 		return
 	if n < 5:
 		var got := CHALK.keys().filter(func(k: String) -> bool: return num("m_" + k) > 0).map(func(k: String) -> String: return CHALK[k][0])
@@ -493,13 +493,13 @@ static func _shout(s: Story) -> void:
 		return
 	box().up = 1
 	Sound.play("item")
-	await g.talk([[UPTHERE, "..."], [UPTHERE, "That's... that's it."], ["Norb", "I WROTE it."], [UPTHERE, "Are you the founder? There's a picture of him. He's got a colander on."], ["Norb", "It's a HELMET."]])
+	await g.talk([[UPTHERE, "..."], [UPTHERE, "That's... that's it."], ["Norb", "I WROTE it."], [UPTHERE, "Are you the founder? There's a picture of him. He's got a colander on."], ["Norb", "It's a helmet."]])
 	g.lock()
 	await g.ui.fade(1.0, 0.6 if not g.robot else 0.01)
 	Sound.play("step", -4.0, 0.7)
 	g.loose()
 	await g.talk([["Norb", "It's smaller than it was. ...No. It's EXACTLY the same. I measured it."],
-		["Norb", "My chart's still up. \"SUSPICIOUS THINGS SEEN. BIRD. BIRD. OTHER BIRD.\" Somebody's carried it ON. There's nine hundred birds."],
+		["Norb", "My chart's still up. \"SUSPICIOUS THINGS SEEN. BIRD. BIRD. OTHER BIRD.\" Somebody's carried it on. There's nine hundred birds."],
 		["Norb", "And the list of members. It just said \"NORB\", when I left it. It's covered the whole WALL now."],
 		[UPTHERE, "It's thirty years of us. You're at the top. Founders get the hat. It's in the rules."],
 		["Norb", "Who wrote the rules?"], [UPTHERE, "YOU did."]])

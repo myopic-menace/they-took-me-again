@@ -36,7 +36,7 @@ static func all() -> Array:
 		["Things on walls", Prints.found(), Prints.LIST.size(), "Posters, ads, magazines. Even in places he only goes once.", "Read what's on a wall."],
 		["Notices", Notices.settled(), Notices.LIST.size(), "People answer each other. Come back later.", "Two people in town are arguing, by notice."],
 		["Radio stations", OnAir.found(), OnAir.STATIONS.size(), "Turn the dial slowly. Some stations are only a sliver wide.", "There's a radio in the basement."],
-		["Experiments", Study.learned(), Study.LIST.size(), "There's a mat on the lawn. It says WELCOME.", "It turns up on the lawn, later on."],
+		["Experiments", Study.learned(), Study.LIST.size(), "There's a mat on the lawn. It says welcome.", "It turns up on the lawn, later on."],
 		["Neighbors' stories", told, tales, _tale(), "Stop and say hello to people. Then do it again another time."],
 		["What the town built", Town.ASKS.filter(func(a: Dictionary) -> bool: return int(Town.box().get(a.id, 0)) >= 2).size(), Town.ASKS.size(), "Somebody'll ask him what he thinks. Give them time to build it.", "Sooner or later, somebody will ask him what he thinks."],
 		["Snack recipes", Snacks.made(), Snacks.RECIPES.size(), "Three things in a bowl. The table's got clues.", "There's a table in the basement with a bowl on it."],

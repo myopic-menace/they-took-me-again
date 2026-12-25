@@ -36,7 +36,7 @@ static func con(p: Place) -> void:
 	p.put("board", 6.0, 12.1, 0, {"t": "SKIN & THINGS", "w": 4.4, "c": "8a3a5a", "tc": "ffe8d0"}, {"free": true})
 	p.put("mannequin", 4.4, 14.0, 20)
 	p.put("mannequin", 6.4, 13.8, 340)
-	p.put("conbooth", 20.0, 14.0, 0, {"t": "DO HUMANS\nHAVE KNEES?", "c": "5a8a7a"}, u("kneebooth", "Knee booth", "\"DO HUMANS HAVE KNEES?\" I showed him one. He asked if there was ANOTHER.", {"reach": 1.7}))
+	p.put("conbooth", 20.0, 14.0, 0, {"t": "DO HUMANS\nHAVE KNEES?", "c": "5a8a7a"}, u("kneebooth", "Knee booth", "\"DO HUMANS HAVE KNEES?\" I showed him one. He asked if there was another.", {"reach": 1.7}))
 	p.put("conbooth", 23.6, 14.0, 0, {"t": "FLAT EARTH\nSOCIETY", "c": "7a5a9a"}, u("flatbooth", "Flat Earth booth", "They think the Earth's a casserole dish. I tried to argue. Then I thought about it for a while.", {"reach": 1.7}))
 	p.put("conbooth", 27.2, 14.0, 0, {"t": "HUMAN\nSOUNDS", "c": "a8703a"}, u("soundbooth", "Sound booth", "\"Genuine human sounds.\" Track nine's my mother. Track ten's ME, asking for a sandwich.", {"reach": 1.7}))
 	p.put("conbooth", 41.0, 20.0, 0, {"t": "BLAD\nDEBUNKS", "c": "a83a3a"}, u("hoaxbooth", "Blad's booth", "There's one on every planet.", {"reach": 1.7}))

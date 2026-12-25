@@ -21,7 +21,7 @@ const MORE := {"sh_bins": ["There's a scoop. I put a scoop in, and I scooped. It
 	"sh_scale": ["There's one for a \"Current Resident\". That's everybody. That's a very POPULAR man."], "sh_boxwall": ["They've all got little windows, so that you can see you don't have any mail."],
 	"sh_pills": ["There's a bottle up there with no label. He knows what it is. He says it's the glue for the labels."], "sh_block": ["He's folded down the corner on every page where somebody lies. It's nearly all corners."],
 	"sh_slicer": ["He weighs his thumb first, and takes it off the total. He's the only honest thumb in town."], "sh_gramo": ["You have to wind it. It's a man, laughing, and he only laughs if you WORK for it."],
-	"sh_dresser": ["There's one drawer that won't open. Tilda says that's what it's for."], "sh_chairs": ["One of them's got \"MINE\" cut in the bottom. It didn't say WHOSE. That's a mystery with four legs."],
+	"sh_dresser": ["There's one drawer that won't open. Tilda says that's what it's for."], "sh_chairs": ["One of them's got \"MINE\" cut in the bottom. It didn't say whose. That's a mystery with four legs."],
 	"sh_pawned": ["There's a trophy for bowling. It says \"MOST IMPROVED\". Then he stopped. I'd like to know what happened."], "sh_glass": ["There's a ring with \"FOREVER\" inside. It's twelve dollars."],
 	"sh_kit": ["A bucket, a smaller bucket, and one to carry the buckets. The Army's thought about buckets."], "sh_boxes2": ["Mabel says there's a diorama in every one. It just hasn't been MADE yet."],
 	"sh_bolts": ["This one's called \"Dove\". This one's \"Stone\". This one's \"Regret\"."], "sh_dryers": ["Somebody's left a sheet in there. It's either very warm, or it's a very relaxed ghost."],

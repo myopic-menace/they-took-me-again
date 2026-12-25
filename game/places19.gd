@@ -35,7 +35,7 @@ static func ohioland(p: Place) -> void:
 	p.room("dmv", "The DMV", 29, 15, 11, 12, Color("a8a498"), 5, Color("c8c4a8"), 0)
 	p.door(37, 27, 0, {"id": "oh_dmvdoor", "name": "The DMV", "c": "6a6a70"})
 	p.put("desk", 32.0, 19.0, 0)
-	p.put("desk", 36.0, 19.0, 0, {}, u("oh_desk", "Window 4", "\"BACK IN 5 MINUTES.\" It's carved in STONE."))
+	p.put("desk", 36.0, 19.0, 0, {}, u("oh_desk", "Window 4", "\"BACK IN 5 MINUTES.\" It's carved in stone."))
 	p.put("nowserving", 34.0, 15.1, 0, {"t": "NOW SERVING: 3"})
 	p.put("deadplant", 29.8, 15.8)
 	p.put("waitbench", 29.7, 21.0, 90)
@@ -55,7 +55,7 @@ static func ohioland(p: Place) -> void:
 	# ---- the middle
 	p.put("oh_corn", 46.0, 42.6, 0, {}, u("oh_corn", "World's Largest Everything", "It's corn. With a door. And a flag. And a baseball. They couldn't choose.", {"reach": 2.6}))
 	p.put("stall", 52.6, 37.2, 0, {"t": "GIFT SHOP", "c": "8a6aa8"}, u("oh_gifts", "Gift shop", "Snow globes. There's no snow in them. There's a man in there, looking for his keys."))
-	p.put("oh_door", 41.0, 36.8, 0, {}, u("oh_door", "A door", "\"DOOR. PLEASE KNOCK.\" There's nothing behind it. There's a LINE."))
+	p.put("oh_door", 41.0, 36.8, 0, {}, u("oh_door", "A door", "\"DOOR. PLEASE KNOCK.\" There's nothing behind it. There's a line."))
 	p.put("mailbox", 28.6, 36.8, 0, {}, u("oh_mail", "A shrine", "They've put a mailbox on a cushion. People are leaving it letters. ...Oh. Oh no. That's correct."))
 	p.put("bench", 43.0, 27.4, 0)
 	p.put("bench", 74.0, 27.4, 0)

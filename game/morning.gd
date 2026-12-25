@@ -27,9 +27,9 @@ const EVENTS := {
 	"bus": ["The early bus", "It's letting off eight at once. Look for it on the road.", "That's the early bus. NOBODY on it's awake. Who's driving?"],
 	"conga": ["A conga line", "Wake whoever's in FRONT, and you've woken all of them.", "They're holding on to each other. It's a very slow conga."],
 	"power": ["The power's out", "No streetlights. Your flashlight still works.", "Who's leaned on the fuse box?"],
-	"big": ["Big Gus", "He's worth five cups, and he leans like three.", "That's not a BUILDING. That's GUS."],
+	"big": ["Big Gus", "He's worth five cups, and he leans like three.", "That's not a building. That's Gus."],
 	"joggers": ["The running club", "They run in their sleep. Get out of the way, or get them all.", "They do it every morning. They don't have to be THERE for it."],
-	"beans": ["Somebody's mixed up the pots", "The ones with the BLUE sign are decaf. They'll put you to sleep.", "Blue sign. BLUE SIGN. That's not coffee, that's a LULLABY."],
+	"beans": ["Somebody's mixed up the pots", "The ones with the BLUE sign are decaf. They'll put you to sleep.", "Blue sign. BLUE SIGN. That's not coffee, that's a lullaby."],
 	"trash": ["It's trash day", "The truck keeps coming down the main street. It wakes them. It won't stop for you.", "The garbage truck. Everybody out of the ROAD!"]}
 
 const LAST := [ # over breakfast

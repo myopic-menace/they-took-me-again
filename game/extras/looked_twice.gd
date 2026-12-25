@@ -61,7 +61,7 @@ const AGAIN := {
 	"It's decaf. In a POL": ["I gave it a stir. The spoon's still going around.", "There's a second pot, behind it. It says \"BACKUP\"."],
 	"There's a pillow on ": ["There's a bumper sticker. \"MY OTHER CAR'S SLOWER.\"", "There's a box of donuts on the back seat. It's buckled in."],
 	"Our founder. He disc": ["I looked where he's looking. It's the bank. Somebody ought to tell the bank.", "He's got one foot over the edge. Forever. He's never going to find out how it ends."],
-	"Our mayor. He's neve": ["I told him about the pothole. He took it very well.", "He hasn't blinked. That's LEADERSHIP."],
+	"Our mayor. He's neve": ["I told him about the pothole. He took it very well.", "He hasn't blinked. That's leadership."],
 	"It's looking at me. ": ["I looked away first. That's one to the pigeon.", "I dropped it a crumb. That isn't surrender. That's a bribe."],
 	"Diodes, 12 cents eac": ["There's a drawer marked \"MISC\". I've been asked not to open it on my own.", "I only came to see the capacitors. We don't need to talk."],
 	"Blank tapes. Or are ": ["I got to the end of another one. Somebody coughed.", "I've put them in order. That end's the blankest."],
@@ -71,11 +71,11 @@ const AGAIN := {
 	"Every drink here is ": ["I stood here with the door open. Dot said I was letting the blue out.", "There's a grape one. It's blue. The grape on the can looks sorry."],
 	"Corn Nuggets, Nugget": ["They're out of Corn. There's only the other corns.", "There's a bag at the back with my name on it. \"NO, NORBERT.\""],
 	"$1.09. Yesterday it ": ["It hasn't moved. It knows I'm here.", "I watched it for an hour, once. One car came. He bought gum."],
-	"Bumper sticker: \"DEB": ["There's a new one. \"HONK IF YOU'RE WRONG.\" I nearly HONKED.", "The air freshener's shaped like him."],
+	"Bumper sticker: \"DEB": ["There's a new one. \"HONK IF YOU'RE WRONG.\" I nearly honked.", "The air freshener's shaped like him."],
 	"You can get all thre": ["One of those 7s is an L, upside down. She's only got the one box of letters."],
 	"I hold the record. I": ["I went forward, and then I went back. Nothing ever gets settled on a swing.", "It's moving. There's a breeze. There's always a BREEZE, isn't there."],
 	"\"PUDDING FALLS\". It'": ["There's a heart painted up there. \"D + ?\" I hope he found out.", "It's very quiet, for something that's holding up that much water."],
-	"I've never been past": ["I put one foot over. It's the same out there. I thought they'd have CHANGED something.", "The other side says \"COME BACK SOON\". I haven't even LEFT."],
+	"I've never been past": ["I put one foot over. It's the same out there. I thought they'd have CHANGED something.", "The other side says \"COME BACK SOON\". I haven't even left."],
 	"The Number 9. It goe": ["There's a timetable. It just says \"YES\".", "I waited here once. I wasn't going anywhere. It was nice to be expected."],
 }
 

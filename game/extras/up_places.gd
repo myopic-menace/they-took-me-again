@@ -119,7 +119,7 @@ static func _wash(p: Place) -> void:
 	for i in 5: p.put("washer", 68.2 + i * 1.1, 6.5, 0, {}, {} if i != 2 else u("up_washer", "Machine three", ["It's been going since I came in. There's nobody's anything IN it.", "I put my ear on it. It's humming. It's humming the same tune as my boiler. They know each other."]))
 	for i in 3: p.put("up_dryer", 74.6 + i * 1.0, 6.5, 0, {"on": i % 2}, {} if i != 1 else u("up_dryers", "The dryers", "Warm. Round. Full of one sock. I've stood next to a dryer for an hour before. I had NOWHERE to be."))
 	p.put("table", 71.0, 11.2, 0, {"w": 2.4, "d": 1.0}, u("up_fold", "Folding table", "There's a fitted sheet on it. Folded. With corners. Two people had to KNOW each other to do that."))
-	p.put("laundry", 76.6, 11.6, 0, {}, u("up_socks", "Lost socks", ["One bin. Four hundred socks. Four hundred LEFT ones. I'm not saying anything. I'm WRITING IT DOWN.", "There's a motel key in with them. Red tag. \"11\". On the back it says \"CHECKOUT IS AT ELEVEN\". It's warm. It smells like somebody else's dream.", "I've put the key back. There's no motel in this county with that many rooms."]))
+	p.put("laundry", 76.6, 11.6, 0, {}, u("up_socks", "Lost socks", ["One bin. Four hundred socks. Four hundred left ones. I'm not saying anything. I'm WRITING IT DOWN.", "There's a motel key in with them. Red tag. \"11\". On the back it says \"CHECKOUT IS AT ELEVEN\". It's warm. It smells like somebody else's dream.", "I've put the key back. There's no motel in this county with that many rooms."]))
 	for i in 3: p.put("chair", 68.4 + i * 0.9, 14.6, 180)
 	p.put("vending", 77.4, 14.2, 270, {"t": "SOAP", "c": "5a8ab8"}, u("up_soap", "Soap machine", "It's a dollar for soap. It gave me a gumball. I washed my robe with a gumball. It smells amazing."))
 	p.put("tube", 70.0, 11.0, 0, {}, {"free": true})
@@ -147,7 +147,7 @@ static func _inn(p: Place) -> void:
 	p.block(Vector3(102.6, 0, 13.5), Vector3(3.8, 1, 2.8)) # the porch, which is up two steps
 	p.put("up_spot", 102.6, 14.2, 0, {}, u("up_inndoor", "The Last Inn", "", {"free": true, "reach": 2.0}))
 	p.put("up_innsign", 107.9, 16.0, -4, {"t": "THE LAST INN", "u": "VACANCY. MOSTLY."}, u("up_innsign", "The inn's sign", ["\"THE LAST INN. VACANCY. MOSTLY.\" Mostly WHAT?", "There's small print. \"NO SNORING. We mean it. It carries.\""], {"reach": 1.7}))
-	for i in 7: p.put("up_grave", [97.4, 98.6, 107.8, 109.4, 111.0, 108.8, 110.6][i], [15.2, 13.6, 9.0, 11.4, 8.4, 13.8, 14.4][i], 0, {"n": i}, {} if i not in [1, 4] else u("up_grave%d" % i, "Headstone", "\"HERE LIES A REGULAR GUEST. CHECKED OUT 1911. STILL HAS THE KEY.\"" if i == 1 else "\"SHE SAID SHE'D ONLY CLOSE HER EYES FOR FIVE MINUTES.\" ...I'm going to walk around it QUIETLY."))
+	for i in 7: p.put("up_grave", [97.4, 98.6, 107.8, 109.4, 111.0, 108.8, 110.6][i], [15.2, 13.6, 9.0, 11.4, 8.4, 13.8, 14.4][i], 0, {"n": i}, {} if i not in [1, 4] else u("up_grave%d" % i, "Headstone", "\"HERE LIES A REGULAR GUEST. CHECKED OUT 1911. STILL HAS THE KEY.\"" if i == 1 else "\"SHE SAID SHE'D ONLY CLOSE HER EYES FOR FIVE MINUTES.\" ...I'm going to walk around it quietly."))
 	for q: Array in [[100.3, 15.6], [105.0, 15.4]]: p.put("up_pumpkin", q[0], q[1], 0)
 	for q: Array in [[95.2, 8.0, 3], [112.6, 5.0, 1], [94.8, 13.0, 4], [113.4, 12.6, 2]]: p.put("tree", q[0], q[1], 0, {"n": q[2]})
 
@@ -184,7 +184,7 @@ static func _oodle(p: Place) -> void:
 	for i in 10: p.put("bigshelf", 46.1 + i * 2.6, 36.2, 90, {"w": 6.0, "n": i * 3 + 1})
 	for i in 9: p.put("up_aisle", aisle_x(i), 39.9, 0, {"n": NUMBERS[i], "t": AISLES[i]}, u("up_aisle%d" % NUMBERS[i], "Aisle %d" % NUMBERS[i], "", {"free": true, "reach": 1.3}))
 	for i in 5: p.put("cooler", 47.0 + i * 2.2, 28.6, 0, {}, {} if i != 1 else u("up_milk", "Milk", ""))
-	p.put("up_tvs", 62.0, 28.5, 0, {}, u("up_tvs", "A wall of televisions", ["Ten of them. They've got a camera, so you can see yourself. There's TEN of me. I'm in color. I look like a man who'd know things.", "I waved. I waved BACK. Late. By HALF A SECOND. I'm being BUFFERED."], {"reach": 1.7}))
+	p.put("up_tvs", 62.0, 28.5, 0, {}, u("up_tvs", "A wall of televisions", ["Ten of them. They've got a camera, so you can see yourself. There's TEN of me. I'm in color. I look like a man who'd know things.", "I waved. I waved back. Late. By HALF A SECOND. I'm being BUFFERED."], {"reach": 1.7}))
 	p.put("up_massage", 67.6, 29.4, 0, {}, u("up_massage", "Massage chair"))
 	p.put("up_case", 75.6, 38.4, 0, {}, u("up_case", "The Security counter", "", {"reach": 1.9}))
 	for i in 3: p.put("up_till", 48.6 + i * 3.0, 42.8, 0, {"n": i + 1, "on": 1 if i == 1 else 0}, {} if i != 1 else u("up_till", "Checkout two", "It's the only one that's open. It's got nobody at it. There are three checkouts and they've agreed on nobody."))

@@ -156,12 +156,12 @@ func used(id: String) -> bool:
 		if not dark:
 			g.bark("It says \"DON'T\". I'm not. I'm just standing here.")
 			return true
-		await say([["Norb", "Three switches. They've been labeled. Then they've been labeled AGAIN."], ["Norb", "\"LIGHTS IS THE SLUSH. SLUSH IS DON'T. DON'T IS THE LIGHTS. LOVE, DOT.\""]])
+		await say([["Norb", "Three switches. They've been labeled. Then they've been labeled again."], ["Norb", "\"LIGHTS IS THE SLUSH. SLUSH IS DON'T. DON'T IS THE LIGHTS. LOVE, DOT.\""]])
 		await Workshop.quiz(s, ["LIGHTS", "SLUSH", "DON'T"], [["Norb", "That was the slush machine. It's started humming. It's humming a tune."], ["Norb", "I don't know what that did. A dog's started barking, in Ohio."], []], 2)
 		dark = false
 		for l: Node3D in lamps: l.visible = true
 		Sound.play("clunk")
-		g.bark("Let there be TUBES.")
+		g.bark("Let there be tubes.")
 		return true
 	if id == "nw_till" or who != null and id == "@" + who.who:
 		if who == null or going or not way.is_empty():
@@ -169,7 +169,7 @@ func used(id: String) -> bool:
 			return true
 		var q: Array = queue[i]
 		if hand == "":
-			g.bark(q[1] if twist != "mumble" else Fresh.of(["...", "(they're looking at the shelf)", "I said it ONCE."]), who)
+			g.bark(q[1] if twist != "mumble" else Fresh.of(["...", "(they're looking at the shelf)", "I said it once."]), who)
 			return true
 		if hand != q[2]:
 			left = maxf(1.0, left - by(4.0, 8.0))
@@ -200,11 +200,11 @@ func _merv() -> void:
 	who = p.person("Merv", DOOR.x, DOOR.z - 0.6, 200)
 	Sound.play("ding")
 	g.face(g.norb, who)
-	await say([["Merv", "Hello. I'm a... I'm a pilot."], ["Norb", "You're MERV. From across the road. You're the COMPETITION."], ["Merv", "..."], ["Norb", "You're a spy. You've been counting our hot dogs!"], ["Merv", "I'm not a spy, Norbert."],
+	await say([["Merv", "Hello. I'm a... I'm a pilot."], ["Norb", "You're Merv. From across the road. You're the competition."], ["Merv", "..."], ["Norb", "You're a spy. You've been counting our hot dogs!"], ["Merv", "I'm not a spy, Norbert."],
 		["Merv", "They opened the bypass. In March. Nobody's been in since. Not one. I open up, and I wipe the counter, and I do my \"good evening\". To the milk."], ["Merv", "I got to forgetting how it goes. What they say. What they do with their hands."], ["Merv", "So I thought, I'll go and see one. And there wasn't one. So I thought, well. I'll BE one."], ["Norb", "...You did five."], ["Merv", "It was a busy night. It was lovely."]])
 	var n := await choose(["\"Tell Dot. She'd come in Thursdays. If you'd ask.\"", "\"I'll come to yours. I've got a lot of hats, too.\""])
 	Nights.put("end_gulp", n + 1)
-	await say([["Merv", "She's the competition."], ["Norb", "She sells one kind of milk. You sell one kind of milk. You're not competing. You're just STANDING near each other."], ["Merv", "...What would I wear?"], ["Norb", "I'd go with the propeller."]] if n == 0 else [["Merv", "You'd do that?"], ["Norb", "I'm a rancher Tuesdays. I'm whoever you need on a weekend."], ["Merv", "I'll do my \"good evening\". I've been working on it."], ["Merv", "Good EVENING."], ["Norb", "...That's a really good one, Merv."]])
+	await say([["Merv", "She's the competition."], ["Norb", "She sells one kind of milk. You sell one kind of milk. You're not competing. You're just STANDING near each other."], ["Merv", "...What would I wear?"], ["Norb", "I'd go with the propeller."]] if n == 0 else [["Merv", "You'd do that?"], ["Norb", "I'm a rancher Tuesdays. I'm whoever you need on a weekend."], ["Merv", "I'll do my \"good evening\". I've been working on it."], ["Merv", "Good evening."], ["Norb", "...That's a really good one, Merv."]])
 	p.drop("Merv")
 	who = null
 	g.loose()

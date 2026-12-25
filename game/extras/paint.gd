@@ -13,7 +13,7 @@ const WALLS := [
 	["w_stripe", "Gentleman's Stripe", 20, "5a3a5a", 8, "It makes the ceiling look taller. It makes me look like a tent."],
 	["w_tartan", "Ancestral Tartan", 25, "7a2a34", 16, "It's my clan's. I don't have a clan. This is the first day."],
 	["w_ship", "Hull Of A Starship", 25, "6a7a8a", 10, "Every panel's got a number on it. None of them open. I've checked."],
-	["w_cow", "Cow", 20, "f0ece4", 18, "People ask \"why cow\". Nobody's ever asked a COW \"why wall\"."],
+	["w_cow", "Cow", 20, "f0ece4", 18, "People ask \"why cow\". Nobody's ever asked a cow \"why wall\"."],
 	["w_night", "The Void", 15, "26263a", 0, "It's black. It's not dark blue. If you say it's dark blue, you can leave."],
 ]
 const FLOORS := [
@@ -81,7 +81,7 @@ static func put_up(g: Game, id: String) -> void:
 
 
 static func medal(id: String) -> bool: return id == "pt_all" and sub("own").size() >= WALLS.size() + FLOORS.size() - 2
-const MEDALS := {"pt_all": ["Color Theory", "I've owned every wall. The walls have never owned ME. Mostly.", "Buy every kind of wall and floor for the basement."]}
+const MEDALS := {"pt_all": ["Color Theory", "I've owned every wall. The walls have never owned me. Mostly.", "Buy every kind of wall and floor for the basement."]}
 static func left() -> Array: return [["Walls and floors", sub("own").size(), WALLS.size() + FLOORS.size() - 2, "They're in The Master Plan, under Paint.", "The Master Plan's got a page about it."]]
 
 
@@ -103,11 +103,11 @@ static func use(s: Story, id: String) -> bool:
 		"lr_gong":
 			Sound.play("clunk")
 			Sound.play("thud", -4.0)
-			await g.talk(turn.call([[["Mom", "Is it dinner, hon?"], ["Norb", "No, Mother. It's a GONG."], ["Mom", "...Is it dinner now?"]], [["Norb", "Let the council be seated."], ["Norb", "The council's seated. The council's got a cramp."]], [["Mom", "Norbert, Mrs. Hendershot's on the phone."], ["Norb", "Tell her it's CEREMONIAL."], ["Mom", "She says it's eleven at night."], ["Norb", "That's WHEN they're held!"]]]))
+			await g.talk(turn.call([[["Mom", "Is it dinner, hon?"], ["Norb", "No, Mother. It's a gong."], ["Mom", "...Is it dinner now?"]], [["Norb", "Let the council be seated."], ["Norb", "The council's seated. The council's got a cramp."]], [["Mom", "Norbert, Mrs. Hendershot's on the phone."], ["Norb", "Tell her it's ceremonial."], ["Mom", "She says it's eleven at night."], ["Norb", "That's WHEN they're held!"]]]))
 		"lr_fizz":
 			Sound.play("fizz")
 			G.nerve = 1.0
-			g.bark(turn.call(["My own machine. In my own room. I've put a quarter in, and I've taken the quarter out.", "It gave me two. We both know what that means. We're FRIENDS now.", "It says \"SOLD OUT\". It's lying. It wants me to ask NICELY.", "It hums a bit sharp. The boiler's a bit flat. Between them, there's a tune."]))
+			g.bark(turn.call(["My own machine. In my own room. I've put a quarter in, and I've taken the quarter out.", "It gave me two. We both know what that means. We're FRIENDS now.", "It says \"SOLD OUT\". It's lying. It wants me to ask nicely.", "It hums a bit sharp. The boiler's a bit flat. Between them, there's a tune."]))
 		"lr_massage":
 			Sound.play("hum")
 			G.nerve = 1.0
@@ -128,7 +128,7 @@ static func use(s: Story, id: String) -> bool:
 			Sound.play("splash", -8.0)
 			g.bark(turn.call(["So. Did you see the game? ...No. Me neither. Good talk.", "Glug, it said. That's the most anybody's said to me at work.", "I heard they're letting somebody go. There's only ME here."]))
 		"lr_tank": g.bark(turn.call(["There's a castle. There's no fish. They're under siege.", "Something's moved the drawbridge. There's nothing IN there.", "I put a tiny flag on it. It's a claim. I own a castle."]))
-		"lr_bust": g.bark(turn.call(["The sculptor asked which was my good side. I said, \"The FRONT.\"", "He's ten percent larger than me. He's what I'm growing into.", "I dust him. He's never once dusted ME."]))
+		"lr_bust": g.bark(turn.call(["The sculptor asked which was my good side. I said, \"The FRONT.\"", "He's ten percent larger than me. He's what I'm growing into.", "I dust him. He's never once dusted me."]))
 	return true
 
 

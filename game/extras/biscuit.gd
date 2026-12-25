@@ -27,7 +27,7 @@ const LOOKS := {
 const FACTS := [
 	"A sundial's the only clock that's never wound up. It's also the only one that's no use in the dark. That's when I need it.",
 	"There's a fork, a knife and a spoon. The spoon came first. It's a hand that got tired.",
-	"A street's just a very long yard that nobody will admit is THEIRS.",
+	"A street's just a very long yard that nobody will admit is theirs.",
 	["@Census Man", "The first census was to find out who owed money. So was the second. They're still at it."],
 	["@Welcome Basket Lady", "The pineapple used to be so expensive that people RENTED them. For parties. Somebody had to give theirs back."],
 ]
@@ -75,7 +75,7 @@ const AFTER := {
 		[["Norb", "I found it. The extra vote. It was a dog."], ["Biscuit Street Emmett", "...A DOG?"], ["Norb", "There's a paw on it. He was called Biscuit."], ["Biscuit Street Emmett", "Biscuit voted for Custard?"], ["Norb", "He'd have known what was in it."]],
 		[["Biscuit Street Emmett", "I called Pam. First time since the hydrant. She asked about my gutters. It was nice."]]],
 	"Custard Street Pam": [
-		[["Norb", "Your grandpa let the dog vote."], ["Custard Street Pam", "He NEVER."], ["Norb", "It's got a paw print. It's very neat. He stayed inside the box."], ["Custard Street Pam", "...He was a very good dog, hon."]],
+		[["Norb", "Your grandpa let the dog vote."], ["Custard Street Pam", "He never."], ["Norb", "It's got a paw print. It's very neat. He stayed inside the box."], ["Custard Street Pam", "...He was a very good dog, hon."]],
 		[["Custard Street Pam", "Emmett called. He asked how the spoon was. I nearly fell over."]]]}
 
 ## Through the doors that are shut, by lot. One bit each time he goes by, and then round again.
@@ -96,14 +96,14 @@ const MINDS := {
 	"b5": ["That's a whale. No. That's a person.", "", "I'd have taken the compliment.", "I did. I won't tell him. It'd go to his head."],
 	"c3": ["It's a picture. It's always a picture.", "I've said that about MY house.", "", "It's leaning on the floor. That's how I hang everything."],
 	"c6": ["They're plants. I think they're plants.", "", "See, SHE gets it.", "Beatrice hasn't said a word. That's leadership."],
-	"b1": ["", "They've lost the remote. It's a day one situation.", "", "He was. They always are.", "All that. For NOTHING."],
+	"b1": ["", "They've lost the remote. It's a day one situation.", "", "He was. They always are.", "All that. For nothing."],
 	"b4": ["Somebody's practicing a speech.", "", "Leave the boat in.", "I'd have cried. If I did that."],
 	"b6": ["I'm not even going IN there.", "I've ruined a surprise party. From outside.", "", "It's Thursday. I'm not telling them."],
 	"c2": ["One of those is a parrot. I can't tell which.", "", "That could go on for years.", "So Horace is NOT the parrot."],
 	"c5": ["It's cards. It's always the quiet ones.", "Never play cards in glasses. I've got a whole PAGE on it.", "", "Justice. In a kitchen."],
 	"c7": ["Somebody's learning a language. To get AWAY from here.", "I wouldn't rule it out.", "...I'm going to keep walking.", "I wasn't listening. My HAT was."]}
 const NIGHTS := ["*snoring* ...*different snoring*", "\"Did you lock it?\" \"I locked it.\" \"Did you, though.\"", "\"There's a man outside. He's got a hat on.\" \"There's always a man outside, dear.\""]
-const WRONG := {7: "Worms. I put it back. It's their roof.", 9: "There's a note. \"TOO EARLY.\" ...That's not even a clue. That's just rude.", 11: "Nothing. It's a stone, and then it's just planet.", 13: "A bottle cap. From 1961. No. From lunch. It's MINE.",
+const WRONG := {7: "Worms. I put it back. It's their roof.", 9: "There's a note. \"TOO EARLY.\" ...That's not even a clue. That's just rude.", 11: "Nothing. It's a stone, and then it's just planet.", 13: "A bottle cap. From 1961. No. From lunch. It's mine.",
 	15: "There's a note. \"NEARLY.\" Somebody had a lovely time doing this.", 19: "There's a note. \"TOO LATE. HE'S HAVING HIS SUPPER.\" WHO is?"}
 
 static var _doors := {} # lot: the door that's on the street
@@ -154,7 +154,7 @@ static func _square(p: Place) -> void:
 	var c := Color("b8a888")
 	p.ground(65, 100, 2, 13, c, 13)
 	p.ground(62, 113, 8, 7, c, 13)
-	p.put("bsc_spoon", SPOON.x, SPOON.y, 0, {}, u("bsc_spoon", "The Spoon", "\"THE CUSTARD STREET SPOON. PUT UP IN 1961, BY THE FORTY ONE. IT KEEPS GOOD TIME.\" ...It's a SPOON.", {"reach": 2.2}))
+	p.put("bsc_spoon", SPOON.x, SPOON.y, 0, {}, u("bsc_spoon", "The Spoon", "\"THE CUSTARD STREET SPOON. PUT UP IN 1961, BY THE FORTY ONE. IT KEEPS GOOD TIME.\" ...It's a spoon.", {"reach": 2.2}))
 	for h: int in STONES:
 		var at := stone(h)
 		p.put("bsc_stone", at.x, at.y, h * 37.0, {"n": h}, {"id": "bsc_stone%d" % h, "name": "A flat stone", "reach": 0.95, "free": true})
@@ -185,7 +185,7 @@ static func _backs(p: Place) -> void:
 	_put(p, "bsc_pool", 14.0, 102.8, 0, {}, u("bsc_duck", "A kiddie pool", "There's one duck in it. It's rubber. It's got the whole place to itself. Respect.", {"reach": 1.7}))
 	# c2: vegetables
 	for i in 3: _put(p, "bsc_veg", 21.4 + i * 2.5, 102.6, 0, {"n": i})
-	p.put("sign", 29.2, 102.2, 0, {"t": "MR. TURNIP'S BED", "w": 1.7, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_turnip", "A small sign", "\"MR. TURNIP'S BED.\" Is that his NAME? Or is he... in it?"))
+	p.put("sign", 29.2, 102.2, 0, {"t": "MR. TURNIP'S BED", "w": 1.7, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_turnip", "A small sign", "\"MR. TURNIP'S BED.\" Is that his name? Or is he... in it?"))
 	_put(p, "lawnchair", 31.6, 102.8, 200)
 	# c3: somebody who's halfway through everything
 	_put(p, "bsc_line", 38.2, 102.8, 0, {"n": 2})
@@ -196,7 +196,7 @@ static func _backs(p: Place) -> void:
 	_put(p, "bbq", 77.4, 102.6)
 	_put(p, "picnic", 81.4, 103.0, 0, {"n": 1})
 	for q: Array in [[78.6, 103.8, 60], [84.6, 102.4, 250], [86.4, 103.4, 210]]: _put(p, "lawnchair", q[0], q[1], q[2])
-	p.put("sign", 87.0, 102.0, 0, {"t": "NO. - THE GRASS", "w": 1.6, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_grass", "A small sign", "\"NO. - THE GRASS.\" It didn't even let me ASK."))
+	p.put("sign", 87.0, 102.0, 0, {"t": "NO. - THE GRASS", "w": 1.6, "h": 0.36, "y": 0.6, "px": 0.17}, u("bsc_grass", "A small sign", "\"NO. - THE GRASS.\" It didn't even let me ask."))
 	# c6: somebody who's better with plants than with people
 	for i in 4:
 		for j in 2: p.put("flowerbed", 91.2 + i * 3.1, 101.8 + j * 1.6, 0, {"w": 2.4})
@@ -462,10 +462,10 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	box()["box"] = 1
 	Sound.play("item")
-	await g.talk([["Norb", "There's a tin. \"THE FORTY ONE. OPEN AT FIVE.\" It's been open at five since 1961. Nobody LOOKED."],
+	await g.talk([["Norb", "There's a tin. \"THE FORTY ONE. OPEN AT FIVE.\" It's been open at five since 1961. Nobody looked."],
 		["Norb", "It's ballots. Forty for Second Biscuit Street. Forty for Custard. And one more for Custard, on its own, in an envelope."],
 		["Norb", "There's no signature. There's a paw."],
-		["Norb", "\"BISCUIT. AGE 6. GOOD BOY.\" ...They let the dog vote. The dog was called BISCUIT. And he voted CUSTARD."],
+		["Norb", "\"BISCUIT. AGE 6. GOOD BOY.\" ...They let the dog vote. The dog was called Biscuit. And he voted Custard."],
 		["Norb", "I've cracked it. The biggest scandal on two streets. I'm going to have to tell people gently."]])
 	await s._new_hat("swingfedora")
 	G.save()

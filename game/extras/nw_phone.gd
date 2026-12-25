@@ -15,7 +15,7 @@ const CALLS := [
 	["Gary", "THERE'S A GNOME IN MY FOOD COURT. I THINK I KNOW WHOSE.", "MRS. HENDERSHOT"],
 	["Lady With A Leash", "She won't settle. She likes the sound of a dead mall. Is he on his rounds?", "GARY"],
 	["Ms. Quill", "Somebody's returned a book with a bowling shoe in it. A nine and a half.", "THE LANES"],
-	["Mrs. Hendershot", "There's a man mowing. It's the middle of the night. He's waving. Put me through, I'll tell him MYSELF.", "STEVE"],
+	["Mrs. Hendershot", "There's a man mowing. It's the middle of the night. He's waving. Put me through, I'll tell him myself.", "STEVE"],
 	["Regular Steve", "GOOD EVENING. I WISH TO SPEAK TO THE LARGE ANIMAL MAN.", "GUS"],
 	["Kiran", "Yo, get me the guy who says it's all fake. He owes me for a pizza.", "BRAD"],
 	["Jogging Man", "Can't stop! I'm at a phone booth! I'm going AROUND it! Get me whoever does the casserole!", "MOM"],
@@ -94,7 +94,7 @@ func _shift() -> void:
 
 
 func _opal() -> void:
-	await say([["Opal", "Excuse me. Frog in my throat. Where was I? Three seventeen, and..."], ["Norb", "You're a PERSON."], ["Opal", "I'm Opal. Who did you think it was?"], ["Norb", "A MACHINE! I told you you were WRONG once! For an HOUR!"], ["Opal", "In 2009. I remember. You hung up on my forty seconds."],
+	await say([["Opal", "Excuse me. Frog in my throat. Where was I? Three seventeen, and..."], ["Norb", "You're a person."], ["Opal", "I'm Opal. Who did you think it was?"], ["Norb", "A MACHINE! I told you you were wrong once! For an HOUR!"], ["Opal", "In 2009. I remember. You hung up on my forty seconds."],
 		["Norb", "How long have you been in here?"], ["Opal", "Since the seventh of May, 1971. Eight in the morning. And ten seconds."], ["Norb", "They must have a recording by now."], ["Opal", "Oh, I expect so. But nobody ever came to say. And you can't just STOP, baby. Somebody'd be boiling an egg."], ["Norb", "..."],
 		["Opal", "I get four seconds to myself, in between. I've done a lot in those. I've knitted a car cover."]])
 	await say([["Opal", "I'd like to have a proper cough. It takes about a minute. Could you hold it?"], ["Norb", "Hold what?"], ["Opal", "The time. You just say it nice and level, and you don't tell it what you think."]])
@@ -102,7 +102,7 @@ func _opal() -> void:
 	await say([["Norb", "That was a minute? That was the longest... You've done that how many times?"], ["Opal", "I don't count them, baby. I only say them."]])
 	var i := await choose(["\"I've got a tape recorder. Say them all once. Then go to bed.\"", "\"You do days. I'll find people for the nights. They're all UP anyway.\""])
 	Nights.put("end_phone", i + 1)
-	await say([["Opal", "All of them?"], ["Norb", "There's only eighty six hundred. You'll be done by tomorrow."], ["Opal", "...And then it's just on? Without me?"], ["Norb", "It'll still be you. You'll just be in bed."], ["Opal", "I haven't had a Tuesday since I was twenty four."]] if i == 0 else [["Opal", "Who's up at three in the morning?"], ["Norb", "I've had six jobs. Everybody. There's a man who rings a bell. There's a lady with no dog. There's Steve."], ["Opal", "Can he tell the time?"], ["Norb", "He can say it LOUD."], ["Opal", "..."], ["Opal", "I'd like to see an egg. A real one. I've timed a million of them."]])
+	await say([["Opal", "All of them?"], ["Norb", "There's only eighty six hundred. You'll be done by tomorrow."], ["Opal", "...And then it's just on? Without me?"], ["Norb", "It'll still be you. You'll just be in bed."], ["Opal", "I haven't had a Tuesday since I was twenty four."]] if i == 0 else [["Opal", "Who's up at three in the morning?"], ["Norb", "I've had six jobs. Everybody. There's a man who rings a bell. There's a lady with no dog. There's Steve."], ["Opal", "Can he tell the time?"], ["Norb", "He can say it loud."], ["Opal", "..."], ["Opal", "I'd like to see an egg. A real one. I've timed a million of them."]])
 	await Nights.finish("phone", slips)
 
 

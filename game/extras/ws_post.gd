@@ -7,7 +7,7 @@ extends RefCounted
 ##
 ## Extras.box("post"): rounds, best (stars), got_<id> (it's been delivered), mine (he's had his).
 
-const FACTS := ["The first passengers in a hot air balloon were a sheep, a duck and a rooster. Nobody asked the DUCK.", "You can't steer a balloon. You can only AGREE with the wind.", "There's a village in the Grand Canyon that gets its mail by MULE. It's never lost one letter. It's lost its temper."]
+const FACTS := ["The first passengers in a hot air balloon were a sheep, a duck and a rooster. Nobody asked the duck.", "You can't steer a balloon. You can only AGREE with the wind.", "There's a village in the Grand Canyon that gets its mail by mule. It's never lost one letter. It's lost its temper."]
 const WHO := "Weatherman Nell"
 ## who, whose door it is, what it's like (wall, roof), and what she wrote
 const LETTERS := [
@@ -65,7 +65,7 @@ static func use(s: Story, id: String) -> bool:
 	var here := g.place.folk.has(WHO)
 	if at("rounds") == 0:
 		await Workshop.say(s, [["Norb", "It's letters. It's a whole SACK of letters. They're all in capitals. They've all got a name on them, and none of them's got a stamp."]] + ([[WHO, "Oh, those. We see things, and then we want to tell somebody. So I write it down."], ["Weatherman Dell", "She writes to the people we've seen."], ["Norb", "Did you ever SEND any?"], [WHO, "There's no box up here, dear."]] if here else [["Norb", "There's a note. \"WE SEE THINGS, AND THEN WE WANT TO TELL SOMEBODY. THERE'S NO BOX UP HERE. IF YOU'RE EVER GOING THAT WAY. NELL.\""]]) +
-			[["Norb", "I'm IN a vehicle. I've got the mail. I've got a HAT."], ["Norb", "There's a burner, and there's a rope. Up, and down. How do you make it go SIDEWAYS?"], ["Weatherman Dell" if here else "Norb", "You don't. You go up or down till you find a wind that's going there anyway." if here else "There's a drawing. It doesn't GO sideways. You go up or down till you find a wind that's going there anyway."]])
+			[["Norb", "I'm IN a vehicle. I've got the mail. I've got a hat."], ["Norb", "There's a burner, and there's a rope. Up, and down. How do you make it go sideways?"], ["Weatherman Dell" if here else "Norb", "You don't. You go up or down till you find a wind that's going there anyway." if here else "There's a drawing. It doesn't GO sideways. You go up or down till you find a wind that's going there anyway."]])
 	elif got() == LETTERS.size() and at("mine") == 0:
 		await _mine(s, here)
 		return true
@@ -79,7 +79,7 @@ static func use(s: Story, id: String) -> bool:
 	put("best", maxi(at("best"), stars))
 	G.points += stars
 	g.ui.toast("The mail route: " + ("%d stars" % stars if stars != 1 else "one star") if stars > 0 else "The mail route", "%d of %d letters" % [got(), LETTERS.size()] if got() < LETTERS.size() else "The sack's empty. There's one stuck to the bottom." if at("mine") == 0 else "They've written the same ones again. They MEANT it.", UI.GREEN if stars > 1 else UI.AMBER)
-	if stars == 0: g.bark("The wind had other ideas. I've got other ideas TOO.")
+	if stars == 0: g.bark("The wind had other ideas. I've got other ideas too.")
 	G.save()
 	return true
 
@@ -243,7 +243,7 @@ class Round extends Mini:
 			vy = 2.2
 			if bump <= 0.0:
 				bump = 1.4
-				_say("A CHIMNEY. That's how SANTA does it. This isn't the TIME.", false)
+				_say("A CHIMNEY. That's how Santa does it. This isn't the time.", false)
 				Sound.play("thud")
 				gas = maxf(0.0, gas - 0.05)
 		vx = move_toward(vx, wind(y), dt * 4.0)
@@ -261,7 +261,7 @@ class Round extends Mini:
 		_place(dt)
 		if left.is_empty() or (bags <= 0 and dropped.is_empty()) or clock <= 0.0:
 			var stars := 3.0 if score >= 7 else 2.0 if score >= 5 else 1.0 if score >= 2 else 0.0
-			_say("That's the ROUND. Neither snow, nor rain, nor... I forget the rest." if left.is_empty() else "That's all I had." if bags <= 0 else "It's getting light. You can't be a mystery in the LIGHT.", left.is_empty())
+			_say("That's the round. Neither snow, nor rain, nor... I forget the rest." if left.is_empty() else "That's all I had." if bags <= 0 else "It's getting light. You can't be a mystery in the light.", left.is_empty())
 			end(stars, 0.1 if robot else 3.4)
 
 	func _landed(at_: float) -> void:
@@ -282,7 +282,7 @@ class Round extends Mini:
 			said_t = 9.0
 			Sound.play("good")
 		else:
-			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so CONFUSED.", "It's in the birdbath. It was only a bill.", "It landed standing up. In the wrong yard. But standing UP."]), false)
+			_say(Fresh.of(["That's a TREE'S letter now.", "It's gone on the roof. They'll get it in the spring.", "Somebody's dog has got it. He's READING it.", "That's the wrong house. They'll be so confused.", "It's in the birdbath. It was only a bill.", "It landed standing up. In the wrong yard. But standing up."]), false)
 			Sound.play("bonk", -8.0)
 
 	func _say(w: String, ok: bool) -> void:

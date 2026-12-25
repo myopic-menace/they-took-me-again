@@ -17,7 +17,7 @@ const FACTS := ["The first parade had one float. It was a man who'd been told to
 ## What they say about it later. %s is the thing.
 const SAID := {
 	"goose": [["You got it back for me. From a goose. I've been telling everybody.", "It's got a bite out of it now, %s. I wouldn't change it.", "I still can't get over it. You went after that goose like it owed you money."], ["That goose has still got %s. I saw it. It's taken to it.", "You had a good view of that goose, didn't you. Going the other way."]],
-	"roll": [["You stood in front of it. On purpose. People mostly stand behind ME.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
+	"roll": [["You stood in front of it. On purpose. People mostly stand behind me.", "I look at %s now, and I think of your stomach.", "I tell it as a story. You were taller, in the story."], ["It's still rolling, for all I know, %s. It had such a good start.", "You stepped out of the way. I'd have done the same. I'd have LIED about it, though."]],
 	"paper": [["I counted them twice. You only bent the ones that needed it.", "I've put a brick on them now. I've put your name on the brick.", "You ran about after %s like a kitten, dear. It was lovely."], ["I found one in a tree. I've left it. It looks happy.", "They're still turning up, %s. There was one in my soup."]],
 }
 const SEEN := ["I saw you, with %s. The whole STREET saw you with %s.", "That was you, wasn't it. With %s. I said to myself, there goes somebody.", "Word gets around, you know. It's got as far as me. %s, eh?"]
@@ -77,7 +77,7 @@ static func helped(who: String, kind := "") -> int:
 ## What somebody shouts, when it's happened to them before, and who came.
 static func shout(who: String, kind: String, words: String) -> String:
 	if helped(who, kind) == 0: return words
-	return ["NORBERT! It's happened AGAIN!", "You! You're GOOD at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the robe?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got ANOTHER one!"][(helped(who) + words.length()) % 5]
+	return ["NORBERT! It's happened AGAIN!", "You! You're good at this! It's happened AGAIN!", "Not AGAIN! Where's the one in the robe?", "Oh, thank goodness. It's you. It's THAT again!", "Hey! HAT! We've got another one!"][(helped(who) + words.length()) % 5]
 
 
 static func hello(s: Story, who: String) -> bool:
@@ -159,7 +159,7 @@ static func start(g: Game, ev: Dictionary) -> bool:
 			Trouble._mark(n, 0.75)
 			Sound.play("pop", -8.0)
 			g.ui.toast("Somebody's lost a balloon" if num("balloon") == 0 else "The balloon's got out", "It's drifting, and every so often it dips. Be under it when it does.", Color("ffb070"))
-			g.bark(["There's a balloon. There's a small, sad VOICE, and there's a balloon.", "It's the same kid. It's the SAME BALLOON.", "He let go of it ON PURPOSE. I saw his FACE.", "He's not even pretending now. He waved."][mini(num("balloon"), 3)])
+			g.bark(["There's a balloon. There's a small, sad VOICE, and there's a balloon.", "It's the same kid. It's the SAME BALLOON.", "He let go of it ON PURPOSE. I saw his face.", "He's not even pretending now. He waved."][mini(num("balloon"), 3)])
 	return true
 
 
@@ -190,7 +190,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if on: ev.with += dt
 			if ev.say <= 0.0 and on:
 				ev.say = 4.6
-				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's for. I've signed for it. I signed TWICE.", "Wave. You've got to wave. Nobody's there. Wave anyway.", "I can hear a tuba. There isn't a tuba. I'm the tuba."]))
+				g.bark(Fresh.of(["Left. Left. The OTHER left.", "I don't know what it's for. I've signed for it. I signed twice.", "Wave. You've got to wave. Nobody's there. Wave anyway.", "I can hear a tuba. There isn't a tuba. I'm the tuba."]))
 			if ev.with > MARCH:
 				box()["parade"] = num("parade") + 1
 				var n := num("parade")
@@ -210,7 +210,7 @@ static func go(g: Game, ev: Dictionary, dt: float) -> void:
 			if ((n.position - me) * Vector3(1, 0, 1)).length() < 0.95 and n.position.y < 1.95:
 				box()["balloon"] = num("balloon") + 1
 				Sound.play("squeak", -4.0, 1.4)
-				g.bark(["Got it. By the string. It's still trying to leave.", "Here. HOLD it. With your HAND.", "I've tied it to him. I've tied it to his shoe.", "He says I'm the best one at it. He's tried it on everybody."][mini(num("balloon") - 1, 3)])
+				g.bark(["Got it. By the string. It's still trying to leave.", "Here. HOLD it. With your hand.", "I've tied it to him. I've tied it to his shoe.", "He says I'm the best one at it. He's tried it on everybody."][mini(num("balloon") - 1, 3)])
 				return Trouble.won(g, "", "Caught the balloon", "It's been given back to a kid who said, \"Again.\"")
 			if ev.t > ev.limit: Trouble.missed(g, "A balloon went over. It looked in at my window. I drew the curtain.", "It's gone up. It's with the others now.")
 
@@ -240,7 +240,7 @@ static func use(s: Story, id: String) -> bool:
 	s.right = -1
 	g.hush()
 	var ok := i < 2 and (i == 0) == east
-	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a LANDMARK, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the signs? ...That explains so much."]])
+	await g.talk([["The Tourist", ["That way! Thank you! You've got a very honest BEARD!", "Marvelous! I'll tell them who SENT me!", "Off I go! If I'm not back in an hour, I'm HAPPY!", "Left at the donut! I'll REMEMBER that!", "You're a landmark, sir! I'm marking you on the MAP!"][n % 5]] if i < 2 else ["The Tourist", "Not the signs? ...That explains so much."]])
 	v[0] = n + 1
 	v[1] = int(v[1]) + (1 if ok else 0)
 	v[2] = to[0]

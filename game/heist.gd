@@ -49,7 +49,7 @@ func _brief() -> void:
 	var p := g.place
 	if not p.things.has("fj_model"):
 		p.put("fj_model", 5.4, 4.7, 0, {}, Places.u("fj_model", "The plan", "", {"reach": 1.9}))
-		p.put("fj_easel", 7.2, 3.5, -30, {}, Places.u("fj_easel", "A drawing", "It's to SCALE. It's not a scale anybody else USES.", {"reach": 1.4}))
+		p.put("fj_easel", 7.2, 3.5, -30, {}, Places.u("fj_easel", "A drawing", "It's to scale. It's not a scale anybody else uses.", {"reach": 1.4}))
 		p._mark_paths()
 	for who: String in CREW: _put(who, CREW[who][0], CREW[who][1], CREW[who][2])
 	if CREW.keys().all(func(q: String) -> bool: return G.did("fj_met_" + q)): _all_in() # he's come back to it
@@ -68,7 +68,7 @@ func _hired(who: String, lines: Array) -> void:
 
 func _all_in() -> void:
 	s.now["goal"] = "Go over the plan"
-	s.now["sub"] = "It's got nine steps. Six of them are ME."
+	s.now["sub"] = "It's got nine steps. Six of them are me."
 
 
 # ================================================================ the museum
@@ -93,7 +93,7 @@ func folk() -> void:
 func _opened() -> void:
 	if g.place.things.has("fj_safe"): g.place.remove("fj_safe")
 	s.now["goal"] = "Take the First Fedora"
-	s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the SAME."
+	s.now["sub"] = "It's on a pressure pad. I'll have to swap it for something that weighs the same."
 
 
 func _watch() -> void:
@@ -113,7 +113,7 @@ func _caught() -> void:
 
 func steps() -> Array:
 	return [
-	{"id": "fj_crew", "aside": true, "no_cases": true, "place": "basement", "spot": "room", "turn": 0.0, "hour": 21.0, "title": ["THE COMMAND CENTER, 9 PM.", "The Fedora Job"], "goal": "Put a crew together", "sub": "I need a brain, a driver, and somebody LARGE.", "at": func() -> String:
+	{"id": "fj_crew", "aside": true, "no_cases": true, "place": "basement", "spot": "room", "turn": 0.0, "hour": 21.0, "title": ["THE COMMAND CENTER, 9 PM.", "The Fedora Job"], "goal": "Put a crew together", "sub": "I need a brain, a driver, and somebody large.", "at": func() -> String:
 			for q: String in CREW:
 				if not G.did("fj_met_" + q): return "@" + q
 			return "fj_model",
@@ -126,24 +126,24 @@ func steps() -> Array:
 			await say("Norb", "You're all wondering why I've brought you here.")
 			await say("Dot", "You said there'd be pizza.")
 			await say("Norb", "The Pudding County Museum. Behind these walls, for one night only: the First Fedora. The FIRST one. The one all the others came from.")
-			await say("Norb", "They've had it for forty years. In a CRATE. And nobody's allowed to read the label. Why? What does it SAY?")
+			await say("Norb", "They've had it for forty years. In a crate. And nobody's allowed to read the label. Why? What does it say?")
 			await say("Norb", "We go in tonight. We read the label. We get out. Nobody gets hurt, unless it's Brad.")
 			await say("Ms. Quill", "Mr. Plunkett, there's something you ought to know about the...")
 			await say("Norb", "LATER.")
 			g.hush()
 			g.loose(),
 		"on": {
-			"@Ms. Quill": func() -> void: await _hired("Ms. Quill", [["Norb", "You're the BRAIN. I need blueprints. Guard rotations. Every way in and out."], ["Ms. Quill", "I've got the leaflet."], ["Norb", "Where did you get that?"], ["Ms. Quill", "The front desk. It's got a map on it. There's a word search."], ["Norb", "She's ALREADY been inside. She's TERRIFYING."]]),
-			"@Dot": func() -> void: await _hired("Dot", [["Norb", "You're the wheels. You keep the engine running. When I come out, we GO."], ["Dot", "I'm not leaving it running. That's four dollars an hour."], ["Norb", "What do you drive?"], ["Dot", "A tow truck."], ["Norb", "How fast does it go?"], ["Dot", "Depends what's on the back."]]),
-			"@Gus": func() -> void: await _hired("Gus", [["Norb", "Gus. You're the MUSCLE."], ["Gus", "I've got a bad shoulder."], ["Norb", "Then you're the DISTRACTION."], ["Gus", "I could bring a cow."], ["Norb", "...What would the cow do?"], ["Gus", "Same as she always does."], ["Norb", "It's PERFECT. They'll never see it coming. It'll be right THERE."]]),
+			"@Ms. Quill": func() -> void: await _hired("Ms. Quill", [["Norb", "You're the brain. I need blueprints. Guard rotations. Every way in and out."], ["Ms. Quill", "I've got the leaflet."], ["Norb", "Where did you get that?"], ["Ms. Quill", "The front desk. It's got a map on it. There's a word search."], ["Norb", "She's ALREADY been inside. She's TERRIFYING."]]),
+			"@Dot": func() -> void: await _hired("Dot", [["Norb", "You're the wheels. You keep the engine running. When I come out, we go."], ["Dot", "I'm not leaving it running. That's four dollars an hour."], ["Norb", "What do you drive?"], ["Dot", "A tow truck."], ["Norb", "How fast does it go?"], ["Dot", "Depends what's on the back."]]),
+			"@Gus": func() -> void: await _hired("Gus", [["Norb", "Gus. You're the muscle."], ["Gus", "I've got a bad shoulder."], ["Norb", "Then you're the distraction."], ["Gus", "I could bring a cow."], ["Norb", "...What would the cow do?"], ["Gus", "Same as she always does."], ["Norb", "It's perfect. They'll never see it coming. It'll be right there."]]),
 			"fj_model": func() -> void:
 				if G.did("fj_planned"): return
 				for q: String in CREW:
 					if not G.did("fj_met_" + q):
-						g.bark("Not until everybody's got a JOB. There's a chart.")
+						g.bark("Not until everybody's got a job. There's a chart.")
 						return
 				await talk([["Norb", "This cereal box is the museum. This pepper shaker's a guard. This is me. I'm the good pepper shaker."], ["Norb", "I go up the wall. In through the skylight. Down a rope. Past the guards, past the lasers, into the vault. Two minutes."],
-					["Gus", "What's the fork?"], ["Norb", "That's just a fork. I had LUNCH."], ["Ms. Quill", "Mr. Plunkett. About the front door..."], ["Norb", "It's got a CAMERA on it. Nobody goes near the front door."],
+					["Gus", "What's the fork?"], ["Norb", "That's just a fork. I had lunch."], ["Ms. Quill", "Mr. Plunkett. About the front door..."], ["Norb", "It's got a CAMERA on it. Nobody goes near the front door."],
 					[func() -> void:
 						var m := _put("Mom", 9.0, 6.8, 270)
 						Sound.play("steps")
@@ -162,7 +162,7 @@ func steps() -> Array:
 			g.lock()
 			g.ui.fade(0.0, 0.8)
 			await g.wait(0.9)
-			await say("Norb", "There she is. The toughest building in the county. Nobody's ever broken in. Nobody's ever even TRIED.")
+			await say("Norb", "There she is. The toughest building in the county. Nobody's ever broken in. Nobody's ever even tried.")
 			await say("Dot", "I've parked.")
 			await say("Norb", "Where?")
 			await say("Dot", "In the parking lot. There's a parking lot.")
@@ -171,10 +171,10 @@ func steps() -> Array:
 		"on": {
 			"@Dot": func() -> void: await talk([["Dot", "You've got till midnight. Then I'm going to bed."], ["Norb", "What happens at midnight?"], ["Dot", "I go to bed."]]),
 			"@Gus": func() -> void: await talk([["Gus", "She's in position."], ["Norb", "She's eating the lawn."], ["Gus", "That's the position."]]),
-			"fj_front": func() -> void: await talk([["Norb", "The front door. There's a sign on it. \"WELCOME.\" ...That's a THREAT."], ["Norb", "And there's a light on. Somebody's left it on to make it look like somebody's IN. That's what WE do."]]),
-			"fj_cow": func() -> void: await talk([[null, "moo"], ["Norb", "She's a PROFESSIONAL."]]),
+			"fj_front": func() -> void: await talk([["Norb", "The front door. There's a sign on it. \"WELCOME.\" ...That's a threat."], ["Norb", "And there's a light on. Somebody's left it on to make it look like somebody's in. That's what WE do."]]),
+			"fj_cow": func() -> void: await talk([[null, "moo"], ["Norb", "She's a professional."]]),
 			"fj_ladder": func() -> void:
-				await talk([["Norb", "Up the wall. Over the roof. Down through the skylight. Like a CAT."], ["Norb", "...Like a big cat. That's had a sandwich."]])
+				await talk([["Norb", "Up the wall. Over the roof. Down through the skylight. Like a cat."], ["Norb", "...Like a big cat. That's had a sandwich."]])
 				g.lock()
 				await g.ui.fade(1.0, 0.5)
 				g.loose()
@@ -195,19 +195,19 @@ func steps() -> Array:
 			g.loose()
 			s.now["sub"] = "It's in the guards' office, past the Hall of Hats. Stay out of the yellow. {sneak} to sneak.",
 		"on": {"@Late Visitor": _visitor, "fj_key": func() -> void:
-				await talk([["Norb", "The key. On a hook. Under a sign that says \"KEY\". They're not even PRETENDING."], ["Norb", "And there's a log book. \"11:30. Man on roof. Said hello. No reply. Put kettle on.\""], ["Norb", "...Who else is robbing this place tonight?"]])
+				await talk([["Norb", "The key. On a hook. Under a sign that says \"KEY\". They're not even pretending."], ["Norb", "And there's a log book. \"11:30. Man on roof. Said hello. No reply. Put kettle on.\""], ["Norb", "...Who else is robbing this place tonight?"]])
 				Sound.play("key")
 				g.place.unlock("fj_d5")
 				s.done("fj_keyed")}},
 
-	{"id": "fj_beams", "aside": true, "no_cases": true, "place": "museum", "back": "office", "goal": "Get past the lasers", "sub": "The East Corridor. Five beams. They MOVE, and they take turns BLINKING. I've trained for this, with a mop.", "at": func() -> String: return "fj_d6x", "need": ["fj_past"],
+	{"id": "fj_beams", "aside": true, "no_cases": true, "place": "museum", "back": "office", "goal": "Get past the lasers", "sub": "The East Corridor. Five beams. They MOVE, and they take turns blinking. I've trained for this, with a mop.", "at": func() -> String: return "fj_d6x", "need": ["fj_past"],
 		"cast": func() -> void:
 			folk()
 			_watch(),
 		"caught": _caught,
 		"tick": _beams,
 		"on": {"@Late Visitor": _visitor, "fj_d6x": func() -> void:
-				await talk([["Norb", "I did it. I'm through. I went through five LASERS. And I only touched... most of them."], ["Norb", "There's a plaque. \"TRIP HAZARD, 1974. RED WOOL, ON A MOTOR. A GIFT FROM THE KNITTING CIRCLE.\""], ["Norb", "It could have been LASERS."]])
+				await talk([["Norb", "I did it. I'm through. I went through five lasers. And I only touched... most of them."], ["Norb", "There's a plaque. \"TRIP HAZARD, 1974. RED WOOL, ON A MOTOR. A GIFT FROM THE KNITTING CIRCLE.\""], ["Norb", "It could have been lasers."]])
 				g.place.unlock("fj_d6")
 				s.done("fj_past")}},
 
@@ -218,7 +218,7 @@ func steps() -> Array:
 					await g.play(Safe.new())
 					G.flags["fj_open"] = true
 					Sound.play("clunk")
-					await talk([["Norb", "One. Two. Three."], ["Norb", "The combination's ONE, TWO, THREE. That's so stupid, nobody would ever... that's GENIUS."]])
+					await talk([["Norb", "One. Two. Three."], ["Norb", "The combination's ONE, two, three. That's so stupid, nobody would ever... that's genius."]])
 					Sound.play("creak")
 					_opened()
 					g.ui.goal(s.now.goal, s.now.sub),
@@ -226,9 +226,9 @@ func steps() -> Array:
 				if not G.did("fj_open"):
 					g.bark("I can FEEL it, through the door. First I've got to get the vault open.")
 					return
-				await talk([["Norb", "There it is. The First Fedora. It's... it's so SMALL."], ["Norb", "If I lift it, the pad goes off. It needs something the same weight. It needs... six chicken tenders."], ["Norb", "I've got six chicken tenders. I've ALWAYS got six chicken tenders."]])
-				await g.play(Mini.Timing.new({"title": "THE SWAP", "yes": "NOT A WHISPER.", "no": "IT WOBBLED.", "rounds": [["Weigh the tenders in your hand. Feel the crumb.", 0.22, 0.9], ["Slide them in. Slide the hat out. Breathe.", 0.16, 1.1], ["Now let GO of the tenders. You've got to let GO.", 0.12, 1.35]]}))
-				await talk([["Norb", "..."], ["Norb", "Nothing. No alarm. Goodbye, tenders. You were the best of us."], ["Norb", "Now. The LABEL. Forty years of secrets. It's inside the band. It says..."]])
+				await talk([["Norb", "There it is. The First Fedora. It's... it's so small."], ["Norb", "If I lift it, the pad goes off. It needs something the same weight. It needs... six chicken tenders."], ["Norb", "I've got six chicken tenders. I've ALWAYS got six chicken tenders."]])
+				await g.play(Mini.Timing.new({"title": "THE SWAP", "yes": "NOT A WHISPER.", "no": "IT WOBBLED.", "rounds": [["Weigh the tenders in your hand. Feel the crumb.", 0.22, 0.9], ["Slide them in. Slide the hat out. Breathe.", 0.16, 1.1], ["Now let GO of the tenders. You've got to let go.", 0.12, 1.35]]}))
+				await talk([["Norb", "..."], ["Norb", "Nothing. No alarm. Goodbye, tenders. You were the best of us."], ["Norb", "Now. The label. Forty years of secrets. It's inside the band. It says..."]])
 				s.done("fj_swapped")}},
 
 	{"id": "fj_label", "aside": true, "no_cases": true, "place": "museum", "back": "vault", "goal": "Read the label", "sub": "", "at": "@Ms. Toque", "need": ["fj_read"],
@@ -246,7 +246,7 @@ func steps() -> Array:
 
 
 func _visitor() -> void:
-	await talk([["Late Visitor", "The scones are very good."], ["Norb", "Who are you? How did you get in?"], ["Late Visitor", "Through the door?"], ["Norb", "...There's ANOTHER crew. And they've stopped for SCONES. They're so much better than us."]])
+	await talk([["Late Visitor", "The scones are very good."], ["Norb", "Who are you? How did you get in?"], ["Late Visitor", "Through the door?"], ["Norb", "...There's ANOTHER crew. And they've stopped for scones. They're so much better than us."]])
 
 
 ## Five red lines, going up and down a corridor. He's quick, for his shape.
@@ -268,7 +268,7 @@ func _beams(dt: float) -> void:
 			Sound.play("beepbeep")
 			g.stage.shake = 0.25
 			g.norb.position = g.place.nearest_free(Vector3(43.8, 0, 28.6))
-			g.bark(Fresh.of(["It GOT me! ...It tickled.", "Right in the KNEE.", "That's not a burn. That's FLUFF. Is that FLUFF?", "Again. From the top. Like the MOP.", "My shin's been VAPORIZED. ...No. It's there."]))
+			g.bark(Fresh.of(["It GOT me! ...It tickled.", "Right in the knee.", "That's not a burn. That's fluff. Is that fluff?", "Again. From the top. Like the mop.", "My shin's been VAPORIZED. ...No. It's there."]))
 
 
 ## How long this beam stays out, or 0 while it's on. The gaps run up the corridor at a walk.
@@ -295,18 +295,18 @@ func _label() -> void:
 	await say("Norb", "...What about the guards?")
 	await say("Night Guard Phil", "We've been trying to give you a map.")
 	await say("Night Guard Bill", "You were doing so well with the crawling. We didn't like to say.")
-	await say("Norb", "The First Fedora was for a LADY.")
+	await say("Norb", "The First Fedora was for a lady.")
 	await say("Ms. Toque", "All of them were. Is that a problem?")
 	await g.wait(0.9)
 	await say("Norb", "...")
-	await say("Norb", "She had TASTE.")
+	await say("Norb", "She had taste.")
 	await say("Ms. Toque", "Yes. I think so too.")
 	await say("Ms. Toque", "Yours is a trilby, of course.")
-	await say("Norb", "I KNOW it's a trilby. The brim's NARROW.")
+	await say("Norb", "I KNOW it's a trilby. The brim's narrow.")
 	await say("Ms. Toque", "That's from a play too. She was called Trilby. She couldn't sing a note, unless she was hypnotized.")
 	await say("Norb", "My hat's named after a woman who could only sing in a TRANCE?")
 	await say("Ms. Toque", "I'm afraid so.")
-	await say("Norb", "That's the most ME thing I've ever HEARD.")
+	await say("Norb", "That's the most ME thing I've ever heard.")
 	var m := _put("Mom", 47.0, 10.4, 90)
 	Sound.play("door")
 	await g.wait(0.4)
@@ -438,7 +438,7 @@ class Safe extends Mini:
 	var a := 47.0
 	var n := 0
 	var tick_ := 47
-	var said := "Forty years of nobody getting in. Let's hear you TALK."
+	var said := "Forty years of nobody getting in. Let's hear you talk."
 	var flash := 0.0
 	var bad := 0.0
 

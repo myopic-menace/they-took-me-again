@@ -222,7 +222,7 @@ static func _big(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_pond(p, m, c, POND)
 	_gate(p, c, 25, 1.4, "CUSTARD PARK", 5.0, "3d5a40", 0.42)
 	_gate(p, c, 25, 44.8, "CUSTARD PARK", 5.0, "3d5a40", 0.42)
-	p.put("pk_board", c.x + 28.6, c.y + 30.4, 0, {"t": "CUSTARD PARK\nNO DIVING\nNO STIRRING"}, u("pk_rules", "The park rules", ["\"NO DIVING. NO STIRRING.\" Stirring WHAT? They don't say. That's a rule with a STORY.", "\"OPEN DAWN TILL DUSK.\" There's no gate. It's more of a HOPE.", "There's a map on the back. There's an arrow. \"YOU ARE HERE, AND WE'RE GLAD.\" ...Nobody's ever put that on a map."]))
+	p.put("pk_board", c.x + 28.6, c.y + 30.4, 0, {"t": "CUSTARD PARK\nNO DIVING\nNO STIRRING"}, u("pk_rules", "The park rules", ["\"NO DIVING. NO STIRRING.\" Stirring WHAT? They don't say. That's a rule with a story.", "\"OPEN DAWN TILL DUSK.\" There's no gate. It's more of a hope.", "There's a map on the back. There's an arrow. \"YOU ARE HERE, AND WE'RE GLAD.\" ...Nobody's ever put that on a map."]))
 	ParkTea.build(p, Vector3(c.x + POT.x, 0, c.y + POT.y))
 	# the water
 	_lay(p, "pk_jetty", c.x + 34.4, c.y + 24.4)
@@ -241,7 +241,7 @@ static func _big(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_lay(p, "pk_blanket", c.x + 36.4, c.y + 34.6, 0, {"c": "6a8a4a"})
 	# roses, and what time it is
 	_path(p, m, c, [92, 27.4, 92, 21, 88.4, 18.4, 88.6, 13.4, 92.6, 10.8, 96.6, 13.2, 96.8, 18.0, 92, 21], 0.7)
-	p.put("pk_sundial", c.x + 92.6, c.y + 15.8, 0, {}, u("pk_sundial", "The sundial", ["It's a clock that works by being LOOKED at by the sun. It's never been wrong. It's been cloudy.", "\"I COUNT ONLY THE SUNNY HOURS.\" So it doesn't know about my LIFE.", "It says it's twenty past tree. There's a tree in the way."]))
+	p.put("pk_sundial", c.x + 92.6, c.y + 15.8, 0, {}, u("pk_sundial", "The sundial", ["It's a clock that works by being LOOKED at by the sun. It's never been wrong. It's been cloudy.", "\"I COUNT ONLY THE SUNNY HOURS.\" So it doesn't know about my life.", "It says it's twenty past tree. There's a tree in the way."]))
 	for i in 8: _lay(p, "pk_roses", c.x + 92.6 + cos(i * TAU / 8.0) * 7.0, c.y + 15.6 + sin(i * TAU / 8.0) * 6.6, 0, {"n": i % 4})
 	for q: Array in [[27.6, 31.6, 0, "pk_sit_big"], [44.8, 30.4, 0, ""], [55.6, 24.8, 0, ""], [83.0, 13.0, 270, ""], [92.6, 25.0, 180, ""], [60.0, 35.6, 0, ""], [22.4, 34.4, 90, ""]]: _bench(p, c, q[0], q[1], q[2], q[3])
 	for q: Array in [[22.6, 3.4], [27.6, 3.4], [22.8, 42.6], [28.4, 42.6], [83.0, 30.4]]: _lay(p, "pk_blooms", c.x + q[0], c.y + q[1], 0, {"n": int(q[0])})
@@ -259,8 +259,8 @@ static func _dogs_end(p: Place, c: Vector2, _m: Kit.Mesher) -> void:
 	for i in 8:
 		_lay(p, "pk_rail", c.x + 0.5, c.y + 1.8 + i * 2.0, 90)
 		_lay(p, "pk_rail", c.x + 24.5, c.y + 1.8 + i * 2.0, 90)
-	p.put("pk_board", c.x + 15.0, c.y + 15.8, 0, {"t": "OFF LEASH\nDOGS WELCOME\nPEOPLE, TOO", "c": "4a6a8a"}, u("pk_dogsign", "The dog park", ["\"DOGS WELCOME. PEOPLE, TOO.\" In that ORDER. That's honest.", "\"PLEASE PICK UP AFTER YOUR PERSON.\" Somebody's changed that. The handwriting's very LOW DOWN."]))
-	p.put("pk_hoop", c.x + 4.6, c.y + 5.0, 90, {}, u("pk_hoop", "A hoop", ["It's for jumping through. I've been jumping through them for years. Nobody ever gave me a biscuit.", "I'd fit. I'd fit ONCE."]))
+	p.put("pk_board", c.x + 15.0, c.y + 15.8, 0, {"t": "OFF LEASH\nDOGS WELCOME\nPEOPLE, TOO", "c": "4a6a8a"}, u("pk_dogsign", "The dog park", ["\"DOGS WELCOME. PEOPLE, TOO.\" In that order. That's honest.", "\"PLEASE PICK UP AFTER YOUR PERSON.\" Somebody's changed that. The handwriting's very LOW DOWN."]))
+	p.put("pk_hoop", c.x + 4.6, c.y + 5.0, 90, {}, u("pk_hoop", "A hoop", ["It's for jumping through. I've been jumping through them for years. Nobody ever gave me a biscuit.", "I'd fit. I'd fit once."]))
 	p.put("pk_tunnel", c.x + 12.4, c.y + 3.6, 0, {}, u("pk_tunnel", "A tunnel", ["It's a tunnel. It goes from here to there. They haven't even hidden the other end.", "I looked in. A dog looked back. We both pretended it was a mistake."]))
 	_lay(p, "pk_ramp", c.x + 5.4, c.y + 12.6)
 	_lay(p, "pk_bowls", c.x + 21.6, c.y + 14.0)
@@ -292,9 +292,9 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	p.block(Vector3(c.x + ROUND.x, 0, c.y + ROUND.y), Vector3(2.3, 1, 2.3))
 	p.block(Vector3(c.x + DUCK.x, 0, c.y + DUCK.y), Vector3(0.6, 1, 1.0))
 	_lay(p, "pk_spring", c.x + DUCK.x, c.y + DUCK.y)
-	p.put("pk_rocket", c.x + 33.6, c.y + 6.0, 0, {}, u("pk_rocket", "The rocket", ["It's a rocket. It's been on the ground since 1969. That's a very long countdown.", "I climbed one rung. I looked at the controls. They're all painted on. They're all painted on RIGHT, though.", "\"PILOTS MUST BE THIS TALL.\" I'm OVER. I could go today. I'd need to tell Mom."]))
+	p.put("pk_rocket", c.x + 33.6, c.y + 6.0, 0, {}, u("pk_rocket", "The rocket", ["It's a rocket. It's been on the ground since 1969. That's a very long countdown.", "I climbed one rung. I looked at the controls. They're all painted on. They're all painted on RIGHT, though.", "\"PILOTS MUST BE THIS TALL.\" I'm over. I could go today. I'd need to tell Mom."]))
 	p.put("pk_seesaw", c.x + 39.0, c.y + 8.6, 60, {}, u("pk_seesaw", "The seesaw", ["It takes two. I sat on it. I thought about that.", "I sat on one end, and I put my hat on the other. The hat went up. It loved it.", "It's a machine for finding out who your friends are."]))
-	p.put("pk_sand", c.x + 12.6, c.y + 13.6, 0, {}, u("pk_sandbox", "The sandbox", ["Somebody's built a town. It's got a wall around it. There's a little stick in it, on its own, under the ground. ...That's ME.", "Four towers. A moat. A shovel for a gate. It's better planned than the town.", "I added a basement. It took me a while. It fell in. It's a cave now."], {"free": true, "reach": 1.9}))
+	p.put("pk_sand", c.x + 12.6, c.y + 13.6, 0, {}, u("pk_sandbox", "The sandbox", ["Somebody's built a town. It's got a wall around it. There's a little stick in it, on its own, under the ground. ...That's me.", "Four towers. A moat. A shovel for a gate. It's better planned than the town.", "I added a basement. It took me a while. It fell in. It's a cave now."], {"free": true, "reach": 1.9}))
 	p.put("pk_hop", c.x + 27.6, c.y + 15.4, 0, {}, u("pk_hop", "Hopscotch", ["One, two, three, four, five, six, eight. Where's seven? Who took seven?", "I did it. I landed on the eight. Nobody saw. That's how it goes.", "There's a rock on the four. That's somebody's turn. I'm not touching somebody's turn."], {"free": true, "reach": 1.6}))
 	for q: Array in [[23.2, 18.2, 180, ""], [38.4, 17.6, 200, ""]]: _bench(p, c, q[0], q[1], q[2], q[3])
 	p.put("pk_board", c.x + 26.6, c.y + 3.0, 0, {"t": "POCKET PARK\nPLEASE RETURN\nWHAT YOU FIND", "c": "7a5a8a"}, u("pk_small_sign", "The park sign", ["\"PLEASE RETURN WHAT YOU FIND.\" There's a tree back there with a CANOE in it. So it isn't WORKING.", "\"NO AGE LIMIT.\" It's in crayon. It's as good as any other sign."]))
@@ -307,7 +307,7 @@ static func _small(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	for q: Array in [[19.4, 43.8], [18.2, 43.2], [20.0, 44.6]]: _lay(p, "pk_bush", c.x + q[0], c.y + q[1])
 	for q: Array in [[18.0, 22.6], [29.6, 23.2], [30.0, 28.2]]: _lay(p, "pk_reeds", c.x + q[0], c.y + q[1])
 	_lay(p, "pk_lily", c.x + 28.0, c.y + 27.6)
-	p.put("pk_board", c.x + 32.8, c.y + 28.8, 0, {"t": "DUCKS\nSIX\n(PLEASE COUNT)", "c": "4a6a8a"}, u("pk_ducksign", "The duck sign", ["\"DUCKS: SIX. PLEASE COUNT.\" One. Two. Three. Four. Five. ...Five of those have got a GRAIN.", "One of them's real. He's telling the others a story. They're a very good audience."]))
+	p.put("pk_board", c.x + 32.8, c.y + 28.8, 0, {"t": "DUCKS\nSIX\n(PLEASE COUNT)", "c": "4a6a8a"}, u("pk_ducksign", "The duck sign", ["\"DUCKS: SIX. PLEASE COUNT.\" One. Two. Three. Four. Five. ...Five of those have got a grain.", "One of them's real. He's telling the others a story. They're a very good audience."]))
 	_bench(p, c, 28.6, 34.2, 180, "pk_sit_small")
 	_bench(p, c, 5.0, 23.0, 0)
 	for q: Array in [[25.4, 38.4], [21.0, 18.8], [36.4, 22.6], [12.6, 22.2]]: _lamp(p, c, q[0], q[1])
@@ -421,7 +421,7 @@ static func people(p: Place) -> void:
 static func _falls(p: Place) -> void:
 	if not p.has_meta("parks"): p.set_meta("parks", {"falls": Vector2i.ZERO})
 	if not p.things.has("pk_book"):
-		p.put("pk_easel", 79.4, 24.4, 180, {}, u("pk_easel", "A painting", ["It's the falls. It's got the light. It's got the spray. It's got a small man in the corner, watching. ...That's ME.", "It's got more water in it than the water has."], {"free": true}))
+		p.put("pk_easel", 79.4, 24.4, 180, {}, u("pk_easel", "A painting", ["It's the falls. It's got the light. It's got the spray. It's got a small man in the corner, watching. ...That's me.", "It's got more water in it than the water has."], {"free": true}))
 		p.put("pk_book", 74.2, 22.5, 0, {}, u("pk_book", "The guest book", "", {"reach": 1.1}))
 		p.put("bench", 85.6, 22.4, 180, {}, u("pk_sit_falls", "A bench", "", {"reach": 1.2}))
 
@@ -772,9 +772,9 @@ static func _fetching(g: Game, dt: float) -> void:
 
 const BROUGHT := ["He brought it back. I throw it away, and he brings it back. That's the most loyal thing I've ever seen.", "That's not the ball. That's a slipper. It's a left. So somebody's hopping.", "That's a tree. That's most of a tree.",
 	"It's a hubcap. There's a car out there going \"tink, tink, tink\".", "It's a gnome. He's looking up. They've got the dogs working on it, too.", "It's a sandwich. It's still wrapped. It's got a receipt. I'm going to have to find a man named Phil.",
-	"A traffic cone. So somebody, somewhere, has just driven into a hole.", "It's a sign. \"KEEP DOGS ON LEASHES.\" He carried it in his MOUTH. He's making a POINT."]
-const AGAIN := ["It's the ball. It's the ACTUAL ball. My face is doing something. I think it's a smile.", "That's the other slipper. Somebody's floor is very cold right now.", "He dropped it on my foot. He looked at it. He looked at ME. It's a contract.", "I threw it. He sat down. He watched me go and get it. ...GOOD boy."]
-const DOG_SAYS := {"Biscuit": ["He leaned on me. His whole weight. It's like being believed.", "He's got one ear up. He's RECEIVING."], "Judge": ["He looked at me for nine seconds. I confessed to something I didn't do.", "He's ruled in my favor. I can tell. He lay down."],
+	"A traffic cone. So somebody, somewhere, has just driven into a hole.", "It's a sign. \"KEEP DOGS ON LEASHES.\" He carried it in his mouth. He's making a point."]
+const AGAIN := ["It's the ball. It's the ACTUAL ball. My face is doing something. I think it's a smile.", "That's the other slipper. Somebody's floor is very cold right now.", "He dropped it on my foot. He looked at it. He looked at me. It's a contract.", "I threw it. He sat down. He watched me go and get it. ...GOOD boy."]
+const DOG_SAYS := {"Biscuit": ["He leaned on me. His whole weight. It's like being believed.", "He's got one ear up. He's receiving."], "Judge": ["He looked at me for nine seconds. I confessed to something I didn't do.", "He's ruled in my favor. I can tell. He lay down."],
 	"Two": ["He's a long dog. The front of him's here. The back of him's still arriving.", "I scratched the middle of him. It took a while for the news to get to the tail."], "Meringue": ["She's nine pounds. She's in charge of everybody here. She KNOWS it.", "She let me. For one second. I'm going to be thinking about that all day."]}
 
 
@@ -816,7 +816,7 @@ static func _throw(g: Game) -> void:
 
 static func _skip(g: Game) -> void:
 	if not _skim.is_empty():
-		g.bark("Wait. It's still GOING.")
+		g.bark("Wait. It's still going.")
 		return
 	var n := num("threw")
 	put("threw", n + 1)
@@ -866,7 +866,7 @@ static func _skimming(g: Game, dt: float) -> void:
 	put("best", maxi(best, n))
 	if n >= 5: _done(g, "skip")
 	if n > best and best > 0: g.bark("%s. That's my best. Nobody saw. The DUCK saw." % NUMBERS[mini(n, 9)])
-	else: g.bark(["One. That's not skipping. That's DROWNING it.", "Two. It's all in the wrist. I need to find out which part's the wrist.", "Three. It's got the idea.", "Four. The water said \"plip, plip, plip, plip\". I'm quoting.", "Five! That's a stone with ambition.", "Six. It didn't want to come down.", "SEVEN. Tell the Navy.", "EIGHT. I've broken PHYSICS. It had it coming.", "NINE. I'm going to retire. I'm going to retire right here."][clampi(n, 1, 9) - 1])
+	else: g.bark(["One. That's not skipping. That's DROWNING it.", "Two. It's all in the wrist. I need to find out which part's the wrist.", "Three. It's got the idea.", "Four. The water said \"plip, plip, plip, plip\". I'm quoting.", "Five! That's a stone with ambition.", "Six. It didn't want to come down.", "SEVEN. Tell the Navy.", "EIGHT. I've broken physics. It had it coming.", "NINE. I'm going to retire. I'm going to retire right here."][clampi(n, 1, 9) - 1])
 
 
 const NUMBERS := ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
@@ -968,8 +968,8 @@ static func _rock(g: Game, n: int) -> void:
 
 const SITS := {
 	"dogs": [["Norb", "They run around in a circle, and then they lie down, and nobody asks them what it was for."], ["Norb", "I don't have a dog. I've come to the dog park. That's allowed. I checked the sign."], ["Norb", "Somebody's put their chin on my foot. I can't get up now. That's the law."]],
-	"glade": [["Norb", "There's a hole in the trees, right over it. It's all sky. It's like having a window put in."], ["Norb", "I've looked up my whole life, for THEM. I never looked up for nothing. It's very good."], ["Norb", "A cloud went past. It was shaped like a cloud. Not everything's a sign."]],
-	"big": [["Norb", "There's a breeze. There's a pond. There's a teapot the size of a bank."], ["Norb", "I came out here to investigate something. ...It'll come to me."], ["Norb", "A lady sat down at the other end. She said it was nice out. I said it WAS. That was the whole conversation. I'd give it a nine."]],
+	"glade": [["Norb", "There's a hole in the trees, right over it. It's all sky. It's like having a window put in."], ["Norb", "I've looked up my whole life, for them. I never looked up for nothing. It's very good."], ["Norb", "A cloud went past. It was shaped like a cloud. Not everything's a sign."]],
+	"big": [["Norb", "There's a breeze. There's a pond. There's a teapot the size of a bank."], ["Norb", "I came out here to investigate something. ...It'll come to me."], ["Norb", "A lady sat down at the other end. She said it was nice out. I said it was. That was the whole conversation. I'd give it a nine."]],
 	"small": [["Norb", "I used to come here when I was small. The bench was bigger."], ["Norb", "If you sit still long enough, a duck looks at you. Then he looks away. He's shy. I know how he feels."], ["Norb", "I can hear kids, and a tree, and nobody's asking me anything."]],
 	"rest": [["Norb", "It's quiet. It's not the kind I mind."], ["Norb", "I read them all. Every one of them was somebody's favorite somebody."], ["Norb", "I'm going to call my mother. She's upstairs from me. I'll still call."]],
 	"plot": [["Norb", "You can hear it growing. You can. It goes... it's more of a feeling."], ["Norb", "Everybody here's got a hat on, and nobody's said a WORD about mine."], ["Norb", "A bee landed on my knee. She took a look around. She had the wrong flower. Nobody made it awkward."]],
@@ -1044,7 +1044,7 @@ static func use(s: Story, id: String) -> bool:
 		"pk_end2": await _wind(g)
 		"pk_nine": await _garden(g)
 		"pk_honest": g.bark("It's a table, and a box, and nobody watching. \"TAKE WHAT YOU NEED. PAY WHAT YOU LIKE.\" It's never been robbed. Not once. I've checked the numbers." if num("picked") == 0 else ["Mine are all gone. Somebody's EATING those.", "Somebody's left a note. \"NICE TURNIP.\" It could be about anybody's. ...It's about mine."][n % 2])
-		"pk_ribbons": g.bark(["\"BIGGEST IN SHOW.\" There isn't a show. There's a fence, and two people who won't look at each other.", "Plot seven's got three. Plot eight's got three. There's a gap between them the size of an inch."][n % 2] if num("picked") == 0 else "%s of those are plot nine's. That's ME. I'm in the root business." % ["None", "One", "Two", "Three"][mini(num("picked"), 3)])
+		"pk_ribbons": g.bark(["\"BIGGEST IN SHOW.\" There isn't a show. There's a fence, and two people who won't look at each other.", "Plot seven's got three. Plot eight's got three. There's a gap between them the size of an inch."][n % 2] if num("picked") == 0 else "%s of those are plot nine's. That's me. I'm in the root business." % ["None", "One", "Two", "Three"][mini(num("picked"), 3)])
 		"pk_book":
 			g.bark(["\"N. PLUNKETT. CAME TO SEE IF IT WAS REAL. IT'S SMALLER THAN THAT.\" ...That's too harsh. I've put a smiley face.", "\"N.P. SECOND VISIT. IT'S GROWING ON ME. IT ISN'T GROWING.\"", "There's a lady who signs every Sunday. It just says \"STILL GOING.\" I don't know if she means HER or the water.", "\"THE HOLBROOKS, OF IDAHO. WE HAVE SEEN IT NOW.\" ...That's the whole review."][n % 4])
 			_done(g, "book")
@@ -1097,7 +1097,7 @@ static func _black(g: Game, n: int) -> void:
 	put("black", G.seconds + 300.0)
 	Sound.play("fizz")
 	G.fizz = 1.0
-	await g.talk([["Man In A Long Coat", "First one's free."], ["Norb", "...This is just a THERMOS."], ["Man In A Long Coat", "That's right, officer. It's just a thermos."], ["Norb", "I can see through time."]] if n == 0 else [["Man In A Long Coat", "Same again?"], ["Norb", "I don't know what you're TALKING about. ...Yes."]])
+	await g.talk([["Man In A Long Coat", "First one's free."], ["Norb", "...This is just a thermos."], ["Man In A Long Coat", "That's right, officer. It's just a thermos."], ["Norb", "I can see through time."]] if n == 0 else [["Man In A Long Coat", "Same again?"], ["Norb", "I don't know what you're TALKING about. ...Yes."]])
 
 
 ## The third string. It's his.
@@ -1108,7 +1108,7 @@ static func _wind(g: Game) -> void:
 	put("kite", 1)
 	_done(g, "kite")
 	await g.talk([["Norb", "It came right down. First pull. It's got a saucer on it. In crayon."], ["Norb", "\"DEAR UP THERE. DO YOU HAVE HATS. LOVE, NORBERT.\""], ["Norb", "There's something on the back. That's not my writing. That's MOM's."],
-		["Norb", "\"IT'S STUCK, SWEETHEART. I CLIMBED UP, AND I CAN'T BUDGE IT EITHER. THE VIEW'S WONDERFUL. YES, WE HAVE HATS. COME HOME FOR SUPPER.\""], ["Norb", "..."], ["Norb", "She never SAID."]])
+		["Norb", "\"IT'S STUCK, SWEETHEART. I CLIMBED UP, AND I CAN'T BUDGE IT EITHER. THE VIEW'S WONDERFUL. YES, WE HAVE HATS. COME HOME FOR SUPPER.\""], ["Norb", "..."], ["Norb", "She never said."]])
 	people(g.place)
 	Sound.play("flutter")
 	await g.talk([["Norb", "Go ahead. Up you go. The mail's late."]])
@@ -1151,7 +1151,7 @@ static func _garden(g: Game) -> void:
 			put("wet", G.seconds)
 			Sound.play("splash", -8.0, 1.3)
 			g.bark("There. That's all you do. You do your part, and then you go AWAY, and it does the rest in the dark. That's my whole philosophy.")
-		2: g.bark([["Nothing yet. It's THINKING.", "It's all going on underneath. Like plumbing."], ["There's a green part! There's a GREEN PART!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
+		2: g.bark([["Nothing yet. It's thinking.", "It's all going on underneath. Like plumbing."], ["There's a green part! There's a GREEN PART!", "Two leaves. It's waving."], ["It's got ideas now. Not long.", "Don't rush it. Nobody ever grew because somebody STARED at them. Ask my mother."]][mini(grown(), 2)][num("n_pk_nine") % 2])
 		3:
 			var k: String = box().seed
 			var n := num("picked")

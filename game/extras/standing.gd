@@ -10,13 +10,13 @@ const RANKS := [
 	[0, "A Man In A Basement", "", ""],
 	[20, "A Man With A Folder", "There's a brass plate on his filing cabinet.", "I've got a plate. You can't argue with a plate. It's screwed on."],
 	[60, "Heard Of, Locally", "People in town say hello, about his work.", "Somebody knew my name today. My REAL one. I stood up straighter."],
-	[120, "Taken Half Seriously", "A press hat. It's on his shelf, with the others.", "It says PRESS on it. I've pressed it. It doesn't DO anything. It's an honor."],
+	[120, "Taken Half Seriously", "A press hat. It's on his shelf, with the others.", "It says PRESS on it. I've pressed it. It doesn't do anything. It's an honor."],
 	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it six times, in case it changed."],
 	[300, "The Local Expert", "People tire him out 10% less.", "It's easier, when they already know who you are. I don't have to do the beginning."],
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
 ]
 const GOLD := Color("ffd05a")
-const HATS := [["cr_press", "The Press Hat", "There's a card in the band. It says PRESS. People tell you things. Mostly the time.", "won"]]
+const HATS := [["cr_press", "The Press Hat", "There's a card in the band. It says press. People tell you things. Mostly the time.", "won"]]
 const HELLO := {
 	2: ["Aren't you the one with the folder?", "Found anything good today?", "My cousin says you found something out. Good for you, dear.", "You're the detective. From Maple Street."],
 	4: ["I read about you. I cut it out, and put it on the fridge.", "They spelled your name right, in the Post. They never spell mine right.", "You look taller in the paper.", "I had a mystery once. I should've called you."],

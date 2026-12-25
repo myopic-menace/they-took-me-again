@@ -28,7 +28,7 @@ const OF := {
 	"power": ["Everybody's lights come out of there. So they know when you go to bed. They know when you get up for a snack.", "My hat feels tight around here. That's either the electricity or the hat."],
 	"water": ["They put something in it. They SAY it's for your teeth. ...I do have very good teeth.", "All those pipes. I called the water company, and I asked where they go. They said, \"Your house.\" ...They know where I live."],
 	"radio": ["Somebody used to sit in there all night, and talk to people who couldn't sleep. That was the job. I'd have been so good at it.", "The mast's still up. If you've got a mast up and nothing to say, you're listening."],
-	"trailers": ["Houses on WHEELS. That's not poor. That's PREPARED.", "Everybody here knows everybody. They've got a potluck, and no locks. It's either very nice, or it's a very good front. ...I had the potato salad. It's very nice."],
+	"trailers": ["Houses on wheels. That's not poor. That's prepared.", "Everybody here knows everybody. They've got a potluck, and no locks. It's either very nice, or it's a very good front. ...I had the potato salad. It's very nice."],
 	"church": ["The bell goes at noon, and it's always two minutes late. She says God's not in a hurry.", "I went in once, to look for bugs. There weren't any. There was a casserole. They let me have it."],
 	"garden": ["They all share ONE hose. There's a sign-up sheet. I've seen wars start over less.", "Everybody's got a square of dirt, and they come and look at it every day. I've got a forum. It's the same thing."],
 	"used_cars": ["\"ONE OWNER.\" They ALL had one owner. It's the second one that's the question.", "Those little flags don't mean anything. I looked them up. They're not any country."],

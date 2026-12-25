@@ -5,35 +5,35 @@ extends RefCounted
 ## Steps work as in story.gd.
 
 const CAT := "Commander Biscuits"
-const DIG := [["jd_e_hook", "Look at where the fish was", "Over the judge's bench. There's a fish shaped piece of NOTHING.", "jd_plaque"], ["jd_e_box", "Look at the box he was found in", "The evidence room. It's the door on the right of the bench.", "jd_box"], ["jd_e_book", "Read the visitors' book", "The lobby. Everybody signs in. Even CRIMINALS.", "jd_book"], ["jd_e_lost", "Go through the lost and found", "The records room, back past the lobby. People lose things. I FIND them.", "jd_lost"]]
-const LOOT := [["jd_robe_", "Look at the robe", "It's on the hook. It SMELLS.", "jd_robe"], ["jd_tools_", "Look in the toolbox", "Why's a judge got a TOOLBOX?", "jd_toolbox"], ["jd_note_", "Read what's on his desk", "The Commander's sitting on it. That's how you know it's IMPORTANT.", "jd_desk"]]
+const DIG := [["jd_e_hook", "Look at where the fish was", "Over the judge's bench. There's a fish shaped piece of nothing.", "jd_plaque"], ["jd_e_box", "Look at the box he was found in", "The evidence room. It's the door on the right of the bench.", "jd_box"], ["jd_e_book", "Read the visitors' book", "The lobby. Everybody signs in. Even criminals.", "jd_book"], ["jd_e_lost", "Go through the lost and found", "The records room, back past the lobby. People lose things. I FIND them.", "jd_lost"]]
+const LOOT := [["jd_robe_", "Look at the robe", "It's on the hook. It smells.", "jd_robe"], ["jd_tools_", "Look in the toolbox", "Why's a judge got a toolbox?", "jd_toolbox"], ["jd_note_", "Read what's on his desk", "The Commander's sitting on it. That's how you know it's important.", "jd_desk"]]
 
 ## What he's got: a name, and what's so good about it.
 const EVIDENCE := {
-	"screws": ["Four screws", "Undone with a screwdriver. And put in a neat little ROW."],
+	"screws": ["Four screws", "Undone with a screwdriver. And put in a neat little row."],
 	"box": ["The fish's box", "Three feet long. One cat, asleep. There's a dent the exact SHAPE of him."],
-	"book": ["Visitors' book", "2:14 AM. \"A. CAT.\" In fountain pen. With a PERIOD."],
-	"glasses": ["A pair of glasses", "Mrs. Hendershot's. In the lost and found since noon the day BEFORE."],
-	"receipt": ["A receipt", "Signed this MORNING. \"ONE BASS, LARGE. DROPPED OFF IN PERSON.\""],
+	"book": ["Visitors' book", "2:14 AM. \"A. CAT.\" In fountain pen. With a period."],
+	"glasses": ["A pair of glasses", "Mrs. Hendershot's. In the lost and found since noon the day before."],
+	"receipt": ["A receipt", "Signed this morning. \"ONE BASS, LARGE. DROPPED OFF IN PERSON.\""],
 }
 
 ## Who's in the chair: what they swear to, what's wrong with it, and what he says when he picks the wrong bit.
 const SWORN := {
 	"hendershot": {"who": "Mrs. Hendershot", "has": ["screws", "box", "book", "glasses"], "right": [[2, "glasses"]],
 		"says": [["Mrs. Hendershot", "I was at my window. I'm always at my window."], ["Mrs. Hendershot", "It was fourteen minutes past two in the morning."], ["Mrs. Hendershot", "I saw that cat as clear as day. Every whisker."], ["Mrs. Hendershot", "And he had that fish tucked under one arm."]],
-		"hint": "How clear is clear? What did she have ON?"},
+		"hint": "How clear is clear? What did she have on?"},
 	"steve": {"who": "Regular Steve", "has": ["screws", "box", "book", "glasses"], "right": [[2, "screws"]],
 		"says": [["Regular Steve", "I WAS STANDING IN THE SQUARE. IT IS A HOBBY."], ["Regular Steve", "THE CAT WENT IN BY THE DOOR. HE WIPED HIS FEET."], ["Regular Steve", "HE TOOK DOWN THE FISH. BY HIMSELF. WITH HIS HANDS."], ["Regular Steve", "HE WAS SIX FEET TALL AND HE HAD A LONG BLACK DRESS."]],
-		"hint": "With his HANDS. What would he have needed? And what would he have needed to hold it WITH?"},
+		"hint": "With his hands. What would he have needed? And what would he have needed to hold it with?"},
 	"judge": {"who": "Judge Pike", "has": ["screws", "box", "book", "glasses", "receipt"], "right": [[2, "receipt"], [1, "screws"]],
 		"says": [["Judge Pike", "I went home at five o'clock. I had soup."], ["Judge Pike", "I couldn't work a screwdriver if you paid me. I'm a man of letters."], ["Judge Pike", "I have not set eyes on Dennis since yesterday."], ["Judge Pike", "He was like a brother to me. A wet brother."]],
-		"hint": "He signed something this MORNING. He dropped somebody OFF."},
+		"hint": "He signed something this morning. He dropped somebody off."},
 }
 
 const NOPE := [["Judge Pike", "I don't see it, Mr. Plunkett."], ["Judge Pike", "That's just a thing, and then another thing."], ["Judge Pike", "Is this going somewhere? I've got a sandwich."], ["Judge Pike", "The court is trying very hard."]]
 
 ## What he says to twelve cats.
-const SPEECH := ["Ladies. Gentlemen. Cats.", "You've heard a lot of WORDS today.", "Some of them were mine. MOST of them were mine.", "But who here hasn't slept in a box?", "Who here hasn't sat on something important?", "He didn't run. He didn't hide. He didn't even wake UP.", "Is that a criminal? Or is that a CAT?", "If the box fits... you must... ACQUIT. The defense rests. So's the defendant."]
+const SPEECH := ["Ladies. Gentlemen. Cats.", "You've heard a lot of WORDS today.", "Some of them were mine. MOST of them were mine.", "But who here hasn't slept in a box?", "Who here hasn't sat on something important?", "He didn't run. He didn't hide. He didn't even wake up.", "Is that a criminal? Or is that a cat?", "If the box fits... you must... ACQUIT. The defense rests. So's the defendant."]
 
 var s: Story
 var g: Game:
@@ -127,7 +127,7 @@ func _cross(which: String) -> void:
 
 func steps() -> Array:
 	return [
-	{"id": "jd_cell", "aside": true, "no_cases": true, "place": "court", "spot": "lobby", "turn": 180.0, "hour": 9.0, "title": ["PUDDING COUNTY COURTHOUSE", "The People v. Commander Biscuits"], "goal": "See your client", "sub": "The holding cell. Through the lobby, and through records. He's been in there all NIGHT.", "at": "jd_cat0", "need": ["jd_took"],
+	{"id": "jd_cell", "aside": true, "no_cases": true, "place": "court", "spot": "lobby", "turn": 180.0, "hour": 9.0, "title": ["PUDDING COUNTY COURTHOUSE", "The People v. Commander Biscuits"], "goal": "See your client", "sub": "The holding cell. Through the lobby, and through records. He's been in there all night.", "at": "jd_cat0", "need": ["jd_took"],
 		"cast": folk,
 		"run": func() -> void:
 			g.lock()
@@ -139,10 +139,10 @@ func steps() -> Array:
 			g.loose(),
 		"on": {
 			"jd_cat0": func() -> void:
-				await talk([["Norb", "Commander! What have they done to you?"], [CAT, "..."], ["Norb", "He's not talking. GOOD. Don't say a WORD."], ["Sheriff Buckley", "He's charged with theft, Norbert. Big Dennis is gone."], ["Norb", "The fish?"], ["Sheriff Buckley", "Forty one pounds. Biggest bass this county ever caught. He's been over the judge's bench since 1961. And this morning there's no Dennis, and there's a cat asleep in his box."],
-					["Norb", "That's not EVIDENCE. That's a BOX. If you put a box down, there's a cat in it. That's SCIENCE."], ["Sheriff Buckley", "Trial's at ten. He's allowed a lawyer."], ["Norb", "I'll do it."], ["Sheriff Buckley", "You're not a lawyer."], ["Norb", "I've seen four hundred hours of courtroom television, Dale. Lying DOWN."], [null, "meow"], ["Norb", "That's him ACCEPTING."]])
+				await talk([["Norb", "Commander! What have they done to you?"], [CAT, "..."], ["Norb", "He's not talking. GOOD. Don't say a word."], ["Sheriff Buckley", "He's charged with theft, Norbert. Big Dennis is gone."], ["Norb", "The fish?"], ["Sheriff Buckley", "Forty one pounds. Biggest bass this county ever caught. He's been over the judge's bench since 1961. And this morning there's no Dennis, and there's a cat asleep in his box."],
+					["Norb", "That's not evidence. That's a box. If you put a box down, there's a cat in it. That's science."], ["Sheriff Buckley", "Trial's at ten. He's allowed a lawyer."], ["Norb", "I'll do it."], ["Sheriff Buckley", "You're not a lawyer."], ["Norb", "I've seen four hundred hours of courtroom television, Dale. Lying down."], [null, "meow"], ["Norb", "That's him accepting."]])
 				s.done("jd_took"),
-			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I read him his rights. He licked his foot."], ["Norb", "That's his RIGHT."]]),
+			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I read him his rights. He licked his foot."], ["Norb", "That's his right."]]),
 			"@Brad": func() -> void: await talk([["Brad", "What's up, Debunkers! I'm the PROSECUTOR."], ["Norb", "You're not a lawyer either."], ["Brad", "They needed somebody with a blazer."]])}},
 
 	{"id": "jd_dig", "aside": true, "no_cases": true, "place": "court", "back": "cell", "goal": "Find something that'll save him", "sub": "", "at": func() -> String:
@@ -153,17 +153,17 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {
 			"jd_plaque": func() -> void:
-				await _find("jd_e_hook", "screws", [["Norb", "\"BIG DENNIS. 41 LBS. HE PUT UP A FIGHT.\" And nothing. Just a clean bit of wall. In the shape of a FISH."], ["Norb", "Four screws. Undone. And somebody's laid them out in a ROW. On a hankie."], ["Norb", "He's never put anything in a row in his LIFE."]]),
+				await _find("jd_e_hook", "screws", [["Norb", "\"BIG DENNIS. 41 LBS. HE PUT UP A FIGHT.\" And nothing. Just a clean bit of wall. In the shape of a fish."], ["Norb", "Four screws. Undone. And somebody's laid them out in a row. On a hankie."], ["Norb", "He's never put anything in a row in his life."]]),
 			"jd_box": func() -> void:
-				await _find("jd_e_box", "box", [["Norb", "The scene of the crime. It's cardboard. It's fish scented. It's three feet LONG."], ["Norb", "...I'd have gotten in it."], ["Norb", "And there's a dent. That's him. I'd know that dent anywhere. He's slept ALL night. You don't get a dent like that from a QUICK one."]]),
+				await _find("jd_e_box", "box", [["Norb", "The scene of the crime. It's cardboard. It's fish scented. It's three feet long."], ["Norb", "...I'd have gotten in it."], ["Norb", "And there's a dent. That's him. I'd know that dent anywhere. He's slept ALL night. You don't get a dent like that from a quick one."]]),
 			"jd_book": func() -> void:
-				await _find("jd_e_book", "book", [["Norb", "\"5:02 PM. W. PIKE, OUT.\" \"2:14 AM...\""], ["Norb", "\"A. CAT.\" In fountain PEN."], ["Norb", "That's lovely handwriting. That's the handwriting of a much older cat."]]),
+				await _find("jd_e_book", "book", [["Norb", "\"5:02 PM. W. PIKE, OUT.\" \"2:14 AM...\""], ["Norb", "\"A. CAT.\" In fountain pen."], ["Norb", "That's lovely handwriting. That's the handwriting of a much older cat."]]),
 			"jd_lost": func() -> void:
-				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, YESTERDAY. And nobody's come for them."], ["Norb", "I looked through them. I need somebody to hold my HAT."]]),
+				await _find("jd_e_lost", "glasses", [["Norb", "One mitten. One mitten. A tooth. ...One mitten."], ["Norb", "Glasses. \"IF FOUND, RETURN TO I. HENDERSHOT. DO NOT LOOK THROUGH THEM. YOU'LL FALL OVER.\""], ["Norb", "Handed in at noon, yesterday. And nobody's come for them."], ["Norb", "I looked through them. I need somebody to hold my hat."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "Ten o'clock, Norbert. And tuck your shirt in."], ["Norb", "It's not a SHIRT, it's a robe."], ["Sheriff Buckley", "Then tuck your robe in."]]),
 			"@Brad": func() -> void: await talk([["Norb", "What've you got, Brad?"], ["Brad", "Two eyewitnesses, and a chart."], ["Norb", "What's the chart of?"], ["Brad", "Cats. It goes up."]])},
 		"after": func() -> void:
-			await talk([["Norb", "Screws. A box. A book. And a pair of glasses. That's four things. That's a CASE."], ["Sheriff Buckley", "All rise!"]])
+			await talk([["Norb", "Screws. A box. A book. And a pair of glasses. That's four things. That's a case."], ["Sheriff Buckley", "All rise!"]])
 			await g.ui.fade(1.0, 0.7)},
 
 	{"id": "jd_one", "aside": true, "no_cases": true, "place": "court", "spot": "floor", "turn": 150.0, "hour": 10.0, "title": ["COURTROOM ONE", "There's Only The One."], "goal": "Question the first witness", "sub": "Mrs. Hendershot. She sees everything. She's TOLD everybody.", "at": "@Mrs. Hendershot", "need": ["jd_w1"],
@@ -181,7 +181,7 @@ func steps() -> Array:
 			g.cam(Vector3(23.0, 0, 18.4), 8.5)
 			Sound.play("meow")
 			await g.wait(0.5)
-			await say("Norb", "That's twelve CATS.")
+			await say("Norb", "That's twelve cats.")
 			await say("Judge Pike", "It's the law, Mr. Plunkett.")
 			await say("Norb", "...It's a GREAT law.")
 			g.cam_back()
@@ -202,7 +202,7 @@ func steps() -> Array:
 				await say(CAT, "...")
 				await _gavel(2)
 				await say("Judge Pike", "He's got a point. Give the lady her glasses back.")
-				await say("Mrs. Hendershot", "Oh! ...Norbert. Is that what you've been WEARING?")
+				await say("Mrs. Hendershot", "Oh! ...Norbert. Is that what you've been wearing?")
 				g.hush()
 				g.loose()
 				s.done("jd_w1"),
@@ -218,14 +218,14 @@ func steps() -> Array:
 				await talk([["Regular Steve", "HELLO NORBERT. I AM IN A SPECIAL CHAIR."], ["Norb", "You're under OATH, Steve."], ["Regular Steve", "I THOUGHT IT WAS A LAMP."]])
 				await _cross("steve")
 				g.lock()
-				await say("Norb", "Four screws, Steve. Undone. With a SCREWDRIVER. Commander, show the court your hands.")
+				await say("Norb", "Four screws, Steve. Undone. With a screwdriver. Commander, show the court your hands.")
 				await say(CAT, "...")
-				await say("Norb", "He doesn't HAVE any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
+				await say("Norb", "He doesn't have any! He's got BEANS! He can't open a DOOR! He can't open a bag that's already OPEN!")
 				await say("Regular Steve", "THEN IT WAS A DIFFERENT CAT. SIX FEET. BLACK DRESS. GRAY FUR ON HIS CHIN.")
-				await say("Norb", "Steve. That's not a cat. That's a MAN. That's a man in a...")
+				await say("Norb", "Steve. That's not a cat. That's a man. That's a man in a...")
 				await say("Judge Pike", "RECESS!")
 				await _gavel(3)
-				await say("Norb", "I hadn't FINISHED.")
+				await say("Norb", "I hadn't finished.")
 				await say("Judge Pike", "Twenty minutes! The court needs... a sandwich! Nobody go in my office!")
 				g.hush()
 				g.loose()
@@ -242,7 +242,7 @@ func steps() -> Array:
 		"run": func() -> void:
 			g.lock()
 			g.ui.fade(0.0, 0.6)
-			await say("Norb", "Commander? He was RIGHT here. He was on the table. He was my CLIENT.")
+			await say("Norb", "Commander? He was RIGHT here. He was on the table. He was my client.")
 			Sound.play("meow", -8.0)
 			Sound.play("door", -6.0)
 			await say("Norb", "He's gone into the judge's office. He's gone STRAIGHT in. Nobody's ever told him he can't go somewhere.")
@@ -253,19 +253,19 @@ func steps() -> Array:
 				if G.did("jd_robe_"):
 					g.bark("It's a robe. I've got one. Mine's got BUTTER on it.")
 					return
-				await talk([["Norb", "Long. Black. It's a DRESS, if you're Steve."], ["Norb", "And there's something on the sleeve. It's shiny. It's..."], ["Norb", "That's a SCALE. That's not a justice scale. That's a FISH scale."]])
+				await talk([["Norb", "Long. Black. It's a DRESS, if you're Steve."], ["Norb", "And there's something on the sleeve. It's shiny. It's..."], ["Norb", "That's a scale. That's not a justice scale. That's a FISH scale."]])
 				s.done("jd_robe_"),
 			"jd_toolbox": func() -> void:
 				if G.did("jd_tools_"):
-					g.bark("One screwdriver. Slightly USED.")
+					g.bark("One screwdriver. Slightly used.")
 					return
-				await talk([["Norb", "A hammer. That's just a gavel that's been to WORK."], ["Norb", "And a screwdriver. With an initial on it. \"W\"."], ["Norb", "W. That could be anybody. That could be WANDA. That could be the letter M, if he was upside DOWN."]])
+				await talk([["Norb", "A hammer. That's just a gavel that's been to work."], ["Norb", "And a screwdriver. With an initial on it. \"W\"."], ["Norb", "W. That could be anybody. That could be Wanda. That could be the letter M, if he was upside down."]])
 				s.done("jd_tools_"),
 			"jd_desk": func() -> void:
 				if G.did("jd_note_"):
 					g.bark("He's sitting on it again. He's not GIVING it back.")
 					return
-				await talk([["Norb", "What are you sitting on? Commander. Up. UP. You're obstructing JUSTICE."], [CAT, "..."], [null, "rustle"], ["Norb", "\"ONE BASS, LARGE. DROPPED OFF IN PERSON, 8 AM. ONE MOTOR. ONE SPEAKER. SIGNED, W. PIKE.\""], ["Norb", "...Commander. You didn't come in here for a nap. You came in here for the TRUTH."], [CAT, "..."], ["Norb", "And a nap."]])
+				await talk([["Norb", "What are you sitting on? Commander. Up. UP. You're obstructing justice."], [CAT, "..."], [null, "rustle"], ["Norb", "\"ONE BASS, LARGE. DROPPED OFF IN PERSON, 8 AM. ONE MOTOR. ONE SPEAKER. SIGNED, W. PIKE.\""], ["Norb", "...Commander. You didn't come in here for a nap. You came in here for the truth."], [CAT, "..."], ["Norb", "And a nap."]])
 				s.done("jd_note_"),
 			"@Brad": func() -> void: await talk([["Norb", "Brad. The trial's in ten minutes."], ["Brad", "...objection, mom..."]]),
 			"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "You didn't see me not see you go in there."], ["Norb", "...What?"], ["Sheriff Buckley", "Exactly."]])},
@@ -296,12 +296,12 @@ func _bench() -> void:
 
 
 func _brad() -> void:
-	await talk([["Brad", "This is going GREAT."], ["Norb", "For who?"], ["Brad", "For my CHANNEL."]])
+	await talk([["Brad", "This is going great."], ["Norb", "For who?"], ["Brad", "For my channel."]])
 
 
 func _find(flag: String, what: String, lines: Array) -> void:
 	if G.did(flag):
-		g.bark("I've got that. It's in my evidence BAG. It's a bread bag.")
+		g.bark("I've got that. It's in my evidence bag. It's a bread bag.")
 		return
 	await talk(lines)
 	Sound.play("clue")
@@ -328,16 +328,16 @@ func _myself() -> void:
 		if i == 0:
 			await say("Norb", "Mr. Plunkett. Is it true you live in a basement?")
 			await _swap(true)
-			await say("Norb", "It's a garden level SUITE.")
+			await say("Norb", "It's a garden level suite.")
 			await _swap(false)
 			await say("Norb", "He's very good, your honor.")
 		elif i == 1:
 			await say("Norb", "And where were you, at fourteen minutes past two in the morning?")
 			await _swap(true)
 			var k := await g.ask(["\"Asleep.\"", "\"On the radio.\"", "\"...Do I have to say?\""])
-			await say("Norb", ["Asleep. In BED. Like a normal person.", "On the radio. Listening. Like always.", "...Do I have to say? In front of BRAD?"][k])
+			await say("Norb", ["Asleep. In bed. Like a normal person.", "On the radio. Listening. Like always.", "...Do I have to say? In front of Brad?"][k])
 			await _swap(false)
-			await say("Norb", "May I remind you that you're under OATH?")
+			await say("Norb", "May I remind you that you're under oath?")
 		else:
 			await _swap(true)
 			await say("Norb", "...I was reading him my forum posts.")
@@ -348,12 +348,12 @@ func _myself() -> void:
 	await _swap(true)
 	await say("Norb", "He's the only one who ever has.")
 	await g.wait(0.6)
-	await say("Norb", "He stayed till three. Then he went out, and he found a box. He's nine. He's allowed a BOX.")
+	await say("Norb", "He stayed till three. Then he went out, and he found a box. He's nine. He's allowed a box.")
 	await say("Mom", "He does do lovely voices.")
 	await _swap(false)
 	await say("Norb", "No further questions. ...I'm going to need a minute.")
 	await g.wait(0.5)
-	await say("Norb", "So it wasn't him. It was somebody tall. With a bad hip. In a long black DRESS.")
+	await say("Norb", "So it wasn't him. It was somebody tall. With a bad hip. In a long black dress.")
 	await say("Norb", "Your honor. The defense calls... YOUR HONOR.")
 	Sound.play("alert", -4.0)
 	await say("Judge Pike", "Objection!")
@@ -392,14 +392,14 @@ func _pike() -> void:
 	await say("Norb", "...")
 	await say("Norb", "Sing what?")
 	await say("Judge Pike", "I'm under oath not to say.")
-	await say("Norb", "Who to? You're the JUDGE.")
+	await say("Norb", "Who to? You're the judge.")
 	await say("Judge Pike", "I swore myself in. I was very stern about it.")
 	await say("Norb", "So you let a CAT take the blame!")
 	await say("Judge Pike", "He didn't SAY anything! I kept waiting for him to say something!")
 	await say(CAT, "...")
 	Sound.play("purr", -4.0)
 	await say("Sheriff Buckley", "Well, that's that, then. We can all go to lunch.")
-	await say("Judge Pike", "We can't. It's gone to the jury. That's the LAW.")
+	await say("Judge Pike", "We can't. It's gone to the jury. That's the law.")
 	g.hush()
 	await g.ui.fade(1.0, 0.7)
 	g.loose()
@@ -411,13 +411,13 @@ func _closing() -> void:
 	var k := await g.play(Dot.new())
 	g.lock()
 	g.cam(Vector3(24.0, 0, 18.4), 8.5)
-	await say("Norb", "They WATCHED. All of them. That one's CRYING." if k > 0.7 else "Most of them watched. One of them watched the WALL. He's my HOLDOUT.")
+	await say("Norb", "They watched. All of them. That one's crying." if k > 0.7 else "Most of them watched. One of them watched the wall. He's my HOLDOUT.")
 	await say("Judge Pike", "Has the jury reached a verdict?")
 	Sound.play("meow")
 	await g.wait(0.7)
-	await say("Judge Pike", "Then you know how it goes. There's two cups on the ledge. One's GUILTY, and one's NOT GUILTY. Take your time.")
+	await say("Judge Pike", "Then you know how it goes. There's two cups on the ledge. One's guilty, and one's NOT GUILTY. Take your time.")
 	await g.wait(1.2)
-	await say("Norb", "He's looking at them. He's got his paw OUT. He's looking right at ME...")
+	await say("Norb", "He's looking at them. He's got his paw out. He's looking right at me...")
 	await g.wait(0.7)
 	g.place.things["jd_cup"]["node"].hide()
 	Sound.play("bonk")
@@ -425,7 +425,7 @@ func _closing() -> void:
 	await g.wait(0.5)
 	await say("Sheriff Buckley", "He's knocked GUILTY on the floor, your honor.")
 	await say("Judge Pike", "Is that a yes, or a no?")
-	await say("Norb", "That's a NO! If they push it off, they don't WANT it! That's a NO!")
+	await say("Norb", "That's a NO! If they push it off, they don't want it! That's a NO!")
 	Sound.play("cheer")
 	await _gavel(3)
 	await say("Judge Pike", "Not guilty! The cat's free to go!")
@@ -437,7 +437,7 @@ func _closing() -> void:
 	await say("Brad", "Just this one.")
 	await say("Judge Pike", "Mr. Plunkett. You've got no training, you shouted at an old lady, and you called yourself as a witness and then told yourself off.")
 	await say("Judge Pike", "That's the best lawyering we've had in here since 1961.")
-	await say("Norb", "I'd like to thank my client. He never interrupted ONCE.")
+	await say("Norb", "I'd like to thank my client. He never interrupted once.")
 	g.cam_back()
 	g.hush()
 	g.loose()
@@ -499,7 +499,7 @@ class Cross extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a LIE." % Controls.key("use"))
+		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a lie." % Controls.key("use"))
 		var a := area.position + Vector2(24, 58)
 		for i in 4:
 			var r := Rect2(a + Vector2(0, i * 52), Vector2(832, 46))

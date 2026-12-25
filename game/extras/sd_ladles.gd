@@ -6,8 +6,8 @@ extends RefCounted
 ## Sides.sub("sd_ladles"): f {n: 1} (found), t (when he last found one), in (he's been let in on it), job (what he does there), k (knocks since).
 
 const SIDE := {"id": "sd_ladles", "n": 3, "title": "The Handle Points The Way", "sticker": "pyramid",
-	"lead": "A ladle. In CHALK. There's an onion in the bowl, and the handle's pointing somewhere. You don't give a drawing a HANDLE like that. It's DIRECTIONS.",
-	"truth": "It's a secret society, and I'm in it. That's all I'm saying. That's the OATH."}
+	"lead": "A ladle. In chalk. There's an onion in the bowl, and the handle's pointing somewhere. You don't give a drawing a HANDLE like that. It's directions.",
+	"truth": "It's a secret society, and I'm in it. That's all I'm saying. That's the oath."}
 const PERCY := "Percy Ludlow"
 const SPOON := "Man With A Spoon"
 const NAPKIN := "Woman With A Napkin On"
@@ -19,21 +19,21 @@ const LOOKS := {
 	NAPKIN: {"skin": "a87858", "hair": "3a2c28", "hair_style": "bun", "top": "8a5a68", "legs": "4a4450", "tall": 0.92},
 	BOWL: {"skin": "ecc8a8", "hair": "b8a890", "hair_style": "ring", "top": "7a8a5a", "legs": "5a4a3a", "belly": 0.3, "tall": 0.96},
 	PERCY: {"skin": "e8b8a0", "hair": "f0eee8", "hair_style": "ring", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a"}}
-const MEDALS := {"sd_lid": ["Keeper Of The Lid", "I can't say what LID.", "Follow the handles to the end."]}
-const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a very flat BEACH.",
-	"They say a secret handshake's got to have three parts. In, something, and OUT."]
+const MEDALS := {"sd_lid": ["Keeper Of The Lid", "I can't say what lid.", "Follow the handles to the end."]}
+const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a very flat beach.",
+	"They say a secret handshake's got to have three parts. In, something, and out."]
 
 ## [x, z, which way the handle goes, what's in the bowl, its color, which street, what he says]
 const ALL := [
 	[30.0, 71.0, "east", "an onion", "e8d8a8", "Gravy Boulevard", ""],
-	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "A CARROT. And there's something by the handle, in very small letters. \"NOT THAT WAY.\" I WAS looking that way. How did it KNOW?"],
+	[51.0, 73.0, "south", "a carrot", "e8843a", "Spoon Lane, at the top", "A CARROT. And there's something by the handle, in very small letters. \"NOT THAT WAY.\" I was looking that way. How did it know?"],
 	[51.0, 121.0, "east", "a potato", "b08a5a", "Custard Street, at Spoon Lane", "There's a potato in this one. It might be a rock. It's got a FACE, so it's a potato."],
 	[88.0, 121.0, "east", "an ear of corn", "f0d04a", "Custard Street, the middle", "Somebody's done a hopscotch right over it. I had to do the hopscotch. It's the only way to READ it. Corn."],
 	[121.0, 121.0, "south", "a green bean", "6ab85a", "Custard Street, at Fork Lane", "A green bean. ONE. That's a very careful amount."],
-	[121.0, 149.0, "east", "a mushroom", "d8c8b8", "Noodle Street, at Fork Lane", "There's TWO here. This one's got a mushroom. The other one's got a pickle in it, and it's been crossed OUT. Hard."],
-	[177.0, 149.0, "south", "peas", "7ac84a", "Noodle Street, at Ladle Lane", "Peas. And it's on LADLE LANE. They're not even hiding it. That's how good they ARE."],
-	[177.0, 177.0, "south", "a slice of bread", "d8b078", "Pickle Street, at Ladle Lane", "It's a slice of bread. You don't bring out the bread till the bowls are on the TABLE. So we're nearly there."],
-	[177.0, 205.0, "west", "a bay leaf", "5a8a4a", "Last Street", "A bay leaf. You put it in, and nobody knows what it does, and you take it OUT. It's a PASSWORD you can cook."],
+	[121.0, 149.0, "east", "a mushroom", "d8c8b8", "Noodle Street, at Fork Lane", "There's TWO here. This one's got a mushroom. The other one's got a pickle in it, and it's been crossed out. Hard."],
+	[177.0, 149.0, "south", "peas", "7ac84a", "Noodle Street, at Ladle Lane", "Peas. And it's on LADLE LANE. They're not even hiding it. That's how good they are."],
+	[177.0, 177.0, "south", "a slice of bread", "d8b078", "Pickle Street, at Ladle Lane", "It's a slice of bread. You don't bring out the bread till the bowls are on the table. So we're nearly there."],
+	[177.0, 205.0, "west", "a bay leaf", "5a8a4a", "Last Street", "A bay leaf. You put it in, and nobody knows what it does, and you take it out. It's a PASSWORD you can cook."],
 ]
 const WRONG := [118.2, 149.0] # the one that's crossed out, beside number five
 const TURN := {"east": 0, "south": -90, "west": 180, "north": 90}
@@ -41,30 +41,30 @@ const DOOR := [170.0, 205.0] # out in front of the lodge, for as long as it hasn
 const SLOT := "ld_slot" # the door with the slot in it, inside (landmarks.gd). It's shut, and it stays shut
 
 const TAILED := {
-	4: [["Norb", "There's a man behind me. He stopped when I stopped. He's looking at a HEDGE."], ["Norb", "That's a TAIL. That's the worst tail I've ever seen. He's got a SPOON on him."]],
-	6: [["Norb", "And there's two of them now. They nodded to each other. That's a HANDOVER."], ["Norb", "She's got a napkin tucked in. She's trying to look like a CURTAIN."]],
-	8: [["Norb", "THREE. That one's carrying a bowl. He saw me looking, and he put it on his HEAD."], ["Norb", "All right. I'll lead them right to the top. Let's see who BLINKS."]]}
+	4: [["Norb", "There's a man behind me. He stopped when I stopped. He's looking at a hedge."], ["Norb", "That's a tail. That's the worst tail I've ever seen. He's got a SPOON on him."]],
+	6: [["Norb", "And there's two of them now. They nodded to each other. That's a HANDOVER."], ["Norb", "She's got a napkin tucked in. She's trying to look like a curtain."]],
+	8: [["Norb", "THREE. That one's carrying a bowl. He saw me looking, and he put it on his head."], ["Norb", "All right. I'll lead them right to the top. Let's see who blinks."]]}
 const TAILS := {
 	SPOON: [[["Norb", "Why are you following me?"], [SPOON, "I'm not. I'm going the same way."], ["Norb", "Which way's that?"], [SPOON, "...Which way are you going?"]], [["Norb", "What's the spoon for?"], [SPOON, "What spoon?"]]],
 	NAPKIN: [[[NAPKIN, "Don't mind me. I'm just out for a walk."], ["Norb", "You've got a NAPKIN on."], [NAPKIN, "It's a scarf."]], [["Norb", "Who do you work for?"], [NAPKIN, "I was on the phones at the mill. Till April."], ["Norb", "What happened in April?"], [NAPKIN, "They stopped ringing."]]],
-	BOWL: [[["Norb", "That's a BOWL."], [BOWL, "It's a hat."], ["Norb", "It's got a RIM."], [BOWL, "So's yours."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
+	BOWL: [[["Norb", "That's a bowl."], [BOWL, "It's a hat."], ["Norb", "It's got a rim."], [BOWL, "So's yours."]], [[BOWL, "You do know where you're going?"], ["Norb", "Of COURSE I do."], [BOWL, "Oh, good. Oh, that's a relief."]]]}
 
 ## What he's asked: [what, the answers, which, what they say if it's wrong]
 const ASKED := [
-	["What goes in FIRST?", ["A carrot", "An onion", "A potato", "A bay leaf"], 1, "No. You've got to start with it, or the rest of it's just hot vegetables."],
+	["What goes in first?", ["A carrot", "An onion", "A potato", "A bay leaf"], 1, "No. You've got to start with it, or the rest of it's just hot vegetables."],
 	["And what never goes in, whatever Leland says?", ["A mushroom", "Peas", "A pickle", "Bread"], 2, "We LIKE that. That goes in. Go and have another look."],
 ]
 const JOBS := ["Keep the lid", "Do the ladles again when it rains", "Stand outside and look SUSPICIOUS"]
 const TOOK := [
 	[[PERCY, "The lid. You're sure? You hold it, and you lift it when somebody comes up. It's hot, and there's no glory in it."], ["Norb", "What do I say to them?"], [PERCY, "Nothing. You just look like you were expecting them."], ["Norb", "...I can do that."]],
-	[[PERCY, "It has to be chalk. If it's paint, it's a sign, and somebody'll come along and read it. Chalk's only for people who are looking down."], ["Norb", "Your potato looks like a ROCK."], [PERCY, "That's Leland's. He'll be glad of the help."]],
+	[[PERCY, "It has to be chalk. If it's paint, it's a sign, and somebody'll come along and read it. Chalk's only for people who are looking down."], ["Norb", "Your potato looks like a rock."], [PERCY, "That's Leland's. He'll be glad of the help."]],
 	[[PERCY, "What for?"], ["Norb", "So it looks like there's something going ON in here. Something with robes."], [PERCY, "You know, my father had a cape."], ["Norb", "He was AHEAD of his time."]],
 ]
 const AFTER := [
-	[[PERCY, "Thirty-eight, last night. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on DUTY."], [PERCY, "You're both, son. Everybody's both."]],
+	[[PERCY, "Thirty-eight, last night. There's always room at the end."], ["Norb", "I'm not here to eat. I'm on duty."], [PERCY, "You're both, son. Everybody's both."]],
 	[[PERCY, "What goes in first?"], ["Norb", "An onion."], [PERCY, "Correct. It's getting so I like hearing it."]],
 	[["Norb", "Anything to report?"], [PERCY, "Somebody new. Came all the way from the trailers. Didn't say a word, and then he asked for the recipe."], ["Norb", "Did you give it to him?"], [PERCY, "He's got to find the ladles like anybody else."]],
-	[[PERCY, "Leland wants to put pickles in."], ["Norb", "He SWORE."], [PERCY, "He had his fingers crossed. We've added that to the oath."]],
+	[[PERCY, "Leland wants to put pickles in."], ["Norb", "He swore."], [PERCY, "He had his fingers crossed. We've added that to the oath."]],
 	[["Norb", "I saw somebody at the post office who's... I didn't see anybody."], [PERCY, "Good man."]],
 ]
 
@@ -106,8 +106,8 @@ static func note() -> Dictionary:
 static func got() -> Array:
 	var l: Array = []
 	for i in ALL.size():
-		if found(i): l.append("%s: %s." % [ALL[i][5], ALL[i][3]] + (" And a pickle, crossed OUT." if i == 5 else ""))
-	if sub().get("in", false): l.append("I didn't see ANYBODY.")
+		if found(i): l.append("%s: %s." % [ALL[i][5], ALL[i][3]] + (" And a pickle, crossed out." if i == 5 else ""))
+	if sub().get("in", false): l.append("I didn't see anybody.")
 	return l
 
 
@@ -148,7 +148,7 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	var i := int(id.trim_prefix("sd_la"))
 	if Sides.at(SIDE.id) == Sides.DONE:
-		g.bark(["It's been gone over again. It rained, and somebody went out and went OVER it.", "It's only a drawing. Keep walking. Nothing to see. ...Is that convincing?", "Left it. It's not for me. It's for whoever's NEXT."][i % 3])
+		g.bark(["It's been gone over again. It rained, and somebody went out and went OVER it.", "It's only a drawing. Keep walking. Nothing to see. ...Is that convincing?", "Left it. It's not for me. It's for whoever's next."][i % 3])
 		return true
 	if found(i):
 		g.bark("It's %s. The handle points %s." % [ALL[i][3], (ALL[i][2] as String).to_upper()])
@@ -157,8 +157,8 @@ static func use(s: Story, id: String) -> bool:
 	sub().f[str(i)] = 1
 	sub()["t"] = G.seconds
 	if not Sides.on(SIDE.id):
-		if Seasons.white(g.place): await g.talk([["Norb", "The whole sidewalk's under snow. Except HERE. Somebody's SWEPT this bit. So I'm MEANT to see it."]])
-		await g.talk([["Norb", "Somebody's drawn on the sidewalk. It's a ladle. It's got an ONION in it."], ["Norb", "It isn't kids. Kids don't do shading."], ["Norb", "And the handle's a lot longer than it needs to be. It's pointing east. So that's where I'm GOING."]])
+		if Seasons.white(g.place): await g.talk([["Norb", "The whole sidewalk's under snow. Except here. Somebody's SWEPT this bit. So I'm meant to see it."]])
+		await g.talk([["Norb", "Somebody's drawn on the sidewalk. It's a ladle. It's got an ONION in it."], ["Norb", "It isn't kids. Kids don't do shading."], ["Norb", "And the handle's a lot longer than it needs to be. It's pointing east. So that's where I'm going."]])
 		Sides.begin(g, SIDE.id)
 		people(g.place)
 	else:
@@ -233,10 +233,10 @@ static func _knock(s: Story) -> void:
 		g.loose()
 		return
 	if last() < ALL.size() - 1: # only out on the sidewalk
-		await g.talk([[PERCY, "There's nobody in."], ["Norb", "That's what somebody who was in would SAY."]])
+		await g.talk([[PERCY, "There's nobody in."], ["Norb", "That's what somebody who was in would say."]])
 		g.loose()
 		return
-	if not sub().get("no", false): await g.talk([[PERCY, "There's nobody in."], ["Norb", "I followed the LADLES."], [PERCY, "...What ladles?"], ["Norb", "The ones that come all the way from Gravy Boulevard. There's nine. There's ten, if you count the one you're ASHAMED of."], [PERCY, "Hm."]])
+	if not sub().get("no", false): await g.talk([[PERCY, "There's nobody in."], ["Norb", "I followed the ladles."], [PERCY, "...What ladles?"], ["Norb", "The ones that come all the way from Gravy Boulevard. There's nine. There's ten, if you count the one you're ASHAMED of."], [PERCY, "Hm."]])
 	for q: Array in ASKED:
 		await g.talk([[PERCY, q[0]]])
 		g.lock()
@@ -277,13 +277,13 @@ static func _in(s: Story) -> void:
 		g.set_hour(18.1, true)
 		g.ui.fade(0.0, 0.7)
 		await g.wait(0.8)
-	await g.talk([["Norb", "So this is IT. The Loyal Order of the Ladle. Who do you run? The bank? The WEATHER?"], [PERCY, "Suppers, mainly."], ["Norb", "That's what they'd call... hold on. I can see in, through the slot. That's a very long table."], ["Norb", "There's a lot of chairs. There's STEW."],
+	await g.talk([["Norb", "So this is it. The Loyal Order of the Ladle. Who do you run? The bank? The weather?"], [PERCY, "Suppers, mainly."], ["Norb", "That's what they'd call... hold on. I can see in, through the slot. That's a very long table."], ["Norb", "There's a lot of chairs. There's stew."],
 		[PERCY, "Six o'clock, every night. Anybody who's a little short that week."], ["Norb", "But that's... that's only a NICE thing."], [PERCY, "Keep your voice down."],
 		[PERCY, "My father started it. He had a banner made. \"FREE SUPPER.\" You know how many came?"], ["Norb", "How many?"], [PERCY, "None. Folks here would sooner go hungry than be seen going in under that banner."], [PERCY, "So he burned it, and he told one fella it was a secret society. There was an oath. There was a password. You weren't supposed to know."],
-		[PERCY, "Thirty, the first week."], ["Norb", "..."], [PERCY, "Nobody minds being let in on a secret."], ["Norb", "And the ladles are so nobody's got to ASK."], [PERCY, "You're quick. Most of them get it around the second bowl."],
+		[PERCY, "Thirty, the first week."], ["Norb", "..."], [PERCY, "Nobody minds being let in on a secret."], ["Norb", "And the ladles are so nobody's got to ask."], [PERCY, "You're quick. Most of them get it around the second bowl."],
 		["Norb", "Then what are THOSE three? They've been tailing me since Custard Street."], [PERCY, "They're not tailing you, son. They've been walking past those ladles all week."], [PERCY, "They were waiting for somebody who looked like he knew where he was going."],
 		["Norb", "...And that was ME?"], [PERCY, "Evening, folks. It's on the table."], [BOWL, "It IS a bowl."], ["Norb", "I know."],
-		["Norb", "That's... I know that person. In the blue sweater. He's having seconds. He's LAUGHING."], ["Norb", "I didn't see anybody."], [PERCY, "Well, now. That's the oath. You're the first one who ever said it without being told."], [PERCY, "We could use a hand, if you've got one. What are you good at?"]])
+		["Norb", "That's... I know that person. In the blue sweater. He's having seconds. He's laughing."], ["Norb", "I didn't see anybody."], [PERCY, "Well, now. That's the oath. You're the first one who ever said it without being told."], [PERCY, "We could use a hand, if you've got one. What are you good at?"]])
 	g.lock()
 	var i := await g.ask(JOBS)
 	g.hush()
@@ -298,7 +298,7 @@ static func _in(s: Story) -> void:
 	g.cam_back()
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.8)
-	g.bark("I had two bowls. For the PAPERWORK.")
+	g.bark("I had two bowls. For the paperwork.")
 	Sides.finish(g, SIDE.id)
 
 

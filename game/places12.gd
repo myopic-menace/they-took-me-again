@@ -26,7 +26,7 @@ static func plant(p: Place) -> void:
 	p.door(48, 34, 1, {"id": "gt_d2", "name": "The Crumb Room", "lock": "Not without the others. I'm not dying ALONE in a tender factory.", "c": "a8492e"})
 	p.door(66, 34, 1, {"id": "gt_d3", "name": "The Sauce Vault", "lock": "It wants three perfect crumbs. The LOCK does.", "c": "a8492e"})
 	p.door(72, 26, 0, {"id": "gt_d4", "name": "The Shape Room", "lock": "Locked. It smells like mustard.", "c": "a8492e"})
-	p.door(54, 16, 1, {"id": "gt_d5", "name": "A wall, with a handle", "lock": "\"STAFF ONLY. NO, REALLY.\" It's got a HANDLE. Walls don't have HANDLES.", "c": "c8c4b4"})
+	p.door(54, 16, 1, {"id": "gt_d5", "name": "A wall, with a handle", "lock": "\"STAFF ONLY. NO, REALLY.\" It's got a handle. Walls don't have handles.", "c": "c8c4b4"})
 	p.door(30, 16, 1, {"id": "gt_d6", "name": "The Top Office", "lock": "\"D. - EXECUTIVE.\" D? Who's D?", "c": "5a3a2a"})
 	# the front desk
 	p.put("plantgate", 10.6, 26.0, 0, {}, {"free": true})
@@ -59,10 +59,10 @@ static func plant(p: Place) -> void:
 	for q: Array in [[63.8, 28.0], [49.8, 27.6], [64.4, 40.4], [56.6, 40.6], [50.2, 40.6]]: p.put("crumbpile", q[0], q[1], q[0] * 31.0, {}, {"free": true})
 	# sauce
 	p.put("saucewall", 71.0, 26.3, 0, {"w": 1.6})
-	p.put("saucewall", 76.8, 26.3, 0, {"w": 5.8}, u("gt_wall", "Four hundred and twelve sauces", "\"212. KETCHUP, BUT SAD.\" \"213. KETCHUP, BUT BETTER NOW.\" It's a STORY."))
+	p.put("saucewall", 76.8, 26.3, 0, {"w": 5.8}, u("gt_wall", "Four hundred and twelve sauces", "\"212. KETCHUP, BUT SAD.\" \"213. KETCHUP, BUT BETTER NOW.\" It's a story."))
 	p.put("saucewall", 66.3, 30.2, 90, {"w": 6.0})
 	p.put("pumps", 73.0, 33.4, 0, {}, u("gt_pumps", "The pumps", "", {"reach": 1.8}))
-	p.put("nineteen", 77.6, 31.6, 0, {}, u("gt_nineteen", "Number Nineteen", "\"19. HONEST MUSTARD.\" I'm keeping my mouth SHUT."))
+	p.put("nineteen", 77.6, 31.6, 0, {}, u("gt_nineteen", "Number Nineteen", "\"19. HONEST MUSTARD.\" I'm keeping my mouth shut."))
 	for q: Array in [[78.4, 36.0, "c8382a", "RED"], [78.4, 39.8, "e8b830", "YELLOW"], [74.6, 40.2, "7a4a2a", "BROWN"], [70.4, 40.2, "e88aa0", "FANCY"]]: p.put("saucevat", q[0], q[1], 0, {"c": q[2], "t": q[3]})
 	# shapes
 	p.put("tenderbelt", 65.0, 11.4, 0, {"w": 17.0})
@@ -92,7 +92,7 @@ static func plant(p: Place) -> void:
 	p.put("plant", 31.0, 24.8)
 	p.put("table", 36.4, 23.0, 0, {}, u("gt_lunch", "The lunch table", "Corn. Corn. And one salad. There's always one."))
 	p.put("orderboard", 41.6, 8.0, 0, {}, u("gt_orders", "The order board", "", {"free": true, "reach": 2.2}))
-	p.put("payroll", 36.0, 8.0, 0, {}, u("gt_chart", "A chart", "\"SEED.\" It's going UP. Good for THEM.", {"free": true, "reach": 1.8}))
+	p.put("payroll", 36.0, 8.0, 0, {}, u("gt_chart", "A chart", "\"SEED.\" It's going up. Good for them.", {"free": true, "reach": 1.8}))
 	p.put("cooler", 32.2, 8.9, 0, {}, u("gt_cooler", "Water cooler", "There's a tiny ramp up to it. That's thoughtful. That's accessible."))
 	p.put("clothbanner", 48.4, 8.0, 0, {"t": "100 DAYS WITHOUT A FOX", "w": 4.6, "c": "2a5a4a"}, {"free": true})
 	# the top

@@ -239,7 +239,7 @@ static func _things(p: Place) -> void:
 	p.put("zebra", 54.5, 58.4, 90, {"w": 3.0, "c": "e8e4d4"}, {"free": true})
 	for z: float in [52.0, 54.6, 62.4, 65.0]: p.put("zebra", 54.5, z, 0, {"w": 0.12, "c": "b8ac5a"}, {"free": true, "s": 0.3})
 	p.put("bk_button", 58.0, 61.0, 0, {}, u("bk_button", "A button", "", {"reach": 1.4}))
-	p.put("bench", 64.4, 54.9, 0, {}, u("bk_wait", "A bench, for waiting", "There's a plaque. \"IN MEMORY OF THE TIME WE SPENT HERE.\" It doesn't say WHO. It doesn't say how LONG."))
+	p.put("bench", 64.4, 54.9, 0, {}, u("bk_wait", "A bench, for waiting", "There's a plaque. \"IN MEMORY OF THE TIME WE SPENT HERE.\" It doesn't say who. It doesn't say how long."))
 	# somebody's living room
 	p.put("rug", 36, 60, 0, {"w": 4.4, "d": 3.2, "c": "8a4a4a"})
 	p.put("couch", 36, 58.0, 0, {"c": "7a8a5a"}, u("bk_couch", "A couch", "", {"reach": 1.7}))

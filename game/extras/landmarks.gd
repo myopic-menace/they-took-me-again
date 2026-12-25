@@ -21,14 +21,14 @@ const TALK := {
 	PASTOR: [
 		[[PASTOR, "Norbert Plunkett! Sit anywhere. The front row's still got the plastic on."], ["Norb", "I'm only looking at the window."], [PASTOR, "Everybody's only looking at the window, dear. Have a roll."]],
 		[["Norb", "Why's it called Second Helpings?"], [PASTOR, "The first church burned down in 1911. It was the potluck."], ["Norb", "What did they do?"], [PASTOR, "They built this one. And then they had the potluck."]],
-		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the FRIDGE?"], [PASTOR, "...We've got a SHELF for it."]],
-		[["Norb", "What's behind that door?"], [PASTOR, "Folding chairs."], ["Norb", "How MANY?"], [PASTOR, "Two hundred and six. We're a church of forty. We like to be ready."]],
+		[[PASTOR, "Your mother brings the green bean one. We've got a shelf for it."], ["Norb", "In the fridge?"], [PASTOR, "...We've got a SHELF for it."]],
+		[["Norb", "What's behind that door?"], [PASTOR, "Folding chairs."], ["Norb", "How many?"], [PASTOR, "Two hundred and six. We're a church of forty. We like to be ready."]],
 		[[PASTOR, "You can ring the bell, if you like. Nobody ever does. They think you need a reason."], ["Norb", "What's the reason?"], [PASTOR, "It's a bell. It's for ringing."]]],
 	DARLENE: [
 		[[DARLENE, "You're Mom Plunkett's boy. With the radio."], ["Norb", "How do you know about the radio?"], [DARLENE, "Hon, I live in a tin box. I pick you up on my toaster."]],
 		[["Norb", "It says Shady Acres. There isn't any shade."], [DARLENE, "There aren't any acres, either. It's the \"and\" that's holding it up."], ["Norb", "There isn't an \"and\"."], [DARLENE, "Well, THERE you go."]],
 		[[DARLENE, "Thirteen homes. Every one of them's got wheels. You know how many have ever moved?"], ["Norb", "None?"], [DARLENE, "One. Four inches. We don't know who did it. We don't know which way."]],
-		[["Norb", "Did you see the lights? Over the corn?"], [DARLENE, "That's Rudy, looking for his other boot."], ["Norb", "For three NIGHTS?"], [DARLENE, "It's a good boot, hon."]],
+		[["Norb", "Did you see the lights? Over the corn?"], [DARLENE, "That's Rudy, looking for his other boot."], ["Norb", "For three nights?"], [DARLENE, "It's a good boot, hon."]],
 		[[DARLENE, "Number six is quiet. Number six has always been quiet. I like number six."], ["Norb", "Who lives there?"], [DARLENE, "I never like to ask. It might stop."]]],
 }
 const FACTS := ["Every town's got a factory where you know what they make, and you've never MET anybody who bought one.", "A crop circle's got no corners. So that's where I'd start.",
@@ -53,8 +53,8 @@ const HOMES := [
 ]
 const HUSH := ["Nobody. There's a light on, and a fan going, and nobody.", "I knocked in Morse. It didn't knock back. So it knows Morse, and it's being rude.", "I said it was only me. That usually works.", "There's a kettle going. Somebody's about to be in.", "A curtain moved. I moved my hat. We've got a dialogue.", "I tried the other hand. It's a different knock. Still nobody.", "There's a coat on the hook. So he's in, or he's cold.", "I left a pause at the end, in case they were shy."]
 const ASKED := ["What's the word?", "That's not the word.", "That was the word in March.", "Say it like you mean it.", "...No. But that was nice.", "Is that you, Clifford?", "You're not Clifford.", "We're having punch. It's the good punch."]
-const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I know things about you.", "...Yes. It's Clifford.", "Clifford's got a cold.", "What FLAVOR?"]
-const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're DOING.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good plan."]
+const TRIED := ["Ladle.", "Punch?", "Spoon. No. BIG spoon.", "Is it \"please\"?", "I know things about you.", "...Yes. It's Clifford.", "Clifford's got a cold.", "What flavor?"]
+const BOARD := ["\"ROLLS.\" Under it, it says \"AND A FEW WORDS\". So they know what they're doing.", "\"ROLLS.\" It said that last week. They're either the same rolls, or it's a very good plan."]
 
 
 static func box() -> Dictionary: return Extras.box("landmarks")
@@ -129,7 +129,7 @@ static func _lodge(p: Place, x: int, z: int) -> void:
 	_welcome(p, x + 5.5, z + 12, "WHO?")
 	p.put("board", x + 6.0, z + 12.1, 0, {"t": "LADLE", "w": 4.0, "c": "2a2420", "tc": "e8c050", "px": 0.5, "glow": "ffe0a0"}, {"free": true})
 	for i in 4:
-		p.put("ld_grand", x + [2.2, 3.4, 8.7, 9.9][i], z + 7.07, 0, {"n": i}, u("ld_grand%d" % i, "A Grand Ladle", ["\"GRAND LADLE, 1904 TO 1911.\" He's holding it like a SWORD.", "\"GRAND LADLE, 1911 TO 1911.\" It doesn't say what happened. It says \"SEE BELOW\". There's no BELOW.",
+		p.put("ld_grand", x + [2.2, 3.4, 8.7, 9.9][i], z + 7.07, 0, {"n": i}, u("ld_grand%d" % i, "A Grand Ladle", ["\"GRAND LADLE, 1904 TO 1911.\" He's holding it like a sword.", "\"GRAND LADLE, 1911 TO 1911.\" It doesn't say what happened. It says \"SEE BELOW\". There's no below.",
 			"\"GRAND LADLE, 1912 TO 1968.\" He's the same age in all of it. It's one PICTURE, but still.", "\"GRAND LADLE, 1968.\" There's no end on it. Either he's still in there, or they ran out of brass."][i], {"free": true, "reach": 1.6})).set_meta("wall", true)
 	p.put("ld_coats", x + 1.5, z + 9.4, 90, {}, u("ld_coats", "The hats", "Nine hooks. Nine hats, all the same. With a tassel. I tried to work out who's in there from the hats. They've THOUGHT of that."))
 	p.put("guestbook", x + 9.8, z + 10.2, 0, {}, u("ld_book", "The visitors' book", "\"NAME. DATE. PUNCH.\" Under \"PUNCH\", everybody's put \"YES\"."))
@@ -160,7 +160,7 @@ static func _works(p: Place, x: int, z: int) -> void:
 	p.put("ld_spoon", x + 41.0, f + 4.2, 0, {}, u("ld_spoon", "A very big spoon", "It's nine feet long. It's bent. It stirred something that didn't want stirring."))
 	p.put("ld_drums", x + 4.0, f + 6.6, 0, {}, u("ld_w_drums", "Old drums", "They're empty. I knocked on all five. The fourth one's empty a bit too quickly."))
 	for q: Array in [[0, 21], [25, 23]]: p.put("ld_fence", x + q[0] + q[1] / 2.0, f + 10.6, 0, {"w": q[1]})
-	p.put("sign", x + 20.0, f + 10.0, 0, {"t": "OUT", "w": 1.2, "h": 0.8, "y": 1.2, "px": 0.5, "c": "c8a040", "tc": "2a2420"}, u("ld_keepout", "Sign", "It said \"KEEP OUT\". The \"KEEP\"'s fallen off. So now it's just ADVICE.", {"reach": 1.3}))
+	p.put("sign", x + 20.0, f + 10.0, 0, {"t": "OUT", "w": 1.2, "h": 0.8, "y": 1.2, "px": 0.5, "c": "c8a040", "tc": "2a2420"}, u("ld_keepout", "Sign", "It said \"KEEP OUT\". The \"KEEP\"'s fallen off. So now it's just advice.", {"reach": 1.3}))
 	for q: Array in [[2.0, 3.6], [28.6, 2.0], [46.0, 8.4], [33.0, 7.6]]: p.put("bush", x + q[0], f + q[1])
 
 
@@ -335,13 +335,13 @@ static func use(s: Story, id: String) -> bool:
 			var n := int(box().get("bell", 0))
 			box()["bell"] = n + 1
 			Sound.play("bell", 0.0, 0.5)
-			g.bark(["DONG. That's me. That's all of town that heard me.", "DONG. Somebody out there just looked at their watch.", "DONG. I could stop. I'm not GOING to.", "DONG. A pigeon left. It'll be back. It knows me."][n % 4])
+			g.bark(["DONG. That's me. That's all of town that heard me.", "DONG. Somebody out there just looked at their watch.", "DONG. I could stop. I'm not going to.", "DONG. A pigeon left. It'll be back. It knows me."][n % 4])
 			return true
 		"ld_tower":
 			await g.play(View.new())
 			if not box().get("up", false):
 				box()["up"] = true
-				await g.talk([["Norb", "It's a circle. With a ring around it. And a long, straight..."], ["Norb", "It's a SPOON."], ["Norb", "They came four hundred light years, and they want dessert."]])
+				await g.talk([["Norb", "It's a circle. With a ring around it. And a long, straight..."], ["Norb", "It's a spoon."], ["Norb", "They came four hundred light years, and they want dessert."]])
 				G.save()
 			else: g.bark("Still a spoon. I waved. You've got to be polite.")
 			return true

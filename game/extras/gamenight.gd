@@ -12,7 +12,7 @@ const WHO := {
 	"Gus": [0.45, "Is this the line for something?", "Free refills on me. They're free anyway.", "I had a spatula in the other hand."],
 	"Wanda": [0.72, "Go on, then, hon. Shove over.", "Tip jar's by the door.", "I've been on my feet since five."],
 	"Kiran": [0.62, "Statistically, somebody has to lose.", "I kept notes. I'll share them.", "Small sample size."],
-	"Dot": [0.58, "I've cleared my calendar. It was clear.", "Ha! Dot, dot, DOT.", "My glasses are at home. Both pairs."],
+	"Dot": [0.58, "I've cleared my calendar. It was clear.", "Ha! Dot, dot, Dot.", "My glasses are at home. Both pairs."],
 	"Pete": [0.66, "My hands are steady before noon. What time is it?", "I'd like to paint this moment. Very small.", "It's a scale problem."],
 	"Walt": [0.4, "In my day there was one game, and it was a stick.", "The stick taught me that.", "The stick was better."],
 	"Big Lorraine": [0.75, "Hold my shoes.", "Put it on the wall, next to the others.", "Best of three. Best of five."],
@@ -797,7 +797,7 @@ class LastOne extends Mini:
 		else: real = randf() < 0.55
 		fakes = 0 if real else fakes + 1
 		fake = randi() % FAKES.size()
-		said = Fresh.of(["Wait for it.", "Hands where we can see them.", "Nobody BREATHE.", "Is it...", "Steady."])
+		said = Fresh.of(["Wait for it.", "Hands where we can see them.", "Nobody breathe.", "Is it...", "Steady."])
 
 	func step(dt: float) -> void:
 		if ended or state == 0: return
@@ -814,7 +814,7 @@ class LastOne extends Mini:
 			for i in l.size():
 				if state == 2 and slot[i] < 0 and town[i] > 0.0 and clock <= town[i]: reach(i)
 			if state == 2 and clock <= 0.0:
-				if real: said = "Nobody? NOBODY? It's got a NAPKIN."
+				if real: said = "Nobody? NOBODY? It's got a napkin."
 				next_()
 		elif state == 3 and clock <= 0.0: next_()
 

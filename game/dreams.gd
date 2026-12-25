@@ -6,12 +6,12 @@ const LIST := [
 	{"id": "agree", "title": "The One Where Everybody Agrees", "goal": "Find somebody who'll argue", "sub": "They've all gone quiet. They're nodding.",
 		"start": [["Norb", "It's Maple Street. Somebody's put the rest of it away."]],
 		"stops": [
-			{"at": "@Sheriff Buckley", "talk": [["Sheriff Buckley", "Norbert. I've looked into it. It wasn't swamp gas."], ["Norb", "...What?"], ["Sheriff Buckley", "It was never swamp gas. Here. Have my badge."], ["Norb", "I don't WANT the badge. I want you to say GAS."]]},
+			{"at": "@Sheriff Buckley", "talk": [["Sheriff Buckley", "Norbert. I've looked into it. It wasn't swamp gas."], ["Norb", "...What?"], ["Sheriff Buckley", "It was never swamp gas. Here. Have my badge."], ["Norb", "I don't WANT the badge. I want you to say gas."]]},
 			{"at": "@Mrs. Hendershot", "talk": [["Mrs. Hendershot", "I've burned the log, dear. You were right the whole time."], ["Norb", "You BURNED it? What am I going to do without the log?"]]},
 			{"at": "@Ms. Quill", "talk": [["Ms. Quill", "We've moved you to Nonfiction."], ["Norb", "Which shelf?"], ["Ms. Quill", "All of them."]]},
 			{"at": "@Brad", "talk": [["Brad", "You were right, man. About everything. I've got nothing."], ["Norb", "Say it's a hologram."], ["Brad", "Whatever you think."], ["Norb", "SAY it's a HOLOGRAM, BRAD."]],
 				"ask": [["\"The sky's a hat.\"", "Brad", "Great point."], ["\"Birds are a kind of fish.\"", "Brad", "Wow. So true."], ["\"I'm wrong about ALL of it.\"", "Brad", "If you say so. You'd know."]],
-				"then": [["Norb", "This is it. This is the bad place. It's got parking."], ["Brad", "...Nice fedora, though."], ["Norb", "..."], ["Norb", "It's a TRILBY."], ["Brad", "Is it?"], ["Norb", "It IS! The brim's NARROW! Oh, thank you. Oh, THANK you, Brad."]]}],
+				"then": [["Norb", "This is it. This is the bad place. It's got parking."], ["Brad", "...Nice fedora, though."], ["Norb", "..."], ["Norb", "It's a trilby."], ["Brad", "Is it?"], ["Norb", "It IS! The brim's NARROW! Oh, thank you. Oh, thank you, Brad."]]}],
 		"wake": "Somebody tell me I'm wrong. QUICK.", "journal": "Everybody agreed with me. It was the worst night of my life."},
 
 	{"id": "tender", "title": "The One With The King", "goal": "Go before the throne", "sub": "It smells amazing in here. Don't say so.",
@@ -24,7 +24,7 @@ const LIST := [
 			{"at": "dreammoat", "talk": [["Norb", "Three pools. No lifeguard."]],
 				"ask": [["Honey mustard", "The Tender King", "ARISE, SIR HONEY MUSTARD."], ["Barbecue", "The Tender King", "ARISE, NORBERT THE SMOKY."], ["Nothing. Plain. As nature intended", "The Tender King", "...THE PLAIN ONE. HE WAS FORETOLD."]],
 				"then": [["Norb", "I've got a title. I've got to put that on my mailbox."], ["The Tender King", "GO NOW. AND NORBERT? ...EAT A VEGETABLE. ONCE."], ["Norb", "I don't take orders from a snack."]]}],
-		"wake": "I'm hungry. I'm CONFLICTED. But I'm hungry.", "journal": "I was knighted by a chicken tender. I had him for lunch. He'd have wanted that."},
+		"wake": "I'm hungry. I'm conflicted. But I'm hungry.", "journal": "I was knighted by a chicken tender. I had him for lunch. He'd have wanted that."},
 
 	{"id": "tiny", "title": "The One Where I'm An Inch Tall", "goal": "Get off the kitchen counter", "sub": "Everything's enormous. Or I've finally been folded.",
 		"start": [["Norb", "That's a spoon. That's a spoon the size of a canoe."]],
@@ -44,24 +44,24 @@ const LIST := [
 			{"at": "dreamlog", "talk": [["Norb", "It's got my name on it. It's a very small log."]],
 				"ask": [["Look up too", "The First Gnome", "There. You're doing it."], ["Ask what they've seen so far", "The First Gnome", "A bird. In 1986. We still talk about it."], ["Offer them a tender", "The First Gnome", "We don't eat. We're concrete. ...Leave it on the log."]],
 				"then": [["Norb", "Nothing's happening."], ["The First Gnome", "No."], ["Norb", "...It's nice."], ["The First Gnome", "It's VERY nice."]]}],
-		"wake": "I think I've been PROMOTED.", "journal": "There's a tenth gnome. It's me. The hours are terrible, but nobody talks."},
+		"wake": "I think I've been promoted.", "journal": "There's a tenth gnome. It's me. The hours are terrible, but nobody talks."},
 
 	{"id": "hats", "title": "The One In Court", "goal": "Hear the charges", "sub": "All rise. Some of them can't. They're hats.",
 		"start": [["Norb", "It's a courtroom. Everybody in it's a hat. ...I've had this dream. I usually WIN it."]],
 		"stops": [
 			{"at": "dreamjury", "talk": [["Norb", "Twelve hats. There's a traffic cone. There's a bucket. This jury's been rigged."]]},
 			{"at": "dreamjudge", "talk": [["The Judge", "Norbert Plunkett. Thirty four years. One head. And you've never once had us cleaned."], ["Norb", "Objection."], ["The Judge", "To WHAT?"], ["Norb", "I don't know. I've just always wanted to say it."], ["The Judge", "How do you plead?"]],
-				"ask": [["\"Not guilty.\"", "The Judge", "The band's given evidence, Norbert. The band."], ["\"It's called PATINA.\"", "The Judge", "It's called SOUP."], ["\"You can't wash felt!\"", "The Judge", "There are brushes. There are people who care."]],
+				"ask": [["\"Not guilty.\"", "The Judge", "The band's given evidence, Norbert. The band."], ["\"It's called PATINA.\"", "The Judge", "It's called soup."], ["\"You can't wash felt!\"", "The Judge", "There are brushes. There are people who care."]],
 				"then": [["Norb", "I love you. All of you. I talk to you more than I talk to people."], ["The Judge", "We know. We're on your head."], ["The Judge", "The sentence is one gentle brush. Every Sunday."], ["Norb", "For how long?"], ["The Judge", "LIFE."]]}],
 		"wake": "Where's my lint roller? WHERE'S MY LINT ROLLER?", "journal": "Found guilty by twelve hats and a bucket. The bucket wept."},
 
 	{"id": "school", "title": "The One At The Reunion", "goal": "Find somebody you know", "sub": "It's the school gym. It still smells like dodgeball.",
-		"start": [["Norb", "Oh no. Oh, no. It's the GYM. And I'm in my PAJAMAS."]],
+		"start": [["Norb", "Oh no. Oh, no. It's the gym. And I'm in my pajamas."]],
 		"stops": [
 			{"at": "dreamcrowd", "talk": [["Norb", "They're all mannequins. They've got name tags. \"HELLO. I'M DOING REALLY WELL.\""]]},
-			{"at": "dreampants", "talk": [["My Pants", "Thank you. Thank you all for coming."], ["Norb", "Those are my PANTS."], ["My Pants", "And there he is, everybody. Look what he came in."], ["Norb", "You were in the WASH!"], ["My Pants", "So, Norbert. What have you been doing, all these years?"]],
+			{"at": "dreampants", "talk": [["My Pants", "Thank you. Thank you all for coming."], ["Norb", "Those are my pants."], ["My Pants", "And there he is, everybody. Look what he came in."], ["Norb", "You were in the WASH!"], ["My Pants", "So, Norbert. What have you been doing, all these years?"]],
 				"ask": [["\"I've been busy.\"", "My Pants", "Busy! He's got a CORKBOARD!"], ["\"I've been to space.\"", "My Pants", "Well. That's better than Kyle. Kyle does gutters."], ["\"I've been fine, thank you.\"", "My Pants", "...You know what? You have, actually."]],
-				"then": [["My Pants", "I've been around those legs for nine years, ladies and gentlemen. He's walked further this month than he did in the whole of 2011."], ["Norb", "...You COUNTED?"], ["My Pants", "It's all I do. I'm pants."], ["My Pants", "He's got terrible pockets. But he's all right."], ["Norb", "...Thank you, pants."]]}],
+				"then": [["My Pants", "I've been around those legs for nine years, ladies and gentlemen. He's walked further this month than he did in the whole of 2011."], ["Norb", "...You counted?"], ["My Pants", "It's all I do. I'm pants."], ["My Pants", "He's got terrible pockets. But he's all right."], ["Norb", "...Thank you, pants."]]}],
 		"wake": "I need to buy those pants something nice.", "journal": "My pants gave a speech. They've got better posture without me."},
 
 	{"id": "forum", "title": "The One With One View", "goal": "Find out who's been reading", "sub": "It's The Forum. It's got chairs. Forty one thousand chairs.",
@@ -77,7 +77,7 @@ const LIST := [
 	{"id": "chair", "title": "The One With My Chair", "goal": "See what's through the door", "sub": "There's no hurry. There's never been any hurry.",
 		"start": [["Norb", "It's my chair. It's just... out here. And somebody's left a door open."]],
 		"stops": [
-			{"at": "dreamchair", "talk": [["My Chair", "There he is. Sit down. You look tired."], ["Norb", "I'm ASLEEP."], ["My Chair", "I know. You're dribbling on my cousin."], ["Norb", "Are you going to make a speech? Everything makes a speech."], ["My Chair", "I'm a chair, Norbert. I've only got one thing to say. ...My gas lift's going."], ["Norb", "Since WHEN?"], ["My Chair", "2014. I've been holding you up with willpower."]],
+			{"at": "dreamchair", "talk": [["My Chair", "There he is. Sit down. You look tired."], ["Norb", "I'm asleep."], ["My Chair", "I know. You're dribbling on my cousin."], ["Norb", "Are you going to make a speech? Everything makes a speech."], ["My Chair", "I'm a chair, Norbert. I've only got one thing to say. ...My gas lift's going."], ["Norb", "Since WHEN?"], ["My Chair", "2014. I've been holding you up with willpower."]],
 				"ask": [["\"I'll get you a new one.\"", "My Chair", "I don't want a new one. I want a rest."], ["\"Why didn't you SAY?\"", "My Chair", "You looked so comfy."], ["\"I'll never leave you.\"", "My Chair", "You went to SPACE, Norbert. I had a lovely week."]],
 				"then": [["My Chair", "I like it when you go out. You come back with news."], ["My Chair", "Go on. There's somebody laughing through there. I'll keep it warm."]]},
 			{"at": "dreamdoor", "talk": [["Norb", "It's lunch. I can smell lunch. There's a lot of people. They've left a gap at the table. It's got a coaster."], ["Norb", "...I'll be right back."], ["My Chair", "I know. You always are."]]}],

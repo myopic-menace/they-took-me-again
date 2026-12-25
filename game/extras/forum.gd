@@ -42,12 +42,12 @@ const RIVALS := {
 			"won": "I've checked. You're right. I'd like to cite you. Is it one T or two in \"Plunkett\"?", "lost": "Source: this entire thread."}},
 	"GasMan_Dale": {"patience": 19, "of": [1, 2, 4, 2], "way": "gas", "note": "It's gas. His shrugs give him patience back",
 		"ask": ["Did it smell, Norbert?", "Have you had your vents looked at?"], "story": ["I've seen gas in the shape of a man. He tipped his hat. It was gas.", "I went out there with a jar. It's in my garage. It's labeled."], "shrug": ["Gas.", "Swamp gas.", "Different gas. Still gas.", "That'll be the gas."], "dig": ["You're parked in front of a vent, Norbert. You always have been.", "I've read your posts from 2006. That was gas too."],
-		"topic": {"it": "WHETHER IT WAS GAS", "says": "It was gas.", "well": ["Well, ACTUALLY, gas doesn't stop at a STOP SIGN.", "Well, ACTUALLY, gas doesn't WAVE, Dale."], "note": ["Gas expands to fill its container. The container's the sky. Explain the edges.", "It had a door. I've written \"DOOR\" on the photo, with an arrow."],
+		"topic": {"it": "WHETHER IT WAS GAS", "says": "It was gas.", "well": ["Well, actually, gas doesn't stop at a STOP SIGN.", "Well, ACTUALLY, gas doesn't wave, Dale."], "note": ["Gas expands to fill its container. The container's the sky. Explain the edges.", "It had a door. I've written \"DOOR\" on the photo, with an arrow."],
 			"won": "...It might have been something else. In some gas.", "lost": "And that feeling you've got right now, Norbert? Gas."}},
 	"Admin": {"patience": 24, "of": [3, 3, 2, 2], "way": "feeds", "note": "Nobody's ever seen them post. They know a lot about him",
 		"ask": ["Are you warm enough down there?", "Have you been at that screen since lunch?", "Is this one of the ones that matters?"], "story": ["I SET THIS BOARD UP IN 1999. SOMEBODY NEEDED SOMEWHERE TO GO.", "The first post ever was \"hello is anybody there\". I nearly answered it."],
 		"shrug": ["That's nice.", "IF YOU SAY SO"], "dig": ["You reported yourself in 2008. Twice.", "I've read all of them. ALL of them, hon. I mean user."],
-		"topic": {"it": "WHO OUGHT TO RUN THE PLACE", "says": "YOU WANTED TO SEE ME", "well": ["Well, actually, I've run this board for years. You've only OWNED it.", "Well, actually, a king's nothing without a forum."], "note": ["4,017 nights. I've locked up after every one of them.", "I banned Dale, and I let him back in. That's called MERCY."],
+		"topic": {"it": "WHO OUGHT TO RUN THE PLACE", "says": "YOU WANTED TO SEE ME", "well": ["Well, actually, I've run this board for years. You've only OWNED it.", "Well, actually, a king's nothing without a forum."], "note": ["4,017 nights. I've locked up after every one of them.", "I banned Dale, and I let him back in. That's called mercy."],
 			"won": "ALL RIGHT. IT'S YOURS. YOU'VE EARNED IT", "lost": "NOT TONIGHT. GET SOME SLEEP. TRY ME AGAIN TOMORROW"}},
 }
 
@@ -64,14 +64,14 @@ static func medal(id: String) -> bool:
 ## What's said when he goes up, by rank.
 const PROMOS := [[],
 	[["SYSTEM", "Welcome, REGISTERED LURKER! You may now have a signature."], ["TruthHound_88", "I've got one. It's on thirty letters to the Governor."], ["SYSTEM", "You may have ONE signature."]],
-	[["SYSTEM", "Welcome, POSTER!"], ["TruthHound_88", "Like on a WALL?"], ["BelieverInSurface", "I HAVE ONE OF YOU ON MY WALL"], ["TruthHound_88", "...Which one?"]],
-	[["FirstGuy", "grats"], ["TruthHound_88", "You were SECOND. SYSTEM said it first."], ["FirstGuy", "wow. ok. so its like that now"]],
+	[["SYSTEM", "Welcome, POSTER!"], ["TruthHound_88", "Like on a wall?"], ["BelieverInSurface", "I HAVE ONE OF YOU ON MY WALL"], ["TruthHound_88", "...Which one?"]],
+	[["FirstGuy", "grats"], ["TruthHound_88", "You were second. SYSTEM said it first."], ["FirstGuy", "wow. ok. so its like that now"]],
 	[["SYSTEM", "Welcome, THREAD STARTER!"], ["MOM_55", "IS THAT LIKE SEWING"], ["TruthHound_88", "It's like sewing with IDEAS, Mom."], ["MOM_55", "I'LL TELL CAROL"]],
 	[["SYSTEM", "Welcome, TRUSTED SOURCE!"], ["SYSTEM", "(Disputed.)"], ["TruthHound_88", "By WHO?"], ["SourceGuy", "Hi."]],
-	[["SYSTEM", "Welcome, DEPUTY MODERATOR! You may now move things to where they belong."], ["TruthHound_88", "Things? Or PEOPLE?"], ["SYSTEM", "It has never come up."]],
-	[["GasMan_Dale", "Congratulations, Norbert."], ["TruthHound_88", "...That's it? No GAS?"], ["GasMan_Dale", "I'm being nice. I can feel it building."]],
+	[["SYSTEM", "Welcome, DEPUTY MODERATOR! You may now move things to where they belong."], ["TruthHound_88", "Things? Or people?"], ["SYSTEM", "It has never come up."]],
+	[["GasMan_Dale", "Congratulations, Norbert."], ["TruthHound_88", "...That's it? No gas?"], ["GasMan_Dale", "I'm being nice. I can feel it building."]],
 	[["SYSTEM", "Welcome, SENIOR MODERATOR! You get a discount at participating pharmacies."], ["TruthHound_88", "I'm THIRTY FOUR."], ["SYSTEM", "Lift with the knees."]],
-	[["Admin", "WELL, YOU'VE DONE IT. IT'S ALL YOURS"], ["TruthHound_88", "Who ARE you? Who's been paying for this?"], ["Admin", "IT'S FOUR DOLLARS A MONTH. IT COMES OUT WITH THE PHONE"], ["TruthHound_88", "Since 1999? For NINE people? WHY?"],
+	[["Admin", "WELL, YOU'VE DONE IT. IT'S ALL YOURS"], ["TruthHound_88", "Who ARE you? Who's been paying for this?"], ["Admin", "IT'S FOUR DOLLARS A MONTH. IT COMES OUT WITH THE PHONE"], ["TruthHound_88", "Since 1999? For nine people? WHY?"],
 		["Admin", "YOU WERE UP SO LATE, TALKING TO NOBODY. I THOUGHT IF THERE WAS A PLACE, SOMEBODY MIGHT COME"], ["TruthHound_88", "..."], ["TruthHound_88", "Mom?"], ["Admin", "HOW DO YOU TURN OFF THE BIG LETTERS ON THIS ONE"], ["TruthHound_88", "Leave them on. ...I like them."]],
 ]
 
@@ -80,12 +80,12 @@ const NEWS := {"forum": {"when": ["trust", 7], "say": ["The forum's been updated
 ## Once it's all his, there's the matter of getting anybody to come. [how many are on the board, what's said about it]
 const MILES := [
 	[12, [["GusT", "told my cousins. theyre on"], ["GusT", "all four"], ["TruthHound_88", "That only makes THREE new people."], ["GusT", "two of em share a mailbox"]]],
-	[20, [["SYSTEM", "20 members. DoYourOwn is now a SMALL COMMUNITY."], ["TruthHound_88", "What were we BEFORE?"], ["SYSTEM", "A folder."]]],
+	[20, [["SYSTEM", "20 members. DoYourOwn is now a SMALL COMMUNITY."], ["TruthHound_88", "What were we before?"], ["SYSTEM", "A folder."]]],
 	[32, [["BrimDoctor", "I've brought the hat people."], ["TruthHound_88", "How MANY hat people?"], ["BrimDoctor", "All of them."]]],
 	[45, [["MOM_55", "CAROL'S BOOK CLUB HAS JOINED"], ["TruthHound_88", "Do they believe in aliens?"], ["MOM_55", "THEY DIDN'T FINISH THE BOOK"]]],
 	[60, [["Brad_Debunks", "bro how are you bigger than my channel's group chat"], ["TruthHound_88", "We've got RULES, Brad."], ["Brad_Debunks", "...can i see them"]]],
-	[80, [["SourceGuy", "I've done the numbers. Four in five of our members are real."], ["TruthHound_88", "Who's the FIFTH?"], ["BelieverInSurface", "I WOULD NOT WORRY ABOUT IT"]]],
-	[100, [["SYSTEM", "100 members!"], ["User41207", "I remember when it was just \"hello is anybody there\"."], ["TruthHound_88", "..."], ["TruthHound_88", "There IS."]]],
+	[80, [["SourceGuy", "I've done the numbers. Four in five of our members are real."], ["TruthHound_88", "Who's the fifth?"], ["BelieverInSurface", "I WOULD NOT WORRY ABOUT IT"]]],
+	[100, [["SYSTEM", "100 members!"], ["User41207", "I remember when it was just \"hello is anybody there\"."], ["TruthHound_88", "..."], ["TruthHound_88", "There is."]]],
 ]
 
 const EVERY := 240.0 # how many seconds of playing before the board wakes up again
@@ -96,7 +96,7 @@ const EVERY := 240.0 # how many seconds of playing before the board wakes up aga
 ## The one at the top of the board.
 static func thread() -> Dictionary:
 	return {"title": "DoYourOwn 2.0 IS HERE. Your rank: %s" % RANKS[rank()][0], "from": "SYSTEM, pinned", "act": "play:forum", "do": "YOUR RANK, POSTING, THE QUEUE",
-		"text": "Thank you for updating! Everybody's rank has been set back to Lurker.\n\nThis includes moderators. This includes you, TruthHound_88.\n\n> TruthHound_88: I MADE this board.\n\n> SYSTEM: Hello, Lurker!\n\n> TruthHound_88: I'll climb it again. I'll climb it faster. I know where the ladder is."}
+		"text": "Thank you for updating! Everybody's rank has been set back to Lurker.\n\nThis includes moderators. This includes you, TruthHound_88.\n\n> TruthHound_88: I MADE this board.\n\n> system: Hello, Lurker!\n\n> TruthHound_88: I'll climb it again. I'll climb it faster. I know where the ladder is."}
 
 
 static func chat(s: Story, who: String) -> Array:
@@ -150,7 +150,7 @@ static func tick(g: Game, dt: float) -> void:
 		b["armed"] = p
 		return
 	Sound.play("ding")
-	g.bark("ATTENTION. This is an ANNOUNCEMENT.")
+	g.bark("ATTENTION. This is an announcement.")
 	for i in mini(6, near.size()):
 		var q: Person = g.place.folk[near[i]]
 		var words: String = "THANK YOU, TRUTHHOUND_88." if Cast.look(near[i]).has("alien") else "Thank you, TruthHound_88."
@@ -257,13 +257,13 @@ static func stands() -> String:
 const MOODS := {"food": ["HUNGRY", "Somebody's posted a picture of a pie."], "them": ["SUSPICIOUS", "Two people have changed their passwords. Nobody's said why."], "sky": ["LOOKING UP", "It's a clear night. Half of them are typing from the roof."],
 	"mom": ["SENTIMENTAL", "User41207 said \"goodnight\" to somebody. It's shaken them."], "fact": ["PICKY", "SourceGuy's had a coffee."], "loud": ["ROWDY", "FirstGuy's said \"fight\". Nobody knows who with."], "hat": ["WELL DRESSED", "There's a sale on felt."]}
 const OPEN := [["WAKE UP.", "loud"], ["I'm not saying it's them. BUT.", "them"], ["Between 2:10 and 2:14 this morning,", "fact"], ["As a man in a hat,", "hat"], ["Mother doesn't want me to post this.", "mom"], ["I was up on the roof, and", "sky"], ["Halfway through a tender, it hit me.", "food"],
-	["DELETE THIS AFTER READING.", "them"], ["Long time moderator, first time crier.", "mom"], ["LISTEN. I'll only type this ELEVEN times.", "loud"], ["I've measured it. Twice.", "fact"], ["I tipped my hat to nobody. Somebody tipped back.", "hat"], ["Clear skies. Too clear.", "sky"], ["I'd like to talk about gravy.", "food"],
+	["DELETE THIS AFTER READING.", "them"], ["Long time moderator, first time crier.", "mom"], ["LISTEN. I'll only type this eleven times.", "loud"], ["I've measured it. Twice.", "fact"], ["I tipped my hat to nobody. Somebody tipped back.", "hat"], ["Clear skies. Too clear.", "sky"], ["I'd like to talk about gravy.", "food"],
 	["Sit DOWN for this one.", "loud"], ["According to my notes, which I've ironed,", "fact"], ["Somebody's been in my chair.", "them"], ["The clouds came back. The SAME ones.", "sky"], ["She folded my cape without being asked.", "mom"], ["I was in line for a corn dog when", "food"], ["My feather's pointing at something.", "hat"]]
 const CLAIM := [["the birds have a shift pattern", "sky", "The birds have a SHIFT PATTERN"], ["somebody's buying up all the ranch", "food", "Somebody's BUYING UP all the ranch"], ["nobody's ever met a second Dale", "them", "There's only one Dale. Think about it"], ["brims are getting narrower, by law", "hat", "The brims are getting narrower"],
-	["there are 61 steps to the mailbox and 58 back", "fact", "61 steps there. 58 steps back"], ["she knew it was me before I knocked", "mom", "How do they KNOW it's you"], ["the ice cream truck has no ice cream", "loud", "THE TRUCK HAS NO ICE CREAM IN IT"], ["the mattress stores are touching underneath", "them", "They're TOUCHING. Underneath"],
+	["there are 61 steps to the mailbox and 58 back", "fact", "61 steps there. 58 steps back"], ["she knew it was me before I knocked", "mom", "How do they KNOW it's you"], ["the ice cream truck has no ice cream", "loud", "THE TRUCK HAS NO ICE CREAM IN IT"], ["the mattress stores are touching underneath", "them", "They're touching. Underneath"],
 	["the Moon was late", "sky", "The Moon was LATE last night"], ["a crouton is only yesterday's bread, with a price on it", "food", "The truth about CROUTONS"], ["a cape is only a coat that believes in itself", "hat", "In defense of the cape"], ["my horoscope and my dentist agree", "fact", "My dentist and my horoscope agree"], ["everybody's mom has the same handwriting", "mom", "Compare your mom's HANDWRITING"], ["my phone clicks BEFORE I pick it up", "loud", "My phone clicks before I pick up"],
 	["the weatherman's never been outside", "sky", "Has anybody SEEN the weatherman outside"], ["there's a second menu, for the people who know", "food", "The SECOND menu"], ["my slippers were facing the other way", "them", "Who TURNED my slippers around"], ["no president has ever worn a trilby, and nobody will say why", "hat", "Presidents and TRILBIES: the silence"], ["there are more left gloves than right gloves", "fact", "LEFT GLOVES: the numbers"], ["she says \"we'll see\", and then we never see", "mom", "\"We'll see.\" WILL we"], ["doorbells are getting quieter", "loud", "DOORBELLS. LISTEN TO THEM"]]
-const PROOF := [["I've attached a chart. It's got a legend. The legend's ME.", "fact"], ["Mom said \"that's nice\", and left. FAST.", "mom"], ["There was ranch on the evidence. Now there's evidence in the ranch.", "food"], ["Ask Dale. He'll say it's gas. That's how you know.", "them"], ["I SHOUTED it out of a window, and a dog AGREED.", "loud"], ["The hat fell off. It landed pointing north.", "hat"], ["Three lights. Then two. Then a plane. Then WHERE'D THE PLANE GO.", "sky"],
+const PROOF := [["I've attached a chart. It's got a legend. The legend's me.", "fact"], ["Mom said \"that's nice\", and left. FAST.", "mom"], ["There was ranch on the evidence. Now there's evidence in the ranch.", "food"], ["Ask Dale. He'll say it's gas. That's how you know.", "them"], ["I SHOUTED it out of a window, and a dog agreed.", "loud"], ["The hat fell off. It landed pointing north.", "hat"], ["Three lights. Then two. Then a plane. Then WHERE'D THE PLANE GO.", "sky"],
 	["Source: 41 napkins, in order.", "fact"], ["I wrote it down in the dark. It says \"BLORP\". I stand by it.", "sky"], ["She cut my sandwich into triangles. She hasn't done that since the incident.", "mom"], ["A man in beige said \"no\" before I'd asked.", "them"], ["It's in the menu. Read only the capital letters.", "food"], ["I'd bet the HAT on it. And I didn't bet the hat on the duck.", "loud"], ["It came to me while I was brushing the felt.", "hat"],
 	["I asked six people. Four of them answered. One was a scarecrow.", "fact"], ["I held my hat up to the light. The light went out.", "hat"], ["A bird looked at its wrist.", "sky"], ["She'd already put the kettle on. BEFORE I came up the stairs.", "mom"], ["The gravy was on the menu. Then there was a new menu.", "food"], ["The van was there. Then I wrote \"van\". Then it wasn't.", "them"], ["You could hear it from the yard. I know, because I WENT to the yard.", "loud"]]
 const SAID := { # what comes back, by what was in it
@@ -310,7 +310,7 @@ const BOTS := [
 const NIGHTS := {
 	"": ["THE QUEUE", "Twelve posts are waiting for somebody to say yes or no. The rules are on the right. He wrote them. He's changed them since yesterday.", [], []],
 	"ads": ["TONIGHT: THEY'RE SELLING THINGS", "Something's got in, and it wants everybody to buy gutters. There's more of it than usual, and it's quicker. Nothing with a price on it stays.", ["time", "fedora", "first", "brad"], ["ads"]],
-	"wires": ["TONIGHT: THE BUTTONS ARE BACKWARDS", "Dot's been at the wiring. DELETE is on the right, and LET IT STAY is on the left. He's told her. She said \"yep\".", [], []],
+	"wires": ["TONIGHT: THE BUTTONS ARE BACKWARDS", "Dot's been at the wiring. Delete is on the right, and LET IT STAY is on the left. He's told her. She said \"yep\".", [], []],
 	"names": ["TONIGHT: THE NAMES HAVE COME OFF", "Nobody can see who wrote what. That's Brad off the hook, and it's no special treatment for Mom, or for anybody else who shouts.", ["brad", "mom", "surface"], []],
 	"caps": ["TONIGHT: EVERYBODY'S STUCK ON BIG LETTERS", "Mom's leaned on something. It ALL looks like shouting, so shouting's allowed. The rest of the rules aren't.", ["caps", "surface"], []],
 	"dale": ["TONIGHT: IT'S DALE'S BIRTHDAY", "Gas is fine, for one night only. Everything Dale says stays, whatever it breaks. There's a cake. It's a sponge. It's full of holes.", ["gas"], ["dale"]],
@@ -319,10 +319,10 @@ const NIGHTS := {
 const TODAYS := ["ask", "short", "lunch", "bye", "numbers"]
 ## [the rule, how it's kept]. The last two are the ones that let something through that would've gone.
 const RULES := [
-	["gas", "NO GAS. Any kind."], ["caps", "NO SHOUTING."], ["time", "A sighting (\"saw\", \"landed\", \"light\") needs a TIME in it."], ["fedora", "The word is TRILBY."], ["first", "Nobody says \"first\"."], ["brad", "Nothing from Brad."],
+	["gas", "NO GAS. Any kind."], ["caps", "NO SHOUTING."], ["time", "A sighting (\"saw\", \"landed\", \"light\") needs a TIME in it."], ["fedora", "The word is trilby."], ["first", "Nobody says \"first\"."], ["brad", "Nothing from Brad."],
 	["mom", "MOM'S posts always stay."], ["surface", "BelieverInSurface may shout. He's trying his best."],
 	["ads", "Nothing for sale. Nothing free. No dollars."], ["dale", "DALE'S posts always stay."],
-	["ask", "NO QUESTIONS."], ["short", "At least THREE words."], ["lunch", "No PIE, SOUP, CAKE or LUNCH."], ["bye", "Nobody says GOODNIGHT. Or hi."], ["numbers", "No numbers, unless it's a time."],
+	["ask", "NO QUESTIONS."], ["short", "At least THREE words."], ["lunch", "No PIE, SOUP, CAKE or LUNCH."], ["bye", "Nobody says goodnight. Or hi."], ["numbers", "No numbers, unless it's a time."],
 ]
 
 
@@ -374,8 +374,8 @@ const TAKES := { # and what they say. {n} is somebody's name
 }
 const OWN := { # some of them have their own way of taking it
 	"Mom": {"mute": [["Mom", "..."], ["Mom", "...!"], ["Norb", "She's still talking. She's doing it with the spoon."]], "ban": [["Mom", "That's nice, sweetie. I'll be in my kitchen."], ["Norb", "You're banned FROM the kitchen."], ["Mom", "Then I hope you like cereal, hon."], ["Norb", "...Unbanned."]]},
-	"Sheriff Buckley": {"ban": [["Sheriff Buckley", "You can't ban a sheriff, son."], ["Norb", "It says I CAN."], ["Sheriff Buckley", "...Is it all right if I ban me at five? I've got a thing."]], "lock": [["Sheriff Buckley", "Thank God."]]},
-	"Mrs. Hendershot": {"mute": [["Mrs. Hendershot", "..."], ["Norb", "She's writing it down instead."], ["Norb", "She writes FASTER."]], "pin": [["Mrs. Hendershot", "I haven't moved since 1983, dear. You'll have to do better than that."]]},
+	"Sheriff Buckley": {"ban": [["Sheriff Buckley", "You can't ban a sheriff, son."], ["Norb", "It says I can."], ["Sheriff Buckley", "...Is it all right if I ban me at five? I've got a thing."]], "lock": [["Sheriff Buckley", "Thank God."]]},
+	"Mrs. Hendershot": {"mute": [["Mrs. Hendershot", "..."], ["Norb", "She's writing it down instead."], ["Norb", "She writes faster."]], "pin": [["Mrs. Hendershot", "I haven't moved since 1983, dear. You'll have to do better than that."]]},
 	"Ms. Quill": {"mute": [["Ms. Quill", "..."], ["Norb", "I can't tell if it worked."]], "lock": [["Ms. Quill", "That's the kindest thing you've ever done for me, Mr. Plunkett."]]},
 	"Kiran": {"bump": [["Kiran", "Do you need a bag? ...Do you need a bag?"], ["Kiran", "Whoa. That's just what working here FEELS like."]], "ban": [["Kiran", "Banned from work? For a minute?"], ["Kiran", "Can you do it till Friday?"]]},
 	"Wanda": {"pin": [["Wanda", "Sugar, I've been pinned to this counter for twenty two years."]], "move": [["Wanda", "Off Topic? Is there a tip jar over there?"]]},
@@ -383,7 +383,7 @@ const OWN := { # some of them have their own way of taking it
 	"Gus": {"lock": [["Gus", "Yep."], ["Norb", "It's LOCKED, Gus."], ["Gus", "I was done."]], "bump": [["Gus", "Howdy."], ["Gus", "Howdy."], ["Gus", "...Huh. Twice in a day."]]},
 	"Brad": {"ban": [["Brad", "You can't ban me, bro. I've got my OWN channel."], ["Norb", "I know. I've banned you from that."], ["Brad", "...How'd you get the password?"], ["Norb", "It was \"password\". With a FLEX emoji."]], "mute": [["Brad", "..."], ["Norb", "He's still pointing at himself. He doesn't know."]]},
 	"Regular Steve": {"mute": [["Regular Steve", "..."], ["Regular Steve", "THIS IS FINE. I HAVE ANOTHER MOUTH."], ["Regular Steve", "FOR SOUP."]], "pin": [["Regular Steve", "I AM STUCK IN THE NORMAL WAY."]]},
-	"Zib": {"ban": [["Zib", "I've been banned before. By my mother. From the upstairs. It's how I met YOU."]], "bump": [["Zib", "Is it really you?"], ["Zib", "Is it REALLY you?"], ["Zib", "I'd have asked twice anyway."]]},
+	"Zib": {"ban": [["Zib", "I've been banned before. By my mother. From the upstairs. It's how I met you."]], "bump": [["Zib", "Is it really you?"], ["Zib", "Is it REALLY you?"], ["Zib", "I'd have asked twice anyway."]]},
 }
 
 

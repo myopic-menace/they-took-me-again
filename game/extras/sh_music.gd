@@ -20,7 +20,7 @@ const TALK := [
 	[["Norb", "Is there a note so low that nobody can hear it?"], ["Inez", "There's plenty."], ["Norb", "Then how do you know they're there?"], ["Inez", "The dog leaves."]],
 	[["Inez", "I had a band once. The Quiet Neighbors. We played one night."], ["Norb", "What happened?"], ["Inez", "We won."], ["Inez", "There was nowhere to go from there."]],
 	[["Norb", "My father had a harmonica. He only knew the one song."], ["Inez", "Which one?"], ["Norb", "I don't know. He only knew the first half."], ["Inez", "Hum it."], ["Norb", "..."], ["Inez", "...That's a real one, kid. I know the rest. You come back when you want it."]],
-	[["Inez", "Everybody who picks up a guitar in here plays the same seven notes."], ["Norb", "Maybe it's a MESSAGE."], ["Inez", "It is. It says, \"I am sixteen.\""]]]
+	[["Inez", "Everybody who picks up a guitar in here plays the same seven notes."], ["Norb", "Maybe it's a message."], ["Inez", "It is. It says, \"I am sixteen.\""]]]
 ## The tune on the piano, one note a visit: how far up from the lowest.
 const TUNE := [0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 7, 4, 0]
 

@@ -80,20 +80,20 @@ const CLUES := [[24.6, 45.6], [31.6, 49.4], [44.6, 46.6], [64.4, 44.6], [72.0, 4
 
 ## Out and about: [x, z, which way they face, how they stand, what they say as he goes by, what they say if he stops]
 const OUT := {
-	"Mrs. Hendershot": [[31.0, 35.2, 0, "stand", ["Forty one inches. It's grown.", "I'm not looking. I'm only facing this way."], [["Norb", "You're OUTSIDE."], ["Mrs. Hendershot", "The window's being cleaned, Norbert. I'm doing it by hand today."]]],
+	"Mrs. Hendershot": [[31.0, 35.2, 0, "stand", ["Forty one inches. It's grown.", "I'm not looking. I'm only facing this way."], [["Norb", "You're outside."], ["Mrs. Hendershot", "The window's being cleaned, Norbert. I'm doing it by hand today."]]],
 		[63.0, 36.6, 0, "stand", ["Fourteen minutes late. The bus. I've told them."], [["Mrs. Hendershot", "I've come to see the far end of the street. I only ever get it from the one side."], ["Norb", "How IS it?"], ["Mrs. Hendershot", "Shorter."]]]],
 	"Sheriff Buckley": [[14.4, 63.4, 180, "stand", ["Just looking at the pie. Officially."], [["Norb", "Shouldn't you be at your desk?"], ["Sheriff Buckley", "I'm on patrol, son."], ["Norb", "You're looking at a pie."], ["Sheriff Buckley", "It's been looking at me."]]],
-		[41.4, 43.8, 0, "stand", ["No ducks. Same as yesterday."], [["Sheriff Buckley", "I come out here to think."], ["Norb", "What ABOUT?"], ["Sheriff Buckley", "Well, I was going to. Then you came."]]]],
+		[41.4, 43.8, 0, "stand", ["No ducks. Same as yesterday."], [["Sheriff Buckley", "I come out here to think."], ["Norb", "What about?"], ["Sheriff Buckley", "Well, I was going to. Then you came."]]]],
 	"Ms. Quill": [[93.8, 30.0, 90, "sit", ["Shh. I'm on my lunch."], [["Norb", "Who's watching the books?"], ["Ms. Quill", "They're very good for an hour, Mr. Plunkett. It's the magazines I worry about."]]],
 		[60.0, 45.0, 30, "stand", ["Volume nine. Four years overdue. I'm walking it off."], [["Ms. Quill", "I'm out collecting. Somebody on this street has \"Birds Of The World, L to P\"."], ["Norb", "...What if he's still on \"O\"?"], ["Ms. Quill", "There's no \"O\" in it, Mr. Plunkett."]]]],
 	"Kiran": [[101.6, 36.2, 200, "stand", ["Just getting some air. It's free, man. It's crazy."], [["Norb", "Who's minding the store?"], ["Kiran", "The microwaves, man. They beep if somebody comes in."]]],
-		[18.4, 46.6, 0, "stand", ["These swings are, like, for smaller people."], [["Kiran", "I come here on my break."], ["Norb", "To SWING?"], ["Kiran", "To think about swinging. I got stuck once."]]]],
-	"Wanda": [[23.6, 60.4, 90, "stand", ["Five minutes, sugar. My feet are ringing."], [["Norb", "You've got LEGS."], ["Wanda", "I've had them the whole time, hon. They're behind the counter."]]],
+		[18.4, 46.6, 0, "stand", ["These swings are, like, for smaller people."], [["Kiran", "I come here on my break."], ["Norb", "To swing?"], ["Kiran", "To think about swinging. I got stuck once."]]]],
+	"Wanda": [[23.6, 60.4, 90, "stand", ["Five minutes, sugar. My feet are ringing."], [["Norb", "You've got legs."], ["Wanda", "I've had them the whole time, hon. They're behind the counter."]]],
 		[34.0, 62.8, 270, "stand", ["I'm just here for the gas. I don't drive. I like the smell.", "Don't tell Dot I'm checking her prices, sugar.", "I came out for air, hon. This is what they had."], [["Wanda", "I come over and see what Dot's charging for coffee."], ["Norb", "And?"], ["Wanda", "Too much, sugar. She charges for the lid."]]]],
-	"Dot": [[45.4, 62.0, 20, "stand", ["I'm on a break. The pumps know."], [["Norb", "Who's on the REGISTER?"], ["Dot", "Honesty box."], ["Norb", "What's IN it?"], ["Dot", "A button. And a note that says \"sorry\"."]]],
+	"Dot": [[45.4, 62.0, 20, "stand", ["I'm on a break. The pumps know."], [["Norb", "Who's on the register?"], ["Dot", "Honesty box."], ["Norb", "What's IN it?"], ["Dot", "A button. And a note that says \"sorry\"."]]],
 		[12.2, 45.2, 0, "stand", ["I came to see the grass. It's all right."], [["Dot", "Doctor says I need twenty minutes of nature."], ["Norb", "How long have you been out?"], ["Dot", "I can see a tree from here. I'm counting it."]]]],
-	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm heading over to Ida's, hon. She's got a new puzzle."], ["Norb", "What's it OF?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
-		[74.0, 36.4, 0, "stand", ["Look at you, out in the daylight.", "Stand up straight, hon."], [["Norb", "Mother. You're BLOWING my COVER."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
+	"Mom": [[26.0, 35.6, 60, "stand", ["Yoo hoo! It's only me! And him!", "Have you got a coat, sweetie?"], [["Mom", "I'm heading over to Ida's, hon. She's got a new puzzle."], ["Norb", "What's it of?"], ["Mom", "It's of our house, sweetie. It's a thousand pieces."]]],
+		[74.0, 36.4, 0, "stand", ["Look at you, out in the daylight.", "Stand up straight, hon."], [["Norb", "Mother. You're BLOWING my cover."], ["Mom", "I know, sweetie. I brought you a sandwich for it."]]]],
 }
 
 ## What went on while nobody was looking, and how it left them: [words, better or worse]
@@ -470,7 +470,7 @@ static func hello(s: Story, who: String) -> bool:
 		r["gossip"] = true
 		_sub("said")[who] = n
 		g.face(p, g.norb)
-		await g.talk([[who, "Have you heard about %s and %s?" % [r.a, r.b]], ["Norb", "I hear EVERYTHING. ...No. What?"], [who, _row(r.id)[4]]])
+		await g.talk([[who, "Have you heard about %s and %s?" % [r.a, r.b]], ["Norb", "I hear everything. ...No. What?"], [who, _row(r.id)[4]]])
 		return true
 	return false
 
@@ -492,7 +492,7 @@ static func missed(s: Story) -> void:
 	_list("log").clear()
 	var says: Array = [["Mrs. Hendershot", Fresh.of(["I've got a page and a half for you, Norbert.", "It's all here. In order of how much I minded.", "Sit down. I've used a new pen."])]]
 	for t: String in l: says.append(["Mrs. Hendershot", t])
-	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a COUNTRY.", "I was out for ten MINUTES."])])
+	says.append(["Norb", Fresh.of(["And NOBODY told me?", "You could run a country.", "I was out for ten minutes."])])
 	await s.g.talk(says)
 
 
@@ -540,7 +540,7 @@ static func guess(s: Story, q: Dictionary, who: String) -> void:
 	if ["a", "b", "n"][i] == q.why:
 		q["clue"] = true
 		box()["furnished"] = -1
-		await g.talk([["Norb", "I don't have any evidence. I've just got a feeling. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my POCKET. The whole TIME."]])
+		await g.talk([["Norb", "I don't have any evidence. I've just got a feeling. It's in the hat."], [who, "..."], [who, "You know, that would make sense. Have you got anything to back it up?"], ["Norb", fill(_row(q.id)[5][q.why], q.a, q.b)], ["Norb", "...I had it in my pocket. The whole time."]])
 		return
 	await g.talk([["Norb", "I don't have any evidence. I've just got a feeling. It's in the hat."], [who, VOICE[who].b[0]]])
 	nudge(who, -1)
@@ -568,9 +568,9 @@ static func about(who: String) -> Array:
 	var l: Array = []
 	if who not in FOLK: return l
 	var q := row_of(who)
-	if q.get("heard", false): l.append("Not speaking to %s. It's about %s.%s" % [q.b if q.a == who else q.a, _row(q.id)[1], " I know what HAPPENED." if q.get("clue", false) else ""])
+	if q.get("heard", false): l.append("Not speaking to %s. It's about %s.%s" % [q.b if q.a == who else q.a, _row(q.id)[1], " I know what happened." if q.get("clue", false) else ""])
 	var n := likes(who)
-	if n != 0: l.append({3: "Thinks I'm all right. MORE than all right. I've asked for it in writing.", 2: "Likes me. I'm looking into it.", 1: "Nodded at me. On PURPOSE.", -1: "A little mad at me. I was only being accurate.", -2: "Mad at me. There may have been an accusation.", -3: "Not speaking to me. LOUDLY."}[n])
+	if n != 0: l.append({3: "Thinks I'm all right. MORE than all right. I've asked for it in writing.", 2: "Likes me. I'm looking into it.", 1: "Nodded at me. On purpose.", -1: "A little mad at me. I was only being accurate.", -2: "Mad at me. There may have been an accusation.", -3: "Not speaking to me. LOUDLY."}[n])
 	return l
 
 

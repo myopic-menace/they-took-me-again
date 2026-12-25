@@ -16,7 +16,7 @@ const FACTS := [
 	["concon", "The convention center's carpet has got a pattern so you can't see the nachos. I've FOUND nachos."],
 	["@Trent", "A trilby's brim is under two inches. Yours is two and a QUARTER, Trent. I'm not going to say what that makes you."],
 	["@Trent", "The trilby's named after a play. The play's named after a woman, who sang. You've never sung, Trent."],
-	["@Trent", "A handshake was to show you weren't holding a sword. That's why I'm not shaking YOURS."],
+	["@Trent", "A handshake was to show you weren't holding a sword. That's why I'm not shaking yours."],
 	["@Linda", "Soup's older than pottery, probably. They boiled it in SKINS, Linda. Yours is better."],
 	["@Linda", "There's a word for being the only one who brought a coat. It's \"RIGHT\"."],
 	["@Lieutenant Colander", "Pasta water's hot, but it's not as hot as command."],
@@ -73,7 +73,7 @@ const FACTS := [
 	["@Philippa", "The fork goes on the left. It's the only thing on the left that I trust."],
 	["@Ozzie", "Sweden banned coffee, Ozzie. Five times. They'd come around and take your cups. I'd have made a very good criminal."],
 	# the Little Town
-	["ry_hall", "HO scale means \"half O\". There's a whole letter of trains that are twice as big. Nobody TALKS about it."],
+	["ry_hall", "HO scale means \"half O\". There's a whole letter of trains that are twice as big. Nobody talks about it."],
 	["ry_hall", "They used to send a man out in front of the train with a red flag. WALKING. He's the only one who was never late for it."],
 	["ry_hall", "A train can take a mile to stop. A model train can take a finger."],
 	["ry_hall", "The gap between the rails is four feet eight and a half. It's nearly the same as a Roman cart. NEARLY."],
@@ -105,7 +105,7 @@ const FACTS := [
 	["lk_room", "Houdini could do it in a milk can. He had help. I've got the help. I need the can."],
 	["lk_room", "Red ink disappears under red light. That's why I don't trust roses."],
 	["lk_room", "Somebody's watching on a camera. That's not a theory. They told us at the desk."],
-	["lk_room", "There's always one man who lifts the rug. It's ME. There's never anything under it. That's what I'd want me to think."],
+	["lk_room", "There's always one man who lifts the rug. It's me. There's never anything under it. That's what I'd want me to think."],
 	["lk_room", "Every clue's in the room. That's more than you can say for outside."],
 	["@Tasha", "A locksmith knows it's easy, Tasha. You have to look like it's HARD, or nobody pays."],
 	# Quiz Night

@@ -226,7 +226,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("birdbath", 5.4, 34.0, 0)
 	p.put("lawnchair", 6.4, 28.0, 120)
 	p.put("scope", 3.6, 29.4, 20, {}, u("scope", "My telescope", "Two mugs and a drainpipe. NASA's got one that's bigger. They've got more mugs."))
-	p.put("bin", 7.4, 33.4, 0, {}, u("normbin", "Trash can", "I went through it once, for clues. Everything pointed to ME."))
+	p.put("bin", 7.4, 33.4, 0, {}, u("normbin", "Trash can", "I went through it once, for clues. Everything pointed to me."))
 	p.put("bin", 6.7, 33.4, 0, {"c": "4a6a8a"})
 	p.spots.merge({"exmat": Study.MAT + Vector3(0, 0, 0.3), "porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})
 
@@ -275,7 +275,7 @@ static func _hendershots(p: Place) -> void:
 	p.put("hedge", 24.5, 29.5, 90)
 	p.put("hedge", 24.5, 31.5, 90)
 	p.put("birdbath", 38.6, 29.0)
-	p.put("sprinkler", 39.2, 34.7, 0, {}, u("sprinkler", "Sprinkler", "Mrs. Hendershot's sprinkler. It does the whole lawn. It's done ME.", {"free": true, "reach": 1.4}))
+	p.put("sprinkler", 39.2, 34.7, 0, {}, u("sprinkler", "Sprinkler", "Mrs. Hendershot's sprinkler. It does the whole lawn. It's done me.", {"free": true, "reach": 1.4}))
 	p.put("skycam", 37.7, 32.6, 40, {}, u("skycam", "A camera on a pole", "\"WPUD SKYCAM 1.\" It's for looking at the sky. It's looking at the lawn."))
 	p.put("tree", 39.0, 26.0, 0, {"n": 6})
 	p.put("bush", 26.3, 29.0, 0, {"flowers": "d87a9a"})
@@ -688,7 +688,7 @@ static func ship(p: Place) -> void:
 	p.put("tube", 33.5, 7.0, 0, {"lc": "e8f4ff", "e": 1.1}, {"free": true})
 	# lockers
 	for i in 6:
-		p.put("locker", 36.7 + i * 0.95, 4.45, 0, {"c": ["8a9fb0", "a08ab0", "8ab0a0"][i % 3]}, u("locker%d" % i, "Locker", ["A tiny umbrella and eleven left socks. Human ones. HERE'S where they go.", "A photo of a coastline. The coastline is waving.", "Lunch. It's looking at me like I'm lunch.", "A motivational poster: \"HANG IN THERE\". It's a picture of a man on a slab. It's ME.", "A spare lanyard hook. No lanyard.", "Deodorant for nine armpits."][i]))
+		p.put("locker", 36.7 + i * 0.95, 4.45, 0, {"c": ["8a9fb0", "a08ab0", "8ab0a0"][i % 3]}, u("locker%d" % i, "Locker", ["A tiny umbrella and eleven left socks. Human ones. HERE'S where they go.", "A photo of a coastline. The coastline is waving.", "Lunch. It's looking at me like I'm lunch.", "A motivational poster: \"HANG IN THERE\". It's a picture of a man on a slab. It's me.", "A spare lanyard hook. No lanyard.", "Deodorant for nine armpits."][i]))
 	p.put("blobseat", 39.0, 8.4)
 	p.put("blobseat", 40.4, 8.4, 0, {"c": "5a9a94"})
 	p.put("tube", 40.0, 8.0, 0, {}, {"free": true})
@@ -700,7 +700,7 @@ static func ship(p: Place) -> void:
 	p.put("notice", 48.5, 4.08, 0, {"t": "TODAY'S GOAL:\nMAKE ONE (1) FRIEND", "w": 2.0, "h": 0.8, "px": 0.17}, u("labgoal", "Whiteboard", "\"Make one (1) friend.\" Diabolical.", {"reach": 1.7}))
 	p.put("sheetghost", 55.8, 9.2, 0)
 	p.put("rug", 55.0, 7.4, 0, {"w": 4.0, "d": 3.0, "c": "5a7a9a"})
-	p.put("console", 57.0, 4.5, 0, {}, u("labconsole", "Observation console", "There's a chart called NORBERT. It goes up. Just a little. Just at the end."))
+	p.put("console", 57.0, 4.5, 0, {}, u("labconsole", "Observation console", "There's a chart called Norbert. It goes up. Just a little. Just at the end."))
 	p.put("tube", 48.5, 8.0, 0, {"lc": "fff0d0", "e": 1.6}, {"free": true})
 	p.put("tube", 55.0, 7.5, 0, {"lc": "fff0d0", "e": 1.4}, {"free": true})
 	# cells
@@ -836,7 +836,7 @@ static func homeworld(p: Place) -> void:
 	p.window(8, 46, 0, 8)
 	p.put("hatchback", 66.4, 33.4, 0, {"t": "GLORNA 1"}, u("mothercar", "Glorna's saucer", "", {"reach": 2.6}))
 	p.put("pad", 9.4, 40.6, 0, {}, u("homepad", "Lane 13, other end", "", {"reach": 1.5, "free": true}))
-	p.put("ticket", 13.0, 37.2, 0, {}, u("customs", "Customs", "\"ANYTHING TO DECLARE?\" I declare that this is AMAZING."))
+	p.put("ticket", 13.0, 37.2, 0, {}, u("customs", "Customs", "\"ANYTHING TO DECLARE?\" I declare that this is amazing."))
 	p.put("nowserving", 14.6, 36.05, 0, {"t": "ARRIVALS: 1"})
 	p.put("waitbench", 9.0, 37.0, 0)
 	p.put("vending", 17.6, 36.6, 0, {"t": "GOO", "c": "7a5a9a"})

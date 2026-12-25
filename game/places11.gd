@@ -43,7 +43,7 @@ static func town(p: Place) -> void:
 	p.put("snowprints", 60.6, 37.4, 92, {"n": 14}, {"free": true})
 	p.put("antlercow", 44.2, 36.9, 60, {}, u("antlercow", "Cow, in antlers", "She's got a red nose on. It lights up. She's looking at me like I'M the one."))
 	p.put("sack", 34.5, 62.6, 0, {}, u("wandasack", "Sack", "It smells like pie. It's a sack of pie."))
-	p.put("shhsign", 68.6, 36.6, 0, {}, u("shhsign", "A sign", "It lights up. It says SHHH. It's the loudest thing I've ever seen."))
+	p.put("shhsign", 68.6, 36.6, 0, {}, u("shhsign", "A sign", "It lights up. It says shhh. It's the loudest thing I've ever seen."))
 	p.put("gnome", 33.6, 36.5, 200, {"c": "8a4ac8"}, u("gnome10", "A new gnome", "Number ten. He's still got the sticker on."))
 	p.spots.merge({"porch": Vector3(12.4, 0, 35.2), "hearthside": Vector3(12.5, 0, 29.6), "doorway": Vector3(14.4, 0, 31.4)}, true)
 
@@ -76,7 +76,7 @@ static func roof(p: Place) -> void:
 	p.put("eaves", 11.0, 11.05, 0, {"w": 12.0}, {"free": true, "y": -2.45})
 	p.put("eaves", 17.05, 7.5, 90, {"w": 7.0}, {"free": true, "y": -2.45})
 	p.put("drift", 6.4, 9.6, 20, {"s": 0.9}, {"free": true})
-	p.put("snowman", 6.2, 4.9, 40, {"hat": "bucket", "lean": 0.1}, u("roofman", "Snowman", "There's a snowman on the ROOF. Nobody made that. NOBODY MADE THAT."))
+	p.put("snowman", 6.2, 4.9, 40, {"hat": "bucket", "lean": 0.1}, u("roofman", "Snowman", "There's a snowman on the roof. Nobody made that. NOBODY MADE THAT."))
 	for q: Array in [[3.0, -2.6, 5.0, "c0a888"], [11.4, -3.2, 5.0, "a8a8a0"], [19.6, -2.0, 4.0, "9a6a52"], [-1.4, 4.0, 4.0, "b8c4c4"], [-1.6, 11.0, 4.6, "a89a80"], [22.6, 4.0, 4.0, "c8c0a8"], [23.0, 11.0, 4.4, "9aa58c"], [5.6, 17.0, 5.0, "c0a888"], [14.6, 17.4, 5.6, "8a9aa8"], [-9.0, 7.6, 4.4, "8a9aa8"], [22.0, 18.4, 4.4, "c0a888"], [29.0, 8.0, 4.0, "a8a8a0"]]:
 		p.put("sidelong", q[0], q[1], 0, {"w": q[2], "c": q[3]}, {"free": true, "y": -1.0})
 	p.spots = {"ladder": Vector3(12.2, 0, 9.6)}

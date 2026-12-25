@@ -34,7 +34,7 @@ const LIST := {
 		["", "\"Fine. You do the sky. It's 211 pieces, and they're all the same blue.\" That's cold."],
 		["", "The sky's finished. \"They aren't the same blue.\" ...They aren't. I can see it now. I can't STOP seeing it."],
 		["", "\"I left you the cow.\" There's a gap. Four pieces. It's cow shaped."],
-		["", "\"One's missing. Middle of the barn. I've checked the floor twice.\" I've checked it a third time. It wasn't ME."],
+		["", "\"One's missing. Middle of the barn. I've checked the floor twice.\" I've checked it a third time. It wasn't me."],
 		["", "It's finished. There's a note on the barn. \"It was in my coat. I didn't want it to be over.\" And next to it, there's a new box. A THOUSAND pieces."]]},
 }
 

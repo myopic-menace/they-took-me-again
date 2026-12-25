@@ -7,10 +7,10 @@ extends RefCounted
 ## Sides.sub("sd_boat"): seen {where: which picture it was} (1 to 3), shoes (they're on the mat, till he's been out), k (looks since).
 
 const SIDE := {"id": "sd_boat", "n": 6, "title": "The Same Boat", "sticker": "eye",
-	"lead": "Somebody's thrown out a painting of a boat. There's a light on it, a long way off. It goes on, and OFF. It's PAINT.",
-	"truth": "There were seven of them, and now there's just sea. I've never seen anybody leave a painting so TIDY."}
+	"lead": "Somebody's thrown out a painting of a boat. There's a light on it, a long way off. It goes on, and off. It's paint.",
+	"truth": "There were seven of them, and now there's just sea. I've never seen anybody leave a painting so tidy."}
 const NAMES := {}
-const FACTS := ["Most paintings of the sea are by people who were standing on LAND.", "Hotels buy paintings by the yard. Somebody's got to know what's in the NEXT yard."]
+const FACTS := ["Most paintings of the sea are by people who were standing on land.", "Hotels buy paintings by the yard. Somebody's got to know what's in the NEXT yard."]
 ## Where they hang: [x, z, turn, how far off the wall he stands, where it is, for the hint]
 const HANGS := [
 	[76.4, 34.9, 0, 0.5, ""],
@@ -21,8 +21,8 @@ const HANGS := [
 ]
 const DOORS := ["", "sh_po_door", "cv_hall_door75", "sv_dn_door", ""]
 const MAT := [11.6, 33.15]
-const GONE := ["It's just SEA. There's a bit of wake.", "It's the same sea. There's nobody on it. It looks like they left in a HURRY.", "Sea. Sky. A dock. I looked behind the frame, and it's WALL."]
-const HOME := ["There's nobody in it. I've counted the TOWELS.", "The boat's farther out today. There's a light on it. It goes on, and off.", "It's a bowl of fruit.", "It's a bowl of fruit. There's an apple MISSING."]
+const GONE := ["It's just sea. There's a bit of wake.", "It's the same sea. There's nobody on it. It looks like they left in a hurry.", "Sea. Sky. A dock. I looked behind the frame, and it's wall."]
+const HOME := ["There's nobody in it. I've counted the towels.", "The boat's farther out today. There's a light on it. It goes on, and off.", "It's a bowl of fruit.", "It's a bowl of fruit. There's an apple missing."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -41,7 +41,7 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if many() == 3: return {"hint": "\"300 MAPLE STREET.\" That's MY house. And the last one's in a private home. I've got to look over the COUCH.", "at": "sd_bo4"}
+	if many() == 3: return {"hint": "\"300 MAPLE STREET.\" That's MY house. And the last one's in a private home. I've got to look over the couch.", "at": "sd_bo4"}
 	var p: Place = Game.me.place
 	var l := [1, 2, 3].filter(func(i: int) -> bool: return not seen(i))
 	var inside := p.key == "pudding" and p.inside >= 0
@@ -61,7 +61,7 @@ static func got() -> Array:
 	var l: Array = ["\"HARBOR, EVENING. 1 OF 5.\" There's a light on the boat. The other four are at the post office, City Hall, the dentist's, and a PRIVATE HOME."]
 	for k: int in [1, 2, 3]:
 		for i: int in [1, 2, 3]:
-			if seen(i) and pic(i) == k: l.append((HANGS[i][4] as String).left(1).to_upper() + (HANGS[i][4] as String).substr(1) + ["", ": it's nearer. There's seven people on it, looking this way. One of them's waving.", ": nearer. They've all got SUITCASES. One of them's got a map.", ": it's at the dock. They've got their coats on, and they've got my ADDRESS."][k])
+			if seen(i) and pic(i) == k: l.append((HANGS[i][4] as String).left(1).to_upper() + (HANGS[i][4] as String).substr(1) + ["", ": it's nearer. There's seven people on it, looking this way. One of them's waving.", ": nearer. They've all got suitcases. One of them's got a map.", ": it's at the dock. They've got their coats on, and they've got my address."][k])
 	if Sides.at(SIDE.id) == Sides.DONE: l.append("Our house: nobody. Seven sets of wet footprints, going off the edge of the frame.")
 	return l
 
@@ -110,7 +110,7 @@ static func use(s: Story, id: String) -> bool:
 	if not id.begins_with("sd_bo"): return false
 	var g := s.g
 	if id == "sd_bo_shoes":
-		g.bark("They're all different sizes. They're all DAMP. They've been lined up by somebody's mother.")
+		g.bark("They're all different sizes. They're all damp. They've been lined up by somebody's mother.")
 		return true
 	var i := int(id.right(1))
 	if Sides.at(SIDE.id) == Sides.DONE:
@@ -120,9 +120,9 @@ static func use(s: Story, id: String) -> bool:
 			sub()["k"] = int(sub().get("k", 0)) + 1
 	elif Sides.at(SIDE.id) == Sides.WAITING and i > 0: g.bark("It's a boat. They've got it in every room I've ever had to WAIT in.")
 	elif i == 0: await _first(s)
-	elif i == 4 and many() < 3: g.bark("That's our boat. It's always been there. ...It's part of a SET. I'll look at the others first.")
+	elif i == 4 and many() < 3: g.bark("That's our boat. It's always been there. ...It's part of a set. I'll look at the others first.")
 	elif i == 4: await _home(s)
-	elif seen(i): g.bark(["", "There's seven of them. He's still WAVING.", "Suitcases. You don't bring a suitcase if you're just LOOKING.", "They're next to get off."][pic(i)])
+	elif seen(i): g.bark(["", "There's seven of them. He's still waving.", "Suitcases. You don't bring a suitcase if you're just looking.", "They're next to get off."][pic(i)])
 	else: await _look(s, i)
 	return true
 
@@ -137,7 +137,7 @@ static func _first(s: Story) -> void:
 	if not ok:
 		g.loose()
 		return
-	await g.talk([["Norb", "It's a lantern. It's going on, and off. It's made of PAINT."], ["Norb", "There's a label on the back. \"HARBOR, EVENING. 1 OF 5. A SET, FOR WAITING ROOMS.\""],
+	await g.talk([["Norb", "It's a lantern. It's going on, and off. It's made of paint."], ["Norb", "There's a label on the back. \"HARBOR, EVENING. 1 OF 5. A SET, FOR WAITING ROOMS.\""],
 		["Norb", "\"2, POST OFFICE. 3, CITY HALL. 4, DENTIST. 5...\""], ["Norb", "\"5, PRIVATE HOME.\""]])
 	g.loose()
 	g.place.remove("sd_bo0")
@@ -151,20 +151,20 @@ static func _look(s: Story, i: int) -> void:
 	var g := s.g
 	var n := pic(i)
 	g.lock()
-	await g.talk([[], [["Norb", "It's the same boat. It's the same EVENING."], ["Norb", "It's CLOSER."]], [["Norb", "Same boat. It's closer again. They've put on their COATS."]], [["Norb", "It's not in the harbor any more. It's at the DOCK."]]][n])
+	await g.talk([[], [["Norb", "It's the same boat. It's the same evening."], ["Norb", "It's closer."]], [["Norb", "Same boat. It's closer again. They've put on their coats."]], [["Norb", "It's not in the harbor any more. It's at the dock."]]][n])
 	if not await _glass(g, i, n):
 		g.loose()
 		return
 	if not sub().has("seen"): sub()["seen"] = {}
 	sub().seen[str(i)] = n
-	await g.talk([[], [["Norb", "He's waving. There's no one in front of him. There's only ME."]], [["Norb", "He's not looking at me. He's got a MAP. He's looking for somewhere."]], [["Norb", "\"300 MAPLE STREET.\""], ["Norb", "That's MY house."]]][n])
+	await g.talk([[], [["Norb", "He's waving. There's no one in front of him. There's only me."]], [["Norb", "He's not looking at me. He's got a map. He's looking for somewhere."]], [["Norb", "\"300 MAPLE STREET.\""], ["Norb", "That's MY house."]]][n])
 	match i: # and whoever works there
 		1: await g.talk([["Norb", "Who hung this up?"], ["Odessa", "That? Came in the mail. No sender."], ["Norb", "When?"], ["Odessa", "Baby, it was here before the WALL was."]])
 		2: await g.talk([["Norb", "Who's in charge of the painting?"], ["Roberta", "It's on the inventory. \"Item 40. Wall, with boat.\""], ["Norb", "How many people does it say?"], ["Roberta", "It says \"boat\", hon. If there's people on it, they never filled out a form."]])
 		3: await g.talk([["Loretta", "Isn't it pretty? Everybody looks at it while they wait."], ["Norb", "How long's it been a boat?"], ["Loretta", "Hm?"], ["Loretta", "You know, that's funny. It used to be a bowl of fruit."]])
 	for j: int in [1, 2, 3]: if not seen(j): g.place.remove("sd_bo%d" % j) # and it's nearer in the others now
 	people(g.place)
-	Sides.found(g, SIDE.id, ["", "Seven people on a boat, and one of them's waving. At ME.", "Suitcases, and a map. They're not looking at the view. They're coming to STAY.", "That's all three. And the last one's in a private home. \"300 MAPLE STREET.\" That's OURS."][n])
+	Sides.found(g, SIDE.id, ["", "Seven people on a boat, and one of them's waving. At me.", "Suitcases, and a map. They're not looking at the view. They're coming to stay.", "That's all three. And the last one's in a private home. \"300 MAPLE STREET.\" That's ours."][n])
 	g.loose()
 
 
@@ -172,11 +172,11 @@ static func _home(s: Story) -> void:
 	var g := s.g
 	var p := g.place
 	g.lock()
-	await g.talk([["Norb", "It's been over our couch my whole LIFE."], ["Norb", "I've never once looked at it."]])
+	await g.talk([["Norb", "It's been over our couch my whole life."], ["Norb", "I've never once looked at it."]])
 	if not await _glass(g, 4, 4):
 		g.loose()
 		return
-	await g.talk([["Norb", "They're footprints. They're WET. They go off the EDGE."], ["Norb", "...Mother? How long have we had this painting?"], ["Mom", "Which one, hon?"], ["Norb", "The BOAT."], ["Mom", "Oh, I like that one. It's so nice and empty."], ["Norb", "It ISN'T empty! There's SEVEN of them! They've got SUITCASES!"], ["Mom", "Well, I hope they wiped their feet."]])
+	await g.talk([["Norb", "They're footprints. They're wet. They go off the edge."], ["Norb", "...Mother? How long have we had this painting?"], ["Mom", "Which one, hon?"], ["Norb", "The boat."], ["Mom", "Oh, I like that one. It's so nice and empty."], ["Norb", "It isn't empty! There's seven of them! They've got SUITCASES!"], ["Mom", "Well, I hope they wiped their feet."]])
 	await g.wait(0.7)
 	sub()["shoes"] = 1
 	_shoes(p)
@@ -184,7 +184,7 @@ static func _home(s: Story) -> void:
 	g.norb.face_to(Vector3(MAT[0], 0, MAT[1]))
 	Sound.play("creak", -4.0)
 	await g.wait(2.4)
-	await g.talk([["Norb", "...They took them OFF."]])
+	await g.talk([["Norb", "...They took them off."]])
 	await g.wait(0.8)
 	await g.talk([["Mom", "Norbert? Did you use all the towels?"]])
 	await g.wait(0.6)
@@ -203,7 +203,7 @@ class Glass extends Mini:
 	const WIDE := Vector2(832, 346)
 	const LENS := Vector2(206, 150)
 	const FIND := ["Find what blinked", "Seven people. One of them's doing something", "One of them isn't looking at you", "Somebody's holding something. Read it", "Where did they go?"]
-	const OFF := [["Sea.", "More sea.", "It's very good SEA."], ["He's only looking.", "She's looking right AT me.", "They all have the same HAT."], ["He's looking at me.", "That's a suitcase.", "She hasn't blinked. She's paint."], ["He's got his coat done up.", "That's a rope.", "They're in LINE."], ["There's nobody there.", "The ramp's down.", "The lights are all off."]]
+	const OFF := [["Sea.", "More sea.", "It's very good sea."], ["He's only looking.", "She's looking right AT me.", "They all have the same hat."], ["He's looking at me.", "That's a suitcase.", "She hasn't blinked. She's paint."], ["He's got his coat done up.", "That's a rope.", "They're in line."], ["There's nobody there.", "The ramp's down.", "The lights are all off."]]
 	var n := 0
 	var mark := Vector2.ZERO # what he's looking for, wherever it's drawn
 	var at := Vector2(200, 200)
@@ -271,7 +271,7 @@ class Glass extends Mini:
 		if ended or shown > 0.0: return
 		if at.distance_to(mark) < [44, 40, 40, 50, 60][n]:
 			shown = 0.01
-			says = ["A lantern.", "He's WAVING.", "It's a map.", "\"300 MAPLE ST.\"", "Footprints. Off the EDGE."][n]
+			says = ["A lantern.", "He's waving.", "It's a map.", "\"300 MAPLE ST.\"", "Footprints. Off the edge."][n]
 			Sound.play("clue")
 			return
 		says = OFF[n][tries % 3]

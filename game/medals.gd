@@ -51,7 +51,7 @@ const OWN_LIST := {
 	"mayor": ["Kingmaker", "I made a mayor. He bites.", "Run for office."],
 	"mom": ["Son Of The Champion", "She bowled a three hundred. She'd have done it SOONER, but I was five.", "Find out where she went."],
 	"zib": ["Ambassador", "For seeing it from HIS basement.", "See the other side."],
-	"party": ["The One About Tuesday", "I'm not saying ANYTHING.", "Find out what's happening on Tuesday."],
+	"party": ["The One About Tuesday", "I'm not saying anything.", "Find out what's happening on Tuesday."],
 	"paper": ["Well Read", "Twenty magazines, posters and ads. I didn't buy one.", "Read what's on the walls."],
 	"paperall": ["The Periodical Table", "All of it. Every wall in town. And two that weren't.", "Read everything."],
 	"post": ["Man Of Letters", "Twenty front pages. I'm in all of them, if you know where to look.", "Read the Pudding Post."],
@@ -59,7 +59,7 @@ const OWN_LIST := {
 	"manna": ["Manna", "Twenty nuggets, out of the sky, by mouth. I've been in training.", "Look up. Every time. One day it'll pay off."],
 	"fog": ["It Was A Gnome", "Three strangers in the fog. None of them was anybody.", "Go for a walk in the fog. All three times."],
 	"study": ["Frequent Flyer", "Ten stamps. The snack was a cracker.", "Fill in the card."],
-	"daily": ["Employee Of The Day", "Seven pages. I tore them off MYSELF.", "Solve seven days of the calendar."],
+	"daily": ["Employee Of The Day", "Seven pages. I tore them off myself.", "Solve seven days of the calendar."],
 	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first try."],
 	"ways": ["A Man Of Many Methods", "Ten cases closed MY way. There isn't a manual. I'd be the manual.", "Close ten cases your own way."],
 	"petty": ["The Petty Cross", "Ten small crimes. Somebody had to care.", "The Sheriff's got a drawer."],
@@ -214,7 +214,7 @@ static func _recount(g: Game) -> bool:
 	if not_his.size() < 20: return false
 	for k: String in not_his: G.looked.erase("medal_" + k)
 	Sound.play("paper")
-	g.ui.toast("Medals: a recount", "%d of them weren't mine yet. It was a clerical error. I've spoken to the clerk. The clerk's ME." % not_his.size(), Color("ffd05a"))
+	g.ui.toast("Medals: a recount", "%d of them weren't mine yet. It was a clerical error. I've spoken to the clerk. The clerk's me." % not_his.size(), Color("ffd05a"))
 	return true
 
 

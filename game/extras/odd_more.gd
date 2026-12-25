@@ -17,7 +17,7 @@ class Mow extends Mini:
 		"carl": {"map": ["........##.", "#####......", ".......####", "...........", ".........##", "#..........", "S.........."], "best": "RULULDRURLURULRDLRU"},
 		"gus": {"map": ["S.....##....", "##..........", ".......#.##.", ".##.........", ".......####.", "............", "#.......##.."], "best": "RDRLURURLDRLDRULDLRDL"}}
 	const WAY := {"R": Vector2i(1, 0), "L": Vector2i(-1, 0), "U": Vector2i(0, -1), "D": Vector2i(0, 1)}
-	const OUCH := ["That's how it STOPS.", "It doesn't have a brake. It's got a gnome.", "Sorry. SORRY. It's the mower.", "I meant that. That's a turn.", "It's got two speeds. That's the other one."]
+	const OUCH := ["That's how it stops.", "It doesn't have a brake. It's got a gnome.", "Sorry. SORRY. It's the mower.", "I meant that. That's a turn.", "It's got two speeds. That's the other one."]
 	var map: Array = []
 	var w := 0
 	var h := 0

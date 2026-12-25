@@ -32,8 +32,8 @@ const AWAY := {
 	"fair/Chuck": [["TESTING! TESTING! IT ISN'T ON, SIR! THIS IS JUST ME!"], ["I LOST MY VOICE IN MARCH, SIR! THIS IS WHAT CAME BACK!"], ["MY WIFE SAYS I SHOUT, SIR! I SAID, \"WHAT?\""], ["THIS IS MY INDOOR VOICE, SIR! I'VE GOT AN OUTDOOR ONE! WE'RE SAVING IT FOR A FOG!"]],
 	"fair/Carl, fair": [["Politics, Norbert? I'd sooner eat."], ["Shake my hand if you like. It's mostly mustard."], ["I've done nine holes today. They were doughnuts."], ["There's a hole by the parking lot. No flag. I played it anyway. It's for a fence post."]],
 	# a Thursday in 1989
-	"Little Norb": [["I'm a SPY."], ["This is my TABLE."], ["Did you know a spider has eight eyes? It only needs two."]],
-	"Little Brad": [["I had FOUR cakes."], ["He won't come OUT. I said I was SORRY. I wasn't, but I SAID it."], ["That balloon's fake."]],
+	"Little Norb": [["I'm a spy."], ["This is my table."], ["Did you know a spider has eight eyes? It only needs two."]],
+	"Little Brad": [["I had FOUR cakes."], ["He won't come out. I said I was sorry. I wasn't, but I SAID it."], ["That balloon's fake."]],
 	"Dale, 1989": [["I've been growing it since May, ma'am. People say it's coming in."], ["I might go for deputy. You get a hat. You don't have to spray anything."], ["If anybody asks, ma'am, the nachos are supposed to look like that."]],
 	"Wanda, 1989": [["I burned my thumb on table six. I'm thinking of opening my own place, just so I know where the edges are."], ["You've got frosting on your elbow, Barb. Leave it. It suits you."], ["Who invites a clown to a bowling alley? He's on lane two. He's good."]],
 	"Ida, 1989": [["Seven fifty two, Barbara. I'm only saying. I'm not writing it down. ...I've written it down."], ["That man at the snack bar has had three napkins. For ONE hot dog."], ["Your boy hasn't blinked since six o'clock. I admire it."]],
@@ -65,10 +65,10 @@ const AWAY := {
 	"Night Guard Phil": [["Take your time, sir. We're here till six. We're here till six every night. It's a long time, isn't it?"], ["The mummy's just a rolled up rug. The rug's from Egypt, though."], ["Is it for a school project, sir?"]],
 	"Night Guard Bill": [["I'll be over here, looking the other way. It's a nice way. There's a barometer."], ["We don't get a lot of intruders. We put a sign up. \"INTRUDERS WELCOME\". Phil did the lettering."]],
 	# the most Ohio there is
-	"Gate Vleem": [["Have an average day!"], ["We've got a parade at four! It's one car! It has its blinker on!"], ["Children under nine get a FREE casserole! They have to carry it ALL DAY!"]],
+	"Gate Vleem": [["Have an average day!"], ["We've got a parade at four! It's one car! It has its blinker on!"], ["Children under nine get a free casserole! They have to carry it ALL DAY!"]],
 	"Ride Vleem": [["Next up, The DMV! You've got to be THIS TIRED to ride!"], ["Please keep your sighs inside the vehicle!"], ["A man got off and called his BROTHER! We've never had that before!"]],
 	"Line Vleem": [["I've been in this line for two years. I've met somebody. She's four people ahead."], ["Somebody cut in. We all said \"wow\". Quietly. Like on Earth."], ["When I get to the front, I say \"oh, you go ahead\". That's the best part."]],
-	"Lawn Vleem": [["I've got a SHED! There's nothing IN it! I go and STAND there!"], ["I said \"that ought to do it\" and I HIT it! I hit it with my HAND!"], ["The neighbor's an inch over! I haven't said anything! I'm just BREATHING about it!"]],
+	"Lawn Vleem": [["I've got a SHED! There's nothing in it! I go and stand there!"], ["I said \"that ought to do it\" and I hit it! I hit it with my HAND!"], ["The neighbor's an inch over! I haven't said anything! I'm just BREATHING about it!"]],
 	"Fry Vleem": [["Do you want sauce? We've got three. They're all called sauce."], ["I said \"my pleasure\" and it was."], ["I've been told they aren't supposed to hum."]],
 	# the lot behind the old supermarket
 	"Gate Guard": [["Nobody gets in without a badge. Or with one. It's quiet."], ["I was in an episode. I'm the shadow in Utah."]],
@@ -82,10 +82,10 @@ const AWAY := {
 	"dy_hill/Mavis": [["Keep off the ramp, hon. It's got a wheelbarrow on it, and the wheelbarrow's got a temper."], ["Nobody's allowed to win twice. Nobody's ever tried."]],
 	"dy_hill/Elmer": [["You can always tell a good one. It's got a bit of string on it."], ["Folks think it's about going fast. It's about still having the wheels."]],
 	"dy_hill/Dolores": [["I packed a sandwich, for the bottom. I've never gotten there hungry."], ["Do these go left, dear? It hasn't come up before."]],
-	"dy_hill/Trent": [["I've had it in a wind tunnel, Norm. It was a hallway. My cousin had a fan."], ["I'm not nervous. I'm AERODYNAMIC."]],
+	"dy_hill/Trent": [["I've had it in a wind tunnel, Norm. It was a hallway. My cousin had a fan."], ["I'm not nervous. I'm aerodynamic."]],
 	# the little town, the lodge, the inn, the circle
 	"ry_hall/Pete": [["Mm."], ["Watch the river. It's still wet."], ["That man there's been waiting on that platform since 1981. I gave him a bench."]],
-	"tr_lodge/Gordy": [["It's THURSDAY, friend! I don't know anything ELSE!"], ["No phones, no peeking, and no asking the otter! He doesn't KNOW!"]],
+	"tr_lodge/Gordy": [["It's Thursday, friend! I don't know anything ELSE!"], ["No phones, no peeking, and no asking the otter! He doesn't KNOW!"]],
 	"tr_lodge/Agnes": [["Have a mint, dear. It's good for the nineteen fifties."], ["You're frowning, dear. It's never in the forehead. It's further back."]],
 	"tr_lodge/Barb": [["The nuts are better this week. Hank thinks they're new nuts."], ["We're not here to win, hon. We're here because it's warm."]],
 	"tr_lodge/Kyle": [["Don't look at our sheet. ...You can look. It's mostly a drawing."], ["I knew that one. I knew it on the way home, last week."]],

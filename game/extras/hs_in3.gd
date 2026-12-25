@@ -68,7 +68,7 @@ const FLOYD := [
 	[["Norb", "Do they write back?"], ["Floyd", "The hinge people send a card at Christmas. It opens beautifully."]],
 	[["Floyd", "I buy stamps by the roll. They're very good stamps. I've told them so."]]]
 const FLOYD_AFTER := [
-	[["Floyd", "I'm writing to the stamp people again. It got there."], ["Norb", "They'll be PLEASED."], ["Floyd", "I should think they'll have it up on the wall."]],
+	[["Floyd", "I'm writing to the stamp people again. It got there."], ["Norb", "They'll be pleased."], ["Floyd", "I should think they'll have it up on the wall."]],
 	[["Floyd", "My brother's coming in the spring. I've oiled the gate, so I'll have to write to the oil people."]]]
 
 const HARRIET := [
@@ -85,7 +85,7 @@ const COLORS := [ # [the name on the can, the paint, what she says once it's up]
 	[["Lake, Cloudy", "7c9aa4", "That's nice. That's really very nice. I don't like it."], ["Peach, Almost", "e0ac88", "Almost is right."], ["Porch Light", "ecdca8", "It looks like somebody's expected. That's worse, somehow."]]]
 
 const CECIL := [
-	[["Cecil", "Wipe your feet, please. He notices."], ["Norb", "Who notices?"], ["Cecil", "Mr. Prentiss. It's his house. I rent the couch."], ["Norb", "That's a FISH."], ["Cecil", "He's never brought it up."]],
+	[["Cecil", "Wipe your feet, please. He notices."], ["Norb", "Who notices?"], ["Cecil", "Mr. Prentiss. It's his house. I rent the couch."], ["Norb", "That's a fish."], ["Cecil", "He's never brought it up."]],
 	[["Norb", "How much is the rent?"], ["Cecil", "A pinch in the morning, and a pinch at night. He put it up at Easter."]],
 	[["Cecil", "He goes to the left for yes, and to the right for no. If he goes to the back, he wants to think it over."]],
 	[["Cecil", "I asked him about a new rug in October. He's still at the back."]]]
@@ -125,7 +125,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("rug", 4.6, 3.0, 0, {"w": 4.0, "d": 2.8, "c": "5a6a70"}, "", "", "", {"free": true})
 			r.put("chair", 3.4, 1.4, 160)
 			r.put("chair", 6.3, 1.5, 200)
-			r.put("shelf", 0.35, 3.0, 90, {"of": "books", "n": 5}, "boxes", "Finished ones", "\"FOG.\" \"A WHITE WALL.\" \"GRAVEL, FROM ABOVE.\" He's been in TRAINING.")
+			r.put("shelf", 0.35, 3.0, 90, {"of": "books", "n": 5}, "boxes", "Finished ones", "\"FOG.\" \"A WHITE WALL.\" \"GRAVEL, FROM ABOVE.\" He's been in training.")
 			r.put("picture", 2.0, 0.07, 0, {"w": 0.9, "h": 0.6, "c": "9ac0dc"}, "photo", "A photograph", "It's a little mail plane, and a young man in goggles. He isn't looking at the camera. He's looking up.")
 			r.put("coatrack", 8.4, 0.5, 0, {}, "jacket", "Flying jackets", "They still smell like sky. I don't know what sky smells like. THAT.")
 			r.put("couch", 8.3, 5.0, 270, {"c": "6a7a6a"})
@@ -133,7 +133,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("bulb", 4.6, 3.0, 0, {"e": 1.4})
 			r.put("lamp", 6.5, 0.5, 0, {}, "lamp", "A lamp", "It's on. He's very pleased with it. I've started to be pleased with it too.")
 			r.put("rug", 4.6, 3.4, 0, {"w": 3.0, "d": 2.0, "c": "7a4a3a"}, "", "", "", {"free": true})
-			r.put("shelf", 0.35, 2.6, 90, {"of": "books", "n": 5}, "replies", "The replies", "\"HINGES.\" \"BUCKETS.\" \"THE PEOPLE WHO MAKE THE LITTLE FEET FOR CHAIRS.\" They've all written back. They're all so NICE.")
+			r.put("shelf", 0.35, 2.6, 90, {"of": "books", "n": 5}, "replies", "The replies", "\"HINGES.\" \"BUCKETS.\" \"THE PEOPLE WHO MAKE THE LITTLE FEET FOR CHAIRS.\" They've all written back. They're all so nice.")
 			r.put("armchair", 7.9, 3.4, 270, {"c": "7a6a4a"})
 			r.put("boxes", 8.2, 5.8, 0, {}, "stamps", "Boxes", "It's envelopes. He's got enough for everybody who's ever made anything.")
 		"paint":
@@ -356,7 +356,7 @@ static func _letter(s: Story) -> void:
 			if await Workshop.choose(s, ["Mail it", "Put it back"]) == 0: HsHomes.put("mailed", 1)
 			await Workshop.say(s, [["Norb", "I'm going right past the mailbox."], ["Floyd", "..."], ["Floyd", "It's a very good mailbox."]] if HsHomes.num("mailed") else [["Floyd", "It'll keep. It's good paper."], ["Norb", "It wouldn't cost any more than the LAMP one."], ["Floyd", "..."], ["Floyd", "I'll walk it down myself. If I think about it, I won't."]])
 		3:
-			await Workshop.say(s, [["Floyd", "He wrote back."], ["Norb", "What did he say?"], ["Floyd", "\"So is mine.\""], ["Norb", "...That's three WORDS."], ["Floyd", "He was always the talker."]])
+			await Workshop.say(s, [["Floyd", "He wrote back."], ["Norb", "What did he say?"], ["Floyd", "\"So is mine.\""], ["Norb", "...That's three words."], ["Floyd", "He was always the talker."]])
 			_won(s, "letters", "It got there", "I'm going to write to somebody. I'm going to tell them something works.")
 	HsHomes.put("letters", n + 1)
 	_desk(HsHomes.at_home(g.place, "letters"))
@@ -377,7 +377,7 @@ static func _color(s: Story) -> void:
 	if HsHomes.num("t_harriet") == 0: await meet(s, "Harriet")
 	var n := HsHomes.num("coats")
 	if n > 3:
-		g.bark(Fresh.of(["\"NINE. AND A HALF. HE STOOD ON A BOOK.\" It's in pencil. It's the best thing on the WALL.", "It goes all the way up to here. That's taller than ME."]))
+		g.bark(Fresh.of(["\"NINE. AND A HALF. HE STOOD ON A BOOK.\" It's in pencil. It's the best thing on the wall.", "It goes all the way up to here. That's taller than me."]))
 		return
 	if not HsHomes.rested("coats", 240.0):
 		await g.talk([["Harriet", Fresh.of(["Let it dry. You can't judge a wall when it's wet.", "Give it a few minutes. It changes its mind.", "Not yet. It's still tacky. In both ways."])]])

@@ -15,7 +15,7 @@ const OWN := {
 	"diner": ["Wanda", ["Sugar. That's my side of the counter.", "You break it, you're washing dishes, hon.", "If you're hungry, there's a menu."], []],
 	"gulp": ["Dot", ["I'm charging you for looking.", "Hands where I can see them, hon.", "That's a nickel. For the drawer."], []]}
 ## And what he says back, now and then.
-const BACK := ["It's an INSPECTION.", "I was never here.", "Routine.", "I'm checking it for bugs.", "I'm nearly done."]
+const BACK := ["It's an inspection.", "I was never here.", "Routine.", "I'm checking it for bugs.", "I'm nearly done."]
 
 static var _hush := 0.0 # seconds till anybody says anything else
 static var _in := "" # whose house he was in a moment ago

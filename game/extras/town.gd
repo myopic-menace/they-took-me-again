@@ -18,7 +18,7 @@ const ASKS := [
 	{"id": "water", "title": "The Water", "who": "Mrs. Hendershot", "ch": 3,
 		"lines": [["Mrs. Hendershot", "My faucet's started ticking, Norbert. Is the water listening to us?"], ["Norb", "..."], ["Norb", "Who else have you asked?"], ["Mrs. Hendershot", "Everybody. They all said, \"Ask Norbert.\""]],
 		"say": ["\"Yes. So be POLITE to it.\"", "\"Only the HOT.\"", "\"No. It's TALKING. Nobody's listening.\""],
-		"then": [[["Mrs. Hendershot", "Should I wave?"], ["Norb", "It couldn't HURT."]], [["Mrs. Hendershot", "I knew it. I've never trusted a thing that steams."]], [["Mrs. Hendershot", "Oh, the poor thing. And I've been running it down the sink."]]],
+		"then": [[["Mrs. Hendershot", "Should I wave?"], ["Norb", "It couldn't hurt."]], [["Mrs. Hendershot", "I knew it. I've never trusted a thing that steams."]], [["Mrs. Hendershot", "Oh, the poor thing. And I've been running it down the sink."]]],
 		"back": "Wanda", "moan": [[["Wanda", "Hon, I've got a line of people at my sink, saying \"after you\". To the sink."], ["Wanda", "It's not going first, sugar. It never goes first."]], [["Wanda", "Nobody'll touch the hot. I've got forty people washing dishes in cold, and a coffee machine they call \"the snitch\"."]], [["Wanda", "They're all sitting around a hydrant with their heads on one side. Gus says it's told him about its childhood."]]]},
 	{"id": "birds", "title": "The Bird Question", "who": "Brad", "ch": 3,
 		"lines": [["Brad", "Bro. Kiran says that you say birds aren't real."], ["Norb", "I said SOME birds. I've got a chart."], ["Brad", "So what do we DO about it, bro? I've got a drill, and I'm really upset."]],
@@ -81,7 +81,7 @@ static func hello(s: Story, who: String) -> bool:
 		g.ui.toast(a.title, "They're going to DO it. Go and look.", UI.AMBER)
 	else:
 		box()[a.id + "_b"] = i + 1
-		await s._case_talk([["Norb", "It's not a MISTAKE. It's early."], [who, {"Brad": "Respect, bro.", "Mrs. Hendershot": "I'll write that down, dear.", "Wanda": "Well, you're consistent, hon.", "Ms. Quill": "I'll make a note of that. In ink.", "Sheriff Buckley": "I'll need that in writing. ...You've brought it in writing.", "Dot": "Fair."}[who]]] if i == 0 else [["Norb", "It can stay. But I'll put a CARD on it."], [who, {"Brad": "That's big of you, bro. For real.", "Mrs. Hendershot": "That's all anybody wants, Norbert. A card.", "Wanda": "Oh, sugar. Now I feel bad for it.", "Ms. Quill": "Two words will do, Mr. Plunkett. TWO.", "Sheriff Buckley": "I've never seen you do that before. Are you all right?", "Dot": "Huh. Didn't know you had one of those."}[who]]])
+		await s._case_talk([["Norb", "It's not a mistake. It's early."], [who, {"Brad": "Respect, bro.", "Mrs. Hendershot": "I'll write that down, dear.", "Wanda": "Well, you're consistent, hon.", "Ms. Quill": "I'll make a note of that. In ink.", "Sheriff Buckley": "I'll need that in writing. ...You've brought it in writing.", "Dot": "Fair."}[who]]] if i == 0 else [["Norb", "It can stay. But I'll put a CARD on it."], [who, {"Brad": "That's big of you, bro. For real.", "Mrs. Hendershot": "That's all anybody wants, Norbert. A card.", "Wanda": "Oh, sugar. Now I feel bad for it.", "Ms. Quill": "Two words will do, Mr. Plunkett. TWO.", "Sheriff Buckley": "I've never seen you do that before. Are you all right?", "Dot": "Huh. Didn't know you had one of those."}[who]]])
 		G.cred += 2
 	box()[a.id] = n + 1
 	box()["t_" + a.id] = G.seconds + GAP
@@ -105,10 +105,10 @@ static func people(p: Place) -> void:
 		var look: String = {
 			"statue": ["Ten feet of tender. In bronze. I've got a lump in my throat, and I haven't even eaten.", "The Unknown Commenter. \"HE REPLIED.\" He's got my posture.", "It's a fedora with a door. There's somebody living in it. Good for them."],
 			"lamps": ["", "", ""],
-			"water": ["\"BE POLITE TO THE WATER.\" ...Good evening.", "\"COLD WATER ONLY. THE HOT KNOWS WHY.\" It does. It KNOWS.", "\"QUIET. WATER TALKING.\" I listened for an hour. It's mostly about pipes."],
-			"birds": ["A charging station. For pigeons. Two of them are at forty percent.", "\"BIRDS: TELL US.\" There's a tiny pencil. It's been CHEWED.", "The Number 9, for birds. It's on time. OURS isn't."],
+			"water": ["\"BE POLITE TO THE WATER.\" ...Good evening.", "\"COLD WATER ONLY. THE HOT KNOWS WHY.\" It does. It knows.", "\"QUIET. WATER TALKING.\" I listened for an hour. It's mostly about pipes."],
+			"birds": ["A charging station. For pigeons. Two of them are at forty percent.", "\"BIRDS: TELL US.\" There's a tiny pencil. It's been chewed.", "The Number 9, for birds. It's on time. OURS isn't."],
 			"sign": ["\"NOTHING IS GOING ON.\" That's the most suspicious thing I've ever WRITTEN.", "\"WE KNOW WHAT YOU DID.\" I got nervous, and I'm the one who wrote it.", "\"PLEASE COME IN. WE HAVE DIP.\" It's a promise. It's also a trap. It's MOSTLY a promise."],
-			"week": ["\"NO MONDAYS.\" I did that. I fixed TIME.", "There's a Saturday, and then there's the OTHER one.", "\"3 PM: LIE DOWN.\" It's the law. It's the best law."]}[a.id][o.k]
+			"week": ["\"NO MONDAYS.\" I did that. I fixed time.", "There's a Saturday, and then there's the OTHER one.", "\"3 PM: LIE DOWN.\" It's the law. It's the best law."]}[a.id][o.k]
 		if o.b > 0: look += " There's a card on it. " + ("\"STILL RIGHT. N.P.\"" if o.b == 1 else "\"SORRY. N.P.\" ...It's a nice card.")
 		match str(a.id):
 			"lamps":

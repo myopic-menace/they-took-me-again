@@ -35,7 +35,7 @@ static func moon(p: Place) -> void:
 	_shop(p)
 	# the pumps
 	for i in 2:
-		p.put("moonpump", 38.0 + i * 5.0, 21.6, 0, {}, u("moonpump%s" % ["", "2"][i], "Gas pump", "Out of order. The note says \"SINCE THURSDAY\". It doesn't say WHICH.", {"reach": 1.6}))
+		p.put("moonpump", 38.0 + i * 5.0, 21.6, 0, {}, u("moonpump%s" % ["", "2"][i], "Gas pump", "Out of order. The note says \"SINCE THURSDAY\". It doesn't say which.", {"reach": 1.6}))
 	_lost(p)
 	_near(p)
 	p.spots = {"parking": Vector3(11.4, 0, 11.0), "shop": Vector3(38.6, 0, 13.4), "pumps": Vector3(39.0, 0, 23.4), "lost": Vector3(62.4, 0, 18.4), "gate": Vector3(23.0, 0, 35.2), "lander": Vector3(45.0, 0, 46.4), "switch": Vector3(75.0, 0, 48.4)}
@@ -109,7 +109,7 @@ static func _near(p: Place) -> void:
 	p.door(22, 28, 0, {"id": "staffin", "name": "Staff only", "c": "a83a32", "lock": "\"NEAR SIDE. STAFF ONLY. KEEP IT LOOKING EMPTY.\""})
 	p.door(22, 33, 0, {"id": "staffout", "name": "Near side", "c": "a83a32"})
 	p.put("bulb", 23.0, 30.4, 0, {"lc": "ffe8b8", "e": 1.0}, {"free": true})
-	p.put("dustbag", 24.3, 28.8, 0, {}, u("dustbags", "Dust", "\"MOON DUST, GRAY, 40 LB.\" They bring it IN.", {"reach": 1.4}))
+	p.put("dustbag", 24.3, 28.8, 0, {}, u("dustbags", "Dust", "\"MOON DUST, GRAY, 40 LB.\" They bring it in.", {"reach": 1.4}))
 	p.put("notice", 26.6, 33.8, 0, {"post": 1, "t": "RED LIGHT:\nEARTH LOOKING.\nBE A ROCK.", "w": 2.0, "h": 1.0, "px": 0.19}, u("redsign", "Notice", "\"RED LIGHT: EARTH LOOKING. BE A ROCK.\" I've been training for this. I've been a rock since 1998.", {"reach": 1.9}))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
@@ -118,14 +118,14 @@ static func _near(p: Place) -> void:
 	for i in 26:
 		p.put("moonrock", rng.randf_range(2, 82), rng.randf_range(51, 59), rng.randf() * 360, {"n": i % 5, "s": rng.randf_range(0.7, 1.3)})
 	for q: Array in [[29.4, 38.0], [40.6, 38.6], [50.0, 45.6], [57.6, 41.0], [64.4, 47.0], [70.6, 40.6]]:
-		p.put("flat", q[0], q[1], 0, {}, u("flat%d" % int(q[0]), "Crater", ["It's PLYWOOD. The craters are PLYWOOD.", "Painted on. There's a signature. \"D. Vleem, scenic department.\"", "Propped up with a sandbag. A moonbag."][int(q[0]) % 3], {"reach": 1.7}))
+		p.put("flat", q[0], q[1], 0, {}, u("flat%d" % int(q[0]), "Crater", ["It's plywood. The craters are plywood.", "Painted on. There's a signature. \"D. Vleem, scenic department.\"", "Propped up with a sandbag. A moonbag."][int(q[0]) % 3], {"reach": 1.7}))
 	p.put("lander", 45.0, 42.0, 0, {}, u("lander", "Lunar lander", "It's real. The landing was real. They landed on a real FAKE moon. ...There's a clamp on it.", {"reach": 2.6}))
 	p.put("flagpole", 49.4, 41.6, 0, {"t": "THIS SIDE\nUP"}, u("moonflag", "Flag", "\"THIS SIDE UP.\"", {"reach": 1.7}))
 	p.put("rover", 38.4, 46.6, 20, {}, u("rover", "Moon buggy", "Three parking tickets. All from Kevin.", {"reach": 2.0}))
 	p.put("footprints", 46.6, 47.4, 20, {}, {"free": true})
 	p.put("footprints", 48.2, 48.4, 340, {}, u("smallstep", "Footprints", "One small step. And another one next to it. In slippers.", {"free": true, "reach": 1.9}))
 	p.put("golfballs", 34.0, 43.0, 0, {}, u("moongolf", "Golf balls", "Somebody's been practicing. For fifty years."))
-	p.put("bigswitch", 75.0, 45.8, 0, {}, u("bigswitch", "The switch", "FULL. HALF. CRESCENT. OFF. All this time, it's been KEVIN.", {"reach": 1.9}))
+	p.put("bigswitch", 75.0, 45.8, 0, {}, u("bigswitch", "The switch", "FULL. HALF. CRESCENT. OFF. All this time, it's been Kevin.", {"reach": 1.9}))
 	p.put("dustbag", 72.6, 45.8, 10)
 
 
@@ -161,7 +161,7 @@ static func mall(p: Place) -> void:
 	p.gap(66, 34, 0, 5)
 	p.door(73, 20, 0, {"id": "glamdoor", "name": "Glamour Zone", "c": "d86a9a"})
 	p.door(53, 34, 0, {"id": "secdoor", "name": "Security", "c": "5a6a7a"})
-	p.door(25, 34, 0, {"id": "princedoor", "name": "Mattress Prince", "c": "4a6a3a", "lock": "\"MATTRESS PRINCE. CLOSED BY ORDER OF THE KING.\" There's a THIRD one. It goes all the way DOWN."})
+	p.door(25, 34, 0, {"id": "princedoor", "name": "Mattress Prince", "c": "4a6a3a", "lock": "\"MATTRESS PRINCE. CLOSED BY ORDER OF THE KING.\" There's a THIRD one. It goes all the way down."})
 	for q: Array in [[11.0, 20.1, "LIDS & LORDS", "4a2a1e", "ffe0a0"], [24.0, 20.1, "CIRCUIT HUT", "2a4a7a", "d8f0ff"], [41.0, 20.1, "FOOD COURT", "a84a2a", "fff0c0"], [59.5, 20.1, "QUARTER LIFE", "3a1a6a", "8affe0"], [73.5, 20.1, "GLAMOUR ZONE", "a83a6a", "ffe0f0"]]:
 		p.put("board", q[0], q[1], 0, {"t": q[2], "w": 6.0, "c": q[3], "tc": q[4], "glow": q[4]}, {"free": true})
 	_concourse(p)
@@ -179,11 +179,11 @@ static func _concourse(p: Place) -> void:
 	p.put("escalator", 27.6, 27.0, 0, {}, u("escalator", "Escalator", "\"UP.\" It goes up to a wall. There IS no upstairs. It's been running since 1991.", {"reach": 2.4}))
 	p.put("directory", 34.4, 21.2, 0, {}, u("malldirectory", "Map", "\"YOU ARE HERE (SORRY).\" Forty two stores. Thirty six of them say \"COMING SOON\".", {"reach": 1.6}))
 	p.put("kiosk", 50.4, 27.4, 0, {"t": "PAGER CASES"}, u("pagerkiosk", "Kiosk", "Pager cases. For pagers. \"NEW THIS SEASON.\" WHICH season?", {"reach": 1.6}))
-	p.put("kiosk", 60.6, 27.4, 0, {"t": "YOUR NAME ON RICE", "c": "4a7a6a"}, u("ricekiosk", "Kiosk", "\"YOUR NAME ON A GRAIN OF RICE.\" They've got NORBERT. They've got a whole BAG of Norberts.", {"reach": 1.6}))
+	p.put("kiosk", 60.6, 27.4, 0, {"t": "YOUR NAME ON RICE", "c": "4a7a6a"}, u("ricekiosk", "Kiosk", "\"YOUR NAME ON A GRAIN OF RICE.\" They've got Norbert. They've got a whole BAG of Norberts.", {"reach": 1.6}))
 	p.put("kiddieride", 47.0, 22.2, 0, {}, u("kiddieride", "Small saucer", "Twenty five cents. I'm over the height limit. I've been over the height limit since I was six.", {"reach": 1.7}))
 	p.put("segway", 53.0, 31.0, 40, {}, u("segway", "Security vehicle", "\"MALL ONE.\" Four miles an hour. Nobody's ever got away. Nobody's ever tried."))
 	for q: Array in [[8.0, 31.6], [20.0, 23.0], [33.0, 31.8], [56.0, 23.0], [66.0, 31.8], [77.6, 23.4], [77.6, 31.8]]:
-		p.put("deadplant", q[0], q[1], 0, {}, u("deadplant%d" % int(q[0]), "Plant", ["It's dead. Somebody's still paying to have it watered.", "There's a tag. \"PLASTIC. DO NOT WATER.\" It's dead ANYWAY."][int(q[0]) % 2]))
+		p.put("deadplant", q[0], q[1], 0, {}, u("deadplant%d" % int(q[0]), "Plant", ["It's dead. Somebody's still paying to have it watered.", "There's a tag. \"PLASTIC. DO NOT WATER.\" It's dead anyway."][int(q[0]) % 2]))
 	for q: Array in [[14.0, 24.6], [14.0, 29.4], [66.0, 25.0], [72.0, 29.4]]:
 		p.put("bench", q[0], q[1], 0)
 	p.put("bin", 46.8, 31.6)
@@ -229,7 +229,7 @@ static func _food(p: Place) -> void:
 static func _arcade(p: Place) -> void:
 	var names := ["GNOME INVADERS", "SPACE RACCOON", "TAX RETURN 2", "LAWN HERO", "PIGEON FIGHTER"]
 	for i in 5:
-		p.put("arcade", 54.0 + i * 1.6, 5.9, 0, {"t": names[i], "c": ["3a7a4a", "3a3a7a", "7a3a4a", "4a6a2a", "6a4a7a"][i]}, u("cab%d" % i, names[i].capitalize(), ["", "High score: MOM.", "High score: MOM. Bonus level: MOM.", "High score: MOM. She got the STRIPES.", "High score: MOM. Second: also Mom."][i], {"reach": 1.4}))
+		p.put("arcade", 54.0 + i * 1.6, 5.9, 0, {"t": names[i], "c": ["3a7a4a", "3a3a7a", "7a3a4a", "4a6a2a", "6a4a7a"][i]}, u("cab%d" % i, names[i].capitalize(), ["", "High score: MOM.", "High score: MOM. Bonus level: MOM.", "High score: MOM. She got the stripes.", "High score: MOM. Second: also Mom."][i], {"reach": 1.4}))
 	p.put("claw", 63.6, 6.0, 0, {}, u("claw", "Grabduction", "", {"reach": 1.5}))
 	p.put("claw", 65.2, 6.0, 0, {"c": "4a8ac8"})
 	p.put("prizes", 64.6, 11.2, 0, {}, u("prizes", "Prize counter", "One comb: sixty five tickets. One radio: nine million tickets. Somebody's reserved the disco lights.", {"reach": 1.9}))

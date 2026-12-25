@@ -26,11 +26,11 @@ const RAIDS := [
 		"says": ["NICE DAY.", "HAVE YOU TRIED A WALK?", "WE SHOULD GET COFFEE SOMETIME.", "IS THAT A PHONE TAN?"], "dies": "WELL. THE DOOR'S ALWAYS OPEN.",
 		"loot": ["sun", "cloak"]},
 	{"id": "terms", "name": "The Terms And Conditions", "where": "SCROLL DOWN", "hp": 2600, "tile": ["d8d2c0", "cfc8b4"], "col": "8a8478", "moves": ["agree", "steps", "aim", "agree", "rain", "line"], "gap": 2.8,
-		"about": "Forty thousand words. He clicked it in 2003.", "tip": "Three boxes. Only one of them says AGREE. Read them, for once.",
+		"about": "Forty thousand words. He clicked it in 2003.", "tip": "Three boxes. Only one of them says agree. Read them, for once.",
 		"says": ["SECTION 14, PARAGRAPH 9.", "BY STANDING THERE, YOU ACCEPT.", "\"YOU\" MEANS YOU, NORBERT.", "THIS HAS BEEN UPDATED."], "dies": "THIS AGREEMENT IS... TERMINATED...",
 		"loot": ["pen", "clause"]},
 	{"id": "coon", "name": "The Raccoon Who Knows", "where": "BY THE TRASH CANS", "hp": 2000, "tile": ["3a3a34", "34342e"], "col": "8a8890", "moves": ["dash", "dash", "notes", "aim", "dash", "stomp", "bunnies"], "gap": 2.3,
-		"about": "He's read the diary. He's got the DIARY.", "tip": "He runs where the red goes. Get off the line, then chase him.",
+		"about": "He's read the diary. He's got the diary.", "tip": "He runs where the red goes. Get off the line, then chase him.",
 		"says": ["I KNOW WHAT YOU THREW AWAY.", "TUESDAY. THREE TRAYS.", "THESE HANDS HAVE SEEN THINGS.", "YOU SHOULD CLOSE THE LID."], "dies": "TELL THEM... ABOUT THE YOGURT...",
 		"loot": ["lid", "mask"]},
 	{"id": "brad", "name": "Brad_Debunks, Level 60", "where": "THE OTHER GUILD'S HALL", "hp": 3500, "tile": ["3a2c44", "34273d"], "col": "e0a878", "moves": ["button", "beam", "bunnies", "cross", "button", "aim", "rain"], "gap": 2.5,
@@ -54,14 +54,14 @@ const GEAR := {
 	"clause": ["Escape Clause", "back", "speed", 0.14, "+14% speed. Section 31"],
 	"lid": ["Lid Of The Good Trash Can", "hand", "hp", 30, "+30 health. It's got his name on it, in marker"],
 	"mask": ["Mask Of Bandit Knowledge", "head", "speed", 0.12, "+12% speed. It's just the eyes. It's always been the eyes"],
-	"ring": ["Ring Light Of Truth", "head", "hit", 0.12, "+12% damage. He looks AMAZING"],
+	"ring": ["Ring Light Of Truth", "head", "hit", 0.12, "+12% damage. He looks amazing"],
 	"abs": ["Breastplate, With Abs On", "back", "hp", 35, "+35 health. They're painted. So were Brad's"],
 	"barb": ["Cardigan Of The Healer", "back", "hit", 0.18, "+18% damage. BARB_55 made it. It's got a B on the inside"],
 	"cloak": ["Jacket (A Light One)", "back", "hit", 0.14, "+14% damage. She said he'd want one"],
 }
 const SLOTS := {"head": "HEAD", "back": "BACK", "hand": "HANDS"}
 
-const MEDALS := {"re_one": ["World First", "Nobody'd done it before. Nobody'd TRIED, but still.", "Beat a raid in Everbrim Online."], "re_five": ["Went Outside", "And beat it.", "Beat the first five raids."], "re_stairs": ["Tenth Floor", "There isn't a tenth floor. I've BEEN there.", "Climb ten floors of the Long Stairs."], "re_mom": ["She Got There", "Sixty. She did it in slippers.", "Help somebody else to level 60."], "re_hero": ["Heroic", "All five. On the hard one. My hand's gone FLAT.", "Beat the first five on heroic."]}
+const MEDALS := {"re_one": ["World First", "Nobody'd done it before. Nobody'd TRIED, but still.", "Beat a raid in Everbrim Online."], "re_five": ["Went Outside", "And beat it.", "Beat the first five raids."], "re_stairs": ["Tenth Floor", "There isn't a tenth floor. I've BEEN there.", "Climb ten floors of the Long Stairs."], "re_mom": ["She Got There", "Sixty. She did it in slippers.", "Help somebody else to level 60."], "re_hero": ["Heroic", "All five. On the hard one. My hand's gone flat.", "Beat the first five on heroic."]}
 
 ## The guild. [name, job, what they're like, colour, how far out they stand]
 const MATES := [
@@ -80,16 +80,16 @@ const CHAT := {
 }
 const MOVES := ["ty", "oh. thats why its red", "MOVING", "im moving im moving", "thanks boss"]
 const DOWNS := {"GusT": "i died. is that bad", "FirstGuy": "first to die", "BelieverInSurface": "I HAVE STOPPED. THIS IS NORMAL", "k1ran": "worth it", "SourceGuy": "This was avoidable. I have a chart."}
-const SPEECH := ["We didn't come here to have FRIENDS. We came here and had them ANYWAY.", "I've led this guild since dial-up. This IS dial-up. FORWARD.", "Somebody told me it's only a game. He's at WORK now. FORWARD.", "For the Knights! For the Basement! For whoever's paying the PHONE BILL!", "I'd rather die on my feet than live on the STAIRS."]
+const SPEECH := ["We didn't come here to have friends. We came here and had them anyway.", "I've led this guild since dial-up. This is dial-up. FORWARD.", "Somebody told me it's only a game. He's at work now. FORWARD.", "For the Knights! For the Basement! For whoever's paying the PHONE BILL!", "I'd rather die on my feet than live on the stairs."]
 
 ## Her on the stairs: asking, and what he shouts back.
 const ASKS := ["NORBERT, I NEED THE PHONE!", "NORBERT? THE PHONE, HON!", "IT'S BEEN ELEVEN MINUTES, NORBERT!", "I ONLY NEED IT FOR A SECOND!", "HON, ARE YOU PAUSED? CAN YOU PAUSE IT?"]
-const SHOUTS := ["ONE MINUTE, Mother!", "You can't PAUSE it, Mother! There are PEOPLE in here!", "TWO minutes! I'm a LEADER!"]
+const SHOUTS := ["ONE MINUTE, Mother!", "You can't PAUSE it, Mother! There are people in here!", "Two minutes! I'm a LEADER!"]
 const LINES := ["\"Hello? ...No, it's screaming again.\"", "\"Yes, I'll hold. ...I'm holding.\"", "\"And which button's THAT, dear?\"", "\"B, A, R, B. No, all one word.\"", "\"Do I need a sword, or is there one there?\""]
 
-const TOLD := [["SYSTEM", "Welcome back to EVERBRIM ONLINE! Players in the world right now: 6."], ["Norbius_the_Tall", "Level SIXTY. It doesn't go any higher. I've written to them."], ["GusT", "hey boss. we doin the stairs"], ["Norbius_the_Tall", "Knights Of The Basement! There are five raids nobody's ever cleared. Tonight, that changes."], ["k1ran", "u say that every nite"], ["Norbius_the_Tall", "And every night I MEAN it."]]
-const MOTHER := [["SYSTEM", "BARB_55 (level 1, healer) would like to join the KNIGHTS OF THE BASEMENT."], ["Norbius_the_Tall", "Barb? Who's BARB?"], ["BARB_55", "IT'S YOUR MOTHER NORBERT"], ["Norbius_the_Tall", "...WHAT? How are you on? There's one LINE."], ["BARB_55", "I'M AT CAROL'S. SHE'S GOT THE CABLE"], ["Norbius_the_Tall", "So all those times you needed the phone..."], ["BARB_55", "IT WAS THE HELP LINE. A NICE BOY CALLED KEVIN. IT TOOK US FIVE WEEKS TO DO THE NAME"], ["GusT", "hi mrs p"], ["BARB_55", "YOU SAID IT WAS THE LAST ONE. I THOUGHT I'D BETTER COME. HAVE THEY ALL EATEN"]]
-const ENDING := [["SYSTEM", "THE OUTSIDE has been defeated. World first. World ONLY."], ["FirstGuy", "first"], ["SourceGuy", "I'll have to change the wiki. It's said \"impossible\" since 2006. I wrote that. I cited it."], ["BelieverInSurface", "WE BEAT THE SURFACE. I STILL LIKE IT"], ["Norbius_the_Tall", "Twenty years. Twenty YEARS, and we..."], ["Norbius_the_Tall", "What do we do NOW?"], ["BARB_55", "WELL I'M ONLY LEVEL TWO HON"], ["Norbius_the_Tall", "...Right. RIGHT. Everybody, back to the rats. We're leveling my MOM."]]
+const TOLD := [["SYSTEM", "Welcome back to EVERBRIM ONLINE! Players in the world right now: 6."], ["Norbius_the_Tall", "Level sixty. It doesn't go any higher. I've written to them."], ["GusT", "hey boss. we doin the stairs"], ["Norbius_the_Tall", "Knights Of The Basement! There are five raids nobody's ever cleared. Tonight, that changes."], ["k1ran", "u say that every nite"], ["Norbius_the_Tall", "And every night I MEAN it."]]
+const MOTHER := [["SYSTEM", "Barb_55 (level 1, healer) would like to join the KNIGHTS OF THE BASEMENT."], ["Norbius_the_Tall", "Barb? Who's Barb?"], ["BARB_55", "IT'S YOUR MOTHER NORBERT"], ["Norbius_the_Tall", "...WHAT? How are you on? There's one line."], ["BARB_55", "I'M AT CAROL'S. SHE'S GOT THE CABLE"], ["Norbius_the_Tall", "So all those times you needed the phone..."], ["BARB_55", "IT WAS THE HELP LINE. A NICE BOY CALLED KEVIN. IT TOOK US FIVE WEEKS TO DO THE NAME"], ["GusT", "hi mrs p"], ["BARB_55", "YOU SAID IT WAS THE LAST ONE. I THOUGHT I'D BETTER COME. HAVE THEY ALL EATEN"]]
+const ENDING := [["SYSTEM", "THE OUTSIDE has been defeated. World first. World only."], ["FirstGuy", "first"], ["SourceGuy", "I'll have to change the wiki. It's said \"impossible\" since 2006. I wrote that. I cited it."], ["BelieverInSurface", "WE BEAT THE SURFACE. I STILL LIKE IT"], ["Norbius_the_Tall", "Twenty years. Twenty YEARS, and we..."], ["Norbius_the_Tall", "What do we do NOW?"], ["BARB_55", "WELL I'M ONLY LEVEL TWO HON"], ["Norbius_the_Tall", "...Right. RIGHT. Everybody, back to the rats. We're leveling my mom."]]
 
 ## What goes wrong between raids: [who, what, [answer, what comes back, spirits], ...]. Spirits are how quick they are on their feet.
 const DRAMAS := [
@@ -97,7 +97,7 @@ const DRAMAS := [
 	["GusT", "boss i sold the guild sword. a man gave me a fish", [["Is it a good fish?", "its a real good fish", 2], ["That sword was a thousand years old, Gus.", "fish is fresh tho", 0], ["You're on probation.", "ok. does the fish count", -1]]],
 	["k1ran", "cant raid tuesday. inventory", [["Real inventory or game inventory?", "real. i gotta count gum", 0], ["We'll wait for you.", "...nobody waits for me at work. thx", 2], ["The realm needs you more than GUM does.", "tell that to the gum", 0]]],
 	["BelieverInSurface", "I HAVE SENT EVERYONE A GIFT. IT IS A PICTURE OF GRAVEL", [["It's beautiful gravel.", "I TOOK SEVENTY. THIS ONE LOOKED AT ME", 2], ["Why gravel?", "IT IS EVERYWHERE UP THERE AND NOBODY SAYS THANK YOU", 1], ["No gifts in raid chat.", "THE GRAVEL HEARD THAT", -1]]],
-	["SourceGuy", "I've audited the guild bank. We have four gold and a receipt.", [["What's the receipt for?", "Five gold.", 1], ["We were ROBBED.", "By you. In March. You bought a cape.", 0], ["Money isn't why we're here.", "Agreed. But it's why we're not anywhere else.", 1]]],
+	["SourceGuy", "I've audited the guild bank. We have four gold and a receipt.", [["What's the receipt for?", "Five gold.", 1], ["We were robbed.", "By you. In March. You bought a cape.", 0], ["Money isn't why we're here.", "Agreed. But it's why we're not anywhere else.", 1]]],
 	["FirstGuy", "gus is standing on my corpse again", [["Gus. Off.", "GusT: sorry. it was comfy", 1], ["It's a sign of respect.", "o. ok. thats kind of nice then", 2], ["Then don't be a corpse.", "wow", -1]]],
 	["GusT", "my cow stepped on the keyboard. she did a quest", [["Which quest?", "the hard one", 2], ["Is she in the guild?", "can she be", 2], ["Cows can't quest, Gus.", "shes level 12", 0]]],
 	["k1ran", "why do we pay dues", [["For the tabard fund.", "we have tabards??", 0], ["For FELLOWSHIP.", "so nothing", 0], ["You know what? No more dues.", "best guild. best guild ever", 2]]],
@@ -111,14 +111,14 @@ const DRAMAS := [
 const DRAMAS2 := [
 	["GusT", "i been offered a job. in the game. at a inn", [["Is it good money?", "4 gold a week. more than corn", 1], ["You're a KNIGHT, Gus.", "innkeep gets a hat tho", 0], ["Take it. Weekends only.", "best boss i ever had. both jobs", 2]]],
 	["FirstGuy", "someone else said first. before me. in MY zone", [["We'll find him.", "it was my other account. false alarm", 1], ["How does it feel?", "bad. i see it now. ive been a monster", 2], ["Second's a kind of first.", "no it isnt", -1]]],
-	["SourceGuy", "I've corrected your speech. It had no verbs in it.", [["Verbs slow people DOWN.", "That's... Citation needed. But I like it.", 1], ["Read it to me.", "\"We fight. We win. We go home.\" I'm sorry. I've fogged my GLASSES.", 2], ["It was perfect.", "It was \"GLORY. STAIRS. NOW.\"", 0]]],
+	["SourceGuy", "I've corrected your speech. It had no verbs in it.", [["Verbs slow people down.", "That's... Citation needed. But I like it.", 1], ["Read it to me.", "\"We fight. We win. We go home.\" I'm sorry. I've fogged my glasses.", 2], ["It was perfect.", "It was \"GLORY. STAIRS. NOW.\"", 0]]],
 	["k1ran", "my manager made an account. hes in the raid finder", [["Invite him.", "NO. ...ok he did 3 damage. hes thrilled", 2], ["Hide.", "im behind the slushies", 1], ["Is he any good?", "he asked where the refund button is", 0]]],
 	["BelieverInSurface", "I HAVE A QUESTION ABOUT THE HORSE. WHERE DOES IT END", [["At the tail.", "THEN WHAT IS THE PART AFTER THAT", 1], ["Nobody knows.", "I KNEW IT. THANK YOU FOR YOUR HONESTY", 2], ["Don't look at the horse.", "IT IS TOO LATE. WE HAVE LOOKED AT EACH OTHER", 0]]],
 	["GusT", "is it ok if i just fish today", [["It's a raid night, Gus.", "ok. can the raid be near water", 0], ["Catch one for all of us.", "got 6. named them after yall", 2], ["Tanks don't fish.", "this one does", -1]]],
 	["SourceGuy", "GusT has been pronouncing it \"gwild\". For eleven years. In TEXT.", [["Let him have it.", "I suppose it's the older form. ...It ISN'T, but I suppose.", 1], ["How would you know?", "He types it that way. \"gwild\". Look at the logs.", 0], ["We're a gwild now.", "I'll change the banner. I want it noted that I wept.", 2]]],
 	["FirstGuy", "can i bring my girlfriend to the raid", [["Does she have a character?", "shes level 60 too. shes been in SourceGuys other guild", 0], ["Is she real?", "shes sitting right here. she says hi. she says \"is that the hat guy\"", 2], ["Raids are SACRED.", "she says its a dryer, dude", -1]]],
 	["k1ran", "if i get fired can i live in the guild hall", [["There's a bed. It's a picture of a bed.", "still nicer than my place", 1], ["You're not getting fired.", "thx. i needed someone to say that. even a wizard", 2], ["You ARE the guild hall.", "ok weird but thx", 1]]],
-	["BelieverInSurface", "I WAS ASKED FOR MY AGE. WHAT IS A GOOD ONE", [["Thirty four.", "I WILL BE YOURS THEN. HAPPY BIRTHDAY TO US", 2], ["Whatever's TRUE.", "IT DID NOT FIT IN THE BOX", 1], ["You don't have to answer.", "I HAVE PUT \"YES\"", 1]]],
+	["BelieverInSurface", "I WAS ASKED FOR MY AGE. WHAT IS A GOOD ONE", [["Thirty four.", "I WILL BE YOURS THEN. HAPPY BIRTHDAY TO US", 2], ["Whatever's true.", "IT DID NOT FIT IN THE BOX", 1], ["You don't have to answer.", "I HAVE PUT \"YES\"", 1]]],
 	["GusT", "i think im gettin good at this", [["You ARE, Gus.", "i killed a rat. on purpose this time", 2], ["You stood in fire for a minute.", "yeah but i stood GOOD", 1], ["Let's not go mad.", "ok", -1]]],
 	["SourceGuy", "I found our first ever raid log. 2004. You called us \"my friends\". Twice.", [["Typo.", "Twice?", 1], ["...I meant it.", "I know. I've had it as my desktop for a while.", 2], ["Delete that.", "I've made copies.", 0]]],
 ]
@@ -407,7 +407,7 @@ class Hall extends Mini.Computer:
 			b["spirits"] = clampi(Realm.spirits() + int(a[2]), 0, 10)
 			b["drama"] = int(b.get("drama", 0)) + 1
 			b["due"] = 0
-			news = "Spirits are up. They'll be quicker on their feet." if int(a[2]) > 0 else "Spirits are down. They'll be slower. On PURPOSE." if int(a[2]) < 0 else "Nobody's better off. Nobody's worse. Leadership."
+			news = "Spirits are up. They'll be quicker on their feet." if int(a[2]) > 0 else "Spirits are down. They'll be slower. On purpose." if int(a[2]) < 0 else "Nobody's better off. Nobody's worse. Leadership."
 			Traits.learn("talk", 1.0)
 			G.save()
 		elif app == 3: _stairs_press()
@@ -551,7 +551,7 @@ class Hall extends Mini.Computer:
 			row = Realm.far() - 1
 			heroic = false
 			if i == 4: _scene(Realm.ENDING)
-			elif i == Realm.RAIDS.size() - 1: _scene([["SYSTEM", "BRAD_DEBUNKS has left <DEBUNKED>. Members remaining: 0."], ["Brad_Debunks", "so like. hypothetically. do you guys have a spot"], ["FirstGuy", "first to say no"], ["BARB_55", "HE CAN CARRY THE BAGS"], ["Norbius_the_Tall", "...On PROBATION, Brad."]])
+			elif i == Realm.RAIDS.size() - 1: _scene([["SYSTEM", "BRAD_Debunks has left <debunked>. Members remaining: 0."], ["Brad_Debunks", "so like. hypothetically. do you guys have a spot"], ["FirstGuy", "first to say no"], ["BARB_55", "HE CAN CARRY THE BAGS"], ["Norbius_the_Tall", "...On PROBATION, Brad."]])
 			elif Realm.far() >= 5 and not b.has("mom"): _mother()
 
 	func tab(i: int) -> Rect2:
@@ -1125,7 +1125,7 @@ class Raid extends Mini:
 			if lying <= 0.0:
 				hp = most * 0.6
 				p = Vector2(385, 440)
-				_log("Norbius_the_Tall", "I'm BACK. That was a TEST.")
+				_log("Norbius_the_Tall", "I'm back. That was a test.")
 			return
 		if idx == 3: # his feet get the news late
 			stuck -= dt

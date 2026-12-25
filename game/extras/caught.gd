@@ -46,9 +46,9 @@ static func _fall(s: Story) -> void:
 	g.cam(BENCH + Vector3(0.4, 0, 1.6), 7.0)
 	await g.walk(g.norb, HERE, 2.4, 200)
 	g.face(g.norb, p)
-	await g.say("Norb", "PLORB? You're outside. You're on a BENCH.")
+	await g.say("Norb", "PLORB? You're outside. You're on a bench.")
 	await g.say("Plorb", "I'm blending in. A man lent me his hat. He said I looked cold.")
-	await g.say("Norb", "That's a FEDORA.")
+	await g.say("Norb", "That's a fedora.")
 	await g.say("Plorb", "Is that bad?")
 	await g.say("Norb", "...No. It's a good one.")
 	await g.say("Plorb", "I've finished your file. Ten experiments. There's only one box I never filled in.")
@@ -65,7 +65,7 @@ static func _fall(s: Story) -> void:
 	var i := await g.ask(["(Fall.)", "\"Is there a TABLE?\"", "\"...Who's back there?\""])
 	s.right = -1
 	if i == 1:
-		await g.say("Norb", "Is there a TABLE?")
+		await g.say("Norb", "Is there a table?")
 		await g.say("Plorb", "There's no table. I had it taken out.")
 	elif i == 2:
 		await g.say("Norb", "...Who's back there?")
