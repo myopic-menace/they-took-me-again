@@ -1116,7 +1116,7 @@ func _way(p: String, a: String) -> String:
 			"pudding>east": "busstop", "east>pudding": "busback", "east>basement": "busback", "east>farm": "busback", "basement>east": "up", "farm>east": "townsign", "bunker>east": "bunkerup",
 			"basement>home": "up", "pudding>home": "lanepad", "east>home": "busback", "farm>home": "townsign", "zib>pudding": "zup", "zib>basement": "zup", "home>pudding": "homepad", "home>basement": "homepad", "home>east": "homepad", "home>farm": "homepad",
 			"pudding>mall": "busstop", "basement>mall": "up", "farm>mall": "townsign", "east>mall": "busback", "mall>pudding": "mallbus", "mall>basement": "mallbus", "mall>farm": "mallbus", "mall>east": "mallbus", "mall>home": "mallbus", "mall>moon": "mallbus",
-			"home>mall": "homepad", "moon>mall": "mooncar", "zib>mall": "zup",
+			"home>mall": "homepad", "moon>mall": "mooncar", "zib>mall": "zup", "zib>farm": "zup", "zib>east": "zup",
 			"home>moon": "mothercar", "moon>home": "mooncar", "basement>moon": "up", "pudding>moon": "lanepad", "east>moon": "busback", "farm>moon": "townsign", "zib>moon": "zup", "moon>pudding": "mooncar", "moon>basement": "mooncar", "moon>east": "mooncar", "moon>farm": "mooncar"}.get(G.place + ">" + p, "")
 	return a
 
