@@ -237,6 +237,7 @@ static func _somewhere(g: Game) -> Array:
 static func tick(g: Game, dt: float) -> void:
 	var p := g.place
 	Walks.step(g, dt)
+	TownParade.step(g, dt)
 	var me := g.norb.position
 	var folk: Array = [] # whoever's near enough to a road to matter
 	for who: String in p.folk:
