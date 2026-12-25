@@ -48,7 +48,7 @@ const PAGES := [
 	["spoons", "Who Is Taking One Spoon?", "Count your spoons. Now count them again. There's ONE FEWER than there was at Christmas. This is happening in EVERY HOME.", "sink", "Mom's been lending them out, one at a time. She calls it \"keeping in touch\"."],
 	["mailflag", "The Flag On The Mailbox", "The little flag is UP. You didn't put it up. Who is your mailbox SIGNALING?", "mailbox", "It was the mailman. He puts it up to say hi. He's been doing it for six years, and nobody's ever waved back."],
 	["bench", "The Bench Is Facing The Wrong Way", "Benches used to face the VIEW. Look at one today. What is it looking at NOW?", "statue", "The Sheriff turned it around. The sun was in Mrs. Hendershot's eyes. He's never mentioned it, and neither has she."],
-	["ducknum", "One Too Many Ducks", "Count the ducks at your local pond. There is always ONE that was not there YESTERDAY. What does it WANT?", "duckpond", "It's a decoy. It's been there since 1988. The other ducks elected it."],
+	["ducknum", "No Ducks. Says WHO?", "Count the ducks at your local pond. There are NONE. There is a SIGN about it. Who needs a sign for NOTHING?", "duckpond", "Somebody was tired of being asked. So they put it in writing."],
 	["swings", "Somebody Tall Is Using The Swings", "Children do not wear out swings from the TOP. Think about it. Think about it ALL DAY.", "swing", "It's Ms. Quill. Every morning, before she opens. She goes very high. She'd like it kept out of the library."],
 	["bins", "Why Is It Always The Same Trash Can?", "Every street has ONE trash can that is fuller than the rest. It's NOT YOURS. Is it? Go and LOOK.", "normbin", "Mr. Kowalski's been putting his cans in ours. They're all prune juice. He didn't want the neighbors to know. We're the neighbors."],
 	["pump3", "What Did The Vending Machine Give You LAST Time?", "Machines remember. They give the good snacks to the people who are KIND. When did YOU last thank a machine?", "snacks", "Dot fills it by hand, from behind, and if she likes you, you get two. I've only ever had one. I've got some work to do."],
@@ -76,7 +76,7 @@ const PAGES := [
 	["treecount", "The New Tree", "Count the trees. A tree does not MOVE IN. Or DOES IT?", "swing", "The Sheriff planted it. It's for a dog he had. He told me the dog's name, and I'm not writing it down."],
 	["thirdtap", "Hot, Cold, And WHAT?", "Some sinks have a THIRD handle. Nobody has ever turned it. YOU have been looking at it for years.", "sink", "It's soap. It's a soap thing. I turned it. I'm very clean, and I'm very let down."],
 	["samecar", "The Same Car, Every Night", "It goes past at 9:15. Every night. SLOWLY. What does it know about your HOUSE?", "mailbox", "It's Wanda, going home. She slows down to see if the basement light's on. Then she goes home."],
-	["ducksleft", "They Always Swim To The Left", "Ducks. Clockwise. ALWAYS. What are they WINDING UP?", "duckpond", "One of them's got a bad foot. He can only go left. The others go with him."],
+	["ducksleft", "It Always Goes To The Left", "Pond water. Clockwise. ALWAYS. What is it WINDING UP?", "duckpond", "There's a rock on the right. The water goes around it. So would you."],
 	["labelless", "The Can With No Label", "It's at the back of every cabinet. It has always BEEN there. NOBODY WILL OPEN IT.", "snacks", "Peaches. They were really good peaches. Dot had some. We didn't say much."],
 	["hum", "The Hum", "Stop. LISTEN. Under everything else, there is a HUM. It is in B FLAT. It has been there since 1974.", "watertower", "It's the freezers at the Gulp 'n' Go. They've never been turned off. If they were, nobody'd sleep."],
 	["bookmark", "Somebody Else's Bookmark", "It's in YOUR book. On page 34. You never got to page 34. WHO DID?", "libshelf1", "Mom's been reading what I read. She's nearly caught up. She's got questions about the lizards."],
@@ -101,7 +101,12 @@ const NOSE := {"stride": [0, "I paced it out."], "flat": [0, "I put my foot in i
 const FOLK := ["Mrs. Hendershot", "Ms. Quill", "Kiran", "Wanda", "Dot"]
 ## Places a clue could turn up. Always somewhere he's already been able to go.
 const SPOTS := [["pudding", "statue"], ["pudding", "duckpond"], ["pudding", "swing"], ["pudding", "dinerbin"], ["pudding", "newsbox"], ["pudding", "copier"], ["pudding", "microfilm"], ["pudding", "watertower"], ["pudding", "pump"], ["pudding", "mailbox"], ["pudding", "normbin"], ["pudding", "alleycat"],
-	["farm", "scarecrow"], ["farm", "silo"], ["east", "fork"], ["east", "icebox"], ["east", "dino"], ["mall", "mallfountain"], ["mall", "gumvend"], ["hill", "hillscope"], ["hill", "records"], ["lake", "canoes"], ["lake", "outhouse"], ["fair", "bigpumpkin"], ["fair", "cider"]]
+	["farm", "scarecrow"], ["farm", "silo"], ["east", "fork"], ["east", "icebox"], ["east", "dino"], ["mall", "mallfountain"], ["mall", "gumvend"], ["hill", "hillscope"], ["hill", "records"], ["lake", "canoes"], ["lake", "outhouse"], ["fair", "bigpumpkin"], ["fair", "cider"],
+	# across town, farther with every chapter: which one it starts in, and how to find it on the map
+	["pudding", "pk_oak", 2, "The big oak, in the little park, out west on Custard Street."], ["pudding", "cv_hall_fountain", 2, "The fountain, in front of City Hall, downtown."], ["pudding", "nk_snail", 2, "The snail, at the west end of Noodle Street."],
+	["pudding", "cv_field_score", 3, "The scoreboard, at the football field, out west."], ["pudding", "nk_house", 3, "The long doghouse, on Noodle Street."], ["pudding", "es_tide", 3, "The tide table, on Last Street."], ["pudding", "es_boat", 3, "The rowboat on bricks, at the west end of Last Street."],
+	["pudding", "pk_chess", 4, "The chess tables, in the big park."], ["pudding", "pk_sundial", 4, "The sundial, in the big park."], ["pudding", "cv_old_porch", 4, "The rocking chairs, in front of the senior center, on Custard Street."], ["pudding", "pk_scarecrow", 4, "The scarecrow, in the community garden, on the east side."],
+	["pudding", "ld_vat", 5, "The vat, at the old works, by Skillet Road."], ["pudding", "ld_mail", 5, "The mailboxes, at the trailer park."], ["pudding", "cv_tower_gate", 5, "The other water tower, as far southeast as town goes."]]
 
 static var today_ := "" # for tests: pretend it's this day
 
@@ -162,7 +167,7 @@ static func deal(day: String, places: Array) -> Dictionary:
 		if _left(l, c, kinds) != 1: continue
 		if kinds.any(func(k: int) -> bool: return _left(l, c, kinds.filter(func(j: int) -> bool: return j != k)) < 2): continue # every clue has to matter
 		var spots := [["pudding", p[3]]]
-		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3])
+		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3] and (q.size() < 3 or G.chapter >= q[2]))
 		spots.append(could[rng.randi() % could.size()])
 		spots.append(["pudding", "@" + FOLK[rng.randi() % FOLK.size()]])
 		var says := []
@@ -213,6 +218,7 @@ static func now() -> Dictionary:
 
 
 static func _where(p: String, id: String) -> String:
+	for q: Array in SPOTS: if q.size() > 3 and q[1] == id: return q[3]
 	var n: String = Game.me.get_place(p).things.get(id, {}).get("name", "It") if Game.me else "It"
 	return "%s%s." % [n, {"farm": ", at Tillery Farm", "east": ", out on Route 9", "mall": ", at Pudding Plaza", "hill": ", up on WPUD Hill", "lake": ", at Lake Disappointment", "fair": ", at the Harvest Fair"}.get(p, ", in town")]
 
@@ -330,7 +336,7 @@ static func finish(s: Story) -> void:
 	if first and not old: G.daily["clean"] = int(G.daily.get("clean", 0)) + 1
 	Traits.learn("detect", 6.0)
 	Sound.play("win")
-	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s. She's proud. She doesn't know what of." % [pay, "" if pay == 1 else "s"], UI.AMBER)
+	g.ui.toast(("Old page, solved%s" % (" in one" if first else "")) if old else "Page %d, solved%s" % [done(), " in one" if first else ""], "+%d Good Boy Point%s" % [pay, "" if pay == 1 else "s"], UI.AMBER)
 	G.save()
 
 

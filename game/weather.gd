@@ -126,7 +126,7 @@ func _ready() -> void:
 	_noise = AudioStreamPlayer.new()
 	add_child(_noise)
 	if not Sound.quiet:
-		var s: AudioStreamOggVorbis = load("res://sounds/rain.ogg")
+		var s: AudioStreamOggVorbis = load("res://sounds/rain.ogg").duplicate() # or it'd go on for good wherever else it's played
 		s.loop = true
 		_noise.stream = s
 

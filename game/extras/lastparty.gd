@@ -126,7 +126,7 @@ func _light() -> void:
 const SAYS := {
 	"Mom": [["loaf", [["Mom", "Don't fill up on cake, hon. There's meatloaf for a hundred."], ["Norb", "There's thirty four of us."], ["Mom", "You'll take some home, then."]]],
 		["asleep", [["Mom", "You wrapped half of those presents yourself, hon. In your SLEEP."], ["Norb", "Which half?"], ["Mom", "The neat half."]]],
-		["", [["Mom", "You were nine pounds, and two weeks late. You wouldn't come out then, either."], ["Norb", "I was gathering EVIDENCE."]]]],
+		["", [["Mom", "You were three weeks early, hon. And then you changed your mind. You wouldn't come out then, either."], ["Norb", "I was gathering EVIDENCE."]]]],
 	"Wanda": [["", [["Wanda", "That's the seventh cake, sugar. We ate the other six in the parking lot."], ["Norb", "Were they good?"], ["Wanda", "They were a little quiet."]]],
 		["reserved", [["Wanda", "I set a place for Mr. Pottle, sugar. Force of habit."], ["Norb", "Did he come?"], ["Wanda", "No. But somebody's had his cake."]]],
 		["", [["Wanda", "Don't you go turning it around, now. It's only iced on the front."]]]],
@@ -142,8 +142,8 @@ const SAYS := {
 		["stars", [["Kiran", "Gerald reviewed you again. He went right across the keys while I was tying balloons."], ["Norb", "How many stars?"], ["Kiran", "Five, man. And then it just says \"GRAVEL\"."]]],
 		["", [["Kiran", "You come in every day, man. EVERY day. I had two hundred balloons behind the counter."], ["Norb", "You said they were batteries."], ["Kiran", "And then you explained batteries to me."]]]],
 	"Dot": [["gator", [["Dot", "There's two toilets for all of us. I've put a hubcap on each key. Nobody's walking off with it."]]],
-		["", [["Dot", "Every one of those balloons came off my pump."], ["Norb", "Is it REGULAR?"], ["Dot", "It's premium. It's your birthday."]]]],
-	"Gus": [["ranch", [["Gus", "Forty gallons of ranch. I've backed it up to the door."], ["Norb", "Is it for the FOUNTAIN?"], ["Gus", "It's for you. The fountain's got its own."]]],
+		["", [["Dot", "Every one of those balloons came off my pump."], ["Norb", "Is it regular?"], ["Dot", "It's premium. It's your birthday."]]]],
+	"Gus": [["ranch", [["Gus", "Forty gallons of ranch. I've backed it up to the door."], ["Norb", "Is it for the fountain?"], ["Gus", "It's for you. The fountain's got its own."]]],
 		["", [["Gus", "Best party I ever walked to."], ["Norb", "How many stars?"], ["Gus", "I'd come again. I HAVE come again. This is my seventh."]]]],
 	"Brad": [["room6", [["Brad", "I'm not filming it. It's on my invitation. \"BRAD: DO NOT FILM IT.\""], ["Norb", "So what are you going to do?"], ["Brad", "I guess I'm just going to have been here."]]],
 		["", [["Brad", "I've known about this for SIX YEARS, man. My whole thing is telling people stuff."], ["Norb", "You debunked my own birthday to my FACE."], ["Brad", "And it HURT."]]]],
@@ -162,7 +162,7 @@ const SAYS := {
 	"Todd": [["", [["Todd", "They asked me how you hide a whole town in one room."], ["Norb", "How DO you?"], ["Todd", "You don't. You get somebody who's looking for one man."]]]],
 	"Tammy": [["", [["Tammy", "It's his sauce. On MY tenders."], ["Norb", "That's peace, Tammy. That's what it tastes like."], ["Tammy", "It's only till midnight. ...It's very good sauce."]]]],
 	"Hank": [["", [["Hank", "Don't tell her. I've had nine of hers. I hid the ninth in my hat."]]]],
-	"Lonesome Lou": [["", [["Lonesome Lou", "\"Happy Birthday\". The forty minute version. That was the introduction."], ["Norb", "When do the WORDS come in?"], ["Lonesome Lou", "About ten to nine."]]]],
+	"Lonesome Lou": [["", [["Lonesome Lou", "\"Happy Birthday\". The forty minute version. That was the introduction."], ["Norb", "When do the words come in?"], ["Lonesome Lou", "About ten to nine."]]]],
 	"Doris": [["", [["Doris", "I've shut the desk for the night, hon. If anybody's lost anything, they'll have to be brave about it."], ["Doris", "I've got something of yours. It'll keep till after the candles."]]]],
 	"Goose": [["", [["Goose", "Honk."], ["Norb", "I'm the guest of HONOR."], ["Goose", "..."], ["Norb", "N.P. It'll be under \"P\"."], ["Goose", "Honk."], ["Norb", "Thank you. Nice sash."]]]]}
 
@@ -216,7 +216,7 @@ func _steps() -> Array:
 			G.flags["torch_on"] = true
 			g.ui.fade(0.0, 1.2)
 			Sound.music("")
-			await g.talk([["Norb", "It's unlocked. It's NEVER unlocked. ...Mister P.? Sir?"], ["Norb", "Don't be alarmed. I'm a friend. I've got a flashlight, and a very soft VOICE."]]),
+			await g.talk([["Norb", "It's unlocked. It's never unlocked. ...Mister P.? Sir?"], ["Norb", "Don't be alarmed. I'm a friend. I've got a flashlight, and a very soft VOICE."]]),
 		"on": on,
 		"after": func() -> void:
 			G.flags["torch_on"] = int(G.looked.get("lp_torch", 0)) > 0},
@@ -246,7 +246,7 @@ func _close() -> void:
 	G.flags["party"] = true
 	if first:
 		G.cred += 34
-		g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now, and there's cake. It's chicken.", UI.AMBER)
+		g.ui.toast("Case closed: Who Runs Pudding Falls?", "Everybody. For you. The bingo hall's open now.", UI.AMBER)
 
 
 # ---- in the dark
@@ -263,7 +263,7 @@ func _lamp() -> void:
 	if G.did("lp_lamp"):
 		await g.talk([["Regular Steve", "I AM STILL A LAMP."]])
 		return
-	await g.talk([["Norb", "It's a floor lamp. It's wearing SHOES."], ["Regular Steve", "I AM A LAMP."], ["Norb", "..."], ["Norb", "Yes. Sorry. I can see that now."], ["Regular Steve", "THANK YOU. PLEASE DO NOT TURN ME ON."]])
+	await g.talk([["Norb", "It's a floor lamp. It's wearing SHOES."], ["Regular Steve", "I AM A LAMP."], ["Norb", "...Yes. Sorry. I can see that now."], ["Regular Steve", "THANK YOU. PLEASE DO NOT TURN ME ON."]])
 	s.done("lp_lamp")
 
 

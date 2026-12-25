@@ -8,7 +8,7 @@ class_name Pace
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
-	"golden", "birds", "line", "gator", "concon", "knock", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
+	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
 	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
 	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
 	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
@@ -21,6 +21,10 @@ const FRESH := 3 # a new chapter brings at least this many of its own
 const HERE := 2 # and somewhere new has this many that start there
 const MARKS := 6 # how many of them have a marker over them
 const GAP := 100.0 # seconds from one piece of news to the next, at least
+const APART := 180.0 # seconds of being about, from one new thing in town to the next. The story opens the door to two dozen of them on one morning
+const DRY := 420.0 # and when nothing's turned up for this long, the next one doesn't wait for its cases
+const AHEAD := 3 # as long as it's no more than this many short of them
+const PICK := 5 # the next case is one of the next few in line: whichever's least like what he's just done, and what he's got waiting
 const QUIET := 20.0 # and it waits for a real gap, so that notices don't come one on top of another
 
 ## What isn't in extras/, and has to be told some time.
@@ -57,12 +61,53 @@ static func news() -> Dictionary:
 static func open(id: String) -> bool: return not new_game() or sub("on").has(id)
 
 
+## Everything that waits for the same morning (Wednesday's card) comes one at a time, in the order of how many cases each asks for.
+static func in_turn(q: Dictionary) -> bool: return q.get("when", ["", 0])[0] == "card"
+
+
+## Whose turn it is, or "": the first in line, if he's earned it, or it's been too quiet for too long.
+static func whose_turn(s: Story) -> String:
+	var w := news()
+	var first := ""
+	for id: String in w:
+		if in_turn(w[id]) and not sub("on").has(id) and (first == "" or int(w[id].when[1]) < int(w[first].when[1])): first = id
+	if first == "": return ""
+	var since := G.seconds - float(box().get("came", -INF))
+	var n := int(w[first].when[1]) - Cases.closed()
+	if since >= APART and (n <= 0 or s.at_least(w[first].when[0])): return first
+	return first if since >= DRY and n <= AHEAD and s.at_least("pants") else ""
+
+
+## Opens whatever's next in line. Only where he can go and look for it.
+static func _next_one(s: Story) -> void:
+	if not new_game() or G.place not in ["pudding", "basement"]: return
+	if not box().has("came"): box()["came"] = G.seconds - APART # the first of them needn't wait
+	var id := whose_turn(s)
+	if id == "": return
+	sub("on")[id] = G.seconds
+	box()["came"] = G.seconds
+
+
+static var _near := 0.0
+
+## A door he's been to on his own is no news.
+static func _been(g: Game, dt: float) -> void:
+	_near += dt
+	if _near < 0.5 or g.norb == null: return
+	_near = 0.0
+	var w := news()
+	for id: String in w:
+		var at: String = w[id].get("thing", "")
+		if at.ends_with("_door") and g.place.things.has(at) and g.norb.position.distance_to(g.place.things[at].at) < 1.3: sub("told")[id] = 1
+
+
 ## Whether a case has. Once it's there, it stays.
 static func lets(id: String) -> bool:
 	return not new_game() or sub("off").has(id) or int(G.cases.get(id, 0)) != 0 or id.begins_with("c_") or G.follow == id
 
 
 static func rank(id: String) -> int:
+	if Cases.find(id).has("turn"): return int(Cases.find(id).turn) # one that's in extras/ can say so itself, and isn't shuffled
 	var i := 3 if id in ["ch10", "ch11", "dayoff", "whospoon", "escaped"] else 4 if id == Bike.CASE else ORDER.find(id) # a chapter goes first, and he ought to have his wheels early on. They aren't in the list, since NewTown counts from its places
 	return i if i in range(5) else NewTown.order(i if i >= 0 else 1000, id)
 
@@ -78,6 +123,70 @@ static func after(k: String) -> String:
 	return up if up != "" and Cases.could(up) and int(G.cases.get(up, 0)) >= 0 else Cases.unfinished()
 
 
+## How much alike two cases are: the same small game, the same person or thing at either end, or both of them long ones.
+static func alike(a: Dictionary, b: Dictionary) -> int:
+	if a.is_empty() or b.is_empty(): return 0
+	var x := _traits(a)
+	var y := _traits(b)
+	var n := 0
+	for k: String in x: n += {"end": 2, "game": 3, "long": 2, "start": 1}[x[k]] if y.has(k) and y[k] == x[k] else 0
+	return n
+
+
+static func _traits(c: Dictionary) -> Dictionary:
+	var t := {}
+	if c.get("at", "") != "": t[c.at] = "end"
+	if not c.stops.is_empty():
+		if not t.has(c.stops[0].at): t[c.stops[0].at] = "start"
+		t["in " + _at(c)] = "start"
+	for q: Dictionary in c.stops:
+		if q.has("story"): t["long"] = "long"
+		if q.has("play"): t["play"] = "game"
+		var m: Variant = q.get("mini", q.get("find", ""))
+		m = m.get("kind", "") if m is Dictionary else str(m).get_slice(":", 0)
+		if m not in ["", "turns"]: t[m] = "game"
+	return t
+
+
+## The next one in: out of the first few, the one that's the biggest change.
+static func _change(l: Array, had: Array) -> Dictionary:
+	var best: Dictionary = l[0]
+	if rank(best.id) < 5: return best
+	var low := 9999
+	var last: Array = (box().get("last", []) as Array).map(Cases.find)
+	for c: Dictionary in l.slice(0, PICK):
+		var n := 0
+		for b: Dictionary in had: n += alike(c, b)
+		for i in last.size(): n += alike(c, last[i]) * (2 if i == last.size() - 1 else 1)
+		if far(c) and not last.any(far) and not had.any(far): n -= 4 # it's a big town, and he's been hanging around the house
+		if n < low:
+			low = n
+			best = c
+	return best
+
+
+const FAR := 120.0 # meters from the front door
+static var _where := {} # how far from there each thing in town is, kept for when he's somewhere else
+
+## Whether it takes him to the other end of town.
+static func far(c: Dictionary) -> bool:
+	if c.is_empty(): return false
+	var p: Place = Game.me.place if Game.me else null
+	for q: Dictionary in c.stops:
+		if q.get("place", "pudding") != "pudding": continue
+		var at: String = (q.at as String).trim_prefix("pudding:")
+		if p != null and p.key == "pudding" and p.things.has(at) and p.spots.has("porch"): _where[at] = (p.things[at].at as Vector3).distance_to(p.spots["porch"])
+		if float(_where.get(at, 0.0)) > FAR: return true
+	return bool(c.get("far", false)) # for one whose things only turn up once it's begun
+
+
+## Which case he's just closed, for the next one to be a change from.
+static func shut(k: String) -> void:
+	var l: Array = box().get("last", [])
+	l.append(k)
+	box()["last"] = l.slice(-3)
+
+
 static func _at(c: Dictionary) -> String:
 	if c.stops.is_empty(): return "pudding"
 	var s: Dictionary = c.stops[0]
@@ -91,7 +200,7 @@ static func look_round(s: Story, chapter := false) -> void:
 		var w := news()
 		for id: String in w:
 			var q: Array = w[id].get("when", ["", 0])
-			if not sub("on").has(id) and (q[0] == "" or s.at_least(q[0]) or Cases.closed() >= int(q[1])): sub("on")[id] = 1
+			if not sub("on").has(id) and not in_turn(w[id]) and (q[0] == "" or s.at_least(q[0]) or Cases.closed() >= int(q[1])): sub("on")[id] = G.seconds
 	var l: Array = Cases.LIST.filter(func(c: Dictionary) -> bool: return int(G.cases.get(c.id, 0)) == 0 and Cases.could(c.id))
 	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank(a.id) < rank(b.id))
 	if new_game():
@@ -101,10 +210,12 @@ static func look_round(s: Story, chapter := false) -> void:
 			off[c.id] = 1
 			just.append(c)
 		var out := l.filter(func(c: Dictionary) -> bool: return off.has(c.id)).size()
-		for c: Dictionary in l:
-			if not off.has(c.id) and (out < ROOM[clampi(G.chapter, 0, 7)] or rank(c.id) < 5):
-				let_in.call(c)
-				out += 1
+		var line := l.filter(func(c: Dictionary) -> bool: return not off.has(c.id))
+		while not line.is_empty() and (out < ROOM[clampi(G.chapter, 0, 7)] or rank(line[0].id) < 5):
+			var c := _change(line, l.filter(func(q: Dictionary) -> bool: return off.has(q.id)))
+			line.erase(c)
+			let_in.call(c)
+			out += 1
 		if chapter:
 			var mine := l.filter(func(c: Dictionary) -> bool: return int(c.get("from", 0)) == G.chapter)
 			var n := mine.filter(func(c: Dictionary) -> bool: return off.has(c.id)).size()
@@ -168,12 +279,21 @@ static func tick(g: Game, dt: float) -> void:
 	if not G.did("files") or hush(g.story) or not g.story.cases_open() or not g.story._open_at(G.place) or g.ui.toasts.get_child_count() > 0: # never in the middle of something only the story goes to
 		_still = 0.0
 		return
+	_been(g, dt)
 	_still += dt
 	if _still < QUIET or G.seconds < float(box().get("next", 0.0)): return
 	_still = QUIET - 1.0 # look again in a second
+	_next_one(g.story)
 	var told := sub("told")
 	var w := news()
-	for id: String in w:
+	var ids := w.keys() # whatever came first gets said first
+	var at := ids.duplicate()
+	var on := sub("on")
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		var x := float(on.get(a, 0.0))
+		var y := float(on.get(b, 0.0))
+		return x < y or x == y and at.find(a) < at.find(b))
+	for id: String in ids:
 		var q: Dictionary = w[id]
 		if told.has(id): continue
 		if G.did(q.get("flag", "")) or (G.extra.get(q.get("box", id), {}) as Dictionary).get("told", false) or id == "daily" and Daily.done() > 0: # he knows, from before

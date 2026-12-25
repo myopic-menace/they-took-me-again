@@ -238,10 +238,12 @@ static func work(s: Story, id: String, m: ShJob, after: Array, why: String) -> v
 		return
 	var out := {"pay": 0, "good": 0, "done": 0}
 	m.o["out"] = out
+	var many := m.many()
 	await g.play(m)
 	if out.done == 0: return # he changed his mind
+	g.fair_pay(out, many)
 	box()[k] = G.seconds + Shops.REST
-	var well := 2 if out.good >= m.many() else 1 if out.pay > 0 else 0
+	var well := 2 if out.good >= many else 1 if out.pay > 0 else 0
 	if out.pay > 0: Purse.earn(g, out.pay, why)
 	if well == 2: add("best_" + id)
 	await g.talk([[keeper(id), after[well]]])

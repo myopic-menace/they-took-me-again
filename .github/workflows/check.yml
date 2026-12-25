@@ -16,93 +16,132 @@ jobs:
         run: tools/package.sh
       - name: A robot plays its share
         run: SHARD=${{ matrix.shard }}/6 tools/play_through.sh build/BasementFiles/BasementFiles.x86_64
-  hands:
+  hands: # four computers at once, so nobody waits half an hour
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
       - name: Build the zip
         run: tools/package.sh
       - name: Menus, controller, being caught, saving and loading
+        if: matrix.part == 1
         run: |
           timeout 900 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
       - name: Pressing things at the worst moments
+        if: matrix.part == 1
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/midst.tscn 2>&1 | tee midst.log
           grep -q "MIDST PASSED" midst.log && ! grep -q "SCRIPT ERROR" midst.log
       - name: Nobody walks through anybody
+        if: matrix.part == 1
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/stroll.tscn 2>&1 | tee stroll.log
           grep -q "STROLL PASSED" stroll.log && ! grep -q "SCRIPT ERROR" stroll.log
       - name: Every page on Norb's computer, read a push at a time
+        if: matrix.part == 1
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/web.tscn 2>&1 | tee web.log
           grep -q "WEB PASSED" web.log && ! grep -q "SCRIPT ERROR" web.log
       - name: Nothing pokes through anybody's coat
+        if: matrix.part == 1
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/coats.tscn 2>&1 | tee coats.log
           grep -q "COATS PASSED" coats.log && ! grep -q "SCRIPT ERROR" coats.log
       - name: Every spot can be walked to
+        if: matrix.part == 1
         run: |
           timeout 600 godot --headless --path game -s res://tests/reach.gd 2>&1 | tee reach.log
           grep -q "REACH PASSED" reach.log
       - name: The weather stays out of every house
+        if: matrix.part == 2
         run: |
           HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/shelter.tscn > shelter.log 2>&1 || true
           grep "SHELTER\|FAILED" shelter.log
           grep -q "SHELTER OK" shelter.log && ! grep -q "SCRIPT ERROR" shelter.log
       - name: What there is to use out of doors can be seen, behind a building or not
+        if: matrix.part == 2
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/behind.tscn 2>&1 | tee behind.log
           grep -q "BEHIND .* 0 hidden" behind.log
           ! grep -q "SCRIPT ERROR" behind.log
+      - name: Everything leads somewhere, and not only round the corner
+        if: matrix.part == 2
+        run: |
+          HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/travel.tscn 2>&1 | tee travel.log
+          grep -q "TRAVEL DONE" travel.log && ! grep -q "SCRIPT ERROR" travel.log
+      - name: Every sound is there, and stops when it should
+        if: matrix.part == 2
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --path game res://tests/ears.tscn 2>&1 | tee ears.log
+          grep -q "^EARS$" ears.log && ! grep -q "SCRIPT ERROR" ears.log
       - name: It doesn't rain all the time
+        if: matrix.part == 2
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/skies.tscn 2>&1 | tee skies.log
           grep -q "SKIES OK" skies.log && ! grep -q "SCRIPT ERROR" skies.log
       - name: Nobody only says "..."
+        if: matrix.part == 2
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/mute.tscn -- --part=$p > mute$p.log 2>&1 & done
           wait
           grep -h "MUTE" mute*.log
           [ "$(cat mute*.log | grep -c '^MUTED$')" = 4 ] && ! grep -q "^MUTE " mute*.log
       - name: Nothing ignores the button
+        if: matrix.part == 3
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 600 godot --headless --fixed-fps 30 --path game res://tests/silent.tscn -- --part=$p --quick > silent$p.log 2>&1 & done
           wait
           grep -h "SILENT\|HIDDEN" silent*.log
           [ "$(cat silent*.log | grep -c '^SILENT$')" = 4 ] && ! grep -q "SCRIPT ERROR" silent*.log
       - name: A spoiled save comes back
+        if: matrix.part == 3
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
           grep -q "SAVES PASSED" saves.log
       - name: Nothing from one game turns up in another
+        if: matrix.part == 3
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/leaks.tscn 2>&1 | tee leaks.log
           grep -q "LEAKS: none" leaks.log && ! grep -q "SCRIPT ERROR" leaks.log
       - name: Everybody's put back when the story moves on
+        if: matrix.part == 3
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/recast.tscn 2>&1 | tee recast.log
           grep -q "RECAST PASSED" recast.log && ! grep -q "SCRIPT ERROR" recast.log
       - name: Pressing anything at all in the small games
+        if: matrix.part == 4
         run: |
           for p in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 30 --path game res://tests/mash.tscn -- --part=$p > mash$p.log 2>&1 & done
           wait
           grep "MASH\|SCRIPT ERROR" mash*.log
           for p in 0 1 2 3; do grep -q "^MASHED" mash$p.log && ! grep -q "SCRIPT ERROR" mash$p.log; done
+      - name: Every quick go ends, and slow hands can manage it
+        if: matrix.part == 1
+        run: |
+          for l in 0 1 2 3; do HOME=$(mktemp -d) timeout 400 godot --headless --path game res://tests/goes.tscn -- --level=$l > goes$l.log 2>&1 & done
+          wait
+          grep -h "GOES\|FAIL\|SCRIPT ERROR" goes*.log
+          [ "$(cat goes*.log | grep -c '^GOES OK$')" = 4 ] && ! grep -q "SCRIPT ERROR" goes*.log
       - name: Quitting halfway leaves nothing half done
+        if: matrix.part == 4
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/midsave.tscn 2>&1 | tee midsave.log
           grep -q "MIDSAVE PASSED" midsave.log && ! grep -q "SCRIPT ERROR" midsave.log
       - name: The Long Morning, and what there is of it in the main game
+        if: matrix.part == 4
         run: |
           for a in "" --shift --street; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 30 --path game res://tests/morning.tscn -- --hard=0 $a > morning$a.log 2>&1 & done
           wait
           cat morning*.log | grep "MORNING\|MAIN\|SCRIPT ERROR"
           grep -q "^MORNING" morning.log && grep -q "MAIN PASSED" morning--shift.log && grep -q "MAIN PASSED" morning--street.log && ! grep -q "SCRIPT ERROR" morning*.log
       - name: Try the installer
+        if: matrix.part == 4
         run: |
           export HOME=$(mktemp -d)
           bash release/install-basement-files.sh --native --no-steam "$PWD"/build/BasementFiles-*-Linux.zip

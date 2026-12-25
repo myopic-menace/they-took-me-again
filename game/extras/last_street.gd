@@ -43,14 +43,14 @@ const TALKS := {
 		[["Norb", "What if it comes in while you're ASLEEP?"], ["Man With A Deck Chair", "It's a deck chair. It'll be on a deck. I've thought it through."]],
 		[["Man With A Deck Chair", "About the same today."], ["Norb", "I'll put it in the LOG."]]],
 	"Woman In Flippers": [
-		[["Norb", "Are you going IN?"], ["Woman In Flippers", "Not for an hour. I just ate."]],
+		[["Norb", "Are you going in?"], ["Woman In Flippers", "Not for an hour. I just ate."]],
 		[["Norb", "It's been an HOUR."], ["Woman In Flippers", "I had a sandwich."], ["Norb", "...WHEN?"], ["Woman In Flippers", "I have one every hour."]],
 		[["Norb", "What if the sea never comes?"], ["Woman In Flippers", "Then I'll never drown. Not many people can say that."], ["Norb", "I can. I've got a basement. It's the OPPOSITE of a boat."]],
-		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of what?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your TIME?"]],
+		[["Woman In Flippers", "I did a lap this morning."], ["Norb", "Of what?"], ["Woman In Flippers", "The street."], ["Norb", "...What was your time?"]],
 		[["Woman In Flippers", "I'm in no hurry. I've got sandwiches."]]],
 	"Man On The Pier": [
 		[["Norb", "Any bites?"], ["Man On The Pier", "One. In March."], ["Norb", "What was it?"], ["Man On The Pier", "A mole. I put him back."]],
-		[["Norb", "What are you using for BAIT?"], ["Man On The Pier", "Patience."], ["Norb", "...Where do you BUY that?"]],
+		[["Norb", "What are you using for bait?"], ["Man On The Pier", "Patience."], ["Norb", "...Where do you buy that?"]],
 		[["Norb", "There was a sea here, you know. Eighty million years ago."], ["Man On The Pier", "Huh."], ["Man On The Pier", "I must have just missed it."]],
 		[["Man On The Pier", "This is a good spot."], ["Norb", "You haven't caught ANYTHING."], ["Man On The Pier", "No. But there's nobody in my way."]],
 		[["Man On The Pier", "Shh. He's thinking about it."], ["Norb", "Who is?"], ["Man On The Pier", "The mole."]]],
@@ -394,8 +394,8 @@ static func _bernard(s: Story) -> void:
 	var l: Array = [
 		[["Bernard", "Mind the tide."], ["Norb", "What tide?"], ["Bernard", "Exactly."], ["Norb", "...Is that a LIGHTHOUSE?"], ["Bernard", "Well, it's not for the moths. They think it is."]],
 		[["Bernard", "She came with a hat, this lighthouse. It's on the paperwork. \"HAT, ONE.\""], ["Norb", "Where is it?"], ["Bernard", "Keeper before me buried it. To keep it safe. He wrote down where, and he put that in a bottle, and he put the bottle in the sea."], ["Norb", "There's no SEA."], ["Bernard", "Aye. So it'll not have got far."]],
-		[["Norb", "How far is the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which WAY?"], ["Bernard", "That's never been settled."]],
-		[["Norb", "What does it DO, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
+		[["Norb", "How far is the sea?"], ["Bernard", "Three hundred miles."], ["Norb", "Which way?"], ["Bernard", "That's never been settled."]],
+		[["Norb", "What does it do, if there's no ships?"], ["Bernard", "Nobody's ever hit us."], ["Norb", "That's a PERFECT record."], ["Bernard", "I don't like to boast."]],
 		[["Bernard", "The bulb's called Ignatius. He's up all night."], ["Norb", "So am I."], ["Bernard", "Aye. He's mentioned a light. In a basement."], ["Norb", "...Tell him I SAID hello."]]]
 	if num("hat"): l = [
 		[["Bernard", "She's been standing up straighter, since."], ["Norb", "It's the BRIM. It does that."]],
@@ -478,7 +478,7 @@ static func _horn(g: Game, n: int) -> void:
 	await g.talk([
 		[["Norb", "That's the loudest thing I've ever done on PURPOSE."], ["Bernard", "NOT YET!"], ["Norb", "...Every door on the street just SIGHED."]],
 		[["Bernard", "NOT YET!"], ["Norb", "They got all the way to their COATS that time."]],
-		[["Norb", "..."], ["Norb", "Something honked BACK. It was a long way off."], ["Bernard", "That'll be Nebraska."]],
+		[["Norb", "Something honked BACK. It was a long way off."], ["Bernard", "That'll be Nebraska."]],
 		[["Bernard", "You'll wear it out."], ["Norb", "What happens if it wears out?"], ["Bernard", "Then we wouldn't know if it was foggy."]]][n % 4])
 	_out.hush = 8.0
 

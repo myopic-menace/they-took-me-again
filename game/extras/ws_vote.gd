@@ -147,6 +147,7 @@ static func _box(s: Story) -> void:
 			return
 	var v := Vote.new({"id": k})
 	var n := int(await g.play(v))
+	n = g.fair(n)
 	if n == 0:
 		await Workshop.say(s, [["The Chair, 1978", "It's five to five. We'll have to table it."], ["Roger", "We've still got the last one on the table. It's LUNCH."], ["Norb", "I'll be BACK."]])
 		return

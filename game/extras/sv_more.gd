@@ -160,7 +160,7 @@ class Ink_:
 		var n: int = Services.sub("tt_had").size()
 		Sound.play("item")
 		if new and n == PICS.size(): G.points += 1
-		if new: s.g.ui.toast("%s, on his arm" % PICS[i][1], "%d of %d. It comes off tomorrow.%s" % [n, PICS.size(), " A Good Boy Point, for not getting a real one." if n == PICS.size() else " Mom hasn't seen it yet."], Color("f09aa8"))
+		if new: s.g.ui.toast("%s, on his arm" % PICS[i][1], "%d of %d. It comes off tomorrow.%s" % [n, PICS.size(), " +1 Good Boy Point" if n == PICS.size() else " Mom hasn't seen it yet."], Color("f09aa8"))
 		s.g.bark(PICS[i][2])
 		G.save()
 

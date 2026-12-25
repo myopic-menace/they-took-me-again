@@ -41,7 +41,7 @@ const THINGS := [
 	["meter", "Parking meter", "floor", 0, 0, 0, 3, 0, "I put a quarter in it every hour. I'd get a TICKET otherwise. From me."],
 	["gator", "Inflatable alligator", "floor", 0, 0, 2, 3, 0, "He leaks. So do I. We top each other up."],
 	["clock", "Cuckoo clock", "wall", 0, 1, 1, 2, 0, "It's six minutes slow. The bird's doing its BEST."],
-	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth 6. I've cried in it twice. Now I can do it at HOME."],
+	["booth", "Booth from the Greasy Comet", "floor", -1, 1, 5, 0, 2, "Booth four. I've cried in it twice. Now I can do it at HOME."],
 	["strip", "Glowing strips", "wall", -1, 2, 2, 2, 0, "They change color with my MOOD. They've been on beige for a week."],
 	["normal", "A NORMAL LAMP", "floor", -1, 0, 1, 5, 0, "Steve gave it to me. It's warm. It isn't plugged in."],
 	["barrier", "Sheriff's barricade", "floor", -1, 3, 0, 2, 0, "\"DO NOT CROSS.\" I've crossed it. I live DANGEROUSLY, near my own bed."],
@@ -220,7 +220,7 @@ static func matched(g: Game) -> void:
 			sub("sets")[q[0]] = true
 			G.points += 1
 			Sound.play("win")
-			g.ui.toast("A matching set: " + q[1], "%d of %d. A Good Boy Point, for sticking at something." % [sub("sets").size(), SETS.size()], Color("ffb070"))
+			g.ui.toast("A matching set: " + q[1], "%d of %d. +1 Good Boy Point" % [sub("sets").size(), SETS.size()], Color("ffb070"))
 			g.bark(q[4])
 
 
@@ -261,7 +261,7 @@ static func _cover(s: Story) -> void:
 	G.points += 1
 	await g.talk([["Norb", "I'm on the COVER. It says:"], ["Norb", q[3]]])
 	Sound.play("win")
-	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. Mom bought six copies, and gave him a Good Boy Point." % [num("issue"), ISSUES.size()], Color("ffb070"))
+	g.ui.toast("Modern Basement: %s" % q[0], "%d of %d covers. +1 Good Boy Point" % [num("issue"), ISSUES.size()], Color("ffb070"))
 
 
 static func _got(id: String) -> bool:
@@ -916,7 +916,7 @@ class Plan extends Mini:
 					end(1.0)
 					return
 			"cash":
-				if not Purse.spend(Lair.PRICES[r[1]]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+				if not Purse.spend(Lair.PRICES[r[1]], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 				else:
 					Lair.sub("own")[r[1]] = true
 					Sound.play("win")
@@ -926,7 +926,7 @@ class Plan extends Mini:
 			"paint":
 				if Paint.up(r[1]): said = "That's what's there NOW."
 				elif not Paint.has(r[1]):
-					if not Purse.spend(Paint.find(r[1])[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
+					if not Purse.spend(Paint.find(r[1])[2], r[2]): said = "He's got $%d. Somebody in town needs something doing. Somebody ALWAYS does." % Purse.cash()
 					else: Paint.sub("own")[r[1]] = true
 			"throne":
 				if G.points < Lair.THRONE[Lair.num("throne")][0]: said = "Not enough Good Boy Points. Mom's chart has chores on it."

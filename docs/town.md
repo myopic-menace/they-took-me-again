@@ -59,3 +59,8 @@ Something that has to turn up somewhere in the new streets gets a place in `Stre
 ## The landmarks
 `extras/landmarks.gd`: the church, the lodge, the trailer park, the corn with the circles in it, and the three factories. `ON` says which of the GROUNDS each is on.
 The factories, the trailers, the back of the church and the inside of the lodge never open, and there's nothing in the game that will. No case goes there.
+
+## His map
+`atlas.gd` gets the streets' names from `Streets.names()` and what's on them from `Streets.notes()`. `Atlas.address(place, at)` says where anything is
+("Library, Maple Street"), and The Files and the line under the map use it. With the arrow turned off it's all he has to go by, so a case's hint mustn't
+name a street that the thing isn't on: `addresses()` in `tests/hands.gd` checks. Pictures: `tests/mapshots.tscn`.

@@ -342,9 +342,9 @@ func _lessons() -> void:
 	if not p.things.has("ao_hedge"): p.put("hedge", 24.5, 32.5, 90, {}, Places.u("ao_hedge", "Mrs. Hendershot's hedge", "", {"reach": 1.9, "free": true}))
 	if not p.things.has("ao_pond"): p.put("ao_note", 37.8, 43.9, 0, {"no": "9"}, Places.u("ao_pond", "The edge of the pond", "", {"reach": 1.9, "free": true}))
 	p.things["ao_pond"]["node"].visible = false
-	_put("Mrs. Hendershot", 27.1, 35.2, 300)
-	if not G.did("ao_sat"): _auditor(5.5, 31.6, 0)
-	elif not G.did("ao_talked"): _auditor(25.6, 34.0, 60)
+	_put("Mrs. Hendershot", 27.9, 34.4, 280) # side by side as he sees it, or the one hides the other
+	if not G.did("ao_sat"): _auditor(3.4, 31.0, 20)
+	elif not G.did("ao_talked"): _auditor(25.6, 34.0, 80)
 	else: _auditor(36.4, 44.0, 0)
 
 

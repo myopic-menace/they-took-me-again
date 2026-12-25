@@ -20,7 +20,7 @@ const OWN_LIST := {
 	"case10": ["Detective, Second Class", "Ten cases. The Sheriff's closed none. I've checked.", "Close ten."],
 	"case25": ["Detective, First Class", "Twenty five. I've had to buy more STRING.", "Close twenty five."],
 	"case50": ["The Golden Trilby", "Fifty. There aren't any classes above First. I've MADE one.", "Close fifty."],
-	"taken": ["The Purple Lanyard", "Wounded in the line of duty. By a HUG.", "Get abducted."],
+	"taken": ["The Purple Lanyard", "Wounded in the line of duty. By EYE CONTACT.", "Get abducted."],
 	"moon": ["One Small Sandal", "For walking on the Moon in socks.", "Go somewhere with no weather."],
 	"end": ["Savior Of Ohio", "And the rest of it. But mostly Ohio.", "Finish the story."],
 	"tenders": ["The Crumbed Cross", "For eating a tender off the ground. With dignity.", "Eat something you found."],
@@ -194,7 +194,7 @@ static func _hand_out(g: Game, due: Array) -> void:
 	if due.size() > 1:
 		for k: String in due: G.looked["medal_" + k] = 1
 		Sound.play("good")
-		g.ui.toast("%d medals, self-awarded" % due.size(), ", ".join(due.map(func(k: String) -> String: return LIST[k][0])) + ". They're in the coat.", Color("ffd05a"))
+		g.ui.toast("%d medals, self-awarded" % due.size(), ", ".join(due.map(func(k: String) -> String: return LIST[k][0])), Color("ffd05a"))
 		return
 	for id: String in due:
 		G.looked["medal_" + id] = 1

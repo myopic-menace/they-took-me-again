@@ -262,7 +262,7 @@ static func sit(s: Story, id: String) -> void:
 		g.ui.toast("Stakeout over: " + q.title, "Somebody was watching the whole time. She does it for free.", UI.AMBER)
 		await s._new_hat("stakefedora")
 	else:
-		g.ui.toast("Stakeout over: " + q.title, "%d of %d. My chairs are all over the county. Mom thinks there was a SALE." % [done(), LIST.size() - 1], UI.AMBER)
+		g.ui.toast("Stakeout over: " + q.title, "%d of %d" % [done(), LIST.size() - 1], UI.AMBER)
 		if done() == LIST.size() - 1:
 			g.ui.toast("There's another chair", "In my own kitchen. I never put one THERE.", Color("ff8a7a"))
 	furnish(here)

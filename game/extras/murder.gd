@@ -284,7 +284,7 @@ func murder() -> void:
 	await talk([["Mrs. Applegate", "Lord Plumley! He's been MURDERED! Again!"], ["Mrs. Applegate", "Nobody leave! The gong's in %d minutes, and somebody's got to say who did it!" % minutes()]])
 	g.loose()
 	_busy = false
-	g.ui.toast("%d minutes till the gong" % minutes(), "Every question's a minute, and so's everything I look at. The casebook's in the hall.", UI.AMBER)
+	g.ui.toast("%d minutes till the gong" % minutes(), "Every question and every look takes one. The casebook's in the hall.", UI.AMBER)
 
 
 # ================================================================ the Plumley Arms
@@ -557,7 +557,7 @@ func _steps() -> Array:
 				s.done("ca_read")},
 		"after": func() -> void:
 			box()["open"] = true
-			g.ui.toast("Kiran's van", "It's outside Circuit Barn. It goes to the Plumley Arms, any time I like. It's somebody else every Saturday.", UI.AMBER)
+			g.ui.toast("Kiran's van", "Outside Circuit Barn. It goes to the Plumley Arms, any time.", UI.AMBER)
 			await g.ui.fade(1.0, 0.7)
 			night = {}
 			G.flags["resume_spot"] = "circuit"

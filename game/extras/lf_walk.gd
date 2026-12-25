@@ -229,9 +229,14 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	w.met = maxf(0.0, w.met - dt)
 	w.said -= dt
 	_hush -= dt / maxf(1.0, _out.size())
-	if g.busy > 0 and near < 2.6:
+	if g.busy == 0: w["by"] = near
+	if g.busy > 0 and near < 2.6 and float(w.get("by", near)) < 2.6: # right there when it began: it may be about them
 		q.speed = 0.0
 		return
+	if g.busy > 0 and near < 5.5 and not w.cross and not w.path.is_empty() and ((w.path[0] - q.position) * Vector3(1, 0, 1)).dot(me - q.position) > 0.0: # not through the middle of somebody's scene: back the way they came
+		w.dir = -w.dir
+		w.path = PackedVector3Array()
+		w.wait = randf_range(1.2, 2.4)
 	if near < 3.2 and _hush <= 0.0 and w.said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and g.place.inside < 0:
 		_hush = randf_range(16.0, 34.0)
 		w.said = 70.0

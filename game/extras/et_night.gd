@@ -73,7 +73,7 @@ class Bar:
 		Eats.box()["br_day"] = Eats.day()
 		var n := Eats.add("br_tale")
 		await s.g.talk(TALE[(n - 1) % TALE.size()])
-		if n == TALE.size(): s.g.ui.toast("One, for the goat", "He's heard all of Amos's story. Amos says it's a different one if you hear it twice.", Color("b8c890"))
+		if n == TALE.size(): s.g.ui.toast("One, for the goat", "He's heard all of Amos's story.", Color("b8c890"))
 		G.save()
 
 	static func test(s: Story, bad: Callable) -> void:

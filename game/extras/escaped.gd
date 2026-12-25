@@ -22,7 +22,7 @@ const CASES := [
 	{"id": "escaped", "from": 7, "needs": ["whospoon"], "sticker": "footprint", "gift": "he_net", "tell": 0, "title": "The Human Has Escaped", "lead": "Zib says there's a human loose on his planet. I told him, it's all right, I'm right HERE. He said not THAT one.",
 		"post": ["STREET LAMP \"FELT WATCHED\"", "\"By something with its lights on low,\" says lamp's owner", "No, this paper doesn't know either. The Sheriff has put it down as swamp gas. The lamp's fine."],
 		"stops": [
-			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday, so Mother's out.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Nobody's in. Mother's at bowling. It's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
+			{"at": "radio", "place": "basement", "hint": "He'll be on the radio. 1280, on the rig, in the basement. It's Thursday. Mother's looking for her bowling shoes.", "got": "There's a HUMAN loose on Vleem. And I'm sitting down.", "talk": [["Norb", "Thursday. Mother's off to bowling, any minute. Then it's just me, and the hum."], ["Norb", "TruthHound to Believer. Come in, Bel..."], [null, "steps"], ["Norb", "...That's not the radio. That's the STAIRS."]], "story": "he_call"}],
 		"at": "cork", "place": "basement", "hint": "Nine miles, and a WOO. It goes up on The Board, in the basement.", "talk": [["Norb", "Every Thursday. Nine miles. Tuna. A blinker. And a WOO."], ["Norb", "I had ALL of it. I had it in a list. I read it out LOUD."], ["Norb", "So why didn't I see it?"]],
 		"q": ["They'd covered their TRACKS", "I never thought she'd have somewhere to GO", "It was DARK"], "right": 1,
 		"wrong": ["There was a groove in the FLOOR. They've been wearing a groove in it since 1989.", "", "It had its lights on. It put its blinker on. For a whole BLOCK."],
@@ -69,7 +69,7 @@ static func verb(id: String) -> String:
 const RIDES := [
 	[["Mom", "Shoes off the seat, Norbert."], ["Norb", "I'm standing out of the ROOF, Mother."], ["Mom", "Then off the headrest, hon."]],
 	[["Zib", "Can we go down the hill again?"], ["Glorna", "We've been down it six times, dear."], ["Zib", "Can we, though?"], [null, "horn"], ["Mom", "Hold on to your hats."]],
-	[["Norb", "How fast are we going?"], ["Mom", "Fifty one, hon."], ["Norb", "..."], ["Norb", "Woo."]],
+	[["Norb", "How fast are we going?"], ["Mom", "Fifty one, hon."], ["Norb", "...Woo."]],
 	[["Glorna", "I put the good goo in. It's got BITS."], ["Mom", "It's purring."], ["Norb", "That's Zib."]],
 	[["Zib", "Which one's yours?"], ["Mom", "That one, sweetie. The little blue one. It looks like a mint."], ["Norb", "I can see my HOUSE from here."], ["Mom", "No, you can't, hon."], ["Norb", "I can see where it'd BE."]]]
 
@@ -198,7 +198,7 @@ func _call() -> void:
 	z.pose = "stand"
 	await say("Norb", "...I'm right HERE, Zib.")
 	await say("Zib", "Not YOU. THE Human. The one in the MUSEUM.")
-	await say("Norb", "There's ANOTHER one?")
+	await say("Norb", "There's another one?")
 	await say("Zib", "It's five yards long. It's got a hard shell, and its eyes light UP. It went down Mild Street. It was doing FORTY.")
 	g.hush()
 	await g.wait(0.8)
@@ -238,7 +238,7 @@ func _scene_run() -> void:
 		await say("Zib", "It's all right, Professor. This is a SOFT one.")
 		await say(GLOOB, "Is it SAFE?")
 		await say("Norb", "I'm an EXPERT. I've been a human for thirty four years.")
-		await say(GLOOB, "I've been studying this one for longer than THAT. And it has never so much as blinked.")
+		await say(GLOOB, "I've been studying this one since they CAUGHT it. And it has never so much as blinked.")
 		await say("Norb", "It's got four BLINKERS. Nobody touch anything. This is a crime scene.")
 	g.hush()
 	g.cam_back()
@@ -282,7 +282,7 @@ func _guard() -> void:
 	var w: Person = g.place.folk["Guard"]
 	g.face(w, g.norb)
 	await talk([["Norb", "When did you last see it?"], ["Guard", "Half past seven. It was at rest."], ["Norb", "And at eight?"], ["Guard", "...I went and had my sandwich."], ["Norb", "And who else knows when you have your sandwich?"], ["Guard", "Nobody. It's only Thursdays."],
-		["Norb", "How long does it TAKE you, to eat a sandwich?"], ["Guard", "About an hour and a half."]])
+		["Norb", "How long does it take you, to eat a sandwich?"], ["Guard", "About an hour and a half."]])
 	var i := await pick("he_ask", ["\"What's IN it?\"", "\"You're sweating.\"", "\"You LIKED it, didn't you?\""])
 	await talk([[["Guard", "Cheese."], ["Norb", "That's a ten minute sandwich."], ["Guard", "I'm a slow chewer, sir."]], [["Guard", "It's a warm museum."], ["Norb", "I can see my BREATH."]], [["Guard", "..."], ["Guard", "It's got a kind face."]]][i])
 	await talk([["Guard", "Sir? When they catch it. They won't use the BIG nets, will they?"]])
@@ -360,11 +360,11 @@ func _v4() -> void:
 	if G.did("he_v4"):
 		_again(["\"Two people in a suit.\" He's got a booth for it already.", "He's never been right yet. I checked."])
 		return
-	await _saw("he_v4", [["Blad", "Debunked. It's not a human. It's two people, sitting in a big METAL thing."], ["Norb", "That's the most ridiculous thing I've ever..."], ["Norb", "..."], ["Norb", "What sort of people?"], ["Blad", "How would I know? They had their backs to me. They were SINGING."]])
+	await _saw("he_v4", [["Blad", "Debunked. It's not a human. It's two people, sitting in a big METAL thing."], ["Norb", "That's the most ridiculous thing I've ever..."], ["Norb", "What sort of people?"], ["Blad", "How would I know? They had their backs to me. They were SINGING."]])
 
 
 func _add() -> void:
-	await talk([["Norb", "So. It goes WOO. In two parts. It's got four hands. It smells like tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "..."], ["Norb", "EVERYBODY'S mother makes tuna, Zib."]])
+	await talk([["Norb", "So. It goes WOO. In two parts. It's got four hands. It smells like tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "...EVERYBODY'S mother makes tuna, Zib."]])
 	var i := await pick("he_guess", ["\"It's TEENAGERS.\"", "\"It's a cry for HELP.\"", "\"...You don't think it's...\""])
 	await talk([[["Zib", "Do teenagers put the cone back?"], ["Norb", "The really DANGEROUS ones do."]], [["Zib", "It sounded like it was having a nice time."], ["Norb", "That's how you know it's SERIOUS."]], [["Zib", "What?"], ["Norb", "No. She's got two hundred and fourteen miles on that car. She doesn't GO anywhere. And she's never said WOO in her life."], ["Zib", "Mine said \"whee\" once. She was falling off a chair."], ["Norb", "There you go, then. It's NOT them."]]][i])
 	await talk([["Norb", "It went east. Get behind me, Zib. I'm going to TRACK it."]])
@@ -451,7 +451,7 @@ func _look_run() -> void:
 			await say("Mom", "Well, you have to, hon. It's downhill.")
 			await say("Norb", "I've known you for thirty four YEARS. You don't GO \"woo\".")
 			await say("Mom", "You never asked, sweetheart.")
-	await say("Norb", "Hang on. You were BOTH out of the roof. Who was DRIVING?")
+	await say("Norb", "Hang on. You were both out of the roof. Who was driving?")
 	await say("Glorna", "I've got four hands, dear.")
 	g.hush()
 	await g.wait(0.8)
@@ -528,7 +528,7 @@ func _walk_run() -> void:
 	await say("Guard", "You've never been out past nine. I didn't know WHAT to think.")
 	g.hush()
 	await g.wait(0.9)
-	await say("Norb", "...You KNEW?")
+	await say("Norb", "...You knew?")
 	g.face(w, g.norb)
 	await say("Guard", "I shouldn't have done it, sir. I leave the big doors open. On Thursdays. And I go and have a sandwich.")
 	await say("Guard", "They'd only just got it. It was sitting there, looking at that wall. I thought, that's no kind of LIFE.")

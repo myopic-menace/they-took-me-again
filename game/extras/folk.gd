@@ -50,6 +50,7 @@ const WHO := {
 	"Duke": {"job": "The drains. Forty years.", "at": ["under", "The drains"], "first": "He can tell who's flushing. By EAR.", "notes": [["gator", "He's got an alligator on the payroll. Linda. She does the Noodle Street clog. With her FACE."]]},
 	"Clarence": {"job": "The railroad. Ninety feet of it.", "at": ["under", "The platform"], "first": "Calls me \"sir\". There's one train. It's never been late.", "notes": [["metro", "It's never been anywhere, either. He says that's how it's never late."]]},
 	"Doris": {"job": "Lost and found.", "at": ["under", "The desk with the drawer"], "first": "\"Take a number.\" There's nobody else here. I took a number.", "notes": [["lost", "She had my invitations. The whole bundle. They came down when I was nine. She'd kept them DRY."]]},
+	"Plorb": {"job": "My examiner. Up there.", "at": ["ship", "The exam room"], "first": "He asked if the table was too TABLEY. He's sorry about all of it."},
 	"Vleem": {"job": "Not from here.", "at": ["home", "The plaza"], "first": "Nice handwriting. For a tentacle."},
 	"Glorna": {"job": "Somebody's mother. You can tell.", "at": ["home", "Mild Street"], "first": "She asked if I'd EATEN. They're all the same. In every GALAXY."},
 	"Kevin": {"job": "The moon. He's got a desk.", "at": ["moon", "The front desk"], "first": "He works on the moon. He says the commute's murder.", "notes": [["smallstep", "He was there. In 1969. In his slippers. He wasn't saying goodbye."]]},

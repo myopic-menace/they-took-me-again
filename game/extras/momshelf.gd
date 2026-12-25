@@ -11,6 +11,7 @@ const THINGS := {
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an OPERATION."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, LARGE. It's on the RECORD."],
+	"sd_echo": ["A Color Card", "\"Fog, Repeated.\" He came home hoarse. He wouldn't tell me what he'd been agreeing with.", "It was for WORK."],
 	"sd_hydrants": ["A Paintbrush", "He told me the Department did it. He had paint on his ear.", "That could've been ANY department's paint."],
 	"sd_knock": ["A Bit Of Pipe", "Two knocks means good night. I thought he knew.", "And the OTHER two?"],
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
@@ -22,6 +23,9 @@ const THINGS := {
 	"sd_stand": ["A Paper Cup", "He had four of these. He says it's supposed to taste like that.", "It's the taste of a PERMIT."],
 	"sd_boat": ["One Sock, Damp", "This isn't ours. I'm sure somebody will be back for it.", "WHO'LL be back for it?"],
 	"sd_four": ["A Kicking Tee", "Seven to sixty-one. He came home like they'd won.", "It was the best seven I've ever SEEN."],
+	"sd_slips": ["An Inspection Slip", "\"LEAN: FINE. WOBBLE: FINE. ATTITUDE:\" They'd left it blank, so I filled it in.", "What did you PUT?"],
+	"sd_acre": ["A Cocktail Umbrella", "He came home with a tan on one side. He says he was standing in for somebody.", "I was standing in for ME."],
+	"sd_awake": ["A Rubber Band", "It was in his cuff. It goes twang. I've only done it the once, and somebody on Syrup Street did it back.", "It's STARTING again."],
 	"sd_misprint": ["A Letter T", "I told him it's backward. He says it isn't, it's US.", "They didn't NEED it. It was in the way."],
 	"sd_key": ["A Wet Penny", "The town clock's right now. It turns out I've been late since 1981.", "You weren't late. You were EARLY for the next one."],
 	"sd_whoever": ["A Pressed Flower", "I asked him who it was for. He said, \"Whoever.\" So I'm having it.", "...That's how it WORKS."],
@@ -29,6 +33,7 @@ const THINGS := {
 	"sd_dog": ["A Visitor's Badge", "It says COLONEL. He signed for a dog, with his full name.", "It was a FORMAL visit."],
 	"sd_stood": ["A Tiny Yellow Umbrella", "I've got four hundred pictures of Norbert. He's blinking in every one.", "I wasn't BLINKING. I was being careful."],
 	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been ANYTHING."],
+	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it IS."],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her LIFE. ...She underlined it."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's DUSTING.", "MOTHER. Genuine. There's only ONE.", "THE CURATOR. She knew what all of it was. She never SAID."]
@@ -195,7 +200,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var i := 0
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.735 + (i % 8) * 0.21, 1.025 - (i / 8) * 0.45, 0.0))
+		m.at(Vector3(-0.748 + (i % 9) * 0.187, 1.025 - (i / 9) * 0.45, 0.0)) # nine on each, so it holds 27
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
@@ -214,11 +219,12 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 			else: m.cyl(Vector3.ZERO, 0.07, 0.03, 0.09, Color("e0762a")).ball(Vector3(0, 0.19, 0), Vector3(0.07, 0.11, 0.07), Color("7a4226")).box(Vector3(0, 0.2, 0.066), Vector3(0.012, 0.08, 0.012), paper)
 		"sd_radio": m.box(Vector3(0, 0.1, 0), Vector3(0.11, 0.2, 0.07), Color("2a2a30")).box(Vector3(0, 0.165, 0), Vector3(0.115, 0.07, 0.075), Color("d8963a")).cyl(Vector3(-0.025, 0.2, 0), 0.015, 0.015, 0.02, steel).cyl(Vector3(0.025, 0.2, 0), 0.015, 0.015, 0.02, steel)
 		"sd_ducks": m.ball(Vector3(0, 0.08, 0), Vector3(0.075, 0.065, 0.06), Color("e8c83a")).ball(Vector3(0.05, 0.17, 0), Vector3(0.045, 0.045, 0.045), Color("e8c83a")).box(Vector3(0.1, 0.165, 0), Vector3(0.05, 0.015, 0.035), Color("e0762a")).cyl(Vector3(0.05, 0.1, 0), 0.045, 0.045, 0.02, steel)
+		"sd_echo": m.box(Vector3(0, 0.12, -0.02), Vector3(0.12, 0.22, 0.012), paper).box(Vector3(0, 0.19, -0.012), Vector3(0.1, 0.05, 0.006), Color("c4c8c8")).box(Vector3(0, 0.13, -0.012), Vector3(0.1, 0.05, 0.006), Color("b4b8b8")).box(Vector3(0, 0.07, -0.012), Vector3(0.1, 0.05, 0.006), Color("a4a8a8"))
 		"sd_hydrants": m.cyl(Vector3.ZERO, 0.05, 0.05, 0.12, steel).bar(Vector3(0.01, 0.06, 0), Vector3(0.05, 0.26, 0), 0.012, Color("c8a06a")).box(Vector3(0.056, 0.28, 0), Vector3(0.05, 0.06, 0.02), Color("d83a3a"))
 		"sd_spare": m.cyl(Vector3.ZERO, 0.03, 0.055, 0.05, Color("ffffff")).ball(Vector3(0, 0.075, 0), Vector3(0.036, 0.034, 0.036), Color("7a3a8a"))
 		"sd_knock": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.24, Color("b87a4a")).cyl(Vector3(0, 0.09, 0), 0.05, 0.05, 0.05, Color("d89a5a"))
-		"sd_ticket", "sd_hour", "sd_career":
-			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("a8d8a0"))
+		"sd_ticket", "sd_hour", "sd_career", "sd_slips":
+			m.box(Vector3(0, 0.13, -0.03), Vector3(0.15, 0.24, 0.01), Color("f4e08a") if id == "sd_ticket" else Color("f0a8b8") if id == "sd_hour" else Color("f4c04a") if id == "sd_slips" else Color("a8d8a0"))
 			for k in 3: m.box(Vector3(0, 0.19 - k * 0.04, -0.023), Vector3(0.1, 0.012, 0.004), Color("4a4a50"))
 		"sd_ladles": m.bar(Vector3(-0.05, 0.025, 0), Vector3(0.06, 0.025, 0.02), 0.022, Color("ffffff"))
 		"sd_paper": m.box(Vector3(0, 0.13, -0.02), Vector3(0.2, 0.18, 0.012), paper).say(Vector3(0, 0.13, -0.012), Vector3.ZERO, "TEW", 0.07, Color("3a8a4a"))
@@ -226,11 +232,14 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_sender": m.box(Vector3(0, 0.11, -0.03), Vector3(0.14, 0.16, 0.01), Color("ffffff")).box(Vector3(0, 0.11, -0.023), Vector3(0.11, 0.13, 0.004), Color("5a7ab8")).bar(Vector3(-0.07, 0.07, -0.018), Vector3(0.07, 0.15, -0.018), 0.005, Color("22201c"))
 		"sd_stand": m.cyl(Vector3.ZERO, 0.045, 0.06, 0.15, Color("ffffff")).cyl(Vector3(0, 0.05, 0), 0.052, 0.056, 0.05, Color("f0d03a"))
 		"sd_boat": m.soft(Vector3(0, 0.11, 0), Vector3(0.07, 0.2, 0.06), 0.02, Color("5a6a7a")).soft(Vector3(0.04, 0.035, 0), Vector3(0.14, 0.06, 0.06), 0.02, Color("5a6a7a")).box(Vector3(0, 0.18, 0), Vector3(0.075, 0.03, 0.065), Color("c8d0d8"))
+		"sd_awake": for k in 12: m.bar(Vector3(cos(TAU * k / 12.0) * 0.07, 0.09 + sin(TAU * k / 12.0) * 0.075, 0), Vector3(cos(TAU * (k + 1) / 12.0) * 0.07, 0.09 + sin(TAU * (k + 1) / 12.0) * 0.075, 0), 0.013, Color("d8803a"))
 		"sd_misprint": m.box(Vector3(0, 0.08, 0), Vector3(0.12, 0.16, 0.08), Color("6a6a72")).box(Vector3(0, 0.12, 0.045), Vector3(0.08, 0.02, 0.012), Color("d8d8e0")).box(Vector3(0, 0.08, 0.045), Vector3(0.02, 0.09, 0.012), Color("d8d8e0"))
 		"sd_key": m.cyl(Vector3.ZERO, 0.06, 0.03, 0.03, wood_(), 0, 0, 10).ball(Vector3(0, 0.09, 0), Vector3(0.06, 0.06, 0.01), Color("c8703a"))
 		"sd_whoever": m.box(Vector3(0, 0.13, -0.03), Vector3(0.17, 0.22, 0.012), Color("8a6a42")).box(Vector3(0, 0.13, -0.022), Vector3(0.14, 0.19, 0.006), paper).bar(Vector3(0, 0.06, -0.016), Vector3(0, 0.15, -0.016), 0.006, Color("5a8a4a")).ball(Vector3(0, 0.17, -0.014), Vector3(0.035, 0.035, 0.008), Color("e88ab0"))
 		"sd_dog": m.box(Vector3(0, 0.1, -0.02), Vector3(0.18, 0.12, 0.012), Color("ffffff")).box(Vector3(0, 0.14, -0.012), Vector3(0.18, 0.04, 0.006), Color("3a6ab8")).bar(Vector3(0, 0.16, -0.02), Vector3(0, 0.24, -0.04), 0.006, Color("3a6ab8"))
+		"sd_acre": m.cyl(Vector3(0, 0.16, 0), 0.09, 0.0, 0.06, Color("e0762a"), 0, 0, 8).bar(Vector3(0.03, 0, 0), Vector3(0, 0.2, 0), 0.006, Color("d8c090"))
 		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
+		"sd_inch": m.box(Vector3(0, 0.2, 0), Vector3(0.045, 0.4, 0.015), Color("e0b868")).box(Vector3(0.008, 0.1, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.2, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.3, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

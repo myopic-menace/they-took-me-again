@@ -33,8 +33,8 @@ static func note(row: int, hum := false, db := -4.0) -> void:
 static var _faces := {}
 static func face(c: CanvasItem, who: String, r: Rect2, tint := Color.WHITE) -> void:
 	c.draw_rect(r, Color("3a3f4a"))
-	if not Art.FACES.has(who): return
-	if not _faces.has(who): _faces[who] = Art.pic("face-" + Art.FACES[who])
+	if not _faces.has(who): _faces[who] = Art.face(who, {})
+	if _faces[who] == null: return
 	c.draw_texture_rect(_faces[who], r, false, tint)
 
 
@@ -292,7 +292,7 @@ class Calls extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("MOM'S PHONE", ("%s to choose, %s to say it. What would MOM say?" % [Controls.key("move"), Controls.key("use")]) if told < 0 else "%s: hang up" % Controls.key("use"))
+		frame("MOM'S PHONE", ("%s: choose. %s: say it. What would MOM say?" % [Controls.key("move"), Controls.key("use")]) if told < 0 else "%s: hang up" % Controls.key("use"))
 		var a := area.position
 		var q: Array = deck[i]
 		for k in deck.size(): draw_circle(a + Vector2(844 - (deck.size() - 1 - k) * 22, 32), 7, UI.AMBER if k == i else Color("5a8a6a") if k < i else Color("3a4048"))
@@ -304,7 +304,7 @@ class Calls extends Mini:
 		for k in 9: draw_circle(a + Vector2(96 + shake, 160) + Vector2.from_angle(k * 0.6 - 0.8) * 23, 4, Color("8a7a68"))
 		draw_rect(Rect2(a + Vector2(38 + shake, 84), Vector2(116, 22)), Color("a83a34"))
 		CandleGames.face(self, q[0], Rect2(a + Vector2(176, 92), Vector2(124, 124)))
-		if not Art.FACES.has(q[0]): middle(a + Vector2(238, 172), "?", 60, UI.TEXT, Kit.title)
+		if Art.face(q[0], {}) == null: middle(a + Vector2(238, 172), "?", 60, UI.TEXT, Kit.title)
 		var r := Rect2(a + Vector2(320, 76), Vector2(534, 160))
 		draw_rect(r, CandleGames.PAPER); draw_rect(r, Color("8a6a4a"), false, 2.0)
 		text(r.position + Vector2(18, 32), q[0].to_upper(), 21, Color("8a3a2a"), Kit.bold)
@@ -788,7 +788,7 @@ class Sit extends Mini:
 			get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("SIT DOWN, MOTHER", "%s: go to whatever needs doing.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
+		frame("SIT DOWN, MOTHER", "%s: go to a job.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 270)), Color("4a4038"))
 		draw_rect(Rect2(a + Vector2(2, 328), Vector2(876, 100)), Color("6a5a4a"))

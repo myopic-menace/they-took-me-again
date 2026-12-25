@@ -248,7 +248,7 @@ func steps() -> Array:
 			if G.did("b_wanda"):
 				g.bark("She's stretching. You leave her to it.")
 				return
-			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own TOWEL."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's nine points off God."],
+			await g.talk([["Wanda, 1989", "Barb. BARB. It's the Mattress King's boy. He's brought his own TOWEL."], ["Barb", "It's a lovely towel."], ["Wanda, 1989", "He bowled a two ninety last week. He's ten points off God."],
 				["Barb", "And how's the pie coming, hon?"], ["Wanda, 1989", "I put gravy in it. By mistake."], ["Barb", "..."], ["Barb", "Write that DOWN."]])
 			s.done("b_wanda"),
 		"@Ida, 1989": func() -> void:
@@ -863,7 +863,7 @@ class Eleven extends Mini:
 		return Vector2(area.position.x + 590, area.position.y + 300)
 
 	func _draw() -> void:
-		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It'll be a strike. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: see to whoever needs something." % Controls.key("move"))
+		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: help whoever needs something." % Controls.key("move"))
 		# the lane
 		var x := area.position.x + 180
 		var top := area.position.y + 70
