@@ -560,9 +560,10 @@ static func _crossed(g: Game) -> void:
 ## It plays by itself, over there, with the end missing.
 static func _jingle(g: Game, dt: float) -> void:
 	if num("cone") > 0: return
+	var far := g.norb.position.distance_to(Vector3(23.4, 0, 39.4))
+	if far < 24.0: Sound.aside(1.2 - far / 24.0)
 	_tune -= dt
 	if _tune > 0.0: return
-	var far := g.norb.position.distance_to(Vector3(23.4, 0, 39.4))
 	if far > 24.0:
 		_tune = 1.0
 		return

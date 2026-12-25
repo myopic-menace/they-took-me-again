@@ -701,6 +701,7 @@ static func _band(g: Game, dt: float) -> void:
 	if not g.place.folk.has("Tuba Player") or g.busy > 0: return
 	var far := g.norb.position.distance_to(_roof.position)
 	if far > 20.0: return
+	Sound.aside(1.2 - far / 20.0)
 	_beat -= dt
 	if _beat > 0.0: return
 	_beat += 0.46

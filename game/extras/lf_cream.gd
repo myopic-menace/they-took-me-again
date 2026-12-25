@@ -26,6 +26,7 @@ static var _t := {}
 static var _wait := 30.0
 static var _beat := 0
 static var _next := 0.0
+static var _rounds := 0
 static var _hold := false
 static var _heard := -1
 
@@ -134,10 +135,17 @@ static func _go(g: Game) -> void:
 
 
 static func _sing(dt: float, far: float) -> void:
+	if far < 44.0 and _next < 1.0: Sound.aside(1.2 - far / 40.0) # or there are two tunes on at once
 	_next -= dt
 	if _next > 0.0: return
 	_next = 0.27
 	_beat = (_beat + 1) % TUNE.size()
+	if _beat == 0:
+		_rounds += 1
+		if _rounds % 2 == 0: # it's eight notes. Nobody could stand it all afternoon
+			_next = 16.0
+			_beat = -1
+			return
 	if TUNE[_beat] > -99 and far < 44.0 and Game.me and not Game.me.robot: Sound.play("cn_pin", -10.0 - far * 0.42, pow(2.0, TUNE[_beat] / 12.0))
 
 

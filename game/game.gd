@@ -1454,6 +1454,7 @@ func _process(dt: float) -> void:
 	_quiet = 0.0 if tied() else _quiet + dt
 	if G.due and _quiet > 0.2 and not midway(): G.save(true)
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
 	if not tied():
