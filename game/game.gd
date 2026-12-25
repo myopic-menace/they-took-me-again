@@ -771,6 +771,7 @@ func say(who: String, text: String, alias := "") -> void:
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
 		p.talking = 0.2 + text.length() / ui.speed
+		p.act = Person.acting(text)
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
@@ -781,6 +782,7 @@ func say(who: String, text: String, alias := "") -> void:
 		if then != _sitting: await _never
 	if p and is_instance_valid(p):
 		p.talking = 0.0
+		p.act = ""
 
 
 ## Several lines in a row: [who, words], [who, words]...
