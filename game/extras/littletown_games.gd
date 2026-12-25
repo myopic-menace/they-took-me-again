@@ -169,7 +169,7 @@ class Points extends Mini:
 		throw(i)
 
 	func _draw() -> void:
-		frame("THE SIGNAL BOX", "Left: the first lever. Up: the top one. Down: the bottom one. Send each train to its own COLOR.")
+		frame("THE SIGNAL BOX", "Left, up and down: the three levers. Send each train to its own COLOR.")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5f8248"))
 		for i in 26: draw_circle(a + Vector2(30 + (i * 137) % 830, 80 + (i * 71) % 380), 9 + i % 7, Color("52743e"))
@@ -287,7 +287,7 @@ class Tweezers extends Mini:
 		_drop()
 
 	func _draw() -> void:
-		frame("PETE'S PEOPLE", "Move the tweezers to the spot. Hold %s to hold my BREATH. %s to let go." % [Controls.key("run"), Controls.key("use")])
+		frame("PETE'S PEOPLE", "Tweezers to the spot. Hold %s to hold my BREATH. %s to let go." % [Controls.key("run"), Controls.key("use")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("8a9a6a")); draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 160)), Color("a8c4cc"))
 		for k in 9: LittleGames.little(self, a + Vector2(56 + k * 96, 236), 1.15, {"kind": [0, 1, 0, 2, 1, 0, 3, 0, 2][k], "col": ["c86a4a", "d8b04a", "8ab0c0", "4a8a3a", "b87aa0", "e0d8c0", "b8c0c8", "7a9a8a", "4a8a3a"][k], "lit": k % 3 == 0})
@@ -523,7 +523,7 @@ class Cat extends Mini:
 			end(0.2, 1.8)
 
 	func _draw() -> void:
-		frame("A WEATHER EVENT", "Move the red dot, and he'll follow. 1, 2, 3, then his basket. AROUND the houses. He likes a bus.")
+		frame("A WEATHER EVENT", "He follows the red dot. 1, 2, 3, then his basket, AROUND the houses.")
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("6f8a52"))
 		for x in 6: draw_rect(Rect2(a + Vector2(136 + x * 122, 58), Vector2(26, 420)), Color("7c7a74"))
@@ -679,7 +679,7 @@ class Cab extends Mini:
 		Sound.play("hoot", -3.0, 1.5)
 
 	func _draw() -> void:
-		frame("THE 4:15", "Up to go, down to brake, GENTLY: I'm on the roof. Stop on the white marks. %s: the whistle." % Controls.key("use"))
+		frame("THE 4:15", "Up to go, down to brake, GENTLY. Stop on the white marks. %s: the whistle." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 262)), Color("b8d0d4"))
 		var px := func(at: float) -> float: return a.x + 350.0 + (at - d) * 9.0

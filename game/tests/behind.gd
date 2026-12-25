@@ -54,6 +54,12 @@ func _ready() -> void:
 			if why != "":
 				bad += 1
 				print("HIDDEN %s %s (%s) at %.1f, %.1f from %.1f, %.1f: %s" % [k, id, t.name, t.at.x, t.at.z, stand.x, stand.z, why])
+		if k == "pudding": # carried on from a save by the Sheriff's coffee, the cell next to him has its bars
+			p.enter(Vector3(82, 0, 28))
+			for t in 10: p.tick(0.1, Vector3(82, 0, 28))
+			if not p.things.celldoor.node.visible:
+				bad += 1
+				print("HIDDEN the cell's bars, coming in beside them")
 		p.queue_free()
 		await get_tree().process_frame
 	print("BEHIND %d looked at, %d hidden" % [n, bad])

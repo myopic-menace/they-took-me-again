@@ -510,7 +510,7 @@ class Hands extends Mini:
 			Sound.play("honk" if kind == 3 else "bonk", -4.0)
 
 	func _draw() -> void:
-		frame("SHAKE EVERY HAND", "%s shake. Up high five. Down tip the hat. Or don't touch it." % Controls.key("use"))
+		frame("SHAKE EVERY HAND", "%s: shake. Up: high five. Down: tip the hat. Or leave it." % Controls.key("use"))
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color("3a3450"))
 		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(38, 70)), Color("a83a30"))

@@ -226,19 +226,19 @@ static func twice(id: String, first: String) -> String:
 ## Word gets around about the story, too. [who, from this step, until this one, what's said], once each.
 const WORD := [
 	["Wanda", "sheriff", "paid", [["Wanda", "Ida says you came down in her begonias, sugar."], ["Norb", "From SPACE, Wanda."], ["Wanda", "Well, sit down, then. That's a long way on an empty stomach."]]],
-	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did WHAT have cup holders?"], ["Some Kid", "The SHIP."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
+	["Some Kid", "sheriff", "sneak1", [["Some Kid", "Did it have cup holders?"], ["Norb", "Did what have cup holders?"], ["Some Kid", "The SHIP."], ["Norb", "...I didn't look. I had ONE job, and I didn't look."]]],
 	["Ms. Quill", "sheriff", "sneak1", [["Ms. Quill", "I've moved the books on flying saucers, Mr. Plunkett. They're at your height now."], ["Norb", "So you BELIEVE me."], ["Ms. Quill", "I believe you've been using the globe as a stepstool."]]],
-	["Brad", "paid", "board", [["Brad", "Bro. How does it END?"], ["Norb", "How does WHAT end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
+	["Brad", "paid", "board", [["Brad", "Bro. How does it END?"], ["Norb", "How does what end?"], ["Brad", "The thing about the balloon. I was out before the end."], ["Norb", "It doesn't end, Brad. That's the POINT of it."], ["Brad", "...I've GOT to know, bro."]]],
 	["Dot", "paid", "board", [["Dot", "I hear you had a job, hon. How was it?"], ["Norb", "It was a whole DAY, Dot."], ["Dot", "They do come like that."]]],
-	["Wanda", "post", "board", [["Wanda", "Dale can't stop talking about your slides, sugar."], ["Norb", "FINALLY. Which one?"], ["Wanda", "The otter."], ["Norb", "The otter wasn't PART of it!"], ["Wanda", "I'd have opened with the otter, hon."]]],
-	["Sheriff Buckley", "post", "board", [["Sheriff Buckley", "Your photographs went in the good drawer, son."], ["Norb", "And who's going to LOOK at them in there?"], ["Sheriff Buckley", "Me. It's where I keep the forks."]]],
+	["Wanda", "post", "board", [["Wanda", "Dale can't stop talking about your slides, sugar."], ["Norb", "Finally. Which one?"], ["Wanda", "The otter."], ["Norb", "The otter wasn't PART of it!"], ["Wanda", "I'd have opened with the otter, hon."]]],
+	["Sheriff Buckley", "post", "board", [["Sheriff Buckley", "Your photographs went in the good drawer, son."], ["Norb", "And who's going to look at them in there?"], ["Sheriff Buckley", "Me. It's where I keep the forks."]]],
 	["Mrs. Hendershot", "post", "board", [["Mrs. Hendershot", "I kept the chair, dear."], ["Norb", "That's OUR chair."], ["Mrs. Hendershot", "I know. I've got it written down."]]],
 	["Kiran", "post", "board", [["Kiran", "How'd the presentation go, man?"], ["Norb", "They asked about the CHAIRS."], ["Kiran", "Dude. They asked QUESTIONS? That's huge."]]],
 	["Some Kid", "post", "board", [["Some Kid", "Who won?"], ["Norb", "It was a press conference. It isn't a CONTEST."], ["Some Kid", "My mom says it was the sausages."]]],
 	["Gus", "card", "lane13", [["Gus", "You see Forty Seven, while you were up there?"], ["Norb", "She goes by DENISE now. She's got a parking spot."], ["Gus", "..."], ["Gus", "I always said she'd do well."]]],
 	["Sheriff Buckley", "board", "lane13", [["Sheriff Buckley", "There's a smell out on Route 9, son. I've had six calls."], ["Norb", "It's swamp gas, Dale."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "Is that what it's like, when I say it?"]]],
-	["Wanda", "board", "lane13", [["Wanda", "We had two fellas in from out of town. Or one. I know I poured a coffee."], ["Norb", "What did they SAY?"], ["Wanda", "\"No.\" To everything. I asked if they'd like the check. They tipped lovely, though."]]],
-	["Dot", "board", "lane13", [["Dot", "Man was in for lemon polish. Nine cans."], ["Norb", "What did he LOOK like?"], ["Dot", "I rang him up, hon. I couldn't swear I was there."]]]]
+	["Wanda", "board", "lane13", [["Wanda", "We had two fellas in from out of town. Or one. I know I poured a coffee."], ["Norb", "What did they say?"], ["Wanda", "\"No.\" To everything. I asked if they'd like the check. They tipped lovely, though."]]],
+	["Dot", "board", "lane13", [["Dot", "Man was in for lemon polish. Nine cans."], ["Norb", "What did he look like?"], ["Dot", "I rang him up, hon. I couldn't swear I was there."]]]]
 
 
 static func word(s: Story, who: String) -> Array:
@@ -252,7 +252,7 @@ static func word(s: Story, who: String) -> Array:
 
 ## What he turns over on the way from one part to the next, out loud, once each. He has to have been walking for a bit.
 const MULLS := {
-	"sheriff": ["I'm outdoors. In PUBLIC. In another man's pants. This is what the TRUTH costs.", "Is it \"THEY'RE real\", or \"they're REAL\"? I'll only get one go at it."],
+	"sheriff": ["I'm outdoors. In PUBLIC. In another man's pants. This is what the TRUTH costs.", "Is it \"THEY'RE real\", or \"they're REAL\"? I'll only get one shot at it."],
 	"camera": ["Swamp gas. Gas doesn't give you a NUMBER and a seat.", "In focus, he said. They won't hold STILL. That's not my thumb's fault."],
 	"photos": ["A pond, a mailbox, and nine gnomes. Three points. That's a TRIANGLE.", "One for the Sheriff. One for the forum. One for the FRIDGE."],
 	"post": ["Don't run, Norbert. A man running home with a camera's got something to LOSE.", "They'll say, \"Where's the duck?\" And I'll say, \"EXACTLY.\""],
@@ -432,7 +432,7 @@ class Fall extends Mini:
 
 	func _draw() -> void:
 		var use := Controls.key("use")
-		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then don't touch ANYTHING till he's got you." % use)
+		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then touch NOTHING." % use)
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("22303a"))
 		for i in 6: draw_rect(Rect2(r.position + Vector2(20 + i * 138, 16), Vector2(126, 250)), Color("2a3a46"))
@@ -643,7 +643,7 @@ class Snack extends Mini:
 
 	func _draw() -> void:
 		var use := Controls.key("use")
-		frame("EXPERIMENT 3: SHARE A SNACK", ["Left and right, then %s to cut. You cut, they pick." % use, "They cut, you pick. Left or right, then %s." % use, "Hold %s, let go, and slide it to the curtain. Or push left and keep it." % use][mini(part, 2)])
+		frame("EXPERIMENT 3: SHARE A SNACK", ["Left and right, then %s to cut. They pick first." % use, "They cut, you pick. Left or right, then %s." % use, "Hold %s and let go to slide it over. Or push left to keep it." % use][mini(part, 2)])
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("5a4a3a"))
 		for i in 9: draw_line(r.position + Vector2(0, 110 + i * 36), r.position + Vector2(840, 110 + i * 36), Color(0, 0, 0, 0.1), 2)
@@ -1039,6 +1039,7 @@ class Shot extends Mini:
 	var said := ""
 	var good := false
 	var easy := false # they've given up getting in the way
+	var snowy := Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) # it's the same street he's standing in
 	var ready_ := false
 
 	func matters() -> int: return 2
@@ -1050,7 +1051,7 @@ class Shot extends Mini:
 		of = o.of
 		it = {"duckpond": Vector2(300, 150), "stevebox": Vector2(280, 230), "gnome0": Vector2(420, 262)}[of]
 		if of == "gnome0": view = Vector2(540, 220)
-		at = Vector2(600, 200)
+		at = Vector2(600, 200).clamp(view / 2, Vector2(840, 350) - view / 2)
 		for i in 2: ducks.append(Vector2(randf_range(0.0, 3.0), 0.9 - i * 0.25))
 
 	func held() -> bool:
@@ -1123,7 +1124,7 @@ class Shot extends Mini:
 		frame(WHAT[of][0], WHAT[of][1] % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 350))
 		var a := r.position
-		draw_rect(r, Color("8ec4dc"))
+		draw_rect(r, Looker.sky(Color("8ec4dc")))
 		match of:
 			"duckpond": _pond(a)
 			"stevebox": _box(a)
@@ -1145,17 +1146,18 @@ class Shot extends Mini:
 		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given UP. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
 
 	func _grass(a: Vector2, y: float) -> void:
-		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Color("7aa84e"))
-		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Color("5e8a3c"), 2)
+		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")))
+		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Looker.ground(Color("aebdd0") if snowy else Color("5e8a3c"), 0.7), 2)
 
 	func _pond(a: Vector2) -> void:
 		_grass(a, 110)
 		for i in 7:
 			draw_rect(Rect2(a + Vector2(40 + i * 124, 60), Vector2(12, 56)), Color("6a4a30"))
-			draw_circle(a + Vector2(46 + i * 124, 46), 38, Color("4a7a3e") if i % 2 else Color("56884a"))
+			draw_circle(a + Vector2(46 + i * 124, 46), 38, Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7))
+			if snowy: Net.Pic._oval(self, a + Vector2(46 + i * 124, 26), Vector2(32, 17), Color("e8eef6"))
 		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
-		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Color("4a90b0"))
-		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Color("66aecb"))
+		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Looker.water(Color("9cb8cc") if snowy else Color("4a90b0")))
+		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Looker.water(Color("b8d8e8") if snowy else Color("66aecb")))
 		draw_rect(Rect2(a + Vector2(294, 170), Vector2(10, 54)), Color("6a4a30"))
 		draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("f0e8d0")); draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("6a4a30"), false, 3)
 		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
@@ -1199,8 +1201,8 @@ class Shot extends Mini:
 		draw_line(s + Vector2(30, -156), s + Vector2(62, -190 + wave), Color("b09a70"), 15); draw_circle(s + Vector2(64, -196 + wave), 10, Color("a48cc4"))
 
 	func _gnomes(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(840, 190)), Color("9acbe0"))
-		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0"))
+		draw_rect(Rect2(a, Vector2(840, 190)), Looker.sky(Color("9acbe0")))
+		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0") if not Looker.white() else Color("eef0ec"))
 		draw_rect(Rect2(a + Vector2(560, 40), Vector2(230, 150)), Color("d8ccb4")) # our house, next door
 		draw_colored_polygon([a + Vector2(530, 44), a + Vector2(820, 44), a + Vector2(760, 0), a + Vector2(590, 0)], Color("8a4a42"))
 		draw_rect(Rect2(a + Vector2(640, 92), Vector2(54, 98)), Color("5a3a2e"))
@@ -1325,11 +1327,11 @@ class Herd extends Mini:
 			_wrong("Other way. Now they're ALL lookin'.")
 
 	func _draw() -> void:
-		frame("BE A COW", "Do what the cow next to you just did: %s, when it's your turn." % Controls.key("move"))
+		frame("BE A COW", "Copy the cow next to you: %s, on your turn." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		var night: bool = o.get("night", false)
-		draw_rect(r, Color("1c2440") if night else Color("9acbe0"))
+		draw_rect(r, Color("1c2440") if night else Looker.sky(Color("9acbe0")))
 		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
 		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
 		if night: # in the corn
@@ -1338,8 +1340,8 @@ class Herd extends Mini:
 			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
 			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
 			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("5a6a48") if night else Color("7aa84e"))
-		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("5e8a3c"), 2)
+		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Looker.ground(Color("5a6a48"), 0.35) if night and Looker.white() else Color("5a6a48") if night else Looker.ground(Color("7aa84e")))
+		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Looker.ground(Color("5e8a3c"), 0.7), 2)
 		if not night:
 			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
 			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
@@ -1508,7 +1510,7 @@ class Cupboards extends Mini:
 		draw_string(Kit.bold, at + Vector2(-34, -2), "B.P.", HORIZONTAL_ALIGNMENT_CENTER, 68, 17, Color("4a6a8a"))
 
 	func _draw() -> void:
-		frame("NOTHING TO DECLARE", "%s picks a dish up, and puts it down. Keep both out of wherever he looks NEXT." % Controls.key("use"))
+		frame("NOTHING TO DECLARE", "%s: pick up, put down. Keep both dishes away from where he looks NEXT." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("b0a8b8"))
@@ -1719,16 +1721,16 @@ class Stairs extends Mini:
 		draw_circle(h + Vector2(3, -4), 4.5, Color.WHITE); draw_circle(h + Vector2(3 + 2.0 * (1.0 - look * 2.0), -4 - look * 2.0), 2.6, Color.BLACK)
 
 	func _draw() -> void:
-		frame("THE WAY DOWN", "%s holds the hay out. Near enough that she WANTS it, not so near that she gets it." % Controls.key("move"))
+		frame("THE WAY DOWN", "%s holds the hay out. Close, but not close enough to EAT." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		draw_rect(r, Color("f0c8a0"))
 		draw_rect(Rect2(a, Vector2(840, 120)), Color("e8b0a0"))
 		draw_circle(a + Vector2(640, 128), 44, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Color("7aa84e"))
+		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Looker.ground(Color("7aa84e")))
 		for i in 14: draw_rect(Rect2(a + Vector2(i * 62 + 12, 196), Vector2(8, 34)), Color("8a6a48"))
 		draw_rect(Rect2(a + Vector2(0, 204), Vector2(840, 6)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Color("6a963e"))
+		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Looker.ground(Color("6a963e"), 0.8))
 		for i in 3 - k: # the hay's a step lower for each one
 			for q in 3 - k - i: _bale(a + Vector2(180 + i * 105, FLOOR - q * HIGH))
 		_side(a + Vector2(120, FLOOR), 3)
@@ -1848,7 +1850,7 @@ class Rack extends Mini:
 				Net.Pic._oval(self, p + Vector2(0, 12), Vector2(30, 6), Color("6a8a5a")); draw_rect(Rect2(p + Vector2(-15, -8), Vector2(30, 19)), Color("6a8a5a"))
 
 	func _draw() -> void:
-		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright. They keep hanging things on ONE SIDE." % Controls.key("move"))
+		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		draw_rect(r, Color("5a5474"))
@@ -2090,8 +2092,8 @@ class Envelopes extends Mini:
 		frame("MOM'S MAIL", "%s, left or right. Is it EVIDENCE? Mom's on her way." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
-		draw_rect(r, Color("8ec0dc"))
-		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Color("74a452"))
+		draw_rect(r, Looker.sky(Color("8ec0dc")))
+		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Looker.ground(Color("74a452")))
 		draw_rect(Rect2(a + Vector2(30, 88), Vector2(800, 16)), Color("cfc4ac")) # the path, from the front door
 		draw_rect(Rect2(a + Vector2(700, 4), Vector2(126, 84)), Color("e8dcc0")); draw_colored_polygon([a + Vector2(686, 14), a + Vector2(838, 14), a + Vector2(838, 0), a + Vector2(700, 0)], Color("8a5a4a"))
 		draw_rect(Rect2(a + Vector2(744, 30), Vector2(36, 58)), Color("6a4030"))
@@ -2113,7 +2115,9 @@ class Envelopes extends Mini:
 				for q in 18: draw_rect(Rect2(e.position + Vector2(q * 25, 0), Vector2(12, 6)), Color("c84a4a") if q % 2 else Color("4a6ac8"))
 				draw_rect(Rect2(e.position + Vector2(384, 18), Vector2(46, 50)), Color("9a7ac0") if l[0] == "A POSTCARD" else Color("d0a860"))
 				text(e.position + Vector2(20, 46), l[0], 24, Color("3a3428"), Kit.bold)
-				draw_multiline_string(Kit.hand, e.position + Vector2(20, 98), l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, 26, 4, Color("2a3a6a"))
+				var px := 26 # the hairdresser's got a lot to say
+				while px > 18 and Kit.hand.get_multiline_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, px).y > 116.0: px -= 1
+				draw_multiline_string(Kit.hand, e.position + Vector2(20, 98), l[1], HORIZONTAL_ALIGNMENT_LEFT, 408, px, 5, Color("2a3a6a"))
 		draw_rect(Rect2(area.position + Vector2(0, 58), Vector2(20, 372)), Color("121416")); draw_rect(Rect2(area.position + Vector2(860, 58), Vector2(20, 372)), Color("121416"))
 		draw_rect(r, UI.LINE, false, 2)
 		if show_ > 0.0: middle(area.position + Vector2(440, 454), "Norb: \"%s\"" % (POST[order[n]][3] if ok else "...No. That one's the other one. FOCUS."), 22, UI.GREEN if ok else Color("ff9a7a"))
@@ -2259,7 +2263,7 @@ class Aloud extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
-		frame("OUT LOUD", "%s on a word to SAY it. Two to a line, that's all the breath he's got." % Controls.key("use"))
+		frame("OUT LOUD", "%s on a word to SAY it. Two to a line." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		draw_rect(r, Color("7a4a3a"))
@@ -2375,11 +2379,13 @@ class Form12 extends Mini:
 		draw_rect(Rect2(c + Vector2(-60, 76), Vector2(120, 60)), Color("5ac0b0"))
 		draw_line(c + Vector2(0, 50), c + Vector2(0, 90), skin, 26)
 		Net.Pic._oval(self, c, Vector2(74, 66), skin)
-		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -48 + absf(q - 2) * 8), 5, Color("8a5a90"))
-		for q: float in [-1.0, 1.0]:
-			draw_circle(c + Vector2(q * 28, -8), 22, Color("f2efe6"))
-			if fmod(t, 3.4) < 0.12: draw_circle(c + Vector2(q * 28, -8), 22, skin.darkened(0.12))
-			else: draw_circle(c + Vector2(q * 28 + (0.0 if up else -8.0), -6 + (0.0 if up else 7.0)), 9, Color("2a221e"))
+		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -30 + absf(q - 2) * 8), 5, Color("8a5a90"))
+		for q: float in [-1.0, 1.0]: # two eyes, on stalks, like the one at the desk
+			var e := c + Vector2(q * 34, -96)
+			draw_line(c + Vector2(q * 22, -44), e, skin, 12)
+			draw_circle(e, 21, Color("f2efe6"))
+			if fmod(t, 3.4) < 0.12: draw_circle(e, 21, skin.darkened(0.12))
+			else: draw_circle(e + Vector2(0.0 if up else -8.0, 2.0 if up else 8.0), 9, Color("2a221e"))
 		if up and fmod(t, 0.28) < 0.15: Net.Pic._oval(self, c + Vector2(0, 36), Vector2(13, 8), Color("4a2a4a"))
 		else: draw_line(c + Vector2(-13, 36), c + Vector2(13, 36), Color("4a2a4a"), 4)
 		draw_rect(Rect2(a + Vector2(620, 340), Vector2(240, 86)), Color("4a3a68")); draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))

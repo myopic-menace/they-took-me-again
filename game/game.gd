@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.63.3"
+const VERSION := "0.64.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -223,13 +223,13 @@ func _rows() -> Array:
 	var rows: Array = []
 	if last > 0:
 		var mins := float(G.saved(Saves.file("story", last)).get("seconds", 0.0))
-		rows.append(["Continue" + (": " + Saves.called("story", last) if Saves.all("story").size() > 1 else "") + ("  (%s in)" % Saves.time(mins) if mins >= 60.0 else ""), _continue, 0, "Right where you left it."])
-	rows.append(["New game", _new, 0, "The whole story: Norb, his mother's basement, and a town that's hiding something." + (" It gets a save of its own." if last > 0 else "")])
-	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new), 0, "All of them. One for everybody who plays, or for every time you change your mind."])
+		rows.append(["Continue" + (": " + Saves.called("story", last) if Saves.all("story").size() > 1 else "") + ("  (%s in)" % Saves.time(mins) if mins >= 60.0 else ""), _continue])
+	rows.append(["New game", _new, 0, "It gets a save of its own." if last > 0 else ""])
+	if last > 0: rows.append(["Saved games", func() -> void: Saves.open(self, "story", "SAVED GAMES", _continue, _new)])
 	rows += Extras.rows(self)
-	rows.append(["More to play", more, 0, "A Christmas special, a long morning, and a game night. Each one is by itself."])
-	rows.append(["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."])
-	rows.append(["Quit", func() -> void: leave(), 0, "The game saves by itself."])
+	rows.append(["More to play", more, 0, "Three smaller games, apart from the story."])
+	rows.append(["Settings", func() -> void: settings()])
+	rows.append(["Quit", func() -> void: leave()])
 	return rows
 
 
@@ -275,12 +275,12 @@ class TitlePage extends Mini.Menu:
 
 ## The games beside the story.
 func more() -> void:
-	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special. One snowy night, and a file on Santa. A whole story by itself, about twenty minutes. It spoils nothing."],
-		["decaf", "The Long Morning", _decaf, "Survival. It's 4 AM, the whole town's asleep on its feet, and all you've got is hot coffee. No two mornings are the same. Three difficulties and a best score."]] + Extras.modes(self)
+	var l: Array = [["claus", "The Claus File", _claus, "A Christmas special, about twenty minutes."],
+		["decaf", "The Long Morning", _decaf, "Keep a sleepy town awake with hot coffee."]] + Extras.modes(self)
 	var rows: Array = []
 	for q: Array in l: rows.append([q[1], q[2] if q.size() > 4 else _mode.bind(q[0], q[1], q[2]), 0, q[3]]) # a fifth thing: it has no saves
 	rows.append(["Back", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "sub": "None of them touch the story, or its saves.", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
+	ui.over.add_child(Mini.Menu.new({"head": "MORE TO PLAY", "back": _shut, "rows": rows, "shade": 0.85, "wide": 620}))
 
 
 ## One of them: straight in the first time, and then the list of saves.
@@ -330,7 +330,7 @@ func _claus() -> void:
 	var shut := func() -> void:
 		story.tell("")
 		_shut()
-	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "shade": 0.85, "rows": [["Carry on", func() -> void: G.restore(); _from_title(), 0, "Right where you left it."], ["From the start", func() -> void: _begin_claus(), 0, "This save starts over, and where he'd got to is gone. \"Start a new one\" keeps both."], ["Not now", shut]]}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE CLAUS FILE", "sub": "He was in the middle of something.", "back": shut, "shade": 0.85, "rows": [["Carry on", func() -> void: G.restore(); _from_title()], ["From the start", func() -> void: _begin_claus(), 0, "This save starts over."], ["Not now", shut]]}))
 
 
 ## The Decaf Incident, without the story: how long can he stay up?
@@ -345,7 +345,7 @@ func _decaf() -> void:
 			G.looks["hard"] = str(i)
 			_from_title()])
 	rows.append(["Not now", _shut])
-	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "The whole town's asleep on its feet. Breakfast's at nine. Best so far: %d" % Saves.best("decaf"), "back": _shut, "rows": rows, "at": Settings.decaf_hard, "shade": 0.85}))
+	ui.over.add_child(Mini.Menu.new({"head": "THE LONG MORNING", "sub": "Best so far: %d" % Saves.best("decaf"), "back": _shut, "rows": rows, "at": Settings.decaf_hard, "shade": 0.85}))
 
 
 func _begin_claus() -> void:
@@ -430,49 +430,49 @@ func pause(why := "") -> void:
 		ui.over.z_index = 0
 		_shut()
 	Settings.save()
-	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings(), 0, "Controls, sound, how fast people talk, the picture, and how hard it is."], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut}))), 0, "The last things people said, in case one got away."]]
-	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut}))), 0, "How far along everything is, with a hint for each."])
+	var rows: Array = [["Back to it", back], ["Settings", func() -> void: settings()], ["What was said", func() -> void: ui.over.add_child(_awake(Said.new({"back": _shut}))), 0, "The last things people said."]]
+	if G.did("files") and G.special == "" and G.hero == "Norb": rows.insert(rows.size() - 1, ["What's left to find", func() -> void: ui.over.add_child(_awake(Left.Page.new({"back": _shut})))])
 	if Dossier.on():
 		var with := {"back": _shut}
 		if not held: with["go"] = func(way: Array) -> void:
 			_shut()
 			back.call()
 			lead(way)
-		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with))), 0, "Everybody he's met, and what he's written down about them."])
+		rows.insert(rows.size() - 1, ["The dossier", func() -> void: ui.over.add_child(_awake(Dossier.Page.new(with))), 0, "Everybody he's met."])
 	if busy == 0 and story.cases_open() and Today.ready() and not Today.list().is_empty(): rows.insert(1, ["Today's list", func() -> void: ui.over.add_child(_awake(Today.Page.new({"back": _shut, "go": func(way: Array) -> void:
 		_shut()
 		back.call()
-		lead(way)}))), 0, "Three things to do, the way to each, and what's for supper."])
-	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The little squares in the corner: what each one does, and what clears it."])
-	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far, and what he was in the middle of."])
+		lead(way)}))), 0, "Three things to do."])
+	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "What the squares in the corner mean."])
+	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
 		rows.insert(1, ["Skip this bit", func() -> void:
 			m_.robot = true # it knows how to finish by itself
-			back.call(), 0, "Norb finishes this one by himself, and the story goes on."])
-		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Wider, slower and kinder. Only for this one. The story goes on just the same."])
+			back.call(), 0, "The story goes on just the same."])
+		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Easier, for this one only."])
 	elif story.skippable():
 		rows.insert(1, ["Skip this bit", func() -> void:
 			back.call()
-			story.let_him_by(), 0, "Nobody stops him this time, and the story goes on."])
+			story.let_him_by(), 0, "The story goes on just the same."])
 	if not held and story.now.has("leave"): # something he took on, and can put down
 		rows.insert(1, [story.now.leave[0], func() -> void:
 			back.call()
 			story.now.leave[1].call()])
 	if not held: rows.append(["Title screen", func() -> void:
 		if G.save(true): _shut(); title()
-		else: _not_kept(func() -> void: _shut(); _shut_now(); title()), 0, "It saves first."])
+		else: _not_kept(func() -> void: _shut(); _shut_now(); title())])
 	rows.append(["Quit", func() -> void:
 		if held or G.save(true): leave()
-		else: _not_kept(leave), 0, "It saves first." if not held else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else "The game saves by itself." if not held else "He'll hold that thought. If you quit, it picks up from just before this.", "back": back, "rows": rows})
+		else: _not_kept(leave), 0, "" if not held else "It picks up from just before this."])
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
 
 ## It couldn't be saved, and he's on his way out.
 func _not_kept(out: Callable) -> void:
-	var m := Mini.Menu.new({"head": "IT ISN'T SAVED", "sub": "The disk may be full. If you go now, you'll be back at your last save next time.", "back": _shut, "shade": 0.85, "rows": [["Stay here", _shut], ["Go anyway", out]]})
+	var m := Mini.Menu.new({"head": "IT ISN'T SAVED", "sub": "The disk may be full. Your last save is safe.", "back": _shut, "shade": 0.85, "rows": [["Stay here", _shut], ["Go anyway", out]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -497,30 +497,30 @@ func settings() -> void:
 	var pct := func(k: String, name_: String) -> Array:
 		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
-			Settings.save(), 1, {"music": "The tunes. All the way down is off.", "sound": "Everything that isn't a tune: footsteps, doors, geese."}[k]]
+			Settings.save(), 1, ""]
 	var back := func() -> void:
 		Saves.keep(self)
 		_shut()
 	var sure := [0] # asked, and then done
 	var m := Mini.Menu.new({"head": "SETTINGS", "shade": 0.8, "back": back, "rows": [
-		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "Every button, on a controller and a keyboard. You can move any of them."],
-		[func() -> String: return "Text: " + ("large" if Settings.large else "as it comes"), func(_w: int) -> void: Settings.large = not Settings.large; Settings.save(), 1, "Bigger words everywhere, and pages that fill the screen."],
+		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "See and change every button."],
+		[func() -> String: return "Text: " + ("large" if Settings.large else "regular"), func(_w: int) -> void: Settings.large = not Settings.large; Settings.save(), 1, ""],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
-		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up. Hold %s to hurry a whole talk along. Each save keeps its own." % Controls.key("use")],
-		[func() -> String: return "Button hints: " + ["while they're new", "always", "never"][Settings.hints], func(way: int) -> void: Settings.hints = posmod(Settings.hints + way, 3); Settings.save(), 1, "What each button does, along the bottom. \"While they're new\" brings them back if you stand still for a bit."],
-		[func() -> String: return "Green arrow: " + ("on" if Settings.arrow else "off"), func(_w: int) -> void: Settings.arrow = not Settings.arrow; Settings.save(), 1, "Off, and you find your own way by the map (%s). It still shows where there's no map to go by." % Controls.key("map")],
-		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "With one press, he runs until he stops walking. Each save keeps its own."],
-		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, "Thunder, bonks and abductions, in a controller."],
-		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
-		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1, "A dark line around people and things, so they stand out."],
-		[func() -> String: return "Smoothness: " + {30: "30 a second (best for the battery)", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "as smooth as it goes"}.get(Settings.speed, "as smooth as it goes"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1, "Pictures a second. Fewer is easier on a battery."],
-		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1] + " Change it any time. Each save keeps its own."],
-		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1, "Off puts the game in a window."],
-		[func() -> String: return "Shakes and flashes: " + ("on" if Settings.jolts else "soft"), func(_w: int) -> void: Settings.jolts = not Settings.jolts; Settings.save(), 1, "Soft keeps the picture still, and turns bright flashes down."],
+		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "Hold %s to hurry any talk along." % Controls.key("use")],
+		[func() -> String: return "Button hints: " + ["while they're new", "always", "never"][Settings.hints], func(way: int) -> void: Settings.hints = posmod(Settings.hints + way, 3); Settings.save(), 1, "Stand still for a bit, and they come back."],
+		[func() -> String: return "Green arrow: " + ("on" if Settings.arrow else "off"), func(_w: int) -> void: Settings.arrow = not Settings.arrow; Settings.save(), 1, "Off: find your way by the map (%s)." % Controls.key("map")],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "One press: he runs until he stops walking."],
+		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, ""],
+		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, ""],
+		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1, "A dark line around people and things."],
+		[func() -> String: return "Smoothness: " + {30: "30 a second", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "as smooth as it goes"}.get(Settings.speed, "as smooth as it goes"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1, "Lower saves battery."],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
+		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1, ""],
+		[func() -> String: return "Shakes and flashes: " + ("on" if Settings.jolts else "soft"), func(_w: int) -> void: Settings.jolts = not Settings.jolts; Settings.save(), 1, ""],
 		[func() -> String: return ["Reset this page", "Reset it all? Press again", "Done. It's how it came"][sure[0]], func() -> void:
 			sure[0] = mini(sure[0] + 1, 2)
-			if sure[0] == 2: Settings.fresh(), 0, "Every setting here goes back to how it came. Your buttons and your saved games stay as they are."],
-		["About", func() -> void: ui.over.add_child(_awake(About.new({"back": _shut}))), 0, "What it's made with."],
+			if sure[0] == 2: Settings.fresh(), 0, "Your buttons and saved games stay as they are."],
+		["About", func() -> void: ui.over.add_child(_awake(About.new({"back": _shut})))],
 		["Done", back]]})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
@@ -733,7 +733,7 @@ func _let_go(dt: float) -> void:
 ## themselves has "out" on them.
 func somebody_moves() -> bool:
 	for p: Variant in place.folk.values():
-		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and not p.has_meta("out") and p.position.distance_to(norb.position) < 25.0 \
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and (p.has_meta("called") or not _abroad.has(p.get_instance_id()) and not p.has_meta("out")) and p.position.distance_to(norb.position) < 25.0 \
 				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
 	return false
 
@@ -1137,11 +1137,37 @@ func cam_back(zoom := 0.0) -> void:
 	stage.want_zoom = zoom if zoom > 0.0 else _closeness()
 
 
+## Somebody who's called over from the other end of town does the part that nobody can see all at once. He's not kept standing there for it.
+func _from_near(p: Person, way: PackedVector3Array) -> PackedVector3Array:
+	const NEAR := 14.0
+	var far := 0.0
+	for i in way.size(): far += way[i].distance_to(way[i - 1] if i > 0 else p.position)
+	if far < NEAR or place._img.is_empty() or place.seen(p.position): return way
+	var at := p.position
+	var start := at
+	var left := way
+	for i in way.size():
+		while at.distance_to(way[i]) > 0.5:
+			at = at.move_toward(way[i], 0.5)
+			if place.seen(at) or at.distance_to(norb.position) < 5.0:
+				p.position = start
+				return left
+			start = at
+			left = way.slice(i)
+		at = way[i]
+	p.position = start
+	return left
+
+
 ## Walks somebody somewhere and comes back when they are there.
 func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 	var b: Vector3 = place.spots[to] if to is String else to
 	var here := place
-	for q in place.path(p.position, b):
+	var way := place.path(p.position, b)
+	if busy > 0:
+		way = _from_near(p, way)
+		p.set_meta("called", true)
+	for q in way:
 		while is_instance_valid(p) and p.position.distance_to(q) > 0.08:
 			var dt := get_process_delta_time()
 			var d := q - p.position
@@ -1153,12 +1179,13 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 				return
 	if is_instance_valid(p):
 		p.speed = 0.0
+		p.remove_meta("called")
 		if face > -900.0:
 			p.turn(deg_to_rad(face))
 
 
-func face(a: Person, b: Node3D) -> void:
-	if a and b:
+func face(a: Variant, b: Variant) -> void: # either may have gone home by now
+	if is_instance_valid(a) and is_instance_valid(b):
 		a.face_to(b.global_position)
 
 
@@ -1471,6 +1498,7 @@ func _process(dt: float) -> void:
 	_quiet = 0.0 if tied() else _quiet + dt
 	if G.due and _quiet > 0.2 and not midway(): G.save(true)
 	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
 	if not tied():
@@ -1921,6 +1949,6 @@ func photo() -> void:
 		ui.toast("Photo %d of 3" % G.photos.size() if three else "Oddity %d of %d" % [G.photos.size(), Story.ODDITIES.size()], Story.ODDITIES[hit], UI.AMBER)
 		if not three and G.photos.size() < 6 and not G.looked.has("own_photos"):
 			G.looked["own_photos"] = true
-			ui.toast("Your own photos", "They go in the coat (%s), and they dry on a line in the basement. People count too." % Controls.key("bag"))
-		bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
+			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
+		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my THUMB.", "That's a good one. That's EVIDENCE.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was MINE."]))
 		story.photographed(hit)

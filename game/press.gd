@@ -162,7 +162,7 @@ class Slides extends Mini:
 		elif Mini.pressed(e) and clock > 0.12: _land()
 
 	func _draw() -> void:
-		frame("FIRST SLIDE, PLEASE", "Left and right to change the slide. %s when it's the one he means. Hurry: he's already TALKING." % Controls.key("use"))
+		frame("FIRST SLIDE, PLEASE", "Left and right: change the slide. %s when it's the one he means." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 300))
 		draw_rect(r, Color("161a2c"))
 		draw_colored_polygon(PackedVector2Array([r.position + Vector2(400, 300), r.position + Vector2(440, 300), r.position + Vector2(630, 20), r.position + Vector2(210, 20)]), Color(1, 0.95, 0.8, 0.07))

@@ -202,7 +202,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"gt_hen": func() -> void:
 				g.stage.want_zoom = 6.5
-				await talk([["Norb", "..."], ["Norb", "That's a chicken. That's a chicken at a DESK."], [null, "cluck"], ["Norb", "She's got GLASSES. She's doing the PAYROLL."]])
+				await talk([["Norb", "...That's a chicken. That's a chicken at a DESK."], [null, "cluck"], ["Norb", "She's got GLASSES. She's doing the PAYROLL."]])
 				g.stage.want_zoom = Game.ZOOM.plant
 				_knows("gt_hen"),
 			"gt_vat": func() -> void:
@@ -299,7 +299,7 @@ func _sauce() -> void:
 	await g.play(Mix.new())
 	var br: Person = g.place.folk["Brad"]
 	await talk([["Mr. Batterby", "That's it! That's a SEVEN! I haven't tasted a Seven like that since I had both hips!"], ["Brad", "Okay, this is ridiculous. \"Honest mustard.\" It's condiments, people. Watch. I'll debunk it LIVE."],
-		[func() -> void: br.pose = "hold"], [null, "munch"], ["Norb", "He drank the NINETEEN!"], [func() -> void: br.pose = "stand"], ["Brad", "See? Nothing. I feel completely... I've seen a UFO."], ["Norb", "WHAT?"],
+		[func() -> void: br.pose = "hold"], [null, "munch"], ["Norb", "He drank the NINETEEN!"], [func() -> void: br.pose = "stand"], ["Brad", "See? Nothing. I feel completely... I've seen a UFO."], ["Norb", "What?"],
 		["Brad", "I've seen THREE. One of them WAVED. I went home and made a forty minute video saying it was a bird. I cried the whole way through. I cut that bit."],
 		["Brad", "I read all your posts, Norb. ALL of them. The one about the toaster was BEAUTIFUL."], [func() -> void: br.pose = "panic"], ["Brad", "Why am I SAYING this? I've got LIFTS in my shoes! I don't know what \"debunk\" MEANS!"], [null, "whoosh"],
 		[func() -> void:
@@ -309,7 +309,7 @@ func _sauce() -> void:
 		tw.tween_property(br, "position", Vector3(68.0, 0, 40.0), 0.9)
 		await tw.finished
 		g.place.drop("Brad")],
-		["Norb", "..."], ["Norb", "Will he remember any of that?"], ["Mr. Batterby", "Every word."], ["Norb", "I'd like a small jar. To go."], ["Mr. Batterby", "No."], [null, "pop"], ["Norb", "An EGG just rolled out of your collar."], ["Mr. Batterby", "That's my lunch."], ["Norb", "It's WARM."], ["Mr. Batterby", "I like a warm lunch."],
+		["Norb", "Will he remember any of that?"], ["Mr. Batterby", "Every word."], ["Norb", "I'd like a small jar. To go."], ["Mr. Batterby", "No."], [null, "pop"], ["Norb", "An EGG just rolled out of your collar."], ["Mr. Batterby", "That's my lunch."], ["Norb", "It's WARM."], ["Mr. Batterby", "I like a warm lunch."],
 		["Norb", "He stops before he answers. EVERY time. He tips his head, like somebody's TELLING him. It's the hat. They're running him from the HAT."]])
 	g.loose()
 	s.done("gt_mixed")
@@ -322,7 +322,7 @@ func _shapes() -> void:
 	g.norb.face_to(g.place.folk["Mr. Batterby"].position)
 	await talk([["Norb", "Mr. Batterby. I've got to say something. I've got CHARTS."], ["Norb", "They're getting SHORTER. When I was nine, a tender was three thumbs long. I measured. Now it's TWO. Where's the other THUMB?"],
 		["Mr. Batterby", "That's the mold, right there. 1961. It's never been touched. Go on. Measure it."], ["Norb", "One thumb. Two thumbs. See? TWO."], ["Mr. Batterby", "And how big was your thumb, my boy? When you were nine?"],
-		["Norb", "..."], ["Norb", "...Oh, no."], ["Norb", "I've got a nine part SERIES about this."], ["Mrs. Hendershot", "This line's a disgrace, Crispin. Give me that clipboard. I'm staying till five."],
+		["Norb", "...Oh, no."], ["Norb", "I've got a nine part SERIES about this."], ["Mrs. Hendershot", "This line's a disgrace, Crispin. Give me that clipboard. I'm staying till five."],
 		["Mr. Batterby", "Well! That's the tour! Mind the step! Don't go through that door."], ["Norb", "What's through that door?"], ["Mr. Batterby", "Nothing. It's a wall. It's a wall with a handle."], [null, "cluck"], ["Norb", "That was your HAT again."], ["Mr. Batterby", "No, my boy. That one was the wall."]])
 	await g.ui.fade(1.0, 0.3)
 	g.place.drop("Mr. Batterby")
@@ -353,7 +353,7 @@ func _offer() -> void:
 	Sound.play("cluck")
 	await say("Mr. Batterby", "She says you're the first who ever got this far. The rest went home with a mug.")
 	await say("Mr. Batterby", "She's tired, my boy. She'd like somebody to take it on. The river. The vault. Every tender you can eat, forever and ever.")
-	await say("Norb", "FOREVER?")
+	await say("Norb", "Forever?")
 	await say("Mr. Batterby", "You'd just have to live here. And never tell a soul what's in them. Here's the key.")
 	if g._robot: s.right = 0
 	var i := await g.ask(["Take the key", "\"This is going on the FORUM.\"", "\"I've got to get home.\""])
@@ -379,7 +379,7 @@ func _offer() -> void:
 	g.norb.pose = "cheer"
 	await g.wait(1.0)
 	g.norb.pose = "stand"
-	await say("Norb", "...It's gold. Is it REAL gold?")
+	await say("Norb", "...It's gold. Is it real gold?")
 	await say("Mr. Batterby", "It's batter. Don't wear it in the rain.")
 	g.hush()
 	d.queue_free()

@@ -10,7 +10,7 @@ extends RefCounted
 ## Extras.box("standin"): <job>: {"grade", "stars" (the most), "best" (in points), "runs", "paid" (when), "had" [twists]},
 ## "broken" {who: 1}, "mats" {who: how often}, "talk" [[who, words, when]], "met" [jobs]
 
-const NEWS := {"standin": {"when": ["card", 10], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost and found. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
+const NEWS := {"standin": {"when": ["card", 7], "in": "pudding", "thing": "si_papers", "say": ["Somebody's got to do it", "The paper route, the crossing, and the lost and found. They're all short of a person. I'm a PERSON."], "c": "9ad07a"}}
 const KEEPS := ["standin"]
 const HATS := [["si_cap", "The Regional Cap", "It says \"PRESS\". You're not supposed to press it. I've PRESSED it.", "won"]]
 const MEDALS := {"si_three": ["Pillar Of The Community", "Three stars, three jobs, no contract. That's called being a FREELANCER.", "Get three stars at each of the jobs he stands in for."],

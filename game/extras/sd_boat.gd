@@ -132,7 +132,7 @@ static func use(s: Story, id: String) -> bool:
 static func _first(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "Somebody's thrown out a painting. It's a boat."], ["Norb", "..."], ["Norb", "It BLINKED at me."]])
+	await g.talk([["Norb", "Somebody's thrown out a painting. It's a boat."], ["Norb", "It BLINKED at me."]])
 	var ok := await _glass(g, 0, 0)
 	if not ok:
 		g.loose()
@@ -160,8 +160,8 @@ static func _look(s: Story, i: int) -> void:
 	await g.talk([[], [["Norb", "He's waving. There's no one in front of him. There's only ME."]], [["Norb", "He's not looking at me. He's got a MAP. He's looking for somewhere."]], [["Norb", "\"300 MAPLE STREET.\""], ["Norb", "That's MY house."]]][n])
 	match i: # and whoever works there
 		1: await g.talk([["Norb", "Who hung this up?"], ["Odessa", "That? Came in the mail. No sender."], ["Norb", "When?"], ["Odessa", "Baby, it was here before the WALL was."]])
-		2: await g.talk([["Norb", "Who's in charge of the painting?"], ["Roberta", "It's on the inventory. \"Item 40. Wall, with boat.\""], ["Norb", "How many people does it SAY?"], ["Roberta", "It says \"boat\", hon. If there's people on it, they never filled out a form."]])
-		3: await g.talk([["Loretta", "Isn't it pretty? Everybody looks at it while they wait."], ["Norb", "How long's it been a BOAT?"], ["Loretta", "Hm?"], ["Loretta", "You know, that's funny. It used to be a bowl of fruit."]])
+		2: await g.talk([["Norb", "Who's in charge of the painting?"], ["Roberta", "It's on the inventory. \"Item 40. Wall, with boat.\""], ["Norb", "How many people does it say?"], ["Roberta", "It says \"boat\", hon. If there's people on it, they never filled out a form."]])
+		3: await g.talk([["Loretta", "Isn't it pretty? Everybody looks at it while they wait."], ["Norb", "How long's it been a boat?"], ["Loretta", "Hm?"], ["Loretta", "You know, that's funny. It used to be a bowl of fruit."]])
 	for j: int in [1, 2, 3]: if not seen(j): g.place.remove("sd_bo%d" % j) # and it's nearer in the others now
 	people(g.place)
 	Sides.found(g, SIDE.id, ["", "Seven people on a boat, and one of them's waving. At ME.", "Suitcases, and a map. They're not looking at the view. They're coming to STAY.", "That's all three. And the last one's in a private home. \"300 MAPLE STREET.\" That's OURS."][n])
@@ -184,7 +184,7 @@ static func _home(s: Story) -> void:
 	g.norb.face_to(Vector3(MAT[0], 0, MAT[1]))
 	Sound.play("creak", -4.0)
 	await g.wait(2.4)
-	await g.talk([["Norb", "..."], ["Norb", "They took them OFF."]])
+	await g.talk([["Norb", "...They took them OFF."]])
 	await g.wait(0.8)
 	await g.talk([["Mom", "Norbert? Did you use all the towels?"]])
 	await g.wait(0.6)

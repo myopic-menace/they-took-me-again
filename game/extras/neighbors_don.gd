@@ -163,12 +163,12 @@ class Chair extends Mini:
 				draw_rect(Rect2(at + Vector2(-22, -6), Vector2(44, 7)), Color("8a6a2a"))
 
 	func _draw() -> void:
-		frame("SITTING IN FOR DON", "%s and %s to choose, %s to say it. Don't EXPLAIN anything." % [Controls.key("left"), Controls.key("right"), Controls.key("use")])
+		frame("SITTING IN FOR DON", "%s to choose, %s to say it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 330))
 		draw_rect(r, Color("9cc4d8"))
 		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 180)), Color("6a9a4e"))
-		for i in 24: draw_rect(Rect2(r.position + Vector2(i * 37 + 4, 106), Vector2(26, 52)), Color("e8e4d8")) # a fence
+		for i in 24: draw_rect(Rect2(r.position + Vector2(i * 37 + 1, 106), Vector2(24, 52)), Color("e8e4d8")) # a fence
 		draw_rect(Rect2(r.position + Vector2(0, 122), Vector2(876, 8)), Color("e8e4d8"))
 		# Don, as far as anybody knows
 		draw_rect(Rect2(r.position + Vector2(432, 34), Vector2(12, 40)), Color("8a6a4a"))

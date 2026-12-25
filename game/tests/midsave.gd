@@ -24,7 +24,7 @@ func _process(_dt: float) -> void:
 	if is_instance_valid(g.game_on) and not g.game_on.ended: g.game_on.robot = true
 	for down: bool in [true, false]:
 		var e := InputEventJoypadButton.new()
-		e.button_index = JOY_BUTTON_A if Engine.get_process_frames() % 12 > 0 or g.ui.over.get_child_count() == 0 else JOY_BUTTON_B
+		e.button_index = JOY_BUTTON_A if Engine.get_process_frames() % 12 > 0 or g.ui.over.get_child_count() == 0 or is_instance_valid(g.game_on) else JOY_BUTTON_B
 		e.pressed = down
 		Input.parse_input_event(e)
 
@@ -54,7 +54,7 @@ func through(what: String, scene: Callable, part: Callable) -> void:
 		if n % 5 == 0 and part.call(): half = true
 	pressing = false
 	check(over[0], what + " ends")
-	if not over[0]: print("busy %d, %s, paused %s, over %s, talk %s, place %s, step %s" % [g.busy, g.playing, get_tree().paused, g.ui.over.get_children(), g.ui.talk.visible, g.place.key, G.step_id])
+	if not over[0]: print("busy %d, %s, paused %s, over %s, talk %s, place %s, step %s" % [g.busy, g.playing, get_tree().paused, g.ui.over.get_children().map(func(c: Node) -> String: return c.get_script().resource_path + " " + str(c.get("o")).left(200) if c.get_script() else ""), g.ui.talk.visible, g.place.key, G.step_id])
 	check(not half, what + ": stopping halfway doesn't leave half of it")
 	await secs(1.0)
 	check(not G.due, what + ": and it's saved when it's over")
@@ -96,6 +96,23 @@ func _ready() -> void:
 	await file.use(s, "sd_st2")
 	pressing = false
 	check(sub.get("line", false), "a save that lost it gets it back, at any stud")
+	# a long one, start to finish, by somebody pressing buttons: every step's in the save when it's over, and not before
+	G.hour = 11.0
+	g.set_hour(11.0, true)
+	Sides.put("sd_inch", Sides.WAITING)
+	Sides.sub("sd_inch").clear()
+	SdInch.people(g.place)
+	G.save(true)
+	for q: Array in [["at", "sd_in_strip", "strip", Vector3(33.7, 0, 62)], ["stick", "sd_in_marks", "marks", Vector3(15.8, 0, 32.1)], ["strip", "sd_in_strip", "stick", Vector3(33.7, 0, 62)], ["craig", "sd_in_hoops", "hoops", Vector3(-97.6, 0, 35.6)], ["arnie", "@Arnie", "ball", Vector3(-94.1, 0, -28)],
+			["sort", "@" + SdInch.JAN, "field", g.place.spots.cv_field], ["gate", "sd_in_gate", "gate", Vector3(281, 0, 163)], ["fire", "@" + SdInch.GLAD, "fire station", g.place.spots.cv_fire], ["court", "@" + SdInch.DALE, "steps", g.place.spots.cv_court], ["horse", "sd_in_bench", "bench", Vector3(135, 0, 27.5)], ["done", "sd_in_marks", "marks again", Vector3(15.8, 0, 32.1)]]:
+		Sides.nip(g, q[3])
+		if G.hour > 17.0: g.set_hour(11.0, true)
+		var in_it := func() -> bool:
+			var at := int(kept("extra/sides/at/sd_inch"))
+			return at > Sides.WAITING if q[0] == "at" else at == Sides.DONE if q[0] == "done" else kept("extra/sides/sd_inch/" + q[0]) != null or kept("extra/sides/sd_inch/west/" + q[0]) != null
+		await through("inches, the " + q[2], func() -> void: await s.use(q[1]), func() -> bool: return g.busy > 0 and in_it.call())
+		check(in_it.call(), "and the save's got it")
+	check(G.saved().extra.get("purse", {}).get("cash", 0) >= 25, "and what he got for it")
 	# the log at Number 7
 	G.save(true)
 	await through("the log", func() -> void: await Homes._finale(s), func() -> bool: return kept("extra/homes/done_sev") != null and "watchfedora" not in G.saved().owned)

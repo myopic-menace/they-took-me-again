@@ -265,6 +265,7 @@ static func people(p: Place) -> void:
 ## Puts everybody where they are this turn, but only where he can't see it happen.
 ## Whether somebody can go where the time of day wants him: not if he's in the middle of anything with Norb.
 static func off_duty(g: Game, w: String) -> bool:
+	if _cast(g, w): return false
 	if g.story.goal_id() == "@" + w or (g.story.now.get("on", {}) as Dictionary).has("@" + w): return false
 	if Petty.on() and Petty.wants("@" + w): return false
 	for c: Dictionary in Cases.LIST:
@@ -275,9 +276,13 @@ static func off_duty(g: Game, w: String) -> bool:
 	return true
 
 
+## The story's put them where they are, and it may be about to call them over.
+static func _cast(g: Game, w: String) -> bool: return g.place.folk.has(w) and g.place.folk[w].has_meta("cast")
+
+
 ## Nobody wanders off who's wanted for something.
 static func free_to_go(g: Game, w: String) -> bool:
-	return g.story.goal_id() != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
+	return not _cast(g, w) and g.story.goal_id() != "@" + w and g.story.case_at("@" + w) == "" and not (g.story.now.get("on", {}) as Dictionary).has("@" + w)
 
 
 ## He's only just come in, so they can go straight where they'd be by now.
@@ -573,3 +578,27 @@ static func robot(g: Game) -> void:
 	await sorry(s, "Dot")
 	s.right = -1
 	if likes("Dot") < -2: push_error("ROBOT FAILED: Dot's still cross")
+	await _called_over(g)
+
+
+## Payday, with Kiran out for some air at the far end of town. He's got to be at the diner, and if he isn't, he's got to get there.
+static func _called_over(g: Game) -> void:
+	var s := g.story
+	var was := [G.step, s.now, G.flags.duplicate()]
+	s.now = s.steps[s.index("paid")]
+	G.step = s.index("paid")
+	G.flags.erase("paid")
+	G.flags.erase("bought")
+	s.people("pudding")
+	var k: Person = g.place.folk["Kiran"]
+	if free_to_go(g, "Kiran") or off_duty(g, "Kiran"): push_error("ROBOT FAILED: Kiran can walk out on payday")
+	k.position = Vector3(OUT.Kiran[0][0], 0, OUT.Kiran[0][1])
+	g.norb.position = g.place.nearest_free(Vector3(13.6, 0, 57.6))
+	var way := g._from_near(k, g.place.path(k.position, g.norb.position))
+	var far := 0.0
+	for i in way.size(): far += way[i].distance_to(way[i - 1] if i > 0 else k.position)
+	if far > 40.0: push_error("ROBOT FAILED: Kiran's got %d m to walk, with everybody waiting" % far)
+	G.step = was[0]
+	s.now = was[1]
+	G.flags = was[2]
+	s.people("pudding")
