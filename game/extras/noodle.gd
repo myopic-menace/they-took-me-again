@@ -229,7 +229,7 @@ static func clear_out(p: Place, where: Rect2) -> void:
 			p._trees.erase(n)
 			for id: String in p.things.keys():
 				if p.things[id].node == n: p.things.erase(id)
-			n.queue_free()
+			n.free()
 			break
 	_wanted.clear()
 
@@ -270,10 +270,14 @@ static func _pickle(p: Place) -> void:
 	p.put("nk_stand", at.x + 4.0, at.y + 8.0, 0, {}, _look("nk_stand", "An empty shelf"))
 	_lay(p, "nk_birds", 14.0, z + 8.6, 4.4, {}, _look("nk_birds", "Flamingos", {"reach": 2.1}))
 	_lay(p, "nk_paint", -2.0, z + 8.9, 4.2, {}, _look("nk_paint", "A painted deck", {"reach": 2.5, "free": true}), 0, 3.0)
+	p.block(Vector3(-2.0, 0, z + 8.9), Vector3(0.5, 1, 0.5)) # the stool, and the sign
+	p.block(Vector3(-0.25, 0, z + 10.2), Vector3(0.6, 1, 0.2))
 	_lay(p, "couch", 73.1, z + 7.6, 5.0, {"c": "8a5a7a"}, {"id": "nk_couch", "name": "The couch", "look": "It's a nice couch. It's got a very good view of two houses it isn't in.", "reach": 1.2})
 	_lay(p, "nk_mower", 66.0, z + 9.0, 5.4, {}, _look("nk_mower", "A lawn mower", {"reach": 2.5, "free": true}), 0, 3.4)
+	p.block(Vector3(66.0, 0, z + 9.0), Vector3(0.25, 1, 0.25)) # the post, and the mower, but not the grass
+	p.block(Vector3(67.2, 0, z + 9.6), Vector3(0.7, 1, 0.9))
 	_room(99.8, z + 7.6, 6.0)
-	p.put("lawnchair", 99.0, z + 7.7, 180, {}, {"free": true})
+	p.put("lawnchair", 99.0, z + 7.7, 180)
 	_lay(p, "nk_half", 115.0, z + 8.6, 1.4, {}, {"id": "nk_half", "name": "Something small, by a stump", "look": "It's a front door. It's as big as a playing CARD.", "reach": 1.2}, 40)
 	_lay(p, "nk_gate", -20.0, z + 8.2, 2.4, {}, _look("nk_gate", "A gate", {"reach": 1.7}), 0, 2.6)
 	_lay(p, "nk_saw", -9.6, z + 8.6, 4.4, {}, _look("nk_saw", "A seesaw", {"reach": 2.2}))
@@ -341,7 +345,7 @@ static func _changed(p: Place) -> void:
 	_swap(p, "nk_pickle", "nk_pickle", at.x + 7, at.y + 6.5, {}, {"name": "The balloon", "free": true, "reach": 0.0, "y": 12.6})
 	big_things(p).nk_pickle.node.rotation.y = deg_to_rad(45 if num("face") else 225)
 	_swap(p, "nk_jar", "nk_jar", 101.6, z + 7.6, {"open": num("jar")}, {"name": "THE JAR", "reach": 1.2})
-	_swap(p, "nk_parcel", "nk_parcel", 114.2 if num("gave") else 114.21, z + 8.5, {"here": num("gave")}, {"name": "The parcel", "free": true, "reach": 0.0})
+	_swap(p, "nk_parcel", "nk_parcel", 114.2 if num("gave") else 114.21, z + 8.5, {"here": num("gave")}, {"name": "The parcel", "reach": 0.0})
 
 
 static func _clear() -> void:
@@ -793,6 +797,9 @@ static func robot(g: Game) -> void:
 	_all_out(g)
 	for q: Array in p.get_meta("lf_bays", []):
 		if absf(q[1] - edge("n") - 5.0) < 1.0 and q[0] > -66.0 and q[0] < 120.0 or absf(q[1] - edge("p") - 5.0) < 1.0 and q[0] > -24.0 and q[0] < 120.0: bad.call("there's a parking space at %s" % [q])
+	for q: Array in [["the mower", 67.2, 9.6], ["the chair", 99.0, 7.7], ["the stool", -2.0, 8.9]]:
+		if not p.hits(Vector3(q[1], 0, edge("p") + q[2]), 0.2): bad.call("he walks through %s" % q[0])
+	if p.path(g.norb.position, p.nearest_free(p.folk.Connie.position)).is_empty(): bad.call("he can't get to Connie")
 	# there and back again, and nobody walks through anything
 	for who: String in WALKERS:
 		if not crew.has(who): bad.call("%s isn't out" % who); continue
