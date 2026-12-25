@@ -103,6 +103,14 @@ func _ready() -> void:
 			for i in 60: m.step(0.05)
 			m.points = 4200
 			m.shots = [Vector2(440, 330)]
+		if w.begins_with("turns:"): # part of the way through
+			for i in 90: m.step(0.05)
+			if m is Turns.Who:
+				for i in 3 if w.ends_with("+") else 1: m.auto()
+			elif m is Turns.Sink: m.auto(); m.t += 0.4
+			elif m is Turns.Order:
+				m.row = [0, 1, 3, 2, 4].slice(0, m.row.size()); m.check()
+				for i in 90: m.step(0.05)
 		for k in 6: await get_tree().process_frame
 		m.queue_redraw()
 		await RenderingServer.frame_post_draw

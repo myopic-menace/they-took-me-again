@@ -706,7 +706,7 @@ static func _jar(g: Game, n: int) -> void:
 
 static func _open(g: Game) -> void:
 	var her := g.place.folk.has("Connie")
-	await g.talk([["Norb", "Everybody's gone LEFT. \"Lefty loosey.\" That's what THEY want you to think."], ["Norb", "So I'm going RIGHT."]])
+	await g.talk([["Norb", "Everybody's gone LEFT. \"Lefty loosey.\" Who BENEFITS from that?"], ["Norb", "So I'm going RIGHT."]])
 	Sound.play("pop")
 	put("jar", 1)
 	_changed(g.place)

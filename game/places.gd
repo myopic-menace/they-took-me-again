@@ -221,7 +221,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("scope", 3.6, 29.4, 20, {}, u("scope", "My telescope", "Two mugs and a drainpipe. NASA's got one that's bigger. They've got more MUGS."))
 	p.put("bin", 7.4, 33.4, 0, {}, u("normbin", "Trash can", "Mom sorted the recycling. The cans go back years. They tell a story. It's a thirsty one."))
 	p.put("bin", 6.7, 33.4, 0, {"c": "4a6a8a"})
-	p.spots.merge({"porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})
+	p.spots.merge({"exmat": Study.MAT + Vector3(0, 0, 0.3), "porch": Vector3(11.5, 0, 35.2), "hall": Vector3(9.9, 0, 26.8), "yard": Vector3(5.2, 0, 29.6), "momroom": Vector3(14.6, 0, 26.2), "kitchen": Vector3(18.6, 0, 30.4), "living": Vector3(12.0, 0, 31.6), "table": Vector3(17.6, 0, 32.4), "roof": Vector3(14.0, 0, 29.0)})
 
 
 static func _hendershots(p: Place) -> void:

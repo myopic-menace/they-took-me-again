@@ -431,7 +431,7 @@ func _paverly() -> void:
 	await say("Mr. Paverly", "You know what? Fine. I never even LIKED paving. It was Dad's thing. \"One day, son, all this will be flat.\"")
 	await say("Mr. Paverly", "I just like it when there's a hole, and then there isn't one.")
 	await say("Norb", "...")
-	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got forty one POTHOLES.")
+	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four POTHOLES. I've fallen in every one.")
 	await say("Mr. Paverly", "Forty ONE?")
 	await say("Norb", "Nobody's touched them since 1996. There's one on Elm with a FISH in it.")
 	p.pose = "stand"

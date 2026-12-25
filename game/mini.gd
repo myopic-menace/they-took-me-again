@@ -431,6 +431,9 @@ class Eyes extends Mini:
 
 	func matters() -> int: return 2
 
+	## Whose eyes they are is up to whoever asks: what else there is to look at, and what goes through his head.
+	func pulls() -> Array: return o.get("pulls", PULLS)
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -444,13 +447,13 @@ class Eyes extends Mini:
 			held = true
 			warn = 0.35
 			next = randf_range(1.6, 2.6) + warn
-			word = (word + randi_range(1, PULLS.size() - 1)) % PULLS.size()
+			word = (word + randi_range(1, pulls().size() - 1)) % pulls().size()
 			pull = Vector2.from_angle(randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
 		gaze += (Controls.stick() * 285.0 + (pull if warn <= 0.0 else Vector2.ZERO)) * dt
 		gaze = gaze.limit_length(260.0)
 		var good := gaze.length() < 74.0
 		if not good: held = false
-		fill = clampf(fill + (dt * 0.115 if good else -dt * 0.05), 0.0, 1.0)
+		fill = clampf(fill + (dt * 0.115 * float(o.get("fast", 1.0)) if good else -dt * 0.05), 0.0, 1.0)
 		if fill >= 1.0:
 			Sound.play("win")
 			end(1.0, 0.8)
@@ -462,14 +465,14 @@ class Eyes extends Mini:
 			gaze = (gaze + e.relative * 0.7).limit_length(260.0)
 
 	func _draw() -> void:
-		frame("EXPERIMENT 1: MAKE EYE CONTACT", "%s: hold the ring on his eyes. Do not look at %s." % [Controls.key("move"), PULLS[word]])
+		frame(o.get("title", "EXPERIMENT 1: MAKE EYE CONTACT"), "%s: hold the ring on his eyes. Do not look at %s." % [Controls.key("move"), pulls()[word]])
 		var c := area.get_center() + Vector2(0, -14)
-		var skin := Color("a48cc4")
+		var skin := Color(o.get("skin", "a48cc4"))
 		var body := PackedVector2Array()
 		for i in 33:
 			var q := c + Vector2(0, 215) + Vector2.from_angle(PI + PI * i / 32.0) * 190
 			body.append(Vector2(q.x, minf(q.y, area.end.y - 76)))
-		draw_colored_polygon(body, skin.darkened(0.25))
+		draw_colored_polygon(body, Color(o.shirt) if o.has("shirt") else skin.darkened(0.25))
 		draw_circle(c + Vector2(0, 50), 150, skin)
 		for s: float in [-1.0, 1.0]:
 			var e := c + Vector2(s * 84, -30)
@@ -496,8 +499,9 @@ class Eyes extends Mini:
 		if not ended and pull != Vector2.ZERO: # where it's pulling from, a moment before it does
 			var out := (c + pull.normalized() * Vector2(330, 190)).clamp(area.position + Vector2(90, 122), area.end - Vector2(90, 96))
 			var big := maxf(0.0, warn) * 22.0
-			shout(out, PULLS[word].to_upper(), 23 + int(big), UI.AMBER, Kit.title)
-		middle(Vector2(area.get_center().x, area.end.y - 48), THOUGHTS[int(t / 3.2) % THOUGHTS.size()], 23, UI.TEXT, Kit.hand)
+			shout(out, pulls()[word].to_upper(), 23 + int(big), UI.AMBER, Kit.title)
+		var l: Array = o.get("thoughts", THOUGHTS)
+		middle(Vector2(area.get_center().x, area.end.y - 48), l[int(t / 3.2) % l.size()], 23, UI.TEXT, Kit.hand)
 
 
 # ================================================================ timing: trust falls, sandwiches, high fives

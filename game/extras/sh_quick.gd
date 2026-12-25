@@ -27,7 +27,7 @@ const MEDALS := {"sh_pocket": ["Deep Pockets", "Six new pockets. I'm not carryin
 	"sh_cans": ["No Label Needed", "Ten cans. Nobody knew. I went in first. That's called LEADERSHIP.", "Open ten cans with no labels from Leftover War."],
 	"sh_lineup": ["The Usual Sausages", "Eight cases closed, and no parking. That's how it's DONE, Sheriff.", "Settle eight arguments at Prime Suspects."],
 	"sh_mail": ["Sort Of Addressed", "Every one of them got where it was going. People KNOW where things should go. They just can't spell it.", "Work out where all eight letters go at the post office."]}
-const FACTS := ["Pockets used to be separate. You tied them on. People carried their pockets around in their HANDS, thinking, \"There must be a better way.\"", "Dryers run hot, and then they don't, and then they do. That's not a cycle. That's a MOOD.",
+const FACTS := ["Pockets used to be separate. You tied them on. People carried their pockets around in their HANDS, thinking, \"There must be a better way.\"", "Dryers run hot, and then they don't, and then they do. I've known people like that. One. He's upstairs, on Saturdays.",
 	"A butcher can tell what an animal had for breakfast. A detective has to ASK.", "Every bed store's having its last sale. They've been closing since before I was BORN.",
 	["@Winona", "She can tell how tall you are by the way you come in. She wrote mine down. She rounded UP."], ["@Quincy", "He's got the saddest shop in town, and he says it's the most hopeful. Everybody who comes in is planning to come BACK."], ["@Edith", "She was a cook in the Army for thirty years. She can say \"seconds?\" so that you stand up straight."],
 	["@Mr. Fenn", "He's got a very quiet voice for the things that don't matter."], ["@Juno", "She rides to work backward on Fridays. It's to see if anybody's looking. I was."]]
@@ -179,7 +179,7 @@ class Antiques extends Small:
 		var g := s.g
 		var had := Shops.sub("an_")
 		if had.size() >= WHAT.size():
-			await g.talk([["Tilda", "You've done the whole table. I had to sit in one of the chairs."], ["Norb", "What about the SPOON?"], ["Tilda", "We don't talk about the spoon."]])
+			await g.talk([["Tilda", "You've done the whole table. I sat in one of the chairs. We're not allowed to sit in the chairs."], ["Norb", "What about the SPOON?"], ["Tilda", "We don't talk about the spoon."]])
 			return true
 		if not Shops.rested("an_next", 100.0):
 			await g.talk([["Tilda", "Just the one a visit. I've still got to write its tag."]])
@@ -284,7 +284,7 @@ class Beds extends Small:
 	const TALK := [[["Norb", "Is it hard, being next in line after the KING?"], ["Roscoe", "He's got a jingle. I've got a jingle. Mine's just the word \"mattress\", sung twice."], ["Norb", "Sing it."], ["Roscoe", "Not while I'm working."]], [["Roscoe", "Hundred nights, free trial. If you don't love it, bring it back."], ["Norb", "What do you do with the ones that come BACK?"], ["Roscoe", "I've never had one fit through the door twice."]],
 		[["Roscoe", "Between you and me, I sleep on a couch."], ["Norb", "WHY?"], ["Roscoe", "You work at an ice cream place, you stop wanting ice cream."], ["Norb", "I wouldn't."], ["Roscoe", "No. I can see that about you."]], [["Roscoe", "A couple came in, married fifty years. They each lay down on a different one. Then they looked at each other."], ["Norb", "And?"], ["Roscoe", "Two singles, and a very small table for between."]]]
 	## [name, what he says lying on it]
-	const BEDS := [["The Commoner", "It's a mattress. I can feel the floor through it. I can feel OHIO through it."], ["The Duke", "It knew where my shoulders were. I never TOLD it."], ["The Slab", "\"EXTRA FIRM.\" I lay down, and it lay down on ME. I respect it. I don't want to see it again."],
+	const BEDS := [["The Commoner", "It's a mattress. I can feel the floor through it. I can feel OHIO through it."], ["The Duke", "It knew where my shoulders were. I never TOLD it."], ["The Slab", "\"EXTRA FIRM.\" I lay down, and it lay down on ME. We parted as equals."],
 		["The Cloud", "I've gone in. I can't see the store. Tell my mother I was COMFORTABLE."], ["The Adjustable", "I pushed a button. My feet went up. I pushed the other one. EVERYTHING went up. I've been a letter V. Roscoe came and got me."], ["The Archduke", "It's so WIDE. I rolled over, and I was still on it. I rolled over again. I met nobody."]]
 
 	static func inside(p: Place, x: int, z: int) -> void:
@@ -342,7 +342,7 @@ class Pawn extends Small:
 				return true
 			Shops.add("pw_read")
 			Sound.play("rustle")
-			await g.talk([["Quincy", "You've got something. It came with the %s's compliments." % (SHELF[note][0] as String).trim_prefix("A pair of ").trim_prefix("A ").to_lower()], ["A note", "\"%s\"" % SHELF[note][3]], ["Norb", ["...I'm not crying. It's the BRASS. There's a lot of brass in here.", "She'd DUSTED it.", "Six in the morning. On her OWN.", "Fourteen moves. That's a CONVERSATION.", "Thirty-six. That's the right number.", "Twice. ...I'd like a minute."][note]]])
+			await g.talk([["Quincy", "You've got something. It came with the %s's compliments." % (SHELF[note][0] as String).trim_prefix("A pair of ").trim_prefix("A ").to_lower()], ["A note", "\"%s\"" % SHELF[note][3]], ["Norb", ["At the WINDOW. So the whole street could hear it.", "She'd DUSTED it.", "Six in the morning. On her OWN.", "Fourteen moves. That's a CONVERSATION.", "Thirty-six. That's the right number.", "Twice. ...I'd like a minute."][note]]])
 			G.save()
 			return true
 		if n >= SHELF.size():
@@ -376,7 +376,7 @@ class Surplus extends Small:
 	const TALK := [[["Norb", "What do I wear if I don't want to be SEEN?"], ["Edith", "A clipboard."]], [["Edith", "I fed four hundred men, three times a day, out of two pots."], ["Norb", "What was in the pots?"], ["Edith", "One was coffee."], ["Norb", "What was the OTHER one?"], ["Edith", "We had a vote. It was inconclusive."]],
 		[["Norb", "What's the most useful thing in here?"], ["Edith", "A second blanket."], ["Norb", "What's the first one for?"], ["Edith", "Whoever's next to you."]], [["Edith", "Whose canteen is that? It's not regulation."], ["Norb", "It's got a cat on it. It was a GIFT."], ["Edith", "Then it's regulation."]]]
 	const CANS := ["Peaches. PEACHES! I shouted it. Edith said, \"At ease.\"", "Beans. It's all right. Somebody has to be beans.", "It's another can. It was inside the first one. I'm leaving the next one for the EXPERTS.", "Gravy. Just gravy. Cold. I stood there and had a think about my CHOICES. They were good.", "It's pudding. In THIS town. They've been hiding it in the ARMY.",
-		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's bread. In a CAN. I didn't know you could do that. I had to sit down on an ammunition box.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
+		"Corn. That's coals to Newcastle, around here. Whatever Newcastle is.", "It's crackers. In a can. They'd held up better than I have.", "Fruit salad. I got the cherry. There's only ever one, and I GOT it.", "It's bread. In a CAN. It's got a crust. It's got a crust on the shape of a CAN.", "Spaghetti. From before I was born. It's the same age as the MOON landing, and it's holding up."]
 
 	static func inside(p: Place, x: int, z: int) -> void:
 		p.put("sh_cans", x + 3.6, z + 4.4, 0, {}, Shops.u("sh_cans", "A pile of cans"))

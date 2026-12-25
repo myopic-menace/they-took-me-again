@@ -436,7 +436,7 @@ const PAGES := [
 	[["Norb", "\"NICE TREES. VERY REGULAR.\" ...I wonder who THAT is."]],
 	[["Norb", "\"Good place to not talk. -- Gus.\" Under it, \"Yep. -- Gus.\" A YEAR later."]],
 	[["Norb", "\"I was never here. -- Sheriff B.\" He's put the date. He's put the TIME."]],
-	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "There's something in my eye. It's a PINECONE."]],
+	[["Norb", "\"Norbert would like it out here. I don't think he'd come. I'll bring a chair out, in case.\""], ["Norb", "..."], ["Norb", "That's Mom's handwriting."], ["Norb", "It got me in the eye. It's a PINECONE. The forest's started THROWING things."]],
 	[["Norb", "The next line's empty. There's a pen, on a string."], ["Norb", "\"I came. It's a good chair. -- N. Plunkett.\""], ["Norb", "\"P.S. There's a LOT wrong out here. I've started a LIST.\""]],
 ]
 
