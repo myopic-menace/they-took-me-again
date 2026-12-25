@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.63.2"
+const VERSION := "0.63.3"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -690,8 +690,8 @@ func at_a_page() -> bool:
 ## And another. If he can walk about, he ought to be able to see where: somebody went through a door and never put the lights on.
 var _black := 0.0
 func _lights_on(dt: float) -> void:
-	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not story._busy_enter and not robot else 0.0
-	if _black < 0.7: return
+	_black = _black + dt if busy == 0 and ui.black.color.a > 0.9 and ui.fading > 0.9 and not ui.carding and not story._busy_enter and not robot else 0.0
+	if _black < (8.0 if story.parting else 0.7): return # one step's turning into the next, and it's dark for both
 	_black = 0.0
 	push_warning("nobody put the lights on: in %s, at %s, %s" % [G.step_id, place.key, story._doing])
 	ui.fade(0.0, 0.4)
@@ -734,7 +734,7 @@ func _let_go(dt: float) -> void:
 ## themselves has "out" on them.
 func somebody_moves() -> bool:
 	for p: Variant in place.folk.values():
-		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and not _abroad.has(p.get_instance_id()) and not p.has_meta("out") and p.position.distance_to(norb.position) < 25.0 \
+		if is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and (p.has_meta("called") or not _abroad.has(p.get_instance_id()) and not p.has_meta("out")) and p.position.distance_to(norb.position) < 25.0 \
 				and not life.crew.any(func(c: Dictionary) -> bool: return is_same(c.p, p)): return true
 	return false
 
@@ -771,6 +771,7 @@ func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	Dossier.heard(who)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
+	ui.painted.material = ui.face.material
 	if who == "Goose": Flock.call_out(text)
 	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
 	if p:
@@ -831,6 +832,21 @@ func hush() -> void:
 	if playing and not ui.advanced.get_connections().is_empty(): ui.advanced.emit()
 
 
+## Whether he had Norb finish the last one by himself ("Skip this bit"). It counts as done, but nobody pays full price for it.
+var skipped := false
+
+
+## Stars for a paid job: whoever skipped it gets the least there is for having done it.
+func fair(stars: int) -> int: return mini(stars, 1) if skipped else stars
+
+
+## And the same for a shift that adds up its own pay.
+func fair_pay(out: Dictionary, many: int) -> void:
+	if not skipped: return
+	out.pay = mini(int(out.pay), 2)
+	for k: String in ["good", "clean"]: if out.has(k): out[k] = mini(int(out[k]), many - 1)
+
+
 func play(m: Mini) -> float:
 	lock()
 	hush()
@@ -848,7 +864,8 @@ func play(m: Mini) -> float:
 		m = script_.new(o_.duplicate(true))
 		s = await _go(m)
 		best = maxf(best, s)
-	Badges.played(m, best, m.robot and not robot)
+	skipped = m.robot and not robot
+	Badges.played(m, best, skipped)
 	m.queue_free()
 	Settings.helping = false
 	ui.way_out.visible = false
@@ -1124,11 +1141,37 @@ func cam_back(zoom := 0.0) -> void:
 	stage.want_zoom = zoom if zoom > 0.0 else _closeness()
 
 
+## Somebody who's called over from the other end of town does the part that nobody can see all at once. He's not kept standing there for it.
+func _from_near(p: Person, way: PackedVector3Array) -> PackedVector3Array:
+	const NEAR := 14.0
+	var far := 0.0
+	for i in way.size(): far += way[i].distance_to(way[i - 1] if i > 0 else p.position)
+	if far < NEAR or place._img.is_empty() or place.seen(p.position): return way
+	var at := p.position
+	var start := at
+	var left := way
+	for i in way.size():
+		while at.distance_to(way[i]) > 0.5:
+			at = at.move_toward(way[i], 0.5)
+			if place.seen(at) or at.distance_to(norb.position) < 5.0:
+				p.position = start
+				return left
+			start = at
+			left = way.slice(i)
+		at = way[i]
+	p.position = start
+	return left
+
+
 ## Walks somebody somewhere and comes back when they are there.
 func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 	var b: Vector3 = place.spots[to] if to is String else to
 	var here := place
-	for q in place.path(p.position, b):
+	var way := place.path(p.position, b)
+	if busy > 0:
+		way = _from_near(p, way)
+		p.set_meta("called", true)
+	for q in way:
 		while is_instance_valid(p) and p.position.distance_to(q) > 0.08:
 			var dt := get_process_delta_time()
 			var d := q - p.position
@@ -1140,6 +1183,7 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 				return
 	if is_instance_valid(p):
 		p.speed = 0.0
+		p.remove_meta("called")
 		if face > -900.0:
 			p.turn(deg_to_rad(face))
 

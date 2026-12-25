@@ -154,6 +154,7 @@ class Coffee:
 		m.o["out"] = out
 		await s.g.play(m)
 		if out.done == 0: return
+		s.g.fair_pay(out, m.many())
 		Eats.rest("gr")
 		if out.pay > 0: Purse.earn(s.g, out.pay, "Grounds for Suspicion. %d of %d got the right cup." % [out.good, m.many()])
 		var well := 2 if out.good >= m.many() else 1 if out.pay > 0 else 0

@@ -23,6 +23,7 @@ var looked := {}
 var boxes: Array = []
 var standing_in := {} # who's in what, and for how many frames
 var quits := false
+var detours := false
 var quit_at := {} # every moment he has quit at: once each, or two places in one step send him back and forth for good
 var film := "" # folder for pictures
 var lines := 0
@@ -69,6 +70,7 @@ func _ready() -> void:
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
 		if a == "--quits": quits = true
+		if a == "--detours": detours = true
 		if a == "--ways": ways = true
 		if a.begins_with("--monkey="): _monkey.call_deferred(int(a.get_slice("=", 1)))
 		if a == "--tips": # the red phone
@@ -487,6 +489,23 @@ func _press(a: String, down: bool) -> void:
 	e.action = a
 	e.pressed = down
 	Input.parse_input_event(e)
+
+
+## With --detours, he's off on a mission from every point of the story that allows it, and back again. A step may have set
+## something going as it began, that it can't be finished without: Brad, nodding off, wasn't being waited for any more.
+func _detour() -> void:
+	Input.action_release("g_lecture")
+	var s := g.story
+	G.flags["resume"] = s.now.id
+	G.flags["resume_at"] = G.place
+	G.flags["resume_hour"] = G.hour
+	G.step = s.index("gt_crumbs")
+	s.now = s.steps[G.step] # only as far as whatever's waiting needs, to see that he's gone
+	await g.go("plant", "door")
+	for i in 40: await get_tree().process_frame
+	s.come_back()
+	G.step += 1
+	await s._enter()
 
 
 ## With --quits, he goes back to the title after everything he does, and carries on from the save. Nothing may be lost.
@@ -1199,6 +1218,15 @@ func _process(dt: float) -> void:
 			quit_at[sign_] = true
 			set_process(false)
 			await _quit()
+			set_process(true)
+			return
+	if detours and g.ui.over.get_child_count() == 0 and not g.tied() and not g.story._busy_enter and g.story.cases_open() and not g.story.now.has("aside") and id != "pie" and g.story._open_at(G.place):
+		var sign_ := str([id, g.story.now.get("need", []).map(G.did), G.photos.size()])
+		if not quit_at.has(sign_):
+			quit_at[sign_] = true
+			print("DETOUR from ", id)
+			set_process(false)
+			await _detour()
 			set_process(true)
 			return
 	if not only.is_empty() and (g.story.case_id() == "" or G.follow not in only):

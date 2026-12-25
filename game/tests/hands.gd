@@ -971,6 +971,11 @@ func paintings() -> void:
 	check(Photos.words(Photos.own()[0])[0] == "Mom", "whose photo it is")
 	G.wipe()
 	check(Photos.own().is_empty(), "somebody else's photos aren't his")
+	check(Sitters.strangers().is_empty(), "everybody has a picture, or a line in sitters.gd: %s" % [Sitters.strangers()])
+	var left := Sitters.unpainted()
+	check(left.size() <= Sitters.WAITING, "nobody new is without a picture: %d still to be painted, and no more than %d may be. %s" % [left.size(), Sitters.WAITING, left if left.size() < 20 else ""])
+	for l: Dictionary in [ConCon.suit(), Shower.bare(), Cast.NORB.merged({"coat": "b8a684"}, true), Cast.NORB.merged({"coat": "16161c", "hat": ""}, true), Cast.NORB.merged({"hat": "nightcap", "top": "5a78b0"}, true)]:
+		check(Art.face("Norb", l) != null, "a picture of him in " + Art.norb(l))
 	for id: String in Prints.LIST:
 		var q: Array = Prints.LIST[id]
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
