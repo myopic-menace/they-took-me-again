@@ -59,6 +59,10 @@ const BONK := ["It came out of NOWHERE.", "I meant to do that. I was testing the
 const WHOA := ["On your LEFT, citizen!", "Coming THROUGH! It's official!", "Ding! I'm saying it AND ringing it!", "Pardon me! Momentum!"]
 const EEK := ["Norbert! There are SIDEWALKS!", "Is that a FLAG?", "Oh! ...Oh, he's got a bicycle.", "Slow down! ...Is that BUTTER?", "I'm walking HERE. Well. I was.", "He's got WHEELS now. Tell the others."]
 const SKID := ["It's not skidding. It's DRIFTING.", "Wet leaves. Nature's BANANAS."]
+## What he says to whatever was going on in the street, when he'd rather go for a ride. By what it was (trouble.gd).
+const LET_GO := {"goose": "Keep it, goose. I've got WHEELS now.", "roll": "It can roll. I'm going to roll, too.", "paper": "The wind can have the paper. It's READ it by now.", "chicks": "The chickens know where they live.",
+	"duchess": "She'll come home. I'll keep an ear out for PANTING.", "power": "The lights will come back. They always want to know who's WATCHING.", "cow": "The cow's in no hurry. She's got four STOMACHS to get through.",
+	"row": "They can finish the argument without me. I'd have WON it.", "tourist": "He'll find it. It's a town. It's all AROUND him.", "parade": "It's a very good parade. I'll take the other STREET.", "balloon": "Goodbye, balloon. Say hello to THEM."}
 const HOP := ["I'm not leaving it. I'm PARKING it.", "Stay.", "Kickstand. Down. PERFECT."]
 const BACK := ["That's the bicycle. I left that on the other side of TOWN. There's a note. \"Found this, hon. Love, Mom.\"", "It's back. It's got a sticker on it. \"PROPERTY OF BARB'S SON.\""]
 
@@ -512,9 +516,16 @@ static func verb(id: String) -> String:
 
 static func use(s: Story, id: String) -> bool:
 	if id == THING:
+		var ev := Trouble.ev # some small thing in the street needn't keep him off it. He may not even have noticed it
+		Trouble.ev = {}
 		var no := why(s.g)
+		Trouble.ev = ev
 		if no != "": s.g.bark(no)
-		else: get_on(s.g)
+		else:
+			if not ev.is_empty():
+				Trouble._over()
+				s.g.bark(LET_GO.get(ev.kind, "That can wait. I've got WHEELS."))
+			get_on(s.g)
 		return true
 	if id == "bi_counter":
 		await _shop(s)
@@ -1008,6 +1019,19 @@ static func robot(g: Game) -> void:
 	if far < 900.0: bad.call("he hardly got anywhere: %.0f m" % far)
 	if top > FAST + 4.5: bad.call("too fast: %.1f" % top)
 	if worst > 5.0: bad.call("held up for %.1f s" % worst)
+	for k: String in Trouble.KINDS.pudding: # a goose is no reason to go on foot, but a clock is
+		get_off(g)
+		free_at_.call(p.spots.porch)
+		Trouble.start(g, k)
+		if Trouble.ev.is_empty(): continue
+		if not LET_GO.has(k): bad.call("nothing to say about " + k)
+		s.now["tick"] = func(_dt: float) -> void: pass
+		await use(s, THING)
+		if on or Trouble.ev.is_empty(): bad.call("he got on with a clock running")
+		s.now.erase("tick")
+		await use(s, THING)
+		watch(g, 0.1)
+		if not on or not Trouble.ev.is_empty(): bad.call("%s kept him off it" % k)
 	# off, saved, home without it, and it's come back
 	get_off(g)
 	if on or g.norb.pose == "ride" or not p.things.has(THING): bad.call("he can't get off")
