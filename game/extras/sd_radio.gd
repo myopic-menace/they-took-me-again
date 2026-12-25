@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_radio"): five, three, two (who he's reported to), out (they've all been called to the statue), box (it's to go back in the box), k (talks since).
 
-const SIDE := {"id": "sd_radio", "n": 5.5, "title": "Copy That", "sticker": "broadcast",
+const SIDE := {"id": "sd_radio", "n": 1.2, "title": "Copy That", "sticker": "broadcast",
 	"lead": "My coat pocket said \"copy that\". There's a walkie talkie in there, and it isn't MINE. It's got a number on it. I'm EIGHT.",
 	"truth": "I took orders all day from a man with very good judgment. He agreed with EVERYTHING I said."}
 const POCKET := "My Pocket"
