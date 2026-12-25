@@ -178,7 +178,7 @@ func steps() -> Array:
 		"cast": folk,
 		"on": {"@Glorna": func() -> void:
 			await g.talk([["Glorna", "Zibbert? You're UP. You're up, and you're on the CARPET."], ["Zib", "I'm going out, Mother. It's for science."], ["Glorna", "OUT out?"], ["Zib", "To a dome."], ["Glorna", "Will there be other young people there?"], ["Zib", "There'll be EXPERTS."],
-				["Glorna", "..."], ["Glorna", "You'll be home by supper. Whatever a supper is. You explained it twice."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, love. She's got a VERY good costume."]])
+				["Glorna", "..."], ["Glorna", "You'll be home by supper. Whatever a supper is. You explained it twice."], ["Glorna", "Take a jacket. And if you see my friend Barb, be nice. She's in town for it. You'll know her, dear. She's got a VERY good costume."]])
 			s.done("z_leave")}},
 
 	{"id": "z_tube", "hero": "Zib", "no_cases": true, "place": "home", "back": "hall", "goal": "Go to Human-Con", "sub": "The tube to the Civic Dome's on the plaza. Outside. Past all the sky.", "at": "home:contube", "need": ["z_there"],
@@ -587,7 +587,7 @@ class Greeting extends Mini:
 
 	func _hand(p: Vector2, k: int, side: float, skin: Color, sleeve: Color) -> void:
 		var from := Vector2(area.get_center().x + side * 412.0, p.y) # out of the picture, at that side
-		from.y += absf(from.x - p.x) * 0.27
+		from.y = minf(from.y + absf(from.x - p.x) * 0.27, area.position.y + 292.0) # and over the words, not on them
 		draw_line(from, p, sleeve, 54)
 		draw_line(from.lerp(p, 0.72), p, skin, 38)
 		match k:

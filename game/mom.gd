@@ -425,7 +425,7 @@ func steps() -> Array:
 			await say("Barb", "Purse. Mints. Coupons. Mints... there he is.")
 			g.hush()
 			g.loose()
-			await g.play(Mini.Timing.new({"title": "ONE BANNER", "yes": "KA-CHUNK.", "no": "THAT WAS A THUMB.", "rounds": [["Hold it to the wall. Not THAT wall.", 0.24, 0.85], ["Line it up. Tongue out. It helps.", 0.18, 1.05], ["And press.", 0.14, 1.2]]}))
+			await g.play(CoverGames.play("banner"))
 			g.lock()
 			g.place.remove("b_banner")
 			g.place.put("partybanner", 66.0, 9.12, 0, {"t": "HAPPY HATCH DAY ZIB", "up": 1}, Places.u("b_banner", "The banner", "It's up. It's STAYING up. They keep touching it.", {"reach": 1.8, "free": true}))
