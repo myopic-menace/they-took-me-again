@@ -37,7 +37,7 @@ static func note() -> Dictionary:
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (60.0 if Settings.level == 0 else 150.0)
 	var shop := "Ask at the clock shop, About Time. It's downtown."
 	if sub().has("peg"): return {"hint": "It goes on a peg, in the wall at City Hall. I gave it half a turn, and something a long way UP went clunk. Somebody in town must know what's up there. " + (shop if slow else ""), "at": "sh_ck_door" if slow else ""}
-	if tries() >= enough(): return {"hint": "It isn't for a lock at all. There's a square HOLE in the end. It doesn't go into something. Something goes into IT. And the tag says TURNS. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
+	if tries() >= enough(): return {"hint": "It isn't for a lock at all. There's a square HOLE in the end. Something goes into IT. And the tag says TURNS. What gets turned twelve times, every Sunday?" + (" " + shop if slow else ""), "at": "sh_ck_door" if slow else ""}
 	if tries() >= 2: return {"hint": "%d locks, and it's not for any of them. And it's got no TEETH. What's a key with no teeth FOR? There's more on the back of the tag: \"TWELVE TURNS. NOT THIRTEEN.\"" % tries()}
 	return {"hint": "It's the key to the CITY. So it opens something. Try it on a few doors that are always shut. There's no shortage."}
 
@@ -84,7 +84,7 @@ static func use(s: Story, id: String) -> bool:
 		else:
 			await g.talk([["Norb", "There's a little door in the wall. There's a PEG in there. It's square."], ["Norb", "A square peg. And I've got a key with a square HOLE."]])
 			Sound.play("clunk")
-			await g.talk([["Norb", "It FITS! It goes round! It..."], ["Norb", "Something went CLUNK. It was a long way UP."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that WAS."]])
+			await g.talk([["Norb", "It FITS! It TURNS! It..."], ["Norb", "Something went CLUNK. It was a long way UP."], ["Norb", "I'm not doing the other eleven and a half without somebody who knows what that WAS."]])
 			sub()["peg"] = 1
 			sub()["t"] = G.seconds
 			Sides.found(g, SIDE.id, "It fits a peg, in the wall at City Hall.")
@@ -174,7 +174,7 @@ static func _wind(s: Story) -> void:
 	Sound.play("clunk")
 	await g.talk([["Norb", "Twelve. It's TICKING."], ["Ansel", "Now we tell it the time. What is it?"], ["Norb", "What do you mean, what IS it? You've got sixty CLOCKS."], ["Ansel", "I set those by the train."], ["Norb", "And who does the train set ITS by?"], ["Ansel", "City Hall."],
 		["Norb", "..."], ["Norb", "So nobody in this whole town knows what TIME it is."], ["Ansel", "I suppose we've all been being polite about it."], ["Norb", "..."], ["Norb", "I do."],
-		["Norb", "There's a man on the short wave. Every minute, all night long, he says what time it is. He doesn't say anything ELSE. I've been writing him down since I was twelve. I thought he was a CODE."], ["Ansel", "What does he say?"], ["Norb", "The time."], ["Norb", "...He was just saying the TIME."], ["Norb", "It's %s, Ansel. I'd put my HAT on it." % said(G.hour)]])
+		["Norb", "There's a man on the short wave. Every minute, all night, he says what time it is. That's ALL he says. I've been writing him down since I was twelve. I thought he was a CODE."], ["Ansel", "What does he say?"], ["Norb", "The time."], ["Norb", "...He was just saying the TIME."], ["Norb", "It's %s, Ansel. I'd put my HAT on it." % said(G.hour)]])
 	var face := _hang(p)
 	_point(face, 11.0 + 40.0 / 60.0)
 	g.cam(Vector3(c.x + 19.0, 3.0, c.y + 12.0), 17.0)
@@ -203,9 +203,9 @@ static func said(h: float) -> String:
 	var hr := five / 12
 	var m := five % 12
 	const NUM := ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"]
-	const WHAT := ["", "five past ", "ten past ", "a quarter past ", "twenty past ", "twenty-five past ", "half past ", "twenty-five to ", "twenty to ", "a quarter to ", "ten to ", "five to "]
+	const WHAT := ["", "five after ", "ten after ", "a quarter after ", "twenty after ", "twenty-five after ", "", "twenty-five to ", "twenty to ", "a quarter to ", "ten to ", "five to "]
 	var n: String = NUM[(hr + (1 if m > 6 else 0)) % 12]
-	return n + " o'clock" if m == 0 else WHAT[m] + n
+	return n + " o'clock" if m == 0 else n + " thirty" if m == 6 else WHAT[m] + n
 
 
 # ================================================================ a clock that's right
@@ -408,7 +408,7 @@ static func robot(g: Game) -> void:
 	await s.use("sd_peg")
 	if Sides.at(SIDE.id) != Sides.DONE: bad.call("it isn't over")
 	if g.place.get_meta("sd_face", []).size() != 4: bad.call("the clock's got no hands")
-	for q: Array in [[0.0, "twelve o'clock"], [11.667, "twenty to twelve"], [12.5, "half past twelve"], [23.99, "twelve o'clock"], [14.75, "a quarter to three"]]: if said(q[0]) != q[1]: bad.call("%s isn't %s" % [q[0], said(q[0])])
+	for q: Array in [[0.0, "twelve o'clock"], [11.667, "twenty to twelve"], [12.5, "twelve thirty"], [23.99, "twelve o'clock"], [14.75, "a quarter to three"]]: if said(q[0]) != q[1]: bad.call("%s isn't %s" % [q[0], said(q[0])])
 	Shops._see_to(g.place, "ck", Vector3.INF)
 	for id: String in ["cv_hall_out", "@Roberta", "@Ansel", "@Ansel", "@Ansel", "sd_peg"]: await s.use(id)
 	var w := Winding.new() # twelve, and it's done. Thirteen, and it's from the top
