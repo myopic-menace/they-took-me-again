@@ -216,7 +216,7 @@ func steps() -> Array:
 				if G.did("sm_saw"):
 					g.bark("It's ON. I'm not touching it. I'm going to go home and be SCIENTIFIC.")
 					return
-				await talk([["Norb", "It's on. It's past eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's half past one. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
+				await talk([["Norb", "It's on. It's past eleven, and it's ON."], ["Norb", "One minute past ten, every night. I've never known what the MINUTE'S for. But some nights it's one thirty. Some nights it's four."], ["Norb", "I know what I was doing on those nights. I was up on the roof, with a radio. That's NOTHING to do with it."], ["Norb", "I'll go in. I'll shut the door. And NOTHING will happen."]])
 				s.done("sm_saw"),
 			"sm_home": _in_and_out},
 		"after": func() -> void:
@@ -283,7 +283,7 @@ func _blorb() -> void:
 		await talk([["Blorb", "It's just over there. It KNOWS you're here. It's got a tip."]])
 		return
 	g.lock()
-	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not ticked."], ["Norb", "You're a CUBE. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
+	await talk([["Blorb", "You can see me? Nobody's supposed to see me. I'm not on the LIST."], ["Norb", "You're a CUBE. You're a cube, in MY hat."], ["Blorb", "I'm Blorb. I'm you. I'm the first one. They made me on a Tuesday, and then they had a better idea."], ["Norb", "...What was wrong with you?"],
 		["Blorb", "They said nobody'd believe the hat."], ["Norb", "..."], ["Norb", "It's a great hat, Blorb."], ["Blorb", "I had a whole song. About a swamp."], ["Norb", "Who's in CHARGE here? Where do I go to turn it all OFF?"], ["Blorb", "The Options Room. Past the gate. But the Tutorial's on the door."],
 		["Norb", "I'm not scared of a TUTORIAL."], ["Blorb", "It explains things. It doesn't stop. It doesn't even breathe. It once explained a door to me for six DAYS."], ["Norb", "..."], ["Norb", "Blorb. I've got eleven years' EXPERIENCE."]])
 	g.loose()
@@ -300,7 +300,7 @@ func _duel() -> void:
 			await g.wait(0.6)], ["Norb", "Well, ACTUALLY."]])
 	await g.play(Duel.new())
 	g.norb.pose = "stand"
-	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a BOX."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a HABIT."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "..."], ["Norb", "I'm going to need to sit down."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
+	await talk([["The Tutorial", "But... but that's... I had a TIP about that. I had it in a BOX."], ["Norb", "It's a \"tip\" if it's helpful. What you've got is a HABIT."], ["The Tutorial", "Do people... not LIKE it? When you explain things?"], ["Norb", "..."], ["Norb", "I'm going to need a MINUTE."], ["The Tutorial", "Sitting is a great way to..."], ["Norb", "Don't."], ["The Tutorial", "...The door's open."], [func() -> void:
 			g.place.remove("sm_tutor")
 			Sound.play("pop")
 			await g.wait(0.5)]])

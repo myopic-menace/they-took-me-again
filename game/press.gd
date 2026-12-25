@@ -57,7 +57,7 @@ func _stage() -> void:
 	if not p.things.has("cf_proj"):
 		p.put("bp_sheet", 15.0, 36.7, 0, {}, {"id": "cf_sheet", "free": true})
 		p.put("seats", 15.0, 39.4, 0, {"rows": 2, "n": 5}, {"id": "cf_seats", "free": true})
-		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. It's still WARM.", {"reach": 1.7}))
+		p.put("projector", 15.0, 42.0, 0, {}, Places.u("cf_proj", "The projector", "Four dollars, at our own yard sale. Mom threw in a LAMP.", {"reach": 1.7}))
 		p.put("bp_cone", 9.0, 40.0, 0, {}, {"id": "cf_cone", "free": true})
 		p._mark_paths()
 	for q: Array in [["Mom", 13.4, 39.4, "sit"], ["Mrs. Hendershot", 15.0, 39.4, "sit"], ["Sheriff Buckley", 16.6, 40.35, "sit"]]: _put(q[0], q[1], q[2] - 0.02, 180, q[3])

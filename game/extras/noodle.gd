@@ -119,7 +119,7 @@ const TALKS := {
 		[["Connie", "I've got a new place for the key. Nobody'll ever find it."], ["Norb", "Is it a JAR?"], ["Connie", "...It's a different jar."]],
 		[["Norb", "How's the house?"], ["Connie", "Smaller. It looks bigger from the front."]]],
 	"Gene": [
-		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch hasn't GOT a left."], ["Arlene", "Don't say that in front of it."]],
+		[["Gene", "Left."], ["Arlene", "My left?"], ["Gene", "The couch's left."], ["Norb", "A couch doesn't HAVE a left."], ["Arlene", "Don't say that in front of it."]],
 		[["Norb", "Which house is it FOR?"], ["Gene", "That one."], ["Arlene", "The other one."], ["Norb", "Have you two MET?"], ["Arlene", "We're married."]],
 		[["Norb", "Has there been a JAR through here?"], ["Gene", "We had it under the short leg. It's the only time she's been level."], ["Arlene", "Then a man took it. He said he had an idea."], ["Gene", "He had a bucket, too. I thought that was the idea."]],
 		[["Arlene", "Nineteen years we've been married."], ["Gene", "Thirteen of them, we've been moving this couch."], ["Norb", "What did you do BEFORE that?"], ["Arlene", "Argued."]],
@@ -141,7 +141,7 @@ const SAYS := {
 	"nk_sign2": ["\"LIGHTS UP AT DUSK.\" Somebody's peeled off the sticker. It was ME.", "\"THE WORLD'S SECOND LONGEST NOODLE.\" People are slowing down for it. It's never going to be FIRST. It's never looked HAPPIER."],
 	"nk_cord": ["It's an extension cord. It's got bulbs on it, and they're all OUT. One end goes to the noodle. So where's the OTHER end?", "Orange. Outdoor grade. Somebody MEANT this. I'd go west. It feels like it goes west."],
 	"nk_hop": ["It's hopscotch. It starts at a hundred and ninety one. Where's the REST of it?", "I did four squares. My coat did five. We're calling it NINE."],
-	"nk_hop2": ["Two hundred and twelve. It just says \"KEEP GOING\". That's the end of the CHALK.", "Some kid went through a whole box of chalk for this. That's not a game. That's a CAREER."],
+	"nk_hop2": ["Two hundred and twelve. It just says \"KEEP GOING\". That's the end of the CHALK.", "Some kid went through a whole box of chalk for this. I got to forty. I had to lie down on the SEVEN."],
 	"nk_house": ["It's a doghouse. It's got a front door, and a hallway. It says \"LASAGNA\". It says it TWICE.", "There's a window halfway along. So his middle can see OUT."],
 	"nk_scarf": ["It's a scarf. It goes all the way down the fence. There's a note. \"FOR THE BABY.\" It's dated 1983.", "The needles are still in it. It's got a row for every winter. The baby sells INSURANCE now. He's coming to pick it up when it's DONE."],
 	"nk_bench": ["It's a bench. It seats fourteen. There's a brass plate. \"FOR WALLACE, WHO LIKED HIS SPACE.\"", "I sat at one end. Then I walked down, and I sat at the other end. It's a different VIEW."],

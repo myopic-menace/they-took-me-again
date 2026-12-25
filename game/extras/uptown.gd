@@ -51,7 +51,7 @@ const THANKS := {
 	"Regular Steve": [["Regular Steve", "BREAD. OF THE REGULAR KIND."], ["Norb", "I saw it, and I thought of you."], ["Regular Steve", "YOU THOUGHT OF ME. AND YOU THOUGHT: \"REGULAR\"."], ["Norb", "...It was the first word I thought."], ["Regular Steve", "THIS IS THE BEST DAY. I WILL PUT IT WITH THE LAMPS."]],
 	"Sheriff Buckley": [["Sheriff Buckley", "What's this, son?"], ["Norb", "It's nothing. It's a CAN."], ["Sheriff Buckley", "It says \"for pie\"."], ["Norb", "I didn't read it."], ["Sheriff Buckley", "...I didn't either."], ["Sheriff Buckley", "I'm putting it in the EVIDENCE drawer. You're a good boy, Norbert."]],
 	"Mom": [["Mom", "Oh, HON. It's got a LID."], ["Norb", "It's just a pan."], ["Mom", "Where'd you get the money?"], ["Norb", "I EARNED it. In small amounts. From people."], ["Mom", "..."], ["Mom", "I'm not crying, hon. It's the onion."], ["Norb", "There ISN'T an onion."], ["Mom", "There's going to be."]],
-	"Ms. Quill": [["Norb", "It's a present. You press it on people."], ["Ms. Quill", "*STAMP*"], ["Norb", "...That's my HAND."], ["Ms. Quill", "I know what it is, Mr. Plunkett."], ["Ms. Quill", "I've been shushing for twenty six years. I've got a dent in my LIP. Thank you."]],
+	"Ms. Quill": [["Norb", "It's a present. You press it on people."], ["Ms. Quill", "*STAMP*"], ["Norb", "...That's my HAND."], ["Ms. Quill", "I know what it is, Mr. Plunkett."], ["Ms. Quill", "I've been shushing for twenty four years. I've got a dent in my LIP. Thank you."]],
 	"Mrs. Hendershot": [["Mrs. Hendershot", "Gnome polish! Now, how did you know they were looking dull, dear?"], ["Norb", "I OBSERVE."], ["Mrs. Hendershot", "I'll do Reginald first. He's been a bit down."], ["Norb", "He's a GNOME."], ["Mrs. Hendershot", "So he's got further to go up, dear. It's going in the log. \"NORBERT. NICE. 1.\""]],
 	"Gus": [["Gus", "Forty eight."], ["Norb", "You've got forty seven cows."], ["Gus", "Yep."], ["Norb", "So it's for the next one."], ["Gus", "..."], ["Gus", "I'd stopped at forty seven. Didn't know why. Hadn't got the bell."], ["Gus", "...Yep."]],
 	"Brad": [["Brad", "Bro. What is this? Is this a DUCK?"], ["Norb", "It glows. It's for if you wanted to SEE something. At night. For CONTENT."], ["Brad", "..."], ["Brad", "Does it stay on? Like all the way till morning?"], ["Norb", "Eleven hours."], ["Brad", "...That's fake. That's so fake. Can I keep it?"]],
@@ -333,7 +333,7 @@ static func use(s: Story, id: String) -> bool:
 				await g.talk([["Norb", "Milk."], ["Norb", "He stood in a line for it for a very long TIME."]])
 				if await g.ask(["Buy it for Dad ($2)", "(Leave it)"]) == 0: _buy(g, ["milk", "A carton of milk", 2, 0, "Dad", "There's no LINE. I just picked it up. It took FOUR SECONDS."])
 		"up_massage":
-			if not Purse.spend(1): g.bark("It's a dollar. I haven't GOT a dollar. I'll just stand next to it.")
+			if not Purse.spend(1): g.bark("It's a dollar. I don't HAVE a dollar. I'll just stand next to it.")
 			else:
 				g.lock()
 				Sound.play("hum")
@@ -451,7 +451,7 @@ static func left() -> Array: return [["Presents for people", presents(), THANKS.
 
 static func _take_cart(g: Game, id: String) -> void:
 	if pushing:
-		g.bark("I can only drive ONE. I haven't got the license for TWO.")
+		g.bark("I can only drive ONE. I don't have the license for TWO.")
 		return
 	sub("strays").erase(id.trim_prefix("up_cart"))
 	put("out", 1)
@@ -561,7 +561,7 @@ static func hello(s: Story, who: String) -> bool:
 	g.face(g.place.folk[who], g.norb)
 	var i := num("t_" + who)
 	put("t_" + who, i + 1)
-	await g.talk(TALK[who][i % TALK[who].size()])
+	await g.talk(Regulars.says(who, TALK[who], i + 1))
 	return true
 
 
@@ -632,7 +632,7 @@ static func robot(g: Game) -> void:
 	for w: String in STAND:
 		if not g.place.folk.has(w): bad.call("no " + w)
 		else:
-			for i in TALK[w].size(): await s.use("@" + w)
+			for i in Regulars.turns(w, TALK[w]): await s.use("@" + w)
 	for i in KNOCKS.size() + 1: await s.use("up_inndoor")
 	for id: String in ["up_case", "up_massage", "up_fountain", "up_milk", "up_corral"]: await s.use(id)
 	G.flags["case_aisle9"] = true

@@ -63,6 +63,8 @@ func _ready() -> void:
 			m.t = 2.0; m.hum = 0.3
 			for i in 95: m.step(0.05)
 		if w == "cover_games:banner": m.x = 420.0; m.up = [true, false, false, true, false] as Array[bool]; m.said = m.AWE[1]; m.t = 9.0
+		if w == "escaped:which": m.t = 5.0
+		if w == "escaped:easy": m.t = 6.0; m.order[0] = 2; m._go(2)
 		if w == "whospoon:noise": m.n = 3; m._go(2)
 		if w.begins_with("whospoon:block"): m.t = 6.0; m.to = 1; m.at_ = 0.9; m.me = 0.2 if m.zib else 0.95; m.peek = 0.3 if m.zib else 0.0; m.said = m.ASKS[int(m.zib)][1]
 		if w == "sew":
@@ -162,6 +164,45 @@ func _ready() -> void:
 				if m.three[0][2]: m.pick = 1
 				m.put()
 				m.step(0.1)
+			elif m is GiveItBack.Clips:
+				for i in 3 if w.ends_with("clips") else 9:
+					m.pick = i % 3
+					m.auto()
+					m.step(1.0)
+			elif m is GiveItBack.Harp:
+				for i in 600:
+					m.auto()
+					m.step(0.02)
+			elif m is Doing.Pose:
+				for i in 3: m.auto()
+				for i in 20: m.step(0.05)
+			elif m is Doing.Growl:
+				m.auto()
+				for i in 60: m.step(0.05)
+			elif m is Doing.Duck:
+				m.auto()
+				for i in 78: m.step(0.05)
+			elif m is Doing.Putt: m.step(0.4)
+			elif m is RoastLine.Form:
+				m.step(1.0)
+				for i in 5:
+					m.auto()
+					m.step(1.2)
+			elif m is RoastLine.Slide:
+				m.auto()
+				for i in 330: m.step(0.02)
+			elif m is RoastLine.Jacks:
+				m.auto()
+				m.step(1.0)
+			elif m is HoldThis.Hold:
+				m.auto()
+				for i in 200: m.step(0.05)
+			elif m is LakeSays.Shouts: m.auto(); m.step(2.4)
+			elif m is LakeSays.Swan:
+				for i in 160:
+					m.auto()
+					m.step(0.02)
+			elif m is LakeSays.Jinx: m.auto(); m.step(0.3)
 			elif m is HatSlips:
 				for i in 3:
 					m.auto()

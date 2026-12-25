@@ -94,7 +94,7 @@ class Rounds extends Mini:
 					return
 				phase = "go"
 				clock = 1.5
-				Sound.play("smash" if house == 0 else "step", -6.0)
+				Sound.play("clunk" if house == 0 else "step", -6.0)
 			"go":
 				house += 1
 				line = 0

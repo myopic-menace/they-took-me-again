@@ -1,5 +1,5 @@
 class_name Ways
-## Every kind of Norb has his own ways. What he ticked on Form 1-A, what he put down as his job, and whatever he's got good at
+## Every kind of Norb has his own ways. What he checked on Form 1-A, what he put down as his job, and whatever he's got good at
 ## by doing it, each turn up twice over: as a way to rule out a name when it's time to say one, and as something only he would have noticed on the way.
 
 ## What each is called when it's offered, and how it goes. "@" is whoever he's talking to. A line with nobody saying it is a
@@ -51,7 +51,7 @@ const HOW := {
 		[["Norb", "You've been sweating. I notice these things."], ["@", "It's warm in here."], ["Norb", "That's perfectly good water, and you're just letting it OUT."], ["@", "I don't like how you're looking at my forehead."], ["Norb", "Then look at the CASE with me."], ["@", "Gladly. What's your answer?"]]]],
 	"shy": ["Say nothing at all. Panic quietly", [
 		[["Norb", "..."], ["@", "Yes?"], ["Norb", "..."], ["@", "Is it about the thing? It's about the thing. I KNEW you'd find out about the thing."], ["Norb", "...I was working up to \"hello\"."], ["@", "Oh. Well, it's too late now. What do you know?"]],
-		[["Norb", "I wrote it down. Can I just hand you the card?"], ["@", "\"HELLO. I AM NORBERT. PLEASE CONFESS. IT'S BEEN A LONG DAY.\""], ["Norb", "There's a box to tick."], ["@", "There's only one box."], ["Norb", "I didn't want to start a CONVERSATION."], ["@", "...That's the kindest anybody's ever accused me. Go on, then."]],
+		[["Norb", "I wrote it down. Can I just hand you the card?"], ["@", "\"HELLO. I AM NORBERT. PLEASE CONFESS. IT'S BEEN A LONG DAY.\""], ["Norb", "There's a box to check."], ["@", "There's only one box."], ["Norb", "I didn't want to start a CONVERSATION."], ["@", "...That's the kindest anybody's ever accused me. Go on, then."]],
 		[["Norb", "Is it all right if I face the wall?"], ["@", "If it helps."], ["Norb", "It helps. Hello, wall. I think I know what's going on."], ["@", "What does the wall think?"], ["Norb", "The wall doesn't JUDGE."], ["@", "Then tell the wall. I'll listen in."]]]],
 	"fussy": ["Refuse everything he's offered", [
 		[["@", "Can I get you anything? Coffee? A cookie?"], ["Norb", "Has the cookie got BITS in it?"], ["@", "They're chocolate chips."], ["Norb", "So, bits."], ["@", "I could take them out."], ["Norb", "I'd know where they'd BEEN."], ["@", "I just want you to be HAPPY. What would make you happy?"], ["Norb", "The TRUTH. Plain. Not touching anything."], ["@", "Say it how you'd like it, then."]],
@@ -185,7 +185,7 @@ static func solve(s: Story, c: Dictionary, out := -1) -> void:
 	await s.say("Norb", Fresh.of(["%s? No. That's one off the list.", "I can cross out %s. In PEN.", "Not %s. It was all in the EYEBROWS."]) % ("\"%s\"" % str(c.q[out]).replace("\"", "")))
 	if not G.did("ways_tip"):
 		G.flags["ways_tip"] = true
-		g.ui.toast("That was HIS way", "What he ticked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
+		g.ui.toast("That was HIS way", "What he checked on Form 1-A, his job, and what he's good at all turn into ways to rule a name out.", Color("9ad0ff"))
 
 
 ## How a closed case was closed, for its page. Nothing, if he just worked it out.

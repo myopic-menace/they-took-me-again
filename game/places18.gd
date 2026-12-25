@@ -48,7 +48,7 @@ static func museum(p: Place) -> void:
 	# ---- county history
 	p.put("fj_twine", 33.0, 23.4, 0, {}, u("fj_twine", "A ball of string", "\"THE WORLD'S NINTH LARGEST BALL OF STRING.\" There's a note. \"It was fourth. Then we needed some string.\""))
 	p.put("fj_case", 30.0, 19.0, 0, {"k": "spoon"}, u("fj_c1", "An exhibit", "\"THE FOUNDER'S SPOON. HE FELL IN THE FALLS WITH IT.\" They're four feet TALL. The falls."))
-	p.put("fj_case", 34.0, 19.0, 0, {"k": "bone"}, u("fj_c2", "An exhibit", "\"A DINOSAUR BONE. (IT IS A DRUMSTICK. WE FOUND OUT LATER.)\" They kept it anyway. I RESPECT that."))
+	p.put("fj_case", 34.0, 19.0, 0, {"k": "bone"}, u("fj_c2", "An exhibit", "\"A DINOSAUR BONE. (IT IS A DRUMSTICK. WE FOUND OUT LATER.)\" They kept it anyway. I'd have kept it TOO."))
 	p.put("fj_case", 38.0, 19.0, 0, {"k": "none"}, u("hide_case1", "An empty case", "\"LOCAL MAN. CIRCA NOW.\" I could get IN that.", {"reach": 1.6}))
 	p.put("fj_churn", 40.8, 24.0, 270, {}, u("fj_churn", "A butter churn", "\"PLEASE DO NOT CHURN.\" Now I WANT to."))
 	p.put("waitbench", 33.0, 29.2, 180)

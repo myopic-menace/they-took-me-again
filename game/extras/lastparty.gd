@@ -118,7 +118,7 @@ func _light() -> void:
 	if not p.things.has("lp_pie"): p.put("lp_pie", 105.2, 58.6, 0, {}, Places.u("lp_pie", "The pie", "The tag used to say \"HOLD FOR N.P.\" Somebody's crossed out \"HOLD\".", {"free": true}))
 	if shut("golden") and not p.things.has("lp_six"): p.put("lp_six", 111.3, 51.9, 0, {}, Places.u("lp_six", "One tender. Six feet long", "It's on two trestles. There's a little flag in the middle, so that nobody gets LOST.", {"reach": 1.7}))
 	if shut("falls") and not p.things.has("lp_falls"): p.put("lp_falls", 112.9, 53.9, 0, {}, Places.u("lp_falls", "The honey mustard fountain", "It goes round and round. There's a dipping side and a wishing side. I've used the wrong one."))
-	if any(["highscore", "human"]) and not p.things.has("lp_ball"): p.put("mirrorball", 108.0, 55.6, 0, {}, Places.u("lp_ball", "The mirror ball", "I'm in it. I'm in it four HUNDRED times. I've never been so well attended.", {"free": true, "y": 0.7, "reach": 0.8}))
+	if any(["highscore", "human"]) and not p.things.has("lp_ball"): p.put("mirrorball", 108.0, 55.6, 0, {}, Places.u("lp_ball", "The mirror ball", "I'm in it. I'm in it four HUNDRED times. I'm finally a MAJORITY.", {"free": true, "y": 0.7, "reach": 0.8}))
 	if shut("people") and not p.things.has("lp_bass"): p.put("bigbass", 109.1, 51.25, 0, {}, Places.u("lp_bass", "Big Dennis", "On loan from the county. There's a card: \"ONE SONG. ONCE. DON'T PRESS IT TWICE.\"", {"reach": 1.7, "free": true}))
 
 
@@ -151,8 +151,10 @@ const SAYS := {
 		["suggest", [["Regular Steve", "THERE WAS ONE MORE SUGGESTION IN THE BOX. \"A PARTY FOR NORBERT.\" IT WAS IN CRAYON."], ["Norb", "...That was ME."], ["Regular Steve", "YES. NOBODY HAD STARTED."]]],
 		["", [["Regular Steve", "I HAVE BROUGHT YOU A GIFT. IT IS A LAMP. HIS NAME IS ALSO STEVE."]]]],
 	"Zib": [["smallstep", [["Zib", "Norb! Look out the window! Somebody's turned your Moon to PARTY! It's PINK!"], ["Norb", "That's Kevin. He's closed early for us."]]],
+		["whospoon", [["Zib", "I've put the radio under the table. It's on. Come Down's got a paper hat on."], ["Norb", "How do you KNOW?"], ["Zib", "It rustles. And then it goes \"clink\"."]]],
 		["", [["Zib", "I've never seen one of these from the TOP side of the table."], ["Norb", "I keep wanting to get under it."], ["Zib", "We could go under it for a BIT."]]]],
-	"Glorna": [["", [["Glorna", "Is this the one where you hit something with a stick till candy falls out? I've brought a stick."], ["Norb", "That's a different party."], ["Glorna", "I'll keep it by me, love. You never know."]]]],
+	"Glorna": [["escaped", [["Glorna", "We came in the wagon, dear. Your mother let me signal."], ["Norb", "Who's looking after it?"], ["Glorna", "That nice guard. He's out there with it now. He's brought it a slice of cake."]]],
+		["", [["Glorna", "Is this the one where you hit something with a stick till candy falls out? I've brought a stick."], ["Norb", "That's a different party."], ["Glorna", "I'll keep it by me, dear. You never know."]]]],
 	"Dad": [["", [["Dad", "I got you a present, champ. I got it on the way home."], ["Norb", "...It's solder."], ["Dad", "It's the RIGHT solder. I took my time."]]],
 		["", [["Dad", "There's a line for the cake. I'm first."], ["Norb", "How long have you been in it?"], ["Dad", "I don't like to say."]]]],
 	"Vern": [["", [["Vern", "We came down."], ["Ruthie", "Both feet."], ["Vern", "Both at once. She counted to three."], ["Ruthie", "HE went on two."]]]],

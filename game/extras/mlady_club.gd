@@ -6,7 +6,7 @@ class_name SupperClub
 const MORE := {
 	"Joyce": [
 		[[["Joyce", "There's a job going. Capital City. Forty floors."], ["Norb", "FORTY? That's... that's a lot of numbers."], ["Joyce", "They've got one with a glass side. You can see out."], ["Norb", "Why would you want to see OUT?"]],
-			[[0, "I've done the two in the county for nineteen years."], [0, "The bank's got a shudder. I like the shudder."], [2, "Would you go? If it were you?"], [1, "Forty floors."], [0, "My mother says take it. She's never been above a second floor."], [2, "Have you ever moved house?"], [1, "I don't know."], [0, "I haven't told them no. I haven't told them anything."]],
+			[[0, "I've done the two in the county for nineteen years."], [0, "The bank's got a shudder. I like the shudder."], [2, "Would you go? If it were you?"], [1, "Forty floors."], [0, "My mother says take it. She's never been above a second floor."], [2, "Have you ever moved anywhere?"], [1, "I don't know."], [0, "I haven't told them no. I haven't told them anything."]],
 			[["Joyce", "Everybody else said \"congratulations\"."], ["Norb", "What did I say?"], ["Joyce", "You said \"what's wrong with the shudder\"."]]],
 		[[["Joyce", "I went up there. To have a look."], ["Norb", "And?"], ["Joyce", "Forty floors, and nobody says a word. It goes \"ting\", and they look at their shoes."]],
 			[[0, "I rode it eleven times. Top to bottom."], [2, "What would you say to people, if you were stuck?"], [0, "There was a boy on nine who wanted to press all of them. So I let him."], [1, "His mother was livid."], [0, "And I thought about the bank. Mrs. Orr brings me a cookie."], [2, "Is it silly, staying for a cookie?"], [1, "Hm."], [0, "I've put a stool in mine now. In the corner. People sit."]],
@@ -47,7 +47,7 @@ const TABLE := [
 	["Norb", "I did a SEATING PLAN. It's got sight lines."],
 	["Joyce", "Where are you, on it?"],
 	["Norb", "I'm the X. By the exit."],
-	["Joyce", "Shove up, Bernard. He's coming in the middle."]]
+	["Joyce", "Scoot over, Bernard. He's coming in the middle."]]
 const TALKS := [[0, "So the canoe's half in, and the minister looks at ME.", "Ozzie"], [2, "Norbert, settle this. Is an elevator a ROOM?", "Joyce"], [0, "He's a very good bulb. I've got a photo. Pass it around.", "Bernard"], [1, "Zz.", "Philippa"], [2, "Who had the soup? Nobody had the soup?", "Ozzie"], [0, "Nineteen years I've offered to show people the shaft. They look at their watches.", "Joyce"], [1, "...That's a lovely photo of a bulb.", "Bernard"], [2, "Same time next week, then? All of us?", "Joyce"], [0, "I was asleep for that. Start again from the canoe.", "Philippa"]]
 const AFTER := [
 	["Ozzie", "I'm welling up. It isn't the mustard."],

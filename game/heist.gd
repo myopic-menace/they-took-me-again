@@ -137,7 +137,7 @@ func steps() -> Array:
 						Sound.play("steps")
 						await g.wait(0.6)
 						g.face(g.norb, m)],
-					["Mom", "I've done some sandwiches, for the burglary."], ["Norb", "MOTHER! Who TOLD you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We haven't got TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
+					["Mom", "I made some sandwiches, for the burglary."], ["Norb", "MOTHER! Who TOLD you?"], ["Mom", "You've been shouting, hon. Is this the museum? Only I've got a..."], ["Norb", "We don't have TIME, Mother. Are those the ones with the crusts off?"], ["Mom", "...They are."], ["Norb", "We're bringing the sandwiches."]])
 				s.done("fj_planned")},
 		"after": func() -> void:
 			await g.ui.fade(1.0, 0.4)

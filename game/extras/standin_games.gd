@@ -817,7 +817,7 @@ class Lost extends Shift:
 		l.append(["It's %s." % q.color, func(k: int) -> bool: return shelf[k].color == q.color])
 		l.append(["It's plain. No pattern." if q.mark == "plain" else "It's got %s on it." % q.mark, func(k: int) -> bool: return shelf[k].mark == q.mark])
 		for c: String in COLORS: if c != q.color: l.append(["It isn't %s." % c, func(k: int) -> bool: return shelf[k].color != c])
-		for m: String in MARKS: if m != q.mark: l.append(["It isn't plain." if m == "plain" else "It hasn't got %s on it." % m, func(k: int) -> bool: return shelf[k].mark != m])
+		for m: String in MARKS: if m != q.mark: l.append(["It isn't plain." if m == "plain" else "It doesn't have %s on it." % m, func(k: int) -> bool: return shelf[k].mark != m])
 		if i < N:
 			l.append(["It's on the %s shelf." % ["top", "bottom"][i / 4], func(k: int) -> bool: return k / 4 == i / 4])
 			for j in range(maxi(i / 4 * 4, i - 1), mini(i / 4 * 4 + 4, i + 2)):

@@ -99,7 +99,7 @@ func steps() -> Array:
 			await say("Norb", "Thank you.")
 			await say("Brad", "Psst. Bro. What did you get for \"birds\"?")
 			await say("Norb", "I got EVERYTHING for birds.")
-			await say("Mr. Moss", "You've passed. You passed it last time, too. It was never the brains, Plunkett. Get your gym kit. It's in your locker.")
+			await say("Mr. Moss", "You've passed. You passed it last time, too. It was never the brains, Plunkett. Get your gym clothes. It's in your locker.")
 			await say("Norb", "Eighty eight. I haven't opened that since... what's the COMBINATION?")
 			await say("Mr. Moss", "You said if we wrote it down, THEY'D get it.")
 			g.hush()
@@ -113,7 +113,7 @@ func steps() -> Array:
 			g.lock()
 			await say("Norb", "I'm in. Oh, no. It's PRESERVED.")
 			await say("Norb", "One pair of gym shorts. Still folded. One tender. Still CRISP. How is that... never mind. I'll have it later.")
-			await say("Norb", "And a letter. It's in my handwriting. \"To me. When I'm old. If they haven't got me.\"")
+			await say("Norb", "And a letter. It's in my handwriting. \"To me. When I'm old. If they've gotten me.\"")
 			var i := await g.ask(["Read it", "Read it, but suspiciously", "Smell it first"])
 			await say("Norb", ["\"Dear me.\"", "\"Dear me.\" That's EXACTLY what I'd say.", "Paprika. It's genuine. \"Dear me.\""][i])
 			await say("Norb", "\"Have you found them yet? Are you tall? Have you got your own basement?\"")
@@ -173,8 +173,8 @@ func steps() -> Array:
 			await say("Norb", "...Lunch.")
 			await say("Mr. Moss", "Coach.")
 			await say("Norb", "You've got a WHISTLE now.")
-			await say("Mr. Moss", "Dodgeball. You don't have to win, Plunkett. You've just got to still be in the room when the bell goes.")
-			await say("Norb", "I've never been in the room when the bell went.")
+			await say("Mr. Moss", "Dodgeball. You don't have to win, Plunkett. You've just got to still be in the room when the bell rings.")
+			await say("Norb", "I've never been in the room when the bell RANG.")
 			await say("Mr. Moss", "I know. I've got the notes.")
 			await say("Norb", "What NOTES?")
 			Sound.play("ring")
@@ -226,7 +226,7 @@ func steps() -> Array:
 			await say("Norb", "Does the town know?")
 			await say("Mr. Moss", "Who do you think does the heating, son? Your mother's had the boiler going since Christmas.")
 			await say("Norb", "...It's not even a REAL diploma.")
-			await say("Mr. Moss", "It's got a stamp. I carved it myself. It says you turned up.")
+			await say("Mr. Moss", "It's got a stamp. I carved it myself. It says you showed up.")
 			await say("Norb", "...")
 			await say("Norb", "I'll take it.")
 			await say("Mr. Moss", "Gym. Ten minutes. Wear something nice. ...Well. Wear the coat.")
@@ -300,7 +300,7 @@ class Exam extends Mini:
 		["What do birds eat?", [["Batteries", "See me."], ["Seeds (as COVER)", "See me again."], ["Whatever they're told", "I've moved your desk away from the window."]]],
 		["Use \"however\" in a sentence.", [["However.", "It IS a sentence. Darn."], ["It's not a fedora, however", "However what?"], ["However did you find me?", "Your coat was in the hall."]]],
 		["What is mitochondria?", [["The powerhouse of the cell", "Everybody gets this one. NOBODY knows why."], ["A village near Cleveland", "Nice people. Bad roads."], ["I'd have to ask my mother", "She said \"the powerhouse of the cell\"."]]],
-		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I needed a sit down."]]]]
+		["Draw a circle. Label it.", [["The Earth", "Round. Good. We've had trouble with that one."], ["A tender, from the front", "I can see the crumbs. Bravo."], ["DON'T", "I got to the end of the quiz, and I'd run out of PENCIL."]]]]
 	var at_ := 0
 	var pick := 0
 	var mark := ""
@@ -456,7 +456,7 @@ class Combo extends Mini:
 
 
 class Dodge extends Mini:
-	## He doesn't have to win. He just has to be in the room when the bell goes.
+	## He doesn't have to win. He just has to be in the room when the bell rings.
 	var me := Vector2(200, 300)
 	var zib := Vector2(120, 180)
 	var foes := [["Brad", Vector2(690, 150), 1.0, true], ["Steve", Vector2(760, 290), 1.8, true], ["Dot", Vector2(690, 420), 2.6, true]] # who, where, when they throw next, still in

@@ -29,7 +29,7 @@ const KINDS := ["work", "home", "town"]
 ## id: [kind, what he's written, where it is]
 const ALL := {
 	"odd": ["work", "Do an ODD JOB. For money.", "My card's up outside the Gulp 'n' Go."],
-	"round": ["work", "Do the PAPER ROUND.", "The red wagon, on Maple Street."],
+	"round": ["work", "Do the PAPER ROUTE.", "The red wagon, on Maple Street."],
 	"cross": ["work", "Mind the CROSSING. With the sign.", "Across from my house. It's a stop sign on a stick."],
 	"lost": ["work", "Mind the LOST PROPERTY.", "The table outside the Sheriff's."],
 	"night": ["work", "Work a NIGHT. A whole one.", "There's a board of cards, near the pond."],

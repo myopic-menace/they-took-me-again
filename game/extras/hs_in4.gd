@@ -248,7 +248,7 @@ static func _tour(s: Story) -> void:
 		HsHomes.put("tour", n + 1)
 		return
 	await Workshop.say(s, [["Norb", "Why THAT day? Nothing happened. I looked it up. I've got files on that whole YEAR."], ["Lenore", "Yes. I looked for a long time."], ["Lenore", "Everybody I knew was home by six. All of them. I set the table for five, and I didn't think a thing about it."], ["Norb", "..."],
-		["Norb", "You should have one for TODAY. In case it turns out to be one of those."], ["Lenore", "I haven't got anything from today."]])
+		["Norb", "You should have one for TODAY. In case it turns out to be one of those."], ["Lenore", "I don't have anything from today."]])
 	HsHomes.put("gift", 1 + await Workshop.choose(s, ["Give her a pencil", "Give her a bus ticket", "Give her a coat button"]))
 	HsHomes.put("tour", 4)
 	_show(HsHomes.at_home(g.place, "museum"))
