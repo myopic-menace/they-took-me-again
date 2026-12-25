@@ -544,8 +544,8 @@ func _use(id: String) -> void:
 			elif now_ > best and best >= 0:
 				g.bark("That's a personal best. I've got a personal BEST.")
 			else:
-				g.bark(Fresh.of(["So CLOSE. That's one gnome, or one tender, or one LEG.", "I nearly had it. I could see it from HERE."]) if best > 0 and best - now_ <= 21 and now_ < best
-					else Fresh.of(["The game's rigged. I'd like to go again.", "I had a hair in my eye. It was my OWN hair.", "I've done better. I've got WITNESSES.", "It's the wind. It's always the wind.", "That one was for the crowd. I play to the CROWD.", "I'm letting it think it's winning."]))
+				g.bark(Fresh.of(["So CLOSE. That's one gnome, or one tender, or one LEG.", "I nearly had it. I could see it from HERE.", "That close. I could've posted a letter through the gap.", "One more would've done it. It's always one more.", "I had my speech ready. I'll keep it warm."]) if best > 0 and best - now_ <= 21 and now_ < best
+					else Fresh.of(["The game's rigged. I'd like to go again.", "I was looking at the prize. There isn't even a prize.", "I've done better. I've got WITNESSES.", "It's the wind. It's always the wind.", "That one was for the crowd. I play to the CROWD.", "I'm letting it think it's winning."]))
 		"minifridge", "fizz":
 			G.fizz = 1.0
 			Traits.learn("snack", 1.0)
