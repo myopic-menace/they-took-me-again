@@ -1849,7 +1849,7 @@ func _one() -> Array:
 				if G.did("radio_dead"):
 					g.bark("Batteries. Wire. Then destiny.")
 					return
-				await g.talk([["Norb", "Dead. The booster needs batteries, and the antenna's just a fork."],
+				await g.talk([["Norb", "It HAD something. It had something, and then it gave out. The booster needs batteries, and the antenna's just a fork."],
 					["Norb", "Batteries: TV remote. Wire: a coat hanger, from Mom's room."],
 					["Norb", "Upstairs AGAIN. That's twenty six steps in one day. The doctor said to build up SLOWLY."]])
 				done("radio_dead"),
