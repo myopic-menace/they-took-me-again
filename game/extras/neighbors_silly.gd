@@ -29,12 +29,33 @@ const TALES := {
 				[["Mom", "(It was, hon. That's why there's one piece.)"]],
 				[["Mom", "(It's the peach.)"], ["Norb", "(SHUT THE DOOR.)"]]]],
 	]},
+	"beans": {"title": "How Many Beans?", "slow": [4, 5], "after": "after", "end": "The jar's back at the Gulp 'N' Blow. It's PICKLES now. I've put \"enough\".", "parts": [
+		["Dot", [["Dot", "Quarter a guess. How many beans in the jar. Closest one takes it home."], ["Norb", "Six inches across. Nineteen around. You've got to allow for the SHOULDERS of the jar."], ["Norb", "..."], ["Norb", "Four thousand and twelve."], ["Dot", "Write it down."], ["Norb", "Am I RIGHT?"], ["Dot", "That's what the quarter's for."]]],
+		["Kiran", [["Norb", "Did you do the BEANS?"], ["Kiran", "Oh, yeah, man. I put \"a lot\"."], ["Norb", "That's not a NUMBER, Kiran."], ["Kiran", "There was only a little line. I looked at the jar, and I thought, what do I really know for sure?"]]],
+		["Mrs. Hendershot", [["Mrs. Hendershot", "I'm on sixty one, dear."], ["Norb", "You think there's SIXTY ONE?"], ["Mrs. Hendershot", "No, no. That's only today's. I started at one. I put in a quarter every morning, and I say the next number."], ["Norb", "That'll take you ten YEARS!"], ["Mrs. Hendershot", "Yes. But I'll be right, Norbert. I'll walk in there one day, and I'll be right."]],
+			["\"That's a thousand DOLLARS.\"", "\"What if somebody's right FIRST?\"", "\"What do you even want with BEANS?\""], [
+				[["Mrs. Hendershot", "Well, I don't smoke, dear."]],
+				[["Mrs. Hendershot", "Then I'll have lost sixty one quarters. My sister lost a whole boat."]],
+				[["Mrs. Hendershot", "I can't stand them. Harold used to hum."]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "I've had to take the jar into custody, son."], ["Norb", "What did it DO?"], ["Sheriff Buckley", "There's been talk. Eunice came down from the North Side with a tape measure. She guessed a jar in 1966. She's a professional."], ["Norb", "And what did you do with HER?"], ["Sheriff Buckley", "I gave her a coffee, and I asked her to look at the wall."], ["Sheriff Buckley", "Then a fella offered me a bean, to look the other way. One bean. So now I don't know if it's one short, or one over."]]],
+		["Dot", [["Dot", "Jar's back. I'm going to have to count them."], ["Norb", "You never COUNTED them?"], ["Dot", "I had eighty dollars in quarters. It didn't come up."], ["Norb", "..."], ["Dot", "So I sat up last night, and I did it. Every one, on the counter, in tens. You want to know?"], ["Norb", "YES."], ["Dot", "Four thousand and twelve."], [null, "shake"], ["Norb", "I'm... That's... I allowed for the SHOULDERS!"], ["Dot", "Then I went to find a pen. And Kiran came in. And he'd missed his lunch."]],
+			["\"How many did he EAT?\"", "\"They were EVIDENCE.\"", "\"But you KNOW. You SAW it.\""], [
+				[["Dot", "I asked him. He says, \"a lot\"."]],
+				[["Dot", "They were navy beans. He had them on toast."]],
+				[["Dot", "I know what was there last night. Contest says how many's in the jar."]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "I counted what's left, son. Twice. I got three thousand nine hundred, and then the phone rang. Then I got three thousand eight hundred, and I'd been leaning on some."], ["Norb", "I had it RIGHT, Dale. To the BEAN."], ["Sheriff Buckley", "You did. Last night, for about a minute, there was nobody in this state more right than you."], ["Norb", "So who WON?"], ["Sheriff Buckley", "Well, I went down the whole sheet. There's only one answer on there that's still true."], ["Norb", "..."], ["Norb", "Don't SAY it."], ["Sheriff Buckley", "\"A lot.\""]]],
+		["Mom", [["Mom", "Kiran came by, hon. He won a jar of beans, and he doesn't own a pan. So I've made chili."], ["Norb", "How many are IN there?"], ["Mom", "How many what, sweetie?"], ["Norb", "BEANS, Mother."], ["Mom", "Enough."], ["Norb", "..."], ["Norb", "THAT'S what I should've put."]],
+			["\"I was right for a whole MINUTE.\"", "\"Did you save Ida one?\"", "\"Is there CORNBREAD?\""], [
+				[["Mom", "I know, hon. The Sheriff called. He's never heard anybody so quiet."]],
+				[["Mom", "I took her one bean, in an envelope. She said, \"Sixty two.\" She was thrilled."], ["Norb", "...That IS how many she was up to."]],
+				[["Mom", "There's four thousand and twelve pieces, sweetheart."], ["Norb", "..."], ["Mom", "There's six."]]]],
+	]},
 	"other": {"title": "The Other N. Plunkett", "slow": [5, 6], "after": "after", "end": "My hat brush came back from Apple Creek. It's been USED. He does it the right way, with the nap.", "parts": [
 		["Sheriff Buckley", [["Sheriff Buckley", "That was a heck of a speech, son."], ["Norb", "WHAT speech?"], ["Sheriff Buckley", "At the business lunch. It's in the paper. \"N. Plunkett brought the whole room to its feet.\""], ["Norb", "I've only done that ONCE. They were leaving."], ["Sheriff Buckley", "\"Mr. Plunkett is warm, brief, and beautifully dressed.\""], ["Norb", "...Somebody's using my NAME, Dale."], ["Sheriff Buckley", "I did wonder about \"brief\"."]]],
-		["Loretta", [["Loretta", "Your X-rays came, sweetie. They're gorgeous."], ["Norb", "I haven't HAD any X-rays."], ["Loretta", "\"Plunkett, N.\" Not one filling. The doctor's put them up in the window."], ["Norb", "Those aren't my TEETH, Loretta."], ["Loretta", "I did say to him, that can't be Norbert. This one's smiling."]]],
+		["Loretta", [["Loretta", "Your X-rays came, sweetie. They're gorgeous."], ["Norb", "I haven't HAD any X-rays."], ["Loretta", "\"Plunkett, N.\" Not one filling. The doctor's put them up in the window."], ["Norb", "Those aren't my TEETH, Loretta."], ["Loretta", "I did say to him, that can't be Norbert. This one's smiling."], ["Norb", "I'm smiling NOW."], ["Loretta", "...Where, sweetie?"]]],
 		["Ms. Quill", [["Ms. Quill", "Mr. Plunkett, I owe you an apology. I had you down as overdue. I've had to write \"overdue, but generous\"."], ["Norb", "Generous HOW?"], ["Ms. Quill", "The check for the reading lamps. \"N. Plunkett. With thanks for the quiet.\""], ["Norb", "He's DONATING. In my NAME."]],
 			["\"He's a COPY. They made a better one.\"", "\"He's from the FUTURE. It goes well.\"", "\"Did the check CLEAR?\""], [
-				[["Ms. Quill", "Then I'd like to know where one sends off for them. I've a sister."]],
+				[["Ms. Quill", "Then I'd like to know where one sends off for them. I have a sister."]],
 				[["Ms. Quill", "In that case, Mr. Plunkett, you're going to learn to use a bookmark. I'm very moved."]],
 				[["Ms. Quill", "The same day. I looked at your name for quite a while. I had to sit."]]]],
 		["Odessa", [["Norb", "There's TWO of me, Odessa."], ["Odessa", "Sure there is. N. Plunkett, 300 Maple Street, Pudding Falls. And N. Plunkett, 300 Maple Street, Apple Creek. Nathaniel. He sells insurance."], ["Norb", "You KNEW?"], ["Odessa", "Baby, every town's got a Maple Street. The machine in Cleveland can't tell you apart. I send his on, when I catch it."], ["Norb", "What if it goes the other WAY? What if somebody wrote to ME?"], ["Odessa", "Like who?"], ["Norb", "...The Governor. I've sent him thirty LETTERS. He's never written BACK."], ["Odessa", "..."], ["Odessa", "Oh, baby. He wrote back thirty times."]]],
@@ -73,5 +94,5 @@ const TALES := {
 ## What's left behind when they're over.
 static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) -> void:
 	if p.key != "pudding": return
-	if over.call("hush"): add.call("nb_voice", "sign", 71.9, 36.4, {"t": "THIS IS\nMY VOICE.\nMS. QUILL", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a5a7a"}, "Ms. Quill's sign", ["\"THIS IS MY VOICE.\" It's in very small LETTERS. Of course it is.", "I said good morning to her at a normal volume. She held on to the DESK."])
+	if over.call("beans"): add.call("nb_pickles", "sign", 39.4, 62.6, {"t": "HOW MANY\nPICKLES?\n25 CENTS", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a7a3a"}, "Dot's next contest", ["\"HOW MANY PICKLES? 25 CENTS.\" Somebody's written \"KIRAN: STAY OUT\" underneath.", "I can see nine. That's what they WANT me to see. There's a whole MIDDLE to that jar."])
 	if over.call("gus"): add.call("nb_gusday", "sign", 14.6, 64.6, {"t": "GUS DAY\nTODAY", "w": 1.7, "h": 0.8, "y": 0.6, "px": 0.26, "c": "b8483a"}, "The Gus Day banner", ["\"GUS DAY. TODAY.\" The \"TODAY\"'s on a hook. There's one behind it that says \"SOON\".", "\"PARADE AT SIX. BRING YOURSELF.\" That's how many people it NEEDS.", "Somebody's put \"HAPPY 70TH\" on the back. And \"71ST\". And \"72ND\". He's had a busy YEAR."])

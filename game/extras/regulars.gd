@@ -40,11 +40,11 @@ const MORE := {
 		[["Bernadine", "The lamp man came for his lamp, and a lady had bought it. She'd just put it in her car."], ["Norb", "What did he DO?"], ["Bernadine", "Now he buys it Mondays, and she buys it Wednesdays. They meet at the register, sugar. I take my time with the change."]],
 		[["Norb", "I brought a box."], ["Bernadine", "Well, look at you, sugar. What's in it?"], ["Norb", "A smaller box."], ["Bernadine", "..."], ["Bernadine", "That's a start. Put it down anywhere."], ["Norb", "I'll need it BACK."]]],
 	"Winona": [
-		[["Winona", "The wedding suit came back. It is too big for him."], ["Norb", "So he DID it! He altered HIMSELF!"], ["Winona", "He lent it to his brother."]],
+		[["Winona", "The man with the wedding suit has written a book. It is called \"I Altered Myself\"."], ["Norb", "But it was YOU! You altered the SUIT!"], ["Winona", "I am thanked on page one. For the hanger."]],
 		[["Winona", "Your mother was in. I told her about the corners."], ["Norb", "You said nobody ELSE would notice."], ["Winona", "She drops that stitch on purpose. She says it's how she'd know your coat from anybody's."]]],
 	"Irma": [
 		[["Irma", "Russell came back for his load."], ["Norb", "The one from AUGUST?"], ["Irma", "He wanted to add a sock."]],
-		[["Irma", "Forty napkins this week."], ["Norb", "From Butter Street? What happened to the OTHER one?"], ["Irma", "I don't repeat things, honey."], ["Norb", "..."], ["Irma", "It was stuck to a shirt. I'd hardly slept."]]],
+		[["Irma", "Forty napkins this week, from Butter Street. It's always been forty-one."], ["Norb", "What happened to the OTHER one?"], ["Irma", "I don't repeat things, honey."], ["Norb", "..."], ["Irma", "I drove over there. The cat was on it."]]],
 	"Tilda": [
 		[["Tilda", "I found her. The lady that letter's addressed to."], ["Norb", "What did it SAY?"], ["Tilda", "She read it standing up. She laughed. She put it in her purse, and she bought a gravy boat."], ["Norb", "And you didn't ASK her?"], ["Tilda", "I gave her ten percent off the gravy boat."], ["Tilda", "She just said, \"Thank you.\" I'm going to die not knowing."]]],
 	"Ramona": [
@@ -58,7 +58,7 @@ const MORE := {
 		[["Quincy", "I bought my watch back."], ["Norb", "From YOURSELF?"], ["Quincy", "I started high. I came down a little. I threw in the chain."], ["Quincy", "My wife says I was robbed."]]],
 	"Edith": [
 		[["Norb", "It HAPPENED. The something."], ["Edith", "And?"], ["Norb", "..."], ["Norb", "It was socks."], ["Edith", "Dismissed."]],
-		[["Edith", "A fella from my old company wrote. He's worked out what was in the second pot."], ["Norb", "WHAT was it?"], ["Edith", "Coffee."]]],
+		[["Edith", "A fella from my old company wrote. He's found out what was in the second pot."], ["Norb", "WHAT was it?"], ["Edith", "He'll only tell the ones who asked for more."]]],
 	"Mabel": [
 		[["Mabel", "I had the idea! For the shoeboxes!"], ["Norb", "What IS it?"], ["Mabel", "SHOES!"]],
 		[["Mabel", "The warranty ran out on the register!"], ["Norb", "So what's it CALLED?"], ["Mabel", "Patrick."], ["Norb", "That was FAST."], ["Mabel", "I've had it picked out since May."]]],
@@ -74,13 +74,13 @@ const MORE := {
 		[["Odessa", "Mr. Alvarez's dog got a letter today."], ["Norb", "From WHO?"], ["Odessa", "From me. We're working it out."]],
 		[["Odessa", "That boy who mailed himself to his grandma? She sent him home."], ["Norb", "How?"], ["Odessa", "Same way. She put a bow on him. She asked me what it'd cost to insure him, and we both had to stand there a minute."]]],
 	"Dr. Iris": [
-		[["Dr. Iris", "That man who wanted to look smart? They've put him on the school board."], ["Norb", "But those were his OLD glasses."], ["Dr. Iris", "I know. I told him, whatever happens, keep them clean."]]],
+		[["Dr. Iris", "The Sheriff took his eye test over again. This time I made him stay in the chair."], ["Norb", "And?"], ["Dr. Iris", "He read me the truck."], ["Norb", "From IN here?"], ["Dr. Iris", "Both lines. And the phone number."]]],
 	"Loretta": [
 		[["Loretta", "The doctor came in!"], ["Norb", "The one who was due on THURSDAY?"], ["Loretta", "He's got a toothache, sweetie. He wanted to know if there was anybody who could see him."], ["Norb", "What did you tell him?"], ["Loretta", "I said the doctor's running late."]]],
 	"Mr. Merriweather": [
 		[["Mr. Merriweather", "A gentleman stopped in about a canoe, sir."], ["Norb", "The UNCLE'S canoe?"], ["Mr. Merriweather", "His own, as it turns out. He'd been looking for it since he was a young man. The family asked if he'd care to say a few words."], ["Norb", "What did he SAY?"], ["Mr. Merriweather", "\"So THAT'S where.\" It brought the house down."]]],
 	"Bernadette": [
-		[["Bernadette", "The fella with the map on his back was in. They've put up a new stop sign on Butter Street."], ["Norb", "So his back's out of DATE."], ["Bernadette", "I'd have added it, hon. He said he'd sooner talk to the city about the sign."]]],
+		[["Bernadette", "The fella with the map on his back was in. He wanted a \"YOU ARE HERE\"."], ["Norb", "But he MOVES. Where did you PUT it?"], ["Bernadette", "Between the shoulders, hon. Wherever he goes, that's where he is."], ["Norb", "...That's the most accurate map in OHIO."]]],
 	"Randy": [
 		[["Randy", "My manager quit."], ["Norb", "I thought you MADE UP your manager."], ["Randy", "..."], ["Randy", "We had a cake. It was a very nice send off. I had to eat for two."]],
 		[["Randy", "That fella came back to thank me again."], ["Norb", "Was he YELLING?"], ["Randy", "Friend, this time he brought his wife. She's got more range."]]],
@@ -104,7 +104,7 @@ const MORE := {
 	"Vivian": [
 		[["Vivian", "My husband came out from behind the curtain."], ["Norb", "What HAPPENED?"], ["Vivian", "A new review. \"The man behind the curtain has a kind cough.\""], ["Norb", "So where is he NOW?"], ["Vivian", "Back there. He's working on the cough."]]],
 	"Fitz": [
-		[["Fitz", "Diet's not so bad, mister. I tried it."], ["Norb", "You TRIED it?"], ["Fitz", "I had a whole one. I said something nice about it, out loud. Then I went and sat in the walk-in."]]],
+		[["Fitz", "Somebody ordered a diet yesterday, mister. I served it. I said, \"There you go, sir.\" I smiled."], ["Norb", "You SMILED at it?"], ["Fitz", "Then I went in back, and I drank a root beer, standing up, like a man in a western."]]],
 	"Bunny": [
 		[["Bunny", "Juan gave me my onions back."], ["Norb", "Is the feud OVER?"], ["Bunny", "He'd grilled them, hon. They were perfect. It's war."]]],
 	"Juan": [

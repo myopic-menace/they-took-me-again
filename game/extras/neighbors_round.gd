@@ -1,7 +1,7 @@
 class_name NeighborsRound
 extends RefCounted
 ## Three more stories for neighbors.gd, told from one neighbor to the next, as in neighbors_across.gd. These go around in a circle:
-## a poster, a dish and the time of day, and each one ends up back where it came from.
+## a poster, a dish and a whisper, and each one ends up back where it came from.
 
 const FACTS := ["A photocopier can't copy anything it hasn't SEEN. So it's a witness.", "The first potluck was just a lot of people who couldn't agree on a MENU.",
 	"Railroads made up time zones. Before that, every town had its own noon. We had TWO.",
@@ -41,27 +41,26 @@ const TALES := {
 				[["Ms. Quill", "...Two weeks. Ten cents a day."], ["Norb", "They'll never come BACK."], ["Ms. Quill", "They will if I put a pie in the first one."]],
 				[["Ms. Quill", "Where would I go? They know where I live. They've brought me a casserole."]]]],
 	]},
-	"time": {"title": "At The Tone", "slow": [5, 6], "after": "after", "end": "At the tone, it's past my bedtime. She SAID so.", "parts": [
-		["Kiran", [["Kiran", "Hey, do you ever call the Time Lady?"], ["Norb", "It's a RECORDING, Kiran."], ["Kiran", "I know, man. I called her last night, and I sneezed."], ["Norb", "And?"], ["Kiran", "She said, \"Bless you. At the tone, the time will be ten after two.\""], ["Norb", "..."], ["Kiran", "It's a really good recording."]]],
-		["Dot", [["Dot", "The Time Lady? I call her Sundays. You don't have to say anything. It's restful."], ["Norb", "And what does SHE say?"], ["Dot", "The time. And then last week it was, \"You sound tired, hon.\""], ["Norb", "You hadn't SAID anything!"], ["Dot", "That's what I thought. I thought, wow. They've really worked on that thing. Ask Ansel, at the clock store. He writes to it."]]],
-		["Ansel", [["Ansel", "Sorry, sorry. The Time Lady? She was four seconds slow, in the spring. I wrote to the phone company."], ["Norb", "And what did they DO?"], ["Ansel", "The next day she said, \"At the tone, the time will be noon. And tell Ansel I had a sandwich in my mouth.\""], ["Norb", "And you STILL think it's a machine?"], ["Ansel", "I thought, that's a very honest machine. Most of mine won't admit to it."], ["Norb", "Where do they KEEP her?"], ["Ansel", "The police station, son. In the closet, with the mops. I offered to go over and oil it."]],
-			["\"It can HEAR us.\"", "\"It's a PARROT.\"", "\"It's LEARNING.\""], [
-				[["Ansel", "Oh, dear. Then I'm sorry about the letter. I used the word \"lazy\"."]],
-				[["Ansel", "I had a parrot. He'd have been late. He used to say, \"Sorry, sorry, I'm here.\""]],
-				[["Ansel", "Good for her. I've got a cuckoo that's been out twice."]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "The time machine? The county put it in back in '88."], ["Norb", "The WHAT?"], ["Sheriff Buckley", "It tells the time, son. It's in the closet, down the hall. I don't go in there. The first week, it made a terrible noise, and then it stopped, and Bernice said to leave it be."], ["Norb", "Who's BERNICE?"], ["Sheriff Buckley", "My dispatcher. Thirty years. She's never taken a day. Come to think of it, I couldn't tell you where she sits."], ["Norb", "..."], ["Norb", "Dale. Does the machine ever take a BREAK?"], ["Sheriff Buckley", "Around noon. It says, \"At the tone, I'll be back.\""]]],
-		["Kiran", [["Kiran", "You want to call her? Go ahead, man. It's my break."], [null, "ring"], ["The Time Lady", "At the tone, the time will be..."], ["Norb", "BERNICE."], ["The Time Lady", "..."], ["The Time Lady", "Beep."], ["Norb", "I know it's YOU. You're in with the MOPS."], ["The Time Lady", "Who is this?"], ["Norb", "It's NORB. I'm a..."], ["The Time Lady", "Maple Street. Hat. Muttering."], ["Norb", "...Yes."],
-			["The Time Lady", "The machine broke the first week, hon. I said I'd fill in till the man came."], ["Norb", "And when's he COMING?"], ["The Time Lady", "He came in 1990. He listened to me for a minute. He said, \"Sounds fine to me.\" So I went back in."]],
-			["\"I won't tell a SOUL.\"", "\"You should get a RAISE.\"", "\"How do you do the BEEP?\""], [
-				[["The Time Lady", "At the tone, I'll be very grateful. Beep."], ["Kiran", "What time is it?"], ["Norb", "...She says bless you."]],
-				[["The Time Lady", "The machine got one, hon. It's got a better pension than I do."], ["Kiran", "What time is it?"], ["Norb", "...It's later than I THOUGHT."]],
-				[["The Time Lady", "Beep."], ["Norb", "That's REALLY good."], ["The Time Lady", "It's all in the lips."], ["Kiran", "What time is it?"], ["Norb", "...I forgot to LISTEN."]]]],
-		["Sheriff Buckley", [["Sheriff Buckley", "The county's sending a man, son. He's going to take out the time machine. They say everybody's got a phone that does it now."], ["Norb", "He CAN'T! It isn't a... She's not..."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "You called her, then."], ["Norb", "You KNOW?"], ["Sheriff Buckley", "Thirty years, son. The machine's never had a cold on a week when Bernice didn't."], ["Norb", "You call her every MORNING! She's twelve feet AWAY!"], ["Sheriff Buckley", "She told me once I sounded tired. She'd never say that across a desk."]],
-			["\"Tell him it's EVIDENCE.\"", "\"Tell HER you know.\"", "\"Let him call the number.\""], [
-				[["Sheriff Buckley", "Evidence of what?"], ["Norb", "Of what TIME it was."], ["Sheriff Buckley", "...I'd let that in."]],
-				[["Sheriff Buckley", "And then she'd have to come out of the closet and sit at a desk like anybody. No, son. She's got a chair in there. I put it in during her lunch, so she wouldn't see."]],
-				[["Sheriff Buckley", "What good would that do?"], ["Norb", "It's what worked in 1990."]]]],
-		["Kiran", [["Kiran", "Dude. The county guy came for the Time Lady. He called her up first, to check it was the right machine."], ["Norb", "And?"], ["Kiran", "He was on there for forty minutes. The Sheriff brought him a chair."], ["Norb", "What did he SAY?"], ["Kiran", "He hung up, and he wiped his glasses, and he said it sounds fine to him."], ["Kiran", "And he asked if it's busy on Sundays."]]],
+	"time": {"title": "Why Is Everybody Whispering?", "slow": [6], "after": "after", "end": "There's a sign outside the library. \"THIS IS MY VOICE.\"", "parts": [
+		["Mom", [["Mom", "(Good morning, sweetie.)"], ["Norb", "(Why are we WHISPERING?)"], ["Mom", "(I don't know, hon. Ida was doing it.)"], ["Norb", "(Who's LISTENING?)"], ["Mom", "(I didn't like to ask. She seemed very sure.)"]]],
+		["Mrs. Hendershot", [["Norb", "(What do you KNOW?)"], ["Mrs. Hendershot", "(Nothing, dear.)"], ["Norb", "(Then why are you whispering?)"], ["Mrs. Hendershot", "(\"8:05. Sheriff at gate. Whispers 'good morning.'\" When a man with a badge whispers at you, you don't shout back.)"], ["Norb", "(Did he look WORRIED?)"], ["Mrs. Hendershot", "(He looked like he was carrying a cake.)"]],
+			["\"(It's a RAID.)\"", "\"(Somebody's ASLEEP.)\"", "\"(I've been ready for this for YEARS.)\""], [
+				[["Mrs. Hendershot", "(On whom, dear? I've got a wash on.)"]],
+				[["Mrs. Hendershot", "(All day? In the whole town? Well, I hope they feel better.)"]],
+				[["Mrs. Hendershot", "(I can tell. You're the only one who's any good at it.)"]]]],
+		["Sheriff Buckley", [["Sheriff Buckley", "(Mornin', son.)"], ["Norb", "(Dale. What's the SITUATION?)"], ["Sheriff Buckley", "(I was hoping you'd know. I stopped for gas, and Dot was whispering. I figured somebody was behind the counter with her.)"], ["Norb", "(Was there?)"], ["Sheriff Buckley", "(I looked. It was only the hot dogs. So I whispered at them, too, to be safe.)"]]],
+		["Dot", [["Norb", "(Dot. Blink twice if you're being ROBBED.)"], ["Dot", "(I've got a dollar ten in there. Be my guest.)"], ["Norb", "(So why are you WHISPERING?)"], ["Dot", "(Had a customer, first thing. She whispered. I whispered. It's good service.)"], ["Norb", "(WHO was it?)"], ["Dot", "(Ten dollars, regular, exact change. Told me my restroom sign has a comma in it.)"]]],
+		["Ms. Quill", [["Norb", "(It started with YOU.)"], ["Ms. Quill", "What did, Mr. Plunkett?"], ["Norb", "(You bought gas. You WHISPERED at Dot. She whispered at the Sheriff. He whispered at Ida, and she whispered at my MOTHER. The whole town's been whispering since eight o'clock. WHAT DO YOU KNOW?)"], ["Ms. Quill", "..."], ["Ms. Quill", "Mr. Plunkett."], ["Ms. Quill", "This is my voice."]],
+			["\"(...ALWAYS?)\"", "\"(So nobody's LISTENING.)\"", "\"(How do you order at a DRIVE-THRU?)\""], [
+				[["Ms. Quill", "I was a cheerleader for one afternoon. They thought it was a gas leak."]],
+				[["Ms. Quill", "In thirty years, Mr. Plunkett, not one person. It's in the job description."]],
+				[["Ms. Quill", "I hold up a card."], ["Norb", "(What does it SAY?)"], ["Ms. Quill", "\"Shh. One small fries.\""]]]],
+		["Mr. Fenn", [["Mr. Fenn", "GOOD MORNING!"], [null, "shake"], ["Norb", "..."], ["Norb", "(They'll HEAR you!)"], ["Mr. Fenn", "THEY'VE BEEN COMING IN ALL DAY WITH SORE THROATS! NOT ONE OF THEM CAN SPEAK UP! I'VE SOLD FORTY BOXES OF LOZENGES!"], ["Norb", "(It's not their throats. They're being POLITE.)"], ["Mr. Fenn", "WELL, IT'S GOING AROUND!"], ["Norb", "..."], ["Norb", "I think you just CURED it. I heard a car horn. I heard Dot tell somebody \"no\"."], ["Mr. Fenn", "(Oh, dear. I'd ordered more lozenges.)"]]],
+		["Mom", [["Mom", "(Norbert.)"], ["Norb", "It's OVER, Mother. It was only Ms. Quill. That's how she TALKS."], ["Mom", "(I know, hon. Ida called.)"], ["Norb", "So why are you still WHISPERING?"], ["Mom", "(There's one piece of pie left.)"], ["Norb", "..."], ["Norb", "(Who KNOWS about this?)"]],
+			["\"(Two FORKS.)\"", "\"(It's yours, Mother.)\"", "\"(Is it the PEACH?)\""], [
+				[["Mom", "(They're already out, sweetie.)"]],
+				[["Mom", "(It was, hon. That's why there's one piece.)"]],
+				[["Mom", "(It's the peach.)"], ["Norb", "(SHUT THE DOOR.)"]]]],
 	]},
 }
 
@@ -71,7 +70,7 @@ static func furnish(p: Place, add: Callable, over: Callable, _said: Callable) ->
 	if p.key != "pudding": return
 	if over.call("poster"): add.call("nb_poster", "nb_poster", 22.4, 64.6, {}, "A poster", ["\"HAVE YOU SEEN THIS?\" Somebody's written \"YES\". So has everybody else. In nine different PENS.", "It's a smudge. I KNOW it's a smudge. ...He's got kind eyes."])
 	if over.call("dish"): add.call("nb_pans", "sign", 59.8, 36.2, {"t": "PANS.\nTWO WEEKS.\nDO NOT BRING\nBACK EMPTY.", "w": 1.6, "h": 1.0, "y": 0.6, "px": 0.18, "c": "4a5a7a"}, "The pan shelf", ["\"DO NOT BRING BACK EMPTY.\" She's written it down. It's LAW now.", "Fourteen pans out. None of them back. She says it's a very popular shelf."])
-	if over.call("time"): add.call("nb_tone", "sign", 52.8, 36.2, {"t": "NEED THE TIME?\nCALL HER.\nSHE'S UP.", "w": 1.5, "h": 0.9, "y": 0.5, "px": 0.19, "c": "3a5a7a"}, "A sign about the time", ["\"NEED THE TIME? CALL HER. SHE'S UP.\" It's in the Sheriff's handwriting. He's underlined \"HER\".", "I called. She said, \"At the tone, you'll be standing in front of my SIGN.\""])
+	if over.call("time"): add.call("nb_voice", "sign", 71.9, 36.4, {"t": "THIS IS\nMY VOICE.\nMS. QUILL", "w": 1.4, "h": 0.9, "y": 0.5, "px": 0.2, "c": "4a5a7a"}, "Ms. Quill's sign", ["\"THIS IS MY VOICE.\" It's in very small LETTERS. Of course it is.", "I said good morning to her at a normal volume. She held on to the DESK."])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

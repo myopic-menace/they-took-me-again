@@ -5,7 +5,7 @@ extends RefCounted
 
 const GAP := 400.0 # seconds between two bits of one story
 const BREATH := 100.0 # and between any two bits at all
-const AFTER := {"wave": "time", "jar": "don", "cards": "third"} # so that two tender ones never come one right after the other
+const AFTER := {"jar": "don", "cards": "third"} # so that two tender ones never come one right after the other
 
 const FIRST := {
 	"dog": {"title": "Regular Steve's Pet", "parts": [
@@ -61,10 +61,10 @@ static var TALES := FIRST.merged(NeighborsMore.TALES).merged(NeighborsAcross.TAL
 const MEDALS := {"neighbors": ["Neighborhood Watch", "Five people. I listened to ALL of it. I hardly corrected anybody.", "See the first five neighbors' stories to the end."],
 	"block": ["The Whole Block", "Ten of them. I know about the lettuce. I know about the SNEEZE.", "See the first ten neighbors' stories to the end."],
 	"across": ["Party Line", "Four stories, and everybody had one piece. All they needed was somebody nosy.", "Follow four stories from one neighbor to the next."],
-	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the time."],
+	"around": ["Full Circle", "Three stories. They all ended up where they STARTED. So did I.", "Find out about the poster, the dish and the whispering."],
 	"crossed": ["Crossed Wires", "A spoon, a sleeve, and a man called Don. Nobody in this town ASKS. I'm the only one who ASKS.", "Find out about the spoons, the man who waves, and Don."],
 	"kept": ["Good Keeping", "A jar, a gray coat and a card. Somebody's been looking after this whole town. NOBODY confessed.", "Find out who's in the jar, who's in the third row, and who knows what you did."],
-	"silly": ["Nobody Learned Anything", "A whisper, a man with my name, and nine birthdays. I looked for the MEANING. There was pie.", "Find out why everybody's whispering, who the other N. Plunkett is, and how old Gus is."]}
+	"silly": ["Nobody Learned Anything", "A jar of beans, a man with my name, and nine birthdays. I looked for the MEANING. There was pie.", "Find out how many beans there were, who the other N. Plunkett is, and how old Gus is."]}
 
 
 static func box() -> Dictionary:
@@ -252,7 +252,7 @@ static func robot(g: Game) -> void:
 		print("TALE ", id)
 	await g.go("basement", "room")
 	await g.go("pudding", "square")
-	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don", "nb_jars", "nb_ends", "nb_card", "nb_tone", "nb_voice", "nb_gusday"]:
+	for id: String in ["nb_dog", "nb_soup", "nb_gate", "nb_chair", "nb_story", "nb_tape", "nb_kale", "nb_truck", "nb_bench", "nb_papers", "nb_poster", "nb_pans", "nb_spoons", "nb_wiper", "nb_don", "nb_jars", "nb_ends", "nb_card", "nb_voice", "nb_pickles", "nb_gusday"]:
 		if not g.place.things.has(id): push_error("ROBOT FAILED: no " + id)
 	if not Medals.earned("across"): push_error("ROBOT FAILED: no medal for the four that go across town")
 	if not Medals.earned("around"): push_error("ROBOT FAILED: no medal for the three that go in a circle")
