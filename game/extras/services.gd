@@ -190,7 +190,7 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("@"):
 		var k := whose(id.substr(1))
 		if k == "" or G.hero != "Norb": return false
-		if not await meet(s, k): await chatter(s, k)
+		if not await meet(s, k) and not await Neighbors.hello(s, id.substr(1)): await chatter(s, k)
 		return true
 	if not id.begins_with("sv_"): return false
 	for k: String in all():

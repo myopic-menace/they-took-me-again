@@ -187,7 +187,7 @@ static func use(s: Story, id: String) -> bool:
 		var name_ := id.substr(1)
 		var k := who(name_)
 		if k == "": return false
-		if name_ != info(k).who or not await meet(s, k): await chatter(s, k, name_)
+		if (name_ != info(k).who or not await meet(s, k)) and not await Neighbors.hello(s, name_): await chatter(s, k, name_)
 		return true
 	if not id.begins_with("et_"): return false
 	for k: String in all():
