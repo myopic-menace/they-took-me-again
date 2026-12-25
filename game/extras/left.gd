@@ -178,7 +178,7 @@ class Page extends Mini:
 	func _draw() -> void:
 		corner = false # there's something there already
 		frame("WHAT'S LEFT TO FIND", "%s: close" % Controls.key("back"))
-		var words := "%d%% of everything" % share
+		var words := "%d%% of everything" % share if share > 0 else "Under 1% of everything"
 		text(Vector2(area.end.x - 24 - Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, area.position.y + 39), words, 26, UI.AMBER, Kit.bold)
 		var px_ := 18
 		if pages() > 1: middle(Vector2(area.get_center().x, area.position.y + 38), "%s  %d of %d" % [Controls.key("move"), page() + 1, pages()], 20, UI.DIM, Kit.ui)
