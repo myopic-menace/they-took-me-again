@@ -350,7 +350,7 @@ func _glorna() -> void:
 		["Norb", "You're her best friend, Glorna. What does she LIKE?"], ["Glorna", "Oh, that's EASY, dear. She likes..."], ["Glorna", "She likes it when I've had a nice week."], ["Glorna", "She liked hearing about my sister's plant."], ["Glorna", "..."], ["Glorna", "I've bowled with that woman since before you had a beard. I've told her about my knees, and my Zib, and my other knees. And I've never once heard her finish a sentence that started with \"I'd like\"."]])
 	var i := await pick("cn_glorna", ["\"NOBODY knows. I've asked everybody.\"", "\"What does she say instead?\"", "\"Maybe she doesn't LIKE anything.\""])
 	await talk([[["Glorna", "Everybody but one, dear."]], [["Glorna", "\"I'd like... oh, is that your coat, hon? You'll want to hang that up.\""], ["Norb", "That's EXACTLY what she does."]], [["Glorna", "Everybody likes something, dear. She's just never had a gap to say it in."]]][i])
-	await talk([["Norb", "Then I'll have to ask HER."], ["Glorna", "You will. And then you'll have to not say anything."], ["Norb", "What, for how LONG?"], ["Glorna", "Till she's finished, love."], ["Norb", "..."], ["Norb", "I've never DONE that."], ["Glorna", "Three o'clock. She's always got the same lane. She always books it for two."]])
+	await talk([["Norb", "Then I'll have to ask HER."], ["Glorna", "You will. And then you'll have to not say anything."], ["Norb", "What, for how LONG?"], ["Glorna", "Till she's finished, dear."], ["Norb", "..."], ["Norb", "I've never DONE that."], ["Glorna", "Three o'clock. She's always got the same lane. She always books it for two."]])
 	s.done("cn_j_glorna")
 
 

@@ -982,7 +982,7 @@ func _rummage(id: String) -> void:
 	G.save()
 
 
-func _new_hat(k: String) -> void:
+func _new_hat(k: String, searched := false) -> void:
 	var h := Loot.words(k)
 	if k not in G.owned: G.owned.append(k)
 	Sound.play("win")
@@ -992,7 +992,7 @@ func _new_hat(k: String) -> void:
 	if Loot.hats_found() == Loot.HATS.size():
 		await g.talk([["Norb", "That's all of them. That's every hat there IS."], ["Norb", "I've got one head. I've made some mistakes."]])
 	else:
-		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."]))
+		g.bark(Fresh.of(["A HAT. A hat I haven't GOT.", "It fits. Hats always fit me. It's my one gift.", "Hello, gorgeous.", "This was in a DRAWER? Monsters."] if searched else ["I EARNED that. With my HEAD.", "It fits. Hats always fit me. It's my one gift.", "It's OFFICIAL. It's on my head.", "I'm going to need more HOOKS."]))
 
 
 func usable(id: String) -> bool:
@@ -1545,8 +1545,14 @@ const CHATS := {
 }
 
 
+## Set by whoever's just said something he should walk away from: no menu after it.
+var parted := false
+
+
 func _chat(who: String) -> void:
+	parted = false
 	await _hello(who)
+	if parted: return
 	var more: Array = Extras.chat(self, who) if cases_open() and G.place != "dream" else []
 	if more.is_empty() or not g.place.folk.has(who): return
 	g.lock()
@@ -1671,7 +1677,7 @@ func _computer(extra := {}) -> String:
 			await _won_online(did.substr(5))
 		elif did.begins_with("hat:"):
 			where = m.where
-			await _new_hat(did.substr(4))
+			await _new_hat(did.substr(4), true)
 		else:
 			break
 	g.norb.pose = "stand"
@@ -3524,7 +3530,7 @@ func _six() -> Array:
 		"run": func() -> void:
 			g.ui.fade(0.0, 1.0)
 			G.flags["after_in"] = true
-			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."], ["Norb", "Lane 13's open all week now. And The Files aren't finished. There's one door in this town that's NEVER been open."], ["Zib", "And string. We've got so much string left."]])
+			await g.talk([["Zib", "So this is Earth. It's so... beige. I LOVE it."]] + _where_he_lives() + [["Norb", "Lane 13's open all week now. And The Files aren't finished. There's one door in this town that's NEVER been open."], ["Zib", "And string. We've got so much string left."]])
 			g.ui.toast("The aliens are explained. The town isn't.", "Town, the farm and Vleem are all open. The last files are waiting.", UI.AMBER)
 			if G.follow == "" and not Cases.next("ch7").is_empty(): G.follow = "ch7"
 			if G.follow == "" and not G.did("party"):
@@ -3533,6 +3539,15 @@ func _six() -> Array:
 						G.follow = c.id
 						break},
 	]
+
+
+## Why he's still down here, whichever of the three he picked.
+func _where_he_lives() -> Array:
+	match G.flags.get("ending", ""):
+		"zib": return [["Norb", "I thought we'd be at OUR place."], ["Zib", "There's no room, Norb. We put the string in."], ["Norb", "ALL of it?"], ["Zib", "It's very happy there. It's got two bedrooms."], ["Norb", "..."], ["Norb", "I've put a chair out for you. Down here. It's got your name on it."]]
+		"upstairs": return [["Zib", "But you moved back UPSTAIRS."], ["Norb", "I did. It's got a WINDOW, Zib. Things come OVER. I didn't shut my eyes for nine nights."], ["Zib", "So you moved back DOWN?"], ["Norb", "I live upstairs. I eat at the TABLE. I'm only down here to sleep."], ["Norb", "And to work. And for the hat."]]
+		"ambassador": return [["Zib", "And this is the EMBASSY?"], ["Norb", "They sent the sash. They said the desk was up to me."], ["Zib", "Have you had any visitors?"], ["Norb", "One. She wanted the laundry basket."], ["Zib", "Did you give it to her?"], ["Norb", "She had to SIGN for it."]]
+	return []
 
 
 ## What he kept, on the ground, in the daylight.
