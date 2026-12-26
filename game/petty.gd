@@ -497,6 +497,7 @@ static func name_(s: Story, who: String) -> void:
 	_close(s)
 	Sound.play("win")
 	g.ui.toast("PETTY CRIME SOLVED: " + q[1], "First try. That's %d in a row." % int(G.petty.streak) if first else "Second try. It still counts. I've checked.", UI.AMBER)
+	Purse.earn(g, 4 if first else 2, "Out of the Sheriff's coffee tin.")
 	if rank() != had: g.ui.toast("Promoted: " + rank(), "He said it out loud. He used BOTH hands.", UI.GREEN)
 	if solved() >= 5 and "sleuthfedora" not in G.owned: await s._new_hat("sleuthfedora")
 	G.save()
