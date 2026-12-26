@@ -358,6 +358,8 @@ class Hush extends Mini:
 		draw_rect(Rect2(at + Vector2(-11, -50) * k, Vector2(22, 50) * k), c)
 		for x: float in [-1, 1]: draw_line(at + Vector2(x * 9, -46) * k, at + Vector2(x * 24, -72 if up else -22) * k, c, 6.0 * k)
 
+	var seats: Scenery
+
 	func _draw() -> void:
 		if film.is_empty(): return
 		frame((film.name as String).to_upper(), "Hold %s to eat. Let go when it's quiet. %s: leave" % [Controls.key("use"), Controls.key("back")])
@@ -374,7 +376,12 @@ class Hush extends Mini:
 			for i in 10:
 				var on := v * 10.0 > i
 				draw_rect(Rect2(side, r.end.y - 22 - i * 23, 40, 17), (Color("7ad07a") if i < 7 else Color("f0b040")) if on else Color("26262c"))
-		draw_rect(Rect2(a.x + 1, a.y + 312, area.size.x - 2, 176), Color("1a1218"))
+		if seats == null:
+			seats = Scenery.new(self, Vector2(878, 176), 20, {"sky": Color("1a1218"), "dim": 0.32})
+			seats.ground(Color("5a2a34"), 4)
+			for i in 9: seats.m.soft(seats.over(75 + i * 92, 74, 96), Vector3(1.06, 0.62, 0.16), 0.08, Color("a83a48"), 15)
+			for i in 10: seats.m.soft(seats.over(29 + i * 92, 84, 98), Vector3(0.12, 0.4, 0.4), 0.05, Color("4a3428"))
+		seats.show(self, a + Vector2(1, 312))
 		for i in 9: # Row C. The words go under it
 			var at := a + Vector2(76 + i * 92, 352)
 			var seen := turned > 0.0 and i % 2 == shh % 2

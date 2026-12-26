@@ -160,11 +160,17 @@ class Shuffle extends Turns.Desk:
 				say(o.late, false)
 				Sound.play("whoosh", -10.0)
 
+	var square: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: step up when Lyle does     %d of %d" % [Controls.key("use"), went, o.good.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("8fb4bc"))
-		draw_rect(Rect2(r.position + Vector2(0, 276), Vector2(848, 100)), Color("9a968a"))
+		if square == null: # downtown, the bank side
+			square = Scenery.new(self, r.size, 246, {"sky": Looker.sky(Color("8fb4bc")), "night": Looker.dark()})
+			square.ground(Looker.ground(Color("aaa698"), 0.7), 13, 0.4)
+			for i in 5: square.put(Scenery.shop(2.2, [2.6, 2.2, 2.9, 2.3, 2.7][i], [Color("a8705a"), Color("c8b48a"), Color("8a6a5e"), Color("9aa090"), Color("b08468")][i], [Color("4a7a5a"), Color("a8443a"), Color("3a5a8a"), Color("c8923a"), Color("6a4a7a")][i], Looker.dark()), square.floor_at(76 + i * 174, 252))
+			square.m.box(square.floor_at(424, 276), Vector3(11.8, 0.05, 0.3), Looker.ground(Color("c8c4b6"), 0.6), 13)
+		square.show(self, r.position)
 		var g := area.position + Vector2(0, 392)
 		draw_rect(Rect2(g + Vector2(26, -116), Vector2(80, 64)), PAPER) # the sign
 		draw_rect(Rect2(g + Vector2(62, -52), Vector2(8, 52)), Color("8a6a48"))

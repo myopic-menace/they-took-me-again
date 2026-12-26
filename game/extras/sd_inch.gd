@@ -927,12 +927,25 @@ class Heels extends Mini:
 		elif not e.is_action("g_use") and not e.is_action("g_right"): return
 		get_viewport().set_input_as_handled()
 
+	var steps: Scenery
+	var arm_: Node3D
+	var was_ := Vector2.ZERO
+
 	func _draw() -> void:
 		frame("STAND UP STRAIGHT", "Hold %s to slide them under. Let go when he hums" % Controls.key("use") if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("c8c2b0"))
-		for i in 5: draw_rect(Rect2(a + Vector2(20 + i * 190, 0), Vector2(46, 300)), Color("dcd8ca"))
-		draw_rect(Rect2(a + Vector2(0, 300), Vector2(832, 46)), Color("a8a294"))
+		if steps == null: # the front of city hall
+			steps = Scenery.new(self, Vector2(832, 346), 276)
+			steps.wall(Color("c8c2b0"), 2).ground(Looker.ground(Color("b8b2a4"), 0.5), 13)
+			for i in 5: steps.m.cyl(steps.wall_at(43 + i * 190, 276, 0.1), 0.3, 0.27, 4.2, Color("e4e0d2"), 0, 0, 14).box(steps.wall_at(43 + i * 190, 268, 0.12), Vector3(0.76, 0.2, 0.6), Color("d4cfc0"))
+			for i in 2: steps.panel(Rect2(112 + i * 570, 90, 74, 120), Color("f0ece0")).panel(Rect2(118 + i * 570, 97, 62, 106), Color("5a7080"), 0, 0.05)
+			arm_ = steps.put(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(-3.0, 0, 0), 0.15, Color("a88a5c"), 15, 0, 10, 0.2).bar(Vector3(-0.02, 0, 0), Vector3(-0.12, 0, 0), 0.17, Color("8a6e46"), 15, 0, 10).ball(Vector3(0.1, 0, 0), Vector3(0.17, 0.13, 0.15), Color("e0b090")).ball(Vector3(0.24, 0.03, 0.05), Vector3(0.1, 0.05, 0.06), Color("e0b090")).done()), Vector3.ZERO)
+		var hand := Vector2(236 + (fmod(in_, 1.0) * 60.0 if on else 0.0), 292 - in_ * 4.6) # and whose hand that is
+		arm_.position = steps.over(hand.x, hand.y, 330) + Vector3(0, Scenery.HIGH, 0)
+		arm_.rotation.z = atan2(326.0 - hand.y, hand.x - 14.0)
+		if on or hand != was_: steps.again()
+		was_ = hand
+		steps.show(self, a)
 		var rise := in_ * 4.6
 		var f := a + Vector2(400, 300 - rise) # his heels
 		for i in 8: # the ones that are in, and the one on its way
@@ -941,9 +954,6 @@ class Heels extends Mini:
 			draw_rect(Rect2(a + Vector2(lerpf(250, 366, k), 300 - (i + 1) * 4.6), Vector2(72, 4)), Color(["e8d8b0", "d8c498"][i % 2]))
 		_sheriff(f)
 		_tape(a + Vector2(560, 300), a.y + 300 - 248)
-		var hand := a + Vector2(236 + (fmod(in_, 1.0) * 60.0 if on else 0.0), 292 - rise) # and whose hand that is
-		draw_line(a + Vector2(14, 326), hand, Color("a88a5c"), 26)
-		draw_circle(hand, 15, Color("e0b090"))
 		draw_rect(Rect2(a + Vector2(620, 14), Vector2(196, 40)), Color("1c1f20"))
 		middle(a + Vector2(718, 41), "%d of 8 sticks" % int(in_), 21, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))

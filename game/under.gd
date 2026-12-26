@@ -58,24 +58,29 @@ class Tiptoe extends Mini:
 			Sound.play("win")
 			end(1.0 if falls == 0 else 0.8, 1.8)
 
+	var room: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(800, 410), 262, {"dim": 0.66})
+		room.wall(Color("6e8478"), 8, Color("4a3828"))
+		for i in LONG + 2:
+			var bad := (i - 1) in BAD
+			room.m.box(Vector3((i * 57.2 + 27.5 - 400) / 75.0, -0.05 + (0.02 if bad else 0.0), 3.0), Vector3(0.735, 0.1, 6.2), Color("6a4428") if bad else Color("b88a5c"))
+			if bad:
+				for k in 3: room.m.box(Vector3((i * 57.2 + 14 + k * 14 - 400) / 75.0, 0.025, 2.6), Vector3(0.04, 0.02, 4.6 - k * 0.4), Color("3a2416"))
+		room.prop("armchair", 430, 292, {"c": "a87a66"}, 0, 2.0)
+		room.prop("table", 744, 300, {}, 0, 0.8) # and what he's after
+		room.m.box(room.over(744, 236, 300), Vector3(0.6, 0.16, 0.4), Color("a83a44")).box(room.over(744, 236, 300) + Vector3(0.02, 0, 0.02), Vector3(0.58, 0.1, 0.4), Color("f0e8d0"))
+		room.prop("lamp", 300, 276)
+		for i in 2: room.panel(Rect2(222 + i * 330, 84, 76, 60), Color("8a6a40"), 0, 0.05).panel(Rect2(228 + i * 330, 90, 64, 48), Color("a8a078") if i else Color("7a94a0"), 0, 0.07)
+
 	func _draw() -> void:
 		frame("THE NOISIEST FLOOR IN OHIO", "%s: creep. Only move while he's snoring. Dark boards squeak." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
-		draw_rect(r, Color("4c5a54"))
-		for i in 20: draw_rect(Rect2(r.position + Vector2(i * 40, 0), Vector2(20, 300)), Color("536259"))
 		var floor_ := r.position.y + 300
-		draw_rect(Rect2(r.position + Vector2(0, 292), Vector2(800, 8)), Color("3a2c20"))
-		for i in LONG + 2:
-			var bad := (i - 1) in BAD
-			var q := Rect2(r.position + Vector2(i * 57.2, 300), Vector2(55, 110))
-			draw_rect(q, Color("5a3c26") if bad else Color("8a6844"))
-			if bad:
-				for k in 3: draw_line(q.position + Vector2(12 + k * 15, 14), q.position + Vector2(8 + k * 17, 84), Color("3a2416"), 3)
-		# him, in his chair, in the middle
-		var c := Vector2(r.position.x + 430, floor_ - 84)
-		draw_rect(Rect2(c + Vector2(-62, -70), Vector2(124, 150)), Color("7a5a4a"))
-		draw_rect(Rect2(c + Vector2(-78, 6), Vector2(28, 76)), Color("6a4a3c"))
-		draw_rect(Rect2(c + Vector2(50, 6), Vector2(28, 76)), Color("6a4a3c"))
+		if room == null: _room()
+		room.show(self, r.position)
+		var c := Vector2(r.position.x + 430, floor_ - 84) # him, in his chair, in the middle
 		var puff := snore()
 		var up := pause > 0.0
 		Dolls.draw(self, "Mr. Underhill", c + Vector2(0, 82), 1.5, {"pose": "sit", "turn": 0.0, "walk": 0.0, "lids": 1.0 if up else 0.0, "gape": puff * 0.7, "nod": 0.0 if up else 0.3 - puff * 0.18})
@@ -83,11 +88,6 @@ class Tiptoe extends Mini:
 			for i in 3:
 				var k := fmod(clock * 0.8 + i * 0.33, 1.0)
 				text(c + Vector2(44 + k * 60, -50 - k * 90), "Z", int(18 + k * 26 * puff + 4), Color(1, 1, 1, (1.0 - k) * puff))
-		# the desk he's after
-		var d := Vector2(r.position.x + 748, floor_)
-		draw_rect(Rect2(d + Vector2(-44, -76), Vector2(96, 10)), Color("6a4a30"))
-		for q: float in [-38.0, 40.0]: draw_rect(Rect2(d + Vector2(q, -66), Vector2(8, 66)), Color("6a4a30"))
-		draw_rect(Rect2(d + Vector2(-22, -92), Vector2(50, 16)), Color("8a2f36"))
 		# Norb, on tiptoe, which is a figure of speech
 		var p := Vector2(r.position.x + 34 + x * 57.2, floor_)
 		var bob := absf(sin(x * PI)) * 8.0

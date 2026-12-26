@@ -585,11 +585,17 @@ class Bland extends Mini:
 			Sound.play("bonk", -6.0)
 		_on()
 
+	var room: Scenery
+
 	func _draw() -> void:
 		frame("SAY NOTHING INTERESTING", "%s to swallow a word. Let the boring ones go." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("3a3428"))
-		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 420)), Color("40392c"))
+		if room == null: # the basement stairs, behind him
+			room = Scenery.new(self, r.size, 430, {"dim": 0.5})
+			room.wall(Color("8a7458"), 1)
+			for i in 2: room.panel(Rect2(60 + i * 640, 110, 80, 104), Color("4a3a26"), 0, 0.05).panel(Rect2(67 + i * 640, 117, 66, 90), Color("7a8a70") if i else Color("6a7a94"), 0, 0.07)
+			room.m.box(room.wall_at(420, 330, 0.02), Vector3(11.8, 0.12, 0.08), Color("5a4630"))
+		room.show(self, r.position)
 		var p := r.position + Vector2(420, 222) # his whole head, side on, with what's in it
 		var m := p + Vector2(0, 82)
 		Dolls.bust(self, "Norb", p, 128.0, {"gaze": Vector2(0, (y - 0.5) * 0.16), "gape": 1.0 if said > 0.0 else 0.25, "clip": r})
@@ -605,4 +611,5 @@ class Bland extends Mini:
 		draw_rect(Rect2(r.position + Vector2(10, 10), Vector2(24 + Kit.bold.get_string_size(asks, HORIZONTAL_ALIGNMENT_LEFT, -1, ask_px).x, 40)), Color(0, 0, 0, 0.7)); text(r.position + Vector2(22, 38), asks, ask_px, Color("ffc85a"), Kit.bold)
 		var l: String = " ".join(PackedStringArray(out.slice(-6).map(func(q: String) -> String: return q + ".")))
 		draw_rect(Rect2(r.position + Vector2(10, 376), Vector2(820, 36)), Color(0, 0, 0, 0.75)); text(r.position + Vector2(20, 402), "He said: " + l, mini(22, int(760.0 / maxf(1.0, l.length() + 9) * 2.1 / Kit.large)), UI.TEXT)
+		draw_rect(Rect2(r.position + Vector2(620, 12), Vector2(208, 36)), Color(0.05, 0.05, 0.06, 0.8))
 		for i in 7: draw_circle(r.position + Vector2(640 + i * 28, 30), 10, Color("ff6a5a") if i < slips else Color("5a5040"))

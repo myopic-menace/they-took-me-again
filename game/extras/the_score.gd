@@ -198,23 +198,28 @@ class Guests extends Turns.Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(552, 92 + i * 108), Vector2(300, 94))
 
+	var parlor: Scenery
+	var back_: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick     %s: explain it     %d of %d" % [Controls.key("move"), Controls.key("use"), mini(on + 1, o.go.size()), o.go.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("5a4a42"))
-		draw_rect(Rect2(r.position + Vector2(0, 250), Vector2(848, 126)), Color("4a3428"))
-		var tv := Rect2(r.position + Vector2(52, 74), Vector2(190, 120)) # still on
-		draw_rect(tv.grow(12), Color("241c18"))
-		draw_rect(tv, Color("6a9ab0").lerp(Color("b0c890"), 0.5 + 0.5 * sin(t * 2.3)))
-		draw_rect(Rect2(r.position + Vector2(60, 206), Vector2(174, 60)), Color("6a4a34"))
+		if parlor == null: # it's still on
+			parlor = Scenery.new(self, r.size, 238, {"dim": 0.6})
+			parlor.wall(Color("8a7060"), 8, Color("4a3428")).ground(Color("7a5a44"), 4)
+			parlor.prop("tv", 147, 262, {}, 0, 1.5)
+			parlor.prop("lamp", 548, 252, {}, 0, 1.1)
+			var c := Color("a86a52")
+			back_ = Scenery.new(self, Vector2(848, 76), 76, {"clear": true, "tilt": 0.0, "dim": 0.62}) # the couch, from behind
+			for i in 3: back_.m.soft(back_.wall_at(96 + i * 172, 50), Vector3(2.26, 0.98, 0.3), 0.1, c, 15)
+			for x: float in [6.0, 526.0]: back_.m.soft(back_.wall_at(x, 58, 0.1), Vector3(0.24, 0.9, 0.5), 0.1, c.darkened(0.12), 15)
+		parlor.show(self, r.position)
 		face("Norb", Rect2(r.position + Vector2(320, 34), Vector2(150, 150)))
 		draw_rect(Rect2(r.position + Vector2(320, 34), Vector2(150, 150)), Color("241c18"), false, 5.0)
 		var said_: String = o.title2 if on == 0 else o.go[mini(on, o.go.size()) - 1].filter(func(q: Array) -> bool: return int(q[1]) < 0)[0][0]
 		block(Rect2(r.position + Vector2(268, 190), Vector2(254, 34)), "\"" + said_ + ", part %d...\"" % (on + 1) if on > 0 else said_, 19, UI.TEXT, Kit.hand, true)
-		draw_rect(Rect2(r.position + Vector2(8, 300), Vector2(520, 76)), Color("8a5a44")) # the couch
 		for i in 3: _head(i, r.position + Vector2(96 + i * 172, 292))
-		draw_rect(Rect2(r.position + Vector2(8, 316), Vector2(520, 60)), Color("9a6850"))
-		for i in 2: draw_line(r.position + Vector2(181 + i * 173, 320), r.position + Vector2(181 + i * 173, 376), Color("7a4c38"), 3)
+		back_.show(self, r.position + Vector2(0, 300))
 		for i in 3: block(Rect2(r.position + Vector2(16 + i * 172, 322), Vector2(160, 50)), o.who[i][0] + ("\n(left)" if gone_[i] >= 1.0 else "\nlikes " + o.who[i][1]), 19, UI.TEXT, Kit.hand, true)
 		if done: return
 		for i in 3:

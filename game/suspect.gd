@@ -328,11 +328,21 @@ class Tongue extends Mini:
 		turn = 1.6
 		Sound.play("slam", -4.0)
 
+	var museum: Scenery
+
 	func _draw() -> void:
 		frame("DON'T CORRECT THEM", "Hold %s to bite his tongue. Breathe when they're NOT looking." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 300))
-		draw_rect(r, Color("8a7aa0")); draw_rect(Rect2(r.position + Vector2(0, 220), Vector2(840, 80)), Color("5a5068"))
-		draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("a89ab8")); draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("d8b050"), false, 6)
+		if museum == null:
+			museum = Scenery.new(self, r.size, 206, {"dim": 0.8})
+			museum.wall(Color("8a7aa0"), 10, Color("4a4058")).ground(Color("6a6080"), 11)
+			museum.m.box(museum.floor_at(420, 250) + Vector3(0, 0.1, 0), Vector3(3.5, 0.2, 1.6), Color("5a4a70"))
+			museum.panel(Rect2(300, 40, 240, 166), Color("c4b8d4"), 8, 0.04)
+			for x: float in [300.0, 540.0]: museum.m.box(museum.wall_at(x, 122, 0.12), Vector3(0.1, 2.5, 0.2), Color("d8b050"))
+			museum.m.box(museum.wall_at(420, 40, 0.14), Vector3(3.3, 0.1, 0.24), Color("d8b050"))
+			for x: float in [230.0, 610.0]: # so nobody touches him
+				museum.m.bar(museum.floor_at(x, 262), museum.floor_at(x, 262) + Vector3(0, 0.9, 0), 0.04, Color("d8b050")).ball(museum.floor_at(x, 262) + Vector3(0, 0.95, 0), Vector3.ONE * 0.09, Color("d8b050")).cyl(museum.floor_at(x, 262), 0.2, 0.16, 0.06, Color("d8b050"))
+		museum.show(self, r.position)
 		var c := r.position + Vector2(420, 150) + Vector2(sin(t * 41.0), cos(t * 37.0)) * maxf(0.0, urge - 0.5) * 9.0
 		var red := Color.WHITE.lerp(Color("ff8a8a"), clampf(urge * 0.8, 0, 1)).lerp(Color("9aa8f0"), (1.0 - air) * 0.6)
 		Dolls.bust(self, "Norb", c + Vector2(0, 6), 52.0, {"tint": red, "lids": 1.0, "gape": 1.0 if cry > 0.0 else 0.0, "gaze": Vector2(sin(t * 30.0) * 0.06 if urge > 0.7 else 0.001, 0.0), "clip": Rect2(r.position + Vector2(303, 43), Vector2(234, 254))})

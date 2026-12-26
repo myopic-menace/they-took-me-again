@@ -490,12 +490,18 @@ class Slouch extends Mini:
 	func right() -> bool:
 		return absf(a - 0.62) < Settings.by(0.15, 0.115)
 
+	var hall: Scenery
+
 	func _draw() -> void:
 		frame("THE SLOUCH", "Up and down to slump. Hold it in the green, and they'll copy you.")
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 420))
-		draw_rect(r, Color("5a4630"))
-		for i in 20: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 340), Color("4a3826"), 3)
-		draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(832, 80)), Color("6f6a64"))
+		if hall == null:
+			hall = Scenery.new(self, r.size, 318, {"dim": 0.72})
+			hall.wall(Color("8a6844"), 0, Color("4a3826")).ground(Color("8a857c"), 13)
+			for i in 21: hall.m.box(hall.wall_at(i * 42.0, 160, 0.02), Vector3(0.05, 4.6, 0.04), Color("6a4e32"))
+			for x: float in [250.0, 560.0]: hall.prop("poster", x, 318, {"art": "ufo"}).position = hall.wall_at(x, 190, 0.05) + Vector3(0, Scenery.HIGH, 0)
+			hall.prop("chair", 250, 330, {}, 20)
+		hall.show(self, r.position)
 		var c := [Color("c8a870"), Color("8aa878"), Color("a88ac8")]
 		for i in 3: _him(r.position + Vector2(330 + i * 160, 350), clampf(lerpf(0.05, a, clampf(good / 6.0 * 1.4 - i * 0.12, 0, 1)), 0, 1), 0.78, c[i], true)
 		_him(r.position + Vector2(150, 372), a, 1.2, Color("ecc4aa"), false)

@@ -323,13 +323,21 @@ class Inspection extends Mini:
 			act(hit)
 		get_viewport().set_input_as_handled()
 
+	var bay: Scenery
+
 	func _draw() -> void:
 		frame("ANNUAL INSPECTION", "Do what Dot calls. The way for each is on the right")
 		var a := area.position
 		var now := did if show > 0.0 else -1
-		draw_rect(Rect2(a + Vector2(24, 58), Vector2(440, 350)), Color("3a3f44"))
-		draw_rect(Rect2(a + Vector2(24, 360), Vector2(440, 48)), Color("5a5e60"))
-		draw_rect(Rect2(a + Vector2(110, 372), Vector2(268, 9)), Color("e8c83a")) # the line
+		if bay == null:
+			bay = Scenery.new(self, Vector2(440, 350), 282, {"dim": 0.75})
+			bay.wall(Color("7a848c"), 2, Color("3a3f44")).ground(Color("8a8c8c"), 13)
+			bay.panel(Rect2(96, 34, 256, 248), Color("4a5258"), 0, 0.03)
+			for i in 6: bay.panel(Rect2(102, 40 + i * 41, 244, 37), Color("a8b0b4"), 0, 0.06) # the big door
+			bay.m.box(bay.floor_at(220, 318), Vector3(3.6, 0.03, 0.34), Color("e8c83a")) # the line
+			for i in 3: bay.m.cyl(bay.floor_at(44, 300) + Vector3(0, i * 0.2, 0), 0.38, 0.38, 0.18, Color("26282c"), 0, 0, 14)
+			bay.prop("bp_cone", 398, 300, {}, 0, 1.6)
+		bay.show(self, a + Vector2(24, 58))
 		var c := a + Vector2(244, 230 + (6 if now == 1 else 0))
 		for x: float in [-26.0, 26.0]: # feet, and brake lights
 			if now == 1: draw_circle(c + Vector2(x * 2.2, 92), 11, Color("ff4a3a"))

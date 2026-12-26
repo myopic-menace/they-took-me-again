@@ -624,13 +624,17 @@ class Catch extends Mini:
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion: x = clampf((mouse_at(e).x - area.position.x - 24) / 832.0, 0.06, 0.94)
 
+	var main_: Scenery
+
 	func _draw() -> void:
 		frame("THE TRAY", "%s to be where the tenders are." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 420))
-		draw_rect(r, Color("8ab8d8"))
-		draw_circle(r.position + Vector2(700, 80), 40, Color("fff0b0"))
-		for i in 5: draw_rect(Rect2(r.position + Vector2(i * 168, 190 - (i % 2) * 34), Vector2(158, 190)), [Color("a87858"), Color("8a9aa8"), Color("c8b080")][i % 3])
-		draw_rect(Rect2(r.position + Vector2(0, 360), Vector2(832, 60)), Color("9a968a"))
+		if main_ == null:
+			main_ = Scenery.new(self, r.size, 344, {"sky": Looker.sky(Color("8ab8d8")), "night": Looker.dark()})
+			main_.ground(Looker.ground(Color("a8a498"), 0.7), 13, 0.3)
+			for i in 5: main_.put(Scenery.shop(2.16, 2.3 + (i % 2) * 0.45, [Color("a87858"), Color("8a9aa8"), Color("c8b080")][i % 3], [Color("a8443a"), Color("3a6a8a"), Color("4a7a5a"), Color("c8923a"), Color("7a4a6a")][i], Looker.dark()), main_.floor_at(78 + i * 169, 350))
+			for x: float in [163.0, 669.0]: main_.prop("lamppost", x, 372)
+		main_.show(self, r.position)
 		draw_rect(Rect2(r.position + Vector2(330, 0), Vector2(172, 12)), Color("c8d0d8"))
 		for b: Array in bits:
 			var at: Vector2 = r.position + Vector2(b[0].x * 832, b[0].y * 420)
