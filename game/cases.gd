@@ -12,7 +12,7 @@ const TOWN := [
 				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "I'm on till ten, sugar."],
 				["Wanda", "And Norbert? They wash the fork after. Anybody that hungry, and that polite, could've asked me, hon. I'd like to know who thinks they can't."]]},
 			{"at": "dinerfridge", "turn": true, "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
-				["Norb", "Forty this morning, she said. If there's one missing, they've been. Nobody talk to me."], ["Wanda", "Talk to you about what, hon?"]], "mini": "handson:pies", "then": [
+				["Norb", "She's just baked the next forty. If there's one missing already, they've come early. Nobody talk to me."], ["Wanda", "Talk to you about what, hon?"]], "mini": "handson:pies", "then": [
 				["Norb", "Forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" ...National Pastry. They've got one set aside."],
 				["Norb", "Here's where he sits. One fork, washed. One napkin, folded into a triangle. Who folds a napkin at a robbery?"], ["Norb", "And on the floor: sugar, crust, and a very small star. Off a uniform."]]},
 			{"at": "copcoffee", "turn": true, "hint": "Follow the star. The Sheriff's office is on Maple Street, east of the library.", "talk": [
