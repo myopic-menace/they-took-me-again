@@ -967,6 +967,21 @@ func moods() -> void:
 	await frames(3)
 	check(not get_tree().paused, "and out")
 	check(g.ui.heads.visible, "and what he was saying is back")
+	# the last room: he can't rest or eat in there, so it isn't held against him, and nothing tells him to
+	await jump("audit")
+	for i in 10: # the chapter's title is up, and then they talk
+		if g.busy == 0 and not g.story._busy_enter: break
+		await press(JOY_BUTTON_A)
+		await frames(60)
+		await read_on()
+	G.nerve = 0.0
+	G.fizz = 0.2
+	await frames(60)
+	check(G.place == "audit" and g.busy == 0, "he's let go of in the last room")
+	check(g.ui.moods.get_child_count() == 0, "nothing in the corner in there")
+	check(Moods.bores() == 1.0, "and he explains as well as ever")
+	G.nerve = 1.0
+	G.fizz = 1.0
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.

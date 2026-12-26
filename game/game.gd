@@ -1916,7 +1916,7 @@ func _moods(dt: float) -> void:
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5
-	ui.show_moods(Moods.corner(self, 0.5) if busy == 0 else [])
+	ui.show_moods(Moods.corner(self, 0.5) if busy == 0 and not Moods.held(self) else [])
 
 
 # ================================================================ buttons
