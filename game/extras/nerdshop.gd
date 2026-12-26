@@ -906,7 +906,9 @@ class Grade extends Mini:
 		text(b + Vector2(120, 232), "Smudges: %d" % smudges.size(), 21, Color("ff9a8a") if smudges else UI.DIM, Kit.bold)
 		text(b + Vector2(290, 232), "Earned: $%d" % int(o.out.pay), 21, Color("9ad07a"), Kit.bold)
 		bar(b + Vector2(0, 256), 440, clock / Settings.by(140.0, 95.0), UI.AMBER if clock > 20.0 else Color("ff5a4a"))
-		draw_multiline_string(Kit.hand, b + Vector2(0, 316), said, HORIZONTAL_ALIGNMENT_LEFT, 440, 25, 3, UI.TEXT if good else Color("ff9a8a"))
+		var px := 25
+		while px > 18 and Kit.hand.get_multiline_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, 440, px).y > 122.0: px -= 1 # three lines run into the hint with large text
+		draw_multiline_string(Kit.hand, b + Vector2(0, 316), said, HORIZONTAL_ALIGNMENT_LEFT, 440, px, 3, UI.TEXT if good else Color("ff9a8a"))
 
 
 # ================================================================ three goblins, and they take the lot

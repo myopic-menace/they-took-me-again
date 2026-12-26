@@ -211,7 +211,7 @@ class Drums extends Mini:
 			var glow := Color([Color("ff7ab0"), Color("7ad8ff"), Color("ffd86a"), Color("9affb0")][i], (0.05 + 0.2 * show_ + 0.12 * kick) if i < 1 + int(show_ * 3.0) else 0.0)
 			draw_colored_polygon(PackedVector2Array([from + Vector2(-8, 0), from + Vector2(8, 0), from + Vector2(80 + sway * 0.35, 366), from + Vector2(-80 + sway * 0.35, 366)]), glow)
 			draw_circle(from + Vector2(0, 5), 10, Color("15131a"))
-		draw_string(Kit.bold, wall.position + Vector2(36, 134), "THE LATE FEES", HORIZONTAL_ALIGNMENT_CENTER, 88, 14, Color("8a2a2a"))
+		draw_string(Kit.bold, wall.position + Vector2(36, 134), "THE LATE FEES", HORIZONTAL_ALIGNMENT_CENTER, 88, 12, Color("8a2a2a"))
 		draw_string(Kit.title, wall.end - Vector2(148, 294), "QUIET", HORIZONTAL_ALIGNMENT_CENTER, 112, 28, Color("8a2a2a"))
 		var c := area.get_center() + Vector2(sin(t * 60.0) * kick * 5.0, -10)
 		kit.stand(self, c + Vector2(0, 220), wall)

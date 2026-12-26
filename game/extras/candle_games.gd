@@ -379,7 +379,8 @@ class Frame extends Mini.Bowl:
 		super()
 		var a := area.position
 		CandleGames.face(self, "Mom", Rect2(a + Vector2(676, 76), Vector2(128, 128)))
-		draw_multiline_string(Kit.hand, a + Vector2(630, 264), HERS[mini(turn, 2)][1 if state == 3 else 0], HORIZONTAL_ALIGNMENT_CENTER, 222, 22, 4, Color("ffc0dc"))
+		var hers: String = HERS[mini(turn, 2)][1 if state == 3 else 0]
+		draw_multiline_string(Kit.hand, a + Vector2(630, 264), hers, HORIZONTAL_ALIGNMENT_CENTER, 222, fit(Kit.hand, hers, 22, 222, 108.0), 4, Color("ffc0dc"))
 
 	func _keep() -> void:
 		if not o.has("out"): return

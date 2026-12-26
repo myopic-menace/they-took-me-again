@@ -844,6 +844,7 @@ var skipped := false
 ## It knows how to finish by itself, as long as nobody goes on pressing things.
 func skip(m: Mini) -> void:
 	m.robot = true
+	m.brisk = 3 # nobody who skips it wants to watch all of it
 	m.set_process_input(false)
 
 

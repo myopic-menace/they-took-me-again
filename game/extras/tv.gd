@@ -623,7 +623,7 @@ class Margins extends Mini:
 			draw_colored_polygon(PackedVector2Array([c + Vector2(sx * 24, 0), c + Vector2(-sx * 10, -30), c + Vector2(-sx * 10, 30)]), Color("e8d8b0", 0.85))
 		var q: Array = PAGES[at]
 		text(p.position + Vector2(24, 34), "TruthHound_88", 19, Color("6a665c"), Kit.pc)
-		text(p.position + Vector2(24, 74), q[0], mini(27, int(780.0 / q[0].length() * 1.18)), ink, Kit.bold)
+		text(p.position + Vector2(24, 74), q[0], fit(Kit.bold, q[0], mini(27, int(780.0 / q[0].length() * 1.18)), 480), ink, Kit.bold)
 		if at == HIT: # it's been carried about
 			for f: float in [0.33, 0.66]: draw_line(p.position + Vector2(p.size.x * f, 0), p.position + Vector2(p.size.x * f, p.size.y), Color("d4ccb4"), 3)
 			draw_line(p.position + Vector2(0, p.size.y * 0.5), p.position + Vector2(p.size.x, p.size.y * 0.5), Color("d4ccb4"), 3)
