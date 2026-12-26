@@ -19,11 +19,15 @@ const WHAT := {
 }
 
 
+## The last room he has to talk his way out of. He can't rest or eat in there, so nothing's held against him, and the corner's empty.
+static func held(g: Game) -> bool: return g != null and g.place != null and g.place.key == "audit"
+
+
 static func on(id: String) -> bool:
 	match id:
 		"sun": return G.sun > 0.3
 		"damp": return Game.me != null and Game.me._damp > 0.25
-		"nerve": return G.nerve < 0.6
+		"nerve": return G.nerve < 0.6 and not Moods.held(Game.me)
 		"probed": return Game.me != null and Game.me.place != null and Game.me.place.inside >= 0 and Game.me.place.key == "ship"
 		"pants": return G.looks.get("pants", "") == "wrong"
 		"beige": return G.looks.get("coat", "") == "beige"

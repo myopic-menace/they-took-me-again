@@ -3530,6 +3530,7 @@ func _wanda_shade() -> void:
 	_shade.mesh = m
 	var c := StandardMaterial3D.new()
 	c.albedo_color = Color(1.0, 0.8, 0.35, 0.5)
+	c.render_priority = 110 # after the outlines
 	c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	c.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_shade.material_override = c

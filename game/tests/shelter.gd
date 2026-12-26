@@ -48,10 +48,12 @@ func _ready() -> void:
 				await frames(3)
 				need(g.stage.indoors == 1.0, "%s, %s: not indoors straight away (%.2f)" % [where, q.name, g.stage.indoors])
 				need(p._writing.all(func(n: Variant) -> bool: return not is_instance_valid(n) or n.layers == 0), where + ": signs outside can still be read")
+				g.lock() # as a scene does
 				g.cam(Vector3(r.position.x - 6.0, 0, r.position.y - 6.0)) # a scene looks at something out of doors
 				await frames(20)
 				need(g.stage.indoors == 0.0, where + ": a scene outside is kept in the dark")
 				g.cam_back()
+				g.loose()
 				await frames(20)
 				need(g.stage.indoors == 1.0, where + ": not indoors again after a scene")
 			for dd in p.doors: # out through the front door, a step at a time, and back in

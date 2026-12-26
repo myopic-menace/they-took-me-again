@@ -967,6 +967,21 @@ func moods() -> void:
 	await frames(3)
 	check(not get_tree().paused, "and out")
 	check(g.ui.heads.visible, "and what he was saying is back")
+	# the last room: he can't rest or eat in there, so it isn't held against him, and nothing tells him to
+	await jump("audit")
+	for i in 10: # the chapter's title is up, and then they talk
+		if g.busy == 0 and not g.story._busy_enter: break
+		await press(JOY_BUTTON_A)
+		await frames(60)
+		await read_on()
+	G.nerve = 0.0
+	G.fizz = 0.2
+	await frames(60)
+	check(G.place == "audit" and g.busy == 0, "he's let go of in the last room")
+	check(g.ui.moods.get_child_count() == 0, "nothing in the corner in there")
+	check(Moods.bores() == 1.0, "and he explains as well as ever")
+	G.nerve = 1.0
+	G.fizz = 1.0
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
@@ -1053,10 +1068,26 @@ func paintings() -> void:
 		var worn := Cast.NORB.merged({"hat": h[0]}, true)
 		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
 	_worn()
+	_thin()
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:
 		for v: String in l: check(Art.pic("go-" + v) != null, "the view " + v)
 	for c: Dictionary in Cases.LIST:
 		check(Art.CASES.get(c.id, c.get("sticker", "")) in Art.STICKERS, "a sticker for " + c.id)
+
+
+## Whatever's see-through has to be drawn after the outlines, which copy the picture as it was before (Stage). Otherwise it's never seen.
+func _thin() -> void:
+	var dirs := ["res://", "res://extras/"]
+	for d: String in dirs:
+		for f: String in DirAccess.get_files_at(d):
+			if not f.ends_with(".gd"): continue
+			var l := FileAccess.get_file_as_string(d + f).split("\n")
+			for i in l.size():
+				if not ".transparency = BaseMaterial3D.TRANSPARENCY_ALPHA" in l[i]: continue
+				var late := false
+				for near: String in l.slice(maxi(0, i - 7), i + 8):
+					if ".render_priority = " in near and int(near.get_slice(".render_priority = ", 1)) > 100: late = true
+				check(late, "%s, line %d: what's see-through is drawn after the outlines" % [f, i + 1])
 
 
 ## Every hat, hairdo and beard in the game can be seen. A bucket hat nobody had made left eight people bareheaded.
