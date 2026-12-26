@@ -90,6 +90,9 @@ static func fare(g: Game, stops: Array) -> int:
 const TIP := 3 # for one off the red phone
 const CASE := 4 # what the Post gives him for a quick case, and a long one's twice that
 const FIRST := 2 # and for getting it right the first time
+const FROM := ["from the Post's tip jar", "from the Post, in an envelope marked READER", "from the Post, all in dimes", "from the Post, for the whole story", "from the Post. It's stapled to a coupon", "from the Post. They spelled Norbert right",
+	"from the Post. They spelled Norbert wrong", "from the Post, with a sticky note: WOW", "from the Post, for the headline", "from the Post. It smells of ink", "from the Post, folded in the crossword", "from the Post, to stop him calling"]
+const RANG := ["The Post pays for tips, and more for anything from across town.", "It came with the paper. It was IN the paper. He nearly threw it out.", "The Post says thanks, and please don't call before nine.", "\"ANONYMOUS TIPSTER.\" It's got his address on it.", "It's folded very small. That's how you know it's for information.", "The Post rounds up. He counted it twice, in case."]
 const LATE := 60 # the most he's sent for the ones he closed before it paid for any
 
 ## What closing a case is worth in dollars. Most of them are near home, so the walk on its own came to nothing.
@@ -105,4 +108,4 @@ static func late() -> int:
 	return b.late
 
 
-static func tip(g: Game, stops: Array) -> void: earn(g, TIP + fare(g, stops), "The Post pays for tips, and more for anything from across town.")
+static func tip(g: Game, stops: Array) -> void: earn(g, TIP + fare(g, stops), Fresh.of(RANG))

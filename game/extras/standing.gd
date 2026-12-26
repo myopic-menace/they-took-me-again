@@ -103,6 +103,7 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	if o.keep: G.owned.append(c.gift)
 	o["paper"] = Cases.closed() == 1
 	o["cash"] = Purse.fee(s.g, c, first)
+	o["from"] = Fresh.of(Purse.FROM)
 	var had := Purse.cash()
 	Purse.earn(null, int(o.cash)) # it's on the card, so it doesn't need a notice too
 	G.points += int(o.points)
@@ -162,7 +163,7 @@ class Card extends Mini:
 	## What he got, on one line, and anything that doesn't come with every case under it.
 	func got() -> Array:
 		var l: Array = ["+%d Good Boy Point%s     +%d credibility" % [o.points, "" if o.points == 1 else "s", o.cred]]
-		if int(o.get("cash", 0)) > 0: l.append("+$%d from the Post's tip jar (%s)" % [o.cash, Purse.so_far()])
+		if int(o.get("cash", 0)) > 0: l.append("+$%d %s (%s)" % [o.cash, o.get("from", Purse.FROM[0]), Purse.so_far()])
 		if o.keep: l.append("Something new in his pockets")
 		if o.level > 0: l.append("Detecting: level %d" % o.level)
 		if o.paper: l.append("He's in the paper! The box is on Maple Street.")
