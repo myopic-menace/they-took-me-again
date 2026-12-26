@@ -138,8 +138,8 @@ class Ride extends Turns.Desk:
 			else: block(r.grow(-14), words.left(int(yell) if yell >= 0.0 else 999).to_upper(), 27, INK, Kit.bold, true)
 			if yell < 0.0 and reply == "":
 				var s := "It's too WINDY up here. They'd only get half of it." if windy() else "It's quiet."
-				draw_rect(Rect2(r.position + Vector2(0, 114), Vector2(432, 42)), Color(0.05, 0.05, 0.06, 0.8))
-				block(Rect2(r.position + Vector2(0, 118), Vector2(432, 34)), s, 23, UI.AMBER if windy() else UI.GREEN, Kit.hand, true)
+				draw_rect(Rect2(r.position + Vector2(-8, 114), Vector2(448, 42)), Color(0.05, 0.05, 0.06, 0.8))
+				block(Rect2(r.position + Vector2(0, 118), Vector2(432, 34)), s, 21, UI.AMBER if windy() else UI.GREEN, Kit.hand, true)
 			if lost: block(Rect2(r.position + Vector2(0, 118), Vector2(432, 34)), "The wind had the rest.", 23, UI.AMBER, Kit.hand, true)
 		if reply != "":
 			var b := Rect2(sky.position + Vector2(400, 176), Vector2(432, 118))

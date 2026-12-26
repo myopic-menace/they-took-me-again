@@ -27,16 +27,33 @@ static func play(which: String, with := {}) -> Mini:
 ## What they all have in common: a picture, and what somebody says about it on a strip along the bottom of that.
 ## A proper one: long, crisp, and with a pointy end.
 static func tender(on: CanvasItem, at: Vector2, k: float, turn := 0.0) -> void:
-	on.draw_set_transform(at, turn)
-	for q in 2:
-		var pts := PackedVector2Array()
-		for i in 13: # the round end
-			var a := PI / 2 + i * PI / 12.0
-			pts.append(Vector2(-46 + cos(a) * (18 - q * 3), sin(a) * (18 - q * 3) - q * 2) * k)
-		for p: Vector2 in [Vector2(-10, -17), Vector2(24, -13), Vector2(66 - q * 5, 3), Vector2(28, 13), Vector2(-8, 19)]:
-			pts.append((p * (1.0 - q * 0.14) - Vector2(0, q * 2)) * k)
-		on.draw_colored_polygon(pts, Color("d8923a") if q else Color("a8641c"))
-	for i in 12: Net.Pic._oval(on, Vector2(-50 + i * 8.4, sin(i * 2.3) * (9.0 - i * 0.55) - 2) * k, Vector2(5, 3.4) * k, Color("e8ac58") if i % 2 else Color("bc7628"))
+	if not on.has_meta("tender"):
+		var b := Kit.Mesher.new()
+		var line := [[-0.62, 0.2], [-0.5, 0.36], [-0.25, 0.43], [0.02, 0.42], [0.3, 0.33], [0.6, 0.22], [0.84, 0.1]]
+		for i in line.size() - 1: b.bar(Vector3(line[i][0] * 1.33, 1.0 + sin(i * 1.7) * 0.04, 0), Vector3(line[i + 1][0] * 1.33, 1.0 + sin(i * 1.7 + 1.7) * 0.04, 0), float(line[i][1]) * 1.06, Color("d8923a"), 12, 0, 12, float(line[i + 1][1]) * 1.06)
+		b.ball(Vector3(-0.8, 1.0, 0), Vector3(0.24, 0.3, 0.24), Color("d8923a"), 12).ball(Vector3(1.1, 1.0, 0), Vector3(0.13, 0.12, 0.12), Color("c07f2c"))
+		for i in 46: # crumbs
+			var x := -0.88 + i * 0.043
+			var fat := 0.46 * sqrt(maxf(0.06, 1.0 - pow((x + 0.22) / 1.42, 2.0)))
+			var a := sin(i * 5.3) * 1.25
+			b.ball(Vector3(x, 1.0 + sin(a) * fat * 0.92, cos(a) * fat * 0.92), Vector3(0.075, 0.055, 0.05), [Color("e8ac58"), Color("bc7628"), Color("f0c070")][i % 3], 0, 0, 4, 6)
+		on.set_meta("tender", Scenery.alone(on, Kit.show(b.done()), Vector2(200, 160), {"tilt": 0.0}))
+	on.draw_set_transform(at, turn, Vector2.ONE * k * 0.75)
+	(on.get_meta("tender") as Scenery).stand(on, Vector2(0, 75))
+	on.draw_set_transform(Vector2.ZERO)
+
+
+## His hand, coming out of his sleeve from below. `at` is his knuckles, and `turn` is which way his arm's going from there: nothing is straight down.
+static func fist(on: CanvasItem, at: Vector2, k := 1.0, turn := 0.0, skin := "ecc4aa", sleeve := "2b2a30") -> void:
+	var key := "fist" + skin + sleeve
+	if not on.has_meta(key):
+		var b := Kit.Mesher.new().ball(Vector3(0, 2.4, 0), Vector3(0.27, 0.24, 0.18), Color(skin)).bar(Vector3(0, 2.2, -0.05), Vector3(0, 0.1, -0.1), 0.2, Color(sleeve), 15, 0, 12, 0.26)
+		for i in 4: b.ball(Vector3(-0.19 + i * 0.125, 2.5 - absf(i - 1.5) * 0.03, 0.12), Vector3(0.075, 0.12, 0.09), Color(skin).lightened(0.12))
+		b.bar(Vector3(0.24, 2.34, 0.08), Vector3(0.05, 2.34, 0.2), 0.07, Color(skin).lightened(0.08), 0, 0, 8)
+		on.set_meta(key, Scenery.alone(on, Kit.show(b.done()), Vector2(130, 220), {"tilt": 0.0}))
+	if on is Hands: return (on.get_meta(key) as Scenery).turned(on, at, turn, Vector2(0, 182), (on as Hands).pic(), k) # the sleeve stops at the picture's edge
+	on.draw_set_transform(at, turn, Vector2.ONE * k)
+	(on.get_meta(key) as Scenery).stand(on, Vector2(0, 182))
 	on.draw_set_transform(Vector2.ZERO)
 
 

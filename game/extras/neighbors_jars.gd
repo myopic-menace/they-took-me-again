@@ -163,19 +163,40 @@ class Counter extends Mini:
 		var full: float = 34.0 if jar == FLAT and not awake else 78.0 + sin(t * 1.3 + i * 2.0) * 3.0 + hops[i] * 7.0
 		if on: c.y -= 8.0
 		var glass := Rect2(c + Vector2(-42, -58), Vector2(84, 122))
-		draw_rect(Rect2(glass.position + Vector2(5, 117 - full), Vector2(74, full)), Color("ece0c4") if jar != YOGURT else Color("f8f4f0"))
+		if solid.is_empty(): _solid()
+		var foot := glass.position + Vector2(42, 119)
+		var high := full / (34.0 if jar == FLAT and not awake else 80.0)
+		var top := foot.y - (42.0 if jar == FLAT and not awake else 90.0) * high
+		draw_rect(glass, Color(0.75, 0.9, 0.92, 0.2))
+		solid.foot.stand(self, foot)
+		draw_set_transform(foot, 0.0, Vector2(1.0, high))
+		solid["yogurt" if jar == YOGURT else "flat" if jar == FLAT and not awake else "starter"].stand(self, Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
 		if jar != YOGURT:
-			for k in 5: draw_circle(glass.position + Vector2(14 + (k * 29) % 58, 112 - fmod(k * 23.0 + t * 3.0, full - 12.0)), 2.0 + k % 3, Color("d4c4a0"))
-			draw_circle(Vector2(c.x, glass.position.y + 119 - full), 22.0 * hops[i], Color("ece0c4"))
-		draw_rect(glass, Color(0.75, 0.9, 0.92, 0.22))
-		draw_rect(glass, UI.AMBER if on else Color("9ab0b4"), false, 4.0 if on else 2.5)
-		draw_rect(Rect2(glass.position + Vector2(-3, -7), Vector2(90, 9)), Color("9ab0b4"))
+			for k in 5: draw_circle(Vector2(glass.position.x + 14 + (k * 29) % 58, foot.y - 9.0 - fmod(k * 23.0 + t * 3.0, maxf(full - 26.0, 6.0))), 2.0 + k % 3, Color("cdb892"))
+			if hops[i] > 0.05: solid.bump.stand(self, Vector2(foot.x, top + 34.0 - 22.0 * hops[i]), Rect2(glass.position.x, top - 60.0, 84, 62))
+		solid.glass.stand(self, foot)
+		draw_rect(Rect2(glass.position + Vector2(9, 8), Vector2(5, 96)), Color(1, 1, 1, 0.3))
+		if on: draw_rect(glass.grow_individual(5, 11, 5, 10), UI.AMBER, false, 4.0)
 		for b: Array in rising:
 			if b[0] != i: continue
 			var k: float = b[1] / 0.7
 			draw_arc(Vector2(c.x, glass.position.y + 100 - full - k * 60.0), (8.0 + k * 13.0) * b[2], 0.0, TAU, 24, Color("fff4d8", 1.0 - k), 4.0)
 		if on: middle(c + Vector2(0, 92), "blup" if hops[i] > 0.25 else "...", 21, Color("fff0d0"), Kit.bold)
 
+	## The jar, and what's in it.
+	func _solid() -> void:
+		for q: Array in [["starter", Color("ece0c4"), 1.15], ["flat", Color("ece0c4"), 0.46], ["yogurt", Color("f8f4f0"), 1.15]]:
+			var b := Kit.Mesher.new().cyl(Vector3(0, 0.07, -0.2), 0.52, 0.52, q[2], q[1], 0, 0, 26)
+			if q[0] != "yogurt": for i in 7: b.ball(Vector3((Looker.speck(i).x - 0.5) * 0.7, q[2] + 0.07, -0.2 + (Looker.speck(i).y - 0.5) * 0.6), Vector3(0.05, 0.025, 0.05) * (1.0 + i % 3 * 0.4), Color("d4c4a0"))
+			solid[q[0]] = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 170), {"tilt": 22.0})
+		solid.bump = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.3, 0), Vector3(0.29, 0.29, 0.29), Color("ece0c4"), 0, 0, 12, 20).done()), Vector2(130, 80), {"tilt": 22.0})
+		solid.foot = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3(0, 0, -0.2), 0.57, 0.57, 0.07, Color("a8bec2"), 0, 0, 26).done()), Vector2(130, 80), {"tilt": 22.0})
+		var g := Kit.Mesher.new().cyl(Vector3(0, 1.58, -0.2), 0.6, 0.6, 0.12, Color("9ab0b4"), 0, 0, 26).cyl(Vector3(0, 1.7, -0.2), 0.52, 0.5, 0.03, Color("c4b48a"), 15, 0, 26)
+		for x: float in [-0.56, 0.56]: g.bar(Vector3(x, 0.05, -0.2), Vector3(x, 1.6, -0.2), 0.02, Color("b8cdd0"))
+		solid.glass = Scenery.alone(self, Kit.show(g.done()), Vector2(130, 170), {"tilt": 22.0})
+
+	var solid := {}
 	var room: Scenery
 
 	func _draw() -> void:

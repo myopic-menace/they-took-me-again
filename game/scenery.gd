@@ -176,6 +176,21 @@ func stand(c: CanvasItem, foot: Vector2, clip := Rect2(), tint := Color.WHITE) -
 	c.draw_texture_rect_region(view.get_meta("pic"), seen, Rect2((seen.position - all.position) * k, seen.size * k), tint)
 
 
+## The same, turned around "at", which is where its feet would be if "foot" were nothing. "inside" isn't turned: it's the picture it's in.
+func turned(c: CanvasItem, at: Vector2, how: float, foot: Vector2, inside: Rect2, k := 1.0) -> void:
+	if not _drawn: show(c, Vector2(-9000, 0))
+	_refresh()
+	var all := Rect2(foot - Vector2(size.x / 2.0, size.y - 10.0), size)
+	var back := Transform2D(how, Vector2.ONE * k, 0.0, at).affine_inverse()
+	var box := func(r: Rect2) -> PackedVector2Array: return PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+	c.draw_set_transform(at, how, Vector2.ONE * k)
+	for p: PackedVector2Array in Geometry2D.intersect_polygons(box.call(all), back * (box.call(inside) as PackedVector2Array)):
+		var on := PackedVector2Array()
+		for q in p: on.append((q - all.position) / all.size)
+		c.draw_colored_polygon(p, Color.WHITE, on, view.get_meta("pic"))
+	c.draw_set_transform(Vector2.ZERO)
+
+
 ## Standing on something, or up in the air: it's above that dot of the floor, by this many dots of the picture.
 func over(x: float, y: float, foot: float) -> Vector3:
 	return floor_at(x, foot) + Vector3(0, (foot - y) / per / cos(deg_to_rad(tilt)), 0)

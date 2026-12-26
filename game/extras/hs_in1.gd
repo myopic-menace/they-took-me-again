@@ -562,8 +562,24 @@ class Scale extends Mini:
 	func key(i: int) -> Rect2:
 		return Rect2(area.position + Vector2(120 + i * 80, 270), Vector2(74, 168))
 
+	var case_: Scenery
+
+	func _case() -> void: # with the front off it
+		case_ = Scenery.new(self, Vector2(800, 400), 390, {"tilt": 0.0, "dim": 0.8})
+		case_.m.box(case_.wall_at(400, 200, -0.3), Vector3(10.8, 5.5, 0.2), Color("4a2a1a"), 1)
+		case_.panel(Rect2(56, 8, 688, 200), Color("8a5a34"), 1, 0.02).panel(Rect2(56, 8, 688, 32), Color("c89a40"), 0, 0.14).panel(Rect2(56, 188, 688, 14), Color("c89a40"), 0, 0.14)
+		for x: float in [26.0, 774.0]: case_.panel(Rect2(x - 26, 0, 52, 400), Color("5e3620"), 1, 0.5)
+		for i in 8:
+			var r := key(i)
+			var x := r.get_center().x - area.position.x - 40.0
+			case_.m.at(case_.wall_at(x, 24, 0.2), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.09, 0.08, 0.1, Color("e8dcc0"), 0, 0, 12).at()
+			case_.m.soft(case_.wall_at(x, r.get_center().y - area.position.y - 54.0, 0.1), Vector3(0.96, r.size.y / 75.0, 0.3), 0.04, Color("f0ece0"))
+		case_.panel(Rect2(52, 384, 696, 16), Color("6e4228"), 1, 0.6)
+
 	func _draw() -> void:
 		frame("THE BAD NOTE", "%s: play them     %s: that's the bad one     %s: hear them all again" % ["Left and right", Controls.key("use"), "Up"])
+		if case_ == null: _case()
+		case_.show(self, area.position + Vector2(40, 54))
 		for i in 8:
 			var r := key(i)
 			var x := r.get_center().x
@@ -576,9 +592,8 @@ class Scale extends Mini:
 				var bend := sin(k * PI) * sin(t * (31.0 if i == bad else 60.0) + (k * 9.0 if i == bad else 0.0)) * wild
 				pts.append(Vector2(x + bend, lerpf(top, low, k)))
 			draw_polyline(pts, Color("d8b060").lerp(Color.WHITE, ring[i] * 0.6), 3.0, true)
-			draw_circle(Vector2(x, top), 6, Color("8a7a5a"))
-			draw_rect(r, Color("f0ece0").lerp(Color("ffe0a0"), ring[i] * 0.7))
+			if ring[i] > 0.02: draw_rect(r, Color(1.0, 0.85, 0.5, ring[i] * 0.55))
 			if i in not_it: middle(r.get_center() + Vector2(0, 14), "fine", 24, Color("8a867a"), Kit.hand)
-			draw_rect(r, UI.GREEN if i == at_ and next >= 8 else Color("6a665a"), false, 5.0 if i == at_ and next >= 8 else 2.0)
+			if i == at_ and next >= 8: draw_rect(r, UI.GREEN, false, 5.0)
 		for i in 3: draw_circle(area.position + Vector2(400 + i * 40, 34), 9, UI.GREEN if i < round_ or bad == -1 else Color("3a3e40"))
 		middle(Vector2(area.get_center().x, area.position.y + 480), said, 25, UI.TEXT, Kit.hand)

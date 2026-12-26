@@ -291,33 +291,28 @@ class Cheat extends Mini:
 		var up: float = tell[k]
 		if k == 1:
 			for x: float in [-1.0, 1.0]: # those are the ears
-				draw_circle(c + Vector2(x * 50, 4 - up * 20), 15, Color("e6c0a6"))
-				draw_circle(c + Vector2(x * 50, 4 - up * 20), 8, Color("cf9f88"))
-				draw_circle(c + Vector2(x * 42, 14), 15, Color("e0dcd6"))
-			draw_circle(c, 46, Color("e6c0a6"))
-			draw_circle(c + Vector2(-12, -26), 9, Color(1, 1, 1, 0.22))
-		else:
-			for i in 7:
-				var a := PI + i * PI / 6.0
-				draw_circle(c + Vector2.from_angle(a) * 46, 15, Color("e8e4e8"))
-				draw_circle(c + Vector2.from_angle(a) * 46, 7, Color("c8c0d0"))
-			draw_circle(c, 45, Color("c89a78"))
-		var look := -7.0 * up if k == 2 else 5.0
-		for x: float in [-18.0, 18.0]:
-			var q := c + Vector2(x, 6)
-			draw_circle(q, 13, Color("f8f6f0"))
-			if k == 2 and up < 0.5: draw_rect(Rect2(q - Vector2(13, 13), Vector2(26, 12)), Color("b88868")) # looking down, at her own
-			draw_circle(q + Vector2(0, look if k == 2 and up >= 0.5 else 5.0), 5.5, Color("26282e"))
-			draw_arc(q, 14, 0, TAU, 22, Color("3a3a44") if k == 1 else Color("e8c84a"), 3.5)
-		draw_line(c + Vector2(-5, 5), c + Vector2(5, 5), Color("3a3a44") if k == 1 else Color("e8c84a"), 3.5)
-		draw_rect(Rect2(c + Vector2(-64, 50), Vector2(128, 44)), Color("5a6a9a") if k == 1 else Color("a85a8a"))
-		var n: int = hands[k].size()
-		for i in n: # what's in front of the rest of the face
-			var x := (i - (n - 1) / 2.0) * minf(24.0, 150.0 / n)
-			_card(Rect2(c + Vector2(x - 22, 32 + absf(x) * 0.08), Vector2(44, 60)), 0)
-		var side := -1.0 if k == 1 else 1.0
-		middle(c + Vector2(side * 128, 4), WHO[k], 24, UI.AMBER if who == k and state < 2 else UI.TEXT, Kit.bold)
-		middle(c + Vector2(side * 128, 32), "%d left" % n, 20, UI.DIM)
+				draw_set_transform(c + Vector2(x * 34, 12 - up * 20), x * up * 0.3, Vector2(x, 1.0))
+				ear.stand(self, Vector2(0, 25))
+			draw_set_transform(Vector2.ZERO)
+		Dolls.bust(self, WHO[k], c + Vector2(0, 4), 31.0, {"clip": Rect2(area.position + Vector2(24, 60), Vector2(832, 200)), "gaze": Vector2(0, -1.0 if k == 2 and up >= 0.5 else 0.7), "lids": 0.0 if k == 2 and up >= 0.5 else 0.45 if k == 2 else -1.0, "nod": -0.14 if k == 2 and up >= 0.5 else 0.1, "lift": up})
+
+	var room: Scenery
+	var top_: Scenery
+	var ear: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(832, 426), 130, {"dim": 0.8})
+		room.wall(Color("a8907a"), 8, Color("6a4a34")).ground(Color("6a4a40"), 4)
+		room.panel(Rect2(356, 14, 120, 76), Color("e8e0d0"), 0, 0.05).panel(Rect2(364, 22, 104, 60), Color("8ab8d0"), 0, 0.07, 0.2).panel(Rect2(414, 22, 4, 60), Color("e8e0d0"), 0, 0.1)
+		for x: float in [348.0, 484.0]: room.m.box(room.wall_at(x, 54, 0.1), Vector3(0.36, 1.3, 0.1), Color("b85a5a"), 15)
+		for q: Array in [[60, 40, "7a9a6a"], [770, 44, "c8a05a"]]: room.panel(Rect2(q[0] - 26, q[1] - 22, 52, 44), Color("6a4a34"), 1, 0.05).panel(Rect2(q[0] - 20, q[1] - 16, 40, 32), Color(q[2]), 0, 0.07)
+		for x: float in [186.0, 646.0]: room.m.soft(room.wall_at(x, 96, 0.2), Vector3(1.5, 1.7, 0.2), 0.14, Color("7a5a48"), 15)
+		top_ = Scenery.new(self, Vector2(832, 326), 0, {"tilt": 64.0, "clear": true})
+		var deep := 300.0 / 75.0 / sin(deg_to_rad(64.0))
+		var mid := top_.floor_at(416, 176)
+		top_.m.soft(mid, Vector3(10.9, 0.3, deep + 0.2), 0.12, Color("6a4630"), 1).box(mid + Vector3(0, 0.13, 0), Vector3(10.4, 0.06, deep - 0.3), Color("2e5a3e"), 15)
+		for q: Array in [[60, 60, "c84a3a"], [776, 70, "4a7ab8"]]: top_.m.cyl(top_.floor_at(q[0], q[1]) + Vector3(0, 0.16, 0), 0.15, 0.16, 0.26, Color(q[2])).cyl(top_.floor_at(q[0], q[1]) + Vector3(0, 0.41, 0), 0.13, 0.13, 0.02, Color("4a2a1a"))
+		ear = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.2, 0), Vector3(0.17, 0.21, 0.08), Color("e6c0a6")).ball(Vector3(0.02, 0.2, 0.06), Vector3(0.09, 0.13, 0.05), Color("cf9f88")).done()), Vector2(130, 70), {"tilt": 0.0})
 
 	func _draw() -> void:
 		var mine := state == 0 and who == 0
@@ -325,10 +320,11 @@ class Cheat extends Mini:
 		if mine: hint = "%s: pick   %s: put it down" % [Controls.key("move"), Controls.key("use")]
 		elif state == 1 and who != 0: hint = "%s: \"That's a LIE.\"   Or let it go." % Controls.key("use")
 		frame("SID'S HAND", hint + "   %s: leave" % Controls.key("back"))
-		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 426)), Color("2e5a3e"))
-		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 426)), Color("5a4030"), false, 8.0)
+		if room == null: _room()
+		room.show(self, area.position + Vector2(24, 60))
 		_head(1)
 		_head(2)
+		top_.show(self, area.position + Vector2(24, 160))
 		var c := area.position + Vector2(440, 268)
 		for i in mini(pile.size(), 9):
 			var top := i == mini(pile.size(), 9) - 1

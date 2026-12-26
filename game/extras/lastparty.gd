@@ -530,26 +530,54 @@ class Candles extends Mini:
 		if e is InputEventMouseMotion: aim = mouse_at(e).clamp(area.position + Vector2(60, 110), area.end - Vector2(60, 90))
 		if pressed(e): get_viewport().set_input_as_handled()
 
+	const PIC := Vector2(20, 90)
+	var room: Scenery
+	var flame: Scenery
+
+	func _room_() -> void:
+		room = Scenery.new(self, Vector2(840, 392), 330, {"dim": 0.62})
+		room.wall(Color("8a7068"), 8, Color("4a3a30")).ground(Color("5a4438"), 4)
+		for i in 24: room.m.at(room.wall_at(18 + i * 35, 20 + sin(i * 0.55) * 9.0, 0.08), Vector3(0, 0, 45)).box(Vector3.ZERO, Vector3(0.26, 0.26, 0.03), [Color("d85a5a"), Color("e8c04a"), Color("5aa8c8"), Color("7ab86a")][i % 4]).at()
+		for q: Array in [[46, 150, "d85a8a"], [92, 118, "5aa8d8"], [764, 124, "e8b03a"], [806, 160, "7ab86a"]]:
+			room.m.bar(room.wall_at(q[0], q[1], 0.3), room.wall_at(q[0] + 6, 330, 0.3), 0.012, Color("d8d0c0")).ball(room.wall_at(q[0], q[1], 0.3), Vector3(0.3, 0.37, 0.3), Color(q[2]), 0, 0.06, 10, 16)
+		room.m.soft(room.wall_at(420, 384, 1.0), Vector3(10.4, 0.42, 2.6), 0.1, Color("e8e0d0"), 15).cyl(room.wall_at(420, 368, 1.0), 4.9, 4.9, 0.07, Color("c8ccd4"), 0, 0, 40)
+		var mid := area.get_center().x - area.position.x - PIC.x
+		for r in ROWS.size(): # three tiers of tenders
+			var w := (680.0 - r * 170.0) / 75.0
+			var top := 372.0 - r * 92.0 + 26.0 - PIC.y
+			var out := 1.5 - r * 0.42
+			var tall := (92.0 if r > 0 else 70.0) / 75.0
+			var at := room.wall_at(mid, top, out)
+			room.m.soft(at + Vector3(0, -tall / 2.0, -out / 2.0), Vector3(w, tall, out), 0.06, Color("a8641c"))
+			for i in int(w / 0.42):
+				var x := (i + 0.5) * 0.42 - int(w / 0.42) * 0.21
+				var c := Color("d8923a") if i % 2 else Color("c07f2c")
+				room.m.bar(at + Vector3(x, -tall + 0.12, 0.03), at + Vector3(x + (i % 3 - 1) * 0.03, -0.2, 0.03), 0.18, c, 12, 0, 9, 0.14)
+				for k in 4: room.m.ball(at + Vector3(x + sin(i * 3.0 + k * 2.0) * 0.1, -0.28 - k * 0.18, 0.19), Vector3(0.05, 0.04, 0.03), Color("e8ac58"), 0, 0, 5, 7)
+			room.m.soft(at + Vector3(0, -0.02, -out / 2.0 + 0.1), Vector3(w + 0.1, 0.2, out + 0.22), 0.08, Color("f0c83a"), 0, 0.05)
+			for i in int(w / 0.7): room.m.ball(at + Vector3((i + 0.5) * 0.7 - w / 2.0, -0.14 - (i % 3) * 0.04, 0.2), Vector3(0.09, 0.14, 0.05), Color("f0c83a"), 0, 0.05)
+		for i in flames.size():
+			var p: Vector2 = flames[i][0] - area.position - PIC
+			var row := 0 if i < ROWS[0] else 1 if i < ROWS[0] + ROWS[1] else 2
+			room.m.bar(room.wall_at(p.x, p.y + 34, 1.42 - row * 0.42), room.wall_at(p.x, p.y + 6, 1.42 - row * 0.42), 0.055, [Color("ff9ac8"), Color("8ad0ff"), Color("ffe08a"), Color("a8e8a0")][i % 4])
+		flame = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.07, 0), Vector3(0.075, 0.08, 0.075), Color("ffb03a"), 0, 1.2).cyl(Vector3(0, 0.1, 0), 0.068, 0.0, 0.18, Color("ffb03a"), 0, 1.2, 10).ball(Vector3(0, 0.07, 0.06), Vector3(0.035, 0.05, 0.03), Color("fff4c8"), 0, 1.6).done()), Vector2(130, 70))
+
 	func _draw() -> void:
 		frame("THIRTY FOUR CANDLES", "%s to aim. Hold %s to blow, and let go to breathe." % [Controls.key("move"), Controls.key("use")])
 		var c := area.get_center().x
 		var y := area.position.y + 372.0
-		for r in ROWS.size(): # three tiers of tenders
-			var w := 680.0 - r * 170.0
-			var box := Rect2(c - w / 2, y - r * 92.0 + 26, w, 92 if r > 0 else 78)
-			draw_rect(box, Color("c07f34"))
-			for i in int(w / 34.0): draw_rect(Rect2(box.position.x + 4 + i * 34.0, box.position.y + 14, 26, box.size.y - 18), Color("d89a48") if i % 2 else Color("b8752c"))
-			draw_rect(Rect2(box.position, Vector2(w, 13)), Color("f0c83a"))
+		if room == null: _room_()
+		room.show(self, area.position + PIC)
 		for i in flames.size():
 			var f: Array = flames[i]
 			var at: Vector2 = f[0]
-			draw_rect(Rect2(at.x - 4, at.y + 6, 8, 26), [Color("ff9ac8"), Color("8ad0ff"), Color("ffe08a"), Color("a8e8a0")][i % 4])
 			if f[1] <= 0.0: continue
 			var lean := (at - aim).limit_length(1.0).x * 9.0 * float(blowing and at.distance_to(aim) < 130.0)
 			var tall := (13.0 + sin(t * 11.0 + i * 1.9) * 2.0) * (0.45 + 0.55 * float(f[1]))
-			draw_circle(at + Vector2(0, -4), 19, Color(1.0, 0.75, 0.3, 0.13))
-			draw_colored_polygon(PackedVector2Array([at + Vector2(-5, 4), at + Vector2(-5.5, -3), at + Vector2(lean, -tall), at + Vector2(5.5, -3), at + Vector2(5, 4)]), Color("ffb03a"))
-			draw_circle(at + Vector2(lean * 0.2, 0), 3.2, Color("fff4c8"))
+			draw_circle(at + Vector2(0, -4), 17, Color(1.0, 0.75, 0.3, 0.13))
+			draw_set_transform(at + Vector2(0, 5), lean * 0.05, Vector2(1.0, tall / 14.0))
+			flame.stand(self, Vector2.ZERO)
+			draw_set_transform(Vector2.ZERO)
 		draw_arc(aim, 30, 0, TAU, 28, Color(0, 0, 0, 0.6), 6)
 		draw_arc(aim, 30, 0, TAU, 28, UI.TEXT if not blowing else UI.GREEN, 3)
 		if blowing:

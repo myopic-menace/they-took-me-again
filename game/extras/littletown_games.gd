@@ -12,43 +12,61 @@ static func by(gentle: float, regular: float) -> float: return ConGames.by(gentl
 
 
 ## A house the size of a sandwich, seen from the front. `d` is what it is: kind, col, roof, lit, bit.
-static func little(m: Mini, at: Vector2, k: float, d: Dictionary) -> void:
+static func little(m: Mini, at: Vector2, k: float, d: Dictionary, inside := Rect2()) -> void:
+	var had: Dictionary = m.get_meta("little", {})
+	m.set_meta("little", had)
+	var key := "%s %s %s %s %s" % [d.get("kind", 0), d.get("col", ""), d.get("roof", ""), d.get("lit", false), d.get("bit", 0)]
+	if not had.has(key): had[key] = Scenery.alone(m, _built(d), Vector2(150, 110), {"tilt": 16.0})
 	m.draw_set_transform(at, 0.0, Vector2(k, k))
-	var c := Color(d.get("col", "c86a4a")); var r := Color(d.get("roof", "4a3a3a"))
-	var glass := Color("ffe08a") if d.get("lit", false) else Color("4a6070")
+	(had[key] as Scenery).stand(m, Vector2.ZERO, Rect2((inside.position - at) / k, inside.size / k))
+	m.draw_set_transform(Vector2.ZERO)
+
+
+## Out of a kit, with glue on it.
+static func _built(d: Dictionary) -> Node3D:
+	var b := Kit.Mesher.new()
+	var c := Color(d.get("col", "c86a4a"))
+	var r := Color(d.get("roof", "4a3a3a"))
+	var on: bool = d.get("lit", false)
+	var glass := Color("ffe08a") if on else Color("4a6070")
+	var glow := 0.7 if on else 0.0
 	match int(d.get("kind", 0)):
 		0: # a house
-			m.draw_rect(Rect2(-30, -40, 60, 40), c)
-			m.draw_colored_polygon(PackedVector2Array([Vector2(-37, -38), Vector2(0, -68), Vector2(37, -38)]), r)
-			m.draw_rect(Rect2(-22, -30, 15, 14), glass); m.draw_rect(Rect2(7, -26, 14, 26), r.darkened(0.2))
+			b.box(Vector3(0, 0.27, -0.2), Vector3(0.8, 0.54, 0.5), c, 9).gable(Vector3(0, 0.52, -0.2), Vector3(0.94, 0.38, 0.66), r, 3, c).box(Vector3(-0.19, 0.3, 0.06), Vector3(0.24, 0.22, 0.03), Color("f0e8d8")).box(Vector3(-0.19, 0.3, 0.07), Vector3(0.19, 0.17, 0.03), glass, 0, glow).box(Vector3(0.19, 0.17, 0.06), Vector3(0.18, 0.34, 0.03), r.darkened(0.2)).box(Vector3(0.24, 0.86, -0.26), Vector3(0.1, 0.24, 0.1), Color("8a5a4a"), 2)
 		1: # a shop
-			m.draw_rect(Rect2(-36, -48, 72, 48), c); m.draw_rect(Rect2(-38, -54, 76, 8), r)
-			m.draw_rect(Rect2(-29, -26, 34, 20), glass); m.draw_rect(Rect2(12, -30, 15, 30), r.darkened(0.2))
-			for i in 6: m.draw_rect(Rect2(-36 + i * 12, -38, 12, 9), r if i % 2 else Color("f0e8d8"))
+			b.box(Vector3(0, 0.32, -0.2), Vector3(0.96, 0.64, 0.5), c, 2).box(Vector3(0, 0.68, -0.18), Vector3(1.02, 0.1, 0.56), r).box(Vector3(-0.16, 0.22, 0.06), Vector3(0.46, 0.28, 0.03), glass, 0, glow).box(Vector3(0.26, 0.2, 0.06), Vector3(0.2, 0.4, 0.03), r.darkened(0.2))
+			for i in 6: b.at(Vector3(-0.4 + i * 0.16, 0.46, 0.13), Vector3(32, 0, 0)).box(Vector3.ZERO, Vector3(0.16, 0.03, 0.2), r if i % 2 else Color("f0e8d8")).at()
 		2: # a tree
-			m.draw_rect(Rect2(-4, -20, 8, 20), Color("7a5438")); m.draw_circle(Vector2(0, -38), 23, c.lerp(Color("4a8a3a"), 0.6)); m.draw_circle(Vector2(-12, -30), 14, c.lerp(Color("4a8a3a"), 0.72))
-			if d.get("lit", false): m.draw_circle(Vector2(8, -44), 5, Color("d8483a")); m.draw_circle(Vector2(-8, -34), 5, Color("d8483a"))
+			var leaf := c.lerp(Color("4a8a3a"), 0.6)
+			b.bar(Vector3.ZERO, Vector3(0, 0.3, 0), 0.05, Color("7a5438")).ball(Vector3(0, 0.52, 0), Vector3(0.31, 0.3, 0.28), leaf, 20).ball(Vector3(-0.17, 0.42, 0.04), Vector3(0.19, 0.18, 0.18), leaf.darkened(0.08), 20).ball(Vector3(0.12, 0.7, 0), Vector3(0.19, 0.18, 0.18), leaf.lightened(0.08), 20)
+			if on: for q: Array in [[0.11, 0.6, 0.27], [-0.12, 0.46, 0.27], [0.02, 0.76, 0.2]]: b.ball(Vector3(q[0], q[1], q[2]), Vector3.ONE * 0.06, Color("d8483a"))
 		3: # a water tower
-			for z: float in [-17.0, 17.0]: m.draw_line(Vector2(z, 0), Vector2(z * 0.7, -44), Color("6a6a70"), 4)
-			m.draw_rect(Rect2(-24, -66, 48, 30), c); m.draw_colored_polygon(PackedVector2Array([Vector2(-27, -66), Vector2(0, -80), Vector2(27, -66)]), r)
-			if d.get("lit", false): m.draw_circle(Vector2(0, -82), 5, RED)
+			for x: float in [-0.22, 0.22]: for z: float in [-0.16, 0.16]: b.bar(Vector3(x, 0, z), Vector3(x * 0.72, 0.6, z * 0.72), 0.028, Color("6a6a70"))
+			b.cyl(Vector3(0, 0.56, 0), 0.31, 0.31, 0.36, c, 17, 0, 18).cyl(Vector3(0, 0.92, 0), 0.36, 0.02, 0.2, r, 0, 0, 18)
+			if on: b.ball(Vector3(0, 1.13, 0), Vector3.ONE * 0.06, RED, 0, 1.0)
 		4: # a car
-			m.draw_rect(Rect2(-32, -22, 64, 15), c); m.draw_rect(Rect2(-17, -36, 34, 15), c.lightened(0.1)); m.draw_rect(Rect2(-13, -33, 26, 11), glass)
-			for z: float in [-18.0, 18.0]: m.draw_circle(Vector2(z, -6), 8, Color("1c1c20")); m.draw_circle(Vector2(z, -6), 3, r.lightened(0.4))
+			b.soft(Vector3(0, 0.2, 0), Vector3(0.86, 0.2, 0.4), 0.05, c).soft(Vector3(0, 0.38, 0), Vector3(0.46, 0.2, 0.34), 0.05, c.lightened(0.1)).box(Vector3(0, 0.38, 0.17), Vector3(0.36, 0.13, 0.02), glass, 0, glow)
+			for x: float in [-0.25, 0.25]: b.at(Vector3(x, 0.1, 0.2), Vector3(90, 0, 0)).cyl(Vector3(0, -0.03, 0), 0.105, 0.105, 0.06, Color("1c1c20"), 0, 0, 14).cyl(Vector3(0, 0.02, 0), 0.045, 0.045, 0.03, r.lightened(0.4), 0, 0, 10).at()
 	match int(d.get("bit", 0)): # and something next to it, or on it
-		1: m.draw_line(Vector2(30, 0), Vector2(30, -34), Color("e8e0d0"), 3); m.draw_rect(Rect2(30, -34, 16, 10), RED)
-		2: m.draw_rect(Rect2(-46, -12, 11, 12), Color("4a7ab8")); m.draw_rect(Rect2(-48, -14, 15, 4), Color("7aa8d8"))
-		3: m.draw_circle(Vector2(38, -5), 6, Color("fff0d8")); m.draw_circle(Vector2(43, -11), 4, Color("fff0d8")); m.draw_line(Vector2(46, -11), Vector2(50, -10), Color("e8902a"), 3)
-	m.draw_set_transform(Vector2.ZERO)
+		1: b.bar(Vector3(0.42, 0, 0.14), Vector3(0.42, 0.48, 0.14), 0.018, Color("e8e0d0")).box(Vector3(0.53, 0.4, 0.14), Vector3(0.2, 0.13, 0.02), RED)
+		2: b.cyl(Vector3(-0.54, 0, 0.14), 0.075, 0.08, 0.16, Color("4a7ab8"), 0, 0, 12).cyl(Vector3(-0.54, 0.16, 0.14), 0.1, 0.09, 0.04, Color("7aa8d8"), 0, 0, 12)
+		3: b.ball(Vector3(0.5, 0.08, 0.16), Vector3(0.1, 0.08, 0.07), Color("fff0d8")).ball(Vector3(0.57, 0.17, 0.16), Vector3.ONE * 0.05, Color("fff0d8")).bar(Vector3(0.6, 0.17, 0.16), Vector3(0.67, 0.16, 0.16), 0.016, Color("e8902a"))
+	return Kit.show(b.done())
 
 
 ## One of Pete's people, an inch tall with a round base.
 static func tiny(m: Mini, at: Vector2, k: float, top: Color, hat := false, turn := 0.0) -> void:
-	m.draw_set_transform(at, turn, Vector2(k, k))
-	m.draw_circle(Vector2(0, 0), 9, Color("5a7a4a"))
-	m.draw_rect(Rect2(-5, -14, 4, 14), Color("33343e")); m.draw_rect(Rect2(1, -14, 4, 14), Color("33343e"))
-	m.draw_rect(Rect2(-8, -30, 16, 17), top); m.draw_circle(Vector2(0, -36), 7, Color("ecc4aa"))
-	if hat: m.draw_rect(Rect2(-11, -42, 22, 3), Color("16161a")); m.draw_rect(Rect2(-6, -49, 12, 8), Color("26262e"))
+	var key := "tiny_%s_%s" % [top.to_html(false), hat]
+	if not m.has_meta(key):
+		var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.22, 0.2, 0.07, Color("5a7a4a"), 0, 0, 18)
+		for x: float in [-0.07, 0.07]: b.bar(Vector3(x, 0.07, 0), Vector3(x, 0.4, 0), 0.055, Color("33343e"))
+		b.soft(Vector3(0, 0.56, 0), Vector3(0.34, 0.38, 0.22), 0.07, top)
+		for x: float in [-0.2, 0.2]: b.bar(Vector3(x, 0.7, 0), Vector3(x * 1.15, 0.42, 0.03), 0.045, top.darkened(0.12))
+		b.ball(Vector3(0, 0.9, 0), Vector3(0.15, 0.17, 0.15), Color("ecc4aa")).ball(Vector3(0, 0.96, -0.03), Vector3(0.155, 0.13, 0.15), Color("5a3a24"))
+		if hat: b.cyl(Vector3(0, 1.0, 0), 0.25, 0.25, 0.03, Color("16161a"), 0, 0, 18).cyl(Vector3(0, 1.03, 0), 0.15, 0.12, 0.16, Color("2c2c36"), 0, 0, 16)
+		m.set_meta(key, Scenery.alone(m, Kit.show(b.done()), Vector2(130, 110), {"tilt": 16.0}))
+	m.draw_set_transform(at, turn, Vector2(k, k) * 0.62)
+	(m.get_meta(key) as Scenery).stand(m, Vector2(0, 6))
 	m.draw_set_transform(Vector2.ZERO)
 
 
@@ -678,23 +696,62 @@ class Cab extends Mini:
 		toot = 1.0
 		Sound.play("hoot", -3.0, 1.5)
 
+	var set_: Scenery
+	var giant: Scenery
+	var track: Scenery
+	var platform: Scenery
+	var paw_: Scenery
+	var engine: Scenery
+	var coach: Scenery
+
+	func _set_up() -> void:
+		set_ = Scenery.new(self, Vector2(876, 420), 246, {"sky": Color("b8d0d4"), "tilt": 24.0})
+		set_.ground(Color("6f8a52"), 6, 2.0)
+		for i in 12: set_.m.ball(set_.floor_at(i * 80, 236 + (i % 3) * 3), Vector3(1.0, 0.44 + (i % 4) * 0.12, 0.5), Color("8aa066").darkened((i % 3) * 0.06), 6, 0, 7, 14)
+		set_.m.box(set_.floor_at(438, 352) + Vector3(0, 0.02, 0), Vector3(12, 0.05, 0.9), Color("8a7a62"), 12)
+		var b := Kit.Mesher.new().ball(Vector3(0, 1.5, 0), Vector3(1.6, 1.6, 1.0), Color("d8b0a0"), 0, 0, 16, 28).ball(Vector3(0, 1.44, 0.96), Vector3(0.24, 0.3, 0.22), Color("d0a090")).cyl(Vector3(0, 2.5, 0), 1.36, 1.2, 0.62, Color("2a3a5a"), 15, 0, 28).box(Vector3(0, 2.52, 0.9), Vector3(1.7, 0.09, 0.9), Color("1e2a42"))
+		for x: float in [-1.0, 1.0]: b.ball(Vector3(x * 0.52, 1.84, 0.82), Vector3(0.17, 0.2, 0.1), Color("3a3030")).ball(Vector3(x * 1.58, 1.6, 0), Vector3(0.2, 0.34, 0.2), Color("d0a090"))
+		for i in 8: b.bar(Vector3(cos(PI + 0.4 + i * 0.29) * 0.58, 1.34 + sin(PI + 0.4 + i * 0.29) * 0.5, 0.9), Vector3(cos(PI + 0.69 + i * 0.29) * 0.58, 1.34 + sin(PI + 0.69 + i * 0.29) * 0.5, 0.9), 0.05, Color("7a4a40"))
+		giant = Scenery.alone(self, Kit.show(b.done()), Vector2(290, 270))
+		track = Scenery.new(self, Vector2(940, 60), 50, {"clear": true, "tilt": 34.0})
+		var at := track.floor_at(470, 34)
+		track.m.box(at + Vector3(0, 0, 0), Vector3(12.8, 0.05, 0.62), Color("8a7a62"), 12)
+		for i in 33: track.m.box(at + Vector3((i - 16) * 0.4, 0.05, 0), Vector3(0.17, 0.06, 0.6), Color("5a4432"), 1)
+		for z: float in [-0.17, 0.17]: track.m.box(at + Vector3(0, 0.12, z), Vector3(12.8, 0.07, 0.05), Color("c8ccd0"))
+		platform = Scenery.alone(self, Kit.show(Kit.Mesher.new().box(Vector3(0, 0.15, 0), Vector3(3.06, 0.3, 0.6), Color("c8b89a"), 2).box(Vector3(0, 0.31, 0), Vector3(3.1, 0.05, 0.66), Color("d8ccb0"), 13).box(Vector3(0, 0.34, -0.29), Vector3(3.1, 0.02, 0.07), Color("f0e8d0")).done()), Vector2(250, 70), {"tilt": 34.0})
+		var fur := Color("d88a4a")
+		b = Kit.Mesher.new().bar(Vector3(0, 0.6, 0), Vector3(0, 6.2, 0), 0.42, fur, 0, 0, 16, 0.5).ball(Vector3(0, 0.52, 0.02), Vector3(0.56, 0.5, 0.42), fur)
+		for i in 5: b.bar(Vector3(-0.34, 1.3 + i * 0.7, 0.3), Vector3(0.1, 1.22 + i * 0.7, 0.4), 0.06, Color("b8682e"))
+		for x: float in [-0.28, 0.0, 0.28]: b.ball(Vector3(x, 0.22, 0.24), Vector3(0.19, 0.18, 0.2), Color("e8a86a"))
+		paw_ = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 470))
+		for i in 2:
+			b = Kit.Mesher.new()
+			if i == 0:
+				b.box(Vector3(0, 0.2, 0), Vector3(1.12, 0.12, 0.42), Color("2a2628")).at(Vector3(0.12, 0.42, 0), Vector3(0, 0, 90)).cyl(Vector3(0, -0.42, 0), 0.2, 0.2, 0.84, Color("b8402e"), 0, 0, 18).cyl(Vector3(0, -0.44, 0), 0.205, 0.205, 0.05, Color("2a2628"), 0, 0, 18).at()
+				b.soft(Vector3(-0.36, 0.5, 0), Vector3(0.4, 0.56, 0.44), 0.03, Color("b8402e")).box(Vector3(-0.36, 0.8, 0), Vector3(0.48, 0.06, 0.52), Color("2a2628")).box(Vector3(-0.36, 0.6, 0.23), Vector3(0.22, 0.18, 0.02), Color("ffe8a0"), 0, 0.5)
+				b.cyl(Vector3(0.38, 0.58, 0), 0.07, 0.11, 0.3, Color("2a2628"), 0, 0, 14).ball(Vector3(0.06, 0.64, 0), Vector3(0.09, 0.08, 0.09), Color("d8b050")).at(Vector3(0.62, 0.16, 0), Vector3(0, 0, -28)).box(Vector3.ZERO, Vector3(0.1, 0.2, 0.42), Color("8a2a22")).at()
+			else:
+				b.soft(Vector3(0, 0.42, 0), Vector3(1.12, 0.44, 0.42), 0.04, Color("3a6a5a")).box(Vector3(0, 0.66, 0), Vector3(1.18, 0.07, 0.5), Color("2a2628")).box(Vector3(0, 0.24, 0.21), Vector3(1.12, 0.04, 0.02), Color("e8c860"))
+				for x: float in [-0.32, 0.0, 0.32]: b.box(Vector3(x, 0.46, 0.21), Vector3(0.24, 0.2, 0.02), Color("ffe8a0"), 0, 0.5)
+			for x: float in [-0.32, 0.0, 0.32]: b.at(Vector3(x, 0.12, 0.2), Vector3(90, 0, 0)).cyl(Vector3(0, -0.03, 0), 0.12, 0.12, 0.06, Color("1c1a1c"), 0, 0, 14).cyl(Vector3(0, 0.02, 0), 0.05, 0.05, 0.03, Color("c84a3a"), 0, 0, 10).at()
+			var one_ := Scenery.alone(self, Kit.show(b.done()), Vector2(130, 80), {"tilt": 14.0})
+			if i == 0: engine = one_
+			else: coach = one_
+
 	func _draw() -> void:
 		frame("THE 4:15", "Up to go, down to brake, gently. Stop on the white marks. %s: the whistle." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 262)), Color("b8d0d4"))
+		if set_ == null: _set_up()
+		var all := Rect2(a + Vector2(2, 58), Vector2(876, 420))
+		set_.show(self, all.position)
 		var px := func(at: float) -> float: return a.x + 350.0 + (at - d) * 9.0
 		# somebody enormous, a long way off
 		var gx := a.x + fposmod(700.0 - d * 0.9, 1500.0) - 200.0
-		if gx > a.x + 130 and gx < a.x + 740: draw_circle(Vector2(gx, a.y + 250), 120, Color("d8b0a0")); draw_circle(Vector2(gx - 40, a.y + 225), 13, Color("3a3030")); draw_circle(Vector2(gx + 40, a.y + 225), 13, Color("3a3030")); draw_rect(Rect2(gx - 100, a.y + 112, 200, 40), Color("2a3a5a")); draw_arc(Vector2(gx, a.y + 262), 44, 0.3, PI - 0.3, 14, Color("7a4a40"), 7)
-		draw_rect(Rect2(a + Vector2(2, 320), Vector2(876, 158)), Color("6f8a52")); draw_rect(Rect2(a + Vector2(2, 292), Vector2(876, 40)), Color("8aa066"))
+		giant.stand(self, Vector2(gx, a.y + 316), Rect2(all.position, Vector2(876, 236)), Color(0.86, 0.92, 0.95))
 		for i in 26:
-			var x := a.x + fposmod(i * 97.0 - d * 5.0, 2522.0) - 60.0
-			if x > a.x + 34 and x < a.x + 840: LittleGames.little(self, Vector2(x, a.y + 334), 1.2, {"kind": [0, 2, 1, 0, 2, 3, 0][i % 7], "col": Changed.COLS[i % 6], "roof": Changed.ROOFS[i % 4], "lit": i % 2 == 0, "bit": i % 4})
-		draw_rect(Rect2(a + Vector2(2, 398), Vector2(876, 22)), Color("8a7a62"))
-		for i in 46:
-			var x := a.x + fposmod(i * 20.0 - d * 9.0, 920.0) - 20.0
-			if x > a.x + 4 and x < a.x + 864: draw_rect(Rect2(x, a.y + 398, 10, 16), Color("5a4432"))
-		draw_line(a + Vector2(2, 398), a + Vector2(878, 398), Color("c8ccd0"), 5)
+			var x := a.x + fposmod(i * 97.0 - d * 5.0, 2522.0) - 120.0
+			if x < a.x + 990: LittleGames.little(self, Vector2(x, a.y + 334), 1.2, {"kind": [0, 2, 1, 0, 2, 3, 0][i % 7], "col": Changed.COLS[i % 6], "roof": Changed.ROOFS[i % 4], "lit": i % 2 == 0, "bit": i % 4}, all)
+		track.stand(self, Vector2(a.x + 440 - fposmod(d * 9.0, 30.0), a.y + 432), all)
 		for b: Array in bends:
 			var x0 := maxf(px.call(b[0]), a.x + 2); var x1 := minf(px.call(b[1]), a.x + 878)
 			if x1 > x0: draw_rect(Rect2(x0, a.y + 392, x1 - x0, 12), RED if v > float(b[2]) else UI.AMBER)
@@ -703,7 +760,7 @@ class Cab extends Mini:
 		for i in STOPS.size():
 			var x: float = px.call(STOPS[i][1])
 			var l := maxf(x - 170, a.x + 2); var r := minf(x + 60, a.x + 878)
-			if r > l: draw_rect(Rect2(l, a.y + 420, r - l, 26), Color("c8b89a")); draw_rect(Rect2(l, a.y + 420, r - l, 5), Color("f0e8d0"))
+			if r > l: platform.stand(self, Vector2(x - 55, a.y + 456), all)
 			if x > a.x + 10 and x < a.x + 870:
 				draw_rect(Rect2(x - 4, a.y + 372, 8, 52), Color.WHITE if i >= next else Color(1, 1, 1, 0.3))
 				if x < a.x + 790 and x > a.x + 90: draw_rect(Rect2(x - 70, a.y + 446, 140, 27), Color("2a4a6a")); middle(Vector2(x, a.y + 467), STOPS[i][0], 20, Color("f4f0e0"), Kit.bold)
@@ -714,18 +771,14 @@ class Cab extends Mini:
 			var x: float = px.call(paw)
 			if x > a.x + 40 and x < a.x + 840:
 				var y := a.y + 372.0 - paw_up * 200.0
-				draw_rect(Rect2(x - 30, a.y + 60, 60, maxf(y - a.y - 60, 1.0)), Color("d88a4a")); draw_circle(Vector2(x, y), 40, Color("d88a4a"))
-				for z: float in [-20.0, 0.0, 20.0]: draw_circle(Vector2(x + z, y + 24), 13, Color("e8a86a"))
+				paw_.stand(self, Vector2(x, y + 44), all)
 		var me := a + Vector2(350, 396)
 		var bob := sin(t * 20.0) * v * 0.02
 		for k in 3:
 			var p := me + Vector2(-k * 92, bob)
 			if p.x < a.x + 90: continue
-			draw_rect(Rect2(p + Vector2(-84, -46), Vector2(84, 40)), Color("b8402e") if k == 0 else Color("3a6a5a")); draw_rect(Rect2(p + Vector2(-86, -52), Vector2(88, 8)), Color("2a2628"))
-			for z: float in [-66.0, -42.0, -18.0]:
-				draw_circle(p + Vector2(z, -4), 9, Color("2a2628"))
-				if k > 0: draw_rect(Rect2(p + Vector2(z - 9, -36), Vector2(18, 15)), Color("ffe8a0") if doors <= 0.0 else UI.GREEN)
-		draw_rect(Rect2(me + Vector2(-28, -76), Vector2(14, 28)), Color("2a2628"))
+			(engine if k == 0 else coach).stand(self, p + Vector2(-42, 5), all)
+			if k > 0 and doors > 0.0: for z: float in [-66.0, -42.0, -18.0]: draw_rect(Rect2(p + Vector2(z - 7, -34), Vector2(14, 12)), UI.GREEN)
 		if toot > 0.0:
 			for k in 4: draw_circle(me + Vector2(-20 - k * 16, -88 - k * 15 - (1 - toot) * 30), 9 + k * 4, Color(1, 1, 1, toot * 0.7))
 			ConGames.bubble(self, me + Vector2(70, -112), "TOOT", UI.TEXT, 22)

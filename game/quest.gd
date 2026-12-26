@@ -916,53 +916,88 @@ class Battle extends Mini:
 		var skin := Color("ecc4aa")
 		draw_circle(c + Vector2(0, 46), 26, Color(0, 0, 0, 0.25))
 		if i == 4:
-			var w := Color("a8743a")
-			draw_rect(Rect2(c + Vector2(-20, -46), Vector2(9, 92)), w); draw_rect(Rect2(c + Vector2(-20, -44), Vector2(38, 10)), w.lightened(0.1)); draw_rect(Rect2(c + Vector2(-20, -24), Vector2(38, 8)), w.lightened(0.1)); draw_rect(Rect2(c + Vector2(-20, 4), Vector2(44, 11)), Color("b83a4a")); draw_rect(Rect2(c + Vector2(15, 14), Vector2(8, 32)), w)
-			for x: float in [-6.0, 8.0]: draw_circle(c + Vector2(x, -30), 5, Color.WHITE); draw_circle(c + Vector2(x + 1.5, -30), 2.2, Color.BLACK)
+			bits.chair.stand(self, c + Vector2(0, 50))
 			return
 		var foot := c + Vector2(0, 47)
 		match i:
 			0:
 				Dolls.draw(self, "The Stranger", foot, 0.86, {"face": 1.0, "right": c + Vector2(24, 4)})
-				draw_line(c + Vector2(21, 6), c + Vector2(55, -44), Color("dfe8f0"), 5); draw_line(c + Vector2(18, -4), c + Vector2(31, 4), Color("c8a040"), 5)
+				bits.sword.stand(self, c + Vector2(38, 16))
 			1:
-				draw_line(c + Vector2(26, 38), c + Vector2(34, -34), Color("7a5432"), 6); draw_colored_polygon(PackedVector2Array([c + Vector2(32, -40), c + Vector2(60, -52), c + Vector2(56, -14), c + Vector2(30, -22)]), Color("b8c0c8"))
+				bits.axe.stand(self, c + Vector2(38, 44))
 				Dolls.draw(self, "Skullcrusher", foot, 0.86, {"face": 1.0, "right": c + Vector2(28, 14)})
 			2:
 				Dolls.draw(self, "Brad, level one", foot, 0.86, {"face": 1.0, "right": c + Vector2(28, 14)})
-				draw_rect(Rect2(c + Vector2(16, 14), Vector2(30, 21)), Color("5a3a24")); draw_rect(Rect2(c + Vector2(25, 9), Vector2(12, 6)), Color("5a3a24"), false, 3)
+				bits.briefcase.stand(self, c + Vector2(31, 38))
 			3: Dolls.draw(self, "Not The Sheriff", foot, 0.86, {"face": 1.0})
 
 	func badger(c: Vector2, boss: bool) -> void:
-		draw_circle(c + Vector2(0, 40), 40, Color(0, 0, 0, 0.25)); draw_circle(c + Vector2(8, 10), 34, Color("6a6a72")); draw_circle(c + Vector2(26, 16), 26, Color("5a5a62"))
-		draw_circle(c + Vector2(-20, -8), 23, Color("f0f0ee")); draw_colored_polygon(PackedVector2Array([c + Vector2(-40, -4), c + Vector2(-18, -30), c + Vector2(-8, -26), c + Vector2(-30, 4)]), Color("22222a")); draw_colored_polygon(PackedVector2Array([c + Vector2(-36, 6), c + Vector2(-6, -14), c + Vector2(-2, -4), c + Vector2(-22, 12)]), Color("22222a"))
-		draw_circle(c + Vector2(-43, 0), 5, Color("1a1a20")); draw_circle(c + Vector2(-25, -12), 4, Color.WHITE); draw_circle(c + Vector2(-26, -12), 2, Color.BLACK)
-		for x: float in [-10.0, 24.0]: draw_rect(Rect2(c + Vector2(x, 34), Vector2(13, 12)), Color("22222a"))
-		if boss: draw_rect(Rect2(c + Vector2(-32, 12), Vector2(26, 34)), Color("8a6a4a")); draw_rect(Rect2(c + Vector2(-29, 17), Vector2(20, 27)), Color.WHITE); draw_rect(Rect2(c + Vector2(-6, 0), Vector2(8, 26)), Color("a83a32"))
+		(bits.boss if boss else bits.badger).stand(self, c + Vector2(0, 48 + absf(sin(t * 3.0 + c.x)) * -3.0))
 
 	func mitt(c: Vector2) -> void:
-		var red := Color("c83a34")
-		draw_circle(c + Vector2(0, 96), 100, Color(0, 0, 0, 0.25))
-		draw_circle(c + Vector2(0, -50), 76, red); draw_rect(Rect2(c + Vector2(-76, -50), Vector2(152, 130)), red); draw_circle(c + Vector2(88, -2), 34, red); draw_line(c + Vector2(84, 6), c + Vector2(50, 60), red, 58)
-		for i in 5: draw_line(c + Vector2(-60 + i * 30, -100 + absf(i - 2) * 14), c + Vector2(-60 + i * 30, 78), red.darkened(0.14), 3)
-		draw_rect(Rect2(c + Vector2(-82, 74), Vector2(164, 30)), Color("f0e8d8"))
-		for x: float in [-30.0, 26.0]: draw_circle(c + Vector2(x, -66), 21, Color.WHITE); draw_circle(c + Vector2(x - 6 + sin(t * 2.0) * 4, -62), 9, Color.BLACK)
-		draw_rect(Rect2(c + Vector2(-58, -22), Vector2(116, 34)), Color("4a0e12"))
-		for i in 6:
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-58 + i * 19.4, -23), c + Vector2(-39 + i * 19.4, -23), c + Vector2(-48 + i * 19.4, -5)]), Color.WHITE)
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-58 + i * 19.4, 13), c + Vector2(-39 + i * 19.4, 13), c + Vector2(-48 + i * 19.4, -3)]), Color.WHITE)
+		bits.mitt.stand(self, c + Vector2(0, 106))
+		for x: float in [-30.0, 26.0]: draw_circle(c + Vector2(x - 6 + sin(t * 2.0) * 4, -62), 9, Color.BLACK)
 		if hurt >= 0 and foe == "dragon":
 			for i in 14: draw_circle(c + Vector2(-90 - i * 22 - fmod(t * 200, 22), 0 + sin(i * 1.7 + t * 9) * (4 + i * 2.5)), 8 + i * 1.7, [Color("ffd84a", 0.8), Color("ff8a2a", 0.75), Color("ff4a2a", 0.65)][i % 3])
+
+	var table: Scenery
+	var bits := {}
+
+	func _table() -> void: # it's all going on on top of one
+		table = Scenery.new(self, Vector2(840, 304), 184, {"tilt": 30.0, "sky": Color("2a3a34") if foe == "badgers" else Color("3a2430")})
+		table.m.box(table.wall_at(420, 60, -1.4), Vector3(13, 7, 0.1), Color("4a6a5a") if foe == "badgers" else Color("5a3a48"), 8)
+		table.ground(Color("9a6a40"), 1, 1.2)
+		if foe == "badgers": # the forest
+			for i in 11:
+				var at := table.floor_at(16 + i * 82, 178 - (i % 2) * 14)
+				var c := Color("e8b83a").darkened((i % 3) * 0.12)
+				table.m.cyl(at, 0.15, 0.15, 0.16, Color("e88a9a"), 0, 0, 6).cyl(at + Vector3(0, 0.16, 0), 0.16, 0.16, 0.12, Color("b8bcc4"), 0, 0, 6).cyl(at + Vector3(0, 0.28, 0), 0.155, 0.155, 1.9, c, 0, 0, 6).cyl(at + Vector3(0, 2.18, 0), 0.155, 0.03, 0.36, Color("e8d0a8"), 0, 0, 6).cyl(at + Vector3(0, 2.46, 0), 0.05, 0.0, 0.1, Color("2a2628"), 0, 0, 6)
+		else: # books
+			var x := 0.0
+			for i in 17:
+				var w := 0.5 + ((i * 37) % 30) / 90.0
+				var tall := 1.8 + ((i * 53) % 60) / 90.0
+				var c: Color = [Color("8a4a5a"), Color("4a5a8a"), Color("7a7a4a"), Color("5a7a6a"), Color("9a6a3a")][i % 5]
+				table.m.soft(table.floor_at(0, 176) + Vector3(x + w / 2.0, tall / 2.0, -0.2), Vector3(w - 0.03, tall, 0.8), 0.04, c, 15).box(table.floor_at(0, 176) + Vector3(x + w / 2.0, tall * 0.76, 0.205), Vector3(w - 0.03, 0.07, 0.02), Color("d8b860")).box(table.floor_at(0, 176) + Vector3(x + w / 2.0, tall * 0.24, 0.205), Vector3(w - 0.03, 0.05, 0.02), Color("d8b860"))
+				x += w
+		for q: Array in [[474, 206, 0.24, "c83a44"], [500, 288, 0.2, "3a6ab8"]]: table.m.at(table.floor_at(q[0], q[1]) + Vector3(0, float(q[2]) / 2.0, 0), Vector3(0, 28, 0)).box(Vector3.ZERO, Vector3.ONE * float(q[2]), Color(q[3])).ball(Vector3(0, float(q[2]) / 2.0, 0), Vector3(0.04, 0.02, 0.04), Color.WHITE).at()
+		var b := Kit.Mesher.new()
+		var w_ := Color("a8743a")
+		for q: Array in [[-0.26, -0.24, 1.26], [-0.26, 0.2, 0.44], [0.26, -0.24, 1.26], [0.26, 0.2, 0.44]]: b.bar(Vector3(q[0], 0, q[1]), Vector3(q[0], q[2], q[1]), 0.05, w_, 1)
+		b.soft(Vector3(0, 0.52, 0), Vector3(0.68, 0.14, 0.6), 0.05, Color("b83a4a"), 15).box(Vector3(0, 1.14, -0.24), Vector3(0.62, 0.2, 0.06), w_.lightened(0.1), 1).box(Vector3(0, 0.8, -0.24), Vector3(0.62, 0.12, 0.06), w_.lightened(0.1), 1)
+		for x: float in [-0.13, 0.13]: b.ball(Vector3(x, 1.14, -0.18), Vector3.ONE * 0.085, Color.WHITE, 0, 0.3).ball(Vector3(x + 0.03, 1.14, -0.1), Vector3.ONE * 0.035, Color.BLACK)
+		var seat := Kit.show(b.done())
+		seat.rotation_degrees.y = 24
+		var all := Node3D.new()
+		all.add_child(seat)
+		bits.chair = Scenery.alone(self, all, Vector2(130, 120))
+		bits.sword = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.24, 0.08, 0), Vector3(-0.13, 0.24, 0), 0.035, Color("5a3a24")).bar(Vector3(-0.24, 0.28, 0), Vector3(0.0, 0.14, 0), 0.035, Color("c8a040")).bar(Vector3(-0.12, 0.22, 0), Vector3(0.24, 0.78, 0), 0.05, Color("dfe8f0"), 0, 0.2, 4, 0.015).done()), Vector2(130, 80), {"tilt": 0.0})
+		bits.axe = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.14, 0.0, 0), Vector3(-0.05, 1.06, 0), 0.04, Color("7a5432"), 1).soft(Vector3(0.1, 0.92, 0), Vector3(0.3, 0.36, 0.06), 0.03, Color("b8c0c8")).box(Vector3(0.26, 0.92, 0), Vector3(0.05, 0.46, 0.03), Color("e8f0f4"), 0, 0.1).done()), Vector2(130, 110), {"tilt": 0.0})
+		bits.briefcase = Scenery.alone(self, Kit.show(Kit.Mesher.new().soft(Vector3(0, 0.15, 0), Vector3(0.42, 0.29, 0.14), 0.03, Color("5a3a24")).bar(Vector3(-0.08, 0.3, 0), Vector3(-0.08, 0.36, 0), 0.02, Color("3a2414")).bar(Vector3(0.08, 0.3, 0), Vector3(0.08, 0.36, 0), 0.02, Color("3a2414")).bar(Vector3(-0.08, 0.36, 0), Vector3(0.08, 0.36, 0), 0.02, Color("3a2414")).box(Vector3(0, 0.2, 0.08), Vector3(0.07, 0.05, 0.02), Color("d8b050")).done()), Vector2(130, 70), {"tilt": 0.0})
+		for boss in 2:
+			b = Kit.Mesher.new().ball(Vector3(0.14, 0.42, 0), Vector3(0.5, 0.38, 0.32), Color("6a6a72"), 15).ball(Vector3(0.36, 0.36, 0), Vector3(0.34, 0.32, 0.3), Color("5a5a62"), 15).ball(Vector3(-0.3, 0.58, 0.06), Vector3(0.28, 0.25, 0.24), Color("f0f0ee")).bar(Vector3(-0.4, 0.54, 0.1), Vector3(-0.62, 0.48, 0.14), 0.16, Color("f0f0ee"), 0, 0, 12, 0.08).ball(Vector3(-0.64, 0.49, 0.15), Vector3.ONE * 0.06, Color("1a1a20"))
+			for z: float in [-0.09, 0.2]: b.bar(Vector3(-0.54, 0.56, z), Vector3(-0.14, 0.76, z + 0.02), 0.06, Color("22222a"), 0, 0, 8, 0.09)
+			for z: float in [-0.12, 0.16]: b.ball(Vector3(-0.12, 0.82, z), Vector3(0.07, 0.08, 0.05), Color("22222a"))
+			b.ball(Vector3(-0.38, 0.65, 0.255), Vector3.ONE * 0.045, Color.WHITE, 0, 0.5).ball(Vector3(-0.4, 0.65, 0.29), Vector3.ONE * 0.022, Color.BLACK)
+			for x: float in [-0.12, 0.42]: for z: float in [-0.14, 0.16]: b.bar(Vector3(x, 0.24, z), Vector3(x, 0.05, z), 0.08, Color("22222a"))
+			if boss: b.box(Vector3(-0.24, 0.24, 0.34), Vector3(0.36, 0.46, 0.03), Color("8a6a4a")).box(Vector3(-0.24, 0.23, 0.36), Vector3(0.28, 0.36, 0.02), Color.WHITE).box(Vector3(-0.24, 0.46, 0.36), Vector3(0.12, 0.05, 0.03), Color("b8bcc4")).bar(Vector3(0.02, 0.44, 0.3), Vector3(0.06, 0.12, 0.34), 0.05, Color("a83a32"))
+			bits["boss" if boss else "badger"] = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 100))
+		if foe == "badgers": return
+		var red := Color("c83a34") # the mitten
+		b = Kit.Mesher.new().ball(Vector3(0, 2.05, 0), Vector3(1.02, 1.02, 0.5), red, 15, 0, 14, 28).soft(Vector3(0, 1.2, 0), Vector3(2.04, 1.76, 1.0), 0.3, red, 15).bar(Vector3(0.66, 0.66, 0.05), Vector3(1.14, 1.36, 0.05), 0.4, red, 15, 0, 16, 0.42).ball(Vector3(1.16, 1.42, 0.05), Vector3(0.42, 0.42, 0.4), red, 15)
+		for i in 11: b.bar(Vector3(-1.0 + i * 0.2, 0.06, 0.1), Vector3(-1.0 + i * 0.2, 0.42, 0.1), 0.13, Color("f0e8d8"), 15, 0, 10).bar(Vector3(-1.0 + i * 0.2, 0.06, 0.42), Vector3(-1.0 + i * 0.2, 0.42, 0.42), 0.13, Color("f0e8d8"), 15, 0, 10)
+		for x: float in [-0.4, 0.35]: b.ball(Vector3(x, 2.26, 0.42), Vector3(0.28, 0.28, 0.16), Color.WHITE, 0, 0.2)
+		b.soft(Vector3(0, 1.5, 0.5), Vector3(1.56, 0.5, 0.06), 0.1, Color("4a0e12"))
+		for i in 6:
+			b.at(Vector3(-0.64 + i * 0.257, 1.74, 0.56), Vector3(0, 0, 180)).cyl(Vector3.ZERO, 0.12, 0.0, 0.25, Color.WHITE, 0, 0.1, 6).at()
+			b.cyl(Vector3(-0.64 + i * 0.257, 1.27, 0.56), 0.12, 0.0, 0.22, Color.WHITE, 0, 0.1, 6)
+		bits.mitt = Scenery.alone(self, Kit.show(b.done()), Vector2(270, 270), {"tilt": 4.0})
 
 	func _draw() -> void:
 		frame("BADGERS!" if foe == "badgers" else "MITTENS", "Up and down to choose. %s to do it." % Controls.key("use") if state == "pick" else "")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("3a5a4a") if foe == "badgers" else Color("4a2a34"))
-		if foe == "badgers":
-			for i in 9: draw_rect(Rect2(r.position + Vector2(20 + i * 98, 0), Vector2(22, 190)), Color("e8b83a").darkened(0.35 + (i % 3) * 0.08)); draw_rect(Rect2(r.position + Vector2(20 + i * 98, 176), Vector2(22, 14)), Color("d88a9a").darkened(0.2))
-		else:
-			for i in 7: draw_rect(Rect2(r.position + Vector2(i * 124, 0), Vector2(116, 200)), [Color("6a3a4a"), Color("3a4a6a"), Color("5a5a3a")][i % 3].darkened(0.3))
-		draw_rect(Rect2(r.position + Vector2(0, 190), Vector2(840, 110)), Color("8a5a34")); for i in 4: draw_line(r.position + Vector2(0, 196 + i * 27), r.position + Vector2(840, 196 + i * 27), Color("6e4628"), 2)
+		if table == null: _table()
+		table.show(self, r.position)
 		for i in 5:
 			var c := r.position + Vector2(66 + i * 82 + (i % 2) * 6, 196 + (i % 2) * 44)
 			if state == "say" and hop > 0.0 and i == who and hurt < 0: c += Vector2(sin(hop / 0.45 * PI) * 46, -sin(hop / 0.45 * PI) * 20)
