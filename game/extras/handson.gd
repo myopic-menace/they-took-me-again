@@ -286,43 +286,17 @@ class Rig extends Hands:
 		var low := clampf(0.42 - h.y, 0.0, 0.42) * 70.0 if part == 1 else 0.0 # he's down on his knees
 		var up := clampf(h.y - 0.75, 0.0, 0.25) * 60.0 if part == 1 else 0.0 # and on his toes
 		var lean := h.x * 0.42 if part == 1 else 0.0
-		var hip := foot + Vector2(lean * 26.0, -34 + low - up)
 		var stick_out := clampf((absf(h.x) - 0.35) * 1.8, 0.0, 1.0) if part == 1 else 0.0
 		var way := signf(h.x) if h.x != 0.0 else 1.0
 		var shaky := Vector2(sin(t * 34.0), 0) * (1.6 if stick_out > 0.5 else 0.0)
 		# one leg to stand on, and one that's gone somewhere by itself
-		draw_line(hip + Vector2(way * 10, 0), foot + Vector2(way * 12, 0), Color("c89a80") if him() else skin.darkened(0.15), 12)
-		draw_line(foot + Vector2(way * 12 - 7, 0), foot + Vector2(way * 12 + 9, 0), Color("6a4a30"), 8)
-		var toe := (foot + Vector2(-way * 13, 0)).lerp(hip + Vector2(-way * 92, 2), stick_out) + shaky
-		draw_line(hip + Vector2(-way * 10, 0), toe, Color("c89a80") if him() else skin.darkened(0.15), 12)
-		draw_line(toe + Vector2(0, -8 * stick_out), toe + Vector2(-way * 3, 8 * stick_out + 1), Color("6a4a30"), 9)
-		var body := hip + Vector2(lean * 22.0, -28)
-		draw_set_transform(body, lean * 0.7)
-		Net.Pic._oval(self, Vector2.ZERO, Vector2(40, 38), coat)
-		Net.Pic._oval(self, Vector2(0, 3), Vector2(24, 29), shirt)
-		draw_set_transform(Vector2.ZERO)
-		var chest := body + Vector2(lean * 20.0, -20)
-		var off := chest + Vector2(-way * (62 + 16 * stick_out), -4 - 26 * stick_out + low) + shaky
-		draw_line(chest + Vector2(-way * 26, 2), off, coat, 13)
-		draw_circle(off, 9, skin)
-		draw_line(chest + Vector2(signf(to.x - chest.x) * 22, 0), to, coat, 13)
-		var head := chest + Vector2(lean * 26.0, -36)
-		draw_set_transform(head, lean * 0.6, Vector2.ONE * 1.25)
-		draw_circle(Vector2.ZERO, 20, skin)
-		if him(): Net.Pic._oval(self, Vector2(0, 14), Vector2(16, 9), Color("6a4a2c"))
-		var look := (to - head).limit_length(2.6)
-		for q: float in [-1.0, 1.0]:
-			draw_circle(Vector2(q * 8, -2), 6, Color.WHITE if him() else Color("1a1a20"))
-			draw_circle(Vector2(q * 8, -2) + look, 2.5, Color.BLACK if him() else Color.WHITE)
-			if him(): draw_circle(Vector2(q * 8, -2), 6.5, Color("20202a"), false, 2)
-		if part == 1 and (near() or stick_out > 0.6): Net.Pic._oval(self, Vector2(3, 13), Vector2(4, 5), Color("e0788a")) # his tongue's out. It helps
-		Net.Pic._oval(self, Vector2(0, -14), Vector2(28, 5), Color("26242a"))
-		draw_rect(Rect2(-15, -30, 30, 15), Color("26242a"))
-		draw_rect(Rect2(-15, -19, 30, 4), Color("5a3a3a"))
-		draw_set_transform(Vector2.ZERO)
+		var o_ := {"tip": lean * 0.5, "crouch": low / 30.0, "knee": stick_out, "face": way * 0.6 if absf(h.x) > 0.15 else 0.0, "walk": 0.0, "gape": 0.5 if part == 1 and (near() or stick_out > 0.6) else 0.0}
+		o_["left" if way < 0.0 else "right"] = to
+		var arm := foot + Vector2(way * 15.0, -84 + low * 0.7 - up * 0.6) # the hanger's on the end of a broom
+		if part == 1 and arm.distance_to(to) > 62.0: draw_line(arm + (to - arm).limit_length(50.0), to, Color("a8824a"), 5)
+		Dolls.draw(self, "Norb" if him() else o.who, foot + Vector2(0, -up * 0.6) + shaky, 0.98, o_)
 		# the hanger
 		var c := Color("d8d8e0")
-		draw_circle(to, 9, skin)
 		draw_polyline([to + Vector2(0, -8), to + Vector2(-36, 12), to + Vector2(36, 12), to + Vector2(0, -8), to + Vector2(0, -18), to + Vector2(9, -25), to + Vector2(3, -32)], c, 4)
 		if part == 1:
 			var k := close()

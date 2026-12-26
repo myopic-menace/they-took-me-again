@@ -331,17 +331,8 @@ class Late extends Mini:
 
 	## From the side, with his hands up to his mouth.
 	func _norb(c: Vector2) -> void:
-		var up := 4.0 if clock > -0.2 and clock < 0.5 else 0.0
-		draw_rect(Rect2(c + Vector2(-24, -86), Vector2(48, 78)), Color("2a2a2e"))
-		draw_rect(Rect2(c + Vector2(-18, -8), Vector2(36, 26)), Color("4a4a54"))
-		draw_circle(c + Vector2(2, -104 - up), 23, Color("e8bf9c"))
-		draw_rect(Rect2(c + Vector2(-16, -106 - up), Vector2(30, 24)), Color("8a5a34"))
-		draw_circle(c + Vector2(4, -104 - up), 17, Color("e8bf9c"))
-		draw_line(c + Vector2(-8, -72), c + Vector2(30, -96 - up), Color("2a2a2e"), 13)
-		draw_circle(c + Vector2(31, -97 - up), 8, Color("e8bf9c"))
-		draw_rect(Rect2(c + Vector2(-34, -124 - up), Vector2(70, 7)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-21, -146 - up), Vector2(44, 24)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-21, -130 - up), Vector2(44, 6)), Color("8a2f38"))
+		var up := clock > -0.2 and clock < 0.5
+		Dolls.draw(self, "Norb", c + Vector2(0, 14), 1.05, {"face": 1.0, "turn": 40.0, "walk": 0.0, "gape": 1.0 if up else 0.0, "bend": Vector3(0.15 if up else 0.0, 0, 0), "left": c + Vector2(4, -88), "right": c + Vector2(32, -92)} if up else {"face": 1.0, "turn": 40.0, "walk": 0.0})
 
 
 # ================================================================ a shift on the horn
@@ -493,15 +484,11 @@ class Shift extends Mini:
 
 	func _them(c: Vector2) -> void:
 		var coat := [Color("d8763a"), Color("8a5ab0"), Color("4a8a5a"), Color("3a5a9a"), Color("1c1c20")][n] as Color
-		var low := 14.0 if n == 3 else 0.0
-		draw_rect(Rect2(c + Vector2(-16, -44 + low), Vector2(32, 44 - low)), coat)
-		draw_circle(c + Vector2(0, -58 + low), 15, Color("e4b898"))
-		draw_rect(Rect2(c + Vector2(-15, -75 + low), Vector2(30, 9)), [Color("e8e0cc"), Color("d8a03a"), Color("8a5a34"), Color("3a2a20"), Color("e0c070")][n])
-		draw_circle(c + Vector2(6, -55 + low), 5.0 if now == Now.THEM and over_(clock) >= 0 else 2.0, Color("5a2018"))
-		if n == 3:
-			draw_rect(Rect2(c + Vector2(34, -50), Vector2(26, 50)), Color("e8e8f0"))
-			draw_circle(c + Vector2(47, -62), 13, Color("e4b898"))
-			draw_circle(c + Vector2(47, -70), 12, Color("a8482a"))
+		var hair := [Color("e8e0cc"), Color("d8a03a"), Color("8a5a34"), Color("3a2a20"), Color("e0c070")][n] as Color
+		var open_ := 1.0 if now == Now.THEM and over_(clock) >= 0 else 0.0
+		Dolls.draw(self, "Brad" if n == 4 else Dolls.stranger(coat, Color("e4b898"), hair), c, 0.62, {"face": 1.0, "walk": 0.0, "gape": open_, "crouch": 0.9 if n == 3 else 0.0})
+		if n == 3: Dolls.draw(self, Dolls.stranger(Color("e8e8f0"), Color("e4b898"), Color("a8482a")), c + Vector2(47, 0), 0.6, {"face": -1.0, "walk": 0.0})
+
 
 	func _horn(c: Vector2) -> void:
 		var shake := Vector2(sin(t * 60.0), cos(t * 50.0)) * (2.0 if on and now == Now.ME else 0.0)

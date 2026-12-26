@@ -705,22 +705,12 @@ class Swallow extends Mini:
 		draw_rect(Rect2(r.position + Vector2(0, 330), Vector2(840, 90)), Color("18131f"))
 		var q := r.position + Vector2(230, 200) # Rex, pleased with himself
 		var bob := sin(t * 9) * 3 if bad() else 0.0
-		draw_rect(Rect2(q + Vector2(-62, 70), Vector2(124, 96)), Color("b89a60")); draw_colored_polygon(PackedVector2Array([q + Vector2(-34, 62), q + Vector2(34, 62), q + Vector2(6, 100)]), Color("c8382e"))
-		draw_circle(q + Vector2(0, bob), 58, Color("d89a68")); draw_circle(q + Vector2(-4, -42 + bob), 50, Color("e8e8ec")); draw_circle(q + Vector2(0, 4 + bob), 50, Color("d89a68"))
-		for sx: float in [-1.0, 1.0]: draw_circle(q + Vector2(sx * 18, -6 + bob), 6, Color.BLACK)
-		draw_rect(Rect2(q + Vector2(-20, 24 + bob), Vector2(40, 6 + absf(sin(t * 11)) * 14 if bad() else 7.0)), Color("ffffff"))
+		Dolls.bust(self, "Rex Verity", q + Vector2(0, bob), 52.0, {"face": 1.0, "turn": 16.0, "talk": bad(), "clip": Rect2(r.position, Vector2(840, 340))})
 		var p := r.position + Vector2(610, 200) # and him, not
 		var held := Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		var hot := maxf(urge, 1.0 - air)
 		var j := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * urge * 6.0
-		var skin := Color("ecc4aa").lerp(Color("e8584a") if urge > 1.0 - air else Color("9a7ad0"), hot * 0.8)
-		draw_circle(p + Vector2(0, 130), 84, Color("2b2a30")); draw_circle(p + j, 62 + hot * 8, skin); draw_circle(p + j + Vector2(0, 46), 42, Color("6a4a2c")); draw_circle(p + j + Vector2(0, 26), 42, skin)
-		if not Worn.on(self, p + j + Vector2(0, -42), 184): draw_rect(Rect2(p + j + Vector2(-92, -56), Vector2(184, 14)), Color("2a2830")); draw_rect(Rect2(p + j + Vector2(-50, -108 - urge * 12), Vector2(100, 54)), Color("2a2830"))
-		for sx: float in [-1.0, 1.0]:
-			draw_circle(p + j + Vector2(sx * 24, -10), 17, Color("20202a")); draw_circle(p + j + Vector2(sx * 24, -10), 14, Color.WHITE); draw_circle(p + j + Vector2(sx * 24 - 6, -10), 5, Color.BLACK)
-		if burst > 0.0: draw_circle(p + j + Vector2(0, 32), 19, Color("5a1a20"))
-		elif held: draw_line(p + j + Vector2(-20, 32), p + j + Vector2(20, 32), Color("5a1a20"), 5)
-		else: draw_arc(p + j + Vector2(0, 38), 13, PI * 1.15, PI * 1.85, 10, Color("5a1a20"), 4)
+		Dolls.bust(self, Dolls.him_flushed(Color("e8584a") if urge > 1.0 - air else Color("9a7ad0"), hot * 0.8), p + j, 58 + hot * 9, {"gaze": Vector2(-0.3, 0), "lids": 1.0, "gape": 1.0 if burst > 0.0 else 0.0 if held else 0.3, "clip": Rect2(r.position, Vector2(840, 340))})
 		if clock > 0.4 or burst > 0.0:
 			var mine := burst > 0.0
 			var f := Rect2(r.position + Vector2(420 if mine else 30, 18), Vector2(390 if mine else 430, 50))
@@ -778,14 +768,10 @@ class Telly extends Mini:
 			"norb":
 				draw_rect(r, Color("24140e"))
 				var p := m + Vector2(0, 10)
-				_bust(r, p + Vector2(0, 230), 180, Color("15141a")); draw_circle(p, 110 * z, Color("c89a80")); draw_circle(p + Vector2(0, 80), 76 * z, Color("4a3018")); draw_circle(p + Vector2(0, 40), 78 * z, Color("c89a80")); draw_rect(Rect2(p + Vector2(-165, -112) * z, Vector2(330, 24) * z), Color("17161c")); draw_rect(Rect2(p + Vector2(-90, -205) * z, Vector2(180, 96) * z), Color("17161c"))
-				for sx: float in [-1.0, 1.0]: draw_circle(p + Vector2(sx * 44, -20), 32, Color("17161c")); draw_circle(p + Vector2(sx * 44, -20), 27, Color.WHITE); draw_circle(p + Vector2(sx * 44 + sin(since * 6) * 8, -20), 8, Color.BLACK)
-				draw_circle(p + Vector2(0, 56), 14 + absf(sin(since * 8)) * 12, Color("4a1418"))
+				Dolls.bust(self, "Norb", p, 104 * z, {"lids": 1.0, "gaze": Vector2(sin(since * 6) * 0.2, 0), "gape": 0.4 + absf(sin(since * 8)) * 0.6, "tint": Color(0.86, 0.72, 0.62), "clip": r})
 			"steve":
 				draw_rect(r, Color("2a3a2a"))
-				_bust(r, m + Vector2(0, 260), 190, Color("b09a70")); draw_circle(m, 105 * z, Color("a48cc4")); draw_rect(Rect2(m + Vector2(-135, -96) * z, Vector2(270, 18) * z), Color("201a18")); draw_circle(m + Vector2(0, -110) * z, 66 * z, Color("201a18"))
-				for sx: float in [-1.0, 1.0]: draw_circle(m + Vector2(sx * 42, -10), 28, Color.WHITE); draw_circle(m + Vector2(sx * 42, -10), 9, Color.BLACK)
-				draw_rect(Rect2(m + Vector2(-46, 40), Vector2(92, 14)), Color("3a2418"))
+				Dolls.bust(self, "Regular Steve", m, 104 * z, {"clip": r})
 			"ida":
 				draw_rect(r, Color("3a2030"))
 				for i in 9: var x := r.position.x + 60 + i * 75; draw_circle(Vector2(x, m.y + 60), 24, Color("e0b090")); draw_colored_polygon(PackedVector2Array([Vector2(x - 28, m.y + 48), Vector2(x + 28, m.y + 48), Vector2(x, m.y - 60)]), Color("c8382e")); draw_rect(Rect2(x - 26, m.y + 80, 52, 60), Color("3a5a8a"))
@@ -793,9 +779,8 @@ class Telly extends Mini:
 			"lane":
 				draw_rect(r, Color("0e0c14")); draw_rect(Rect2(m + Vector2(-90, -150) * z, Vector2(180, 320) * z), Color("4a3a2a")); draw_circle(m + Vector2(64, 20) * z, 10, Color("d8b050")); middle(m + Vector2(0, -60), "13", int(76 * z), Color("e8d8a0"), Kit.bold)
 			"rex":
-				draw_rect(r, Color("1a1430")); _bust(r, m + Vector2(0, 260), 190, Color("b89a60")); draw_circle(m + Vector2(-6, -60) * z, 100 * z, Color("e8e8ec")); draw_circle(m + Vector2(0, 14) * z, 98 * z, Color("d89a68")); draw_colored_polygon(PackedVector2Array([m + Vector2(-70, 110), m + Vector2(70, 110), m + Vector2(12, 190)]), Color("c8382e"))
-				for sx: float in [-1.0, 1.0]: draw_circle(m + Vector2(sx * 38, 0), 11, Color.BLACK); draw_line(m + Vector2(sx * 60, -34), m + Vector2(sx * 20, -26), Color("c8c8cc"), 9)
-				draw_line(m + Vector2(-26, 58), m + Vector2(26, 54), Color("6a2a20"), 7)
+				draw_rect(r, Color("1a1430"))
+				Dolls.bust(self, "Rex Verity", m, 104 * z, {"nod": -0.08, "clip": r})
 		draw_rect(Rect2(r.position + Vector2(0, 396), Vector2(720, 86)), Color("a8241c")); draw_rect(Rect2(r.position + Vector2(0, 390), Vector2(720, 6)), Color.WHITE)
 		text(r.position + Vector2(20, 432), q[1], 32, Color.WHITE, Kit.bold); text(r.position + Vector2(20, 468), q[2], 25, Color("ffe8c0"))
 		for y in range(0, 520, 4): draw_rect(Rect2(r.position + Vector2(0, y), Vector2(720, 1)), Color(0, 0, 0, 0.22))
@@ -803,12 +788,6 @@ class Telly extends Mini:
 			for i in 90: draw_rect(Rect2(r.position + Vector2(randf() * 680, randf() * 510), Vector2(40, 6)), Color(1, 1, 1, randf() * 0.6))
 
 	## Somebody's shoulders, as far down as the screen goes, and not out over the front of the set.
-	func _bust(r: Rect2, at: Vector2, big: float, c: Color) -> void:
-		var low := asin(clampf((r.end.y - at.y) / big, 0.0, 1.0))
-		var l := PackedVector2Array()
-		for i in 33: l.append(at + Vector2.from_angle(lerpf(PI - low, TAU + low, i / 32.0)) * big)
-		draw_colored_polygon(l, c)
-
 	func _wood() -> StyleBoxFlat:
 		var b := StyleBoxFlat.new()
 		b.bg_color = Color("6a452a"); b.set_corner_radius_all(26); b.set_border_width_all(6); b.border_color = Color("43290f")

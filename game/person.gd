@@ -27,6 +27,7 @@ var lift := -1.0 # how far up and out his arms are, 0 to 1
 var nod := 0.0 # how far his chin's gone down
 var reach: Array = [null, null] # where in the world his hands are: his arms go there, and stretch if they have to
 var crouch := 0.0 # how far down on his knees he is, 0 to 1
+var knee := 0.0 # and how far up his left knee is, on its own
 var bend := Vector3.ZERO # and which way he's leaning (x is forward, z is to the side)
 var gaze := Vector2.ZERO # where his head's turned, sideways and down. ZERO is his own business
 var gape := -1.0 # how wide his mouth is, 0 to 1. Below 0 it's his own business
@@ -1232,6 +1233,7 @@ func _process(dt: float) -> void:
 	if gaze != Vector2.ZERO:
 		head.y = gaze.x
 		head.x += gaze.y
+	if knee > 0.0: l0.x -= 1.2 * knee; s0.x += 1.9 * knee
 	if crouch > 0.0:
 		hip.y -= 0.36 * crouch
 		l0.x -= 1.15 * crouch; l1.x -= 1.15 * crouch; s0.x += 2.05 * crouch; s1.x += 2.05 * crouch

@@ -665,20 +665,9 @@ class Dinner extends Mini:
 		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 190)), Color("64423e"))
 		var l: Dictionary = G.looks.get(who, Mlady.LOOKS.get(who, {}))
 		var c := a + Vector2(440, 176) # across the table
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-86, 96), c + Vector2(-54, 46), c + Vector2(54, 46), c + Vector2(86, 96)]), Color(l.get("dress", l.get("top", "8a8a8a"))))
-		draw_circle(c + Vector2(0, -8), 56, Color(l.get("hair", "3a3030"))); draw_circle(c, 50, Color(l.get("skin", "d8a888")))
-		draw_arc(c + Vector2(0, -6), 47, PI + 0.25, TAU - 0.25, 20, Color(l.get("hair", "3a3030")), 13)
-		if l.get("beard", "") == "full": draw_arc(c + Vector2(0, 8), 40, 0.2, PI - 0.2, 20, Color(l.hair), 20)
-		if l.get("beard", "") == "tache": draw_line(c + Vector2(-18, 15), c + Vector2(18, 15), Color(l.hair), 9)
-		if l.has("hat_c"): draw_rect(Rect2(c + Vector2(-52, -52), Vector2(104, 26)), Color(l.hat_c)); draw_rect(Rect2(c + Vector2(-62, -30), Vector2(124, 7)), Color(l.hat_c).darkened(0.3))
 		var shut := fmod(t, 3.7) < 0.12 or (who == "Philippa" and fmod(t, 6.0) < 1.4 and smile <= 0.0)
-		for z: float in [-18.0, 18.0]:
-			if shut: draw_line(c + Vector2(z - 7, -4), c + Vector2(z + 7, -4), Color("1c1a1c"), 3)
-			else: draw_circle(c + Vector2(z, -4), 5, Color("1c1a1c"))
-			if l.has("glasses"): draw_arc(c + Vector2(z, -4), 14, 0, TAU, 18, Color(l.glasses), 3)
-		if smile > 0.0: draw_arc(c + Vector2(0, 12), 20, 0.15, PI - 0.15, 16, Color("7a2a2a"), 6); draw_arc(c, 68, -PI / 2, -PI / 2 + TAU * smile / Shower.by(2.8, 1.9), 40, Color("ffc8e0"), 5)
-		elif mood > 0.4: draw_arc(c + Vector2(0, 8), 18, 0.7, PI - 0.7, 12, Color("7a2a2a"), 4)
-		else: draw_line(c + Vector2(-11, 26), c + Vector2(11, 28), Color("7a2a2a"), 4)
+		Dolls.bust(self, l if not l.is_empty() else Cast.look(who), c, 50.0, {"lids": 0.0 if shut else 1.0, "nod": 0.0 if mood > 0.4 or smile > 0.0 else 0.15, "clip": Rect2(a + Vector2(2, 58), Vector2(876, 211))})
+		if smile > 0.0: draw_arc(c + Vector2(0, 18), 21, 0.15, PI - 0.15, 16, Color("7a2a2a"), 7); draw_arc(c, 84, -PI / 2, -PI / 2 + TAU * smile / Shower.by(2.8, 1.9), 40, Color("ffc8e0"), 5)
 		draw_rect(Rect2(a + Vector2(2, 268), Vector2(876, 210)), Color("d0c4ac")); draw_rect(Rect2(a + Vector2(2, 268), Vector2(876, 8)), Color("a8443a"))
 		var b := a + Vector2(440, 326) # the soup
 		draw_circle(b, 44, Color("f0ece0")); draw_circle(b, 35, Color("c8783a").lerp(Color("8a4a2a"), 1.0 - m[1])); draw_line(b + Vector2(30, -4), b + Vector2(92, -34 + (sin(t * 8) * 12 if on == 1 else 0.0)), Color("a8b0b4"), 7)

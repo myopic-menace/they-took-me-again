@@ -184,17 +184,8 @@ class Desk extends ShJob:
 		var hair := Color(["3a2a22", "8a8480", "b86a3a", "26242a", "d8b070"][k * 3 % 5])
 		var she: bool = WvWard.PEOPLE[k][1].contains("She") or WvWard.PEOPLE[k][1].contains("Her") or WvWard.PEOPLE[k][1].contains("PURSE") or WvWard.PEOPLE[k][1].contains("jeans")
 		var bob := sin(t * 2.0) * 2.0
-		if she: draw_circle(c + Vector2(0, 2 + bob), 47, hair)
-		draw_rect(Rect2(c + Vector2(-56, 50), Vector2(112, 70)), Color(TOPS[k % 6]))
-		draw_circle(c + Vector2(-56, 66), 16, Color(TOPS[k % 6]))
-		draw_circle(c + Vector2(56, 66), 16, Color(TOPS[k % 6]))
-		draw_rect(Rect2(c + Vector2(-12, 30), Vector2(24, 26)), skin.darkened(0.1))
-		draw_circle(c + Vector2(0, bob), 40, skin)
-		draw_arc(c + Vector2(0, bob - 2), 36, PI * 1.05, PI * 1.95, 20, hair, 16.0)
-		for x: float in [-14.0, 14.0]:
-			draw_circle(c + Vector2(x, bob), 7, Color.WHITE)
-			draw_circle(c + Vector2(x + sin(t * 0.7) * 2.0, bob + 1), 3.6, Color("26282e"))
-		draw_line(c + Vector2(-10, 20 + bob), c + Vector2(10, 20 + bob + (k % 3 - 1) * 3), Color("6a3a34"), 3.0)
+		Dolls.bust(self, {"skin": skin.to_html(false), "hair": hair.to_html(false), "hair_style": ["long", "bun", "waves"][k % 3] if she else ["short", "messy", "ring"][k % 3], "beard": "" if she or k % 2 else "tache", "top": TOPS[k % 6], "belly": [0.0, 0.5, 0.3][k % 3]},
+			c + Vector2(0, bob), 35.0, {"gaze": Vector2(sin(t * 0.7) * 0.12, 0), "clip": Rect2(c + Vector2(-150, -120), Vector2(300, 236))})
 		_prop(c + Vector2(0, bob), k, skin)
 
 	## The thing that gives them away.

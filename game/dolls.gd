@@ -14,7 +14,7 @@ const UNIT := 75.0 # how many dots a meter is, at 1.0
 const NEAR := Vector2(1.5, 1.2) # and close up: how much of him is in the picture
 const FACE := 0.165 # a face, from the middle to the side
 
-static var _views := {} # which game -> {what they look like and do: [view, person, picture, where they last stood, when]}
+static var _views := {} # which game -> {what they look like and do: [view, person, picture, where they last stood, when, where the face is, how big, how tall]}
 
 
 ## Somebody in a crowd. The same colors are always the same person.
@@ -41,10 +41,17 @@ static func him_without(what: Array) -> Dictionary:
 	return l
 
 
+## Him, gone some of the way to another color. It's in a few steps, so that he isn't made again for every one there is.
+static func him_flushed(to: Color, how: float) -> Dictionary:
+	var l := him()
+	how = snappedf(clampf(how, 0.0, 1.0), 0.2)
+	return l if how <= 0.0 else l.merged({"skin": Color(l.get("skin", "ecc4aa")).lerp(to, how).to_html(false)}, true)
+
+
 ## `who` is a name, or a look. In `o`, all optional: "face" (1.0 is to the right, -1.0 to the left, 0.0 is straight at us), "pose", "act" (person.gd's acting),
 ## "lids" and "lift" and "nod" (person.gd), "talk" (his mouth's going), "tip" (radians), "turn" (degrees, instead of face), "walk" (meters a second, or he works it
 ## out from where he was), "slot" (when two of the same person do different things), "left" and "right" (where that hand is, in the drawing: left is the one
-## on the left of the picture), "crouch", "bend", "gaze" and "gape" (person.gd), "tint" (all of
+## on the left of the picture), "knee", "crouch", "bend", "gaze" and "gape" (person.gd), "tint" (all of
 ## him, a color), "clip" (a Rect2 he doesn't stick out of).
 static func draw(c: CanvasItem, who: Variant, foot: Vector2, k := 1.0, o := {}) -> void: _put(c, who, foot, UNIT * k, o, false)
 
@@ -63,20 +70,28 @@ static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictio
 	var mine: Dictionary = _of(c)
 	var key := "%s %s %s %s" % [str(look).hash(), pose, o.get("slot", ""), near]
 	var d: Array = mine.get(key, [])
-	if d.is_empty():
+	var fresh := d.is_empty()
+	if fresh:
 		d = _make(c, look, pose, near)
 		mine[key] = d
+	if near: u /= d[7]
 	var v: SubViewport = d[0]
 	var p: Person = d[1]
 	# two of the screen's dots to one of his, as it is outdoors
 	var tall := int(clampf(snappedf(size.y * u / 2.0 * c.get_global_transform_with_canvas().get_scale().y, 24.0), 48.0, 480.0))
-	if v.size.y != tall: v.size = Vector2i(roundi(tall * size.x / size.y), tall)
+	var now := Engine.get_process_frames()
+	if now > d[4]: # it's the size of the biggest there was of him last time, if there are a few
+		if d[6] == 0: d[6] = tall
+		if v.size.y != d[6]: v.size = Vector2i(roundi(d[6] * size.x / size.y), d[6])
+		d[6] = tall
+	else: d[6] = maxi(d[6], tall)
 	p.rotation_degrees.y = turn
 	p.lids = o.get("lids", -1.0)
 	p.lift = o.get("lift", -1.0)
 	p.nod = o.get("nod", 0.0)
 	p.act = o.get("act", "")
 	p.crouch = o.get("crouch", 0.0)
+	p.knee = o.get("knee", 0.0)
 	p.gape = o.get("gape", -1.0)
 	var way := -1.0 if face < 0.0 else 1.0
 	var lean: Vector3 = o.get("bend", Vector3.ZERO)
@@ -84,16 +99,16 @@ static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictio
 	var gaze: Vector2 = o.get("gaze", Vector2.ZERO)
 	p.gaze = Vector2(gaze.x * way, gaze.y)
 	p.reach = [null, null]
+	var back := absf(turn) > 90.0 # his left's on our left, then
 	for side in 2:
 		var h: String = ["left", "right"][side]
 		if not o.has(h): continue
 		var q: Vector2 = ((o[h] as Vector2) - foot).rotated(-float(o.get("tip", 0.0))) / u
 		var y: float = d[5] - q.y if near else 1000.0 - q.y
-		p.reach[side if way > 0.0 else 1 - side] = Vector3(q.x * way, y, 0.2)
+		p.reach[side if way > 0.0 != back else 1 - side] = Vector3(q.x * way, y, -0.2 if back else 0.2)
 	if o.get("talk", false): p.talking = 0.1
-	var now := Engine.get_process_frames()
 	if o.has("walk"): p.speed = o.walk
-	elif now > d[4]:
+	elif now > d[4] and not fresh:
 		var dt: float = maxf(0.001, c.get_process_delta_time() * (now - int(d[4])))
 		var went := absf(foot.x - float(d[3])) / u / dt
 		p.speed = lerpf(p.speed, 0.0 if went < 0.15 or went > 9.0 else clampf(went, 0.8, 3.2), 0.25)
@@ -140,9 +155,17 @@ static func _dots(v: SubViewport) -> CanvasTexture: # it stays in dots, and the 
 static func _of(c: CanvasItem) -> Dictionary:
 	var id := c.get_instance_id()
 	if not _views.has(id):
-		for i: int in _views.keys(): if not is_instance_id_valid(i): _views.erase(i)
 		_views[id] = {}
+		c.tree_exiting.connect(_gone.bind(id), CONNECT_ONE_SHOT)
 	return _views[id]
+
+
+## The pictures go before what's in them does, or the engine grumbles.
+static func _gone(id: int) -> void:
+	var l: Dictionary = _views.get(id, {})
+	_views.erase(id)
+	for d: Array in l.values():
+		if is_instance_valid(d[0]): d[0].queue_free()
 
 
 static func _make(c: CanvasItem, look: Dictionary, pose: String, near := false) -> Array:
@@ -174,4 +197,4 @@ static func _make(c: CanvasItem, look: Dictionary, pose: String, near := false) 
 	var mid := Vector3(0, face - NEAR.y * 0.08 if near else 1000.0 + HIGH / 2 - LOW, 0)
 	cam.size = NEAR.y if near else HIGH
 	cam.look_at_from_position(mid + Vector3(0, 0.6, 6), mid)
-	return [v, p, _dots(v), 0.0, Engine.get_process_frames(), face]
+	return [v, p, _dots(v), 0.0, Engine.get_process_frames() - 1, face, 0, p.scale.y]

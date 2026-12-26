@@ -331,32 +331,19 @@ class Inspection extends Mini:
 		draw_rect(Rect2(a + Vector2(24, 360), Vector2(440, 48)), Color("5a5e60"))
 		draw_rect(Rect2(a + Vector2(110, 372), Vector2(268, 9)), Color("e8c83a")) # the line
 		var c := a + Vector2(244, 230 + (6 if now == 1 else 0))
-		var coat := Color("22222a")
-		var skin := Color("e8b898")
 		for x: float in [-26.0, 26.0]: # feet, and brake lights
-			draw_rect(Rect2(c + Vector2(x - 13, 104), Vector2(26, 34)), Color("c8c4ba"))
-			draw_rect(Rect2(c + Vector2(x - 19, 134 - (6 if now == 1 else 0)), Vector2(38, 12)), Color("8a5a3a"))
 			if now == 1: draw_circle(c + Vector2(x * 2.2, 92), 11, Color("ff4a3a"))
+		var o_ := {"walk": 0.0, "lids": 1.0, "gape": 1.0 if now == 0 else 0.0, "crouch": 0.25 if now == 1 else 0.0}
+		if now == 2: o_["left"] = c + Vector2(-132, -6)
+		if now == 3: o_["right"] = c + Vector2(132, -6)
+		Dolls.draw(self, "Norb", c + Vector2(0, 142), 1.95, o_)
 		for q: Array in [[-1.0, 2], [1.0, 3]]: # an arm goes out, and it blinks
 			var out: bool = now == q[1]
-			var hand: Vector2 = c + (Vector2(q[0] * 138, -6) if out else Vector2(q[0] * 70, 78))
-			draw_line(c + Vector2(q[0] * 42, 0), hand, coat, 27)
-			draw_circle(hand, 13, skin)
+			var hand := c + Vector2(q[0] * 138, -6)
 			if out and fmod(show, 0.24) > 0.1: draw_circle(hand + Vector2(q[0] * 22, 0), 13, UI.AMBER)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-52, -26), c + Vector2(52, -26), c + Vector2(74, 110), c + Vector2(-74, 110)]), coat)
-		draw_circle(c + Vector2(0, -56), 40, skin)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-37, -46), c + Vector2(37, -46), c + Vector2(22, -14), c + Vector2(-22, -14)]), Color("a8623a"))
-		if now == 0: draw_circle(c + Vector2(0, -38), 13, Color("5a2020"))
-		else: draw_line(c + Vector2(-9, -37), c + Vector2(9, -37), Color("5a2020"), 3)
-		for x: float in [-17.0, 17.0]:
-			draw_circle(c + Vector2(x, -64), 15, Color("1c1c20"))
-			draw_circle(c + Vector2(x, -64), 12, Color("dff0ec"))
-			draw_circle(c + Vector2(x, -64), 4, Color("1c1c20"))
+		for x: float in [-9.0, 9.0]: # they're for the rain
 			var w := sin(show * 24.0) * 0.9 if now == 4 else -1.35
-			draw_line(c + Vector2(x, -52), c + Vector2(x, -52) + Vector2(sin(w), -cos(w)) * 22, Color("6a7078"), 3)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-34, -86), c + Vector2(-26, -122), c + Vector2(26, -122), c + Vector2(34, -86)]), Color("34323c"))
-		draw_rect(Rect2(c + Vector2(-34, -98), Vector2(68, 11)), Color("a83a34"))
-		draw_rect(Rect2(c + Vector2(-56, -88), Vector2(112, 9)), Color("34323c"))
+			draw_line(c + Vector2(x, -66), c + Vector2(x, -66) + Vector2(sin(w), -cos(w)) * 19, Color("8a9098"), 3)
 		if now == 0: text(c + Vector2(56, -58), "HONK", 30, UI.AMBER, Kit.bold)
 		for i in 5:
 			var r := _spot(i)

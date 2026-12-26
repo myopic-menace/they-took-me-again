@@ -377,6 +377,8 @@ class Books extends Lock:
 
 
 class Liars extends Lock:
+	const SAT := [{"skin": "e8c4ac", "hair": "26242c", "beard": "tache", "top": "f0ece0", "coat": "1c1c24", "tie": "8a2f36"}, {"skin": "d8a488", "hair": "d8d4cc", "hair_style": "bun", "dress": "a85a7a", "glasses": "16161a", "jowl": 0.5},
+		{"skin": "8a5c40", "hair": "7a4a2a", "beard": "full", "top": "2a4a7a", "hat": "cap", "hat_c": "f0ece0"}, {"skin": "e8c4ac", "hair": "26242c", "beard": "tache", "top": "f0ece0", "coat": "1c1c24", "tie": "8a2f36"}]
 	var at_ := 0
 
 	func move(d: Vector2i) -> void: at_ = posmod(at_ + d.x, 4)
@@ -399,13 +401,8 @@ class Liars extends Lock:
 			var r := Rect2(a + Vector2(62 + i * 196, 78), Vector2(168, 206))
 			draw_rect(r.grow(6), Color("c8a03a")); draw_rect(r, Color(["2a3a4a", "4a3a2a", "2a4a3a", "3a2a4a"][i]))
 			var c := r.position + Vector2(84, 92)
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-72, 114), c + Vector2(-46, 56), c + Vector2(46, 56), c + Vector2(72, 114)]), Color(["1c1c24", "a85a7a", "2a4a7a", "1c1c24"][i]))
-			draw_circle(c + Vector2(0, -8), 49, Color(["26242c", "d8d4cc", "7a4a2a", "26242c"][i])); draw_circle(c, 43, Color(["e8c4ac", "d8a488", "8a5c40", "e8c4ac"][i]))
-			for z: float in [-16.0, 16.0]: draw_circle(c + Vector2(z, -4), 4.5, Color("16161a"))
-			if i in [0, 3]: draw_line(c + Vector2(-20, 14), c + Vector2(20, 14), Color("26242c"), 7)
-			if i == 1: for z: float in [-16.0, 16.0]: draw_arc(c + Vector2(z, -4), 13, 0, TAU, 18, Color("16161a"), 3)
-			if i == 2: draw_rect(Rect2(c + Vector2(-50, -58), Vector2(100, 28)), Color("f0ece0")); draw_rect(Rect2(c + Vector2(-44, -32), Vector2(88, 7)), Color("16161a"))
-			if i == 3: draw_rect(Rect2(c + Vector2(30, -10), Vector2(4, 4)), Color("16161a"))
+			Dolls.bust(self, SAT[i], c, 41.0, {"clip": r, "lids": [0.6, 1.0, 1.0, 0.6][i]})
+			if i == 3: draw_rect(Rect2(c + Vector2(26, 12), Vector2(6, 6)), Color("16161a"))
 			if i == at_: draw_rect(r.grow(8), UI.GREEN, false, 5)
 			middle(r.position + Vector2(84, 242), LockGames.WHO[i], 20, Color("ffe08a"), Kit.bold)
 			draw_multiline_string(Kit.ui, r.position + Vector2(-10, 276), words(i), HORIZONTAL_ALIGNMENT_CENTER, 188, 22, 3, UI.TEXT)

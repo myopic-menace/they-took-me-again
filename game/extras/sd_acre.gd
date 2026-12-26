@@ -329,21 +329,7 @@ class Backs extends Mini:
 
 	## Looking at us, till he looks at them.
 	func _norb(c: Vector2) -> void:
-		var away := turned > 0.0
-		draw_rect(Rect2(c + Vector2(-46, -96), Vector2(92, 96)), Color("26262a"))
-		if not away:
-			draw_rect(Rect2(c + Vector2(-16, -96), Vector2(32, 96)), Color("5a7a8a"))
-			draw_circle(c + Vector2(0, -44), 7, Color("9ad8c8"))
-		draw_circle(c + Vector2(0, -122), 32, Color("e8bf9c") if not away else Color("7a4e2c"))
-		if not away:
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-31, -116), c + Vector2(31, -116), c + Vector2(22, -90), c + Vector2(0, -80), c + Vector2(-22, -90)]), Color("8a5a34"))
-			for x: float in [-12.0, 12.0]:
-				draw_circle(c + Vector2(x, -124), 10, Color("ffffff"))
-				draw_circle(c + Vector2(x, -124), 10, Color("1c1c20"), false, 3.0)
-				draw_circle(c + Vector2(x + sin(t * 1.7) * 4.0, -126), 3.5, Color("22201c"))
-		draw_rect(Rect2(c + Vector2(-48, -150), Vector2(96, 10)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-29, -184), Vector2(58, 36)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-29, -160), Vector2(58, 10)), Color("8a2f38"))
+		Dolls.bust(self, "Norb", c + Vector2(0, -120), 32.0, {"turn": 180.0 if turned > 0.0 else 0.0, "gaze": Vector2(sin(t * 1.7) * 0.15, -0.08), "clip": Rect2(c + Vector2(-160, -300), Vector2(320, 302))})
 
 
 # ================================================================ what it looks like

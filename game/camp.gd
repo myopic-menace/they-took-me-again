@@ -212,24 +212,9 @@ class Tip extends Mini:
 		else:
 			lose("THAT WAS A FROG. NEVER TIP TO A FROG." if fake > -0.4 and n > 0 else "TOO EAGER. HAVE SOME DIGNITY.")
 
-	func man(at: Vector2, side: float, robe: Color, tip: float, norb: bool) -> void:
-		var skin := Color("ecc4aa")
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-46, 20), at + Vector2(46, 20), at + Vector2(74, 190), at + Vector2(-74, 190)]), robe)
-		draw_circle(at + Vector2(0, -14), 34, skin)
-		if norb:
-			draw_circle(at + Vector2(0, 14), 27, Color("6a4a2c"))
-			draw_circle(at + Vector2(side * 4, -8), 27, skin)
-			for x: float in [-10.0, 14.0]: draw_arc(at + Vector2(side * x, -14), 9, 0, TAU, 14, Color("201e22"), 3)
-		else:
-			for x: float in [-9.0, 13.0]: draw_circle(at + Vector2(side * x, -14), 4, Color.BLACK)
-			draw_line(at + Vector2(side * -12, 6), at + Vector2(side * 16, 6), Color("8a8078"), 9)
-		var lift := Vector2(side * 26, -34) * tip
-		draw_set_transform(at + Vector2(0, -44) + lift, side * tip * 0.5)
-		if not norb or not Worn.on(self, Vector2(0, 6), 112): draw_line(Vector2(-56, 0), Vector2(56, 0), Color("2e2c34"), 12); draw_rect(Rect2(-32, -36, 64, 34), Color("2e2c34")); draw_rect(Rect2(-32, -12, 64, 9), Color("8a2f36"))
-		draw_set_transform(Vector2.ZERO)
-		var hand := at + Vector2(side * 44, -44) + lift if tip > 0.5 else at + Vector2(side * 56, 96)
-		draw_line(at + Vector2(side * 44, 40), hand, robe.darkened(0.15), 22)
-		draw_circle(hand, 13, skin)
+	func man(at: Vector2, side: float, who: Variant, tip: float) -> void:
+		var brim := at + Vector2(side * 58, -52)
+		Dolls.bust(self, who, at + Vector2(0, -6), 46.0, {"face": side, "turn": 24.0, "nod": tip * 0.45, "bend": Vector3(tip * 0.2, 0, 0), "right" if side > 0.0 else "left": (at + Vector2(side * 66, 110)).lerp(brim + Vector2(side * 8, 14) * tip, smoothstep(0.0, 0.7, tip))})
 
 	func _draw() -> void:
 		frame("THE CHALLENGE OF THE BRIM", "Wait for the owl. Then %s, to tip your hat." % Controls.key("use"))
@@ -254,8 +239,8 @@ class Tip extends Mini:
 			draw_circle(branch + Vector2(-30, -14), 16, Color("5a9a4a"))
 			for x: float in [-9.0, 9.0]: draw_circle(branch + Vector2(-30 + x, -30), 7, Color("e0e8a0"))
 			middle(branch + Vector2(0, -88), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
-		man(r.position + Vector2(170, 210), 1.0, Color("2b2a30"), mine, true)
-		man(r.position + Vector2(630, 210), -1.0, [Color("5a3a2a"), Color("2a4a4a"), Color("3a2250")][n], theirs, false)
+		man(r.position + Vector2(170, 210), 1.0, "Norb", mine)
+		man(r.position + Vector2(630, 210), -1.0, ["Brother Gerald", "Brother Len", "The Grand Brim"][n], theirs)
 		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
 		if Settings.large: draw_string(Kit.ui, r.position + Vector2(406, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 384, fit(Kit.ui, foe, 20, 380), UI.TEXT)
 		else: middle(r.position + Vector2(630, 400), foe, 20, UI.TEXT)

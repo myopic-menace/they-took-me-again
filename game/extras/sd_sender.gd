@@ -323,24 +323,9 @@ class Tongue extends Mini:
 		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("28303c"))
 		var held := down and gasp <= 0.0 and gap <= 0.0
 		var c := a + Vector2(236, 262) + (Vector2(randf_range(-2, 2), randf_range(-2, 2)) if held and air < 0.45 and Settings.jolts else Vector2.ZERO)
-		var skin := Color("ecc4aa").lerp(Color("c84a5a"), (1.0 - air) * 0.85)
 		var puff := (18.0 if held else 0.0) + (1.0 - air) * 14.0
-		draw_rect(Rect2(c + Vector2(-92, 118), Vector2(184, 28)), Color("22222a")) # his collar
-		draw_circle(c + Vector2(0, 34), 92, Color("7a5434")) # beard
-		draw_circle(c, 88, skin)
-		for x: float in [-1.0, 1.0]: draw_circle(c + Vector2(x * (58 + puff * 0.6), 34), 34 + puff, skin)
-		draw_rect(Rect2(c + Vector2(-124, -66), Vector2(248, 15)), Color("1e1e24"))
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-80, -62), c + Vector2(-66, -134), c + Vector2(-14, -122), c + Vector2(14, -122), c + Vector2(66, -134), c + Vector2(80, -62)]), Color("26262e"))
-		draw_rect(Rect2(c + Vector2(-79, -82), Vector2(158, 18)), Color("a83a34"))
-		for x: float in [-36.0, 36.0]:
-			draw_circle(c + Vector2(x, -18), 29, Color("f4f0e8"))
-			draw_arc(c + Vector2(x, -18), 29, 0, TAU, 32, Color("1c1818"), 6)
-			draw_circle(c + Vector2(x + (0.0 if held else 9.0), -18), 6 + (3.0 if urge > 0.6 else 0.0), Color("1c1818"))
-		draw_line(c + Vector2(-8, -18), c + Vector2(8, -18), Color("1c1818"), 6)
-		if out != "": draw_circle(c + Vector2(0, 62), 26, Color("5a1c20"))
-		elif held: draw_line(c + Vector2(-22, 62), c + Vector2(22, 62), Color("6a3a34"), 6)
-		else: draw_circle(c + Vector2(0, 62), 8 + urge * 12, Color("5a1c20"))
-		for x: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([c + Vector2(0, 30), c + Vector2(x * 26, 26), c + Vector2(x * 58, 44), c + Vector2(x * 30, 48), c + Vector2(0, 42)]), Color("2a1a12")) # and the mustache
+		Dolls.bust(self, Dolls.him_flushed(Color("c84a5a"), (1.0 - air) * 0.85), c + Vector2(0, -10), 80.0 + puff * 0.35, {"lids": 1.0, "gaze": Vector2(0.0 if held else 0.3, 0), "gape": 1.0 if out != "" else 0.0 if held else 0.15 + urge * 0.5, "clip": Rect2(a + Vector2(24, 62), Vector2(832, 346))})
+		for x: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([c + Vector2(0, 22), c + Vector2(x * 26, 18), c + Vector2(x * 58, 36), c + Vector2(x * 30, 40), c + Vector2(0, 34)]), Color("2a1a12")) # and the mustache
 		var box := Rect2(a + Vector2(424, 196), Vector2(404, 118)) # what's on its way out
 		var hot := UI.GREEN.lerp(Color("ff6a4a"), clampf(urge * 1.2, 0.0, 1.0))
 		draw_rect(box, Color("14181c"))

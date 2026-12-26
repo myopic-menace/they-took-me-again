@@ -860,6 +860,7 @@ class Sort extends Mini:
 
 
 class Heels extends Mini:
+	const TALL := 1.5 # so that he's 211 high, and eight sticks make it 248
 	## Eight paint sticks have to go under the Sheriff's heels while the man's reading the top of his tape. Hold to slide, let go when he hums.
 	enum Doing {UP, HUM, DOWN}
 	const NEED := 1.0 # seconds a stick
@@ -948,34 +949,15 @@ class Heels extends Mini:
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
 		middle(a + Vector2(416, 385), "\"Five foot eight.\"" if gone > 0.0 else COVER[(caught - 1) % 4] if told > 0.0 else ["He's reading the top.", "\"Hmmmm...\"", "He's looking down."][doing], 24, UI.GREEN if gone > 0.0 else [UI.TEXT, UI.AMBER, Color("ff8a78")][doing] if told <= 0.0 else UI.TEXT, Kit.hand)
 
-	func _sheriff(f: Vector2) -> void:
-		draw_rect(Rect2(f + Vector2(-32, -10), Vector2(30, 10)), Color("4a3020"))
-		draw_rect(Rect2(f + Vector2(4, -10), Vector2(30, 10)), Color("4a3020"))
-		draw_rect(Rect2(f + Vector2(-28, -92), Vector2(56, 84)), Color("6a5a40"))
-		draw_rect(Rect2(f + Vector2(-38, -168), Vector2(76, 80)), Color("b89a68"))
-		draw_rect(Rect2(f + Vector2(-38, -96), Vector2(76, 9)), Color("3a2a1c"))
-		draw_circle(f + Vector2(18, -146), 7, Color("e8c040"))
-		draw_circle(f + Vector2(0, -190), 21, Color("dca888"))
-		draw_rect(Rect2(f + Vector2(-12, -184), Vector2(24, 6)), Color("c8c4bc"))
-		for e: float in [-7.0, 7.0]: draw_circle(f + Vector2(e, -194), 2.4, Color("1c1a18"))
-		if told > 1.0: draw_line(f + Vector2(-12, -203), f + Vector2(-3, -200), Color("8a7a68"), 3)
+	func _sheriff(f: Vector2) -> void: # his hat's off, for this
+		Dolls.draw(self, Cast.look("Sheriff Buckley").merged({"hat": ""}, true), f, TALL, {"walk": 0.0, "nod": -0.05 if told > 1.0 else 0.0})
 
 	func _tape(f: Vector2, line_: float) -> void:
 		var down := doing == Doing.DOWN and gone <= 0.0
 		draw_line(Vector2(f.x - 70, f.y), Vector2(f.x - 70, f.y - 262), Color("f0d860"), 9)
 		draw_line(Vector2(f.x - 190, line_), Vector2(f.x - 60, line_), Color("c8402e"), 3)
 		text(Vector2(f.x - 56, line_ + 6), "5' 8\"", 19, Color("a83a34"), Kit.bold)
-		draw_rect(Rect2(f + Vector2(-22, -76), Vector2(44, 76)), Color("4a5a6a"))
-		draw_rect(Rect2(f + Vector2(-28, -156), Vector2(56, 84)), Color("d8c060"))
-		var h := f + Vector2(0, -176)
-		draw_circle(h, 20, Color("e0b090"))
-		draw_rect(Rect2(h + Vector2(-20, -21), Vector2(40, 10)), Color("6a5a48"))
-		var look := Vector2(-6, 7) if down else Vector2(-5, -5)
-		for e: float in [-9.0, 5.0]:
-			draw_arc(h + Vector2(e, 0) + look * 0.4, 6, 0, TAU, 14, Color("26242a"), 2)
-			draw_circle(h + Vector2(e, 0) + look * 0.8, 2, Color("1c1a18"))
-		draw_line(h + Vector2(-13, 11) + look * 0.3, h + Vector2(3, 11) + look * 0.3, Color("6a5a48"), 4)
-		draw_line(f + Vector2(-26, -140), Vector2(f.x - 70, f.y - 30 if down else line_ + 14), Color("d8c060"), 9)
+		Dolls.draw(self, Dolls.stranger(Color("d8c060"), Color("e0b090"), Color("6a5a48"), "", Color("4a5a6a")).merged({"beard": "tache", "glasses": "26242a", "hair_style": "ring"}, true), f, 1.4, {"face": -1.0, "turn": 30.0, "gaze": Vector2(-0.25, 0.4 if down else -0.2), "walk": 0.0, "left": Vector2(f.x - 68, f.y - 34 if down else line_ + 16), "crouch": 0.35 if down else 0.0})
 
 
 class StepBack extends Mini:

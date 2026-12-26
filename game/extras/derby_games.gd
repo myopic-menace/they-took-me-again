@@ -88,11 +88,10 @@ static func cart(on: CanvasItem, at: Vector2, c: Dictionary, q := {}, big := 1.7
 			on.draw_rect(Rect2(z * 50 - 9, -3, 18, 7), Color("e8e4d8"))
 	var low := 8.0 if q.get("tuck", false) else 0.0
 	if q.get("two", false):
-		on.draw_rect(Rect2(6, -66, 26, 28), Color("8a7a4a")); on.draw_circle(Vector2(19, -76 + float(q.get("shake", 0.0))), 13, Color("d8d4cc")); on.draw_line(Vector2(10, -56), Vector2(-14, -50), Color("8a7a4a"), 7)
+		Dolls.bust(on, "Elmer", Vector2(19, -76 + float(q.get("shake", 0.0))), 12.0, {"turn": 180.0, "clip": Rect2(-60, -140, 120, 104)})
 	var x := -13.0 if q.get("two", false) else 0.0
 	if not q.get("empty", false):
-		on.draw_rect(Rect2(x - 20, -68 + low, 40, 34), Color("26242a")); on.draw_circle(Vector2(x, -78 + low), 15, Color("6a4a2c")); on.draw_line(Vector2(x, -76 + low), Vector2(x - float(q.get("lean", 0.0)) * 1.2, -52 + low), Color("6a4a2c"), 7)
-		if not Worn.on(on, Vector2(x, -83 + low), 50): on.draw_rect(Rect2(x - 25, -88 + low, 50, 5), Color("16161a")); on.draw_rect(Rect2(x - 15, -103 + low, 30, 16), Color("26262e")); on.draw_rect(Rect2(x - 15, -92 + low, 30, 5), Color("6a2f36"))
+		Dolls.bust(on, "Norb", Vector2(x, -75 + low), 14.0, {"turn": 180.0, "bend": Vector3(0, 0, clampf(float(q.get("lean", 0.0)) * 0.03, -0.3, 0.3)), "clip": Rect2(-80, -140, 160, 104)})
 	match c.get("tub", "tub"):
 		"trolley":
 			on.draw_rect(Rect2(-32, -48, 64, 32), Color(0.7, 0.75, 0.8, 0.35)); on.draw_rect(Rect2(-34, -52, 68, 6), Color("d8483a"))
@@ -430,7 +429,7 @@ class Run extends Mini:
 			"crowd":
 				for i in 3:
 					var y := -absf(sin(t * 5.0 + i * 1.7)) * 9.0
-					draw_rect(Rect2(-54 + i * 40, -56 + y, 28, 56), [Color("c85a4a"), Color("4a8ac8"), Color("e8b840")][i]); draw_circle(Vector2(-40 + i * 40, -69 + y), 13, [Color("e8c4ac"), Color("8a5c40"), Color("c89070")][i])
+					Dolls.draw(self, Dolls.stranger([Color("c85a4a"), Color("4a8ac8"), Color("e8b840")][i], [Color("e8c4ac"), Color("8a5c40"), Color("c89070")][i], [Color("8a4a2a"), Color("26242a"), Color("5a4030")][i]), Vector2(-40 + i * 40, y), 0.66, {"pose": "cheer", "walk": 0.0})
 				draw_rect(Rect2(-60, -26, 120, 26), Color("d8b050"))
 			"finish":
 				for z: float in [-1.0, 1.0]: draw_rect(Rect2(z * 230 - 7, -200, 14, 200), Color("e8e4dc"))
@@ -438,8 +437,7 @@ class Run extends Mini:
 			"cart":
 				for z: float in [-1.0, 1.0]: draw_rect(Rect2(z * 28 - 6, -18, 12, 18), Color("1c1a1c"))
 				draw_rect(Rect2(-32, -44, 64, 32), q.c); draw_rect(Rect2(-32, -44, 64, 6), q.c.lightened(0.25))
-				var l: Dictionary = Cast.look(q.n)
-				draw_rect(Rect2(-17, -66, 34, 24), Color(l.get("top", l.get("dress", "5a5a6a")))); draw_circle(Vector2(0, -78), 15, Color(l.get("hair", "3a2e28"))); draw_rect(Rect2(-16, -90, 32, 10), q.c)
+				Dolls.bust(self, q.n, Vector2(0, -76), 14.0, {"turn": 180.0, "nod": 0.5 if q.nap > 0.0 else 0.0, "clip": Rect2(-60, -140, 120, 97)})
 				if q.nap > 0.0 and at.y - 160 * k > area.position.y + 60: draw_string(Kit.bold, Vector2(24, -132), "Z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
 				if k > 0.5 and clock > 1.0: # not under the counting down
 					var px := maxi(17, roundi(17.0 / k)) # as big as that on the page, however far ahead they are

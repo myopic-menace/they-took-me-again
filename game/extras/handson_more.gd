@@ -194,18 +194,10 @@ class Bare extends HandsOn.Hands:
 				var tall := 0.72 if n == 2 else 1.0
 				var q := mid + Vector2(where() * 268.0 + k * 40, 292 - absf(sin(go * 9.0)) * 5.0)
 				if q.x < a.x + 246 or q.x > a.x + 816: continue
-				draw_line(q + Vector2(-8, 0), q + Vector2(-8, 26), c.darkened(0.45), 9)
-				draw_line(q + Vector2(8, 0), q + Vector2(8, 26), c.darkened(0.45), 9)
-				Net.Pic._oval(self, q + Vector2(0, -38 * tall), Vector2(26, 46 * tall), c)
 				var h := q + Vector2(0, -104 * tall)
-				draw_circle(h, 21, Color("e0b090"))
-				Net.Pic._oval(self, h + Vector2(0, -14), Vector2(23, 13), c.darkened(0.3))
 				var to := signf(mid.x - h.x) if absf(mid.x - h.x) > 20 else 0.0
-				for e: float in [-7.0, 7.0]:
-					draw_circle(h + Vector2(e + to * 4, 1), 6 if seen else 4.6, Color.WHITE)
-					draw_circle(h + Vector2(e + to * 7, 2), 2.4, Color.BLACK)
-				if seen: draw_circle(h + Vector2(to * 4, 13), 5, Color("4a1a1a"))
-				elif absf(where()) < 0.98: draw_line(h + Vector2(to * 20, 0), mid + Vector2(0, 178), Color(UI.GREEN if hidden() else Color("ff6a5a"), 0.28), 5)
+				Dolls.draw(self, Dolls.stranger(c, Color("e0b090"), Color(["5a4030", "3a2a22", "d8b070", "a8a29c"][n]).lightened(k * 0.2), "", c.darkened(0.45)), q + Vector2(0, 28), 1.16 * tall, {"face": to, "gape": 1.0 if seen else 0.0, "walk": 1.4, "slot": k})
+				if not seen and absf(where()) < 0.98: draw_line(h + Vector2(to * 20, 0), mid + Vector2(0, 178), Color(UI.GREEN if hidden() else Color("ff6a5a"), 0.28), 5)
 		_him(mid + Vector2(0, 372))
 		_stand(mid + Vector2(s * 104.0, 372))
 		_scale(a)
@@ -213,20 +205,8 @@ class Bare extends HandsOn.Hands:
 
 	func _him(foot: Vector2) -> void:
 		var red := clampf(shame, 0.0, 1.0)
-		Net.Pic._oval(self, foot + Vector2(0, -74), Vector2(62, 72), Color("2b2a30"))
-		Net.Pic._oval(self, foot + Vector2(0, -66), Vector2(38, 58), Color("46505c"))
-		var h := foot + Vector2(0, -172)
-		for i in 13: # nobody's seen it since Tuesday
-			var an := -PI + 0.12 + i * (PI - 0.24) / 12.0
-			var out_ := 50.0 + (i * 7 % 4) * 9.0 + sin(t * 3.0 + i) * 2.5
-			draw_colored_polygon([h + Vector2.from_angle(an - 0.17) * 26, h + Vector2.from_angle(an + sin(i * 2.0) * 0.2) * out_, h + Vector2.from_angle(an + 0.17) * 26], Color("6a4a2c"))
-		draw_circle(h, 34, Color("ecc4aa").lerp(Color("e86a5a"), red * 0.7))
-		Net.Pic._oval(self, h + Vector2(0, 24), Vector2(27, 15), Color("6a4a2c"))
-		draw_circle(h + Vector2(5, 20), 4, Color("7a3a3a"))
-		for q: float in [-1.0, 1.0]:
-			draw_circle(h + Vector2(q * 14, -4), 11, Color.WHITE)
-			draw_circle(h + Vector2(q * 14, -4) + Vector2(clampf(where(), -1, 1) * 5 if go > 0.0 and not ended else sin(t * 5.0) * 5, 0), 4.5, Color.BLACK)
-			draw_circle(h + Vector2(q * 14, -4), 12, Color("20202a"), false, 3)
+		var look := clampf(where(), -1, 1) * 0.6 if go > 0.0 and not ended else sin(t * 5.0) * 0.5 # nobody's seen his hair since Tuesday
+		Dolls.draw(self, Dolls.him_flushed(Color("e86a5a"), red * 0.7).merged({"hat": "", "hair_style": "spike"}, true), foot, 1.5, {"gaze": Vector2(look, 0), "walk": 0.0})
 
 	func _stand(foot: Vector2) -> void:
 		draw_line(foot, foot + Vector2(0, -215), Color("8a6038"), 10)
@@ -373,26 +353,15 @@ class Smile extends HandsOn.Hands:
 		var wet: float = 1.0 - v[2] if not glam else 0.0
 		var tip: float = (0.75 - v[1]) * 0.55 if glam else 0.0
 		draw_set_transform(c, tip, Vector2.ONE * k)
-		Net.Pic._oval(self, Vector2(0, 150 if k == 1.0 else 130), Vector2(146, 60 if k == 1.0 else 22), Color("2b2a30"))
-		Net.Pic._oval(self, Vector2.ZERO, Vector2(112, 124), Color("ecc4aa"))
-		Net.Pic._oval(self, Vector2(0, 88), Vector2(94, 58), Color("6a4a2c"))
+		Dolls.bust(self, "Norb", Vector2(0, -12), 112.0, {"lids": 1.0 - 0.8 * clampf(brow, 0.0, 1.0) if glam else 1.0, "clip": Rect2(-172, -240, 344, 402)})
 		for s: float in [-1.0, 1.0]:
-			var e := Vector2(s * 44, -18)
-			draw_circle(e, 31, Color.WHITE)
-			draw_circle(e + Vector2(0, 4), 12, Color("3a5a7a"))
-			draw_circle(e + Vector2(0, 4), 6, Color.BLACK)
-			if glam: # the smoulder's in the eyelids
-				var lid := 34.0 * clampf(brow, 0.0, 1.0)
-				draw_colored_polygon([e + Vector2(-32, -32), e + Vector2(32, -32), e + Vector2(32, -30 + lid), e + Vector2(-32, -30 + lid)], Color("dcae94"))
-			elif wet > 0.35:
+			var e := Vector2(s * 42, -12)
+			if wet > 0.35:
 				Net.Pic._oval(self, e + Vector2(0, 22), Vector2(25, 9) * minf(1.0, wet * 1.2), Color("9ad0f0"))
 				if wet > 0.6: Net.Pic._oval(self, e + Vector2(s * 12, 40 + fmod(t * 50.0, 60.0)), Vector2(6, 9), Color("9ad0f0"))
-			draw_circle(e, 32, Color("20202a"), false, 6)
 			var y := -58.0 - 24.0 * (brow if not glam else 0.4)
 			var worry := (0.6 - (brow if not glam else 0.6)) * 26.0
-			draw_line(Vector2(s * 20, y - worry), Vector2(s * 72, y + worry), Color("5a3c22"), 12)
-		draw_line(Vector2(-12, -18), Vector2(12, -18), Color("20202a"), 6)
-		Net.Pic._oval(self, Vector2(0, 20), Vector2(15, 20), Color("e0b096"))
+			draw_line(Vector2(s * 20, y - worry), Vector2(s * 72, y + worry), Color("3e2816"), 12)
 		var m := PackedVector2Array()
 		var bend := (grin - 0.45) * 62.0
 		for i in 17:
@@ -404,9 +373,6 @@ class Smile extends HandsOn.Hands:
 		draw_colored_polygon(m, Color("5a2020"))
 		if grin > 0.4: # the top ones
 			for i in 6: draw_rect(Rect2(-33 + i * 11, 72.0 - bend * (pow((-28.0 + i * 11.0) / 52.0, 2.0) - 0.4) - 8, 10, 9), Color("fbf6e6"))
-		Net.Pic._oval(self, Vector2(0, -96), Vector2(136, 21), Color("26242a"))
-		draw_colored_polygon([Vector2(-78, -98), Vector2(-68, -164), Vector2(68, -164), Vector2(78, -98)], Color("2e2c34"))
-		draw_colored_polygon([Vector2(-78, -98), Vector2(-75, -118), Vector2(75, -118), Vector2(78, -98)], Color("6a3a3a"))
 		if glam: # it's got a mind of its own
 			var up_ := lerpf(150.0, 40.0, v[2])
 			for j in 9:
@@ -479,15 +445,11 @@ class Tasting extends HandsOn.Hands:
 		draw_rect(r, Color("2a2030"))
 		for i in 14: draw_rect(Rect2(a + Vector2(i * 60, 0), Vector2(30, 374)), Color("30263a"))
 		var c := a + Vector2(200, 180)
-		Net.Pic._oval(self, c + Vector2(0, 158), Vector2(130, 60), Color("2b2a30"))
-		Net.Pic._oval(self, c, Vector2(96, 108), Color("ecc4aa"))
-		var jaw := absf(sin(chew * 6.0)) * 16.0 if rest <= 0.0 and not ended else 4.0
-		Net.Pic._oval(self, c + Vector2(0, 70 + jaw * 0.6), Vector2(80, 48), Color("6a4a2c"))
-		Net.Pic._oval(self, c + Vector2(0, 58 + jaw * 0.4), Vector2(26, 5 + jaw * 0.6), Color("4a1a1a"))
-		draw_rect(Rect2(c + Vector2(-98, -34), Vector2(196, 40)), Color("a8382e"))
-		for i in 8: draw_circle(c + Vector2(-84 + i * 24, -14), 5, Color("f4ecd4"))
-		draw_colored_polygon([c + Vector2(92, -20), c + Vector2(150, -44 + sin(t * 3.0) * 4), c + Vector2(144, 0)], Color("a8382e"))
-		Net.Pic.hat(self, c + Vector2(0, -78), 1.7, "trilby", Color("34323a"))
+		var jaw := absf(sin(chew * 6.0)) if rest <= 0.0 and not ended else 0.1
+		Dolls.bust(self, "Norb", c + Vector2(0, 2), 90.0, {"gape": jaw, "nod": jaw * 0.06, "clip": r})
+		draw_rect(Rect2(c + Vector2(-94, -30), Vector2(188, 66)), Color("a8382e"))
+		for i in 8: draw_circle(c + Vector2(-82 + i * 23.5, 3), 6, Color("f4ecd4"))
+		draw_colored_polygon([c + Vector2(90, -8), c + Vector2(148, -32 + sin(t * 3.0) * 4), c + Vector2(142, 18)], Color("a8382e"))
 		var w: Array = BITES[n][0]
 		if out == "":
 			for i in 3:
@@ -600,17 +562,8 @@ class Knees extends HandsOn.Hands:
 		# him, on the edge of the table, very pleased
 		draw_rect(Rect2(a + Vector2(500, 190), Vector2(340, 18)), Color("c8d4dc"))
 		draw_rect(Rect2(a + Vector2(740, 208), Vector2(18, 170)), Color("8a98a4"))
-		Net.Pic._oval(self, a + Vector2(690, 130), Vector2(56, 74), skin.darkened(0.12))
-		draw_colored_polygon([a + Vector2(682, 82), a + Vector2(698, 82), a + Vector2(702, 140), a + Vector2(690, 154), a + Vector2(678, 140)], Color("c84a42"))
-		var h := a + Vector2(690, 46)
-		draw_circle(h, 38, skin)
 		var joy: bool = did == 1 and ROW[n][1]
-		for q: float in [-1.0, 1.0]:
-			var e := h + Vector2(q * 25, -26 - (6.0 if joy else 0.0))
-			draw_circle(e, 18, Color("f2efe6"))
-			draw_circle(e + Vector2(-6, 6), 7, Color("2a221e"))
-		if joy: Net.Pic._oval(self, h + Vector2(-6, 14), Vector2(15, 10), Color("4a2a4a"))
-		else: draw_arc(h + Vector2(-6, 6), 14, 0.4, PI - 0.4, 12, Color("4a2a4a"), 5)
+		Dolls.bust(self, "Plorb", a + Vector2(690, 62 - (6.0 if joy else 0.0)), 40.0, {"face": -1.0, "turn": 24.0, "gape": 1.0 if joy else 0.1, "clip": Rect2(a, Vector2(840, 192))})
 		var k := smoothstep(-0.45, -0.05, clock) if not ended else 0.0
 		if not did and clock > secs(): k = 1.0 - smoothstep(secs(), secs() + 0.3, clock)
 		var c := a + Vector2(420, 206)
@@ -1052,10 +1005,7 @@ class Rock extends HandsOn.Hands:
 		FirstGames.norb(self, a + Vector2(130 + x * 16, 356), x * 0.35, false, 0.9, 1.0)
 		for i in 3: # Kyle, Kyle, and Kyle
 			var k := a + Vector2(690 + i * 52 + x * 16, 356)
-			draw_line(k, k + Vector2(x * 18, -58), [Color("4a8a6a"), Color("a86a4a"), Color("4a6a9a")][i], 36)
-			draw_circle(k + Vector2(x * 26, -84), 18, Color("e0b090"))
-			for e: float in [-6.0, 6.0]: draw_circle(k + Vector2(x * 26 + e, -86), 2.6, Color.BLACK)
-			draw_rect(Rect2(k + Vector2(x * 26 - 18, -106), Vector2(36, 9)), Color("26242a"))
+			Dolls.draw(self, Cast.look("Kyle").merged({"top": ["4a8a6a", "a86a4a", "4a6a9a"][i]}, true), k, 0.86, {"tip": x * 0.3, "face": -0.8, "slot": i, "walk": 0.0, "left": k + Vector2(-46 + x * 26, -62)})
 		for f: Array in foam:
 			if r.grow(-8).has_point(a + f[0]): draw_rect(Rect2(a + f[0], Vector2(9, 7)), [Color("9a8ad8"), Color("7a6ab8"), Color("c8b8f0")][f[2]])
 		if not ended: # which way he's going

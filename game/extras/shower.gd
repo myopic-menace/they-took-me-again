@@ -577,11 +577,9 @@ class Knobs extends Mini:
 			var y := fmod(t * 420.0 + i * 61.0, 330.0)
 			draw_line(a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 118 + y), a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 142 + y), Color(c, 0.85), 4)
 		var shiver := Vector2(sin(t * 60) * 3.0, 0) if temp < 0.3 or temp > 0.72 else Vector2.ZERO
-		draw_circle(a + Vector2(205, 330) + shiver, 58, Color("ecc4aa").lerp(Color("e8583a"), clampf(temp * 2.0 - 1.1, 0, 0.7)).lerp(Color("8ab0e8"), clampf(0.8 - temp * 2.2, 0, 0.6)))
-		draw_arc(a + Vector2(205, 340) + shiver, 48, 0.3, PI - 0.3, 18, Color("6a4a2c"), 18)
-		for x: float in [-20.0, 20.0]: draw_arc(a + Vector2(205 + x, 324) + shiver, 15, 0, TAU, 16, Color("20202a"), 4); draw_circle(a + Vector2(205 + x, 324) + shiver, 4, Color("1c1a1c"))
-		if not Worn.on(self, a + Vector2(205, 287) + shiver, 164): draw_rect(Rect2(a + Vector2(123, 274) + shiver, Vector2(164, 13)), Color("16161a")); draw_rect(Rect2(a + Vector2(155, 226) + shiver, Vector2(100, 50)), Color("26262e"))
-		draw_colored_polygon(PackedVector2Array([a + Vector2(110, 476), a + Vector2(140, 392), a + Vector2(270, 392), a + Vector2(300, 476)]), Color("ecc4aa"))
+		var hot := clampf(temp * 2.0 - 1.1, 0, 0.7)
+		var blue := clampf(0.8 - temp * 2.2, 0, 0.6)
+		Dolls.bust(self, Shower.bare().merged({"skin": Dolls.him_flushed(Color("e8583a") if hot > 0.0 else Color("8ab0e8"), maxf(hot, blue)).get("skin", "ecc4aa")}, true), a + Vector2(205, 330) + shiver, 54.0, {"gape": 0.8 if hot > 0.35 or blue > 0.35 else 0.0, "clip": Rect2(a + Vector2(2, 58), Vector2(876, 419))})
 		var g := Rect2(a + Vector2(360, 120), Vector2(480, 54)) # the gauge
 		for i in 48: draw_rect(Rect2(g.position + Vector2(i * 10, 0), Vector2(10, 54)), Color("4a8ae8").lerp(Color("f0f8ff"), i / 24.0) if i < 24 else Color("f0f8ff").lerp(Color("f0583a"), (i - 24) / 24.0))
 		draw_rect(Rect2(g.position + Vector2((0.5 - wide()) * 480, -8), Vector2(wide() * 960, 70)), Color("2a9a5a"), false, 5)
@@ -747,16 +745,7 @@ class Spray extends Mini:
 			end(clampf(1.0 - wet * 0.07, 0.35, 1.0), 1.3)
 
 	func _man(f: Vector2) -> void: # as he came, and the hat
-		var skin := Color("ecc4aa")
-		for z: float in [-1.0, 1.0]:
-			draw_line(f + Vector2(z * 7, -22), f + Vector2(z * 7, -2), skin, 8)
-			draw_line(f + Vector2(z * 12, -44), f + Vector2(z * 21, -32 + sin(t * 9.0 + z) * 4.0), skin, 6)
-		draw_circle(f + Vector2(0, -35), 16, skin)
-		draw_rect(Rect2(f + Vector2(-15, -30), Vector2(30, 13)), Color("3a5a8a"))
-		draw_circle(f + Vector2(0, -61), 14, skin)
-		draw_arc(f + Vector2(0, -59), 11, 0.3, PI - 0.3, 12, Color("6a4a2c"), 6)
-		for z: float in [-5.0, 5.0]: draw_arc(f + Vector2(z, -63), 4, 0, TAU, 10, Color("20202a"), 2)
-		if not Worn.on(self, f + Vector2(0, -67), 42): draw_rect(Rect2(f + Vector2(-21, -72), Vector2(42, 5)), Color("16161a")); draw_rect(Rect2(f + Vector2(-13, -86), Vector2(26, 15)), Color("34343e"))
+		Dolls.draw(self, Shower.bare(), f, 0.58, {"lift": 0.18 + sin(t * 9.0) * 0.06})
 
 	func _draw() -> void:
 		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
