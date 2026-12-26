@@ -538,11 +538,20 @@ class Talk extends Mini:
 			else: _mark(true, SAID[i].pick_random())
 			return
 
+	var table: Scenery
+
+	func table_top() -> void:
+		if table == null:
+			table = Scenery.new(self, Vector2(620, 60), 26, {"clear": true, "dim": 0.9})
+			table.m.box(table.floor_at(310, 24) + Vector3(0, -0.04, 0), Vector3(7.8, 0.08, 0.7), Color("f0e8d8"), 15).box(table.floor_at(310, 32) + Vector3(0, -0.24, 0.02), Vector3(7.8, 0.44, 0.05), Color("e0d4c0"), 15)
+			for z: float in [200.0, 430.0]: table.m.cyl(table.floor_at(z, 24), 0.13, 0.25, 0.13, Color("f0ece0"), 0, 0, 14).cyl(table.floor_at(z, 24) + Vector3(0, 0.12, 0), 0.21, 0.21, 0.015, Color("c8783a"), 0, 0, 14)
+			table.m.cyl(table.floor_at(315, 24), 0.05, 0.04, 0.34, Color("f4f0e6")).ball(table.floor_at(315, 24) + Vector3(0, 0.4, 0), Vector3(0.035, 0.06, 0.035), Color("ffd070"), 0, 1.6)
+		table.show(self, area.position + Vector2(130, 266))
+
 	func _draw() -> void:
 		frame(o.get("title", "SMALL TALK"), "LISTEN while they talk, ask when they stop, tell when they ask. %s to stop." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
-		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 230)), Color("64423e"))
+		Mlady.dining(self, Rect2(a + Vector2(2, 58), Vector2(876, 260)), 236)
 		draw_circle(a + Vector2(440, 92), 24, Color("ffe0a0")); draw_circle(a + Vector2(440, 92), 34, Color(1, 0.8, 0.5, 0.2))
 		var l: Dictionary = G.looks.get(who, Cast.LOOKS.get(who, Mlady.LOOKS.get(who, {})))
 		var lean := sin(t * 2.0) * 2.0
@@ -556,8 +565,7 @@ class Talk extends Mini:
 				if on: middle(a + Vector2(386 + i * 98, 168), w, 18, UI.AMBER, Kit.bold)
 				i += 1
 		else: Dolls.draw(self, l, a + Vector2(650, 352 + lean), 1.15, {"face": -1.0})
-		draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("3a2624")); draw_rect(Rect2(a + Vector2(150, 286), Vector2(580, 24)), Color("d8d0c0"))
-		for z: float in [330.0, 560.0]: draw_circle(a + Vector2(z, 282), 16, Color("f0ece0")); draw_circle(a + Vector2(z, 280), 11, Color("c8783a"))
+		draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("3a2624")); table_top()
 		if n < lines.size():
 			if state != 2: ConGames.bubble(self, a + Vector2(560, 116), lines[n][1], UI.TEXT, 25)
 			else: ConGames.bubble(self, a + Vector2(300, 126), out, UI.GREEN if ok else ConGames.RED, 23)
@@ -658,17 +666,25 @@ class Dinner extends Mini:
 				Sound.play("good", -4.0)
 			elif smile > 0.0: _say("I smiled at the soup.")
 
+	var cloth: Scenery
+
 	func _draw() -> void:
 		frame("SUPPER", "Left and right: look around. Keep all three in the green. If they smile, look UP and %s." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5a3a38"))
-		for i in 11: draw_rect(Rect2(a + Vector2(8 + i * 80, 58), Vector2(38, 190)), Color("64423e"))
+		Mlady.dining(self, Rect2(a + Vector2(2, 58), Vector2(876, 260)), 250)
 		var l: Dictionary = G.looks.get(who, Mlady.LOOKS.get(who, {}))
 		var c := a + Vector2(440, 176) # across the table
 		var shut := fmod(t, 3.7) < 0.12 or (who == "Philippa" and fmod(t, 6.0) < 1.4 and smile <= 0.0)
 		Dolls.bust(self, l if not l.is_empty() else Cast.look(who), c, 50.0, {"lids": 0.0 if shut else 1.0, "nod": 0.0 if mood > 0.4 or smile > 0.0 else 0.15, "clip": Rect2(a + Vector2(2, 58), Vector2(876, 211))})
 		if smile > 0.0: draw_arc(c + Vector2(0, 18), 21, 0.15, PI - 0.15, 16, Color("7a2a2a"), 7); draw_arc(c, 84, -PI / 2, -PI / 2 + TAU * smile / Shower.by(2.8, 1.9), 40, Color("ffc8e0"), 5)
-		draw_rect(Rect2(a + Vector2(2, 268), Vector2(876, 210)), Color("d0c4ac")); draw_rect(Rect2(a + Vector2(2, 268), Vector2(876, 8)), Color("a8443a"))
+		if cloth == null:
+			cloth = Scenery.new(self, Vector2(876, 212), 0, {"tilt": 62.0, "dim": 0.9})
+			cloth.ground(Color("e4d8c0"), 15)
+			for x in 12: for y in 4: if (x + y) % 2: cloth.m.box(cloth.floor_at(40 + x * 73, 30 + y * 60), Vector3(0.97, 0.012, 0.9), Color("dc9c8c"), 15)
+			cloth.m.box(cloth.floor_at(438, 4), Vector3(11.9, 0.05, 0.1), Color("a8443a"), 15)
+			cloth.m.cyl(cloth.floor_at(438, 60), 0.62, 0.8, 0.05, Color("f0ece0"), 0, 0, 26)
+			cloth.m.cyl(cloth.floor_at(240, 70), 0.14, 0.17, 0.36, Color("c8dce8"), 0, 0, 12).box(cloth.floor_at(320, 64), Vector3(0.36, 0.03, 0.9), Color("f4f0e6"), 15)
+		cloth.show(self, a + Vector2(2, 266))
 		var b := a + Vector2(440, 326) # the soup
 		draw_circle(b, 44, Color("f0ece0")); draw_circle(b, 35, Color("c8783a").lerp(Color("8a4a2a"), 1.0 - m[1])); draw_line(b + Vector2(30, -4), b + Vector2(92, -34 + (sin(t * 8) * 12 if on == 1 else 0.0)), Color("a8b0b4"), 7)
 		var h := a + Vector2(690, 316) # the hat's on the seat, and wants to be on his head
@@ -720,3 +736,19 @@ static func robot(g: Game) -> void:
 	await Mlady.new(g.story).supper()
 	await SupperClub.table(Mlady.new(g.story))
 	if not medal("ml_table"): push_error("ROBOT FAILED: no table")
+
+
+## Where it's always supper: `down` is where the wall ends.
+static func dining(m: Mini, r: Rect2, down: float) -> void:
+	if not m.has_meta("supper"):
+		var s := Scenery.new(m, r.size, down, {"dim": 0.6})
+		s.wall(Color("a4625c"), 8, Color("5a3a30")).ground(Color("7a5040"), 1)
+		s.m.box(s.wall_at(r.size.x / 2.0, down * 0.72, 0.03), Vector3(r.size.x / 75.0 + 0.4, 0.09, 0.07), Color("7a4c3a"), 1)
+		for i in 4: # and a lamp by each of the pictures
+			var x := 110.0 + i * 219.0
+			s.panel(Rect2(x - 44, down * 0.2, 88, 66), Color("c89a48"), 0, 0.07).panel(Rect2(x - 37, down * 0.2 + 7, 74, 52), [Color("5a7a6a"), Color("7a8aa0"), Color("8a6a4a"), Color("6a5a7a")][i], 16, 0.09)
+			if i < 3:
+				var at := s.wall_at(x + 109, down * 0.4, 0.14)
+				s.m.cyl(at, 0.15, 0.1, 0.2, Color("ffe0a0"), 0, 1.0, 10).bar(at + Vector3(0, 0, 0), at + Vector3(0, -0.2, -0.12), 0.025, Color("c89a48"))
+		m.set_meta("supper", s)
+	(m.get_meta("supper") as Scenery).show(m, r.position)

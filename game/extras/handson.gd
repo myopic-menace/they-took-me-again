@@ -226,14 +226,17 @@ class Rig extends Hands:
 			out_ += w[i] if near() or w[i] in ". " or luck < k * k * 0.9 else JUNK[(i * 5 + int(t * 11.0) * 3) % JUNK.length()]
 		return out_
 
+	var room: Scenery
+
 	func _draw() -> void:
 		var move := Controls.key("move")
 		frame("RADIO RIG", ("%s turns the dial. Let go where the voice is." if part == 0 else "%s holds the hanger up. Find the spot, and stay there.") % move)
 		var r := pic()
 		var wall := Color("3a332c") if him() else Color("2c3a3a")
-		draw_rect(r, wall)
-		for i in 11: draw_rect(Rect2(r.position + Vector2(i * 80, 0), Vector2(40, 330)), wall.lightened(0.035))
-		draw_rect(Rect2(r.position + Vector2(0, 330), Vector2(840, 90)), wall.darkened(0.35))
+		if room == null:
+			room = Scenery.new(self, r.size, 322, {"dim": 0.5})
+			room.wall(wall.lightened(0.28), 8, wall.darkened(0.2)).ground(wall.lightened(0.16), 1)
+		room.show(self, r.position)
 		_radio(r)
 		_man()
 		strip()

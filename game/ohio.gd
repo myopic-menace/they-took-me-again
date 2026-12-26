@@ -417,15 +417,25 @@ class Commute extends Mini:
 			said = Fresh.of(["That's not a COLOR here.", "It wasn't green. He's looking in his mirror.", "Too soon. Now it's personal."])
 		pause = 1.3
 
+	var road: Scenery
+
+	func _road() -> void:
+		road = Scenery.new(self, Vector2(832, 420), 176, {"sky": Color("b89ad8")})
+		road.ground(Color("62626c"), 7)
+		road.m.box(road.floor_at(416, 182) + Vector3(0, 0.05, 0), Vector3(11.8, 0.16, 0.9), Color("b0aca4"), 13).box(road.floor_at(416, 168), Vector3(11.8, 0.2, 0.7), Color("7a9a5a"), 6)
+		for i in 5: road.prop("tree", 80 + i * 170, 172, {"s": 0.5, "n": i + 1, "c": "6a9a5a"})
+		var at_ := road.floor_at(735, 306)
+		road.m.bar(at_, at_ + Vector3(0, 2.6, 0), 0.08, Color("3a3a42")).cyl(at_, 0.2, 0.14, 0.16, Color("3a3a42"))
+		road.m.box(road.over(735, 106, 306), Vector3(1.2, 2.27, 0.3), Color("3a3a42"))
+		for y: float in [66.0, 138.0]: road.m.bar(road.over(735, y, 306) + Vector3(0, 0, 0.15), road.over(735, y, 306) + Vector3(0, 0, 0.2), 0.42, Color("1a1a1e"), 0, 0, 18)
+
 	func _draw() -> void:
 		frame("THE COMMUTE", "%s to honk, the moment it goes green. Only green." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 420))
-		draw_rect(r, Color("b89ad8"))
-		draw_rect(Rect2(r.position + Vector2(0, 190), Vector2(832, 230)), Color("4a4a54"))
+		if road == null: _road()
+		road.show(self, r.position)
 		for i in 8: draw_rect(Rect2(r.position + Vector2(fposmod(i * 120.0 - roll * 60.0, 900.0) - 30, 300), Vector2(46, 8)).intersection(r), Color("e8d060"))
-		for i in 5: draw_rect(Rect2(r.position + Vector2(74 + i * 170, 160), Vector2(12, 30)), Color("6a4a30")); draw_circle(r.position + Vector2(80 + i * 170, 140), 34, Color("6a9a5a"))
 		var l := r.position + Vector2(690, 26)
-		draw_rect(Rect2(l + Vector2(38, 150), Vector2(14, 120)), Color("2a2a30")); draw_rect(Rect2(l, Vector2(90, 160)), Color("2a2a30"))
 		draw_circle(l + Vector2(45, 40), 28, Color("ff4a3a") if not green and fake < 0 else Color("4a1a1a"))
 		draw_circle(l + Vector2(45, 112), 28, Color("4aff6a") if green else FAKE[fake] if fake >= 0 else Color("1a3a1e"))
 		_car(r.position + Vector2(560 + (1.0 - roll) * 0.0 + (roll * 70.0 if roll > 0 else 0.0), 262), Color("8a5a4a"), true)

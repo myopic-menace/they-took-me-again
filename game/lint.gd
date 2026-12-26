@@ -409,35 +409,67 @@ class Creep extends Mini:
 			line = "We're through. Nobody speak."
 			end(clampf(1.0 - tries * 0.12, 0.3, 1.0), 0.8)
 
+	var room: Scenery
+	var middle_: Node3D
+	var nut: Node3D # his head
+	var tail: Node3D
+	var ears: Array[Node3D] = []
+	var eyes: Array[Node3D] = [] # shut, one of them nearly, and not shut
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 420), 290, {"dim": 0.72})
+		room.wall(Color("5a4e68"), 8).ground(Color("9a7250"), 1)
+		room.m.box(room.wall_at(420, 262, 0.04), Vector3(11.8, 0.62, 0.08), Color("6e6080"), 1) # the skirting board, and it's enormous
+		var fur := Color("d8863e")
+		var dark := fur.darkened(0.3)
+		var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(2.15, 1.25, 1.0), fur, 0, 0, 12, 24)
+		for i in 5: # stripes, over the top
+			var x := -0.95 + i * 0.5
+			var up := sqrt(1.0 - x * x / 4.62)
+			for q in 5: b.bar(Vector3(x, cos(q * 0.24) * 1.25 * up, sin(q * 0.24) * 1.0 * up), Vector3(x + 0.03, cos((q + 1) * 0.24) * 1.25 * up, sin((q + 1) * 0.24) * 1.0 * up), 0.085, dark, 0, 0, 6)
+		b.ball(Vector3(1.35, -0.72, 0.5), Vector3(0.8, 0.52, 0.6), fur.darkened(0.06), 0, 0, 8, 14).ball(Vector3(-0.75, -1.02, 0.86), Vector3(0.56, 0.2, 0.3), fur.lightened(0.3))
+		middle_ = room.put(Kit.show(b.done()), room.over(510, 212, 312))
+		var l := Kit.Mesher.new()
+		for i in 13: l.ball(Vector3(i * 0.17, -0.02 - sin(i * 0.35) * 0.16, 0.2 + sin(i * 0.35) * 0.45), Vector3.ONE * (0.24 - i * 0.008), fur.darkened(0.1 if i % 4 < 2 else 0.3))
+		tail = room.put(Kit.show(l.done()), room.over(632, 288, 318))
+		var h := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.95, 0.92, 0.72), fur, 0, 0, 12, 20)
+		for x: float in [-1.0, 1.0]:
+			h.ball(Vector3(x * 0.2, -0.34, 0.56), Vector3(0.33, 0.27, 0.24), fur.lightened(0.42))
+			for j in 3: h.bar(Vector3(x * 0.42, -0.32 - j * 0.08, 0.7), Vector3(x * 1.2, -0.14 - j * 0.18, 0.76), 0.014, Color("f4e8d8"), 0, 0, 4)
+		for q: float in [-0.24, 0.0, 0.24]: h.bar(Vector3(q, 0.86, 0.22), Vector3(q * 0.8, 0.52, 0.6), 0.06, dark, 0, 0, 5, 0.03)
+		h.ball(Vector3(0, -0.15, 0.76), Vector3(0.13, 0.09, 0.08), Color("d86a6a"))
+		nut = room.put(Kit.show(h.done()), Vector3.ZERO)
+		for x: float in [-1.0, 1.0]:
+			ears.append(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(x * 0.12, 0.56, 0), 0.32, fur.darkened(0.12), 0, 0, 8, 0.03).bar(Vector3(0, 0.02, 0.17), Vector3(x * 0.1, 0.42, 0.06), 0.19, Color("e8a898"), 0, 0, 8, 0.02).done()))
+			ears[-1].position = Vector3(x * 0.56, 0.58, 0)
+			nut.add_child(ears[-1])
+		for k in 3:
+			var y := Kit.Mesher.new()
+			for x: float in [-1.0, 1.0]:
+				var at_ := Vector3(x * 0.38, 0.16, 0.64)
+				if k == 2: y.ball(at_, Vector3(0.25, 0.25, 0.12), Color("b8e84a"), 0, 0.3).ball(at_ + Vector3(0, 0, 0.09), Vector3(0.08, 0.21, 0.06), Color("101010"))
+				elif k == 1: y.ball(at_, Vector3(0.23, 0.1, 0.11), Color("b8e84a"), 0, 0.3).ball(at_ + Vector3(0, -0.01, 0.08), Vector3(0.06, 0.08, 0.05), Color("101010")).bar(at_ + Vector3(-0.24, 0.09, 0.05), at_ + Vector3(0.24, 0.09, 0.05), 0.035, Color("4a2a14"), 0, 0, 5)
+				else: for j in 6: y.bar(at_ + Vector3(-0.21 + j * 0.07, -0.02 - sin(j / 6.0 * PI) * 0.11, 0.07), at_ + Vector3(-0.14 + j * 0.07, -0.02 - sin((j + 1) / 6.0 * PI) * 0.11, 0.07), 0.032, Color("4a2a14"), 0, 0, 5)
+			eyes.append(Kit.show(y.done()))
+			nut.add_child(eyes[-1])
+
 	func _draw() -> void:
 		frame("THE BEAST", "Hold %s to walk. Let GO when the ear goes up." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("2a2430"))
-		for i in 7: draw_rect(Rect2(r.position + Vector2(0, 300 + i * 17), Vector2(840, 16)), Color("5a4230").darkened((i % 3) * 0.08))
+		if room == null: _room()
 		var c := r.position + Vector2(470, 290)
 		var fur := Color("c87a3a")
 		var br := sin(t * 1.7) * 6.0 if state == 0 else 0.0
-		for i in 14: draw_circle(c + Vector2(150 + i * 13, -10 - sin(i * 0.35) * 34 + sin(t * 1.3 + i * 0.3) * 3), 17 - i * 0.5, fur.darkened(0.1 if i % 4 < 2 else 0.25)) # the tail
-		draw_set_transform(c + Vector2(40, -78 - br * 0.5), 0, Vector2(1.55, 0.9))
-		draw_circle(Vector2.ZERO, 104 + br, fur)
-		for i in 5: draw_line(Vector2(-52 + i * 28, -90 - br), Vector2(-46 + i * 28, -48), fur.darkened(0.28), 9)
-		draw_set_transform(Vector2.ZERO)
 		var head := c + Vector2(-118, -62 - (16.0 if state == 2 else 5.0 if state == 1 else 0.0) + br * 0.3)
-		var ear := 14.0 if state > 0 else 0.0
-		for k: float in [-1.0, 1.0]:
-			draw_colored_polygon(PackedVector2Array([head + Vector2(k * 62, -28), head + Vector2(k * 20, -58), head + Vector2(k * 56, -84 - ear + (sin(t * 40.0) * 6.0 if state == 1 and k > 0 else 0.0))]), fur.darkened(0.12))
-			draw_colored_polygon(PackedVector2Array([head + Vector2(k * 55, -36), head + Vector2(k * 30, -54), head + Vector2(k * 52, -74 - ear)]), Color("e8a898"))
-		draw_circle(head, 70, fur)
-		draw_circle(head + Vector2(-16, 26), 26, fur.lightened(0.4)); draw_circle(head + Vector2(16, 26), 26, fur.lightened(0.4))
-		draw_colored_polygon(PackedVector2Array([head + Vector2(-10, 8), head + Vector2(10, 8), head + Vector2(0, 19)]), Color("d86a6a"))
-		for k: float in [-1.0, 1.0]:
-			for j in 3: draw_line(head + Vector2(k * 32, 22 + j * 6), head + Vector2(k * 88, 12 + j * 13), Color("f4e8d8", 0.7), 2)
-			var e := head + Vector2(k * 29, -12)
-			if state == 2:
-				draw_circle(e, 19, Color("b8e84a")); draw_set_transform(e, 0, Vector2(0.38, 1.0)); draw_circle(Vector2.ZERO, 16, Color("101010")); draw_set_transform(Vector2.ZERO)
-			elif state == 1:
-				draw_arc(e, 15, 0.1, PI - 0.1, 12, Color("b8e84a"), 6); draw_line(e + Vector2(-17, 0), e + Vector2(17, 0), Color("4a2a14"), 5)
-			else: draw_arc(e + Vector2(0, -6), 16, 0.35, PI - 0.35, 12, Color("4a2a14"), 5)
+		middle_.scale = Vector3(1.0 + br * 0.004, 1.0 + br * 0.008, 1.0)
+		nut.position = room.over(head.x - r.position.x, head.y - r.position.y, 318) + Vector3(0, Scenery.HIGH, 0)
+		for k in 2:
+			ears[k].scale.y = 1.35 if state > 0 else 1.0
+			ears[k].rotation.z = sin(t * 40.0) * 0.12 if state == 1 and k == 1 else 0.0
+		for k in 3: eyes[k].visible = k == state
+		tail.rotation.y = sin(t * 1.3) * 0.05
+		room.again()
+		room.show(self, r.position)
 		if state == 0 and hit <= 0.0:
 			for i in 3: text(head + Vector2(-88 - i * 24, -70 - i * 28 + sin(t * 2.0 + i) * 4), "Z", 24 + i * 10, Color("f4e8d8", 0.8), Kit.bold)
 		var x := r.position.x + 124 + at * 620.0
@@ -520,10 +552,22 @@ class Fitting extends Mini:
 			line = (SMALL if off < 0.0 else BIG)[tries % 3]
 			Sound.play("bonk", -5.0)
 
+	var shop: Scenery
+
+	func _shop() -> void:
+		shop = Scenery.new(self, Vector2(840, 420), 420, {"dim": 0.5})
+		shop.wall(Color("6a527c"), 12)
+		for y in 2: # what she's made already, on what she's got for shelves
+			for x: float in [110.0, 730.0]:
+				var at_ := shop.wall_at(x, 176 + y * 130, 0.2)
+				shop.m.box(at_, Vector3(2.4, 0.08, 0.4), Color("8a6a50"), 1)
+				for i in 3: shop.m.cyl(at_ + Vector3(-0.75 + i * 0.75, 0.04, 0.02), 0.3, 0.29, 0.03, Color("3a3444")).cyl(at_ + Vector3(-0.75 + i * 0.75, 0.05, 0.02), 0.17, 0.15, 0.26 + 0.06 * ((i + y) % 2), Color("4a4256")).cyl(at_ + Vector3(-0.75 + i * 0.75, 0.07, 0.02), 0.175, 0.17, 0.07, [Color("a83a42"), Color("4a7a9a"), Color("c8a040")][(i + y) % 3])
+
 	func _draw() -> void:
 		frame("DEBORAH'S HATS", "Hold %s to pull. Let go when it reaches the pins." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("32263a"))
+		if shop == null: _shop()
+		shop.show(self, r.position)
 		for i in 9: # a shop, made of web
 			draw_line(r.position, r.position + Vector2(cos(i * 0.196) * 320, sin(i * 0.196) * 320), Color("e8e4f0", 0.22), 1.5)
 			if i < 6: draw_arc(r.position, 45 + i * 48, 0, PI / 2, 14, Color("e8e4f0", 0.2), 1.5)
@@ -640,16 +684,26 @@ class Sweep extends Mini:
 			vy = 640.0
 			Sound.play("whoosh", -14.0, 1.5)
 
+	var under: Scenery
+	var legs: Array[Node3D] = []
+
+	func _under() -> void:
+		under = Scenery.new(self, Vector2(840, 420), 284, {"dim": 0.62})
+		under.wall(Color("6a5866"), 8).ground(Color("a87a54"))
+		under.m.box(under.wall_at(420, 258, 0.04), Vector3(11.8, 0.6, 0.08), Color("7e6a78"))
+		for i in 6: legs.append(under.put(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 5, 0), 0.24 if i % 2 else 0.3, Color("8a6448") if i % 2 == 0 else Color("7a7a8a"), 0, 0, 10, 0.36).cyl(Vector3.ZERO, 0.36, 0.3, 0.12, Color("4a3a30")).done()), Vector3.ZERO))
+
 	func _draw() -> void:
 		frame("THURSDAY, FOUR O'CLOCK", "%s to jump. Hold it to jump further." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		var j := Vector2(randf_range(-2, 2), randf_range(-2, 2)) * (1.0 - gap)
-		draw_rect(r, Color("3a3038"))
 		var run := gone * pace()
+		if under == null: _under()
 		for i in 6: # legs of things
 			var x := fposmod(i * 230.0 - run * 0.35, 1380.0) - 200.0
-			if x > 0 and x < 790: draw_rect(Rect2(r.position + Vector2(x, 0), Vector2(46, 300)), Color("5a4436") if i % 2 == 0 else Color("4a4a54"))
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a4c34"))
+			legs[i].position = under.floor_at(x + 23, 296) + Vector3(0, Scenery.HIGH, 0)
+		under.again()
+		under.show(self, r.position)
 		for i in 11:
 			var x := fposmod(i * 90.0 - run, 990.0) - 60.0
 			if x > 8 and x < 836: draw_line(r.position + Vector2(x, 300), r.position + Vector2(maxf(0.0, x - 40), 420), Color("4a3422"), 4)

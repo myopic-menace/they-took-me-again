@@ -579,8 +579,9 @@ class Duel extends Mini:
 		for i in 9: ConGames.body(self, a + Vector2(56 + i * 96, 336 + (sin(t * 6 + i) * 4 if state == 3 else 0.0)), 0.5, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8", "9ab0b8"][i % 5]), Color("d8a888"), Color("5a4030"))
 		var l: Dictionary = BigDays.LOOKS.get(q[0], Dolls.stranger(Color(["8a5a3a", "5a7a4a", "7a4a7a", "3a5a8a", "a88a3a", "6a6a72"][absi(q[0].hash()) % 6]), Color("d8a888"), Color("3a3030")))
 		if o.has("held"):
-			middle(a + Vector2(440, 100), "Turned back: %d" % int(o.held), 24, Color("16302a"), Kit.bold)
-			for i in 5: draw_rect(Rect2(a + Vector2(370 + i * 30, 112), Vector2(22, 9)), Color("8a5a2a") if i < 5 - int(o.hits) - theirs else Color(0, 0, 0, 0.2))
+			draw_rect(Rect2(a + Vector2(330, 72), Vector2(220, 56)), Color(0.05, 0.05, 0.07, 0.75))
+			middle(a + Vector2(440, 100), "Turned back: %d" % int(o.held), 24, UI.TEXT, Kit.bold)
+			for i in 5: draw_rect(Rect2(a + Vector2(370 + i * 30, 112), Vector2(22, 9)), Color("8a5a2a") if i < 5 - int(o.hits) - theirs else Color(1, 1, 1, 0.15))
 		var lunge := 26.0 if swing > 0.0 else 0.0
 		var me := a + Vector2(330 + lunge * (1 if state != 3 or not whose else -1), 452); var you := a + Vector2(560 - (lunge if whose else -lunge * 0.6 if state == 3 else 0.0), 452)
 		ConGames.norb(self, me, 1.45)
@@ -602,7 +603,9 @@ class Duel extends Mini:
 			for i in need():
 				var p := a + Vector2(40 + i * 30, 92) if w == 0 else a + Vector2(840 - i * 30, 92)
 				draw_circle(p, 11, Color("16161a")); draw_circle(p, 8, (UI.GREEN if w == 0 else ConGames.RED) if i < n else Color("3a3e40"))
-		text(a + Vector2(28, 132), "Norb", 22, Color("16302a"), Kit.bold); draw_string(Kit.bold, a + Vector2(600, 132), q[0], HORIZONTAL_ALIGNMENT_RIGHT, 252, 22, Color("3a1a1a"))
+		var long := Kit.bold.get_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		draw_rect(Rect2(a + Vector2(20, 110), Vector2(66, 30)), Color(0.05, 0.05, 0.07, 0.75)); draw_rect(Rect2(a + Vector2(844 - long, 110), Vector2(long + 16, 30)), Color(0.05, 0.05, 0.07, 0.75))
+		text(a + Vector2(28, 132), "Norb", 22, UI.GREEN, Kit.bold); draw_string(Kit.bold, a + Vector2(600, 132), q[0], HORIZONTAL_ALIGNMENT_RIGHT, 252, 22, UI.TEXT)
 		if out != "": ConGames.bubble(self, (me if whose else you) + Vector2(0, -222), out, UI.AMBER, 23)
 
 
@@ -688,7 +691,7 @@ class Joust extends Mini:
 		text(a + Vector2(560, 40), "Norb %d   Brenda %d" % [you, them], 24, UI.AMBER, Kit.bold); text(a + Vector2(290, 40), "Pass %d of 3" % mini(pass_ + 1, 3), 22, UI.DIM, Kit.bold)
 		var w: String = told if told != "" else SAYS[mini(pass_, 2)] if x < 0.35 else ""
 		if w != "": ConGames.bubble(self, a + Vector2(440, 122), w, (UI.GREEN if good else ConGames.RED) if told != "" else UI.AMBER, 24)
-		if brace > 0.3: text(me + Vector2(-40, 34), "BRACED", 18, UI.TEXT, Kit.bold)
+		if brace > 0.3: draw_rect(Rect2(me + Vector2(-48, 14), Vector2(88, 28)), Color(0.05, 0.05, 0.07, 0.75)); text(me + Vector2(-40, 34), "BRACED", 18, UI.TEXT, Kit.bold)
 
 
 # ================================================================ soup

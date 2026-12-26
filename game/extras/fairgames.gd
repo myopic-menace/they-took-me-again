@@ -229,12 +229,17 @@ class Scream extends Turns.Desk:
 	func _norb(p: Vector2, s: float, open: float, low: float) -> void:
 		Dolls.bust(self, Dolls.him_flushed(Color("e87a5a"), open * 0.6), p, 42 * s, {"lids": 1.0, "gape": open * 1.6, "slot": s, "clip": Rect2(p + Vector2(-110, -130) * s, Vector2(220 * s, 130 * s + low - p.y))})
 
+	var booth: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "Hold %s: scream     let go: breathe in     %d of %d" % [Controls.key("use"), mini(shot, o.shots.size()), o.shots.size()])
 		var room := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(room, Color("2a2036"))
-		for i in 15: draw_rect(Rect2(room.position + Vector2(i * 58, 0), Vector2(27, 264)), Color("32263f"))
-		draw_rect(Rect2(room.position + Vector2(0, 264), Vector2(848, 112)), Color("1c1626"))
+		if booth == null:
+			booth = Scenery.new(self, room.size, 264, {"dim": 0.5})
+			booth.wall(Color("4a3a60"))
+			for i in 30: booth.m.cyl(booth.wall_at(i * 29.5, 276, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 4.4, Color("6a5488").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+			booth.m.box(booth.floor_at(424, 264) + Vector3(0, -1.0, 0.7), Vector3(12, 2.0, 0.6), Color("4a3a5a"), 1)
+		booth.show(self, room.position)
 		var n := room.position + Vector2(192, 170) + (Vector2(sin(t * 61.0), cos(t * 47.0)) * 3.0 if loud else Vector2.ZERO)
 		_norb(n, 1.0, 1.0 if loud else 0.0, room.position.y + 272)
 		if loud: block(Rect2(room.position + Vector2(28, 16), Vector2(330, 60)), "A" + "A".repeat(int((1.0 - air) * 8)) + "GH", 44, UI.AMBER, Kit.bold, true)
