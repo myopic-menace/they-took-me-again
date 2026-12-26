@@ -211,7 +211,7 @@ class Train extends Mini:
 		draw_colored_polygon(PackedVector2Array([Vector2(nose, y + 88), Vector2(nose + way * 130, y + 52), Vector2(nose + way * 130, y + 136)]), Color(1, 0.95, 0.75, 0.16))
 		middle(r.position + Vector2(400, 40), RUNS[n][0], 24, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(r.position + Vector2(0, 356), Vector2(800, 54)), Color(0.05, 0.05, 0.06, 0.8))
-		text(r.position + Vector2(20, 390), "%d of 90 feet" % int(at), 22, UI.TEXT)
+		text(r.position + Vector2(20, 390), "%d of 90 feet" % mini(int(at), 90), 22, UI.TEXT)
 		text(r.position + Vector2(560, 390), "Speed", 22, UI.TEXT)
 		bar(r.position + Vector2(620, 375), 160, speed / 26.0, UI.AMBER)
 		if pause > 0.0:
