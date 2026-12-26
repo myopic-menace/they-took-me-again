@@ -156,30 +156,19 @@ static func robot(g: Game) -> void:
 	if "st_paper" not in G.owned or not medal("st_stars") or not medal("st_hundred"): push_error("ROBOT FAILED no reward at the stand")
 
 
-# ================================================================ somebody, drawn flat
+# ================================================================ somebody, from the chest up
 static func bust(m: CanvasItem, at: Vector2, k: float, q: Array, mood := 0.0) -> void:
-	var skin := Color(q[1])
-	var hair := Color(q[2])
-	var top := Color(q[4])
-	m.draw_colored_polygon(PackedVector2Array([at + Vector2(-34, 46) * k, at + Vector2(-26, 14) * k, at + Vector2(26, 14) * k, at + Vector2(34, 46) * k]), top)
-	m.draw_rect(Rect2(at + Vector2(-7, 4) * k, Vector2(14, 14) * k), skin.darkened(0.12))
-	if q[3] == "curls": for i in 9: m.draw_circle(at + Vector2.from_angle(PI + i * PI / 8.0) * 25 * k + Vector2(0, -12) * k, 10 * k, hair)
-	if q[3] == "bun": m.draw_circle(at + Vector2(0, -46) * k, 10 * k, hair)
-	m.draw_circle(at + Vector2(0, -14) * k, 23 * k, skin)
-	if q[3] in ["bun", "mop", "flat"]:
-		var l := PackedVector2Array()
-		for i in 13: l.append(at + Vector2(0, -14) * k + Vector2.from_angle(PI + i * PI / 12.0) * 25 * k)
-		for i in 7: l.append(at + Vector2(18 - i * 6, (-22 if q[3] != "mop" else -18 - 6 * (i % 2))) * k)
-		m.draw_colored_polygon(l, hair)
-	elif q[3] in ["hat", "cap"]:
-		m.draw_rect(Rect2(at + Vector2(-20, -46) * k, Vector2(40, 20) * k), Color("7a5a34") if q[3] == "hat" else Color("3a7a4a"))
-		m.draw_line(at + Vector2(-36 if q[3] == "hat" else -20, -26) * k, at + Vector2(36, -26) * k, Color("6a4a2a") if q[3] == "hat" else Color("2a5a3a"), 6 * k)
-	for x: float in [-8.0, 8.0]:
-		m.draw_circle(at + Vector2(x, -14) * k, 3.2 * k, Color("1c1a1e"))
-		if mood < -0.3: m.draw_line(at + Vector2(x * 1.6, -23) * k, at + Vector2(x * 0.5, -19) * k, Color("1c1a1e"), 2.5 * k)
-	if mood >= 0.3: m.draw_arc(at + Vector2(0, -8) * k, 8 * k, 0.3, PI - 0.3, 10, Color("1c1a1e"), 2.5 * k)
-	elif mood < -0.3: m.draw_arc(at + Vector2(0, 2) * k, 8 * k, PI + 0.4, TAU - 0.4, 10, Color("1c1a1e"), 2.5 * k)
-	else: m.draw_line(at + Vector2(-6, -3) * k, at + Vector2(6, -3) * k, Color("1c1a1e"), 2.5 * k)
+	var cross := mood < -0.3
+	Dolls.bust(m, look_of(q), at + Vector2(0, -14) * k, 21 * k, {"lids": 0.5 if cross else -1.0, "nod": 0.22 if cross else 0.0, "gape": 0.5 if mood >= 0.3 and mood < 1.0 else -1.0, "clip": Rect2(at + Vector2(-90, -90) * k, Vector2(180, 136) * k)})
+
+
+## Who they are in town, if they're anybody. If they aren't, they're made from what the list says.
+static func look_of(q: Array) -> Dictionary:
+	var who: String = "Sheriff Buckley" if q[0] == "Sheriff" else q[0]
+	if Cast.LOOKS.has(who) or Extras.table("LOOKS").has(who): return Cast.look(who)
+	var l := {"skin": q[1], "hair": q[2], "hair_style": {"curls": "curl", "bun": "bun", "mop": "messy"}.get(q[3], "short"), "top": q[4], "legs": "3a4458"}
+	if q[3] in ["hat", "cap"]: l["hat"] = "straw" if q[3] == "hat" else "cap"
+	return l
 
 
 # ================================================================ the rush

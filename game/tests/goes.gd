@@ -87,7 +87,7 @@ func _ready() -> void:
 		if only >= 0 and level != only: continue
 		Settings.level = level
 		var tally := {}
-		for key: String in Goes.FOR: for i in (Goes.FOR[key] as Array).size(): for who in WHO.size(): for again in 4 if who == 0 else 1:
+		for key: String in Goes.FOR: for i in (Goes.FOR[key] as Array).size(): for who in WHO.size(): for again in (16 if Goes.FOR[key][i][0] == "drop" else 4) if who == 0 else 1: # letting go of things is the hardest to judge from a few
 			var m: Turns.Tries = Turns.play(key)
 			add_child(m)
 			m.set_process(false)

@@ -77,15 +77,8 @@ class Tiptoe extends Mini:
 		draw_rect(Rect2(c + Vector2(-78, 6), Vector2(28, 76)), Color("6a4a3c"))
 		draw_rect(Rect2(c + Vector2(50, 6), Vector2(28, 76)), Color("6a4a3c"))
 		var puff := snore()
-		draw_circle(c + Vector2(0, 34), 42 + puff * 5, Color("6a7a5a"))
 		var up := pause > 0.0
-		draw_circle(c + Vector2(0, -30 - puff * 3), 30, Color("e8c4aa"))
-		draw_arc(c + Vector2(0, -34 - puff * 3), 34, PI, TAU, 16, Color("a83a32"), 6)
-		for x_: float in [-1.0, 1.0]:
-			draw_circle(c + Vector2(x_ * 33, -28 - puff * 3), 13, Color("a83a32"))
-			if up: draw_circle(c + Vector2(x_ * 11, -34), 5, Color.BLACK)
-			else: draw_line(c + Vector2(x_ * 11 - 6, -33 - puff * 3), c + Vector2(x_ * 11 + 6, -33 - puff * 3), Color("5a3a30"), 3)
-		draw_rect(Rect2(c + Vector2(-13, -20 - puff * 3), Vector2(26, 7)), Color("a8a098"))
+		Dolls.draw(self, "Mr. Underhill", c + Vector2(0, 82), 1.5, {"pose": "sit", "turn": 0.0, "walk": 0.0, "lids": 1.0 if up else 0.0, "gape": puff * 0.7, "nod": 0.0 if up else 0.3 - puff * 0.18})
 		if puff > 0.05 and not up:
 			for i in 3:
 				var k := fmod(clock * 0.8 + i * 0.33, 1.0)
@@ -98,16 +91,7 @@ class Tiptoe extends Mini:
 		# Norb, on tiptoe, which is a figure of speech
 		var p := Vector2(r.position.x + 34 + x * 57.2, floor_)
 		var bob := absf(sin(x * PI)) * 8.0
-		var skin := Color("ecc4aa")
-		draw_line(p + Vector2(-9, -34), p + Vector2(-13 + bob, -4), skin, 10)
-		draw_line(p + Vector2(9, -34), p + Vector2(15 - bob, -4 - bob * 0.5), skin, 10)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-22, -96 - bob), p + Vector2(20, -96 - bob), p + Vector2(32, -30), p + Vector2(-32, -30)]), Color("2b2a30"))
-		draw_line(p + Vector2(8, -86 - bob), p + Vector2(38, -92 - bob * 1.6), Color("37353e"), 13)
-		draw_circle(p + Vector2(40, -93 - bob * 1.6), 7, skin)
-		draw_circle(p + Vector2(0, -106 - bob), 19, Color("6a4a2c"))
-		draw_circle(p + Vector2(3, -116 - bob), 18, skin)
-		draw_arc(p + Vector2(10, -119 - bob), 6, 0, TAU, 10, Color("201e22"), 2.5)
-		if not Worn.on(self, p + Vector2(2, -128 - bob), 60): draw_line(p + Vector2(-28, -131 - bob), p + Vector2(32, -131 - bob), Color("3e3c46"), 7); draw_rect(Rect2(p + Vector2(-16, -154 - bob), Vector2(35, 22)), Color("3e3c46"))
+		Dolls.draw(self, "Norb", p + Vector2(0, -bob * 0.4), 1.05, {"face": 1.0, "crouch": 0.25, "bend": Vector3(0.18, 0, 0), "left": p + Vector2(18, -84 - bob), "right": p + Vector2(42, -90 - bob * 1.6)})
 		text(r.position + Vector2(18, 34), "HIM", 20, UI.TEXT)
 		bar(r.position + Vector2(74, 20), 200, puff, Color("8ab8ff"))
 		text(r.position + Vector2(18, 62), "WAKING", 20, UI.TEXT)

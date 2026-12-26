@@ -359,20 +359,6 @@ class Jinx extends Turns.Desk:
 
 	func _man(p: Vector2, way_: float, who: String) -> void:
 		var norb := who == "Norb"
-		var top := Color("8a7a5a") if norb else Color("b04a34")
-		var hair := Color("5a4030") if norb else Color("8a5a3a")
 		var fidget := sin(quiet * 9.0) * 3.0 if not norb and quiet > WAIT * 0.45 and not done else 0.0
-		for d: float in [-12.0, 12.0]: draw_line(p + Vector2(d, -44), p + Vector2(d + (fidget if d > 0 else 0.0), 0), Color("4a4a58"), 15)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-28, -38), p + Vector2(-23, -104), p + Vector2(23, -104), p + Vector2(28, -38)]), top)
-		var h := p + Vector2(fidget, -124)
-		draw_circle(h - Vector2(3 * way_, 4), 24, hair)
-		draw_circle(h + Vector2(3 * way_, 1), 22, Color("e8bc9c"))
-		if norb: draw_colored_polygon(PackedVector2Array([h + Vector2(25 * way_, 5), h + Vector2(-18 * way_, 4), h + Vector2(-6 * way_, 28), h + Vector2(14 * way_, 32)]), hair)
-		else: draw_rect(Rect2(h + Vector2(14 * way_ - 9, 7), Vector2(18, 6)), hair)
-		draw_circle(h + Vector2(15 * way_, -2), 3, INK)
 		var open_ := (shown > 0.9 or (not norb and (done or quiet > WAIT - 1.0)))
-		if open_: draw_circle(h + Vector2(17 * way_, 13), 5, Color("5a2a2a"))
-		var hat := Color("4a4038") if norb else Color("3a5a4a")
-		draw_rect(Rect2(h + Vector2(-19, -37), Vector2(38, 20)), hat)
-		if norb: draw_rect(Rect2(h + Vector2(-34, -19), Vector2(68, 6)), hat.darkened(0.15))
-		else: draw_rect(Rect2(h + Vector2(-10 if way_ > 0 else -36, -19), Vector2(46, 6)), hat.darkened(0.15))
+		Dolls.draw(self, who, p + Vector2(fidget, 0), 1.1, {"face": way_, "gape": 0.9 if open_ else 0.0, "walk": 0.0})

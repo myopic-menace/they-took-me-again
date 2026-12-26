@@ -232,11 +232,6 @@ class Guests extends Turns.Desk:
 		if gone_[i] > 0.0: up = 60.0
 		var q := p + Vector2(gone_[i] * gone_[i] * -60.0, -up)
 		var a := 1.0 - maxf(0.0, gone_[i] - 0.6) * 2.5
-		var coat := Color(o.who[i][2], a)
-		if gone_[i] <= 0.0 and on < 2: coat = Color(coat.lerp(Color("c8c0b0"), 0.7), a) # he hasn't put it on yet
-		draw_colored_polygon(PackedVector2Array([q + Vector2(-24, 18), q + Vector2(24, 18), q + Vector2(52, 38), Vector2(q.x + 56, maxf(p.y, q.y) + 48), Vector2(q.x - 56, maxf(p.y, q.y) + 48), q + Vector2(-52, 38)]), coat)
-		draw_circle(q + Vector2(0, 14), 17, Color("d8a888", a))
-		for d: float in [-34.0, 34.0]: draw_circle(q + Vector2(d, -12), 8, Color("d8a888", a))
-		draw_circle(q + Vector2(0, -14), 35, Color(o.who[i][3], a))
-		if i == 2: draw_circle(q + Vector2(0, -30), 15, Color("e0b498", a)) # it's thinning
+		var coat: String = o.who[i][2] if gone_[i] > 0.0 or on >= 2 else "c8c0b0" # he hasn't put it on yet
+		Dolls.bust(self, {"skin": "d8a888", "hair": o.who[i][3], "hair_style": "ring" if i == 2 else "neck" if i == 1 else "short", "top": coat, "belly": 0.4}, q + Vector2(0, -10), 31.0, {"turn": 180.0, "tint": Color(1, 1, 1, a), "nod": 0.0 if woke == i else on * 0.14, "clip": Rect2(q + Vector2(-90, -90), Vector2(180, maxf(p.y, q.y) + 138 - q.y))})
 		if on >= 1 and woke != i and gone_[i] <= 0.0: text(q + Vector2(30, -40 - fmod(t * 9.0 + i * 5.0, 16.0)), "z", 24, UI.TEXT)

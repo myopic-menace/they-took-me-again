@@ -207,10 +207,8 @@ class Block extends Mini:
 		for i in 15: draw_line(r.position + Vector2(i * 60, 0), r.position + Vector2(i * 60, 340), Color("65547a") if zib else Color("584f44"), 4)
 		draw_rect(Rect2(c + Vector2(-150, 0), Vector2(300, 250)), Color("1a1620")); draw_rect(Rect2(c + Vector2(-150, 0), Vector2(300, 250)), Color("8a7a60"), false, 8) # the door he's come in by
 		var who := c + Vector2(at_ * 176.0, 116 - up_ * 58.0) # whoever's leaning
-		var col := Color("2b2a30")
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-62, 250), c + Vector2(62, 250), who + Vector2(52, 52), who + Vector2(-52, 52)]), col)
-		EverybodyGames.face(self, "Norb" if zib else "Zib", Rect2(who + Vector2(-58, -64), Vector2(116, 116)))
-		draw_rect(Rect2(who + Vector2(-58, -64), Vector2(116, 116)), Color("ff8a6a") if peek > 0.0 else UI.LINE, false, 4)
+		Dolls.bust(self, "Norb" if zib else "Zib", who + Vector2(0, -4), 46.0, {"lids": 1.0, "clip": Rect2(r.position, Vector2(840, 314))})
+		if peek > 0.0: draw_arc(who + Vector2(0, -8), 78, 0, TAU, 40, Color("ff8a6a"), 5)
 		var b := c + Vector2(0, 296) # the present
 		if peek > 0.0: draw_line(who + Vector2(0, 0), b, Color(1.0, 0.55, 0.4, 0.8), 5)
 		draw_rect(Rect2(b + Vector2(-420, 18), Vector2(840, 26)), Color("6a4a30"))
@@ -221,11 +219,7 @@ class Block extends Mini:
 			draw_rect(Rect2(b + Vector2(-8, -48), Vector2(16, 68)), Color("f0e0a0"))
 		for sx: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([b + Vector2(0, -50), b + Vector2(sx * 40, -72), b + Vector2(sx * 40, -36)]), Color("f0e0a0") if not zib else Color("c86ad8"))
 		var m := c + Vector2(me * 196.0, 250 - me_up * 54.0) # him, from behind. He's as wide as he can manage
-		var coat := Color("2b2a30")
-		var skin := Color("8fc49a") if zib else Color("ecc4aa")
-		CoverGames.hump(self, Vector2(m.x, minf(m.y + 60, r.end.y - 4)), 86, r.end.y, coat)
-		for sx: float in [-1.0, 1.0]: draw_line(m + Vector2(sx * 60, 26), m + Vector2(sx * 128, 2 + sin(t * 7.0 + sx) * 4.0), coat, 26); draw_circle(m + Vector2(sx * 136, 0 + sin(t * 7.0 + sx) * 4.0), 15, skin)
-		draw_circle(m + Vector2(0, -36), 40, Color("5a4030") if not zib else skin)
-		draw_rect(Rect2(m + Vector2(-58, -64), Vector2(116, 11)), Color("26242c")); draw_rect(Rect2(m + Vector2(-34, -96), Vector2(68, 36)), Color("26242c")); draw_rect(Rect2(m + Vector2(-34, -70), Vector2(68, 7)), Color("6a4a3a"))
+		var wave_ := sin(t * 7.0) * 4.0
+		Dolls.bust(self, "Zib" if zib else "Norb", m + Vector2(0, -36), 37.0, {"turn": 180.0, "left": m + Vector2(-128, wave_), "right": m + Vector2(128, -wave_), "slot": "me", "clip": Rect2(r.position, Vector2(840, 336))})
 		middle(Vector2(area.get_center().x, area.position.y + 436), said, 23, UI.AMBER if peek <= 0.0 else Color("ff8a6a"), Kit.bold)
 		bar(area.position + Vector2(660, 26), 196, clampf(gone() / long(), 0.0, 1.0), UI.GREEN)

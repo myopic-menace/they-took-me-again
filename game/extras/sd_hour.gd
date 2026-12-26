@@ -391,39 +391,15 @@ class Pass extends Mini:
 	## Mrs. Crisp, from the back, or not.
 	func _miss(c: Vector2) -> void:
 		var look := doing == Doing.LOOK
-		draw_rect(Rect2(c + Vector2(-27, -58), Vector2(54, 88)), Color("8a4a3a"))
-		draw_rect(Rect2(c + Vector2(-22, 30), Vector2(44, 34)), Color("4a4038"))
 		var arm := c + Vector2(-48, -78 + sin(wrote * 18.0) * 9.0) if doing == Doing.WRITE else c + Vector2(-46, -70) if doing == Doing.HUSH else c + Vector2(-40, -14)
-		draw_line(c + Vector2(-22, -48), arm, Color("8a4a3a"), 13)
-		draw_circle(arm, 7, Color("e4b898"))
-		draw_circle(c + Vector2(0, -80), 23, Color("e4b898") if look else Color("b8743a"))
-		draw_circle(c + Vector2(0, -106), 11, Color("b8743a"))
-		if look:
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-23, -84), c + Vector2(-15, -101), c + Vector2(15, -101), c + Vector2(23, -84)]), Color("b8743a"))
-			for x: float in [-9.0, 9.0]:
-				draw_circle(c + Vector2(x, -78), 8, Color("f4f0e4"))
-				draw_circle(c + Vector2(x, -78), 8, Color("22201c"), false, 2.5)
-				draw_circle(c + Vector2(x - 1, -76), 3, Color("22201c"))
-			draw_line(c + Vector2(-6, -64), c + Vector2(6, -64), Color("6a2a20"), 3)
+		Dolls.draw(self, MISS, c + Vector2(0, 62), 1.25, {"turn": 0.0 if look else 180.0, "lids": 1.0, "left": arm, "walk": 0.0})
 
 	## One of them, from behind, at a desk that's too small.
 	func _kid(c: Vector2, coat: Color, i: int, lean: bool) -> void:
 		var tilt := sin(t * 7.0 + i) * 3.0 if lean else 0.0
 		draw_rect(Rect2(c + Vector2(-46, 2), Vector2(92, 12)), Color("c89a5a"))
-		draw_rect(Rect2(c + Vector2(-32 + tilt, -22), Vector2(64, 78)), coat)
-		draw_circle(c + Vector2(tilt, -42), 23, [Color("8a5a34"), Color("e0c070"), Color("3a2a20"), Color("4a3a30"), Color("b8a0d8")][i])
-		match i:
-			0:
-				draw_rect(Rect2(c + Vector2(-34 + tilt, -56), Vector2(68, 7)), Color("1c1c20"))
-				draw_rect(Rect2(c + Vector2(-22 + tilt, -78), Vector2(44, 24)), Color("1c1c20"))
-				draw_rect(Rect2(c + Vector2(-22 + tilt, -62), Vector2(44, 6)), Color("8a2f38"))
-			2:
-				draw_rect(Rect2(c + Vector2(-23 + tilt, -66), Vector2(46, 18)), Color("2a3a68"))
-			3:
-				draw_rect(Rect2(c + Vector2(-24 + tilt, -66), Vector2(48, 20)), Color("f0ece4"))
-			4:
-				draw_rect(Rect2(c + Vector2(-32 + tilt, -60), Vector2(64, 6)), Color("4a3a30"))
-				draw_rect(Rect2(c + Vector2(-19 + tilt, -78), Vector2(38, 20)), Color("4a3a30"))
+		var who: Variant = ["Norb", "Brad", "Officer Tweed", {"skin": "a87450", "hair": "2a2422", "beard": "full", "top": coat.to_html(false), "hat": "cap", "hat_c": "f0ece4", "belly": 0.5}, "Regular Steve"][i]
+		Dolls.bust(self, who, c + Vector2(tilt, -42), 20.0, {"turn": 180.0, "clip": Rect2(c + Vector2(-90, -140), Vector2(180, 196))})
 		draw_rect(Rect2(c + Vector2(-38, 52), Vector2(76, 9)), Color("5a6468"))
 
 

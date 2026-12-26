@@ -267,25 +267,14 @@ class Hands extends Mini:
 		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Sides.ground(Color("7aa860")))
 		for i in 3:
 			var c: Vector2 = a + WHERE[i]
-			var l: Dictionary = LOOKS[KIDS[i]]
-			var skin := Color(l.skin)
 			var jump := absf(sin(t * 11.0)) * 9.0 if up[i] >= 0 and left[i] < 1.4 else 0.0
 			c.y -= jump
-			draw_rect(Rect2(c + Vector2(-36, 34), Vector2(72, 76)), Color(l.top))
+			var hand := c + Vector2(57 + sin(t * 9.0) * 4.0, -50)
+			var o_ := {"slot": i, "gape": 0.9 if up[i] >= 0 or says[i] != "" and busy > 0.0 else 0.0, "lids": 0.45 if sulk[i] > 0.0 and says[i] == "...I forgot." else 1.0, "clip": Rect2(a + Vector2(24, 0), Vector2(832, 312))}
 			if up[i] >= 0: # and there it is
-				draw_line(c + Vector2(36, 46), c + Vector2(56 + sin(t * 9.0) * 4.0, -44), Color(l.top), 17)
-				draw_circle(c + Vector2(57 + sin(t * 9.0) * 4.0, -54), 12, skin)
-				var k: float = clampf(left[i] / patience(), 0.0, 1.0)
-				draw_arc(c + Vector2(57, -54), 21, -PI / 2, -PI / 2 + TAU * k, 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - k), 6)
-			else: draw_line(c + Vector2(38, 44), c + Vector2(46, 92), Color(l.top), 17)
-			draw_circle(c + Vector2(0, -5), 38, Color(l.hair))
-			if l.hair_style == "long": draw_rect(Rect2(c + Vector2(-38, -5), Vector2(76, 48)), Color(l.hair))
-			draw_circle(c + Vector2(0, 4), 32, skin)
-			for x: float in [-12.0, 12.0]:
-				draw_circle(c + Vector2(x, 0), 4 if sulk[i] < 0.6 or says[i] != "...I forgot." else 2, Color("2a2020"))
-				if l.has("glasses"): draw_arc(c + Vector2(x, 0), 10, 0, TAU, 20, Color(l.glasses), 3)
-			if up[i] >= 0 or says[i] != "" and busy > 0.0: draw_circle(c + Vector2(0, 17), 7, Color("7a2a2a"))
-			else: draw_line(c + Vector2(-8, 17), c + Vector2(8, 17), Color("7a3a36"), 3)
+				o_["right"] = hand
+				draw_arc(c + Vector2(57, -54), 24, -PI / 2, -PI / 2 + TAU * clampf(left[i] / patience(), 0.0, 1.0), 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - clampf(left[i] / patience(), 0.0, 1.0)), 6)
+			Dolls.bust(self, KIDS[i], c + Vector2(0, 2), 31.0, o_)
 		for i in 28: draw_line(a + Vector2(38 + i * 30, 250), a + Vector2(38 + i * 30, 312), Color(1, 1, 1, 0.55), 4) # the fence
 		draw_line(a + Vector2(24, 262), a + Vector2(856, 262), Color(1, 1, 1, 0.55), 4)
 		for i in 3:

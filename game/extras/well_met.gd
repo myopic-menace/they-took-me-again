@@ -302,6 +302,9 @@ static func robot(g: Game) -> void:
 	w.p.speed = 1.0
 	var others := Walks._out.duplicate()
 	Walks._out.assign([w]) # or two others who happen to be passing say it first
+	for who: String in HELLOS: # and so may somebody else who's standing there
+		var o: Variant = g.place.folk.get(who)
+		if is_instance_valid(o) and o != steve and o.position.distance_to(steve.position) < 6.0: o.position = g.place.nearest_free(steve.position + Vector3(12, 0, 0))
 	_reply = []
 	for i in 8: # there may be a bush in the way of one of them
 		if not _reply.is_empty(): break

@@ -232,28 +232,14 @@ class Eat extends Mini:
 		said_t = 1.4
 
 	func _head(c: Vector2, norb: bool) -> void:
-		var skin := Color("ecc4aa") if norb else Color("e4b49a")
-		if norb and stuck > 0.6:
-			skin = Color("c87a8a")
-		var open := jaw * 14.0 if norb else 0.0
-		draw_rect(Rect2(c + Vector2(-74, 74), Vector2(148, 90)), Color("46505c") if norb else Color("d8a0b0"))
-		draw_circle(c, 70, skin)
-		draw_circle(c + Vector2(-34, 26 + open * 0.5), 34 + jaw * 6, skin)
-		draw_circle(c + Vector2(34, 26 + open * 0.5), 34 + (6 if norb else 0), skin)
+		var a := area.position
+		var o_ := {"clip": Rect2(a + Vector2(20, 56), Vector2(840, 420)), "turn": 0.0}
+		if norb: o_.merge({"gape": jaw, "lids": 1.0, "gaze": Vector2(last * 0.1 + 0.001, 0.0), "tint": Color("e89aa8") if stuck > 0.6 else Color.WHITE})
+		else: o_.merge({"lids": 0.0, "gape": 0.0, "nod": 0.12})
+		Dolls.bust(self, "Norb" if norb else "Carl, fair", c, 62.0, o_)
 		if norb:
-			for i in 12: draw_circle(c + Vector2(-52 + i * 9.5, 62 + sin(i * 2.0) * 5 + open), 12, Color("6a4a2c"))
-			for sx: float in [-1.0, 1.0]:
-				draw_circle(c + Vector2(sx * 26, -10), 21, Color("20202a"))
-				draw_circle(c + Vector2(sx * 26, -10), 17, Color("cfe4e8"))
-				draw_circle(c + Vector2(sx * 26 + last * 4, -8), 6, Color("1b1a1e"))
-			if not Worn.on(self, c + Vector2(0, -46), 170): Toss.fedora(self, c + Vector2(0, -46), 2.5)
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-44, 80), c + Vector2(44, 80), c + Vector2(30, 150), c + Vector2(-30, 150)]), Color("f4f0e6"))
-			middle(c + Vector2(0, 122), "GOOD BIB", 15, Color("a83a32"), Kit.bold)
-		else:
-			for sx: float in [-1.0, 1.0]: draw_line(c + Vector2(sx * 26 - 10, -8), c + Vector2(sx * 26 + 10, -8), Color("3a3030"), 4)
-			draw_circle(c + Vector2(0, -52), 48, Color("8a3a5a"))
-			draw_rect(Rect2(c + Vector2(-58, -50), Vector2(116, 14)), Color("7a2a4a"))
-		draw_rect(Rect2(c + Vector2(-18, 30), Vector2(36, 5 + open)), Color("5a2a2a"))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-44, 86), c + Vector2(44, 86), c + Vector2(30, 156), c + Vector2(-30, 156)]), Color("f4f0e6"))
+			middle(c + Vector2(0, 126), "GOOD BIB", 15, Color("a83a32"), Kit.bold)
 
 	func _draw() -> void:
 		frame("SIXTY ONE TENDERS", "Left, right, left, right to chew. %s to swallow, in the green." % Controls.key("use"))
@@ -394,8 +380,7 @@ class Race extends Mini:
 			var x := fposmod(i * 57.0 - roll * 0.5, 900.0) - 20.0
 			if x > 10 and x < 830:
 				var c: Color = [Color("a84a3a"), Color("3a6a9a"), Color("c8a03a"), Color("5a8a5a"), Color("8a5a8a")][i % 5]
-				draw_rect(Rect2(a + Vector2(x + 16, 118 - absf(sin(t * 5 + i)) * 6), Vector2(28, 50)), c)
-				draw_circle(a + Vector2(x + 30, 108 - absf(sin(t * 5 + i)) * 6), 12, Color("e4b898").darkened((i % 4) * 0.13))
+				Dolls.draw(self, Dolls.stranger(c, Color("e4b898").darkened((i % 4) * 0.13), [Color("3a2a22"), Color("8a8480"), Color("b86a3a"), Color("d8b070"), Color("26242a")][i % 5]), a + Vector2(x + 30, 206 - absf(sin(t * 5 + i)) * 6), 0.85, {"pose": "cheer" if i % 5 == 2 else "stand", "walk": 0.0})
 		draw_rect(Rect2(a + Vector2(20, 168), Vector2(840, 308)), Color("a88a5a"))
 		for i in 5: draw_rect(Rect2(a + Vector2(20, 168 + i * 76), Vector2(840, 4)), Color("f0e8d8"))
 		for i in 12:
@@ -436,6 +421,8 @@ class Race extends Mini:
 class Hands extends Mini:
 	## Everybody in town wants something done with their hand. Work out what before they're offended.
 	const WANT := 18
+	const OF := [["Hank", "Wanda", "Gus", "Duane"], ["Skip", "Kiran", "Lonnie", "Bored teenager"], ["Doris", "Mrs. Pell", "Mr. Olmstead", "Nan"]] # who does which
+	const LINE := ["Ruthie", "Duke", "Kiran", "Lorraine", "Vern", "Doris", "Chuck", "Birdwatcher"]
 	const CALLS := ["SHAKE", "HIGH FIVE", "TIP THE HAT", "DO NOTHING"]
 	const WHO := [["A firm one. He was a WELDER.", "She's still holding on.", "It's damp. WHY'S it damp?", "That's a hand, all right."], ["UP TOP!", "He left me hanging for a year.", "Ow. OW."], ["M'lady.", "M'sir.", "She giggled."], ["It's a goose. Do not.", "He's got a clipboard. Look at the floor.", "That's a baby. It's loaded."]]
 	var kind := 0
@@ -515,9 +502,7 @@ class Hands extends Mini:
 		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color("3a3450"))
 		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(38, 70)), Color("a83a30"))
 		for i in 8: # the line
-			var c := a + Vector2(480 + i * 46, 250 - i * 6)
-			draw_rect(Rect2(c + Vector2(-22, 22), Vector2(44, 130)), [Color("5a7a9a"), Color("9a5a4a"), Color("5a8a5a"), Color("c8a03a")][(i + n) % 4].darkened(0.35))
-			draw_circle(c, 24, Color("e4b898").darkened(0.35 + ((i + n) % 3) * 0.12))
+			Dolls.draw(self, LINE[(i + n) % LINE.size()], a + Vector2(500 + i * 46, 474 - i * 6), 1.7, {"face": -1.0, "turn": 60.0, "slot": i, "walk": 0.0, "tint": Color(0.6, 0.58, 0.68)})
 		var near := 1.0 - pow(1.0 - clampf(clock / 0.35, 0, 1), 3.0) if gap <= 0.0 else 1.0
 		var x := lerpf(560.0, 420.0, near)
 		var hand := a + Vector2(x - 40, 300)
@@ -534,28 +519,9 @@ class Hands extends Mini:
 			draw_circle(g + Vector2(-100, -168), 6, Color("1b1a1e"))
 			draw_line(g + Vector2(-118, -184), g + Vector2(-90, -176), Color("1b1a1e"), 5)
 		else:
-			var body := a + Vector2(x + 120, 210)
-			draw_rect(Rect2(body + Vector2(-56, 50), Vector2(112, 216)), top)
-			draw_circle(body, 58, skin)
-			for sx: float in [-20.0, 16.0]: draw_circle(body + Vector2(sx - 8, -6), 6, Color("1b1a1e"))
-			draw_arc(body + Vector2(-8, 14), 20, 0.3, PI - 0.3, 12, Color("5a2a2a"), 5)
-			match kind:
-				0:
-					draw_line(body + Vector2(-40, 90), hand + Vector2(20, 0), top, 30)
-					draw_circle(hand, 22, skin)
-					for i in 4: draw_line(hand + Vector2(-8, -12 + i * 8), hand + Vector2(-36, -12 + i * 8), skin, 8)
-					draw_line(hand + Vector2(0, -14), hand + Vector2(-14, -36), skin, 9)
-				1:
-					hand.y = a.y + 190
-					draw_line(body + Vector2(-40, 90), hand + Vector2(14, 40), top, 30)
-					draw_circle(hand + Vector2(0, 10), 26, skin)
-					for i in 4: draw_line(hand + Vector2(-18 + i * 12, 0), hand + Vector2(-22 + i * 15, -40), skin, 10)
-				2:
-					draw_circle(body + Vector2(0, -30), 50, Color("d8d4dc"))
-					draw_circle(body + Vector2(0, -80), 24, Color("d8d4dc"))
-					draw_circle(body + Vector2(0, 6), 46, skin)
-					for sx: float in [-24.0, 12.0]: draw_arc(body + Vector2(sx - 4, 0), 13, 0, TAU, 18, Color("c8a040"), 4)
-					draw_line(body + Vector2(-50, 100), body + Vector2(10, 160), top.lightened(0.15), 26)
+			var body := a + Vector2(x + 130, 230)
+			hand = [hand, a + Vector2(x - 6, 176), body + Vector2(-10, 130)][kind]
+			Dolls.bust(self, OF[kind][n % 4], body, 56.0, {"face": -1.0, "turn": 40.0, "left": hand, "bend": Vector3(0.3 if kind == 2 else 0.0, 0, 0), "slot": n % 2, "clip": Rect2(a + Vector2(20, 56), Vector2(840, 420))})
 		if gap <= 0.0:
 			var left := 1.0 - clock / time
 			draw_arc(a + Vector2(440, 104), 26, -PI / 2, -PI / 2 + TAU * left, 32, UI.AMBER if left > 0.35 else Color("ff5a4a"), 9)
@@ -564,18 +530,9 @@ class Hands extends Mini:
 			shout(a + Vector2(430, 124), "GOOD." if last else "NO.", 40, UI.GREEN if last else Color("ff6a5a"), Kit.title)
 		# him
 		var me := a + Vector2(170, 210)
-		draw_rect(Rect2(me + Vector2(-70, 60), Vector2(140, 206)), Color("2b2a30"))
-		draw_circle(me, 60, Color("ecc4aa"))
-		for i in 11: draw_circle(me + Vector2(-44 + i * 8.6, 52 + sin(i * 2.0) * 4), 11, Color("6a4a2c"))
-		for sx: float in [-22.0, 24.0]:
-			draw_circle(me + Vector2(sx, -8), 18, Color("20202a"))
-			draw_circle(me + Vector2(sx, -8), 14, Color("cfe4e8"))
-			draw_circle(me + Vector2(sx + 4, -7), 5, Color("1b1a1e"))
-		draw_rect(Rect2(me + Vector2(-16, 26), Vector2(34, 7)), Color("f4f0e6"))
-		if not Worn.on(self, me + Vector2(0, -40 - (30 if gap > 0.0 and last and kind == 2 else 0)), 143): Toss.fedora(self, me + Vector2(0, -40 - (30 if gap > 0.0 and last and kind == 2 else 0)), 2.1)
-		var paw := me + (Vector2(150, 96) if kind == 0 and gap > 0.0 else (Vector2(150, -6) if kind == 1 and gap > 0.0 else Vector2(90, 130)))
-		draw_line(me + Vector2(40, 100), paw, Color("2b2a30"), 32)
-		draw_circle(paw, 21, Color("ecc4aa"))
+		var busy := gap > 0.0 and last == 1
+		var paw := me + (Vector2(150, 96) if kind == 0 and gap > 0.0 else Vector2(150, -6) if kind == 1 and gap > 0.0 else Vector2(66, -58) if kind == 2 and gap > 0.0 else Vector2(90, 120))
+		Dolls.bust(self, "Norb", me, 56.0, {"face": 1.0, "turn": 40.0, "right": paw, "nod": 0.35 if busy and kind == 2 else 0.0, "bend": Vector3(0.25 if busy and kind == 2 else 0.0, 0, 0), "clip": Rect2(a + Vector2(20, 56), Vector2(840, 420))})
 		bar(a + Vector2(600, 76), 240, mood, UI.GREEN)
 		text(a + Vector2(526, 92), "POLLS", 24, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(a + Vector2(30, 68), Vector2(108, 32)), Color(0.05, 0.05, 0.06, 0.86))

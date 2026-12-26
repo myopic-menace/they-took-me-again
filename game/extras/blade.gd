@@ -505,27 +505,17 @@ static func yard(m: Mini, r: Rect2) -> void:
 ## Norb, from behind, with his arms where they need to be.
 static func him(m: Mini, at: Vector2, tilt: float, blade: float, leg := false, k := 1.0) -> void:
 	var up := Vector2(0, -1).rotated(tilt) * k
-	var side := Vector2(1, 0).rotated(tilt) * k
-	var coat := Color("26262c")
-	m.draw_line(at, at + up * 46 - side * 9, Color("4a4a56"), 13 * k)
-	if leg: m.draw_polyline(PackedVector2Array([at + up * 46 + side * 9, at + up * 34 + side * 34, at + up * 18 + side * 14]), Color("4a4a56"), 12 * k)
-	else: m.draw_line(at + side * 24, at + up * 46 + side * 9, Color("4a4a56"), 13 * k)
-	m.draw_colored_polygon(PackedVector2Array([at + up * 34 - side * 34, at + up * 34 + side * 34, at + up * 104 + side * 25, at + up * 104 - side * 25]), coat)
-	m.draw_circle(at + up * 60, 32 * k, coat)
-	var hand := at + up * 82 + Vector2.from_angle(blade) * 40 * k
-	m.draw_line(at + up * 96 - side * 20, hand, coat.lightened(0.08), 14 * k)
-	m.draw_line(at + up * 96 + side * 20, hand, coat.lightened(0.08), 14 * k)
-	m.draw_circle(hand, 8 * k, Color("e0b090"))
-	m.draw_line(hand, hand + Vector2.from_angle(blade) * 96 * k, Color("e8eef4"), 5 * k)
-	m.draw_line(hand - Vector2.from_angle(blade) * 12 * k, hand + Vector2.from_angle(blade) * 8 * k, Color("8a2f36"), 8 * k)
-	m.draw_circle(at + up * 122, 19 * k, Color("6a4a34"))
-	m.draw_set_transform(at + up * 130, tilt, Vector2(k, k))
-	var his := Worn.on(m, Vector2(0, 4), 68)
-	m.draw_set_transform(Vector2.ZERO)
-	if his: return
-	m.draw_line(at + up * 130 - side * 34, at + up * 130 + side * 34, Color("1c1a20"), 8 * k)
-	m.draw_colored_polygon(PackedVector2Array([at + up * 130 - side * 20, at + up * 130 + side * 20, at + up * 154 + side * 15, at + up * 154 - side * 15]), Color("1c1a20"))
-	m.draw_line(at + up * 134 - side * 19, at + up * 134 + side * 19, Color("e8e4d8"), 5 * k)
+	var way := Vector2.from_angle(blade)
+	var hand := at + up * 82 + way * 40 * k
+	var low := way.y > 0.4 # it's behind his legs, then, and that's no use to anybody
+	if not low: _sword(m, hand, way, k)
+	Dolls.draw(m, "Norb", at, k * 1.05, {"turn": 180.0, "tip": tilt, "knee": 1.0 if leg else 0.0, "left": hand - way * 9 * k, "right": hand, "walk": 0.0})
+	if low: _sword(m, hand, way, k)
+
+
+static func _sword(m: Mini, hand: Vector2, way: Vector2, k: float) -> void:
+	m.draw_line(hand, hand + way * 96 * k, Color("e8eef4"), 5 * k)
+	m.draw_line(hand - way * 14 * k, hand + way * 8 * k, Color("8a2f36"), 8 * k)
 
 
 ## One press for each push of the stick, however many times the pad says so.
@@ -917,12 +907,9 @@ class Duel extends Mini:
 		var top := Color(foe[3][4])
 		var hit := state == 2 and not ok
 		var lean := Vector2(-60 if hit else 0, 0) + Vector2(minf(split, 0.5) * 40, 0) * float(cutting)
-		for x: float in [-13.0, 13.0]: draw_line(f + lean + Vector2(x, 48), f + Vector2(x * 1.5, 112), Color("3a4458"), 17)
-		draw_rect(Rect2(f + lean + Vector2(-31, -20), Vector2(62, 76)), top)
-		SnackStand.bust(self, f + lean + Vector2(0, -42), 1.15, foe[3], -0.6 if cutting else (0.6 if hit else 0.0))
 		var c := [Color("ff7ac8"), Color("5ad8d0"), Color("ffd040"), Color("8ae05a")][absi(hash(foe[0])) % 4] as Color
-		var h := f + lean + Vector2(-34, 6)
-		draw_line(f + lean + Vector2(-24, -8), h, top.darkened(0.2), 13)
+		var h := f + lean + Vector2(-44, 6)
+		Dolls.draw(self, SnackStand.look_of(foe[3]), f + lean + Vector2(0, 112), 1.4, {"face": -1.0, "walk": 0.0, "left": h, "bend": Vector3(-0.2 if cutting else 0.3 if hit else 0.0, 0, 0), "gape": 0.8 if cutting else -1.0})
 		if cutting:
 			var k := minf(split, 0.9)
 			draw_line(h, h + Vector2(-22, -52), c, 15)
@@ -1033,9 +1020,9 @@ class Forms extends Mini:
 			draw_rect(Rect2(r.position + Vector2(40, 200), Vector2(150, 120)), Color("3a3834"))
 			draw_rect(Rect2(r.position + Vector2(52, 212), Vector2(112, 92)), Color("a8c8c0"))
 			var d := r.position + Vector2(108, 300)
-			draw_line(d, d + Vector2(0, -44), Color("4a4a56"), 16)
-			draw_circle(d + Vector2(0, -56), 11, Color("d8a888"))
-			if pose >= 0: draw_line(d + Vector2(0, -32), d + Vector2(0, -32) + Vector2.from_angle(a) * 42, Color.WHITE, 5)
+			var grip := d + Vector2(0, -44) + Vector2.from_angle(a) * 17
+			Dolls.draw(self, Dolls.stranger(Color("e8e4d8"), Color("d8a888"), Color("26242a"), "", Color("e8e4d8")), d, 0.58, {"walk": 0.0, "left": grip, "right": grip})
+			if pose >= 0: draw_line(grip, grip + Vector2.from_angle(a) * 34, Color.WHITE, 5)
 		for i in 4: # four ways to go
 			var q := r.position + Vector2(676, 176) + Vector2.from_angle(i * PI / 2) * 68
 			var on := i == pose

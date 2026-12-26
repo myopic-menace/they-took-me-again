@@ -378,14 +378,8 @@ class Hush extends Mini:
 		for i in 9: # Row C. The words go under it
 			var at := a + Vector2(76 + i * 92, 352)
 			var seen := turned > 0.0 and i % 2 == shh % 2
-			draw_rect(Rect2(at + Vector2(-34, 16), Vector2(68, 34)), Color("2c2027"))
-			draw_circle(at, 21, Color("e0b498") if seen else Color("3a2a34"))
-			if seen:
-				for x: float in [-7, 7]:
-					draw_circle(at + Vector2(x, -2), 4.5, Color.WHITE)
-					draw_circle(at + Vector2(x, -2), 2.2, Color.BLACK)
-					draw_line(at + Vector2(x * 1.7, -12), at + Vector2(x * 0.4, -8), Color("3a2a20"), 3.0)
-				draw_circle(at + Vector2(0, 9), 3, Color("7a3a34"))
+			var top: Color = [Color("6a7a5a"), Color("8a5a5a"), Color("5a6a8a"), Color("a8885a"), Color("7a5a7a")][i % 5]
+			Dolls.bust(self, Dolls.stranger(top, Color(["e0b498", "a87450", "e8c4ac", "7a5038"][i % 4]), Color(["3a2a20", "8a8078", "1c1a1c", "a85a2a"][i * 3 % 4])), at, 18.0, {"turn": 0.0 if seen else 180.0, "lids": 1.0, "slot": i, "tint": Color(0.85, 0.8, 0.88) if seen else Color(0.36, 0.3, 0.4), "clip": Rect2(at + Vector2(-46, -60), Vector2(92, 110))})
 		if turned > 0.0: middle(a + Vector2(440, 336), "SHHH!", 34, UI.AMBER, Kit.bold)
 		var b := a + Vector2(440, 428) # the bag
 		draw_colored_polygon(PackedVector2Array([b + Vector2(-34, -24), b + Vector2(34, -24), b + Vector2(27, 52), b + Vector2(-27, 52)]), Color("f0ece0"))
@@ -461,9 +455,7 @@ class Cups extends ShJob:
 			var b := Rect2(a + r.position, r.size)
 			var tone: Color = [Color("e6bca0"), Color("a87450"), Color("7a5038"), Color("d8a484")][(i + n) % 4]
 			draw_rect(b, Color("2a2622"))
-			draw_circle(b.position + Vector2(94, 50), 28, tone)
-			draw_arc(b.position + Vector2(94, 46), 27, PI, TAU, 16, Color(["3a2a20", "8a8078", "1c1a1c", "a85a2a"][(i * 3 + n) % 4]), 13.0)
-			for x: float in [-9, 9]: draw_circle(b.position + Vector2(94 + x, 53), 2.6, Color("1c1814"))
+			Dolls.bust(self, Dolls.stranger(Color(["6a7a5a", "8a5a5a", "5a6a8a", "c8a05a"][(i + n * 3) % 4]), tone, Color(["3a2a20", "8a8078", "1c1a1c", "a85a2a"][(i * 3 + n) % 4])), b.position + Vector2(94, 52), 24.0, {"clip": Rect2(b.position, Vector2(188, 100))})
 			draw_rect(Rect2(b.position + Vector2(8, 100), Vector2(172, 38)), Color("f0ece2"))
 			var s: String = people_[i]
 			var k := 22

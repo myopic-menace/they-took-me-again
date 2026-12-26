@@ -196,20 +196,7 @@ class Hold extends Turns.Desk:
 		speaks(436)
 
 	func _man(p: Vector2, hand: Vector2) -> void:
-		var coat := Color("8a7a5a")
-		for d: float in [-16.0, 16.0]: draw_line(p + Vector2(d, -62), p + Vector2(d, 0), Color("4a4a58"), 21)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-40, -52), p + Vector2(-32, -160), p + Vector2(32, -160), p + Vector2(40, -52)]), coat)
-		draw_line(p + Vector2(18, -142), hand, coat.darkened(0.15), 17)
-		draw_circle(hand, 11, Color("e8bc9c"))
-		var h := p + Vector2(0, -192)
-		draw_circle(h - Vector2(5, 5), 35, Color("5a4030"))
-		draw_circle(h + Vector2(4, 1), 32, Color("e8bc9c"))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(37, 7), h + Vector2(-26, 5), h + Vector2(-9, 41), h + Vector2(21, 47)]), Color("5a4030"))
-		draw_circle(h + Vector2(21, -3), 4, INK)
-		draw_circle(h + Vector2(21, -3), 11, Color(0, 0, 0, 0))
-		draw_arc(h + Vector2(21, -3), 11, 0, TAU, 20, INK, 3)
-		draw_rect(Rect2(h + Vector2(-29, -55), Vector2(58, 32)), Color("4a4038"))
-		draw_rect(Rect2(h + Vector2(-50, -26), Vector2(100, 9)), Color("3a322c"))
+		Dolls.draw(self, "Norb", p, 1.7, {"face": 1.0, "turn": 50.0, "right": hand, "walk": 0.0})
 
 
 # ================================================================ how long they all did

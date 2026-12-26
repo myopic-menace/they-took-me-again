@@ -639,12 +639,7 @@ class Catch extends Mini:
 			for i in 4: draw_circle(Vector2(-18 + i * 12, -3 + (i % 2) * 6), 3, Color("e8b060"))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		var p := r.position + Vector2(x * 832, 350)
-		var skin := Color("ecc4aa")
-		draw_circle(p + Vector2(0, 46), 34, Color("6a6a72")); draw_circle(p + Vector2(0, 2), 20, skin); draw_circle(p + Vector2(0, 14), 14, Color("8a5a34"))
-		if not Worn.on(self, p + Vector2(0, -11), 62): draw_rect(Rect2(p + Vector2(-31, -17), Vector2(62, 6)), Color("33313a")); draw_rect(Rect2(p + Vector2(-18, -36), Vector2(36, 21)), Color("33313a")); draw_rect(Rect2(p + Vector2(-18, -22), Vector2(36, 5)), Color("8a2f36"))
-		for sx: float in [-1.0, 1.0]:
-			draw_circle(p + Vector2(sx * 8, 0), 6, Color.WHITE); draw_circle(p + Vector2(sx * 8, -2), 3, Color.BLACK)
-			draw_line(p + Vector2(sx * 28, 36), p + Vector2(sx * 56, -8), Color("6a6a72"), 13)
+		Dolls.draw(self, "Norb", p + Vector2(0, 70), 0.6, {"left": p + Vector2(-46, -14 - face * 30), "right": p + Vector2(46, -14 - face * 30), "gaze": Vector2(0.01, -0.35)})
 		draw_rect(Rect2(p + Vector2(-72, -24 - face * 30), Vector2(144, 10)), Color("d8dce4")); draw_rect(Rect2(p + Vector2(-72, -17 - face * 30), Vector2(144, 4)), Color("98a0a8"))
 		for i in mini(got, 14): draw_rect(Rect2(p + Vector2(-62 + (i % 7) * 18, -34 - (i / 7) * 10 - face * 30), Vector2(17, 9)), Color("c8842e"))
 		text(area.end + Vector2(-190, -498), "%d caught" % got, 25, UI.GREEN, Kit.bold)

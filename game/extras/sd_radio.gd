@@ -500,19 +500,7 @@ class Quiet extends Mini:
 
 	## From the side, and holding his breath.
 	func _norb(c: Vector2) -> void:
-		draw_circle(c, 74, Color("e8bc9c"))
-		draw_rect(Rect2(c + Vector2(-50, 74), Vector2(130, 82)), Color("2a2a2e"))
-		draw_circle(c + Vector2(-74, 6), 13, Color("dca888"))
-		draw_circle(c + Vector2(-34, 34), 17 + (4 if so > 0.0 else 0), Color("e09a86")) # a cheek
-		draw_rect(Rect2(c + Vector2(-96, -58), Vector2(178, 12)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-56, -112), Vector2(122, 58)), Color("1c1c20"))
-		draw_rect(Rect2(c + Vector2(-56, -70), Vector2(122, 12)), Color("8a2f38"))
-		draw_circle(c + Vector2(-40, -14), 21, Color("f4f0e4"))
-		draw_circle(c + Vector2(-40, -14), 21, Color("22201c"), false, 5)
-		draw_circle(c + Vector2(-46, -14 + (y - 174.0) * 0.06), 6, Color("22201c"))
-		draw_line(c + Vector2(-19, -16), c + Vector2(48, -20), Color("22201c"), 5)
-		if so > 0.0: draw_circle(c + Vector2(-58, 44), 12, Color("5a2420"))
-		else: draw_line(c + Vector2(-66, 46), c + Vector2(-44, 44), Color("5a2420"), 5)
+		Dolls.bust(self, "Norb", c, 68.0, {"face": -1.0, "turn": 48.0, "lids": 1.0, "gaze": Vector2(0, (y - 174.0) * 0.0018), "gape": 0.9 if so > 0.0 else 0.0, "clip": Rect2(area.position + Vector2(24, 62), Vector2(832, 346))})
 
 
 # ================================================================ what it looks like
