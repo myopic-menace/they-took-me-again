@@ -357,12 +357,32 @@ class Build extends Mini:
 		Sound.play("tick", -8.0)
 		get_viewport().set_input_as_handled()
 
+	var shop: Scenery
+	var her: Node3D
+	var worn: Array = []
+
+	func _shop() -> void: # up on the bench
+		shop = Scenery.new(self, Vector2(300, 400), 130, {"tilt": 32.0})
+		shop.wall(Color("7a6450"), 1).ground(Color("5a5a58"), 13)
+		shop.panel(Rect2(30, 14, 240, 84), Color("b8925e"), 0, 0.04)
+		for i in 6: shop.m.bar(shop.wall_at(56 + i * 38, 28, 0.1), shop.wall_at(56 + i * 38, 62 + (i % 3) * 12, 0.1), 0.035, [Color("c84a3a"), Color("8a9298"), Color("d8a83a"), Color("5a7a9a")][i % 4])
+		var at := shop.floor_at(150, 226)
+		shop.m.box(at + Vector3(0, 0.42, 0), Vector3(3.8, 0.14, 2.2), Color("a87848"), 1)
+		for q: Array in [[-1.6, 0.9], [1.6, 0.9]]: shop.m.box(at + Vector3(q[0], -0.4, q[1]), Vector3(0.18, 1.6, 0.18), Color("8a6038"), 1)
+		shop.m.cyl(at + Vector3(-1.5, 0.49, -0.7), 0.16, 0.16, 0.3, Color("c84a3a")).box(at + Vector3(1.4, 0.55, -0.7), Vector3(0.6, 0.12, 0.3), Color("3a78b8"))
+
 	func _draw() -> void:
 		frame("SUSAN", "Up and down: which part. Left and right: change it. %s when she's ready." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 70), Vector2(300, 400)), Color("4a3a30"))
-		for i in 6: draw_line(a + Vector2(24, 116 + i * 64), a + Vector2(324, 116 + i * 64), Color("3e3028"), 3)
-		Bots.draw_susan(self, a + Vector2(174, 240), 1.0 + sin(t * 2) * 0.01, -PI / 2, 2.5, w)
+		if shop == null: _shop()
+		if worn != w:
+			worn = w.duplicate()
+			if her: her.queue_free()
+			her = shop.put(Bots.susan(w), shop.floor_at(150, 226) + Vector3(0, 0.5, 0), 0.0, 2.3)
+		her.rotation_degrees.y = -52.0 + sin(t * 0.8) * 26.0
+		shop.again()
+		shop.show(self, a + Vector2(24, 70))
+		draw_rect(Rect2(a + Vector2(24, 344), Vector2(300, 126)), Color(0.05, 0.05, 0.06, 0.8))
 		for i in 5:
 			text(a + Vector2(40, 366 + i * 22), ["Speed", "Grip", "Weight", "Bite", "Reach"][i], 17, UI.DIM, Kit.bold)
 			bar(a + Vector2(110, 354 + i * 22), 196, clampf([Bots.stat(0) - 0.6, Bots.stat(1), Bots.stat(2) - 0.8, Bots.stat(3), Bots.stat(4) / 1.9][i], 0.05, 1.0), [UI.GREEN, Color("8ad8f0"), Color("d8a060"), ConGames.RED, UI.AMBER][i])
@@ -377,25 +397,56 @@ class Build extends Mini:
 
 
 ## Her, from above, pointing the way she's going.
-static func draw_susan(m: Mini, at: Vector2, _k: float, turn: float, k: float, w: Array) -> void:
-	m.draw_set_transform(at, turn, Vector2(k, k))
-	for z: float in [-1.0, 1.0]:
-		for x: float in [-15.0, 15.0]: m.draw_rect(Rect2(x - 7, z * 25 - 5, 14, 10), [Color("e8e0d0"), Color("1c1a1c"), Color("3a3a3a"), Color("8a969c")][w[2]])
-	m.draw_circle(Vector2(-4, 0), 25, Color("c84a5a")); m.draw_rect(Rect2(-4, -25, 26, 50), Color("c84a5a"))
-	m.draw_rect(Rect2(-26, -13, 34, 26), Color("e8dcc8"))
+static func susan(w: Array) -> Node3D:
+	var b := Kit.Mesher.new()
+	var u := 1.0 / 75.0
+	for z: float in [-1.0, 1.0]: for x: float in [-15.0, 15.0]: b.at(Vector3(x * u, 0.12, z * 25 * u), Vector3(90, 0, 0)).cyl(Vector3(0, -0.06, 0), 0.12, 0.12, 0.12, [Color("e8e0d0"), Color("3a383c"), Color("4a4a4a"), Color("8a969c")][w[2]], 0, 0, 12).at()
+	b.soft(Vector3(0.06, 0.26, 0), Vector3(0.74, 0.28, 0.66), 0.12, Color("c84a5a")).soft(Vector3(-0.12, 0.46, 0), Vector3(0.46, 0.3, 0.34), 0.1, Color("e8dcc8")).bar(Vector3(-0.3, 0.5, 0), Vector3(-0.52, 0.86, 0), 0.03, Color("8a969c")).bar(Vector3(-0.52, 0.86, -0.1), Vector3(-0.52, 0.86, 0.1), 0.045, Color("2a2a30"))
 	match int(w[1]):
 		1:
-			m.draw_arc(Vector2(-4, 0), 24, 0, TAU, 24, Color("b8c4ca"), 7)
-			for i in 10: m.draw_circle(Vector2(-4, 0) + Vector2.from_angle(i * TAU / 10) * 24, 1.8, Color("5a666c"))
-		2: m.draw_rect(Rect2(-31, -29, 52, 58), Color("6a8a5a"), false, 8)
-		3: m.draw_arc(Vector2(-4, 0), 26, 0, TAU, 28, Color("2a2a30"), 10); m.draw_line(Vector2(-28, 0), Vector2(-52, 0), Color("6a4a32"), 7)
-	for z: float in [-9.0, 9.0]: m.draw_circle(Vector2(14, z), 6, Color.WHITE); m.draw_circle(Vector2(16, z), 3, Color("16161a"))
+			b.cyl(Vector3(-0.04, 0.4, 0), 0.38, 0.3, 0.14, Color("b8c4ca"), 0, 0, 20)
+			for i in 12: b.ball(Vector3(-0.04 + cos(i * TAU / 12.0) * 0.35, 0.47, sin(i * TAU / 12.0) * 0.35), Vector3.ONE * 0.024, Color("4a565c"))
+		2:
+			for z: float in [-0.38, 0.38]: b.soft(Vector3(-0.06, 0.32, z), Vector3(0.72, 0.34, 0.14), 0.06, Color("6a8a5a"), 15)
+			b.soft(Vector3(-0.44, 0.32, 0), Vector3(0.14, 0.34, 0.8), 0.06, Color("6a8a5a"), 15)
+		3: b.cyl(Vector3(-0.04, 0.36, 0), 0.32, 0.44, 0.2, Color("3a3a42"), 0, 0, 20).bar(Vector3(-0.44, 0.5, 0), Vector3(-0.78, 0.56, 0), 0.05, Color("6a4a32"))
+	for z: float in [-0.13, 0.13]: b.ball(Vector3(0.34, 0.4, z), Vector3(0.09, 0.1, 0.09), Color.WHITE, 0, 0.4).ball(Vector3(0.4, 0.43, z), Vector3(0.045, 0.055, 0.045), Color("16161a"))
 	match int(w[0]):
-		0: m.draw_line(Vector2(22, 0), Vector2(38, 0), Color("8a969c"), 5); m.draw_rect(Rect2(36, -13, 18, 26), Color("b8c4ca"))
-		1: m.draw_line(Vector2(22, 0), Vector2(36, 0), Color("6a4a32"), 7); m.draw_circle(Vector2(42, 0), 14, Color("d8e0e4")); m.draw_circle(Vector2(42, 0), 3, Color("3a3a3a"))
-		2: m.draw_rect(Rect2(22, -8, 24, 16), Color("d86ab0")); m.draw_rect(Rect2(44, -10, 6, 20), Color("2a2a30"))
-		3: m.draw_rect(Rect2(26, -32, 13, 64), Color("d8b080")); m.draw_rect(Rect2(28, -40, 9, 80), Color("8a6440"), false, 2)
-	m.draw_set_transform(Vector2.ZERO)
+		0: b.bar(Vector3(0.36, 0.22, 0), Vector3(0.54, 0.22, 0), 0.035, Color("8a969c")).box(Vector3(0.66, 0.2, 0), Vector3(0.28, 0.04, 0.36), Color("b8c4ca"))
+		1: b.bar(Vector3(0.36, 0.26, 0), Vector3(0.54, 0.26, 0), 0.05, Color("6a4a32")).at(Vector3(0.62, 0.26, 0), Vector3(62, 0, 0)).cyl(Vector3.ZERO, 0.24, 0.24, 0.03, Color("d8e0e4"), 0, 0, 20).ball(Vector3.ZERO, Vector3.ONE * 0.05, Color("3a3a3a")).at()
+		2: b.bar(Vector3(0.34, 0.28, 0), Vector3(0.6, 0.28, 0), 0.12, Color("d86ab0")).bar(Vector3(0.6, 0.28, 0), Vector3(0.68, 0.28, 0), 0.14, Color("2a2a30"))
+		3: b.bar(Vector3(0.48, 0.28, -0.42), Vector3(0.48, 0.28, 0.42), 0.1, Color("d8b080"), 1).bar(Vector3(0.48, 0.28, -0.56), Vector3(0.48, 0.28, 0.56), 0.045, Color("8a6440"))
+	return Kit.show(b.done())
+
+
+## And whoever she's up against. Whatever goes round is called "spin".
+static func rival(sort: String, c: Color) -> Node3D:
+	var all := Node3D.new()
+	var b := Kit.Mesher.new()
+	for z: float in [-0.33, 0.33]: for x: float in [-0.19, 0.19]: b.at(Vector3(x, 0.12, z), Vector3(90, 0, 0)).cyl(Vector3(0, -0.06, 0), 0.12, 0.12, 0.12, Color("2a282c"), 0, 0, 12).at()
+	match sort:
+		"toast":
+			b.soft(Vector3(0, 0.34, 0), Vector3(0.66, 0.42, 0.64), 0.1, Color("b8c4ca"))
+			for z: float in [-0.14, 0.14]: b.box(Vector3(0, 0.58, z), Vector3(0.44, 0.16, 0.09), Color("d8a060"))
+		"dash":
+			for i in 5: b.soft(Vector3(-0.26 + i * 0.16, 0.4 - i * 0.06, 0), Vector3(0.24, 0.1, 0.66 + i * 0.03), 0.03, Color("8a7a52") if i % 2 else Color("a8966a"), 15)
+			b.box(Vector3(0.44, 0.1, 0), Vector3(0.14, 0.04, 0.76), Color("c8ccd0"))
+		"spin":
+			b.cyl(Vector3(0, 0.16, 0), 0.3, 0.22, 0.24, Color("e8e0c8"), 0, 0, 18).cyl(Vector3(0, 0.4, 0), 0.1, 0.1, 0.16, Color("8a6440"))
+			var w := Kit.Mesher.new()
+			for i in 6: w.bar(Vector3(0, 0.44, 0), Vector3(cos(i * TAU / 6.0) * 0.48, 0.3, sin(i * TAU / 6.0) * 0.48), 0.028, Color("d8e0e4"))
+			var turning := Kit.show(w.done())
+			turning.name = "spin"
+			all.add_child(turning)
+		"slow": b.cyl(Vector3(0, 0.12, 0), 0.34, 0.39, 0.32, c, 0, 0, 20).cyl(Vector3(0, 0.44, 0), 0.36, 0.2, 0.1, Color("c8d0d0"), 0, 0.05, 20).ball(Vector3(0, 0.56, 0), Vector3.ONE * 0.07, Color("2a2628"))
+		"all":
+			for i in 5:
+				var k := 1.0 - i * 0.17
+				b.quad(Vector3(0.56 * k, 0.18 + i * 0.08, 0), Vector3(0.56 * k, 0.18 + i * 0.08, 0), Vector3(-0.35 * k, 0.18 + i * 0.08, -0.43 * k), Vector3(-0.35 * k, 0.18 + i * 0.08, 0.43 * k), c.darkened(0.06 * i))
+				b.bar(Vector3(0.56 * k, 0.16 + i * 0.08, 0), Vector3(-0.35 * k, 0.16 + i * 0.08, -0.43 * k), 0.05, c).bar(Vector3(0.56 * k, 0.16 + i * 0.08, 0), Vector3(-0.35 * k, 0.16 + i * 0.08, 0.43 * k), 0.05, c).bar(Vector3(-0.35 * k, 0.16 + i * 0.08, 0.43 * k), Vector3(-0.35 * k, 0.16 + i * 0.08, -0.43 * k), 0.05, c)
+			for z: float in [-0.09, 0.09]: b.ball(Vector3(0.1, 0.56, z), Vector3.ONE * 0.08, Color("f4f4ee"), 0, 0.4).ball(Vector3(0.14, 0.6, z), Vector3.ONE * 0.045, Color("16161a"))
+	all.add_child(Kit.show(b.done()))
+	return all
 
 
 # ================================================================ the pit
@@ -560,24 +611,45 @@ class Pit extends Mini:
 		Sound.play("win" if won else "bad")
 		end(0.6 + 0.4 * me.hp if won else 0.45 * (1.0 - it.hp))
 
+	var pit: Scenery
+	var her: Node3D
+	var him: Node3D
+
+	func _pit() -> void:
+		pit = Scenery.new(self, R.size + Vector2(32, 32), 0, {"tilt": 64.0})
+		pit.ground(Color("7a7e86"), 13, 2.0)
+		var z := R.size / 75.0 + Vector2(0.2, 0.2)
+		z.y /= sin(deg_to_rad(64.0))
+		var c := pit.floor_at(R.size.x / 2.0 + 16, R.size.y / 2.0 + 16)
+		for i in 12: pit.m.box(c + Vector3((i - 5.5) * z.x / 12.0, 0.004, 0), Vector3(0.025, 0.01, z.y), Color("62666c"))
+		for i in 6: pit.m.box(c + Vector3(0, 0.004, (i - 2.5) * z.y / 6.0), Vector3(z.x, 0.01, 0.025), Color("62666c"))
+		for i in 24: # round the edge of it
+			var col := Color("e8c040") if i % 2 else Color("2a2628")
+			for q: float in [-0.5, 0.5]: pit.m.box(c + Vector3((i - 11.5) * z.x / 23.0, 0.12, q * z.y), Vector3(z.x / 23.0, 0.26, 0.2), col)
+			if i < 12: for q: float in [-0.5, 0.5]: pit.m.box(c + Vector3(q * z.x, 0.12, (i - 5.5) * z.y / 11.0), Vector3(0.2, 0.26, z.y / 11.0), col)
+		for h: Vector2 in HOLES: pit.m.cyl(pit.floor_at(h.x - R.position.x + 16, h.y - R.position.y + 16), 0.54, 0.52, 0.03, Color("e8c040"), 0, 0, 24).cyl(pit.floor_at(h.x - R.position.x + 16, h.y - R.position.y + 16) + Vector3(0, 0.02, 0), 0.45, 0.45, 0.02, Color("08080a"), 0, 0, 24)
+		her = pit.put(Bots.susan(Bots.worn()), c)
+		him = pit.put(Bots.rival(q[6], Color(q[2])), c)
+
 	func _draw() -> void:
 		frame("THE PIT", "%s drives. %s to charge. Mind the holes." % [Controls.key("move"), Controls.key("use")] if Bots.stat(4) < 1.5 else "%s drives. %s to blow. Mind the holes." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + R.position - Vector2(16, 16), R.size + Vector2(32, 32)), Color("e8c040"))
-		for i in 22: draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, R.size.y), Vector2(18, 16)), Color("2a2628")); draw_rect(Rect2(a + R.position + Vector2(-6 + i * 38, -16), Vector2(18, 16)), Color("2a2628"))
-		draw_rect(Rect2(a + R.position, R.size), Color("6a6e74"))
-		for i in 13: draw_line(a + R.position + Vector2(i * 68.3, 0), a + R.position + Vector2(i * 68.3, R.size.y), Color("62666c"), 2)
-		middle(a + R.get_center() + Vector2(0, 34), "RUMBLE", 104, Color("767a80"), Kit.title)
+		if pit == null: _pit()
+		var her_ := clampf(fell / 1.3, 0.0, 1.0) if me.has("gone") else 1.0
+		var his := clampf(fell / 1.3, 0.0, 1.0) if it.has("gone") else 1.0
+		var shake := Vector2(randf_range(-3, 3), randf_range(-3, 3)) if special_t > 0.3 else Vector2.ZERO
+		_go(her, me.at, me.a, her_)
+		_go(him, it.at + shake, it.a, his * float(it.r) / 30.0)
+		if him.has_node("spin"): him.get_node("spin").rotation.y = -t * 17.0
+		pit.again()
+		pit.show(self, a + R.position - Vector2(16, 16))
+		middle(a + R.get_center() + Vector2(0, 34), "RUMBLE", 104, Color(1, 1, 1, 0.1), Kit.title)
 		if rule == "oil":
 			for i in 9: draw_circle(a + Vector2(90 + (i * 211) % 700, 130 + (i * 97) % 270), 26 + (i * 13) % 30, Color(0.95, 0.65, 0.15, 0.35))
-		for h: Vector2 in HOLES: draw_circle(a + h, 39, Color("e8c040")); draw_circle(a + h, 34, Color("0c0c0e"))
 		for b: Array in bits: draw_rect(Rect2(a + b[0] - Vector2(3, 3), Vector2(6, 6)), b[2])
 		for sh: Array in shots: draw_rect(Rect2(a + sh[0] - Vector2(10, 10), Vector2(20, 20)), Color("d8a060")); draw_rect(Rect2(a + sh[0] - Vector2(7, 7), Vector2(14, 14)), Color("f0d090"))
 		if gust > 0.0 and Bots.stat(4) >= 1.5:
 			for i in 7: draw_line(a + me.at + Vector2.from_angle(me.a + (i - 3) * 0.16) * 60, a + me.at + Vector2.from_angle(me.a + (i - 3) * 0.16) * 220, Color(1, 1, 1, gust * 1.6), 5)
-		_it(a)
-		var small: float = clampf(fell / 1.3, 0.0, 1.0) if me.has("gone") else 1.0
-		if small > 0.05: Bots.draw_susan(self, a + me.at, 1.0, me.a, 1.02 * small, Bots.worn())
 		if rule == "dark":
 			for i in 41:
 				for j in 19:
@@ -598,26 +670,11 @@ class Pit extends Mini:
 		if charge <= 0.0: draw_arc(a + me.at, 40, 0, TAU, 26, Color(0.54, 1.0, 0.78, 0.5), 3)
 		else: draw_arc(a + me.at, 40, -PI / 2, -PI / 2 + TAU * (1.0 - charge / 2.2), 26, Color(1, 1, 1, 0.35), 3)
 
-	func _it(a: Vector2) -> void:
-		var c := Color(q[2])
-		var k: float = it.r / 30.0 * (clampf(fell / 1.3, 0.0, 1.0) if it.has("gone") else 1.0)
-		if k < 0.05: return
-		var shake := Vector2(randf_range(-3, 3), randf_range(-3, 3)) if special_t > 0.3 else Vector2.ZERO
-		draw_set_transform(a + it.at + shake, it.a, Vector2(k, k))
-		for z: float in [-1.0, 1.0]:
-			for x: float in [-14.0, 14.0]: draw_rect(Rect2(x - 7, z * 25 - 5, 14, 10), Color("1c1a1c"))
-		match String(q[6]):
-			"toast": draw_rect(Rect2(-24, -24, 48, 48), Color("b8c4ca")); draw_rect(Rect2(-16, -17, 32, 9), Color("d8a060")); draw_rect(Rect2(-16, 8, 32, 9), Color("d8a060"))
-			"dash": draw_colored_polygon(PackedVector2Array([Vector2(34, -28), Vector2(34, 28), Vector2(-26, 24), Vector2(-26, -24)]), Color("8a7a52")); draw_rect(Rect2(-20, -18, 44, 36), Color("a8966a"), false, 3)
-			"spin":
-				draw_circle(Vector2.ZERO, 22, Color("e8e0c8"))
-				for i in 6: draw_line(Vector2.ZERO, Vector2.from_angle(t * 17 + i * TAU / 6) * 35, Color("d8e0e4"), 4)
-				draw_circle(Vector2.ZERO, 8, Color("8a6440"))
-			"slow": draw_circle(Vector2.ZERO, 29, c); draw_circle(Vector2.ZERO, 23, Color("c8d0d0")); draw_circle(Vector2.ZERO, 5, Color("2a2628"))
-			"all":
-				draw_colored_polygon(PackedVector2Array([Vector2(42, 0), Vector2(-26, 32), Vector2(-26, -32)]), c); draw_colored_polygon(PackedVector2Array([Vector2(22, 0), Vector2(-16, 17), Vector2(-16, -17)]), c.darkened(0.3))
-				for z: float in [-6.0, 6.0]: draw_circle(Vector2(0, z), 5, Color("f4f4ee")); draw_circle(Vector2(1, z), 2, Color("16161a"))
-		draw_set_transform(Vector2.ZERO)
+	func _go(n: Node3D, at: Vector2, way: float, k: float) -> void:
+		n.visible = k > 0.05
+		n.position = pit.floor_at(at.x - R.position.x + 16, at.y - R.position.y + 24) + Vector3(0, Scenery.HIGH, 0)
+		n.rotation.y = -way
+		n.scale = Vector3.ONE * maxf(k, 0.05)
 
 
 # ================================================================ the robot

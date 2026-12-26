@@ -318,6 +318,25 @@ class Run extends Mini:
 
 	# -------------------------------- what it looks like
 
+	var things := {} # for the side of the road, and the middle of it
+
+	func _things() -> void:
+		var leaf := Color(h.grass).darkened(0.2)
+		var b := Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 1.1, 0), 0.13, Color("5a4030"), 1, 0, 8)
+		for q: Array in [[0.0, 1.5, 0.62], [-0.36, 1.3, 0.44], [0.36, 1.26, 0.46], [-0.12, 1.9, 0.44]]: b.ball(Vector3(q[0], q[1], 0), Vector3.ONE * float(q[2]), leaf.lightened(0.1 * absf(q[0])), 20, 0, 8, 12)
+		things.tree = Scenery.alone(self, Kit.show(b.done()), Vector2(170, 200))
+		b = Kit.Mesher.new().box(Vector3(0, 0.03, 0), Vector3(0.48, 0.05, 0.48), Color("e8602a")).cyl(Vector3(0, 0.05, 0), 0.17, 0.04, 0.5, Color("ff7a2a"), 0, 0, 14).cyl(Vector3(0, 0.22, 0), 0.128, 0.092, 0.12, Color.WHITE, 0, 0, 14)
+		things.cone = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70))
+		b = Kit.Mesher.new().soft(Vector3(0, 0.34, 0), Vector3(1.3, 0.68, 0.7), 0.06, Color("d8b050"), 23)
+		for x: float in [-0.32, 0.32]: b.box(Vector3(x, 0.34, 0), Vector3(0.05, 0.7, 0.72), Color("a8782a"))
+		things.hay = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 80))
+		var bird := Scenery.duck(Color("f4f0e4"), Color("3a7a4a"))
+		bird.rotation_degrees.y = 70
+		bird.scale = Vector3.ONE * 1.1
+		var all := Node3D.new()
+		all.add_child(bird)
+		things.duck = Scenery.alone(self, all, Vector2(130, 70))
+
 	func _draw() -> void:
 		var slow: bool = o.get("slow", false)
 		frame(String(h.name).to_upper() if not slow else "VERY, VERY SLOWLY", "%s steers. Up tucks in, down puts your feet out.%s" % [Controls.key("move"), "" if slow else " %s explains something to whoever's nearest." % Controls.key("use")] if clock < 7.0 or slow else "")
@@ -328,7 +347,11 @@ class Run extends Mini:
 		draw_rect(Rect2(a, Vector2(876, hor - a.y)), sky)
 		for i in 4: draw_rect(Rect2(a.x, hor - 60 + i * 15, 876, 16), sky.lerp(Color("fff0d0"), i * 0.14))
 		var far: float = -bit(d)[0] * 60.0
-		for i in 9: draw_circle(Vector2(clampf(a.x + 60 + fposmod(i * 131.0 + far - d * 0.03, 780.0), a.x + 45, a.x + 830), hor + 22), 42 + (i * 17) % 26, grass.darkened(0.28).lerp(sky, 0.3))
+		if things.is_empty(): _things()
+		for i in 24:
+			draw_set_transform(Vector2(a.x + 24 + fposmod(i * 37.0 + far - d * 0.03, 828.0), hor + 2 + (i % 3) * 2), 0.0, Vector2.ONE * (0.24 + (i % 4) * 0.03))
+			things.tree.stand(self, Vector2.ZERO, Rect2(), Color(0.8, 0.88, 0.94))
+		draw_set_transform(Vector2.ZERO)
 		draw_rect(Rect2(a.x, hor, 876, a.y + 420 - hor), grass)
 		var rows: Array = _road(a, hor)
 		_sprites(rows, a)
@@ -408,8 +431,7 @@ class Run extends Mini:
 	func _thing(what: String, at: Vector2, k: float, q: Variant) -> void:
 		draw_set_transform(at, 0.0, Vector2(k, k)) # forty to a metre
 		match what:
-			"cone":
-				draw_rect(Rect2(-18, -5, 36, 5), Color("e8602a")); draw_colored_polygon(PackedVector2Array([Vector2(-13, -5), Vector2(-3, -40), Vector2(3, -40), Vector2(13, -5)]), Color("ff7a2a")); draw_rect(Rect2(-9, -25, 18, 8), Color.WHITE)
+			"cone": things.cone.stand(self, Vector2(0, 0))
 			"hole":
 				draw_set_transform(at, 0.0, Vector2(k, k * 0.32)); draw_circle(Vector2.ZERO, 40, Color("2a2628")); draw_circle(Vector2(0, 8), 31, Color("141214"))
 			"puddle":
@@ -417,20 +439,16 @@ class Run extends Mini:
 			"gravy":
 				draw_set_transform(at, 0.0, Vector2(k, k * 0.3)); draw_circle(Vector2(-12, 0), 44, Color("8a4a1e")); draw_circle(Vector2(20, 5), 36, Color("8a4a1e")); draw_circle(Vector2(-14, -10), 16, Color("d08a4a"))
 				draw_set_transform(at, 0.0, Vector2(k, k)); for i in 3: draw_polyline(PackedVector2Array([Vector2(-14, -8 - i * 13), Vector2(0, -18 - i * 13), Vector2(14, -8 - i * 13)]), Color("ffd86a"), 5)
-			"hay":
-				draw_rect(Rect2(-50, -52, 100, 52), Color("d8b050")); draw_rect(Rect2(-50, -52, 100, 12), Color("ecc870")); for i in 2: draw_rect(Rect2(-26 + i * 46, -52, 6, 52), Color("a8782a"))
+			"hay": things.hay.stand(self, Vector2(0, 0))
 			"ramp":
 				draw_colored_polygon(PackedVector2Array([Vector2(-66, 0), Vector2(-54, -26), Vector2(54, -26), Vector2(66, 0)]), Color("b07a48")); draw_colored_polygon(PackedVector2Array([Vector2(-24, -4), Vector2(0, -20), Vector2(24, -4), Vector2(12, -4), Vector2(0, -12), Vector2(-12, -4)]), Color("ffe08a"))
-			"duck":
-				var y := -absf(sin(t * 9.0 + at.x)) * 3.0
-				draw_circle(Vector2(0, -13 + y), 13, Color("f4f0e4")); draw_circle(Vector2(11, -28 + y), 8, Color("3a7a4a")); draw_colored_polygon(PackedVector2Array([Vector2(18, -31 + y), Vector2(28, -27 + y), Vector2(18, -24 + y)]), Color("ffa82a"))
-			"tree":
-				draw_rect(Rect2(-9, -70, 18, 70), Color("5a4030")); draw_circle(Vector2(0, -106), 52, Color(h.grass).darkened(0.35)); draw_circle(Vector2(-14, -122), 34, Color(h.grass).darkened(0.22))
+			"duck": things.duck.stand(self, Vector2(0, -absf(sin(t * 9.0 + at.x)) * 3.0))
+			"tree": things.tree.stand(self, Vector2(0, 0))
 			"crowd":
 				for i in 3:
 					var y := -absf(sin(t * 5.0 + i * 1.7)) * 9.0
 					Dolls.draw(self, Dolls.stranger([Color("c85a4a"), Color("4a8ac8"), Color("e8b840")][i], [Color("e8c4ac"), Color("8a5c40"), Color("c89070")][i], [Color("8a4a2a"), Color("26242a"), Color("5a4030")][i]), Vector2(-40 + i * 40, y), 0.66, {"pose": "cheer", "walk": 0.0})
-				draw_rect(Rect2(-60, -26, 120, 26), Color("d8b050"))
+				things.hay.stand(self, Vector2(0, 4))
 			"finish":
 				for z: float in [-1.0, 1.0]: draw_rect(Rect2(z * 230 - 7, -200, 14, 200), Color("e8e4dc"))
 				draw_rect(Rect2(-230, -212, 460, 52), Color("c8402a")); draw_string(Kit.title, Vector2(-86, -172), "FINISH", HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color.WHITE)

@@ -1232,11 +1232,22 @@ class Nod extends Mini:
 		nodded = true
 		tip = 1.0
 
+	var room: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(832, 340), 236, {"dim": 0.9})
+		room.wall(Color("a89a7c"), 1, Color("6a4a30")).ground(Color("7a5a40"), 4)
+		for i in 5: room.panel(Rect2(40 + i * 162, 132, 104, 8), Color("8a7450"), 1, 0.05)
+		room.panel(Rect2(24, 110, 70, 86), Color("6a4a30"), 1, 0.06).panel(Rect2(32, 118, 54, 70), Color("c8b890"), 0, 0.08)
+		for i in 5: room.m.soft(room.wall_at(96 + i * 160, 214, 0.2), Vector3(0.96, 1.2, 0.16), 0.08, Color("7a3a30"), 15)
+		room.m.box(room.floor_at(416, 330) + Vector3(0, 0.62, 0), Vector3(11.6, 0.16, 3.4), Color("8a5a34"), 1)
+		for i in 5: room.m.box(room.floor_at(96 + i * 160, 288) + Vector3(0, 0.71, 0), Vector3(0.66, 0.02, 0.5), Color("f0ece0")).cyl(room.floor_at(142 + i * 160, 284) + Vector3(0, 0.7, 0), 0.08, 0.09, 0.16, Color("e8e4d8"))
+
 	func _draw() -> void:
 		frame("ANY OTHER BUSINESS", "%s: nod. Never nod at work without a name on it." % Controls.key("use"))
 		var c := area.get_center()
-		draw_rect(Rect2(area.position + Vector2(24, 62), Vector2(832, 340)), Color("a89a7c"))
-		draw_rect(Rect2(area.position + Vector2(24, 300), Vector2(832, 102)), Color("7a5636"))
+		if room == null: _room()
+		room.show(self, area.position + Vector2(24, 62))
 		for i in 5: # them
 			var p := area.position + Vector2(120 + i * 160, 250)
 			var speaking: bool = ["The Chair", "Joan", "", "Roger", "The Intern"][i] == WHO[n] and not judged
@@ -1244,6 +1255,7 @@ class Nod extends Mini:
 			if i == 2: bob = tip * 16.0
 			Dolls.bust(self, ["The Chair, 1978", "Joan, minutes", "Norb", "Roger", "The Intern"][i], p + Vector2(0, bob - 14), 27.0, {"nod": tip * 0.5 if i == 2 else 0.0, "talk": speaking, "clip": Rect2(area.position + Vector2(24, 62), Vector2(832, 244))})
 			if i == 2: draw_rect(Rect2(p + Vector2(-12, 34), Vector2(24, 16)), Color("e8e0c8"))
+		draw_rect(Rect2(area.position + Vector2(24, 82), Vector2(832, 84)), Color(0.94, 0.91, 0.82, 0.86))
 		middle(Vector2(c.x, area.position.y + 110), WHO[n] + ":", 21, Color("4a3a24"))
 		middle(Vector2(c.x, area.position.y + 150), "\"%s\"" % LINES[n][0], 32, Color("1c1a20"), Kit.bold)
 		if not judged: bar(area.position + Vector2(240, 174), 400, 1.0 - clock / long(), UI.AMBER)
@@ -1278,24 +1290,31 @@ class View extends Mini:
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and e.button_mask & 1: x = clampf(x - e.relative.x * 1.4, -1000.0, 1180.0)
 
-	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("0c1220"))
-		var h := size.y
-		for i in 90: draw_circle(Vector2(fposmod(Looker.speck(i).x * size.x - x * 0.15, size.x), Looker.speck(i).y * h * 0.42), 1.0 + (i % 3) * 0.6, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 1.3 + i)))
-		for i in 60: # the hills
-			var hx := size.x * i / 59.0
-			draw_rect(Rect2(hx - 12, h * 0.46 + sin((hx + x * 0.4) * 0.006) * 22, size.x / 58.0 + 12, h), Color("121c26"))
-		var y := h * 0.66
-		draw_rect(Rect2(0, y, size.x, h), Color("18242c"))
+	var town: Scenery
+
+	func _town() -> void:
+		town = Scenery.new(self, size, size.y * 0.66, {"night": true, "sky": Color("0c1220"), "tilt": 34.0})
+		var snow := Looker.white()
+		town.m.box(Vector3(0, -0.06, 0), Vector3(70, 0.1, 40), Color("8a98b0") if snow else Color("36503e"), 0 if snow else 6)
+		for i in 70: # the hills
+			var hx := -2100.0 + i * 61.0
+			town.m.ball(town.floor_at(size.x / 2.0 + hx, size.y * 0.52), Vector3(1.4, 0.7 + sin(i * 0.9) * 0.3, 0.8), Color("7a88a0") if snow else Color("2c4438"), 0, 0, 5, 9)
 		for i in 150: # everybody's house
-			var hx := -1500.0 + i * 21.0 + (i * 37) % 13
-			var sx := size.x / 2 + hx - x
-			if sx < -60 or sx > size.x + 60: continue
-			var tall := 20.0 + (i * 29) % 34
-			var up := y + 18 + (i * 53) % 90
-			draw_rect(Rect2(sx - 15, up - tall, 30, tall), Color("202e38"))
-			draw_colored_polygon(PackedVector2Array([Vector2(sx - 19, up - tall), Vector2(sx + 19, up - tall), Vector2(sx, up - tall - 15)]), Color("26343e"))
-			if i % 3 != 1: draw_rect(Rect2(sx - 5, up - tall + 7, 9, 10), Color("ffd890") if i % 4 else Color("a8d0ff"))
+			var hx := size.x / 2.0 - 1500.0 + i * 21.0 + (i * 37) % 13
+			var tall := (20.0 + (i * 29) % 34) / 75.0
+			var at := town.floor_at(hx, size.y * 0.66 + 18 + (i * 53) % 90)
+			var c: Color = [Color("6a7a90"), Color("7a6a80"), Color("5e7a78"), Color("80766a")][i % 4]
+			town.m.box(at + Vector3(0, tall / 2.0, 0), Vector3(0.4, tall, 0.34), c, 9).gable(at + Vector3(0, tall, 0), Vector3(0.5, 0.24, 0.44), Color("b0bccc") if snow else Color("4a4a60"), 0, c)
+			if i % 3 != 1: town.m.box(at + Vector3(0, tall * 0.62, 0.175), Vector3(0.13, 0.13, 0.02), Color("ffd890") if i % 4 else Color("a8d0ff"), 0, 1.5)
+		for i in 40: town.m.cyl(town.floor_at(size.x / 2.0 - 1600.0 + i * 84.0, size.y * 0.66 + 10 + (i * 31) % 110), 0.17, 0.0, 0.62, Color("2a4a3a"), 0, 0, 7)
+
+	func _draw() -> void:
+		var h := size.y
+		if town == null or town.size != size: _town()
+		town.near(size / 2.0 + Vector2(x, 0), 1.0)
+		town.show(self, Vector2.ZERO)
+		for i in 90: draw_circle(Vector2(fposmod(Looker.speck(i).x * size.x - x * 0.15, size.x), Looker.speck(i).y * h * 0.38), 1.0 + (i % 3) * 0.6, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 1.3 + i)))
+		var y := h * 0.66
 		for i in SPOTS.size():
 			var sx: float = size.x / 2 + SPOTS[i][0] - x
 			var low := 150.0 if i == 3 else 62.0
