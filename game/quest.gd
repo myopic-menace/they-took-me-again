@@ -769,7 +769,7 @@ class Roll extends Mini:
 		if state >= 2:
 			for i in shown:
 				var q: Array = plus[i]
-				text(r.position + Vector2(66, 86 + i * 34), "%+d  %s" % [q[0], q[1]], 25, UI.GREEN if int(q[0]) > 0 else Color("ff8a7a"), Kit.bold)
+				text(r.position + Vector2(66, 82 + i * (34 if plus.size() < 5 or at.y > 270.0 else 27)), "%+d  %s" % [q[0], q[1]], 25, UI.GREEN if int(q[0]) > 0 else Color("ff8a7a"), Kit.bold)
 			if not fixed: middle(r.position + Vector2(360, 356), "%d.  Needs %d." % [total, need] if state == 2 else "%d!  IT'S A HIT." % total, 34, UI.AMBER if state == 2 else UI.GREEN, Kit.bold)
 
 

@@ -582,11 +582,11 @@ class Dodge extends Mini:
 		if fmod(hurt, 0.2) < 0.12: # first the glasses go, and then the hat
 			man(me, Dolls.him_without([] if hits < 2 else ["glasses"] if hits < 3 else ["glasses", "hat"]), reach > 0.0 or held)
 		if held: draw_circle(me + Vector2(0, -44), 12, Color("c8322a"))
-		if reach > 0.0: draw_arc(me + Vector2(0, -10), 50, 0, TAU, 28, Color(0.5, 1, 0.8, 0.6), 3)
+		if reach > 0.0: ringed(me + Vector2(0, -10), 50, 0, TAU, 28, UI.GREEN, 4)
 		for b: Array in balls:
 			Net.Pic._oval(self, b[0] + Vector2(0, 26), Vector2(11, 4), Color(0, 0, 0, 0.3))
 			draw_circle(b[0], 12, Color("c8322a")); draw_arc(b[0], 8, b[3] * 9, b[3] * 9 + 1.6, 6, Color("f0a090"), 2)
 		draw_set_transform(Vector2.ZERO)
 		if hits >= 2: draw_rect(Rect2(o_ + BOX.position, BOX.size), Color(0.8, 0.8, 0.9, 0.16)) # no glasses
-		if said_t > 0.0: middle(o_ + Vector2(440, 100), said, 25, Color("2a1a10"), Kit.bold)
+		if said_t > 0.0: shout(o_ + Vector2(440, 100), said, 25, UI.TEXT, Kit.bold)
 		text(o_ + Vector2(660, 40), "BELL IN %d" % ceili(maxf(0.0, clock)), 26, UI.AMBER if clock > 8 else UI.GREEN, Kit.bold)

@@ -73,8 +73,9 @@ class Toss extends Mini:
 		for q: Array in gnomes:
 			if not q[2] and _near(q):
 				if q[3] > 0.0:
-					say(Fresh.of(["He DUCKED! Did you see that?", "That gnome's got knees.", "Ref! REF! He MOVED!", "That gnome's been trained.", "He's shorter than he was. He's crouching."]))
+					say(Fresh.of(["He DUCKED! Did you see that?", "That gnome's got knees.", "Ref! REF! He MOVED! I want that hat BACK!", "That gnome's been trained.", "He's shorter than he was. He's crouching."]))
 					Sound.play("squeak")
+					left += 1 # it was a good throw, so he gets that one back
 				else:
 					q[2] = true
 					poof(spot(q[0], 0.35 + q[1] * 0.25) + Vector2(0, -80), "", UI.AMBER, 14, "star")
@@ -144,7 +145,7 @@ class Toss extends Mini:
 			var at := Vector2(lerpf(me.x, there.x, fly), lerpf(me.y - 30, there.y, fly) - sin(fly * PI) * 110)
 			fedora(at, lerpf(1.6, 0.9, fly), sin(fly * 14.0) * 0.4)
 		elif left > 0:
-			for i in 9: draw_circle(me + Vector2(0, -60 - i * 22), 2.5, Color(1, 1, 1, 0.35 - i * 0.03))
+			for i in 9: draw_circle(spot(x, i * 0.11) + Vector2(0, -40), 4.0, Color("fff0c0", 0.8 - i * 0.05)) # the way it goes: in a bit, toward the back
 			fedora(me + Vector2(0, -14 + power * 16), 1.6)
 			draw_circle(me + Vector2(34, 0 + power * 16), 14, Color("ecc4aa"))
 			var b := Rect2(a + Vector2(836, 120), Vector2(24, 300))
@@ -290,11 +291,11 @@ class Eat extends Mini:
 		draw_rect(b, Color("16181a"))
 		draw_rect(Rect2(b.position + Vector2(340 * 0.6 / 1.25, 0), Vector2(340 * 0.35 / 1.25, 26)), Color("3a8a5a"))
 		draw_rect(Rect2(b.position + Vector2(3, 5), Vector2(334 * chew / 1.25, 16)), UI.AMBER)
-		text(a + Vector2(40, 108), "CHEW", 24, UI.TEXT, Kit.bold)
+		captioned(a + Vector2(42, 108), "CHEW", 24, UI.TEXT, Kit.bold)
 		for q: Array in [[290.0, 22 + eaten], [620.0, 30 + int(carl)]]:
 			draw_rect(Rect2(a + Vector2(q[0] - 42, 394), Vector2(84, 40)), Color("16181a"))
 			middle(a + Vector2(q[0], 427), str(q[1]), 36, UI.TEXT, Kit.title)
-		text(a + Vector2(760, 108), "%d" % ceili(maxf(left, 0)), 40, UI.AMBER, Kit.title)
+		captioned(a + Vector2(772, 112), "%d" % ceili(maxf(left, 0)), 40, UI.AMBER, Kit.title)
 		if said_t > 0.0:
 			draw_rect(Rect2(a + Vector2(20, 436), Vector2(840, 40)), Color(0, 0, 0, 0.75))
 			middle(a + Vector2(440, 465), said, 26, UI.TEXT, Kit.bold)
@@ -442,8 +443,7 @@ class Race extends Mini:
 		draw_rect(Rect2(a + Vector2(34, 66), Vector2(134, 36)), Color(0.05, 0.05, 0.07, 0.75))
 		text(a + Vector2(44, 92), "BITTEN: %d" % bites, 24, UI.TEXT, Kit.bold)
 		if said_t > 0.0:
-			draw_rect(Rect2(a + Vector2(20, 436), Vector2(840, 40)), Color(0, 0, 0, 0.6))
-			middle(a + Vector2(440, 464), said, 26, UI.AMBER, Kit.bold)
+			middle(a + Vector2(440, 499), said, 22, UI.AMBER, Kit.bold) # under the picture: the last lane runs along its bottom
 
 
 # ================================================================ shaking hands
@@ -564,7 +564,7 @@ class Hands extends Mini:
 		if gap <= 0.0:
 			var left := 1.0 - clock / time
 			draw_arc(a + Vector2(440, 104), 26, -PI / 2, -PI / 2 + TAU * left, 32, UI.AMBER if left > 0.35 else Color("ff5a4a"), 9)
-			if n < 5: middle(a + Vector2(440, 164), CALLS[kind], 32, UI.TEXT, Kit.title)
+			if n < 5: shout(a + Vector2(440, 168), CALLS[kind], 32, UI.TEXT, Kit.title)
 		else:
 			shout(a + Vector2(430, 124), "GOOD." if last else "NO.", 40, UI.GREEN if last else Color("ff6a5a"), Kit.title)
 		# him
@@ -573,7 +573,7 @@ class Hands extends Mini:
 		var paw := me + (Vector2(150, 96) if kind == 0 and gap > 0.0 else Vector2(150, -6) if kind == 1 and gap > 0.0 else Vector2(66, -58) if kind == 2 and gap > 0.0 else Vector2(90, 120))
 		Dolls.bust(self, "Norb", me, 56.0, {"face": 1.0, "turn": 40.0, "right": paw, "nod": 0.35 if busy and kind == 2 else 0.0, "bend": Vector3(0.25 if busy and kind == 2 else 0.0, 0, 0), "clip": Rect2(a + Vector2(20, 56), Vector2(840, 420))})
 		bar(a + Vector2(600, 76), 240, mood, UI.GREEN)
-		text(a + Vector2(526, 92), "POLLS", 24, UI.TEXT, Kit.bold)
+		captioned(a + Vector2(528, 92), "POLLS", 24, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(a + Vector2(30, 68), Vector2(108, 32)), Color(0.05, 0.05, 0.06, 0.86))
 		text(a + Vector2(40, 92), "%d of %d" % [mini(n, WANT), WANT], 24, UI.DIM, Kit.bold)
 		if said_t > 0.0:

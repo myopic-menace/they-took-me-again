@@ -136,6 +136,7 @@ func panel(r: Rect2, col: Color, pat := 0, out := 0.03, glow := 0.0) -> Scenery:
 
 ## A thing from the town, with its feet on that dot of the floor.
 func prop(kind: String, x: float, y: float, o := {}, turn := 0.0, k := 1.0) -> Node3D:
+	if Earshot.KINDS.has(kind): _on.set_meta("hums", _on.get_meta("hums", []) + [kind]) # it's heard as well
 	return put(Kit.prop(kind, o), floor_at(x, y), turn, k)
 
 

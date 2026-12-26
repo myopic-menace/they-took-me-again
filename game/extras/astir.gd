@@ -114,6 +114,8 @@ const FACTS := ["Two people can't both be right. But I've seen SEVEN be wrong.",
 const COMING := {"Mrs. Hendershot": "I saw you go in, dear. I saw me not be here.", "Sheriff Buckley": "I'm in, son. I was out being seen.", "Ms. Quill": "I was gone for six minutes. Nothing was misfiled, I hope.", "Kiran": "Hey, man. I was, like, right outside.",
 	"Wanda": "Coming, sugar. I was only getting some air.", "Dot": "I leave for four minutes.", "Mom": "I'm back, hon! Are you hungry?"}
 
+const AGAIN := 1500.0 # seconds till somebody out in the street says the same thing to him as he goes by
+static var _said := {} # when they last did
 static var _in := 0.0
 static var _after := "" # what he was looking for, when he last looked
 static var _shown: Array = [] # who's been moved, for this place
@@ -401,8 +403,12 @@ static func _mutter(g: Game) -> void:
 		var l: Array = who.get_meta("out")[4]
 		if l.is_empty(): continue # he's talking to somebody else (well_met.gd)
 		if who.pose != "lie": who.face_to(g.norb.position)
-		g.bark(Fresh.of(l), who)
 		box()["hush"] = G.seconds + 22.0
+		var new := l.filter(func(t: String) -> bool: return absf(G.seconds - float(_said.get(w + t, -INF))) > AGAIN)
+		if new.is_empty(): return # he's heard it. They look up, and that's all
+		var t: String = Fresh.of(new)
+		_said[w + t] = G.seconds
+		g.bark(t, who)
 		return
 
 
