@@ -1271,7 +1271,7 @@ func taken() -> void:
 	if place.sky:
 		_hover(norb.position + Vector3(0, 9, 0))
 	await wait(0.9)
-	bark(["OH NO. OH YES. THE BAG! I FORGOT THE BAG!", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5])
+	bark(["OH NO. OH YES. THE BAG! I FORGOT THE BAG!", "MY SODA'S STILL OPEN!", "MOM! MOM, IT'S HAPPENING! MOM!", "NOT THE HAIR!", "TELL THE FORUM!"][int(G.flags.get("times", 0)) % 5] if G.step_id != "signs" else "THE BAG! I FORGOT THE BAG AGAIN!")
 	norb.pose = "float"
 	var t := create_tween()
 	t.set_parallel()

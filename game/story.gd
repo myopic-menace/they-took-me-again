@@ -3102,6 +3102,7 @@ func _mom_walk() -> void:
 			if i == 4 and not G.looked.has("tail_cookie") and not g.place.things.has("tailcookie"): # and this once, she doesn't look
 				g.ui.bark(p, "I made one too many. I'll just leave it here.", Color("ff9ab8"), 2.6)
 				var at := g.place.nearest_free(p.position + Vector3(1.3, 0, 0.4))
+				if at.distance_to(g.norb.position) < 1.0: at = g.place.nearest_free(p.position + Vector3(-1.3, 0, -0.4)) # he's standing there
 				g.place.put("leftcookie", at.x, at.z, 0, {}, {"id": "tailcookie", "name": "Something in foil", "look": "", "reach": 1.6})
 				if not g.robot:
 					await g.wait(1.6)
@@ -3733,7 +3734,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Right down the middle. Somebody's been showing you how." if s > 0.6 else "You've given me the big half, dear. I saw. I see everything, it's a gift.")
 				await say("Norb", "It's a good cookie, Mrs. Hendershot.")
 				await say("Mrs. Hendershot", "It's from March. Where do I sign?")
-				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "Come by on Sunday, dear. I'll leave the porch light on. You'll know the way, it's across the road."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the time.\"", "\"Are there any cookies left?\""])])
+				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "Come by on Sunday, dear. I'll leave the porch light on. You'll know the way, it's the one with the binoculars."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the time.\"", "\"Are there any cookies left?\""])])
 				await _reason("Mrs. Hendershot")
 				g.hush()
 				g.loose()
