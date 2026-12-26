@@ -1115,6 +1115,7 @@ func clue(id: String) -> void:
 		return
 	G.clues.append(id)
 	Sound.play("clue")
+	stage.lean_in()
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
@@ -1557,6 +1558,7 @@ func _process(dt: float) -> void:
 	_reach(dt)
 	if norb == null or place == null: return
 	_moods(dt)
+	ui.walked = ui.walked + dt if norb.speed > 0.3 and not tied() else minf(ui.walked + dt, 0.0)
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):
