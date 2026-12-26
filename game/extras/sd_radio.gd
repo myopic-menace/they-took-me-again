@@ -471,10 +471,18 @@ class Quiet extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var street: Scenery
+
 	func _draw() -> void:
 		frame("DON'T SAY ANYTHING", "Get a hand in the way. (Up and down)")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("22303a"))
+		if street == null: # on the way home, and it's late
+			street = Scenery.new(self, Vector2(832, 346), 270, {"sky": Color("22303a"), "night": true, "dim": 0.5})
+			street.ground(Looker.ground(Color("4a6a4a")), 6, 0.5)
+			street.m.box(street.floor_at(416, 316), Vector3(11.8, 0.03, 1.7), Looker.ground(Color("5a5e64"), 0.5), 7)
+			for i in 5: street.put(Scenery.house(2.1, 1.7, [Color("a8a090"), Color("8098a0"), Color("a89080"), Color("90a080"), Color("a090a0")][i], [Color("6a4a3a"), Color("4a5a6a"), Color("5a4a3a"), Color("4a3a4a"), Color("3a4a3a")][i], i % 3 == 1), street.floor_at(60 + i * 178, 272))
+			for i in 3: street.prop("tree", 148 + i * 356, 280, {}, i * 70.0, 0.8)
+		street.show(self, a)
 		for i in 3: draw_rect(Rect2(a + Vector2(0, LANES[i] - 36), Vector2(HAND + 40, 72)), Color(1, 1, 1, 0.045))
 		_norb(a + Vector2(752, 190))
 		for q: Array in up:

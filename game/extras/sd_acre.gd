@@ -291,41 +291,68 @@ class Backs extends Mini:
 	func _draw() -> void:
 		frame("I'M NOT LOOKING", "%s when a HOUSE moves" % Controls.key("use") if n < 1 or fails > 1 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8d0e4"))
-		draw_rect(Rect2(a + Vector2(0, 110), Vector2(832, 236)), Sides.ground(Color("86a85c")))
-		draw_rect(Rect2(a + Vector2(0, 196), Vector2(832, 26)), Color("c0b498"))
-		for i in 7: _home(a + (Vector2(34 + i * 270, 104) if i < 3 else Vector2(10 + (i - 3) * 207, 214)) + Vector2(sin(roll[i] * 0.12) * 26.0 + (sin(t * 40.0 + i) * 1.4 if going > 0.0 and i in HOW[n] else 0.0), 0), i)
-		if fake == "cat": _cat(a + Vector2(60 + fake_t * 330.0, 214))
+		if acre == null: _acre()
+		_move_all()
+		acre.show(self, a)
 		_norb(a + Vector2(416, 344))
 		edges(Rect2(a, Vector2(832, 346)))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
 		if turned > 0.0: middle(a + Vector2(416, 394), told, 25, UI.GREEN if won else Color("ffb08a"), Kit.hand)
 		else: middle(a + Vector2(416, 394), ["(La la la.)", "(I'm just a man, looking at a fence.)", "(I can hear them not moving.)"][n], 24, UI.TEXT, Kit.hand)
+		draw_rect(Rect2(a + Vector2(756, 8), Vector2(76, 28)), Color(0.06, 0.07, 0.08, 0.8))
 		for i in 3: draw_circle(a + Vector2(772 + i * 22, 22), 7, Color("4aa85a") if i < n or i == n and won else Color("4a6a7a"))
 
-	func _home(at: Vector2, i: int) -> void:
-		draw_rect(Rect2(at + Vector2(6, 62), Vector2(178, 14)), Color("6a665e"))
-		for x: float in [38.0, 150.0]:
-			draw_circle(at + Vector2(x, 74), 11, Color("26262a"))
-			draw_line(at + Vector2(x, 74) + Vector2.from_angle(roll[i] * 0.4) * 9.0, at + Vector2(x, 74) - Vector2.from_angle(roll[i] * 0.4) * 9.0, Color("a8a8b0"), 3)
-		draw_rect(Rect2(at, Vector2(190, 64)), Color(PAINT[i]))
-		draw_rect(Rect2(at + Vector2(-3, -6), Vector2(196, 8)), Color("d8d8d4"))
-		draw_rect(Rect2(at + Vector2(104, 14), Vector2(26, 50)), Color(PAINT[i]).darkened(0.45))
-		for x: float in [16.0, 58.0, 146.0]:
-			var lit := fake == "lamp" and i == 4 and x == 58.0
-			var peek := fake == "curtain" and i == 1 and x == 146.0
-			draw_rect(Rect2(at + Vector2(x, 16), Vector2(30, 24)), Color("ffd878") if lit else Color("2e3a44"))
-			draw_rect(Rect2(at + Vector2(x, 16), Vector2(9 if not peek else 3, 24)), Color("f0ece0"))
-			draw_rect(Rect2(at + Vector2(x + 21, 16), Vector2(9, 24)), Color("f0ece0"))
-			if peek: for e: float in [9.0, 16.0]: draw_circle(at + Vector2(x + e, 28), 3, Color("ffffff"))
-		text(at + Vector2(110, 40), str([1, 3, 5, 8, 10, 11, 12][i]), 16, Color("f4e8c0"), Kit.bold)
+	var acre: Scenery
+	var homes: Array[Node3D] = []
+	var wheels: Array[Node3D] = []
+	var tom: Node3D
+	var light_: Node3D # in number 10
+	var eyes_: Node3D # and somebody's in number 3
+	var busy_ := true
 
-	func _cat(at: Vector2) -> void:
-		draw_rect(Rect2(at + Vector2(-16, -20), Vector2(32, 13)), Color("d8823a"))
-		draw_circle(at + Vector2(20, -24), 9, Color("d8823a"))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(13, -30), at + Vector2(16, -40), at + Vector2(21, -32)]), Color("d8823a"))
-		draw_line(at + Vector2(-16, -18), at + Vector2(-28, -36), Color("d8823a"), 5)
-		for x: float in [-12.0, 10.0]: draw_line(at + Vector2(x, -8), at + Vector2(x + sin(t * 14.0 + x) * 5.0, 2), Color("d8823a"), 5)
+	func _acre() -> void:
+		acre = Scenery.new(self, Vector2(832, 346), 110, {"sky": Looker.sky(Color("a8d0e4")), "night": Looker.dark()})
+		acre.ground(Looker.ground(Color("86a85c")), 6, 1.0)
+		acre.m.box(acre.floor_at(416, 208), Vector3(11.8, 0.03, 1.0), Looker.ground(Color("c0b498"), 0.6), 12)
+		for i in 12: acre.prop("bush" if i % 3 else "tree", 20 + i * 74, 104, {}, i * 50.0, 1.3 if i % 3 else 0.55)
+		for i in 7:
+			var c := Color(PAINT[i])
+			var b := Kit.Mesher.new().box(Vector3(0, 0.66, 0), Vector3(2.5, 0.9, 0.8), c, 9)
+			b.box(Vector3(0, 1.13, 0), Vector3(2.6, 0.08, 0.9), Looker.ground(Color("d8d8d4"), 0.9)).box(Vector3(0, 0.18, 0), Vector3(2.4, 0.1, 0.7), Color("5a564e"))
+			b.box(Vector3(0.3, 0.57, 0.41), Vector3(0.36, 0.7, 0.04), c.darkened(0.45))
+			for x: float in [-0.86, -0.3, 0.88]:
+				b.box(Vector3(x, 0.76, 0.405), Vector3(0.44, 0.4, 0.03), Color("f0ece0")).box(Vector3(x, 0.76, 0.42), Vector3(0.36, 0.32, 0.03), Color("2e3a44"))
+				for q: float in [-0.14, 0.14]: b.box(Vector3(x + q, 0.76, 0.435), Vector3(0.09, 0.32, 0.02), Color("d8a8a0") if i % 2 else Color("e8e0c8"))
+			var h := acre.put(Kit.show(b.done()), Vector3.ZERO)
+			h.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0.3, 0.74, 0.45)), str([1, 3, 5, 8, 10, 11, 12][i]), 0.26, Color("f4e8c0")))
+			homes.append(h)
+			for x: float in [-0.76, 0.72]:
+				var w := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.16, 0.16, 0.07), Color("26262a"), 0, 0, 8, 14)
+				for q in 2: w.box(Vector3(0, 0, 0.06), Vector3(0.22, 0.045, 0.03) if q else Vector3(0.045, 0.22, 0.03), Color("a8a8b0"))
+				wheels.append(Kit.show(w.done()))
+				wheels[-1].position = Vector3(x, 0.15, 0.4)
+				h.add_child(wheels[-1])
+		light_ = Kit.show(Kit.Mesher.new().box(Vector3(-0.3, 0.76, 0.43), Vector3(0.34, 0.3, 0.03), Color("ffd878"), 0, 1.0).done())
+		homes[4].add_child(light_)
+		var e := Kit.Mesher.new().box(Vector3(0.84, 0.76, 0.445), Vector3(0.2, 0.3, 0.02), Color("22282e"))
+		for x: float in [0.79, 0.89]: e.ball(Vector3(x, 0.78, 0.46), Vector3(0.04, 0.045, 0.02), Color.WHITE).ball(Vector3(x, 0.78, 0.48), Vector3(0.017, 0.02, 0.01), Color.BLACK)
+		eyes_ = Kit.show(e.done())
+		homes[1].add_child(eyes_)
+		tom = acre.prop("cat", 60, 208, {"c": "d8823a"}, 90, 1.5)
+
+	func _move_all() -> void:
+		var now := going > 0.0 or fake != ""
+		if now or busy_:
+			for i in 7:
+				var x := (34.0 + i * 270 if i < 3 else 10.0 + (i - 3) * 207) + sin(roll[i] * 0.12) * 26.0 + (sin(t * 40.0 + i) * 1.4 if going > 0.0 and i in HOW[n] else 0.0)
+				homes[i].position = acre.floor_at(x + 95, 182 if i < 3 else 292) + Vector3(0, Scenery.HIGH, 0)
+				for q in 2: wheels[i * 2 + q].rotation.z = -roll[i] * 0.4
+			light_.visible = fake == "lamp"
+			eyes_.visible = fake == "curtain"
+			tom.visible = fake == "cat"
+			tom.position = acre.floor_at(60 + fake_t * 330.0, 208) + Vector3(0, Scenery.HIGH + absf(sin(t * 14.0)) * 0.04, 0)
+			acre.again()
+		busy_ = now
 
 	## Looking at us, till he looks at them.
 	func _norb(c: Vector2) -> void:

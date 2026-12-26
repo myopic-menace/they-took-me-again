@@ -393,13 +393,21 @@ class Liars extends Lock:
 		if int(q[0]) == i: return "\"It's behind me.\"" if q[1] else "\"It isn't behind me.\""
 		return "\"It's behind %s.\"" % LockGames.WHO[int(q[0])] if q[1] else "\"It isn't behind %s.\"" % LockGames.WHO[int(q[0])]
 
+	var parlor: Scenery
+
 	func _draw() -> void:
 		page()
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("4a2a30"))
+		if parlor == null:
+			parlor = Scenery.new(self, Vector2(876, 420), 430, {"tilt": 6.0, "dim": 0.6})
+			parlor.wall(Color("6a3a42"), 8)
+			parlor.m.box(parlor.wall_at(438, 236, 0.03), Vector3(11.8, 0.12, 0.08), Color("7a4c34"), 1).box(parlor.wall_at(438, 336, 0.01), Vector3(11.8, 2.6, 0.04), Color("4a2a26"), 1)
+			for i in 4:
+				var b := Rect2(60 + i * 196, 20, 168, 206)
+				parlor.panel(b.grow(9), Color("c8a03a"), 0, 0.1).panel(b.grow(3), Color("8a6a20"), 0, 0.11).panel(b, Color(["3a5468", "685038", "38684e", "503868"][i]), 0, 0.12)
+		parlor.show(self, a + Vector2(2, 58))
 		for i in 4:
 			var r := Rect2(a + Vector2(62 + i * 196, 78), Vector2(168, 206))
-			draw_rect(r.grow(6), Color("c8a03a")); draw_rect(r, Color(["2a3a4a", "4a3a2a", "2a4a3a", "3a2a4a"][i]))
 			var c := r.position + Vector2(84, 92)
 			Dolls.bust(self, SAT[i], c, 41.0, {"clip": r, "lids": [0.6, 1.0, 1.0, 0.6][i]})
 			if i == 3: draw_rect(Rect2(c + Vector2(26, 12), Vector2(6, 6)), Color("16161a"))

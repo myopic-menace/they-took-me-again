@@ -555,11 +555,16 @@ class Dodge extends Mini:
 		Net.Pic._oval(self, at + Vector2(0, 30), Vector2(20, 6), Color(0, 0, 0, 0.3))
 		Dolls.draw(self, who, at + Vector2(0, 32), 0.52, {"face": 1.0 if at.x < 440.0 else -1.0, "turn": 24.0, "lift": 0.8 if up else -1.0})
 
+	var gym: Scenery
+
 	func _draw() -> void:
 		frame("DODGEBALL", "%s to catch, and again to throw. Last until the bell." % Controls.key("use"))
 		var o_ := area.position
-		draw_rect(Rect2(o_ + BOX.position, BOX.size), Color("c8924a"))
-		for i in 21: draw_line(o_ + Vector2(20 + i * 42, 60), o_ + Vector2(20 + i * 42, 480), Color("b87e3a"), 1)
+		if gym == null:
+			gym = Scenery.new(self, BOX.size, -40, {"tilt": 65.0})
+			gym.ground(Color("dca45c"), 1)
+			for i in 11: gym.m.box(gym.floor_at(20 + i * 80, 210), Vector3(0.03, 0.012, 7.0), Color("b87e3a"))
+		gym.show(self, o_ + BOX.position)
 		draw_rect(Rect2(o_ + BOX.position + Vector2(10, 10), BOX.size - Vector2(20, 20)), Color("f0e8d8"), false, 3)
 		draw_line(o_ + Vector2(440, 70), o_ + Vector2(440, 470), Color("d03a2a"), 5); draw_arc(o_ + Vector2(440, 270), 54, 0, TAU, 32, Color("d03a2a"), 4)
 		draw_set_transform(o_)

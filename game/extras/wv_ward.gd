@@ -149,17 +149,27 @@ class Desk extends ShJob:
 		if at_ == right: served(1, p[3], true)
 		else: served(0, ["That was one for the doctor. Ginny ran after them.", "They only had to sit. " + p[3], "There was nothing the matter. " + p[3]][right], false)
 
+	var hall: Scenery
+	var top_: Scenery
+
 	func _draw() -> void:
 		frame("THE FRONT DESK", "%s: pick   %s: send them   %s: leave" % [Controls.key("move"), Controls.key("use"), Controls.key("back")] if wait <= 0.0 else "%s: next" % Controls.key("use"))
 		var i := mini(n, many() - 1)
 		var k: int = line_[i]
 		var p: Array = WvWard.PEOPLE[k]
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 300))
-		draw_rect(r, Color("c8dcd8"))
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(832, 64)), Color("5a9a9a"))
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(832, 9)), Color("e8e4d8"))
+		if hall == null:
+			hall = Scenery.new(self, r.size, 236)
+			hall.wall(Color("c8dcd8"), 0, Color("8ab0ac"))
+			hall.m.box(hall.wall_at(416, 168, 0.02), Vector3(11.8, 0.14, 0.04), Color("5a9a9a"))
+			hall.prop("plant", 250, 236).position.z -= 0.1
+			for x: float in [34.0, 212.0]: hall.prop("waitbench", x, 236)
+			hall.prop("clock", 214, 236).position = hall.wall_at(214, 170, 0.05) + Vector3(0, Scenery.HIGH, 0)
+			top_ = Scenery.new(self, Vector2(832, 70), 14, {"clear": true})
+			top_.m.box(Vector3(0, -0.5, -0.2), Vector3(11.8, 1.0, 0.4), Color("5a9a9a")).box(Vector3(0, 0.02, -0.16), Vector3(11.8, 0.09, 0.62), Color("f0ece0"))
+		hall.show(self, r.position)
 		_who(r.position + Vector2(140, 120), k)
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(280, 9)), Color("e8e4d8"))
+		top_.show(self, r.position + Vector2(0, 230))
 		var say_ := Rect2(290, 82, 540, 78)
 		draw_rect(Rect2(area.position + say_.position, say_.size), Color("fbf8ee"))
 		words(say_.grow_individual(-18, -12, -18, -8), "\"%s\"" % p[0], 27, Color("2a2c30"), Kit.bold)

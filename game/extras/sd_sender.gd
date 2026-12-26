@@ -317,10 +317,20 @@ class Tongue extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var post: Scenery
+
 	func _draw() -> void:
 		frame("DON'T SAY IT", "Hold %s to keep it in. Let go to breathe." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("28303c"))
+		if post == null: # all the little boxes
+			post = Scenery.new(self, Vector2(832, 346), 420, {"dim": 0.5})
+			post.wall(Color("5a4a3c"), 1)
+			for i in 11:
+				for j in 6:
+					var b := Rect2(8 + i * 75, 8 + j * 58, 66, 50)
+					post.panel(b, Color("a88a4a").darkened(0.1 * ((i + j) % 2)), 0, 0.05).panel(Rect2(b.position + Vector2(8, 8), Vector2(50, 20)), Color("4a3a24"), 0, 0.06)
+					post.m.ball(post.wall_at(b.position.x + 33, b.position.y + 38, 0.07), Vector3.ONE * 0.045, Color("e0c880"))
+		post.show(self, a + Vector2(24, 62))
 		var held := down and gasp <= 0.0 and gap <= 0.0
 		var c := a + Vector2(236, 262) + (Vector2(randf_range(-2, 2), randf_range(-2, 2)) if held and air < 0.45 and Settings.jolts else Vector2.ZERO)
 		var puff := (18.0 if held else 0.0) + (1.0 - air) * 14.0
@@ -335,6 +345,7 @@ class Tongue extends Mini:
 		else:
 			var w := Kit.bold.get_string_size(WORDS, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x
 			text(box.get_center() + Vector2(-w / 2, 14), WORDS.left(ceili(urge * WORDS.length())), 40, hot, Kit.bold)
+		draw_rect(Rect2(a + Vector2(414, 332), Vector2(424, 68)), Color(0.06, 0.07, 0.08, 0.86))
 		text(a + Vector2(424, 356), "Breath", 18, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(a + Vector2(504, 342), Vector2(324, 16)), Color("14181c"))
 		draw_rect(Rect2(a + Vector2(504, 342), Vector2(324 * air, 16)), Color("8ad0e8") if air > 0.3 else Color("ff6a4a"))

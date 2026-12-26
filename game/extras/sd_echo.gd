@@ -303,19 +303,19 @@ class Late extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var plain: Scenery
+
 	func _draw() -> void:
 		frame("HOW LATE IS IT?", "%s when it gets back" % Controls.key("use") if good <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8cce0"))
-		for i in 3: draw_rect(Rect2(a + Vector2(0, 150 + i * 40), Vector2(832, 40)), Color("a8cce0").lerp(Color("f0dcb8"), 0.25 + i * 0.25))
-		for i in 12: # roofs, the far ones smaller, because it's flat as a plate out there
-			var x := 250.0 + i * 48.0
-			var k := 1.0 - i * 0.045
-			var c := [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i % 4] as Color
-			var wall := Rect2(a + Vector2(x, 270 - 34 * k), Vector2(40 * k, 34 * k))
-			draw_rect(wall, Color("e8dcc4").darkened(0.05 * (i % 3)))
-			draw_colored_polygon(PackedVector2Array([wall.position + Vector2(-5, 0), wall.position + Vector2(20 * k, -24 * k), wall.position + Vector2(40 * k + 5, 0)]), Sides.ground(c))
-		draw_rect(Rect2(a + Vector2(0, 268), Vector2(832, 78)), Sides.ground(Color("7a9a5a")))
+		if plain == null:
+			plain = Scenery.new(self, Vector2(832, 346), 252, {"sky": Looker.sky(Color("a8cce0")), "night": Looker.dark()})
+			plain.ground(Looker.ground(Color("7a9a5a")), 6, 0.3)
+			plain.m.box(plain.floor_at(416, 286), Vector3(11.8, 0.03, 0.5), Looker.ground(Color("b8a888"), 0.6), 12)
+			for i in 12: # and the far ones are smaller, because it's flat as a plate out there
+				plain.put(Scenery.house(1.7, 1.15, Color("e8dcc4").darkened(0.05 * (i % 3)), [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i % 4]), plain.floor_at(262 + i * 48.0, 262), 0, 0.42 * (1.0 - i * 0.045))
+			for i in 3: plain.prop("tree", 30 + i * 60, 258, {}, i * 80.0, 0.7 - i * 0.12)
+		plain.show(self, a)
 		_norb(a + Vector2(110, 300))
 		if clock > -0.2 and told_t <= 0.0:
 			var k := clampf(clock / due, 0.0, 1.0)
@@ -440,13 +440,11 @@ class Shift extends Mini:
 	func _draw() -> void:
 		frame("ON THE HORN", "Hold %s for as long as they did. Let go in the gaps" % Controls.key("use") if n < 2 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("a8cce0"))
-		draw_circle(a + Vector2(700, 60), 30, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 128), Vector2(832, 40)), Sides.ground(Color("8aa86a")))
+		if out_ == null: _both()
+		out_.show(self, a)
 		_them(a + Vector2(96, 128))
-		draw_rect(Rect2(a + Vector2(0, 168), Vector2(832, 178)), Color("d8d2c2")) # her front room, this side of the window
-		draw_rect(Rect2(a + Vector2(0, 162), Vector2(832, 12)), Color("f4f0e4"))
-		_horn(a + Vector2(760, 196))
+		_shake()
+		front.show(self, a + Vector2(0, 162))
 		_line(a + Vector2(170, 58), now == Now.THEM, Color("22303a"))
 		_line(a + Vector2(60, 238), now == Now.ME, Color("b83a2a"))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
@@ -490,11 +488,32 @@ class Shift extends Mini:
 		if n == 3: Dolls.draw(self, Dolls.stranger(Color("e8e8f0"), Color("e4b898"), Color("a8482a")), c + Vector2(47, 0), 0.6, {"face": -1.0, "walk": 0.0})
 
 
-	func _horn(c: Vector2) -> void:
-		var shake := Vector2(sin(t * 60.0), cos(t * 50.0)) * (2.0 if on and now == Now.ME else 0.0)
-		draw_colored_polygon(PackedVector2Array([c + shake + Vector2(-74, -50), c + shake + Vector2(-74, 34), c + shake + Vector2(34, 6), c + shake + Vector2(34, -12)]), Color("d8a83a"))
-		draw_line(c + shake + Vector2(-74, -52), c + shake + Vector2(-74, 36), Color("f0d080"), 7)
-		draw_line(c + Vector2(10, 4), c + Vector2(10, 96), Color("6a4a30"), 8)
+	var out_: Scenery
+	var front: Scenery # her front room, this side of the window
+	var horn_: Node3D
+	var shook := false
+
+	func _both() -> void:
+		out_ = Scenery.new(self, Vector2(832, 168), 112, {"sky": Looker.sky(Color("a8cce0")), "night": Looker.dark()})
+		out_.ground(Looker.ground(Color("8aa86a")), 6, 0.3)
+		out_.m.box(out_.floor_at(416, 142), Vector3(11.8, 0.03, 0.6), Looker.ground(Color("b8a888"), 0.6), 12)
+		for i in 4: out_.put(Scenery.house(1.7, 1.15, Color("e8dcc4").darkened(0.06 * i), [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i]), out_.floor_at(560 + i * 80, 116), 0, 0.5 - i * 0.05)
+		out_.prop("tree", 30, 120, {}, 0, 0.6)
+		front = Scenery.new(self, Vector2(832, 184), 172, {"dim": 0.9})
+		front.wall(Color("dcd0b8"), 8, Color("8a6a50")).ground(Color("9a7450"), 1)
+		front.m.box(front.wall_at(416, 6, 0.16), Vector3(11.8, 0.14, 0.34), Color("f8f4e8"))
+		front.m.bar(front.floor_at(786, 178), front.floor_at(786, 178) + Vector3(0, 1.4, 0), 0.05, Color("6a4a30"), 1).cyl(front.floor_at(786, 178), 0.28, 0.2, 0.1, Color("6a4a30"), 1)
+		var gold := Color("d8a83a")
+		horn_ = front.put(Kit.show(Kit.Mesher.new().bar(Vector3(0.3, 0, 0), Vector3(-0.45, 0, 0), 0.08, gold, 0, 0, 14, 0.24).bar(Vector3(-0.45, 0, 0), Vector3(-1.05, 0, 0), 0.24, gold, 0, 0, 14, 0.52).bar(Vector3(-1.03, 0, 0), Vector3(-1.09, 0, 0), 0.56, Color("f0d080"), 0, 0, 14, 0.56).bar(Vector3(-1.08, 0, 0), Vector3(-1.1, 0, 0), 0.46, Color("6a4a1c"), 0, 0, 14, 0.46).done()), Vector3.ZERO, 32)
+		shook = true
+
+	func _shake() -> void:
+		var loud := on and now == Now.ME
+		if loud or shook:
+			var by_ := Vector2(sin(t * 60.0), cos(t * 50.0)) * (2.0 if loud else 0.0)
+			horn_.position = front.over(784 + by_.x, 72 + by_.y, 180) + Vector3(0, Scenery.HIGH, 0)
+			front.again()
+		shook = loud
 
 
 # ================================================================ what it looks like

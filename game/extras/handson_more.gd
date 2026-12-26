@@ -998,33 +998,52 @@ class Rock extends HandsOn.Hands:
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and not ended: v += clampf(e.relative.x * 0.004, -0.12, 0.12)
 
+	var hall: Scenery
+	var big: Node3D
+	var looks: Array[Node3D] = []
+	var mouth: Node3D
+	var glow: Node3D
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(840, 374), 300, {"dim": 0.9})
+		hall.wall(Color("7a7494"), 8, Color("4a4460")).ground(Color("a08468"), 1)
+		hall.panel(Rect2(250, 30, 340, 272), Color("a8d0e0"), 0, 0.04, 0.3).panel(Rect2(250, 236, 340, 66), Color("7aa860"), 0, 0.05) # what's outside
+		for q: float in [-1.0, 1.0]: hall.m.box(hall.wall_at(420 + q * 185, 160, 0.16), Vector3(0.72, 4.2, 0.32), Color("a87c50")) # it isn't going anywhere
+		hall.m.box(hall.wall_at(420, 14, 0.18), Vector3(5.7, 0.5, 0.36), Color("a87c50"))
+		var pink := Color("8674c8")
+		var b := Kit.Mesher.new().ball(Vector3(0, 1.78, 0), Vector3(1.96, 1.52, 0.95), pink, 15, 0, 14, 28).ball(Vector3(0, 3.24, 0.1), Vector3(0.88, 0.62, 0.66), pink.lightened(0.1), 15, 0, 12, 22)
+		for q: float in [-1.0, 1.0]:
+			b.bar(Vector3(q * 0.68, 0.6, 0), Vector3(q * 0.76, 0.12, 0.1), 0.36, pink.darkened(0.2), 15, 0, 12).ball(Vector3(q * 0.78, 0.12, 0.2), Vector3(0.42, 0.16, 0.5), pink.darkened(0.25), 15)
+			b.bar(Vector3(q * 1.5, 2.3, 0.2), Vector3(q * 2.3, 1.55, 0.35), 0.34, pink.darkened(0.1), 15, 0, 12, 0.28).ball(Vector3(q * 2.34, 1.5, 0.36), Vector3.ONE * 0.31, pink.darkened(0.1), 15)
+			b.ball(Vector3(q * 0.32, 3.3, 0.66), Vector3(0.22, 0.24, 0.12), Color.WHITE)
+		b.ball(Vector3(0, 2.1, 0.86), Vector3(0.46, 0.46, 0.16), Color("d8b860"))
+		big = hall.put(Kit.show(b.done()), Vector3.ZERO)
+		for q in 2:
+			looks.append(Kit.show(Kit.Mesher.new().ball(Vector3(0, 3.3, 0.78), Vector3(0.085, 0.095, 0.05), Color.BLACK).done()))
+			big.add_child(looks[-1])
+		mouth = Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.11, 0.11, 0.05), Color("3a2a5a")).done())
+		mouth.position = Vector3(0, 2.98, 0.76)
+		big.add_child(mouth)
+		glow = Kit.show(Kit.Mesher.new().ball(Vector3(0, 2.1, 0.9), Vector3(0.43, 0.43, 0.15), Color("ffe8a0"), 0, 1.0).done())
+		big.add_child(glow)
+		var h := Kit.prop("fedora", {"c": "4a4a54"})
+		h.position = Vector3(0, 3.76, 0.1)
+		h.scale = Vector3.ONE * 1.7
+		big.add_child(h)
+
 	func _draw() -> void:
 		frame("PULL", "%s: rock him. Push the way he's already going." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("5a5470"))
-		draw_rect(Rect2(a + Vector2(0, 320), Vector2(840, 54)), Color("7a6a5a"))
-		draw_rect(Rect2(a + Vector2(250, 30), Vector2(340, 300)), Color("c8b8e0")) # what's outside
-		for q: float in [-1.0, 1.0]: # the door frame. It isn't going anywhere
-			draw_rect(Rect2(a + Vector2(420 + q * 185 - 28, 20), Vector2(56, 306)), Color("8a6a4a"))
-			draw_rect(Rect2(a + Vector2(420 + q * 185 - 28, 20), Vector2(8, 306)), Color("a88460"))
-		draw_rect(Rect2(a + Vector2(207, 0), Vector2(426, 34)), Color("8a6a4a"))
-		var c := a + Vector2(420 + x * 78.0, 330)
-		if ended: c += Vector2(0, 24)
-		draw_set_transform(c, x * 0.2, Vector2(1.0 - absf(x) * 0.08, 1.0 + absf(x) * 0.05))
-		var pink := Color("7a6ab8")
-		for q: float in [-1.0, 1.0]:
-			draw_line(Vector2(q * 50, -30), Vector2(q * 56, 0), pink.darkened(0.2), 44)
-			draw_line(Vector2(q * 120, -170), Vector2(q * 176, -112), pink.darkened(0.1), 46)
-		Net.Pic._oval(self, Vector2(0, -128), Vector2(150, 112), pink)
-		draw_circle(Vector2(0, -156), 32, Color("ffe08a").lightened(0.3 * absf(sin(t * 5.0)))) # it lights up
-		Net.Pic._oval(self, Vector2(0, -238), Vector2(64, 40), pink.lightened(0.1))
-		for q: float in [-24.0, 24.0]:
-			draw_circle(Vector2(q, -240), 15, Color.WHITE)
-			draw_circle(Vector2(q + clampf(v * 5.0, -7, 7), -238), 6, Color.BLACK)
-		draw_circle(Vector2(0, -216), 7 + absf(x) * 5, Color("3a2a5a"))
-		Net.Pic.hat(self, Vector2(0, -264), 1.0, "trilby", Color("34323a"))
-		draw_set_transform(Vector2.ZERO)
+		if hall == null: _hall()
+		big.position = hall.over(420 + x * 78.0, 326 + (12 if ended else 0), 330) + Vector3(0, Scenery.HIGH, 0)
+		big.rotation.z = -x * 0.2
+		big.scale = Vector3(1.0 - absf(x) * 0.08, 1.0 + absf(x) * 0.05, 1.0)
+		for q in 2: looks[q].position.x = -0.32 + q * 0.64 + clampf(v * 0.07, -0.09, 0.09)
+		mouth.scale = Vector3.ONE * (1.0 + absf(x) * 0.7)
+		glow.visible = sin(t * 5.0) > -0.3 # it lights up
+		hall.again()
+		hall.show(self, a)
 		FirstGames.norb(self, a + Vector2(130 + x * 16, 356), x * 0.35, false, 0.9, 1.0)
 		for i in 3: # Kyle, Kyle, and Kyle
 			var k := a + Vector2(690 + i * 52 + x * 16, 356)

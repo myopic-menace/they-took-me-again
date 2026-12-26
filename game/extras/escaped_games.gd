@@ -11,34 +11,6 @@ static func play(which: String) -> Mini:
 
 
 ## The Human: four wheels, hard shell. `ask` is what it's doing: 0 winking, 1 honking, 2 the wipers, 3 lights out, or -1.
-static func human(m: Mini, c: Vector2, k: float, doing := -1, heads := 0.0) -> void:
-	var skin := Color("8a5a4a")
-	m.draw_set_transform(c + (Vector2(0, sin(m.t * 40.0) * 3.0) if doing == 1 else Vector2.ZERO), 0.0, Vector2.ONE * k)
-	for sx: float in [-1.0, 1.0]: m.draw_rect(Rect2(sx * 84 - 17, 44, 34, 38), Color("1c1c22"))
-	if heads > 0.0: # who's in it
-		for i in 2:
-			Dolls.bust(m, ["Mom", "Glorna"][i], Vector2(-34 + i * 68, -108 + 44.0 * (1.0 - heads)), 19.0)
-	m.draw_colored_polygon([Vector2(-70, -84), Vector2(70, -84), Vector2(92, -18), Vector2(-92, -18)], skin.lightened(0.06))
-	m.draw_colored_polygon([Vector2(-61, -76), Vector2(61, -76), Vector2(79, -22), Vector2(-79, -22)], Color("26333c"))
-	m.draw_line(Vector2(0, -75), Vector2(0, -62), Color("8a8e98"), 2)
-	m.draw_colored_polygon([Vector2(0, -64), Vector2(11, -44), Vector2(-11, -44)], Color("4a9a5a")) # it's got a little tree in it
-	var w := sin(m.t * 9.0) * 0.9 if doing == 2 else -1.25
-	for sx: float in [-1.0, 1.0]: m.draw_line(Vector2(sx * 36 - 6, -22), Vector2(sx * 36 - 6, -22) + Vector2.from_angle(-PI / 2 + w) * 46, Color("0c0e10"), 5)
-	if doing == 2:
-		for i in 4: m.draw_circle(Vector2(-60 + i * 40, -60 + fposmod(m.t * 70.0 + i * 19, 44.0)), 4, Color("8ad0ff"))
-	m.draw_rect(Rect2(-104, -20, 208, 66), skin)
-	m.draw_rect(Rect2(-104, 40, 208, 14), Color("b8bcc4"))
-	for i in 6: m.draw_line(Vector2(-40, -4 + i * 8), Vector2(40, -4 + i * 8), Color("5a3a30"), 3)
-	for sx: float in [-1.0, 1.0]:
-		var wink := doing == 0 and sx > 0.0 and fposmod(m.t, 0.5) < 0.26
-		var lit := doing != 3 and not wink
-		if lit: m.draw_circle(Vector2(sx * 72, 12), 34, Color(1.0, 0.95, 0.7, 0.22))
-		m.draw_circle(Vector2(sx * 72, 12), 22, Color("fff2c0") if lit else Color("5a5448"))
-		if not lit: m.draw_line(Vector2(sx * 72 - 18, 12), Vector2(sx * 72 + 18, 12), Color("2a2420"), 4)
-		m.draw_rect(Rect2(sx * 98 - 5, -10, 10, 18), Color("ffb040") if doing == 0 and sx > 0.0 and fposmod(m.t, 0.5) < 0.26 else Color("8a5a2a"))
-	m.draw_set_transform(Vector2.ZERO)
-
-
 # ================================================================ which way did it go?
 
 class Which extends Mini:
@@ -230,19 +202,59 @@ class Easy extends Mini:
 				get_viewport().set_input_as_handled()
 				return
 
+	var street: Scenery
+	var wagon: Scenery # and it goes in front of everybody
+	var blocks: Array[Node3D] = []
+	var car: Node3D
+	var wipers: Array[Node3D] = []
+	var lamps: Array[Node3D] = [] # the one that winks is the second
+	var blink: Node3D
+
+	func _street() -> void:
+		street = Scenery.new(self, Vector2(840, 262), 150, {"sky": Color("2c2440"), "night": true})
+		street.ground(Color("a894c4"), 11, 0.4)
+		for i in 8:
+			var tall := 1.5 + (i * 37 % 60) / 60.0
+			var b := Kit.Mesher.new().box(Vector3(0, tall / 2.0, -0.4), Vector3(1.34, tall, 0.8), Color("6a5a94"), 10).ball(Vector3(0, tall, -0.4), Vector3(0.6, 0.3, 0.4), Color("56487c"))
+			for y in 2: b.ball(Vector3(-0.3 + y * 0.6, tall - 0.42 - y * 0.2, 0.0), Vector3(0.17, 0.17, 0.05), Color("ffd880") if (i + y) % 3 else Color("4a4068"), 0, 0.8 if (i + y) % 3 else 0.0)
+			b.box(Vector3(0, 0.4, 0.0), Vector3(0.4, 0.8, 0.05), Color("463a68"))
+			blocks.append(street.put(Kit.show(b.done()), Vector3.ZERO))
+		wagon = Scenery.new(self, Vector2(840, 262), 150, {"clear": true, "dim": 0.92})
+		var skin := Color("9a6450")
+		var b := Kit.Mesher.new().soft(Vector3(0, 0.78, -0.7), Vector3(2.5, 0.78, 1.5), 0.1, skin).soft(Vector3(0, 1.36, -1.3), Vector3(2.0, 0.86, 1.2), 0.12, skin.lightened(0.06))
+		b.quad(Vector3(-0.94, 1.12, -0.64), Vector3(0.94, 1.12, -0.64), Vector3(0.82, 1.7, -0.68), Vector3(-0.82, 1.7, -0.68), Color("26333c"))
+		b.box(Vector3(0, 0.5, 0.08), Vector3(2.6, 0.18, 0.14), Color("c0c4cc")).box(Vector3(0, 0.84, 0.05), Vector3(1.0, 0.34, 0.04), Color("4a2c24"))
+		for i in 4: b.box(Vector3(0, 0.72 + i * 0.08, 0.075), Vector3(0.96, 0.025, 0.03), Color("c0c4cc"))
+		for x: float in [-1.0, 1.0]: b.soft(Vector3(x * 1.0, 0.26, -0.3), Vector3(0.34, 0.52, 0.6), 0.08, Color("1c1c22")).ball(Vector3(x * 0.82, 0.84, 0.04), Vector3(0.27, 0.27, 0.07), Color("c0c4cc")).box(Vector3(x * 1.17, 0.88, 0.05), Vector3(0.1, 0.2, 0.05), Color("8a5a2a"))
+		b.bar(Vector3(0, 1.68, -0.6), Vector3(0, 1.52, -0.58), 0.01, Color("8a8e98")).bar(Vector3(0, 1.3, -0.58), Vector3(0, 1.54, -0.58), 0.11, Color("4a9a5a"), 0, 0, 6, 0.01) # it's got a little tree in it
+		car = wagon.put(Kit.show(b.done()), Vector3.ZERO)
+		for x: float in [-1.0, 1.0]:
+			wipers.append(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 0.56, 0), 0.03, Color("0c0e10")).done()))
+			wipers[-1].position = Vector3(x * 0.45, 1.14, -0.56)
+			lamps.append(Kit.show(Kit.Mesher.new().ball(Vector3(x * 0.82, 0.84, 0.08), Vector3(0.22, 0.22, 0.08), Color("fff2c0"), 0, 1.0).done()))
+			car.add_child(wipers[-1]); car.add_child(lamps[-1])
+		blink = Kit.show(Kit.Mesher.new().box(Vector3(1.17, 0.88, 0.07), Vector3(0.12, 0.22, 0.05), Color("ffb040"), 0, 1.0).done())
+		car.add_child(blink)
+
+	func _car(doing: int) -> void:
+		var wink := doing == 0 and fposmod(t, 0.5) < 0.26
+		car.position = wagon.floor_at(470, 238) + Vector3(0, Scenery.HIGH + (sin(t * 40.0) * 0.04 if doing == 1 else 0.0), 0)
+		for i in 2:
+			wipers[i].rotation.z = sin(t * 9.0) * -0.9 if doing == 2 else 1.25
+			lamps[i].visible = doing != 3 and not (wink and i == 1)
+		blink.visible = wink
+		wagon.again()
+
 	func _draw() -> void:
 		frame("EASY, BOY", "Left to wink, up to honk, right for the wipers, down for lights out.")
 		var r := Rect2(area.position + Vector2(20, 58), Vector2(840, 262))
-		draw_rect(r, Color("2c2440"))
 		var go := (n + clampf(1.0 - left / wait_(), 0.0, 1.0)) * 60.0 # the street goes by behind it
+		if street == null: _street()
 		for i in 8:
-			var x := fposmod(i * 130.0 - go, 1040.0) - 100.0
-			var h := 90.0 + (i * 37) % 60
-			var a := Rect2(r.position + Vector2(x, 176 - h), Vector2(92, h)).intersection(r)
-			if a.has_area(): draw_rect(a, Color("40365c"))
-			var w := Rect2(r.position + Vector2(x + 34, 196 - h), Vector2(22, 22)).intersection(r)
-			if w.has_area(): draw_rect(w, Color("e8c070") if i % 3 else Color("5a4e78"))
-		draw_rect(Rect2(r.position + Vector2(0, 176), Vector2(840, 86)), Color("8a7ca0"))
+			blocks[i].position = street.floor_at(fposmod(i * 130.0 - go, 1040.0) - 54.0, 176) + Vector3(0, Scenery.HIGH, 0)
+		_car(did if show_ > 0.0 and not ended else -1)
+		street.again()
+		street.show(self, r.position)
 		for i in 8: # everybody's come out to look. With nets, in case
 			var p := r.position + Vector2(52 + i * 105, 168)
 			if i in [3, 4]: continue
@@ -250,7 +262,7 @@ class Easy extends Mini:
 			Dolls.bust(self, Cast.look(["Vleem 3", "Vleem", "Vleem 2"][i % 3]).merged({"skin": ["8ab0a0", "b890b8", "c8a870", "7a9ac4"][i % 4]}, true), p + Vector2(0, -12 + sin(t * 3.0 + i) * 2.0), 15.0, {"right": p + up, "tint": Color(0.78, 0.76, 0.84), "clip": Rect2(r.position, Vector2(840, 190))})
 			draw_line(p + Vector2(16, 14), p + up, Color("c8b088"), 4)
 			draw_arc(p + up + Vector2(0, -13), 13, 0, TAU, 16, Color("c8b088"), 3)
-		EscapedGames.human(self, r.position + Vector2(470, 178), 0.95, did if show_ > 0.0 and not ended else -1)
+		wagon.show(self, r.position)
 		var h := r.position + Vector2(270, 190 + sin(t * 5.0) * 2.0) # him, out in front, with his hand up
 		Dolls.bust(self, "Norb", h + Vector2(0, -8), 18.0, {"face": 1.0, "right": h + Vector2(70, -3), "clip": Rect2(r.position, Vector2(840, 256))})
 		if ended or show_ <= 0.0 or n < TURNS:

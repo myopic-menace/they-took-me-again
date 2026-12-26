@@ -213,3 +213,31 @@ static func goose(sash: Color, words := "", cross := false) -> Node3D:
 		foot.position = Vector3(0.02, 0.215, x * 0.08)
 		all.add_child(foot)
 	return all
+
+
+## A house for the far side of the road. It's this big, its door faces us, and its feet are at 0.
+static func house(wide: float, tall: float, col: Color, roof: Color, lit := false) -> Node3D:
+	var b := Kit.Mesher.new().box(Vector3(0, tall / 2.0, -0.5), Vector3(wide, tall, 1.0), col, 9)
+	b.gable(Vector3(0, tall, -0.5), Vector3(wide + 0.24, tall * 0.62, 1.3), Looker.ground(roof, 0.9), 0 if Looker.white() else 3, col)
+	b.box(Vector3(0, tall * 0.33, 0.01), Vector3(wide * 0.17, tall * 0.66, 0.04), roof.lerp(Color("a84a3a"), 0.4))
+	for x: float in [-0.31, 0.31]:
+		b.box(Vector3(x * wide, tall * 0.55, 0.01), Vector3(wide * 0.23, tall * 0.4, 0.03), Color("f0ece0"))
+		b.box(Vector3(x * wide, tall * 0.55, 0.025), Vector3(wide * 0.18, tall * 0.32, 0.03), Color("ffd880") if lit else Color("4a6070"), 0, 0.7 if lit else 0.0)
+	return Kit.show(b.done())
+
+
+## And a shop, for downtown: brick, a window, and something over it to stand under.
+static func shop(wide: float, tall: float, col: Color, awning: Color, lit := false) -> Node3D:
+	var b := Kit.Mesher.new().box(Vector3(0, tall / 2.0, -0.5), Vector3(wide, tall, 1.0), col, 2)
+	b.box(Vector3(0, tall, -0.48), Vector3(wide + 0.1, 0.14, 1.1), Looker.ground(col.darkened(0.3), 0.9))
+	b.box(Vector3(-wide * 0.14, 0.72, 0.01), Vector3(wide * 0.58, 0.96, 0.05), Color("e8e0cc")).box(Vector3(-wide * 0.14, 0.72, 0.03), Vector3(wide * 0.58 - 0.1, 0.86, 0.05), Color("ffd880") if lit else Color("6a8a98"), 0, 0.6 if lit else 0.0)
+	b.box(Vector3(wide * 0.33, 0.62, 0.01), Vector3(0.52, 1.24, 0.05), awning.darkened(0.3)).box(Vector3(wide * 0.33, 0.8, 0.03), Vector3(0.36, 0.6, 0.05), Color("6a8a98"))
+	for i in 8:
+		var x := (i - 3.5) * wide * 0.12
+		var c := awning if i % 2 else Color("f0ece0")
+		b.quad(Vector3(x - wide * 0.06, 1.28, 0.42), Vector3(x + wide * 0.06, 1.28, 0.42), Vector3(x + wide * 0.06, 1.56, 0.02), Vector3(x - wide * 0.06, 1.56, 0.02), c)
+		b.box(Vector3(x, 1.22, 0.42), Vector3(wide * 0.12, 0.13, 0.02), c)
+	if tall > 2.3:
+		for x: float in [-0.28, 0.0, 0.28]:
+			if tall > 2.1: b.box(Vector3(x * wide, (tall + 1.65) / 2.0, 0.01), Vector3(wide * 0.16, minf(0.62, tall - 1.95), 0.04), Color("e8e0cc")).box(Vector3(x * wide, (tall + 1.65) / 2.0, 0.03), Vector3(wide * 0.16 - 0.08, minf(0.62, tall - 1.95) - 0.08, 0.04), Color("4a6070"))
+	return Kit.show(b.done())

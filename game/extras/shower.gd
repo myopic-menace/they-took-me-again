@@ -565,14 +565,29 @@ class Knobs extends Mini:
 
 	func wide() -> float: return Shower.by(0.15, 0.12)
 
+	var tiles: Scenery
+	var tap: Node3D
+
+	func _tiles() -> void:
+		tiles = Scenery.new(self, Vector2(876, 420), 520, {"tilt": 8.0})
+		tiles.wall(Color("a4ccd4"), 14)
+		var steel := Color("b8c4ca")
+		tiles.m.bar(tiles.wall_at(203, -10, 0.1), tiles.wall_at(203, 8, 0.6), 0.09, steel).bar(tiles.wall_at(203, 4, 0.6), tiles.wall_at(203, 40, 0.7), 0.16, steel, 0, 0, 14, 0.5).cyl(tiles.wall_at(203, 52, 0.7), 0.5, 0.52, 0.12, Color("98a4aa"), 0, 0, 16)
+		tiles.m.ball(tiles.wall_at(598, 262, 0.0), Vector3(0.88, 0.88, 0.14), steel, 0, 0, 10, 24).ball(tiles.wall_at(598, 262, 0.08), Vector3(0.64, 0.64, 0.14), Color("d8e4e8"), 0, 0, 10, 24)
+		var b := Kit.Mesher.new()
+		for i in 4: b.bar(Vector3.ZERO, Vector3(sin(i * PI / 2), cos(i * PI / 2), 0) * 0.96, 0.12, Color("d8483a") if i == 0 else Color("8a969c"), 0, 0, 10, 0.15)
+		tap = tiles.put(Kit.show(b.ball(Vector3(0, 0, 0.08), Vector3(0.27, 0.27, 0.16), Color("f4f4ee")).done()), tiles.wall_at(598, 262, 0.3))
+
 	func _draw() -> void:
 		frame("HOT AND COLD", "%s turns the handle. The water's a little slow." % Controls.key("move"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9fc4cc"))
-		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("8ab4be"), 2)
-		for i in 8: draw_line(a + Vector2(2, 70 + i * 56), a + Vector2(878, 70 + i * 56), Color("8ab4be"), 2)
+		var ang := -2.4 + knob * 4.8
+		if tiles == null: _tiles()
+		if not is_equal_approx(tap.rotation.z, -ang):
+			tap.rotation.z = -ang
+			tiles.again()
+		tiles.show(self, a + Vector2(2, 58))
 		var c := Color("4a8ae8").lerp(Color("f0f8ff"), clampf(temp * 2.0, 0, 1)) if temp < 0.5 else Color("f0f8ff").lerp(Color("f0583a"), temp * 2.0 - 1.0)
-		draw_rect(Rect2(a + Vector2(130, 78), Vector2(150, 18)), Color("b8c4ca")); draw_circle(a + Vector2(205, 92), 34, Color("b8c4ca"))
 		for i in 26: # what's coming down
 			var y := fmod(t * 420.0 + i * 61.0, 330.0)
 			draw_line(a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 118 + y), a + Vector2(140 + (i % 9) * 16 + sin(i) * 5, 142 + y), Color(c, 0.85), 4)
@@ -586,11 +601,6 @@ class Knobs extends Mini:
 		middle(g.position + Vector2(240, -18), "JUST RIGHT", 20, Color("14502e"), Kit.bold)
 		var x := g.position.x + temp * 480
 		draw_colored_polygon(PackedVector2Array([Vector2(x, g.end.y - 10), Vector2(x - 14, g.end.y + 20), Vector2(x + 14, g.end.y + 20)]), Color("16161a"))
-		var k := a + Vector2(600, 320)
-		draw_circle(k, 66, Color("b8c4ca")); draw_circle(k, 50, Color("d8e4e8"))
-		var ang := -2.4 + knob * 4.8 - PI / 2
-		for i in 4: draw_line(k, k + Vector2.from_angle(ang + i * PI / 2) * 74, Color("8a969c"), 20)
-		draw_line(k, k + Vector2.from_angle(ang) * 78, Color("d8483a"), 12); draw_circle(k, 20, Color("f4f4ee"))
 		text(a + Vector2(460, 330), "COLD", 24, Color("2a5ab8"), Kit.bold); text(a + Vector2(692, 330), "HOT", 24, Color("b83a2a"), Kit.bold)
 		bar(a + Vector2(360, 424), 480, good / need(), UI.GREEN)
 		text(a + Vector2(360, 462), "Getting used to it", 20, Color("22343a"), Kit.bold)
@@ -747,17 +757,29 @@ class Spray extends Mini:
 	func _man(f: Vector2) -> void: # as he came, and the hat
 		Dolls.draw(self, Shower.bare(), f, 0.58, {"lift": 0.18 + sin(t * 9.0) * 0.06})
 
+	var stall: Scenery
+	var rose: Node3D
+	var hose: Node3D
+
 	func _draw() -> void:
 		frame("THE GREAT SHOWER", "%s dodges, %s for small steps. Three suds, then %s to SCRUB." % [Controls.key("move"), Controls.key("run"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
-		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
-		for i in 8: draw_line(a + Vector2(2, 70 + i * 56), a + Vector2(878, 70 + i * 56), Color("2a4c5c"), 2)
-		var h := a + Vector2(head, 104)
-		draw_line(a + Vector2(440, 56), h, Color("8a969c"), 16)
-		draw_circle(h, 46, Color("b8c4ca")); draw_circle(h + Vector2(0, 4), 37, Color("2a3036"))
-		for i in 13: draw_circle(h + Vector2(0, 4) + (Vector2.from_angle(i * TAU / 8) * 26 if i < 8 else Vector2.from_angle(i * TAU / 5) * 12), 4, Color("8af0ff"))
-		for z: float in [-1.0, 1.0]: draw_line(h + Vector2(z * 30, -34), h + Vector2(z * 8, -24), Color("5a666c"), 7) # it's cross
+		if stall == null:
+			stall = Scenery.new(self, Vector2(876, 420), 420, {"tilt": 0.0, "dim": 0.55})
+			stall.wall(Color("3a6a80"), 14)
+			for x: float in [10.0, 866.0]: stall.m.cyl(stall.wall_at(x, 420, 0.1), 0.14, 0.14, 5.8, Color("5a8a9c"), 0, 0, 10)
+			var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.64, 0.64, 0.2), Color("b8c4ca"), 0, 0, 10, 24).ball(Vector3(0, -0.05, 0.12), Vector3(0.5, 0.5, 0.12), Color("2a3036"), 0, 0, 10, 24)
+			for i in 13:
+				var q := Vector2.from_angle(i * TAU / 8) * 0.35 if i < 8 else Vector2.from_angle(i * TAU / 5) * 0.16
+				b.ball(Vector3(q.x, q.y - 0.05, 0.22), Vector3.ONE * 0.05, Color("8af0ff"), 0, 0.8)
+			for z: float in [-1.0, 1.0]: b.bar(Vector3(z * 0.42, 0.48, 0.24), Vector3(z * 0.1, 0.32, 0.26), 0.06, Color("4a565c")) # it's cross
+			rose = stall.put(Kit.show(b.done()), Vector3.ZERO)
+			hose = stall.put(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 0, 1), 0.11, Color("a8b4ba")).done()), stall.wall_at(438, -2, 0.3))
+		rose.position = stall.wall_at(head - 2, 46, 0.5) + Vector3(0, Scenery.HIGH, 0)
+		hose.look_at_from_position(hose.position, rose.position, Vector3(0, 0, 1), true)
+		hose.scale.z = hose.position.distance_to(rose.position)
+		stall.again()
+		stall.show(self, a + Vector2(2, 58))
 		for q: Array in suds:
 			var c: Vector2 = a + q[0]
 			var o_ := 1.0 if q[1] > 1.6 or fmod(q[1], 0.3) > 0.12 else 0.35
@@ -779,7 +801,7 @@ class Spray extends Mini:
 			for i in 44: # what he can see, by the light of nothing
 				for k in 21:
 					var p := a + Vector2(2 + i * 19.91, 58 + k * 20)
-					var far := clampf((minf(p.distance_to(a + me), p.distance_to(h) + 40.0) - 110.0) / 190.0, 0.0, 0.8)
+					var far := clampf((minf(p.distance_to(a + me), p.distance_to((a + Vector2(head, 104))) + 40.0) - 110.0) / 190.0, 0.0, 0.8)
 					if far > 0.0: draw_rect(Rect2(p, Vector2(19.91, 20)), Color(0.02, 0.03, 0.05, far))
 		if safe <= 0.0 or fmod(safe, 0.2) < 0.12:
 			_man(a + me + Vector2(0, 40))

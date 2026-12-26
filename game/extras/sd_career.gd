@@ -260,11 +260,23 @@ class Hands extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var yard: Scenery
+	var fence: Scenery
+
+	func _yard() -> void:
+		yard = Scenery.new(self, Vector2(832, 250), 178, {"sky": Looker.sky(Color("a8c8d8")), "night": Looker.dark()})
+		yard.ground(Looker.ground(Color("7aa860")), 6, 0.6)
+		for i in 5: yard.put(Scenery.house(1.7, 1.15, [Color("e8dcc4"), Color("a8c0c8"), Color("d8b8a0"), Color("c8d0a8"), Color("e0d0d8")][i], [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a"), Color("4a6a5a")][i]), yard.floor_at(70 + i * 174, 172))
+		for i in 4: yard.prop("tree", 156 + i * 176, 184, {}, i * 70.0, 0.6)
+		fence = Scenery.new(self, Vector2(832, 250), 250, {"clear": true, "tilt": 0.0})
+		for i in 28: fence.m.box(fence.wall_at(14 + i * 30, 224), Vector3(0.11, 0.84, 0.03), Color("f4f0e4")).box(fence.wall_at(14 + i * 30, 192), Vector3(0.06, 0.08, 0.03), Color("f4f0e4"))
+		fence.m.box(fence.wall_at(416, 206, -0.04), Vector3(11.4, 0.07, 0.03), Color("dcd8cc"))
+
 	func _draw() -> void:
 		frame("ONE AT A TIME", "Pick a hand before they forget: left, up or right")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 250)), Color("a8c8d8"))
-		draw_rect(Rect2(a + Vector2(24, 262), Vector2(832, 50)), Sides.ground(Color("7aa860")))
+		if yard == null: _yard()
+		yard.show(self, a + Vector2(24, 62))
 		for i in 3:
 			var c: Vector2 = a + WHERE[i]
 			var jump := absf(sin(t * 11.0)) * 9.0 if up[i] >= 0 and left[i] < 1.4 else 0.0
@@ -275,8 +287,7 @@ class Hands extends Mini:
 				o_["right"] = hand
 				draw_arc(c + Vector2(57, -54), 24, -PI / 2, -PI / 2 + TAU * clampf(left[i] / patience(), 0.0, 1.0), 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - clampf(left[i] / patience(), 0.0, 1.0)), 6)
 			Dolls.bust(self, KIDS[i], c + Vector2(0, 2), 31.0, o_)
-		for i in 28: draw_line(a + Vector2(38 + i * 30, 250), a + Vector2(38 + i * 30, 312), Color(1, 1, 1, 0.55), 4) # the fence
-		draw_line(a + Vector2(24, 262), a + Vector2(856, 262), Color(1, 1, 1, 0.55), 4)
+		fence.show(self, a + Vector2(24, 62))
 		for i in 3:
 			if says[i] == "" or up[i] >= 0: continue
 			var px := fit(Kit.bold, says[i], 19, 400)

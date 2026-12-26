@@ -952,6 +952,8 @@ class Costume extends Mini:
 
 	func row(i: int) -> Rect2: return Rect2(area.position + Vector2(28, 74 + i * 74), Vector2(300, 64))
 
+	var booth: Scenery
+
 	func _draw() -> void:
 		frame("THE COSTUME", "%s: pick a part, and change it.   Tries left: %d" % [Controls.key("move"), maxi(0, int(ConGames.by(6, 4)) - tries)])
 		for i in 5:
@@ -965,7 +967,11 @@ class Costume extends Mini:
 			text(r.position + Vector2(38, 50), th[0], 23, UI.TEXT, Kit.bold)
 			draw_circle(r.position + Vector2(278, 18), 8, HUE[th[1]])
 			text(r.position + Vector2(12, 42), "<", 24, UI.DIM); text(r.position + Vector2(272, 52), ">", 24, UI.DIM)
-		draw_rect(Rect2(area.position + Vector2(344, 74), Vector2(196, 360)), Color("3a3444"))
+		if booth == null: # behind the curtain
+			booth = Scenery.new(self, Vector2(196, 360), 310, {"dim": 0.6})
+			booth.wall(Color("4a4058")).ground(Color("7a6a5a"), 4)
+			for i in 9: booth.m.cyl(booth.wall_at(i * 24.5, 308, 0.08 + 0.05 * (i % 2)), 0.19, 0.17, 4.6, Color("6a5888").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		booth.show(self, area.position + Vector2(344, 74))
 		dressed(self, area.position + Vector2(442, 414), 1.75, pick, "stand", t)
 		var y := 74.0
 		for r: Array in rules:

@@ -128,10 +128,20 @@ class Belt extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var cellar: Scenery
+
 	func _draw() -> void:
 		frame("LIFETIME TOTAL: %.2f MILES" % (float(o.get("n", 4)) / 10.0 + 0.1 * steps / FAR), "[%s] left foot, right foot, as each one lands      [%s] gets off" % [Controls.key("move"), Controls.key("back")])
 		var c := area.get_center()
 		var y := area.end.y - 170.0
+		if cellar == null: # down where the washing is
+			cellar = Scenery.new(self, Vector2(876, y - area.position.y + 28), y - area.position.y - 74, {"dim": 0.6})
+			cellar.wall(Color("8a8078"), 13, Color("5a5450")).ground(Color("7a746c"), 13)
+			cellar.prop("washer", 452, y - area.position.y - 66).position.z -= 0.1
+			cellar.prop("shelf", 560, y - area.position.y - 68)
+			cellar.prop("boxes", 640, y - area.position.y - 56)
+			for q: float in [64.0, 88.0]: cellar.m.bar(cellar.wall_at(0, q - 44, 0.12), cellar.wall_at(876, q - 44, 0.12), 0.05, Color("a87a54") if q < 70 else Color("8a9096"))
+		cellar.show(self, area.position + Vector2(2, 58))
 		draw_rect(Rect2(area.position.x + 90, y, area.size.x - 180, 26), Color("2a2c30")) # the belt
 		var run := fposmod(t * 160.0, 60.0)
 		for i in 14:

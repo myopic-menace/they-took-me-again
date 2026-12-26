@@ -738,6 +738,8 @@ class After extends Mini:
 			gone = 0.01
 			Sound.play("win")
 
+	var hall: Scenery
+
 	func _draw() -> void:
 		var tip := "%s: go around him." % Controls.key("move")
 		if gone > 0.0: tip = "So THAT'S how it's done."
@@ -745,10 +747,13 @@ class After extends Mini:
 		elif bumps > 3: tip = "What if somebody just... stopped?"
 		frame("EXPERIMENT 6: ONE DOOR", tip)
 		var c := area.position + Vector2(440, 0)
-		draw_rect(Rect2(area.position + Vector2(40, 62), Vector2(800, 410)), Color("6d6788"))
-		for i in 9: draw_line(c + Vector2((i - 4) * 60, 300), c + Vector2((i - 4) * 98, 472), Color("5a5474"), 2)
-		draw_rect(Rect2(area.position + Vector2(40, 62), Vector2(800, 238)), Color("8a84a8"))
-		draw_rect(Rect2(c + Vector2(-170, 74), Vector2(340, 228)), Color("3c3850")); draw_rect(Rect2(c + Vector2(-156, 88), Vector2(312, 214)), Color("c8c0e0"))
+		if hall == null:
+			hall = Scenery.new(self, Vector2(800, 410), 238, {"dim": 0.85})
+			hall.wall(Color("8a84a8"), 10, Color("4a4460")).ground(Color("78729a"), 11)
+			hall.panel(Rect2(230, 14, 340, 226), Color("3c3850"), 0, 0.12).panel(Rect2(244, 28, 312, 212), Color("c8c0e0"), 10, 0.13, 0.3)
+			for x: float in [150.0, 650.0]: hall.m.cyl(hall.wall_at(x, 90, 0.14), 0.13, 0.13, 0.5, Color("a0e0c0"), 0, 1.0, 10)
+			for x: float in [70.0, 730.0]: hall.prop("alienplant", x, 262)
+		hall.show(self, area.position + Vector2(40, 62))
 		middle(c + Vector2(0, 84), "", 18, Color.WHITE)
 		var past := smoothstep(0.0, 1.2, gone)
 		_guard(c + Vector2(gx * 92 + past * 270, 300 + past * 130), 1.0 + past * 0.5)
