@@ -58,6 +58,7 @@ static func norb_look() -> Dictionary:
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
 		l.hat = G.looks.pick
 	if G.flags.has("lt_bald"): l.hat = ""
+	if G.looks.get("stalks", "") != "": l.stalks = true # over the hat. He isn't taking the hat off
 	if G.place == "museum": # so nobody sees him
 		l.merge({"top": "1a1a20", "coat": "16161c", "legs": "1a1a20", "shorts": false, "print": "1a1a20"}, true)
 	if Dreams.on != "": # as he went to bed
@@ -1119,7 +1120,11 @@ func clue(id: String) -> void:
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
+var _shown: Node3D # what a scene pointed the picture at
 var _left_from := Vector3.ZERO # where he was when a scene let go of him and the picture was still on something else
+
+
+func _flat(v: Vector3) -> float: return Vector2(v.x, v.z).length()
 
 
 func cam(what: Variant, zoom := 0.0) -> void:
@@ -1132,6 +1137,7 @@ func cam(what: Variant, zoom := 0.0) -> void:
 		stage.watch = n
 	else:
 		stage.watch = what
+	_shown = stage.watch
 	if zoom > 0.0:
 		stage.want_zoom = zoom
 
@@ -1519,8 +1525,8 @@ func _process(dt: float) -> void:
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
-	if tied() or stage.watch == null: _left_from = norb.position
-	elif ((norb.position - _left_from) * Vector3(1, 0, 1)).length() > 5.0: # a scene's over and never gave the picture back: it comes along with him anyway
+	if tied() or stage.watch == null or stage.watch != _shown: _left_from = norb.position
+	elif story._doing == "" and free_for > 0.6 and (_flat(norb.position - _left_from) > 5.0 or _flat(norb.position - stage.watch.global_position) > 6.0): # a scene's over and never gave the picture back: it comes along with him anyway
 		if robot: push_error("ROBOT FAILED: the picture stayed behind, at %s in %s" % [story.now.get("id", "?"), place.key])
 		cam_back()
 	if not tied():

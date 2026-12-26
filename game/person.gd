@@ -573,7 +573,22 @@ func _brim(m: Kit.Mesher, y: float, c: Color, band: Color, pat := 15, glow := 0.
 	m.cyl(Vector3(0, 0.02, 0), 0.158 * s, 0.153 * s, 0.035 * s, band, 0, glow, 14).box(Vector3(0, 0.155 * s, 0), Vector3(0.04, 0.02, 0.2) * s, c.darkened(0.4)).at()
 
 
+## The eyestalk headband, $6.99. It goes over the top of whatever's there.
+func _headband(m: Kit.Mesher, y: float) -> void:
+	var c := Color("4a4a5a")
+	for i in 10:
+		var a := PI * i / 10.0
+		var b := PI * (i + 1) / 10.0
+		m.bar(Vector3(cos(a) * 0.175, y + 0.015 + sin(a) * 0.165, 0.02), Vector3(cos(b) * 0.175, y + 0.015 + sin(b) * 0.165, 0.02), 0.02, c, 0, 0, 6)
+	for x: float in [-1.0, 1.0]:
+		var top := Vector3(x * 0.15, y + 0.38, 0.05)
+		m.bar(Vector3(x * 0.075, y + 0.155, 0.02), top, 0.02, Color("7ae85a"), 0, 0.15, 7)
+		m.ball(top, Vector3(0.068, 0.068, 0.068), Color("fcfcfc"), 0, 0.15)
+		m.ball(top + Vector3(0, 0, 0.055), Vector3(0.032, 0.032, 0.02), Color("2a1c3a"))
+
+
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
+	if look.has("stalks"): _headband(m, y)
 	if Extras.hat(hat, m, y): return
 	match hat:
 		"dayfedora": _brim(m, y, Color("e8dcc0"), Color("5a7a9a"))

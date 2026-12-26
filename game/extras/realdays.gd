@@ -228,7 +228,8 @@ static func _late(g: Game) -> void:
 	box()["up"] = d
 	var n := int(box().get("nights", 0))
 	box()["nights"] = n + 1
-	g.bark(LATE[n % LATE.size()] % ("%d:%s" % [h, clock().get_slice(":", 1)]))
+	var said := range(LATE.size()).filter(func(i: int) -> bool: return i > 0 or not Hours.dark(g.hour)) # the first is about the sun
+	g.bark(LATE[said[n % said.size()]] % ("%d:%s" % [h, clock().get_slice(":", 1)]))
 
 
 ## The last ten seconds of the year.
