@@ -110,6 +110,7 @@ static func _made(on: Mini, z: Vector2, which: String) -> Scenery:
 	var low := z.y * 0.8 # where the floor begins
 	var wide := z.x / 75.0 + 0.4
 	var s := Scenery.new(on, z, low, {"dim": 0.42, "night": which == "moon", "sky": Color("0e1020")})
+	on.set_meta("air", {"kitchen": "airhome", "diner": "airfood", "shop": "airshop", "plant": "airworks", "moon": ""}.get(which, "airroom"))
 	match which:
 		"kitchen":
 			s.wall(Color("7e9a94"), 14, Color("4a5652")).ground(Color("8a7458"), 5)

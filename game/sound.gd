@@ -23,6 +23,7 @@ var _hiss: AudioStreamPlayer
 var _hiss_to := 0.0
 var _have := {}
 var _air: AudioStreamPlayer # what a place sounds like when nobody's talking
+var _air_old: AudioStreamPlayer # and the last one, on its way out
 var _airs := ""
 var _air_to := 0.0
 var _layers := {} # what goes on and on somewhere near him: see layer()
@@ -54,6 +55,7 @@ func _ready() -> void:
 	_old = _player()
 	_hiss = _player()
 	_air = _player()
+	_air_old = _player()
 
 
 func _player() -> AudioStreamPlayer:
@@ -173,12 +175,14 @@ func layer(id: String, n: String, db: float, pitch := 1.0) -> void:
 	p.pitch_scale = lerpf(p.pitch_scale, pitch, 0.2)
 
 
-## The background: birds, crickets, a refrigerator. Quiet enough to miss, and he'd miss it.
+## The background: birds, crickets, a refrigerator. Quiet enough to miss, and he'd miss it. Which one it is: ambience.gd.
 func air(n: String, level := 1.0) -> void:
-	_air_to = level if n == _airs else 0.0
-	if quiet or n == _airs or _air.playing and _air.volume_db > -55.0:
-		return
+	_air_to = level
+	if quiet or n == _airs or _air_old.playing and _air_old.volume_db > -50.0: return # one at a time: in and out of a door in a hurry
 	_airs = n
+	var was := _air
+	_air = _air_old
+	_air_old = was
 	_air.stop()
 	if n != "":
 		_air.stream = _stream("res://sounds/%s.ogg" % n, true)
@@ -218,7 +222,10 @@ func _process(dt: float) -> void:
 		if _old.volume_db < -48.0:
 			_old.stop()
 	if _air.playing:
-		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - (9.0 if _rest > 0.0 else 13.0)), dt * (24.0 if _air_to > 0.0 else 45.0))
+		_air.volume_db = move_toward(_air.volume_db, maxf(-60.0, _db(maxf(_air_to, 0.001) * Settings.sound) - (7.0 if _rest > 0.0 else 11.0)), dt * 24.0)
+	if _air_old.playing:
+		_air_old.volume_db = move_toward(_air_old.volume_db, -60.0, dt * 36.0)
+		if _air_old.volume_db < -57.0: _air_old.stop()
 	if _hiss.playing:
 		_hiss.volume_db = lerpf(_hiss.volume_db, _db(maxf(_hiss_to, 0.001) * Settings.sound) - 14.0, minf(1.0, dt * 9.0))
 		if _hiss_to <= 0.0:

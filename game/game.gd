@@ -638,15 +638,6 @@ func _footstep() -> void:
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
 
-## What's to be heard there, behind the music.
-func _air() -> String:
-	if place.key in ["quest", "sim", "dream", "moon"]: return ""
-	if place.key in ["ship", "audit", "home", "noelbase"]: return "airship"
-	if place.key in ["under", "bunker"]: return "aircave"
-	if not place.sky or place.inside >= 0: return "airroom"
-	return "airday" if Hours.light(hour - 0.2) and Hours.light(hour) and place.key not in ["noel", "noelroof"] else "airnight"
-
-
 func dress(k: String, v: String) -> void:
 	G.looks[k] = v
 	if norb:
@@ -1522,7 +1513,7 @@ func _process(dt: float) -> void:
 	free_for += dt
 	_quiet = 0.0 if tied() else _quiet + dt
 	if G.due and _quiet > 0.2 and not midway(): G.save(true)
-	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	Sound.air(Ambience.now(self, dt), 1.0 if weather.amount < 0.3 else 0.35)
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)

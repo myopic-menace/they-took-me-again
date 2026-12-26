@@ -20,6 +20,7 @@ var tune := "" # music
 var snow := false # under a foot of it
 var _white: ImageTexture # where it lies: everywhere there is no roof
 var rooms: Array[Dictionary] = []
+var hums: Array[Node3D] = [] # what makes a noise by itself, see earshot.gd
 var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
 var houses := {}
@@ -179,6 +180,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
 	if kind in ["tree", "pine"]: _trees.append(n)
+	if Earshot.KINDS.has(kind): hums.append(n)
 	var s: Vector3 = n.get_meta("size")
 	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster", "jd_plaque", "jd_eagle", "jd_scratch", "up_oodle", "up_marquee"]:
 		n.set_meta("wall", true)
