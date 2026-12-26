@@ -122,7 +122,7 @@ class Rounds extends Mini:
 		frame("THE SPOON MAN", "Hold %s to go deeper. Let go, and you sound like you." % Controls.key("use"))
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 372))
-		if him.is_empty(): him = Dolls.him_without(["print"]).merged({"top": "0c0d14", "dress": "0a0b12"}, true)
+		if him.is_empty(): him = Dolls.him_without(["print"]).merged({"top": "3a3c48", "dress": "32343f"}, true)
 		if places.is_empty(): for q_: Array in HOUSES: _place(Color(q_[1]))
 		places[house].show(self, r.position)
 		for i in 26: draw_circle(r.position + Vector2(Looker.speck(i).x * 400.0 + 60, Looker.speck(i).y * 170.0 + 8), 1.4, Color(1, 1, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
