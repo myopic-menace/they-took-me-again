@@ -87,6 +87,7 @@ func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
 ## Indoors it goes as far as the wall. Outdoors, with "far", as far back as that, and there's sky behind it.
 func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
 	var deep := (size.y - edge) / per / sin(deg_to_rad(tilt)) + 0.4
+	if pat == 6 and Looker.white(): pat = 0 # no grass comes through it
 	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat)
 	return self
 
@@ -157,14 +158,14 @@ static func alone(c: CanvasItem, n: Node3D, size_ := Vector2(160, 160), o := {})
 
 
 ## And nothing of it sticks out of "clip".
-func stand(c: CanvasItem, foot: Vector2, clip := Rect2()) -> void:
+func stand(c: CanvasItem, foot: Vector2, clip := Rect2(), tint := Color.WHITE) -> void:
 	var all := Rect2(foot - Vector2(size.x / 2.0, size.y - 10.0), size)
-	if not clip.has_area() or clip.encloses(all) or not _drawn: return show(c, all.position)
-	var seen := all.intersection(clip)
+	if (not clip.has_area() or clip.encloses(all)) and tint == Color.WHITE or not _drawn: return show(c, all.position)
+	var seen := all.intersection(clip) if clip.has_area() else all
 	if not seen.has_area(): return
 	var k := Vector2(view.size) / size
 	_refresh()
-	c.draw_texture_rect_region(view.get_meta("pic"), seen, Rect2((seen.position - all.position) * k, seen.size * k))
+	c.draw_texture_rect_region(view.get_meta("pic"), seen, Rect2((seen.position - all.position) * k, seen.size * k), tint)
 
 
 ## Standing on something, or up in the air: it's above that dot of the floor, by this many dots of the picture.
@@ -189,6 +190,19 @@ func street(road := 0.0, tall := 2.9, lit := false) -> Scenery:
 		var w: float = [2.7, 2.3, 3.0, 2.5][i % 4]
 		put(shop(w - 0.08, tall * [1.0, 0.78, 0.92, 0.72, 1.06][i % 5], [Color("a4563e"), Color("7a8a94"), Color("b89a6a"), Color("8a6a7a"), Color("6e8468")][i % 5], [Color("3a7a5a"), Color("b8423a"), Color("3a5a8a"), Color("c8923a")][i % 4], lit), Vector3(x + w / 2.0, 0, 0))
 		x += w
+		i += 1
+	return self
+
+
+## A row of houses, a street's width away, and grass in front of them.
+func homes(first := 0, lit := false) -> Scenery:
+	ground(Looker.ground(Color("6f9350")), 6, 1.5)
+	var x := -size.x / per / 2.0 + 0.9
+	var i := first
+	while x < size.x / per / 2.0 + 0.6:
+		put(house(2.3, [1.5, 1.8, 1.6][i % 3], [Color("d8c09a"), Color("a8b8a8"), Color("c8a8a0"), Color("9ab0c4"), Color("e0d4b8")][i % 5], [Color("8a4a3a"), Color("5a5a68"), Color("6a5040")][i % 3], lit), Vector3(x, 0, -0.4))
+		put(Kit.prop("bush"), Vector3(x + 1.5, 0, -0.5), i * 50.0, 0.8)
+		x += 3.0
 		i += 1
 	return self
 

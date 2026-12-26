@@ -475,7 +475,7 @@ static func icon(c: CanvasItem, i: int, at: Vector2, k := 1.0) -> void:
 			c.draw_circle(Vector2(48, -28), 9, Color("ffd84a"))
 		2:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
-			Dolls.bust(c, "Regular Steve", Vector2(-4, -6), 19.0, {"slot": k})
+			Dolls.bust(c, "Regular Steve", Vector2(-4, -6), 19.0, {"slot": k, "clip": Rect2(-36, -46, 72, 76)})
 			c.draw_rect(Rect2(40, -34, 5, 54), Color("8a6440")); c.draw_rect(Rect2(28, -40, 44, 26), Color("f0ece0"))
 			c.draw_string(Kit.bold, Vector2(33, -21), "TUES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.BLACK)
 		3:
@@ -492,7 +492,7 @@ static func icon(c: CanvasItem, i: int, at: Vector2, k := 1.0) -> void:
 			for q in 3: c.draw_line(Vector2(-14, -34 + q * 5), Vector2(-26 - q * 5, -46 + q * 11), Color("ff6a5a"), 4)
 		_:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
-			Dolls.bust(c, "Sheriff Buckley", Vector2(0, -4), 19.0, {"slot": k})
+			Dolls.bust(c, "Sheriff Buckley", Vector2(0, -4), 19.0, {"slot": k, "clip": Rect2(-36, -46, 72, 76)})
 			for q in 5: c.draw_line(Vector2(0, 46) + Vector2.from_angle(q * TAU / 5 - PI / 2) * 12, Vector2(0, 46) + Vector2.from_angle((q + 2) * TAU / 5 - PI / 2) * 12, Color("ffd84a"), 4)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
