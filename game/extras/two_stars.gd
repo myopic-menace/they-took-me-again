@@ -165,12 +165,53 @@ class Peck extends Turns.Desk:
 				elif at_ >= 0: say(o.low[at_], false)
 				else: say(o.miss, false)
 
+	var room: Scenery
+	var hand: Scenery
+	var bird_: Scenery
+	var neck: Node3D
+	var body_: Node3D
+
+	func _barn() -> void: # the counter at Circuit Barn, and the tablet
+		room = Scenery.new(self, Vector2(848, 376), 212, {"dim": 0.6})
+		room.wall(Color("6a8a94"), 1).ground(Color("9a7450"), 1)
+		for y in 2:
+			room.m.box(room.wall_at(424, 100 + y * 74, 0.16), Vector3(11.6, 0.06, 0.32), Color("4a5a62"))
+			for i in 13:
+				var at := room.wall_at(40 + i * 64, 100 + y * 74, 0.16) + Vector3(0, 0.03, 0)
+				match (i * 3 + y) % 5:
+					0: room.m.box(at + Vector3(0, 0.24, 0), Vector3(0.6, 0.44, 0.2), Color("2a2e34")).box(at + Vector3(0, 0.25, 0.11), Vector3(0.52, 0.36, 0.01), Color("5a9ab0"), 0, 0.4)
+					1: room.m.box(at + Vector3(0, 0.16, 0), Vector3(0.44, 0.32, 0.24), Color("d8a848"))
+					2: room.m.box(at + Vector3(0, 0.2, 0), Vector3(0.34, 0.4, 0.24), Color("a84a4a")).ball(at + Vector3(0, 0.24, 0.12), Vector3(0.11, 0.11, 0.03), Color("2a2a2e"))
+					3: room.m.box(at + Vector3(0, 0.12, 0), Vector3(0.6, 0.24, 0.24), Color("c8ccd0")).box(at + Vector3(0.1, 0.32, 0), Vector3(0.3, 0.16, 0.2), Color("6a9a6a"))
+					4: room.m.cyl(at, 0.13, 0.13, 0.36, Color("e8e4dc"))
+		room.m.soft(room.floor_at(424, 294) + Vector3(0, 0.05, 0), Vector3(9.8, 0.12, 5.4), 0.05, Color("1c2024")).soft(room.floor_at(424, 294) + Vector3(0, 0.1, 0), Vector3(9.5, 0.04, 5.1), 0.02, Color("2c343c"), 0, 0.1)
+		hand = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.24, 0), Vector3(0.17, 0.15, 0.15), Color("e8c4a0")).bar(Vector3(-0.07, 0.12, 0.06), Vector3(-0.02, 0.24, 0.05), 0.05, Color("e8c4a0")).bar(Vector3(0.08, 0.12, 0.05), Vector3(0.05, 0.24, 0.05), 0.05, Color("e8c4a0")).bar(Vector3(0.06, 0.32, 0), Vector3(0.42, 0.72, 0), 0.15, Color("2b2a30"), 15).done()), Vector2(130, 70))
+		var grey := Color("8a94a4")
+		body_ = Node3D.new()
+		var b := Kit.Mesher.new().ball(Vector3(0, 0, 0), Vector3(0.3, 0.3, 0.46), grey, 15).at(Vector3(0, 0.02, -0.5), Vector3(16, 0, 0)).soft(Vector3.ZERO, Vector3(0.24, 0.07, 0.5), 0.03, grey.darkened(0.3)).at()
+		for x: float in [-1.0, 1.0]: b.ball(Vector3(x * 0.25, 0.04, -0.12), Vector3(0.09, 0.2, 0.4), grey.darkened(0.15), 15).box(Vector3(x * 0.33, 0.0, -0.22), Vector3(0.02, 0.06, 0.3), grey.darkened(0.45))
+		body_.add_child(Kit.show(b.done()))
+		body_.position = Vector3(0, 0.66, 0)
+		neck = Kit.show(Kit.Mesher.new().bar(Vector3(0, -0.06, 0), Vector3(0, 0.36, 0.1), 0.19, Color("5a8a7a"), 15, 0, 9, 0.13).ball(Vector3(0, 0.44, 0.12), Vector3(0.17, 0.17, 0.18), Color("6a7a90")).bar(Vector3(0, 0.42, 0.26), Vector3(0, 0.38, 0.44), 0.055, Color("3a3a40"), 0, 0, 6, 0.02).ball(Vector3(0.15, 0.47, 0.17), Vector3(0.04, 0.06, 0.06), Color("f0a040"), 0, 0.3).ball(Vector3(0.18, 0.47, 0.18), Vector3(0.02, 0.03, 0.03), Color("1a1a1c")).done())
+		neck.position = Vector3(0, 0.12, 0.3)
+		body_.add_child(neck)
+		var all := Node3D.new()
+		all.add_child(body_)
+		var legs := Kit.Mesher.new()
+		for x: float in [-0.12, 0.12]:
+			legs.bar(Vector3(x, 0.02, 0.02), Vector3(x, 0.42, 0), 0.035, Color("e07a5a"))
+			for k: float in [-0.07, 0.0, 0.07]: legs.bar(Vector3(x, 0.02, 0), Vector3(x + k, 0.02, 0.16), 0.022, Color("e07a5a"))
+		all.add_child(Kit.show(legs.done()))
+		all.rotation_degrees.y = 72
+		var turned := Node3D.new()
+		turned.add_child(all)
+		bird_ = Scenery.alone(self, turned, Vector2(170, 140))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: drop a crumb on the FIVE     %d of %d" % [Controls.key("use"), on, o.bits.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("6a8a94"))
-		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 166)), Color("8a6a48"))
-		draw_rect(Rect2(area.position + Vector2(76, 280), Vector2(728, 136)), Color("1c2024"))
+		if room == null: _barn()
+		room.show(self, r.position)
 		for i in 5:
 			var k := key_at(i)
 			var hit := peck > 0.45 and at_ == i
@@ -189,8 +230,7 @@ class Peck extends Turns.Desk:
 		var down := clampf(sin(clampf((peck - 0.3) / 0.45, 0.0, 1.0) * PI), 0.0, 1.0) if peck >= 0.3 else 0.0
 		_bird(b, down)
 		var h := area.position + Vector2(x(), 150)
-		draw_line(h + Vector2(0, -14), h + Vector2(26, -40), Color("7a6a4c"), 18)
-		draw_circle(h + Vector2(0, -8), 14, Color("e8c4a0"))
+		hand.stand(self, h + Vector2(0, 8))
 		if crumb < 0.0 and peck < 0.0: draw_rect(Rect2(h + Vector2(-8, 2), Vector2(16, 14)), Color("e8c070"))
 		if crumb >= 0.0:
 			var f := crumb / FALL
@@ -198,15 +238,8 @@ class Peck extends Turns.Desk:
 		speaks(436)
 
 	func _bird(p: Vector2, down: float) -> void:
-		var step_ := sin(t * 9.0) * 4.0 if peck < 0.0 else 0.0
-		for d: float in [-8.0, 8.0]: draw_line(p + Vector2(d, 0), p + Vector2(d + step_ * signf(d), 24), Color("e07a5a"), 4)
-		draw_set_transform(p + Vector2(-4, -20), -0.15 + down * 0.5, Vector2(1.5, 1.0))
-		draw_circle(Vector2.ZERO, 23, Color("8a94a4"))
-		draw_set_transform(Vector2.ZERO)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-30, -26), p + Vector2(-66, -14), p + Vector2(-30, -8)]), Color("6a7484"))
-		var h := p + Vector2(30 + step_, -56).lerp(Vector2(26, 44), down)
-		draw_line(p + Vector2(18, -26), h, Color("5a8a7a"), 17)
-		draw_circle(h, 13, Color("6a7a90"))
-		draw_circle(h + Vector2(4, -3), 4, Color("f0a040"))
-		draw_circle(h + Vector2(4, -3), 2, INK)
-		draw_colored_polygon(PackedVector2Array([h + Vector2(10, -2), h + Vector2(25, 5), h + Vector2(9, 7)]), Color("3a3a40"))
+		var hop := absf(sin(t * 9.0)) * 4.0 if peck < 0.0 else 0.0
+		neck.rotation.x = down * 2.1
+		body_.rotation.x = down * 0.5
+		bird_.again()
+		bird_.stand(self, p + Vector2(0, 26 - hop))

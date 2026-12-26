@@ -63,7 +63,7 @@ func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 
 ## Where on the floor that dot of the picture is. Further down is nearer.
 func floor_at(x: float, y: float) -> Vector3:
-	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(tilt)))
+	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(tilt)) if tilt > 0.0 else 0.0)
 
 
 ## And where on the wall.
@@ -119,6 +119,14 @@ func put(n: Node3D, at: Vector3, turn := 0.0, k := 1.0) -> Node3D:
 	view.add_child(n)
 	again()
 	return n
+
+
+## From closer up, with that dot of the picture in the middle of it.
+func near(mid: Vector2, zoom: float) -> void:
+	var cam: Camera3D = view.get_child(0)
+	cam.size = size.y / per / zoom
+	cam.position = Vector3(0, HIGH, 0) + cam.basis.x * ((mid.x - size.x / 2.0) / per) + cam.basis.y * ((edge - mid.y) / per) + cam.basis.z * 30.0
+	again()
 
 
 ## Something in it isn't where it was.

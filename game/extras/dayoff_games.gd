@@ -86,22 +86,33 @@ class Line extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var town: Scenery
+
+	var shush: Scenery # his finger
+
+	func _town() -> void:
+		shush = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0.05, -0.3, 0), Vector3(0, 0.42, 0), 0.2, Color("2b2a30"), 15, 0, 10, 0.17).ball(Vector3(0, 0.58, 0), Vector3(0.19, 0.18, 0.13), Color("ecc4aa")).bar(Vector3(-0.04, 0.66, 0.03), Vector3(-0.05, 1.0, 0.03), 0.06, Color("ecc4aa"), 0, 0, 8).bar(Vector3(0.12, 0.6, 0.08), Vector3(-0.02, 0.66, 0.13), 0.055, Color("ecc4aa"), 0, 0, 8).done()), Vector2(130, 110), {"tilt": 0.0})
+		town = Scenery.new(self, Vector2(840, 340), 214, {"sky": Looker.sky(Color("7ab0c8"))})
+		town.street(0.0, 2.6)
+		town.panel(Rect2(200, 12, 440, 40), Color("8a2f3a"), 15, 0.8)
+		for x: float in [204.0, 636.0]: town.m.bar(town.wall_at(x, 10, 0.8), town.wall_at(x, 226, 0.8), 0.04, Color("8a6a44"), 1)
+
 	func _draw() -> void:
 		frame("NOBODY SAY ANYTHING", "Left and right, and %s. Get to them before they talk." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
-		draw_rect(r, Color("7ab0c8")); draw_rect(Rect2(r.position + Vector2(0, 200), Vector2(840, 140)), Color("9a968a"))
-		draw_rect(Rect2(r.position + Vector2(200, 12), Vector2(440, 40)), Color("8a2f3a")); middle(r.position + Vector2(420, 41), "WELCOME, SIR. EVERYTHING'S FINE", 23, Color("ffe8c0"), Kit.bold)
+		if town == null: _town()
+		town.show(self, r.position)
+		middle(r.position + Vector2(420, 41), "WELCOME, SIR. EVERYTHING'S FINE", 23, Color("ffe8c0"), Kit.bold)
 		for i in 5:
 			var q := seat(i)
 			var hot: float = full[i]
 			var shake := Vector2(sin(t * 50.0 + i * 2.0), cos(t * 43.0 + i)) * maxf(0.0, hot - 0.6) * 12.0
-			draw_rect(q.grow(5), UI.GREEN if i == at else Color("2a2c30"))
-			EverybodyGames.face(self, WHO[i][0], Rect2(q.position + shake.clampf(-5, 5), q.size))
-			if hot > 0.7: draw_rect(q, Color(1, 0.2, 0.1, (hot - 0.7) * 0.9))
+			if i == at: draw_rect(q.grow(5), UI.GREEN, false, 5)
+			Dolls.bust(self, WHO[i][0], q.position + Vector2(74, 78) + shake.clampf(-5, 5), 30.0, {"clip": q, "gape": 1.0 if out[i] > 0.0 else maxf(0.0, hot - 0.6), "tint": Color.WHITE.lerp(Color(1.0, 0.5, 0.4), clampf((hot - 0.7) * 3.0, 0.0, 0.8))})
 			draw_rect(Rect2(q.position + Vector2(0, 160), Vector2(148, 16)), Color("22262a")); draw_rect(Rect2(q.position + Vector2(0, 160), Vector2(148 * hot, 16)), Color("ff5a4a") if hot > 0.7 else Color("ffb84a") if hot > 0.4 else Color("7ddc78"))
 			if i == at:
 				var h := q.position + Vector2(74, 206 - (16.0 if pat > 0.0 else 0.0))
-				draw_circle(h, 17, Color("ecc4aa")); draw_rect(Rect2(h + Vector2(-13, 13), Vector2(26, 32)), Color("2b2a30"))
+				shush.stand(self, h + Vector2(0, 50), r)
 		for i in 5:
 			if out[i] <= 0.0: continue
 			var words: String = WHO[i][1]
@@ -180,18 +191,38 @@ class Clouds extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
-	func _puffs(l: Array, c: Vector2, col: Color, by: Vector2) -> void:
-		for q: Array in l: draw_circle(c + Vector2(q[0], q[1]) + by, q[2], col)
+	func _cloud(l: Array) -> Scenery:
+		var b := Kit.Mesher.new()
+		for i in l.size(): b.ball(Vector3(l[i][0] / 75.0, 1.35 - l[i][1] / 75.0, (i % 3) * 0.05), Vector3(l[i][2] / 75.0, l[i][2] / 75.0, l[i][2] / 110.0), Color("ffffff"), 0, 0.22, 9, 16)
+		return Scenery.alone(self, Kit.show(b.done()), Vector2(340, 230), {"tilt": 0.0})
+
+	var hill: Scenery
+	var wisp: Scenery
+	var chairs: Scenery
+	var clouds := {}
+
+	func _hill() -> void:
+		hill = Scenery.new(self, Vector2(840, 312), 262, {"sky": Looker.sky(Color("6ab0dc")), "tilt": 16.0})
+		hill.ground(Looker.ground(Color("5a9a46")), 6, 1.6)
+		for i in 8: hill.prop("pine" if i % 3 else "tree", 20 + i * 116, 248, {}, i * 40.0, 0.4)
+		for i in 10 if not Looker.white() else 2: hill.prop("tuft", 30 + i * 88, 272 + (i * 13) % 24)
+		wisp = _cloud([[-24, 20, 13], [-6, 14, 17], [16, 18, 14], [34, 24, 9]])
+		chairs = Scenery.new(self, Vector2(840, 60), 56, {"clear": true, "tilt": 10.0})
+		for x: float in [300.0, 540.0]:
+			for i in 5: chairs.m.box(chairs.wall_at(x - 44 + i * 22, 36, 0.3), Vector3(0.3, 0.72, 0.06), Color("e8e0c8") if i % 2 else Color("d86a4a"), 15)
+			for q: float in [-58.0, 58.0]: chairs.m.bar(chairs.wall_at(x + q, 6, 0.3), chairs.wall_at(x + q, 60, 0.3), 0.045, Color("a87848"), 1)
+			chairs.m.bar(chairs.wall_at(x - 60, 10, 0.32), chairs.wall_at(x + 60, 10, 0.32), 0.045, Color("a87848"), 1)
 
 	func _draw() -> void:
 		frame("WHAT DOES IT LOOK LIKE?", "Left and right, and %s. No hurry." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 312))
-		for i in 13: draw_rect(Rect2(r.position + Vector2(0, i * 24), Vector2(840, 24)), Color("4a98d0").lerp(Color("b8e0f0"), i / 12.0).lerp(Color("6f8ea8"), 0.55 if Looker.white() else 0.0))
+		if hill == null: _hill()
+		hill.show(self, r.position)
 		for i in 3: # some others, a long way off, that aren't anything
-			var fx := fposmod(i * 330.0 + t * 7.0, 760.0) + 40.0
-			for k in 3: draw_circle(r.position + Vector2(fx + k * 16 - 16, 36 + i * 22), 9 + k % 2 * 4, Color(1, 1, 1, 0.35))
+			var fx := fposmod(i * 330.0 + t * 7.0, 900.0) - 30.0
+			wisp.stand(self, r.position + Vector2(fx, 104 + i * 26), r, Color(1, 1, 1, 0.7))
 		var gone := (3.4 - on) * 26.0 if on > 0.0 else 0.0
-		var c := r.position + Vector2(420 + sin(t * 0.4) * 14.0 + gone, 128)
+		var c := r.position + Vector2(420 + sin(t * 0.4) * 14.0 + gone, 104)
 		var l: Array = {
 			"duck": [[-20, 26, 46], [30, 30, 48], [74, 24, 34], [104, 6, 18], [-58, -6, 24], [-70, -34, 34], [-112, -30, 11], [-126, -27, 8], [4, 8, 34]],
 			"hat": [[-120, 44, 16], [-90, 46, 18], [-60, 46, 20], [-20, 46, 22], [20, 46, 22], [60, 46, 20], [90, 46, 18], [120, 44, 16], [-44, 6, 32], [-40, -28, 30], [0, 0, 40], [0, -26, 30], [44, 6, 32], [40, -28, 30]],
@@ -200,21 +231,13 @@ class Clouds extends Mini:
 			"cow": [[-60, 0, 34], [-20, -4, 36], [20, -2, 36], [56, 2, 32], [96, -18, 24], [116, -10, 15], [84, -40, 8], [104, -42, 8], [-64, 40, 12], [-64, 56, 12], [-34, 40, 12], [-34, 56, 12], [34, 40, 12], [34, 56, 12], [62, 40, 12], [62, 56, 12], [-94, 2, 8], [-102, 14, 7]],
 			"blob": [[-60, 10, 34], [-20, -14, 40], [30, 6, 44], [70, 22, 28], [0, 30, 36], [-94, 24, 20]]}[sky[n][0]]
 		var a := clampf(on / 0.8, 0.0, 1.0) if on > 0.0 else 1.0
-		_puffs(l, c, Color(0.62, 0.74, 0.84, a), Vector2(4, 9))
-		_puffs(l, c, Color(1, 1, 1, a), Vector2.ZERO)
+		if not clouds.has(sky[n][0]): clouds[sky[n][0]] = _cloud(l)
+		(clouds[sky[n][0]] as Scenery).stand(self, c + Vector2(0, 110), r, Color(1, 1, 1, minf(a, 0.999)))
 		if good and sky[n][0] == "duck": draw_circle(c + Vector2(-78, -42), 4, Color(0.3, 0.4, 0.5, a)) # once you've seen it
 		if good and sky[n][0] == "hat": draw_rect(Rect2(c + Vector2(-70, 20), Vector2(140, 10)), Color(0.55, 0.68, 0.8, a))
-		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(840, 42)), Color("e6edf4") if Looker.white() else Color("4a8a3a"))
-		for i in 42: # in the winter there's only a blade here and there that's taller than the snow
-			if not Looker.white() or i % 9 == 4: draw_line(r.position + Vector2(i * 20 + 6, 272), r.position + Vector2(i * 20 + 9 + (i % 3) * 2, 260), Color("4a8a3a"), 4)
-		var left := r.position + Vector2(300, 286) # the backs of two heads
-		draw_circle(left, 30, Color("4a3018")); draw_rect(Rect2(left + Vector2(-48, -30), Vector2(96, 10)), Color("26242c")); draw_rect(Rect2(left + Vector2(-28, -54), Vector2(56, 28)), Color("26242c"))
-		var far := r.position + Vector2(540, 262)
-		draw_set_transform(far, 0.0, Vector2(0.8, 1.3)); draw_circle(Vector2.ZERO, 34, Color("6a5a8a")); draw_set_transform(Vector2.ZERO)
-		draw_rect(Rect2(far + Vector2(-46, 34), Vector2(92, 16)), Color("d8b04a"))
-		for q: Vector2 in [left, far]:
-			for i in 5: draw_line(Vector2(q.x - 50 + i * 25, r.position.y + 290), Vector2(q.x - 50 + i * 25, r.end.y), Color("e8e0c8") if i % 2 else Color("d86a4a"), 22)
-		draw_rect(Rect2(r.position + Vector2(0, 0), Vector2(840, 0)), Color.WHITE)
+		Dolls.bust(self, "Norb", r.position + Vector2(300, 238), 22.0, {"turn": 180.0, "nod": -0.3, "clip": r})
+		Dolls.bust(self, "The Auditor", r.position + Vector2(540, 238), 22.0, {"turn": 180.0, "nod": -0.3, "clip": r})
+		chairs.show(self, r.position + Vector2(0, 252))
 		middle(Vector2(area.get_center().x, area.position.y + 478), said, mini(22, int(1700.0 / maxf(1.0, said.length()))), UI.AMBER if good else UI.TEXT)
 		for i in 3:
 			var q := rect(i)

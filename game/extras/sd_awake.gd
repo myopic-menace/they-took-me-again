@@ -324,14 +324,27 @@ class Chain extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var town: Scenery
+
+	func _town() -> void:
+		town = Scenery.new(self, Vector2(832, 268), 168, {"sky": Color("141c30"), "night": true, "tilt": 24.0})
+		town.ground(Color("33483c") if not Looker.white() else Color("8a98b0"), 6, 3.0)
+		for i in 12: # they're all the same size as the lights in them
+			var tall := (44.0 + (i * 17) % 30) / 75.0 / cos(deg_to_rad(24.0))
+			var at := town.floor_at(37 + i * 69, 196 - (i * 7) % 26)
+			var c: Color = [Color("6a7490"), Color("7a6a80"), Color("5e7a80")][i % 3]
+			town.m.box(at + Vector3(0, tall / 2.0, -0.35), Vector3(0.78, tall, 0.7), c, 9).gable(at + Vector3(0, tall, -0.35), Vector3(0.92, 0.36, 0.84), Color("4a4a66") if not Looker.white() else Color("aab4c8"), 0 if Looker.white() else 3, c)
+			town.m.box(at + Vector3(0, 0.12, 0.01), Vector3(0.14, 0.24, 0.02), Color("3a2a30"))
+		# and the board, as far as it's got
+		town.m.at(town.floor_at(416, 234) + Vector3(0, 0.5, 0.6), Vector3(-24, 0, 0)).box(Vector3(0, -0.24, 0), Vector3(12.0, 68.0 / 75.0, 0.1), Color("b08a5a"), 1).at()
+
 	func _draw() -> void:
 		frame("IT'S ALL CONNECTED", "Each one starts with the end of the last" if says <= 0.0 and n < 2 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 200)), Color("141c30"))
+		if town == null: _town()
+		town.show(self, a)
 		for i in 26: draw_circle(a + Vector2(Looker.speck(i).x * 826.0 + 3, Looker.speck(i).y * 74.0 + 6), 1.3, Color("c8d0e8", 0.7))
 		for i in 12: _house(a + Vector2(8 + i * 69, 196 - (i * 7) % 26), i)
-		draw_rect(Rect2(a + Vector2(0, 186), Vector2(832, 14)), Color("0c1018"))
-		draw_rect(Rect2(a + Vector2(0, 200), Vector2(832, 68)), Color("8a6a42")) # the board, as far as it's got
 		var mid := a + Vector2(416, 243)
 		var w: Array = ALL[n]
 		if says > 0.0 and n < ALL.size(): _word(mid, w[2], 0 if n + 1 >= ALL.size() else int(ALL[n + 1][1]), true)
@@ -366,8 +379,6 @@ class Chain extends Mini:
 
 	func _house(at: Vector2, i: int) -> void:
 		var tall := 44.0 + (i * 17) % 30
-		draw_rect(Rect2(at - Vector2(0, tall), Vector2(58, tall)), Color("232c44"))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-5, -tall), at + Vector2(29, -tall - 24), at + Vector2(63, -tall)]), Color("1a2238"))
 		for k in 2:
 			var j := i * 2 + k
 			draw_rect(Rect2(at + Vector2(9 + k * 24, -tall + 12), Vector2(16, 18)), Color("0e1424") if j in out else Color("ffd878"))

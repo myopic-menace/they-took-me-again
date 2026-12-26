@@ -170,25 +170,36 @@ class Movers extends Turns.Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(door(at_[i]) + Vector2(-48, -98), Vector2(96, 96))
 
+	var row_: Scenery
+
+	func _row() -> void:
+		row_ = Scenery.new(self, Vector2(848, 376), 198, {"tilt": 14.0, "sky": Looker.sky(Color("9cc0cc"))})
+		row_.ground(Looker.ground(Color("6f9350")), 6, 5.0)
+		row_.m.box(row_.floor_at(424, 226) + Vector3(0, 0.01, 0), Vector3(12.0, 0.06, 1.6), Looker.ground(Color("b8b2a4"), 0.7), 13)
+		for i in 8: row_.prop("tree" if i % 2 else "pine", 20 + i * 122, 178, {}, i * 50.0, 0.8)
+		for i in o.who.size():
+			var d := door(i) - area.position - Vector2(16, 54)
+			var at := row_.floor_at(d.x, d.y + 6) + Vector3(0, 0, 0.01)
+			row_.m.box(at + Vector3(0, 0.8, -0.3), Vector3(1.6, 1.6, 0.6), [Color("efe2c4"), Color("d8c8b0"), Color("c8d4c8"), Color("e4d0c0"), Color("d0d4dc")][i % 5], 9)
+			row_.m.gable(at + Vector3(0, 1.6, -0.3), Vector3(1.86, 0.74, 0.9), Looker.ground(Color("8a4a3a"), 0.9), 0 if Looker.white() else 3, Color("efe2c4"))
+			row_.m.box(at + Vector3(0, 0.74, 0.02), Vector3(1.42, 1.42, 0.05), Color("f4efe2")).box(at + Vector3(0, 0.74, 0.04), Vector3(1.3, 1.32, 0.05), Color("4a3a34"))
+			row_.m.box(at + Vector3(0, 0.05, 0.24), Vector3(0.7, 0.03, 0.3), Color("a8683a"), 15) # they've all got the same mat
+		var k := door(-1) - area.position - Vector2(16, 54) # the clock
+		var c := row_.floor_at(k.x, k.y + 6)
+		row_.m.box(c + Vector3(0, 0.76, -0.4), Vector3(1.34, 1.52, 0.8), Color("7a5a48"), 2).box(c + Vector3(0, 1.94, -0.4), Vector3(1.2, 1.1, 0.7), Color("8a6a54"), 2).gable(c + Vector3(0, 2.48, -0.4), Vector3(1.44, 0.5, 0.96), Looker.ground(Color("4a4a54"), 0.9), 0, Color("8a6a54"))
+		row_.m.at(c + Vector3(0, 1.94, -0.03), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.5, 0.5, 0.05, Color("3a2a24"), 0, 0, 20).cyl(Vector3(0, 0.05, 0), 0.43, 0.43, 0.02, Color("f4efe2"), 0, 0.1, 20).at()
+		row_.m.bar(c + Vector3(0, 1.94, 0.06), c + Vector3(0, 2.28, 0.06), 0.03, Color("2a2424")).bar(c + Vector3(0, 1.94, 0.06), c + Vector3(0.22, 1.86, 0.06), 0.03, Color("2a2424"))
+		row_.m.box(c + Vector3(0, 0.4, 0.01), Vector3(0.5, 0.8, 0.04), Color("4a3228"), 1)
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick who     %s: send them home     %d of %d" % [Controls.key("move"), Controls.key("use"), home, o.who.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Looker.sky(Color("9cc0cc")))
-		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 166)), Looker.ground(Color("6f9350")))
-		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 40)), Color("b8b2a4"))
-		var k := door(-1) # the clock
-		draw_rect(Rect2(k + Vector2(-54, -110), Vector2(108, 116)), Color("7a5a48"))
-		draw_circle(k + Vector2(0, -138), 44, Color("7a5a48"))
-		draw_circle(k + Vector2(0, -138), 34, PAPER)
-		draw_line(k + Vector2(0, -138), k + Vector2(0, -164), INK, 4)
-		draw_line(k + Vector2(0, -138), k + Vector2(18, -132), INK, 4)
+		if row_ == null: _row()
+		row_.show(self, r.position)
 		var e := empty_()
 		for i in o.who.size():
 			var d := door(i)
-			draw_colored_polygon(PackedVector2Array([d + Vector2(-66, -110), d + Vector2(0, -160), d + Vector2(66, -110)]), Color("8a4a3a"))
-			draw_rect(Rect2(d + Vector2(-58, -110), Vector2(116, 116)), Color("efe2c4"))
-			draw_rect(Rect2(d + Vector2(-52, -102), Vector2(104, 104)), Color("4a3a34") if i != e or walk >= 0 or done else Color("ffe9a8"))
-			draw_rect(Rect2(d + Vector2(-26, 6), Vector2(52, 8)), Color("a8683a")) # they've all got the same mat
+			if i == e and walk < 0 and not done: draw_rect(Rect2(d + Vector2(-48, -98), Vector2(96, 96)), Color("ffe9a8"))
 			draw_circle(d + Vector2(0, -130), 13, PAPER)
 			middle(d + Vector2(0, -123), str(i + 4), 20, INK, Kit.bold)
 		for i in o.who.size():

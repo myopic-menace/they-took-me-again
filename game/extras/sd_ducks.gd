@@ -391,24 +391,28 @@ class Strings extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
-	func _duck(c: Vector2, up: float, i: int) -> void:
-		var wood := Color("b08a5c")
-		var tip := up * 13.0
-		draw_circle(c + Vector2(0, 12), 38, Color(1, 1, 1, 0.07 + up * 0.14))
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-40, -8), c + Vector2(-24, 8), c + Vector2(16, 10), c + Vector2(32, -4), c + Vector2(18, -12), c + Vector2(-20, -9)]), wood)
-		for k in 3: draw_line(c + Vector2(-20 + k * 4, -3 + k * 4), c + Vector2(20 - k * 5, -4 + k * 4), wood.darkened(0.25), 1.5)
-		var h := c + Vector2(26 + tip * 0.5, -30 + tip)
-		draw_line(c + Vector2(20, -6), h, Color("3a6a4a"), 13)
-		draw_circle(h, 13, Color("3a6a4a"))
-		draw_rect(Rect2(h + Vector2(10, -2), Vector2(16, 6)), Color("d8a040"))
-		draw_circle(h + Vector2(4, -4), 2.5, Color("1c1818"))
-		text(c + Vector2(-12, 34), str(i + 1), 18, Color("dfeaec"), Kit.bold)
+	var pond: Scenery
+	var reed: Scenery
+	var birds: Array[Node3D] = []
+
+	func _pond() -> void:
+		pond = Scenery.new(self, Vector2(832, 346), 40, {"sky": Looker.sky(Color("a8c4cc")), "tilt": 30.0})
+		pond.m.box(Vector3(0, -0.1, 3.0), Vector3(12, 0.1, 12), Looker.water(Color("4d7a8a")), 19).box(Vector3(0, -0.08, -3.6), Vector3(12, 0.2, 6), Looker.ground(Color("6a8a4a")), 6)
+		pond.m.box(pond.floor_at(416, 330) + Vector3(0, 0.05, 1.0), Vector3(12, 0.3, 3.4), Looker.ground(Color("6a5a40")), 12)
+		for i in 10: pond.prop("reeds", 20 + i * 90, 46 + (i * 17) % 12, {}, i * 50.0, 0.8)
+		for q: Array in [[60, 292], [330, 96], [610, 90]]: pond.prop("lilypads", q[0], q[1])
+		for i in 5: birds.append(pond.put(Scenery.duck(Color("b08a5c"), Color("3a6a4a")), pond.floor_at(AT[i].x - 24, AT[i].y - 62 + 6), 90.0, 1.7))
+		reed = Scenery.alone(self, Kit.prop("reeds"), Vector2(130, 110))
 
 	func _draw() -> void:
 		frame("LOOK ALIVE", "%s: which string. %s: pull it. When he looks at the hat, don't" % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 92), Vector2(832, 250)), Color("4d7a8a"))
-		for i in 7: draw_line(a + Vector2(60 + i * 112, 120 + (i % 3) * 78), a + Vector2(116 + i * 112, 120 + (i % 3) * 78), Color(1, 1, 1, 0.1), 2)
+		if pond == null: _pond()
+		for i in 5:
+			birds[i].rotation = Vector3(0.0, PI / 2.0, 0.0)
+			birds[i].rotate_object_local(Vector3.RIGHT, float(bob[i]) * 0.7)
+		pond.again()
+		pond.show(self, a + Vector2(24, 62))
 		for i in 5:
 			var hand := a + Vector2(AT[i].x, 384)
 			var end_: Vector2 = a + AT[i] + (Vector2(0, 8 + bob[i] * 6) if i != 3 else Vector2(-14, 128)) # it doesn't reach. Nobody says so
@@ -416,15 +420,10 @@ class Strings extends Mini:
 			draw_line(end_, hand, Color("e8e0c8") if i == pick else Color(0.9, 0.88, 0.8, 0.35), 3.0 if i == pick else 1.5)
 			draw_circle(hand, 15, UI.AMBER if i == pick else Color("4a4438"))
 			middle(hand + Vector2(0, 7), str(i + 1), 18, Color("1c1814") if i == pick else Color("e8e0c8"), Kit.bold)
-			_duck(a + AT[i], bob[i], i)
+			shout(a + AT[i] + Vector2(0, 40), str(i + 1), 18, Color("eef4f4"), Kit.bold)
 		var h: Vector2 = a + AT[HAT] # and him
-		draw_colored_polygon(PackedVector2Array([h + Vector2(-22, 0), h + Vector2(-16, -26), h + Vector2(16, -26), h + Vector2(22, 0)]), Color("2a2830"))
-		draw_rect(Rect2(h + Vector2(-21, -8), Vector2(42, 8)), Color("a83a34"))
-		draw_rect(Rect2(h + Vector2(-38, 0), Vector2(76, 7)), Color("2a2830"))
-		for x: float in [-11.0, 11.0]:
-			draw_circle(h + Vector2(x, 15), 9, Color("e8e4d8"))
-			draw_circle(h + Vector2(x, 15), 3, Color("1c1818"))
-		for i in 7: draw_line(h + Vector2(-44 + i * 15, 44), h + Vector2(-48 + i * 16, -14 - (i * 7) % 20), Color("6a8a4a"), 4)
+		Dolls.bust(self, "Norb", h + Vector2(0, 14), 17.0, {"clip": Rect2(h + Vector2(-60, -70), Vector2(120, 112))})
+		for x: float in [-46.0, 42.0]: reed.stand(self, h + Vector2(x, 48))
 		for x: float in [-34.0, 34.0]: draw_arc(a + look + Vector2(x, -4), 56, 0, TAU, 40, Color("14181a"), 9)
 		var ring := UI.GREEN if done == (list[n] != HAT) else UI.AMBER if list[n] != HAT else Color("e0604a")
 		draw_arc(a + look + Vector2(0, -4), 98, -PI / 2, -PI / 2 + TAU * clampf(left / long, 0.0, 1.0), 48, ring, 5)

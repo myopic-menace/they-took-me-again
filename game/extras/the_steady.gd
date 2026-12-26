@@ -205,35 +205,66 @@ class Stare extends Turns.Desk:
 
 	func mid() -> Vector2: return area.position + Vector2(440, 242)
 
+	var town: Scenery
+	var him: Scenery
+	var by := {}
+
+	func _town() -> void:
+		town = Scenery.new(self, Vector2(848, 376), 270, {"sky": Looker.sky(Color("a8bcc0")), "per": 110.0})
+		town.street(0.0, 2.9)
+		town.prop("lamppost", 700, 290)
+		var c := mid() + Vector2(0, 18) - area.position - Vector2(16, 54)
+		him = Scenery.new(self, Vector2(848, 376), 376, {"tilt": 0.0, "clear": true})
+		var p := func(x: float, y: float, z := 0.0) -> Vector3: return him.wall_at(c.x + x, c.y + y, z)
+		var skin := Color("e8bfa4")
+		var b := him.m
+		b.soft(p.call(0, 176, -0.3), Vector3(3.9, 2.2, 1.3), 0.5, Color("b8925a"), 15).bar(p.call(0, 116, 0.36), p.call(0, 260, 0.4), 0.04, Color("8a6a3c"))
+		b.cyl(p.call(0, 150, 0.0), 0.62, 0.62, 1.0, skin.darkened(0.08)).soft(p.call(0, 100, 0.2), Vector3(1.8, 0.56, 1.3), 0.2, Color("3a7a5a"), 16)
+		b.ball(p.call(0, 0), Vector3(1.14, 1.36, 1.1), skin, 0, 0, 14, 24)
+		for x: float in [-1.0, 1.0]:
+			b.ball(p.call(x * 88, -4, -0.1), Vector3(0.16, 0.3, 0.2), skin.darkened(0.06))
+			b.ball(p.call(x * 34, -22, 0.96), Vector3(0.29, 0.27, 0.16), Color("fbf8f4"), 0, 0.12, 9, 16).ball(p.call(x * 34, -22, 1.08), Vector3(0.14, 0.14, 0.08), Color("2a3a5a")).ball(p.call(x * 34 + 3, -26, 1.17), Vector3.ONE * 0.035, Color.WHITE, 0, 0.8)
+			b.soft(p.call(x * 34, -50, 1.0), Vector3(0.5, 0.09, 0.14), 0.04, Color("6a4a30"))
+			b.soft(p.call(x * 20, 36, 1.06), Vector3(0.52, 0.2, 0.2), 0.08, Color("6a4a30"), 15)
+		b.ball(p.call(0, 10, 1.1), Vector3(0.16, 0.2, 0.22), Color("dcae92")).soft(p.call(0, 60, 0.96), Vector3(0.46, 0.07, 0.1), 0.03, Color("a86a5a"))
+		b.ball(p.call(52, 6, 0.92), Vector3.ONE * 0.05, Color("fbf4ec")) # a chip out of him
+		b.soft(p.call(0, -86, -0.05), Vector3(2.5, 0.94, 2.4), 0.36, Color("5a6a4a"), 15).soft(p.call(0, -56, 0.25), Vector3(2.62, 0.2, 2.3), 0.09, Color("4a5a3a"), 15)
+		var m := Kit.Mesher.new().soft(Vector3(0, 1.2, 0), Vector3(4.6, 1.9, 1.0), 0.14, Color("d8a03a"))
+		for i in 5: m.box(Vector3(-1.8 + i * 0.86, 1.5, 0.5), Vector3(0.68, 0.62, 0.04), Color("2a3a44"))
+		m.box(Vector3(0, 0.76, 0.51), Vector3(4.4, 0.1, 0.02), Color("3f6a68"))
+		for x: float in [-1.5, 1.4]: m.at(Vector3(x, 0.3, 0.4), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.3, 0.3, 0.16, Color("1c1c20"), 0, 0, 16).cyl(Vector3(0, 0.15, 0), 0.13, 0.13, 0.03, Color("a0a0a8")).at()
+		by.bus = Scenery.alone(self, Kit.show(m.done()), Vector2(370, 190))
+		var bird := Kit.prop("pigeon")
+		bird.rotation_degrees.y = 60
+		bird.scale = Vector3.ONE * 2.4
+		var hold_ := Node3D.new()
+		hold_.add_child(bird)
+		by.pigeon = Scenery.alone(self, hold_, Vector2(140, 100))
+		m = Kit.Mesher.new()
+		ParkProps.dog(m, "", ["a8683a", "e0b080", 1.0, 1.0, false, false])
+		var d := Kit.show(m.done())
+		d.rotation_degrees.y = 70
+		d.scale = Vector3.ONE * 1.9
+		hold_ = Node3D.new()
+		hold_.add_child(d)
+		by.dog = Scenery.alone(self, hold_, Vector2(220, 150))
+		m = Kit.Mesher.new() # and there's a hand on it
+		for i in 20:
+			var u := Vector3(cos(i * TAU / 20.0), sin(i * TAU / 20.0), 0) * 0.34 + Vector3(0, 0.6, 0)
+			var w := Vector3(cos((i + 1) * TAU / 20.0), sin((i + 1) * TAU / 20.0), 0) * 0.34 + Vector3(0, 0.6, 0)
+			m.bar(u, w, 0.2, Color("c88a4a"), 0, 0, 8).bar(u + Vector3(0, 0, 0.09), w + Vector3(0, 0, 0.09), 0.16, Color("f08ab0"), 0, 0, 8)
+			if i % 2: m.box(u * 1.0 + Vector3(0, 0, 0.26), Vector3(0.09, 0.04, 0.04), [Color.WHITE, Color("ffe08a"), Color("8ad0f0")][i / 2 % 3])
+		m.bar(Vector3(-0.9, -0.1, 0), Vector3(-0.3, 0.2, 0.05), 0.16, Color("4a6a8a"), 15).ball(Vector3(-0.26, 0.24, 0.1), Vector3(0.17, 0.15, 0.17), Color("d8a888"))
+		by.donut = Scenery.alone(self, Kit.show(m.done()), Vector2(170, 130))
+		by.saucer = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3(0, 0.3, 0), 0.76, 0.6, 0.14, Color("b0b8c0"), 0, 0, 24).ball(Vector3(0, 0.44, 0), Vector3(0.36, 0.18, 0.36), Color("dfe6ea")).done()), Vector2(150, 80), {"tilt": 24.0})
+
 	func _draw() -> void:
 		var near := clampf(look.length(), 0.0, 1.0)
 		frame(o.title, "" if done else "%s: push your eyes back to his     %d of %d" % [Controls.key("move"), clampi(on + 1, 1, o.go.size()), o.go.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("a8bcc0"))
-		draw_rect(Rect2(r.position + Vector2(0, 270), Vector2(848, 106)), Color("8f8a80"))
-		draw_rect(Rect2(r.position + Vector2(60, 20), Vector2(190, 250)), Color("7a5a48")) # the coffee shop
-		draw_rect(Rect2(r.position + Vector2(76, 60), Vector2(158, 130)), Color("dfe8d8"))
-		var c := mid() + Vector2(0, 18)
-		var under := r.end.y - c.y
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-52, 92), c + Vector2(52, 92), c + Vector2(128, 126), Vector2(c.x + 142, r.end.y), Vector2(c.x - 142, r.end.y), c + Vector2(-128, 126)]), Color("b8925a"))
-		draw_line(c + Vector2(0, 112), c + Vector2(0, under), Color("8a6a3c"), 4)
-		draw_rect(Rect2(c + Vector2(-44, 74), Vector2(88, 38)), Color("3a7a5a"))
-		draw_set_transform(c, 0.0, Vector2(0.84, 1.0))
-		draw_circle(Vector2.ZERO, 102, Color("e8bfa4"))
-		draw_set_transform(Vector2.ZERO)
-		draw_circle(c + Vector2(40, -8), 4, Color("d0a088")) # a chip out of him
-		for d: float in [-34.0, 34.0]:
-			draw_circle(c + Vector2(d, -22), 21, Color.WHITE)
-			draw_circle(c + Vector2(d, -22), 10, Color("2a3a5a"))
-			draw_circle(c + Vector2(d + 3, -26), 3, Color.WHITE)
-		draw_circle(c + Vector2(0, 12), 12, Color("dcae92"))
-		draw_rect(Rect2(c + Vector2(-36, 30), Vector2(72, 13)), Color("6a4a30"))
-		draw_line(c + Vector2(-16, 58), c + Vector2(16, 58), Color("a86a5a"), 4)
-		var cap := PackedVector2Array([c + Vector2(-92, -54)])
-		for i in 17: cap.append(c + Vector2(-cos(i * PI / 16.0) * 90.0, -58 - sin(i * PI / 16.0) * 58.0))
-		cap.append(c + Vector2(92, -54))
-		draw_colored_polygon(cap, Color("5a6a4a"))
-		draw_rect(Rect2(c + Vector2(-98, -62), Vector2(196, 15)), Color("4a5a3a"))
+		if town == null: _town()
+		town.show(self, r.position)
+		him.show(self, r.position)
 		if on >= 0 and on < o.go.size() and clock >= 0.0: _by(o.go[on][0], r, clock / EACH)
 		var eye := mid() + Vector2(0, -4) + look * Vector2(190, 130) # where he's looking
 		var col := UI.GREEN.lerp(UI.AMBER, near)
@@ -252,36 +283,14 @@ class Stare extends Turns.Desk:
 	func _by(what: String, r: Rect2, k: float) -> void:
 		var p := r.position
 		match what:
-			"bus":
-				var x := lerpf(520.0, 700.0, minf(1.0, k * 2.0))
-				draw_rect(Rect2(p + Vector2(x, 150), Vector2(848 - x, 130)), Color("d8a03a"))
-				for i in 3: if x + 20 + i * 70 < 800: draw_rect(Rect2(p + Vector2(x + 16 + i * 70, 168), Vector2(minf(52.0, 832 - x - i * 70), 44)), Color("2a3a44"))
-				draw_circle(p + Vector2(x + 50, 282), 20, Color("2a2a2e"))
-			"pigeon":
-				var q := p + Vector2(424, 72 - 40.0 * maxf(0.0, 1.0 - k * 4.0) + sin(t * 9.0) * 2.0)
-				draw_set_transform(q, 0.0, Vector2(1.5, 1.0))
-				draw_circle(Vector2.ZERO, 20, Color("8a94a4"))
-				draw_set_transform(Vector2.ZERO)
-				draw_circle(q + Vector2(26, -20), 12, Color("6a7a90"))
-				draw_circle(q + Vector2(30, -22), 3, Color("f0a040"))
-				draw_line(q + Vector2(36, -20), q + Vector2(48, -16), Color("3a3a40"), 5)
-			"dog":
-				var q := p + Vector2(lerpf(20.0, 170.0, minf(1.0, k * 2.5)), 330)
-				draw_rect(Rect2(q + Vector2(-60, -30), Vector2(90, 40)), Color("a8683a"))
-				for d: float in [-50.0, -30.0, 6.0, 22.0]: draw_line(q + Vector2(d, 8), q + Vector2(d + sin(t * 9.0 + d) * 4.0, 36), Color("8a5028"), 9)
-				draw_circle(q + Vector2(38, -40), 24, Color("a8683a"))
-				draw_circle(q + Vector2(58, -34), 11, Color("c88a5a"))
-				draw_circle(q + Vector2(66, -38), 5, INK)
-				draw_circle(q + Vector2(42, -46), 4, INK)
-				draw_line(q + Vector2(-60, -24), q + Vector2(-82, -46 + sin(t * 16.0) * 10.0), Color("a8683a"), 9)
+			"bus": by.bus.stand(self, p + Vector2(lerpf(1000.0, 730.0, minf(1.0, k * 2.0)), 300), r)
+			"pigeon": by.pigeon.stand(self, p + Vector2(424, 106 - 40.0 * maxf(0.0, 1.0 - k * 4.0) + sin(t * 9.0) * 2.0), r)
+			"dog": by.dog.stand(self, p + Vector2(lerpf(-60.0, 170.0, minf(1.0, k * 2.5)), 366 - absf(sin(t * 9.0)) * 6.0), r)
 			"donut":
-				var q := p + Vector2(lerpf(40.0, 200.0, minf(1.0, k * 1.6)), 100)
-				draw_arc(q, 26, 0, TAU, 32, Color("c88a4a"), 22)
-				draw_arc(q, 27, 0, TAU, 32, Color("f08ab0"), 14)
-				for i in 8: draw_circle(q + Vector2.from_angle(i * 0.8) * 27.0, 3, [Color.WHITE, Color("ffe08a"), Color("8ad0f0")][i % 3])
+				var q := p + Vector2(lerpf(-60.0, 190.0, minf(1.0, k * 1.6)), 190 + sin(t * 8.0) * 5.0)
+				by.donut.stand(self, q, r)
 			"saucer": # it's a hubcap
 				var q := p + Vector2(720 + sin(t * 3.0) * 16.0, 74)
-				draw_set_transform(q, sin(t * 5.0) * 0.2, Vector2(1.0, 0.42))
-				draw_circle(Vector2.ZERO, 58, Color("b0b8c0"))
-				draw_circle(Vector2(0, -14), 26, Color("dfe6ea"))
+				draw_set_transform(q, sin(t * 5.0) * 0.2)
+				by.saucer.stand(self, Vector2(0, 30))
 				draw_set_transform(Vector2.ZERO)

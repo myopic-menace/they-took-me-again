@@ -479,19 +479,29 @@ class Downwind extends Mini:
 			said_t = 9.0
 			end(got.size() / 5.0 * 0.6 + 0.05, 1.2)
 
+	var hall: Scenery
+	var tender: Scenery
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(860, 360), 22, {"tilt": 42.0})
+		hall.wall(Color("a4504a"), 8, Color("d8ccb8")).ground(Color("c4b8a0"), 5)
+		for i in 4: hall.m.soft(hall.floor_at(110 + i * 210, 34) + Vector3(0, 0.3, 0), Vector3(1.9, 0.6, 0.4), 0.1, Color("b83a34"), 15)
+		for p: Vector2 in PLATES:
+			var at := hall.floor_at(p.x - 10, p.y - 62 + 40)
+			hall.m.cyl(at, 0.3, 0.06, 0.08, Color("6a7074"), 0, 0, 14).bar(at, at + Vector3(0, 0.66, 0), 0.05, Color("8a9094")).soft(at + Vector3(0, 0.7, 0), Vector3(1.16, 0.09, 0.8), 0.04, Color("b08050"), 1).cyl(at + Vector3(0, 0.75, 0), 0.24, 0.28, 0.03, Color("f4f0e4"), 0, 0.05, 20)
+			for x: float in [-0.78, 0.78]: hall.m.cyl(at + Vector3(x, 0, 0), 0.12, 0.05, 0.4, Color("8a9094")).cyl(at + Vector3(x, 0.4, 0), 0.2, 0.2, 0.08, Color("b83a34"), 15, 0, 14)
+		var b := Kit.Mesher.new().bar(Vector3(-0.16, 0.06, 0), Vector3(0.16, 0.07, 0.03), 0.08, Color("d8983a"), 12, 0, 8, 0.06)
+		for i in 6: b.ball(Vector3(-0.18 + i * 0.07, 0.11, cos(i * 1.9) * 0.05), Vector3(0.04, 0.035, 0.04), Color("c8842e").lightened((i % 3) * 0.1), 12)
+		tender = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70), {"tilt": 42.0})
+
 	func _draw() -> void:
 		frame("DOWNWIND", "%s: stand by a plate to eat. Keep the aftershave away from her." % Controls.key("move"))
 		var a := area.position
 		var r := Rect2(a + Vector2(10, 62), Vector2(860, 360))
-		draw_rect(r, Color("c4bfa6"))
-		for x in 15:
-			for y in 7:
-				if (x + y) % 2: draw_rect(Rect2(r.position + Vector2(x * 58, y * 52), Vector2(minf(58, 860 - x * 58), minf(52, 360 - y * 52))), Color("b4ae92"))
-		draw_rect(Rect2(r.position, Vector2(860, 18)), Color("8a7a5a"))
+		if hall == null: _hall()
+		hall.show(self, r.position)
 		for i in PLATES.size():
-			draw_rect(Rect2(a + PLATES[i] - Vector2(38, 22), Vector2(76, 48)), Color("8a6440"))
-			draw_circle(a + PLATES[i], 19, Color("f4f0e4"))
-			if not got.has(i): draw_line(a + PLATES[i] + Vector2(-9, 4), a + PLATES[i] + Vector2(9, -5), Color("d89838"), 11)
+			if not got.has(i): tender.stand(self, a + PLATES[i] + Vector2(0, 12))
 			if eaten.has(i) and not got.has(i): draw_arc(a + PLATES[i], 27, -PI / 2, -PI / 2 + TAU * eaten[i] / chew(), 26, UI.GREEN, 6)
 		for p: Array in puffs:
 			if r.grow(-10).has_point(a + p[0]): draw_circle(a + p[0], 8 + p[1] * 11, Color(0.62, 0.36, 0.66, 0.34 * (1.0 - p[1] / 2.0)))
@@ -938,12 +948,31 @@ class Bottle extends Mini:
 				Sound.play("good", -4.0)
 			return
 
+	var tiles: Scenery
+
+	func _tiles() -> void:
+		tiles = Scenery.new(self, Vector2(876, 420), 380, {"tilt": 10.0, "dim": 0.62})
+		tiles.wall(Color("5c96a8"), 14).ground(Color("a8b8bc"), 14)
+		tiles.m.bar(tiles.wall_at(583, -10, 0.3), tiles.wall_at(583, 30, 0.7), 0.06, Color("c8d0d4")).cyl(tiles.wall_at(583, 50, 0.8), 0.62, 0.2, 0.26, Color("c8d0d4"), 0, 0, 20)
+		for x: float in [780.0, 836.0]: tiles.m.ball(tiles.wall_at(x, 250, 0.14), Vector3(0.19, 0.19, 0.12), Color("c8d0d4")).box(tiles.wall_at(x, 250, 0.27), Vector3(0.12, 0.12, 0.02), Color("c84a3a") if x < 800.0 else Color("4a7ac8"))
+		var at := tiles.wall_at(169, 392, 0.9)
+		tiles.m.soft(at + Vector3(0, 2.36, 0), Vector3(3.06, 4.7, 1.0), 0.34, Color("5aa86a"), 0, 0.06).cyl(at + Vector3(0, 4.66, 0), 0.6, 0.56, 0.54, Color("f4f4ee"), 0, 0, 20)
+		tiles.m.box(at + Vector3(0, 2.4, 0.51), Vector3(2.54, 3.3, 0.02), Color("f4f4ee"), 0, 0.12)
+		tiles.prop("rubberduck", 320, 408, {}, 30, 1.0)
+
+	func _line(a: Vector2, words: String, px: int, c: Color, font: Font) -> void:
+		var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		draw_rect(Rect2(a + Vector2(585 - w / 2.0 - 12, 452 - px), Vector2(w + 24, px + 12)), Color(0.05, 0.05, 0.06, 0.8))
+		middle(a + Vector2(585, 453), words, px, c, font)
+
 	func _draw() -> void:
 		frame("THE BOTTLE", "Do what it says, in the order it SAYS it." if state != 4 else "%s to choose. No hurry." % Controls.key("move"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("22404e"))
-		for i in 16: draw_line(a + Vector2(2 + i * 58, 58), a + Vector2(2 + i * 58, 478), Color("2a4c5c"), 2)
-		draw_rect(Rect2(a + Vector2(56, 100), Vector2(230, 350)), Color("5aa86a")); draw_rect(Rect2(a + Vector2(126, 66), Vector2(90, 36)), Color("f4f4ee")); draw_rect(Rect2(a + Vector2(76, 150), Vector2(190, 240)), Color("f4f4ee"))
+		if tiles == null: _tiles()
+		tiles.show(self, a + Vector2(2, 58))
+		for i in 26: # it's on
+			var y := fposmod(i * 71.0 + t * 520.0, 330.0)
+			draw_line(a + Vector2(470 + (i * 37) % 230, 122 + y), a + Vector2(470 + (i * 37) % 230, 134 + y), Color(0.75, 0.9, 1.0, 0.3), 2)
 		for i in 3: middle(a + Vector2(171, 206 + i * 62), ["LATHER.", "RINSE.", "REPEAT."][i], 32, Color("c83a32") if i == 2 and (state == 2 or state == 4) else Color("22343a"), Kit.title)
 		middle(a + Vector2(171, 376), "time number %d" % (n + 1 + extra), 18, Color("5a6a6a"))
 		var c := a + Vector2(585, 262)
@@ -953,14 +982,13 @@ class Bottle extends Mini:
 			var r := Rect2(c + d - Vector2(76, 40), Vector2(152, 80))
 			draw_rect(r, Color(COLS[i]) if on else Color(COLS[i]).darkened(0.62)); draw_rect(r, Color(COLS[i]), false, 3)
 			middle(c + d + Vector2(0, 9), WORDS[i], 26, Color("16202a") if on else Color(COLS[i]), Kit.bold)
-		draw_circle(c, 34, Color("ecc4aa")); draw_rect(Rect2(c + Vector2(-42, -26), Vector2(84, 8)), Color("16161a")); draw_rect(Rect2(c + Vector2(-26, -52), Vector2(52, 28)), Color("26262e"))
-		for z: float in [-10.0, 10.0]: draw_circle(c + Vector2(z, -4), 3, Color("1c1a1c"))
-		for i in mini(n + 1, 5): draw_circle(c + Vector2(-32 + i * 16, 24), 12, Color(1, 0.94, 0.98, 0.95))
+		Dolls.bust(self, "Norb", c, 27.0, {"lids": 0.0 if state == 3 else -1.0, "clip": Rect2(c - Vector2(60, 90), Vector2(120, 132))})
+		for i in mini(n + 1, 5): draw_circle(c + Vector2(-32 + i * 16, 30), 12, Color(1, 0.94, 0.98, 0.95))
 		match state:
-			0: middle(a + Vector2(585, 454), DOUBTS[mini(n, 4)], 21, Color("8ab8c8"), Kit.hand)
-			1: middle(a + Vector2(585, 452), "Your turn: %d of %d" % [at_, seq.size()], 24, UI.GREEN, Kit.bold)
-			2: middle(a + Vector2(585, 454), "REPEAT.", 34, ConGames.RED, Kit.title)
-			3: middle(a + Vector2(585, 452), "It's in my eye. Again. From the top.", 23, ConGames.RED, Kit.bold)
+			0: _line(a, DOUBTS[mini(n, 4)], 21, Color("a8d0e0"), Kit.hand)
+			1: _line(a, "Your turn: %d of %d" % [at_, seq.size()], 24, UI.GREEN, Kit.bold)
+			2: _line(a, "REPEAT.", 34, ConGames.RED, Kit.title)
+			3: _line(a, "It's in my eye. Again. From the top.", 23, ConGames.RED, Kit.bold)
 			4:
 				draw_rect(Rect2(a + Vector2(320, 130), Vector2(530, 250)), Color(0.03, 0.06, 0.08, 0.93))
 				middle(a + Vector2(585, 190), "REPEAT." if extra == 0 else "REPEAT, IT SAYS.", 40, ConGames.RED, Kit.title)

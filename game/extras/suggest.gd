@@ -106,6 +106,32 @@ class Wish extends Turns.Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(48, 150 + i * 58), Vector2(396, 50))
 
+	var yard: Scenery
+	var things := {}
+
+	func _yard() -> void:
+		yard = Scenery.new(self, Vector2(334, 288), 190, {"sky": Looker.sky(Color("9cc8d8")), "tilt": 15.0})
+		yard.ground(Looker.ground(Color("6a9a4c")), 6, 7.0)
+		for i in 5: yard.prop("tree" if i % 2 else "pine", 8 + i * 42, 160, {}, i * 70.0, 0.36)
+		var at := yard.floor_at(272, 198)
+		yard.m.box(at + Vector3(0, 1.5, -0.5), Vector3(2.0, 3.0, 1.0), Color("c8b088"), 9).box(at + Vector3(-0.1, 0.72, 0.02), Vector3(0.98, 1.5, 0.05), Color("f0e8d8")).box(at + Vector3(-0.1, 0.7, 0.04), Vector3(0.82, 1.42, 0.05), Color("7a3a34"), 1).ball(at + Vector3(0.18, 0.68, 0.1), Vector3.ONE * 0.05, Color("e8c860"))
+		yard.m.box(at + Vector3(-0.1, 0.04, 0.34), Vector3(1.5, 0.08, 0.7), Color("a8a498"), 13).box(at + Vector3(-0.1, 0.1, 0.34), Vector3(1.1, 0.03, 0.42), Color("8a6a42"), 15)
+		for i in 5: yard.m.box(yard.floor_at(262 - i * 6, 226 + i * 14) + Vector3(0, 0.02, 0), Vector3(0.9, 0.04, 0.5), Looker.ground(Color("a8a498"), 0.6), 13)
+		var b := Kit.Mesher.new().bar(Vector3(-0.24, 0.16, 0), Vector3(0.24, 0.15, 0), 0.13, Color("d8983a"), 12, 0, 9, 0.1)
+		for i in 9: b.ball(Vector3(-0.27 + i * 0.066, 0.2 + sin(i * 2.7) * 0.06, cos(i * 1.9) * 0.08), Vector3(0.06, 0.05, 0.06), Color("c8842e").lightened((i % 3) * 0.08), 12)
+		things.tender = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70))
+		b = Kit.Mesher.new()
+		for i in 5: b.soft(Vector3(0, 0.2 + i * 0.14, 0), Vector3(1.9 + i * 0.16, 0.2, 0.8 + i * 0.06), 0.09, Color("c84a3a") if i < 4 else Color("f4efe2"))
+		b.box(Vector3(-0.1, 1.16, 0), Vector3(0.94, 0.62, 0.6), Color("f4efe2"), 9).box(Vector3(-0.1, 1.5, 0), Vector3(1.1, 0.08, 0.74), Color("c84a3a")).cyl(Vector3(0.05, 1.5, 0), 0.13, 0.13, 0.4, Color("e8c23a"))
+		for x: float in [-0.34, 0.12]: b.at(Vector3(x, 1.2, 0.3), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.13, 0.13, 0.03, Color("7ab0c8"), 0, 0.2, 14).at()
+		things.boat = Scenery.alone(self, Kit.show(b.done()), Vector2(220, 170))
+		var h := Kit.prop("hen")
+		h.rotation_degrees.y = 60
+		h.scale = Vector3.ONE * 2.6
+		var all := Node3D.new()
+		all.add_child(h)
+		things.hen = Scenery.alone(self, all, Vector2(160, 150))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick, and change the words     %s: put it in the box" % [Controls.key("move"), Controls.key("use")])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
@@ -123,53 +149,35 @@ class Wish extends Turns.Desk:
 		paper(q, Color("dfe6ea"))
 		draw_string(Kit.bold, q.position + Vector2(16, 32), "THE NEXT MORNING", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, INK)
 		var lawn := Rect2(q.position + Vector2(16, 46), Vector2(334, 288))
-		draw_rect(lawn, Color("9cc8d8"))
-		draw_rect(Rect2(lawn.position + Vector2(0, 190), Vector2(334, 98)), Color("6a9a4c"))
-		draw_rect(Rect2(lawn.position + Vector2(196, 40), Vector2(138, 160)), Color("c8b088"))
-		draw_rect(Rect2(lawn.position + Vector2(232, 88), Vector2(62, 112)), Color("7a3a34"))
-		draw_circle(lawn.position + Vector2(284, 146), 4, Color("e8c860"))
-		draw_rect(Rect2(lawn.position + Vector2(220, 204), Vector2(86, 18)), Color("8a6a42"))
+		if yard == null: _yard()
+		yard.show(self, lawn.position)
 		if shown != "": _came(shown, lawn, minf(1.0, since * 4.0))
-		else: block(Rect2(lawn.position + Vector2(10, 60), Vector2(180, 80)), "(nothing yet)", 22, INK, Kit.hand, true)
+		else:
+			draw_rect(Rect2(lawn.position + Vector2(20, 60), Vector2(160, 40)), Color(0.05, 0.05, 0.06, 0.8))
+			block(Rect2(lawn.position + Vector2(20, 60), Vector2(160, 40)), "(nothing yet)", 22, UI.TEXT, Kit.hand, true)
 		speaks(436)
 
 	func _one(p: Vector2, big := 1.0, tilt := 0.0) -> void:
-		var l := PackedVector2Array()
-		for i in 14: l.append(p + (Vector2(cos(i * TAU / 14.0) * 25.0, sin(i * TAU / 14.0) * (9.0 + (i % 3) * 2.2)) * big).rotated(tilt))
-		draw_colored_polygon(l, Color("d8943c"))
-		l.append(l[0])
-		draw_polyline(l, Color("8a5420"), 2)
+		draw_set_transform(p, tilt, Vector2.ONE * big)
+		things.tender.stand(self, Vector2(0, 12))
+		draw_set_transform(Vector2.ZERO)
 
 	func _came(what: String, r: Rect2, pop: float) -> void:
 		var g := r.position + Vector2(110, 236 - (1.0 - pop) * 30.0)
 		match what:
-			"boat":
-				draw_colored_polygon(PackedVector2Array([g + Vector2(-92, -34), g + Vector2(92, -34), g + Vector2(66, 14), g + Vector2(-70, 14)]), Color("c84a3a"))
-				draw_rect(Rect2(g + Vector2(-40, -78), Vector2(70, 44)), Color("f4efe2"))
-				draw_circle(g + Vector2(-20, -56), 9, Color("7ab0c8"))
-				draw_circle(g + Vector2(10, -56), 9, Color("7ab0c8"))
-				draw_rect(Rect2(g + Vector2(-6, -108), Vector2(18, 32)), Color("e8c23a"))
+			"boat": things.boat.stand(self, g + Vector2(0, 20), r)
 			"heap":
 				for i in 70:
 					var y := i / 12
 					_one(r.position + Vector2(18 + (i % 12) * 27 + (y % 2) * 12, 276 - y * 24), 0.8, i * 0.7)
-			"hen":
-				draw_circle(g + Vector2(0, -26), 38, Color("f4efe2"))
-				draw_circle(g + Vector2(34, -66), 20, Color("f4efe2"))
-				draw_circle(g + Vector2(34, -88), 8, Color("c83028"))
-				draw_colored_polygon(PackedVector2Array([g + Vector2(52, -72), g + Vector2(70, -64), g + Vector2(52, -58)]), Color("e8a030"))
-				draw_circle(g + Vector2(40, -70), 3.5, INK)
-				for x: float in [-10.0, 12.0]: draw_line(g + Vector2(x, 10), g + Vector2(x, 28), Color("e8a030"), 4)
+			"hen": things.hen.stand(self, g + Vector2(0, 26 - absf(sin(t * 5.0)) * 4.0), r)
 			"fire":
 				for i in 5: draw_circle(g + Vector2(-34 + i * 17, -20 - absf(sin(t * 6.0 + i)) * 22), 21, Color("f07a28"))
 				for i in 4: draw_circle(g + Vector2(-24 + i * 16, -12 - absf(sin(t * 7.0 + i * 2)) * 14), 13, Color("f8d048"))
 				_one(g + Vector2(0, 8))
 			"mayor":
-				draw_rect(Rect2(g + Vector2(-26, -112), Vector2(52, 124)), Color("3a4a6a"))
-				draw_circle(g + Vector2(0, -132), 24, Color("e8c4a0"))
-				draw_rect(Rect2(g + Vector2(-18, -170), Vector2(36, 26)), INK)
-				draw_arc(g + Vector2(0, -128), 11, 0.2, PI - 0.2, 8, INK, 3)
-				_one(g + Vector2(30, -70))
+				Dolls.draw(self, Dolls.stranger(Color("3a4a6a"), Color("e8c4a0"), Color("5a4a3a"), "tophat"), g + Vector2(0, 26), 1.15, {"face": 0.5, "right": g + Vector2(34, -60), "clip": r})
+				_one(g + Vector2(36, -66))
 			"dark":
 				draw_rect(r, Color("0e1220"))
 				for x: float in [120.0, 176.0]:
