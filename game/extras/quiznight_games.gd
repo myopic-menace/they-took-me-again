@@ -85,9 +85,12 @@ class Round extends Mini:
 			Sound.play("win" if pts >= 6 else "ding")
 			end(pts / 10.0, 0.2)
 
+	var went: Array[bool] = [] # which ones got him something
+
 	func mark(p: int, words: String, wait := 2.2) -> void:
 		told = true
 		got = p
+		went.append(p > 0)
 		pts += p
 		says = words
 		after = wait
@@ -136,7 +139,7 @@ class Round extends Mini:
 		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), QuizGames.BLUE)
 		for x in 9: draw_circle(a + Vector2(40 + x * 100, 66), 5, QuizGames.GOLD if (x + int(t * 3.0)) % 3 == 0 else Color("7a6a3a"))
 		draw_string(Kit.title, a + Vector2(560, 44), "%d point%s" % [pts, "" if pts == 1 else "s"] if o.kind != "last" else "for %d" % int(o.get("bet", 0)), HORIZONTAL_ALIGNMENT_RIGHT, 296, 32, UI.AMBER)
-		if n() > 1: for j in n(): draw_circle(a + Vector2(440 + (j - (n() - 1) / 2.0) * 20, 34), 6, UI.AMBER if j == i else UI.GREEN if j < i else Color("3a4048"))
+		if n() > 1: for j in n(): draw_circle(a + Vector2(440 + (j - (n() - 1) / 2.0) * 20, 34), 6, UI.AMBER if j == i else Color("3a4048") if j > i else UI.GREEN if went[j] else Color("ff6a5a"))
 		var c := UI.GREEN if clock > full * 0.4 else UI.AMBER if clock > 4.0 else QuizGames.RED
 		bar(a + Vector2(200, 454), 480, clock / full, c)
 		if o.has("mate"): _chair()

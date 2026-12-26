@@ -890,7 +890,7 @@ class Eleven extends Mini:
 	var ball_: Scenery
 
 	func _hall() -> void:
-		hall = Scenery.new(self, Vector2(856, 446), 330, {"dim": 0.6})
+		hall = Scenery.new(self, Vector2(856, 438), 330, {"dim": 0.6})
 		hall.wall(Color("5a4a78"), 8, Color("3a2e50")).ground(Color("7a5a48"), 1)
 		for i in 5: hall.panel(Rect2(300 + i * 112, 78, 96, 10), [Color("ff8ac0"), Color("8ae0ff")][i % 2], 0, 0.05, 1.2)
 		hall.prop("ballrack", 380, 346)
@@ -957,9 +957,9 @@ class Eleven extends Mini:
 		var words := Vector2(c.x, area.position.y + 156)
 		if said_t > 0.0 and (jobs.is_empty() or roll >= 0.0) or not jobs.is_empty(): draw_rect(Rect2(words + Vector2(-262, -28), Vector2(524, 40)), Color(0.05, 0.05, 0.06, 0.8))
 		if said_t > 0.0 and (jobs.is_empty() or roll >= 0.0):
-			middle(words, said, 26, UI.GREEN, Kit.bold)
+			middle(words, said, fit(Kit.bold, said, 26, 508), UI.GREEN, Kit.bold)
 		elif not jobs.is_empty():
-			middle(words, jobs[0][1], 26, UI.TEXT, Kit.bold)
+			middle(words, jobs[0][1], fit(Kit.bold, jobs[0][1], 26, 508), UI.TEXT, Kit.bold)
 			bar(Vector2(c.x - 150, area.position.y + 446), 300, clock / _time(), UI.AMBER)
 			if jobs.size() > 1:
 				middle(Vector2(c.x, area.position.y + 490), "and %d more" % (jobs.size() - 1), 20, UI.DIM)

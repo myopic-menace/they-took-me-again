@@ -2422,7 +2422,7 @@ class HisFile extends Mini:
 		draw_rect(Rect2(a + Vector2(54, 112), Vector2(772, 324)), Color("f4eedc"))
 		draw_rect(Rect2(a + Vector2(70, 128), Vector2(190, 214)), Color("fffaf0")); draw_rect(Rect2(a + Vector2(80, 138), Vector2(170, 162)), Color("6a86a8"))
 		FirstGames.norb(self, a + Vector2(165, 298), 0.06, false, 1.0, 1.12) # mid air, from the look of it
-		middle(a + Vector2(165, 330), "On arrival. Lovely.", 22, Color("3a4a8a"), Kit.hand)
+		middle(a + Vector2(165, 330), "On arrival. Lovely.", 20, Color("3a4a8a"), Kit.hand)
 		draw_rect(Rect2(a + Vector2(142, 120), Vector2(46, 16)), Color(0.9, 0.85, 0.6, 0.8))
 		var y := 140.0
 		for q: Array in FORM:
@@ -2434,7 +2434,7 @@ class HisFile extends Mini:
 		if int(G.choices.get("visit", -1)) == 2: # the sticker
 			draw_circle(a + Vector2(780, 142), 21, Color("f0c040")); draw_circle(a + Vector2(773, 137), 3, Color("5a3a10")); draw_circle(a + Vector2(787, 137), 3, Color("5a3a10")); draw_arc(a + Vector2(780, 143), 11, 0.3, PI - 0.3, 12, Color("5a3a10"), 3)
 		draw_line(a + Vector2(70, 366), a + Vector2(810, 366), Color("c8bca0"), 2)
-		text(a + Vector2(70, 394), "STAFF NOTES:  Screams politely.  Stands near fridges.  Explained lunch to a guard.", 20, Color("2a2a34"))
+		text(a + Vector2(70, 394), "STAFF NOTES: Screams politely. Stands near fridges. Explained lunch to a guard.", 19, Color("2a2a34"))
 		text(a + Vector2(70, 422), "Keep.", 26, Color("a03a4a"), Kit.hand)
 
 

@@ -413,6 +413,7 @@ class Tasting extends HandsOn.Hands:
 	var n := 0
 	var chew := 0.0
 	var right_ := 0
+	var went: Array[bool] = [] # which ones he got
 	var out := "" # it's been said, and this is what it was
 
 	func matters() -> int: return 2
@@ -452,6 +453,7 @@ class Tasting extends HandsOn.Hands:
 		var ok := a == is_ or is_ == 2
 		out = BITES[n][3]
 		if ok: right_ += 1
+		went.append(ok)
 		Sound.play("good" if ok else "bonk", -3.0)
 		if ok: poof(pic().position + Vector2(420, 130), "", UI.AMBER, 10, "crumb")
 		say(BITES[n][2] if ok else ("I've SWALLOWED it. That wasn't food." if is_ == 0 else "...No. My tongue's been lying to me."), UI.GREEN if ok else Color("ff8a7a"))
@@ -496,7 +498,7 @@ class Tasting extends HandsOn.Hands:
 			draw_rect(b, UI.LINE, false, 2)
 			middle(b.get_center() + Vector2(0, 9), ["◀  TENDER", "▼  SPIT IT OUT", "NUGGET  ▶"][i], 25, Color.WHITE, Kit.bold)
 		draw_rect(Rect2(a + Vector2(672, 8), Vector2(12 + 24 * BITES.size(), 32)), Color(0.05, 0.05, 0.06, 0.8))
-		for i in BITES.size(): draw_circle(a + Vector2(690 + i * 24, 24), 8, UI.GREEN if i < n or ended else Color("6a6078"))
+		for i in BITES.size(): draw_circle(a + Vector2(690 + i * 24, 24), 8, Color("6a6078") if i >= went.size() else UI.GREEN if went[i] else Color("ff6a5a"))
 		strip()
 
 	func _what(c: Vector2) -> void:

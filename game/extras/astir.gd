@@ -280,12 +280,29 @@ static func off_duty(g: Game, w: String) -> bool:
 	if _cast(g, w): return false
 	if g.story.goal_id() == "@" + w or (g.story.now.get("on", {}) as Dictionary).has("@" + w): return false
 	if Petty.on() and Petty.wants("@" + w): return false
+	return not sent_to().has("@" + w)
+
+
+static var _sent := {}
+static var _sent_for: Array = []
+
+## Everywhere the cases would have him go next. Half the town gets asked about in one go, several times a minute, and it's the
+## same for all of them, so it's only worked out once a frame.
+static func sent_to() -> Dictionary:
+	var for_: Array = now_for()
+	if for_ == _sent_for: return _sent
+	_sent_for = for_
+	_sent = {}
 	for c: Dictionary in Cases.LIST:
 		var n := int(G.cases.get(c.id, 0))
 		if n < 0 or not Cases.is_open(c.id): continue
 		var next := Cases.next(c.id)
-		if next.get("at", "") == "@" + w and (n > 0 or G.follow == c.id or next.has("run")): return false
-	return true
+		if n > 0 or G.follow == c.id or next.has("run"): _sent[next.get("at", "")] = true
+	return _sent
+
+
+## What has to be the same for that to be.
+static func now_for() -> Array: return [Engine.get_process_frames(), G.cases.hash(), G.follow, G.step_id, G.flags.size(), G.special]
 
 
 ## The story's put them where they are, and it may be about to call them over.

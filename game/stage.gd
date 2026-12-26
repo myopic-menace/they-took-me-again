@@ -135,6 +135,40 @@ func _fit() -> void:
 func rest() -> void: view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 
+static var _drawn := {} # {whether there was a sky: one of each}. They're kept: it's all forgotten with the last of a kind
+
+## The first time anything's drawn in a new way, a graphics card has to work out how, and the picture stops while it does: when it first
+## rained, and at the first big building. So one of each is drawn here, too small to see, in the dark before he's anywhere. Once
+## indoors and once out, because the light isn't the same.
+func _draw_ahead() -> void:
+	var out := place != null and place.sky
+	if _drawn.has(out) or DisplayServer.get_name() == "headless": return
+	var all := Node3D.new()
+	var thin: Array[Material] = [Weather.film_(), LastStreet._thin(Color.WHITE), LastStreet._thin(Color(1, 1, 1, 0.1)), Parks._ripple()]
+	var box := BoxMesh.new()
+	box.size = Vector3.ONE * 0.002
+	var m := Kit.Mesher.new()
+	m.box(Vector3.ZERO, box.size, Color.WHITE)
+	var ours := m.done()
+	for q: Array in thin.map(func(t: Material) -> Array: return [t, box]) + thin.map(func(t: Material) -> Array: return [t, ours]) + [[Kit.solid, ours], [Kit.building, ours]]:
+		var n := Kit.show(q[1])
+		n.material_override = q[0]
+		if q[0] in thin: n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		all.add_child(n)
+	for i in 2: # words, and words with half of them gone
+		var l := Kit.label(Transform3D(cam.basis), ".", 0.002, Color.WHITE)
+		l.transparency = i * 0.5
+		all.add_child(l)
+	for n: GeometryInstance3D in Weather.in_the_air():
+		thin.append(n.material_override if n.material_override else ((n as CPUParticles3D).mesh as QuadMesh).material)
+		all.add_child(n)
+	_drawn[out] = thin
+	view.add_child(all)
+	all.position = focus
+	for i in 4: await get_tree().process_frame
+	all.queue_free()
+
+
 func show_place(p: Place) -> void:
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	if place and place != p:

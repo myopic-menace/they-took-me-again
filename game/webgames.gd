@@ -519,7 +519,7 @@ class Bid extends Site:
 		text(Vector2(x, y + 88), "0:%04.1f" % clock, 62, RED if clock < 3.0 else INK, Kit.pc)
 		text(Vector2(x + 290, y + 32), "PRICE", 26, Color("5a5a6a"), Kit.pc)
 		text(Vector2(x + 290, y + 88), "$%d" % price, 62, GREEN if mine else INK, Kit.pc)
-		text(Vector2(x, y + 124), "He's got $%d. It's in quarters." % cash if not o.get("cursed", false) else "He's got $41, and Mom's good scissors.", 26, Color("5a5a6a"), Kit.pc)
+		text(Vector2(x, y + 124), "He's got $%d. It's in quarters." % cash if not o.get("cursed", false) else "He's got $41, and Mom's good scissors." if price <= 41 else "He's got $41. He's stopped counting.", 26, Color("5a5a6a"), Kit.pc)
 		draw_rect(Rect2(x, y + 138, card.size.x - 44, 2), Color(INK, 0.3))
 		var show := log_.slice(maxi(0, log_.size() - 6))
 		for i in show.size():

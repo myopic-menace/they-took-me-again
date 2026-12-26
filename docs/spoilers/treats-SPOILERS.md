@@ -8,7 +8,10 @@
 - **Good Boy Points** used to run out of things to buy at 65 points, after about 25 cases. The chart now goes on: an allowance and a raise
   (today's list pays $6, then $8), new soles (10% more breath), air in the bicycle's tires (6% faster), three scenes with Mom (cards,
   cocoa, a cake), about 100 points in all. After that the jar: 4 points for $5, for good.
-- **Closing a case or a tip** pays for how far across town it went (Purse.fare): up to $30, $10 for anywhere outside town, nothing near home.
+- **Closing a case** pays $4 (a quick one) or $8 (a long one, or the main story's), $2 more for a right first try, and for how far across
+  town it went (Purse.fee and Purse.fare): up to $30, $10 for anywhere outside town. Before, only the distance paid, which came to nothing
+  for 79 of the 118 cases, so a test game had $30 to its name with eight cases closed. An old save gets the difference once, up to $60.
+  It's all on the card. **A tip** pays $3 and the distance, and one of the Sheriff's small crimes $4 or $2.
 - **Odd jobs**: $4 or $8 more for going to see whoever wants it done, by how far that is from the card.
 
 Test: `--from=after --extra=treats`.

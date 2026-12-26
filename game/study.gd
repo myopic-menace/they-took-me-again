@@ -619,6 +619,7 @@ class Reply extends Mini:
 	var flash := 0.0
 	var tap := 0.0
 	var gone := false # that one's been sent
+	var away: Array[int] = [] # which ones went
 
 	func matters() -> int: return 1
 
@@ -642,6 +643,7 @@ class Reply extends Mini:
 			if int(typed) > was: Sound.play("key", -12.0, randf_range(0.9, 1.15))
 			if typed >= POSTS[n][2].length():
 				sent += 1
+				away.append(n)
 				flash = 0.9
 				typed = 0.0
 				Sound.play("bad")
@@ -703,7 +705,7 @@ class Reply extends Mini:
 			c.deep = 8.0
 			c._n = 14
 			c.draw_circle(Vector2(-4, 2), 8, Color("f4d8c8")), {"size": Vector2(660, 290), "low": 60.0, "yaw": 0.0, "pitch": 0.0, "clip": area})
-		for i in 6: draw_circle(area.position + Vector2(70 + i * 30, 470), 8, UI.GREEN if i < n else UI.AMBER if i == n else Color("2a2e30"))
+		for i in 6: draw_circle(area.position + Vector2(70 + i * 30, 470), 8, Color("ff6a5a") if i in away else UI.GREEN if i < n else UI.AMBER if i == n else Color("2a2e30"))
 		draw_rect(Rect2(area.position + Vector2(56, 440), Vector2(180 * clampf(left / LONG, 0, 1), 5)), UI.DIM)
 		if flash > 0.0:
 			draw_rect(Rect2(o, Vector2(800, 244)), Color(0.5, 0.08, 0.04, minf(1.0, flash * 3.0))); middle(o + Vector2(400, 136), "SENT.", 60, Color.WHITE, Kit.title)

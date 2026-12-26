@@ -231,7 +231,7 @@ class Dozen extends ShJob:
 			var i := int(heard / pace())
 			if i < lines.size(): words(Rect2(40, 120, 420, 100), "\"%s\"" % lines[i], 32, UI.TEXT, Kit.hand)
 		elif said != "": words(Rect2(40, 120, 420, 100), said, 26, NO, Kit.hand)
-		else: words(Rect2(40, 120, 420, 100), "...That's it. Fill the box.", 26, UI.DIM, Kit.hand)
+		else: words(Rect2(40, 120, 420, 100), "...That's it. Fill the box.", 28, UI.TEXT, Kit.hand)
 		var b := Rect2(a + Vector2(480, 106), Vector2(360, 208)) # the box
 		draw_rect(b, Color("f0b8c4"))
 		draw_rect(b.grow(-10), Color("fbf4ea"))

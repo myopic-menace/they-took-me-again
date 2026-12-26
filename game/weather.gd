@@ -89,7 +89,7 @@ var _thunder := -1.0
 var _flash := 0.0
 var _cloud := 0.0
 var _noise: AudioStreamPlayer
-var _flakes: Node3D
+var _flakes: CPUParticles3D
 var _falling: Array = []
 var _next := 0.0
 var _ate := 0
@@ -103,24 +103,14 @@ func _init(game: Game) -> void:
 
 
 func _ready() -> void:
-	_mat = ShaderMaterial.new()
-	_mat.shader = load("res://shaders/rain.gdshader")
-	_mat.render_priority = 110 # after the outlines
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_custom_data = true
-	mm.mesh = QuadMesh.new()
-	mm.instance_count = 1500
+	_drops = _rain(1500)
+	_mat = _drops.material_override
+	var mm := _drops.multimesh
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9
 	for i in mm.instance_count:
 		mm.set_instance_transform(i, Transform3D())
 		mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
-	mm.custom_aabb = AABB(Vector3(-500, -50, -500), Vector3(1000, 100, 1000))
-	_drops = MultiMeshInstance3D.new()
-	_drops.multimesh = mm
-	_drops.material_override = _mat
-	_drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_drops.visible = false
 	g.stage.view.add_child(_drops)
 	_noise = AudioStreamPlayer.new()
@@ -129,6 +119,33 @@ func _ready() -> void:
 		var s: AudioStreamOggVorbis = load("res://sounds/rain.ogg").duplicate() # or it'd go on for good wherever else it's played
 		s.loop = true
 		_noise.stream = s
+
+
+static func _rain(drops: int) -> MultiMeshInstance3D:
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/rain.gdshader")
+	mat.render_priority = 110 # after the outlines
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = QuadMesh.new()
+	mm.instance_count = drops
+	mm.custom_aabb = AABB(Vector3(-500, -50, -500), Vector3(1000, 100, 1000))
+	var n := MultiMeshInstance3D.new()
+	n.multimesh = mm
+	n.material_override = mat
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n
+
+
+## Rain, snow and leaves that nobody sees, for Stage._draw_ahead().
+static func in_the_air() -> Array[GeometryInstance3D]:
+	var l: Array[GeometryInstance3D] = [_rain(1)] # there's none of it, till somebody says how much
+	for n: CPUParticles3D in [Places11.Flakes.new(), Seasons.Drift.new()]:
+		n.ready.connect(n.set_process.bind(false)) # they stay where they're put
+		n.preprocess = 0.1
+		l.append(n)
+	return l
 
 
 ## What it ought to be doing now.
@@ -210,6 +227,7 @@ func _process(dt: float) -> void:
 		if out: g.stage.relight()
 	if kind == "snow" and amount > 0.3 and out and not is_instance_valid(_flakes):
 		_flakes = Places11.Flakes.new()
+		if amount < 0.6: _flakes.preprocess = 0.0 # it's only now begun, so there's nothing in the air yet, and working out where it'd all be stops the picture
 		g.place.add_child(_flakes)
 	elif is_instance_valid(_flakes) and (kind != "snow" or amount < 0.1): _flakes.queue_free()
 	_sounds(out, raining)
@@ -346,6 +364,15 @@ func _umbrella(p: Person) -> void:
 	p.add_child(n)
 
 
+static func film_() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.86, 0.93, 1.0, 0.18)
+	m.render_priority = 110 # after the outlines
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	return m
+
+
 ## A bread bag, over the hat. It's see-through, so nobody takes it for a hat of its own, and there's a twist tie on top.
 func _bag() -> void:
 	var tall := 0.42 if g.norb.look.hat == "doublefedora" else 0.27
@@ -354,12 +381,7 @@ func _bag() -> void:
 	film.at(Vector3(0, 0.235, -0.01), tilt).cyl(Vector3.ZERO, 0.265, 0.25, 0.07, Color.WHITE, 0, 0, 14).cyl(Vector3(0, 0.07, 0), 0.25, 0.19, tall - 0.12, Color.WHITE, 0, 0, 14)
 	film.cyl(Vector3(0, tall - 0.05, 0), 0.19, 0.035, 0.07, Color.WHITE, 0, 0, 14)
 	var n := Kit.show(film.at().done())
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.86, 0.93, 1.0, 0.18)
-	m.render_priority = 110 # after the outlines
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-	n.material_override = m
+	n.material_override = film_()
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.name = "bag"
 	var knot := Kit.Mesher.new()

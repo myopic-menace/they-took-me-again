@@ -629,7 +629,7 @@ static func card(m: Mini, at: Vector2, k: float, n: int, o := {}) -> void:
 	for i in 3:
 		var v: int = q[2 + i]
 		if bad == "eleven" and i == 1: v = 11
-		m.text(at + Vector2(15, 133 + i * 12.5) * k, STATS[i], roundi(11 * k), Color("4a4238"), Kit.ui)
+		m.text(at + Vector2(15, 133 + i * 12.5) * k, STATS[i], m.fit(Kit.ui, STATS[i], roundi(11 * k), 49 * k), Color("4a4238"), Kit.ui)
 		if show.call(Vector2(112, 130 + i * 12.5)) or not o.has("lens"): m.text(at + Vector2(118, 133 + i * 12.5) * k, str(v), roundi(12 * k), Color("8a2f2a"), Kit.bold)
 		m.draw_rect(Rect2(at + Vector2(66, 126 + i * 12.5) * k, Vector2(minf(v, 9) * 5.0, 6) * k), edge.darkened(0.15))
 	var fit := roundi(9 * k)

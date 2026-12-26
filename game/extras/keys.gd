@@ -82,31 +82,66 @@ static func _begun(c: String) -> bool:
 
 
 ## Something in there that he's been sent to, by the story or by anything he's in the middle of.
-static func _needed(s: Story, q: Dictionary) -> bool:
-	var goals := [s.goal_id(), s.case_id()]
+static func _needed(s: Story, q: Dictionary) -> bool: return _minded(s, q) or _in_there(s, q).any(func(id: String) -> bool: return _sent_to(s, id))
+
+
+## Somebody's in, where it only shuts if there's nobody.
+static func _minded(s: Story, q: Dictionary) -> bool:
 	if q.has("empty") and s.g.place.folk.values().any(func(f: Node3D) -> bool: return not f.has_meta("away") and f.position.y > -10.0 and (q["in"] as Rect2).has_point(Vector2(f.position.x, f.position.z))): return true
+	return false
+
+
+## All that's in there.
+static func _in_there(s: Story, q: Dictionary) -> Array[String]:
+	var room: Rect2 = q["in"]
+	var l: Array[String] = []
 	for id: String in s.g.place.things:
 		var at: Vector3 = s.g.place.things[id].at
-		if not id.begins_with("ky_") and not LOCKS.has(id) and (q["in"] as Rect2).has_point(Vector2(at.x, at.z)) and (id in goals or s.now.get("on", {}).has(id) or Extras.wants(id) or _begun(s.case_at(id))): return true
-	return false
+		if room.has_point(Vector2(at.x, at.z)) and not id.begins_with("ky_") and not LOCKS.has(id): l.append(id)
+	return l
+
+
+static func _sent_to(s: Story, id: String) -> bool:
+	return id in [s.goal_id(), s.case_id()] or s.now.get("on", {}).has(id) or Extras.wants(id) or _begun(s.case_at(id))
 
 
 static func _look(s: Story, p: Place) -> void:
 	if p == null or not is_same(p, s.g.place) or s.g.norb == null: return
-	for id: String in LOCKS:
-		var q: Dictionary = LOCKS[id]
-		if q.place != p.key: continue
-		if id == "celldoor": continue # that's one of the bars, not a door in a wall
-		var dd: Array = p.doors.filter(func(d: Dictionary) -> bool: return d.id == id)
-		if dd.is_empty() or dd[0].lock not in ["", q.shut]: continue # somebody else has it nailed up
-		var due := G.special == "" and G.hero == "Norb" and s.cases_open() and _hours(q)
-		if not due and q.has("hours"): box().erase(id)
-		var shut: bool = due and not opened(id) and not _needed(s, q)
-		if shut == (dd[0].lock != ""): continue
-		var me := Vector2(s.g.norb.position.x, s.g.norb.position.z)
-		if not shut: p.unlock(id)
-		elif not (q["in"] as Rect2).grow(0.6).has_point(me) and me.distance_to(Vector2(dd[0].at.x, dd[0].at.z)) > 3.0: p.lock(id, q.shut)
-		padlock(dd[0].leaf, dd[0].lock != "" and q.has("key"))
+	for id: String in LOCKS: _see_to(s, p, id)
+
+
+static var _round: Array = [] # the ones still to be looked at, this time round
+static var _asked := "" # the one it's at,
+static var _ask: Array[String] = [] # and what's in there that nobody's been asked about yet
+
+static func _see_to(s: Story, p: Place, id: String) -> void:
+	var due := _due(s, p, id)
+	if due >= 0: _turn(s, p, id, due > 0 and not _needed(s, LOCKS[id]))
+
+
+## 1 if it's a time for that door to be shut, 0 if it isn't, and -1 if it's no business of this file's just now.
+static func _due(s: Story, p: Place, id: String) -> int:
+	if p == null or s.g.norb == null: return -1
+	var q: Dictionary = LOCKS[id]
+	if q.place != p.key: return -1
+	if id == "celldoor": return -1 # that's one of the bars, not a door in a wall
+	var dd: Array = p.doors.filter(func(d: Dictionary) -> bool: return d.id == id)
+	if dd.is_empty() or dd[0].lock not in ["", q.shut]: return -1 # somebody else has it nailed up
+	var due := G.special == "" and G.hero == "Norb" and s.cases_open() and _hours(q)
+	if not due and q.has("hours"): box().erase(id)
+	return int(due and not opened(id))
+
+
+static func _turn(s: Story, p: Place, id: String, shut: bool) -> void:
+	if _due(s, p, id) < 0: return # he's gone somewhere else in the meantime
+	var q: Dictionary = LOCKS[id]
+	var dd: Array = p.doors.filter(func(d: Dictionary) -> bool: return d.id == id)
+	shut = shut and not opened(id)
+	if shut == (dd[0].lock != ""): return
+	var me := Vector2(s.g.norb.position.x, s.g.norb.position.z)
+	if not shut: p.unlock(id)
+	elif not (q["in"] as Rect2).grow(0.6).has_point(me) and me.distance_to(Vector2(dd[0].at.x, dd[0].at.z)) > 3.0: p.lock(id, q.shut)
+	padlock(dd[0].leaf, dd[0].lock != "" and q.has("key"))
 
 
 ## A brass padlock, on a door that there's a key to somewhere. A door that never opens doesn't have one. leaf is the door itself, x how
@@ -156,10 +191,25 @@ static func people(p: Place) -> void:
 
 
 static func tick(g: Game, dt: float) -> void:
+	if not _ask.is_empty(): # and a few of the things behind it at a time
+		for i in mini(3, _ask.size()):
+			if not _sent_to(g.story, _ask.pop_back()): continue
+			_ask.clear()
+			_turn(g.story, g.place, _asked, false)
+			return
+		if _ask.is_empty(): _turn(g.story, g.place, _asked, true)
+		return
+	if not _round.is_empty(): # one door a frame: a hundred files get asked about everything that's in there
+		_asked = _round.pop_back()
+		var due := _due(g.story, g.place, _asked)
+		if due < 0: return
+		if due > 0 and not _minded(g.story, LOCKS[_asked]): _ask = _in_there(g.story, LOCKS[_asked])
+		if _ask.is_empty(): _turn(g.story, g.place, _asked, due > 0 and not _minded(g.story, LOCKS[_asked]))
+		return
 	_next -= dt
 	if _next > 0.0: return
 	_next = 0.5
-	_look(g.story, g.place)
+	_round = LOCKS.keys()
 
 
 static func verb(id: String) -> String:

@@ -362,6 +362,7 @@ class Commute extends Mini:
 	var held := 0.0 # how long it's been green
 	var fake := -1
 	var sum := 0.0
+	var went: Array[bool] = [] # which ones he got right
 	var said := "Wait for green."
 	var honk := 0.0
 	var roll := 0.0
@@ -392,6 +393,7 @@ class Commute extends Mini:
 			if held > Settings.by(2.0, 1.4):
 				said = "The one BEHIND honked first. At you."
 				Sound.play("honk", -8.0, 0.7)
+				went.append(false)
 				pause = 1.3
 			return
 		wait -= dt
@@ -408,6 +410,7 @@ class Commute extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.7 or pause > 0.0 or not Mini.pressed(e): return
 		honk = 0.4
+		went.append(green)
 		Sound.play("honk")
 		if green:
 			sum += clampf(1.25 - held, 0.4, 1.0)
@@ -445,7 +448,7 @@ class Commute extends Mini:
 			text(r.position + Vector2(400, 214), "HONK", 34, Color("fff0a0"), Kit.bold)
 		draw_rect(Rect2(r.position + Vector2(8, 378), Vector2(816, 34)), Color(0, 0, 0, 0.7))
 		text(r.position + Vector2(20, 403), said, 23, UI.TEXT)
-		for i in ROUNDS: draw_circle(r.position + Vector2(660 + i * 28, 395), 8, UI.GREEN if i < n or i == n and pause > 0.0 else Color("3a4048"))
+		for i in ROUNDS: draw_circle(r.position + Vector2(660 + i * 28, 395), 8, Color("3a4048") if i >= went.size() else UI.GREEN if went[i] else Color("ff6a5a"))
 
 	func _car(at: Vector2, c: Color, theirs: bool) -> void:
 		draw_rect(Rect2(at + Vector2(-100, 0), Vector2(200, 52)), c); draw_rect(Rect2(at + Vector2(-62, -44), Vector2(122, 46)), c.darkened(0.15)); draw_rect(Rect2(at + Vector2(-52, -37), Vector2(48, 36)), Color("c8e0f0")); draw_rect(Rect2(at + Vector2(4, -37), Vector2(46, 36)), Color("c8e0f0"))

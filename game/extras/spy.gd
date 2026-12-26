@@ -479,8 +479,12 @@ class Catalog extends Workshop.Paper:
 		_art(k, pic.get_center())
 		draw_arc(pic.get_center(), 156.0, 0.3, TAU + 0.12, 60, Color(0.75, 0.15, 0.1, 0.75), 4.0) # he circled it. He was seven
 		var x := r.position.x + 444.0
-		draw_multiline_string(Kit.bold, Vector2(x, r.position.y + 114), (q[0] as String).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, 380, fit(Kit.bold, (q[0] as String).to_upper(), 34, 380, 42 if (q[0] as String).length() <= 24 else 84), 2, Color("8a2018"))
-		var y := r.position.y + (190.0 if (q[0] as String).length() > 24 else 156.0)
+		var name_ := (q[0] as String).to_upper()
+		var px := fit(Kit.bold, name_, 34, 380)
+		var long := name_.length() > 24 # over two lines
+		while not long and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 380: px -= 1
+		draw_multiline_string(Kit.bold, Vector2(x, r.position.y + 114), name_, HORIZONTAL_ALIGNMENT_LEFT, 380, px, 2, Color("8a2018"))
+		var y := r.position.y + (190.0 if long else 156.0)
 		hand(Vector2(x, y), q[3], 23, Color("3a2a1a"), 376, 112)
 		hand(Vector2(x, y + 118), q[4], 21, INK, 376, 118)
 		text(Vector2(x, r.position.y + 418), "$%d" % q[1] if q[1] > 0 else "11 BOX TOPS", 44, Color("2a6a3a") if st in ["ok", "got", "way", "ring"] else Color("8a2018"), Kit.bold)
@@ -632,7 +636,7 @@ class Notes extends Workshop.Paper:
 			if k == "":
 				draw_rect(r, Color(1, 1, 1, 0.04))
 				if i == n: draw_rect(r.grow(4), UI.AMBER, false, 3.0)
-				middle(r.get_center(), "(half a sandwich)", 21, Color("8a7a6a"), Kit.hand)
+				shout(r.get_center(), "(half a sandwich)", 22, Color("d8c8b0"), Kit.hand)
 				continue
 			if i == n: draw_rect(r.grow(7), UI.AMBER)
 			sheet(r, [Color("f6f0dc"), Color("dce8f0"), Color("f0e0e4")][i])

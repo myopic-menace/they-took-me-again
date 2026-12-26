@@ -222,7 +222,7 @@ static func robot(g: Game) -> void:
 		_t = {}
 		_wait = 0.0
 		var got := false
-		for i in 30 * 150:
+		for i in 30 * 300: # it goes by what else is on the road, and one time in ten it takes more than two and a half minutes
 			Traffic.tick(g, 1.0 / 30.0)
 			tick(g, 1.0 / 30.0)
 			if g.place.things.has("lf_cream"):

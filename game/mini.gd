@@ -11,6 +11,7 @@ var o := {}
 var ended := false
 var area := Rect2()
 var robot := false
+var brisk := 1 # how many times as fast he does it, once somebody has chosen to skip it
 var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
 var _soon := 0.0 # till it starts
 var _was: Variant = null
@@ -113,9 +114,10 @@ func _process(dt: float) -> void:
 		queue_redraw()
 		return
 	t += dt
-	if robot and t > 0.4 and not ended:
-		auto()
-	step(dt)
+	for i in brisk:
+		if i > 0 and ended: break
+		if robot and t > 0.4 and not ended: auto()
+		step(dt)
 	if not page_only and not robot: _hear()
 	_clicks()
 	queue_redraw()
@@ -477,10 +479,10 @@ class Eyes extends Mini:
 			SpyGames.stand(room, Kit.show(m.done()), 0, 0)
 		SpyGames.stand(room, Person.make(who, l), 0, 0)
 
-	## Either eye will do, and so will anywhere between them.
 	## He can look away, but not out of the picture and up at the title.
 	func _seen(q: Vector2) -> Vector2: return q.limit_length(260.0).clamp(Vector2(-260, -152), Vector2(260, 152))
 
+	## Either eye will do, and so will anywhere between them.
 	func on_them() -> bool: return gaze.distance_to(Vector2(clampf(gaze.x, -84.0, 84.0), -30.0)) < 54.0
 
 	## Whose eyes they are is up to whoever asks: what else there is to look at, and what goes through his head.

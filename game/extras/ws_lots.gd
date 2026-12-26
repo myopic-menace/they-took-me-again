@@ -281,7 +281,8 @@ class Auction extends Mini:
 		going = 0
 		kick = 1.0
 		wait = randf_range(1.0, 1.9)
-		patter = Fresh.of(["%d! I've got %d.", "%d. Do I hear %d? I just did.", "%d dollars. That's %d more than nothing."]) % [price, price]
+		if price == 1: patter = "One dollar. That's one more than nothing."
+		else: patter = Fresh.of(["%d! I've got %d.", "%d. Do I hear %d? I just did.", "%d dollars. That's %d more than nothing."]) % [price, price]
 		Sound.play("item" if who == "Norb" else "tick", -4.0, 1.0 + price * 0.012)
 
 	func _sold() -> void:
@@ -425,7 +426,7 @@ class Auction extends Mini:
 	func _draw() -> void:
 		var a := area.position
 		frame("LOT %d OF %d" % [n + 1, o.lots.size()] if part != "sum" else "THE JAR", {"in": "%s: up with the door" % Controls.key("use"), "look": "Point the flashlight. %s: seen enough" % Controls.key("use"), "bid": "%s: a dollar more     right: five more     %s: let it go" % [Controls.key("use"), Controls.key("back")], "out": "%s: next" % Controls.key("use"), "sum": "%s: take the jar home" % Controls.key("use")}[part])
-		if part != "sum": text(a + Vector2(700, 40), "Jar: $%d" % jar, 26, UI.AMBER, Kit.bold)
+		if part != "sum": text(a + Vector2(480, 40), "Jar: $%d" % jar, 26, UI.AMBER, Kit.bold)
 		match part:
 			"in":
 				if door == null:
@@ -455,7 +456,7 @@ class Auction extends Mini:
 					text(r.position + Vector2(14, 32), who, 21, UI.LINE if out else UI.TEXT, Kit.bold)
 					var room := (int(limit[who]) - price) / maxf(1.0, float(limit[who]))
 					var l: Array = WsLots.RIVALS[who]["up" if room > 0.3 else "low"]
-					draw_multiline_string(Kit.hand, r.position + Vector2(14, 64), "Out." if out else l[(n + who.length()) % l.size()], HORIZONTAL_ALIGNMENT_LEFT, 240, 20, -1, UI.LINE if out else Color("ffd9a0") if room <= 0.3 else UI.DIM)
+					draw_multiline_string(Kit.hand, r.position + Vector2(14, 64), "Out." if out else l[(n + who.length()) % l.size()], HORIZONTAL_ALIGNMENT_LEFT, 240, fit(Kit.hand, l[(n + who.length()) % l.size()], 20, 240, 84), -1, UI.LINE if out else Color("ffd9a0") if room <= 0.3 else UI.DIM)
 					i += 1
 				middle(a + Vector2(440, 458), "I saw: " + ", ".join(lot().in.map(func(q: Array) -> String: return str(q[0]).to_lower())) + ".", 19, UI.DIM)
 			"out":

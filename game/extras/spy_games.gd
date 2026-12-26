@@ -135,7 +135,9 @@ class Decode extends Mini:
 			for k in s.length():
 				var c := s[k]
 				if c == "*": draw_circle(at + Vector2(k * 34 + 14, -13), 13.0, Color(0.25, 0.22, 0.3, 0.75))
-				else: middle(at + Vector2(k * 34 + 14, 0), c, 38, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.72), Kit.bold)
+				else:
+					var px := roundi(38 / Kit.grown(Kit.bold)) # big as it is, and every letter the same
+					draw_string(Kit.bold, at + Vector2(k * 34 + 14 - Kit.bold.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), c, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("2a7a3a") if i < n else Color("8a2a2a") if i == n else Color(0.2, 0.2, 0.3, 0.72))
 			at.x += wide + 30.0
 		var c := area.position + Vector2(440, 366)
 		draw_circle(c, 118.0, Color("8a6418"))

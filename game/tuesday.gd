@@ -504,6 +504,7 @@ class Called extends Mini:
 	var n := 0
 	var on := 1
 	var hits := 0
+	var went: Array[bool] = [] # which ones he called right
 	var left := 8.0
 	var said := 0.0
 	var good := false
@@ -531,6 +532,7 @@ class Called extends Mini:
 	func call_it(i: int) -> void:
 		good = i >= 0 and WAYS[n][1][i] == WAYS[n][0]
 		hits += 1 if good else 0
+		went.append(good)
 		said = 1.2
 		Sound.play("win" if good else "bad", -4.0)
 		Sound.play(["bonk", "pop", "pop", "pop", "bonk", "alert"][WAYS[n][0]], -6.0)
@@ -579,7 +581,7 @@ class Called extends Mini:
 			Tuesday.icon(self, k, r.position + Vector2(100, 82), 1.15)
 			middle(r.position + Vector2(100, 176), WHAT[k], 19, UI.TEXT)
 		bar(p + Vector2(210, 470), 640, left / 8.0, UI.AMBER)
-		for i in WAYS.size(): draw_circle(p + Vector2(46 + i * 30, 430), 9, UI.GREEN if i < n or i == n and said > 0.0 else Color("333a40"))
+		for i in WAYS.size(): draw_circle(p + Vector2(46 + i * 30, 430), 9, Color("333a40") if i >= went.size() else UI.GREEN if went[i] else Color("ff6a5a"))
 
 
 class Catch extends Mini:

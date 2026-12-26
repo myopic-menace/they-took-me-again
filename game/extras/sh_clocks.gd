@@ -145,6 +145,7 @@ class Hands extends ShJob:
 		var q: Array = them[mini(n, them.size() - 1)]
 		text(a + Vector2(480, 110), q[0], 22, UI.AMBER, Kit.bold)
 		words(Rect2(480, 124, 360, 150), "\"%s\"" % q[1], 25, UI.TEXT, Kit.hand)
-		text(a + Vector2(480, 300), "Left and right: the big hand. Up and down: the little one.", 17, UI.DIM)
+		text(a + Vector2(480, 288), "Left and right: the big hand.", 20, UI.TEXT)
+		text(a + Vector2(480, 316), "Up and down: the little one.", 20, UI.TEXT)
 		if said != "": words(Rect2(480, 334, 360, 96), said, 25, OK if fine else NO, Kit.hand)
 		till(Vector2(720, 460))
