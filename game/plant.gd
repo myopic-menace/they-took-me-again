@@ -534,11 +534,10 @@ class Boat extends Mini:
 		draw_rect(Rect2(area.position + Vector2(20, 58), Vector2(840, 3)), UI.LINE)
 		draw_rect(Rect2(r.position + Vector2(0, 0), Vector2(840, 40)), Color(0, 0, 0, 0.72))
 		if line >= 0: middle(r.position + Vector2(420, 28), "~ " + Plant.SONG[line][1] + " ~", 23, Color("ffe08a"))
-		text(r.position + Vector2(16, 406), "Onion rings: %d" % hoops, 21, Color("fff0c0"), Kit.bold)
+		captioned(r.position + Vector2(18, 402), "Onion rings: %d" % hoops, 21, Color("fff0c0"), Kit.bold)
 		bar(r.position + Vector2(660, 392), 164, t / LEN, UI.GREEN)
 		if said_t > 0.0:
-			draw_rect(Rect2(r.position + Vector2(150, 350), Vector2(540, 36)), Color(0, 0, 0, 0.78))
-			middle(r.position + Vector2(420, 375), said, 22, UI.AMBER)
+			shout(r.position + Vector2(420, 70), said, 22, UI.AMBER) # up here: down there it would be on top of the boat
 
 
 class Mix extends Mini:

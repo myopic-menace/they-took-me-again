@@ -258,8 +258,7 @@ class Tip extends Mini:
 		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
 		if Settings.large: draw_string(Kit.ui, r.position + Vector2(406, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 384, fit(Kit.ui, foe, 20, 380), UI.TEXT)
 		else: middle(r.position + Vector2(630, 400), foe, 20, UI.TEXT)
-		for i in 3:
-			draw_circle(r.position + Vector2((330 if Settings.large else 374) + i * 26, 390), 8, UI.GREEN if i < n or won and i == n else Color("3a4042"))
+		dots(r.position + Vector2(330 if Settings.large else 374, 390), 3, func(i: int) -> Color: return UI.GREEN if i < n or won and i == n else Color("565e62"))
 		if said != "":
 			shout(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
 
@@ -397,10 +396,9 @@ class Cups extends Mini:
 			cup.stand(self, p + Vector2(0, 48 - lift * 90))
 			if phase == "pick" and where[i] == pick:
 				draw_colored_polygon(PackedVector2Array([p + Vector2(-14, -86), p + Vector2(14, -86), p + Vector2(0, -62)]), UI.AMBER)
-		for i in 3:
-			draw_circle(r.position + Vector2(30 + i * 26, 30), 8, UI.GREEN if i < n or phase == "over" else Color("3a4042"))
+		dots(r.position + Vector2(30, 30), 3, func(i: int) -> Color: return UI.GREEN if i < n or phase == "over" else Color("565e62"))
 		if phase == "tell":
-			middle(r.position + Vector2(400, 392), said, 28, UI.GREEN if right else Color("ff8a6a"), Kit.title)
+			shout(r.position + Vector2(400, 392), said, 28, UI.GREEN if right else Color("ff8a6a"), Kit.title)
 
 
 # ================================================================ the fire

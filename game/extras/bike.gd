@@ -859,7 +859,7 @@ class Fix extends Mini:
 			slot(k)
 			return
 		holding = ""
-		at[k] = hand.clamp(Vector2(-400, -170), Vector2(400, 190))
+		at[k] = hand.clamp(Vector2(-400, -170), Vector2(330, 190))
 		if hand.x < 160.0:
 			said = WRONG[k]
 			Sound.play("thud", -10.0)
@@ -893,7 +893,7 @@ class Fix extends Mini:
 		elif stage_ == 1 and s.length() > 0.6: turn_to(s)
 		elif stage_ == 2 and absf(s.y) > 0.6: pump(s.y > 0.0)
 		press = move_toward(press, 1.0 if up else 0.0, dt * 8.0)
-		if holding != "": at[holding] = hand
+		if holding != "": at[holding] = hand.clamp(Vector2(-350, -170), Vector2(350, 190)) # all of it stays in the picture
 		if stage_ == 2 and air >= 1.0 and not ended:
 			said = "Firm. FIRM. Like a handshake."
 			Sound.play("win")

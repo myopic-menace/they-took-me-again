@@ -523,7 +523,9 @@ class Beds extends Mini:
 		cart.stand(self, b + Vector2(0, 53))
 		draw_string(Kit.bold, b + Vector2(66, -38 - fmod(t, 1.6) * 12.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("cfe0ff"))
 		for i in heard:
-			text(r.position + Vector2(256, 42 + i * 36), lines[i], 24, Color("fff2d0") if i == heard - 1 else Color("c8c4d8"), Kit.hand)
+			var px := 24
+			while px > 17 and Kit.hand.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (370.0 if i == 0 else 566.0): px -= 1 # it stays in the box, and off the clock
+			text(r.position + Vector2(256, 42 + i * 36), lines[i], px, Color("fff2d0") if i == heard - 1 else Color("c8c4d8"), Kit.hand)
 		if said != "": text(r.position + Vector2(256, 168), said, 23, UI.GREEN if wait > 0.0 else UI.AMBER, Kit.bold)
 		text(r.position + Vector2(640, 44), "5:%02d" % int(clock), 34, UI.AMBER, Kit.title)
 		text(r.position + Vector2(770, 40), "%d of 9" % (n + 1), 20, UI.TEXT)

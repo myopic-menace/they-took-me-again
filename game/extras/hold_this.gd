@@ -213,7 +213,7 @@ class Chart extends Turns.Desk:
 
 	func begin() -> void:
 		var n := int(Extras.box("hold_this").get("best", 0))
-		rows = [["LADY WITH A SANDWICH", 4, "4 SECONDS"], ["MAN WITH A PHONE", 60, "1 MINUTE"], ["WAITRESS", 720, "12 MINUTES"], ["POLICEMAN", 4800, "TILL LUNCH"], ["TALL MAN. VERY LOUD", 99999, "STILL GOING"], ["MAN WITH A HAT", n, "%d second%s. USED A CONE" % [n, "" if n == 1 else "S"]]]
+		rows = [["LADY WITH A SANDWICH", 4, "4 SECONDS"], ["MAN WITH A PHONE", 60, "1 MINUTE"], ["WAITRESS", 720, "12 MINUTES"], ["POLICEMAN", 4800, "TILL LUNCH"], ["TALL MAN. VERY LOUD", 99999, "STILL GOING"], ["MAN WITH A HAT", n, ("1 SECOND" if n == 1 else str(n) + " SECONDS") + ". USED A CONE"]]
 		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
 		said = o.long if n >= 25 else o.short
 
