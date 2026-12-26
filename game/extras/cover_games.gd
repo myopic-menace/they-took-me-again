@@ -206,7 +206,7 @@ class Key extends Mini:
 	func _night() -> void:
 		night = Scenery.new(self, Vector2(840, 360), 262, {"sky": Color("141a30"), "night": true, "dim": 0.6})
 		night.ground(Color("4a5446"), 6, 1.0)
-		for i in 30: night.m.box(night.far_at(5 + fmod(i * 173.0, 830.0), 8 + fmod(i * 61.0, 150.0), 7.0), Vector3.ONE * (0.03 + i % 2 * 0.015), Color("fffce0"), 0, 0.9)
+		for i in 30: night.m.box(night.far_at(5 + Looker.speck(i).x * 830.0, 8 + Looker.speck(i).y * 150.0, 7.0), Vector3.ONE * (0.03 + i % 2 * 0.015), Color("fffce0"), 0, 0.9)
 		for i in 9: night.prop("pine" if i % 2 else "bush", 30 + i * 104, 252, {"s": 0.5 + (i * 3 % 4) * 0.06} if i % 2 else {}, i * 50.0, 1.0 if i % 2 else 1.5)
 		var at := night.over(311, 262, 316) # the bench he's on
 		for i in 3: night.m.box(at + Vector3(0, 0, -0.2 + i * 0.24), Vector3(5.75, 0.1, 0.2), Color("9a7850"), 1)
@@ -312,7 +312,7 @@ class Tied extends Mini:
 		street.ground(Color("5c5c62"), 7)
 		street.m.box(street.floor_at(420, 254) + Vector3(0, 0.05, 0), Vector3(11.8, 0.14, 0.7), Color("a8a49c"), 13)
 		for i in 8: street.m.box(street.floor_at(50 + i * 108, 326) + Vector3(0, 0.005, 0), Vector3(0.8, 0.02, 0.24), Color("e8c84a")) # it's on a yellow line
-		for i in 26: street.m.box(street.far_at(fmod(i * 173.0, 840), 8 + fmod(i * 61.0, 120), 8.0), Vector3.ONE * 0.035, Color.WHITE, 0, 0.9)
+		for i in 26: street.m.box(street.far_at(Looker.speck(i).x * 840, 8 + Looker.speck(i).y * 120, 8.0), Vector3.ONE * 0.035, Color.WHITE, 0, 0.9)
 		for i in 7: # the shops, shut
 			var wide := 1.55 + (i * 3 % 4) * 0.08
 			var tall := 1.7 + (i * 5 % 4) * 0.28

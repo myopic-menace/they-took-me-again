@@ -81,32 +81,53 @@ class Ride extends Turns.Desk:
 		var b := p + Vector2(0, 26)
 		if who:
 			for i in 2 if two else 1:
-				var h := b + Vector2((i * 2 - 1) * 8 if two else 0, -12)
-				draw_circle(h, 7, Color("e8c4a0"))
-				if two: draw_arc(h, 7, PI, TAU, 10, Color("d8d4cc") if i else Color("8a8478"), 5)
-				else: draw_rect(Rect2(h + Vector2(-10, -7), Vector2(20, 4)), Color("3a3430")); draw_rect(Rect2(h + Vector2(-6, -13), Vector2(12, 7)), Color("3a3430"))
-		draw_rect(Rect2(b + Vector2(-19, -6), Vector2(38, 18)), tint)
-		draw_rect(Rect2(b + Vector2(-19, -6), Vector2(38, 4)), tint.lightened(0.3))
-		if two: draw_rect(Rect2(b + Vector2(-15, -9), Vector2(30, 8)), Color("a83a48"))
+				var h := b + Vector2((i * 2 - 1) * 9 if two else 0, 0)
+				Dolls.draw(self, [Dolls.stranger(Color("5a6a8a"), Color("e8c4a0"), Color("8a8478")), Dolls.stranger(Color("a86a8a"), Color("e8c4a0"), Color("d8d4cc"))][i] if two else "Norb", h + Vector2(0, 32), 0.42, {"slot": i, "gape": 0.9 if yell >= 0.0 and not two else 0.0, "clip": Rect2(h - Vector2(24, 60), Vector2(48, 60))})
+		cars[(1 if two else 0) if who else 2].stand(self, b + Vector2(0, 14))
+
+	var fair: Scenery
+	var wheel: Node3D
+	var cars: Array = [] # his, theirs, and all the others
+
+	func _fair() -> void:
+		fair = Scenery.new(self, Vector2(848, 376), 344, {"tilt": 9.0, "sky": Color("131a33"), "night": true})
+		fair.ground(Color("3a4a38"), 6, 3.0)
+		for i in 60: fair.m.box(fair.far_at(Looker.speck(i).x * 848, 6 + Looker.speck(i).y * 230, 9.0), Vector3.ONE * (0.025 + (i % 3) * 0.008), Color("fffbe0"), 0, 0.8)
+		for i in 7: # and the rest of it, down there
+			var at := fair.floor_at([20, 330, 400, 480, 585, 690, 800][i], 340) + Vector3(0, 0, -1.0 - (i % 2) * 0.6)
+			var col: Color = [Color("c8453a"), Color("3a7a9a"), Color("d8a83a"), Color("8a5aa8"), Color("c8453a"), Color("4a9a6a"), Color("d8a83a")][i]
+			var tall := 0.42 + (i * 3 % 4) * 0.07
+			for k in 8: fair.m.box(at + Vector3((k - 3.5) * 0.13, tall / 2.0, 0), Vector3(0.13, tall, 0.8), col if k % 2 else Color("f0e4d0"), 15)
+			fair.m.cyl(at + Vector3(0, tall, 0), 0.7, 0.0, 0.4, col, 15, 0, 10).bar(at + Vector3(0, tall + 0.35, 0), at + Vector3(0, tall + 0.62, 0), 0.015, Color("d8d4c8")).ball(at + Vector3(0, tall + 0.63, 0), Vector3.ONE * 0.045, Color("ffe08a"), 0, 1.4)
+		var c := fair.wall_at(196, 190, -0.3)
+		for x: float in [-70.0, 70.0]: fair.m.bar(c + Vector3(0, 0, -0.1), Vector3(c.x + x / 75.0, 0, -0.4), 0.05, Color("6a6458"))
+		fair.m.soft(Vector3(c.x, 0.06, -0.2), Vector3(2.6, 0.16, 1.0), 0.05, Color("8a3a3a"), 1)
+		var far := 134.0 / 75.0
+		var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.14, 0.14, 0.1), Color("d8a848"))
+		for i in 36:
+			var p := Vector3(-sin(i * TAU / 36.0), -cos(i * TAU / 36.0), 0) * far
+			b.bar(p, Vector3(-sin((i + 1) * TAU / 36.0), -cos((i + 1) * TAU / 36.0), 0) * far, 0.035, Color("d8a848"))
+			if i % 3 == 0: b.bar(Vector3.ZERO, p, 0.018, Color("8a7440"))
+			if i % 3 == 1: b.ball(p + Vector3(0, 0, 0.05), Vector3.ONE * 0.05, Color("ffe08a"), 0, 1.6)
+		wheel = fair.put(Kit.show(b.done()), c)
+		for col: Color in [Color("3a8a7a"), Color("c86a3a"), Color("4a4a5e")]:
+			var m := Kit.Mesher.new().soft(Vector3(0, 0.17, 0), Vector3(0.52, 0.27, 0.3), 0.06, col).box(Vector3(0, 0.29, 0.0), Vector3(0.56, 0.05, 0.34), col.lightened(0.3))
+			if col == Color("c86a3a"): m.soft(Vector3(0, 0.33, 0.05), Vector3(0.42, 0.1, 0.24), 0.04, Color("a83a48"), 16)
+			cars.append(Scenery.alone(self, Kit.show(m.done()), Vector2(140, 80), {"tilt": 9.0}))
 
 	func _draw() -> void:
 		frame(o.title, "%s: shout, while it's quiet     %d of %d" % [Controls.key("use"), mini(on, o.lines.size()), o.lines.size()])
 		var sky := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(sky, Color("131a33"))
-		for i in 60: draw_circle(sky.position + Vector2(absi(hash(i * 7 + 1)) % 840 + 4, absi(hash(i * 13 + 5)) % 368 + 4), 1.0 + (i % 3) * 0.4, Color(1, 1, 0.9, 0.25 + 0.2 * sin(t * 1.4 + i)))
+		if fair == null: _fair()
+		wheel.rotation.z = -turn
+		fair.again()
+		fair.show(self, sky.position)
 		var c := sky.position + Vector2(196, 190)
 		var far := 134.0
 		for i in 9: # the wind, over the top half
 			var w := fposmod(t * (150 if windy() else 70) + i * 77.0, 372.0)
 			var y := sky.position.y + 12 + i * 15
 			draw_line(Vector2(sky.position.x + w, y), Vector2(minf(sky.position.x + w + 46, sky.position.x + 384), y), Color(0.7, 0.85, 1.0, 0.75 if windy() else 0.3), 2.5)
-		draw_line(c, c + Vector2(-70, 180), Color("6a6458"), 6)
-		draw_line(c, c + Vector2(70, 180), Color("6a6458"), 6)
-		draw_arc(c, far, 0, TAU, 60, Color("d8a848"), 5)
-		for i in 12:
-			var a := turn + (i - 0.0) * TAU / 12.0
-			draw_line(c, c + Vector2(-sin(a), cos(a)) * far, Color("8a7440"), 2)
-			draw_circle(c + Vector2(-sin(a + 0.26), cos(a + 0.26)) * far, 4, Color("ffe08a", 0.6 + 0.4 * sin(t * 5.0 + i)))
 		for i in 12: _car(c, turn + i * TAU / 12.0, far, [Color("3a8a7a"), Color("c86a3a")][i] if i < 2 else Color("4a4a5e"), i == 1, i < 2)
 		var r := Rect2(sky.position + Vector2(400, 16), Vector2(432, 104))
 		if on < o.lines.size() and not done: # what he's shouting
@@ -117,12 +138,14 @@ class Ride extends Turns.Desk:
 			else: block(r.grow(-14), words.left(int(yell) if yell >= 0.0 else 999).to_upper(), 27, INK, Kit.bold, true)
 			if yell < 0.0 and reply == "":
 				var s := "It's too WINDY up here. They'd only get half of it." if windy() else "It's quiet."
+				draw_rect(Rect2(r.position + Vector2(0, 114), Vector2(432, 42)), Color(0.05, 0.05, 0.06, 0.8))
 				block(Rect2(r.position + Vector2(0, 118), Vector2(432, 34)), s, 23, UI.AMBER if windy() else UI.GREEN, Kit.hand, true)
 			if lost: block(Rect2(r.position + Vector2(0, 118), Vector2(432, 34)), "The wind had the rest.", 23, UI.AMBER, Kit.hand, true)
 		if reply != "":
 			var b := Rect2(sky.position + Vector2(400, 176), Vector2(432, 118))
 			paper(b, Color("f4ecc0"))
 			block(b.grow(-14), reply, 26, INK, Kit.hand, true)
+		if said != "": draw_rect(Rect2(sky.position + Vector2(392, 296 if not done else 116), Vector2(448, 76 if not done else 158)), Color(0.05, 0.05, 0.06, 0.8))
 		if said != "": block(Rect2(sky.position + Vector2(400, 300 if not done else 120), Vector2(432, 70 if not done else 150)), said, 26, PAPER, Kit.hand, true)
 
 
@@ -496,39 +519,45 @@ class Loop extends Turns.Desk:
 		draw_rect(r, Color.WHITE)
 		draw_string(Kit.bold, r.position + Vector2(12, 24), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, INK)
 
+	var town: Scenery
+	var me: Person
+	var post: Person # a rain hat and a raincoat
+
+	func _town(roofs: Array, z: Vector2) -> void:
+		town = Scenery.new(self, Vector2(848, 376), 188, {"tilt": 62.0})
+		town.ground(Looker.ground(Color("7a9a58")), 6, 4.0)
+		var mid := spot(0) - z + Vector2(WIDE, TALL) / 2.0
+		var deep := sin(deg_to_rad(62.0)) * 75.0
+		town.m.box(town.floor_at(mid.x, mid.y), Vector3((WIDE + 60) / 75.0, 0.05, (TALL + 60) / deep), Looker.ground(Color("b8b0a0"), 0.6), 13)
+		town.m.box(town.floor_at(mid.x, mid.y), Vector3((WIDE - 60) / 75.0, 0.09, (TALL - 60) / deep), Looker.ground(Color("8aa862")), 6)
+		for i in 4:
+			var q: Rect2 = roofs[i]
+			var at := town.floor_at(q.get_center().x - z.x, q.get_center().y - z.y + 21)
+			var col: Color = [Color("3a7a8a"), Color("8a5a3a"), Color("b04a3a"), Color("4a5a8a")][i]
+			town.m.box(at + Vector3(0, 0.3, 0), Vector3(q.size.x / 75.0, 0.6, q.size.y / deep), col.lightened(0.25), 2).box(at + Vector3(0, 0.6, 0), Vector3(q.size.x / 75.0 + 0.08, 0.06, q.size.y / deep + 0.08), col)
+			for k in 3: town.m.box(at + Vector3((k - 1) * 0.75, 0.27, q.size.y / deep / 2.0 + 0.01), Vector3(0.45, 0.34, 0.03), Color("4a6070") if k != 1 else col.darkened(0.3))
+		town.prop("statue", mid.x, mid.y + 10, {}, 0, 0.36) # Ezekiel. He hasn't moved
+		for q: Vector2 in [Vector2(30, 60), Vector2(168, 28), Vector2(424, 28), Vector2(680, 28), Vector2(818, 60), Vector2(26, 372), Vector2(824, 372)]: town.prop("tree", q.x, q.y, {}, q.x, 0.42)
+		me = town.person("Norb", 0, 0, 0, 0.62)
+		post = town.person({"skin": "e0ae90", "hair": "6a5a4a", "top": "e8c23a", "legs": "3a3a44", "hat": "firstfedora", "hat_c": "e8c23a", "coat": "e8c23a"}, 0, 0, 0, 0.62)
+
 	func _draw() -> void:
 		frame(o.title, "Hold %s: go after him" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Looker.ground(Color("7a9a58")))
-		for i in 40: draw_circle(r.position + Vector2(10 + fmod(i * 197.3, 828), 8 + fmod(i * 83.7, 360)), 3, Color("6a8a4c"))
 		var c := spot(0)
-		draw_rect(Rect2(c - Vector2(30, 30), Vector2(WIDE + 60, TALL + 60)), Color("b8b0a0"))
-		draw_rect(Rect2(c + Vector2(30, 30), Vector2(WIDE - 60, TALL - 60)), Color("8aa862"))
-		for i in 46: # the cracks in the sidewalk
-			var q := spot(i * ROUND / 46.0)
-			var up := q.y == c.y or q.y == c.y + TALL
-			draw_line(q - (Vector2(0, 28) if up else Vector2(28, 0)), q + (Vector2(0, 28) if up else Vector2(28, 0)), Color("a49c8c"), 2)
 		var roofs := [Rect2(c + Vector2(92, 40), Vector2(190, 62)), Rect2(c + Vector2(338, 40), Vector2(190, 62)), Rect2(c + Vector2(338, TALL - 102), Vector2(190, 62)), Rect2(c + Vector2(92, TALL - 102), Vector2(190, 62))]
-		for i in 4:
-			draw_rect(Rect2(roofs[i].position + Vector2(4, 5), roofs[i].size), Color(0, 0, 0, 0.25))
-			draw_rect(roofs[i], [Color("3a7a8a"), Color("8a5a3a"), Color("b04a3a"), Color("4a5a8a")][i])
-			draw_rect(roofs[i].grow(-6), Color(1, 1, 1, 0.12), false, 2)
-			block(roofs[i].grow(-8), o.shops[i][0], 21, Color("f4f0e0"), Kit.bold, true)
-		draw_circle(c + Vector2(310, TALL / 2.0), 17, Color("8a8a84")) # Ezekiel, from above. He hasn't moved
-		draw_circle(c + Vector2(310, TALL / 2.0), 10, Color("6a6a66"))
+		if town == null: _town(roofs, r.position)
 		var at := spot(went)
 		var him := spot(went - gap)
-		var step_ := sin(t * 14.0) * 3.0
-		draw_circle(him + Vector2(3, 5), 16, Color(0, 0, 0, 0.25)) # a rain hat and a raincoat
-		draw_circle(him + Vector2(0, step_), 16, Color("e8c23a"))
-		draw_circle(him + Vector2(0, step_), 9, Color("f4d860"))
-		draw_rect(Rect2(him + Vector2(12, -6 + step_), Vector2(15, 11)), Color("f4ecd8")) # the envelope
+		for q: Array in [[me, at, went, pace > 30.0], [post, him, went - gap, not done]]:
+			q[0].position = town.floor_at(q[1].x - r.position.x, q[1].y - r.position.y + 14) + Vector3(0, Scenery.HIGH, 0)
+			var d := fposmod(q[2], ROUND)
+			q[0].rotation_degrees.y = 90.0 if d < WIDE else 0.0 if d < WIDE + TALL else -90.0 if d < WIDE * 2 + TALL else 180.0
+			q[0].speed = 3.0 if q[3] else 0.0
+		town.again()
+		town.show(self, r.position)
+		for i in 4: block(roofs[i].grow(-8), o.shops[i][0], 21, Color("f4f0e0"), Kit.bold, true)
 		if shouted <= 0.0 and gap > 60.0 and fmod(t, 3.2) < 1.3: _bubble(him + Vector2(0, -36 if him.y > area.position.y + 130 else 38), "\"Excuse me!\"")
-		var walks := sin(t * 16.0) * 3.5 if pace > 30.0 else 0.0
-		draw_circle(at + Vector2(3, 5), 21, Color(0, 0, 0, 0.25))
-		draw_circle(at + Vector2(0, walks), 21, Color("3a3430")) # the brim
-		draw_circle(at + Vector2(0, walks), 13, Color("8a3a30"))
-		draw_circle(at + Vector2(0, walks), 11, Color("4a423c"))
 		if shouted > 0.0:
 			var b: Rect2 = roofs[from]
 			_bubble(Vector2(clampf(b.get_center().x, r.position.x + 190, r.end.x - 190), b.position.y + (76 if from < 2 else -14)), called)

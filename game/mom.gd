@@ -884,14 +884,36 @@ class Eleven extends Mini:
 	func _middle() -> Vector2:
 		return Vector2(area.position.x + 590, area.position.y + 300)
 
+	var hall: Scenery
+	var alley: Scenery
+	var pin: Scenery
+	var ball_: Scenery
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(856, 446), 330, {"dim": 0.6})
+		hall.wall(Color("5a4a78"), 8, Color("3a2e50")).ground(Color("7a5a48"), 1)
+		for i in 5: hall.panel(Rect2(300 + i * 112, 78, 96, 10), [Color("ff8ac0"), Color("8ae0ff")][i % 2], 0, 0.05, 1.2)
+		hall.prop("ballrack", 380, 346)
+		hall.prop("table", 800, 352, {"w": 1.0})
+		for i in 3: hall.prop("chair", 700 + i * 56, 372 + (i % 2) * 14, {"c": "d8603a"}, -30 + i * 30)
+		alley = Scenery.new(self, Vector2(200, 420), 210, {"tilt": 58.0})
+		alley.ground(Color("3a3a40"), 0, 5.0)
+		alley.m.box(alley.floor_at(100, 210) + Vector3(0, 0.02, 0), Vector3(2.02, 0.08, 8.0), Color("e0b070"), 1)
+		for x: float in [12.0, 188.0]: alley.m.box(alley.floor_at(x, 210), Vector3(0.12, 0.14, 8.0), Color("8a5a38"), 1)
+		for i in 5: alley.m.box(alley.floor_at(50 + i * 25, 290 + absi(i - 2) * 8) + Vector3(0, 0.065, 0), Vector3(0.07, 0.01, 0.2), Color("8a4a2a"))
+		pin = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.08, 0.14, 0.16, Color("f4f0e4"), 0, 0, 10).cyl(Vector3(0, 0.16, 0), 0.14, 0.055, 0.2, Color("f4f0e4"), 0, 0, 10).cyl(Vector3(0, 0.31, 0), 0.072, 0.066, 0.05, Color("c83a32"), 0, 0, 10).ball(Vector3(0, 0.43, 0), Vector3(0.08, 0.1, 0.08), Color("f4f0e4")).done()), Vector2(140, 80), {"tilt": 34.0})
+		var b := Kit.Mesher.new().ball(Vector3(0, 0.27, 0), Vector3.ONE * 0.27, Color("d86ab0"), 0, 0, 10, 16)
+		for i in 3: b.ball(Vector3(cos(i * 1.1) * 0.09, 0.4 + sin(i * 1.1) * 0.05, 0.2), Vector3.ONE * 0.04, Color("5a1a40"))
+		ball_ = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 80), {"tilt": 20.0})
+
 	func _draw() -> void:
 		frame("BARB PLUNKETT, LANE FIVE", ("%s bowls. It's always a strike." % Controls.key("use")) if jobs.is_empty() else "%s: help whoever needs something." % Controls.key("move"))
 		# the lane
 		var x := area.position.x + 180
 		var top := area.position.y + 70
-		draw_rect(Rect2(x - 100, top, 200, 420), Color("3a3a40"))
-		draw_rect(Rect2(x - 76, top, 152, 420), Color("d8a868"))
-		for i in 6: draw_line(Vector2(x - 76 + i * 30.4, top), Vector2(x - 76 + i * 30.4, top + 420), Color(0.4, 0.25, 0.1, 0.3), 2)
+		if hall == null: _hall()
+		hall.show(self, area.position + Vector2(12, 58))
+		alley.show(self, Vector2(x - 100, top))
 		for r in 4:
 			for i in r + 1:
 				var p := Vector2(x + (i - r / 2.0) * 30, top + 104 - r * 24)
@@ -899,16 +921,18 @@ class Eleven extends Mini:
 					var k := roll - 0.72
 					var a := i * 2.3 + r * 1.7
 					p += Vector2(cos(a), -absf(sin(a)) - 0.3) * k * 260
-					if k < 0.6: draw_line(p, p + Vector2.from_angle(a + k * 12.0) * 20, Color("f0ece0"), 11)
-				else:
-					draw_circle(p + Vector2(2, 3), 9, Color(0, 0, 0, 0.3))
-					draw_circle(p, 9, Color("f0ece0"))
-					draw_arc(p, 5, 0, TAU, 10, Color("c83a32"), 2.5)
+					if k < 0.6:
+						draw_set_transform(p, a + k * 12.0)
+						pin.stand(self, Vector2(0, 16))
+						draw_set_transform(Vector2.ZERO)
+				else: pin.stand(self, p + Vector2(0, 9))
 		if roll < 0.95:
 			var y := lerpf(top + 380, top + 70, clampf(maxf(roll, 0.0) / 0.78, 0, 1))
-			draw_circle(Vector2(x + 3, y + 4), 19, Color(0, 0, 0, 0.3))
-			draw_circle(Vector2(x, y), 19, Color("d86ab0"))
-			for i in 4: draw_circle(Vector2(x, y) + Vector2.from_angle(maxf(roll, 0) * 26 + i * 0.7) * 8, 2.8, Color("5a1a40"))
+			draw_set_transform(Vector2(x + 2, y + 9), 0, Vector2(1, 0.6))
+			draw_circle(Vector2.ZERO, 20, Color(0, 0, 0, 0.3))
+			draw_set_transform(Vector2(x, y), maxf(roll, 0.0) * 26.0)
+			ball_.stand(self, Vector2(0, 21))
+			draw_set_transform(Vector2.ZERO)
 		# the sheet
 		for i in 12:
 			var b := Rect2(area.position.x + 316 + i * 45, area.position.y + 66, 42, 46)
@@ -927,9 +951,11 @@ class Eleven extends Mini:
 			var d: Vector2 = WAY[k]
 			var side := Vector2(-d.y, d.x)
 			draw_colored_polygon(PackedVector2Array([p + d * 18, p - d * 12 + side * 16, p - d * 12 - side * 16]), Color("14181a") if on else Color("4a5054"))
-		draw_circle(c, 44, Color("d86ab0") if jobs.is_empty() and roll < 0.0 else Color("3a2a36"))
-		middle(c + Vector2(0, 9), "BOWL" if jobs.is_empty() else "BARB", 24, Color("ffffff"), Kit.bold)
+		Dolls.draw(self, "Mom", c + Vector2(0, 36), 0.72, {"face": -1.0 if now in ["", "left"] else 1.0 if now == "right" else 0.0, "pose": "cheer" if roll > 0.72 else "stand"})
+		draw_rect(Rect2(c + Vector2(-42, 14), Vector2(84, 30)), Color("d86ab0") if jobs.is_empty() and roll < 0.0 else Color("3a2a36"))
+		middle(c + Vector2(0, 37), "BOWL" if jobs.is_empty() else "BARB", 22, Color("ffffff"), Kit.bold)
 		var words := Vector2(c.x, area.position.y + 156)
+		if said_t > 0.0 and (jobs.is_empty() or roll >= 0.0) or not jobs.is_empty(): draw_rect(Rect2(words + Vector2(-262, -28), Vector2(524, 40)), Color(0.05, 0.05, 0.06, 0.8))
 		if said_t > 0.0 and (jobs.is_empty() or roll >= 0.0):
 			middle(words, said, 26, UI.GREEN, Kit.bold)
 		elif not jobs.is_empty():

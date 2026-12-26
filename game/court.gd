@@ -589,36 +589,71 @@ class Dot extends Mini:
 			Sound.play("win")
 			end(clampf(1.35 - spent / 60.0, 0.3, 1.0), 0.6)
 
+	var room: Scenery
+	var cats: Array[Node3D] = []
+
+	func _jury() -> void:
+		room = Scenery.new(self, Vector2(832, 420), 340, {"tilt": 5.0, "dim": 0.6})
+		room.wall(Color("8a5a3c"), 1, Color("4a2e20")).ground(Color("6a4a38"), 4)
+		for i in 5: room.panel(Rect2(24 + i * 164, 14, 128, 84), Color("744a30"), 1, 0.04)
+		for i in 12:
+			var low: bool = i > 5
+			var at := room.wall_at(seat(i).x, seat(i).y + 78, 1.5 if low else 0.4)
+			var one := _cat(i)
+			one.set_meta("y", at.y)
+			cats.append(room.put(one, at))
+		for i in 2:
+			var z := 2.1 if i else 1.0
+			room.m.box(room.wall_at(416, 178 + i * 138 + 60, z), Vector3(11.4, 1.6, 0.1), Color("7a4e30"), 1).box(room.wall_at(416, 180 + i * 138, z), Vector3(11.4, 0.12, 0.26), Color("b07a50"), 1)
+			for k in 7: room.m.box(room.wall_at(32 + k * 128, 178 + i * 138 + 60, z + 0.07), Vector3(0.1, 1.6, 0.06), Color("8e5e3c"), 1)
+
+	func _cat(i: int) -> Node3D:
+		var c: Color = FUR[i]
+		var pale := c.lerp(Color("f4ecdc"), 0.45)
+		var all := Node3D.new()
+		all.add_child(Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.12, -0.04), Vector3(0.42, 0.62, 0.34), c, 15).ball(Vector3(0, 0.24, 0.16), Vector3(0.24, 0.3, 0.2), pale, 15).done()))
+		var head := Node3D.new()
+		head.name = "head"
+		head.position = Vector3(0, 0.98, 0.06)
+		var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.42, 0.37, 0.34), c, 15, 0, 10, 16)
+		for x: float in [-1.0, 1.0]:
+			b.bar(Vector3(x * 0.25, 0.2, 0), Vector3(x * 0.33, 0.56, 0), 0.15, c, 15, 0, 6, 0.02).bar(Vector3(x * 0.25, 0.22, 0.07), Vector3(x * 0.32, 0.48, 0.05), 0.09, Color("d89a9a"), 0, 0, 5, 0.01)
+			b.ball(Vector3(x * 0.09, -0.13, 0.3), Vector3(0.12, 0.09, 0.09), pale, 15)
+			for y: float in [-0.1, -0.16]: b.bar(Vector3(x * 0.14, y, 0.34), Vector3(x * 0.52, y * 1.6 + 0.08, 0.3), 0.011, Color("f0ece4"), 0, 0, 4)
+		b.ball(Vector3(0, -0.06, 0.36), Vector3(0.05, 0.035, 0.04), Color("d8788a"))
+		if i == 6: b.at(Vector3(-0.16, 0.06, 0.3), Vector3(80, 0, 0)).cyl(Vector3.ZERO, 0.12, 0.12, 0.04, Color("1a1a1e")).at().bar(Vector3(-0.4, 0.2, 0.14), Vector3(0.36, 0.2, 0.24), 0.02, Color("1a1a1e")) # the foreman's seen things
+		head.add_child(Kit.show(b.done()))
+		var up := Kit.Mesher.new()
+		var down := Kit.Mesher.new()
+		for x: float in [-1.0, 1.0]:
+			if i == 6 and x < 0.0: continue
+			up.ball(Vector3(x * 0.16, 0.05, 0.285), Vector3(0.105, 0.105, 0.05), Color("d8e86a"), 0, 0.25).ball(Vector3(x * 0.16, 0.05, 0.325), Vector3(0.05, 0.075, 0.03), Color("101012"))
+			down.bar(Vector3(x * 0.07, 0.04, 0.33), Vector3(x * 0.25, 0.04, 0.3), 0.018, Color("1a1a1e") if c.get_luminance() > 0.25 else Color("b0b0b0"), 0, 0, 5)
+		for q: Array in [["open", up], ["shut", down]]:
+			var e := Kit.show(q[1].done())
+			e.name = q[0]
+			head.add_child(e)
+		all.add_child(head)
+		return all
+
 	func _draw() -> void:
 		frame("THE CLOSING ARGUMENT", "Move the dot. Keep eight of them looking, and he'll keep talking.")
 		var o := area.position + Vector2(24, 60)
-		draw_rect(Rect2(o, Vector2(832, 420)), Color("5a3a28"))
-		for i in 14: draw_line(o + Vector2(i * 64, 0), o + Vector2(i * 64, 340), Color("4a2e20"), 4)
-		for line in 2:
-			for i in 6: _one(o, line * 6 + i)
-			draw_rect(Rect2(o + Vector2(0, 178 + line * 138), Vector2(832, 26)), Color("8a5a38")); draw_rect(Rect2(o + Vector2(0, 178 + line * 138), Vector2(832, 5)), Color("b07a50"))
+		if room == null: _jury()
+		for i in 12:
+			var k: float = care[i]
+			var to := (dot - seat(i)).limit_length(300.0) / 300.0
+			var head: Node3D = cats[i].get_node("head")
+			cats[i].position.y = Scenery.HIGH + cats[i].get_meta("y") - 0.32 * (1.0 - smoothstep(0.1, 0.45, k))
+			head.rotation = Vector3(to.y * 0.75 * k + 0.35 * (1.0 - k), to.x * 1.0 * k, 0.0)
+			head.get_node("open").visible = k >= 0.3
+			head.get_node("shut").visible = k < 0.3
+		room.again()
+		room.show(self, o)
+		for i in 12: if care[i] < 0.3: text(o + seat(i) + Vector2(26, -8 - fmod(t * 14.0 + i * 5, 18.0)), "z", 24, UI.TEXT, Kit.bold)
 		draw_circle(o + dot, 22, Color(1, 0.1, 0.1, 0.25)); draw_circle(o + dot, 9, Color("ff2a2a")); draw_circle(o + dot, 4, Color("ffd0d0"))
 		draw_rect(Rect2(o + Vector2(0, 346), Vector2(832, 74)), Color("14181c"))
 		middle(o + Vector2(416, 378), "\"%s\"" % SPEECH[mini(SPEECH.size() - 1, int(far * SPEECH.size()))], 24, UI.TEXT if awake() >= 5 else UI.DIM)
 		bar(o + Vector2(20, 394), 640, far, UI.GREEN if awake() >= 8 else UI.AMBER)
 		text(o + Vector2(676, 408), "%d of 12 care" % awake(), 22, UI.GREEN if awake() >= 8 else Color("ff9a6a"), Kit.bold)
 
-	func _one(o: Vector2, i: int) -> void:
-		var c: Color = FUR[i]
-		var k: float = care[i]
-		var p := o + seat(i) + Vector2(0, 26.0 * (1.0 - smoothstep(0.1, 0.45, k)))
-		var to := (o + dot - p).limit_length(1.0) if dot.distance_to(seat(i)) < 4.0 else (o + dot - p).normalized()
-		var at := p + to * 5.0 * k
-		draw_circle(p + Vector2(0, 40), 38, c.darkened(0.12))
-		for x: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([at + Vector2(x * 30, -8), at + Vector2(x * 27, -44), at + Vector2(x * 6, -24)]), c); draw_colored_polygon(PackedVector2Array([at + Vector2(x * 25, -14), at + Vector2(x * 24, -36), at + Vector2(x * 11, -23)]), Color("d89a9a"))
-		draw_circle(at, 32, c)
-		for x: float in [-12.0, 12.0]:
-			if i == 6 and x < 0.0: # the foreman's seen things
-				draw_circle(at + Vector2(x, -4), 9, Color("1a1a1e")); draw_line(at + Vector2(-30, -18), at + Vector2(30, -2), Color("1a1a1e"), 3)
-			elif k < 0.3: draw_line(at + Vector2(x - 7, -3), at + Vector2(x + 7, -3), Color("1a1a1e") if c.get_luminance() > 0.25 else Color("9a9a9a"), 3)
-			else:
-				draw_circle(at + Vector2(x, -4), 8.5, Color("d8e86a")); draw_circle(at + Vector2(x, -4) + to * 3.0, 3.0 + k * 3.0, Color("101012"))
-		draw_circle(at + Vector2(0, 8), 4, Color("d88a8a"))
-		for x: float in [-1.0, 1.0]:
-			for y: float in [6.0, 12.0]: draw_line(at + Vector2(x * 10, y), at + Vector2(x * 40, y - 3 + (y - 9) * 1.5), Color(1, 1, 1, 0.5), 1.5)
-		if k < 0.3: text(at + Vector2(26, -30 - fmod(t * 14.0 + i * 5, 18.0)), "z", 22, UI.DIM, Kit.bold)

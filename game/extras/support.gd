@@ -589,29 +589,55 @@ class Reverse extends Mini:
 		if sore <= 0.0: said = ["\"BACK. BACK. BACK.\"", "\"LEFT. NO. THE OTHER ONE. THE THIRD ONE.\"", "\"YOU ARE DOING VERY WELL. I THINK.\"", "\"WATCH OUT FOR THE CAPTAIN'S.\""][int(t / 3.0) % 4]
 		if at.x < 26.0: end(clampf(1.0 - bumps * 0.12, 0.25, 1.0), 1.0)
 
+	var lot: Scenery
+	var van: Node3D
+	var eye_: Node3D
+	var arms: Array[Node3D] = []
+
+	func _lot() -> void:
+		lot = Scenery.new(self, Vector2(840, 420), 0, {"tilt": 64.0, "dim": 0.75})
+		lot.ground(Color("6e6886"), 11, 3.0)
+		lot.m.box(lot.floor_at(6, 340), Vector3(0.6, 0.06, 1.6), Color("10142a"))
+		for i in 9: lot.m.box(lot.floor_at(20 + i * 100, 6), Vector3(0.6, 0.5, 0.5), Color("8a84a4"), 10).ball(lot.floor_at(20 + i * 100, 10) + Vector3(0, 0.26, 0), Vector3.ONE * 0.09, Color("6affc0"), 0, 1.5)
+		for i in PARKED.size():
+			var p: Vector3 = PARKED[i]
+			var z := p.z / 75.0
+			var c: Color = [Color("a48cc4"), Color("d8b04a"), Color("6ab0a0"), Color("c87a8a")][i]
+			lot.m.cyl(lot.floor_at(p.x, p.y), z * 0.6, z, 0.16, c.darkened(0.2), 10, 0, 24).cyl(lot.floor_at(p.x, p.y) + Vector3(0, 0.16, 0), z, z * 0.5, 0.16, c, 10, 0, 24).ball(lot.floor_at(p.x, p.y) + Vector3(0, 0.3, 0), Vector3(z * 0.5, 0.26, z * 0.5), Color("c8ecf4"), 0, 0.15, 7, 16)
+		var b := Kit.Mesher.new().soft(Vector3(-0.16, 0.42, 0), Vector3(1.14, 0.6, 0.52), 0.04, Color("e8e4dc")).soft(Vector3(0.58, 0.32, 0), Vector3(0.36, 0.42, 0.48), 0.06, Color("b83a2a")).box(Vector3(0.66, 0.46, 0), Vector3(0.14, 0.18, 0.4), Color("a8d0e0"))
+		for x: float in [-0.5, 0.52]: for z: float in [-0.24, 0.24]: b.at(Vector3(x, 0.12, z), Vector3(90, 0, 0)).cyl(Vector3(0, -0.04, 0), 0.12, 0.12, 0.08, Color("20202a")).at()
+		for z: float in [-0.18, 0.18]: b.box(Vector3(-0.74, 0.3, z), Vector3(0.05, 0.1, 0.1), Color("ff4a3a"), 0, 1.2)
+		van = lot.put(Kit.show(b.done()), Vector3.ZERO)
+		var him_ := Node3D.new() # he's leaning back, so that there's more to see of him
+		him_.add_child(Kit.show(Kit.Mesher.new().cyl(Vector3(0, -0.4, 0), 0.2, 0.3, 0.3, Color("7aa88c")).ball(Vector3.ZERO, Vector3(0.32, 0.34, 0.26), Color("7aa88c")).box(Vector3(0, 0.02, 0.2), Vector3(0.34, 0.3, 0.16), Color("ffd84a"), 0, 0.2).done()))
+		eye_ = Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * 0.19, Color("f8f4e8")).ball(Vector3(0, 0, 0.13), Vector3(0.09, 0.09, 0.08), Color("1a1420")).done())
+		eye_.position = Vector3(0, 0.44, 0.06)
+		him_.add_child(eye_)
+		for k in 4:
+			var arm := Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0.66, 0, 0), 0.055, Color("7aa88c"), 0, 0, 7).bar(Vector3(0.66, -0.02, 0), Vector3(0.94, 0.03, 0), 0.075, Color("ff8a3a") if k % 2 else Color("3ad87a"), 0, 1.0, 7).done())
+			arm.position.z = 0.12
+			him_.add_child(arm)
+			arms.append(arm)
+		lot.put(him_, lot.floor_at(80, 214) + Vector3(0, 0.3, 0)).rotation_degrees.x = -46.0
+
 	func _draw() -> void:
 		frame("MIND THE CAPTAIN'S", "%s or down to reverse. Steering's backwards." % Controls.key("use"))
 		var o_ := area.position + Vector2(20, 60)
-		draw_rect(Rect2(o_, Vector2(840, 420)), Color("5a566e"))
-		for i in 9: draw_line(o_ + Vector2(0, i * 52), o_ + Vector2(840, i * 52), Color(1, 1, 1, 0.04), 2)
-		draw_rect(Rect2(o_ + Vector2(0, 286), Vector2(26, 108)), Color("10142a"))
+		if lot == null: _lot()
+		var here := lot.floor_at(at.x, at.y)
+		van.position = here + Vector3(0, Scenery.HIGH, 0)
+		van.rotation.y = -face
+		eye_.rotation.y = -(at - Vector2(80, 180)).angle() + PI / 2.0
+		for k in 4: arms[k].rotation.z = -([-2.6, -0.5, 2.7, 0.5][k] + sin(t * (3.0 + k) + k * 1.7) * 0.7)
+		lot.again()
+		lot.show(self, o_)
 		for i in 4: draw_colored_polygon(PackedVector2Array([o_ + Vector2(100 - i * 22, 326), o_ + Vector2(100 - i * 22, 354), o_ + Vector2(86 - i * 22, 340)]), Color(UI.AMBER, 0.4 + 0.4 * sin(t * 5.0 + i)))
 		text(o_ + Vector2(34, 282), "THE RAMP", 17, UI.AMBER, Kit.bold)
 		for i in PARKED.size():
 			var p: Vector3 = PARKED[i]
 			var c := o_ + Vector2(p.x, p.y)
-			draw_circle(c, p.z, [Color("a48cc4"), Color("d8b04a"), Color("6ab0a0"), Color("c87a8a")][i]); draw_circle(c, p.z * 0.52, Color("d8f0f8")); draw_circle(c - Vector2(6, 6), p.z * 0.2, Color.WHITE)
-			for k in 8: draw_circle(c + Vector2.from_angle(k * TAU / 8 + t * 0.4) * p.z * 0.8, 3.5, Color("fff0a0"))
-			if i == 1: middle(c + Vector2(0, p.z + 18), "CAPTAIN", 15, UI.TEXT, Kit.bold)
-		draw_set_transform(o_ + at, face)
-		draw_rect(Rect2(-54, -19, 84, 38), Color("e8e4dc")); draw_rect(Rect2(30, -17, 26, 34), Color("b83a2a")); draw_rect(Rect2(46, -13, 6, 26), Color("a8d0e0"))
-		for k: float in [-15.0, 9.0]: draw_rect(Rect2(-57, k, 4, 7), Color("ff4a3a"))
-		draw_set_transform(Vector2.ZERO)
-		var gd := o_ + Vector2(80, 210) # him
-		draw_circle(gd, 24, Color("7aa88c")); draw_circle(gd - Vector2(0, 30), 13, Color("f8f4e8")); draw_circle(gd - Vector2(0, 30) + (at - Vector2(80, 180)).normalized() * 5, 6, Color("1a1420"))
-		for k in 4:
-			var a := [-2.6, -0.5, 2.7, 0.5][k] + sin(t * (3.0 + k) + k * 1.7) * 0.7 as float
-			draw_line(gd, gd + Vector2.from_angle(a) * 50, Color("7aa88c"), 8); draw_circle(gd + Vector2.from_angle(a) * 54, 8, Color("ff8a3a") if k % 2 else Color("3ad87a"))
+			for k in 8: draw_circle(c + Vector2.from_angle(k * TAU / 8 + t * 0.4) * p.z * 0.84 * Vector2(1.0, 0.9), 3.5, Color("fff0a0"))
+			if i == 1: middle(c + Vector2(0, p.z + 22), "CAPTAIN", 20, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(o_ + Vector2(0, 388), Vector2(840, 32)), Color(0, 0, 0, 0.6)); middle(o_ + Vector2(420, 411), said, 20, Color("b8f0a0"), Kit.bold)
 
 

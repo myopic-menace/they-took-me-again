@@ -88,28 +88,34 @@ class SevenOClock extends Turns.Desk:
 			wait -= dt
 			if wait <= 0.0: going = 0.01
 
+	var rooms: Array[Scenery] = []
+
+	func _room(on: bool) -> void:
+		var o := {"dim": 0.62} if on else {"dim": 0.3, "night": true}
+		var s := Scenery.new(self, Vector2(400, 376), 300, o)
+		s.wall(Color("a89a78") if on else Color("6a6c88"), 8, Color("6a4a34")).ground(Color("7a5a40"), 1)
+		s.panel(Rect2(150, 60, 110, 110), Color("e8e0cc"), 0, 0.05).panel(Rect2(158, 68, 94, 94), Color("2a3458"), 0, 0.07, 0.1)
+		s.panel(Rect2(286, 70, 76, 96), Color("c8b088"), 0, 0.03)
+		for i in 3: s.panel(Rect2(296, 80 + i * 26, 56 - i * 9, 14), [Color("e8e0cc"), Color("d86a5a"), Color("8ab0c0")][i], 0, 0.05)
+		s.m.bar(s.wall_at(200, -4, 0.7), s.wall_at(200, 30, 0.7), 0.012, Color("2a2a30")).ball(s.wall_at(200, 40, 0.7), Vector3.ONE * 0.13, Color("fff0b0") if on else Color("8a8a94"), 0, 1.6 if on else 0.0)
+		s.m.box(s.wall_at(22, 236, 0.5), Vector3(0.12, 1.7, 1.1), Color("5a3a28"), 1).soft(s.wall_at(80, 226, 0.45), Vector3(0.9, 0.5, 0.7), 0.16, Color("e8e4dc"), 15)
+		s.prop("rug", 250, 344, {}, 0.0, 0.8)
+		rooms.append(s)
+		s = Scenery.new(self, Vector2(400, 376), 300, o.merged({"clear": true}))
+		s.m.box(s.wall_at(145, 296, 0.9), Vector3(3.2, 0.3, 1.2), Color("5a3a28"), 1).soft(s.wall_at(148, 262, 0.9), Vector3(3.1, 0.62, 1.24), 0.16, Color("c04a3a"), 16).box(s.wall_at(262, 288, 1.4), Vector3(0.12, 1.1, 0.12), Color("5a3a28"), 1)
+		s.m.box(s.wall_at(330, 306, 0.8), Vector3(1.4, 0.8, 0.7), Color("6a4a34"), 1).box(s.wall_at(330, 274, 0.8), Vector3(1.55, 0.07, 0.8), Color("8a6444"), 1).box(s.wall_at(330, 296, 1.17), Vector3(1.2, 0.3, 0.04), Color("7a5a40"), 1)
+		rooms.append(s)
+
 	func _draw() -> void:
 		frame(o.title, "" if lit >= 0.0 else "%s: %s     when it rings" % [Controls.key("use"), "the LIGHT" if ring == 3 else "snooze"])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(400, 376)) # his room
 		var on := lit >= 0.0
-		draw_rect(r, Color("8a7a58") if on else Color("1a2030"))
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(400, 76)), Color("6a4a34") if on else Color("141824"))
-		draw_rect(Rect2(r.position + Vector2(20, 214), Vector2(250, 100)), Color("c04a3a") if on else Color("3a2436")) # him, under it
+		if rooms.is_empty(): for q in 2: _room(q == 1)
+		rooms[int(on) * 2].show(self, r.position)
 		var up := 0.0 if not on else minf(1.0, lit * 2.0)
-		draw_circle(r.position + Vector2(70, 206 - up * 26), 27, Color("e8c4a0") if on else Color("5a5464"))
-		draw_circle(r.position + Vector2(74, 220 - up * 26), 20, Color("6a4a30") if on else Color("2c2834"))
-		draw_rect(Rect2(r.position + Vector2(38, 184 - up * 26), Vector2(64, 5)), Color("3a3430") if on else Color("0e1018"))
-		draw_rect(Rect2(r.position + Vector2(50, 164 - up * 26), Vector2(40, 21)), Color("3a3430") if on else Color("0e1018"))
-		if not on and going <= 0.0 and fmod(t, 1.6) < 1.0: draw_string(Kit.hand, r.position + Vector2(112, 170), "zzz", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("8a94b0"))
-		draw_line(r.position + Vector2(200, 0), r.position + Vector2(200, 46), Color("5a5464"), 3)
-		draw_circle(r.position + Vector2(200, 58), 15, Color("fff0b0") if on else Color("4a4a56"))
-		for x: float in [66.0, 84.0]: # and his eyes, one way or the other
-			var y := r.position + Vector2(x, 204 - up * 26)
-			if on:
-				draw_circle(y, 5, Color.WHITE)
-				draw_circle(y + Vector2(1, 1), 2.4, INK)
-			else: draw_line(y - Vector2(5, 0), y + Vector2(5, 0), Color("2c2834"), 2)
-		draw_rect(Rect2(r.position + Vector2(278, 278), Vector2(104, 60)), Color("5a4030") if on else Color("1e1a28"))
+		Dolls.bust(self, "Norb", r.position + Vector2(82, 204 - up * 34), 24.0, {"tint": Color.WHITE if on else Color(0.34, 0.37, 0.56), "lids": 0.0 if on else 1.0, "tip": -0.14 * (1.0 - up), "clip": r})
+		rooms[int(on) * 2 + 1].show(self, r.position)
+		if not on and going <= 0.0 and fmod(t, 1.6) < 1.0: draw_string(Kit.hand, r.position + Vector2(128, 160), "zzz", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("a8b2d0"))
 		var k := Rect2(r.position + Vector2(272, 220), Vector2(116, 56)) # the clock
 		if going > 0.0: k.position += Vector2(sin(t * 60.0) * 3.0, 0)
 		draw_rect(k, Color("3a1a1a"))

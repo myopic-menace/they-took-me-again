@@ -586,20 +586,22 @@ class Sample extends Turns.Desk:
 
 	func voice() -> Vector2: return Vector2(lane().position.x + 70, lane().end.y - 24 - y * 252.0)
 
+	var wall: Scenery
+
 	func _draw() -> void:
 		frame(o.title, ("Hold %s to breathe in" if not talking else "%s: hold it to push your voice DOWN") % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 320))
 		var a := r.position
-		draw_rect(r, Color("7c94a0"))
-		draw_rect(Rect2(a, Vector2(280, 320)), Color("a88a74")) # around the back of the store
-		for i in 10: draw_line(a + Vector2(0, i * 28), a + Vector2(280, i * 28), Color("947862"), 2)
-		draw_rect(Rect2(a + Vector2(0, 278), Vector2(840, 42)), Color("6a6c68"))
 		var p := Rect2(a + Vector2(18, 128), Vector2(74, 156)) # the least happy smiley face there is
-		draw_rect(p, Color("d8c83a"))
-		draw_rect(Rect2(p.position + Vector2(8, 10), Vector2(58, 30)), Color("22282a"))
+		if wall == null: # around the back of the store
+			wall = Scenery.new(self, Vector2(840, 320), 270, {"tilt": 14.0, "sky": Looker.sky(Color("7c94a0"))})
+			wall.wall(Color("a88a74"), 2).ground(Looker.ground(Color("6a6c68"), 0.6), 7)
+			wall.m.box(wall.wall_at(55, 206, 0.22), Vector3(0.99, 2.1, 0.44), Color("d8c83a")).box(wall.wall_at(55, 153, 0.45), Vector3(0.78, 0.42, 0.04), Color("22282a"))
+			wall.m.at(wall.wall_at(55, 212, 0.44), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.33, 0.33, 0.05, Color("f4e468"), 0, 0, 20).at()
+			wall.prop("bags", 250, 284)
+		wall.show(self, a)
 		middle(p.position + Vector2(37, 34), "4", 26, UI.AMBER, Kit.pc)
 		var f := p.position + Vector2(37, 84)
-		draw_circle(f, 24, Color("f4e468"))
 		for q: float in [-8.0, 8.0]: draw_circle(f + Vector2(q, -5), 3, Color("20202a"))
 		draw_line(f + Vector2(-9, 9), f + Vector2(9, 9), Color("20202a"), 3)
 		var foot := a + Vector2(178, 296 - up * 96.0 + sin(t * 2.4) * 5.0 * up)

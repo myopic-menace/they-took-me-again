@@ -139,7 +139,17 @@ static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictio
 		for q: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 1)]:
 			at.append(foot + Vector2(q.x * size.x / 2 * u, (q.y * size.y - top) * u).rotated(tip))
 		var flip := face < 0.0
-		c.draw_polygon(at, PackedColorArray([tint]), PackedVector2Array([Vector2(int(flip), 0), Vector2(int(not flip), 0), Vector2(int(not flip), 1), Vector2(int(flip), 1)]), d[2])
+		var uvs := PackedVector2Array([Vector2(int(flip), 0), Vector2(int(not flip), 0), Vector2(int(not flip), 1), Vector2(int(flip), 1)])
+		if o.has("clip"):
+			var r: Rect2 = o.clip
+			var cut := Geometry2D.intersect_polygons(at, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]))
+			if cut.is_empty(): return
+			at = cut[0]
+			uvs.clear()
+			for q: Vector2 in at:
+				var w := (q - foot).rotated(-tip) / u / size + Vector2(0.5, top / size.y)
+				uvs.append(Vector2(1.0 - w.x if flip else w.x, w.y))
+		c.draw_polygon(at, PackedColorArray([tint]), uvs, d[2])
 
 
 ## A whole scene that's been set up with SpyGames.world and stand, in dots like the rest of the game.

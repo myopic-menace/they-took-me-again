@@ -79,18 +79,29 @@ class Pies extends HandsOn.Hands:
 
 	func _card(i: int) -> Rect2: return Rect2(pic().position + Vector2(150 + i * 190, 300), Vector2(160, 62))
 
+	var freezer: Scenery
+
+	func _shelves() -> void:
+		freezer = Scenery.new(self, Vector2(840, 374), 366, {"tilt": 16.0})
+		freezer.wall(Color("dfe8ee"), 14).ground(Color("9aa8b0"), 14)
+		for x: float in [12.0, 828.0]: freezer.m.box(freezer.wall_at(x, 190, 0.35), Vector3(0.12, 5.0, 0.7), Color("8a98a4"))
+		for row in 4:
+			freezer.m.box(freezer.wall_at(420, 88 + row * 62, 0.35), Vector3(10.9, 0.06, 0.66), Color("a8b4be"))
+			for i in 10:
+				var at := freezer.wall_at(74 + i * 77, 84 + row * 62, 0.42)
+				freezer.m.cyl(at, 0.2, 0.29, 0.13, Color("8a9298"), 0, 0, 14).ball(at + Vector3(0, 0.13, 0), Vector3(0.27, 0.11, 0.24), Color("d8a050"))
+				for k in 3: freezer.m.box(at + Vector3((k - 1) * 0.11, 0.225 - absi(k - 1) * 0.02, 0.06), Vector3(0.03, 0.03, 0.12), Color("8a4a24"))
+
 	func _draw() -> void:
 		frame("FORTY PIES", "Which number was he on?   %s Pick   %s That one" % [Controls.key("move"), Controls.key("use")] if asked else "Remember where he's got to. She isn't going to stop.")
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("c8d4dc"))
-		draw_rect(Rect2(a + Vector2(20, 0), Vector2(800, 374)), Color("e6eef2"))
+		if freezer == null: _shelves()
+		freezer.show(self, a)
 		for i in 40:
 			var q := a + Vector2(74 + (i % 10) * 77, 74 + (i / 10) * 62)
-			if i % 10 == 0: draw_rect(Rect2(a + Vector2(24, q.y - a.y + 10), Vector2(792, 6)), Color("9aa8b4"))
 			var now_ := i == int(n) - 1 and not ended
-			if now_: draw_circle(q + Vector2(0, -8), 33, Color(1.0, 0.8, 0.3, 0.55))
-			Net.Pic.hat(self, q + Vector2(0, 5), 0.55, "pie", Color.WHITE)
+			if now_: draw_arc(q + Vector2(0, -8), 33, 0, TAU, 28, UI.AMBER, 5)
 			if i < int(n): draw_polyline([q + Vector2(6, -2), q + Vector2(13, 6), q + Vector2(26, -14)], Color("2a8a4a"), 5)
 		if not asked and not ended and rest <= 0.0:
 			var q := a + Vector2(74 + ((int(n) - 1) % 10) * 77, 74 + ((maxi(1, int(n)) - 1) / 10) * 62)
