@@ -499,22 +499,33 @@ class Comment extends Mini:
 			Sound.play("win")
 			end(1.0 - strikes * 0.15, 1.0)
 
+	var stage_: Scenery
+	var table: Scenery # with a cloth on it, and it's in front of them
+
+	func _stage() -> void:
+		stage_ = Scenery.new(self, Vector2(876, 340), 180, {"dim": 0.6})
+		stage_.wall(Color("5a4a6e")).ground(Color("9a6c48"), 1)
+		for i in 30: stage_.m.cyl(stage_.wall_at(i * 30.5, 186, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 2.9, Color("6e5a88").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		stage_.m.box(stage_.floor_at(438, 300) + Vector3(0, 0.1, 0), Vector3(12, 0.5, 5.0), Color("5a4e66"), 4) # and it's dark down here
+		table = Scenery.new(self, Vector2(420, 110), 30, {"clear": true, "dim": 0.8})
+		table.m.box(table.floor_at(210, 26) + Vector3(0, -0.04, 0), Vector3(5.2, 0.08, 0.6), Color("34487e"), 15)
+		for i in 26: table.m.cyl(table.floor_at(18 + i * 15.4, 34) + Vector3(0, -1.12, 0), 0.13, 0.11, 1.1, Color("2a3a6a").lightened(0.03 * (i % 2)), 15, 0, 7)
+		for x: float in [70.0, 350.0]: table.m.cyl(table.floor_at(x, 26), 0.05, 0.06, 0.16, Color("c8dce8")) # a glass of water each
+
 	func _draw() -> void:
 		frame("MORE OF A COMMENT", "Hold %s to talk. Let go before she looks up." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 262)), Color("4a3f56"))
-		draw_rect(Rect2(a + Vector2(2, 250), Vector2(876, 70)), Color("6a4a34"))
-		draw_rect(Rect2(a + Vector2(250, 214), Vector2(380, 84)), Color("2a3a6a"))
-		middle(a + Vector2(440, 266), "QUASAR: THE LOST EPISODE", 24, Color("ffe08a"), Kit.bold)
+		if stage_ == null: _stage()
+		stage_.show(self, a + Vector2(2, 58))
 		_quill(a + Vector2(440, 214))
 		for q: Array in [[300, "Rex"], [580, "Vic"]]: # the panel, wishing it was over
 			var look: Dictionary = Cast.look("Rex Verity") if q[1] == "Rex" else Dolls.stranger(Color("6a7a5a"), Color("e0b090"), Color("c8c4bc"))
 			Dolls.bust(self, look, a + Vector2(q[0], 150), 27.0, {"face": 0.5 if q[0] < 400 else -0.5, "clip": Rect2(a + Vector2(2, 58), Vector2(876, 156))})
-		draw_rect(Rect2(a + Vector2(250, 214), Vector2(130, 84)), Color("2a3a6a")); draw_rect(Rect2(a + Vector2(500, 214), Vector2(130, 84)), Color("2a3a6a"))
+		table.show(self, a + Vector2(230, 194))
 		middle(a + Vector2(440, 266), "QUASAR: THE LOST EPISODE", 24, Color("ffe08a"), Kit.bold)
 		for i in 12: # the backs of heads
 			var x := 44.0 + i * 72.0
-			if absf(x - 440) > 60: draw_circle(a + Vector2(x, 338 + (i % 3) * 6), 24, Color("241f2a")); draw_rect(Rect2(a + Vector2(x - 34, 352 + (i % 3) * 6), Vector2(68, 20)), Color("241f2a"))
+			if absf(x - 440) > 60: draw_circle(a + Vector2(x, 338 + (i % 3) * 6), 24, Color("100d14")); draw_rect(Rect2(a + Vector2(x - 34, 352 + (i % 3) * 6), Vector2(68, 20)), Color("100d14"))
 		ConGames.norb(self, a + Vector2(440, 398), 0.9)
 		draw_line(a + Vector2(476, 392), a + Vector2(466, 306), Color("a8a8b0"), 5); draw_circle(a + Vector2(466, 304), 9, Color("3a3a42"))
 		var box := Rect2(a + Vector2(30, 372), Vector2(820, 96))

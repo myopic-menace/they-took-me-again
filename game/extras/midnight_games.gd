@@ -77,19 +77,35 @@ class Doors extends Mini:
 			Sound.play("bad")
 			end(0.0, 0.7)
 
+	var store: Scenery
+	var shelves: Array[Node3D] = []
+
+	func _store() -> void:
+		store = Scenery.new(self, Vector2(876, 420), 276, {"dim": 0.95})
+		store.wall(Color("d8d4c8"), 0, Color("8a8a84")).ground(Color("b8b8ac"))
+		for i in 12:
+			var b := Kit.Mesher.new().box(Vector3(0, 1.35, -0.1), Vector3(2.0, 2.7, 0.06), Color("7a8090"))
+			for x: float in [-1.0, 1.0]: b.box(Vector3(x, 1.35, 0.1), Vector3(0.05, 2.7, 0.46), Color("5a6070"))
+			for y in 4: b.box(Vector3(0, 0.08 + y * 0.84, 0.1), Vector3(2.0, 0.07, 0.46), Color("8a90a0"))
+			for y in 3:
+				for k in 5:
+					var c := Color.from_hsv(fmod((i * 5 + y * 3 + k) * 0.17, 1.0), 0.5, 0.82)
+					var at_ := Vector3(-0.76 + k * 0.38, 0.12 + y * 0.84, 0.14)
+					if (i + y) % 3 == 0: b.cyl(at_, 0.13, 0.13, 0.42, c).cyl(at_ + Vector3(0, 0.12, 0), 0.134, 0.134, 0.16, Color("f0ece0"))
+					elif (i + y) % 3 == 1: b.box(at_ + Vector3(0, 0.29, 0), Vector3(0.3, 0.58, 0.18), c).box(at_ + Vector3(0, 0.36, 0.092), Vector3(0.2, 0.16, 0.01), Color("f0ece0"))
+					else: b.cyl(at_, 0.12, 0.12, 0.34, c, 0, 0, 9).cyl(at_ + Vector3(0, 0.34, 0), 0.12, 0.04, 0.12, c, 0, 0, 9).cyl(at_ + Vector3(0, 0.46, 0), 0.045, 0.045, 0.07, Color("f0ece0"), 0, 0, 7)
+			shelves.append(store.put(Kit.show(b.done()), Vector3.ZERO))
+
 	func _draw() -> void:
 		frame("WALK. DON'T RUN", "Hold %s to hurry. Let go before Clyde looks." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("d8d4c8")); draw_rect(Rect2(a + Vector2(2, 350), Vector2(876, 128)), Color("a8a89c"))
+		if store == null: _store()
 		for i in 12: # the shelves, going by
 			var sx := fposmod(i * 176.0 - x * 2600.0, 2112.0) - 176.0
-			var l := maxf(sx, 2.0); var r := minf(sx + 150.0, 878.0)
-			if r <= l: continue
-			draw_rect(Rect2(a + Vector2(l, 150), Vector2(r - l, 200)), Color("6a7080"))
-			for y in 3:
-				for k in 5:
-					var bx := sx + 8 + k * 28
-					if bx > 4.0 and bx + 22 < 876.0: draw_rect(Rect2(a + Vector2(bx, 164 + y * 62), Vector2(22, 40)), Color.from_hsv(fmod((i * 5 + y * 3 + k) * 0.17, 1.0), 0.45, 0.8))
+			shelves[i].position = store.floor_at(sx + 73, 292) + Vector3(0, Scenery.HIGH, 0)
+			shelves[i].visible = sx < 890.0
+		store.again()
+		store.show(self, a + Vector2(2, 58))
 		for i in 11: draw_line(a + Vector2(maxf(fposmod(i * 88.0 - x * 2600.0, 968.0) - 88.0, 2.0), 414), a + Vector2(clampf(fposmod(i * 88.0 - x * 2600.0, 968.0) - 44.0, 2.0, 878.0), 414), Color("98988c"), 3)
 		var c := a + Vector2(690, 446) # Clyde
 		var eyes := [1.0, 1.0, -1.0][look] as float

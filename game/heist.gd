@@ -395,16 +395,23 @@ class Rope extends Mini:
 			Sound.play("thud", -4.0)
 			end(clampf(1.0 - seen * 0.12, 0.3, 1.0), 0.6)
 
+	var hall: Scenery
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(840, 420), 366, {"night": true, "dim": 0.5})
+		hall.wall(Color("5a6478"), 8, Color("8a6a4a")).ground(Color("8a6a5a"), 1)
+		hall.m.box(hall.wall_at(420, 300, 0.03), Vector3(11.8, 0.08, 0.06), Color("8a6a4a"))
+		for i in 4: # what they've got on the walls
+			hall.panel(Rect2(50 + i * 212, 120, 100, 130), Color("c89a48"), 0, 0.1).panel(Rect2(60 + i * 212, 130, 80, 110), [Color("4a6a8a"), Color("7a4a5e"), Color("4a7a54"), Color("8a7848")][i], 0, 0.13)
+			var c := hall.wall_at(100 + i * 212, 200, 0.14)
+			hall.m.ball(c, Vector3(0.23, 0.27, 0.04), [Color("e0b090"), Color("a87a58"), Color("c89a78"), Color("e8c0a0")][i]).box(c + Vector3(0, -0.42, -0.005), Vector3(0.74, 0.32, 0.02), Color("2a2830"))
+			hall.m.box(c + Vector3(0, 0.2, 0.04), Vector3(0.72, 0.07, 0.03), Color("1a1a20")).box(c + Vector3(0, 0.36, 0.04), Vector3(0.4, 0.27, 0.03), Color("1a1a20"))
+
 	func _draw() -> void:
 		frame("THE SKYLIGHT", "Hold %s to go down. Let go when the light comes around." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("141a26"))
-		for i in 4: # what they've got on the walls
-			draw_rect(Rect2(r.position + Vector2(50 + i * 212, 120), Vector2(100, 130)), Color("3a3020")); draw_rect(Rect2(r.position + Vector2(58 + i * 212, 128), Vector2(84, 114)), [Color("2a3a4a"), Color("3a2a34"), Color("2a3a2c"), Color("3a3426")][i])
-			var c := r.position + Vector2(100 + i * 212, 190)
-			draw_circle(c, 18, Color("5a4a40")); draw_rect(Rect2(c + Vector2(-26, -20), Vector2(52, 5)), Color("1a1a20")); draw_rect(Rect2(c + Vector2(-14, -36), Vector2(28, 17)), Color("1a1a20"))
-		draw_rect(Rect2(r.position + Vector2(0, 372), Vector2(840, 48)), Color("2a2430"))
-		for i in range(1, 14): draw_line(r.position + Vector2(i * 62, 372), r.position + Vector2(i * 62 - 30, 420), Color("201c26"), 3)
+		if hall == null: _hall()
+		hall.show(self, r.position)
 		draw_colored_polygon(PackedVector2Array([r.position + Vector2(340, 0), r.position + Vector2(500, 0), r.position + Vector2(620, 372), r.position + Vector2(220, 372)]), Color("8ab0e0", 0.07))
 		draw_rect(Rect2(r.position + Vector2(330, 0), Vector2(180, 14)), Color("4a5a6a"))
 		var x := r.position.x + 420 + sin(t * 1.4) * (6 + v * 90)

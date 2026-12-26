@@ -546,21 +546,33 @@ class Strut extends Mini:
 				i += 1
 				return
 
+	var hall: Scenery
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(840, 420), 116, {"dim": 0.55})
+		hall.wall(Color("3a2a52")).ground(Color("2a2238"), 4)
+		for i in 29: hall.m.cyl(hall.wall_at(i * 30.0, 122, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 2.2, Color("5a3a78").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		hall.panel(Rect2(376, 20, 88, 102), Color("0c0a12"), 0, 0.5)
+		var up := Vector3(0, 0.3, 0)
+		var q := [hall.floor_at(370, 148) + up, hall.floor_at(470, 148) + up, hall.floor_at(636, 460) + up, hall.floor_at(204, 460) + up]
+		hall.m.quad(q[3], q[2], q[1], q[0], Color("fbf8ff"), 1)
+		hall.m.quad(q[3] - up, q[3], q[0], q[0] - up, Color("8a80a0")).quad(q[2], q[2] - up, q[1] - up, q[1], Color("8a80a0"))
+
 	func _draw() -> void:
 		frame("THE RUNWAY", "Press the way it points, when it lands in the ring.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("14101e"))
+		if hall == null: _hall()
+		hall.show(self, r.position)
 		for k in 5: draw_colored_polygon(PackedVector2Array([r.position + Vector2(100 + k * 160, 0), r.position + Vector2(130 + k * 160, 0), r.position + Vector2(420 + (k - 2) * 60 + 90, 330), r.position + Vector2(420 + (k - 2) * 60 - 90, 330)]), Color("fff0c8", 0.05 + 0.03 * sin(t * 2.0 + k)))
 		var f := r.position + Vector2(420, 0)
-		draw_colored_polygon(PackedVector2Array([f + Vector2(-50, 120), f + Vector2(50, 120), f + Vector2(210, 420), f + Vector2(-210, 420)]), Color("e8e4ee"))
 		for k in 8: # lights down both sides
 			var z := pow(fposmod(k / 8.0 + t * 0.12, 1.0), 2.0)
 			for x: float in [-1.0, 1.0]: draw_circle(f + Vector2(x * (50 + 160 * z), 120 + 300 * z), 3 + 7 * z, Color("fff4a0"))
 		for k in 12: # everybody
 			var x := -400.0 + k * 44.0 if k < 6 else 180.0 + (k - 6) * 44.0
 			var y := 318.0 + (k * 37 % 5) * 12 - (absf(sin(t * 9.0 + k)) * 16 if cheer > 0.0 else 0.0)
-			draw_circle(f + Vector2(x, y), 17, Color("2c2438")); draw_circle(f + Vector2(x, y - 14), 16 + k % 3 * 4, Color("3a3048")); draw_rect(Rect2(f + Vector2(x - 24, y + 12), Vector2(48, maxf(4.0, 408.0 - y))), Color("2c2438"))
-			if cheer > 0.0: draw_line(f + Vector2(x + 18, y + 20), f + Vector2(x + 26, y - 30), Color("2c2438"), 9)
+			draw_circle(f + Vector2(x, y), 17, Color("0f0b16")); draw_circle(f + Vector2(x, y - 14), 16 + k % 3 * 4, Color("16111f")); draw_rect(Rect2(f + Vector2(x - 24, y + 12), Vector2(48, maxf(4.0, 408.0 - y))), Color("0f0b16"))
+			if cheer > 0.0: draw_line(f + Vector2(x + 18, y + 20), f + Vector2(x + 26, y - 30), Color("0f0b16"), 9)
 		var c := f + Vector2(sin(t * 5.4) * 9, 250)
 		draw_set_transform(c, sin(t * 5.4) * 0.05, Vector2.ONE * (0.78 + 0.35 * clampf(t / at(CUES.size()), 0, 1)))
 		var p := pose if hold > 0.0 else -1

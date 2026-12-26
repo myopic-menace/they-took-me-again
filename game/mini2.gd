@@ -920,8 +920,8 @@ class Claw extends Mini:
 			draw_circle(o_ + Vector2(60 + fmod(i * 97.0, 764.0), 96 + fmod(i * 61.0, 250.0)), 1.5 + i % 3 * 0.6, Color(1, 0.9, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
 		middle(o_ + Vector2(95, 454), "PRIZES", 18, Color("ffe88a"), Kit.bold)
 		for i in goes: # the tokens he's got left
-			draw_circle(o_ + Vector2(822 - i * 28, 98), 11, Color("e0b040"))
-			draw_circle(o_ + Vector2(822 - i * 28, 98), 7, Color("f8d878"))
+			draw_circle(o_ + Vector2(806 - i * 28, 98), 11, Color("e0b040"))
+			draw_circle(o_ + Vector2(806 - i * 28, 98), 7, Color("f8d878"))
 		if state == 0 and not ended: bar(o_ + Vector2(56, 88), 150, clampf(clock / token(), 0.0, 1.0), UI.GREEN if clock > 3.0 else Color("ff6a5a"))
 		var hang := o_ + Vector2(x, 70)
 		var c := o_ + Vector2(tip(), 128 + y) if state != 1 else o_ + Vector2(drop, 128 + y)

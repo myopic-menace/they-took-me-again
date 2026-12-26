@@ -159,16 +159,22 @@ class Hold extends Turns.Desk:
 		Sound.play("clue", -4.0)
 		end(1.0 if let == 0 else 0.7, 4.0)
 
+	var walk_: Scenery
+
+	func _outside() -> void: # the Sheriff's, and the corner of it
+		walk_ = Scenery.new(self, Vector2(848, 376), 290, {"sky": Looker.sky(Color("8ab4c4")), "night": Looker.dark()})
+		walk_.ground(Looker.ground(Color("a4a49c")), 13, 1.2)
+		var c := walk_.floor_at(345, 290)
+		walk_.m.box(c + Vector3(0, 2.4, -0.5), Vector3(702 / 75.0, 4.8, 1.0), Color("b8a688"), 2).box(c + Vector3(0, 0.16, 0.02), Vector3(706 / 75.0, 0.32, 0.06), Color("8a7c64"), 13)
+		walk_.m.box(c + Vector3(-0.6, 2.35, 0.02), Vector3(1.5, 1.2, 0.08), Color("e8e0cc")).box(c + Vector3(-0.6, 2.35, 0.05), Vector3(1.32, 1.02, 0.06), Color("3a5264"))
+		for i in 5: walk_.m.bar(c + Vector3(-1.1 + i * 0.25, 1.84, 0.12), c + Vector3(-1.1 + i * 0.25, 2.86, 0.12), 0.022, Color("4a4a4e"))
+		for i in 2: walk_.prop("bush", 770 + i * 60, 282 - i * 8, {}, i * 60.0, 1.2)
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "Hold %s, and don't let go" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("a89a80")) # the Sheriff's, and the corner of it
-		for y in 9:
-			for x in 9: draw_rect(Rect2(r.position + Vector2(x * 96 + (48 if y % 2 else 0) - 48, y * 32), Vector2(92, 28)).intersection(Rect2(r.position, Vector2(700, 290))), Color("b8aa8e") if (x * 7 + y * 3) % 4 else Color("a08e70"))
-		draw_rect(Rect2(r.position + Vector2(700, 0), Vector2(148, 290)), Color("8ab4c4"))
-		draw_rect(Rect2(r.position + Vector2(690, 0), Vector2(14, 290)), Color("6e6048"))
-		draw_rect(Rect2(r.position + Vector2(0, 290), Vector2(848, 86)), Color("8a8a86"))
-		for i in 7: draw_line(r.position + Vector2(i * 130 + 40, 290), r.position + Vector2(i * 130 + 20, 376), Color("74746e"), 3)
+		if walk_ == null: _outside()
+		walk_.show(self, r.position)
 		var pull := sin(tug * 30.0) * 16.0 * tug
 		var hand := r.position + Vector2(212 + pull, 236)
 		if not hold and began and not done: hand += Vector2(sin(t * 22.0) * 22.0, 46) # after it
