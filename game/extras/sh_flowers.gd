@@ -218,4 +218,4 @@ class Say extends ShJob:
 			if wait > 0.0 and ShFlowers.KINDS[i][0] in q[2]: draw_rect(b, UI.AMBER, false, 5)
 		ring(box_(at_))
 		if said != "": words(Rect2(36, 446, 808, 46), said, 21, OK if fine else NO, Kit.hand)
-		else: words(Rect2(36, 452, 808, 30), "%d in the bunch. Up to three." % picked.size() if picked else "What do they mean?", 19, UI.DIM, Kit.hand)
+		else: words(Rect2(36, 446, 808, 46), "%d in the bunch. Up to three." % picked.size() if picked else "What do they mean?", 24, UI.TEXT, Kit.hand)

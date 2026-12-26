@@ -400,7 +400,7 @@ class Pass extends Mini:
 		if part >= 2: _miss(a + Vector2(miss_x, 176 + 70.0 * smoothstep(2.4, 4.0, stage_t)))
 		if doing == Doing.LOOK and n < 3: draw_colored_polygon(PackedVector2Array([a + Vector2(522, 120), a + Vector2(0, 330), a + Vector2(832, 330)]), Color(1, 0.85, 0.5, 0.16 if not on else 0.4))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
-		if told > 0.0: middle(a + Vector2(416, 394), CAUGHT[n] if caught == 1 else CAUGHT[3], 23, Color("ffb08a"), Kit.hand)
+		if told > 0.0: middle(a + Vector2(416, 394), CAUGHT[n] if caught == 1 else CAUGHT[3], fit(Kit.hand, CAUGHT[n] if caught == 1 else CAUGHT[3], 23, 800), Color("ffb08a"), Kit.hand)
 		elif sent > 0.0: middle(a + Vector2(416, 394), "%s's got it." % ["Brad", "Officer Tweed", "The man with the ladder", "Steve"][n], 24, UI.GREEN, Kit.hand)
 		elif n == 3: middle(a + Vector2(416, 394), OVER_HERE[part], 24, UI.TEXT if part < 4 else UI.GREEN, Kit.hand)
 		else: middle(a + Vector2(416, 394), ["\"%s\"" % NOTES[n][0], "The chalk's stopped...", "She's looking."][doing], 24, [UI.TEXT, Color("ffe08a"), Color("ff7a5a")][doing], Kit.hand)

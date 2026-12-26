@@ -63,7 +63,7 @@ static func test(_s: Story, bad: Callable) -> void:
 
 # ================================================================ one hand on somebody
 class Still extends ShJob:
-	const OOPS := ["No. NO. That's the opposite.", "That's what a dog would want.", "They all think I'm the patient.", "Wrong. There's fur on the ceiling."]
+	const OOPS := ["No. NO. That's the opposite.", "That's what a dog would want.", "They all think I'm the patient.", "Wrong. I'm on top of the cupboard now."]
 	const ACTS := ["g_up", "g_right", "g_down", "g_left"]
 	var them: Array = []
 	var card := true # still reading what they're like
