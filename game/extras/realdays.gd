@@ -351,6 +351,7 @@ static func _over(p: Place, n: Node3D) -> void:
 ## It lies on whatever faces up. (world.gdshader)
 static func _snow(p: Place, on: bool) -> void:
 	p.snow = on
+	Seasons.water(p)
 	if on:
 		if p._white == null: p._white = _open_air(p)
 		var f := Places11.Flakes.new()

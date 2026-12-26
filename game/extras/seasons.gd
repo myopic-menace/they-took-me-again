@@ -120,6 +120,9 @@ static func at() -> float: return hold if hold >= 0.0 else fposmod(START + float
 static func white(p: Place) -> bool: return p.snow or here(p) and _of(SNOW, at()) >= 0.35
 ## And whether there is out there, wherever he is himself.
 static func snowed() -> bool: return _of(SNOW, at()) >= 0.35
+## The sprinkler's off in the snow. She's got the snow blower out.
+static func water(p: Place) -> void:
+	if p.has_meta("water"): (p.get_meta("water") as Node3D).visible = not white(p)
 static func now() -> String: return NAMES_[int(at()) % 4]
 static func cold() -> bool: return at() > 3.1 or at() < 0.08
 ## When the sun comes up and goes down. The longest day's when the summer begins, and it's an ordinary one when the game does.
@@ -145,6 +148,7 @@ static func here(p: Place) -> bool:
 ## Every time he walks into a place, and now and then after that.
 static func show(p: Place) -> void:
 	var rs := RenderingServer
+	if p != null: water(p)
 	if not here(p):
 		rs.global_shader_parameter_set("leaves", Vector4.ZERO)
 		rs.global_shader_parameter_set("turf", Vector4(0, 0, 1, 0))
