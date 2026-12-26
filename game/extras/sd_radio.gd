@@ -483,7 +483,6 @@ class Quiet extends Mini:
 			for i in 5: street.put(Scenery.house(2.1, 1.7, [Color("a8a090"), Color("8098a0"), Color("a89080"), Color("90a080"), Color("a090a0")][i], [Color("6a4a3a"), Color("4a5a6a"), Color("5a4a3a"), Color("4a3a4a"), Color("3a4a3a")][i], i % 3 == 1), street.floor_at(60 + i * 178, 272))
 			for i in 3: street.prop("tree", 148 + i * 356, 280, {}, i * 70.0, 0.8)
 		street.show(self, a)
-		for i in 3: draw_rect(Rect2(a + Vector2(0, LANES[i] - 36), Vector2(HAND + 40, 72)), Color(1, 1, 1, 0.045))
 		_norb(a + Vector2(752, 190))
 		for q: Array in up:
 			var words: String = THOUGHTS[q[0]][0]
@@ -498,7 +497,7 @@ class Quiet extends Mini:
 			text(Vector2(at.x - 18.0 - Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, at.y + 8), words, 24, Color("22201c"), Kit.hand)
 		var h := a + Vector2(HAND + 4, y)
 		var skin := Color("e8bc9c").lightened(pop)
-		draw_line(h + Vector2(14, 10), a + Vector2(730, 330), Color("2a2a2e"), 26) # the sleeve it's on the end of
+		draw_line(h + Vector2(14, 10), a + Vector2(700, 346), Color("2a2a2e"), 30) # the sleeve, up from under the picture
 		draw_circle(h, 27, skin)
 		for i in 4: draw_line(h + Vector2(-16 + i * 11, -14), h + Vector2(-20 + i * 13, -44 - (6 if i in [1, 2] else 0)), skin, 10)
 		draw_line(h + Vector2(16, 4), h + Vector2(34, -14), skin, 10)

@@ -20,6 +20,7 @@ var m := Kit.Mesher.new() # for whatever isn't furniture. It's shown the first t
 var tilt := TILT # and for a game played on the floor, from higher up
 var _drawn := false
 var _due := 0
+var _when := -1
 
 
 ## `o`: "per", "tilt" (60 looks down on the floor, 0 straight at a wall),
@@ -70,6 +71,12 @@ func wall_at(x: float, y: float, out := 0.0) -> Vector3:
 	return Vector3((x - size.x / 2.0) / per, ((edge - y) / per + out * sin(deg_to_rad(tilt))) / cos(deg_to_rad(tilt)), out)
 
 
+## The other way about: which dot of the picture that is.
+func dot(at: Vector3) -> Vector2:
+	var a := deg_to_rad(tilt)
+	return Vector2(size.x / 2.0 + at.x * per, edge + (at.z * sin(a) - at.y * cos(a)) * per)
+
+
 func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
 	var tall := edge / per / cos(deg_to_rad(tilt)) + 0.2
 	m.box(Vector3(0, tall / 2.0, -0.05), Vector3(size.x / per + 0.4, tall, 0.1), col, pat)
@@ -96,6 +103,14 @@ func prop(kind: String, x: float, y: float, o := {}, turn := 0.0, k := 1.0) -> N
 	return put(Kit.prop(kind, o), floor_at(x, y), turn, k)
 
 
+## Somebody from the town, for when they're seen from above: Dolls is better for everything else. `turn` 0 looks at us. He walks if he's got
+## a speed, and it takes an again() every time to see it.
+func person(who: Variant, x: float, y: float, turn := 0.0, k := 1.0) -> Person:
+	var p := Person.make("doll", who if who is Dictionary else Dolls.him() if who == "Norb" else Cast.look(who))
+	put(p, floor_at(x, y), turn, p.scale.x * k)
+	return p
+
+
 func put(n: Node3D, at: Vector3, turn := 0.0, k := 1.0) -> Node3D:
 	n.position = at + Vector3(0, HIGH, 0)
 	n.rotation_degrees.y = turn
@@ -109,6 +124,15 @@ func put(n: Node3D, at: Vector3, turn := 0.0, k := 1.0) -> Node3D:
 func again() -> void: _due = 2
 
 
+## Once a frame, however many times it's shown.
+func _refresh() -> void:
+	var now := Engine.get_process_frames()
+	if now == _when: return
+	_when = now
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE if _due > 0 and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
+	_due = maxi(0, _due - 1)
+
+
 ## `at` is the corner of it.
 func show(c: CanvasItem, at: Vector2) -> void:
 	if not _drawn:
@@ -120,9 +144,27 @@ func show(c: CanvasItem, at: Vector2) -> void:
 	if view.size != want:
 		view.size = want
 		again()
-	view.render_target_update_mode = SubViewport.UPDATE_ONCE if _due > 0 and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
-	_due = maxi(0, _due - 1)
+	_refresh()
 	Dolls.show(c, view, Rect2(at, size))
+
+
+## One thing by itself, for a small game to put wherever it's got to: stand() is where its feet go. It's only drawn the once, however far
+## it goes. No smaller than 130 by 70.
+static func alone(c: CanvasItem, n: Node3D, size_ := Vector2(160, 160), o := {}) -> Scenery:
+	var all := Scenery.new(c, size_, size_.y - 10.0, {"clear": true, "tilt": 10.0}.merged(o, true))
+	all.put(n, all.floor_at(size_.x / 2.0, size_.y - 10.0))
+	return all
+
+
+## And nothing of it sticks out of "clip".
+func stand(c: CanvasItem, foot: Vector2, clip := Rect2()) -> void:
+	var all := Rect2(foot - Vector2(size.x / 2.0, size.y - 10.0), size)
+	if not clip.has_area() or clip.encloses(all) or not _drawn: return show(c, all.position)
+	var seen := all.intersection(clip)
+	if not seen.has_area(): return
+	var k := Vector2(view.size) / size
+	_refresh()
+	c.draw_texture_rect_region(view.get_meta("pic"), seen, Rect2((seen.position - all.position) * k, seen.size * k))
 
 
 ## Standing on something, or up in the air: it's above that dot of the floor, by this many dots of the picture.
@@ -132,6 +174,23 @@ func over(x: float, y: float, foot: float) -> Vector3:
 
 ## Outdoors, right at the back of it: the sun, or a barn.
 func far_at(x: float, y: float, far: float) -> Vector3: return wall_at(x, y, -far)
+
+
+## Downtown, along the back of it: shops, and the sidewalk in front of them. Below "road", if there is one, there's the road.
+func street(road := 0.0, tall := 2.9, lit := false) -> Scenery:
+	ground(Looker.ground(Color("a8a294")), 13)
+	if road > 0.0:
+		var a := floor_at(0, road).z
+		m.box(Vector3(0, 0.01, a + 10.0), Vector3(size.x / per + 0.4, 0.04, 20.0), Looker.ground(Color("5a5a62"), 0.7), 7)
+		m.box(Vector3(0, 0.03, a), Vector3(size.x / per + 0.4, 0.08, 0.14), Color("c4beb0"))
+	var x := -size.x / per / 2.0 - 0.6
+	var i := 0
+	while x < size.x / per / 2.0:
+		var w: float = [2.7, 2.3, 3.0, 2.5][i % 4]
+		put(shop(w - 0.08, tall * [1.0, 0.78, 0.92, 0.72, 1.06][i % 5], [Color("a4563e"), Color("7a8a94"), Color("b89a6a"), Color("8a6a7a"), Color("6e8468")][i % 5], [Color("3a7a5a"), Color("b8423a"), Color("3a5a8a"), Color("c8923a")][i % 4], lit), Vector3(x + w / 2.0, 0, 0))
+		x += w
+		i += 1
+	return self
 
 
 ## A cow, with her head on a node of its own ("head"), so that it can go where it likes. She looks out at us.

@@ -470,17 +470,13 @@ static func icon(c: CanvasItem, i: int, at: Vector2, k := 1.0) -> void:
 			c.draw_rect(Rect2(-6, -20, 9, 40), Color("c84a4a"))
 		1:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
-			c.draw_circle(Vector2(0, 0), 25, Color("e8c0a8")); c.draw_circle(Vector2(0, -20), 26, Color("dcdce4")); c.draw_circle(Vector2(0, 5), 21, Color("e8c0a8"))
-			for x: float in [-9.0, 9.0]:
-				c.draw_arc(Vector2(x, 2), 8, 0, TAU, 14, Color("8a5a9a"), 3); c.draw_circle(Vector2(x, 2), 2.4, Color.BLACK)
-			c.draw_arc(Vector2(0, 10), 9, 0.3, PI - 0.3, 10, Color("a83a4a"), 3)
+			Dolls.bust(c, "Mrs. Hendershot", Vector2(0, -6), 19.0, {"face": 0.5, "lids": 0.0, "slot": k, "clip": Rect2(-36, -46, 72, 76)})
 			for q in 8: c.draw_line(Vector2(48, -28) + Vector2.from_angle(q * TAU / 8) * 13, Vector2(48, -28) + Vector2.from_angle(q * TAU / 8) * 20, Color("ffd84a"), 3)
 			c.draw_circle(Vector2(48, -28), 9, Color("ffd84a"))
 		2:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
-			c.draw_rect(Rect2(-24, -32, 48, 58), Color("e0b898")); c.draw_rect(Rect2(-26, -40, 52, 15), Color("5a3a24"))
-			for x: float in [-10.0, 10.0]: c.draw_circle(Vector2(x, -10), 6, Color.WHITE); c.draw_circle(Vector2(x, -10), 3, Color.BLACK)
-			c.draw_rect(Rect2(-14, 8, 28, 6), Color.WHITE); c.draw_rect(Rect2(40, -34, 5, 54), Color("8a6440")); c.draw_rect(Rect2(28, -40, 44, 26), Color("f0ece0"))
+			Dolls.bust(c, "Regular Steve", Vector2(-4, -6), 19.0, {"slot": k})
+			c.draw_rect(Rect2(40, -34, 5, 54), Color("8a6440")); c.draw_rect(Rect2(28, -40, 44, 26), Color("f0ece0"))
 			c.draw_string(Kit.bold, Vector2(33, -21), "TUES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.BLACK)
 		3:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
@@ -492,12 +488,11 @@ static func icon(c: CanvasItem, i: int, at: Vector2, k := 1.0) -> void:
 			for y: float in [-14.0, 8.0]: c.draw_line(Vector2(-62, y), Vector2(28, y), Color("c8a040"), 6)
 			for q in 5: c.draw_line(Vector2(-52 + q * 18, -14), Vector2(-52 + q * 18, 8), Color("c8a040"), 5)
 			c.draw_set_transform(at + Vector2(44, 0) * k, 0.0, Vector2(k, k))
-			c.draw_circle(Vector2.ZERO, 22, Color("e8b898")); c.draw_circle(Vector2(0, -14), 20, Color("c89a4a")); c.draw_circle(Vector2(0, 5), 17, Color("e8b898")); c.draw_circle(Vector2(4, 11), 5, Color("6a2a2a"))
+			Dolls.bust(c, "Brad", Vector2.ZERO, 17.0, {"face": -0.6, "gape": 1.0, "slot": k, "clip": Rect2(-36, -46, 72, 76)})
 			for q in 3: c.draw_line(Vector2(-14, -34 + q * 5), Vector2(-26 - q * 5, -46 + q * 11), Color("ff6a5a"), 4)
 		_:
 			c.draw_set_transform(at, 0.0, Vector2(k, k))
-			c.draw_circle(Vector2(0, 6), 23, Color("d8a88a")); c.draw_rect(Rect2(-36, -14, 72, 7), Color("a8906a")); c.draw_rect(Rect2(-20, -36, 40, 24), Color("a8906a"))
-			c.draw_rect(Rect2(-14, 12, 28, 8), Color("7a7a7a"))
+			Dolls.bust(c, "Sheriff Buckley", Vector2(0, -4), 19.0, {"slot": k})
 			for q in 5: c.draw_line(Vector2(0, 46) + Vector2.from_angle(q * TAU / 5 - PI / 2) * 12, Vector2(0, 46) + Vector2.from_angle((q + 2) * TAU / 5 - PI / 2) * 12, Color("ffd84a"), 4)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
@@ -555,14 +550,20 @@ class Called extends Mini:
 			get_viewport().set_input_as_handled()
 			call_it(on)
 
+	var town: Scenery
+
 	func _draw() -> void:
 		frame("CALL IT", "Left and right to choose. %s to call it, before it happens." % Controls.key("use"))
 		var p := area.position
 		var last: int = posmod(int(WAYS[n][0]) - 1, 6)
-		draw_rect(Rect2(p + Vector2(24, 66), Vector2(832, 172)), Color("8ab0c8"))
-		draw_rect(Rect2(p + Vector2(24, 186), Vector2(832, 52)), Color("6a6a70"))
-		for i in 7: draw_rect(Rect2(p + Vector2(24 + i * 119, 120 - (i % 3) * 14), Vector2(112, 66 + (i % 3) * 14)), [Color("a87858"), Color("7a8a9a"), Color("b8a878")][i % 3])
-		text(p + Vector2(44, 98), "JUST NOW:", 24, Color("10181e"), Kit.bold)
+		if town == null:
+			town = Scenery.new(self, Vector2(832, 172), 128, {"sky": Looker.sky(Color("8ab0c8")), "per": 52.0})
+			town.street(146.0, 2.5)
+			town.prop("lamppost", 600, 136)
+			town.prop("mailbox", 330, 138)
+		town.show(self, p + Vector2(24, 66))
+		draw_rect(Rect2(p + Vector2(36, 72), Vector2(130, 34)), Color(0.05, 0.05, 0.06, 0.86))
+		text(p + Vector2(44, 98), "JUST NOW:", 24, UI.TEXT, Kit.bold)
 		Tuesday.icon(self, last, p + Vector2(270, 160), 1.25)
 		draw_rect(Rect2(p + Vector2(350, 140), Vector2(Kit.bold.get_string_size(WHAT[last], HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 24, 44)), Color(0.05, 0.05, 0.06, 0.86))
 		text(p + Vector2(362, 172), WHAT[last], 30, UI.TEXT, Kit.bold)

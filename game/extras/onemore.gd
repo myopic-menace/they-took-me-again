@@ -514,7 +514,7 @@ class Ten extends Mini:
 		frame("COUNT TO TEN", ("%s, when the ring gets there." % Controls.key("use")) if n < 10 else ("" if night() or quiet < 5.0 else "%s." % Controls.key("use")))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 400))
 		draw_rect(r, Color("0e1430") if not night() else Color("07080f"))
-		for i in 46: draw_circle(r.position + Vector2(fmod(i * 173.3, 830.0) + 5, fmod(i * 97.7, 210.0) + 5), 1.0 + (i % 3) * 0.6, Color("fff8e0", 0.35 + 0.3 * absf(sin(t * 0.8 + i))))
+		for i in 46: draw_circle(r.position + Vector2(Looker.speck(i).x * 830.0 + 5, Looker.speck(i).y * 210.0 + 5), 1.0 + (i % 3) * 0.6, Color("fff8e0", 0.35 + 0.3 * absf(sin(t * 0.8 + i))))
 		if night(): # out of the little window
 			draw_rect(Rect2(r.position, Vector2(840, 60)), Color("14100e")); draw_rect(Rect2(r.position, Vector2(170, 400)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(670, 0), Vector2(170, 400)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(0, 250), Vector2(840, 150)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(170, 60), Vector2(500, 190)), Color("4a3a2c"), false, 8); draw_line(r.position + Vector2(420, 60), r.position + Vector2(420, 250), Color("4a3a2c"), 6)
 			if n == 11:

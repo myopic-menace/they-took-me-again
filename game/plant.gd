@@ -451,13 +451,51 @@ class Boat extends Mini:
 		said_t = 1.8
 		Sound.play("splash", -4.0)
 
+	var tiles: Scenery
+	var slide: Node3D
+	var afloat := {}
+
+	func _tiles() -> void:
+		tiles = Scenery.new(self, Vector2(840, 420), 210, {"tilt": 62.0})
+		var b := Kit.Mesher.new()
+		var deep := 60.0 / 75.0 / sin(deg_to_rad(62.0))
+		for z in range(-7, 6): for x in 15: b.box(Vector3((x - 7) * 0.8, -0.05, z * deep), Vector3(0.79, 0.1, deep - 0.01), Color("5a8a88") if (x + z + 20) % 2 else Color("4a7674"), 14)
+		slide = tiles.put(Kit.show(b.done()), Vector3.ZERO)
+		var o := {"tilt": 58.0}
+		for q: Array in [["ring", Color("d8923a")], ["ring1", Color("ffe89a")]]:
+			b = Kit.Mesher.new()
+			for i in 20: b.bar(Vector3(cos(i * TAU / 20), 0.12, sin(i * TAU / 20)) * Vector3(0.62, 1, 0.62), Vector3(cos((i + 1) * TAU / 20), 0.12, sin((i + 1) * TAU / 20)) * Vector3(0.62, 1, 0.62), 0.13, q[1], 15, 0, 8)
+			afloat[q[0]] = Scenery.alone(self, Kit.show(b.done()), Vector2(150, 120), o)
+		b = Kit.Mesher.new()
+		for i in 5: b.ball(Vector3(cos(i * 1.3) * 0.24, 0.05, sin(i * 1.3) * 0.17), Vector3(0.24, 0.17, 0.2), Color("d0a850").lightened(i * 0.05), 15)
+		afloat.lump = Scenery.alone(self, Kit.show(b.done()), Vector2(150, 80), o)
+		afloat.spoon = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.62, 0.12, 0.1), Vector3(0.2, 0.05, 0), 0.05, Color("9aa2a8")).ball(Vector3(0.38, 0.05, -0.02), Vector3(0.26, 0.07, 0.18), Color("b8c0c8")).done()), Vector2(150, 80), o)
+		var d := Scenery.duck(Color("d8923a"), Color("d8923a"))
+		d.rotation_degrees.y = 60
+		var hold := Node3D.new()
+		hold.add_child(d)
+		afloat.duck = Scenery.alone(self, hold, Vector2(150, 80), o)
+		# the gravy boat, with everybody in it
+		b = Kit.Mesher.new().ball(Vector3(0, 0.12, 0), Vector3(0.62, 0.34, 0.92), Color("f4f0e8"), 0, 0, 10, 18).ball(Vector3(0, 0.36, 0.02), Vector3(0.52, 0.16, 0.8), Color("5a3a24")).bar(Vector3(0, 0.35, -0.75), Vector3(0, 0.5, -1.15), 0.16, Color("f4f0e8"), 0, 0, 9, 0.1)
+		for i in 8: b.bar(Vector3(cos(i * PI / 8) * 0.24, 0.28, 0.85 + sin(i * PI / 8) * 0.28), Vector3(cos((i + 1) * PI / 8) * 0.24, 0.28, 0.85 + sin((i + 1) * PI / 8) * 0.28), 0.06, Color("f4f0e8"))
+		var boat := Kit.show(b.done())
+		for q: Array in [[0.0, -0.42, "f4f0e8", "toque"], [-0.25, -0.08, "e0c070", ""], [0.25, -0.08, "e8e4e0", ""], [-0.2, 0.3, "3a6ac8", "cap"], [0.22, 0.32, "", ""]]:
+			var p := Person.make("doll", Dolls.him() if q[2] == "" else Dolls.stranger(Color(q[2]).darkened(0.2), Color("e0ae90"), Color("8a6a4a"), q[3]))
+			p.pose = "sit"
+			p.scale *= 0.62
+			p.position = Vector3(q[0], 0.1, q[1])
+			p.rotation_degrees.y = 180
+			boat.add_child(p)
+		afloat.boat = Scenery.alone(self, boat, Vector2(170, 190), o.merged({"per": 72.0}))
+		boat.position.z -= 0.75
+
 	func _draw() -> void:
 		frame("THE BATTER RIVER", "Left and right steer. Go THROUGH the onion rings. Go around everything else.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("4a7a78"))
-		for i in 15:
-			for k in 8:
-				if (i + k) % 2: draw_rect(Rect2(r.position + Vector2(i * 60, fmod(k * 60.0 + t * 210.0, 480.0) - 60.0), Vector2(60, 60)).intersection(r), Color("427270"))
+		if tiles == null: _tiles()
+		slide.position.z = fposmod(t * 210.0, 120.0) / 75.0 / sin(deg_to_rad(62.0))
+		tiles.again()
+		tiles.show(self, r.position)
 		var cx := r.get_center().x
 		var base := r.end.y - 90.0
 		var pts := PackedVector2Array()
@@ -475,6 +513,12 @@ class Boat extends Mini:
 		draw_colored_polygon(rim, Color("b8c4c0"))
 		pts.append_array(back)
 		draw_colored_polygon(pts, Color("e8c46a"))
+		for side in 2: # it's thicker at the edges
+			var bank := pts.slice(0, 29) if side == 0 else pts.slice(29)
+			for k in 3:
+				var l := bank.duplicate()
+				for n in l.size(): l[n].x += (6 + k * 9) * (1.0 if side == 0 else -1.0)
+				draw_polyline(l, Color("c89a40", 0.5 - k * 0.15), 9)
 		for i in 22:
 			var y := fmod(i * 73.0 + 9000.0 - t * 210.0, 420.0) - 90.0
 			var px := cx + mid(y) + fmod(i * 131.0, 360.0) - 180.0
@@ -483,31 +527,10 @@ class Boat extends Mini:
 			var c := Vector2(cx + q[1], base - q[2])
 			if c.y < r.position.y + 30 or c.y > r.end.y - 20: continue
 			match q[0]:
-				"ring":
-					draw_arc(c, 46, 0, TAU, 26, Color("a8641e"), 17)
-					draw_arc(c, 46, 0, TAU, 26, Color("ffe89a") if q[3] else Color("d8923a"), 11)
-				"lump":
-					for i in 5: draw_circle(c + Vector2(cos(i * 1.3) * 18, sin(i * 1.3) * 11), 17, Color("d0a850").lightened(i * 0.04))
-				"spoon":
-					draw_line(c + Vector2(-46, 8), c + Vector2(16, -4), Color("8a9296"), 9)
-					draw_circle(c + Vector2(28, -7), 17, Color("a8b0b4"))
-				"duck":
-					draw_circle(c, 19, Color("d8923a"))
-					draw_circle(c + Vector2(13, -16), 11, Color("d8923a"))
-					draw_line(c + Vector2(22, -15), c + Vector2(33, -13), Color("e85a2a"), 6)
+				"ring": afloat["ring1" if q[3] else "ring"].stand(self, c + Vector2(0, 60), r)
+				_: afloat[q[0]].stand(self, c + Vector2(0, 24), r)
 		var b := Vector2(cx + x, base) + Vector2(sin(t * 40.0) * 7.0 * shake, sin(t * 3.0) * 3.0)
-		var hull := PackedVector2Array()
-		for i in 24:
-			var a := i * TAU / 24
-			hull.append(b + Vector2(cos(a) * 46.0, sin(a) * 62.0 - (26.0 if sin(a) < -0.8 else 0.0)))
-		draw_colored_polygon(hull, Color("f4f0e8"))
-		draw_arc(b + Vector2(0, 74), 17, 0, PI, 12, Color("f4f0e8"), 9)
-		var inner := PackedVector2Array()
-		for p in hull: inner.append(b + (p - b) * 0.82)
-		draw_colored_polygon(inner, Color("5a3a24"))
-		for q: Array in [[0, -30, "f4f0e8"], [-18, -4, "e0c070"], [18, -4, "e8e4e0"], [-13, 22, "3a6ac8"], [15, 24, "26242c"]]: # from above, they're mostly hats
-			draw_circle(b + Vector2(q[0], q[1]), 13, Color(q[2]))
-			draw_circle(b + Vector2(q[0], q[1]), 7, Color(q[2]).darkened(0.18))
+		afloat.boat.stand(self, b + Vector2(0, 66), r)
 		draw_rect(Rect2(area.position + Vector2(20, 58), Vector2(840, 3)), UI.LINE)
 		draw_rect(Rect2(r.position + Vector2(0, 0), Vector2(840, 40)), Color(0, 0, 0, 0.72))
 		if line >= 0: middle(r.position + Vector2(420, 28), "~ " + Plant.SONG[line][1] + " ~", 23, Color("ffe08a"))
@@ -608,26 +631,40 @@ class Mix extends Mini:
 		draw_rect(Rect2(at, Vector2(120, 170)), Color("d8e8ec", 0.8), false, 3)
 		middle(at + Vector2(60, 198), name_, 20, UI.TEXT, Kit.bold)
 
+	var vault: Scenery
+	var tops: Array = []
+
+	func _vault() -> void:
+		vault = Scenery.new(self, Vector2(840, 420), 250, {"tilt": 18.0, "dim": 0.9})
+		vault.wall(Color("6a4a5c"), 2).ground(Color("9a7a5a"), 1)
+		for y in 2:
+			vault.m.box(vault.wall_at(420, 48 + y * 50, 0.2), Vector3(11.4, 0.06, 0.4), Color("7a5638"), 1)
+			for i in 46: # four hundred and twelve, more or less
+				vault.m.cyl(vault.wall_at(14 + i * 18, 46 + y * 50, 0.2), 0.09, 0.09, 0.36, Color.from_hsv(fmod((i + y * 7) * 0.137, 1.0), 0.55, 0.7), 0, 0, 8).cyl(vault.wall_at(14 + i * 18, 46 + y * 50, 0.2) + Vector3(0, 0.36, 0), 0.07, 0.07, 0.05, Color("b8923a"), 0, 0, 8)
+		for i in 4:
+			var at := vault.wall_at(92 + i * 118, 224, 0.9)
+			var col := Color(PUMPS[i][1])
+			vault.m.cyl(at, 0.36, 0.36, 1.05, col, 0, 0, 18).cyl(at + Vector3(0, 0.35, 0), 0.37, 0.37, 0.36, Color("f4eee0"), 0, 0, 18).cyl(at + Vector3(0, 1.05, 0), 0.36, 0.12, 0.12, col, 0, 0, 18)
+			tops.append(vault.put(Kit.show(Kit.Mesher.new().cyl(Vector3(0, -0.4, 0), 0.05, 0.05, 0.5, Color("c8ccd0")).cyl(Vector3(0, 0.08, 0), 0.24, 0.2, 0.13, Color("e8ecf0"), 0, 0, 14).bar(Vector3(0, 0.1, 0), Vector3(0, 0.02, 0.42), 0.05, Color("e8ecf0")).done()), Vector3(at.x, 0, at.z)))
+
 	func _draw() -> void:
 		frame("THE SAUCE VAULT", "Left and right choose. %s squirts. %d squirts to a jar." % [Controls.key("use"), need()])
-		draw_rect(Rect2(area.position + Vector2(20, 60), Vector2(840, 420)), Color("3a2a34"))
-		for i in 46: # four hundred and twelve, more or less
-			draw_rect(Rect2(area.position + Vector2(28 + i * 18, 68), Vector2(13, 28)), Color.from_hsv(fmod(i * 0.137, 1.0), 0.55, 0.6))
+		if vault == null: _vault()
+		for i in 4: tops[i].position.y = vault.wall_at(0, 160, 0.9).y + Scenery.HIGH - (drip * 0.19 if i == pick else 0.0)
+		vault.again()
+		vault.show(self, area.position + Vector2(20, 60))
 		for i in 4:
 			var b := box(i)
 			var on := i == pick and wait <= 0.0
-			draw_rect(b, Color("5a4650") if on else Color("48363f"))
-			var c := b.position + Vector2(52, 0)
-			draw_rect(Rect2(c + Vector2(-26, 74), Vector2(52, 92)), Color(PUMPS[i][1]))
-			draw_rect(Rect2(c + Vector2(-26, 104), Vector2(52, 26)), Color("f4eee0"))
-			var down := drip * 14.0 if i == pick else 0.0
-			draw_rect(Rect2(c + Vector2(-5, 40 + down), Vector2(10, 36)), Color("c8ccd0"))
-			draw_rect(Rect2(c + Vector2(-24, 30 + down), Vector2(48, 13)), Color("e8ecf0"))
+			if on: draw_rect(b, Color(1, 1, 1, 0.1))
+			draw_rect(Rect2(b.position + Vector2(2, 174), Vector2(100, 34)), Color(0.05, 0.05, 0.06, 0.75))
 			middle(b.position + Vector2(52, 194), PUMPS[i][0], 18, UI.TEXT if on else UI.DIM, Kit.bold)
 			draw_rect(b, UI.GREEN if on else UI.LINE, false, 2.0)
 			for k in got[i]: draw_circle(b.position + Vector2(18 + k * 16, 16), 6, Color(PUMPS[i][1]))
 		jar(area.position + Vector2(560, 140), Plant.Mix.blend(JOBS[job][0]), 0.9, "HIS")
 		jar(area.position + Vector2(710, 140), Plant.Mix.blend(got), 0.9 * have() / need(), "MINE")
+		draw_rect(Rect2(area.position + Vector2(20, 404), Vector2(840, 44)), Color(0.05, 0.05, 0.06, 0.8))
+		draw_rect(Rect2(area.position + Vector2(20, 356), Vector2(840, 42)), Color(0.05, 0.05, 0.06, 0.8))
 		middle(area.position + Vector2(440, 384), JOBS[job][1], 23, Color("ffe08a"))
 		middle(area.position + Vector2(440, 434), line, 22, UI.GREEN if right else UI.TEXT)
 
@@ -702,49 +739,59 @@ class Belt extends Mini:
 			say_("Nothing there. Just the belt. The belt's a star now.")
 
 	func thing(c: Vector2, kind: String) -> void:
+		if kind == "missed": kind = "dough"
+		if not made.has(kind): made[kind] = Scenery.alone(self, _made(kind), Vector2(140, 90), {"tilt": 16.0})
+		made[kind].stand(self, c + Vector2(0, 26))
+
+	var floor_: Scenery
+	var ram: Scenery # in front of what's on the belt
+	var thump: Node3D
+	var made := {}
+
+	func _floor() -> void:
+		floor_ = Scenery.new(self, Vector2(840, 420), 372, {"tilt": 14.0})
+		floor_.wall(Color("6a9a96"), 14, Color("3a5a58")).ground(Color("8a9a98"), 13)
+		floor_.m.box(floor_.wall_at(420, 317, 0.7), Vector3(12, 0.3, 0.9), Color("2a2a2e"))
+		for i in 8: floor_.m.at(floor_.wall_at(52 + i * 106, 346, 0.9), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.21, 0.21, 0.24, Color("8a9296"), 0, 0, 14).at()
+		for i in 5: floor_.m.box(floor_.wall_at(105 + i * 212, 366, 0.6), Vector3(0.16, 0.7, 0.4), Color("4a5a5a"))
+		for x: float in [110.0, 730.0]: floor_.m.cyl(floor_.wall_at(x, 250, 0.3), 0.5, 0.5, 1.9, Color("b8c4c0"), 0, 0, 16).cyl(floor_.wall_at(x, 170, 0.3), 0.52, 0.52, 0.08, Color("8a9296"), 0, 0, 16)
+		ram = Scenery.new(self, Vector2(840, 420), 372, {"tilt": 14.0, "clear": true})
+		ram.m.box(ram.wall_at(420, 26, 0.7), Vector3(2.24, 0.74, 0.8), Color("d8a030"))
+		thump = ram.put(Kit.show(Kit.Mesher.new().box(Vector3(0, 2.0, 0), Vector3(0.5, 3.6, 0.4), Color("c8ccd0")).box(Vector3.ZERO, Vector3(1.5, 0.5, 0.8), Color("a8492e")).box(Vector3(0, -0.24, 0), Vector3(1.54, 0.1, 0.84), Color("6a2a1a")).done()), Vector3.ZERO)
+
+	func _made(kind: String) -> Node3D:
 		var d := Color("e0b45a")
+		var b := Kit.Mesher.new()
 		match kind:
-			"dough", "missed": draw_circle(c, 25, Color("f0dca0")); draw_circle(c + Vector2(12, 5), 18, Color("f0dca0"))
+			"dough": b.ball(Vector3(0, 0.24, 0), Vector3(0.36, 0.26, 0.28), Color("f0dca0")).ball(Vector3(0.18, 0.2, 0.06), Vector3(0.25, 0.2, 0.22), Color("f4e4b0"))
 			"dino":
-				draw_circle(c, 18, d); draw_line(c + Vector2(6, -6), c + Vector2(22, -28), d, 12); draw_circle(c + Vector2(27, -30), 9, d); draw_line(c + Vector2(-10, 4), c + Vector2(-34, 12), d, 9)
-				for x: float in [-8.0, 9.0]: draw_line(c + Vector2(x, 12), c + Vector2(x, 26), d, 8)
+				b.ball(Vector3(0, 0.3, 0), Vector3(0.27, 0.22, 0.17), d, 15).bar(Vector3(0.08, 0.36, 0), Vector3(0.32, 0.7, 0), 0.09, d, 15, 0, 8).ball(Vector3(0.38, 0.74, 0), Vector3(0.15, 0.11, 0.11), d, 15).bar(Vector3(-0.15, 0.3, 0), Vector3(-0.52, 0.18, 0), 0.1, d, 15, 0, 8, 0.03)
+				for x: float in [-0.13, 0.13]: b.bar(Vector3(x, 0.22, 0.06), Vector3(x, 0.0, 0.06), 0.06, d, 15)
 			"star":
-				for i in 5: draw_colored_polygon(PackedVector2Array([c + Vector2.from_angle(i * TAU / 5 - PI / 2) * 30, c + Vector2.from_angle(i * TAU / 5 - PI / 2 + 1.2) * 13, c + Vector2.from_angle(i * TAU / 5 - PI / 2 - 1.2) * 13]), d)
-				draw_circle(c, 14, d)
-			"plain": draw_line(c + Vector2(-20, 4), c + Vector2(20, -4), d, 22); draw_circle(c + Vector2(-20, 4), 11, d); draw_circle(c + Vector2(20, -4), 11, d)
-			"ufo":
-				draw_set_transform(c, 0, Vector2(1, 0.4)); draw_circle(Vector2.ZERO, 32, d); draw_set_transform(Vector2.ZERO)
-				draw_circle(c + Vector2(0, -9), 13, d.lightened(0.12))
-			"hat":
-				draw_set_transform(c + Vector2(0, 12), 0, Vector2(1, 0.3)); draw_circle(Vector2.ZERO, 32, d); draw_set_transform(Vector2.ZERO)
-				draw_rect(Rect2(c + Vector2(-17, -16), Vector2(34, 28)), d); draw_rect(Rect2(c + Vector2(-17, 2), Vector2(34, 7)), d.darkened(0.3))
-			"turnip": draw_circle(c, 22, Color("e8e0e0")); draw_arc(c, 17, PI, TAU, 14, Color("a04a8a"), 12); draw_line(c + Vector2(0, -18), c + Vector2(-7, -38), Color("5a8a3a"), 6); draw_line(c + Vector2(0, -18), c + Vector2(9, -36), Color("5a8a3a"), 6)
-			"shoe": draw_rect(Rect2(c + Vector2(-20, -14), Vector2(22, 32)), Color("6a4428")); draw_rect(Rect2(c + Vector2(-20, 4), Vector2(48, 15)), Color("6a4428")); draw_rect(Rect2(c + Vector2(-20, 18), Vector2(50, 5)), Color("2a1c14"))
-			"egg":
-				draw_set_transform(c, 0, Vector2(0.8, 1.05)); draw_circle(Vector2.ZERO, 24, Color("f4e8d8")); draw_set_transform(Vector2.ZERO)
-			"flat":
-				draw_set_transform(c + Vector2(0, 14), 0, Vector2(1.4, 0.3)); draw_circle(Vector2.ZERO, 26, Color("a8909a")); draw_set_transform(Vector2.ZERO)
+				for i in 5: b.bar(Vector3(0, 0.38, 0), Vector3(cos(i * TAU / 5 + PI / 2) * 0.4, 0.38 + sin(i * TAU / 5 + PI / 2) * 0.4, 0), 0.17, d, 15, 0, 8, 0.03)
+			"plain": b.bar(Vector3(-0.28, 0.17, 0), Vector3(0.28, 0.21, 0), 0.16, d, 15, 0, 9).ball(Vector3(-0.3, 0.17, 0), Vector3(0.19, 0.17, 0.17), d, 15).ball(Vector3(0.3, 0.21, 0), Vector3(0.2, 0.18, 0.17), d, 15)
+			"ufo": b.ball(Vector3(0, 0.2, 0), Vector3(0.44, 0.13, 0.36), d, 15).ball(Vector3(0, 0.3, 0), Vector3(0.19, 0.17, 0.18), d.lightened(0.15), 15)
+			"hat": b.cyl(Vector3.ZERO, 0.42, 0.42, 0.06, d, 15, 0, 16).cyl(Vector3(0, 0.05, 0), 0.24, 0.21, 0.36, d, 15, 0, 14).cyl(Vector3(0, 0.07, 0), 0.25, 0.245, 0.09, d.darkened(0.35), 0, 0, 14)
+			"turnip": b.ball(Vector3(0, 0.27, 0), Vector3(0.3, 0.27, 0.28), Color("e8e0e0")).ball(Vector3(0, 0.38, 0), Vector3(0.25, 0.18, 0.24), Color("a04a8a")).bar(Vector3(0, 0.5, 0), Vector3(-0.12, 0.84, 0), 0.05, Color("5a8a3a"), 0, 0, 6, 0.09).bar(Vector3(0, 0.5, 0), Vector3(0.14, 0.8, 0), 0.05, Color("5a8a3a"), 0, 0, 6, 0.08)
+			"shoe": b.soft(Vector3(0.06, 0.14, 0), Vector3(0.66, 0.22, 0.26), 0.08, Color("6a4428")).soft(Vector3(-0.13, 0.32, 0), Vector3(0.28, 0.34, 0.25), 0.07, Color("6a4428")).box(Vector3(0.06, 0.03, 0), Vector3(0.68, 0.06, 0.28), Color("2a1c14"))
+			"egg": b.ball(Vector3(0, 0.33, 0), Vector3(0.25, 0.33, 0.25), Color("f4e8d8"))
+			_: b.cyl(Vector3.ZERO, 0.46, 0.42, 0.08, Color("a8909a"), 15, 0, 16)
+		return Kit.show(b.done())
 
 	func _draw() -> void:
 		frame("THE SHAPE ROOM", "%s to thump, when there's dough underneath. ONLY dough." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("5a8a86"))
-		for i in 14: draw_line(r.position + Vector2(i * 62, 0), r.position + Vector2(i * 62, 420), Color("52807c"), 3)
-		for i in 7: draw_line(r.position + Vector2(0, i * 62), r.position + Vector2(840, i * 62), Color("52807c"), 3)
 		var y := 300.0
-		draw_rect(Rect2(r.position + Vector2(0, y), Vector2(840, 26)), Color("2a2a2e"))
+		if floor_ == null: _floor()
+		thump.position = ram.wall_at(420, 107 + sin(press * PI * 0.5) * 128.0, 0.7) + Vector3(0, Scenery.HIGH, 0)
+		ram.again()
+		floor_.show(self, r.position)
 		for i in 16: draw_line(r.position + Vector2(fposmod(i * 56.0 - t * pace(), 840.0), y), r.position + Vector2(fposmod(i * 56.0 - t * pace(), 840.0), y + 26), Color("4a4a50"), 4)
-		for i in 8: draw_circle(r.position + Vector2(52 + i * 106, y + 42), 17, Color("8a9296"))
-		draw_rect(Rect2(r.position + Vector2(0, y + 60), Vector2(840, 60)), Color("3a5a58"))
 		for q: Array in things:
 			if q[1] > 40 and q[1] < 808: thing(r.position + Vector2(q[1], y - 24), q[2] if q[2] not in ["", "missed"] else q[0])
-		var h := sin(press * PI * 0.5) * 128.0
-		var c := r.position + Vector2(420, 0)
-		draw_rect(Rect2(c + Vector2(-20, 0), Vector2(40, 90 + h)), Color("c8ccd0"))
-		draw_rect(Rect2(c + Vector2(-84, 0), Vector2(168, 54)), Color("d8a030"))
-		middle(c + Vector2(0, 36), "BATTERBY'S", 24, Color("5a2a14"), Kit.bold)
-		draw_rect(Rect2(c + Vector2(-56, 88 + h), Vector2(112, 38)), Color("a8492e"))
-		draw_rect(Rect2(c + Vector2(-56, 118 + h), Vector2(112, 8)), Color("6a2a1a"))
+		ram.show(self, r.position)
+		middle(r.position + Vector2(420, 36), "BATTERBY'S", 24, Color("5a2a14"), Kit.bold)
+		for x: float in [8.0, 682.0]: draw_rect(Rect2(r.position + Vector2(x, 8), Vector2(150, 34)), Color(0.05, 0.05, 0.06, 0.7))
 		text(r.position + Vector2(16, 32), "Made: %d" % good, 23, Color("fff0c0"), Kit.bold)
 		text(r.position + Vector2(690, 32), "In a row: %d" % combo, 23, Color("fff0c0"), Kit.bold)
 		if said_t > 0.0:

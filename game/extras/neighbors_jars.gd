@@ -176,13 +176,16 @@ class Counter extends Mini:
 			draw_arc(Vector2(c.x, glass.position.y + 100 - full - k * 60.0), (8.0 + k * 13.0) * b[2], 0.0, TAU, 24, Color("fff4d8", 1.0 - k), 4.0)
 		if on: middle(c + Vector2(0, 92), "blup" if hops[i] > 0.25 else "...", 21, Color("fff0d0"), Kit.bold)
 
+	var room: Scenery
+
 	func _draw() -> void:
 		frame("WHOSE IS WHOSE?", "%s to lean in and listen, %s to hand it over." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 360)), Color("6a4c38"))
-		for i in 12: draw_rect(Rect2(a + Vector2(2 + i * 74, 58), Vector2(2, 290)), Color("5c4030"))
-		draw_rect(Rect2(a + Vector2(2, 346), Vector2(876, 72)), Color("a8784a"))
-		draw_rect(Rect2(a + Vector2(2, 346), Vector2(876, 7)), Color("c4945e"))
+		if room == null:
+			room = Scenery.new(self, Vector2(876, 360), 268, {"tilt": 22.0})
+			room.wall(Color("7a5a44"), 1).ground(Color("a8784a"), 1)
+			room.panel(Rect2(724, 20, 128, 104), Color("d8c8a8"), 0, 0.06).panel(Rect2(732, 28, 112, 88), Looker.sky(Color("9ac8d8")), 0, 0.08, 0.2).panel(Rect2(785, 28, 6, 88), Color("d8c8a8"), 0, 0.1)
+		room.show(self, a + Vector2(2, 58))
 		var otto: bool = phase == "wake" or phase == "wrong" and row[at_] == FLAT
 		var f := Rect2(a + Vector2(16, 72), Vector2(112, 112))
 		CandleGames.face(self, "Otto" if otto else OWN[mini(who, 3)][0], f)

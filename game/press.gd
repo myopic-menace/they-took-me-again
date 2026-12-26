@@ -192,10 +192,24 @@ class Slides extends Mini:
 			Sound.play("tick")
 		elif Mini.pressed(e) and clock > 0.12: _land()
 
+	var room: Scenery
+	var chairs: Scenery
+
+	func _parlor() -> void:
+		room = Scenery.new(self, Vector2(840, 300), 262, {"dim": 0.32, "night": true})
+		room.wall(Color("8a7a94"), 8, Color("4a4050")).ground(Color("6a4a4a"), 4)
+		room.prop("coatrack", 66, 274)
+		room.prop("dresser", 760, 270)
+		room.prop("plant", 170, 276)
+		for i in 3: room.panel(Rect2(24 + i * 56, 60 + (i % 2) * 40, 44, 54), Color("6a4a34"), 1, 0.05).panel(Rect2(29 + i * 56, 65 + (i % 2) * 40, 34, 44), [Color("b8c8d0"), Color("d8c8a0"), Color("b0c0a0")][i], 0, 0.07)
+		chairs = Scenery.new(self, Vector2(840, 80), 76, {"clear": true, "tilt": 8.0, "dim": 0.35, "night": true})
+		for i in 5: chairs.m.soft(chairs.wall_at(130 + i * 145, 76, 0.3), Vector3(0.9, 0.62, 0.12), 0.05, Color("7a4a3a"), 15)
+
 	func _draw() -> void:
 		frame("FIRST SLIDE, PLEASE", "Left and right: change the slide. %s when it's the one he means." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 300))
-		draw_rect(r, Color("161a2c"))
+		if room == null: _parlor()
+		room.show(self, r.position)
 		draw_colored_polygon(PackedVector2Array([r.position + Vector2(400, 300), r.position + Vector2(440, 300), r.position + Vector2(630, 20), r.position + Vector2(210, 20)]), Color(1, 0.95, 0.8, 0.07))
 		var sheet := Rect2(r.position + Vector2(230, 14), Vector2(380, 226))
 		draw_rect(sheet.grow(6), Color("e6dfd0"))
@@ -204,14 +218,10 @@ class Slides extends Mini:
 		if show_ > 0.0:
 			var c := UI.GREEN if hit else Color("e8604a")
 			draw_rect(sheet, c, false, 5)
-		for i in 5: # the audience, from behind
-			var a := r.position + Vector2(130 + i * 145, 300)
+		for i in 3: # the audience, from behind
 			var up := absf(sin(t * 5.0 + i)) * 4.0 if show_ > 0.0 and not hit else 0.0
-			if i in [1, 2, 4]:
-				draw_rect(Rect2(a + Vector2(-28, -24 - up), Vector2(56, 24 + up)), Color("0c0e18")); draw_circle(a + Vector2(0, -34 - up), 19, Color("0c0e18"))
-				if i == 1: for k in 3: draw_circle(a + Vector2(-13 + k * 13, -50 - up), 8, Color("0c0e18"))
-				if i == 4: draw_rect(Rect2(a + Vector2(-32, -48 - up), Vector2(64, 6)), Color("0c0e18")); draw_rect(Rect2(a + Vector2(-16, -64 - up), Vector2(32, 18)), Color("0c0e18"))
-			else: draw_rect(Rect2(a + Vector2(-24, -34), Vector2(48, 26)), Color("0c0e18"))
+			Dolls.bust(self, ["Mom", "Mrs. Hendershot", "Sheriff Buckley"][i], r.position + Vector2([275, 420, 710][i], 262 - up), 21.0, {"turn": 180.0, "tint": Color(0.42, 0.42, 0.56), "clip": r})
+		chairs.show(self, r.position + Vector2(0, 220))
 		for i in range(-3, 4): # what's either side of it
 			var b := Rect2(area.position + Vector2(440 + i * 120 - 54, 368), Vector2(108, 64))
 			draw_rect(b.grow(3), Color("fff0b0") if i == 0 else Color("3a3e48"))

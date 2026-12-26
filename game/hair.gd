@@ -399,18 +399,27 @@ class Scan extends Mini:
 				for i in 5: draw_circle(c + Vector2(-40 + i * 20, sin(i * 1.4) * 8), 20 - absf(i - 2) * 3, o)
 				draw_line(c + Vector2(-34, 0), c + Vector2(34, 4), b, 5)
 
+	var gate: Scenery
+
+	func _gate() -> void:
+		gate = Scenery.new(self, Vector2(840, 420), 392, {"tilt": 10.0, "dim": 0.85})
+		gate.wall(Color("8a98a4"), 10, Color("4a5560")).ground(Color("6a6670"), 4)
+		gate.panel(Rect2(-10, 104, 860, 210), Color("3a444e"), 0, 0.3).panel(Rect2(-10, 120, 860, 186), Color("e8f0ea"), 0, 0.32, 0.9) # what the machine can see
+		gate.m.box(gate.wall_at(420, 317, 0.6), Vector3(12, 0.3, 0.7), Color("2a2a30"))
+		for i in 15: gate.m.at(gate.wall_at(28 + i * 56, 336, 0.75), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.13, 0.13, 0.1, Color("8a9298"), 0, 0, 12).at()
+		for i in 5: gate.m.box(gate.wall_at(40 + i * 190, 372, 0.6), Vector3(0.16, 0.7, 0.5), Color("5a646e"))
+
 	func _draw() -> void:
 		frame("SECURITY", "%s when it's in the window." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("1a2028"))
+		if gate == null: _gate()
+		gate.show(self, r.position)
 		var belt := Rect2(r.position + Vector2(0, 120), Vector2(840, 190))
-		draw_rect(belt, Color("e8f0ea"))
 		for i in 5:
 			var k := here() - 2 + i
 			var x := r.position.x + 420 + (k - off) * 190.0
 			if k < 0 or x < r.position.x + 40 or x > r.end.x - 40: continue
 			thing(WHAT[row[k]], Vector2(x, belt.get_center().y), clampf(1.4 - absf(x - r.position.x - 420) / 340.0, 0.25, 0.85))
-		draw_rect(Rect2(r.position + Vector2(0, 306), Vector2(840, 22)), Color("2a2a30"))
 		for i in 30: draw_line(r.position + Vector2(fposmod(i * 30.0 - off * 190.0, 840.0), 306), r.position + Vector2(fposmod(i * 30.0 - off * 190.0, 840.0), 328), Color("4a4a54"), 3)
 		var w := Rect2(r.position + Vector2(330, 112), Vector2(180, 206))
 		draw_rect(w, Color("ff5a4a") if flash > 0.0 else UI.GREEN if wait > 0.0 else UI.AMBER, false, 7)
@@ -455,14 +464,27 @@ class Level extends Mini:
 				Sound.play("snip" if ResourceLoader.exists("res://sounds/snip.ogg") else "tick")
 		if safe >= 13.0: end(clampf(1.0 - snips * 0.1, 0.3, 1.0), 0.4)
 
+	var salon: Scenery
+	var sheet: Scenery
+
+	func _salon() -> void:
+		salon = Scenery.new(self, Vector2(840, 420), 372, {"tilt": 6.0})
+		salon.wall(Color("d4c2ca"), 8, Color("8a6a78")).ground(Color("a89aa0"), 5)
+		var c := salon.wall_at(420, 215, 0.02)
+		salon.m.at(c, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 2.56, 2.5, 0.1, Color("e8d8a0"), 0, 0, 40).cyl(Vector3.ZERO, 2.35, 2.35, 0.12, Color("5aa8e0"), 0, 0.5, 40).at()
+		for i in 16: salon.m.ball(c + Vector3(cos(i * TAU / 16.0), sin(i * TAU / 16.0), 0.05) * Vector3(2.44, 2.44, 1), Vector3.ONE * 0.11, Color("fffbe0"), 0, 1.0)
+		for x: float in [92.0, 748.0]:
+			salon.m.box(salon.wall_at(x, 236, 0.2), Vector3(1.9, 0.08, 0.4), Color("b88a6a"), 1)
+			for i in 4: salon.m.cyl(salon.wall_at(x - 54 + i * 36, 233, 0.2), 0.12, 0.1, [0.42, 0.3, 0.5, 0.34][i], [Color("d86a8a"), Color("6ab0a8"), Color("e8d8b0"), Color("8a7ac0")][(i + int(x)) % 4]).ball(salon.wall_at(x - 54 + i * 36, 233, 0.2) + Vector3(0, [0.45, 0.33, 0.53, 0.37][i], 0), Vector3.ONE * 0.06, Color("3a3a44"))
+		sheet = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 2.55, 0.75, 1.75, Color("f0ece4"), 15, 0, 24).cyl(Vector3(0, 1.72, 0), 0.74, 0.7, 0.12, Color("d8d0c8"), 15, 0, 24).done()), Vector2(400, 160), {"tilt": 8.0})
+
 	func _draw() -> void:
 		frame("PLEASE REMAIN LEVEL", "Left and right. Keep your head straight.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("c8b8c0"))
-		for i in 15: draw_rect(Rect2(r.position + Vector2(i * 56, 0), Vector2(28, 420)), Color("d4c6cc"))
+		if salon == null: _salon()
+		salon.show(self, r.position)
 		# the horizon, on a mirror with bulbs round it
 		var c := r.position + Vector2(420, 215)
-		draw_circle(c, 190, Color("e8d8a0")); draw_circle(c, 176, Color("5aa8e0"))
 		var a := -tilt * 0.6
 		var pts := PackedVector2Array()
 		for i in 25:
@@ -472,15 +494,11 @@ class Level extends Mini:
 		draw_line(c + Vector2.from_angle(a) * 176, c - Vector2.from_angle(a) * 176, Color.WHITE, 4)
 		for i in 16:
 			var p := c + Vector2.from_angle(i * TAU / 16) * 183
-			draw_circle(p, 8, Color("fffbe0") if (i + int(t * 3.0)) % 5 else Color("d8b860"))
+			if (i + int(t * 3.0)) % 5 == 0: draw_circle(p, 9, Color("c8a050"))
 		# him, from behind, in a sheet
-		draw_set_transform(c + Vector2(0, 118), tilt * 0.42)
-		draw_circle(Vector2(0, -104), 56, Color("6a4a2c")); draw_circle(Vector2(0, -90), 54, Color("6a4a2c"))
-		for x: float in [-56.0, 56.0]: draw_circle(Vector2(x, -98), 12, Color("ecc4aa"))
-		draw_circle(Vector2(0, -58), 9, Color("8a2f36"))
-		draw_colored_polygon(PackedVector2Array([Vector2(-12, -56), Vector2(12, -56), Vector2(7 - tilt * 30, 34), Vector2(-3 - tilt * 30, 34)]), Color("7a5634"))
-		draw_set_transform(Vector2.ZERO)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-60, 84), c + Vector2(60, 84), c + Vector2(190, 205), c + Vector2(-190, 205)]), Color("f0ece4"))
+		var head := c + Vector2(0, 118) + Vector2(0, -98).rotated(tilt * 0.42)
+		Dolls.bust(self, Dolls.him_without(["hat"]), head, 54.0, {"turn": 180.0, "tip": tilt * 0.42, "clip": r})
+		sheet.stand(self, c + Vector2(0, 224), r)
 		draw_set_transform(c + Vector2(0, 118), tilt * 0.42)
 		draw_colored_polygon(PackedVector2Array([Vector2(-11, -52), Vector2(11, -52), Vector2(7 - tilt * 30, 40), Vector2(-3 - tilt * 30, 40)]), Color("6a4a2c"))
 		draw_set_transform(Vector2.ZERO)

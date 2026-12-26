@@ -96,24 +96,39 @@ class Counter extends Mini:
 				words = ""
 				clock = randf_range(1.1, 2.3)
 
+	var bar_: Array = [] # lit and not, and then the counter in front, the same way
+	var pie: Scenery
+
+	func _bar(lit: float, front := false) -> Scenery:
+		var b := Scenery.new(self, Vector2(876, 380), 340, {"tilt": 10.0, "dim": lit, "clear": front})
+		if front:
+			b.m.box(b.wall_at(438, 326, 1.0), Vector3(12, 0.08, 0.8), Color("e8ecf0")).box(b.wall_at(438, 360, 1.3), Vector3(12, 0.8, 0.1), Color("d8dce0"), 14)
+			for q: Array in [[60.0, "c8382e"], [86.0, "e8b83a"], [700.0, "c8382e"], [726.0, "e8b83a"]]: b.m.cyl(b.wall_at(q[0], 324, 1.0), 0.09, 0.09, 0.34, Color(q[1])).cyl(b.wall_at(q[0], 324, 1.0) + Vector3(0, 0.34, 0), 0.07, 0.01, 0.12, Color(q[1]))
+			pie = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.42, 0.56, 0.2, Color("8a9298"), 0, 0, 18).ball(Vector3(0, 0.2, 0), Vector3(0.52, 0.17, 0.42), Color("d8a05a"), 0, 0, 7, 16).cyl(Vector3(0, 0.34, 0), 0.05, 0.05, 0.44, Color("f0a0b8")).done()), Vector2(150, 110), {"tilt": 14.0, "dim": 0.75})
+			return b
+		b.wall(Color("a85a4a"), 8)
+		b.panel(Rect2(0, -4, 876, 154), Color("e8d8b8"), 0, 0.04)
+		for i in 44: b.panel(Rect2(i * 20, 150 + (i % 2) * 10, 20, 10), Color("2a2a30"), 0, 0.05).panel(Rect2(i * 20, 160 - (i % 2) * 10, 20, 10), Color("f0e8d8"), 0, 0.05)
+		for i in 4: b.panel(Rect2(140 + i * 175, 24, 72, 88), Color("c8b898"), 0, 0.06).panel(Rect2(146 + i * 175, 30, 60, 76), Color("7ab0c8") if lit > 0.9 else Color("1c2840"), 0, 0.08, 0.2)
+		for i in 5:
+			var at := b.wall_at(88 + i * 175, 44, 0.7)
+			b.m.bar(at, at + Vector3(0, 1.0, 0), 0.03, Color("2a2a30")).cyl(at + Vector3(0, -0.42, 0), 0.54, 0.18, 0.42, Color("3a7a6a"), 0, 0, 18)
+		return b
+
 	func _draw() -> void:
 		frame("A QUARTER TURN", "Hold %s to turn the bulb. Let go when somebody looks around." % Controls.key("use"))
 		var a := area.position
 		var dark := phase == "dark"
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 380))
-		draw_rect(r, Color("2a2030") if dark else Color("a85a4a"))
-		if not dark:
-			draw_rect(Rect2(r.position, Vector2(876, 150)), Color("e8d8b8"))
-			for i in 44: draw_rect(Rect2(r.position + Vector2(i * 20, 150 + (i % 2) * 10), Vector2(20, 10)), Color("2a2a30"))
+		if bar_.is_empty(): bar_ = [_bar(1.0), _bar(0.3), _bar(1.0, true), _bar(0.3, true)]
+		bar_[1 if dark else 0].show(self, r.position)
 		# the lamps over the stools
 		for i in 5:
 			var l := a + Vector2(90 + i * 175, 58)
 			var mine := i == 2
 			var k := turned / LONG if mine else 0.0
 			var on := not dark and (not mine or k < 0.35 or sin(t * (18.0 + k * 20.0)) > k * 1.5 - 1.0)
-			draw_line(l, l + Vector2(0, 44), Color("2a2a30"), 4.0)
 			if on: draw_colored_polygon(PackedVector2Array([l + Vector2(-34, 74), l + Vector2(34, 74), l + Vector2(84, 290), l + Vector2(-84, 290)]), Color(1.0, 0.92, 0.6, 0.2))
-			draw_colored_polygon(PackedVector2Array([l + Vector2(-14, 44), l + Vector2(14, 44), l + Vector2(40, 74), l + Vector2(-40, 74)]), Color("3a7a6a") if not dark else Color("1c2c2c"))
 			var bulb := l + Vector2(0, 80 + k * 13.0)
 			if mine: draw_rect(Rect2(bulb + Vector2(-6, -14), Vector2(12, 12)), Color("b8b8c0"))
 			draw_circle(bulb, 13.0, Color("fff0b0") if on else Color("8a8478"))
@@ -135,13 +150,11 @@ class Counter extends Mini:
 				var b := Rect2(Vector2(clampf(c.x - w / 2, a.x + 8, a.x + 872 - w), f.end.y + 6), Vector2(w, 34))
 				draw_rect(b, CandleGames.PAPER)
 				middle(b.position + Vector2(w / 2, 25), words, 21, CandleGames.INK, Kit.bold)
-		draw_rect(Rect2(a + Vector2(2, 382), Vector2(876, 56)), Color("3a2a34") if dark else Color("d8dce0"))
-		draw_rect(Rect2(a + Vector2(2, 382), Vector2(876, 7)), Color("5a4450") if dark else Color("f8fafc"))
+		bar_[3 if dark else 2].show(self, r.position)
 		if dark:
 			var c := a + Vector2(440, 372)
 			for k in 4: draw_circle(c - Vector2(0, 40), 150.0 - k * 34.0, Color(1.0, 0.75, 0.35, 0.09))
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-46, 24), c + Vector2(46, 24), c + Vector2(0, -6)]), Color("d8a05a"))
-			draw_rect(Rect2(c + Vector2(-4, -36), Vector2(8, 32)), Color("f0a0b8"))
+			pie.stand(self, c + Vector2(0, 26))
 			draw_circle(c + Vector2(sin(t * 7.0) * 1.5, -44), 8.0, Color("ffb040"))
 			draw_circle(c + Vector2(sin(t * 7.0) * 1.5, -42), 4.5, Color("fff4c0"))
 			var line: String = SONG[clampi(int((5.4 - clock) / 1.08), 0, SONG.size() - 1)]

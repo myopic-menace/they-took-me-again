@@ -140,45 +140,41 @@ class Chair extends Mini:
 		draw_rect(r, Color("8a6a4a"), false, 2.0)
 		draw_multiline_string(Kit.bold, r.position + Vector2(12, 26), words, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 24, fit(Kit.bold, words, px, r.size.x - 24, r.size.y - 14), 4, CandleGames.INK)
 
-	func thing(kind: String, at: Vector2) -> void:
-		match kind:
-			"couch":
-				var c := Color("a8604a")
-				draw_rect(Rect2(at + Vector2(-86, -66), Vector2(172, 46)), c.darkened(0.15))
-				draw_rect(Rect2(at + Vector2(-84, -32), Vector2(82, 22)), c.lightened(0.12))
-				draw_rect(Rect2(at + Vector2(2, -32), Vector2(82, 22)), c.lightened(0.12))
-				for x: float in [-104, 84]: draw_rect(Rect2(at + Vector2(x, -48), Vector2(20, 42)), c)
-				for x: float in [-94, 88]: draw_rect(Rect2(at + Vector2(x, -6), Vector2(7, 9)), Color("4a3424"))
-				draw_circle(at + Vector2(44, -48), 11, Color("5a3a2e")) # that's the cow's
-			"canoe":
-				draw_colored_polygon(PackedVector2Array([at + Vector2(-116, -46), at + Vector2(-88, -34), at + Vector2(88, -34), at + Vector2(116, -46), at + Vector2(92, -6), at + Vector2(-92, -6)]), Color("4a7a5a"))
-				draw_line(at + Vector2(-104, -38), at + Vector2(104, -38), Color("c8a878"), 4)
-				draw_line(at + Vector2(-50, -76), at + Vector2(34, -20), Color("c8a878"), 6)
-				draw_circle(at + Vector2(-54, -78), 9, Color("c8a878"))
-			"lamp":
-				draw_colored_polygon(PackedVector2Array([at + Vector2(-26, -92), at + Vector2(26, -92), at + Vector2(46, -46), at + Vector2(-46, -46)]), Color("c89ad0"))
-				for i in 9: draw_line(at + Vector2(-44 + i * 11, -46), at + Vector2(-44 + i * 11, -36), Color("e8c84a"), 3)
-				draw_circle(at + Vector2(0, -22), 18, Color("4a9a94"))
-				draw_circle(at + Vector2(-6, -26), 4, Color("e8f0e0"))
-				draw_rect(Rect2(at + Vector2(-22, -6), Vector2(44, 7)), Color("8a6a2a"))
+	var yard: Scenery
+	var sale := {}
+
+	func _yard() -> void:
+		yard = Scenery.new(self, Vector2(876, 330), 148, {"sky": Looker.sky(Color("9cc4d8"))})
+		yard.ground(Looker.ground(Color("6a9a4e")), 6, 3.0)
+		for i in 3: yard.put(Scenery.house(1.9, 0.9, [Color("c8b8a0"), Color("a8b8b0"), Color("c8a898")][i], Color("6a4a3a")), Vector3([-4.6, 1.6, 5.4][i], 0, -2.6))
+		for i in 12: yard.prop("picket", 34 + i * 74, 152)
+		for q: Array in [[270.0, 0.55], [610.0, 0.5]]: yard.prop("tree", q[0], 134, {}, q[0], q[1])
+		var at := yard.floor_at(438, 168)
+		yard.m.box(at + Vector3(0, 1.0, 0), Vector3(0.14, 2.0, 0.1), Color("8a6a4a"), 1).box(at + Vector3(0, 1.97, 0.06), Vector3(2.52, 0.56, 0.05), Color("8a3a2a")).box(at + Vector3(0, 1.97, 0.08), Vector3(2.44, 0.48, 0.05), Color("fff8e8"))
+		sale.couch = yard.prop("couch", 438, 308, {"c": "a8604a"}, 0, 1.35)
+		sale.couch.add_child(Kit.show(Kit.Mesher.new().ball(Vector3(0.45, 0.66, -0.18), Vector3(0.2, 0.17, 0.05), Color("5a3a2e"), 15).done())) # that's the cow's
+		var b := Kit.Mesher.new()
+		for x: float in [-1.0, 1.0]: b.bar(Vector3(x * 0.75, 0.1, 0), Vector3(x * 1.6, 0.62, 0), 0.2, Color("4a7a5a"), 1, 0, 8, 0.05)
+		b.soft(Vector3(0, 0.3, 0), Vector3(2.5, 0.5, 0.7), 0.2, Color("4a7a5a"), 1).box(Vector3(0, 0.55, 0.3), Vector3(2.7, 0.05, 0.06), Color("c8a878"), 1).bar(Vector3(-0.8, 1.0, 0.36), Vector3(0.5, 0.2, 0.42), 0.04, Color("c8a878"), 1).box(Vector3(-0.86, 1.04, 0.36), Vector3(0.24, 0.3, 0.04), Color("c8a878"), 1)
+		sale.canoe = yard.put(Kit.show(b.done()), yard.floor_at(438, 308), 0, 1.05)
+		b = Kit.Mesher.new().cyl(Vector3.ZERO, 0.3, 0.28, 0.08, Color("8a6a2a")).ball(Vector3(0, 0.32, 0), Vector3(0.26, 0.26, 0.26), Color("4a9a94")).cyl(Vector3(0, 0.62, 0), 0.62, 0.34, 0.6, Color("c89ad0"), 15, 0.1, 16)
+		for i in 15: b.box(Vector3(sin(i * TAU / 15) * 0.6, 0.56, cos(i * TAU / 15) * 0.6), Vector3(0.04, 0.14, 0.04), Color("e8c84a"))
+		sale.lamp = yard.put(Kit.show(b.done()), yard.floor_at(438, 306))
 
 	func _draw() -> void:
 		frame("SITTING IN FOR DON", "%s to choose, %s to say it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 330))
-		draw_rect(r, Looker.sky(Color("9cc4d8")))
-		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 180)), Looker.ground(Color("6a9a4e")))
-		for i in 24: draw_rect(Rect2(r.position + Vector2(i * 37 + 1, 106), Vector2(24, 52)), Color("e8e4d8")) # a fence
-		draw_rect(Rect2(r.position + Vector2(0, 122), Vector2(876, 8)), Color("e8e4d8"))
-		# Don, as far as anybody knows
-		draw_rect(Rect2(r.position + Vector2(432, 34), Vector2(12, 40)), Color("8a6a4a"))
-		draw_rect(Rect2(r.position + Vector2(346, 8), Vector2(184, 38)), Color("fff8e8"))
-		draw_rect(Rect2(r.position + Vector2(346, 8), Vector2(184, 38)), Color("8a3a2a"), false, 3.0)
+		if yard == null: _yard()
+		for k: String in sale:
+			if sale[k].visible != (k == now()[0]):
+				sale[k].visible = k == now()[0]
+				yard.again()
+		yard.show(self, r.position)
 		middle(r.position + Vector2(438, 37), "ASK DON.", 28, Color("8a3a2a"), Kit.bold)
 		var sway := sin(t * 21.0) * 3.0 * urge if phase == "pick" else 0.0
 		CandleGames.face(self, "Norb", Rect2(r.position + Vector2(376 + sway, 54), Vector2(124, 124)))
 		draw_rect(Rect2(r.position + Vector2(376 + sway, 54), Vector2(124, 124)), Color("8a6a4a"), false, 3.0)
-		thing(now()[0], r.position + Vector2(438, 322))
 		if phase in ["say", "answer"]: bubble(Rect2(r.position + Vector2(300, 182), Vector2(276, 62)), now()[3][chose][1], Color("e8f0ff"), 19)
 		# whoever's at the front of the line
 		var who: Array = now()[1]

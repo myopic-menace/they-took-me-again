@@ -243,28 +243,43 @@ class Eaves extends Mini:
 				at = 1.0
 				end(maxf(0.2, good / float(SAID.size())), 1.4)
 
+	var up_: Scenery
+	var down_: Scenery
+	var last_ := 0.5
+	var way_ := 1.0
+
+	func _house() -> void:
+		up_ = Scenery.new(self, Vector2(840, 84), 46) # the kitchen, from the ankles down
+		up_.wall(Color("7e9a94"), 14, Color("4a5652")).ground(Color("a88a68"), 5)
+		for i in 3: up_.prop("counter", 40 + i * 92, 54, {"c": "8a6a4a"}, 0.0, 1.22)
+		up_.prop("fridge", 640, 54)
+		up_.prop("stove", 738, 54)
+		up_.prop("chair", 440, 60, {}, 30)
+		down_ = Scenery.new(self, Vector2(840, 166), 200, {"tilt": 6.0, "dim": 0.5}) # and the basement, under the boards
+		down_.wall(Color("6a625c"), 13)
+		down_.m.box(down_.wall_at(420, 12, 0.6), Vector3(11.6, 0.34, 1.2), Color("7a5638"), 1)
+		for i in 13: down_.m.box(down_.wall_at(30 + i * 65, 30, 0.9), Vector3(0.12, 0.26, 0.6), Color("5e4028"), 1)
+		down_.m.bar(down_.wall_at(-10, 58, 0.2), down_.wall_at(850, 58, 0.2), 0.07, Color("a8683a")).bar(down_.wall_at(640, 58, 0.2), down_.wall_at(640, 190, 0.2), 0.07, Color("a8683a"))
+		down_.panel(Rect2(90, 84, 120, 66), Color("b8925e"), 0, 0.04)
+		for i in 5: down_.panel(Rect2(98 + (i % 3) * 36, 90 + i / 3 * 28, 28, 22), [Color("e8e0cc"), Color("d8c8a0"), Color("c8d8e0")][i % 3], 0, 0.06)
+
 	func _draw() -> void:
 		frame("THROUGH THE CEILING", "Left and right. Keep the glass right under her. She wanders.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 250))
-		draw_rect(r, Color("2a2018"))
-		draw_rect(Rect2(r.position, Vector2(840, 84)), Color("d8c89a")) # the kitchen, from the ankles down
-		for i in 15:
-			for k in 2: if (i + k) % 2 == 0: draw_rect(Rect2(r.position + Vector2(i * 56, 60 + k * 12), Vector2(56, 12)), Color("a87a5a"))
+		if up_ == null: _house()
+		down_.show(self, r.position + Vector2(0, 84))
+		up_.show(self, r.position)
 		var hx := r.position.x + 50 + mom * 740
-		var lift := absf(sin(t * 9.0)) * 7.0 if rest <= 0.0 else 0.0
-		draw_rect(Rect2(hx - 30, r.position.y, 60, 34), Color("b87a9a"))
-		for k in 2:
-			var fy := r.position.y + 62 - (lift if k == 0 else 7.0 - lift if rest <= 0.0 else 0.0)
-			draw_rect(Rect2(hx - 22 + k * 28, r.position.y + 30, 13, fy - r.position.y - 24), Color("ecbca0"))
-			draw_circle(Vector2(hx - 14 + k * 28, fy), 12, Color("f0a0c0")); draw_circle(Vector2(hx - 8 + k * 28, fy - 5), 7, Color("ffe0ec"))
-		for i in 13: draw_rect(Rect2(r.position + Vector2(i * 65, 84), Vector2(60, 26)), Color("6a4a30") if i % 2 else Color("72523a"))
+		var went := mom - last_
+		if rest <= 0.0 and absf(went) > 0.0001: way_ = signf(went)
+		last_ = mom
+		Dolls.draw(self, "Mom", Vector2(hx, r.position.y + 72), 1.5, {"face": way_ * (0.4 if rest > 0.0 else 1.0), "walk": 1.2 if rest <= 0.0 else 0.0, "clip": Rect2(r.position, Vector2(840, 84))})
 		for d: Array in dust: for k in 3: draw_circle(Vector2(r.position.x + 50 + float(d[0]) * 740 + (k - 1) * 9, r.position.y + 114 + float(d[1]) * (60 + k * 26)), 2.6, Color("e8dcc0", 0.8 - float(d[1]) * 0.6))
 		var gx := r.position.x + 50 + x * 740
 		var close := clampf(1.0 - absf(x - mom) * 5.0, 0.0, 1.0)
 		draw_colored_polygon(PackedVector2Array([Vector2(gx - 24, r.position.y + 111), Vector2(gx + 24, r.position.y + 111), Vector2(gx + 17, r.position.y + 164), Vector2(gx - 17, r.position.y + 164)]), Color("bfe8f0", 0.55))
 		for k in 3: if close > 0.25 + k * 0.25: draw_arc(Vector2(gx, r.position.y + 111), 36 + k * 13, PI * 0.12, PI * 0.88, 20, Color(UI.GREEN, 0.9 - k * 0.2), 3)
-		draw_circle(Vector2(gx, r.position.y + 204), 34, Color("e8b898")); draw_rect(Rect2(gx - 52, r.position.y + 176, 104, 9), Color("20202a")); draw_rect(Rect2(gx - 32, r.position.y + 150 + 8, 64, 20), Color("20202a")); draw_rect(Rect2(gx - 60, r.position.y + 230, 120, 20), Color("2a2a34"))
-		draw_circle(Vector2(gx - 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx + 13, r.position.y + 200), 8, Color.WHITE); draw_circle(Vector2(gx - 13, r.position.y + 196), 3.5, Color("101014")); draw_circle(Vector2(gx + 13, r.position.y + 196), 3.5, Color("101014"))
+		Dolls.bust(self, "Norb", Vector2(gx, r.position.y + 210), 25.0, {"nod": -0.45, "gaze": Vector2(0, 1), "clip": r})
 		edges(r)
 		var pad := Rect2(area.position + Vector2(20, 318), Vector2(840, 148))
 		draw_rect(pad, Color("f4eec8"))

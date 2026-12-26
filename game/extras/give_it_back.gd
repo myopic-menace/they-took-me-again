@@ -215,18 +215,42 @@ class Harp extends Turns.Desk:
 				slips += 1
 		things = things.filter(func(q: Array) -> bool: return q[2] > -60.0)
 
+	var street: Scenery
+	var houses: Array = []
+	var stuff := {} # one of each of the things in the road
+	var harp: Scenery
+
+	func _street() -> void:
+		street = Scenery.new(self, Vector2(848, 376), 100, {"tilt": 32.0, "sky": Looker.sky(Color("9ac4d0"))})
+		street.ground(Looker.ground(Color("6a9a50")), 6, 1.2)
+		street.m.box(street.floor_at(424, 246), Vector3(12, 0.03, 6.6), Looker.ground(Color("5a5a60"), 0.4), 7)
+		street.m.box(street.floor_at(424, 110), Vector3(12, 0.08, 0.3), Looker.ground(Color("a8a49a"), 0.7), 13)
+		for i in 8: houses.append(street.put(Scenery.house(1.4, 0.85, [Color("c88a6a"), Color("d8c89a"), Color("8aa88a"), Color("b0a0b8")][i % 4], Color("6a4a40")), street.floor_at(0, 104)))
+		stuff.cone = Scenery.alone(self, Kit.prop("bp_cone", {}))
+		stuff.goose = Scenery.alone(self, Scenery.goose(Color("f4f1e6")))
+		stuff.bin = Scenery.alone(self, Kit.prop("bin", {}))
+		var b := Kit.Mesher.new().box(Vector3(0, 0.36, 0), Vector3(0.7, 0.05, 0.45), Color("b08a5a"), 1)
+		for x: float in [-0.29, 0.29]: b.box(Vector3(x, 0.17, 0), Vector3(0.06, 0.34, 0.4), Color("8a6a48"), 1)
+		b.cyl(Vector3(0, 0.385, 0), 0.17, 0.24, 0.08, Color("8a9298"), 0, 0, 14).ball(Vector3(0, 0.46, 0), Vector3(0.22, 0.1, 0.2), Color("d8a050"))
+		stuff.pie = Scenery.alone(self, Kit.show(b.done()))
+		var wood := Color("7a4a2c")
+		b = Kit.Mesher.new().box(Vector3(0, 0.62, 0), Vector3(1.5, 0.3, 0.62), wood, 1).box(Vector3(0, 0.6, 0.38), Vector3(1.3, 0.1, 0.18), wood.darkened(0.2), 1)
+		for i in 17: b.box(Vector3(-0.6 + i * 0.075, 0.665, 0.38), Vector3(0.062, 0.03, 0.15), Color("f0e8d4"))
+		for i in 12: b.box(Vector3(-0.56 + i * 0.1, 0.69, 0.34), Vector3(0.03, 0.03, 0.09), Color("2a2420"))
+		b.at(Vector3(0, 0.77, -0.3), Vector3(-12, 0, 0)).box(Vector3(0, 0.3, 0), Vector3(1.5, 0.6, 0.05), wood.lightened(0.1), 1).box(Vector3(0, 0.3, 0.03), Vector3(1.36, 0.48, 0.02), Color("4a8a7a")).at()
+		for x: float in [-0.64, 0.64]:
+			for z: float in [-0.22, 0.26]: b.cyl(Vector3(x, 0.1, z), 0.03, 0.05, 0.4, wood.darkened(0.25), 0, 0, 8).ball(Vector3(x, 0.07, z), Vector3(0.07, 0.07, 0.05), Color("c8a848"))
+		for x: float in [-0.17, 0.02, 0.18]: b.ball(Vector3(x, 0.85, 0.05), Vector3.ONE * (0.1 if x != 0.02 else 0.085), Color("d83a4a"))
+		harp = Scenery.alone(self, Kit.show(b.done()))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: up and down     Catch the notes     %d of %d" % [Controls.key("move"), note, TUNE.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("9ac4d0"))
+		if street == null: _street()
 		for i in 8: # the houses going by
-			var x := fposmod(i * 140.0 - gone * 0.6, 1120.0) - 140.0
-			var h := Rect2(r.position + Vector2(x, 36 + (i % 3) * 10), Vector2(108, 80)).intersection(r)
-			if h.size.x > 4.0:
-				draw_rect(h, [Color("c88a6a"), Color("d8c89a"), Color("8aa88a"), Color("b0a0b8")][i % 4])
-				draw_rect(Rect2(h.position - Vector2(0, 14), Vector2(h.size.x, 16)), Color("6a4a40"))
-		draw_rect(Rect2(r.position + Vector2(0, 116), Vector2(848, 260)), Color("5a5a60"))
-		draw_rect(Rect2(r.position + Vector2(0, 104), Vector2(848, 14)), Color("a8a49a"))
+			houses[i].position = street.floor_at(fposmod(i * 140.0 - gone * 0.6, 1120.0) - 86.0, 104) + Vector3(0, Scenery.HIGH, 0)
+		street.again()
+		street.show(self, r.position)
 		for k in 2:
 			for i in 9:
 				var x := fposmod(i * 110.0 - gone, 990.0) - 90.0
@@ -234,7 +258,7 @@ class Harp extends Turns.Desk:
 				if d.size.x > 1.0: draw_rect(d, Color("d8c050"))
 		for l in 3:
 			for q: Array in things: if q[1] == l and not q[3] and q[2] < 824.0 and q[2] > 10.0: _thing(q[0], Vector2(area.position.x + 16 + q[2], lane_y(l)))
-			if roundi(y_) == l: _harp(Vector2(area.position.x + 206, lane_y(y_)))
+			if roundi(y_) == l: _harp(Vector2(area.position.x + 216, lane_y(y_)))
 		speaks(436)
 
 	func _thing(k: String, p: Vector2) -> void:
@@ -248,50 +272,9 @@ class Harp extends Turns.Desk:
 				draw_set_transform(p, 0.0, Vector2(1.0, 0.4))
 				draw_circle(Vector2.ZERO, 32, Color("2a2a2e"))
 				draw_set_transform(Vector2.ZERO)
-			"cone":
-				draw_rect(Rect2(p + Vector2(-20, 6), Vector2(40, 8)), Color("c85a20"))
-				draw_colored_polygon(PackedVector2Array([p + Vector2(-13, 6), p + Vector2(0, -34), p + Vector2(13, 6)]), Color("f07a30"))
-				draw_rect(Rect2(p + Vector2(-8, -12), Vector2(16, 7)), Color.WHITE)
-			"goose":
-				draw_set_transform(p + Vector2(0, -8), 0.0, Vector2(1.6, 1.0))
-				draw_circle(Vector2.ZERO, 15, Color("f4f0e8"))
-				draw_set_transform(Vector2.ZERO)
-				draw_line(p + Vector2(-16, -12), p + Vector2(-22, -42), Color("f4f0e8"), 9)
-				draw_circle(p + Vector2(-24, -44), 8, Color("f4f0e8"))
-				draw_line(p + Vector2(-31, -43), p + Vector2(-42, -40), Color("e88a2a"), 6)
-				draw_circle(p + Vector2(-26, -46), 2, INK)
-			"pie":
-				draw_line(p + Vector2(-16, 12), p + Vector2(-16, -8), Color("8a6a48"), 5)
-				draw_line(p + Vector2(16, 12), p + Vector2(16, -8), Color("8a6a48"), 5)
-				draw_rect(Rect2(p + Vector2(-26, -14), Vector2(52, 8)), Color("b08a5a"))
-				draw_set_transform(p + Vector2(0, -20), 0.0, Vector2(1.6, 0.6))
-				draw_circle(Vector2.ZERO, 14, Color("d8a050"))
-				draw_set_transform(Vector2.ZERO)
-			"bin":
-				draw_rect(Rect2(p + Vector2(-16, -26), Vector2(32, 38)), Color("6a7a80"))
-				draw_rect(Rect2(p + Vector2(-20, -32), Vector2(40, 8)), Color("8a9aa0"))
+			"cone", "goose", "pie", "bin": stuff[k].stand(self, p + Vector2(0, 14), Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 
 	func _harp(p: Vector2) -> void:
 		var j := Vector2(0, sin(t * 26.0) * (5.0 if bang > 0.0 else 1.2))
-		var q := p + j
-		var wood := Color("7a4a2c")
-		var lean := q + Vector2(-92, 10) # him, hanging on to the back of it
-		draw_line(lean + Vector2(2, -26), lean + Vector2(-22 + sin(t * 14.0) * 12.0, 4), Color("4a4a58"), 12)
-		draw_line(lean + Vector2(2, -26), lean + Vector2(-6 - sin(t * 14.0) * 12.0, 4), Color("4a4a58"), 12)
-		draw_colored_polygon(PackedVector2Array([lean + Vector2(-16, -20), lean + Vector2(4, -76), lean + Vector2(32, -72), lean + Vector2(20, -18)]), Color("8a7a5a"))
-		draw_line(lean + Vector2(20, -66), q + Vector2(-46, -44), Color("7a6a4a"), 9)
-		var h := lean + Vector2(26, -90)
-		draw_circle(h, 17, Color("e8bc9c"))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(18, 3), h + Vector2(-14, 3), h + Vector2(-2, 22), h + Vector2(12, 24)]), Color("5a4030"))
-		draw_circle(h + Vector2(11, -2), 2.5, INK)
-		draw_rect(Rect2(h + Vector2(-16, -30), Vector2(32, 17)), Color("4a4038"))
-		draw_rect(Rect2(h + Vector2(-27, -15), Vector2(54, 5)), Color("3a322c"))
-		draw_rect(Rect2(q + Vector2(-50, -50), Vector2(112, 24)), wood)
-		draw_colored_polygon(PackedVector2Array([q + Vector2(-50, -50), q + Vector2(-62, -88), q + Vector2(50, -88), q + Vector2(62, -50)]), wood.lightened(0.12))
-		draw_colored_polygon(PackedVector2Array([q + Vector2(-42, -55), q + Vector2(-51, -82), q + Vector2(43, -82), q + Vector2(52, -55)]), Color("4a8a7a"))
-		for x in 10: draw_rect(Rect2(q + Vector2(-44 + x * 10.4, -40), Vector2(7, 9)), Color("f0e8d4"))
-		for x: float in [-42.0, 54.0]:
-			draw_line(q + Vector2(x, -26), q + Vector2(x, 6), wood.darkened(0.25), 7)
-			draw_circle(p + Vector2(x, 9), 6, Color("c8a848"))
-		draw_circle(q + Vector2(-2, -52), 6, Color("d83a4a"))
-		for d: float in [-12.0, 8.0]: draw_circle(q + Vector2(d, -54), 8, Color("d83a4a"))
+		Dolls.draw(self, "Norb", p + Vector2(-92, 14), 0.74, {"face": 1.0, "tip": 0.16, "walk": 2.6, "left": p + Vector2(-54, -40), "right": p + Vector2(-54, -36)})
+		harp.stand(self, p + j + Vector2(6, 14))
