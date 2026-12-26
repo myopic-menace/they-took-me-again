@@ -192,7 +192,7 @@ static func _pond(p: Place, m: Kit.Mesher, c: Vector2, r: Rect2) -> void:
 	for i in 64:
 		BackPlaces._flat(m, 0.007, mid, rim.call(i, 0.55), rim.call(i + 1, 0.55), SOIL, 12)
 		BackPlaces._flat(m, 0.013, mid, rim.call(i, 0.0), rim.call(i + 1, 0.0), WATER, 19)
-		BackPlaces._flat(m, 0.018, mid, rim.call(i, -1.3), rim.call(i + 1, -1.3), WATER.darkened(0.14), 19)
+		BackPlaces._flat(m, 0.018, mid, rim.call(i, -1.3), rim.call(i + 1, -1.3), WATER.darkened(0.14), 19, Scenery.OPEN) # it only freezes round the edge
 	for j in range(floori(mid.y - r.size.y / 2), ceili(mid.y + r.size.y / 2)):
 		for i in range(floori(mid.x - r.size.x / 2), ceili(mid.x + r.size.x / 2)):
 			var far := ((Vector2(i + 0.5, j + 0.5) - mid) / (r.size / 2.0)).length()

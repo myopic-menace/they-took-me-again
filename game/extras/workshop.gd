@@ -1256,7 +1256,7 @@ class Dig extends Mini:
 						for z in 3: k.disc(Vector2(0, -24) + Vector2.from_angle(z * TAU / 3.0) * 10, 4, Color("2a2a30"))
 						k.disc(Vector2(0, -24), 4, Color("2a2a30")), {"pitch": 34.0})
 				else: middle(r.get_center() + Vector2(0, 10), str(d), 30, [Color("ff7a4a"), Color("ffc05a"), Color("a8d0e0"), Color("7aa0ff")][mini(d - 1, 3)], Kit.bold)
-			if p == me: draw_rect(r.grow(2), UI.GREEN, false, 4.0)
+			if p == me: draw_rect(r.grow(2), Color(0.05, 0.05, 0.06, 0.75), false, 8.0); draw_rect(r.grow(2), UI.GREEN, false, 4.0)
 		middle(Vector2(area.get_center().x, area.position.y + 470), said, 25, UI.TEXT, Kit.hand)
 
 

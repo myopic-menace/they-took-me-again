@@ -455,7 +455,7 @@ class Behind extends Mini:
 				var c := Color("ff6a4a") if not hidden(i) else Color("ffe08a")
 				var side := Vector2.from_angle(to + PI / 2)
 				draw_colored_polygon(PackedVector2Array([at, m + side * 34, m - side * 34]), Color(c, 0.32))
-			if not q.is_empty(): middle(Vector2(at.x, maxf(at.y - 62, a.y + 96)), "!" if now else "?", 38, Color("ff6a4a") if now else Color("ffffff"), Kit.bold)
+			if not q.is_empty(): shout(Vector2(at.x, maxf(at.y - 62, a.y + 96)), "!" if now else "?", 38, Color("ff6a4a") if now else Color("ffffff"), Kit.bold)
 		draw_rect(Rect2(a + Vector2(24, 418), Vector2(832, 60)), Color("1c1f20"))
 		if huh > 0.0: text(a + Vector2(44, 456), "\"%s\"  %s" % [words, SO[(missed - 1) % SO.size()]], 24, Color("ffb08a"), Kit.hand)
 		else:

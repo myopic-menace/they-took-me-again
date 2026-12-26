@@ -36,6 +36,7 @@ var inside := -2
 var inside_house := ""
 
 var _ground_c := PackedColorArray()
+const OPEN := 29 # water (19) that doesn't freeze over in the winter
 var _ground_p := PackedByteArray()
 var _seen_now := PackedByteArray()
 var _seen_ever := PackedByteArray()
@@ -390,6 +391,7 @@ func _indoor(n: Node3D, r: int) -> Array:
 ## The pattern to draw a square of ground with. A road that goes north to south is 24 in place of 7, so that the snow on it gets
 ## tire tracks the way the cars go.
 func _laid(i: int, j: int, p: int) -> int:
+	if p == OPEN: return 19
 	if p != 7: return p
 	var across := 1
 	var along := 1
@@ -420,7 +422,7 @@ func _make_ground() -> void:
 					var p := _ground_p[n]
 					var long := 1 # as far as it's all the same
 					while i + long < mini(cx + 32, x0 + w) and _ground_p[n + long] == p and _ground_c[n + long] == c: long += 1
-					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, _laid(i, j, p), 0.0, Vector2(i, -j - 1))
+					if c.a > 0.0: m.quad(Vector3(i, 0, j + 1), Vector3(i + long, 0, j + 1), Vector3(i + long, 0, j), Vector3(i, 0, j), c, _laid(i, j, p), Scenery.OPEN if p == OPEN else 0.0, Vector2(i, -j - 1))
 					if p == 6 and c.a > 0.0:
 						for q in long:
 							if room_at[n + q] < 0 and rng.randf() < 0.3:
