@@ -476,7 +476,7 @@ class Cups extends ShJob:
 		while px > 14 and Kit.hand.get_multiline_string_size(q[0], HORIZONTAL_ALIGNMENT_CENTER, 112, px).y > 88 or Array((q[0] as String).split(" ")).any(func(w: String) -> bool: return Kit.hand.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 112): px -= 1
 		var tall := Kit.hand.get_multiline_string_size(q[0], HORIZONTAL_ALIGNMENT_CENTER, 112, px).y
 		draw_multiline_string(Kit.hand, c + Vector2(-56, 1 - tall / 2 + px * 0.8), q[0], HORIZONTAL_ALIGNMENT_CENTER, 112, px, -1, Color("1c1814"))
-		words(Rect2(340, 110, 500, 150), said if wait > 0.0 else "Juniper's written \"%s\"." % q[0], 28, (OK if fine else NO) if wait > 0.0 else UI.TEXT, Kit.hand)
+		words(Rect2(340, 110, 500, 150), said if wait > 0.0 else "Juniper's written \"%s\"%s" % [q[0], "" if (q[0] as String).right(1) in [".", "?", "!"] else "."], 28, (OK if fine else NO) if wait > 0.0 else UI.TEXT, Kit.hand)
 		for i in people_.size():
 			var r := box_(i)
 			var b := Rect2(a + r.position, r.size)

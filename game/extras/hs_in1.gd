@@ -593,7 +593,7 @@ class Scale extends Mini:
 				pts.append(Vector2(x + bend, lerpf(top, low, k)))
 			draw_polyline(pts, Color("d8b060").lerp(Color.WHITE, ring[i] * 0.6), 3.0, true)
 			if ring[i] > 0.02: draw_rect(r, Color(1.0, 0.85, 0.5, ring[i] * 0.55))
-			if i in not_it: middle(r.get_center() + Vector2(0, 14), "fine", 24, Color("8a867a"), Kit.hand)
+			if i in not_it: middle(r.get_center() + Vector2(0, 14), "fine", 24, Color("5a564c"), Kit.hand)
 			if i == at_ and next >= 8: draw_rect(r, UI.GREEN, false, 5.0)
 		for i in 3: draw_circle(area.position + Vector2(400 + i * 40, 34), 9, UI.GREEN if i < round_ or bad == -1 else Color("3a3e40"))
 		middle(Vector2(area.get_center().x, area.position.y + 480), said, 25, UI.TEXT, Kit.hand)

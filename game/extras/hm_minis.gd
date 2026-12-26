@@ -76,7 +76,7 @@ class Dial extends Mini:
 			for y: int in [-1, 0, 1]:
 				middle(r.get_center() + Vector2(0, 20 + y * 58), str(posmod(set_[i] - y, 10)), 56 if y == 0 else 34, (UI.GREEN if up else UI.TEXT) if y == 0 else Color(0.64, 0.64, 0.68), Kit.bold)
 			draw_rect(r, UI.GREEN if i == at_ else UI.LINE, false, 4.0 if i == at_ else 2.0)
-			middle(Vector2(r.get_center().x, r.end.y + 30), o.under[i], 20, UI.DIM, Kit.bold)
+			middle(Vector2(r.get_center().x, r.end.y + 30), o.under[i], 20, Color("1c1e20"), Kit.bold)
 		if not o.notes.is_empty():
 			for i in o.notes.size():
 				var q := Rect2(area.position + Vector2(98 + i * 116, 374), Vector2(104, 52))

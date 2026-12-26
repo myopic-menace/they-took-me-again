@@ -379,7 +379,7 @@ class Frame extends Mini.Bowl:
 		super()
 		var a := area.position
 		CandleGames.face(self, "Mom", Rect2(a + Vector2(676, 76), Vector2(128, 128)))
-		draw_multiline_string(Kit.hand, a + Vector2(622, 264), HERS[mini(turn, 2)][1 if state == 3 else 0], HORIZONTAL_ALIGNMENT_CENTER, 236, 22, 4, Color("ffc0dc"))
+		draw_multiline_string(Kit.hand, a + Vector2(630, 264), HERS[mini(turn, 2)][1 if state == 3 else 0], HORIZONTAL_ALIGNMENT_CENTER, 222, 22, 4, Color("ffc0dc"))
 
 	func _keep() -> void:
 		if not o.has("out"): return
@@ -480,7 +480,7 @@ class Quiet extends Mini:
 				c.draw_circle(Vector2(0, -22), 24, Color("e0ac8c"))
 				for k in 4: c.draw_line(Vector2(-19 + k * 12.5, -44), Vector2(-17 + k * 11, -22), Color("ecc4aa"), 12.0), {"yaw": 0.0, "clip": Rect2(a + Vector2(32, 92), Vector2(150, 150))})
 		bar(a + Vector2(32, 262), 150, breath, Color("d8604a") if breath < 0.3 else Color("6ab8e8"))
-		text(a + Vector2(196, 277), "GASP!" if gasp > 0.0 else "breath", 19, UI.AMBER if gasp > 0.0 else UI.DIM)
+		text(a + Vector2(196, 277), "GASP!" if gasp > 0.0 else "breath", 19, UI.AMBER if gasp > 0.0 else UI.TEXT)
 		# what he's trying not to say
 		var road := Rect2(a + Vector2(2, 318), Vector2(876, 92))
 		draw_rect(road, Color("1a1e24"))

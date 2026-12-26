@@ -1237,14 +1237,18 @@ class Files extends Mini:
 				draw_rect(r.grow(2), UI.GREEN, false, 3)
 			var name_ := Track.title(id)
 			var px := 23
-			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > (340.0 if shut else 238.0): px -= 1
+			var where: String = by.get(id, "")
+			var small := 16
+			while small > 11 and Kit.bold.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > 92.0: small -= 1
+			var room := 340.0 if shut else minf(238.0, r.size.x - 50.0 - Kit.bold.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x)
+			while px > 17 / Kit.large and Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room: px -= 1
+			if Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room: # all of it is on the page next to it
+				while name_.length() > 8 and Kit.bold.get_string_size(name_ + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room: name_ = name_.left(-1)
+				name_ = name_.strip_edges().trim_suffix(":") + "..."
 			text(r.position + Vector2(12, 24), name_, px, Color("efe2c0") if shut else Color("2a2018"), Kit.bold)
 			var got := Cases.clues(id)
-			var where: String = by.get(id, "")
 			var begun := got.y > 0 and got.x > 0 and not shut
 			if where != "":
-				var small := 16
-				while small > 11 and Kit.bold.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > 92.0: small -= 1
 				_right(r.position + Vector2(r.size.x - 30, 14 if begun else 22), where, small, Color("2f5a38"))
 			if begun: _right(r.position + Vector2(r.size.x - 30, 29 if where != "" else 23), "%d of %d" % [got.x, got.y], 15 if where != "" else 19, Color("6a3a20"))
 			if not shut and Track.where(id) == Game.me.place.key: # the next bit's in this very place

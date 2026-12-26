@@ -152,14 +152,14 @@ class Belt extends Mini:
 		text(Vector2(area.end.x - 192, y - 201), "%.2f" % (float(o.get("n", 4)) / 10.0 + 0.1 * steps / FAR), 24, UI.GREEN)
 		var at := Vector2(lerpf(area.end.x - 250, area.position.x + 170, back), y - 6 - sin(hop * PI) * 9.0)
 		_him(at)
-		var L := Vector2(area.position.x + 130, area.position.y + 150) # the two feet, and a ring that shrinks to the one that's next
+		var L := Vector2(area.position.x + 130, area.position.y + 104) # the two feet, and a ring that shrinks to the one that's next
 		for i in 2:
 			var p := L + Vector2(i * 140, 0)
 			var next: bool = i == foot
-			draw_circle(p, 38, Color("2c3a34") if next else Color("22252a"))
-			draw_arc(p, 38, 0, TAU, 40, UI.GREEN if next else UI.LINE, 3.0)
+			draw_circle(p, 32, Color("2c3a34") if next else Color("22252a"))
+			draw_arc(p, 32, 0, TAU, 40, UI.GREEN if next else UI.LINE, 3.0)
 			middle(p + Vector2(0, 8), ["LEFT", "RIGHT"][i], 19, UI.TEXT if next else UI.DIM)
-			if next: draw_arc(p, 38 + maxf(0.0, due) * 70.0, 0, TAU, 40, UI.AMBER if absf(due) > wide() else UI.GREEN, 4.0)
+			if next: draw_arc(p, 32 + maxf(0.0, due) * 60.0, 0, TAU, 40, UI.AMBER if absf(due) > wide() else UI.GREEN, 4.0)
 		var bar := Rect2(area.position.x + 90, area.end.y - 112, area.size.x - 180, 12)
 		draw_rect(bar, Color("26282c"))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * steps / FAR, 12)), UI.GREEN)

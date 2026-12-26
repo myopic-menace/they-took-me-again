@@ -163,7 +163,7 @@ class Sunny extends Mini:
 				draw_circle(nose.lerp(to, q) - Vector2(0, sin(q * PI) * 60.0), 3.0 + j * 0.4, Color("c8ecff"))
 		text(a + Vector2(18, 470), DAYS[day][0], 21, UI.AMBER, Kit.bold)
 		if aside_for > 0.0: middle(a + Vector2(520, 470), aside, 20, UI.TEXT)
-		text(a + Vector2(754, 470), "%d waves" % hits, 21, UI.GREEN, Kit.bold)
+		text(a + Vector2(754, 470), "1 wave" if hits == 1 else "%d waves" % hits, 21, UI.GREEN, Kit.bold)
 
 	func _car(at: Vector2) -> void:
 		var hop := sin(t * 14.0) * 1.0 if rest <= 0.0 else 0.0

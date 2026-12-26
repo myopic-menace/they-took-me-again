@@ -704,7 +704,7 @@ class Aisle extends Mini:
 				draw_set_transform(Vector2.ZERO)
 		for f: Array in falls: draw_circle(a + f[0], 5, Color("ffc03a"))
 		for i in 5: draw_colored_polygon(PackedVector2Array([a + Vector2(690 + i * 32, 44), a + Vector2(702 + i * 32, 20), a + Vector2(714 + i * 32, 44)]), Color("ffc03a") if i < chips else Color("2a2e30"))
-		if said_t > 0.0: ConGames.bubble(self, a + Vector2(420, 40), said, UI.AMBER, 22)
+		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 84), said, UI.AMBER, 22)
 
 	func _who(p: Vector2, w: Dictionary) -> void:
 		var f := signf(w.v)
@@ -884,7 +884,7 @@ class Quiz extends Mini:
 		stage.show(self, a + Vector2(2, 58))
 		draw_rect(r, Color("1c2c6a")); draw_rect(r, Color("ffe08a"), false, 3)
 		draw_multiline_string(Kit.bold, r.position + Vector2(24, 50), q()[1].left(int(shown)) if state == 0 else q()[1], HORIZONTAL_ALIGNMENT_LEFT, 692, 29, 3, Color.WHITE)
-		if q()[0] in o.get("known", []): text(a + Vector2(72, 226), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
+		if q()[0] in o.get("known", []): text(a + Vector2(94, 193), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
 		for i in 4:
 			if state == 0: continue
 			var b := box(i)
@@ -1218,7 +1218,7 @@ class Runway extends Mini:
 			if n[2] == 1 or y < -46 or y > 330: continue
 			_arrow(o_ + Vector2(n[1] * 70, y), n[1], [Color("ff6a9a"), Color("6ac8ff"), Color("8affc8"), Color("ffc864")][n[1]] if n[2] == 0 else Color("4a2a30"), false)
 		bar(a + Vector2(24, 70), 220, crowd, UI.AMBER)
-		text(a + (Vector2(254, 84) if Settings.large else Vector2(24, 106)), "the room", 18, UI.DIM)
+		captioned(a + (Vector2(258, 86) if Settings.large else Vector2(28, 108)), "the room", 18, UI.TEXT)
 		if run > 2: text(a + Vector2(400, 90), "%d in a row" % run, 24, UI.GREEN, Kit.bold)
 		if said_t > 0.0: shout(a + Vector2(280, 130), said, 28, UI.TEXT, Kit.title)
 
