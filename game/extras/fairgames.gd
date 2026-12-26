@@ -399,7 +399,7 @@ class Stroll extends Turns.Desk:
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		draw_rect(r, Color("3a4a78"))
 		for i in 5: draw_rect(Rect2(r.position + Vector2(0, i * 34), Vector2(848, 34)), Color("3a4a78").lerp(Color("e89a6a"), i / 5.0))
-		draw_rect(Rect2(r.position + Vector2(0, 170), Vector2(848, 206)), Color("6a8a4a"))
+		draw_rect(Rect2(r.position + Vector2(0, 170), Vector2(848, 206)), Looker.ground(Color("6a8a4a")))
 		draw_rect(Rect2(r.position + Vector2(0, 204), Vector2(848, 104)), Color("b08a5a"))
 		for i in 8: # bunting, and the posts it's on
 			var x := fposmod(i * 122.0 - went * 0.8, 976.0) - 64.0
@@ -531,7 +531,7 @@ class Loop extends Turns.Desk:
 	func _draw() -> void:
 		frame(o.title, "Hold %s: go after him" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("7a9a58"))
+		draw_rect(r, Looker.ground(Color("7a9a58")))
 		for i in 40: draw_circle(r.position + Vector2(10 + fmod(i * 197.3, 828), 8 + fmod(i * 83.7, 360)), 3, Color("6a8a4c"))
 		var c := spot(0)
 		draw_rect(Rect2(c - Vector2(30, 30), Vector2(WIDE + 60, TALL + 60)), Color("b8b0a0"))

@@ -19,6 +19,7 @@ static func human(m: Mini, c: Vector2, k: float, doing := -1, heads := 0.0) -> v
 		for i in 2:
 			m.draw_circle(Vector2(-34 + i * 68, -108 + 44.0 * (1.0 - heads)), 21, Color("e6b498") if i == 0 else Color("98b8a4"))
 			m.draw_arc(Vector2(-34 + i * 68, -112 + 44.0 * (1.0 - heads)), 21, PI, TAU, 14, Color("a8a29c") if i == 0 else Color("e8c070"), 11)
+		for i in 4: m.draw_circle(Vector2(-34, -108 + 44.0 * (1.0 - heads)) + Vector2.from_angle(PI + 0.3 + i * 0.85) * 25.0, 6.5, Color("e88aa8") if i % 2 else Color("8ac0d8")) # Mom's curlers
 	m.draw_colored_polygon([Vector2(-70, -84), Vector2(70, -84), Vector2(92, -18), Vector2(-92, -18)], skin.lightened(0.06))
 	m.draw_colored_polygon([Vector2(-61, -76), Vector2(61, -76), Vector2(79, -22), Vector2(-79, -22)], Color("26333c"))
 	m.draw_line(Vector2(0, -75), Vector2(0, -62), Color("8a8e98"), 2)

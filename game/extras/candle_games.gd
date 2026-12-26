@@ -805,7 +805,7 @@ class Sit extends Mini:
 			draw_rect(Rect2(c + Vector2(-34, -96), Vector2(68, 82)), Color("7a3a4a")); draw_rect(Rect2(c + Vector2(-40, -34), Vector2(80, 36)), Color("8a4656")); draw_rect(Rect2(c + Vector2(-34, 2), Vector2(8, 20)), Color("3a2420")); draw_rect(Rect2(c + Vector2(26, 2), Vector2(8, 20)), Color("3a2420"))
 		if not up.is_empty(): low = 1.0 - clampf(up.values().min() / 7.0, 0.0, 1.0)
 		var her := Vector2(HOME, 366.0 - low * 16.0) if gone <= 0.0 else Vector2(lerpf(spot(where), HOME, absf(gone - 1.1) / 1.1), 372.0)
-		ConGames.body(self, a + her, 0.92, Color("d888a8"), Color("ecbca0"), Color("c8b8b0"), "", 1.0)
+		ConGames.body(self, a + her, 0.92, Color("d888a8"), Color("ecbca0"), Color("c8b8b0"), "curlers", 1.0)
 		draw_set_transform(Vector2.ZERO)
 		if gone <= 0.0 and low > 0.55 and not last: ConGames.bubble(self, a + Vector2(HOME, 214), "I'll just...", UI.AMBER, 20)
 		var me := Vector2(x, 420.0 if not (ended or last and absf(x - 520.0) < 8.0 and ended) else 372.0)

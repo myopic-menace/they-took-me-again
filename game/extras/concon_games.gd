@@ -46,6 +46,11 @@ static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: 
 			m.draw_rect(Rect2(-19, -146, 38, 23), Color("222228"))
 			m.draw_rect(Rect2(-19, -130, 38, 6), Color("6a2f36"))
 		"cone": m.draw_colored_polygon(PackedVector2Array([Vector2(-20, -122), Vector2(0, -172), Vector2(20, -122)]), Color("ff7a2a"))
+		"curlers": # Mom's
+			for i in 5:
+				var q := Vector2(-5 * face, -115) + Vector2.from_angle(PI + 0.2 + i * 0.66) * 20.0
+				m.draw_circle(q, 7.5, Color("e88aa8") if i % 2 else Color("8ac0d8"))
+				m.draw_circle(q, 3, Color("a86080") if i % 2 else Color("5a8aa0"))
 		"horns":
 			for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 8, -126), Vector2(z * 32, -158), Vector2(z * 21, -120)]), Color("e8e0c8"))
 		"helmet":

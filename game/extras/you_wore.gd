@@ -14,7 +14,7 @@ const WORE := {
 	"doublefedora": ["Kiran", "Dude. Your hat's got a hat.", "One's a backup.", "Which one?", "...I'd have to see the paperwork."],
 	"leopardfedora": ["Wanda", "I had a coat to go with that, sugar.", "What HAPPENED to it?", "It got me Ray. He thought I was a couch."],
 	"hivisfedora": ["Gus", "Saw you comin'.", "WHEN?", "Tuesday."],
-	"tenderfedora": ["Brad", "Bro. Is your hat breaded?", "It's SEASONED.", "I'm on a cut, bro. I can't be near that hat."],
+	"tenderfedora": ["Brad", "Bro. Is your hat breaded?", "It's seasoned.", "I'm on a cut, bro. I can't be near that hat."],
 	"pizzafedora": ["Mom", "That's a pizza box, sweetie.", "It's CORRUGATED, Mother. There's a coupon on the inside.", "Then take it off when you get to the register, hon."],
 	"mothership": ["Regular Steve", "THAT IS A GOOD LIKENESS OF NOTHING I KNOW.", "You're STARING at it, Steve.", "THE THIRD LIGHT IS OUT. I WOULD IMAGINE. IF I KNEW."],
 	"woolfedora": ["Mom", "Oh, you've got it on!", "It was the NEAREST one, Mother.", "There's a whole row of them at home, hon.", "...Nearest to my heart. Don't tell anybody."],

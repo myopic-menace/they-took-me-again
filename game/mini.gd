@@ -420,6 +420,7 @@ class Radio extends Mini:
 class Eyes extends Mini:
 	## Look him in the eyes. Everything else in the room is so much easier to look at.
 	const PULLS := ["the duck", "his lanyard", "the ceiling", "your sandals", "the door", "that one mole", "the middle distance", "a safe corner"]
+	const WAYS := [0, 80, -90, 100, 180, 35, -145, 145] # and where each of them is
 	const THOUGHTS := ["Is this how long? Is this too long?", "Blink. No. Don't blink. Did he blink?", "Say something. No, don't.", "Which eye? WHICH EYE?", "What are my hands doing?", "I miss the basement."]
 	var gaze := Vector2(-160, 60)
 	var pull := Vector2.ZERO
@@ -430,6 +431,9 @@ class Eyes extends Mini:
 	var held := false # his eyes haven't left, all through this one
 
 	func matters() -> int: return 2
+
+	## Either eye will do, and so will anywhere between them.
+	func on_them() -> bool: return gaze.distance_to(Vector2(clampf(gaze.x, -84.0, 84.0), -30.0)) < 54.0
 
 	## Whose eyes they are is up to whoever asks: what else there is to look at, and what goes through his head.
 	func pulls() -> Array: return o.get("pulls", PULLS)
@@ -448,10 +452,10 @@ class Eyes extends Mini:
 			warn = 0.35
 			next = randf_range(1.6, 2.6) + warn
 			word = (word + randi_range(1, pulls().size() - 1)) % pulls().size()
-			pull = Vector2.from_angle(randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
+			pull = Vector2.from_angle(deg_to_rad(WAYS[word]) + randf_range(-0.25, 0.25) if not o.has("pulls") else randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
 		gaze += (Controls.stick() * 285.0 + (pull if warn <= 0.0 else Vector2.ZERO)) * dt
 		gaze = gaze.limit_length(260.0)
-		var good := gaze.length() < 74.0
+		var good := on_them()
 		if not good: held = false
 		fill = clampf(fill + (dt * 0.115 * float(o.get("fast", 1.0)) if good else -dt * 0.05), 0.0, 1.0)
 		if fill >= 1.0:
@@ -489,7 +493,7 @@ class Eyes extends Mini:
 				draw_line(e + Vector2(-60, 0), e + Vector2(60, 0), skin.darkened(0.5), 4)
 		draw_arc(c + Vector2(0, 86), 60, 0.35, PI - 0.35, 20, Color("4a2a4a"), 7)
 		var g := c + gaze
-		var good := gaze.length() < 74.0
+		var good := on_them()
 		var col := UI.GREEN if good else Color("ff6a5a")
 		draw_arc(g, 22 + sin(t * 9) * 2, 0, TAU, 24, Color(0, 0, 0, 0.7), 8)
 		draw_arc(g, 22 + sin(t * 9) * 2, 0, TAU, 24, col, 4)

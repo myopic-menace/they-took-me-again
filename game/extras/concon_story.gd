@@ -129,7 +129,7 @@ func _steps() -> Array:
 			await talk([["Norb", "Trent's had his costume since March. I've got till ten o'clock tomorrow, and a coat."], ["Norb", "But they've left everything out. It's a whole hall of parts."], ["Norb", "It isn't stealing. It's a SCAVENGER hunt. I just haven't told anybody."]]),
 		"on": {
 			"cc_cones": func() -> void: await _scrap("cc_got_cone", [["Norb", "A cone. A safety vest. And a carrot. Somebody's going home without a carrot."]], "Something orange"),
-			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
+			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been seasoned."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
 			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for me."],
 				["Norb", "And there's the curtain. Nobody's guarding it."], [null, "rustle"], ["Norb", "..."], ["Norb", "It's a lamp, six chairs, and a blanket. There's a sign. \"TOO LOUD? SIT DOWN. YOU DON'T HAVE TO BE ANYBODY IN HERE.\""],
 				["Norb", "The knight's asleep in the corner. He's got his helmet on his knee. He looks like somebody's uncle."], ["Norb", "I kept a LOG on these people."], ["Norb", "I'll sit down. One minute. For the investigation."], [func() -> void:
@@ -306,7 +306,7 @@ func _jam() -> void:
 		0: await talk([["Norb", "I'm not winning because of a door. Kyle, take the left. Kyle, take the right. Kyle... point."], [CANE, "With pleasure."]])
 		1: await talk([[TRENT, "Never."], ["Norb", "...Good. I'd have thought less of you. Kyles! PULL!"]])
 		2: await talk([["Norb", "It says \"STAFF\". I've got the badge. I've got the..."], [TRENT, "It's all right, Norm. Go on. I'd only have stood there. I only built it so I'd have something to come in."], ["Norb", "..."], ["Norb", "Oh, for... KYLES! Everybody PULL!"]])
-	await g.play(Mini.Timing.new({"title": "PULL", "yes": "He MOVED!", "no": "That was his ear.", "rounds": [["\"On three. Is it ON three, or AFTER three?\"", 0.2, 0.9], ["\"Breathe in, Trent.\" \"I'm made of FOAM.\"", 0.16, 1.15], ["\"Everybody think THIN.\"", 0.13, 1.35]]}))
+	await g.play(HandsOn.play("rock"))
 	g.lock()
 	Sound.play("pop")
 	Sound.play("boom", -6.0)

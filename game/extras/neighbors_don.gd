@@ -166,8 +166,8 @@ class Chair extends Mini:
 		frame("SITTING IN FOR DON", "%s to choose, %s to say it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 330))
-		draw_rect(r, Color("9cc4d8"))
-		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 180)), Color("6a9a4e"))
+		draw_rect(r, Looker.sky(Color("9cc4d8")))
+		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 180)), Looker.ground(Color("6a9a4e")))
 		for i in 24: draw_rect(Rect2(r.position + Vector2(i * 37 + 1, 106), Vector2(24, 52)), Color("e8e4d8")) # a fence
 		draw_rect(Rect2(r.position + Vector2(0, 122), Vector2(876, 8)), Color("e8e4d8"))
 		# Don, as far as anybody knows

@@ -300,7 +300,8 @@ static func robot(g: Game) -> void:
 	g.norb.position = g.place.nearest_free(steve.position + Vector3(0, 0, 3.0))
 	var w := {"who": "Teenager", "p": g.place.person("Teenager", steve.position.x + 1.6, steve.position.z), "wait": 0.0}
 	w.p.speed = 1.0
-	Walks._out.append(w)
+	var others := Walks._out.duplicate()
+	Walks._out.assign([w]) # or two others who happen to be passing say it first
 	_reply = []
 	for i in 8: # there may be a bush in the way of one of them
 		if not _reply.is_empty(): break
@@ -309,7 +310,7 @@ static func robot(g: Game) -> void:
 		greet(g)
 	if _reply.is_empty() or _reply[0] != steve: bad.call("nobody said hello to Steve")
 	_reply = []
-	Walks._out.erase(w)
+	Walks._out.assign(others)
 	g.place.drop("Teenager")
 	G.follow = follow
 	G.cases = cases
