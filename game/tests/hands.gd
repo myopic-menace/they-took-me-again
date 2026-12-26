@@ -229,6 +229,7 @@ func menus() -> void:
 	await _form()
 	check(Controls.called("use", 1) == "A" and Controls.key("use") == Caps.letter("use", 1), "hints name the controller's buttons")
 	for a: String in Caps.acts(): check(not Controls.called(a, 1).begins_with("Button"), "a controller's %s has a name: %s" % [a, Controls.called(a, 1)])
+	await _roofs()
 	var from := g.norb.position
 	stick(Vector2(0.7, 0.7))
 	await frames(30)
@@ -1989,3 +1990,22 @@ func game_night() -> void:
 	Settings.level = 1
 	Settings.party = {}
 	Settings.save()
+
+
+## It snows on a small game's street, and never in its rooms.
+func _roofs() -> void:
+	for out: bool in [false, true]:
+		var c := Control.new()
+		g.ui.add_child(c)
+		var s := Scenery.new(c, Vector2(400, 200), 120)
+		if out: s.homes()
+		else: s.wall(Color.GRAY).ground(Color.GRAY, 1)
+		var mug := Scenery.alone(c, Kit.prop("bush"))
+		c.draw.connect(func() -> void:
+			s.show(c, Vector2.ZERO)
+			mug.show(c, Vector2.ZERO))
+		await frames(3)
+		for q: Scenery in [s, mug]:
+			var l := q.view.find_children("*", "GeometryInstance3D", true, false)
+			check(not l.is_empty() and l.all(func(n: GeometryInstance3D) -> bool: return (n.get_instance_shader_parameter("dry") == 1.0) == not out), "snow lies out of doors, and not in a room")
+		c.queue_free()
