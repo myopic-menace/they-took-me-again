@@ -28,6 +28,7 @@ func read_on() -> void:
 	for i in 2400:
 		if g.playing and not g.tied() and not g.story._busy_enter and not g.ui.talk.visible: return
 		if g.ui.talk.visible: await press("g_use")
+		elif pages() > 0: await press("g_back") # a letter that opened by itself, on the computer
 		else: await frames(1)
 
 

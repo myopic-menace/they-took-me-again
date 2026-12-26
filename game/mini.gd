@@ -1140,6 +1140,8 @@ class Computer extends Mini:
 		sheet.size = size
 		sheet.queue_redraw()
 
+	func _fit() -> void: area = screen()
+
 	## The part of the screen that rolls, if any of it does.
 	func window() -> Rect2:
 		if not open or row >= items().size(): return Rect2()
@@ -1410,7 +1412,7 @@ class Computer extends Mini:
 			middle(tab(i).get_center() + Vector2(0, 8), called(i), 26, Color("1a1a22"), Kit.pc)
 		body(Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
 		var act: bool = open and row < items().size() and items()[row].has("act")
-		text(Vector2(s.position.x + 20, s.end.y - 16), foot(), 24, Color("1a1a22") if not act else Color("a02020"), Kit.pc)
+		text(Vector2(s.position.x + 20, s.end.y - 13), foot(), 24, Color("1a1a22") if not act else Color("a02020"), Kit.pc)
 
 	func foot() -> String:
 		var more := "There's more   " if open and scroll < deep - 1.0 else ""
