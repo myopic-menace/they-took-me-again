@@ -493,13 +493,23 @@ static func yard(m: Mini, r: Rect2) -> void:
 	m.draw_rect(r, Color("d88a5a"))
 	for i in 6: m.draw_rect(Rect2(r.position + Vector2(0, i * r.size.y * 0.09), Vector2(r.size.x, r.size.y * 0.09 + 1)), Color("5a4a7a").lerp(Color("e8a868"), i / 6.0))
 	m.draw_circle(r.position + Vector2(r.size.x * 0.78, r.size.y * 0.44), 34, Color("ffe0a0"))
-	var base := r.position.y + r.size.y * 0.55
-	for i in int(r.size.x / 24.0) + 1:
-		if i * 24.0 < r.size.x: m.draw_rect(Rect2(r.position.x + i * 24.0, base - 52, minf(20.0, r.size.x - i * 24.0), 60), Color("5a4436"))
-	m.draw_rect(Rect2(r.position.x, base, r.size.x, r.end.y - base), Looker.ground(Color("4a5a36"), 0.6))
-	m.draw_line(Vector2(r.position.x + 60, base - 96), Vector2(r.position.x + 330, base - 90), Color("e8e4d8"), 2)
-	for q: Array in [[90, "d8d2c2", 34], [140, "a87a80", 26], [190, "e8e4d8", 40], [250, "7a8a9a", 30]]:
-		m.draw_rect(Rect2(r.position.x + q[0], base - 95 + sin(m.t * 1.3 + q[0]) * 1.5, 34, q[2]), Color(q[1]))
+	if not m.has_meta("yard"): m.set_meta("yard", _yard(m, r.size))
+	(m.get_meta("yard") as Scenery).show(m, r.position)
+
+
+static func _yard(m: Mini, z: Vector2) -> Scenery:
+	var base := z.y * 0.55
+	var s := Scenery.new(m, z, base, {"clear": true, "dim": 0.72})
+	s.ground(Looker.ground(Color("5e7044"), 0.6), 6)
+	for i in int(z.x / 21.0) + 1: # the fence, and it's seen some things
+		s.m.box(s.floor_at(i * 21.0 + 8, base) + Vector3(0, 0.4 + (i * 7 % 3) * 0.02, 0), Vector3(0.25, 0.8, 0.05), Color("7a5c46").darkened((i * 5 % 4) * 0.05), 1)
+	for y: float in [0.2, 0.62]: s.m.box(s.floor_at(z.x / 2.0, base) + Vector3(0, y, -0.05), Vector3(z.x / 75.0 + 0.4, 0.08, 0.05), Color("5a4436"), 1)
+	for x: float in [56.0, 334.0]: s.m.bar(s.floor_at(x, base + 8), s.over(x, base - 98, base + 8), 0.035, Color("8a8a8a"))
+	s.m.bar(s.over(56, base - 95, base + 8), s.over(334, base - 91, base + 8), 0.012, Color("e8e4d8"))
+	for q: Array in [[107, "d8d2c2", 34], [157, "a87a80", 26], [207, "e8e4d8", 40], [267, "7a8a9a", 30]]:
+		s.m.box(s.over(q[0], base - 93 + q[2] / 2.0, base + 8), Vector3(0.46, q[2] / 70.0, 0.02), Color(q[1]), 15)
+	s.prop("bush", z.x - 40, base + 14, {}, 0.0, 1.1)
+	return s
 
 
 ## Norb, from behind, with his arms where they need to be.

@@ -574,10 +574,9 @@ class Duel extends Mini:
 	func _draw() -> void:
 		frame("FOAM", "Up, right and down: high, middle, low. Red's where it's coming. Green's where they're open.")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 260)), Color("a8c8d8")); draw_rect(Rect2(a + Vector2(2, 318), Vector2(876, 160)), Color("7a8a4a"))
-		for i in 12: draw_circle(a + Vector2(42 + i * 72, 306), 34, Color("5a7a42"))
+		var r := Rect2(a + Vector2(2, 58), Vector2(876, 420))
+		BigDays.field(self, r, 250, "ring").show(self, r.position)
 		for i in 9: ConGames.body(self, a + Vector2(56 + i * 96, 336 + (sin(t * 6 + i) * 4 if state == 3 else 0.0)), 0.5, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8", "9ab0b8"][i % 5]), Color("d8a888"), Color("5a4030"))
-		draw_colored_polygon(PackedVector2Array([a + Vector2(120, 470), a + Vector2(200, 380), a + Vector2(680, 380), a + Vector2(760, 470)]), Color("a88a5c"))
 		var l: Dictionary = BigDays.LOOKS.get(q[0], Dolls.stranger(Color(["8a5a3a", "5a7a4a", "7a4a7a", "3a5a8a", "a88a3a", "6a6a72"][absi(q[0].hash()) % 6]), Color("d8a888"), Color("3a3030")))
 		if o.has("held"):
 			middle(a + Vector2(440, 100), "Turned back: %d" % int(o.held), 24, Color("16302a"), Kit.bold)
@@ -660,10 +659,17 @@ class Joust extends Mini:
 			rest = 1.9
 			Sound.play("boom" if k == 3 else "thud" if k > 0 else "whoosh")
 
+	var rail: Scenery
+
 	func _draw() -> void:
 		frame("THE LISTS", "Up and down: keep the tip on the shield. Hold %s to brace." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 230)), Color("a8c8d8")); draw_rect(Rect2(a + Vector2(2, 288), Vector2(876, 190)), Color("7a8a4a"))
+		var r := Rect2(a + Vector2(2, 58), Vector2(876, 420))
+		BigDays.field(self, r, 226, "").show(self, r.position)
+		if rail == null: # it goes in front of them
+			rail = Scenery.new(self, Vector2(876, 90), 74, {"clear": true})
+			for i in 22: rail.m.box(rail.wall_at(20 + i * 40, 20), Vector3(40 / 75.0, 0.2, 0.09), Color("a83a32") if i % 2 else Color("e8dcc0"), 1)
+			for i in 11: rail.m.box(rail.wall_at(12 + i * 80, 44, -0.02), Vector3(0.09, 0.84, 0.09), Color("8a6440"), 1)
 		for i in 14: ConGames.body(self, a + Vector2(24 + fposmod(i * 59.0 - x * 240.0, 832.0), 306), 0.42, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8"][i % 4]), Color("d8a888"), Color("5a4030"))
 		var gap := (1.0 - x) * 470.0
 		var me := a + Vector2(268, 430 + absf(sin(t * 11)) * -9); var yo := a + Vector2(440 + gap + (40 if rest > 0.0 else 0), 430 + absf(sin(t * 10)) * -9)
@@ -678,8 +684,7 @@ class Joust extends Mini:
 		if sh.x < a.x + 840: draw_circle(sh, 33, Color("a83a32")); draw_circle(sh, 21, Color("f0e8d8")); draw_circle(sh, 9, Color("a83a32"))
 		var hand := me + Vector2(34, -84); var end_ := Vector2(me.x + 178, me.y - 92 + tip * 82)
 		draw_line(hand, end_, Color("e8c040"), 12); draw_circle(end_, 10, Color("e8c040")); draw_circle(end_, 5, UI.GREEN)
-		draw_rect(Rect2(a + Vector2(2, 404), Vector2(876, 14)), Color("a83a32"))
-		for i in 11: draw_rect(Rect2(a + Vector2(2 + i * 80, 404), Vector2(40, 14)), Color("e8dcc0")); draw_rect(Rect2(a + Vector2(10 + i * 80, 404), Vector2(6, 60)), Color("8a6440"))
+		rail.show(self, a + Vector2(2, 391))
 		text(a + Vector2(560, 40), "Norb %d   Brenda %d" % [you, them], 24, UI.AMBER, Kit.bold); text(a + Vector2(290, 40), "Pass %d of 3" % mini(pass_ + 1, 3), 22, UI.DIM, Kit.bold)
 		var w: String = told if told != "" else SAYS[mini(pass_, 2)] if x < 0.35 else ""
 		if w != "": ConGames.bubble(self, a + Vector2(440, 122), w, (UI.GREEN if good else ConGames.RED) if told != "" else UI.AMBER, 24)
@@ -747,11 +752,26 @@ class Soup extends Mini:
 		soup = maxf(soup - n, 0.0)
 		if randf() < 0.5: drops.append([Vector2(signf(tilt) * 40, -170), Vector2(signf(tilt) * randf_range(40, 130), -120)])
 
+	var castle: Node3D
+
+	func _castle() -> Node3D: # it's plywood. It's good plywood
+		var b := Kit.Mesher.new().box(Vector3(0, 0.85, 0), Vector3(1.5, 1.7, 0.4), Color("a8a49c"), 2).box(Vector3(0, 0.45, 0.21), Vector3(0.5, 0.9, 0.02), Color("4a3426"), 1)
+		for x: float in [-0.8, 0.8]:
+			b.box(Vector3(x, 1.05, 0.05), Vector3(0.46, 2.1, 0.5), Color("b4b0a8"), 2)
+			for i in 2: b.box(Vector3(x - 0.14 + i * 0.28, 2.18, 0.05), Vector3(0.16, 0.18, 0.5), Color("b4b0a8"))
+		for i in 4: b.box(Vector3(-0.42 + i * 0.28, 1.78, 0), Vector3(0.16, 0.18, 0.4), Color("a8a49c"))
+		b.bar(Vector3(0.8, 2.1, 0), Vector3(0.8, 2.75, 0), 0.02, Color("6a4a30")).box(Vector3(0.96, 2.62, 0), Vector3(0.32, 0.2, 0.02), Color("a83a32"), 15)
+		return Kit.show(b.done())
+
 	func _draw() -> void:
 		frame("SOUP", "Left and right: keep it level. %s to hurry." % Controls.key("run"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 240)), Color("a8c8d8")); draw_rect(Rect2(a + Vector2(2, 298), Vector2(876, 180)), Color("7a8a4a"))
-		draw_rect(Rect2(a + Vector2(740 - far * 260, 170), Vector2(110, 130)), Color("a8a49c")) # the castle, coming up
+		var r := Rect2(a + Vector2(2, 58), Vector2(876, 420))
+		var yard := BigDays.field(self, r, 236, "")
+		if castle == null: castle = yard.put(_castle(), Vector3.ZERO)
+		castle.position = yard.floor_at(793 - far * 260, 228) + Vector3(0, Scenery.HIGH, 0) # coming up
+		yard.again()
+		yard.show(self, r.position)
 		for i in 12: # the war, going on behind him
 			var p := a + Vector2(fposmod(i * 83.0 - far * 1500.0, 880.0), 330 + (i * 37) % 46)
 			if p.x < a.x + 24 or p.x > a.x + 850: continue
@@ -920,3 +940,18 @@ static func robot(g: Game) -> void:
 	if not medal("bd_bridge"): push_error("ROBOT FAILED: the bridge")
 	await g.story.use("bd_vanhome")
 	if G.place != "pudding": push_error("ROBOT FAILED: stuck in the Realm")
+
+
+## The field they're all on: `down` is how far down the picture it begins, and `what` is whatever else is there.
+static func field(m: Mini, r: Rect2, down: float, what: String) -> Scenery:
+	if m.has_meta("field"): return m.get_meta("field")
+	var s := Scenery.new(m, r.size, down, {"sky": Looker.sky(Color("a8c8d8")), "night": Looker.dark()})
+	m.set_meta("field", s)
+	s.ground(Looker.ground(Color("7a8a4a")), 6, 0.4)
+	for i in 13: s.prop("bush" if i % 3 else "pine", 20 + i * 70, down - 6, {} if i % 3 else {"s": 0.42 + (i % 2) * 0.12}, i * 40.0, 1.5 if i % 3 else 1.0)
+	if what == "ring":
+		s.m.box(s.floor_at(438, 354), Vector3(7.6, 0.04, 3.4), Color("a88a5c"), 12)
+		for x: float in [160.0, 716.0]:
+			s.m.bar(s.floor_at(x, 306), s.floor_at(x, 306) + Vector3(0, 2.7, 0), 0.05, Color("8a6440"), 1)
+			s.m.box(s.floor_at(x, 306) + Vector3(0.36, 2.35, 0), Vector3(0.7, 0.6, 0.03), Color("a83a32") if x < 400 else Color("4a3a8a"), 15)
+	return s

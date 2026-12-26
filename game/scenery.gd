@@ -179,3 +179,37 @@ static func duck(body: Color, head: Color) -> Node3D:
 	b.cyl(Vector3(0, 0.15, 0.2), 0.06, 0.055, 0.2, head).ball(Vector3(0, 0.42, 0.23), Vector3(0.1, 0.1, 0.12), head).soft(Vector3(0, 0.39, 0.38), Vector3(0.1, 0.04, 0.14), 0.015, Color("f0b03a"))
 	for x: float in [-0.08, 0.08]: b.ball(Vector3(x, 0.45, 0.29), Vector3(0.02, 0.025, 0.025), Color("101010"))
 	return Kit.show(b.done())
+
+
+## A goose, from the side, going right. Its head's on "up" or on "low", which is how it goes when it means it, or it's looking
+## at the ground, "down": show the one you want. Its feet are "a" and "b".
+static func goose(sash: Color, words := "", cross := false) -> Node3D:
+	var white := Color("f4f1e6")
+	var beak := Color("e8902a")
+	var b := Kit.Mesher.new()
+	b.ball(Vector3(0, 0.36, 0), Vector3(0.36, 0.23, 0.22), white).bar(Vector3(-0.24, 0.42, 0), Vector3(-0.46, 0.56, 0), 0.13, white, 0, 0, 8, 0.03)
+	for z: float in [-1.0, 1.0]: b.ball(Vector3(-0.06, 0.4, z * 0.17), Vector3(0.27, 0.15, 0.08), white.darkened(0.1))
+	b.box(Vector3(0.02, 0.42, 0), Vector3(0.24, 0.3, 0.53), sash)
+	var all := Kit.show(b.done())
+	if words != "": all.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0.02, 0.42, 0.275)), words, 0.24, Color.WHITE))
+	for q: Array in [["up", Vector3(0.44, 0.88, 0)], ["low", Vector3(0.7, 0.54, 0)], ["down", Vector3(0.48, 0.12, 0)]]:
+		var h := Kit.Mesher.new()
+		var at: Vector3 = q[1]
+		var mid := Vector3(0.36, 0.62, 0) if q[0] == "up" else Vector3(0.44, 0.52, 0)
+		h.bar(Vector3(0.22, 0.42, 0), mid, 0.1, white, 0, 0, 8, 0.07).ball(mid, Vector3.ONE * 0.075, white).bar(mid, at, 0.07, white, 0, 0, 8, 0.06)
+		h.ball(at, Vector3(0.13, 0.11, 0.1), white)
+		var way := Vector3(0.24, -0.03, 0) if q[0] != "down" else Vector3(0.14, -0.14, 0)
+		h.bar(at + way * 0.35 + Vector3(0, 0.02, 0), at + way + Vector3(0, 0.05 if cross else 0.0, 0), 0.05, beak, 0, 0, 6, 0.022)
+		if cross: h.bar(at + way * 0.35 - Vector3(0, 0.03, 0), at + way - Vector3(0.02, 0.11, 0), 0.04, beak.darkened(0.15), 0, 0, 6, 0.018)
+		h.ball(at + Vector3(0.05, 0.035, 0.085), Vector3(0.026, 0.03, 0.02), Color("1b1a1e") if not cross else Color("d82a1a"))
+		if cross: h.bar(at + Vector3(-0.04, 0.12, 0.09), at + Vector3(0.11, 0.06, 0.09), 0.018, Color("1b1a1e"), 0, 0, 4)
+		var head := Kit.show(h.done())
+		head.name = q[0]
+		head.visible = q[0] == "up"
+		all.add_child(head)
+	for x: float in [-1.0, 1.0]:
+		var foot := Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, -0.2, 0), 0.025, beak, 0, 0, 5).box(Vector3(0.05, -0.2, 0), Vector3(0.15, 0.03, 0.11), beak).done())
+		foot.name = "a" if x < 0 else "b"
+		foot.position = Vector3(0.02, 0.215, x * 0.08)
+		all.add_child(foot)
+	return all

@@ -334,21 +334,25 @@ class Stroll extends Turns.Desk:
 			done = true
 			end(1.0, 4.2)
 
+	var green: Scenery
+	var pen: Scenery # what he's drawn in
+	var bird: Node3D
+
+	func _green() -> void:
+		green = Scenery.new(self, Vector2(848, 376), 172, {"clear": true, "dim": 0.85})
+		green.ground(Looker.ground(Color("6a8a4a")), 6)
+		green.m.box(green.floor_at(424, 256) + Vector3(0, 0.01, 0), Vector3(11.8, 0.04, 104 / 75.0 / sin(deg_to_rad(Scenery.TILT))), Color("b08a5a"), 12)
+		pen = Scenery.new(self, Vector2(200, 150), 126, {"clear": true, "per": 100.0})
+		bird = pen.put(Scenery.goose(Color("3a6aa8"), "4"), pen.floor_at(90, 130))
+
 	func _goose(p: Vector2, down: bool) -> void:
-		var bob := absf(sin(went * 0.12)) * 4.0 if pace > 4.0 else 0.0
-		p.y -= bob
-		for x: float in [-7.0, 7.0]: draw_line(p + Vector2(x, -22), p + Vector2(x + sin(went * 0.12 + x) * 7.0 * float(pace > 4.0), bob), Color("e08a30"), 4)
-		draw_set_transform(p + Vector2(0, -36), 0.0, Vector2(1.5, 1.0))
-		draw_circle(Vector2.ZERO, 20, Color("f4f2ea"))
-		draw_set_transform(Vector2.ZERO)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-26, -44), p + Vector2(-44, -54), p + Vector2(-24, -30)]), Color("f4f2ea"))
-		var h := p + (Vector2(44, -14) if down else Vector2(28, -86))
-		draw_line(p + Vector2(18, -42), h, Color("f4f2ea"), 11)
-		draw_circle(h, 10, Color("f4f2ea"))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(7, -5), h + Vector2(24, 1), h + Vector2(7, 5)]), Color("e08a30"))
-		draw_circle(h + Vector2(2, -3), 2.4, INK)
-		draw_rect(Rect2(p + Vector2(-9, -47), Vector2(18, 20)), Color("3a6aa8"))
-		draw_string(Kit.bold, p + Vector2(-5, -31), "4", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+		var on := pace > 4.0
+		bird.get_node("up").visible = not down
+		bird.get_node("down").visible = down
+		bird.get_node("a").rotation.z = sin(went * 0.12) * 0.5 * float(on)
+		bird.get_node("b").rotation.z = -sin(went * 0.12) * 0.5 * float(on)
+		pen.again()
+		pen.show(self, p - Vector2(90, 130) - Vector2(0, absf(sin(went * 0.12)) * 4.0 * float(on)))
 
 	func _man(p: Vector2) -> void:
 		Dolls.draw(self, "Norb", p, 1.15, {"face": 1.0, "turn": 60.0, "walk": 2.2 if quick > 8.0 else 0.0})
@@ -358,8 +362,8 @@ class Stroll extends Turns.Desk:
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		draw_rect(r, Color("3a4a78"))
 		for i in 5: draw_rect(Rect2(r.position + Vector2(0, i * 34), Vector2(848, 34)), Color("3a4a78").lerp(Color("e89a6a"), i / 5.0))
-		draw_rect(Rect2(r.position + Vector2(0, 170), Vector2(848, 206)), Looker.ground(Color("6a8a4a")))
-		draw_rect(Rect2(r.position + Vector2(0, 204), Vector2(848, 104)), Color("b08a5a"))
+		if green == null: _green()
+		green.show(self, r.position)
 		for i in 8: # bunting, and the posts it's on
 			var x := fposmod(i * 122.0 - went * 0.8, 976.0) - 64.0
 			if x < 0.0 or x > 838.0: continue

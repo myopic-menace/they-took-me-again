@@ -198,13 +198,35 @@ class Key extends Mini:
 			Sound.play("win")
 			end(clampf(1.0 - jingles * 0.2, 0.0, 1.0), 1.2)
 
+	var night: Scenery
+	var arm: Scenery # mine, and it's in front of him
+	var reach: Node3D
+	var sleeve: Node3D
+
+	func _night() -> void:
+		night = Scenery.new(self, Vector2(840, 360), 262, {"sky": Color("141a30"), "night": true, "dim": 0.6})
+		night.ground(Color("4a5446"), 6, 1.0)
+		for i in 30: night.m.box(night.far_at(5 + fmod(i * 173.0, 830.0), 8 + fmod(i * 61.0, 150.0), 7.0), Vector3.ONE * (0.03 + i % 2 * 0.015), Color("fffce0"), 0, 0.9)
+		for i in 9: night.prop("pine" if i % 2 else "bush", 30 + i * 104, 252, {"s": 0.5 + (i * 3 % 4) * 0.06} if i % 2 else {}, i * 50.0, 1.0 if i % 2 else 1.5)
+		var at := night.over(311, 262, 316) # the bench he's on
+		for i in 3: night.m.box(at + Vector3(0, 0, -0.2 + i * 0.24), Vector3(5.75, 0.1, 0.2), Color("9a7850"), 1)
+		night.m.box(at + Vector3(0, -0.17, 0.36), Vector3(5.75, 0.24, 0.05), Color("8a6a46"), 1)
+		for x: float in [-2.4, 2.4]: night.m.box(at + Vector3(x, -0.4, 0.2), Vector3(0.28, 0.7, 0.3), Color("6a5238"), 1)
+		arm = Scenery.new(self, Vector2(840, 360), 360, {"clear": true, "tilt": 0.0, "dim": 0.85})
+		var skin := Color("ecc4aa")
+		var gold := Color("ffd86a")
+		var h := Kit.Mesher.new().soft(Vector3(0.05, 0.03, 0), Vector3(0.36, 0.34, 0.24), 0.11, skin).bar(Vector3(0.0, -0.02, 0.1), Vector3(-0.05, -0.2, 0.08), 0.055, skin, 0, 0, 7, 0.045).bar(Vector3(0.13, -0.02, 0.08), Vector3(0.04, -0.2, 0.1), 0.055, skin, 0, 0, 7, 0.045)
+		for i in 10: h.bar(Vector3(cos(i * TAU / 10) * 0.12, -0.3 + sin(i * TAU / 10) * 0.12, 0), Vector3(cos((i + 1) * TAU / 10) * 0.12, -0.3 + sin((i + 1) * TAU / 10) * 0.12, 0), 0.032, gold, 0, 0.25, 5)
+		h.bar(Vector3(0, -0.42, 0), Vector3(0, -0.8, 0), 0.036, gold, 0, 0.25, 6).box(Vector3(0.08, -0.74, 0), Vector3(0.14, 0.06, 0.05), gold, 0, 0.25).box(Vector3(0.07, -0.62, 0), Vector3(0.11, 0.06, 0.05), gold, 0, 0.25)
+		reach = arm.put(Kit.show(h.done()), Vector3.ZERO)
+		sleeve = Kit.show(Kit.Mesher.new().bar(Vector3(0.1, 0, 0), Vector3(1.0, 0, 0), 0.1, skin, 0, 0, 10, 0.12).bar(Vector3(0.95, 0, 0), Vector3(9.0, 0, 0), 0.22, Color("3a3a42"), 15, 0, 10).done())
+		reach.add_child(sleeve)
+
 	func _draw() -> void:
 		frame("BREATHE WHEN HE BREATHES", "Hold %s to breathe in. Let go to breathe out." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
-		draw_rect(r, Color("141a30")); draw_rect(Rect2(r.position + Vector2(0, 286), Vector2(840, 74)), Color("20263c"))
-		for i in 24: draw_circle(r.position + Vector2(fmod(i * 173.0, 830.0) + 5, fmod(i * 61.0, 150.0) + 8), 1.5 + i % 2, Color(1, 1, 0.9, 0.5))
-		draw_rect(Rect2(r.position + Vector2(96, 252), Vector2(430, 34)), Color("6a5238")) # the bench he's on
-		for x: float in [120.0, 480.0]: draw_rect(Rect2(r.position + Vector2(x, 286), Vector2(20, 36)), Color("52402c"))
+		if night == null: _night()
+		night.show(self, r.position)
 		var b := r.position + Vector2(316, 214) # flat on his back, and up and down he goes
 		var full := 34.0 + him_ * 34.0
 		var h := b + Vector2(-132, 2)
@@ -215,8 +237,11 @@ class Key extends Mini:
 			for i in 3: middle(h + Vector2(-26 - i * 22 - him_ * 10, -44 - i * 24), "Z", 20 + i * 7, Color(1, 1, 1, 0.8 - i * 0.2), Kit.title)
 		var key := b + Vector2(76, 8 - full * 0.5) + Vector2(sin(t * 60.0) * 4.0 * loud, 0).lerp(Vector2.ZERO, 0.0) # off the belt, and away
 		key = key.lerp(r.position + Vector2(560, 66), up) + Vector2(sin(t * 60.0) * 6.0 * loud, 0)
-		draw_line(key, r.position + Vector2(640, 40), Color("ecc4aa"), 16); draw_circle(key, 15, Color("ecc4aa"))
-		draw_arc(key + Vector2(0, 22), 9, 0, TAU, 16, Color("ffd86a"), 5); draw_line(key + Vector2(0, 31), key + Vector2(0, 58), Color("ffd86a"), 6); draw_line(key + Vector2(0, 55), key + Vector2(11, 55), Color("ffd86a"), 5); draw_line(key + Vector2(0, 45), key + Vector2(9, 45), Color("ffd86a"), 5)
+		var from := r.position + Vector2(660, 14)
+		reach.position = arm.wall_at(key.x - r.position.x, key.y - r.position.y, 1.0) + Vector3(0, Scenery.HIGH, 0)
+		sleeve.rotation.z = -(from - key).angle()
+		arm.again()
+		arm.show(self, r.position)
 		for i in 2: # him, and me
 			var x := r.position.x + 660 + i * 88
 			var v: float = [him_, me][i]
@@ -277,38 +302,84 @@ class Tied extends Mini:
 			mouse = 0 if not e.pressed else 1 if mouse_at(e).x > area.get_center().x else -1
 			get_viewport().set_input_as_handled()
 
+	var street: Scenery
+	var ship: Node3D
+	var blink: Array[Node3D] = [] # the hazards, on and off
+	var parts: Array[Node3D] = [] # what it's got up as, so far
+
+	func _street() -> void:
+		street = Scenery.new(self, Vector2(840, 360), 250, {"sky": Color("1c2444"), "night": true, "dim": 0.9})
+		street.ground(Color("5c5c62"), 7)
+		street.m.box(street.floor_at(420, 254) + Vector3(0, 0.05, 0), Vector3(11.8, 0.14, 0.7), Color("a8a49c"), 13)
+		for i in 8: street.m.box(street.floor_at(50 + i * 108, 326) + Vector3(0, 0.005, 0), Vector3(0.8, 0.02, 0.24), Color("e8c84a")) # it's on a yellow line
+		for i in 26: street.m.box(street.far_at(fmod(i * 173.0, 840), 8 + fmod(i * 61.0, 120), 8.0), Vector3.ONE * 0.035, Color.WHITE, 0, 0.9)
+		for i in 7: # the shops, shut
+			var wide := 1.55 + (i * 3 % 4) * 0.08
+			var tall := 1.7 + (i * 5 % 4) * 0.28
+			var at := street.floor_at(60 + i * 122, 250) + Vector3(0, 0, -1.0)
+			street.m.box(at + Vector3(0, tall / 2.0, 0), Vector3(wide, tall, 0.8), [Color("6a4a4a"), Color("4a5a6a"), Color("6a6450")][i % 3], 2)
+			street.m.box(at + Vector3(0, 0.62, 0.41), Vector3(wide * 0.7, 0.62, 0.02), Color("2a3448") if i % 3 else Color("e8c078"), 0, 0.0 if i % 3 else 0.4).box(at + Vector3(0, 1.1, 0.5), Vector3(wide * 0.86, 0.1, 0.3), [Color("a84a40"), Color("4a8a6a"), Color("c8a050")][i % 3], 15)
+		var b := Kit.Mesher.new().cyl(Vector3(0, -0.48, 0), 1.6, 3.07, 0.46, Color("9aa2ae"), 10, 0, 28).cyl(Vector3(0, -0.02, 0), 3.07, 1.6, 0.46, Color("b8c0ca"), 10, 0, 28)
+		b.ball(Vector3(0, 0.42, 0), Vector3(1.0, 0.86, 1.0), Color("8ad8d0"), 0, 0.25, 7, 20)
+		ship = street.put(Kit.show(b.done()), Vector3.ZERO)
+		for q: Array in [["ffb84a", 1.8], ["6a4a20", 0.0]]:
+			var l := Kit.Mesher.new()
+			for i in 14: l.ball(Vector3(cos(i * TAU / 14) * 2.98, -0.02, sin(i * TAU / 14) * 2.98), Vector3.ONE * 0.13, Color(q[0]), 0, q[1])
+			blink.append(Kit.show(l.done()))
+			ship.add_child(blink[-1])
+		for i in 3:
+			parts.append(Kit.show(_part(i).done()))
+			ship.add_child(parts[-1])
+		if what == 1: parts[2].add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.0, 3.34)), "SHOES OFF", 0.32, Color("c8283a")))
+
+	## The rim's about three meters out, and its top's at half a meter. It's got to go round all of that.
+	func _part(i: int) -> Kit.Mesher:
+		var b := Kit.Mesher.new()
+		var ice := Color("fff0f4")
+		match [what, i]:
+			[0, 0]: for k in 22: b.ball(Vector3(cos(k * TAU / 22) * 2.9, -0.3 + (k % 3) * 0.1, sin(k * TAU / 22) * 2.9), Vector3(0.44, 0.34 + (k % 2) * 0.08, 0.4), Color("8a8478").darkened((k % 3) * 0.08), 13)
+			[0, 1]: for k in 10: # water, going up and coming down
+				var out := Vector3(cos(k * TAU / 10), 0, sin(k * TAU / 10))
+				for j in 7: b.bar(out * (j * 0.22) + Vector3(0, 1.2 + sin(j / 7.0 * PI) * 0.75, 0), out * ((j + 1) * 0.22) + Vector3(0, 1.2 + sin((j + 1) / 7.0 * PI) * 0.75, 0), 0.05, Color("a8dcf0"), 0, 0.5, 5)
+			[0, 2]: b.cyl(Vector3(0, 1.2, 0), 0.24, 0.13, 0.5, ice).ball(Vector3(0, 1.86, 0), Vector3(0.19, 0.22, 0.19), ice).ball(Vector3(-0.24, 1.55, -0.08), Vector3(0.13, 0.24, 0.08), ice).ball(Vector3(0.24, 1.55, -0.08), Vector3(0.13, 0.24, 0.08), ice)
+			[1, 0]:
+				b.cyl(Vector3(0, -0.55, 0), 2.9, 2.9, 1.15, Color("e86a9a"), 15, 0, 28).cyl(Vector3(0, 0.6, 0), 2.6, 2.6, 0.04, Color("d85a8a"), 0, 0, 28)
+				for k in 20: b.ball(Vector3(cos(k * TAU / 20) * 2.75, 0.62, sin(k * TAU / 20) * 2.75), Vector3(0.46, 0.3, 0.4), Color("f084ac"))
+				b.ball(Vector3(0, 0.5, 0), Vector3(1.05, 0.9, 1.05), Color("d85a8a"))
+			[1, 1]: for k in 4:
+				var q := Vector3([-2.5, -0.9, 0.9, 2.5][k], 0, [0.9, 2.3, 2.3, 0.9][k])
+				b.cyl(q + Vector3(0, 0.5, 0), 0.3, 0.3, 1.25, Color("ffd85a"), 15, 0, 12).ball(q + Vector3(0, 1.8, 0), Vector3.ONE * 0.33, Color("5ab8e8"))
+			[1, 2]: b.box(Vector3(0, 0.0, 3.3), Vector3(1.8, 0.62, 0.05), Color("f4f0e6"))
+			[2, 0]:
+				b.soft(Vector3(0, 0.5, 0), Vector3(2.4, 1.9, 1.9), 0.3, Color("3a3440"), 15)
+				for x: float in [-0.55, 0.55]: b.ball(Vector3(x, 1.4, 0), Vector3(0.62, 0.42, 0.7), Color("3a3440"))
+			[2, 1]:
+				b.cyl(Vector3(0, -0.3, 0), 3.2, 3.25, 0.5, Color("453e4c"), 15, 0, 28).cyl(Vector3(0, 0.2, 0), 3.25, 1.2, 0.34, Color("4a4256"), 15, 0, 28)
+			[2, 2]:
+				b.box(Vector3(0, 0.62, 0), Vector3(2.46, 0.42, 1.96), Color("d8a0b0"), 15)
+				for k in 7: b.ball(Vector3(-1.05 + k * 0.35, 0.62, 0.98), Vector3(0.11, 0.11, 0.05), Color("f0e8c8"))
+		return b
+
 	func _draw() -> void:
 		frame("IT'S JUST " + NAMES[what], "Left and right to lean on the ropes. Keep it level.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
-		draw_rect(r, Color("1c2444")); draw_rect(Rect2(r.position + Vector2(0, 268), Vector2(840, 92)), Color("4a4a50"))
-		for i in 8: draw_rect(Rect2(r.position + Vector2(20 + i * 108, 320), Vector2(60, 8)), Color("e8c84a")) # it's on a yellow line
+		if street == null: _street()
 		var a := lean * 0.42
 		var c := r.position + Vector2(420, 178 - absf(lean) * 14.0 + sin(t * 2.0) * 4.0)
+		var n := int(done_ * 3.0) if done_ < 1.0 else 3
+		ship.position = street.wall_at(c.x - r.position.x, c.y - r.position.y, 2.0) + Vector3(0, Scenery.HIGH, 0)
+		ship.rotation.z = -a
+		var on_now := fmod(t * 2.0, 1.0) < 0.5 or jolt > 0.0
+		blink[0].visible = on_now
+		blink[1].visible = not on_now
+		for i in 3: parts[i].visible = i < n
+		street.again()
+		street.show(self, r.position)
 		for sx: float in [-1.0, 1.0]: # who's on the ropes
 			var foot := r.position + Vector2(420 + sx * 330, 286)
 			var on := signf(lean) != 0.0 and (Input.is_action_pressed("g_right") or mouse > 0 if sx > 0.0 else Input.is_action_pressed("g_left") or mouse < 0)
 			draw_line(c + Vector2(sx * 210, 10).rotated(a), foot + Vector2(-sx * 14, -22), Color("d8c08a"), 5)
 			Dolls.draw(self, "Norb" if sx < 0.0 else "Sheriff Buckley", foot + Vector2(sx * (8 if on else 0), 42), 0.95, {"face": -sx, "walk": 0.0, "bend": Vector3(-0.3 if on else 0.0, 0, 0), "left" if sx > 0.0 else "right": foot + Vector2(-sx * 14, -22)})
-		draw_set_transform(c, a, Vector2.ONE)
-		var n := int(done_ * 3.0) if done_ < 1.0 else 3
-		if what == 1 and n > 0: draw_circle(Vector2(0, -40), 60.0, Color("d85a8a"))
-		draw_circle(Vector2(0, -26), 74, Color("8ad0c8")); draw_circle(Vector2(-22, -48), 18, Color(1, 1, 1, 0.4))
-		draw_colored_polygon(PackedVector2Array([Vector2(-230, 8), Vector2(-120, -26), Vector2(120, -26), Vector2(230, 8), Vector2(120, 42), Vector2(-120, 42)]), Color("a8b0bc")); draw_rect(Rect2(-230, 4, 460, 8), Color("7a828e"))
-		for i in 7: draw_circle(Vector2(-180 + i * 60, 8), 9, Color("ffb84a") if fmod(t * 2.0, 1.0) < 0.5 or jolt > 0.0 else Color("6a4a20")) # hazards
-		match what:
-			0:
-				if n >= 1: for i in 11: draw_circle(Vector2(-210 + i * 42, 34 + (i % 3) * 6), 24 + (i % 2) * 6, Color("8a8478").darkened((i % 3) * 0.08))
-				if n >= 2: for i in 5: draw_arc(Vector2((i - 2) * 40, -92), 30 + absf(i - 2) * 6, PI + 0.2, TAU - 0.2, 12, Color("a8dcf0"), 6)
-				if n >= 3: draw_circle(Vector2(0, -118), 16, Color("f0ece0")); draw_rect(Rect2(-12, -104, 24, 30), Color("f0ece0")); for sx: float in [-1.0, 1.0]: draw_circle(Vector2(sx * 22, -94), 11, Color("f0ece0"))
-			1:
-				if n >= 1: draw_rect(Rect2(-216, -46, 432, 96), Color("e86a9a")); for i in 9: draw_circle(Vector2(-200 + i * 50, -46), 25, Color("e86a9a"))
-				if n >= 2: for i in 4: draw_rect(Rect2(-216 + i * 128, -126 + (44 if i == 2 else 0), 48, 100 - (44 if i == 2 else 0)), Color("ffd85a")); draw_circle(Vector2(-192 + i * 128, -126 + (44 if i == 2 else 0)), 24, Color("5ab8e8"))
-				if n >= 3: draw_rect(Rect2(-62, -14, 124, 40), Color.WHITE); middle(Vector2(0, 15), "SHOES OFF", 22, Color("c8283a"), Kit.bold)
-			2:
-				if n >= 1: draw_rect(Rect2(-88, -112, 176, 100), Color("3a3440")); draw_circle(Vector2(-40, -108), 46, Color("3a3440")); draw_circle(Vector2(40, -108), 46, Color("3a3440"))
-				if n >= 2: draw_rect(Rect2(-240, -20, 480, 40), Color("3a3440")); for sx: float in [-1.0, 1.0]: draw_circle(Vector2(sx * 240, 0), 20, Color("3a3440"))
-				if n >= 3: draw_rect(Rect2(-90, -50, 180, 30), Color("d8a0b0")); for i in 6: draw_circle(Vector2(-75 + i * 30, -35), 7, Color("f0e8c8"))
-		draw_set_transform(Vector2.ZERO)
 		if ended: shout(r.position + Vector2(420, 316), "THAT'LL HOLD.", 40, UI.GREEN, Kit.title)
 		var said: String = TIPS[(tips - 1) % TIPS.size()] if jolt > 0.0 else DO[what][mini(int(done_ * 3.0), 2)]
 		middle(Vector2(area.get_center().x, area.position.y + 452), said, 24, UI.AMBER if jolt <= 0.0 else Color("ff8a6a"), Kit.bold)
@@ -405,11 +476,17 @@ class Coats extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var booth: Scenery
+
 	func _draw() -> void:
 		frame("A PERSON HAS TWO EYES", "Pick one, then %s. There's only ONE of everything." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(414, 360))
-		draw_rect(r, Color("7a2f34")); draw_rect(Rect2(r.position + Vector2(0, 268), Vector2(414, 92)), Color("d8d0c0")) # the booth
-		for i in 5: draw_line(r.position + Vector2(46 + i * 80, 0), r.position + Vector2(46 + i * 80, 268), Color("6a262c"), 4)
+		if booth == null:
+			booth = Scenery.new(self, Vector2(414, 360), 330, {"dim": 0.85})
+			booth.wall(Color("6a2428"))
+			for i in 7: booth.m.soft(booth.wall_at(15 + i * 64, 150, 0.1), Vector3(0.86, 4.3, 0.34), 0.13, Color("a03a40"), 15)
+			booth.m.box(booth.wall_at(207, 268, 0.5) + Vector3(0, -0.8, 0), Vector3(6.0, 1.6, 1.0), Color("d8d0c0"), 13)
+		booth.show(self, r.position)
 		var q: Array = WHO[n]
 		var skin := Color(q[1])
 		var p := r.position + Vector2(207, 166 + sin(t * 2.2) * 3.0)
@@ -605,11 +682,29 @@ class Banner extends Mini:
 			_staple()
 			get_viewport().set_input_as_handled()
 
+	var room: Scenery
+	var hand: Scenery # Barb's, with him in it
+	var jaw: Node3D
+	var shut := 0.0
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 352), 330, {"dim": 0.85})
+		room.wall(Color("c0a4dc"), 8).ground(Color("8a7a9a"), 11)
+		for i in 11: room.m.ball(room.wall_at(40 + i * 78, 28 + (i % 2) * 130), Vector3(0.24, 0.25, 0.07), Color("d8c0f0")) # it's a kitchen. They like a round thing
+		for x: float in [70.0, 420.0, 770.0]: room.m.box(room.wall_at(x, 282, 0.2), Vector3(3.6, 1.0, 0.4), Color("9a80b8"), 1).box(room.wall_at(x, 238, 0.24), Vector3(3.7, 0.08, 0.5), Color("e8dcf0"))
+		hand = Scenery.new(self, Vector2(120, 290), 290, {"clear": true, "tilt": 0.0})
+		var skin := Color("ecb8a0")
+		var b := Kit.Mesher.new().soft(hand.wall_at(60, 40), Vector3(0.86, 0.36, 0.3), 0.08, Color("c83a3a")).box(hand.wall_at(60, 55, 0.02), Vector3(0.88, 0.07, 0.32), Color("8a2424"))
+		b.bar(hand.wall_at(60, 300), hand.wall_at(60, 112), 0.3, Color("d86a8a"), 15, 0, 12, 0.27).bar(hand.wall_at(60, 118), hand.wall_at(60, 80), 0.15, skin, 0, 0, 10).soft(hand.wall_at(60, 68), Vector3(0.44, 0.34, 0.34), 0.12, skin)
+		for i in 4: b.bar(hand.wall_at(44 + i * 11, 68, 0.16), hand.wall_at(44 + i * 11, 46, 0.2), 0.065, skin, 0, 0, 7, 0.055)
+		hand.put(Kit.show(b.done()), Vector3.ZERO)
+		jaw = hand.put(Kit.show(Kit.Mesher.new().soft(Vector3(hand.wall_at(60, 0).x, 0, 0), Vector3(0.86, 0.12, 0.26), 0.05, Color("e8ecf0")).done()), Vector3.ZERO)
+
 	func _draw() -> void:
 		frame("ONE BANNER", "Left and right to move. Press %s when that bit's FLAT to the wall." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 352))
-		draw_rect(r, Color("b8a0d0"))
-		for i in 11: draw_circle(r.position + Vector2(40 + i * 78, 28 + (i % 2) * 130), 16, Color("c4aedc")) # it's a kitchen. They like a round thing
+		if room == null: _room()
+		room.show(self, r.position)
 		for i in 5:
 			var c := r.position + Vector2(spot(i), 112)
 			var f := flap(i)
@@ -622,7 +717,11 @@ class Banner extends Mini:
 			if up[i]: draw_rect(Rect2(c + Vector2(-13, 28), Vector2(26, 5)), Color("6a7480"))
 			elif f < 0.12 and absf(spot(i) - x) < 62.0: draw_rect(Rect2(c + Vector2(-76, -48), Vector2(152, 96)), Color("3adc7a"), false, 5)
 		var s := r.position + Vector2(x, 196 - bang * 90.0) # him. The Binder
-		draw_rect(Rect2(s + Vector2(-13, 26), Vector2(26, 70)), Color("ecb8a0")); draw_rect(Rect2(s + Vector2(-32, 0), Vector2(64, 30)), Color("c83a3a")); draw_rect(Rect2(s + Vector2(-32, -9 + bang * 24.0), Vector2(64, 9)), Color("e8ecf0")); draw_rect(Rect2(s + Vector2(-24, 88), Vector2(48, 68)), Color("d86a8a"))
+		jaw.position.y = Scenery.HIGH + hand.wall_at(0, 25).y - bang * 0.22
+		if bang > 0.0 or shut != bang: hand.again()
+		shut = bang
+		hand.show(self, s - Vector2(60, 24))
+		draw_rect(Rect2(r.position + Vector2(0, r.size.y), Vector2(r.size.x, 116)), Color("121416")) # the rest of her's off the page
 		for i in 3 + n() * 2: # and everybody who's come to see
 			var q := r.position + Vector2(48 + (i * 5 % 13) * 62, 352)
 			var h := 34.0 + (i * 7 % 4) * 9.0 + (absf(sin(t * 9.0 + i)) * 8.0 if bang > 0.0 or ended else 0.0)

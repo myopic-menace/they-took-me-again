@@ -216,29 +216,46 @@ class Tip extends Mini:
 		var brim := at + Vector2(side * 58, -52)
 		Dolls.bust(self, who, at + Vector2(0, -6), 46.0, {"face": side, "turn": 24.0, "nod": tip * 0.45, "bend": Vector3(tip * 0.2, 0, 0), "right" if side > 0.0 else "left": (at + Vector2(side * 66, 110)).lerp(brim + Vector2(side * 8, 14) * tip, smoothstep(0.0, 0.7, tip))})
 
+	var woods: Scenery
+	var bird: Node3D
+	var frog: Node3D
+
+	func _woods() -> void:
+		woods = Scenery.new(self, Vector2(800, 410), 330, {"sky": Color("141c26"), "night": true, "dim": 0.62})
+		woods.ground(Color("3a5034"), 6, 2.0)
+		woods.m.ball(woods.far_at(400, 90, 9.0), Vector3(0.66, 0.66, 0.05), Color("e8e4d0"), 0, 0.8)
+		for i in 30: woods.m.box(woods.far_at(fmod(i * 173.0, 800), 8 + fmod(i * 47.0, 190), 9.5), Vector3.ONE * 0.035, Color.WHITE, 0, 0.8)
+		for i in 14: if absi(i * 61 - 400) > 70: woods.prop("pine", i * 61, 312 + (i * 5 % 3) * 7, {"s": 0.62 + (i * 53 % 7) * 0.035}, i * 50.0)
+		var at := woods.over(400, 180, 360)
+		woods.m.bar(at + Vector3(-1.3, 0.05, 0), at + Vector3(1.3, -0.05, 0), 0.07, Color("6a4c34"), 1, 0, 7, 0.045).bar(at + Vector3(0.7, 0, 0), at + Vector3(1.05, 0.34, 0), 0.03, Color("6a4c34"), 1)
+		var b := Kit.Mesher.new().ball(Vector3(0, 0.34, 0), Vector3(0.3, 0.38, 0.26), Color("a47e58")).ball(Vector3(0, 0.28, 0.12), Vector3(0.2, 0.28, 0.17), Color("cbb08a"), 3)
+		b.ball(Vector3(0, 0.68, 0), Vector3(0.3, 0.24, 0.24), Color("a47e58"))
+		for x: float in [-1.0, 1.0]:
+			b.ball(Vector3(x * 0.13, 0.7, 0.2), Vector3(0.13, 0.13, 0.05), Color("f0e8a0"), 0, 0.5).ball(Vector3(x * 0.13, 0.7, 0.25), Vector3(0.06, 0.065, 0.02), Color("101010"))
+			b.bar(Vector3(x * 0.18, 0.82, 0), Vector3(x * 0.26, 1.02, 0), 0.07, Color("8a6848"), 0, 0, 5, 0.01).ball(Vector3(x * 0.27, 0.34, 0.02), Vector3(0.09, 0.3, 0.18), Color("8a6848")).ball(Vector3(x * 0.1, 0.02, 0.12), Vector3(0.07, 0.04, 0.08), Color("e8a83a"))
+		b.bar(Vector3(0, 0.66, 0.24), Vector3(0, 0.56, 0.33), 0.045, Color("e8a83a"), 0, 0, 5, 0.01)
+		bird = woods.put(Kit.show(b.done()), at + Vector3(0, 0.05, 0.06))
+		var f := Kit.Mesher.new().ball(Vector3(0, 0.14, 0), Vector3(0.24, 0.16, 0.2), Color("6ab458")).ball(Vector3(0, 0.1, 0.1), Vector3(0.17, 0.1, 0.13), Color("c8dc98"))
+		for x: float in [-1.0, 1.0]: f.ball(Vector3(x * 0.12, 0.3, 0.05), Vector3(0.09, 0.09, 0.08), Color("e0e8a0"), 0, 0.4).ball(Vector3(x * 0.12, 0.3, 0.12), Vector3(0.04, 0.045, 0.02), Color("101010")).ball(Vector3(x * 0.23, 0.05, 0.03), Vector3(0.1, 0.06, 0.12), Color("5a9a4a"))
+		frog = woods.put(Kit.show(f.done()), at + Vector3(-0.35, 0.05, 0.06))
+		bird.visible = false
+		frog.visible = false
+
 	func _draw() -> void:
 		frame("THE CHALLENGE OF THE BRIM", "Wait for the owl. Then %s, to tip your hat." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
-		draw_rect(r, Color("141c26"))
-		draw_circle(r.position + Vector2(400, 90), 50, Color("e8e4d0"))
-		for i in 12: # the trees
-			var q := r.position + Vector2(34 + i * 66, 344)
-			var h := 190.0 + (i * 53) % 70
-			for k in 3: draw_colored_polygon(PackedVector2Array([q + Vector2(-34 + k * 7, -k * 52.0), q + Vector2(34 - k * 7, -k * 52.0), q + Vector2(0, -h + (2 - k) * 46)]), Color("1c2a2c").lightened((i % 3) * 0.02))
-		draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(800, 70)), Color("22301f"))
+		if woods == null: _woods()
+		var hoot := owl or pause > 0.0 and since > 0.0
+		if hoot != bird.visible or (fake > 0.0 and not hoot) != frog.visible:
+			bird.visible = hoot
+			frog.visible = fake > 0.0 and not hoot
+			woods.again()
+		woods.show(self, r.position)
 		var branch := r.position + Vector2(400, 176)
-		draw_line(branch - Vector2(90, 0), branch + Vector2(90, 8), Color("3a2a1e"), 9)
-		if owl or pause > 0.0 and since > 0.0:
-			draw_circle(branch + Vector2(0, -36), 32, Color("8a6a4a"))
-			for x: float in [-13.0, 13.0]:
-				draw_circle(branch + Vector2(x, -44), 12, Color("f0e8a0"))
-				draw_circle(branch + Vector2(x, -44), 6, Color.BLACK)
-			draw_colored_polygon(PackedVector2Array([branch + Vector2(-5, -36), branch + Vector2(5, -36), branch + Vector2(0, -24)]), Color("e8a83a"))
-			middle(branch + Vector2(0, -88), "HOO.", 40, UI.AMBER, Kit.title)
+		if hoot:
+			shout(branch + Vector2(0, -92), "HOO.", 40, UI.AMBER, Kit.title)
 		elif fake > 0.0:
-			draw_circle(branch + Vector2(-30, -14), 16, Color("5a9a4a"))
-			for x: float in [-9.0, 9.0]: draw_circle(branch + Vector2(-30 + x, -30), 7, Color("e0e8a0"))
-			middle(branch + Vector2(0, -88), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
+			shout(branch + Vector2(0, -92), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
 		man(r.position + Vector2(170, 210), 1.0, "Norb", mine)
 		man(r.position + Vector2(630, 210), -1.0, ["Brother Gerald", "Brother Len", "The Grand Brim"][n], theirs)
 		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
