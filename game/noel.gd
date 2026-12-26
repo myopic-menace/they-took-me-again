@@ -584,10 +584,14 @@ class Awake extends Mini:
 				for q: float in [-14.0, -5.0, 8.0, 17.0]: draw_rect(Rect2(c + Vector2(q, 18), Vector2(5, 17)), Color("3a3438"))
 			"cow": Net.Pic._cow(self, c, 0.75, 0.0)
 			"brad":
-				Dolls.draw(self, "Brad", c + Vector2(0, 34), 0.58, {"face": 1.0, "pose": "cheer", "walk": 0.0})
+				draw_line(c + Vector2(0, -8), c + Vector2(0, 18), Color("e8e8ee"), 24); draw_circle(c + Vector2(0, -28), 13, Color("e8b898"))
+				for i in 5: draw_line(c + Vector2(-9 + i * 4.5, -36), c + Vector2(-11 + i * 5.5, -50), Color("e0c070"), 5)
+				draw_line(c + Vector2(-6, 18), c + Vector2(-13, 36), Color("2a3444"), 9); draw_line(c + Vector2(6, 18), c + Vector2(14, 32), Color("2a3444"), 9); draw_line(c + Vector2(12, -8), c + Vector2(30, -30), Color("e8b898"), 7)
 			"toast": draw_rect(Rect2(c - Vector2(26, 24), Vector2(52, 50)), Color("a8702a")); draw_rect(Rect2(c - Vector2(20, 18), Vector2(40, 38)), Color("e8c07a")); draw_circle(c + Vector2(-8, -2), 3, Color.BLACK); draw_circle(c + Vector2(8, -2), 3, Color.BLACK)
 			"mom":
-				Dolls.draw(self, "Mom", c + Vector2(0, 34), 0.62, {"face": 1.0, "pose": "float", "walk": 0.0})
+				draw_colored_polygon([c + Vector2(-10, -14), c + Vector2(10, -14), c + Vector2(24, 30), c + Vector2(-24, 30)], Color("b4687c")); draw_circle(c + Vector2(0, -26), 13, Color("e6b498"))
+				for i in 5: draw_circle(c + Vector2(-12 + i * 6, -38 - (2 - absi(i - 2)) * 2), 5, Color("d890a8"))
+				draw_circle(c + Vector2(-5, -26), 4, Color("a8527a"), false, 2); draw_circle(c + Vector2(5, -26), 4, Color("a8527a"), false, 2)
 			"deer":
 				Net.Pic._oval(self, c, Vector2(30, 15), Color("8a5a34")); draw_line(c + Vector2(24, -6), c + Vector2(36, -28), Color("8a5a34"), 10); Net.Pic._oval(self, c + Vector2(42, -32), Vector2(14, 9), Color("8a5a34")); draw_circle(c + Vector2(55, -31), 5, Color("ff3a2a"))
 				for q: float in [-1.0, 1.0]:
@@ -696,7 +700,10 @@ class Ring extends Mini:
 			var c := spot(n)
 			var l: Dictionary = Cast.look(n)
 			draw_rect(Rect2(c - Vector2(25, 24), Vector2(50, 52)), Color("f0ead8"))
-			Dolls.bust(self, l if n != "Norb" else Cast.NORB, c + Vector2(0, -3), 12.0, {"lids": 1.0, "clip": Rect2(c - Vector2(25, 24), Vector2(50, 37))})
+			draw_circle(c + Vector2(0, -3), 15, Color(l.skin))
+			draw_rect(Rect2(c + Vector2(-15, -20), Vector2(30, 8)), Color(l.get("hair", l.get("coat", "3a3a3a"))))
+			if n == "Norb" or n == "Regular Steve": draw_rect(Rect2(c + Vector2(-20, -15), Vector2(40, 4)), Color("2a2a30"))
+			draw_circle(c + Vector2(-5, -3), 2, Color.BLACK); draw_circle(c + Vector2(5, -3), 2, Color.BLACK)
 			middle(c + Vector2(0, 25), {"Mrs. Hendershot": "Ida H.", "Sheriff Buckley": "Sheriff", "Regular Steve": "Steve", "Ms. Quill": "Quill", "Norb": "ME"}.get(n, n), 14 if Settings.large else 16, Color.BLACK, Kit.bold)
 			draw_circle(c + Vector2(0, -24), 4, Color("c83a2a"))
 		middle(area.position + Vector2(440, 498), said, 21, UI.TEXT)
@@ -933,9 +940,14 @@ class Chimney extends Mini:
 		# him
 		var c := Vector2(mid + x, r.position.y + 150)
 		var w := 24.0 if thin else 50.0 + sin(t * 3) * 2
-		draw_set_transform(c, 0.0, Vector2(w / 50.0, 1.0))
-		Dolls.draw(self, Dolls.him_in({"hat": "santa"}), Vector2(0, 68), 0.86, {"walk": 0.0, "tint": Color.WHITE.lerp(Color("3a3436"), soot * 0.6), "left": Vector2(-34, -42), "right": Vector2(34, -42), "gape": 0.7 if thin else 0.0, "lids": 1.0})
-		draw_set_transform(Vector2.ZERO)
+		var dirty := func(q: String) -> Color: return Color(q).lerp(Color("1a1618"), soot * 0.6)
+		draw_line(c + Vector2(-w * 0.35, 40), c + Vector2(-w * 0.35, 68), dirty.call("c89a80"), 11); draw_line(c + Vector2(w * 0.35, 40), c + Vector2(w * 0.35, 68), dirty.call("c89a80"), 11)
+		Net.Pic._oval(self, c + Vector2(0, 14), Vector2(w, 36), dirty.call("2b2a30")); Net.Pic._oval(self, c + Vector2(0, 16), Vector2(w * 0.62, 28), dirty.call("46505c"))
+		draw_line(c + Vector2(-w * 0.8, 0), c + Vector2(-w * 0.55 - 8, -44), dirty.call("2b2a30"), 11); draw_line(c + Vector2(w * 0.8, 0), c + Vector2(w * 0.55 + 8, -44), dirty.call("2b2a30"), 11)
+		draw_circle(c + Vector2(0, -30), 19, dirty.call("ecc4aa")); Net.Pic._oval(self, c + Vector2(0, -16), Vector2(15, 7), dirty.call("6a4a2c"))
+		if thin: draw_circle(c + Vector2(0, -20), 4, Color("5a2a2a")); draw_circle(c + Vector2(-15, -24), 6, Color("e88a7a")); draw_circle(c + Vector2(15, -24), 6, Color("e88a7a"))
+		for q: float in [-1.0, 1.0]: draw_circle(c + Vector2(q * 8, -32), 6, Color.WHITE); draw_circle(c + Vector2(q * 8, -30), 2, Color.BLACK); draw_circle(c + Vector2(q * 8, -32), 6.5, Color("20202a"), false, 2)
+		draw_colored_polygon([c + Vector2(-19, -42), c + Vector2(19, -42), c + Vector2(6, -66)], dirty.call("c8322a")); draw_rect(Rect2(c + Vector2(-21, -46), Vector2(42, 9)), dirty.call("f0ece8")); draw_circle(c + Vector2(7, -68), 6, dirty.call("f0ece8"))
 		draw_rect(r, UI.LINE, false, 2)
 		text(r.position + Vector2(18, 30), "BREATH", 18, UI.DIM, Kit.bold)
 		bar(r.position + Vector2(18, 38), 130, air, Color("9ad0ff") if air > 0.3 else UI.AMBER)
