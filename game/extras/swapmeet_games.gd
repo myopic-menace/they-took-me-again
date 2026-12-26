@@ -41,17 +41,51 @@ const ICONS := {
 
 ## Draws a thing. `turn` and `k` are for when it's in a heap.
 static func icon(m: Mini, id: String, at: Vector2, k := 1.0, turn := 0.0) -> void:
-	m.draw_set_transform(at, turn, Vector2(k, k))
-	for q: Array in ICONS[id]:
-		match q[0]:
-			"r": m.draw_rect(Rect2(q[1], q[2], q[3], q[4]), Color(q[5]))
-			"c": m.draw_circle(Vector2(q[1], q[2]), q[3], Color(q[4]))
-			"l": m.draw_line(Vector2(q[1], q[2]), Vector2(q[3], q[4]), Color(q[6]), q[5])
-			"p":
-				var pts := PackedVector2Array()
-				for i in q[1].size() / 2: pts.append(Vector2(q[1][i * 2], q[1][i * 2 + 1]))
-				m.draw_colored_polygon(pts, Color(q[2]))
+	var s := ceilf(maxf(k - 0.2, 1.0)) # seen from close up, there's more of it
+	var had: Dictionary = m.get_meta("icons", {})
+	m.set_meta("icons", had)
+	var key := "%s %d" % [id, int(s)]
+	if not had.has(key): had[key] = _made(m, id, s)
+	m.draw_set_transform(at, turn, Vector2(k, k) / s)
+	(had[key] as Scenery).stand(m, Vector2(0, 55.0 * s))
 	m.draw_set_transform(Vector2.ZERO)
+
+
+## Out of the same list, only thick.
+static func _made(m: Mini, id: String, s: float) -> Scenery:
+	var b := Kit.Mesher.new()
+	var u := s / 75.0
+	var n := 0
+	for q: Array in ICONS[id]:
+		n += 1
+		var z := n * 0.03 * s
+		var deep := 0.16 * s
+		match q[0]:
+			"r": b.box(Vector3((q[1] + q[3] / 2.0) * u, -(q[2] + q[4] / 2.0) * u, z - deep / 2.0), Vector3(q[3] * u, q[4] * u, deep), Color(q[5]))
+			"c":
+				if q[3] >= 10: b.ball(Vector3(q[1] * u, -q[2] * u, z - deep / 2.0), Vector3(q[3] * u, q[3] * u, deep), Color(q[4]), 0, 0, 7, 18)
+				else: b.at(Vector3(q[1] * u, -q[2] * u, z + 0.05 * s), Vector3(90, 0, 0)).cyl(Vector3(0, -deep / 2.0, 0), q[3] * u, q[3] * u, deep, Color(q[4]), 0, 0, 14).at()
+			"l": b.bar(Vector3(q[1] * u, -q[2] * u, z), Vector3(q[3] * u, -q[4] * u, z), q[5] * u / 2.0, Color(q[6]), 0, 0, 8)
+			"p":
+				var l := PackedVector2Array()
+				for i in q[1].size() / 2: l.append(Vector2(q[1][i * 2], -q[1][i * 2 + 1]) * u)
+				if Geometry2D.is_polygon_clockwise(l): l.reverse()
+				var f := Geometry2D.triangulate_polygon(l)
+				for i in f.size() / 3:
+					var p: Array[Vector3] = []
+					for j in 3: p.append(Vector3(l[f[i * 3 + j]].x, l[f[i * 3 + j]].y, z))
+					for w: Array in [[0, 1, 2], [2, 1, 0]]: b.quad(p[w[0]], p[w[1]], p[w[2]], p[w[2]], Color(q[2]))
+				for i in l.size():
+					var c := Vector3(l[i].x, l[i].y, z)
+					var d := Vector3(l[(i + 1) % l.size()].x, l[(i + 1) % l.size()].y, z)
+					var in_ := Vector3(0, 0, deep)
+					b.quad(c, d, d - in_, c - in_, Color(q[2])).quad(c - in_, d - in_, d, c, Color(q[2]))
+	var one := Node3D.new()
+	var it := Kit.show(b.done())
+	it.rotation_degrees = Vector3(14, -18, 0)
+	it.position.y = 0.7333 * s
+	one.add_child(it)
+	return Scenery.alone(m, one, Vector2(130, 130) * s, {"tilt": 0.0})
 
 
 ## How much it's worth, in coins that nobody's allowed to use. The ones in green are only for somebody who wants it.
@@ -188,31 +222,50 @@ class Walk extends Mini:
 			Sound.play("bad")
 			end(0.1, 1.2)
 
+	var field: Scenery
+	var front: Scenery
+
+	func _field() -> void:
+		field = Scenery.new(self, Vector2(876, 420), 268, {"sky": Looker.sky(Color("a8c8d4"))})
+		field.ground(Looker.ground(Color("7f9450")), 6, 5.0)
+		field.m.box(field.floor_at(438, 384) + Vector3(0, 0.02, 0), Vector3(12, 0.05, 1.7), Looker.ground(Color("a89468"), 0.5), 12)
+		for i in 8: field.prop("tree" if i % 3 else "pine", 20 + i * 122, 236, {}, i * 40.0, 0.62)
+		for q: Array in [[380, "4a7aa8"], [580, "c8923a"]]: # the other stalls
+			var at := field.floor_at(q[0], 290)
+			for x: float in [-0.9, 0.9]: field.m.bar(at + Vector3(x, 0, 0), at + Vector3(x, 1.7, 0), 0.03, Color("8a8a92"))
+			for i in 6: field.m.box(at + Vector3(-0.85 + i * 0.34, 1.78, 0.1), Vector3(0.34, 0.3, 0.7), Color(q[1]) if i % 2 else Color("f0e8d8"))
+			field.m.box(at + Vector3(0, 0.62, 0.1), Vector3(1.9, 0.07, 0.6), Color("8a6440"), 1).box(at + Vector3(0, 0.3, 0.36), Vector3(1.8, 0.6, 0.04), Color("c8bca0"), 15)
+			for i in 4: field.m.box(at + Vector3(-0.6 + i * 0.4, 0.76, 0.1), Vector3(0.26, 0.2 + (i % 2) * 0.1, 0.2), [Color("a84a4a"), Color("5a8a6a"), Color("d8c050"), Color("7a6aa0")][i])
+		field.prop("car", 846, 366, {"c": "4a6a8a"}, 90, 0.85)
+		var at := field.floor_at(128, 382) # and the one that matters
+		for x: float in [-1.28, 1.28]: field.m.bar(at + Vector3(x, 0, -0.2), at + Vector3(x, 2.5, -0.2), 0.04, Color("8a8a92"))
+		for i in 8: field.m.box(at + Vector3(-1.26 + i * 0.36, 2.6, 0.1), Vector3(0.36, 0.5, 0.9), Color("d8483a") if i % 2 else Color("f0e8d8"))
+		front = Scenery.new(self, Vector2(250, 80), 66, {"clear": true, "tilt": 14.0})
+		front.m.box(front.wall_at(126, 20, 0.2), Vector3(2.8, 0.08, 0.7), Color("8a6440"), 1).box(front.wall_at(126, 46, 0.5), Vector3(2.68, 0.56, 0.05), Color("c8bca0"), 15)
+		for i in 6: front.m.box(front.wall_at(36 + i * 36, 12, 0.24), Vector3(0.3, 0.16 + (i % 3) * 0.05, 0.24), [Color("a84a4a"), Color("5a8a6a"), Color("d8c050"), Color("7a6aa0")][i % 4])
+
 	func _draw() -> void:
 		frame("WALKING AWAY", "Hold %s to look BACK, just before they've had enough." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 250)), Looker.sky(Color("a8c8d4"))); draw_rect(Rect2(a + Vector2(2, 308), Vector2(876, 170)), Looker.ground(Color("7f9450")))
-		draw_rect(Rect2(a + Vector2(2, 420), Vector2(876, 40)), Looker.ground(Color("a89468"), 0.5))
-		for i in 10: draw_circle(a + Vector2(46 + i * 88, 300), 32, Looker.ground(Color("5f8246"), 0.6))
+		if field == null: _field()
+		field.show(self, a + Vector2(2, 58))
 		var st := a + Vector2(130, 440) # the stall
-		for x: float in [-96.0, 96.0]: draw_line(st + Vector2(x, 0), st + Vector2(x, -178), Color("8a8a92"), 6)
-		for i in 8: draw_rect(Rect2(st + Vector2(-108 + i * 27, -206), Vector2(27, 42)), Color("d8483a") if i % 2 else Color("f0e8d8"))
 		var l: Dictionary = SwapMeet.LOOKS.get(o.get("who", "Bo"), {})
 		var fed := 1.0 - wait
 		Dolls.draw(self, l if not l.is_empty() else Cast.look("Bo"), st + Vector2(4, -16), 1.12, {"face": 0.6, "pose": "arms" if fed > 0.55 else "stand"})
-		draw_rect(Rect2(st + Vector2(-104, -52), Vector2(208, 14)), Color("8a6440")); draw_rect(Rect2(st + Vector2(-100, -38), Vector2(200, 38)), Color("c8bca0"))
+		front.show(self, st + Vector2(-126, -66))
 		if warn > 0.0 or other > 0.0: # and another customer
 			var x := lerpf(330.0, 236.0, 1.0 - warn / 1.1) if warn > 0.0 else 236.0
 			ConGames.body(self, a + Vector2(x, 446), 0.95, Color("6a6a9a"), Color("d8a888"), Color("6a3a2a"), "", -1.0)
 			ConGames.bubble(self, a + Vector2(x + 60, 296), OTHER[line % 3] if other > 0.0 else "!", SwapGames.RED if other > 0.0 else UI.AMBER, 19)
 		var me := a + Vector2(330 + far * 460, 452 - absf(sin(t * 7.0)) * (5.0 if look < 0.5 else 0.0))
 		ConGames.norb(self, me, 1.15, -1.0 if look > 0.5 else 1.0)
-		draw_rect(Rect2(a + Vector2(842, 330), Vector2(10, 128)), Color("8a6440")); middle(a + Vector2(836, 322), "THE CAR", 18, Color("20301a"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(790, 286), Vector2(80, 26)), Color(0.05, 0.05, 0.06, 0.8)); middle(a + Vector2(830, 306), "THE CAR", 18, UI.TEXT, Kit.bold)
 		if out != "": ConGames.bubble(self, a + Vector2(440, 172), out, UI.AMBER, 26)
 		elif other <= 0.0 and warn <= 0.0 and look < 0.5: ConGames.bubble(self, st + Vector2(60, -226), LURE[line], UI.TEXT, 19)
-		text(a + Vector2(260, 88), "They want", 21, Color("20301a"), Kit.bold); bar(a + Vector2(364, 73), 176, ask / from, UI.AMBER); text(a + Vector2(552, 88), "%.1f more" % maxf(ask, 0.0), 21, Color("20301a"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(250, 64), Vector2(400, 66)), Color(0.05, 0.05, 0.06, 0.8)); text(a + Vector2(260, 88), "They want", 21, UI.TEXT, Kit.bold); bar(a + Vector2(364, 73), 176, ask / from, UI.AMBER); text(a + Vector2(552, 88), "%.1f more" % maxf(ask, 0.0), 21, UI.TEXT, Kit.bold)
 		var c := UI.GREEN if wait > 0.5 else UI.AMBER if wait > 0.25 else SwapGames.RED
-		text(a + Vector2(260, 118), "Patience", 21, Color("20301a"), Kit.bold); bar(a + Vector2(364, 103), 176, wait, c)
+		text(a + Vector2(260, 118), "Patience", 21, UI.TEXT, Kit.bold); bar(a + Vector2(364, 103), 176, wait, c)
 
 
 # ================================================================ the bin
@@ -279,10 +332,20 @@ class Dig extends Mini:
 				end(0.1, 1.2)
 			return
 
+	var bin_: Scenery
+	var arm: Scenery
+
 	func _draw() -> void:
 		frame("THE BIN", "Something in there keeps GLINTING. Move, and press %s to throw something out." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("3a6a5a")); draw_rect(Rect2(a + Vector2(60, 78), Vector2(760, 384)), Color("241e1c"))
+		if bin_ == null:
+			bin_ = Scenery.new(self, Vector2(876, 420), 0, {"tilt": 72.0})
+			bin_.ground(Looker.ground(Color("5a7a46")), 6, 2.0)
+			var c := bin_.floor_at(438, 212)
+			var deep := 384.0 / 75.0 / sin(deg_to_rad(72.0))
+			bin_.m.box(c + Vector3(0, 0.02, 0), Vector3(10.1, 0.04, deep), Color("5a4234"), 1)
+			for x: float in [-1.0, 1.0]: bin_.m.box(c + Vector3(x * 5.2, 0.4, 0), Vector3(0.24, 0.8, deep + 0.4), Color("b08a5a"), 1).box(c + Vector3(0, 0.4, x * (deep / 2.0 + 0.08)), Vector3(10.6, 0.8, 0.24), Color("a07c4e"), 1)
+		bin_.show(self, a + Vector2(2, 58))
 		for q: Dictionary in heap: SwapGames.icon(self, q.id, a + q.at, q.k, q.turn)
 		for q: Dictionary in heap:
 			if q.prize and fmod(t, 2.6) > 2.0: # it shows through
@@ -290,9 +353,12 @@ class Dig extends Mini:
 				for z: float in [0.0, PI / 2]: draw_line(a + q.at - Vector2.from_angle(z) * 30 * k, a + q.at + Vector2.from_angle(z) * 30 * k, Color(1, 1, 0.8, k), 4)
 		for q: Dictionary in gone: SwapGames.icon(self, q.id, a + q.at, q.k, q.turn)
 		var h := a + hand
-		draw_line(h + Vector2(14, 34), Vector2(minf(h.x + 60, a.x + 860), a.y + 476), Color("2b2a30"), 30)
-		draw_circle(h + Vector2(8, 22), 19, ConGames.SKIN)
-		for i in 4: draw_line(h + Vector2(-4 + i * 8, 14), h + Vector2(-13 + i * 8, -6), ConGames.SKIN, 8)
+		if arm == null:
+			var b := Kit.Mesher.new().ball(Vector3(0, 0.95, 0), Vector3(0.27, 0.25, 0.16), Color("ecc4aa")).bar(Vector3(0.1, 0.8, -0.05), Vector3(0.8, -0.5, -0.1), 0.22, Color("2b2a30"), 15, 0, 10, 0.3)
+			for k in 4: b.bar(Vector3(-0.17 + k * 0.11, 1.06, 0.04), Vector3(-0.28 + k * 0.11, 1.34, 0.1), 0.06, Color("ecc4aa"), 0, 0, 7)
+			b.bar(Vector3(0.2, 0.98, 0.06), Vector3(0.36, 1.18, 0.12), 0.065, Color("ecc4aa"), 0, 0, 7)
+			arm = Scenery.alone(self, Kit.show(b.done()), Vector2(180, 130), {"tilt": 0.0})
+		arm.stand(self, h + Vector2(16, 92), Rect2(a + Vector2(2, 58), Vector2(876, 420)))
 		draw_circle(h, 3, Color.WHITE)
 		if out != "": ConGames.bubble(self, a + Vector2(440, 260), out, UI.AMBER, 28)
 		text(a + Vector2(430, 40), "Goes: %d" % goes, 23, UI.AMBER, Kit.bold); bar(a + Vector2(636, 26), 214, left / LittleGames.by(40.0, 26.0), UI.GREEN if left > 8 else SwapGames.RED)

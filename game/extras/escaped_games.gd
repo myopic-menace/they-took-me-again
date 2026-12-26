@@ -89,16 +89,25 @@ class Which extends Mini:
 				get_viewport().set_input_as_handled()
 				return
 
+	var land: Scenery
+
+	func _land() -> void:
+		land = Scenery.new(self, Vector2(832, 176), 62, {"sky": Color("2a2040"), "tilt": 34.0})
+		land.ground(Color("7a6a94"), 12, 3.0)
+		for i in 9: land.m.ball(land.floor_at(i * 104, 50 - (i * 7) % 12), Vector3(1.0, 0.5 + (i % 3) * 0.2, 0.5), Color("5a4c74"), 12, 0, 6, 10)
+		for i in 3: # three roads from here
+			var p: Array = []
+			for q: Vector2 in [Vector2(-46 + (i - 1) * 90, 74), Vector2(46 + (i - 1) * 90, 74), Vector2((i - 1) * 250 + 58, 190), Vector2((i - 1) * 250 - 58, 190)]: p.append(land.floor_at(416 + q.x, q.y) + Vector3(0, 0.02 + (i % 2) * 0.004, 0))
+			land.m.quad(p[3], p[2], p[1], p[0], Color("b8aacc"), 12)
+		for i in 6: for x: float in [-26.0, 26.0]: land.m.box(land.floor_at(416 + x, 96 + i * 15) + Vector3(0, 0.04, 0), Vector3(0.17, 0.02, 0.13), Color("4a4060")) # and what it left behind it
+		for q: Array in [[60, 104], [240, 96], [610, 98], [780, 106], [300, 168], [540, 166]]: land.m.ball(land.floor_at(q[0], q[1]), Vector3(0.24, 0.16, 0.2), Color("94849e"), 12, 0, 5, 8)
+
 	func _draw() -> void:
 		frame("WHICH WAY DID IT GO?", "Left, up or right, for the road it took.")
 		for i in order.size(): draw_circle(area.position + Vector2(716 + i * 24, 32), 7, UI.GREEN if i < n or i == n and pick_ >= 0 else Color("33383a"))
 		var r := Rect2(area.position + Vector2(24, 62), Vector2(832, 176))
-		draw_rect(r, Color("5a4e70"))
-		for i in 9: draw_rect(Rect2(r.position + Vector2(12 + i * 92, 96 + (i % 2) * 34), Vector2(72, 24)), Color("63567a"))
-		var c := r.position + Vector2(416, 176) # three roads from here
-		for i in 3: draw_colored_polygon([c + Vector2(-46 + (i - 1) * 6, -76), c + Vector2(46 + (i - 1) * 6, -76), c + Vector2((i - 1) * 280 + 58, 12), c + Vector2((i - 1) * 280 - 58, 12)], Color("a394b8"))
-		for sx: float in [-1.0, 1.0]: # and what it left behind it
-			for k in 3: draw_line(Vector2(r.position.x + 416 + sx * 26, r.position.y + 92 + k * 13), Vector2(r.position.x + 416 + sx * 26, r.position.y + 100 + k * 13), Color("4a4060"), 12)
+		if land == null: _land()
+		land.show(self, r.position)
 		draw_rect(Rect2(r.position, Vector2(832, 84)), Color(0, 0, 0, 0.55))
 		var words: String = FORKS[order[n]][0]
 		var cut := words.length()

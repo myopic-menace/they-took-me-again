@@ -63,7 +63,7 @@ func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 
 ## Where on the floor that dot of the picture is. Further down is nearer.
 func floor_at(x: float, y: float) -> Vector3:
-	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(tilt)))
+	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(tilt)) if tilt > 0.0 else 0.0)
 
 
 ## And where on the wall.

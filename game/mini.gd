@@ -287,6 +287,7 @@ func _sized(at: Vector2, s: String, px: int, f: Font, mid: bool) -> int:
 
 ## The same, on a dark strip of its own, for what turns up over something light.
 func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	if s == "": return
 	if Settings.large: px = _sized(at, s, px, f if f else Kit.ui, true)
 	var wide := (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28
 	var half := minf(wide, area.size.x - 8) / 2

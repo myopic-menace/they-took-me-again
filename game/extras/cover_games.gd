@@ -92,12 +92,28 @@ class Still extends Mini:
 		Sound.play("bonk", -6.0)
 		for i in 5: _puff()
 
+	var room: Scenery
+	var things := {}
+
+	func _dressing() -> void:
+		room = Scenery.new(self, Vector2(840, 360), 330, {"tilt": 12.0, "dim": 0.85})
+		room.wall(Color("8a6a78"), 8, Color("4a3a40")).ground(Color("6a4a4a"), 4)
+		room.panel(Rect2(178, -6, 484, 360), Color("b88a4a"), 0, 0.08).panel(Rect2(210, 14, 420, 340), Color("a8c4cc"), 0, 0.1, 0.05)
+		for i in 7: for x: float in [194.0, 646.0]: room.m.ball(room.wall_at(x, 34 + i * 48, 0.16), Vector3.ONE * 0.15, Color("fff0b8"), 0, 1.4)
+		room.panel(Rect2(30, 190, 130, 8), Color("a87848"), 1, 0.4)
+		for i in 5: room.m.cyl(room.wall_at(46 + i * 24, 189, 0.2), 0.08, 0.07, 0.2 + (i % 3) * 0.08, [Color("d85a8a"), Color("f0c8d0"), Color("6a9ab0"), Color("e8d8a0"), Color("8a6ab0")][i])
+		room.prop("coatrack", 770, 346)
+		things.puff = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(-0.5, 0.86, 0), Vector3(0.38, 0.36, 0.3), Color("f0c8d0"), 15).bar(Vector3(-0.3, 0.7, 0), Vector3(0.6, 0.2, 0), 0.07, Color("8a5a3a"), 1).done()), Vector2(150, 110))
+		var b := Kit.Mesher.new().box(Vector3(0, 0.08, 0), Vector3(0.72, 0.14, 0.08), Color("d85a8a"))
+		for i in 9: b.box(Vector3(-0.32 + i * 0.08, 0.26, 0), Vector3(0.04, 0.26, 0.06), Color("d85a8a"))
+		things.comb = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70))
+		things.button = Scenery.alone(self, Kit.show(Kit.Mesher.new().soft(Vector3(0, 0.3, 0), Vector3(1.7, 0.6, 1.0), 0.06, Color("4a505c")).cyl(Vector3(0, 0.6, 0), 0.46, 0.46, 0.08, Color("d8c040"), 0, 0, 24).cyl(Vector3(0, 0.66, 0), 0.38, 0.36, 0.2, Color("ff4a3a"), 0, 0.35, 24).done()), Vector2(170, 120), {"tilt": 40.0})
+
 	func _draw() -> void:
 		frame("HOLD STILL", "Don't press %s. Don't press anything." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
-		draw_rect(r, Color("5a4a54")); draw_rect(Rect2(r.position + Vector2(210, 14), Vector2(420, 332)), Color("a8c4cc")) # the mirror
-		for i in 7:
-			for x: float in [196.0, 644.0]: draw_circle(r.position + Vector2(x, 34 + i * 48), 12, Color("fff0b8"))
+		if room == null: _dressing()
+		room.show(self, r.position)
 		var q := now()
 		var kind: String = q[2] if not q.is_empty() else ""
 		var k: float = clampf((t - q[0]) / q[1], 0.0, 1.0) if not q.is_empty() else 0.0
@@ -114,18 +130,18 @@ class Still extends Mini:
 		match kind:
 			"powder":
 				var at := p + Vector2(92 + sin(t * 9.0) * 36.0, 10 + cos(t * 7.0) * 40.0)
-				draw_line(at, at + Vector2(90, 40), Color("8a5a3a"), 10); draw_circle(at, 26, Color("f0c8d0"))
+				things.puff.stand(self, at + Vector2(38, 44))
 			"fly":
 				var at := p + Vector2(lerpf(180, 0, minf(1.0, k * 1.5)) + sin(t * 13.0) * 26.0 * (1.0 - k), lerpf(-90, 8, minf(1.0, k * 1.5)) + cos(t * 17.0) * 18.0 * (1.0 - k))
 				draw_circle(at, 6, Color("20202a"))
 				for sx: float in [-1.0, 1.0]: draw_circle(at + Vector2(sx * 7, -5 - absf(sin(t * 50.0)) * 3), 5, Color(0.9, 0.95, 1.0, 0.75))
 			"comb":
 				var at := p + Vector2(-36 + fmod(t * 60.0, 72.0), 66)
-				draw_rect(Rect2(at + Vector2(-26, 0), Vector2(52, 10)), Color("d85a8a"))
-				for i in 9: draw_rect(Rect2(at + Vector2(-25 + i * 6, -18), Vector2(3, 18)), Color("d85a8a"))
+				things.comb.stand(self, at + Vector2(0, 12))
 			"button":
 				var at := r.position + Vector2(736, 220) # it's been put there on purpose
-				draw_rect(Rect2(at + Vector2(-64, -20), Vector2(128, 90)), Color("3a3f4a")); draw_circle(at + Vector2(0, 16), 34, Color("7a1a1a")); draw_circle(at + Vector2(0, 10 + sin(t * 8.0) * 3.0), 32, Color("ff4a3a")); middle(at + Vector2(0, 62), "PRESS", 18, Color.WHITE, Kit.bold)
+				things.button.stand(self, at + Vector2(0, 74))
+				middle(at + Vector2(0, 62), "PRESS", 18, Color.WHITE, Kit.bold)
 			"say":
 				var at := Rect2(r.position + Vector2(24, 60), Vector2(196, 56))
 				draw_rect(at, Color("fffbe8")); middle(at.get_center() + Vector2(0, 9), "\"Nice fedora.\"", 24, Color("1a1a20"), Kit.bold)
@@ -582,28 +598,53 @@ class Cookie extends Mini:
 			l.append(c + Vector2.from_angle(a) * (150.0 + sin(a * 5.0) * 4.0))
 		return l
 
+	var cloth: Scenery
+	var cookie: Scenery
+	var raisin: Scenery
+	var hands_: Array[Scenery] = []
+
+	func _cloth() -> void: # the napkin it came out in
+		cloth = Scenery.new(self, Vector2(840, 352), 0, {"tilt": 80.0, "dim": 0.8})
+		cloth.ground(Color("6a4a34"), 1, 2.0)
+		cloth.m.box(cloth.floor_at(420, 176) + Vector3(0, 0.01, 0), Vector3(8.4, 0.03, 4.3), Color("46527e"), 16)
+		cookie = Scenery.new(self, Vector2(320, 320), 160, {"tilt": 0.0, "clear": true})
+		cookie.m.ball(Vector3(0, 0, 0), Vector3(2.0, 2.0, 0.42), Color("b8834a"), 12, 0, 14, 36)
+		for i in 70:
+			var p := Vector2.from_angle(i * 2.399) * sqrt(i / 70.0) * 1.86
+			cookie.m.ball(Vector3(p.x, p.y, 0.42 * sqrt(maxf(0.0, 1.0 - p.length_squared() / 4.0))), Vector3(0.11 + (i % 3) * 0.03, 0.08 + (i % 2) * 0.03, 0.05), [Color("d8b07a"), Color("a87038"), Color("c89a5c")][i % 3], 0, 0, 4, 7)
+		for q in _bits(): cookie.m.ball(Vector3(q.x / 75.0, -q.y / 75.0, 0.42 * sqrt(maxf(0.0, 1.0 - (q / 150.0).length_squared()))), Vector3(0.13, 0.1, 0.07), Color("e0bc88"), 0, 0, 5, 8)
+		raisin = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.2, 0), Vector3(0.22, 0.2, 0.14), Color("5a3048"), 12).ball(Vector3(-0.06, 0.27, 0.1), Vector3(0.08, 0.06, 0.05), Color("7a4a64")).done()), Vector2(130, 70))
+		for q: Array in [["ecc4aa", "2b2a30"], ["e8c8b4", "a888c0"]]: # his, and hers
+			var skin := Color(q[0])
+			var b := Kit.Mesher.new().ball(Vector3(1.2, 1.26, 0), Vector3(0.5, 0.44, 0.3), skin, 0, 0, 9, 14).bar(Vector3(1.4, 1.5, 0.2), Vector3(1.86, 1.62, 0.24), 0.13, skin, 0, 0, 9, 0.11)
+			for k in 3: b.bar(Vector3(1.36, 1.12 - k * 0.2, 0.12), Vector3(1.7, 1.14 - k * 0.22, 0.2), 0.115, skin, 0, 0, 8)
+			b.bar(Vector3(0.95, 1.0, -0.05), Vector3(-1.2, -0.7, -0.1), 0.42, Color(q[1]), 15, 0, 12, 0.5)
+			hands_.append(Scenery.alone(self, Kit.show(b.done()), Vector2(330, 200), {"tilt": 0.0}))
+
 	func _draw() -> void:
 		frame("THE LAST OATMEAL COOKIE", "Left and right to keep the crack down the middle.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 352))
-		draw_rect(r, Color("28304e"))
-		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 352)), Color("2e385a")) # the napkin it came out in
+		if cloth == null: _cloth()
+		cloth.show(self, r.position)
 		var j := Vector2(sin(t * 57.0), cos(t * 43.0)) * (1.6 if done_ < 1.0 else 0.0) # the ground
 		var c := r.get_center() + j
 		var open := smoothstep(0.0, 1.0, apart) * 74.0
 		for side: float in [-1.0, 1.0]: # one hand each: his, and hers
 			var h := c + Vector2(side * (166 + open), 40)
-			var skin := Color("ecc4aa") if side < 0.0 else Color("e8c8b4")
-			draw_line(h + Vector2(side * 24, 16), Vector2(r.position.x + (0.0 if side < 0.0 else 840.0), r.position.y + 316) + Vector2(side * -30, 0), Color("2b2a30") if side < 0.0 else Color("a888c0"), 58)
-			draw_circle(h + Vector2(side * 14, 10), 40, skin)
+			draw_set_transform(h + Vector2(side * 14, 10), 0.0, Vector2(-side, 1.0))
+			hands_[0 if side < 0.0 else 1].stand(self, Vector2(-86, 92), Rect2(), Color.WHITE)
+			draw_set_transform(Vector2.ZERO)
 		if done_ >= 1.0:
 			for side: float in [-1.0, 1.0]:
 				var o := c + Vector2(side * open, 0)
-				draw_colored_polygon(half(o, side), Color("b8834a")); draw_polyline(half(o, side), Color("8a5c30"), 4)
-				for q in _bits():
-					if signf(q.x - _at((q.y + 145.0) / 290.0) * 150.0) == side: draw_circle(o + q, 8, Color("d8b07a"))
+				var l := half(o, side)
+				var uvs := PackedVector2Array()
+				for q in l: uvs.append((q - o) / 320.0 + Vector2(0.5, 0.5))
+				cookie.show(self, Vector2(-9000, 0)) # it has to be asked for, or there's no picture of it
+				draw_polygon(l, PackedColorArray([Color.WHITE]), uvs, cookie.view.get_meta("pic"))
 		else:
-			draw_circle(c + Vector2(6, 9), 152, Color(0, 0, 0, 0.3)); draw_circle(c, 150, Color("8a5c30")); draw_circle(c, 146, Color("b8834a"))
-			for q in _bits(): draw_circle(c + q, 8, Color("d8b07a"))
+			draw_circle(c + Vector2(6, 9), 152, Color(0, 0, 0, 0.3))
+			cookie.show(self, c - Vector2(160, 160))
 			for i in 12: draw_line(c + Vector2(0, -140 + i * 24), c + Vector2(0, -130 + i * 24), Color(1, 1, 1, 0.45), 3)
 			var l := PackedVector2Array()
 			for q in way: l.append(c + Vector2(q.x * 150.0, (q.y - 0.5) * 290.0))
@@ -613,8 +654,8 @@ class Cookie extends Mini:
 		var side_ := signf(0.0 - _at(0.62)) if done_ >= 1.0 else 0.0
 		var rq := Vector2(side_ * open, 35) # the raisin. There's only one
 		if done_ >= 1.0 and absf(_at(0.62)) < 0.1:
-			for side: float in [-1.0, 1.0]: draw_circle(c + Vector2(side * (open + 9), 35), 10, Color("3a2030"))
-		else: draw_circle(c + rq, 16, Color("3a2030")); draw_circle(c + rq + Vector2(-4, -5), 4, Color("6a4258"))
+			for side: float in [-1.0, 1.0]: raisin.stand(self, c + Vector2(side * (open + 9), 47))
+		else: raisin.stand(self, c + rq + Vector2(0, 15))
 		var words: String = WORDS[mini(int(done_ * WORDS.size()), WORDS.size() - 1)]
 		if done_ >= 1.0:
 			words = "%d and %d. " % [hers(), 100 - hers()] + ("And half a RAISIN each." if absf(_at(0.62)) < 0.1 else "The raisin's hers. He didn't even look at it." if _even() > 0.6 else "He's giving her the BIG one.")

@@ -426,26 +426,48 @@ class Tally extends Mini:
 		Sound.play("tick", -10.0)
 		get_viewport().set_input_as_handled()
 
+	var belts: Scenery
+	var ends_: Scenery
+	var things := {}
+
+	func _belts() -> void:
+		belts = Scenery.new(self, Vector2(840, 320), 50, {"tilt": 58.0})
+		belts.wall(Color("8a7060"), 14).ground(Color("6a5a50"), 5)
+		ends_ = Scenery.new(self, Vector2(840, 320), 50, {"tilt": 58.0, "clear": true})
+		for k in 3:
+			var at := belts.floor_at(420, 95 + k * 88)
+			belts.m.box(at + Vector3(0, -0.1, 0), Vector3(11.6, 0.3, 1.0), Color("7c848a"), 0)
+			for z: float in [-0.52, 0.52]: belts.m.box(at + Vector3(0, 0.04, z), Vector3(11.6, 0.16, 0.08), Color("c8a83a"))
+		for x: float in [14.0, 826.0]: ends_.m.box(ends_.floor_at(x, 180) + Vector3(0, 0.3, 0), Vector3(0.62, 0.7, 5.0), Color("5a6a72"), 10)
+		var b := Kit.Mesher.new()
+		for z: float in [-0.12, 0.12]: b.bar(Vector3(-0.36, 0.13, z), Vector3(0.36, 0.13, z), 0.13, Color("d8a860"), 0, 0, 10).ball(Vector3(-0.38, 0.13, z), Vector3.ONE * 0.13, Color("d8a860")).ball(Vector3(0.38, 0.13, z), Vector3.ONE * 0.13, Color("d8a860"))
+		b.bar(Vector3(-0.44, 0.22, 0), Vector3(0.44, 0.22, 0), 0.11, Color("b84a32"), 0, 0, 10).ball(Vector3(-0.46, 0.22, 0), Vector3.ONE * 0.11, Color("b84a32")).ball(Vector3(0.46, 0.22, 0), Vector3.ONE * 0.11, Color("b84a32"))
+		for i in 7: b.bar(Vector3(-0.36 + i * 0.1, 0.33, -0.05 if i % 2 else 0.05), Vector3(-0.26 + i * 0.1, 0.33, 0.05 if i % 2 else -0.05), 0.028, Color("f0c83a"), 0, 0.1)
+		things.dog = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 80), {"tilt": 50.0})
+		b = Kit.Mesher.new()
+		for i in 18:
+			var u := Vector3(cos(i * TAU / 18.0), 0, sin(i * TAU / 18.0)) * 0.22 + Vector3(0, 0.12, 0)
+			var w := Vector3(cos((i + 1) * TAU / 18.0), 0, sin((i + 1) * TAU / 18.0)) * 0.22 + Vector3(0, 0.12, 0)
+			b.bar(u, w, 0.125, Color("c88a4a"), 0, 0, 8).bar(u + Vector3(0, 0.05, 0), w + Vector3(0, 0.05, 0), 0.1, Color("e88aa8"), 0, 0, 8)
+			if i % 2: b.box(u * Vector3(1.05, 1, 1.05) + Vector3(0, 0.15, 0), Vector3(0.05, 0.02, 0.025), [Color("fff0a0"), Color("a0e8ff"), Color.WHITE][i / 2 % 3])
+		things.donut = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 80), {"tilt": 56.0})
+
 	func _draw() -> void:
 		frame("HOW MANY?", ("Left and right, and %s." % Controls.key("use")) if asking else "Count them.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 320))
-		draw_rect(r, Color("3a2e2a"))
-		for k in 3:
-			draw_rect(Rect2(r.position + Vector2(0, 62 + k * 88), Vector2(840, 66)), Color("6a7074"))
-			for i in 15: draw_rect(Rect2(r.position + Vector2(fmod(i * 60.0 + go * 26.0, 900.0) - 30, 62 + k * 88), Vector2(4, 66)).intersection(r), Color("585e62"))
+		if belts == null: _belts()
+		belts.show(self, r.position)
+		for k in 3: for i in 15: draw_rect(Rect2(r.position + Vector2(fmod(i * 60.0 + go * 26.0, 900.0) - 30, 63 + k * 88), Vector2(4, 62)).intersection(r), Color(0, 0, 0, 0.3))
 		text(r.position + Vector2(18, 38), "%d.  %s" % [n + 1, ROUNDS[n][0]], 25, UI.AMBER, Kit.bold)
 		for q: Array in lanes:
 			var x: float = (go - float(q[0])) * 134.0
 			if x < 40.0 or x > 800.0: continue
 			var c := r.position + Vector2(x, 95 + int(q[1]) * 88)
 			if n != 1:
-				draw_circle(c + Vector2(-26, 0), 15, Color("d8a860")); draw_circle(c + Vector2(26, 0), 15, Color("d8a860")); draw_rect(Rect2(c + Vector2(-26, -15), Vector2(52, 30)), Color("d8a860"))
-				draw_circle(c + Vector2(-32, 0), 9, Color("a8442e")); draw_circle(c + Vector2(32, 0), 9, Color("a8442e")); draw_rect(Rect2(c + Vector2(-32, -9), Vector2(64, 18)), Color("a8442e"))
-				for i in 5: draw_line(c + Vector2(-24 + i * 11, -4 if i % 2 else 4), c + Vector2(-13 + i * 11, 4 if i % 2 else -4), Color("f0c83a"), 3)
+				things.dog.stand(self, c + Vector2(0, 22))
 			else:
-				draw_circle(c, 25, Color("c88a4a")); draw_circle(c, 21, Color("e88aa8")); draw_circle(c, 8, Color("6a7074"))
-				for i in 6: draw_circle(c + Vector2.from_angle(float(q[2]) + i * 1.05) * 14, 2.4, [Color("fff0a0"), Color("a0e8ff"), Color.WHITE][i % 3])
-		draw_rect(Rect2(r.position, Vector2(36, 320)), Color("2a2220")); draw_rect(Rect2(r.position + Vector2(804, 0), Vector2(36, 320)), Color("2a2220"))
+				things.donut.stand(self, c + Vector2(0, 24))
+		ends_.show(self, r.position)
 		if asking or hush > 0.0:
 			for i in 4:
 				var b := rect(i)
@@ -510,20 +532,36 @@ class Ten extends Mini:
 				ring = 0.0
 				tip = "Too fast. He's not a rocket."
 
+	var room: Scenery
+
+	func _place() -> void:
+		if night(): # out of the little window
+			room = Scenery.new(self, Vector2(840, 400), 360, {"night": true, "dim": 0.45, "clear": true})
+			var wood := Color("7a5c44")
+			for q: Rect2 in [Rect2(-10, -10, 860, 70), Rect2(-10, 60, 180, 190), Rect2(670, 60, 180, 190), Rect2(-10, 250, 860, 120)]: room.panel(q, wood, 1, 0.1)
+			for q: Rect2 in [Rect2(162, 52, 516, 12), Rect2(162, 246, 516, 14), Rect2(162, 52, 12, 206), Rect2(666, 52, 12, 206), Rect2(414, 56, 10, 196)]: room.panel(q, Color("a88462"), 0, 0.2)
+			room.ground(Color("5a4434"), 1)
+			room.m.box(room.wall_at(420, 262, 0.2), Vector3(7.4, 0.08, 0.4), Color("a88462"), 1)
+			return
+		room = Scenery.new(self, Vector2(840, 400), 262, {"night": true, "clear": true, "tilt": 22.0}) # the corner of the street, and the light on it
+		room.ground(Color("3e5a44") if not Looker.white() else Color("8a98b0"), 6, 4.0)
+		room.m.box(room.floor_at(420, 352) + Vector3(0, 0.01, 0), Vector3(12, 0.05, 3.4), Color("4a4c5a"), 7).box(room.floor_at(420, 296) + Vector3(0, 0.03, 0), Vector3(12, 0.1, 0.6), Color("8a8c9a"), 13)
+		for q: Array in [[60, 1.9, "7a86a0", "4a4a62", true], [240, 1.6, "8a7a90", "5a4a5a", false], [610, 1.7, "7a9094", "4a5a6a", false], [780, 1.9, "90847a", "5a4a48", true]]: room.put(Scenery.house(2.2, q[1], Color(q[2]), Color(q[3]), q[4]), room.floor_at(q[0], 262) + Vector3(0, 0, -0.6))
+		room.prop("lamppost", 500, 300, {}, 0.0, 0.8)
+		room.m.light(room.floor_at(500, 330) + Vector3(0, 1.8, 0), Color("ffd890"), 2.6, 5.0)
+		room.prop("mailbox", 170, 294)
+
 	func _draw() -> void:
 		frame("COUNT TO TEN", ("%s, when the ring gets there." % Controls.key("use")) if n < 10 else ("" if night() or quiet < 5.0 else "%s." % Controls.key("use")))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 400))
-		draw_rect(r, Color("0e1430") if not night() else Color("07080f"))
+		if room == null: _place()
+		draw_rect(r, Color("07080f") if night() else Color("0e1430"))
 		for i in 46: draw_circle(r.position + Vector2(Looker.speck(i).x * 830.0 + 5, Looker.speck(i).y * 210.0 + 5), 1.0 + (i % 3) * 0.6, Color("fff8e0", 0.35 + 0.3 * absf(sin(t * 0.8 + i))))
+		room.show(self, r.position)
 		if night(): # out of the little window
-			draw_rect(Rect2(r.position, Vector2(840, 60)), Color("14100e")); draw_rect(Rect2(r.position, Vector2(170, 400)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(670, 0), Vector2(170, 400)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(0, 250), Vector2(840, 150)), Color("14100e")); draw_rect(Rect2(r.position + Vector2(170, 60), Vector2(500, 190)), Color("4a3a2c"), false, 8); draw_line(r.position + Vector2(420, 60), r.position + Vector2(420, 250), Color("4a3a2c"), 6)
 			if n == 11:
 				var a := clampf(flash, 0.0, 1.0)
 				for k in 4: draw_circle(r.position + Vector2(546, 118), 8.0 + k * 14.0 * a, Color("ffffff", (0.8 - k * 0.19) * a + (0.2 if k == 0 else 0.0)))
-		else: # the corner of the street, and the light on it
-			draw_rect(Rect2(r.position + Vector2(0, 260), Vector2(840, 140)), Color("1c2030")); draw_colored_polygon(PackedVector2Array([r.position + Vector2(330, 260), r.position + Vector2(470, 260), r.position + Vector2(700, 400), r.position + Vector2(120, 400)]), Color("2a2e3c"))
-			for sx: float in [150.0, 690.0]: draw_rect(Rect2(r.position + Vector2(sx - 60, 180), Vector2(120, 90)), Color("141826")); draw_colored_polygon(PackedVector2Array([r.position + Vector2(sx - 74, 182), r.position + Vector2(sx + 74, 182), r.position + Vector2(sx, 128)]), Color("10131f"))
-			draw_rect(Rect2(r.position + Vector2(130, 206), Vector2(26, 26)), Color("ffd890")); draw_line(r.position + Vector2(500, 270), r.position + Vector2(500, 120), Color("3a4048"), 5); draw_circle(r.position + Vector2(500, 118), 9, Color("ffe0a0")); draw_circle(r.position + Vector2(500, 150), 58, Color("ffe0a0", 0.08))
 		var c := r.position + Vector2(420, 200 if not night() else 318)
 		if n < 10:
 			var k := clampf(ring, 0.0, 1.22)

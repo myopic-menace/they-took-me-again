@@ -199,25 +199,44 @@ class Block extends Mini:
 	func _input(e: InputEvent) -> void:
 		if e is InputEventMouse: mouse = mouse_at(e) if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or e is InputEventMouseButton and e.pressed else Vector2.INF
 
+	var room: Scenery
+	var gift: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 340), 256, {"dim": 0.75})
+		if zib: room.wall(Color("7a6690"), 10, Color("4a3c5a")).ground(Color("6a5a7c"), 11)
+		else: room.wall(Color("7c705e"), 1, Color("4a3a2c")).ground(Color("6a5444"), 1)
+		room.panel(Rect2(262, -10, 316, 272), Color("a8916c"), 1, 0.08).panel(Rect2(274, -10, 292, 272), Color("1a1620"), 0, 0.1) # the door he's come in by
+		if zib: for x: float in [90.0, 750.0]: room.prop("console", x, 272)
+		else:
+			room.prop("shelf", 110, 270)
+			room.prop("coatrack", 700, 272)
+			room.panel(Rect2(620, 60, 70, 90), Color("b8925e"), 0, 0.05)
+		gift = Scenery.new(self, Vector2(840, 140), 114, {"clear": true, "tilt": 16.0})
+		gift.m.box(gift.floor_at(420, 118) + Vector3(0, 0.02, 0), Vector3(11.6, 0.14, 1.4), Color("7a5636"), 1).box(gift.floor_at(420, 118) + Vector3(0, -0.5, 0.7), Vector3(11.6, 1.0, 0.06), Color("644428"), 1)
+		var at := gift.floor_at(420, 116) + Vector3(0, 0.09, 0)
+		var paper_ := Color("c83a4a") if not zib else Color("e0c890")
+		gift.m.box(at + Vector3(0, 0.44, 0), Vector3(2.3, 0.88, 0.8), paper_)
+		var bow := Color("f0e0a0") if not zib else Color("c86ad8")
+		if not zib:
+			gift.m.box(at + Vector3(0, 0.45, 0), Vector3(0.22, 0.91, 0.83), bow)
+			for i in 10: if i != 4 and i != 5: gift.m.ball(at + Vector3(-1.0 + i * 0.22, 0.26 + (i % 2) * 0.36, 0.4), Vector3(0.06, 0.06, 0.02), bow)
+		for x: float in [-1.0, 1.0]: gift.m.bar(at + Vector3(0, 0.92, 0), at + Vector3(x * 0.4, 1.14, 0), 0.07, bow, 0, 0, 8, 0.17).bar(at + Vector3(0, 0.92, 0), at + Vector3(x * 0.3, 0.92, 0.36), 0.05, bow)
+		gift.m.ball(at + Vector3(0, 0.95, 0), Vector3.ONE * 0.11, bow)
+
 	func _draw() -> void:
 		frame("NOTHING BEHIND MY BACK", "Left, right or up: lean the way %s leans." % ("NORB" if zib else "ZIB"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
 		var c := r.position + Vector2(420, 0)
-		draw_rect(r, Color("5a4a6c") if zib else Color("4e463c"))
-		for i in 15: draw_line(r.position + Vector2(i * 60, 0), r.position + Vector2(i * 60, 340), Color("65547a") if zib else Color("584f44"), 4)
-		draw_rect(Rect2(c + Vector2(-150, 0), Vector2(300, 250)), Color("1a1620")); draw_rect(Rect2(c + Vector2(-150, 0), Vector2(300, 250)), Color("8a7a60"), false, 8) # the door he's come in by
+		if room == null: _room()
+		room.show(self, r.position)
 		var who := c + Vector2(at_ * 176.0, 116 - up_ * 58.0) # whoever's leaning
 		Dolls.bust(self, "Norb" if zib else "Zib", who + Vector2(0, -4), 46.0, {"lids": 1.0, "clip": Rect2(r.position, Vector2(840, 314))})
 		if peek > 0.0: draw_arc(who + Vector2(0, -8), 78, 0, TAU, 40, Color("ff8a6a"), 5)
 		var b := c + Vector2(0, 296) # the present
 		if peek > 0.0: draw_line(who + Vector2(0, 0), b, Color(1.0, 0.55, 0.4, 0.8), 5)
-		draw_rect(Rect2(b + Vector2(-420, 18), Vector2(840, 26)), Color("6a4a30"))
-		draw_rect(Rect2(b + Vector2(-86, -48), Vector2(172, 68)), Color("c83a4a") if not zib else Color("e0c890"))
+		gift.show(self, r.position + Vector2(0, 200))
 		if zib: middle(b + Vector2(0, -8), "PIE-ZA", 26, Color("b8402a"), Kit.title)
-		else:
-			for i in 5: draw_circle(b + Vector2(-66 + i * 33, -30 + (i % 2) * 28), 5, Color("f0e0a0"))
-			draw_rect(Rect2(b + Vector2(-8, -48), Vector2(16, 68)), Color("f0e0a0"))
-		for sx: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([b + Vector2(0, -50), b + Vector2(sx * 40, -72), b + Vector2(sx * 40, -36)]), Color("f0e0a0") if not zib else Color("c86ad8"))
 		var m := c + Vector2(me * 196.0, 250 - me_up * 54.0) # him, from behind. He's as wide as he can manage
 		var wave_ := sin(t * 7.0) * 4.0
 		Dolls.bust(self, "Zib" if zib else "Norb", m + Vector2(0, -36), 37.0, {"turn": 180.0, "left": m + Vector2(-128, wave_), "right": m + Vector2(128, -wave_), "slot": "me", "clip": Rect2(r.position, Vector2(840, 336))})
