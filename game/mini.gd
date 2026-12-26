@@ -430,7 +430,23 @@ class Eyes extends Mini:
 	var warn := 0.0 # till it pulls: he's only noticed it
 	var held := false # his eyes haven't left, all through this one
 
+	var room: SubViewport
+
 	func matters() -> int: return 2
+
+	## Him, from much too near. His eyes are where the ring wants to be.
+	func _room() -> void:
+		var who: String = o.get("who", "Plorb")
+		var l := Cast.look(who)
+		var up: float = 1.62 * float(l.get("tall", 1.0))
+		room = SpyGames.world(self, Vector2i(420, 179), Vector3(0, up, 5), Vector3(0, up - 0.062, 0), 0.47, Color("1a2238"), who != "Plorb")
+		if who == "Plorb": # he's got a poster about it
+			var m := Kit.Mesher.new()
+			m.box(Vector3(0, up, -1.2), Vector3(6, 4, 0.1), Color("8a86a8"), 10)
+			m.box(Vector3(-0.39, up + 0.02, -1.1), Vector3(0.16, 0.22, 0.03), Color("5ac0b0"), 0, 0.4).box(Vector3(-0.39, up + 0.04, -1.08), Vector3(0.09, 0.09, 0.02), Color("f0ece0"))
+			m.box(Vector3(0.42, up - 0.02, -1.1), Vector3(0.14, 0.3, 0.05), Color("6a6688")).ball(Vector3(0.37, up - 0.02, -1.06), Vector3(0.012, 0.012, 0.012), Color("e8c84a"), 0, 0.6)
+			SpyGames.stand(room, Kit.show(m.done()), 0, 0)
+		SpyGames.stand(room, Person.make(who, l), 0, 0)
 
 	## Either eye will do, and so will anywhere between them.
 	func on_them() -> bool: return gaze.distance_to(Vector2(clampf(gaze.x, -84.0, 84.0), -30.0)) < 54.0
@@ -471,27 +487,8 @@ class Eyes extends Mini:
 	func _draw() -> void:
 		frame(o.get("title", "EXPERIMENT 1: MAKE EYE CONTACT"), "%s: hold the ring on his eyes. Do not look at %s." % [Controls.key("move"), pulls()[word]])
 		var c := area.get_center() + Vector2(0, -14)
-		var skin := Color(o.get("skin", "a48cc4"))
-		var body := PackedVector2Array()
-		for i in 33:
-			var q := c + Vector2(0, 215) + Vector2.from_angle(PI + PI * i / 32.0) * 190
-			body.append(Vector2(q.x, minf(q.y, area.end.y - 76)))
-		draw_colored_polygon(body, Color(o.shirt) if o.has("shirt") else skin.darkened(0.25))
-		draw_circle(c + Vector2(0, 50), 150, skin)
-		for s: float in [-1.0, 1.0]:
-			var e := c + Vector2(s * 84, -30)
-			draw_line(e + Vector2(-s * 20, 60), e, skin, 44)
-			draw_circle(e, 78, skin.darkened(0.08))
-			draw_circle(e, 66, Color("f2efe6"))
-			var look := (gaze - Vector2(s * 84, -30) * 0.5).limit_length(30)
-			var shut := fmod(t + 0.4, 5.1) < 0.12
-			if not shut:
-				draw_circle(e + look, 26, Color("2a221e"))
-				draw_circle(e + look + Vector2(-8, -8), 7, Color.WHITE)
-			else:
-				draw_circle(e, 66, skin.darkened(0.15))
-				draw_line(e + Vector2(-60, 0), e + Vector2(60, 0), skin.darkened(0.5), 4)
-		draw_arc(c + Vector2(0, 86), 60, 0.35, PI - 0.35, 20, Color("4a2a4a"), 7)
+		if room == null: _room()
+		Dolls.show(self, room, Rect2(area.position + Vector2(20, 92), Vector2(840, 358)))
 		var g := c + gaze
 		var good := on_them()
 		var col := UI.GREEN if good else Color("ff6a5a")

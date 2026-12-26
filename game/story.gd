@@ -3768,7 +3768,7 @@ func _six() -> Array:
 				await say("Norb", "Brad. Don't look at that. Look at me. In the eyes. Eleven seconds. I've had training.")
 				g.hush()
 				g.loose()
-				await g.play(Mini.Eyes.new({"title": "MAKE EYE CONTACT WITH BRAD", "fast": 1.5, "skin": "e0b090", "shirt": "3a6aa6", "pulls": ["the saucer", "the big saucer", "a floating gnome", "the saucer again", "his sunglasses", "Gus, cheering", "your own shoes", "the saucer, humming"], "thoughts": ["His eyes are brown. He's never said.", "Don't look up. If I look up, he looks up.", "He's blinking in time with it.", "Four more seconds. No duck this time.", "He's just a guy. He's just a guy with a ring light."]}))
+				await g.play(Mini.Eyes.new({"title": "MAKE EYE CONTACT WITH BRAD", "fast": 1.5, "who": "Brad", "pulls": ["the saucer", "the big saucer", "a floating gnome", "the saucer again", "his sunglasses", "Gus, cheering", "your own shoes", "the saucer, humming"], "thoughts": ["His eyes are brown. He's never said.", "Don't look up. If I look up, he looks up.", "He's blinking in time with it.", "Four more seconds. No duck this time.", "He's just a guy. He's just a guy with a ring light."]}))
 				g.lock()
 				await say("Brad", "...It's real. It's all real. I've got forty thousand subscribers, man. What do I tell them?")
 				await say("Norb", "Tell them you got new information. That's what truth IS, Brad.")
