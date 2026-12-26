@@ -628,7 +628,7 @@ class Greeting extends Mini:
 		var shake := Vector2(sin(t * 60.0), cos(t * 47.0)) * 5.0 * maxf(0.0, 1.0 - absf(in_ - 1.0) * 4.0) * clampf(show_ - 1.6, 0.0, 1.0)
 		var gap := lerpf(210.0, 26.0, in_) + sin(t * 3.0) * 8.0 * (1.0 - in_)
 		_hand(c + Vector2(-gap, 0 if mine != 0 or his == 0 else -16) + shake, mine, -1.0, Color("ecc4aa"), Color("2b2a30"))
-		_hand(c + Vector2(gap, (0 if his == mine else -46 if his == 0 else 40) * in_) - shake, his, 1.0, Color("8fc49a"), Color("7a5a8a"))
+		_hand(c + Vector2(gap, (0 if his == mine else -46 if his == 0 else 40) * in_) - shake, his, 1.0, Color(Cast.look("Zib").skin), Color(Cast.look("Zib").coat))
 		if met and show_ > 1.2:
 			for i in 14: draw_line(c + Vector2.from_angle(i * TAU / 14) * 96, c + Vector2.from_angle(i * TAU / 14) * (126 + (i % 2) * 24), Color("ffe08a"), 7)
 			shout(c + Vector2(0, -98), "SMACK!" if mine == 0 else "BUMP!" if mine == 1 else "SHAKE!", 44, Color("ffe08a"), Kit.title)

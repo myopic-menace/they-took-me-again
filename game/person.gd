@@ -419,7 +419,7 @@ func _head_from_afar(skin: Color, hair: Color) -> void:
 			return
 		m.cyl(Vector3(0, -0.09, 0), 0.055, 0.052, 0.14, skin)
 		m.ball(Vector3(0, 0.235, -0.015), Vector3(0.2, 0.165, 0.19), skin)
-		m.cyl(Vector3(0, 0.0, 0.02), 0.07, 0.178, 0.22, skin, 0, 0, 14).ball(Vector3(0, 0.005, 0.025), Vector3(0.078, 0.045, 0.074), skin)
+		m.cyl(Vector3(0, 0.0, -0.009), 0.083, 0.168, 0.216, skin, 0, 0, 14).ball(Vector3(0, 0.005, 0.025), Vector3(0.078, 0.045, 0.074), skin)
 		if not look.has("hat") and not look.has("hair"):
 			for i in 7: m.ball(Vector3(sin(i * 2.1) * 0.11, 0.345 + (i % 3) * 0.016, cos(i * 2.1) * 0.1), Vector3(0.032, 0.026, 0.032), spot, 0, 0, 4, 6)
 		if look.has("ears"):

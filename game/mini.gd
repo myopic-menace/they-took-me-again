@@ -439,7 +439,11 @@ class Eyes extends Mini:
 		var who: String = o.get("who", "Plorb")
 		var l := Cast.look(who)
 		var up: float = 1.62 * float(l.get("tall", 1.0))
-		room = SpyGames.world(self, Vector2i(420, 179), Vector3(0, up, 5), Vector3(0, up - 0.062, 0), 0.47, Color("1a2238"), who != "Plorb")
+		room = SpyGames.world(self, Vector2i(420, 179), Vector3(0, up, 5), Vector3(0, up - 0.062, 0), 0.47, Color("1a2238"))
+		if who != "Plorb": # out of doors, at night, with somebody's porch light on him
+			for n in room.get_children():
+				if n is WorldEnvironment: n.environment.ambient_light_color = Color("a09c9c"); n.environment.ambient_light_energy = 0.5
+				elif n is DirectionalLight3D: n.light_color = Color("ffe2c0"); n.light_energy = 0.95
 		if who == "Plorb": # he's got a poster about it
 			var m := Kit.Mesher.new()
 			m.box(Vector3(0, up, -1.2), Vector3(6, 4, 0.1), Color("8a86a8"), 10)

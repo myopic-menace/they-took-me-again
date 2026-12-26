@@ -14,7 +14,7 @@ const UNIT := 75.0 # how many dots a meter is, at 1.0
 const NEAR := Vector2(1.5, 1.2) # and close up: how much of him is in the picture
 const FACE := 0.165 # a face, from the middle to the side
 
-static var _views := {} # which game -> {what they look like and do: [view, person, picture, where they last stood, when, where the face is, how big, how tall]}
+static var _views := {} # which game -> {what they look like and do: [view, person, picture, where they last stood, when, where the face is, how big, how tall, and how big it was last drawn]}
 
 
 ## Somebody in a crowd. The same colors are always the same person.
@@ -114,7 +114,10 @@ static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictio
 		p.speed = lerpf(p.speed, 0.0 if went < 0.15 or went > 9.0 else clampf(went, 0.8, 3.2), 0.25)
 	d[3] = foot.x
 	d[4] = now
-	v.render_target_update_mode = SubViewport.UPDATE_ONCE if DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
+	# in a crowd, the small ones take turns to be drawn again. Nobody can tell, at that size
+	var waits := mine.size() > 3 and v.size.y < 110 and v.size.y == int(d[8]) and (now + v.get_index(true)) % 4 != 0
+	if not waits: d[8] = v.size.y
+	v.render_target_update_mode = SubViewport.UPDATE_ONCE if not waits and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
 	var top := size.y * 0.42 if near else HIGH - LOW
 	var was := Rect2(-size.x / 2 * u, -top * u, size.x * u, size.y * u)
 	var tip: float = o.get("tip", 0.0)
@@ -197,4 +200,4 @@ static func _make(c: CanvasItem, look: Dictionary, pose: String, near := false) 
 	var mid := Vector3(0, face - NEAR.y * 0.08 if near else 1000.0 + HIGH / 2 - LOW, 0)
 	cam.size = NEAR.y if near else HIGH
 	cam.look_at_from_position(mid + Vector3(0, 0.6, 6), mid)
-	return [v, p, _dots(v), 0.0, Engine.get_process_frames() - 1, face, 0, p.scale.y]
+	return [v, p, _dots(v), 0.0, Engine.get_process_frames() - 1, face, 0, p.scale.y, 0]
