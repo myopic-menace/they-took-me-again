@@ -889,7 +889,7 @@ class Desk extends Mini.Computer:
 		text(Vector2(page.position.x + 26, page.end.y - 14), "%d of %d" % [on_ + 1, pile.size()], 26, Color("6a665a"), Kit.pc)
 
 	func _power_page(page: Rect2) -> void:
-		text(page.position + Vector2(18, 28), "They came with the software. Tested on forums ONLY.", 25, Color("6a665a"), Kit.pc)
+		text(page.position + Vector2(18, 28), "They came with the software. Tested on forums only.", 25, Color("6a665a"), Kit.pc)
 		var i := 0
 		for p: String in Forum.POWERS:
 			var r := spot(i)

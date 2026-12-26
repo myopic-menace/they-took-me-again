@@ -215,7 +215,7 @@ class Front extends Mini.Sheet:
 			var g := Color("8affb0")
 			text(s.position + Vector2(40, 64), "PLUNKETT BASEMENT SYSTEMS", 32, g)
 			text(s.position + Vector2(40, 112), "Memory: %dK" % mini(640, int(clock * 1000)), 32, g)
-			if clock > 0.7: text(s.position + Vector2(40, 160), "Memory: OK. (It remembers EVERYTHING.)", 32, g)
+			if clock > 0.7: text(s.position + Vector2(40, 160), "Memory: OK. (It remembers everything.)", 32, g)
 			return
 		var m := s.position + Vector2(520, 240)
 		Porthole.scene(self, "logo", Vector2(300, 300), 150, {"per": 100.0, "sky": night, "dim": 1.2}, func(q: Scenery) -> void:
@@ -299,7 +299,7 @@ class Front extends Mini.Sheet:
 			draw_rect(Rect2(b.position + Vector2(4, 4), Vector2(b.size.x - 8, 32)), Color("23306e"))
 			text(b.position + Vector2(14, 28), "Trash", 27, Color.WHITE)
 			middle(b.position + Vector2(220, 78), "4,017 things.", 30, Color("1a1a22"))
-			middle(b.position + Vector2(220, 114), "None of it's trash. It's EVIDENCE.", 27, Color("1a1a22"))
+			middle(b.position + Vector2(220, 114), "None of it's trash. It's evidence.", 27, Color("1a1a22"))
 		_bar(s)
 
 	func _bar(s: Rect2) -> void:

@@ -106,7 +106,7 @@ static func page(id: String) -> Dictionary:
 				["top", 104], ["cols", 0.6, [["h", "Closing soon", "2a4ac8"],
 					["a", "HAT, 1954. One careful head", "play:bid0", won.call("hat54")], ["a", "Box of string. Some knots", "play:bid1", won.call("string")], ["a", "\"MOON ROCK\". (Got moss on it)", "play:bid2", won.call("rock")]],
 					[["pic", "lots", 210]]],
-				["box", "ffffff", [["h", "Your account: 61%", "2a4ac8"], ["says", "a seller", "Paid in tenders."], ["says", "Lamp Larry", "Asked if the lamp was LISTENING."], ["says", "radios4u", "Sent it back because it was 'too quiet'."], ["says", "MOM_55", "Lovely boy. Nice manners."]]]]}
+				["box", "ffffff", [["h", "Your account: 61%", "2a4ac8"], ["says", "a seller", "Paid in tenders."], ["says", "Lamp Larry", "Asked if the lamp was listening."], ["says", "radios4u", "Sent it back because it was 'too quiet'."], ["says", "MOM_55", "Lovely boy. Nice manners."]]]]}
 		"pet":
 			var a := Net.age()
 			var n := int(G.looked.get("pet", 0))
