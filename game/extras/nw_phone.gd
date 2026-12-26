@@ -197,6 +197,7 @@ class Board extends Mini:
 	func _draw() -> void:
 		frame(o.get("title", "THE SWITCHBOARD"), "%s: put the plug in" % Controls.key("use"))
 		var top := Rect2(area.position + Vector2(24, 62), Vector2(832, 124))
+		Solid.table(self, Rect2(area.position + Vector2(16, 196), Vector2(848, 288)), Color("5a4230"), 17, Color("8a6440"), 11.0)
 		draw_rect(top, Color("2a211a"))
 		draw_rect(top, Color("8a6440"), false, 2.0)
 		if told > 0.0 or ended: middle(Vector2(area.get_center().x, top.position.y + 70), note, 23, UI.GREEN if ok else Color("ff9a7a"))
@@ -217,18 +218,24 @@ class Board extends Mini:
 		for i in 12:
 			var c := hole(i)
 			var here := i == at
-			draw_rect(Rect2(c - Vector2(94, 30), Vector2(188, 70)), Color("3a2e24") if not here else Color("5a4630"))
+			draw_rect(Rect2(c - Vector2(94, 30), Vector2(188, 70)), Color(0.1, 0.07, 0.05, 0.55) if not here else Color(0.5, 0.38, 0.2, 0.6))
 			if here: draw_rect(Rect2(c - Vector2(94, 30), Vector2(188, 70)), UI.AMBER, false, 3.0)
-			draw_circle(c + Vector2(0, -8), 14.0, Color("c89a4a"))
-			draw_circle(c + Vector2(0, -8), 8.0, Color("0c0a08"))
+			Solid.piece(self, "hole", c + Vector2(0, -8), Vector2(16, 16), func(k: Solid) -> void:
+				k.disc(Vector2.ZERO, 10, Color("0c0a08"))
+				k.draw_arc(Vector2.ZERO, 11, 0, TAU, 20, Color("d8a850"), 6.0))
 			var shown: bool = not o.get("blank", false) or t < 6.0 or told > 0.0 and here
 			names.append([c + Vector2(0, 30), NwPhone.TOWN[i] if shown else "---", UI.TEXT if shown else UI.DIM])
 		for i in wires.size():
 			var c: Vector2 = hole(wires[i][0]) + Vector2(0, -8)
-			var from := Vector2(area.position.x + 180 + i * 90, area.end.y - 44)
+			var from := Vector2(area.position.x + 180 + i * 90, area.position.y + 480)
 			var pts := PackedVector2Array()
 			for k in 13: pts.append(from.lerp(c, k / 12.0) + Vector2(0, sin(k / 12.0 * PI) * 34.0))
-			draw_polyline(pts, Color("b8443a") if wires[i][1] else Color("5a5a62"), 4.0)
+			var wire := Color("b8443a") if wires[i][1] else Color("6a6a74")
+			draw_set_transform(Vector2(3, 5))
+			draw_polyline(pts, Color(0, 0, 0, 0.25), 5.0)
+			draw_set_transform(Vector2.ZERO)
+			draw_polyline(pts, wire.darkened(0.3), 6.0)
+			draw_polyline(pts, wire.lightened(0.15), 2.5)
 			draw_circle(c, 6.0, Color("e8c878"))
 		for q: Array in names: middle(q[0], q[1], 17, q[2])
 
@@ -270,8 +277,9 @@ class Tone extends Mini:
 	func _draw() -> void:
 		frame("AT THE TONE", "%s when the hand's at the top" % Controls.key("use"))
 		var c := area.get_center() + Vector2(0, -20)
-		draw_circle(c, 148.0, Color("d8c8a8"))
-		draw_circle(c, 136.0, Color("f4eedc"))
+		Solid.piece(self, "dial", c, Vector2(156, 156), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 144, Color("f4eedc"))
+			k.draw_arc(Vector2.ZERO, 144, 0, TAU, 24, Color("a8844a"), 16.0))
 		var w := Settings.by(0.1, 0.07) * TAU
 		draw_arc(c, 124.0, -PI / 2 - w, -PI / 2 + w, 20, Color("5ab87a"), 16.0)
 		for i in 12: draw_line(c + Vector2.from_angle(i * TAU / 12) * 112, c + Vector2.from_angle(i * TAU / 12) * 128, Color("3a3040"), 3.0)

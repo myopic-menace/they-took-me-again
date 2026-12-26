@@ -377,8 +377,7 @@ class Knot extends Mini:
 	func _draw() -> void:
 		frame("THE KNOT", "%s: which end          %s: pick it up, put it down          Nothing should cross" % [Controls.key("move"), Controls.key("use")])
 		var p := area.position + Vector2(50, 84)
-		draw_rect(Rect2(p - Vector2(34, 28), SIZE + Vector2(68, 46)), Color("5a4434"))
-		for i in 7: draw_line(p + Vector2(-34, 24 + i * 54), p + Vector2(SIZE.x + 34, 24 + i * 54), Color(0, 0, 0, 0.18), 2.0)
+		Solid.table(self, Rect2(p - Vector2(34, 28), SIZE + Vector2(68, 46)), Color("74583e"))
 		text(area.position + Vector2(330, 38), "Moves: %d" % moved, 21, UI.TEXT)
 		text(area.position + Vector2(620, 38), "Still crossed: %d of %d" % [bad.size(), ties.size()], 21, UI.GREEN if bad.size() < 4 else UI.TEXT)
 		var c := Color(kind.c as String)
@@ -399,39 +398,43 @@ class Knot extends Mini:
 
 	func _end(c: Vector2, i: int, ok: bool) -> void:
 		draw_circle(c + Vector2(3, 6), 16.0, Color(0, 0, 0, 0.3))
+		if ok and kind.on == "bulb": draw_circle(c, 24.0, Color([Color("ff5a4a"), Color("ffd84a"), Color("5ad87a"), Color("5ab0ff")][i % 4], 0.3))
+		Solid.stand(self, "%s %d %s" % [kind.on, i % 12, ok], c, 1.0, _solid_end.bind(i, ok), {"size": Vector2(130, 80), "low": 34.0, "pitch": 24.0, "yaw": -12.0})
+
+	func _solid_end(s_: Solid, i: int, ok: bool) -> void:
+		var c := Vector2.ZERO
 		match kind.on:
 			"bulb":
 				var q: Color = [Color("ff5a4a"), Color("ffd84a"), Color("5ad87a"), Color("5ab0ff")][i % 4]
-				if ok: draw_circle(c, 24.0, Color(q, 0.3))
-				draw_circle(c, 14.0, q if ok else q.darkened(0.6))
-				draw_rect(Rect2(c + Vector2(-6, -21), Vector2(12, 9)), Color("2a4a30"))
-				draw_circle(c + Vector2(-4, -4), 3.5, Color(1, 1, 1, 0.7 if ok else 0.2))
+				s_.draw_circle(c, 14.0, q if ok else q.darkened(0.6))
+				s_.draw_rect(Rect2(c + Vector2(-6, -21), Vector2(12, 9)), Color("2a4a30"))
+				s_.draw_circle(c + Vector2(-4, -4), 3.5, Color(1, 1, 1, 0.7 if ok else 0.2))
 			"dog":
 				var q: Color = [Color("c89058"), Color("6a4a34"), Color("e8dcc8"), Color("4a4448")][i % 4]
-				for s: float in [-1.0, 1.0]: draw_circle(c + Vector2(s * 14, -4), 7.0, q.darkened(0.25))
-				draw_circle(c, 15.0, q)
-				draw_circle(c + Vector2(0, 6), 7.0, q.lightened(0.35))
-				draw_circle(c + Vector2(0, 3), 3.0, Color("1a1614"))
-				for s: float in [-5.0, 5.0]: draw_circle(c + Vector2(s, -4), 2.2, Color("1a1614") if i % 4 != 3 else Color("f0e8d8"))
-				if ok: draw_circle(c + Vector2(0, 12), 3.5, Color("e87a8a"))
+				for s: float in [-1.0, 1.0]: s_.draw_circle(c + Vector2(s * 14, -4), 7.0, q.darkened(0.25))
+				s_.draw_circle(c, 15.0, q)
+				s_.draw_circle(c + Vector2(0, 6), 7.0, q.lightened(0.35))
+				s_.draw_circle(c + Vector2(0, 3), 3.0, Color("1a1614"))
+				for s: float in [-5.0, 5.0]: s_.draw_circle(c + Vector2(s, -4), 2.2, Color("1a1614") if i % 4 != 3 else Color("f0e8d8"))
+				if ok: s_.draw_circle(c + Vector2(0, 12), 3.5, Color("e87a8a"))
 			"ball":
 				var q: Color = [Color("d880a8"), Color("80a8d8"), Color("d8c060")][i % 3]
-				draw_circle(c, 16.0, q)
-				for j in 3: draw_arc(c, 13.0 - j * 4, 0.4 + j, 3.0 + j, 12, q.darkened(0.25), 2.0)
+				s_.draw_circle(c, 16.0, q)
+				for j in 3: s_.draw_arc(c, 13.0 - j * 4, 0.4 + j, 3.0 + j, 12, q.darkened(0.25), 2.0)
 			"plug":
-				for s: float in [-5.0, 5.0]: draw_rect(Rect2(c + Vector2(s - 2, -24), Vector2(4, 11)), Color("c8ccd0"))
-				draw_rect(Rect2(c - Vector2(13, 14), Vector2(26, 28)), Color("2e2a2c"))
-				draw_circle(c + Vector2(0, 5), 4.0, Color("5ae07a") if ok else Color("e04a3a"))
+				for s: float in [-5.0, 5.0]: s_.draw_rect(Rect2(c + Vector2(s - 2, -24), Vector2(4, 11)), Color("c8ccd0"))
+				s_.draw_rect(Rect2(c - Vector2(13, 14), Vector2(26, 28)), Color("2e2a2c"))
+				s_.draw_circle(c + Vector2(0, 5), 4.0, Color("5ae07a") if ok else Color("e04a3a"))
 			"meat":
-				draw_circle(c, 16.0, Color("8a4a2c"))
-				for j in 5: draw_circle(c + Vector2.from_angle(j * 1.3 + i) * 8.0, 2.5, Color("a8643c"))
-				draw_arc(c, 13.0, 3.4, 5.4, 10, Color("d8482a"), 5.0)
+				s_.draw_circle(c, 16.0, Color("8a4a2c"))
+				for j in 5: s_.draw_circle(c + Vector2.from_angle(j * 1.3 + i) * 8.0, 2.5, Color("a8643c"))
+				s_.draw_arc(c, 13.0, 3.4, 5.4, 10, Color("d8482a"), 5.0)
 			"jack":
-				draw_rect(Rect2(c + Vector2(-4, -26), Vector2(8, 16)), Color("d8b050"))
-				draw_rect(Rect2(c - Vector2(9, 12), Vector2(18, 28)), Color("20242a"))
-				draw_rect(Rect2(c - Vector2(9, 2), Vector2(18, 4)), [Color("e04a3a"), Color("5ab0ff"), Color("e8c040")][i % 3])
+				s_.draw_rect(Rect2(c + Vector2(-4, -26), Vector2(8, 16)), Color("d8b050"))
+				s_.draw_rect(Rect2(c - Vector2(9, 12), Vector2(18, 28)), Color("20242a"))
+				s_.draw_rect(Rect2(c - Vector2(9, 2), Vector2(18, 4)), [Color("e04a3a"), Color("5ab0ff"), Color("e8c040")][i % 3])
 			"kite":
 				var q: Color = [Color("e04a3a"), Color("3a8ad8"), Color("e8b030"), Color("5ab05a")][i % 4]
-				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -22), c + Vector2(17, -4), c + Vector2(0, 22), c + Vector2(-17, -4)]), q)
-				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -22), c + Vector2(17, -4), c + Vector2(0, -4)]), q.lightened(0.3))
-				draw_colored_polygon(PackedVector2Array([c + Vector2(0, 22), c + Vector2(-17, -4), c + Vector2(0, -4)]), q.darkened(0.25))
+				s_.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -22), c + Vector2(17, -4), c + Vector2(0, 22), c + Vector2(-17, -4)]), q)
+				s_.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -22), c + Vector2(17, -4), c + Vector2(0, -4)]), q.lightened(0.3))
+				s_.draw_colored_polygon(PackedVector2Array([c + Vector2(0, 22), c + Vector2(-17, -4), c + Vector2(0, -4)]), q.darkened(0.25))

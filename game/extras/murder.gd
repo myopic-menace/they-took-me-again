@@ -284,7 +284,7 @@ func murder() -> void:
 	await talk([["Mrs. Applegate", "Lord Plumley! He's been MURDERED! Again!"], ["Mrs. Applegate", "Nobody leave! The gong's in %d minutes, and somebody's got to say who did it!" % minutes()]])
 	g.loose()
 	_busy = false
-	g.ui.toast("%d minutes till the gong" % minutes(), "Every question and every look takes one. The casebook's in the hall.", UI.AMBER)
+	g.ui.toast("%s till the gong" % Kit.count(minutes(), "minute"), "Every question and every look takes one. The casebook's in the hall.", UI.AMBER)
 
 
 # ================================================================ the Plumley Arms
@@ -487,7 +487,7 @@ static func hello(st: Story, who: String) -> bool:
 	match who:
 		"Mrs. Applegate":
 			if not night.is_empty():
-				await c.talk([["Mrs. Applegate", "%d minutes, my love! It's all in the casebook!" % minutes() if minutes() > 0 else "The CASEBOOK, my love! Who was it?"]])
+				await c.talk([["Mrs. Applegate", "%s, my love! It's all in the casebook!" % Kit.count(minutes(), "minute") if minutes() > 0 else "The CASEBOOK, my love! Who was it?"]])
 				return true
 			await c.talk([["Mrs. Applegate", ["You're just in time! He's about to be MURDERED!", "Oh, good, it's you. We've changed who did it.", "Sit anywhere! Not there. That's where he falls.", "Shh! The butler's asleep. It isn't the butler. Forget I said it.", "It's a different knife tonight. We lost the other one."][n % 5]]])
 			if await c.ask(["Dim the lights", "I only came for the pie"]) == 0: await c.murder()
@@ -538,7 +538,7 @@ func _steps() -> Array:
 			if night.is_empty(): deal()
 			people(g.place),
 		"on": {"@Mrs. Applegate": func() -> void:
-			await talk([["Mrs. Applegate", "%d minutes, my love. Two of them'll have been together. They always are. It's one of the others." % minutes()]])}},
+			await talk([["Mrs. Applegate", "%s, my love. Two of them'll have been together. They always are. It's one of the others." % Kit.count(minutes(), "minute")]])}},
 
 	{"id": "ca_kitchen", "aside": true, "no_cases": true, "place": INN, "back": "hall", "goal": "Follow the body", "sub": "He's in the kitchen. He sniffed. DEAD MEN DON'T SNIFF.", "at": func() -> String: return "ca_script" if G.did("ca_lester") else "@Lester", "need": ["ca_lester", "ca_read"],
 		"cast": cast,

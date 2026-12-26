@@ -815,6 +815,8 @@ class Footage extends Mini:
 	const GOOD := [[6.4, 8.0, "THE KNEE. You can see the knee."], [15.2, 17.2, "IT LOOKED AT THE CAMERA."], [21.4, 23.4, "IT FELL OVER. NOBODY FAKES THAT."]]
 	var at := 0.0
 	var got: Array = []
+	var yard: Scenery
+	var hedge: Scenery
 	var pause := 0.0
 	var said := ""
 
@@ -852,25 +854,25 @@ class Footage extends Mini:
 					Sound.play("clue")
 					poof(area.position + Vector2(836, 150 + i * 40), "", UI.GREEN, 14, "star")
 
-	func blob(p: Vector2, r: Vector2, c: Color) -> void:
-		for k in 4: # out of focus, on purpose
-			draw_set_transform(p, 0.0, r / 20.0 * (1.35 - k * 0.14))
-			draw_circle(Vector2.ZERO, 20, Color(c, 0.26 + k * 0.12))
-		draw_set_transform(Vector2.ZERO)
-
 	func _draw() -> void:
 		frame("THE BASEMENT MAN (0:40)", "%s winds the film. %s stops it. Find a knee and a face." % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(100, 60), Vector2(680, 360))
-		draw_rect(r, Color("5a6a48"))
 		var sh := Vector2(sin(at * 7.0) * 6 + sin(at * 3.1) * 10, cos(at * 5.3) * 6) if pause <= 0.0 else Vector2.ZERO
-		draw_rect(Rect2(r.position, Vector2(680, 130)), Color("a8b8a0"))
-		draw_rect(Rect2(r.position + Vector2(40, 50) + sh, Vector2(170, 150)), Color("8a7a68"))
-		draw_rect(Rect2(r.position + Vector2(110, 110) + sh, Vector2(44, 90)), Color("4a3a34"))
-		draw_colored_polygon(PackedVector2Array([r.position + Vector2(26, 52) + sh, r.position + Vector2(125, 6 + 4) + sh, r.position + Vector2(224, 52) + sh]), Color("5a4238"))
-		var box := r.position + Vector2(500, 190) + sh
-		draw_rect(Rect2(box + Vector2(-4, 0), Vector2(8, 70)), Color("5a4a3a"))
-		blob(box, Vector2(22, 14), Color("c8ccd0"))
-		blob(r.position + Vector2(330, 262) + sh, Vector2(10, 20), Color("c84a3a")) # the gnome
+		if yard == null: # it's bigger than the picture, for shaking about in
+			yard = Scenery.new(self, Vector2(740, 410), 214, {"sky": Color("a8b8a0"), "dim": 0.9})
+			yard.ground(Color("6a7a50"), 6)
+			yard.put(Scenery.house(2.6, 1.9, Color("9a8a74"), Color("6a4e42")), yard.floor_at(155, 218))
+			for q: Array in [[330, 1.1], [430, 0.8], [600, 1.2], [690, 0.9], [20, 1.0]]: yard.prop("bush", q[0], 212, {}, q[0], q[1])
+			yard.prop("tree", 640, 214)
+			var n := yard.floor_at(530, 285)
+			yard.m.box(n + Vector3(0, 0.45, 0), Vector3(0.1, 0.9, 0.1), Color("6a5a4a"), 1).soft(n + Vector3(0, 1.0, 0), Vector3(0.6, 0.34, 0.3), 0.08, Color("c8ccd0")).box(n + Vector3(0.32, 1.1, 0), Vector3(0.03, 0.2, 0.05), Color("c84a3a"))
+			n = yard.floor_at(360, 306) # the gnome
+			yard.m.cyl(n, 0.13, 0.1, 0.24, Color("4a6a9a")).ball(n + Vector3(0, 0.3, 0), Vector3.ONE * 0.09, Color("e0b89c")).ball(n + Vector3(0, 0.24, 0.05), Vector3(0.08, 0.1, 0.06), Color("f0ece0")).cyl(n + Vector3(0, 0.34, 0), 0.12, 0.01, 0.28, Color("c84a3a"))
+			var b := Kit.Mesher.new()
+			for i in 9: b.ball(Vector3(-4.4 + i * 1.1, 0.35, 0.1 * (i % 2)), Vector3(0.8, 0.62 + 0.1 * (i % 3), 0.5), Color("3a5a34"), 20)
+			hedge = Scenery.alone(self, Kit.show(b.done()), Vector2(760, 110), {"tilt": 6.0})
+		yard.stand(self, r.position + Vector2(340, 375) + sh, r)
+		yard.stand(self, r.position + Vector2(344, 377) + sh, r, Color(1, 1, 1, 0.5)) # out of focus, on purpose
 		# him
 		var x := 150.0
 		if at > 3.5: x = lerpf(150, 470, clampf((at - 3.5) / 7.0, 0, 1))
@@ -878,27 +880,17 @@ class Footage extends Mini:
 		var fell := at > 21.2
 		var p := r.position + Vector2(x, 190) + sh
 		var walk := sin(at * (6.0 if at < 18.5 else 14.0)) * (8.0 if (at > 3.5 and at < 10.5) or (at > 18.5 and not fell) else 0.0)
+		var him := Dolls.him_in({"shorts": true})
 		if fell:
-			p += Vector2(-20, 66)
-			blob(p, Vector2(58, 20), Color("2b2a30"))
-			blob(p + Vector2(-60, 4), Vector2(16, 14), Color("e0b89c"))
-			blob(p + Vector2(-96, -34 + minf(at - 21.2, 1.0) * 30.0), Vector2(22, 8), Color("26242c"))
-			blob(p + Vector2(60, -8), Vector2(9, 18), Color("e0b89c"))
+			var down := minf((at - 21.2) * 3.0, 1.0)
+			for z: float in [-2.5, 2.5]: Dolls.draw(self, him, p + Vector2(40 + z, 84), 1.15, {"face": -1.0, "tip": -1.45 * down, "walk": 0.0, "clip": r, "tint": Color(1, 1, 1, 0.65)})
 		else:
-			blob(p + Vector2(-9 + walk, 64), Vector2(8, 24), Color("e0b89c"))
-			blob(p + Vector2(9 - walk, 64), Vector2(8, 24), Color("e0b89c"))
-			if at > 6.2 and at < 8.2: draw_circle(p + Vector2(12 - walk, 58), 7, Color("f0c8ac"))
-			blob(p + Vector2(0, 14), Vector2(30, 44), Color("2b2a30"))
-			blob(p + Vector2(0, -40), Vector2(17, 18), Color("e0b89c"))
-			blob(p + Vector2(0, -58), Vector2(27, 8), Color("26242c"))
-			blob(p + Vector2(0, -68), Vector2(16, 11), Color("26242c"))
-			if at > 15.0 and at < 17.6:
-				for e: float in [-6.0, 6.0]:
-					draw_circle(p + Vector2(e, -41), 5, Color.WHITE)
-					draw_circle(p + Vector2(e, -41), 2.2, Color.BLACK)
-				draw_circle(p + Vector2(0, -29), 5, Color("5a2a24"))
-		for i in 3: # the bush it was filmed from
-			blob(r.position + Vector2(165 + i * 175, 366) + sh * 1.8, Vector2(98, 46), Color("2f4a2a"))
+			var goes := walk != 0.0
+			var look := at > 15.0 and at < 17.6
+			for z: float in [-2.5, 2.5]: Dolls.draw(self, him, p + Vector2(z, 86), 1.15, {"tint": Color(1, 1, 1, 0.65), "face": 0.0 if look or not goes else 1.0 if at < 18.0 else -1.0, "walk": (3.4 if at > 18.5 else 1.4) if goes else 0.0, "gape": 0.8 if look else 0.0, "lids": 1.0 if look else 0.5, "clip": r})
+			if at > 6.2 and at < 8.2: draw_arc(p + Vector2(8 - walk * 0.4, 54), 13, 0, TAU, 20, Color(1, 1, 0.8, 0.5), 2.0)
+		draw_rect(r, Color(0.42, 0.5, 0.3, 0.16)) # it's an old film
+		hedge.stand(self, r.position + Vector2(340, 372) + sh * 1.8, r)
 		for i in 26:
 			draw_rect(Rect2(r.position + Vector2(fmod(i * 97.0 + floorf(at * 14.0) * 53.0, 676), fmod(i * 61.0 + floorf(at * 14.0) * 31.0, 354)), Vector2(3, 2 + i % 6)), Color(1, 1, 1, 0.16))
 		draw_rect(Rect2(area.position + Vector2(20, 58), Vector2(80, 366)), Color("121416"))

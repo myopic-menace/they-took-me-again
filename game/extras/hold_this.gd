@@ -163,7 +163,7 @@ class Hold extends Turns.Desk:
 
 	func _outside() -> void: # the Sheriff's, and the corner of it
 		walk_ = Scenery.new(self, Vector2(848, 376), 290, {"sky": Looker.sky(Color("8ab4c4")), "night": Looker.dark()})
-		walk_.ground(Looker.ground(Color("a4a49c")), 13, 1.2)
+		walk_.open().ground(Looker.ground(Color("a4a49c")), 13, 1.2)
 		var c := walk_.floor_at(345, 290)
 		walk_.m.box(c + Vector3(0, 2.4, -0.5), Vector3(702 / 75.0, 4.8, 1.0), Color("b8a688"), 2).box(c + Vector3(0, 0.16, 0.02), Vector3(706 / 75.0, 0.32, 0.06), Color("8a7c64"), 13)
 		walk_.m.box(c + Vector3(-0.6, 2.35, 0.02), Vector3(1.5, 1.2, 0.08), Color("e8e0cc")).box(c + Vector3(-0.6, 2.35, 0.05), Vector3(1.32, 1.02, 0.06), Color("3a5264"))

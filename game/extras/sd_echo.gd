@@ -500,7 +500,7 @@ class Shift extends Mini:
 		out_.m.box(out_.floor_at(416, 142), Vector3(11.8, 0.03, 0.6), Looker.ground(Color("b8a888"), 0.6), 12)
 		for i in 4: out_.put(Scenery.house(1.7, 1.15, Color("e8dcc4").darkened(0.06 * i), [Color("8a5a4a"), Color("5a6a7a"), Color("7a6a4a"), Color("6a4a5a")][i]), out_.floor_at(560 + i * 80, 116), 0, 0.5 - i * 0.05)
 		out_.prop("tree", 30, 120, {}, 0, 0.6)
-		front = Scenery.new(self, Vector2(832, 184), 172, {"dim": 0.9})
+		front = Scenery.new(self, Vector2(832, 184), 172, {"dim": 0.9}).sheltered()
 		front.wall(Color("dcd0b8"), 8, Color("8a6a50")).ground(Color("9a7450"), 1)
 		front.m.box(front.wall_at(416, 6, 0.16), Vector3(11.8, 0.14, 0.34), Color("f8f4e8"))
 		front.m.bar(front.floor_at(786, 178), front.floor_at(786, 178) + Vector3(0, 1.4, 0), 0.05, Color("6a4a30"), 1).cyl(front.floor_at(786, 178), 0.28, 0.2, 0.1, Color("6a4a30"), 1)

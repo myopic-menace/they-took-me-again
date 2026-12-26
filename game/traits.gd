@@ -220,7 +220,7 @@ class Form extends Mini:
 	func _sign() -> void:
 		if Traits.spare(got) < 0:
 			Sound.play("bonk")
-			said = "He needs %d more points of issues. Be honest." % -Traits.spare(got)
+			said = "He needs %s of issues. Be honest." % Kit.count(-Traits.spare(got), "more point")
 			return
 		G.traits = got.duplicate()
 		G.looks["job"] = JOBS[job]

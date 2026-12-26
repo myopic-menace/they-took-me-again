@@ -21,6 +21,10 @@ var tilt := TILT # and for a game played on the floor, from higher up
 var _drawn := false
 var _due := 0
 var _when := -1
+var _dry := false # no weather gets at it
+var _on: CanvasItem # the small game it's in. Whether that's out of doors goes for everything in it: "outside", or "inside"
+var _had := 0 # how much was in the picture when it was last asked
+var _roofed := false
 
 
 ## `o`: "per", "tilt" (60 looks down on the floor, 0 straight at a wall),
@@ -29,6 +33,7 @@ var _when := -1
 func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 	size = size_
 	edge = edge_
+	_on = c
 	per = o.get("per", 75.0)
 	tilt = o.get("tilt", TILT)
 	var night: bool = o.get("night", false)
@@ -80,6 +85,7 @@ func dot(at: Vector3) -> Vector2:
 func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
 	var tall := edge / per / cos(deg_to_rad(tilt)) + 0.2
 	m.box(Vector3(0, tall / 2.0, -0.05), Vector3(size.x / per + 0.4, tall, 0.1), col, pat)
+	_on.set_meta("inside", true)
 	if skirt.a > 0.0: m.box(Vector3(0, 0.07, 0.015), Vector3(size.x / per + 0.4, 0.14, 0.03), skirt)
 	return self
 
@@ -87,8 +93,21 @@ func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
 ## Indoors it goes as far as the wall. Outdoors, with "far", as far back as that, and there's sky behind it.
 func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
 	var deep := (size.y - edge) / per / sin(deg_to_rad(tilt)) + 0.4
+	_on.set_meta("outside" if pat in [6, 7] else "inside", true)
 	if pat == 6 and Looker.white(): pat = 0 # no grass comes through it
 	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat)
+	return self
+
+
+## Out of doors, whatever it's got for a floor: a square, a pond, a yard with the snow on it already.
+func open() -> Scenery:
+	_on.set_meta("outside", true)
+	return self
+
+
+## No weather in this one, whatever the rest of the small game's got: a photo of some other day.
+func sheltered() -> Scenery:
+	_dry = true
 	return self
 
 
@@ -133,11 +152,23 @@ func near(mid: Vector2, zoom: float) -> void:
 func again() -> void: _due = 2
 
 
+## Snow and rain stay off whatever's in a room, whatever they're doing to the town. A street's another matter.
+func _weather() -> void:
+	var roofed := _dry or _on.has_meta("inside") and not _on.has_meta("outside")
+	if roofed == _roofed and (not roofed or _had == view.get_child_count()): return
+	_roofed = roofed
+	_had = view.get_child_count()
+	for n: Node in view.find_children("*", "GeometryInstance3D", true, false):
+		var it := n as GeometryInstance3D
+		if roofed or it.get_instance_shader_parameter("dry") == 1.0: it.set_instance_shader_parameter("dry", 1.0 if roofed else 0.0)
+
+
 ## Once a frame, however many times it's shown.
 func _refresh() -> void:
 	var now := Engine.get_process_frames()
 	if now == _when: return
 	_when = now
+	if _due > 0: _weather()
 	view.render_target_update_mode = SubViewport.UPDATE_ONCE if _due > 0 and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
 	_due = maxi(0, _due - 1)
 
@@ -202,6 +233,7 @@ func far_at(x: float, y: float, far: float) -> Vector3: return wall_at(x, y, -fa
 
 ## Downtown, along the back of it: shops, and the sidewalk in front of them. Below "road", if there is one, there's the road.
 func street(road := 0.0, tall := 2.9, lit := false) -> Scenery:
+	_on.set_meta("outside", true)
 	ground(Looker.ground(Color("a8a294")), 13)
 	if road > 0.0:
 		var a := floor_at(0, road).z

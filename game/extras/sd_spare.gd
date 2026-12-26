@@ -368,71 +368,83 @@ class Same extends Mini:
 		for side in 2:
 			var a := spot(side, 0)
 			var r := Rect2(a - Vector2(12, 8), Vector2(CELL.x * 3 + 24, CELL.y * 2 + 16))
-			draw_rect(r, Color("5a4030") if side == 1 else Color("3a3a5a"))
-			draw_rect(r, Color("2a1c14") if side == 1 else Color("22223a"), false, 5.0)
+			if cases.size() <= side: cases.append(_case(r.size, side == 1))
+			cases[side].show(self, r.position)
 			middle(Vector2(r.get_center().x, r.position.y - 10), ["Mine (in my head)", "This one"][side], 21, UI.TEXT, Kit.bold)
 			for i in 6:
 				var q := spot(side, i)
-				if i % 3 == 0: draw_rect(Rect2(q.x - 12, q.y + CELL.y - 12, CELL.x * 3 + 24, 8), Color("2a1c14") if side == 1 else Color("22223a"))
 				if side == 1 and i == pick: draw_rect(Rect2(q + Vector2(3, 3), CELL - Vector2(6, 18)), UI.GREEN if show > 0.0 else UI.AMBER, false, 4.0)
 				if side == 0 and show > 0.0 and i == odd: draw_rect(Rect2(q + Vector2(3, 3), CELL - Vector2(6, 18)), UI.GREEN, false, 4.0)
 				if side == 1 and hinted() and show <= 0.0 and i / 3 == odd / 3 and i % 3 == 0: draw_rect(Rect2(q + Vector2(-8, 0), Vector2(CELL.x * 3 + 16, CELL.y - 12)), Color(UI.AMBER, 0.13 + 0.05 * sin(t * 4.0)))
-				_one(row[i], q + Vector2(CELL.x / 2, CELL.y - 13), side == 1 and i == odd)
+				var other: bool = side == 1 and i == odd
+				Solid.stand(self, "%s %s" % [row[i], other], q + Vector2(CELL.x / 2, CELL.y - 13), 1.0, _one.bind(row[i], Vector2.ZERO, other), {"size": Vector2(130, 120), "yaw": 0.0})
 		middle(area.position + Vector2(440, 428), says, 23, UI.TEXT)
 		middle(area.position + Vector2(440, 462), "%d of %d" % [done + int(show > 0.0), NEEDED], 19, UI.DIM)
 
+	var cases: Array[Scenery] = []
+
+	## Two shelves and what's behind them. The one in his head's a bit blue.
+	func _case(size_: Vector2, real: bool) -> Scenery:
+		var b := Scenery.new(self, size_, size_.y, {"tilt": 6.0, "dim": 0.9})
+		var wood := Color("7a5638") if real else Color("56568a")
+		b.wall(wood.darkened(0.25), 1)
+		for y: float in [CELL.y + 1.0, CELL.y * 2 + 1.0]: b.m.box(b.wall_at(size_.x / 2, y + 2, 0.22), Vector3(size_.x / 75.0, 0.11, 0.44), wood, 1)
+		for x: float in [3.0, size_.x - 3.0]: b.m.box(b.wall_at(x, size_.y / 2, 0.22), Vector3(0.1, size_.y / 75.0 + 0.2, 0.46), wood, 1)
+		b.m.box(b.wall_at(size_.x / 2, 3, 0.22), Vector3(size_.x / 75.0, 0.1, 0.46), wood, 1)
+		return b
+
 	## Standing on b, and the other way if it's the odd one.
-	func _one(k: String, b: Vector2, other: bool) -> void:
+	func _one(c_: Solid, k: String, b: Vector2, other: bool) -> void:
 		var ink := Color("1a1614")
 		match k:
 			"can":
-				draw_rect(Rect2(b + Vector2(-20, -66), Vector2(40, 66)), Color("3aa86a"))
-				draw_rect(Rect2(b + Vector2(-20, -70), Vector2(40, 6)), Color("c8ccd0"))
+				c_.draw_rect(Rect2(b + Vector2(-20, -66), Vector2(40, 66)), Color("3aa86a"))
+				c_.draw_rect(Rect2(b + Vector2(-20, -70), Vector2(40, 6)), Color("c8ccd0"))
 				if other:
-					draw_rect(Rect2(b + Vector2(-20, -48), Vector2(40, 26)), Color("f4f0e0"))
-					middle(b + Vector2(0, -28), "FIZZ", 17, Color("c23a32"), Kit.bold)
-				else: draw_rect(Rect2(b + Vector2(-2, -64), Vector2(4, 62)), Color("2a8850"))
+					c_.draw_rect(Rect2(b + Vector2(-20, -48), Vector2(40, 26)), Color("f4f0e0"))
+					c_.words(b + Vector2(0, -35), "FIZZ", 12, Color("c23a32"))
+				else: c_.draw_rect(Rect2(b + Vector2(-2, -64), Vector2(4, 62)), Color("2a8850"))
 			"mug":
 				var s := -1.0 if other else 1.0
-				draw_arc(b + Vector2(26 * s, -26), 14, 0, TAU, 20, Color("d8583a"), 7.0)
-				draw_rect(Rect2(b + Vector2(-25, -50), Vector2(50, 50)), Color("d8583a"))
-				draw_rect(Rect2(b + Vector2(-25, -50), Vector2(50, 7)), Color("8a3222"))
+				c_.draw_arc(b + Vector2(26 * s, -26), 14, 0, TAU, 20, Color("d8583a"), 7.0)
+				c_.draw_rect(Rect2(b + Vector2(-25, -50), Vector2(50, 50)), Color("d8583a"))
+				c_.draw_rect(Rect2(b + Vector2(-25, -50), Vector2(50, 7)), Color("8a3222"))
 			"frame":
-				draw_set_transform(b + Vector2(0, -46), 0.0 if other else 0.14)
-				draw_rect(Rect2(-34, -38, 68, 76), Color("d8b050")); draw_rect(Rect2(-26, -30, 52, 60), Color("22384a"))
-				draw_circle(Vector2(0, -4), 15, Color("c8e8d0")); draw_rect(Rect2(-24, 0, 48, 7), Color("8a98a0"))
-				draw_set_transform(Vector2.ZERO)
+				c_.draw_set_transform(b + Vector2(0, -46), 0.0 if other else 0.14)
+				c_.draw_rect(Rect2(-34, -38, 68, 76), Color("d8b050")); c_.draw_rect(Rect2(-26, -30, 52, 60), Color("22384a"))
+				c_.draw_circle(Vector2(0, -4), 15, Color("c8e8d0")); c_.draw_rect(Rect2(-24, 0, 48, 7), Color("8a98a0"))
+				c_.draw_set_transform(Vector2.ZERO)
 			"clock":
 				var c := b + Vector2(0, -40)
-				draw_circle(c, 38, ink); draw_circle(c, 33, Color("f4f0e0"))
-				for h in 12: draw_circle(c + Vector2.from_angle(h * TAU / 12.0) * 27, 2.2, ink)
+				c_.disc(c, 38, ink); c_.disc(c, 33, Color("f4f0e0"))
+				for h in 12: c_.draw_circle(c + Vector2.from_angle(h * TAU / 12.0) * 27, 2.2, ink)
 				var at := [0.0, -1.35] if other else [2.2, 0.55]
-				draw_line(c, c + Vector2.from_angle(at[0]) * 16, ink, 5.0); draw_line(c, c + Vector2.from_angle(at[1]) * 25, ink, 3.0)
+				c_.draw_line(c, c + Vector2.from_angle(at[0]) * 16, ink, 5.0); c_.draw_line(c, c + Vector2.from_angle(at[1]) * 25, ink, 3.0)
 			"figure":
-				draw_rect(Rect2(b + Vector2(-32, -88), Vector2(64, 88)), Color("6a4a9a"))
+				c_.draw_rect(Rect2(b + Vector2(-32, -88), Vector2(64, 88)), Color("6a4a9a"))
 				if other:
-					draw_rect(Rect2(b + Vector2(-24, -70), Vector2(48, 62)), Color("c8e0f0"))
-					draw_circle(b + Vector2(0, -50), 13, Color("e8b894")); draw_rect(Rect2(b + Vector2(-13, -36), Vector2(26, 26)), Color("c23a32"))
-					for x: float in [-5.0, 5.0]: draw_circle(b + Vector2(x, -52), 2.0, ink)
-					draw_arc(b + Vector2(0, -49), 6, 0.3, PI - 0.3, 10, ink, 2.0)
+					c_.draw_rect(Rect2(b + Vector2(-24, -70), Vector2(48, 62)), Color("c8e0f0"))
+					c_.draw_circle(b + Vector2(0, -50), 13, Color("e8b894")); c_.draw_rect(Rect2(b + Vector2(-13, -36), Vector2(26, 26)), Color("c23a32"))
+					for x: float in [-5.0, 5.0]: c_.draw_circle(b + Vector2(x, -52), 2.0, ink)
+					c_.draw_arc(b + Vector2(0, -49), 6, 0.3, PI - 0.3, 10, ink, 2.0)
 				else:
-					for y in 4: draw_rect(Rect2(b + Vector2(-22, -70 + y * 14), Vector2([44, 36, 42, 24][y], 5)), Color("b8a0d8"))
-					draw_rect(Rect2(b + Vector2(8, -18), Vector2(16, 10)), Color("f4f0e0"))
+					for y in 4: c_.draw_rect(Rect2(b + Vector2(-22, -70 + y * 14), Vector2([44, 36, 42, 24][y], 5)), Color("b8a0d8"))
+					c_.draw_rect(Rect2(b + Vector2(8, -18), Vector2(16, 10)), Color("f4f0e0"))
 			"lamp":
-				draw_rect(Rect2(b + Vector2(-20, -7), Vector2(40, 7)), ink)
-				draw_set_transform(b + Vector2(0, -6), 0.0 if other else 0.22)
-				draw_line(Vector2.ZERO, Vector2(0, -44), ink, 6.0)
-				draw_colored_polygon(PackedVector2Array([Vector2(-15, -84), Vector2(15, -84), Vector2(32, -42), Vector2(-32, -42)]), Color("f0c860"))
-				draw_set_transform(Vector2.ZERO)
+				c_.draw_rect(Rect2(b + Vector2(-20, -7), Vector2(40, 7)), ink)
+				c_.draw_set_transform(b + Vector2(0, -6), 0.0 if other else 0.22)
+				c_.draw_line(Vector2.ZERO, Vector2(0, -44), ink, 6.0)
+				c_.draw_colored_polygon(PackedVector2Array([Vector2(-15, -84), Vector2(15, -84), Vector2(32, -42), Vector2(-32, -42)]), Color("f0c860"))
+				c_.draw_set_transform(Vector2.ZERO)
 			"pizza":
 				for j in (3 if other else 4):
-					draw_rect(Rect2(b + Vector2(-42 + (j % 2) * 6, -16 - j * 17), Vector2(78, 15)), Color("d8b88a") if j % 2 == 0 else Color("c8a478"))
-					draw_rect(Rect2(b + Vector2(-14 + (j % 2) * 6, -11 - j * 17), Vector2(24, 5)), Color("c23a32"))
+					c_.draw_rect(Rect2(b + Vector2(-42 + (j % 2) * 6, -16 - j * 17), Vector2(78, 15)), Color("d8b88a") if j % 2 == 0 else Color("c8a478"))
+					c_.draw_rect(Rect2(b + Vector2(-14 + (j % 2) * 6, -11 - j * 17), Vector2(24, 5)), Color("c23a32"))
 			"hat":
-				if other: draw_line(b + Vector2(16, -22), b + Vector2(34, -66), Color("58b8e0"), 8.0)
-				draw_colored_polygon(PackedVector2Array([b + Vector2(-28, -10), b + Vector2(28, -10), b + Vector2(23, -48), b + Vector2(6, -42), b + Vector2(-6, -42), b + Vector2(-23, -48)]), Color("2a2c3a"))
-				draw_rect(Rect2(b + Vector2(-28, -21), Vector2(56, 11)), Color("c23a4a"))
-				draw_rect(Rect2(b + Vector2(-46, -11), Vector2(92, 9)), Color("2a2c3a"))
+				if other: c_.draw_line(b + Vector2(16, -22), b + Vector2(34, -66), Color("58b8e0"), 8.0)
+				c_.draw_colored_polygon(PackedVector2Array([b + Vector2(-28, -10), b + Vector2(28, -10), b + Vector2(23, -48), b + Vector2(6, -42), b + Vector2(-6, -42), b + Vector2(-23, -48)]), Color("2a2c3a"))
+				c_.draw_rect(Rect2(b + Vector2(-28, -21), Vector2(56, 11)), Color("c23a4a"))
+				c_.draw_rect(Rect2(b + Vector2(-46, -11), Vector2(92, 9)), Color("2a2c3a"))
 
 
 # ================================================================ things

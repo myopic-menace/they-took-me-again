@@ -229,7 +229,7 @@ class Drive extends Mini:
 		stick = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0, 0.1, 0), Vector3(0, 0.98, 0), 0.05, Color("b8bcc0")).ball(Vector3(0, 1.02, 0), Vector3.ONE * 0.17, Color("c83a34")).ball(Vector3(0, 0.12, 0), Vector3.ONE * 0.13, Color("2a2d32")).done()), Vector2(130, 110), {"tilt": 0.0})
 
 	func _draw() -> void:
-		frame("ROUTE 9", "%s %s: turn   %s: doors   %s: leave" % [Controls.key("left"), Controls.key("right"), Controls.key("use"), Controls.key("back")])
+		frame("ROUTE 9", "%s: turn   %s: doors   %s: leave" % [Controls.sides(), Controls.key("use"), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 426))
 		if station == null: _station()
 		var sway := turn * -46.0

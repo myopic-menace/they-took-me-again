@@ -683,11 +683,26 @@ class Reply extends Mini:
 		bar(q + Vector2(92, 82), 420, k, Color("ff6a4a") if k > 0.7 else UI.AMBER)
 		# the send key, and the finger
 		var e := area.position + Vector2(620, 452)
-		draw_rect(Rect2(e + Vector2(-90, 0), Vector2(180, 40)), Color("6a665c")); draw_rect(Rect2(e + Vector2(-84, -12), Vector2(168, 40)), Color("c8c2b0")); middle(e + Vector2(0, 16), "SEND", 22, Color("3a3630"), Kit.bold)
+		Solid.stand(self, "send", e + Vector2(0, 40), 1.0, func(c: Solid) -> void:
+			c.deep = 60.0
+			c.draw_rect(Rect2(-92, -36, 184, 40), Color("6a665c"))
+			c.draw_rect(Rect2(-84, -52, 168, 40), Color("c8c2b0")), {"size": Vector2(220, 100), "yaw": 0.0, "pitch": 24.0, "low": 16.0})
+		middle(e + Vector2(0, 16), "SEND", 22, Color("1c1a16"), Kit.bold)
 		var up := lerpf(74.0, 6.0, k) + sin(t * 23.0) * 3.0 * k + tap * 90.0
 		if n >= 5: up = 80.0 + sin(t * 2.0) * 3.0
 		var tip := e + Vector2(0, -20 - up)
-		draw_line(tip + Vector2(70, -33), tip + Vector2(190, -89), Color("26262e"), 74); draw_circle(tip + Vector2(74, -35), 37, Photos.SKIN); draw_line(tip, tip + Vector2(75, -35), Photos.SKIN, 34); draw_circle(tip, 17, Photos.SKIN); draw_circle(tip + Vector2(-3, 3), 8, Color("f0c4b0"))
+		Solid.stand(self, "finger", tip, 1.0, func(c: Solid) -> void:
+			var skin: Color = Photos.SKIN
+			c.draw_line(Vector2(74, -35), Vector2(310, -146), Color("33333e"), 70)
+			c.deep = 60.0
+			c.draw_circle(Vector2(76, -34), 36, skin)
+			for j in 3: c.draw_line(Vector2(58 + j * 15, -6 - j * 6), Vector2(46 + j * 15, -26 - j * 6), skin.darkened(0.06), 19)
+			c._n = 6
+			c.draw_line(Vector2.ZERO, Vector2(75, -38), skin.lightened(0.04), 30)
+			c.draw_line(Vector2(34, -4), Vector2(62, -14), skin.darkened(0.03), 20)
+			c.deep = 8.0
+			c._n = 14
+			c.draw_circle(Vector2(-4, 2), 8, Color("f4d8c8")), {"size": Vector2(660, 290), "low": 60.0, "yaw": 0.0, "pitch": 0.0, "clip": area})
 		for i in 6: draw_circle(area.position + Vector2(70 + i * 30, 470), 8, UI.GREEN if i < n else UI.AMBER if i == n else Color("2a2e30"))
 		draw_rect(Rect2(area.position + Vector2(56, 440), Vector2(180 * clampf(left / LONG, 0, 1), 5)), UI.DIM)
 		if flash > 0.0:

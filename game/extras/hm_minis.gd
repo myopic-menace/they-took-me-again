@@ -52,14 +52,27 @@ class Dial extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var wheel: Scenery
+
+	func _screw(c: Solid) -> void:
+		c.disc(Vector2.ZERO, 8, Color("8a929c"))
+		c.draw_rect(Rect2(-6, -1, 12, 2), Color("2a2e34"))
+
 	func _draw() -> void:
 		frame(o.title, "%s: turn the wheels      %s: pull      %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
-		draw_rect(Rect2(area.position + Vector2(70, 96), Vector2(740, 258)), Color("4a5058"))
-		draw_rect(Rect2(area.position + Vector2(70, 96), Vector2(740, 258)), Color("2a2e34"), false, 5.0)
+		Solid.table(self, Rect2(area.position + Vector2(70, 60), Vector2(740, 308)), Color("5a626c"), 0, Color("3e444c"), 14.0)
+		for i in 4: Solid.piece(self, "screw", area.position + Vector2(98 + (i % 2) * 684, 88 + (i / 2) * 252), Vector2(12, 12), _screw)
 		for i in o.code.size():
 			var r := _wheel(i)
 			var up: bool = ended or no > 0.0 and set_[i] == o.code[i]
-			draw_rect(r, Color("16181c"))
+			draw_rect(r.grow(5), Color("14161a"))
+			if wheel == null:
+				wheel = Scenery.new(self, r.size, r.size.y, {"tilt": 0.0, "sky": Color("14161a")})
+				wheel.m.at(wheel.wall_at(44, 88, -1.2), Vector3(0, 0, 90)).cyl(Vector3(0, -0.56, 0), 1.19, 1.19, 1.12, Color("464c56"), 0, 0, 30).at()
+				for y in 20: for x in 2:
+					var u := y * TAU / 20.0
+					wheel.m.ball(wheel.wall_at(8 + x * 72, 88, -1.2) + Vector3(0, sin(u), cos(u)) * 1.18, Vector3(0.07, 0.07, 0.07), Color("78808c"), 0, 0, 4, 8)
+			wheel.show(self, r.position)
 			for y: int in [-1, 0, 1]:
 				middle(r.get_center() + Vector2(0, 20 + y * 58), str(posmod(set_[i] - y, 10)), 56 if y == 0 else 34, (UI.GREEN if up else UI.TEXT) if y == 0 else Color(0.64, 0.64, 0.68), Kit.bold)
 			draw_rect(r, UI.GREEN if i == at_ else UI.LINE, false, 4.0 if i == at_ else 2.0)
@@ -67,7 +80,7 @@ class Dial extends Mini:
 		if not o.notes.is_empty():
 			for i in o.notes.size():
 				var q := Rect2(area.position + Vector2(98 + i * 116, 374), Vector2(104, 52))
-				draw_rect(q, Color("f0ece0"))
+				Solid.sheet(self, q, Color("f0ece0"))
 				middle(q.get_center() + Vector2(0, 9), o.notes[i], 23, Color("2a3a6a"), Kit.hand)
 		var right := range(o.code.size()).filter(func(i: int) -> bool: return set_[i] == o.code[i]).size()
 		middle(Vector2(area.get_center().x, area.position.y + 474), o.hint if no <= 0.0 else ("Not one of them." if right == 0 else "%d of them caught. I FELT it." % right), 24, UI.TEXT if no <= 0.0 else UI.AMBER, Kit.hand)
@@ -363,30 +376,63 @@ class Album extends Pages:
 	func count() -> int:
 		return P.size()
 
+	var seen := {} # the photos, once they've been looked at
+
+	## What's in the picture, apart from who's in it.
+	func _photo(z: Vector2) -> Scenery:
+		var sky: Color = [Color("c89aa8"), Color("b8443a"), Color("a88a6a"), Color("9ac0d8"), Color("a8c8d8"), Color("a8b8c8"), Color("d8a878")][n]
+		var s := Scenery.new(self, z, 200, {"sky": sky, "tilt": 16.0})
+		if n < 3: s.sheltered() # indoors, those are
+		match n:
+			0, 2:
+				s.wall(sky, 8, Color("e8dcc8")).ground([Color("8a5a6a"), Color(), Color("7a5a40")][n], 4 if n == 0 else 1)
+				s.prop("couch", 90 if n == 0 else 380, 210)
+				if n == 2: s.m.cyl(s.floor_at(230, 285), 1.5, 1.6, 0.24, Color("b86a92"), 15, 0, 30).ball(s.floor_at(230, 285) + Vector3(0, 0.2, 0), Vector3(1.3, 0.14, 1.0), Color("d08ab0"), 15)
+			1:
+				s.wall(sky, 15).ground(Color("7a3030"), 4)
+				for i in 13: s.m.gable(s.wall_at(20 + i * 38, 40, 0.05), Vector3(0.36, 0.3, 0.04), Color("e8c84a") if i % 2 else Color("f0ece0"))
+			4:
+				s.ground(Color("5a8aa8"), 19)
+				s.m.box(s.floor_at(60, 300) + Vector3(0, 0.05, 0), Vector3(3.0, 0.2, 5.0), Color("6a9a5a"), 6)
+				for i in 5: s.m.ball(s.far_at(60 + i * 100, 170, 6.0), Vector3(1.2, 0.9, 0.8), Color("4a7a4a"), 20)
+			5:
+				s.homes(1)
+				s.m.box(s.floor_at(236, 290) + Vector3(0, 0.03, 0), Vector3(12, 0.06, 2.4), Color("6a6a70"), 7)
+			6:
+				s.ground(Color("7a9a5a"), 6)
+				s.m.box(s.floor_at(236, 190) + Vector3(0, 0.75, 0), Vector3(1.4, 1.5, 0.3), Color("8a8a90"), 13).at(s.floor_at(236, 190) + Vector3(0, 1.5, -0.15), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.7, 0.7, 0.3, Color("8a8a90"), 13, 0, 24).at()
+				for i in 4: s.m.ball(s.far_at(30 + i * 130, 170, 5.0), Vector3(1.0, 1.1, 0.8), Color("5a8a4a"), 20)
+			_:
+				s.ground(Color("6a9a5a"), 6)
+				for i in 3: s.prop("tree", 60 + i * 190, 200, {}, i * 50.0, 0.8)
+		return s
+
 	func _dog(c: Vector2, s: float, old := false) -> void:
+		Solid.stand(self, "dog %s" % old, c + Vector2(0, 74) * s, s, _dog_.bind(old), {"size": Vector2(220, 220), "low": 14.0, "yaw": -14.0})
+
+	func _dog_(s_: Solid, old: bool) -> void:
+		var up := Vector2(0, -74)
 		var w := Color("f4f0ea") if not old else Color("dcd8d2")
-		for q: Array in [[0, 0, 40], [-34, 6, 30], [34, -44, 26], [44, -70, 24], [-52, -22, 14]]: draw_circle(c + Vector2(q[0], q[1]) * s, q[2] * s, w)
+		s_.deep = 40.0
 		for x: float in [-34, -14, 14, 32]:
-			draw_line(c + Vector2(x, 20) * s, c + Vector2(x, 66) * s, w.darkened(0.08), 9 * s)
-			draw_circle(c + Vector2(x, 66) * s, 11 * s, w)
-		draw_circle(c + Vector2(66, -48) * s, 11 * s, w.darkened(0.05))
-		draw_circle(c + Vector2(76, -50) * s, 5 * s, Color("20202a"))
-		draw_circle(c + Vector2(52, -60) * s, 4 * s, Color("20202a"))
-		draw_circle(c + Vector2(26, -56) * s, 15 * s, w.darkened(0.1))
-		collar(c + Vector2(34, -26) * s, s)
+			s_.draw_line(up + Vector2(x, 20), up + Vector2(x, 66), w.darkened(0.08), 9)
+			s_.draw_circle(up + Vector2(x, 66), 11, w)
+		for q: Array in [[0, 0, 40], [-34, 6, 30], [34, -44, 26], [44, -70, 24], [-52, -22, 14]]: s_.draw_circle(up + Vector2(q[0], q[1]), q[2], w)
+		s_.draw_circle(up + Vector2(66, -48), 11, w.darkened(0.05))
+		s_.draw_circle(up + Vector2(76, -50), 5, Color("20202a"))
+		s_.draw_circle(up + Vector2(52, -60), 4, Color("20202a"))
+		s_.draw_circle(up + Vector2(26, -56), 15, w.darkened(0.1))
+		s_.draw_arc(up + Vector2(36, -28), 21, 0.2, PI - 0.2, 14, Color("e0488a"), 8)
+		s_.draw_circle(up + Vector2(44, -8), 6, Color("d8a840"))
 
 	func collar(p: Vector2, s: float) -> void:
-		draw_set_transform(p, 0.5, Vector2(1, 0.45))
-		draw_arc(Vector2.ZERO, 22 * s, 0, TAU, 24, Color("e0488a"), 7 * s)
-		draw_set_transform(Vector2.ZERO)
-		draw_circle(p + Vector2(8, 13) * s, 5 * s, Color("d8a840"))
+		Solid.stand(self, "collar", p, s, func(s_: Solid) -> void:
+			s_.draw_set_transform(Vector2.ZERO, 0.5, Vector2(1, 0.45))
+			s_.draw_arc(Vector2.ZERO, 22, 0, TAU, 24, Color("e0488a"), 7)
+			s_.draw_set_transform(Vector2.ZERO)
+			s_.draw_circle(Vector2(8, 13), 6, Color("d8a840")), {"low": 34.0})
 
-	func _lady(c: Vector2, s: float) -> void:
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-30, 90) * s, c + Vector2(30, 90) * s, c + Vector2(20, -20) * s, c + Vector2(-20, -20) * s]), Color("4a8a7a"))
-		draw_circle(c + Vector2(0, -44) * s, 24 * s, Color("e8c0a8"))
-		for i in 7: draw_circle(c + Vector2(cos(PI + i * PI / 6.0) * 25, -50 + sin(PI + i * PI / 6.0) * 20) * s, 9 * s, Color("c8a8d8"))
-		for x: float in [-9, 9]: draw_arc(c + Vector2(x, -44) * s, 7 * s, 0, TAU, 14, Color("e8c84a"), 2.5 * s)
-		draw_arc(c + Vector2(0, -36) * s, 9 * s, 0.3, PI - 0.3, 10, Color("8a3a4a"), 3 * s)
+	func _lady(c: Vector2, s: float) -> void: Dolls.draw(self, "Lady With A Leash", c + Vector2(0, 90) * s, 1.1 * s, {"face": 0.6})
 
 	func _draw() -> void:
 		grow(660)
@@ -397,10 +443,8 @@ class Album extends Pages:
 		var f := Rect2(b.position + Vector2(70, 40), Vector2(520, 370))
 		draw_rect(f, Color("f4f0e6"))
 		var r := f.grow(-18)
-		var sky: Color = [Color("c89aa8"), Color("b8443a"), Color("a88a6a"), Color("9ac0d8"), Color("a8c8d8"), Color("a8b8c8"), Color("d8a878")][n]
-		draw_rect(r, sky)
-		var g := Rect2(r.position + Vector2(0, 230), Vector2(r.size.x, r.size.y - 230))
-		draw_rect(g, [Color("8a5a6a"), Color("6a2a2a"), Color("7a5a40"), Color("6a9a5a"), Color("5a8aa8"), Color("6a6a70"), Color("7a9a5a")][n])
+		if not seen.has(n): seen[n] = _photo(r.size)
+		seen[n].show(self, r.position)
 		var c := r.get_center()
 		match n:
 			0: _dog(c + Vector2(0, 60), 0.8)
@@ -410,7 +454,6 @@ class Album extends Pages:
 				draw_circle(c + Vector2(180, 20), 26, Color("4a7ad0"))
 				middle(c + Vector2(180, 28), "1st", 20, Color.WHITE, Kit.bold)
 			2:
-				draw_rect(Rect2(c + Vector2(-130, 62), Vector2(250, 60)), Color("b86a92"))
 				_dog(c + Vector2(-10, 40), 0.95, true)
 			3:
 				_lady(c + Vector2(-120, 40), 1.0)
@@ -421,21 +464,15 @@ class Album extends Pages:
 				collar(c + Vector2(50, 76), 1.1)
 				_lady(c + Vector2(-150, 30), 0.8)
 			5: # it's the Jogging Man
-				draw_set_transform(c + Vector2(170, 30), 0.25)
-				draw_rect(Rect2(-16, -30, 32, 60), Color("f0a040"))
-				draw_circle(Vector2(0, -50), 17, Color("d8a07c"))
-				for i in 2: draw_line(Vector2(0, 28), Vector2(-40 + i * 76, 70), Color("d8a07c"), 10.0)
-				draw_line(Vector2(0, -20), Vector2(38, -40), Color("d8a07c"), 8.0)
-				draw_set_transform(Vector2.ZERO)
+				Dolls.draw(self, "Jogging Man", c + Vector2(168, 128), 1.1, {"face": 1.0, "walk": 2.0})
 				for i in 3: draw_line(c + Vector2(40 + i * 12, -20 + i * 30), c + Vector2(100 + i * 12, -20 + i * 30), Color(1, 1, 1, 0.6), 4.0)
 				collar(c + Vector2(-90, 50), 1.2)
 			6:
-				draw_rect(Rect2(c + Vector2(-60, -90), Vector2(110, 150)), Color("7a6a5a"))
 				_lady(c + Vector2(-150, 40), 0.9)
 				collar(c + Vector2(90, 52), 1.2)
 				for i in 4: draw_circle(c + Vector2(80 + i * 24, 128 - (i % 2) * 10), 5, Color("5a7a40")) # prints in the grass
 		hand(b.position + Vector2(76, 446), P[n][0], 24, Color("f0a8c8"))
-		hand(b.position + Vector2(76, 486), P[n][1], fit(Kit.hand, P[n][1], 27, 556), Color("f0ece0"))
+		hand(b.position + Vector2(76, 486), P[n][1], mini(fit(Kit.hand, P[n][1], 27, 556), int(27.0 * 556.0 / maxf(556.0, Kit.hand.get_string_size(P[n][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x))), Color("f0ece0"))
 		middle(Vector2(b.end.x - 40, b.end.y - 18), "%d/%d" % [n + 1, P.size()], 18, UI.DIM)
 		foot()
 

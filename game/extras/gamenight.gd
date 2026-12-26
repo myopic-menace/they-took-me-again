@@ -134,7 +134,7 @@ static func says(id: String, v: float) -> String:
 		"catch": return "1 tender" if v == 1 else "%d tenders" % v
 		"invaders", "raccoon", "tax", "pigeon": return "%s points" % Quarters.commas(int(v))
 		"eat": return "%d eaten" % v
-		"mow": return "%d%% cut" % v if v < 100.0 else "All of it, %d seconds left" % (v - 100.0)
+		"mow": return "%d%% cut" % v if v < 100.0 else "All of it, %s left" % Kit.count(int(v - 100.0), "second")
 		"slice": return "%d cut" % v
 		"still": return "%.1f seconds" % v
 		"soup": return "%d%% of the soup" % v
@@ -866,27 +866,58 @@ class LastOne extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var table: Scenery
+	var lid: Scenery
+
+	func _fake(q: Solid, which: int) -> void:
+		var col := Color(FAKES[which][1])
+		q.deep = 26.0
+		match which:
+			0:
+				q.draw_line(Vector2(0, 0), Vector2(0, -26), Color("9ac070"), 15.0)
+				for p: Vector2 in [Vector2(-18, -32), Vector2(18, -32), Vector2(0, -46), Vector2(-9, -30), Vector2(9, -28)]: q.draw_circle(p, 15, col.darkened(0.12 * absf(p.x) / 18.0))
+			1:
+				q.draw_line(Vector2(0, 0), Vector2(0, -48), col, 20.0)
+				q.draw_line(Vector2(0, -56), Vector2(0, -64), Color("3a3028"), 3.0)
+				q.draw_circle(Vector2(0, -70), 8, Color("ffb040"))
+			2:
+				q.draw_circle(Vector2(0, -20), 21, col)
+				for x: float in [-22.0, 22.0]: q.draw_circle(Vector2(x, -20), 8, col.darkened(0.1))
+			4:
+				q.draw_line(Vector2(-8, -58), Vector2(-8, -16), col, 22.0)
+				q.draw_line(Vector2(-8, -14), Vector2(22, -10), col, 21.0)
+				for y: float in [-54.0, -44.0]: q.draw_line(Vector2(-19, y), Vector2(3, y), Color("c84a42"), 5.0)
+
 	func _draw() -> void:
 		frame("THE LAST TENDER", "%s when everybody's ready" % Controls.key("use") if state == 0 else "First to %d. Only grab a tender." % NEED)
 		var c := area.get_center() + Vector2(0, 6)
 		var wide := 832.0 / l.size()
-		draw_circle(c + Vector2(0, -40), 118, Color("6a4a34"))
-		draw_circle(c + Vector2(0, -40), 84, Color("e8e4da"))
-		draw_arc(c + Vector2(0, -40), 66, 0, TAU, 40, Color("c8c4ba"), 3.0, true)
+		if table == null:
+			table = Scenery.new(self, Vector2(832, 262), 0, {"tilt": 52.0, "dim": 0.85})
+			table.ground(Color("5a4a5a"), 4)
+			var top := table.floor_at(416, 128)
+			table.m.cyl(top + Vector3(0, 0.0, 0), 0.3, 0.3, 0.7, Color("4a3424")).cyl(top + Vector3(0, 0.7, 0), 2.1, 2.1, 0.14, Color("8a6044"), 17, 0, 40)
+			table.m.cyl(top + Vector3(0, 0.84, 0), 0.9, 1.2, 0.07, Color("e8e4da"), 0, 0, 36).cyl(top + Vector3(0, 0.9, 0), 0.86, 0.86, 0.02, Color("d4cfc4"), 0, 0, 36)
+			for i in 8: table.prop("chair", 416 + cos(i * TAU / 8.0 + 0.4) * 250, 128 + sin(i * TAU / 8.0 + 0.4) * 160, {"col": "6a5a4a"}, 90.0 - rad_to_deg(i * TAU / 8.0 + 0.4), 1.3)
+		table.show(self, Vector2(area.position.x + 24, area.position.y + 110))
+		var plate := area.position + Vector2(440, 197)
 		if state in [2, 3] and (real or fake != 3):
-			var at := c + Vector2(0, -40)
+			var at := plate + Vector2(0, -8)
 			if real and state == 3: at = at.lerp(Vector2(area.position.x + 24 + wide * (who + 0.5), area.end.y - 130), smoothstep(1.7, 1.2, clock))
 			if real:
-				draw_set_transform_matrix(Transform2D(0.5, at))
-				draw_rect(Rect2(-17, -46, 34, 92), Color("d89038"))
-				for k in 7: draw_circle(Vector2(sin(k * 4.0) * 11, -36 + k * 12), 5, Color("eab060"))
-				draw_set_transform_matrix(Transform2D.IDENTITY)
-			else: draw_circle(at, 32, Color(FAKES[fake][1]))
+				HandsOn.tender(self, at + Vector2(0, -10), 1.0, 0.5)
+			else: Solid.stand(self, "fake %d" % fake, at + Vector2(0, 14), 1.0, _fake.bind(fake), {"pitch": 24.0})
 		if state < 2: # the lid
 			var j := sin(t * 40.0) * (3.0 if state == 1 and clock < 0.35 and Settings.jolts else 0.0)
-			draw_circle(c + Vector2(j, -42), 78, Color("9aa4ac"))
-			draw_circle(c + Vector2(j - 20, -62), 26, Color("c4ccd2"))
-			draw_circle(c + Vector2(j, -42), 12, Color("5a6268"))
+			if lid == null:
+				var m := Kit.Mesher.new()
+				m.ball(Vector3(0, 0.1, 0), Vector3(1.12, 1.0, 1.12), Color("a8b2ba"), 0, 0, 14, 32).cyl(Vector3(0, 0, 0), 1.2, 1.14, 0.1, Color("8a949c"), 0, 0, 36).cyl(Vector3(0, 1.06, 0), 0.08, 0.08, 0.14, Color("5a6268")).ball(Vector3(0, 1.26, 0), Vector3(0.17, 0.13, 0.17), Color("5a6268"))
+				var it := Node3D.new()
+				var top := Kit.show(m.done())
+				top.position.y = 1.0
+				it.add_child(top)
+				lid = Scenery.alone(self, it, Vector2(220, 260), {"tilt": 40.0})
+			lid.stand(self, plate + Vector2(j, 70))
 		if state > 0: middle(Vector2(c.x, area.position.y + 80), said, 30, UI.AMBER if state != 3 else UI.GREEN, Kit.bold)
 		else:
 			middle(Vector2(c.x, area.position.y + 72), "Everybody at once. The lid comes off. If it's a TENDER, be first." if not alone() else "The lid comes off. If it's a tender, be quicker than the town.", 23, UI.TEXT)
@@ -905,6 +936,8 @@ class Podium extends Mini:
 	var l: Array = []
 	var at_ := 0
 	var bits: Array = []
+	var blocks := {}
+	var stage: Scenery
 
 	func begin() -> void:
 		page_only = true
@@ -945,6 +978,12 @@ class Podium extends Mini:
 		if Settings.jolts:
 			for b: Array in bits:
 				if b[0].y > 60 and b[0].y < 440: draw_rect(Rect2(area.position + b[0], Vector2(8, 5 + sin(t * 6 + b[1]) * 4)), Color(b[2], 0.55))
+		if stage == null:
+			stage = Scenery.new(self, Vector2(876, 296), 258, {"tilt": 14.0, "dim": 0.6})
+			stage.wall(Color("6a2c3a"), 8).ground(Color("7a5a3e"), 1)
+			for i in 26: stage.m.cyl(stage.wall_at(18 + i * 34, 262, 0.12), 0.2, 0.2, 4.2, Color("8a3444") if i % 2 else Color("7a2c3c"), 15)
+			for i in 2: stage.prop("lamp", 40 + i * 796, 280)
+		stage.show(self, area.position + Vector2(2, 106))
 		var wide := 200.0
 		var x0 := area.get_center().x - wide * l.size() / 2.0
 		for i in l.size():
@@ -953,7 +992,12 @@ class Podium extends Mini:
 			var up: float = [150.0, 105.0, 70.0, 40.0][p] * smoothstep(0.0, 0.7, t - 0.15 * (l.size() - i))
 			var x := x0 + i * wide
 			var y := area.position.y + 396 - up
-			draw_rect(Rect2(x + 6, y, wide - 12, up), [Color("c8a040"), Color("8a9298"), Color("9a6a44"), Color("4a4e52")][p])
+			if not blocks.has(p):
+				var m := Kit.Mesher.new()
+				var col: Color = [Color("c8a040"), Color("8a9298"), Color("9a6a44"), Color("5a5e64")][p]
+				m.soft(Vector3(0, 1.0, 0), Vector3((wide - 12) / 75.0, 2.0, 0.8), 0.05, col).soft(Vector3(0, 1.96, 0.02), Vector3((wide - 4) / 75.0, 0.12, 0.92), 0.04, col.lightened(0.15))
+				blocks[p] = Scenery.alone(self, Kit.show(m.done()), Vector2(wide + 10, 200), {"tilt": 12.0})
+			blocks[p].stand(self, Vector2(x + wide / 2, y + 150), Rect2(x, area.position.y + 104, wide, 294))
 			if up > 38.0: middle(Vector2(x + wide / 2, area.position.y + 386), "%d" % q.pts, 28, Color("101214"), Kit.bold)
 			GameNight.face(self, q.who, Rect2(x + wide / 2 - 48, y - 102, 96, 96))
 		for i in l.size(): middle(Vector2(x0 + (i + 0.5) * wide, area.position.y + 420), l[i].who, 22, Color.WHITE, Kit.bold)

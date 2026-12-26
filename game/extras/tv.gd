@@ -613,12 +613,11 @@ class Margins extends Mini:
 		var green := Color("1f8a4a")
 		var ink := Color("2a2824")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
-		draw_rect(r, Color("5a4634"))
-		for i in 6: draw_rect(Rect2(r.position + Vector2(0, 58 + i * 61), Vector2(840, 2)), Color("4c3a2a"))
+		Solid.table(self, r, Color("74563c"))
 		for i in 3: # the rest of them, underneath
 			draw_rect(Rect2(r.position + Vector2(166 + i * 6, 16 - i * 3 + 6), Vector2(520, 340)), Color("d8d2c0").darkened(0.06 * i))
 		var p := Rect2(r.position + Vector2(160 + slide * 60.0 * way, 14), Vector2(520, 342))
-		draw_rect(p, Color("f4efe0"))
+		Solid.sheet(self, p, Color("f4efe0"))
 		for sx: float in [-1.0, 1.0]:
 			var c := Vector2(r.get_center().x + sx * 350.0, r.get_center().y)
 			draw_colored_polygon(PackedVector2Array([c + Vector2(sx * 24, 0), c + Vector2(-sx * 10, -30), c + Vector2(-sx * 10, 30)]), Color("e8d8b0", 0.85))
@@ -760,12 +759,26 @@ class Telly extends Mini:
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.8))
 		var c := size / 2
-		draw_line(c + Vector2(-20, -290), c + Vector2(-130, -372), Color("a8a8ae"), 5); draw_line(c + Vector2(20, -290), c + Vector2(110, -376), Color("a8a8ae"), 5)
-		draw_style_box(_wood(), Rect2(c - Vector2(470, 300), Vector2(940, 600)))
+		Solid.stand(self, "ears", c + Vector2(0, -296), 1.0, func(k: Solid) -> void:
+			k.draw_line(Vector2(-20, 6), Vector2(-126, -64), Color("b8b8be"), 6.0)
+			k.draw_line(Vector2(20, 6), Vector2(108, -66), Color("b8b8be"), 6.0)
+			for q: Vector2 in [Vector2(-126, -64), Vector2(108, -66)]: k.draw_circle(q, 7, Color("d8d8dc"))
+			k.draw_circle(Vector2(0, 4), 26, Color("3a2a1a")), {"size": Vector2(300, 110), "yaw": 0.0, "pitch": 0.0})
+		draw_rect(Rect2(c - Vector2(462, 290), Vector2(940, 604)), Color(0, 0, 0, 0.4))
+		Solid.table(self, Rect2(c - Vector2(470, 300), Vector2(940, 600)), Color("8a5c38"), 17, Color("5e3a1e"), 18.0)
 		var r := Rect2(c - Vector2(430, 262), Vector2(720, 520))
 		draw_rect(r.grow(10), Color("101014")); draw_rect(r, Color("1a2440"))
-		for i in 3: draw_circle(c + Vector2(382, -190 + i * 90), 30, Color("c8b890")); draw_line(c + Vector2(382, -190 + i * 90), c + Vector2(382, -190 + i * 90) + Vector2.from_angle(i * 1.3 - 1.0) * 26, Color("3a2a1a"), 6)
-		for i in 9: draw_rect(Rect2(c + Vector2(346, 90 + i * 15), Vector2(72, 6)), Color("2a1c10"))
+		for i in 3: Solid.piece(self, "knob %d" % i, c + Vector2(382, -190 + i * 90), Vector2(34, 34), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 32, Color("4a2e18"))
+			k.deep = 24.0
+			k._n = 9
+			k.disc(Vector2.ZERO, 26, Color("c8b890"))
+			k.draw_line(Vector2.ZERO, Vector2.from_angle(i * 1.3 - 1.0) * 24, Color("5a3e24"), 7.0))
+		Solid.piece(self, "slats", c + Vector2(382, 153), Vector2(40, 72), func(k: Solid) -> void:
+			k.draw_rect(Rect2(-38, -68, 76, 136), Color("1c120a"))
+			k.deep = 10.0
+			k._n = 3
+			for i in 9: k.draw_line(Vector2(-34, -60 + i * 15), Vector2(34, -60 + i * 15), Color("7a5030"), 7.0))
 		var q: Array = SHOTS[n]
 		var m := r.get_center()
 		var z := 1.0 + since * 0.05
@@ -794,9 +807,3 @@ class Telly extends Mini:
 		for y in range(0, 520, 4): draw_rect(Rect2(r.position + Vector2(0, y), Vector2(720, 1)), Color(0, 0, 0, 0.22))
 		if since < 0.18:
 			for i in 90: draw_rect(Rect2(r.position + Vector2(randf() * 680, randf() * 510), Vector2(40, 6)), Color(1, 1, 1, randf() * 0.6))
-
-	## Somebody's shoulders, as far down as the screen goes, and not out over the front of the set.
-	func _wood() -> StyleBoxFlat:
-		var b := StyleBoxFlat.new()
-		b.bg_color = Color("6a452a"); b.set_corner_radius_all(26); b.set_border_width_all(6); b.border_color = Color("43290f")
-		return b

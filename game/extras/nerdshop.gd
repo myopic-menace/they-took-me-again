@@ -554,6 +554,17 @@ class Boxes extends Mini:
 	var said := "Which one's in which? The chart knows."
 	var wobble := 0.0
 	var opened := "" # what was in the last one
+	var shelf: Scenery
+
+	func _box(s_: Solid) -> void:
+		var r := Rect2(Vector2(-spot(0).size.x / 2, -spot(0).size.y), spot(0).size)
+		s_.deep = 46.0
+		s_.draw_rect(Rect2(r.position + Vector2(0, 26), r.size - Vector2(0, 26)), Color("d83a6a"))
+		s_.draw_rect(Rect2(r.position, Vector2(r.size.x, 27)), Color("e8b830"))
+		s_.deep = 5.0
+		s_._n += 1
+		s_.disc(r.position + Vector2(48, 74), 33, Color("8a1a44"))
+		s_.middle(r.position + Vector2(48, 91), "?", 50, Color("ffe8a0"))
 
 	func _init(opts := {}) -> void:
 		super(opts)
@@ -655,16 +666,16 @@ class Boxes extends Mini:
 	func _draw() -> void:
 		frame("BIG HEADS: %d of 12" % mini(12, NerdShop.heads()), "[%s]: lift it. [%s]: shake it. %s: buy it, $5. %s: that's all" % [Controls.key("prev"), Controls.key("next"), Controls.key("use"), Controls.key("back")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(18, 206), Vector2(548, 12)), Color("7a5638"))
+		if shelf == null:
+			shelf = Scenery.new(self, Vector2(556, 170), 160, {"tilt": 10.0})
+			shelf.wall(Color("4a3a58"), 8)
+			shelf.m.soft(shelf.wall_at(278, 150, 0.16), Vector3(7.4, 0.16, 0.34), 0.03, Color("7a5638"), 1)
+		shelf.show(self, a + Vector2(14, 58))
 		for i in 5:
 			var r := spot(i)
 			if i == at_: r.position += Vector2(sin(t * 40.0) * 5.0 * float(wobble > 0.0), -6)
-			draw_rect(Rect2(r.position + Vector2(4, 5), r.size), Color(0, 0, 0, 0.35))
-			draw_rect(r, Color("d83a6a"))
-			draw_rect(Rect2(r.position, Vector2(r.size.x, 26)), Color("e8b830"))
-			middle(r.position + Vector2(48, 20), "BIG HEADS", 13, Color("2a1a24"), Kit.title)
-			draw_circle(r.position + Vector2(48, 74), 33, Color("8a1a44"))
-			middle(r.position + Vector2(48, 91), "?", 50, Color("ffe8a0"), Kit.title)
+			Solid.stand(self, "box", Vector2(r.get_center().x, r.end.y), 1.0, _box, {"size": Vector2(140, 170), "low": 14.0, "yaw": -9.0, "pitch": 8.0})
+			middle(r.position + Vector2(48, 21), "BIG HEADS", 13, Color("2a1a24"), Kit.title)
 			if i == at_: draw_rect(r.grow(4), UI.GREEN, false, 3)
 			var k := know(i)
 			middle(r.position + Vector2(48, 164 + 6 * int(i == at_)), NerdShop.WEIGHS[who(i)[2]] if k & 1 else "?", 18, UI.TEXT if k & 1 else UI.DIM, Kit.bold)
@@ -673,7 +684,7 @@ class Boxes extends Mini:
 		for i in 5: draw_circle(a + Vector2(212 + i * 24, 302), 7, UI.GREEN if i < goes() else Color("3a4046"))
 		text(a + Vector2(400, 308), "He's got $%d" % Purse.cash(), 20, Color("9ad07a"), Kit.bold)
 		if opened != "":
-			NerdShop.head_flat(self, a + Vector2(80, 470), 1.5, NerdShop.head(opened))
+			Solid.stand(self, "head " + opened, a + Vector2(80, 470), 1.5, func(s_: Solid) -> void: NerdShop.head_flat(s_, Vector2.ZERO, 1.0, NerdShop.head(opened)), {"size": Vector2(100, 110)})
 			text(a + Vector2(160, 372), NerdShop.head(opened)[1], 26, UI.AMBER, Kit.bold)
 		draw_multiline_string(Kit.hand, a + Vector2(160 if opened != "" else 26, 408 if opened != "" else 372), said, HORIZONTAL_ALIGNMENT_LEFT, 400 if opened != "" else 530, 23, 3, UI.TEXT)
 		# the chart: how heavy across, what it does down
@@ -695,7 +706,7 @@ class Boxes extends Mini:
 
 
 ## A tiny body, with a great big head on it. `at` is where it stands.
-static func head_flat(m: Mini, at: Vector2, k: float, q: Array, a := 1.0) -> void:
+static func head_flat(m: Variant, at: Vector2, k: float, q: Array, a := 1.0) -> void:
 	var c := Color(Color(q[4][0]), a)
 	var d := Color(Color(q[4][1]), a)
 	var ink := Color(Color("1c1a1e"), a)
@@ -861,7 +872,8 @@ class Grade extends Mini:
 		if ids.is_empty(): return
 		frame("THE GRADING DESK: %d of 5" % mini(5, n + 1), "%s: move the lens. %s: there! [%s]: that's all. %s: stop" % [Controls.key("move"), Controls.key("use"), Controls.key("next"), Controls.key("back")])
 		var p := Rect2(area.position + PAGE.position, PAGE.size)
-		draw_rect(p.grow(16), Color("2a3a34"))
+		Solid.table(self, Rect2(area.position + Vector2(18, 54), Vector2(352, 434)), Color("6a4c36"))
+		Solid.table(self, p.grow(13), Color("3e5a50"), 15)
 		ComicBooks.cover(self, p, ids[mini(n, 4)])
 		var here := p.position + lens
 		for f: Array in flaws:
@@ -876,8 +888,9 @@ class Grade extends Mini:
 		for q: Vector2 in smudges: for i in 4: draw_arc(p.position + q, 3.0 + i * 3.4, 0.5, 5.4, 14, Color("7a1a2a"), 2.0)
 		if wait <= 0.0:
 			draw_circle(here, 58, Color(1, 1, 0.9, 0.1))
-			draw_arc(here, 60, 0, TAU, 40, Color("c8ccd0"), 6)
-			draw_line(here + Vector2(44, 44), here + Vector2(78, 78), Color("5a3a24"), 13)
+			Solid.stand(self, "lens", here, 1.0, func(s_: Solid) -> void:
+				s_.draw_line(Vector2(44, 44), Vector2(80, 80), Color("7a5030"), 14)
+				s_.draw_arc(Vector2.ZERO, 60, 0, TAU, 24, Color("c8ccd0"), 7), {"size": Vector2(210, 210), "low": 100.0, "yaw": 0.0, "pitch": 0.0, "clip": Rect2(area.position + Vector2(18, 54), Vector2(352, 434))})
 			draw_line(here - Vector2(6, 0), here + Vector2(6, 0), Color(0, 0, 0, 0.5), 2)
 			draw_line(here - Vector2(0, 6), here + Vector2(0, 6), Color(0, 0, 0, 0.5), 2)
 		var b := area.position + Vector2(400, 84)
@@ -1052,22 +1065,37 @@ class Goblins extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
-	func goblin(at: Vector2, k: float) -> void:
+	func goblin(s_: Variant, at: Vector2, k: float) -> void:
 		var c := Color("6ab04a")
-		for x: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([at + Vector2(x * 12, -8) * k, at + Vector2(x * 34, -20) * k, at + Vector2(x * 14, 6) * k]), c.darkened(0.15))
-		draw_circle(at, 18 * k, c)
+		for x: float in [-1.0, 1.0]: s_.draw_colored_polygon(PackedVector2Array([at + Vector2(x * 12, -8) * k, at + Vector2(x * 34, -20) * k, at + Vector2(x * 14, 6) * k]), c.darkened(0.15))
+		s_.draw_circle(at, 18 * k, c)
 		for x: float in [-7.0, 7.0]:
-			draw_circle(at + Vector2(x, -4) * k, 5 * k, Color("ffe86a"))
-			draw_circle(at + Vector2(x, -3) * k, 2 * k, Color("1c1a1e"))
-		draw_arc(at + Vector2(0, 3) * k, 9 * k, 0.3, PI - 0.3, 10, Color("1c1a1e"), 2.4 * k)
-		draw_rect(Rect2(at + Vector2(-13, -26) * k, Vector2(26, 9) * k), Color("3a3a44"))
-		draw_line(at + Vector2(-19, -17) * k, at + Vector2(19, -17) * k, Color("3a3a44"), 4 * k)
+			s_.draw_circle(at + Vector2(x, -4) * k, 5 * k, Color("ffe86a"))
+			s_.draw_circle(at + Vector2(x, -3) * k, 2 * k, Color("1c1a1e"))
+		s_.draw_arc(at + Vector2(0, 3) * k, 9 * k, 0.3, PI - 0.3, 10, Color("1c1a1e"), 2.4 * k)
+		s_.draw_rect(Rect2(at + Vector2(-13, -26) * k, Vector2(26, 9) * k), Color("3a3a44"))
+		s_.draw_line(at + Vector2(-19, -17) * k, at + Vector2(19, -17) * k, Color("3a3a44"), 4 * k)
+
+	## One of the dice: a goblin, or some coins.
+	func _die(s_: Solid, d: int) -> void:
+		s_.deep = 40.0
+		s_.draw_rect(Rect2(-38, -38, 76, 76), Color("f4ecd8") if d > 0 else Color("d8e8c0"))
+		s_.deep = 6.0
+		s_._n += 3
+		if d == 0: goblin(s_, Vector2(0, 5), 1.05)
+		else: for j in d: s_.disc(Vector2((j - (d - 1) / 2.0) * 21, 0), 9.5, Color("e8b830"))
+
+	func _mat(s_: Solid) -> void: s_.disc(Vector2.ZERO, 28, Color("244534"))
+
+	func _sat(s_: Solid) -> void:
+		_mat(s_)
+		s_._n += 4
+		goblin(s_, Vector2.ZERO, 1.0)
 
 	func _draw() -> void:
 		frame("GOBLIN TAX: first to %d" % GOAL, ("%s: pay one off. [%s]: let them have it" % [Controls.key("use"), Controls.key("next")] if caught and turn == 0 else "%s: roll. [%s]: stop, and keep it. %s: get up" % [Controls.key("use"), Controls.key("next"), Controls.key("back")]))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 60), Vector2(832, 426)), Color("2f5a42"))
-		draw_rect(Rect2(a + Vector2(24, 60), Vector2(832, 426)), Color("7a5638"), false, 8)
+		Solid.table(self, Rect2(a + Vector2(20, 56), Vector2(840, 434)), Color("37694c"), 15, Color("7a5638"), 13.0)
 		for i in 2:
 			var b := a + Vector2(48 + i * 560, 84)
 			draw_rect(Rect2(b, Vector2(224, 84)), Color("1c3a2a") if turn != i else Color("244f38"))
@@ -1080,22 +1108,18 @@ class Goblins extends Mini:
 		middle(a + Vector2(440, 160), str(pot), 54, Color("ffd86a"), Kit.title)
 		for i in 3: # the goblins that have sat down
 			var at := a + Vector2(340 + i * 100, 214)
-			draw_circle(at, 28, Color("244534"))
-			if i < kept: goblin(at, 1.0)
+			Solid.stand(self, "sat" if i < kept else "mat", at, 1.0, _sat if i < kept else _mat, {"size": Vector2(130, 90), "low": 34.0, "pitch": 14.0, "yaw": -10.0})
 		for i in dice.size():
 			var at := a + Vector2(440 + (i - (dice.size() - 1) / 2.0) * 100, 330)
 			var d: int = dice[i]
 			var up := 0.0
+			var lean := (i * 37 % 11 - 5) * 0.022
 			if spin > 0.0:
 				d = FACES[int(t * 26 + i * 7) % 6]
 				up = absf(sin(t * 13 + i)) * 26 * spin / 0.55
-				draw_set_transform(at - Vector2(0, up), sin(t * 20 + i * 2) * 0.35)
-			else: draw_set_transform(at, (i * 37 % 11 - 5) * 0.022)
-			draw_rect(Rect2(-36, -34, 76, 76), Color(0, 0, 0, 0.3))
-			draw_rect(Rect2(-38, -38, 76, 76), Color("f4ecd8") if d > 0 else Color("d8e8c0"))
-			if d == 0: goblin(Vector2(0, 5), 1.05)
-			else: for j in d: draw_circle(Vector2((j - (d - 1) / 2.0) * 21, 0), 9.5, Color("e8b830")); draw_arc(Vector2((j - (d - 1) / 2.0) * 21, 0), 9.5, 0, TAU, 16, Color("a87818"), 2)
-			draw_set_transform(Vector2.ZERO)
+				lean = sin(t * 20 + i * 2) * 0.35
+			draw_rect(Rect2(at + Vector2(-32, -26), Vector2(76, 76)), Color(0, 0, 0, 0.3))
+			Solid.turned(self, "die %d" % d, at - Vector2(0, up), lean, 1.0, _die.bind(d), Rect2(a + Vector2(24, 60), Vector2(832, 426)), {"size": Vector2(150, 130), "low": 60.0, "pitch": 22.0, "yaw": -14.0})
 		if dice.is_empty(): middle(a + Vector2(440, 336), "%s to roll" % ["Norb", who][turn], 26, Color("a8d0b0"), Kit.hand)
 		draw_set_transform(Vector2.ZERO)
 		middle(a + Vector2(440, 440), said, 25 if said.length() < 68 else 22, UI.TEXT, Kit.hand)

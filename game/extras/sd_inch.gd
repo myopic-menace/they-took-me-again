@@ -573,7 +573,7 @@ class Measure extends Mini:
 
 	func _shopfront() -> void: # the front of the Gulp 'n' Go, as it is outside
 		set_ = Scenery.new(self, Vector2(832, 346), 330, {"tilt": 4.0})
-		set_.wall(Color("d2c9ae"), 9).ground(Looker.ground(Color("9a9a94")), 13)
+		set_.open().wall(Color("d2c9ae"), 9).ground(Looker.ground(Color("9a9a94")), 13)
 		set_.panel(Rect2(120, -10, 270, 342), Color("35604a"), 0, 0.08).panel(Rect2(138, -10, 234, 330), Color("4a7a5a"), 0, 0.12)
 		set_.panel(Rect2(162, 24, 186, 120), Color("9ac0c8"), 0, 0.14, 0.08).panel(Rect2(162, 196, 186, 92), Color("437050"), 0, 0.14)
 		set_.m.ball(set_.wall_at(352, 176, 0.2), Vector3.ONE * 0.11, Color("d8c070")).box(set_.wall_at(255, 166, 0.18), Vector3(2.3, 0.07, 0.05), Color("d8c070"))
@@ -582,7 +582,7 @@ class Measure extends Mini:
 		set_.prop("newsbox", 690, 336)
 
 	func _library() -> void: # wherever there's room for a ball that big
-		set_ = Scenery.new(self, Vector2(832, 346), 290, {"tilt": 10.0, "dim": 0.8})
+		set_ = Scenery.new(self, Vector2(832, 346), 290, {"tilt": 10.0, "dim": 0.8}).sheltered()
 		set_.wall(Color("8a7a66"), 1, Color("4a3426")).ground(Color("7a583e"), 1)
 		set_.prop("ropeline", 150, 330)
 		set_.prop("ropeline", 690, 330)
@@ -878,8 +878,7 @@ class Sort extends Mini:
 	func _draw() -> void:
 		frame("WHAT IT SAYS, AND WHAT IT IS", "Left if it's right. Right if it's too big" if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("5c4a3a"))
-		for i in 7: draw_line(a + Vector2(0, i * 58), a + Vector2(832, i * 58), Color("50402f"), 2)
+		Solid.table(self, Rect2(a, Vector2(832, 346)), Color("74583e"))
 		middle(a + Vector2(142, 34), "RIGHT TO THE INCH", 22, Color("d8e4c8"), Kit.bold)
 		middle(a + Vector2(690, 34), "TOO BIG", 22, Color("ecc8b8"), Kit.bold)
 		var c := [0, 0]
@@ -969,7 +968,7 @@ class Heels extends Mini:
 		var a := area.position + Vector2(24, 62)
 		if steps == null: # the front of city hall
 			steps = Scenery.new(self, Vector2(832, 346), 276)
-			steps.wall(Color("c8c2b0"), 2).ground(Looker.ground(Color("b8b2a4"), 0.5), 13)
+			steps.open().wall(Color("c8c2b0"), 2).ground(Looker.ground(Color("b8b2a4"), 0.5), 13)
 			for i in 5: steps.m.cyl(steps.wall_at(43 + i * 190, 276, 0.1), 0.3, 0.27, 4.2, Color("e4e0d2"), 0, 0, 14).box(steps.wall_at(43 + i * 190, 268, 0.12), Vector3(0.76, 0.2, 0.6), Color("d4cfc0"))
 			for i in 2: steps.panel(Rect2(112 + i * 570, 90, 74, 120), Color("f0ece0")).panel(Rect2(118 + i * 570, 97, 62, 106), Color("5a7080"), 0, 0.05)
 			arm_ = steps.put(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(-3.0, 0, 0), 0.15, Color("a88a5c"), 15, 0, 10, 0.2).bar(Vector3(-0.02, 0, 0), Vector3(-0.12, 0, 0), 0.17, Color("8a6e46"), 15, 0, 10).ball(Vector3(0.1, 0, 0), Vector3(0.17, 0.13, 0.15), Color("e0b090")).ball(Vector3(0.24, 0.03, 0.05), Vector3(0.1, 0.05, 0.06), Color("e0b090")).done()), Vector3.ZERO)

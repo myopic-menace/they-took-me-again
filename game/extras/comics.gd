@@ -488,7 +488,7 @@ static func robot(g: Game) -> void:
 
 # ================================================================ drawing a cover, and a picture
 ## Somebody from one of the comics, standing with his feet at `at`.
-static func hero(m: Mini, at: Vector2, k: float, id: String, arm := 0.0) -> void:
+static func hero(m: Variant, at: Vector2, k: float, id: String, arm := 0.0) -> void:
 	var q: Array = SERIES[id]
 	var body := Color(q[2])
 	var trim := Color(q[3])
@@ -669,7 +669,7 @@ static func panel(m: Mini, r: Rect2, back: Color, k: String, what: String, n: in
 		_thing(m, at, big, k, who[j], float((n + j) % 2), n)
 
 
-static func _thing(m: Mini, at: Vector2, u: float, k: String, w: String, arm: float, n: int) -> void:
+static func _thing(m: Variant, at: Vector2, u: float, k: String, w: String, arm: float, n: int) -> void:
 	var v := func(x: float, y: float) -> Vector2: return at + Vector2(x, y) * u
 	var ink := Color("1c1a1e")
 	match w:
@@ -787,7 +787,12 @@ static func _edge(r: Rect2, c: Vector2, a: float) -> Vector2:
 
 
 ## A figure, flat, for the glass.
-static func toy_flat(m: Mini, at: Vector2, k: float, q: Array) -> void:
+## The same, standing there for real.
+static func toy_solid(c: CanvasItem, at: Vector2, k: float, id: String, clip := Rect2()) -> void:
+	Solid.stand(c, "toy " + id, at, k, func(s: Solid) -> void: toy_flat(s, Vector2.ZERO, 1.0, ComicBooks.toy(id)), {"size": Vector2(130, 110), "clip": clip})
+
+
+static func toy_flat(m: Variant, at: Vector2, k: float, q: Array) -> void:
 	var c := Color(q[3][0])
 	var d := Color(q[3][1])
 	m.draw_rect(Rect2(at - Vector2(24, 0) * k, Vector2(48, 7) * k), Color("26262c"))
@@ -830,6 +835,7 @@ class Rack extends Mini:
 	var list: Array = []
 	var at_ := 0
 	var offer := 0
+	var glass: Scenery
 	var said := "Look with your eyes."
 	## What she says, and then what her sister in the shop says instead
 	const LINES := {
@@ -935,9 +941,12 @@ class Rack extends Mini:
 			var r := spot(i)
 			if i < 6: ComicBooks.cover(self, r, list[i])
 			else:
-				draw_rect(r, Color("26323e"))
-				draw_rect(Rect2(r.position + Vector2(0, r.size.y - 10), Vector2(r.size.x, 10)), Color("7a5638"))
-				ComicBooks.toy_flat(self, r.position + Vector2(r.size.x / 2, r.size.y - 17), 1.3, ComicBooks.toy(list[i]))
+				if glass == null:
+					glass = Scenery.new(self, r.size, 112, {"tilt": 16.0, "dim": 1.1})
+					glass.wall(Color("3a4c5c"), 15).ground(Color("7a5638"), 1)
+					for x: float in [3.0, 173.0]: glass.m.box(glass.wall_at(x, 60, 0.2), Vector3(0.09, 2.2, 0.5), Color("5a3e28"), 1)
+				glass.show(self, r.position)
+				ComicBooks.toy_solid(self, r.position + Vector2(r.size.x / 2, r.size.y - 14), 1.3, list[i], r)
 				draw_line(r.position + Vector2(12, 60), r.position + Vector2(50, 10), Color(1, 1, 1, 0.1), 9)
 			if got(i):
 				draw_rect(r, Color(0, 0, 0, 0.62))
@@ -948,7 +957,7 @@ class Rack extends Mini:
 		draw_rect(Rect2(p, Vector2(264, 420)), Color("1c242c"))
 		var id: String = list[at_]
 		if at_ < 6: ComicBooks.cover(self, Rect2(p + Vector2(62, 14), Vector2(140, 196)), id)
-		else: ComicBooks.toy_flat(self, p + Vector2(132, 196), 2.0, ComicBooks.toy(id))
+		else: ComicBooks.toy_solid(self, p + Vector2(132, 200), 2.0, id, Rect2(p, Vector2(264, 420)))
 		draw_multiline_string(Kit.bold, p + Vector2(14, 240), ComicBooks.title(id), HORIZONTAL_ALIGNMENT_CENTER, 236, 19, 2, UI.TEXT)
 		middle(p + Vector2(132, 318), "$%d" % offer, 44, UI.AMBER if offer <= Purse.cash() else Color("ff8a7a"), Kit.title)
 		middle(p + Vector2(132, 342), "the asking price" if offer == full() else "asking $%d" % full(), 17, UI.DIM)

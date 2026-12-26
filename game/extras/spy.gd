@@ -576,6 +576,7 @@ class Catalog extends Workshop.Paper:
 
 class Notes extends Workshop.Paper:
 	## Three folded notes, on top of a sandwich.
+	var wall: Scenery
 	var chosen := ""
 	var n := 0
 	var no := 0.0
@@ -614,10 +615,15 @@ class Notes extends Workshop.Paper:
 	func _draw() -> void:
 		grow()
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
-		draw_rect(area.grow(18), Color("5a2e24"))
-		for y in 13:
-			for x in 9: draw_rect(Rect2(area.position + Vector2(-14 + x * 104 - (52 if y % 2 else 0), -14 + y * 44), Vector2(98, 38)).intersection(area.grow(14)), Color("8a4a38").lerp(Color("a05a42"), ((x * 7 + y * 3) % 5) / 5.0))
-		draw_rect(Rect2(area.position + Vector2(-2, 78), Vector2(884, 424)), Color("1a1210"))
+		if wall == null:
+			wall = Scenery.new(self, area.size + Vector2(36, 36), area.size.y + 36, {"tilt": 0.0})
+			wall.wall(Color("a4604a"), 2)
+			var z := Vector2(884, 424)
+			var mid := Vector2(18, 96) + z / 2.0
+			wall.panel(Rect2(mid - z / 2.0, z), Color("241814"), 2, 0.04)
+			for q: Array in [[Vector2(0, -z.y / 2.0), Vector2(z.x, 14)], [Vector2(0, z.y / 2.0), Vector2(z.x, 14)], [Vector2(-z.x / 2.0, 0), Vector2(14, z.y)], [Vector2(z.x / 2.0, 0), Vector2(14, z.y)]]:
+				wall.m.soft(wall.wall_at(mid.x + q[0].x, mid.y + q[0].y, 0.12), Vector3(q[1].x / 75.0, q[1].y / 75.0, 0.24), 0.05, Color("8a4e3c"), 2)
+		wall.show(self, area.position - Vector2(18, 18))
 		middle(area.position + Vector2(440, 48), "BEHIND THE BRICK", 34, Color("ffe8c8"), Kit.bold)
 		for i in 3:
 			var r := card(i)

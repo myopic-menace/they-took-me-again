@@ -251,7 +251,7 @@ class Swan extends Turns.Desk:
 
 	func _lake() -> void:
 		lake = Scenery.new(self, R, 0, {"tilt": 50.0})
-		lake.ground(Looker.water(Color("6a90a0")), 19, 4.0)
+		lake.open().ground(Looker.water(Color("6a90a0")), 19, 4.0)
 		weed = Scenery.alone(self, Kit.prop("lilypads"), Vector2(160, 90), {"tilt": 40.0})
 		var c := Color("3e5a4c")
 		var b := Kit.Mesher.new()
@@ -353,7 +353,7 @@ class Jinx extends Turns.Desk:
 
 	func _dock() -> void:
 		dock = Scenery.new(self, Vector2(848, 244), 96, {"sky": Looker.sky(Color("a4bcc4")), "night": Looker.dark()})
-		dock.ground(Looker.water(Color("5a8a9a")), 19)
+		dock.open().ground(Looker.water(Color("5a8a9a")), 19)
 		dock.m.box(dock.floor_at(424, 92), Vector3(11.8, 0.16, 0.5), Looker.ground(Color("5c7a48")), 6)
 		for i in 15: dock.prop("pine", 10 + i * 60, 88, {"s": 0.3 + (i * 5 % 4) * 0.05}, i * 50.0)
 		dock.m.box(dock.floor_at(424, 224) + Vector3(0, 0.06, 0), Vector3(11.8, 0.16, 3.2), Color("6a4c34"))

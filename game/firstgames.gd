@@ -1114,7 +1114,7 @@ class Shot extends Mini:
 
 	func _yard() -> void:
 		yard = Scenery.new(self, Vector2(840, 350), 186.0 if of == "stevebox" else 190.0, {"per": 62.0, "sky": Looker.sky(Color("9acbe0")), "night": Looker.dark()})
-		yard.ground(Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")), 0 if snowy else 6, 4.2 if of == "duckpond" else 1.0)
+		yard.open().ground(Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")), 0 if snowy else 6, 4.2 if of == "duckpond" else 1.0)
 		match of:
 			"duckpond":
 				for i in 8: yard.prop("tree", 30 + i * 118, 112 + (i % 2) * 10, {"n": i, "s": 0.62, "c": Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7).to_html(false)})
@@ -1701,7 +1701,7 @@ class Stairs extends Mini:
 
 	func _field() -> void:
 		field = Scenery.new(self, Vector2(840, 360), 250, {"sky": Looker.sky(Color("f0c0a4"))})
-		field.ground(Looker.ground(Color("7aa84e")), 0 if Looker.white() else 6, 2.0)
+		field.open().ground(Looker.ground(Color("7aa84e")), 0 if Looker.white() else 6, 2.0)
 		field.m.ball(field.far_at(640, 128, 6.0), Vector3(0.6, 0.6, 0.05), Color("ffe2a0"), 0, 0.35)
 		for i in 15: field.m.box(field.floor_at(i * 60, 216) + Vector3(0, 0.3, 0), Vector3(0.1, 0.62, 0.1), Color("8a6a48"), 1)
 		for y: float in [0.22, 0.46]: field.m.box(field.floor_at(420, 216) + Vector3(0, y, 0), Vector3(11.4, 0.08, 0.05), Color("9a7a54"), 1)
@@ -1962,8 +1962,8 @@ class Numberplate extends Mini:
 		frame("WHAT MRS. HENDERSHOT SAW", "%s picks a letter and changes it. %s says it out loud." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position + Vector2(20, 60)
 		var ink := Color("2a2a30")
-		draw_rect(Rect2(a, Vector2(840, 256)), Color("7a5a48"))
-		for i in 6: draw_line(a + Vector2(0, 20 + i * 44), a + Vector2(840, 26 + i * 44), Color("6e5040"), 2)
+		Solid.table(self, Rect2(a, Vector2(840, 256)), Color("8a6248"))
+		for q: Rect2 in [Rect2(11, 13, 270, 214), Rect2(298, 14, 252, 214), Rect2(574, 26, 246, 184)]: Solid.sheet(self, Rect2(a + q.position, q.size), Color("f6f2e8"))
 		# the photo: there's a gnome in it
 		var p := Rect2(a + Vector2(20, 22), Vector2(252, 196))
 		draw_rect(p.grow(9), Color("f6f2e8"))
@@ -2089,7 +2089,7 @@ class Envelopes extends Mini:
 	func _yard() -> void:
 		var snow := Looker.white()
 		yard = Scenery.new(self, Vector2(840, 366), 70, {"per": 48.0, "sky": Looker.sky(Color("8ec0dc")), "night": Looker.dark()})
-		yard.ground(Looker.ground(Color("74a452")), 0 if snow else 6, 2.0)
+		yard.open().ground(Looker.ground(Color("74a452")), 0 if snow else 6, 2.0)
 		yard.m.box(yard.floor_at(425, 98) + Vector3(0, 0.01, 0), Vector3(16.6, 0.05, 0.9), Color("cfc4ac").lerp(Color("e6edf4"), 0.4 if snow else 0.0), 13) # the path, from the front door
 		var h := yard.floor_at(764, 86)
 		yard.m.box(h + Vector3(0, 1.5, -0.8), Vector3(2.9, 3.0, 1.6), Color("e8dcc0"), 9).box(h + Vector3(0, 0.62, 0.02), Vector3(0.75, 1.3, 0.06), Color("6a4030"), 1)
@@ -2552,12 +2552,12 @@ class Likeness extends Mini:
 	func _draw() -> void:
 		frame("HAVE YOU SEEN THIS FRIEND?", "%s tries one. %s keeps it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("5a4632"))
-		draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
+		Solid.table(self, Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("7a5a40"))
+		Solid.sheet(self, Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
 		_face(a + Vector2(192, 214))
 		draw_rect(Rect2(a + Vector2(44, 368), Vector2(296, 46)), Color("f6f0de"))
 		middle(a + Vector2(192, 400), "1989. DO NOT APPROACH. SAY HI.", 20, Color("3a3428"), Kit.bold)
-		draw_rect(Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
+		Solid.sheet(self, Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
 		text(a + Vector2(384, 108), SAID[n][0], 28, Color("3a3020"), Kit.bold)
 		text(a + Vector2(384, 134), "In her own words:", 19, Color("6a5a44"))
 		draw_multiline_string(Kit.hand, a + Vector2(384, 178), "\"%s\"" % SAID[n][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 29, 4, Color("2a3a7a"))

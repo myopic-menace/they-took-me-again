@@ -358,7 +358,7 @@ class Cups extends Mini:
 
 	func _woods() -> void:
 		woods = Scenery.new(self, Vector2(800, 410), 252, {"sky": Color("141c26"), "night": true, "dim": 0.8})
-		woods.ground(Color("7a5a40"), 1)
+		woods.open().ground(Color("7a5a40"), 1)
 		woods.m.box(Vector3(0, -0.12, -0.02), Vector3(11.0, 0.24, 0.06), Color("8a6a4c"), 1)
 		woods.m.box(Vector3(0, -1.4, -6.0), Vector3(24, 0.1, 9.0), Color("2c3c28"), 6)
 		for i in 12: woods.put(Kit.prop("pine", {"s": 0.8 + (i * 53 % 7) * 0.05}), Vector3(i * 1.05 - 5.8, -1.4, -5.0 - i % 3), i * 50.0)

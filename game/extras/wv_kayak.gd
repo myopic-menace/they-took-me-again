@@ -272,7 +272,7 @@ class River extends Mini:
 		tiles.oar = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.5, 0.2, 0), Vector3(0.5, 0.2, 0), 0.026, Color("d8b070")).ball(Vector3(-0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).ball(Vector3(0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).done()), Vector2(130, 70), {"tilt": 0.0})
 
 	func _draw() -> void:
-		frame(row[0], "%s %s: paddle   %s: leave" % [Controls.key("left"), Controls.key("right"), Controls.key("back")])
+		frame(row[0], "%s: paddle   %s: leave" % [Controls.sides(), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 426))
 		var real := clampf(at.y / 900.0, 0.0, 1.0) # how far he's stopped seeing the floor
 		if tiles.is_empty(): _tiles()

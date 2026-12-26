@@ -17,8 +17,10 @@ static var told := {} # complaints that have been made already
 static var _at := {} # what draw_set_transform said last, for each
 
 
-static func t(c: CanvasItem, at: Vector2, turn := 0.0, k := Vector2.ONE) -> void:
+## A Solid takes the same calls, and makes a thing of them. There are no words in it to look at, and nothing's painted over.
+static func t(c: Object, at: Vector2, turn := 0.0, k := Vector2.ONE) -> void:
 	c.draw_set_transform(at, turn, k)
+	if c is Solid: return
 	if _off(): return
 	_fresh(c)
 	_at[c.get_instance_id()] = Transform2D(turn, k, 0.0, at)
@@ -226,7 +228,8 @@ static func _lay(c: CanvasItem, r: Rect2, col: Variant, round_ := false) -> void
 		if q_[0] == c and where.encloses(q_[2]): q_[8] = true
 
 
-static func r(c: CanvasItem, at: Rect2, col: Color, full := true, w := -1.0, soft := false) -> void:
+static func r(c: Object, at: Rect2, col: Color, full := true, w := -1.0, soft := false) -> void:
+	if c is Solid: return c.draw_rect(at, col, full, w if w > 0.0 else 2.0)
 	c.draw_rect(at, col, full, w, soft)
 	if full: _lay(c, at, col)
 
@@ -241,12 +244,14 @@ static func q(c: CanvasItem, pic: Texture2D, at: Rect2, part: Rect2, col := Colo
 	_lay(c, at, null)
 
 
-static func o(c: CanvasItem, at: Vector2, k: float, col: Color, full := true, w := -1.0, soft := false) -> void:
+static func o(c: Object, at: Vector2, k: float, col: Color, full := true, w := -1.0, soft := false) -> void:
+	if c is Solid: return c.draw_circle(at, k, col)
 	c.draw_circle(at, k, col, full, w, soft)
 	if full: _lay(c, Rect2(at - Vector2(k, k), Vector2(k, k) * 2.0), col, true)
 
 
-static func g(c: CanvasItem, l: PackedVector2Array, col: Color, uv := PackedVector2Array(), pic: Texture2D = null) -> void:
+static func g(c: Object, l: PackedVector2Array, col: Color, uv := PackedVector2Array(), pic: Texture2D = null) -> void:
+	if c is Solid: return c.draw_colored_polygon(l, col)
 	c.draw_colored_polygon(l, col, uv, pic)
 	var box := Rect2(l[0], Vector2.ZERO)
 	for v: Vector2 in l: box = box.expand(v)

@@ -632,7 +632,7 @@ class Catch extends Mini:
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 420))
 		if main_ == null:
 			main_ = Scenery.new(self, r.size, 344, {"sky": Looker.sky(Color("8ab8d8")), "night": Looker.dark()})
-			main_.ground(Looker.ground(Color("a8a498"), 0.7), 13, 0.3)
+			main_.open().ground(Looker.ground(Color("a8a498"), 0.7), 13, 0.3)
 			for i in 5: main_.put(Scenery.shop(2.16, 2.3 + (i % 2) * 0.45, [Color("a87858"), Color("8a9aa8"), Color("c8b080")][i % 3], [Color("a8443a"), Color("3a6a8a"), Color("4a7a5a"), Color("c8923a"), Color("7a4a6a")][i], Looker.dark()), main_.floor_at(78 + i * 169, 350))
 			for x: float in [163.0, 669.0]: main_.prop("lamppost", x, 372)
 		main_.show(self, r.position)

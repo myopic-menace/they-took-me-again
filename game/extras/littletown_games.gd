@@ -83,6 +83,7 @@ class Points extends Mini:
 	const C := Vector2(450, 364)
 	const ENDS := [Vector2(700, 118), Vector2(700, 222), Vector2(700, 316), Vector2(700, 420)]
 	var lever := [0, 0, 0] # which way each one is set: 0 up, 1 down
+	var land: Scenery
 	var trains: Array = [] # {to, d, path, was, mind}
 	var sent := 0
 	var right := 0
@@ -186,18 +187,33 @@ class Points extends Mini:
 		get_viewport().set_input_as_handled()
 		throw(i)
 
+	func _land_() -> void:
+		land = Scenery.new(self, Vector2(876, 420), 0, {"tilt": 72.0})
+		land.ground(Color("6f9354"), 6)
+		var on := func(p: Vector2) -> Vector3: return land.floor_at(p.x - 2, p.y - 58)
+		for i in 30: land.m.ball(on.call(Vector2(20 + Looker.speck(i).x * 840, 76 + Looker.speck(i).y * 390)), Vector3(0.12 + 0.08 * (i % 3), 0.12, 0.12), Color("587d40"), 20)
+		var lines := [[Vector2(2, 268), A], [A, B], [A, C], [B, ENDS[0]], [B, ENDS[1]], [C, ENDS[2]], [C, ENDS[3]]]
+		for e: Vector2 in ENDS: lines.append([e, e + Vector2(176, 0)])
+		for l: Array in lines:
+			var n: Vector2 = (l[1] - l[0]).normalized()
+			var u := n.orthogonal()
+			land.m.bar(on.call(l[0]), on.call(l[1]), 0.2, Color("9a9080"), 12, 0, 8)
+			for i in int(l[0].distance_to(l[1]) / 15.0): land.m.bar(on.call(l[0] + n * (i * 15 + 6) + u * 13) + Vector3(0, 0.2, 0), on.call(l[0] + n * (i * 15 + 6) - u * 13) + Vector3(0, 0.2, 0), 0.04, Color("6a4e36"), 0, 0, 6)
+			for z: float in [-7.0, 7.0]: land.m.bar(on.call(l[0] + u * z) + Vector3(0, 0.27, 0), on.call(l[1] + u * z) + Vector3(0, 0.27, 0), 0.022, Color("d0d4d8"), 0, 0, 6)
+
+	func _car(k: Solid, c: Color, first: bool) -> void:
+		k.deep = 22.0
+		k.draw_rect(Rect2(-13, -11, 26, 22), c)
+		k.deep = 9.0
+		k.draw_rect(Rect2(-9, -8, 13 if first else 18, 16), c.lightened(0.25) if not first else Color("2a2a32"))
+		if first: k.draw_circle(Vector2(8, 0), 7.5, Color("2a2a32"))
+
 	func _draw() -> void:
 		frame("THE SIGNAL BOX", "Left, up and down: the three levers. Send each train to its own color.")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5f8248"))
-		for i in 26: draw_circle(a + Vector2(30 + (i * 137) % 830, 80 + (i * 71) % 380), 9 + i % 7, Color("52743e"))
+		if land == null: _land_()
+		land.show(self, a + Vector2(2, 58))
 		for q2: Array in [[Vector2(110, 160), 0, "c86a4a"], [Vector2(320, 110), 1, "d8b04a"], [Vector2(330, 460), 0, "8ab0c0"], [Vector2(130, 440), 2, "4a8a3a"], [Vector2(590, 280), 3, "c8c8d0"], [Vector2(210, 120), 2, "4a8a3a"]]: LittleGames.little(self, a + q2[0], 0.8, {"kind": q2[1], "col": q2[2]})
-		var lines := [[Vector2(2, 268), A, -1, 0], [A, B, 0, 0], [A, C, 0, 1], [B, ENDS[0], 1, 0], [B, ENDS[1], 1, 1], [C, ENDS[2], 2, 0], [C, ENDS[3], 2, 1]]
-		for e: Vector2 in ENDS: lines.append([e, e + Vector2(174, 0), -1, 0])
-		for l: Array in lines:
-			var n: Vector2 = (l[1] - l[0]).normalized()
-			for i in int(l[0].distance_to(l[1]) / 15.0): draw_line(a + l[0] + n * (i * 15 + 6) + n.orthogonal() * 12, a + l[0] + n * (i * 15 + 6) - n.orthogonal() * 12, Color("6a4e36"), 5)
-			for z: float in [-7.0, 7.0]: draw_line(a + l[0] + n.orthogonal() * z, a + l[1] + n.orthogonal() * z, Color("b8bcc0"), 3)
 		for i in 3: # and which way each one goes
 			var p: Vector2 = [A, B, C][i]
 			var to: Vector2 = [[B, C], [ENDS[0], ENDS[1]], [ENDS[2], ENDS[3]]][i][lever[i]]
@@ -214,10 +230,7 @@ class Points extends Mini:
 			for k in 3:
 				var p: Vector2 = a + r.at - r.dir * k * 27
 				if p.x < a.x + 14 or p.x > a.x + 866: continue
-				draw_set_transform(p, r.dir.angle(), Vector2.ONE)
-				draw_rect(Rect2(-12, -11, 24, 22), c if k == 0 else c.darkened(0.12 * k)); draw_rect(Rect2(-12, -11, 24, 22), Color("16161a"), false, 2)
-				if k == 0: draw_circle(Vector2(6, 0), 5, Color("16161a"))
-				draw_set_transform(Vector2.ZERO)
+				Solid.turned(self, "car %s %d" % [WHERE[r.to][1], k], p + Vector2(0, -5), r.dir.angle(), 1.0, _car.bind(c.darkened(0.12 * k), k == 0), Rect2(a + Vector2(2, 58), Vector2(876, 420)), {"size": Vector2(130, 70), "low": 30.0, "yaw": 0.0, "pitch": 0.0})
 			if r.at.x < 690: middle(a + r.at + Vector2(0, -20), WHERE[r.to][0][0] if r.get("changed", 0.0) <= 0.0 else "\"Actually...\"", 22, Color("fffbe8"), Kit.bold)
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 96), said, RED, 22)
 		var w := "Sent right: %d" % right + ("   Lives: %d" % maxi(3 - wrong, 0) if forever() else " of %d" % int(q[0]))
@@ -230,6 +243,7 @@ class Tweezers extends Mini:
 	## Pete's people, one at a time, with a steady hand. His isn't.
 	const WHO := [["A man who's missed his bus", "4a6a9a", "He's STILL missed it."], ["A lady with a very small dog", "c85a7a", "I can't find the dog. I'm BREATHING on something."], ["The sheriff, not looking", "8a7a4a", "Facing the wrong way. That's just accurate."], ["A kid with a balloon", "e8b03a", "He's holding a pinhead. He's thrilled."], ["A man on a ladder", "5a8a5a", "What's he looking AT up there?"], ["A bride", "f0ece4", "She's been getting married since 1988."], ["Somebody's uncle", "a8583a", "There's always one."]]
 	var i := 0
+	var land: Scenery
 	var at_ := Vector2.ZERO
 	var v := Vector2.ZERO
 	var mark := Vector2.ZERO
@@ -307,10 +321,15 @@ class Tweezers extends Mini:
 	func _draw() -> void:
 		frame("PETE'S PEOPLE", "Tweezers to the spot. Hold %s to hold my breath. %s to let go." % [Controls.key("run"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("8a9a6a")); draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 160)), Color("a8c4cc"))
+		if land == null:
+			land = Scenery.new(self, Vector2(876, 420), 160, {"tilt": 40.0, "sky": Color("a8c4cc")})
+			land.ground(Color("86a062"), 6)
+			for q: Array in [[199.0, 34.0, "c8c0b0", 13, 0.05], [320.0, 44.0, "66666c", 7, 0.03]]: land.m.box(land.floor_at(438, q[0]) + Vector3(0, q[4] / 2.0, 0), Vector3(12, q[4], q[1] / 75.0 / sin(deg_to_rad(40.0))), Color(q[2]), q[3])
+			for k in 11: land.m.box(land.floor_at(42 + k * 80, 320) + Vector3(0, 0.04, 0), Vector3(0.53, 0.02, 0.1), Color("e8dcb0"))
+			for k in 14: land.m.ball(land.floor_at(20 + k * 66, 392 - (k % 3) * 22), Vector3(0.12, 0.1, 0.12), Color("6a8a4a"), 20)
+			for k in 9: land.m.ball(land.far_at(40 + k * 100, 150, 1.0), Vector3(0.9, 0.42 + 0.12 * (k % 3), 0.4), Color("7a9a88"), 20)
+		land.show(self, a + Vector2(2, 58))
 		for k in 9: LittleGames.little(self, a + Vector2(56 + k * 96, 236), 1.15, {"kind": [0, 1, 0, 2, 1, 0, 3, 0, 2][k], "col": ["c86a4a", "d8b04a", "8ab0c0", "4a8a3a", "b87aa0", "e0d8c0", "b8c0c8", "7a9a8a", "4a8a3a"][k], "lit": k % 3 == 0})
-		draw_rect(Rect2(a + Vector2(2, 240), Vector2(876, 34)), Color("c8c0b0")); draw_rect(Rect2(a + Vector2(2, 356), Vector2(876, 44)), Color("5a5a5e"))
-		for k in 11: draw_rect(Rect2(a + Vector2(24 + k * 80, 375), Vector2(40, 5)), Color("e8dcb0"))
 		for q: Array in put: LittleGames.tiny(self, a + q[0], 1.15, Color(WHO[q[2] % WHO.size()][1]), false, 0.0 if q[1] >= 0.8 else 0.35 if q[1] > 0.0 else 1.5)
 		if i < many() and rest <= 0.0:
 			var c := UI.GREEN.lerp(RED, 1.0 - glue)
@@ -318,7 +337,11 @@ class Tweezers extends Mini:
 			draw_arc(a + mark, 46, -PI / 2, -PI / 2 + TAU * glue, 30, c, 5)
 			var p := a + at_ + shake()
 			LittleGames.tiny(self, p, 1.3, Color(WHO[i % WHO.size()][1]))
-			for z: float in [-1.0, 1.0]: draw_line(p + Vector2(z * 9, -44), p + Vector2(44 + z * 14, -128), Color("d0d4d8"), 6)
+			Solid.stand(self, "tweezers", p, 1.0, func(k: Solid) -> void:
+				k.deep = 8.0
+				for z: float in [-1.0, 1.0]:
+					k.draw_line(Vector2(z * 9, -44), Vector2(34 + z * 13, -106), Color("c4c8ce"), 6)
+					k.draw_line(Vector2(34 + z * 13, -106), Vector2(52, -140), Color("d8dce2"), 8), {"size": Vector2(170, 160), "clip": Rect2(a + Vector2(2, 58), Vector2(876, 420))})
 			draw_circle(p, 3, Color.WHITE)
 			middle(a + Vector2(440, 92), "%d of %d: %s" % [i + 1, many(), WHO[i % WHO.size()][0]], 23, Color("20282a"), Kit.bold)
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 142), said, said_col, 23)
@@ -436,7 +459,7 @@ class Changed extends Mini:
 		var a := area.position
 		for side in 2:
 			var r := Rect2(a + Vector2(14 + side * 440, 70), Vector2(412, 392))
-			draw_rect(r, Color("f0ece0") if side == 0 else Color("4a4238")); draw_rect(r.grow(-9), Color("8a9a6a") if side else Color("949a78"))
+			Solid.table(self, r.grow(2), Color("86a062") if side else Color("98a27a"), 6, Color("7a5a3c") if side else Color("f0ece0"), 11.0)
 			middle(r.position + Vector2(206, 34), ["LAST WEEK", "NOW"][side], 23, Color("16201a"), Kit.bold)
 			for i in W * H:
 				var p := spot(side, i)
@@ -459,6 +482,7 @@ class Cat extends Mini:
 	const WALK := [["1", Vector2(515, 199)], ["2", Vector2(271, 333)], ["3", Vector2(759, 420)]] # he likes to go the same way round
 	const CRUSH := ["There goes the bank.", "That was somebody's porch.", "He's sitting on the library.", "Evacuate MAIN STREET!", "The insurance won't cover cat."]
 	var homes: Array = [] # {at, d, flat}
+	var land: Scenery
 	var dot := Vector2(190, 199)
 	var cats: Array = [] # {at, v, mood, pounce, c, home}
 	var lost := 0
@@ -540,13 +564,40 @@ class Cat extends Mini:
 			said_t = 2.0
 			end(0.2, 1.8)
 
+	func _land_() -> void:
+		land = Scenery.new(self, Vector2(876, 420), 0, {"tilt": 62.0})
+		land.ground(Color("7a9a58"), 6)
+		for i in 60: land.m.ball(land.floor_at(Looker.speck(i).x * 876, Looker.speck(i).y * 420), Vector3(0.05, 0.04, 0.05), Color("638548"), 20, 0, 4, 6)
+		for x in 6: _road(Rect2(134 + x * 122, 0, 26, 420))
+		for y in 2: _road(Rect2(0, 128 + y * 134, 876, 26))
+		var at := land.floor_at(HOME.x - 2, HOME.y - 58) # his basket
+		land.m.cyl(at, 0.62, 0.62, 0.08, Color("8a6440"), 15, 0, 28).ball(at + Vector3(0, 0.1, 0), Vector3(0.52, 0.08, 0.52), Color("d8b888"), 15)
+		for i in 24: land.m.bar(at + Vector3(cos(i * TAU / 24.0), 0.12, sin(i * TAU / 24.0)) * Vector3(0.62, 1, 0.62), at + Vector3(cos((i + 1.2) * TAU / 24.0), 0.12, sin((i + 1.2) * TAU / 24.0)) * Vector3(0.62, 1, 0.62), 0.13, Color("a87c50") if i % 2 else Color("946a42"), 15, 0, 9)
+
+	func _road(r: Rect2) -> void:
+		var from := land.floor_at(r.position.x, r.position.y)
+		var to := land.floor_at(r.end.x, r.end.y)
+		land.m.box((from + to) / 2.0 + Vector3(0, 0.015, 0), Vector3(to.x - from.x, 0.03, to.z - from.z), Color("84827c"), 7)
+
+	func _bus(k: Solid, z: Vector2, c: Color) -> void:
+		k.deep = 24.0
+		k.draw_rect(Rect2(-z / 2.0, z), c)
+		k.deep = 8.0
+		k.draw_rect(Rect2(-z / 2.0 + Vector2(5, 5), z - Vector2(10, 10)), Color("e8f0f4"))
+
+	func _rubble(k: Solid, d: Dictionary) -> void:
+		for i in 9:
+			var q := Looker.speck(i + 3)
+			k.draw_set_transform(Vector2(-28 + q.x * 56, -4 - q.y * 12), q.x * 3.0)
+			k.draw_rect(Rect2(-9, -5, 18, 10), [Color(d.col).darkened(0.2), Color(d.roof), Color("d8d0c0")][i % 3])
+		k.draw_set_transform(Vector2.ZERO)
+
 	func _draw() -> void:
 		frame("A WEATHER EVENT", "He follows the red dot. 1, 2, 3, then his basket, AROUND the houses.")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("6f8a52"))
-		for x in 6: draw_rect(Rect2(a + Vector2(136 + x * 122, 58), Vector2(26, 420)), Color("7c7a74"))
-		for y in 2: draw_rect(Rect2(a + Vector2(2, 186 + y * 134), Vector2(876, 26)), Color("7c7a74"))
-		draw_circle(a + HOME, 50, Color("8a6440")); draw_circle(a + HOME, 38, Color("c8a878")); middle(a + HOME + Vector2(0, -60), "HIS BASKET", 19, Color("16201a"), Kit.bold)
+		if land == null: _land_()
+		land.show(self, a + Vector2(2, 58))
+		middle(a + HOME + Vector2(0, -60), "HIS BASKET", 19, Color("16201a"), Kit.bold)
 		var first: int = cats.map(func(c: Dictionary) -> int: return c.been).min()
 		for i in WALK.size(): # where he likes to go
 			var q: Vector2 = a + WALK[i][1]
@@ -555,12 +606,10 @@ class Cat extends Mini:
 		if first >= WALK.size(): draw_arc(a + HOME, 54 + sin(t * 6) * 4, 0, TAU, 30, UI.AMBER, 6)
 		for b: Dictionary in buses:
 			var r := Rect2(a + b.at - (Vector2(26, 11) if b.v.y == 0.0 else Vector2(11, 26)), Vector2(52, 22) if b.v.y == 0.0 else Vector2(22, 52))
-			draw_rect(r, Color(b.c)); draw_rect(r.grow(-6), Color("e8f0f4")); draw_rect(r, Color("16161a"), false, 2)
+			Solid.piece(self, "bus %s %d" % [b.c, int(r.size.x)], r.get_center(), r.size / 2.0, _bus.bind(r.size, Color(b.c)), {"pitch": 16.0})
 		for h: Dictionary in homes:
 			if h.flat:
-				draw_set_transform(a + h.at, 0.2, Vector2(1.0, 0.35))
-				draw_circle(Vector2.ZERO, 32, Color(h.d.col).darkened(0.3)); draw_rect(Rect2(-26, -14, 40, 22), Color(h.d.roof))
-				draw_set_transform(Vector2.ZERO)
+				Solid.stand(self, "flat %s %s" % [h.d.col, h.d.roof], a + h.at + Vector2(0, 22), 1.0, _rubble.bind(h.d), {"pitch": 24.0})
 			else: LittleGames.little(self, a + h.at + Vector2(0, 26), 0.8, h.d)
 		for c: Dictionary in cats: _cat(a + c.at, c)
 		var glow := 7.0 + sin(t * 18.0) * 1.5
@@ -570,19 +619,27 @@ class Cat extends Mini:
 
 	func _cat(p: Vector2, c: Dictionary) -> void:
 		var f := -1.0 if c.v.x < -8 else 1.0
-		var k := Color(c.c)
-		var run := sin(t * 14.0) * clampf(c.v.length() / 120.0, 0, 1)
-		draw_circle(p + Vector2(0, 26), 34, Color(0, 0, 0, 0.15))
-		draw_polyline(PackedVector2Array([p + Vector2(-36 * f, 4), p + Vector2(-58 * f, -10), p + Vector2(-62 * f, -34 + sin(t * 4) * 8)]), k.darkened(0.12), 11)
-		for z: float in [-24.0, -12.0, 14.0, 26.0]: draw_line(p + Vector2(z, 8), p + Vector2(z + run * 9 * (1 if int(z) % 4 == 0 else -1), 32), k.darkened(0.1), 10)
-		draw_set_transform(p, 0.0, Vector2(1.0, 0.6)); draw_circle(Vector2.ZERO, 40, k); draw_set_transform(Vector2.ZERO)
-		for i in 3: draw_line(p + Vector2(-20 + i * 13, -22), p + Vector2(-20 + i * 13, -5), k.darkened(0.3), 5)
+		var step := roundi(sin(t * 14.0) * clampf(c.v.length() / 120.0, 0, 1) * 2.0)
 		var h := p + Vector2(38 * f, -20)
-		for z: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([h + Vector2(z * 19, -8), h + Vector2(z * 17, -34), h + Vector2(z * 3, -17)]), k)
-		draw_circle(h, 21, k)
-		for z: float in [-7.0, 8.0]: draw_circle(h + Vector2(z + 2 * f, -3), 5, Color("f0e060")); draw_circle(h + Vector2(z + 3 * f, -3), 2.5, Color("16161a"))
-		draw_circle(h + Vector2(4 * f, 5), 3, Color("d87a7a"))
+		draw_set_transform(p + Vector2(0, 32), 0.0, Vector2(1.0, 0.3))
+		draw_circle(Vector2.ZERO, 44, Color(0, 0, 0, 0.2))
+		draw_set_transform(Vector2.ZERO)
+		Solid.stand(self, "cat %s %d %d %d" % [c.c, int(f), step, roundi(sin(t * 4.0))], p + Vector2(0, 36), 1.0, _puss.bind(Color(c.c), f, step * 0.5, roundf(sin(t * 4.0)) * 8.0), {"size": Vector2(170, 120), "yaw": 0.0, "pitch": 12.0, "clip": Rect2(area.position + Vector2(2, 58), Vector2(876, 420))})
 		if c.wait > 0.0: shout(Vector2(h.x, maxf(h.y - 44, area.position.y + 88)), "?", 28, UI.TEXT, Kit.bold)
+
+	func _puss(s_: Solid, k: Color, f: float, run: float, tail: float) -> void:
+		var p := Vector2(0, -36)
+		var h := p + Vector2(38 * f, -20)
+		s_.deep = 34.0
+		s_.draw_line(p + Vector2(-34 * f, 4), p + Vector2(-58 * f, -10), k.darkened(0.12), 12)
+		s_.draw_line(p + Vector2(-58 * f, -10), p + Vector2(-62 * f, -34 + tail), k.darkened(0.12), 11)
+		for z: float in [-24.0, -12.0, 14.0, 26.0]: s_.draw_line(p + Vector2(z, 8), p + Vector2(z + run * 9 * (1 if int(z) % 4 == 0 else -1), 32), k.darkened(0.1), 10)
+		s_.draw_set_transform(p, 0.0, Vector2(1.0, 0.6)); s_.draw_circle(Vector2.ZERO, 40, k); s_.draw_set_transform(Vector2.ZERO)
+		for i in 3: s_.draw_line(p + Vector2(-20 + i * 13, -22), p + Vector2(-20 + i * 13, -5), k.darkened(0.3), 5)
+		for z: float in [-1.0, 1.0]: s_.draw_colored_polygon(PackedVector2Array([h + Vector2(z * 19, -8), h + Vector2(z * 17, -34), h + Vector2(z * 3, -17)]), k)
+		s_.draw_circle(h, 21, k)
+		for z: float in [-7.0, 8.0]: s_.draw_circle(h + Vector2(z + 2 * f, -3), 5, Color("f0e060")); s_.draw_circle(h + Vector2(z + 3 * f, -3), 2.5, Color("16161a"))
+		s_.draw_circle(h + Vector2(4 * f, 5), 3, Color("d87a7a"))
 
 
 # ================================================================ the 4:15

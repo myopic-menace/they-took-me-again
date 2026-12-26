@@ -425,7 +425,7 @@ class Behind extends Mini:
 
 	func _square() -> void:
 		square = Scenery.new(self, Vector2(832, 346), 0, {"tilt": 60.0})
-		square.ground(Looker.ground(Color("9a968a"), 0.6), 13, 2.0)
+		square.open().ground(Looker.ground(Color("9a968a"), 0.6), 13, 2.0)
 		for y in 5: square.m.box(square.floor_at(416, 8 + y * 82) + Vector3(0, 0.005, 0), Vector3(12, 0.03, 0.05), Color("7a766c"))
 		for x in 11: square.m.box(square.floor_at(20 + x * 79, 173) + Vector3(0, 0.005, 0), Vector3(0.05, 0.03, 6.0), Color("7a766c"))
 		square.prop("bench", 40, 176, {"c": PAINT.to_html(false)}, 90)

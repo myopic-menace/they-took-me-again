@@ -93,9 +93,13 @@ class Print extends Mini:
 	func _draw() -> void:
 		frame("A FOOTPRINT, IN THE FLOUR", "%s: look. %s: that shoe made it. %s" % [Controls.key("move"), Controls.key("use"), "One more go." if tries == 1 else ""])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("4a3428"))
-		draw_rect(Rect2(a + Vector2(24, 84), Vector2(250, 330)), PAPER.darkened(0.08))
-		for i in 40: draw_circle(a + Vector2(34 + (i * 61) % 230, 94 + (i * 97) % 310), 3 + i % 5, PAPER)
+		Solid.table(self, Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5e4232"))
+		for i in 34: # it went everywhere
+			var out := Vector2.from_angle(i * TAU / 34.0) * Vector2(126, 164)
+			draw_circle(a + Vector2(149, 249) + out * (0.86 + 0.12 * Looker.speck(i).x), 13 + 10 * Looker.speck(i + 50).x, PAPER.darkened(0.1))
+			draw_circle(a + Vector2(149, 249) + out * (1.02 + 0.1 * Looker.speck(i + 90).x), 1.5 + 2.5 * Looker.speck(i + 20).x, PAPER.darkened(0.16))
+		Net.Pic._oval(self, a + Vector2(149, 249), Vector2(116, 152), PAPER.darkened(0.06))
+		for i in 60: draw_circle(a + Vector2(149, 249) + Vector2.from_angle(Looker.speck(i).x * TAU) * Vector2(112, 148) * sqrt(Looker.speck(i + 70).x), 2 + 4 * Looker.speck(i + 9).x, PAPER)
 		shoe(a + Vector2(149, 249), made[right], 33.0, seen, Color("6a5a4a"))
 		for k in 4:
 			var r := box(k)
@@ -161,7 +165,8 @@ class Pulse extends Mini:
 	func _draw() -> void:
 		frame("THE MACHINE", "%s on the DOUBLE bumps, on the line. Leave the single ones." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("20302c"))
+		Solid.table(self, Rect2(a + Vector2(2, 58), Vector2(876, 424)), Color("34504a"), 0, Color("5a7a70"), 13.0)
+		for k in 2: Solid.piece(self, "roll", a + Vector2(440, 204 + k * 212), Vector2(420, 9), func(c: Solid) -> void: c.draw_line(Vector2(-412, 0), Vector2(412, 0), Color("a8b0b4"), 11.0))
 		var p := Rect2(a + Vector2(24, 210), Vector2(832, 200))
 		draw_rect(p, PAPER)
 		for i in 17: draw_line(p.position + Vector2(fposmod(i * 52.0 - t * 208.0, 832.0), 0), p.position + Vector2(fposmod(i * 52.0 - t * 208.0, 832.0), 200), Color("d8c8a8"), 1)

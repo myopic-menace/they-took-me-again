@@ -1143,7 +1143,7 @@ class Balance extends Mini:
 			thing = Scenery.alone(self, Kit.show(b.done()), Vector2(440, 400))
 		else:
 			back_ = Scenery.new(self, Vector2(832, 398), 400, {"sky": Looker.sky(Color("7aa0c8")), "tilt": 14.0})
-			back_.ground(Looker.ground(Color("a8a294")), 13)
+			back_.open().ground(Looker.ground(Color("a8a294")), 13)
 			for i in 6: back_.put(Scenery.shop(1.7, 1.1 + ((i * 47) % 80) / 60.0, [Color("a8705a"), Color("9a9080"), Color("8a9a8a"), Color("b08a68")][i % 4], [Color("c84a3a"), Color("3a7a5a"), Color("4a6a9a")][i % 3]), back_.floor_at(70 + i * 140, 396))
 			b.box(Vector3(0, 1.55, 0), Vector3(1.0, 0.12, 6.0), Color("a87848"), 17).box(Vector3(0, 1.5, 0.0), Vector3(1.0, 0.1, 1.0), Color("8a6440"), 1)
 			for x: float in [-0.42, 0.42]: b.bar(Vector3(x, -2.0, 0), Vector3(x, 1.5, 0), 0.06, Color("8a9298"))
@@ -1180,6 +1180,8 @@ class Dig extends Mini:
 	const JUNK := ["A stick.", "Another stick.", "One shoe. It's the Sheriff's.", "A ball. THE ball?", "The remote.", "A hot dog. It's been THROUGH things.", "More dirt. It's good dirt.", "A sock. A LEFT sock.", "A bone. I'm putting that back.", "A smaller hole."]
 	var goal := Vector2i.ZERO
 	var me := Vector2i(3, 1)
+	var soil: Scenery
+	var hole: Scenery
 	var dug := {}
 	var said := "It's in here somewhere. The further off it is, the colder it smells."
 	var held := 0.0
@@ -1224,17 +1226,35 @@ class Dig extends Mini:
 
 	func _draw() -> void:
 		frame("THE ARCHIVE", "%s: sniff about      %s: dig" % [Controls.key("move"), Controls.key("use")])
+		if soil == null:
+			soil = Scenery.new(self, Vector2(772, 376), 0, {"tilt": 62.0})
+			soil.open().ground(Color("7a5a3c"), 12)
+			for i in 90: # clods
+				var q := Looker.speck(i)
+				soil.m.ball(soil.floor_at(q.x * 772, q.y * 376), Vector3(0.05 + 0.07 * Looker.speck(i + 200).x, 0.05, 0.07), Color("8a6848").darkened(0.25 * Looker.speck(i + 300).x), 12, 0, 4, 8)
+			for i in 40: soil.m.box(soil.floor_at(Looker.speck(i + 400).x * 772, [4.0, 372.0][i % 2]) + Vector3(0, 0.08, 0), Vector3(0.05, 0.16 + 0.1 * Looker.speck(i).x, 0.05), Color("6a8a42"))
+		soil.show(self, area.position + Vector2(52, 60))
 		for i in W * H:
 			var p := Vector2i(i % W, i / W)
 			var r := at_(p)
-			draw_rect(r, Color("6a4e34").darkened(((i * 7) % 5) * 0.03))
 			if dug.has(p):
-				draw_circle(r.get_center(), 32, Color("2a1c12"))
+				if hole == null:
+					var m := Kit.Mesher.new()
+					m.cyl(Vector3.ZERO, 0.46, 0.46, 0.02, Color("2a1c12"), 0, 0, 24)
+					for k in 13: m.ball(Vector3(cos(k * TAU / 13.0) * 0.48, 0.03, sin(k * TAU / 13.0) * 0.48), Vector3(0.15, 0.1 + 0.04 * (k % 3), 0.13), Color("8a6644").darkened(0.08 * (k % 2)), 12, 0, 6, 10)
+					var it := Node3D.new()
+					var ring := Kit.show(m.done())
+					ring.position.y = 1.2 # there's as much of it in front as behind
+					it.add_child(ring)
+					hole = Scenery.alone(self, it, Vector2(130, 130), {"tilt": 62.0})
+				hole.stand(self, r.get_center() + Vector2(0, 42))
 				var d: int = dug[p]
 				if d == 0:
-					draw_circle(r.get_center(), 24, Color("4a4a52"))
-					draw_circle(r.get_center(), 15, Color("8a8a92"))
-					draw_circle(r.get_center(), 6, Color("2a2a30"))
+					Solid.stand(self, "reel", r.get_center() + Vector2(0, 22), 1.0, func(k: Solid) -> void:
+						k.disc(Vector2(0, -24), 24, Color("5a5a64"))
+						k.disc(Vector2(0, -24), 16, Color("a0a0aa"))
+						for z in 3: k.disc(Vector2(0, -24) + Vector2.from_angle(z * TAU / 3.0) * 10, 4, Color("2a2a30"))
+						k.disc(Vector2(0, -24), 4, Color("2a2a30")), {"pitch": 34.0})
 				else: middle(r.get_center() + Vector2(0, 10), str(d), 30, [Color("ff7a4a"), Color("ffc05a"), Color("a8d0e0"), Color("7aa0ff")][mini(d - 1, 3)], Kit.bold)
 			if p == me: draw_rect(r.grow(2), UI.GREEN, false, 4.0)
 		middle(Vector2(area.get_center().x, area.position.y + 470), said, 25, UI.TEXT, Kit.hand)

@@ -17,7 +17,8 @@ for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
     s = was = open(f).read()
     for a, b in (("draw_string", "s"), ("draw_multiline_string", "m"), ("draw_set_transform_matrix", "x"), ("draw_set_transform", "t"),
                  ("draw_rect", "r"), ("draw_texture_rect", "p"), ("draw_texture_rect_region", "q"), ("draw_circle", "o"), ("draw_colored_polygon", "g"), ("draw_style_box", "b")):
-        s = re.sub(r"(?<![\w.])%s\(" % a, "Ink.%s(self, " % b, s)
+        if not f.endswith("/solid.gd"): # it has a draw_rect and the rest of its own, and Ink knows
+            s = re.sub(r"(?<![\w.])%s\(" % a, "Ink.%s(self, " % b, s)
         s = re.sub(r"(?<![\w.])([A-Za-z_]\w*)\.%s\(" % a, r"Ink.%s(\1, " % b, s)
     if f.endswith("/mini.gd"):
         s = s.replace("	_clicks()\n	queue_redraw()\n", "	_clicks()\n	queue_redraw()\n	if t > 0.1 and Engine.get_process_frames() % 4 == 0: Ink.look(self, Ink.name_of(self))\n", 1)
@@ -30,6 +31,7 @@ for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
 assert "Ink.look" in open(root + "/mini.gd").read() and all(k in open(root + "/game.gd").read() for k in ("Ink.way_back", "ui.talk", "\"ask\"", "Vector2i(1280, 800)"))
 PY
 HOME=$COPY godot --headless --path "$COPY/game" --import > build/import.log 2>&1
+if grep "Parse Error" build/import.log; then echo "It does not load with Ink in it"; exit 1; fi # or every part of it waits ten minutes for nothing
 part() { # name, options
   local home; home=$(mktemp -d)
   HOME=$home XDG_DATA_HOME=$home timeout "${SECS:-600}" godot --headless --path "$COPY/game" --fixed-fps 30 -- --robot "${@:2}" > "build/text-$1.log" 2>&1

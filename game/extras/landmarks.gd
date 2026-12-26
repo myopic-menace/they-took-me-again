@@ -357,6 +357,8 @@ static func use(s: Story, id: String) -> bool:
 
 ## What the field looks like from up there.
 class View extends Mini:
+	var corn: Scenery
+
 	func _init(opts := {}) -> void:
 		super(opts)
 		page_only = true
@@ -374,12 +376,19 @@ class View extends Mini:
 		var s: Vector2i = Landmarks.FIELD
 		var k := minf((area.size.x - 80.0) / s.x, (area.size.y - 110.0) / s.y)
 		var o := area.position + Vector2((area.size.x - k * s.x) / 2.0, 66)
-		for j in s.y:
-			for i in s.x:
-				var edge := i == 0 or j == 0 or i == s.x - 1 or j >= s.y - 3
-				var n := absi(hash(Vector2i(i, j))) % 5
-				var c := Color("8a7a4c") if edge and not Landmarks.flat(i, j) else Color("d8c078").darkened(n * 0.015) if Landmarks.flat(i, j) else Color("5a7a38").darkened(n * 0.05)
-				draw_rect(Rect2(o + Vector2(i, j) * k, Vector2(k + 0.5, k + 0.5)), c)
+		if corn == null:
+			corn = Scenery.new(self, Vector2(s) * k, 0, {"tilt": 80.0})
+			corn.open().ground(Color("d8c078"), 12)
+			var w := k / 75.0
+			for j in s.y:
+				for i in s.x:
+					if Landmarks.flat(i, j): continue
+					var edge := i == 0 or j == 0 or i == s.x - 1 or j >= s.y - 3
+					var n := absi(hash(Vector2i(i, j))) % 5
+					var at := corn.floor_at((i + 0.5) * k, (j + 0.5) * k)
+					if edge: corn.m.box(at + Vector3(0, 0.03, 0), Vector3(w, 0.06, w * 1.02), Color("8a7a4c"), 6)
+					else: corn.m.box(at + Vector3(0, 0.1, 0), Vector3(w, 0.2, w * 1.02), Color("5a7a38").darkened(n * 0.05), 20).ball(at + Vector3(0, 0.2, 0), Vector3(w * 0.5, 0.05 + 0.02 * n, w * 0.5), Color("6e9044").darkened(n * 0.05), 20, 0, 4, 7)
+		corn.show(self, o)
 
 
 static func robot(g: Game) -> void:
