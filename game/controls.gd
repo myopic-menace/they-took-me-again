@@ -178,10 +178,10 @@ static func tidy(s: String) -> String:
 
 ## What's written on the button that does something.
 static func called(a: String, hand: int) -> String:
-	if a in ["move", "read"] or hand == 1 and button(a, 1) < 0 and AXES.has(a):
+	if a in ["move", "read"] or hand == 1 and AXES.has(a) and (button(a, 1) < 0 or a in ["left", "right", "up", "down"]):
 		if hand == 1:
-			var side := "Right stick" if (a == "move") == bool(picked.get("stick", 0)) else "Left stick"
-			return side + {"near": " up", "farther": " down"}.get(a, "")
+			var side := "Right stick" if (a in ["move", "left", "right", "up", "down"]) == bool(picked.get("stick", 0)) else "Left stick"
+			return side + {"near": " up", "farther": " down", "left": " left", "right": " right", "up": " up", "down": " down"}.get(a, "")
 		if a == "read": return "%s and %s" % [called("near", 0), called("farther", 0)]
 		var l: Array = ["up", "left", "down", "right"].map(func(k: String) -> String: return called(k, 0))
 		return ("" if l.all(func(k: String) -> bool: return k.length() == 1) else " ").join(l)

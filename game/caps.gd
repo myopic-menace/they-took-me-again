@@ -80,7 +80,8 @@ static func _picture(a: String, hand: int) -> Array:
 		return [_box(Rect2(2, 2, w, h - 9), 15) + _box(Rect2(8, h - 4, w - 12, 6), 3) + _words(said, Vector2(2 + w / 2, 2 + (h - 9) / 2), 44), w]
 	if "stick" in said: # which one, with a ring round it, and the ways it goes
 		var ways := [0, 1, 2, 3]
-		if a in ["near", "farther"]: ways = [3 if a == "near" else 1]
+		var one: int = {"near": 3, "farther": 1, "right": 0, "down": 1, "left": 2, "up": 3}.get(a, -1)
+		if one >= 0: ways = [one]
 		elif a == "read": ways = [1, 3]
 		var d := _round(c, h / 2) + _round(c, h / 2 - 5) + _round(c, 21) + _words(said.left(1), c, 32)
 		for k: int in ways:
