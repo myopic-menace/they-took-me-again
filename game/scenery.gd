@@ -10,6 +10,7 @@ extends RefCounted
 ## Something that moves (a door) is put() in as its own thing. After moving it, ask for another picture with again().
 
 const TILT := 20.0 # how far down we're looking, which is what there is of the floor
+const OPEN := 0.02 # how much water glows that hasn't frozen
 const HIGH := 1000.0 # above the world, like all the portraits
 
 var view: SubViewport
@@ -98,7 +99,19 @@ func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
 	var deep := (size.y - edge) / per / sin(deg_to_rad(tilt)) + 0.4
 	_on.set_meta("outside" if pat in [6, 7] else "inside", true)
 	if pat == 6 and Looker.white(): pat = 0 # no grass comes through it
-	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat)
+	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat, OPEN if pat == 19 else 0.0)
+	return self
+
+
+## In winter, ice along a shore, from one dot of the picture to another. The water's only open if it glows by OPEN: snow stays off
+## whatever glows, and the rest of it freezes over as it does in the town (world_paint.gdshaderinc).
+func ice(from: Vector2, to: Vector2, big := 0.6) -> Scenery:
+	if not Looker.white(): return self
+	var n := ceili(from.distance_to(to) / per / big * 1.6) + 1
+	for i in n:
+		var q := Looker.speck(i + int(from.x + from.y))
+		var at := from.lerp(to, (i + q.x * 0.6) / n)
+		m.at(floor_at(at.x, at.y) + Vector3(0, 0.012 + 0.004 * (i % 3), (q.y - 0.5) * big), Vector3(0, q.x * 180.0, 0), Vector3(1, 1, 0.6 + 0.4 * q.y)).cyl(Vector3.ZERO, big * (0.5 + 0.5 * q.y), big * (0.45 + 0.5 * q.y), 0.03, Color("d4e2ea"), 0, 0, 7).at()
 	return self
 
 
