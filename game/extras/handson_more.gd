@@ -9,7 +9,7 @@ class Pies extends HandsOn.Hands:
 	## He's counting. Wanda never stops talking, and some of it's numbers. It can't go wrong: he only has to go back a few.
 	## [where he'd got to, what she says, what it could have been]
 	const CUTS := [[7, "Table SIX, hon! More gravy!", [6, 7, 16]], [16, "That's FOURTEEN dollars, sugar!", [14, 16, 60]], [25, "Order TWENTY FIVE! Twenty five's UP!", [25, 52, 31]], [34, "That's FORTY THREE cents change!", [43, 30, 34]]]
-	const WELL := ["Nice try, Wanda.", "I've counted in worse places.", "...She helped? Why would she HELP?", "Thirty four. I'm a machine."]
+	const WELL := ["Nice try, Wanda.", "I've counted in worse places.", "...She helped? Why would she help?", "Thirty four. I'm a machine."]
 	const LOST := "No. That was HER number. Back up a few."
 	var n := 0.0
 	var cut := 0
@@ -80,7 +80,7 @@ class Pies extends HandsOn.Hands:
 	func _card(i: int) -> Rect2: return Rect2(pic().position + Vector2(150 + i * 190, 300), Vector2(160, 62))
 
 	func _draw() -> void:
-		frame("FORTY PIES", "Which number was he ON?   %s Pick   %s That one" % [Controls.key("move"), Controls.key("use")] if asked else "Remember where he's got to. She isn't going to stop.")
+		frame("FORTY PIES", "Which number was he on?   %s Pick   %s That one" % [Controls.key("move"), Controls.key("use")] if asked else "Remember where he's got to. She isn't going to stop.")
 		var r := pic()
 		var a := r.position
 		draw_rect(r, Color("c8d4dc"))
@@ -421,7 +421,7 @@ class Tasting extends HandsOn.Hands:
 	## He can't see it, and neither can anybody else. Words turn up one at a time as he chews, and he can say what it is as soon as he knows.
 	## [what it's like, what it is: -1 a tender, 1 a nugget, 0 neither, 2 whatever he says, what he makes of it, what it was]
 	const BITES := [[["LONG.", "CRISP.", "A POINTY END."], -1, "TENDER. It's got shoulders.", "tender"], [["CRISP.", "SMALL.", "NO ENDS AT ALL."], 1, "NUGGET. It's a tender with no plans.", "nugget"],
-		[["LONG.", "FLAT.", "IT SAYS \"THANK YOU\"."], 0, "That's a napkin. ...It was very well seasoned.", "napkin"], [["ROUND.", "HARD.", "FOUR LITTLE HOLES."], 0, "That's my own BUTTON. I've been looking for that since fall.", "button"],
+		[["LONG.", "FLAT.", "IT SAYS \"THANK YOU\"."], 0, "That's a napkin. ...It was very well seasoned.", "napkin"], [["ROUND.", "HARD.", "FOUR LITTLE HOLES."], 0, "That's my own button. I've been looking for that since fall.", "button"],
 		[["CRISP.", "ROUND.", "THEN IT'S LONG."], -1, "TENDER. It was hiding behind a curve. Nice try.", "tender"], [["PEPPER.", "PAPRIKA.", "A HINT OF LEMON."], 2, "...Hang on. HANG on. Is that the tender, or the nugget?", "both"]]
 	var n := 0
 	var chew := 0.0
@@ -473,7 +473,7 @@ class Tasting extends HandsOn.Hands:
 	func _box(i: int) -> Rect2: return Rect2(pic().position + Vector2(40 + i * 262, 300), Vector2(236, 60))
 
 	func _draw() -> void:
-		frame("BLIND TASTING", "Say it as soon as you KNOW. Left, right, or down to spit it out.")
+		frame("BLIND TASTING", "Say it as soon as you know. Left, right, or down to spit it out.")
 		var r := pic()
 		var a := r.position
 		draw_rect(r, Color("2a2030"))
@@ -587,7 +587,7 @@ class Knees extends HandsOn.Hands:
 		say(q[2] if (q[2] as String).begins_with("Vleem") else "Plorb: " + q[2], Color("c8b0e8"))
 
 	func _draw() -> void:
-		frame("EXPERIMENT 10: REFLEXES", "%s if it's a KNEE. If it isn't, leave it alone." % Controls.key("use"))
+		frame("EXPERIMENT 10: REFLEXES", "%s if it's a knee. If it isn't, leave it alone." % Controls.key("use"))
 		var r := pic()
 		var a := r.position
 		var skin := Color("a48cc4")
@@ -706,7 +706,7 @@ class Swap extends HandsOn.Hands:
 				warn = 0.0
 				beeps += 1
 				Sound.play("bonk", -3.0)
-				say("It BEEPED. ...Nobody came. Back a bit." if beeps < 3 else "It's beeping at me personally now.", Color("ff8a7a"))
+				say("It beeped. ...Nobody came. Back a bit." if beeps < 3 else "It's beeping at me personally now.", Color("ff8a7a"))
 				if food > hat: food = maxf(0.0, hat)
 				else: hat = maxf(0.0, food)
 				rest = 0.8
@@ -1104,7 +1104,7 @@ class Cables extends HandsOn.Hands:
 		lit = randi() % many
 		pick = many / 2
 		pulled = -1
-		say(["One of them's BUZZING. Where does it come out?", "Follow it down. Don't blink. It knows when you blink.", "Six of them. They've been breeding."][n])
+		say(["One of them's buzzing. Where does it come out?", "Follow it down. Don't blink. It knows when you blink.", "Six of them. They've been breeding."][n])
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -1166,7 +1166,7 @@ class Cables extends HandsOn.Hands:
 		return pts
 
 	func _draw() -> void:
-		frame("THE CABLE DRAWER", "Follow the one that's BUZZING.   %s Pick an end   %s Pull it" % [Controls.key("move"), Controls.key("use")])
+		frame("THE CABLE DRAWER", "Follow the one that's buzzing.   %s Pick an end   %s Pull it" % [Controls.key("move"), Controls.key("use")])
 		var r := pic()
 		var a := r.position
 		Looker.room(self, r, "shop")

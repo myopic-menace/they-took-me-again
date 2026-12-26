@@ -129,7 +129,7 @@ func _steps() -> Array:
 			await talk([["Norb", "Trent's had his costume since March. I've got till ten o'clock tomorrow, and a coat."], ["Norb", "But they've left everything out. It's a whole hall of parts."], ["Norb", "It isn't stealing. It's a SCAVENGER hunt. I just haven't told anybody."]]),
 		"on": {
 			"cc_cones": func() -> void: await _scrap("cc_got_cone", [["Norb", "A cone. A safety vest. And a carrot. Somebody's going home without a carrot."]], "Something orange"),
-			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been SEASONED."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
+			"cc_nachos": func() -> void: await _scrap("cc_got_foil", [["Norb", "Seven yards of tinfoil. It's been near the cheese. It's been seasoned."], ["Norb", "And a colander. They must be draining the... I don't want to know what they're draining."]], "Something shiny"),
 			"cc_heap": func() -> void: await _scrap("cc_got_box", [["Norb", "Boxes. A tube. There's a pair of wings in here, made out of a REFRIGERATOR carton."], ["Norb", "\"SORRY. THEY WERE TOO WIDE FOR THE BUS.\" ...They'll never be too wide for me."],
 				["Norb", "And there's the curtain. Nobody's guarding it."], [null, "rustle"], ["Norb", "..."], ["Norb", "It's a lamp, six chairs, and a blanket. There's a sign. \"TOO LOUD? SIT DOWN. YOU DON'T HAVE TO BE ANYBODY IN HERE.\""],
 				["Norb", "The knight's asleep in the corner. He's got his helmet on his knee. He looks like somebody's uncle."], ["Norb", "I kept a LOG on these people."], ["Norb", "I'll sit down. One minute. For the investigation."], [func() -> void:

@@ -82,7 +82,7 @@ class Rig extends Hands:
 	const SPOTS := [Vector2(-0.55, 0.72), Vector2(0.86, 0.2), Vector2(0.42, 0.93)] # across, and up
 	const COLD := ["Nothing. That's just the fridge.", "That's polka. back. Go back.", "Worse. How is that worse?", "That's my own stomach."]
 	const WARM := ["Something! Do that again.", "There's somebody IN there.", "Warmer. My arm's getting warmer."]
-	const HOT := ["THERE. Don't move. Don't even BLINK.", "Hold it. HOLD it.", "That's it. My leg's gone. Leave it."]
+	const HOT := ["THERE. Don't move. Don't even blink.", "Hold it. HOLD it.", "That's it. My leg's gone. Leave it."]
 	const GOT := ["That's a word. That's a whole WORD!", "Mom, upstairs: \"NORBERT! Are you on the FURNITURE?\"", ""]
 	const JUNK := "#%&*~/=+"
 	var words: Array = []
@@ -147,7 +147,7 @@ class Rig extends Hands:
 			elif said_t > 1.2: say("...shhhkkk...", UI.DIM)
 			if hold > 0.55:
 				Sound.play("lock", -4.0)
-				say("Got you. You're faint. It needs the hanger up." if him() else "There! It's faint. The hanger's got to go UP.", UI.GREEN)
+				say("Got you. You're faint. It needs the hanger up." if him() else "There! It's faint. The hanger's got to go up.", UI.GREEN)
 				rest = 1.6
 			return
 		h = (h + Vector2(s.x, -s.y) * dt * 1.25).clamp(Vector2(-1.0, 0.0), Vector2(1.0, 1.0))
@@ -322,7 +322,7 @@ class Dishes extends Hands:
 	## Rub till it's clean. He washes and Mom dries, so it's five for him, and none of the five is quite like the last.
 	const KINDS := ["plain", "note", "noodle", "old", "hovers"]
 	const ASK := ["In circles. Like a crop.", "There's writing under this one. It's evidence.", "Macaroni. A lot of it.", "That's from 1994. It's stuck on emotionally.", "This one's from upstairs. The other upstairs."]
-	const CLEAN := ["I can see my own hat in it.", "She knew. How did she KNOW?", "It got away three times. I respect it.", "It's out. Twenty four years. It's free now.", "It dried itself. It says thank you, I think."]
+	const CLEAN := ["I can see my own hat in it.", "She knew. How did she know?", "It got away three times. I respect it.", "It's out. Twenty four years. It's free now.", "It dried itself. It says thank you, I think."]
 	const FACE := [Color("e8e2d2"), Color("8ab4c0"), Color("d8a05a"), Color("c87a6a"), Color("8ad0bc")]
 	const SPEED := 520.0
 	var n := 0
@@ -535,7 +535,7 @@ class Dishes extends Hands:
 
 class Bag extends Hands:
 	## One golden one, somewhere at the bottom. He can't see it, but he's got fingers. What it feels like, and what it was.
-	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a TENDER. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a NUGGET. Who let a nugget in?", "nugget"],
+	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a tender. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a nugget. Who let a nugget in?", "nugget"],
 		["LONG. SOFT. WARM. IT MOVED.", "That's my own thumb.", "thumb"], ["FLAT. LONG. PAPERY.", "\"BUY NINE, GET ONE FREE.\" I have bought nine.", "coupon"], ["COLD. LONG. ...NO WEIGHT.", "A free straw. In a bag of chicken.", "straw"], ["HEAVY. HARD. WHEELS?", "A toy truck. It's shaped like a tender. I'm keeping that.", "truck"]]
 	const GOLD := ["COLD. HEAVY. LONG. HUMMING.", "", "gold"]
 	var hand := Vector2(420, 130)
@@ -673,7 +673,7 @@ class Brush extends Hands:
 	## Brush while he's enjoying it, and stop the moment he isn't. The belly's worth three times as much, and it's a trap.
 	const LEFT := ["He's allowing it.", "That's the spot. He's gone soft.", "He's purring. I can feel it in my teeth.", "There's more cat under this cat."]
 	const LOOKS := ["He's looked at me.", "The tail. The TAIL.", "Nobody moves. Nobody breathes."]
-	const SWAT := ["He SAW that.", "I've been SERVED.", "That's going in my file.", "He didn't even look. He just knew."]
+	const SWAT := ["He SAW that.", "I've been served.", "That's going in my file.", "He didn't even look. He just knew."]
 	const OVER := "The belly. It's a trap. It's always a trap."
 	const SPEED := 540.0
 	var at := Vector2(420, 60)
@@ -689,7 +689,7 @@ class Brush extends Hands:
 
 	func matters() -> int: return 1
 
-	func begin() -> void: say("Everything the brush touches is HIS.")
+	func begin() -> void: say("Everything the brush touches is his.")
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -760,7 +760,7 @@ class Brush extends Hands:
 			hair = 1.0
 			Sound.play("win")
 			poof(area.position + Vector2(744, 300), "", Color("e8a860"), 26, "dot")
-			say("...It BLINKED. Tell me it didn't just blink.", UI.GREEN)
+			say("...It blinked. Tell me it didn't just blink.", UI.GREEN)
 			end(maxf(0.66, 1.0 - caught * 0.1), 2.0)
 
 	func _gui_input(e: InputEvent) -> void:
