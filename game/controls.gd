@@ -157,6 +157,10 @@ static func key(a: String) -> String:
 	return Caps.letter(a, 1 if pad else 0)
 
 
+## Left and right: two keys, or the one stick.
+static func sides() -> String: return key("move") if pad else key("left") + " " + key("right")
+
+
 static var _marks: RegEx
 
 ## "A: eat it" was right for a letter. After a picture, it's "Eat it", or "then (A) eat it" in the middle of a sentence.
