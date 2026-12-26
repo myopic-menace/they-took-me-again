@@ -151,7 +151,7 @@ class Bare extends HandsOn.Hands:
 		if go < 0.0: return
 		if absf(where()) < 0.98 and not seen:
 			nope = nope + dt if not hidden() else maxf(0.0, nope - dt)
-			if nope > Settings.by(0.85, 0.62):
+			if nope > Settings.by(0.85, 0.7):
 				seen = true
 				shame = 2.0
 				Sound.play("bonk", -3.0)
