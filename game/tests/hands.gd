@@ -458,7 +458,7 @@ func standing() -> void:
 		Kit.grow_text(large)
 		for c: Dictionary in Cases.LIST:
 			if not c.has("q"): continue
-			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD"})
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD", "cash": 42})
 			g.ui.over.add_child(m)
 			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
 			m.free()
@@ -467,6 +467,7 @@ func standing() -> void:
 	for i in 600:
 		if not g.tied(): break
 		await frames(1)
+	fees()
 	var was := G.cred
 	var owned: Array = G.owned.duplicate()
 	g.ui.toast("Something else") # so that whatever comes next has to wait where it can be counted
@@ -488,6 +489,27 @@ func standing() -> void:
 	G.cred = was
 	G.owned = owned
 	G.extra.erase("standing")
+
+
+## Every case is worth something, and an old save's paid for the ones it closed before they were, once.
+func fees() -> void:
+	var purse: Dictionary = Extras.box("purse").duplicate(true)
+	var cases: Dictionary = G.cases.duplicate()
+	for c: Dictionary in Cases.LIST:
+		var n := Purse.fee(g, c, false)
+		if n < Purse.CASE or n > 40: check(false, "%s pays $%d" % [c.id, n])
+	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Purse.FIRST, "a quick one near home pays the least")
+	Extras.box("purse").clear()
+	G.cases = {"pie": -1}
+	check(Purse.late() == 0 and Purse.late() == 0, "a new game isn't owed anything")
+	Extras.box("purse").clear()
+	for c: Dictionary in Cases.LIST.slice(0, 6): G.cases[c.id] = -1
+	check(Purse.late() == (Cases.closed() - 1) * Purse.CASE and Purse.late() == 0, "an old save's paid for the others, and only once")
+	Extras.box("purse").clear()
+	for c: Dictionary in Cases.LIST: G.cases[c.id] = -1
+	check(Purse.late() == Purse.LATE, "and not a fortune")
+	G.cases = cases
+	G.extra["purse"] = purse
 
 
 ## His own way rules out one name, and he still has to say one.
