@@ -1994,6 +1994,9 @@ func game_night() -> void:
 
 ## It snows on a small game's street, and never in its rooms.
 func _roofs() -> void:
+	for big: float in [0.05, 0.3, 1.2]: # past 0.15 the shader folds it away when the trees are bare
+		var leaf: Color = Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * big, Color.GREEN, 20).done().surface_get_arrays(0)[Mesh.ARRAY_COLOR][0]
+		check(leaf.a < 0.15 and leaf.a * 2.0 < big, "a bush %.2f big is still there in winter" % big)
 	for out: bool in [false, true]:
 		var c := Control.new()
 		g.ui.add_child(c)
