@@ -378,7 +378,8 @@ class View extends Mini:
 		var o := area.position + Vector2((area.size.x - k * s.x) / 2.0, 66)
 		if corn == null:
 			corn = Scenery.new(self, Vector2(s) * k, 0, {"tilt": 80.0})
-			corn.open().ground(Color("d8c078"), 12)
+			var snow := Looker.white() # it lies in the circle, and the corn's dry, or it's all one white
+			corn.sheltered().ground(Color("dce4ec") if snow else Color("d8c078"), 0 if snow else 12)
 			var w := k / 75.0
 			for j in s.y:
 				for i in s.x:
@@ -386,8 +387,8 @@ class View extends Mini:
 					var edge := i == 0 or j == 0 or i == s.x - 1 or j >= s.y - 3
 					var n := absi(hash(Vector2i(i, j))) % 5
 					var at := corn.floor_at((i + 0.5) * k, (j + 0.5) * k)
-					if edge: corn.m.box(at + Vector3(0, 0.03, 0), Vector3(w, 0.06, w * 1.02), Color("8a7a4c"), 6)
-					else: corn.m.box(at + Vector3(0, 0.1, 0), Vector3(w, 0.2, w * 1.02), Color("5a7a38").darkened(n * 0.05), 20).ball(at + Vector3(0, 0.2, 0), Vector3(w * 0.5, 0.05 + 0.02 * n, w * 0.5), Color("6e9044").darkened(n * 0.05), 20, 0, 4, 7)
+					if edge: corn.m.box(at + Vector3(0, 0.03, 0), Vector3(w, 0.06, w * 1.02), Color("c4ced8") if snow else Color("8a7a4c"), 0 if snow else 6)
+					else: corn.m.box(at + Vector3(0, 0.1, 0), Vector3(w, 0.2, w * 1.02), (Color("7a6238") if snow else Color("5a7a38")).darkened(n * 0.05), 20).ball(at + Vector3(0, 0.2, 0), Vector3(w * 0.5, 0.05 + 0.02 * n, w * 0.5), (Color("a08450") if snow else Color("6e9044")).darkened(n * 0.05), 20, 0, 4, 7)
 		corn.show(self, o)
 
 
