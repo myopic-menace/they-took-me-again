@@ -105,7 +105,7 @@ func _dale() -> void:
 	if G.did("bp_dale"):
 		g.bark("He's ironing the folder again. He says it's how she'd want it.")
 		return
-	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be something."], ["Sheriff Buckley", "There's one call. 1989. She reported her car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "Who'd only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
+	await talk([["Norb", "Sheriff. Has my mother got a record?"], ["Sheriff Buckley", "Barb? It's the cleanest one I've got. I lent it to her. She sent it back ironed."], ["Norb", "There's got to be something."], ["Sheriff Buckley", "There's one call. 1989. She reported her old car missing. Then she called back, and said not to worry. They'd only wanted to look at it."], ["Norb", "Who'd only wanted to look at it?"], ["Sheriff Buckley", "I wrote down \"friends\"."]])
 	if not G.looked.has("sketch"):
 		await talk([["Sheriff Buckley", "I did ask her what they looked like. She went on for two pages. I never got around to the drawing."], ["Norb", "Give me the pencil."]])
 		await g.play(FirstGames.play("likeness"))
