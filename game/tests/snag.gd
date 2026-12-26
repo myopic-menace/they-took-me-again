@@ -30,6 +30,7 @@ func _ready() -> void:
 	if "--pick" in OS.get_cmdline_user_args():
 		await pick()
 		return
+	if arg("only") == "" or "pudding" in arg("only"): under()
 	var names: Array = Game.ZOOM.keys() + Extras.table("PLACES").keys()
 	var ways := 0
 	var caught := 0
@@ -187,3 +188,24 @@ func room(p: Place, at: Vector3, way: Vector3) -> bool:
 			for f in 8: ok = ok and not p.hits(q + way * (f + 1) * 0.125, 0.24)
 			if ok: return true
 	return false
+
+
+## Something's put down right where he's standing (Mom does it, with a gatepost and a cookie). He has to be able to walk out of it.
+func under() -> void:
+	var p := g.get_place("pudding")
+	p.mark_new()
+	for i in 25:
+		var at := Vector3(52.05 + (i % 5) * 0.12, 0, 57.05 + (i / 5) * 0.12)
+		p.put("leftcookie", 52.3, 57.3, 0, {}, {"id": "under", "name": "Something", "look": "", "reach": 1.6})
+		var far := 0.0
+		for way: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+			var pos := at
+			for t in 90: pos = step(p, pos, way * 2.55 * DT)
+			far = maxf(far, pos.distance_to(at))
+			if p.hits(pos, 0.24): far = -INF
+		if far < 2.0:
+			print("SNAG FAILED: something was put down on top of him at %s, and he can't walk out of it" % at)
+			get_tree().quit(1)
+			return
+		p.remove("under")
+	p.mark_new()

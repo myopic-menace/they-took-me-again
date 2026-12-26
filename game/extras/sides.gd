@@ -118,7 +118,8 @@ const PASSING := {
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
 }
 const SEES := 15.0 # meters
-const SAYS_AGAIN := 300.0 # seconds till he says the same one again
+const SAYS_AGAIN := 900.0 # seconds till he says the same one again
+const TIMES := 2 # and how often he says it, or hears about it in the street. After that it's only in what's left to do
 
 const QUIET := 240.0 # seconds that one waits, before anybody mentions it
 const STALE := 900.0 # and after this long it doesn't hold up the next one
@@ -133,15 +134,23 @@ static func waiting() -> Array: return _sorted().map(func(f: GDScript) -> String
 static func word() -> String:
 	if not Pace.open("sides"): return ""
 	for id: String in waiting():
-		if waited(id) < QUIET or not WORD.has(id) or G.seconds - float(box().get("word", {}).get(id, -9999.0)) < STALE or not file(id).can(Game.me.place): continue
+		if waited(id) < QUIET or not WORD.has(id) or G.seconds - float(box().get("word", {}).get(id, -9999.0)) < STALE or _said("told", id) >= TIMES or not file(id).can(Game.me.place): continue
 		if not box().has("word"): box()["word"] = {}
 		box().word[id] = G.seconds
+		_said("told", id, 1)
 		return WORD[id]
 	return ""
 
 
 ## The grass in a small game's picture, or a roof: under snow when the street he's standing in is.
 static func ground(c: Color) -> Color: return Color("e4ebf2") if Game.me != null and Game.me.place != null and Seasons.white(Game.me.place) else c
+
+
+## How often it's come up, of its own accord.
+static func _said(which: String, id: String, more := 0) -> int:
+	if not box().has(which): box()[which] = {}
+	box()[which][id] = int(box()[which].get(id, 0)) + more
+	return box()[which][id]
 
 
 static var _hush := 0
@@ -156,6 +165,7 @@ static func notice(g: Game) -> bool:
 	for k: String in ["seen", "word"]:
 		if not box().has(k): box()[k] = {}
 		box()[k][id] = G.seconds
+	_said("spotted", id, 1)
 	Sound.play("clue", -12.0)
 	g.bark(PASSING[id][1])
 	return true
@@ -164,7 +174,7 @@ static func notice(g: Game) -> bool:
 ## The one that's waiting within a few yards of there, if he hasn't just said so.
 static func passing(p: Place, from: Vector3) -> String:
 	for id: String in waiting():
-		if not PASSING.has(id) or G.seconds - float(box().get("seen", {}).get(id, -9999.0)) < SAYS_AGAIN: continue
+		if not PASSING.has(id) or G.seconds - float(box().get("seen", {}).get(id, -9999.0)) < SAYS_AGAIN or _said("spotted", id) >= TIMES: continue
 		var t: Dictionary = p.things.get(PASSING[id][0], {})
 		if not t.is_empty() and from.distance_to(t.at) < SEES and (PASSING[id][0][0] == "@" or p.clear(from, t.at)) and file(id).can(p): return id # an argument goes through a wall
 	return ""

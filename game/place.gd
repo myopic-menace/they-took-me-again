@@ -675,7 +675,9 @@ var _doors_in := -1
 ## Moves something round along `step`, sliding on what it meets.
 func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 	if hits(p, r): # already stuck in something: let it walk out
+		mark_new() # it may have been put down on top of whoever this is
 		var free := nearest_free(p)
+		if hits(free, r): free = _way_out(p, r)
 		return p.move_toward(free, step.length() + 0.02)
 	var n := maxi(1, ceili(step.length() / 0.15))
 	for i in n:
@@ -686,6 +688,15 @@ func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 			p.x += s.x
 		elif not hits(p + Vector3(0, 0, s.z), r):
 			p.z += s.z
+	return p
+
+
+## The nearest spot where nothing's touching, when the middle of the tile he's on is no good.
+func _way_out(p: Vector3, r: float) -> Vector3:
+	for far in range(1, 17):
+		for i in 16:
+			var q := p + Vector3(far * 0.2, 0, 0).rotated(Vector3.UP, i * TAU / 16.0)
+			if not hits(q, r): return q
 	return p
 
 
@@ -764,7 +775,7 @@ func _mark_paths(near := Rect2i()) -> void:
 
 ## The paths round whatever's been put down since the last time.
 func mark_new() -> void:
-	if filling: return
+	if filling or _new.is_empty() or grid.region.size.x == 0: return
 	var some := _new
 	_new = []
 	for r in some: _mark_paths(r)
@@ -826,6 +837,7 @@ func nearest_free(p: Vector3) -> Vector3:
 ## The way from one to the other, or to as near as there's a way to.
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
+	mark_new()
 	var from := cell(nearest_free(a))
 	var to := _open_to(from, cell(nearest_free(b)))
 	# a long way is looked for more straight ahead: ten times as quick across the whole town, and a few steps longer at most
