@@ -58,6 +58,7 @@ static func norb_look() -> Dictionary:
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
 		l.hat = G.looks.pick
 	if G.flags.has("lt_bald"): l.hat = ""
+	if G.looks.get("stalks", "") != "": l.stalks = true # over the hat. He isn't taking the hat off
 	if G.place == "museum": # so nobody sees him
 		l.merge({"top": "1a1a20", "coat": "16161c", "legs": "1a1a20", "shorts": false, "print": "1a1a20"}, true)
 	if Dreams.on != "": # as he went to bed
@@ -1118,6 +1119,9 @@ func clue(id: String) -> void:
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
+var _shown: Node3D # what a scene pointed the picture at
+
+
 func cam(what: Variant, zoom := 0.0) -> void:
 	if what is String:
 		what = place.spots[what]
@@ -1128,6 +1132,7 @@ func cam(what: Variant, zoom := 0.0) -> void:
 		stage.watch = n
 	else:
 		stage.watch = what
+	_shown = stage.watch
 	if zoom > 0.0:
 		stage.want_zoom = zoom
 
@@ -1557,6 +1562,9 @@ func _process(dt: float) -> void:
 	_reach(dt)
 	if norb == null or place == null: return
 	_moods(dt)
+	if stage.watch and stage.watch == _shown and not tied() and story._doing == "" and free_for > 0.6 and norb.position.distance_to(stage.watch.global_position) > 6.0: # the scene's over and he's off. The picture goes with him
+		if robot: print("PICTURE LEFT BEHIND at ", G.step_id)
+		cam_back()
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):

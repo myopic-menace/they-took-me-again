@@ -3119,7 +3119,7 @@ func _mom_walk() -> void:
 
 func _five() -> Array:
 	return [
-	{"id": "arrive", "place": "home", "spot": "arrive", "turn": 60.0, "hour": 12.0, "title": ["VLEEM. 4.3 LIGHT YEARS FROM OHIO.", "Small Norb, Big World"], "goal": "Find something to wear", "sub": "The gift shop, across the plaza. Stay out of sight.", "at": "giftshop", "need": ["disguise"], "gives": ["disguise"],
+	{"id": "arrive", "place": "home", "spot": "arrive", "turn": 60.0, "hour": 12.0, "title": ["VLEEM. 4.3 LIGHT YEARS FROM OHIO.", "Small Norb, Big World"], "goal": "Find something to wear", "sub": "The gift shop, across the plaza. Stay out of sight.", "at": "giftshop", "need": ["disguise"], "gives": ["disguise"], "wears": {"stalks": "on"},
 		"cast": func() -> void:
 			g.guard("Guard", "Guard", [Vector3(27, 0, 27.6), Vector3(28.5, 0, 36.0)], {"speed": 1.4})
 			g.guard("Guard 2", "Guard", [Vector3(36, 0, 31.0), Vector3(45, 0, 26.0), Vector3(40, 0, 24.6)], {"speed": 1.4}),
@@ -3153,6 +3153,7 @@ func _five() -> Array:
 			await say("Vleem 3", "IS THAT EARTH LINT? ...KEEP THE CHANGE.")
 			g.hush()
 			g.give("disguise")
+			g.dress("stalks", "on")
 			g.guards.clear()
 			for n: String in ["Guard", "Guard 2"]: g.place.drop(n)
 			await say("Norb", "I'm invisible. I'm one of them. I've never been one of anything.")
@@ -3169,7 +3170,7 @@ func _five() -> Array:
 			"@Smaller Vleem": func() -> void: await g.talk([["Smaller Vleem", "WE SAW A STAPLER. I AM GOING TO TELL EVERYBODY."]]),
 			"@Smallest Vleem": func() -> void: await g.talk([["Smallest Vleem", "YOU ARE IN THE WAY OF THE PICTURE."], ["Norb", "...What's it a picture of?"]])}},
 
-	{"id": "mild", "place": "home", "back": "museum", "goal": "Go to Glorna's house on Mild Street", "sub": "Mom's there on Thursdays. East, past the plaza. The one with the pink door.", "at": "@Glorna", "need": ["glorna"],
+	{"id": "mild", "place": "home", "back": "museum", "goal": "Go to Glorna's house on Mild Street", "sub": "Mom's there on Thursdays. East, past the plaza. The one with the pink door.", "at": "@Glorna", "need": ["glorna"], "wears": {"stalks": ""},
 		"cast": func() -> void: g.place.person("Glorna", 64.6, 16.6, 30),
 		"on": {"@Glorna": func() -> void:
 			g.lock()
@@ -3184,6 +3185,7 @@ func _five() -> Array:
 			await say("Glorna", "Take off that silly headband, dear. Shoes too. We're not animals.")
 			var shoes := await g.ask(["(Take them off.)", "\"My socks don't MATCH.\"", "\"It's a DISGUISE.\""])
 			await say("Glorna", ["Good boy. They can go by the door, next to hers.", "Nobody's do, dear. That's what the rug's for.", "And it's a very good one. I'd never have known, except for all of you."][shoes])
+			g.dress("stalks", "")
 			if shoes == 0: await say("Norb", "(There's a pair there already. They're BOWLING shoes. They're size five.)")
 			await say("Glorna", "Your... that is, a certain SOMEONE is busy in the kitchen, and it's a surprise. So go on down to the basement and say hello to my Zib.")
 			await say("Norb", "Who's Zib?")

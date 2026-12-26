@@ -66,6 +66,7 @@ func _ready() -> void:
 	await away()
 	await news()
 	await held()
+	await left()
 	await cards()
 	await sidetracked()
 	await skips()
@@ -182,6 +183,19 @@ func news() -> void:
 	G.seconds += Pace.CARD + 1.0
 	check(not Pace.hush(g.story), "and then the town goes on")
 	for who: String in Life.PASSING: check(Life.PASSING[who].size() >= 6, "%s has enough to say" % who)
+
+
+## A scene that pointed the picture somewhere, and forgot to point it back.
+func left() -> void:
+	await jump("mild")
+	await read_on()
+	check(g.norb.look.has("stalks"), "he's a local, from the top of the hat up")
+	g.cam(g.norb.position + Vector3(2, 0, 0), 9.0)
+	await frames(90)
+	check(g.stage.watch != null, "it stays where it is while he's near")
+	g.cam(g.norb.position + Vector3(14, 0, 0), 9.0)
+	await frames(90)
+	check(g.stage.watch == null, "and goes along with him once he's left")
 
 
 ## A scene that never lets go of him, in a street where somebody's always walking by.
