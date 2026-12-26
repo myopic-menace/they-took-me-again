@@ -93,9 +93,10 @@ static func here(p: Place, at: Vector3, hour: float, dt := 99.0) -> String:
 ## Nobody sings in the snow, by day or by night.
 static func outdoors(part: String, hour: float, white: bool) -> String:
 	if white: return "airwinter"
-	if not (Hours.light(hour - 0.2) and Hours.light(hour)): return "airtownnight" if part == "town" else "airnight"
+	var bare := Seasons.now() == "autumn" and Seasons.at() > 2.4 or Seasons.now() == "winter" # the crickets have gone as well
+	if not (Hours.light(hour - 0.2) and Hours.light(hour)): return "airtownnight" if part == "town" else "airwinter" if bare else "airnight"
 	if part == "town": return "airtown"
-	if Seasons.now() == "autumn" and Seasons.at() > 2.4 or Seasons.now() == "winter": return "airfall"
+	if bare: return "airfall"
 	return "airwoods" if part == "woods" else "airday"
 
 

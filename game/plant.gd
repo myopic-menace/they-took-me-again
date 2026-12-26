@@ -459,7 +459,7 @@ class Boat extends Mini:
 		tiles = Scenery.new(self, Vector2(840, 420), 210, {"tilt": 62.0})
 		var b := Kit.Mesher.new()
 		var deep := 60.0 / 75.0 / sin(deg_to_rad(62.0))
-		for z in range(-7, 6): for x in 15: b.box(Vector3((x - 7) * 0.8, -0.05, z * deep), Vector3(0.79, 0.1, deep - 0.01), Color("5a8a88") if (x + z + 20) % 2 else Color("4a7674"), 14)
+		for z in range(-7, 6): for x in 15: b.box(Vector3((x - 7) * 0.8, -0.05, z * deep), Vector3(0.8, 0.1, deep), Color("5a8a88") if (x + z + 20) % 2 else Color("4a7674"), 14)
 		slide = tiles.put(Kit.show(b.done()), Vector3.ZERO)
 		var o := {"tilt": 58.0}
 		for q: Array in [["ring", Color("d8923a")], ["ring1", Color("ffe89a")]]:

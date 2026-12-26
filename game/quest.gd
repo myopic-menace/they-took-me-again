@@ -419,7 +419,7 @@ func _troll() -> void:
 			await say("The Troll (Norb)", "Will somebody please just ROLL something?")
 	g.hush()
 	g.loose()
-	await g.play(Roll.new({"need": 15, "title": "CHARM THE TROLL", "plus": [[2, "HAT"], [3, "THE CHAIR'S VERY COMFORTABLE"], [-4, "SMELL"], [1, "GOT ALL HIS OWN TEETH"], [5, "SKULLCRUSHER'S STARING"]]}))
+	await g.play(Roll.new({"need": 15, "title": "CHARM THE TROLL", "plus": [[2, "HAT"], [3, "THE CHAIR'S VERY COMFORTABLE"], [-4, "WELL, ACTUALLY"], [1, "GOT ALL HIS OWN TEETH"], [5, "SKULLCRUSHER'S STARING"]]}))
 	g.lock()
 	await say("The Troll (Norb)", "...You may cross. But not because of the lady. I was going to let you anyway.")
 	await say("Skullcrusher", "Good boy.")
@@ -648,7 +648,7 @@ func _last_roll() -> void:
 
 static func play(which: String) -> Mini:
 	match which:
-		"roll": return Roll.new({"need": 15, "title": "CHARM THE TROLL", "plus": [[2, "HAT"], [3, "THE CHAIR'S VERY COMFORTABLE"], [-4, "SMELL"], [1, "GOT ALL HIS OWN TEETH"], [5, "SKULLCRUSHER'S STARING"]]})
+		"roll": return Roll.new({"need": 15, "title": "CHARM THE TROLL", "plus": [[2, "HAT"], [3, "THE CHAIR'S VERY COMFORTABLE"], [-4, "WELL, ACTUALLY"], [1, "GOT ALL HIS OWN TEETH"], [5, "SKULLCRUSHER'S STARING"]]})
 		"dragon": return Battle.new({"foe": "dragon"})
 	return Battle.new({"foe": "badgers"})
 
@@ -689,6 +689,7 @@ class Roll extends Mini:
 
 	func step(dt: float) -> void:
 		since += dt
+		if state >= 2 and not plus.is_empty(): at.x = lerpf(at.x, maxf(at.x, 612.0), 1.0 - exp(-dt * 7.0)) # out from under what it all adds up to
 		match state:
 			0:
 				shake += dt
