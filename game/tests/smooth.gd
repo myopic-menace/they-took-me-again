@@ -102,6 +102,7 @@ func _ready() -> void:
 		for q: Vector3 in ends.slice(0, 7): await to(q, true, "walking")
 		tell("walking")
 	if "ride" in only:
+		if not Trouble.ev.is_empty(): Trouble.ev.limit = 0.0 # some of them have him on foot for minutes
 		await calm()
 		mount()
 		took.clear()
@@ -181,6 +182,7 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 	await get_tree().process_frame
 	what = doing
 	var n := 0
+	var was := g.norb.position
 	while not route.is_empty() and n < 60 * 90:
 		n += 1
 		if g.tied() or g.ui.talk.visible or g.ui.over.get_child_count() > 0:
@@ -201,8 +203,9 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 		if run and G.fizz < 0.5: G.fizz = 1.0
 		if run != Input.is_action_pressed("g_run"): event("g_run", run)
 		what = "%s, at %d %d" % [doing, me.x, me.z]
-		if n % 240 == 0 and g.norb.speed < 0.1: # caught on something
-			g.norb.position = p.nearest_free(route[0])
+		if n % 240 == 0: # caught on something, or nose to nose with a car that's too polite to go first
+			if me.distance_to(was) < 1.0: g.norb.position = p.nearest_free(route[mini(6, route.size() - 1)])
+			was = me
 		await get_tree().process_frame
 	stick(Vector2.ZERO)
 	event("g_run", false)
