@@ -462,3 +462,7 @@ func lamp(p: Vector3, col: Color, energy: float, reach: float) -> OmniLight3D:
 	l.set_meta("energy", energy)
 	l.add_to_group("lamps")
 	return l
+
+
+## "1 second", and "2 seconds".
+static func count(n: int, what: String) -> String: return "%d %s" % [n, what if n == 1 else what + "s"]

@@ -1346,7 +1346,7 @@ class Night extends RefCounted:
 
 	func fill(id: String, always := false) -> void:
 		if empty.has(id):
-			g.bark("Still brewing. %d seconds. I'm not a BARISTA." % ceili(empty[id]))
+			g.bark("Still brewing. %s. I'm not a BARISTA." % Kit.count(ceili(empty[id]), "second"))
 			return
 		if id in decaf:
 			awake = maxf(0.08, awake - 0.15)

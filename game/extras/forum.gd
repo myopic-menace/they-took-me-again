@@ -623,7 +623,7 @@ class Desk extends Mini.Computer:
 			0:
 				var s := Forum.stands()
 				if s == "up": _promote()
-				elif s in ["", "top"]: news = "%d more nods." % (int(Forum.RANKS[Forum.rank() + 1][1]) - Forum.nods()) if s == "" else "There's nothing above this. He's checked with a ladder. Posts and good shifts bring people in."
+				elif s in ["", "top"]: news = "%s." % Kit.count(int(Forum.RANKS[Forum.rank() + 1][1]) - Forum.nods(), "more nod") if s == "" else "There's nothing above this. He's checked with a ladder. Posts and good shifts bring people in."
 				else: _argue(s)
 			1:
 				if not after.is_empty():

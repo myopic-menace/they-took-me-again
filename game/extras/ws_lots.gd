@@ -323,7 +323,7 @@ class Auction extends Mini:
 			if more > 0 and high != "Norb":
 				if price + more <= jar: _bid("Norb", more)
 				else:
-					patter = "You've got %d dollars, hon. I can see it from here. It's in a jar." % jar
+					patter = "You've got %s, hon. I can see it from here. It's in a jar." % Kit.count(jar, "dollar")
 					Sound.play("bonk", -8.0)
 			elif e.is_action_pressed("g_back") and high != "Norb": # he's out. No need to hang about
 				wait = 0.0

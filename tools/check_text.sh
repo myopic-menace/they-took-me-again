@@ -14,11 +14,11 @@ python3 - "$COPY/game" "${DEAL:-}" "${LARGE:-}" <<'PY' || exit 1
 import glob, re, sys
 root = sys.argv[1]
 for f in glob.glob(root + "/*.gd") + glob.glob(root + "/extras/*.gd"):
-    if f.endswith("/solid.gd"): continue # it has a draw_rect and the rest of its own, and Ink knows
     s = was = open(f).read()
     for a, b in (("draw_string", "s"), ("draw_multiline_string", "m"), ("draw_set_transform_matrix", "x"), ("draw_set_transform", "t"),
                  ("draw_rect", "r"), ("draw_texture_rect", "p"), ("draw_texture_rect_region", "q"), ("draw_circle", "o"), ("draw_colored_polygon", "g"), ("draw_style_box", "b")):
-        s = re.sub(r"(?<![\w.])%s\(" % a, "Ink.%s(self, " % b, s)
+        if not f.endswith("/solid.gd"): # it has a draw_rect and the rest of its own, and Ink knows
+            s = re.sub(r"(?<![\w.])%s\(" % a, "Ink.%s(self, " % b, s)
         s = re.sub(r"(?<![\w.])([A-Za-z_]\w*)\.%s\(" % a, r"Ink.%s(\1, " % b, s)
     if f.endswith("/mini.gd"):
         s = s.replace("	_clicks()\n	queue_redraw()\n", "	_clicks()\n	queue_redraw()\n	if t > 0.1 and Engine.get_process_frames() % 4 == 0: Ink.look(self, Ink.name_of(self))\n", 1)

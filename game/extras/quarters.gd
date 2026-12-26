@@ -656,7 +656,7 @@ class Lawn extends Mini2.Mow:
 
 	func _draw() -> void:
 		super()
-		draw_string(Kit.bold, area.position + Vector2(250, 40), "Lawn %d     %d points" % [lawn + 1, points], HORIZONTAL_ALIGNMENT_CENTER, 360, 26, UI.GREEN)
+		draw_string(Kit.bold, area.position + Vector2(250, 40), "Lawn %d     %s" % [lawn + 1, Kit.count(points, "point")], HORIZONTAL_ALIGNMENT_CENTER, 360, 26, UI.GREEN)
 
 
 # ================================================================ PIGEON FIGHTER

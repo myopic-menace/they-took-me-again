@@ -134,7 +134,7 @@ static func says(id: String, v: float) -> String:
 		"catch": return "1 tender" if v == 1 else "%d tenders" % v
 		"invaders", "raccoon", "tax", "pigeon": return "%s points" % Quarters.commas(int(v))
 		"eat": return "%d eaten" % v
-		"mow": return "%d%% cut" % v if v < 100.0 else "All of it, %d seconds left" % (v - 100.0)
+		"mow": return "%d%% cut" % v if v < 100.0 else "All of it, %s left" % Kit.count(int(v - 100.0), "second")
 		"slice": return "%d cut" % v
 		"still": return "%.1f seconds" % v
 		"soup": return "%d%% of the soup" % v

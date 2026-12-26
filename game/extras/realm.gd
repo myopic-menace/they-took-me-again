@@ -1469,7 +1469,7 @@ class Raid extends Mini:
 			var at := f.position + Vector2(f.size.x / 2 - ww / 2 - 14, 12)
 			draw_rect(Rect2(at, Vector2(ww + 34, hh + 14)), Color(0, 0, 0, 0.72))
 			draw_multiline_string(Kit.pc, at + Vector2(14, 32), said, HORIZONTAL_ALIGNMENT_CENTER, ww + 6, px, 3, Color("ffe8a8"))
-		if not coins.is_empty(): middle(f.position + Vector2(f.size.x / 2, f.size.y - 14), "%s: %d to go, %d seconds" % ["RENT" if idx != 6 else "HIS SPEECH", coins.size(), ceili(due)], 26, Color("f0c840"), Kit.pc)
+		if not coins.is_empty(): middle(f.position + Vector2(f.size.x / 2, f.size.y - 14), "%s: %d to go, %s" % ["RENT" if idx != 6 else "HIS SPEECH", coins.size(), Kit.count(ceili(due), "second")], 26, Color("f0c840"), Kit.pc)
 		if "dark" in twists and over_ == 0: # only as far as his lamp goes
 			for i in 40:
 				var a0 := TAU * i / 40.0
