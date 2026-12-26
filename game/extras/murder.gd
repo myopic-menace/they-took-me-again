@@ -12,7 +12,7 @@ const LOOKS := {
 	"Lester": {"skin": "d8b098", "hair": "b8b0a8", "hair_style": "ring", "top": "f0ece4", "coat": "6a1f2a", "tie": "2a2228", "legs": "2a2a30", "belly": 0.4, "tall": 1.0},
 	"The Colonel": {"skin": "e0a888", "hair": "e8e4dc", "beard": "tache", "top": "8a2a2a", "legs": "3a3a30", "badge": true, "belly": 0.9, "tall": 1.04},
 	"Lady Cordelia": {"skin": "f0d8c8", "hair": "e0dcd8", "hair_style": "swan", "dress": "5a3a8a", "tall": 1.02},
-	"Dr. Bole": {"skin": "8a5c40", "hair": "2a2224", "beard": "full", "coat": "3a5a52", "top": "e8e4d8", "tie": "8a6a2a", "legs": "2a3430", "glasses": "e0d8c0", "tall": 1.05},
+	"Dr. Bole": {"skin": "8a5c40", "hair": "2a2224", "beard": "full", "coat": "3a5a52", "top": "e8e4d8", "tie": "8a6a2a", "legs": "2a3430", "glasses": "e0d8c0", "jowl": 0.5, "tall": 1.05},
 	"Miss Thorn": {"skin": "c89070", "hair": "1c1618", "hair_style": "bun", "dress": "b02a4a", "tall": 0.96},
 	"Baxter": {"skin": "e8c8b0", "hair": "2a2628", "hair_style": "short", "top": "f4f4f0", "tie": "1c1a1e", "coat": "1c1a20", "legs": "1c1a20", "tall": 1.08},
 	"The Cook": {"skin": "d8a080", "hair": "c87a3a", "hair_style": "bun", "dress": "e8e4dc", "apron": "c84a3a", "hat": "toque", "belly": 0.9, "tall": 0.94}}

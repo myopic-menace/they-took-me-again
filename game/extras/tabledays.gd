@@ -12,7 +12,7 @@ extends RefCounted
 
 const KEEPS := ["tabledays"]
 const NAMES := {"Lloyd": "c8b890"}
-const LOOKS := {"Lloyd": {"skin": "d8a888", "hair": "d8d4cc", "hair_style": "ring", "beard": "tache", "top": "8a9a6a", "legs": "6a5a44", "belly": 0.35, "tall": 0.93, "glasses": "4a4a4a"}}
+const LOOKS := {"Lloyd": {"skin": "d8a888", "hair": "d8d4cc", "hair_style": "tufts", "beard": "tache", "top": "8a9a6a", "legs": "6a5a44", "belly": 0.35, "tall": 0.93, "glasses": "4a4a4a"}}
 const MEDALS := {"td_table": ["Trusted With The Table", "There's a knack to the legs. I'm not at liberty to DISCUSS it.", "See what the folding table's for on fourteen different days."]}
 const FACTS := ["A folding table's got four legs and one opinion. It's always about your thumb.", "The card table was invented so that people could sit down and lie to each other at the right height.",
 	["@Lloyd", "A trestle's not a table, Lloyd. It's two horses and a rumor."], "Every town's got one good folding table. If yours hasn't, it's yours. You've GOT it.",

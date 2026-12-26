@@ -10,14 +10,14 @@ const KEEPS := ["wanderers"]
 const WHERE := {"concon": ["curb", "cc_", "ConCon"], "bd_realm": ["gate", "bd_", "the Realm"], "bd_rumble": ["door", "bdb_", "Robot Rumble"], "ry_hall": ["door", "ry_", "the Little Town"], "sw_lot": ["gate", "sw_", "the swap meet"], "tr_lodge": ["door", "tr_", "quiz night"], "dy_hill": ["gate", "dy_", "Gravy Hill"], "ca_inn": ["door", "ca_", "the Plumley Arms"], "mn_lot": ["gate", "mn_", "the line"]}
 const NAMES := {"Alvin": "c8d8a0", "Gail": "9ad8e8", "Roz": "ff9ac0", "Maxine": "e8c890", "Paula": "ffb8a0", "Ralph": "a8c0e8", "Duncan": "d8d8e0", "Beryl": "e8d8ff", "Milo": "ffe070"}
 const LOOKS := {
-	"Alvin": {"skin": "e0b898", "hair": "8a7a6a", "hair_style": "ring", "top": "9a9a72", "coat": "b0a888", "legs": "5a5a62", "glasses": "4a4a4a", "belly": 0.4, "tall": 0.98},
+	"Alvin": {"skin": "e0b898", "hair": "5a4634", "hair_style": "tufts", "top": "9a9a72", "coat": "b0a888", "legs": "5a5a62", "glasses": "4a4a4a", "belly": 0.4, "jowl": 0.7, "tall": 0.98},
 	"Gail": {"skin": "d89a78", "hair": "c85a3a", "hair_style": "curlers", "top": "2a6a9a", "print": "ffffff", "legs": "f0ece0", "belly": 0.4, "tall": 0.94},
 	"Roz": {"skin": "8a5c40", "hair": "d83a7a", "hair_style": "spike", "top": "26242a", "print": "ff5a9a", "legs": "2a2a3a", "tall": 1.02},
 	"Maxine": {"skin": "c89070", "hair": "2a2022", "hair_style": "bun", "top": "d8c8a0", "tie": "8a3a4a", "legs": "4a4038", "glasses": "8a3a4a", "tall": 0.97},
 	"Paula": {"skin": "ecc8b0", "hair": "b89a5a", "hair_style": "long", "top": "d8786a", "legs": "6a7a5a", "belly": 0.4, "tall": 0.92},
 	"Ralph": {"skin": "e0b090", "hair": "9a9a9a", "beard": "tache", "top": "5a7ab0", "pat": 16, "legs": "b0a078", "hat": "bucket", "hat_c": "b0a078", "belly": 0.8, "tall": 1.0},
 	"Duncan": {"skin": "e8c0a0", "hair": "3a2a20", "hair_style": "short", "top": "f0f0f4", "tie": "3a6ac8", "legs": "2a2a34", "badge": true, "tall": 1.06},
-	"Beryl": {"skin": "6a4632", "hair": "e8e4e0", "hair_style": "short", "dress": "6a4a8a", "coat": "8a6ab0", "glasses": "ffd86a", "lanyard": "ffd86a", "belly": 0.5, "tall": 0.88},
+	"Beryl": {"skin": "6a4632", "hair": "b0acac", "hair_style": "updo", "dress": "6a4a8a", "coat": "8a6ab0", "glasses": "ffd86a", "lanyard": "ffd86a", "belly": 0.5, "tall": 0.88},
 	"Milo": {"skin": "d8a080", "hair": "4a3020", "hair_style": "short", "top": "f0c040", "print": "3a7ac8", "legs": "3a5a8a", "tall": 0.62}}
 const HATS := [["wa_pins", "The Pin Hat", "Nine pins. It rattles when I think.", "won"]]
 const MEDALS := {"wa_all": ["Oh, It's YOU Again", "I know everybody. At all of it. They all know my hat.", "See every weekend regular's story to the end."]}

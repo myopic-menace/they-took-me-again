@@ -12,7 +12,7 @@ const SIDE := {"id": "sd_dog", "n": 6.2, "title": "The Dog Knows The Way", "stic
 const HIM := "Harlan"
 const DOG := "Colonel"
 const NAMES := {HIM: "a8c8a0"}
-const LOOKS := {HIM: {"skin": "d8b090", "hair": "e8e8e4", "hair_style": "short", "beard": "full", "top": "6a7a4a", "pat": 16, "legs": "4a4a50", "glasses": "3a3a44", "tall": 1.05}}
+const LOOKS := {HIM: {"skin": "d8b090", "hair": "e8e8e4", "hair_style": "waves", "beard": "full", "top": "9a3a2a", "pat": 16, "legs": "4a4a50", "tall": 1.05}}
 const FACTS := ["A dog can tell what time it is by how much you've faded. That's not a compliment.", "A dog's nose print is as good as a fingerprint. Nobody's keeping a file. ...I'm not keeping a file."]
 ## Where he stops. The last one's under a window.
 const STOPS := [[213.4, 37.0, "outside the pet shop, on Maple Street"], [195.0, 62.2, "outside the butcher's, on Gravy Boulevard"], [259.0, 92.9, "outside the fire house"], [271.4, 119.6, "by the bench at the bus station"], [256.6, 117.0, "under the window at Golden Hours"]]

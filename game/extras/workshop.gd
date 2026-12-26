@@ -63,8 +63,8 @@ const LOOKS := {
 	"Roger": {"skin": "a87450", "hair": "2a2422", "hair_style": "short", "top": "c8b070", "legs": "6a5a40", "tie": "6a3a2a", "tall": 1.0},
 	"The Intern": {"skin": "ecc4aa", "hair": "c8c4bc", "hair_style": "spike", "top": "e8e0d0", "legs": "8a7a5a", "tie": "4a7a5a", "tall": 0.98},
 	"Somebody's Husband": {"skin": "d8a07c", "hair": "4a3a2a", "beard": "neck", "top": "4a7a8a", "pat": 16, "legs": "3a4454", "belly": 0.8, "hat": "cap", "hat_c": "a83a32", "tall": 1.02},
-	"Weatherman Dell": {"skin": "e0b498", "hair": "d8d4cc", "beard": "full", "top": "4a6a8a", "coat": "3a5272", "legs": "3a4454", "hat": "cap", "hat_c": "e8e4d8", "belly": 0.4, "tall": 1.0},
-	"Weatherman Nell": {"skin": "7a5038", "hair": "a8a49c", "hair_style": "bun", "top": "4a6a8a", "coat": "3a5272", "legs": "3a4454", "glasses": "c8a040", "tall": 0.95},
+	"Weatherman Dell": {"skin": "e0b498", "hair": "d8d4cc", "beard": "full", "top": "4a6a8a", "coat": "3a5272", "legs": "3a4454", "hat": "cap", "hat_c": "e8e4d8", "belly": 0.4, "hair_style": "tufts", "tall": 1.0},
+	"Weatherman Nell": {"skin": "7a5038", "hair": "8a8684", "hair_style": "updo", "top": "4a6a8a", "coat": "3a5272", "legs": "3a4454", "glasses": "c8a040", "tall": 0.95},
 }
 ## For the little picture by the words, like UI.FACES.
 const FACES := {"Buddy": ["ws_dog_buddy", 0.72, 0.95], "Princess": ["ws_dog_princess", 0.4, 0.5], "Gravy": ["ws_dog_gravy", 0.68, 0.9], "Mr. Business": ["ws_dog_business", 0.45, 0.62], "The Clerk": ["ws_dog_clerk", 0.6, 0.8]}

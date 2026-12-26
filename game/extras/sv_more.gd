@@ -7,11 +7,11 @@ extends RefCounted
 
 const NAMES := {"Loretta": "f8b8c0", "Mr. Merriweather": "c8c0e0", "Bernadette": "f09aa8", "Randy": "f0b050", "Dunk": "8ae0e8"}
 const LOOKS := {
-	"Loretta": {"skin": "e4b498", "hair": "e8d8b0", "hair_style": "beehive", "top": "f0a8b8", "legs": "e8e4f0", "glasses": "4a8a9a", "belly": 0.2, "tall": 0.92},
+	"Loretta": {"skin": "e4b498", "hair": "dcc070", "hair_style": "updo", "top": "f0a8b8", "legs": "e8e4f0", "glasses": "4a8a9a", "belly": 0.2, "tall": 0.92},
 	"Mr. Merriweather": {"skin": "7a5038", "hair": "d8d4d0", "hair_style": "ring", "top": "2a2a34", "legs": "2a2a34", "tie": "8a7ab8", "tall": 1.1},
-	"Bernadette": {"skin": "e8bca4", "hair": "e4e0dc", "hair_style": "bun", "top": "3a3038", "print": "f06a7a", "legs": "5a4a5a", "glasses": "c8a040", "belly": 0.6, "tall": 0.88},
-	"Randy": {"skin": "e0a884", "hair": "4a3020", "hair_style": "spike", "beard": "tache", "top": "f0c040", "pat": 16, "legs": "6a5a4a", "tie": "2a6a8a", "belly": 0.4, "tall": 1.02},
-	"Dunk": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "top": "3a9ab0", "legs": "2a4a5a", "hat": "cap", "hat_c": "3a9ab0", "tall": 1.06}}
+	"Bernadette": {"skin": "e8bca4", "hair": "e4e0dc", "hair_style": "bun", "top": "3a3038", "print": "f06a7a", "legs": "5a4a5a", "glasses": "c8a040", "belly": 0.6, "jowl": 0.7, "tall": 0.88},
+	"Randy": {"skin": "e0a884", "hair": "5a3018", "hair_style": "spike", "beard": "tache", "top": "f0c040", "pat": 16, "legs": "6a5a4a", "tie": "2a6a8a", "belly": 0.4, "tall": 1.02},
+	"Dunk": {"skin": "a87450", "hair": "2a2220", "hair_style": "short", "top": "3a9ab0", "legs": "2a4a5a", "hat": "cap", "hat_c": "3a9ab0", "jowl": 0.5, "tall": 1.06}}
 const MEDALS := {"sv_tattoos": ["Not Permanent", "Six tattoos, and not one of them stayed. I've never been so happy with a decision.", "Wear all six of the washable tattoos from Permanent Record."]}
 const FACTS := ["Your teeth are the only bones you're allowed to SHOW people. They're not even bones. They're impostors.", "They put fluoride in the water. For our teeth, they said. Then they sold us the toothpaste.", "People used to tell the bees when somebody died. It was only polite. The bees knew.",
 	"There's a car wash in this town that's never once been seen getting wet.", "A new car loses a tenth of its value when you drive it off the lot. So don't DRIVE it.", ["@Loretta", "She answers the phone \"Open Wide\". I did. On the phone. It was just manners."], ["@Mr. Merriweather", "He's the most cheerful man I've ever met. I asked him about it. He said, \"I've seen the alternative.\""],

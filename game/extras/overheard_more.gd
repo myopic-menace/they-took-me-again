@@ -92,11 +92,11 @@ const LOOKS := {
 	"Mrs. Lumley": {"skin": "b8805c", "hair": "4a3a34", "hair_style": "bun", "dress": "5a7a5a", "coat": "3a5a4a", "glasses": "e8c860", "tall": 0.96},
 	"Living Statue": {"skin": "b08848", "hair": "a07a3c", "hair_style": "short", "top": "b08848", "coat": "9a743a", "legs": "a07a3c", "shoes": "8a6630", "hat": "bowler", "hat_c": "9a743a", "tall": 1.04},
 	"Man With A Stopwatch": {"skin": "f0c8a8", "hair": "c86a3a", "hair_style": "short", "top": "4a7a9a", "legs": "c8b890", "glasses": "2a2a2a", "shoes": "f0f0f0", "belly": 0.3},
-	"Barney": {"skin": "e8b898", "hair": "6a4a34", "hair_style": "short", "top": "d86a4a", "pat": 16, "legs": "4a5a7a", "belly": 0.5},
-	"Dinah": {"skin": "e8b898", "hair": "c8a050", "hair_style": "long", "top": "8a6ab8", "legs": "3a3a4a", "tall": 0.94},
+	"Barney": {"skin": "e8b898", "hair": "4a2a1c", "hair_style": "short", "top": "d86a4a", "pat": 16, "legs": "4a5a7a", "belly": 0.5},
+	"Dinah": {"skin": "e8b898", "hair": "d09a34", "hair_style": "long", "top": "8a6ab8", "legs": "3a3a4a", "tall": 0.94},
 	"Tour Guide": {"skin": "d8a480", "hair": "5a5a5a", "hair_style": "short", "top": "f4f0e4", "tie": "3a4a6a", "legs": "5a5a64", "hat": "straw", "badge": true, "tall": 1.03},
 	"The Whole Group": {"skin": "f0c4a4", "hair": "d8d4cc", "hair_style": "curlers", "top": "f0a0b0", "print": "f8f0a0", "legs": "f0ece0", "glasses": "1a1a1a", "hat": "visor", "belly": 0.3, "tall": 0.92},
-	"Eloise": {"skin": "7a4e38", "hair": "c8c4c0", "hair_style": "bun", "coat": "a84a5a", "dress": "5a4a5a", "glasses": "c8a860", "tall": 0.9},
+	"Eloise": {"skin": "7a4e38", "hair": "c8c4c0", "hair_style": "bun", "coat": "a84a5a", "dress": "5a4a5a", "glasses": "c8a860", "jowl": 0.5, "tall": 0.9},
 	"Woodrow": {"skin": "8a5c40", "hair": "d8d4d0", "hair_style": "ring", "beard": "tache", "top": "e8e0d0", "coat": "4a5a4a", "legs": "4a4a44", "hat": "cap", "hat_c": "6a5a44"}}
 const MEDALS := {"hearsay": ["Hearsay", "Five more. One of them's a statue. I still got the last word.", "Five more pairs turn up on the sidewalks. See every one of them through to the end."]}
 const FACTS := [["@Mr. Stubbs", "They put wheels on the Moon before they put them on a SUITCASE, Mr. Stubbs. Three years before. I've got the dates."],

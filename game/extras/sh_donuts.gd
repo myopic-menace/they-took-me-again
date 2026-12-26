@@ -9,7 +9,7 @@ const INFO := {"name": "The Hole Truth", "sign": "THE HOLE TRUTH", "wide": 6.0, 
 	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's as tall as my MOTHER, and it's got sprinkles. It's not food. I asked. I asked twice.",
 	"verbs": {"sh_case": "Look at the donuts", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
 const NAMES := {"Dutch": "ffb0c0"}
-const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "tall": 1.04}}
+const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "jowl": 1.0, "tall": 1.04}}
 const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the mornings."], "c": "ffb0c0"}}
 const MEDALS := {"sh_dozen": ["The Full Dozen", "I've had all twelve. Dutch shook my hand. There was sugar on it. On BOTH hands.", "Try every donut at The Hole Truth."]}
 const FACTS := ["A donut hole isn't a hole. It's the only part of the donut that ISN'T one.", "A sailor said he invented the hole, in 1847. He was sixteen. When I was sixteen I'd invented a knock.", "Mathematically, a donut's the same shape as a coffee mug. That's why they get along.",

@@ -10,7 +10,7 @@ const INFO := {"name": "Grommet & Daughter", "sign": "GROMMET & DAUGHTER", "wide
 	"quiet": "Nobody's broken anything for a few minutes. Give them time.", "wants": "I don't need a wall that looks like I own tools. I WANT one.",
 	"verbs": {"sh_drawers": "Find things for people", "sh_paint": "Take a paint stick. They're free", "sh_pegs": "Look at the wall of tools", "sh_keys": "Look at the keys", "lr_pegs": "Straighten a tool that isn't there"}}
 const NAMES := {"Birdie": "8ab8e8"}
-const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "c8ccd4", "hair_style": "bun", "top": "3a5a8a", "pat": 16, "legs": "4a4a50", "apron": "b87838", "tall": 0.92}}
+const LOOKS := {"Birdie": {"skin": "d8a888", "hair": "b0aeae", "hair_style": "updo", "top": "3a5a8a", "pat": 16, "legs": "4a4a50", "apron": "b87838", "tall": 0.92}}
 const NEWS := {"sh_hw": {"when": ["card", 6], "in": "pudding", "thing": "sh_hw_door", "say": ["A hardware store", "Grommet & Daughter. A whole store full of the SMALL parts of things."], "c": "8ab8e8"}}
 const MEDALS := {"sh_sticks": ["Stick With It", "Twenty paint sticks. I don't have any paint. I've never BEEN so ready for paint.", "Take twenty free paint sticks from the hardware store."]}
 const FACTS := ["A screw's just a ramp that's been wrapped around a nail. They don't put that on the box.", "They've been making nails for five thousand years, and they've never once improved the THUMB situation.",

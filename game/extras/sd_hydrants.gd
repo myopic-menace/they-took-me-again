@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_hydrants", "n": 2, "title": "Somebody's Painting The Hy
 	"lead": "It's a duck. It was a fire hydrant yesterday. There's paint on the road, and it goes on. So there's MORE of them.",
 	"truth": "It's a face, and it's looking at one window. She's got eight weeks to lie there, and now she's got something to look BACK at."}
 const NAMES := {"Tansy": "ffd890"}
-const LOOKS := {"Tansy": {"skin": "c08a64", "hair": "241c1c", "hair_style": "pony", "top": "f0d050", "legs": "f0d050", "tall": 0.72}}
+const LOOKS := {"Tansy": {"skin": "c08a64", "hair": "1c181a", "hair_style": "braids", "top": "f0d050", "legs": "f0d050", "tall": 0.72}}
 const FACTS := ["Every hydrant's got a number. I know ours. I don't say it out loud.", "You can't park by a fire hydrant. It's the only thing in town with any privacy.",
 	"They used to paint hydrants different colors, for how much water's in them. Yellow's not much. A DUCK, nobody's sure."]
 

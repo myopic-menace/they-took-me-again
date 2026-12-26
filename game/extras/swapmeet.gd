@@ -13,7 +13,7 @@ const LOOKS := {
 	"Fay": {"skin": "e8c0a8", "hair": "d8a0b8", "hair_style": "curlers", "dress": "8ac0b0", "pat": 4, "glasses": "c85a7a", "belly": 0.4, "tall": 0.88},
 	"Opal": {"skin": "7a5038", "hair": "e0dcd6", "hair_style": "bun", "dress": "5a3a7a", "coat": "8a6ab0", "tall": 0.94},
 	"Tanya": {"skin": "c08a68", "hair": "2a1c18", "hair_style": "pony", "top": "d8683a", "legs": "3a3a48", "apron": "4a4a54", "tall": 1.04},
-	"Bo": {"skin": "e0b090", "hair": "a86a3a", "hair_style": "ring", "beard": "tache", "top": "4a7a5a", "pat": 16, "legs": "6a5a48", "belly": 1.0, "tall": 1.12},
+	"Bo": {"skin": "e0b090", "hair": "9a4e24", "hair_style": "tufts", "beard": "tache", "top": "4a6a34", "pat": 15, "legs": "6a5a48", "belly": 1.0, "jowl": 0.8, "tall": 1.12},
 	"Curtis": {"skin": "8a5c40", "hair": "2a2220", "hair_style": "short", "top": "e8e0c8", "legs": "3a4a5a", "glasses": "2a2a2a", "belly": 0.3, "tall": 1.0},
 }
 const PLACES := {LOT: {"door": "gate", "zoom": 13.0, "clock": "NOTHING COSTS ANYTHING", "notes": [[24, 35, "The gate"], [24, 27, "Merle's rules"], [8, 27, "The bin"], [40, 27, "My table"], [40, 9, "The end stall"]]}}

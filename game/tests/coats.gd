@@ -45,11 +45,11 @@ func _ready() -> void:
 			print("SUNK IN: ", who, ", ", gone)
 		if not l.has("coat"): continue
 		n += 1
-		var shape := [l.get("belly", 0.0), l.has("dress"), l.get("shorts", false), l.has("apron"), l.get("alien", false), l.get("wide", 1.0)]
+		var shape := [l.get("belly", 0.0), l.has("dress"), l.get("shorts", false), l.has("apron"), Person.blob(l), l.get("wide", 1.0)]
 		if done.has(shape): continue
 		done[shape] = true
 		l.merge(UNDER if l.has("dress") else {"top": UNDER.top, "legs": UNDER.legs}, true)
-		if l.get("alien", false): l.skin = UNDER.top
+		if Person.blob(l): l.skin = UNDER.top
 		l.coat = "0000ff"
 		l.erase("tie"); l.erase("print")
 		for way: String in WAYS:
@@ -110,7 +110,7 @@ func through(l: Dictionary, speed: float, sneak: bool) -> Dictionary:
 ## What he has on his front has to be on it, and not half inside him. The names of what isn't.
 func sunk(l: Dictionary) -> String:
 	if l.has("coat") or l.has("goose") or l.has("sock") or l.has("cube"): return ""
-	var a: bool = l.get("alien", false)
+	var a := Person.blob(l)
 	var gone: PackedStringArray = []
 	for q: Array in [["apron", 0.0, 0.26 if a else 0.12, 0.22], ["tie", 0.0, 0.42 if a else 0.33, 0.13], ["straps", 0.12, 0.3, 0.17], ["print", 0.07, 0.31, 0.05]]:
 		if not l.has(q[0]) or a and q[0] in ["straps", "print"]: continue

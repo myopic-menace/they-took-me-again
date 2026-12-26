@@ -7,10 +7,10 @@ const ASIDES := ["bd"]
 const REALM := "bd_realm"
 const NAMES := {"King Randall": "ffd86a", "Sir Brenda": "ff9a8a", "Wizard Keith": "b8a0ff", "Goblin Phil": "a0d880", "Lady Maureen": "f0b8d8", "Greg": "a8c8d8"}
 const LOOKS := {
-	"King Randall": {"skin": "e0b090", "hair": "c8c0b8", "beard": "full", "dress": "a83a4a", "coat": "a83a4a", "hat": "crown", "belly": 0.5, "glasses": "3a3a44", "tall": 1.03},
-	"Sir Brenda": {"skin": "c08a68", "hair": "8a4a2a", "hair_style": "pony", "top": "a8b0b8", "legs": "8a929a", "print": "a83a32", "belly": 0.4, "tall": 1.08},
+	"King Randall": {"skin": "e0b090", "hair": "c8c0b8", "beard": "full", "dress": "a83a4a", "coat": "a83a4a", "hat": "crown", "belly": 0.5, "glasses": "3a3a44", "hair_style": "messy", "tall": 1.03},
+	"Sir Brenda": {"skin": "a86848", "hair": "8a4a2a", "hair_style": "waves", "top": "a8b0b8", "legs": "8a929a", "print": "a83a32", "belly": 0.4, "tall": 1.08},
 	"Wizard Keith": {"skin": "e6c0a8", "hair": "e8e4dc", "beard": "full", "dress": "4a3a8a", "coat": "4a3a8a", "hat": "wizard", "glasses": "c8a040", "tall": 0.96},
-	"Goblin Phil": {"skin": "8ab070", "hair": "4a5a3a", "hair_style": "ring", "top": "6a4a32", "legs": "4a3a2a", "tie": "a83a32", "glasses": "2a2a2a", "belly": 0.4, "tall": 0.92},
+	"Goblin Phil": {"skin": "78a43c", "hair": "2c2e24", "hair_style": "tufts", "top": "6a4a32", "legs": "4a3a2a", "tie": "a83a32", "glasses": "2a2a2a", "belly": 0.4, "ears": true, "tall": 0.92},
 	"Lady Maureen": {"skin": "7a5038", "hair": "c8c4c0", "hair_style": "bun", "dress": "7a5aa8", "hat": "bd_hennin", "tall": 0.95},
 	"Greg": {"skin": "e0b090", "hair": "5a4030", "top": "9ab0b8", "legs": "7a8a92", "tall": 1.0},
 }

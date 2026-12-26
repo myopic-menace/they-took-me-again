@@ -11,9 +11,9 @@ const LOT := "mn_lot"
 const NAMES := {"Clyde": "ffb07a", "Dwight": "c8d8a0", "Yolanda": "ffb0d0", "Cliff": "a8c8e8", "Hector": "f0c080", "Lars": "c0d8e8", "Rufus": "e0a890", "Vince": "b8b8d8", "Marcy": "ffd890", "Stu": "a8d8b0", "Ingrid": "d8c0f0", "Nadine": "f0a0a0", "Toby": "a0e0e0", "Bettina": "e8d0b0"}
 const LOOKS := {
 	"Clyde": {"skin": "b07a58", "hair": "3a3230", "hair_style": "ring", "top": "e8703a", "legs": "2a2a34", "badge": true, "lanyard": "ffe08a", "belly": 0.6, "tall": 1.02},
-	"Dwight": {"skin": "e8c0a0", "hair": "8a6a4a", "hair_style": "short", "top": "5a7a4a", "legs": "4a4a5a", "glasses": "2a2a2a", "tall": 1.06},
+	"Dwight": {"skin": "e8c0a0", "hair": "9a6638", "hair_style": "messy", "top": "5a7a4a", "legs": "4a4a5a", "glasses": "2a2a2a", "tall": 1.06},
 	"Yolanda": {"skin": "8a5c40", "hair": "2a1e1c", "hair_style": "afro", "top": "d84a8a", "legs": "3a3a5a", "belly": 0.3, "tall": 0.98},
-	"Cliff": {"skin": "e0b090", "hair": "b8b4ac", "beard": "full", "top": "3a5a8a", "legs": "5a5048", "belly": 0.8, "tall": 1.04},
+	"Cliff": {"skin": "e0b090", "hair": "8c8c8e", "beard": "full", "top": "3a5a8a", "legs": "5a5048", "belly": 0.8, "hair_style": "messy", "jowl": 0.3, "tall": 1.04},
 	"Hector": {"skin": "c08a60", "hair": "1e1a1a", "beard": "tache", "top": "c8782a", "pat": 16, "legs": "3a3a40", "tall": 0.97},
 	"Lars": {"skin": "f0d0b8", "hair": "f0e0a0", "hair_style": "long", "top": "8ab0c8", "legs": "e0d8c8", "tall": 1.12},
 	"Rufus": {"skin": "6a4632", "hair": "d8d4cc", "hair_style": "ring", "coat": "7a4a3a", "top": "e8e0d0", "legs": "4a3a34", "belly": 0.5, "tall": 0.95},
@@ -23,7 +23,7 @@ const LOOKS := {
 	"Ingrid": {"skin": "f0d4c0", "hair": "c8c4c0", "hair_style": "bun", "coat": "6a5a9a", "top": "f0ece4", "legs": "3a3444", "glasses": "8a6ab0", "tall": 0.92},
 	"Nadine": {"skin": "a06a48", "hair": "7a2a2a", "hair_style": "curlers", "dress": "c85a5a", "belly": 0.4, "tall": 0.95},
 	"Toby": {"skin": "e8b898", "hair": "3a2a20", "hair_style": "layers", "top": "3ab0b0", "print": "ffffff", "legs": "3a4a6a", "tall": 1.01},
-	"Bettina": {"skin": "c89a7a", "hair": "e8d8b0", "hair_style": "beehive", "coat": "b89a6a", "top": "8a4a3a", "legs": "4a3a3a", "tall": 1.0}}
+	"Bettina": {"skin": "c89a7a", "hair": "d8a83c", "hair_style": "beehive", "coat": "b89a6a", "top": "8a4a3a", "legs": "4a3a3a", "tall": 1.0}}
 const PLACES := {LOT: {"door": "gate", "zoom": 11.5, "clock": "THE DOORS OPEN AT MIDNIGHT", "notes": [[9, 27, "The van"], [7, 11, "The doors"], [20, 19, "The fire"], [30, 19, "Soup"], [38, 17, "The television"]]}}
 const MEDALS := {"mn_front": ["First In Line", "FIRST. I've never been in front of anybody.", "Be first in the line when the doors open."], "mn_pals": ["Save My Place", "Three people saved my place. They know my name.", "Have three people saving your place in one night."], "mn_run": ["Every Midnight", "Five in a row. I don't know what any of them do.", "Get one at five launches running."]}
 const HATS := [["mn_tent", "The Hat I Slept In", "It's a tent. It's got a little flap. It's the only hat I own with a door.", "won"]]

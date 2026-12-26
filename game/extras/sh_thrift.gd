@@ -10,7 +10,7 @@ const INFO := {"name": "Second Helpings", "sign": "SECOND HELPINGS", "wide": 6.8
 	"quiet": "That's the bags done. Somebody'll clean out a garage by tonight. Somebody always does.", "wants": "It's had one owner. He bought it in the spring, and he got up in the fall. That's a review.",
 	"verbs": {"sh_bags": "Sort the bags", "sh_coat": "Look in the coat pocket", "sh_recline": "Look at the recliner", "sh_mugs": "Read the mugs", "lr_recline": "Lean back"}}
 const NAMES := {"Bernadine": "d8a8e0"}
-const LOOKS := {"Bernadine": {"skin": "8a5a44", "hair": "4a3a3c", "hair_style": "bun", "top": "b8689a", "pat": 16, "legs": "4a3a5a", "glasses": "e8c040", "belly": 0.3, "tall": 0.96}}
+const LOOKS := {"Bernadine": {"skin": "8a5a44", "hair": "241c1e", "hair_style": "bun", "top": "b8689a", "pat": 16, "legs": "4a3a5a", "glasses": "e8c040", "belly": 0.3, "jowl": 0.3, "tall": 0.96}}
 const NEWS := {"sh_th": {"when": ["card", 9], "in": "pudding", "thing": "sh_th_door", "say": ["A thrift store", "Second Helpings. Everything the town's ever thrown out, with a PRICE on it."], "c": "d8a8e0"}}
 const MEDALS := {"sh_coat": ["Out Of Pocket", "I read all the notes, and I put every one of them back. That's not snooping. That's being a library.", "Read all ten notes in the brown coat at Second Helpings."]}
 const FACTS := ["The first people to wear secondhand clothes were everybody. There was only the one bear.", "Every lost sock's got a brother somewhere, telling people he's an only child.",

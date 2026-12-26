@@ -9,9 +9,9 @@ extends RefCounted
 const KEEPS := ["lance"]
 const NAMES := {"Dr. Lance": "8ad8e8", "Nurse Vivian": "f0a8c0", "Captain Drake": "e8b070", "The Baroness": "c8a0f0", "The Announcer": "d8d8d0", "The Voice": "a0a8d8", "The Judge": "d8c898"}
 const LOOKS := {
-	"Dr. Lance": {"skin": "e0b090", "hair": "2a2422", "hair_style": "short", "top": "e8f0f0", "coat": "f4f6f6", "legs": "8ab0b8", "tall": 1.06},
+	"Dr. Lance": {"skin": "e0b090", "hair": "1c1a1c", "hair_style": "messy", "top": "e8f0f0", "coat": "f4f6f6", "legs": "8ab0b8", "tall": 1.06},
 	"Nurse Vivian": {"skin": "8a5a40", "hair": "2a1e1e", "hair_style": "bun", "dress": "f0e4ea", "tall": 0.96},
-	"Captain Drake": {"skin": "c88a68", "hair": "b8b0a8", "beard": "full", "top": "3a4a7a", "coat": "2a3a6a", "legs": "2a2a3a", "tall": 1.04},
+	"Captain Drake": {"skin": "c88a68", "hair": "8a8a8c", "beard": "full", "top": "3a4a7a", "coat": "2a3a6a", "legs": "2a2a3a", "hair_style": "messy", "tall": 1.04},
 	"The Baroness": {"skin": "f0d0c0", "hair": "e8e4f0", "hair_style": "beehive", "dress": "6a2a6a", "glasses": "e0c050", "tall": 1.0},
 	"The Announcer": {"skin": "d8a080", "hair": "4a3a30", "hair_style": "short", "top": "2a2a34", "tie": "c83a3a", "legs": "2a2a34", "tall": 1.0},
 	"The Voice": {"skin": "b8a0a8", "hair": "2a2a30", "hair_style": "short", "top": "1e1e28", "coat": "1e1e28", "legs": "1e1e28", "tall": 1.05},

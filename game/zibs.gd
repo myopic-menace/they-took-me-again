@@ -183,7 +183,7 @@ func steps() -> Array:
 			await say("Glorna", "In the AFTERNOON, Zibbert!")
 			await say("Zib", "...Then why did you wake me.")
 			await say("Zib", "Another day on the front line. The surface. The humans. The socks. Somebody has to watch ALL of it.")
-			await say("Zib", "From down here. The truth makes my stalks itch.")
+			await say("Zib", "From down here. The truth makes my eyes itch.")
 			g.hush()
 			g.loose(),
 		"on": {"vrig": func() -> void:

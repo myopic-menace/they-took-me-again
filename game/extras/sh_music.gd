@@ -9,7 +9,7 @@ const INFO := {"name": "Off Key", "sign": "OFF KEY", "wide": 4.6, "who": "Inez",
 	"quiet": "Everybody's in tune. Listen to that. It won't last.", "wants": "You don't touch it, and it makes a noise like a ghost who's been told some news. I waved at it, and it told me everything.",
 	"verbs": {"sh_tune": "Tune something", "sh_piano": "Play one note", "sh_wail": "Wave at the theremin", "sh_guitars": "Look at the guitars", "lr_wail": "Play it"}}
 const NAMES := {"Inez": "ffd078"}
-const LOOKS := {"Inez": {"skin": "c08a60", "hair": "1e1a1c", "hair_style": "long", "top": "26262c", "legs": "6a2a3a", "glasses": "26262c", "tall": 1.02}}
+const LOOKS := {"Inez": {"skin": "c08a60", "hair": "1e1a1c", "hair_style": "long", "top": "26262c", "legs": "6a2a3a", "glasses": "121216", "tall": 1.02}}
 const NEWS := {"sh_mu": {"when": ["card", 13], "in": "pudding", "thing": "sh_mu_door", "say": ["A music store", "Off Key. There's a machine in the window that sings when you go NEAR it."], "c": "ffd078"}}
 const MEDALS := {"sh_tune": ["One Note At A Time", "It took me sixteen visits. That's a normal speed. That's how they built cathedrals.", "Play the whole tune on the piano at Off Key, one note at a time."]}
 const FACTS := ["A piano's got about twenty tons of pull in it. It's just standing there, being brave. In people's parlors.", "The theremin came out of a lab in Russia. They'd been trying to measure gas. It started singing.",
