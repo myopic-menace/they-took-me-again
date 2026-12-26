@@ -479,8 +479,13 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		return
 	for q: Dictionary in cars: # looks before crossing
 		if q.n and is_instance_valid(q.n) and absf(q.n.position.x - p.position.x) < 6.0 and absf(q.n.position.z - p.position.z - signf(d.z) * 1.6) < 0.7 and absf(d.z) > absf(d.x):
+			if float(q.v) < 0.2: # it's stopped, and it may be for him: they'd both wait for ever, and the whole street with them
+				var to := p.position + d.normalized() * 0.4
+				if float(c.get("look", 0.0)) >= 3.0 or not Traffic._touches(q.n, Vector2(to.x, to.z), 1.4): continue
+				c["look"] = float(c.get("look", 0.0)) + dt
 			p.speed = 0.0
 			return
+	if d.length() > 0.0 and not cars.any(func(q: Dictionary) -> bool: return q.n and is_instance_valid(q.n) and q.n.position.distance_to(p.position) < 5.0): c["look"] = 0.0
 	var step := _round(p, d.limit_length(minf(d.length(), pace * dt)), me)
 	c["held"] = float(c.get("held", 0.0)) + dt if step == Vector3.ZERO else 0.0
 	if step == Vector3.ZERO and float(c.held) < 2.0:
