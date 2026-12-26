@@ -220,7 +220,7 @@ class Guests extends Turns.Desk:
 		block(Rect2(r.position + Vector2(268, 190), Vector2(254, 34)), "\"" + said_ + ", part %d...\"" % (on + 1) if on > 0 else said_, 19, UI.TEXT, Kit.hand, true)
 		for i in 3: _head(i, r.position + Vector2(96 + i * 172, 292))
 		back_.show(self, r.position + Vector2(0, 300))
-		for i in 3: block(Rect2(r.position + Vector2(16 + i * 172, 322), Vector2(160, 50)), o.who[i][0] + ("\n(left)" if gone_[i] >= 1.0 else "\nlikes " + o.who[i][1]), 19, UI.TEXT, Kit.hand, true)
+		for i in 3: block(Rect2(r.position + Vector2(16 + i * 172, 311), Vector2(160, 65)), o.who[i][0] + ("\n(left)" if gone_[i] >= 1.0 else "\nlikes " + o.who[i][1]), 19, UI.TEXT, Kit.hand, true)
 		if done: return
 		for i in 3:
 			var c := spot(i)
