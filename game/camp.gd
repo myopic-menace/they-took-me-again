@@ -224,7 +224,7 @@ class Tip extends Mini:
 		woods = Scenery.new(self, Vector2(800, 410), 330, {"sky": Color("141c26"), "night": true, "dim": 0.62})
 		woods.ground(Color("3a5034"), 6, 2.0)
 		woods.m.ball(woods.far_at(400, 90, 9.0), Vector3(0.66, 0.66, 0.05), Color("e8e4d0"), 0, 0.8)
-		for i in 30: woods.m.box(woods.far_at(fmod(i * 173.0, 800), 8 + fmod(i * 47.0, 190), 9.5), Vector3.ONE * 0.035, Color.WHITE, 0, 0.8)
+		for i in 30: woods.m.box(woods.far_at(Looker.speck(i).x * 800, 8 + Looker.speck(i).y * 190, 9.5), Vector3.ONE * 0.035, Color.WHITE, 0, 0.8)
 		for i in 14: if absi(i * 61 - 400) > 70: woods.prop("pine", i * 61, 312 + (i * 5 % 3) * 7, {"s": 0.62 + (i * 53 % 7) * 0.035}, i * 50.0)
 		var at := woods.over(400, 180, 360)
 		woods.m.bar(at + Vector3(-1.3, 0.05, 0), at + Vector3(1.3, -0.05, 0), 0.07, Color("6a4c34"), 1, 0, 7, 0.045).bar(at + Vector3(0.7, 0, 0), at + Vector3(1.05, 0.34, 0), 0.03, Color("6a4c34"), 1)

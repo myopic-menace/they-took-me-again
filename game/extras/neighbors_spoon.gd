@@ -108,7 +108,7 @@ class Rounds extends Mini:
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 372))
 		draw_rect(r, Color("10142a"))
-		for i in 26: draw_circle(r.position + Vector2(fmod(i * 137.0, 400.0) + 60, fmod(i * 53.0, 170.0) + 8), 1.4, Color(1, 1, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
+		for i in 26: draw_circle(r.position + Vector2(Looker.speck(i).x * 400.0 + 60, Looker.speck(i).y * 170.0 + 8), 1.4, Color(1, 1, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
 		draw_circle(r.position + Vector2(170, 160), 24, Color("e8e4c8"))
 		draw_rect(Rect2(r.position + Vector2(0, 312), Vector2(876, 60)), Color("1a2a1e"))
 		# the house, and who's at the window

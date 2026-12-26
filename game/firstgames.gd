@@ -1322,7 +1322,7 @@ class Herd extends Mini:
 		field.ground(Color("8c9bb2") if night and snow else Color("5a6a48") if night else Looker.ground(Color("7aa84e")), 0 if snow else 6, 3.4)
 		field.m.ball(field.far_at(720, 56, 6.0), Vector3(0.4, 0.4, 0.05), Color("f4f0d8") if night else Color("ffe48a"), 0, 0.35)
 		if night: # in the corn
-			for i in 26: field.m.box(field.far_at(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 90), 7.0), Vector3.ONE * 0.03, Color.WHITE, 0, 1.0)
+			for i in 26: field.m.box(field.far_at(Looker.speck(i).x * 840, 8 + Looker.speck(i).y * 90, 7.0), Vector3.ONE * 0.03, Color.WHITE, 0, 1.0)
 			for i in 15:
 				field.prop("corn", 10 + i * 59, 168, {}, i * 50.0, 1.0)
 				field.prop("corn", 36 + i * 59, 180, {}, i * 70.0, 0.9)

@@ -328,7 +328,7 @@ class Chain extends Mini:
 		frame("IT'S ALL CONNECTED", "Each one starts with the end of the last" if says <= 0.0 and n < 2 else "")
 		var a := area.position + Vector2(24, 62)
 		draw_rect(Rect2(a, Vector2(832, 200)), Color("141c30"))
-		for i in 26: draw_circle(a + Vector2(fmod(i * 137.0, 826.0) + 3, fmod(i * 53.0, 74.0) + 6), 1.3, Color("c8d0e8", 0.7))
+		for i in 26: draw_circle(a + Vector2(Looker.speck(i).x * 826.0 + 3, Looker.speck(i).y * 74.0 + 6), 1.3, Color("c8d0e8", 0.7))
 		for i in 12: _house(a + Vector2(8 + i * 69, 196 - (i * 7) % 26), i)
 		draw_rect(Rect2(a + Vector2(0, 186), Vector2(832, 14)), Color("0c1018"))
 		draw_rect(Rect2(a + Vector2(0, 200), Vector2(832, 68)), Color("8a6a42")) # the board, as far as it's got

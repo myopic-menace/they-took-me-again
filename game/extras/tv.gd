@@ -198,7 +198,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 		"tv_back":
 			m.size = v.call(14.0, 4.4, 0.4)
 			m.box(v.call(0, 2.2, 0), v.call(14.0, 4.4, 0.16), Color("1a1a3a"))
-			for i in 30: m.ball(v.call(-6.6 + fmod(i * 4.37, 13.2), 2.6 + fmod(i * 1.31, 1.6), 0.09), v.call(0.03, 0.03, 0.01), Color.WHITE, 0, 1.2)
+			for i in 30: m.ball(v.call(-6.6 + Looker.speck(i).x * 13.2, 2.6 + Looker.speck(i).y * 1.6, 0.09), v.call(0.03, 0.03, 0.01), Color.WHITE, 0, 1.2)
 			for i in 8: m.box(v.call(-5.8 + i * 1.35, 0.7 + (i * 3 % 4) * 0.12, 0.09), v.call(1.1, 1.4 + (i * 3 % 4) * 0.24, 0.03), Color("2e2e58")).box(v.call(-5.8 + i * 1.35, 0.9, 0.115), v.call(0.22, 0.24, 0.01), Color("ffd86a"), 0, 0.9)
 			for i in 5: m.box(v.call(5.3, 0.4 + i * 0.5, 0.1), v.call(3.0 - i * 0.52, 0.5, 0.03), Color("5a3040").lightened(i * 0.03))
 			m.ball(v.call(5.3, 2.85, 0.12), v.call(0.42, 0.26, 0.03), Color("ff7a2a"), 0, 1.4).ball(v.call(2.6, 2.45, 0.1), v.call(0.4, 0.4, 0.02), Color("f0ead0"), 0, 0.6)
@@ -771,7 +771,7 @@ class Telly extends Mini:
 		var z := 1.0 + since * 0.05
 		match q[0]:
 			"title":
-				for i in 40: draw_circle(r.position + Vector2(fmod(i * 137.0, 720), fmod(i * 71.0, 420)), 2, Color.WHITE)
+				for i in 40: draw_circle(r.position + Vector2(Looker.speck(i).x * 720, Looker.speck(i).y * 420), 2, Color.WHITE)
 				draw_circle(m + Vector2(200, -120), 54, Color("e8e4d0")); draw_colored_polygon(PackedVector2Array([m + Vector2(-60, 30), m + Vector2(60, 30), m + Vector2(190, 200), m + Vector2(-190, 200)]), Color("8affc8", 0.25)); draw_circle(m + Vector2(0, 6), 46, Color("9aa8b0")); draw_rect(Rect2(m + Vector2(-120, 4), Vector2(240, 24)), Color("7a8890"))
 			"norb":
 				draw_rect(r, Color("24140e"))

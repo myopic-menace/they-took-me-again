@@ -350,7 +350,7 @@ static func play(which: String) -> Mini:
 
 
 class Rope extends Mini:
-	## Hold to go down. Let go when the light comes round.
+	## Hold to go down. Let go when it clicks.
 	var y := 0.0
 	var v := 0.0
 	var seen := 0
@@ -376,6 +376,7 @@ class Rope extends Mini:
 				seen += 1
 				on = 0.0
 				beam = 2.2
+				warned = false
 				y = maxf(0.0, y - 0.16)
 				v = 0.0
 				said = ["\"Hello? ...Is that a big spider?\"", "\"Evening!\"", "\"Mind the lampshade!\""][seen % 3]
@@ -408,7 +409,7 @@ class Rope extends Mini:
 			hall.m.box(c + Vector3(0, 0.2, 0.04), Vector3(0.72, 0.07, 0.03), Color("1a1a20")).box(c + Vector3(0, 0.36, 0.04), Vector3(0.4, 0.27, 0.03), Color("1a1a20"))
 
 	func _draw() -> void:
-		frame("THE SKYLIGHT", "Hold %s to go down. Let go when the light comes around." % Controls.key("use"))
+		frame("THE SKYLIGHT", "Hold %s to go down. Let go when his flashlight clicks." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		if hall == null: _hall()
 		hall.show(self, r.position)
