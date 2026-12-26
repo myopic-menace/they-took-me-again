@@ -204,7 +204,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("bed", 13.0, 25.2, 0, {"c": "b87a90"}, u("mombed", "Mom's bed", "Hospital corners. You could bounce a satellite off it."))
 	p.put("dresser", 15.6, 24.35, 0, {"lamp": 1}, u("momdresser", "Mom's dresser", "Jewelry. Coupons. A bowling glove with only three fingers. Huh."))
 	p.put("toilet", 17.6, 24.5, 0, {}, u("toilet", "Toilet", "The seat's got a cover. The lid's got a cover. The tank's got a cover. Mom doesn't like it to be cold."))
-	p.put("basin", 18.5, 24.3, 0, {}, u("mirror", "Mirror", "I nod. He nods. Every morning, same time. One day he'll be late."))
+	p.put("basin", 18.5, 24.3, 0, {}, u("mirror", "Mirror", "I nod. He nods. Every time. One day he'll be late."))
 	p.put("tub", 18.9, 27.4, 0, {"c": "ffffff"}, {"s": 0.95})
 	p.put("bulb", 18.4, 25.8, 0, {"e": 0.8, "r": 4.0, "lc": "f0f4ff"}, {"free": true})
 	# yard
