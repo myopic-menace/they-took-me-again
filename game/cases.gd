@@ -289,7 +289,7 @@ const TOWN := [
 			["Norb", "Dad. I've got some solder."], ["Dad", "..."], ["Dad", "Is that sixty forty? With the rosin core?"], ["Norb", "Yeah."], ["Dad", "Well, then. I suppose I can come home."], ["Dad", "...You grew into the hat."]],
 		"truth": "Nobody took Dad. Dad was in line.", "end": "There are six invitations in his cooler, one for every year. \"TUESDAY. N.P. WOULD LOVE YOU THERE.\" He'd have lost his place."},
 
-	{"id": "chain", "from": 3, "title": "Do Not Delete", "lead": "I've got an email. \"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED IN YOU.\" Who's Carol?",
+	{"id": "chain", "from": 3, "title": "Do Not Delete", "lead": "I've got an email. \"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED.\" Who's Carol?",
 		"stops": [
 			{"at": "pc", "place": "basement", "hint": "It's on the computer, in the basement. Don't delete it. Don't even hover.", "talk": [["Norb", "\"FWD, FWD, FWD, FWD: DO NOT DELETE. Carol is a ghost. Carol checks her email.\""], ["Norb", "I don't have ten people. I've got four, and one's a fish."], ["Norb", "It came from Dot. Somebody sent it to her. I'm following this thing back to where it started."]]},
 			{"at": "@Dot", "hint": "Ask Dot who sent it to her. The Gulp 'n' Go, on Gravy Boulevard.", "talk": [["Norb", "Who sent you Carol?"], ["Dot", "Kiran. I forwarded it to ten people. I only know eight. I sent it to pump four twice."]]},
