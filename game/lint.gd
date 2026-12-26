@@ -453,8 +453,7 @@ class Creep extends Mini:
 		draw_set_transform(Vector2(x - 30, y - 58), 0, Vector2(1, 0.3)); draw_circle(Vector2.ZERO, 42, Color("302e36")); draw_set_transform(Vector2.ZERO)
 		# and the man in front
 		var px := x + 62
-		draw_rect(Rect2(px - 9, y - 30, 18, 28), Color("2b2a30")); draw_circle(Vector2(px, y - 38), 11, Color("ecc4aa")); draw_arc(Vector2(px, y - 40), 11, PI, TAU, 12, Color("6a4a30"), 6)
-		draw_line(Vector2(px - 5, y - 4), Vector2(px - 5 + (sin(walk) * 6 if went else 0.0), y + 9), Color("ecc4aa"), 5); draw_line(Vector2(px + 5, y - 4), Vector2(px + 5 - (sin(walk) * 6 if went else 0.0), y + 9), Color("ecc4aa"), 5)
+		Dolls.draw(self, Dolls.him_in({"hat": ""}), Vector2(px, y + 9), 0.42, {"face": 1.0, "walk": 1.4 if went else 0.0})
 		bar(r.position + Vector2(20, 16), 800, at, UI.GREEN)
 		draw_rect(Rect2(r.position + Vector2(130, 40), Vector2(580, 34)), Color(0, 0, 0, 0.7))
 		middle(r.position + Vector2(420, 64), line, 22, Color("ff7a6a") if state == 2 or hit > 0.0 else UI.AMBER if state == 1 else UI.TEXT)
@@ -530,11 +529,7 @@ class Fitting extends Mini:
 			if i < 6: draw_arc(r.position, 45 + i * 48, 0, PI / 2, 14, Color("e8e4f0", 0.2), 1.5)
 		var c := r.position + Vector2(420, 250)
 		# the head
-		draw_circle(c + Vector2(0, 62), 66, Color("ecc4aa")); draw_rect(Rect2(c + Vector2(-60, 60), Vector2(120, 46)), Color("ecc4aa")); draw_circle(c + Vector2(0, 108), 58, Color("7a5434"))
-		draw_circle(c + Vector2(0, 88), 45, Color("ecc4aa"))
-		for k: float in [-1.0, 1.0]:
-			draw_circle(c + Vector2(k * 25, 66), 18, Color("f4f0e6")); draw_circle(c + Vector2(k * 25 + clampf((pull - 0.5) * 8, -5, 5), 62), 6, Color("2a221e")); draw_arc(c + Vector2(k * 25, 66), 19, 0, TAU, 20, Color("20202a"), 4)
-		draw_line(c + Vector2(-14, 107), c + Vector2(14, 107 + (6 if wait > 0.0 and not fits else -4)), Color("7a3a36"), 4)
+		Dolls.bust(self, Dolls.him_in({"hat": ""}), c + Vector2(0, 66), 66.0, {"lids": 1.0, "gaze": Vector2(clampf((pull - 0.5) * 0.4, -0.2, 0.2), -0.08), "gape": 0.5 if wait > 0.0 and not fits else 0.0, "clip": r})
 		# the hat, as far as it's got
 		var part := func(i: int) -> float: return (pull if i == job else done_[i]) if i <= job else 0.0
 		var brim: float = 62 + (part.call(0) as float) * 130.0
@@ -680,9 +675,7 @@ class Sweep extends Mini:
 			draw_set_transform(Vector2(hx, hy - 14), 0, Vector2(1, 0.24)); draw_circle(Vector2.ZERO, 64, Color("1c1a20")); draw_set_transform(Vector2.ZERO)
 			draw_rect(Rect2(hx - 36, hy - 60, 72, 44), Color("26242c")); draw_rect(Rect2(hx - 36, hy - 28, 72, 11), Color("8a2f36"))
 			var lean := -10.0 if trip > 0.0 else 6.0
-			for k: float in [-1.0, 1.0]: draw_line(me + Vector2(k * 4, -18), me + Vector2(k * 4 + sin(t * 20.0 + k * 1.57) * (13.0 if y <= 0.0 else 4.0), 0), Color("ecc4aa"), 6)
-			draw_line(me + Vector2(0, -18), me + Vector2(lean, -44), Color("2b2a30"), 22); draw_circle(me + Vector2(lean * 1.3, -56), 13, Color("ecc4aa")); draw_arc(me + Vector2(lean * 1.3, -58), 13, PI * 0.95, TAU, 12, Color("7a5434"), 7)
-			draw_line(me + Vector2(lean, -44), me + Vector2(lean + 20, -52 + sin(t * 20.0) * 12), Color("2b2a30"), 6)
+			Dolls.draw(self, Dolls.him_in({"hat": ""}), me, 0.56, {"face": 1.0, "walk": 3.4 if y <= 0.0 else 0.0, "pose": "panic" if y > 0.0 or trip > 0.0 else "stand", "bend": Vector3(-0.3 if trip > 0.0 else 0.12, 0, 0)})
 		# the vacuum
 		var vx := r.position.x + 20 + (1.0 - gap) * 230.0 - 140.0
 		var head := Vector2(maxf(vx, r.position.x), floor_.y - 96) + j

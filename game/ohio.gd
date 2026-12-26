@@ -442,11 +442,9 @@ class Commute extends Mini:
 		for x: float in [-60.0, 60.0]: draw_circle(at + Vector2(x, 54), 22, Color("1a1a1e")); draw_circle(at + Vector2(x, 54), 9, Color("8a8a90"))
 		draw_rect(Rect2(at + Vector2(-104, 10), Vector2(10, 16)), Color("ff4a3a")); draw_rect(Rect2(at + Vector2(94, 10), Vector2(10, 16)), Color("fff0b0"))
 		if theirs:
-			draw_circle(at + Vector2(26, -14), 13, Color("a48cc4"))
-			for x: float in [-6.0, 6.0]: draw_line(at + Vector2(26 + x, -24), at + Vector2(26 + x * 1.6, -48), Color("a48cc4"), 4); draw_circle(at + Vector2(26 + x * 1.6, -50), 6, Color.WHITE); draw_circle(at + Vector2(24 + x * 1.6, -50), 2.5, Color.BLACK)
+			Dolls.bust(self, "Vleem", at + Vector2(27, -14), 10.0, {"face": 1.0, "clip": Rect2(at + Vector2(4, -64), Vector2(46, 63))})
 		else:
-			draw_circle(at + Vector2(26, -12), 14, Color("ecc4aa"))
-			if not Worn.on(self, at + Vector2(26, -23), 40): draw_rect(Rect2(at + Vector2(6, -27), Vector2(40, 4)), Color("33313a")); draw_rect(Rect2(at + Vector2(15, -40), Vector2(23, 14)), Color("33313a"))
+			Dolls.bust(self, "Norb", at + Vector2(27, -16), 10.0, {"face": 1.0, "clip": Rect2(at + Vector2(4, -64), Vector2(46, 63))})
 
 
 class Slouch extends Mini:
@@ -502,19 +500,5 @@ class Slouch extends Mini:
 		bar(r.position + Vector2(20, 390), 760, good / 6.0, UI.GREEN)
 
 	func _him(foot: Vector2, k: float, z: float, skin: Color, them: bool) -> void:
-		var lean := k * 46.0 * z
-		var h := lerpf(150.0, 74.0, k) * z
-		var hip := foot + Vector2(0, -62 * z * (1.0 - k * 0.35))
-		var neck := hip + Vector2(lean, -h * 0.62)
-		for x: float in [-13.0, 13.0]: draw_line(hip + Vector2(x * z, 0), foot + Vector2((x * 1.4 - k * 14.0) * z, 0), Color("3a3a44"), 15 * z)
-		draw_line(hip, neck, Color("1f1e26"), 46 * z)
-		draw_circle(hip + Vector2(10 + k * 12, -12) * z, (27 + k * 10) * z, Color("6a6a72"))
-		draw_line(neck + Vector2(0, 14 * z), neck + Vector2(18 + k * 20, 74 + k * 16) * z, Color("1f1e26"), 14 * z)
-		var head := neck + Vector2(16 * k, -22 + k * 14) * z
-		draw_circle(head, 21 * z, skin)
-		if them:
-			for x: float in [-9.0, 9.0]: draw_circle(head + Vector2(x, -4) * z, 7 * z, Color.WHITE); draw_circle(head + Vector2(x + 2, -3) * z, 3 * z, Color.BLACK)
-		else:
-			for x: float in [-7.0, 9.0]: draw_circle(head + Vector2(x, -2) * z, 6 * z, Color.WHITE); draw_circle(head + Vector2(x + 1, -1) * z, 2.4 * z, Color.BLACK)
-		draw_circle(head + Vector2(2, 13) * z, 13 * z, Color("8a5a34"))
-		if not Worn.on(self, head + Vector2(0, -15) * z, 64 * z): draw_rect(Rect2(head + Vector2(-32, -21) * z, Vector2(64, 6) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -40) * z, Vector2(36, 21) * z), Color("33313a")); draw_rect(Rect2(head + Vector2(-18, -25) * z, Vector2(36, 5) * z), Color("8a2f36"))
+		var who := Dolls.him_in({"skin": skin.to_html(false)}) if them else Dolls.him()
+		Dolls.draw(self, who, foot, 1.45 * z, {"face": 1.0, "crouch": k * 0.45, "bend": Vector3(k * 0.75, 0, 0), "nod": k * 0.35, "walk": 0.0, "left": foot + Vector2(k * 26.0 - 20.0, -62) * z, "right": foot + Vector2(20.0 + k * 44.0, -58) * z})

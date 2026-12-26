@@ -416,15 +416,12 @@ class Rope extends Mini:
 			draw_circle(p, 86, Color("fff0a0", 0.16 * a))
 		elif warned: draw_circle(r.position + Vector2(786, 330), 12 + sin(t * 30) * 3, Color("fff0a0", 0.7))
 		var gd := r.position + Vector2(800, 330)
-		draw_rect(Rect2(gd + Vector2(-16, -10), Vector2(34, 54)), Color("3a4a6a")); draw_circle(gd + Vector2(0, -24), 14, Color("d8a88a")); draw_rect(Rect2(gd + Vector2(-18, -40), Vector2(36, 9)), Color("26344e")); draw_rect(Rect2(gd + Vector2(-22, -4), Vector2(18, 9)), Color("1a1a20"))
+		Dolls.draw(self, "Night Guard Phil", gd + Vector2(0, 52), 0.72, {"face": -1.0, "left": gd + Vector2(-26, -6)})
+		draw_rect(Rect2(gd + Vector2(-32, -10), Vector2(18, 9)), Color("1a1a20"))
 		draw_line(Vector2(r.position.x + 420, top), p + Vector2(0, -20), Color("c8b088"), 4)
 		# upside down's how they do it. He's gone the other way
-		var skin := Color("ecc4aa"); var coat := Color("1c1c22")
-		draw_circle(p + Vector2(0, 14), 32, coat); draw_circle(p + Vector2(0, -28), 17, skin); draw_rect(Rect2(p + Vector2(-26, -42), Vector2(52, 5)), Color("2a2830")); draw_rect(Rect2(p + Vector2(-14, -58), Vector2(28, 17)), Color("2a2830"))
-		for sx: float in [-1.0, 1.0]:
-			draw_line(p + Vector2(sx * 24, 6), p + Vector2(sx * 58, -10 + sin(t * 5 + sx) * (3 + v * 60)), coat, 12); draw_circle(p + Vector2(sx * 60, -11 + sin(t * 5 + sx) * (3 + v * 60)), 6, skin)
-			draw_line(p + Vector2(sx * 12, 38), p + Vector2(sx * 34, 66 + sin(t * 4 + sx * 2) * 4), skin, 11); draw_rect(Rect2(p + Vector2(sx * 34 - 9, 64 + sin(t * 4 + sx * 2) * 4), Vector2(18, 7)), Color("5a3c26"))
-			draw_circle(p + Vector2(sx * 7, -28), 5, Color.WHITE); draw_circle(p + Vector2(sx * 7, -26), 2.4, Color.BLACK)
+		var kick := sin(t * 5.0) * (3 + v * 60)
+		Dolls.draw(self, "Norb", p + Vector2(0, 82), 1.0, {"pose": "float", "left": p + Vector2(-58, -10 + kick), "right": p + Vector2(58, -10 - kick)})
 		bar(r.position + Vector2(20, 398), 800, y, UI.GREEN)
 		if on > 0.0 or talk > 0.0:
 			draw_rect(Rect2(r.position + Vector2(16, 284), Vector2(350, 40)), Color(0, 0, 0, 0.8)) # beside him, however far down he's got
