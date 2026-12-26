@@ -2,7 +2,10 @@ extends Node
 ## How smoothly it runs for somebody who's walking, riding, and going in and out of buildings: how long every frame's work takes, and
 ## which ones are long enough to be felt. It's a real walk, with the stick, in a town that's well along.
 ## godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- [--only=walk,ride,doors,home,save] [--worst=12] [--limit=40]
+##   [--season=3.6] [--sky=storm] [--hour=22] [--turns=17]
 ## With --limit it fails if any frame out in town takes longer than that, in thousandths of a second.
+## --season (as in seasons.gd), --sky and --hour hold the year, the weather and the clock where they are. --turns starts the clock there
+## and lets it go, with another kind of weather every forty seconds: the town has the most to do at dusk and at dawn.
 var g: Game
 var last := 0
 var took: Array = [] # [thousandths of a second, what was going on]
@@ -13,6 +16,12 @@ var limit := 0.0
 var bad := 0
 var mounted := 0
 var counted := 0
+var season := -1.0
+var sky := ""
+var clock := -1.0
+var turns := -1.0
+var turned := 0
+const SKIES := ["", "rain", "", "fog", "snow", "", "storm", "nuggets"]
 
 
 func _ready() -> void:
@@ -21,6 +30,10 @@ func _ready() -> void:
 		if a.begins_with("--only="): only = Array(a.get_slice("=", 1).split(","))
 		if a.begins_with("--worst="): worst = int(a.get_slice("=", 1))
 		if a.begins_with("--limit="): limit = float(a.get_slice("=", 1))
+		if a.begins_with("--season="): season = float(a.get_slice("=", 1))
+		if a.begins_with("--sky="): sky = a.get_slice("=", 1)
+		if a.begins_with("--hour="): clock = float(a.get_slice("=", 1))
+		if a.begins_with("--turns="): turns = float(a.get_slice("=", 1))
 	process_priority = -100000
 	Controls.set_up()
 	seed(5)
@@ -54,7 +67,9 @@ func _ready() -> void:
 			G.flags["case_" + c.id] = true
 	G.cases[Bike.CASE] = -1
 	Bike.box()["built"] = true
-	g.set_hour(12.0, true)
+	g.set_hour(clock if clock >= 0.0 else turns if turns >= 0.0 else 12.0, true)
+	Seasons.hold = season
+	Weather.force = sky
 	for c in g.ui.over.get_children(): c.queue_free()
 	await g.begin()
 	await calm()
@@ -87,6 +102,7 @@ func _ready() -> void:
 		for q: Vector3 in ends.slice(0, 7): await to(q, true, "walking")
 		tell("walking")
 	if "ride" in only:
+		if not Trouble.ev.is_empty(): Trouble.ev.limit = 0.0 # some of them have him on foot for minutes
 		await calm()
 		mount()
 		took.clear()
@@ -166,6 +182,7 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 	await get_tree().process_frame
 	what = doing
 	var n := 0
+	var was := g.norb.position
 	while not route.is_empty() and n < 60 * 90:
 		n += 1
 		if g.tied() or g.ui.talk.visible or g.ui.over.get_child_count() > 0:
@@ -186,14 +203,19 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 		if run and G.fizz < 0.5: G.fizz = 1.0
 		if run != Input.is_action_pressed("g_run"): event("g_run", run)
 		what = "%s, at %d %d" % [doing, me.x, me.z]
-		if n % 240 == 0 and g.norb.speed < 0.1: # caught on something
-			g.norb.position = p.nearest_free(route[0])
+		if n % 240 == 0: # caught on something, or nose to nose with a car that's too polite to go first
+			if me.distance_to(was) < 1.0: g.norb.position = p.nearest_free(route[mini(6, route.size() - 1)])
+			was = me
 		await get_tree().process_frame
 	stick(Vector2.ZERO)
 	event("g_run", false)
 
 
 func _process(_dt: float) -> void:
+	if clock >= 0.0 and g and g.playing: g.set_hour(clock, true)
+	if turns >= 0.0 and what != "":
+		turned += 1
+		Weather.force = SKIES[turned / 2400 % SKIES.size()]
 	var t := Time.get_ticks_usec()
 	if last > 0 and what != "": took.append([(t - last) / 1000.0, what])
 	last = t
