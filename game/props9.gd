@@ -184,7 +184,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.at(v(0.4, 1.25, 0.42), v(0, 43, 0)).ball(v(0, 0, 0.02), v(0.3, 0.55, 0.16), BLACK).box(v(0, -1.23, 0.55), v(0.8, 0.02, 0.4), Color("8a6a3a"), 15).say(v(0, -1.2, 0.55), v(-90, 0, 0), "HI", 0.24, BLACK).at()
 			for i in 9:
 				var a := i * 2.4
-				m.ball(v(cos(a) * 1.2, 3.7 + (i % 3) * 0.5, sin(a) * 1.2), v(0.95, 0.75, 0.95), Color("46603a").darkened((i % 4) * 0.05), 6, 0, 5, 9)
+				m.bough(v(cos(a) * 0.3, 3.1, sin(a) * 0.3), v(cos(a) * 1.2, 3.7 + (i % 3) * 0.5, sin(a) * 1.2), v(0.95, 0.75, 0.95), Color("46603a").darkened((i % 4) * 0.05), 0.1)
 		"crumbs":
 			m.size = v(0, 0, 0)
 			for i in 22:
