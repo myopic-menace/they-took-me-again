@@ -919,7 +919,7 @@ class Book extends Paper:
 					hand(R.position + Vector2(60, y + 71), "Like: " + ", ".join(like) + ".", 20, Color("6a6a7a"), 350)
 				y += 118.0
 			if "" not in have: hand(R.position + Vector2(24, 470), "I've got all of it. I've got ALL of it.", 26, Color("2a6a3a"))
-			elif no > 0.0: hand(R.position + Vector2(24, 470), "Not yet. Drawers. Bins. DRAWERS.", 26, Color("a8443a"))
+			elif no > 0.0: hand(R.position + Vector2(24, 470), "Not yet. Drawers. Bins. DRAWERS.", fit(Kit.hand, "Not yet. Drawers. Bins. DRAWERS.", 26, 366), Color("a8443a"))
 		var can: bool = Workshop.can_make(k)
 		middle(Vector2(area.get_center().x, area.position.y + 532), "%s: turn the page      %s%s: put it down" % [Controls.key("move"), (Controls.key("use") + ": BUILD IT      ") if can else "", Controls.key("back")], 22, UI.TEXT)
 
@@ -1170,7 +1170,7 @@ class Balance extends Mini:
 		draw_set_transform(Vector2.ZERO)
 		bar(area.position + Vector2(240, 76), 400, way / float(o.far), UI.GREEN)
 		var l: Array = o.lines
-		middle(Vector2(area.get_center().x, area.position.y + 488), o.oops if oops > 0.0 else l[int(t / 4.0) % l.size()], 25, UI.AMBER if oops > 0.0 else UI.TEXT, Kit.hand)
+		shout(Vector2(area.get_center().x, area.position.y + 488), o.oops if oops > 0.0 else l[int(t / 4.0) % l.size()], 25, UI.AMBER if oops > 0.0 else UI.TEXT, Kit.hand)
 
 
 class Dig extends Mini:
@@ -1407,7 +1407,7 @@ class View extends Mini:
 			var b := TAU * (i + 1) / 48.0
 			draw_colored_polygon(PackedVector2Array([c + Vector2.from_angle(a) * Vector2(r * 1.5, r), c + Vector2.from_angle(b) * Vector2(r * 1.5, r), c + Vector2.from_angle(b) * size.x, c + Vector2.from_angle(a) * size.x]), Color("060708"))
 		draw_rect(Rect2(0, h - 96, size.x, 96), Color(0, 0, 0, 0.6))
-		middle(Vector2(c.x, h - 58), near, 25, UI.TEXT, Kit.hand)
+		middle(Vector2(c.x, h - 58), near, fit(Kit.hand, near, 25, size.x - 60), UI.TEXT, Kit.hand)
 		middle(Vector2(c.x, h - 20), "%s: look along the town      %s: that'll do" % [Controls.key("move"), Controls.key("use")], 21, UI.DIM)
 
 

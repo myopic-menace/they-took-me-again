@@ -276,7 +276,7 @@ class Bench extends Workshop.Paper:
 			if i == hole: r.position.x += sin(t * 60.0) * 5.0 * maxf(0.0, no)
 			draw_rect(r, Color(0.55, 0.42, 0.25, 0.16))
 			draw_rect(r, Color("c8842a") if i == hole else Color(0.4, 0.3, 0.2, 0.4), false, 3.0 if i == hole else 1.5)
-			hand(r.position + Vector2(12, 24), [q.a[1], q.b[1], "And one thing that's just for me"][i], 19, Color("6a5a4a"), 364)
+			hand(r.position + Vector2(12, 24), [q.a[1], q.b[1], "And one thing that's just for me"][i], 19, Color("6a5a4a"), 364, 52)
 			if put_in[i] != "": hand(r.position + Vector2(12, 52), Loot.FINDS[put_in[i]][0], 24, Color("2a6a3a"), 364)
 		hand(L.position + Vector2(24, 502), said if said != "" else "Slip %d of %d" % [n + 1, o.slips.size()], 18, Color("8a2a2a") if said != "" else Color("6a5a4a"), 392)
 		var R := Rect2(area.position + Vector2(450, 0), Vector2(430, 520))

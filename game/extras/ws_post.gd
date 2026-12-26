@@ -337,7 +337,10 @@ class Round extends Mini:
 				var s := signf(d)
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(0, 8), c + Vector2(s * 12, 0)]), UI.GREEN)
 				var words := "%s, %d yards" % [q[1], int(absf(d) * 4)]
-				text(c + Vector2(-10 - Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x if d > 0 else 10, 6), words, 17, UI.TEXT)
+				var wide := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+				var from := c + Vector2(-10 - wide if d > 0 else 10, 6)
+				draw_rect(Rect2(from + Vector2(-5, -18), Vector2(wide + 10, 24)), Color(0.04, 0.05, 0.09, 0.75))
+				draw_string(Kit.ui, from, words, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, UI.TEXT)
 		if Settings.easy and dropped.is_empty() and not ended: # about where it would come down
 			var fall := (y - 1.0) / 3.1 + 0.3
 			draw_circle(to.call(x + lerpf(vx, wind(FLOOR), 0.45) * fall * 0.72, 0.3), 5.0, Color(1.0, 0.85, 0.4, 0.8))

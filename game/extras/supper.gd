@@ -299,7 +299,7 @@ class Door extends Workshop.Paper:
 		draw_set_transform(Vector2.ZERO)
 		if n < WORDS.length(): # on the back of an envelope
 			sheet(Rect2(r.position + Vector2(40, 440), Vector2(580, 96)), Color("f4eed8"))
-			hand(r.position + Vector2(60, 480), READS[n - 1], 27, INK, 545)
+			hand(r.position + Vector2(60, 480), READS[n - 1], 27, INK, 545, 72)
 		middle(Vector2(c, r.end.y + 38), Controls.tidy("%s: step back" % Controls.key("back")), 22, UI.TEXT)
 
 

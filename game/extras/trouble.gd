@@ -631,7 +631,7 @@ class Fuses extends Mini:
 			text(r.position + Vector2(324, 26), str(l[i][1]), 21, UI.AMBER, Kit.bold)
 		draw_rect(lever(), Color("8a3a32"))
 		middle(lever().get_center() + Vector2(0, 8), "PULL", 24, Color.WHITE, Kit.bold)
-		if quip != "": draw_multiline_string(Kit.hand, area.position + Vector2(560, 470 if quip.length() < 34 else 458), quip, HORIZONTAL_ALIGNMENT_LEFT, 306, 20, 2, Color("fff0c0"))
+		if quip != "": draw_multiline_string(Kit.hand, area.position + Vector2(560, 470 if quip.length() < 34 else 458), quip, HORIZONTAL_ALIGNMENT_LEFT, 306, fit(Kit.hand, quip, 20, 306, 52), 2, Color("fff0c0"))
 		if zap > 0.0:
 			for k in 5:
 				var a := area.position + Vector2(randf() * 880, 60)

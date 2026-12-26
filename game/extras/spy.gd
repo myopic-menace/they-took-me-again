@@ -636,7 +636,7 @@ class Notes extends Workshop.Paper:
 			if k == "":
 				draw_rect(r, Color(1, 1, 1, 0.04))
 				if i == n: draw_rect(r.grow(4), UI.AMBER, false, 3.0)
-				middle(r.get_center(), "(half a sandwich)", 21, Color("8a7a6a"), Kit.hand)
+				shout(r.get_center(), "(half a sandwich)", 22, Color("d8c8b0"), Kit.hand)
 				continue
 			if i == n: draw_rect(r.grow(7), UI.AMBER)
 			sheet(r, [Color("f6f0dc"), Color("dce8f0"), Color("f0e0e4")][i])
