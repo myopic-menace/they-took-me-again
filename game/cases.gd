@@ -11,8 +11,9 @@ const TOWN := [
 				["Norb", "What did the Sheriff say?"], ["Wanda", "Swamp gas."],
 				["Norb", "Who has keys to this place?"], ["Wanda", "We don't lock it. It's a diner."], ["Norb", "Then everyone's a suspect. Nobody leave town."], ["Wanda", "I'm on till ten, sugar."],
 				["Wanda", "And Norbert? They wash the fork after. Anybody that hungry, and that polite, could've asked me, hon. I'd like to know who thinks they can't."]]},
-			{"at": "dinerfridge", "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
-				["Norb", "Thirty eight, thirty nine... forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" ...National Pastry. They've got one set aside."],
+			{"at": "dinerfridge", "turn": true, "hint": "Search the fridge in the diner kitchen, behind the counter.", "talk": [
+				["Norb", "She's just baked the next forty. If there's one missing already, they've come early. Nobody talk to me."], ["Wanda", "Talk to you about what, hon?"]], "mini": "handson:pies", "then": [
+				["Norb", "Forty. All here. So he hasn't struck yet today."], ["Norb", "One's got a tag on it. \"HOLD FOR N.P.\" ...National Pastry. They've got one set aside."],
 				["Norb", "Here's where he sits. One fork, washed. One napkin, folded into a triangle. Who folds a napkin at a robbery?"], ["Norb", "And on the floor: sugar, crust, and a very small star. Off a uniform."]]},
 			{"at": "copcoffee", "turn": true, "hint": "Follow the star. The Sheriff's office is on Maple Street, east of the library.", "talk": [
 				["Norb", "Decaf. One napkin, folded into a triangle. And a fork, hidden in a pencil cup. Oh, you're GOOD, Dale."], ["Sheriff Buckley", "Can I help you, Norbert?"], ["Norb", "Just admiring your cup."]],
@@ -223,7 +224,7 @@ const TOWN := [
 		"stops": [
 			{"at": "@Reginald", "place": "mall", "hint": "Lids & Lords, at Pudding Plaza. The Number 9 bus goes there too.", "talk": [["Reginald", "Good afternoon, sir. May I interest sir in... oh. Oh, my."], ["Norb", "It's a trilby. The brim's narrow. Don't start."], ["Reginald", "I know what it is, sir. I made it."]]},
 			{"at": "hatscale", "place": "mall", "hint": "Put the hat on the brim scale.", "talk": [["Norb", "Easy. Easy. Don't look at my hair. Nobody's seen my hair since Tuesday."]],
-				"play": {"title": "THE BRIM SCALE", "yes": "TRILBY.", "no": "THAT'S A BONNET.", "rounds": [["Center the crown. Breathe through the nose.", 0.22, 0.9], ["Brim: one and three quarters. Hold it...", 0.17, 1.1], ["Now the pinch. Swiss precision.", 0.12, 1.3]]},
+				"mini": "handson:brim",
 				"then": [["Norb", "It's real. It's a real one. I've had grown men on the internet tell me it was a costume."], ["Reginald", "There's only one like it, sir. The customer was very particular. He wanted room for wires."]]},
 			{"at": "hatbook", "place": "mall", "hint": "Look him up in the sales ledger, on the shelf by the counter.", "talk": [["Norb", "\"1993. One trilby, charcoal. Sold to... W. PLUNKETT.\""], ["Norb", "W. ...Walt."], ["Norb", "Dad."]]}],
 		"at": "@Reginald", "place": "mall", "hint": "Ask Reginald about the man who bought it.", "talk": [["Norb", "The man who bought this. What was he like?"], ["Reginald", "He explained radios to me for two hours, sir. I hadn't asked."]],
@@ -238,7 +239,7 @@ const TOWN := [
 				"next": [["Tammy", "I saw you. You went to HIM first."], ["Norb", "He says the sauce was good today. He said it angry."], ["Tammy", "...He said that? Which sauce?"], ["Norb", "What's wrong with nuggets, ma'am?"], ["Tammy", "A nugget's a tender that gave up. Tell him I said that."]]}, "talk": [["Tammy", "Don't you look at him. You look at me. Tenders. Hand cut."], ["Norb", "What's wrong with nuggets?"], ["Tammy", "A nugget's a tender that gave up."]]},
 			{"at": "@Hank", "place": "mall", "hint": "Talk to Hank at Nugget Nation. Keep your hands visible.", "talk": [["Hank", "Nugget's the perfect shape. No corners. No tears."], ["Norb", "She says you gave up."], ["Hank", "She say anything else? She say how she's doing?"], ["Norb", "...No."], ["Hank", "Tell her the sauce was good today. Tell her I said it angry."]]},
 			{"at": "tenderbox", "place": "mall", "hint": "There's a delivery box, exactly halfway between them. Do a blind tasting.", "talk": [["Norb", "One tender. One nugget. One blindfold. I've trained my whole life for this. I've got the body for it."]],
-				"play": {"title": "BLIND TASTING", "yes": "NOTES OF PEPPER.", "no": "THAT'S A NAPKIN.", "rounds": [["Chew on the left. That's the SCIENTIFIC side. Don't swallow yet.", 0.17, 1.1]]},
+				"mini": "handson:tasting",
 				"then": [["Norb", "Pepper. Paprika. A hint of lemon. And the nugget's... pepper. Paprika. A hint of..."], ["Norb", "It's the SAME CHICKEN. It's the same box. It's been the same box for SEVEN YEARS."]]}],
 		"at": "@Tammy", "place": "mall", "hint": "Confront Tammy. Bring the box.", "talk": [["Norb", "One supplier, Tammy. One recipe. Explain."], ["Tammy", "You keep your voice down."]],
 		"q": ["You're both working for BIG CHICKEN", "You're the same person", "You're married"], "right": 2,
@@ -256,7 +257,7 @@ const TOWN := [
 				 ["Norb", "Who are you really?"], ["Santa", "Depends. Are you going to sit, or are you going to hover?"]]},
 			{"at": "santagifts", "place": "mall", "hint": "Check the tags on the presents.", "talk": [["Norb", "Every name in town. Brad. Kiran. Dot. All checked off."], ["Norb", "All but one. It's got a letter pinned to it, from 1993. In crayon. With a diagram."], ["Norb", "...I know that diagram."]]},
 			{"at": "santacam", "place": "mall", "hint": "There's only one way to be sure. Have your picture taken.", "talk": [["Norb", "This is for the investigation."]],
-				"play": {"title": "SAY CHEESE", "yes": "CHEESE.", "no": "YOU BLINKED.", "rounds": [["Don't cry. You cried last time. Smile. With the TOP teeth.", 0.17, 1.1]]},
+				"mini": "handson:cheese",
 				"then": [["Santa", "There he is. N. Plunkett. Last time, you got as far as the fountain."], ["Norb", "I was nine. The line was long. You were VERY LOUD."]]}],
 		"at": "@Santa", "place": "mall", "hint": "Ask him why he's still here.", "talk": [["Norb", "Twenty five years, in that chair. Why?"]],
 		"q": ["You're hiding from the IRS", "You're waiting for me", "You're stuck"], "right": 1,
@@ -416,7 +417,7 @@ const TOWN := [
 		"stops": [
 			{"at": "sv_nw_hours", "place": "pudding", "hint": "It's in the Pudding Post. They put the front page up in the window of their own office. It's on Noodle Street, downtown.", "talk": [["Norb", "\"FIVE GOLDEN TENDERS. FIVE BAGS. FIVE LUCKY GUESTS WILL SEE INSIDE BATTERBY'S.\""], ["Norb", "\"FOUR FOUND SO FAR. BRAD. REGULAR STEVE. A CHILD. AND MRS. I. HENDERSHOT, WHO WAS LOOKING FOR PEAS.\""], ["Norb", "BRAD'S got one? Brad thinks a tender's a kind of nugget."], ["Norb", "There's one left. And they're getting SHORTER, those tenders. I've got charts. I'm getting in there."]]},
 			{"at": "snacks", "place": "pudding", "hint": "The Gulp 'n' Go, on Gravy Boulevard. One bag. That's all it takes. Or nine.", "talk": [["Dot", "That's eight bags, hon."], ["Norb", "It's research."], ["Dot", "You've got one left, and forty cents."], ["Norb", "Nobody breathe."]],
-				"play": {"title": "THE LAST BAG", "yes": "CRINKLE.", "no": "TOO MUCH THUMB.", "rounds": [["Pinch the corner. Gently. It can smell greed.", 0.22, 0.9], ["Slowly now. Look away. Look back.", 0.17, 1.1], ["There's something shiny. Don't cry on it.", 0.12, 1.3]]},
+				"mini": "handson:bag",
 				"then": [["Norb", "...It's gold."], [null, "win"], ["Norb", "It's GOLD! I've got a GOLDEN TENDER! I bit it! I've broken a TOOTH!"], ["Dot", "That's nice, hon. That's a dollar nine."], ["Norb", "\"BRING A COAT. BRING AN APPETITE. NO NUGGETS. C. BATTERBY.\" There's a truck outside. It's shaped like a tender."]], "story": "gt_gate"}],
 		"at": "snacks", "place": "pudding", "hint": "Dot will want to know what's in them. EVERYBODY will. The Gulp 'n' Go.", "talk": [["Dot", "You were IN there. So go on, hon. What's in 'em?"], ["Norb", "..."]],
 		"q": ["Tell her everything", "\"It's chicken.\"", "\"I signed a form.\""], "right": 2,

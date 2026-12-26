@@ -1262,7 +1262,10 @@ func let_him_by() -> void:
 ## A few times in, something that helps. A few more, and a way past.
 func _helped() -> void:
 	if not now.has("caught") or now.has("horde") or G.special not in ["", "claus"]: return
-	if tally == 2: await g.talk([["Norb", "They walk to the end, they stop, and they turn around. So I go when I can see the BACK of somebody's head."]])
+	var mom := g.guards.any(func(q: Dictionary) -> bool: return is_instance_valid(q.p) and q.p.who.begins_with("Mom"))
+	if mom and tally == 2: await g.talk([["Norb", "She stops, she says something nice about a hedge, and then she looks back. So when she stops, I stop. A good long way behind."]])
+	elif mom and tally == 3: g.ui.toast("The yellow's what she can see", "Stay behind it. On a \"?\", step back. %s sneaks, and she can't see you from so far. If you drop behind, she waits." % Controls.key("sneak"), UI.AMBER)
+	elif tally == 2: await g.talk([["Norb", "They walk to the end, they stop, and they turn around. So I go when I can see the BACK of somebody's head."]])
 	elif tally == 3: g.ui.toast("The yellow's what they can see", "Stay behind it. On a \"?\", step back. From behind, hold %s and he'll nod right off." % Controls.key("lecture"), UI.AMBER)
 	elif tally >= LET_BY and (tally - LET_BY) % 3 == 0:
 		g.lock()
@@ -1920,7 +1923,7 @@ func _one() -> Array:
 			await g.ui.title(secs[0], secs[1], 1.4) if not g.robot else await g.wait(0)
 			await g.ui.fade(0.0, 0.7)
 			g.loose()
-			await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.7, "from": g.hour}))
+			await g.play(HandsOn.play("rig", {"at": 64.0, "from": g.hour}))
 			g.lock()
 			score("")
 			await say("The Radio", "...IS... HUMAN... REAL...")

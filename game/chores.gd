@@ -11,10 +11,10 @@ const LIST := [
 	{"id": "c_lids", "chore": 2, "from": 1, "title": "Match the Tupperware lids", "lead": "\"Every lid has a home, Norbert. EVERY lid.\"",
 		"stops": [{"at": "tupper", "hint": "The Tupperware's on the kitchen counter, next to the stove.", "talk": [["Norb", "Six lids. Six bowls. One ledger. The pressure's unbelievable."]], "mini": "pairs", "then": [["Norb", "They're all home. I feel... peace? Is that what that is?"]]}]},
 	{"id": "c_lawn", "chore": 3, "from": 2, "title": "Mow the lawn", "lead": "\"The grass is up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
-		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "There's SNOW on it. She says it's still growing under there, and it thinks we can't tell.", "snow"], ["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
 	{"id": "c_cat", "chore": 2, "from": 2, "title": "Brush Commander Biscuits", "lead": "\"He's a long haired cat, hon. He's not SUPPOSED to be round.\"",
 		"stops": [{"at": "cat", "place": "basement", "hint": "He's on my bed. It's his bed.", "talk": [["Norb", "Commander. Permission to brush?"]],
-			"play": {"title": "BRUSHING THE COMMANDER", "yes": "PURR.", "no": "HE SAW THAT.", "rounds": [["The shoulders, and down the back. He's allowing it.", 0.2, 0.95], ["The belly. It's a trap. It's always a trap.", 0.11, 1.35]]},
+			"mini": "handson:cat",
 			"then": [["Norb", "There's enough here for a second cat. I'm keeping it. For science."]]}]},
 	{"id": "c_book", "chore": 2, "from": 2, "title": "Return the library book", "lead": "\"It's called So You Want To Leave The House. I got it out for you in 1998.\"",
 		"stops": [{"at": "@Ms. Quill", "hint": "Ms. Quill, at the library on Maple Street.", "talk": [["Norb", "I'm returning this. For my mother."], ["Ms. Quill", "This is twenty years overdue, Mr. Plunkett."], ["Norb", "I'm a slow reader."], ["Ms. Quill", "The fine's four hundred and eleven dollars."], ["Norb", "..."], ["Ms. Quill", "...Did it work?"], ["Norb", "I'm standing here, aren't I?"], ["Ms. Quill", "So you are. We'll call it even."]]}]},
@@ -32,7 +32,7 @@ const LIST := [
 		"stops": [{"at": "@Wanda", "hint": "Wanda, at The Greasy Comet.", "talk": [["Wanda", "I need these tenders stacked, hon. HIGH. And don't ask me what for."], ["Norb", "What f..."], ["Wanda", "Don't ask me what for."]], "mini": "stack", "then": [["Norb", "It's beautiful. It could support a small roof."], ["Wanda", "It might have to, sugar."]]}]},
 	{"id": "c_photo", "chore": 2, "from": 4, "title": "Get a nice picture taken", "lead": "\"Just one, hon, where you're not pointing at the sky.\"",
 		"stops": [{"at": "glamcam", "place": "mall", "hint": "Glamour Zone, at Pudding Plaza. Take the Number 9.", "talk": [["Norb", "Nine poses. Lasers. A feather thing. For Mother."]],
-			"play": {"title": "GLAMOUR ZONE", "yes": "GORGEOUS.", "no": "THE EYES. THE EYES.", "rounds": [["Chin on fist. Think about moss.", 0.22, 0.9], ["Over the shoulder. You've just heard a UFO.", 0.17, 1.1], ["The feather thing. Commit.", 0.12, 1.3]]},
+			"mini": "handson:glamour",
 			"then": [["Norb", "I look like a wizard's divorce. She's going to LOVE it."]]}]},
 	{"id": "c_wish", "chore": 1, "from": 4, "title": "Make a wish", "lead": "\"There's a dime on the counter, sweetie. It's for the fountain. Don't spend it on wire.\"",
 		"stops": [{"at": "mallfountain", "place": "mall", "hint": "The fountain, in the middle of Pudding Plaza.", "talk": [["Norb", "Okay. A wish. A sensible one."], ["Norb", "..."], ["Norb", "I'm not saying it out loud. It was a dime. It covers one tender."]]}]},
@@ -65,8 +65,17 @@ const REWARDS := [
 static func find(id: String) -> Dictionary:
 	for c: Dictionary in LIST:
 		if c.id == id:
-			return c
+			return now(c)
 	return {}
+
+
+## With snow on the ground there's another way to do some of them. Nobody mows that.
+const WHITE := {
+	"c_lawn": {"title": "Shovel the yard", "lead": "\"The snow's up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
+		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+}
+
+static func now(c: Dictionary) -> Dictionary: return c.merged(WHITE[c.id], true) if WHITE.has(c.id) and Seasons.snowed() else c
 
 
 static func reward(id: String) -> Array:
@@ -77,7 +86,7 @@ static func reward(id: String) -> Array:
 
 
 static func open() -> Array:
-	return LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id))
+	return LIST.filter(func(c: Dictionary) -> bool: return Cases.is_open(c.id)).map(now)
 
 
 static func left() -> int:
@@ -89,11 +98,11 @@ static func play(which: String) -> Mini:
 	match which:
 		"snipe": return Net.play("snipe")
 		"mow": return Mini2.Mow.new()
+		"shovel": return Mini2.Mow.new({"title": "SHOVEL THE YARD", "snow": true})
 		"pairs": return Mini2.Pairs.new({"by": "lids"})
 		"catch": return Mini2.Catch.new()
 		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "by": "tower", "room": "diner", "last": "golden"})
-		"dishes": return Mini2.Stack.new({"title": "THE DISHES", "yes": "SPOTLESS.", "no": "THAT WAS THE GOOD ONE.", "done": "ALL TEN. DRYING.", "layers": 9, "fast": 0.9, "of": "dishes", "by": "dishes", "room": "kitchen", "last": "hovers",
-			"words": ["Scrub. In circles. Like a crop.", "Something's stuck on. It's stuck on emotionally.", "Rinse. Don't make eye contact with the sponge."]})
+		"dishes": return HandsOn.play("dishes")
 		"invaders": return Mini2.Invaders.new()
 		"bleep": return OnAir.Bleep.new()
 		"hunt": return OnAir.Hunt.new()
@@ -108,12 +117,12 @@ static func play(which: String) -> Mini:
 		"eat": return Fair.Eat.new()
 		"race": return Fair.Race.new()
 		"dip": return Kitchen.Dip.new()
-		"mustard": return Kitchen.Dip.new({"title": "THE LAST TENDER", "want": 3, "sauce": "HONEY MUSTARD", "color": "e0a830",
-			"words": ["Dip it in the honey mustard. Don't rush her.", "Double dip. Nobody's looking.", "Now the crispy bit at the end."]})
+		"mustard": return Kitchen.Dip.new({"title": "THE LAST TENDER", "want": 3, "sauce": "HONEY MUSTARD", "color": "e0a830", "foods": ["tender", "bitten", "end"],
+			"words": ["Honey mustard. Don't rush her.", "Double dip. Nobody's looking.", "Now the crispy bit at the end."]})
 		"line": return Kitchen.Line.new()
 		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()
-		"cables": return Wednesday.Pipes.new({"title": "THE CABLE DRAWER", "to": "WALL SOCKET", "from": "PLUG", "won": "IT'S ALIVE.", "by": "cables", "room": "shop", "color": "7ac8ff", "hint": "%s turns a cable. Get from the plug to the socket."})
+		"cables": return HandsOn.play("cables")
 	return Mini.new()
 
 

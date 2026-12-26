@@ -173,8 +173,8 @@ class Movers extends Turns.Desk:
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick who     %s: send them home     %d of %d" % [Controls.key("move"), Controls.key("use"), home, o.who.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("9cc0cc"))
-		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 166)), Color("6f9350"))
+		draw_rect(r, Looker.sky(Color("9cc0cc")))
+		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 166)), Looker.ground(Color("6f9350")))
 		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(848, 40)), Color("b8b2a4"))
 		var k := door(-1) # the clock
 		draw_rect(Rect2(k + Vector2(-54, -110), Vector2(108, 116)), Color("7a5a48"))

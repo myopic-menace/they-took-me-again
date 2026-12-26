@@ -692,7 +692,7 @@ func _together() -> void:
 	await say("Norb", "It's humming. ...Hello, hum.")
 	g.hush()
 	g.loose()
-	await g.play(Mini.Radio.new({"at": 64.0, "fine": 0.5, "from": 30.0, "say": "\"...clink. ...clink...\""}))
+	await g.play(HandsOn.play("rig", {"at": 64.0, "from": 30.0, "words": ["...clink.", "...clink..."]}))
 	g.lock()
 	await say("Norb", "This is TruthHound. And Believer. We know you're there. We can hear your spoon.")
 	g.hush()

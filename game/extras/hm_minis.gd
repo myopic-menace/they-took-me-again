@@ -115,6 +115,7 @@ class Drums extends Mini:
 	var clock := -1.2
 	var said := ""
 	var kick := 0.0
+	var hands_ := Vector2.ZERO
 
 	func matters() -> int: return 1
 
@@ -150,12 +151,33 @@ class Drums extends Mini:
 		Sound.play(["thud", "thud", "boom", "bonk", "clunk"][n % 5], -6.0, randf_range(0.9, 1.15))
 		if absf(off) <= window():
 			good += 1
+			poof(area.get_center() + DRUMS[n % 5] + Vector2(0, -10), "", UI.AMBER, 10, "star")
 			next(["YES.", "THERE it is.", "My wrists were BORN for this.", "LOUDER.", "I'm the quiet one? YOU'RE the quiet one."][n % 5])
 		else: next(["Early. I'm eager.", "That was the stool.", "That was my knee."][n % 3])
 
 	func _draw() -> void:
 		frame("SHH (REPRISE)", "%s: hit it when the ring lands" % Controls.key("use"))
+		# a padded room, and as many lights as he's earned
+		var wall := Rect2(area.position + Vector2(20, 90), Vector2(840, 366))
+		draw_rect(wall, Color("2e2438"))
+		for y in 6:
+			for x in 14: draw_rect(Rect2(wall.position + Vector2(x * 60 + 4, y * 61 + 4), Vector2(52, 53)), Color("392d46") if (x + y) % 2 else Color("342840"))
+		var show_ := clampf(good / 12.0, 0.0, 1.0)
+		for i in 4:
+			var from := wall.position + Vector2(105 + i * 210, 0)
+			var sway := sin(t * 1.7 + i * 1.4) * 70.0
+			var glow := Color([Color("ff7ab0"), Color("7ad8ff"), Color("ffd86a"), Color("9affb0")][i], (0.05 + 0.2 * show_ + 0.12 * kick) if i < 1 + int(show_ * 3.0) else 0.0)
+			draw_colored_polygon(PackedVector2Array([from + Vector2(-8, 0), from + Vector2(8, 0), from + Vector2(80 + sway * 0.35, 366), from + Vector2(-80 + sway * 0.35, 366)]), glow)
+			draw_circle(from + Vector2(0, 5), 10, Color("15131a"))
+		draw_rect(Rect2(wall.position + Vector2(28, 24), Vector2(104, 130)), Color("e8e0cc")) # the band
+		draw_rect(Rect2(wall.position + Vector2(36, 32), Vector2(88, 76)), Color("1c1a22"))
+		for i in 4: draw_circle(wall.position + Vector2(48 + i * 21, 66), 8, Color("ecc4aa"))
+		for i in 2: draw_arc(wall.position + Vector2(107 + i * 8, 65), 4, 0, TAU, 12, Color.WHITE, 1.5) # her glasses
+		draw_string(Kit.bold, wall.position + Vector2(36, 134), "THE LATE FEES", HORIZONTAL_ALIGNMENT_CENTER, 88, 14, Color("8a2a2a"))
+		draw_rect(Rect2(wall.end - Vector2(148, 330), Vector2(112, 52)), Color("f0ece0")) # and what's on every wall of hers
+		draw_string(Kit.title, wall.end - Vector2(148, 294), "QUIET", HORIZONTAL_ALIGNMENT_CENTER, 112, 28, Color("8a2a2a"))
 		var c := area.get_center() + Vector2(sin(t * 60.0) * kick * 5.0, -10)
+		for x: float in [-230.0, 230.0]: draw_line(c + Vector2(x, 60), c + Vector2(x * 1.1, 184), Color("9a9aa4"), 6)
 		for i in DRUMS.size():
 			var r := 86.0 if i == 2 else 58.0
 			draw_circle(c + DRUMS[i], r + 6, Color("7a1e2c"))
@@ -163,9 +185,19 @@ class Drums extends Mini:
 			draw_arc(c + DRUMS[i], r * 0.6, 0, TAU, 30, Color(0, 0, 0, 0.12), 3.0)
 		for i in range(n, mini(n + 3, BEATS.size())):
 			var left: float = BEATS[i] + LEAD - clock
-			if left > LEAD: continue
+			if left > LEAD or i != n and left > LEAD * 0.55: continue # the next ones only show when they are near
 			var r := 86.0 if i % 5 == 2 else 58.0
 			draw_arc(c + DRUMS[i % 5], r + maxf(0.0, left) * 110.0, 0, TAU, 44, Color(UI.GREEN if i == n else UI.DIM, 1.0 - clampf(left / LEAD, 0.0, 0.8)), 6.0 if i == n else 3.0)
+		# his sticks, over whichever's next
+		var on: Vector2 = c + DRUMS[mini(n, BEATS.size() - 1) % 5]
+		hands_ = hands_.lerp(on, 0.25) if hands_ != Vector2.ZERO else on
+		for z: float in [-1.0, 1.0]:
+			var hand_ := hands_ + Vector2(z * 78, 96 - kick * 14.0)
+			var tip := hands_ + Vector2(z * 16, 26 - (0.0 if kick > 0.4 and z > 0.0 else 30.0))
+			draw_line(hand_, tip, Color("d8b078"), 7)
+			draw_circle(tip, 6, Color("e8c890"))
+			draw_circle(hand_, 15, Color("ecc4aa"))
+			draw_line(hand_ + Vector2(z * 8, 12), hand_ + Vector2(z * 26, 34), Color("2b2a30"), 24)
 		bar(area.position + Vector2(240, 66), 400, n / float(BEATS.size()), UI.GREEN)
 		shout(Vector2(area.get_center().x, area.position.y + 486), said, 26, UI.TEXT, Kit.hand)
 
@@ -228,8 +260,23 @@ class Mail extends Mini:
 	func _draw() -> void:
 		frame("THE MAIL", "%s left: trash      right: keep" % Controls.key("move"))
 		var c := area.get_center()
-		text(area.position + Vector2(48, 290), "TRASH", 26, Color("c86a5a"), Kit.bold)
-		middle(Vector2(area.end.x - 84, area.position.y + 290), "KEEP", 26, UI.GREEN, Kit.bold)
+		# his hall: the door it's all come through, a can, and a clean corner of the table
+		var r_ := Rect2(area.position + Vector2(20, 90), Vector2(840, 350))
+		draw_rect(r_, Color("5a6a62"))
+		for i in 14: draw_rect(Rect2(r_.position + Vector2(i * 60, 0), Vector2(30, 260)), Color("61726a"))
+		draw_rect(Rect2(r_.position + Vector2(0, 260), Vector2(840, 90)), Color("6a4e38"))
+		draw_rect(Rect2(r_.position + Vector2(290, 6), Vector2(260, 254)), Color("8a4a3a"))
+		draw_rect(Rect2(r_.position + Vector2(290, 6), Vector2(260, 254)), Color("6a362a"), false, 6)
+		for i in (n + 1) / 2: # what he's thrown away, up to the brim and over it
+			var at := r_.position + Vector2(48 + (i * 37) % 84, 218 - (i * 23) % 26)
+			draw_colored_polygon(PackedVector2Array([at, at + Vector2(34, -8), at + Vector2(38, 14), at + Vector2(4, 22)]), Color("f0e0a0").darkened((i % 3) * 0.08))
+		draw_colored_polygon(PackedVector2Array([r_.position + Vector2(34, 220), r_.position + Vector2(146, 220), r_.position + Vector2(132, 334), r_.position + Vector2(48, 334)]), Color("8a929a"))
+		for i in 4: draw_line(r_.position + Vector2(52 + i * 25, 226), r_.position + Vector2(58 + i * 21, 330), Color("747c84"), 4)
+		draw_rect(Rect2(r_.position + Vector2(680, 250), Vector2(152, 14)), Color("b08a58"))
+		for x: float in [692.0, 808.0]: draw_rect(Rect2(r_.position + Vector2(x, 264), Vector2(12, 78)), Color("8a6840"))
+		for i in good / 2: draw_rect(Rect2(r_.position + Vector2(716 + (i % 2) * 6, 242 - i * 8), Vector2(76, 7)), Color("f0ece0").darkened((i % 2) * 0.1))
+		text(area.position + Vector2(62, 258), "TRASH", 26, Color("ffb0a0"), Kit.bold)
+		middle(Vector2(area.end.x - 104, area.position.y + 258), "KEEP", 26, UI.GREEN, Kit.bold)
 		for i in mini(4, L.size() - n - 1): draw_rect(Rect2(c + Vector2(-196 + i * 5, -106 - i * 7), Vector2(400, 210)), Color("d8ccb0").darkened(0.1 + i * 0.07))
 		if not (ended and way != 0.0):
 			var q: Array = L[n]

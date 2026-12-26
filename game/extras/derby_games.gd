@@ -72,7 +72,7 @@ static func hill(which: int, short := 1.0) -> Dictionary:
 			for i in 3: on.append([at + i * 0.6, x - i * 1.1, what, 0.9 if x < 0 else -0.9])
 		else: on.append([at, x, what, 0.0])
 		at += randf_range(24.0, 44.0) / float(h[4])
-	return {"road": road, "on": on, "long": n * BIT, "sky": h[6], "grass": h[7], "name": h[0], "dark": which == 2}
+	return {"road": road, "on": on, "long": n * BIT, "sky": Looker.sky(Color(h[6])).to_html(false), "grass": Looker.ground(Color(h[7])).to_html(false), "name": h[0], "dark": which == 2}
 
 
 ## A cart from behind, with him in it. q: turn, lean, feet (they're out), tuck, two (Elmer's in it as well), shake, empty.
