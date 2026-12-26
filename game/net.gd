@@ -258,14 +258,14 @@ static func threads() -> Array:
 			"re": [["\"Thank you. I'd like to thank me.\"", "FirstGuy: speech!\nSourceGuy: source?"], ["\"I was right about ALL the things.\"", "Brad_Debunks: birds, bro. you said the birds were cameras.\nTruthHound_88: Say that a little LOUDER, near a bird."], ["Post nothing. Just tip the hat.", "Everyone: nice fedora\n\nThis thread was locked by TruthHound_88."]]})
 	if ch >= 4:
 		l.append({"title": "The dead mall is NOT DEAD", "from": "TruthHound_88, 3 replies", "text": "The fountain's running. Who's paying the water bill.\n\n> SourceGuy: Source?\n\n> TruthHound_88: The fountain.\n\n> SourceGuy: That's a source, to be fair.",
-			"re": [["\"Was that a JOKE, Source Guy?\"", "SourceGuy: Source?\nSourceGuy: ...yes."], ["\"I've got a water bill HERE.\"", "MOM_55: NORBERT THAT'S OURS. PUT IT BACK ON THE FRIDGE"]]})
+			"re": [["\"Was that a JOKE, Source Guy?\"", "SourceGuy: Source?\nSourceGuy: ...yes."], ["\"I've got a water bill here.\"", "MOM_55: NORBERT THAT'S OURS. PUT IT BACK ON THE FRIDGE"]]})
 	if ch >= 2:
 		l.append({"title": "Poll: what are the birds charging on", "from": "TruthHound_88, 6 votes", "text": "Power lines .......... 4 votes\nThe sun .............. 1 vote\nThey're birds ........ 1 vote (DALE)\n\nI can see who voted, Dale.",
 			"re": [["Vote again. As \"TruthHound_89\"", "Power lines: 5 votes.\n\nTruthHound_89: I also think this. And I'm taller."], ["Ban Dale", "GasMan_Dale has been banned for 4 minutes.\n\nGasMan_Dale: I'm parked outside, Norbert."]]})
 	l.append({"title": "What do you all look like?", "from": "FirstGuy, 88 replies", "text": "> FirstGuy: first. im normal looking\n\n> SourceGuy: 5'11\". (Source: my mother.)\n\n> BelieverInSurface: I HAVE A HEAD, AND ALSO THE REST",
 		"re": [["\"Six foot. With the hat.\"", "FirstGuy: how tall is the hat\n\nTruthHound_88: That's personal."], ["\"I'm the one you don't notice.\"", "MOM_55: HE'S IN A CAPE. YOU CAN'T MISS HIM"], ["Post a photo", "Your photo didn't upload. It's 98% thumb."]]})
 	l.append({"title": "Tenders: head first or tail first", "from": "TruthHound_88, 412 replies", "text": "Dinosaur shaped. Asking for a friend. The friend's a dinosaur.\n\n> FirstGuy: feet\n\n> SourceGuy: FEET?!\n\n> FirstGuy: i said what i said",
-		"re": [["\"Head. So it doesn't have to SEE.\"", "SourceGuy: That's the nicest thing anybody's ever typed here."], ["Ban FirstGuy for \"feet\"", "FirstGuy: first ban!!"]]})
+		"re": [["\"Head. So it doesn't have to see.\"", "SourceGuy: That's the nicest thing anybody's ever typed here."], ["Ban FirstGuy for \"feet\"", "FirstGuy: first ban!!"]]})
 	return l
 
 
@@ -547,7 +547,7 @@ class Browser extends Mini.Computer:
 		c.bevel(r, Color("bcb8ac"))
 		c.draw_rect(Rect2(r.position + Vector2(4, 4), Vector2(r.size.x - 8, 28)), Color("8a1a1a"))
 		c.draw_string(Kit.pc, r.position + Vector2(14, 26), "CONNECTION LOST", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
-		for q: Array in [[76, "MOM HAS PICKED UP THE PHONE", 32, "1a1a22"], [112, ["\"Carol? It's Barb. He's on the computer.\"", "\"No, he's doing the SKY, Carol.\"", "\"Hello? Why's it SCREAMING?\"", "\"All right. I'll let him have it back.\""][clampi(int((3.4 - phone) / 0.85), 0, 3)], 26, "3a3a44"]]:
+		for q: Array in [[76, "MOM HAS PICKED UP THE PHONE", 32, "1a1a22"], [112, ["\"Carol? It's Barb. He's on the computer.\"", "\"No, he's doing the SKY, Carol.\"", "\"Hello? Why's it screaming?\"", "\"All right. I'll let him have it back.\""][clampi(int((3.4 - phone) / 0.85), 0, 3)], 26, "3a3a44"]]:
 			c.draw_string(Kit.pc, r.position + Vector2(300 - Kit.pc.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[2]).x / 2, q[0]), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, q[2], Color(q[3]))
 
 	func _page(on: Mini.Sheet) -> void:

@@ -236,7 +236,7 @@ func _wrong() -> void:
 			await g.wait(0.5)],
 		[ME, "He lifted the lid of the piano stool. There were eleven of them in there. Eleven microphones. Eleven Wednesdays."],
 		["Gus", "I put my name on the list. Every week. And then I think, what if they CALL it? So I hide the mic. And Wanda finds another one."], ["Gus", "I've never sung in front of anybody. I drive a cab. I sing to the back seat."], [ME, "I'd come for a thief. I'd found a man who was scared of a Wednesday."]])
-	var i := await g.ask(["\"Put your name back on the list.\"", "\"What would you SING?\"", "\"I do everything badly in public. It's fine.\""])
+	var i := await g.ask(["\"Put your name back on the list.\"", "\"What would you sing?\"", "\"I do everything badly in public. It's fine.\""])
 	G.choices["nr_gus"] = i
 	await talk([[["Gus", "Now?"], ["Norb", "I'll go first. Then whatever you do, it's better."], ["Gus", "...That's the nicest thing anybody's ever said to me."]], [["Gus", "It's one about my mother. It's got four verses. She's in three of them."], ["Norb", "I'd listen to that."], ["Gus", "Would you?"], ["Norb", "I'm SITTING DOWN, aren't I?"]], [["Gus", "And nobody minds?"], ["Norb", "They ALL mind. You just carry on. After about twenty years, they save you a chair."]]][i])
 	await talk([["Gus", "So... am I under arrest?"], ["Norb", "What did you have for dinner?"], ["Gus", "The soup."], [ME, "The soup. Nobody'd make that up. I had the wrong man."], [ME, "I'd been wrong before. I'd read about it. It was my first time doing it in person."]])
@@ -342,7 +342,7 @@ static func man(m: Mini, at: Vector2, k: float, c: Color, stride := 0.0) -> void
 
 class Lamp extends Mini:
 	## Keep it on his face. He'll crack. He's got the bones for it.
-	const CRACKS := ["\"I've got RIGHTS! I've got a CHANNEL!\"", "\"It's so BRIGHT! Is that an LED?\"", "\"I once clapped when a plane landed!\"", "\"I don't read the terms! NOBODY reads them!\"", "\"FINE! I like your HAT!\""]
+	const CRACKS := ["\"I've got RIGHTS! I've got a CHANNEL!\"", "\"It's so BRIGHT! Is that an led?\"", "\"I once clapped when a plane landed!\"", "\"I don't read the terms! NOBODY reads them!\"", "\"FINE! I like your HAT!\""]
 	var x := 420.0
 	var him := 420.0
 	var to := 560.0

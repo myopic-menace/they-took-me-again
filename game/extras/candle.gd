@@ -292,7 +292,7 @@ func _dad() -> void:
 		["Dad", "What did your mother tell you, about the day you were born?"], ["Norb", "That I was early. And I was loud."], ["Dad", "You were three weeks early. We hadn't packed. She'd just made a cake."], ["Norb", "What was she making a cake for?"], ["Dad", "For her, son. It was her birthday."],
 		["Dad", "She'd lit the candle. She'd gotten as far as shutting her eyes."], ["Norb", "..."], ["Dad", "On the way home she had me pull over. She had you in that blanket. She had a good long look at you, and she said, \"It's a nice one, October. He can have it.\""], ["Norb", "Have what?"], ["Dad", "The day. The whole thing. I said, \"What about you, Barb?\" And she said, \"Oh, I've had lots.\""],
 		["Norb", "I've got nine hundred files. I've got one on the MAILMAN'S SHOES. And I never..."], ["Norb", "I live UNDER her."]])
-	var i := await pick("cn_dad", ["\"Why didn't anybody TELL me?\"", "\"She's been doing it on her OWN?\"", "\"We're going to fix this.\""])
+	var i := await pick("cn_dad", ["\"Why didn't anybody TELL me?\"", "\"She's been doing it on her own?\"", "\"We're going to fix this.\""])
 	await talk([[["Dad", "She made us promise. She said you'd only feel you'd taken it."], ["Norb", "I DID take it."], ["Dad", "No. You can't take a thing off somebody who's holding it out."]], [["Dad", "I used to sit out there with her. She'd blow, and I'd hold the plate."], ["Dad", "...And then I went out for solder."]], [["Dad", "That's the spirit. Pass me the pliers. No, son. Those are your glasses."]]][i])
 	await talk([["Dad", "It's meant to play a tune, when the toast's done. It's hers. You know the one. She does it over the dishes."], ["Norb", "She does it over everything. It comes through the floor."], ["Dad", "Only I can't get it back. I've had twenty four years of mall music. And the pins have all shaken loose."], ["Norb", "..."], ["Norb", "Shh. She's doing it now. LISTEN."]])
 	await g.play(CandleGames.play("drum"))
@@ -340,7 +340,7 @@ func _ida() -> void:
 		return
 	await talk([["Mrs. Hendershot", "9:06. You've come out of the house walking quickly. You've been talking to your father."], ["Norb", "You knew. You've known the whole time."], ["Mrs. Hendershot", "I was asked not to say, dear. Through the hedge. In 1995."], ["Norb", "What does she do, out there?"], ["Mrs. Hendershot", "She lights it. She says, \"Many happy returns,\" real quiet. And she blows it out. And then she stays there, about four minutes. It's the only time I ever saw her do it."],
 		["Norb", "Blow a candle out?"], ["Mrs. Hendershot", "Sit down, dear."], ["Norb", "..."]])
-	var i := await pick("cn_ida", ["\"Did she ever look SAD?\"", "\"What did she wish for?\"", "\"Why didn't you go OVER?\""])
+	var i := await pick("cn_ida", ["\"Did she ever look sad?\"", "\"What did she wish for?\"", "\"Why didn't you go over?\""])
 	await talk([[["Mrs. Hendershot", "No. That's what I could never work out. She looked like somebody waiting for a kettle."]], [["Mrs. Hendershot", "She never said it out loud. She isn't silly."]], [["Mrs. Hendershot", "I did think about it. Every year. I'd get as far as my slippers."]]][i])
 	await talk([["Mrs. Hendershot", "She always looked at the same window, while she did it."], ["Norb", "Which one?"], ["Mrs. Hendershot", "The little one. Down by the ground."], ["Norb", "..."], ["Norb", "That's MY window."], ["Mrs. Hendershot", "Yes, dear."], ["Norb", "...Six o'clock, Mrs. Hendershot. Bring the good notebook."]])
 	s.done("cn_j_ida")
@@ -399,14 +399,14 @@ func _lane() -> void:
 	f.o["out"] = out
 	await g.play(f)
 	await talk([[m, "Was that nice? When you were little, you used to roll it with both hands. And then you'd run after it."], ["Norb", "I'm asking the questions today, Mother."], [m, "Are you? All right, hon."]])
-	var i := await pick("cn_ask1", ["\"Do you really LIKE the end piece?\"", "\"What did you do today?\"", "\"Did you know the pins are made of MAPLE?\""])
+	var i := await pick("cn_ask1", ["\"Do you really LIKE the end piece?\"", "\"What did you do today?\"", "\"Did you know the pins are made of maple?\""])
 	if i == 1: await talk([[m, "Me? Oh, the usual. I did your socks."], ["Norb", "And then what?"], [m, "Then I did your father's."], ["Norb", "...Do you really like the end piece?"]])
 	elif i == 2: await talk([[m, "Are they really? Isn't that interesting."], ["Norb", "...I'm doing it again."], [m, "Doing what, hon?"], ["Norb", "Nothing. Do you really like the end piece?"]])
 	await talk([[m, "The end? Oh, nobody likes the end, hon. It's all crust."], ["Norb", "Then why..."], [m, "Well, somebody's got to have it."], ["Norb", "..."], ["Norb", "ROUND. It's got to be round."], [m, "What has, sweetie?"], ["Norb", "The ball. I'm just saying. Good thing it's round."]])
 	f = CandleGames.play("frame")
 	f.o.merge({"out": out, "nth": 1}, true)
 	await g.play(f)
-	i = await pick("cn_ask2", ["\"Where would you go, if you could go ANYWHERE?\"", "\"What did you want to BE?\"", "\"Who looks after YOU?\""])
+	i = await pick("cn_ask2", ["\"Where would you go, if you could go anywhere?\"", "\"What did you want to be?\"", "\"Who looks after YOU?\""])
 	await talk([[[m, "I've been to other planets, hon. I spend the whole time wondering if I left the porch light on."], ["Norb", "You did. You do it on purpose."], [m, "Well, there you are."]], [[m, "A bowler."], ["Norb", "You ARE a bowler."], [m, "Isn't that lucky? ...And somebody's mother. I wanted that one more. I didn't like to say."]], [[m, "..."], [m, "I've got a very good coat."]]][i])
 	f = CandleGames.play("frame2")
 	f.o["out"] = out
@@ -529,7 +529,7 @@ func _step() -> void:
 	await g.wait(1.6) # locked till the end, or he gets up
 	await talk([["Mom", "They've all gone. Dale walked into the gate."], ["Norb", "Did he say sorry to it?"], ["Mom", "He did. He's a good boy."], ["Mom", "..."], ["Mom", "I always do it out here. It doesn't set the smoke alarm off."], ["Norb", "I brought one. It's from the Tupperware. It's been lit already."], ["Mom", "They all have, hon. You can light a thing more than once."],
 		["Norb", "Mrs. Hendershot says you look at my window."], ["Mom", "She never."], ["Norb", "What did you wish for? All those times?"], ["Mom", "You're not supposed to say, hon."], ["Norb", "There's a STATUTE of LIMITATIONS, Mother."], ["Mom", "..."], ["Mom", "I only ever had the one."], ["Mom", "I wished you'd come up the stairs."], ["Norb", "..."], ["Mom", "Same one, every year. I thought, it'll come in. It's only slow."]])
-	var i := await pick("cn_stairs", ["\"I was only DOWNSTAIRS.\"", "\"I'm up now.\"", "\"I'm sorry, Mom.\""])
+	var i := await pick("cn_stairs", ["\"I was only downstairs.\"", "\"I'm up now.\"", "\"I'm sorry, Mom.\""])
 	await talk([[["Mom", "I know you were. I could hear you typing. It was a great comfort."]], [["Mom", "You are. Look at you. You've even got your outdoor face on."]], [["Mom", "Don't you dare. I had you right under my floor for thirty years. Most people's go to Cleveland."]]][i])
 	await talk([["Norb", "You can have it back. The day. I've had a really good go of it."], ["Mom", "I don't want it back, sweetie. I GAVE it."], ["Norb", "Then we'll share. JOINT CUSTODY. I'll have the mornings."], ["Mom", "You're never up in the mornings."], ["Norb", "...You have the mornings."], ["Mom", "Two cakes?"], ["Norb", "Two cakes. Both round."], ["Mom", "Go on, then. You light it."],
 		[func() -> void:

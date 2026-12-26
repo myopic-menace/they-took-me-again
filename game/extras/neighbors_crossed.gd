@@ -10,7 +10,7 @@ const FACTS := ["Forks were banned from some tables once. People said God had al
 const TALES := {
 	"spoon": {"title": "The Spoon Man", "slow": [6], "end": "There's a jar outside the diner. \"TAKE ONE. COME BACK.\" It's the best TRAP I've ever seen.", "parts": [
 		["Mrs. Hendershot", [["Mrs. Hendershot", "Norbert. Quickly. Has a man been to see you about a spoon?"], ["Norb", "What man?"], ["Mrs. Hendershot", "Keep your voice down, dear. It was in my pie box. From the diner. I got it home, and I opened the lid, and there it was. I've had it since March."], ["Norb", "You STOLE a spoon."], ["Mrs. Hendershot", "I meant to take it back that Thursday. And then it was the next Thursday."]],
-			["\"Where IS it?\"", "\"Just give it BACK.\"", "\"I never heard THAT.\""], [
+			["\"Where IS it?\"", "\"Just give it back.\"", "\"I never heard that.\""], [
 				[["Mrs. Hendershot", "In the piano."], ["Norb", "You don't have a piano."], ["Mrs. Hendershot", "I bought one, dear. I had to put it somewhere."]],
 				[["Mrs. Hendershot", "And say what? I've been ordering by telephone since April, in a voice."], ["Norb", "What voice?"], ["Mrs. Hendershot", "Welsh."]],
 				[["Mrs. Hendershot", "Thank you, dear. \"10:15. Norbert was never here.\""], ["Norb", "Don't write that DOWN!"]]]],
@@ -19,12 +19,12 @@ const TALES := {
 		["Kiran", [["Kiran", "Oh, the spoons? I've got nine, man."], ["Norb", "Nine?"], ["Kiran", "They come with the pie. I thought it was like cereal. I thought I was collecting them."], ["Norb", "And nobody's come to your house? A quiet man? Counting?"], ["Kiran", "The Sheriff came by. He asked me if I had any spoons, and he looked so sad. So I said no. And then he looked even sadder."], ["Norb", "He wanted it to be SOMEBODY, Kiran."]]],
 		["Mom", [["Norb", "Mother. Have we got any spoons that aren't ours?"], ["Mom", "That whole drawer, hon. There's one in every pie box."], ["Norb", "...And what did you do about it?"], ["Mom", "I sent her a card."], ["Norb", "Saying what?"], ["Mom", "\"Thank you for the spoon.\""], ["Norb", "...The Sheriff's lying awake at night, Mother. Ida bought a piano."], ["Mom", "Well, I hope she plays it."]]],
 		["Wanda", [["Norb", "Wanda. How many spoons have you lost?"], ["Wanda", "I haven't lost any, sugar. I put them in the boxes. I bought six hundred, back in March."], ["Norb", "On purpose?"], ["Wanda", "I thought, they'll have to bring it back. And while they're here, they'll sit down and have a coffee."], ["Wanda", "Nobody ever did. I figured it was the pie."], ["Norb", "It's not the pie. The whole town's in hiding, Wanda."]],
-			["\"They think there's a SPOON man.\"", "\"Leave it to ME.\"", "\"The Sheriff's READY to go to jail.\""], [
+			["\"They think there's a SPOON man.\"", "\"Leave it to me.\"", "\"The Sheriff's READY to go to jail.\""], [
 				[["Wanda", "Is there?"], ["Norb", "There COULD be. Have you got a long coat?"]],
 				[["Wanda", "What are you going to do, hon?"], ["Norb", "What they're expecting. Have you got a long coat?"]],
 				[["Wanda", "Over a spoon? They're a dollar a dozen."], ["Norb", "He needs to be caught, Wanda. By a professional. Have you got a long coat?"]]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "He came, son. The Spoon Man. Last night, at my window."], ["Norb", "Did he? What was he like?"], ["Sheriff Buckley", "Long coat. Terrible voice. He said there's an amnesty. You bring it to the diner, you sit down, you have a coffee. And then he walked into my trash cans."], ["Norb", "He sounds very professional."], ["Sheriff Buckley", "He went to every house on the street. They were lined up outside Wanda's by seven, with their heads down. She ran out of chairs."], ["Sheriff Buckley", "Ida brought the piano."]],
-			["\"Did anybody see his FACE?\"", "\"Will he be BACK?\"", "\"How was the COFFEE?\""], [
+			["\"Did anybody see his face?\"", "\"Will he be back?\"", "\"How was the coffee?\""], [
 				[["Sheriff Buckley", "He had a scarf up to here, and a hat down to there."], ["Norb", "What kind of a hat?"], ["Sheriff Buckley", "Son, I've known you since you were six. I didn't look at the hat."]],
 				[["Sheriff Buckley", "I hope so. I slept like a baby."], ["Sheriff Buckley", "Tell him to mind the trash cans."]],
 				[["Sheriff Buckley", "I had four. I told her everything. I told her about a stapler I took in 1996."], ["Norb", "What did she say?"], ["Sheriff Buckley", "She gave me a fork to take home."]]]],
@@ -34,18 +34,18 @@ const TALES := {
 		["Dot", [["Norb", "A man in a green car. He waves at people."], ["Dot", "Sure. He's got an account."], ["Norb", "Did he say that?"], ["Dot", "He put his hand up. I took it as a yes."], ["Norb", "How much has he spent?"], ["Dot", "Two coffees and a wiper blade. He came in and looked at the blade, and I said it's on the account, and he got nervous and left it. The coffees he took."]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "Green car? That's my new deputy."], ["Norb", "Since when?"], ["Sheriff Buckley", "I wrote to the county for one in the spring. Next thing, there's a fella going up and down Maple Street, waving at everybody, rain or shine. Well. Mostly rain."], ["Norb", "Have you ever spoken to him?"], ["Sheriff Buckley", "I don't like to. He's doing so well. I've put him in for a medal."]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "\"8:02, green car, waves. 8:40, green car, waves back.\" I've got pages of him, dear."], ["Mrs. Hendershot", "I'm not speaking to him just now. We had a week of sunshine in October, and he went by six times with both hands on the wheel. As if we'd never met."], ["Norb", "And then what happened?"], ["Mrs. Hendershot", "It came on to rain, and he was all over me."]],
-			["\"He's signaling to the CLOUDS.\"", "\"He only LIKES you when it's wet.\"", "\"Read me that AGAIN.\""], [
+			["\"He's signaling to the clouds.\"", "\"He only LIKES you when it's wet.\"", "\"Read me that again.\""], [
 				[["Mrs. Hendershot", "Then they're very rude. They never wave back."]],
 				[["Mrs. Hendershot", "My first husband was like that. He was a roofer."]],
 				[["Mrs. Hendershot", "\"Sunshine. Nothing. Sunshine. Nothing. Rain. Waves.\""], ["Norb", "...I had something there. It was right on the end of my hat."]]]],
 		["Regular Steve", [["Regular Steve", "NORBERT. I HAVE SOLVED THE WAVING MAN. I STOOD IN THE ROAD."], ["Norb", "You what?"], ["Regular Steve", "HE STOPPED. HE WAS VERY GOOD AT IT. HE SAID HIS WIPER FELL OFF IN MAY. SO HE LEANS OUT, AND HE WIPES THE GLASS WITH HIS SLEEVE."], ["Norb", "...He's not waving?"], ["Regular Steve", "HE WAS ONLY DRIVING THROUGH. THEN EVERYBODY WAVED AT HIM. HE HAS RENTED AN APARTMENT."], ["Regular Steve", "HE ASKED ME WHY PEOPLE ARE SO NICE HERE. I SAID IT IS A REGULAR TOWN."]],
-			["\"We have to TELL them.\"", "\"Nobody says ANYTHING.\"", "\"What if he gets it FIXED?\""], [
+			["\"We have to TELL them.\"", "\"Nobody says anything.\"", "\"What if he gets it fixed?\""], [
 				[["Regular Steve", "THEN KIRAN WILL HAVE ONE LESS UNCLE."], ["Norb", "Nobody says anything."]],
 				[["Regular Steve", "I AM GOOD AT THAT. I HAVE NOT SAID ANYTHING SINCE I GOT HERE."], ["Norb", "About what?"], ["Regular Steve", "EXACTLY."]],
 				[["Regular Steve", "THEN HE WILL SEE US CLEARLY. I DO NOT THINK HE SHOULD."]]]],
 		["Mom", [["Mom", "Set another place on Sunday, sweetie. That nice man from the green car's coming."], ["Norb", "You don't know who he is, Mother."], ["Mom", "He's the one who waves."], ["Norb", "He ISN'T waving. He's wiping. I wasn't supposed to say."], ["Mom", "I know that, hon. I can see his sleeve. It's soaking."], ["Norb", "Then why did you wave back?"], ["Mom", "Well, I had my hand free."]]],
 		["Kiran", [["Kiran", "So the green car guy came in, and he'd bought a wiper. I put it on for him. Took two minutes."], ["Norb", "You fixed it?"], ["Kiran", "He drove off, and it started raining, and the wiper's going, and he's just... looking at everybody. With his hands down. And they're all waving at him, man."], ["Norb", "What did he do?"], ["Kiran", "He stopped the car, and he got out, and he pulled it off again."], ["Norb", "So how does he see?"], ["Kiran", "He doesn't. He hit the library."]],
-			["\"How's the LIBRARY?\"", "\"Does the Sheriff know?\"", "\"And he's your UNCLE.\""], [
+			["\"How's the library?\"", "\"Does the Sheriff know?\"", "\"And he's your uncle.\""], [
 				[["Kiran", "She waved at him, man. He waved back. He took out the drop box."]],
 				[["Kiran", "Dude, he's giving him the medal. He says you don't see many who'd stop."]],
 				[["Kiran", "Yeah. He's coming to my birthday. I told him what he does for a living, so he'd know."]]]],
@@ -54,18 +54,18 @@ const TALES := {
 		["Dot", [["Norb", "Dot. Every yard sale in this town's got a sign that says \"ASK DON.\" WHO is Don?"], ["Dot", "Everybody knows Don."], ["Norb", "What does he look like?"], ["Dot", "Search me. But I had a couch I couldn't move, and a guy who wouldn't quit haggling. So I put a Don sign on it. He read it, he nodded, and he went home."], ["Norb", "So Don's got the couch?"], ["Dot", "Don's got everything, hon."]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "Don's the best thing that ever happened to this county."], ["Norb", "You've met him?"], ["Sheriff Buckley", "Haven't had the pleasure. But I had two men fighting over a birdbath, and it got as far as gloves. I said, \"Ask Don.\" And they went quiet, and they shook hands."], ["Norb", "What did he tell them?"], ["Sheriff Buckley", "Must've been firm. Neither one of them's said a word about it since."]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "Don? He's been here for years, dear. His father was Don too."], ["Norb", "What did the father do?"], ["Mrs. Hendershot", "He was who you asked."], ["Norb", "Before Don."], ["Mrs. Hendershot", "Yes, dear. I thought he was dreadful. He told my sister to keep a lamp."]],
-			["\"Describe him. SLOWLY.\"", "\"Where does he LIVE?\"", "\"What if he's more than one MAN?\""], [
+			["\"Describe him. SLOWLY.\"", "\"Where does he live?\"", "\"What if he's more than one man?\""], [
 				[["Mrs. Hendershot", "Tall. Unless he was sitting. I only ever heard about him from people who'd just been."]],
 				[["Mrs. Hendershot", "Well, you'd have to ask him that."], ["Norb", "I can't ask him till I FIND him."], ["Mrs. Hendershot", "No. That's how he gets any peace."]],
 				[["Mrs. Hendershot", "He'd need to be, dear. He did four yards on Labor Day."]]]],
 		["Brad", [["Brad", "Don's not real, bro. Don's a story. It's what people tell themselves so they don't have to haggle."], ["Norb", "I've seen his signs."], ["Brad", "Right. And who MAKES the signs?"], ["Norb", "...Don't you do that. That's mine. I do that."], ["Brad", "I'm just asking questions."], ["Norb", "That's what I SAY! Get your own THING!"]]],
 		["Ms. Quill", [["Ms. Quill", "It's from a pack of six, Mr. Plunkett. The hardware store has had them since 1983. I'm afraid people push them in too far."], ["Norb", "Push what in too far?"], ["Ms. Quill", "The sign. There's a second line. It's underground. If you'd give that one a pull?"], [null, "rustle"], ["Norb", "\"ASK. DON...\""], ["Norb", "\"...'T TOUCH.\""], ["Ms. Quill", "Yes."], ["Norb", "There's no Don. There's never BEEN a Don. It's a rule about touching."]],
-			["\"This town's been run by a STAKE.\"", "\"The birdbath. The COUCH.\"", "\"Push it back IN.\""], [
+			["\"This town's been run by a stake.\"", "\"The birdbath. The couch.\"", "\"Push it back in.\""], [
 				[["Ms. Quill", "It's been run by worse. I've read the minutes."]],
 				[["Ms. Quill", "They settled it themselves, I suppose. They only wanted somebody to go home and blame."]],
 				[["Ms. Quill", "I was hoping you'd say that. I've got a chair out there I would rather not discuss."]]]],
 		["Dot", [["Dot", "Hey. I met Don."], ["Norb", "You can't have! He's half a SENTENCE!"], ["Dot", "New guy, on Ladle Lane. Moved in last week, from Toledo. He's a dentist. He came in for gas, and he said, \"Hi, I'm Don.\""], ["Dot", "Nine people got in line."], ["Norb", "He doesn't know anything! He can't have known what they were talking about!"], ["Dot", "They show him the thing. He looks at it. He says, \"Forty bucks.\" They go away happy. He's done two couches and a canoe."]],
-			["\"Somebody has to TELL him.\"", "\"What did he say about MY things?\"", "\"So the signs were EARLY.\""], [
+			["\"Somebody has to TELL him.\"", "\"What did he say about MY things?\"", "\"So the signs were early.\""], [
 				[["Dot", "I told him he was expected. He got kind of choked up. Nobody in Toledo ever asked him squat."]],
 				[["Dot", "Didn't come up. I asked him about your tab, though."], ["Norb", "What did he say?"], ["Dot", "\"Forty bucks.\""]],
 				[["Dot", "By about thirty years. That's still better than the bus."]]]],

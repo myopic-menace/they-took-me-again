@@ -186,7 +186,7 @@ class Scoop extends ShJob:
 		super(e)
 
 	func choose() -> void:
-		served(3 if at_ == it else 0, "\"That's HIM!\" $3." if at_ == it else ["\"He looks nice too. He's not the one.\"", "\"That's not him. That's his COUSIN.\"", "\"I'll take him. I'll never forget the other one.\""][n % 3], at_ == it)
+		served(3 if at_ == it else 0, "\"That's HIM!\" $3." if at_ == it else ["\"He looks nice too. He's not the one.\"", "\"That's not him. That's his cousin.\"", "\"I'll take him. I'll never forget the other one.\""][n % 3], at_ == it)
 
 	func one(c: Vector2, way: float, col: Color) -> void:
 		draw_set_transform(c, 0, Vector2(way, 1))

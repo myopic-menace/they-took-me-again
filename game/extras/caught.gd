@@ -74,7 +74,7 @@ static func _fall(s: Story) -> void:
 	await g.say("Plorb", "...")
 	await g.say("Plorb", "I'll be over here. With the clipboard.")
 	s.right = 0 if g.robot else -1
-	var i := await g.ask(["(Fall.)", "\"Is there a TABLE?\"", "\"...Who's back there?\""])
+	var i := await g.ask(["(Fall.)", "\"Is there a table?\"", "\"...Who's back there?\""])
 	s.right = -1
 	if i == 1:
 		await g.say("Norb", "Is there a table?")

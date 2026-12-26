@@ -218,7 +218,7 @@ func _meet() -> void:
 	g.stage.want_zoom = 7.5
 	await talk([[MAUREEN, "Right! I'm Mo. I was taken in 1994, for four minutes. They gave me a leaflet, and put me back."], [PRIS, "Pearl. I've been fourteen times. You get a better cabin, if you go in the spring."], [RON, "Ron. One time. Me and six tons of pickles."], [NEIL, "Neil. I was also taken. There were lasers."],
 		[MAUREEN, "And who are you, love?"], ["Norb", "..."], ["Norb", "I've never said this in a ROOM before."]])
-	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying ANYTHING. You could be ANYBODY.\"", "\"Is that lemon?\""])
+	var i := await pick("tt_hello", ["\"I'm Norb. They took me. FOUR times.\"", "\"I'm not saying anything. You could be anybody.\"", "\"Is that lemon?\""])
 	await talk([[[MAUREEN, "Hello, Norb."], [RON, "Hello, Norb."], [PRIS, "Hello, dear."], ["Norb", "...You're not going to laugh?"], [MAUREEN, "Were we meant to? Was there a funny bit?"]], [[RON, "Fair."], [MAUREEN, "That's how I did my first six months, love. I came as \"a friend\"."]], [[PRIS, "It IS lemon."], ["Norb", "They took me. They took me four times."], [PRIS, "I know, dear. You've got the look. Have the end piece."]]][i])
 	await talk([[MAUREEN, "We go around the circle. Everybody tells one. Nobody says \"well, actually\". It's the only rule."], ["Norb", "That's a very SPECIFIC rule."], [MAUREEN, "Ms. Quill said you might come."], [MAUREEN, "Pearl, love? Do you want to start us off?"], [PRIS, "Ooh. Well. It was a Thursday..."]])
 	await g.ui.fade(1.0, 0.7)
@@ -331,7 +331,7 @@ func _made_up(i: int) -> void:
 	var id := "tt_blank%d" % i
 	if not g.place.things.has(id): return
 	g.lock()
-	var asks: Array = [["\"There was a ROBOT.\"", "\"There were NINE LASERS.\"", "\"It was my old BOSS.\""], ["\"It said, 'TAKE ME TO YOUR LEADER.'\"", "\"It said, 'WE COME IN PIECES.'\"", "\"It just said, 'Neil.'\""], ["\"I fought them OFF.\"", "\"I hid, and then I was HOME.\"", "\"They... let me go. They always let me go.\""]]
+	var asks: Array = [["\"There was a robot.\"", "\"There were NINE LASERS.\"", "\"It was my old boss.\""], ["\"It said, 'TAKE ME TO YOUR LEADER.'\"", "\"It said, 'WE COME IN PIECES.'\"", "\"It just said, 'Neil.'\""], ["\"I fought them off.\"", "\"I hid, and then I was home.\"", "\"They... let me go. They always let me go.\""]]
 	await say(NEIL, ["And then I turned the corner. And right in front of me...", "And it looked at me. And it opened its... mouth? And it said...", "So I knew I had to get out. And what I did was..."][i])
 	var c := await pick("tt_neil%d" % i, asks[i])
 	Sound.play("whoosh")
@@ -418,7 +418,7 @@ func _outside() -> void:
 		[NEIL, "I'd moved here in the March. I didn't know anybody. I'd been twenty two years at the carpet warehouse, and they gave me a clock. And it was somebody else's name on the clock."], [NEIL, "And I was in the library, for the heating. And there was this poster. \"HAVE YOU BEEN TAKEN?\""], [NEIL, "And I thought, \"...For GRANTED. Yes. I have.\""], ["Norb", "..."],
 		[NEIL, "So I came along. And everybody was very kind. And there was cake. And then Ron said about the beam."], [NEIL, "And by then I'd had the cake."], ["Norb", "How long ago was that?"], [NEIL, "Six years."],
 		["Norb", "You worked at a CARPET warehouse. And you said the floor was metal."], [NEIL, "I know. I thought, \"Don't say carpet, Neil. You always talk about carpet.\""], ["Norb", "...The note. Under my cup. That's YOUR writing."], [NEIL, "I'm no good at saying things. I thought, if somebody clever came, they could say it for me."]])
-	var i := await pick("tt_neil", ["\"You can have one of MINE.\"", "\"Come back in. Say it like you just said it to me.\"", "\"I made up a girlfriend once. She was from CANADA.\""])
+	var i := await pick("tt_neil", ["\"You can have one of mine.\"", "\"Come back in. Say it like you just said it to me.\"", "\"I made up a girlfriend once. She was from Canada.\""])
 	await talk([[["Norb", "I've had four. I don't need them all. You can have the second one. It's mostly trust falls."], [NEIL, "I couldn't."], ["Norb", "It's got a sandwich in it."], [NEIL, "..."], [NEIL, "Nobody's ever offered me HALF of something. But I think I'd better just be Neil."]], [[NEIL, "They'll want the chair back."], ["Norb", "There's always been five chairs. There was only ever four of you."], ["Norb", "I don't think they COUNT them, Neil."]], [[NEIL, "What happened?"], ["Norb", "I had to do her Christmas cards. For three years."], [NEIL, "..."], [NEIL, "Did she get any back?"], ["Norb", "Mom sent her a scarf."]]][i])
 	await talk([["Norb", "Come on. It's cold. There's half a cake."], [null, "door"]])
 	await g.ui.fade(1.0, 0.7)

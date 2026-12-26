@@ -444,7 +444,7 @@ class AtRest extends Mini:
 		if lit >= 0:
 			left -= dt
 			if left <= 0.0:
-				said = "Guard: \"Hm. Is it plugged IN?\""
+				said = "Guard: \"Hm. Is it plugged in?\""
 				Sound.play("bonk", -4.0)
 				_next()
 			return
@@ -471,11 +471,11 @@ class AtRest extends Mini:
 		if lit < 0:
 			slips += 1
 			rest = maxf(rest, 1.0)
-			said = "Guard: \"...Did it just MOVE?\""
+			said = "Guard: \"...Did it just move?\""
 			Sound.play("alert", -8.0)
 		elif i == lit:
 			good += 1
-			said = ["Guard: \"I do that. I do that on MONDAYS.\"", "Guard: \"They're on its HEAD. That's very good.\"", "Guard: \"Ha! It's LEAVING. It never leaves.\""][i]
+			said = ["Guard: \"I do that. I do that on Mondays.\"", "Guard: \"They're on its head. That's very good.\"", "Guard: \"Ha! It's leaving. It never leaves.\""][i]
 			Sound.play(["whoosh", "rustle", "thud"][i], -6.0)
 			_next()
 		else:
@@ -549,7 +549,7 @@ class Greeting extends Mini:
 	const MISS := [["", "You've high fived a fist. It's like slapping a potato.", "You've slapped the air. He's shaking your elbow."],
 		["You've punched his palm. He says it's a CUSTOM now.", "", "He's shaking your fist. Up. And down."],
 		["You're shaking hands with nobody. He's up there.", "He's bumped your handshake. You're both sorry.", ""]]
-	const SORRY := ["Both: \"Sorry.\" \"No, me.\"", "Zib: \"I'll do what YOU did!\"", "Both: \"Okay. Okay. Same AGAIN.\"", "Zib: \"I keep doing the one you just DID!\"", "Norb: \"Nobody MOVE. Nobody be POLITE.\""]
+	const SORRY := ["Both: \"Sorry.\" \"No, me.\"", "Zib: \"I'll do what YOU did!\"", "Both: \"Okay. Okay. Same again.\"", "Zib: \"I keep doing the one you just DID!\"", "Norb: \"Nobody move. Nobody be polite.\""]
 	const MOST := 7
 	var mine := -1
 	var his := -1
@@ -660,7 +660,7 @@ class BePerson extends Mini:
 	## On stage, in three parts. Walk into a room and stop when he's forgotten why. Leave, by not leaving. Sit down, and make the noise.
 	const ACTS := ["WALK INTO A ROOM. FORGET WHY.", "LEAVE A PARTY. DON'T GO.", "SIT DOWN. MAKE THE NOISE."]
 	const HOW := ["Hold right to walk in. When he forgets, let go.", "%s to say you're off. Keep SAYING it. Don't walk out.", "Hold %s to sit. Let go when you land."]
-	const BYES := ["\"Well.\"", "\"I should let you go.\"", "\"Anyway.\"", "\"No, I really must.\"", "\"Okay. Bye. ...How's your KNEE?\"", "\"ANYWAY.\"", "\"This time I MEAN it.\""]
+	const BYES := ["\"Well.\"", "\"I should let you go.\"", "\"Anyway.\"", "\"No, I really must.\"", "\"Okay. Bye. ...How's your knee?\"", "\"ANYWAY.\"", "\"This time I MEAN it.\""]
 	var act := 0
 	var x := 0.0 # across the room, or down to the chair
 	var forgot := 0.0
@@ -700,7 +700,7 @@ class BePerson extends Mini:
 			x = 0.0
 			clock = 0.0
 			held = false
-			said = ["", "Professor Gloob: \"And now! The GOODBYE!\"", "Professor Gloob: \"The hardest one. The CHAIR.\""][act]
+			said = ["", "Professor Gloob: \"And now! The GOODBYE!\"", "Professor Gloob: \"The hardest one. The chair.\""][act]
 			return
 		clock += dt
 		walking = Input.is_action_pressed("g_right") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and act == 0
@@ -715,12 +715,12 @@ class BePerson extends Mini:
 					forgot += dt
 					still = 0.0 if walking else still + dt
 					if still > 1.1: _mark(true, "Professor Gloob: \"He's FORGOTTEN! Look at his little HANDS!\"")
-					elif x > at + 0.3 or forgot > Settings.by(5.0, 3.5): _mark(false, "Professor Gloob: \"He REMEMBERED. Nobody REMEMBERS.\"")
-				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came IN. ...That's very human too.\"")
+					elif x > at + 0.3 or forgot > Settings.by(5.0, 3.5): _mark(false, "Professor Gloob: \"He remembered. Nobody remembers.\"")
+				elif clock > 14.0: _mark(false, "Professor Gloob: \"He never came in. ...That's very human too.\"")
 			1:
 				if walking: x += dt * 0.7
-				if x > 0.45: _mark(false, "Professor Gloob: \"He said he was leaving, and he LEFT? What IS he?\"")
-				elif byes >= BYES.size(): _mark(true, "Professor Gloob: \"He's still HERE! He's got his COAT on!\"")
+				if x > 0.45: _mark(false, "Professor Gloob: \"He said he was leaving, and he left? What IS he?\"")
+				elif byes >= BYES.size(): _mark(true, "Professor Gloob: \"He's still HERE! He's got his coat on!\"")
 				elif clock > Settings.by(11.0, 7.5): _mark(false, "Professor Gloob: \"He's gone quiet. They don't DO that.\"")
 			2:
 				var now := Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
@@ -733,7 +733,7 @@ class BePerson extends Mini:
 					else:
 						held = false # up he gets, and has another go
 						x = maxf(0.0, x - 0.4)
-						said = "Professor Gloob: \"He's hovering. Is he HOVERING?\""
+						said = "Professor Gloob: \"He's hovering. Is he hovering?\""
 				elif clock > 16.0: _mark(false, "Professor Gloob: \"He'd rather stand. They always SAY that.\"")
 
 	func _input(e: InputEvent) -> void:

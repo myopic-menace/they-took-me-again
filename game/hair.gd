@@ -326,8 +326,8 @@ static func play(which: String) -> Mini:
 class Scan extends Mini:
 	## What's in his pockets, in orange and green. Stop the belt when it's the right one.
 	const WHAT := ["FORK", "DUCK", "GNOME", "SODA", "RADIO", "HAT", "GARLIC", "TENDER"]
-	const ASK := [["FORK", "\"Anything SHARP?\""], ["SODA", "\"Any LIQUIDS?\""], ["RADIO", "\"Any electronics?\""], ["TENDER", "\"Any fresh MEAT?\""], ["GNOME", "\"Are you traveling with ANYONE?\""]]
-	const YES := ["\"...Why's it BENT?\"", "\"That expired in 2014.\"", "\"It's TALKING.\"", "\"It's still WARM.\"", "\"He's got his own TICKET?\""]
+	const ASK := [["FORK", "\"Anything sharp?\""], ["SODA", "\"Any liquids?\""], ["RADIO", "\"Any electronics?\""], ["TENDER", "\"Any fresh meat?\""], ["GNOME", "\"Are you traveling with anyone?\""]]
+	const YES := ["\"...Why's it bent?\"", "\"That expired in 2014.\"", "\"It's talking.\"", "\"It's still warm.\"", "\"He's got his own ticket?\""]
 	var row: Array[int] = []
 	var off := 0.0
 	var n := 0
@@ -494,7 +494,7 @@ class Level extends Mini:
 		draw_rect(Rect2(b, Vector2(400, 16)), Color("8a4a4a")); draw_rect(Rect2(b + Vector2(116, 0), Vector2(168, 16)), Color("4a9a6a")); draw_rect(Rect2(b + Vector2(196 + tilt * 196, -5), Vector2(8, 26)), Color.WHITE)
 		bar(r.position + Vector2(20, 398), 800, safe / 13.0, UI.GREEN)
 		draw_rect(Rect2(r.position + Vector2(110, 356), Vector2(620, 34)), Color(0, 0, 0, 0.78))
-		middle(r.position + Vector2(420, 380), "\"Snip. ...That was the SHEET.\"" if cool > 0.0 else SAYS[mini(int(safe / 2.7), 4)], 22, UI.TEXT)
+		middle(r.position + Vector2(420, 380), "\"Snip. ...That was the sheet.\"" if cool > 0.0 else SAYS[mini(int(safe / 2.7), 4)], 22, UI.TEXT)
 
 
 class Strut extends Mini:

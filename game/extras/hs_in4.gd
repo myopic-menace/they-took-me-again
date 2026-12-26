@@ -179,7 +179,7 @@ static func _unpack(s: Story) -> void:
 		await Workshop.say(s, [["Cleo", q[2][i]]])
 		return
 	await Workshop.say(s, [["Cleo", "A postcard came. It's from them. I haven't read it. Would you?"], ["Norb", "\"Dear Cleo. We bought a boat. We're not coming back.\""], ["Norb", "That's what somebody would MAKE them write."], ["Cleo", "Is there any more?"],
-		["Norb", "\"We told you in the first card. Didn't you get the first card? The house is yours. It's been yours since JUNE.\""], ["Cleo", "..."], ["Cleo", "Which June?"], ["Norb", "...There's a PS. \"Please sit in the good chair.\""]])
+		["Norb", "\"We told you in the first card. Didn't you get the first card? The house is yours. It's been yours since June.\""], ["Cleo", "..."], ["Cleo", "Which June?"], ["Norb", "...There's a PS. \"Please sit in the good chair.\""]])
 	HsHomes.put("unpacked", 4)
 	_case(HsHomes.at_home(g.place, "sitter"))
 	await Workshop.say(s, [["Cleo", "I think I'll take my shoes off."], ["Cleo", "No. I think I'll leave them on."]])

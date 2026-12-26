@@ -125,7 +125,7 @@ class Hands extends ShJob:
 		var off := absi(at - int(them[n][2]))
 		off = mini(off, 720 - off)
 		var it := "%d:%02d" % [12 if int(them[n][2]) < 60 else int(them[n][2]) / 60, int(them[n][2]) % 60]
-		served(3 if off == 0 else 1 if off <= 15 else 0, "\"On the dot!\" $3." if off == 0 else "\"It's nearly %s. So was I.\" $1." % it if off <= 15 else "\"That's %s? It's not even the same DAY.\"" % it, off == 0)
+		served(3 if off == 0 else 1 if off <= 15 else 0, "\"On the dot!\" $3." if off == 0 else "\"It's nearly %s. So was I.\" $1." % it if off <= 15 else "\"That's %s? It's not even the same day.\"" % it, off == 0)
 		Sound.play("chime", -8.0)
 
 	func _draw() -> void:

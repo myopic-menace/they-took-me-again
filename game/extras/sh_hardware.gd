@@ -122,7 +122,7 @@ class Drawers extends ShJob:
 
 	func other() -> void:
 		if fits().size() <= 1:
-			said = "\"That's all I know about it. It's a THING.\""
+			said = "\"That's all I know about it. It's a thing.\""
 			fine = true
 			Sound.play("tick")
 			return

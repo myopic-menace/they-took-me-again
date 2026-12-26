@@ -357,7 +357,7 @@ func _contest() -> void:
 		await say(TRENT, "Look at him. He's coming apart at the foil.")
 	s.right = 0
 	if won:
-		var i := await g.ask(["\"It's a HAT. He's got a HAT on.\"", "Let him finish"])
+		var i := await g.ask(["\"It's a hat. He's got a HAT on.\"", "Let him finish"])
 		s.right = -1
 		if i == 0: await say("Norb", "It's a hat, everybody! It's just a really good HAT! Thank you! Tip your nacho man!")
 		else:

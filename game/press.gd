@@ -108,7 +108,7 @@ func _show() -> void:
 	if int(G.looked.get("framed", 0)) > 0: await talk([["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."], ["Mrs. Hendershot", "Who were you waving to, Barbara?"], ["Mom", "Oh, I wave at everybody, Ida."]] if "gnome0" in G.photos.slice(0, 3) else [["Mom", "Go back one, hon. That's a nice one of me."], ["Norb", "It's a picture of EVIDENCE, Mother. You're just near it."]])
 	_put("Regular Steve", 18.6, 38.2, 230)
 	await talk([["Norb", "And that... is the truth. Thank you. I'll take questions."], ["Mrs. Hendershot", "May I keep the chair?"], ["Sheriff Buckley", "That's the clearest thing I've ever seen, son. I still don't know what it was." if sc > 0.6 else "I think you've got a real case against that otter, son."], ["Regular Steve", "EXCELLENT PRESENTATION. I RECOGNIZED NOBODY."], ["Norb", "Who invited HIM?"], ["Regular Steve", "THERE WAS A CONE. I FOLLOWED IT."]])
-	var i := await pick("press", ["\"You're all in DENIAL.\"", "\"Did ANYBODY believe it?\"", "\"Thank you for coming.\""])
+	var i := await pick("press", ["\"You're all in denial.\"", "\"Did ANYBODY believe it?\"", "\"Thank you for coming.\""])
 	await talk([[["Sheriff Buckley", "I'm in a folding chair, son."]], [["Mom", "I believe you worked very hard on it, hon."], ["Norb", "That's not the same THING, Mother."], ["Mom", "No. It's a different thing."]], [["Mom", "..."], ["Mom", "Did you hear that, Ida? He said THANK you."], ["Mrs. Hendershot", "I've written it down."]]][i])
 	await talk([["Mom", "Who wants a little sausage?"], ["Sheriff Buckley", "I do. And I'll have a set of those photographs, son. I said I would. They've earned the good drawer."]] + _top(["I've finished my page. \"Eight feet tall, and still in his robe.\"", "I've filled in the space, dear. \"Local man was right about otters.\"", "I've finished my page. \"We are not alone. There are sausages.\""]) + [["Norb", "They had the truth eight feet tall. They've gone for the sausages."], ["Norb", "...Fine. The forum. The forum will understand."]])
 	g.lock()
@@ -120,7 +120,7 @@ func _show() -> void:
 class Slides extends Mini:
 	## Mom's vacation and his evidence, in one carousel. Find the right slide before he gets to the end of the sentence.
 	const MINE := [["THE TOAST", "It came to me at breakfast. In the toast.", "toast"], ["THE CHART", "The numbers don't lie. Look at this chart.", "chart"], ["ABDUCTION (DRAWING)", "This is me. Being taken. I drew it from memory.", "drawing"], ["THEIR EYE", "And THIS is what looked back at me. An eye.", "eye"]]
-	const HERS := [["BRANSON, 1987", "branson", "Mom: \"That's Branson! We had the BEST pancakes.\""], ["THE BIG CHEESE", "cheese", "Mrs. Hendershot: \"Is that the actual size, dear?\""], ["AN OTTER", "otter", "Sheriff: \"I'd like to hear more about him.\""], ["MY THUMB", "thumb", "Mom: \"That's my thumb. That's a GOOD one of it.\""], ["NORBERT'S FIRST HAT", "hat", "Mom: \"He wouldn't take it off for the BATH.\""]]
+	const HERS := [["BRANSON, 1987", "branson", "Mom: \"That's Branson! We had the BEST pancakes.\""], ["THE BIG CHEESE", "cheese", "Mrs. Hendershot: \"Is that the actual size, dear?\""], ["AN OTTER", "otter", "Sheriff: \"I'd like to hear more about him.\""], ["MY THUMB", "thumb", "Mom: \"That's my thumb. That's a GOOD one of it.\""], ["NORBERT'S FIRST HAT", "hat", "Mom: \"He wouldn't take it off for the bath.\""]]
 	var reel: Array = [] # [label, kind, photo id]
 	var say_: Array = [] # [line, which slide]
 	var at_ := 0

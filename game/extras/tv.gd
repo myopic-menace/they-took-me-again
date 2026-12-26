@@ -516,7 +516,7 @@ func _lanes() -> void:
 	await say(REX, "Norbert. What's behind lane thirteen?")
 	g.hush()
 	g.loose()
-	var i := await pick("tv_lane", ["\"Nothing.\"", "\"Mops.\"", "\"It's bad luck to SAY.\""])
+	var i := await pick("tv_lane", ["\"Nothing.\"", "\"Mops.\"", "\"It's bad luck to say.\""])
 	await talk([["Norb", ["Nothing. NOTHING. Who said that?", "Mops. It's where they keep the mops. There's a lot of mops.", "It's bad luck to say. It's bad luck to film. It's mostly bad luck to film."][i]],
 		[REX, "\"%s\" That's what they ALWAYS say." % ["Nothing.", "Mops.", "Bad luck."][i]], [REX, "Pam. Call the network. We've got a door."],
 		["Norb", "My own mouth. My own beautiful, CORRECT mouth."]])
@@ -733,7 +733,7 @@ class Swallow extends Mini:
 
 class Telly extends Mini:
 	## What they made out of him. It goes by on its own, or a press at a time.
-	const SHOTS := [["title", "WHAT ARE THEY HIDING?", "With Rex Verity"], ["norb", "NORBERT PLUNKET, 34", "\"I've got a... down there.\""], ["norb", "LOCAL EXPERT (BASEMENT)", "\"Somebody had to... bite... my mother.\""], ["steve", "HE CALLS HIMSELF \"STEVE\"", "\"I feel tired. Like YOU.\""],
+	const SHOTS := [["title", "WHAT ARE THEY HIDING?", "With Rex Verity"], ["norb", "NORBERT PLUNKET, 34", "\"I've got a... down there.\""], ["norb", "LOCAL EXPERT (BASEMENT)", "\"Somebody had to... bite... my mother.\""], ["steve", "HE CALLS HIMSELF \"STEVE\"", "\"I feel tired. Like you.\""],
 		["ida", "WHAT DOES SHE KNOW?", "\"The bus, dear.\" [SCARY NOISE]"], ["lane", "AND THEN, THIS", "\"It's thir...\" \"It's thir...\" \"IT'S THIR...\""], ["rex", "TOMORROW. NINE O'CLOCK.", "\"We go through that door. LIVE.\""]]
 	var n := 0
 	var since := 0.0

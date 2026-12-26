@@ -605,9 +605,9 @@ class Press extends Mini:
 	## Five questions. One word. Four ways of putting it. There isn't a wrong one, and that's politics.
 	const WAYS := ["HONK.", "HONK?", "HONK!", "(stare)"]
 	const Q := [
-		["Wanda", "What are you going to do about the potholes?", ["\"He says it's in hand.\"", "\"He wants to know WHOSE potholes.\"", "\"He says NOT ON HIS WATCH!\"", "\"He's looking at MY pothole. He KNOWS.\""]],
-		["Some Kid", "Could you beat a swan?", ["\"He says it's been done.\"", "\"He asked what's a swan. SAVAGE.\"", "\"He says bring TWO.\"", "\"He's thinking about the swan. He's SMILING.\""]],
-		["Sheriff Buckley", "Do I still get Tuesdays off?", ["\"That's a yes. I'm hearin' a yes.\"", "\"He asked when I'm ON. Fair.\"", "\"He says take WEDNESDAY too!\"", "\"...I'll come in Tuesday.\""]],
+		["Wanda", "What are you going to do about the potholes?", ["\"He says it's in hand.\"", "\"He wants to know WHOSE potholes.\"", "\"He says NOT ON HIS WATCH!\"", "\"He's looking at MY pothole. He knows.\""]],
+		["Some Kid", "Could you beat a swan?", ["\"He says it's been done.\"", "\"He asked what's a swan. SAVAGE.\"", "\"He says bring two.\"", "\"He's thinking about the swan. He's smiling.\""]],
+		["Sheriff Buckley", "Do I still get Tuesdays off?", ["\"That's a yes. I'm hearin' a yes.\"", "\"He asked when I'm on. Fair.\"", "\"He says take WEDNESDAY too!\"", "\"...I'll come in Tuesday.\""]],
 		["Dot", "Taxes, hon. Up, or down?", ["\"Flat. He said flat.\"", "\"He says what taxes. I like him.\"", "\"UP THE LAKE! He said it!\"", "\"I'm going to go and pay mine. Right now.\""]],
 		["Brad", "Do you even UNDERSTAND the question?", ["\"He says he does. He sounds disappointed.\"", "\"He asked if YOU do, Brad.\"", "\"He says next question!\"", "\"Brad looked away first. Write that down.\""]]]
 	var at_ := 0

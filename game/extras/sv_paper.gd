@@ -93,7 +93,7 @@ static func ads(s: Story) -> void:
 		return
 	var q: Array = ADS[placed()]
 	if await Shops.pick(g, ["Norb", "A dollar for an ad. The whole TOWN reads this. (He's got $%d.)" % Purse.cash()], ["Put it in: \"%s\"" % q[0]], "(Just read the others)") < 0:
-		g.bark(Fresh.of(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
+		g.bark(Fresh.of(["\"FOUND: a glove. It's a left. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
 		return
 	if await Services.short(s, "nw", 1): return
 	Services.box()["nw_ad"] = placed()
@@ -125,8 +125,8 @@ static func test(s: Story, bad: Callable) -> void:
 class Heads extends ShJob:
 	const ROOM := 330.0
 	const PX := 26
-	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the PAPER.\"", "\"I'd have to fold it.\""]
-	const WRONG := ["\"That's not what HAPPENED.\"", "\"It'd sell. I'd go to JAIL.\"", "\"Read it again. The story, not the headline.\""]
+	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the paper.\"", "\"I'd have to fold it.\""]
+	const WRONG := ["\"That's not what happened.\"", "\"It'd sell. I'd go to jail.\"", "\"Read it again. The story, not the headline.\""]
 	const YES := ["\"PRINT it.\"", "\"Oh, that's good. That's going up on the wall.\"", "\"True, and short. Like my uncle.\"", "\"Stop the press. Well, START it.\""]
 	var them: Array = []
 	var order: Array = [] # which headline's on each line

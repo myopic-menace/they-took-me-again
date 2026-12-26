@@ -677,7 +677,7 @@ class Hide extends Mini:
 class Sit extends Mini:
 	## Every time something wants doing, she starts to get up. So he does it first. She's never sat through a whole evening.
 	const JOBS := [["phone", "PHONE", 74.0], ["wash", "DRYER", 196.0], ["plates", "PLATES", 318.0], ["drink", "PUNCH", 600.0], ["spill", "SPILL", 704.0], ["door", "STAIRS", 806.0]]
-	const DID := {"phone": "\"She's BUSY. She's busy SITTING.\"", "wash": "It buzzed. I've buzzed it back.", "plates": "They're IN the sink. That's as far as I go.", "drink": "Lime green. It's a light.", "spill": "I've put a towel on it. I've put a HAT on the towel.", "door": "\"It's OPEN! Stop KNOCKING!\""}
+	const DID := {"phone": "\"She's busy. She's busy sitting.\"", "wash": "It buzzed. I've buzzed it back.", "plates": "They're IN the sink. That's as far as I go.", "drink": "Lime green. It's a light.", "spill": "I've put a towel on it. I've put a HAT on the towel.", "door": "\"It's OPEN! Stop KNOCKING!\""}
 	const HERS := ["Oh, I'll just get that.", "I'm up now, hon.", "It won't take me a second.", "I was going that way anyway."]
 	const HOME := 440.0
 	var x := 380.0
