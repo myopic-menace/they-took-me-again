@@ -165,20 +165,34 @@ class Train extends Mini:
 		pause = 2.0
 		speed = 0.0
 
+	var room: Scenery
+	var train: Scenery
+
+	func _station() -> void:
+		room = Scenery.new(self, Vector2(800, 410), 270, {"dim": 0.8})
+		room.wall(Color("d8d0b8"), 14, Color("4a7a5a")).ground(Color("4a423c"), 12)
+		room.panel(Rect2(-10, -4, 820, 62), Color("201c1c"), 0, 0.3)
+		for q: float in [60.0, 610.0]: room.panel(Rect2(q - 4, 74, 138, 42), Color("e8e0c8"), 0, 0.05).panel(Rect2(q, 78, 130, 34), Color("2a4a8a"), 0, 0.08)
+		room.prop("metromap", 400, 274)
+		for i in 28: room.m.box(room.floor_at(4 + i * 30, 326) + Vector3(0, 0.03, 0), Vector3(0.2, 0.06, 1.1), Color("5a4636"), 1)
+		for y: float in [313.0, 334.0]: room.m.box(room.floor_at(400, y) + Vector3(0, 0.09, 0), Vector3(11.0, 0.07, 0.07), Color("9aa0a4"))
+		var red := Color("a8382e")
+		var b := Kit.Mesher.new().box(Vector3(0, 1.07, 0), Vector3(2.53, 1.63, 1.0), red).soft(Vector3(0, 1.94, 0), Vector3(2.46, 0.2, 1.1), 0.08, Color("e8e0c8"))
+		b.box(Vector3(0, 0.82, 0.01), Vector3(2.55, 0.09, 1.0), Color("f0e0b0")).box(Vector3(0, 0.3, 0.02), Vector3(2.55, 0.08, 1.0), red.darkened(0.3))
+		for i in 4:
+			var x := -0.867 + i * 0.573
+			b.box(Vector3(x, 1.36, 0.5), Vector3(0.5, 0.63, 0.03), red.darkened(0.25)).box(Vector3(x, 1.36, 0.51), Vector3(0.42, 0.55, 0.03), Color("ffe6a8"), 0, 0.7)
+			for side: float in [-1.0, 1.0]: b.box(Vector3(x + side * 0.165, 1.36, 0.53), Vector3(0.09, 0.55, 0.02), Color("4a7a5a"), 15)
+			b.at(Vector3(-0.92 + i * 0.613, 0.17, 0.42), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.17, 0.17, 0.08, Color("4a4e52"), 0, 0, 14).at()
+		train = Scenery.alone(self, Kit.show(b.done()), Vector2(230, 180), {"tilt": 8.0})
+
 	func _draw() -> void:
 		frame("PUDDING FALLS METRO, No. 1", "%s: right to go, left to brake. Stop with the lamp on the line." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
 		var way := 1.0 if n % 2 == 0 else -1.0
-		draw_rect(r, Color("201c1c"))
-		draw_rect(Rect2(r.position + Vector2(0, 60), Vector2(800, 210)), Color("d8d0b8"))
-		for i in 21: draw_line(r.position + Vector2(i * 40, 60), r.position + Vector2(i * 40, 270), Color("b8b098"), 2)
-		for i in 6: draw_line(r.position + Vector2(0, 60 + i * 42), r.position + Vector2(800, 60 + i * 42), Color("b8b098"), 2)
-		for q: float in [60.0, 610.0]:
-			draw_rect(Rect2(r.position + Vector2(q, 78), Vector2(130, 34)), Color("2a4a8a"))
-			text(r.position + Vector2(q + 14, 103), "MAPLE ST" if q < 300 else "THE END", 22, Color.WHITE, Kit.bold)
-		draw_rect(Rect2(r.position + Vector2(0, 316), Vector2(800, 94)), Color("342e2a"))
-		for i in 27: draw_rect(Rect2(r.position + Vector2(4 + i * 30, 322), Vector2(14, 16)), Color("5a4636"))
-		draw_rect(Rect2(r.position + Vector2(0, 312), Vector2(800, 8)), Color("9aa0a4"))
+		if room == null: _station()
+		room.show(self, r.position)
+		for q: float in [60.0, 610.0]: text(r.position + Vector2(q + 14, 103), "MAPLE ST" if q < 300 else "THE END", 22, Color.WHITE, Kit.bold)
 		# feet to pixels: the train's nose goes from 210 to 740
 		var nose := r.position.x + (206 + at * 5.9 if way > 0 else 594 - at * 5.9)
 		var line := r.position.x + (206 + 531 if way > 0 else 594 - 531)
@@ -187,26 +201,18 @@ class Train extends Mini:
 		draw_line(Vector2(line, r.position.y + 130), Vector2(line, r.position.y + 342), Color("e8c83a"), 5)
 		var y := r.position.y + 176
 		var left := nose - 190 if way > 0 else nose
-		draw_rect(Rect2(left, y, 190, 122), Color("a8382e"))
-		draw_rect(Rect2(left + 4, y - 9, 182, 12), Color("e8e0c8"))
-		draw_rect(Rect2(left, y + 76, 190, 7), Color("f0e0b0"))
-		for i in 4:
-			var w := Rect2(left + 14 + i * 43, y + 18, 32, 42)
-			draw_rect(w, Color("ffe6a8"))
-			draw_rect(Rect2(w.position, Vector2(7, 42)), Color("4a7a5a"))
-			draw_rect(Rect2(w.position + Vector2(25, 0), Vector2(7, 42)), Color("4a7a5a"))
-			if i == (3 if way > 0 else 0): # the driver
-				draw_circle(w.position + Vector2(16, 26), 9, Color("ecc4aa"))
-				draw_line(w.position + Vector2(4, 16), w.position + Vector2(28, 16), Color("3e3c46"), 5)
+		train.stand(self, Vector2(left + 95, y + 141), r)
+		var driver := Rect2(left + 14 + (3 if way > 0 else 0) * 43, y + 18, 32, 40)
+		Dolls.bust(self, "Norb", driver.position + Vector2(16, 25), 8.0, {"face": way, "clip": driver})
 		for i in 4:
 			var w := Vector2(left + 26 + i * 46, y + 128)
-			draw_circle(w, 13, Color("4a4e52"))
-			draw_line(w, w + Vector2.from_angle(at * 1.4 * way + i) * 12, Color("a8b0b4"), 4)
+			draw_line(w - Vector2.from_angle(at * 1.4 * way + i) * 10, w + Vector2.from_angle(at * 1.4 * way + i) * 10, Color("a8b0b4"), 4)
 		draw_circle(Vector2(nose, y + 92), 8, Color("fff6d8"))
 		draw_colored_polygon(PackedVector2Array([Vector2(nose, y + 88), Vector2(nose + way * 130, y + 52), Vector2(nose + way * 130, y + 136)]), Color(1, 0.95, 0.75, 0.16))
 		middle(r.position + Vector2(400, 40), RUNS[n][0], 24, UI.AMBER, Kit.bold)
-		text(r.position + Vector2(20, 386), "%d of 90 feet" % int(at), 22, UI.TEXT)
-		text(r.position + Vector2(560, 386), "Speed", 22, UI.TEXT)
-		bar(r.position + Vector2(620, 371), 160, speed / 26.0, UI.AMBER)
+		draw_rect(Rect2(r.position + Vector2(0, 356), Vector2(800, 54)), Color(0.05, 0.05, 0.06, 0.8))
+		text(r.position + Vector2(20, 390), "%d of 90 feet" % int(at), 22, UI.TEXT)
+		text(r.position + Vector2(560, 390), "Speed", 22, UI.TEXT)
+		bar(r.position + Vector2(620, 375), 160, speed / 26.0, UI.AMBER)
 		if pause > 0.0:
 			middle(r.position + Vector2(400, 156), said, 28, Color("2f7a45") if good else Color("b03a2a"), Kit.title)

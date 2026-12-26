@@ -478,25 +478,36 @@ class Safe extends Mini:
 			said = Fresh.of(["\"Nothing. It's ignoring me. I know how that feels.\"", "\"No. Louder. It should be louder.\""])
 			Sound.play("bad", -8.0)
 
+	var door: Scenery
+	var wheel_: Node3D
+
+	func _door() -> void:
+		door = Scenery.new(self, Vector2(840, 420), 420, {"tilt": 0.0})
+		door.wall(Color("6a7684"), 10)
+		for i in 6: for k in 2: door.m.ball(door.wall_at(30 + i * 156, 30 + k * 360, 0.02), Vector3(0.16, 0.16, 0.08), Color("4a545e"))
+		var c := door.wall_at(330, 206)
+		door.m.at(c, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 2.48, 2.44, 0.1, Color("3f4852"), 0, 0, 48).cyl(Vector3.ZERO, 2.32, 2.28, 0.18, Color("8a96a4"), 0, 0, 48).cyl(Vector3.ZERO, 2.14, 2.14, 0.2, Color("1c2026"), 0, 0, 48).at()
+		var b := Kit.Mesher.new().at(Vector3.ZERO, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.94, 0.9, 0.2, Color("a8b2be"), 0, 0, 30).cyl(Vector3.ZERO, 0.76, 0.7, 0.28, Color("6a7480"), 0, 0, 30).at()
+		for i in 3: b.bar(Vector3(0, 0, 0.34), Vector3(cos(i * TAU / 3), sin(i * TAU / 3), 0.32) * Vector3(1.2, 1.2, 1), 0.1, Color("c8d0d8"), 0, 0, 8).ball(Vector3(cos(i * TAU / 3) * 1.2, sin(i * TAU / 3) * 1.2, 0.32), Vector3.ONE * 0.14, Color("d8dee4"))
+		wheel_ = door.put(Kit.show(b.done()), c + Vector3(0, 0, 0.2))
+
 	func _draw() -> void:
 		frame("THE VAULT", "Left and right to turn. %s when the click's loudest." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("5a6470"))
-		for i in 6:
-			for k in 2: draw_circle(r.position + Vector2(30 + i * 156, 30 + k * 360), 10, Color("3a424c"))
+		if door == null: _door()
+		wheel_.rotation.z = a / 40.0 * TAU
+		door.again()
+		door.show(self, r.position)
 		var c := r.position + Vector2(330, 206)
-		draw_circle(c, 186, Color("39414b")); draw_circle(c, 172, Color("8a96a4")); draw_circle(c, 160, Color("1c2026"))
 		for i in 40:
 			var ang := (i - a) / 40.0 * TAU - PI / 2
 			var d := Vector2.from_angle(ang)
 			draw_line(c + d * 154, c + d * (132 if i % 5 == 0 else 142), Color.WHITE, 3 if i % 5 == 0 else 2)
 			if i % 5 == 0: middle(c + d * 112 + Vector2(0, 9), str(i), 25, Color.WHITE, Kit.bold)
-		draw_circle(c, 70, Color("a8b2be")); draw_circle(c, 58, Color("6a7480"))
-		for i in 3: draw_line(c, c + Vector2.from_angle(-a / 40.0 * TAU + i * TAU / 3) * 86, Color("c8d0d8"), 15)
 		draw_colored_polygon(PackedVector2Array([c + Vector2(-13, -190), c + Vector2(13, -190), c + Vector2(0, -160)]), Color("ff5a4a"))
 		# his ear, on the door
 		var e := r.position + Vector2(640, 210)
-		draw_circle(e + Vector2(90, 0), 112, Color("ecc4aa")); draw_circle(e, 40, Color("e0b498")); draw_circle(e + Vector2(4, 0), 25, Color("c89478")); draw_rect(Rect2(e + Vector2(-30, -124), Vector2(230, 16)), Color("2a2830")); draw_rect(Rect2(e + Vector2(20, -170), Vector2(150, 48)), Color("2a2830"))
+		Dolls.bust(self, "Norb", e + Vector2(86, 6), 86.0, {"face": 1.0, "turn": 24.0, "gaze": Vector2(-0.3, 0), "lids": 0.6, "clip": r})
 		var loud := clampf(1.0 - off() / 9.0, 0.0, 1.0)
 		for i in 4:
 			if loud > i * 0.24 + 0.03: draw_arc(e + Vector2(-46, 0), 16 + i * 17, PI * 0.72, PI * 1.28, 16, Color("ffe08a", 0.35 + 0.65 * absf(sin(t * 9 - i))), 5)

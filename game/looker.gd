@@ -138,7 +138,7 @@ static func _made(on: Mini, z: Vector2, which: String) -> Scenery:
 			s.prop("boiler", z.x * 0.9, low + 10, {}, 0.0, 1.3)
 		"moon":
 			s.ground(Color("a4a8b4"), 12, 1.0)
-			for i in 44: s.m.box(s.far_at(fmod(i * 197.0, z.x), fmod(i * 83.0, z.y * 0.62), 6.0), Vector3.ONE * (0.025 + i % 3 * 0.01), Color.WHITE, 0, 1.0)
+			for i in 44: s.m.box(s.far_at(speck(i).x * z.x, speck(i).y * z.y * 0.62, 6.0), Vector3.ONE * (0.025 + i % 3 * 0.01), Color.WHITE, 0, 1.0)
 			for i in 7:
 				var q := s.floor_at(60 + i * 130, z.y * (0.84 + 0.05 * (i % 3)))
 				s.m.cyl(q, 0.62, 0.5, 0.07, Color("b4b8c4"), 12, 0, 14).cyl(q + Vector3(0, 0.02, 0), 0.44, 0.44, 0.06, Color("6e727e"), 12, 0, 14)

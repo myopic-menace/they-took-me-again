@@ -765,10 +765,11 @@ class Brush extends Hands:
 		frame("BRUSHING THE COMMANDER", "%s brushes. STOP when he looks at you." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("33303a"))
-		draw_rect(Rect2(a + Vector2(0, 236), Vector2(840, 184)), Color("4a5a7a")) # the bed
-		for i in 9: for j in 3: draw_rect(Rect2(a + Vector2(i * 96 + (j % 2) * 48 - 20, 240 + j * 46), Vector2(44, 42)).intersection(r), Color("546688"))
+		if bed == null: _bed()
 		_cat(a + Vector2(330, 236))
+		bed.again()
+		bed.show(self, a)
+		_face(a + Vector2(330, 236))
 		_pile(a + Vector2(724, 330))
 		for q: Array in tufts: _tuft(a + q[0], 13.0)
 		if not ended and rest <= 0.0:
@@ -780,40 +781,60 @@ class Brush extends Hands:
 		strip()
 
 	func _tuft(q: Vector2, k: float) -> void:
-		for i in 5: draw_circle(q + Vector2.from_angle(i * 1.3) * k * 0.6, k * 0.6, Color("e8a860"))
+		draw_set_transform(q, 0.0, Vector2.ONE * k / 62.0)
+		fluff.stand(self, Vector2(0, 40))
+		draw_set_transform(Vector2.ZERO)
+
+	const FUR := Color("d8883a")
+	var bed: Scenery
+	var cat: Node3D
+	var tail: Array = []
+	var tummy: Node3D
+	var fluff: Scenery # what's come off him
+
+	func _bed() -> void:
+		bed = Scenery.new(self, Vector2(840, 420), 150, {"tilt": 24.0})
+		bed.wall(Color("5a5466"), 8).ground(Color("5c7094"), 16)
+		bed.m.soft(bed.floor_at(420, 156) + Vector3(0, 0.5, -0.1), Vector3(11.0, 1.3, 0.3), 0.12, Color("6a4a34"), 1).soft(bed.floor_at(690, 200) + Vector3(0, 0.25, 0), Vector3(3.2, 0.7, 1.2), 0.3, Color("e8e4dc"), 15)
+		var dark := FUR.darkened(0.22)
+		var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(3.2, 1.5, 1.1), FUR, 15, 0, 14, 26)
+		for i in 6:
+			var x := -1.2 + i * 0.69
+			var k := sqrt(1.0 - pow(x / 3.2, 2.0))
+			b.ball(Vector3(x, 0.05, 0), Vector3(0.13, 1.52 * k, 1.12 * k), dark, 15, 0, 12, 20)
+		b.ball(Vector3(-2.0, -1.2, 0.9), Vector3(0.5, 0.3, 0.5), FUR, 15).ball(Vector3(-1.1, -1.3, 1.0), Vector3(0.5, 0.28, 0.45), FUR, 15)
+		var h := Vector3(-2.75, 0.9, 0.7)
+		b.ball(h, Vector3(1.15, 0.98, 0.85), FUR, 15, 0, 12, 20).ball(h + Vector3(0, -0.4, 0.55), Vector3(0.56, 0.38, 0.4), Color("fbe6c4"), 15)
+		for x: float in [-1.0, 1.0]: b.bar(h + Vector3(x * 0.58, 0.55, 0), h + Vector3(x * 0.76, 1.36, 0), 0.4, FUR, 15, 0, 7, 0.03).bar(h + Vector3(x * 0.58, 0.6, 0.18), h + Vector3(x * 0.74, 1.18, 0.12), 0.24, Color("e8a8a0"), 15, 0, 7, 0.02)
+		cat = bed.put(Kit.show(b.done()), bed.over(330, 236, 340))
+		b = Kit.Mesher.new().ball(Vector3(0.53, 0.05, 0.62), Vector3(1.9, 1.0, 0.62), Color("fbe6c4"), 15, 0, 12, 20)
+		for x: float in [-1.2, -0.5, 1.75, 2.4]: b.bar(Vector3(x, 0.8, 0.5), Vector3(x, 1.75, 0.7), 0.24, FUR, 15, 0, 9).ball(Vector3(x, 1.8, 0.75), Vector3(0.28, 0.27, 0.26), Color("fbe6c4"), 15)
+		tummy = Kit.show(b.done())
+		cat.add_child(tummy)
+		for i in 14:
+			tail.append(Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * (0.27 if i % 3 else 0.28), dark if i % 3 == 0 else FUR, 15).done()))
+			cat.add_child(tail[-1])
+		b = Kit.Mesher.new()
+		for i in 13: b.ball(Vector3(sin(i * 2.4) * 0.5 * (1.0 - i / 20.0), 0.32 + i * 0.045, cos(i * 2.4) * 0.3), Vector3(0.42, 0.34, 0.36), Color("e8a860").lightened((i % 3) * 0.05), 15)
+		fluff = Scenery.alone(self, Kit.show(b.done()), Vector2(240, 150), {"tilt": 16.0})
 
 	func _cat(c: Vector2) -> void:
-		var fur := Color("d8883a")
-		var dark := fur.darkened(0.22)
-		var belly := state == "belly"
 		var br := sin(t * 2.2) * 3.0
+		cat.scale = Vector3(1.0 + br / 240.0, 1.0 + br / 118.0, 1.0)
+		tummy.visible = state == "belly"
 		# the tail says it before he does
 		var wag := sin(t * 17.0) * 34.0 if state == "tail" else sin(t * 1.2) * 8.0 if state != "look" else 0.0
-		var tail := PackedVector2Array()
-		for i in 12: tail.append(c + Vector2(206 + i * 9, 60 - i * 9 - pow(i / 11.0, 2.0) * 34.0) + Vector2(wag * pow(i / 11.0, 1.5), 0))
-		draw_polyline(tail, dark, 40)
-		draw_polyline(tail, fur, 32)
-		Net.Pic._oval(self, c + Vector2(0, 104), Vector2(250, 26), Color(0, 0, 0, 0.25))
-		Net.Pic._oval(self, c, Vector2(240 + br, 118 + br), fur)
-		for i in 6:
-			var x := -90.0 + i * 52.0
-			var up := -(118.0 + br) * sqrt(1.0 - pow(x / 240.0, 2.0)) + 3.0
-			draw_colored_polygon([c + Vector2(x - 12, up + 3), c + Vector2(x + 12, up + 3), c + Vector2(x + 7, up + 44 + (i % 2) * 14)], dark)
-		if belly:
-			Net.Pic._oval(self, c + Vector2(40, 0), Vector2(150, 88), Color("fbe6c4"))
-			for i in 6: draw_line(c + Vector2(-20 + i * 26, -18 + (i % 2) * 24), c + Vector2(-12 + i * 26, -4 + (i % 2) * 24), Color("e8c890"), 4)
-			for i in 4: # all four of them, in the air
-				var q := c + Vector2([-90, -40, 130, 180][i], -112 + sin(t * 3.0 + i) * 5)
-				draw_line(q + Vector2(0, 44), q, fur, 34)
-				draw_circle(q, 19, Color("fbe6c4"))
-			for i in 4: draw_circle(c + Vector2(40, 0) + Vector2.from_angle(t * 0.8 + i * TAU / 4) * Vector2(158, 96), 5, Color("fff4b8"))
+		for i in 14:
+			var k := i / 13.0
+			var q := Vector2(200 + k * 108, 62 - k * 99 - k * k * 34.0) + Vector2(wag * pow(k, 1.5), 0)
+			tail[i].position = Vector3(q.x / 75.0, -q.y / 68.0, 0.1)
+
+	func _face(c: Vector2) -> void:
+		var br := sin(t * 2.2) * 3.0
+		var fur := FUR
+		var belly := state == "belly"
+		if belly: for i in 4: draw_circle(c + Vector2(40, 0) + Vector2.from_angle(t * 0.8 + i * TAU / 4) * Vector2(158, 96), 5, Color("fff4b8"))
 		var h := c + Vector2(-206, -44 + br)
-		for q: float in [-1.0, 1.0]:
-			var ear := h + Vector2(q * 46, -52)
-			draw_colored_polygon([ear + Vector2(-26, 22), ear + Vector2(q * 10, -40), ear + Vector2(26, 22)], fur)
-			draw_colored_polygon([ear + Vector2(-12, 16), ear + Vector2(q * 8, -22), ear + Vector2(12, 16)], Color("e8a8a0"))
-		Net.Pic._oval(self, h, Vector2(86, 72), fur)
-		Net.Pic._oval(self, h + Vector2(0, 28), Vector2(44, 28), Color("fbe6c4"))
 		for q: float in [-1.0, 1.0]:
 			var e := h + Vector2(q * 36, -8)
 			match state:
@@ -842,10 +863,9 @@ class Brush extends Hands:
 		var k := sqrt(hair)
 		if k < 0.05: return
 		var fur := Color("e8a860")
-		for i in 9:
-			var q := i / 8.0 * 2.0 - 1.0
-			draw_circle(c + Vector2(q * 74.0 * k, -26.0 * k * (1.0 - q * q)), (24 + (i * 7 % 9)) * k, fur)
-		Net.Pic._oval(self, c + Vector2(0, -26 * k), Vector2(76, 50) * k, fur)
+		draw_set_transform(c + Vector2(0, 24), 0.0, Vector2.ONE * 1.15 * k)
+		fluff.stand(self, Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
 		if hair > 0.72:
 			var e := smoothstep(0.72, 0.95, hair)
 			for q: float in [-1.0, 1.0]: draw_colored_polygon([c + Vector2(q * 34 - 15, -66), c + Vector2(q * 40, -66 - 34 * e), c + Vector2(q * 34 + 15, -60)], fur)

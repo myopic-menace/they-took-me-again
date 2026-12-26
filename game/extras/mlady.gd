@@ -410,11 +410,41 @@ class Tip extends Mini:
 			get_viewport().set_input_as_handled()
 			held = true
 
+	var town: Scenery
+	var dog: Scenery
+	var bus: Scenery
+	var hearse: Scenery
+
+	func _town() -> void:
+		town = Scenery.new(self, Vector2(876, 420), 286, {"sky": Looker.sky(Color("9ab8c8"))})
+		town.street(0.0, 3.4)
+		town.prop("lamppost", 640, 306)
+		town.prop("bench", 470, 302)
+		var b := Kit.Mesher.new()
+		ParkProps.dog(b, "", ["b08a5a", "e0c8a0", 1.0, 1.0, false, false])
+		var d := Kit.show(b.done())
+		d.rotation_degrees.y = -76
+		var turned := Node3D.new()
+		turned.add_child(d)
+		turned.scale = Vector3.ONE * 1.5
+		dog = Scenery.alone(self, turned, Vector2(180, 130))
+		for which in 2:
+			b = Kit.Mesher.new()
+			var c := Color("e0a83a") if which == 0 else Color("1c1c22")
+			b.soft(Vector3(0.1, 0.95 if which == 0 else 0.72, 0), Vector3(2.7, 1.3 if which == 0 else 0.8, 1.0), 0.1, c)
+			if which: b.soft(Vector3(-1.25, 0.52, 0), Vector3(0.7, 0.44, 0.96), 0.08, c)
+			for i in 4: b.box(Vector3(-0.86 + i * 0.62, 1.18 if which == 0 else 0.86, 0.5), Vector3(0.5, 0.4 if which == 0 else 0.3, 0.03), Color("b8d0d8"))
+			b.box(Vector3(0.1, 0.6 if which == 0 else 0.5, 0.505), Vector3(2.5, 0.06, 0.02), Color("3f6a68") if which == 0 else Color("c8c8d0"))
+			for x: float in [-0.8, 0.95]: b.at(Vector3(x, 0.26, 0.4), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.26, 0.26, 0.16, Color("16161a"), 0, 0, 16).cyl(Vector3(0, 0.15, 0), 0.12, 0.12, 0.03, Color("a0a0a8"), 0, 0, 12).at()
+			var one := Scenery.alone(self, Kit.show(b.done()), Vector2(260, 150))
+			if which: hearse = one
+			else: bus = one
+
 	func _draw() -> void:
 		frame("THE RIGHT AMOUNT OF HAT", "Hold %s to tip it. Let GO when it's enough." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("9ab8c8")); draw_rect(Rect2(a + Vector2(2, 330), Vector2(876, 148)), Color("a8a294")); draw_rect(Rect2(a + Vector2(2, 326), Vector2(876, 8)), Color("8a8478"))
-		for i in 6: draw_rect(Rect2(a + Vector2(20 + i * 146, 206), Vector2(126, 120)), Color(["c8a88a", "a8b8a0", "d0c0a0", "b89aa0", "a0a8b8", "c0b090"][i])); draw_rect(Rect2(a + Vector2(66 + i * 146, 256), Vector2(30, 70)), Color("5a4a40"))
+		if town == null: _town()
+		town.show(self, a + Vector2(2, 58))
 		var m := a + Vector2(210, 442) # him, large
 		ConGames.norb(self, m, 1.5, 1.0, false)
 		var c := m + Vector2(-40, -168)
@@ -424,16 +454,11 @@ class Tip extends Mini:
 		if n < row.size():
 			var q: Array = row[n]
 			var f := a + Vector2(lerpf(372, 762 if q[0] in ["A hearse", "A bus"] else 818, x), 450)
+			var a_ := Rect2(a + Vector2(2, 58), Vector2(876, 420))
 			match q[0]:
-				"A dog":
-					draw_rect(Rect2(f + Vector2(-34, -48), Vector2(70, 28)), Color(q[3])); draw_circle(f + Vector2(-42, -56), 18, Color(q[3])); draw_line(f + Vector2(34, -44), f + Vector2(52, -66 + sin(t * 14) * 7), Color(q[3]), 8)
-					for z: float in [-26, -10, 16, 28]: draw_line(f + Vector2(z, -22), f + Vector2(z + sin(t * 9 + z) * 5, 0), Color(q[3]).darkened(0.2), 9)
-				"A hearse", "A bus":
-					draw_rect(Rect2(f + Vector2(-90, -110), Vector2(200, 88)), Color(q[3])); draw_rect(Rect2(f + Vector2(-76, -98), Vector2(170, 32)), Color("b8d0d8"))
-					for z: float in [-54, 72]: draw_circle(f + Vector2(z, -20), 20, Color("101014")); draw_circle(f + Vector2(z, -20), 8, Color("8a8a90"))
-				_:
-					ConGames.body(self, f, 1.05, Color(q[3]), Color("d8a888"), Color("4a3a30"), "", -1.0)
-					if q[0] == "Another hat": draw_rect(Rect2(f + Vector2(-34, -124), Vector2(68, 8)), Color("4a3a2a")); draw_rect(Rect2(f + Vector2(-20, -152), Vector2(40, 30)), Color("5a4832"))
+				"A dog": dog.stand(self, f + Vector2(0, -absf(sin(t * 9.0)) * 5.0), a_)
+				"A hearse", "A bus": (hearse if q[0] == "A hearse" else bus).stand(self, f + Vector2(0, 6), a_)
+				_: Dolls.draw(self, Dolls.stranger(Color(q[3]), Color("d8a888"), Color("4a3a30"), {"The mailman": "cap", "Another hat": "brownfedora"}.get(q[0], "")), f, 1.35, {"face": -1.0, "clip": a_})
 			var g := Rect2(a + Vector2(44, 90), Vector2(34, 340)) # how much hat
 			draw_rect(g, Color("16161a")); draw_rect(Rect2(g.position + Vector2(0, g.size.y * (1.0 - tip)), Vector2(34, g.size.y * tip)), UI.AMBER)
 			var mid := g.position.y + g.size.y * (1.0 - float(q[1])); var h := wide() * g.size.y

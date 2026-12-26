@@ -1097,7 +1097,7 @@ class Balance extends Mini:
 		var up: bool = o.get("sky", false)
 		var box := Rect2(area.position + Vector2(24, 62), Vector2(832, 398))
 		draw_rect(box, Color("141c30") if up else Color("6a8ab0"))
-		if up: for i in 40: draw_circle(box.position + Vector2((i * 97) % 820 + 6, (i * 53) % 380 + 8), 1.5 + i % 2, Color(1, 1, 0.9, 0.7))
+		if up: for i in 40: draw_circle(box.position + Vector2(Looker.speck(i).x * 820 + 6, Looker.speck(i).y * 380 + 8), 1.5 + i % 2, Color(1, 1, 0.9, 0.7))
 		else:
 			for i in 6:
 				var h := 90.0 + (i * 47) % 80
@@ -1281,7 +1281,7 @@ class View extends Mini:
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0c1220"))
 		var h := size.y
-		for i in 90: draw_circle(Vector2(fposmod(i * 173.0 - x * 0.15, size.x), (i * 71) % int(h * 0.42)), 1.0 + (i % 3) * 0.6, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 1.3 + i)))
+		for i in 90: draw_circle(Vector2(fposmod(Looker.speck(i).x * size.x - x * 0.15, size.x), Looker.speck(i).y * h * 0.42), 1.0 + (i % 3) * 0.6, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 1.3 + i)))
 		for i in 60: # the hills
 			var hx := size.x * i / 59.0
 			draw_rect(Rect2(hx - 12, h * 0.46 + sin((hx + x * 0.4) * 0.006) * 22, size.x / 58.0 + 12, h), Color("121c26"))

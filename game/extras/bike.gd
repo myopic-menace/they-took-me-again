@@ -899,14 +899,6 @@ class Fix extends Mini:
 			Sound.play("win")
 			end(1.0, 1.3)
 
-	func ring(c: Vector2, r: float, k := 1.0) -> void:
-		draw_set_transform(c, 0, Vector2(1, k))
-		for i in 8: draw_line(Vector2.ZERO, Vector2.from_angle(i * TAU / 8 + wound * 1.5) * (r - 6), Color("a8acb4"), 2.0, true)
-		draw_arc(Vector2.ZERO, r, 0, TAU, 40, Color("26262a").lightened(0.12), 13.0, true)
-		draw_arc(Vector2.ZERO, r - 8, 0, TAU, 40, Color("c4c8d0"), 3.0, true)
-		draw_circle(Vector2.ZERO, 8, Color("c4c8d0"))
-		draw_set_transform(Vector2.ZERO)
-
 	func part(k: String, c: Vector2, faint := false) -> void:
 		if faint:
 			var q := Color(UI.AMBER, 0.35 + 0.15 * sin(t * 4.0))
@@ -916,7 +908,6 @@ class Fix extends Mini:
 				"seat": draw_rect(Rect2(c - Vector2(60, 16), Vector2(120, 30)), q, false, 3.0)
 			return
 		match k:
-			"wheel": ring(c, 62, 1.0 if stage_ < 2 else 0.86 + 0.14 * air)
 			"chain":
 				for i in 26:
 					var a := i / 26.0
@@ -928,35 +919,56 @@ class Fix extends Mini:
 					else: x = -sin((run_ - 3.5) * TAU) * 16.0; y = 20.0 - (run_ - 3.5) * 80.0
 					draw_circle(c + Vector2(x - 55, y), 5.0, Color("d8b858") if stage_ > 0 else Color("a08a70"))
 					draw_circle(c + Vector2(x - 55, y), 2.0, Color("3a3028"))
-			"seat":
-				draw_line(c + Vector2(0, 4), c + Vector2(-8, 34), Color("c4c8d0"), 8.0, true)
-				draw_colored_polygon(PackedVector2Array([c + Vector2(-58, 2), c + Vector2(-50, -8), c + Vector2(20, -6), c + Vector2(52, -24), c + Vector2(66, -20), c + Vector2(58, 6), c + Vector2(20, 12), c + Vector2(-48, 12)]), Color("f0e8d8"))
+
+	var shed: Scenery
+	var bits := {}
+
+	func _shed() -> void:
+		shed = Scenery.new(self, Vector2(832, 412), 330, {"tilt": 9.0})
+		shed.wall(Color("6a7a5c"), 1, Color("4a4034")).ground(Color("8a8478"), 13)
+		shed.panel(Rect2(60, 40, 190, 110), Color("b8925e"), 0, 0.04)
+		for i in 4: shed.m.bar(shed.wall_at(90 + i * 44, 60, 0.1), shed.wall_at(90 + i * 44, 116 + (i % 2) * 16, 0.1), 0.035, [Color("c84a3a"), Color("8a9298"), Color("d8a83a"), Color("5a7a9a")][i])
+		shed.panel(Rect2(606, 8, 210, 384), Color("a07c4c"), 0, 0.3).panel(Rect2(614, 16, 194, 368), Color("d8b888"), 0, 0.32) # the lid of a box
+		var o := area.get_center() - area.position - Vector2(24, 62)
+		var p := func(x: float, y: float, out := 0.3) -> Vector3: return shed.wall_at(o.x + x, o.y + y, out)
+		var red := Color("d23a2e")
+		var steel := Color("c4c8d0")
+		for q: Array in [[6, 74, 62, -52], [62, -52, -78, -56], [6, 74, -78, -56], [6, 74, 116, 74], [116, 74, 62, -52]]: shed.m.bar(p.call(q[0], q[1]), p.call(q[2], q[3]), 0.08, red, 0, 0, 9).ball(p.call(q[2], q[3]), Vector3.ONE * 0.085, red)
+		shed.m.bar(p.call(-78, -56), p.call(-120, 74), 0.065, red, 0, 0, 8).bar(p.call(-78, -56), p.call(-70, -86), 0.05, steel).bar(p.call(-70, -86), p.call(-76, -134), 0.045, steel).bar(p.call(-76, -134), p.call(-44, -148), 0.045, steel).bar(p.call(-48, -148, 0.32), p.call(-20, -144, 0.32), 0.075, Color("2a2a30"))
+		shed.m.bar(p.call(-50, 128, 0.2), p.call(30, 92, 0.2), 0.035, Color("4a4a50"))
+		for i in 4: shed.m.box(p.call(147, -112 + i * 13, 0.35), Vector3(1.0, 0.12, 0.6), Color("3a78b8") if i % 2 else Color("4a8ac8"))
+		var wheel := func() -> Node3D:
+			var b := Kit.Mesher.new().cyl(Vector3(0, 0, -0.06), 0.1, 0.1, 0.02, steel).ball(Vector3.ZERO, Vector3(0.11, 0.11, 0.1), steel)
+			for i in 28:
+				var d := Vector3(cos(i * TAU / 28.0), sin(i * TAU / 28.0), 0)
+				var e := Vector3(cos((i + 1) * TAU / 28.0), sin((i + 1) * TAU / 28.0), 0)
+				b.bar(d * 0.83, e * 0.83, 0.088, Color("33333a"), 0, 0, 7).bar(d * 0.72, e * 0.72, 0.025, steel, 0, 0, 5)
+				if i % 3 == 0: b.bar(Vector3.ZERO, d * 0.74, 0.012, Color("a8acb4"))
+			return Kit.show(b.done())
+		bits.back = shed.put(wheel.call(), p.call(116, 74, 0.2))
+		bits.wheel = shed.put(wheel.call(), Vector3.ZERO)
+		var b := Kit.Mesher.new().at(Vector3.ZERO, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.32, 0.32, 0.06, steel, 0, 0, 20).at()
+		b.bar(Vector3(-0.45, 0, 0.12), Vector3(0.45, 0, 0.12), 0.045, Color("a8acb4"))
+		for x: float in [-0.45, 0.45]: b.soft(Vector3(x, 0, 0.2), Vector3(0.24, 0.12, 0.2), 0.03, Color("2a2a30"))
+		bits.crank = shed.put(Kit.show(b.done()), p.call(6, 74, 0.42))
+		b = Kit.Mesher.new().bar(Vector3(0, -0.02, 0), Vector3(-0.1, -0.46, 0), 0.05, steel).soft(Vector3(-0.2, 0.0, 0), Vector3(1.1, 0.2, 0.34), 0.09, Color("f0e8d8"), 15).bar(Vector3(0.2, 0.04, 0), Vector3(0.76, 0.2, 0), 0.1, Color("f0e8d8"), 15, 0, 8, 0.07)
+		bits.seat = shed.put(Kit.show(b.done()), Vector3.ZERO)
 
 	func _draw() -> void:
 		var hint: String = ["%s picks a part up, and puts it down" % Controls.key("use"), "Round and round, or %s, to wind it on" % Controls.key("use"), "Up and down, or %s, to pump" % Controls.key("use")][stage_]
 		frame("THE FACT FINDER, SOME ASSEMBLY REQUIRED", hint)
 		var c := area.get_center()
-		draw_rect(Rect2(area.position + Vector2(24, 62), Vector2(832, 412)), Color("3a4634"))
-		draw_rect(Rect2(area.position + Vector2(24, 400), Vector2(832, 74)), Color("4c5a3e"))
-		draw_rect(Rect2(c + Vector2(190, -190), Vector2(210, 384)), Color("b48d5c")); draw_rect(Rect2(c + Vector2(198, -182), Vector2(194, 368)), Color("d8b888")) # the lid of a box
-		var red := Color("d23a2e")
-		var crank := c + Vector2(6, 74)
-		var back := c + Vector2(116, 74)
-		var neck := c + Vector2(-78, -56)
-		var post := c + Vector2(62, -52)
-		ring(back, 62)
-		if fitted.has("wheel"): part("wheel", c + PARTS.wheel[1])
-		for q: Array in [[crank, post], [post, neck], [crank, neck], [crank, back], [back, post]]: draw_line(q[0], q[1], red, 12.0, true); draw_circle(q[1], 6.0, red)
-		draw_line(neck, c + Vector2(-120, 74), red, 10.0, true)
-		draw_line(neck, neck + Vector2(8, -30), Color("c4c8d0"), 8.0, true)
-		draw_polyline(PackedVector2Array([neck + Vector2(8, -30), neck + Vector2(2, -78), neck + Vector2(34, -92)]), Color("c4c8d0"), 7.0, true)
-		draw_line(neck + Vector2(30, -92), neck + Vector2(58, -88), Color("2a2a30"), 13.0, true)
-		draw_rect(Rect2(back + Vector2(-6, -128), Vector2(74, 52)), Color("3a78b8"))
-		for i in 3: draw_line(back + Vector2(-2, -116 + i * 14), back + Vector2(64, -116 + i * 14), Color("2a5a90"), 4.0)
-		draw_circle(crank, 24, Color("c4c8d0")); draw_circle(crank, 16, Color("3a4634"))
-		var a := Vector2.from_angle(wound * TAU / 2.0 + 0.5) * 34
-		draw_line(crank - a, crank + a, Color("a8acb4"), 7.0, true)
-		draw_circle(crank + a, 8, Color("2a2a30")); draw_circle(crank - a, 8, Color("2a2a30"))
+		if shed == null: _shed()
+		var mid := c - area.position - Vector2(24, 62)
+		for k: String in PARTS:
+			if k == "chain": continue
+			var q: Vector2 = mid + (PARTS[k][1] if fitted.has(k) else at[k])
+			bits[k].position = shed.wall_at(q.x, q.y, 0.35 if fitted.has(k) else 0.8) + Vector3(0, Scenery.HIGH, 0)
+		for k: String in ["wheel", "back"]: bits[k].rotation.z = -wound * 1.5
+		for k: String in ["wheel", "back"]: bits[k].scale.y = 1.0 if stage_ < 2 or k == "back" else 0.86 + 0.14 * air
+		bits.crank.rotation.z = -wound * TAU / 2.0 - 0.5
+		shed.again()
+		shed.show(self, area.position + Vector2(24, 62))
 		for k: String in PARTS:
 			if fitted.has(k):
 				if k != "wheel": part(k, c + PARTS[k][1])

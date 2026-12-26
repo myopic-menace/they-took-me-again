@@ -151,23 +151,35 @@ class Right extends Turns.Desk:
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(400 + (i % 2) * 230, 72 + i / 2 * 88), Vector2(216, 74))
 
+	var yard: Scenery
+
+	func _yard() -> void:
+		yard = Scenery.new(self, Vector2(848, 376), 292, {"tilt": 11.0, "sky": Looker.sky(Color("9ab4b0"))})
+		yard.ground(Looker.ground(Color("5e7c46")), 6, 9.0)
+		for i in 9: yard.prop("pine" if i % 3 else "tree", 20 + i * 104 + (i % 2) * 30, 246 + (i * 7) % 12, {}, i * 40.0, 0.8)
+		for i in 34: yard.m.bar(yard.floor_at(-10 + i * 26, 262), yard.floor_at(-10 + i * 26, 262) + Vector3(0, 0.62, 0), 0.02, Color("2e3238"), 0, 0, 5)
+		yard.m.bar(yard.floor_at(-10, 262) + Vector3(0, 0.5, 0), yard.floor_at(860, 262) + Vector3(0, 0.5, 0), 0.025, Color("2e3238"))
+		for i in 8: # the neighbors
+			var at := yard.floor_at(380 + i * 62, 282 + (i * 13) % 26)
+			var c: Color = [Color("a8a498"), Color("8e8c88"), Color("b8b0a0")][i % 3]
+			yard.m.box(at + Vector3(0, 0.26, 0), Vector3(0.44, 0.52, 0.14), c).at(at + Vector3(0, 0.52, -0.07), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.22, 0.22, 0.14, c, 0, 0, 16).at()
+		var c := Color("bcb6a8")
+		yard.m.box(yard.wall_at(194, 224, 1.0), Vector3(4.0, 2.86, 0.36), c, 13).at(yard.wall_at(194, 124, 0.82), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 1.52, 1.52, 0.36, c, 13, 0, 40).at()
+		yard.m.box(yard.wall_at(194, 330, 1.05), Vector3(4.5, 0.36, 0.7), c.darkened(0.15), 13)
+		yard.m.box(yard.wall_at(194, 58, 1.2), Vector3(0.8, 0.36, 0.05), Color("34302c")).box(yard.wall_at(194, 74, 1.2), Vector3(1.36, 0.1, 0.06), Color("34302c")) # a hat
+		for q: Array in [[372, 340], [396, 346], [30, 344]]: yard.prop("tuft", q[0], q[1])
+
 	func _draw() -> void:
 		frame(o.title, "" if chose != "" else "%s: pick     %s: ask her" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("7f9a8c"))
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(848, 76)), Color("55713f"))
 		var s := Rect2(r.position + Vector2(44, 46), Vector2(300, 284))
-		var stone := Color("bcb6a8")
-		draw_circle(s.position + Vector2(150, 76), 106, stone)
-		draw_rect(Rect2(s.position + Vector2(0, 74), Vector2(300, 210)), stone)
-		draw_rect(Rect2(s.position + Vector2(-14, 270), Vector2(328, 26)), stone.darkened(0.18))
-		draw_rect(Rect2(s.position + Vector2(118, 2), Vector2(64, 24)), INK)
-		draw_rect(Rect2(s.position + Vector2(98, 24), Vector2(104, 7)), INK)
+		if yard == null: _yard()
+		yard.show(self, r.position)
 		middle(s.position + Vector2(150, 84), "N. PLUNKETT", 40, INK, Kit.bold)
 		middle(s.position + Vector2(150, 122), "HE WAS RIGHT ABOUT", 24, INK, Kit.bold)
 		var w := last if chose == "" else chose.substr(0, int(carved))
 		if w != "": block(Rect2(s.position + Vector2(16, 140), Vector2(268, 90)), w, 36, INK if chose != "" else Color("8a8478"), Kit.bold, true)
-		else: draw_rect(Rect2(s.position + Vector2(40, 160), Vector2(220, 46)), stone.lightened(0.15))
+		else: draw_rect(Rect2(s.position + Vector2(40, 160), Vector2(220, 46)), Color(1, 1, 1, 0.16))
 		for i in o.says.size():
 			var c := spot(i)
 			if i == pick and chose == "": draw_rect(c.grow(5), UI.GREEN, false, 4.0)

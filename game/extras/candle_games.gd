@@ -787,22 +787,55 @@ class Sit extends Mini:
 			_use()
 			get_viewport().set_input_as_handled()
 
+	var room: Scenery
+	var stuff := {} # the last thing in each of them's only there some of the time
+	var spare: Node3D # the other chair
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(876, 370), 262, {"dim": 0.85})
+		room.wall(Color("7a6650"), 1, Color("4a3a2c")).ground(Color("8a7a68"), 13)
+		var red := Color("c84a42")
+		var shake := Kit.show(Kit.Mesher.new().box(Vector3(0, 0, 0), Vector3(0.62, 0.8, 0.14), red).box(Vector3(0, -0.1, 0.09), Vector3(0.36, 0.36, 0.05), Color("f4ead0")).bar(Vector3(-0.42, 0.5, 0.1), Vector3(0.42, 0.5, 0.1), 0.07, red.darkened(0.2)).done())
+		shake.add_child(Kit.show(Kit.Mesher.new().ball(Vector3(0.22, 0.28, 0.1), Vector3.ONE * 0.05, Color("ffe08a"), 0, 1.6).done()))
+		stuff.phone = room.put(shake, room.wall_at(72, 172, 0.08))
+		var w := Kit.prop("washer", {})
+		w.add_child(Kit.show(Kit.Mesher.new().ball(Vector3(0.28, 1.02, -0.2), Vector3.ONE * 0.05, Color("ff6a4a"), 0, 1.6).done()))
+		stuff.wash = room.put(w, room.floor_at(194, 286), 0, 1.25)
+		var plate := func(n: int) -> Node3D:
+			var b := Kit.Mesher.new()
+			for i in n: b.cyl(Vector3((i % 2) * 0.04, 0.8 + i * 0.05, 0.05), 0.2, 0.26, 0.04, Color("f4f0e4"), 0, 0, 14)
+			return Kit.show(b.done())
+		var sink := Kit.prop("sink", {})
+		sink.add_child(plate.call(7))
+		stuff.plates = room.put(sink, room.floor_at(316, 280), 0, 1.15)
+		var bowl := Kit.prop("table", {"w": 1.1, "d": 0.6})
+		bowl.add_child(Kit.show(Kit.Mesher.new().cyl(Vector3(0, 0.78, 0), 0.22, 0.4, 0.34, Color("a8c8d0"), 0, 0, 14).cyl(Vector3(0.44, 0.78, 0.1), 0.05, 0.07, 0.12, Color("d8503a")).cyl(Vector3(-0.44, 0.78, 0.12), 0.05, 0.07, 0.12, Color("d8503a")).done()))
+		bowl.add_child(Kit.show(Kit.Mesher.new().cyl(Vector3(0, 1.1, 0), 0.38, 0.38, 0.03, Color("7ae05a"), 0, 0.2, 14).done()))
+		stuff.drink = room.put(bowl, room.floor_at(598, 286), 0, 1.1)
+		var up_ := Kit.prop("stairs_up", {})
+		up_.add_child(Node3D.new())
+		stuff.door = room.put(up_, room.floor_at(806, 290), 0, 1.0)
+		var seat := func() -> Node3D: return Kit.prop("chair", {"c": "8a4656"})
+		room.put(seat.call(), room.floor_at(HOME - 2, 300), 0, 1.1)
+		spare = room.put(seat.call(), room.floor_at(518, 300), 0, 1.1)
+
 	func _draw() -> void:
 		frame("SIT DOWN, MOTHER", "%s: go to a job.  %s: do it, before she does." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 270)), Color("4a4038"))
-		draw_rect(Rect2(a + Vector2(2, 328), Vector2(876, 100)), Color("6a5a4a"))
-		for k in 13: draw_line(a + Vector2(14 + k * 71, 328), a + Vector2(6 + k * 72, 428), Color("5c4e40"), 2.0)
+		if room == null: _room()
+		for k: String in stuff:
+			stuff[k].position.x = room.floor_at(float(JOBS.filter(func(q: Array) -> bool: return q[0] == k)[0][2]) - 2.0, 200).x + (sin(t * 40.0) * 0.03 if up.has(k) else 0.0)
+			var more := stuff[k].get_child(-1) as Node3D
+			more.visible = up.has(k) if k != "drink" else not up.has(k)
+		spare.visible = last or ended
+		room.again()
+		room.show(self, a + Vector2(2, 58))
 		var low := 0.0
 		for k in 23: # somebody's put lights up
 			var p := a + Vector2(18 + k * 38.5, 72 + sin(k * 0.8) * 7.0)
 			draw_circle(p, 4.5, [Color("ffd86a"), Color("ff9ad0"), Color("8ad8ff"), Color("a8f0a0")][k % 4].darkened(0.25 * float(int(t * 2.0 + k) % 3 == 0)))
 		for q: Array in JOBS: _thing(q, a + Vector2(q[2], 0))
-		# two chairs, and her
-		for cx: float in [HOME, 520.0]:
-			if cx > 500.0 and not last and not ended: continue
-			var c := a + Vector2(cx, 340)
-			draw_rect(Rect2(c + Vector2(-34, -96), Vector2(68, 82)), Color("7a3a4a")); draw_rect(Rect2(c + Vector2(-40, -34), Vector2(80, 36)), Color("8a4656")); draw_rect(Rect2(c + Vector2(-34, 2), Vector2(8, 20)), Color("3a2420")); draw_rect(Rect2(c + Vector2(26, 2), Vector2(8, 20)), Color("3a2420"))
+		# and her
 		if not up.is_empty(): low = 1.0 - clampf(up.values().min() / 7.0, 0.0, 1.0)
 		var her := Vector2(HOME, 366.0 - low * 16.0) if gone <= 0.0 else Vector2(lerpf(spot(where), HOME, absf(gone - 1.1) / 1.1), 372.0)
 		ConGames.body(self, a + her, 0.92, Color("d888a8"), Color("ecbca0"), Color("c8b8b0"), "curlers", 1.0)
@@ -820,19 +853,13 @@ class Sit extends Mini:
 
 	func _thing(q: Array, p: Vector2) -> void:
 		var on := up.has(q[0])
-		var j := Vector2(sin(t * 40.0) * 2.0, 0) if on else Vector2.ZERO
-		var c := p + Vector2(0, 236) + j
-		var dim := 0.0 if on else 0.3
-		match q[0]:
-			"phone": draw_rect(Rect2(c + Vector2(-26, -30), Vector2(52, 60)), Color("c84a42").darkened(dim)); draw_circle(c + Vector2(0, 6), 16, Color("f4ead0").darkened(dim)); draw_rect(Rect2(c + Vector2(-34, -40), Vector2(68, 14)), Color("a83a34").darkened(dim))
-			"wash": draw_rect(Rect2(c + Vector2(-34, -34), Vector2(68, 92)), Color("e0e0dc").darkened(dim)); draw_circle(c + Vector2(0, 16), 23, Color("5a6a78").darkened(dim)); draw_circle(c + Vector2(22, -24), 5, Color("ff6a4a") if on else Color("6a4a44"))
-			"plates":
-				draw_rect(Rect2(c + Vector2(-40, 30), Vector2(80, 28)), Color("8a6a48"))
-				for k in 5 if on else 1: draw_rect(Rect2(c + Vector2(-28 + (k % 2) * 4, 22 - k * 9), Vector2(54, 7)), Color("f4f0e4").darkened(dim))
-			"drink": draw_rect(Rect2(c + Vector2(-40, 30), Vector2(80, 28)), Color("8a6a48")); draw_colored_polygon(PackedVector2Array([c + Vector2(-32, -4), c + Vector2(32, -4), c + Vector2(20, 30), c + Vector2(-20, 30)]), Color("a8c8d0").darkened(dim)); if not on: draw_colored_polygon(PackedVector2Array([c + Vector2(-28, 6), c + Vector2(28, 6), c + Vector2(19, 28), c + Vector2(-19, 28)]), Color("7ae05a"))
-			"spill": if on: draw_set_transform(p + Vector2(0, 352), 0.0, Vector2(1.0, 0.3)); draw_circle(Vector2.ZERO, 46, Color("7ae05a")); draw_circle(Vector2(38, 10), 22, Color("7ae05a")); draw_set_transform(Vector2.ZERO)
-			"door":
-				for k in 6: draw_rect(Rect2(c + Vector2(-40 + k * 7, 46 - k * 17), Vector2(80 - k * 7, 13)), Color("a07a50").darkened(dim))
+		if q[0] == "spill" and on:
+			draw_set_transform(p + Vector2(0, 352), 0.0, Vector2(1.0, 0.3))
+			draw_circle(Vector2.ZERO, 46, Color("7ae05a"))
+			draw_circle(Vector2(38, 10), 22, Color("7ae05a"))
+			draw_circle(Vector2(-14, -10), 14, Color("a8f08a"))
+			draw_set_transform(Vector2.ZERO)
+		draw_rect(Rect2(p + Vector2(-40, 101), Vector2(80, 24)), Color(0.05, 0.05, 0.06, 0.75))
 		middle(p + Vector2(0, 118), q[1], 18, UI.TEXT if on else UI.DIM, Kit.bold)
 		if on:
 			var k := clampf(up[q[0]] / 7.0, 0.0, 1.0)

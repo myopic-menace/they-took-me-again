@@ -512,7 +512,8 @@ class Slouch extends Mini:
 		draw_rect(Rect2(b.position + Vector2(-8, a * 290 - 4), Vector2(38, 8)), UI.AMBER)
 		text(b.position + Vector2(-116, 14), "SOLDIER", 20, UI.TEXT)
 		text(b.position + Vector2(-60, 0.62 * 290 + 6), "HIM", 20, UI.GREEN, Kit.bold)
-		text(b.position + Vector2(-112, 288), "PUDDLE", 20, UI.TEXT)
+		draw_rect(Rect2(b.position + Vector2(-94, 293), Vector2(124, 28)), Color(0.05, 0.05, 0.06, 0.85))
+		text(b.position + Vector2(-84, 314), "PUDDLE", 20, UI.TEXT)
 		bar(r.position + Vector2(20, 390), 760, good / 6.0, UI.GREEN)
 
 	func _him(foot: Vector2, k: float, z: float, skin: Color, them: bool) -> void:

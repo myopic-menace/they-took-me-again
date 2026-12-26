@@ -96,60 +96,62 @@ class Toss extends Mini:
 		said = w
 		said_t = 1.8
 
-	static func gnome(c: Control, at: Vector2, k: float, i: int, hat: bool) -> void:
-		var coat: Color = [Color("3a5a9a"), Color("3a7a5a"), Color("8a4a8a"), Color("a8703a"), Color("4a7a8a")][i % 5]
-		c.draw_colored_polygon(PackedVector2Array([at + Vector2(-26, 0) * k, at + Vector2(26, 0) * k, at + Vector2(18, -46) * k, at + Vector2(-18, -46) * k]), coat)
-		c.draw_rect(Rect2(at + Vector2(-25, -16) * k, Vector2(50, 7) * k), Color("2a2420"))
-		c.draw_circle(at + Vector2(0, -56) * k, 17 * k, Color("e8b898"))
-		c.draw_colored_polygon(PackedVector2Array([at + Vector2(-16, -52) * k, at + Vector2(16, -52) * k, at + Vector2(0, -18) * k]), Color("f0ece4"))
-		c.draw_circle(at + Vector2(0, -53) * k, 5 * k, Color("e09080"))
-		for x_: float in [-7.0, 7.0]: c.draw_circle(at + Vector2(x_, -60) * k, 2.4 * k, Color("1b1a1e"))
-		if hat:
-			fedora(c, at + Vector2(0, -68) * k, k)
-		else:
-			c.draw_colored_polygon(PackedVector2Array([at + Vector2(-17, -64) * k, at + Vector2(17, -64) * k, at + Vector2(5, -106) * k]), Color("c8382e"))
+	var booth: Scenery
+	var them: Array = [] # each of the gnomes, with both his hats on
+	var lid: Scenery
 
-	static func fedora(c: Control, at: Vector2, k: float) -> void:
-		c.draw_set_transform(at, 0.0, Vector2(1.0, 0.3))
-		c.draw_circle(Vector2.ZERO, 34 * k, Color("2e2c34"))
-		c.draw_set_transform(Vector2.ZERO)
-		c.draw_colored_polygon(PackedVector2Array([at + Vector2(-20, 0) * k, at + Vector2(20, 0) * k, at + Vector2(16, -24) * k, at + Vector2(3, -20) * k, at + Vector2(-16, -25) * k]), Color("3a3842"))
-		c.draw_rect(Rect2(at + Vector2(-20, -7) * k, Vector2(40, 7) * k), Color("8a2f36"))
+	func _booth() -> void:
+		booth = Scenery.new(self, Vector2(840, 420), 372, {"tilt": 12.0})
+		booth.wall(Color("5a3a34"), 1).ground(Color("4a3a30"), 1)
+		for i in 7: booth.panel(Rect2(i * 130 - 10, -4, 65, 34), Color("c8382e"), 15, 0.3).panel(Rect2(i * 130 + 55, -4, 65, 34), Color("f0e4d0"), 15, 0.3)
+		for d in 3: booth.m.box(booth.wall_at(420, spot(0, 0.35 + d * 0.25).y - area.position.y - 56 + 22, 0.9 - d * 0.35), Vector3((800 - d * 60) / 75.0, 0.6, 0.34), Color("8a643e"), 1)
+		for i in 5:
+			var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.25, 0.19, 0.42, [Color("3a5a9a"), Color("3a7a5a"), Color("8a4a8a"), Color("a8703a"), Color("4a7a8a")][i]).cyl(Vector3(0, 0.12, 0), 0.24, 0.23, 0.07, Color("2a2420"))
+			b.ball(Vector3(0, 0.53, 0.01), Vector3(0.18, 0.17, 0.17), Color("e8b898")).cyl(Vector3(0, 0.2, 0.12), 0.03, 0.16, 0.3, Color("f0ece4"), 15, 0, 8).ball(Vector3(0, 0.53, 0.19), Vector3.ONE * 0.05, Color("e09080"))
+			for x: float in [-0.07, 0.07]: b.ball(Vector3(x, 0.59, 0.16), Vector3(0.025, 0.028, 0.02), Color("1b1a1e"))
+			var g := Kit.show(b.done())
+			g.add_child(Kit.show(Kit.Mesher.new().cyl(Vector3(0, 0.62, 0), 0.19, 0.0, 0.48, Color("c8382e"), 15, 0, 10).done()))
+			var h := Kit.prop("fedora", {})
+			h.position.y = 0.65
+			g.add_child(h)
+			them.append(booth.put(g, Vector3.ZERO))
+		lid = Scenery.alone(self, Kit.prop("fedora", {}), Vector2(140, 80), {"per": 94.0, "tilt": 14.0})
+
+	func fedora(at: Vector2, k: float, turn := 0.0) -> void:
+		draw_set_transform(at, turn, Vector2.ONE * k)
+		lid.stand(self, Vector2(0, 5))
+		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
 		frame("HAT A GNOME", "Aim left and right. Hold %s for power, and let go." % Controls.key("use"))
 		if o.has("best"): text(area.position + Vector2(300, 40), "Best: %d of 5" % o.best, 24, UI.AMBER, Kit.bold)
 		var a := area.position
-		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(76.4, 420)), Color("3a2a2a") if i % 2 else Color("4a3632"))
-		for d in [2, 1, 0]:
-			var dep: float = 0.35 + d * 0.25
-			var y := spot(0, dep).y
-			draw_rect(Rect2(a.x + 40 + d * 30, y, 800 - d * 60, 14), Color("7a5a3a"))
-			draw_rect(Rect2(a.x + 40 + d * 30, y + 14, 800 - d * 60, 30), Color("4a3626"))
-			for i in 5:
-				var q: Array = gnomes[i]
-				if q[1] == d:
-					var low := sin(minf(q[3], 0.5) * PI) * 46.0
-					gnome(self, spot(q[0], dep) + Vector2(0, low), lerpf(1.15, 0.8, dep), i, q[2])
-			draw_rect(Rect2(a.x + 40 + d * 30, y, 800 - d * 60, 14), Color("7a5a3a"))
-			draw_rect(Rect2(a.x + 40 + d * 30, y + 14, 800 - d * 60, 30), Color("4a3626"))
-		for q: Vector2 in litter: fedora(self, spot(q.x, q.y) + Vector2(0, 16), 0.55)
+		if booth == null: _booth()
+		for i in 5:
+			var q: Array = gnomes[i]
+			var dep: float = 0.35 + q[1] * 0.25
+			var at := spot(q[0], dep) - a - Vector2(20, 56)
+			them[i].position = booth.wall_at(at.x, at.y + 6, 0.9 - q[1] * 0.35) + Vector3(0, Scenery.HIGH - sin(minf(q[3], 0.5) * PI) * 0.6, 0)
+			them[i].scale = Vector3.ONE * lerpf(1.15, 0.85, dep)
+			them[i].get_child(-2).visible = not q[2]
+			them[i].get_child(-1).visible = q[2]
+		booth.again()
+		booth.show(self, a + Vector2(20, 56))
+		for q: Vector2 in litter: fedora(spot(q.x, q.y) + Vector2(0, 16), 0.55)
 		var me := Vector2(area.get_center().x + x * 330.0, a.y + 470)
 		if fly >= 0.0:
 			var there := spot(to.x, to.y) + Vector2(0, -70)
 			var at := Vector2(lerpf(me.x, there.x, fly), lerpf(me.y - 30, there.y, fly) - sin(fly * PI) * 110)
-			draw_set_transform(at, sin(fly * 14.0) * 0.4)
-			fedora(self, Vector2.ZERO, lerpf(1.6, 0.9, fly))
-			draw_set_transform(Vector2.ZERO)
+			fedora(at, lerpf(1.6, 0.9, fly), sin(fly * 14.0) * 0.4)
 		elif left > 0:
 			for i in 9: draw_circle(me + Vector2(0, -60 - i * 22), 2.5, Color(1, 1, 1, 0.35 - i * 0.03))
-			fedora(self, me + Vector2(0, -14 + power * 16), 1.6)
+			fedora(me + Vector2(0, -14 + power * 16), 1.6)
 			draw_circle(me + Vector2(34, 0 + power * 16), 14, Color("ecc4aa"))
 			var b := Rect2(a + Vector2(836, 120), Vector2(24, 300))
 			draw_rect(b, Color("16181a"))
 			draw_rect(Rect2(b.position + Vector2(3, 297 - 294 * power), Vector2(18, 294 * power)), UI.AMBER)
 			for i in 3: draw_rect(Rect2(b.position + Vector2(-8, 297 - 294 * (0.35 + i * 0.25)), Vector2(40, 3)), Color("8affc8"))
-		for i in left: fedora(self, a + Vector2(60 + i * 44, 80), 0.5)
+		for i in left: fedora(a + Vector2(60 + i * 44, 80), 0.5)
 		if said_t > 0.0:
 			draw_rect(Rect2(a + Vector2(20, 366), Vector2(816, 38)), Color(0, 0, 0, 0.6))
 			middle(a + Vector2(440, 394), said, 26, UI.TEXT, Kit.bold)
@@ -377,10 +379,12 @@ class Race extends Mini:
 		q[0].show(self, at - Vector2(80, 128) * q[2] - Vector2(0, absf(sin(run)) * 8.0))
 
 	var track: Scenery
+	var lid: Scenery # somebody's dropped it
 	var rail: Scenery # what they're all leaning on
 	var geese: Array = [] # each is a picture, and who's in it
 
 	func _track() -> void:
+		lid = Scenery.alone(self, Kit.prop("fedora", {}), Vector2(140, 80), {"per": 85.0, "tilt": 14.0})
 		track = Scenery.new(self, Vector2(840, 420), 76, {"sky": Color("5a4a6a"), "dim": 0.92})
 		track.ground(Color("54683e"), 6)
 		track.m.box(track.floor_at(420, 266) + Vector3(0, 0.02, 0), Vector3(11.8, 0.04, 308 / 75.0 / sin(deg_to_rad(Scenery.TILT))), Color("b8945e"), 12)
@@ -429,7 +433,7 @@ class Race extends Mini:
 						draw_rect(Rect2(p + Vector2(-28, -38), Vector2(56, 38)), Color("d8b85a"))
 						draw_rect(Rect2(p + Vector2(-12, -38), Vector2(5, 38)), Color("8a6a3a"))
 						draw_rect(Rect2(p + Vector2(9, -38), Vector2(5, 38)), Color("8a6a3a"))
-					3: Toss.fedora(self, p, 0.9)
+					3: lid.stand(self, p + Vector2(0, 6))
 			if l == int(roundf(y)):
 				if gap < 1.05: _goose(a + Vector2(maxf(66.0, 292.0 - gap * 300.0), 232 + y * 76), 1, t * 17.0)
 				_goose(a + Vector2(330, 232 + y * 76), 0, t * 20.0)

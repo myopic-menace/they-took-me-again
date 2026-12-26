@@ -137,11 +137,18 @@ class Carton extends Turns.Desk:
 			block(Rect2(-92, -28, 188, 58), o.price, 30, INK, Kit.bold, true)
 		draw_set_transform(Vector2.ZERO)
 
+	var room: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "%s or %s: turn it around     %d of 4" % [Controls.key("move"), Controls.key("use"), read_.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("5a7a86"))
-		draw_rect(Rect2(r.position + Vector2(0, 316), Vector2(848, 60)), Color("8a8e90"))
+		if room == null: # on the counter, in the kitchen
+			room = Scenery.new(self, Vector2(848, 376), 262, {"tilt": 24.0, "per": 150.0})
+			room.wall(Color("7a9aa0"), 14).ground(Color("a89878"), 1)
+			room.put(Kit.show(Kit.Mesher.new().soft(Vector3(0, 0.22, 0), Vector3(0.62, 0.38, 0.32), 0.07, Color("c4ccd0")).box(Vector3(0, 0.42, 0.06), Vector3(0.46, 0.02, 0.04), Color("22262a")).box(Vector3(0, 0.42, -0.06), Vector3(0.46, 0.02, 0.04), Color("22262a")).box(Vector3(0.32, 0.26, 0), Vector3(0.04, 0.05, 0.1), Color("22262a")).done()), room.floor_at(130, 292), 18)
+			room.put(Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.17, 0.2, 0.42, Color("c8503a"), 0, 0, 14).cyl(Vector3(0, 0.42, 0), 0.21, 0.2, 0.05, Color("8a3424"), 0, 0, 14).ball(Vector3(0, 0.49, 0), Vector3(0.05, 0.04, 0.05), Color("f0e4c8")).done()), room.floor_at(700, 290))
+			room.put(Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.12, 0.14, 0.3, Color("e8d8b0"), 0, 0, 14).cyl(Vector3(0, 0.3, 0), 0.15, 0.14, 0.04, Color("a88a5a"), 0, 0, 14).done()), room.floor_at(768, 296))
+		room.show(self, r.position)
 		var mid := area.position + Vector2(440, 248)
 		draw_set_transform(mid + Vector2(0, HIGH / 2.0 + 4), 0.0, Vector2(1.0, 0.16))
 		draw_circle(Vector2.ZERO, 168, Color(0, 0, 0, 0.3))

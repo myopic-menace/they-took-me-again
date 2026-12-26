@@ -247,28 +247,30 @@ class Putt extends Turns.Desk:
 		Sound.play("ding")
 		end(clampf(1.1 - stroke * 0.1, 0.5, 1.0), 4.5)
 
+	var hole: Scenery
+
+	func _hole() -> void:
+		hole = Scenery.new(self, Vector2(848, 376), 188, {"tilt": 74.0})
+		hole.ground(Color("3f8a4a"), 15, 3.0)
+		for i in 6: hole.m.box(hole.floor_at(43 + i * 116, 188), Vector3(0.77, 0.012, 4.8), Color("4c9c58"), 15)
+		for y: float in [6.0, 370.0]: hole.m.box(hole.floor_at(424, y) + Vector3(0, 0.08, 0), Vector3(11.4, 0.26, 0.18), Color("7a4a2c"), 1)
+		for x: float in [6.0, 842.0]: hole.m.box(hole.floor_at(x, 188) + Vector3(0, 0.08, 0), Vector3(0.18, 0.26, 5.2), Color("7a4a2c"), 1)
+		for q: Vector2 in ROCKS: hole.m.ball(hole.floor_at(q.x, q.y), Vector3(0.36, 0.34, 0.37), Color("8a8a90"), 14).ball(hole.floor_at(q.x - 9, q.y + 10), Vector3(0.2, 0.2, 0.2), Color("9a9aa0"), 14)
+		var f := hole.floor_at(790, 190) # him, with his mouth at the end of the green
+		hole.m.cyl(f, 1.52, 1.5, 0.12, Color("f8f0e4"), 0, 0, 32)
+		for s: float in [-1.0, 1.0]:
+			for i in 5: hole.m.ball(f + Vector3(-0.3 + i * 0.2, 0.1, s * (1.62 + sin(i * 0.8) * 0.14)), Vector3(0.24, 0.24, 0.26), Color("e8602a"))
+			hole.m.cyl(f + Vector3(0.24, 0.12, s * 0.8), 0.24, 0.22, 0.05, Color("4a8ac8"), 0, 0, 18).cyl(f + Vector3(0.16, 0.17, s * 0.8), 0.1, 0.1, 0.03, INK, 0, 0, 14)
+		hole.m.ball(f + Vector3(0.12, 0.16, 0), Vector3(0.2, 0.2, 0.2), Color("e83a30"))
+		hole.m.box(hole.floor_at(732, 190) + Vector3(0, 0.1, 0), Vector3(0.6, 0.12, 1.84), Color("c8303a"))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else ("%s: aim     Hold %s, and let go     Stroke %d" % [Controls.key("move"), Controls.key("use"), stroke + 1] if not rolls_ else "Stroke %d" % stroke))
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		var z := r.position
-		draw_rect(r, Color("7a4a2c"))
-		draw_rect(r.grow(-14), Color("3f8a4a"))
-		for i in 6: draw_rect(Rect2(z + Vector2(14 + i * 116, 14), Vector2(58, 348)), Color("469450"))
-		for q: Vector2 in ROCKS:
-			draw_circle(z + q + Vector2(3, 4), 27, Color(0, 0, 0, 0.25))
-			draw_circle(z + q, 27, Color("8a8a90"))
-			draw_circle(z + q - Vector2(7, 8), 9, Color("a4a4aa"))
-		var f := z + Vector2(790, 190) # him
-		draw_circle(f + Vector2(0, -120), 36, Color("e8602a"))
-		draw_circle(f + Vector2(0, 120), 36, Color("e8602a"))
-		draw_circle(f, 112, Color("f8f0e4"))
-		draw_rect(Rect2(Vector2(r.end.x, z.y), Vector2(60, 376)), Color("121416"))
-		for s: float in [-1.0, 1.0]:
-			draw_circle(f + Vector2(18, 58 * s), 17, Color("4a8ac8"))
-			draw_circle(f + Vector2(12, 58 * s), 7, INK)
-		draw_circle(f + Vector2(-6, 0), 5, INK)
+		if hole == null: _hole()
+		hole.show(self, z)
 		var g := gap() if not gone else 14.0
-		draw_rect(Rect2(z + Vector2(FACE - 8, 190 - 66), Vector2(56, 132)), Color("c8303a"))
 		draw_rect(Rect2(z + Vector2(FACE + 2, 190 - g), Vector2(38, g * 2)), Color("2a0a10"))
 		for s: float in [-1.0, 1.0]: # and his teeth
 			var y := 190.0 + s * g
@@ -384,37 +386,31 @@ class Growl extends Turns.Desk:
 			sang = -1
 			mine = []
 
+	var bath: Scenery
+	var pot: Node3D
+	var shook := false
+
+	func _bath() -> void:
+		bath = Scenery.new(self, Vector2(848, 376), 262, {"tilt": 20.0})
+		bath.wall(Color("9cc2ba"), 14, Color("5a8a80")).ground(Color("d0c8b8"), 5)
+		pot = bath.prop("toilet", 130, 326, {}, 24, 2.0)
+
 	func _draw() -> void:
 		frame(o.title, "" if done else ("Hold %s, for as long as IT did     %d of %d" % [Controls.key("use"), on + 1, o.says.size()] if turn_ == 1 else "Listen     %d of %d" % [on + 1, o.says.size()]))
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("8ab0a8"))
-		for y in 7: for x in 15: draw_rect(Rect2(r.position + Vector2(x * 57 + 2, y * 42 + 2), Vector2(53, 38)).intersection(r), Color("96bcb4") if (x + y) % 2 else Color("9cc2ba"))
-		draw_rect(Rect2(r.position + Vector2(0, 294), Vector2(848, 82)), Color("c8c0b0"))
+		if bath == null: _bath()
 		var deep := turn_ == 0 and clock > 0.0 and _loud(clock)
 		var sh := Vector2(sin(t * 50.0) * 2.5, 0) if deep else Vector2.ZERO
-		var p := r.position + Vector2(130, 316) + sh # it
-		draw_rect(Rect2(p + Vector2(-20, -118), Vector2(40, 60)), Color("dcdfda"))
-		draw_rect(Rect2(p + Vector2(-46, -190), Vector2(92, 82)), Color("f8f8f4"))
-		draw_rect(Rect2(p + Vector2(-52, -198), Vector2(104, 14)), Color("e4e6e2"))
-		draw_rect(Rect2(p + Vector2(-32, -174), Vector2(16, 6)), Color("b8c0c4"))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-34, 34), p + Vector2(34, 34), p + Vector2(24, -40), p + Vector2(-24, -40)]), Color("e8eae6"))
-		draw_set_transform(p + Vector2(0, -56), 0.0, Vector2(1.0, 0.42))
-		draw_circle(Vector2.ZERO, 60, Color("f8f8f4"))
-		draw_circle(Vector2.ZERO, 44, Color("4a8a9a") if not deep else Color("2a5a6a"))
-		draw_set_transform(Vector2.ZERO)
+		var p := r.position + Vector2(130, 290) + sh # it
+		pot.position = bath.floor_at(130 + sh.x, 326) + Vector3(0, Scenery.HIGH, 0)
+		if deep or shook: bath.again()
+		shook = deep
+		bath.show(self, r.position)
 		if deep: for k in 3: draw_arc(p + Vector2(0, -70), 40 + fmod(t * 60.0 + k * 26, 78.0), -2.4, -0.7, 14, Color(0.15, 0.35, 0.3, 0.7), 4)
 		var h := r.position + Vector2(746, 214) + (Vector2(0, sin(t * 44.0) * 2.0) if hold else Vector2.ZERO) # and him, with a plunger
-		draw_colored_polygon(PackedVector2Array([h + Vector2(-46, 162), h + Vector2(-34, 28), h + Vector2(34, 28), h + Vector2(50, 162)]), Color("8a7a5a"))
-		draw_circle(h, 34, Color("e8bc9c"))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(-30, 8), h + Vector2(30, 8), h + Vector2(16, 42), h + Vector2(-16, 42)]), Color("5a4030"))
-		draw_set_transform(h + Vector2(-6, 18), 0.0, Vector2(1.0, 1.1 if hold else 0.3))
-		draw_circle(Vector2.ZERO, 10, Color("4a1a20"))
-		draw_set_transform(Vector2.ZERO)
-		for s: float in [-1.0, 1.0]: draw_arc(h + Vector2(12 * s - 3, -4), 9, 0, TAU, 18, INK, 3)
-		draw_rect(Rect2(h + Vector2(-50, -27), Vector2(100, 8)), Color("3a322c"))
-		draw_rect(Rect2(h + Vector2(-32, -62), Vector2(64, 36)), Color("4a4038"))
-		draw_line(h + Vector2(-44, 120), h + Vector2(-84, 40), Color("c8a060"), 8)
-		draw_circle(h + Vector2(-88, 34), 17, Color("b04030"))
+		Dolls.draw(self, "Norb", h + Vector2(0, 146), 1.32, {"face": -1.0, "gape": 1.0 if hold else 0.0, "right": h + Vector2(-54, 30)})
+		draw_line(h + Vector2(-50, 60), h + Vector2(-62, -20), Color("c8a060"), 7)
+		draw_circle(h + Vector2(-63, -26), 14, Color("b04030"))
 		var x0 := r.position.x + 226.0
 		_bars(Vector2(x0, r.position.y + 96), hers(), INF if turn_ > 0 or done else clock, Color("2e6a5a"), "IT")
 		var m := mine.duplicate()
@@ -510,47 +506,54 @@ class Duck extends Turns.Desk:
 			tray = {}
 			wait = maxf(0.22, 0.75 - n * 0.045)
 
+	var court: Scenery
+	var rail: Scenery # with the crowd in behind it
+	var folk: Array = []
+	var trays: Array = []
+	var bit: Scenery
+	var lid: Scenery
+
+	func _court() -> void:
+		court = Scenery.new(self, Vector2(848, 376), 236, {"tilt": 22.0})
+		court.wall(Color("d8c8a8"), 14, Color("8a4a3a")).ground(Color("c8b498"), 5)
+		for q: Array in [[104.0, Color("8a5a10"), Color("d8a82a")], [744.0, Color("a83424"), Color("f0ece0")]]: # his stand, and hers
+			court.panel(Rect2(q[0] - 104, 12, 208, 66), q[1], 0, 0.2).panel(Rect2(q[0] - 88, 92, 176, 74), Color("3a2a24"), 0, 0.03)
+			court.m.box(court.floor_at(q[0], 250) + Vector3(0, 0.46, 0), Vector3(2.4, 0.92, 0.5), q[1].lightened(0.1), 1).box(court.floor_at(q[0], 250) + Vector3(0, 0.95, 0), Vector3(2.5, 0.07, 0.6), q[2])
+			for i in 4: court.m.ball(court.floor_at(q[0] - 50 + i * 34, 250) + Vector3(0, 1.03, 0), Vector3(0.11, 0.08, 0.09), Color("d8963a"))
+		for i in 9: folk.append(Dolls.stranger([Color("8a6a5a"), Color("5a6a8a"), Color("a8886a"), Color("6a8a6a"), Color("a85a5a")][i % 5], [Color("e8b898"), Color("a87858"), Color("d8a080")][i % 3], [Color("4a3020"), Color("c8a868"), Color("2a2224"), Color("b0b0b4")][i % 4]))
+		rail = Scenery.new(self, Vector2(848, 376), 236, {"tilt": 22.0, "clear": true})
+		for i in 6: rail.m.cyl(rail.floor_at(212 + i * 85, 276), 0.035, 0.035, 0.7, Color("c8a848"), 0, 0, 8).ball(rail.floor_at(212 + i * 85, 276) + Vector3(0, 0.74, 0), Vector3.ONE * 0.06, Color("d8b858"))
+		for i in 5:
+			for k in 6:
+				var sag := func(u: float) -> Vector3: return rail.floor_at(212 + (i + u) * 85, 276) + Vector3(0, 0.66 - sin(PI * u) * 0.16, 0)
+				rail.m.bar(sag.call(k / 6.0), sag.call((k + 1) / 6.0), 0.035, Color("a83a3a"), 15)
+		for c: Color in [Color("4a7ab0"), Color("b04a3a")]: trays.append(Scenery.alone(self, Kit.show(Kit.Mesher.new().box(Vector3(0, 0.12, 0), Vector3(0.98, 0.04, 0.6), c).box(Vector3(0, 0.15, 0.29), Vector3(0.98, 0.07, 0.03), c.lightened(0.2)).box(Vector3(0, 0.15, -0.29), Vector3(0.98, 0.07, 0.03), c.lightened(0.1)).done()), Vector2(160, 80), {"tilt": 24.0}))
+		bit = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.08, 0), Vector3(0.11, 0.08, 0.08), Color("d8963a")).done()), Vector2(140, 80))
+		lid = Scenery.alone(self, Kit.prop("fedora", {}), Vector2(140, 80), {"tilt": 14.0})
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: DOWN for a high one, UP for a low one     %d of %d" % [Controls.key("move"), n, MANY])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		var z := r.position
-		draw_rect(r, Color("d8c8a8"))
-		for i in 21: draw_circle(z + Vector2(22 + i * 40, 128 + sin(i * 2.3) * 8.0 + (absf(sin(t * 5.0 + i)) * -5.0 if n > 0 else 0.0)), 17, [Color("8a6a5a"), Color("5a6a8a"), Color("a8886a"), Color("6a8a6a")][i % 4]) # they've driven a long way for this
-		draw_rect(Rect2(z + Vector2(0, 134), Vector2(848, 22)), Color("8a4a3a"))
-		draw_rect(Rect2(z + Vector2(0, 300), Vector2(848, 76)), Color("b8a488"))
-		for q: Array in [[0.0, Color("8a5a10"), o.signs[0]], [640.0, Color("a83424"), o.signs[1]]]:
-			draw_rect(Rect2(z + Vector2(q[0], 14), Vector2(208, 62)), q[1])
-			block(Rect2(z + Vector2(q[0] + 6, 18), Vector2(196, 54)), q[2], 24, Color("fff8e8"), Kit.bold, true)
-		var her := z + Vector2(742, 214)
-		var back := 0.0 if tray.is_empty() or tray.x < 600.0 else -0.9
-		draw_colored_polygon(PackedVector2Array([her + Vector2(-32, 130), her + Vector2(-24, 26), her + Vector2(24, 26), her + Vector2(32, 130)]), Color("d8503a"))
-		draw_line(her + Vector2(-20, 40), her + Vector2(-20, 40) + Vector2.from_angle(PI + 0.5 + back) * 52, Color("e8b898"), 11)
-		draw_circle(her, 25, Color("e8b898"))
-		draw_circle(her + Vector2(0, -20), 23, Color("f0d070"))
-		draw_circle(her + Vector2(-10, -1), 3, INK)
-		draw_line(her + Vector2(-15, 11), her + Vector2(-4, 9), Color("a83a3a"), 4)
+		if court == null: _court()
+		court.show(self, z)
+		for q: Array in [[0.0, o.signs[0]], [640.0, o.signs[1]]]: block(Rect2(z + Vector2(q[0] + 8, 18), Vector2(192, 54)), q[1], 24, Color("fff8e8"), Kit.bold, true)
+		for i in 9: # they've driven a long way for this
+			Dolls.draw(self, folk[i], z + Vector2(236 + i * 47, 262 + (absf(sin(t * 5.0 + i * 1.7)) * -7.0 if n > 0 else 0.0)), 0.74, {"slot": i, "pose": "cheer" if n > 0 and i % 3 == 0 else "stand"})
+		rail.show(self, z)
+		var back: bool = tray.is_empty() or tray.x < 600.0
+		var her := z + Vector2(742, 350)
+		Dolls.draw(self, "Tammy", her, 1.0, {"face": -1.0, "talk": back and not tray.is_empty(), "left": her + (Vector2(-54, -78) if back else Vector2(-10, -140))})
 		var up := 0.0
 		if pose > 0: up = sin(PI * clampf(1.0 - held / 0.62, 0.0, 1.0)) * 74.0
 		var low := 46.0 if pose < 0 else 0.0
 		var f := z + Vector2(HIM, 346 - up) # him, from his feet up
-		var kn := low * 0.55
-		for s: float in [-1.0, 1.0]: draw_polyline(PackedVector2Array([f + Vector2(9 * s, -52 + low * 0.9), f + Vector2(9 * s + 14 + kn * 0.5, -28 + kn * 0.4), f + Vector2(10 * s, 0)]), Color("4a4a58"), 12)
-		var b := f + Vector2(0, -52 + low)
-		draw_colored_polygon(PackedVector2Array([b + Vector2(-28, 8), b + Vector2(-20, -62), b + Vector2(20, -62), b + Vector2(28, 8)]), Color("8a7a5a"))
-		draw_line(b + Vector2(-14, -54), b + Vector2(-36, -30 - up * 0.5), Color("7a6a4a"), 10)
-		draw_line(b + Vector2(14, -54), b + Vector2(38, -34 - up * 0.5), Color("9a8a6a"), 10)
-		var h := b + Vector2(3, -82)
-		draw_circle(h, 21, Color("e8bc9c"))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(20, 4), h + Vector2(-16, 4), h + Vector2(-4, 27), h + Vector2(13, 29)]), Color("5a4030"))
-		draw_arc(h + Vector2(10, -3), 7, 0, TAU, 16, INK, 2.5)
-		var hp := h + Vector2(0, -14) + Vector2(-90, -70) * sin(PI * (1.0 - hat)) # it comes back. It's on elastic
-		draw_line(hp + Vector2(-31, 0), hp + Vector2(31, 0), Color("3a322c"), 6)
-		draw_rect(Rect2(hp + Vector2(-19, -24), Vector2(38, 23)), Color("4a4038"))
+		Dolls.draw(self, "Norb" if hat >= 1.0 else Dolls.him_without(["hat"]), f, 1.0, {"face": 1.0, "crouch": low / 46.0, "gape": 0.7 if hat < 1.0 else 0.0, "left": f + Vector2(-34, -78 + low * 0.7 - up * 0.4), "right": f + Vector2(40, -80 + low * 0.7 - up * 0.4)})
+		if hat < 1.0: lid.stand(self, f + Vector2(0, -122 + low) + Vector2(-90, -70) * sin(PI * (1.0 - hat))) # it comes back. It's on elastic
 		if not tray.is_empty() and tray.x > 10.0 and tray.x < 830.0:
 			var p := z + Vector2(tray.x, 322.0 if tray.low else 196.0)
 			draw_set_transform(p, sin(tray.spin) * 0.35, Vector2.ONE)
-			draw_rect(Rect2(-36, -5, 72, 10), Color("b04a3a") if tray.low else Color("4a7ab0"))
-			draw_rect(Rect2(-36, -8, 72, 4), Color("e8d8c0"))
-			for i in 3: draw_circle(Vector2(-18 + i * 18, -13 - absf(sin(tray.spin + i)) * 7.0), 7, Color("d8963a"))
+			trays[1 if tray.low else 0].stand(self, Vector2(0, 14))
+			for i in 3: bit.stand(self, Vector2(-18 + i * 18, -3 - absf(sin(tray.spin + i)) * 9.0))
 			draw_set_transform(Vector2.ZERO)
 		speaks(436)
