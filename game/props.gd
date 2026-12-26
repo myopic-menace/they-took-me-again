@@ -178,10 +178,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.cyl(v(0, 0.05, 0), 0.02, 0.02, 1.35, BLACK)
 			m.cyl(v(0, 1.3, 0), 0.23, 0.14, 0.3, Color("ffdf9e"), 0, 0.9)
 			m.light(v(0, 1.45, 0.05), Color("ffc87a"), 1.5, 6.0)
-		"bulb":
+		"bulb": # with the ceiling off, all there is to see is what it does to the floor: Kit.pool
 			m.size = v(0.1, 2.6, 0.1)
-			m.bar(v(0, 2.7, 0), v(0, 2.2, 0), 0.01, BLACK)
-			m.ball(v(0, 2.14, 0), v(0.07, 0.09, 0.07), Color("ffe9b0"), 0, 2.5)
 			m.light(v(0, 2.05, 0), Color(o.get("lc", "ffd08a")), o.get("e", 1.6), o.get("r", 7.0))
 		"tube":
 			m.size = v(0.1, 2.6, 0.1)

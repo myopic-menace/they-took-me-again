@@ -189,7 +189,7 @@ func _process(dt: float) -> void:
 		amount = minf(1.0, amount + dt / 9.0)
 	var out := outside()
 	var raining := amount if kind in ["rain", "storm"] else 0.0
-	_wet = move_toward(_wet, 1.0 if raining > 0.2 else 0.0, dt / (12.0 if raining > 0.2 else 60.0)) # it takes a while to dry
+	_wet = move_toward(_wet, 1.0 if raining > 0.2 else 0.0, dt / (12.0 if raining > 0.2 else 60.0 if _wet > 0.65 else 420.0)) # it's soon dry, all but the puddles
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
 	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)

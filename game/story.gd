@@ -767,7 +767,7 @@ func _case(k: String) -> void:
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
-		await _case_talk(s.talk)
+		await _case_talk(s.talk, Cases.clues(k).y > 0 and not s.has("story"))
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
@@ -836,6 +836,7 @@ func _case(k: String) -> void:
 			return
 	Sound.play("slam")
 	g.stage.shake = 0.35
+	g.stage.lean_in(4.0)
 	g.loose()
 	await _case_talk(c.after)
 	if c.has("encore"): # and he's right, and it isn't over
@@ -863,8 +864,8 @@ func _got(k: String) -> void:
 	g.ui.toast("%s: %s" % [Cases.find(k).title, Cases.tally(k)], Clues.line(k, n.x - 1) + (" That's all of them. Time to name names." if n.x == n.y else ""), UI.AMBER)
 
 
-## Case talk: like any talk, but a line with nobody saying it is a sound.
-func _case_talk(lines: Array) -> void:
+## Case talk: like any talk, but a line with nobody saying it is a sound. If there's a clue in it, that's in the last thing that's said.
+func _case_talk(lines: Array, big := false) -> void:
 	var from := Vector3.INF
 	g.lock()
 	for l: Array in lines:
@@ -883,6 +884,7 @@ func _case_talk(lines: Array) -> void:
 				p.pose = "stand"
 			g.face(p, g.norb)
 			g.face(g.norb, p)
+		if big and is_same(l, lines.back()): g.stage.lean_in(3.5)
 		await say(l[0], l[1])
 	g.hush()
 	g.loose()

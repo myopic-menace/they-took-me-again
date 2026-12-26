@@ -11,6 +11,7 @@ global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
 global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
+global uniform float daylight; // 1 with the sun up, 0 at night
 global uniform vec4 home_rect; // that house: x, z, and the far corner
 global uniform vec4 fog_colour;
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
@@ -41,10 +42,10 @@ float roofless() {
 	return indoors > 0.0 ? open * (1.0 - indoors * at_home()) : open;
 }
 
-// From inside, the outside is held back: a little of it through the window, close by, and the rest only just there.
+// From inside, the outside is held back: a little of it through the window, close by, and the rest only just there. By day there's more of it.
 float held_back(float sees) {
 	float near = 1.0 - smoothstep(3.5, 11.0, length(world_at.xz - player_at.xz));
-	return mix(0.10, 0.46, smoothstep(0.45, 1.0, sees) * near);
+	return mix(mix(0.10, 0.30, daylight), mix(0.46, 0.66, daylight), smoothstep(0.45, 1.0, sees) * near);
 }
 
 vec3 pattern(int k, vec3 c, vec2 uv) {
