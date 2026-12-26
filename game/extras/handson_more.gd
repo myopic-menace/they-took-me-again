@@ -920,7 +920,7 @@ class Ball extends HandsOn.Hands:
 		if grass > 0.0 and lane < 1.0:
 			_under("town", grass)
 			var h := a + Vector2(96, y_of(15.2))
-			if h.y > a.y - 120 and h.y < a.y + 540: tiles.home.stand(self, h + Vector2(0, 90))
+			if h.y > a.y - 120 and h.y < a.y + 540: tiles.home.stand(self, h + Vector2(0, 90), r)
 		if lane > 0.0:
 			_under("lane", lane)
 			var py := y_of(LONG) - 40.0
@@ -928,9 +928,7 @@ class Ball extends HandsOn.Hands:
 				var p := a + Vector2(420 + (i - row / 2.0) * 58, py - row * 26 + 40)
 				if pins >= 0.0: p += Vector2((i - row / 2.0) * 160 + sin(i * 7.0 + row) * 60, -170 - row * 30) * pins
 				if p.y < a.y + 12 or p.y > a.y + 366 or pins > 1.2: continue
-				draw_set_transform(p, (sin(i * 5.0 + row) * 3.0 * pins) if pins >= 0.0 else 0.0)
-				tiles.pin.stand(self, Vector2(0, 22))
-				draw_set_transform(Vector2.ZERO)
+				tiles.pin.turned(self, p, (sin(i * 5.0 + row) * 3.0 * pins) if pins >= 0.0 else 0.0, Vector2(0, 22), r)
 		for i in range(THINGS.size() - 1, -1, -1):
 			var q: Array = THINGS[i]
 			var y := y_of(q[0])
@@ -955,8 +953,10 @@ class Ball extends HandsOn.Hands:
 
 	func _thing(c: Vector2, what: String, big: float, i: int) -> void:
 		var k := {"planet": big / 155.0, "desk": big / 105.0, "case": big / 100.0}.get(what, 1.0) as float
-		draw_set_transform(c, sin(t * 3.0 + i) * 0.08 if what == "cow" else 0.0, Vector2.ONE * k)
-		(tiles[what] as Scenery).stand(self, Vector2(0, {"planet": 165, "moon": 45, "cow": 40, "silo": 62, "case": 38, "desk": 44}[what]))
+		var foot := Vector2(0, {"planet": 165, "moon": 45, "cow": 40, "silo": 62, "case": 38, "desk": 44}[what])
+		if what == "cow": return (tiles[what] as Scenery).turned(self, c, sin(t * 3.0 + i) * 0.08, foot, pic())
+		draw_set_transform(c, 0.0, Vector2.ONE * k)
+		(tiles[what] as Scenery).stand(self, foot, Rect2((pic().position - c) / k, pic().size / k)) # never past the picture's edge
 		draw_set_transform(Vector2.ZERO)
 
 	func _tiles() -> void:
