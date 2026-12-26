@@ -504,8 +504,8 @@ static func _wheels(m: Kit.Mesher, z: float, r := 0.32) -> void:
 
 static func _glass(m: Kit.Mesher, y: float, z: float, long: float, half: float) -> void:
 	for x: float in [-1.0, 1.0]: m.box(Vector3(x * half, y, z), Vector3(0.012, 0.36, long * 0.8), Color("26333c"))
-	m.at(Vector3(0, y, z + long * 0.5 + 0.12), Vector3(-14, 0, 0)).box(Vector3.ZERO, Vector3(1.3, 0.42, 0.03), Color("26333c")).at()
-	m.at(Vector3(0, y, z - long * 0.5 - 0.1), Vector3(0, 0, 0)).box(Vector3.ZERO, Vector3(1.2, 0.34, 0.02), Color("26333c")).at()
+	m.at(Vector3(0, y, z + long * 0.5 + 0.12), Vector3(-14, 0, 0)).box(Vector3.ZERO, Vector3(1.3, 0.42, 0.03), Color("26333c"), 0, 0.012).at()
+	m.at(Vector3(0, y, z - long * 0.5 - 0.1), Vector3(0, 0, 0)).box(Vector3.ZERO, Vector3(1.2, 0.34, 0.02), Color("26333c"), 0, 0.012).at()
 
 
 static func _lights(m: Kit.Mesher) -> void:

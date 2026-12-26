@@ -355,7 +355,7 @@ func _bag() -> void:
 	film.cyl(Vector3(0, tall - 0.05, 0), 0.19, 0.035, 0.07, Color.WHITE, 0, 0, 14)
 	var n := Kit.show(film.at().done())
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.86, 0.93, 1.0, 0.07)
+	m.albedo_color = Color(0.86, 0.93, 1.0, 0.18)
 	m.render_priority = 110 # after the outlines
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX

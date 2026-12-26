@@ -59,7 +59,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 0.62, 2.26), v(0.8, 0.2, 0.03), STEEL)
 			m.box(v(0, 0.4, 2.28), v(1.7, 0.12, 0.08), STEEL).box(v(0, 0.4, -2.28), v(1.7, 0.12, 0.08), STEEL)
 			m.box(v(0, 0.55, -2.29), v(0.46, 0.18, 0.02), WHITE).say(v(0, 0.55, -2.31), v(0, 180, 0), "BARB 1", 0.12, Color("2a4a8a"))
-			m.at(v(0, 1.2, 0.98), v(-32, 0, 0)).box(v(0, 0, 0), v(1.36, 0.5, 0.02), Color("26333c")).at()
+			m.at(v(0, 1.2, 0.98), v(-32, 0, 0)).box(v(0, 0, 0), v(1.36, 0.5, 0.02), Color("26333c"), 0, 0.012).at()
 			m.box(v(0, 1.12, 0.86), v(0.06, 0.1, 0.01), Color("5ac86a"), 0, 0.4)
 		"scoresheet": # hung over the lanes
 			m.size = v(0, 0, 0)

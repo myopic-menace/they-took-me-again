@@ -92,31 +92,50 @@ static func water(c: Color) -> Color: return ground(c, 0.62)
 
 ## Behind a game: Mom's kitchen, the diner, and so on. They're all on the dark side, so that what matters stands out.
 static func room(on: Mini, r: Rect2, which: String) -> void:
-	var a := r.position
+	var key := "room_%s_%d_%d" % [which, r.size.x, r.size.y]
+	if not on.has_meta(key): on.set_meta(key, _made(on, r.size, which))
+	(on.get_meta(key) as Scenery).show(on, r.position)
+
+
+static func _made(on: Mini, z: Vector2, which: String) -> Scenery:
+	var low := z.y * 0.8 # where the floor begins
+	var wide := z.x / 75.0 + 0.4
+	var s := Scenery.new(on, z, low, {"dim": 0.42, "night": which == "moon", "sky": Color("0e1020")})
 	match which:
 		"kitchen":
-			on.draw_rect(r, Color("3c4a48"))
-			for y in int(r.size.y / 42.0) + 1: for x in int(r.size.x / 42.0) + 1:
-				var q := Rect2(a + Vector2(x * 42, y * 42), Vector2(39, 39)).intersection(r)
-				on.draw_rect(q, Color("435350") if (x + y) % 5 else Color("4b5c52"))
+			s.wall(Color("7e9a94"), 14, Color("4a5652")).ground(Color("8a7458"), 5)
+			s.m.box(s.wall_at(z.x / 2.0, z.y * 0.2, 0.18), Vector3(wide, 0.08, 0.36), Color("8a6a4a"), 1)
+			for i in int(z.x / 70.0): s.m.cyl(s.wall_at(50 + i * 70, z.y * 0.2, 0.18) + Vector3(0, 0.04, 0), 0.1, 0.11, [0.26, 0.34, 0.2][i % 3], [Color("b8604a"), Color("d8c8a0"), Color("5a8aa0"), Color("8a9a5a")][i % 4])
+			for i in int(z.x / 92.0) + 1: s.prop("sink" if i == 6 else "counter", 34 + i * 92, low + 14, {"c": "8a6a4a"}, 0.0, 1.22)
 		"diner":
-			on.draw_rect(r, Color("40211f"))
-			for x in int(r.size.x / 56.0) + 1: on.draw_rect(Rect2(a + Vector2(x * 56, 0), Vector2(28, r.size.y)).intersection(r), Color("4a2725"))
-			on.draw_rect(Rect2(a + Vector2(0, r.size.y * 0.72), Vector2(r.size.x, 8)), Color("8a7a68"))
+			s.wall(Color("a4504a"), 8, Color("d8ccb8")).ground(Color("9a8a80"), 5)
+			s.m.box(s.wall_at(z.x / 2.0, z.y * 0.5, 0.03), Vector3(wide, 0.14, 0.06), Color("d8ccb8"))
+			for i in int(z.x / 210.0) + 1:
+				s.panel(Rect2(60 + i * 210, z.y * 0.14, 120, z.y * 0.24), Color("c8c0b0"), 0, 0.05).panel(Rect2(66 + i * 210, z.y * 0.14 + 6, 108, z.y * 0.24 - 12), Color("2c3e54"), 0, 0.07, 0.3)
+				s.m.soft(s.floor_at(120 + i * 210, low + 6) + Vector3(0, 0.62, 0), Vector3(1.9, 1.2, 0.34), 0.1, Color("b83a34"), 15)
 		"studio":
-			on.draw_rect(r, Color("2a2430"))
-			for i in int(r.size.x / 29.0): on.draw_rect(Rect2(a + Vector2(4 + i * 29, 0), Vector2(12, r.size.y)), Color("302a38"))
+			s.wall(Color("544a62"), 15, Color("2e2838")).ground(Color("5a4a48"), 4)
+			for y in int(low / 60.0): for x in int(z.x / 60.0) + 1: # foam, against the echo
+				if (x + y) % 2: s.m.soft(s.wall_at(30 + x * 60, 30 + y * 60, 0.06), Vector3(0.7, 0.74, 0.12), 0.05, Color("625674"))
 		"shop":
-			on.draw_rect(r, Color("4a3826"))
-			for y in 5: on.draw_line(a + Vector2(0, r.size.y / 5.0 * y), a + Vector2(r.size.x, r.size.y / 5.0 * y), Color("3e2e1e"), 3)
+			s.wall(Color("9a7a54"), 1, Color("5a4028")).ground(Color("6e5236"), 1)
+			for y in 3:
+				s.m.box(s.wall_at(z.x / 2.0, low * (0.3 + y * 0.26), 0.16), Vector3(wide, 0.06, 0.32), Color("6a4a2c"), 1)
+				for i in int(z.x / 58.0):
+					var at := s.wall_at(34 + i * 58, low * (0.3 + y * 0.26), 0.16) + Vector3(0, 0.03, 0)
+					var c: Color = [Color("a8583c"), Color("c8a860"), Color("5a7a8a"), Color("6a8a5a"), Color("8a6a8a")][(i * 3 + y) % 5]
+					if (i * 5 + y * 3) % 7 == 0: continue
+					if (i + y) % 3: s.m.box(at + Vector3(0, 0.16, 0), Vector3(0.36, 0.32, 0.24), c)
+					else: s.m.cyl(at, 0.13, 0.13, 0.34, c)
 		"plant":
-			on.draw_rect(r, Color("2a302c"))
-			for x in 5: for y in 3:
-				var q := Rect2(a + Vector2(x * r.size.x / 5.0, y * r.size.y / 3.0), Vector2(r.size.x / 5.0, r.size.y / 3.0))
-				on.draw_rect(q.grow(-2), Color("313834"))
-				for c: Vector2 in [Vector2(10, 10), Vector2(q.size.x - 10, 10), Vector2(10, q.size.y - 10), q.size - Vector2(10, 10)]: on.draw_circle(q.position + c, 3, Color("4a524c"))
+			s.wall(Color("66746a"), 10, Color("3a423c")).ground(Color("5e645e"), 13)
+			for y: float in [0.16, 0.26]: s.m.bar(s.wall_at(-10, z.y * y, 0.16), s.wall_at(z.x + 10, z.y * y, 0.16), 0.09 if y < 0.2 else 0.055, Color("8a6a4a") if y < 0.2 else Color("7a8a90"))
+			for i in 3: s.m.bar(s.wall_at(z.x * (0.2 + i * 0.3), z.y * 0.16, 0.16), s.wall_at(z.x * (0.2 + i * 0.3), low, 0.16), 0.07, Color("8a6a4a"))
+			s.prop("boiler", z.x * 0.9, low + 10, {}, 0.0, 1.3)
 		"moon":
-			on.draw_rect(r, Color("0e1020"))
-			for i in 44: on.draw_circle(a + Vector2(fmod(i * 197.0, r.size.x), fmod(i * 83.0, r.size.y * 0.62)), 1.2 + i % 3 * 0.5, Color(1, 1, 1, 0.55))
-			on.draw_rect(Rect2(a + Vector2(0, r.size.y * 0.72), Vector2(r.size.x, r.size.y * 0.28)), Color("5a5c66"))
-			for i in 6: Net.Pic._oval(on, a + Vector2(60 + i * 146, r.size.y * (0.8 + 0.05 * (i % 3))), Vector2(34, 7), Color("4a4c56"))
+			s.ground(Color("a4a8b4"), 12, 1.0)
+			for i in 44: s.m.box(s.far_at(fmod(i * 197.0, z.x), fmod(i * 83.0, z.y * 0.62), 6.0), Vector3.ONE * (0.025 + i % 3 * 0.01), Color.WHITE, 0, 1.0)
+			for i in 7:
+				var q := s.floor_at(60 + i * 130, z.y * (0.84 + 0.05 * (i % 3)))
+				s.m.cyl(q, 0.62, 0.5, 0.07, Color("b4b8c4"), 12, 0, 14).cyl(q + Vector3(0, 0.02, 0), 0.44, 0.44, 0.06, Color("6e727e"), 12, 0, 14)
+	return s
