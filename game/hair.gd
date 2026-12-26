@@ -425,7 +425,7 @@ class Scan extends Mini:
 		draw_rect(w, Color("ff5a4a") if flash > 0.0 else UI.GREEN if wait > 0.0 else UI.AMBER, false, 7)
 		draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), Color("0c1014")); draw_rect(Rect2(r.position + Vector2(120, 22), Vector2(600, 62)), UI.LINE, false, 2)
 		middle(r.position + Vector2(420, 62), said if said != "" else ASK[mini(n, 4)][1], 28, UI.AMBER if said != "" else UI.TEXT, Kit.bold)
-		for i in 5: draw_circle(r.position + Vector2(340 + i * 40, 372), 13, UI.GREEN if i < n else Color("2a343c"))
+		dots(r.position + Vector2(340, 372), 5, func(i: int) -> Color: return UI.GREEN if i < n else Color("4a5660"), 40.0, 13.0)
 		edges(r)
 
 

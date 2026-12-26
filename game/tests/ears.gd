@@ -46,6 +46,25 @@ func _ready() -> void:
 	check(Sound._layers.x.p.playing, "water's heard")
 	await wait(1.8)
 	check(not Sound._layers.x.p.playing, "and it stops when he's gone")
+	# from one room to the next
+	var till := Time.get_ticks_msec() + 1500
+	while Time.get_ticks_msec() < till:
+		Sound.air("airhome")
+		await get_tree().process_frame
+	check(Sound._air.playing and Sound._air.volume_db > -45.0, "a home can be heard")
+	var was: AudioStreamPlayer = Sound._air
+	Sound.air("airtown")
+	check(Sound._air != was and Sound._air.playing and was.playing, "one goes out while the other comes in")
+	Sound.air("airfood")
+	check(Sound._airs == "airtown", "and never three at once")
+	till = Time.get_ticks_msec() + 2500
+	while Time.get_ticks_msec() < till:
+		Sound.air("airfood")
+		await get_tree().process_frame
+	check(Sound._airs == "airfood" and Sound._air.playing, "he gets there in the end")
+	Sound.air("")
+	await wait(1.6)
+	check(not Sound._air.playing and not Sound._air_old.playing, "nowhere is quiet")
 	# tunes
 	Sound.music("town")
 	await wait(1.6)

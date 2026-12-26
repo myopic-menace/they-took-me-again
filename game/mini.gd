@@ -239,6 +239,9 @@ func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	s = Controls.tidy(s)
 	var ff := f if f else Kit.ui
 	if Settings.large: px = _sized(at, s, px, ff, true)
+	var wide := ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	if wide > area.size.x - 28 and px < 34 and area.has_point(at): # a long line stays on the page
+		px = maxi(1, floori(px * (area.size.x - 28) / wide))
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
@@ -294,6 +297,21 @@ func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	at.x = clampf(at.x, area.position.x + 4 + half, area.end.x - 4 - half) # said at the very side, it stays on the page
 	draw_rect(Rect2(at.x - wide / 2, at.y - px * 0.98, wide, px * 1.34), Color(0.05, 0.05, 0.06, 0.86))
 	middle(at, s, px, c, f)
+
+
+## The same, for what starts at a place rather than being in the middle of it.
+func captioned(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	if s == "": return
+	var ff := f if f else Kit.ui
+	if Settings.large: px = _sized(at, s, px, ff, false)
+	draw_rect(Rect2(at.x - 9, at.y - px * 0.98, ff.get_string_size(Controls.tidy(s), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 18, px * 1.34), Color(0.05, 0.05, 0.06, 0.86))
+	text(at, s, px, c, ff)
+
+
+## A row of dots over a picture, for how many out of how many: on a dark strip, so that the ones to come can be seen too.
+func dots(at: Vector2, n: int, color: Callable, gap := 26.0, r := 8.0) -> void:
+	draw_rect(Rect2(at - Vector2(r + 7, r + 6), Vector2((n - 1) * gap + (r + 7) * 2, (r + 6) * 2)), Color(0.05, 0.05, 0.06, 0.86))
+	for i in n: draw_circle(at + Vector2(i * gap, 0), r, color.call(i))
 
 
 ## A ring, or part of one, with a dark edge, so that it shows on snow as well as on grass.
@@ -460,6 +478,9 @@ class Eyes extends Mini:
 		SpyGames.stand(room, Person.make(who, l), 0, 0)
 
 	## Either eye will do, and so will anywhere between them.
+	## He can look away, but not out of the picture and up at the title.
+	func _seen(q: Vector2) -> Vector2: return q.limit_length(260.0).clamp(Vector2(-260, -152), Vector2(260, 152))
+
 	func on_them() -> bool: return gaze.distance_to(Vector2(clampf(gaze.x, -84.0, 84.0), -30.0)) < 54.0
 
 	## Whose eyes they are is up to whoever asks: what else there is to look at, and what goes through his head.
@@ -481,7 +502,7 @@ class Eyes extends Mini:
 			word = (word + randi_range(1, pulls().size() - 1)) % pulls().size()
 			pull = Vector2.from_angle(deg_to_rad(WAYS[word]) + randf_range(-0.25, 0.25) if not o.has("pulls") else randf() * TAU) * (105.0 + fill * 70.0) * Settings.by(0.7, 1.0)
 		gaze += (Controls.stick() * 285.0 + (pull if warn <= 0.0 else Vector2.ZERO)) * dt
-		gaze = gaze.limit_length(260.0)
+		gaze = _seen(gaze)
 		var good := on_them()
 		if not good: held = false
 		fill = clampf(fill + (dt * 0.115 * float(o.get("fast", 1.0)) if good else -dt * 0.05), 0.0, 1.0)
@@ -493,7 +514,7 @@ class Eyes extends Mini:
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion:
-			gaze = (gaze + e.relative * 0.7).limit_length(260.0)
+			gaze = _seen(gaze + e.relative * 0.7)
 
 	func _draw() -> void:
 		frame(o.get("title", "EXPERIMENT 1: MAKE EYE CONTACT"), "%s: hold the ring on his eyes. Do not look at %s." % [Controls.key("move"), pulls()[word]])

@@ -567,7 +567,7 @@ class Ten extends Mini:
 			var k := clampf(ring, 0.0, 1.22)
 			draw_arc(c, lerpf(108.0 if night() else 150.0, 62.0, k), 0, TAU, 60, UI.AMBER if absf(ring - 1.0) < Settings.by(0.24, 0.17) else Color("8a90a8"), 6)
 			draw_circle(c, 56, Color("20263c")); middle(c + Vector2(0, 20), str(n + 1), 58, UI.TEXT, Kit.title)
-			if tip != "": middle(r.position + Vector2(420, 384), tip, 22, Color("ffb090"))
+			if tip != "": shout(r.position + Vector2(420, 384 if not night() else 192), tip, 22, Color("ffb090"))
 		elif n == 10: middle(c + Vector2(0, 14), "..." if quiet > 1.2 else "TEN", 48, Color("c8ccd8", minf(1.0, 0.3 + quiet * 0.4)), Kit.title)
 		elif not night(): middle(c + Vector2(0, 18), "ELEVEN.", 64, UI.AMBER, Kit.title)
 		if n > 0 and flash > 0.0 and n < 10: middle(c + Vector2(0, -78), WORDS[n - 1], 30, Color("ffe8b0", flash), Kit.bold)

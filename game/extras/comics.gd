@@ -600,7 +600,7 @@ static func cover(m: Mini, r: Rect2, id: String, shut := false) -> void:
 	m.draw_rect(Rect2(r.position + Vector2(3, 4) * u, r.size), Color(0, 0, 0, 0.4))
 	if shut:
 		m.draw_rect(r, Color("1b1e20"))
-		m.middle(r.get_center() + Vector2(0, 8), str(n), maxi(12, int(44 * u)), Color("3a3f42"), Kit.bold)
+		m.middle(r.get_center() + Vector2(0, 8), str(n), maxi(16, int(44 * u)), Color("7c858a"), Kit.bold)
 		return
 	var back := Color.from_hsv(fposmod(Color(q[1]).h + (n - 1) * 0.055, 1.0), Color(q[1]).s, clampf(Color(q[1]).v + (n % 3) * 0.08, 0.0, 1.0))
 	m.draw_rect(r, back)

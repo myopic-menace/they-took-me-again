@@ -558,11 +558,11 @@ class Quoits extends Mini:
 		if fly >= 0.0: _ring(o_ + Vector2(420, 400).lerp(to, fly) - Vector2(0, sin(fly * PI) * 70), 1.5 - fly * 0.5)
 		elif not ended:
 			var a := o_ + Vector2(420, 404)
-			draw_line(a, o_ + Vector2(420 + aim * 230.0, 250), Color(1, 1, 1, 0.4), 3)
+			draw_line(a, o_ + Vector2(420 + aim * 230.0, 250), Color(0.05, 0.05, 0.06, 0.6), 8); draw_line(a, o_ + Vector2(420 + aim * 230.0, 250), Color("fff0c0"), 4)
 			if phase == 1: _ring(o_ + Vector2(420 + aim * 230.0, 330.0 - power * 270.0), 0.6, 0.6)
 			_ring(a, 1.5)
 		for i in 6 - rings.size(): _ring(o_ + Vector2(40 + i * 30, 392), 0.45)
-		middle(o_ + Vector2(420, 27), said, 22, Color("fff0c0"), Kit.hand)
+		shout(o_ + Vector2(420, 27), said, 22, Color("fff0c0"), Kit.hand)
 
 	func _ring(c: Vector2, k: float, a := 1.0) -> void:
 		if hoop == null:

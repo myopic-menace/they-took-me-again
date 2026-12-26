@@ -117,6 +117,8 @@ class Train extends Mini:
 
 	func matters() -> int: return 1
 
+	func heads() -> float: return 1.0 if n % 2 == 0 else -1.0
+
 	func step(dt: float) -> void:
 		if ended:
 			return
@@ -133,7 +135,7 @@ class Train extends Mini:
 				speed = 0.0
 				started = false
 			return
-		var s := Controls.stick().x
+		var s := Controls.stick().x * heads() # the second one goes home, to the left
 		if s > 0.2:
 			speed = minf(speed + dt * 9.0 * s, 26.0)
 			started = true
@@ -187,9 +189,9 @@ class Train extends Mini:
 		train = Scenery.alone(self, Kit.show(b.done()), Vector2(230, 180), {"tilt": 8.0})
 
 	func _draw() -> void:
-		frame("PUDDING FALLS METRO, No. 1", "%s: right to go, left to brake. Stop with the lamp on the line." % Controls.key("move"))
+		frame("PUDDING FALLS METRO, No. 1", "%s: %s to go, %s to brake. Stop with the lamp on the line." % ([Controls.key("move")] + (["right", "left"] if heads() > 0.0 else ["left", "right"])))
 		var r := Rect2(area.position + Vector2(40, 62), Vector2(800, 410))
-		var way := 1.0 if n % 2 == 0 else -1.0
+		var way := heads()
 		if room == null: _station()
 		room.show(self, r.position)
 		for q: float in [60.0, 610.0]: text(r.position + Vector2(q + 14, 103), "MAPLE ST" if q < 300 else "THE END", 22, Color.WHITE, Kit.bold)
