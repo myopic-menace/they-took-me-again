@@ -1118,7 +1118,7 @@ class Balance extends Mini:
 	func _back(up: bool) -> void:
 		var b := Kit.Mesher.new()
 		if up: # the shed, a long way over the town
-			back_ = Scenery.new(self, Vector2(832, 398), 0, {"tilt": 64.0, "night": true, "dim": 0.8})
+			back_ = Scenery.new(self, Vector2(832, 398), 0, {"tilt": 64.0, "night": true, "dim": 0.8, "aloft": true})
 			back_.ground(Looker.ground(Color("36503e")), 6, 2.0)
 			for y: float in [96.0, 300.0]: back_.m.box(back_.floor_at(416, y) + Vector3(0, 0.01, 0), Vector3(12, 0.03, 0.4), Color("3a3c48"), 7)
 			back_.m.box(back_.floor_at(560, 200) + Vector3(0, 0.01, 0), Vector3(0.4, 0.03, 7), Color("3a3c48"), 7)

@@ -28,7 +28,8 @@ void fragment() {
 	float over = world_at.z; // across the road
 	if (kind == 24) { kind = 7; over = world_at.x; } // one that goes north to south
 	vec3 paint = COLOR.rgb;
-	if (world_at.y < 500.0) paint = kind == 20 ? leaf(paint) : kind == 6 && world_at.y < 0.35 ? lawn(paint) : kind == 23 ? dried(paint) : paint;
+	if (world_at.y < 500.0 || in_season > 0.5) // a small game that's out of doors has the same time of year (scenery.gd)
+		paint = kind == 20 ? leaf(paint) : kind == 6 && (world_at.y < 0.35 || world_at.y > 500.0) ? lawn(paint) : kind == 23 ? dried(paint) : paint;
 	vec3 c = pattern(kind, paint, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	if (snow > 0.0 && UV2.y < 0.01 && kind != 28) { // it lies on whatever faces up, out of doors

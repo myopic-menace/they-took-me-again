@@ -124,7 +124,7 @@ class Shouts extends Turns.Desk:
 	var lake: Scenery
 
 	func _lake() -> void:
-		lake = Scenery.new(self, Vector2(514, 376), 126, {"sky": Looker.sky(Color("b4c4c8"))})
+		lake = Scenery.new(self, Vector2(514, 376), 126, {"sky": Looker.sky(Color("b4c4c8"))}).open()
 		lake.m.box(Vector3(0, -0.1, 0), Vector3(20, 0.1, 60), Looker.water(Color("5a8090")), 19)
 		for i in 9: lake.prop("pine", 10 + i * 62, 124, {}, i * 40.0, 0.62)
 		lake.m.box(lake.floor_at(257, 372) + Vector3(0, 0.1, 0), Vector3(1.5, 0.12, 2.6), Color("8a6a48"), 1) # the end of the dock

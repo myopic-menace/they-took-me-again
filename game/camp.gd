@@ -77,7 +77,7 @@ class Row extends Mini:
 		if lake: lake.view.queue_free()
 		banks = []
 		flotsam = [[], [], []]
-		lake = Scenery.new(self, size, size.y / 2.0, {"tilt": 62.0, "sky": Color("23414e"), "dim": 0.8})
+		lake = Scenery.new(self, size, size.y / 2.0, {"tilt": 62.0, "sky": Color("23414e"), "dim": 0.8}).open()
 		lake.m.box(Vector3(0, -0.12, 0), Vector3(size.x / 75.0 + 1.0, 0.1, size.y / 75.0 + 6.0), Looker.water(Color("2c5262")), 19)
 		for i in 26: banks.append(lake.prop(["pine", "bush", "tree"][i % 3], 0, 0, {"s": 0.8} if i % 3 == 0 else {}, i * 40.0, [0.7, 1.3, 0.62][i % 3]))
 		boat = lake.prop("rowboat", 0, 0, {}, 0, 0.84)

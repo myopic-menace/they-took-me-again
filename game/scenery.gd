@@ -25,15 +25,18 @@ var _dry := false # no weather gets at it
 var _on: CanvasItem # the small game it's in. Whether that's out of doors goes for everything in it: "outside", or "inside"
 var _had := 0 # how much was in the picture when it was last asked
 var _roofed := false
+var _out := false
+var _aloft := false
 
 
 ## `o`: "per", "tilt" (60 looks down on the floor, 0 straight at a wall),
 ## "sky" (a color), "night" (true), and "dim" (1.0 is as bright as a room), and "clear" (true for
-## something that goes in front of somebody, with nothing behind it).
+## something that goes in front of somebody, with nothing behind it), and "aloft" (true from so high up that there are no leaves to see).
 func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 	size = size_
 	edge = edge_
 	_on = c
+	_aloft = o.get("aloft", false)
 	per = o.get("per", 75.0)
 	tilt = o.get("tilt", TILT)
 	var night: bool = o.get("night", false)
@@ -152,14 +155,18 @@ func near(mid: Vector2, zoom: float) -> void:
 func again() -> void: _due = 2
 
 
-## Snow and rain stay off whatever's in a room, whatever they're doing to the town. A street's another matter.
+## Snow and rain stay off whatever's in a room, whatever they're doing to the town. In a street they don't, and what grows there turns
+## with the season.
 func _weather() -> void:
 	var roofed := _dry or _on.has_meta("inside") and not _on.has_meta("outside")
-	if roofed == _roofed and (not roofed or _had == view.get_child_count()): return
+	var out := not roofed and _on.has_meta("outside")
+	if roofed == _roofed and out == _out and (not roofed and not out or _had == view.get_child_count()): return
 	_roofed = roofed
+	_out = out
 	_had = view.get_child_count()
 	for n: Node in view.find_children("*", "GeometryInstance3D", true, false):
 		var it := n as GeometryInstance3D
+		it.set_instance_shader_parameter("in_season", 0.0 if not out else 0.75 if _aloft else 1.0)
 		if roofed or it.get_instance_shader_parameter("dry") == 1.0: it.set_instance_shader_parameter("dry", 1.0 if roofed else 0.0)
 
 
