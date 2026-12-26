@@ -1025,26 +1025,47 @@ class Solder extends Mini:
 	func _joint(i: int) -> Vector2:
 		return area.position + Vector2(200 + mini(i, 2) * 240, 236)
 
+	var board: Scenery
+	var blob: Scenery
+	var iron: Scenery
+
+	func _board() -> void:
+		board = Scenery.new(self, Vector2(800, 312), 0, {"tilt": 76.0})
+		board.ground(Color("7a5a40"), 1, 2.0)
+		var s_ := sin(deg_to_rad(76.0))
+		var at := func(x: float, y: float, h := 0.1) -> Vector3: return board.floor_at(x, y) + Vector3(0, h, 0)
+		board.m.box(at.call(400, 160, 0.05), Vector3(9.4, 0.1, 3.5), Color("2f6a4a")).box(at.call(400, 160, 0.03), Vector3(9.5, 0.08, 3.6), Color("1c4430"))
+		for i in 9: board.m.box(at.call(80 + i * 80, 160 + (i % 3) * 8), Vector3(0.05, 0.03, 2.4 / s_ - (i % 4) * 0.2), Color("c8a04a"))
+		for i in 2: board.m.box(at.call(280 + i * 240, 174, 0.11), Vector3(3.2, 0.03, 0.09), Color("c8a04a"))
+		for i in 3: board.m.cyl(at.call(160 + i * 240, 174, 0.1), 0.42, 0.42, 0.04, Color("b08a4a"), 0, 0, 24).cyl(at.call(160 + i * 240, 174, 0.13), 0.3, 0.3, 0.03, Color("4a4a50"), 0, 0, 24).bar(at.call(160 + i * 240, 174, 0.13), at.call(160 + i * 240, 174, 0.34), 0.05, Color("c8ccd0"))
+		for q: Array in [[280, 100], [520, 246], [690, 96]]: # a chip, or something like one
+			board.m.box(at.call(q[0], q[1], 0.22), Vector3(1.1, 0.2, 0.5), Color("22242a"))
+			for i in 5: for z: float in [-0.3, 0.3]: board.m.box(at.call(q[0], q[1], 0.14) + Vector3(-0.44 + i * 0.22, 0, z), Vector3(0.06, 0.08, 0.14), Color("c8ccd0"))
+		for q: Array in [[96, 90, "4a7ab8"], [280, 246, "c84a3a"], [400, 92, "4a7ab8"], [640, 250, "3a3a42"], [748, 230, "c84a3a"]]: board.m.cyl(at.call(q[0], q[1], 0.1), 0.17, 0.17, 0.5, Color(q[2]), 0, 0, 16).cyl(at.call(q[0], q[1], 0.6), 0.15, 0.15, 0.02, Color("c8ccd0"), 0, 0, 16)
+		for q: Array in [[180, 250], [600, 92], [90, 246]]: # stripes
+			board.m.bar(at.call(q[0] - 26, q[1], 0.2), at.call(q[0] + 26, q[1], 0.2), 0.09, Color("d8c090"), 0, 0, 10)
+			for i in 3: board.m.bar(at.call(q[0] - 15 + i * 12, q[1], 0.2), at.call(q[0] - 11 + i * 12, q[1], 0.2), 0.095, [Color("a83a2a"), Color("4a3a8a"), Color("d8a030")][i], 0, 0, 10)
+		blob = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.2, 0), Vector3(0.31, 0.2, 0.3), Color("d8dce0"), 0, 0.1).ball(Vector3(-0.1, 0.3, 0.16), Vector3(0.08, 0.06, 0.06), Color.WHITE, 0, 0.8).done()), Vector2(130, 70), {"tilt": 40.0})
+		iron = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0, 3.13, 0), Vector3(0, 2.9, 0), 0.02, Color("ffb060"), 0, 0.8, 10, 0.07).bar(Vector3(0, 2.9, 0), Vector3(0, 1.8, 0), 0.08, Color("a8b0b8"), 0, 0, 12).bar(Vector3(0, 1.8, 0), Vector3(0, 1.66, 0), 0.2, Color("2a2a30"), 0, 0, 14).bar(Vector3(0, 1.66, 0), Vector3(0, 0.3, 0), 0.17, Color("3a5a9a"), 0, 0, 14, 0.14).bar(Vector3(0, 0.3, 0), Vector3(0.1, -0.2, 0), 0.04, Color("2a2a30")).done()), Vector2(130, 260), {"tilt": 0.0})
+
 	func _draw() -> void:
 		frame(o.title, "Hold %s till it's in the green. Then let go." % Controls.key("use"))
 		var b := Rect2(area.position + Vector2(90, 96), Vector2(700, 250))
-		draw_rect(b, Color("2f6a4a"))
-		draw_rect(b, Color("1c4430"), false, 4.0)
-		for i in 9: draw_line(b.position + Vector2(30 + i * 80, 20 + (i % 3) * 20), b.position + Vector2(30 + i * 80, 230 - (i % 4) * 22), Color("c8a04a"), 4.0)
+		if board == null: _board()
+		board.show(self, area.position + Vector2(40, 62))
 		for i in 3:
 			var p := _joint(i)
-			if i < 2: draw_line(p, _joint(i + 1), Color("c8a04a"), 6.0)
 			var hot := heat if i == n else 0.0
-			draw_circle(p, 30, Color("8a6a3a"))
-			draw_circle(p, 22, Color("d8dce0") if i < n else Color("4a4a50").lerp(Color("ff8a3a"), hot))
-			if i < n: draw_circle(p + Vector2(-7, -7), 6, Color.WHITE)
+			if i < n: blob.stand(self, p + Vector2(0, 25))
+			else: draw_circle(p, 17, Color(Color("ff8a3a"), hot))
 			var wide_ := Kit.ui.get_string_size(o.bits[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 16
 			draw_rect(Rect2(p + Vector2(-wide_ / 2, -76), Vector2(wide_, 30)), Color(0.05, 0.12, 0.08, 0.85)) # over the tracks, or it can't be read
 			middle(p + Vector2(0, -54), o.bits[i], 21, UI.TEXT if i <= n else UI.DIM)
 		if n < 3: # the iron
 			var tip := _joint(n) + (Vector2(6, 6) if on else Vector2(34, 40))
-			draw_line(tip, tip + Vector2(70, 80), Color("a8b0b8"), 9.0)
-			draw_line(tip + Vector2(70, 80), tip + Vector2(150, 172), Color("3a5a9a"), 24.0)
+			draw_set_transform(tip, -0.74)
+			iron.stand(self, Vector2(0, 246), Rect2())
+			draw_set_transform(Vector2.ZERO)
 			draw_circle(tip, 6, Color("ffb060"))
 		for q: Array in smoke: draw_circle(q[0], 10.0 + (0.9 - q[1]) * 26.0, Color(0.8, 0.8, 0.85, q[1] * 0.22))
 		var r := Rect2(area.position + Vector2(140, 384), Vector2(600, 34))
@@ -1091,24 +1112,59 @@ class Balance extends Mini:
 			Sound.play("win")
 			end(1.0, 0.6)
 
+	var back_: Scenery
+	var thing: Scenery # what's under him
+
+	func _back(up: bool) -> void:
+		var b := Kit.Mesher.new()
+		if up: # the shed, a long way over the town
+			back_ = Scenery.new(self, Vector2(832, 398), 0, {"tilt": 64.0, "night": true, "dim": 0.8})
+			back_.ground(Looker.ground(Color("36503e")), 6, 2.0)
+			for y: float in [96.0, 300.0]: back_.m.box(back_.floor_at(416, y) + Vector3(0, 0.01, 0), Vector3(12, 0.03, 0.4), Color("3a3c48"), 7)
+			back_.m.box(back_.floor_at(560, 200) + Vector3(0, 0.01, 0), Vector3(0.4, 0.03, 7), Color("3a3c48"), 7)
+			for i in 27:
+				var by := Looker.speck(i)
+				var x := 26.0 + (i % 9) * 98.0 + (by.x - 0.5) * 30.0
+				if absf(x - 560.0) < 44.0: continue
+				var at := back_.floor_at(x, [40.0, 196.0, 372.0][i / 9] + (by.y - 0.5) * 26.0)
+				var c: Color = [Color("8a9ab0"), Color("a88a80"), Color("8aa094"), Color("b0a088")][int(by.y * 97.0) % 4]
+				var wide := 0.52 + 0.3 * by.x
+				var tall := 0.28 + 0.16 * by.y
+				back_.m.box(at + Vector3(0, tall / 2.0, 0), Vector3(wide, tall, 0.5), c).gable(at + Vector3(0, tall, 0), Vector3(wide + 0.1, 0.24, 0.62), Looker.ground([Color("6a4a4a"), Color("4a4a60"), Color("5a5046")][int(by.x * 89.0) % 3], 0.9), 0, c)
+				if i % 3: back_.m.box(at + Vector3(0.1, 0.18, 0.26), Vector3(0.14, 0.14, 0.02), Color("ffd890"), 0, 1.6)
+			for i in 60:
+				var on := Looker.speck(i + 40) * Vector2(832, 398)
+				if absf(on.y - 96.0) < 22.0 or absf(on.y - 300.0) < 22.0 or absf(on.x - 560.0) < 22.0: continue
+				var big := 0.11 + 0.03 * (i % 4)
+				back_.m.ball(back_.floor_at(on.x, on.y) + Vector3(0, 0.1, 0), Vector3(big, big * 1.2, big), Looker.ground(Color("2c4a38"), 0.6), 20, 0, 5, 7)
+			b.box(Vector3(0, 0.3, 0), Vector3(5.1, 0.26, 1.6), Color("a87a48"), 1).box(Vector3(0, 0.44, 0), Vector3(5.3, 0.06, 1.8), Color("8a5e34"), 17)
+			for x: float in [-1.0, 1.0]: b.bar(Vector3(x * 2.4, 0.46, 0.3), Vector3(x * 1.2, 3.45, 0), 0.035, Color("d8c8a0"), 15)
+			for i in 7: b.ball(Vector3(-1.5 + i * 0.5, 3.62 + (i % 2) * 0.34, -0.2), Vector3(0.38, 0.46, 0.38), [Color("d85a5a"), Color("e8c04a"), Color("5aa8c8"), Color("7ab86a"), Color("b87ac8")][i % 5], 0, 0.1)
+			thing = Scenery.alone(self, Kit.show(b.done()), Vector2(440, 400))
+		else:
+			back_ = Scenery.new(self, Vector2(832, 398), 400, {"sky": Looker.sky(Color("7aa0c8")), "tilt": 14.0})
+			back_.ground(Looker.ground(Color("a8a294")), 13)
+			for i in 6: back_.put(Scenery.shop(1.7, 1.1 + ((i * 47) % 80) / 60.0, [Color("a8705a"), Color("9a9080"), Color("8a9a8a"), Color("b08a68")][i % 4], [Color("c84a3a"), Color("3a7a5a"), Color("4a6a9a")][i % 3]), back_.floor_at(70 + i * 140, 396))
+			b.box(Vector3(0, 1.55, 0), Vector3(1.0, 0.12, 6.0), Color("a87848"), 17).box(Vector3(0, 1.5, 0.0), Vector3(1.0, 0.1, 1.0), Color("8a6440"), 1)
+			for x: float in [-0.42, 0.42]: b.bar(Vector3(x, -2.0, 0), Vector3(x, 1.5, 0), 0.06, Color("8a9298"))
+			for i in 5: b.bar(Vector3(-0.42, -1.4 + i * 0.56, 0), Vector3(0.42, -0.9 + i * 0.56, 0), 0.03, Color("8a9298"))
+			thing = Scenery.alone(self, Kit.show(b.done()), Vector2(160, 270), {"tilt": 12.0})
+
 	func _draw() -> void:
 		frame(o.title, "%s left and right: %s" % [Controls.key("move"), o.hint])
 		var c := area.get_center() + Vector2(0, 70)
 		var up: bool = o.get("sky", false)
+		if up: c.y -= 14.0
 		var box := Rect2(area.position + Vector2(24, 62), Vector2(832, 398))
-		draw_rect(box, Color("141c30") if up else Color("6a8ab0"))
-		if up: for i in 40: draw_circle(box.position + Vector2(Looker.speck(i).x * 820 + 6, Looker.speck(i).y * 380 + 8), 1.5 + i % 2, Color(1, 1, 0.9, 0.7))
-		else:
-			for i in 6:
-				var h := 90.0 + (i * 47) % 80
-				draw_rect(Rect2(box.position + Vector2(10 + i * 140, 398 - h), Vector2(118, h)), Color("8a7a70").darkened((i % 3) * 0.1))
+		if back_ == null: _back(up)
+		back_.show(self, box.position)
 		var a := lean * 0.62
-		draw_set_transform(c, a if up else 0.0)
+		draw_set_transform(c if up else Vector2(c.x, c.y), a if up else 0.0)
 		if up:
-			draw_rect(Rect2(-190, 40, 380, 60), Color("a87a48"))
-			for i in 9: draw_rect(Rect2(-184 + i * 42, 40, 8, 60), Color("7a4a2a"))
-			for s: float in [-1.0, 1.0]: draw_line(Vector2(s * 180, 40), Vector2(s * 90, -240), Color("d8c8a0"), 4.0)
-		else: draw_rect(Rect2(-36, 86, 72, box.end.y - c.y - 86), Color("8a6440"))
+			thing.stand(self, Vector2(0, 76))
+		else:
+			draw_set_transform(Vector2.ZERO)
+			thing.stand(self, c + Vector2(0, 204), box)
 		draw_set_transform(c + Vector2(0, 86 if not up else 40), a)
 		Dolls.draw(self, "Norb", Vector2.ZERO, 1.05, {"walk": 0.0, "left": Vector2(-90, -74 - a * 60 + sin(t * 9) * 5), "right": Vector2(90, -74 + a * 60 - sin(t * 9) * 5), "gape": 0.8 if oops > 0.0 else 0.0})
 		draw_set_transform(Vector2.ZERO)

@@ -196,32 +196,55 @@ class Drive extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var station: Scenery
+	var dash: Scenery
+	var wheel: Scenery
+	var stick: Scenery # for the doors
+
+	func _station() -> void: # its wall, which is all there is to see
+		station = Scenery.new(self, Vector2(1000, 340), 330, {"tilt": 0.0, "dim": 0.95})
+		station.m.box(station.wall_at(500, 170, -0.05), Vector3(13.6, 4.8, 0.1), Color("a4604a"), 2)
+		for x: float in [150.0, 850.0]:
+			station.panel(Rect2(x - 70, 86, 140, 150), Color("e8dcc0"), 0, 0.08).panel(Rect2(x - 60, 96, 120, 130), Color("4a5a6a"), 0, 0.12).panel(Rect2(x - 3, 96, 6, 130), Color("e8dcc0"), 0, 0.15)
+		station.panel(Rect2(382, 66, 236, 166), Color("e8dcc0"), 0, 0.1).panel(Rect2(392, 76, 216, 146), Color("f0c878"), 0, 0.12, 0.35)
+		station.panel(Rect2(554, 92, 40, 54), Color("d8a858"), 0, 0.15) # the map of the route, on the wall behind him
+		var way := [Vector2(560, 138), Vector2(566, 118), Vector2(580, 122), Vector2(588, 100)]
+		for i in 3: station.m.bar(station.wall_at(way[i].x, way[i].y, 0.17), station.wall_at(way[i + 1].x, way[i + 1].y, 0.17), 0.02, Color("8a3a34"))
+		station.m.soft(station.wall_at(500, 190, 0.2), Vector3(0.86, 0.9, 0.16), 0.08, Color("6a4a34")) # his chair
+		station.panel(Rect2(376, 220, 248, 14), Color("c8b898"), 0, 0.4)
+		dash = Scenery.new(self, Vector2(832, 426), 300, {"tilt": 24.0, "clear": true, "dim": 0.9})
+		dash.m.box(dash.wall_at(416, 372, 0.3), Vector3(11.4, 1.9, 0.5), Color("4a4e54")).soft(dash.wall_at(416, 306, 0.5), Vector3(11.4, 0.2, 0.7), 0.06, Color("64686e"))
+		for x: float in [0.0, 832.0]: dash.m.box(dash.wall_at(x, 190, 0.4), Vector3(0.6, 6.0, 0.3), Color("3a3d42"))
+		dash.m.box(dash.wall_at(416, 2, 0.4), Vector3(11.4, 0.42, 0.3), Color("3a3d42"))
+		for i in 3: dash.m.at(dash.wall_at(560 + i * 42, 352, 0.6), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.2, 0.2, 0.06, Color("c8ccd0"), 0, 0, 18).cyl(Vector3(0, 0.05, 0), 0.17, 0.17, 0.03, Color("16181a"), 0, 0, 18).at().bar(dash.wall_at(560 + i * 42, 352, 0.72), dash.wall_at(552 + i * 46, 344, 0.72), 0.014, Color("ff8a5a"), 0, 0.6)
+		var b := Kit.Mesher.new()
+		for i in 28: b.bar(Vector3(cos(i * TAU / 28.0) * 1.38, 1.7333 + sin(i * TAU / 28.0) * 1.38, 0), Vector3(cos((i + 1) * TAU / 28.0) * 1.38, 1.7333 + sin((i + 1) * TAU / 28.0) * 1.38, 0), 0.1, Color("1c1e22"), 0, 0, 8)
+		for i in 3: b.bar(Vector3(0, 1.7333, 0), Vector3(cos(PI / 2 + (i - 1) * 1.15) * 1.34, 1.7333 + sin(PI / 2 + (i - 1) * 1.15) * 1.34, 0), 0.07, Color("2a2d32"))
+		b.at(Vector3(0, 1.7333, 0.05), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.36, 0.3, 0.1, Color("30343a"), 0, 0, 20).at()
+		for x: float in [-1.0, 1.0]: # and his hands
+			var h := Vector3(x * 1.1, 1.7333 + 0.84, 0.1)
+			b.ball(h, Vector3(0.2, 0.18, 0.16), Color("ecc4aa")).bar(h + Vector3(x * 0.1, -0.1, 0), h + Vector3(x * 0.34, -1.1, 0.1), 0.17, Color("2b2a30"), 15, 0, 10, 0.24)
+			for k in 3: b.ball(h + Vector3(x * -0.02 + (k - 1) * 0.09, 0.1, 0.12), Vector3(0.06, 0.1, 0.06), Color("f0ccb4"))
+		wheel = Scenery.alone(self, Kit.show(b.done()), Vector2(300, 280), {"tilt": 0.0})
+		stick = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0, 0.1, 0), Vector3(0, 0.98, 0), 0.05, Color("b8bcc0")).ball(Vector3(0, 1.02, 0), Vector3.ONE * 0.17, Color("c83a34")).ball(Vector3(0, 0.12, 0), Vector3.ONE * 0.13, Color("2a2d32")).done()), Vector2(130, 110), {"tilt": 0.0})
+
 	func _draw() -> void:
 		frame("ROUTE 9", "%s %s: turn   %s: doors   %s: leave" % [Controls.key("left"), Controls.key("right"), Controls.key("use"), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 426))
-		draw_rect(r, Color("8a5a48")) # the station's wall, which is all there is to see
+		if station == null: _station()
 		var sway := turn * -46.0
 		var shake := sin(t * 60.0) * bump * 7.0 + sin(road * 9.0) * 1.2
-		for y in 13:
-			for x in 13:
-				var b := Rect2(r.position + Vector2(-60 + x * 82 + (41 if y % 2 else 0) + sway, y * 26 + shake), Vector2(78, 22)).intersection(r)
-				if b.size.x > 0 and b.size.y > 0: draw_rect(b, Color("9a6650") if (x * 7 + y * 3) % 5 else Color("a4705a"))
+		var see := Rect2(r.position, Vector2(r.size.x, 304))
+		station.stand(self, r.position + Vector2(416 + sway, 330 + shake), see)
 		_window(Vector2(r.get_center().x + sway, r.position.y + 132 + shake))
-		draw_rect(Rect2(r.position, Vector2(r.size.x, 16)), Color("2a2c30"))
-		for x: float in [0.0, r.size.x - 22]: draw_rect(Rect2(r.position + Vector2(x, 0), Vector2(22, r.size.y)), Color("2a2c30"))
 		# the dashboard, the doors' lever and the wheel
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(r.size.x, 126)), Color("3a3d42"))
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(r.size.x, 8)), Color("54585e"))
+		dash.show(self, r.position)
 		var hub := Vector2(r.get_center().x, r.position.y + 420)
-		draw_arc(hub, 104, PI, TAU, 40, Color("16181a"), 17.0)
-		for i in 3:
-			var a := -PI / 2 + turn * 0.9 + (i - 1) * 1.15
-			draw_line(hub, hub + Vector2.from_angle(a) * 100, Color("16181a"), 11.0)
-		draw_circle(hub, 27, Color("24272b"))
-		draw_rect(Rect2(r.position + Vector2(0, 422), Vector2(r.size.x, 18)), Color("121416"))
+		wheel.turned(self, hub, turn * 0.9, Vector2(0, 140), r)
 		var lever := r.position + Vector2(716, 408)
-		draw_line(lever, lever + Vector2.from_angle(-PI / 2 - 0.5 + doors * 1.0) * 66, Color("b8bcc0"), 8.0)
-		draw_circle(lever + Vector2.from_angle(-PI / 2 - 0.5 + doors * 1.0) * 66, 13, Color("c83a34"))
+		draw_set_transform(lever, -0.5 + doors * 1.0)
+		stick.stand(self, Vector2(0, 10), Rect2())
+		draw_set_transform(Vector2.ZERO)
 		draw_rect(Rect2(r.position + Vector2(64, 330), Vector2(180, 62)), Color("14161a"))
 		middle(r.position + Vector2(154, 354), "Corners and stops", 17, UI.DIM)
 		middle(r.position + Vector2(154, 382), "%d of %d" % [good, WvRoute.STOPS.size()], 24, UI.AMBER, Kit.bold)
@@ -232,27 +255,8 @@ class Drive extends Mini:
 
 	## The station's window, and Virgil in it, in his chair.
 	func _window(c: Vector2) -> void:
-		draw_rect(Rect2(c + Vector2(-118, -66), Vector2(236, 166)), Color("e8dcc0"))
-		draw_rect(Rect2(c + Vector2(-108, -56), Vector2(216, 146)), Color("f0c878"))
-		draw_rect(Rect2(c + Vector2(54, -40), Vector2(40, 54)), Color("d8a858")) # the map of the route, on the wall behind him
-		draw_polyline(PackedVector2Array([c + Vector2(60, 6), c + Vector2(66, -14), c + Vector2(80, -10), c + Vector2(88, -32)]), Color("8a3a34"), 3.0)
 		if away():
-			draw_rect(Rect2(c + Vector2(-26, 22), Vector2(52, 68)), Color("6a4a34")) # his chair
 			var puff := fmod(t * 0.5, 1.0)
 			draw_circle(c + Vector2(-78 + sin(t * 2.0) * 3, 40 - puff * 40), 7 + puff * 6, Color(1, 1, 1, 0.5 * (1.0 - puff)))
 		else:
-			var foot := c + Vector2(0, 90)
-			draw_set_transform(foot, lean * 0.5)
-			draw_rect(Rect2(-30, -64, 60, 64), Color("6a4a34"))
-			draw_rect(Rect2(-25, -52, 50, 52), Color("8a3a34"))
-			draw_rect(Rect2(-4, -52, 8, 34), Color("2a2c38"))
-			draw_line(Vector2(20, -42), Vector2(36, -16).lerp(Vector2(42, -92), hand), Color("8a3a34"), 12.0)
-			draw_circle(Vector2(36, -16).lerp(Vector2(42, -92), hand), 8, Color("c89070"))
-			draw_circle(Vector2(0, -74), 23, Color("c89070"))
-			draw_rect(Rect2(-13, -68, 26, 6), Color("c8c4bc"))
-			for x: float in [-8.0, 8.0]: draw_circle(Vector2(x, -78), 2.6, Color("26282e"))
-			draw_rect(Rect2(-24, -100, 48, 16), Color("6a2a26"))
-			draw_rect(Rect2(-28, -87, 56, 5), Color("2a2c38"))
-			draw_set_transform(Vector2.ZERO)
-		draw_rect(Rect2(c + Vector2(-122, 88), Vector2(244, 12)), Color("c8b898"))
-		draw_line(c + Vector2(0, -56), c + Vector2(0, -44), Color("e8dcc0"), 4.0)
+			Dolls.bust(self, "Virgil", c + Vector2(lean * 30.0, 14), 23.0, {"tip": lean * 0.5, "right": c + Vector2(46, 60).lerp(Vector2(58, -34), hand), "clip": Rect2(c + Vector2(-108, -56), Vector2(216, 144))})

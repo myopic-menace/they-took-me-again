@@ -35,6 +35,7 @@ class Shift extends Mini:
 	func set_up() -> void: pass
 	func paint(_c: Control) -> void: pass
 	func stars() -> int: return 0
+	var made := {} # whatever's been made to be drawn
 	func has(k: String) -> bool: return k in twists
 	func noise(n: String, db := 0.0, pitch := 1.0) -> void: if not o.has("quiet"): Sound.play(n, db, pitch)
 
@@ -85,17 +86,23 @@ class Shift extends Mini:
 	## Somebody, from a little above.
 	static func body(c: Control, at: Vector2, k: float, skin: Color, top: Color, legs: Color, hair: Color, walk := 0.0, hat_ := "") -> void:
 		c.draw_circle(at + Vector2(0, 2) * k, 11 * k, Color(0, 0, 0, 0.22))
-		for x: float in [-1.0, 1.0]: c.draw_line(at + Vector2(4 * x, -12) * k, at + Vector2(4 * x + sin(walk) * 5.0 * x, 0) * k, legs, 6 * k)
-		c.draw_rect(Rect2(at + Vector2(-9, -32) * k, Vector2(18, 21) * k), top)
-		for x: float in [-1.0, 1.0]: c.draw_line(at + Vector2(9 * x, -29) * k, at + Vector2(11 * x, -16 - sin(walk) * 3.0 * x) * k, top.darkened(0.15), 5 * k)
-		c.draw_circle(at + Vector2(0, -40) * k, 9 * k, skin)
-		c.draw_circle(at + Vector2(0, -44) * k, 8 * k, hair)
-		c.draw_rect(Rect2(at + Vector2(-7, -41) * k, Vector2(14, 7) * k), skin)
-		if hat_ == "trilby":
-			c.draw_line(at + Vector2(-14, -45) * k, at + Vector2(14, -45) * k, Color("3a3030"), 4 * k)
-			c.draw_rect(Rect2(at + Vector2(-8, -55) * k, Vector2(16, 10) * k), Color("3a3030"))
-			c.draw_rect(Rect2(at + Vector2(-7, -36) * k, Vector2(14, 7) * k), Color("6a4a30")) # that's a beard
-		for x: float in [-3.0, 3.0]: c.draw_circle(at + Vector2(x, -39) * k, 1.5 * k, Color("1c1a1e"))
+		var who := Dolls.him_in({"top": top.to_html(false)}) if hat_ == "trilby" else Dolls.stranger(top, skin, hair, hat_, legs)
+		Dolls.draw(c, who, at, k * 0.42, {"walk": 1.4 if walk != 0.0 else 0.0, "slot": int(at.x / 60.0) if walk == 0.0 else 99, "face": 0.0})
+
+	## What's on the road, from the side. The way it's going is 1.0 for right.
+	func motor(c: Control, at: Vector2, way: float, col: Color, k := 1.0) -> void:
+		var key := "car %s %d" % [col.to_html(false), int(way)]
+		if not made.has(key): made[key] = Scenery.alone(c, held(Kit.prop("car", {"c": col.to_html(false)}), 90.0 * way, 0.8), Vector2(300, 150), {"tilt": 24.0})
+		c.draw_set_transform(at, 0.0, Vector2.ONE * 0.44 * k)
+		(made[key] as Scenery).stand(c, Vector2.ZERO)
+		c.draw_set_transform(Vector2.ZERO)
+
+	static func held(n: Node3D, turn := 0.0, k := 1.0) -> Node3D:
+		var all := Node3D.new()
+		n.rotation_degrees.y = turn
+		n.scale = Vector3.ONE * k
+		all.add_child(n)
+		return all
 
 
 # ================================================================ the paper round
@@ -325,6 +332,54 @@ class Round extends Shift:
 			hold = false
 			think = 0.1 + ai * 0.4
 
+	var land: Scenery
+
+	func _scene(c: Control) -> void: # what doesn't go by
+		land = Scenery.new(c, Vector2(832, 434), 130, {"sky": Looker.sky(Color("8ab4cc")) if not has("fog") else Color("a8b0b4"), "tilt": 30.0})
+		land.ground(Looker.ground(Color("5f9048")), 6)
+		var s_ := sin(deg_to_rad(30.0))
+		land.m.box(land.floor_at(416, 227) + Vector3(0, 0.04, 0), Vector3(11.6, 0.08, 26.0 / 75.0 / s_), Looker.ground(Color("b8b2a4"), 0.4), 0).box(land.floor_at(416, 240) + Vector3(0, 0.05, 0), Vector3(11.6, 0.1, 0.09), Color("d8d2c4"))
+		land.m.box(land.floor_at(416, 338) + Vector3(0, 0.01, 0), Vector3(11.6, 0.02, 196.0 / 75.0 / s_), Color("55565c"), 7)
+
+	func _home(c: Control, l: Dictionary) -> Scenery:
+		var a := Scenery.new(c, Vector2(LOT, 216), 142, {"clear": true, "tilt": 30.0})
+		var col: Color = l.c
+		var k := cos(deg_to_rad(30.0))
+		var mid := a.floor_at(117, 142)
+		a.m.box(mid + Vector3(0, 0.78, -0.35), Vector3(2.76, 1.56, 0.7), col, 9)
+		a.m.gable(mid + Vector3(0, 1.5, -0.3), Vector3(3.06, 0.62, 1.0), Looker.ground(col.darkened(0.5), 0.9), 0 if Looker.white() else 3, col)
+		a.m.box(mid + Vector3(0, 0.06, 0.02), Vector3(2.8, 0.12, 0.06), col.darkened(0.3))
+		a.panel(Rect2(l.mat - 19, 72, 38, 70), Color("e8e0d0"), 0, 0.05).panel(Rect2(l.mat - 15, 77, 30, 65), Color("8a3a34") if l.sub else Color("4a4a54"), 0, 0.08)
+		a.m.ball(a.wall_at(l.mat + 9, 112, 0.1), Vector3.ONE * 0.045, Color("e8c050"))
+		var w := win(l)
+		a.panel(Rect2(w - 32, 60, 64, 60), Color("e8e0d0"), 0, 0.05)
+		if l.boards:
+			a.panel(Rect2(w - 28, 64, 56, 52), Color("3a3230"), 0, 0.07)
+			for i in 3: a.m.at(a.wall_at(w, 73 + i * 17, 0.1), Vector3(0, 0, 4)).box(Vector3.ZERO, Vector3(0.84, 0.16, 0.04), Color("b08a58"), 1).at()
+		else:
+			a.panel(Rect2(w - 28, 64, 56, 52), Color("1e2430") if l.broke else Color("ffe6a0") if l.sub else Color("8ab0c8"), 0, 0.07, 0.0 if l.broke or not l.sub else 0.5)
+			if l.broke: for i in 6: a.m.bar(a.wall_at(w, 90, 0.09), a.wall_at(w + cos(i * 1.05 + 0.3) * 27.0, 90 + sin(i * 1.05 + 0.3) * 25.0, 0.09), 0.016, Color("d8ecf4"), 0, 0.3)
+			else: a.panel(Rect2(w - 1.5, 64, 3, 52), Color("e8e0d0"), 0, 0.09).panel(Rect2(w - 28, 89, 56, 3), Color("e8e0d0"), 0, 0.09)
+		a.m.box(a.floor_at(l.mat, 180) + Vector3(0, 0.02, 0), Vector3(0.36, 0.05, 76.0 / 75.0 / 0.5), Looker.ground(Color("b8b2a4"), 0.4), 13) # the path, and the mat
+		a.m.box(a.floor_at(l.mat, MAT) + Vector3(0, 0.05, 0), Vector3(0.7, 0.07, 0.76), Color("6a4a2c"), 1).box(a.floor_at(l.mat, MAT) + Vector3(0, 0.08, 0), Vector3(0.62, 0.06, 0.62), Color("d89a4a") if l.sub else Color("6a6a6a"), 23)
+		a.prop("bush", 22 if l.mat > 100 else 214, 152, {}, l.x, 0.5)
+		return a
+
+	func _made(kind: String) -> Node3D:
+		var b := Kit.Mesher.new()
+		match kind:
+			"bin":
+				b.cyl(Vector3.ZERO, 0.3, 0.34, 0.8, Color("8a949c"), 0, 0, 18).cyl(Vector3(0, 0.8, 0), 0.38, 0.3, 0.12, Color("aab4bc"), 0, 0, 18).bar(Vector3(-0.1, 0.96, 0), Vector3(0.1, 0.96, 0), 0.03, Color("6a747c"))
+				for i in 10: b.bar(Vector3(cos(i * TAU / 10.0) * 0.32, 0.08, sin(i * TAU / 10.0) * 0.32), Vector3(cos(i * TAU / 10.0) * 0.35, 0.74, sin(i * TAU / 10.0) * 0.35), 0.015, Color("aab4bc"))
+			"cone": b.box(Vector3(0, 0.03, 0), Vector3(0.6, 0.06, 0.6), Color("2a2a2e")).cyl(Vector3(0, 0.06, 0), 0.22, 0.05, 0.72, Color("f07a2a"), 0, 0, 16).cyl(Vector3(0, 0.3, 0), 0.168, 0.12, 0.16, Color("fff6ea"), 0, 0, 16)
+			"bundle":
+				for i in 5: b.soft(Vector3(0, 0.08 + i * 0.13, 0), Vector3(0.84, 0.13, 0.6), 0.03, Color("f4eede") if i % 2 == 0 else Color("dcd4c0"))
+				b.box(Vector3(0, 0.34, 0.01), Vector3(0.08, 0.7, 0.62), Color("c8603a"))
+			"dog":
+				ParkProps.dog(b, "", [Color("a8703a"), Color("b87a40"), 1.0, 1.0, false, false])
+				return held(Kit.show(b.done()), -80.0, 1.25)
+		return Kit.show(b.done())
+
 	func _draw() -> void:
 		frame("PAPER ROUTE", "Hold %s to aim, let go to throw. %s: steer and change speed." % [Controls.key("use"), Controls.key("move")])
 		head("papers: %d" % papers, "%d of %d" % [points, most])
@@ -332,11 +387,8 @@ class Round extends Shift:
 
 	func paint(c: Control) -> void:
 		var off := ME - x
-		c.draw_rect(Rect2(0, 0, 832, 140), Color("8ab4cc") if not has("fog") else Color("a8b0b4"))
-		c.draw_rect(Rect2(0, 130, 832, 86), Color("5f9048"))
-		c.draw_rect(Rect2(0, 214, 832, 26), Color("b8b2a4"))
-		c.draw_rect(Rect2(0, 240, 832, 194), Color("55565c"))
-		c.draw_line(Vector2(0, 240), Vector2(832, 240), Color("d8d2c4"), 3)
+		if land == null: _scene(c)
+		land.show(c, Vector2.ZERO)
 		for i in range(-1, 10):
 			c.draw_rect(Rect2(fposmod(off, 100.0) + i * 100.0 - 50.0, 334, 46, 5), Color("d8c060", 0.75))
 			c.draw_line(Vector2(fposmod(off, 100.0) + i * 100.0, 216), Vector2(fposmod(off, 100.0) + i * 100.0 - 8, 238), Color("a09a8c"), 2)
@@ -353,10 +405,14 @@ class Round extends Shift:
 		var wob := sin(t * 40.0) * 3.0 if dizzy > 0.0 else sin(t * 13.0) * 1.2
 		if dizzy <= 0.0 or fmod(dizzy, 0.2) > 0.07:
 			c.draw_circle(me + Vector2(0, 6), 25, Color(0, 0, 0, 0.2))
-			for wx: float in [-20.0, 20.0]: c.draw_circle(me + Vector2(wx, 4), 7, Color("26262a"))
-			body(c, me + Vector2(-2, -6 + wob * 0.5), 0.95, Color("e8b898"), Color("7a4a5a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "trilby")
-			c.draw_rect(Rect2(me + Vector2(-29, -14 + wob * 0.4), Vector2(58, 16)), Color("c83a36"))
-			c.draw_line(me + Vector2(29, -8), me + Vector2(46, -20), Color("26262a"), 3)
+			body(c, me + Vector2(-4, 1 + wob * 0.5), 0.95, Color("e8b898"), Color("7a4a5a"), Color("7a4a5a"), Color("5a3a24"), 0.0, "trilby")
+			if not made.has("wagon"):
+				var b := Kit.Mesher.new().soft(Vector3(0, 0.36, 0), Vector3(1.5, 0.34, 0.8), 0.05, Color("c83a36")).box(Vector3(0, 0.5, 0), Vector3(1.38, 0.1, 0.68), Color("8a2420")).bar(Vector3(0.75, 0.3, 0), Vector3(1.24, 0.72, 0), 0.04, Color("26262a")).bar(Vector3(1.24, 0.72, -0.14), Vector3(1.24, 0.72, 0.14), 0.04, Color("26262a"))
+				for x: float in [-0.5, 0.5]: for z: float in [-0.36, 0.36]: b.at(Vector3(x, 0.17, z), Vector3(90, 0, 0)).cyl(Vector3(0, -0.05, 0), 0.18, 0.18, 0.1, Color("26262a"), 0, 0, 14).cyl(Vector3(0, -0.06, 0), 0.08, 0.08, 0.12, Color("e8e4da"), 0, 0, 10).at()
+				made.wagon = Scenery.alone(c, Kit.show(b.done()), Vector2(230, 110))
+			c.draw_set_transform(me + Vector2(0, 12 + wob * 0.4), 0.0, Vector2.ONE * 0.56)
+			made.wagon.stand(c, Vector2.ZERO)
+			c.draw_set_transform(Vector2.ZERO)
 			for i in mini(papers, 6): c.draw_rect(Rect2(me + Vector2(8 + (i % 3) * 7, -20 - (i / 3) * 5 + wob * 0.4), Vector2(6, 6)), Color("ece6d6"))
 		for s: Dictionary in stuff: if s.p.x + off > -80.0 and s.p.x + off < 912.0 and s.p.y > y: _thing(c, s, Vector2(s.p.x + off, s.p.y))
 		for f: Dictionary in flying:
@@ -382,81 +438,40 @@ class Round extends Shift:
 		over_all(c)
 
 	func _paper(c: Control, at: Vector2, turn: float) -> void:
-		var d := Vector2.from_angle(turn) * 9.0
-		c.draw_line(at - d, at + d, Color("8a8478"), 10)
-		c.draw_line(at - d, at + d, Color("f4eede"), 7)
-		c.draw_circle(at, 3.4, Color("c8603a"))
+		if not made.has("paper"): made.paper = Scenery.alone(c, Kit.show(Kit.Mesher.new().bar(Vector3(-0.5, 0.36, 0), Vector3(0.5, 0.36, 0), 0.22, Color("f4eede"), 0, 0, 14).bar(Vector3(-0.08, 0.36, 0), Vector3(0.08, 0.36, 0), 0.235, Color("c8603a"), 0, 0, 14).done()), Vector2(130, 80))
+		c.draw_set_transform(at, turn, Vector2.ONE * 0.3)
+		made.paper.stand(c, Vector2(0, 27))
+		c.draw_set_transform(Vector2.ZERO)
 
 	func _house(c: Control, l: Dictionary, hx: float) -> void:
-		var wall: Color = l.c
-		c.draw_rect(Rect2(hx + 14, 40, 207, 100), wall)
-		c.draw_colored_polygon(PackedVector2Array([Vector2(hx + 2, 44), Vector2(hx + 40, 6), Vector2(hx + 196, 6), Vector2(hx + 233, 44)]), wall.darkened(0.5))
-		c.draw_rect(Rect2(hx + 14, 130, 207, 10), wall.darkened(0.25))
+		var key := "home %d %s" % [int(l.x), l.broke]
+		if not made.has(key): made[key] = _home(c, l)
+		(made[key] as Scenery).show(c, Vector2(hx, 0))
 		var dx: float = hx + l.mat
-		c.draw_rect(Rect2(dx - 13, 152, 26, 64), Color("b8b2a4"))
-		c.draw_rect(Rect2(dx - 19, 72, 38, 70), Color("e8e0d0"))
-		c.draw_rect(Rect2(dx - 15, 76, 30, 66), Color("8a3a34") if l.sub else Color("4a4a54"))
-		c.draw_circle(Vector2(dx + 9, 112), 2.6, Color("e8c050"))
-		# the window
-		var w: float = hx + win(l)
-		c.draw_rect(Rect2(w - 32, 60, 64, 60), Color("e8e0d0"))
-		if l.boards:
-			c.draw_rect(Rect2(w - 28, 64, 56, 52), Color("3a3230"))
-			for i in 3: c.draw_line(Vector2(w - 30, 74 + i * 17), Vector2(w + 30, 70 + i * 17), Color("b08a58"), 11)
-		else:
-			c.draw_rect(Rect2(w - 28, 64, 56, 52), Color("1e2430") if l.broke else Color("ffe6a0") if l.sub else Color("8ab0c8"))
-			if l.broke:
-				for i in 6: c.draw_line(Vector2(w, 90), Vector2(w, 90) + Vector2.from_angle(i * 1.05 + 0.3) * 27.0, Color("d8ecf4"), 2)
-			else:
-				c.draw_line(Vector2(w, 64), Vector2(w, 116), Color("e8e0d0"), 3)
-				c.draw_line(Vector2(w - 28, 90), Vector2(w + 28, 90), Color("e8e0d0"), 3)
 		# the mat, and the step it's on
 		var good: bool = l.sub and l.got == 0
-		c.draw_rect(Rect2(dx - 27, MAT - 15, 54, 30), Color("6a4a2c"))
-		c.draw_rect(Rect2(dx - 24, MAT - 12, 48, 24), Color("d89a4a") if l.sub else Color("6a6a6a"))
 		if good: c.draw_rect(Rect2(dx - 29, MAT - 17, 58, 34), Color("fff0a0", 0.55 + 0.45 * sin(t * 6.0)), false, 3.0)
-		if l.cookie and good: c.draw_circle(Vector2(dx + 38, MAT + 4), 8, Color("c88a4a"))
-		if not l.sub:
-			var nx := hx + (190.0 if l.mat < 117.0 else 46.0) # the side the mat isn't
-			c.draw_line(Vector2(nx, 170), Vector2(nx, 208), Color("6a5238"), 4)
-			c.draw_rect(Rect2(nx - 32, 154, 64, 28), Color("f4ecd8"))
-			c.draw_string(Kit.bold, Vector2(nx - 32, 174), "NO", HORIZONTAL_ALIGNMENT_CENTER, 64, 20, Color("a02a24"))
+		if l.cookie and good:
+			c.draw_circle(Vector2(dx + 38, MAT + 4), 8, Color("a86a30")); c.draw_circle(Vector2(dx + 37, MAT + 3), 7, Color("c88a4a"))
+			for q: Vector2 in [Vector2(-3, -2), Vector2(2, 1), Vector2(-1, 3)]: c.draw_circle(Vector2(dx + 37, MAT + 3) + q, 1.4, Color("4a2a18"))
 		if l.got == 3: c.draw_string(Kit.bold, Vector2(dx - 24, MAT + 6), "OK", HORIZONTAL_ALIGNMENT_CENTER, 48, 18, Color("1c3a1c"))
 		if has("wet"): for i in 5: c.draw_circle(Vector2(hx + 30 + i * 40 + sin(t * 3.0 + i) * 9.0, 196 - absf(sin(t * 5.0 + i)) * 24.0), 2.6, Color("cfeaff"))
 
 	func _thing(c: Control, s: Dictionary, at: Vector2) -> void:
 		if s.hit and s.kind in ["bundle"]: return
-		var lay := 0.55 if s.hit else 1.0
 		match s.kind:
-			"bin":
-				c.draw_circle(at + Vector2(0, 2), 15, Color(0, 0, 0, 0.22))
-				c.draw_rect(Rect2(at + Vector2(-12, -32 * lay), Vector2(24, 34 * lay)), Color("8a949c"))
-				c.draw_rect(Rect2(at + Vector2(-15, -36 * lay), Vector2(30, 6)), Color("aab4bc"))
-			"cone":
-				c.draw_rect(Rect2(at + Vector2(-14, -3), Vector2(28, 6)), Color("2a2a2e"))
-				c.draw_colored_polygon(PackedVector2Array([at + Vector2(-9, -3), at + Vector2(9, -3), at + Vector2(2, -32 * lay), at + Vector2(-2, -32 * lay)]), Color("f07a2a"))
-				c.draw_rect(Rect2(at + Vector2(-6, -18 * lay), Vector2(12, 5)), Color("fff6ea"))
+			"bin", "cone", "bundle", "dog":
+				if not made.has(s.kind): made[s.kind] = Scenery.alone(c, _made(s.kind), Vector2(150, 120), {"tilt": 20.0})
+				if s.kind == "bundle": c.draw_circle(at + Vector2(0, -12), 26 + sin(t * 6.0) * 2.0, Color("a8e0ff", 0.3))
+				c.draw_set_transform(at, 1.45 if s.hit and s.kind != "dog" else 0.0, Vector2.ONE * 0.52)
+				made[s.kind].stand(c, Vector2(0, -absf(sin(t * 10.0)) * 6.0 if s.kind == "dog" else 0.0))
+				c.draw_set_transform(Vector2.ZERO)
 			"puddle":
-				for i in 3: c.draw_circle(at + Vector2(-14 + i * 14, (i % 2) * 5), 14, Color("7aa0b8"))
-			"dog":
-				c.draw_circle(at + Vector2(0, 2), 15, Color(0, 0, 0, 0.2))
-				c.draw_rect(Rect2(at + Vector2(-15, -20), Vector2(28, 12)), Color("a8703a"))
-				for i in 4: c.draw_line(at + Vector2(-12 + i * 8, -9), at + Vector2(-12 + i * 8 + sin(t * 20.0 + i * 2.0) * 4.0, 1), Color("8a5a2c"), 4)
-				c.draw_circle(at + Vector2(-18, -23), 9, Color("b87a40"))
-				c.draw_circle(at + Vector2(-21, -25), 1.8, Color("1c1a1e"))
-				c.draw_line(at + Vector2(13, -18), at + Vector2(22, -28 + sin(t * 18.0) * 5.0), Color("a8703a"), 4)
-			"car":
-				c.draw_rect(Rect2(at + Vector2(-46, -6), Vector2(92, 12)), Color(0, 0, 0, 0.25))
-				c.draw_rect(Rect2(at + Vector2(-46, -28), Vector2(92, 24)), Color("4a7ab0"))
-				c.draw_rect(Rect2(at + Vector2(-24, -44), Vector2(50, 18)), Color("5a8ac0"))
-				c.draw_rect(Rect2(at + Vector2(-19, -41), Vector2(40, 14)), Color("cfe4ee"))
-				for wx: float in [-28.0, 28.0]: c.draw_circle(at + Vector2(wx, -3), 9, Color("1e1e22"))
-				c.draw_circle(at + Vector2(-45, -18), 4, Color("fff0a8"))
+				c.draw_set_transform(at, 0.0, Vector2(1.0, 0.45))
+				for q: Array in [[Color("5a7a90"), 1.0], [Color("8ab4cc"), 0.82]]: for i in 3: c.draw_circle(Vector2(-16 + i * 16, (i % 2) * 8), 17 * q[1], q[0])
+				c.draw_set_transform(Vector2.ZERO)
+			"car": motor(c, at + Vector2(0, 6), -1.0, Color("4a7ab0"))
 			"jogger": body(c, at, 0.9, Color("d8a07a"), Color("e8e04a"), Color("d8a07a"), Color("3a2a20"), t * 14.0)
-			"bundle":
-				c.draw_circle(at + Vector2(0, -8), 24 + sin(t * 6.0) * 2.0, Color("a8e0ff", 0.3))
-				for i in 3: c.draw_rect(Rect2(at + Vector2(-16, -10 - i * 8), Vector2(32, 7)), Color("f4eede") if i % 2 == 0 else Color("dcd4c0"))
-				c.draw_line(at + Vector2(0, -27), at + Vector2(0, -3), Color("c8603a"), 4)
 
 
 # ================================================================ the crossing
@@ -685,18 +700,30 @@ class Cross extends Shift:
 		for i in 2: if stop[i] != want: flip_(i)
 		if want and not fed_up and stop[0] and stop[1] and clear_(0) and clear_(1) and out.size() < 4: whistle()
 
+	var land: Scenery
+
+	func _scene(c: Control) -> void:
+		land = Scenery.new(c, Vector2(832, 434), 40, {"sky": Looker.sky(Color("8ab4cc")), "tilt": 44.0})
+		land.ground(Looker.ground(Color("5f9048")), 6, 3.0)
+		var band := func(y0: float, y1: float, high: float, col: Color, pat: int) -> void: land.m.box(land.floor_at(416, (y0 + y1) / 2.0) + Vector3(0, high / 2.0, 0), Vector3(11.6, high, (y1 - y0) / 75.0 / sin(deg_to_rad(44.0))), col, pat)
+		band.call(TOP, LOW, 0.02, Color("4c4d54") if not has("slick") else Color("3c4450"), 7)
+		for y0: float in [58.0, LOW]:
+			band.call(y0, y0 + 46.0, 0.07, Looker.ground(Color("b8b2a4"), 0.4), 13)
+			band.call(y0 + (40.0 if y0 < 100.0 else 0.0), y0 + (46.0 if y0 < 100.0 else 6.0), 0.1, Color("dcd6c8"), 0)
+		for i in 9: if i != 4: land.m.box(land.floor_at(i * 96 + 32, 217) + Vector3(0, 0.03, 0), Vector3(0.64, 0.02, 0.09), Color("d8c060"))
+		for i in 6: land.m.box(land.floor_at(416, TOP + 21 + i * 36) + Vector3(0, 0.03, 0), Vector3(1.33, 0.02, 0.4), Color("e8e4da"))
+		for i in 4: land.put(Scenery.house(2.2, 1.6, [Color("d8c09a"), Color("a8b8a8"), Color("c8a8a0"), Color("9ab0c4")][i], [Color("8a4a3a"), Color("5a5a68"), Color("6a5040")][i % 3]), land.floor_at(110 + i * 206, 34))
+		for x: float in [14.0, 214.0, 420.0, 626.0, 822.0]: land.prop("bush", x, 48, {}, x, 0.8)
+		for i in 7: land.prop("tuft" if i % 3 else "bush", 40 + i * 126, 412 - (i % 2) * 12, {}, i * 40.0, 0.8)
+
 	func _draw() -> void:
 		frame("THE CROSSING", "%s left or right: stop or start that side. %s: send somebody over." % [Controls.key("move"), Controls.key("use")])
 		head("near misses: %d of 3" % strikes, "%d point%s    %d s" % [points, "" if points == 1 else "s", maxi(0, int(ceilf(secs() - clock)))])
 		done_draw()
 
 	func paint(c: Control) -> void:
-		c.draw_rect(Rect2(0, 0, 832, 434), Color("5f9048"))
-		for y0: float in [58.0, LOW]: c.draw_rect(Rect2(0, y0, 832, 46), Color("b8b2a4"))
-		c.draw_rect(Rect2(0, TOP, 832, LOW - TOP), Color("4c4d54") if not has("slick") else Color("3c4450"))
-		for y0: float in [TOP, LOW]: c.draw_line(Vector2(0, y0), Vector2(832, y0), Color("dcd6c8"), 4)
-		for i in 9: if i not in [4]: c.draw_rect(Rect2(i * 96 + 8, 215, 48, 5), Color("d8c060"))
-		for i in 6: c.draw_rect(Rect2(366, TOP + 10 + i * 36, 100, 21), Color("e8e4da"))
+		if land == null: _scene(c)
+		land.show(c, Vector2.ZERO)
 		if has("slick"): for i in 8: c.draw_line(Vector2(60 + i * 104, 130 + (i % 3) * 64), Vector2(104 + i * 104, 130 + (i % 3) * 64), Color("8aa4b8", 0.5), 4)
 		for i in 2: # the lines they stop at
 			var x0 := 352.0 if i == 1 else 476.0
@@ -737,13 +764,8 @@ class Cross extends Shift:
 	func _car(c: Control, q: Dictionary) -> void:
 		var at := Vector2(q.x, LANES[q.lane][0])
 		var way: float = LANES[q.lane][1]
-		c.draw_rect(Rect2(at + Vector2(-42, 14), Vector2(84, 16)), Color(0, 0, 0, 0.25))
-		for wx: float in [-26.0, 26.0]: c.draw_circle(at + Vector2(wx, 20), 9, Color("1a1a1e"))
-		c.draw_rect(Rect2(at + Vector2(-42, -10), Vector2(84, 30)), q.c)
-		c.draw_rect(Rect2(at + Vector2(-24 - 4 * way, -28), Vector2(48, 22)), (q.c as Color).lightened(0.12))
-		c.draw_rect(Rect2(at + Vector2(-19 - 4 * way, -24), Vector2(38, 15)), Color("cfe4ee"))
-		c.draw_circle(at + Vector2(41 * way, 2), 4, Color("fff4b8"))
-		c.draw_circle(at + Vector2(-41 * way, 2), 4, Color("ff4a3a") if q.v < 20.0 else Color("8a2a24"))
+		motor(c, at + Vector2(0, 31), way, q.c, 0.94)
+		if q.v < 20.0: c.draw_circle(at + Vector2(-44 * way, 10), 4, Color("ff4a3a"))
 		if q.wait > 6.0 and at.x > 45.0 and at.x < 787.0: label(c, at + Vector2(0, -36), "HONK", 18, Color("ff9a8a"))
 
 	func _who(c: Control, k: String, at: Vector2, walk: float, way: float, still: bool) -> void:
@@ -753,9 +775,11 @@ class Cross extends Shift:
 				var p := at + (Vector2(-14 + (i % 3) * 14, -6 - (i / 3) * 13) if still else Vector2(0, -way * i * 17.0))
 				var s := 1.35 if i == 0 else 0.85
 				p.x += sin(walk + i) * 2.0
-				c.draw_circle(p + Vector2(0, -6) * s, 8 * s, Color("f4f0e0") if i == 0 else Color("f4d84a"))
-				c.draw_circle(p + Vector2(0, -16) * s, 5 * s, Color("3a8a5a") if i == 0 else Color("f8e06a"))
-				c.draw_rect(Rect2(p + Vector2(-3, -15) * s, Vector2(6, 3) * s), Color("f09a2a"))
+				var key := "duck %d" % mini(i, 1)
+				if not made.has(key): made[key] = Scenery.alone(c, held(Scenery.duck(Color("f4f0e0"), Color("3a8a5a")) if i == 0 else Scenery.duck(Color("f4d84a"), Color("f8e06a")), 25.0, 1.5), Vector2(130, 80), {"tilt": 24.0})
+				c.draw_set_transform(p, sin(walk + i) * 0.08, Vector2.ONE * s * 0.42)
+				(made[key] as Scenery).stand(c, Vector2.ZERO)
+				c.draw_set_transform(Vector2.ZERO)
 			return
 		body(c, at, 0.78 if k == "kid" else 0.92, Color(q[3]), Color(q[4]), Color(q[5]), Color(q[6]), walk)
 		if k == "leash": # there's a dog. You've got to believe her
