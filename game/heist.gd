@@ -511,8 +511,10 @@ class Safe extends Mini:
 		var loud := clampf(1.0 - off() / 9.0, 0.0, 1.0)
 		for i in 4:
 			if loud > i * 0.24 + 0.03: draw_arc(e + Vector2(-46, 0), 16 + i * 17, PI * 0.72, PI * 1.28, 16, Color("ffe08a", 0.35 + 0.65 * absf(sin(t * 9 - i))), 5)
+		draw_rect(Rect2(r.position + Vector2(14, 14), Vector2(170, 58)), Color("12161a"))
+		draw_rect(Rect2(r.position + Vector2(14, 14), Vector2(170, 58)), Color("8a929a"), false, 2.0)
 		for i in 3:
-			draw_circle(r.position + Vector2(600 + i * 60, 372), 22, UI.GREEN if i < n else Color("2a3038"))
-			if i < n: middle(r.position + Vector2(600 + i * 60, 382), str(int(NUMS[i])), 27, Color("10221a"), Kit.bold)
+			draw_circle(r.position + Vector2(47 + i * 52, 43), 22, UI.GREEN if i < n else Color("3c4650"))
+			if i < n: middle(r.position + Vector2(47 + i * 52, 53), str(int(NUMS[i])), 27, Color("10221a"), Kit.bold)
 		draw_rect(Rect2(r.position + Vector2(8, 386), Vector2(530, 30)), Color(0, 0, 0, 0.75))
 		text(r.position + Vector2(18, 408), said, 20, Color("ff9a8a") if bad > 0.0 else UI.TEXT)
