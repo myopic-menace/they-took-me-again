@@ -53,10 +53,22 @@ static func needed(g: Game, who: String) -> bool:
 	if not Astir.off_duty(g, who): return true
 	if G.follow != "" and Cases.next(G.follow).get("at", "") == "@" + who: return true # a favor or a tip, too, and not only a case
 	if Trouble.ev.get("kind", "") == "row" and who in [Trouble.ev.q.a, Trouble.ev.q.b]: return true
+	return heard_from().has(who)
+
+
+static var _heard := {}
+static var _heard_for: Array = []
+
+## Everybody with something to say in the next part of a case he's in the middle of. Once a frame, like Astir.sent_to().
+static func heard_from() -> Dictionary:
+	var for_ := Astir.now_for()
+	if for_ == _heard_for: return _heard
+	_heard_for = for_
+	_heard = {}
 	for c: Dictionary in Cases.LIST:
 		if int(G.cases.get(c.id, 0)) <= 0 and G.follow != c.id or not Cases.is_open(c.id): continue
-		if (Cases.next(c.id).get("talk", []) as Array).any(func(l: Array) -> bool: return typeof(l[0]) == TYPE_STRING and l[0] == who): return true
-	return false
+		for l: Array in Cases.next(c.id).get("talk", []): if typeof(l[0]) == TYPE_STRING: _heard[l[0]] = true
+	return _heard
 
 
 static func away(p: Person) -> bool: return p != null and p.has_meta("away")

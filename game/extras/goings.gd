@@ -446,11 +446,16 @@ static func _furnish(g: Game, p: Place = null) -> void:
 static func _unseen(g: Game, p: Place, at: Vector3) -> bool: return g.robot or at.distance_to(g.norb.position) > 15.0 or not p.seen(at)
 
 
+## What each of them looks like. There are never more than ten, and tests/ahead.gd has them made beforehand.
+static func waiting(i: int) -> Dictionary:
+	return {"skin": ["e0b090", "8a5a3c", "c08a68", "f0c8a8"][i % 4], "hair": ["3a2a20", "d8d4d0", "a86a3a", "1c1a1e", "c8a050"][i % 5], "hair_style": ["bun", "short", "long"][i % 3], "top": ["3a7ab8", "e8b83a", "5aa06a", "b86a9a", "d8703a", "7a8a9a"][i % 6], "legs": ["4a4a5a", "6a5a4a", "3a4a6a"][i % 3], "tall": [1.0, 0.92, 1.06, 0.97][i % 4]}
+
+
 ## The people in the line. They're not there to talk to: he's asked them, and they said to wait.
 static func _crowd(p: Place, n: int) -> void:
 	for c: Node in p.get_children(): if c.has_meta("go_line"): c.queue_free()
 	for i in n:
-		var w := Person.make("Somebody Waiting", {"skin": ["e0b090", "8a5a3c", "c08a68", "f0c8a8"][i % 4], "hair": ["3a2a20", "d8d4d0", "a86a3a", "1c1a1e", "c8a050"][i % 5], "hair_style": ["bun", "short", "long"][i % 3], "top": ["3a7ab8", "e8b83a", "5aa06a", "b86a9a", "d8703a", "7a8a9a"][i % 6], "legs": ["4a4a5a", "6a5a4a", "3a4a6a"][i % 3], "tall": [1.0, 0.92, 1.06, 0.97][i % 4]})
+		var w := Person.make("Somebody Waiting", waiting(i))
 		w.set_meta("go_line", true)
 		p.add_child(w)
 		w.position = Vector3(ALL.line.at[0] - 0.9 - i * 0.9, 0, ALL.line.at[1])
