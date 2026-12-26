@@ -610,7 +610,7 @@ class Climb extends Mini:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0e1a"))
 		var c := size / 2
 		for i in 90: # stars
-			var p := Vector2(fmod(i * 173.3, size.x), fmod(i * 97.7 + up * 90.0, size.y))
+			var p := Vector2(Looker.speck(i).x * size.x, fmod(Looker.speck(i).y * size.y + up * 90.0, size.y))
 			draw_circle(p, 1.5 if i % 4 else 2.4, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 2.0 + i)))
 		draw_circle(Vector2(size.x * 0.8, 150 + up * 60), 46, Color("e8e4d0"))
 		draw_circle(Vector2(size.x * 0.8 - 14, 142 + up * 60), 9, Color("cfcab4"))

@@ -447,7 +447,7 @@ func place(r: Rect2) -> void:
 			if kind == "drop": m.draw_rect(Rect2(a + Vector2(560 + goal * 200.0 - 44, 316), Vector2(88, 48)), Color("b08a5a"))
 		"hangup":
 			outside(r, Color("2c3454"), Color("8e9cb0") if Looker.white() else Color("3c5040"))
-			for i in 30: m.draw_circle(a + Vector2(fmod(i * 197.0, 848), 66 + fmod(i * 53.0, 130)), 1.8, Color(1, 1, 1, 0.7))
+			for i in 30: m.draw_circle(a + Vector2(Looker.speck(i).x * 848, 66 + Looker.speck(i).y * 130), 1.8, Color(1, 1, 1, 0.7))
 			m.draw_rect(Rect2(a + Vector2(562, 256), Vector2(210, 58)), Color("5aa0a8"))
 			m.draw_colored_polygon([a + Vector2(598, 256), a + Vector2(620, 212), a + Vector2(716, 212), a + Vector2(738, 256)], Color("f0ece0"))
 			m.draw_rect(Rect2(a + Vector2(626, 220), Vector2(86, 34)), Color("c8d8e0"))
