@@ -228,6 +228,7 @@ func menus() -> void:
 	check(g.busy == 0 and g.ui.goal_label.text == "Check the forum", "first goal is given after the talking")
 	await _form()
 	check(Controls.called("use", 1) == "A" and Controls.key("use") == Caps.letter("use", 1), "hints name the controller's buttons")
+	for a: String in Caps.acts(): check(not Controls.called(a, 1).begins_with("Button"), "a controller's %s has a name: %s" % [a, Controls.called(a, 1)])
 	var from := g.norb.position
 	stick(Vector2(0.7, 0.7))
 	await frames(30)
