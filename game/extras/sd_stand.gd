@@ -288,32 +288,40 @@ class Moving extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var square: Scenery
+	var folk: Array[Person] = []
+
+	func _square() -> void:
+		square = Scenery.new(self, Vector2(832, 346), 0, {"tilt": 60.0})
+		square.ground(Looker.ground(Color("7fa562")), 6, 2.0)
+		square.m.box(square.floor_at(416, 176) + Vector3(0, 0.02, 0), Vector3(12, 0.05, 2.8), Looker.ground(Color("b8b4a8"), 0.7), 13)
+		for q: Array in [[60, 60], [250, 30], [610, 40], [80, 330], [580, 344], [770, 322]]: square.prop("bush", q[0], q[1], {}, q[0], 0.9)
+		var at := square.floor_at(416, 176) # the table, and somebody behind it
+		square.m.box(at + Vector3(0, 0.5, 0), Vector3(1.6, 0.8, 0.5), Color("f4f0e4"))
+		for i in 8: square.m.box(at + Vector3(-0.8 + i * 0.22 + 0.03, 0.88, 0), Vector3(0.22, 0.05, 0.66), Color("f0d860") if i % 2 == 0 else Color("f4f0e4")).box(at + Vector3(-0.77 + i * 0.22, 0.72, 0.31), Vector3(0.22, 0.32, 0.03), Color("f0d860") if i % 2 == 0 else Color("f4f0e4"))
+		square.m.cyl(at + Vector3(-0.4, 0.9, 0), 0.13, 0.15, 0.32, Color("f8ec90"), 0, 0.1).cyl(at + Vector3(0.3, 0.9, 0), 0.07, 0.08, 0.16, Color("c8dce0"), 0, 0.1)
+		square.person(KID, 416, 160, 0.0, 1.2)
+		for i in 4: folk.append(square.person(WHO_[i][0], AT_[i].x, AT_[i].y, 0.0, 1.25))
+
 	func _draw() -> void:
 		frame("NOBODY'S WAITING", "Left, up, right, down: keep them walking. Two standing still is a bus stop")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Sides.ground(Color("86ac68")))
-		draw_rect(Rect2(a + Vector2(24, 150), Vector2(832, 176)), Color("b8b4a8"))
-		for i in 7: draw_line(a + Vector2(24 + i * 138, 150), a + Vector2(24 + i * 138, 326), Color(0, 0, 0, 0.09), 3)
-		var c := a + Vector2(440, 236) # the table, from above, and somebody behind it
-		draw_circle(c + Vector2(0, -34), 13, Color("a85a2a"))
-		for i in 8: draw_rect(Rect2(c + Vector2(-64 + i * 16, -20), Vector2(16, 40)), Color("f0d860") if i % 2 == 0 else Color("f4f0e4"))
-		draw_circle(c + Vector2(-30, 0), 9, Color("f8ec90"))
-		draw_circle(c + Vector2(22, 0), 7, Color("c8dce0"))
+		if square == null: _square()
+		for i in 4:
+			var on: bool = go[i] > 0.0
+			var at: Vector2 = AT_[i] - Vector2(24, 62) + Vector2(cos(turn[i]) * 44.0, sin(turn[i]) * 24.0)
+			var way: float = Vector2(-sin(turn[i]) * 44.0, cos(turn[i]) * 24.0).angle() if on else (AT_[1] + Vector2(0, 108) - Vector2(24, 62) - at).angle()
+			folk[i].position = square.floor_at(at.x, at.y + 22) + Vector3(0, Scenery.HIGH, 0)
+			folk[i].rotation_degrees.y = 90.0 - rad_to_deg(way)
+			folk[i].speed = 1.4 if on else 0.0
+		square.again()
+		square.show(self, a + Vector2(24, 62))
 		for i in 4:
 			var stop: bool = go[i] <= 0.0
 			var mid: Vector2 = a + AT_[i]
-			var at := mid + Vector2(cos(turn[i]) * 44.0, sin(turn[i]) * 24.0)
-			var way := Vector2(-sin(turn[i]) * 44.0, cos(turn[i]) * 24.0).angle()
-			if stop: way = (c - at).angle()
 			draw_arc(mid, 50, 0, TAU, 40, Color(0, 0, 0, 0.1), 3)
 			draw_arc(mid, 60, -PI / 2, -PI / 2 + TAU * go[i], 40, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - go[i]) if not stop else Color("ff5a3a"), 6)
 			if stop: draw_arc(mid, 60, 0, TAU, 40, Color("ff5a3a", 0.4 + 0.4 * sin(t * 12.0)), 6)
-			for f: float in [-1.0, 1.0]: draw_circle(at + Vector2(f * sin(turn[i] * 5.0) * (0.0 if stop else 9.0), f * 7.0).rotated(way), 6, Color("2a2624"))
-			draw_set_transform(at, way)
-			draw_rect(Rect2(-10, -19, 20, 38), Color(WHO_[i][1]))
-			draw_circle(Vector2(11, 0), 5, Color("e0ac90"))
-			draw_circle(Vector2.ZERO, 13, Color(WHO_[i][2]))
-			draw_set_transform(Vector2.ZERO)
 			var name_: String = says[i] if at_[i] > 0.0 else "..." if stop else ""
 			if name_ != "":
 				var w := Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
@@ -323,13 +331,8 @@ class Moving extends Mini:
 				draw_rect(Rect2(a.x + x - 8, mid.y + y - 18, w + 16, 26), Color("fffdf4"))
 				text(Vector2(a.x + x, mid.y + y + 1), name_, 18, Color("2a2420"), Kit.bold)
 		var him := a + Vector2(806, 104) # and him, in the corner
-		draw_circle(him + Vector2(0, 0), 26, Color("e0b898"))
-		draw_arc(him + Vector2(0, -4), 26, PI, TAU, 24, Color("8a7a5a"), 10)
-		for x: float in [-9.0, 9.0]:
-			draw_circle(him + Vector2(x, 0), 8, Color("f8f8f4"))
-			draw_arc(him + Vector2(x, 0), 8, 0, TAU, 20, Color("3a3a3a"), 3)
-			draw_circle(him + Vector2(x - 3, 2), 3, Color("1c1818"))
-		draw_line(him + Vector2(-7, 14), him + Vector2(7, 14), Color("7a3a36"), 3)
+		draw_rect(Rect2(him + Vector2(-46, -40), Vector2(92, 112)), Color("c8c0a0"))
+		Dolls.bust(self, LOOKS[MAN], him + Vector2(0, -2), 20.0, {"face": -0.4, "clip": Rect2(him + Vector2(-46, -40), Vector2(92, 112))})
 		draw_rect(Rect2(him + Vector2(-26, 30), Vector2(52, 38)), Color("9a7048"))
 		draw_rect(Rect2(him + Vector2(-21, 35), Vector2(42, 30)), Color("fbf8ee"))
 		for i in mini(marks, 4): draw_line(him + Vector2(-15 + i * 9, 40), him + Vector2(-15 + i * 9, 58), Color("a83a34"), 3)

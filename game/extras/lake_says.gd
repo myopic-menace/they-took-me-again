@@ -41,22 +41,24 @@ static func tick(g: Game, _dt: float) -> void: if g.place.key == "lake": people(
 
 
 ## Bits of paper, cut out in the shape of a swan boat with somebody in it. way: which way it's facing.
-static func boat(c: CanvasItem, at: Vector2, way: float, who: String, k := 1.0, a := 1.0) -> void:
-	var p := func(x: float, y: float) -> Vector2: return at + Vector2(x * way, y) * k
-	var white := Color("f4f0e8") if who == "Norb" else Color("e8a8c0")
-	var top := Color("8a7a5a") if who == "Norb" else Color("b04a34")
-	var hat := Color("4a4038") if who == "Norb" else Color("3a5a4a")
-	for q: Color in [white, top, hat]: q.a = a
-	white.a = a
-	top.a = a
-	hat.a = a
-	c.draw_rect(Rect2(at + Vector2(-13, -44) * k, Vector2(26, 34) * k), top)
-	c.draw_circle(at + Vector2(0, -52) * k, 12.0 * k, Color("e8bc9c", a))
-	if who == "Norb": c.draw_rect(Rect2(at + Vector2(-20, -62) * k, Vector2(40, 5) * k), hat)
-	c.draw_rect(Rect2(at + Vector2(-12, -74 if who == "Norb" else -68) * k, Vector2(24, 13) * k), hat)
-	c.draw_colored_polygon(PackedVector2Array([p.call(-44, -18), p.call(-30, -10), p.call(26, -10), p.call(40, -22), p.call(34, 8), p.call(-30, 8)]), white)
-	c.draw_polyline(PackedVector2Array([p.call(32, -8), p.call(44, -34), p.call(36, -58), p.call(46, -68)]), white, 9.0 * k)
-	c.draw_line(p.call(48, -67), p.call(60, -62), Color("e88a2a", a), 6.0 * k)
+static func boat(c: Mini, at: Vector2, way: float, who: String, k := 1.0, a := 1.0) -> void:
+	var key := "boat_" + who
+	if not c.has_meta(key):
+		var all := Node3D.new()
+		all.add_child(Kit.prop("swanboat", {} if who == "Norb" else {"c": "e8a8c0"}))
+		var him := Person.make("doll", Dolls.him() if who == "Norb" else LOOKS[who])
+		him.pose = "sit"
+		him.position = Vector3(0, 0.3, -0.3)
+		all.add_child(him)
+		all.rotation_degrees.y = 68
+		all.scale = Vector3.ONE * 0.72
+		var turned := Node3D.new()
+		turned.add_child(all)
+		c.set_meta(key, Scenery.alone(c, turned, Vector2(200, 170)))
+	c.draw_set_transform(at, 0.0, Vector2(way, 1.0) * k)
+	(c.get_meta(key) as Scenery).stand(c, Vector2(0, 14), Rect2(), Color(1, 1, 1, minf(a, 0.999)))
+	c.draw_set_transform(Vector2.ZERO)
+
 
 
 # ================================================================ say something it can't get wrong
@@ -119,15 +121,24 @@ class Shouts extends Turns.Desk:
 		pick = 0
 		if had.size() == VOICE: said += " " + o.last
 
+	var lake: Scenery
+
+	func _lake() -> void:
+		lake = Scenery.new(self, Vector2(514, 376), 126, {"sky": Looker.sky(Color("b4c4c8"))})
+		lake.m.box(Vector3(0, -0.1, 0), Vector3(20, 0.1, 60), Looker.water(Color("5a8090")), 19)
+		for i in 9: lake.prop("pine", 10 + i * 62, 124, {}, i * 40.0, 0.62)
+		lake.m.box(lake.floor_at(257, 372) + Vector3(0, 0.1, 0), Vector3(1.5, 0.12, 2.6), Color("8a6a48"), 1) # the end of the dock
+		for x: float in [-0.7, 0.7]: lake.m.cyl(lake.floor_at(257, 340) + Vector3(x, -0.3, 0), 0.09, 0.09, 0.8, Color("6a5038"), 1)
+		for q: Array in [[40, 330], [80, 352], [470, 336]]: lake.prop("reeds", q[0], q[1])
+		lake.prop("lilypads", 410, 300)
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick     %s: shout it" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(350, 54), Vector2(514, 376))
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)), Color("3a4a44"))
-		draw_rect(r, Color("b4c4c8"))
-		for i in 9: draw_rect(Rect2(r.position + Vector2(0, 124 + i * 28), Vector2(514, 28)), Color("9ab4bc").lerp(Color("3a6274"), i / 8.0))
-		for i in 14:
-			var y := 150.0 + (i * 53) % 210
-			draw_line(r.position + Vector2(20 + fmod(i * 97.0 + t * 8.0, 440.0), y), r.position + Vector2(50 + fmod(i * 97.0 + t * 8.0, 440.0), y), Color(1, 1, 1, 0.25), 2)
+		if lake == null: _lake()
+		lake.show(self, r.position)
+		cork(Rect2(area.position + Vector2(16, 54), Vector2(334, 376)))
 		for q: Array in [[60, 118, 0.0, 0.9], [118, 230, 0.9, 0.0]]: # nobody's ever seen the other side
 			draw_polygon(PackedVector2Array([r.position + Vector2(0, q[0]), r.position + Vector2(514, q[0]), r.position + Vector2(514, q[1]), r.position + Vector2(0, q[1])]), PackedColorArray([Color("d4dcdc", q[2]), Color("d4dcdc", q[2]), Color("d4dcdc", q[3]), Color("d4dcdc", q[3])]))
 		if on >= 0:
@@ -234,23 +245,31 @@ class Swan extends Turns.Desk:
 			say(o.found)
 			end(1.0, 3.0)
 
+	var lake: Scenery
+	var weed: Scenery
+	var neck_: Scenery
+
+	func _lake() -> void:
+		lake = Scenery.new(self, R, 0, {"tilt": 50.0})
+		lake.ground(Looker.water(Color("6a90a0")), 19, 4.0)
+		weed = Scenery.alone(self, Kit.prop("lilypads"), Vector2(160, 90), {"tilt": 40.0})
+		var c := Color("3e5a4c")
+		var b := Kit.Mesher.new()
+		for i in 7: b.bar(Vector3(sin(i * 0.5) * 0.12 - 0.1, i * 0.17, 0), Vector3(sin((i + 1) * 0.5) * 0.12 - 0.1, (i + 1) * 0.17, 0), 0.13 - i * 0.006, c.lightened((i % 2) * 0.04), 15, 0, 9)
+		b.ball(Vector3(0.12, 1.24, 0), Vector3(0.24, 0.14, 0.15), c, 15).ball(Vector3(0.16, 1.32, 0.12), Vector3.ONE * 0.05, Color("f0ead8"), 0, 0.4).ball(Vector3(0.18, 1.32, 0.16), Vector3.ONE * 0.022, Color("14181a"))
+		for x: float in [-0.7, 0.75]: b.ball(Vector3(x, 0.0, 0), Vector3(0.24, 0.16, 0.14), c, 15)
+		neck_ = Scenery.alone(self, Kit.show(b.done()), Vector2(170, 130))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pedal     %s: shout MARCO" % [Controls.key("move"), Controls.key("use")])
 		var a := area.position + Vector2(16, 54)
-		draw_rect(Rect2(a, R), Color("8aa4ac"))
-		for i in 26:
-			var q := a + Vector2(20 + fmod(i * 131.0, 780.0), 16 + fmod(i * 67.0, 344.0))
-			draw_line(q, q + Vector2(26, 0), Color(1, 1, 1, 0.2), 2)
+		if lake == null: _lake()
+		lake.show(self, a)
 		for q: Array in o.weeds:
 			var see := _seen(Vector2(q[0], q[1]))
-			if see <= 0.0: continue
-			for k in 5: draw_circle(a + Vector2(q[0], q[1]) + Vector2.from_angle(k * TAU / 5.0) * 24.0, 13, Color("4a7a4a", see))
+			if see > 0.0: weed.stand(self, a + Vector2(q[0], q[1] + 24), Rect2(), Color(1, 1, 1, minf(see, 0.999)))
 		var n := Vector2(o.neck[0], o.neck[1])
-		var see_ := _seen(n)
-		if see_ > 0.0:
-			draw_polyline(PackedVector2Array([a + n + Vector2(0, 14), a + n + Vector2(-4, -40), a + n + Vector2(12, -58)]), Color("3e5a4c", see_), 14)
-			draw_circle(a + n + Vector2(18, -58), 12, Color("3e5a4c", see_))
-			draw_circle(a + n + Vector2(21, -61), 2.5, Color("f0ead8", see_))
+		if _seen(n) > 0.0: neck_.stand(self, a + n + Vector2(0, 16), Rect2(), Color(1, 1, 1, minf(_seen(n), 0.999)))
 		var h := 1.0 if done else _seen(him) if me.distance_to(him) < 120.0 else 0.0
 		if h > 0.0: LakeSays.boat(self, a + him, -1.0 if him.x > me.x else 1.0, "Orval", 0.8, h)
 		for i in 16: # it's thinner where he is

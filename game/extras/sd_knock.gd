@@ -606,16 +606,22 @@ class Answer extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var cellar: Scenery
+
+	func _cellar() -> void:
+		cellar = Scenery.new(self, Vector2(832, 346), 310, {"dim": 0.5})
+		cellar.wall(Color("5e6a74"), 2, Color("343c44")).ground(Color("5a5e62"), 13)
+		var pipe := Color("8a949c")
+		cellar.m.bar(cellar.wall_at(-10, 92, 0.3), cellar.wall_at(842, 92, 0.3), 0.29, pipe, 0, 0, 14)
+		for x: float in [126.0, 416.0, 706.0]: cellar.m.bar(cellar.wall_at(x - 15, 92, 0.3), cellar.wall_at(x + 15, 92, 0.3), 0.36, pipe.darkened(0.25), 0, 0, 14).box(cellar.wall_at(x, 40, 0.3), Vector3(0.08, 0.8, 0.06), Color("4a5258"))
+		cellar.m.bar(cellar.wall_at(-10, 28, 0.14), cellar.wall_at(842, 28, 0.14), 0.08, Color("a8683a")).bar(cellar.wall_at(780, 28, 0.14), cellar.wall_at(780, 300, 0.14), 0.08, Color("a8683a"))
+
 	func _draw() -> void:
 		frame("SOMEBODY'S IN THE PIPES", "It knocks. Then you knock the same, in time. %s: knock" % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("20262c"))
-		for y in 5: for x in 12: draw_rect(Rect2(a + Vector2(28 + x * 69 + (y % 2) * 14, 66 + y * 68), Vector2(65, 64)).intersection(Rect2(a + Vector2(26, 64), Vector2(828, 342))), Color("272f37"))
-		var pipe := Color("7c868e")
-		draw_rect(Rect2(a + Vector2(24, 132), Vector2(832, 44)), pipe.darkened(0.35))
-		draw_rect(Rect2(a + Vector2(24, 138), Vector2(832, 26)), pipe)
-		draw_rect(Rect2(a + Vector2(24, 142), Vector2(832, 7)), pipe.lightened(0.3))
-		for x: float in [150.0, 440.0, 730.0]: draw_rect(Rect2(a + Vector2(x - 15, 126), Vector2(30, 56)), pipe.darkened(0.2))
+		if cellar == null: _cellar()
+		cellar.show(self, a + Vector2(24, 62))
+		draw_rect(Rect2(a + Vector2(44, 198), Vector2(792, 180)), Color(0.05, 0.05, 0.07, 0.82))
 		for q: Array in lump: # it goes along the pipe
 			var x := lerpf(40.0, 840.0, q[0] if q[1] == 0 else 1.0 - q[0])
 			draw_circle(a + Vector2(x, 154), 27, UI.AMBER if q[1] == 0 else Color("8ad0e8"))

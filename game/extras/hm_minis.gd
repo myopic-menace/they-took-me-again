@@ -155,13 +155,42 @@ class Drums extends Mini:
 			next(["YES.", "THERE it is.", "My wrists were BORN for this.", "LOUDER.", "I'm the quiet one? YOU'RE the quiet one."][n % 5])
 		else: next(["Early. I'm eager.", "That was the stool.", "That was my knee."][n % 3])
 
+	var room: Scenery
+	var kit: Scenery
+	var stick: Scenery
+
+	func _studio() -> void:
+		room = Scenery.new(self, Vector2(840, 366), 316, {"dim": 0.5})
+		room.wall(Color("3e3150"), 15, Color("241c30")).ground(Color("4a3a48"), 4)
+		for y in 5: for x in 14: if (x + y) % 2: room.m.soft(room.wall_at(30 + x * 60, 32 + y * 61, 0.06), Vector3(0.72, 0.76, 0.14), 0.05, Color("4c3c60"), 15)
+		room.panel(Rect2(28, 24, 104, 130), Color("e8e0cc"), 0, 0.2).panel(Rect2(36, 32, 88, 76), Color("1c1a22"), 0, 0.22) # the band
+		room.panel(Rect2(692, 36, 112, 52), Color("f0ece0"), 0, 0.2) # and what's on every wall of hers
+		for i in 4:
+			var at := room.wall_at(49 + i * 21, 92, 0.3)
+			room.m.soft(at - Vector3(0, 0.1, 0), Vector3(0.25, 0.3, 0.1), 0.05, [Color("8a3a4a"), Color("3a6a7a"), Color("c8a050"), Color("6a6a8a")][i]).ball(at + Vector3(0, 0.2, 0.02), Vector3(0.1, 0.12, 0.08), Color("ecc4aa")).ball(at + Vector3(0, 0.26, -0.02), Vector3(0.115, 0.11, 0.09), [Color("3a2a20"), Color("a85a2a"), Color("1c1a1e"), Color("c8c8d0")][i])
+		room.prop("speaker", 110, 336)
+		room.prop("speaker", 730, 336)
+		kit = Scenery.new(self, Vector2(840, 460), 230, {"tilt": 0.0, "clear": true, "dim": 0.9})
+		var at := func(p: Vector2, z: float) -> Vector3: return kit.wall_at(420 + p.x, 230 + p.y, z)
+		for x: float in [-230.0, 230.0]: for k: float in [-0.4, 0.0, 0.4]: kit.m.bar(at.call(Vector2(x, 60), -0.3), at.call(Vector2(x * 1.08, 190), -0.3) + Vector3(k, 0, 0), 0.03, Color("a0a0ac"))
+		for x: float in [-125.0, 125.0]: kit.m.bar(at.call(Vector2(x, -90), -0.5), at.call(Vector2(x * 0.9, 180), -0.5), 0.03, Color("a0a0ac"))
+		for i in DRUMS.size():
+			var r := (86.0 if i == 2 else 58.0) / 75.0
+			var p: Vector3 = at.call(DRUMS[i], 0.0)
+			kit.m.at(p, Vector3(90, 0, 0))
+			if i < 3:
+				kit.m.cyl(Vector3(0, -0.5, 0), r, r, 0.5, Color("8a2434"), 0, 0, 28).cyl(Vector3(0, -0.02, 0), r + 0.07, r + 0.07, 0.05, Color("b8b8c4"), 0, 0, 28).cyl(Vector3(0, 0.03, 0), r - 0.02, r - 0.02, 0.02, Color("f0ece0"), 0, 0, 28)
+			else: kit.m.cyl(Vector3.ZERO, r + 0.06, r * 0.4, 0.1, Color("d8a840"), 0, 0.06, 28).cyl(Vector3(0, 0.1, 0), r * 0.4, r * 0.16, 0.07, Color("e8bc58"), 0, 0.06, 20).cyl(Vector3(0, 0.17, 0), 0.05, 0.05, 0.06, Color("3a3a42"))
+			kit.m.at()
+			if i < 3: for k in 6: kit.m.box(p + Vector3(cos(k * TAU / 6.0 + 0.5) * (r + 0.05), sin(k * TAU / 6.0 + 0.5) * (r + 0.05), 0.06), Vector3(0.09, 0.09, 0.08), Color("d8d8e0"))
+		stick = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0, 0.0, 0), Vector3(0, 0.4, 0), 0.19, Color("2b2a30"), 15).ball(Vector3(0, 0.52, 0), Vector3(0.21, 0.2, 0.19), Color("ecc4aa")).bar(Vector3(0, 0.5, 0.1), Vector3(0, 1.5, 0.1), 0.05, Color("d8b078"), 0, 0, 6, 0.035).ball(Vector3(0, 1.52, 0.1), Vector3.ONE * 0.075, Color("e8c890")).done()), Vector2(130, 140))
+
 	func _draw() -> void:
 		frame("SHH (REPRISE)", "%s: hit it when the ring lands" % Controls.key("use"))
 		# a padded room, and as many lights as he's earned
 		var wall := Rect2(area.position + Vector2(20, 90), Vector2(840, 366))
-		draw_rect(wall, Color("2e2438"))
-		for y in 6:
-			for x in 14: draw_rect(Rect2(wall.position + Vector2(x * 60 + 4, y * 61 + 4), Vector2(52, 53)), Color("392d46") if (x + y) % 2 else Color("342840"))
+		if room == null: _studio()
+		room.show(self, wall.position)
 		var show_ := clampf(good / 12.0, 0.0, 1.0)
 		for i in 4:
 			var from := wall.position + Vector2(105 + i * 210, 0)
@@ -169,20 +198,10 @@ class Drums extends Mini:
 			var glow := Color([Color("ff7ab0"), Color("7ad8ff"), Color("ffd86a"), Color("9affb0")][i], (0.05 + 0.2 * show_ + 0.12 * kick) if i < 1 + int(show_ * 3.0) else 0.0)
 			draw_colored_polygon(PackedVector2Array([from + Vector2(-8, 0), from + Vector2(8, 0), from + Vector2(80 + sway * 0.35, 366), from + Vector2(-80 + sway * 0.35, 366)]), glow)
 			draw_circle(from + Vector2(0, 5), 10, Color("15131a"))
-		draw_rect(Rect2(wall.position + Vector2(28, 24), Vector2(104, 130)), Color("e8e0cc")) # the band
-		draw_rect(Rect2(wall.position + Vector2(36, 32), Vector2(88, 76)), Color("1c1a22"))
-		for i in 4: draw_circle(wall.position + Vector2(48 + i * 21, 66), 8, Color("ecc4aa"))
-		for i in 2: draw_arc(wall.position + Vector2(107 + i * 8, 65), 4, 0, TAU, 12, Color.WHITE, 1.5) # her glasses
 		draw_string(Kit.bold, wall.position + Vector2(36, 134), "THE LATE FEES", HORIZONTAL_ALIGNMENT_CENTER, 88, 14, Color("8a2a2a"))
-		draw_rect(Rect2(wall.end - Vector2(148, 330), Vector2(112, 52)), Color("f0ece0")) # and what's on every wall of hers
 		draw_string(Kit.title, wall.end - Vector2(148, 294), "QUIET", HORIZONTAL_ALIGNMENT_CENTER, 112, 28, Color("8a2a2a"))
 		var c := area.get_center() + Vector2(sin(t * 60.0) * kick * 5.0, -10)
-		for x: float in [-230.0, 230.0]: draw_line(c + Vector2(x, 60), c + Vector2(x * 1.1, 184), Color("9a9aa4"), 6)
-		for i in DRUMS.size():
-			var r := 86.0 if i == 2 else 58.0
-			draw_circle(c + DRUMS[i], r + 6, Color("7a1e2c"))
-			draw_circle(c + DRUMS[i], r, Color("f0ece0") if i < 3 else Color("d8a840"))
-			draw_arc(c + DRUMS[i], r * 0.6, 0, TAU, 30, Color(0, 0, 0, 0.12), 3.0)
+		kit.stand(self, c + Vector2(0, 220), wall)
 		for i in range(n, mini(n + 3, BEATS.size())):
 			var left: float = BEATS[i] + LEAD - clock
 			if left > LEAD or i != n and left > LEAD * 0.55: continue # the next ones only show when they are near
@@ -194,10 +213,9 @@ class Drums extends Mini:
 		for z: float in [-1.0, 1.0]:
 			var hand_ := hands_ + Vector2(z * 78, 96 - kick * 14.0)
 			var tip := hands_ + Vector2(z * 16, 26 - (0.0 if kick > 0.4 and z > 0.0 else 30.0))
-			draw_line(hand_, tip, Color("d8b078"), 7)
-			draw_circle(tip, 6, Color("e8c890"))
-			draw_circle(hand_, 15, Color("ecc4aa"))
-			draw_line(hand_ + Vector2(z * 8, 12), hand_ + Vector2(z * 26, 34), Color("2b2a30"), 24)
+			draw_set_transform(hand_, (tip - hand_).angle() + PI / 2.0)
+			stick.stand(self, Vector2(0, 52))
+			draw_set_transform(Vector2.ZERO)
 		bar(area.position + Vector2(240, 66), 400, n / float(BEATS.size()), UI.GREEN)
 		shout(Vector2(area.get_center().x, area.position.y + 486), said, 26, UI.TEXT, Kit.hand)
 
@@ -257,23 +275,37 @@ class Mail extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var hall: Scenery
+	var can: Scenery
+
+	func _hall() -> void:
+		hall = Scenery.new(self, Vector2(840, 350), 262, {"dim": 0.75})
+		hall.wall(Color("7e9086"), 8, Color("4a3a2c")).ground(Color("8a6446"), 1)
+		hall.panel(Rect2(276, -8, 288, 270), Color("e0d8c8"), 0, 0.06).panel(Rect2(290, 6, 260, 256), Color("9a4c3a"), 1, 0.1)
+		for i in 4: hall.panel(Rect2(312 + (i % 2) * 118, 26 + i / 2 * 128, 98, 96), Color("84402f"), 0, 0.12)
+		hall.panel(Rect2(372, 134, 96, 16), Color("d8b050"), 0, 0.15).m.ball(hall.wall_at(534, 150, 0.2), Vector3.ONE * 0.09, Color("d8b050"))
+		hall.prop("coatrack", 214, 274)
+		hall.prop("rug", 420, 310)
+		hall.panel(Rect2(610, 40, 96, 70), Color("6a4a34"), 1, 0.05).panel(Rect2(618, 48, 80, 54), Color("9ab8c0"), 0, 0.07)
+		var at := hall.floor_at(756, 300)
+		hall.m.box(at + Vector3(0, 0.98, 0), Vector3(2.0, 0.09, 0.8), Color("b08a58"), 1).box(at + Vector3(0, 0.84, 0.3), Vector3(1.8, 0.2, 0.06), Color("96703f"), 1)
+		for x: float in [-0.85, 0.85]: for z: float in [-0.3, 0.3]: hall.m.box(at + Vector3(x, 0.47, z), Vector3(0.1, 0.94, 0.1), Color("8a6840"), 1)
+		var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.52, 0.68, 1.46, Color("8a929a"), 0, 0, 20)
+		for i in 3: b.cyl(Vector3(0, 0.3 + i * 0.44, 0), 0.6 + i * 0.045, 0.61 + i * 0.045, 0.06, Color("a4acb4"), 0, 0, 20)
+		b.cyl(Vector3(0, 1.42, 0), 0.72, 0.72, 0.07, Color("b4bcc4"), 0, 0, 20)
+		can = Scenery.alone(self, Kit.show(b.done()), Vector2(150, 140))
+
 	func _draw() -> void:
 		frame("THE MAIL", "%s left: trash      right: keep" % Controls.key("move"))
 		var c := area.get_center()
 		# his hall: the door it's all come through, a can, and a clean corner of the table
 		var r_ := Rect2(area.position + Vector2(20, 90), Vector2(840, 350))
-		draw_rect(r_, Color("5a6a62"))
-		for i in 14: draw_rect(Rect2(r_.position + Vector2(i * 60, 0), Vector2(30, 260)), Color("61726a"))
-		draw_rect(Rect2(r_.position + Vector2(0, 260), Vector2(840, 90)), Color("6a4e38"))
-		draw_rect(Rect2(r_.position + Vector2(290, 6), Vector2(260, 254)), Color("8a4a3a"))
-		draw_rect(Rect2(r_.position + Vector2(290, 6), Vector2(260, 254)), Color("6a362a"), false, 6)
+		if hall == null: _hall()
+		hall.show(self, r_.position)
 		for i in (n + 1) / 2: # what he's thrown away, up to the brim and over it
 			var at := r_.position + Vector2(48 + (i * 37) % 84, 218 - (i * 23) % 26)
 			draw_colored_polygon(PackedVector2Array([at, at + Vector2(34, -8), at + Vector2(38, 14), at + Vector2(4, 22)]), Color("f0e0a0").darkened((i % 3) * 0.08))
-		draw_colored_polygon(PackedVector2Array([r_.position + Vector2(34, 220), r_.position + Vector2(146, 220), r_.position + Vector2(132, 334), r_.position + Vector2(48, 334)]), Color("8a929a"))
-		for i in 4: draw_line(r_.position + Vector2(52 + i * 25, 226), r_.position + Vector2(58 + i * 21, 330), Color("747c84"), 4)
-		draw_rect(Rect2(r_.position + Vector2(680, 250), Vector2(152, 14)), Color("b08a58"))
-		for x: float in [692.0, 808.0]: draw_rect(Rect2(r_.position + Vector2(x, 264), Vector2(12, 78)), Color("8a6840"))
+		can.stand(self, r_.position + Vector2(90, 336))
 		for i in good / 2: draw_rect(Rect2(r_.position + Vector2(716 + (i % 2) * 6, 242 - i * 8), Vector2(76, 7)), Color("f0ece0").darkened((i % 2) * 0.1))
 		text(area.position + Vector2(62, 258), "TRASH", 26, Color("ffb0a0"), Kit.bold)
 		middle(Vector2(area.end.x - 104, area.position.y + 258), "KEEP", 26, UI.GREEN, Kit.bold)

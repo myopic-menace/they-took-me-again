@@ -121,6 +121,14 @@ func put(n: Node3D, at: Vector3, turn := 0.0, k := 1.0) -> Node3D:
 	return n
 
 
+## From closer up, with that dot of the picture in the middle of it.
+func near(mid: Vector2, zoom: float) -> void:
+	var cam: Camera3D = view.get_child(0)
+	cam.size = size.y / per / zoom
+	cam.position = Vector3(0, HIGH, 0) + cam.basis.x * ((mid.x - size.x / 2.0) / per) + cam.basis.y * ((edge - mid.y) / per) + cam.basis.z * 30.0
+	again()
+
+
 ## Something in it isn't where it was.
 func again() -> void: _due = 2
 

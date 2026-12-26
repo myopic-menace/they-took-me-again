@@ -109,34 +109,20 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 
 
 ## One of them, from above, and which way his legs are. In his wrapper, with a net on, or done.
-static func bird(c: CanvasItem, p: Vector2, big: float, spin := 0.0, done := false) -> void:
-	var skin := Color("c87a2c") if done else Color("e6ebf0")
-	var dark := Color("8a4a18") if done else Color("9aa8b8")
+static func bird(c: Mini, p: Vector2, big: float, spin := 0.0, done := false) -> void:
+	var key := "bird_done" if done else "bird"
+	if not c.has_meta(key):
+		var skin := Color("c87a2c") if done else Color("e6ebf0")
+		var dark := Color("8a4a18") if done else Color("b4c0cc")
+		var b := Kit.Mesher.new().ball(Vector3(-0.05, 0.26, 0), Vector3(0.42, 0.26, 0.32), skin, 0, 0, 9, 16).ball(Vector3(-0.16, 0.36, 0), Vector3(0.28, 0.2, 0.24), skin.lightened(0.05))
+		for z: float in [-1.0, 1.0]:
+			b.bar(Vector3(0.18, 0.22, z * 0.2), Vector3(0.5, 0.26, z * 0.12), 0.12, skin, 0, 0, 9, 0.07).ball(Vector3(0.56, 0.27, z * 0.12), Vector3.ONE * 0.08, Color("f8f0e0"))
+			b.ball(Vector3(-0.08, 0.26, z * 0.33), Vector3(0.18, 0.09, 0.1), dark)
+		c.set_meta(key, Scenery.alone(c, Kit.show(b.done()), Vector2(140, 110), {"tilt": 58.0}))
 	c.draw_set_transform(p, spin, Vector2.ONE * big)
-	for q: float in [-1.0, 1.0]:
-		c.draw_line(Vector2(14, 13 * q), Vector2(40, 9 * q), dark, 14)
-		c.draw_line(Vector2(14, 13 * q), Vector2(40, 9 * q), skin, 11)
-		c.draw_circle(Vector2(43, 9 * q), 6, Color("f8f0e0") if done else skin)
-		c.draw_circle(Vector2(-6, 23 * q), 9, dark) # his wings
-		c.draw_circle(Vector2(-6, 22 * q), 7.5, skin)
-	var body := PackedVector2Array()
-	for i in 24:
-		var a := i * TAU / 24.0
-		body.append(Vector2(cos(a) * 30.0 - 4.0, sin(a) * (24.0 - cos(a) * 5.0)))
-	c.draw_colored_polygon(body, skin)
-	body.append(body[0])
-	c.draw_polyline(body, dark, 2.0)
-	if done:
-		c.draw_line(Vector2(-26, 0), Vector2(12, 0), dark, 2.0)
-		c.draw_circle(Vector2(-10, -9), 5, Color("e8a85a"))
-	else:
-		for i in 4: # the net
-			c.draw_line(Vector2(-27 + i * 12, -13), Vector2(-15 + i * 12, 13), Color("e07a4a"), 1.5)
-			c.draw_line(Vector2(-27 + i * 12, 13), Vector2(-15 + i * 12, -13), Color("e07a4a"), 1.5)
-		c.draw_rect(Rect2(-13, -8, 18, 16), Color("d83a30"))
-		c.draw_rect(Rect2(-10, -3, 12, 3), Color.WHITE)
-	c.draw_line(Vector2(31, -15), Vector2(31, 15), Color("d83a30") if not done else Color("f4e8d0"), 4)
+	(c.get_meta(key) as Scenery).stand(c, Vector2(0, 14))
 	c.draw_set_transform(Vector2.ZERO)
+
 
 
 # ================================================================ a form for it
@@ -329,23 +315,34 @@ class Slide extends Turns.Desk:
 		Sound.play("thump" if right else "clunk", -3.0)
 		rest = 2.6
 
+	var lot: Scenery
+	var cage: Scenery
+
+	func _lot() -> void:
+		lot = Scenery.new(self, Vector2(848, 376), 0, {"tilt": 62.0})
+		lot.ground(Looker.ground(Color("5c5e66"), 0.5), 7, 2.0)
+		for i in 6: for y: float in [31.0, 345.0]: lot.m.box(lot.floor_at(90 + i * 110, y) + Vector3(0, 0.02, 0), Vector3(0.06, 0.03, 0.94), Color("d8d4c4")) # where the cars go
+		for i in 9: lot.m.cyl(lot.floor_at(60 + i * 92, 110 + (i * 67) % 160), 0.7, 0.7, 0.03, Color("8a9cac"), 19, 0, 16) # it's wet
+		for q: Array in [[145, 4, "8a3a34"], [475, 2, "4a6a8a"], [255, 420, "c8b070"], [585, 424, "5a7a5a"]]: lot.prop("car", q[0], q[1], {"c": q[2]}, 0.0, 0.8)
+		cage = Scenery.new(self, Vector2(200, 200), 100, {"tilt": 58.0, "clear": true}) # a shopping cart, on its side
+		var z := (MOUTH + 10.0) / 75.0 / sin(deg_to_rad(58.0))
+		var wire := Color("c8ccd4")
+		for h: float in [0.0, 0.34, 0.68]:
+			for q: float in [-1.0, 1.0]: cage.m.bar(Vector3(-0.96, h, q * z * 1.08), Vector3(0.3, h, q * z * 0.96), 0.025, wire)
+			cage.m.bar(Vector3(0.3, h, -z * 0.96), Vector3(0.3, h, z * 0.96), 0.025, wire)
+		for i in 5: cage.m.bar(Vector3(-0.9 + i * 0.29, 0.68, -z), Vector3(-0.9 + i * 0.29, 0.68, z), 0.016, wire).bar(Vector3(-0.9 + i * 0.29, 0, -z), Vector3(-0.9 + i * 0.29, 0.68, -z), 0.016, wire).bar(Vector3(-0.9 + i * 0.29, 0, z), Vector3(-0.9 + i * 0.29, 0.68, z), 0.016, wire)
+		cage.m.bar(Vector3(0.52, 0.5, -z * 0.8), Vector3(0.52, 0.5, z * 0.8), 0.06, Color("c83a30")).bar(Vector3(0.3, 0.34, -z * 0.8), Vector3(0.52, 0.5, -z * 0.8), 0.03, wire).bar(Vector3(0.3, 0.34, z * 0.8), Vector3(0.52, 0.5, z * 0.8), 0.03, wire)
+		for q: float in [-1.0, 1.0]: cage.m.ball(Vector3(-0.7, 0.4, q * z * 1.14), Vector3(0.09, 0.09, 0.05), Color("26262a"))
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "Hold %s: sweep, and he goes farther     %s: up and down     %d of 3" % [Controls.key("use"), Controls.key("move"), mini(on + 1, 3)])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("54565e"))
-		for i in 6: draw_line(r.position + Vector2(90 + i * 110, 0), r.position + Vector2(90 + i * 110, 62), Color("d8d4c4"), 4) # where the cars go
-		for i in 6: draw_line(r.position + Vector2(90 + i * 110, 314), r.position + Vector2(90 + i * 110, 376), Color("d8d4c4"), 4)
-		for i in 9: # it's wet
-			draw_set_transform(r.position + Vector2(60 + i * 92, 110 + (i * 67) % 160), 0.0, Vector2(2.6, 0.7))
-			draw_circle(Vector2.ZERO, 24, Color(0.72, 0.84, 0.92, 0.22))
-			draw_set_transform(Vector2.ZERO)
+		if lot == null: _lot()
+		lot.show(self, r.position)
 		var mid := r.position.y + 188.0
 		var c := Vector2(area.position.x + 16 + GOAL, mid)
-		for q: float in [-1.0, 1.0]: draw_line(c + Vector2(-34, q * (MOUTH + 14)), c + Vector2(62, q * (MOUTH + 6)), Color("c8ccd4"), 7)
-		draw_line(c + Vector2(62, -MOUTH - 6), c + Vector2(62, MOUTH + 6), Color("c8ccd4"), 7)
-		for i in 4: draw_line(c + Vector2(-14 + i * 22, -MOUTH - 10), c + Vector2(-14 + i * 22, MOUTH + 10), Color("c8ccd4", 0.45), 2)
-		draw_line(c + Vector2(76, -MOUTH), c + Vector2(76, MOUTH), Color("c83a30"), 9)
 		for i in in_: if not (shut and i == in_ - 1): RoastLine.bird(self, c + Vector2(34, -24 + i * 26), 0.6, i * 0.9)
+		cage.show(self, c + Vector2(-60, -96))
 		if on < 3 and not done or shut:
 			var p := Vector2(area.position.x + 16 + x_, mid + y_)
 			draw_set_transform(p + Vector2(5, 18), 0.0, Vector2(1.5, 0.5))
@@ -359,15 +356,16 @@ class Slide extends Turns.Desk:
 		var up := -1.0 if y_ > 0.0 else 1.0 # whichever side there's room
 		var me := p + Vector2(74, 78 * up)
 		var brush := p + Vector2(52 + (sin(t * 26.0) * 13.0 if sweep else 0.0), 8.0 * up)
-		var leg := sin(t * 13.0) * 9.0 if v > 8.0 else 0.0
-		draw_line(me + Vector2(leg, 4), me + Vector2(leg, 4) + Vector2(0, 14), Color("4a4a58"), 10)
-		draw_line(me + Vector2(-leg, 4), me + Vector2(-leg, 4) + Vector2(0, 14), Color("4a4a58"), 10)
-		draw_circle(me, 20, Color("8a7a5a"))
-		draw_line(me + Vector2(-6, -4 * up), brush, Color("c8a060"), 5)
-		draw_rect(Rect2(brush - Vector2(7, 14), Vector2(14, 28)), Color("e8c85a"))
-		draw_circle(me + Vector2(0, -10), 19, Color("3a322c")) # a hat, from above
-		draw_circle(me + Vector2(0, -12), 11, Color("4a4038"))
+		if up > 0.0: _broom(me, brush)
+		Dolls.draw(self, "Norb", me + Vector2(8, 44 if up > 0.0 else 30), 0.72, {"face": -1.0, "walk": 1.4 if v > 8.0 else 0.0, "left": me + Vector2(-14, -4), "right": me + Vector2(2, -14)})
+		if up < 0.0: _broom(me, brush)
 		if sweep: for i in 3: draw_circle(brush + Vector2(-8 + i * 9, sin(t * 20.0 + i * 2.0) * 16.0), 3, Color(0.85, 0.93, 1.0, 0.7))
+
+	func _broom(me: Vector2, brush: Vector2) -> void:
+		draw_line(me + Vector2(-2, -12), brush, Color("c8a060"), 5)
+		draw_line(brush - Vector2(0, 13), brush + Vector2(0, 13), Color("e8c85a"), 13)
+		for i in 4: draw_line(brush + Vector2(-6, -10 + i * 7), brush + Vector2(6, -10 + i * 7), Color("b8943a"), 1.5)
+
 
 
 # ================================================================ go ahead, caller

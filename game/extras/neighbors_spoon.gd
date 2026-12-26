@@ -103,43 +103,48 @@ class Rounds extends Mini:
 				clock = 1.2
 				Sound.play("thump", -4.0)
 
+	var places: Array[Scenery] = []
+	var him := {}
+	var bin_: Scenery
+
+	func _place(c: Color) -> void:
+		var s := Scenery.new(self, Vector2(876, 372), 304, {"sky": Color("10142a"), "night": true, "dim": 0.75})
+		s.ground(Color("3a5a40") if not Looker.white() else Color("8a98b0"), 6, 8.0)
+		for i in 7: s.prop("pine", 10 + i * 72, 290 - (i * 7) % 12, {}, i * 50.0, 0.5 + (i % 3) * 0.08)
+		s.m.ball(s.far_at(170, 160, 7.5), Vector3(0.32, 0.32, 0.05), Color("e8e4c8"), 0, 1.4)
+		s.m.box(s.wall_at(673, 150, 0.2) - Vector3(0, 0, 0.3), Vector3(5.42, 4.9, 1.0), c.lightened(0.25), 9)
+		s.panel(Rect2(565, 103, 194, 194), Color("e8e0d0"), 0, 0.46).panel(Rect2(574, 112, 176, 176), Color("ffdf9a"), 0, 0.48, 0.9).panel(Rect2(556, 294, 212, 14), Color("e8e0d0"), 0, 0.6)
+		for i in 4: s.prop("bush", 500 + i * 110, 350, {}, i * 60.0, 0.7)
+		places.append(s)
+		if bin_ == null: bin_ = Scenery.alone(self, Kit.prop("bin"), Vector2(130, 90), {"night": true})
+
 	func _draw() -> void:
 		frame("THE SPOON MAN", "Hold %s to go deeper. Let go, and you sound like you." % Controls.key("use"))
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 372))
-		draw_rect(r, Color("10142a"))
+		if him.is_empty(): him = Dolls.him_without(["print"]).merged({"top": "0c0d14", "dress": "0a0b12"}, true)
+		if places.is_empty(): for q_: Array in HOUSES: _place(Color(q_[1]))
+		places[house].show(self, r.position)
 		for i in 26: draw_circle(r.position + Vector2(Looker.speck(i).x * 400.0 + 60, Looker.speck(i).y * 170.0 + 8), 1.4, Color(1, 1, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
-		draw_circle(r.position + Vector2(170, 160), 24, Color("e8e4c8"))
-		draw_rect(Rect2(r.position + Vector2(0, 312), Vector2(876, 60)), Color("1a2a1e"))
-		# the house, and who's at the window
 		var q: Array = HOUSES[house]
-		var wall := Rect2(r.position + Vector2(470, 0), Vector2(406, 320))
-		draw_rect(wall, Color(q[1]))
-		for i in 14: draw_line(wall.position + Vector2(0, i * 23), wall.position + Vector2(406, i * 23), Color(q[1]).darkened(0.18), 2)
 		var win := Rect2(r.position + Vector2(574, 112), Vector2(176, 176))
-		draw_rect(win.grow(9), Color("e8e0d0"))
-		draw_rect(win, Color("ffdf9a"))
-		CandleGames.face(self, q[0], win.grow(-6))
+		Dolls.bust(self, q[0], win.position + Vector2(88, 84), 32.0, {"face": -0.6, "clip": win, "talk": phase == "answer", "gaze": Vector2(-0.4, 0)})
 		draw_line(win.position + Vector2(0, 88), win.position + Vector2(176, 88), Color(0.91, 0.88, 0.82, 0.4), 4)
-		draw_rect(Rect2(win.position + Vector2(-16, 184), Vector2(208, 12)), Color("e8e0d0"))
 		# the man himself
 		var x := 352.0
 		if phase == "come": x -= maxf(0.0, clock) * 190.0
 		elif phase == "go": x -= (1.5 - clock) * 190.0
 		var f := r.position + Vector2(x, 318 - absf(sin(t * 9.0)) * (5.0 if phase in ["come", "go"] else 0.0))
-		var black := Color("05060a")
-		draw_colored_polygon(PackedVector2Array([f + Vector2(-30, -138), f + Vector2(30, -138), f + Vector2(52, 0), f + Vector2(-52, 0)]), black)
-		draw_circle(f + Vector2(0, -156), 27, black)
-		draw_colored_polygon(PackedVector2Array([f + Vector2(-46, -174), f + Vector2(46, -174), f + Vector2(42, -166), f + Vector2(-42, -166)]), black)
-		draw_colored_polygon(PackedVector2Array([f + Vector2(-26, -174), f + Vector2(-20, -206), f + Vector2(20, -206), f + Vector2(26, -174)]), black)
-		draw_rect(Rect2(f + Vector2(-32, -150), Vector2(64, 22)), Color("5a2430"))
-		draw_rect(Rect2(f + Vector2(-34 + sin(t * 3.0) * 2.0, -132), Vector2(16, 48)), Color("5a2430"))
-		for sx: float in [2.0, 17.0]: draw_circle(f + Vector2(sx, -160), 3.0, Color("e8f0ff"))
-		draw_line(f + Vector2(36, -78), f + Vector2(64, -104), black, 13.0)
-		draw_line(f + Vector2(64, -104), f + Vector2(72, -126), Color("d8dce4"), 4.0) # he's brought his own
-		draw_circle(f + Vector2(74, -132), 7, Color("d8dce4"))
+		Dolls.draw(self, him, f, 1.42, {"face": 1.0, "right": f + Vector2(68, -108)})
+		draw_colored_polygon(PackedVector2Array([f + Vector2(-20, -166), f + Vector2(30, -164), f + Vector2(28, -142), f + Vector2(-22, -140)]), Color("6a2a38")) # and a scarf, up to here
+		draw_colored_polygon(PackedVector2Array([f + Vector2(-22, -148), f + Vector2(-8, -148), f + Vector2(-14 + sin(t * 3.0) * 3.0, -92), f + Vector2(-28 + sin(t * 3.0) * 3.0, -92)]), Color("5a2430"))
+		draw_line(f + Vector2(66, -104), f + Vector2(74, -132), Color("d8dce4"), 5.0) # he's brought his own
+		draw_circle(f + Vector2(76, -138), 8, Color("d8dce4"))
 		for k in 2: # the Sheriff's trash cans
-			if house == 0: draw_rect(Rect2(r.position + Vector2(146 + k * 46 + (12 if phase == "go" else 0), 276 + (18 if phase == "go" else 0)), Vector2(50, 24) if phase == "go" else Vector2(36, 44)), Color("7a8288"))
+			if house == 0:
+				draw_set_transform(r.position + Vector2(164 + k * 48, 322), PI / 2.0 if phase == "go" else 0.0)
+				bin_.stand(self, Vector2(0, 12 if phase == "go" else 0))
+				draw_set_transform(Vector2.ZERO)
 		# how he sounds
 		var v := Rect2(r.position + Vector2(22, 44), Vector2(30, 262))
 		draw_rect(v.grow(3), Color(0, 0, 0, 0.7))
