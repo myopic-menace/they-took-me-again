@@ -664,8 +664,7 @@ class Press extends Mini:
 		for i in 7: # the crowd, from where he's standing
 			var c := r.position + Vector2(470 + i * 58, 196 + (i % 2) * 16)
 			var hop := absf(sin(t * 9.0 + i)) * 9.0 if said >= 0 and said != 3 else 0.0
-			draw_rect(Rect2(c + Vector2(-20, 22 - hop), Vector2(40, 70)), [Color("8a4a5a"), Color("4a6a8a"), Color("6a6a3a"), Color("7a5a3a"), Color("4a7a5a"), Color("8a7a4a"), Color("5a4a7a")][i])
-			draw_circle(c + Vector2(0, 6 - hop), 17, [Color("e8c0a0"), Color("c89070"), Color("8a5c40")][i % 3])
+			Dolls.draw(self, ["Wanda", "Gus", "Mrs. Hendershot", "Kiran", "Ms. Quill", "Hank", "Dot"][i], c + Vector2(0, 88 - hop), 0.92, {"face": -1.0, "walk": 0.0, "pose": "cheer" if said >= 0 and said != 3 else "stand"})
 			if i % 3 == 0: draw_circle(c + Vector2(-26, 30 - hop), 6, Color("1a1a1e"))
 		Flock.head(self, r.position + Vector2(130, 130), 1.35, 1.0, 1.0 if said in [0, 1, 2] and wait > 2.3 else 0.0)
 		draw_rect(Rect2(r.position + Vector2(40, 262), Vector2(230, 78)), Color("5a3a26"))

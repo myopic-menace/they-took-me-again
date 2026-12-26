@@ -768,21 +768,9 @@ class After extends Mini:
 		middle(at + Vector2(0, 2), w, 23, UI.TEXT, Kit.bold)
 
 	func _guard(at: Vector2, k: float) -> void:
-		var skin := Color("7aa88c")
-		draw_set_transform(at, 0.0, Vector2(k, k))
-		for z: float in [-1.0, 1.0]: draw_line(Vector2(z * 18, -4), Vector2(z * 16, -46), skin.darkened(0.3), 20)
-		draw_circle(Vector2(0, -78), 46, skin.darkened(0.08)); draw_rect(Rect2(-46, -66, 92, 14), Color("3a3430")); draw_rect(Rect2(-9, -68, 18, 18), Color("d8b040"))
-		for z: float in [-1.0, 1.0]: draw_line(Vector2(z * 42, -96), Vector2(z * 62, -56 + sin(t * 6.0) * 4), skin, 13)
-		draw_circle(Vector2(0, -146), 40, skin); draw_circle(Vector2(0, -150), 22, Color("f4f0e0")); draw_circle(Vector2(-gx * 7.0 if calm < 0.3 else 0.0, -148), 10, Color("201820"))
-		draw_arc(Vector2(0, -128), 12, 0.2, PI - 0.2, 12, Color("2a3a30"), 4)
-		draw_set_transform(Vector2.ZERO)
+		Dolls.draw(self, "Guard", at, 1.42 * k, {"turn": 0.0, "walk": 0.0 if gone <= 0.0 else 1.4, "gaze": Vector2(-gx * 0.7 if calm < 0.3 else 0.001, 0.12)})
 
-	func _norb(at: Vector2) -> void:
-		var coat := Color("26262e")
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-78, 0), at + Vector2(-56, -110), at + Vector2(56, -110), at + Vector2(78, 0)]), coat)
-		draw_line(at + Vector2(0, -100), at + Vector2(0, 0), Color("1a1a20"), 3)
-		draw_circle(at + Vector2(0, -124), 34, Color("6a3e22")); draw_line(at + Vector2(0, -112), at + Vector2(3, -66), Color("6a3e22"), 15)
-		if not Worn.on(self, at + Vector2(0, -138), 120): draw_colored_polygon(PackedVector2Array([at + Vector2(-60, -138), at + Vector2(60, -138), at + Vector2(48, -148), at + Vector2(-48, -148)]), Color("16161a")); draw_rect(Rect2(at + Vector2(-34, -182), Vector2(68, 38)), Color("1e1e24")); draw_rect(Rect2(at + Vector2(-34, -156), Vector2(68, 10)), Color("4a2a5a"))
+	func _norb(at: Vector2) -> void: Dolls.bust(self, "Norb", at + Vector2(0, -112), 38.0, {"turn": 180.0, "clip": Rect2(area.position + Vector2(40, 62), Vector2(800, 410))})
 
 
 static func play(which: String) -> Mini:

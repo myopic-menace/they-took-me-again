@@ -39,8 +39,8 @@ static func stay(who: Person, at: Vector3, turn: float, pose: String, home: Arra
 
 
 ## Norb from the side, or the front, it's hard to tell. `foot` is where he stands and `tip` how far he's gone over.
-static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0, k := 1.25) -> void:
-	Dolls.draw(on, "Norb", foot, k * 0.92, {"tip": tip, "lids": 0.0 if shut else -1.0, "lift": clampf(arms, 0.0, 1.0), "turn": 14.0})
+static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0, k := 1.25, o := {}) -> void:
+	Dolls.draw(on, "Norb", foot, k * 0.92, {"tip": tip, "lids": 0.0 if shut else -1.0, "lift": clampf(arms, 0.0, 1.0), "turn": 14.0}.merged(o))
 
 
 ## What he makes of two clues that don't go together, before he works it out and after. He's nearly right about a good many.
@@ -395,25 +395,10 @@ class Fall extends Mini:
 		_done(false)
 
 	func _plorb(c: Vector2) -> void:
-		var skin := Color("a48cc4")
-		var off := fall > 0.0 and rest <= 0.0 and (n == 1 and fall > 1.4 and fall < 3.5)
-		var back := -9.0 if off else 0.0
-		for q: float in [-1.0, 1.0]: draw_line(c + Vector2(q * 15, -40), c + Vector2(q * 18, 0), skin.darkened(0.25), 14)
-		Net.Pic._oval(self, c + Vector2(0, -88), Vector2(38, 60), skin.darkened(0.12))
-		draw_colored_polygon([c + Vector2(-6, -126), c + Vector2(6, -126), c + Vector2(9, -78), c + Vector2(0, -68), c + Vector2(-9, -78)], Color("c84a42"))
-		var h := c + Vector2(back, -166)
-		draw_circle(h, 34, skin)
-		for q: float in [-1.0, 1.0]:
-			var e := h + Vector2(q * 19, -44 + absf(back) * 0.5)
-			draw_line(h + Vector2(q * 12, -18), e, skin, 11)
-			draw_circle(e, 16, Color("f2efe6"))
-			if off: draw_line(e + Vector2(-13, 0), e + Vector2(13, 0), skin.darkened(0.4), 5)
-			else: draw_circle(e + Vector2(-5, 3), 6, Color("2a221e"))
-		if off: draw_circle(h + Vector2(-8, 14), 9, Color("4a2a4a"))
-		else: draw_arc(h + Vector2(-6, 6), 13, 0.4, PI - 0.4, 12, Color("4a2a4a"), 4)
+		var off := fall > 0.0 and rest <= 0.0 and (n == 1 and fall > 1.4 and fall < 3.5) # that's a wink, or a sneeze
 		var up := 26.0 if off else 0.0
-		for q: float in [-124.0, -96.0]: draw_line(c + Vector2(-26, q), c + Vector2(-104 + up * 2.4, q + 28 - up * 2.0), skin, 13)
-		for i in 3: draw_line(c + Vector2(-102 + up * 2.4, -84 - up * 2.0), c + Vector2(-118 + up * 2.4, -98 + i * 12 - up * 2.0), skin.lightened(0.1), 6)
+		Dolls.draw(self, "Plorb", c, 1.35, {"face": -1.0, "turn": 24.0, "left": c + Vector2(-118 + up * 2.4, -98 - up * 2.0), "right": c + Vector2(-104 + up * 2.4, -72 - up * 2.0),
+			"lids": 0.1 if off else -1.0, "gape": 1.0 if off else -1.0, "nod": -0.2 if off else 0.0})
 
 	func _draw() -> void:
 		var use := Controls.key("use")
@@ -430,8 +415,7 @@ class Fall extends Mini:
 		var shut := n == 2 and rest <= 0.0
 		var up := smoothstep(2.3, 1.9, rest) if rest > 0.0 and good else 0.0 # scooped
 		if up > 0.0 and n == 2: Net.Pic._oval(self, foot + Vector2(150, -76), Vector2(44, 20) * up, Color("f0ecdc")) # the pillow
-		FirstGames.norb(self, foot + Vector2(34, -70) * up, tip + up * 0.3, shut, clampf(fall * 0.4, 0.0, 1.0) if fall > 0.0 else 0.0)
-		if fall < 0.0 and rest <= 0.0: draw_line(foot + Vector2(-46 + lean * 14, -60 - lean * 8), foot + Vector2(-86, -80), Color("ecc4aa"), 8) # his hand on it
+		FirstGames.norb(self, foot + Vector2(34, -70) * up, tip + up * 0.3, shut, clampf(fall * 0.4, 0.0, 1.0) if fall > 0.0 else 0.0, 1.25, {"left": foot + Vector2(-80 + lean * 24, -78)} if fall < 0.0 and rest <= 0.0 else {}) # one hand on the table
 		if shut and fall >= 0.0: draw_rect(r, Color(0.02, 0.02, 0.05, minf(0.97, fall * 2.4))) # they're shut
 		draw_rect(r, UI.LINE, false, 2)
 		text(r.position + Vector2(18, 32), ROUNDS[n][0], 22, UI.AMBER, Kit.bold)
@@ -812,16 +796,14 @@ class Stories extends Mini:
 		draw_set_transform(tv.position + Vector2(165, 226))
 		if gripped(): # two of them, very close to the camera
 			for q: Array in [[-70.0, "e0b090", "2a2422", "f4f6f6", "Dr. Lance"], [70.0, "e8c0a8", "b05a3a", "f0c8d8", "Nurse Vivian"]]:
-				var lit: float = 0.0 if SHOW[n][0] == q[4] else 0.35
-				var bob := sin(t * 11.0) * 2.0 if lit == 0.0 else 0.0
-				draw_rect(Rect2(q[0] - 46, -58, 92, 58), Color(q[3]).darkened(lit))
-				draw_circle(Vector2(q[0], -92 + bob), 38, Color(q[1]).darkened(lit))
-				draw_colored_polygon([Vector2(q[0] - 40, -96 + bob), Vector2(q[0] - 30, -134 + bob), Vector2(q[0] + 30, -134 + bob), Vector2(q[0] + 40, -96 + bob), Vector2(q[0] + 20, -112 + bob), Vector2(q[0] - 20, -112 + bob)], Color(q[2]).darkened(lit))
-				for e: float in [-13.0, 13.0]: draw_circle(Vector2(q[0] + e, -92 + bob), 4, Color.BLACK)
-				if q[4] == "Dr. Lance": draw_rect(Rect2(q[0] - 26, -84 + bob, 52, 24), Color("8ad8e8").darkened(lit))
-				else: draw_rect(Rect2(q[0] - 18, -146 + bob, 36, 14), Color("f8f0f0").darkened(lit))
+				var on: bool = SHOW[n][0] == q[4]
+				var look := {"skin": q[1], "hair": q[2], "hair_style": "short" if q[0] < 0.0 else "waves", "top": q[3]}
+				Dolls.bust(self, look, Vector2(q[0], -92), 36.0, {"face": -signf(q[0]), "turn": 16.0, "talk": on, "tint": Color.WHITE if on else Color(0.62, 0.62, 0.68), "clip": Rect2(-165, -226, 330, 226)})
+				if q[0] < 0.0: draw_rect(Rect2(q[0] - 24, -88, 58, 24), Color("8ad8e8").darkened(0.0 if on else 0.35)) # he doesn't take it off for love, either
 		elif SHOW[n][0] == "Dr. Lance": # just him, looking for it
-			draw_circle(Vector2(sin(t * 3.0) * 60.0, -92), 42, Color("e0b090")); draw_rect(Rect2(sin(t * 3.0) * 60.0 - 28, -84, 56, 26), Color("8ad8e8")); draw_rect(Rect2(sin(t * 3.0) * 60.0 - 40, -136, 80, 22), Color("2a2422"))
+			var x := sin(t * 3.0) * 60.0
+			Dolls.bust(self, {"skin": "e0b090", "hair": "2a2422", "hair_style": "short", "top": "f4f6f6"}, Vector2(x, -92), 38.0, {"turn": 0.0, "gaze": Vector2(cos(t * 3.0) * 0.6, 0.3), "clip": Rect2(-165, -226, 330, 226)})
+			draw_rect(Rect2(x - 27 + cos(t * 3.0) * 8.0, -84, 54, 25), Color("8ad8e8"))
 		else:
 			for i in 10: draw_line(Vector2(0, -110), Vector2(0, -110) + Vector2.from_angle(i * TAU / 10.0 + t * 0.6) * 100.0, Color(1, 1, 1, 0.3), 12)
 			draw_rect(Rect2(-56, -140, 112, 66), Color("f8f4e8")); draw_rect(Rect2(-56, -140, 112, 18), Color("d8584a"))
@@ -831,25 +813,10 @@ class Stories extends Mini:
 		# the chair, and her in it, from the side
 		var c := r.position + Vector2(640, 320)
 		var lean := move_toward(0.0, 1.0, 1.0) * (18.0 if watch else -6.0)
-		draw_rect(Rect2(c + Vector2(20, -190), Vector2(70, 190)), Color("8a5a62"))
+		draw_rect(Rect2(c + Vector2(20, -206), Vector2(70, 206)), Color("8a5a62"))
 		draw_rect(Rect2(c + Vector2(-90, -78), Vector2(150, 78)), Color("8a5a62").lightened(0.06))
-		var h := c + Vector2(-20 - lean, -176)
-		draw_colored_polygon([h + Vector2(-26, 32), h + Vector2(30, 32), c + Vector2(48, -60), c + Vector2(-60, -60)], Color("b4687c"))
-		draw_circle(h, 36, Color("e6b498"))
-		draw_arc(h, 32, PI + 0.1, TAU + 0.3, 24, Color("a8a29c"), 14)
-		for i in 6: # her curlers
-			var q := h + Vector2.from_angle(PI + 0.25 + i * 0.55) * 38.0
-			draw_circle(q, 12, Color("e88aa8") if i % 2 else Color("8ac0d8"))
-			draw_circle(q, 5, Color("a86080") if i % 2 else Color("5a8aa0"))
-		if watch: # one eye, and it's all television
-			draw_circle(h + Vector2(-20, -2), 9, Color.WHITE); draw_circle(h + Vector2(-24, -2), 4, Color.BLACK)
-			draw_circle(h + Vector2(-26, 17), 5, Color("8a3a3a"))
-		else:
-			for q: float in [-13.0, 11.0]:
-				draw_circle(h + Vector2(q, -2), 8, Color.WHITE)
-				draw_circle(h + Vector2(q + (3.0 if busted > 0.0 else sin(t * 4.0) * 4.0), 0), 4, Color.BLACK)
-			draw_line(h + Vector2(-9, 17), h + Vector2(8, 17), Color("8a3a3a"), 4)
-		for q: float in [-13.0, 11.0]: draw_circle(h + Vector2(q, -2), 12, Color("a8527a"), false, 3)
+		Dolls.draw(self, "Mom", c + Vector2(4, 6), 2.25, {"pose": "sit", "face": -1.0, "turn": 62.0, "bend": Vector3(lean * 0.012, 0, 0), "left": c + Vector2(-70, -100), "walk": 0.0,
+			"gaze": Vector2(-0.1, 0.0) if watch else Vector2(0.85 + (0.0 if busted > 0.0 else sin(t * 4.0) * 0.2), 0.12), "gape": 0.25 if watch else -1.0, "talk": busted > 0.0})
 		draw_rect(Rect2(c + Vector2(-96, -96), Vector2(120, 22)), Color("8a5a62").lightened(0.14)) # the arm of it
 		var rem := c + Vector2(-78, -116)
 		draw_rect(Rect2(rem, Vector2(84, 20)), Color("2a2a30"))
@@ -861,8 +828,7 @@ class Stories extends Mini:
 			draw_line(c + Vector2(110, 20), rem + Vector2(76, 26), Color("2b2a30"), 20)
 			draw_circle(rem + Vector2(72, 22 + sin(t * 20.0) * 2.0), 13, Color("ecc4aa"))
 		var hat := c + Vector2(150, 4 - (18.0 if held() and let else 0.0)) # somebody's hat, behind the chair
-		Net.Pic._oval(self, hat, Vector2(38, 7), Color("26242a"))
-		draw_rect(Rect2(hat + Vector2(-20, -24), Vector2(40, 24)), Color("26242a"))
+		Dolls.bust(self, "Norb", hat + Vector2(0, 22), 21.0, {"face": -1.0, "turn": 30.0, "lids": 1.0, "clip": Rect2(r.position, Vector2(840, 336))})
 		draw_rect(r, UI.LINE, false, 2)
 		text(r.position + Vector2(440, 34), JOBS[job], 20, UI.AMBER, Kit.bold)
 		bar(r.position + Vector2(440, 44), 260, k, UI.GREEN)
@@ -1559,15 +1525,7 @@ class Cupboards extends Mini:
 		if -1 in dishes: _dish(a + Vector2(x_of(pick) - 40, 330))
 		# him
 		var m := a + Vector2(him + 40, 360)
-		var skin := Color("6a5a8a")
-		draw_colored_polygon([m + Vector2(-20, -128), m + Vector2(20, -128), m + Vector2(30, 0), m + Vector2(-30, 0)], skin.darkened(0.15))
-		draw_line(m + Vector2(-18, -124), m + Vector2(20, -44), Color("8a2f36"), 11)
-		draw_rect(Rect2(m + Vector2(-3, -122), Vector2(7, 50)), Color("1e1a24"))
-		draw_circle(m + Vector2(0, -150), 24, skin)
-		for q in 3:
-			var e := m + Vector2(-20 + q * 20, -186 - (8 if q == 1 else 0))
-			draw_line(m + Vector2(-8 + q * 8, -166), e, skin, 7); draw_circle(e, 10, Color("f2efe6")); draw_circle(e + Vector2(clampf((x_of(goes) - him) * 0.03, -4, 4) if clock > 0.86 else sin(t * 2.0 + q) * 3.0, 1), 4, Color.BLACK)
-		draw_line(m + Vector2(-8, -139), m + Vector2(8, -139), Color("2a2036"), 3)
+		Dolls.draw(self, "The Auditor", m, 1.0, {"walk": 0.0, "gaze": Vector2(clampf((x_of(goes) - him) * 0.01, -0.9, 0.9) if clock > 0.86 else sin(t * 2.0) * 0.6, 0.05), "right": m + Vector2(28, -74)})
 		draw_rect(Rect2(m + Vector2(24, -96), Vector2(26, 34)), Color("d8b070")); draw_rect(Rect2(m + Vector2(27, -90), Vector2(20, 25)), Color("f4f0e4"))
 		for i in 5: # over everybody, so they can always be read
 			draw_rect(Rect2(a + Vector2(x_of(i) - (82 if Settings.large else 72), 244), Vector2(164 if Settings.large else 144, 24)), Color(0.1, 0.09, 0.11, 0.82))
@@ -2384,20 +2342,8 @@ class Form12 extends Mini:
 				text(b.position + Vector2(36, 26), FORM[r][2][q], 25, ink, Kit.hand)
 		# the receptionist, behind the desk
 		var c := a + Vector2(730, 226)
-		var skin := Color("b890b8")
 		var up := show_ > 0.0 and show_ < 3.0
-		draw_rect(Rect2(c + Vector2(-60, 76), Vector2(120, 60)), Color("5ac0b0"))
-		draw_line(c + Vector2(0, 50), c + Vector2(0, 90), skin, 26)
-		Net.Pic._oval(self, c, Vector2(74, 66), skin)
-		for q in 5: draw_circle(c + Vector2(-46 + q * 23, -30 + absf(q - 2) * 8), 5, Color("8a5a90"))
-		for q: float in [-1.0, 1.0]: # two eyes, on stalks, like the one at the desk
-			var e := c + Vector2(q * 34, -96)
-			draw_line(c + Vector2(q * 22, -44), e, skin, 12)
-			draw_circle(e, 21, Color("f2efe6"))
-			if fmod(t, 3.4) < 0.12: draw_circle(e, 21, skin.darkened(0.12))
-			else: draw_circle(e + Vector2(0.0 if up else -8.0, 2.0 if up else 8.0), 9, Color("2a221e"))
-		if up and fmod(t, 0.28) < 0.15: Net.Pic._oval(self, c + Vector2(0, 36), Vector2(13, 8), Color("4a2a4a"))
-		else: draw_line(c + Vector2(-13, 36), c + Vector2(13, 36), Color("4a2a4a"), 4)
+		Dolls.bust(self, "Vleem", c + Vector2(0, 34), 46.0, {"turn": -14.0, "talk": up, "gaze": Vector2(0.0, 0.01) if up else Vector2(-0.35, 0.3), "clip": Rect2(a + Vector2(609, 60), Vector2(251, 366))})
 		draw_rect(Rect2(a + Vector2(620, 340), Vector2(240, 86)), Color("4a3a68")); draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))
 		middle(a + Vector2(730, 387), "NOW SERVING: 4", 19, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), UI.LINE, false, 2)

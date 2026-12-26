@@ -332,19 +332,11 @@ class Tongue extends Mini:
 		draw_rect(r, Color("8a7aa0")); draw_rect(Rect2(r.position + Vector2(0, 220), Vector2(840, 80)), Color("5a5068"))
 		draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("a89ab8")); draw_rect(Rect2(r.position + Vector2(300, 40), Vector2(240, 230)), Color("d8b050"), false, 6)
 		var c := r.position + Vector2(420, 150) + Vector2(sin(t * 41.0), cos(t * 37.0)) * maxf(0.0, urge - 0.5) * 9.0
-		draw_circle(c + Vector2(-44, 92), 30, Color("20202a")); draw_circle(c + Vector2(44, 92), 30, Color("20202a")); draw_rect(Rect2(c + Vector2(-44, 62), Vector2(88, 60)), Color("20202a")); draw_rect(Rect2(c + Vector2(-74, 92), Vector2(148, 26)), Color("20202a")); draw_rect(Rect2(r.position + Vector2(303, 268), Vector2(234, 32)), Color("5a5068"))
-		var skin := Color("f0ccb4").lerp(Color("d8344a"), clampf(urge * 0.7, 0, 1)).lerp(Color("7a8ac8"), (1.0 - air) * 0.6)
-		draw_circle(c, 58, skin); draw_rect(Rect2(c + Vector2(-46, 22), Vector2(92, 34)), Color("6a4a2c")); draw_circle(c + Vector2(0, 52), 34, Color("6a4a2c"))
-		draw_rect(Rect2(c + Vector2(-84, -42), Vector2(168, 12)), Color("23232b")); draw_rect(Rect2(c + Vector2(-52, -86), Vector2(104, 46)), Color("23232b")); draw_rect(Rect2(c + Vector2(-52, -54), Vector2(104, 10)), Color("8a2f2a"))
-		for k: float in [-1.0, 1.0]:
-			draw_circle(c + Vector2(22 * k, -10), 17, Color("101014")); draw_circle(c + Vector2(22 * k, -10), 14, Color.WHITE); draw_circle(c + Vector2(22 * k + (sin(t * 30.0) * 3.0 if urge > 0.7 else 0.0), -10), 5, Color("101014"))
-		draw_circle(c + Vector2(0, 30), 15 if cry > 0.0 else 5, Color("3a1418"))
+		var red := Color.WHITE.lerp(Color("ff8a8a"), clampf(urge * 0.8, 0, 1)).lerp(Color("9aa8f0"), (1.0 - air) * 0.6)
+		Dolls.bust(self, "Norb", c + Vector2(0, 6), 52.0, {"tint": red, "lids": 1.0, "gape": 1.0 if cry > 0.0 else 0.0, "gaze": Vector2(sin(t * 30.0) * 0.06 if urge > 0.7 else 0.001, 0.0), "clip": Rect2(r.position + Vector2(303, 43), Vector2(234, 254))})
 		for k in 3: # the visitors: eyes this way, or that way
-			var v := r.position + Vector2(100 + k * 40 if k < 2 else 726, 190 + (k % 2) * 22)
-			draw_circle(v + Vector2(0, 50), 34, Color("6a9a5a")); draw_circle(v, 30, Color("7ab06a"))
-			for e: float in [-11.0, 11.0]:
-				if look or cry > 0.0: draw_circle(v + Vector2(e, -6), 9, Color.WHITE); draw_circle(v + Vector2(e + (3 if k < 2 else -3), -6), 4, Color("101014"))
-				else: draw_line(v + Vector2(e - 6, -20), v + Vector2(e, -30), Color("5a8a4a"), 4)
+			var v := r.position + Vector2(100 + k * 60 if k < 2 else 726, 190 + (k % 2) * 22)
+			Dolls.bust(self, ["Tourist", "Other Tourist", "Little Vleem"][k], v, 24.0, {"face": 1.0 if k < 2 else -1.0, "turn": 40.0 if look or cry > 0.0 else 150.0, "clip": r})
 		draw_rect(Rect2(r.position, Vector2(840, 37)) if Settings.large else Rect2(r.position + Vector2(6, 4), Vector2(290, 30)), Color(0.05, 0.05, 0.06, 0.86))
 		text(r.position + Vector2(16, 26), "THEY'RE LOOKING." if look else "They're looking at the sign.", 20, Color("e8604a") if look else UI.GREEN, Kit.bold)
 		var line: String = SAYS[n]

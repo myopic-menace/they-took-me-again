@@ -551,12 +551,9 @@ class Dodge extends Mini:
 			get_viewport().set_input_as_handled()
 			press()
 
-	func man(at: Vector2, top: Color, skin: Color, hair: Color, up: bool) -> void:
+	func man(at: Vector2, who: Variant, up: bool) -> void:
 		Net.Pic._oval(self, at + Vector2(0, 30), Vector2(20, 6), Color(0, 0, 0, 0.3))
-		draw_rect(Rect2(at + Vector2(-10, 14), Vector2(7, 16)), Color("2a2a34")); draw_rect(Rect2(at + Vector2(3, 14), Vector2(7, 16)), Color("2a2a34"))
-		draw_rect(Rect2(at + Vector2(-13, -10), Vector2(26, 26)), top)
-		for s: float in [-1.0, 1.0]: draw_line(at + Vector2(s * 13, -6), at + Vector2(s * 20, -26 if up else 8), top, 7)
-		draw_circle(at + Vector2(0, -20), 11, skin); draw_arc(at + Vector2(0, -22), 9, PI, TAU, 10, hair, 5)
+		Dolls.draw(self, who, at + Vector2(0, 32), 0.52, {"face": 1.0 if at.x < 440.0 else -1.0, "turn": 24.0, "lift": 0.8 if up else -1.0})
 
 	func _draw() -> void:
 		frame("DODGEBALL", "%s to catch, and again to throw. Last until the bell." % Controls.key("use"))
@@ -568,14 +565,10 @@ class Dodge extends Mini:
 		draw_set_transform(o_)
 		for f: Array in foes:
 			if not f[3]: continue
-			var c: Array = {"Brad": ["f4f4f4", "f0c8a0", "f0d050"], "Steve": ["c8b48a", "e8c8a8", "4a3a2a"], "Dot": ["d85a8a", "e8b890", "8a8a92"]}[f[0]]
-			man(f[1], Color(c[0]), Color(c[1]), Color(c[2]), f[2] < 0.4)
-		man(zib, Color("8a5ad8"), Color("8ad8a0"), Color("8ad8a0"), true)
-		if fmod(hurt, 0.2) < 0.12:
-			man(me, Color("1c1a22"), Color("e8c0a0"), Color("6a4a32"), reach > 0.0 or held)
-			if hits < 3: Net.Pic.hat(self, me + Vector2(0, -27), 0.34, "trilby", Color("2c2a32"))
-			if hits < 2:
-				for q: float in [-4.5, 4.5]: draw_arc(me + Vector2(q, -19), 4, 0, TAU, 10, Color.BLACK, 1.6)
+			man(f[1], {"Brad": "Brad", "Steve": "Regular Steve", "Dot": "Dot"}[f[0]], f[2] < 0.4)
+		man(zib, "Zib", true)
+		if fmod(hurt, 0.2) < 0.12: # first the glasses go, and then the hat
+			man(me, Dolls.him_without([] if hits < 2 else ["glasses"] if hits < 3 else ["glasses", "hat"]), reach > 0.0 or held)
 		if held: draw_circle(me + Vector2(0, -44), 12, Color("c8322a"))
 		if reach > 0.0: draw_arc(me + Vector2(0, -10), 50, 0, TAU, 28, Color(0.5, 1, 0.8, 0.6), 3)
 		for b: Array in balls:

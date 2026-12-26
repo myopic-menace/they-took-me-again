@@ -920,25 +920,18 @@ class Battle extends Mini:
 			draw_rect(Rect2(c + Vector2(-20, -46), Vector2(9, 92)), w); draw_rect(Rect2(c + Vector2(-20, -44), Vector2(38, 10)), w.lightened(0.1)); draw_rect(Rect2(c + Vector2(-20, -24), Vector2(38, 8)), w.lightened(0.1)); draw_rect(Rect2(c + Vector2(-20, 4), Vector2(44, 11)), Color("b83a4a")); draw_rect(Rect2(c + Vector2(15, 14), Vector2(8, 32)), w)
 			for x: float in [-6.0, 8.0]: draw_circle(c + Vector2(x, -30), 5, Color.WHITE); draw_circle(c + Vector2(x + 1.5, -30), 2.2, Color.BLACK)
 			return
-		var tall := 1.15 if i == 0 else 0.82 if i == 1 else 1.0
-		var h := c + Vector2(0, -34 * tall)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-17, -22 * tall), c + Vector2(17, -22 * tall), c + Vector2(23, 46), c + Vector2(-23, 46)]), col)
-		draw_circle(h, 15, skin)
-		draw_circle(h + Vector2(4, -1), 2.2, Color("1a1a20")); draw_circle(h + Vector2(11, -1), 2.2, Color("1a1a20"))
+		var foot := c + Vector2(0, 47)
 		match i:
 			0:
-				draw_colored_polygon(PackedVector2Array([h + Vector2(-16, -6), h + Vector2(-6, -8), h + Vector2(-10, 34), h + Vector2(-32, 38)]), Color("c89a4a"))
-				draw_rect(Rect2(h + Vector2(-26, -14), Vector2(52, 5)), Color("2a2830")); draw_rect(Rect2(h + Vector2(-14, -29), Vector2(28, 16)), Color("2a2830")); draw_rect(Rect2(h + Vector2(-14, -17), Vector2(28, 4)), Color("8a2f36"))
-				draw_line(c + Vector2(18, 10), c + Vector2(52, -40), Color("dfe8f0"), 5); draw_line(c + Vector2(15, 0), c + Vector2(28, 8), Color("c8a040"), 5)
+				Dolls.draw(self, "The Stranger", foot, 0.86, {"face": 1.0, "right": c + Vector2(24, 4)})
+				draw_line(c + Vector2(21, 6), c + Vector2(55, -44), Color("dfe8f0"), 5); draw_line(c + Vector2(18, -4), c + Vector2(31, 4), Color("c8a040"), 5)
 			1:
-				draw_circle(h + Vector2(0, -6), 16, Color("d8d8dc")); draw_circle(h + Vector2(2, 1), 13, skin); draw_circle(h + Vector2(4, -1), 5, Color("c8a040"), false, 2); draw_circle(h + Vector2(12, -1), 5, Color("c8a040"), false, 2)
-				for x: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([h + Vector2(x * 12, -14), h + Vector2(x * 17, -6), h + Vector2(x * 28, -30)]), Color("e8e0c8"))
-				draw_line(c + Vector2(20, 34), c + Vector2(30, -34), Color("7a5432"), 6); draw_colored_polygon(PackedVector2Array([c + Vector2(28, -40), c + Vector2(56, -52), c + Vector2(52, -14), c + Vector2(26, -22)]), Color("b8c0c8"))
+				draw_line(c + Vector2(26, 38), c + Vector2(34, -34), Color("7a5432"), 6); draw_colored_polygon(PackedVector2Array([c + Vector2(32, -40), c + Vector2(60, -52), c + Vector2(56, -14), c + Vector2(30, -22)]), Color("b8c0c8"))
+				Dolls.draw(self, "Skullcrusher", foot, 0.86, {"face": 1.0, "right": c + Vector2(28, 14)})
 			2:
-				draw_rect(Rect2(h + Vector2(-13, -19), Vector2(26, 9)), Color("e0c070")); draw_rect(Rect2(c + Vector2(-1, -20), Vector2(7, 32)), Color("a83a32")); draw_rect(Rect2(c + Vector2(20, 14), Vector2(30, 21)), Color("5a3a24")); draw_rect(Rect2(c + Vector2(29, 9), Vector2(12, 6)), Color("5a3a24"), false, 3)
-			3:
-				draw_colored_polygon(PackedVector2Array([h + Vector2(-20, 14), h + Vector2(20, 14), c + Vector2(30, 46), c + Vector2(-30, 46)]), Color("1c1c26"))
-				draw_rect(Rect2(h + Vector2(-28, -13), Vector2(56, 5)), Color("a8946c")); draw_rect(Rect2(h + Vector2(-13, -30), Vector2(26, 18)), Color("a8946c")); draw_rect(Rect2(h + Vector2(-3, 5), Vector2(18, 5)), Color("7a6a5a")); draw_rect(Rect2(h + Vector2(-8, -5), Vector2(25, 7)), Color("1c1c26")); draw_circle(c + Vector2(8, 4), 6, Color("e8c040"))
+				Dolls.draw(self, "Brad, level one", foot, 0.86, {"face": 1.0, "right": c + Vector2(28, 14)})
+				draw_rect(Rect2(c + Vector2(16, 14), Vector2(30, 21)), Color("5a3a24")); draw_rect(Rect2(c + Vector2(25, 9), Vector2(12, 6)), Color("5a3a24"), false, 3)
+			3: Dolls.draw(self, "Not The Sheriff", foot, 0.86, {"face": 1.0})
 
 	func badger(c: Vector2, boss: bool) -> void:
 		draw_circle(c + Vector2(0, 40), 40, Color(0, 0, 0, 0.25)); draw_circle(c + Vector2(8, 10), 34, Color("6a6a72")); draw_circle(c + Vector2(26, 16), 26, Color("5a5a62"))
