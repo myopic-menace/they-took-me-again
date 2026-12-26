@@ -1,7 +1,6 @@
 class_name Net
 ## The whole of the internet, as it stands in Pudding Falls: pages, people to chat to, and four games.
-## A page is a list of blocks: ["h", words, color], ["p", words], ["c", words, color] (centered), ["run", words],
-## ["pic", what, height], ["a", words, where to], ["hr"]. "Where to" is another page, "play:<game>" or "do:<thing>".
+## What's on the pages, and what each of them looks like, is in websites.gd, and their pictures are in webpics.gd.
 
 const RED := Color("e05a4a")
 const MARKS := [ # his bookmarks: [page, what he calls it, from which chapter]
@@ -33,141 +32,7 @@ static func age() -> String: # how his tender's getting on
 	return "nugget" if n < 3 else "tender" if n < 8 else "drumstick" if n < 15 else "retired"
 
 
-static func page(id: String) -> Dictionary:
-	var ch := G.chapter
-	match id:
-		"marks":
-			var b := [["h", "THE INTERNET", "1a2a8a"], ["p", "By TruthHound_88. Everything on it that's worth looking at. I've checked."], ["hr"]]
-			for m: Array in MARKS:
-				if ch >= int(m[2]):
-					b.append(["a", m[1] + ("" if seen(m[0]) else "   *NEW*"), m[0]])
-			return {"url": "file:///BOOKMARKS (DO NOT DELETE, MOTHER)", "bg": "f2efe2", "b": b}
-		"home":
-			var n := 14 + int(G.looked.get("web_home", 0))
-			return {"url": "www.geoburrow.web/~truthhound88/index2_FINAL.html", "bg": "101038", "ink": "8affc8", "b": [
-				["c", "~*~ WELCOME TO THE TRUTH ~*~", "ffe040", 40], ["run", "THEY DON'T WANT YOU TO READ THIS SCROLLING TEXT    ***    IF YOU ARE \"THEY\", PLEASE STOP READING    ***    BEST VIEWED ALONE    ***"],
-				["pic", "works", 110], ["c", "This site is under construction. It's been under construction since 1999.", "ff9a3a"], ["hr"],
-				["h", "ABOUT ME", "ff6ad5"], ["p", "Name: classified.\nReal name: Norbert.\nAge: old enough to know. Young enough to ask Mom for a ride.\nHeight: with hat.\nLikes: tenders, truth, string.\nDislikes: Dale."],
-				["h", "MY PROOF", "ff6ad5"], ["pic", "blur", 170], ["c", "Fig. 1. A craft. Or my thumb. I've had it looked at. (The thumb.)", "a0a0ff"],
-				["a", "Sign the guestbook", "guest"], ["hr"], ["c", "You are visitor number", "8affc8"], ["count", n], ["c", "(they're all me. hello, me.)", "a0a0ff"]]}
-		"everbrim":
-			return {"url": "www.everbrim-online.web", "bg": "241a30", "ink": "e8dcc0", "b": [
-				["c", "EVERBRIM ONLINE", "f0c860", 44], ["c", "Est. 2003. Eleven races. One of them's Dwarf.", "a89fb4"], ["hr"],
-				["h", "PLAYERS IN THE WORLD RIGHT NOW: 6", "ff9a8a"], ["p", "Thank you for your loyalty!\n\nReminder: the server lives in a closet in Dayton. If it goes quiet, somebody's hung a coat on it."],
-				["a", "LOG IN as Norbius_the_Tall (level 60)", "play:realm"], ["hr"],
-				["h", "NEWS", "f0c860"], ["p", "The last five raids have STILL never been beaten. We've stopped checking.\n\nThe horse has been fixed.\n\nThe horse has been unfixed."],
-				["p", "HELP LINE: ask for Kevin. There's only Kevin.", "a89fb4"]]}
-		"guest":
-			var g := [["h", "GUESTBOOK", "ff6ad5"], ["p", "TruthHound_88: First!\nTruthHound_88: Great site. Very brave.\nTruthHound_88: I agree with the above.\nMOM: HOW DO I GET BACK TO THE RECIPES\nTruthHound_88: MOM. This is a business.\nBrad_Debunks: lol nice counter\nBelieverInSurface: HELLO. I AM A NORMAL GUEST. I LIKE YOUR THUMB."]]
-			var s := int(G.looked.get("guest", 0))
-			if s > 0:
-				g.append(["p", "TruthHound_88: " + ["Still the best site I've ever visited.", "Whoever made this is probably very tall.", "I cried. In a TOUGH way."][s - 1]])
-				g.append(["p", "MOM: THAT'S LOVELY DEAR"])
-			else:
-				g.append_array([["a", "Sign it: \"Still the best site I've ever visited.\"", "do:guest1"], ["a", "Sign it: \"Whoever made this is probably very tall.\"", "do:guest2"], ["a", "Sign it: \"I cried. In a TOUGH way.\"", "do:guest3"]])
-			g.append(["a", "Back to THE TRUTH", "home"])
-			return {"url": "www.geoburrow.web/~truthhound88/guests.html", "bg": "101038", "ink": "c8f0ff", "b": g}
-		"town":
-			return {"url": "www.pudding-falls.web", "bg": "e8f0e0", "b": [
-				["h", "PUDDING FALLS, OHIO", "2a6a3a"], ["c", "\"Nothing's going on.\"", "4a4a4a"], ["pic", "statue", 150],
-				["h", "This week", "2a6a3a"], ["p", "Monday: Trash.\nTuesday: The bingo hall is closed for a private reason.\nWednesday: Library half day. Shh.\nThursday: Bowling. Curtains.\nFriday: Fish.\nSaturday and Sunday: See Monday." if not G.did("case_bingo") else "Monday: Trash.\nTuesday: The bingo hall is open again. There's cake left.\nWednesday: Library half day. Shh.\nThursday: Bowling. Bring a dish.\nFriday: Fish.\nSaturday and Sunday: See Monday."],
-				["h", "Minutes of the last council meeting", "2a6a3a"], ["p", "Item 1. The mayor said nothing. Agreed.\nItem 2. A resident (N.P.) asked for a \"sky budget\". Laughter.\nItem 3. The falls. It was asked where they are. Moved to next month, for the 61st year.\nItem 4. A resident (N.P.) asked for his microphone back on."],
-				["h", "Questions people ask", "2a6a3a"], ["p", "Q: Are there lights over the town?\nA: Yes. They're called streetlights. There was a vote.\n\nQ: But above those?\nA: Have you tried the lake?"],
-				["a", "Report something. (Goes to N. Plunkett's own printer)", "report"]]}
-		"report":
-			return {"url": "www.pudding-falls.web/report", "bg": "e8f0e0", "b": [["h", "REPORT SOMETHING", "2a6a3a"], ["p", "What are you reporting?\n\n( ) A pothole\n( ) A dog\n( ) A pothole with a dog in it\n(o) Other\n\nPlease describe \"Other\" in under ten words:\n\n\"IT CAME BACK AND THIS TIME IT WAVED AT MOTHER\""], ["c", "Thank you, Norbert. That's 213.", "8a3a2a"], ["a", "Back", "town"]]}
-		"comet":
-			return {"url": "www.greasycomet.web/menu", "bg": "f8e8d8", "b": [
-				["h", "THE GREASY COMET", "b03020"], ["c", "\"If it's gone, he's had it.\" Wanda", "6a4a3a"], ["pic", "tenders", 150],
-				["p", "TENDERS (3) ................ $4\nTENDERS (5) ................ $6\nTENDERS (Norbert) .......... $11\nPIE ........................ $3 (see below)\nCOFFEE ..................... $1\nSECOND coffee, UNTOUCHED ... $1"],
-				["h", "ABOUT THE PIE", "b03020"], ["p", "We bake forty. If you know where the fortieth goes, ask for Wanda." if not G.did("case_pie") else "We bake forty one now. Don't ask about the forty first."],
-				["h", "WHAT FOLKS SAY", "b03020"], ["p", "\"I've eaten here 2,190 times. It's all right.\" TruthHound_88\n\n\"Swamp gas in the chili.\" GasMan_Dale\n\n\"I ATE THE LAMP. FIVE STARS.\" R. Steve"],
-				["a", "See how we did on TenderRank", "tenderrank"]]}
-		"tenderrank":
-			var r := int(G.looked.get("review", 0))
-			var b := [["h", "TenderRank", "c86a10"], ["c", "The world's only tender review site with a CODE OF HONOR", "6a4a2a"], ["pic", "tenders", 140],
-				["p", "1. The Greasy Comet ......... 9.8 crunches\n2. Pump & Pantry ............ 7.1 (\"they were corn\")\n3. Food court, dead mall .... 6.6 (\"still warm. HOW.\")\n4. The Restless Inn ......... 2.0 (\"that was soap\")"],
-				["h", "YOUR REVIEW", "c86a10"]]
-			if r == 0:
-				b.append_array([["p", "Tonight's tenders, in one line, please:"], ["a", "\"Golden. Brave. Slightly to the left of perfect.\"", "do:review1"], ["a", "\"I closed my eyes. When I opened them, I'd forgiven someone.\"", "do:review2"], ["a", "\"Crunchy.\"", "do:review3"]])
-			else:
-				b.append(["p", "\"%s\"\n\nTruthHound_88. Helpful to: %s" % [["Golden. Brave. Slightly to the left of perfect.", "I closed my eyes. When I opened them, I'd forgiven someone.", "Crunchy."][r - 1], ["2 people. One was me.", "1 person. She's printed it out, and put it on the fridge.", "11,204 people. ELEVEN THOUSAND. For \"CRUNCHY\"."][r - 1]]])
-			b.append_array([["h", "TOP REVIEWER", "c86a10"], ["p", "CrunchDaddy: \"There is a moment, just before the bite, when the whole world holds its breath. The tender knows. You know. And then... thunder.\"\n\nTruthHound_88: who IS this guy"], ["a", "The Code of Honor", "code"]])
-			return {"url": "www.tenderrank.web", "bg": "fff4d8", "b": b}
-		"code":
-			return {"url": "www.tenderrank.web/honor", "bg": "fff4d8", "b": [["h", "THE CODE OF HONOR", "c86a10"], ["p", "I. A nugget is not a tender.\n\nII. A strip is a tender that's lost its way.\n\nIII. Never review hungry. Never review full. Review at the moment of truth.\n\nIV. One sauce per tender. Two is a cry for help. Three is Tuesday.\n\nV. If they're shaped like dinosaurs, you eat the head first. It's kinder."], ["a", "Back. With honor", "tenderrank"]]}
-		"brimwatch":
-			return {"url": "www.brimwatch.web", "bg": "e0dcd0", "b": [
-				["h", "BRIMWATCH", "5a2a2a"], ["c", "Spotting hats in the wild since 2003", "5a4a3a"], ["pic", "hats", 130],
-				["p", "Is it a fedora? Is it a trilby? Is it a man standing in front of a lamp? 94% of the public can't tell. And they vote."],
-				["a", "TAKE THE EXAM" + (". (Best: %d of 10)" % int(G.looked.get("brimbest", 0)) if G.looked.has("brimbest") else ""), "play:hats"],
-				["h", "Recent sightings", "5a2a2a"], ["p", "Pudding Falls: one trilby, black. Rarely in daylight. Do not approach. He'll talk.\n\nPudding Falls: a goose in a boater. Unconfirmed. Afraid.\n\nCleveland: a hat. That's all we got. The spotter cried."],
-				["a", "The Hat Owner's Pledge", "pledge"]]}
-		"pledge":
-			return {"url": "www.brimwatch.web/pledge", "bg": "e0dcd0", "b": [["h", "THE PLEDGE", "5a2a2a"], ["p", "I will not call it a fedora.\nI will not let others call it a fedora.\nI will correct them gently.\nI will correct them again.\nI will correct them through the mail slot.\n\nI will take it off for funerals, swimming, and Mom."], ["a", "Tip out", "brimwatch"]]}
-		"gascast":
-			return {"url": "www.swampgas.gov.web", "bg": "dce8d0", "b": [
-				["h", "SWAMP GAS FORECAST", "4a6a2a"], ["c", "An official website of the gas. Kept up by GasMan_Dale", "4a5a3a"], ["pic", "gas", 150],
-				["p", "TONIGHT: Gas.\nTHURSDAY: Heavy gas, in the shape of a triangle. Curtains advised.\nWEEKEND: Gas, clearing.\nLONG range: It's always been gas."],
-				["h", "HOW TO TELL IT'S GAS", "4a6a2a"], ["p", "Does it glow? Gas.\nDoes it hum? Gas, in a pipe.\nDid it take your cow? Strong gas.\nDid it bring your cow back? Guilty gas."],
-				["p", "Comments are off. (Norbert.)"]]}
-		"mattress":
-			return {"url": "www.mattress-kingdom.web", "bg": "f0d8f0", "b": [
-				["c", "MATTRESS KINGDOM", "8a2a9a", 46], ["run", "EVERYTHING MUST GO    ***    IT NEVER DOES    ***    CLOSING DOWN SINCE 1961    ***"], ["pic", "bed", 150],
-				["p", "Nine stores. One town. NO QUESTIONS.\n\nPlease don't click anywhere on this website."], ["a", "Click anywhere on this website", "play:popups"],
-				["p", "Best defense so far: %d closed." % int(G.looked.get("popbest", 0)) if G.looked.has("popbest") else "We're very proud of our special offers. All of them. At once."]]}
-		"skyeye":
-			var k := int(G.looked.get("web_skyeye", 0)) % 6
-			return {"url": "www.skyeye.web/gus", "bg": "0c1018", "ink": "c8d8e8", "b": [
-				["h", "SKYEYE: LIVE", "ff5a4a"], ["c", "From the roof of Gus's barn. A new picture every time you look", "8a9aaa"], ["pic", "sky%d" % k, 230],
-				["c", ["Nothing. Gus says it's \"mostly sky\".", "A cow. Where a cow SHOULDN'T be.", "It's Gus. He's cleaning the lens. He's using his tongue.", "Nothing again. A SUSPICIOUS amount of nothing.", "Three lights. In a triangle. And it's stopped to wave.", "There's a goose. It's looking right down the camera. It knows."][k], "ffe08a"],
-				["a", "Look again", "skyeye"], ["p", "247 people are watching. Two of them blink sideways."]]}
-		"bidbarn":
-			return {"url": "www.bidbarn.web", "bg": "e8ecf8", "b": [
-				["h", "BidBarn", "2a4ac8"], ["c", "One man's trash is this man's basement", "4a4a5a"],
-				["a", "HAT, 1954. One careful head" + ("  (WON)" if G.looked.has("won_hat54") else ""), "play:bid0"], ["a", "Box of string. Mixed. Some of it's knotted" + ("  (WON)" if G.looked.has("won_string") else ""), "play:bid1"], ["a", "\"MOON ROCK\". (It's got moss on it)" + ("  (WON)" if G.looked.has("won_rock") else ""), "play:bid2"], ["hr"],
-				["h", "Your account", "2a4ac8"], ["p", "TruthHound_88. Rating: 61%.\n\n\"Paid in tenders.\"\n\"Asked if the lamp was LISTENING.\"\n\"Sent it back because it was 'too quiet'.\"\n\"Lovely boy. Nice manners.\" (MOM_55)"]]}
-		"pet":
-			var a := age()
-			var n := int(G.looked.get("pet", 0))
-			var said: String = {"": "He's looking at you.", "feed": "He ate it. It was a smaller tender. I've told him it was a cracker.", "pat": "He's warm. He's left a little oil on the screen.", "talk": "You told him about the mattress stores. He went limp. He's a very good listener."}[G.looked.get("petdid", "")]
-			var b := [["h", "MY TENDER", "c86a10"], ["c", {"nugget": "Stage one: NUGGET. He's just a baby", "tender": "Stage two: TENDER. They grow up so fast", "drumstick": "Stage three: DRUMSTICK. He slams doors now", "retired": "He's all grown up. He's bought a small hat, and moved to Florida"}[a], "6a4a2a"], ["pic", "pet_" + a, 190], ["c", said if a != "retired" else "He writes. Every week. It's mostly grease.", "4a3a2a"]]
-			if a != "retired":
-				b.append_array([["a", "Feed him", "do:feed"], ["a", "Pat him", "do:pat"], ["a", "Explain something to him", "do:talk"]])
-			b.append(["p", "Crispiness: %s" % "|".repeat(clampi(n + 2, 1, 20))])
-			return {"url": "www.tendergarden.web/mine", "bg": "fff0d0", "b": b}
-		"gnomes":
-			return {"url": "www.gnomespotters.web/ohio", "bg": "d8e8d8", "b": [
-				["h", "GNOMESPOTTERS OF OHIO", "2a5a2a"], ["pic", "gnome", 170], ["p", "Today's count: NINE.\nYesterday's count: NINE.\nThey never go up. They never go down. That's discipline.\n\nFacing: up. Always up. One of them turned around in March. We don't discuss March."],
-				["h", "Frequently Whispered Questions", "2a5a2a"], ["p", "Q: Do they move?\nA: Not while you're reading this.\n\nQ: Can I buy one?\nA: You can pay for one."]]}
-		"debunk":
-			return {"url": "www.debunkd.web/brad", "bg": "d8ecf8", "b": [
-				["h", "DEBUNK'D! with Brad", "1a7ac8"], ["run", "SMASH THAT BUTTON    ***    THE MOON'S JUST FAR AWAY    ***    PROTEIN CODE: BRAD10    ***"], ["pic", "brad", 160],
-				["p", "Latest video: \"THE SKY: IS IT EVEN THERE? (NO)\"\n41,882 comments. Forty one thousand of them are one guy."],
-				["a", "Read the comments" + (". (Best run: %d)" % int(G.looked.get("flamebest", 0)) if G.looked.has("flamebest") else ""), "play:flame"],
-				["h", "Brad's top debunks", "1a7ac8"], ["p", "1. UFOs: birds.\n2. Birds: also birds.\n3. Norb's hat: it's a fedora, bro.\n\nTruthHound_88: IT'S A TRILBY\nTruthHound_88: IT'S A TRILBY\nTruthHound_88: This comment has been hidden."]]}
-		"lonely":
-			var p := int(G.looked.get("profile", 0))
-			var b := [["h", "KINDRED SKIES", "c84a7a"], ["c", "Meet someone else who's up at 3 AM", "6a3a4a"], ["pic", "heart", 130]]
-			if p == 0:
-				b.append_array([["p", "Let's build your profile, TruthHound_88! Finish this sentence:\n\n\"My perfect evening is...\""], ["a", "\"...long walks to the fridge.\"", "do:date1"], ["a", "\"...being right, in good company.\"", "do:date2"], ["a", "\"...nobody touching the dial.\"", "do:date3"]])
-			else:
-				b.append_array([["p", "\"My perfect evening is %s\"" % ["long walks to the fridge.", "being right, in good company.", "nobody touching the dial."][p - 1]], ["h", "YOUR MATCHES", "c84a7a"],
-					["p", ["99%: The fridge.\n12%: Carl, 41. \"I also know a fridge.\"\n 3%: Everyone else.", "99%: TruthHound_88. (That's you.)\n14%: GasMan_Dale. \"Must like gas.\"\n 0%: Brad.", "99%: Lonesome Lou, 1280 AM. \"I AM the dial.\"\n21%: A lighthouse.\n 4%: Mom's friend Carol's niece. \"He seems tall.\""][p - 1]], ["p", "You have one unread message:\n\n\"Hi! I liked your hat. Is it a trilby?\"\n\nYou've read it nine times. You've written four replies. You've sent none. You've told her about the BRIM in all of them."]])
-				b.append(["a", "Send one", "do:hi"] if not G.looked.has("said_hi") else ["p", "TruthHound_88: Yes.\n\nTruthHound_88: Thank you.\n\nTruthHound_88: Nobody's ever asked.\n\nShe's typing..."])
-			return {"url": "www.kindred-skies.web", "bg": "fbe4ea", "b": b}
-		"cow":
-			return {"url": "www.grassreviews.web", "bg": "e4f0d4", "b": [
-				["h", "GRASS: A BLOG", "3a7a2a"], ["c", "By 47", "4a5a3a"], ["pic", "cow", 160],
-				["p", "MONDAY. The north field. Notes of dew. A confident finish. Four stomachs up.\n\nTUESDAY. Went up again. The grass up there is purple, and tastes like birthdays. Three stomachs up. One's undecided.\n\nWEDNESDAY. A man in a hat stood in my field for two hours. He explained the field to me.\n\nTHURSDAY. Bowling. I keep score. I'm the only one who can."],
-				["p", "Comments:\n\n46: moo\n\nTruthHound_88: WHO IS TYPING THIS\n\n47: Who do you think, Norbert."]]}
-		"humans":
-			return {"url": "goo://surface.vl/top-humans", "bg": "2a1840", "ink": "f0c8ff", "b": [
-				["h", "TOP HUMANS THIS MOON", "8affc8"], ["c", "Put into Human for you by a human (Professor Gloob)", "c08aff"],
-				["p", "1. THE BARB. (Eleventh year.) She brought a casserole.\n2. DOLPHIN. (We're told this isn't one.)\n3. Gus. Soft hands. No complaints.\n4. The Hat One. He bit the lanyard.\n5. Whoever invented \"lamp\"."],
-				["pic", "hatone", 160], ["c", "The Hat One. In the wild. Being wrong about the hat", "c08aff"],
-				["p", "Comments:\n\nHumanFan: HE IS SO TALL WITH IT ON\n\nBlad: humans are just birds that are close\n\nTruthHound_88: FOURTH?!"]]}
-	return {"url": "www.404.web", "bg": "ffffff", "b": [["h", "404", "a02020"], ["p", "This page has been taken. Or I spelled it wrong."], ["a", "Bookmarks", "marks"]]}
+static func page(id: String) -> Dictionary: return Websites.page(id)
 
 
 ## Pressing something on a page that isn't a link to another one.
@@ -292,6 +157,8 @@ class Browser extends Mini.Computer:
 	var phone := 0.0 # Mom's on the line
 	const RAILS := ["DIALING...", "THE NOISE...", "THE OTHER NOISE...", "HERE IT COMES..."]
 
+	func at_home() -> bool: return true
+
 	func begin() -> void:
 		if Forum.on() and not robot and not o.apps[0][1].is_empty(): # the story's own comes first
 			o.apps[0][1].insert(1 if o.apps[0][1][0].has("act") else 0, Forum.thread())
@@ -302,7 +169,40 @@ class Browser extends Mini.Computer:
 			where = o.where
 			_visit(o.where, o.get("spot", [0.0, -1]))
 			load_t = 9.0
-			boot = 1.0
+		elif o.has("app"): # back from something he'd opened there
+			app = o.app
+			row = clampi(int(o.get("row", 0)), 0, maxi(0, items().size() - 1))
+			tab_ = app
+		elif front == null: return
+		elif Porthole.warm == G.chapter:
+			front.desk()
+			started()
+		else: front.boot()
+
+	## What he sat down for opens by itself.
+	func started() -> void:
+		if not o.has("need"): return
+		front.mode = ""
+		go_to(0)
+		use()
+
+	func waiting(i: int) -> int:
+		match i:
+			0, 1: return o.apps[i][1].filter(func(q: Dictionary) -> bool: return not G.looked.has("pc_" + q.title)).size()
+			3: return Net.MARKS.filter(func(q: Array) -> bool: return G.chapter >= int(q[2]) and not Net.seen(q[0])).size()
+			4: return Net.unread()
+		return 0
+
+	## Back to the desktop, or up from the chair, if there isn't one.
+	func _leave() -> void:
+		if front == null: end()
+		else: front.desk(app)
+
+	func back() -> void:
+		if open or front == null: super()
+		else:
+			Sound.play("key", -4.0)
+			_leave()
 
 	func _visit(id: String, to: Array = [0.0, -1]) -> void:
 		if where != id:
@@ -342,7 +242,7 @@ class Browser extends Mini.Computer:
 		queue = []
 
 	func called(i: int) -> String: # and how much there is to read
-		var n: int = Net.unread() if i == 4 else o.apps[1][1].filter(func(q: Dictionary) -> bool: return not G.looked.has("pc_" + q.title)).size() if i == 1 else 0
+		var n := waiting(i) if i in [1, 4] else 0
 		return str(o.apps[i][0]).get_slice(" (", 0) + (" (%d)" % n if n > 0 else "")
 
 	func use() -> void:
@@ -404,7 +304,7 @@ class Browser extends Mini.Computer:
 			next_in = 0.6
 
 	func _input(e: InputEvent) -> void:
-		if ended or t < 0.5:
+		if ended or t < 0.5 or covered():
 			return
 		if phone > 0.0:
 			if e.is_action_pressed("g_use") or e.is_action_pressed("g_back"): get_viewport().set_input_as_handled()
@@ -414,6 +314,11 @@ class Browser extends Mini.Computer:
 				if tab(i).has_point(mouse_at(e)):
 					go_to(i)
 					return
+		if app == 4 and with == "" and (e.is_action_pressed("g_right") and row < 4 or e.is_action_pressed("g_left") and row > 3): # there are two columns of them
+			row += 4 if row < 4 else -4
+			get_viewport().set_input_as_handled()
+			Sound.play("key", -10.0)
+			return
 		var tabs: bool = e.is_action_pressed("g_right") or e.is_action_pressed("g_left") or e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")
 		if app < 3 or (tabs and with == "") or (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and (shut().has_point(mouse_at(e)) or mouse_at(e).y < screen().position.y + 88)):
 			super(e)
@@ -442,7 +347,7 @@ class Browser extends Mini.Computer:
 			get_viewport().set_input_as_handled()
 			if app == 4 and with != "": Sound.play("key", -4.0); _hang_up()
 			elif app == 3 and _can_go_back(): _go_back()
-			else: Sound.play("key", -4.0); end()
+			else: Sound.play("key", -4.0); _leave()
 			return
 		if not (up or down or use_):
 			return
@@ -515,9 +420,9 @@ class Browser extends Mini.Computer:
 
 	func foot() -> String:
 		if app == 4:
-			return "%s   %s opens   %s leaves" % [tabs_are(), Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
+			return "%s   %s opens   %s goes back" % [tabs_are(), Controls.key("use"), Controls.key("back")] if with == "" else ("%s says it" % Controls.key("use") if not picks.is_empty() else "%s goes back" % Controls.key("back"))
 		if app == 3:
-			return ("%s clicks   " % Controls.key("use") if at_ >= 0 else "There's more   " if scroll < deep - 1.0 else "") + "%s %s" % [Controls.key("back"), "goes back" if _can_go_back() else "leaves"] + "   " + tabs_are()
+			return ("%s clicks   " % Controls.key("use") if at_ >= 0 else "There's more   " if scroll < deep - 1.0 else "") + "%s %s" % [Controls.key("back"), "goes back"] + "   " + tabs_are()
 		return super()
 
 	func body(page_: Rect2) -> void:
@@ -540,7 +445,6 @@ class Browser extends Mini.Computer:
 		_page(c)
 		var s := screen()
 		if phone > 0.0: _phone(c, Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
-		for y in range(int(s.position.y), int(s.end.y), 4): c.draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
 
 	func _phone(c: CanvasItem, page_: Rect2) -> void:
 		var r := Rect2(page_.get_center() - Vector2(300, 80), Vector2(600, 170))
@@ -553,70 +457,18 @@ class Browser extends Mini.Computer:
 	func _page(on: Mini.Sheet) -> void:
 		links = []
 		var p := Net.page(where)
-		var ink := Color(p.get("ink", "2a2824"))
 		var view := window()
 		if load_t < 0.5: # the good old days
 			on.draw_rect(view, Color("f2efe2"))
-			on.middle(view.get_center(), RAILS[clampi(int(load_t * 8), 0, 3)], 30, Color("4a4a4a"))
+			on.middle(view.get_center(), RAILS[clampi(int(load_t * 8), 0, 3)], 32, Color("4a4a4a"))
+			on.draw_rect(Rect2(view.get_center() + Vector2(-160, 24), Vector2(320, 18)), Color("8a867a"), false, 2)
+			on.draw_rect(Rect2(view.get_center() + Vector2(-157, 27), Vector2(314 * load_t * 2.0, 12)), Color("23306e"))
 			return
 		on.draw_rect(view, Color(p.bg))
+		Websites.paper(on, where, view, seen, t)
+		var h := _lay(on, p, p.b, Rect2(view.position + Vector2(26, 10 - seen), Vector2(view.size.x - 64, 0)))
+		_fits(h + 24)
 		on.draw_rect(Rect2(view.position, Vector2(view.size.x, 2)), Color("8a867a"))
-		var x := view.position.x + 26
-		var w := view.size.x - 52
-		var y := view.position.y + 16 - seen
-		var cx := view.get_center().x
-		for b: Array in p.b:
-			var h := 0.0
-			match b[0]:
-				"h":
-					h = 50.0
-					if _in(y, h, view): on.text(Vector2(x, y + 38), b[1], 38, Color(b[2]))
-				"c":
-					var px: int = b[3] if b.size() > 3 else 26
-					h = px * 1.25 + 4
-					if _in(y, h, view): on.middle(Vector2(cx, y + px), b[1], px, Color(b[2]))
-				"p":
-					var para := TextParagraph.new()
-					para.width = w
-					para.add_string(b[1], Kit.pc, 26)
-					for i in para.get_line_count():
-						if _in(y + h, 26, view): para.draw_line(on.get_canvas_item(), Vector2(x, y + h), i, ink)
-						h += para.get_line_size(i).y
-					h += 14
-				"a":
-					h = 40.0
-					var me := links.size() == at_
-					var r := Rect2(x - 8, y, w + 16, 36)
-					links.append([r, b[2], y + seen - view.position.y])
-					if _in(y, h, view):
-						if me: on.draw_rect(r, Color(1, 0.85, 0.2, 0.4))
-						var c := Color("2038d0") if Color(p.bg).get_luminance() > 0.4 else Color("6ac8ff")
-						on.text(Vector2(x + 4, y + 26), "> " + b[1], 27, c)
-						on.draw_line(Vector2(x + 30, y + 31), Vector2(x + 4 + Kit.pc.get_string_size("> " + b[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, y + 31), c, 1.5)
-				"hr":
-					h = 22.0
-					if _in(y, h, view): on.draw_rect(Rect2(x, y + 9, w, 3), Color(ink, 0.35))
-				"run":
-					h = 38.0
-					if _in(y, h, view):
-						on.draw_rect(Rect2(x, y + 2, w, 32), Color("c82a2a"))
-						var tw := Kit.pc.get_string_size(b[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-						var off := fmod(t * 110.0, tw)
-						for k in 3: _clip(on, b[1], x - off + k * tw, y + 26, x, x + w)
-				"count":
-					h = 54.0
-					if _in(y, h, view):
-						var s := "%06d" % int(b[1])
-						for i in 6:
-							on.draw_rect(Rect2(cx - 96 + i * 32, y + 4, 30, 42), Color.BLACK)
-							on.middle(Vector2(cx - 81 + i * 32, y + 37), s[i], 36, Color("ff5a3a"))
-				"pic":
-					h = float(b[2]) + 16
-					if _in(y - 60, h + 60, view):
-						Pic.draw(on, b[1], Rect2(cx - 230, y + 4, 460, b[2]), t)
-						on.draw_rect(Rect2(cx - 230, y + 4 + b[2], 460, 60), Color(p.bg)) # a photo stops at its edge
-			y += h
-		_fits(y + seen - view.position.y + 30)
 		_side(on, view)
 		if at_ >= links.size(): at_ = -1
 		if at_ < 0 and (fresh or scroll == 0.0 or scroll == deep): # the first one in sight
@@ -626,57 +478,243 @@ class Browser extends Mini.Computer:
 					break
 		fresh = false
 
+	## One block under another, as wide as `r`. Says how tall they all came to. With no `on`, it's only measuring.
+	func _lay(on: Mini.Sheet, p: Dictionary, l: Array, r: Rect2) -> float:
+		var view := window()
+		var x := r.position.x
+		var w := r.size.x
+		var cx := x + w / 2
+		var from := r.position.y
+		var y := from
+		var ink := Color(p.get("ink", "2a2824"))
+		for b: Array in l:
+			var h := 0.0
+			match b[0]:
+				"top":
+					h = b[1] + 14.0
+					if on and _in(y, h, view): Websites.top(on, where, Rect2(view.position.x, y - 8, view.size.x - 12, b[1]), t)
+				"h":
+					h = 50.0
+					if on and _in(y, h, view): on.text(Vector2(x, y + 38), b[1], fit(Kit.pc, b[1], 38, w), Color(b[2]))
+				"c":
+					var px := _within(b[1], b[3] if b.size() > 3 else 27, w)
+					h = px * 1.25 + 4
+					if on and _in(y, h, view): on.middle(Vector2(cx, y + px), b[1], px, Color(b[2]))
+				"p":
+					var para := _para(b[1], w, 29)
+					h = para.get_size().y + 16
+					if on and _in(y, h, view): _write(on, para, Vector2(x, y), ink)
+				"says":
+					var para := _para(b[2], w - 86, 28)
+					h = para.get_size().y + 56
+					if on and _in(y, h, view):
+						var box := Rect2(x + 62, y, w - 62, h - 12)
+						on.draw_rect(box, Color(ink, 0.1))
+						on.draw_rect(Rect2(box.position, Vector2(4, box.size.y)), Color(ink, 0.5))
+						_poster(Vector2(x, y + 2), 46.0, b[1], on)
+						on.text(Vector2(x + 78, y + 27), b[1], 25, ink.lerp(Color("3a7ac8"), 0.35))
+						_write(on, para, Vector2(x + 78, y + 32), ink)
+				"box":
+					h = _lay(null, p, b[2], Rect2(x + 18, y + 8, w - 36, 0)) + 24
+					if on and _in(y, h, view):
+						on.draw_rect(Rect2(x + 5, y + 5, w, h - 14), Color(0, 0, 0, 0.18))
+						on.draw_rect(Rect2(x, y, w, h - 14), Color(b[1]))
+						on.draw_rect(Rect2(x, y, w, h - 14), Color(ink, 0.45), false, 2)
+					if on: _lay(on, p, b[2], Rect2(x + 18, y + 8, w - 36, 0))
+				"cols":
+					var left := roundf((w - 26) * float(b[1]))
+					h = maxf(_lay(on, p, b[2], Rect2(x, y, left, 0)), _lay(on, p, b[3], Rect2(x + left + 26, y, w - 26 - left, 0)))
+				"menu":
+					h = b[1].size() * 38.0 + 10
+					if on and _in(y, h, view):
+						for i in b[1].size():
+							var q: Array = b[1][i]
+							var wide := Kit.pc.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+							var px := _within(q[0], 28, w - wide - 16)
+							on.text(Vector2(x, y + 28 + i * 38), q[0], px, ink)
+							on.text(Vector2(x + w - wide, y + 28 + i * 38), q[1], 28, ink.lerp(Color("c86a10"), 0.45) if Color(p.bg).get_luminance() > 0.4 else Color("ffd84a"))
+							on.draw_rect(Rect2(x, y + 36 + i * 38, w, 1), Color(ink, 0.25))
+				"ranks":
+					h = b[1].size() * 50.0 + 8
+					if on and _in(y, h, view):
+						for i in b[1].size():
+							var q: Array = b[1][i]
+							var up: float = y + i * 50
+							var much := "%.1f" % q[1]
+							on.text(Vector2(x, up + 25), q[0], _within(q[0], 28, w - 70), ink)
+							on.text(Vector2(x + w - Kit.pc.get_string_size(much, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x, up + 25), much, 28, ink)
+							on.draw_rect(Rect2(x, up + 31, w, 11), Color(ink, 0.18))
+							on.draw_rect(Rect2(x, up + 31, w * float(q[1]) / 10.0 * minf(1.0, load_t - 0.4), 11), Color(p.get("btn", ["c86a10"])[0]))
+				"a":
+					h = 54.0
+					if on:
+						var n := links.size()
+						var q := Rect2(x, y, w, 46)
+						links.append([q, b[2], y + seen - view.position.y])
+						if _in(y, h, view): _button(on, p, b, q, n == at_)
+				"hr":
+					h = 22.0
+					if on and _in(y, h, view): on.draw_rect(Rect2(x, y + 9, w, 3), Color(ink, 0.35))
+				"run":
+					h = 46.0
+					if on and _in(y, h, view):
+						var c: Array = p.get("run", ["c82a2a", "ffe040"])
+						on.draw_rect(Rect2(x, y + 2, w, 36), Color(c[0]))
+						var tw := Kit.pc.get_string_size(b[1] + "    ***    ", HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+						for k in ceili(w / tw) + 1: _clip(on, b[1] + "    ***    ", x - fmod(t * 110.0, tw) + k * tw, y + 29, x, x + w, Color(c[1]))
+				"count":
+					h = 58.0
+					if on and _in(y, h, view):
+						var s := "%06d" % int(b[1])
+						for i in 6:
+							on.draw_rect(Rect2(cx - 96 + i * 32, y + 6, 30, 42), Color.BLACK)
+							on.middle(Vector2(cx - 81 + i * 32, y + 39), s[i], 36, Color("ff5a3a"))
+				"pic":
+					h = float(b[2]) + 18
+					if on and _in(y, h, view):
+						var q := Rect2(cx - minf(w, 620) / 2, y + 4, minf(w, 620), b[2])
+						WebPics.draw(on, b[1], q, t)
+						on.draw_rect(q, Color(ink, 0.8), false, 3)
+			y += h
+		return y - from
+
+	## A link, as a button of whatever kind they've got there. In his bookmarks it's a line of its own.
+	func _button(on: Mini.Sheet, p: Dictionary, b: Array, r: Rect2, me: bool) -> void:
+		var tag: String = b[3] if b.size() > 3 else ""
+		var room := r.size.x - 40 - (90 if tag != "" else 0) - (40 if me else 0)
+		if p.has("btn"):
+			var c := Color(p.btn[0])
+			on.bevel(r, c.lightened(0.12) if me else c)
+			if me: on.draw_rect(r.grow(3), Color("ffe08a") if Color(p.bg).get_luminance() < 0.5 else Color("1a1a22"), false, 4)
+			on.text(r.position + Vector2(18, 32), b[1], _within(b[1], 29, room), Color(p.btn[1]))
+		else:
+			on.draw_rect(r, Color("23306e") if me else Color("e6e1d0"))
+			if where == "marks":
+				var to := Net.page(b[2])
+				var c := Color(to.get("btn", [to.bg])[0]) if b[2] != "bidbarn" else Color("b8322a")
+				on.draw_rect(Rect2(r.position + Vector2(8, 7), Vector2(32, 32)), c)
+				on.middle(r.position + Vector2(24, 32), str(to.url).get_slice("//", str(to.url).get_slice_count("//") - 1).trim_prefix("www.").left(1).to_upper(), 28, Color.WHITE if c.get_luminance() < 0.5 else Color("1a1a22"))
+			on.text(r.position + Vector2(54 if where == "marks" else 18, 32), b[1], _within(b[1], 29, room - 36), Color.WHITE if me else Color("1a2a8a"))
+		if tag != "":
+			var q := Rect2(r.end - Vector2(92 + (40 if me else 0), 38), Vector2(78, 30))
+			on.draw_rect(q, Color("c8322a"))
+			on.middle(q.get_center() + Vector2(0, 9), tag, 25, Color.WHITE)
+		if me: on.text(r.position + Vector2(r.size.x - 38, 32), Controls.tidy(Controls.key("use")), 25, Color(p.btn[1]) if p.has("btn") else Color.WHITE)
+
+	var paras := {} # what's been put in lines already: [words, how wide, how big] -> the lines
+
+	func _para(words: String, w: float, px: int) -> TextParagraph:
+		var k := [words, int(w), px, Settings.large]
+		if not paras.has(k):
+			var l := TextParagraph.new()
+			l.width = w
+			l.add_string(words, Kit.pc, px)
+			paras[k] = l
+		return paras[k]
+
+	func _write(on: Mini.Sheet, l: TextParagraph, at: Vector2, ink: Color) -> void:
+		for i in l.get_line_count():
+			var h := l.get_line_size(i).y
+			if _in(at.y, h, window()): l.draw_line(on.get_canvas_item(), at, i, ink)
+			at.y += h
+
+	## As big as it can be, up to `px`, on one line of that width.
+	func _within(s: String, px: int, w: float) -> int:
+		while px > 18 and Kit.pc.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w: px -= 1
+		return px
+
 	func _in(y: float, h: float, view: Rect2) -> bool:
 		return y < view.end.y and y + h > view.position.y
 
-	func _clip(on: Mini.Sheet, s: String, x0: float, y: float, a: float, b: float) -> void: # moving words, cut off at the edges
+	func _clip(on: Mini.Sheet, s: String, x0: float, y: float, a: float, b: float, col: Color) -> void: # moving words, cut off at the edges
 		var x := x0
 		for c in s:
-			var cw := Kit.pc.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-			if x >= a and x + cw <= b: on.draw_string(Kit.pc, Vector2(x, y), c, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("ffe040"))
+			var cw := Kit.pc.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+			if x >= a and x + cw <= b: on.draw_string(Kit.pc, Vector2(x, y), c, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, col)
 			x += cw
 
-	func _people(area_: Rect2) -> void:
+	## A picture for whoever it is, once he's met them. Till then it's the one they've picked themselves, or a question mark.
+	func _face(at: Vector2, big: float, who: String) -> void:
+		var n: String = {"mom": "Mom", "kiran": "Kiran", "brad": "Brad", "gus": "Gus", "quill": "Ms. Quill", "zib": "Zib"}.get(who, "")
+		var nick: String = Net.BUDDIES.filter(func(q: Array) -> bool: return q[0] == who)[0][1]
+		if not shown.has(who): shown[who] = Art.face(n, {}) if n == "Mom" or n != "" and n in Dossier.met() else Art.avatar(nick)
+		var r := Rect2(at, Vector2(big, big))
+		draw_rect(r.grow(3), Color("4a463c"))
+		if shown[who]: draw_texture_rect(shown[who], r, false)
+		else:
+			draw_rect(r, Color("6a6a7c"))
+			middle(at + Vector2(big / 2, big * 0.76), "?", int(big * 0.75), Color.WHITE, Kit.pc)
+
+	func _round(r: Rect2, c: Color) -> void:
+		var st := StyleBoxFlat.new()
+		st.bg_color = c
+		st.set_corner_radius_all(12)
+		st.anti_aliasing = false
+		draw_style_box(st, r)
+
+	const BUBBLE := 610.0
+
+	func _tall(words: String) -> float: return Kit.pc.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, BUBBLE, 30).y + 22.0
+
+	## What somebody's said, on their side of it.
+	func _bubble(at: Vector2, words: String, mine: bool, c: Color) -> void:
+		var box := Kit.pc.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, BUBBLE, 30)
+		var w := box.x + 32
+		var r := Rect2(at.x - (w if mine else 0.0), at.y, w, box.y + 14)
+		_round(r, c)
+		var x := r.end.x if mine else r.position.x
+		var d := 1.0 if mine else -1.0
+		draw_colored_polygon([Vector2(x - d * 12, at.y + 14), Vector2(x + d * 12, at.y + 23), Vector2(x - d * 12, at.y + 34)], c)
+		draw_multiline_string(Kit.pc, r.position + Vector2(16, 33), words, HORIZONTAL_ALIGNMENT_LEFT, BUBBLE, 30, -1, Color.WHITE if mine else Color("221a22"))
+
+	func _people(p: Rect2) -> void:
 		links = []
+		draw_rect(p, Color("fbf6f2"))
 		if with == "":
-			draw_rect(area_, Color("f2efe2"))
 			for i in Net.BUDDIES.size():
 				var b: Array = Net.BUDDIES[i]
-				var r := Rect2(area_.position + Vector2(8, 8 + i * 61), Vector2(area_.size.x - 16, 56))
+				var r := Rect2(p.position + Vector2((i / 4) * 506, (i % 4) * 127), Vector2(506, 126))
 				links.append([r, b[0]])
-				var on := Net.open_talk(b[0]) >= 0
-				var known: bool = b[0] != "lurk" or G.chapter >= 7
-				draw_rect(r, Color("c8d4f0") if i == row else Color("e8e4d4"))
-				draw_circle(r.position + Vector2(26, 28), 9, Color("3ac85a") if on else Color("a8a498"))
-				text(r.position + Vector2(50, 25), b[1] if known else "User41207", 28, Color(b[2]), Kit.pc)
-				text(r.position + Vector2(50, 48), "Wants to talk" if on else b[3], 22, Color("a02020") if on else Color("6a665a"), Kit.pc)
+				var on := i == row
+				var new_ := Net.open_talk(b[0]) >= 0
+				draw_rect(r.grow(-1), Color("23306e") if on else Color("f1eadf"))
+				_face(r.position + Vector2(18, 17), 92.0, b[0])
+				draw_circle(r.position + Vector2(110, 107), 11, Color.WHITE)
+				draw_circle(r.position + Vector2(110, 107), 8, Color("3ac85a") if new_ else Color("a8a498"))
+				text(r.position + Vector2(132, 54), b[1], 32, Color.WHITE if on else Color(b[2]), Kit.pc)
+				var word: String = "Wants to talk" if new_ else b[3]
+				text(r.position + Vector2(132, 88), word, fit(Kit.pc, word, 26, 366), Color("ffe08a") if on else Color("a02020") if new_ else Color("5a564a"), Kit.pc)
 			return
-		draw_rect(area_, Color("fbf9f0"))
 		var b: Array = Net.BUDDIES.filter(func(q: Array) -> bool: return q[0] == with)[0]
-		draw_rect(Rect2(area_.position, Vector2(area_.size.x, 34)), Color(b[2]))
-		text(area_.position + Vector2(14, 25), "Chatting with " + b[1], 26, Color.WHITE, Kit.pc)
+		var over_ := talk < 0 or picks.is_empty() and queue.is_empty()
+		draw_rect(Rect2(p.position, Vector2(214, p.size.y)), Color(b[2]).lerp(Color.WHITE, 0.72))
+		_face(p.position + Vector2(21, 20), 172.0, with)
+		middle(p.position + Vector2(107, 230), b[1], fit(Kit.pc, b[1], 27, 200), Color(b[2]).darkened(0.45), Kit.pc)
+		draw_multiline_string(Kit.pc, p.position + Vector2(12, 262), b[3] if over_ else "Here", HORIZONTAL_ALIGNMENT_CENTER, 190, 25, 3, Color("4a3a40"))
 		if talk < 0:
-			middle(area_.get_center(), b[3], 32, Color("6a665a"), Kit.pc)
-			middle(area_.get_center() + Vector2(0, 36), "(nothing new to say. that's never stopped me. but still.)", 24, Color("8a867a"), Kit.pc)
+			var c := p.position.x + 214 + (p.size.x - 214) / 2
+			middle(Vector2(c, p.get_center().y), "Nothing new to say.", 34, Color("4a463c"), Kit.pc)
+			middle(Vector2(c, p.get_center().y + 38), "That's never stopped me. But still.", 27, Color("6a665a"), Kit.pc)
 			return
-		var room := area_.size.y - 60 - (picks.size() * 42 + 12 if not picks.is_empty() else 34)
-		var shown := lines.slice(maxi(0, lines.size() - int(room / 36.0)))
-		var y := area_.position.y + 68
-		for l: Array in shown:
-			var who: String = "TruthHound_88: " if l[0] else b[1] + ": "
-			text(Vector2(area_.position.x + 16, y), who, 27, Color("a02020") if l[0] else Color(b[2]), Kit.pc)
-			text(Vector2(area_.position.x + 16 + Kit.pc.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, y), l[1], 27, Color("2a2824"), Kit.pc)
-			y += 36
-		if not picks.is_empty():
-			for i in picks.size():
-				var r := Rect2(area_.position.x + 12, area_.end.y - (picks.size() - i) * 42 - 4, area_.size.x - 24, 38)
-				links.append([r, ""])
-				draw_rect(r, Color("ffe08a") if i == row else Color("e8e4d4"))
-				text(r.position + Vector2(14, 27), "> " + picks[i][0], 27, Color("2a2824"), Kit.pc)
-		elif not queue.is_empty():
-			text(Vector2(area_.position.x + 16, y), b[1] + " is typing" + ".".repeat(1 + int(t * 4) % 3), 24, Color("8a867a"), Kit.pc)
-		else:
-			text(Vector2(area_.position.x + 16, area_.end.y - 14), b[1] + " has signed off. " + b[3], 24, Color("8a867a"), Kit.pc)
+		var x := p.position.x + 242
+		var typing := picks.is_empty() and not queue.is_empty() and queue[0] is String
+		var room := p.size.y - 28 - (picks.size() * 54 + 12 if not picks.is_empty() else 54)
+		var from := lines.size()
+		while from > 0 and _tall(lines[from - 1][1]) <= room: # as many of the last ones as there's room for
+			from -= 1
+			room -= _tall(lines[from][1])
+		var y := p.position.y + 16
+		for l: Array in lines.slice(from):
+			_bubble(Vector2(p.end.x - 26 if l[0] else x, y), l[1], l[0], Color("23306e") if l[0] else Color(b[2]).lerp(Color.WHITE, 0.8))
+			y += _tall(l[1])
+		if typing:
+			_round(Rect2(x, y, 92, 44), Color(b[2]).lerp(Color.WHITE, 0.8))
+			for i in 3: draw_circle(Vector2(x + 24 + i * 22, y + 23 - 6.0 * maxf(0.0, sin(t * 8.0 - i * 0.9))), 6, Color(b[2]))
+		elif picks.is_empty() and queue.is_empty(): text(Vector2(x, p.end.y - 16), b[1] + " has signed off.", 26, Color("6a665a"), Kit.pc)
+		for i in picks.size():
+			var r := Rect2(x - 12, p.end.y - (picks.size() - i) * 54 - 6, p.end.x - x - 6, 48)
+			links.append([r, ""])
+			_say(r, picks[i][0], i == row)
 
 
 # ================================================================ pictures
@@ -731,106 +769,6 @@ class Pic:
 		_oval(c, Vector2(0, -3) * k, Vector2(43, 18) * k, Color("d8923a"))
 		for i in 11: _oval(c, Vector2(cos(i * 2.4) * (8 + i * 2.7), sin(i * 2.4) * (3 + i * 1.1) - 3) * k, Vector2(6, 4) * k, Color("e8ac58") if i % 2 else Color("bc7628"))
 		c.draw_set_transform(Vector2.ZERO)
-
-	static func _eyes(c: CanvasItem, at: Vector2, gap: float, r: float, t: float) -> void:
-		var shut_ := fmod(t, 3.7) < 0.14
-		for s: float in [-gap, gap]:
-			if shut_: c.draw_line(at + Vector2(s - r, 0), at + Vector2(s + r, 0), Color("2a1a10"), 2)
-			else:
-				c.draw_circle(at + Vector2(s, 0), r, Color.WHITE)
-				c.draw_circle(at + Vector2(s + sin(t * 0.7) * r * 0.35, r * 0.15), r * 0.5, Color("1a1a1e"))
-
-	static func draw(c: CanvasItem, what: String, r: Rect2, t: float) -> void:
-		var m := r.get_center()
-		var night := func(col: Color) -> void:
-			c.draw_rect(r, col)
-			for i in 40: c.draw_rect(Rect2(r.position + Vector2(fmod(i * 97.3, r.size.x - 4), fmod(i * 41.7, r.size.y * 0.7)), Vector2(2, 2)), Color(1, 1, 1, 0.3 + 0.5 * absf(sin(t + i))))
-		if what.begins_with("pet_"):
-			c.draw_rect(r, Color("ffe2a8"))
-			c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 44), Vector2(r.size.x, 44)), Color("d8b070"))
-			var hop := absf(sin(t * 3.0)) * 10.0
-			match what:
-				"pet_nugget": _tender(c, m + Vector2(0, 34 - hop), 0.75); _eyes(c, m + Vector2(0, 28 - hop), 11, 6, t)
-				"pet_tender": _tender(c, m + Vector2(0, 22 - hop), 1.4); _eyes(c, m + Vector2(0, 14 - hop), 18, 9, t)
-				"pet_drumstick":
-					c.draw_line(m + Vector2(0, 30 - hop), m + Vector2(0, 74 - hop), Color("f0e8d8"), 16)
-					_oval(c, m + Vector2(0, 0 - hop), Vector2(48, 50), Color("b8721e")); _oval(c, m + Vector2(-6, -6 - hop), Vector2(38, 40), Color("d8923a")); _eyes(c, m + Vector2(0, -8 - hop), 17, 9, t)
-					c.draw_line(m + Vector2(-28, -24 - hop), m + Vector2(-10, -19 - hop), Color("5a3010"), 4); c.draw_line(m + Vector2(28, -24 - hop), m + Vector2(10, -19 - hop), Color("5a3010"), 4)
-				_:
-					c.draw_rect(r, Color("8ad0f0")); c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 44), Vector2(r.size.x, 44)), Color("f0dca0")); c.draw_circle(r.position + Vector2(400, 40), 26, Color("ffe060"))
-					_tender(c, m + Vector2(0, 34), 1.3, -0.4); _eyes(c, m + Vector2(0, 22), 17, 9, t); hat(c, m + Vector2(8, 4), 0.55, "trilby", Color("f0e8d0"))
-			return
-		if what.begins_with("sky"):
-			night.call(Color("0c1428"))
-			c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 40), Vector2(r.size.x, 40)), Color("060a10"))
-			match what:
-				"sky1": _cow(c, m + Vector2(sin(t) * 20, -20 + sin(t * 1.7) * 8), 0.7, sin(t * 0.8) * 0.4)
-				"sky2": _oval(c, m, Vector2(120, 110), Color("d8a888")); c.draw_circle(m + Vector2(-44, -36), 16, Color.WHITE); c.draw_circle(m + Vector2(44, -36), 16, Color.WHITE); c.draw_circle(m + Vector2(-44, -34), 7, Color("2a2a2a")); c.draw_circle(m + Vector2(44, -34), 7, Color("2a2a2a")); _oval(c, m + Vector2(sin(t * 3) * 30, 50), Vector2(34, 44), Color("d86a7a"))
-				"sky4":
-					for q: Vector2 in [Vector2(-50, 24), Vector2(50, 24), Vector2(0, -50)]: c.draw_circle(m + q + Vector2(sin(t * 4) * 12, -10), 12, Color("a0fff0")); c.draw_circle(m + q + Vector2(sin(t * 4) * 12, -10), 24, Color(0.6, 1, 0.9, 0.2))
-				"sky5":
-					_oval(c, m + Vector2(0, 90), Vector2(90, 60), Color("e8e8e8")); c.draw_line(m + Vector2(0, 70), m + Vector2(0, -20), Color("e8e8e8"), 36); _oval(c, m + Vector2(0, -34), Vector2(34, 30), Color("e8e8e8")); _oval(c, m + Vector2(0, -20), Vector2(17, 13), Color("e88a2a")); c.draw_circle(m + Vector2(-14, -42), 5, Color("101010")); c.draw_circle(m + Vector2(14, -42), 5, Color("101010"))
-			c.draw_circle(r.position + Vector2(20, 20), 7, Color("ff3a2a") if fmod(t, 1.0) < 0.6 else Color("5a1a14"))
-			c.draw_string(Kit.pc, r.position + Vector2(34, 28), "LIVE", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
-			return
-		match what:
-			"works":
-				for i in 24: c.draw_colored_polygon([r.position + Vector2(i * 20 - 20 + fmod(t * 20, 40) * 0, 0), r.position + Vector2(i * 20 - 8, 0), r.position + Vector2(i * 20 - 20, 18), r.position + Vector2(i * 20 - 32, 18)], Color("ffc820") if i % 2 else Color("2a2a2a"))
-				c.draw_colored_polygon([m + Vector2(0, -26), m + Vector2(56, 52), m + Vector2(-56, 52)], Color("ffc820"))
-				c.draw_circle(m + Vector2(-4, 6), 8, Color("1a1a1a")); c.draw_line(m + Vector2(-4, 14), m + Vector2(6, 34), Color("1a1a1a"), 8)
-				var a := sin(t * 5) * 0.5
-				c.draw_line(m + Vector2(-2, 18), m + Vector2(20 + 6 * a, 30 - 12 * a), Color("1a1a1a"), 5); c.draw_line(m + Vector2(6, 34), m + Vector2(16, 48), Color("1a1a1a"), 6); c.draw_line(m + Vector2(4, 34), m + Vector2(-10, 48), Color("1a1a1a"), 6)
-			"blur":
-				night.call(Color("182038"))
-				for i in 8: _oval(c, m + Vector2(60, 40), Vector2(120 - i * 9, 90 - i * 7), Color("e8b89a", 0.16))
-				c.draw_arc(m + Vector2(30, 10), 40, 2.6, 4.4, 12, Color(1, 1, 1, 0.3), 3)
-			"statue":
-				c.draw_rect(r, Color("a8d0e8")); c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 30), Vector2(r.size.x, 30)), Color("7ab060"))
-				c.draw_rect(Rect2(m + Vector2(-34, 24), Vector2(68, 36)), Color("a8a49a")); c.draw_rect(Rect2(m + Vector2(-16, -26), Vector2(32, 52)), Color("6a8a78")); c.draw_circle(m + Vector2(0, -38), 14, Color("6a8a78")); hat(c, m + Vector2(0, -46), 0.4, "bowler", Color("5a7a68"))
-				_oval(c, m + Vector2(120, 10), Vector2(34, 14), Color.WHITE); _oval(c, m + Vector2(-130, -30), Vector2(44, 14), Color.WHITE)
-			"tenders":
-				c.draw_rect(r, Color("c8362a")); for i in 23: for j in 8: if (i + j) % 2: c.draw_rect(Rect2(r.position + Vector2(i * 20, j * 20), Vector2(20, minf(20, r.size.y - j * 20))), Color("f0e4d8"))
-				_oval(c, m + Vector2(0, 20), Vector2(150, 46), Color("e8e4d8")); _oval(c, m + Vector2(0, 16), Vector2(130, 36), Color("f8f6f0"))
-				for q: Array in [[-60, 14, 0.2], [30, 22, -0.2], [-16, -2, 0.5]]: _tender(c, m + Vector2(q[0], q[1]), 1.0, q[2])
-				_oval(c, m + Vector2(98, 4), Vector2(28, 13), Color("ffffff")); _oval(c, m + Vector2(98, 3), Vector2(23, 9), Color("e8b83a"))
-				for i in 3: c.draw_arc(m + Vector2(-50 + i * 44, -40 + sin(t * 2 + i) * 4), 10, 1.0, 4.4, 8, Color(1, 1, 1, 0.8), 3)
-			"hats":
-				c.draw_rect(r, Color("8a9a6a")); c.draw_rect(Rect2(r.position + Vector2(0, r.size.y * 0.6), Vector2(r.size.x, r.size.y * 0.4)), Color("5a7a3a"))
-				hat(c, m + Vector2(-130, 20), 0.9, "fedora", Color("a8784a")); hat(c, m + Vector2(10, 26), 1.0, "trilby", Color("2c2a32")); hat(c, m + Vector2(140, 14), 0.8, "bowler", Color("3a3a42"))
-				for q: float in [-1.0, 1.0]: c.draw_arc(m + Vector2(10 + q * 40, 0), 54, 0, TAU, 32, Color(0, 0, 0, 0.85), 5)
-			"gas":
-				c.draw_rect(r, Color("3a4a3a")); c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 34), Vector2(r.size.x, 34)), Color("22301e"))
-				for i in 9: _oval(c, r.position + Vector2(30 + i * 50, r.size.y - 40 - fmod(t * 14 + i * 31, r.size.y - 60)), Vector2(24, 13), Color(0.6, 0.9, 0.4, 0.35))
-				hat(c, m + Vector2(0, 6), 1.1, "saucer", Color.WHITE)
-				c.draw_string(Kit.pc, m + Vector2(-38, -48), "(gas)", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color.WHITE)
-			"bed":
-				c.draw_rect(r, Color("c86ad8"))
-				for i in 16: c.draw_colored_polygon([m, m + Vector2(cos(i * TAU / 16 + t * 0.3), sin(i * TAU / 16 + t * 0.3)) * 74, m + Vector2(cos((i + 0.5) * TAU / 16 + t * 0.3), sin((i + 0.5) * TAU / 16 + t * 0.3)) * 74], Color("ffe060"))
-				c.draw_rect(Rect2(m + Vector2(-90, 4), Vector2(180, 34)), Color("f4f4f8")); c.draw_rect(Rect2(m + Vector2(-90, 34), Vector2(180, 12)), Color("8a9ac8")); _oval(c, m + Vector2(-60, 0), Vector2(26, 10), Color.WHITE)
-				c.draw_colored_polygon([m + Vector2(-26, -14), m + Vector2(-32, -48), m + Vector2(-14, -30), m + Vector2(0, -52), m + Vector2(14, -30), m + Vector2(32, -48), m + Vector2(26, -14)], Color("ffb020"))
-			"gnome":
-				c.draw_rect(r, Color("7ab060")); c.draw_rect(Rect2(r.position, Vector2(r.size.x, 60)), Color("a8d0e8"))
-				for i in 9:
-					var g := r.position + Vector2(40 + i * 47, 110 + (i % 2) * 16)
-					c.draw_colored_polygon([g + Vector2(-14, 36), g + Vector2(-10, 0), g + Vector2(10, 0), g + Vector2(14, 36)], Color("4a6a94")); c.draw_circle(g + Vector2(0, -4), 10, Color("e0ae90")); c.draw_colored_polygon([g + Vector2(-9, -2), g + Vector2(9, -2), g + Vector2(0, 20)], Color.WHITE); c.draw_colored_polygon([g + Vector2(-12, -8), g + Vector2(12, -8), g + Vector2(4 if i != 6 else -10, -42)], Color("c8382e"))
-			"brad":
-				c.draw_rect(r, Color("ffd040")); _oval(c, m + Vector2(-90, 10), Vector2(50, 60), Color("f0c8a0"))
-				for i in 5: c.draw_colored_polygon([m + Vector2(-134 + i * 20, -24), m + Vector2(-122 + i * 20, -66), m + Vector2(-108 + i * 20, -24)], Color("f0d050"))
-				c.draw_circle(m + Vector2(-108, 0), 11, Color.WHITE); c.draw_circle(m + Vector2(-72, 0), 11, Color.WHITE); c.draw_circle(m + Vector2(-108, 0), 5, Color.BLACK); c.draw_circle(m + Vector2(-72, 0), 5, Color.BLACK); _oval(c, m + Vector2(-90, 36), Vector2(17, 21), Color("6a1a1a"))
-				hat(c, m + Vector2(100, 0), 0.8, "saucer", Color.WHITE); c.draw_line(m + Vector2(40, -50), m + Vector2(160, 40), Color("e02020"), 12); c.draw_line(m + Vector2(160, -50), m + Vector2(40, 40), Color("e02020"), 12)
-				c.draw_string(Kit.pc, m + Vector2(40, 70), "JUST A BIRD", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("e02020"))
-			"heart":
-				c.draw_rect(r, Color("2a1a3a")); var k := 1.0 + 0.08 * sin(t * 4)
-				for s: float in [-1.0, 1.0]: c.draw_circle(m + Vector2(s * 21, -10) * k, 25 * k, Color("e84a7a"))
-				c.draw_colored_polygon([m + Vector2(-43, 2) * k, m + Vector2(43, 2) * k, m + Vector2(0, 50) * k], Color("e84a7a"))
-				hat(c, m + Vector2(0, -26) * k, 0.8 * k, "trilby", Color("1c1a22"))
-			"cow":
-				c.draw_rect(r, Color("a8d8f0")); c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 60), Vector2(r.size.x, 60)), Color("6ab04a")); _cow(c, m + Vector2(0, 14), 1.1, 0.0)
-				c.draw_rect(Rect2(m + Vector2(-150, 30), Vector2(50, 36)), Color("c8c4b4")); c.draw_rect(Rect2(m + Vector2(-145, 34), Vector2(40, 26)), Color("8affc8"))
-			"hatone":
-				c.draw_rect(r, Color("5a3a7a")); _oval(c, m + Vector2(0, 60), Vector2(90, 50), Color("1c1a22")); _oval(c, m + Vector2(0, 0), Vector2(48, 50), Color("e8c0a0")); _oval(c, m + Vector2(0, 34), Vector2(38, 20), Color("8a5a3a"))
-				for s: float in [-1.0, 1.0]: c.draw_circle(m + Vector2(s * 19, 0), 16, Color.WHITE); c.draw_circle(m + Vector2(s * 19, 1), 6, Color.BLACK); c.draw_arc(m + Vector2(s * 19, 0), 17, 0, TAU, 20, Color("1a1a1a"), 4)
-				hat(c, m + Vector2(0, -34), 1.0, "trilby", Color("2c2a32"))
 
 	static func _cow(c: CanvasItem, at: Vector2, k: float, turn: float) -> void:
 		c.draw_set_transform(at, turn, Vector2(k, k))

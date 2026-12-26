@@ -1073,6 +1073,13 @@ class Computer extends Mini:
 	var since := 0.0 # when he opened this one
 	var art: Texture2D # a picture of what's for sale
 	var art_of := ""
+	var glass: Porthole.Glass
+	var front: Porthole.Front # what there is before a page and after it, on Norb's own
+	var parts: Array = [] # what he's got open, in pieces: [who said it, their words in lines, how tall it is]
+	var parts_of := ""
+	var shown := {} # small pictures of what's in a list, kept while they're wanted
+	const TALL := 84.5 # a row of a list
+	const MANY := 6 # and how many there's room for
 
 	func auto() -> void:
 		for a: Array in o.apps:
@@ -1094,11 +1101,33 @@ class Computer extends Mini:
 		sheet.mouse_filter = MOUSE_FILTER_IGNORE
 		hole.add_child(sheet)
 		add_child(hole)
+		if at_home():
+			add_child(Porthole.Room.new())
+			if not robot:
+				front = Porthole.Front.new(self)
+				add_child(front)
+		glass = Porthole.Glass.new()
+		add_child(glass)
 		super()
+
+	## Norb's own, on his own desk, and not somebody else's.
+	func at_home() -> bool: return false
+
+	## Something's on it instead of a page: the start-up, the desktop, or tenders.
+	func covered() -> bool: return front != null and front.mode != ""
+
+	## It's done starting up.
+	func started() -> void: pass
+
+	## How much is new in that one.
+	func waiting(_i: int) -> int: return 0
+
+	func mouse_at(e: InputEvent) -> Vector2: return Porthole.bent(super(e), screen())
 
 	func _process(dt: float) -> void:
 		super(dt)
-		var r := window() if t >= 0.5 else Rect2()
+		glass.over(screen())
+		var r := window() if t >= 0.5 and not covered() else Rect2()
 		if r.has_area() and not robot:
 			var by := Input.get_axis("g_near", "g_farther") # the stick he reads the files with
 			if absf(by) > 0.2: roll(by * dt * 560.0)
@@ -1116,7 +1145,7 @@ class Computer extends Mini:
 		if not open or row >= items().size(): return Rect2()
 		var s := screen()
 		var end_ := choice(0).position.y - 8.0 if answering() else s.end.y - 46.0
-		return Rect2(s.position.x + 14, s.position.y + 166, s.size.x - 28, end_ - s.position.y - 166)
+		return Rect2(s.position.x + 14, s.position.y + 172, s.size.x - 28, end_ - s.position.y - 172)
 
 	func roll(by: float) -> void:
 		scroll = clampf(scroll + by, 0.0, deep)
@@ -1146,15 +1175,42 @@ class Computer extends Mini:
 		if not open or row >= items().size(): return
 		var it: Dictionary = items()[row]
 		var r := window()
-		var lines := TextParagraph.new()
-		lines.width = _wide(it, r.size.x)
-		lines.add_string(_words(it), Kit.pc, 26)
-		_fits(lines.get_size().y + 28)
-		var y := r.position.y + 6 - seen
-		for i in lines.get_line_count():
-			if y > r.position.y - 40 and y < r.end.y: lines.draw_line(c.get_canvas_item(), Vector2(r.position.x + 20, y), i, Color("2a2824"))
-			y += lines.get_line_size(i).y
+		_split(it, _wide(it, r.size.x))
+		var h := 28.0
+		for q: Array in parts: h += q[2]
+		_fits(h)
+		var y := r.position.y + 12 - seen
+		for q: Array in parts:
+			var x := r.position.x + 22
+			var at := y
+			if q[0] != "": # somebody's had something to say about it
+				var box := Rect2(x + 62, y, parts[0][3] - 62, q[2] - 14)
+				if y < r.end.y and box.end.y > r.position.y:
+					c.draw_rect(box, Color("efe9d8"))
+					c.draw_rect(Rect2(box.position, Vector2(4, box.size.y)), Color("8ab0d0"))
+					_poster(Vector2(x, y + 2), 48.0, q[0], c)
+					c.text(Vector2(x + 78, y + 27), q[0], 26, Color("1a5a8a"))
+				x += 78
+				at += 32
+			for i in q[1].get_line_count():
+				if at > r.position.y - 50 and at < r.end.y: q[1].draw_line(c.get_canvas_item(), Vector2(x, at), i, Color("1e1c18"))
+				at += q[1].get_line_size(i).y
+			y += q[2]
 		_side(c, r)
+
+	## What it says, a piece at a time, with what everybody's said back set apart from it.
+	func _split(it: Dictionary, wide: float) -> void:
+		var words := _words(it)
+		var of := "%s %d %s" % [words, int(wide), Settings.large]
+		if of == parts_of: return
+		parts_of = of
+		parts = []
+		for q: String in words.split("\n\n"):
+			var who := q.substr(2).get_slice(": ", 0) if q.begins_with("> ") and ": " in q else ""
+			var l := TextParagraph.new()
+			l.width = wide - (90 if who != "" else 0)
+			l.add_string(q if who == "" else q.substr(4 + who.length()), Kit.pc, 30)
+			parts.append([who, l, l.get_size().y + (56.0 if who != "" else 20.0), wide])
 
 	func _words(it: Dictionary) -> String:
 		var mine := int(G.looked.get("re_" + it.title, 0))
@@ -1273,24 +1329,44 @@ class Computer extends Mini:
 		return Rect2(Vector2(screen().end.x - 38, screen().position.y + 8), Vector2(28, 26))
 
 	func line(i: int) -> Rect2:
-		return Rect2(screen().position + Vector2(24, 104 + (i - first()) * 62), Vector2(992, 56))
+		return Rect2(screen().position + Vector2(14, 90 + (i - first()) * TALL), Vector2(998, TALL - 1.0))
 
 	## The list slides, so that the one he's on is always there to see.
 	func first() -> int:
-		top = clampi(clampi(top, row - 7, row), 0, maxi(0, items().size() - 8))
+		top = clampi(clampi(top, row - MANY + 1, row), 0, maxi(0, items().size() - MANY))
 		return top
 
 	func on_page(i: int) -> bool:
-		return i >= first() and i < first() + 8
+		return i >= first() and i < first() + MANY
 
-	## Who posted it: their picture, or the first letter of their name, for everybody who hasn't worked out how.
-	func _poster(at: Vector2, big: float, from: String) -> void:
+	## Who it's from: their picture, or the first letter of their name, for everybody who hasn't worked out how.
+	func _poster(at: Vector2, big: float, from: String, c: CanvasItem = self) -> void:
+		var r := Rect2(at, Vector2(big, big))
 		var me := Art.avatar(from)
-		if me:
-			draw_texture_rect(me, Rect2(at, Vector2(big, big)), false)
-		elif app == 0 and from != "":
-			draw_rect(Rect2(at, Vector2(big, big)), Color.from_hsv(fmod(absi(from.get_slice(",", 0).hash()) * 0.013, 1.0), 0.35, 0.62))
-			middle(at + Vector2(big / 2, big * 0.72), from.left(1).to_upper(), int(big * 0.7), Color("f4f0e4"), Kit.pc)
+		if from.to_lower().begins_with("mom"):
+			if not shown.has("mom"): shown["mom"] = Art.face("Mom", {})
+			me = shown["mom"]
+		c.draw_rect(r.grow(2), Color("6a665a"))
+		if me: c.draw_texture_rect(me, r, false)
+		else:
+			var l := from.lstrip("\"$([ ").left(1).to_upper()
+			var px := int(big * 0.7)
+			c.draw_rect(r, Color.from_hsv(fmod(absi(from.get_slice(",", 0).hash()) * 0.013, 1.0), 0.35, 0.62))
+			c.draw_string(Kit.pc, at + Vector2((big - Kit.pc.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) / 2, big * 0.72), l, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("f4f0e4"))
+
+	## The same, beside something in a list: what's for sale is seen there itself, or its price is.
+	func _beside(at: Vector2, big: float, it: Dictionary) -> void:
+		if it.has("art"):
+			if not shown.has(it.art): shown[it.art] = Art.pic(it.art)
+			var pic: Texture2D = shown[it.art]
+			var side := minf(pic.get_width(), pic.get_height() * 0.5)
+			draw_rect(Rect2(at, Vector2(big, big)).grow(2), Color("6a665a"))
+			draw_texture_rect_region(pic, Rect2(at, Vector2(big, big)), Rect2((pic.get_width() - side) / 2, pic.get_height() * 0.2, side, side))
+		elif it.from.begins_with("$"):
+			draw_rect(Rect2(at, Vector2(big, big)).grow(2), Color("6a665a"))
+			draw_rect(Rect2(at, Vector2(big, big)), Color("f0d890"))
+			middle(at + Vector2(big / 2, big * 0.78), "$", int(big * 0.8), Color("7a5a1a"), Kit.pc)
+		else: _poster(at, big, it.from)
 
 	func bevel(r: Rect2, c: Color, up := true) -> void:
 		draw_rect(r, c)
@@ -1301,14 +1377,24 @@ class Computer extends Mini:
 		draw_line(Vector2(r.position.x, r.end.y), r.end, b, 2)
 		draw_line(Vector2(r.end.x, r.position.y), r.end, b, 2)
 
-	func _draw() -> void:
-		pivot_offset = size / 2
-		scale = Vector2.ONE * (minf(size.x / 1114.0, size.y / 712.0) if Settings.large else 1.0)
+	## Somebody else's stands in the dark.
+	func _around(s: Rect2) -> void:
+		if at_home(): return
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0a0c"))
-		var s := screen()
 		draw_rect(s.grow(34), Color("a39c86"))
 		draw_rect(s.grow(12), Color("3a372e"))
-		if t < 0.5:
+
+	## All of it, desk and all, is a bit nearer with large text.
+	func _nearer() -> void:
+		pivot_offset = size / 2
+		scale = Vector2.ONE * (minf(size.x / 1114.0, size.y / 712.0) if Settings.large else 1.0)
+
+	func _draw() -> void:
+		_nearer()
+		var s := screen()
+		_around(s)
+		if covered(): return
+		if t < 0.5 and front == null:
 			draw_rect(s, Color("04140c"))
 			text(s.position + Vector2(30, 60), "PORTHOLES 98  640K OK", 30, UI.GREEN, Kit.pc)
 			return
@@ -1325,13 +1411,11 @@ class Computer extends Mini:
 		body(Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132)))
 		var act: bool = open and row < items().size() and items()[row].has("act")
 		text(Vector2(s.position.x + 20, s.end.y - 16), foot(), 24, Color("1a1a22") if not act else Color("a02020"), Kit.pc)
-		for y in range(int(s.position.y), int(s.end.y), 4):
-			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
 
 	func foot() -> String:
 		var more := "There's more   " if open and scroll < deep - 1.0 else ""
 		if answering(): return more + "%s replies   %s goes back" % [Controls.key("use"), Controls.key("back")]
-		if not open: return "%s   %s opens   %s leaves" % [tabs_are(), Controls.key("use"), Controls.key("back")]
+		if not open: return "%s   %s opens   %s %s" % [tabs_are(), Controls.key("use"), Controls.key("back"), "goes back" if at_home() else "leaves"]
 		var it: Dictionary = items()[row]
 		return more + ("%s: %s   %s goes back" % [Controls.key("use"), it.get("do", "SEND"), Controls.key("back")] if it.has("act") else "%s goes back" % Controls.key("back"))
 
@@ -1344,29 +1428,23 @@ class Computer extends Mini:
 
 	func choice(i: int) -> Rect2:
 		var n: int = items()[row].re.size()
-		return Rect2(screen().position + Vector2(28, 594 - (n - i) * 42), Vector2(984, 38))
+		return Rect2(screen().position + Vector2(24, 594 - (n - i) * 48), Vector2(992, 44))
 
 	func body(page: Rect2) -> void:
-		draw_rect(page, Color("f2efe2"))
+		draw_rect(page, Color("fbf8ee"))
 		var it: Dictionary = items()[row] if row < items().size() else {}
 		if not open:
 			for i in items().size():
-				if not on_page(i): continue
-				var r := line(i)
-				var q: Dictionary = items()[i]
-				draw_rect(r, Color("c8d4f0") if i == row else (Color("e8e4d4") if i % 2 else Color("efebdc")))
-				var fresh: bool = not G.looked.has("pc_" + q.title)
-				text(r.position + Vector2(14, 25), ("* " if fresh else "  ") + q.title, 27, Color("1a2a8a") if not q.has("act") else Color("a02020"), Kit.pc)
-				text(r.position + Vector2(34, 47), q.from, 22, Color("6a665a"), Kit.pc)
-				_poster(r.end - Vector2(56, 52), 48.0, q.from)
-			if items().size() > 8: # where in the list he is
-				var bar := Rect2(page.end.x - 6, page.position.y + 4, 4, page.size.y - 8)
-				draw_rect(bar, Color("c8c4b4"))
-				draw_rect(Rect2(bar.position + Vector2(0, bar.size.y * first() / items().size()), Vector2(4, bar.size.y * 8 / items().size())), Color("1a2a8a"))
+				if on_page(i): _row(line(i), items()[i], i == row)
+			if items().size() > MANY: # where in the list he is
+				var bar := Rect2(page.end.x - 12, page.position.y, 12, page.size.y)
+				draw_rect(bar, Color("dcd6c4"))
+				bevel(Rect2(bar.position + Vector2(0, bar.size.y * first() / items().size()), Vector2(12, bar.size.y * MANY / items().size())), Color("bcb8ac"))
 		else:
-			text(page.position + Vector2(20, 34), it.title, 30, Color("1a2a8a"), Kit.pc)
-			text(page.position + Vector2(20, 60), it.from, 22, Color("6a665a"), Kit.pc)
-			_poster(page.position + Vector2(page.size.x - 76, 8), 58.0, it.from)
+			draw_rect(Rect2(page.position, Vector2(page.size.x, 78)), Color("e2e8f8"))
+			_beside(page.position + Vector2(16, 10), 58.0, it)
+			text(page.position + Vector2(92, 40), it.title, fit(Kit.pc, it.title, 35, page.size.x - 110), Color("16183a"), Kit.pc)
+			text(page.position + Vector2(92, 68), it.from, 25, Color("5a564a"), Kit.pc)
 			if it.has("art"):
 				if art_of != it.art:
 					art_of = it.art
@@ -1378,8 +1456,23 @@ class Computer extends Mini:
 			for i in shots.size():
 				if shots.size() == 1: Photos.card(self, Vector2(page.end.x - 176, page.position.y + 232), 270.0, shots[i], 0.02)
 				else: Photos.card(self, Vector2(page.end.x - 108, page.position.y + 152 + i * 126), 138.0, shots[i], [0.03, -0.04, 0.02][i % 3])
-			draw_line(page.position + Vector2(20, 72), page.position + Vector2(page.size.x - 20, 72), Color("8a867a"), 2)
 			if answering():
 				for i in it.re.size():
-					draw_rect(choice(i), Color("ffe08a") if i == pick else Color("e0dccc"))
-					text(choice(i).position + Vector2(14, 27), "> " + it.re[i][0], 26, Color("2a2824"), Kit.pc)
+					_say(choice(i), it.re[i][0], i == pick)
+
+	## One of a list: who it's from, what it's called, and a red dot till he's read it.
+	func _row(r: Rect2, q: Dictionary, on: bool) -> void:
+		var fresh: bool = not G.looked.has("pc_" + q.title)
+		if on: draw_rect(r, Color("23306e"))
+		else: draw_rect(Rect2(r.position + Vector2(18, r.size.y - 1), Vector2(r.size.x - 36, 2)), Color("d4cfbe"))
+		if fresh: draw_circle(r.position + Vector2(24, 42), 8, Color("ffd84a") if on else Color("c8322a"))
+		_beside(r.position + Vector2(46, 12), 60.0, q)
+		var ink := Color.WHITE if on else Color("a02020") if q.has("act") else Color("16183a") if fresh else Color("4a4a5a")
+		text(r.position + Vector2(126, 39), q.title, fit(Kit.pc, q.title, 33, r.size.x - 140), ink, Kit.pc)
+		text(r.position + Vector2(126, 69), q.from, 25, Color("c8d4f0") if on else Color("5a564a"), Kit.pc)
+
+	## Something he could say.
+	func _say(r: Rect2, words: String, on: bool) -> void:
+		draw_rect(r, Color("23306e") if on else Color("e6dfcc"))
+		text(r.position + Vector2(16, 31), words, fit(Kit.pc, words, 29, r.size.x - 70), Color.WHITE if on else Color("1e1c18"), Kit.pc)
+		if on: text(r.position + Vector2(r.size.x - 40, 31), Controls.key("use"), 26, Color.WHITE, Kit.pc)

@@ -493,6 +493,8 @@ class Desk extends Mini.Computer:
 		super(opts)
 		page_only = true
 
+	func at_home() -> bool: return true
+
 	func begin() -> void:
 		o["apps"] = [["DoYourOwn", []]]
 		got_cases = Forum.catch_up()
@@ -704,7 +706,7 @@ class Desk extends Mini.Computer:
 		return app == 2 and on_ >= 0 and on_ < pile.size()
 
 	func _input(e: InputEvent) -> void:
-		if ended or filling or t < 0.5: return
+		if ended or filling or covered() or t < 0.5: return
 		if not scene.is_empty():
 			if Mini.pressed(e) or e.is_action_pressed("g_back"):
 				get_viewport().set_input_as_handled()
@@ -767,19 +769,18 @@ class Desk extends Mini.Computer:
 
 	func _button(r: Rect2, words: String, on := true) -> void:
 		bevel(r, Color("ffe08a") if on else Color("e0dccc"))
-		middle(r.get_center() + Vector2(0, 9), words, 27, Color("2a2824"), Kit.pc)
+		middle(r.get_center() + Vector2(0, 9), words, 29, Color("2a2824"), Kit.pc)
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0a0c"))
+		_nearer()
+		if covered(): return
 		var s := screen()
-		draw_rect(s.grow(34), Color("a39c86"))
-		draw_rect(s.grow(12), Color("3a372e"))
 		var grey := Color("bcb8ac")
 		bevel(Rect2(s.position + Vector2(4, 4), s.size - Vector2(8, 8)), grey)
 		draw_rect(Rect2(s.position + Vector2(8, 8), Vector2(s.size.x - 16, 28)), Color("23306e"))
-		text(s.position + Vector2(18, 30), "DoYourOwn 2.0 - Logged in as TruthHound_88 (%s)" % Forum.RANKS[Forum.rank()][0], 26, Color.WHITE, Kit.pc)
+		text(s.position + Vector2(18, 30), "DoYourOwn 2.0 - Logged in as TruthHound_88 (%s)" % Forum.RANKS[Forum.rank()][0], 29, Color.WHITE, Kit.pc)
 		bevel(shut(), grey)
-		middle(shut().get_center() + Vector2(0, 8), "x", 26, Color.BLACK, Kit.pc)
+		middle(shut().get_center() + Vector2(0, 8), "x", 29, Color.BLACK, Kit.pc)
 		for i in TABS.size():
 			bevel(tab(i), grey.lightened(0.25) if i == app else grey.darkened(0.08), i == app)
 			middle(tab(i).get_center() + Vector2(0, 8), TABS[i], 25, Color("1a1a22"), Kit.pc)
@@ -787,7 +788,7 @@ class Desk extends Mini.Computer:
 				draw_circle(tab(i).position + Vector2(140, 6), 12, Color("c83a2a"))
 				middle(tab(i).position + Vector2(140, 13), str(Letters.new_ones()), 21, Color.WHITE, Kit.pc)
 		var page := Rect2(s.position + Vector2(14, 90), s.size - Vector2(28, 132))
-		draw_rect(page, Color("f2efe2"))
+		draw_rect(page, Color("fbf8ee"))
 		if not scene.is_empty(): _scene_page(page)
 		else:
 			match app:
@@ -796,11 +797,9 @@ class Desk extends Mini.Computer:
 				2: _queue_page(page)
 				3: _power_page(page)
 				4: _letters_page(page)
-		text(Vector2(s.position.x + 20, s.end.y - 16), news if news != "" else "", 23, Color("1a2a8a"), Kit.pc)
+		text(Vector2(s.position.x + 20, s.end.y - 16), news if news != "" else "", 25, Color("1a2a8a"), Kit.pc)
 		var k := "%s/%s   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
-		text(Vector2(s.end.x - 20 - Kit.pc.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, s.position.y + 76), k, 22, Color("4a4a4a"), Kit.pc)
-		for y in range(int(s.position.y), int(s.end.y), 4):
-			draw_line(Vector2(s.position.x, y), Vector2(s.end.x, y), Color(0, 0, 0, 0.07), 1)
+		text(Vector2(s.end.x - 20 - Kit.pc.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, s.position.y + 76), k, 24, Color("4a4a4a"), Kit.pc)
 
 	func _scene_page(page: Rect2) -> void:
 		text(page.position + Vector2(20, 38), heading if heading != "" else "CONGRATULATIONS, %s!" % str(Forum.RANKS[Forum.rank()][0]).to_upper(), 32, Color("a02020"), Kit.pc)
@@ -810,7 +809,7 @@ class Desk extends Mini.Computer:
 			text(Vector2(page.position.x + 24, y), scene[i][0] + ":", 26, Color("1a2a8a") if mine else Color("a02020"), Kit.pc)
 			draw_multiline_string(Kit.pc, Vector2(page.position.x + 230, y), scene[i][1], HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 260, 26, 3, Color("2a2824"))
 			y += Kit.pc.get_multiline_string_size(scene[i][1], HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 260, 26, 3).y + 9
-		text(Vector2(page.position.x + 24, page.end.y - 10), "%s goes on" % Controls.key("use"), 22, Color("6a665a"), Kit.pc)
+		text(Vector2(page.position.x + 24, page.end.y - 10), "%s goes on" % Controls.key("use"), 24, Color("6a665a"), Kit.pc)
 
 	func _rank_page(page: Rect2) -> void:
 		var r := Forum.rank()
@@ -819,10 +818,10 @@ class Desk extends Mini.Computer:
 			var x := page.position.x + 24 + i * 7.0
 			var q: Array = Forum.RANKS[i]
 			var on := i == r
-			if on: draw_rect(Rect2(x - 8, y, 560, 34), Color("c8d4f0"))
-			text(Vector2(x, y + 25), q[0], 27, Color("1a2a8a") if on else Color("2a2824") if i < r else Color("9a968a"), Kit.pc)
-			for k in i: draw_rect(Rect2(x + 322 + k * 13, y + 12, 9, 9), Color("c8961a") if i <= r else Color("d0ccbc"))
-			if on: text(Vector2(x + 470, y + 25), "< HIM", 25, Color("a02020"), Kit.pc)
+			if on: draw_rect(Rect2(x - 8, y, 560, 34), Color("23306e"))
+			text(Vector2(x, y + 25), q[0], 29, Color.WHITE if on else Color("2a2824") if i < r else Color("9a968a"), Kit.pc)
+			for k in i: draw_rect(Rect2(x + 366 + k * 12, y + 12, 9, 9), Color("c8961a") if i <= r else Color("d0ccbc"))
+			if on: text(Vector2(x + 482, y + 25), "< HIM", 27, Color("ffe08a"), Kit.pc)
 		var x := page.end.x - 342
 		var me := Art.avatar("TruthHound_88")
 		if me: draw_texture_rect(me, Rect2(x + 116, page.position.y + 16, 96, 96), false)
@@ -841,29 +840,28 @@ class Desk extends Mini.Computer:
 		var ink := Color("2a2824")
 		var m: Array = Forum.MOODS[mood]
 		text(page.position + Vector2(20, 34), "The board is feeling: %s" % m[0], 29, Color("a02020"), Kit.pc)
-		text(page.position + Vector2(20, 62), m[1], 24, Color("6a665a"), Kit.pc)
+		text(page.position + Vector2(20, 62), m[1], 26, Color("6a665a"), Kit.pc)
 		draw_line(page.position + Vector2(20, 74), page.position + Vector2(page.size.x - 20, 74), Color("8a867a"), 2)
 		var y := page.position.y + 106
 		if picked.size() > 1: text(Vector2(page.position.x + 20, y), picked[1][2], 31, Color("1a2a8a"), Kit.pc)
 		else: text(Vector2(page.position.x + 20, y), "(no title yet)", 31, Color("9a968a"), Kit.pc)
 		var words := ""
 		for i in picked.size(): words += [picked[i][0], " " + str(picked[i][0]) + ".", " " + str(picked[i][0])][i]
-		draw_multiline_string(Kit.pc, Vector2(page.position.x + 20, y + 36), words + ("_" if fmod(t, 1.0) < 0.5 and after.is_empty() else ""), HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 40, 27, 4, ink)
+		draw_multiline_string(Kit.pc, Vector2(page.position.x + 20, y + 36), words + ("_" if fmod(t, 1.0) < 0.5 and after.is_empty() else ""), HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 40, 29, 4, ink)
 		if not after.is_empty():
-			if Forum.has("sign"): text(Vector2(page.position.x + 20, y + 146), Forum.SIGNS[int(Forum.box().get("sign", 0)) % Forum.SIGNS.size()], 22, Color("8a867a"), Kit.pc)
-			for i in after.size(): text(Vector2(page.position.x + 20, y + 192 + i * 38), "> " + str(after[i]), 27, ink, Kit.pc)
+			if Forum.has("sign"): text(Vector2(page.position.x + 20, y + 146), Forum.SIGNS[int(Forum.box().get("sign", 0)) % Forum.SIGNS.size()], 24, Color("8a867a"), Kit.pc)
+			for i in after.size(): text(Vector2(page.position.x + 20, y + 192 + i * 38), "> " + str(after[i]), 29, ink, Kit.pc)
 			_button(spot(0), "WRITE ANOTHER")
 			return
-		text(Vector2(page.position.x + 26, screen().position.y + 360), ["How does it start?", "What's the claim?", "What's the proof?"][mini(part, 2)], 25, Color("6a665a"), Kit.pc)
+		text(Vector2(page.position.x + 26, screen().position.y + 360), ["How does it start?", "What's the claim?", "What's the proof?"][mini(part, 2)], 27, Color("6a665a"), Kit.pc)
 		for i in 3:
-			draw_rect(spot(i), Color("ffe08a") if i == row else Color("e0dccc"))
-			text(spot(i).position + Vector2(16, 34), "> " + str(hand[mini(part, 2)][i][0]), 26, ink, Kit.pc)
+			_say(spot(i), str(hand[mini(part, 2)][i][0]), i == row)
 
 	func _queue_page(page: Rect2) -> void:
 		var ink := Color("2a2824")
 		if on_ < 0 or on_ >= pile.size():
 			middle(Vector2(page.get_center().x, page.position.y + 70), Forum.NIGHTS[Forum.tonight()][0] if on_ < 0 else "%d right, %d wrong" % [right, wrong], 40, Color("1a2a8a"), Kit.pc)
-			draw_multiline_string(Kit.pc, page.position + Vector2(120, 130), Forum.NIGHTS[Forum.tonight()][1] + "\n\nThree mistakes and the shift's over." if on_ < 0 else ("" if why == "" else "The last one: " + why), HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 240, 28, 8, ink)
+			draw_multiline_string(Kit.pc, page.position + Vector2(120, 130), Forum.NIGHTS[Forum.tonight()][1] + "\n\nThree mistakes and the shift's over." if on_ < 0 else ("" if why == "" else "The last one: " + why), HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 240, 30, 8, ink)
 			_button(spot(0), "START A SHIFT" if on_ < 0 else "ANOTHER SHIFT")
 			return
 		var q: Array = pile[on_]
@@ -874,7 +872,7 @@ class Desk extends Mini.Computer:
 		var me := null if hidden else Art.avatar(q[0])
 		if me: draw_texture_rect(me, Rect2(r.position + Vector2(16, 16), Vector2(52, 52)), false)
 		else: draw_circle(r.position + Vector2(42, 42), 25, Color("9a968a") if hidden else Color.from_hsv(fmod(absi(str(q[0]).hash()) * 0.013, 1.0), 0.4, 0.75))
-		text(r.position + Vector2(84, 50), "(somebody)" if hidden else q[0], 28, Color("1a2a8a"), Kit.pc)
+		text(r.position + Vector2(84, 50), "(somebody)" if hidden else q[0], 30, Color("1a2a8a"), Kit.pc)
 		draw_multiline_string(Kit.pc, r.position + Vector2(24, 116), str(q[1]).to_upper() if night == "caps" else q[1], HORIZONTAL_ALIGNMENT_LEFT, 512, 33, 5, ink)
 		bar(Vector2(r.position.x, r.end.y + 12), 560, clock / full, Color("c8961a") if clock > full * 0.3 else Color("c83a2a"))
 		var x := page.position.x + 612
@@ -886,22 +884,22 @@ class Desk extends Mini.Computer:
 			y += Kit.pc.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 372, 24, 3).y + 8
 		_button(side(0), "<  LET IT STAY" if night == "wires" else "<  DELETE IT", false)
 		_button(side(1), "DELETE IT  >" if night == "wires" else "LET IT STAY  >", false)
-		text(page.position + Vector2(26, 376), why, 22, Color("a02020"), Kit.pc)
+		text(page.position + Vector2(26, 376), why, 24, Color("a02020"), Kit.pc)
 		for i in 3: draw_rect(Rect2(page.end.x - 100 + i * 26, page.end.y - 30, 20, 16), Color("c83a2a") if i < wrong else Color("d0ccbc"))
-		text(Vector2(page.position.x + 26, page.end.y - 14), "%d of %d" % [on_ + 1, pile.size()], 24, Color("6a665a"), Kit.pc)
+		text(Vector2(page.position.x + 26, page.end.y - 14), "%d of %d" % [on_ + 1, pile.size()], 26, Color("6a665a"), Kit.pc)
 
 	func _power_page(page: Rect2) -> void:
-		text(page.position + Vector2(18, 28), "They only came with the software. Nobody's tested them on anything that isn't a forum.", 23, Color("6a665a"), Kit.pc)
+		text(page.position + Vector2(18, 28), "They came with the software. Tested on forums ONLY.", 25, Color("6a665a"), Kit.pc)
 		var i := 0
 		for p: String in Forum.POWERS:
 			var r := spot(i)
 			var mine := Forum.has(p)
-			draw_rect(r, Color("c8d4f0") if i == row else Color("e8e4d4") if i % 2 else Color("efebdc"))
-			text(r.position + Vector2(14, 30), Forum.POWERS[p][0] if mine else "(locked)", 27, Color("1a2a8a") if mine else Color("9a968a"), Kit.pc)
+			draw_rect(r, Color("23306e") if i == row else Color("e8e4d4") if i % 2 else Color("efebdc"))
+			text(r.position + Vector2(14, 30), Forum.POWERS[p][0] if mine else "(locked)", 29, Color.WHITE if i == row else Color("1a2a8a") if mine else Color("7a766a"), Kit.pc)
 			var needs := ""
 			for q: Array in Forum.RANKS:
 				if q[3] == p: needs = q[0]
-			text(r.position + Vector2(300, 30), Forum.POWERS[p][1] if mine else "Comes with: " + needs, 25, Color("2a2824") if mine else Color("9a968a"), Kit.pc)
+			text(r.position + Vector2(300, 30), Forum.POWERS[p][1] if mine else "Comes with: " + needs, 25, Color("e4eaff") if i == row else Color("2a2824") if mine else Color("7a766a"), Kit.pc)
 			i += 1
 
 
@@ -910,43 +908,42 @@ class Desk extends Mini.Computer:
 		if me: draw_texture_rect(me, Rect2(at, Vector2(big, big)), false)
 		else:
 			draw_circle(at + Vector2(big, big) / 2, big / 2, Color.from_hsv(fmod(absi(who.hash()) * 0.013, 1.0), 0.4, 0.75))
-			middle(at + Vector2(big / 2, big / 2 + 9), who.left(1), 28, Color.WHITE, Kit.pc)
+			middle(at + Vector2(big / 2, big / 2 + 9), who.left(1), 30, Color.WHITE, Kit.pc)
 
 	func _letters_page(page: Rect2) -> void:
 		var ink := Color("2a2824")
 		var l := Letters.all()
 		if letter == "":
-			text(page.position + Vector2(18, 32), "Only he can read these. He's checked the lock.", 23, Color("6a665a"), Kit.pc)
-			if l.is_empty(): middle(page.get_center(), "Nobody's written yet. They write to people with a rank.", 28, Color("9a968a"), Kit.pc)
+			text(page.position + Vector2(18, 32), "Only he can read these. He's checked the lock.", 25, Color("6a665a"), Kit.pc)
+			if l.is_empty(): middle(page.get_center(), "Nobody's written yet. They write to people with a rank.", 30, Color("9a968a"), Kit.pc)
 			for i in l.size():
 				var r := spot(i)
 				var fresh := Letters.waiting(l[i])
-				draw_rect(r, Color("c8d4f0") if i == row else Color("e8e4d4") if i % 2 else Color("efebdc"))
+				draw_rect(r, Color("23306e") if i == row else Color("e8e4d4") if i % 2 else Color("efebdc"))
 				_face(r.position + Vector2(10, 8), l[i])
-				text(r.position + Vector2(68, 39), l[i], 28, Color("1a2a8a"), Kit.pc)
+				text(r.position + Vector2(68, 39), l[i], 30, Color.WHITE if i == row else Color("1a2a8a"), Kit.pc)
 				var n := Letters.said(l[i]).size()
 				var words: String = str(Letters.WHO[l[i]].parts[n].says).get_slice("\n", 0) if fresh else "\"%s\"" % Letters.WHO[l[i]].parts[n - 1].re[int(Letters.said(l[i])[-1])][1].get_slice("\n", 0)
-				var room := 520.0
+				var room := 490.0
 				while Kit.pc.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x > room: words = words.left(words.length() - 5).strip_edges() + "..."
-				text(r.position + Vector2(290, 38), words, 24, ink if fresh else Color("8a867a"), Kit.pc)
-				text(r.position + Vector2(850, 38), "NEW" if fresh else "the end" if Letters.over(l[i]) else "answered", 24, Color("c83a2a") if fresh else Color("8a867a"), Kit.pc)
+				text(r.position + Vector2(290, 38), words, 26, Color("e4eaff") if i == row else ink if fresh else Color("6a665a"), Kit.pc)
+				text(r.position + Vector2(850, 38), "NEW" if fresh else "the end" if Letters.over(l[i]) else "answered", 26, Color("ffe08a") if i == row else Color("c83a2a") if fresh else Color("6a665a"), Kit.pc)
 			return
 		var done := Letters.said(letter).size() - (1 if reply >= 0 else 0)
 		var q: Dictionary = Letters.WHO[letter].parts[done]
 		_face(page.position + Vector2(22, 16), letter, 52)
 		text(page.position + Vector2(90, 50), letter, 30, Color("1a2a8a"), Kit.pc)
 		var y := page.position.y + 104
-		draw_multiline_string(Kit.pc, Vector2(page.position.x + 24, y), q.says, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 60, 26, 9, ink)
+		draw_multiline_string(Kit.pc, Vector2(page.position.x + 24, y), q.says, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 60, 29, 9, ink)
 		y += Kit.pc.get_multiline_string_size(q.says, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 60, 26, 9).y + 26
 		if reply < 0:
 			for i in 3:
-				bevel(spot(i), Color("ffe08a") if i == row else Color("e0dccc"))
-				text(spot(i).position + Vector2(18, 33), q.re[i][0], 27, ink, Kit.pc)
+				_say(spot(i), q.re[i][0], i == row)
 			return
-		text(Vector2(page.position.x + 24, y), "TruthHound_88: " + q.re[reply][0], 26, Color("1a2a8a"), Kit.pc)
+		text(Vector2(page.position.x + 24, y), "TruthHound_88: " + q.re[reply][0], 29, Color("1a2a8a"), Kit.pc)
 		y += 36
 		var back: String = q.re[reply][1] + ("\n\n" + Letters.WHO[letter].end[Letters.manner(letter)] if Letters.over(letter) else "")
-		draw_multiline_string(Kit.pc, Vector2(page.position.x + 24, y), back, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 60, 26, 6, Color("a02020"))
+		draw_multiline_string(Kit.pc, Vector2(page.position.x + 24, y), back, HORIZONTAL_ALIGNMENT_LEFT, page.size.x - 60, 29, 6, Color("a02020"))
 		_button(spot(0), "PUT IT AWAY")
 
 

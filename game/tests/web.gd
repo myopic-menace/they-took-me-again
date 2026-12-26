@@ -131,6 +131,7 @@ func _ready() -> void:
 	G.chapter = 7
 	await tabs()
 	await ways(empty)
+	await desktop()
 	print("WEB PASSED" if bad == 0 else "WEB FAILED: %d" % bad)
 	get_tree().quit(bad)
 
@@ -234,5 +235,70 @@ func ways(empty: Array) -> void:
 	await pad(JOY_BUTTON_B)
 	check(m.with == "" and not m.ended, "B shuts the chat")
 	check(m.called(4) == "Buddies (%d)" % Net.unread() and m.row == 0, "back to who he was talking to")
+	await pad(JOY_BUTTON_DPAD_RIGHT)
+	check(m.app == 4 and m.row == 4, "right goes over to the other column of people")
+	await pad(JOY_BUTTON_DPAD_RIGHT)
+	check(m.app == 0, "and then on to the next tab")
+	await pad(JOY_BUTTON_LEFT_SHOULDER)
 	await pad(JOY_BUTTON_B)
-	check(m.ended, "and then gets him up")
+	check(m.front.mode == "desk" and m.front.row == 4 and not m.ended, "then back to the desktop")
+	await pad(JOY_BUTTON_B)
+	check(m.ended, "and then B gets him up")
+
+
+## The start-up, what there is before a page, and what comes out when nobody's there.
+func desktop() -> void:
+	var apps := [["DoYourOwn", g.story._forum()], ["Mail", g.story._mail()], ["Shop", g.story._shop()], ["Web", []], ["Buddies", []]]
+	G.looked = {}
+	Porthole.warm = -1
+	m.free()
+	m = Net.Browser.new({"apps": apps})
+	m.phone = -1.0
+	g.ui.over.add_child(m)
+	await frames(40)
+	check(m.front.mode == "boot", "it starts up first")
+	await pad(JOY_BUTTON_A)
+	check(m.front.mode == "desk" and not m.open, "any button skips that, and does nothing else: " + m.front.mode)
+	check(m.waiting(1) == m.o.apps[1][1].size() and m.waiting(3) == Net.MARKS.size(), "what's new is counted")
+	await pad(JOY_BUTTON_DPAD_DOWN)
+	await pad(JOY_BUTTON_A)
+	check(m.front.mode == "" and m.app == 1 and not m.open, "A opens the mail")
+	await pad(JOY_BUTTON_A, 40)
+	check(m.open, "and then a letter")
+	await pad(JOY_BUTTON_B)
+	await pad(JOY_BUTTON_B)
+	check(m.front.mode == "desk" and m.front.row == 1, "B, twice, and he's back where he was")
+	await pad(JOY_BUTTON_DPAD_RIGHT)
+	check(m.front.row == 4, "right goes over to the other icons")
+	m.front.idle = Porthole.AWAY
+	await frames(3)
+	check(m.front.mode == "saver", "nobody's there, so the tenders come out")
+	await pad(JOY_BUTTON_A)
+	check(m.front.mode == "desk" and m.front.row == 4, "a button only sends them off")
+	for i in m.front.ICONS.size():
+		await mouse(MOUSE_BUTTON_LEFT, m.front.spot(i).get_center())
+		check(m.front.binned if i == 5 else m.front.mode == "" and m.app == i, "a click opens icon %d" % i)
+		if i < 5: await mouse(MOUSE_BUTTON_LEFT, m.shut().get_center())
+		check(m.front.mode == "desk", "and the x shuts it")
+	m.front.idle = Porthole.AWAY
+	await frames(3)
+	var e := InputEventMouseMotion.new()
+	e.position = get_viewport().get_screen_transform() * m.get_global_transform_with_canvas() * m.screen().get_center()
+	e.relative = Vector2(3, 0)
+	await push(e)
+	check(m.front.mode == "desk", "so does the mouse")
+	await pad(JOY_BUTTON_B)
+	check(not m.front.binned and not m.ended, "B shuts the trash")
+	await mouse(MOUSE_BUTTON_LEFT, m.front.out().get_center())
+	check(m.ended, "and he can get up with only a mouse")
+	m.free() # something he sat down for opens by itself
+	Porthole.warm = -1
+	m = Net.Browser.new({"apps": apps, "need": true})
+	g.ui.over.add_child(m)
+	await frames(240)
+	check(m.front.mode == "" and m.app == 0 and m.open and m.row == 0, "what he came for is open when it's started up")
+	m.free()
+	m = Net.Browser.new({"apps": apps, "app": 2, "row": 1})
+	g.ui.over.add_child(m)
+	await frames(40)
+	check(m.front.mode == "" and m.app == 2 and m.row == 1, "and he comes back to what he was on")

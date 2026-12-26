@@ -315,6 +315,8 @@ class Hall extends Mini.Computer:
 		super(opts)
 		page_only = true
 
+	func at_home() -> bool: return true
+
 	func begin() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		var b := Realm.box()
@@ -347,7 +349,7 @@ class Hall extends Mini.Computer:
 		return Realm.got().size()
 
 	func _input(e: InputEvent) -> void:
-		if ended or filling or t < 0.5: return
+		if ended or filling or covered() or t < 0.5: return
 		var done := true
 		if not scene.is_empty():
 			if Mini.pressed(e) or e.is_action_pressed("g_back"): _on()
@@ -588,28 +590,27 @@ class Hall extends Mini.Computer:
 			y += Kit.pc.get_multiline_string_size(l[i][1], HORIZONTAL_ALIGNMENT_LEFT, w - 240, px, 3).y + 9
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0a0c"))
+		_nearer()
+		if covered(): return
 		var s := screen()
-		draw_rect(s.grow(34), Color("a39c86"))
-		draw_rect(s.grow(12), Color("3a372e"))
 		draw_rect(s, STONE)
 		draw_rect(Rect2(s.position + Vector2(8, 8), Vector2(s.size.x - 16, 28)), Color("5a2a3a"))
-		text(s.position + Vector2(18, 30), "EVERBRIM ONLINE - <Knights Of The Basement>", 26, GOLD, Kit.pc)
+		text(s.position + Vector2(18, 30), "EVERBRIM ONLINE - <Knights Of The Basement>", 28, GOLD, Kit.pc)
 		bevel(shut(), Color("bcb8ac"))
-		middle(shut().get_center() + Vector2(0, 8), "x", 26, Color.BLACK, Kit.pc)
+		middle(shut().get_center() + Vector2(0, 8), "x", 28, Color.BLACK, Kit.pc)
 		for i in TABS.size():
 			_panel(tab(i), i == app)
 			middle(tab(i).get_center() + Vector2(0, 8), TABS[i] + (" (!)" if i == 1 and app != 1 and not Realm.drama().is_empty() else ""), 25, GOLD if i == app else Color("b8b0c0"), Kit.pc)
 		text(Vector2(s.end.x - 200, s.position.y + 76), "%s/%s   %s leaves" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, Color("f0ece0"), Kit.pc)
 		if not scene.is_empty():
 			_says(s.position + Vector2(30, 130), 980, scene, mini(upto, scene.size()))
-			text(Vector2(s.position.x + 30, s.end.y - 56), "%s goes on" % Controls.key("use"), 22, Color("9a92a4"), Kit.pc)
+			text(Vector2(s.position.x + 30, s.end.y - 56), "%s goes on" % Controls.key("use"), 24, Color("9a92a4"), Kit.pc)
 		elif app == 0: _raids(s)
 		elif app == 1: _guild(s)
 		elif app == 2: _gear(s)
 		elif app == 3: _stairs(s)
 		else: _errands(s)
-		text(Vector2(s.position.x + 20, s.end.y - 18), news, 24, Color("ffe8a8"), Kit.pc)
+		text(Vector2(s.position.x + 20, s.end.y - 18), news, 26, Color("ffe8a8"), Kit.pc)
 
 	func _raids(s: Rect2) -> void:
 		var short := tall() < 60
@@ -623,7 +624,7 @@ class Hall extends Mini.Computer:
 				continue
 			draw_texture_rect(Realm.pic(r.id, r.col), Rect2(q.position + Vector2(10, 5), Vector2(48, 60) if not short else Vector2(28, 35)), false)
 			text(q.position + Vector2(76 if not short else 52, 30), r.name, 29 if not short else 27, Color("f4ecd8"), Kit.pc)
-			if not short: text(q.position + Vector2(76, 56), r.where, 22, Color("a89fb4"), Kit.pc)
+			if not short: text(q.position + Vector2(76, 56), r.where, 24, Color("a89fb4"), Kit.pc)
 			var n := int(Realm.downs().get(r.id, 0))
 			var w: String = ["NEVER BEATEN", "DOWN", "DOWN, HEROIC"][n]
 			text(q.position + Vector2(590 - Kit.pc.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, 56 if not short else 30), w, 22, [Color("ff8a7a"), Color("8ad88a"), GOLD][n], Kit.pc)
@@ -634,8 +635,8 @@ class Hall extends Mini.Computer:
 		draw_multiline_string(Kit.pc, c.position + Vector2(16, 246), r.about, HORIZONTAL_ALIGNMENT_LEFT, 320, 25, 3, Color("f0ece0"))
 		draw_multiline_string(Kit.pc, c.position + Vector2(16, 324), r.tip, HORIZONTAL_ALIGNMENT_LEFT, 320, 23, 3, GOLD)
 		_panel(_hard(), heroic)
-		middle(_hard().get_center() + Vector2(0, 8), "%s: HEROIC %s" % [Controls.key("lecture"), "ON" if heroic else "OFF"], 26, GOLD if heroic else Color("b8b0c0"), Kit.pc)
-		text(Vector2(s.position.x + 30, s.position.y + 512), "%s: gather the guild, and go in" % Controls.key("use"), 24, Color("f0ece0"), Kit.pc)
+		middle(_hard().get_center() + Vector2(0, 8), "%s: HEROIC %s" % [Controls.key("lecture"), "ON" if heroic else "OFF"], 28, GOLD if heroic else Color("b8b0c0"), Kit.pc)
+		text(Vector2(s.position.x + 30, s.position.y + 512), "%s: gather the guild, and go in" % Controls.key("use"), 26, Color("f0ece0"), Kit.pc)
 
 	func _guild(s: Rect2) -> void:
 		var l: Array = Realm.MATES.duplicate()
@@ -643,33 +644,33 @@ class Hall extends Mini.Computer:
 		for i in l.size():
 			var at := s.position + Vector2(30 + (i % 2) * 496, 102 + i / 2 * 68)
 			draw_texture_rect(Realm.pic(Realm.look(i), l[i][3]), Rect2(at, Vector2(42, 56)), false)
-			text(at + Vector2(56, 24), "%s, %s" % [l[i][0], (l[i][1] as String).to_lower()], 26, Color("f4ecd8"), Kit.pc)
-			text(at + Vector2(56, 49), l[i][2], 21, Color("a89fb4"), Kit.pc)
-		text(s.position + Vector2(30, 330), "SPIRITS", 24, GOLD, Kit.pc)
+			text(at + Vector2(56, 24), "%s, %s" % [l[i][0], (l[i][1] as String).to_lower()], 28, Color("f4ecd8"), Kit.pc)
+			text(at + Vector2(56, 49), l[i][2], 23, Color("a89fb4"), Kit.pc)
+		text(s.position + Vector2(30, 330), "SPIRITS", 26, GOLD, Kit.pc)
 		bar(s.position + Vector2(130, 314), 240, Realm.spirits() / 10.0, GOLD)
 		var d := Realm.drama()
 		if reply != "": draw_multiline_string(Kit.pc, s.position + Vector2(30, 410), reply, HORIZONTAL_ALIGNMENT_LEFT, 970, 30, 3, Color("f0ece0"))
-		elif d.is_empty(): text(s.position + Vector2(30, 378), "Nobody's got a problem with anybody. Give it a raid.", 26, Color("a89fb4"), Kit.pc)
+		elif d.is_empty(): text(s.position + Vector2(30, 378), "Nobody's got a problem with anybody. Give it a raid.", 28, Color("a89fb4"), Kit.pc)
 		else:
-			text(s.position + Vector2(30, 378), "%s: %s" % [d[0], d[1]], 27, Color("8ad8ff"), Kit.pc)
+			text(s.position + Vector2(30, 378), "%s: %s" % [d[0], d[1]], 29, Color("8ad8ff"), Kit.pc)
 			for i in 3:
 				_panel(spot(i), i == row)
-				text(spot(i).position + Vector2(16, 31), "> " + d[2][i][0], 27, Color("f0ece0"), Kit.pc)
+				text(spot(i).position + Vector2(16, 31), "> " + d[2][i][0], 29, Color("f0ece0"), Kit.pc)
 
 	func _gear(s: Rect2) -> void:
 		draw_texture_rect(Realm.pic("norb", "3a3a6a"), Rect2(s.position + Vector2(36, 98), Vector2(78, 104)), false)
 		text(s.position + Vector2(136, 126), "Norbius_the_Tall, level 60", 29, GOLD, Kit.pc)
-		text(s.position + Vector2(136, 154), "XP: full. It's been full since 2004.", 23, Color("a89fb4"), Kit.pc)
+		text(s.position + Vector2(136, 154), "XP: full. It's been full since 2004.", 25, Color("a89fb4"), Kit.pc)
 		bar(s.position + Vector2(136, 168), 400, 1.0, Color("8a5ac0"))
-		if Realm.got().is_empty(): text(s.position + Vector2(30, 260), "One robe. Gray. It came with the account.", 26, Color("a89fb4"), Kit.pc)
+		if Realm.got().is_empty(): text(s.position + Vector2(30, 260), "One robe. Gray. It came with the account.", 28, Color("a89fb4"), Kit.pc)
 		for i in Realm.got().size():
 			var g: Array = Realm.GEAR[Realm.got()[i]]
 			var on: bool = Realm.worn().get(g[1], "") == Realm.got()[i]
 			_panel(spot(i), i == row)
-			text(spot(i).position + Vector2(14, 28), g[0], 26, Color("c89aff") if i % 2 == 0 else Color("ffa84a"), Kit.pc)
-			if Realm.got().size() <= 10: text(spot(i).position + Vector2(14, 53), g[4], 20, Color("b8b0c0"), Kit.pc)
+			text(spot(i).position + Vector2(14, 28), g[0], 28, Color("c89aff") if i % 2 == 0 else Color("ffa84a"), Kit.pc)
+			if Realm.got().size() <= 10: text(spot(i).position + Vector2(14, 53), g[4], 22, Color("b8b0c0"), Kit.pc)
 			var w: String = ("ON: " if on else "") + str(Realm.SLOTS[g[1]])
-			text(spot(i).position + Vector2(476 - Kit.pc.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 27), w, 21, GOLD if on else Color("7a7284"), Kit.pc)
+			text(spot(i).position + Vector2(476 - Kit.pc.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 27), w, 23, GOLD if on else Color("7a7284"), Kit.pc)
 
 
 	func _errands(s: Rect2) -> void:
@@ -680,11 +681,11 @@ class Hall extends Mini.Computer:
 				var on := i < Errands.open()
 				_panel(r, on and i == row)
 				if not on:
-					text(r.position + Vector2(16, 30), "(nobody's asked yet)", 25, Color("7a7284"), Kit.pc)
+					text(r.position + Vector2(16, 30), "(nobody's asked yet)", 27, Color("7a7284"), Kit.pc)
 					continue
 				var q: Dictionary = Errands.ALL[i]
-				text(r.position + Vector2(16, 30), q.name, 27, Color("f4ecd8"), Kit.pc)
-				text(r.position + Vector2(340, 30), "with %s" % q["with"], 24, Color("8ad8ff"), Kit.pc)
+				text(r.position + Vector2(16, 30), q.name, 29, Color("f4ecd8"), Kit.pc)
+				text(r.position + Vector2(340, 30), "with %s" % q["with"], 26, Color("8ad8ff"), Kit.pc)
 				for k in 3:
 					var c := Rect2(r.end - Vector2(196 - k * 62, 32), Vector2(56, 20))
 					draw_rect(c, [Color("c8584a"), Color("8ab87a"), GOLD][k] if k in Errands.seen(q.id) else Color("2a2630"))
@@ -700,11 +701,11 @@ class Hall extends Mini.Computer:
 			col = "d87a9a"
 		draw_texture_rect(Realm.pic("norb", "3a3a6a"), Rect2(s.position + Vector2(850, 98), Vector2(60, 80)), false)
 		draw_texture_rect(Realm.pic(Realm.look(who), col), Rect2(s.position + Vector2(924, 98), Vector2(60, 80)), false)
-		draw_multiline_string(Kit.pc, s.position + Vector2(30, 156), "%s: \"%s\"" % [job["from"], job.ask], HORIZONTAL_ALIGNMENT_LEFT, 790, 23, 3, Color("a89fb4"))
+		draw_multiline_string(Kit.pc, s.position + Vector2(30, 156), "%s: \"%s\"" % [job["from"], job.ask], HORIZONTAL_ALIGNMENT_LEFT, 790, 25, 3, Color("a89fb4"))
 		if bit >= 3:
 			draw_multiline_string(Kit.pc, s.position + Vector2(30, 270), job.ends[how], HORIZONTAL_ALIGNMENT_LEFT, 970, 32, 5, pale)
 			_panel(spot(0), true)
-			middle(spot(0).get_center() + Vector2(0, 9), "THE END", 27, GOLD, Kit.pc)
+			middle(spot(0).get_center() + Vector2(0, 9), "THE END", 29, GOLD, Kit.pc)
 			return
 		var b: Array = job.bits[bit]
 		draw_multiline_string(Kit.pc, s.position + Vector2(30, 252), b[0], HORIZONTAL_ALIGNMENT_LEFT, 970, 30, 4, pale if said < 0 else Color("a89fb4"))
@@ -716,41 +717,41 @@ class Hall extends Mini.Computer:
 		text(s.position + Vector2(30, 366), "> " + b[1][said][0], 28, GOLD, Kit.pc)
 		draw_multiline_string(Kit.pc, s.position + Vector2(30, 408), b[1][said][1], HORIZONTAL_ALIGNMENT_LEFT, 970, 30, 3, pale)
 		_panel(spot(0), true)
-		middle(spot(0).get_center() + Vector2(0, 9), "GO ON", 27, GOLD, Kit.pc)
+		middle(spot(0).get_center() + Vector2(0, 9), "GO ON", 29, GOLD, Kit.pc)
 
 	func _stairs(s: Rect2) -> void:
 		var top := int(Realm.box().get("top", 0))
 		text(s.position + Vector2(30, 126), "THE LONG STAIRS", 32, GOLD, Kit.pc)
-		text(s.position + Vector2(30, 152), "Best: floor %d. %s" % [top, Realm.landing(top)], 23, Color("a89fb4"), Kit.pc)
+		text(s.position + Vector2(30, 152), "Best: floor %d. %s" % [top, Realm.landing(top)], 25, Color("a89fb4"), Kit.pc)
 		for i in 14: # going up, and up
 			var on := i < mini(14, int(Realm.climb().get("floor", 0)))
 			draw_rect(Rect2(s.position + Vector2(560 + i * 32, 172 - i * 5), Vector2(30, 8 + i * 5)), GOLD if on else Color("4a4256"))
 		var c := Realm.climb()
 		if c.is_empty():
-			draw_multiline_string(Kit.pc, s.position + Vector2(30, 214), "Nobody knows how many floors there are. Something's on every one of them, and it's never the same twice. Three lives for the whole climb. On each landing, he gets to pick something up.\n\nWhat he picks up stays on the stairs when he falls. He can stop between floors, and come back.", HORIZONTAL_ALIGNMENT_LEFT, 970, 26, 9, Color("f0ece0"))
+			draw_multiline_string(Kit.pc, s.position + Vector2(30, 214), "Nobody knows how many floors there are. Something's on every one of them, and it's never the same twice. Three lives for the whole climb. On each landing, he gets to pick something up.\n\nWhat he picks up stays on the stairs when he falls. He can stop between floors, and come back.", HORIZONTAL_ALIGNMENT_LEFT, 970, 28, 9, Color("f0ece0"))
 			_panel(spot(0), true)
 			middle(spot(0).get_center() + Vector2(0, 8), "%s: START CLIMBING" % Controls.key("use"), 28, GOLD, Kit.pc)
 			return
 		var r: Dictionary = Realm.RAIDS[int(c.raid)]
 		draw_texture_rect(Realm.pic(r.id, r.col), Rect2(s.position + Vector2(36, 180), Vector2(92, 115)), false)
 		text(s.position + Vector2(150, 212), "Floor %d: %s" % [int(c.floor), r.name], 30, Color("f4ecd8"), Kit.pc)
-		text(s.position + Vector2(150, 238), "Lives left: %d" % (3 + Realm.count(c, "life") - int(c.get("falls", 0))), 24, Color("8ad88a"), Kit.pc)
+		text(s.position + Vector2(150, 238), "Lives left: %d" % (3 + Realm.count(c, "life") - int(c.get("falls", 0))), 26, Color("8ad88a"), Kit.pc)
 		var y := 264.0
 		for k: String in c.twists:
-			text(s.position + Vector2(150, y), "%s: %s" % Realm.TWISTS[k], 23, Color("ff9a8a"), Kit.pc)
+			text(s.position + Vector2(150, y), "%s: %s" % Realm.TWISTS[k], 25, Color("ff9a8a"), Kit.pc)
 			y += 24
 		var had := ""
 		for k: String in Realm.BOONS:
 			var n := Realm.count(c, k)
 			if n > 0: had += ("" if had == "" else ", ") + Realm.BOONS[k][0] + (" x%d" % n if n > 1 else "")
 		if not c.get("offer", []).is_empty():
-			text(s.position + Vector2(30, 358), "There are three things on the landing. He's got one hand.", 25, GOLD, Kit.pc)
+			text(s.position + Vector2(30, 358), "There are three things on the landing. He's got one hand.", 27, GOLD, Kit.pc)
 			for i in c.offer.size():
 				_panel(spot(i), i == row)
 				text(spot(i).position + Vector2(16, 34), Realm.BOONS[c.offer[i]][0], 28, Color("f4ecd8"), Kit.pc)
-				text(spot(i).position + Vector2(400, 34), Realm.BOONS[c.offer[i]][1], 25, Color("b8b0c0"), Kit.pc)
+				text(spot(i).position + Vector2(400, 34), Realm.BOONS[c.offer[i]][1], 27, Color("b8b0c0"), Kit.pc)
 		else:
-			if had != "": draw_multiline_string(Kit.pc, s.position + Vector2(30, 372), "Carrying: " + had, HORIZONTAL_ALIGNMENT_LEFT, 970, 24, 4, Color("b8b0c0"))
+			if had != "": draw_multiline_string(Kit.pc, s.position + Vector2(30, 372), "Carrying: " + had, HORIZONTAL_ALIGNMENT_LEFT, 970, 26, 4, Color("b8b0c0"))
 			_panel(spot(0), true)
 			middle(spot(0).get_center() + Vector2(0, 8), "%s: GO UP" % Controls.key("use"), 28, GOLD, Kit.pc)
 

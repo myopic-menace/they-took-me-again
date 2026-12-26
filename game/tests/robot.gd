@@ -797,11 +797,12 @@ func _web() -> void:
 	for ch in 8:
 		G.chapter = ch
 		for id: String in ["marks", "guest", "report", "code", "pledge"] + Net.MARKS.map(func(m: Array) -> String: return m[0]):
-			for b: Array in Net.page(id).b:
+			for b: Array in Websites.flat(Net.page(id).b):
 				if b[0] == "a" and (b[2] as String).begins_with("play:"):
 					if Net.play(b[2].substr(5)).get_script() == Mini: fail("no such game: " + b[2])
 				elif b[0] == "a" and not (b[2] as String).begins_with("do:") and "404" in Net.page(b[2]).url: fail("a dead link on %s: %s" % [id, b[2]])
-				if b[0] == "pic": pics[b[1]] = 1
+				if b[0] == "pic":
+					pics[b[1]] = 1
 	for way in 3: # every chat, with the first, second and third thing he could say
 		for q: String in G.looked.keys():
 			if q.begins_with("im_"): G.looked.erase(q)

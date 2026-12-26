@@ -1782,15 +1782,19 @@ func _computer(extra := {}) -> String:
 	var been: Array = []
 	var spot: Array = []
 	var did := ""
+	var at := []
 	while true:
 		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
 		if where != "": # back on the page he was on, where he was on it
 			q.merge({"where": where, "been": been, "spot": spot})
+		elif not at.is_empty(): q.merge({"app": at[0], "row": at[1]})
+		elif not extra.is_empty() or G.step_id == "wake": q["need"] = true
 		var m := Net.Browser.new(q)
 		await g.play(m)
 		did = m.did
 		been = m.been
 		spot = [m.scroll, m.at_]
+		at = [m.app, m.row]
 		if did.begins_with("play:"): # a game somebody's put on a page
 			where = m.where
 			await g.play(Net.play(did.substr(5)))
