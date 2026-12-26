@@ -120,7 +120,7 @@ class Bare extends HandsOn.Hands:
 		["A kid", [[0.0, -1.3], [1.7, 0.1], [2.9, 0.1], [4.1, -0.75], [6.2, 1.3]], "\"Mommy, that man's got a whole head.\"", "d8a03a"], ["Two ladies who know Mom", [[0.0, 1.3], [1.6, 0.5], [2.6, -0.6], [3.7, 0.6], [5.6, -1.3]], "\"BARB'S boy! With hair! I'll phone her.\"", "6a9a5a"]]
 	const DIAL := ["BONNET", "FEDORA", "TRILBY"]
 	const SCALE := ["Reginald: \"It could still be a bonnet, sir.\"", "Reginald: \"Ruling out the beach.\"", "Reginald: \"A fedora? No. No, it's narrower.\"", "Reginald: \"One and three quarter inches. Oh, sir.\""]
-	const SAFE := ["Didn't see a thing.", "That's one witness fewer.", "I'm a hat stand. I've always been a hat stand.", "They looked right at me. They saw hats."]
+	const SAFE := ["Didn't see a thing.", "That's one witness fewer.", "I've always been a hat stand.", "They looked right at me. They saw hats."]
 	var n := 0
 	var go := -0.9
 	var s := 0.0 # where the stand is
@@ -493,7 +493,11 @@ class Tasting extends HandsOn.Hands:
 			for i in 3:
 				if i < shown():
 					var fresh_ := clampf(1.0 - (chew - (i + 1) * 0.95) * 4.0, 0.0, 1.0)
-					text(a + Vector2(400, 96 + i * 64), w[i], 38 + int(fresh_ * 12), UI.AMBER, Kit.title)
+					var px := 38
+					while px > 20 and Kit.title.get_string_size(w[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 420.0: px -= 1
+					var big := px + int(fresh_ * 12) # and it's a bit bigger when it's new, if there's room
+					while big > px and Kit.title.get_string_size(w[i], HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 420.0: big -= 1
+					text(a + Vector2(400, 96 + i * 64), w[i], big, UI.AMBER, Kit.title)
 				else: text(a + Vector2(400, 96 + i * 64), "...", 38, Color(1, 1, 1, 0.25), Kit.title)
 		else:
 			_what(a + Vector2(560, 140))
@@ -509,12 +513,12 @@ class Tasting extends HandsOn.Hands:
 	func _what(c: Vector2) -> void:
 		draw_circle(c, 96, Color("3a3046"))
 		match out:
-			"tender": Net.Pic._tender(self, c, 1.6, -0.3)
+			"tender": HandsOn.tender(self, c, 1.25, -0.3)
 			"nugget":
 				Net.Pic._oval(self, c, Vector2(48, 40), Color("a8641c"))
 				Net.Pic._oval(self, c + Vector2(0, -5), Vector2(43, 33), Color("d8923a"))
 			"both":
-				Net.Pic._tender(self, c + Vector2(-34, 0), 1.0, -0.5)
+				HandsOn.tender(self, c + Vector2(-32, 4), 0.85, -0.5)
 				Net.Pic._oval(self, c + Vector2(44, 6), Vector2(30, 26), Color("a8641c"))
 				Net.Pic._oval(self, c + Vector2(44, 3), Vector2(27, 21), Color("d8923a"))
 				middle(c + Vector2(6, -34), "?", 44, UI.AMBER, Kit.title)
@@ -534,7 +538,7 @@ class Knees extends HandsOn.Hands:
 	## Tap it if it's a knee. If it isn't, leave it alone. He's got quite a few, and he's proud of them.
 	## [what's on it, is it one, what Plorb says when it's been tapped, what's drawn]
 	const ROW := [["KNEE", true, "\"Oh! That one still works.\"", "knee"], ["ALSO A KNEE", true, "\"I am very lucky in knees.\"", "knee"], ["LUNCH", false, "\"That was my lunch. It is flatter now. Thank you.\"", "lunch"], ["KNEE", true, "\"It got the ceiling. That is a record.\"", "knee"],
-		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! again!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
+		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! Again!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
 	const FAR := ["the lamp", "the duck's hat", "the ceiling", "somebody's coffee", "a clipboard", "the lamp AGAIN"]
 	var n := 0
 	var clock := -0.7
@@ -562,7 +566,7 @@ class Knees extends HandsOn.Hands:
 			else:
 				good += 1
 				Sound.play("good", -6.0)
-				say(["Not a knee. That was a test.", "I don't hit ducks. That's the first rule of medicine.", "He's earned it. Let him rest.", "Hello, Vleem. not a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
+				say(["Not a knee. That was a test.", "I don't hit ducks. That's the first rule of medicine.", "He's earned it. Let him rest.", "Hello, Vleem. Not a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
 		if n + 1 >= ROW.size():
 			clock = -99.0
 			end(good / float(ROW.size()), 1.2)
@@ -609,10 +613,13 @@ class Knees extends HandsOn.Hands:
 		else: draw_arc(h + Vector2(-6, 6), 14, 0.4, PI - 0.4, 12, Color("4a2a4a"), 5)
 		var k := smoothstep(-0.45, -0.05, clock) if not ended else 0.0
 		if not did and clock > secs(): k = 1.0 - smoothstep(secs(), secs() + 0.3, clock)
-		var c := a + Vector2(420, lerpf(470, 228, k))
-		if k > 0.02: _it(c, ROW[n][3], skin)
+		var c := a + Vector2(420, 206)
+		if k > 0.02: # it pops up where it is, so none of it's ever outside the picture
+			draw_set_transform(c * (1.0 - k), 0.0, Vector2(k, k))
+			_it(c, ROW[n][3], skin)
+			draw_set_transform(Vector2.ZERO)
 		if k > 0.5:
-			shout(a + Vector2(420, 128), ROW[n][0], 32, UI.AMBER, Kit.title)
+			shout(a + Vector2(420, 84), ROW[n][0], 32, UI.AMBER, Kit.title)
 			if not did and clock > 0.0: draw_arc(c, 92, -PI / 2, -PI / 2 + TAU * clampf(1.0 - clock / secs(), 0.0, 1.0), 40, UI.TEXT, 6)
 		# the hammer
 		var sw := smoothstep(0.0, 0.08, hit) * (1.0 - smoothstep(0.12, 0.45, hit)) if did else 0.0
@@ -632,7 +639,7 @@ class Knees extends HandsOn.Hands:
 				var s := skin if what == "knee" else skin.lerp(Color("a8a8a8"), 0.6)
 				var up := 0.0 if not did or not ROW[n][1] else smoothstep(0.05, 0.2, hit) * (1.0 - smoothstep(0.6, 1.1, hit))
 				draw_line(c + Vector2(150, -20), c, s, 62)
-				var foot := c + Vector2(0, 140).rotated(up * 2.1)
+				var foot := c + Vector2(0, 132).rotated(up * 2.1)
 				draw_line(c, foot, s.darkened(0.08), 48)
 				draw_circle(c, 47, s.lightened(0.08))
 				for i in 3: draw_circle(foot + Vector2(-26 + i * 14, 10), 13, s.lightened(0.05))
@@ -682,7 +689,7 @@ class Swap extends HandsOn.Hands:
 
 	func matters() -> int: return 2
 
-	func begin() -> void: say("Same weight in, same weight out. Up, and right. together.")
+	func begin() -> void: say("Same weight in, same weight out. Up and right, together.")
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -764,7 +771,7 @@ class Swap extends HandsOn.Hands:
 			draw_rect(Rect2(-100, -8, 200, 12), Color("e8c84a") if absf(tilt) < Settings.by(0.24, 0.17) * 0.6 else Color("ff7a5a"))
 			draw_set_transform(Vector2.ZERO)
 			for i in 6: # in a neat little row
-				if food * 6.0 + 0.6 > i: Net.Pic._tender(self, c + Vector2(lerpf(330, 34 - (i % 3) * 34, clampf(food * 6.0 - i + 0.6, 0.0, 1.0)), -22 - (i / 3) * 20), 0.62)
+				if food * 6.0 + 0.6 > i: HandsOn.tender(self, c + Vector2(lerpf(330, 34 - (i % 3) * 34, clampf(food * 6.0 - i + 0.6, 0.0, 1.0)), -22 - (i / 3) * 20), 0.5)
 			Net.Pic.hat(self, c + Vector2(-20, -10 - food * 32.0 * (1.0 if hat < 0.3 else 0.0) - hat * 178.0), 1.25, "fedora", Color("8a6a4a"))
 			var hy := c + Vector2(-20, -74 - hat * 178.0)
 			arm(hy, hy + Vector2(-230, -30), Color("2b2a30"), 32)
@@ -783,7 +790,7 @@ class Swap extends HandsOn.Hands:
 			text(a + Vector2(520, 55), "Hat out", 19, UI.TEXT)
 			text(a + Vector2(520, 81), "Food in", 19, UI.TEXT)
 		else: # very close up
-			for i in 3: Net.Pic._tender(self, a + Vector2(420, 268 - i * 58), 3.1)
+			for i in 3: HandsOn.tender(self, a + Vector2(420, 268 - i * 58), 2.6)
 			arm(a + Vector2(420, 60), a + Vector2(420, -60), Color("2b2a30"), 130)
 			Net.Pic._oval(self, a + Vector2(420, 96), Vector2(132, 62), Color("ecc4aa"))
 			for i in 5:

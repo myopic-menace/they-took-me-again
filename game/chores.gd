@@ -4,7 +4,7 @@ class_name Chores
 const LIST := [
 	{"id": "c_trash", "chore": 1, "from": 1, "title": "Take the trash out", "lead": "\"It's by the side of the house, hon. It's been asking for you.\"",
 		"stops": [{"at": "normbin", "hint": "The trash cans are outside, on the left of the house.", "talk": [["Norb", "It's heavier than last week. And it's warm. Trash shouldn't be warm."], ["Norb", "Lid on. Don't look back. Don't let it learn your name."]]}]},
-	{"id": "c_dishes", "chore": 2, "from": 1, "title": "Do the dishes", "lead": "\"There are only the nine casserole dishes, sweetie. And the one from upstairs. The OTHER upstairs.\"",
+	{"id": "c_dishes", "chore": 2, "from": 1, "title": "Do the dishes", "lead": "\"There are only the four casserole dishes, sweetie. And the one from upstairs. The OTHER upstairs.\"",
 		"stops": [{"at": "sink", "hint": "The kitchen sink. The kitchen's to the right of the front door.", "talk": [["Norb", "Okay, sink. It's just you, me, and whatever that is."]],
 			"mini": "dishes",
 			"then": [["Norb", "Done. My fingers are raisins. I've aged."]]}]},

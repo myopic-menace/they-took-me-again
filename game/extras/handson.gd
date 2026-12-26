@@ -25,6 +25,21 @@ static func play(which: String, with := {}) -> Mini:
 
 
 ## What they all have in common: a picture, and what somebody says about it on a strip along the bottom of that.
+## A proper one: long, crisp, and with a pointy end.
+static func tender(on: CanvasItem, at: Vector2, k: float, turn := 0.0) -> void:
+	on.draw_set_transform(at, turn)
+	for q in 2:
+		var pts := PackedVector2Array()
+		for i in 13: # the round end
+			var a := PI / 2 + i * PI / 12.0
+			pts.append(Vector2(-46 + cos(a) * (18 - q * 3), sin(a) * (18 - q * 3) - q * 2) * k)
+		for p: Vector2 in [Vector2(-10, -17), Vector2(24, -13), Vector2(66 - q * 5, 3), Vector2(28, 13), Vector2(-8, 19)]:
+			pts.append((p * (1.0 - q * 0.14) - Vector2(0, q * 2)) * k)
+		on.draw_colored_polygon(pts, Color("d8923a") if q else Color("a8641c"))
+	for i in 12: Net.Pic._oval(on, Vector2(-50 + i * 8.4, sin(i * 2.3) * (9.0 - i * 0.55) - 2) * k, Vector2(5, 3.4) * k, Color("e8ac58") if i % 2 else Color("bc7628"))
+	on.draw_set_transform(Vector2.ZERO)
+
+
 class Hands extends Mini:
 	var said := ""
 	var said_c := UI.TEXT
@@ -80,7 +95,7 @@ class Rig extends Hands:
 	const NEAR := [[8.0, "WPUD: \"...and that was forty minutes of accordion. Coming up: more.\""], [19.0, "A trucker: \"Breaker, breaker. I've eaten a second, larger breakfast.\""], [30.0, "A preacher: \"And LO, the casserole was WITHOUT PEAS.\""],
 		[41.0, "A lady: \"Seven. Nine. Four. Eggs. Milk. Four.\""], [52.0, "Two teenagers. \"You hang up.\" \"No, YOU.\""], [76.0, "The Sheriff: \"Dispatch, there's gas out here. Swamp type.\""], [87.0, "A man, crying, and a goal in Spanish."], [96.0, "Polka. It's only ever polka up here."]]
 	const SPOTS := [Vector2(-0.55, 0.72), Vector2(0.86, 0.2), Vector2(0.42, 0.93)] # across, and up
-	const COLD := ["Nothing. That's just the fridge.", "That's polka. back. Go back.", "Worse. How is that worse?", "That's my own stomach."]
+	const COLD := ["Nothing. That's just the fridge.", "That's polka. Go back. Go BACK.", "Worse. How is that worse?", "That's my own stomach."]
 	const WARM := ["Something! Do that again.", "There's somebody IN there.", "Warmer. My arm's getting warmer."]
 	const HOT := ["THERE. Don't move. Don't even blink.", "Hold it. HOLD it.", "That's it. My leg's gone. Leave it."]
 	const GOT := ["That's a word. That's a whole WORD!", "Mom, upstairs: \"NORBERT! Are you on the FURNITURE?\"", ""]
@@ -319,7 +334,7 @@ class Rig extends Hands:
 # ================================================================ the dishes
 
 class Dishes extends Hands:
-	## Rub till it's clean. He washes and Mom dries, so it's five for him, and none of the five is quite like the last.
+	## Rub till it's clean. He washes and Mom dries. There are five, and none of them is quite like the last.
 	const KINDS := ["plain", "note", "noodle", "old", "hovers"]
 	const ASK := ["In circles. Like a crop.", "There's writing under this one. It's evidence.", "Macaroni. A lot of it.", "That's from 1994. It's stuck on emotionally.", "This one's from upstairs. The other upstairs."]
 	const CLEAN := ["I can see my own hat in it.", "She knew. How did she know?", "It got away three times. I respect it.", "It's out. Twenty four years. It's free now.", "It dried itself. It says thank you, I think."]
@@ -376,7 +391,7 @@ class Dishes extends Hands:
 				if n + 1 >= KINDS.size():
 					by.say("done")
 					Sound.play("win")
-					say("Ten dishes. My fingers are raisins.", UI.GREEN)
+					say("Five dishes. I'm sure one of them waved.", UI.GREEN)
 					end(clampf(1.0 - (t - 60.0) * 0.006, 0.66, 1.0), 1.2)
 				else:
 					n += 1
@@ -456,12 +471,12 @@ class Dishes extends Hands:
 		if shine <= 0.0 and not ended: _hand(r.position + sponge)
 		by.face(self, Rect2(r.position + Vector2(14, 14), Vector2(96, 96)))
 		by.words(self, r.position + Vector2(118, 14), 250, 74)
-		var tens := n * 2 + (2 if shine > 0.0 or ended else 0)
-		for i in 10: # the rack
-			var q := r.position + Vector2(560 + i * 25, 22)
-			draw_rect(Rect2(q, Vector2(9, 52)), Color("e8e2d2") if i < tens else Color(0, 0, 0, 0.3))
-			if i < tens: draw_rect(Rect2(q, Vector2(3, 52)), FACE[(i / 2) % 5])
-		shout(r.position + Vector2(682, 98), "%d of 10" % tens, 21, UI.TEXT)
+		var clean := n + (1 if shine > 0.0 or ended else 0)
+		for i in 5: # the rack
+			var q := r.position + Vector2(612 + i * 34, 22)
+			draw_rect(Rect2(q, Vector2(14, 52)), Color("e8e2d2") if i < clean else Color(0, 0, 0, 0.3))
+			if i < clean: draw_rect(Rect2(q, Vector2(5, 52)), FACE[i])
+		shout(r.position + Vector2(687, 98), "%d of 5 clean" % clean, 21, UI.TEXT)
 		strip()
 
 	func _one(c: Vector2) -> void:
@@ -535,7 +550,7 @@ class Dishes extends Hands:
 
 class Bag extends Hands:
 	## One golden one, somewhere at the bottom. He can't see it, but he's got fingers. What it feels like, and what it was.
-	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a tender. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a nugget. Who let a nugget in?", "nugget"],
+	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a tender. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. Focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a nugget. Who let a nugget in?", "nugget"],
 		["LONG. SOFT. WARM. IT MOVED.", "That's my own thumb.", "thumb"], ["FLAT. LONG. PAPERY.", "\"BUY NINE, GET ONE FREE.\" I have bought nine.", "coupon"], ["COLD. LONG. ...NO WEIGHT.", "A free straw. In a bag of chicken.", "straw"], ["HEAVY. HARD. WHEELS?", "A toy truck. It's shaped like a tender. I'm keeping that.", "truck"]]
 	const GOLD := ["COLD. HEAVY. LONG. HUMMING.", "", "gold"]
 	var hand := Vector2(420, 130)
@@ -563,7 +578,7 @@ class Bag extends Hands:
 			rest -= dt
 			if rest <= 0.0:
 				out = {}
-				say("Cold. Heavy. long.")
+				say("Cold. Heavy. Long.")
 			return
 		hand = (hand + Controls.stick() * 380.0 * dt).clamp(Vector2(110, 150), Vector2(730, 340))
 		_feel()
@@ -638,7 +653,7 @@ class Bag extends Hands:
 
 	func _thing(at: Vector2, what: String, k: float) -> void:
 		match what:
-			"tender": Net.Pic._tender(self, at, k)
+			"tender": HandsOn.tender(self, at, k)
 			"gold":
 				Net.Pic._oval(self, at, Vector2(62, 27) * k, Color("a87810"))
 				Net.Pic._oval(self, at + Vector2(0, -4), Vector2(58, 23) * k, Color("ffd23a"))
