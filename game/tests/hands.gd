@@ -458,7 +458,7 @@ func standing() -> void:
 		Kit.grow_text(large)
 		for c: Dictionary in Cases.LIST:
 			if not c.has("q"): continue
-			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD", "cash": 42})
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD", "cash": 42, "from": Purse.FROM[1]})
 			g.ui.over.add_child(m)
 			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
 			m.free()
