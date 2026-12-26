@@ -199,7 +199,10 @@ class Browser extends Mini.Computer:
 		else: front.desk(app)
 
 	func back() -> void:
-		if open or front == null: super()
+		if open and app == 1 and row == 0 and app == int(o.get("need", 0)): # he only sat down to read that
+			Sound.play("key", -4.0)
+			end()
+		elif open or front == null: super()
 		else:
 			Sound.play("key", -4.0)
 			_leave()
