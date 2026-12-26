@@ -270,6 +270,7 @@ class River extends Mini:
 		b.at(Vector3(0, 0.68, 0.34), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.19, 0.19, 0.03, Color("26262e"), 0, 0, 20).cyl(Vector3(0, 0.02, 0), 0.12, 0.1, 0.12, Color("3a3a44"), 0, 0, 18).cyl(Vector3(0, 0.03, 0), 0.124, 0.12, 0.04, Color("8a2a34"), 0, 0, 18).at()
 		tiles.boat = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 130), {"tilt": 0.0})
 		tiles.oar = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.5, 0.2, 0), Vector3(0.5, 0.2, 0), 0.026, Color("d8b070")).ball(Vector3(-0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).ball(Vector3(0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).done()), Vector2(130, 70), {"tilt": 0.0})
+		for q: Scenery in tiles.values(): q.sheltered() # it's a floor at The Rec, whatever he's picturing
 
 	func _draw() -> void:
 		frame(row[0], "%s: paddle   %s: leave" % [Controls.sides(), Controls.key("back")])

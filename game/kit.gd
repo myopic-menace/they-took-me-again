@@ -187,6 +187,7 @@ class Mesher:
 
 	## A rounded box, or a ball when `inner` is nothing.
 	func soft(p: Vector3, s: Vector3, r: float, col: Color, pat := 0, glow := 0.0, rings := 6, segs := 12) -> Mesher:
+		if pat == 20 and col.a >= 1.0: col.a = minf(0.1, minf(s.x, minf(s.y, s.z)) * 0.06) # only a tree with branches under its leaves says how far they fall: anything else would be gone all winter
 		var rr := Vector3(minf(r, s.x / 2), minf(r, s.y / 2), minf(r, s.z / 2))
 		var inner := s / 2 - rr
 		var nx := _turned()
