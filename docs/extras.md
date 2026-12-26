@@ -74,6 +74,8 @@ Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOI
 
 `Sound.play("door")` plays one of `game/sounds` once. Ask for 0.0 decibels unless it's further off or less important: `Sound.TRIM` has already evened them out. If something plays a tune of its own out in the town, call `Sound.aside(1.0)` every frame while it does, less from further away, and the town's tune makes way. Something that goes on and on beside a thing (water, a motor) is a line in `earshot.gd`. `tests/ears.tscn` fails if a sound that's asked for isn't there, or if one gets stuck.
 
+What a whole place sounds like is in `ambience.gd`: a new house gets a line in `HOUSES` by its id or by how its id begins (`sh_` is a shop, `et_` somewhere to eat, a lot in town is a home), and a room that isn't like the rest of its building one in `ROOMS`. Out of doors it goes by what's standing there, the hour and the season, by itself. A small game sounds like the room he's in; one that's set somewhere else gets its name in `GAMES`, and one where he has to listen goes under `""`. Some props make a noise wherever they're put: `Earshot.KINDS`. Nothing in the background may sound like something he'd go and look for (a doorbell, a telephone, steps, a voice).
+
 ## The time of year
 
 `seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or

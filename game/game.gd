@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.75.2"
+const VERSION := "0.76.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -636,15 +636,6 @@ func _footstep() -> void:
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
 	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
-
-
-## What's to be heard there, behind the music.
-func _air() -> String:
-	if place.key in ["quest", "sim", "dream", "moon"]: return ""
-	if place.key in ["ship", "audit", "home", "noelbase"]: return "airship"
-	if place.key in ["under", "bunker"]: return "aircave"
-	if not place.sky or place.inside >= 0: return "airroom"
-	return "airday" if Hours.light(hour - 0.2) and Hours.light(hour) and place.key not in ["noel", "noelroof"] else "airnight"
 
 
 func dress(k: String, v: String) -> void:
@@ -1523,7 +1514,7 @@ func _process(dt: float) -> void:
 	free_for += dt
 	_quiet = 0.0 if tied() else _quiet + dt
 	if G.due and _quiet > 0.2 and not midway(): G.save(true)
-	Sound.air(_air(), 1.0 if weather.amount < 0.3 else 0.35)
+	Sound.air(Ambience.now(self, dt), 1.0 if weather.amount < 0.3 else 0.35)
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)

@@ -28,6 +28,7 @@ const KNOWS := {
 	"Mrs. Hendershot": {2: ["I've started a page for you, dear. You had a line before.", "I had you down as \"wandering.\" I've put \"working.\""], 4: ["I've saved the clipping, dear. There's a coupon on the back I wanted.", "They had you at five foot ten. I've written to them."], 6: ["People ask ME about YOU now, dear. I charge a cookie.", "I don't need the binoculars for you any more. You wave."]},
 	"Wanda": {2: ["Folks at the counter are asking about you, hon. Good asking.", "There's a detective in town, I hear. He owes me for a coffee."], 4: ["I've taped you up by the register, sugar. Next to the health certificate.", "You're good for business, hon. They come in to look at your booth."], 6: ["I had a man drive in from Zanesville to sit near your seat, hon.", "You ever get too grand for the corner booth, sugar, I'll know."]},
 	"Sheriff Buckley": {2: ["Somebody asked me for you today, son. I said I'd see if you were in.", "You're making me look busy, Norbert. I don't care for it."], 4: ["You beat me to page one, son. I was on page six. With a raccoon.", "I cut your write-up out. It's in the good drawer."], 6: ["They called my office, son, and asked for yours.", "I've had cards made. They've got my name on, and then \"or Norbert\"."]},
+	"Gus": {2: ["Fella asked me about you. I said, \"Yep.\"", "Your name came up at the feed store. Nobody put it back."], 4: ["Read your write-up to the cows. Two of 'em stood up.", "You were in the paper. Good likeness of the hat."], 6: ["Named a calf after you. She's into everything.", "Had a man ask what you're like. I thought about it till Thursday. \"Thorough,\" I said."]},
 	"Kiran": {2: ["People come in and ask what you bought. I've had to say nothing.", "So you're kind of a thing now. Huh."], 4: ["You're in the paper. You're wearing the same coat in the paper.", "I read it. They left out the part where you touch everything."], 6: ["Somebody asked for \"the camera he used.\" I sold two.", "I tell people I knew you when you had eleven dollars."]},
 	"Ms. Quill": {2: ["You've been asked for at the desk, Mr. Plunkett. Quietly.", "I've made you a card, Mr. Plunkett. Under \"P\". Under \"Persistent\"."], 4: ["You're on microfilm, Mr. Plunkett. As of this morning.", "I've filed the article. It only needed one correction."], 6: ["You're a subject heading now, Mr. Plunkett. I had to order the little tab.", "Somebody shushed ME today. They were reading about you."]},
 	"Dot": {2: ["Heard you're good at it. Don't look at my shelves.", "Guy came in asking for the detective. I sold him gum."], 4: ["You're in the paper. You're holding one of my hot dogs.", "I've got nine of you left. You go faster than the crossword."], 6: ["I put a sign up. \"HE SHOPS HERE.\" You could, you know.", "Truckers ask for you. I say you're out back. You usually are."]},
@@ -37,6 +38,8 @@ const KNOWS := {
 	"One Peterson": {2: ["He says he taught you everything. He's never met a clue.", "Folks keep asking which side of the street you're on. Mine."], 4: ["I've framed your article. My brother framed his crooked.", "They quoted my brother. He said what I said."], 6: ["We've agreed on something, for once. It's you. Don't tell him.", "Ask Norbert, I say. Then he says it, louder."]},
 	"The Other Peterson": {2: ["My brother's telling people he knows you. I know you better.", "I said you'd do it. He'll say he said it."], 4: ["Read about you. Twice. My brother only read it once.", "I'm the one in the back of your photo. He'll tell you it's him."], 6: ["If you say the rake was mine, then it's mine. People would listen.", "We've agreed on something, for once. It's you. Don't tell him I said."]},
 }
+## Who doesn't say hello: they don't talk, they aren't from here, or they're him.
+const HUSHED := ["Mime", "oose", "Cow", "Norb", "Zib", "Plorb", "Blorb", "Vleem", "Gleeb"]
 const FACTS := [
 	"\"Clue\" used to mean a ball of string. You followed it out of a maze. I've got BOTH kinds.",
 	"The first detective agency in France was run by a man who'd been in prison. He knew everybody already.",
@@ -262,6 +265,8 @@ static func _hello(g: Game, _dt: float) -> void:
 	for w: String in g.place.folk:
 		var who: Person = g.place.folk[w]
 		if who == g.norb or w == "Mom" or not who.visible or who.pose == "asleep" or who.talking > 0.0 or who.position.distance_to(g.norb.position) > 3.4: continue
+		if HUSHED.any(func(h: String) -> bool: return h in w): continue
+		var whose := w if KNOWS.has(w) else w.get_slice(",", 0) # "Some Kid, busy" is still Some Kid
 		box()["hush"] = G.seconds + 150.0
-		g.bark(Fresh.of(KNOWS.get(w, HELLO)[rank() / 2 * 2]), who)
+		g.bark(Fresh.of(KNOWS.get(whose, HELLO)[rank() / 2 * 2]), who)
 		return

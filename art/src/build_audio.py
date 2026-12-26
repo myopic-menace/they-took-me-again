@@ -1301,6 +1301,248 @@ def nearby():
         put('sounds', k, x)
 
 
+def around():
+    """What each kind of place sounds like, behind the music: shops, homes, kitchens, streets. game/extras/ambience.gd says which goes
+    where. Nothing in here may sound like something he'd go and look for: no doorbell, no telephone, no steps, no voices."""
+    L = 25.0
+    t = tt(L)
+    n = len(t)
+    end = L - 1.0  # the last second melts into the first
+
+    def drop(x, at, y, vol):
+        i = int(at * R)
+        m = min(len(y), n - i)
+        if m > 0: x[i:i + m] += y[:m] * vol
+
+    def far(x, room=.16, k=.5, soft=1500):  # the same, from the other end of a big room
+        out = x.copy()
+        for j in range(1, 7):
+            d = int(room * j * R * (1 + .07 * (j % 3)))
+            out[d:] += low(x, soft / j ** .4)[:n - d] * k ** j
+        return out
+
+    def wind(f, slow, deep=.4): return low(noise(n), f) * (1 - deep + deep * np.sin(2 * np.pi * round(slow * end) / end * t + rng.uniform(0, 6)))
+    def hum(f, *parts): return sum(a * np.sin(2 * np.pi * f * k * t + k) for k, a in parts)
+    def tap(f, d, fall): return np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) * fall)
+    def cup(f): return (tap(f, .3, 26) + .6 * tap(f * 2.31, .3, 38) + .35 * tap(f * 3.87, .3, 60)) * .5
+    def dull(f, d=.12): return low(noise(int(d * R)), f) * np.exp(-tt(d) * 34)
+    def some(count, first=.6, last=1.6): return np.sort(rng.uniform(first, L - last, count))
+    def bird(x, lo, hi, vol, most=6):
+        at, base = rng.uniform(.5, L - 2.5), rng.uniform(lo, hi)
+        for j in range(int(rng.integers(2, most))):
+            d = rng.uniform(.05, .11)
+            drop(x, at + j * rng.uniform(.11, .17), sweep(base * rng.uniform(.9, 1.15), base * rng.uniform(.8, 1.25), d) * np.hanning(int(d * R)), vol)
+
+    def bed(k=1.0): return (wind(260, .04) * .7 + hum(60, (1, .04), (2, .03), (3, .014))) * k
+    s = {}
+
+    # ------------------------------------------------ indoors
+    x = bed(.35)  # a home: a clock in another room, a pipe, the boards settling
+    for i in range(int(L)): drop(x, i + .1, tap(1900 if i % 2 else 1650, .03, 190), .07)
+    for at in some(3): drop(x, at, low(np.sign(np.sin(2 * np.pi * np.cumsum(rng.uniform(120, 170) + 60 * tt(.4)) / R)) * np.abs(np.sin(2 * np.pi * 23 * tt(.4))) ** 6, 900) * np.hanning(int(.4 * R)), .1)
+    for at in some(4): drop(x, at, tap(rng.uniform(420, 560), .2, 30), .07)
+    s['airhome'] = x
+
+    x = bed(.35) + low(high(noise(n), 700), 2600) * .012  # a shop: tubes that buzz, a hanger, a box put straight
+    buzz = np.tanh(3 * np.sin(2 * np.pi * 120 * t)) * (1 + .3 * np.sin(2 * np.pi * 3 / end * t))
+    x += high(low(buzz, 2400), 300) * .035
+    for at in some(5): drop(x, at, dull(rng.uniform(500, 1400)), rng.uniform(.15, .35))
+    for at in some(3): drop(x, at, high(low(noise(int(.25 * R)), 4800), 1200) * np.hanning(int(.25 * R)), .06)
+    s['airshop'] = x
+
+    x = bed(.35) + low(high(noise(n), 250), 900) * .035  # somewhere to eat: the fan over the stove, plates, spoons
+    for at in some(19):
+        f = rng.uniform(1700, 3900)
+        for j in range(int(rng.integers(1, 4))): drop(x, at + j * rng.uniform(.07, .22), cup(f * rng.uniform(.94, 1.06)), rng.uniform(.03, .1))
+    for at in some(5): drop(x, at, dull(700) + tap(rng.uniform(600, 900), .12, 40) * .4, .22)
+    s['airfood'] = far(x, .05, .35)
+
+    x = bed(.8) + hum(100, (1, .11), (2, .07), (3, .035), (5, .012)) * (1 + .08 * np.sin(2 * np.pi * 7 / end * t))  # a wall of refrigerators, and a till
+    x += low(noise(n), 1300) * .035
+    for at in some(5): drop(x, at, tap(1320, .07, 8) * np.hanning(int(.07 * R)), .05)
+    for at in some(4): drop(x, at, dull(900), .3)
+    s['aircold'] = x
+
+    x = wind(520, .05, .2) * .2 + hum(60, (2, .012))  # an office: air out of a grille, somebody typing in fits and starts
+    for at in some(8, .6, 3.5):
+        k = at
+        for j in range(int(rng.integers(4, 17))):
+            drop(x, k, high(low(noise(int(.03 * R)), 3600), 700) * np.exp(-tt(.03) * 170), rng.uniform(.1, .2))
+            k += rng.uniform(.07, .2)
+    for at in some(3): drop(x, at, high(low(noise(int(.35 * R)), 5200), 1300) * np.hanning(int(.35 * R)) * (1 + np.sin(2 * np.pi * 11 * tt(.35))), .05)
+    s['airoffice'] = x
+
+    x = wind(340, .04) * .13  # a great big room: whatever falls over in it takes a while to finish
+    hit = np.zeros(n)
+    for at in some(6, .6, 3): drop(hit, at, dull(rng.uniform(350, 900), .16) + .3 * tap(rng.uniform(180, 420), .16, 26), rng.uniform(.4, .9))
+    for at in some(3, .6, 3): drop(hit, at, tap(rng.uniform(900, 1500), .1, 50), .16)
+    s['airhall'] = x + far(hit, .17, .66) * .6
+
+    x = bed(.3)  # books: a page, a clock that's in no hurry
+    for i in range(0, int(L), 2): drop(x, i + .1, dull(1100, .06), .28); drop(x, i + 1.1, dull(800, .06), .24)
+    for at in some(5): drop(x, at, high(low(noise(int(.4 * R)), 5600), 1400) * np.hanning(int(.4 * R)) * (.4 + np.sin(2 * np.pi * 4 * tt(.4)) ** 2), rng.uniform(.05, .1))
+    s['airbooks'] = far(x, .11, .4)
+
+    x = wind(150, .05, .25) * 1.3 + hum(50, (1, .08), (2, .05))  # a cellar: a boiler, and what goes round in the pipes
+    x += low(high(noise(n), 180), 520) * .12 * np.clip(np.sin(2 * np.pi * 2 / end * t) * 2, 0, 1)
+    for at in some(5):
+        f = rng.uniform(300, 520)
+        for j in range(int(rng.integers(2, 5))): drop(x, at + j * rng.uniform(.13, .3), tap(f, .25, 22) + .5 * tap(f * 2.7, .25, 34), .1 * .8 ** j)
+    s['airboiler'] = x
+
+    beat = np.zeros(n)  # a works: something goes round, something comes down, and lets its breath out
+    for i in range(int(L / 1.6)):
+        drop(beat, i * 1.6 + .1, dull(260, .3) * 1.6 + tap(95, .3, 14) * .5, .5)
+        drop(beat, i * 1.6 + .75, high(low(noise(int(.35 * R)), 5000), 1500) * np.exp(-tt(.35) * 11) * np.minimum(1, tt(.35) * 60), .07)
+    x = wind(420, .08, .15) * .5 + hum(45, (1, .1), (2, .08), (3, .05), (5, .02))
+    s['airworks'] = far(x + beat, .09, .45)
+
+    x = wind(480, .1) * .18  # a barn: straw, a rope, boards
+    for at in some(9): drop(x, at, high(low(noise(int(.3 * R)), 4600), 900) * np.hanning(int(.3 * R)) * np.abs(np.sin(2 * np.pi * 9 * tt(.3))), rng.uniform(.05, .13))
+    for at in some(4): drop(x, at, low(np.sign(np.sin(2 * np.pi * np.cumsum(90 + 70 * tt(.7)) / R)) * np.abs(np.sin(2 * np.pi * 17 * tt(.7))) ** 6, 700) * np.hanning(int(.7 * R)), .16)
+    s['airbarn'] = x
+
+    hit = np.zeros(n)  # lanes: a ball a long way off, and what it does
+    for at in (2.0, 9.5, 17.5):
+        r = tt(1.9)
+        drop(hit, at, low(noise(len(r)), 240) * (1 + .4 * np.sin(2 * np.pi * 9 * r)) * np.minimum(1, r * 2) * np.minimum(1, (1.9 - r) * 9), .8)
+        for j in range(int(rng.integers(5, 10))): drop(hit, at + 1.86 + rng.exponential(.1), tap(rng.uniform(820, 1350), .16, 34), .3)
+    s['airlanes'] = bed(.45) + far(hit, .1, .42, 2200) * .8
+
+    # ------------------------------------------------ out of doors
+    x = wind(520, .08) * .2  # downtown: cars a few streets away, a rope against a flagpole, pigeons
+    for at in some(5, .2, 5):
+        r = tt(4.6)
+        drop(x, at, low(high(noise(len(r)), 160), rng.uniform(600, 900)) * np.sin(np.pi * r / 4.6) ** 3, rng.uniform(.16, .3))
+    for at in some(5): drop(x, at, tap(1180, .5, 9) + .5 * tap(2890, .5, 16), .022); drop(x, at + rng.uniform(.3, .6), tap(1180, .5, 9), .014)
+    for at in some(4, .6, 2.5):
+        r = tt(.95)
+        drop(x, at, np.sin(2 * np.pi * np.cumsum(330 + 50 * np.sin(np.pi * r / .95) + 14 * np.sin(2 * np.pi * 21 * r)) / R) * np.sin(np.pi * r / .95) ** 1.5 * (1 + .5 * np.sin(2 * np.pi * 21 * r)), .055)
+    for _ in range(3): bird(x, 3000, 4200, .05, 4)
+    s['airtown'] = x
+
+    x = wind(330, .06) * .2  # and at night, when it's the signs that can be heard
+    x += high(low(np.tanh(2 * np.sin(2 * np.pi * 120 * t)), 1500), 200) * .03 * (1 + .5 * np.sin(2 * np.pi * 2 / end * t))
+    for at in some(3, .2, 6):
+        r = tt(5.4)
+        drop(x, at, low(high(noise(len(r)), 140), 560) * np.sin(np.pi * r / 5.4) ** 3, rng.uniform(.12, .2))
+    on = np.clip(np.sin(2 * np.pi * 2.25 * t) * 3 - 1.2, 0, 1) * np.abs(np.sin(2 * np.pi * 27 * t))
+    x += np.sin(2 * np.pi * 4200 * t) * on * .02
+    s['airtownnight'] = x
+
+    gust = .55 + .3 * np.sin(2 * np.pi * 2 / end * t) + .15 * np.sin(2 * np.pi * 5 / end * t + 2)
+    x = low(high(noise(n), 350), 2100) * .11 * gust + wind(300, .05) * .1  # woods: it's mostly leaves
+    for _ in range(9): bird(x, 1900, 3400, rng.uniform(.03, .11))
+    for at in some(2, 1, 4):  # somebody's at work on a tree
+        for j in range(11): drop(x, at + j * .055, tap(760, .05, 80) + dull(1500, .05) * .5, .13 * (1 - abs(j - 5) * .1))
+    for at in some(2, 1, 4):
+        for j in range(3):
+            r = tt(.3)
+            drop(x, at + j * .5, low(np.tanh(3 * np.sin(2 * np.pi * np.cumsum(560 - 160 * r + 30 * np.sin(2 * np.pi * 45 * r)) / R)), 1700) * np.sin(np.pi * r / .3), .028)
+    s['airwoods'] = x
+
+    x = wind(260, .05) * .5  # snow: nothing's singing, and the wind has the place to itself
+    x += low(high(noise(n), 420), 1300) * .2 * gust ** 2
+    f = 640 + 130 * np.sin(2 * np.pi * 2 / end * t + 1) + 45 * np.sin(2 * np.pi * 5 / end * t)
+    X = low(noise(n), 22)  # a whistle with some air in it
+    x += np.sin(2 * np.pi * np.cumsum(f + X / X.std() * 14) / R) * np.clip(gust - .55, 0, 1) ** 1.5 * .09
+    s['airwinter'] = x
+
+    x = low(high(noise(n), 500), 2600) * .09 * gust + wind(380, .07) * .2  # fall: dry leaves going along the ground, and hardly a bird
+    for at in some(10):
+        for j in range(int(rng.integers(3, 9))): drop(x, at + j * rng.uniform(.03, .1), high(low(noise(int(.05 * R)), 5600), 1500) * np.hanning(int(.05 * R)), rng.uniform(.06, .16))
+    for _ in range(3): bird(x, 2300, 3300, .05, 4)
+    s['airfall'] = x
+
+    x = wind(420, .07) * .2 + hum(56, (1, .05), (2, .07), (3, .05), (4, .02)) * (1 + .2 * np.sin(2 * np.pi * 14 * t))  # a fair: its generator, and canvas
+    for at in some(9): drop(x, at, low(high(noise(int(.22 * R)), 160), 1100) * np.exp(-tt(.22) * 15) * np.minimum(1, tt(.22) * 50), rng.uniform(.25, .5))
+    for _ in range(4): bird(x, 2500, 3800, .05)
+    s['airfair'] = x
+
+    for k, x in s.items():
+        m = int(1.0 * R)  # the end melts into the beginning
+        up = np.linspace(0, 1, m) ** .5
+        x[:m] = x[:m] * up + x[-m:] * up[::-1]
+        x = x[:-m]
+        for _ in range(5):
+            x = np.tanh(x * 10 ** ((AROUND.get(k, -24) - loudness(x, True)) / 20) / .8) * .8
+        put('sounds', k, x)
+
+
+AROUND = {'airhome': -27, 'airbooks': -27, 'airboiler': -26, 'airroom': -27, 'airwinter': -25}
+
+
+def humming():
+    """More of what goes on and on beside something (see nearby): what's on the stove, a set that nobody's watching."""
+    def ring(x, over=.4):
+        k = int(over * R)
+        up = np.linspace(0, 1, k) ** .5
+        y = x[:-k].copy()
+        y[:k] = y[:k] * up + x[-k:] * up[::-1]
+        return y
+    def drop(x, at, y, vol):
+        i = np.arange(len(y)) + int(at * R)
+        np.add.at(x, i % len(x), y * vol)
+    def tap(f, d, fall): return np.sin(2 * np.pi * f * tt(d)) * np.exp(-tt(d) * fall)
+    s = {}
+    N = int(6 * R)
+    x = ring(high(low(noise(int(6.4 * R)), 7000), 1800)) * .3
+    for i in range(420):
+        d = rng.uniform(.002, .009)
+        drop(x, rng.uniform(0, 6), high(noise(int(d * R)), 1500) * np.exp(-np.linspace(0, 4, int(d * R))), rng.uniform(.1, .9) ** 2)
+    s['sizzle'] = x
+    x = ring(high(low(noise(int(14.4 * R)), 2600), 500)) * (.05 + .035 * np.repeat(rng.uniform(0, 1, 28), R // 2))  # a set in the corner, through a wall of its own: scenes that change, a sting now and then, and no words
+    for at, notes in ((1.2, 'G3 C4 E4'), (5.7, 'A3 F3'), (8.9, 'D4 B3 G3 G3'), (12.1, 'C4 G4')):
+        for k, m in enumerate(notes.split()):
+            drop(x, at + k * .22, high(low(reed(hz(m), .3), 1300), 300), .11)
+            drop(x, at + k * .22, high(low(brass(hz(m) * 1.5, .25), 1300), 300), .05)
+    s['telly'] = x
+    x = np.zeros(int(4 * R))  # one clock
+    for i in range(4): drop(x, i, tap(1750 if i % 2 else 1420, .05, 150) + .5 * tap(3300, .05, 260), .8)
+    s['tock'] = x + low(noise(len(x)), 300) * .002
+    t = tt(6.4)
+    s['boiler'] = ring(low(noise(len(t)), 190) * 1.4 + low(high(noise(len(t)), 250), 900) * .16) + sum(a * np.sin(2 * np.pi * 50 * k * tt(6)) for k, a in ((1, .1), (2, .12), (3, .05)))
+    x = ring(low(noise(int(6.4 * R)), 420)) * .25
+    for i in range(5):
+        drop(x, i * 1.2, low(noise(int(.25 * R)), 380) * np.exp(-tt(.25) * 20) * 2 + tap(110, .25, 16) * .6, .8)
+        drop(x, i * 1.2 + .5, high(low(noise(int(.2 * R)), 4600), 900) * np.exp(-tt(.2) * 16), .25)
+        drop(x, i * 1.2 + .85, tap(820, .07, 60), .25)
+    s['press'] = x
+    x = np.zeros(int(4 * R))  # film, going past a lamp
+    for i in range(72): drop(x, i / 18, high(low(noise(int(.02 * R)), 3800), 700) * np.exp(-tt(.02) * 240), .5 if i % 2 else .3)
+    s['projector'] = x + ring(low(noise(int(4.4 * R)), 700)) * .12
+    x = ring(low(noise(int(8.4 * R)), 340)) * .5  # a fire
+    for i in range(70):
+        d = rng.uniform(.004, .03)
+        drop(x, rng.uniform(0, 8), high(low(noise(int(d * R)), 4500), 500) * np.exp(-np.linspace(0, 5, int(d * R))), rng.uniform(.2, 1.1) ** 2)
+    s['hearth'] = x
+    t = tt(8)  # water that comes up to the edge, and thinks better of it
+    x = ring(high(low(noise(int(8.4 * R)), 1500), 220)) * (.2 + .8 * np.maximum(0, np.sin(2 * np.pi * 3 / 8 * t)) ** 2 + .5 * np.maximum(0, np.sin(2 * np.pi * 5 / 8 * t + 1)) ** 3) * .5
+    for i in range(16):
+        d = rng.uniform(.04, .09)
+        f = rng.uniform(320, 620)
+        drop(x, rng.uniform(0, 8), np.sin(2 * np.pi * (f + 3 * f * tt(d)) * tt(d)) * np.hanning(int(d * R)), rng.uniform(.04, .14))
+    s['lap'] = x
+    x = ring(high(low(noise(int(14.4 * R)), 3000), 900)) * .02  # cages: small opinions, and a wheel
+    for i in range(13):
+        at, base = rng.uniform(0, 14), rng.uniform(2400, 4300)
+        for j in range(int(rng.integers(1, 5))): drop(x, at + j * .12, sweep(base * rng.uniform(.9, 1.1), base * rng.uniform(.8, 1.2), .06) * np.hanning(int(.06 * R)), rng.uniform(.08, .25))
+    for i in range(14): drop(x, 4 + i * .16, sweep(1100, 1350, .06) * np.hanning(int(.06 * R)), .05)
+    s['cages'] = x
+    x = ring(low(high(noise(int(16.4 * R)), 300), 1200)) * .1  # a coffee machine, making a point
+    a = tt(1.8)
+    drop(x, .4, high(low(noise(len(a)), 6500), 2200) * np.minimum(1, a * 12) * np.minimum(1, (1.8 - a) * 6) * (1 + .3 * np.sin(2 * np.pi * 27 * a)), .32)
+    for i in range(16): drop(x, 7 + i * .19 + rng.uniform(0, .04), sweep(340, 700, .06) * np.hanning(int(.06 * R)), .2)
+    s['steam'] = x
+    x = ring(low(noise(int(5.4 * R)), 500)) * .2  # popcorn
+    for i in range(44): drop(x, rng.uniform(0, 5), low(noise(int(.03 * R)), 1700) * np.exp(-tt(.03) * 130) + tap(rng.uniform(300, 520), .03, 110) * .5, rng.uniform(.3, 1))
+    s['popping'] = x
+    for k, x in s.items():
+        for _ in range(5):
+            x = np.tanh(x * 10 ** (((-24 if k in ('tock', 'popping', 'projector', 'steam') else -20) - loudness(x, True)) / 20) / .9) * .9
+        put('sounds', k, x)
+
+
 def candle():
     """The tune in the toaster (extras/candle.gd): one pin of it, the way somebody hums it, and all of it. In three, by nobody famous."""
     def pin(f, s):
@@ -1565,7 +1807,7 @@ def picked():
         put('sounds', name, x, True)
 
 
-ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, mom, clues, sounds, floors, two_more, places, nearby, candle, town_b, town_c, town_d, night_b, night_c, basement_b, basement_c, picked]
+ALL = [title, town, night, basement, farm, ship, homeworld, tense, audit, moon, mall, hill, lake, under, fair, lanes, cozy, dream, school, plant, lint, noir, sim, airport, decaf, quest, heist, tuesday, ohio, court, carol, silent, mom, clues, sounds, floors, two_more, places, nearby, around, humming, candle, town_b, town_c, town_d, night_b, night_c, basement_b, basement_c, picked]
 if __name__ == '__main__':
     want = sys.argv[1:]
     if want == ['levels']:
