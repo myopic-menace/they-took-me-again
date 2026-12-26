@@ -260,8 +260,8 @@ class Slides extends Mini:
 				draw_circle(c, 74 * k, Color("e8f0d0")); draw_circle(c + Vector2(8, 4) * k, 38 * k, Color("5a9a4a")); draw_circle(c + Vector2(8, 4) * k, 18 * k, Color("0c0c10")); draw_circle(c + Vector2(-6, -12) * k, 9 * k, Color.WHITE)
 			"branson":
 				draw_rect(Rect2(b.position + Vector2(0, b.size.y * 0.7), Vector2(b.size.x, b.size.y * 0.3)), Color("6a9a5a"))
-				draw_rect(Rect2(c + Vector2(-110, -40) * k, Vector2(220, 80) * k), Color("c83a5a")); draw_rect(Rect2(c + Vector2(-110, -40) * k, Vector2(220, 80) * k), Color("ffe08a"), false, 6 * k)
-				middle(c + Vector2(0, 16) * k, "BRANSON", int(maxf(8, 42 * k)), Color("fff0b0"), Kit.bold)
+				draw_rect(Rect2(c + Vector2(-136, -40) * k, Vector2(272, 80) * k), Color("c83a5a")); draw_rect(Rect2(c + Vector2(-136, -40) * k, Vector2(272, 80) * k), Color("ffe08a"), false, 6 * k)
+				middle(c + Vector2(0, 16) * k, "BRANSON", int(maxf(8, 55 * k)), Color("fff0b0"), Kit.bold)
 			"cheese":
 				draw_circle(c, 80 * k, Color("e8b83a")); draw_circle(c, 66 * k, Color("f4d060"))
 				for v: Vector2 in [Vector2(-26, -20), Vector2(24, 8), Vector2(-10, 34), Vector2(30, -34)]: draw_circle(c + v * k, 11 * k, Color("d8a030"))
