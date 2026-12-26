@@ -31,7 +31,7 @@ const ROOMS := {
 	"Landing": "aircave", "Swamp Gas": "airworks", "Reading room": "airbooks", "The Mayor's Office": "airoffice", "The Kitchen": "airfood", "The back": "airroom", "The watchman's office": "airoffice", "Ice": "aircold",
 }
 ## And places that sound the same all over, whatever's in them.
-const PLACES := {"quest": "", "sim": "", "dream": "", "lint": "airroom", "shower": "airroom", "ship": "airship", "audit": "airship", "home": "airship", "zib": "airship", "office": "airoffice", "noir": "airtownnight", "under": "aircave", "nw_inn": "airhome"}
+const WHOLE := {"quest": "", "sim": "", "dream": "", "lint": "airroom", "shower": "airroom", "ship": "airship", "audit": "airship", "home": "airship", "zib": "airship", "office": "airoffice", "noir": "airtownnight", "under": "aircave", "nw_inn": "airhome"}
 const TOWNS := ["up_town", "cv_row", "sh_row", "et_row", "sv_row"] # all of it's downtown
 const WOODS := ["bk_woods", "hill", "lake", "dy_hill"]
 const PATCH := 8 # metres: how finely town's divided up into what it sounds like
@@ -79,7 +79,7 @@ static func now(g: Game, dt: float) -> String:
 static func here(p: Place, at: Vector3, hour: float, dt := 99.0) -> String:
 	var r := p.room_of(at)
 	if r >= 0: return room(p, r)
-	if PLACES.has(p.key): return PLACES[p.key]
+	if WHOLE.has(p.key): return WHOLE[p.key]
 	if not p.sky: return "airroom" if p.key != "moon" else "" # there's no air up there for it to be in
 	if p.key == "fair": return "airfair"
 	var part := part_of(p, at)
@@ -100,7 +100,7 @@ static func outdoors(part: String, hour: float, white: bool) -> String:
 
 
 static func room(p: Place, r: int) -> String:
-	if PLACES.has(p.key) and p.key not in ["noir", "under"]: return PLACES[p.key]
+	if WHOLE.has(p.key) and p.key not in ["noir", "under"]: return WHOLE[p.key]
 	var q: Dictionary = p.rooms[r]
 	return ROOMS.get("%s/%s" % [q.house, q.name], ROOMS.get(q.name, house(q.house)))
 
@@ -171,7 +171,7 @@ static func robot(g: Game) -> void:
 		if n != "" and not ResourceLoader.exists("res://sounds/%s.ogg" % n): push_error("ROBOT FAILED: %s sounds like %s, and there's no such sound" % [who, n])
 	for k: String in HOUSES: is_there.call(HOUSES[k], k)
 	for k: String in ROOMS: is_there.call(ROOMS[k], k)
-	for k: String in PLACES: is_there.call(PLACES[k], k)
+	for k: String in WHOLE: is_there.call(WHOLE[k], k)
 	for air: String in GAMES:
 		if air not in ["out", "town", "woods"]: is_there.call(air, "a small game")
 		for id: String in (GAMES[air] as String).split(" "):
