@@ -1138,6 +1138,7 @@ func cam(what: Variant, zoom := 0.0) -> void:
 	else:
 		stage.watch = what
 	_shown = stage.watch
+	if norb: _left_from = norb.position
 	if zoom > 0.0:
 		stage.want_zoom = zoom
 
