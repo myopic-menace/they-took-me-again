@@ -488,6 +488,7 @@ static func _set_out(p: Place) -> void:
 		for q: Array in [[38.2, 22.7, "f2eee6", "d8607a", 0.05], [32.6, 16.6, "c8e0e8", "4a7a9a", 0.7], [38.8, 17.0, "f0e0b0", "6a9a6a", 0.6]]: _float(p, "pk_cupboat", {"c": q[2], "c2": q[3]}, at(p, "big", q, -0.08), q[4])
 		for i in 7:
 			var n := Kit.prop("pk_rings")
+			n.material_override = _ripple()
 			n.visible = false
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			p.add_child(n)
@@ -813,6 +814,15 @@ static func _throw(g: Game) -> void:
 
 
 # ---------------------------------------------------------------- stones on the water
+
+static func _ripple() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.85, 0.93, 0.94, 0.9)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.render_priority = 110 # after the outlines, or it's gone as soon as it starts to fade
+	return m
+
 
 static func _skip(g: Game) -> void:
 	if not _skim.is_empty():
