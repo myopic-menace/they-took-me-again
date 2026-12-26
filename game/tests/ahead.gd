@@ -37,6 +37,22 @@ func go() -> void:
 	for f: String in ["pk_words", "east_side", "last_street"]: more += load("res://extras/%s.gd" % f).OUT.keys()
 	more += load("res://extras/lf_folk.gd").WHO.keys()
 	for id: String in hear.ALL: for i in hear.ALL[id].goes.size(): more += hear.names(id, i)
+	var noodle: GDScript = load("res://extras/noodle.gd")
+	more += noodle.WALKERS.keys() + noodle.STANDERS.keys() + load("res://life.gd").WHO.keys()
+	for f: String in ["shops", "eats", "services"]: # whoever works in them, and whoever else comes in
+		var them: GDScript = load("res://extras/%s.gd" % f)
+		for id: String in them.all():
+			if f == "shops" and id not in them.inside() or f == "services" and them.never(id): continue
+			var info: Dictionary = them.info(id)
+			more += info.who if info.who is Array else [info.who]
+			for q: Array in info.get("too", []): more.append(q[0])
+	for q: Dictionary in load("res://extras/folk_homes.gd").WHO.values(): more.append(q.who)
+	more += load("res://extras/east_side.gd").LOOKS.keys() + ["Lloyd"]
+	var line: GDScript = load("res://extras/goings.gd")
+	for i in int(line.ALL.line.crowd) * 3: plain.append(["", line.waiting(i)])
+	for kind: String in ["car", "lf_pickup", "lf_van"]: # every car there could be on the road
+		for c: String in load("res://extras/lf_traffic.gd").PAINT: kit.prop(kind, {"c": c}).free()
+	kit.prop("lf_cream", {"c": "f4ece0"}).free()
 	for who: String in more:
 		var how: Dictionary = load("res://cast.gd").look(who)
 		if not looks.has(str(how)): plain.append(["", how])

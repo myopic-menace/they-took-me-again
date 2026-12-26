@@ -325,9 +325,11 @@ func _change_over() -> void:
 		if is_instance_valid(b.n): b.n.queue_free()
 	for b: Array in BEASTS.get(place.key, []):
 		if not _up(b[0], night) or beasts.any(func(q: Dictionary) -> bool: return q.kind == b[0] and Vector2(q.home.x - b[2], q.home.z - b[3]).length() < b[4] * 1.5): continue
+		var n := beasts.size()
 		for i in b[1]:
 			var at := place.nearest_free(Vector3(b[2] + randf_range(-b[4], b[4]), 0, b[3] + randf_range(-b[4], b[4])))
 			if place.room_of(at) < 0 and at.distance_to(me) > 15.0 and not place.seen(at): beasts.append(_beast(b[0], at))
+		if beasts.size() > n: return # the rest of them next time: they don't all get up at once
 
 
 func _stop(who: String) -> Vector3:
