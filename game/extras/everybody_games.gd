@@ -87,7 +87,7 @@ class Learner extends Mini:
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 390))
 		var up := gone() / LONG
 		draw_rect(r, Color("7aa8c8").lerp(Color("0c0e22"), clampf(up * 1.4, 0, 1)))
-		for i in 60: draw_circle(r.position + Vector2(fposmod(i * 167.3 - gone() * (30 + i % 4 * 12), 836.0) + 2, fmod(i * 91.7, 384.0) + 3), 1.0 + (i % 3) * 0.5, Color(1, 1, 0.92, clampf(up * 2.0 - 0.3, 0, 0.9)))
+		for i in 60: draw_circle(r.position + Vector2(fposmod(Looker.speck(i).x * 836.0 - gone() * (30 + i % 4 * 12), 836.0) + 2, Looker.speck(i).y * 384.0 + 3), 1.0 + (i % 3) * 0.5, Color(1, 1, 0.92, clampf(up * 2.0 - 0.3, 0, 0.9)))
 		for i in 5:
 			var cx := fposmod(i * 237.0 - gone() * 120.0, 1100.0) - 130.0
 			var cy := 90.0 + (i * 131) % 260 + up * 300.0
@@ -451,7 +451,7 @@ class Beds extends Mini:
 		var a := area.position
 		var r := Rect2(a + Vector2(20, 58), Vector2(840, 184))
 		draw_rect(r, Color("2c3048")); draw_rect(Rect2(r.position + Vector2(0, 140), Vector2(840, 44)), Color("3a5a3c"))
-		for i in 24: draw_circle(r.position + Vector2(fmod(i * 151.3, 830.0) + 5, fmod(i * 37.7, 90.0) + 6), 1.4, Color(1, 1, 0.9, 0.5))
+		for i in 24: draw_circle(r.position + Vector2(Looker.speck(i).x * 830.0 + 5, Looker.speck(i).y * 90.0 + 6), 1.4, Color(1, 1, 0.9, 0.5))
 		# somebody in a shopping cart, under a blanket
 		var b := r.position + Vector2(130, 118 + sin(t * 1.7) * 2.0)
 		var col := Color.from_hsv(fmod(n * 0.37 + 0.1, 1.0), 0.35, 0.72)

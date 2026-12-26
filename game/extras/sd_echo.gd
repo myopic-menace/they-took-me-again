@@ -449,6 +449,7 @@ class Shift extends Mini:
 		_line(a + Vector2(60, 238), now == Now.ME, Color("b83a2a"))
 		draw_rect(Rect2(a + Vector2(0, 356), Vector2(832, 60)), Color("1c1f20"))
 		middle(a + Vector2(416, 394), says if now == Now.SAID else "%s:" % ALL[n][0] if now == Now.THEM else "My turn." if ALL[n][2] == "" else "My turn. And NOTHING else.", 23, UI.TEXT if now != Now.SAID else UI.GREEN if won else Color("ffb08a"), Kit.hand)
+		draw_rect(Rect2(a + Vector2(358, 320), Vector2(6 + 22 * ALL.size(), 24)), Color(0.05, 0.05, 0.06, 0.8))
 		for i in ALL.size(): draw_circle(a + Vector2(372 + i * 22, 332), 6, Color("4a9a5a") if i < n or i == n and now == Now.SAID and won else Color("a8a090"))
 
 	## The words, as long as they're held, and where it's got to.

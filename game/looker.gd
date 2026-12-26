@@ -71,6 +71,10 @@ func words(on: Mini, at: Vector2, wide: float, most := 150.0) -> void:
 
 ## A game that's outdoors has the same snow lying about, and the same time of night, as it has when he steps out of it.
 static var hold := false # for pictures: there is
+## Somewhere from 0 to 1, across and down, for star number i. By multiplying they come out in rows.
+static func speck(i: int) -> Vector2: return Vector2(absf(fmod(sin(i * 12.9898 + 4.1) * 43758.5453, 1.0)), absf(fmod(sin(i * 78.233 + 1.7) * 24634.6345, 1.0)))
+
+
 static func white() -> bool: return hold or Game.me != null and Game.me.place != null and Seasons.white(Game.me.place)
 
 static func dark() -> bool: return Game.me != null and Game.me.place != null and Game.me.place.sky and Hours.dark(Game.me.hour)

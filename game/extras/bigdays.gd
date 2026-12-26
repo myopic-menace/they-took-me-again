@@ -893,7 +893,7 @@ class Death extends Mini:
 	func _draw() -> void:
 		frame("THE DEATH OF PEASANT THREE", "Press each one as it reaches the ring. Make it last.")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 250)), Color("d88a5a")); draw_circle(a + Vector2(440, 300), 120, Color("ffd890")); draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("5a6a38"))
+		BigDays.field(self, Rect2(a + Vector2(2, 58), Vector2(876, 420)), 232, "death").show(self, a + Vector2(2, 58))
 		for i in 13: ConGames.body(self, a + Vector2(38 + i * 67, 316 + (absf(sin(t * 7 + i)) * -9 if state == 1 else 0.0)), 0.55, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8", "a8b0b8"][i % 5]), Color("8ab070") if i % 5 == 2 else Color("d8a888"), Color("5a4030"), ["", "cone", "horns", "helmet"][i % 4])
 		draw_circle(a + Vector2(440, 372), 80, Color(1, 0.95, 0.7, 0.16))
 		var down := clampf(absf(lean) / (PI / 2), 0.0, 1.0)
@@ -948,10 +948,12 @@ static func robot(g: Game) -> void:
 ## The field they're all on: `down` is how far down the picture it begins, and `what` is whatever else is there.
 static func field(m: Mini, r: Rect2, down: float, what: String) -> Scenery:
 	if m.has_meta("field"): return m.get_meta("field")
-	var s := Scenery.new(m, r.size, down, {"sky": Looker.sky(Color("a8c8d8")), "night": Looker.dark()})
+	var s := Scenery.new(m, r.size, down, {"sky": Looker.sky(Color("d88a5a") if what == "death" else Color("a8c8d8")), "night": Looker.dark()})
 	m.set_meta("field", s)
 	s.ground(Looker.ground(Color("7a8a4a")), 6, 0.4)
 	for i in 13: s.prop("bush" if i % 3 else "pine", 20 + i * 70, down - 6, {} if i % 3 else {"s": 0.42 + (i % 2) * 0.12}, i * 40.0, 1.5 if i % 3 else 1.0)
+	if what == "death": # it's a good evening for it
+		s.m.ball(s.far_at(438, down - 40, 6.0), Vector3(1.7, 1.7, 0.1), Color("ffd890"), 0, 1.0, 12, 28)
 	if what == "ring":
 		s.m.box(s.floor_at(438, 354), Vector3(7.6, 0.04, 3.4), Color("a88a5c"), 12)
 		for x: float in [160.0, 716.0]:

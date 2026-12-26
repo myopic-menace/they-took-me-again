@@ -221,7 +221,7 @@ class Pull extends Turns.Desk:
 		bed = Scenery.new(self, Vector2(848, 376), 286, {"tilt": 0.0, "sky": Color("1c2844"), "night": true, "dim": 0.85})
 		bed.m.box(bed.wall_at(424, 336, 0.0), Vector3(11.8, 1.3, 0.2), Color("7a5a40"), 12).box(bed.wall_at(424, 290, 0.02), Vector3(11.8, 0.16, 0.3), Color("5a8a48"), 6)
 		for i in 9: bed.m.ball(bed.wall_at(40 + i * 98, 326 + (i * 5 % 4) * 11, 0.1), Vector3(0.09, 0.06, 0.05), Color("a08c74"))
-		for i in 30: bed.m.box(bed.wall_at(8 + fmod(i * 211.7, 832), 6 + fmod(i * 53.9, 200), -9.0), Vector3.ONE * 0.04, Color("fffce0"), 0, 0.9)
+		for i in 30: bed.m.box(bed.wall_at(8 + Looker.speck(i).x * 824, 6 + Looker.speck(i).y * 200, -9.0), Vector3.ONE * 0.04, Color("fffce0"), 0, 0.9)
 		var h := bed.wall_at(690, 286, -1.5) # her house, and the one light in it
 		bed.m.box(h + Vector3(0, 1.0, 0), Vector3(2.66, 2.0, 1.2), Color("9aa0c0"), 9).gable(h + Vector3(0, 2.0, 0), Vector3(3.1, 0.9, 1.6), Color("6a5a78"), 3, Color("9aa0c0"), 9)
 		bed.m.box(h + Vector3(0, 1.15, 0.61), Vector3(0.78, 0.84, 0.04), Color("d8dcec")).box(h + Vector3(0, 1.15, 0.63), Vector3(0.64, 0.7, 0.04), Color("4a5272"))

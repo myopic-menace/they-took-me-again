@@ -490,7 +490,7 @@ class Table extends Mini:
 		_sides(a)
 
 	func _art() -> void:
-		for i in 60: draw_circle(Vector2((i * 97) % 318, (i * 61) % 516), 0.8 + i % 3 * 0.5, Color(1, 1, 1, 0.3))
+		for i in 60: draw_circle(Vector2(Looker.speck(i).x * 318, Looker.speck(i).y * 516), 0.8 + i % 3 * 0.5, Color(1, 1, 1, 0.3))
 		draw_colored_polygon(PackedVector2Array([Vector2(120, 92), Vector2(170, 92), Vector2(238, 340), Vector2(52, 340)]), Color(0.6, 1.0, 0.5, 0.07 + 0.03 * sin(clock * 2.0))) # its light
 		draw_circle(Vector2(145, 380), 62, Color("1c2a50"))
 		draw_colored_polygon(PackedVector2Array([Vector2(110, 392), Vector2(110, 362), Vector2(145, 338), Vector2(180, 362), Vector2(180, 392)]), Color("3a3a5a")) # the house, from above the drain
