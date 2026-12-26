@@ -31,7 +31,11 @@ static func by(gentle: float, regular: float) -> float:
 static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: Color, hat := "", face := 1.0) -> void:
 	if hat == "wings":
 		m.draw_set_transform(at, 0.0, Vector2(k, k))
-		for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 16, -78), Vector2(z * 74, -128), Vector2(z * 84, -70), Vector2(z * 62, -50), Vector2(z * 58, -24), Vector2(z * 18, -40)]), Color("d8dcf0"))
+		for z: float in [-1.0, 1.0]: # folded a bit, there are people next to them
+			var w := PackedVector2Array([Vector2(z * 12, -80), Vector2(z * 40, -118), Vector2(z * 47, -78), Vector2(z * 36, -58), Vector2(z * 38, -34), Vector2(z * 12, -44)])
+			m.draw_colored_polygon(w, Color("9aa6dc"))
+			for q in w.slice(1): m.draw_line(w[0].lerp(w[5], 0.4), q, Color("d8dcf0"), 2.0)
+			m.draw_polyline(w + w.slice(0, 1), Color("4a5290"), 2.5)
 		m.draw_set_transform(Vector2.ZERO)
 	var look := Dolls.stranger(top, skin, hair, {"fedora": "fedora", "cone": "cone", "horns": "viking", "helmet": "bowl"}.get(hat, ""))
 	if hat == "curlers": look = Cast.look("Mom") # she's the only one who'd go out in them
