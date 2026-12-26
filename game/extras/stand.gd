@@ -368,7 +368,7 @@ class Rush extends Mini:
 	func icon(p: Vector2, i: int, k: int, big := 1.0) -> void:
 		var c := Color(shelf(i)[k][2])
 		var key := "%d %d" % [i, k]
-		if not food.has(key): food[key] = Scenery.alone(self, _food(i, k, c), Vector2(130, 100), {"tilt": 24.0})
+		if not food.has(key): food[key] = Scenery.alone(self, _food(i, k, c), Vector2(130, 100), {"tilt": 24.0}).sheltered() # there's an awning
 		draw_set_transform(p + Vector2(0, 13 * big), 0.0, Vector2.ONE * big / 2.0)
 		(food[key] as Scenery).stand(self, Vector2.ZERO)
 		draw_set_transform(Vector2.ZERO)
@@ -403,7 +403,7 @@ class Rush extends Mini:
 		for i in 12: booth.m.box(booth.wall_at(35 + i * 69.7, 8, 0.7), Vector3(0.93, 0.36, 0.6), Color("d8484a") if i % 2 else Color("f0ece0"))
 		for i in 12: booth.m.cyl(booth.wall_at(35 + i * 69.7, 21, 0.98), 0.46, 0.46, 0.05, Color("d8484a") if i % 2 else Color("f0ece0"))
 		for x: float in [6.0, 830.0]: booth.m.bar(booth.wall_at(x, 0, 0.8), booth.wall_at(x, 214, 0.8), 0.07, Color("9a7448"), 1)
-		counter = Scenery.new(self, Vector2(836, 110), 14, {"clear": true, "tilt": 20.0})
+		counter = Scenery.new(self, Vector2(836, 110), 14, {"clear": true, "tilt": 20.0}).sheltered()
 		counter.m.box(counter.wall_at(418, 15, 0.3), Vector3(11.4, 0.12, 0.9), Color("b88a58"), 1)
 		for i in 14: counter.m.box(counter.wall_at(30 + i * 60, 66, 0.3), Vector3(0.78, 1.3, 0.08), Color("7a5638").lightened((i % 3) * 0.03), 1)
 
