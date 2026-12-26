@@ -656,22 +656,36 @@ class Press extends Mini:
 					pick = i
 					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: choose(i)
 
+	var square: Scenery
+	var stand: Scenery # what he's behind
+
+	func _square() -> void:
+		square = Scenery.new(self, Vector2(840, 340), 206, {"sky": Looker.sky(Color("8ab4c8")), "night": Looker.dark(), "dim": 0.9})
+		square.ground(Looker.ground(Color("9a9888")), 13, 0.8)
+		var b := square.floor_at(600, 206) + Vector3(0, 0, -0.9) # the town hall
+		square.m.box(b + Vector3(0, 1.3, 0), Vector3(5.6, 2.6, 0.6), Color("a8604c"), 2).box(b + Vector3(0, 2.62, 0.05), Vector3(5.9, 0.14, 0.8), Color("e8e0d0"))
+		for i in 6: square.m.box(b + Vector3(-2.25 + i * 0.9, 1.55, 0.31), Vector3(0.42, 0.74, 0.03), Color("e8e0d0")).box(b + Vector3(-2.25 + i * 0.9, 1.55, 0.33), Vector3(0.34, 0.66, 0.03), Color("3a4e60"))
+		for i in 3: square.prop("bush", 40 + i * 110, 196, {}, i * 70.0, 1.3)
+		square.prop("tree", 246, 190, {"s": 0.62, "n": 3})
+		stand = Scenery.new(self, Vector2(290, 170), 96, {"clear": true})
+		stand.m.box(stand.floor_at(135, 94) + Vector3(0, -0.04, 0), Vector3(3.1, 0.1, 0.5), Color("9a6a48"), 1).box(stand.floor_at(135, 100) + Vector3(0, -0.75, 0), Vector3(2.9, 1.4, 0.24), Color("7a5038"), 1)
+		for x: float in [-1.0, 0.0, 1.0]: stand.m.box(stand.floor_at(135, 100) + Vector3(x * 0.95, -0.6, 0.13), Vector3(0.74, 0.8, 0.03), Color("8a5c40"), 1)
+		for i in 3:
+			var to := stand.over(216 + i * 10, 30 - i * 8, 92)
+			stand.m.bar(stand.floor_at(180 + i * 22, 92), to, 0.026, Color("2a2a2e")).ball(to, Vector3(0.12, 0.13, 0.12), [Color("a83238"), Color("3a5a8a"), Color("3a7a4a")][i], 3)
+
 	func _draw() -> void:
 		frame("QUESTIONS FOR THE MAYOR", "%s  Answer        Question %d of %d" % [Controls.key("use"), at_ + 1, Q.size()])
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
-		draw_rect(r, Color("5a7a8a"))
-		draw_rect(Rect2(r.position + Vector2(0, 210), Vector2(840, 130)), Color("7a7868"))
+		if square == null: _square()
+		square.show(self, r.position)
 		for i in 7: # the crowd, from where he's standing
 			var c := r.position + Vector2(470 + i * 58, 196 + (i % 2) * 16)
 			var hop := absf(sin(t * 9.0 + i)) * 9.0 if said >= 0 and said != 3 else 0.0
 			Dolls.draw(self, ["Wanda", "Gus", "Mrs. Hendershot", "Kiran", "Ms. Quill", "Hank", "Dot"][i], c + Vector2(0, 88 - hop), 0.92, {"face": -1.0, "walk": 0.0, "pose": "cheer" if said >= 0 and said != 3 else "stand"})
 			if i % 3 == 0: draw_circle(c + Vector2(-26, 30 - hop), 6, Color("1a1a1e"))
 		Flock.head(self, r.position + Vector2(130, 130), 1.35, 1.0, 1.0 if said in [0, 1, 2] and wait > 2.3 else 0.0)
-		draw_rect(Rect2(r.position + Vector2(40, 262), Vector2(230, 78)), Color("5a3a26"))
-		draw_rect(Rect2(r.position + Vector2(40, 262), Vector2(230, 8)), Color("7a5236"))
-		for i in 3:
-			draw_line(r.position + Vector2(200 + i * 22, 264), r.position + Vector2(236 + i * 10, 204 - i * 8), Color("2a2a2e"), 4)
-			draw_circle(r.position + Vector2(236 + i * 10, 198 - i * 8), 9, [Color("a83238"), Color("3a5a8a"), Color("3a7a4a")][i])
+		stand.show(self, r.position + Vector2(20, 170))
 		var q: Array = Q[at_]
 		draw_rect(Rect2(r.position + Vector2(290, 18), Vector2(534, 118)), Color(0.05, 0.06, 0.07, 0.88))
 		text(r.position + Vector2(308, 46), (q[0] as String).to_upper(), 20, Color(UI.NAMES.get(q[0], "c8d0c8")), Kit.bold)

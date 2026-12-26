@@ -435,6 +435,7 @@ class Race extends Mini:
 				_goose(a + Vector2(330, 232 + y * 76), 0, t * 20.0)
 		edges(Rect2(a + Vector2(20, 56), Vector2(840, 420)))
 		bar(a + Vector2(330, 76), 220, went, UI.GREEN)
+		draw_rect(Rect2(a + Vector2(34, 66), Vector2(134, 36)), Color(0.05, 0.05, 0.07, 0.75))
 		text(a + Vector2(44, 92), "BITTEN: %d" % bites, 24, UI.TEXT, Kit.bold)
 		if said_t > 0.0:
 			draw_rect(Rect2(a + Vector2(20, 436), Vector2(840, 40)), Color(0, 0, 0, 0.6))

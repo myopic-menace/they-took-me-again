@@ -177,15 +177,19 @@ class Bare extends HandsOn.Hands:
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and not ended: s = clampf((mouse_at(e).x - pic().position.x - 540.0) / 230.0, -1.0, 1.0)
 
+	var shop: Scenery
+
 	func _draw() -> void:
 		frame("THE BRIM SCALE", "%s slides the hat stand. Nobody sees the hair." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("4a3a34"))
+		if shop == null:
+			shop = Scenery.new(self, r.size, 292, {"dim": 0.6})
+			shop.wall(Color("8a6a58"), 8, Color("5a4030")).ground(Color("9a6e4e"), 1)
+			for y: float in [30.0, 230.0]: shop.m.box(shop.wall_at(545, y, 0.14), Vector3(7.9, 0.09, 0.28), Color("9a7858"), 1)
+		shop.show(self, a)
 		for i in 7:
-			draw_rect(Rect2(a + Vector2(250, 26 + i * 200), Vector2(590, 8)).intersection(r), Color("6a5444"))
 			Net.Pic.hat(self, a + Vector2(290 + i * 84, 26), 0.42, ["bowler", "fedora", "bowler", "trilby", "fedora", "bowler", "fedora"][i], [Color("5a6a5a"), Color("7a5a4a"), Color("3a3a4a")][i % 3])
-		draw_rect(Rect2(a + Vector2(0, 300), Vector2(840, 120)), Color("6a4c38"))
 		var mid := a + Vector2(540, 0)
 		# whoever's going by, on the far side
 		if go > 0.0 and not ended:
@@ -318,12 +322,18 @@ class Smile extends HandsOn.Hands:
 
 	func _row(i: int) -> Rect2: return Rect2(pic().position + Vector2(560, 74 + i * 88), Vector2(260, 70))
 
+	var cloth: Scenery
+
 	func _draw() -> void:
 		frame(q.title, "%s picks a part. %s props it up, again and again." % [Controls.key("move"), Controls.key("use")])
 		var r := pic()
 		var a := r.position
 		var glam: bool = o.get("of", "cheese") == "glamour"
-		draw_rect(r, Color("3a2448") if glam else Color("5a2a2a"))
+		if cloth == null: # it's a sheet, whatever they say
+			cloth = Scenery.new(self, r.size, r.size.y, {"dim": 0.6})
+			cloth.wall(Color("6a4488") if glam else Color("a04a44"), 15)
+			for i in 9: cloth.m.ball(cloth.wall_at(i * 104.0 + 10, 200, -0.02), Vector3(0.34, 3.6, 0.13), Color("6a4488") if glam else Color("a04a44"), 15)
+		cloth.show(self, a)
 		if glam: for i in 7: draw_line(a + Vector2(20 + i * 90, 0), a + Vector2(520 - i * 60, 374), Color([Color("ff5ab0"), Color("5ad8ff"), Color("ffe05a")][i % 3], 0.35), 4)
 		else: for i in 26: draw_circle(a + Vector2(20 + i * 32, 18 + sin(i * 1.1) * 8), 7, [Color("e84a4a"), Color("4ac86a"), Color("f0c84a")][i % 3].lightened(0.3 if int(t * 3.0 + i) % 3 == 0 else 0.0))
 		var v: Array = kept if not kept.is_empty() else up
@@ -557,16 +567,24 @@ class Knees extends HandsOn.Hands:
 		else: Sound.play("bonk")
 		say(q[2] if (q[2] as String).begins_with("Vleem") else "Plorb: " + q[2], Color("c8b0e8"))
 
+	var lab: Scenery
+
+	func _lab() -> void:
+		lab = Scenery.new(self, pic().size, 306, {"dim": 0.6})
+		lab.wall(Color("5e7c90"), 10, Color("3a4e5e")).ground(Color("6a7e8c"), 11)
+		for i in 3: lab.panel(Rect2(60 + i * 150, 44, 110, 74), Color("1c2a36"), 0, 0.08).panel(Rect2(66 + i * 150, 50, 98, 62), Color("3a8a92"), 0, 0.1, 0.15)
+		var at_ := lab.over(690, 196, 330)
+		lab.m.box(at_, Vector3(4.6, 0.12, 1.3), Color("c8d4dc")).box(at_ + Vector3(0, 0.09, 0), Vector3(4.5, 0.08, 1.2), Color("f0f4f6"), 15)
+		for x: float in [-1.9, 1.0]: lab.m.bar(at_ + Vector3(x, 0, 0.4), at_ + Vector3(x, -2.0, 0.4), 0.07, Color("8a98a4"))
+
 	func _draw() -> void:
 		frame("EXPERIMENT 10: REFLEXES", "%s if it's a knee. If it isn't, leave it alone." % Controls.key("use"))
 		var r := pic()
 		var a := r.position
 		var skin := Color("a48cc4")
-		draw_rect(r, Color("22303a"))
-		for i in 6: draw_rect(Rect2(a + Vector2(20 + i * 138, 16), Vector2(126, 250)), Color("2a3a46"))
+		if lab == null: _lab()
+		lab.show(self, a)
 		# him, on the edge of the table, very pleased
-		draw_rect(Rect2(a + Vector2(500, 190), Vector2(340, 18)), Color("c8d4dc"))
-		draw_rect(Rect2(a + Vector2(740, 208), Vector2(18, 170)), Color("8a98a4"))
 		var joy: bool = did == 1 and ROW[n][1]
 		Dolls.bust(self, "Plorb", a + Vector2(690, 62 - (6.0 if joy else 0.0)), 40.0, {"face": -1.0, "turn": 24.0, "gape": 1.0 if joy else 0.1, "clip": Rect2(a, Vector2(840, 192))})
 		var k := smoothstep(-0.45, -0.05, clock) if not ended else 0.0

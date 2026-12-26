@@ -2356,11 +2356,23 @@ class Form12 extends Mini:
 		show_ = 3.2
 		Sound.play("stamp")
 
+	var room: Scenery
+	var desk: Scenery # it's in front of them
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 366), 330, {"dim": 0.7})
+		room.wall(Color("5e7498"), 10, Color("3a4a6a")).ground(Color("5a6a8a"), 11)
+		room.panel(Rect2(606, 22, 212, 66), Color("22304a"), 0, 0.08).panel(Rect2(612, 28, 200, 54), Color("5ac8b8"), 0, 0.1, 0.25)
+		for i in 5: room.m.box(room.wall_at(634 + i * 39, 55, 0.12), Vector3(0.22, 0.12 + (i * 3 % 4) * 0.12, 0.02), Color("d8fff4"), 0, 0.4) # it says something. Nobody's asked
+		desk = Scenery.new(self, Vector2(260, 120), 52, {"clear": true, "dim": 0.8})
+		desk.m.box(desk.floor_at(140, 44) + Vector3(0, -0.05, 0), Vector3(3.3, 0.1, 0.9), Color("8a72b8")).box(desk.floor_at(145, 54) + Vector3(0, -0.75, 0), Vector3(3.2, 1.4, 0.3), Color("6a5698"), 10)
+		desk.m.cyl(desk.floor_at(44, 44), 0.1, 0.03, 0.08, Color("e8c84a")).ball(desk.floor_at(44, 44) + Vector3(0, 0.1, 0), Vector3(0.03, 0.03, 0.03), Color("e8c84a"))
+
 	func _draw() -> void:
 		frame("FORM 12", "%s picks one. %s puts a cross in it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("3a4a6a"))
-		draw_rect(Rect2(a + Vector2(600, 352), Vector2(260, 74)), Color("5a4a7a"))
+		if room == null: _room()
+		room.show(self, a + Vector2(20, 60))
 		draw_rect(Rect2(a + Vector2(38, 70), Vector2(562, 346)), Color("f2eedc")); draw_rect(Rect2(a + Vector2(38, 70), Vector2(562, 346)), Color("a8a088"), false, 3)
 		for r in FORM.size():
 			var on := r == row
@@ -2379,7 +2391,8 @@ class Form12 extends Mini:
 		var c := a + Vector2(730, 226)
 		var up := show_ > 0.0 and show_ < 3.0
 		Dolls.bust(self, "Vleem", c + Vector2(0, 34), 46.0, {"turn": -14.0, "talk": up, "gaze": Vector2(0.0, 0.01) if up else Vector2(-0.35, 0.3), "clip": Rect2(a + Vector2(609, 60), Vector2(251, 366))})
-		draw_rect(Rect2(a + Vector2(620, 340), Vector2(240, 86)), Color("4a3a68")); draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))
+		desk.show(self, a + Vector2(600, 306))
+		draw_rect(Rect2(a + Vector2(636, 362), Vector2(188, 38)), Color("1a1a24"))
 		middle(a + Vector2(730, 387), "NOW SERVING: 4", 19, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), UI.LINE, false, 2)
 		if show_ > 0.0: middle(a + Vector2(440, 454), "Vleem: \"%s\"" % FORM[row][3][int(G.choices.get(FORM[row][0], 0))], 22, UI.GREEN)

@@ -589,10 +589,16 @@ class Filibuster extends Mini:
 		Sound.play("tick", -10.0)
 		get_viewport().set_input_as_handled()
 
+	var stage_: Scenery
+
 	func _draw() -> void:
 		frame("KEEP TALKING", "Left and right, and %s. What follows on from that?" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 302))
-		draw_rect(r, Color("1e1636"))
+		if stage_ == null:
+			stage_ = Scenery.new(self, r.size, 290, {"dim": 0.5})
+			stage_.wall(Color("3a2c62"))
+			for i in 29: stage_.m.cyl(stage_.wall_at(i * 30.0, 300, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 4.6, Color("52408a").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		stage_.show(self, r.position)
 		for i in 3: draw_colored_polygon(PackedVector2Array([r.position + Vector2(190 + i * 230, 0), r.position + Vector2(230 + i * 230, 0), r.position + Vector2(300 + i * 160, 302), r.position + Vector2(120 + i * 160 + 40 * i, 302)]), Color("ffe8b0", 0.05))
 		for i in 26: # them, out there in the dark
 			var up := absf(sin(t * 6.0 + i)) * 7.0 if good and hush > 0.0 else 0.0

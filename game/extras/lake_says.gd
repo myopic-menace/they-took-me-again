@@ -330,12 +330,22 @@ class Jinx extends Turns.Desk:
 		say(o.won)
 		end(1.0, 4.0)
 
+	var dock: Scenery
+
+	func _dock() -> void:
+		dock = Scenery.new(self, Vector2(848, 244), 96, {"sky": Looker.sky(Color("a4bcc4")), "night": Looker.dark()})
+		dock.ground(Looker.water(Color("5a8a9a")), 19)
+		dock.m.box(dock.floor_at(424, 92), Vector3(11.8, 0.16, 0.5), Looker.ground(Color("5c7a48")), 6)
+		for i in 15: dock.prop("pine", 10 + i * 60, 88, {"s": 0.3 + (i * 5 % 4) * 0.05}, i * 50.0)
+		dock.m.box(dock.floor_at(424, 224) + Vector3(0, 0.06, 0), Vector3(11.8, 0.16, 3.2), Color("6a4c34"))
+		for i in 34: dock.m.box(dock.floor_at(12 + i * 25.3, 222) + Vector3(0, 0.16, 0), Vector3(0.31, 0.06, 3.1), Looker.ground(Color("a07c58").darkened((i * 5 % 3) * 0.05), 0.5), 1)
+		for i in 5: dock.m.cyl(dock.floor_at(20 + i * 202, 172), 0.13, 0.13, 0.75, Color("7a5c40"), 1)
+
 	func _draw() -> void:
 		frame(o.title, "" if done or out_of() else "%s: pick     %s: say it" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 244))
-		draw_rect(r, Color("8aa4ac"))
-		draw_rect(Rect2(r.position + Vector2(0, 170), Vector2(848, 74)), Color("7a5f42"))
-		for i in 17: draw_line(r.position + Vector2(i * 53, 170), r.position + Vector2(i * 53, 244), Color("5a4430"), 3)
+		if dock == null: _dock()
+		dock.show(self, r.position)
 		_man(r.position + Vector2(250, 226), 1.0, "Norb")
 		_man(r.position + Vector2(598, 226), -1.0, "Orval")
 		if done: _bubble(r.position + Vector2(640, 40), o.first)

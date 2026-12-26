@@ -212,34 +212,46 @@ class Pull extends Turns.Desk:
 			knocks = 0
 			used = false
 
+	var bed: Scenery
+	var carrot: Node3D
+	var mound: Node3D
+	var lit: Node3D
+
+	func _bed() -> void: # from the side, so that there's some underneath
+		bed = Scenery.new(self, Vector2(848, 376), 286, {"tilt": 0.0, "sky": Color("1c2844"), "night": true, "dim": 0.85})
+		bed.m.box(bed.wall_at(424, 336, 0.0), Vector3(11.8, 1.3, 0.2), Color("7a5a40"), 12).box(bed.wall_at(424, 290, 0.02), Vector3(11.8, 0.16, 0.3), Color("5a8a48"), 6)
+		for i in 9: bed.m.ball(bed.wall_at(40 + i * 98, 326 + (i * 5 % 4) * 11, 0.1), Vector3(0.09, 0.06, 0.05), Color("a08c74"))
+		for i in 30: bed.m.box(bed.wall_at(8 + fmod(i * 211.7, 832), 6 + fmod(i * 53.9, 200), -9.0), Vector3.ONE * 0.04, Color("fffce0"), 0, 0.9)
+		var h := bed.wall_at(690, 286, -1.5) # her house, and the one light in it
+		bed.m.box(h + Vector3(0, 1.0, 0), Vector3(2.66, 2.0, 1.2), Color("9aa0c0"), 9).gable(h + Vector3(0, 2.0, 0), Vector3(3.1, 0.9, 1.6), Color("6a5a78"), 3, Color("9aa0c0"), 9)
+		bed.m.box(h + Vector3(0, 1.15, 0.61), Vector3(0.78, 0.84, 0.04), Color("d8dcec")).box(h + Vector3(0, 1.15, 0.63), Vector3(0.64, 0.7, 0.04), Color("4a5272"))
+		lit = bed.put(Kit.show(Kit.Mesher.new().box(Vector3(0, 1.15, 0.65), Vector3(0.64, 0.7, 0.04), Color("ffe08a"), 0, 0.8).box(Vector3(0, 1.15, 0.68), Vector3(0.03, 0.7, 0.02), Color("d8dcec")).done()), h)
+		for i in 3: bed.prop("bush", 0, 286, {}, i * 50.0, 0.8).position = bed.wall_at(480 + i * 170, 286, -1.0) + Vector3(0, Scenery.HIGH, 0)
+		var b := Kit.Mesher.new().cyl(Vector3(0, -3.6, 0), 0.03, 0.36, 3.5, Color("f08a30"), 0, 0, 12).ball(Vector3(0, -0.1, 0), Vector3(0.36, 0.12, 0.36), Color("f08a30"))
+		for i in 13: b.box(Vector3(-0.1 if i % 2 else 0.1, -0.24 - i * 0.24, 0.36 - i * 0.022), Vector3(0.2 - i * 0.008, 0.025, 0.03), Color("c0641c"))
+		for i in 7: b.bar(Vector3(0, -0.05, 0), Vector3((i - 3) * 0.15, 0.62 - absf(i - 3) * 0.09, 0.05 * (i % 2)), 0.05, Color("5aa044").darkened((i % 2) * 0.12), 0, 0, 5, 0.03)
+		carrot = bed.put(Kit.show(b.done()), Vector3.ZERO)
+		mound = bed.put(Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3(0.72, 0.2, 0.3), Color("7a5a40"), 12).done()), bed.wall_at(330, 286, 0.12))
+
 	func _draw() -> void:
 		frame(o.title, "%s: pull, on the third knock     %d of %d" % [Controls.key("use"), up, o.ups.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("1c2844"))
-		for i in 30: draw_circle(r.position + Vector2(8 + fmod(i * 211.7, 832), 6 + fmod(i * 53.9, 200)), 1.6, Color(1, 1, 0.9, 0.6))
 		var g := r.position.y + 286.0
-		draw_rect(Rect2(r.position.x + 590, g - 150, 200, 150), Color("3a4260")) # her house, and the one light in it
-		draw_colored_polygon(PackedVector2Array([Vector2(r.position.x + 570, g - 150), Vector2(r.position.x + 690, g - 214), Vector2(r.position.x + 810, g - 150)]), Color("2c3350"))
-		draw_rect(Rect2(r.position.x + 664, g - 112, 48, 52), Color("e8c86a") if fmod(t, 7.0) > 1.6 else Color("4a5272"))
-		draw_rect(Rect2(r.position.x, g, 848, 90), Color("3a2c22"))
-		draw_rect(Rect2(r.position.x, g, 848, 12), Color("38582e"))
 		var c := Vector2(r.position.x + 330, g)
 		var out := 14.0 + tall * 38.0 + shake * 8.0
 		var top := c - Vector2(0, out)
 		var bump := 7.0 if knocks > 0 and not used and absf(clock - beat() * (knocks - 1)) < 0.12 else 0.0
-		draw_colored_polygon(PackedVector2Array([top + Vector2(-26, 0), top + Vector2(26, 0), c + Vector2(26.0 - tall * 2.4, 8), c + Vector2(-26.0 + tall * 2.4, 8)]), Color("e8802a"))
-		var y := top.y + 14.0
-		while y < c.y:
-			draw_line(Vector2(c.x - 18, y), Vector2(c.x - 2, y + 2), Color("c0641c"), 2)
-			draw_line(Vector2(c.x + 4, y + 9), Vector2(c.x + 17, y + 8), Color("c0641c"), 2)
-			y += 19.0
-		for i in 5: draw_line(top, top + Vector2((i - 2) * 15.0, -44.0 + absf(i - 2) * 8.0), Color("4e8a3a"), 7)
+		if bed == null: _bed()
+		carrot.position = bed.wall_at(330, 286 - out, -0.3) + Vector3(0, Scenery.HIGH, 0)
+		mound.scale.y = 1.0 + bump / 10.0
+		lit.visible = fmod(t, 7.0) > 1.6
+		bed.again()
+		bed.show(self, r.position)
 		if done: # it was somebody's
 			draw_set_transform(c + Vector2(0, -4), 0.1)
 			draw_rect(Rect2(-60, -9, 120, 16), Color("8a6a42"))
 			draw_string(Kit.bold, Vector2(-44, 5), "WELCOME", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("2a2018"))
 			draw_set_transform(Vector2.ZERO)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-52, 4), c + Vector2(-30, -10 - bump), c + Vector2(30, -10 - bump), c + Vector2(52, 4)]), Color("4a382a"))
 		_him(Vector2(c.x - 118 - shake * 14.0, g), top + Vector2(-20, 8), shake)
 		for i in 3: # one knock, two, three
 			var q := Vector2(c.x + 120 + i * 62, g + 48)

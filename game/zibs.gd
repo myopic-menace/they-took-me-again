@@ -783,7 +783,7 @@ class BePerson extends Mini:
 				_zib(r.position + Vector2(430 + x * 260, 146))
 				bar(r.position + Vector2(320, 334), 200, float(byes) / BYES.size(), UI.GREEN)
 			2:
-				_zib(r.position + Vector2(420, 118 + minf(x, 1.2) * 46.0), clampf(x, 0.0, 1.0))
+				_zib(r.position + Vector2(420, 166), clampf(x, 0.0, 1.0)) # his feet stay where they are, in front of it
 				if x > 0.05: shout(r.position + Vector2(640, 170), "O" + "o".repeat(int(clampf(x, 0.0, 1.2) * 9.0)) + ("f." if show_ > 0.0 else ""), 34, Color("ffe08a"), Kit.title)
 				bar(r.position + Vector2(320, 334), 200, x / 1.16, UI.GREEN if x > 0.86 else UI.AMBER)
 				draw_rect(Rect2(r.position + Vector2(320 + 200 * 0.86 / 1.16, 330), Vector2(3, 24)), Color.WHITE)
