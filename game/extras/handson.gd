@@ -80,7 +80,7 @@ class Rig extends Hands:
 	const NEAR := [[8.0, "WPUD: \"...and that was forty minutes of accordion. Coming up: more.\""], [19.0, "A trucker: \"Breaker, breaker. I've eaten a second, larger breakfast.\""], [30.0, "A preacher: \"And LO, the casserole was WITHOUT PEAS.\""],
 		[41.0, "A lady: \"Seven. Nine. Four. Eggs. Milk. Four.\""], [52.0, "Two teenagers. \"You hang up.\" \"No, YOU.\""], [76.0, "The Sheriff: \"Dispatch, there's gas out here. Swamp type.\""], [87.0, "A man, crying, and a goal in Spanish."], [96.0, "Polka. It's only ever polka up here."]]
 	const SPOTS := [Vector2(-0.55, 0.72), Vector2(0.86, 0.2), Vector2(0.42, 0.93)] # across, and up
-	const COLD := ["Nothing. That's just the fridge.", "That's polka. back. Go back.", "Worse. How is that worse?", "That's my own stomach."]
+	const COLD := ["Nothing. That's just the fridge.", "That's polka. Back. Go back.", "Worse. How is that worse?", "That's my own stomach."]
 	const WARM := ["Something! Do that again.", "There's somebody IN there.", "Warmer. My arm's getting warmer."]
 	const HOT := ["THERE. Don't move. Don't even blink.", "Hold it. HOLD it.", "That's it. My leg's gone. Leave it."]
 	const GOT := ["That's a word. That's a whole WORD!", "Mom, upstairs: \"NORBERT! Are you on the FURNITURE?\"", ""]
@@ -535,7 +535,7 @@ class Dishes extends Hands:
 
 class Bag extends Hands:
 	## One golden one, somewhere at the bottom. He can't see it, but he's got fingers. What it feels like, and what it was.
-	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a tender. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a nugget. Who let a nugget in?", "nugget"],
+	const IN := [["CRUMBLY. LONG. LUKEWARM.", "It's a tender. It's only a tender. I've never been sad about a tender before.", "tender"], ["COLD. HEAVY. ...ROUND.", "A quarter! I'm up a quarter. No. Focus.", "coin"], ["SMALL. ROUND. SMUG.", "That's a nugget. Who let a nugget in?", "nugget"],
 		["LONG. SOFT. WARM. IT MOVED.", "That's my own thumb.", "thumb"], ["FLAT. LONG. PAPERY.", "\"BUY NINE, GET ONE FREE.\" I have bought nine.", "coupon"], ["COLD. LONG. ...NO WEIGHT.", "A free straw. In a bag of chicken.", "straw"], ["HEAVY. HARD. WHEELS?", "A toy truck. It's shaped like a tender. I'm keeping that.", "truck"]]
 	const GOLD := ["COLD. HEAVY. LONG. HUMMING.", "", "gold"]
 	var hand := Vector2(420, 130)
@@ -563,7 +563,7 @@ class Bag extends Hands:
 			rest -= dt
 			if rest <= 0.0:
 				out = {}
-				say("Cold. Heavy. long.")
+				say("Cold. Heavy. Long.")
 			return
 		hand = (hand + Controls.stick() * 380.0 * dt).clamp(Vector2(110, 150), Vector2(730, 340))
 		_feel()

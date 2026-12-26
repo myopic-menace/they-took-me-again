@@ -1118,6 +1118,9 @@ func clue(id: String) -> void:
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
+var _left_from := Vector3.ZERO # where he was when a scene let go of him and the picture was still on something else
+
+
 func cam(what: Variant, zoom := 0.0) -> void:
 	if what is String:
 		what = place.spots[what]
@@ -1515,6 +1518,10 @@ func _process(dt: float) -> void:
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
+	if tied() or stage.watch == null: _left_from = norb.position
+	elif ((norb.position - _left_from) * Vector3(1, 0, 1)).length() > 5.0: # a scene's over and never gave the picture back: it comes along with him anyway
+		if robot: push_error("ROBOT FAILED: the picture stayed behind, at %s in %s" % [story.now.get("id", "?"), place.key])
+		cam_back()
 	if not tied():
 		_move(dt)
 		if norb: _excuse_me(dt)

@@ -534,7 +534,7 @@ class Knees extends HandsOn.Hands:
 	## Tap it if it's a knee. If it isn't, leave it alone. He's got quite a few, and he's proud of them.
 	## [what's on it, is it one, what Plorb says when it's been tapped, what's drawn]
 	const ROW := [["KNEE", true, "\"Oh! That one still works.\"", "knee"], ["ALSO A KNEE", true, "\"I am very lucky in knees.\"", "knee"], ["LUNCH", false, "\"That was my lunch. It is flatter now. Thank you.\"", "lunch"], ["KNEE", true, "\"It got the ceiling. That is a record.\"", "knee"],
-		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! again!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
+		["THE DUCK", false, "\"...You hit the duck.\"", "duck"], ["SPARE KNEE", true, "\"I keep that one for Sundays.\"", "knee"], ["RETIRED KNEE", false, "\"He had one week left.\"", "old"], ["KNEE!", true, "\"Ha! Again!\"", "knee"], ["KNEE!", true, "\"HA!\"", "knee"], ["VLEEM", false, "Vleem: \"I only came to get a stapler.\"", "vleem"]]
 	const FAR := ["the lamp", "the duck's hat", "the ceiling", "somebody's coffee", "a clipboard", "the lamp AGAIN"]
 	var n := 0
 	var clock := -0.7
@@ -562,7 +562,7 @@ class Knees extends HandsOn.Hands:
 			else:
 				good += 1
 				Sound.play("good", -6.0)
-				say(["Not a knee. That was a test.", "I don't hit ducks. That's the first rule of medicine.", "He's earned it. Let him rest.", "Hello, Vleem. not a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
+				say(["Not a knee. That was a test.", "I don't hit ducks. That's the first rule of medicine.", "He's earned it. Let him rest.", "Hello, Vleem. Not a knee."][[2, 4, 6, 9].find(n)], UI.GREEN)
 		if n + 1 >= ROW.size():
 			clock = -99.0
 			end(good / float(ROW.size()), 1.2)
@@ -682,7 +682,7 @@ class Swap extends HandsOn.Hands:
 
 	func matters() -> int: return 2
 
-	func begin() -> void: say("Same weight in, same weight out. Up, and right. together.")
+	func begin() -> void: say("Same weight in, same weight out. Up, and right. Together.")
 
 	func step(dt: float) -> void:
 		said_t += dt

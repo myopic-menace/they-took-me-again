@@ -142,6 +142,7 @@ func _steps() -> Array:
 			await say("Norb", "They've brought blankets. It's not a PICNIC, Wanda!")
 			await say("Mrs. Hendershot", "I've brought a thermos.")
 			g.hush()
+			g.cam_back()
 			g.loose(),
 		"on": {
 			"@Snack Guy": func() -> void: await talk([["Snack Guy", "He asked for a grape. Nobody's ever asked me for a grape."], ["Norb", "What do they usually ask for?"], ["Snack Guy", "\"Is this ALL celery?\""]]),
