@@ -692,7 +692,7 @@ class Aisle extends Mini:
 		if floor_ == null: _floor()
 		floor_.show(self, a + Vector2(2, 44))
 		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 15 if Settings.large else 18, Color("0e2018"), Kit.bold)
-		text(a + Vector2(24, _y(0) + 8), "NACHOS", 22, Color("ffd86a"), Kit.bold)
+		text(a + Vector2(58, _y(0) - 19), "NACHOS", 17 if Settings.large else 21, Color("a02a1c"), Kit.bold)
 		for r in range(ROWS + 1, -1, -1):
 			for w: Dictionary in went:
 				if w.row == r: _who(a + Vector2(w.x, _y(r) + 12), w)

@@ -756,10 +756,9 @@ class Roll extends Mini:
 	func _draw() -> void:
 		frame(title, "%s to roll." % Controls.key("use") if state == 0 else "")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("5a3a22"))
-		for i in 7: draw_rect(Rect2(r.position + Vector2(0, i * 60), Vector2(840, 57)), Color("6e4a2c") if i % 2 else Color("68462a"))
-		draw_rect(Rect2(r.position + Vector2(40, 40), Vector2(640, 340)), Color("1e4a3a"))
-		draw_rect(Rect2(r.position + Vector2(40, 40), Vector2(640, 340)), Color("3a2414"), false, 10)
+		Solid.table(self, r, Color("7a5236"))
+		draw_rect(Rect2(r.position + Vector2(40, 42), Vector2(650, 348)), Color(0, 0, 0, 0.3))
+		Solid.table(self, Rect2(r.position + Vector2(34, 34), Vector2(652, 352)), Color("2c6650"), 15, Color("5a3820"), 14.0)
 		# a bowl, a sheet, and a ring where a soda was
 		draw_arc(r.position + Vector2(770, 350), 44, 0, TAU, 32, Color("3a2414", 0.6), 6)
 		draw_set_transform(r.position + Vector2(702, 60), 0.05); draw_rect(Rect2(0, 0, 120, 150), Color("f0e8d4")); for i in 6: draw_line(Vector2(12, 34 + i * 18), Vector2(106 - i * 9 % 30, 34 + i * 18), Color("8a8272"), 2)

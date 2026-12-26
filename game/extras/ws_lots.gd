@@ -338,6 +338,7 @@ class Auction extends Mini:
 		get_viewport().set_input_as_handled()
 
 	# ---- how it looks
+	var door: Scenery
 	var view: SubViewport
 	var lamp: SpotLight3D
 	var things: Node3D
@@ -427,10 +428,16 @@ class Auction extends Mini:
 		if part != "sum": text(a + Vector2(700, 40), "Jar: $%d" % jar, 26, UI.AMBER, Kit.bold)
 		match part:
 			"in":
-				draw_rect(Rect2(a + Vector2(230, 150), Vector2(420, 260)), Color("e0803a"))
-				for i in 9: draw_line(a + Vector2(230, 176 + i * 28), a + Vector2(650, 176 + i * 28), Color(0, 0, 0, 0.25), 3.0)
-				draw_rect(Rect2(a + Vector2(420, 378), Vector2(40, 14)), Color("3a3a3a"))
-				middle(a + Vector2(440, 110), "\"%s\"" % lot().who, 23, UI.TEXT)
+				if door == null:
+					door = Scenery.new(self, Vector2(840, 312), 262)
+					door.wall(Color("c8c4b8"), 13).ground(Color("8a8a90"), 13)
+					for x: float in [-60.0, 420.0, 900.0]:
+						door.m.box(door.wall_at(x, 140, 0.04), Vector3(5.9, 3.35, 0.08), Color("8a5030"))
+						for y in 13: door.m.at(door.wall_at(x, 32 + y * 18.5, 0.1), Vector3(0, 0, 90)).cyl(Vector3(0, -2.8, 0), 0.12, 0.12, 5.6, Color("e0803a"), 0, 0, 10).at()
+						door.m.soft(door.wall_at(x, 244, 0.26), Vector3(0.6, 0.12, 0.08), 0.03, Color("3a3a3a"))
+					for x: float in [180.0, 660.0]: door.m.box(door.wall_at(x, 130, 0.12), Vector3(0.36, 3.6, 0.24), Color("a8a498"), 13)
+				door.show(self, a + Vector2(20, 126))
+				middle(a + Vector2(440, 100), "\"%s\"" % lot().who, 23, UI.TEXT)
 				middle(a + Vector2(440, 462), "Everybody gets one look. Nobody goes in.", 21, UI.DIM)
 			"look":
 				_unit()

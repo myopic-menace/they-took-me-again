@@ -424,8 +424,8 @@ class Hands extends Mini:
 		var q: Dictionary = ROUND[k]
 		frame(q.head, "Whose writing is it? %s to say" % Controls.key("use") if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 164)), Color("4a3c30"))
-		draw_rect(Rect2(a + Vector2(156, 16), Vector2(520, 132)), Color("f2ead2"))
+		Solid.table(self, Rect2(a, Vector2(832, 340)), Color("6a5038"))
+		Solid.sheet(self, Rect2(a + Vector2(156, 16), Vector2(520, 132)), Color("f2ead2"))
 		draw_rect(Rect2(a + Vector2(156, 16), Vector2(520, 30)), Color("a83a34"))
 		text(a + Vector2(170, 38), "1 ANY STREET, PUDDING FALLS", 19, Color("f2ead2"), Kit.bold)
 		draw_line(a + Vector2(180, 122), a + Vector2(652, 122), Color("8a8474"), 1.5)
@@ -434,7 +434,7 @@ class Hands extends Mini:
 		for i in 3:
 			var r := spot(i)
 			var n: Array = q.notes[i]
-			draw_rect(r, Color("f6f0de") if i == pick else Color("d8d2c0"))
+			Solid.sheet(self, r, Color("f6f0de") if i == pick else Color("d8d2c0"))
 			if i == pick: draw_rect(r.grow(3), UI.GREEN if gone > 0.0 else UI.AMBER, false, 4)
 			draw_line(r.position + Vector2(18, 74), r.position + Vector2(252, 74), Color("a8b8c8"), 1.5)
 			write(r.position + Vector2(20, 68), n[2], n[0], 190.0)
@@ -502,8 +502,8 @@ class Form extends Mini:
 	func _draw() -> void:
 		frame("COUNTY FORM 1. PERSON.", "%s to answer" % Controls.key("use") if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("4a3c30"))
-		draw_rect(Rect2(a + Vector2(16, 12), Vector2(430, 322)), Color("f2ead2"))
+		Solid.table(self, Rect2(a, Vector2(832, 346)), Color("6a5038"))
+		Solid.sheet(self, Rect2(a + Vector2(16, 12), Vector2(430, 322)), Color("f2ead2"))
 		var ink := Color("2a2622")
 		text(a + Vector2(32, 42), "SAMPLE, JOHN", 25, ink, Kit.bold)
 		text(a + Vector2(32, 72), "WHAT WE KNOW", 17, Color("a83a34"), Kit.bold)

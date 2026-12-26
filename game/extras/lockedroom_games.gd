@@ -274,12 +274,16 @@ class Fuse extends Lock:
 	func _draw() -> void:
 		page()
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(262, 66), Vector2(356, 354)), Color("5a6068")); draw_rect(Rect2(a + Vector2(262, 66), Vector2(356, 354)), Color("7a828a"), false, 4)
+		Solid.table(self, Rect2(a + Vector2(262, 64), Vector2(356, 358)), Color("6a727c"), 0, Color("4a5058"), 12.0)
 		var r: float = 130.0 / int(p.n)
 		for i in p.on.size():
 			var c := a + spot(i)
 			if p.on[i]: draw_circle(c, r * 1.25, Color(1, 0.85, 0.45, 0.25))
-			draw_circle(c, r, Color("ffe08a") if p.on[i] else Color("2c2e34")); draw_circle(c + Vector2(-r, -r) * 0.3, r * 0.22, Color(1, 1, 1, 0.6 if p.on[i] else 0.12))
+			var lit: bool = p.on[i]
+			Solid.piece(self, "bulb %s" % lit, c, Vector2(r, r), func(k: Solid) -> void:
+				k.disc(Vector2.ZERO, r * 0.98, Color("3a3e46"))
+				k.draw_circle(Vector2.ZERO, r * 0.8, Color("ffe08a") if lit else Color("4a4c54")))
+			draw_circle(c + Vector2(-r, -r) * 0.28, r * 0.16, Color(1, 1, 1, 0.7 if lit else 0.2))
 			if i == at_: draw_arc(c, r + 7, 0, TAU, 32, UI.GREEN, 4)
 		foot()
 
@@ -298,14 +302,15 @@ class Tiles extends Lock:
 
 	func _draw() -> void:
 		page()
+		Solid.table(self, Rect2(area.position + Vector2(258, 58), Vector2(364, 364)), Color("4a4642"), 13, Color("6a645c"), 11.0)
 		var c := Color(LockedRoom.COLORS[int(p.col)][1])
 		for i in 9:
 			var s := area.position + spot(i)
-			draw_rect(Rect2(s, Vector2(108, 108)), Color("3a3634"))
-			for q in 9:
-				var x := (i % 3) * 3 + q % 3
-				var y := (i / 3) * 3 + q / 3
-				draw_rect(Rect2(s + Vector2(q % 3, q / 3) * 36.0 + Vector2(1, 1), Vector2(34, 34)), c if LockGames.turned(p, x, y) else Color("4a4642"))
+			var on: Array = range(9).map(func(q: int) -> bool: return LockGames.turned(p, (i % 3) * 3 + q % 3, (i / 3) * 3 + q / 3))
+			Solid.piece(self, "tile %s" % str(on), s + Vector2(54, 54), Vector2(55, 55), func(k: Solid) -> void:
+				k.draw_rect(Rect2(-54, -54, 108, 108), Color("3a3634"))
+				k.deep = 8.0
+				for q in 9: k.draw_rect(Rect2(Vector2(q % 3, q / 3) * 35.0 - Vector2(51, 51), Vector2(32, 32)), c if on[q] else Color("5a5650")))
 			if i == at_: draw_rect(Rect2(s - Vector2(2, 2), Vector2(112, 112)), UI.GREEN, false, 4)
 		foot()
 
@@ -332,13 +337,20 @@ class Safe extends Lock:
 	func _draw() -> void:
 		page()
 		var c := area.position + Vector2(330, 246)
-		draw_rect(Rect2(area.position + Vector2(130, 70), Vector2(620, 346)), Color("8a929a")); draw_rect(Rect2(area.position + Vector2(130, 70), Vector2(620, 346)), Color("5a626a"), false, 8)
-		draw_circle(c, 156, Color("3a3e46")); draw_circle(c, 62, Color("c8a03a")); draw_circle(c, 48, Color("e8c860"))
+		Solid.table(self, Rect2(area.position + Vector2(126, 66), Vector2(628, 354)), Color("8a929a"), 0, Color("646c76"), 16.0)
+		Solid.piece(self, "wheel", c, Vector2(160, 160), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 152, Color("3a3e46"))
+			k.draw_arc(Vector2.ZERO, 150, 0, TAU, 24, Color("5a626c"), 12.0)
+			k.disc(Vector2.ZERO, 62, Color("b88e30"))
+			k.deep = 40.0
+			k.draw_circle(Vector2.ZERO, 50, Color("e8c860")))
 		for i in 8: LockGames.pic(self, i, c + Vector2.from_angle(spin - PI / 2 + i * TAU / 8.0) * 110, 1.35, UI.TEXT if i == at_ else Color("9aa2aa"))
 		draw_arc(c + Vector2(0, -110), 36, 0, TAU, 28, UI.GREEN, 5)
 		for i in p.code.size():
 			var s := area.position + Vector2(610, 130 + i * 72)
-			draw_circle(s, 31, Color("2a2e36")); draw_arc(s, 31, 0, TAU, 28, Color("5a626a"), 4)
+			Solid.piece(self, "light", s, Vector2(36, 36), func(k: Solid) -> void:
+				k.disc(Vector2.ZERO, 31, Color("2a2e36"))
+				k.draw_arc(Vector2.ZERO, 31, 0, TAU, 24, Color("646c76"), 7.0))
 			if i < int(p.got) or (_won and ended): LockGames.pic(self, p.code[i], s, 1.1, UI.GREEN)
 		foot()
 
@@ -360,15 +372,21 @@ class Books extends Lock:
 		if at_ == int(p.right): done()
 		else: wrong(Fresh.of(["It's just a book. It's a book about sheep.", "It's a real one. I've read it. It gets sad.", "Not hollow. Just boring."]))
 
+	func _spine(k: Solid, z: Vector2, c: Color) -> void:
+		k.m.at(Vector3(0, -z.y / 2.0 * Solid.DOT, -0.3)).cyl(Vector3.ZERO, z.x / 2.0 * Solid.DOT, z.x / 2.0 * Solid.DOT, z.y * Solid.DOT, c, 15, 0, 24)
+		for y: float in [30.0, z.y - 36.0]: k.m.cyl(Vector3(0, (z.y - y) * Solid.DOT, 0), (z.x / 2.0 + 1.5) * Solid.DOT, (z.x / 2.0 + 1.5) * Solid.DOT, 0.1, c.darkened(0.35), 0, 0, 24)
+		k.m.at()
+
 	func _draw() -> void:
 		page()
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(70, 66), Vector2(740, 352)), Color("4a3020")); draw_rect(Rect2(a + Vector2(86, 82), Vector2(708, 312)), Color("2a1c14"))
+		Solid.table(self, Rect2(a + Vector2(70, 66), Vector2(740, 352)), Color("3a281c"), 17, Color("6a4630"), 18.0)
 		for i in 10:
 			var r := book(i)
 			r.position += a + Vector2(0, -16 if i == at_ else 0)
 			var c := Color(LockGames.TINTS[int(p.books[i])][1])
-			draw_rect(r, c); draw_rect(Rect2(r.position + Vector2(0, 26), Vector2(62, 8)), c.darkened(0.35)); draw_rect(Rect2(r.position + Vector2(0, r.size.y - 40), Vector2(62, 8)), c.darkened(0.35))
+			draw_rect(Rect2(r.position + Vector2(5, 6), r.size), Color(0, 0, 0, 0.3))
+			Solid.piece(self, "book %d %s" % [int(r.size.y), c.to_html()], r.get_center(), r.size / 2.0, _spine.bind(r.size, c))
 			draw_set_transform(r.position + Vector2(39, r.size.y - 56), -PI / 2)
 			draw_string(Kit.bold, Vector2.ZERO, LockGames.TINTS[int(p.books[i])][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 25, c.darkened(0.65) if c.get_luminance() > 0.4 else c.lightened(0.7))
 			draw_set_transform(Vector2.ZERO)
@@ -430,11 +448,20 @@ class Clock extends Lock:
 	func _draw() -> void:
 		page()
 		var c := area.position + Vector2(300, 240)
-		draw_circle(c, 172, Color("6a4630")); draw_circle(c, 154, Color("f4f0e0"))
+		Solid.piece(self, "clock", c, Vector2(176, 176), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 164, Color("f4f0e0"))
+			k.draw_arc(Vector2.ZERO, 162, 0, TAU, 24, Color("7a5238"), 22.0)
+			for i in 60: if i % 5:
+				k._n = 3
+				k.draw_circle(Vector2.from_angle(i * TAU / 60.0) * 145, 2, Color("8a8478")))
 		for i in 12: middle(c + Vector2.from_angle(-PI / 2 + i * TAU / 12) * 126 + Vector2(0, 11), str(i if i > 0 else 12), 32, Color("2a2628"), Kit.title)
 		var m := int(p.at[1]) * TAU / 12.0
 		var h := (int(p.at[0]) + int(p.at[1]) / 12.0) * TAU / 12.0
-		draw_line(c, c + Vector2.from_angle(h - PI / 2) * 72, Color("2a2628"), 13); draw_line(c, c + Vector2.from_angle(m - PI / 2) * 108, Color("a83a32"), 7); draw_circle(c, 11, Color("2a2628"))
+		for q: Array in [[h, 72.0, 13.0, "3a3638"], [m, 108.0, 7.0, "b83a32"]]:
+			draw_line(c + Vector2(3, 5), c + Vector2(3, 5) + Vector2.from_angle(q[0] - PI / 2) * q[1], Color(0, 0, 0, 0.2), q[2])
+			Solid.turned(self, "hand" + q[3], c, q[0], 1.0, func(k: Solid) -> void:
+				k.draw_line(Vector2.ZERO, Vector2(0, -q[1]), Color(q[3]), q[2])
+				k.draw_circle(Vector2.ZERO, 11, Color("3a3638")), Rect2(c - Vector2(172, 172), Vector2(344, 344)), {"size": Vector2(130, 260), "low": 125.0, "yaw": 0.0, "pitch": 0.0})
 		middle(area.position + Vector2(660, 168), "It says", 24, UI.DIM); middle(area.position + Vector2(660, 238), "%d:%02d" % [int(p.at[0]) if int(p.at[0]) % 12 > 0 else 12, int(p.at[1]) * 5], 62, UI.TEXT, Kit.title)
 		middle(area.position + Vector2(660, 290), "Up and down: the hour", 21, UI.DIM); middle(area.position + Vector2(660, 318), "Left and right: the minutes", 21, UI.DIM)
 		foot()
@@ -454,7 +481,7 @@ class Count extends Lock:
 	func _draw() -> void:
 		page()
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(60, 68), Vector2(600, 350)), Color("c8a03a")); draw_rect(Rect2(a + Vector2(72, 80), Vector2(576, 326)), Color("1c2a3e"))
+		Solid.table(self, Rect2(a + Vector2(56, 62), Vector2(608, 358)), Color("24344c"), 15, Color("c8a03a"), 16.0)
 		for q: Array in p.things:
 			var i := int(q[1])
 			LockGames.pic(self, int(q[0]), a + Vector2(108 + (i % 8) * 72 + float(q[2]) * 24, 112 + (i / 8) * 65), float(q[4]), Color(["ff9a8a", "ffe08a", "8ad8b0", "8ac0ff", "e0a8f0", "f4f0e8"][int(q[3])]), float(q[2]))
@@ -499,9 +526,10 @@ class Pad extends Lock:
 		top()
 		var a := area.position
 		var note: bool = LockedRoom.live.get("note", false)
+		Solid.table(self, Rect2(a + Vector2(180, 74), Vector2(520, 212)), Color("3a4048"), 0, Color("5a626a"), 12.0)
 		for i in 4:
 			var r := Rect2(a + Vector2(208 + i * 120, 100), Vector2(104, 140))
-			var q: Array = LockedRoom.COLORS[LockedRoom.live.order[i]] if note else ["?", "5a626a"]
+			var q: Array = LockedRoom.COLORS[LockedRoom.live.order[i]] if note else ["?", "98a0aa"]
 			draw_rect(r, Color("0e1012")); draw_rect(r, UI.GREEN if _won else UI.AMBER if i == at_ else Color(q[1]), false, 5 if i == at_ else 3)
 			middle(r.position + Vector2(52, 106), str(int(n[i])), 96, UI.GREEN if _won else UI.TEXT, Kit.title); middle(r.position + Vector2(52, 170), q[0], 23, Color(q[1]), Kit.bold)
 		text(a + Vector2(60, 316), "What I know", 23, UI.DIM, Kit.bold)

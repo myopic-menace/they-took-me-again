@@ -164,7 +164,7 @@ class Board extends Mini:
 
 	func _draw() -> void:
 		frame("SINGLE SOCKS", "%s: look along   %s: take one, and then its match   %s: leave" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
-		draw_rect(Rect2(area.position + Vector2(24, 60), Vector2(832, 426)), Color("c8a878"))
+		Solid.table(self, Rect2(area.position + Vector2(20, 56), Vector2(840, 434)), Color("cfae7e"), 12, Color("8a6440"), 13.0)
 		for i in socks.size():
 			var b := box_(i)
 			var up := i == first or i in pair
@@ -177,21 +177,28 @@ class Board extends Mini:
 		text(area.position + Vector2(300, 40), n, 21, UI.AMBER, Kit.bold)
 
 	func _sock(c: Vector2, q: Array) -> void:
+		Solid.stand(self, "sock " + str(q), c + Vector2(0, 54), 1.0, _knit.bind(q), {"size": Vector2(150, 170), "yaw": -14.0, "pitch": 6.0})
+
+	func _knit(s_: Solid, q: Array) -> void:
+		var c := Vector2(0, -54)
+		s_.deep = 20.0
 		var a := Color(WvSocks.COLORS[q[0]])
 		var b := Color(WvSocks.COLORS[q[1]])
 		var h := Color(WvSocks.COLORS[q[3]])
-		draw_rect(Rect2(c + Vector2(-24, -66), Vector2(40, 92)), a) # the leg, and the foot, toe to the right
-		draw_rect(Rect2(c + Vector2(-24, 18), Vector2(62, 36)), a)
-		draw_circle(c + Vector2(38, 36), 18, h)
-		draw_circle(c + Vector2(-6, 36), 18, a)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-24, 14), c + Vector2(0, 34), c + Vector2(-8, 54), c + Vector2(-24, 54)]), h)
-		draw_rect(Rect2(c + Vector2(-27, -72), Vector2(46, 13)), h)
+		s_.draw_rect(Rect2(c + Vector2(-24, -66), Vector2(40, 92)), a) # the leg, and the foot, toe to the right
+		s_.draw_rect(Rect2(c + Vector2(-24, 18), Vector2(62, 36)), a)
+		s_.draw_circle(c + Vector2(38, 36), 18, h)
+		s_.draw_circle(c + Vector2(-6, 36), 18, a)
+		s_.draw_colored_polygon(PackedVector2Array([c + Vector2(-24, 14), c + Vector2(0, 34), c + Vector2(-8, 54), c + Vector2(-24, 54)]), h)
+		s_.draw_rect(Rect2(c + Vector2(-27, -72), Vector2(46, 13)), h)
+		s_.deep = 5.0
+		s_._n += 5
 		match int(q[2]):
-			0: for i in 3: draw_rect(Rect2(c + Vector2(-24, -48 + i * 20), Vector2(40, 9)), b)
-			1: for i in 6: draw_circle(c + Vector2(-13 + (i % 2) * 18, -46 + (i / 2) * 22), 5.5, b)
-			2: for i in 3: draw_colored_polygon(PackedVector2Array([c + Vector2(-4, -54 + i * 24), c + Vector2(9, -42 + i * 24), c + Vector2(-4, -30 + i * 24), c + Vector2(-17, -42 + i * 24)]), b)
-			3: for i in 2: draw_rect(Rect2(c + Vector2(-17 + i * 17, -56), Vector2(8, 74)), b)
+			0: for i in 3: s_.draw_rect(Rect2(c + Vector2(-24, -48 + i * 20), Vector2(40, 9)), b)
+			1: for i in 6: s_.draw_circle(c + Vector2(-13 + (i % 2) * 18, -46 + (i / 2) * 22), 5.5, b)
+			2: for i in 3: s_.draw_colored_polygon(PackedVector2Array([c + Vector2(-4, -54 + i * 24), c + Vector2(9, -42 + i * 24), c + Vector2(-4, -30 + i * 24), c + Vector2(-17, -42 + i * 24)]), b)
+			3: for i in 2: s_.draw_rect(Rect2(c + Vector2(-17 + i * 17, -56), Vector2(8, 74)), b)
 		if q[4]:
-			draw_circle(c + Vector2(16, 34), 8, Color("6a4a30"))
-			draw_arc(c + Vector2(16, 34), 8, 0, TAU, 14, a.darkened(0.35), 2.0)
-		draw_circle(c + Vector2(-4, -76), 5, Color("e8483a")) # the pin
+			s_.draw_circle(c + Vector2(16, 34), 8, Color("6a4a30"))
+			s_.draw_arc(c + Vector2(16, 34), 8, 0, TAU, 14, a.darkened(0.35), 2.0)
+		s_.draw_circle(c + Vector2(-4, -76), 5, Color("e8483a")) # the pin

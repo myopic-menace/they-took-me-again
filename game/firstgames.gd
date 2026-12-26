@@ -1962,8 +1962,8 @@ class Numberplate extends Mini:
 		frame("WHAT MRS. HENDERSHOT SAW", "%s picks a letter and changes it. %s says it out loud." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position + Vector2(20, 60)
 		var ink := Color("2a2a30")
-		draw_rect(Rect2(a, Vector2(840, 256)), Color("7a5a48"))
-		for i in 6: draw_line(a + Vector2(0, 20 + i * 44), a + Vector2(840, 26 + i * 44), Color("6e5040"), 2)
+		Solid.table(self, Rect2(a, Vector2(840, 256)), Color("8a6248"))
+		for q: Rect2 in [Rect2(11, 13, 270, 214), Rect2(298, 14, 252, 214), Rect2(574, 26, 246, 184)]: Solid.sheet(self, Rect2(a + q.position, q.size), Color("f6f2e8"))
 		# the photo: there's a gnome in it
 		var p := Rect2(a + Vector2(20, 22), Vector2(252, 196))
 		draw_rect(p.grow(9), Color("f6f2e8"))
@@ -2552,12 +2552,12 @@ class Likeness extends Mini:
 	func _draw() -> void:
 		frame("HAVE YOU SEEN THIS FRIEND?", "%s tries one. %s keeps it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("5a4632"))
-		draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
+		Solid.table(self, Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("7a5a40"))
+		Solid.sheet(self, Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
 		_face(a + Vector2(192, 214))
 		draw_rect(Rect2(a + Vector2(44, 368), Vector2(296, 46)), Color("f6f0de"))
 		middle(a + Vector2(192, 400), "1989. DO NOT APPROACH. SAY HI.", 20, Color("3a3428"), Kit.bold)
-		draw_rect(Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
+		Solid.sheet(self, Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
 		text(a + Vector2(384, 108), SAID[n][0], 28, Color("3a3020"), Kit.bold)
 		text(a + Vector2(384, 134), "In her own words:", 19, Color("6a5a44"))
 		draw_multiline_string(Kit.hand, a + Vector2(384, 178), "\"%s\"" % SAID[n][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 29, 4, Color("2a3a7a"))

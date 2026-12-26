@@ -536,6 +536,9 @@ class Hunt extends Mini:
 # ================================================================ the tower
 class Climb extends Mini:
 	## Up the WPUD tower to change the bulb. Hold on when the wind blows.
+	var town: Scenery
+	var hill: Scenery
+	var tower: Scenery
 	var up := 0.0 # 0 to 1
 	var wind := 0.0 # above 1 it is blowing
 	var wait := 3.0
@@ -606,47 +609,69 @@ class Climb extends Mini:
 		said = s
 		said_t = 1.6
 
+	func _town() -> void:
+		town = Scenery.new(self, Vector2(maxf(size.x, 1280.0), 330), 30, {"per": 34.0, "tilt": 38.0, "night": true, "clear": true})
+		town.m.box(Vector3(0, -0.1, 9.0), Vector3(60, 0.2, 19.0), (Color("26333a").lerp(Color("8a96a8"), 0.7) if Looker.white() else Color("26333a")), 6)
+		for i in 78:
+			var q := Vector2(((i % 13) + 0.5 + 0.5 * (i / 13 % 2)) / 13.0 + (Looker.speck(i).x - 0.5) * 0.02, 44 + (i / 13) * 46 + Looker.speck(i).y * 8)
+			if absf(q.x - 0.5) < 0.04: continue
+			town.put(Scenery.house(1.5 + 0.5 * (i % 3), 1.1, [Color("d8c09a"), Color("a8b8a8"), Color("9ab0c4")][i % 3], [Color("8a4a3a"), Color("5a5a68")][i % 2], i % 4 != 1), town.floor_at(q.x * town.size.x, q.y))
+		hill = Scenery.new(self, Vector2(town.size.x, 260), 14, {"night": true, "clear": true, "tilt": 24.0})
+		hill.m.box(Vector3(0, -0.1, 8.0), Vector3(30, 0.2, 16.0), (Color("4a6040").lerp(Color("c8d2de"), 0.85) if Looker.white() else Color("4a6040")), 6)
+		for i in 16: hill.prop("bush", Looker.speck(i).x * town.size.x, 20 + Looker.speck(i).y * 90, {}, i * 40.0, 0.7)
+		var b := Kit.Mesher.new()
+		for i in 4: # four rungs' worth. The next one up starts where it ends
+			var y := i * 64 / 75.0
+			var col := Color("b8443a") if i / 2 == 0 else Color("e0dcd0")
+			for x: float in [-0.8, 0.8]:
+				b.box(Vector3(x, y + 0.427, 0), Vector3(0.1, 0.854, 0.1), col)
+				b.bar(Vector3(x, y, -0.02), Vector3(-x, y + 0.854, -0.02), 0.022, col.darkened(0.3), 0, 0, 6)
+			b.box(Vector3(0, y, 0.02), Vector3(1.6, 0.07, 0.07), col)
+			for z in 2: b.bar(Vector3(-0.2, y + z * 0.427, 0.1), Vector3(0.2, y + z * 0.427, 0.1), 0.03, Color("d8d4c8"), 0, 0, 7)
+		tower = Scenery.alone(self, Kit.show(b.done()), Vector2(160, 276), {"tilt": 0.0, "night": true, "dim": 1.5})
+
+	func _bird(k: Solid, flap: int) -> void:
+		var p := Vector2(0, -20)
+		k.deep = 26.0
+		k.draw_colored_polygon(PackedVector2Array([p + Vector2(-10, -8), p + Vector2(-36, 6), p + Vector2(-8, 12)]), Color("6a7080"))
+		k.draw_circle(p, 17, Color("8a90a0"))
+		if flap < 9: for s: float in [-1.0, 1.0]: k.draw_line(p, p + Vector2(s * 30, flap * 12.0), Color("a8aebc"), 10)
+		k.draw_line(p + Vector2(4, -4), p + Vector2(12, -17), Color("6a8a88"), 15)
+		k.draw_circle(p + Vector2(12, -17), 10, Color("5a8a7a"))
+		k.draw_colored_polygon(PackedVector2Array([p + Vector2(20, -20), p + Vector2(31, -15), p + Vector2(20, -12)]), Color("e8b050"))
+		k.draw_circle(p + Vector2(15, -19), 2.8, Color("1b1a1e"))
+		for x: float in [-4.0, 5.0]: k.draw_line(p + Vector2(x, 14), p + Vector2(x, 21), Color("d87a4a"), 3.0)
+
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0a0e1a"))
 		var c := size / 2
 		for i in 90: # stars
 			var p := Vector2(Looker.speck(i).x * size.x, fmod(Looker.speck(i).y * size.y + up * 90.0, size.y))
 			draw_circle(p, 1.5 if i % 4 else 2.4, Color(1, 1, 0.92, 0.35 + 0.3 * sin(t * 2.0 + i)))
-		draw_circle(Vector2(size.x * 0.8, 150 + up * 60), 46, Color("e8e4d0"))
-		draw_circle(Vector2(size.x * 0.8 - 14, 142 + up * 60), 9, Color("cfcab4"))
+		Solid.stand(self, "moon", Vector2(size.x * 0.8, 196 + up * 60), 1.0, func(k: Solid) -> void:
+			k.m.ball(Vector3(0, 46 * Solid.DOT, 0), Vector3.ONE * 46 * Solid.DOT, Color("f0ecd8"), 0, 0.5, 14, 28)
+			for q: Vector3 in [Vector3(-14, 56, 9), Vector3(12, 34, 7), Vector3(8, 64, 5)]: k.m.ball(Vector3(q.x, q.y, 40) * Solid.DOT, Vector3(q.z, q.z, 6) * Solid.DOT, Color("cfcab4"), 0, 0.4), {"yaw": 0.0, "pitch": 0.0})
 		var ground := size.y * 0.74 + up * 900.0
+		if town == null: _town()
 		# the town falls away
-		var town := size.y * 0.72 + up * 190.0
-		draw_rect(Rect2(0, town, size.x, size.y), Color("121a22"))
-		for i in 110:
-			var p := Vector2(fmod(i * 131.7, size.x), town + 14 + fmod(i * 53.1, 200.0))
-			draw_rect(Rect2(p, Vector2(6, 5)), Color("ffd88a") if i % 5 else Color("8ac8ff"))
-		if ground < size.y:
-			draw_rect(Rect2(0, ground, size.x, size.y), Color("26321f"))
+		town.show(self, Vector2(0, size.y * 0.72 + up * 190.0 - 30.0))
 		# the tower
-		var steel := Color("a83a32")
 		var gap_ := 64.0
-		var off := fmod(up * 3600.0, gap_ * 2.0)
-		for i in range(-2, 16):
-			var y := i * gap_ + off
-			if y > ground:
-				continue
-			var col := steel if int(floor((y - up * 3600.0) / gap_ / 2.0)) % 2 else Color("d8d4c8")
-			draw_line(Vector2(c.x - 60, y), Vector2(c.x + 60, y), col, 5)
-			draw_line(Vector2(c.x - 60, y), Vector2(c.x + 60, y + gap_), col.darkened(0.3), 3)
-			draw_line(Vector2(c.x + 60, y), Vector2(c.x - 60, y + gap_), col.darkened(0.3), 3)
-			draw_line(Vector2(c.x - 14, y), Vector2(c.x + 14, y), Color("c8c4b8"), 4)
-			draw_line(Vector2(c.x - 14, y + gap_ / 2), Vector2(c.x + 14, y + gap_ / 2), Color("c8c4b8"), 4)
+		var low_ := fmod(up * 3600.0, gap_ * 4.0) - gap_ * 4.0
+		var top_ := maxf(c.y - 60 - (1.0 - up) * 3600.0, 0.0)
+		while low_ < minf(ground, size.y):
+			tower.stand(self, Vector2(c.x, low_ + gap_ * 4.0), Rect2(c.x - 90, top_, 180, minf(ground + 6.0, size.y) - top_))
+			low_ += gap_ * 4.0
+		if ground < size.y: hill.show(self, Vector2(0, ground - 14.0))
 		var top := c.y - 60 - (1.0 - up) * 3600.0
-		for x: float in [-60.0, 60.0]:
-			draw_line(Vector2(c.x + x, maxf(top, -10)), Vector2(c.x + x, minf(ground, size.y)), steel, 7)
 		if top > -80:
-			draw_rect(Rect2(0, 0, size.x, 0), steel)
 			var lit := ended and up >= 1.0
 			if lit:
 				for i in 6:
 					draw_circle(Vector2(c.x, top - 26), 220.0 - i * 34, Color(1.0, 0.3, 0.25, 0.07))
-			draw_circle(Vector2(c.x, top - 26), 24, Color("ff5a4a") if lit else Color("4a2a28"))
+			Solid.stand(self, "bulb %s" % lit, Vector2(c.x, top), 1.0, func(k: Solid) -> void:
+				k.draw_rect(Rect2(-66, -6, 132, 8), Color("8a3028"))
+				k.m.cyl(Vector3(0, 0.05, -0.05), 0.2, 0.17, 0.12, Color("4a4a52")).ball(Vector3(0, 0.42, -0.05), Vector3(0.3, 0.33, 0.3), Color("ff5a4a") if lit else Color("6a3a36"), 0, 0.9 if lit else 0.0, 12, 22), {"size": Vector2(170, 90), "yaw": 0.0})
 		# him
 		var hang := sin(t * 14.0) * 12.0 if slip > 0.0 else sin(rung * PI) * 5.0
 		var lean := side * 16.0 if wind > 0.0 and wind < 1.9 else 0.0
@@ -656,13 +681,8 @@ class Climb extends Mini:
 		if bird > 0.0:
 			var off_ := 0.99 - bird if bird < 1.0 else 0.0
 			var p := c + Vector2(off_ * 700.0, -84 - off_ * 520.0)
-			draw_circle(p, 17, Color("8a90a0"))
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-10, -8), p + Vector2(-36, 6), p + Vector2(-8, 12)]), Color("6a7080"))
-			if bird < 1.0:
-				for s: float in [-1.0, 1.0]: draw_line(p, p + Vector2(s * 30, sin(t * 40.0) * 24), Color("a8aebc"), 10)
-			draw_circle(p + Vector2(12, -17 + sin(t * 7.0) * 1.5), 10, Color("5a8a7a"))
-			draw_colored_polygon(PackedVector2Array([p + Vector2(20, -20), p + Vector2(31, -15), p + Vector2(20, -12)]), Color("e8b050"))
-			draw_circle(p + Vector2(15, -19), 2.6, Color("1b1a1e"))
+			var flap := roundi(sin(t * 40.0) * 2.0) if bird < 1.0 else 9
+			Solid.stand(self, "bird %d" % flap, p + Vector2(0, 20), 1.0, _bird.bind(flap), {"size": Vector2(130, 90), "yaw": -20.0})
 		if wind > 0.0:
 			for i in 14:
 				var y := fmod(i * 67.0, size.y)

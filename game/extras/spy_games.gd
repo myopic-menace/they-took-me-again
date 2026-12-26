@@ -491,12 +491,17 @@ class Dusting extends Mini:
 	func _draw() -> void:
 		frame("WHOSE IS THIS?", ("%s: brush     %s: look at the cards" if pick < 0 else "%s: choose     %s: it's THEM") % [Controls.key("move"), Controls.key("use")])
 		var b := box_()
+		Solid.table(self, Rect2(area.position + Vector2(16, 58), Vector2(330, 432)), Color("6a4e3a"))
+		draw_rect(Rect2(b.position + Vector2(0, 5), b.size).grow(8), Color(0, 0, 0, 0.35))
 		draw_rect(b.grow(8), Color("2a2220"))
 		draw_texture_rect(tex, b, false)
 		if pick < 0:
 			var c := b.position + brush * 5.0
-			draw_line(c, c + Vector2(46, -70), Color("8a5a30"), 9.0)
-			draw_circle(c, 16.0, Color(0.95, 0.93, 0.88, 0.75))
+			Solid.stand(self, "brush", c, 1.0, func(k: Solid) -> void:
+				k.deep = 20.0
+				for z in 7: k.draw_line(Vector2(9, -14), Vector2(-14 + z * 4, 6 - z * 3), Color("f0ece0").darkened(0.06 * (z % 2)), 9.0)
+				k.draw_line(Vector2(8, -12), Vector2(17, -26), Color("c8a040"), 17.0)
+				k.draw_line(Vector2(17, -26), Vector2(48, -74), Color("8a5a30"), 10.0), {"size": Vector2(140, 130), "low": 24.0, "clip": Rect2(area.position + Vector2(16, 58), Vector2(330, 432))})
 		middle(Vector2(b.get_center().x, b.end.y + 30), o.on, 22, UI.TEXT)
 		for i in cards.size():
 			var r := card(i)

@@ -197,7 +197,7 @@ class Form extends Turns.Desk:
 
 	func _draw() -> void:
 		frame(o.title, "" if done else ("%s: hang up, and write it down" % Controls.key("use") if box_ < 0 else "%s: look     %s: write it" % [Controls.key("move"), Controls.key("use")]))
-		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)), Color("6a5238"))
+		Solid.table(self, Rect2(area.position + Vector2(16, 54), Vector2(848, 376)), Color("7a5e42"))
 		var sheet := Rect2(area.position + Vector2(490, 66), Vector2(356, 352)) if not done else Rect2(area.position + Vector2(200, 62), Vector2(480, 360))
 		draw_rect(Rect2(sheet.position + Vector2(5, 6), sheet.size), Color(0, 0, 0, 0.3))
 		draw_rect(sheet, Color("f4eed8"))
@@ -213,11 +213,16 @@ class Form extends Turns.Desk:
 				n += 1
 		if done: return speaks(436)
 		var ph := area.position + Vector2(70, 128) # the phone, off the hook while they're on it
-		draw_rect(Rect2(ph + Vector2(-34, 4), Vector2(68, 40)), Color("c83a30"))
-		draw_circle(ph + Vector2(0, 24), 14, Color("f4e8d0"))
-		var up := Vector2(0, -22) + Vector2(sin(t * 40.0) * 2.0, 0) if box_ < 0 and hush <= 0.0 else Vector2(0, -4)
-		draw_line(ph + up + Vector2(-34, 0), ph + up + Vector2(34, 0), Color("a82a24"), 13)
-		for x: float in [-34.0, 34.0]: draw_circle(ph + up + Vector2(x, 4), 11, Color("a82a24"))
+		Solid.stand(self, "phone", ph + Vector2(0, 50), 1.0, func(c: Solid) -> void:
+			c.deep = 34.0
+			c.draw_rect(Rect2(-38, -44, 76, 44), Color("c83a30"))
+			c.deep = 6.0
+			c.disc(Vector2(0, -21), 16, Color("f4e8d0"))
+			for k in 8: c.disc(Vector2(0, -21) + Vector2.from_angle(k * TAU / 9.0) * 11, 2.6, Color("6a5a4a")), {"pitch": 24.0})
+		var up := Vector2(sin(t * 40.0) * 2.0, -30) if box_ < 0 and hush <= 0.0 else Vector2(0, 4)
+		Solid.stand(self, "receiver", ph + up, 1.0, func(c: Solid) -> void:
+			c.draw_line(Vector2(-32, -4), Vector2(32, -4), Color("a82a24"), 14)
+			for x: float in [-35.0, 35.0]: c.draw_circle(Vector2(x, 2), 12, Color("a82a24")), {"low": 18.0, "pitch": 20.0})
 		if box_ < 0 and hush <= 0.0:
 			var b := Rect2(area.position + Vector2(124, 70), Vector2(346, 170))
 			paper(b, Color("fbf8f0"))
@@ -420,30 +425,34 @@ class Jacks extends Turns.Desk:
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: left for the OVEN, right for the SKY     %d of %d" % [Controls.key("move"), on + 1, o.calls.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("4a3a30"))
-		draw_rect(r.grow(-8), Color("5e4a3a"))
+		Solid.table(self, r, Color("705844"), 17, Color("4a3a30"), 13.0)
 		var card := Rect2(area.position + Vector2(130, 74), Vector2(620, 148))
 		paper(card, Color("fbf8f0"))
 		block(card.grow(-16), o.calls[on][0], 31, INK, Kit.hand, true)
 		for i in 2:
 			var j := jack(i)
 			var lit := side == i
-			draw_circle(j, 62, Color("3a2c24"))
-			draw_circle(j, 54, (Color("e8a040") if i == 0 else Color("5a7ac8")) if lit or side < 0 else Color("6a6058"))
+			var tone := (Color("e8a040") if i == 0 else Color("5a7ac8")) if lit or side < 0 else Color("6a6058")
+			Solid.piece(self, "jack " + tone.to_html(), j, Vector2(66, 66), func(c: Solid) -> void:
+				c.disc(Vector2.ZERO, 56, tone)
+				c.draw_arc(Vector2.ZERO, 57, 0, TAU, 24, Color("c8a050"), 10.0))
 			if i == 0: RoastLine.bird(self, j + Vector2(-6, 2), 0.95, 0.0, true)
 			else:
-				draw_set_transform(j, 0.0, Vector2(1.0, 0.36))
-				draw_circle(Vector2.ZERO, 42, Color("d8dce4"))
-				draw_set_transform(Vector2.ZERO)
-				draw_circle(j + Vector2(0, -8), 17, Color("a8e8c0"))
-				for k in 3: draw_circle(j + Vector2(-22 + k * 22, 6), 4, Color("f4e04a"))
+				Solid.stand(self, "saucer", j + Vector2(0, 14), 1.0, func(c: Solid) -> void:
+					c.m.at(Vector3(0, 0.18, 0.3)).ball(Vector3(0, 0.12, 0), Vector3(0.24, 0.24, 0.24), Color("a8e8c0"), 0, 0.2).ball(Vector3.ZERO, Vector3(0.58, 0.14, 0.58), Color("d8dce4"), 0, 0, 8, 24)
+					for k in 7: c.m.ball(Vector3(cos(k * PI / 6.0) * 0.46, 0.0, sin(k * PI / 6.0) * 0.46), Vector3.ONE * 0.06, Color("f4e04a"), 0, 0.8)
+					c.m.at(), {"pitch": 24.0, "yaw": 0.0, "low": 30.0})
 			block(Rect2(j + Vector2(-100, 62), Vector2(200, 30)), ["IN THE OVEN", "IN THE SKY"][i], 24, Color("f4e8d0"), Kit.bold, true)
 		var from := area.position + Vector2(440, 424)
 		var to := jack(side) + Vector2(0, 26) if side >= 0 else area.position + Vector2(440 + sin(t * 2.0) * 30.0, 300)
 		var line := PackedVector2Array()
 		for k in 17: line.append(from.bezier_interpolate(from + Vector2(0, -90), to + Vector2(0, 70), to, k / 16.0))
-		draw_polyline(line, Color("c83a30"), 7)
-		draw_circle(to, 11, Color("d8b048"))
+		draw_set_transform(Vector2(4, 6))
+		draw_polyline(line, Color(0, 0, 0, 0.25), 8)
+		draw_set_transform(Vector2.ZERO)
+		draw_polyline(line, Color("a02c24"), 9)
+		draw_polyline(line, Color("d84a3e"), 4)
+		Solid.piece(self, "plug", to, Vector2(16, 16), func(c: Solid) -> void: c.draw_circle(Vector2.ZERO, 13, Color("d8b048")))
 		if show_ > 0.0 and show_ < 2.8 or done:
 			var s := Rect2(area.position + Vector2(310, 236), Vector2(260, 52))
 			paper(s, Color("ffe89a"))

@@ -254,6 +254,7 @@ class Session extends Mini:
 			pick = way
 			Sound.play("tick", -8.0)
 
+	var bark: Scenery
 	var view: SubViewport
 	var pack: Array = []
 
@@ -319,9 +320,16 @@ class Session extends Mini:
 		var c := a + Vector2(440 + lean * 90.0, 372)
 		draw_set_transform(c, lean * 0.09)
 		var r := Rect2(Vector2(-300, -106), Vector2(600, 208))
-		draw_rect(r.grow(6), Color(0, 0, 0, 0.5))
-		draw_rect(r, Color("c8a070"))
-		for i in 5: draw_line(r.position + Vector2(0, 20 + i * 40), r.position + Vector2(600, 26 + i * 40), Color(0.35, 0.22, 0.1, 0.18), 3.0)
+		draw_rect(Rect2(r.position + Vector2(6, 10), r.size), Color(0, 0, 0, 0.4))
+		if bark == null:
+			var m := Kit.Mesher.new()
+			m.box(Vector3(0, 1.4, 0), Vector3(7.9, 2.66, 0.1), Color("c8a070"), 0)
+			for i in 26: # the grain
+				var q := Looker.speck(i)
+				m.box(Vector3(-2.3 + q.x * 4.6, 0.2 + i * 0.094, 0.05), Vector3(0.8 + 2.2 * q.y, 0.02, 0.03), Color("b88e60"))
+			for i in 2: for j in 16: m.soft(Vector3(-3.75 + j * 0.5, 0.06 + i * 2.68, 0.04 + 0.03 * (j % 3)), Vector3(0.56, 0.15 + 0.06 * Looker.speck(j + i * 20).x, 0.2), 0.05, Color("6a4a30").darkened(0.12 * (j % 2)), 1, 0, 3, 8)
+			bark = Scenery.alone(self, Kit.show(m.done()), Vector2(616, 236), {"tilt": 0.0})
+		bark.stand(self, Vector2(0, 108))
 		var ink := Color("3a2414")
 		if rest > 0.0 or n >= 12:
 			var spoke := "The Clerk" if got and n == 5 and int(o.ball) < WsPack.BALL.size() and lean != 0.0 and said == WsPack.BALL[mini(int(o.ball), 4)][2] else ""

@@ -878,8 +878,7 @@ class Sort extends Mini:
 	func _draw() -> void:
 		frame("WHAT IT SAYS, AND WHAT IT IS", "Left if it's right. Right if it's too big" if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("5c4a3a"))
-		for i in 7: draw_line(a + Vector2(0, i * 58), a + Vector2(832, i * 58), Color("50402f"), 2)
+		Solid.table(self, Rect2(a, Vector2(832, 346)), Color("74583e"))
 		middle(a + Vector2(142, 34), "RIGHT TO THE INCH", 22, Color("d8e4c8"), Kit.bold)
 		middle(a + Vector2(690, 34), "TOO BIG", 22, Color("ecc8b8"), Kit.bold)
 		var c := [0, 0]

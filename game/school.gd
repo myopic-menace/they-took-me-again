@@ -435,13 +435,20 @@ class Combo extends Mini:
 	func _draw() -> void:
 		frame("LOCKER 88", "Left and right turn it. %s, when it's loudest." % Controls.key("use"))
 		var c := area.position + Vector2(300, 290)
-		draw_circle(c, 176, Color("26282c")); draw_circle(c, 166, Color("121416"))
+		Solid.table(self, Rect2(area.position + Vector2(20, 56), Vector2(500, 436)), Color("5e8088"), 0, Color("48666e"), 12.0)
+		Solid.piece(self, "dial", c, Vector2(180, 180), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 170, Color("16181c"))
+			k.draw_arc(Vector2.ZERO, 170, 0, TAU, 24, Color("3a3e44"), 12.0))
 		for i in 40:
 			var a := -PI / 2 + (i - at_) * TAU / 40.0
 			var long := i % 5 == 0
 			draw_line(c + Vector2(cos(a), sin(a)) * (138 if long else 148), c + Vector2(cos(a), sin(a)) * 162, Color.WHITE, 3 if long else 1.5)
 			if long: middle(c + Vector2(cos(a), sin(a)) * 116 + Vector2(0, 8), str(i), 24, Color.WHITE, Kit.bold)
-		draw_circle(c, 62, Color("b8bcc0")); draw_circle(c, 54, Color("8a9096"))
+		Solid.piece(self, "knob", c, Vector2(66, 66), func(k: Solid) -> void:
+			k.disc(Vector2.ZERO, 58, Color("8a9096"))
+			k.draw_arc(Vector2.ZERO, 57, 0, TAU, 24, Color("c0c4c8"), 9.0)
+			k.deep = 30.0
+			k.draw_circle(Vector2.ZERO, 34, Color("a0a6ac")))
 		for i in 12: draw_line(c + Vector2.from_angle(i * TAU / 12 - at_ * TAU / 40.0) * 40, c + Vector2.from_angle(i * TAU / 12 - at_ * TAU / 40.0) * 54, Color("5a6066"), 3)
 		draw_colored_polygon([c + Vector2(-10, -196), c + Vector2(10, -196), c + Vector2(0, -172)], Color("e02a2a"))
 		var x := area.position.x + 540

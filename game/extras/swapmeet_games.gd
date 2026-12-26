@@ -391,18 +391,26 @@ class Shelf extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var table: Scenery
+
 	func _draw() -> void:
 		var have := SwapMeet.shelf()
 		corner = false # there's something there already
 		frame("MY TABLE", "%s to leave" % Controls.key("back"))
 		draw_string(Kit.bold, area.position + Vector2(400, 40), "%d of %d   Best day: %d" % [have.size(), SwapMeet.ITEMS.size(), int(SwapMeet.box().get("best", 0))], HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
 		var ids := SwapMeet.ITEMS.keys()
-		for row in 3: draw_rect(Rect2(area.position + Vector2(24, 152 + row * 104), Vector2(832, 9)), Color("8a6440"))
+		if table == null:
+			table = Scenery.new(self, Vector2(860, 320), 320, {"tilt": 6.0, "dim": 0.75})
+			table.wall(Color("5a6a62"), 1)
+			for row in 3:
+				table.m.box(table.wall_at(430, 103 + row * 104, 0.24), Vector3(11.3, 0.12, 0.46), Color("9a7048"), 1)
+				for x: float in [60.0, 430.0, 800.0]: table.m.box(table.wall_at(x, 114 + row * 104, 0.14), Vector3(0.09, 0.2, 0.26), Color("5a3e26"), 1)
+		table.show(self, area.position + Vector2(10, 54))
 		for i in ids.size():
 			var p := spot(i)
 			if ids[i] in have: SwapGames.icon(self, ids[i], p, 0.86)
 			else:
-				draw_circle(p, 25, Color(1, 1, 1, 0.05)); middle(p + Vector2(0, 11), "?", 32, Color(1, 1, 1, 0.2), Kit.title)
+				draw_circle(p, 25, Color(0, 0, 0, 0.3)); middle(p + Vector2(0, 11), "?", 32, Color(1, 1, 1, 0.35), Kit.title)
 			if i == at_: draw_rect(Rect2(p - Vector2(37, 40), Vector2(74, 80)), UI.AMBER, false, 3)
 		var id: String = ids[at_]
 		var q: Array = SwapMeet.ITEMS[id]
