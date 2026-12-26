@@ -462,6 +462,18 @@ static func robot(g: Game) -> void:
 			if bad != "": push_error("ROBOT FAILED: %s: %s" % [live.ps[i].sort, bad])
 			if (live.ps[i].card != "") != (i in live.hide): push_error("ROBOT FAILED: %s has lost its card" % live.ps[i].sort)
 		if live.hide.size() != 6 or 9 not in live.hide or code().size() != 4: push_error("ROBOT FAILED: the room's wrong")
+	var was := Settings.large
+	for large: bool in [false, true]: # and does what's on every card fit on it?
+		Settings.large = large
+		Kit.grow_text(large)
+		for sort: String in LockGames.SORTS:
+			for i in 300:
+				var p := {"sort": sort, "col": 0, "digit": randi_range(1, 9), "done": false, "card": ""}
+				LockGames.make(p, i % 3)
+				var over := LockGames.spills(p)
+				if over != "": push_error("ROBOT FAILED: %s runs off its card%s: %s" % [sort, " with large text" if large else "", over])
+	Settings.large = was
+	Kit.grow_text(was)
 	live = {}
 	box()["n"] = 0
 	box()["open"] = true

@@ -333,12 +333,12 @@ class Session extends Mini:
 		var ink := Color("3a2414")
 		if rest > 0.0 or n >= 12:
 			var spoke := "The Clerk" if got and n == 5 and int(o.ball) < WsPack.BALL.size() and lean != 0.0 and said == WsPack.BALL[mini(int(o.ball), 4)][2] else ""
-			draw_string(Kit.bold, Vector2(-276, -70), "NOTED." if spoke != "" else "CARRIED." if lean > 0 else "NOT CARRIED.", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("2a6a3a") if lean > 0 else Color("8a2a2a"))
-			draw_multiline_string(Kit.hand, Vector2(-276, -26), said, HORIZONTAL_ALIGNMENT_LEFT, 552, 27, -1, ink)
+			draw_string(Kit.bold, Vector2(-276, -58), "NOTED." if spoke != "" else "CARRIED." if lean > 0 else "NOT CARRIED.", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("2a6a3a") if lean > 0 else Color("8a2a2a"))
+			draw_multiline_string(Kit.hand, Vector2(-276, -16), said, HORIZONTAL_ALIGNMENT_LEFT, 552, fit(Kit.hand, said, 27, 552, 118), -1, ink)
 		else:
 			var m: Array = WsPack.BALL[int(o.ball)] if is_ball() else card()
-			draw_string(Kit.bold, Vector2(-276, -70), str(m[0]).to_upper() + (" PROPOSES:" if not is_ball() else ":"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("6a3a1a"))
-			draw_multiline_string(Kit.hand, Vector2(-276, -26), m[1], HORIZONTAL_ALIGNMENT_LEFT, 552, 29, -1, ink)
+			draw_string(Kit.bold, Vector2(-276, -58), str(m[0]).to_upper() + (" PROPOSES:" if not is_ball() else ":"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("6a3a1a"))
+			draw_multiline_string(Kit.hand, Vector2(-276, -16), m[1], HORIZONTAL_ALIGNMENT_LEFT, 552, fit(Kit.hand, m[1], 29, 552, 118), -1, ink)
 			if pick != 0: draw_string(Kit.bold, Vector2(-276 if pick < 0 else 200, 88), "NO" if pick < 0 else "YES", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("8a2a2a") if pick < 0 else Color("2a6a3a"))
 		draw_set_transform(Vector2.ZERO)
 		if ended:

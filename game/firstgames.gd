@@ -2556,11 +2556,11 @@ class Likeness extends Mini:
 		Solid.sheet(self, Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)
 		_face(a + Vector2(192, 214))
 		draw_rect(Rect2(a + Vector2(44, 368), Vector2(296, 46)), Color("f6f0de"))
-		middle(a + Vector2(192, 400), "1989. DO NOT APPROACH. SAY HI.", 20, Color("3a3428"), Kit.bold)
+		middle(a + Vector2(192, 400), "1989. DO NOT APPROACH. SAY HI.", fit(Kit.bold, "1989. DO NOT APPROACH. SAY HI.", 20, 276), Color("3a3428"), Kit.bold)
 		Solid.sheet(self, Rect2(a + Vector2(364, 72), Vector2(476, 342)), Color("e8d8a8"))
 		text(a + Vector2(384, 108), SAID[n][0], 28, Color("3a3020"), Kit.bold)
 		text(a + Vector2(384, 134), "In her own words:", 19, Color("6a5a44"))
-		draw_multiline_string(Kit.hand, a + Vector2(384, 178), "\"%s\"" % SAID[n][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 29, 4, Color("2a3a7a"))
+		draw_multiline_string(Kit.hand, a + Vector2(384, 178), "\"%s\"" % SAID[n][1], HORIZONTAL_ALIGNMENT_LEFT, 440, fit(Kit.hand, "\"%s\"" % SAID[n][1], 29, 440, 140), 4, Color("2a3a7a"))
 		for q in 3:
 			var b := _spot(q)
 			draw_rect(b, Color("f0c050") if q == pick else Color("fbf5e2")); draw_rect(b, Color("8a7a58"), false, 2)

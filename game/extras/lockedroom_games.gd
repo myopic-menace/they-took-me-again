@@ -133,6 +133,33 @@ static func tiled(p: Dictionary) -> bool:
 
 
 ## For the robot: what's wrong with it, if anything.
+## The words on a card go in one line, on a card as wide as they need: CARD at most, and that's nearly the whole page.
+const CARD := 816.0
+static func card_px(words: String) -> int: return Mini.fit(Kit.hand, words, 25, CARD)
+static func card_wide(words: String) -> float: return Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, card_px(words)).x
+
+
+## What one of the portraits says, and how big, so that it's never more than three lines.
+static func says(p: Dictionary, i: int) -> String:
+	var q: Array = p.say[i]
+	if int(q[0]) == i: return "\"It's behind me.\"" if q[1] else "\"It isn't behind me.\""
+	return "\"It's behind %s.\"" % WHO[int(q[0])] if q[1] else "\"It isn't behind %s.\"" % WHO[int(q[0])]
+
+
+static func says_px(words: String) -> int: return Mini.fit(Kit.ui, words, 22, 188.0, 88.0)
+
+
+## What there's no room for on it, or "". The robot asks, with large text and without.
+static func spills(p: Dictionary) -> String:
+	if p.sort == "safe": return "" if p.code.size() * 82 <= 340 else "too many pictures" # they're drawn, not written
+	if p.card != "" and card_wide(p.card) > CARD: return p.card
+	if p.sort == "liars":
+		for i in 4:
+			var words := says(p, i)
+			if Kit.ui.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, 188.0, says_px(words)).y > 88.0: return words
+	return ""
+
+
 static func check(p: Dictionary) -> String:
 	match p.sort:
 		"fuse": if p.on.all(func(b: bool) -> bool: return b): return "already lit"
@@ -243,8 +270,9 @@ class Lock extends Mini:
 			else: middle(area.position + Vector2(440, 454), "I'm missing something. There'll be a card.", 23, UI.DIM)
 
 	func _card() -> void:
-		draw_rect(Rect2(area.position + Vector2(90, 424), Vector2(700, 46)), Color("f0e8d4"))
-		middle(area.position + Vector2(440, 456), p.card, 25, Color("2a3a6a"), Kit.hand)
+		var wide := maxf(700.0, LockGames.card_wide(p.card) + 32.0)
+		draw_rect(Rect2(area.position + Vector2(440 - wide / 2.0, 424), Vector2(wide, 46)), Color("f0e8d4"))
+		middle(area.position + Vector2(440, 456), p.card, LockGames.card_px(p.card), Color("2a3a6a"), Kit.hand)
 
 	var _won := false
 	func done() -> void:
@@ -406,11 +434,6 @@ class Liars extends Lock:
 		if at_ == int(p.right): done()
 		else: wrong("There's nothing behind it but wall.", 20.0)
 
-	func words(i: int) -> String:
-		var q: Array = p.say[i]
-		if int(q[0]) == i: return "\"It's behind me.\"" if q[1] else "\"It isn't behind me.\""
-		return "\"It's behind %s.\"" % LockGames.WHO[int(q[0])] if q[1] else "\"It isn't behind %s.\"" % LockGames.WHO[int(q[0])]
-
 	var parlor: Scenery
 
 	func _draw() -> void:
@@ -431,7 +454,7 @@ class Liars extends Lock:
 			if i == 3: draw_rect(Rect2(c + Vector2(26, 12), Vector2(6, 6)), Color("16161a"))
 			if i == at_: draw_rect(r.grow(8), UI.GREEN, false, 5)
 			middle(r.position + Vector2(84, 242), LockGames.WHO[i], 20, Color("ffe08a"), Kit.bold)
-			draw_multiline_string(Kit.ui, r.position + Vector2(-10, 276), words(i), HORIZONTAL_ALIGNMENT_CENTER, 188, 22, 3, UI.TEXT)
+			draw_multiline_string(Kit.ui, r.position + Vector2(-10, 276), LockGames.says(p, i), HORIZONTAL_ALIGNMENT_CENTER, 188, LockGames.says_px(LockGames.says(p, i)), 3, UI.TEXT)
 		if oops_t <= 0.0 and not ended: middle(a + Vector2(440, 458), "Only ONE of them is telling the truth.", 24, UI.AMBER, Kit.bold)
 		foot()
 
