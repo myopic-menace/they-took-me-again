@@ -20,10 +20,10 @@ const FAR := 42.0 # past here nobody's drawn, or moves
 const HATS := [["swingfedora", "The Swing Vote", "It's got a ballot in the band. It's not filled in. I'm keeping my OPTIONS open.", "won"]] if OUT else []
 const NAMES := {"Welcome Basket Lady": "ffc890", "Census Man": "b8d0e8", "Biscuit Street Emmett": "e8b878", "Custard Street Pam": "ffe28a"}
 const LOOKS := {
-	"Welcome Basket Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "bun", "top": "b86a5a", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
+	"Welcome Basket Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "updo", "top": "8c3230", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
 	"Census Man": {"skin": "8a5c40", "hair": "2a2422", "hair_style": "short", "top": "e8e4d8", "tie": "3a5a7a", "legs": "4a4a52", "glasses": "2a2a2a", "tall": 1.03},
-	"Biscuit Street Emmett": {"skin": "e8b898", "hair": "8a5a3a", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
-	"Custard Street Pam": {"skin": "d8a080", "hair": "d8b85a", "hair_style": "long", "top": "f0d060", "legs": "4a6a5a", "tall": 0.97}}
+	"Biscuit Street Emmett": {"skin": "e8b898", "hair": "5a3422", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
+	"Custard Street Pam": {"skin": "d8a080", "hair": "c89a44", "hair_style": "waves", "top": "f0d060", "legs": "4a6a5a", "tall": 0.97}}
 const FACTS := [
 	"A sundial's the only clock that's never wound up. It's also the only one that's no use in the dark. That's when I need it.",
 	"There's a fork, a knife and a spoon. The spoon came first. It's a hand that got tired.",
@@ -83,11 +83,11 @@ const HEARD := {
 	"b2": ["\"It's a puzzle of the SEA, Lowell. It's all blue.\"", "\"That's an edge.\" \"That's a cracker.\"", "\"There's one piece missing.\" \"...Is it the cracker?\"", "\"It's done. It's finally done.\" \"The dog's on it.\""],
 	"b5": ["*one note on a trombone*", "*the same note on a trombone, but sadder*", "\"That was lovely, Denny.\" \"I was cleaning it.\"", "*a whole tune* \"...Did anybody HEAR that?\""],
 	"c3": ["\"Left a bit. Up. No. Now it looks drunk.\"", "\"It's level. I used a level.\" \"Then the HOUSE is wrong.\"", "*hammering* \"That was the good wall.\"", "\"We could just stand it on the floor.\" \"...For twenty years, you've let me do this.\""],
-	"c6": ["\"Good morning, Beatrice. Good morning, Clementine. You're looking LEAFY.\"", "\"Who's had too much water? Was it you? It was YOU.\"", "\"Don't listen to the radio, Clementine. It's only the news.\"", "\"I'm going out for ten minutes. Beatrice, you're in charge.\""],
-	"b1": ["\"It was on the ARM of the couch, Lamar.\"", "\"Well, it's not on the arm NOW, is it.\"", "\"Stand up, Lamar.\" \"I've stood up.\" \"Stand up PROPERLY.\"", "\"...Were you sitting on it the whole time?\"", "\"There's nothing on.\""],
+	"c6": ["\"Good morning, Beatrice. Good morning, Clementine. You're looking LEAFY.\"", "\"Who's had too much water? Was it you? It was you.\"", "\"Don't listen to the radio, Clementine. It's only the news.\"", "\"I'm going out for ten minutes. Beatrice, you're in charge.\""],
+	"b1": ["\"It was on the ARM of the couch, Lamar.\"", "\"Well, it's not on the arm NOW, is it.\"", "\"Stand up, Lamar.\" \"I've stood up.\" \"Stand up properly.\"", "\"...Were you sitting on it the whole time?\"", "\"There's nothing on.\""],
 	"b4": ["\"Ladies and gentlemen. No. Friends. No.\"", "\"I've known the groom for... Warren, how long have I known you?\"", "\"And that's when the boat caught fire.\" ...\"Too much?\"", "\"To the happy couple.\" *clink* \"That was a mug.\""],
-	"b6": ["\"Everybody HIDE. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's the ninth.\" \"It's the TENTH, Glen.\""],
-	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an ANSWER.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Horace.\""],
+	"b6": ["\"Everybody hide. He's coming up the path.\"", "\"That's not him. It's the man in the hat.\"", "\"Shh. SHH. Who's got the cake?\" \"...I sat on it.\"", "\"Surprise!\" \"It's the ninth.\" \"It's the TENTH, Glen.\""],
+	"c2": ["\"Who's a pretty boy?\" \"You are.\" \"No, YOU are.\"", "\"Did you do the dishes?\" \"Pretty boy.\" \"That's not an answer.\"", "\"Say 'hello'.\" \"Say 'hello'.\" \"No. You say it.\"", "\"Rent's due.\" \"Squawk.\" \"Don't you squawk at me, Horace.\""],
 	"c5": ["\"Have you got any threes?\" \"Go fish.\"", "\"You've got a three. I can SEE it. It's in your glasses.\"", "\"Go fish.\" \"I've fished, Ethel. I've got the whole SEA in here.\"", "\"...Fine. It was a three.\" \"FORTY YEARS I've waited for that.\""],
 	"c7": ["\"Where. Is. The. Library.\" \"DONDE. ESTA...\"", "\"My uncle is a pencil. Mi tio es... that can't be right.\"", "\"Two tickets, please. One way.\" \"Vernon? Who's the other one for?\"", "\"It was for YOU, Jean.\" \"...Oh, Vernon.\""]}
 ## What he makes of each of those, if anything.

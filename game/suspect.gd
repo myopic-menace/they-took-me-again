@@ -173,11 +173,12 @@ func _exhibit() -> void:
 	for w: String in [GUIDE, "Tourist", "Other Tourist"]: g.place.folk[w].speed = 0.0
 	g.loose()
 	await talk([["Little Vleem", "YOU BLINKED."], ["Norb", "..."], ["Little Vleem", "ARE YOU REAL?"]])
-	var i := await pick("exhibit", ["\"No.\"", "\"Are YOU?\"", "\"It's a TRILBY.\""])
+	var i := await pick("exhibit", ["\"No.\"", "\"Are YOU?\"", "\"It's a trilby.\""])
 	await talk([[["Little Vleem", "OKAY."], ["Little Vleem", "I AM NOT SUPPOSED TO TALK TO REAL ONES. SO THAT IS GOOD."]], [["Little Vleem", "I THINK SO. I HAVE A LUNCHBOX."], ["Norb", "That's better proof than I'VE got."]], [["Little Vleem", "I KNOW. THE BRIM IS NARROW."], ["Norb", "...You're going to go FAR, kid."]]][i])
 	await talk([["Little Vleem", "THERE IS A SLOT. IT SAYS \"PLEASE GIVE\"."], [null, "item"], ["Little Vleem", "THAT IS FOR YOUR LUNCH."], ["Norb", "...I did a whole shift for Wanda, for eleven dollars. This one, I did SITTING DOWN."], ["Norb", "Right. Mild Street. There WAS a Mild Street. It just wasn't on my map."]])
 	g.norb.pose = "stand"
 	g.norb.position = Vector3(17.6, 0, 19.0)
+	g.cam_back()
 	s.done("exhibited")
 
 

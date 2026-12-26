@@ -118,15 +118,15 @@ class Line extends Mini:
 class Clouds extends Mini:
 	## They lie back and look up. Three things it could be. He's never done this before, and he's sure it's water vapor.
 	const SKY := [
-		["duck", ["\"A duck.\"", "\"Water vapor.\"", "\"A filing cabinet.\""], ["The Auditor: \"...It has a beak. It has a BEAK.\"", "The Auditor: \"Correct. Next.\"  Norb: \"NO.\"", "The Auditor: \"I would like that.\"  Norb: \"It's got a BEAK.\""], 0],
-		["hat", ["\"A fedora.\"", "\"A bowl of soup.\"", "\"A trilby.\""], ["Norb: \"We don't use that word in this YARD.\"", "The Auditor: \"It is upside down. That is how you lose soup.\"", "The Auditor: \"It is the same as yours. Is it FOLLOWING you?\""], 2],
-		["dish", ["\"A drum.\"", "\"A casserole.\"", "\"A class four saucer.\""], ["The Auditor: \"I have been told that before.\"", "The Auditor: \"With the lid on. ...I still have the lid.\"", "The Auditor: \"It is parked illegally. I will let it GO. It is my day off.\""], 1],
-		["blob", ["\"It's whatever you LIKE.\"", "\"It's a stapler.\"", "\"...\""], ["The Auditor: \"Then it is another duck. I decide. It is a DUCK.\"", "The Auditor: \"It is a STAPLER. It is going away. ...Goodbye, stapler.\"", "The Auditor: \"...\"  Norb: \"...\"  The Auditor: \"This is nice.\""], -1]]
+		["duck", ["\"A duck.\"", "\"Water vapor.\"", "\"A filing cabinet.\""], ["The Auditor: \"...It has a beak. It has a BEAK.\"", "The Auditor: \"Correct. Next.\"  Norb: \"NO.\"", "The Auditor: \"I would like that.\"  Norb: \"It's got a beak.\""], 0],
+		["hat", ["\"A fedora.\"", "\"A bowl of soup.\"", "\"A trilby.\""], ["Norb: \"We don't use that word in this yard.\"", "The Auditor: \"It is upside down. That is how you lose soup.\"", "The Auditor: \"It is the same as yours. Is it FOLLOWING you?\""], 2],
+		["dish", ["\"A drum.\"", "\"A casserole.\"", "\"A class four saucer.\""], ["The Auditor: \"I have been told that before.\"", "The Auditor: \"With the lid on. ...I still have the lid.\"", "The Auditor: \"It is parked illegally. I will let it go. It is my day off.\""], 1],
+		["blob", ["\"It's whatever you like.\"", "\"It's a stapler.\"", "\"...\""], ["The Auditor: \"Then it is another duck. I decide. It is a duck.\"", "The Auditor: \"It is a stapler. It is going away. ...Goodbye, stapler.\"", "The Auditor: \"...\"  Norb: \"...\"  The Auditor: \"This is nice.\""], -1]]
 	## On his other days off.
 	const MORE := [
-		["boat", ["\"A waste.\"", "\"A sandwich.\"", "\"A boat.\""], ["The Auditor: \"THANK you.\"", "The Auditor: \"With a flag in it. For the owner.\"", "The Auditor: \"It is one of MINE. It got OUT.\""], 2],
-		["cow", ["\"A couch.\"", "\"A cow.\"", "\"EVIDENCE.\""], ["The Auditor: \"It has legs. It is coming for us very SLOWLY.\"", "The Auditor: \"Is it lost?\"  Norb: \"No. That's just how they look.\"", "The Auditor: \"Not today.\"  Norb: \"...Not today.\""], 1],
-		["dish", ["\"A lid.\"", "\"A saucer.\"", "\"...\""], ["The Auditor: \"I should be going.\"  Norb: \"You've got till MIDNIGHT.\"", "The Auditor: \"Yes. That one IS a saucer. It has been there since noon.\"", "Norb: \"...He's ASLEEP.\""], -1]]
+		["boat", ["\"A waste.\"", "\"A sandwich.\"", "\"A boat.\""], ["The Auditor: \"THANK you.\"", "The Auditor: \"With a flag in it. For the owner.\"", "The Auditor: \"It is one of mine. It got out.\""], 2],
+		["cow", ["\"A couch.\"", "\"A cow.\"", "\"EVIDENCE.\""], ["The Auditor: \"It has legs. It is coming for us very slowly.\"", "The Auditor: \"Is it lost?\"  Norb: \"No. That's just how they look.\"", "The Auditor: \"Not today.\"  Norb: \"...Not today.\""], 1],
+		["dish", ["\"A lid.\"", "\"A saucer.\"", "\"...\""], ["The Auditor: \"I should be going.\"  Norb: \"You've got till midnight.\"", "The Auditor: \"Yes. That one IS a saucer. It has been there since noon.\"", "Norb: \"...He's asleep.\""], -1]]
 	var sky: Array = SKY
 	var n := 0
 	var at := 1
@@ -151,7 +151,7 @@ class Clouds extends Mini:
 		n += 1
 		tried = {}
 		good = false
-		said = ["", "The Auditor: \"Here comes another.\"", "Norb: \"No hurry.\"  The Auditor: \"None at ALL.\""][n] if sky == MORE else ["", "The Auditor: \"There is another one. Who is SENDING them?\"", "Norb: \"Take your time. That's the whole POINT.\"", "The Auditor: \"I do not know what that one is.\"  Norb: \"Nobody does.\""][n]
+		said = ["", "The Auditor: \"Here comes another.\"", "Norb: \"No hurry.\"  The Auditor: \"None at all.\""][n] if sky == MORE else ["", "The Auditor: \"There is another one. Who is SENDING them?\"", "Norb: \"Take your time. That's the whole point.\"", "The Auditor: \"I do not know what that one is.\"  Norb: \"Nobody does.\""][n]
 
 	func _say(i: int) -> void:
 		if tried.has(i): return

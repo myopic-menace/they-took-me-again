@@ -41,6 +41,7 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("turf", rs.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1, 0))
 	rs.global_shader_parameter_add("wet", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("indoors", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("daylight", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("home_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	rs.global_shader_parameter_add("see_round", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("mist", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
@@ -405,7 +406,9 @@ func prop(kind: String, o := {}) -> Node3D:
 	for t: Array in made[2]:
 		node.add_child(label(t[0], t[1], t[2], t[3], t[4]))
 	for l: Array in made[3]:
-		node.add_child(lamp(l[0], l[1], l[2], l[3]))
+		var one := lamp(l[0], l[1], l[2], l[3])
+		node.add_child(one)
+		if kind == "bulb": one.add_child(pool(one))
 	return node
 
 
@@ -424,6 +427,24 @@ func label(xf: Transform3D, words: String, px: float, col: Color, font := "bold"
 	l.line_spacing = -8
 	l.shaded = true
 	l.double_sided = false
+	return l
+
+
+## What a lamp on the ceiling throws on the floor under it. It's the lamp's child, so it goes out with it.
+func pool(of: OmniLight3D) -> SpotLight3D:
+	var l := SpotLight3D.new()
+	l.position.y = 0.85
+	l.rotation_degrees.x = -90.0
+	l.spot_angle = 38.0
+	l.spot_angle_attenuation = 0.7
+	l.spot_range = 5.0
+	l.spot_attenuation = 0.6
+	l.light_color = of.light_color
+	l.light_energy = 2.2 * float(of.get_meta("energy"))
+	l.light_specular = 0.0
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = of.distance_fade_begin
+	l.distance_fade_length = of.distance_fade_length
 	return l
 
 

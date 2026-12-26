@@ -6,13 +6,13 @@ extends RefCounted
 static var ALL := {"pz": Pizza, "gr": Coffee, "ic": Cones, "ba": Bread, "ch": Noodles, "so": Soda, "bu": Yard}
 const NAMES := {"Paulie": "ff9a7a", "Juniper": "c8e09a", "Flo": "ffb8d8", "Otto": "f0d09a", "Vivian": "ff8a8a", "Fitz": "9ae8f0", "Bunny": "ffc84a", "Juan": "8ae0a0"}
 const LOOKS := {
-	"Paulie": {"skin": "d8a484", "hair": "2a2224", "hair_style": "short", "beard": "tache", "top": "f0ece4", "legs": "3a3a44", "apron": "c8382e", "belly": 0.6, "tall": 1.0},
-	"Juniper": {"skin": "9a6a4c", "hair": "3a2430", "hair_style": "bun", "top": "5a7a5a", "legs": "3a3430", "apron": "3a2e28", "glasses": "2a2a2a", "tall": 0.98},
-	"Flo": {"skin": "e4b8a0", "hair": "e8e4e0", "hair_style": "curlers", "dress": "f0a8c8", "apron": "f8f4ec", "belly": 0.3, "tall": 0.88},
-	"Otto": {"skin": "e6bca0", "hair": "c8b89a", "hair_style": "ring", "beard": "full", "top": "f0ece0", "legs": "7a7468", "apron": "e8dcc0", "belly": 0.8, "tall": 1.04},
-	"Vivian": {"skin": "e0b490", "hair": "1c1a1e", "hair_style": "long", "top": "7a2a34", "legs": "2a2a30", "glasses": "c8a040", "tall": 0.94},
+	"Paulie": {"skin": "d8a484", "hair": "2a2224", "hair_style": "short", "beard": "tache", "top": "f0ece4", "legs": "3a3a44", "apron": "c8382e", "belly": 0.6, "jowl": 0.8, "tall": 1.0},
+	"Juniper": {"skin": "9a6a4c", "hair": "241a1e", "hair_style": "bun", "top": "5a7a5a", "legs": "3a3430", "apron": "3a2e28", "glasses": "2a2a2a", "jowl": 0.4, "tall": 0.98},
+	"Flo": {"skin": "e4b8a0", "hair": "e8e4e0", "hair_style": "curlers", "dress": "f0a8c8", "apron": "f8f4ec", "belly": 0.3, "jowl": 0.5, "tall": 0.88},
+	"Otto": {"skin": "d89a70", "hair": "c8964c", "hair_style": "ring", "beard": "full", "top": "f0ece0", "legs": "7a7468", "apron": "e8dcc0", "belly": 0.8, "jowl": 0.6, "tall": 1.04},
+	"Vivian": {"skin": "e0b490", "hair": "1c1a1e", "hair_style": "long", "top": "7a2a34", "legs": "2a2a30", "glasses": "a88a5a", "tall": 0.94},
 	"Fitz": {"skin": "8a5c40", "hair": "2a2020", "hair_style": "short", "top": "f4f4f0", "legs": "2a3a4a", "tie": "2aa0b0", "hat": "cap", "hat_c": "f4f4f0", "tall": 1.03},
-	"Bunny": {"skin": "e8b898", "hair": "d8602a", "hair_style": "bun", "top": "e8b830", "legs": "3a3a44", "apron": "a83028", "belly": 0.4, "tall": 0.95},
+	"Bunny": {"skin": "e8b898", "hair": "c84c1c", "hair_style": "updo", "top": "e8b830", "legs": "3a3a44", "apron": "a83028", "belly": 0.4, "tall": 0.95},
 	"Juan": {"skin": "b07a54", "hair": "221c1c", "hair_style": "short", "beard": "tache", "top": "2a7a5a", "legs": "3a3a44", "apron": "f0ece0", "tall": 1.0}}
 const FACTS := ["The first pizza delivery was to a queen. She didn't tip. It's not in the books. I'm READING between them.", "Coffee was discovered by goats. A goatherd saw them dancing. We've been chasing those goats ever since.", "Fortune cookies are from California. The cookie never said it wasn't. Nobody asked the cookie.",
 	"A baker's dozen is thirteen because of the law. You could be fined for a light loaf. Bread used to be serious.", "A crouton's just bread that's been told it can't go home.", "Brain freeze has got a real name. It's twenty six letters long. By the time you've said it, it's gone.",

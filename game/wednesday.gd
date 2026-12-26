@@ -171,9 +171,9 @@ func steps() -> Array:
 			await say("Agent Ecru", "Good morning. I don't recognize you. Well done.")
 			await say("Norb", "Thank you. I've been practicing.")
 			var first := true
-			for q: Array in [["How was your weekend?", ["\"It had two days in it.\"", "\"I was TAKEN by a SHIP.\"", "\"I learned to juggle.\""], ["", "Hm. That's a lot of capital letters.", "Juggling. That's... quite interesting."]],
+			for q: Array in [["How was your weekend?", ["\"It had two days in it.\"", "\"I was TAKEN by a ship.\"", "\"I learned to juggle.\""], ["", "Hm. That's a lot of capital letters.", "Juggling. That's... quite interesting."]],
 					["Did you see anything in the sky last night?", ["\"Three lights and a mothership.\"", "\"No. It was up.\"", "\"Define 'sky'.\""], ["Three WHAT?", "", "I'd rather not. It's above my pay grade."]],
-					["And how do you take your coffee?", ["\"With truth.\"", "\"Iced, with SPRINKLES.\"", "\"In a cup.\""], ["We don't stock that.", "SPRINKLES? Are you all right?", ""]]]:
+					["And how do you take your coffee?", ["\"With truth.\"", "\"Iced, with sprinkles.\"", "\"In a cup.\""], ["We don't stock that.", "SPRINKLES? Are you all right?", ""]]]:
 				var ok: int = q[2].find("")
 				while true:
 					await say("Agent Ecru", q[0])

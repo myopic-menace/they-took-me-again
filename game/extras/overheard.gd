@@ -101,7 +101,7 @@ const NAMES := {"Boggs": "e8b078", "Rudy": "a8d0a0", "Darla": "ffb0c0", "Lamar":
 const LOOKS := {
 	"Boggs": {"skin": "e0b090", "hair": "5a4030", "hair_style": "short", "beard": "tache", "top": "3a6a8a", "legs": "3a4456", "shoes": "3a2a20", "hat": "cap", "hat_c": "3a6a8a", "belly": 0.6, "badge": true},
 	"Rudy": {"skin": "8a5c40", "hair": "2a2020", "hair_style": "short", "top": "3a6a8a", "legs": "3a4456", "shoes": "3a2a20", "tall": 1.07},
-	"Darla": {"skin": "e8bc9c", "hair": "e0a0a8", "hair_style": "curlers", "top": "f0d060", "print": "e86a8a", "legs": "f0ece0", "glasses": "e8e8f0", "belly": 0.4, "tall": 0.93},
+	"Darla": {"skin": "e8bc9c", "hair": "d04a78", "hair_style": "curlers", "top": "f0d060", "print": "e86a8a", "legs": "f0ece0", "glasses": "e8e8f0", "belly": 0.4, "jowl": 0.6, "tall": 0.93},
 	"Lamar": {"skin": "d8a888", "hair": "c8c4c0", "hair_style": "ring", "top": "7ab0c8", "print": "f0f0e0", "legs": "c8b890", "shoes": "8a6a4a", "hat": "bucket", "hat_c": "c8b890", "belly": 0.5},
 	"Ernie": {"skin": "ecc4a4", "hair": "d8d8d4", "hair_style": "ring", "top": "a8483a", "pat": 16, "legs": "5a6a4a", "hat": "bucket", "hat_c": "5a6a4a", "belly": 0.4, "tall": 0.95},
 	"Mitch": {"skin": "7a4e38", "hair": "3a3030", "hair_style": "short", "beard": "tache", "top": "4a7a6a", "legs": "6a5a48", "shoes": "4a5a3a", "tall": 1.05},

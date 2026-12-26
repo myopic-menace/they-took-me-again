@@ -7,10 +7,10 @@ const ASIDES := ["bd"]
 const REALM := "bd_realm"
 const NAMES := {"King Randall": "ffd86a", "Sir Brenda": "ff9a8a", "Wizard Keith": "b8a0ff", "Goblin Phil": "a0d880", "Lady Maureen": "f0b8d8", "Greg": "a8c8d8"}
 const LOOKS := {
-	"King Randall": {"skin": "e0b090", "hair": "c8c0b8", "beard": "full", "dress": "a83a4a", "coat": "a83a4a", "hat": "crown", "belly": 0.5, "glasses": "3a3a44", "tall": 1.03},
-	"Sir Brenda": {"skin": "c08a68", "hair": "8a4a2a", "hair_style": "pony", "top": "a8b0b8", "legs": "8a929a", "print": "a83a32", "belly": 0.4, "tall": 1.08},
+	"King Randall": {"skin": "e0b090", "hair": "c8c0b8", "beard": "full", "dress": "a83a4a", "coat": "a83a4a", "hat": "crown", "belly": 0.5, "glasses": "3a3a44", "hair_style": "messy", "tall": 1.03},
+	"Sir Brenda": {"skin": "a86848", "hair": "8a4a2a", "hair_style": "waves", "top": "a8b0b8", "legs": "8a929a", "print": "a83a32", "belly": 0.4, "tall": 1.08},
 	"Wizard Keith": {"skin": "e6c0a8", "hair": "e8e4dc", "beard": "full", "dress": "4a3a8a", "coat": "4a3a8a", "hat": "wizard", "glasses": "c8a040", "tall": 0.96},
-	"Goblin Phil": {"skin": "8ab070", "hair": "4a5a3a", "hair_style": "ring", "top": "6a4a32", "legs": "4a3a2a", "tie": "a83a32", "glasses": "2a2a2a", "belly": 0.4, "tall": 0.92},
+	"Goblin Phil": {"skin": "78a43c", "hair": "2c2e24", "hair_style": "tufts", "top": "6a4a32", "legs": "4a3a2a", "tie": "a83a32", "glasses": "2a2a2a", "belly": 0.4, "ears": true, "tall": 0.92},
 	"Lady Maureen": {"skin": "7a5038", "hair": "c8c4c0", "hair_style": "bun", "dress": "7a5aa8", "hat": "bd_hennin", "tall": 0.95},
 	"Greg": {"skin": "e0b090", "hair": "5a4030", "top": "9ab0b8", "legs": "7a8a92", "tall": 1.0},
 }
@@ -578,16 +578,14 @@ class Duel extends Mini:
 		for i in 12: draw_circle(a + Vector2(42 + i * 72, 306), 34, Color("5a7a42"))
 		for i in 9: ConGames.body(self, a + Vector2(56 + i * 96, 336 + (sin(t * 6 + i) * 4 if state == 3 else 0.0)), 0.5, Color(["a83a4a", "4a3a8a", "6a4a32", "7a5aa8", "9ab0b8"][i % 5]), Color("d8a888"), Color("5a4030"))
 		draw_colored_polygon(PackedVector2Array([a + Vector2(120, 470), a + Vector2(200, 380), a + Vector2(680, 380), a + Vector2(760, 470)]), Color("a88a5c"))
-		var l: Dictionary = BigDays.LOOKS.get(q[0], {"dress": ["8a5a3a", "5a7a4a", "7a4a7a", "3a5a8a", "a88a3a", "6a6a72"][absi(q[0].hash()) % 6]})
+		var l: Dictionary = BigDays.LOOKS.get(q[0], Dolls.stranger(Color(["8a5a3a", "5a7a4a", "7a4a7a", "3a5a8a", "a88a3a", "6a6a72"][absi(q[0].hash()) % 6]), Color("d8a888"), Color("3a3030")))
 		if o.has("held"):
 			middle(a + Vector2(440, 100), "Turned back: %d" % int(o.held), 24, Color("16302a"), Kit.bold)
 			for i in 5: draw_rect(Rect2(a + Vector2(370 + i * 30, 112), Vector2(22, 9)), Color("8a5a2a") if i < 5 - int(o.hits) - theirs else Color(0, 0, 0, 0.2))
 		var lunge := 26.0 if swing > 0.0 else 0.0
 		var me := a + Vector2(330 + lunge * (1 if state != 3 or not whose else -1), 452); var you := a + Vector2(560 - (lunge if whose else -lunge * 0.6 if state == 3 else 0.0), 452)
 		ConGames.norb(self, me, 1.45)
-		ConGames.body(self, you, 1.45, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), {"wizard": "cone", "crown": "", "viking": "horns"}.get(l.get("hat", ""), ""), -1.0)
-		if l.get("hat", "") == "crown":
-			for i in 5: draw_rect(Rect2(you + Vector2(-32 + i * 14, -206 + (0 if i % 2 else -8)), Vector2(9, 22)), Color("ffd040"))
+		Dolls.draw(self, l, you, 1.45, {"face": -1.0})
 		var hs := [-172.0, -112.0, -44.0]
 		var my := me + Vector2(48, -96); var yo := you + Vector2(-48, -96)
 		draw_line(my, my + (Vector2(86, hs[last] + 96) if swing > 0.0 else Vector2(34, -84)), Color("4a8ad8"), 17)
@@ -674,8 +672,8 @@ class Joust extends Mini:
 			var tail: Vector2 = q[0] + Vector2(-64 * q[1], -26); var head: Vector2 = q[0] + Vector2(62 * q[1], -50); var edge := a.x + 872
 			if head.x < edge: draw_line(head, tail if tail.x < edge else head.lerp(tail, (edge - head.x) / (tail.x - head.x)), Color("8a6440"), 9) # what's still off the page isn't drawn
 			for i in 6: if q[0].x + (78 + i * 3) * q[1] < edge and head.x < edge: draw_line(q[0] + Vector2(62 * q[1], -50), q[0] + Vector2((78 + i * 3) * q[1], -72 + i * 10), Color("e8e0c8"), 7)
-		if yo.x < a.x + 826: ConGames.body(self, yo, 1.35, Color("a8b0b8"), Color("c08a68"), Color("8a4a2a"), "helmet", -1.0)
-		ConGames.norb(self, me, 1.35)
+		if yo.x < a.x + 826: Dolls.draw(self, "Sir Brenda", yo, 1.35, {"face": -1.0, "walk": 0.0})
+		Dolls.draw(self, "Norb", me, 1.35, {"face": 1.0, "walk": 0.0})
 		var sh := yo + Vector2(-44, -92 + shield * 82)
 		if sh.x < a.x + 840: draw_circle(sh, 33, Color("a83a32")); draw_circle(sh, 21, Color("f0e8d8")); draw_circle(sh, 9, Color("a83a32"))
 		var hand := me + Vector2(34, -84); var end_ := Vector2(me.x + 178, me.y - 92 + tip * 82)
@@ -783,7 +781,7 @@ class Death extends Mini:
 	## It's got steps. It ends several times.
 	const KEYS := ["g_left", "g_up", "g_right", "g_down"]
 	const MOVES := [["STAGGER", "CLUTCH", "REEL", "SINK"], ["WOBBLE", "REACH", "SPIN", "KNEEL"], ["CRAWL", "\"IS THAT A LIGHT?\"", "ROLL", "TWITCH"]]
-	const WORDS := [["\"Tell my mother...\"", "\"...I've left the oven on.\"", "\"It's getting DARK.\"", "\"No. That's my HAT.\""], ["\"Wait. One more THING.\"", "\"My turnip goes to Kiran.\"", "\"NOT the coat.\"", "\"I can see a farm.\""], ["\"I'm not done.\"", "\"Somebody hold my GLASSES.\"", "\"Rain...\"", "\"...'s coming.\""]]
+	const WORDS := [["\"Tell my mother...\"", "\"...I've left the oven on.\"", "\"It's getting dark.\"", "\"No. That's my hat.\""], ["\"Wait. One more thing.\"", "\"My turnip goes to Kiran.\"", "\"NOT the coat.\"", "\"I can see a farm.\""], ["\"I'm not done.\"", "\"Somebody hold my glasses.\"", "\"Rain...\"", "\"...'s coming.\""]]
 	var notes: Array = [] # [when, which, how it went]
 	var act := 0
 	var from := 0.0 # when this act began

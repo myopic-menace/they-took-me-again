@@ -7,14 +7,14 @@ extends RefCounted
 static var ALL := {"br": Bar, "po": Pool, "mo": Pictures, "fa": Fancy, "mt": Motel, "bb": Doilies}
 const NAMES := {"Hattie": "e8b070", "Amos": "b8c890", "Chalky": "8ac0f0", "Slim": "d0a8e8", "Imogen": "ffa0b0", "Anton": "e8e4d0", "Cal": "a8d8c0", "Mrs. Crimm": "f0c8e0"}
 const LOOKS := {
-	"Hattie": {"skin": "8a5c40", "hair": "4a4040", "hair_style": "bun", "top": "5a2a34", "legs": "2a2628", "apron": "2a2628", "belly": 0.3, "tall": 1.0},
+	"Hattie": {"skin": "8a5c40", "hair": "6a6664", "hair_style": "updo", "top": "5a2a34", "legs": "2a2628", "apron": "2a2628", "belly": 0.3, "jowl": 0.5, "tall": 1.0},
 	"Amos": {"skin": "e0b090", "hair": "d8d4cc", "hair_style": "ring", "beard": "full", "top": "5a6a4a", "pat": 16, "legs": "4a4438", "belly": 0.7, "hat": "cap", "hat_c": "4a5a3a", "tall": 0.97},
-	"Chalky": {"skin": "c89070", "hair": "f0ece4", "hair_style": "short", "beard": "tache", "top": "2a4a6a", "legs": "2a2a34", "glasses": "2a2a2a", "tall": 1.02},
-	"Slim": {"skin": "7a5038", "hair": "1e1a1c", "hair_style": "short", "top": "6a4a7a", "legs": "2a2a30", "belly": 1.0, "tall": 1.08},
-	"Imogen": {"skin": "ecc8b4", "hair": "a83a3a", "hair_style": "long", "top": "8a1a2a", "legs": "1e1a20", "tie": "c8a040", "tall": 0.96},
+	"Chalky": {"skin": "c89070", "hair": "f0ece4", "hair_style": "messy", "beard": "tache", "top": "2a4a6a", "legs": "2a2a34", "glasses": "2a2a2a", "tall": 1.02},
+	"Slim": {"skin": "7a5038", "hair": "1e1a1c", "hair_style": "short", "top": "6a4a7a", "legs": "2a2a30", "belly": 1.0, "jowl": 1.0, "tall": 1.08},
+	"Imogen": {"skin": "ecc8b4", "hair": "a8361c", "hair_style": "waves", "top": "8a1a2a", "legs": "1e1a20", "tie": "c8a040", "tall": 0.96},
 	"Anton": {"skin": "e4bca4", "hair": "2a2426", "hair_style": "short", "beard": "tache", "top": "1c1a20", "legs": "1c1a20", "tie": "e8e4dc", "tall": 1.08},
-	"Cal": {"skin": "b8805c", "hair": "3a3230", "hair_style": "long", "top": "4a8a7a", "pat": 16, "legs": "4a4a5a", "tall": 1.0},
-	"Mrs. Crimm": {"skin": "e8c4b0", "hair": "c8c4d0", "hair_style": "bun", "dress": "a878a0", "pat": 4, "glasses": "c8a040", "apron": "f8f4ec", "belly": 0.3, "tall": 0.86}}
+	"Cal": {"skin": "b8805c", "hair": "221c1e", "hair_style": "waves", "top": "4a8a7a", "pat": 16, "legs": "4a4a5a", "tall": 1.0},
+	"Mrs. Crimm": {"skin": "e8c4b0", "hair": "c8c4d0", "hair_style": "bun", "dress": "a878a0", "pat": 4, "glasses": "c8a040", "apron": "f8f4ec", "belly": 0.3, "jowl": 0.4, "tall": 0.86}}
 const FACTS := ["Pool balls used to be made of elephant. People complained. Mostly the elephants.", "\"Last call\" is the most honest thing anybody says all night.", "In the first movie theaters they thought the train was going to come out. They were right to be ready.", "A motel's a motor and a hotel. That means a hotel's a MOTEL with no way out.",
 	"The green on a pool table is meant to be grass. It was croquet. It rained. They came inside, and they never went back.", "A maitre d' is a \"master of\". That's all it says. Master of what? He won't tell you.",
 	["@Hattie", "She can carry six glasses in one hand. I can carry one hat."], ["@Chalky", "He's called Chalky because of the chalk. I'd thought there'd be more to it. There isn't."], ["@Imogen", "She's seen every film a hundred times, and only ever the last ten minutes. She's all endings."], ["@Cal", "He says nobody's ever stolen a towel. He's STARTED to take it personally."], ["@Mrs. Crimm", "There's a doily under everything in here. I lifted one up. There was another one under it."]]

@@ -72,7 +72,7 @@ class Belt extends Mini:
 	var said := ""
 	var said_t := 0.0
 	var falls := 0 # it's more forgiving each time it's put him down
-	const LINES := {8: "\"That's eight. I'm in the ZONE. It's a small zone.\"", 14: "\"The coats are watching. They're IMPRESSED.\"", 20: "\"Is that me BREATHING? It sounds like a man with a plan.\""}
+	const LINES := {8: "\"That's eight. I'm in the zone. It's a small zone.\"", 14: "\"The coats are watching. They're impressed.\"", 20: "\"Is that me breathing? It sounds like a man with a plan.\""}
 
 	func begin() -> void: due = gap
 
@@ -94,7 +94,7 @@ class Belt extends Mini:
 			back = 0.45 # off the end, and on again. It costs him a few steps, not the day
 			steps = maxi(0, steps - 5)
 			Sound.play("thud")
-			_say("\"I've been put DOWN. Gently. By a MACHINE.\"")
+			_say("\"I've been put down. Gently. By a machine.\"")
 
 	func _say(t_: String) -> void:
 		said = t_

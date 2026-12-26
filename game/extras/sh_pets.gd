@@ -9,7 +9,7 @@ const INFO := {"name": "Fur The Time Being", "sign": "FUR THE TIME BEING", "wide
 	"quiet": "The fish need a minute. They've been chased around a castle.", "wants": "It's a tank. He's in there. He's behind the castle, and he's not coming out. I've never related to a fish before.",
 	"verbs": {"sh_tank": "Catch a fish for somebody", "sh_pen": "Name somebody", "sh_shy": "Look at the tank with nobody in it", "sh_book": "See who's been named", "lr_witness": "Talk to Witness"}}
 const NAMES := {"Marlow": "ffb878"}
-const LOOKS := {"Marlow": {"skin": "b07850", "hair": "3a2620", "hair_style": "short", "top": "e8803a", "legs": "5a5a48", "apron": "4a8a8a", "badge": true, "tall": 1.0}}
+const LOOKS := {"Marlow": {"skin": "b07850", "hair": "1e1a1c", "hair_style": "messy", "top": "e8803a", "legs": "5a5a48", "apron": "4a8a8a", "badge": true, "tall": 1.0}}
 const NEWS := {"sh_pt": {"when": ["card", 7], "in": "pudding", "thing": "sh_pt_door", "say": ["A pet shop", "Fur The Time Being. They're all behind glass, WATCHING people."], "c": "ffb878"}}
 const MEDALS := {"sh_names": ["What's In A Name", "Eight of them. They all went home with somebody. They all took the name.", "Name eight animals at Fur The Time Being."]}
 const FACTS := ["A guinea pig's not a pig, and it's not from Guinea. It's got the most successful cover story in the animal kingdom.", "Hamsters run five miles a night. They're not going nowhere. They're going the SAME PLACE, very thoroughly.",
@@ -186,7 +186,7 @@ class Scoop extends ShJob:
 		super(e)
 
 	func choose() -> void:
-		served(3 if at_ == it else 0, "\"That's HIM!\" $3." if at_ == it else ["\"He looks nice too. He's not the one.\"", "\"That's not him. That's his COUSIN.\"", "\"I'll take him. I'll never forget the other one.\""][n % 3], at_ == it)
+		served(3 if at_ == it else 0, "\"That's HIM!\" $3." if at_ == it else ["\"He looks nice too. He's not the one.\"", "\"That's not him. That's his cousin.\"", "\"I'll take him. I'll never forget the other one.\""][n % 3], at_ == it)
 
 	func one(c: Vector2, way: float, col: Color) -> void:
 		draw_set_transform(c, 0, Vector2(way, 1))

@@ -19,7 +19,7 @@ const DOORS := [
 		"Number one: four inches a night. I'm not to tell number two."],
 	["ld_t9", [["Number 10", "\"I can't come to the door! I'm ON something!\""], ["Norb", "What are you on?"], ["Number 10", "\"...A jack.\""], ["Norb", "A car jack? Under your house?"], ["Number 10", "\"It's only little pumps! Don't tell number nine!\""]],
 		"Number ten: she's got it up on a jack. I'm not to tell number nine."],
-	["ld_t11", [["Number 12", "\"We don't want any! ...What have you GOT?\""], ["Norb", "I've got a house that moves four inches a night."], ["Number 12", "\"Four? Is that all? We're doing FIVE.\""], ["Norb", "..."], ["Number 12", "\"...Forget I said five.\""], ["Number 12", "\"Don't tell thirteen.\""]],
+	["ld_t11", [["Number 12", "\"We don't want any! ...What have you got?\""], ["Norb", "I've got a house that moves four inches a night."], ["Number 12", "\"Four? Is that all? We're doing five.\""], ["Norb", "..."], ["Number 12", "\"...Forget I said five.\""], ["Number 12", "\"Don't tell thirteen.\""]],
 		"Number twelve: FIVE inches. I'm to forget she said it. I'm not to tell thirteen."],
 ]
 
@@ -114,7 +114,7 @@ static func _foot(s: Story) -> void:
 	Sound.play("creak", -4.0, 0.7)
 	await g.wait(0.7)
 	Sound.play("creak", -4.0, 0.6)
-	await g.talk([["Norb", "..."], ["Norb", "There's a HOUSE on my foot."], ["Number 5", "\"...Is somebody UNDER us?\""], ["Norb", "You're PARKED on me!"], ["Number 5", "\"We're not parked. We're not moving. We've never moved. Nobody's said anything about MOVING.\""], ["Norb", "..."], ["Norb", "I didn't SAY moving."], ["Number 5", "\"...\""]])
+	await g.talk([["Norb", "..."], ["Norb", "There's a HOUSE on my foot."], ["Number 5", "\"...Is somebody UNDER us?\""], ["Norb", "You're PARKED on me!"], ["Number 5", "\"We're not parked. We're not moving. We've never moved. Nobody's said anything about moving.\""], ["Norb", "..."], ["Norb", "I didn't SAY moving."], ["Number 5", "\"...\""]])
 	Sound.play("creak", -4.0, 0.8)
 	await g.wait(0.6)
 	await g.talk([["Norb", "It backed up."], ["Norb", "That's a getaway. That's the slowest GETAWAY I've ever seen."]])
@@ -161,7 +161,7 @@ static func _shade(s: Story) -> void:
 	await g.talk([[HER, "There."], ["Norb", "That's grass."], [HER, "It's ten to four, when it comes. It's off the steeple, over at the church. It lands right there. It's about so big."], ["Norb", "What does?"], [HER, "The shade."], ["Norb", "..."], ["Norb", "It says Shady Acres. On the sign."],
 		[HER, "And that's all of it. Thirteen homes, and one bit of shade. Nobody wants to be rude. So they've been sneaking up on it."], ["Norb", "At four inches a night?"], [HER, "It's called manners, hon."]]
 		+ ([["Norb", "It's snowing."], [HER, "It's not the heat, hon. It's the glare."]] if Seasons.white(p) else []))
-	await g.talk([["Norb", "So it isn't a getaway. It's a get-to."], ["Norb", "That's the least..."], [HER, "Stop. Don't move."], ["Norb", "WHAT? What is it?"], [HER, "Look down."], ["Norb", "..."], ["Norb", "That's my shadow."], [HER, "Look at the SIZE of it."], ["Number 1", "\"Is that SHADE?\""], ["Number 12", "\"How MUCH?\""]])
+	await g.talk([["Norb", "So it isn't a getaway. It's a get-to."], ["Norb", "That's the least..."], [HER, "Stop. Don't move."], ["Norb", "WHAT? What is it?"], [HER, "Look down."], ["Norb", "..."], ["Norb", "That's my shadow."], [HER, "Look at the SIZE of it."], ["Number 1", "\"Is that shade?\""], ["Number 12", "\"How much?\""]])
 	var i := await g.ask(["Hold very still", "Hold the coat OPEN"])
 	g.hush()
 	await g.talk([["Number 10", "\"I'm coming DOWN!\""]] if i == 0 else [["Norb", "It opens."], [HER, "Oh, it opens."]])

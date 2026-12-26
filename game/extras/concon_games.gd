@@ -27,58 +27,20 @@ static func by(gentle: float, regular: float) -> float:
 	return Settings.call("by", gentle, regular) if Settings.has_method("by") else gentle if Settings.easy else regular
 
 
-## A head and shoulders in a crowd. `hat` is "", "fedora", "wings", "cone", "horns" or "helmet".
+## Somebody in a crowd, by their colors. `hat` is "", "fedora", "wings", "cone", "horns", "helmet" or "curlers". Somebody he knows goes by name: Dolls.draw.
 static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: Color, hat := "", face := 1.0) -> void:
-	m.draw_set_transform(at, 0.0, Vector2(k, k))
 	if hat == "wings":
+		m.draw_set_transform(at, 0.0, Vector2(k, k))
 		for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 16, -78), Vector2(z * 74, -128), Vector2(z * 84, -70), Vector2(z * 62, -50), Vector2(z * 58, -24), Vector2(z * 18, -40)]), Color("d8dcf0"))
-	for z: float in [-1.0, 1.0]: m.draw_line(Vector2(z * 11, 0), Vector2(z * 10, -40), Color("33343e"), 15)
-	m.draw_colored_polygon(PackedVector2Array([Vector2(-27, -36), Vector2(-24, -88), Vector2(24, -88), Vector2(27, -36)]), top)
-	for z: float in [-1.0, 1.0]: m.draw_line(Vector2(z * 24, -82), Vector2(z * 30, -46), top.darkened(0.16), 11)
-	m.draw_circle(Vector2(0, -108), 21, skin)
-	m.draw_circle(Vector2(-5 * face, -117), 19, hair)
-	m.draw_circle(Vector2(6 * face, -106), 17, skin)
-	for z: float in [-5.0, 6.0]: m.draw_circle(Vector2(8 * face + z, -109), 2.6, Color("1c1a1c"))
-	m.draw_line(Vector2(4 * face, -98), Vector2(14 * face, -98), Color("7a3a36"), 2.5)
-	match hat:
-		"fedora":
-			m.draw_rect(Rect2(-32, -124, 64, 6), Color("16161a"))
-			m.draw_rect(Rect2(-19, -146, 38, 23), Color("222228"))
-			m.draw_rect(Rect2(-19, -130, 38, 6), Color("6a2f36"))
-		"cone": m.draw_colored_polygon(PackedVector2Array([Vector2(-20, -122), Vector2(0, -172), Vector2(20, -122)]), Color("ff7a2a"))
-		"curlers": # Mom's
-			for i in 5:
-				var q := Vector2(-5 * face, -115) + Vector2.from_angle(PI + 0.2 + i * 0.66) * 20.0
-				m.draw_circle(q, 7.5, Color("e88aa8") if i % 2 else Color("8ac0d8"))
-				m.draw_circle(q, 3, Color("a86080") if i % 2 else Color("5a8aa0"))
-		"horns":
-			for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 8, -126), Vector2(z * 32, -158), Vector2(z * 21, -120)]), Color("e8e0c8"))
-		"helmet":
-			m.draw_circle(Vector2(0, -110), 27, Color(0.7, 0.85, 1.0, 0.35))
-			m.draw_arc(Vector2(0, -110), 27, 0, TAU, 24, Color("e8e8f0"), 4)
-	m.draw_set_transform(Vector2.ZERO)
+		m.draw_set_transform(Vector2.ZERO)
+	var look := Dolls.stranger(top, skin, hair, {"fedora": "fedora", "cone": "cone", "horns": "viking", "helmet": "bowl"}.get(hat, ""))
+	if hat == "curlers": look = Cast.look("Mom") # she's the only one who'd go out in them
+	Dolls.draw(m, look, at, k, {"face": signf(face)})
 
 
 ## Him, from the side, with his ponytail.
 static func norb(m: Mini, at: Vector2, k: float, face := 1.0, hat := true, turn := 0.0) -> void:
-	m.draw_set_transform(at, turn, Vector2(k, k))
-	for z: float in [-1.0, 1.0]:
-		m.draw_line(Vector2(z * 12, -6), Vector2(z * 11, -40), SKIN, 14)
-		m.draw_rect(Rect2(z * 12 - 9, -14, 18, 12), Color("e8e4d8"))
-	m.draw_colored_polygon(PackedVector2Array([Vector2(-34, -24), Vector2(-27, -90), Vector2(27, -90), Vector2(34, -24)]), COAT)
-	m.draw_colored_polygon(PackedVector2Array([Vector2(8 * face, -26), Vector2(6 * face, -88), Vector2(26 * face, -84), Vector2(27 * face, -28)]), Color("46505c"))
-	m.draw_line(Vector2(-14 * face, -106), Vector2(-25 * face, -74), HAIR, 9)
-	m.draw_circle(Vector2(0, -109), 22, SKIN)
-	m.draw_arc(Vector2(0, -104), 19, 0.25, PI - 0.25, 14, HAIR, 8)
-	for z: float in [-6.0, 7.0]:
-		m.draw_arc(Vector2(7 * face + z, -110), 6, 0, TAU, 12, Color("20202a"), 2.5)
-		m.draw_circle(Vector2(8 * face + z, -110), 2.2, Color("1c1a1c"))
-	if hat and not Worn.on(m, Vector2(0, -120), 66):
-		m.draw_rect(Rect2(-33, -126, 66, 6), Color("16161a"))
-		m.draw_rect(Rect2(-20, -146, 40, 21), Color("26262e"))
-		m.draw_rect(Rect2(-20, -132, 40, 6), Color("4a2a5a"))
-	elif not hat: m.draw_arc(Vector2(0, -109), 20, PI + 0.5, TAU - 0.5, 12, HAIR, 7)
-	m.draw_set_transform(Vector2.ZERO)
+	Dolls.draw(m, Dolls.him() if hat else Dolls.him().merged({"hat": ""}, true), at, k, {"face": signf(face), "tip": turn})
 
 
 static func bubble(m: Mini, at: Vector2, w: String, c: Color, px := 21) -> void:
@@ -699,7 +661,7 @@ class Aisle extends Mini:
 			"conga":
 				for i in 6: ConGames.body(self, p + Vector2((i - 2.5) * 38, -absf(sin(t * 6.0 + i)) * 6), 0.4, Color(Line.TOPS[i]), Color("e0b090"), Color("5a3a24"), Line.HATS[(i * 3 + 1) % 8] if i % 2 else "horns", f)
 			"knight":
-				ConGames.body(self, p, 0.46, Color("a8b0b8"), Color("a8b0b8"), Color("8a929a"), "", f); draw_line(p + Vector2(f * 14, -26), p + Vector2(f * 52, -44), Color("d8dce0"), 6)
+				Dolls.draw(self, "A Knight", p, 0.4, {"face": f}); draw_line(p + Vector2(f * 14, -26), p + Vector2(f * 52, -44), Color("d8dce0"), 6)
 			"photo":
 				ConGames.body(self, p + Vector2(-48, 0), 0.4, Color("3a3a42"), Color("c88a68"), Color("2a2420"), "", 1.0)
 				ConGames.body(self, p + Vector2(48, 0), 0.42, Color("d85a4a"), SKIN, Color("e86aa0"), "helmet", -1.0)

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.69.1"
+const VERSION := "0.70.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -58,6 +58,7 @@ static func norb_look() -> Dictionary:
 	if l.hat == "fedora" and G.looks.get("pick", "") != "":
 		l.hat = G.looks.pick
 	if G.flags.has("lt_bald"): l.hat = ""
+	if G.looks.get("stalks", "") != "": l.stalks = true # over the hat. He isn't taking the hat off
 	if G.place == "museum": # so nobody sees him
 		l.merge({"top": "1a1a20", "coat": "16161c", "legs": "1a1a20", "shorts": false, "print": "1a1a20"}, true)
 	if Dreams.on != "": # as he went to bed
@@ -1115,10 +1116,15 @@ func clue(id: String) -> void:
 		return
 	G.clues.append(id)
 	Sound.play("clue")
+	stage.lean_in()
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
+var _shown: Node3D # what a scene pointed the picture at
 var _left_from := Vector3.ZERO # where he was when a scene let go of him and the picture was still on something else
+
+
+func _flat(v: Vector3) -> float: return Vector2(v.x, v.z).length()
 
 
 func cam(what: Variant, zoom := 0.0) -> void:
@@ -1131,6 +1137,8 @@ func cam(what: Variant, zoom := 0.0) -> void:
 		stage.watch = n
 	else:
 		stage.watch = what
+	_shown = stage.watch
+	if norb: _left_from = norb.position
 	if zoom > 0.0:
 		stage.want_zoom = zoom
 
@@ -1518,8 +1526,8 @@ func _process(dt: float) -> void:
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
-	if tied() or stage.watch == null: _left_from = norb.position
-	elif ((norb.position - _left_from) * Vector3(1, 0, 1)).length() > 5.0: # a scene's over and never gave the picture back: it comes along with him anyway
+	if tied() or stage.watch == null or stage.watch != _shown: _left_from = norb.position
+	elif story._doing == "" and free_for > 0.6 and (_flat(norb.position - _left_from) > 5.0 or _flat(norb.position - stage.watch.global_position) > 6.0): # a scene's over and never gave the picture back: it comes along with him anyway
 		if robot: push_error("ROBOT FAILED: the picture stayed behind, at %s in %s" % [story.now.get("id", "?"), place.key])
 		cam_back()
 	if not tied():
@@ -1564,6 +1572,7 @@ func _process(dt: float) -> void:
 	_reach(dt)
 	if norb == null or place == null: return
 	_moods(dt)
+	ui.walked = ui.walked + dt if norb.speed > 0.3 and not tied() else minf(ui.walked + dt, 0.0)
 	var eye := stage.watch
 	var to := (eye.global_position if eye and is_instance_valid(eye) else norb.position) + Vector3(0, 0.8, 0)
 	if not (eye and is_instance_valid(eye)):
@@ -1907,7 +1916,7 @@ func _moods(dt: float) -> void:
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5
-	ui.show_moods(Moods.corner(self, 0.5) if busy == 0 else [])
+	ui.show_moods(Moods.corner(self, 0.5) if busy == 0 and not Moods.held(self) else [])
 
 
 # ================================================================ buttons

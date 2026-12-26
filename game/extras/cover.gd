@@ -358,7 +358,7 @@ func _lesson() -> void:
 	await talk([["Norb", ["You say \"fine\".", "You say, \"Compared to WHAT?\"", "You start with the knee. Then the other knee. You go up."][a]], ["Mrs. Hendershot", "%s It's \"fine\", dears. It's always \"fine\"." % ["He's right." if a == 0 else "No."]],
 		["Regular Steve", "BUT WHAT IF I AM NOT?"], ["Mrs. Hendershot", "Then it's \"can't complain\"."], ["Norb", "WHAT? You can't complain? Since when?"], ["Regular Steve", "QUESTION TWO. HE SAYS \"SOME WEATHER WE'RE HAVING\"."]])
 	var b := await pick("cu_q2", ["\"Sure is.\"", "\"WHO'S having it?\"", "\"It's made in a building in Dayton.\""])
-	await talk([["Norb", ["\"Sure is.\" And then you both look up.", "\"WHO'S having it? You? Is it YOURS?\"", "It IS made in a building in Dayton."][b]], ["Mrs. Hendershot", ["That's very good, Norbert.", "It's \"sure is\". And then you look up.", "It's \"sure is\". Nobody wants to hear about Dayton."][b]],
+	await talk([["Norb", ["\"Sure is.\" And then you both look up.", "\"WHO'S having it? You? Is it yours?\"", "It IS made in a building in Dayton."][b]], ["Mrs. Hendershot", ["That's very good, Norbert.", "It's \"sure is\". And then you look up.", "It's \"sure is\". Nobody wants to hear about Dayton."][b]],
 		["Norb", "...Is THAT how you do it? You just... Agree with them? And then it's over?"], ["Mrs. Hendershot", "That's all it is, dear. That's the whole thing."], ["Norb", "I've been doing it wrong for THIRTY FOUR YEARS."],
 		["Regular Steve", "\"FINE.\" \"SURE IS.\" \"AND YOURSELF.\""], ["Regular Steve", "NORBERT. WE ARE BOTH LEARNING SO MUCH."]])
 	s.done("cu_j_steve")

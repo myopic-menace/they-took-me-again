@@ -116,7 +116,7 @@ class Picks extends ShJob:
 	const HATE := {"funny": "I don't care for comedies. I had one once.", "scary": "Nothing scary. I live alone.", "sad": "Nothing sad. It's my birthday.", "romance": "No love stuff. I've just signed the papers.", "loud": "Nothing noisy. The baby's asleep.", "quiet": "Not a quiet one. I'll hear the clock.",
 		"animals": "No animals. I worry about them.", "food": "No food. I'm on a diet.", "boats": "Nothing at sea. I get sick.", "cars": "No cars. I drive a bus all day.", "long": "And not a long one. I've got a roast in the oven."}
 	const PEOPLE := ["A man in slippers", "A woman with a roast in the oven", "A grandmother, and her cane", "Two sisters who can't agree", "A man who's had a week", "A babysitter", "A trucker", "A very polite teenager", "A man with one hour to live his life", "Somebody on a first date"]
-	const GOOD := ["\"That's the ONE. How did you know?\"", "\"Oh, this looks just like my LIFE.\"", "\"You should have your own shelf.\""]
+	const GOOD := ["\"That's the one. How did you know?\"", "\"Oh, this looks just like my life.\"", "\"You should have your own shelf.\""]
 	const FAIR := ["\"Hm. It's nearly it.\"", "\"I'll watch the parts I like.\""]
 	const POOR := ["\"Did you listen to ANY of that?\"", "\"My husband's going to blame me for this.\"", "\"I'll put it back myself.\""]
 	var them: Array = []

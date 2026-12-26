@@ -12,7 +12,7 @@ extends RefCounted
 
 const KEEPS := ["tabledays"]
 const NAMES := {"Lloyd": "c8b890"}
-const LOOKS := {"Lloyd": {"skin": "d8a888", "hair": "d8d4cc", "hair_style": "ring", "beard": "tache", "top": "8a9a6a", "legs": "6a5a44", "belly": 0.35, "tall": 0.93, "glasses": "4a4a4a"}}
+const LOOKS := {"Lloyd": {"skin": "d8a888", "hair": "d8d4cc", "hair_style": "tufts", "beard": "tache", "top": "8a9a6a", "legs": "6a5a44", "belly": 0.35, "tall": 0.93, "glasses": "4a4a4a"}}
 const MEDALS := {"td_table": ["Trusted With The Table", "There's a knack to the legs. I'm not at liberty to DISCUSS it.", "See what the folding table's for on fourteen different days."]}
 const FACTS := ["A folding table's got four legs and one opinion. It's always about your thumb.", "The card table was invented so that people could sit down and lie to each other at the right height.",
 	["@Lloyd", "A trestle's not a table, Lloyd. It's two horses and a rumor."], "Every town's got one good folding table. If yours hasn't, it's yours. You've GOT it.",
@@ -23,7 +23,7 @@ const LAST := "bday" # this one's kept for when he's been to the others
 const DAYS := {
 	"yard": {"name": "THE YARD SALE", "pad": "It's the YARD SALE today.", "sign": "YARD SALE", "prop": "junk",
 		"hi": [["Lloyd", "Everything's a dollar."], ["Norb", "How much is the table?"], ["Lloyd", "The table's not for sale. The table's never for sale. Step back a little."]],
-		"ask": ["The box marked \"CABLES\"", "The lamp", "\"I'm only LOOKING.\""],
+		"ask": ["The box marked \"CABLES\"", "The lamp", "\"I'm only looking.\""],
 		"out": [[[["Norb", "This one goes to something. They ALL go to something."], ["Lloyd", "To what?"], ["Norb", "That's what the box is for."]], -1, 1], [[["Norb", "Hold on. That's MY lamp."], ["Lloyd", "Your mother brought it down this morning."], ["Norb", "...I'll give you a dollar for it."], ["Lloyd", "She said you would. She's left you the dollar."]], 0, 0], [[["Lloyd", "Looking's fine. Most of it's been looked at since eight."], ["Norb", "And nobody's bought the waffle iron?"], ["Lloyd", "It's got a waffle in it."]], 0, 0]],
 		"twice": "It's down to the waffle iron, and a man who's thinking about it.",
 		"folk": {"Mrs. Hendershot": [["Mrs. Hendershot", "There's a yard sale. I've been past it four times, dear. I haven't bought anything."], ["Norb", "Then why go past it?"], ["Mrs. Hendershot", "To see whose it all was."]], "Kiran": [["Kiran", "Somebody's selling a VCR over there for a dollar, man."], ["Norb", "Does it work?"], ["Kiran", "I sold it to them. So, no."]], "Dot": [["Dot", "I bought back my own ashtray this morning, hon."]]},
@@ -37,7 +37,7 @@ const DAYS := {
 		"mom": [["Norb", "They asked me to judge the hats."], ["Mom", "Oh, Norbert. Who won?"], ["Norb", "Hats did, Mother. HATS won."]]},
 	"birds": {"name": "THE BIRD COUNT", "pad": "They're counting BIRDS today. They'll need me.", "sign": "BIRDS", "prop": "birds",
 		"hi": [["Lloyd", "It's the bird count. I've got eleven so far."], ["Norb", "Eleven what?"], ["Lloyd", "Birds."]],
-		"ask": ["\"There's one behind you.\"", "\"Did you count the one counting US?\"", "\"Those aren't all BIRDS.\""],
+		"ask": ["\"There's one behind you.\"", "\"Did you count the one counting US?\"", "\"Those aren't all birds.\""],
 		"out": [[[["Lloyd", "Twelve."], ["Norb", "It's gone behind you again."], ["Lloyd", "I'm not falling for that. ...Thirteen."]], 0, 1], [[["Norb", "On the wire. It's got its head on one side. It's doing us in pairs."], ["Lloyd", "How many has it got?"], ["Norb", "It keeps losing its place at my hat."]], 0, 1], [[["Lloyd", "I've got a column for that."], ["Norb", "You've got a column?"], ["Lloyd", "\"Other.\" It's mostly hats, on a windy day."]], 0, 0]],
 		"twice": "He's at thirty one. Some of them have been around twice.",
 		"folk": {"Regular Steve": [["Regular Steve", "I WAS COUNTED THIS MORNING. I WAS STANDING IN A TREE."], ["Norb", "What as?"], ["Regular Steve", "\"LARGE.\""]], "Gus": [["Gus", "They're counting birds."], ["Norb", "How many have YOU got?"], ["Gus", "Enough."]], "Mrs. Hendershot": [["Mrs. Hendershot", "They never ask me about the birds, Norbert. I've got them by name."]]},
@@ -58,7 +58,7 @@ const DAYS := {
 		"mom": [["Norb", "They took the town photo. I was careful."], ["Mom", "Did you smile?"], ["Norb", "I was careful about THAT, too."]]},
 	"cuff": {"name": "HEALTH DAY", "pad": "It's HEALTH DAY. They've got a machine.", "sign": "HEALTH", "prop": "cuff",
 		"hi": [["Lloyd", "Arm in there. It gives you a hug, and then it gives you a number."], ["Norb", "And who gets the number?"], ["Lloyd", "You do. I can't read it without my other glasses."]],
-		"ask": ["Put my arm in", "\"I'll do YOURS.\"", "\"My heart's CLASSIFIED.\""],
+		"ask": ["Put my arm in", "\"I'll do yours.\"", "\"My heart's classified.\""],
 		"out": [[[["Norb", "It's got hold of me. It's thinking. ...It's let go."], ["Lloyd", "What's it say?"], ["Norb", "\"NORMAL.\" ...I've never been called that before."]], 0, 1], [[["Lloyd", "Nobody's ever offered."], ["Norb", "One twenty over eighty."], ["Lloyd", "Is that good?"], ["Norb", "It's textbook. I'd hide it."]], 0, 1], [[["Lloyd", "Suit yourself. There's a sticker either way."], ["Norb", "...What's on the sticker?"], ["Lloyd", "It's a heart with sneakers on."]], 0, 0]],
 		"twice": "I've had my hug. I'm not going to get greedy.",
 		"folk": {"Wanda": [["Wanda", "It said I should sit down more, sugar."], ["Norb", "What did you say?"], ["Wanda", "I said, \"With who watching the grill?\""]], "Sheriff Buckley": [["Sheriff Buckley", "They took my pressure. The fella went and got another fella."]], "Kiran": [["Kiran", "It says I've got the heart of an eighteen year old, man."], ["Norb", "Does he know?"]]},
@@ -100,14 +100,14 @@ const DAYS := {
 		"mom": [["Norb", "The town asked me what I think."], ["Mom", "Oh, those poor people."], ["Norb", "I was BRIEF, Mother."]]},
 	"drill": {"name": "THE DRILL", "pad": "It's the emergency drill. For ONCE they're taking it seriously.", "sign": "FLOOD", "prop": "drill",
 		"hi": [["Lloyd", "Pretend it's a flood. What do you do?"], ["Norb", "Where's the water coming from?"], ["Lloyd", "It's pretend."], ["Norb", "That's what they'll say."]],
-		"ask": ["Go UP", "Go DOWN, to the basement", "\"I'd save the TABLE.\""],
+		"ask": ["Go UP", "Go DOWN, to the basement", "\"I'd save the table.\""],
 		"out": [[[["Norb", "I'm on the curb. I'm as high as I can go."], ["Lloyd", "That's a pass. That's a good four inches."]], 2, 1], [[["Lloyd", "In a flood."], ["Norb", "It's got a door."], ["Lloyd", "You've drowned, son. Take a leaflet."]], 0, 0], [[["Lloyd", "..."], ["Lloyd", "You'd do that?"], ["Norb", "It FLOATS, Lloyd. We'd both be on it."], ["Lloyd", "Nobody's ever said that. Seventeen years of drills."]], 2, 1]],
 		"twice": "The flood's over. Everybody was very BRAVE about it.",
 		"folk": {"Sheriff Buckley": [["Sheriff Buckley", "It's only a drill, Norbert."], ["Norb", "And how would we know?"], ["Sheriff Buckley", "...My shoes are dry."]], "Dot": [["Dot", "I got under the counter, like it says. There was a very nice man already there."]], "Kiran": [["Kiran", "I saved the batteries, man. In the drill. I carried them all out, and then I carried them all back."]]},
 		"mom": [["Norb", "There was a flood drill."], ["Mom", "I did mine, hon. I stood on the third stair and I thought about it."]]},
 	"none": {"name": "NOBODY'S DAY", "pad": "Nobody's got the TABLE today. It's just standing there.", "sign": "", "prop": "",
 		"hi": [["Norb", "What's it for today?"], ["Lloyd", "Nothing. Nobody booked it."], ["Norb", "So why did you bring it out?"], ["Lloyd", "Well. In case."]],
-		"ask": ["Stand here with him for a bit", "\"I could use a TABLE.\"", "\"I'll let you get on.\""],
+		"ask": ["Stand here with him for a bit", "\"I could use a table.\"", "\"I'll let you get on.\""],
 		"out": [[[["Norb", "..."], ["Lloyd", "..."], ["Lloyd", "That's a nice cloud."], ["Norb", "...Yes. I'm not even going to LOOK into it."]], 0, 1], [[["Lloyd", "What for?"], ["Norb", "I'd put my elbows on it. I'd point at things on a map."], ["Lloyd", "I'll put you down for a Thursday."]], 0, 1], [[["Lloyd", "Right you are."], ["Norb", "...That IS a good table, Lloyd."], ["Lloyd", "It's the hinge."]], 0, 0]],
 		"twice": "There's a leaf on it. He's let it stay.",
 		"folk": {"Wanda": [["Wanda", "Nobody took the table today. I sent him over a coffee."]], "Mrs. Hendershot": [["Mrs. Hendershot", "He's just standing there with it, Norbert. I've written \"table\", and I've looked at it for some time."]], "Mom": [["Mom", "Is Lloyd out there by himself, hon? Go and say hello. You're good at standing next to people."]]},

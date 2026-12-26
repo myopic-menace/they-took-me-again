@@ -10,7 +10,7 @@ const INFO := {"name": "Paws & Effect", "sign": "PAWS & EFFECT", "wide": 6.6, "w
 	"quiet": "That's everybody, for now. They've all gone home to be told they were brave.",
 	"verbs": {"sv_table": "Hold somebody still", "sv_scale": "Get on the scale", "sv_vtwait": "See who's waiting", "sv_vtposter": "Read the poster"}}
 const NAMES := {"Dr. Pawlowski": "b8e08a"}
-const LOOKS := {"Dr. Pawlowski": {"skin": "e0b090", "hair": "d8d0c0", "hair_style": "pony", "top": "6ab0a0", "legs": "4a6a70", "belly": 0.3, "tall": 1.08}}
+const LOOKS := {"Dr. Pawlowski": {"skin": "e0b090", "hair": "c4b8a0", "hair_style": "tail", "top": "6ab0a0", "legs": "4a6a70", "belly": 0.3, "tall": 1.08}}
 const NEWS := {"sv_vt": {"when": ["card", 14], "in": "pudding", "thing": "sv_vt_door", "say": ["A vet", "Paws & Effect. They need somebody the animals will trust. I've got one of those faces."], "c": "b8e08a"}}
 const FACTS := ["A dog gets a cone so that he can't make it worse. I just get told. I'd sooner have the cone.", "A goat's eyes are sideways. So it can see you coming, and going, and THINKING about it.", "Goats get lonely. It's been measured. They won't say with what.",
 	["@Dr. Pawlowski", "Her name's Pawlowski, and she's a vet. She says she never noticed. Nobody never notices."], ["@Dr. Pawlowski", "She's been bitten by nine kinds of animal, and one kind of parent."]]

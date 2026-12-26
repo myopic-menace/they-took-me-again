@@ -37,12 +37,12 @@ const GROUND := {"hall": ["city_hall", 5], "hosp": ["hospital", 11], "court": ["
 	"water": ["water", 8], "power": ["power", 9], "elem": ["elementary", 13], "high": ["high", 9]}
 const NAMES := {"Roberta": "e8b878", "Nurse Ginny": "8ad8d0", "Virgil": "e8907a", "Lucille": "a8d878", "Morty": "a8b8e8", "Alma": "e8a8d0"}
 const LOOKS := {
-	"Roberta": {"skin": "7a5038", "hair": "4a4448", "hair_style": "bun", "top": "8a5a3a", "pat": 4, "legs": "3a3634", "glasses": "c8a040", "tie": "e8dcc0", "tall": 0.95, "belly": 0.4},
-	"Nurse Ginny": {"skin": "e0ac90", "hair": "b86a3a", "hair_style": "bun", "dress": "5a9a9a", "badge": true, "tall": 0.97},
-	"Virgil": {"skin": "c89070", "hair": "c8c4bc", "hair_style": "ring", "beard": "tache", "top": "8a3a34", "legs": "2a2c38", "tie": "2a2c38", "belly": 0.6, "hat": "cap", "hat_c": "8a3a34", "tall": 1.0},
-	"Lucille": {"skin": "8a5c40", "hair": "2a2224", "hair_style": "pony", "top": "4a8a6a", "print": "ffe08a", "legs": "3a4a6a", "shoes": "f0f0f0", "tall": 0.96},
-	"Morty": {"skin": "e6c0a6", "hair": "e0dcd6", "hair_style": "ring", "top": "5a6a9a", "pat": 16, "legs": "8a7a5a", "glasses": "3a3a44", "belly": 0.5, "tall": 0.93},
-	"Alma": {"skin": "c89a78", "hair": "e8e4e8", "hair_style": "curlers", "dress": "a85a8a", "pat": 4, "glasses": "e8c84a", "tall": 0.88}}
+	"Roberta": {"skin": "7a5038", "hair": "4a4448", "hair_style": "updo", "top": "8a5a3a", "pat": 4, "legs": "3a3634", "glasses": "c8a040", "tie": "e8dcc0", "jowl": 0.5, "tall": 0.95, "belly": 0.4},
+	"Nurse Ginny": {"skin": "e0ac90", "hair": "8a4426", "hair_style": "updo", "dress": "5a9a9a", "badge": true, "tall": 0.97},
+	"Virgil": {"skin": "c89070", "hair": "c8c4bc", "hair_style": "tufts", "beard": "tache", "top": "8a3a34", "legs": "2a2c38", "tie": "2a2c38", "belly": 0.6, "hat": "cap", "hat_c": "8a3a34", "jowl": 0.7, "tall": 1.0},
+	"Lucille": {"skin": "a86a48", "hair": "1e1a1e", "hair_style": "tail", "top": "4a8a6a", "print": "ffe08a", "legs": "3a4a6a", "shoes": "f0f0f0", "tall": 0.96},
+	"Morty": {"skin": "e6c0a6", "hair": "e0dcd6", "hair_style": "tufts", "top": "5a6a9a", "pat": 16, "legs": "8a7a5a", "glasses": "3a3a44", "belly": 0.5, "jowl": 0.8, "tall": 0.93},
+	"Alma": {"skin": "c89a78", "hair": "e8e4e8", "hair_style": "curlers", "dress": "a85a8a", "pat": 4, "glasses": "e8c84a", "jowl": 0.6, "tall": 0.88}}
 
 const TALK := {
 	"Roberta": [

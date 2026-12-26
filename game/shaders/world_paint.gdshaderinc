@@ -11,6 +11,12 @@ void vertex() {
 		if (in_ > 0.96 && COLOR.a > 0.15) VERTEX = vec3(0.0, 1.0, 0.0); // the last of it's come down: it's folded up inside the trunk
 	}
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if ((k == 20 || k == 22) && world_at.y < 500.0) { // there's a wind in the trees and the bushes, and it comes and goes
+		float gust = 0.55 + 0.45 * sin(TIME * 0.7 + MODEL_MATRIX[3].x * 0.12);
+		vec3 by = vec3(sin(TIME * 1.9 + own * 6.0 + VERTEX.y), 0.35 * sin(TIME * 2.6 + VERTEX.x * 3.0), 0.6 * cos(TIME * 1.6 + own * 6.0)) * 0.125 * gust * smoothstep(0.5, 3.0, world_at.y);
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(by, 0.0)).xyz;
+		world_at += by;
+	}
 	world_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
@@ -32,10 +38,11 @@ void fragment() {
 		float lie = smoothstep(0.42, 0.62, up + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		if (kind == 7) { // roads get driven on
 			float rut = smoothstep(0.18, 0.4, abs(fract(over * 0.5 + 0.25) - 0.5));
-			lie *= 0.35 + 0.6 * rut * (0.7 + 0.3 * hash(floor(world_at.xz * 1.5)));
+			lie *= 0.10 + 0.50 * rut * (0.6 + 0.4 * hash(floor(world_at.xz * 1.5)));
 		}
-		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= trodden(); // so that he can see where the paths go
+		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= trodden() * 0.55; // so that he can see where the paths go
 		vec3 white = mix(vec3(0.62, 0.70, 0.86), vec3(0.41, 0.48, 0.60), turf.w) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
+		if (kind == 6) white *= 1.12; // nobody's been on the lawn
 		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * snow) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, kind);

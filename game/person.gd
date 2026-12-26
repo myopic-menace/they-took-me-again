@@ -21,6 +21,10 @@ var crank := 0.0 # on a bicycle (extras/bike.gd): how far round the pedals are
 var stood := 0.0 # and how far up off the seat he is
 var who := ""
 var tall := 1.0
+## For somebody who's being drawn in a small game (dolls.gd), and does what the game says and not what his pose does.
+var lids := -1.0 # how far open his eyes are, 0 to 1. Below 0 they're his own business
+var lift := -1.0 # how far up and out his arms are, 0 to 1
+var nod := 0.0 # how far his chin's gone down
 
 var _t := randf() * 10.0
 var _hips: Node3D
@@ -45,11 +49,15 @@ static func make(name_: String, l: Dictionary) -> Person:
 	var p := Person.new()
 	p.who = name_
 	p.look = l
-	p.alien = l.get("alien", false)
+	p.alien = blob(l)
 	p.tall = l.get("tall", 1.0)
 	p.name = name_.validate_node_name()
 	p._build()
 	return p
+
+
+## The ones without a neck or a waist. The others from up there ("head": "grey", "guard" or "human") are built like everybody else, from the neck down.
+static func blob(l: Dictionary) -> bool: return l.get("alien", false) and not l.has("head")
 
 
 ## Makes the shapes of somebody who looks like that, for when they turn up.
@@ -188,6 +196,7 @@ func _build_human() -> void:
 	var shorts: bool = look.get("shorts", false)
 	var dress: bool = look.has("dress")
 	var pat: int = look.get("pat", 15)
+	var afar: bool = look.get("head", "") in ["grey", "guard"]
 	_hip_y = 0.78
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
 		m.soft(Vector3(0, 0.02, 0), Vector3(0.36 + belly * 0.12, 0.22, 0.24 + belly * 0.1), 0.1, _c("dress", "5a6a7a") if dress else pants, 15)
@@ -222,10 +231,15 @@ func _build_human() -> void:
 			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
 			_drape(m, Vector2(0, 0.33), Vector2(0.06, 0.32), _c("tie", "a83a32"), 0, 0.018)
+		if look.has("lanyard"):
+			for x: float in [-1.0, 1.0]: _drape(m, Vector2(x * 0.075, 0.38), Vector2(0.02, 0.24), _c("lanyard", "e8c84a"), 0, 0.022)
+			_drape(m, Vector2(0, 0.17), Vector2(0.11, 0.13), Color("f0ece0"), 0, 0.03)
+			_drape(m, Vector2(0, 0.185), Vector2(0.06, 0.06), skin.darkened(0.2), 0, 0.036)
 		if look.has("straps"):
 			for x: float in [-0.12, 0.12]:
 				_drape(m, Vector2(x, 0.3), Vector2(0.05, 0.42), _c("straps", "3a4a6a")))
-	_head = _part(_torso, Vector3(0, 0.58, 0), func(m: Kit.Mesher) -> void:
+	if afar: _head_from_afar(skin, hair)
+	else: _head = _part(_torso, Vector3(0, 0.58, 0), func(m: Kit.Mesher) -> void:
 		var jowl: float = look.get("jowl", 0.0)
 		m.cyl(Vector3(0, -0.08, 0), 0.075 + jowl * 0.03, 0.07, 0.12, skin)
 		m.soft(Vector3(0, 0.15, 0.01), Vector3(0.27 + jowl * 0.04, 0.31, 0.28), 0.12, skin)
@@ -248,7 +262,11 @@ func _build_human() -> void:
 			"stubble":
 				m.ball(Vector3(0, 0.05, 0.035), Vector3(0.137, 0.09, 0.115), skin.lerp(hair, 0.35))
 			"tache":
-				m.soft(Vector3(0, 0.095, 0.16), Vector3(0.17, 0.045, 0.04), 0.02, hair)
+				m.soft(Vector3(0, 0.095, 0.16), Vector3(0.19, 0.055, 0.045), 0.022, hair)
+				for x: float in [-0.085, 0.085]: m.ball(Vector3(x, 0.08, 0.15), Vector3(0.025, 0.03, 0.025), hair, 0, 0, 4, 6)
+		if look.has("ears"): # they came with the costume, or they didn't
+			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.13, 0.14, 0), Vector3(x * 0.27, 0.23, -0.04), 0.04, skin, 0, 0, 7, 0.006)
+		if look.has("third"): m.ball(Vector3(0, 0.265, 0.137), Vector3(0.03, 0.027, 0.016), Color("f0d878"), 0, 0.06, 5, 9).ball(Vector3(0, 0.265, 0.151), Vector3(0.012, 0.015, 0.007), Color("1a1618"), 0, 0, 4, 6)
 		match look.get("hair_style", "short"):
 			"short":
 				m.ball(Vector3(0, 0.24, -0.025), Vector3(0.15, 0.1, 0.15), hair)
@@ -268,9 +286,41 @@ func _build_human() -> void:
 					var y := 0.3 if i < 6 else 0.35
 					var r := 0.12 if i < 6 else 0.05
 					m.at(Vector3(cos(a) * r, y, sin(a) * r - 0.03), Vector3(0, -rad_to_deg(a), 90)).cyl(Vector3(0, -0.045, 0), 0.034, 0.034, 0.09, Color("e88aa8") if i % 2 else Color("8ac0d8"), 0, 0, 7).at()
+				for x: float in [-1.0, 1.0]: # and down both sides, with her own hair round them
+					for i in 3:
+						m.ball(Vector3(x * 0.145, 0.24 - i * 0.075, -0.03 - (i % 2) * 0.03), Vector3(0.05, 0.05, 0.06), hair.lightened(0.05 * (i % 2)), 0, 0, 5, 7)
+						m.at(Vector3(x * 0.175, 0.24 - i * 0.075, 0.0 - (i % 2) * 0.03), Vector3(90, 0, 0)).cyl(Vector3(0, -0.04, 0), 0.03, 0.03, 0.08, Color("8ac0d8") if (i + int(x)) % 2 else Color("e88aa8"), 0, 0, 7).at()
 			"long":
 				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.16, 0.12, 0.16), hair)
 				m.soft(Vector3(0, 0.05, -0.08), Vector3(0.31, 0.42, 0.14), 0.06, hair)
+			"waves": # it's got a mind of its own
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.165, 0.095 if look.has("hat") else 0.125, 0.165), hair)
+				m.soft(Vector3(0, 0.05, -0.09), Vector3(0.33, 0.42, 0.14), 0.06, hair)
+				for x: float in [-1.0, 1.0]:
+					for i in 5: m.ball(Vector3(x * (0.155 + (i % 2) * 0.022), 0.23 - i * 0.085, -0.02 - (i % 2) * 0.03), Vector3(0.05, 0.062, 0.075), hair.lightened(0.07 * (i % 2)), 0, 0, 5, 7)
+				if not look.has("hat"): m.ball(Vector3(-0.07, 0.31, 0.07), Vector3(0.09, 0.045, 0.07), hair.lightened(0.07))
+			"braids":
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.16, 0.12, 0.16), hair).soft(Vector3(0, 0.14, -0.08), Vector3(0.3, 0.24, 0.14), 0.06, hair)
+				for x: float in [-1.0, 1.0]:
+					for i in 6: m.ball(Vector3(x * (0.165 - i * 0.004), 0.1 - i * 0.058, 0.03 + i * 0.012), Vector3(0.036, 0.038, 0.036), hair.lightened(0.08 * (i % 2)), 0, 0, 5, 6)
+					m.ball(Vector3(x * 0.145, -0.24, 0.1), Vector3(0.022, 0.018, 0.022), Color("e8b83a"), 0, 0, 4, 6)
+			"locs":
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.162, 0.125, 0.162), hair).soft(Vector3(0, 0.1, -0.09), Vector3(0.3, 0.3, 0.12), 0.05, hair)
+				for i in 10:
+					var a := PI * 0.98 + i * PI * 1.04 / 9
+					m.bar(Vector3(cos(a) * 0.155, 0.26, sin(a) * 0.13), Vector3(cos(a) * 0.18, -0.16 + (i % 3) * 0.03, sin(a) * 0.15), 0.024, hair.lightened(0.07 * (i % 2)), 0, 0, 5, 0.018)
+			"tail": # tied up high, so it goes everywhere he... everywhere she goes
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.158, 0.118, 0.158), hair).soft(Vector3(0, 0.15, -0.08), Vector3(0.29, 0.2, 0.14), 0.06, hair)
+				m.ball(Vector3(0.05, 0.33, -0.11), Vector3(0.06, 0.05, 0.06), hair).bar(Vector3(0.07, 0.33, -0.13), Vector3(0.19, 0.2, -0.14), 0.055, hair, 0, 0, 7, 0.07).bar(Vector3(0.19, 0.2, -0.14), Vector3(0.2, -0.1, -0.11), 0.07, hair.lightened(0.05), 0, 0, 7, 0.02)
+			"updo": # all of it's up there on purpose
+				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.165, 0.12, 0.165), hair).soft(Vector3(0, 0.14, -0.08), Vector3(0.3, 0.22, 0.14), 0.06, hair)
+				for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.1, 0.35 + (i % 2) * 0.02, sin(i * TAU / 8) * 0.09 - 0.04), Vector3(0.075, 0.065, 0.075), hair.lightened(0.07 * (i % 2)), 0, 0, 5, 7)
+				m.ball(Vector3(0, 0.42, -0.04), Vector3(0.1, 0.06, 0.09), hair.lightened(0.04))
+				for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.15, 0.22, 0.05), Vector3(x * 0.155, 0.08, 0.06), 0.018, hair, 0, 0, 5, 0.006)
+			"tufts": # what's left has moved to the sides
+				m.soft(Vector3(0, 0.14, -0.06), Vector3(0.3, 0.13, 0.2), 0.05, hair)
+				for x: float in [-1.0, 1.0]:
+					for i in 4: m.ball(Vector3(x * (0.143 + (i % 2) * 0.012), 0.1 + i * 0.038, -0.01 - (i % 3) * 0.04), Vector3(0.045, 0.04, 0.05), hair.lightened(0.07 * (i % 2)), 0, 0, 5, 6)
 			"spike":
 				for i in 7:
 					var a := i * TAU / 7
@@ -305,7 +355,7 @@ func _build_human() -> void:
 				for i in 8: m.ball(Vector3(cos(i * 2.4) * 0.1, 0.3 + (i % 3) * 0.015, sin(i * 2.4) * 0.1 - 0.03), Vector3(0.055, 0.045, 0.055), hair.lightened(0.05 * (i % 2)))
 			"curl":
 				m.ball(Vector3(0, 0.23, -0.03), Vector3(0.155, 0.11, 0.15), hair)
-				for i in 14: m.ball(Vector3(cos(i * 2.4) * 0.14, 0.3 - i * 0.012, minf(sin(i * 2.4) * 0.14, 0.05) - 0.03), Vector3(0.055, 0.055, 0.055), hair.lightened(0.05 * (i % 2)))
+				for i in range(6 if look.has("hat") else 0, 14): m.ball(Vector3(cos(i * 2.4) * (0.09 + i * 0.0045), 0.315 - i * 0.012, minf(sin(i * 2.4) * (0.09 + i * 0.0045), 0.05) - 0.03), Vector3(0.055, 0.055, 0.055), hair.lightened(0.05 * (i % 2)))
 		if look.has("glasses"):
 			for x: float in [-1.0, 1.0]:
 				for i in 8:
@@ -315,11 +365,11 @@ func _build_human() -> void:
 				m.bar(Vector3(x * 0.115, 0.19, 0.165), Vector3(x * 0.14, 0.19, 0), 0.008, _c("glasses", "22222a"), 0, 0, 4)
 			m.box(Vector3(0, 0.19, 0.172), Vector3(0.03, 0.012, 0.01), _c("glasses", "22222a"))
 		_hat(m, look.get("hat", ""), 0.27))
-	if look.get("hat", "") == "fishbowl":
+	if look.get("hat", "") in ["fishbowl", "bowl"]:
 		_glass()
-	for x: float in [-1.0, 1.0]:
+	for x: float in [] if afar else [-1.0, 1.0]:
 		_eye(_head, Vector3(x * 0.065, 0.185, 0.158), 0.034 if look.has("glasses") else 0.029, 0.016)
-	_mouth = _part(_head, Vector3(0, 0.07, 0.146), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.075, 0.016, 0.03), Color("7a3a36")))
+	if not afar: _mouth = _part(_head, Vector3(0, 0.07, 0.146), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.075, 0.016, 0.03), Color("7a3a36")))
 	var sleeve := _c("coat", "2a2a2e") if look.has("coat") else (_c("dress", "5a6a7a") if dress else top)
 	for x: float in [-1.0, 1.0]:
 		var a := _part(_torso, Vector3(x * (0.245 + belly * 0.05), 0.46, 0), func(m: Kit.Mesher) -> void:
@@ -342,6 +392,51 @@ func _build_human() -> void:
 				m.box(Vector3(0, -0.33, 0.09), Vector3(0.135, 0.05, 0.05), Color("5a3c26"))
 			else:
 				m.soft(Vector3(0, -0.355, 0.045), Vector3(0.13, 0.1, 0.27), 0.045, shoe)))
+
+
+## A head from up there, on shoulders like anybody's. "grey" is the one off all the posters. "guard" has one eye, and it's on duty.
+func _head_from_afar(skin: Color, hair: Color) -> void:
+	var guard: bool = look.head == "guard"
+	var spot := skin.darkened(0.25)
+	var bc := _c("beard_c", "2a2226")
+	_head = _part(_torso, Vector3(0, 0.58, 0), func(m: Kit.Mesher) -> void:
+		if guard:
+			m.cyl(Vector3(0, -0.08, 0), 0.15, 0.17, 0.12, skin)
+			m.soft(Vector3(0, 0.14, 0.01), Vector3(0.4, 0.34, 0.33), 0.14, skin).ball(Vector3(0, 0.05, 0.04), Vector3(0.215, 0.105, 0.16), skin)
+			m.box(Vector3(0, 0.262, 0.165), Vector3(0.17, 0.026, 0.03), skin.darkened(0.25))
+			for x: float in [-1.0, 1.0]:
+				m.bar(Vector3(x * 0.17, 0.17, 0), Vector3(x * 0.31, 0.25, -0.03), 0.055, skin, 0, 0, 7, 0.008)
+				m.bar(Vector3(x * 0.085, 0.04, 0.195), Vector3(x * 0.085, 0.095, 0.205), 0.018, Color("f0ead2"), 0, 0, 5, 0.004)
+			m.at(Vector3(0, -0.06, 0), Vector3.ZERO, Vector3(1.32, 1.25, 1.24))
+			_hat(m, look.get("hat", ""), 0.3)
+			m.at()
+			return
+		m.cyl(Vector3(0, -0.09, 0), 0.055, 0.052, 0.14, skin)
+		m.ball(Vector3(0, 0.235, -0.015), Vector3(0.2, 0.165, 0.19), skin)
+		m.cyl(Vector3(0, 0.0, 0.02), 0.07, 0.178, 0.22, skin, 0, 0, 14).ball(Vector3(0, 0.005, 0.025), Vector3(0.078, 0.045, 0.074), skin)
+		if not look.has("hat") and not look.has("hair"):
+			for i in 7: m.ball(Vector3(sin(i * 2.1) * 0.11, 0.345 + (i % 3) * 0.016, cos(i * 2.1) * 0.1), Vector3(0.032, 0.026, 0.032), spot, 0, 0, 4, 6)
+		if look.has("ears"):
+			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.16, 0.17, 0.0), Vector3(x * 0.31, 0.21, -0.03), 0.05, skin, 0, 0, 7, 0.008).bar(Vector3(x * 0.15, 0.13, 0.0), Vector3(x * 0.25, 0.1, -0.02), 0.035, skin.darkened(0.1), 0, 0, 6, 0.008)
+		if look.has("hair"): # she's got more of it than anybody here
+			m.ball(Vector3(0, 0.29, -0.05), Vector3(0.215, 0.14, 0.19), hair)
+			for x: float in [-1.0, 1.0]:
+				for i in 5: m.ball(Vector3(x * (0.215 + (i % 2) * 0.02), 0.31 - i * 0.075, -0.01 - (i % 2) * 0.03), Vector3(0.06, 0.06, 0.09), hair.lightened(0.08 * (i % 2)), 0, 0, 5, 7)
+			m.ball(Vector3(-0.08, 0.36, 0.07), Vector3(0.12, 0.05, 0.08), hair.lightened(0.1)).ball(Vector3(0.1, 0.35, 0.06), Vector3(0.09, 0.05, 0.08), hair.lightened(0.04))
+		if look.has("beard"): m.ball(Vector3(0, 0.015, 0.05), Vector3(0.115, 0.095, 0.095), bc, 6).ball(Vector3(0, -0.05, 0.05), Vector3(0.075, 0.06, 0.07), bc, 6).soft(Vector3(0, 0.082, 0.125), Vector3(0.15, 0.035, 0.05), 0.016, bc)
+		if look.has("tache"):
+			m.soft(Vector3(0, 0.08, 0.128), Vector3(0.17, 0.045, 0.045), 0.02, Color("2a2022"))
+			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.075, 0.08, 0.13), Vector3(x * 0.14, 0.115, 0.115), 0.02, Color("2a2022"), 0, 0, 5, 0.006)
+		_hat(m, look.get("hat", ""), 0.315))
+	if guard:
+		_eye(_head, Vector3(0, 0.185, 0.15), 0.082, 0.038)
+		_mouth = _part(_head, Vector3(0, 0.045, 0.19), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.2, 0.016, 0.03), Color("3a3a22")))
+		return
+	for x: float in [-1.0, 1.0]:
+		_eyes.append(_part(_head, Vector3(x * 0.09, 0.19, 0.135), func(m: Kit.Mesher) -> void:
+			m.at(Vector3.ZERO, Vector3(0, x * 26, x * 30)).ball(Vector3.ZERO, Vector3(0.076, 0.05, 0.036), Color("0c0a10")).ball(Vector3(-0.024, 0.02, 0.033), Vector3(0.015, 0.012, 0.009), Color.WHITE, 0, 0.6, 4, 6).at()))
+	if look.get("eyes", 2) == 3: _eyes.append(_part(_head, Vector3(0, 0.3, 0.15), func(m: Kit.Mesher) -> void: m.ball(Vector3.ZERO, Vector3(0.045, 0.04, 0.03), Color("0c0a10")).ball(Vector3(-0.012, 0.015, 0.027), Vector3(0.012, 0.01, 0.008), Color.WHITE, 0, 0.6, 4, 6)))
+	_mouth = _part(_head, Vector3(0, 0.05, 0.095), func(m: Kit.Mesher) -> void: m.box(Vector3.ZERO, Vector3(0.06, 0.013, 0.03), Color("4a2a4a")))
 
 
 ## A sock, stood on its own foot. The face is where the ankle was.
@@ -573,9 +668,25 @@ func _brim(m: Kit.Mesher, y: float, c: Color, band: Color, pat := 15, glow := 0.
 	m.cyl(Vector3(0, 0.02, 0), 0.158 * s, 0.153 * s, 0.035 * s, band, 0, glow, 14).box(Vector3(0, 0.155 * s, 0), Vector3(0.04, 0.02, 0.2) * s, c.darkened(0.4)).at()
 
 
+## The eyestalk headband, $6.99. It goes over the top of whatever's there.
+func _headband(m: Kit.Mesher, y: float) -> void:
+	var c := Color("4a4a5a")
+	for i in 10:
+		var a := PI * i / 10.0
+		var b := PI * (i + 1) / 10.0
+		m.bar(Vector3(cos(a) * 0.175, y + 0.015 + sin(a) * 0.165, 0.02), Vector3(cos(b) * 0.175, y + 0.015 + sin(b) * 0.165, 0.02), 0.02, c, 0, 0, 6)
+	for x: float in [-1.0, 1.0]:
+		var top := Vector3(x * 0.15, y + 0.38, 0.05)
+		m.bar(Vector3(x * 0.075, y + 0.155, 0.02), top, 0.02, Color("7ae85a"), 0, 0.15, 7)
+		m.ball(top, Vector3(0.068, 0.068, 0.068), Color("fcfcfc"), 0, 0.15)
+		m.ball(top + Vector3(0, 0, 0.055), Vector3(0.032, 0.032, 0.02), Color("2a1c3a"))
+
+
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
+	if look.has("stalks"): _headband(m, y)
 	if Extras.hat(hat, m, y): return
 	match hat:
+		"brownfedora": _brim(m, y, Color("6a4028"), Color("3a2418"))
 		"dayfedora": _brim(m, y, Color("e8dcc0"), Color("5a7a9a"))
 		"camofedora":
 			_brim(m, y, Color("5a6a3e"), Color("3a3a28"))
@@ -747,6 +858,7 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for i in 16: m.ball(Vector3(cos(i * 2.4) * (0.1 + (i % 3) * 0.05), y + 0.04 + (i % 4) * 0.045, sin(i * 2.4) * (0.1 + (i % 3) * 0.05)), Vector3(0.05, 0.045, 0.05), Color("ff9ac8") if i % 3 else Color("ffc0dc"), 15, 0.1)
 		"straw":
 			m.cyl(Vector3(0, y, 0), 0.32, 0.3, 0.02, Color("cdb062"), 0, 0, 16).cyl(Vector3(0, y, 0), 0.155, 0.13, 0.12, Color("cdb062"), 0, 0, 12)
+		"bowl": m.cyl(Vector3(0, y - 0.37, 0.0), 0.2, 0.2, 0.05, Color("8c9296"), 0, 0, 16) # and nothing on it
 		"fishbowl":
 			m.cyl(Vector3(0, y - 0.37, 0.0), 0.2, 0.2, 0.05, Color("8c9296"), 0, 0, 16)
 			m.at(Vector3(0, y + 0.13, -0.01), Vector3(-6, 0, 3)).cyl(Vector3.ZERO, 0.225, 0.215, 0.02, Color("2b2a30"), 0, 0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.13, Color("2b2a30"), 15, 0, 14).cyl(Vector3(0, 0.02, 0), 0.158, 0.153, 0.035, Color("8a2f36"), 0, 0, 14).at()
@@ -926,7 +1038,7 @@ func wear(l: Dictionary) -> void:
 	for list: Array in [_arm, _fore, _leg, _shin, _eyes, _stalks]:
 		list.clear()
 	look = l
-	alien = l.get("alien", false)
+	alien = blob(l)
 	tall = l.get("tall", 1.0)
 	_build()
 	if _ghost: show_through()
@@ -1109,6 +1221,9 @@ func _process(dt: float) -> void:
 		var to := heed.global_position - global_position
 		var round_ := wrapf(atan2(to.x, to.z) - global_rotation.y, -PI, PI)
 		if absf(round_) < 2.3: head.y = clampf(round_, -0.95, 0.95)
+	if lift >= 0.0:
+		a0 = Vector3(-0.1, 0, lerpf(-0.18, -2.7, lift)); a1 = Vector3(-0.1, 0, lerpf(0.18, 2.7, lift)); f0 = Vector3(-0.15, 0, 0); f1 = Vector3(-0.15, 0, 0)
+	head.x += nod
 	_hips.position = _hips.position.lerp(hip, k)
 	_hips.rotation = _hips.rotation.lerp(hipr, k)
 	_torso.rotation = _torso.rotation.lerp(tor, k)
@@ -1119,6 +1234,7 @@ func _process(dt: float) -> void:
 	_shin[0].rotation = _shin[0].rotation.lerp(s0, k); _shin[1].rotation = _shin[1].rotation.lerp(s1, k)
 	var dozing := pose == "asleep" or pose == "lie" and has_meta("out") # in bed for the night (hours.gd)
 	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or dozing else (0.55 if pose == "bored" else 1.0)
+	if lids >= 0.0: shut = maxf(0.12, lids)
 	for i in _eyes.size():
 		_eyes[i].scale = Vector3(1, shut, 1)
 	for i in _stalks.size():

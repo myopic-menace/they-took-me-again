@@ -29,6 +29,9 @@ var cloud := 0.0 # how much of the sun the weather has taken
 var back := Color.BLACK # what's behind everything
 var indoors := 0.0 # how much he's in a house with an outside, which is then held back
 var _landed := false
+var _day := 0.0 # how much daylight there is out there
+var _lean := 0.0
+var _lean_for := 0.0
 var glitch := 0.0 # how unfinished it is
 
 
@@ -192,6 +195,7 @@ func light(hour: float) -> void:
 	var day: Array = Hours.sun()
 	var gone: float = (hour - day[0]) / (day[1] - day[0]) # how far over it's got
 	var up := clampf(sin(gone * PI), 0.0, 1.0) if Hours.light(hour) else 0.0
+	_day = smoothstep(0.0, 0.3, up)
 	var low := clampf(1.0 - up * 1.6, 0.0, 1.0)
 	if up > 0.0:
 		sun.rotation_degrees = Vector3(-22 - up * 34, lerpf(100, -40, gone), 0)
@@ -245,10 +249,12 @@ func _process(dt: float) -> void:
 		_ink.set_shader_parameter("ink", ink)
 		_ink.set_shader_parameter("rain", rain)
 		faces.set_shader_parameter("ink", ink)
-	var big := zoom * (1.0 + wide)
+	_lean_for -= dt
+	_lean = move_toward(_lean, 1.0 if _lean_for > 0.0 and watch == null else 0.0, dt / 0.9)
+	var big := zoom * (1.0 + wide) * (1.0 - 0.28 * smoothstep(0.0, 1.0, _lean))
 	cam.size = big
 	_shelter(dt)
-	env.background_color = back.darkened(0.8 * indoors)
+	env.background_color = back.darkened(lerpf(0.8, 0.55, _day) * indoors)
 	var bg := env.background_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and place.sky else 0.0))
 	var target := focus
@@ -268,6 +274,12 @@ func _process(dt: float) -> void:
 	_shot.position = Vector2(-s - (x - sx) * s, -s + (y - sy) * s)
 
 
+## Something big has just happened, so it goes in a little closer for a while, and back out by itself. When a scene's looking at
+## something, or it's close already, that's how close it stays.
+func lean_in(secs := 3.0) -> void:
+	if watch == null and want_zoom > 7.0: _lean_for = secs
+
+
 ## Eases between out of doors and in. When a scene looks at something outside, the outside is what there is to see.
 func _shelter(dt: float) -> void:
 	if place == null: return
@@ -280,6 +292,7 @@ func _shelter(dt: float) -> void:
 		var r: Rect2i = place.houses[place.inside_house].rect
 		RenderingServer.global_shader_parameter_set("home_rect", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
 	RenderingServer.global_shader_parameter_set("indoors", smoothstep(0.0, 1.0, indoors))
+	RenderingServer.global_shader_parameter_set("daylight", _day)
 	place.hush(indoors > 0.5)
 
 

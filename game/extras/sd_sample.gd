@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_sample", "n": 5.35, "long": true, "title": "The Example
 	"truth": "There was no such man, and everybody needed him. So we saw him off properly. And then he got off the next bus."}
 const JOHN := "John Sample"
 const NAMES := {JOHN: "d8d0b8"}
-const LOOKS := {JOHN: {"skin": "ecc8ac", "hair": "7a6a58", "beard": "tache", "top": "8a8a70", "coat": "6a5438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "tall": 1.0}}
+const LOOKS := {JOHN: {"skin": "ecc8ac", "hair": "8a7862", "beard": "tache", "top": "8a8a70", "coat": "6a5438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "hair_style": "curl", "tall": 1.0}}
 const FACTS := ["Everybody who's ever filled in a form has copied a man who doesn't exist. He's the most influential person in the country.", "\"Any Street\" is the longest street in America. It's got a house on it in every town, and nobody's ever been BURGLED there."]
 const ENOUGH := 9 # cases he's closed, before anybody trusts him with this
 
@@ -447,7 +447,7 @@ class Form extends Mini:
 	## Four things the county knows about him, and four things it doesn't. Whatever he says has to fit all of it.
 	const KNOWN := ["Has only ever whispered", "Practices the tango. Asked for \"a second person\"", "Shuts the curtain, and won't look out", "Has never once been seen"]
 	const ASKS := [
-		["What does he do?", ["Sings opera", "Night watchman", "Cleans windows"], 1, ["\"He whispers. It says so HERE.\"", "", "\"With the curtain shut?\""]],
+		["What does he do?", ["Sings opera", "Night watchman", "Cleans windows"], 1, ["\"He whispers. It says so here.\"", "", "\"With the curtain shut?\""]],
 		["Who does he live with?", ["A tango teacher", "A brass band", "Nobody"], 2, ["\"Then why'd he ask for a second person?\"", "\"And nobody's heard them?\"", ""]],
 		["Why haven't I seen him?", ["You work days", "He's invisible", "He's in the window"], 0, ["", "\"There's no box for that.\"", "\"He won't go NEAR the window.\""]],
 		["And how tall is he?", ["Nobody's asked", "Six foot", "It varies"], 1, ["\"I'm asking.\"", "", "\"It's a small box, sir.\""]]]

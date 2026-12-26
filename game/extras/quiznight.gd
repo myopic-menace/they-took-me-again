@@ -10,7 +10,7 @@ const ROOM := "tr_lodge"
 const NAMES := {"Gordy": "ffd86a", "Agnes": "c8b8f0"}
 const LOOKS := {
 	"Gordy": {"skin": "d8a080", "hair": "5a4030", "hair_style": "ring", "beard": "tache", "top": "a83a6a", "print": "ffd86a", "tie": "ffd86a", "legs": "2a2430", "hat": "tr_fez", "belly": 0.9},
-	"Agnes": {"skin": "ecd0c0", "hair": "f0eee8", "hair_style": "curlers", "dress": "6a5a9a", "pat": 4, "coat": "8a7ab8", "glasses": "3a3a44", "tall": 0.82}}
+	"Agnes": {"skin": "ecd0c0", "hair": "f0eee8", "hair_style": "curlers", "dress": "6a5a9a", "pat": 4, "coat": "8a7ab8", "glasses": "3a3a44", "jowl": 0.5, "tall": 0.82}}
 const PLACES := {ROOM: {"door": "door", "zoom": 10.5, "clock": "THURSDAY. IT'S ALWAYS THURSDAY", "notes": [[11.5, 14, "The door"], [11.5, 3, "The stage"], [11.5, 10, "Our table"]]}}
 const MEDALS := {"tr_win": ["Know It All", "All of it. I KNOW it. I've always said so.", "Win a quiz night at the Otter Lodge."], "tr_tens": ["Straight Tens", "Every kind of question there is.", "Get ten out of ten in every kind of round at quiz night."]}
 const HATS := [["tr_fez", "The Order's Fez", "It's got a tassel. I've got to remember not to look around quickly.", "won"]]

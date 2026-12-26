@@ -8,8 +8,8 @@ const ASIDES := ["ml"]
 const MOM := "Mom"
 const NAMES := {"Joyce": "ffb87a", "Bernard": "9ac8e8", "Philippa": "d8b0e8", "Ozzie": "b8b8c0"}
 const LOOKS := {
-	"Joyce": {"skin": "8a5c40", "hair": "1c1818", "hair_style": "bun", "top": "d8783a", "legs": "3a4458", "straps": "3a4458", "belly": 0.2, "tall": 1.0},
-	"Bernard": {"skin": "e0b090", "hair": "e8e4dc", "beard": "full", "top": "2a4a6a", "legs": "3a3a44", "hat": "cap", "hat_c": "1a2a4a", "belly": 0.6, "tall": 1.02},
+	"Joyce": {"skin": "8a5c40", "hair": "241c1e", "hair_style": "locs", "top": "d8783a", "legs": "3a4458", "straps": "3a4458", "belly": 0.2, "jowl": 0.3, "tall": 1.0},
+	"Bernard": {"skin": "e0b090", "hair": "e8e4dc", "beard": "full", "top": "2a4a6a", "legs": "3a3a44", "hat": "cap", "hat_c": "1a2a4a", "belly": 0.6, "hair_style": "tufts", "tall": 1.02},
 	"Philippa": {"skin": "e6c0a8", "hair": "8a4a3a", "hair_style": "long", "dress": "a88ac8", "pat": 4, "glasses": "3a3a5a", "tall": 0.96},
 	"Ozzie": {"skin": "a87450", "hair": "2a2422", "hair_style": "short", "beard": "tache", "top": "1e1e24", "legs": "1e1e24", "tie": "101014", "tall": 1.04},
 }
@@ -552,10 +552,10 @@ class Talk extends Mini:
 			for w: String in Mlady.CLUB: # whoever's talking sits up
 				l = G.looks.get(w, Mlady.LOOKS.get(w, {}))
 				var on: bool = state != 2 and n < lines.size() and lines[n][2] == w
-				ConGames.body(self, a + Vector2(386 + i * 98, 356 - (12.0 if on else 0.0) + sin(t * 2.0 + i) * 2.0), 1.05, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+				Dolls.draw(self, l, a + Vector2(386 + i * 98, 356 - (12.0 if on else 0.0) + sin(t * 2.0 + i) * 2.0), 1.05, {"face": -1.0, "talk": on})
 				if on: middle(a + Vector2(386 + i * 98, 168), w, 18, UI.AMBER, Kit.bold)
 				i += 1
-		else: ConGames.body(self, a + Vector2(650, 352 + lean), 1.15, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+		else: Dolls.draw(self, l, a + Vector2(650, 352 + lean), 1.15, {"face": -1.0})
 		draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("3a2624")); draw_rect(Rect2(a + Vector2(150, 286), Vector2(580, 24)), Color("d8d0c0"))
 		for z: float in [330.0, 560.0]: draw_circle(a + Vector2(z, 282), 16, Color("f0ece0")); draw_circle(a + Vector2(z, 280), 11, Color("c8783a"))
 		if n < lines.size():

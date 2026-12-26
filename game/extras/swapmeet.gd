@@ -13,7 +13,7 @@ const LOOKS := {
 	"Fay": {"skin": "e8c0a8", "hair": "d8a0b8", "hair_style": "curlers", "dress": "8ac0b0", "pat": 4, "glasses": "c85a7a", "belly": 0.4, "tall": 0.88},
 	"Opal": {"skin": "7a5038", "hair": "e0dcd6", "hair_style": "bun", "dress": "5a3a7a", "coat": "8a6ab0", "tall": 0.94},
 	"Tanya": {"skin": "c08a68", "hair": "2a1c18", "hair_style": "pony", "top": "d8683a", "legs": "3a3a48", "apron": "4a4a54", "tall": 1.04},
-	"Bo": {"skin": "e0b090", "hair": "a86a3a", "hair_style": "ring", "beard": "tache", "top": "4a7a5a", "pat": 16, "legs": "6a5a48", "belly": 1.0, "tall": 1.12},
+	"Bo": {"skin": "e0b090", "hair": "9a4e24", "hair_style": "tufts", "beard": "tache", "top": "4a6a34", "pat": 15, "legs": "6a5a48", "belly": 1.0, "jowl": 0.8, "tall": 1.12},
 	"Curtis": {"skin": "8a5c40", "hair": "2a2220", "hair_style": "short", "top": "e8e0c8", "legs": "3a4a5a", "glasses": "2a2a2a", "belly": 0.3, "tall": 1.0},
 }
 const PLACES := {LOT: {"door": "gate", "zoom": 13.0, "clock": "NOTHING COSTS ANYTHING", "notes": [[24, 35, "The gate"], [24, 27, "Merle's rules"], [8, 27, "The bin"], [40, 27, "My table"], [40, 9, "The end stall"]]}}
@@ -441,7 +441,7 @@ func _curtis() -> void:
 	var it: String = today().get("have", "spoon")
 	await talk([["Norb", "%s. It's worth %d. I started with a spoon." % [ITEMS[it][0], worth(it)]], ["Curtis", "Would you miss it?"], ["Norb", "...I'd miss it a bit."], ["Curtis", "Can I tell you about the kid I got this from?"], ["Norb", "The kid who ROBBED me?"], ["Curtis", "It was my first day. I didn't know anybody. I had raisins, because my dad had packed, and he'd panicked."], ["Curtis", "And I'm standing there with my tray. And this kid with a ponytail scoots over and says \"SWAP you.\""], ["Norb", "..."], ["Curtis", "He had the best lunchbox in the school. He had the thermos. And he gave it to me for a bag of raisins, and then he ate them. All of them. He hated them. I could tell."], ["Norb", "I hate raisins."], ["Curtis", "I know."], [null, "tick"], ["Norb", "...CURTIS?"], ["Curtis", "Hey, Norb."]])
 	await talk([["Norb", "You moved. You weren't there on the Monday."], ["Curtis", "They told us on the Friday night. I ran to school to give it back. I dropped it. That's the dent."], ["Curtis", "I've brought it here every week for six years. I figured if you were anywhere, you'd be somewhere with a lot of junk."], ["Norb", "That's fair."], ["Curtis", "Open it."], [null, "clunk"], ["Norb", "There's a note in it. It's my mom's writing. \"SHARE WITH SOMEBODY. LOVE, MOM.\""], ["Norb", "..."], ["Norb", "I DID, though."]])
-	var i := await BigDays.new(s).ask(["Swap him %s for it" % ITEMS[it][0].to_lower(), "\"You keep it. It's YOURS.\""]) if not g.robot else 0
+	var i := await BigDays.new(s).ask(["Swap him %s for it" % ITEMS[it][0].to_lower(), "\"You keep it. It's yours.\""]) if not g.robot else 0
 	if i != 1: await talk([["Curtis", "What would I do with %s?" % ITEMS[it][0].to_lower()], ["Norb", "I don't know. That's how it works. Merle's got a bell."], ["Curtis", "Done."], ["Norb", "...You can have lunch out of it Saturdays."]])
 	else:
 		await talk([["Curtis", "Are you sure?"], ["Norb", "It was a FAIR TRADE. I've been telling people it wasn't. I'm going to have to call a lot of people."], ["Curtis", "I'll bring it Saturdays."]])

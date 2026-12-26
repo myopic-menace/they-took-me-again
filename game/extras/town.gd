@@ -7,22 +7,22 @@ const GAP := 450.0
 const ASKS := [
 	{"id": "statue", "title": "Something For The Square", "who": "Sheriff Buckley", "ch": 2,
 		"lines": [["Sheriff Buckley", "County's given us four hundred dollars for the square. It's got to be art. It's got to be up by Friday."], ["Norb", "Why ask ME?"], ["Sheriff Buckley", "You've got opinions. I've read your letters. I've got a drawer."]],
-		"say": ["\"A chicken tender. Ten FEET of it.\"", "\"The Unknown Commenter. He never logged OFF.\"", "\"A fedora. So big that you can't try it on.\""],
+		"say": ["\"A chicken tender. Ten FEET of it.\"", "\"The Unknown Commenter. He never logged off.\"", "\"A fedora. So big that you can't try it on.\""],
 		"then": [[["Sheriff Buckley", "Grilled or fried?"], ["Norb", "I'm going to pretend you didn't SAY that."]], [["Sheriff Buckley", "What did he do?"], ["Norb", "He REPLIED, Dale. To everybody."]], [["Sheriff Buckley", "What if somebody's got a big head?"], ["Norb", "Then he'll finally feel seen."]]],
 		"back": "Brad", "moan": [[["Brad", "Bro, the tender. It's four hundred dollars of bronze, and there's NO dip."], ["Brad", "Gus tried to eat it. He's lost a tooth."]], [["Brad", "Bro, the statue's making people argue. I said it was nice, and a guy said \"source?\""], ["Brad", "I don't HAVE a source, bro. I just like it."]], [["Brad", "Bro, it rained in the big hat. There's a family of raccoons in it now. They've got a slide."]]]},
 	{"id": "lamps", "title": "The Streetlights", "who": "Dot", "ch": 2,
 		"lines": [["Dot", "You wrote that the streetlights are watching us."], ["Norb", "They come ON when it gets dark. Who told them it was dark?"], ["Dot", "I've got a ladder, and a free afternoon. What do you want done to them?"]],
-		"say": ["\"Blindfolds.\"", "\"Give them EYES. So we know where they're looking.\"", "\"Little hats. Win them OVER.\""],
+		"say": ["\"Blindfolds.\"", "\"Give them eyes. So we know where they're looking.\"", "\"Little hats. Win them over.\""],
 		"then": [[["Dot", "All of them?"], ["Norb", "If you leave one, it'll tell the rest."]], [["Dot", "I've got a box of googly ones."], ["Norb", "Why?"], ["Dot", "It was cheaper than one eye."]], [["Dot", "Bribery."], ["Norb", "DIPLOMACY."]]],
 		"back": "Mrs. Hendershot", "moan": [[["Mrs. Hendershot", "Norbert, the streetlights have got their blindfolds on, and I can't see my gnomes. 9:14 PM. \"Something moved.\" 9:15. \"It was me.\""]], [["Mrs. Hendershot", "Norbert, there's a streetlight with eyes looking in at my bathroom."], ["Mrs. Hendershot", "I've started saying good night to it. I don't like how that feels."]], [["Mrs. Hendershot", "The wind took one of the little hats, and put it on a dog. Now the streetlight's got nothing, and the dog won't give it back."]]]},
 	{"id": "water", "title": "The Water", "who": "Mrs. Hendershot", "ch": 3,
 		"lines": [["Mrs. Hendershot", "My faucet's started ticking, Norbert. Is the water listening to us?"], ["Norb", "..."], ["Norb", "Who else have you asked?"], ["Mrs. Hendershot", "Everybody. They all said, \"Ask Norbert.\""]],
-		"say": ["\"Yes. So be POLITE to it.\"", "\"Only the HOT.\"", "\"No. It's TALKING. Nobody's listening.\""],
+		"say": ["\"Yes. So be POLITE to it.\"", "\"Only the hot.\"", "\"No. It's talking. Nobody's listening.\""],
 		"then": [[["Mrs. Hendershot", "Should I wave?"], ["Norb", "It couldn't hurt."]], [["Mrs. Hendershot", "I knew it. I've never trusted a thing that steams."]], [["Mrs. Hendershot", "Oh, the poor thing. And I've been running it down the sink."]]],
 		"back": "Wanda", "moan": [[["Wanda", "Hon, I've got a line of people at my sink, saying \"after you\". To the sink."], ["Wanda", "It's not going first, sugar. It never goes first."]], [["Wanda", "Nobody'll touch the hot. I've got forty people washing dishes in cold, and a coffee machine they call \"the snitch\"."]], [["Wanda", "They're all sitting around a hydrant with their heads on one side. Gus says it's told him about its childhood."]]]},
 	{"id": "birds", "title": "The Bird Question", "who": "Brad", "ch": 3,
 		"lines": [["Brad", "Bro. Kiran says that you say birds aren't real."], ["Norb", "I said SOME birds. I've got a chart."], ["Brad", "So what do we DO about it, bro? I've got a drill, and I'm really upset."]],
-		"say": ["\"Build them a charging station.\"", "\"Give them a complaint box.\"", "\"Give them a bus stop. See who LEAVES.\""],
+		"say": ["\"Build them a charging station.\"", "\"Give them a complaint box.\"", "\"Give them a bus stop. See who leaves.\""],
 		"then": [[["Brad", "Bro, what plug does a pigeon take?"], ["Norb", "You'll KNOW it when you see it."]], [["Brad", "What if they've got complaints about me?"], ["Norb", "Then we'll finally have it in writing."]], [["Brad", "That's cold, bro."], ["Norb", "That's science. It's always a bit cold."]]],
 		"back": "Ms. Quill", "moan": [[["Ms. Quill", "Mr. Plunkett. Nine people have asked me to charge their telephones on a pigeon."], ["Ms. Quill", "One of them says it worked."]], [["Ms. Quill", "I've emptied the birds' complaint box. There were forty one. It isn't all paper, Mr. Plunkett. Most of it isn't paper."]], [["Ms. Quill", "The birds are waiting at the bus stop. In a line. They let an old lady go first. It's better behaved than the library."]]]},
 	{"id": "sign", "title": "The Town Motto", "who": "Wanda", "ch": 4,
@@ -72,7 +72,7 @@ static func hello(s: Story, who: String) -> bool:
 	g.face(g.place.folk[who], g.norb)
 	await s._case_talk(a.lines if n == 0 else a.moan[int(box().get(a.id + "_a", 0))])
 	g.lock()
-	var i := await g.ask(a.say if n == 0 else ["\"I STAND by it.\"", "\"...I'll put up a SORRY.\""])
+	var i := await g.ask(a.say if n == 0 else ["\"I STAND by it.\"", "\"...I'll put up a sorry.\""])
 	g.hush()
 	g.loose()
 	if n == 0:

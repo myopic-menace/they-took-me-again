@@ -9,7 +9,7 @@ const NAMES := {"Rex Verity": "ffc85a", "Pam": "c8a0e8", "Boom Mike": "9ad0b0", 
 const LOOKS := {
 	"Rex Verity": {"skin": "d89a68", "hair": "e8e8ec", "hair_style": "short", "top": "b89a60", "coat": "a08450", "legs": "6a5a40", "tie": "c8382e", "belly": 0.2, "tall": 1.08},
 	"Pam": {"skin": "8a5a40", "hair": "2a1e1e", "hair_style": "bun", "top": "26262c", "legs": "26262c", "glasses": "d84a6a", "badge": true, "tall": 0.96},
-	"Boom Mike": {"skin": "e8c0a0", "hair": "a85a2a", "hair_style": "long", "beard": "full", "top": "4a6a5a", "legs": "3a3a44", "shorts": true, "socks": "e8e4d8", "belly": 0.4, "tall": 1.14},
+	"Boom Mike": {"skin": "e8c0a0", "hair": "b04a1c", "hair_style": "waves", "beard": "full", "top": "4a6a5a", "legs": "3a3a44", "shorts": true, "socks": "e8e4d8", "belly": 0.4, "jowl": 0.4, "tall": 1.14},
 	"Makeup Lady": {"skin": "f0c8b0", "hair": "d84a9a", "hair_style": "beehive", "dress": "2a2a32", "apron": "e8a0c0", "tall": 0.95},
 	"Snack Guy": {"skin": "b07a58", "hair": "1e1a1c", "hair_style": "short", "top": "8ac04a", "legs": "3a3a44", "apron": "f0ece0", "tall": 1.0},
 }
@@ -516,7 +516,7 @@ func _lanes() -> void:
 	await say(REX, "Norbert. What's behind lane thirteen?")
 	g.hush()
 	g.loose()
-	var i := await pick("tv_lane", ["\"Nothing.\"", "\"Mops.\"", "\"It's bad luck to SAY.\""])
+	var i := await pick("tv_lane", ["\"Nothing.\"", "\"Mops.\"", "\"It's bad luck to say.\""])
 	await talk([["Norb", ["Nothing. NOTHING. Who said that?", "Mops. It's where they keep the mops. There's a lot of mops.", "It's bad luck to say. It's bad luck to film. It's mostly bad luck to film."][i]],
 		[REX, "\"%s\" That's what they ALWAYS say." % ["Nothing.", "Mops.", "Bad luck."][i]], [REX, "Pam. Call the network. We've got a door."],
 		["Norb", "My own mouth. My own beautiful, CORRECT mouth."]])
@@ -733,7 +733,7 @@ class Swallow extends Mini:
 
 class Telly extends Mini:
 	## What they made out of him. It goes by on its own, or a press at a time.
-	const SHOTS := [["title", "WHAT ARE THEY HIDING?", "With Rex Verity"], ["norb", "NORBERT PLUNKET, 34", "\"I've got a... down there.\""], ["norb", "LOCAL EXPERT (BASEMENT)", "\"Somebody had to... bite... my mother.\""], ["steve", "HE CALLS HIMSELF \"STEVE\"", "\"I feel tired. Like YOU.\""],
+	const SHOTS := [["title", "WHAT ARE THEY HIDING?", "With Rex Verity"], ["norb", "NORBERT PLUNKET, 34", "\"I've got a... down there.\""], ["norb", "LOCAL EXPERT (BASEMENT)", "\"Somebody had to... bite... my mother.\""], ["steve", "HE CALLS HIMSELF \"STEVE\"", "\"I feel tired. Like you.\""],
 		["ida", "WHAT DOES SHE KNOW?", "\"The bus, dear.\" [SCARY NOISE]"], ["lane", "AND THEN, THIS", "\"It's thir...\" \"It's thir...\" \"IT'S THIR...\""], ["rex", "TOMORROW. NINE O'CLOCK.", "\"We go through that door. LIVE.\""]]
 	var n := 0
 	var since := 0.0

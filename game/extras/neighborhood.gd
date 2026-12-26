@@ -15,10 +15,10 @@ const UPTHERE := "Somebody Up There"
 const NAMES := {UPTHERE: "ffb060", "Mrs. Pruitt": "c8b8f0", "Craig From School": "a8d0e8", "Jogging Janice": "ff9ab0", "The Paper Kid": "ffe07a", "Man With A Leash": "b8d8a0"}
 const LOOKS := {
 	"Mrs. Pruitt": {"skin": "ecc4a8", "hair": "e0dcd8", "hair_style": "bun", "dress": "7a6aa8", "pat": 15, "glasses": "5a4a8a", "tall": 0.9},
-	"Craig From School": {"skin": "d8a488", "hair": "5a4030", "hair_style": "short", "top": "5a8aa8", "tie": "a84a3a", "legs": "4a4a52", "belly": 0.35, "tall": 1.02},
-	"Jogging Janice": {"skin": "b87c58", "hair": "2e2420", "hair_style": "bun", "top": "e85a7a", "legs": "3a3a5a", "shorts": true, "shoes": "f0ece0", "tall": 0.98},
-	"The Paper Kid": {"skin": "e8bc9c", "hair": "c8742e", "hair_style": "short", "top": "e8c040", "legs": "4a5a8a", "shorts": true, "hat": "cap", "hat_c": "a83a2e", "tall": 0.68},
-	"Man With A Leash": {"skin": "8a5a40", "hair": "b8b4ac", "hair_style": "ring", "beard": "tache", "top": "6a8a5a", "legs": "5a5248", "belly": 0.4, "tall": 0.99}}
+	"Craig From School": {"skin": "d8a488", "hair": "5e3c26", "hair_style": "short", "top": "5a8aa8", "tie": "a84a3a", "legs": "4a4a52", "belly": 0.35, "tall": 1.02},
+	"Jogging Janice": {"skin": "b87c58", "hair": "1e181a", "hair_style": "updo", "top": "e85a7a", "legs": "3a3a5a", "shorts": true, "shoes": "f0ece0", "tall": 0.98},
+	"The Paper Kid": {"skin": "e8bc9c", "hair": "b8501e", "hair_style": "curl", "top": "e8c040", "legs": "4a5a8a", "shorts": true, "hat": "cap", "hat_c": "a83a2e", "tall": 0.68},
+	"Man With A Leash": {"skin": "8a5a40", "hair": "b8b4ac", "hair_style": "tufts", "beard": "tache", "top": "6a8a5a", "legs": "5a5248", "belly": 0.4, "tall": 0.99}}
 const FACTS := [
 	"A maple's leaves are always red. It's the GREEN that goes away. They've been hiding it all year.",
 	"The first password was \"halt\". The answer was a spear.",
@@ -88,36 +88,36 @@ const AFTER := {
 ## Behind the doors, by lot. They all know who he is.
 const HEARD := {
 	"u1": ["\"It's Norbert. From Maple Street.\" \"What does he want?\" \"He's just LOOKING at things.\"", "\"Don't stand at the curtain, Russ. He'll see the curtain.\"", "\"He's writing something down.\" \"Is it about us?\" \"...I HOPE so.\""],
-	"u3": ["\"I said I'd fix it, and I'm fixing it.\" *a long crash* \"I'm fixing two of them.\"", "\"Where does this piece go?\" \"Which piece?\" \"The piece it NEEDS.\""],
-	"u4": ["\"And up, two, three. And down, two, three.\" \"I'm on the couch, Yvonne.\" \"I can TELL.\"", "\"Feel the burn!\" \"That's the oven.\""],
-	"u5": ["*thump* \"That's the paper.\" *thump* \"That's me throwing it BACK.\"", "\"Forty one, thirty eight. I'm WINNING.\""],
+	"u3": ["\"I said I'd fix it, and I'm fixing it.\" *a long crash* \"I'm fixing two of them.\"", "\"Where does this piece go?\" \"Which piece?\" \"The piece it needs.\""],
+	"u4": ["\"And up, two, three. And down, two, three.\" \"I'm on the couch, Yvonne.\" \"I can tell.\"", "\"Feel the burn!\" \"That's the oven.\""],
+	"u5": ["*thump* \"That's the paper.\" *thump* \"That's me throwing it BACK.\"", "\"Forty one, thirty eight. I'm winning.\""],
 	"u7": ["\"We're not in.\" \"Don't SAY it, Roy.\"", "\"If it's Norbert, tell him the lights in the sky were our barbecue.\"", "\"...It was a big barbecue.\""],
 	"u8": ["*a kazoo, played with great feeling*", "\"That's Beethoven.\" \"It's a kazoo, Elliott.\" \"He'd have WANTED one.\""],
 	"u9": ["\"Seven across. \"Man who won't leave basement\". Four letters.\"", "\"It's a hobby, he says. He's got four thousand of them, he says. In MY bathtub.\""],
-	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it ANYWAY?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Irving.\" \"...Then it's true.\""],
+	"y1": ["\"Did you wind the clock?\" \"It's electric.\" \"Did you wind it anyway?\"", "\"It's five o'clock somewhere.\" \"It's five o'clock HERE, Irving.\" \"...Then it's true.\""],
 	"y2": ["\"One lump or two?\" \"I'm the plumber.\"", "\"It's coming up through the sink again.\" \"What is?\" \"NEXT DOOR.\""],
-	"y4": ["\"How do I get down?\" \"How did you get UP?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Percy.\" \"Somebody got a SPARE.\""],
+	"y4": ["\"How do I get down?\" \"How did you get up?\" \"I was younger.\"", "\"I can see the bowling from here.\" \"Come down, Percy.\" \"Somebody got a spare.\""],
 	"y5": ["\"I'm thinking of an animal.\" \"Is it an otter?\" \"...How do you always DO that?\"", "\"I'm thinking of another one.\" \"Is it the same otter?\""],
-	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say HAM.\""],
+	"y6": ["\"Smile! ...Okay. One where nobody's crying.\"", "\"Everybody say cheese.\" \"Dad's allergic.\" \"Everybody say ham.\""],
 	"y8": ["\"It's a very nice sweater, Grandma.\" \"It's got three arms.\" \"It's a very GENEROUS sweater.\"", "\"Try it on.\" \"I'm IN it.\" \"Then who's that?\""],
-	"y9": ["\"We could move.\" \"We could.\" \"...We could move the COUCH.\"", "\"It looked better over there.\" \"It's BEEN over there.\""],
-	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"This is the last house before the trees. We get everything FIRST.\""],
-	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From ABOVE.\""],
+	"y9": ["\"We could move.\" \"We could.\" \"...We could move the couch.\"", "\"It looked better over there.\" \"It's BEEN over there.\""],
+	"y10": ["\"I heard something in the woods.\" \"What did it say?\" \"It said 'hon, have you seen my rake'.\"", "\"This is the last house before the trees. We get everything first.\""],
+	"w1": ["\"Butter, or syrup?\" \"That's where we USED to live.\"", "\"It's all squares, Diane. The whole street. I'm telling you. From above.\""],
 	"w2": ["*a vacuum cleaner* \"I SAID, HE'S AT THE DOOR.\" *it stops* \"WHO'S AT THE...\"", "\"HE CAN PROBABLY HEAR US.\" \"WHAT?\""],
-	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all LIVED. Go to sleep.\""],
-	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's MOVING.\" \"...It's a slipper with a mouse in it.\"", "\"He's kind of cute.\" \"He's wearing it, Claudia. He's WEARING it.\""],
-	"w7": ["\"There goes Janice.\" \"That's twelve.\" \"There goes Janice.\" \"That's thirteen.\"", "\"She waved!\" \"She waves every time.\" \"She waved DIFFERENT.\""],
+	"w3": ["\"Once upon a time there was a princess.\" \"Was she armed?\" \"...Once upon a time there was an ARMED princess.\"", "\"And they all lived.\" \"Happily?\" \"They all lived. Go to sleep.\""],
+	"w5": ["\"That's not a mouse, that's a slipper.\" \"It's moving.\" \"...It's a slipper with a mouse in it.\"", "\"He's kind of cute.\" \"He's wearing it, Claudia. He's WEARING it.\""],
+	"w7": ["\"There goes Janice.\" \"That's twelve.\" \"There goes Janice.\" \"That's thirteen.\"", "\"She waved!\" \"She waves every time.\" \"She waved different.\""],
 	"m2": ["\"It's not a drum kit. It's a table, with ambitions.\"", "*drums* \"...I liked it better as a table.\""],
-	"m3": ["\"He's out there again.\" \"Who?\" \"Craig. He's just standing on the LAWN.\"", "\"Let him, Mom. It's his only time.\""],
+	"m3": ["\"He's out there again.\" \"Who?\" \"Craig. He's just standing on the lawn.\"", "\"Let him, Mom. It's his only time.\""],
 	"m4": ["\"I know it's here. I put it somewhere safe.\" \"Where's safe?\" \"...I've put that somewhere safe too.\"", "\"Found it!\" \"Found what?\" \"I don't know! But I've FOUND it!\""],
 	"m6": ["\"Class, eyes front.\" *a parrot* \"EYES FRONT.\"", "*a parrot* \"NORBERT. PUT THAT DOWN.\""],
 	"g1": ["\"And it's a beautiful throw!\" *smash* \"...And that was Mother's.\"", "\"We'll glue it.\" \"We glued it LAST time.\" \"Then it knows what to do.\""],
-	"g3": ["\"How do you spell 'sincerely'?\" \"Who's it to?\" \"The gas company.\" \"Then you DON'T.\"", "\"Dear Sirs. No. Dear SIR. There can't be two of them.\""],
-	"g4": ["\"Did somebody draw a hat on our patio?\" \"It's a nice hat.\" \"I didn't say it wasn't a nice HAT.\"", "\"It's under the awning. The rain never gets it.\" \"I've stopped sweeping there. It'd be RUDE.\""],
-	"g5": ["\"He's home from the moon at last, folks, and his first words are...\" *click* \"I wanted to HEAR that.\"", "\"There's nothing on.\" \"There's SEVEN channels.\" \"There's nothing on seven TIMES.\""],
-	"g7": ["\"Is it the Comet I can smell?\" \"It's always the Comet.\" \"I'm not hungry.\" \"...I'm getting my COAT.\"", "\"Two breakfasts?\" \"One's for the walk back.\""],
+	"g3": ["\"How do you spell 'sincerely'?\" \"Who's it to?\" \"The gas company.\" \"Then you don't.\"", "\"Dear Sirs. No. Dear SIR. There can't be two of them.\""],
+	"g4": ["\"Did somebody draw a hat on our patio?\" \"It's a nice hat.\" \"I didn't say it wasn't a nice hat.\"", "\"It's under the awning. The rain never gets it.\" \"I've stopped sweeping there. It'd be rude.\""],
+	"g5": ["\"He's home from the moon at last, folks, and his first words are...\" *click* \"I wanted to HEAR that.\"", "\"There's nothing on.\" \"There's SEVEN channels.\" \"There's nothing on seven times.\""],
+	"g7": ["\"Is it the Comet I can smell?\" \"It's always the Comet.\" \"I'm not hungry.\" \"...I'm getting my coat.\"", "\"Two breakfasts?\" \"One's for the walk back.\""],
 }
-const NIGHTS := ["*snoring* \"...put it on the BLUE shelf...\" *snoring*", "\"What was that?\" \"It's Norbert.\" \"Oh. Good.\"", "*a TV, very low. somebody's laughing at it, very low.*", "\"It's got to be the hat. Who'd wear that hat at NIGHT?\""]
+const NIGHTS := ["*snoring* \"...put it on the BLUE shelf...\" *snoring*", "\"What was that?\" \"It's Norbert.\" \"Oh. Good.\"", "*a TV, very low. somebody's laughing at it, very low.*", "\"It's got to be the hat. Who'd wear that hat at night?\""]
 
 ## What's in the back yards: what it's called, and what he says, a bit at a time.
 const YARDS := {

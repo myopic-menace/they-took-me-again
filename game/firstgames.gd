@@ -40,24 +40,7 @@ static func stay(who: Person, at: Vector3, turn: float, pose: String, home: Arra
 
 ## Norb from the side, or the front, it's hard to tell. `foot` is where he stands and `tip` how far he's gone over.
 static func norb(on: Mini, foot: Vector2, tip: float, shut := false, arms := 0.0, k := 1.25) -> void:
-	on.draw_set_transform(foot, tip, Vector2.ONE * k)
-	for q: float in [-1.0, 1.0]: on.draw_line(Vector2(q * 13, -30), Vector2(q * 14, 0), Color("c89a80"), 11)
-	for q: float in [-1.0, 1.0]: on.draw_line(Vector2(q * 14, -1), Vector2(q * 14 - 9, 0), Color("6a4a30"), 8)
-	Net.Pic._oval(on, Vector2(0, -56), Vector2(38, 34), Color("2b2a30"))
-	Net.Pic._oval(on, Vector2(0, -54), Vector2(23, 27), Color("46505c"))
-	for q: float in [-1.0, 1.0]: on.draw_line(Vector2(q * 31, -70), Vector2(q * (40 + arms * 18), -42 - arms * 44), Color("2b2a30"), 12)
-	on.draw_circle(Vector2(0, -100), 20, Color("ecc4aa"))
-	Net.Pic._oval(on, Vector2(0, -86), Vector2(16, 8), Color("6a4a2c"))
-	for q: float in [-1.0, 1.0]:
-		if shut: on.draw_line(Vector2(q * 8 - 5, -102), Vector2(q * 8 + 5, -102), Color("20202a"), 2.5)
-		else:
-			on.draw_circle(Vector2(q * 8, -102), 6, Color.WHITE)
-			on.draw_circle(Vector2(q * 8 + 1, -101), 2.4, Color.BLACK)
-		on.draw_circle(Vector2(q * 8, -102), 6.5, Color("20202a"), false, 2)
-	Net.Pic._oval(on, Vector2(0, -114), Vector2(28, 5), Color("26242a"))
-	on.draw_rect(Rect2(-15, -130, 30, 15), Color("26242a"))
-	on.draw_rect(Rect2(-15, -119, 30, 4), Color("5a3a3a"))
-	on.draw_set_transform(Vector2.ZERO)
+	Dolls.draw(on, "Norb", foot, k * 0.92, {"tip": tip, "lids": 0.0 if shut else -1.0, "lift": clampf(arms, 0.0, 1.0), "turn": 14.0})
 
 
 ## What he makes of two clues that don't go together, before he works it out and after. He's nearly right about a good many.
@@ -919,7 +902,38 @@ class Bore extends Mini:
 	var bored := 0
 	var moved := false
 
+	var booth: SubViewport
+	var brad: Person
+	var phone: Node3D
+	var light: Node3D
+
 	func matters() -> int: return 2
+
+	## Wanda's, from across the table.
+	func _booth() -> void:
+		booth = SpyGames.world(self, Vector2i(420, 149), Vector3(0, 1.95, 5), Vector3(0, 1.36, 0), 1.3, Color("5a8a8e"))
+		var m := Kit.Mesher.new()
+		m.box(Vector3(0, 1.5, -1.2), Vector3(9, 4, 0.1), Color("8ab8bc"), 14)
+		m.box(Vector3(0, 0.78, -1.13), Vector3(9, 0.16, 0.03), Color("e8e0d0"), 5)
+		m.soft(Vector3(0, 1.0, -0.55), Vector3(2.7, 1.5, 0.3), 0.1, Color("b83a34"), 15)
+		for i in 6: m.box(Vector3(-1.1 + i * 0.44, 1.05, -0.39), Vector3(0.02, 1.3, 0.03), Color("8a2a2a"))
+		m.soft(Vector3(0, 0.84, 0.55), Vector3(3.0, 0.08, 0.8), 0.03, Color("ece4d4"))
+		m.box(Vector3(0, 0.4, 0.3), Vector3(2.8, 0.82, 0.04), Color("a83a34"), 9)
+		m.cyl(Vector3(-0.85, 0.88, 0.6), 0.27, 0.22, 0.03, Color("f4f0e8"), 0, 0, 16)
+		for i in 4: m.cyl(Vector3(-0.85 + sin(i * 2.0) * 0.015, 0.91 + i * 0.04, 0.6), 0.18, 0.18, 0.038, Color("d89a4a").lightened(i * 0.04), 6, 0, 14)
+		m.box(Vector3(-0.85, 1.085, 0.6), Vector3(0.07, 0.03, 0.07), Color("f6e08a"))
+		m.cyl(Vector3(1.05, 0.88, 0.55), 0.055, 0.045, 0.2, Color("c83a2a")).cyl(Vector3(1.05, 1.08, 0.55), 0.03, 0.015, 0.05, Color("f0ece0"))
+		m.cyl(Vector3(1.2, 0.88, 0.5), 0.05, 0.045, 0.17, Color("e8b83a"))
+		SpyGames.stand(booth, Kit.show(m.done()), 0, 0)
+		brad = Person.make("Brad", Cast.look("Brad"))
+		SpyGames.stand(booth, brad, 0, -0.05, 6)
+		m = Kit.Mesher.new()
+		m.soft(Vector3.ZERO, Vector3(0.15, 0.29, 0.03), 0.012, Color("1a1a20")).ball(Vector3(0.04, 0.1, 0.016), Vector3(0.016, 0.016, 0.01), Color("6a6a7a"))
+		var skin := Color(Cast.look("Brad").skin)
+		m.soft(Vector3(0, -0.13, -0.02), Vector3(0.11, 0.1, 0.07), 0.04, skin).bar(Vector3(0, -0.15, -0.03), Vector3(-0.2, -0.36, -0.16), 0.05, skin)
+		phone = SpyGames.stand(booth, Kit.show(m.done()), 0.52, 0.3, 10)
+		light = Kit.show(Kit.Mesher.new().ball(Vector3(-0.045, 0.1, 0.018), Vector3(0.014, 0.014, 0.01), Color("ff3a3a"), 0, 2.0).done())
+		phone.add_child(light)
 
 	func auto() -> void:
 		end(1.0)
@@ -980,33 +994,15 @@ class Bore extends Mini:
 	func _draw() -> void:
 		frame("EXPLAINING", "Say the DULLER one. Left or right, then %s. Interesting wakes him up." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 298))
-		draw_rect(r, Color("3a5a5e"))
-		for i in 12: draw_rect(Rect2(r.position + Vector2(i * 70, 210), Vector2(35, 20)), Color("d8d0c0")); draw_rect(Rect2(r.position + Vector2(i * 70 + 35, 210), Vector2(35, 20)), Color("2a2a2e"))
-		draw_rect(Rect2(r.position + Vector2(170, 40), Vector2(500, 220)), Color("a83a3a"))
-		for i in 5: draw_line(r.position + Vector2(220 + i * 100, 40), r.position + Vector2(220 + i * 100, 260), Color("8a2a2e"), 5)
-		draw_rect(Rect2(r.position + Vector2(120, 246), Vector2(600, 52)), Color("d8c8a8"))
-		var nod := (1.0 - up) * 46.0 + (sin(t * 2.0) * 4.0 if up < 0.5 else 0.0)
-		var h := r.position + Vector2(420, 118 + nod)
-		draw_rect(Rect2(r.position + Vector2(350, 180 + nod * 0.4), Vector2(140, 70)), Color("e8e8ee"))
-		draw_rect(Rect2(r.position + Vector2(380, 200 + nod * 0.4), Vector2(80, 14)), Color("ff4a4a"))
-		draw_circle(h, 58, Color("e8b898"))
-		for i in 7: draw_colored_polygon([h + Vector2(-52 + i * 15, -34), h + Vector2(-38 + i * 15, -36), h + Vector2(-48 + i * 17, -78 + absf(i - 3) * 6)], Color("e0c070"))
-		var wide := 0.5 + up * 0.7
-		for q: float in [-22.0, 22.0]:
-			var e := h + Vector2(q, -4)
-			Net.Pic._oval(self, e, Vector2(16, 16 * minf(1.0, wide)), Color.WHITE)
-			draw_circle(e + Vector2(0, 2), 6, Color("2a4a6a"))
-			var lid := 32.0 * clampf(1.0 - up, 0.0, 1.0)
-			draw_rect(Rect2(e + Vector2(-17, -17), Vector2(34, lid)), Color("d8a486"))
-			draw_line(e + Vector2(-16, -17 + lid), e + Vector2(16, -17 + lid), Color("a87a5e"), 3)
-		if show_ > 0.0 and not hit: draw_circle(h + Vector2(0, 32), 13, Color("7a3a3a"))
-		else: draw_line(h + Vector2(-14, 32), h + Vector2(14, 32 + (1.0 - up) * 8.0), Color("7a3a3a"), 5)
-		var ph := r.position + Vector2(560, 150 + (1.0 - up) * 60.0) # the phone. It goes down as he does
-		draw_line(ph + Vector2(0, 44), r.position + Vector2(480, 236), Color("e8b898"), 22)
-		draw_rect(Rect2(ph + Vector2(-24, -44), Vector2(48, 88)), Color("1a1a20"))
-		draw_circle(ph + Vector2(10, -32), 6, Color("4a4a5a"))
-		if int(t * 1.5) % 2: draw_circle(ph + Vector2(-14, -34), 5, Color("ff3a3a"))
-		draw_circle(r.position + Vector2(230, 252), 44, Color("f0ece0")); for i in 4: Net.Pic._oval(self, r.position + Vector2(230, 248 - i * 9), Vector2(34, 9), Color("d89a4a").lightened(i * 0.05))
+		if booth == null: _booth()
+		var going := (1.0 - up) * 0.5 + (sin(t * 2.0) * 0.05 if up < 0.5 else 0.0)
+		brad.nod = going
+		brad.lids = up * 0.85 + 0.15 if up > 0.02 else 0.0
+		if show_ > 0.0 and not hit: brad.talking = 0.1
+		phone.position.y = 1001.31 - (1.0 - up) * 0.2 # it goes down as he does
+		light.visible = int(t * 1.5) % 2 == 1
+		Dolls.show(self, booth, r)
+		var h := r.position + Vector2(420, 118 + going * 60.0)
 		if up < 0.3: text(h + Vector2(66, -40 - fmod(t, 1.5) * 16.0), "Z z z", 24, Color("d8e8ff"), Kit.title)
 		draw_rect(r, UI.LINE, false, 2)
 		text(r.position + Vector2(16, 30), "AWAKE", 19, UI.TEXT, Kit.bold)
@@ -1482,7 +1478,7 @@ class Cupboards extends Mini:
 		hit = goes in dishes or -1 in dishes
 		found += int(hit)
 		if hit:
-			said = "\"What have you got behind your back?\" \"My HANDS.\"" if -1 in dishes and goes not in dishes else FOUND[mini(found - 1, 3)]
+			said = "\"What have you got behind your back?\" \"My hands.\"" if -1 in dishes and goes not in dishes else FOUND[mini(found - 1, 3)]
 			Sound.play("bonk")
 			for i in 2: if dishes[i] == -1: _put_down(i)
 		else:
@@ -2042,7 +2038,7 @@ class Envelopes extends Mini:
 		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the date.", false, "Still sealed. GOOD."],
 		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take casserole?"],
 		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
-		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come TUESDAYS.\"", true, "She TOLD me Thursdays."]]
+		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come Tuesdays.\"", true, "She TOLD me Thursdays."]]
 	var order: Array = []
 	var n := 0
 	var clock := 0.0

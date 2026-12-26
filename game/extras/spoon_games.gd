@@ -134,8 +134,8 @@ class Whose extends Mini:
 
 class Block extends Mini:
 	## There's a present on the bench behind him, with a bow on it. Whoever it's for has just walked in, and he's leaning. Lean the same way he does.
-	const ASKS := [["\"What's that?\"", "\"Is that a BOW?\"", "\"You're standing very WIDE.\"", "\"I'm not looking. I'm just LEANING.\"", "\"Have you gotten TALLER?\"", "\"I can see a corner. It's a nice corner.\""],
-		["\"Is that my... is that a BOX?\"", "\"You're blocking my VIEW, Zib.\"", "\"Why've you got your arms OUT?\"", "\"I'm just STRETCHING. This way.\"", "\"Are you on your TOES?\"", "\"There's a string. There's a string with a CURL in it.\""]]
+	const ASKS := [["\"What's that?\"", "\"Is that a bow?\"", "\"You're standing very wide.\"", "\"I'm not looking. I'm just leaning.\"", "\"Have you gotten taller?\"", "\"I can see a corner. It's a nice corner.\""],
+		["\"Is that my... is that a box?\"", "\"You're blocking my VIEW, Zib.\"", "\"Why've you got your arms out?\"", "\"I'm just stretching. This way.\"", "\"Are you on your toes?\"", "\"There's a string. There's a string with a CURL in it.\""]]
 	var zib := false # it's Zib with something to hide, and Norb who's leaning
 	var to := 0 # where he's leaning: -1, 1, or 2 for over the top
 	var at_ := 0.0
@@ -155,7 +155,7 @@ class Block extends Mini:
 		end(1.0)
 
 	func begin() -> void:
-		said = "\"I just came to see if you were. Um. If there was ANYBODY.\""
+		said = "\"I just came to see if you were. Um. If there was anybody.\""
 
 	func gone() -> float: return maxf(0.0, t - 1.0)
 
@@ -188,7 +188,7 @@ class Block extends Mini:
 			if peek <= 0.0: Sound.play("alert", -10.0)
 			peek = 0.35
 		if gone() >= long():
-			said = "\"...Okay. It's nothing. I can see it's NOTHING.\""
+			said = "\"...Okay. It's nothing. I can see it's nothing.\""
 			Sound.play("win" if seen < 3.0 else "ding")
 			end(clampf(1.05 - seen * 0.09, 0.0, 1.0), 1.4)
 

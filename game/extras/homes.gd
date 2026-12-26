@@ -521,7 +521,7 @@ static func _qui(s: Story, id: String) -> void:
 				g.ui.bark(g.place.things["hm_dewey"].node, ["SHH!", "RENEWED! RENEWED!", "ONE, TWO, THREE, FOUR!"][Workshop._next("dewey", 3)], Color("a8e08a"), 2.1)
 				return
 			await say(s, [["Dewey", "PASSWORD!"], ["Norb", "You've got glasses on."], ["Dewey", "PASSWORD!"], ["Norb", "He's got a key on his perch. He's standing on it. He's looking at me like I've folded a PAGE down."]])
-			await Workshop.quiz(s, ["\"Please?\"", "\"Polly want a CRACKER?\"", "\"Shh.\""], [["Dewey", "LOUDER THAN THAT AND YOU'RE BARRED!"], ["Dewey", "NO FOOD! NO DRINK! CAN'T YOU READ?"], []], 2)
+			await Workshop.quiz(s, ["\"Please?\"", "\"Polly want a cracker?\"", "\"Shh.\""], [["Dewey", "LOUDER THAN THAT AND YOU'RE BARRED!"], ["Dewey", "NO FOOD! NO DRINK! CAN'T YOU READ?"], []], 2)
 			await say(s, [["Dewey", "..."], ["Dewey", "(shh)"], [null, "key"], ["Norb", "He dropped it. We understand each other. He's the first person in there who's ever WHISPERED back."]])
 			put("parrotkey")
 		"hm_q_door":

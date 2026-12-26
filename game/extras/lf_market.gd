@@ -22,7 +22,7 @@ const LOOKS := {
 	"Tomato Grower": {"skin": "c88a68", "hair": "6a4a38", "hair_style": "short", "beard": "full", "top": "c85a4a", "pat": 16, "straps": "4a5a7a", "legs": "4a5a7a", "hat": "straw", "belly": 0.5, "tall": 1.03},
 	"Beekeeper": {"skin": "6e4a38", "hair": "b8b0a8", "hair_style": "bun", "top": "f4f0e0", "legs": "f4f0e0", "shoes": "6a5a40", "hat": "straw", "tall": 0.94},
 	"Pickle Maker": {"skin": "ecc4a4", "hair": "c86a3a", "hair_style": "neck", "glasses": "3a6a3a", "top": "e8e0c8", "straps": "4a7a3a", "legs": "5a5040", "tall": 1.0},
-	"Flower Farmer": {"skin": "a8704e", "hair": "2a2022", "hair_style": "pony", "top": "c87ab8", "legs": "5a6a4a", "shoes": "4a6a4a", "belly": 0.2, "tall": 0.97},
+	"Flower Farmer": {"skin": "b87450", "hair": "1e1a1e", "hair_style": "neck", "top": "b83a68", "legs": "5a6a4a", "shoes": "4a6a4a", "belly": 0.2, "tall": 0.97},
 	"Man With A Fiddle": {"skin": "dcae8e", "hair": "8a8078", "hair_style": "long", "beard": "tache", "top": "f0e8d8", "coat": "5a4636", "legs": "3a3430", "tall": 1.06},
 	"Woman With A Basket": {"skin": "e8bc9c", "hair": "a8a0a0", "hair_style": "curlers", "glasses": "a84a6a", "top": "5a8ab0", "pat": 16, "legs": "e0d4c0", "belly": 0.4, "tall": 0.92}}
 const HELLO := {

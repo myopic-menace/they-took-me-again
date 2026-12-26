@@ -44,7 +44,7 @@ class Chair extends Mini:
 			["", "A break used to be when the MACHINE broke.", [[0, "...Is there more?"], [0, "Go on. I've got nine minutes."]], 1.0],
 			["\"Forty bucks.\"", "Forty bucks.", [[0, "To sit on a lawn?"], [0, "...Worth it."]], 0.9],
 			["Pull up another chair.", "SIT. There's a chair.", [[0, "..."], [0, "Nobody ever says that, hon. They say, \"Where's the key?\""]], 1.0]]]]
-	const URGE := "\"Well, ACTUALLY...\""
+	const URGE := "\"Well, actually...\""
 	var at_ := 0 # who's at the front of the line
 	var pick := 0
 	var phase := "come" # come, talk, pick, say, answer, go

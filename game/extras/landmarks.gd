@@ -13,8 +13,8 @@ const DARLENE := "Darlene"
 const SLOT := "The Slot In The Door"
 const HAND := "Somebody In There"
 const LOOKS := {
-	PASTOR: {"skin": "8a5a40", "hair": "d8d4cc", "hair_style": "bun", "top": "5a4a7a", "legs": "3a3448", "glasses": "c8a040", "apron": "f0ece0", "tall": 0.94},
-	DARLENE: {"skin": "e0ac88", "hair": "c85a3a", "hair_style": "curlers", "top": "e87a9a", "legs": "4aa09a", "glasses": "2a2a2a", "belly": 0.3, "tall": 0.95},
+	PASTOR: {"skin": "8a5a40", "hair": "a8a49e", "hair_style": "bun", "top": "5a4a7a", "legs": "3a3448", "glasses": "c8a040", "apron": "f0ece0", "tall": 0.94},
+	DARLENE: {"skin": "e0ac88", "hair": "a83e1e", "hair_style": "curlers", "top": "e87a9a", "legs": "4aa09a", "glasses": "2a2a2a", "belly": 0.3, "jowl": 0.6, "tall": 0.95},
 }
 const NAMES := {PASTOR: "c8b0f0", DARLENE: "ff9ab8", SLOT: "e8d0a0", HAND: "a8c8d8"}
 const TALK := {

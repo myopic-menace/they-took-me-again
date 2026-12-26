@@ -51,10 +51,10 @@ class Still extends Mini:
 		[8.2, 3.6, "fly", "There's a fly. It's on the nose. It's MOVING IN."],
 		[12.2, 3.2, "comb", "She's got a comb. Nobody's combed it since 2009."],
 		[15.8, 4.2, "say", "\"Nice FEDORA, honey.\""]]
-	const FLINCH := ["\"You moved.\"", "\"You moved AGAIN.\"", "\"Honey, that's your EYEBROW now.\"", "\"I'll just do the other side to match.\"", "\"...We'll put you further back.\""]
+	const FLINCH := ["\"You moved.\"", "\"You moved again.\"", "\"Honey, that's your EYEBROW now.\"", "\"I'll just do the other side to match.\"", "\"...We'll put you further back.\""]
 	var moved := 0
 	var jolt := 0.0
-	var said := "\"Hold still, honey. Don't touch ANYTHING.\""
+	var said := "\"Hold still, honey. Don't touch anything.\""
 	var puffs: Array = []
 
 	func matters() -> int: return 1
@@ -75,7 +75,7 @@ class Still extends Mini:
 		if not q.is_empty() and jolt <= 0.0: said = q[3]
 		if not q.is_empty() and q[2] == "powder" and fmod(t, 0.4) < dt: _puff()
 		if t >= LONG:
-			said = "\"All done, honey. You can BLINK.\"" if moved == 0 else "\"There. That's... there.\""
+			said = "\"All done, honey. You can blink.\"" if moved == 0 else "\"There. That's... there.\""
 			Sound.play("win" if moved == 0 else "ding")
 			end(clampf(1.0 - moved * 0.22, 0.0, 1.0), 1.4)
 
@@ -199,7 +199,7 @@ class Key extends Mini:
 			loud = 0.0
 			if jingles < 4: up = maxf(0.0, up - 0.1)
 			Sound.play("key")
-			_say(["Mike: \"Mmf. ...Tambourine.\"", "Mike: \"...Wrong key.\"", "Mike: \"...Come in on the FOUR.\""][(jingles - 1) % 3], 2.0)
+			_say(["Mike: \"Mmf. ...Tambourine.\"", "Mike: \"...Wrong key.\"", "Mike: \"...Come in on the four.\""][(jingles - 1) % 3], 2.0)
 		if up >= 1.0 or t > 55.0:
 			_say("Got it. He's smiling." if up >= 1.0 else "He's rolled over. He's... HANDED it to me.", 9.0)
 			Sound.play("win")
@@ -246,7 +246,7 @@ class Tied extends Mini:
 	## It's in park, but it's still a saucer. Lean on the ropes to keep it level, and it gets dressed up as something else.
 	const NAMES := ["A WATER FEATURE", "A BOUNCY CASTLE", "THE BIGGEST HAT IN OHIO"]
 	const DO := [["Rocks. More rocks.", "Hose. On. Not THAT much.", "A cherub. From my mother's bathroom."], ["Pump. Pump. PUMP.", "Four towers. One's only a HALF tower.", "Shoes off. There's a sign."], ["Every bedspread in the motel.", "Pin the brim. It's a NARROW brim.", "The band. It's Mrs. Hendershot's curtains."]]
-	const TIPS := ["It BEEPED! Get it down, get it DOWN!", "Glorna: \"It does that, dear. It's HAPPY.\"", "That's a rock through a windshield. It's Dale's.", "Nobody look up."]
+	const TIPS := ["It BEEPED! Get it down, get it DOWN!", "Glorna: \"It does that, dear. It's happy.\"", "That's a rock through a windshield. It's Dale's.", "Nobody look up."]
 	var what := 0
 	var lean := 0.0
 	var v := 0.0
@@ -383,10 +383,10 @@ class Coats extends Mini:
 		var e := eyes()
 		if e == 2:
 			right += 1
-			said = ["Wanda: \"Two eyes. That's a customer.\"", "Wanda: \"I'd sell him a pie.\"", "Wanda: \"Who's that? He looks NORMAL.\""][n]
+			said = ["Wanda: \"Two eyes. That's a customer.\"", "Wanda: \"I'd sell him a pie.\"", "Wanda: \"Who's that? He looks normal.\""][n]
 			Sound.play("chime")
 		else:
-			said = {0: "Wanda: \"He's got no eyes, sugar.\"  Norb: \"He's SHY.\"", 1: "Wanda: \"One eye?\"  Norb: \"He's WINKING.\"", 3: "Wanda: \"Three eyes?\"  Norb: \"He's READING.\"", 4: "Wanda: \"FOUR?\"  Norb: \"He's an OPTICIAN.\""}.get(e, "Wanda: \"...Sure.\"")
+			said = {0: "Wanda: \"He's got no eyes, sugar.\"  Norb: \"He's shy.\"", 1: "Wanda: \"One eye?\"  Norb: \"He's winking.\"", 3: "Wanda: \"Three eyes?\"  Norb: \"He's reading.\"", 4: "Wanda: \"FOUR?\"  Norb: \"He's an OPTICIAN.\""}.get(e, "Wanda: \"...Sure.\"")
 			Sound.play("bonk", -6.0)
 
 	func _input(e: InputEvent) -> void:
@@ -464,7 +464,7 @@ class Coats extends Mini:
 class Cookie extends Mini:
 	## The last one there is, and it's for two. The crack goes down by itself. All he can do is keep it in the middle, and the ground's humming.
 	const DOWN := 6.5
-	const WORDS := ["Norb: \"Slowly. SLOWLY. It's from March.\"", "Mrs. Hendershot: \"You've got your mother's thumbs.\"", "Norb: \"Raisin. Raisin COMING UP.\"", "Mrs. Hendershot: \"Harold always took the small half. He thought I didn't know.\"", "Norb: \"...Don't anybody BREATHE.\""]
+	const WORDS := ["Norb: \"Slowly. SLOWLY. It's from March.\"", "Mrs. Hendershot: \"You've got your mother's thumbs.\"", "Norb: \"Raisin. Raisin COMING UP.\"", "Mrs. Hendershot: \"Harold always took the small half. He thought I didn't know.\"", "Norb: \"...Don't anybody breathe.\""]
 	var x := 0.0
 	var v := 0.0
 	var hum := 0.0
@@ -574,13 +574,13 @@ class Cookie extends Mini:
 class Banner extends Mini:
 	## Five loose bits, and a stapler. They flap. Get under one, and press while it's flat to the wall. Nobody on this planet's ever seen two things joined.
 	const SAYS := ["HAPPY", "HATCH", "DAY", "ZIB", "!"]
-	const AWE := ["Vleem: \"What was that SOUND?\"", "Vleem 2: \"It's... it's still THERE. She let GO, and it's still there.\"", "Vleem 3: \"Fetch my mother. Fetch EVERYBODY's mother.\"", "Glorna: \"Kevin's crying. Kevin's a STEP.\"", "Vleem: \"Do ME. Do my SLEEVE.\""]
-	const OOPS := ["Barb: \"That was a THUMB.\"", "Barb: \"That's the wall, hon. It's very WELL attached, now.\"", "Glorna: \"Was that one for practice, dear?\""]
+	const AWE := ["Vleem: \"What was that sound?\"", "Vleem 2: \"It's... it's still there. She let GO, and it's still there.\"", "Vleem 3: \"Fetch my mother. Fetch EVERYBODY's mother.\"", "Glorna: \"Kevin's crying. Kevin's a step.\"", "Vleem: \"Do me. Do my sleeve.\""]
+	const OOPS := ["Barb: \"That was a thumb.\"", "Barb: \"That's the wall, hon. It's very WELL attached, now.\"", "Glorna: \"Was that one for practice, dear?\""]
 	var x := 0.0
 	var up: Array[bool] = [false, false, false, false, false]
 	var slips := 0
 	var bang := 0.0
-	var said := "Barb: \"You just need to catch it when it's FLAT.\""
+	var said := "Barb: \"You just need to catch it when it's flat.\""
 
 	func matters() -> int: return 1
 

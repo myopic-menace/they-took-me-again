@@ -231,7 +231,7 @@ func _n5() -> void:
 		return
 	await _note("ao_n5", [["Norb", "\"NO. 5. BENCH. SAT. STOOD UP. SAT AGAIN. ADEQUATE.\""], ["Norb", "He's crossed out \"ADEQUATE\"."], ["Norb", "He's put \"NICE\"."], ["Kiran", "Is that bad? That feels bad, man. That's like when my dad says \"interesting\"."],
 		["Norb", "He was here for two hours. There's wool on it. There's a mark, where he put his clipboard down. It's got round corners."], ["Norb", "There's no \"NEXT\" on this one."], ["Norb", "So this is the last thing he looked at. And then he went to write his report."]])
-	var i := await pick("ao_theory", ["\"He's going to close the TOWN.\"", "\"He's going to close the BENCH.\"", "\"We've got till NOON.\""])
+	var i := await pick("ao_theory", ["\"He's going to close the town.\"", "\"He's going to close the bench.\"", "\"We've got till noon.\""])
 	await talk([[["Kiran", "Again? I just restocked."]], [["Kiran", "Dude. It's the only one with a back."]], [["Kiran", "Why noon?"], ["Norb", "It's ALWAYS noon."]]][i])
 	await talk([["Sheriff Buckley", "NORBERT! There's a fella at the edge of town! He's got a van, and a clipboard, and he's looking at a HOUSE!"], ["Norb", "He's here. Get everybody. Get the good banner. Line up in the square, and nobody say anything TRUE!"]])
 	s.done("ao_called")
@@ -321,7 +321,7 @@ func _met() -> void:
 	await talk([[AUD, "Good afternoon. I have been here since eleven. I do not have an appointment."], ["Norb", "It's you. It's the... WE'RE ADEQUATE! It says so! It's on the TRASH CAN!"], [AUD, "I know. I wrote it."], ["Norb", "You're closing the town."], [AUD, "No."], ["Norb", "You're closing the bench."], [AUD, "I would not touch the bench."], ["Norb", "Then what do you want?"], [AUD, "I am returning a lid."], [null, "clunk"], ["Norb", "..."]])
 	await talk([["Norb", "\"B. PLUNKETT.\" That's not a clipboard. That's tupperware."], [AUD, "It said to. It was on the tuna."], ["Norb", "Then what's all this? The gnomes! The BREAD! You were on that bench for two HOURS!"], [AUD, "I was early. I had not planned for that. I looked at things. Then I wrote down that I had."],
 		["Norb", "In what capacity?"], [AUD, "None. It is my day off."]])
-	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the AUDITING?\""])
+	var i := await pick("ao_when", ["\"When was your LAST one?\"", "\"You get DAYS OFF?\"", "\"Who's doing the auditing?\""])
 	await talk([[[AUD, "This is it."], ["Norb", "This is your last one?"], [AUD, "It is also my first."]], [[AUD, "I get one. I am having it now."]], [[AUD, "Nobody. I left a cone."]]][i])
 	await talk([[AUD, "I have applied every year. For eleven thousand years. It was always turned down."], ["Norb", "That's MONSTROUS. Who turned it down?"], [AUD, "I did."], [AUD, "There was nobody to cover."], ["Norb", "So what changed?"], [AUD, "Somebody put a cardigan on me. I was asleep for nine hours. And when I woke up, nothing had gone wrong."], [AUD, "It was very upsetting."],
 		["Norb", "Mother's at the store. Supper's not till six."], [AUD, "That is five hours. ...What does one DO?"], ["Norb", "On a day off?"], [AUD, "I have brought a pencil."], ["Norb", "...Sir. I haven't had a MONDAY since 2006. You have come to the greatest living expert."]])
@@ -503,7 +503,7 @@ func _supper() -> void:
 	await say("Mom", "And what is it when you're not?")
 	g.hush()
 	g.loose()
-	var i := await pick("ao_called_it", ["\"It's called SUPPER, sir.\"", "\"It's called SECONDS. You'll see.\"", "(Pass him a fork.)"])
+	var i := await pick("ao_called_it", ["\"It's called SUPPER, sir.\"", "\"It's called seconds. You'll see.\"", "(Pass him a fork.)"])
 	await talk([[[AUD, "Supper."], [AUD, "...There was no box for that."]], [[AUD, "I have not had firsts."], ["Mom", "He's right, though, hon."]], [[AUD, "..."], [AUD, "Thank you. I will not be signing for this."]]][i])
 	g.lock()
 	await g.wait(0.6)

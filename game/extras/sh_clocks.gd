@@ -9,7 +9,7 @@ const INFO := {"name": "About Time", "sign": "ABOUT TIME", "wide": 5.6, "who": "
 	"quiet": "They're all wound. Now we wait. That's most of the job.", "wants": "It's seven feet tall, and it's wrong. Once every hour. On purpose. I've got to have it.",
 	"verbs": {"sh_bench": "Set some clocks", "sh_wall": "Work out what time it is", "sh_tall": "Look at the tall one", "sh_card": "Ask why he was late", "lr_granddad": "Ask it the time"}}
 const NAMES := {"Ansel": "a8d8b0"}
-const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "short", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
+const LOOKS := {"Ansel": {"skin": "e0b898", "hair": "b8b0a8", "hair_style": "tufts", "top": "5a7a5a", "pat": 13, "legs": "4a4038", "glasses": "c8ccd4", "apron": "4a3a30", "beard": "tache", "tall": 0.98}}
 const NEWS := {"sh_ck": {"when": ["card", 11], "in": "pudding", "thing": "sh_ck_door", "say": ["A clock shop", "About Time. Sixty clocks in the window, and they all say something different."], "c": "a8d8b0"}}
 const MEDALS := {"sh_late": ["Better Late", "I've heard all twelve reasons. He'd have had me with two.", "Ask Ansel why he was late until he runs out of reasons."]}
 const FACTS := ["If you're one minute slow, you're right once every two years. Broken clocks do better. Think about who you trust.", "A clock's got a face and two hands, and in all these years nobody's ever asked it how it's doing.",
@@ -125,7 +125,7 @@ class Hands extends ShJob:
 		var off := absi(at - int(them[n][2]))
 		off = mini(off, 720 - off)
 		var it := "%d:%02d" % [12 if int(them[n][2]) < 60 else int(them[n][2]) / 60, int(them[n][2]) % 60]
-		served(3 if off == 0 else 1 if off <= 15 else 0, "\"On the dot!\" $3." if off == 0 else "\"It's nearly %s. So was I.\" $1." % it if off <= 15 else "\"That's %s? It's not even the same DAY.\"" % it, off == 0)
+		served(3 if off == 0 else 1 if off <= 15 else 0, "\"On the dot!\" $3." if off == 0 else "\"It's nearly %s. So was I.\" $1." % it if off <= 15 else "\"That's %s? It's not even the same day.\"" % it, off == 0)
 		Sound.play("chime", -8.0)
 
 	func _draw() -> void:

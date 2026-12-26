@@ -378,7 +378,7 @@ class Rope extends Mini:
 				beam = 2.2
 				y = maxf(0.0, y - 0.16)
 				v = 0.0
-				said = ["\"Hello? ...Is that a big SPIDER?\"", "\"Evening!\"", "\"Mind the lampshade!\""][seen % 3]
+				said = ["\"Hello? ...Is that a big spider?\"", "\"Evening!\"", "\"Mind the lampshade!\""][seen % 3]
 				talk = 2.2
 				Sound.play("alert", -6.0)
 			elif on <= 0.0:
@@ -470,7 +470,7 @@ class Safe extends Mini:
 			if n >= 3: end(1.0, 1.1)
 		else:
 			bad = 0.5
-			said = Fresh.of(["\"Nothing. It's ignoring me. I know how that FEELS.\"", "\"No. Louder. It should be LOUDER.\""])
+			said = Fresh.of(["\"Nothing. It's ignoring me. I know how that feels.\"", "\"No. Louder. It should be louder.\""])
 			Sound.play("bad", -8.0)
 
 	func _draw() -> void:

@@ -75,6 +75,8 @@ var case_sub: Label
 var goal_tag: HBoxContainer
 var second := false # the story is what he isn't tracking
 var case_box: PanelContainer
+var walked := 0.0 # for how long he's been walking, which is when those two get out of the way
+var _told := "" # what they said last
 var target: Variant = null # where the goal is, on screen
 var stage: Stage
 
@@ -1059,9 +1061,13 @@ func _process(dt: float) -> void:
 	var under := over.get_child_count() > 0
 	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
 	toasts.visible = not full
+	var told := goal_label.text + case_label.text
+	if told != _told: # long enough to read it, if he's walking
+		_told = told
+		walked = -4.0
 	for b: Control in [goal_box, case_box]: # a tall question pushes the news up over these
 		var covered := talk.visible and toasts.get_children().any(func(t: Control) -> bool: return t.get_global_rect().intersects(b.get_global_rect()))
-		b.modulate.a = 0.0 if under else move_toward(b.modulate.a, 0.0 if covered else 1.0, dt * 6.0)
+		b.modulate.a = 0.0 if under else move_toward(b.modulate.a, 0.0 if covered or walked > 0.4 else 1.0, dt * (6.0 if covered or walked <= 0.4 else 2.0))
 	toasts.process_mode = Node.PROCESS_MODE_DISABLED if full else Node.PROCESS_MODE_INHERIT
 	if not _later.is_empty() and not full: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:

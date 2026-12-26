@@ -43,7 +43,7 @@ const LOOKS := {
 	"Man Walking Backwards": {"skin": "e0a888", "hair": "b86a3a", "hair_style": "short", "beard": "full", "top": "6aa050", "legs": "5a5a62", "shorts": true, "socks": "f0f0f0", "shoes": "d8d8d8", "tall": 1.01},
 	"Girl With A Clipboard": {"skin": "c89070", "hair": "3a2018", "hair_style": "pony", "glasses": "3a6ac8", "top": "e84a4a", "legs": "3a4a7a", "shoes": "f0f0f0", "tall": 0.63},
 	"Woman In Gardening Gloves": {"skin": "f0c4a8", "hair": "b8b0a8", "hair_style": "bun", "top": "f0e0c0", "straps": "4a7a4a", "legs": "4a7a4a", "hat": "straw", "belly": 0.3, "tall": 0.94},
-	"Boy Selling Candy Bars": {"skin": "e8b494", "hair": "8a5a30", "hair_style": "short", "top": "4a7ac8", "print": "f0f0f0", "legs": "8a7a58", "shorts": true, "tall": 0.66},
+	"Boy Selling Candy Bars": {"skin": "e8b494", "hair": "5a3020", "hair_style": "short", "top": "4a7ac8", "print": "f0f0f0", "legs": "8a7a58", "shorts": true, "tall": 0.66},
 	"Baker On The Early Shift": {"skin": "b07a58", "hair": "2a2220", "beard": "tache", "top": "f4f4f0", "legs": "8a96a4", "hat": "toque", "belly": 0.7, "tall": 0.99},
 	"Mail Carrier": {"skin": "b87a58", "hair": "3a3030", "hair_style": "neck", "top": "a8c0dc", "legs": "3a4660", "shorts": true, "socks": "f0f0f0", "shoes": "2a2a2a", "hat": "cap", "hat_c": "3a4660", "tall": 0.98},
 	"Bus Driver Off Duty": {"skin": "9a6448", "hair": "4a4040", "hair_style": "short", "top": "8ab0d8", "tie": "2a3a5a", "legs": "2a3a5a", "hat": "cap", "hat_c": "2a3a5a", "belly": 0.5, "tall": 1.0},

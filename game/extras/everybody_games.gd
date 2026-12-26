@@ -59,7 +59,7 @@ class Learner extends Mini:
 		if again <= 0.0 and gone() < LONG - 5.0:
 			again = 11.0
 			mixed = Settings.by(1.4, 2.0)
-			said = "Zib: \"MY left, or YOUR left?\""
+			said = "Zib: \"MY left, or your left?\""
 			Sound.play("alert", -8.0)
 		next -= dt
 		if next <= 0.0 and gone() < LONG - 3.4:

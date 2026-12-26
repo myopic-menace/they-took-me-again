@@ -10,7 +10,7 @@ const INFO := {"name": "The Pudding Post", "sign": "THE PUDDING POST", "wide": 7
 	"quiet": "Nothing's happened since the last time you asked. I checked. I looked out of both windows.",
 	"verbs": {"sv_copy": "Write some headlines", "sv_ads": "The classified ads", "sv_press": "Look at the press", "sv_backs": "Read an old one"}}
 const NAMES := {"Josephine": "f0d890"}
-const LOOKS := {"Josephine": {"skin": "e4b498", "hair": "c86a2a", "hair_style": "short", "top": "e8e4d8", "straps": "5a3a2a", "legs": "4a4238", "glasses": "3a3a44", "tall": 0.95}}
+const LOOKS := {"Josephine": {"skin": "e4b498", "hair": "b8582a", "hair_style": "messy", "top": "e8e4d8", "straps": "5a3a2a", "legs": "4a4238", "glasses": "3a3a44", "tall": 0.95}}
 const NEWS := {"sv_nw": {"when": ["card", 12], "in": "pudding", "thing": "sv_nw_door", "say": ["The newspaper's got an office", "The Pudding Post. She needs headlines. I think in headlines."], "c": "f0d890"}}
 const MEDALS := {"sv_ads": ["Classified", "I put six ads in the paper, and six people wrote back. That's six more than I'd allowed for.", "Put every one of his ads in the Pudding Post, and read the answers."]}
 const FACTS := ["Newspapers used to come out twice a day. There was twice as much THEN, then.", "Upper case letters are called that because they were in the upper case. The truth's just lying around in there.", ["@Josephine", "She writes it, prints it and delivers it. If she ever stops, nothing will have happened."], ["@Josephine", "The press goes \"ka-CHUNK, whirr\". I've been listening. It's never said anything I could quote."]]
@@ -93,7 +93,7 @@ static func ads(s: Story) -> void:
 		return
 	var q: Array = ADS[placed()]
 	if await Shops.pick(g, ["Norb", "A dollar for an ad. The whole TOWN reads this. (He's got $%d.)" % Purse.cash()], ["Put it in: \"%s\"" % q[0]], "(Just read the others)") < 0:
-		g.bark(Fresh.of(["\"FOUND: a glove. It's a LEFT. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
+		g.bark(Fresh.of(["\"FOUND: a glove. It's a left. You know who you are.\"", "\"PIANO, free. You must also take the man.\"", "\"WILL TRADE.\" That's all it says. That's a NEGOTIATOR."]))
 		return
 	if await Services.short(s, "nw", 1): return
 	Services.box()["nw_ad"] = placed()
@@ -125,8 +125,8 @@ static func test(s: Story, bad: Callable) -> void:
 class Heads extends ShJob:
 	const ROOM := 330.0
 	const PX := 26
-	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the PAPER.\"", "\"I'd have to fold it.\""]
-	const WRONG := ["\"That's not what HAPPENED.\"", "\"It'd sell. I'd go to JAIL.\"", "\"Read it again. The story, not the headline.\""]
+	const LONG := ["\"It goes off the PAGE, hon. It goes onto the desk.\"", "\"It's true. It's all true. I don't have the paper.\"", "\"I'd have to fold it.\""]
+	const WRONG := ["\"That's not what happened.\"", "\"It'd sell. I'd go to jail.\"", "\"Read it again. The story, not the headline.\""]
 	const YES := ["\"PRINT it.\"", "\"Oh, that's good. That's going up on the wall.\"", "\"True, and short. Like my uncle.\"", "\"Stop the press. Well, START it.\""]
 	var them: Array = []
 	var order: Array = [] # which headline's on each line

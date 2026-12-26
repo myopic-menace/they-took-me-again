@@ -479,7 +479,7 @@ func _friday() -> void:
 	await say("Mom", "Well, now. Who'd do a thing like that?")
 	g.hush()
 	s.right = 2 if g.robot else -1
-	var i := await pick("lv_pen", ["\"It's REX.\"", "\"It's YOU, Mother.\"", "\"It's GREG.\""])
+	var i := await pick("lv_pen", ["\"It's Rex.\"", "\"It's YOU, Mother.\"", "\"It's Greg.\""])
 	s.right = -1
 	if i == 0:
 		await say("Mom", "He'd have said, hon. That man says everything. Twice, if it's windy.")
@@ -498,8 +498,8 @@ func _friday() -> void:
 	await say("Mom", "And there was somebody at the bottom, with a pen.")
 	await say("Mom", "What do you want to say to him, sweetheart?")
 	g.hush()
-	var j := await pick("lv_reply", ["\"It was green. I BELIEVE you.\"", "\"You skipped part FORTY.\"", "\"What KIND of pen is that?\""])
-	await say("Norb", ["\"Dear Greg. It was green. I BELIEVE you.\" That's it. I don't have a part two.", "\"Dear Greg. You skipped part FORTY. I'm not angry. I'm giving you another CHANCE.\"", "\"Dear Greg. What KIND of pen is that? It's got real AUTHORITY.\""][j])
+	var j := await pick("lv_reply", ["\"It was green. I BELIEVE you.\"", "\"You skipped part forty.\"", "\"What KIND of pen is that?\""])
+	await say("Norb", ["\"Dear Greg. It was green. I BELIEVE you.\" That's it. I don't have a part two.", "\"Dear Greg. You skipped part forty. I'm not angry. I'm giving you another chance.\"", "\"Dear Greg. What KIND of pen is that? It's got real authority.\""][j])
 	await say("Mom", "I'll find you a stamp.")
 
 
@@ -518,7 +518,7 @@ class Filibuster extends Mini:
 	var left := 1.0
 	var right_ := 0
 	var hush := 0.0
-	var said := "\"This isn't a FEDORA. It's a...\""
+	var said := "\"This isn't a fedora. It's a...\""
 	var good := true
 
 	func matters() -> int: return 1
