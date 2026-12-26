@@ -552,10 +552,10 @@ class Talk extends Mini:
 			for w: String in Mlady.CLUB: # whoever's talking sits up
 				l = G.looks.get(w, Mlady.LOOKS.get(w, {}))
 				var on: bool = state != 2 and n < lines.size() and lines[n][2] == w
-				ConGames.body(self, a + Vector2(386 + i * 98, 356 - (12.0 if on else 0.0) + sin(t * 2.0 + i) * 2.0), 1.05, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+				Dolls.draw(self, l, a + Vector2(386 + i * 98, 356 - (12.0 if on else 0.0) + sin(t * 2.0 + i) * 2.0), 1.05, {"face": -1.0, "talk": on})
 				if on: middle(a + Vector2(386 + i * 98, 168), w, 18, UI.AMBER, Kit.bold)
 				i += 1
-		else: ConGames.body(self, a + Vector2(650, 352 + lean), 1.15, Color(l.get("dress", l.get("top", "8a8a8a"))), Color(l.get("skin", "d8a888")), Color(l.get("hair", "3a3030")), "", -1.0)
+		else: Dolls.draw(self, l, a + Vector2(650, 352 + lean), 1.15, {"face": -1.0})
 		draw_rect(Rect2(a + Vector2(2, 300), Vector2(876, 178)), Color("3a2624")); draw_rect(Rect2(a + Vector2(150, 286), Vector2(580, 24)), Color("d8d0c0"))
 		for z: float in [330.0, 560.0]: draw_circle(a + Vector2(z, 282), 16, Color("f0ece0")); draw_circle(a + Vector2(z, 280), 11, Color("c8783a"))
 		if n < lines.size():

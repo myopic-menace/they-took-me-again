@@ -199,8 +199,7 @@ class Walk extends Mini:
 		for i in 8: draw_rect(Rect2(st + Vector2(-108 + i * 27, -206), Vector2(27, 42)), Color("d8483a") if i % 2 else Color("f0e8d8"))
 		var l: Dictionary = SwapMeet.LOOKS.get(o.get("who", "Bo"), {})
 		var fed := 1.0 - wait
-		ConGames.body(self, st + Vector2(4, -16), 1.12, Color(l.get("dress", l.get("top", "8a8a6a"))), Color(l.get("skin", "e0b090")), Color(l.get("hair", "3a3030")))
-		if fed > 0.55: draw_line(st + Vector2(-22, -84), st + Vector2(30, -74), Color(l.get("skin", "e0b090")), 11); draw_line(st + Vector2(30, -88), st + Vector2(-20, -72), Color(l.get("skin", "e0b090")), 11) # arms folded
+		Dolls.draw(self, l if not l.is_empty() else Cast.look("Bo"), st + Vector2(4, -16), 1.12, {"face": 0.6, "pose": "arms" if fed > 0.55 else "stand"})
 		draw_rect(Rect2(st + Vector2(-104, -52), Vector2(208, 14)), Color("8a6440")); draw_rect(Rect2(st + Vector2(-100, -38), Vector2(200, 38)), Color("c8bca0"))
 		if warn > 0.0 or other > 0.0: # and another customer
 			var x := lerpf(330.0, 236.0, 1.0 - warn / 1.1) if warn > 0.0 else 236.0

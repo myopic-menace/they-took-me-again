@@ -93,7 +93,7 @@ class Doors extends Mini:
 		for i in 11: draw_line(a + Vector2(maxf(fposmod(i * 88.0 - x * 2600.0, 968.0) - 88.0, 2.0), 414), a + Vector2(clampf(fposmod(i * 88.0 - x * 2600.0, 968.0) - 44.0, 2.0, 878.0), 414), Color("98988c"), 3)
 		var c := a + Vector2(690, 446) # Clyde
 		var eyes := [1.0, 1.0, -1.0][look] as float
-		ConGames.body(self, c, 1.35, Color("e8703a"), Color("b07a58"), Color("3a3230"), "", eyes)
+		Dolls.draw(self, "Clyde", c, 1.35, {"face": eyes})
 		if look > 0: draw_circle(c + Vector2(0, -214), 30, Color("f4f0e6"))
 		if look == 1: middle(c + Vector2(0, -196), "?", 46, UI.AMBER.darkened(0.5), Kit.bold)
 		if look == 2: middle(c + Vector2(0, -196), "!", 52, Color("c8402a"), Kit.bold)
