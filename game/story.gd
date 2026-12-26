@@ -771,6 +771,9 @@ func _case(k: String) -> void:
 		if s.has("play") or s.has("mini"):
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
+		elif s.has("mail"):
+			await _computer(s.mail, 1)
+			await _case_talk(s.then)
 		Ways.aside(self, k, n)
 		if k == "daily": Daily.noted(g, n)
 		if c.has("chore") and n + 1 == c.stops.size():
@@ -1751,6 +1754,10 @@ func _forum() -> Array:
 
 func _mail() -> Array:
 	var l: Array = Inbox.mail(self)
+	for id: String in G.cases: # what came for a case stays, once he's read it
+		var stops: Array = Cases.find(id).get("stops", [])
+		for i in stops.size():
+			if stops[i].has("mail") and (int(G.cases[id]) > i or int(G.cases[id]) < 0): l.append(stops[i].mail)
 	if at_least("bill"):
 		l.append({"title": "Your order has shipped", "from": "Circuit Barn", "text": "1x lamp\n1x lamp\n1x lamp\n\nBill to: REGULAR STEVE\nShip to: REGULAR STEVE\nNotes: \"LAMP FOR LOOKING AT. NOT FOR EATING. AGAIN.\"\n\nYou are receiving this because Kiran typed the wrong address and is not sorry."})
 	l.append({"title": "Dinner", "from": "Mom (from upstairs)", "text": "NORBERT\n\nI KNOW YOU READ THESE FASTER THAN YOU ANSWER ME\n\nMEATLOAF AT SIX\n\nLOVE MOM\n\nPS HOW DO I TURN OFF THE BIG LETTERS"})
@@ -1770,10 +1777,10 @@ func _shop() -> Array:
 		{"title": "\"I SURVIVED AN ABDUCTION\" mug", "from": "$8.99, proof required", "text": "To purchase this mug, please upload proof.\n\nProof declined. (Last tried: 212 times.)" if not at_least("after") else "Proof accepted.\n\nYour mug is on its way. The whole warehouse signed the box."}]
 
 
-func _computer(extra := {}) -> String:
+## `extra` is what he's sat down for: a post, or with `app` 1 a letter in the mail. It opens by itself.
+func _computer(extra := {}, app := 0) -> String:
 	var f := _forum()
-	if not extra.is_empty():
-		f.push_front(extra)
+	if not extra.is_empty() and app == 0: f.push_front(extra)
 	Sound.play("boot")
 	g.norb.position = g.place.spots["chair"]
 	g.norb.turn(PI, true)
@@ -1784,11 +1791,11 @@ func _computer(extra := {}) -> String:
 	var did := ""
 	var at := []
 	while true:
-		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
+		var q := {"apps": [["DoYourOwn", f + OpenLine.posts() + Net.threads()], ["Mail", ([extra] if app == 1 else []) + _mail()], ["Shop", _shop()], ["Web", []], ["Buddies", []]]}
 		if where != "": # back on the page he was on, where he was on it
 			q.merge({"where": where, "been": been, "spot": spot})
 		elif not at.is_empty(): q.merge({"app": at[0], "row": at[1]})
-		elif not extra.is_empty() or G.step_id == "wake": q["need"] = true
+		elif not extra.is_empty() or G.step_id == "wake": q["need"] = app
 		var m := Net.Browser.new(q)
 		await g.play(m)
 		did = m.did
@@ -2332,7 +2339,7 @@ func _two() -> Array:
 
 	{"id": "post", "place": "basement", "hour": 21.5, "back": "stairs", "goal": "Post the proof", "sub": "Home, downstairs, computer. History is waiting.", "at": "basement:pc", "need": ["posted"], "clues": [], "wears": {"pants": ""},
 		"on": {"pc": func() -> void:
-			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "write it, TruthHound_88", "act": "post", "do": "POST IT", "photos": G.photos.slice(0, 3), "text": "Attached: three photographs.\n\n%s\nLast night I was taken. I looked one in the eye. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
+			var d := await _computer({"title": "[ NEW POST ] PROOF. ACTUAL PROOF.", "from": "TruthHound_88, not posted yet", "act": "post", "do": "POST IT", "photos": G.photos.slice(0, 3), "text": "Attached: three photographs.\n\n%s\nLast night I was taken. I looked one in the eye. They have carpets.\n\nI await your apologies in the order they are received." % _proof()})
 			if d != "post":
 				g.bark("I can't leave history in my drafts. Post it.")
 				return

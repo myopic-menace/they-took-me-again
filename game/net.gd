@@ -183,7 +183,7 @@ class Browser extends Mini.Computer:
 	func started() -> void:
 		if not o.has("need"): return
 		front.mode = ""
-		go_to(0)
+		go_to(int(o.need) if o.need is int else 0)
 		use()
 
 	func waiting(i: int) -> int:
@@ -487,6 +487,7 @@ class Browser extends Mini.Computer:
 		var from := r.position.y
 		var y := from
 		var ink := Color(p.get("ink", "2a2824"))
+		var above := ""
 		for b: Array in l:
 			var h := 0.0
 			match b[0]:
@@ -546,11 +547,12 @@ class Browser extends Mini.Computer:
 							on.draw_rect(Rect2(x, up + 31, w, 11), Color(ink, 0.18))
 							on.draw_rect(Rect2(x, up + 31, w * float(q[1]) / 10.0 * minf(1.0, load_t - 0.4), 11), Color(p.get("btn", ["c86a10"])[0]))
 				"a":
-					h = 54.0
+					var gap := 10.0 if above in ["c", "p"] else 0.0
+					h = 54.0 + gap
 					if on:
 						var n := links.size()
-						var q := Rect2(x, y, w, 46)
-						links.append([q, b[2], y + seen - view.position.y])
+						var q := Rect2(x, y + gap, w, 46)
+						links.append([q, b[2], y + gap + seen - view.position.y])
 						if _in(y, h, view): _button(on, p, b, q, n == at_)
 				"hr":
 					h = 22.0
@@ -576,6 +578,7 @@ class Browser extends Mini.Computer:
 						WebPics.draw(on, b[1], q, t)
 						on.draw_rect(q, Color(ink, 0.8), false, 3)
 			y += h
+			above = b[0]
 		return y - from
 
 	## A link, as a button of whatever kind they've got there. In his bookmarks it's a line of its own.
@@ -783,360 +786,13 @@ class Pic:
 
 static func play(which: String) -> Mini:
 	match which:
-		"hats": return Hats.new()
-		"popups": return Popups.new()
-		"flame": return Flame.new()
-		"bid0": return Bid.new({"id": "won_hat54", "what": "HAT, 1954. ONE CAREFUL HEAD", "pic": "fedora", "start": 9, "wild": 0.5})
-		"bid1": return Bid.new({"id": "won_string", "what": "BOX OF STRING (MIXED)", "pic": "pie", "start": 4, "wild": 0.8})
-		"bid2": return Bid.new({"id": "won_rock", "what": "\"MOON ROCK\"", "pic": "saucer", "start": 14, "wild": 1.2})
+		"hats": return WebGames.Hats.new()
+		"popups": return WebGames.Popups.new()
+		"flame": return WebGames.Flame.new()
+		"bid0": return WebGames.Bid.new({"id": "won_hat54", "what": "HAT, 1954. ONE CAREFUL HEAD", "pic": "fedora", "start": 9, "wild": 0.5})
+		"bid1": return WebGames.Bid.new({"id": "won_string", "what": "BOX OF STRING (MIXED)", "pic": "pie", "start": 4, "wild": 0.8})
+		"bid2": return WebGames.Bid.new({"id": "won_rock", "what": "\"MOON ROCK\"", "pic": "saucer", "start": 14, "wild": 1.2})
 		"forum": return Forum.Desk.new({})
 		"realm": return Realm.Hall.new({})
-		"snipe": return Bid.new({"id": "", "what": "STRATOLINER, 1958. ONE OWNER. ONE HEAD", "pic": "fedora", "start": 38, "wild": 1.0, "cursed": true})
+		"snipe": return WebGames.Bid.new({"id": "", "what": "STRATOLINER, 1958. ONE OWNER. ONE HEAD", "pic": "fedora", "start": 38, "wild": 1.0, "cursed": true})
 	return Mini.new()
-
-
-class Hats extends Mini:
-	## Is it a fedora? Left for fedora, up for trilby, right for neither.
-	const ASK := [["fedora", "That's a fedora. The brim's a porch."], ["trilby", "Trilby. Narrow. Proud. Misunderstood."], ["pie", "That's a pie. Somebody's WEARING a pie."], ["bowler", "Bowler. For men who say \"hm\"."], ["cat", "That's a cat. It's asleep. Don't move."], ["lamp", "That's a lamp. That's how Steve got in."], ["cone", "That's a cone. It's keeping something out."], ["saucer", "That's a CRAFT! That's an actual... it's gone."], ["pan", "That's a pan. I've worn it. I don't recommend it."]]
-	var deal: Array = []
-	var i := 0
-	var good := 0
-	var left := 4.0
-	var show_ := 0.0
-	var was := false
-	const TINTS := ["2c2a32", "7a5a3a", "5a6a4a", "8a8a94", "6a3a3a"]
-
-	func matters() -> int: return 2
-
-	func begin() -> void:
-		for k in 10:
-			var a: Array = ASK[0] if k % 3 == 0 else ASK[1] if k % 3 == 1 else ASK[2 + randi() % 7]
-			deal.append([a, Color(TINTS[randi() % 5])])
-		deal.shuffle()
-
-	func auto() -> void:
-		if show_ <= 0.0 and i < deal.size(): answer({"fedora": 0, "trilby": 1}.get(deal[i][0][0], 2))
-
-	func step(dt: float) -> void:
-		if t < 0.6: return
-		if show_ > 0.0:
-			show_ -= dt
-			if show_ <= 0.0:
-				i += 1
-				left = maxf(1.6, 4.0 - i * 0.25)
-				if i >= deal.size():
-					i = deal.size() - 1
-					G.looked["brimbest"] = maxi(good, int(G.looked.get("brimbest", 0)))
-					end(good / 10.0, 1.6)
-					show_ = 99.0
-			return
-		left -= dt
-		if left <= 0.0: answer(-1)
-
-	func answer(k: int) -> void:
-		was = k == int({"fedora": 0, "trilby": 1}.get(deal[i][0][0], 2))
-		if was: good += 1
-		Sound.play("good" if was else "bad", -4.0)
-		show_ = 0.35 if robot else 1.5
-
-	func _input(e: InputEvent) -> void:
-		if ended or t < 0.6 or show_ > 0.0: return
-		for q: Array in [["g_left", 0], ["g_up", 1], ["g_right", 2]]:
-			if e.is_action_pressed(q[0]):
-				get_viewport().set_input_as_handled()
-				answer(q[1])
-				return
-		if e is InputEventMouseButton and e.pressed:
-			for k in 3:
-				if slot(k).has_point(mouse_at(e)): answer(k); return
-
-	func slot(k: int) -> Rect2:
-		return Rect2(area.position + Vector2(60 + k * 260, 400), Vector2(240, 70))
-
-	func _draw() -> void:
-		frame("THE BRIMWATCH EXAM", "Left, up, right. Look at the brim.")
-		var a: Array = deal[i]
-		draw_rect(Rect2(area.position + Vector2(200, 70), Vector2(480, 260)), Color("d8d0b8"))
-		Pic.hat(self, area.position + Vector2(440, 260), 2.6, a[0][0], a[1])
-		bar(area.position + Vector2(200, 338), 480, left / maxf(1.6, 4.0 - i * 0.25), UI.AMBER)
-		for k in 3:
-			draw_rect(slot(k), Color("24352d")); draw_rect(slot(k), UI.GREEN, false, 2)
-			middle(slot(k).get_center() + Vector2(0, 9), ["< FEDORA", "^ TRILBY", "NEITHER >"][k], 27, UI.TEXT, Kit.bold)
-		if show_ > 0.0:
-			middle(area.position + Vector2(440, 382), a[0][1] if show_ < 50 else ("PERFECT. They're sending a certificate." if good == 10 else "%d of 10. %s" % [good, "I taught them half of this." if good > 6 else "The light was bad."]), 25, UI.GREEN if was else Net.RED if show_ < 50 else UI.AMBER, Kit.bold)
-		text(area.position + Vector2(760, 40), "%d of 10" % good, 26, UI.AMBER, Kit.bold)
-
-
-class Popups extends Mini:
-	## Offers come up faster than anybody could want a mattress. Press the way the top one points, or click its cross.
-	const SAY := ["YOU ARE THE 1,000,000th SLEEPER", "HOT SINGLE BEDS IN YOUR AREA", "YOUR PILLOW IS OUT OF DATE", "ARE YOU SURE YOU WANT TO CLOSE?", "ARE YOU SURE YOU'RE SURE?", "BUY ONE, GET NINE", "IT'S LUMPY. IT'S LOVELY", "THE KING HAS SEEN YOUR BED", "FREE SPRING! (ONE SPRING)", "CLOSE THIS TO OPEN ANOTHER", "DOCTORS HATE LYING DOWN", "WHY ARE YOU STILL AWAKE?", "CONGRATULATIONS! MATTRESS!", "THIS ISN'T A POPUP. LOOK CLOSER", "YOUR COMPUTER MAY BE FIRM", "HELP. I'M IN THE SPRINGS"]
-	const WAYS := ["g_left", "g_up", "g_right", "g_down"]
-	var stack: Array = [] # [place, way, words, tint, age]
-	var next := 0.4
-	var shut_ := 0
-	var made := 0
-	var running := 0
-	const ALL := 26
-	const FULL := 8
-
-	func matters() -> int: return 2
-
-	func spawn() -> void:
-		made += 1
-		stack.append([Vector2(randf_range(40, 420), randf_range(70, 300)), randi() % 4, Fresh.of(SAY), Color.from_hsv(randf(), 0.5, 0.95), 0.0])
-		Sound.play("tick", -4.0)
-
-	func auto() -> void:
-		if not stack.is_empty(): press(stack.back()[1])
-
-	func step(dt: float) -> void:
-		if ended: return
-		for s: Array in stack: s[4] += dt
-		next -= dt
-		if next <= 0.0 and made < ALL:
-			spawn()
-			next = maxf(0.34, 1.15 - made * 0.035) * Settings.by(1.3, 1.0)
-		if stack.size() >= FULL:
-			_out(false)
-		elif made >= ALL and stack.is_empty():
-			_out(true)
-
-	func _out(won: bool) -> void:
-		G.looked["popbest"] = maxi(shut_, int(G.looked.get("popbest", 0)))
-		Sound.play("win" if won else "bad")
-		stack.append([Vector2(170, 180), 0, "YOU'VE BOUGHT NOTHING. HOW?" if won else "YOU'VE BOUGHT A MATTRESS", Color("ffe060"), 0.0])
-		end(1.0 if won else 0.3, 1.8)
-
-	func press(way: int) -> void:
-		if stack.is_empty(): return
-		if stack.back()[1] == way:
-			stack.pop_back()
-			shut_ += 1
-			running += 1
-			if running % 10 == 0: poof(area.position + Vector2(440, 250), "%d IN A ROW" % running, UI.AMBER, 20, "paper")
-			Sound.play("key", -2.0, 1.0 + minf(running, 20) * 0.02)
-		else:
-			running = 0
-			Sound.play("bad", -8.0)
-			if made < ALL + 6: spawn()
-
-	func box(s: Array) -> Rect2:
-		return Rect2(area.position + s[0], Vector2(400, 150))
-
-	func _input(e: InputEvent) -> void:
-		if ended or t < 0.5: return
-		for k in 4:
-			if e.is_action_pressed(WAYS[k]):
-				get_viewport().set_input_as_handled()
-				press(k)
-				return
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for i in range(stack.size() - 1, -1, -1):
-				var r := box(stack[i])
-				if Rect2(r.end.x - 40, r.position.y, 40, 36).has_point(mouse_at(e)):
-					stack.remove_at(i); shut_ += 1; Sound.play("key", -2.0)
-					return
-				if r.has_point(mouse_at(e)): return
-
-	func _draw() -> void:
-		frame("MATTRESS KINGDOM", "Press the way the top one points. Don't let them pile up.")
-		draw_rect(Rect2(area.position + Vector2(20, 56), area.size - Vector2(40, 100)), Color("2f6f74"))
-		for i in stack.size():
-			var s: Array = stack[i]
-			var r := box(s)
-			var top := i == stack.size() - 1
-			var k := clampf(s[4] * 8, 0.3, 1.0)
-			r = Rect2(r.get_center() - r.size * k / 2, r.size * k)
-			draw_rect(Rect2(r.position + Vector2(6, 6), r.size), Color(0, 0, 0, 0.35))
-			draw_rect(r, (s[3] as Color) if top else (s[3] as Color).darkened(0.35)); draw_rect(r, Color.WHITE if top else Color("5a5a5a"), false, 3)
-			if k < 1.0: continue
-			draw_rect(Rect2(r.position + Vector2(3, 3), Vector2(r.size.x - 6, 32)), Color("23306e") if top else Color("4a4a5a"))
-			text(r.position + Vector2(12, 27), "SPECIAL OFFER", 24, Color.WHITE, Kit.pc)
-			draw_rect(Rect2(r.end.x - 38, r.position.y + 6, 30, 26), Color("d8d4c8")); middle(Vector2(r.end.x - 23, r.position.y + 28), "x", 26, Color.BLACK, Kit.pc)
-			middle(r.position + Vector2(200, 72), s[2], 25, Color("1a1a22"), Kit.pc)
-			if top and not ended:
-				var c := r.position + Vector2(200, 112)
-				var d: Vector2 = [Vector2.LEFT, Vector2.UP, Vector2.RIGHT, Vector2.DOWN][s[1]]
-				var side := d.orthogonal()
-				draw_colored_polygon([c + d * 26, c + side * 20, c - side * 20], Color("a01030")); draw_line(c, c - d * 24, Color("a01030"), 13)
-		text(area.position + Vector2(690, 40), "Closed: %d" % shut_, 24, UI.AMBER, Kit.bold)
-		for i in FULL: draw_rect(Rect2(area.position + Vector2(470 + i * 24, 24), Vector2(18, 14)), Net.RED if i < stack.size() else Color("33383c"))
-
-
-class Flame extends Mini:
-	## The comments under Brad's video. Everything anybody's ever typed has exactly one correct answer.
-	const ANSWERS := [["\"ok.\"", "for SHOUTING"], ["40 LINKS", "for \"source?\""], ["\"She says hi.\"", "for your mom"], ["LOCK IT", "for \"first\""]]
-	const POSTS := [
-		[0, "THE EARTH IS A SHAPE AND I'LL FIGHT YOU"], [0, "WAKE UP. IT'S TWO IN THE AFTERNOON"], [0, "NOBODY ASKED!!! (I ASKED)"], [0, "MY CAPS LOCK IS STUCK BUT ALSO I'M ANGRY"], [0, "HATS ARE JUST HAIR FOR COWARDS"], [0, "GAS! IT WAS GAS! LET IT GO!"],
-		[1, "source?"], [1, "do you have a source for that source"], [1, "citation needed. for the hat"], [1, "interesting. says who"], [1, "link or it didn't happen"], [1, "peer reviewed? by which peer? you don't have one"],
-		[2, "does your mom know you're on here"], [2, "your mom follows me and she's lovely"], [2, "go ask your mom about the lights lol"], [2, "your mom liked this comment"], [2, "saw your mom bowling. respect"], [2, "tell your mom thanks for the casserole"],
-		[3, "first"], [3, "second"], [3, "first (edit: aw)"], [3, "who's watching in 2041"], [3, "like if you're breathing"], [3, "first to say first"]]
-	const WAYS := ["g_left", "g_up", "g_right", "g_down"]
-	var now_: Array = []
-	var last := ""
-	var left := 5.0
-	var full := 5.0
-	var run := 0
-	var hurt := 0
-	var glow := 0.0
-	const GOAL := 24
-
-	func matters() -> int: return 2
-
-	func begin() -> void:
-		deal()
-
-	func deal() -> void:
-		var q := now_
-		while q == now_: q = POSTS[randi() % POSTS.size()]
-		now_ = q
-		full = maxf(1.25, 4.4 - run * 0.15) * Settings.by(1.5, 1.0)
-		left = full
-
-	func auto() -> void:
-		press(now_[0])
-
-	func step(dt: float) -> void:
-		glow = maxf(0.0, glow - dt * 3)
-		if ended or t < 0.8: return
-		left -= dt
-		if left <= 0.0: _miss("He's gone quiet, folks!")
-
-	func _miss(why: String) -> void:
-		hurt += 1
-		last = why
-		Sound.play("bad", -4.0)
-		if hurt >= 3: _out()
-		else: deal()
-
-	func _out() -> void:
-		G.looked["flamebest"] = maxi(run, int(G.looked.get("flamebest", 0)))
-		end(minf(1.0, run / 12.0), 2.0)
-
-	func press(k: int) -> void:
-		if ended: return
-		if k != now_[0]:
-			_miss(["You \"ok\"ed THAT?", "Forty links. For what?", "Your mom doesn't say hi.", "You've locked the wrong thread."][k])
-			return
-		run += 1
-		glow = 1.0
-		poof(area.position + Vector2(440, 150), "%d WON" % run if run % 6 == 0 else "", UI.AMBER if run % 6 == 0 else UI.GREEN, 18 if run % 6 == 0 else 5)
-		Sound.play("key", 0.0)
-		last = [["They've deleted their account.", "Devastating.", "He's typing. He's stopped."], ["They're reading all forty.", "Link nineteen got them.", "One of them was a recipe."], ["She does say hi.", "They've said hi back.", "Now they're all chatting. It's lovely."], ["Locked. Swept. Mopped.", "Peace has been restored.", "And stay first."]][k][randi() % 3]
-		if run >= GOAL: _out()
-		else: deal()
-
-	func _input(e: InputEvent) -> void:
-		if ended or t < 0.8: return
-		for k in 4:
-			if e.is_action_pressed(WAYS[k]):
-				get_viewport().set_input_as_handled(); press(k); return
-		if e is InputEventMouseButton and e.pressed:
-			for k in 4:
-				if slot(k).has_point(mouse_at(e)): press(k); return
-
-	func slot(k: int) -> Rect2:
-		return Rect2(area.get_center() + [Vector2(-400, 90), Vector2(-120, 34), Vector2(160, 90), Vector2(-120, 146)][k], Vector2(240, 78))
-
-	func _draw() -> void:
-		frame("THE COMMENTS", "Shouting: \"ok.\"  Source?: forty links.  Your mom: she says hi.  First: lock it.")
-		var r := Rect2(area.position + Vector2(60, 66), Vector2(760, 150))
-		draw_rect(r, Color("f2efe2").lerp(Color("8affc8"), glow * 0.5)); draw_rect(r, Color("1a7ac8"), false, 3)
-		draw_circle(r.position + Vector2(46, 48), 26, Color.from_hsv(fmod(run * 0.31 + hurt * 0.17, 1.0), 0.45, 0.8))
-		text(r.position + Vector2(88, 40), "User%d" % (4100 + run * 37 + hurt * 5), 24, Color("6a665a"), Kit.pc)
-		if not ended: text(r.position + Vector2(88, 80), now_[1], 30, Color("1a1a22"), Kit.pc)
-		else: text(r.position + Vector2(88, 80), "Comments have been turned off. By everyone." if run >= GOAL else "TruthHound_88 has gone to get a drink.", 30, Color("a02020"), Kit.pc)
-		bar(r.position + Vector2(88, 112), 640, left / full, UI.AMBER)
-		middle(area.position + Vector2(440, 250), last, 24, UI.GREEN if glow > 0 else UI.DIM)
-		for k in 4:
-			draw_rect(slot(k), Color("24352d")); draw_rect(slot(k), UI.GREEN, false, 2)
-			middle(slot(k).position + Vector2(120, 34), ["< ", "^ ", "> ", "v "][k] + ANSWERS[k][0], 25, UI.TEXT, Kit.bold)
-			middle(slot(k).position + Vector2(120, 62), ANSWERS[k][1], 19, UI.DIM)
-		text(area.position + Vector2(640, 40), "Won: %d" % run, 24, UI.AMBER, Kit.bold)
-		for i in 3: draw_rect(Rect2(area.position + Vector2(780 + i * 26, 24), Vector2(20, 14)), Net.RED if i < hurt else Color("33383c"))
-
-
-class Bid extends Mini:
-	## Somebody else always wants it. A bid takes half a second to get there, and so does theirs.
-	var price := 0
-	var mine := false
-	var clock := 22.0
-	var theirs := -1.0 # when they'll come back
-	var going := -1.0 # his bid, on its way
-	var log_: Array = []
-	var cash := 60
-	const RIVALS := ["HatDad_OH", "Grandma_Wins", "xX_LotLizard_Xx", "BarnOwl3"]
-	var who := ""
-
-	func matters() -> int: return 1
-
-	func begin() -> void:
-		price = o.start
-		who = "LuckyDuck_61" if o.get("cursed", false) else RIVALS[randi() % 4]
-		log_ = ["%s bids $%d" % [who, price]]
-
-	func auto() -> void:
-		if clock > 1.2 and not robot_fast: clock = 1.2; robot_fast = true
-		if clock < 0.95: press()
-	var robot_fast := false
-
-	func press() -> void:
-		if ended or going > 0.0 or mine or price + 1 > cash + (99 if o.get("cursed", false) else 0): return
-		going = 0.5
-		Sound.play("key")
-
-	func step(dt: float) -> void:
-		if ended or t < 1.0: return
-		clock = maxf(0.0, clock - dt)
-		if going > 0.0:
-			going -= dt
-			if going <= 0.0:
-				price += 1
-				mine = true
-				log_.append("TruthHound_88 bids $%d" % price)
-				Sound.play("good", -8.0)
-				theirs = randf_range(0.7, 1.9) / float(o.wild) if clock > 0.0 else -1.0
-		if theirs > 0.0:
-			theirs -= dt
-			if theirs <= 0.0 and clock > 0.0:
-				price += 1 + (randi() % 2 if clock > 5.0 else 0)
-				mine = false
-				log_.append("%s bids $%d" % [who, price])
-				Sound.play("bad", -10.0)
-		if clock <= 0.0 and going <= 0.0:
-			if o.get("cursed", false) and mine: # by a dollar, at the last second. EVERY time
-				price += 1
-				mine = false
-				log_.append("%s bids $%d" % [who, price])
-			if mine and o.id != "": G.looked[o.id] = 1
-			Sound.play("win" if mine else "bad")
-			end(1.0 if mine else 0.3, 2.4)
-
-	func _input(e: InputEvent) -> void:
-		if not ended and t > 1.0 and Mini.pressed(e):
-			get_viewport().set_input_as_handled()
-			press()
-
-	func _draw() -> void:
-		frame("BIDBARN", "%s bids a dollar more. It takes half a second." % Controls.key("use"))
-		var l := area.position + Vector2(40, 66)
-		draw_rect(Rect2(l, Vector2(340, 250)), Color("e8ecf8"))
-		if o.id == "won_rock": Pic._oval(self, l + Vector2(170, 140), Vector2(80, 54), Color("8a8a8a")); Pic._oval(self, l + Vector2(140, 116), Vector2(40, 16), Color("5a8a3a"))
-		elif o.id == "won_string":
-			draw_rect(Rect2(l + Vector2(80, 110), Vector2(180, 90)), Color("b88a5a"))
-			for i in 7: draw_arc(l + Vector2(100 + i * 24, 108), 20, 3.0, 6.4, 14, Color.from_hsv(i * 0.14, 0.5, 0.9), 4)
-		else: Pic.hat(self, l + Vector2(170, 170), 2.0, o.pic, Color("6a4a32") if o.id != "" else Color("c8b088"))
-		draw_multiline_string(Kit.bold, l + Vector2(0, 286), o.what, HORIZONTAL_ALIGNMENT_LEFT, 340, 26, 2, UI.AMBER)
-		var x := area.position.x + 430
-		text(Vector2(x, l.y + 20), "TIME LEFT", 22, UI.DIM)
-		text(Vector2(x, l.y + 74), "0:%04.1f" % clock, 60, Net.RED if clock < 3.0 else UI.TEXT, Kit.pc)
-		text(Vector2(x + 230, l.y + 20), "PRICE", 22, UI.DIM)
-		text(Vector2(x + 230, l.y + 74), "$%d" % price, 60, UI.GREEN if mine else UI.TEXT, Kit.pc)
-		text(Vector2(x, l.y + 108), "He's got $%d. It's in quarters." % cash if not o.get("cursed", false) else "He's got $41, and Mom's good scissors.", 21, UI.DIM)
-		var show := log_.slice(maxi(0, log_.size() - 6))
-		for i in show.size():
-			var me: bool = (show[i] as String).begins_with("Truth")
-			text(Vector2(x, l.y + 150 + i * 32), show[i], 27, UI.GREEN if me else Net.RED, Kit.pc)
-		var s := "SENDING..." if going > 0.0 else "YOU'RE WINNING. DON'T BREATHE" if mine and not ended else "" if price < cash or o.get("cursed", false) else "THAT'S ALL HIS QUARTERS."
-		if ended: s = "SOLD! TO TRUTHHOUND_88!" if mine else "SOLD. TO %s." % who.to_upper()
-		text(Vector2(x, area.end.y - 70), s, 28, UI.GREEN if mine or going > 0.0 else Net.RED, Kit.bold)
