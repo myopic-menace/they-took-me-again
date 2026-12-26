@@ -223,7 +223,7 @@ class Hats extends Site:
 		var c: Color = deal[k][1]
 		return Porthole.scene(self, "%s_%s" % [kind, c.to_html(false) if kind in ["fedora", "trilby", "bowler"] else ""], z, 214, {"per": 250.0, "tilt": 14.0, "dim": 1.2}, func(s: Scenery) -> void:
 			s.wall(Color("c8b48a"), 8, Color("8a5a3a")).ground(Color("7a5434"), 1)
-			s.m.cyl(s.floor_at(z.x / 2, 232), 0.5, 0.46, 0.12, Color("5a3a28"), 1, 0, 28).cyl(s.floor_at(z.x / 2, 232) + Vector3(0, 0.12, 0), 0.47, 0.47, 0.02, Color("7a2a30"), 0, 0, 28)
+			s.m.cyl(s.floor_at(z.x / 2, 232), 0.36, 0.32, 0.12, Color("5a3a28"), 1, 0, 28).cyl(s.floor_at(z.x / 2, 232) + Vector3(0, 0.12, 0), 0.33, 0.33, 0.02, Color("24402c"), 0, 0, 28)
 			for x: float in [0.1, 0.9]: s.m.box(s.wall_at(z.x * x, 84, 0.02), Vector3(0.34, 0.42, 0.03), Color("5a3a28")).box(s.wall_at(z.x * x, 84, 0.04), Vector3(0.27, 0.35, 0.02), Color("f0e8d4"))
 			WebPics._own(s, "it", s.put(WebGames.hat(kind, c), s.floor_at(z.x / 2, 232) + Vector3(0, 0.15, 0))))
 
