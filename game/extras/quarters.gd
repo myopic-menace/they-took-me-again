@@ -202,7 +202,7 @@ static func _job(s: Story, k: String) -> void:
 	if q[1] == "Wanda": await g.talk([["Wanda", q[3][n % 3]]])
 	else: await g.talk([["Norb", q[2]], ["Norb", "There's a note on the mower. %s" % q[3][n % 3]]])
 	var hard := mini(n, 6)
-	var m: Mini = Mini2.Mow.new({"gnomes": 5 + mini(hard, 4), "less": hard * 1.5}) if k == "mow" else Mini2.Catch.new({"need": 18 + hard, "fast": 1.0 + hard * 0.06}) if k == "fry" else Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "fast": 1.0 + hard * 0.07})
+	var m: Mini = Mini2.Mow.new({"gnomes": 5 + mini(hard, 4), "less": hard * 1.5}) if k == "mow" else Mini2.Catch.new({"need": 18 + hard, "fast": 1.0 + hard * 0.06}) if k == "fry" else Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "room": "diner", "fast": 1.0 + hard * 0.07})
 	m.set_meta("once", true) # he's being paid
 	var how := await g.play(m)
 	if g.skipped: how = minf(how, 0.3)
