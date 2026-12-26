@@ -12,7 +12,7 @@ const LOOKS := {
 	"Wanda": {"skin": "a87250", "hair": "2a1e1a", "hair_style": "bun", "dress": "5ab0a8", "apron": "f0ece0", "belly": 0.2, "tall": 0.96},
 	"Kiran": {"skin": "a87450", "hair": "1e1a1c", "hair_style": "short", "top": "c8763a", "legs": "3a4050", "glasses": "2a2a2a", "badge": true, "tall": 0.98},
 	"Ms. Quill": {"skin": "7a5038", "hair": "1c1818", "hair_style": "waves", "top": "6a7a4a", "legs": "3a3630", "glasses": "a83a32", "tall": 1.0},
-	"Brad": {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "e8e8ee", "print": "ff4a4a", "legs": "2a3444", "shoes": "f0f0f0", "sleeves": false, "tall": 1.03},
+	"Brad": {"skin": "e8b898", "eye": "7a4a26", "hair": "e0c070", "hair_style": "spike", "top": "e8e8ee", "print": "ff4a4a", "legs": "2a3444", "shoes": "f0f0f0", "sleeves": false, "tall": 1.03},
 	"Dot": {"skin": "e0b090", "hair": "b85424", "hair_style": "waves", "top": "3a5aa0", "pat": 16, "legs": "2a2a30", "belly": 0.4, "tall": 0.97},
 	"Regular Steve": {"alien": true, "skin": "9466b4", "coat": "b09a70", "hat": "bowler", "tache": true, "eyes": 2, "head": "grey", "top": "e0c890", "tie": "2c2a30", "legs": "5a4632", "tall": 0.93},
 	"Plorb": {"alien": true, "skin": "9a78c0", "lanyard": "e8c84a", "tie": "b03a2c", "eyes": 2, "head": "grey", "top": "dcd8e4", "legs": "4a4658", "tall": 0.88},
