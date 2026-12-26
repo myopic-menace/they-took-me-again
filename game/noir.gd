@@ -342,7 +342,7 @@ static func man(m: Mini, at: Vector2, k: float, c: Color, stride := 0.0) -> void
 
 class Lamp extends Mini:
 	## Keep it on his face. He'll crack. He's got the bones for it.
-	const CRACKS := ["\"I've got RIGHTS! I've got a CHANNEL!\"", "\"It's so BRIGHT! Is that an led?\"", "\"I once clapped when a plane landed!\"", "\"I don't read the terms! NOBODY reads them!\"", "\"FINE! I like your HAT!\""]
+	const CRACKS := ["\"I've got RIGHTS! I've got a CHANNEL!\"", "\"It's so BRIGHT! Is that an LED?\"", "\"I once clapped when a plane landed!\"", "\"I don't read the terms! NOBODY reads them!\"", "\"FINE! I like your HAT!\""]
 	var x := 420.0
 	var him := 420.0
 	var to := 560.0
