@@ -1136,19 +1136,20 @@ class Shot extends Mini:
 				yard.panel(Rect2(636, 88, 62, 92), Color("5a3a2e"), 1, 0.06)
 				yard.m.ball(yard.far_at(130, 60, 6.0), Vector3(0.55, 0.55, 0.05), Color("ffe48a") if not Looker.white() else Color("eef0ec"), 0, 0.35)
 				for i in 3: yard.prop("tree", 40 + i * 190, 178, {"n": i + 3, "s": 0.62, "c": Looker.ground(Color("56884a"), 0.7).to_html(false)})
-				for i in 9: yard.put(_gnome([Color("a63a32"), Color("3a6aa6"), Color("4a8a4a"), Color("c8a03a")][i % 4]), yard.floor_at(190 + i * 58, 292 + (i % 3) * 14))
+				for i in 9: yard.put(_gnome([Color("a63a32"), Color("3a6aa6"), Color("4a8a4a"), Color("c8a03a")][i % 4]), yard.floor_at(190 + i * 58, 292 + (i % 3) * 14), 48.0)
 
 	func _house(x: float, y: float, wide: float, tall: float, col: Color, roof: Color) -> void:
 		var h := yard.floor_at(x, y)
 		yard.m.box(Vector3(h.x, tall / 2.0, -1.0), Vector3(wide, tall, 2.0), col, 9)
 		yard.m.gable(Vector3(h.x, tall, -1.0), Vector3(wide + 0.6, 1.2, 2.5), Looker.ground(roof, 0.9), 0 if snowy else 3, col)
 
-	func _gnome(c: Color) -> Node3D: # his head's right back
-		var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.26, 0.2, 0.55, c.darkened(0.25)).ball(Vector3(0, 0.72, 0.02), Vector3(0.2, 0.2, 0.19), Color("e8c0a0"))
-		b.ball(Vector3(0, 0.56, 0.14), Vector3(0.18, 0.2, 0.12), Color("f0ece0")).ball(Vector3(0, 0.72, 0.22), Vector3(0.05, 0.045, 0.04), Color("d89a80"))
-		for x: float in [-0.07, 0.07]: b.ball(Vector3(x, 0.8, 0.19), Vector3(0.022, 0.026, 0.02), Color("101010"))
-		b.bar(Vector3(0, 0.84, -0.05), Vector3(-0.1, 1.35, -0.3), 0.21, c, 0, 0, 9, 0.02)
-		return Kit.show(b.done())
+	func _gnome(c: Color) -> Node3D: # his head's right back, and he's looking at the sky
+		var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.26, 0.19, 0.56, c.darkened(0.25))
+		for x: float in [-1.0, 1.0]: b.ball(Vector3(x * 0.1, 0.04, 0.2), Vector3(0.09, 0.06, 0.13), Color("2a2420")).bar(Vector3(x * 0.2, 0.46, 0.0), Vector3(x * 0.22, 0.22, 0.12), 0.06, c.darkened(0.15))
+		b.at(Vector3(0, 0.62, 0.0), Vector3(-58, 0, 0)).ball(Vector3(0, 0.08, 0.02), Vector3(0.2, 0.2, 0.19), Color("e8c0a0")).ball(Vector3(0, -0.08, 0.14), Vector3(0.17, 0.2, 0.11), Color("f0ece0"))
+		b.ball(Vector3(0, 0.08, 0.22), Vector3(0.055, 0.05, 0.045), Color("d89a80")).cyl(Vector3(0, 0.17, -0.02), 0.23, 0.0, 0.58, c, 0, 0, 10)
+		for x: float in [-0.08, 0.08]: b.ball(Vector3(x, 0.14, 0.18), Vector3(0.026, 0.032, 0.022), Color("101010"))
+		return Kit.show(b.at().done())
 
 	func _draw() -> void:
 		frame(what[0], what[1] % Controls.key("use"))
@@ -1182,7 +1183,7 @@ class Shot extends Mini:
 
 	func _pond(a: Vector2) -> void:
 		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
-		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
+		for i in 2: draw_string(Kit.bold, a + Vector2(240, 135 + i * 25), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
 
 	func ducks_was(i: int) -> float:
 		clk -= 0.1

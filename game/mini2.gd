@@ -877,16 +877,24 @@ class Claw extends Mini:
 		get_viewport().set_input_as_handled()
 		if state == 0 and fall.is_empty() and t > 0.3: _drop()
 
+	var inside: Scenery
+
+	func _inside() -> void: # everything's lying on more of the same
+		inside = Scenery.new(self, Vector2(800, 410), 330, {"dim": 0.55})
+		inside.wall(Color("8a4a92"), 4).ground(Color("b85aa0"), 4)
+		for i in 110: inside.m.ball(inside.floor_at(124 + absf(fmod(sin(i * 12.99) * 4375.5, 1.0)) * 680, 352 + absf(fmod(sin(i * 78.23) * 2741.3, 1.0)) * 55) + Vector3(0, 0.02, 0), Vector3(0.17, 0.13, 0.17), [Color("e87ac0"), Color("7ac8e8"), Color("f0d05a"), Color("a88ae8")][i % 4])
+		inside.m.box(inside.wall_at(400, 8, 0.2), Vector3(10.8, 0.24, 0.4), Color("c0c4cc"))
+		inside.m.box(inside.floor_at(54, 400) + Vector3(0, 0.62, 0), Vector3(1.46, 1.24, 0.5), Color("2a1630")).box(inside.floor_at(54, 400) + Vector3(0, 1.24, 0), Vector3(1.6, 0.08, 0.6), Color("d87ac0"))
+		inside.m.box(inside.floor_at(108, 400) + Vector3(0, 0.64, 0), Vector3(0.1, 1.34, 0.6), Color("d87ac0"))
+		for x: float in [6.0, 794.0]: inside.m.box(inside.wall_at(x, 200, 0.3), Vector3(0.12, 6.0, 0.5), Color("5ac8d8"), 0, 0.5)
+
 	func _draw() -> void:
 		frame("GRABDUCTION", "%s moves the claw. It swings. %s drops it. Get a cow." % [Controls.key("move"), Controls.key("use")])
 		var o_ := area.position
-		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 410)), Color("3a1a3a"))
+		if inside == null: _inside()
+		inside.show(self, o_ + Vector2(40, 60))
 		for i in 34: # it's space, in there
 			draw_circle(o_ + Vector2(60 + fmod(i * 97.0, 764.0), 96 + fmod(i * 61.0, 250.0)), 1.5 + i % 3 * 0.6, Color(1, 0.9, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
-		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 14)), Color("9aa0a4"))
-		draw_rect(Rect2(o_ + Vector2(40, 372), Vector2(110, 98)), Color("120812"))
-		draw_rect(Rect2(o_ + Vector2(144, 366), Vector2(8, 104)), Color("9a5a8a"))
-		draw_rect(Rect2(o_ + Vector2(152, 420), Vector2(688, 50)), Color("7a3a6a"))
 		middle(o_ + Vector2(95, 454), "PRIZES", 18, Color("ffe88a"), Kit.bold)
 		for i in goes: # the tokens he's got left
 			draw_circle(o_ + Vector2(822 - i * 28, 98), 11, Color("e0b040"))

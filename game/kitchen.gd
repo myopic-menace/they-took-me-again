@@ -91,13 +91,18 @@ class Dip extends Mini:
 		said = words
 		said_t = 1.7
 
+	var back: Scenery
+
 	func _draw() -> void:
 		frame(o.get("title", "THE DIP"), "Hold %s to lower it. Let go at the line." % Controls.key("use"))
 		var at := area.position
 		var sauce := Color(o.get("color", "f4f0e2"))
 		var cx := area.get_center().x
-		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("2a2420"))
-		for i in 9: draw_rect(Rect2(at + Vector2(20 + i * 98, 56), Vector2(46, 420)), Color("2f2822"))
+		if back == null:
+			back = Scenery.new(self, Vector2(840, 420), 344, {"dim": 0.45})
+			back.wall(Color("7e9a94"), 14, Color("4a5652")).ground(Color("b88a58"), 1) # the table he's doing it on
+			back.m.box(back.floor_at(420, 418) + Vector3(0, 0.02, 0), Vector3(3.6, 0.03, 0.9), Color("b8544a"), 5)
+		back.show(self, at + Vector2(20, 56))
 		var top := at.y + 270.0
 		var y := top - long() + deep * long() # where the top of it is, a little under his fingers
 		if state != "gone":
@@ -122,7 +127,7 @@ class Dip extends Mini:
 				for i in bits:
 					draw_circle(Vector2(cx - h * 0.7 + fmod(i * 17.0, h * 1.45), end_ - l + fmod(i * 47.0, l - h * 0.6)), minf(6.0, h * 0.45), Color(f.get("bits", "eab860")) if i % 2 else c.darkened(0.16))
 				if f == FOODS.bitten: # by somebody
-					for i in 3: draw_circle(Vector2(cx - 20 + i * 20, end_ + 2), 13, Color("2a2420") if deep < 0.1 else sauce)
+					for i in 3: draw_circle(Vector2(cx - 20 + i * 20, end_ + 2), 13, Color("363f3c") if deep < 0.1 else sauce)
 				if stuck > 0.0 and state != "down": # what stuck
 					var wet := clampf(stuck * l, h, l)
 					draw_rect(Rect2(cx - h - 4, end_ - wet, h * 2.0 + 8, wet - h), sauce)
@@ -254,11 +259,24 @@ class Line extends Mini:
 			3: draw_circle(at, 26 * s, c)
 		for i in 5: draw_circle(at + Vector2(-12 + (i * 11) % 26, -10 + (i * 7) % 20) * s, 3.5 * s, Color("f0c070"))
 
+	var works: Scenery
+
+	func _works() -> void:
+		works = Scenery.new(self, Vector2(840, 420), 356, {"dim": 0.6})
+		works.wall(Color("76706a"), 10, Color("3e3a36")).ground(Color("6e6a64"), 13)
+		works.m.bar(works.wall_at(-10, 24, 0.16), works.wall_at(850, 24, 0.16), 0.09, Color("8a6a4a"))
+		works.m.box(works.wall_at(420, 120, 0.1), Vector3(11.6, 1.02, 0.2), Color("3a3a40")).box(works.wall_at(420, 120, 0.12), Vector3(11.6, 0.9, 0.22), Color("26262a"), 13)
+		for i in 8: works.m.box(works.wall_at(52 + i * 105, 206, 0.12), Vector3(0.16, 0.7, 0.16), Color("8a8a92"))
+		for i in 4: # what they go in
+			var r := box(i)
+			var c := r.get_center() - area.position - Vector2(20, 56)
+			works.m.box(works.wall_at(c.x, c.y, 0.25), Vector3(170 / 75.0, 130 / 75.0 / 0.94, 0.4), Color("b87a4a"), 1).box(works.wall_at(c.x, c.y - 48, 0.3), Vector3(174 / 75.0, 34 / 75.0 / 0.94, 0.42), Color("c04a40"))
+
 	func _draw() -> void:
 		frame("NUGGET NATION: LINE ONE OF ONE", "%s sends it: left, up, down, right." % Controls.key("move"))
 		var at := area.position
-		draw_rect(Rect2(at + Vector2(20, 56), Vector2(840, 420)), Color("33302c"))
-		draw_rect(Rect2(at + Vector2(20, 140), Vector2(840, 72)), Color("1e1e20"))
+		if works == null: _works()
+		works.show(self, at + Vector2(20, 56))
 		for i in 16:
 			var x := fmod(i * 56.0 + t * 90.0, 868.0)
 			draw_line(at + Vector2(20 + minf(x, 836), 140), at + Vector2(20 + minf(x, 836), 212), Color("2c2c30"), 4)
@@ -268,10 +286,10 @@ class Line extends Mini:
 			if b[0] > 4.0:
 				if i == 0 and b[0] > 90.0: draw_circle(at + Vector2(20 + b[0], 176), 42, Color(UI.GREEN, 0.18))
 				nugget(at + Vector2(20 + b[0], 176), b[1])
+		edges(Rect2(at + Vector2(20, 56), Vector2(840, 420)))
 		for i in 4:
 			var r := box(i)
-			draw_rect(r, Color("5a3a24").lightened(flash[i] * 0.4))
-			draw_rect(Rect2(r.position, Vector2(170, 34)), Color("8a2f2a"))
+			if flash[i] > 0.0: draw_rect(r, Color(1.0, 0.9, 0.6, flash[i] * 0.35))
 			middle(r.position + Vector2(85, 25), SHAPES[i], 24, Color("ffe08a"), Kit.bold)
 			nugget(r.position + Vector2(56, 84), i, 0.9)
 			var p := r.position + Vector2(128, 84)
