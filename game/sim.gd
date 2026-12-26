@@ -586,7 +586,7 @@ class Duel extends Mini:
 		for i in 3:
 			var b := box(i)
 			draw_rect(b, Color("2a4a3e") if i == pick else Color("16222a")); draw_rect(b, UI.GREEN if i == pick else UI.LINE, false, 2)
-			middle(b.get_center() + Vector2(0, 7), TIPS[round_][1][i], 20, UI.TEXT if i == pick else UI.DIM)
+			middle(b.get_center() + Vector2(0, 7), TIPS[round_][1][i], fit(Kit.ui, TIPS[round_][1][i], 20, b.size.x - 20), UI.TEXT if i == pick else UI.DIM)
 
 
 class Saving extends Mini:

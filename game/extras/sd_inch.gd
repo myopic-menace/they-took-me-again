@@ -865,14 +865,14 @@ class Sort extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _card(at: Vector2, i: int, small: bool) -> void:
-		var z := Vector2(250, 44) if small else Vector2(330, 150)
+		var z := Vector2(250, 44) if small else Vector2(280, 150)
 		var back := gone > 0.5 + i * 0.16
 		draw_rect(Rect2(at - z / 2 + Vector2(3, 4), z), Color(0, 0, 0, 0.3))
 		draw_rect(Rect2(at - z / 2, z), Color("f4ecd4") if not back else Color("d8e4c8") if CARDS[i][2] else Color("ecc8b8"))
 		if small:
-			middle(at + Vector2(0, 7), CARDS[i][3] if back else CARDS[i][0], 19, Color("2a2622"), Kit.bold)
+			middle(at + Vector2(0, 7), CARDS[i][3] if back else CARDS[i][0], fit(Kit.bold, CARDS[i][3] if back else CARDS[i][0], 19, 238), Color("2a2622"), Kit.bold)
 			return
-		middle(at + Vector2(0, -22), CARDS[i][0], 25, Color("2a2622"), Kit.bold)
+		middle(at + Vector2(0, -22), CARDS[i][0], fit(Kit.bold, CARDS[i][0], 25, 264), Color("2a2622"), Kit.bold)
 		middle(at + Vector2(0, 34), "\"%s\"" % CARDS[i][1], 34, Color("a83a34"), Kit.bold)
 
 	func _draw() -> void:

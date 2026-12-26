@@ -552,7 +552,7 @@ class Mix extends Mini:
 	var pick := 0
 	var drip := 0.0
 	var wait := 0.0
-	var line := "Four pumps. Get my jar to look like his jar."
+	var line := "A few pumps. Get my jar to look like his jar."
 	var right := false
 	var tries := 0
 

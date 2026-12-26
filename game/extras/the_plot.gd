@@ -175,7 +175,7 @@ class Right extends Turns.Desk:
 		var s := Rect2(r.position + Vector2(44, 46), Vector2(300, 284))
 		if yard == null: _yard()
 		yard.show(self, r.position)
-		middle(s.position + Vector2(150, 84), "N. PLUNKETT", 40, INK, Kit.bold)
+		middle(s.position + Vector2(150, 84), "N. PLUNKETT", fit(Kit.bold, "N. PLUNKETT", 40, 270), INK, Kit.bold)
 		middle(s.position + Vector2(150, 122), "HE WAS RIGHT ABOUT", 24, INK, Kit.bold)
 		var w := last if chose == "" else chose.substr(0, int(carved))
 		if w != "": block(Rect2(s.position + Vector2(16, 140), Vector2(268, 90)), w, 36, INK if chose != "" else Color("8a8478"), Kit.bold, true)

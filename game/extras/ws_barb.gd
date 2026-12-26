@@ -402,7 +402,9 @@ class Blank extends Workshop.Paper:
 			draw_rect(r, Color("e8d8a4") if gaps[n] != w else Color("f0a8c4"))
 			text(r.position + Vector2(9, 21), w, 19, Color("4a3a2a") if w not in gaps else Color("9a8a68"))
 			x += wide + 8
-		if says != "": hand(a + Vector2(50, 504), says, 23, Color("a8443a"), 570)
+		if says != "":
+			var long := Kit.hand.get_string_size(says, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x > 570 # over two lines
+			hand(a + Vector2(50, 474 if long else 504), says, 23, Color("a8443a"), 570)
 		draw_rect(done_at(), Color("d8f0d0") if "" not in gaps else Color("e8dcb4"))
 		draw_rect(done_at(), Color("2a6a3a") if "" not in gaps else Color("b8a878"), false, 2.0)
 		middle(done_at().get_center() + Vector2(0, 8), "CASE CLOSED?", 23, Color("2a6a3a") if "" not in gaps else Color("a89c78"), Kit.hand)

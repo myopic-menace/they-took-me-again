@@ -31,7 +31,11 @@ static func by(gentle: float, regular: float) -> float:
 static func body(m: Mini, at: Vector2, k: float, top: Color, skin: Color, hair: Color, hat := "", face := 1.0) -> void:
 	if hat == "wings":
 		m.draw_set_transform(at, 0.0, Vector2(k, k))
-		for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 16, -78), Vector2(z * 74, -128), Vector2(z * 84, -70), Vector2(z * 62, -50), Vector2(z * 58, -24), Vector2(z * 18, -40)]), Color("d8dcf0"))
+		for z: float in [-1.0, 1.0]: # folded a bit, there are people next to them
+			var w := PackedVector2Array([Vector2(z * 12, -80), Vector2(z * 40, -118), Vector2(z * 47, -78), Vector2(z * 36, -58), Vector2(z * 38, -34), Vector2(z * 12, -44)])
+			m.draw_colored_polygon(w, Color("9aa6dc"))
+			for q in w.slice(1): m.draw_line(w[0].lerp(w[5], 0.4), q, Color("d8dcf0"), 2.0)
+			m.draw_polyline(w + w.slice(0, 1), Color("4a5290"), 2.5)
 		m.draw_set_transform(Vector2.ZERO)
 	var look := Dolls.stranger(top, skin, hair, {"fedora": "fedora", "cone": "cone", "horns": "viking", "helmet": "bowl"}.get(hat, ""))
 	if hat == "curlers": look = Cast.look("Mom") # she's the only one who'd go out in them
@@ -704,7 +708,7 @@ class Aisle extends Mini:
 				draw_set_transform(Vector2.ZERO)
 		for f: Array in falls: draw_circle(a + f[0], 5, Color("ffc03a"))
 		for i in 5: draw_colored_polygon(PackedVector2Array([a + Vector2(690 + i * 32, 44), a + Vector2(702 + i * 32, 20), a + Vector2(714 + i * 32, 44)]), Color("ffc03a") if i < chips else Color("2a2e30"))
-		if said_t > 0.0: ConGames.bubble(self, a + Vector2(420, 40), said, UI.AMBER, 22)
+		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 84), said, UI.AMBER, 22)
 
 	func _who(p: Vector2, w: Dictionary) -> void:
 		var f := signf(w.v)
@@ -884,7 +888,7 @@ class Quiz extends Mini:
 		stage.show(self, a + Vector2(2, 58))
 		draw_rect(r, Color("1c2c6a")); draw_rect(r, Color("ffe08a"), false, 3)
 		draw_multiline_string(Kit.bold, r.position + Vector2(24, 50), q()[1].left(int(shown)) if state == 0 else q()[1], HORIZONTAL_ALIGNMENT_LEFT, 692, 29, 3, Color.WHITE)
-		if q()[0] in o.get("known", []): text(a + Vector2(72, 226), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
+		if q()[0] in o.get("known", []): text(a + Vector2(94, 193), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
 		for i in 4:
 			if state == 0: continue
 			var b := box(i)
@@ -1218,7 +1222,7 @@ class Runway extends Mini:
 			if n[2] == 1 or y < -46 or y > 330: continue
 			_arrow(o_ + Vector2(n[1] * 70, y), n[1], [Color("ff6a9a"), Color("6ac8ff"), Color("8affc8"), Color("ffc864")][n[1]] if n[2] == 0 else Color("4a2a30"), false)
 		bar(a + Vector2(24, 70), 220, crowd, UI.AMBER)
-		text(a + (Vector2(254, 84) if Settings.large else Vector2(24, 106)), "the room", 18, UI.DIM)
+		captioned(a + (Vector2(258, 86) if Settings.large else Vector2(28, 108)), "the room", 18, UI.TEXT)
 		if run > 2: text(a + Vector2(400, 90), "%d in a row" % run, 24, UI.GREEN, Kit.bold)
 		if said_t > 0.0: shout(a + Vector2(280, 130), said, 28, UI.TEXT, Kit.title)
 

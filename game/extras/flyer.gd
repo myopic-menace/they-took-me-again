@@ -219,7 +219,9 @@ class Card extends Mini:
 		var r := Rect2(a + Vector2(70, 70), Vector2(740, 330))
 		draw_rect(Rect2(r.position + Vector2(7, 8), r.size), Color(0, 0, 0, 0.4)); draw_rect(r, Color("ffe9a8")); draw_rect(r.grow(-9), ink, false, 3)
 		text(r.position + Vector2(30, 50), "THIS WEEKEND: " + String(o.goal.at).to_upper(), 30, ink, Kit.title)
-		draw_multiline_string(Kit.hand, r.position + Vector2(30, 92), o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, 680, 29, 2, Color("2a2030"))
+		var big := 29
+		while big > 22 and Kit.hand.get_string_size(o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 680: big -= 1 # a second line would run into the stamps
+		draw_multiline_string(Kit.hand, r.position + Vector2(30, 92), o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, 680, big, 2, Color("2a2030"))
 		var n: int = o.stamps
 		var on := n % 10 if n % 10 > 0 or n == 0 else 10
 		for i in 10:

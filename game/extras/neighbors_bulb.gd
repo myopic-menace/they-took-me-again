@@ -147,7 +147,7 @@ class Counter extends Mini:
 			draw_rect(f, Color("e85a4a") if up and phase == "look" else UI.AMBER if up else Color("6a5a50"), false, 5.0 if up else 3.0)
 			if up and words != "":
 				var w := Kit.bold.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 24
-				var b := Rect2(Vector2(clampf(c.x - w / 2, a.x + 8, a.x + 872 - w), f.end.y + 6), Vector2(w, 34))
+				var b := Rect2(Vector2(clampf(c.x - w / 2, a.x + 8, a.x + 872 - w), f.position.y - 40), Vector2(w, 34)) # over their heads: the ketchup is in front of what is lower
 				draw_rect(b, CandleGames.PAPER)
 				middle(b.position + Vector2(w / 2, 25), words, 21, CandleGames.INK, Kit.bold)
 		bar_[3 if dark else 2].show(self, r.position)

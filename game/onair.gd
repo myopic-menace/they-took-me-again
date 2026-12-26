@@ -314,7 +314,7 @@ class Dial extends Mini:
 		var p := Rect2(area.position + Vector2(550, 176), Vector2(300, 300))
 		draw_rect(p, Color("efe8d2"))
 		text(p.position + Vector2(14, 26), "LOGBOOK  %d/%d" % [OnAir.found(), OnAir.STATIONS.size()], 20, Color("a83028"), Kit.bold)
-		text(p.position + Vector2(178, 26), Airwaves.tally(), 17, Color("2a7a4a"), Kit.hand)
+		text(p.position + Vector2(178, 26), Airwaves.tally(), fit(Kit.hand, Airwaves.tally(), 17, 112), Color("2a7a4a"), Kit.hand)
 		for i in OnAir.STATIONS.size():
 			var q: Array = OnAir.STATIONS[i]
 			var have := G.looked.has("st_" + q[0])
