@@ -499,7 +499,7 @@ class Desk extends Mini.Computer:
 		o["apps"] = [["DoYourOwn", []]]
 		got_cases = Forum.catch_up()
 		app = 0
-		news = "+%d nods. People have been reading about his cases." % got_cases if got_cases > 0 else "Nods come from posts, the queue, closed cases, and arguments won in town."
+		news = "+%s. People have been reading about his cases." % Kit.count(got_cases, "nod") if got_cases > 0 else "Nods come from posts, the queue, closed cases, and arguments won in town."
 		_deal()
 		if Letters.new_ones() > 0: news = "Somebody's written to him. It's under messages."
 		if o.has("tab"): app = o.tab
@@ -567,7 +567,7 @@ class Desk extends Mini.Computer:
 				if night != "" and night not in b_.get("nights", []): b_["nights"] = b_.get("nights", []) + [night]
 			b_["shifts"] = int(b_.get("shifts", 0)) + 1
 			on_ = pile.size()
-			news = "+%d nods. %s" % [got, "Not one mistake. He's drawn himself a badge." if wrong == 0 else "They've noticed." if wrong < 3 else "Three wrong. The queue's been taken off him, for his own good."]
+			news = "+%s. %s" % [Kit.count(got, "nod"), "Not one mistake. He's drawn himself a badge." if wrong == 0 else "They've noticed." if wrong < 3 else "Three wrong. The queue's been taken off him, for his own good."]
 			if wrong < 3: _more_people(right / 2)
 			Traits.learn("detect", 1.0)
 			G.save()
@@ -825,7 +825,7 @@ class Desk extends Mini.Computer:
 		var x := page.end.x - 342
 		var me := Art.avatar("TruthHound_88")
 		if me: draw_texture_rect(me, Rect2(x + 116, page.position.y + 16, 96, 96), false)
-		middle(Vector2(x + 164, page.position.y + 144), "%d nods" % Forum.nods(), 36, Color("1a2a8a"), Kit.pc)
+		middle(Vector2(x + 164, page.position.y + 144), Kit.count(Forum.nods(), "nod"), 36, Color("1a2a8a"), Kit.pc)
 		if r < Forum.RANKS.size() - 1:
 			var from := float(Forum.RANKS[r][1])
 			bar(Vector2(x + 4, page.position.y + 158), 320, (Forum.nods() - from) / (float(Forum.RANKS[r + 1][1]) - from), Color("c8961a"))
