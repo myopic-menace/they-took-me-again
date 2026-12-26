@@ -84,7 +84,7 @@ func hint() -> String:
 
 
 ## How near is near enough.
-func slack() -> float: return {"pour": Settings.by(0.14, 0.1), "drop": Settings.by(0.25, 0.21), "beat": Settings.by(0.26, 0.19)}.get(kind, 0.0)
+func slack() -> float: return {"pour": Settings.by(0.14, 0.1), "drop": Settings.by(0.26, 0.25), "beat": Settings.by(0.26, 0.19)}.get(kind, 0.0)
 
 
 func finish(good: bool) -> void:
