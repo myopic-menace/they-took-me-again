@@ -296,6 +296,12 @@ func shout(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	middle(at, s, px, c, f)
 
 
+## A ring, or part of one, with a dark edge, so that it shows on snow as well as on grass.
+func ringed(at: Vector2, r: float, from: float, to: float, n: int, c: Color, w: float) -> void:
+	draw_arc(at, r, from, to, n, Color(0.05, 0.05, 0.06, 0.75 * c.a), w + 4.0)
+	draw_arc(at, r, from, to, n, c, w)
+
+
 ## How big words can be that have to go in a space: `px`, or with large text as much of it as there's room for, and never less
 ## than they'd have without it.
 static func fit(f: Font, s: String, px: int, w: float, tall := 9999.0) -> int:

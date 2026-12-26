@@ -285,7 +285,7 @@ class Hands extends Mini:
 			var o_ := {"slot": i, "gape": 0.9 if up[i] >= 0 or says[i] != "" and busy > 0.0 else 0.0, "lids": 0.45 if sulk[i] > 0.0 and says[i] == "...I forgot." else 1.0, "clip": Rect2(a + Vector2(24, 0), Vector2(832, 312))}
 			if up[i] >= 0: # and there it is
 				o_["right"] = hand
-				draw_arc(c + Vector2(57, -54), 24, -PI / 2, -PI / 2 + TAU * clampf(left[i] / patience(), 0.0, 1.0), 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - clampf(left[i] / patience(), 0.0, 1.0)), 6)
+				ringed(c + Vector2(57, -54), 24, -PI / 2, -PI / 2 + TAU * clampf(left[i] / patience(), 0.0, 1.0), 28, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - clampf(left[i] / patience(), 0.0, 1.0)), 6)
 			Dolls.bust(self, KIDS[i], c + Vector2(0, 2), 31.0, o_)
 		fence.show(self, a + Vector2(24, 62))
 		for i in 3:

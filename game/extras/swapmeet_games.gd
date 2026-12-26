@@ -343,7 +343,7 @@ class Dig extends Mini:
 			bin_.ground(Looker.ground(Color("5a7a46")), 6, 2.0)
 			var c := bin_.floor_at(438, 212)
 			var deep := 384.0 / 75.0 / sin(deg_to_rad(72.0))
-			bin_.m.box(c + Vector3(0, 0.02, 0), Vector3(10.1, 0.04, deep), Color("5a4234"), 1)
+			bin_.m.box(c + Vector3(0, 0.02, 0), Vector3(10.1, 0.04, deep), Color("5a4234"), 1, Scenery.OPEN) # nobody can find anything under snow
 			for x: float in [-1.0, 1.0]: bin_.m.box(c + Vector3(x * 5.2, 0.4, 0), Vector3(0.24, 0.8, deep + 0.4), Color("b08a5a"), 1).box(c + Vector3(0, 0.4, x * (deep / 2.0 + 0.08)), Vector3(10.6, 0.8, 0.24), Color("a07c4e"), 1)
 		bin_.show(self, a + Vector2(2, 58))
 		for q: Dictionary in heap: SwapGames.icon(self, q.id, a + q.at, q.k, q.turn)
@@ -359,7 +359,7 @@ class Dig extends Mini:
 			b.bar(Vector3(0.2, 0.98, 0.06), Vector3(0.36, 1.18, 0.12), 0.065, Color("ecc4aa"), 0, 0, 7)
 			arm = Scenery.alone(self, Kit.show(b.done()), Vector2(180, 130), {"tilt": 0.0})
 		arm.stand(self, h + Vector2(16, 92), Rect2(a + Vector2(2, 58), Vector2(876, 420)))
-		draw_circle(h, 3, Color.WHITE)
+		draw_circle(h, 5, Color(0.05, 0.05, 0.06, 0.7)); draw_circle(h, 3, Color.WHITE)
 		if out != "": ConGames.bubble(self, a + Vector2(440, 260), out, UI.AMBER, 28)
 		text(a + Vector2(430, 40), "Goes: %d" % goes, 23, UI.AMBER, Kit.bold); bar(a + Vector2(636, 26), 214, left / LittleGames.by(40.0, 26.0), UI.GREEN if left > 8 else SwapGames.RED)
 

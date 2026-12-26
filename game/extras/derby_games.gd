@@ -490,26 +490,31 @@ class Run extends Mini:
 	func _glass(a: Vector2) -> void: # speed, place, knocks, and how far there is to go
 		var slow: bool = o.get("slow", false)
 		var mph := roundi(v * 2.24)
+		draw_rect(Rect2(a + Vector2(728, 352), Vector2(142, 56)), Color(0, 0, 0, 0.55))
 		draw_string(Kit.title, a + Vector2(690, 398), "%d" % mph, HORIZONTAL_ALIGNMENT_RIGHT, 118, 52, DerbyGames.RED if slow and mph > 16 else Color.WHITE)
 		text(a + Vector2(816, 398), "mph", 20, Color.WHITE)
 		draw_rect(Rect2(a + Vector2(120, 12), Vector2(636, 8)), Color(0, 0, 0, 0.45))
 		for q: Dictionary in them: draw_circle(a + Vector2(120 + 636 * clampf(q.d / h.long, 0, 1), 16), 7, q.c)
 		draw_circle(a + Vector2(120 + 636 * clampf(d / h.long, 0, 1), 16), 9, UI.AMBER)
 		if slow:
+			draw_rect(Rect2(a + Vector2(12, 340), Vector2(214, 66)), Color(0, 0, 0, 0.55))
 			text(a + Vector2(24, 366), "Elmer's back", 22, Color.WHITE, Kit.bold)
 			bar(a + Vector2(24, 380), 190, fear, DerbyGames.RED if fear > 0.6 else UI.AMBER)
 		else:
 			draw_rect(Rect2(a + Vector2(12, 352), Vector2(126, 56)), Color(0, 0, 0, 0.55))
 			text(a + Vector2(22, 398), ["1st", "2nd", "3rd", "4th"][mini(rank() - 1, 3)] if not ended else ["1st!", "2nd", "3rd", "4th"][mini(place - 1, 3)], 52, UI.AMBER, Kit.title)
+			draw_rect(Rect2(a + Vector2(18, 324), Vector2(10 + (maxi(left, 0) + 1) * 22, 24)), Color(0, 0, 0, 0.55))
 			for i in maxi(left, 0) + 1: draw_circle(a + Vector2(34 + i * 22, 336), 7, UI.GREEN if left > 0 else DerbyGames.RED)
 			draw_rect(Rect2(a + Vector2(780, 2), Vector2(90, 32)), Color(0, 0, 0, 0.55))
 			draw_string(Kit.title, a + Vector2(766, 26), "%.1f" % maxf(clock, 0.0), HORIZONTAL_ALIGNMENT_RIGHT, 96, 26, Color.WHITE)
 			if talkt > 0.0: bar(a + Vector2(150, 384), 90, 1.0 - talkt / 6.5, UI.DIM)
-			else: text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.TEXT)
+			else:
+				draw_rect(Rect2(a + Vector2(142, 374), Vector2(134 if not Settings.large else 176, 34)), Color(0, 0, 0, 0.55))
+				text(a + Vector2(150, 398), "%s: Actually..." % Controls.key("use"), 21, UI.TEXT)
 		if said_t > 0.0 and clock > 1.0: ConGames.bubble(self, a + Vector2(438, 118 if air <= 0.0 else 84), said, UI.AMBER, 24)
-		if clock < 0.0: middle(a + Vector2(438, 170), str(ceili(-clock)), 110, Color.WHITE, Kit.title)
-		elif clock < 1.0: middle(a + Vector2(438, 170), "GO!", 110, UI.GREEN, Kit.title)
-		if ended and not slow: middle(a + Vector2(438, 170), ["FIRST!", "SECOND", "THIRD", "FOURTH"][mini(place - 1, 3)], 90, UI.AMBER, Kit.title)
+		if clock < 0.0: shout(a + Vector2(438, 170), str(ceili(-clock)), 110, Color.WHITE, Kit.title)
+		elif clock < 1.0: shout(a + Vector2(438, 170), "GO!", 110, UI.GREEN, Kit.title)
+		if ended and not slow: shout(a + Vector2(438, 170), ["FIRST!", "SECOND", "THIRD", "FOURTH"][mini(place - 1, 3)], 90, UI.AMBER, Kit.title)
 
 
 # ================================================================ the bench

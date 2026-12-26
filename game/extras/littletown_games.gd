@@ -231,7 +231,7 @@ class Points extends Mini:
 				var p: Vector2 = a + r.at - r.dir * k * 27
 				if p.x < a.x + 14 or p.x > a.x + 866: continue
 				Solid.turned(self, "car %s %d" % [WHERE[r.to][1], k], p + Vector2(0, -5), r.dir.angle(), 1.0, _car.bind(c.darkened(0.12 * k), k == 0), Rect2(a + Vector2(2, 58), Vector2(876, 420)), {"size": Vector2(130, 70), "low": 30.0, "yaw": 0.0, "pitch": 0.0})
-			if r.at.x < 690: middle(a + r.at + Vector2(0, -20), WHERE[r.to][0][0] if r.get("changed", 0.0) <= 0.0 else "\"Actually...\"", 22, Color("fffbe8"), Kit.bold)
+			if r.at.x < 690: shout(a + r.at + Vector2(0, -22), WHERE[r.to][0][0] if r.get("changed", 0.0) <= 0.0 else "\"Actually...\"", 22, Color("fffbe8"), Kit.bold)
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(440, 96), said, RED, 22)
 		var w := "Sent right: %d" % right + ("   Lives: %d" % maxi(3 - wrong, 0) if forever() else " of %d" % int(q[0]))
 		draw_string(Kit.bold, a + Vector2(400, 40), w, HORIZONTAL_ALIGNMENT_RIGHT, 456, 23, UI.AMBER)
@@ -333,8 +333,8 @@ class Tweezers extends Mini:
 		for q: Array in put: LittleGames.tiny(self, a + q[0], 1.15, Color(WHO[q[2] % WHO.size()][1]), false, 0.0 if q[1] >= 0.8 else 0.35 if q[1] > 0.0 else 1.5)
 		if i < many() and rest <= 0.0:
 			var c := UI.GREEN.lerp(RED, 1.0 - glue)
-			for r: float in [9.0, 19.0, 38.0]: draw_arc(a + mark, r, 0, TAU, 30, Color(c, 1.0 if r < 10 else 0.55), 3)
-			draw_arc(a + mark, 46, -PI / 2, -PI / 2 + TAU * glue, 30, c, 5)
+			for r: float in [9.0, 19.0, 38.0]: ringed(a + mark, r, 0, TAU, 30, Color(c, 1.0 if r < 10 else 0.7), 3)
+			ringed(a + mark, 46, -PI / 2, -PI / 2 + TAU * glue, 30, c, 5)
 			var p := a + at_ + shake()
 			LittleGames.tiny(self, p, 1.3, Color(WHO[i % WHO.size()][1]))
 			Solid.stand(self, "tweezers", p, 1.0, func(k: Solid) -> void:

@@ -10,6 +10,12 @@ static func wet(x: float, z: float) -> bool: # where the lake is
 	return Vector2((x - 20.0) / 19.0, (z - 11.0) / 9.0).length() + 0.07 * sin(x * 0.7) + 0.05 * sin(z * 1.3 + x * 0.2) < 1.0
 
 
+## In winter there's ice along here. It's open in the middle, and where the boats are tied up, or nobody'd be rowing.
+static func _shore(at: Vector2) -> bool:
+	var far := Vector2((at.x - 20.0) / 19.0, (at.y - 11.0) / 9.0).length() + 0.06 * sin(at.x * 1.9) + 0.06 * sin(at.y * 2.3 + at.x)
+	return far > 0.8 and not (at.x > 20.4 and at.x < 31.6 and at.y > 9.0 and at.y < 18.4)
+
+
 static func lake(p: Place) -> void:
 	p.size_up("lake", 76, 54, Color("3f5434"), 6)
 	p.tune = "lake"
@@ -19,7 +25,7 @@ static func lake(p: Place) -> void:
 			if at.x > 25.0 and at.x < 27.0 and at.y > 9.0 and at.y < 21.0: # the dock
 				p.ground(i, j, 1, 1, Color("7a5f42"), 17)
 			elif wet(at.x, at.y):
-				p.ground(i, j, 1, 1, Color("2f5566"), 19)
+				p.ground(i, j, 1, 1, Color("2f5566"), 19 if _shore(at) else Place.OPEN)
 				p.block(Vector3(at.x, 0, at.y), Vector3(1, 1, 1))
 			elif wet(at.x - 1.2, at.y - 1.0) or wet(at.x + 1.2, at.y - 1.0) or wet(at.x, at.y + 1.6):
 				p.ground(i, j, 1, 1, Color("8a7a58"), 13)

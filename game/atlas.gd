@@ -253,6 +253,7 @@ func _roads() -> Array:
 		var was := -1
 		for x in place.w + 1:
 			var p := place._ground_p[z * place.w + x] if x < place.w and place.room_at[z * place.w + x] < 0 else -1
+			if p == Place.OPEN: p = 19
 			if p != was:
 				if was in [7, 19]: l.append([Rect2(place.x0 + from, place.z0 + z, x - from, 2), Color("b8ac92") if was == 7 else Color("9ab8c8")])
 				from = x

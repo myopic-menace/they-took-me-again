@@ -1359,7 +1359,7 @@ class Herd extends Mini:
 			var w: Array = waves[0]
 			var off: float = clk - (w[1] + COWS * w[2])
 			if off > -w[2]:
-				draw_arc(a + Vector2(WHERE[4], 190), 74 + maxf(0.0, -off) * 70.0, 0, TAU, 40, UI.GREEN if absf(off) < wide() else Color(1, 1, 1, 0.4), 5 if absf(off) < wide() else 3)
+				ringed(a + Vector2(WHERE[4], 190), 74 + maxf(0.0, -off) * 70.0, 0, TAU, 40, UI.GREEN if absf(off) < wide() else Color(1, 1, 1, 0.6), 5 if absf(off) < wide() else 3)
 		draw_rect(r, UI.LINE, false, 2)
 		draw_rect(Rect2(a + Vector2(0, 318), Vector2(840, 42)), Color(0, 0, 0, 0.75))
 		middle(a + Vector2(420, 346), said if c_ == UI.TEXT else "Gus: \"%s\"" % said, 23, c_)
@@ -1736,8 +1736,8 @@ class Stairs extends Mini:
 		_side(f + Vector2(0, -bob), k, 1.0 if lunge > 0.0 else 0.0, 1.0 if stop > 0.0 else 0.0)
 		field.again()
 		field.show(self, a)
-		if lunge > 0.0: middle(a + f + Vector2(54, -92), "!", 44, Color("ff5a4a"), Kit.bold)
-		if stop > 0.0: middle(a + f + Vector2(54, -86), "?", 36, UI.AMBER, Kit.bold)
+		if lunge > 0.0: shout(a + f + Vector2(54, -92), "!", 44, Color("ff5a4a"), Kit.bold)
+		if stop > 0.0: shout(a + f + Vector2(54, -86), "?", 36, UI.AMBER, Kit.bold)
 		if rest <= 0.0:
 			var w := path(hay) + Vector2(56, -54)
 			w.y = path(at_).y - 52 + (hay - at_) * 60.0
