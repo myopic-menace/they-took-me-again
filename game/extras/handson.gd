@@ -51,6 +51,7 @@ static func fist(on: CanvasItem, at: Vector2, k := 1.0, turn := 0.0, skin := "ec
 		for i in 4: b.ball(Vector3(-0.19 + i * 0.125, 2.5 - absf(i - 1.5) * 0.03, 0.12), Vector3(0.075, 0.12, 0.09), Color(skin).lightened(0.12))
 		b.bar(Vector3(0.24, 2.34, 0.08), Vector3(0.05, 2.34, 0.2), 0.07, Color(skin).lightened(0.08), 0, 0, 8)
 		on.set_meta(key, Scenery.alone(on, Kit.show(b.done()), Vector2(130, 220), {"tilt": 0.0}))
+	if on is Hands: return (on.get_meta(key) as Scenery).turned(on, at, turn, Vector2(0, 182), (on as Hands).pic(), k) # the sleeve stops at the picture's edge
 	on.draw_set_transform(at, turn, Vector2.ONE * k)
 	(on.get_meta(key) as Scenery).stand(on, Vector2(0, 182))
 	on.draw_set_transform(Vector2.ZERO)

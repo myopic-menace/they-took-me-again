@@ -328,7 +328,7 @@ class Gravy extends Mini:
 	func step(dt: float) -> void:
 		if ended: return
 		var s := Controls.stick()
-		at = (at + s * 520.0 * dt).clamp(Vector2(60, 70), Vector2(820, 510))
+		at = (at + s * 520.0 * dt).clamp(Vector2(60, 70), Vector2(820, 460))
 		var far := at.distance_to(was)
 		if far > 0.5:
 			for b: Array in blobs:
@@ -345,14 +345,14 @@ class Gravy extends Mini:
 			end(1.0, 3.2)
 
 	func _input(e: InputEvent) -> void:
-		if e is InputEventMouseMotion and not ended: at = (mouse_at(e) - area.position).clamp(Vector2(60, 70), Vector2(820, 510))
+		if e is InputEventMouseMotion and not ended: at = (mouse_at(e) - area.position).clamp(Vector2(60, 70), Vector2(820, 460))
 
 	func _draw() -> void:
 		frame("NUMBER ELEVEN", "" if clean else "%s: rub it with the napkin" % Controls.key("move"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(90, 62), Vector2(710, 440)), Color("fff6dc"))
+		draw_rect(Rect2(a + Vector2(90, 62), Vector2(710, 426)), Color("fff6dc"))
 		for i in 11: draw_line(a + Vector2(90, 128 + i * 34), a + Vector2(800, 128 + i * 34), Color("b8cce0", 0.7), 1.5)
-		draw_line(a + Vector2(108, 62), a + Vector2(108, 502), Color("e0a0a0"), 1.5)
+		draw_line(a + Vector2(108, 62), a + Vector2(108, 488), Color("e0a0a0"), 1.5)
 		text(a + Vector2(124, 92), "ELEVEN THINGS", 24, Color("8a3a2a"), Kit.bold)
 		for q: Array in LINES: text(a + Vector2(124, q[0]), q[1], 25, INK, Kit.hand)
 		text(a + Vector2(124, 226), "4 to 10.  Lights, trash, coat. The usual, hon.", 25, Color("8a8478"), Kit.hand)

@@ -12,13 +12,13 @@ static func by(gentle: float, regular: float) -> float: return ConGames.by(gentl
 
 
 ## A house the size of a sandwich, seen from the front. `d` is what it is: kind, col, roof, lit, bit.
-static func little(m: Mini, at: Vector2, k: float, d: Dictionary) -> void:
+static func little(m: Mini, at: Vector2, k: float, d: Dictionary, inside := Rect2()) -> void:
 	var had: Dictionary = m.get_meta("little", {})
 	m.set_meta("little", had)
 	var key := "%s %s %s %s %s" % [d.get("kind", 0), d.get("col", ""), d.get("roof", ""), d.get("lit", false), d.get("bit", 0)]
 	if not had.has(key): had[key] = Scenery.alone(m, _built(d), Vector2(150, 110), {"tilt": 16.0})
 	m.draw_set_transform(at, 0.0, Vector2(k, k))
-	(had[key] as Scenery).stand(m, Vector2.ZERO)
+	(had[key] as Scenery).stand(m, Vector2.ZERO, Rect2((inside.position - at) / k, inside.size / k))
 	m.draw_set_transform(Vector2.ZERO)
 
 
@@ -749,8 +749,8 @@ class Cab extends Mini:
 		var gx := a.x + fposmod(700.0 - d * 0.9, 1500.0) - 200.0
 		giant.stand(self, Vector2(gx, a.y + 316), Rect2(all.position, Vector2(876, 236)), Color(0.86, 0.92, 0.95))
 		for i in 26:
-			var x := a.x + fposmod(i * 97.0 - d * 5.0, 2522.0) - 60.0
-			if x > a.x + 34 and x < a.x + 840: LittleGames.little(self, Vector2(x, a.y + 334), 1.2, {"kind": [0, 2, 1, 0, 2, 3, 0][i % 7], "col": Changed.COLS[i % 6], "roof": Changed.ROOFS[i % 4], "lit": i % 2 == 0, "bit": i % 4})
+			var x := a.x + fposmod(i * 97.0 - d * 5.0, 2522.0) - 120.0
+			if x < a.x + 990: LittleGames.little(self, Vector2(x, a.y + 334), 1.2, {"kind": [0, 2, 1, 0, 2, 3, 0][i % 7], "col": Changed.COLS[i % 6], "roof": Changed.ROOFS[i % 4], "lit": i % 2 == 0, "bit": i % 4}, all)
 		track.stand(self, Vector2(a.x + 440 - fposmod(d * 9.0, 30.0), a.y + 432), all)
 		for b: Array in bends:
 			var x0 := maxf(px.call(b[0]), a.x + 2); var x1 := minf(px.call(b[1]), a.x + 878)
