@@ -257,11 +257,13 @@ func _build_human() -> void:
 			m.box(Vector3(x * 0.062, 0.235, 0.148), Vector3(0.065, 0.017, 0.02), hair.darkened(0.2))
 		match look.get("beard", ""):
 			"neck":
-				# all of it below the chin, where he believes it looks best
+				# round the edge of it all, from one ear to the other, with his chin left out. He believes that looks best
+				m.ball(Vector3(0, 0.042, 0.03), Vector3(0.147 + jowl * 0.022, 0.08, 0.13), hair, 6)
+				m.ball(Vector3(0, 0.052, 0.055), Vector3(0.078, 0.042, 0.108), skin)
 				m.ball(Vector3(0, 0.015, 0.045), Vector3(0.135, 0.06, 0.115), hair, 6)
 				m.ball(Vector3(0, -0.04, 0.04), Vector3(0.1, 0.05, 0.09), hair, 6)
-				for x: float in [-0.12, 0.12]:
-					m.box(Vector3(x, 0.08, 0.04), Vector3(0.03, 0.14, 0.07), hair, 6)
+				for x: float in [-1.0, 1.0]:
+					m.box(Vector3(x * (0.127 + jowl * 0.02), 0.1, 0.03), Vector3(0.03, 0.12, 0.09), hair, 6)
 				m.box(Vector3(0, 0.095, 0.155), Vector3(0.11, 0.014, 0.015), hair.lightened(0.1))
 			"full":
 				m.ball(Vector3(0, 0.03, 0.06), Vector3(0.15, 0.12, 0.12), hair, 6)

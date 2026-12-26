@@ -115,7 +115,7 @@ static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictio
 	d[3] = foot.x
 	d[4] = now
 	# in a crowd, the small ones take turns to be drawn again. Nobody can tell, at that size
-	var waits := mine.size() > 3 and v.size.y < 110 and v.size.y == int(d[8]) and (now + v.get_index(true)) % 4 != 0
+	var waits := mine.size() > 3 and size.y * u < 230.0 and v.size.y == int(d[8]) and (now + v.get_index(true)) % (7 if mine.size() > 8 else 4) != 0
 	if not waits: d[8] = v.size.y
 	v.render_target_update_mode = SubViewport.UPDATE_ONCE if not waits and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
 	var top := size.y * 0.42 if near else HIGH - LOW

@@ -508,7 +508,8 @@ class Comment extends Mini:
 		middle(a + Vector2(440, 266), "QUASAR: THE LOST EPISODE", 24, Color("ffe08a"), Kit.bold)
 		_quill(a + Vector2(440, 214))
 		for q: Array in [[300, "Rex"], [580, "Vic"]]: # the panel, wishing it was over
-			ConGames.body(self, a + Vector2(q[0], 250), 0.9, Color("c86a2a") if q[1] == "Rex" else Color("6a7a5a"), Color("e0b090"), Color("c8c4bc"), "", 1.0 if q[0] < 400 else -1.0)
+			var look: Dictionary = Cast.look("Rex Verity") if q[1] == "Rex" else Dolls.stranger(Color("6a7a5a"), Color("e0b090"), Color("c8c4bc"))
+			Dolls.bust(self, look, a + Vector2(q[0], 150), 27.0, {"face": 0.5 if q[0] < 400 else -0.5, "clip": Rect2(a + Vector2(2, 58), Vector2(876, 156))})
 		draw_rect(Rect2(a + Vector2(250, 214), Vector2(130, 84)), Color("2a3a6a")); draw_rect(Rect2(a + Vector2(500, 214), Vector2(130, 84)), Color("2a3a6a"))
 		middle(a + Vector2(440, 266), "QUASAR: THE LOST EPISODE", 24, Color("ffe08a"), Kit.bold)
 		for i in 12: # the backs of heads
