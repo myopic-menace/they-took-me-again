@@ -298,9 +298,9 @@ class Kick extends Mini:
 		var a := area.position + Vector2(24, 58)
 		var w := area.size.x - 48.0
 		draw_rect(Rect2(a, Vector2(w, 180)), Color("8ab0c8"))
-		draw_rect(Rect2(a + Vector2(0, 168), Vector2(w, 214)), Color("5f8440"))
+		draw_rect(Rect2(a + Vector2(0, 168), Vector2(w, 214)), Sides.ground(Color("5f8440")))
 		var mid := Vector2(area.get_center().x, a.y)
-		for i in 6: draw_line(Vector2(a.x, a.y + 176 + i * i * 7), Vector2(a.x + w, a.y + 176 + i * i * 7), Color(1, 1, 1, 0.35), 1.5 + i * 0.5)
+		for i in 6: draw_line(Vector2(a.x, a.y + 176 + i * i * 7), Vector2(a.x + w, a.y + 176 + i * i * 7), Color("9ab0c4") if Looker.white() else Color(1, 1, 1, 0.35), 1.5 + i * 0.5)
 		for x: float in [-1.0, 1.0]: draw_line(mid + Vector2(x * WIDE * 330, 20), mid + Vector2(x * WIDE * 330, 118), Color("e8c84a"), 7)
 		draw_line(mid + Vector2(-WIDE * 330, 118), mid + Vector2(WIDE * 330, 118), Color("e8c84a"), 7)
 		draw_line(mid + Vector2(0, 118), mid + Vector2(0, 176), Color("e8c84a"), 9)

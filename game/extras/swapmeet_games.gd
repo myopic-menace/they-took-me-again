@@ -191,9 +191,9 @@ class Walk extends Mini:
 	func _draw() -> void:
 		frame("WALKING AWAY", "Hold %s to look BACK, just before they've had enough." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 250)), Color("a8c8d4")); draw_rect(Rect2(a + Vector2(2, 308), Vector2(876, 170)), Color("7f9450"))
-		draw_rect(Rect2(a + Vector2(2, 420), Vector2(876, 40)), Color("a89468"))
-		for i in 10: draw_circle(a + Vector2(46 + i * 88, 300), 32, Color("5f8246"))
+		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 250)), Looker.sky(Color("a8c8d4"))); draw_rect(Rect2(a + Vector2(2, 308), Vector2(876, 170)), Looker.ground(Color("7f9450")))
+		draw_rect(Rect2(a + Vector2(2, 420), Vector2(876, 40)), Looker.ground(Color("a89468"), 0.5))
+		for i in 10: draw_circle(a + Vector2(46 + i * 88, 300), 32, Looker.ground(Color("5f8246"), 0.6))
 		var st := a + Vector2(130, 440) # the stall
 		for x: float in [-96.0, 96.0]: draw_line(st + Vector2(x, 0), st + Vector2(x, -178), Color("8a8a92"), 6)
 		for i in 8: draw_rect(Rect2(st + Vector2(-108 + i * 27, -206), Vector2(27, 42)), Color("d8483a") if i % 2 else Color("f0e8d8"))

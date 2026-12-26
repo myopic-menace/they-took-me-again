@@ -496,7 +496,7 @@ static func yard(m: Mini, r: Rect2) -> void:
 	var base := r.position.y + r.size.y * 0.55
 	for i in int(r.size.x / 24.0) + 1:
 		if i * 24.0 < r.size.x: m.draw_rect(Rect2(r.position.x + i * 24.0, base - 52, minf(20.0, r.size.x - i * 24.0), 60), Color("5a4436"))
-	m.draw_rect(Rect2(r.position.x, base, r.size.x, r.end.y - base), Color("4a5a36"))
+	m.draw_rect(Rect2(r.position.x, base, r.size.x, r.end.y - base), Looker.ground(Color("4a5a36"), 0.6))
 	m.draw_line(Vector2(r.position.x + 60, base - 96), Vector2(r.position.x + 330, base - 90), Color("e8e4d8"), 2)
 	for q: Array in [[90, "d8d2c2", 34], [140, "a87a80", 26], [190, "e8e4d8", 40], [250, "7a8a9a", 30]]:
 		m.draw_rect(Rect2(r.position.x + q[0], base - 95 + sin(m.t * 1.3 + q[0]) * 1.5, 34, q[2]), Color(q[1]))

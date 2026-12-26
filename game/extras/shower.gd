@@ -496,7 +496,7 @@ class Downwind extends Mini:
 		for p: Array in puffs:
 			if r.grow(-10).has_point(a + p[0]): draw_circle(a + p[0], 8 + p[1] * 11, Color(0.62, 0.36, 0.66, 0.34 * (1.0 - p[1] / 2.0)))
 		ConGames.norb(self, a + me + Vector2(0, 34), 0.62, -1.0 if Controls.stick().x < 0 else 1.0)
-		ConGames.body(self, a + mom + Vector2(0, 38), 0.68, Color("b4687c"), Color("e6b498"), Color("a8a29c"), "", signf(STOPS[to].x - mom.x) if rest <= 0.0 else 1.0)
+		ConGames.body(self, a + mom + Vector2(0, 38), 0.68, Color("b4687c"), Color("e6b498"), Color("a8a29c"), "curlers", signf(STOPS[to].x - mom.x) if rest <= 0.0 else 1.0)
 		draw_rect(Rect2(a + mom + Vector2(-16, -12), Vector2(32, 30)), Color("e8dcc0"))
 		draw_arc(a + mom + Vector2(0, -36), 40, -PI / 2, -PI / 2 + TAU * nose, 30, ConGames.RED if nose > 0.6 else UI.AMBER, 6)
 		if said_t > 0.0: ConGames.bubble(self, a + mom + Vector2(0, -92), said, ConGames.RED if ended else UI.AMBER)
