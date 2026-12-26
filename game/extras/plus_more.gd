@@ -139,7 +139,7 @@ static func chat(s: Story, who: String) -> Array:
 	if way() == "" or G.hero != "Norb" or G.special != "": return []
 	var l := []
 	if lost(s.g) and who != "The goose": l.append(["\"Which way is it?\"", _directions.bind(s, who)])
-	if who == "Mom" and G.place == "basement" or who == "Mom" and G.did("files"): l.append(["\"Mother. Make it STOP.\"", _enough.bind(s)])
+	if who == "Mom" and G.place == "basement" or who == "Mom" and G.did("files"): l.append(["\"Mother. Make it stop.\"", _enough.bind(s)])
 	return l
 
 

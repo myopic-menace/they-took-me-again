@@ -27,7 +27,7 @@ const TOUR := [
 	["boiler", "Is that the monster?", [["Norb", "That's the boiler. The monster's a different corner."], [KID, "Okay."], ["Norb", "You're very calm about it."], [KID, "I've got one too. He's called Dennis."]]],
 	["pizza", "You live like a birthday.", [["Norb", "..."], ["Norb", "That's the nicest anybody's ever PUT it."]]],
 	["comics", "Can you read all of these?", [["Norb", "I've read them all. Twice. In gloves."], [KID, "I can read \"cat\"."], ["Norb", "That's where I started. Look at me now."], [KID, "..."], ["Norb", "You don't have to look for that long."]]],
-	["poster", "\"They're out.\"", [["Norb", "\"They're out THERE.\""], [KID, "When are they back?"], ["Norb", "..."], ["Norb", "I've had it up for sixteen years. I've never thought to ask."]]],
+	["poster", "\"They're out.\"", [["Norb", "\"They're out there.\""], [KID, "When are they back?"], ["Norb", "..."], ["Norb", "I've had it up for sixteen years. I've never thought to ask."]]],
 	["crate89", "Are there that many in it?", [["Norb", "That many WHAT?"], [KID, "It says one thousand nine hundred and eighty nine."], ["Norb", "That's the year."], [KID, "I don't have a year. I've got a Tuesday."]]],
 ]
 ## What he thinks of it, on the way out: hardly shown round, shown some of it, shown all of it.

@@ -88,14 +88,14 @@ const PASSING := {
 
 ## Said behind doors nobody's going to open, and what he makes of it.
 const MURMUR := [
-	["\"There's a gnome on the step.\" \"Is he one of OURS?\"", "They've got a way of telling. I need to know the way of telling."],
-	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's FAMILY.\"", "It's split them right down the middle."],
+	["\"There's a gnome on the step.\" \"Is he one of ours?\"", "They've got a way of telling. I need to know the way of telling."],
+	["\"Your sister's coming for lunch.\" \"She's a flamingo.\" \"She's family.\"", "It's split them right down the middle."],
 	["\"I only went out for the paper. I came back with nine of them.\"", "That's RECRUITMENT."],
 	["\"Don't mow by the fence. That's the front.\"", "And they say nobody respects a fence."],
 	["\"He looked at me.\" \"He's concrete, Hubert.\" \"He LOOKED at me.\"", "I believe Hubert."],
 	["\"If anybody asks, it's a birdbath.\"", "What IS it?"],
 	["\"We're not taking sides. We've got a duck.\"", "That's what they ALL say, till the duck gets involved."],
-	["\"They've got a big one now.\" \"How big?\" \"You can see it from the BATH.\"", "You don't look out of a BATH unless you've been told to."],
+	["\"They've got a big one now.\" \"How big?\" \"You can see it from the bath.\"", "You don't look out of a BATH unless you've been told to."],
 ]
 const LATE := [["\"Turn the light off. They'll see we're in.\"", "WHO will?"], ["\"I heard a thermos.\" \"Go to sleep.\"", "Who hears a thermos? ...I'd hear a thermos."], ["\"Zzz. ...Flank them. ...Zzz.\"", ""]]
 ## And when he knocks.

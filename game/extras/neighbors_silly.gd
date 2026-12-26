@@ -12,19 +12,19 @@ const TALES := {
 		["Dot", [["Dot", "Quarter a guess. How many beans in the jar. Closest one takes it home."], ["Norb", "Six inches across. Nineteen around. You've got to allow for the shoulders of the jar."], ["Norb", "..."], ["Norb", "Four thousand and twelve."], ["Dot", "Write it down."], ["Norb", "Am I right?"], ["Dot", "That's what the quarter's for."]]],
 		["Kiran", [["Norb", "Did you do the beans?"], ["Kiran", "Oh, yeah, man. I put \"a lot\"."], ["Norb", "That's not a number, Kiran."], ["Kiran", "There was only a little line. I looked at the jar, and I thought, what do I really know for sure?"]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "I'm on sixty one, dear."], ["Norb", "You think there's SIXTY ONE?"], ["Mrs. Hendershot", "No, no. That's only today's. I started at one. I put in a quarter every morning, and I say the next number."], ["Norb", "That'll take you ten YEARS!"], ["Mrs. Hendershot", "Yes. But I'll be right, Norbert. I'll walk in there one day, and I'll be right."]],
-			["\"That's a thousand DOLLARS.\"", "\"What if somebody's right FIRST?\"", "\"What do you even want with BEANS?\""], [
+			["\"That's a thousand dollars.\"", "\"What if somebody's right first?\"", "\"What do you even want with beans?\""], [
 				[["Mrs. Hendershot", "Well, I don't smoke, dear."]],
 				[["Mrs. Hendershot", "Then I'll have lost sixty one quarters. My sister lost a whole boat."]],
 				[["Mrs. Hendershot", "I can't stand them. Harold used to hum."]]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "I've had to take the jar into custody, son."], ["Norb", "What did it do?"], ["Sheriff Buckley", "There's been talk. Eunice came down from the North Side with a tape measure. She guessed a jar in 1966. She's a professional."], ["Norb", "And what did you do with her?"], ["Sheriff Buckley", "I gave her a coffee, and I asked her to look at the wall."], ["Sheriff Buckley", "Then a fella offered me a bean, to look the other way. One bean. So now I don't know if it's one short, or one over."]]],
 		["Dot", [["Dot", "Jar's back. I'm going to have to count them."], ["Norb", "You never counted them?"], ["Dot", "I had eighty dollars in quarters. It didn't come up."], ["Norb", "..."], ["Dot", "So I sat up last night, and I did it. Every one, on the counter, in tens. You want to know?"], ["Norb", "YES."], ["Dot", "Four thousand and twelve."], [null, "shake"], ["Norb", "I'm... That's... I allowed for the SHOULDERS!"], ["Dot", "Then I went to find a pen. And Kiran came in. And he'd missed his lunch."]],
-			["\"How many did he EAT?\"", "\"They were EVIDENCE.\"", "\"But you KNOW. You SAW it.\""], [
+			["\"How many did he eat?\"", "\"They were evidence.\"", "\"But you know. You SAW it.\""], [
 				[["Dot", "I asked him. He says, \"a lot\"."]],
 				[["Dot", "They were dry beans, hon. He said they were a little crunchy."]],
 				[["Dot", "I know what was there last night. Contest says how many's in the jar."]]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "I counted what's left, son. Twice. I got three thousand nine hundred, and then the phone rang. Then I got three thousand eight hundred, and I'd been leaning on some."], ["Norb", "I had it right, Dale. To the bean."], ["Sheriff Buckley", "You did. Last night, for about a minute, there was nobody in this state more right than you."], ["Norb", "So who won?"], ["Sheriff Buckley", "Well, I went down the whole sheet. There's only one answer on there that's still true."], ["Norb", "..."], ["Norb", "Don't SAY it."], ["Sheriff Buckley", "\"A lot.\""]]],
 		["Mom", [["Mom", "Kiran came by, hon. He won a jar of beans, and he doesn't own a pan. So I've made chili."], ["Norb", "How many are in there?"], ["Mom", "How many what, sweetie?"], ["Norb", "BEANS, Mother."], ["Mom", "Enough."], ["Norb", "..."], ["Norb", "THAT'S what I should've put."]],
-			["\"I was right for a whole MINUTE.\"", "\"Did you save Ida one?\"", "\"Is there CORNBREAD?\""], [
+			["\"I was right for a whole minute.\"", "\"Did you save Ida one?\"", "\"Is there CORNBREAD?\""], [
 				[["Mom", "I know, hon. The Sheriff called. I wrote it on the calendar."]],
 				[["Mom", "I took her one bean, in an envelope. She said, \"Sixty two.\" She was thrilled."], ["Norb", "...That IS how many she was up to."]],
 				[["Mom", "There's four thousand and twelve pieces, sweetheart."], ["Norb", "..."], ["Mom", "There's six."]]]],
@@ -33,7 +33,7 @@ const TALES := {
 		["Sheriff Buckley", [["Sheriff Buckley", "That was a heck of a speech, son."], ["Norb", "What speech?"], ["Sheriff Buckley", "At the business lunch. It's in the paper. \"N. Plunkett brought the whole room to its feet.\""], ["Norb", "I've only done that once. They were leaving."], ["Sheriff Buckley", "\"Mr. Plunkett is warm, brief, and beautifully dressed.\""], ["Norb", "...Somebody's using my name, Dale."], ["Sheriff Buckley", "I did wonder about \"brief\"."]]],
 		["Loretta", [["Loretta", "Your X-rays came, sweetie. They're gorgeous."], ["Norb", "I haven't HAD any X-rays."], ["Loretta", "\"Plunkett, N.\" Not one filling. The doctor's put them up in the window."], ["Norb", "Those aren't my teeth, Loretta."], ["Loretta", "I did say to him, that can't be Norbert. This one's smiling."], ["Norb", "I'm smiling now."], ["Loretta", "...Where, sweetie?"]]],
 		["Ms. Quill", [["Ms. Quill", "Mr. Plunkett, I owe you an apology. I had you down as overdue. I've had to write \"overdue, but generous\"."], ["Norb", "Generous how?"], ["Ms. Quill", "The check for the reading lamps. \"N. Plunkett. With thanks for the quiet.\""], ["Norb", "He's donating. In my name."]],
-			["\"He's a COPY. They made a better one.\"", "\"He's from the FUTURE. It goes well.\"", "\"Did the check CLEAR?\""], [
+			["\"He's a copy. They made a better one.\"", "\"He's from the future. It goes well.\"", "\"Did the check clear?\""], [
 				[["Ms. Quill", "Then I'd like to know where one sends off for them. I have a sister."]],
 				[["Ms. Quill", "In that case, Mr. Plunkett, you're going to learn to use a bookmark. I'm very moved."]],
 				[["Ms. Quill", "The same day. I looked at your name for quite a while. I had to sit."]]]],
@@ -45,7 +45,7 @@ const TALES := {
 				[["Sheriff Buckley", "Would you want to? There'd be nobody to disagree with."], ["Norb", "...One of us would have to be wrong."]],
 				[["Sheriff Buckley", "I made a call. Nobody'll say."], ["Norb", "NOBODY'LL SAY, DALE."], ["Sheriff Buckley", "...I didn't care for it either."]]]],
 		["Odessa", [["Odessa", "Next. It's you. This came over from Apple Creek, by hand. He won't use the machine now."], ["Norb", "\"Dear N. Here's your Governor. I've gone back to insurance. My wife asked me to.\""], ["Norb", "\"I kept the last one. It says, 'Dear Mr. Plunkett, please stop.' It's the nicest thing anybody from the state ever sent me.\""], ["Norb", "\"P.S. They've asked for you, next time. The lunch. I told them you're the one who can FINISH it.\""], ["Odessa", "You going to do it?"]],
-			["\"I'll be warm, and brief.\"", "\"I'll need a KITCHEN.\"", "\"I'll send him my hat brush.\""], [
+			["\"I'll be warm, and brief.\"", "\"I'll need a kitchen.\"", "\"I'll send him my hat brush.\""], [
 				[["Odessa", "Baby, pick one."]],
 				[["Odessa", "They've given you the table right next to it."], ["Norb", "...He told them."]],
 				[["Odessa", "That's two forty. You want tracking?"], ["Norb", "NO."], ["Odessa", "I don't know why I asked."]]]],
@@ -53,14 +53,14 @@ const TALES := {
 	"gus": {"title": "Happy Birthday, Gus", "slow": [5], "after": "after", "end": "There's a banner up outside the diner. \"GUS DAY\". The date's on a hook, so it comes off.", "parts": [
 		["Wanda", [["Wanda", "You missed it last night, sugar. The whole counter sang."], ["Norb", "Sang what?"], ["Wanda", "\"Happy Birthday.\" To Gus."], ["Norb", "Gus's birthday's in March, Wanda. I've got it on file."], ["Wanda", "Well, he had a candle on his pie."], ["Norb", "Who put it there?"], ["Wanda", "I did, hon. The bulb went, over his stool. He couldn't find his fork."]]],
 		["Gus", [["Norb", "It's NOT your birthday."], ["Gus", "Nope."], ["Norb", "You blew out the CANDLE!"], ["Gus", "It was drippin' on the crust."], ["Norb", "You could've said something."], ["Gus", "They'd gotten to the second verse."], ["Norb", "There ISN'T a second verse."], ["Gus", "Is now. Got a cow in it."]],
-			["\"How old do they think you ARE?\"", "\"Did you make a WISH?\"", "\"I've got to TELL them.\""], [
+			["\"How old do they think you ARE?\"", "\"Did you make a wish?\"", "\"I've got to TELL them.\""], [
 				[["Gus", "They went with seventy. I'm sixty eight. I didn't mind roundin'."]],
 				[["Gus", "Yep."], ["Norb", "What for?"], ["Gus", "Whipped cream. Came right over with it."]],
 				[["Gus", "Go ahead."], ["Norb", "..."], ["Gus", "They're knittin'."]]]],
 		["Dot", [["Dot", "Two dollars. It's for Gus's present."], ["Norb", "It isn't his birthday, Dot."], ["Dot", "I know. He was in here on his birthday. He bought a wiper."], ["Norb", "Then why are you collecting?"], ["Dot", "I'm at forty one dollars. I'm not walking around town giving it back."], ["Norb", "..."], ["Dot", "Two dollars."]]],
 		["Sheriff Buckley", [["Sheriff Buckley", "I'm doing the banner, son. Is there an I in \"seventieth\"?"], ["Norb", "It's not his birthday, Dale. It's in March. He's sixty eight."], ["Sheriff Buckley", "..."], ["Sheriff Buckley", "I signed a proclamation."], ["Norb", "Proclaiming what?"], ["Sheriff Buckley", "Gus Day. There's a parade. He's leading it."], ["Norb", "Who's he leading?"], ["Sheriff Buckley", "It's a short parade."]]],
 		["Mrs. Hendershot", [["Mrs. Hendershot", "It's his ninth this year, dear."], ["Norb", "His ninth what?"], ["Mrs. Hendershot", "Birthday. I can see the counter from here, with the good glasses. \"January 11th. Bulb goes out. Candle. Pie. Singing. February 2nd. Bulb goes out. Candle. Pie.\""], ["Norb", "That's a very unlucky bulb."], ["Mrs. Hendershot", "\"6:58. Gus stretches. 6:59. Bulb goes out.\""], ["Norb", "..."], ["Norb", "He's UNSCREWING it."]],
-			["\"I've got to report this.\"", "\"NINE pies.\"", "\"Why has nobody NOTICED?\""], [
+			["\"I've got to report this.\"", "\"NINE pies.\"", "\"Why has nobody noticed?\""], [
 				[["Mrs. Hendershot", "To whom, dear? The Sheriff does the harmony."]],
 				[["Mrs. Hendershot", "Ten, dear. On his real one, he had two."]],
 				[["Mrs. Hendershot", "Oh, I think people like a song. You don't look up, if you're enjoying yourself."]]]],

@@ -58,7 +58,7 @@ const ALL := {
 		"did": [[["Norb", "..."], ["Norb", "Nobody's in. I could've told you that. I can SEE nobody's in."]], [["Norb", "I'm through. It's the same park. It's the same, but I feel like a guest."]]],
 		"gossip": [["Mom", "I wiped my feet on it, hon. It's only manners."], ["Dot", "Somebody asked me for the key to it. I charged him a deposit."]],
 		"two": [[["Norb", "There's a doorbell on it now. There's a mail slot, and there's mail."], ["Norb", "\"To whoever lives at the door.\" It's a gas bill. For the park."]], [["Norb", "Everybody's going through it. They walk all the way across the grass, so that they can come in."], ["Norb", "A lady said \"after you\", and I said \"after YOU\", and we've both missed lunch."]]],
-		"clues": [[["A long list", "\"1. DOOR. 2. OTHER THREE WALLS. 3. ROOF (ASK SOMEBODY TALL).\" There's a drawing of a ladder. It's lying down."], ["A receipt", "\"One front door, red. Customer says it's the part he LIKES. Rest of house: customer will think about it.\""]],
+		"clues": [[["A long list", "\"1. DOOR. 2. OTHER THREE WALLS. 3. ROOF (ASK SOMEBODY TALL).\" There's a drawing of a ladder. It's lying down."], ["A receipt", "\"One front door, red. Customer says it's the part he likes. Rest of house: customer will think about it.\""]],
 			[["A white glove", "It's a white glove. It's got a splinter in it. From feeling for something that wasn't there. And then it was."], ["A blank note", "It's a letter to a carpenter. There's nothing on it. He's drawn a square, with his HANDS, and somebody's traced around them."]]],
 		"then": ["Lock it, and keep the key.", "Prop it open with a brick."],
 		"truth": ["It's the man with the ladder. He's building a house.", "It's the mime's. It's the way out of the box."],
@@ -154,7 +154,7 @@ const ALL := {
 		"truth": ["...Mother?", "I'd like to order a pizza."],
 		"ends": [
 			[["Norb", "It's stopped. It's quiet. I've beaten a phone."], ["Norb", "...I went back at ten past. I held it to my ear for a bit. In case it was sorry."]],
-			[["Norb", "\"You've reached a phone. Nobody lives here. Leave your name, and what you KNOW.\""], ["Norb", "There's forty messages. Thirty nine of them are the town. They only wanted somebody to tell. One of them's a duck."]],
+			[["Norb", "\"You've reached a phone. Nobody lives here. Leave your name, and what you know.\""], ["Norb", "There's forty messages. Thirty nine of them are the town. They only wanted somebody to tell. One of them's a duck."]],
 			[["Mom", "Well, you won't carry a phone, sweetie. So I had one put where you walk."], ["Norb", "You BREATHED at me!"], ["Mom", "I was listening to see if you had a cough."], ["Norb", "I'm THIRTY FOUR, Mother."], ["Mom", "I know, hon. It's ten past. Have you got your coat?"]],
 			[["Norb", "They'd been trying to deliver one since spring. The man was so happy that he cried on the pepperoni."], ["Norb", "I've got nineteen pizzas. I've kept one. I've taken the rest up and down the street, and nobody asked me a single question."]]],
 		"left": ["It's off the hook. If you lean in, it says, \"If you'd like to make a call...\" I would. That's the sad part.", "\"You have forty two new messages.\" The duck has called back.", "There's a sticker on it. \"NORBERT: PRESS ANY BUTTON FOR MOM.\" I've pressed them all.", "There's a slice taped to it. \"FOR EMERGENCIES.\" It's an emergency."],

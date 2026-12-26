@@ -388,7 +388,7 @@ class Liars extends Lock:
 
 	func words(i: int) -> String:
 		var q: Array = p.say[i]
-		if int(q[0]) == i: return "\"It's behind ME.\"" if q[1] else "\"It isn't behind me.\""
+		if int(q[0]) == i: return "\"It's behind me.\"" if q[1] else "\"It isn't behind me.\""
 		return "\"It's behind %s.\"" % LockGames.WHO[int(q[0])] if q[1] else "\"It isn't behind %s.\"" % LockGames.WHO[int(q[0])]
 
 	func _draw() -> void:

@@ -177,7 +177,7 @@ static func chat(s: Story, who: String) -> Array:
 
 
 const JOBS := {
-	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always back. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a RULER.\"", "\"I've put out a few more gnomes. For the COMPANY.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
+	"mow": ["mow", "Mrs. Hendershot", "The grass is back. It's always back. It's the one thing in this town that never learns.", ["\"Straight lines, Norbert. I've got a ruler.\"", "\"I've put out a few more gnomes. For the company.\"", "\"My sister's coming. I want it to look like nobody LIVES here.\""]],
 	"fry": ["catch", "Wanda", "", ["Fryer's in one of its moods, hon. Watch your eyebrows.", "It's spitting faster than yesterday. I think it KNOWS you.", "Same as before, sugar. Only more."]],
 	"tower": ["stack", "Wanda", "", ["Higher than last time, hon. And quicker. There's a party of six who like to watch.", "Same tower. The table's got a wobble on it now.", "You know what to do, sugar. Don't sneeze."]],
 }

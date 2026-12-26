@@ -8,7 +8,7 @@ checks. A branch made before that runs it too, before it's merged, and then both
 
 A shouted word becomes ordinary when it's the last one before a full stop, or when the same line has another that's worth more.
 It stays before "!", in a sentence of one word ("BRAD."), beside another ("A COAT RACK"), when he says the same thing again
-louder, and when it's a small word before a question mark ("For WHO?"). Not touched at all: anything inside \\"...\\", lines that are
+louder, and when it's a small word before a question mark ("For WHO?"). Not touched at all: anything quoted inside a line, lines that are
 mostly capitals (Steve, signs), titles and labels, answers ("q"), whatever the code compares or looks up, and tools/calm_keep.txt."""
 import collections, glob, os, re, sys
 
@@ -46,13 +46,23 @@ def short(w: str) -> bool: return w in SHORT or low[w.lower()] + cap[w.lower()] 
 def plain(w: str, first: bool, left: str) -> str:
     k = w.lower()
     if k in ("mom", "mother", "dad") and re.search(r"\b(my|your|his|her|its|their|our|a|the|own|ninety) $|'s $", left, re.I): return k
-    if k in ("sheriff", "cliff", "lance", "lane", "barmaid") and re.search(r"\b(a|got a) $", left, re.I) and not left.endswith("It's a ") or k == "lance" and left.endswith("a ") or k == "dot" and left.endswith("the "): return k
+    if k in ("sheriff", "cliff", "lance", "lane", "barmaid") and re.search(r"\b(a|got a) $", left, re.I) and not left.endswith("It's a ") or k == "lance" and left.endswith("a ") or k == "dot" and left.endswith("the ") or k == "maple" and left.endswith("made of "): return k
     if k in ("king", "king's") and left.endswith("Mattress "): return k.capitalize()
     if k in NAMES and not first: return NAMES[k]
     return w[0] + w[1:].lower() if first or cap[k] > 3 * low[k] and cap[k] > 1 else k
 
 
+SAID = r'(?:[A-Z][\w.\' ]{0,20}: +)?\\"(?:(?!\\").)+\\"'
+
+
 def calm(t: str) -> str:
+    """Somebody else talking, in quotes from start to end (Norb: \\"...\\"), is talk as well. A sign isn't: it's nearly all capitals."""
+    if re.fullmatch(SAID + "(?: +" + SAID + ")*", t):
+        return re.sub(r'(\\")((?:(?!\\").)+)(\\")', lambda m: m[1] + calm_one(m[2]) + m[3], t)
+    return calm_one(t)
+
+
+def calm_one(t: str) -> str:
     if not re.search(r'[.?!]', t) or " " not in t: return t
     hidden = [(m.start(), m.end()) for m in re.finditer(r'\\".*?\\"|\{[^}]*\}|\\n', t)]
     ws = [w for w in WORD.finditer(t) if not any(a <= w.start() < b for a, b in hidden) and not re.match(r"\.[a-z]", t[w.end():])]

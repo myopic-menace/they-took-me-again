@@ -319,7 +319,7 @@ func _wrap() -> void:
 	await say("Zib", "...There's a bow sticking out from behind your ear." if k < 0.6 else "...I thought I saw a bow.")
 	g.hush()
 	g.loose()
-	var i := await pick("wg_lie", ["\"It's a BOMB.\"", "\"It's my new boiler. She's SHY.\"", "\"It's private.\""])
+	var i := await pick("wg_lie", ["\"It's a bomb.\"", "\"It's my new boiler. She's shy.\"", "\"It's private.\""])
 	await talk([["Zib", ["With a RIBBON on it?", "...Hello, boiler.", "...Oh."][i]], ["Norb", ["It's a POLITE bomb.", "We only just met. We're taking it slowly.", "(That came out wrong. That came out like a door.)"][i]], ["Zib", "..."],
 		["Zib", "I only came to see if there was somebody... if you were... It doesn't matter."], ["Zib", "I'd better go. I'm doing a thing."]])
 	g.lock()
@@ -416,7 +416,7 @@ func _zbox() -> void:
 	await say("Norb", "...There's a string. It goes around the back of your knee." if k < 0.6 else "...You're standing like a DOOR, Zib.")
 	g.hush()
 	g.loose()
-	var i := await pick("wg_zlie", ["\"It's my SUPPER.\"", "\"It's a hat. For a very flat man.\"", "\"It's private.\""])
+	var i := await pick("wg_zlie", ["\"It's my supper.\"", "\"It's a hat. For a very flat man.\"", "\"It's private.\""])
 	await talk([["Norb", ["...Is there enough for two?", "...Do I KNOW him?", "...Oh."][i]], ["Zib", ["There's enough for one. It's for... ONE.", "You'd like him. He's very level.", "(That's what HE said. That's exactly what he said. I see how it happens now.)"][i]],
 		["Norb", "I only came to see if there was somebody... if you'd..."], ["Norb", "I'd better go. There's a thing I'm not doing."]])
 	g.lock()
@@ -715,7 +715,7 @@ func _together() -> void:
 	await say("Zib", "(Norb. It's one of US. It's just the other way up.)")
 	g.hush()
 	g.loose()
-	var i := await pick("wg_ask", ["\"Do you want to say something? We'll LISTEN.\"", "\"You laughed. At the BRIM one.\"", "\"IS... SPOON... REAL...\""])
+	var i := await pick("wg_ask", ["\"Do you want to say something? We'll listen.\"", "\"You laughed. At the BRIM one.\"", "\"IS... SPOON... REAL...\""])
 	g.lock()
 	await say(SPOON, ["...I don't have anything ready. ...Hello? Was that okay?", "It was funny. I've told it to the wall. It isn't as good when I do it.", "...I think so. ...Nobody's asked before."][i])
 	await say("Norb", ["That was a GREAT one.", "...I've got forty more.", "Spoon real. Spoon VERY real."][i])

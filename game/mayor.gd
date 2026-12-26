@@ -191,7 +191,7 @@ func steps() -> Array:
 			await say("Norb", "I KNEW it. I knew you'd come. What do you want?")
 			await say("Agent Taupe", "Drop out of the race. And we'll give you one answer. Any question you like. The real one.")
 			await say("Norb", "...ANY question?")
-			var i := await g.ask(["\"Who built the MOON?\"", "\"Where do my left socks GO?\"", "\"What happens on TUESDAY?\""])
+			var i := await g.ask(["\"Who built the Moon?\"", "\"Where do my left socks go?\"", "\"What happens on Tuesday?\""])
 			await say("Agent Taupe", ["We kept the receipt. It's in the envelope.", "Oh, we've got a man on that. He's got nine thousand of them. It's in the envelope.", "...Not that one. We all signed a card."][i])
 			G.looked["m_asked"] = i
 			await say("Norb", "Eleven years. Eleven thousand posts. And it's in an envelope.")
@@ -204,7 +204,7 @@ func steps() -> Array:
 			await say("Norb", "...That's a nugget.")
 			await say("Agent Taupe", "It's very well lit. Drop out, and nobody ever sees it. She'd never have to know.")
 			await say("Norb", "Wanda reads that paper with her coffee.")
-			i = await g.ask(["\"Then print it.\"", "\"...How big is the FIRST envelope?\"", "\"It was for a CASE.\""])
+			i = await g.ask(["\"Then print it.\"", "\"...How big is the FIRST envelope?\"", "\"It was for a case.\""])
 			await say("Agent Taupe", ["You're sure? It's the front page. There's an arrow.", "Letter size.", "They're always for a case, Mr. Plunkett."][i])
 			await say("Norb", "I'd rather she saw it than never get to ask. Print it. ...Can I see the arrow?")
 			await say("Agent Taupe", "No. It'll be on her counter at six.")
@@ -248,7 +248,7 @@ func steps() -> Array:
 			await say("Wanda", "...")
 			await say("Wanda", "Was it crispy?")
 			s.right = 2
-			var i := await g.ask(["\"It was FINE.\"", "\"It was mostly BREADING.\"", "\"I thought about yours the whole time.\""])
+			var i := await g.ask(["\"It was fine.\"", "\"It was mostly breading.\"", "\"I thought about yours the whole time.\""])
 			s.right = -1
 			await say("Wanda", ["\"Fine.\" He says it was FINE, Desmond.", "They always are, hon. It's mostly coat.", "...Did you, sugar?"][i])
 			await say("Norb", "I closed my EYES, Wanda. I pretended it was longer.")
@@ -277,14 +277,14 @@ func steps() -> Array:
 			await say("Brad", "There aren't any potholes, bro. That's just road that's lower.")
 			await _honk()
 			await say("Lonesome Lou", "Strong stuff, from the goose. Norb?")
-			var i := await g.ask(["\"There are thirty four. I've got a MAP.\"", "\"They're not potholes. They're EXITS.\"", "\"Fill them with RANCH.\""])
+			var i := await g.ask(["\"There are thirty four. I've got a map.\"", "\"They're not potholes. They're EXITS.\"", "\"Fill them with ranch.\""])
 			for l: Array in [[["Lonesome Lou", "Thirty four. You counted?"], ["Norb", "It's so I know where they are."], ["Dot", "He still finds them."]], [["Lonesome Lou", "Exits for who, son?"], ["Gus", "I been down one. It don't go anyplace."], ["Norb", "That's what they SAY, when they come back."]], [["Gus", "I can have a truck here by Thursday."], ["Lonesome Lou", "That's the first promise of the campaign with a DATE on it, folks."]]][i]:
 				await say(l[0], l[1])
 			await say("Lonesome Lou", "Second question. What would you change about this town?")
 			await say("Brad", "Less mystery. More parking.")
 			await _honk()
 			await say("Lonesome Lou", "He's really connecting with people. Norb?")
-			i = await g.ask(["\"Nothing. Don't tell anybody I said that.\"", "\"The SUN. Turn it DOWN.\"", "\"Every house gets a BASEMENT.\""])
+			i = await g.ask(["\"Nothing. Don't tell anybody I said that.\"", "\"The sun. Turn it down.\"", "\"Every house gets a basement.\""])
 			for l: Array in [[["Lonesome Lou", "You're on a microphone, Norb."], ["Mom", "WE HEARD, HON!"]], [["Goose", "Honk."], ["Lonesome Lou", "The goose would like to second that."], ["Norb", "...I didn't think we'd agree on anything."]], [["Mrs. Hendershot", "What would we do with them all, dear?"], ["Norb", "Nothing. That's what they're for. You'd just have somewhere to be, when it's loud."], ["Sheriff Buckley", "...I'd like one of those."]]][i]:
 				if l[0] == "Goose": Sound.play("honk")
 				await say(l[0], l[1])

@@ -820,7 +820,7 @@ class Ball extends HandsOn.Hands:
 	## [when, where across, how wide, what]
 	const THINGS := [[1.6, -0.55, 0.42, "desk"], [2.9, 0.55, 0.42, "desk"], [4.2, -0.2, 0.4, "desk"], [5.5, 0.65, 0.4, "case"], [6.3, -0.65, 0.4, "case"], [10.0, 0.1, 0.62, "planet"], [12.6, -0.7, 0.2, "moon"], [13.0, 0.55, 0.2, "moon"],
 		[14.9, -0.4, 0.2, "cow"], [15.7, 0.35, 0.2, "cow"], [16.6, -0.05, 0.24, "silo"], [17.6, 0.65, 0.2, "cow"], [18.2, -0.6, 0.2, "cow"], [19.1, 0.2, 0.24, "silo"], [20.0, -0.4, 0.2, "cow"]]
-	const OWS := {"desk": "\"Take a number, please.\"", "case": "Somebody's socks. Everywhere.", "planet": "It's got a stripe on it now.", "moon": "Sorry, moon.", "cow": "\"Moo.\"  Sorry, hon.", "silo": "BONG."}
+	const OWS := {"desk": "\"Take a number, please.\"", "case": "Somebody's socks. Everywhere.", "planet": "It's got a stripe on it now.", "moon": "Sorry, Moon.", "cow": "\"Moo.\"  Sorry, hon.", "silo": "BONG."}
 	var go := 0.0
 	var x := 0.0
 	var v := 0.0

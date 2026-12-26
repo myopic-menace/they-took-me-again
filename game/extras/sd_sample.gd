@@ -447,7 +447,7 @@ class Form extends Mini:
 	## Four things the county knows about him, and four things it doesn't. Whatever he says has to fit all of it.
 	const KNOWN := ["Has only ever whispered", "Practices the tango. Asked for \"a second person\"", "Shuts the curtain, and won't look out", "Has never once been seen"]
 	const ASKS := [
-		["What does he do?", ["Sings opera", "Night watchman", "Cleans windows"], 1, ["\"He whispers. It says so HERE.\"", "", "\"With the curtain shut?\""]],
+		["What does he do?", ["Sings opera", "Night watchman", "Cleans windows"], 1, ["\"He whispers. It says so here.\"", "", "\"With the curtain shut?\""]],
 		["Who does he live with?", ["A tango teacher", "A brass band", "Nobody"], 2, ["\"Then why'd he ask for a second person?\"", "\"And nobody's heard them?\"", ""]],
 		["Why haven't I seen him?", ["You work days", "He's invisible", "He's in the window"], 0, ["", "\"There's no box for that.\"", "\"He won't go NEAR the window.\""]],
 		["And how tall is he?", ["Nobody's asked", "Six foot", "It varies"], 1, ["\"I'm asking.\"", "", "\"It's a small box, sir.\""]]]

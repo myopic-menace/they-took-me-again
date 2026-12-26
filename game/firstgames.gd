@@ -1482,7 +1482,7 @@ class Cupboards extends Mini:
 		hit = goes in dishes or -1 in dishes
 		found += int(hit)
 		if hit:
-			said = "\"What have you got behind your back?\" \"My HANDS.\"" if -1 in dishes and goes not in dishes else FOUND[mini(found - 1, 3)]
+			said = "\"What have you got behind your back?\" \"My hands.\"" if -1 in dishes and goes not in dishes else FOUND[mini(found - 1, 3)]
 			Sound.play("bonk")
 			for i in 2: if dishes[i] == -1: _put_down(i)
 		else:
@@ -2042,7 +2042,7 @@ class Envelopes extends Mini:
 		["N. PLUNKETT", "From: N. Plunkett. I mail myself everything. It proves the date.", false, "Still sealed. GOOD."],
 		["PUDDING LANES", "\"League fees for Thursday. Paid in full. In casserole.\"", true, "They take casserole?"],
 		["CURRENT RESIDENT", "\"You may ALREADY be a winner!\"", false, "I've been a current resident for thirty four years. NOTHING."],
-		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come TUESDAYS.\"", true, "She TOLD me Thursdays."]]
+		["THE HAIRDRESSER", "\"You're down for Thursdays, Barb. You've been down for Thursdays since 1991. You only ever come Tuesdays.\"", true, "She TOLD me Thursdays."]]
 	var order: Array = []
 	var n := 0
 	var clock := 0.0

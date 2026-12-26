@@ -131,7 +131,7 @@ const VISITS := [
 	[[DRIVER, "Don't say it."], [MAPS, "I didn't say anything."], [DRIVER, "You were going to say \"fountain\"."], [MAPS, "I said \"left at the fountain\". I didn't say \"left, AT the fountain\"."], ["Norb", "You're IN the pudding."], [DRIVER, "We know we're in the pudding."], [MAPS, "It's actually very refreshing."], ["Norb", "I'll push. On three. I don't do three. On four."]],
 	[[MAPS, "We found the exit."], ["Norb", "You did?"], [DRIVER, "It was the one before."], [MAPS, "It's ALWAYS the one before."], ["Norb", "What's that on the roof?"], [DRIVER, "That's a jackalope. It was here when we woke up."], [MAPS, "We've called it Exit."], ["Norb", "...So you HAVE found it."], [DRIVER, "..."], [MAPS, "He's been saving that. Look at his face. He's so happy."], [DRIVER, "Have this. It's off the dashboard. You've earned it."]],
 ]
-const WAYS := ["\"Left. Then LEFT. Then keep an open mind.\"", "\"Follow the birds. They're government. They've got GPS.\"", "\"Nobody's ever left. It's never come UP.\""]
+const WAYS := ["\"Left. Then left. Then keep an open mind.\"", "\"Follow the birds. They're government. They've got GPS.\"", "\"Nobody's ever left. It's never come up.\""]
 const BYES := [[MAPS, "He said left."], [MAPS, "We're following a PIGEON now. This is what you wanted."], [MAPS, "Well, that's us, then. I'll unpack."]]
 const PASSING := ["That was it! THAT WAS IT!", "I said \"next\"!", "Is that the same cow?", "We've BEEN here! I know that pudding!", "You're holding it UPSIDE DOWN!"]
 

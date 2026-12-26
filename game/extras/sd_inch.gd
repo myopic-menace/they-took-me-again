@@ -946,7 +946,7 @@ class Heels extends Mini:
 		draw_rect(Rect2(a + Vector2(620, 14), Vector2(196, 40)), Color("1c1f20"))
 		middle(a + Vector2(718, 41), "%d of 8 sticks" % int(in_), 21, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
-		middle(a + Vector2(416, 385), "\"Five foot EIGHT.\"" if gone > 0.0 else COVER[(caught - 1) % 4] if told > 0.0 else ["He's reading the top.", "\"Hmmmm...\"", "He's looking down."][doing], 24, UI.GREEN if gone > 0.0 else [UI.TEXT, UI.AMBER, Color("ff8a78")][doing] if told <= 0.0 else UI.TEXT, Kit.hand)
+		middle(a + Vector2(416, 385), "\"Five foot eight.\"" if gone > 0.0 else COVER[(caught - 1) % 4] if told > 0.0 else ["He's reading the top.", "\"Hmmmm...\"", "He's looking down."][doing], 24, UI.GREEN if gone > 0.0 else [UI.TEXT, UI.AMBER, Color("ff8a78")][doing] if told <= 0.0 else UI.TEXT, Kit.hand)
 
 	func _sheriff(f: Vector2) -> void:
 		draw_rect(Rect2(f + Vector2(-32, -10), Vector2(30, 10)), Color("4a3020"))

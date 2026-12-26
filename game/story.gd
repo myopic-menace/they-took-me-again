@@ -2147,7 +2147,7 @@ func _again(id: String) -> void:
 
 
 ## The three he took, in the order he took them.
-const GNOMES := ["\"A small man who guards a LAWN.\"", "\"I'm looking INTO it.\"", "\"Who's ASKING?\"", "\"It's the finger that went its OWN way.\""]
+const GNOMES := ["\"A small man who guards a lawn.\"", "\"I'm looking INTO it.\"", "\"Who's asking?\"", "\"It's the finger that went its OWN way.\""]
 
 ## Somebody wants to know, and Norb's the one who writes back. He'll be quoted, downstairs, in chapter five.
 func _answer_him(gnome: bool) -> void:
@@ -2246,7 +2246,7 @@ func _two() -> Array:
 			var rich := [["Norb", "I've GOT eleven dollars. It was taped to July."], ["Kiran", "So... eleven dollars."], ["Norb", "I can't break JULY, Kiran. She taped it."]] if taped \
 				else [["Norb", "I DO have money. It's all spoken for. It's for a FIGURINE."], ["Kiran", "So buy the camera instead."], ["Norb", "He's already got a space on the SHELF, Kiran."]] if Purse.cash() >= 11 else []
 			if not rich.is_empty(): await g.talk(rich)
-			var haggle := await g.ask(["\"What if I BORROW it?\"", "\"I've got a coupon.\"", "\"I'll trade you. I've got a CAPACITOR.\""])
+			var haggle := await g.ask(["\"What if I BORROW it?\"", "\"I've got a coupon.\"", "\"I'll trade you. I've got a capacitor.\""])
 			await g.talk([[["Kiran", "You borrowed a toaster. In March."], ["Kiran", "It's for a car wash, Norbert. It's for a car wash in Toledo."], ["Kiran", "That's one of ours. It's, like, still got the sticker on."]][haggle], ["Norb", ["I'm not DONE with it.", "It says VALID, Kiran.", "...It's come HOME, then."][haggle]],
 				["Kiran", "Wanda's hiring at the diner. Just for today. I'm told it's an emergency."], ["Norb", "A JOB? In my condition?"], ["Kiran", "What condition?"], ["Norb", "I had one in 2006. Four hours. I still can't look at a mop."], ["Kiran", "I'm driving over there on my break. Get in. Don't touch the tapes." if Hours.light(g.hour) else "I'm driving over there for my lunch, once it's, like, light. Get in. Don't touch the tapes."], ["Norb", "I'll touch one."], ["Kiran", "And no capacitors."], ["Norb", "I wasn't going to SAY anything about capacitors."], ["Kiran", "...I mean, there's a long red light. If you've GOT to."]])
 			await g.ui.fade(1.0, 0.4)
@@ -2373,7 +2373,7 @@ func _two() -> Array:
 			var i := await g.ask(["\"It's... outside. As usual.\"", "\"The weather is a government program.\"", "(Scream quietly.)"])
 			await say("Plorb", ["Good. GOOD. That was almost a sentence people say.", "Oh, ours too! See, that's called COMMON GROUND.", "I'll write down \"passionate\"."][i])
 			await say("Plorb", "Next. \"Do you have any hobbies?\"")
-			i = await g.ask(["\"I hunt aliens.\"", "\"I moderate.\"", "\"What have you HEARD?\""])
+			i = await g.ask(["\"I hunt aliens.\"", "\"I moderate.\"", "\"What have you heard?\""])
 			G.choices["hobby"] = i
 			await say("Plorb", ["How's that going? ...No, really, I'm asking. That's the experiment.", "I don't know what that is, and I'm already sorry for you.", "Only that you eat loudly. It's in the radio logs."][i])
 			await say("Plorb", "And now, the final horror. You will close your eyes, and fall backward... and I will CATCH you.")
@@ -2622,7 +2622,7 @@ func _three() -> Array:
 		"on": {"@Gus": func() -> void:
 			if G.has("camera"): await g.talk([["Norb", "They gave me my camera back, Gus. There's one picture in it, and I didn't take it."], ["Gus", "Let's see. ...Well, that's a nice one."], ["Norb", "It's black. It's all of them, waving, with the lens cap on."], ["Gus", "They wrote on the back who's who."]])
 			await g.talk([["Norb", "I've been up there twice. I've got no proof, they've got my mother's Tupperware, and nobody'll say why it's always me."], ["Gus", "Barb's? Well, sure they do. She's a generous woman."], ["Norb", "What?"], ["Gus", "What?"], ["Norb", "When I go up as a guest, I get a ticket and a chair. I need the rooms without any chairs. I'm going up in disguise."]])
-			var as_ := await g.ask(["\"I'll go up as a CHAIR.\"", "\"I'll go up as a RANGER.\"", "\"I'll go up as ME. Again.\""])
+			var as_ := await g.ask(["\"I'll go up as a chair.\"", "\"I'll go up as a ranger.\"", "\"I'll go up as ME. Again.\""])
 			await g.talk([["Gus", ["They've got chairs. Good ones.", "They don't take staff.", "They've had you, Norb. Did they KEEP you?"][as_]], ["Norb", ["Then they'd never notice one more.", "I've got the HAT for it.", "...They sent me home. In another man's pants."][as_]],
 				["Gus", "They come for a cow most nights. From the circle in the corn. They only want cows, though. One of 'em's still missin'. Forty Seven."], ["Norb", "Then tonight... I'll be a cow."], ["Gus", "Got half a costume in the barn, from the Christmas play. By my bench."], ["Norb", "Which half?"], ["Gus", "The good half."]])
 			done("plan")}},
@@ -3185,7 +3185,7 @@ func _five() -> Array:
 				await say("Glorna", "Oh! Did you do the teeth, dear? People always leave out the teeth.")
 				await say("Norb", "I did every ONE of them.")
 			await say("Glorna", "Take off that silly headband, dear. Shoes too. We're not animals.")
-			var shoes := await g.ask(["(Take them off.)", "\"My socks don't MATCH.\"", "\"It's a DISGUISE.\""])
+			var shoes := await g.ask(["(Take them off.)", "\"My socks don't match.\"", "\"It's a disguise.\""])
 			await say("Glorna", ["Good boy. They can go by the door, next to hers.", "Nobody's do, dear. That's what the rug's for.", "And it's a very good one. I'd never have known, except for all of you."][shoes])
 			g.dress("stalks", "")
 			if shoes == 0: await say("Norb", "(There's a pair there already. They're BOWLING shoes. They're size five.)")
@@ -3330,7 +3330,7 @@ func _five() -> Array:
 			await say("Glorna", "It's a PLAYDATE, Mister Auditor!")
 			await say("The Auditor", "I checked your planet's file, Mrs. Plunkett. \"Earth. Purpose: unclear. Renewal: OVERDUE SINCE 1989.\"")
 			await say("The Auditor", "The town will be collected at dawn. The rest, when we find a bigger bag. Bring the mothers.")
-			match await g.ask(["\"There must be a FORM!\"", "\"You can't put a TOWN in a BAG!\"", "\"Take ME instead! ...Is there lunch?\""]):
+			match await g.ask(["\"There must be a FORM!\"", "\"You can't put a town in a BAG!\"", "\"Take ME instead! ...Is there lunch?\""]):
 				1:
 					await say("The Auditor", "It is a very good bag.")
 					await say("Norb", "...There must be a form.")
@@ -3390,9 +3390,9 @@ func _truth() -> void:
 	score("mom")
 	await say("Mom, bowling", "I met Glorna in 1989. They took me by mistake. They wanted the car.")
 	await say("Mom, bowling", "We got to talking. Two moms, two little boys, both of them scared of birthday parties. We've had coffee every Thursday since.")
-	await say("Mom, bowling", ["Glorna can't get it out here, hon. She's tried. They sent her a boot.", "Only to look at. They'd never seen a glove box. They kept opening it and saying \"oh\".", "You, mostly. And Zib. And whether it's too late to get into pottery."][await g.ask(["\"THAT'S where the tuna goes?\"", "\"They wanted our CAR?\"", "\"What do you even TALK about?\""])])
+	await say("Mom, bowling", ["Glorna can't get it out here, hon. She's tried. They sent her a boot.", "Only to look at. They'd never seen a glove box. They kept opening it and saying \"oh\".", "You, mostly. And Zib. And whether it's too late to get into pottery."][await g.ask(["\"THAT'S where the tuna goes?\"", "\"They wanted our car?\"", "\"What do you even TALK about?\""])])
 	await say("Mom, bowling", "And you both just stayed down there. Looking so hard for somebody. And never once upstairs.")
-	var i := await g.ask(["\"The experiments were a PLAYDATE?\"", "\"You could have just TOLD me.\"", "(Say nothing. Look at the tea.)"])
+	var i := await g.ask(["\"The experiments were a playdate?\"", "\"You could have just TOLD me.\"", "(Say nothing. Look at the tea.)"])
 	await say("Mom, bowling", ["Eye contact, small talk, trust, sharing. Plorb used to run a preschool.", "I did, hon. Every day. \"There's somebody nice I'd like you to meet.\" You said you were moderating.", "...There's a napkin in my purse, sweetheart. There's always a napkin."][i])
 	if G.looked.get("soap", false):
 		await say("Norb", "...The man on Dr. Lance. With the nine operations. It was his mother.")
@@ -3409,7 +3409,7 @@ func _truth() -> void:
 	await say("Mom, bowling", "No. I hadn't thought of that.")
 	await say("Norb", "The gnomes? The cows?")
 	await say("Glorna", "The boys on the ship like to tidy up before they visit. They're so nervous. They want you to like them.")
-	await say("Glorna", ["So they'd have something nice to look at. They worried about them all night.", "That's what I SAID! I said, he'll be down there with a duster. ...Don't make that face, Zib.", "They've got your picture up, honey. It's a little blurry. You were running."][await g.ask(["\"They turned the gnomes to face the SKY.\"", "\"I'd have tidied up, too.\"", "\"They want ME to like THEM?\""])])
+	await say("Glorna", ["So they'd have something nice to look at. They worried about them all night.", "That's what I SAID! I said, he'll be down there with a duster. ...Don't make that face, Zib.", "They've got your picture up, honey. It's a little blurry. You were running."][await g.ask(["\"They turned the gnomes to face the sky.\"", "\"I'd have tidied up, too.\"", "\"They want ME to like THEM?\""])])
 	if G.looked.get("half", false):
 		await say("Norb", "And who was the back half of the cow?")
 		await say("Glorna", "Three Christmases, dear. I never missed a cue. I couldn't see one, but I never missed it.")
@@ -3721,7 +3721,7 @@ func _six() -> Array:
 				await say("Mrs. Hendershot", "Right down the middle. Somebody's been showing you how." if s > 0.6 else "You've given me the big half, dear. I saw. I see everything, it's a gift.")
 				await say("Norb", "It's a good cookie, Mrs. Hendershot.")
 				await say("Mrs. Hendershot", "It's from March. Where do I sign?")
-				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "Come by on Sunday, dear. I'll leave the porch light on. You'll know the way, it's across the road."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the TIME.\"", "\"Are there any cookies left?\""])])
+				await say("Mrs. Hendershot", ["I'll go a little above it, dear. Lines are for people who don't think ahead.", "...Nobody's ever let me put the time. Oh, there's even a box for it.", "Come by on Sunday, dear. I'll leave the porch light on. You'll know the way, it's across the road."][await g.ask(["\"On the line, please.\"", "\"Next to the time. You'll want to put the time.\"", "\"Are there any cookies left?\""])])
 				await _reason("Mrs. Hendershot")
 				g.hush()
 				g.loose()
@@ -3775,7 +3775,7 @@ func _six() -> Array:
 				await say("Brad", "...It's real. It's all real. I've got forty thousand subscribers, man. What do I tell them?")
 				await say("Norb", "Tell them you got new information. That's what truth IS, Brad.")
 				await say("Brad", "That's... actually really good. You nap-talked me into a coma, and I'm signing your thing.")
-				await say("Brad", ["Line. Line's good. I like the line. The line's not glowing.", "It IS Brad. Did you think it was a stage name? ...Do you think it should be?", "For real? ...No. No, this one's just from me."][await g.ask(["\"Don't look up. Look at the LINE.\"", "\"Use your real name.\"", "\"You can put the channel on it, if you like.\""])])
+				await say("Brad", ["Line. Line's good. I like the line. The line's not glowing.", "It IS Brad. Did you think it was a stage name? ...Do you think it should be?", "For real? ...No. No, this one's just from me."][await g.ask(["\"Don't look up. Look at the line.\"", "\"Use your real name.\"", "\"You can put the channel on it, if you like.\""])])
 				await _reason("Brad")
 				g.hush()
 				g.place.folk["Brad"].pose = "cower"

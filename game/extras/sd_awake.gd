@@ -138,7 +138,7 @@ static func _bernard(g: Game) -> void:
 		await g.wait(0.7)
 	await g.talk([[BERNARD, "That's why. Every hour. You take it. I've run out of answers."], ["Norb", "...Hello?"], [PHONE, "(Bubbling.)"], ["Norb", "WHO IS THIS?"], [PHONE, "Good evening. When's high tide, please?"], ["Norb", "..."], ["Norb", "We're in Ohio."], [PHONE, "I know. But he likes to be told."],
 		["Norb", "WHO likes to be told?"], [PHONE, "My landlord."], [PHONE, "(Bubbling.)"]])
-	var i := await g.ask(["\"Ten past four.\"", "\"It's OUT.\"", "\"Who's your LANDLORD?\""])
+	var i := await g.ask(["\"Ten past four.\"", "\"It's out.\"", "\"Who's your landlord?\""])
 	g.hush()
 	await g.talk([["Norb", ["Ten past four.", "It's out. It's been out for three hundred million years.", "Who's your landlord?"][i]], [PHONE, ["Oh, he'll like that. That's a good one.", "He'll be so disappointed. I'll break it to him slowly.", "I'd better not say. He's right here. He's got no eyelids."][i]], [PHONE, "Good night."]])
 	Sound.play("clunk", -10.0)
@@ -234,7 +234,7 @@ class Chain extends Mini:
 		["DAYLIGHT", 3, "LIGHTHOUSE", "BIRTHDAY", "SUNBURN", "And that's where we came IN! It goes ROUND! It was round the whole TIME!"],
 	]
 	const OUT := ["(Three lights just went out. They're listening.)", "(Three more. They're hiding. GOOD.)", "(The whole of Custard Street. They're taking cover.)", "(They can't even look at each other.)", "(The hospital. The HOSPITAL'S gone dark.)", "(I can hear them. It's a sort of low rumble. It's all over town.)", "(Nearly there. Nobody's moved.)", ""]
-	const HUH := ["\"...Hm? What? How does that follow?\"", "\"Wait. Go BACK. I was nearly off.\"", "\"That doesn't go with ANYTHING!\""]
+	const HUH := ["\"...Hm? What? How does that follow?\"", "\"Wait. Go back. I was nearly off.\"", "\"That doesn't go with ANYTHING!\""]
 	const WINDOWS := 24
 	var n := 0
 	var pick := 0

@@ -34,7 +34,7 @@ const STONES := [
 const LAST := 5
 const LAST_SAYS := "\"NAME NOT KNOWN. FOUND SMILING.\""
 const WRONG := ["\"%s.\" ...No. That's not for them. I'm picking it up again, very quietly.", "\"%s.\" That'd only CONFUSE them.", "\"%s.\" I read it out loud, and it sounded like I'd got the wrong house."]
-const WRITE := ["\"Somebody came.\"", "\"I don't know you EITHER.\"", "\"What did you FIND OUT?\""]
+const WRITE := ["\"Somebody came.\"", "\"I don't know you either.\"", "\"What did you FIND OUT?\""]
 const WROTE := ["\"Somebody came.\" It's only two words. I had a longer one. It didn't need it.", "\"I don't know you EITHER.\" So that's two of us. That's practically a club.", "\"What did you FIND OUT?\" You don't go smiling like that over nothing. I'll check back."]
 const AFTER := [
 	[[MAN, "Greta says you have good handwriting."], ["Norb", "How does she know?"], [MAN, "She went in her slippers. In the dark. With the knee."], ["Norb", "..."], [MAN, "I said the same."]],

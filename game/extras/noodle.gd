@@ -639,7 +639,7 @@ static func _wheel(g: Game, n: int) -> void:
 static func _welp(g: Game) -> void:
 	await g.talk([["Stan", "Well, I'd better let you go."], ["Wilma", "No, no. I'd better let YOU go."]])
 	g.lock()
-	var i := await g.ask(["Slap your knees, and say \"WELP\"", "\"Do you HAVE to go?\"", "\"Is that the TIME?\""])
+	var i := await g.ask(["Slap your knees, and say \"WELP\"", "\"Do you HAVE to go?\"", "\"Is that the time?\""])
 	g.hush()
 	g.loose()
 	if i == 1:

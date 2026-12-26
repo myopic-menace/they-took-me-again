@@ -463,7 +463,7 @@ func _plate(id: String) -> void:
 	var left := []
 	for who: String in PARTY + ["rs_chair"]:
 		if not stood.has(who): left.append(who)
-	var names := {"Skullcrusher": "\"Skullcrusher. STAND on it. Don't HIT it.\"", "Brad, level one": "\"Brad. Stand there. Don't ask WHY.\"", "Not The Sheriff": "\"Not The Sheriff. You're up.\"", "rs_chair": "\"Put the chair on it.\""}
+	var names := {"Skullcrusher": "\"Skullcrusher. STAND on it. Don't hit it.\"", "Brad, level one": "\"Brad. Stand there. Don't ask why.\"", "Not The Sheriff": "\"Not The Sheriff. You're up.\"", "rs_chair": "\"Put the chair on it.\""}
 	g.lock()
 	_still()
 	await say("Norb", ["A coaster of ANCIENT STONE. It goes down if somebody stands on it.", "Another one. There's got to be somebody on EVERY one.", "The last coaster. Choose WISELY."][stood.size()])
@@ -779,9 +779,9 @@ class Battle extends Mini:
 	const HEROES := [
 		{"n": "THE STRANGER", "c": "3a3440", "hp": 30, "moves": [["MAIL ORDER KATANA", "One big hit.", 9, "\"It's folded a THOUSAND times. The receipt says so.\""], ["WELL, ACTUALLY", "Bores all of them a bit.", -5, "\"The sting is, they KNOW he's right.\""]]},
 		{"n": "SKULLCRUSHER", "c": "8a5a3a", "hp": 40, "moves": [["CRUSH SKULL", "A very big hit.", 14, "\"She's HUMMING while she does it.\""], ["A NICE CUP OF TEA", "Everybody feels better.", 99, "\"There's a cookie. Plus eight.\""]]},
-		{"n": "BRAD", "c": "e8e8ee", "hp": 18, "moves": [["AUDIT", "Hurts more than it looks.", 7, "\"They kept no RECORDS. They're FINISHED.\""], ["DOESN'T BELIEVE IN IT", "Its next go does nothing.", 50, "\"You can't be bitten by an ALLEGATION.\""]]},
-		{"n": "NOT THE SHERIFF", "c": "2a2a34", "hp": 26, "moves": [["SNEAK ATTACK", "Enormous. Or nothing.", 0, ""], ["PARKING TICKET", "A hit, and it misses a turn.", 51, "\"Forty gold. Payable at the DESK.\""]]},
-		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a REAL rest.", 98, "\"Oh, that's LOVELY. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
+		{"n": "BRAD", "c": "e8e8ee", "hp": 18, "moves": [["AUDIT", "Hurts more than it looks.", 7, "\"They kept no records. They're finished.\""], ["DOESN'T BELIEVE IN IT", "Its next go does nothing.", 50, "\"You can't be bitten by an ALLEGATION.\""]]},
+		{"n": "NOT THE SHERIFF", "c": "2a2a34", "hp": 26, "moves": [["SNEAK ATTACK", "Enormous. Or nothing.", 0, ""], ["PARKING TICKET", "A hit, and it misses a turn.", 51, "\"Forty gold. Payable at the desk.\""]]},
+		{"n": "THE CHAIR", "c": "a8743a", "hp": 60, "moves": [["BE SAT ON", "One of us gets a REAL rest.", 98, "\"Oh, that's lovely. That's lumbar.\""], ["BE A CHAIR", "It'll trip over him.", 6, "\"It never SAW him. It just thought, 'chair'.\""]]}]
 	const BITES := {"badgers": ["The badger bites %s. It's not even angry. It's just thorough.", "The badger does paperwork at %s.", "The badger stands on %s's foot, and doesn't say sorry.", "The badger tells %s about its week."],
 		"dragon": ["Mittens breathes fire on %s. It's more of a warm draft.", "Mittens CLAPS on %s. With the thumb.", "Mittens takes %s's tray out of the oven too early.", "Mittens looks at %s like a dad."]}
 	var foe := "badgers"
@@ -874,7 +874,7 @@ class Battle extends Mini:
 				if randf() < Settings.by(0.7, 0.55):
 					_hurt(at, 20)
 					words = "\"From BEHIND! He says 'freeze' first, but STILL!\""
-				else: words = "\"He trips on his own badge. It's very LOUD.\""
+				else: words = "\"He trips on his own badge. It's very loud.\""
 			_: _hurt(at, k + randi_range(-1, 3))
 		if at >= 0 and foes[at].hp <= 0.0 and alive() >= 0: words += "  That's the %s down." % foes[at].n
 		_say(words, _after)
@@ -882,7 +882,7 @@ class Battle extends Mini:
 	func _after() -> void:
 		if alive() < 0:
 			state = "won"
-			said = "\"The badgers have asked for a MEETING.\"" if foe == "badgers" else "\"Mittens is SINGED. She's ANGRY. She's getting UP!\""
+			said = "\"The badgers have asked for a meeting.\"" if foe == "badgers" else "\"Mittens is SINGED. She's angry. She's getting UP!\""
 			Sound.play("win")
 			end(1.0, 1.8)
 			return
