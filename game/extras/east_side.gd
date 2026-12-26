@@ -18,10 +18,10 @@ const RED := "Sheldon"
 const NAMES := {"Rosemary": "f0a0b8", "Sheldon": "e89080", "Lady With A Cart": "b8d890", "Man With A Tape Measure": "e8d080", "Woman With A White Flag": "e8e8f0", "Man With A Flashlight": "a8b8d8"}
 const LOOKS := {
 	"Rosemary": {"skin": "ecc4a8", "hair": "f0ece8", "hair_style": "curlers", "dress": "e07a94", "coat": "e8a0b0", "glasses": "c84a6a", "belly": 0.3, "tall": 0.92},
-	"Sheldon": {"skin": "d8a080", "hair": "e0dcd4", "beard": "full", "top": "4a6a94", "legs": "4a4438", "hat": "cap", "hat_c": "b83a30", "belly": 0.5, "tall": 0.94},
-	"Lady With A Cart": {"skin": "a87050", "hair": "3a2a26", "hair_style": "bun", "top": "5a8a4a", "legs": "5a4a3a", "belly": 0.4, "tall": 0.96},
-	"Man With A Tape Measure": {"skin": "e0b090", "hair": "6a5a48", "hair_style": "short", "beard": "tache", "top": "d8c060", "legs": "4a5a6a", "glasses": "26242a", "tall": 1.06},
-	"Woman With A White Flag": {"skin": "c89878", "hair": "8a4a2a", "hair_style": "bun", "dress": "8aa0b0", "coat": "c8c8c0", "tall": 0.97},
+	"Sheldon": {"skin": "d8a080", "hair": "e0dcd4", "beard": "full", "top": "4a6a94", "legs": "4a4438", "hat": "cap", "hat_c": "b83a30", "belly": 0.5, "hair_style": "waves", "tall": 0.94},
+	"Lady With A Cart": {"skin": "a87050", "hair": "3a2a26", "hair_style": "bun", "top": "5a8a4a", "legs": "5a4a3a", "belly": 0.4, "jowl": 0.6, "tall": 0.96},
+	"Man With A Tape Measure": {"skin": "e0b090", "hair": "a86e34", "hair_style": "short", "beard": "tache", "top": "d8c060", "legs": "4a5a6a", "glasses": "26242a", "tall": 1.06},
+	"Woman With A White Flag": {"skin": "c89878", "hair": "8a4028", "hair_style": "updo", "dress": "8aa0b0", "coat": "c8c8c0", "tall": 0.97},
 	"Man With A Flashlight": {"skin": "8a5c40", "hair": "2a2624", "hair_style": "short", "top": "3a4a5a", "coat": "2e3a4a", "legs": "2a2a30", "tall": 1.02}}
 
 const IDS := ["ew_welcome", "ew_big", "ew_daisy", "ew_beak", "ew_beard", "ew_board", "ew_ward", "ew_gate", "ew_duck", "ew_poster", "ew_nest", "ew_bags", "ew_pinks", "ew_gnomes"]

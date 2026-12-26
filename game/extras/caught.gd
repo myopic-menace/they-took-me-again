@@ -4,7 +4,7 @@ extends RefCounted
 ## Once all his experiments are done and Dad's home, he's on a bench on Maple Street, one afternoon, in a hat somebody lent him,
 ## with one box on Experiment Two that he never filled in. Told straight in docs/spoilers/caught-SPOILERS.md.
 
-const LOOKS := {"Plorb, Out": {"alien": true, "skin": "a48cc4", "lanyard": "e8c84a", "tie": "c84a42", "eyes": 2, "hat": "fedora"},
+const LOOKS := {"Plorb, Out": {"alien": true, "skin": "9a78c0", "lanyard": "e8c84a", "tie": "b03a2c", "eyes": 2, "hat": "fedora", "head": "grey", "top": "dcd8e4", "legs": "4a4658", "tall": 0.88},
 	"Dad, Hatless": {"skin": "ecc4aa", "hair": "a8a098", "hair_style": "pony", "beard": "neck", "jowl": 1.0, "belly": 0.8, "top": "6a7a5a", "pat": 16, "legs": "7a6a50", "socks": "e8e4d8", "sandals": true, "glasses": "3a3a44", "tall": 1.0}}
 const FACTS := ["You can't catch yourself. I've tried it. It's called sitting down."]
 const BENCH := Vector3(63.0, 0, 36.0)

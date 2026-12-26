@@ -10,7 +10,7 @@ const LOOKS := {
 	"Marv": {"skin": "e0ae90", "hair": "b8a898", "hair_style": "ring", "beard": "full", "top": "c87a3a", "legs": "4a4a54", "belly": 0.9, "hat": "cap", "hat_c": "3a3a44", "tall": 1.0},
 	"Trish": {"skin": "7a5038", "hair": "1c1818", "hair_style": "pony", "top": "3a8a9a", "legs": "2a2a34", "glasses": "e8c040", "tall": 0.98},
 	"Neville": {"skin": "e6c0a8", "hair": "8a7a6a", "hair_style": "short", "beard": "tache", "top": "e8e0c8", "legs": "6a5a48", "tie": "5a3a2a", "glasses": "2a2a2a", "tall": 1.05},
-	"Ambrose": {"skin": "c08a68", "hair": "e0dcd6", "hair_style": "ring", "top": "5a4a8a", "pat": 16, "legs": "3a3444", "belly": 0.7, "tall": 0.94},
+	"Ambrose": {"skin": "a8623c", "hair": "e0dcd6", "hair_style": "tufts", "top": "4a3478", "pat": 15, "legs": "3a3444", "belly": 0.7, "tall": 0.94},
 	"Dolores": {"skin": "e4bfa6", "hair": "f0eeea", "hair_style": "bun", "dress": "c87a9a", "pat": 4, "glasses": "8a5a7a", "belly": 0.3, "tall": 0.84},
 }
 const PLACES := {RINK: {"door": "door", "zoom": 12.5, "clock": "RUMBLE NIGHT", "notes": [[20, 25, "The door"], [20, 13, "The PIT"], [5, 21, "The bench"], [34, 6, "Skate rental. Never closed"]]}}

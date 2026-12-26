@@ -16,9 +16,9 @@ const HATS := [["seahat", "Keeper's Sou'wester", "It keeps the SEA off. It's thr
 const MEDALS := {"es_hat": ["Hat Of The Year", "It's nine feet across. I found it. I'm in the RECORD BOOK, if there's a book.", "Find what the last keeper buried on Last Street."]}
 const NAMES := {"Man With A Deck Chair": "f0c890", "Woman In Flippers": "8ad8d0", "Man On The Pier": "b8c8a0"}
 const LOOKS := {
-	"Man With A Deck Chair": {"skin": "e8a888", "hair": "d8d4cc", "hair_style": "ring", "top": "f0e8d0", "pat": 16, "legs": "4a7a9a", "glasses": "26242a", "belly": 0.7, "tall": 0.98},
-	"Woman In Flippers": {"skin": "c89070", "hair": "3a2a2a", "hair_style": "bun", "top": "2a8a9a", "legs": "1e4a5a", "glasses": "f0c040", "tall": 0.97},
-	"Man On The Pier": {"skin": "d8a888", "hair": "8a8a88", "beard": "full", "top": "6a7a4a", "coat": "5a6242", "legs": "4a4438", "hat": "bucket", "hat_c": "7a8252", "tall": 1.0}}
+	"Man With A Deck Chair": {"skin": "e08868", "hair": "d8d4cc", "hair_style": "tufts", "top": "f0e8d0", "pat": 16, "legs": "4a7a9a", "glasses": "1a1a1e", "belly": 0.7, "jowl": 1.0, "tall": 0.98},
+	"Woman In Flippers": {"skin": "c89070", "hair": "1c181c", "hair_style": "updo", "top": "2a8a9a", "legs": "1e4a5a", "glasses": "f0c040", "tall": 0.97},
+	"Man On The Pier": {"skin": "d8a888", "hair": "8a8a88", "beard": "full", "top": "6a7a4a", "coat": "5a6242", "legs": "4a4438", "hat": "bucket", "hat_c": "7a8252", "hair_style": "waves", "tall": 1.0}}
 
 const IDS := ["es_light", "es_horn", "es_beach", "es_anchor", "es_bath", "es_dig0", "es_dig1", "es_dig2", "es_dig3", "es_sale", "es_boat", "es_ring", "es_peri", "es_buoy", "es_wheel", "es_tide", "es_float"]
 

@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_stood", "n": 6.8, "title": "Where She Stood", "sticker"
 	"truth": "I thought she was taking pictures of the town. The town just kept getting in the way."}
 const HIM := "Clement Abernathy"
 const NAMES := {HIM: "e8d0a0"}
-const LOOKS := {HIM: {"skin": "c08a66", "hair": "e4e0d8", "hair_style": "ring", "beard": "tache", "top": "7a6a8a", "coat": "a88a60", "legs": "5a5448", "tall": 0.97}}
+const LOOKS := {HIM: {"skin": "c08a66", "hair": "c4beb4", "hair_style": "messy", "beard": "tache", "top": "7a6a8a", "coat": "a88a60", "legs": "5a5448", "tall": 0.97}}
 const FACTS := ["In every photograph ever taken, there's somebody missing. It's whoever's HOLDING it.", "Old cameras took so long that people had to hold still for a minute. That's why nobody's smiling. They're CONCENTRATING."]
 ## Where the camera was, what it's pointed at, where he's standing, what's on the back, and what Norb makes of it.
 const SHOTS := [

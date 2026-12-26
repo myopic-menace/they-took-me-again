@@ -20,10 +20,10 @@ const FAR := 42.0 # past here nobody's drawn, or moves
 const HATS := [["swingfedora", "The Swing Vote", "It's got a ballot in the band. It's not filled in. I'm keeping my OPTIONS open.", "won"]] if OUT else []
 const NAMES := {"Welcome Basket Lady": "ffc890", "Census Man": "b8d0e8", "Biscuit Street Emmett": "e8b878", "Custard Street Pam": "ffe28a"}
 const LOOKS := {
-	"Welcome Basket Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "bun", "top": "b86a5a", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
+	"Welcome Basket Lady": {"skin": "e0ac8c", "hair": "a8a098", "hair_style": "updo", "top": "8c3230", "pat": 16, "legs": "6a5a6a", "belly": 0.4, "tall": 0.93},
 	"Census Man": {"skin": "8a5c40", "hair": "2a2422", "hair_style": "short", "top": "e8e4d8", "tie": "3a5a7a", "legs": "4a4a52", "glasses": "2a2a2a", "tall": 1.03},
-	"Biscuit Street Emmett": {"skin": "e8b898", "hair": "8a5a3a", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
-	"Custard Street Pam": {"skin": "d8a080", "hair": "d8b85a", "hair_style": "long", "top": "f0d060", "legs": "4a6a5a", "tall": 0.97}}
+	"Biscuit Street Emmett": {"skin": "e8b898", "hair": "5a3422", "beard": "tache", "top": "c89a5a", "legs": "5a6a7a", "hat": "bucket", "hat_c": "8a7a4a", "belly": 0.6, "tall": 1.0},
+	"Custard Street Pam": {"skin": "d8a080", "hair": "c89a44", "hair_style": "waves", "top": "f0d060", "legs": "4a6a5a", "tall": 0.97}}
 const FACTS := [
 	"A sundial's the only clock that's never wound up. It's also the only one that's no use in the dark. That's when I need it.",
 	"There's a fork, a knife and a spoon. The spoon came first. It's a hand that got tired.",

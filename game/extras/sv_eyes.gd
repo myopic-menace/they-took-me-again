@@ -10,7 +10,7 @@ const INFO := {"name": "Better One Or Two", "sign": "BETTER ONE OR TWO", "wide":
 	"quiet": "Rest them for a few minutes. Look at something far away. Not THAT far.",
 	"verbs": {"sv_chair": "Let her test the machine on him", "sv_chart": "Read the chart", "sv_frames": "Try on glasses", "sv_bigeye": "Look at the big eye"}}
 const NAMES := {"Dr. Iris": "8ad8f0"}
-const LOOKS := {"Dr. Iris": {"skin": "8a5c40", "hair": "2a2024", "hair_style": "bun", "top": "f0f0f4", "legs": "3a4a5a", "glasses": "e8b030", "tall": 0.97}}
+const LOOKS := {"Dr. Iris": {"skin": "8a5c40", "hair": "1e1a20", "hair_style": "bun", "top": "f0f0f4", "legs": "3a4a5a", "glasses": "e8b030", "tall": 0.97}}
 const NEWS := {"sv_ey": {"when": ["card", 8], "in": "pudding", "thing": "sv_ey_door", "say": ["An eye doctor", "Better One Or Two. She'll pay me to LOOK at things."], "c": "8ad8f0"}}
 const FACTS := ["Your eye sees everything upside down. Your brain turns it over and says NOTHING about it.", "Everybody's got a blind spot. Yours is about nine inches to the left of whatever you're so SURE about.", "There's no blue in a blue eye. It's only the light. That's a cover story you're born with.",
 	["@Dr. Iris", "She's got a big eye on the counter that comes apart. I got it back together. There was a piece left."], ["@Dr. Iris", "\"Better one, or two?\" It's the only test where they let the ANSWERS argue."]]

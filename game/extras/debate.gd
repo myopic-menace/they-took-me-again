@@ -555,7 +555,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 
 
 const LOOKS := {
-	"Leonard Pym": {"skin": "ecc8ac", "hair": "7a6a58", "beard": "tache", "top": "6a6a5a", "coat": "4a4438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "tall": 1.0},
+	"Leonard Pym": {"skin": "ecc8ac", "hair": "8a7862", "beard": "tache", "top": "6a6a5a", "coat": "4a4438", "legs": "3a3630", "glasses": "2a2a2a", "hat": "bowler", "hat_c": "2a2622", "hair_style": "curl", "tall": 1.0},
 	"Gavin The Auctioneer": {"skin": "e0b090", "hair": "6a4a2a", "beard": "tache", "top": "a83a2a", "legs": "2a2a34", "hat": "cap", "hat_c": "d8c8a0", "tall": 1.06},
 	"Marjorie And Little Pete": {"skin": "e6c0a8", "hair": "c8c0b8", "hair_style": "bun", "dress": "4a7a6a", "pat": 4, "glasses": "3a3a5a", "tall": 0.94},
 	"A Lawyer From Toledo": {"skin": "8a5c40", "hair": "1c1818", "top": "3a3e4a", "legs": "3a3e4a", "glasses": "2a2a2a", "tall": 1.04},

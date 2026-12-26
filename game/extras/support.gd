@@ -15,7 +15,7 @@ const PLACES := {ROOM: {"door": "door", "zoom": 10.5, "clock": "TUESDAY, ISH", "
 const NAMES := {PRIS: "f0b8d8", RON: "e8a060", NEIL: "b8c8a8", MAUREEN: "a8d0f0"}
 const LOOKS := {
 	PRIS: {"skin": "e8c0a8", "hair": "e8e4ec", "hair_style": "bun", "dress": "3a8ab0", "top": "f0f0f0", "print": "ff7a5a", "glasses": "e8a83a", "hat": "straw", "belly": 0.15, "tall": 0.88},
-	RON: {"skin": "d09070", "hair": "5a3a24", "hair_style": "short", "beard": "full", "top": "8a3a2a", "pat": 16, "legs": "2a3a5a", "belly": 0.7, "tall": 1.14},
+	RON: {"skin": "d09070", "hair": "4e2c1c", "hair_style": "short", "beard": "full", "top": "8a3a2a", "pat": 16, "legs": "2a3a5a", "belly": 0.7, "jowl": 0.5, "tall": 1.14},
 	NEIL: {"skin": "e8c4ac", "hair": "8a7a68", "hair_style": "ring", "top": "7a8a6a", "legs": "6a5f50", "tie": "5a4a3a", "glasses": "6a6a70", "belly": 0.25, "tall": 0.97},
 	MAUREEN: {"skin": "a87858", "hair": "3a2a24", "hair_style": "short", "top": "3a7a8a", "legs": "2a2a34", "lanyard": "f0c040", "glasses": "c84a5a", "belly": 0.3, "tall": 0.95},
 }

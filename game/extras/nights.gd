@@ -38,7 +38,7 @@ const HATS := [["nightvisor", "Employee Of The Night", "It's green, and you can 
 const MEDALS := {"nw_twists": ["Nothing Fazes Him", "Thirteen bad nights. I had a sandwich through ALL of them.", "See every kind of trouble on the night work board, and come out with two stars."], "nw_all": ["The Graveyard Shift", "I've had six jobs. I kept ALL of them. For a night.", "Work every night shift on the board."]}
 const NAMES := {"Opal": "c8b8f0", "Merv": "a8d8a0", "Mr. Fabrice": "f0b0d8", "Mr. Hobb": "e8c890", "A Rancher": "a8d8a0", "A Builder": "a8d8a0", "A Wealthy Man": "a8d8a0", "A Schoolboy": "a8d8a0", "A Lady": "a8d8a0"}
 const FACES := {"The Buffer": ["nw_buffer", 0.4, 0.9]}
-const MERV := {"skin": "e0ac88", "hair": "5a3a24", "beard": "tache", "top": "4a8a5a", "legs": "5a5244", "belly": 0.5, "tall": 0.98}
+const MERV := {"skin": "e0ac88", "hair": "2e221c", "beard": "tache", "top": "4a8a5a", "legs": "5a5244", "belly": 0.5, "tall": 0.98}
 const LOOKS := {
 	"Merv": MERV,
 	"A Rancher": {"skin": "e0ac88", "hair": "5a3a24", "beard": "tache", "top": "4a8a5a", "legs": "5a5244", "belly": 0.5, "tall": 0.98, "hat": "sheriff"},

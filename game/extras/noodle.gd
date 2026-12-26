@@ -11,15 +11,15 @@ extends RefCounted
 const N := "n4" # the lots with the big things on them
 const P := "p3"
 const LOOKS := {
-	"Herb": {"skin": "d8a484", "hair": "c8c0b4", "hair_style": "ring", "beard": "tache", "top": "6a7a5a", "pat": 16, "legs": "5a5048", "hat": "cap", "hat_c": "8a5a3a", "belly": 0.4, "tall": 0.96},
-	"Cora": {"skin": "8a5c40", "hair": "4a3a34", "hair_style": "bun", "dress": "c87a4a", "pat": 4, "glasses": "2a4a5a", "belly": 0.2, "tall": 0.93},
+	"Herb": {"skin": "d8a484", "hair": "c8c0b4", "hair_style": "ring", "beard": "tache", "top": "6a7a5a", "pat": 16, "legs": "5a5048", "hat": "cap", "hat_c": "8a5a3a", "belly": 0.4, "jowl": 0.6, "tall": 0.96},
+	"Cora": {"skin": "8a5c40", "hair": "241c1e", "hair_style": "bun", "dress": "c87a4a", "pat": 4, "glasses": "2a4a5a", "belly": 0.2, "jowl": 0.2, "tall": 0.93},
 	"Wilma": {"skin": "e8c0a8", "hair": "b0a8a0", "hair_style": "curlers", "dress": "6a8a9a", "pat": 4, "apron": "f0e4c8", "belly": 0.5, "tall": 0.89},
-	"Stan": {"skin": "e0ac8c", "hair": "8a8078", "hair_style": "short", "top": "a86a3a", "pat": 16, "legs": "6a6254", "glasses": "4a4030", "belly": 0.7, "tall": 1.01},
-	"Lyman": {"skin": "c08a68", "hair": "6a5a4a", "beard": "full", "top": "4a6a7a", "straps": "7a5a3a", "legs": "5a5a4a", "belly": 0.3, "tall": 1.03},
-	"Ned": {"skin": "e8b898", "hair": "8a4a2a", "hair_style": "short", "top": "8a6a42", "legs": "8a6a42", "shorts": true, "socks": "e8e4d8", "hat": "cap", "hat_c": "6a4e30", "badge": true, "tall": 0.99},
-	"Connie": {"skin": "a87250", "hair": "2a201e", "hair_style": "long", "top": "a84a6a", "legs": "3a4a5a", "glasses": "e8d8b0", "tall": 0.95},
-	"Gene": {"skin": "e4b49a", "hair": "5a4030", "hair_style": "short", "beard": "tache", "top": "c8a84a", "legs": "4a4a58", "belly": 0.6, "tall": 1.02},
-	"Arlene": {"skin": "e0b090", "hair": "a83a3a", "hair_style": "beehive", "top": "4a8a7a", "legs": "3a3444", "tall": 0.94},
+	"Stan": {"skin": "e0ac8c", "hair": "9a9690", "hair_style": "tufts", "top": "8c3e28", "pat": 16, "legs": "6a6254", "glasses": "4a4030", "belly": 0.7, "jowl": 1.0, "tall": 1.01},
+	"Lyman": {"skin": "c08a68", "hair": "4a2e20", "beard": "full", "top": "4a6a7a", "straps": "7a5a3a", "legs": "5a5a4a", "belly": 0.3, "tall": 1.03},
+	"Ned": {"skin": "e8b898", "hair": "8a3e20", "hair_style": "short", "top": "8a6a42", "legs": "8a6a42", "shorts": true, "socks": "e8e4d8", "hat": "cap", "hat_c": "6a4630", "badge": true, "tall": 0.99},
+	"Connie": {"skin": "a87250", "hair": "1e181c", "hair_style": "waves", "top": "a84a6a", "legs": "3a4a5a", "glasses": "e8d8b0", "tall": 0.95},
+	"Gene": {"skin": "e4b49a", "hair": "4a2c1c", "hair_style": "short", "beard": "tache", "top": "c8a84a", "legs": "4a4a58", "belly": 0.6, "jowl": 0.9, "tall": 1.02},
+	"Arlene": {"skin": "e0b090", "hair": "6a2024", "hair_style": "updo", "top": "4a8a7a", "legs": "3a3444", "tall": 0.94},
 }
 const NAMES := {"Herb": "b8d89a", "Cora": "ffb888", "Wilma": "a8d0e0", "Stan": "f0b080", "Lyman": "9ac0d8", "Ned": "d8b888", "Connie": "ff9ab8", "Gene": "ffe08a", "Arlene": "8ae0c8"}
 ## Out walking: the street, from x, to x, how far from the road's edge, how fast, whether they're out after dark. Up one line and back on another.

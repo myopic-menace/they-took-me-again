@@ -18,7 +18,7 @@ const LOOKS := {
 	SPOON: {"skin": "d8a888", "hair": "4a3a30", "hair_style": "short", "beard": "stubble", "top": "6a7a86", "legs": "4a4a52", "tall": 1.04},
 	NAPKIN: {"skin": "a87858", "hair": "3a2c28", "hair_style": "bun", "top": "8a5a68", "legs": "4a4450", "tall": 0.92},
 	BOWL: {"skin": "ecc8a8", "hair": "b8a890", "hair_style": "ring", "top": "7a8a5a", "legs": "5a4a3a", "belly": 0.3, "tall": 0.96},
-	PERCY: {"skin": "e8b8a0", "hair": "f0eee8", "hair_style": "ring", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a"}}
+	PERCY: {"skin": "e8a890", "hair": "f0eee8", "hair_style": "tufts", "beard": "tache", "top": "2f5a40", "coat": "2f5a40", "legs": "3a3a40", "belly": 0.9, "tie": "c8a03a", "jowl": 1.0}}
 const MEDALS := {"sd_lid": ["Keeper Of The Lid", "I can't say what lid.", "Follow the handles to the end."]}
 const FACTS := ["Every secret society starts with somebody who couldn't get into another one.", "Chalk's made of tiny sea creatures. Every hopscotch is a very flat beach.",
 	"They say a secret handshake's got to have three parts. In, something, and out."]

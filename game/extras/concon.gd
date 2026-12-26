@@ -17,17 +17,17 @@ const LOOKS := {
 	"Kyle With A Cane": {"skin": "e0b090", "hair": "5a4030", "beard": "neck", "top": "4a3a4a", "coat": "3a2a3a", "legs": "2a2a34", "tie": "c8a040", "hat": "fedora", "belly": 0.9, "tall": 0.98},
 	"Deb": {"skin": "8a5c40", "hair": "c8c4c0", "hair_style": "bun", "top": "f0e4c8", "legs": "3a3a44", "lanyard": "ffd83a", "badge": true, "glasses": "3a6a9a", "belly": 0.4, "tall": 0.93},
 	"Linda": {"skin": "e6b89c", "hair": "e87ab0", "hair_style": "curlers", "top": "5a4a8a", "pat": 16, "legs": "5a4a8a", "shoes": "f0a0c0", "belly": 0.5, "tall": 0.92},
-	"Walt": {"skin": "d8a488", "hair": "d8d4cc", "beard": "full", "top": "3a6a5a", "print": "ffd86a", "legs": "7a6a50", "shorts": true, "socks": "e8e4d8", "hat": "cap", "hat_c": "2a3a6a", "belly": 0.8, "tall": 0.96},
+	"Walt": {"skin": "d8a488", "hair": "d8d4cc", "beard": "full", "top": "3a6a5a", "print": "ffd86a", "legs": "7a6a50", "shorts": true, "socks": "e8e4d8", "hat": "cap", "hat_c": "2a3a6a", "belly": 0.8, "jowl": 0.7, "hair_style": "tufts", "tall": 0.96},
 	"Hal Brandt": {"skin": "d8a078", "hair": "e8e4dc", "hair_style": "swan", "top": "c86a2a", "coat": "e87aa0", "legs": "2a2a3a", "tall": 1.04},
 	"Lieutenant Colander": {"skin": "a8b0b8", "hair": "a8b0b8", "top": "a8b0b8", "legs": "8a929a", "hat": "colander", "tall": 0.9},
 	"Nacho Man": {"skin": "b88462", "hair": "2a2220", "beard": "tache", "top": "e8c040", "legs": "3a3a44", "apron": "f0ece0", "hat": "cap", "hat_c": "e8802a", "belly": 0.6, "tall": 0.98},
 	"Swag Lady": {"skin": "e8c0aa", "hair": "7a4ac0", "hair_style": "afro", "top": "e8e0d0", "print": "7a4ac0", "legs": "3a3a5a", "glasses": "7a4ac0", "tall": 0.95},
-	"Doug": {"skin": "e0b090", "hair": "8a8078", "hair_style": "ring", "dress": "4a2a6a", "coat": "2a1a3a", "hat": "crown", "glasses": "2a2a2a", "belly": 0.7, "tall": 0.96},
+	"Doug": {"skin": "e0b090", "hair": "a8a49e", "hair_style": "tufts", "dress": "4a2a6a", "coat": "2a1a3a", "hat": "crown", "glasses": "2a2a2a", "belly": 0.7, "jowl": 0.6, "tall": 0.96},
 	"Wing Lady": {"skin": "7a5038", "hair": "f0f0ff", "hair_style": "tower", "dress": "8ab0e8", "tall": 1.02},
 	"A Knight": {"skin": "a8b0b8", "hair": "8a929a", "top": "98a0a8", "legs": "8a929a", "coat": "a8b0b8", "hat": "viking", "tall": 1.1},
 	"The Dinosaur": {"skin": "5a9a4a", "hair": "4a8a3a", "hair_style": "spike", "dress": "5a9a4a", "belly": 1.0, "tall": 1.18},
 	"Photographer": {"skin": "c89070", "hair": "4a3020", "hair_style": "long", "top": "6a6a5a", "legs": "4a4a40", "badge": true, "straps": "2a2a2a", "tall": 1.0},
-	"An Elf": {"skin": "f0d0b8", "hair": "e8d890", "hair_style": "long", "dress": "3a7a4a", "tall": 1.22},
+	"An Elf": {"skin": "f0d0b8", "hair": "d8ac40", "hair_style": "long", "dress": "3a7a4a", "ears": true, "tall": 1.22},
 }
 const PLACES := {"concon": {"door": "curb", "zoom": 11.5, "clock": "CON TIME", "notes": [[33, 32, "Badges"], [33, 19, "The Floor"], [14, 19, "Ballroom B (no ball)"], [52, 19, "Hall of Quasar"], [51, 32, "Main Stage"], [19, 32, "Free chips"], [10, 32, "Room 214 (four of us)"], [33, 39, "THE LINE"]]}}
 const HATS := [["cc_norm", "The Norm", "It's got a badge on the band. It says \"NORM\". I was the best Norm they've ever had.", "won"]]

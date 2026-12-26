@@ -15,7 +15,7 @@ const NAMES := {KID: "ffd86a", IDA: "c8b0ff", DALE: "e8c070", QUILL: "a8d8a0", W
 const LOOKS := {
 	KID: {"skin": "f0ccb4", "hair": "8a5c34", "hair_style": "short", "top": "3a6a8a", "print": "e8a83a", "belly": 0.6, "legs": "4a5a7a", "shoes": "a86a4a", "glasses": "2a2a34", "tall": 0.72},
 	IDA: {"skin": "e8c0aa", "hair": "b0a498", "hair_style": "bun", "top": "b89ac8", "dress": "7a6a8a", "glasses": "c8a040", "belly": 0.2, "tall": 0.9},
-	DALE: {"skin": "d8a07c", "hair": "5a3a22", "hair_style": "short", "beard": "tache", "top": "b09468", "legs": "5a4a36", "badge": true, "tall": 1.05},
+	DALE: {"skin": "d8a07c", "hair": "2a221e", "hair_style": "messy", "beard": "tache", "top": "b09468", "legs": "5a4a36", "badge": true, "tall": 1.05},
 	QUILL: {"skin": "c89878", "hair": "2a2024", "hair_style": "long", "top": "2a2a34", "print": "e84a5a", "legs": "2a2a34", "glasses": "20202a", "tall": 0.98},
 	WANDA: {"skin": "a87250", "hair": "2a1e1a", "hair_style": "bun", "top": "e88aa0", "apron": "f0ece0", "legs": "3a3a44", "tall": 0.96},
 	BARB: {"skin": "ecbca0", "hair": "7a4a2a", "hair_style": "curlers", "top": "e8a0b8", "dress": "8a6a9a", "glasses": "3a6ab0", "belly": 0.35, "tall": 0.93},

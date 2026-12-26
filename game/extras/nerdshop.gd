@@ -12,7 +12,7 @@ const NEWS := {"nerd": {"when": ["card", 12], "in": "up_town", "thing": "nd_door
 const NAMES := {"Odile": "ffb0c8", "Barnaby": "b8d0a0", "Tilly": "ffd86a"}
 const LOOKS := {
 	"Odile": {"skin": "8a5a3c", "hair": "d8d4d0", "hair_style": "bun", "top": "d83a6a", "coat": "e8b830", "legs": "4a2a5a", "belly": 0.15, "glasses": "e8b830"},
-	"Barnaby": {"skin": "e0b090", "hair": "6a4a34", "hair_style": "pony", "top": "2a2a30", "legs": "4a5058", "belly": 0.35, "beard": "full", "beard_c": "6a4a34"},
+	"Barnaby": {"skin": "e0b090", "hair": "5e3420", "hair_style": "pony", "top": "2a2a30", "legs": "4a5058", "belly": 0.35, "beard": "full", "beard_c": "6a4a34", "jowl": 0.4},
 	"Tilly": {"skin": "d89a70", "hair": "3a2a24", "hair_style": "long", "top": "3a8a5a", "legs": "3a5a9a", "tall": 0.72},
 }
 const HATS := [["nd_visor", "The Dealer's Visor", "Everything's green. I can see who's lying. It's everybody.", "won"]]

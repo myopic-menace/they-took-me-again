@@ -7,18 +7,18 @@ extends RefCounted
 
 const NAMES := {"Winona": "c8a0c8", "Irma": "f8d880", "Tilda": "d8a878", "Ramona": "b898e8", "Roscoe": "e8887a", "Quincy": "a8b8c8", "Edith": "a8b878", "Mabel": "ffa0b8", "Juno": "80c0f0", "Mr. Fenn": "a0d8c8", "Bruno": "f0a080", "Odessa": "90a8e0"}
 const LOOKS := {
-	"Winona": {"skin": "5a3a2c", "hair": "a8a4a8", "hair_style": "short", "top": "6a3a5a", "sleeves": "f0ece0", "legs": "2a2a34", "tie": "e8d040", "tall": 1.04},
-	"Irma": {"skin": "ecc8b0", "hair": "e0dce0", "hair_style": "curlers", "top": "e8c860", "pat": 16, "legs": "8a7a6a", "tall": 0.84},
-	"Tilda": {"skin": "f0ccb0", "hair": "9a4a2a", "hair_style": "short", "top": "7a5a40", "pat": 13, "legs": "4a4038", "glasses": "8a6a3a", "tall": 0.98},
-	"Ramona": {"skin": "c09070", "hair": "2a1e22", "hair_style": "long", "top": "6a4a9a", "legs": "3a2a4a", "tall": 1.0},
-	"Roscoe": {"skin": "e0a088", "hair": "6a4430", "hair_style": "short", "beard": "full", "top": "b8303a", "legs": "3a3a44", "tie": "e8c040", "hat": "crown", "belly": 0.6, "tall": 1.1},
+	"Winona": {"skin": "5a3a2c", "hair": "b4b0ac", "hair_style": "messy", "top": "6a3a5a", "sleeves": "f0ece0", "legs": "2a2a34", "tie": "e8d040", "tall": 1.04},
+	"Irma": {"skin": "ecc8b0", "hair": "e0dce0", "hair_style": "curlers", "top": "e8c860", "pat": 16, "legs": "8a7a6a", "jowl": 0.7, "tall": 0.84},
+	"Tilda": {"skin": "f0ccb0", "hair": "a8441e", "hair_style": "neck", "top": "7a5a40", "pat": 13, "legs": "4a4038", "glasses": "8a6a3a", "tall": 0.98},
+	"Ramona": {"skin": "c09070", "hair": "2a1e28", "hair_style": "waves", "top": "6a4a9a", "legs": "3a2a4a", "tall": 1.0},
+	"Roscoe": {"skin": "e0a088", "hair": "6a3820", "hair_style": "short", "beard": "full", "top": "b8303a", "legs": "3a3a44", "tie": "e8c040", "hat": "crown", "belly": 0.6, "jowl": 1.0, "tall": 1.1},
 	"Quincy": {"skin": "7a5040", "hair": "2a2024", "hair_style": "none", "top": "8a8f98", "legs": "6a6f78", "tie": "3a4a6a", "tall": 1.02},
-	"Edith": {"skin": "ecc8b0", "hair": "f0f0f0", "hair_style": "short", "top": "5a6a3a", "pat": 14, "legs": "4a5030", "wide": 1.12, "tall": 0.82},
-	"Mabel": {"skin": "f4c8b0", "hair": "e8c870", "hair_style": "pony", "top": "4a7ac0", "sleeves": "f8f0f0", "legs": "4a7ac0", "belly": 0.4, "tall": 0.95},
-	"Juno": {"skin": "6a4434", "hair": "201a1c", "hair_style": "pony", "top": "3a6a9a", "legs": "2a2e3a", "badge": true, "tall": 1.0},
-	"Mr. Fenn": {"skin": "ecccb8", "hair_style": "short", "top": "f4f4f0", "legs": "4a4a50", "tie": "8a3a3a", "tall": 1.05, "hair": "c4bcae"},
-	"Bruno": {"skin": "c89470", "hair": "1e1a1c", "hair_style": "short", "beard": "tache", "top": "c8483a", "apron": "f4f0e8", "legs": "3a3a44", "belly": 0.5, "wide": 1.1, "tall": 1.03},
-	"Odessa": {"skin": "5e3c2e", "hair": "c0c0c8", "hair_style": "bun", "top": "4a6090", "legs": "2a3450", "badge": true, "glasses": "c8a040", "tall": 0.97}}
+	"Edith": {"skin": "ecc8b0", "hair": "f0f0f0", "hair_style": "messy", "top": "5a6a3a", "pat": 14, "legs": "4a5030", "wide": 1.12, "tall": 0.82},
+	"Mabel": {"skin": "f4c8b0", "hair": "dca03c", "hair_style": "curl", "top": "4a7ac0", "sleeves": "f8f0f0", "legs": "4a7ac0", "belly": 0.4, "jowl": 0.3, "tall": 0.95},
+	"Juno": {"skin": "6a4434", "hair": "201a1e", "hair_style": "locs", "top": "3a6a9a", "legs": "2a2e3a", "badge": true, "tall": 1.0},
+	"Mr. Fenn": {"skin": "ecccb8", "hair_style": "messy", "top": "f4f4f0", "legs": "4a4a50", "tie": "8a3a3a", "tall": 1.05, "hair": "b0aca6"},
+	"Bruno": {"skin": "c89470", "hair": "1e1a1c", "hair_style": "short", "beard": "tache", "top": "c8483a", "apron": "f4f0e8", "legs": "3a3a44", "belly": 0.5, "wide": 1.1, "hat": "boater", "jowl": 0.4, "tall": 1.03},
+	"Odessa": {"skin": "5e3c2e", "hair": "a8a4a0", "hair_style": "messy", "top": "4a6090", "legs": "2a3450", "badge": true, "glasses": "c8a040", "tall": 0.97}}
 const MEDALS := {"sh_pocket": ["Deep Pockets", "Six new pockets. I'm not carrying anything else. I'm just carrying it in more places.", "Have six pockets sewn into the coat at Let It Out."],
 	"sh_what": ["What It's For", "Ten things, and I knew what every one of them was for. Nobody's going to need me to. I'm READY, though.", "Work out what all ten things are at Old News."],
 	"sh_cards": ["The Whole Deck", "I've had every card there is. The future's got nothing LEFT on me.", "Turn over all twelve cards at Vibes Unlimited."],

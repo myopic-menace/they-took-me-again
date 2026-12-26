@@ -5,11 +5,11 @@ extends RefCounted
 const VERBS := {"hs_polls_box": "Vote", "hs_quiz_buzzer": "Play a round", "hs_jigsaw_puzzle": "Find a piece", "hs_letters_desk": "Help with a letter", "hs_paint_wall": "Pick a color", "hs_fish_tank": "Talk to the fish"}
 
 const LOOKS := {
-	"Henrietta": {"skin": "9a6a4c", "hair": "4a4244", "hair_style": "bun", "top": "3a5a8a", "legs": "3a3a48", "shoes": "2e2e34", "badge": true, "tall": 0.94},
-	"Rhoda": {"skin": "eac4a6", "hair": "7a2e28", "hair_style": "long", "top": "d8a030", "legs": "4a3a5a", "glasses": "2e2e34", "tall": 0.99},
-	"Truman": {"skin": "7a4e36", "hair": "d8d4cc", "hair_style": "short", "top": "8ab0cc", "legs": "4a4a50", "glasses": "8a8a90", "tall": 1.03},
-	"Floyd": {"skin": "e6b896", "hair": "a8a49c", "hair_style": "none", "beard": "tache", "top": "7a8a5a", "pat": 15, "legs": "5a4a3a", "tall": 0.96, "belly": 0.3},
-	"Harriet": {"skin": "e8bfa2", "hair": "6a4a34", "hair_style": "bun", "top": "e4e0d4", "straps": "4a6a9a", "legs": "4a6a9a", "shoes": "d8c890", "tall": 0.95},
+	"Henrietta": {"skin": "9a6a4c", "hair": "54504e", "hair_style": "updo", "top": "3a5a8a", "legs": "3a3a48", "shoes": "2e2e34", "badge": true, "tall": 0.94},
+	"Rhoda": {"skin": "eac4a6", "hair": "5a1e1c", "hair_style": "waves", "top": "d8a030", "legs": "4a3a5a", "glasses": "2e2e34", "tall": 0.99},
+	"Truman": {"skin": "7a4e36", "hair": "d8d4cc", "hair_style": "messy", "top": "8ab0cc", "legs": "4a4a50", "glasses": "8a8a90", "tall": 1.03},
+	"Floyd": {"skin": "e6b896", "hair": "a8a49c", "hair_style": "none", "beard": "tache", "top": "7a8a5a", "pat": 15, "legs": "5a4a3a", "jowl": 0.6, "tall": 0.96, "belly": 0.3},
+	"Harriet": {"skin": "e8bfa2", "hair": "5a3a24", "hair_style": "curl", "top": "e4e0d4", "straps": "4a6a9a", "legs": "4a6a9a", "shoes": "d8c890", "tall": 0.95},
 	"Cecil": {"skin": "d8a684", "hair": "3a302a", "hair_style": "short", "top": "2e6a6a", "tie": "d8b850", "legs": "3a3a40", "glasses": "3a3a40", "tall": 0.97},
 }
 const NAMES := {"Henrietta": "a0c0f0", "Rhoda": "f0c870", "Truman": "b8dcf0", "Floyd": "c8d89a", "Harriet": "f0ccb0", "Cecil": "8adcd0"}

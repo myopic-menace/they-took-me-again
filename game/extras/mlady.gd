@@ -8,8 +8,8 @@ const ASIDES := ["ml"]
 const MOM := "Mom"
 const NAMES := {"Joyce": "ffb87a", "Bernard": "9ac8e8", "Philippa": "d8b0e8", "Ozzie": "b8b8c0"}
 const LOOKS := {
-	"Joyce": {"skin": "8a5c40", "hair": "1c1818", "hair_style": "bun", "top": "d8783a", "legs": "3a4458", "straps": "3a4458", "belly": 0.2, "tall": 1.0},
-	"Bernard": {"skin": "e0b090", "hair": "e8e4dc", "beard": "full", "top": "2a4a6a", "legs": "3a3a44", "hat": "cap", "hat_c": "1a2a4a", "belly": 0.6, "tall": 1.02},
+	"Joyce": {"skin": "8a5c40", "hair": "241c1e", "hair_style": "locs", "top": "d8783a", "legs": "3a4458", "straps": "3a4458", "belly": 0.2, "jowl": 0.3, "tall": 1.0},
+	"Bernard": {"skin": "e0b090", "hair": "e8e4dc", "beard": "full", "top": "2a4a6a", "legs": "3a3a44", "hat": "cap", "hat_c": "1a2a4a", "belly": 0.6, "hair_style": "tufts", "tall": 1.02},
 	"Philippa": {"skin": "e6c0a8", "hair": "8a4a3a", "hair_style": "long", "dress": "a88ac8", "pat": 4, "glasses": "3a3a5a", "tall": 0.96},
 	"Ozzie": {"skin": "a87450", "hair": "2a2422", "hair_style": "short", "beard": "tache", "top": "1e1e24", "legs": "1e1e24", "tie": "101014", "tall": 1.04},
 }

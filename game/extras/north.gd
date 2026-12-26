@@ -18,11 +18,11 @@ const WOOD := Color("8a6844")
 const BRASS := Color("d8ae4c")
 const WHITE := Color("f4f0e6")
 const LOOKS := {
-	"Dudley": {"skin": "c89878", "hair": "e0dcd0", "hair_style": "ring", "beard": "tache", "top": "4a5a7a", "legs": "3a3a44", "hat": "cap", "hat_c": "a83a30", "glasses": "4a4030", "belly": 0.4, "tall": 0.94},
-	"Prue": {"skin": "e4b498", "hair": "c8a050", "hair_style": "bun", "top": "d86a8a", "legs": "4a7a9a", "glasses": "e8e0d0", "tall": 0.96},
-	"Howie": {"skin": "8a5c42", "hair": "3a302c", "hair_style": "short", "top": "8aa0b8", "pat": 16, "legs": "8aa0b8", "belly": 0.5, "tall": 1.02},
-	"Winslow": {"skin": "e0b090", "hair": "d8d4c8", "hair_style": "ring", "beard": "full", "top": "7a6a4a", "legs": "5a5248", "belly": 0.6, "tall": 1.0},
-	"Eunice": {"skin": "b07a58", "hair": "8a4a6a", "hair_style": "beehive", "dress": "e8c04a", "tall": 0.95, "belly": 0.4},
+	"Dudley": {"skin": "c89878", "hair": "e0dcd0", "hair_style": "tufts", "beard": "tache", "top": "4a5a7a", "legs": "3a3a44", "hat": "cap", "hat_c": "a83a30", "glasses": "4a4030", "belly": 0.4, "tall": 0.94},
+	"Prue": {"skin": "e4b498", "hair": "d8a43c", "hair_style": "updo", "top": "d86a8a", "legs": "4a7a9a", "glasses": "e8e0d0", "tall": 0.96},
+	"Howie": {"skin": "8a5c42", "hair": "3a302c", "hair_style": "short", "top": "8aa0b8", "pat": 16, "legs": "8aa0b8", "belly": 0.5, "jowl": 1.0, "tall": 1.02},
+	"Winslow": {"skin": "e0b090", "hair": "dcd2c0", "hair_style": "tufts", "beard": "full", "top": "7a6a4a", "legs": "5a5248", "belly": 0.6, "jowl": 0.4, "tall": 1.0},
+	"Eunice": {"skin": "b07a58", "hair": "5a2a44", "hair_style": "updo", "dress": "e8c04a", "jowl": 0.4, "tall": 0.95, "belly": 0.4},
 }
 const NAMES := {"Dudley": "a8bcf0", "Prue": "ffa0b8", "Howie": "b8d4f0", "Winslow": "d8c890", "Eunice": "ffe070"}
 ## The street, x, how far from the road's edge, which way he's facing, how he stands.

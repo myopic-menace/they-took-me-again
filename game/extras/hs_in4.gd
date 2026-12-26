@@ -6,7 +6,7 @@ const VERBS := {"hs_sitter_case": "Help unpack", "hs_lift_panel": "Going up", "h
 
 const LOOKS := {
 	"Cleo": {"skin": "a8704e", "hair": "2a201e", "hair_style": "bun", "top": "c86a4a", "legs": "3e4658", "shoes": "8a5a3a", "tall": 0.95},
-	"Abner": {"skin": "e2b494", "hair": "dcd8d0", "hair_style": "short", "top": "7a2430", "tie": "d8b850", "legs": "2e2a34", "badge": true, "tall": 0.98, "belly": 0.2},
+	"Abner": {"skin": "e2b494", "hair": "c4c0b8", "hair_style": "messy", "top": "7a2430", "tie": "d8b850", "legs": "2e2a34", "badge": true, "tall": 0.98, "belly": 0.2},
 	"Lenore": {"skin": "ecc6aa", "hair": "9a9a9e", "hair_style": "long", "dress": "4a5a48", "shoes": "3a342e", "glasses": "8a3a3a", "tall": 0.96},
 	"Otha": {"skin": "6e4632", "hair": "8a8684", "hair_style": "short", "beard": "tache", "top": "4a78a0", "tie": "e0a030", "legs": "4a4238", "tall": 1.02},
 }

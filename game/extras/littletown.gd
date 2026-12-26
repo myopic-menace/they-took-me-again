@@ -9,9 +9,9 @@ const ASIDES := ["ry"]
 const HALL := "ry_hall"
 const NAMES := {"Gordon": "ffb8a0", "Winnie": "a8e0a0", "Lionel": "a8c8f0", "Pete": "e8dcb8"}
 const LOOKS := {
-	"Gordon": {"skin": "e0ae90", "hair": "d8d4cc", "hair_style": "ring", "beard": "tache", "top": "2a3a5a", "coat": "2a3a5a", "legs": "2a3048", "tie": "a83a32", "hat": "cap", "hat_c": "2a3a5a", "belly": 0.8, "tall": 1.02},
+	"Gordon": {"skin": "e0ae90", "hair": "d8d4cc", "hair_style": "ring", "beard": "tache", "top": "2a3a5a", "coat": "2a3a5a", "legs": "2a3048", "tie": "a83a32", "hat": "cap", "hat_c": "2a3a5a", "belly": 0.8, "jowl": 1.0, "tall": 1.02},
 	"Winnie": {"skin": "7a5038", "hair": "d8d4cc", "hair_style": "afro", "top": "6a9a4a", "pat": 4, "legs": "5a4a3a", "apron": "e8e0c8", "glasses": "3a6a4a", "belly": 0.4, "tall": 0.92},
-	"Lionel": {"skin": "e8c4ac", "hair": "4a3a2e", "hair_style": "short", "top": "e0e4e8", "legs": "4a4a54", "tie": "3a5a8a", "glasses": "20242a", "tall": 1.16},
+	"Lionel": {"skin": "e8c4ac", "hair": "2e2622", "hair_style": "short", "top": "e0e4e8", "legs": "4a4a54", "tie": "3a5a8a", "glasses": "20242a", "tall": 1.16},
 	"Pete": {"skin": "d8a488", "hair": "8a8078", "hair_style": "short", "beard": "full", "top": "8a7a5a", "legs": "4a4238", "belly": 0.3, "tall": 0.98},
 }
 const PLACES := {HALL: {"door": "door", "zoom": 12.0, "clock": "ALL TRAINS ON TIME", "notes": [[17, 25, "The door"], [17, 12, "Pudding Falls (small)"], [5, 8, "The signal box"], [29, 8, "Pete's bench"], [29, 20, "Tea. Real size"]]}}

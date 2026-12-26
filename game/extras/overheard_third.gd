@@ -96,7 +96,7 @@ const LOOKS := {
 	"Francine": {"skin": "f0c8ac", "hair": "d8d8dc", "hair_style": "curlers", "dress": "d85a8a", "coat": "f0e8d8", "glasses": "e8a0b8", "tall": 0.9},
 	"The Instructor": {"skin": "d8a888", "hair": "6a6460", "hair_style": "short", "top": "f4f0e4", "tie": "8a3a3a", "coat": "7a7a5a", "legs": "4a4a40", "badge": true, "hat": "cap", "hat_c": "7a7a5a", "tall": 1.04},
 	"Cornelius": {"skin": "e8c0a4", "hair": "e0dcd8", "hair_style": "ring", "beard": "tache", "top": "f0ece0", "coat": "4a4a7a", "tie": "c8a840", "legs": "3a3a4a", "tall": 1.05},
-	"Adele": {"skin": "7a4e38", "hair": "b8b0a8", "hair_style": "bun", "dress": "c86a4a", "coat": "8a4a3a", "glasses": "c8a860", "tall": 0.92},
+	"Adele": {"skin": "7a4e38", "hair": "b8b0a8", "hair_style": "updo", "dress": "c86a4a", "coat": "8a4a3a", "glasses": "c8a860", "jowl": 0.5, "tall": 0.92},
 	"Mr. Pruitt": {"skin": "f0ccb4", "hair": "d8d4d0", "hair_style": "ring", "top": "c8d8e0", "coat": "8a7a5a", "legs": "6a6a5a", "hat": "cap", "hat_c": "7a5638", "tall": 0.95},
 	"The Tail": {"skin": "c88a66", "hair": "2a2420", "hair_style": "short", "top": "e8e4d8", "tie": "3a3a44", "coat": "b8a078", "legs": "3a3a40", "glasses": "1a1a1a", "hat": "bucket", "hat_c": "b8a078", "tall": 1.08},
 	"Marvin": {"skin": "8a5c40", "hair": "4a4440", "hair_style": "short", "top": "6aa85a", "legs": "4a5a7a", "shoes": "f0f0f0", "belly": 0.4},

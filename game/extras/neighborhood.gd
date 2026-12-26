@@ -15,10 +15,10 @@ const UPTHERE := "Somebody Up There"
 const NAMES := {UPTHERE: "ffb060", "Mrs. Pruitt": "c8b8f0", "Craig From School": "a8d0e8", "Jogging Janice": "ff9ab0", "The Paper Kid": "ffe07a", "Man With A Leash": "b8d8a0"}
 const LOOKS := {
 	"Mrs. Pruitt": {"skin": "ecc4a8", "hair": "e0dcd8", "hair_style": "bun", "dress": "7a6aa8", "pat": 15, "glasses": "5a4a8a", "tall": 0.9},
-	"Craig From School": {"skin": "d8a488", "hair": "5a4030", "hair_style": "short", "top": "5a8aa8", "tie": "a84a3a", "legs": "4a4a52", "belly": 0.35, "tall": 1.02},
-	"Jogging Janice": {"skin": "b87c58", "hair": "2e2420", "hair_style": "bun", "top": "e85a7a", "legs": "3a3a5a", "shorts": true, "shoes": "f0ece0", "tall": 0.98},
-	"The Paper Kid": {"skin": "e8bc9c", "hair": "c8742e", "hair_style": "short", "top": "e8c040", "legs": "4a5a8a", "shorts": true, "hat": "cap", "hat_c": "a83a2e", "tall": 0.68},
-	"Man With A Leash": {"skin": "8a5a40", "hair": "b8b4ac", "hair_style": "ring", "beard": "tache", "top": "6a8a5a", "legs": "5a5248", "belly": 0.4, "tall": 0.99}}
+	"Craig From School": {"skin": "d8a488", "hair": "5e3c26", "hair_style": "short", "top": "5a8aa8", "tie": "a84a3a", "legs": "4a4a52", "belly": 0.35, "tall": 1.02},
+	"Jogging Janice": {"skin": "b87c58", "hair": "1e181a", "hair_style": "updo", "top": "e85a7a", "legs": "3a3a5a", "shorts": true, "shoes": "f0ece0", "tall": 0.98},
+	"The Paper Kid": {"skin": "e8bc9c", "hair": "b8501e", "hair_style": "curl", "top": "e8c040", "legs": "4a5a8a", "shorts": true, "hat": "cap", "hat_c": "a83a2e", "tall": 0.68},
+	"Man With A Leash": {"skin": "8a5a40", "hair": "b8b4ac", "hair_style": "tufts", "beard": "tache", "top": "6a8a5a", "legs": "5a5248", "belly": 0.4, "tall": 0.99}}
 const FACTS := [
 	"A maple's leaves are always red. It's the GREEN that goes away. They've been hiding it all year.",
 	"The first password was \"halt\". The answer was a spear.",
