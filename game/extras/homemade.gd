@@ -249,17 +249,4 @@ class Pull extends Turns.Desk:
 		speaks(436)
 
 	func _him(p: Vector2, grip: Vector2, back: float) -> void:
-		for x: float in [-13.0, 13.0]: draw_line(p + Vector2(x, -34), p + Vector2(x * 1.5, 0), Color("4a4440"), 10)
-		draw_set_transform(p + Vector2(0, -74), -0.14 - back * 0.2, Vector2(0.9, 1.15))
-		draw_circle(Vector2.ZERO, 44, Color("8a7a5a"))
-		draw_set_transform(Vector2.ZERO)
-		draw_line(p + Vector2(18, -88), grip, Color("7a6a4c"), 14)
-		draw_circle(grip, 9, Color("e8c4a0"))
-		var h := p + Vector2(-6 - back * 10.0, -138)
-		draw_circle(h, 25, Color("e8c4a0"))
-		draw_circle(h + Vector2(4, 13), 19, Color("6a4a30"))
-		draw_circle(h + Vector2(11, -2), 4, Color.WHITE)
-		draw_circle(h + Vector2(12, -1), 2, INK)
-		draw_rect(Rect2(h + Vector2(-31, -20), Vector2(62, 5)), Color("3a3430"))
-		draw_rect(Rect2(h + Vector2(-20, -38), Vector2(40, 19)), Color("3a3430"))
-		draw_rect(Rect2(h + Vector2(-20, -25), Vector2(40, 4)), Color("8a3a30"))
+		Dolls.draw(self, "Norb", p, 1.2, {"face": 1.0, "turn": 45.0, "right": grip, "bend": Vector3(-0.1 - back * 0.25, 0, 0), "walk": 0.0})

@@ -32,12 +32,8 @@ static func hump(m: Mini, c: Vector2, big: float, floor_: float, col: Color) -> 
 
 
 ## Norb's head and shoulders, from the front.
-static func him(m: Mini, p: Vector2, floor_: float, skin := Color("ecc4aa"), blink := false) -> void:
-	hump(m, p + Vector2(0, 176), 112, floor_, Color("2b2a30")); m.draw_circle(p + Vector2(0, 52), 54, Color("6a4a2c")); m.draw_circle(p, 70, skin); m.draw_circle(p + Vector2(0, 40), 44, Color("6a4a2c")); m.draw_circle(p + Vector2(0, 14), 48, skin)
-	if not Worn.on(m, p + Vector2(0, -46), 210): m.draw_rect(Rect2(p + Vector2(-104, -62), Vector2(208, 16)), Color("2a2830")); m.draw_rect(Rect2(p + Vector2(-58, -122), Vector2(116, 62)), Color("2a2830"))
-	for sx: float in [-1.0, 1.0]:
-		m.draw_circle(p + Vector2(sx * 28, -10), 20, Color("20202a")); m.draw_circle(p + Vector2(sx * 28, -10), 17, Color.WHITE if not blink else skin)
-	m.draw_line(p + Vector2(-9, -10), p + Vector2(9, -10), Color("20202a"), 4)
+static func him(m: Mini, p: Vector2, floor_: float, red := 0.0, o := {}) -> void:
+	Dolls.bust(m, Dolls.him_flushed(Color("e87a64"), red), p, 66.0, {"clip": Rect2(p + Vector2(-260, -240), Vector2(520, 240 + floor_ - p.y))}.merged(o))
 
 
 # ================================================================ don't touch anything
@@ -106,16 +102,13 @@ class Still extends Mini:
 		var kind: String = q[2] if not q.is_empty() else ""
 		var k: float = clampf((t - q[0]) / q[1], 0.0, 1.0) if not q.is_empty() else 0.0
 		var p := r.position + Vector2(420, 176) + Vector2(sin(t * 60.0) * 14.0, 0) * jolt
-		CoverGames.him(self, p, r.end.y, Color("ecc4aa").lerp(Color("e8a08a"), k * 0.7 if kind == "say" else 0.0), jolt > 0.9)
-		for sx: float in [-1.0, 1.0]: # where he's looking
-			var to := Vector2(0, 0)
-			match kind:
-				"fly": to = Vector2(-sx * 7 * k, 6)
-				"button": to = Vector2(10, 9)
-				"comb": to = Vector2(0, 9)
-				"say": to = Vector2(-8, -2)
-			if jolt <= 0.9: draw_circle(p + Vector2(sx * 28, -10) + to, 7, Color.BLACK)
-		draw_line(p + Vector2(-16, 36), p + Vector2(16, 36), Color("5a1a20"), 5)
+		var to := Vector2.ZERO # where he's looking
+		match kind:
+			"fly": to = Vector2(0.4 * (1.0 - k), 0.12 * k)
+			"button": to = Vector2(0.45, 0.2)
+			"comb": to = Vector2(0, 0.3)
+			"say": to = Vector2(-0.45, 0)
+		CoverGames.him(self, p, r.end.y, k * 0.7 if kind == "say" else 0.0, {"gaze": to, "lids": 0.1 if jolt > 0.9 else -1.0, "gape": 0.6 if jolt > 0.0 else 0.0})
 		if kind == "powder" or puffs.size() > 0:
 			for u: Array in puffs: draw_circle(p + Vector2(u[0], u[1] - u[2] * 30.0), 12 + u[2] * 20, Color(1, 0.92, 0.9, 0.7 * (1.0 - u[2])))
 		match kind:
@@ -214,12 +207,10 @@ class Key extends Mini:
 		for x: float in [120.0, 480.0]: draw_rect(Rect2(r.position + Vector2(x, 286), Vector2(20, 36)), Color("52402c"))
 		var b := r.position + Vector2(316, 214) # flat on his back, and up and down he goes
 		var full := 34.0 + him_ * 34.0
-		draw_rect(Rect2(b + Vector2(60, 2), Vector2(140, 34)), Color("3a4a6a")); draw_rect(Rect2(b + Vector2(192, -18), Vector2(20, 54)), Color("2a2420"))
-		draw_set_transform(b + Vector2(0, 34), 0.0, Vector2(1.0, full / 84.0)); draw_circle(Vector2.ZERO, 98, Color("5a6a4a")); draw_set_transform(Vector2.ZERO)
-		draw_rect(Rect2(b + Vector2(-100, 36), Vector2(310, 6)), Color("6a5238"))
 		var h := b + Vector2(-132, 2)
-		draw_circle(h, 36, Color("c89878")); draw_circle(h + Vector2(4, -20), 28, Color("4a3828")); draw_circle(h + Vector2(2, -4), 30, Color("c89878")); draw_circle(h, 15, Color("26262e")); draw_arc(h, 37, -PI * 0.95, -PI * 0.05, 18, Color("26262e"), 6)
-		draw_line(h + Vector2(16, 14), h + Vector2(26, 10 - 6.0 * float(jingles == 0)), Color("5a2a20"), 4)
+		draw_set_transform(b + Vector2(0, 38), 0.0, Vector2(1.0, 0.86 + him_ * 0.3))
+		Dolls.draw(self, "Boom Mike", Vector2(196, -6), 2.35, {"turn": 90.0, "tip": -PI / 2, "lids": 0.0, "walk": 0.0, "gape": 0.8 if stop > 0.0 or jingles > 0 else him_ * 0.5})
+		draw_set_transform(Vector2.ZERO)
 		if stop <= 0.0:
 			for i in 3: middle(h + Vector2(-26 - i * 22 - him_ * 10, -44 - i * 24), "Z", 20 + i * 7, Color(1, 1, 1, 0.8 - i * 0.2), Kit.title)
 		var key := b + Vector2(76, 8 - full * 0.5) + Vector2(sin(t * 60.0) * 4.0 * loud, 0).lerp(Vector2.ZERO, 0.0) # off the belt, and away
@@ -297,7 +288,7 @@ class Tied extends Mini:
 			var foot := r.position + Vector2(420 + sx * 330, 286)
 			var on := signf(lean) != 0.0 and (Input.is_action_pressed("g_right") or mouse > 0 if sx > 0.0 else Input.is_action_pressed("g_left") or mouse < 0)
 			draw_line(c + Vector2(sx * 210, 10).rotated(a), foot + Vector2(-sx * 14, -22), Color("d8c08a"), 5)
-			draw_circle(foot + Vector2(sx * (14 if on else 0), -46), 17, Color("ecc4aa")); draw_rect(Rect2(foot + Vector2(-16 + sx * (8 if on else 0), -30), Vector2(32, 42)), Color("2b2a30") if sx < 0.0 else Color("b8a060")); draw_rect(Rect2(foot + Vector2(-26 + sx * (14 if on else 0), -62), Vector2(52, 7)), Color("26242c") if sx < 0.0 else Color("c8a868")); draw_rect(Rect2(foot + Vector2(-14 + sx * (14 if on else 0), -78), Vector2(28, 18)), Color("26242c") if sx < 0.0 else Color("c8a868"))
+			Dolls.draw(self, "Norb" if sx < 0.0 else "Sheriff Buckley", foot + Vector2(sx * (8 if on else 0), 42), 0.95, {"face": -sx, "walk": 0.0, "bend": Vector3(-0.3 if on else 0.0, 0, 0), "left" if sx > 0.0 else "right": foot + Vector2(-sx * 14, -22)})
 		draw_set_transform(c, a, Vector2.ONE)
 		var n := int(done_ * 3.0) if done_ < 1.0 else 3
 		if what == 1 and n > 0: draw_circle(Vector2(0, -40), 60.0, Color("d85a8a"))
@@ -422,32 +413,22 @@ class Coats extends Mini:
 		var q: Array = WHO[n]
 		var skin := Color(q[1])
 		var p := r.position + Vector2(207, 166 + sin(t * 2.2) * 3.0)
-		CoverGames.hump(self, p + Vector2(0, 186), 124, r.end.y, [Color("7a5a8a"), Color("5a6a4a"), Color("8a6a4a")][n])
-		draw_circle(p, 78, skin); draw_circle(p + Vector2(0, 34), 56, skin)
 		var f: String = on(1)[0]
-		var where: Array = [[0.0], [-32.0, 32.0], [-50.0, 0.0, 50.0]][int(q[2]) - 1]
-		for i in where.size():
-			var a := p + Vector2(where[i], -8)
-			draw_circle(a, 26 if q[2] == 1 else 21, Color.WHITE); draw_circle(a + Vector2(sin(t * 0.9) * 6.0, 0), 9, Color.BLACK)
+		var hat: String = on(0)[0] # their eyes come in under it
+		Dolls.bust(self, Cast.look(q[0]).merged({"hat": hat}, true), p, 56.0, {"gaze": Vector2(sin(t * 0.9) * 0.12, 0), "clip": r})
+		var where: Array = [[0.0], [-40.0, 40.0], [-94.0, 0.0, 94.0]][int(q[2]) - 1]
 		match f:
 			"patch":
-				var a := p + Vector2(where[-1], -8)
-				draw_line(p + Vector2(-74, -40), p + Vector2(76, 10), Color("1a1a20"), 5); draw_circle(a, 27, Color("1a1a20"))
+				var a := p + Vector2(where[-1], 12)
+				draw_line(p + Vector2(-62, -26), a, Color("1a1a20"), 5); draw_circle(a, 33, Color("1a1a20"))
 			"button":
-				var a := p + Vector2(where[-1] + 56 if q[2] == 1 else where[-1] - (32 if q[2] == 2 else 25), -8 if q[2] == 1 else -44)
-				draw_circle(a, 21, Color("f0ece0")); draw_arc(a, 16, 0, TAU, 20, Color("8a8070"), 3)
-				for k in 4: draw_circle(a + Vector2.from_angle(k * PI / 2 + 0.78) * 6, 3, Color("3a3430"))
+				var a := p + Vector2(where[-1] + (62 if q[2] == 1 else 0 if q[2] == 2 else -46), 14)
+				draw_circle(a, 24, Color("f0ece0")); draw_arc(a, 18, 0, TAU, 20, Color("8a8070"), 3)
+				for k in 4: draw_circle(a + Vector2.from_angle(k * PI / 2 + 0.78) * 7, 3.5, Color("3a3430"))
 			"shades":
-				for sx: float in [-1.0, 1.0]: draw_rect(Rect2(p + Vector2(sx * 38 - 36, -34), Vector2(72, 50)), Color("16161c")); draw_line(p + Vector2(sx * 38 - 24, -24), p + Vector2(sx * 38 - 4, -24), Color(1, 1, 1, 0.5), 5)
+				for sx: float in [-1.0, 1.0]: draw_rect(Rect2(p + Vector2(sx * 42 - 40, -18), Vector2(80, 58)), Color("16161c")); draw_line(p + Vector2(sx * 42 - 26, -8), p + Vector2(sx * 42 - 4, -8), Color(1, 1, 1, 0.5), 5)
 			"tache":
-				for sx: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([p + Vector2(0, 34), p + Vector2(sx * 34, 30), p + Vector2(sx * 60, 48), p + Vector2(sx * 26, 56), p + Vector2(0, 48)]), Color("4a3020"))
-		draw_arc(p + Vector2(0, 56), 18, 0.3, PI - 0.3, 10, Color("3a2030"), 5)
-		match on(0)[0]:
-			"wig":
-				for i in 9: draw_circle(p + Vector2(-88 + i * 22, -64 - sin(i / 8.0 * PI) * 34), 24, Color("d8b04a"))
-				for sx: float in [-1.0, 1.0]: for i in 4: draw_circle(p + Vector2(sx * (94 - i * 2), -34 + i * 28), 19, Color("d8b04a"))
-			"bowler": draw_circle(p + Vector2(0, -80), 58, Color("26242c")); draw_rect(Rect2(p + Vector2(-60, -80), Vector2(120, 26)), Color("26242c")); draw_rect(Rect2(p + Vector2(-90, -60), Vector2(180, 14)), Color("3a3842"))
-			"straw": draw_rect(Rect2(p + Vector2(-54, -118), Vector2(108, 62)), Color("e0c078")); draw_rect(Rect2(p + Vector2(-54, -78), Vector2(108, 16)), Color("c84a42")); draw_rect(Rect2(p + Vector2(-108, -64), Vector2(216, 14)), Color("e8cc88"))
+				for sx: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([p + Vector2(0, 50), p + Vector2(sx * 34, 46), p + Vector2(sx * 60, 64), p + Vector2(sx * 26, 72), p + Vector2(0, 64)]), Color("4a3020"))
 		for k in 3:
 			var b := rect(k)
 			var here := row == k and show_ <= 0.0
@@ -646,7 +627,6 @@ class Banner extends Mini:
 			var q := r.position + Vector2(48 + (i * 5 % 13) * 62, 352)
 			var h := 34.0 + (i * 7 % 4) * 9.0 + (absf(sin(t * 9.0 + i)) * 8.0 if bang > 0.0 or ended else 0.0)
 			var skin := [Color("7ab88a"), Color("8a7ac8"), Color("6aa8c0")][i % 3] as Color
-			draw_rect(Rect2(q + Vector2(-20, -h), Vector2(40, h)), skin); draw_circle(q + Vector2(0, -h), 20, skin)
-			for e in 1 + i % 3: draw_circle(q + Vector2((e - (i % 3) * 0.5) * 13.0, -h - 3), 6, Color.WHITE); draw_circle(q + Vector2((e - (i % 3) * 0.5) * 13.0, -h - 5), 3, Color.BLACK)
+			Dolls.bust(self, Cast.look(["Vleem 3", "Vleem", "Vleem 2"][i % 3]).merged({"skin": skin.to_html(false)}, true), q + Vector2(0, -h + 8), 17.0, {"clip": r})
 		middle(Vector2(area.get_center().x, area.position.y + 446), said, 23, Color("ff8a6a") if said in OOPS else UI.AMBER, Kit.bold)
 		bar(area.position + Vector2(660, 26), 196, n() / 5.0, UI.GREEN)

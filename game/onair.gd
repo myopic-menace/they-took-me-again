@@ -652,18 +652,7 @@ class Climb extends Mini:
 		var lean := side * 16.0 if wind > 0.0 and wind < 1.9 else 0.0
 		var b := Vector2(c.x + hang, c.y + 20)
 		var arm := sin(rung * PI) * 16.0
-		draw_line(b + Vector2(-18, -10), b + Vector2(-12, -46 - arm), Color("565263"), 13)
-		draw_line(b + Vector2(18, -10), b + Vector2(12, -46 + arm), Color("565263"), 13)
-		draw_line(b + Vector2(-9, 34), b + Vector2(-10, 62 + arm * 0.6), Color("ecc4aa"), 9)
-		draw_line(b + Vector2(9, 34), b + Vector2(10, 62 - arm * 0.6), Color("ecc4aa"), 9)
-		draw_colored_polygon(PackedVector2Array([b + Vector2(-24, -20), b + Vector2(24, -20), b + Vector2(30 + lean, 40), b + Vector2(-30 + lean, 40)]), Color("454252"))
-		for x: float in [-1.0, 1.0]:
-			draw_circle(b + Vector2(12 * x, -50 + arm * x), 7, Color("ecc4aa"))
-		draw_line(b + Vector2(0, -20), b + Vector2(lean * 0.6, 4), Color("6a4a2c"), 9)
-		draw_circle(b + Vector2(0, -32), 17, Color("6a4a2c"))
-		draw_line(b + Vector2(-28, -42), b + Vector2(28, -42), Color("4a4756"), 7)
-		draw_rect(Rect2(b + Vector2(-16, -62), Vector2(32, 20)), Color("4a4756"))
-		draw_rect(Rect2(b + Vector2(-16, -48), Vector2(32, 5)), Color("8a2f36"))
+		Dolls.draw(self, "Norb", b + Vector2(0, 66), 0.9, {"turn": 180.0, "left": b + Vector2(-13, -50 - arm), "right": b + Vector2(13, -50 + arm), "knee": sin(rung * PI) * 0.7, "bend": Vector3(0, 0, lean * 0.012), "walk": 0.0})
 		if bird > 0.0:
 			var off_ := 0.99 - bird if bird < 1.0 else 0.0
 			var p := c + Vector2(off_ * 700.0, -84 - off_ * 520.0)

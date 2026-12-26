@@ -223,32 +223,11 @@ class Scream extends Turns.Desk:
 			said = o.early if was else o.late
 			Sound.play("bonk", -4.0)
 
-	func _alien(p: Vector2, s: float, c: Color, blink: bool, eyes: Array) -> void:
-		draw_rect(Rect2(p + Vector2(-16, 26) * s, Vector2(32, 60) * s), c.darkened(0.3))
-		draw_circle(p, 34 * s, c)
-		draw_circle(p + Vector2(0, 16) * s, 24 * s, c)
-		for x: float in eyes:
-			if blink: draw_line(p + Vector2(x - 8, 2) * s, p + Vector2(x + 8, 2) * s, INK, 3)
-			else:
-				draw_set_transform(p + Vector2(x, 2) * s, x * 0.02, Vector2(0.75, 1.15) if eyes.size() < 3 else Vector2(0.6, 0.9))
-				draw_circle(Vector2.ZERO, 11 * s, INK)
-				draw_circle(Vector2(-3, -4) * s, 3 * s, Color.WHITE)
-				draw_set_transform(Vector2.ZERO)
-		draw_line(p + Vector2(-6, 27) * s, p + Vector2(6, 27) * s, INK, 2)
+	func _alien(p: Vector2, r: float, who: String, low: float, o_ := {}) -> void:
+		Dolls.bust(self, who, p, r, {"face": -1.0, "turn": 20.0, "clip": Rect2(p + Vector2(-200, -200), Vector2(400, 200 + low - p.y))}.merged(o_))
 
-	func _norb(p: Vector2, s: float, open: float) -> void:
-		draw_circle(p, 46 * s, Color("e8c4a0").lerp(Color("e87a5a"), open * 0.6))
-		draw_circle(p + Vector2(0, 22) * s, 40 * s, Color("6a4a30"))
-		draw_circle(p + Vector2(0, 8) * s, 32 * s, Color("e8c4a0").lerp(Color("e87a5a"), open * 0.6))
-		draw_rect(Rect2(p + Vector2(-58, -36) * s, Vector2(116, 9) * s), Color("3a3430"))
-		draw_rect(Rect2(p + Vector2(-36, -66) * s, Vector2(72, 32) * s), Color("3a3430"))
-		draw_rect(Rect2(p + Vector2(-36, -44) * s, Vector2(72, 7) * s), Color("8a3a30"))
-		for x: float in [-15.0, 15.0]:
-			draw_circle(p + Vector2(x, -8) * s, (7 + open * 4) * s, Color.WHITE)
-			draw_circle(p + Vector2(x, -8) * s, 3 * s, INK)
-		draw_set_transform(p + Vector2(0, 24) * s, 0.0, Vector2(1.0, 0.25 + open * 1.1))
-		draw_circle(Vector2.ZERO, 14 * s, Color("5a1a1a"))
-		draw_set_transform(Vector2.ZERO)
+	func _norb(p: Vector2, s: float, open: float, low: float) -> void:
+		Dolls.bust(self, Dolls.him_flushed(Color("e87a5a"), open * 0.6), p, 42 * s, {"lids": 1.0, "gape": open * 1.6, "slot": s, "clip": Rect2(p + Vector2(-110, -130) * s, Vector2(220 * s, 130 * s + low - p.y))})
 
 	func _draw() -> void:
 		frame(o.title, "Hold %s: scream     let go: breathe in     %d of %d" % [Controls.key("use"), mini(shot, o.shots.size()), o.shots.size()])
@@ -257,21 +236,13 @@ class Scream extends Turns.Desk:
 		for i in 15: draw_rect(Rect2(room.position + Vector2(i * 58, 0), Vector2(27, 264)), Color("32263f"))
 		draw_rect(Rect2(room.position + Vector2(0, 264), Vector2(848, 112)), Color("1c1626"))
 		var n := room.position + Vector2(192, 170) + (Vector2(sin(t * 61.0), cos(t * 47.0)) * 3.0 if loud else Vector2.ZERO)
-		draw_rect(Rect2(n + Vector2(-54, 40), Vector2(108, 60)), Color("8a6a9a"))
-		_norb(n, 1.0, 1.0 if loud else 0.0)
+		_norb(n, 1.0, 1.0 if loud else 0.0, room.position.y + 272)
 		if loud: block(Rect2(room.position + Vector2(28, 16), Vector2(330, 60)), "A" + "A".repeat(int((1.0 - air) * 8)) + "GH", 44, UI.AMBER, Kit.bold, true)
 		var a := room.position + Vector2(600, 150)
 		var red := surprise() and clock > when() - 1.1 and shown <= 0.0 and not done
-		_alien(a, 0.95, Color("8ac0a8"), fmod(t, 3.7) < 0.12, [-13.0, 13.0]) # Gleeb, in a straw hat
-		draw_rect(Rect2(a + Vector2(-46, -24), Vector2(92, 7)), Color("d8b868"))
-		draw_rect(Rect2(a + Vector2(-25, -46), Vector2(50, 24)), Color("d8b868"))
-		draw_rect(Rect2(a + Vector2(-25, -29), Vector2(50, 6)), Color("ff8a4a"))
-		var b := a + Vector2(122, -8) # Sploosh, in a wig
-		for x: float in [-26.0, -13.0, 0.0, 13.0, 26.0]: draw_circle(b + Vector2(x, -30 + absf(x) * 0.5), 17, Color("6a4030"))
-		_alien(b, 1.05, Color("c898c8"), fmod(t, 2.9) < 0.12, [-19.0, 0.0, 19.0])
-		for x: float in [-22.0, -8.0, 8.0, 22.0]: draw_circle(b + Vector2(x, -32 + absf(x) * 0.3), 11, Color("7a4c38"))
-		var k := a + Vector2(-64, 58 - (14 if red else 0)) # the camera
-		draw_line(a + Vector2(-14, 62), k + Vector2(30, 14), Color("5f9480"), 9) # he's holding it
+		var k := a + Vector2(-74, 58 - (14 if red else 0)) # the camera
+		_alien(a + Vector2(130, -14), 29.0, "Sploosh", room.position.y + 272)
+		_alien(a, 32.0, "Gleeb", room.position.y + 272, {"left": k + Vector2(26, 14)})
 		draw_rect(Rect2(k + Vector2(-34, -20), Vector2(68, 42)), Color("1a1c20"))
 		draw_rect(Rect2(k + Vector2(-34, -20), Vector2(68, 42)), Color("6a6e78"), false, 2)
 		draw_circle(k, 15, Color("3a4a5a"))
@@ -288,7 +259,8 @@ class Scream extends Turns.Desk:
 			paper(p, PAPER if i < got.size() else Color(PAPER, 0.18))
 			if i >= got.size(): continue
 			draw_rect(Rect2(p.position + Vector2(5, 5), Vector2(56, 52)), Color("4a5a7a"))
-			_norb(p.position + Vector2(33, 36), 0.38, 1.0 if got[i] else 0.0)
+			_norb(p.position + Vector2(33, 36), 0.38, 1.0 if got[i] else 0.0, p.position.y + 57)
+		if said != "" and not done: draw_rect(Rect2(room.position + Vector2(392, 230), Vector2(446, 54)), Color(0.08, 0.06, 0.1, 0.78))
 		if said != "": block(Rect2(room.position + Vector2(28, 318 if not done else 306), Vector2(356, 54)) if done else Rect2(room.position + Vector2(400, 230), Vector2(430, 54)), said, 23, PAPER if good else UI.AMBER, Kit.hand, true)
 		if flash > 0.0: draw_rect(room, Color(1, 1, 1, flash * (0.7 if Settings.jolts else 0.12)))
 
@@ -379,20 +351,7 @@ class Stroll extends Turns.Desk:
 		draw_string(Kit.bold, p + Vector2(-5, -31), "4", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 
 	func _man(p: Vector2) -> void:
-		var bob := absf(sin(t * 9.0)) * 4.0 if quick > 8.0 else 0.0
-		p.y -= bob
-		for x: float in [-10.0, 10.0]: draw_line(p + Vector2(x, -30), p + Vector2(x + sin(t * 9.0 + x) * 10.0 * float(quick > 8.0), bob), Color("4a4440"), 9)
-		draw_set_transform(p + Vector2(0, -68), 0.0, Vector2(0.85, 1.15))
-		draw_circle(Vector2.ZERO, 42, Color("8a7a5a"))
-		draw_set_transform(Vector2.ZERO)
-		var h := p + Vector2(4, -128)
-		draw_circle(h, 24, Color("e8c4a0"))
-		draw_circle(h + Vector2(4, 12), 18, Color("6a4a30"))
-		draw_circle(h + Vector2(10, -2), 4, Color.WHITE)
-		draw_circle(h + Vector2(11, -1), 2, INK)
-		draw_rect(Rect2(h + Vector2(-30, -20), Vector2(60, 5)), Color("3a3430"))
-		draw_rect(Rect2(h + Vector2(-19, -37), Vector2(38, 18)), Color("3a3430"))
-		draw_rect(Rect2(h + Vector2(-19, -24), Vector2(38, 4)), Color("8a3a30"))
+		Dolls.draw(self, "Norb", p, 1.15, {"face": 1.0, "turn": 60.0, "walk": 2.2 if quick > 8.0 else 0.0})
 
 	func _draw() -> void:
 		frame(o.title, "Hold %s: walk a bit faster     let go: slow down     %d of %d" % [Controls.key("use"), at_, o.says.size()])

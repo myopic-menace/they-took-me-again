@@ -17,9 +17,7 @@ static func human(m: Mini, c: Vector2, k: float, doing := -1, heads := 0.0) -> v
 	for sx: float in [-1.0, 1.0]: m.draw_rect(Rect2(sx * 84 - 17, 44, 34, 38), Color("1c1c22"))
 	if heads > 0.0: # who's in it
 		for i in 2:
-			m.draw_circle(Vector2(-34 + i * 68, -108 + 44.0 * (1.0 - heads)), 21, Color("e6b498") if i == 0 else Color("98b8a4"))
-			m.draw_arc(Vector2(-34 + i * 68, -112 + 44.0 * (1.0 - heads)), 21, PI, TAU, 14, Color("a8a29c") if i == 0 else Color("e8c070"), 11)
-		for i in 4: m.draw_circle(Vector2(-34, -108 + 44.0 * (1.0 - heads)) + Vector2.from_angle(PI + 0.3 + i * 0.85) * 25.0, 6.5, Color("e88aa8") if i % 2 else Color("8ac0d8")) # Mom's curlers
+			Dolls.bust(m, ["Mom", "Glorna"][i], Vector2(-34 + i * 68, -108 + 44.0 * (1.0 - heads)), 19.0)
 	m.draw_colored_polygon([Vector2(-70, -84), Vector2(70, -84), Vector2(92, -18), Vector2(-92, -18)], skin.lightened(0.06))
 	m.draw_colored_polygon([Vector2(-61, -76), Vector2(61, -76), Vector2(79, -22), Vector2(-79, -22)], Color("26333c"))
 	m.draw_line(Vector2(0, -75), Vector2(0, -62), Color("8a8e98"), 2)
@@ -248,18 +246,13 @@ class Easy extends Mini:
 		for i in 8: # everybody's come out to look. With nets, in case
 			var p := r.position + Vector2(52 + i * 105, 168)
 			if i in [3, 4]: continue
-			draw_circle(p + Vector2(0, -20 + sin(t * 3.0 + i) * 2.0), 19, Color(["8ab0a0", "b890b8", "c8a870", "7a9ac4"][i % 4]).darkened(0.25))
-			draw_rect(Rect2(p + Vector2(-17, -8), Vector2(34, 30)), Color(["8ab0a0", "b890b8", "c8a870", "7a9ac4"][i % 4]).darkened(0.4))
-			for k in 1 + i % 3: draw_circle(p + Vector2(-6 * (i % 3) + k * 12, -23), 4, Color("101018"))
 			var up := Vector2(16, 6 - 50.0 * nets)
+			Dolls.bust(self, Cast.look(["Vleem 3", "Vleem", "Vleem 2"][i % 3]).merged({"skin": ["8ab0a0", "b890b8", "c8a870", "7a9ac4"][i % 4]}, true), p + Vector2(0, -12 + sin(t * 3.0 + i) * 2.0), 15.0, {"right": p + up, "tint": Color(0.78, 0.76, 0.84), "clip": Rect2(r.position, Vector2(840, 190))})
 			draw_line(p + Vector2(16, 14), p + up, Color("c8b088"), 4)
 			draw_arc(p + up + Vector2(0, -13), 13, 0, TAU, 16, Color("c8b088"), 3)
 		EscapedGames.human(self, r.position + Vector2(470, 178), 0.95, did if show_ > 0.0 and not ended else -1)
 		var h := r.position + Vector2(270, 190 + sin(t * 5.0) * 2.0) # him, out in front, with his hand up
-		CoverGames.hump(self, h + Vector2(0, 42), 34, r.end.y - 6, Color("2b2a30"))
-		draw_circle(h + Vector2(0, -8), 19, Color("6a4a2c")); draw_circle(h + Vector2(0, -14), 17, Color("ecc4aa"))
-		draw_rect(Rect2(h + Vector2(-27, -30), Vector2(54, 5)), Color("26242c")); draw_rect(Rect2(h + Vector2(-16, -46), Vector2(32, 17)), Color("26242c"))
-		draw_line(h + Vector2(26, 26), h + Vector2(66, 0), Color("2b2a30"), 13); draw_circle(h + Vector2(70, -3), 9, Color("ecc4aa"))
+		Dolls.bust(self, "Norb", h + Vector2(0, -8), 18.0, {"face": 1.0, "right": h + Vector2(70, -3), "clip": Rect2(r.position, Vector2(840, 256))})
 		if ended or show_ <= 0.0 or n < TURNS:
 			middle(area.position + Vector2(440, 356), said if said != "" else WANT[order[n]][0], 25, (UI.GREEN if right_ or ended else Color("ff8a6a")) if said != "" else UI.TEXT, Kit.bold)
 		if show_ <= 0.0 and not ended: bar(area.position + Vector2(320, 370), 240, clampf(left / wait_(), 0.0, 1.0), UI.AMBER)

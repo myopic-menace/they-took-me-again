@@ -1110,13 +1110,7 @@ class Balance extends Mini:
 			for s: float in [-1.0, 1.0]: draw_line(Vector2(s * 180, 40), Vector2(s * 90, -240), Color("d8c8a0"), 4.0)
 		else: draw_rect(Rect2(-36, 86, 72, box.end.y - c.y - 86), Color("8a6440"))
 		draw_set_transform(c + Vector2(0, 86 if not up else 40), a)
-		draw_colored_polygon(PackedVector2Array([Vector2(-34, 0), Vector2(34, 0), Vector2(28, -92), Vector2(-28, -92)]), Color("2b2a30"))
-		draw_line(Vector2(-26, -74), Vector2(-96, -74 - a * 60 + sin(t * 9) * 5), Color("2b2a30"), 15.0)
-		draw_line(Vector2(26, -74), Vector2(96, -74 + a * 60 - sin(t * 9) * 5), Color("2b2a30"), 15.0)
-		draw_circle(Vector2(0, -112), 27, Color("ecc4aa"))
-		draw_arc(Vector2(0, -108), 24, 0.3, PI - 0.3, 16, Color("8a5a34"), 9.0)
-		for s: float in [-1.0, 1.0]: draw_circle(Vector2(s * 10, -114), 7, Color.WHITE); draw_circle(Vector2(s * 10 + lean * 4, -113), 3, Color("20202a"))
-		if not Worn.on(self, Vector2(0, -130), 88): draw_rect(Rect2(-44, -138, 88, 8), Color("1c1a20")); draw_rect(Rect2(-26, -160, 52, 24), Color("1c1a20"))
+		Dolls.draw(self, "Norb", Vector2.ZERO, 1.05, {"walk": 0.0, "left": Vector2(-90, -74 - a * 60 + sin(t * 9) * 5), "right": Vector2(90, -74 + a * 60 - sin(t * 9) * 5), "gape": 0.8 if oops > 0.0 else 0.0})
 		draw_set_transform(Vector2.ZERO)
 		bar(area.position + Vector2(240, 76), 400, way / float(o.far), UI.GREEN)
 		var l: Array = o.lines
@@ -1248,14 +1242,8 @@ class Nod extends Mini:
 			var speaking: bool = ["The Chair", "Joan", "", "Roger", "The Intern"][i] == WHO[n] and not judged
 			var bob := sin(t * 3.0 + i) * 3.0 if judged else (absf(sin(t * 12.0)) * 4.0 if speaking else 0.0)
 			if i == 2: bob = tip * 16.0
-			draw_rect(Rect2(p + Vector2(-34, 24), Vector2(68, 30)), [Color("8a6440"), Color("c8883a"), Color("2b2a30"), Color("c8b070"), Color("e8e0d0")][i])
-			draw_circle(p + Vector2(0, bob), 28, [Color("d8b494"), Color("e6b498"), Color("ecc4aa"), Color("a87450"), Color("ecc4aa")][i])
-			for s: float in [-1.0, 1.0]: draw_circle(p + Vector2(s * 9, -3 + bob), 3.5, Color("20202a"))
-			draw_arc(p + Vector2(0, 8 + bob), 8, 0.2, PI - 0.2, 10, Color("5a3a2a"), 3.0)
-			if i == 2:
-				if not Worn.on(self, p + Vector2(0, -21 + bob), 84): draw_rect(Rect2(p + Vector2(-42, -28 + bob), Vector2(84, 7)), Color("1c1a20")); draw_rect(Rect2(p + Vector2(-24, -48 + bob), Vector2(48, 22)), Color("1c1a20"))
-				draw_rect(Rect2(p + Vector2(-12, 34), Vector2(24, 16)), Color("e8e0c8"))
-			else: draw_arc(p + Vector2(0, -2 + bob), 27, PI, TAU, 14, [Color("8a7a5e"), Color("c89a5a"), Color.BLACK, Color("2a2422"), Color("c8c4bc")][i], 9.0)
+			Dolls.bust(self, ["The Chair, 1978", "Joan, minutes", "Norb", "Roger", "The Intern"][i], p + Vector2(0, bob - 14), 27.0, {"nod": tip * 0.5 if i == 2 else 0.0, "talk": speaking, "clip": Rect2(area.position + Vector2(24, 62), Vector2(832, 244))})
+			if i == 2: draw_rect(Rect2(p + Vector2(-12, 34), Vector2(24, 16)), Color("e8e0c8"))
 		middle(Vector2(c.x, area.position.y + 110), WHO[n] + ":", 21, Color("4a3a24"))
 		middle(Vector2(c.x, area.position.y + 150), "\"%s\"" % LINES[n][0], 32, Color("1c1a20"), Kit.bold)
 		if not judged: bar(area.position + Vector2(240, 174), 400, 1.0 - clock / long(), UI.AMBER)

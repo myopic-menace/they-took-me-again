@@ -528,19 +528,9 @@ class Comment extends Mini:
 		elif hush_ > 1.4: ConGames.bubble(self, a + Vector2(440, 356), OTHERS[int(t / 5.0) % 3], UI.AMBER, 20)
 
 	func _quill(at: Vector2) -> void:
-		var skin := Color("7a5038")
 		var up := eye * 16.0
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-46, 0), at + Vector2(-36, -52), at + Vector2(36, -52), at + Vector2(46, 0)]), Color("6a7a4a"))
 		var h := at + Vector2(0, -78 - up * 0.5)
-		draw_circle(h + Vector2(0, -4), 37, Color("1c1818")); draw_rect(Rect2(h + Vector2(-37, 0), Vector2(74, 34)), Color("1c1818"))
-		draw_circle(h + Vector2(0, 12 - up * 0.5), 30, skin)
-		for z: float in [-1.0, 1.0]:
-			var e := h + Vector2(z * 13, 18 - up)
-			draw_circle(e, 9.5, Color("f4f0e4") if eye > 0.25 else skin.darkened(0.12))
-			if eye > 0.25: draw_circle(e + Vector2(0, 5 - eye * 5), 4.5, Color("1c1818"))
-			else: draw_line(e + Vector2(-7, 2), e + Vector2(7, 2), Color("1c1818"), 2.5)
-			draw_arc(e, 11, 0, TAU, 18, Color("a83a32"), 3)
-		draw_line(h + Vector2(-8, 34 - up * 0.6), h + Vector2(8, 34 - up * 0.6), Color("4a2a20"), 3)
+		Dolls.bust(self, "Ms. Quill", h + Vector2(0, 8), 29.0, {"lids": eye, "nod": 0.55 * (1.0 - eye), "clip": Rect2(at + Vector2(-90, -200), Vector2(180, 200))})
 		if state == 1: middle(h + Vector2(66, -10), "?", 34, UI.AMBER, Kit.title)
 		if state == 2: middle(h + Vector2(66, -10), "!", 44, RED, Kit.title)
 
@@ -987,11 +977,9 @@ class Costume extends Mini:
 			2:
 				for z: float in [-1.0, 1.0]: m.draw_colored_polygon(PackedVector2Array([Vector2(z * 14, -74), Vector2(z * 62, -112), Vector2(z * 68, -62), Vector2(z * 48, -34), Vector2(z * 16, -42)]), HUE.brown)
 			3: m.draw_colored_polygon(PackedVector2Array([Vector2(-26, -88), Vector2(26, -88), Vector2(48, -4), Vector2(-48, -4)]), HUE.green.darkened(0.12))
-		for z: float in [-1.0, 1.0]:
-			m.draw_line(Vector2(z * 12, -6), Vector2(z * 11, -40), SKIN, 14)
-			m.draw_rect(Rect2(z * 12 - 9, -14, 18, 12), Color("e8e4d8"))
 		var c: Color = HUE[THINGS[1][p[1]][1]]
-		m.draw_colored_polygon(PackedVector2Array([Vector2(-32, -28), Vector2(-25, -90), Vector2(25, -90), Vector2(32, -28)]), c)
+		var arms := {"up": [Vector2(-38, -140), Vector2(38, -140)], "down": [Vector2(-34, -34), Vector2(34, -34)], "left": [Vector2(-66, -86), Vector2(-14, -112)], "right": [Vector2(14, -112), Vector2(66, -86)]}.get(pose, [Vector2(-37, -46), Vector2(38, -60)]) as Array
+		Dolls.draw(m, {"skin": SKIN.to_html(false), "hair": HAIR.to_html(false), "beard": "full", "hair_style": "long", "glasses": "2a2a2a", "top": c.to_html(false), "legs": c.darkened(0.12).to_html(false), "shoes": "e8e4d8", "belly": 0.35}, Vector2.ZERO, 1.0, {"walk": 0.0, "left": arms[0], "right": arms[1]})
 		match int(p[1]):
 			0:
 				for i in 6: m.draw_line(Vector2(-26 + i * 9, -86 + (i % 2) * 8), Vector2(-20 + i * 8, -34 - (i % 3) * 7), Color("f4f8ff"), 2)
@@ -999,21 +987,13 @@ class Costume extends Mini:
 				for y: float in [-74.0, -48.0]: m.draw_rect(Rect2(-29, y, 58, 7), Color("f0f0a0"))
 			2: m.draw_rect(Rect2(-22, -84, 44, 24), c.lightened(0.2)); m.draw_rect(Rect2(-25, -56, 50, 24), c.lightened(0.12)); m.draw_circle(Vector2(0, -72), 9, Color("c83a32"))
 			3: m.draw_line(Vector2(0, -90), Vector2(0, -28), c.darkened(0.3), 3); m.draw_rect(Rect2(-29, -58, 58, 7), c.darkened(0.25))
-		var arms := {"up": [Vector2(-38, -140), Vector2(38, -140)], "down": [Vector2(-34, -34), Vector2(34, -34)], "left": [Vector2(-66, -86), Vector2(-14, -112)], "right": [Vector2(14, -112), Vector2(66, -86)]}.get(pose, [Vector2(-37, -46), Vector2(38, -60)]) as Array
-		for i in 2:
-			m.draw_line(Vector2(-22 + i * 44, -82), arms[i], c.darkened(0.14), 10)
-			m.draw_circle(arms[i], 6.5, SKIN)
 		var h: Vector2 = arms[1]
 		match int(p[2]):
 			0: m.draw_line(h, h + Vector2(16, -8), HUE.silver, 8); m.draw_colored_polygon(PackedVector2Array([h + Vector2(16, -13), h + Vector2(54, -40), h + Vector2(58, 0), h + Vector2(20, -3)]), Color(1, 1, 0.7, 0.35))
 			1: m.draw_colored_polygon(PackedVector2Array([h + Vector2(-4, 8), h + Vector2(8, -34), h + Vector2(13, 5)]), HUE.orange); m.draw_line(h + Vector2(8, 6), h + Vector2(5, 18), HUE.green, 5)
 			2: m.draw_line(h + Vector2(-3, 14), h + Vector2(14, -56), HUE.brown, 10)
 			3: m.draw_line(h + Vector2(-4, 14), h + Vector2(18, -66), HUE.green, 11)
-		m.draw_circle(Vector2(0, -109), 22, SKIN)
-		m.draw_arc(Vector2(0, -104), 19, 0.25, PI - 0.25, 14, HAIR, 8)
-		for z: float in [-8.0, 8.0]:
-			m.draw_arc(Vector2(z, -110), 6.5, 0, TAU, 12, Color("20202a"), 2.5)
-			m.draw_circle(Vector2(z, -110), 2.4, Color("1c1a1c"))
+		m.draw_set_transform(at + lift * k * 0.5 + Vector2(0, -7 * k).rotated(tip), tip, Vector2(k, k))
 		match int(p[0]):
 			0:
 				m.draw_colored_polygon(PackedVector2Array([Vector2(-27, -122), Vector2(-20, -146), Vector2(20, -146), Vector2(27, -122)]), HUE.silver)

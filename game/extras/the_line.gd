@@ -190,33 +190,9 @@ class Shuffle extends Turns.Desk:
 		draw_line(p + Vector2(-22, -42), p + Vector2(-30, -39), Color("3a3a40"), 4)
 		for d: float in [-4.0, 5.0]: draw_line(p + Vector2(d, -9), p + Vector2(d, 0), Color("e07a5a"), 3)
 
-	## Nobody's got a painting this small, so they're cut out of paper, from how they look in town.
 	func _one(who: String, p: Vector2, i: int) -> void:
-		var q: Dictionary = {"skin": "e8bc9c", "hair": "5a4030", "beard": "full", "top": "8a7a5a", "glasses": "2a2a2a", "hair_style": "long"} if who == "Norb" else Uptown.LOOKS[who]
-		var skin := Color(q.skin)
-		var hair := Color(q.hair)
-		for d: float in [-14.0, 14.0]: draw_line(p + Vector2(d, -52), p + Vector2(d, 0), Color(q.get("legs", "4a4a58")), 17)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-32, -46), p + Vector2(-26, -138), p + Vector2(26, -138), p + Vector2(32, -46)]), Color(q.get("top", q.get("dress", "8a7a5a"))))
-		if q.has("apron"): draw_rect(Rect2(p + Vector2(-27, -112), Vector2(30, 62)), Color(q.apron))
-		draw_line(p + Vector2(6, -128), p + Vector2(2, -78), Color(q.get("top", q.get("dress", "8a7a5a"))).darkened(0.18), 13)
-		draw_circle(p + Vector2(1, -74), 7, skin)
+		Dolls.draw(self, who if who == "Norb" else Uptown.LOOKS[who], p, 1.35, {"face": -1.0})
 		if i == 0: _bird(p + Vector2(-22, 4))
-		var h := p + Vector2(0, -166)
-		if q.get("hair_style", "") == "long": draw_rect(Rect2(h + Vector2(-2, -14), Vector2(29, 44)), hair)
-		draw_circle(h + Vector2(3, -5), 30, hair)
-		draw_circle(h + Vector2(-4, 1), 27, skin)
-		if q.get("beard", "") == "full": draw_colored_polygon(PackedVector2Array([h + Vector2(-31, 6), h + Vector2(22, 4), h + Vector2(8, 34), h + Vector2(-18, 40)]), hair)
-		if q.get("beard", "") == "tache": draw_rect(Rect2(h + Vector2(-28, 9), Vector2(21, 7)), hair)
-		if q.get("hair_style", "") == "curlers": for k in 4: draw_circle(h + Vector2(-20 + k * 16, -28 + absf(k - 1.5) * 5), 10, hair.lightened(0.15))
-		draw_circle(h + Vector2(-18, -2), 3.2, INK)
-		if q.has("glasses"):
-			draw_arc(h + Vector2(-18, -2), 9, 0, TAU, 18, Color(q.glasses), 3)
-			draw_line(h + Vector2(-9, -3), h + Vector2(14, -5), Color(q.glasses), 3)
-		if q.has("tie"): draw_rect(Rect2(p + Vector2(-27, -132), Vector2(9, 34)), Color(q.tie))
-		var c := Color("4a4038") if who == "Norb" else Color("d8b868")
-		if who == "Norb" or q.get("hat", "") == "straw":
-			draw_rect(Rect2(h + Vector2(-24, -46), Vector2(50, 27)), c)
-			draw_rect(Rect2(h + Vector2(-42, -22), Vector2(84, 8)), c.darkened(0.15))
 
 
 # ================================================================ the rest of the sign

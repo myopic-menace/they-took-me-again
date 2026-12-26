@@ -591,13 +591,8 @@ class Bland extends Mini:
 		draw_rect(r, Color("3a3428"))
 		for i in 9: draw_rect(Rect2(r.position + Vector2(i * 96, 0), Vector2(48, 420)), Color("40392c"))
 		var p := r.position + Vector2(420, 222) # his whole head, side on, with what's in it
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-176, 198), p + Vector2(-150, 112), p + Vector2(-90, 76), p + Vector2(90, 76), p + Vector2(150, 112), p + Vector2(176, 198)]), Color("2b2a30")); draw_circle(p, 150, Color("ecc4aa")); draw_circle(p + Vector2(0, 102), 94, Color("6a4a2c")); draw_circle(p + Vector2(0, 62), 100, Color("ecc4aa"))
-		draw_rect(Rect2(p + Vector2(-226, -148), Vector2(452, 26)), Color("2a2830")); draw_rect(Rect2(p + Vector2(-118, -222), Vector2(236, 78)), Color("2a2830"))
-		for sx: float in [-1.0, 1.0]:
-			draw_circle(p + Vector2(sx * 62, -34), 42, Color("20202a")); draw_circle(p + Vector2(sx * 62, -34), 36, Color.WHITE); draw_circle(p + Vector2(sx * 62, -30 + (y - 0.5) * 22), 11, Color.BLACK)
-		var wide := 1.0 if said > 0.0 else 0.0
-		var m := p + Vector2(0, 74)
-		draw_circle(m, 20 + 22 * wide, Color("5a1a20")); draw_circle(m + Vector2(0, 8 + 6 * wide), 11 + 8 * wide, Color("d86a6a"))
+		var m := p + Vector2(0, 82)
+		Dolls.bust(self, "Norb", p, 128.0, {"gaze": Vector2(0, (y - 0.5) * 0.16), "gape": 1.0 if said > 0.0 else 0.25, "clip": r})
 		if gulp <= 0.25 and not ended: # it's on its way
 			var at := (p + Vector2(0, -138)).lerp(m, smoothstep(0.0, 1.0, y))
 			var px := int(lerpf(24, 40, y))

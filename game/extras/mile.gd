@@ -155,23 +155,8 @@ class Belt extends Mini:
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * steps / FAR, 12)), UI.GREEN)
 		if said_t > 0.0: middle(Vector2(c.x, area.end.y - 62), said, 23, UI.AMBER)
 
-	func _him(p: Vector2) -> void: # from the side: a coat, a hat, a beard and two sandals
-		var sway := sin(t * 5.0) * 2.0
-		for i in 2:
-			var k := sin(hop * PI) * (1.0 if i == foot else -1.0) * 26.0
-			draw_line(p + Vector2(0, -52), p + Vector2(k, -4), Color("8a8272"), 13.0)
-			draw_rect(Rect2(p + Vector2(k - 9, -8), Vector2(30, 8)), Color("7a5436"))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-30, -146), p + Vector2(26, -146), p + Vector2(40, -40), p + Vector2(-46 + sway, -36)]), Color("2c2c34"))
-		draw_circle(p + Vector2(4, -168), 24, Color("7a4a2a")) # hair, then the face in front of it
-		draw_circle(p + Vector2(9, -166), 22, Color("e8b89a"))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -160), p + Vector2(31, -159), p + Vector2(34, -146), p + Vector2(24, -134), p + Vector2(8, -138)]), Color("a8683a"))
-		draw_circle(p + Vector2(32, -166), 5, Color("e8b89a"))
-		draw_rect(Rect2(p + Vector2(-28, -190), Vector2(72, 6)), Color("26262c"))
-		draw_rect(Rect2(p + Vector2(-16, -212), Vector2(42, 22)), Color("26262c"))
-		draw_rect(Rect2(p + Vector2(-16, -197), Vector2(42, 6)), Color("b83a4a"))
-		draw_rect(Rect2(p + Vector2(15, -178), Vector2(15, 11)), Color("1c1c22"), false, 2.5)
-		draw_line(p + Vector2(15, -174), p + Vector2(-4, -175), Color("1c1c22"), 2.5)
-		draw_line(p + Vector2(4, -128), p + Vector2(34 + sin(t * 10.0) * 5.0, -100), Color("22222a"), 13.0)
+	func _him(p: Vector2) -> void: # from the side
+		Dolls.draw(self, "Norb", p, 1.5, {"face": 1.0, "turn": 68.0, "walk": 1.5})
 
 
 static func play(_w: String) -> Mini:
