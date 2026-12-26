@@ -587,7 +587,15 @@ static func play(which: String) -> Mini:
 
 
 ## His head, side on, for the small games. `turn` 1 looks right, -1 looks left.
-static func head(c: CanvasItem, at: Vector2, k: float, way: float, open: float) -> void:
+static func head(c: CanvasItem, at: Vector2, k: float, way: float, open: float, clip := Rect2()) -> void:
+	var gape := snappedf(open, 0.25)
+	Solid.stand(c, "goose %.2f %d" % [gape, int(way)], at, k, _head.bind(way, gape), {"size": Vector2(210, 260), "low": 120.0, "yaw": 14.0 * way, "clip": clip})
+
+
+static func _head(c: Solid, way: float, open: float) -> void:
+	var at := Vector2.ZERO
+	var k := 1.0
+	c.deep = 40.0
 	var w := Color("f4f0e6")
 	c.draw_line(at + Vector2(-26 * way, 150) * k, at + Vector2(-6 * way, 10) * k, w, 46 * k)
 	c.draw_circle(at, 34 * k, w)
@@ -684,7 +692,7 @@ class Press extends Mini:
 			var hop := absf(sin(t * 9.0 + i)) * 9.0 if said >= 0 and said != 3 else 0.0
 			Dolls.draw(self, ["Wanda", "Gus", "Mrs. Hendershot", "Kiran", "Ms. Quill", "Hank", "Dot"][i], c + Vector2(0, 88 - hop), 0.92, {"face": -1.0, "walk": 0.0, "pose": "cheer" if said >= 0 and said != 3 else "stand"})
 			if i % 3 == 0: draw_circle(c + Vector2(-26, 30 - hop), 6, Color("1a1a1e"))
-		Flock.head(self, r.position + Vector2(130, 130), 1.35, 1.0, 1.0 if said in [0, 1, 2] and wait > 2.3 else 0.0)
+		Flock.head(self, r.position + Vector2(130, 130), 1.35, 1.0, 1.0 if said in [0, 1, 2] and wait > 2.3 else 0.0, r)
 		stand.show(self, r.position + Vector2(20, 170))
 		var q: Array = Q[at_]
 		draw_rect(Rect2(r.position + Vector2(290, 18), Vector2(534, 118)), Color(0.05, 0.06, 0.07, 0.88))
@@ -775,8 +783,7 @@ class Budget extends Mini:
 	func _draw() -> void:
 		frame("THE TOWN BUDGET", "Left: BITE it, if it's bad.        Right: Sit on it, if it's good.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("4a3222"))
-		for i in 7: draw_line(r.position + Vector2(0, 30 + i * 60), r.position + Vector2(840, 26 + i * 60), Color("3e2a1c"), 3)
+		Solid.table(self, r, Color("6e4a34"))
 		for i in mini(5, P.size() - n - 1): draw_rect(Rect2(r.position + Vector2(612 + i * 3, 34 - i * 5), Vector2(170, 60)), Color("d8d0b8").darkened(0.05 * i))
 		var q: Array = P[n]
 		var c := r.position + Vector2(420 + x * 185, 205)
@@ -790,7 +797,7 @@ class Budget extends Mini:
 		draw_multiline_string(Kit.ui, paper.position + Vector2(24, 136), q[1], HORIZONTAL_ALIGNMENT_LEFT, 412, 21, 4, Color("4a4438"))
 		if state == 1:
 			if did == -1:
-				for i in 6: draw_circle(paper.position + Vector2(0, 60 + i * 26) + Vector2(cos(i * 2.0) * 16, 0), 24, Color("4a3222"))
+				for i in 6: draw_circle(paper.position + Vector2(0, 60 + i * 26) + Vector2(cos(i * 2.0) * 16, 0), 24, Color("664530"))
 			elif did == 1:
 				draw_set_transform(paper.position + Vector2(330, 196), -0.2)
 				for i in 3: draw_line(Vector2(0, 34), Vector2(-30 + i * 30, -30), Color("a83238"), 11)
@@ -801,5 +808,5 @@ class Budget extends Mini:
 		else:
 			bar(r.position + Vector2(300, 366), 240, left, UI.GREEN if left > 0.35 else Color("ff7a5a"))
 		var bite := state == 1 and did == -1
-		Flock.head(self, r.position + Vector2(84 + (70 if bite else 0), 200 + sin(t * 2.0) * 4.0), 1.1, 1.0, absf(sin(t * 14.0)) if bite else 0.0)
+		Flock.head(self, r.position + Vector2(84 + (70 if bite else 0), 200 + sin(t * 2.0) * 4.0), 1.1, 1.0, absf(sin(t * 14.0)) if bite else 0.0, r)
 		text(r.position + Vector2(20, 408), "%d of %d" % [n + 1, P.size()], 19, Color("c8b89a"))

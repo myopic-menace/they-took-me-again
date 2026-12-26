@@ -395,27 +395,31 @@ class Winding extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	func _barrel(k: Solid) -> void:
+		k.disc(Vector2.ZERO, 134, Color("2a241c"))
+		for i in 24: k.draw_circle(Vector2.from_angle(i * TAU / 24.0) * 118, 6, Color("7a6440"))
+
+	func _key(k: Solid) -> void:
+		k.deep = 24.0
+		k._n = 8
+		for x: float in [-62.0, 62.0]: k.draw_arc(Vector2(x, 0), 31, 0, TAU, 24, Color("d0a848"), 19.0) # the two ears of it
+		k.draw_line(Vector2(-40, 0), Vector2(40, 0), Color("d0a848"), 26)
+		k.draw_circle(Vector2.ZERO, 30, Color("e0bc60"))
+		k.draw_rect(Rect2(-11, -11, 22, 22), Color("4a3a1c"))
+
 	func _draw() -> void:
 		frame("TWELVE TURNS. NOT THIRTEEN.", "%s: a turn. %s: that's twelve. %s: leave it" % [Controls.key("use"), Controls.key("next"), Controls.key("back")])
 		var c := area.position + Vector2(440, 246)
-		draw_rect(Rect2(c - Vector2(150, 150), Vector2(300, 300)), Color("7a6228"))
-		draw_rect(Rect2(c - Vector2(134, 134), Vector2(268, 268)), Color("1c1814"))
-		for i in 24: draw_circle(c + Vector2.from_angle(i * TAU / 24 + ang * 0.25) * 118, 5, Color("5a4a30"))
-		var d := Vector2.from_angle(ang)
-		var side := d.orthogonal()
-		for k: float in [-1.0, 1.0]: # the two ears of it
-			draw_circle(c + d * k * 62, 40, Color("d0a848"))
-			draw_circle(c + d * k * 62, 22, Color("1c1814"))
-		draw_line(c - d * 44, c + d * 44, Color("d0a848"), 26)
-		draw_circle(c, 30, Color("e0bc60"))
-		draw_colored_polygon(PackedVector2Array([c + (d + side) * 12, c + (d - side) * 12, c - (d + side) * 12, c - (d - side) * 12]), Color("4a3a1c"))
+		Solid.table(self, Rect2(c - Vector2(158, 158), Vector2(316, 316)), Color("8a7030"), 0, Color("c0983e"), 14.0)
+		Solid.turned(self, "barrel", c, ang * 0.25, 1.0, _barrel, Rect2(c - Vector2(150, 150), Vector2(300, 300)), {"size": Vector2(290, 290), "low": 140.0, "yaw": 0.0, "pitch": 0.0})
+		Solid.turned(self, "key", c, ang, 1.0, _key, Rect2(c - Vector2(150, 150), Vector2(300, 300)), {"size": Vector2(250, 250), "low": 120.0, "yaw": 0.0, "pitch": 0.0})
 		if shown:
 			for i in mini(n, SdKey.TURNS):
 				var a := area.position + Vector2(642 + (i % 5) * 20 + (i / 5) * 0, 190 + (i / 5) * 60)
 				draw_line(a, a + Vector2(3, 40), UI.AMBER, 5)
 			text(area.position + Vector2(640, 160), "On his cuff:", 19, UI.DIM)
 		text(area.position + Vector2(60, 452), "Ansel", 20, Color("a8d8b0"), Kit.bold)
-		text(area.position + Vector2(130, 452), says, fit(Kit.hand, says, 27, 700), UI.TEXT, Kit.hand)
+		text(area.position + Vector2(130, 452), says, mini(fit(Kit.hand, says, 27, 700), int(27.0 * 700.0 / maxf(700.0, Kit.hand.get_string_size(says, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x))), UI.TEXT, Kit.hand)
 
 
 # ================================================================ a test

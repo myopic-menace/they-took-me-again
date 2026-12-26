@@ -9,6 +9,10 @@ class Pose extends Turns.Desk:
 	## There's a drawing of him, and it isn't by him. rounds: [[title, [how he's leaning, his arm, his hat, his shoulders] (-1 to 1), what he says when it's right], ...]
 	const PARTS := ["LEANING", "THE ARM", "THE HAT", "THE SHOULDERS"]
 	const EACH := 24.0
+	var stage: Scenery
+	var man: Scenery
+	var parts := {}
+	var was := ""
 	var on := 0
 	var part := 0
 	var me := [0, 0, 0, 0]
@@ -71,10 +75,13 @@ class Pose extends Turns.Desk:
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: up and down to pick, left and right to move it     %d of %d" % [Controls.key("move"), on + 1, o.rounds.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("5a2430"))
-		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 62, 0), Vector2(26, 300)), Color("6c2c3a")) # a curtain
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(848, 76)), Color("8a6440"))
-		for i in 5: draw_line(r.position + Vector2(0, 314 + i * 15), r.position + Vector2(848, 314 + i * 15), Color("7a5636"), 2)
+		if stage == null:
+			stage = Scenery.new(self, r.size, 292, {"tilt": 16.0, "dim": 0.85})
+			stage.wall(Color("5a2430"), 15).ground(Color("9a7048"), 1)
+			for i in 29: stage.m.cyl(stage.wall_at(10 + i * 30, 298, 0.14), 0.21, 0.21, 4.4, Color("8a3446") if i % 2 else Color("782c3c"), 15)
+			stage.m.box(stage.wall_at(424, 14, 0.4), Vector3(12, 0.6, 0.1), Color("6c2836"), 15)
+			for i in 15: stage.m.cyl(stage.wall_at(i * 61, 40, 0.42), 0.4, 0.4, 0.12, Color("8a3446"), 15)
+		stage.show(self, r.position)
 		var pic := Rect2(area.position + Vector2(36, 72), Vector2(230, 340))
 		paper(pic, Color("f4eed8"))
 		block(Rect2(pic.position + Vector2(8, 8), Vector2(214, 26)), o.rounds[on][0], 22, Color("a82a24"), Kit.bold, true)
@@ -83,7 +90,9 @@ class Pose extends Turns.Desk:
 		draw_set_transform(area.position + Vector2(440, 392), 0.0, Vector2(1.0, 0.25))
 		draw_circle(Vector2.ZERO, 108, Color(1.0, 0.95, 0.75, 0.35))
 		draw_set_transform(Vector2.ZERO)
-		_him(area.position + Vector2(440, 388), show_, 1.3, false)
+		if man == null: _made()
+		_move()
+		man.stand(self, area.position + Vector2(440, 390), r)
 		if cards > 0.0 or done:
 			for i in 3:
 				var c := Rect2(area.position + Vector2(640 + i * 72, 130 + (i % 2) * 14), Vector2(62, 78))
@@ -100,6 +109,49 @@ class Pose extends Turns.Desk:
 		draw_rect(Rect2(area.position + Vector2(640, 336), Vector2(208, 12)), Color("3a1a22"))
 		draw_rect(Rect2(area.position + Vector2(640, 336), Vector2(208 * clampf(left / EACH, 0.0, 1.0), 12)), Color("f4d060"))
 		speaks(436)
+
+	## And the real one: a stand of parts that go which way they're told.
+	func _made() -> void:
+		var z := 1.3 / 75.0
+		var coat := Color("a08a62")
+		var all := Node3D.new()
+		var piece := func(on: Node3D, at: Vector2, build: Callable) -> Node3D:
+			var m := Kit.Mesher.new()
+			build.call(m)
+			var n := Node3D.new()
+			n.position = Vector3(at.x, at.y, 0) * z
+			n.add_child(Kit.show(m.done()))
+			on.add_child(n)
+			return n
+		piece.call(all, Vector2.ZERO, func(m: Kit.Mesher) -> void:
+			for s: float in [-1.0, 1.0]: m.bar(Vector3(11 * s, 78, 0) * z, Vector3(17 * s, 8, 0) * z, 8.5 * z, Color("3a3640")).soft(Vector3(21 * s, 5, 5) * z, Vector3(24, 11, 22) * z, 3 * z, Color("2a2420")))
+		parts.body = piece.call(all, Vector2(0, 74), func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3(0, -16, 0) * z, 33 * z, 25 * z, 52 * z, coat, 15, 0, 20).cyl(Vector3(0, 36, 0) * z, 25 * z, 27 * z, 42 * z, coat, 15, 0, 20).ball(Vector3(0, 78, 0) * z, Vector3(27, 13, 20) * z, coat, 15)
+			m.bar(Vector3(0, 84, 21) * z, Vector3(0, -12, 33) * z, 1.6 * z, coat.darkened(0.35)).cyl(Vector3(0, 32, 0) * z, 28 * z, 28 * z, 7 * z, Color("4a3828"), 0, 0, 20)
+			m.cyl(Vector3(0, 84, 0) * z, 9 * z, 9 * z, 14 * z, Color("e8bc9c")))
+		parts.left = piece.call(parts.body, Vector2(-26, 84), func(m: Kit.Mesher) -> void:
+			m.ball(Vector3.ZERO, Vector3.ONE * 11 * z, coat, 15).bar(Vector3.ZERO, Vector3(-24, -34, 4) * z, 9 * z, coat, 15).bar(Vector3(-24, -34, 4) * z, Vector3(-3, -62, 16) * z, 8 * z, coat, 15).ball(Vector3(-2, -64, 17) * z, Vector3.ONE * 8 * z, Color("e8bc9c")))
+		parts.right = piece.call(parts.body, Vector2(26, 84), func(m: Kit.Mesher) -> void:
+			m.ball(Vector3.ZERO, Vector3.ONE * 11 * z, coat, 15).bar(Vector3.ZERO, Vector3(56, 0, 6) * z, 9 * z, coat.lightened(0.06), 15).ball(Vector3(60, 0, 6) * z, Vector3.ONE * 8 * z, Color("e8bc9c")).bar(Vector3(60, 0, 6) * z, Vector3(78, 0, 6) * z, 3.4 * z, Color("e8bc9c")))
+		parts.head = piece.call(parts.body, Vector2(0, 111), func(m: Kit.Mesher) -> void:
+			m.ball(Vector3.ZERO, Vector3(21, 23, 21) * z, Color("e8bc9c")).ball(Vector3(0, -12, 5) * z, Vector3(18, 14, 18) * z, Color("5a4030")).ball(Vector3(0, -2, 21) * z, Vector3(5, 5, 6) * z, Color("dca888"))
+			for s: float in [-1.0, 1.0]:
+				m.ball(Vector3(8.5 * s, 4, 18) * z, Vector3(2.6, 3, 3) * z, Color("1c1a1e"))
+				for q in 12: m.bar(Vector3(8.5 * s + cos(q * TAU / 12.0) * 7, 4 + sin(q * TAU / 12.0) * 7, 21) * z, Vector3(8.5 * s + cos((q + 1.1) * TAU / 12.0) * 7, 4 + sin((q + 1.1) * TAU / 12.0) * 7, 21) * z, 1.3 * z, Color("2a2622")))
+		parts.hat = piece.call(parts.head, Vector2(0, 13), func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3.ZERO, 34 * z, 34 * z, 5 * z, Color("3a322c"), 15, 0, 26).cyl(Vector3(0, 4, 0) * z, 22 * z, 18 * z, 25 * z, Color("4a4038"), 15, 0, 22).cyl(Vector3(0, 5, 0) * z, 22.8 * z, 22.4 * z, 6 * z, Color("1e1a18"), 0, 0, 22))
+		man = Scenery.alone(self, all, Vector2(320, 350), {"tilt": 6.0})
+
+	func _move() -> void:
+		var now := "%.2f %.2f %.2f %.2f" % show_
+		if now == was: return
+		was = now
+		var lean: float = show_[0] * 0.24
+		parts.body.rotation.z = -lean
+		for s: String in ["left", "right"]: parts[s].position.y = (84.0 + show_[3] * 15.0) * 1.3 / 75.0
+		parts.right.rotation.z = lean - lerpf(1.25, -1.15, (show_[1] + 1.0) / 2.0)
+		parts.hat.rotation.z = -show_[2] * 0.42
+		man.again()
 
 	## at: between his feet. A drawing is only lines.
 	func _him(at: Vector2, q: Array, k: float, drawn: bool) -> void:

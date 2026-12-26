@@ -707,6 +707,8 @@ class Sink extends Desk:
 	## says: [[what they say, which paper shows it isn't so, or -1 if it's true, what they say to that], ...]
 	## no: [what they say to the wrong paper]. pic: "tree", for somebody who's in one. With no face and no pic, it's the phone
 	const TRUE := "That one's true. Let them have it."
+	var room: Scenery
+	var tree: Scenery
 	var pick := 0
 	var n := 0
 	var back := "" # what they said to it
@@ -721,28 +723,35 @@ class Sink extends Desk:
 
 	## Whoever it is, they've only rung up.
 	func _phone(r: Rect2) -> void:
-		draw_rect(r, Color("3a4a4c"))
-		var c := r.get_center() + Vector2(0, 26)
-		var hop := absf(sin(t * 22.0)) * 5.0 * float(back == "" and shown < 60.0)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-46, -34), c + Vector2(46, -34), c + Vector2(74, 48), c + Vector2(-74, 48)]), Color("a83028"))
-		draw_circle(c + Vector2(0, 8), 28, PAPER)
-		for i in 10: draw_circle(c + Vector2(0, 8) + Vector2.from_angle(i * TAU / 11.0 - 0.6) * 20, 4, INK)
-		draw_circle(c + Vector2(0, 8), 9, Color("a83028"))
-		draw_rect(Rect2(c + Vector2(-70, -62 - hop), Vector2(140, 20)), Color("8a2620"))
-		for x: float in [-1.0, 1.0]: draw_rect(Rect2(c + Vector2(x * 62 - 20, -58 - hop), Vector2(40, 30)), Color("8a2620"))
+		Solid.table(self, r, Color("4c6468"), 8)
+		var hop := roundi(absf(sin(t * 22.0)) * 2.0 * float(back == "" and shown < 60.0))
+		Solid.stand(self, "phone %d" % hop, r.get_center() + Vector2(0, 74), 1.0, _phone_.bind(hop * 2.5), {"size": Vector2(190, 160), "pitch": 14.0, "clip": r})
+
+	func _phone_(k: Solid, hop: float) -> void:
+		var c := Vector2(0, -48)
+		k.deep = 34.0
+		k.draw_colored_polygon(PackedVector2Array([c + Vector2(-46, -34), c + Vector2(46, -34), c + Vector2(74, 48), c + Vector2(-74, 48)]), Color("a83028"))
+		k.deep = 8.0
+		k.disc(c + Vector2(0, 8), 30, PAPER)
+		for i in 10: k.disc(c + Vector2(0, 8) + Vector2.from_angle(i * TAU / 11.0 - 0.6) * 21, 4.5, INK)
+		k.disc(c + Vector2(0, 8), 10, Color("a83028"))
+		k.deep = 30.0
+		k.draw_line(c + Vector2(-60, -54 - hop), c + Vector2(60, -54 - hop), Color("8a2620"), 20.0)
+		for x: float in [-62.0, 62.0]: k.draw_circle(c + Vector2(x, -46 - hop), 20, Color("8a2620"))
 
 	## Two eyes, in a hole, in a tree.
 	func _tree(r: Rect2) -> void:
-		draw_rect(r, Color("2c4a34"))
-		for i in 26: draw_circle(r.position + Vector2(absi(hash(i * 5 + 2)) % int(r.size.x - 24) + 12, absi(hash(i * 11 + 3)) % int(r.size.y - 24) + 12), 9, Color("3d6a44", 0.6))
-		var w := r.size.x
 		var c := r.get_center()
-		draw_rect(Rect2(r.position + Vector2(w * 0.12, 0), Vector2(w * 0.76, r.size.y)), Color("6a4a30"))
-		for x: float in [0.2, 0.3, 0.71, 0.8]: draw_line(r.position + Vector2(w * x, 0), r.position + Vector2(w * (x + 0.02), r.size.y), Color("543a24"), 4)
-		draw_set_transform(c, 0.0, Vector2(1.0, 1.2))
-		draw_circle(Vector2.ZERO, w * 0.27, Color("8a6844"))
-		draw_circle(Vector2.ZERO, w * 0.23, Color("140e0a"))
-		draw_set_transform(Vector2.ZERO)
+		var w := r.size.x
+		if tree == null:
+			tree = Scenery.new(self, r.size, r.size.y, {"tilt": 0.0, "dim": 0.8})
+			tree.wall(Color("3d6a44"), 20)
+			tree.m.cyl(tree.wall_at(w / 2.0, r.size.y, -0.4), w * 0.4 / 75.0, w * 0.36 / 75.0, 3.0, Color("7a5638"), 1, 0, 24)
+			for i in 14:
+				var u := i * TAU / 14.0
+				tree.m.ball(tree.wall_at(w / 2.0 + cos(u) * w * 0.25, r.size.y / 2.0 + sin(u) * w * 0.3, 0.72), Vector3(0.18, 0.18, 0.14), Color("9a7650"), 1)
+			tree.m.ball(tree.wall_at(w / 2.0, r.size.y / 2.0, 0.62), Vector3(w * 0.24 / 75.0, w * 0.29 / 75.0, 0.1), Color("140e0a"))
+		tree.show(self, r.position)
 		var shut := fmod(t, 3.1) < 0.14
 		var look := Vector2(sin(t * 1.7) * 4.0, 1.0)
 		for x: float in [-1.0, 1.0]:
@@ -817,8 +826,11 @@ class Sink extends Desk:
 	func _draw() -> void:
 		frame(o.title, "%s: pick a paper     %s: %s" % [Controls.key("move"), Controls.key("use"), "go on" if back != "" else "put it on the table"])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("2e2620"))
-		draw_rect(Rect2(r.position + Vector2(0, 240), Vector2(848, 136)), Color("5a4028"))
+		if room == null: # a wall, and the table
+			room = Scenery.new(self, r.size, 238, {"tilt": 34.0, "dim": 0.75})
+			room.wall(Color("5a4a40"), 8).ground(Color("7a5638"), 17)
+			room.m.soft(room.wall_at(424, 234, 0.1), Vector3(12, 0.16, 0.2), 0.04, Color("8a6442"), 1)
+		room.show(self, r.position)
 		var since := t - hit
 		var shake := sin(t * 60.0) * 8.0 * clampf(0.5 - since, 0.0, 0.5) if back != "" and not fine else 0.0
 		var f := Rect2(area.position + Vector2(32 + shake, 72), Vector2(212, 212))

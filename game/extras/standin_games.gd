@@ -970,17 +970,16 @@ class Lost extends Shift:
 		done_draw()
 
 	func paint(c: Control) -> void:
-		c.draw_rect(Rect2(0, 0, 832, 434), Color("4a4038"))
-		c.draw_rect(Rect2(0, 0, 256, 434), Color("3a4650"))
-		c.draw_rect(Rect2(0, 356, 256, 78), Color("6a5038"))
+		if not made.has("room"): _room(c)
+		made.room.show(c, Vector2.ZERO)
 		# whoever it is
 		var f: Array = FOLK[who]
 		var gone := after > 0.0 and after < 1.0
 		if not gone:
 			var mood := (1.0 if ok else -1.0) if after > 0.0 else lerpf(-0.6, 0.2, left_ / all_)
 			SnackStand.bust(c, Vector2(128, 314), 1.35, f, mood)
-			c.draw_rect(Rect2(0, 366, 256, 68), Color("6a5038"))
-			c.draw_string(Kit.bold, Vector2(0, 393), f[0], HORIZONTAL_ALIGNMENT_CENTER, 256, 22, Color("ffe8b0"))
+			made.counter.show(c, Vector2(0, 350))
+			c.draw_string(Kit.bold, Vector2(0, 396), f[0], HORIZONTAL_ALIGNMENT_CENTER, 256, 22, Color("ffe8b0"))
 			c.draw_rect(Rect2(28, 406, 200, 12), Color(0, 0, 0, 0.6))
 			c.draw_rect(Rect2(30, 408, 196 * clampf(left_ / all_, 0, 1), 8), Color("8ad87a") if left_ > all_ * 0.4 else Color("ffb05a") if left_ > all_ * 0.18 else Color("ff7a6a"))
 			var tall := 24 + (4 if has("fib") else 3) * 44
@@ -991,10 +990,9 @@ class Lost extends Shift:
 			if said_so_far() < clues.size(): c.draw_string(Kit.ui, Vector2(22, 38 + said_so_far() * 44), "Um...", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("6a6058"))
 		for i in N:
 			var r := slot(i)
-			c.draw_rect(r, Color("5c5044"))
-			c.draw_rect(Rect2(r.position + Vector2(-5, r.size.y), Vector2(r.size.x + 10, 9)), Color("8a6a48"))
 			if after > 0.0 and i == want: c.draw_rect(r, Color("9af0a0", 0.35))
-			_thing(c, shelf[i], r.get_center() + Vector2(0, -6))
+			var q: Dictionary = shelf[i]
+			Solid.stand(c, "%s %s %s" % [q.kind, q.color, q.mark], Vector2(r.get_center().x, r.end.y - 25), 1.0, _thing.bind(q, Vector2(0, -float(LOW[q.kind]))), {"size": Vector2(130, 120)})
 			c.draw_string(Kit.ui, r.position + Vector2(0, r.size.y - 6), shelf[i].color, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 17, Color("e8e0d0"))
 			if i == at_ and after <= 0.0: c.draw_rect(r.grow(3), UI.AMBER, false, 4.0)
 		var b := slot(N)
@@ -1007,8 +1005,25 @@ class Lost extends Shift:
 		for q: Array in pops: label(c, q[0] + Vector2(0, -34.0 * q[3]), q[1], 22, q[2])
 		if said_t > 0.0 and after > 0.0: label(c, Vector2(543, 214), said, 22, UI.TEXT)
 
+	const LOW := {"umbrella": 48, "hat": 22, "glove": 38, "case": 36, "bear": 47, "boot": 39, "mug": 36, "horn": 28} # how far down each one goes
+
+	func _room(c: Control) -> void:
+		var b := Scenery.new(c, Vector2(832, 434), 420, {"tilt": 8.0, "dim": 0.85})
+		b.wall(Color("5a6a72"), 1)
+		for x: float in [262.0, 820.0]: b.m.box(b.wall_at(x, 210, 0.14), Vector3(0.14, 5.9, 0.34), Color("6a4c30"), 1)
+		b.panel(Rect2(262, 0, 558, 434), Color("4e3a28"), 1, 0.03)
+		for i in 5: b.m.box(b.wall_at(266 + i * 138, 190, 0.14), Vector3(0.06, 4.0, 0.3), Color("6a4c30"), 1)
+		for y: float in [182.0, 336.0]: b.m.box(b.wall_at(541, y, 0.24), Vector3(7.5, 0.33, 0.46), Color("80603e"), 1)
+		b.panel(Rect2(24, 236, 74, 62), Color("8a6a48"), 1, 0.04).panel(Rect2(30, 242, 62, 50), Color("c89a62"), 0, 0.05)
+		for i in 3: b.panel(Rect2(35 + i * 19, 250 + i % 2 * 9, 15, 19), [Color("f4ecd4"), Color("e8d080"), Color("a8cce0")][i], 0, 0.07)
+		b.m.cyl(b.wall_at(214, 262, 0.05), 0.02, 0.02, 0.2, Color("3a3a40")).ball(b.wall_at(214, 262, 0.06), Vector3(0.26, 0.26, 0.05), Color("e8e4d8"))
+		made["room"] = b
+		var d := Scenery.new(c, Vector2(256, 84), 14, {"tilt": 24.0, "clear": true, "dim": 0.9})
+		d.m.box(Vector3(0, -0.6, 0.0), Vector3(3.6, 1.2, 0.5), Color("6a4c30"), 1).box(Vector3(0, 0.0, 0.0), Vector3(3.7, 0.09, 0.66), Color("8a6440"), 17)
+		made["counter"] = d
+
 	## One of them, with what's on it.
-	func _thing(c: Control, q: Dictionary, at: Vector2) -> void:
+	func _thing(c: Solid, q: Dictionary, at: Vector2) -> void:
 		var col := Color(COLORS[q.color])
 		var ink := col.darkened(0.55)
 		var body_ := Rect2(at + Vector2(-26, -20), Vector2(52, 44)) # where the pattern goes

@@ -186,6 +186,7 @@ class Bench extends Mini:
 	var who: Array = []
 	var asks: Array = [] # [kind, a, b, words]
 	var at_ := 0
+	var room: Scenery
 	var held := -1
 	var goes := 0
 	var done := false
@@ -285,8 +286,11 @@ class Bench extends Mini:
 	func _draw() -> void:
 		frame("THE WAITING ROOM", "" if done else ("%s: pick somebody up" if held < 0 else "%s: change them over") % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(20, 58), Vector2(840, 190)), Color("4a4460"))
-		draw_rect(Rect2(a + Vector2(26, 226), Vector2(828, 16)), Color("8a86ac"))
+		if room == null:
+			room = Scenery.new(self, Vector2(840, 204), 168)
+			room.wall(Color("8a84b0"), 8).ground(Color("7a7488"), 5)
+			for i in 6: room.prop("chair", seat(i).get_center().x - a.x - 20, 184, {"col": "5a7a9a"}, 180.0, 1.9)
+		room.show(self, a + Vector2(20, 54))
 		for i in 6:
 			var r := seat(i)
 			var up := Vector2(0, -8 if i == held else 0)
@@ -347,10 +351,21 @@ class Gravy extends Mini:
 	func _input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and not ended: at = (mouse_at(e) - area.position).clamp(Vector2(60, 70), Vector2(820, 460))
 
+	func _napkin(s_: Solid, col: Color) -> void:
+		s_.deep = 12.0
+		for q: Array in [[Vector2(-46, -38), 0.0], [Vector2(-43, -40), 0.05], [Vector2(-47, -35), -0.04]]: # folded
+			s_.draw_set_transform(Vector2.ZERO, q[1])
+			s_.draw_rect(Rect2(q[0], Vector2(90, 74)), col.darkened(0.05 * absf(q[1]) * 20.0))
+			s_._n += 3
+		s_.draw_set_transform(Vector2.ZERO, -0.04)
+		s_.deep = 2.0
+		for i in 3: s_.draw_rect(Rect2(-36 + i * 30, -34, 4, 72), col.lerp(Color("d87a6a"), 0.7))
+
 	func _draw() -> void:
 		frame("NUMBER ELEVEN", "" if clean else "%s: rub it with the napkin" % Controls.key("move"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(90, 62), Vector2(710, 426)), Color("fff6dc"))
+		Solid.table(self, Rect2(a + Vector2(20, 54), Vector2(840, 442)), Color("8a6446"))
+		Solid.sheet(self, Rect2(a + Vector2(90, 62), Vector2(710, 426)), Color("fff6dc"))
 		for i in 11: draw_line(a + Vector2(90, 128 + i * 34), a + Vector2(800, 128 + i * 34), Color("b8cce0", 0.7), 1.5)
 		draw_line(a + Vector2(108, 62), a + Vector2(108, 488), Color("e0a0a0"), 1.5)
 		text(a + Vector2(124, 92), "ELEVEN THINGS", 24, Color("8a3a2a"), Kit.bold)
@@ -363,10 +378,9 @@ class Gravy extends Mini:
 		for b: Array in blobs:
 			if b[2] > 0.5: draw_circle(a + b[0] + Vector2(-8, -9), 7, Color("9a6a3a", 0.55))
 		if clean: return
-		draw_set_transform(a + at, sin(t * 3.0) * 0.08)
-		draw_rect(Rect2(-46, -38, 92, 76), Color("f4f0ea").lerp(Color("a8784a"), clampf(dirt / all, 0.0, 0.8)))
-		draw_rect(Rect2(-46, -38, 92, 76), Color("b8b0a4"), false, 2.0)
-		for i in 3: draw_line(Vector2(-34 + i * 30, -34), Vector2(-34 + i * 30, 34), Color("d87a6a", 0.6), 3.0)
+		var wet := snappedf(clampf(dirt / all, 0.0, 0.8), 0.1)
+		draw_rect(Rect2(a + at + Vector2(-42, -28), Vector2(92, 72)), Color(0, 0, 0, 0.22))
+		Solid.turned(self, "napkin %.1f" % wet, a + at, sin(t * 3.0) * 0.08, 1.0, _napkin.bind(Color("f4f0ea").lerp(Color("a8784a"), wet)), Rect2(a + Vector2(20, 54), Vector2(840, 442)), {"size": Vector2(150, 130), "low": 55.0, "pitch": 16.0, "yaw": -8.0})
 		draw_set_transform(Vector2.ZERO)
 
 
@@ -499,7 +513,7 @@ class Beds extends Mini:
 			yard.prop("lamppost", 30, 138, {}, 0.0, 0.62)
 			yard.m.light(yard.floor_at(60, 160) + Vector3(0, 1.4, 0), Color("ffd890"), 2.0, 3.4)
 		yard.show(self, r.position)
-		draw_rect(Rect2(r.position + Vector2(248, 10), Vector2(582, 166)), Color(0.05, 0.05, 0.08, 0.8))
+		draw_rect(Rect2(r.position + Vector2(248, 8), Vector2(582, 170)), Color(0.05, 0.05, 0.08, 0.8))
 		# somebody in a shopping cart, under a blanket
 		var b := r.position + Vector2(130, 118 + sin(t * 1.7) * 2.0)
 		if of_ != n:
@@ -507,16 +521,20 @@ class Beds extends Mini:
 			if cart: cart.view.queue_free()
 			cart = Scenery.alone(self, _cart(Color.from_hsv(fmod(n * 0.37 + 0.1, 1.0), 0.45, 0.75)), Vector2(220, 150))
 		cart.stand(self, b + Vector2(0, 53))
-		draw_string(Kit.bold, b + Vector2(78, -34 - fmod(t, 1.6) * 12.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("cfe0ff"))
+		draw_string(Kit.bold, b + Vector2(66, -38 - fmod(t, 1.6) * 12.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("cfe0ff"))
 		for i in heard:
 			text(r.position + Vector2(256, 42 + i * 36), lines[i], 24, Color("fff2d0") if i == heard - 1 else Color("c8c4d8"), Kit.hand)
 		if said != "": text(r.position + Vector2(256, 168), said, 23, UI.GREEN if wait > 0.0 else UI.AMBER, Kit.bold)
-		text(r.position + Vector2(640, 36), "5:%02d" % int(clock), 34, UI.AMBER, Kit.title)
-		text(r.position + Vector2(770, 32), "%d of 9" % (n + 1), 20, UI.TEXT)
+		text(r.position + Vector2(640, 44), "5:%02d" % int(clock), 34, UI.AMBER, Kit.title)
+		text(r.position + Vector2(770, 40), "%d of 9" % (n + 1), 20, UI.TEXT)
 		for i in 9:
 			var c := cell(i)
 			var home := full.has(left[i])
 			draw_rect(c, Color("22302a") if home else Color("39434e") if i == at_ else Color("1e2226"))
 			draw_rect(c, UI.AMBER if i == at_ else UI.LINE, false, 3.0 if i == at_ else 1.0)
 			if home: EverybodyGames.face(self, left[i], Rect2(c.position + Vector2(8, 6), Vector2(56, 56)))
-			draw_multiline_string(Kit.bold, c.position + Vector2(72 if home else 14, 28 if home or (EverybodyGames.BEDS[left[i]][0] as String).length() > 24 else 41), EverybodyGames.BEDS[left[i]][0], HORIZONTAL_ALIGNMENT_LEFT, 194 if home else 250, 20, 2, Color("9ac8a8") if home else UI.TEXT)
+			var place: String = EverybodyGames.BEDS[left[i]][0]
+			var x := 72.0 if home else 14.0
+			var wide := 258.0 - x
+			var one := Kit.bold.get_string_size(place, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x <= wide
+			draw_multiline_string(Kit.bold, c.position + Vector2(x, 41 if one else 28), place, HORIZONTAL_ALIGNMENT_LEFT, wide, 20, 2, Color("9ac8a8") if home else UI.TEXT)

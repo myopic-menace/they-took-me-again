@@ -44,6 +44,7 @@ class Drum extends Mini:
 	## A music box drum with eight pins in it, all at the wrong height. She hums it; he sets them; it plays what he set.
 	const BEAT := 0.36
 	const WORDS := ["", "Third from the left's a semitone out. My EAR'S out.", "It's nearly a tune. It's a tune with a limp.", "It's that bit in the middle. She always SMILES at that bit.", "One of these is just being difficult."]
+	var drum: Scenery
 	var tune: Array = []
 	var pins: Array = []
 	var ok: Array = []
@@ -147,9 +148,13 @@ class Drum extends Mini:
 		var help := "Listen to how she hums it." if mode == "hum" else "" if mode == "crank" else "%s: hear her hum it again" % Controls.key("use") if at_ == 0 else "%s: turn the handle" % Controls.key("use") if at_ == 9 else "%s: up and down sets the pin.  %s: how does SHE hum that one?" % [Controls.key("move"), Controls.key("use")]
 		frame(o.get("title", "EIGHT PINS"), help)
 		var g := grid()
-		draw_rect(Rect2(area.position + Vector2(2, 58), Vector2(876, 380)), Color("3a2c22"))
-		for k in 5: draw_line(area.position + Vector2(2, 96 + k * 54), area.position + Vector2(878, 90 + k * 54), Color("2f241c"), 2.0)
-		draw_rect(Rect2(g.position + Vector2(-8, -12), g.size + Vector2(16, 24)), Color("6a4f22")) # the drum, seen from the front
+		Solid.table(self, Rect2(area.position + Vector2(2, 58), Vector2(876, 380)), Color("5a4232"))
+		if drum == null: # seen from the front
+			drum = Scenery.new(self, Vector2(620, 280), 280, {"tilt": 0.0, "clear": true})
+			var m := drum.m
+			for q: Array in [[0.0, 7.5, 1.62, "9a7838"], [-3.78, 0.16, 1.72, "c8a050"], [3.78, 0.16, 1.72, "c8a050"], [-4.0, 0.3, 0.2, "c8b070"], [4.0, 0.3, 0.2, "c8b070"]]:
+				m.at(drum.wall_at(310, 140, -1.0) + Vector3(q[0], 0, 0), Vector3(0, 0, 90)).cyl(Vector3(0, -q[1] / 2.0, 0), q[2], q[2], q[1], Color(q[3]), 0, 0, 40).at()
+		drum.show(self, g.position - Vector2(30, 17))
 		for k in 12:
 			var y := fposmod(k / 12.0 + turn * 0.12, 1.0)
 			draw_rect(Rect2(g.position + Vector2(0, y * g.size.y), Vector2(g.size.x, 2)), Color("8a6a30") if k % 2 else Color("a8843e"))
@@ -160,8 +165,7 @@ class Drum extends Mini:
 			var p := spot(k, pins[k])
 			var on: bool = mode == "crank" and i == k
 			draw_circle(p + Vector2(2, 4), 13, Color(0, 0, 0, 0.35))
-			draw_circle(p, 16.0 if on else 13.0, Color("ffffff") if on else UI.GREEN if ok[k] else Color("f4d888"))
-			draw_circle(p - Vector2(4, 4), 4, Color(1, 1, 1, 0.7))
+			Solid.piece(self, "pin %s %s" % [on, ok[k]], p, Vector2(18, 18), func(c: Solid) -> void: c.draw_circle(Vector2.ZERO, 16.0 if on else 13.0, Color("ffffff") if on else UI.GREEN if ok[k] else Color("f4d888")))
 			if tip[k] != 0 and not ok[k]:
 				var up := float(-tip[k])
 				var a := p + Vector2(0, up * 27)
@@ -291,18 +295,35 @@ class Calls extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var wall: Scenery
+
+	func _phone(c: Solid) -> void:
+		c.deep = 30.0
+		c.draw_rect(Rect2(-48, -112, 96, 112), Color("c84a42"))
+		c.deep = 8.0
+		c.disc(Vector2(0, -50), 33, Color("f4ead0"))
+		for k in 10: c.disc(Vector2(0, -50) + Vector2.from_angle(k * 0.58 - 0.8) * 23, 5, Color("8a7a68"))
+		c.disc(Vector2(0, -50), 12, Color("c84a42"))
+		c.deep = 26.0
+		c.draw_line(Vector2(-44, -118), Vector2(44, -118), Color("a83a34"), 18.0)
+		for x: float in [-46.0, 46.0]: c.draw_circle(Vector2(x, -112), 17, Color("a83a34"))
+
 	func _draw() -> void:
 		frame("MOM'S PHONE", ("%s: choose. %s: say it. What would MOM say?" % [Controls.key("move"), Controls.key("use")]) if told < 0 else "%s: hang up" % Controls.key("use"))
 		var a := area.position
 		var q: Array = deck[i]
 		for k in deck.size(): draw_circle(a + Vector2(844 - (deck.size() - 1 - k) * 22, 32), 7, UI.AMBER if k == i else Color("5a8a6a") if k < i else Color("3a4048"))
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 190)), Color("e8c8a0")) # the kitchen wall, with little flowers on it
-		for x in 15:
-			for y in 3: if x < 14 or y != 1: draw_circle(a + Vector2(20 + x * 60 + (y % 2) * 28, 82 + y * 62), 4, Color("d8a890"))
+		if wall == null: # the kitchen, with little flowers on it
+			wall = Scenery.new(self, Vector2(876, 190), 190, {"tilt": 0.0})
+			wall.wall(Color("e8c8a0"), 8)
+			for x in 15:
+				for y in 3: if x < 14 or y != 1:
+					for l in 5: wall.m.ball(wall.wall_at(20 + x * 60 + (y % 2) * 28, 20 + y * 58, 0.03) + Vector3(cos(l * TAU / 5.0), sin(l * TAU / 5.0), 0) * 0.055, Vector3(0.04, 0.04, 0.02), Color("d07a78"), 0, 0, 4, 8)
+					wall.m.ball(wall.wall_at(20 + x * 60 + (y % 2) * 28, 20 + y * 58, 0.05), Vector3(0.035, 0.035, 0.02), Color("f0d070"), 0, 0, 4, 8)
+			wall.m.soft(wall.wall_at(438, 182, 0.08), Vector3(12, 0.2, 0.16), 0.03, Color("8a6040"), 1)
+		wall.show(self, a + Vector2(2, 58))
 		var shake := sin(t * 60.0) * 4.0 * float(ring > 0.0)
-		draw_rect(Rect2(a + Vector2(48 + shake, 100), Vector2(96, 112)), Color("c84a42")); draw_circle(a + Vector2(96 + shake, 160), 32, Color("f4ead0")); draw_circle(a + Vector2(96 + shake, 160), 13, Color("c84a42"))
-		for k in 9: draw_circle(a + Vector2(96 + shake, 160) + Vector2.from_angle(k * 0.6 - 0.8) * 23, 4, Color("8a7a68"))
-		draw_rect(Rect2(a + Vector2(38 + shake, 84), Vector2(116, 22)), Color("a83a34"))
+		Solid.stand(self, "phone", a + Vector2(96 + shake, 212), 1.0, _phone, {"size": Vector2(150, 160)})
 		CandleGames.face(self, q[0], Rect2(a + Vector2(176, 92), Vector2(124, 124)))
 		if Art.face(q[0], {}) == null: middle(a + Vector2(238, 172), "?", 60, UI.TEXT, Kit.title)
 		var r := Rect2(a + Vector2(320, 76), Vector2(534, 160))
@@ -442,8 +463,7 @@ class Quiet extends Mini:
 	func _draw() -> void:
 		frame("SAY NOTHING", "Hold %s to keep your mouth shut.  Let go to breathe." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 236)), Color("3a3048"))
-		for k in 5: draw_circle(a + Vector2(110 + k * 165, 120), 58, Color(1, 0.8, 0.5, 0.05))
+		Looker.room(self, Rect2(a + Vector2(2, 58), Vector2(876, 236)), "kitchen")
 		CandleGames.face(self, "Mom", Rect2(a + Vector2(700, 92), Vector2(150, 150)))
 		var r := Rect2(a + Vector2(210, 82), Vector2(470, 170))
 		draw_colored_polygon(PackedVector2Array([r.end - Vector2(2, 96), r.end - Vector2(2, 66), r.end + Vector2(20, -80)]), CandleGames.PAPER)
@@ -455,7 +475,10 @@ class Quiet extends Mini:
 		for k in LINES.size(): draw_circle(r.position + Vector2(26 + k * 20, 150), 5, Color("a86a9a") if k <= n else Color("d8c8a8"))
 		CandleGames.face(self, "Norb", Rect2(a + Vector2(32, 92), Vector2(150, 150)), Color("ffd8d0") if breath < 0.3 else Color.WHITE)
 		if shut: # his hand's over it
-			draw_circle(a + Vector2(107, 212), 25, Color("e8b898")); for k in 4: draw_line(a + Vector2(92 + k * 11, 194), a + Vector2(92 + k * 11, 212), Color("b88868"), 3.0)
+			Solid.stand(self, "hand", a + Vector2(107, 236), 1.0, func(c: Solid) -> void:
+				c.deep = 22.0
+				c.draw_circle(Vector2(0, -22), 24, Color("e0ac8c"))
+				for k in 4: c.draw_line(Vector2(-19 + k * 12.5, -44), Vector2(-17 + k * 11, -22), Color("ecc4aa"), 12.0), {"yaw": 0.0, "clip": Rect2(a + Vector2(32, 92), Vector2(150, 150))})
 		bar(a + Vector2(32, 262), 150, breath, Color("d8604a") if breath < 0.3 else Color("6ab8e8"))
 		text(a + Vector2(196, 277), "GASP!" if gasp > 0.0 else "breath", 19, UI.AMBER if gasp > 0.0 else UI.DIM)
 		# what he's trying not to say

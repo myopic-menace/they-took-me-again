@@ -602,8 +602,7 @@ class Rack extends Workshop.Paper:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
 		var r := Rect2(area.position + Vector2(30, -10), Vector2(820, 560))
 		draw_rect(r.grow(6), Color(0, 0, 0, 0.45))
-		draw_rect(r, Color("8a6440"))
-		for i in 7: draw_line(r.position + Vector2(0, 40 + i * 80), r.position + Vector2(820, 44 + i * 80), Color(0.3, 0.2, 0.1, 0.25), 2.0)
+		Solid.table(self, r, Color("96704a"), 17, Color("6a4a30"), 12.0)
 		middle(Vector2(r.get_center().x, r.position.y + 48), "WHO'S OUT TONIGHT", 32, Color("ffe8b0"), Kit.bold)
 		for i in 6:
 			var k: String = Homes.ORDER[i]
@@ -611,10 +610,7 @@ class Rack extends Workshop.Paper:
 			var q := _spot(i)
 			var tag := Color("f4eed8") if i == n else Color("d8ccb0")
 			var c := q.position + Vector2(118, 14)
-			draw_circle(c, 7.0, Color("d8a840"))
-			draw_arc(c + Vector2(0, 20), 13.0, 0, TAU, 20, Color("c8ccd4"), 4.0)
-			draw_line(c + Vector2(0, 33), c + Vector2(0, 62), Color("c8ccd4"), 6.0)
-			for d in 2: draw_line(c + Vector2(0, 50 + d * 9), c + Vector2(12, 50 + d * 9), Color("c8ccd4"), 5.0)
+			Solid.stand(self, "key", c + Vector2(3, 68), 1.0, _key, {"size": Vector2(130, 90), "yaw": -8.0, "pitch": 6.0})
 			var b := Rect2(q.position + Vector2(8, 72), Vector2(220, 122))
 			draw_rect(b, tag)
 			if i == n: draw_rect(b.grow(3), UI.AMBER, false, 3.0)
@@ -629,6 +625,14 @@ class Rack extends Workshop.Paper:
 					if ok: draw_circle(o + Vector2(4, -3), 8.0, tag)
 			for d in 3: draw_colored_polygon(_star(b.position + Vector2(170 + d * 18, 110), 8.0), Color("d8942a") if d < st else Color(0, 0, 0, 0.15))
 		middle(Vector2(r.get_center().x, r.end.y + 34), "%s: take the key     %s: leave them" % [Controls.key("use"), Controls.key("back")], 21, UI.DIM)
+
+	func _key(k: Solid) -> void:
+		var c := Vector2(0, -68)
+		k.deep = 8.0
+		k.draw_arc(c + Vector2(0, 20), 13.0, 0, TAU, 20, Color("c8ccd4"), 5.0)
+		k.draw_line(c + Vector2(0, 33), c + Vector2(0, 62), Color("c8ccd4"), 6.0)
+		for d in 2: k.draw_line(c + Vector2(0, 50 + d * 9), c + Vector2(12, 50 + d * 9), Color("c8ccd4"), 5.0)
+		k.draw_circle(c, 7.5, Color("d8a840"))
 
 	func _star(c: Vector2, s: float) -> PackedVector2Array:
 		var l := PackedVector2Array()
