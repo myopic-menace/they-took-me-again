@@ -1,0 +1,178 @@
+class_name Scenery
+extends RefCounted
+## What's behind the people in a small game: a room or a yard, made of the same furniture as the town, and drawn in the same dots.
+## It's put together once, in the small game's own _draw, and it goes by where things are in the picture (0, 0 is its corner):
+##     if room == null:
+##         room = Scenery.new(self, Vector2(840, 366), 210) # the wall ends and the floor begins 210 down
+##         room.wall(Color("b0a8b8"), 8).ground(Color("8a7a6a"), 1)
+##         room.prop("fridge", 84, 216)
+##     room.show(a)
+## Something that moves (a door) is put() in as its own thing. After moving it, ask for another picture with again().
+
+const TILT := 20.0 # how far down we're looking, which is what there is of the floor
+const HIGH := 1000.0 # above the world, like all the portraits
+
+var view: SubViewport
+var size: Vector2
+var edge: float # where the wall meets the floor
+var per: float # how many dots a meter is. 75 goes with a person at 1.0
+var m := Kit.Mesher.new() # for whatever isn't furniture. It's shown the first time there's a picture
+var _drawn := false
+var _due := 0
+
+
+## `o`: "per", "sky" (a color), "night" (true), and "dim" (1.0 is as bright as a room), and "clear" (true for
+## something that goes in front of somebody, with nothing behind it).
+func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
+	size = size_
+	edge = edge_
+	per = o.get("per", 75.0)
+	var night: bool = o.get("night", false)
+	view = SubViewport.new()
+	view.size = Vector2i(size / 2.0)
+	view.own_world_3d = true
+	view.transparent_bg = o.get("clear", false)
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = size.y / per
+	cam.far = 80.0
+	view.add_child(cam)
+	cam.rotation_degrees.x = -TILT
+	cam.position = Vector3(0, HIGH, 0) + cam.basis.y * ((edge - size.y / 2.0) / per) + cam.basis.z * 30.0
+	var we := WorldEnvironment.new()
+	we.environment = Environment.new()
+	we.environment.background_mode = Environment.BG_CLEAR_COLOR if view.transparent_bg else Environment.BG_COLOR
+	we.environment.background_color = o.get("sky", Color("101418"))
+	we.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	we.environment.ambient_light_color = Color("7a80b0") if night else Color("a8b0b0")
+	we.environment.ambient_light_energy = (0.7 if night else 0.62) * float(o.get("dim", 1.0))
+	view.add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-50, 35, 0)
+	sun.light_color = Color("a8b8ff") if night else Color("fff0d0")
+	sun.light_energy = (0.7 if night else 1.1) * float(o.get("dim", 1.0))
+	sun.shadow_enabled = true
+	view.add_child(sun)
+	c.add_child(view, false, Node.INTERNAL_MODE_BACK)
+	again()
+
+
+## Where on the floor that dot of the picture is. Further down is nearer.
+func floor_at(x: float, y: float) -> Vector3:
+	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(TILT)))
+
+
+## And where on the wall.
+func wall_at(x: float, y: float, out := 0.0) -> Vector3:
+	return Vector3((x - size.x / 2.0) / per, ((edge - y) / per + out * sin(deg_to_rad(TILT))) / cos(deg_to_rad(TILT)), out)
+
+
+func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
+	var tall := edge / per / cos(deg_to_rad(TILT)) + 0.2
+	m.box(Vector3(0, tall / 2.0, -0.05), Vector3(size.x / per + 0.4, tall, 0.1), col, pat)
+	if skirt.a > 0.0: m.box(Vector3(0, 0.07, 0.015), Vector3(size.x / per + 0.4, 0.14, 0.03), skirt)
+	return self
+
+
+## Indoors it goes as far as the wall. Outdoors, with "far", as far back as that, and there's sky behind it.
+func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
+	var deep := (size.y - edge) / per / sin(deg_to_rad(TILT)) + 0.4
+	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat)
+	return self
+
+
+## Anything on the wall, flat: a window, a sign, a door.
+func panel(r: Rect2, col: Color, pat := 0, out := 0.03, glow := 0.0) -> Scenery:
+	var c := cos(deg_to_rad(TILT))
+	m.box(wall_at(r.get_center().x, r.get_center().y, out / 2.0), Vector3(r.size.x / per, r.size.y / per / c, out), col, pat, glow)
+	return self
+
+
+## A thing from the town, with its feet on that dot of the floor.
+func prop(kind: String, x: float, y: float, o := {}, turn := 0.0, k := 1.0) -> Node3D:
+	return put(Kit.prop(kind, o), floor_at(x, y), turn, k)
+
+
+func put(n: Node3D, at: Vector3, turn := 0.0, k := 1.0) -> Node3D:
+	n.position = at + Vector3(0, HIGH, 0)
+	n.rotation_degrees.y = turn
+	n.scale = Vector3.ONE * k
+	view.add_child(n)
+	again()
+	return n
+
+
+## Something in it isn't where it was.
+func again() -> void: _due = 2
+
+
+## `at` is the corner of it.
+func show(c: CanvasItem, at: Vector2) -> void:
+	if not _drawn:
+		_drawn = true
+		var it := Kit.show(m.done())
+		it.position.y = HIGH
+		view.add_child(it)
+	var want := Vector2i((size / 2.0 * c.get_global_transform_with_canvas().get_scale().y).clamp(Vector2(64, 32), Vector2(960, 540)))
+	if view.size != want:
+		view.size = want
+		again()
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE if _due > 0 and DisplayServer.get_name() != "headless" else SubViewport.UPDATE_DISABLED
+	_due = maxi(0, _due - 1)
+	Dolls.show(c, view, Rect2(at, size))
+
+
+## Standing on something, or up in the air: it's above that dot of the floor, by this many dots of the picture.
+func over(x: float, y: float, foot: float) -> Vector3:
+	return floor_at(x, foot) + Vector3(0, (foot - y) / per / cos(deg_to_rad(TILT)), 0)
+
+
+## Outdoors, right at the back of it: the sun, or a barn.
+func far_at(x: float, y: float, far: float) -> Vector3: return wall_at(x, y, -far)
+
+
+## A cow, with her head on a node of its own ("head"), so that it can go where it likes. She looks out at us.
+static func cow(hide: Color, spots: Color, half := false) -> Node3D:
+	var b := Kit.Mesher.new()
+	b.soft(Vector3(0, 0.92, -0.1 if half else 0.0), Vector3(0.7, 0.74, 0.9 if half else 1.45), 0.26, hide, 15 if half else 0)
+	for q: Array in [[0.2, 1.05, 0.5, 0.16], [-0.24, 0.8, 0.55, 0.14], [0.31, 0.95, 0.1, 0.17], [0.31, 1.1, -0.45, 0.13], [-0.31, 0.95, 0.05, 0.18], [-0.31, 0.85, -0.5, 0.13]]:
+		if half and q[2] < 0.3: continue
+		var flat := absf(q[0]) < 0.3
+		b.ball(Vector3(q[0], q[1], (0.3 if half else 0.68) if flat else q[2]), Vector3(q[3], q[3], 0.06) if flat else Vector3(0.06, q[3], q[3] * 1.2), spots)
+	if half: # somebody's legs
+		for x: float in [-0.17, 0.17]:
+			b.cyl(Vector3(x, 0.0, 0.1), 0.07, 0.08, 0.6, Color("ecc4aa")).box(Vector3(x, 0.16, 0.1), Vector3(0.17, 0.2, 0.17), Color("f0ece4"))
+			b.soft(Vector3(x, 0.05, 0.16), Vector3(0.17, 0.09, 0.32), 0.03, Color("6a4a30"))
+	else:
+		for x: float in [-0.23, 0.23]:
+			for z: float in [-0.5, 0.5]: b.box(Vector3(x, 0.3, z), Vector3(0.16, 0.62, 0.16), hide.darkened(0.12)).box(Vector3(x, 0.05, z), Vector3(0.17, 0.1, 0.18), Color("2a2624"))
+		b.bar(Vector3(0, 1.15, -0.72), Vector3(0.05, 0.55, -0.82), 0.025, hide.darkened(0.2))
+	var all := Kit.show(b.done())
+	var h := Kit.Mesher.new()
+	h.soft(Vector3(0, 0.12, 0.12), Vector3(0.42, 0.48, 0.42), 0.15, hide)
+	h.ball(Vector3(0.12, 0.2, 0.31), Vector3(0.12, 0.13, 0.05), spots)
+	h.soft(Vector3(0, -0.02, 0.36), Vector3(0.35, 0.25, 0.22), 0.09, Color("e0a8a0"))
+	for x: float in [-1.0, 1.0]:
+		h.ball(Vector3(x * 0.12, 0.2, 0.33), Vector3(0.075, 0.08, 0.05), Color("fbfaf4")).ball(Vector3(x * 0.12, 0.19, 0.375), Vector3(0.038, 0.042, 0.02), Color("1c1818"))
+		h.ball(Vector3(x * 0.31, 0.22, 0.05), Vector3(0.15, 0.06, 0.08), hide.darkened(0.2))
+		h.bar(Vector3(x * 0.14, 0.32, 0.08), Vector3(x * 0.21, 0.5, 0.1), 0.035, Color("d8d0b0"), 0, 0, 6, 0.015)
+		h.ball(Vector3(x * 0.07, 0.0, 0.47), Vector3(0.024, 0.03, 0.015), Color("7a4a44"))
+	h.bar(Vector3(-0.07, -0.09, 0.455), Vector3(0.07, -0.09, 0.455), 0.012, Color("7a4a44"))
+	if half: # his own glasses, and his own beard
+		for x: float in [-0.12, 0.12]:
+			for i in 12: h.bar(Vector3(x + cos(i * TAU / 12) * 0.1, 0.2 + sin(i * TAU / 12) * 0.1, 0.4), Vector3(x + cos((i + 1) * TAU / 12) * 0.1, 0.2 + sin((i + 1) * TAU / 12) * 0.1, 0.4), 0.016, Color("20202a"), 0, 0, 4)
+		h.soft(Vector3(0, -0.2, 0.26), Vector3(0.3, 0.2, 0.2), 0.08, Color("6a4a2c"))
+	var head := Kit.show(h.done())
+	head.name = "head"
+	head.position = Vector3(0, 1.22, 0.3 if half else 0.72)
+	all.add_child(head)
+	return all
+
+
+## A duck, sitting on the water.
+static func duck(body: Color, head: Color) -> Node3D:
+	var b := Kit.Mesher.new()
+	b.ball(Vector3(0, 0.1, 0), Vector3(0.17, 0.14, 0.3), body).ball(Vector3(0, 0.2, -0.28), Vector3(0.06, 0.06, 0.1), body.darkened(0.15))
+	b.cyl(Vector3(0, 0.15, 0.2), 0.06, 0.055, 0.2, head).ball(Vector3(0, 0.42, 0.23), Vector3(0.1, 0.1, 0.12), head).soft(Vector3(0, 0.39, 0.38), Vector3(0.1, 0.04, 0.14), 0.015, Color("f0b03a"))
+	for x: float in [-0.08, 0.08]: b.ball(Vector3(x, 0.45, 0.29), Vector3(0.02, 0.025, 0.025), Color("101010"))
+	return Kit.show(b.done())

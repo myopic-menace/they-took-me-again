@@ -294,23 +294,14 @@ static func wrong_pair(a: String, b: String) -> String:
 
 ## Mom, small, a long way off. `up` is for waving.
 static func mom(on: Mini, foot: Vector2, k: float, up := false, dishes := 0) -> void:
-	on.draw_set_transform(foot, 0.0, Vector2.ONE * k)
-	for q: float in [-6.0, 6.0]: on.draw_line(Vector2(q, -14), Vector2(q, 0), Color("d890a8"), 6)
-	on.draw_colored_polygon([Vector2(-11, -58), Vector2(11, -58), Vector2(19, -10), Vector2(-19, -10)], Color("b4687c"))
-	on.draw_colored_polygon([Vector2(-7, -50), Vector2(7, -50), Vector2(11, -16), Vector2(-11, -16)], Color("e8dcc0"))
-	if up:
-		on.draw_line(Vector2(9, -54), Vector2(24 + sin(on.t * 7.0) * 5.0, -92), Color("e6b498"), 6)
-		on.draw_line(Vector2(-10, -54), Vector2(-18, -32), Color("e6b498"), 6)
-	else:
-		for q: float in [-10.0, 10.0]: on.draw_line(Vector2(q, -52), Vector2(q * 1.5 + 6, -38), Color("e6b498"), 6)
+	k *= 0.75
+	var o := {"face": 0.6}
+	if up: o = {"right": foot + Vector2(38 + sin(on.t * 7.0) * 7.0, -128) * k}
+	elif dishes > 0: o = {"left": foot + Vector2(-16, -56) * k, "right": foot + Vector2(24, -56) * k}
+	Dolls.draw(on, "Mom", foot, k, o)
 	for i in dishes: # they've all got lids
-		on.draw_rect(Rect2(-9, -47 - i * 9, 34, 8), Color("e8e4d8"))
-		on.draw_rect(Rect2(-11, -48 - i * 9, 38, 3), Color("4a9ac8"))
-	on.draw_circle(Vector2(0, -68), 11, Color("e6b498"))
-	on.draw_circle(Vector2(0, -74), 10, Color("a8a29c"))
-	on.draw_circle(Vector2(0, -66), 8.5, Color("e6b498"))
-	for i in 5: on.draw_circle(Vector2(-11 + i * 5.5, -76 - 4.0 * sin(i * PI / 4.0)), 4.2, Color("e88aa8") if i % 2 else Color("8ac0d8")) # curlers, always
-	on.draw_set_transform(Vector2.ZERO)
+		on.draw_rect(Rect2(foot + Vector2(-20, -64 - i * 13) * k, Vector2(48, 11) * k), Color("e8e4d8"))
+		on.draw_rect(Rect2(foot + Vector2(-23, -66 - i * 13) * k, Vector2(54, 4) * k), Color("4a9ac8"))
 
 
 # ================================================================ the trust fall
@@ -400,17 +391,24 @@ class Fall extends Mini:
 		Dolls.draw(self, "Plorb", c, 1.35, {"face": -1.0, "turn": 24.0, "left": c + Vector2(-118 + up * 2.4, -98 - up * 2.0), "right": c + Vector2(-104 + up * 2.4, -72 - up * 2.0),
 			"lids": 0.1 if off else -1.0, "gape": 1.0 if off else -1.0, "nod": -0.2 if off else 0.0})
 
+	var room: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 420), 318, {"dim": 0.8})
+		room.wall(Color("4a6474"), 10, Color("2c3a44")).ground(Color("6c7e8a"), 10)
+		for i in 3: room.panel(Rect2(150 + i * 250, 84, 130, 74), Color("1a2830"), 0, 0.06).panel(Rect2(156 + i * 250, 90, 118, 62), Color("3a8a86"), 0, 0.08, 0.25)
+		room.m.soft(room.floor_at(185, 356) + Vector3(0, 0.96, 0), Vector3(1.75, 0.1, 0.7), 0.04, Color("c8d4dc")) # the table he isn't to grab
+		for x: float in [-0.75, 0.75]: room.m.box(room.floor_at(185, 356) + Vector3(x, 0.46, 0), Vector3(0.1, 0.92, 0.5), Color("8a98a4"))
+		room.prop("cowpod", 758, 332)
+
 	func _draw() -> void:
 		var use := Controls.key("use")
 		frame("EXPERIMENT 2: TRUST FALL", "Hold %s to lean back. Let go to fall. Then touch nothing." % use)
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("22303a"))
-		for i in 6: draw_rect(Rect2(r.position + Vector2(20 + i * 138, 16), Vector2(126, 250)), Color("2a3a46"))
-		draw_rect(Rect2(r.position + Vector2(0, 340), Vector2(840, 80)), Color("4a5a66"))
+		if room == null: _room()
+		room.show(self, r.position)
 		draw_colored_polygon([r.position + Vector2(360, 0), r.position + Vector2(520, 0), r.position + Vector2(680, 356), r.position + Vector2(240, 356)], Color(0.8, 1.0, 0.9, 0.05))
 		var foot := r.position + Vector2(330, 356)
-		draw_rect(Rect2(foot + Vector2(-210, -78), Vector2(130, 14)), Color("c8d4dc")) # the table he isn't to grab
-		draw_rect(Rect2(foot + Vector2(-190, -64), Vector2(12, 64)), Color("8a98a4")); draw_rect(Rect2(foot + Vector2(-112, -64), Vector2(12, 64)), Color("8a98a4"))
 		_plorb(foot + Vector2(232, 0))
 		var shut := n == 2 and rest <= 0.0
 		var up := smoothstep(2.3, 1.9, rest) if rest > 0.0 and good else 0.0 # scooped
@@ -610,18 +608,30 @@ class Snack extends Mini:
 		draw_circle(at, 19, skin)
 		for q: float in [-1.0, 0.0, 1.0]: draw_line(at + Vector2(q * 10, 8), at + Vector2(q * 17, 40), skin, 9)
 
+	var room: Scenery
+	var drape: Node3D
+	var board: Node3D
+
+	func _room() -> void: # the table, from above, and a curtain so that nobody has to be looked at
+		room = Scenery.new(self, Vector2(840, 366), 366)
+		room.m.box(room.wall_at(420, 183, -0.05), Vector3(11.4, 5.6, 0.1), Color("7a6048"), 1)
+		board = room.put(Kit.show(Kit.Mesher.new().soft(Vector3.ZERO, Vector3(8.53, 2.7, 0.2), 0.08, Color("d2a468"), 12).done()), room.wall_at(420, 229, 0.12))
+		var cloth := Kit.Mesher.new()
+		for i in 30: cloth.cyl(room.wall_at(i * 29.0, 78 + (i % 3) * 3, 0.2 + 0.09 * (i % 2)), 0.23, 0.2, 1.4, Color("c0547a").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		drape = room.put(Kit.show(cloth.done()), Vector3.ZERO)
+
 	func _draw() -> void:
 		var use := Controls.key("use")
 		frame("EXPERIMENT 3: SHARE A SNACK", ["Left and right, then %s to cut. They pick first." % use, "They cut, you pick. Left or right, then %s." % use, "Hold %s and let go to slide it over. Or push left to keep it." % use][mini(part, 2)])
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("5a4a3a"))
-		for i in 9: draw_line(r.position + Vector2(0, 110 + i * 36), r.position + Vector2(840, 110 + i * 36), Color(0, 0, 0, 0.1), 2)
+		if room == null: _room()
+		if drape.visible != (part < 2):
+			drape.visible = part < 2
+			board.visible = part < 2
+			room.again()
+		room.show(self, r.position)
 		if part == 2: _chips(r)
 		else: _food(r)
-		if part < 2:
-			for i in 28: # the curtain
-				var w := 30.0
-				draw_rect(Rect2(r.position + Vector2(i * w, 0), Vector2(w, 74 + sin(i * 1.3 + t * 0.8) * 4)), Color("b04a6a").lightened(0.06 if i % 2 else 0.0).darkened(0.1 if i % 3 == 0 else 0.0))
 		draw_rect(r, UI.LINE, false, 2)
 		draw_rect(Rect2(r.position + Vector2(0, 366), Vector2(840, 54)), Color(0, 0, 0, 0.75))
 		middle(r.position + Vector2(420, 400), said if who == "" else "\"%s\"" % said, 23, UI.TEXT if who == "" else Color("a8e0cc"))
@@ -629,8 +639,6 @@ class Snack extends Mini:
 	func _food(r: Rect2) -> void:
 		var o_ := r.position + Vector2(140, 230)
 		var wide := 560.0
-		draw_rect(Rect2(o_ + Vector2(-40, -96), Vector2(wide + 80, 190)), Color("c89a62"))
-		draw_rect(Rect2(o_ + Vector2(-40, -96), Vector2(wide + 80, 190)), Color("8a6438"), false, 4)
 		var at := (cut if cut >= 0.0 else 1.0) if part == 0 else 0.3
 		var apart := 0.0 if part == 0 and cut < 0.0 else 16.0
 		for side in 2:
@@ -781,17 +789,29 @@ class Stories extends Mini:
 					end(1.0 - caught * 0.22, 0.5)
 		else: k = maxf(0.0, k - dt * 0.12)
 
+	var room: Scenery
+	var arm: Scenery # the bit of her chair that's in front of her
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 336), 262, {"per": 150.0, "dim": 0.62})
+		room.wall(Color("7a5e6c"), 8, Color("4a3430")).ground(Color("7a5844"), 1)
+		room.m.soft(room.wall_at(209, 153, 0.05), Vector3(2.5, 1.86, 0.3), 0.06, Color("6a4428"), 1) # a big old one, in a cabinet
+		room.m.box(room.floor_at(209, 262) + Vector3(0, 0.02, 0.1), Vector3(2.6, 0.1, 0.4), Color("4a2e1c"), 1)
+		room.prop("rug", 560, 318, {"w": 3.2, "d": 1.3, "c": "6a4a72"})
+		room.prop("armchair", 650, 310, {"c": "9a606c"}, -72.0, 1.6)
+		room.panel(Rect2(480, 88, 74, 92), Color("5a3c26"), 1, 0.05).panel(Rect2(488, 96, 58, 76), Color("8aa0a8"), 0, 0.07)
+		arm = Scenery.new(self, Vector2(150, 60), 44, {"per": 150.0, "dim": 0.62, "clear": true})
+		arm.m.soft(arm.floor_at(75, 40) + Vector3(0, 0.08, 0), Vector3(0.8, 0.17, 0.2), 0.07, Color("9a606c").lightened(0.08), 15)
+
 	func _draw() -> void:
 		frame("MOM'S STORIES", "Hold %s to work on the remote. Let go when she stops watching." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("4a3a40"))
-		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60, 0), Vector2(30, 300)), Color("54424a"))
-		draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a4e3c"))
+		if room == null: _room()
+		room.show(self, r.position)
 		var tv := Rect2(r.position + Vector2(44, 40), Vector2(330, 226))
 		var watch := gripped() and busted <= 0.0
 		var glow := Color("9ad0e8") if gripped() else Color("f0dc8a")
 		draw_colored_polygon([tv.position + Vector2(330, 30), tv.position + Vector2(330, 200), r.position + Vector2(840, 360), r.position + Vector2(840, 10)], Color(glow, 0.06 + 0.02 * sin(t * 9.0)))
-		draw_rect(tv.grow(16), Color("5a3c26"))
 		draw_rect(tv, Color("22384a") if gripped() else Color("c8a83a"))
 		draw_set_transform(tv.position + Vector2(165, 226))
 		if gripped(): # two of them, very close to the camera
@@ -813,11 +833,9 @@ class Stories extends Mini:
 		# the chair, and her in it, from the side
 		var c := r.position + Vector2(640, 320)
 		var lean := move_toward(0.0, 1.0, 1.0) * (18.0 if watch else -6.0)
-		draw_rect(Rect2(c + Vector2(20, -206), Vector2(70, 206)), Color("8a5a62"))
-		draw_rect(Rect2(c + Vector2(-90, -78), Vector2(150, 78)), Color("8a5a62").lightened(0.06))
 		Dolls.draw(self, "Mom", c + Vector2(4, 6), 2.25, {"pose": "sit", "face": -1.0, "turn": 62.0, "bend": Vector3(lean * 0.012, 0, 0), "left": c + Vector2(-70, -100), "walk": 0.0,
 			"gaze": Vector2(-0.1, 0.0) if watch else Vector2(0.85 + (0.0 if busted > 0.0 else sin(t * 4.0) * 0.2), 0.12), "gape": 0.25 if watch else -1.0, "talk": busted > 0.0})
-		draw_rect(Rect2(c + Vector2(-96, -96), Vector2(120, 22)), Color("8a5a62").lightened(0.14)) # the arm of it
+		arm.show(self, c + Vector2(-110, -118))
 		var rem := c + Vector2(-78, -116)
 		draw_rect(Rect2(rem, Vector2(84, 20)), Color("2a2a30"))
 		for i in 5: draw_circle(rem + Vector2(12 + i * 10, 10), 3, Color("8a8a94") if i else Color("d8584a"))
@@ -1091,11 +1109,57 @@ class Shot extends Mini:
 		Sound.play("camera")
 		Sound.play("bonk", -6.0)
 
+	var yard: Scenery
+	var birds: Array[Node3D] = []
+
+	func _yard() -> void:
+		yard = Scenery.new(self, Vector2(840, 350), 186.0 if of == "stevebox" else 190.0, {"per": 62.0, "sky": Looker.sky(Color("9acbe0")), "night": Looker.dark()})
+		yard.ground(Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")), 0 if snowy else 6, 4.2 if of == "duckpond" else 1.0)
+		match of:
+			"duckpond":
+				for i in 8: yard.prop("tree", 30 + i * 118, 112 + (i % 2) * 10, {"n": i, "s": 0.62, "c": Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7).to_html(false)})
+				var mid := yard.floor_at(400, 270)
+				yard.m.at(mid, Vector3.ZERO, Vector3(1, 1, 0.55)).cyl(Vector3.ZERO, 6.1, 6.0, 0.03, Looker.water(Color("a89878")), 12, 0, 28)
+				yard.m.cyl(Vector3(0, 0.02, 0), 5.8, 5.8, 0.03, Looker.water(Color("b8d8e8") if snowy else Color("66aecb")), 0, 0.12, 28).at()
+				var s := yard.floor_at(299, 196)
+				yard.m.box(s + Vector3(0, 0.5, 0), Vector3(0.14, 1.0, 0.1), Color("6a4a30"), 1).box(s + Vector3(0, 1.0, 0.08), Vector3(2.04, 1.1, 0.06), Color("6a4a30"), 1).box(s + Vector3(0, 1.0, 0.12), Vector3(1.94, 1.0, 0.04), Color("f0e8d0"))
+				for q: Array in [["d8d0c0", "3a7a4a"], ["8a6a4a", "7a5a3e"]]: birds.append(yard.put(Scenery.duck(Color(q[0]), Color(q[1])), mid, 90.0, 1.7))
+			"stevebox":
+				_house(410, 178, 9.0, 3.0, Color("c8c0a8"), Color("7a5a5a"))
+				yard.panel(Rect2(556, 72, 74, 108), Color("f0ece0")).panel(Rect2(562, 78, 62, 102), Color("6a4a3a"), 1, 0.06) # his door
+				yard.panel(Rect2(324, 54, 142, 96), Color("f0ece0")).panel(Rect2(332, 62, 126, 80), Color("2a2a3a"), 0, 0.05) # the window's open
+				var b := yard.floor_at(280, 304)
+				yard.m.box(b + Vector3(0, 0.65, 0), Vector3(0.16, 1.3, 0.16), Color("6a4a30"), 1).soft(b + Vector3(0, 1.62, 0), Vector3(1.68, 0.74, 0.6), 0.14, Color("66666c"))
+				yard.m.box(b + Vector3(0.75, 2.1, 0.2), Vector3(0.08, 0.5, 0.05), Color("d84a3a")).box(b + Vector3(0.88, 2.3, 0.2), Vector3(0.3, 0.2, 0.05), Color("d84a3a"))
+			_:
+				_house(675, 180, 3.7, 2.4, Color("d8ccb4"), Color("8a4a42")) # our house, next door
+				yard.panel(Rect2(636, 88, 62, 92), Color("5a3a2e"), 1, 0.06)
+				yard.m.ball(yard.far_at(130, 60, 6.0), Vector3(0.55, 0.55, 0.05), Color("ffe48a") if not Looker.white() else Color("eef0ec"), 0, 0.35)
+				for i in 3: yard.prop("tree", 40 + i * 190, 178, {"n": i + 3, "s": 0.62, "c": Looker.ground(Color("56884a"), 0.7).to_html(false)})
+				for i in 9: yard.put(_gnome([Color("a63a32"), Color("3a6aa6"), Color("4a8a4a"), Color("c8a03a")][i % 4]), yard.floor_at(190 + i * 58, 292 + (i % 3) * 14))
+
+	func _house(x: float, y: float, wide: float, tall: float, col: Color, roof: Color) -> void:
+		var h := yard.floor_at(x, y)
+		yard.m.box(Vector3(h.x, tall / 2.0, -1.0), Vector3(wide, tall, 2.0), col, 9)
+		yard.m.gable(Vector3(h.x, tall, -1.0), Vector3(wide + 0.6, 1.2, 2.5), Looker.ground(roof, 0.9), 0 if snowy else 3, col)
+
+	func _gnome(c: Color) -> Node3D: # his head's right back
+		var b := Kit.Mesher.new().cyl(Vector3.ZERO, 0.26, 0.2, 0.55, c.darkened(0.25)).ball(Vector3(0, 0.72, 0.02), Vector3(0.2, 0.2, 0.19), Color("e8c0a0"))
+		b.ball(Vector3(0, 0.56, 0.14), Vector3(0.18, 0.2, 0.12), Color("f0ece0")).ball(Vector3(0, 0.72, 0.22), Vector3(0.05, 0.045, 0.04), Color("d89a80"))
+		for x: float in [-0.07, 0.07]: b.ball(Vector3(x, 0.8, 0.19), Vector3(0.022, 0.026, 0.02), Color("101010"))
+		b.bar(Vector3(0, 0.84, -0.05), Vector3(-0.1, 1.35, -0.3), 0.21, c, 0, 0, 9, 0.02)
+		return Kit.show(b.done())
+
 	func _draw() -> void:
 		frame(what[0], what[1] % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 350))
 		var a := r.position
-		draw_rect(r, Looker.sky(Color("8ec4dc")))
+		if yard == null: _yard()
+		for i in birds.size():
+			birds[i].position = yard.floor_at(duck(i).x, duck(i).y + 8.0) + Vector3(0, Scenery.HIGH + 0.05, 0)
+			birds[i].rotation_degrees.y = -75.0 if duck(i).x < ducks_was(i) else 75.0
+		if not birds.is_empty(): yard.again()
+		yard.show(self, a)
 		match of:
 			"duckpond": _pond(a)
 			"stevebox": _box(a)
@@ -1116,30 +1180,9 @@ class Shot extends Mini:
 		var steve_talks := of == "stevebox" and rest > 0.0 and not good and said == said.to_upper()
 		middle(area.position + Vector2(440, 446), ("Regular Steve: " if steve_talks else "") + said if rest > 0.0 or good else "" if misses == 0 else "All right. They've given up. Take it." if easy else "Again.", 24, UI.GREEN if good else Color("c8b0e8") if steve_talks else UI.TEXT)
 
-	func _grass(a: Vector2, y: float) -> void:
-		draw_rect(Rect2(a + Vector2(0, y), Vector2(840, 350 - y)), Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")))
-		for i in 40: draw_line(a + Vector2(fmod(i * 137.0, 840), y + 10 + fmod(i * 61.0, 330 - y)), a + Vector2(fmod(i * 137.0, 840) + 4, y + 2 + fmod(i * 61.0, 330 - y)), Looker.ground(Color("aebdd0") if snowy else Color("5e8a3c"), 0.7), 2)
-
 	func _pond(a: Vector2) -> void:
-		_grass(a, 110)
-		for i in 7:
-			draw_rect(Rect2(a + Vector2(40 + i * 124, 60), Vector2(12, 56)), Color("6a4a30"))
-			draw_circle(a + Vector2(46 + i * 124, 46), 38, Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7))
-			if snowy: Net.Pic._oval(self, a + Vector2(46 + i * 124, 26), Vector2(32, 17), Color("e8eef6"))
 		FirstGames.mom(self, a + Vector2(210 + fmod(clk * 9.0, 420.0), 140), 0.72, false, 4)
-		Net.Pic._oval(self, a + Vector2(400, 272), Vector2(372, 72), Looker.water(Color("9cb8cc") if snowy else Color("4a90b0")))
-		Net.Pic._oval(self, a + Vector2(400, 268), Vector2(350, 60), Looker.water(Color("b8d8e8") if snowy else Color("66aecb")))
-		draw_rect(Rect2(a + Vector2(294, 170), Vector2(10, 54)), Color("6a4a30"))
-		draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("f0e8d0")); draw_rect(Rect2(a + Vector2(236, 118), Vector2(126, 62)), Color("6a4a30"), false, 3)
 		for i in 2: draw_string(Kit.bold, a + Vector2(240, 143 + i * 26), ["DUCK POND", "NO DUCKS"][i], HORIZONTAL_ALIGNMENT_CENTER, 118, 21, Color("3a3026"))
-		for i in 2:
-			var d := a + duck(i)
-			var way := 1.0 if duck(i).x < ducks_was(i) else -1.0
-			Net.Pic._oval(self, d + Vector2(0, 12), Vector2(34, 5), Color(1, 1, 1, 0.3))
-			Net.Pic._oval(self, d, Vector2(28, 15), Color("8a6a4a") if i else Color("d8d0c0"))
-			draw_circle(d + Vector2(-22 * way, -18), 11, Color("3a7a4a") if i == 0 else Color("7a5a3e"))
-			draw_line(d + Vector2(-31 * way, -16), d + Vector2(-42 * way, -14), Color("f0b03a"), 6)
-			draw_circle(d + Vector2(-25 * way, -21), 2.5, Color.BLACK)
 
 	func ducks_was(i: int) -> float:
 		clk -= 0.1
@@ -1148,46 +1191,17 @@ class Shot extends Mini:
 		return x
 
 	func _box(a: Vector2) -> void:
-		draw_rect(Rect2(a + Vector2(130, 10), Vector2(560, 180)), Color("c8c0a8"))
-		draw_colored_polygon([a + Vector2(90, 20), a + Vector2(730, 20), a + Vector2(660, -0), a + Vector2(160, 0)], Color("7a5a5a"))
-		_grass(a, 186)
-		draw_rect(Rect2(a + Vector2(560, 66), Vector2(66, 122)), Color("6a4a3a")) # his door
-		draw_rect(Rect2(a + Vector2(330, 60), Vector2(130, 84)), Color("2a2a3a")); draw_rect(Rect2(a + Vector2(330, 60), Vector2(130, 84)), Color("f0ece0"), false, 5) # the window's open
 		draw_line(a + Vector2(352, 144), a + Vector2(372, 118), Color("a48cc4"), 9) # that isn't Steve. He's out here
 		for q in 3: draw_line(a + Vector2(372, 118), a + Vector2(380 + q * 5, 104 + q * 8), Color("a48cc4"), 5)
 		FirstGames.mom(self, a + Vector2(430, 206), 0.95, false, 3)
-		draw_rect(Rect2(a + Vector2(275, 220), Vector2(10, 84)), Color("6a4a30"))
-		draw_rect(Rect2(a + Vector2(228, 184), Vector2(104, 46)), Color("5a5a5a")); draw_circle(a + Vector2(228, 207), 23, Color("5a5a5a"))
-		draw_rect(Rect2(a + Vector2(322, 166), Vector2(6, 30)), Color("d84a3a")); draw_rect(Rect2(a + Vector2(322, 166), Vector2(20, 12)), Color("d84a3a"))
 		draw_string(Kit.bold, a + Vector2(226, 214), "HUMAN", HORIZONTAL_ALIGNMENT_CENTER, 104, 23, Color("f0f0e8"))
 		var s := a + Vector2(steve, 318)
-		for q: float in [-16.0, 16.0]: draw_line(s + Vector2(q, -40), s + Vector2(q, 0), Color("3a3a40"), 14)
-		draw_colored_polygon([s + Vector2(-30, -170), s + Vector2(30, -170), s + Vector2(46, -30), s + Vector2(-46, -30)], Color("b09a70"))
-		draw_line(s + Vector2(0, -166), s + Vector2(0, -34), Color("8a7850"), 4)
-		draw_circle(s + Vector2(0, -196), 32, Color("a48cc4"))
-		for q: float in [-12.0, 12.0]: draw_circle(s + Vector2(q, -202), 9, Color.WHITE); draw_circle(s + Vector2(q + clampf((at.x - steve) * 0.05, -4, 4), -202), 4, Color.BLACK)
-		Net.Pic._oval(self, s + Vector2(0, -184), Vector2(20, 6), Color("2a2220"))
-		Net.Pic._oval(self, s + Vector2(0, -222), Vector2(38, 7), Color("2a2624")); draw_circle(s + Vector2(0, -230), 22, Color("2a2624"))
 		var wave := sin(clk * 6.0) * 10.0
-		draw_line(s + Vector2(30, -156), s + Vector2(62, -190 + wave), Color("b09a70"), 15); draw_circle(s + Vector2(64, -196 + wave), 10, Color("a48cc4"))
+		Dolls.draw(self, "Regular Steve", s, 1.7, {"walk": 0.0 if absf(at.x + 30.0 - steve) < 12.0 else 1.6, "gaze": Vector2(clampf((at.x - steve) * 0.01, -0.8, 0.8), 0), "right": s + Vector2(72, -186 + wave), "gape": 0.5 if rest > 0.0 and not good else -1.0})
 
 	func _gnomes(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(840, 190)), Looker.sky(Color("9acbe0")))
-		draw_circle(a + Vector2(130, 60), 34, Color("fff0b0") if not Looker.white() else Color("eef0ec"))
-		draw_rect(Rect2(a + Vector2(560, 40), Vector2(230, 150)), Color("d8ccb4")) # our house, next door
-		draw_colored_polygon([a + Vector2(530, 44), a + Vector2(820, 44), a + Vector2(760, 0), a + Vector2(590, 0)], Color("8a4a42"))
-		draw_rect(Rect2(a + Vector2(640, 92), Vector2(54, 98)), Color("5a3a2e"))
-		_grass(a, 186)
 		FirstGames.mom(self, a + Vector2(600, 200), 0.9, true)
 		draw_circle(a + Vector2(560 - fmod(clk * 6.0, 200.0), 26), 4, Color("f8fff8")) # and that's what she's waving at
-		for i in 9:
-			var g := a + Vector2(190 + i * 58, 292 + (i % 3) * 14)
-			var c: Color = [Color("a63a32"), Color("3a6aa6"), Color("4a8a4a"), Color("c8a03a")][i % 4]
-			draw_colored_polygon([g + Vector2(-17, 0), g + Vector2(17, 0), g + Vector2(11, -32), g + Vector2(-11, -32)], c.darkened(0.2))
-			draw_circle(g + Vector2(0, -40), 13, Color("e8c0a0"))
-			draw_circle(g + Vector2(0, -31), 10, Color("f0ece0"))
-			draw_colored_polygon([g + Vector2(-14, -44), g + Vector2(12, -50), g + Vector2(-13, -80)], c) # his head's right back
-			draw_circle(g + Vector2(3, -46), 2, Color.BLACK)
 		var on := 1.0 - clampf(absf(sin(clk * 0.9)) / 0.42, 0.0, 1.0) if not easy else 0.0
 		var side := signf(cos(clk * 0.9))
 		for i in 16:
@@ -1298,25 +1312,46 @@ class Herd extends Mini:
 			waves.erase(w)
 			_wrong("Other way. Now they're ALL lookin'.")
 
+	var field: Scenery
+	var cows: Array[Node3D] = []
+
+	func _field(night: bool) -> void:
+		var snow := Looker.white()
+		field = Scenery.new(self, Vector2(840, 360), 230, {"sky": Color("1c2440") if night else Looker.sky(Color("9acbe0")), "night": night})
+		field.ground(Color("8c9bb2") if night and snow else Color("5a6a48") if night else Looker.ground(Color("7aa84e")), 0 if snow else 6, 3.4)
+		field.m.ball(field.far_at(720, 56, 6.0), Vector3(0.4, 0.4, 0.05), Color("f4f0d8") if night else Color("ffe48a"), 0, 0.35)
+		if night: # in the corn
+			for i in 26: field.m.box(field.far_at(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 90), 7.0), Vector3.ONE * 0.03, Color.WHITE, 0, 1.0)
+			for i in 15:
+				field.prop("corn", 10 + i * 59, 168, {}, i * 50.0, 1.0)
+				field.prop("corn", 36 + i * 59, 180, {}, i * 70.0, 0.9)
+		else:
+			_barn(field.floor_at(125, 152), snow)
+			for i in 15: field.m.box(field.floor_at(i * 60, 176) + Vector3(0, 0.3, 0), Vector3(0.1, 0.62, 0.1), Color("8a6a48"), 1)
+			for y: float in [0.22, 0.46]: field.m.box(field.floor_at(420, 176) + Vector3(0, y, 0), Vector3(11.4, 0.08, 0.05), Color("9a7a54"), 1)
+		for i in 5:
+			var hide: Color = [Color("d8c8b0"), Color("f0ece4"), Color("c8a888"), Color("e8e4dc"), Color("e8e0d0")][i]
+			cows.append(field.put(Scenery.cow(hide, Color("3a3230") if i != 2 else Color("8a5a3a"), i == 4), field.floor_at(WHERE[i], 296), 0.0, 1.3))
+
+	func _barn(b: Vector3, snow: bool) -> void:
+		field.m.box(b + Vector3(0, 0.75, 0), Vector3(1.9, 1.5, 1.4), Color("b03e34"), 9)
+		field.m.gable(b + Vector3(0, 1.5, 0), Vector3(2.1, 0.8, 1.6), Color("e4ecf4") if snow else Color("5a4a48"), 0 if snow else 3, Color("b03e34"))
+		field.m.box(b + Vector3(0, 0.44, 0.7), Vector3(0.6, 0.88, 0.03), Color("5a241e"), 1)
+		for q: Array in [[-0.32, 0.45, 0.06, 0.9], [0.32, 0.45, 0.06, 0.9], [0.0, 0.9, 0.7, 0.06]]: field.m.box(b + Vector3(q[0], q[1], 0.72), Vector3(q[2], q[3], 0.04), Color("f0e8d8"))
+
 	func _draw() -> void:
 		frame("BE A COW", "Copy the cow next to you: %s, on your turn." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
 		var night: bool = o.get("night", false)
-		draw_rect(r, Color("1c2440") if night else Looker.sky(Color("9acbe0")))
-		draw_circle(a + Vector2(720, 60), 30, Color("f4f0d8") if night else Color("fff0b0"))
-		if night: for i in 26: draw_circle(a + Vector2(fmod(i * 173.0, 840), 8 + fmod(i * 47.0, 120)), 1.6, Color(1, 1, 1, 0.6))
-		if night: # in the corn
-			for i in 55: draw_line(a + Vector2(i * 15.2 + 5, 154), a + Vector2(i * 15.2 + 4 + sin(i * 2.1 + t) * 4.0, 78 + fmod(i * 37.0, 34)), (Color("3a5a3a") if i % 2 else Color("466a40")).lerp(Color("aab6c6"), 0.62 if Looker.white() else 0.0), 7)
-		else: # the barn
-			draw_rect(Rect2(a + Vector2(60, 60), Vector2(130, 100)), Color("a83a32"))
-			draw_colored_polygon([a + Vector2(46, 64), a + Vector2(204, 64), a + Vector2(170, 24), a + Vector2(80, 24)], Color("5a4a48"))
-			draw_rect(Rect2(a + Vector2(104, 100), Vector2(42, 60)), Color("f0e8d8"), false, 5)
-		draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 210)), Color("8c9bb2") if night and Looker.white() else Color("5a6a48") if night else Looker.ground(Color("7aa84e")))
-		for i in 60: draw_line(a + Vector2(fmod(i * 137.0, 840), 170 + fmod(i * 61.0, 180)), a + Vector2(fmod(i * 137.0, 840) + 5, 160 + fmod(i * 61.0, 180)), Color("6e7e98") if night and Looker.white() else Looker.ground(Color("5e8a3c"), 0.7), 2)
-		if not night:
-			for i in 14: draw_rect(Rect2(a + Vector2(i * 60 + 26, 142), Vector2(8, 34)), Color("8a6a48"))
-			draw_rect(Rect2(a + Vector2(0, 150), Vector2(840, 6)), Color("8a6a48"))
+		if field == null: _field(night)
+		for i in 5: # where they're looking
+			var v := looks(i)
+			var h: Node3D = cows[i].get_node("head")
+			h.rotation = Vector3(v.y * 0.62 + sin(t * 2.0 + i) * 0.03, v.x * 0.85, 0)
+			h.position = Vector3(v.x * 0.16, 1.22 - v.y * 0.13, 0.3 if i == 4 else 0.72)
+		field.again()
+		field.show(self, a)
 		for i in 5: _cow(a + Vector2(WHERE[i], 190), i)
 		if stare <= 0.0 and not waves.is_empty() and not ended: # his turn's coming
 			var w: Array = waves[0]
@@ -1328,43 +1363,16 @@ class Herd extends Mini:
 		middle(a + Vector2(420, 346), said if c_ == UI.TEXT else "Gus: \"%s\"" % said, 23, c_)
 		for i in WAVES: draw_circle(area.position + Vector2(282 + i * 28, 446), 8, Color("3a4650") if i >= done_ else UI.GREEN if i < hits else Color("ff6a5a"))
 
+	func looks(i: int) -> Vector2: return heads[i] if stare <= 0.0 or i == 4 else Vector2(1, 0)
+
+	## What's on her, and what he's giving off.
 	func _cow(at: Vector2, i: int) -> void:
-		var him := i == 4
-		var hide: Color = Color("e8e0d0") if him else [Color("d8c8b0"), Color("f0ece4"), Color("c8a888"), Color("e8e4dc")][i]
-		var spot: Color = Color("3a3230") if i != 2 else Color("8a5a3a")
-		draw_rect(Rect2(at + Vector2(-44, 10), Vector2(88, 84)), hide.darkened(0.08))
-		draw_circle(at + Vector2(-24, 44), 17, spot); draw_circle(at + Vector2(28, 68), 13, spot)
-		if him: # it's only the front half
-			for q: float in [-18.0, 18.0]:
-				draw_line(at + Vector2(q, 92), at + Vector2(q, 118), Color("ecc4aa"), 15)
-				draw_rect(Rect2(at + Vector2(q - 13, 112), Vector2(26, 9)), Color("6a4a30"))
-		else:
-			for q: float in [-32.0, 32.0]: draw_rect(Rect2(at + Vector2(q - 9, 90), Vector2(18, 32)), hide.darkened(0.2)); draw_rect(Rect2(at + Vector2(q - 9, 116), Vector2(18, 8)), Color("3a3230"))
-		var v: Vector2 = heads[i]
-		if stare > 0.0 and not him: v = Vector2(1, 0)
-		var h := at + v * Vector2(20, 22) + Vector2(0, sin(t * 2.0 + i) * 2.0)
-		if v.y > 0: h.y += 14
-		for q: float in [-1.0, 1.0]:
-			Net.Pic._oval(self, h + Vector2(q * 48, -14), Vector2(18, 9), hide.darkened(0.15))
-			draw_line(h + Vector2(q * 22, -36), h + Vector2(q * 30, -54), Color("d8d0b8"), 8)
-		Net.Pic._oval(self, h, Vector2(38, 44), hide)
-		if i % 2 == 0: draw_circle(h + Vector2(14, -14), 16, spot)
-		var n := h + v * Vector2(12, 9) + Vector2(0, 22)
-		Net.Pic._oval(self, n, Vector2(28, 19), Color("e0a8a0"))
-		for q: float in [-10.0, 10.0]: draw_circle(n + Vector2(q, -2), 4, Color("8a5a58"))
-		var up := v.y < 0
-		if up: Net.Pic._oval(self, n + Vector2(0, 12), Vector2(12, 8), Color("7a3a3a"))
-		else: draw_line(n + Vector2(-9, 10), n + Vector2(9 + sin(t * 5.0 + i) * 3.0, 10), Color("8a5a58"), 3)
-		for q: float in [-15.0, 15.0]:
-			draw_circle(h + Vector2(q, -10), 8, Color.WHITE)
-			draw_circle(h + Vector2(q, -10) + v * 4.0, 4.5, Color.BLACK)
-			if him: draw_circle(h + Vector2(q, -10), 11, Color("20202a"), false, 3)
-		if him:
-			Net.Pic._oval(self, h + Vector2(0, 46), Vector2(20, 10), Color("6a4a2c")) # that's his own beard
-			if stare > 0.0: draw_circle(h + Vector2(44, -34 + fmod(t * 20.0, 14.0)), 5, Color("8ad0f0"))
-		else:
-			draw_rect(Rect2(h + Vector2(36, -12), Vector2(20, 16)), Color("f0c03a"))
-			draw_string(Kit.bold, h + Vector2(36, 1), NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 20, 13, Color("3a3020"))
+		var h := at + looks(i) * Vector2(26, 16) + Vector2(0, -4)
+		if i == 4:
+			if stare > 0.0: draw_rect(Rect2(h + Vector2(42, -34 + fmod(t * 20.0, 14.0)), Vector2(6, 9)), Color("8ad0f0"))
+			return
+		draw_rect(Rect2(h + Vector2(32, -14), Vector2(22, 17)), Color("f0c03a"))
+		draw_string(Kit.bold, h + Vector2(32, 0), NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 22, 14, Color("3a3020"))
 
 
 # ================================================================ the inspection
@@ -1481,48 +1489,69 @@ class Cupboards extends Mini:
 		draw_rect(Rect2(at + Vector2(-38, -27), Vector2(76, 8)), Color("4a9ac8"))
 		draw_string(Kit.bold, at + Vector2(-34, -2), "B.P.", HORIZONTAL_ALIGNMENT_CENTER, 68, 17, Color("4a6a8a"))
 
+	var room: Scenery
+	var insides: Array[Node3D] = [] # what there is to see of each, when it's open
+	var drape: Node3D
+	var skirt: Node3D # of the tablecloth
+	var opened := -1
+
+	func _inside(i: int, n: Node3D) -> void:
+		n.visible = false
+		insides[i] = n
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 366), 206, {"per": 88.0})
+		room.wall(Color("c2b6cc"), 8, Color("e4dce4")).ground(Color("9a8068"), 1)
+		insides.resize(5)
+		room.prop("fridge", x_of(0), 222, {"c": "9cc4ac"})
+		var lit := Kit.Mesher.new().box(Vector3(0, 0.62, 0.4), Vector3(0.7, 1.1, 0.02), Color("e8f8ff"), 0, 0.7)
+		for q in 3: lit.box(Vector3(0, 0.3 + q * 0.32, 0.42), Vector3(0.68, 0.02, 0.03), Color("9ab0b8"))
+		lit.soft(Vector3(-0.15, 0.72, 0.43), Vector3(0.2, 0.18, 0.06), 0.03, Color("d86a5a")).cyl(Vector3(0.18, 0.63, 0.43), 0.05, 0.05, 0.24, Color("f4f0e8"))
+		_inside(0, room.put(Kit.show(lit.done()), room.floor_at(x_of(0), 222)))
+		room.prop("stove", x_of(1), 220, {}, 0.0, 1.2)
+		_inside(1, room.put(Kit.show(Kit.Mesher.new().box(Vector3(0, 0.5, 0.45), Vector3(0.72, 0.5, 0.02), Color("ffb050"), 0, 1.2).done()), room.floor_at(x_of(1), 220)))
+		room.prop("sink", x_of(2), 220, {"c": "7a90a8"}, 0.0, 1.2)
+		var under := Kit.Mesher.new().box(Vector3(0, 0.5, 0.4), Vector3(1.1, 0.86, 0.02), Color("1c1c22"))
+		under.bar(Vector3(0, 0.9, 0.43), Vector3(0, 0.55, 0.43), 0.04, Color("b8c0c8")).bar(Vector3(0, 0.55, 0.43), Vector3(0.35, 0.55, 0.43), 0.04, Color("b8c0c8")).soft(Vector3(-0.32, 0.15, 0.43), Vector3(0.24, 0.1, 0.06), 0.03, Color("e8d050"))
+		_inside(2, room.put(Kit.show(under.done()), room.floor_at(x_of(2), 220)))
+		room.panel(Rect2(x_of(3) - 62, 34, 124, 104), Color("ece4e0"), 0, 0.05).panel(Rect2(x_of(3) - 54, 42, 108, 88), Color("5a5296"), 0, 0.07, 0.2) # the window, and the moon in it
+		room.m.ball(room.wall_at(x_of(3) + 26, 66, 0.1), Vector3(0.12, 0.12, 0.03), Color("f0e8c8"), 0, 0.6)
+		room.m.bar(room.wall_at(x_of(3) - 72, 28, 0.24), room.wall_at(x_of(3) + 72, 28, 0.24), 0.025, Color("c8a050"))
+		var cloth := Kit.Mesher.new()
+		for q in 9: cloth.cyl(Vector3(-0.6 + q * 0.15, -2.1, 0.08 * (q % 2)), 0.1, 0.085, 2.1, Color("d87a94").darkened(0.08 * (q % 2)), 15, 0, 7)
+		drape = room.put(Kit.show(cloth.done()), room.wall_at(x_of(3), 32, 0.24))
+		room.prop("table", x_of(4) + 4, 246, {"w": 1.45, "d": 0.8})
+		var on := room.floor_at(x_of(4) + 4, 246)
+		var fold := Kit.Mesher.new().box(Vector3(0, 0.79, 0), Vector3(1.56, 0.025, 0.92), Color("f0d8a4"), 5)
+		for q: float in [-0.3, 0.12]: fold.cyl(Vector3(q, 0.8, 0.1), 0.07, 0.06, 0.16, Color("f4f0e4"))
+		room.put(Kit.show(fold.done()), on)
+		skirt = room.put(Kit.show(Kit.Mesher.new().box(Vector3(0, 0.5, 0.45), Vector3(1.56, 0.6, 0.02), Color("e6cc96"), 5).done()), on)
+
 	func _draw() -> void:
 		frame("NOTHING TO DECLARE", "%s: pick up, put down. Keep both dishes away from where he looks next." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
-		draw_rect(r, Color("b0a8b8"))
-		for i in 21: draw_rect(Rect2(a + Vector2(i * 40, 0), Vector2(20, 210)), Color("a89eb2"))
-		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 156)), Color("8a7a6a"))
-		for i in range(1, 10): # the boards, as far as the edge of the picture
-			var from := i * 84.0
-			var over := (i - 5) * 20.0
-			var far := 1.0 if over == 0.0 else minf(1.0, ((840.0 if over > 0.0 else 0.0) - from) / over)
-			draw_line(a + Vector2(from, 210), a + Vector2(from + over * far, 210 + 156 * far), Color("7a6a5c"), 2)
+		if room == null: _room()
+		var now := goes if show_ > 0.0 else -1
+		if now != opened:
+			opened = now
+			for i in 3: insides[i].visible = i == now
+			drape.scale.x = 0.35 if now == 3 else 1.0
+			drape.position.x = room.wall_at(x_of(3) + (44 if now == 3 else 0), 0).x
+			skirt.visible = now != 4
+			room.again()
+		room.show(self, a)
 		for i in 5:
 			var c := a + Vector2(x_of(i), 214)
-			var open := show_ > 0.0 and goes == i
-			match i:
-				0:
-					draw_rect(Rect2(c + Vector2(-48, -150), Vector2(96, 156)), Color("98b8a4"))
-					draw_rect(Rect2(c + Vector2(-42, -88), Vector2(84, 88)), Color("dff0f4") if open else Color("88a894")); draw_rect(Rect2(c + Vector2(30, -136), Vector2(6, 34)), Color("e8f0ec"))
-				1:
-					draw_rect(Rect2(c + Vector2(-56, -110), Vector2(112, 116)), Color("e0dcd0"))
-					for q in 4: draw_circle(c + Vector2(-36 + q * 24, -98), 6, Color("4a4a50"))
-					draw_rect(Rect2(c + Vector2(-44, -76), Vector2(88, 62)), Color("ffb060") if open else Color("3a3034"))
-				2:
-					draw_rect(Rect2(c + Vector2(-62, -104), Vector2(124, 12)), Color("e8e4e0")); draw_rect(Rect2(c + Vector2(-56, -92), Vector2(112, 98)), Color("2a2a30") if open else Color("7a8a9a"))
-					draw_arc(c + Vector2(0, -116), 16, PI, TAU, 12, Color("c8d0d8"), 6); draw_circle(c + Vector2(16, -108 + fmod(t * 26.0, 16.0)), 3, Color("8ad0f0"))
-				3:
-					draw_rect(Rect2(c + Vector2(-54, -170), Vector2(108, 90)), Color("6a5a9a")); draw_circle(c + Vector2(20, -146), 11, Color("e8e0c0"))
-					var sway := sin(t * 1.6) * 5.0
-					for q in 6: draw_colored_polygon([c + Vector2(-58 + q * 19 , -176), c + Vector2(-39 + q * 19, -176), c + Vector2(-39 + q * 19 + sway + (34.0 if open else 0.0), 4), c + Vector2(-58 + q * 19 + sway + (34.0 if open else 0.0), 4)], Color("d890a8").darkened(0.08 * (q % 2)))
-				4:
-					draw_rect(Rect2(c + Vector2(-58, -20), Vector2(10, 60)), Color("6a4a30")); draw_rect(Rect2(c + Vector2(48, -20), Vector2(10, 60)), Color("6a4a30"))
-					draw_colored_polygon([c + Vector2(-66, -30), c + Vector2(66, -30), c + Vector2(72, -2 if open else 26), c + Vector2(-72, -2 if open else 26)], Color("e8d0a0"))
-					draw_rect(Rect2(c + Vector2(-18, -48), Vector2(14, 18)), Color("f0ece0")); draw_rect(Rect2(c + Vector2(8, -48), Vector2(14, 18)), Color("f0ece0"))
+			if i == 2: draw_rect(Rect2(c + Vector2(0, -98 + fmod(t * 26.0, 16.0)), Vector2(4, 6)), Color("8ad0f0"))
 			for q in 2: # only Norb can see these
 				if dishes[q] == i:
 					draw_set_transform(c + Vector2(0, -6 if i < 4 else 20), 0.0, Vector2.ONE)
 					_dish(Vector2.ZERO)
 					draw_set_transform(Vector2.ZERO)
 			if i == pick: draw_rect(Rect2(c + Vector2(-78, -184), Vector2(156, 240)), UI.AMBER, false, 3)
-		FirstGames.norb(self, a + Vector2(x_of(pick) - 40, 352), 0.0, false, 0.0, 0.62)
-		if -1 in dishes: _dish(a + Vector2(x_of(pick) - 40, 330))
+		FirstGames.norb(self, a + Vector2(x_of(pick) - 40, 356), 0.0, false, 0.0, 0.8)
+		if -1 in dishes: _dish(a + Vector2(x_of(pick) - 40, 318))
 		# him
 		var m := a + Vector2(him + 40, 360)
 		Dolls.draw(self, "The Auditor", m, 1.0, {"walk": 0.0, "gaze": Vector2(clampf((x_of(goes) - him) * 0.01, -0.9, 0.9) if clock > 0.86 else sin(t * 2.0) * 0.6, 0.05), "right": m + Vector2(28, -74)})
@@ -1665,49 +1694,46 @@ class Stairs extends Mini:
 		if ended: return
 		if e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_LEFT: hay = clampf(hay + e.relative.x / 900.0, 0.0, 1.12)
 
-	func _bale(at: Vector2) -> void:
-		draw_rect(Rect2(at + Vector2(0, -HIGH), Vector2(105, HIGH)), Color("d8b050"))
-		for q in 7: draw_line(at + Vector2(6 + q * 15, -HIGH + 6), at + Vector2(2 + q * 15, -6), Color("c09838"), 2)
-		for q: float in [24.0, 78.0]: draw_line(at + Vector2(q, -HIGH), at + Vector2(q, 0), Color("8a6a30"), 3)
-		draw_rect(Rect2(at + Vector2(0, -HIGH), Vector2(105, HIGH)), Color("9a7828"), false, 2)
+	var field: Scenery
+	var cows: Array[Node3D] = []
+	var bales: Array = [] # [which step, how high up, the bale]
+
+	func _field() -> void:
+		field = Scenery.new(self, Vector2(840, 360), 250, {"sky": Looker.sky(Color("f0c0a4"))})
+		field.ground(Looker.ground(Color("7aa84e")), 0 if Looker.white() else 6, 2.0)
+		field.m.ball(field.far_at(640, 128, 6.0), Vector3(0.6, 0.6, 0.05), Color("ffe2a0"), 0, 0.35)
+		for i in 15: field.m.box(field.floor_at(i * 60, 216) + Vector3(0, 0.3, 0), Vector3(0.1, 0.62, 0.1), Color("8a6a48"), 1)
+		for y: float in [0.22, 0.46]: field.m.box(field.floor_at(420, 216) + Vector3(0, y, 0), Vector3(11.4, 0.08, 0.05), Color("9a7a54"), 1)
+		var tall := HIGH / field.per / cos(deg_to_rad(Scenery.TILT))
+		for i in 3: for q in 3 - i:
+			var b := Kit.Mesher.new().soft(Vector3(0, tall / 2.0, -0.1), Vector3(1.39, tall, 0.9), 0.04, Color("dcb450").darkened(0.05 * ((i + q) % 2)), 23)
+			for x: float in [-0.38, 0.38]: b.box(Vector3(x, tall / 2.0, -0.1), Vector3(0.035, tall + 0.01, 0.92), Color("8a6a30"))
+			bales.append([i, q, field.put(Kit.show(b.done()), field.over(232 + i * 105, FLOOR - q * HIGH, FLOOR))])
+		for i in 4: cows.append(field.put(Scenery.cow([Color("f0ece4"), Color("d8c8b0"), Color("c8a888"), Color("e8e4dc")][i], Color("8a5a3a") if i == 2 else Color("3a3230")), Vector3.ZERO, 78.0, [0.6, 0.67, 0.74, 0.82][i]))
 
 	## From the side, looking right. Big ones are lower down.
-	func _side(f: Vector2, i: int, head := 0.0, look := 0.0) -> void:
-		var z: float = [0.8, 0.94, 1.08, 1.2][i]
-		var hide: Color = [Color("f0ece4"), Color("d8c8b0"), Color("c8a888"), Color("e8e4dc")][i]
-		var spot := Color("8a5a3a") if i == 2 else Color("3a3230")
-		for q: float in [-30.0, -20.0, 18.0, 28.0]: draw_rect(Rect2(f + Vector2(q * z - 4, -20), Vector2(9, 20)), hide.darkened(0.2))
-		var b := Rect2(f + Vector2(-38 * z, -50), Vector2(76 * z, 34))
-		draw_rect(b, hide)
-		draw_circle(b.position + Vector2(20, 14), 10, spot); draw_circle(b.position + Vector2(48 * z, 20), 8, spot)
-		draw_line(f + Vector2(-38 * z, -46), f + Vector2(-48 * z, -24 + sin(t * 3.0 + i) * 5.0), hide.darkened(0.2), 4)
-		var h := f + Vector2(50 * z, -52 + head * 22.0)
-		draw_line(f + Vector2(34 * z, -42), h, hide, 18)
-		Net.Pic._oval(self, h, Vector2(17, 14), hide)
-		Net.Pic._oval(self, h + Vector2(14, 6), Vector2(10, 9), Color("e0a8a0"))
-		Net.Pic._oval(self, h + Vector2(-13, -9), Vector2(9, 5), hide.darkened(0.2))
-		draw_circle(h + Vector2(3, -4), 4.5, Color.WHITE); draw_circle(h + Vector2(3 + 2.0 * (1.0 - look * 2.0), -4 - look * 2.0), 2.6, Color.BLACK)
+	func _side(f: Vector2, i: int, head := 0.0, look := 0.0, foot := FLOOR) -> void:
+		var c := cows[i]
+		c.position = field.over(f.x, f.y, foot) + Vector3(0, Scenery.HIGH, 0)
+		var h: Node3D = c.get_node("head")
+		h.rotation = Vector3(head * 0.7, -look * 0.9, 0)
+		h.position.y = 1.22 - head * 0.2
 
 	func _draw() -> void:
 		frame("THE WAY DOWN", "%s holds the hay out. Close, but not close enough to eat." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
-		draw_rect(r, Color("f0c8a0"))
-		draw_rect(Rect2(a, Vector2(840, 120)), Color("e8b0a0"))
-		draw_circle(a + Vector2(640, 128), 44, Color("fff0c0"))
-		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 150)), Looker.ground(Color("7aa84e")))
-		for i in 14: draw_rect(Rect2(a + Vector2(i * 62 + 12, 196), Vector2(8, 34)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, 204), Vector2(840, 6)), Color("8a6a48"))
-		draw_rect(Rect2(a + Vector2(0, FLOOR), Vector2(840, 360 - FLOOR)), Looker.ground(Color("6a963e"), 0.8))
-		for i in 3 - k: # the hay's a step lower for each one
-			for q in 3 - k - i: _bale(a + Vector2(180 + i * 105, FLOOR - q * HIGH))
-		_side(a + Vector2(120, FLOOR), 3)
-		for i in range(2, k, -1): _side(a + Vector2(120, FLOOR - (3 - i) * HIGH), i)
+		if field == null: _field()
+		for l: Array in bales: l[2].visible = l[0] < 3 - k and l[1] < 3 - k - l[0] # the hay's a step lower for each one
+		_side(Vector2(120, FLOOR), 3)
+		for i in range(2, k, -1): _side(Vector2(120, FLOOR - (3 - i) * HIGH), i)
 		for i: int in gone:
-			if i != k: _side(a + Vector2(600 + i * 120, FLOOR + 14), i, 1.0)
+			if i != k: _side(Vector2(600 + i * 120, FLOOR + 14), i, 1.0, 0.0, FLOOR + 14)
 		var f := path(at_)
 		var bob := 0.0 if stop > 0.0 or lunge > 0.0 or chew > 0.0 else absf(sin(took * 9.0)) * 3.0
-		_side(a + f + Vector2(0, -bob), k, 1.0 if lunge > 0.0 else 0.0, 1.0 if stop > 0.0 else 0.0)
+		_side(f + Vector2(0, -bob), k, 1.0 if lunge > 0.0 else 0.0, 1.0 if stop > 0.0 else 0.0)
+		field.again()
+		field.show(self, a)
 		if lunge > 0.0: middle(a + f + Vector2(54, -92), "!", 44, Color("ff5a4a"), Kit.bold)
 		if stop > 0.0: middle(a + f + Vector2(54, -86), "?", 36, UI.AMBER, Kit.bold)
 		if rest <= 0.0:
@@ -1788,14 +1814,9 @@ class Rack extends Mini:
 			Sound.play("thud")
 
 	func _crew(p: Vector2, i: int, holding: String) -> void:
-		var c: Color = [Color("9a7ac8"), Color("7ab0a8"), Color("c88aa8"), Color("8a9ad0")][i % 4]
-		Net.Pic._oval(self, p + Vector2(0, -56), Vector2(30, 58), c)
-		draw_circle(p + Vector2(0, -132), 26, c)
-		for q: float in [-1.0, 1.0]:
-			draw_line(p + Vector2(q * 10, -150), p + Vector2(q * 18, -176), c, 6)
-			draw_circle(p + Vector2(q * 18, -180), 11, Color("f4f0e4"))
-			draw_circle(p + Vector2(q * 18, -179), 4, Color.BLACK)
-		draw_arc(p + Vector2(0, -130), 10, 0.3, PI - 0.3, 10, Color("2a2036"), 3)
+		var c: String = ["9a7ac8", "7ab0a8", "c88aa8", "8a9ad0"][i % 4]
+		var look: Dictionary = Cast.look("Vleem").merged({"skin": c, "lanyard": "e8c84a", "tall": [0.9, 0.96, 0.86, 1.0][i % 4]}, true)
+		Dolls.draw(self, look, p, 1.8, {"slot": i, "face": 0.4 if p.x < area.position.x + 440 else -0.4, "right": p + Vector2(18, -88), "left": p + Vector2(-18, -88)} if holding != "" else {"slot": i, "face": 0.4})
 		if holding != "": _thing(p + Vector2(0, -92), holding, i)
 
 	func _thing(p: Vector2, what: String, i := 0) -> void:
@@ -1817,17 +1838,23 @@ class Rack extends Mini:
 			"hat":
 				Net.Pic._oval(self, p + Vector2(0, 12), Vector2(30, 6), Color("6a8a5a")); draw_rect(Rect2(p + Vector2(-15, -8), Vector2(30, 19)), Color("6a8a5a"))
 
+	var room: Scenery
+
+	func _room() -> void: # where the night shift has its lunch
+		room = Scenery.new(self, Vector2(840, 360), 278, {"per": 100.0})
+		room.wall(Color("7c74a4"), 10, Color("3e3856")).ground(Color("8880a0"), 5)
+		room.panel(Rect2(36, 36, 158, 82), Color("8a84a0"), 0, 0.03).panel(Rect2(40, 40, 150, 74), Color("2a2838"), 0, 0.05) # the menu
+		room.prop("fridge", 730, 292, {"c": "c4bcdc"}, 0.0, 1.15) # and what he came for
+		room.prop("table", 150, 296, {"w": 1.5, "d": 0.7, "c": "b0a4cc"})
+		room.prop("alienplant", 610, 284)
+
 	func _draw() -> void:
 		frame("A PERFECTLY ORDINARY COAT RACK", "%s to stay upright." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
 		var a := r.position
-		draw_rect(r, Color("5a5474"))
-		for i in 11: draw_rect(Rect2(a + Vector2(i * 80, 0), Vector2(3, 280)), Color("4e4868"))
-		draw_rect(Rect2(a + Vector2(0, 280), Vector2(840, 80)), Color("6a6078"))
-		draw_rect(Rect2(a + Vector2(40, 40), Vector2(150, 74)), Color("2a2838")) # the menu
+		if room == null: _room()
+		room.show(self, a)
 		for q in 3: draw_string(Kit.bold, a + Vector2(52, 62 + q * 21), ["TODAY: GREEN", "ALSO: PINK", "NOT PINK"][q], HORIZONTAL_ALIGNMENT_LEFT, 130, 17, [Color("8ae0a0"), Color("f0a0c0"), Color("9a96a8")][q])
-		draw_rect(Rect2(a + Vector2(680, 70), Vector2(100, 212)), Color("b8b0cc")); draw_rect(Rect2(a + Vector2(690, 150), Vector2(6, 40)), Color("e8e4f0")) # and what he came for
-		draw_line(a + Vector2(680, 140), a + Vector2(780, 140), Color("8a84a0"), 3)
 		var foot := a + Vector2(420, 338)
 		var k := 2.1
 		Net.Pic._oval(self, foot + Vector2(0, 4), Vector2(70, 14), Color(0, 0, 0, 0.18))
@@ -2056,17 +2083,26 @@ class Envelopes extends Mini:
 		get_viewport().set_input_as_handled()
 		_put(to)
 
+	var yard: Scenery
+
+	func _yard() -> void:
+		var snow := Looker.white()
+		yard = Scenery.new(self, Vector2(840, 366), 70, {"per": 48.0, "sky": Looker.sky(Color("8ec0dc")), "night": Looker.dark()})
+		yard.ground(Looker.ground(Color("74a452")), 0 if snow else 6, 2.0)
+		yard.m.box(yard.floor_at(425, 98) + Vector3(0, 0.01, 0), Vector3(16.6, 0.05, 0.9), Color("cfc4ac").lerp(Color("e6edf4"), 0.4 if snow else 0.0), 13) # the path, from the front door
+		var h := yard.floor_at(764, 86)
+		yard.m.box(h + Vector3(0, 1.5, -0.8), Vector3(2.9, 3.0, 1.6), Color("e8dcc0"), 9).box(h + Vector3(0, 0.62, 0.02), Vector3(0.75, 1.3, 0.06), Color("6a4030"), 1)
+		for x: float in [-0.95, 0.95]: yard.m.box(h + Vector3(x, 0.85, 0.02), Vector3(0.6, 0.6, 0.05), Color("f4f0e4")).box(h + Vector3(x, 0.85, 0.04), Vector3(0.48, 0.48, 0.05), Color("8ab0c0"), 0, 0.2)
+		yard.prop("mailbox", 40, 100, {}, 90.0, 1.0)
+		for x: float in [180.0, 330.0, 560.0]: yard.prop("bush", x, 74, {"n": int(x)}, 0.0, 0.8)
+
 	func _draw() -> void:
 		frame("MOM'S MAIL", "%s, left or right. Is it evidence? Mom's on her way." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
-		draw_rect(r, Looker.sky(Color("8ec0dc")))
-		draw_rect(Rect2(a + Vector2(0, 74), Vector2(840, 292)), Looker.ground(Color("74a452")))
-		draw_rect(Rect2(a + Vector2(30, 88), Vector2(800, 16)), Color("cfc4ac")) # the path, from the front door
-		draw_rect(Rect2(a + Vector2(700, 4), Vector2(126, 84)), Color("e8dcc0")); draw_colored_polygon([a + Vector2(686, 14), a + Vector2(838, 14), a + Vector2(838, 0), a + Vector2(700, 0)], Color("8a5a4a"))
-		draw_rect(Rect2(a + Vector2(744, 30), Vector2(36, 58)), Color("6a4030"))
+		if yard == null: _yard()
+		yard.show(self, a)
 		FirstGames.mom(self, a + Vector2(lerpf(752, 80, clampf(clock, 0, 1)), 100 - absf(sin(clock * 160.0)) * 3.0), 0.8)
-		draw_rect(Rect2(a + Vector2(34, 50), Vector2(8, 52)), Color("6a4a30")); draw_rect(Rect2(a + Vector2(16, 28), Vector2(48, 26)), Color("4a6a9a")); draw_rect(Rect2(a + Vector2(62, 16), Vector2(5, 20)), Color("d84a3a"))
 		for q in 2: # where it can go
 			var b := Rect2(a + Vector2(14 + q * 652, 150), Vector2(160, 180))
 			var lit := show_ > 0.0 and (way > 0) == (q == 1)
@@ -2212,36 +2248,34 @@ class Aloud extends Mini:
 				x += q[1] + gap
 		return l
 
-	func _agent(at: Vector2, c: Color, side: float, talks: bool) -> void:
+	func _agent(at: Vector2, side: float, talks: bool) -> void:
 		var up := show_ > 0.0 and talks
-		var tip := side * (0.05 + lean * 0.16) + (sin(t * 22.0) * 0.03 if up else 0.0)
-		draw_rect(Rect2(at + Vector2(-62, -96), Vector2(124, 96)), Color("6a3a34")) # an armchair
-		draw_circle(at + Vector2(-52, -96), 14, Color("6a3a34")); draw_circle(at + Vector2(52, -96), 14, Color("6a3a34"))
-		draw_set_transform(at + Vector2(0, -14), tip, Vector2.ONE)
-		draw_rect(Rect2(-34, -76, 68, 80), c)
-		draw_colored_polygon([Vector2(-10, -76), Vector2(10, -76), Vector2(0, -44)], Color("efe8d8"))
-		draw_line(Vector2(0, -72), Vector2(0, -46), c.darkened(0.3), 5)
-		Net.Pic._oval(self, Vector2(0, -102), Vector2(21, 25), Color("e2c6a8"))
-		draw_rect(Rect2(-21, -126, 42, 12), c.darkened(0.25)) # the hair. It's hard to say what color
-		for q: float in [-1.0, 1.0]:
-			draw_circle(Vector2(q * 8, -102), 2.4 + lean * 1.6 + (1.5 if up else 0.0), Color("2a2420"))
-			draw_line(Vector2(q * 30, -58), Vector2(q * (20 - lean * 14), -24 - lean * 60), c.lightened(0.08), 11)
-		if up: Net.Pic._oval(self, Vector2(0, -89), Vector2(5, 7), Color("5a2a24"))
-		else: draw_line(Vector2(-5, -89), Vector2(5, -89), Color("5a2a24"), 2.5)
-		draw_set_transform(Vector2.ZERO)
+		Dolls.draw(self, "Agent Taupe" if side < 0.0 else "Agent Beige", at + Vector2(0, 8), 1.2, {"pose": "sit", "face": side * 0.45, "walk": 0.0, "bend": Vector3(0.05 + lean * 0.28 + (sin(t * 22.0) * 0.03 if up else 0.0), 0, 0),
+			"lids": 0.0 if lean > 0.4 or up else -1.0, "gape": 0.9 if up else -1.0, "gaze": Vector2(0.4, 0.0)})
+
+	var room: Scenery
+
+	func _room() -> void: # his reports, bound
+		room = Scenery.new(self, Vector2(840, 366), 318, {"dim": 0.85})
+		room.wall(Color("6a4434"), 1).ground(Color("7a3e38"), 4)
+		for q in 3:
+			room.m.box(room.wall_at(420, 190 + q * 60, 0.15), Vector3(11.4, 0.06, 0.3), Color("4a2a20"), 1)
+			for i in 58:
+				var tall := 0.5 + ((i * 7 + q * 5) % 9) * 0.016
+				room.m.box(room.wall_at(7 + i * 14.6, 187 + q * 60, 0.13) + Vector3(0, tall / 2.0, 0), Vector3(0.165, tall, 0.22), Color("c8b088").darkened(0.13 * ((i * 5 + q) % 4)))
+		for x: float in [22.0, 818.0]: room.m.box(room.wall_at(x, 210, 0.16), Vector3(0.12, 3.6, 0.32), Color("4a2a20"), 1)
+		for x: float in [150.0, 690.0]: room.prop("armchair", x, 338, {"c": "7a3e36"}, 0.0, 1.35)
+		room.m.box(room.floor_at(420, 352) + Vector3(0, 0.03, 0), Vector3(1.5, 0.06, 0.8), Color("8a5a3a"), 1)
 
 	func _draw() -> void:
 		frame("OUT LOUD", "%s on a word to SAY it. Two to a line." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
-		draw_rect(r, Color("7a4a3a"))
-		for q in 3: # his reports, bound
-			draw_rect(Rect2(a + Vector2(0, 178 + q * 62), Vector2(840, 6)), Color("4a2a20"))
-			for i in 52: draw_rect(Rect2(a + Vector2(4 + i * 16, 136 + q * 62 + (i * 7 + q * 5) % 9), Vector2(13, 42 - (i * 7 + q * 5) % 9)), Color("c8b088").darkened(0.12 * ((i * 5 + q) % 4)))
-		draw_rect(Rect2(a + Vector2(0, 322), Vector2(840, 44)), Color("5a3a2c"))
+		if room == null: _room()
+		room.show(self, a)
 		draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("f4eedc")); draw_rect(Rect2(a + Vector2(30, 8), Vector2(780, 112)), Color("a89c80"), false, 3)
-		_agent(a + Vector2(150, 344), Color("cdb896"), 1.0, who == "Beige")
-		_agent(a + Vector2(690, 344), Color("a99a86"), -1.0, who == "Taupe")
+		_agent(a + Vector2(150, 344), 1.0, who == "Beige")
+		_agent(a + Vector2(690, 344), -1.0, who == "Taupe")
 		var big: float = 1.0 if show_ <= 0.0 and word in said[line] else 0.0
 		FirstGames.norb(self, a + Vector2(420, 352), sin(t * 2.0) * 0.03, false, big, 1.3)
 		draw_colored_polygon([a + Vector2(384, 278), a + Vector2(420, 288), a + Vector2(456, 278), a + Vector2(456, 306), a + Vector2(420, 316), a + Vector2(384, 306)], Color("8a5a44")) # the book
