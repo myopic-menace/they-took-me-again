@@ -57,8 +57,8 @@ static func stamp(kind: PackedByteArray, at: Vector2, r: float, k: int) -> void:
 			if at.distance_squared_to(Vector2(x + 0.5, z + 0.5)) < r * r and (k > 1 or kind[z * W + x] == 0): kind[z * W + x] = k
 
 
-static func _flat(m: Kit.Mesher, y: float, a: Vector2, b: Vector2, c: Vector2, col: Color, pat: int) -> void:
-	m.tri(Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(c.x, y, c.y), Vector3.UP, Vector3.UP, Vector3.UP, col, Vector2(a.x, -a.y), Vector2(b.x, -b.y), Vector2(c.x, -c.y), Vector2(pat, 0))
+static func _flat(m: Kit.Mesher, y: float, a: Vector2, b: Vector2, c: Vector2, col: Color, pat: int, glow := 0.0) -> void:
+	m.tri(Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(c.x, y, c.y), Vector3.UP, Vector3.UP, Vector3.UP, col, Vector2(a.x, -a.y), Vector2(b.x, -b.y), Vector2(c.x, -c.y), Vector2(pat, glow))
 
 
 ## A stroke along a line, with round ends. The squares underneath have corners, and nothing in a wood has.

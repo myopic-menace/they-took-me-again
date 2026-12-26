@@ -217,7 +217,7 @@ class Bump extends Turns.Desk:
 		var z := 98.0 / 75.0 / sin(deg_to_rad(62.0))
 		var c := table_.floor_at(20 + WIDE * 49, 20 + TALL * 49)
 		table_.m.soft(c + Vector3(0, -0.12, 0), Vector3(WIDE * 98 / 75.0 + 0.3, 0.2, TALL * z + 0.3), 0.06, Color("8a8c88"), 13)
-		for i in WIDE * TALL: table_.m.box(c + Vector3((i % WIDE - (WIDE - 1) / 2.0) * 98.0 / 75.0, 0, (i / WIDE - (TALL - 1) / 2.0) * z), Vector3(98.0 / 75.0, 0.05, z), Color("e8dcc0") if (i / WIDE + i % WIDE) % 2 == 0 else Color("a8825a"), 13)
+		for i in WIDE * TALL: table_.m.box(c + Vector3((i % WIDE - (WIDE - 1) / 2.0) * 98.0 / 75.0, 0, (i / WIDE - (TALL - 1) / 2.0) * z), Vector3(98.0 / 75.0, 0.05, z), Color("e8dcc0") if (i / WIDE + i % WIDE) % 2 == 0 else Color("a8825a"), 13, Scenery.OPEN) # he keeps it swept
 		var b := Kit.Mesher.new().soft(Vector3(-0.2, 0.36, 0), Vector3(1.5, 0.5, 0.5), 0.05, Color("e8e4dc")).soft(Vector3(0.74, 0.3, 0), Vector3(0.4, 0.38, 0.46), 0.08, Color("4a7aa8")).box(Vector3(0.8, 0.38, 0.22), Vector3(0.2, 0.16, 0.04), Color("bfe0e8"))
 		for x: float in [-0.7, 0.66]: b.at(Vector3(x, 0.12, 0.2), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.13, 0.13, 0.08, Color("1c1c20")).at()
 		var t_ := Kit.show(b.done())
@@ -255,7 +255,7 @@ class Bump extends Turns.Desk:
 			var s := square(q[2], q[3])
 			_man(s.get_center() + shake - Vector2(q[4] * 98.0, 0), q[0], q[1])
 			if i == pick and jolt <= 0.0 and pause <= 0.0 and not done:
-				draw_rect(s.grow(-3), UI.GREEN, false, 5.0)
+				draw_rect(s.grow(-3), Color(0.05, 0.05, 0.06, 0.75), false, 9.0); draw_rect(s.grow(-3), UI.GREEN, false, 5.0)
 		if jolt > 0.0 and pick < men.size() and men[pick][4] <= 0.0: # his finger
 			var f := square(men[pick][2], men[pick][3]).get_center() + Vector2(0, -34)
 			finger.stand(self, f + Vector2(0, 8))

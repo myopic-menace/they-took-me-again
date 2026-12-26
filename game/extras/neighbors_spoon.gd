@@ -155,7 +155,8 @@ class Rounds extends Mini:
 		draw_colored_polygon(PackedVector2Array([Vector2(v.end.x + 2, y), Vector2(v.end.x + 18, y - 9), Vector2(v.end.x + 18, y + 9)]), Color.WHITE)
 		draw_rect(Rect2(v.position.x, y - 2, 30, 4), Color.WHITE)
 		text(v.position + Vector2(-6, -10), "NORB", 19, UI.AMBER, Kit.bold)
-		text(v.position + Vector2(-6, 286), "TOO DEEP", 19, UI.DIM, Kit.bold)
+		draw_rect(Rect2(v.position + Vector2(-12, 268), Vector2(92 if not Settings.large else 122, 24)), Color(0, 0, 0, 0.6))
+		text(v.position + Vector2(-6, 286), "TOO DEEP", 19, UI.TEXT, Kit.bold)
 		# what's said
 		var his := ""
 		var c := Color("dfe6ff")
@@ -175,6 +176,7 @@ class Rounds extends Mini:
 			draw_colored_polygon(PackedVector2Array([b.position + Vector2(150, 75), b.position + Vector2(186, 75), b.position + Vector2(168, 94)]), CandleGames.PAPER)
 			draw_multiline_string(Kit.bold, b.position + Vector2(16, 32), hers, HORIZONTAL_ALIGNMENT_LEFT, 342, fit(Kit.bold, hers, 23, 342, 62), 2, CandleGames.INK)
 		if doubt > 0.02 and phase == "say":
+			draw_rect(Rect2(r.position + Vector2(566, 328), Vector2(296, 32)), Color(0, 0, 0, 0.7))
 			text(r.position + Vector2(574, 350), "They're listening...", 20, UI.AMBER)
 			bar(r.position + Vector2(724, 336), 130, doubt, Color("d8604a"))
 		for k in HOUSES.size(): draw_circle(a + Vector2(400 + k * 26, 452), 7, UI.GREEN if k < house else UI.AMBER if k == house else Color("3a3f4a"))

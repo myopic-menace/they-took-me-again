@@ -327,12 +327,15 @@ class Kick extends Mini:
 		var from := Vector2(mid.x, a.y + 330)
 		if last != Vector2.INF: # where the last one went
 			var at := _to(last)
+			for q: Vector2 in [Vector2(9, 9), Vector2(9, -9)]: draw_line(at - q, at + q, Color(0.05, 0.05, 0.06, 0.6), 7)
 			draw_line(at - Vector2(7, 7), at + Vector2(7, 7), Color("ffffff", 0.7), 3)
 			draw_line(at - Vector2(7, -7), at + Vector2(7, -7), Color("ffffff", 0.7), 3)
 		if fly < 0.0:
 			var to := _to(Vector2(aim, hard))
-			for i in 9: draw_circle(from.lerp(to, i / 9.0), 3.0, Color(1, 1, 1, 0.55))
-			draw_arc(to, 13, 0, TAU, 20, UI.GREEN, 3)
+			for i in 9:
+				draw_circle(from.lerp(to, i / 9.0), 4.5, Color(0.05, 0.05, 0.06, 0.6))
+				draw_circle(from.lerp(to, i / 9.0), 3.0, Color(1, 1, 1, 0.9))
+			ringed(to, 13, 0, TAU, 20, UI.GREEN, 3)
 			_ball(from, 1.0)
 		else:
 			var e := ends()

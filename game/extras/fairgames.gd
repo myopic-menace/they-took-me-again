@@ -413,7 +413,7 @@ class Stroll extends Turns.Desk:
 				"crumb": draw_circle(q, 4, Color("d8a050"))
 		if close():
 			draw_set_transform(Vector2(r.position.x + (him + me) / 2.0, ground + 4), 0.0, Vector2(1.0, 0.12))
-			draw_circle(Vector2.ZERO, 90, Color(UI.GREEN, 0.28))
+			draw_circle(Vector2.ZERO, 90, Color(UI.GREEN, 0.28) if not Looker.white() else Color("1f8a5a", 0.5))
 			draw_set_transform(Vector2.ZERO)
 		var man := Vector2(r.position.x + me, ground)
 		var goose := Vector2(r.position.x + him, ground + 10)
@@ -556,7 +556,10 @@ class Loop extends Turns.Desk:
 			q[0].speed = 3.0 if q[3] else 0.0
 		town.again()
 		town.show(self, r.position)
-		for i in 4: block(roofs[i].grow(-8), o.shops[i][0], 21, Color("f4f0e0"), Kit.bold, true)
+		for i in 4:
+			var wide := Kit.bold.get_string_size(o.shops[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 20
+			draw_rect(Rect2(roofs[i].get_center() - Vector2(wide / 2.0, 16), Vector2(wide, 32)), Color(0.05, 0.05, 0.06, 0.72))
+			block(roofs[i].grow(-8), o.shops[i][0], 21, Color("f4f0e0"), Kit.bold, true)
 		if shouted <= 0.0 and gap > 60.0 and fmod(t, 3.2) < 1.3: _bubble(him + Vector2(0, -36 if him.y > area.position.y + 130 else 38), "\"Excuse me!\"")
 		if shouted > 0.0:
 			var b: Rect2 = roofs[from]

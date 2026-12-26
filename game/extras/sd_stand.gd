@@ -320,7 +320,7 @@ class Moving extends Mini:
 			var stop: bool = go[i] <= 0.0
 			var mid: Vector2 = a + AT_[i]
 			draw_arc(mid, 50, 0, TAU, 40, Color(0, 0, 0, 0.1), 3)
-			draw_arc(mid, 60, -PI / 2, -PI / 2 + TAU * go[i], 40, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - go[i]) if not stop else Color("ff5a3a"), 6)
+			ringed(mid, 60, -PI / 2, -PI / 2 + TAU * go[i], 40, UI.GREEN.lerp(Color("ff5a3a"), 1.0 - go[i]) if not stop else Color("ff5a3a"), 6)
 			if stop: draw_arc(mid, 60, 0, TAU, 40, Color("ff5a3a", 0.4 + 0.4 * sin(t * 12.0)), 6)
 			var name_: String = says[i] if at_[i] > 0.0 else "..." if stop else ""
 			if name_ != "":
