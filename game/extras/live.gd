@@ -617,7 +617,11 @@ class Filibuster extends Mini:
 			var q := rect(i)
 			draw_rect(q, Color("3a5a4a") if i == at and hush <= 0.0 else Color("22262a")); draw_rect(q, UI.GREEN if i == at and hush <= 0.0 else UI.LINE, false, 3)
 			var w: String = CHAIN[n][order[i]]
-			middle(q.get_center() + Vector2(0, 8), w, mini(24, int(480.0 / w.length())), UI.TEXT, Kit.bold)
+			var cut := w.rfind(" ", int(w.length() * 0.6)) if w.length() > 22 else -1 # a long one takes two lines
+			if cut < 0: middle(q.get_center() + Vector2(0, 8), w, mini(24, int(480.0 / w.length())), UI.TEXT, Kit.bold)
+			else:
+				middle(q.get_center() + Vector2(0, -6), w.left(cut), 21, UI.TEXT, Kit.bold)
+				middle(q.get_center() + Vector2(0, 20), w.substr(cut + 1), 21, UI.TEXT, Kit.bold)
 		bar(area.position + Vector2(34, 366), 810, left if hush <= 0.0 else 0.0, UI.GREEN if left > 0.35 else Color("ff6a5a"))
 
 

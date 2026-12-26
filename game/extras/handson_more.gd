@@ -618,7 +618,7 @@ class Knees extends HandsOn.Hands:
 		draw_rect(Rect2(-24, -176, 108, 50), Color("d8584a")) # it's rubber
 		draw_rect(Rect2(14, -176, 32, 50), Color("3a3a44"))
 		draw_set_transform(Vector2.ZERO)
-		for i in ROW.size(): draw_circle(a + Vector2(30 + i * 22, 24), 7, Color("4a5a66") if i >= n else UI.GREEN)
+		dots(a + Vector2(30, 24), ROW.size(), func(i: int) -> Color: return Color("4a5a66") if i >= n else UI.GREEN, 22.0, 7.0)
 		strip()
 
 	func _it(c: Vector2, what: String, skin: Color) -> void:

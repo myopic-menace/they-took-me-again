@@ -989,7 +989,7 @@ class Bore extends Mini:
 		var h := r.position + Vector2(420, 118 + going * 60.0)
 		if up < 0.3: text(h + Vector2(66, -40 - fmod(t, 1.5) * 16.0), "Z z z", 24, Color("d8e8ff"), Kit.title)
 		draw_rect(r, UI.LINE, false, 2)
-		text(r.position + Vector2(16, 30), "AWAKE", 19, UI.TEXT, Kit.bold)
+		captioned(r.position + Vector2(18, 30), "AWAKE", 19, UI.TEXT, Kit.bold)
 		bar(r.position + Vector2(84, 16), 170, up, Color("ff8a5a") if up > 0.5 else UI.GREEN)
 		if show_ > 0.0: middle(area.position + Vector2(440, 412), line, 24, UI.GREEN if hit else Color("ff9a7a"))
 		else:

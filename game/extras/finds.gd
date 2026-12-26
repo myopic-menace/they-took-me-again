@@ -91,6 +91,7 @@ class Photo extends Mini:
 	var gnome := false
 	var ring := 0.0
 	var shots := 0
+	var drawn := Engine.get_frames_drawn() # when it was opened: there's nothing in the picture till it's been drawn
 
 	func matters() -> int: return 2
 
@@ -147,7 +148,7 @@ class Photo extends Mini:
 	func step(dt: float) -> void:
 		said_t -= dt
 		bad_t -= dt
-		if soft == null and t > 0.15 and shots < 5: # it's taken once, and goes blurry
+		if soft == null and t > 0.15 and shots < 5 and Engine.get_frames_drawn() > drawn + 3: # it's taken once, and goes blurry
 			shots += 1
 			var i := view.get_texture().get_image()
 			if i != null and not i.is_empty():
@@ -217,7 +218,13 @@ class Photo extends Mini:
 		edges(r)
 		draw_rect(r.grow(3), Color("efe6d0"), false, 6.0) # the white bit round the edge, that everybody writes on
 		var bottom := area.position + Vector2(area.size.x / 2, 470)
-		if said_t > 0.0: middle(bottom, said, 22, UI.GREEN if found else UI.AMBER)
+		if said_t > 0.0:
+			var c := UI.GREEN if found else UI.AMBER
+			var cut := said.find(" ", said.length() / 2) if said.length() > 84 else -1 # a long one takes two lines
+			if cut < 0: middle(bottom, said, 22, c)
+			else:
+				middle(bottom - Vector2(0, 10), said.left(cut), 20, c)
+				middle(bottom + Vector2(0, 14), said.substr(cut + 1), 20, c)
 		elif on >= 0 and been > Settings.by(0.12, 0.3): middle(bottom, spots[on][2], 22, UI.TEXT)
 		else: middle(bottom, o.ask, 22, UI.DIM)
 

@@ -761,8 +761,7 @@ class Banner extends Mini:
 		jaw.position.y = Scenery.HIGH + hand.wall_at(0, 25).y - bang * 0.22
 		if bang > 0.0 or shut != bang: hand.again()
 		shut = bang
-		hand.show(self, s - Vector2(60, 24))
-		draw_rect(Rect2(r.position + Vector2(0, r.size.y), Vector2(r.size.x, 116)), Color("121416")) # the rest of her's off the page
+		hand.stand(self, s + Vector2(0, 256), r)
 		for i in 3 + n() * 2: # and everybody who's come to see
 			var q := r.position + Vector2(48 + (i * 5 % 13) * 62, 352)
 			var h := 34.0 + (i * 7 % 4) * 9.0 + (absf(sin(t * 9.0 + i)) * 8.0 if bang > 0.0 or ended else 0.0)
