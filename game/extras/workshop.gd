@@ -1143,7 +1143,7 @@ class Balance extends Mini:
 			thing = Scenery.alone(self, Kit.show(b.done()), Vector2(440, 400))
 		else:
 			back_ = Scenery.new(self, Vector2(832, 398), 400, {"sky": Looker.sky(Color("7aa0c8")), "tilt": 14.0})
-			back_.ground(Looker.ground(Color("a8a294")), 13)
+			back_.open().ground(Looker.ground(Color("a8a294")), 13)
 			for i in 6: back_.put(Scenery.shop(1.7, 1.1 + ((i * 47) % 80) / 60.0, [Color("a8705a"), Color("9a9080"), Color("8a9a8a"), Color("b08a68")][i % 4], [Color("c84a3a"), Color("3a7a5a"), Color("4a6a9a")][i % 3]), back_.floor_at(70 + i * 140, 396))
 			b.box(Vector3(0, 1.55, 0), Vector3(1.0, 0.12, 6.0), Color("a87848"), 17).box(Vector3(0, 1.5, 0.0), Vector3(1.0, 0.1, 1.0), Color("8a6440"), 1)
 			for x: float in [-0.42, 0.42]: b.bar(Vector3(x, -2.0, 0), Vector3(x, 1.5, 0), 0.06, Color("8a9298"))
@@ -1228,7 +1228,7 @@ class Dig extends Mini:
 		frame("THE ARCHIVE", "%s: sniff about      %s: dig" % [Controls.key("move"), Controls.key("use")])
 		if soil == null:
 			soil = Scenery.new(self, Vector2(772, 376), 0, {"tilt": 62.0})
-			soil.ground(Color("7a5a3c"), 12)
+			soil.open().ground(Color("7a5a3c"), 12)
 			for i in 90: # clods
 				var q := Looker.speck(i)
 				soil.m.ball(soil.floor_at(q.x * 772, q.y * 376), Vector3(0.05 + 0.07 * Looker.speck(i + 200).x, 0.05, 0.07), Color("8a6848").darkened(0.25 * Looker.speck(i + 300).x), 12, 0, 4, 8)

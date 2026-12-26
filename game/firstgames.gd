@@ -1114,7 +1114,7 @@ class Shot extends Mini:
 
 	func _yard() -> void:
 		yard = Scenery.new(self, Vector2(840, 350), 186.0 if of == "stevebox" else 190.0, {"per": 62.0, "sky": Looker.sky(Color("9acbe0")), "night": Looker.dark()})
-		yard.ground(Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")), 0 if snowy else 6, 4.2 if of == "duckpond" else 1.0)
+		yard.open().ground(Looker.ground(Color("d6e0ec") if snowy else Color("7aa84e")), 0 if snowy else 6, 4.2 if of == "duckpond" else 1.0)
 		match of:
 			"duckpond":
 				for i in 8: yard.prop("tree", 30 + i * 118, 112 + (i % 2) * 10, {"n": i, "s": 0.62, "c": Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7).to_html(false)})
@@ -1701,7 +1701,7 @@ class Stairs extends Mini:
 
 	func _field() -> void:
 		field = Scenery.new(self, Vector2(840, 360), 250, {"sky": Looker.sky(Color("f0c0a4"))})
-		field.ground(Looker.ground(Color("7aa84e")), 0 if Looker.white() else 6, 2.0)
+		field.open().ground(Looker.ground(Color("7aa84e")), 0 if Looker.white() else 6, 2.0)
 		field.m.ball(field.far_at(640, 128, 6.0), Vector3(0.6, 0.6, 0.05), Color("ffe2a0"), 0, 0.35)
 		for i in 15: field.m.box(field.floor_at(i * 60, 216) + Vector3(0, 0.3, 0), Vector3(0.1, 0.62, 0.1), Color("8a6a48"), 1)
 		for y: float in [0.22, 0.46]: field.m.box(field.floor_at(420, 216) + Vector3(0, y, 0), Vector3(11.4, 0.08, 0.05), Color("9a7a54"), 1)
@@ -2089,7 +2089,7 @@ class Envelopes extends Mini:
 	func _yard() -> void:
 		var snow := Looker.white()
 		yard = Scenery.new(self, Vector2(840, 366), 70, {"per": 48.0, "sky": Looker.sky(Color("8ec0dc")), "night": Looker.dark()})
-		yard.ground(Looker.ground(Color("74a452")), 0 if snow else 6, 2.0)
+		yard.open().ground(Looker.ground(Color("74a452")), 0 if snow else 6, 2.0)
 		yard.m.box(yard.floor_at(425, 98) + Vector3(0, 0.01, 0), Vector3(16.6, 0.05, 0.9), Color("cfc4ac").lerp(Color("e6edf4"), 0.4 if snow else 0.0), 13) # the path, from the front door
 		var h := yard.floor_at(764, 86)
 		yard.m.box(h + Vector3(0, 1.5, -0.8), Vector3(2.9, 3.0, 1.6), Color("e8dcc0"), 9).box(h + Vector3(0, 0.62, 0.02), Vector3(0.75, 1.3, 0.06), Color("6a4030"), 1)

@@ -382,6 +382,7 @@ class Album extends Pages:
 	func _photo(z: Vector2) -> Scenery:
 		var sky: Color = [Color("c89aa8"), Color("b8443a"), Color("a88a6a"), Color("9ac0d8"), Color("a8c8d8"), Color("a8b8c8"), Color("d8a878")][n]
 		var s := Scenery.new(self, z, 200, {"sky": sky, "tilt": 16.0})
+		if n < 3: s.sheltered() # indoors, those are
 		match n:
 			0, 2:
 				s.wall(sky, 8, Color("e8dcc8")).ground([Color("8a5a6a"), Color(), Color("7a5a40")][n], 4 if n == 0 else 1)

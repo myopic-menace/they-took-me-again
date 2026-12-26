@@ -21,6 +21,7 @@ var tilt := TILT # and for a game played on the floor, from higher up
 var _drawn := false
 var _due := 0
 var _when := -1
+var _dry := false # no weather gets at it
 var _on: CanvasItem # the small game it's in. Whether that's out of doors goes for everything in it: "outside", or "inside"
 var _had := 0 # how much was in the picture when it was last asked
 var _roofed := false
@@ -98,6 +99,18 @@ func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
 	return self
 
 
+## Out of doors, whatever it's got for a floor: a square, a pond, a yard with the snow on it already.
+func open() -> Scenery:
+	_on.set_meta("outside", true)
+	return self
+
+
+## No weather in this one, whatever the rest of the small game's got: a photo of some other day.
+func sheltered() -> Scenery:
+	_dry = true
+	return self
+
+
 ## Anything on the wall, flat: a window, a sign, a door.
 func panel(r: Rect2, col: Color, pat := 0, out := 0.03, glow := 0.0) -> Scenery:
 	var c := cos(deg_to_rad(tilt))
@@ -141,7 +154,7 @@ func again() -> void: _due = 2
 
 ## Snow and rain stay off whatever's in a room, whatever they're doing to the town. A street's another matter.
 func _weather() -> void:
-	var roofed := _on.has_meta("inside") and not _on.has_meta("outside")
+	var roofed := _dry or _on.has_meta("inside") and not _on.has_meta("outside")
 	if roofed == _roofed and (not roofed or _had == view.get_child_count()): return
 	_roofed = roofed
 	_had = view.get_child_count()

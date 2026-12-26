@@ -669,7 +669,7 @@ class Press extends Mini:
 
 	func _square() -> void:
 		square = Scenery.new(self, Vector2(840, 340), 206, {"sky": Looker.sky(Color("8ab4c8")), "night": Looker.dark(), "dim": 0.9})
-		square.ground(Looker.ground(Color("9a9888")), 13, 0.8)
+		square.open().ground(Looker.ground(Color("9a9888")), 13, 0.8)
 		var b := square.floor_at(600, 206) + Vector3(0, 0, -0.9) # the town hall
 		square.m.box(b + Vector3(0, 1.3, 0), Vector3(5.6, 2.6, 0.6), Color("a8604c"), 2).box(b + Vector3(0, 2.62, 0.05), Vector3(5.9, 0.14, 0.8), Color("e8e0d0"))
 		for i in 6: square.m.box(b + Vector3(-2.25 + i * 0.9, 1.55, 0.31), Vector3(0.42, 0.74, 0.03), Color("e8e0d0")).box(b + Vector3(-2.25 + i * 0.9, 1.55, 0.33), Vector3(0.34, 0.66, 0.03), Color("3a4e60"))

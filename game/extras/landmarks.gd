@@ -378,7 +378,7 @@ class View extends Mini:
 		var o := area.position + Vector2((area.size.x - k * s.x) / 2.0, 66)
 		if corn == null:
 			corn = Scenery.new(self, Vector2(s) * k, 0, {"tilt": 80.0})
-			corn.ground(Color("d8c078"), 12)
+			corn.open().ground(Color("d8c078"), 12)
 			var w := k / 75.0
 			for j in s.y:
 				for i in s.x:
