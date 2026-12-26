@@ -227,6 +227,14 @@ class Mesher:
 	func ball(p: Vector3, r: Vector3, col: Color, pat := 0, glow := 0.0, rings := 7, segs := 12) -> Mesher:
 		return soft(p, r * 2, 99.0, col, pat, glow, rings, segs)
 
+	## Leaves that turn and fall, on a bough that's there all winter. `from` is where it leaves the trunk.
+	func bough(from: Vector3, to: Vector3, r: Vector3, col: Color, thick := 0.07) -> Mesher:
+		var bark := Color("4a3a2e")
+		var out := Vector3(to.x - from.x, 0, to.z - from.z).normalized()
+		bar(from, to, thick, bark, 1, 0, 5, thick * 0.6)
+		for q: Array in [[out * 0.7, 0.55], [out.rotated(Vector3.UP, 1.9) * 0.55, 0.65], [out.rotated(Vector3.UP, -1.9) * 0.55, 0.5]]: bar(to, to + (q[0] as Vector3) * r + Vector3(0, r.y * float(q[1]), 0), thick * 0.55, bark, 1, 0, 3, 0.01)
+		return ball(to, r, Color(col, maxf(0.16, minf(r.x, minf(r.y, r.z)) * 0.3)), 20, 0, 6, 10) # past 0.15, or it never comes down
+
 	## Upright cylinder or cone. `p` is the middle of its base.
 	func cyl(p: Vector3, r0: float, r1: float, tall: float, col: Color, pat := 0, glow := 0.0, segs := 12) -> Mesher:
 		var k := Vector2(pat, glow)
