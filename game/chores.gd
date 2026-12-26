@@ -117,8 +117,8 @@ static func play(which: String) -> Mini:
 		"eat": return Fair.Eat.new()
 		"race": return Fair.Race.new()
 		"dip": return Kitchen.Dip.new()
-		"mustard": return Kitchen.Dip.new({"title": "THE LAST TENDER", "want": 3, "sauce": "HONEY MUSTARD", "color": "e0a830",
-			"words": ["Dip it in the honey mustard. Don't rush her.", "Double dip. Nobody's looking.", "Now the crispy bit at the end."]})
+		"mustard": return Kitchen.Dip.new({"title": "THE LAST TENDER", "want": 3, "sauce": "HONEY MUSTARD", "color": "e0a830", "foods": ["tender", "bitten", "end"],
+			"words": ["Honey mustard. Don't rush her.", "Double dip. Nobody's looking.", "Now the crispy bit at the end."]})
 		"line": return Kitchen.Line.new()
 		"climb": return OnAir.Climb.new()
 		"claw": return Mini2.Claw.new()

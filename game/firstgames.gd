@@ -1526,7 +1526,11 @@ class Cupboards extends Mini:
 		draw_rect(r, Color("b0a8b8"))
 		for i in 21: draw_rect(Rect2(a + Vector2(i * 40, 0), Vector2(20, 210)), Color("a89eb2"))
 		draw_rect(Rect2(a + Vector2(0, 210), Vector2(840, 156)), Color("8a7a6a"))
-		for i in 11: draw_line(a + Vector2(i * 84, 210), a + Vector2(i * 84 + (i - 5) * 20, 366), Color("7a6a5c"), 2)
+		for i in range(1, 10): # the boards, as far as the edge of the picture
+			var from := i * 84.0
+			var over := (i - 5) * 20.0
+			var far := 1.0 if over == 0.0 else minf(1.0, ((840.0 if over > 0.0 else 0.0) - from) / over)
+			draw_line(a + Vector2(from, 210), a + Vector2(from + over * far, 210 + 156 * far), Color("7a6a5c"), 2)
 		for i in 5:
 			var c := a + Vector2(x_of(i), 214)
 			var open := show_ > 0.0 and goes == i

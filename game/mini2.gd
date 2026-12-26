@@ -357,8 +357,6 @@ class Catch extends Mini:
 		frame("THE FRYER", "%s moves the basket. Tenders only." % Controls.key("move"))
 		var at := area.position
 		Looker.room(self, Rect2(at + Vector2(20, 56), Vector2(840, 420)), "diner")
-		by.face(self, Rect2(at + Vector2(36, 74), Vector2(112, 112)))
-		by.words(self, at + Vector2(162, 84), 250, 80)
 		draw_rect(Rect2(at + Vector2(20, 440), Vector2(840, 36)), Color("7a5420")) # the oil
 		for i in 14: draw_circle(at + Vector2(50 + i * 61, 446 - fmod(t * 22.0 + i * 13.0, 14.0)), 4 + i % 3, Color("c89038"))
 		for b: Array in bits:
@@ -376,6 +374,9 @@ class Catch extends Mini:
 				for i in 5:
 					draw_circle(Vector2(-16 + i * 8, -6 - (i % 2) * 8), 12, Color("3f7a34"))
 			draw_set_transform(Vector2.ZERO)
+		# in front of what's falling, so she can be read
+		by.face(self, Rect2(at + Vector2(36, 74), Vector2(112, 112)))
+		by.words(self, at + Vector2(162, 84), 250, 80)
 		var p := at + Vector2(x, 412)
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-72, -14), p + Vector2(72, -14), p + Vector2(54, 44), p + Vector2(-54, 44)]), Color("a83a32"))
 		for i in 6:
@@ -753,100 +754,218 @@ class Invaders extends Mini:
 
 # ================================================================ the claw
 class Claw extends Mini:
-	## Line it up, drop it, and hope. The claw has the grip of a tired uncle.
+	## Line it up, drop it, and hope. The claw swings, and it has the grip of a tired uncle.
+	## One he hasn't got by the middle slips on the way, and lies where it fell: nearer the chute than it was. So a try is hardly ever for nothing.
+	const CHUTE := 95.0
+	const FLOOR := 398.0
 	var x := 120.0
 	var y := 0.0
 	var state := 0 # moving, dropping, lifting, carrying
-	var toys: Array = []
+	var toys: Array = [] # [where, a cow or not, which of the jokes]
 	var held := -1
-	var goes := 4
+	var goes := 5
 	var said := ""
 	var got := false
+	var swing := 0.0 # how far off to the side the claw hangs
+	var push := 0.0
+	var last := 0.0 # how fast he was moving it
+	var drop := 0.0 # where it was hanging when he let it go
+	var slips := -1.0 # where he loses it, on the way over
+	var fall: Array = [] # one on its way down: [which, how high, how fast]
+	var clock := 0.0 # what's left of the token
 	const JOKES := ["A SOCK. IT'S A SOCK.", "A SMALLER CLAW MACHINE.", "A COMB.", "A POTATO. WITH EYES. GLUED ON.", "SOMEBODY'S CAR KEYS.", "ANOTHER CLAW. IT'S WAVING.", "A COW! ...NO. A DOG IN A COW.", "A TOKEN. FOR A DIFFERENT ARCADE.", "IT'S ME. IT'S A TINY ME.", "A NOTE. \"NICE TRY.\""]
 
 	func matters() -> int: return 1
 
+	func token() -> float: return Settings.by(16.0, 11.0)
+
 	func begin() -> void:
-		var cow := randi() % 8 # never where they were, and never side by side
-		var other := (cow + randi_range(2, 6)) % 8
+		clock = token()
+		var cow := randi_range(2, 7) # never the first thing he meets, and never side by side
+		var other := (cow + randi_range(2, 4)) % 8
+		if other < 2: other = cow - 2 if cow > 3 else cow + 2
+		var what := range(JOKES.size())
+		what.shuffle()
 		for i in 8:
-			toys.append([250.0 + i * 72.0 + randf_range(-10, 10), i == cow or i == other, randi() % JOKES.size()])
+			toys.append([250.0 + i * 72.0 + randf_range(-10, 10), i == cow or i == other, what[i]])
+
+	## Where the claw really is.
+	func tip() -> float: return x + swing
 
 	func step(dt: float) -> void:
 		if ended:
 			return
+		var was := x
 		match state:
 			0:
-				x = clampf(x + Controls.stick().x * dt * 330.0, 90.0, 810.0)
+				if fall.is_empty():
+					x = clampf(x + Controls.stick().x * dt * 300.0, 90.0, 790.0)
+					clock -= dt
+					if clock <= 0.0: _drop() # and it goes by itself
 			1:
 				y += dt * 330.0
 				if y > 226.0:
 					state = 2
-					var best := 34.0 * Settings.by(1.3, 1.0)
+					var best := 36.0 * Settings.by(1.3, 1.0)
+					var off := 0.0
 					for i in toys.size():
-						if absf(toys[i][0] - x) < best:
-							best = absf(toys[i][0] - x)
+						if absf(toys[i][0] - drop) < best:
+							best = absf(toys[i][0] - drop)
+							off = best
 							held = i
+					slips = -1.0
+					var firm := 8.0 * Settings.by(1.5, 1.0)
+					if held >= 0 and off > firm: slips = lerpf(CHUTE, float(toys[held][0]), clampf((off - firm) / 20.0, 0.3, 0.9))
 					Sound.play("item" if held >= 0 else "thud", -6.0)
 			2:
 				y -= dt * 200.0
-				if held >= 0 and y < 130.0 and absf(toys[held][0] - x) > 17.0:
-					held = -1
-					said = "IT SLIPPED. IT ALWAYS SLIPS."
-					Sound.play("bonk")
 				if y <= 0.0:
 					y = 0.0
 					state = 3 if held >= 0 else 0
-					if held < 0:
-						goes -= 1
-						if said == "": said = "NOTHING. ZIP. AIR."
-						if goes <= 0: end(0.0, 1.2)
+					if held < 0: _over("NOTHING. ZIP. AIR.")
 			3:
-				x = move_toward(x, 90.0, dt * 300.0)
-				if x <= 91.0:
-					got = toys[held][1]
-					said = "A COW! A PLUSH COW!" if got else JOKES[int(toys[held][2]) % JOKES.size()]
-					toys.remove_at(held)
+				x = move_toward(x, CHUTE, dt * 260.0)
+				if slips > 0.0 and x <= slips:
+					fall = [held, 160.0, 0.0]
+					toys[held][0] = x
 					held = -1
 					state = 0
-					goes -= 1
-					Sound.play("win" if got else "bonk")
-					if got or goes <= 0:
-						end(1.0 if got else 0.0, 1.4)
+					Sound.play("bonk")
+				elif x <= CHUTE + 1.0: _won(held)
+		if not fall.is_empty():
+			fall[2] += dt * 900.0
+			fall[1] += fall[2] * dt
+			if fall[1] >= FLOOR:
+				var i: int = fall[0]
+				fall = []
+				if toys[i][0] < 160.0: _won(i) # it fell in by itself
+				else: _over("IT SLIPPED. BUT IT'S CLOSER.")
+		# it swings after him, and a bit less each time
+		var pull := 0.0 if dt <= 0.0 else (x - was) / dt
+		if state == 0 or state == 3:
+			push += -(pull - last) * 0.55 - (swing * 34.0 + push * 1.7) * dt
+			swing = clampf(swing + push * dt, -46.0, 46.0)
+		last = pull
+
+	func _drop() -> void:
+		state = 1
+		said = ""
+		drop = tip()
+
+	## One go's gone.
+	func _over(words: String) -> void:
+		said = words
+		goes -= 1
+		clock = token()
+		if goes <= 0: end(1.0 if got else 0.0, 1.4)
+
+	func _won(i: int) -> void:
+		got = toys[i][1]
+		var words: String = "A COW! A PLUSH COW!" if got else JOKES[int(toys[i][2])]
+		Sound.play("win" if got else "bonk")
+		poof(area.position + Vector2(CHUTE, 400), "", UI.GREEN if got else UI.AMBER, 12, "star")
+		toys.remove_at(i)
+		held = -1
+		state = 0
+		push = 0.0
+		if got: goes = 1
+		_over(words)
 
 	func _input(e: InputEvent) -> void:
 		if ended or not pressed(e):
 			return
 		get_viewport().set_input_as_handled()
-		if state == 0:
-			state = 1
-			said = ""
+		if state == 0 and fall.is_empty() and t > 0.3: _drop()
 
 	func _draw() -> void:
-		frame("GRABDUCTION", "%s moves the claw. %s drops it. Get a cow. Tries left: %d" % [Controls.key("move"), Controls.key("use"), goes])
+		frame("GRABDUCTION", "%s moves the claw. It SWINGS. %s drops it. Get a cow." % [Controls.key("move"), Controls.key("use")])
 		var o_ := area.position
 		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 410)), Color("3a1a3a"))
+		for i in 34: # it's space, in there
+			draw_circle(o_ + Vector2(60 + fmod(i * 97.0, 764.0), 96 + fmod(i * 61.0, 250.0)), 1.5 + i % 3 * 0.6, Color(1, 0.9, 1, 0.25 + 0.2 * sin(t * 2.0 + i)))
 		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 14)), Color("9aa0a4"))
-		draw_rect(Rect2(o_ + Vector2(40, 390), Vector2(110, 80)), Color("120812"))
-		draw_rect(Rect2(o_ + Vector2(150, 420), Vector2(690, 50)), Color("7a3a6a"))
+		draw_rect(Rect2(o_ + Vector2(40, 372), Vector2(110, 98)), Color("120812"))
+		draw_rect(Rect2(o_ + Vector2(144, 366), Vector2(8, 104)), Color("9a5a8a"))
+		draw_rect(Rect2(o_ + Vector2(152, 420), Vector2(688, 50)), Color("7a3a6a"))
+		middle(o_ + Vector2(95, 454), "PRIZES", 18, Color("ffe88a"), Kit.bold)
+		for i in goes: # the tokens he's got left
+			draw_circle(o_ + Vector2(822 - i * 28, 98), 11, Color("e0b040"))
+			draw_circle(o_ + Vector2(822 - i * 28, 98), 7, Color("f8d878"))
+		if state == 0 and not ended: bar(o_ + Vector2(56, 88), 150, clampf(clock / token(), 0.0, 1.0), UI.GREEN if clock > 3.0 else Color("ff6a5a"))
+		var hang := o_ + Vector2(x, 70)
+		var c := o_ + Vector2(tip(), 128 + y) if state != 1 else o_ + Vector2(drop, 128 + y)
 		for i in toys.size():
-			var p := o_ + (Vector2(x, 160 + y) if i == held else Vector2(toys[i][0], 398))
-			if toys[i][1]:
-				draw_circle(p, 26, Color("f0ece4"))
-				draw_circle(p + Vector2(-9, -6), 9, Color("2a2628"))
-				draw_circle(p + Vector2(12, 8), 7, Color("2a2628"))
-				draw_circle(p + Vector2(0, 11), 10, Color("e8a0b0"))
-				draw_circle(p + Vector2(-8, -10), 3, Color.BLACK)
-				draw_circle(p + Vector2(8, -10), 3, Color.BLACK)
-			else:
-				draw_circle(p, 23, Color.from_hsv(fmod(toys[i][2] * 0.27, 1.0), 0.45, 0.8))
-				draw_circle(p + Vector2(-7, -5), 4, Color.BLACK)
-				draw_circle(p + Vector2(7, -5), 4, Color.BLACK)
-		var c := o_ + Vector2(x, 128 + y)
-		draw_line(o_ + Vector2(x, 70), c, Color("c8ccd0"), 5)
+			var p := o_ + Vector2(toys[i][0], FLOOR)
+			if i == held: p = c + Vector2(0, 36)
+			elif not fall.is_empty() and fall[0] == i: p.y = o_.y + fall[1]
+			toy(p, toys[i][1], toys[i][2])
+		draw_rect(Rect2(hang + Vector2(-24, -8), Vector2(48, 16)), Color("6a7076"))
+		draw_line(hang, c, Color("c8ccd0"), 5)
 		draw_circle(c, 13, Color("c8ccd0"))
-		var wide := 14.0 if held >= 0 else 25.0
+		var wide := 16.0 if held >= 0 else 27.0
 		for k: float in [-1.0, 1.0]:
 			draw_polyline(PackedVector2Array([c, c + Vector2(k * (wide + 10), 24), c + Vector2(k * wide * 0.6, 48)]), Color("c8ccd0"), 6)
-		if said != "":
-			middle(o_ + Vector2(440, 250), said, 38, UI.AMBER, Kit.title)
+		if said != "": shout(o_ + Vector2(440, 250), said, 38, UI.AMBER, Kit.title)
+
+	## What's lying in there. It's all something.
+	func toy(p: Vector2, cow: bool, i: int) -> void:
+		if cow or i == 6:
+			if i == 6 and not cow: # there's a nose in it that's no cow's
+				for k: float in [-1.0, 1.0]: draw_circle(p + Vector2(k * 21, -10), 9, Color("a87444"))
+			else:
+				for k: float in [-1.0, 1.0]:
+					draw_colored_polygon(PackedVector2Array([p + Vector2(k * 10, -20), p + Vector2(k * 20, -34), p + Vector2(k * 20, -16)]), Color("e0d0a0"))
+					draw_circle(p + Vector2(k * 26, -9), 7, Color("2a2628"))
+			draw_circle(p, 25, Color("f4f0e8"))
+			draw_circle(p + Vector2(-11, -9), 9, Color("2a2628"))
+			draw_circle(p + Vector2(0, 11), 12, Color("e8a0b0") if cow else Color("a87444"))
+			for k: float in [-1.0, 1.0]:
+				if cow: draw_circle(p + Vector2(k * 4, 11), 2, Color("8a4a5a"))
+				draw_circle(p + Vector2(k * 9, -7), 5, Color.WHITE)
+				draw_circle(p + Vector2(k * 9, -7), 2.5, Color.BLACK)
+			if not cow: draw_circle(p + Vector2(0, 6), 5, Color("201810"))
+			return
+		match i:
+			0:
+				draw_line(p + Vector2(-6, -22), p + Vector2(-6, 10), Color("e8e4d8"), 20)
+				draw_line(p + Vector2(-6, 12), p + Vector2(16, 14), Color("e8e4d8"), 18)
+				for k in 2: draw_line(p + Vector2(-16, -18 + k * 8), p + Vector2(4, -18 + k * 8), Color("d84a4a"), 4)
+			1, 5:
+				if i == 1:
+					draw_rect(Rect2(p + Vector2(-19, -28), Vector2(38, 52)), Color("4a8ac8"))
+					draw_rect(Rect2(p + Vector2(-14, -20), Vector2(28, 22)), Color("1a1020"))
+				var g := p + Vector2(0, -16 if i == 1 else -8)
+				var k := 0.32 if i == 1 else 1.0
+				draw_line(g, g + Vector2(0, -16 * k), Color("c8ccd0"), 5 * k)
+				draw_circle(g, 12 * k, Color("c8ccd0"))
+				for z: float in [-1.0, 1.0]: draw_polyline(PackedVector2Array([g, g + Vector2(z * 24, 12 if z < 0 else -8 + sin(t * 6.0) * 6.0) * k, g + Vector2(z * 14, 28 if z < 0 else -26) * k]), Color("c8ccd0"), 6 * k)
+			2:
+				draw_rect(Rect2(p + Vector2(-26, 0), Vector2(52, 11)), Color("d88ac0"))
+				for q in 9: draw_rect(Rect2(p + Vector2(-26 + q * 6, 10), Vector2(3, 13)), Color("d88ac0"))
+			3:
+				draw_circle(p + Vector2(-8, 2), 19, Color("b08a58"))
+				draw_circle(p + Vector2(9, 5), 17, Color("b08a58"))
+				for k: float in [-8.0, 8.0]:
+					draw_circle(p + Vector2(k, -4), 8, Color.WHITE)
+					draw_circle(p + Vector2(k + 2, -1), 3.5, Color.BLACK)
+			4:
+				draw_arc(p + Vector2(0, -8), 12, 0, TAU, 20, Color("d8b048"), 4)
+				draw_line(p + Vector2(4, 2), p + Vector2(15, 22), Color("c8ccd0"), 6)
+				draw_line(p + Vector2(-4, 2), p + Vector2(-15, 22), Color("b8a068"), 6)
+				draw_rect(Rect2(p + Vector2(-26, 8), Vector2(16, 15)), Color("2a2a30"))
+			7:
+				draw_circle(p + Vector2(0, 4), 19, Color("4a9a8a"))
+				draw_arc(p + Vector2(0, 4), 14, 0, TAU, 22, Color("a8e8d8"), 3)
+				middle(p + Vector2(0, 12), "?", 22, Color("e8fff8"), Kit.bold)
+			8:
+				draw_colored_polygon(PackedVector2Array([p + Vector2(-10, -4), p + Vector2(10, -4), p + Vector2(18, 24), p + Vector2(-18, 24)]), Color("26262c"))
+				draw_circle(p + Vector2(0, -8), 13, Color("ecc4aa"))
+				draw_arc(p + Vector2(0, -6), 11, 0.2, PI - 0.2, 12, Color("6a4a32"), 5)
+				for k: float in [-1.0, 1.0]:
+					draw_circle(p + Vector2(k * 5, -9), 4.5, Color.WHITE)
+					draw_circle(p + Vector2(k * 5, -9), 2, Color.BLACK)
+				draw_rect(Rect2(p + Vector2(-19, -20), Vector2(38, 4)), Color("121216"))
+				draw_rect(Rect2(p + Vector2(-11, -33), Vector2(22, 14)), Color("121216"))
+			_:
+				draw_rect(Rect2(p + Vector2(-22, -10), Vector2(44, 34)), Color("f4eed8"))
+				for q in 3: draw_line(p + Vector2(-15, -2 + q * 8), p + Vector2(15 - q * 5, -2 + q * 8), Color("8a8a98"), 2.5)
