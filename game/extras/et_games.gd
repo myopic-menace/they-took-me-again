@@ -195,17 +195,39 @@ class Pool extends Mini:
 				elif q[0] < -0.0001: best = minf(best, (R - q[1]) / q[0])
 		return [a + way * maxf(best, 0.0), which]
 
+	var room: Scenery
+	var cue: Scenery
+	var ones: Array = [] # the balls, four times as big
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(876, 422), 0, {"tilt": 80.0, "dim": 0.95})
+		room.ground(Color("4a3040"), 4, 2.0)
+		var k := 1.0 / 75.0 / sin(deg_to_rad(80.0))
+		var mid := room.floor_at(438, 212)
+		room.m.box(mid + Vector3(0, 0.1, 0), Vector3(700.0 / 75.0, 0.2, 350.0 * k), Color("2a7a5a"), 15)
+		for z: float in [-1.0, 1.0]:
+			room.m.box(mid + Vector3(0, 0.2, z * 200.0 * k), Vector3(764.0 / 75.0, 0.44, 30.0 * k), Color("6a3e24"), 1).box(mid + Vector3(z * 367.0 / 75.0, 0.2, 0), Vector3(30.0 / 75.0, 0.44, 430.0 * k), Color("6a3e24"), 1)
+			for x: float in [-1.0, 1.0]: room.m.soft(mid + Vector3(x * 176.0 / 75.0, 0.18, z * 181.0 * k), Vector3(300.0 / 75.0, 0.3, 14.0 * k), 0.04, Color("1e5a44"))
+			room.m.soft(mid + Vector3(z * 356.0 / 75.0, 0.18, 0), Vector3(14.0 / 75.0, 0.3, 312.0 * k), 0.04, Color("1e5a44"))
+			for i in 6: room.m.ball(mid + Vector3((i - 2.5) * 116.0 / 75.0, 0.43, z * 200.0 * k), Vector3(0.05, 0.02, 0.05), Color("e8d8b0"))
+		for i in POCKETS.size(): room.m.cyl(room.floor_at(POCKETS[i].x + 88, POCKETS[i].y + 41) + Vector3(0, 0.03, 0), 0.42 if i % 3 != 1 else 0.36, 0.42 if i % 3 != 1 else 0.36, 0.42, Color("c8a050"), 0, 0, 24).cyl(room.floor_at(POCKETS[i].x + 88, POCKETS[i].y + 41) + Vector3(0, 0.05, 0), 0.35 if i % 3 != 1 else 0.3, 0.35 if i % 3 != 1 else 0.3, 0.42, Color("0a0a0c"), 0, 0, 24)
+		cue = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-1.4, 0.2, 0), Vector3(-0.4, 0.2, 0), 0.07, Color("4a2418"), 1, 0, 10, 0.055).bar(Vector3(-0.4, 0.2, 0), Vector3(1.38, 0.2, 0), 0.055, Color("d8a860"), 1, 0, 10, 0.035).bar(Vector3(1.38, 0.2, 0), Vector3(1.46, 0.2, 0), 0.038, Color("8ac0f0")).done()), Vector2(230, 70), {"tilt": 0.0})
+		for i in COLORS.size():
+			var b := Kit.Mesher.new().ball(Vector3(0, 0.7333, 0), Vector3.ONE * 0.6933, Color(COLORS[i]) if i < 9 else Color("f4f0e4"), 0, 0.06, 14, 24)
+			if i == 9: for j in 7: b.at(Vector3(0, 0.7333, 0), Vector3.ZERO).cyl(Vector3(0, -0.24 + j * 0.07, 0), sqrt(0.4807 - pow(-0.24 + j * 0.07, 2)) + 0.012, sqrt(0.4807 - pow(-0.17 + j * 0.07, 2)) + 0.012, 0.07, Color(COLORS[9]), 0, 0.06, 26).at()
+			var all := Node3D.new()
+			if i > 0:
+				b.at(Vector3(0, 0.7333, 0.66), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.34, 0.32, 0.05, Color.WHITE, 0, 0.1, 20).at()
+				all.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.7333, 0.75)), str(i), 0.5, Color("18181c")))
+			all.add_child(Kit.show(b.done()))
+			ones.append(Scenery.alone(self, all, Vector2(130, 130), {"tilt": 0.0}))
+
 	func _draw() -> void:
 		if rack.is_empty(): return
 		frame((rack[0] as String).to_upper(), "%s: turn. %s: how hard. %s: hit it. %s: put it down" % ["Left, right", "Up, down", Controls.key("use"), Controls.key("back")])
 		var a := table()
-		draw_rect(Rect2(a - Vector2(32, 32), Vector2(764, 414)), Color("4a2a1a"))
-		draw_rect(Rect2(a - Vector2(30, 30), Vector2(760, 410)), Color("6a3e24"))
-		draw_rect(Rect2(a - Vector2(12, 12), Vector2(724, 374)), Color("1e5a44"))
-		draw_rect(Rect2(a, Vector2(700, 350)), Color("2a7a5a"))
-		for i in 3: draw_circle(a + Vector2(175 + i * 175, -21), 3, Color("e8d8b0"))
-		for i in 3: draw_circle(a + Vector2(175 + i * 175, 371), 3, Color("e8d8b0"))
-		for i in POCKETS.size(): draw_circle(a + POCKETS[i], 27.0 if i % 3 != 1 else 23.0, Color("0e0e10"))
+		if room == null: _room()
+		room.show(self, area.position + Vector2(2, 48))
 		if not rolling and wait <= 0.0:
 			var q := ahead()
 			var way := Vector2.from_angle(aim)
@@ -219,18 +241,16 @@ class Pool extends Mini:
 				var n := Vector2(-way.x if q[0].x < R + 1 or q[0].x > 699 - R else way.x, -way.y if q[0].y < R + 1 or q[0].y > 349 - R else way.y)
 				draw_line(a + q[0], a + q[0] + n * far, Color(1, 1, 1, 0.3), 2.0)
 			var back: Vector2 = a + balls[0][0] - way * (R + 8 + power * 46)
-			draw_line(back, back - way * 210, Color("d8a860"), 6.0)
-			draw_line(back, back - way * 8, Color("8ac0f0"), 6.0)
+			draw_set_transform(back, aim)
+			cue.stand(self, Vector2(-110, 25))
+			draw_set_transform(Vector2.ZERO)
 		for b: Array in balls:
 			if b[3]: continue
 			var at: Vector2 = a + b[0]
 			draw_circle(at + Vector2(3, 4), R, Color(0, 0, 0, 0.3))
-			draw_circle(at, R, Color(COLORS[b[2]]))
-			if b[2] == 9: draw_line(at + Vector2(-R + 2, 0), at + Vector2(R - 2, 0), Color.WHITE, 8.0)
-			if b[2] > 0:
-				draw_circle(at, 7.0, Color.WHITE)
-				draw_string(Kit.bold, at + Vector2(-3.6, 4.6), str(b[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("18181c"))
-			else: draw_circle(at + Vector2(-4, -4), 3.0, Color.WHITE)
+			draw_set_transform(at, 0.0, Vector2.ONE * R / 52.0)
+			(ones[b[2]] as Scenery).stand(self, Vector2(0, 55))
+			draw_set_transform(Vector2.ZERO)
 		text(area.position + Vector2(90, 491), "Shots: %d" % shots, 21, UI.AMBER, Kit.bold)
 		middle(area.position + Vector2(470, 491), "Don't sink the eight" if balls.any(func(b: Array) -> bool: return b[2] == 8) else "Sink them all", 19, UI.DIM)
 		bar(area.position + Vector2(650, 478), 140, power, Color("f0a040"))

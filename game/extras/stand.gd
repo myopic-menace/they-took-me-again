@@ -367,32 +367,52 @@ class Rush extends Mini:
 
 	func icon(p: Vector2, i: int, k: int, big := 1.0) -> void:
 		var c := Color(shelf(i)[k][2])
-		if i == 0:
-			draw_rect(Rect2(p - Vector2(8, 13) * big, Vector2(16, 26) * big), c)
-			draw_rect(Rect2(p - Vector2(8, 15) * big, Vector2(16, 3) * big), Color("b8bec4"))
-			draw_rect(Rect2(p - Vector2(8, 4) * big, Vector2(16, 6) * big), c.lightened(0.45))
-		elif i == 1:
-			draw_rect(Rect2(p - Vector2(12, 1) * big, Vector2(24, 14) * big), Color("d8d4c8"))
-			draw_circle(p - Vector2(0, 2) * big, 11 * big, c)
+		var key := "%d %d" % [i, k]
+		if not food.has(key): food[key] = Scenery.alone(self, _food(i, k, c), Vector2(130, 100), {"tilt": 24.0})
+		draw_set_transform(p + Vector2(0, 13 * big), 0.0, Vector2.ONE * big / 2.0)
+		(food[key] as Scenery).stand(self, Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
+
+	## Twice as big as it's going to be.
+	func _food(i: int, k: int, c: Color) -> Node3D:
+		var b := Kit.Mesher.new()
+		if i == 0: b.cyl(Vector3.ZERO, 0.22, 0.22, 0.64, c, 0, 0, 16).cyl(Vector3(0, 0.64, 0), 0.22, 0.18, 0.05, Color("b8bec4"), 0, 0, 16).cyl(Vector3(0, 0.22, 0), 0.228, 0.228, 0.22, c.lightened(0.45), 0, 0, 16)
+		elif i == 1: b.cyl(Vector3.ZERO, 0.22, 0.36, 0.32, Color("e4e0d4"), 0, 0, 20).ball(Vector3(0, 0.32, 0), Vector3(0.32, 0.15, 0.32), c, 0, 0.05).ball(Vector3(0.06, 0.46, 0.04), Vector3(0.12, 0.06, 0.1), c.lightened(0.15))
 		else:
 			match k: # each its own shape, so that it isn't only the color
-				0: draw_colored_polygon(PackedVector2Array([p + Vector2(-13, 9) * big, p + Vector2(13, 9) * big, p + Vector2(0, -13) * big]), c)
-				1: for j in 3: draw_circle(p + Vector2(j * 9 - 9, 5 * (j % 2) - 2) * big, 7 * big, c)
+				0: for j in 4: b.at(Vector3(j * 0.16 - 0.24, 0.26, (j % 2) * 0.12), Vector3(78, 0, j * 24 - 36)).cyl(Vector3(0, -0.03, 0), 0.3, 0.3, 0.05, c.lightened(0.1 * (j % 2)), 12, 0, 3).at()
+				1: for j in 5: b.ball(Vector3([-0.3, 0.0, 0.3, -0.14, 0.16][j], 0.16 + (0.26 if j > 2 else 0.0), 0.05), Vector3(0.2, 0.17, 0.18), c.lightened(0.08 * (j % 2)), 12)
 				2:
-					for j in 2: draw_arc(p + Vector2(j * 12 - 6, -2) * big, 7 * big, 0, TAU, 14, c, 4 * big)
-					draw_line(p + Vector2(-8, 4) * big, p + Vector2(8, 11) * big, c, 4 * big)
-				3:
-					draw_circle(p, 12 * big, c)
-					draw_circle(p, 8 * big, c.lightened(0.35))
-				_: for j in 4: draw_line(p + Vector2(j * 6 - 9, -11) * big, p + Vector2(j * 6 - 9, 11) * big, c.lightened(0.12 * (j % 2)), 5 * big)
+					for j in 14:
+						var u := j * TAU / 14.0
+						var v := (j + 1) * TAU / 14.0
+						for x: float in [-0.17, 0.17]: b.bar(Vector3(x + cos(u) * 0.18, 0.4 + sin(u) * 0.18, 0), Vector3(x + cos(v) * 0.18, 0.4 + sin(v) * 0.18, 0), 0.065, c)
+					b.bar(Vector3(-0.14, 0.26, 0.06), Vector3(0.2, 0.06, 0.06), 0.065, c).bar(Vector3(0.14, 0.26, 0.1), Vector3(-0.2, 0.06, 0.1), 0.065, c)
+				3: for j in 3: b.at(Vector3(j * 0.2 - 0.2, 0.26 + (j % 2) * 0.1, j * 0.08), Vector3(76, 0, 0)).cyl(Vector3.ZERO, 0.24, 0.24, 0.07, c, 0, 0, 16).cyl(Vector3(0, 0.05, 0), 0.18, 0.18, 0.03, c.lightened(0.4), 0, 0, 16).at()
+				_: for j in 4: b.at(Vector3(j * 0.17 - 0.26, 0.34, 0.03 * j), Vector3(0, 0, j * 7 - 10)).soft(Vector3.ZERO, Vector3(0.13, 0.66, 0.06), 0.03, c.lightened(0.14 * (j % 2)), 12).at()
+		return Kit.show(b.done())
+
+	var booth: Scenery
+	var counter: Scenery
+	var food := {}
+
+	func _booth() -> void:
+		booth = Scenery.new(self, Vector2(836, 210), 176, {"sky": Looker.sky(Color("6aa0c4"))})
+		booth.ground(Looker.ground(Color("6a9a50")), 6, 4.0)
+		for i in 7: booth.prop("tree" if i % 2 else "pine", 40 + i * 130, 158, {}, i * 50.0, 0.62)
+		for i in 12: booth.m.box(booth.wall_at(35 + i * 69.7, 8, 0.7), Vector3(0.93, 0.36, 0.6), Color("d8484a") if i % 2 else Color("f0ece0"))
+		for i in 12: booth.m.cyl(booth.wall_at(35 + i * 69.7, 21, 0.98), 0.46, 0.46, 0.05, Color("d8484a") if i % 2 else Color("f0ece0"))
+		for x: float in [6.0, 830.0]: booth.m.bar(booth.wall_at(x, 0, 0.8), booth.wall_at(x, 214, 0.8), 0.07, Color("9a7448"), 1)
+		counter = Scenery.new(self, Vector2(836, 110), 14, {"clear": true, "tilt": 20.0})
+		counter.m.box(counter.wall_at(418, 15, 0.3), Vector3(11.4, 0.12, 0.9), Color("b88a58"), 1)
+		for i in 14: counter.m.box(counter.wall_at(30 + i * 60, 66, 0.3), Vector3(0.78, 1.3, 0.08), Color("7a5638").lightened((i % 3) * 0.03), 1)
 
 	func _draw() -> void:
 		if q.is_empty(): return
 		var a := area.position
 		frame("THE SNACK STAND: " + (q[1] as String).to_upper(), "%s: pick, or up to take one out. %s: in it goes. %s: close up" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
-		draw_rect(Rect2(a + Vector2(22, 56), Vector2(836, 210)), Color("5a86a8"))
-		draw_rect(Rect2(a + Vector2(22, 206), Vector2(836, 60)), Color("6a9a50"))
-		for i in 12: draw_colored_polygon(PackedVector2Array([a + Vector2(22 + i * 69.7, 56), a + Vector2(22 + (i + 1) * 69.7, 56), a + Vector2(22 + (i + 0.5) * 69.7, 74)]), Color("d8484a") if i % 2 else Color("f0ece0"))
+		if booth == null: _booth()
+		booth.show(self, a + Vector2(22, 56))
 		for i in line.size():
 			var c: Dictionary = line[i]
 			var r := spot(i)
@@ -410,8 +430,7 @@ class Rush extends Mini:
 			draw_rect(Rect2(r.position + Vector2(8, 188), Vector2(110, 8)), Color(0, 0, 0, 0.5))
 			draw_rect(Rect2(r.position + Vector2(8, 188), Vector2(110 * left, 8)), Color("5ad87a").lerp(Color("ff5a4a"), 1.0 - left))
 		# his side
-		draw_rect(Rect2(a + Vector2(22, 266), Vector2(836, 12)), Color("9a7448"))
-		draw_rect(Rect2(a + Vector2(22, 278), Vector2(836, 86)), Color("7a5638"))
+		counter.show(self, a + Vector2(22, 256))
 		var mid := a + Vector2(440, 322)
 		for i in 3:
 			var p := mid + Vector2(i * 62 - 62, 0)

@@ -491,31 +491,49 @@ class AtRest extends Mini:
 				get_viewport().set_input_as_handled()
 				return
 
+	var room: Scenery
+	var front: Scenery # what he's behind: the arms of the chair, and the rope
+	var torch: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(840, 304), 236, {"dim": 0.72, "tilt": 12.0})
+		room.wall(Color("7a627a"), 8, Color("4a3444")).ground(Color("7a5644"), 1)
+		room.m.box(room.floor_at(320, 262) + Vector3(0, 0.02, 0), Vector3(5.4, 0.04, 2.4), Color("8a4a4a"), 4)
+		room.panel(Rect2(40, 60, 92, 66), Color("8a6440"), 1, 0.06).panel(Rect2(48, 68, 76, 50), Color("8ab8d0"), 0, 0.08)
+		room.m.ball(room.wall_at(80, 104, 0.1), Vector3(0.3, 0.14, 0.02), Color("6a9a5a")).ball(room.wall_at(104, 80, 0.1), Vector3.ONE * 0.07, Color("ffe08a"))
+		room.panel(Rect2(596, 40, 190, 54), Color("e8e0cc"), 0, 0.06) # what it says about him
+		for i in 3: room.panel(Rect2(610, 52 + i * 12, 162 - i * 30, 4), Color("6a5a50"), 0, 0.07)
+		var wood := Color("b8824c")
+		room.m.soft(room.wall_at(300, 146, 0.3), Vector3(2.9, 2.7, 0.4), 0.2, Color("9a6a3a"), 15).soft(room.wall_at(300, 120, 0.5), Vector3(2.5, 1.7, 0.2), 0.16, wood, 15).soft(room.wall_at(300, 214, 0.9), Vector3(2.6, 0.5, 1.2), 0.14, wood, 15)
+		room.m.cyl(room.floor_at(480, 250), 0.24, 0.2, 0.06, Color("3a2a20")).bar(room.floor_at(480, 250), room.floor_at(480, 250) + Vector3(0, 2.4, 0), 0.04, Color("3a2a20")).cyl(room.floor_at(480, 250) + Vector3(0, 2.3, 0), 0.64, 0.38, 0.6, Color("ffe0a0"), 15, 0.9, 22)
+		room.m.light(room.floor_at(480, 250) + Vector3(0, 2.4, 0.4), Color("ffe0a0"), 2.4, 4.0)
+		front = Scenery.new(self, Vector2(840, 304), 236, {"clear": true, "dim": 0.72, "tilt": 12.0})
+		for x: float in [-117.0, 117.0]: front.m.soft(front.wall_at(300 + x, 206, 1.0), Vector3(0.46, 1.36, 1.3), 0.16, Color("9a6a3a"), 15)
+		for i in 5: front.m.bar(front.floor_at(20 + i * 200, 300), front.floor_at(20 + i * 200, 300) + Vector3(0, 0.74, 0), 0.04, Color("c8a050")).ball(front.floor_at(20 + i * 200, 300) + Vector3(0, 0.78, 0), Vector3.ONE * 0.07, Color("c8a050"))
+		for i in 32:
+			var y := func(k: int) -> Vector3: return front.floor_at(20 + k * 25, 300) + Vector3(0, 0.68 - sin((k % 8) / 8.0 * PI) * 0.16, 0)
+			front.m.bar(y.call(i), y.call(i + 1), 0.045, Color("a83a42"))
+		torch = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0.28, 0.2, 0), Vector3(-0.1, 0.2, 0), 0.08, Color("3a3a42")).bar(Vector3(-0.1, 0.2, 0), Vector3(-0.26, 0.2, 0), 0.09, Color("5a5a62"), 0, 0, 12, 0.15).ball(Vector3(-0.27, 0.2, 0), Vector3(0.05, 0.13, 0.13), Color("fff4c0"), 0, 1.4).done()), Vector2(130, 70), {"tilt": 0.0})
+
 	func _draw() -> void:
 		frame("THE HUMAN AT REST", "Do what he pressed: left, up, or right. When nothing's lit, DON'T MOVE.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 304))
-		draw_rect(r, Color("4a3a4a"))
-		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60 + 24, 0), Vector2(12, 236)), Color("53424f"))
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(840, 68)), Color("6a4a38"))
+		if room == null: _room()
+		room.show(self, r.position)
 		var c := r.position + Vector2(300, 150)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(150, -120), c + Vector2(210, -120), c + Vector2(230, -76), c + Vector2(130, -76)]), Color("ffe0a0")) # the lamp
-		draw_rect(Rect2(c + Vector2(177, -76), Vector2(6, 170)), Color("3a2a20"))
-		draw_circle(c + Vector2(180, -70), 80, Color("ffe0a0", 0.08))
-		draw_rect(Rect2(c + Vector2(-110, -100), Vector2(220, 200)), Color("9a6a3a")); draw_rect(Rect2(c + Vector2(-96, -86), Vector2(192, 110)), Color("ae7c48")) # the chair
 		var up := -26.0 if doing == 2 else 0.0
 		var sag := 10.0 * sin(show_ / 0.9 * PI) if doing == 0 else 0.0
 		var b := c + Vector2(0, up + sag)
 		var hands: Array = [[Vector2(-70, 62), Vector2(70, 62)], [Vector2(-34, -84), Vector2(34, -84)], [Vector2(-34, 104), Vector2(34, 104)]][maxi(doing, 0)]
 		if doing == 2 and show_ > 0.6: hands = [Vector2(-50, 50), Vector2(50, 50)]
 		Dolls.draw(self, Dolls.him_in({"alien": true, "head": "grey", "skin": "5cb08c", "eyes": 2, "hair_style": "none"}), b + Vector2(0, 104 - up * 0.2), 1.55, {"pose": "stand" if doing == 2 else "sit", "crouch": 0.9 if doing == 2 else 0.0, "walk": 0.0, "left": b + hands[0], "right": b + hands[1], "gaze": Vector2(0.001, 0.0)}) # him, in a robe
-		draw_rect(Rect2(c + Vector2(-134, 0), Vector2(34, 106)), Color("8a5c30")); draw_rect(Rect2(c + Vector2(100, 0), Vector2(34, 106)), Color("8a5c30"))
+		front.show(self, r.position)
 		if doing >= 0: shout(r.position + Vector2(122, 62), DOES[doing][2], 27, Color("ffe08a"), Kit.title)
 		elif t > 1.0 and lit < 0 and not ended: shout(r.position + Vector2(122, 62), "...", 32, Color("a8b8a0"), Kit.title)
-		draw_rect(Rect2(r.position + Vector2(0, 262), Vector2(840, 8)), Color("c8a050")) # the rope
 		var w := r.position + Vector2(690, 176 + sin(t * 2.0) * 2.0) # the guard, with his flashlight
 		if lit < 0: draw_colored_polygon(PackedVector2Array([w + Vector2(-60, 10), c + Vector2(10, -120), c + Vector2(10, 100)]), Color("fff4c0", 0.16))
 		Dolls.bust(self, "Guard", w, 44.0, {"face": -1.0, "turn": 30.0, "left": w + Vector2(-58, 40), "clip": r})
-		draw_rect(Rect2(w + Vector2(-92, 32), Vector2(34, 15)), Color("5a5a62"))
+		torch.stand(self, w + Vector2(-75, 65))
 		draw_rect(Rect2(r.position + Vector2(0, 266), Vector2(840, 38)), Color(0, 0, 0, 0.75))
 		middle(r.position + Vector2(420, 293), said, 22, UI.AMBER if lit >= 0 else UI.TEXT, Kit.bold)
 		for i in 3:

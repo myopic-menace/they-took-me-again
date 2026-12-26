@@ -525,11 +525,28 @@ class Hands extends Mini:
 				said = ["It BIT me.", "It bit me upwards.", "I tipped my hat, and it took the hat."][what]
 			Sound.play("honk" if kind == 3 else "bonk", -4.0)
 
+	var tent: Scenery
+	var goose: Scenery
+
+	func _tent() -> void:
+		tent = Scenery.new(self, Vector2(840, 420), 330, {"dim": 0.8})
+		tent.ground(Color("8a9a5a"), 23)
+		for i in 23: tent.m.box(tent.wall_at(18 + i * 37, 160, -0.05), Vector3(0.5, 4.9, 0.1), Color("b8443a") if i % 2 else Color("d8ccb4"), 15)
+		for i in 12: tent.m.at(tent.wall_at(35 + i * 70, 6, 0.3), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.46, 0.46, 0.06, [Color("e8c04a"), Color("5a7a9a")][i % 2], 15, 0, 16).at()
+		for x: float in [310.0, 530.0]: tent.m.bar(tent.wall_at(x, -10, 0.4), tent.wall_at(x, 340, 0.4), 0.07, Color("8a6a44"), 1)
+		tent.m.box(tent.floor_at(420, 372) + Vector3(0, 0.02, 0), Vector3(11.4, 0.04, 0.8), Color("a83a42"), 4)
+		var g_ := Scenery.goose(Color("a83a5a"))
+		var held := Node3D.new()
+		g_.scale = Vector3.ONE * 3.0
+		g_.rotation_degrees.y = -62
+		held.add_child(g_)
+		goose = Scenery.alone(self, held, Vector2(420, 360))
+
 	func _draw() -> void:
 		frame("SHAKE EVERY HAND", "%s: shake. Up: high five. Down: tip the hat. Or leave it." % Controls.key("use"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(20, 56), Vector2(840, 420)), Color("3a3450"))
-		for i in 11: draw_rect(Rect2(a + Vector2(20 + i * 76.4, 56), Vector2(38, 70)), Color("a83a30"))
+		if tent == null: _tent()
+		tent.show(self, a + Vector2(20, 56))
 		for i in 8: # the line
 			Dolls.draw(self, LINE[(i + n) % LINE.size()], a + Vector2(500 + i * 46, 474 - i * 6), 1.7, {"face": -1.0, "turn": 60.0, "slot": i, "walk": 0.0, "tint": Color(0.6, 0.58, 0.68)})
 		var near := 1.0 - pow(1.0 - clampf(clock / 0.35, 0, 1), 3.0) if gap <= 0.0 else 1.0
@@ -539,14 +556,7 @@ class Hands extends Mini:
 		var top: Color = [Color("5a7a9a"), Color("9a5a4a"), Color("5a8a5a"), Color("c8a03a")][n % 4]
 		if kind == 3: # it isn't a hand
 			var g := a + Vector2(x + 90, 420)
-			draw_set_transform(g, 0, Vector2(1.6, 1.0))
-			draw_circle(Vector2.ZERO, 60, Color("ece8dc"))
-			draw_set_transform(Vector2.ZERO)
-			draw_line(g + Vector2(-60, -20), g + Vector2(-90, -150), Color("ece8dc"), 34)
-			draw_circle(g + Vector2(-92, -160), 30, Color("ece8dc"))
-			draw_colored_polygon(PackedVector2Array([g + Vector2(-110, -176), g + Vector2(-168, -164), g + Vector2(-110, -150)]), Color("e8902a"))
-			draw_circle(g + Vector2(-100, -168), 6, Color("1b1a1e"))
-			draw_line(g + Vector2(-118, -184), g + Vector2(-90, -176), Color("1b1a1e"), 5)
+			goose.stand(self, g + Vector2(-20, 66), Rect2(a + Vector2(20, 56), Vector2(840, 420)))
 		else:
 			var body := a + Vector2(x + 130, 230)
 			hand = [hand, a + Vector2(x - 6, 176), body + Vector2(-10, 130)][kind]

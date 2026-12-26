@@ -745,27 +745,58 @@ class Swap extends HandsOn.Hands:
 
 	func _next() -> void: way = WAYS.filter(func(w: String) -> bool: return w != way).pick_random()
 
+	var room: Scenery
+	var palm: Scenery
+	var hat_: Scenery
+	var arm_: Scenery
+	var fingers: Array[Scenery] = [] # one, one with the ketchup on, and the same two when it's their turn
+
+	func _room() -> void: # after hours
+		room = Scenery.new(self, Vector2(840, 420), 330, {"dim": 0.42, "sky": Color("1e2430")})
+		room.wall(Color("5a6078"), 9, Color("30303c")).ground(Color("6a5a58"), 5)
+		for x: float in [170.0, 690.0]: room.panel(Rect2(x - 64, 60, 128, 92), Color("a88444"), 1, 0.08).panel(Rect2(x - 52, 72, 104, 68), [Color("6a8a9a"), Color("9a6a5a")][int(x > 400.0)], 0, 0.1)
+		room.m.ball(room.wall_at(170, 106, 0.12), Vector3(0.24, 0.3, 0.03), Color("d8c8a0")).box(room.wall_at(690, 112, 0.12), Vector3(0.6, 0.3, 0.03), Color("d8c050"))
+		var p := room.floor_at(420, 392)
+		room.m.box(p + Vector3(0, 0.72, 0), Vector3(2.9, 1.46, 1.0), Color("8a8a96"), 13).box(p + Vector3(0, 1.5, 0), Vector3(3.3, 0.14, 1.2), Color("c0c0cc")).box(p + Vector3(0, 0.06, 0), Vector3(3.3, 0.14, 1.2), Color("70707c"))
+		room.m.box(p + Vector3(0, 0.95, 0.52), Vector3(1.3, 0.34, 0.03), Color("d8b050"))
+		room.m.light(p + Vector3(0, 3.6, 1.4), Color("fff0c0"), 3.4, 5.0)
+		for x: float in [150.0, 690.0]:
+			for i in 2: room.m.cyl(room.floor_at(x - 60 + i * 120, 372), 0.13, 0.13, 0.05, Color("c8a040")).bar(room.floor_at(x - 60 + i * 120, 372), room.floor_at(x - 60 + i * 120, 372) + Vector3(0, 0.9, 0), 0.03, Color("c8a040"))
+			for k in 6: room.m.bar(room.floor_at(x - 60 + k * 20, 372) + Vector3(0, 0.84 - sin(k / 6.0 * PI) * 0.2, 0), room.floor_at(x - 40 + k * 20, 372) + Vector3(0, 0.84 - sin((k + 1) / 6.0 * PI) * 0.2, 0), 0.035, Color("a83a42"))
+		palm = Scenery.new(self, Vector2(840, 420), 0, {"tilt": 80.0, "dim": 0.6})
+		palm.ground(Color("5a5a68"), 13, 2.0)
+		palm.m.cyl(palm.floor_at(420, 210) + Vector3(0, 0.0, 0), 3.1, 3.1, 0.1, Color("c0c0cc"), 0, 0, 48).cyl(palm.floor_at(420, 210) + Vector3(0, 0.05, 0), 2.9, 2.9, 0.08, Color("8a8a96"), 0, 0, 48)
+		var b := Kit.Mesher.new().cyl(Vector3(0, 0.06, 0), 1.06, 1.1, 0.05, Color("7a5c40"), 15, 0, 32).cyl(Vector3(0, 0.1, 0), 0.6, 0.48, 0.72, Color("8a6a4a"), 15, 0, 28).cyl(Vector3(0, 0.1, 0), 0.615, 0.58, 0.2, Color("8a2f36"), 0, 0, 28)
+		for x: float in [-0.2, 0.2]: b.ball(Vector3(x, 0.8, 0), Vector3(0.3, 0.12, 0.42), Color("8a6a4a"), 15)
+		hat_ = Scenery.alone(self, Kit.show(b.done()), Vector2(190, 110))
+		b = Kit.Mesher.new().ball(Vector3(0, 0.95, 0), Vector3(1.72, 0.82, 0.6), Color("ecc4aa"), 0, 0, 14, 28).bar(Vector3(0, 1.2, -0.3), Vector3(0, 3.4, -0.3), 0.95, Color("2b2a30"), 15, 0, 22, 1.1).cyl(Vector3(0, 1.5, -0.3), 1.04, 1.04, 0.2, Color("3a3942"), 15, 0, 24)
+		arm_ = Scenery.alone(self, Kit.show(b.done()), Vector2(300, 260), {"tilt": 0.0})
+		for lit in 2: for red in 2:
+			var skin := Color("ecc4aa") if lit == 0 else Color("fbe0cc")
+			b = Kit.Mesher.new().bar(Vector3(0, 0, 0), Vector3(0, 1.0, 0), 0.27, skin, 0, 0, 14, 0.27).bar(Vector3(0, 1.0, 0), Vector3(0, 2.0, 0), 0.265, skin, 0, 0, 14, 0.24).ball(Vector3(0, 2.0, 0), Vector3(0.24, 0.26, 0.24), skin).ball(Vector3(0, 1.0, 0), Vector3(0.29, 0.2, 0.28), skin)
+			b.ball(Vector3(0, 2.02, 0.16), Vector3(0.15, 0.17, 0.1), Color("fbe4d8"))
+			for y in 3: b.bar(Vector3(-0.15, 0.94 + y * 0.07, 0.25), Vector3(0.15, 0.94 + y * 0.07, 0.25), 0.014, skin.darkened(0.2))
+			if red: b.bar(Vector3(0, 0.62, 0), Vector3(0, 0.78, 0), 0.295, Color("c8382e"), 0, 0.05, 14)
+			fingers.append(Scenery.alone(self, Kit.show(b.done()), Vector2(130, 190), {"tilt": 0.0}))
+
 	func _draw() -> void:
 		frame("THE SWAP", "%s: up lifts the hat, right slides the tenders in. Keep it level." % Controls.key("move") if part == 0 else "%s the way each finger points. Quickly." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("1e2430"))
-		draw_colored_polygon([a + Vector2(330, 0), a + Vector2(510, 0), a + Vector2(640, 374), a + Vector2(200, 374)], Color(1.0, 0.95, 0.7, 0.08))
+		if room == null: _room()
+		if part == 0: room.show(self, a)
+		else: palm.show(self, a)
 		var c := a + Vector2(420, 262)
 		if part == 0:
-			draw_rect(Rect2(c + Vector2(-110, 14), Vector2(220, 110)), Color("8a8a96"))
-			draw_rect(Rect2(c + Vector2(-124, 4), Vector2(248, 14)), Color("b8b8c4"))
 			draw_set_transform(c, tilt * 0.7)
 			draw_rect(Rect2(-100, -8, 200, 12), Color("e8c84a") if absf(tilt) < Settings.by(0.24, 0.17) * 0.6 else Color("ff7a5a"))
 			draw_set_transform(Vector2.ZERO)
 			for i in 6: # in a neat little row
 				if food * 6.0 + 0.6 > i: HandsOn.tender(self, c + Vector2(lerpf(330, 34 - (i % 3) * 34, clampf(food * 6.0 - i + 0.6, 0.0, 1.0)), -22 - (i / 3) * 20), 0.5)
-			Net.Pic.hat(self, c + Vector2(-20, -10 - food * 32.0 * (1.0 if hat < 0.3 else 0.0) - hat * 178.0), 1.25, "fedora", Color("8a6a4a"))
 			var hy := c + Vector2(-20, -74 - hat * 178.0)
-			arm(hy, hy + Vector2(-230, -30), Color("2b2a30"), 32)
-			draw_circle(hy, 20, Color("ecc4aa"))
-			arm(c + Vector2(lerpf(350, 74, food), -24), c + Vector2(420, 40), Color("2b2a30"), 32)
-			draw_circle(c + Vector2(lerpf(350, 74, food), -24), 20, Color("ecc4aa"))
+			hat_.stand(self, c + Vector2(-20, 4 - food * 32.0 * (1.0 if hat < 0.3 else 0.0) - hat * 178.0))
+			HandsOn.fist(self, hy, 1.0, PI / 2.0 + 0.13)
+			HandsOn.fist(self, c + Vector2(lerpf(350, 74, food), -24), 1.0, -PI / 2.0 + 0.2)
 			var m := a + Vector2(120, 250) # what the pad makes of it
 			draw_circle(m, 74, Color("0a0c10"))
 			draw_arc(m, 62, -PI + 0.3, -0.3, 30, Color("ff6a5a"), 9)
@@ -779,16 +810,15 @@ class Swap extends HandsOn.Hands:
 			text(a + Vector2(520, 81), "Food in", 19, UI.TEXT)
 		else: # very close up
 			for i in 3: HandsOn.tender(self, a + Vector2(420, 268 - i * 58), 2.6)
-			arm(a + Vector2(420, 60), a + Vector2(420, -60), Color("2b2a30"), 130)
-			Net.Pic._oval(self, a + Vector2(420, 96), Vector2(132, 62), Color("ecc4aa"))
+			arm_.stand(self, a + Vector2(420, 160))
 			for i in 5:
 				var from := a + Vector2(310 + i * 55, 110)
 				var gone := i < off
 				var tip: Vector2 = from + (Vector2((i - 2) * 34, -92) if gone else Vector2((2 - i) * 8, 150 - absf(i - 2) * 16 + sin(t * 20.0 + i) * (3.0 if i == off else 0.0)))
-				draw_line(from, tip, Color("ecc4aa") if i != off else Color("f8d8c0"), 38)
-				draw_circle(tip, 19, Color("ecc4aa") if i != off else Color("f8d8c0"))
-				Net.Pic._oval(self, tip + Vector2(0, 4 if not gone else -4), Vector2(10, 9), Color("fbe4d8"))
-				if i == 3: draw_line(from.lerp(tip, 0.5) + Vector2(-19, 0), from.lerp(tip, 0.5) + Vector2(19, 0), Color("c8382e"), 8)
+				var one_: Scenery = fingers[(2 if i == off else 0) + (1 if i == 3 else 0)]
+				draw_set_transform(from, (tip - from).angle() + PI / 2.0, Vector2(1.0, (tip - from).length() / 150.0))
+				one_.stand(self, Vector2(0, 12))
+				draw_set_transform(Vector2.ZERO)
 				if i == off and not ended and rest <= 0.0:
 					var v := {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "down": Vector2.DOWN}[way] as Vector2
 					var g := a + Vector2(700, 190) + v * absf(sin(t * 6.0)) * 12.0
@@ -873,38 +903,34 @@ class Ball extends HandsOn.Hands:
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and not ended: v = clampf(v + e.relative.x * 0.012, -1.7, 1.7)
 
+	var tiles := {}
+
 	func _draw() -> void:
 		frame("THE TWELFTH BALL", "%s leans on it. All the way down." % Controls.key("move"))
 		var r := pic()
 		var a := r.position
 		var grass := smoothstep(13.4, 14.2, go)
 		var lane := smoothstep(20.9, 21.7, go)
-		draw_rect(r, Color("0c1022").lerp(Color("d2dce8") if Looker.white() else Color("3e6a34"), grass).lerp(Color("2a1e2e"), lane))
+		if tiles.is_empty(): _tiles()
+		draw_rect(r, Color("0c1022"))
 		if grass < 1.0:
 			for i in 70: draw_circle(a + Vector2(spread(i) * 836.0, fmod(spread(i + 90) * 370.0 + go * (60 + i % 4 * 40), 370.0)), 1.2 + i % 3 * 0.6, Color(1, 1, 1, 0.7 * (1.0 - grass)))
 		if go < 7.4: # the floor of a very long corridor
-			for i in 8:
-				var y := fmod(i * 52.0 + go * 126.0, 416.0) - 42.0
-				draw_rect(Rect2(a + Vector2(130, y), Vector2(580, 26)).intersection(r), Color(0.5, 0.6, 0.8, 0.13))
-		if grass > 0.5 and lane < 1.0:
-			for i in 40: draw_line(a + Vector2(spread(i) * 830.0, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0)), a + Vector2(spread(i) * 830.0 + 3, fmod(spread(i + 90) * 360.0 + go * 126.0, 360.0) + 10), Color("b0bccc") if Looker.white() else Color("5a8a44"), 3)
-			draw_rect(Rect2(a + Vector2(388, 0), Vector2(64, 374)), Color(0.35, 0.35, 0.38, 0.6 * (1.0 - lane))) # Maple Street
+			_under("hall", 1.0 - smoothstep(6.6, 7.4, go))
+		if grass > 0.0 and lane < 1.0:
+			_under("town", grass)
 			var h := a + Vector2(96, y_of(15.2))
-			if h.y > a.y + 70 and h.y < a.y + 340: # from right above
-				draw_rect(Rect2(h - Vector2(62, 34), Vector2(124, 68)), Color("8a5a4a"))
-				draw_rect(Rect2(h - Vector2(62, 34), Vector2(124, 34)), Color("a06a58"))
-				draw_rect(Rect2(h + Vector2(26, -44), Vector2(16, 22)), Color("6a4438"))
-				for q: float in [-40.0, 0.0, 40.0]: draw_rect(Rect2(h + Vector2(q - 9, 34), Vector2(18, 14)), Color("ffe08a"))
+			if h.y > a.y - 120 and h.y < a.y + 540: tiles.home.stand(self, h + Vector2(0, 90))
 		if lane > 0.0:
-			draw_rect(Rect2(a + Vector2(150, 0), Vector2(540, 374)), Color(Color("d8a868"), lane))
-			for i in 8: draw_line(a + Vector2(150 + i * 77, 0), a + Vector2(150 + i * 77, 374), Color(Color("b88848"), lane), 2)
+			_under("lane", lane)
 			var py := y_of(LONG) - 40.0
 			for row in 4: for i in row + 1:
 				var p := a + Vector2(420 + (i - row / 2.0) * 58, py - row * 26 + 40)
 				if pins >= 0.0: p += Vector2((i - row / 2.0) * 160 + sin(i * 7.0 + row) * 60, -170 - row * 30) * pins
 				if p.y < a.y + 12 or p.y > a.y + 366 or pins > 1.2: continue
-				Net.Pic._oval(self, p, Vector2(11, 19), Color.WHITE)
-				draw_line(p + Vector2(-8, -6), p + Vector2(8, -6), Color("d8322a"), 4)
+				draw_set_transform(p, (sin(i * 5.0 + row) * 3.0 * pins) if pins >= 0.0 else 0.0)
+				tiles.pin.stand(self, Vector2(0, 22))
+				draw_set_transform(Vector2.ZERO)
 		for i in range(THINGS.size() - 1, -1, -1):
 			var q: Array = THINGS[i]
 			var y := y_of(q[0])
@@ -915,8 +941,7 @@ class Ball extends HandsOn.Hands:
 		if pins < 0.0:
 			var c := a + Vector2(420 + x * 300.0, 316)
 			draw_circle(c + Vector2(4, 5), 28, Color(0, 0, 0, 0.35))
-			draw_circle(c, 28, Color("5a4ac8"))
-			draw_circle(c + Vector2(-9, -11), 8, Color(1, 1, 1, 0.4))
+			tiles.ball.stand(self, c + Vector2(0, 30))
 			for i in 3:
 				var h := Vector2(sin(go * 7.0 + i * 0.5), cos(go * 7.0 + i * 0.5)) * 13.0
 				if cos(go * 7.0) > -0.3: draw_circle(c + h, 4, Color("1a1430"))
@@ -924,45 +949,74 @@ class Ball extends HandsOn.Hands:
 		bar(a + Vector2(640, 14), 186, go / LONG, UI.GREEN)
 		strip()
 
+	## The ground, going by.
+	func _under(what: String, how: float) -> void:
+		for i in 2: (tiles[what] as Scenery).stand(self, pic().position + Vector2(420, fmod(go * 126.0, 420.0) + (i - 1) * 420.0 + 410.0), Rect2(pic().position, Vector2(840, 374)), Color(1, 1, 1, clampf(how, 0.0, 0.999)))
+
 	func _thing(c: Vector2, what: String, big: float, i: int) -> void:
-		var r := pic()
-		match what:
-			"desk":
-				draw_rect(Rect2(c - Vector2(big, 16), Vector2(big * 2, 34)).intersection(r), Color("6a5a8a"))
-				if r.grow(-30).has_point(c + Vector2(0, -30)):
-					draw_circle(c + Vector2(0, -26), 20, Color("a48cc4"))
-					for q: float in [-9.0, 9.0]:
-						draw_circle(c + Vector2(q, -40), 8, Color.WHITE)
-						draw_circle(c + Vector2(q, -38), 3.4, Color.BLACK)
-					middle(c + Vector2(0, 9), "CUSTOMS", 19, UI.AMBER, Kit.bold)
-			"case":
-				if r.grow(-40).has_point(c):
-					draw_rect(Rect2(c - Vector2(big * 0.8, 24), Vector2(big * 1.6, 50)), Color("a86a3a"))
-					draw_rect(Rect2(c + Vector2(-16, -34), Vector2(32, 12)), Color("5a3a20"), false, 5)
-					middle(c + Vector2(0, 8), "PLEASE LOOK INSIDE", 14, Color("f4ecd4"), Kit.bold)
-			"planet":
-				var pts := PackedVector2Array()
-				for j in 40:
-					var p := c + Vector2.from_angle(j * TAU / 40.0) * big
-					pts.append(Vector2(p.x, clampf(p.y, r.position.y, r.position.y + 374)))
-				if Geometry2D.triangulate_polygon(pts).is_empty(): return
-				draw_colored_polygon(pts, Color("d8a878"))
-				for j in 5:
-					var y := (j - 2) * big * 0.34
-					var w := sqrt(maxf(0.0, big * big - y * y)) - 4
-					if c.y + y > r.position.y + 10 and c.y + y < r.position.y + 364: draw_line(c + Vector2(-w, y), c + Vector2(w, y), Color("b87848") if j % 2 else Color("f0d0a0"), 15)
-				if r.grow(-20).has_point(c): middle(c + Vector2(0, 8), "WET PAINT", 24, Color("7a3a1a"), Kit.bold)
-			"moon":
-				if r.grow(-30).has_point(c):
-					draw_circle(c, 34, Color("c8c8d0"))
-					for j in 4: draw_circle(c + Vector2.from_angle(j * 1.7) * 18, 6, Color("a0a0ac"))
-			"cow":
-				if r.grow(-36).has_point(c): Net.Pic._cow(self, c, 0.62, sin(t * 3.0 + i) * 0.08)
-			"silo":
-				if r.grow(-44).has_point(c):
-					draw_circle(c, 44, Color("a8483a"))
-					for j in 6: draw_line(c, c + Vector2.from_angle(j * TAU / 6.0) * 44, Color("7a2a20"), 4)
-					draw_circle(c, 9, Color("d8d8e0"))
+		var k := {"planet": big / 155.0, "desk": big / 105.0, "case": big / 100.0}.get(what, 1.0) as float
+		draw_set_transform(c, sin(t * 3.0 + i) * 0.08 if what == "cow" else 0.0, Vector2.ONE * k)
+		(tiles[what] as Scenery).stand(self, Vector2(0, {"planet": 165, "moon": 45, "cow": 40, "silo": 62, "case": 38, "desk": 44}[what]))
+		draw_set_transform(Vector2.ZERO)
+
+	func _tiles() -> void:
+		var h := Scenery.new(self, Vector2(840, 420), 0, {"tilt": 90.0, "dim": 0.75})
+		h.ground(Color("4a5068"), 10, 2.0)
+		h.m.box(h.floor_at(420, 210) + Vector3(0, 0.03, 0), Vector3(580 / 75.0, 0.06, 6.0), Color("8088a0"), 11)
+		for x: float in [124.0, 716.0]:
+			h.m.box(h.floor_at(x, 210) + Vector3(0, 0.2, 0), Vector3(0.2, 0.5, 6.0), Color("a8b0c4"))
+			for i in 4: h.m.box(h.floor_at(x, 52 + i * 105) + Vector3(0, 0.47, 0), Vector3(0.1, 0.04, 0.5), Color("a8e8ff"), 0, 1.0)
+		tiles.hall = h
+		var g_ := Scenery.new(self, Vector2(840, 420), 0, {"tilt": 90.0})
+		g_.ground(Looker.ground(Color("5a8a44")), 6, 2.0)
+		g_.m.box(g_.floor_at(420, 210) + Vector3(0, 0.02, 0), Vector3(1.0, 0.04, 6.0), Color("5a5a62"), 7) # Maple Street
+		for i in 5: g_.m.box(g_.floor_at(420, 42 + i * 84) + Vector3(0, 0.05, 0), Vector3(0.07, 0.02, 0.5), Color("d8c060"))
+		for i in 9:
+			var x := 40.0 + fmod(i * 233.0, 300.0) + (460.0 if i % 2 else 0.0)
+			g_.m.ball(g_.floor_at(x, 40 + (i * 157) % 350) + Vector3(0, 0.3, 0), Vector3(0.42, 0.4, 0.4) * (1.0 + (i % 3) * 0.16), Looker.ground(Color("3f7038"), 0.7), 20, 0, 7, 10)
+		tiles.town = g_
+		var l := Scenery.new(self, Vector2(840, 420), 0, {"tilt": 90.0, "dim": 0.95})
+		l.ground(Color("4a3450"), 4, 2.0)
+		l.m.box(l.floor_at(420, 210) + Vector3(0, 0.04, 0), Vector3(540 / 75.0, 0.08, 6.0), Color("d8a868"), 0)
+		for i in 8: l.m.box(l.floor_at(150 + i * 77, 210) + Vector3(0, 0.085, 0), Vector3(0.03, 0.01, 6.0), Color("b88848"))
+		for x: float in [132.0, 708.0]: l.m.box(l.floor_at(x, 210) + Vector3(0, 0.02, 0), Vector3(0.42, 0.03, 6.0), Color("2a2430"))
+		tiles.lane = l
+		var home := Kit.Mesher.new().box(Vector3(0, 0.6, 0), Vector3(1.7, 1.2, 1.1), Color("c8a890"), 9).gable(Vector3(0, 1.2, 0), Vector3(1.9, 0.6, 1.4), Looker.ground(Color("a06a58"), 0.9), 0 if Looker.white() else 3, Color("c8a890")).box(Vector3(0.5, 1.7, -0.1), Vector3(0.24, 0.6, 0.24), Color("6a4438"), 2)
+		for x: float in [-0.55, 0.0, 0.55]: home.box(Vector3(x, 0.6, 0.56), Vector3(0.28, 0.4, 0.03), Color("ffe08a"), 0, 0.7)
+		tiles.home = Scenery.alone(self, Kit.show(home.done()), Vector2(200, 200), {"tilt": 55.0})
+		tiles.pin = Scenery.alone(self, Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.09, 0.15, 0.2, Color.WHITE, 0, 0.1, 14).cyl(Vector3(0, 0.2, 0), 0.15, 0.06, 0.18, Color.WHITE, 0, 0.1, 14).cyl(Vector3(0, 0.34, 0), 0.075, 0.066, 0.05, Color("d8322a"), 0, 0.1, 14).ball(Vector3(0, 0.47, 0), Vector3(0.09, 0.1, 0.09), Color.WHITE, 0, 0.1).done()), Vector2(130, 70), {"tilt": 30.0})
+		tiles.ball = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.4, 0), Vector3.ONE * 0.374, Color("5a4ac8"), 12, 0.05, 14, 24).ball(Vector3(-0.12, 0.55, 0.28), Vector3(0.09, 0.07, 0.05), Color("b8b0f0"), 0, 0.4).done()), Vector2(130, 80), {"tilt": 0.0})
+		var p := Kit.Mesher.new()
+		for i in 13: # stripes
+			var u := -1.0 + i * 2.0 / 13.0
+			var v := -1.0 + (i + 1) * 2.0 / 13.0
+			p.cyl(Vector3(0, 2.0667 + u * 2.0667, 0), 2.0667 * sqrt(maxf(0.0, 1.0 - u * u)), 2.0667 * sqrt(maxf(0.0, 1.0 - v * v)), 2.0667 * 2.0 / 13.0, [Color("d8a878"), Color("f0d0a0"), Color("b87848"), Color("e0b888")][i % 4], 0, 0.05, 40)
+		p.ball(Vector3(0.7, 1.5, 1.7), Vector3(0.5, 0.26, 0.2), Color("c8583a"), 0, 0.05)
+		var world := Node3D.new()
+		world.add_child(Kit.show(p.done()))
+		world.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 2.05, 2.2)), "WET PAINT", 0.42, Color("7a3a1a")))
+		tiles.planet = Scenery.alone(self, world, Vector2(330, 330), {"tilt": 0.0})
+		var mo := Kit.Mesher.new().ball(Vector3(0, 0.4667, 0), Vector3.ONE * 0.4533, Color("c8c8d0"), 13, 0.05, 12, 18)
+		for j in 5: mo.ball(Vector3(cos(j * 1.7) * 0.24, 0.4667 + sin(j * 1.7) * 0.24, 0.36), Vector3(0.09, 0.09, 0.03), Color("a0a0ac"))
+		tiles.moon = Scenery.alone(self, Kit.show(mo.done()), Vector2(130, 90), {"tilt": 0.0})
+		var held := Node3D.new()
+		var c := Scenery.cow(Color("f4f0e8"), Color("2a2628"))
+		c.rotation_degrees.y = 70
+		c.scale = Vector3.ONE * 0.72
+		held.add_child(c)
+		tiles.cow = Scenery.alone(self, held, Vector2(150, 110), {"tilt": 48.0})
+		var s := Kit.Mesher.new().cyl(Vector3.ZERO, 0.58, 0.58, 0.9, Color("a8483a"), 9, 0, 26).cyl(Vector3(0, 0.9, 0), 0.62, 0.08, 0.36, Color("c8c8d0"), 0, 0, 12).ball(Vector3(0, 1.26, 0), Vector3.ONE * 0.09, Color("d8d8e0"))
+		tiles.silo = Scenery.alone(self, Kit.show(s.done()), Vector2(140, 130), {"tilt": 52.0})
+		var suit := Node3D.new()
+		suit.add_child(Kit.show(Kit.Mesher.new().soft(Vector3(0, 0.34, 0), Vector3(2.0, 0.66, 0.4), 0.06, Color("a86a3a")).bar(Vector3(-0.2, 0.66, 0), Vector3(-0.2, 0.84, 0), 0.04, Color("5a3a20")).bar(Vector3(0.2, 0.66, 0), Vector3(0.2, 0.84, 0), 0.04, Color("5a3a20")).bar(Vector3(-0.2, 0.84, 0), Vector3(0.2, 0.84, 0), 0.05, Color("5a3a20")).box(Vector3(0, 0.34, 0.2), Vector3(1.7, 0.26, 0.03), Color("5a3a20")).done()))
+		suit.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.34, 0.24)), "PLEASE LOOK INSIDE", 0.17, Color("f4ecd4")))
+		tiles.case = Scenery.alone(self, suit, Vector2(180, 90), {"tilt": 20.0})
+		var d := Kit.Mesher.new().soft(Vector3(0, 0.24, 0.1), Vector3(2.8, 0.48, 0.5), 0.05, Color("6a5a8a")).box(Vector3(0, 0.5, 0.1), Vector3(2.9, 0.06, 0.62), Color("a8a0c4")).ball(Vector3(0, 0.94, -0.2), Vector3(0.32, 0.36, 0.28), Color("a48cc4")).soft(Vector3(0, 0.55, -0.24), Vector3(0.7, 0.4, 0.3), 0.1, Color("3a4a78"))
+		for x: float in [-0.15, 0.15]: d.bar(Vector3(x, 1.2, -0.2), Vector3(x * 1.3, 1.36, -0.16), 0.04, Color("a48cc4")).ball(Vector3(x * 1.3, 1.42, -0.14), Vector3.ONE * 0.13, Color.WHITE, 0, 0.3).ball(Vector3(x * 1.3, 1.42, -0.01), Vector3.ONE * 0.05, Color.BLACK)
+		var booth := Node3D.new()
+		booth.add_child(Kit.show(d.done()))
+		booth.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.24, 0.38)), "CUSTOMS", 0.26, UI.AMBER))
+		tiles.desk = Scenery.alone(self, booth, Vector2(240, 140), {"tilt": 20.0})
 
 
 # ================================================================ eleven feet of foam

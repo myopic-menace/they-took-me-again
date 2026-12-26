@@ -1162,18 +1162,38 @@ class Sniff extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var room: Scenery
+	var nose: Scenery
+
+	func _room() -> void: # his end of it, from up by the pipes
+		room = Scenery.new(self, ROOM_.size, 0, {"tilt": 66.0, "dim": 0.85})
+		room.ground(Color("6a6058"), 13, 2.0)
+		room.prop("rug", 262, 206, {"c": "4a5a6a"}, 0.0, 1.0)
+		room.m.box(room.floor_at(262, 204) + Vector3(0, 0.02, 0), Vector3(2.8, 0.03, 2.2), Color("4a5a6a"), 4).box(room.floor_at(262, 204) + Vector3(0, 0.03, 0), Vector3(2.5, 0.03, 1.9), Color("5e6e80"), 4)
+		var bed := room.floor_at(62, 292)
+		room.m.box(bed + Vector3(0, 0.2, 0), Vector3(1.4, 0.4, 2.3), Color("6a4a34"), 1).soft(bed + Vector3(0, 0.48, 0.04), Vector3(1.3, 0.26, 2.1), 0.1, Color("d8d4c8"), 15).soft(bed + Vector3(0.02, 0.56, 0.34), Vector3(1.38, 0.24, 1.5), 0.1, Color("6a7a9a"), 16).soft(bed + Vector3(-0.05, 0.66, -0.76), Vector3(0.84, 0.2, 0.46), 0.09, Color("f0ece0"), 15)
+		var desk := room.floor_at(168, 42)
+		room.m.box(desk + Vector3(0, 0.7, 0), Vector3(1.8, 0.08, 0.7), Color("8a6440"), 1).box(desk + Vector3(0, 0.34, 0), Vector3(1.6, 0.66, 0.5), Color("5a3e28"), 1).soft(desk + Vector3(-0.2, 0.98, -0.08), Vector3(0.56, 0.44, 0.4), 0.05, Color("c8c4b4")).cyl(desk + Vector3(0.6, 0.74, 0.1), 0.09, 0.09, 0.18, Color("c84a3a"))
+		var shelf_ := room.floor_at(506, 186)
+		room.m.box(shelf_ + Vector3(0, 0.5, 0), Vector3(1.3, 1.0, 2.0), Color("7a6a58"), 1)
+		for i in 5: room.m.soft(shelf_ + Vector3(-0.1 + (i % 2) * 0.2, 1.12, -0.76 + i * 0.38), Vector3(0.7, 0.24, 0.3), 0.04, [Color("a86a4a"), Color("5a7a6a"), Color("c8b070"), Color("7a5a8a"), Color("8a8a92")][i])
+		room.prop("beanbag", 398, 336, {}, 20.0, 1.0)
+		for i in 9: # socks
+			var p := room.floor_at(40 + (i * 137) % 470, 76 + (i * 89) % 300) + Vector3(0, 0.05, 0)
+			var c := Color("6a8a4a") if i % 2 else Color("4a7ab8")
+			var way := Vector3(cos(i * 2.1), 0, sin(i * 2.1))
+			room.m.bar(p, p + way * 0.22, 0.07, c, 15, 0, 8).bar(p + way * 0.22, p + way * 0.26 + way.rotated(Vector3.UP, 1.4) * 0.16, 0.07, c.lightened(0.15), 15, 0, 8)
+		for q: Array in [[330, 60], [60, 130], [210, 360], [440, 60]]: room.m.box(room.floor_at(q[0], q[1]) + Vector3(0, 0.02, 0), Vector3(0.34, 0.02, 0.44), Color("e8e4d8"))
+		var b := Kit.Mesher.new().ball(Vector3(0, 0.4, 0), Vector3(0.2, 0.28, 0.2), Color("ecc4aa")).ball(Vector3(0, 0.24, 0.12), Vector3(0.2, 0.17, 0.2), Color("f0c0a4"))
+		for x: float in [-0.15, 0.15]: b.ball(Vector3(x, 0.2, 0.05), Vector3(0.12, 0.11, 0.13), Color("ecc4aa"))
+		nose = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70))
+
 	func _draw() -> void:
 		frame("WHAT IS THAT", "%s: sniff about. %s: dig. %s: leave it" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		var a := area.position
-		draw_rect(Rect2(a + ROOM_.position, ROOM_.size), Color("5a5048"))
-		draw_rect(Rect2(a + Vector2(210, 190), Vector2(210, 160)), Color("4a5a6a"))
-		draw_rect(Rect2(a + Vector2(36, 280), Vector2(96, 150)), Color("6a4a34"))
-		draw_rect(Rect2(a + Vector2(42, 300), Vector2(84, 124)), Color("7a8494"))
-		draw_rect(Rect2(a + Vector2(130, 72), Vector2(130, 46)), Color("7a5638"))
-		draw_rect(Rect2(a + Vector2(480, 180), Vector2(100, 150)), Color("7a6a58"))
-		for i in 6: draw_line(a + Vector2(480, 200 + i * 24), a + Vector2(580, 200 + i * 24), Color("5a4a3a"), 3)
-		for i in 9: draw_circle(a + Vector2(60 + (i * 137) % 480, 130 + (i * 89) % 300), 7, Color("6a8a4a") if i % 2 else Color("4a7ab8"))
-		draw_rect(Rect2(a + ROOM_.position, ROOM_.size), Color("3a322c"), false, 5)
+		if room == null: _room()
+		room.show(self, a + ROOM_.position)
+		draw_rect(Rect2(a + ROOM_.position, ROOM_.size), Color("3a322c"), false, 3)
 		for h: Vector2 in holes:
 			draw_circle(a + h, 15, Color("2a2420"))
 		for q: Array in list:
@@ -1186,9 +1206,7 @@ class Sniff extends Mini:
 			var w := fposmod(t * (0.5 + n) + i * 0.2, 1.0)
 			draw_arc(a + at + Vector2(sin(t * 5 + i * 2) * 5, 8 - w * 44), 5 + w * 13, PI * 1.1, PI * 1.9, 8, Color(0.55, 0.8, 0.3, (1.0 - w) * (0.15 + n * 0.85)), 3)
 		var p := a + at
-		draw_circle(p, 16, Color("e0b090"))
-		draw_circle(p + Vector2(-9, 5), 8, Color("e0b090"))
-		draw_circle(p + Vector2(9, 5), 8, Color("e0b090"))
+		nose.stand(self, p + Vector2(0, 21))
 		for x: float in [-5.0, 5.0]: draw_circle(p + Vector2(x, 8), 3 + n * 2 * absf(sin(t * (4 + n * 10))), Color("7a4a3a"))
 		var g_ := a + Vector2(612, 90)
 		text(g_, "The nose says", 22, UI.DIM)

@@ -512,19 +512,46 @@ class Quoits extends Mini:
 			fly = 0.0
 			Sound.play("whoosh", -6.0)
 
+	var deck: Scenery
+	var hoop: Scenery
+	var eyes: Array[Node3D] = []
+	var stalks: Array[Node3D] = []
+
+	func _deck() -> void:
+		deck = Scenery.new(self, Vector2(840, 420), 300, {"tilt": 16.0})
+		deck.wall(Color("9a90b4"), 10, Color("5a4a78")).ground(Color("8a5a78"), 17)
+		for i in 7:
+			var at := deck.wall_at(70 + i * 118, 60, 0.03)
+			deck.m.at(at, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.42, 0.42, 0.06, Color("c8b8d8"), 0, 0, 22).cyl(Vector3(0, 0.03, 0), 0.34, 0.34, 0.06, Color("1a1a34"), 0, 0, 22).at()
+			for k in 3: deck.m.ball(at + Vector3(sin(i * 4.0 + k * 2.4) * 0.2, cos(i * 3.0 + k * 1.9) * 0.2, 0.09), Vector3.ONE * 0.02, Color.WHITE, 0, 1.5)
+		deck.m.box(deck.wall_at(420, 168, 0.3), Vector3(11.4, 0.08, 0.08), Color("c8a040")) # the rail
+		for i in 8: deck.m.bar(deck.wall_at(56 + i * 104, 168, 0.3), deck.wall_at(56 + i * 104, 298, 0.3), 0.03, Color("c8a040"))
+		var skin := Color("a48cc4")
+		var o_ := func(x: float, y: float, z: float) -> Vector3: return deck.wall_at(x, y, z)
+		deck.m.bar(o_.call(420, 352, 0.6), o_.call(420, 246, 0.6), 1.1, Color("e8e0f0"), 15, 0, 22, 0.66).ball(o_.call(420, 196, 0.8), Vector3(0.72, 0.72, 0.6), skin, 0, 0, 14, 22) # him, in a shirt
+		for x: float in [-1.0, 1.0]: deck.m.bar(o_.call(420 + x * 52, 252, 0.8), o_.call(420 + x * 94, 318, 0.9), 0.15, skin, 0, 0, 10, 0.12).ball(o_.call(420 + x * 95, 322, 0.9), Vector3.ONE * 0.17, skin)
+		for i in 7: deck.m.bar(o_.call(400 + i * 5.7, 208 + sin(i / 7.0 * PI) * 6, 1.4), o_.call(405.7 + i * 5.7, 208 + sin((i + 1) / 7.0 * PI) * 6, 1.4), 0.03, Color("5a4478"))
+		for x: float in [-1.0, 1.0]: deck.m.bar(o_.call(420 + x * 28, 236, 1.5), o_.call(420, 284, 1.75), 0.035, Color("e8c84a"))
+		deck.m.box(o_.call(420, 296, 1.75), Vector3(0.52, 0.38, 0.04), Color("f4f0e0")).box(o_.call(420, 290, 1.78), Vector3(0.4, 0.05, 0.03), Color("a83a5a"))
+		for k in 2:
+			eyes.append(deck.put(Kit.show(Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * 0.3, Color("f8f4e8"), 0, 0.2, 12, 18).ball(Vector3(0, 0, 0.24), Vector3(0.13, 0.13, 0.09), Color("1a1420")).done()), Vector3.ZERO))
+			stalks.append(deck.put(Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 1, 0), 0.1, skin, 0, 0, 10, 0.08).done()), Vector3.ZERO))
+
 	func _draw() -> void:
 		frame("DECK RING TOSS", "%s stops the aim. Again, for how hard. The eyes are worth most." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("8f86a8")); draw_rect(Rect2(r.position + Vector2(0, 300), Vector2(840, 120)), Color("6a3a5a"))
-		for i in 7: draw_circle(r.position + Vector2(70 + i * 118, 60), 26, Color("3a3458")); draw_circle(r.position + Vector2(66 + i * 118, 54), 3, Color.WHITE)
+		if deck == null: _deck()
 		var o_ := r.position
-		draw_colored_polygon(PackedVector2Array([o_ + Vector2(330, 350), o_ + Vector2(510, 350), o_ + Vector2(470, 176), o_ + Vector2(370, 176)]), Color("a48cc4"))
-		draw_circle(o_ + Vector2(420, 186), 52, Color("a48cc4"))
-		draw_line(o_ + Vector2(394, 214), o_ + Vector2(420, 280), Color("e8c84a"), 5); draw_line(o_ + Vector2(446, 214), o_ + Vector2(420, 280), Color("e8c84a"), 5); draw_rect(Rect2(o_ + Vector2(400, 278), Vector2(40, 28)), Color("f4f0e0"))
-		draw_line(o_ + Vector2(400, 206), o_ + Vector2(440, 206), Color("5a4478"), 4)
 		for k in 2:
-			var e := o_ + eye(k)
-			draw_line(o_ + Vector2(404 + k * 32, 150), e, Color("a48cc4"), 13); draw_circle(e, 22, Color("f8f4e8")); draw_circle(e + Vector2(0, 5 if fly < 0.0 else -8), 9, Color("1a1420"))
+			var e := deck.wall_at(eye(k).x, eye(k).y, 1.0)
+			var root := deck.wall_at(404 + k * 32, 156, 1.0)
+			eyes[k].position = e + Vector3(0, Scenery.HIGH, 0)
+			eyes[k].rotation_degrees.x = 24.0 if fly < 0.0 else -24.0
+			stalks[k].position = root + Vector3(0, Scenery.HIGH, 0)
+			stalks[k].rotation.z = -atan2(e.x - root.x, e.y - root.y)
+			stalks[k].scale.y = root.distance_to(e)
+		deck.again()
+		deck.show(self, o_)
 		for q: Array in rings:
 			var c: Vector2 = Vector2(q[0], q[1]) if q[2] == 0 else Vector2(420, 262) if q[2] == 3 else eye(q[2] - 1) + Vector2(q[0] * 0.2, 26)
 			_ring(o_ + c, 1.0)
@@ -538,8 +565,12 @@ class Quoits extends Mini:
 		middle(o_ + Vector2(420, 27), said, 22, Color("fff0c0"), Kit.hand)
 
 	func _ring(c: Vector2, k: float, a := 1.0) -> void:
-		draw_set_transform(c, 0, Vector2(1, 0.42))
-		draw_arc(Vector2.ZERO, 34 * k, 0, TAU, 26, Color("e8784a", a), 9 * k)
+		if hoop == null:
+			var b := Kit.Mesher.new()
+			for i in 24: b.bar(Vector3(cos(i * TAU / 24.0) * 0.9, 0.2, sin(i * TAU / 24.0) * 0.9), Vector3(cos((i + 1) * TAU / 24.0) * 0.9, 0.2, sin((i + 1) * TAU / 24.0) * 0.9), 0.14, Color("f4f0e0") if i % 6 == 0 else Color("e8784a"), 15, 0, 9)
+			hoop = Scenery.alone(self, Kit.show(b.done()), Vector2(180, 100), {"tilt": 25.0})
+		draw_set_transform(c, 0, Vector2.ONE * k * 0.5)
+		hoop.stand(self, Vector2(0, 14), Rect2(), Color(1, 1, 1, a))
 		draw_set_transform(Vector2.ZERO)
 
 

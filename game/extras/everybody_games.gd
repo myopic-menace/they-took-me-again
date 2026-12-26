@@ -82,6 +82,45 @@ class Learner extends Mini:
 	func _input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion: mouse = mouse_at(e) - area.position - Vector2(20, 60)
 
+	var bits := {} # whatever's up there
+
+	func _bits_() -> void:
+		var u := 1.0 / 75.0
+		var white := Kit.Mesher.new()
+		for q: Array in [[-0.5, 0.3, 0.3], [-0.15, 0.42, 0.38], [0.25, 0.36, 0.34], [0.58, 0.28, 0.22]]: white.ball(Vector3(q[0], q[1], 0), Vector3(q[2], q[2] * 0.9, q[2]), Color.WHITE, 0, 0.2, 9, 14)
+		bits.cloud = Scenery.alone(self, Kit.show(white.done()), Vector2(150, 80))
+		var s := Kit.Mesher.new().ball(Vector3(0, 0.32, 0), Vector3(0.66, 0.17, 0.4), Color("b8bcc8"), 10, 0, 9, 24).cyl(Vector3(0, 0.12, 0), 0.24, 0.4, 0.1, Color("8a90a0"), 0, 0, 20).box(Vector3(-0.68, 0.36, 0.2), Vector3(0.27, 0.29, 0.04), Color.WHITE)
+		var ship := Node3D.new()
+		ship.add_child(Kit.show(s.done()))
+		ship.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(-0.68, 0.36, 0.23)), "L", 0.24, Color("c8241c")))
+		bits.ship = Scenery.alone(self, ship, Vector2(150, 80))
+		var held := Node3D.new()
+		var c := Scenery.cow(Color("f4f0e8"), Color("2a2628"))
+		c.scale = Vector3.ONE * 0.52
+		c.rotation_degrees.y = 72
+		held.add_child(c)
+		bits.cow = Scenery.alone(self, held, Vector2(150, 90))
+		var d := Kit.Mesher.new().soft(Vector3(0, 0.36, 0), Vector3(0.32, 0.32, 0.3), 0.04, Color("c8a848")).ball(Vector3(0, 0.56, 0.1), Vector3(0.13, 0.07, 0.13), Color("d8dce0"))
+		for x: float in [-1.0, 1.0]:
+			d.box(Vector3(x * 0.42, 0.36, 0), Vector3(0.42, 0.26, 0.03), Color("3a5a9a"), 5).bar(Vector3(x * 0.14, 0.36, 0), Vector3(x * 0.24, 0.36, 0), 0.02, Color("b8bcc0"))
+		bits.dish = Scenery.alone(self, Kit.show(d.done()), Vector2(130, 80))
+		var bird := Node3D.new()
+		var g_ := Scenery.duck(Color("b8a890"), Color("2a2628"))
+		g_.scale = Vector3.ONE * 0.62
+		g_.rotation_degrees.y = -78
+		bird.add_child(g_)
+		var wing := Kit.Mesher.new()
+		for z: float in [-1.0, 1.0]: wing.at(Vector3(0.05, 0.13, z * 0.12), Vector3(z * -38, 0, 0)).soft(Vector3(0, 0, z * 0.16), Vector3(0.17, 0.03, 0.34), 0.01, Color("8a8070")).at()
+		bird.add_child(Kit.show(wing.done()))
+		bits.geese = Scenery.alone(self, bird, Vector2(130, 70), {"tilt": 26.0})
+		var b := Kit.Mesher.new().box(Vector3(0, 0.44, 0), Vector3(1.3, 0.86, 0.06), Color("5a4630"), 1).box(Vector3(0, 0.44, 0.02), Vector3(1.2, 0.76, 0.05), Color("f4ead0"))
+		var sign_ := Node3D.new()
+		sign_.add_child(Kit.show(b.done()))
+		sign_.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.56, 0.06)), "OHIO", 0.32, Color("a8241c")))
+		sign_.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.27, 0.06)), "COME BACK", 0.16, INK))
+		bits.sign = Scenery.alone(self, sign_, Vector2(130, 90))
+		bits.tupper = Scenery.alone(self, Kit.show(Kit.Mesher.new().soft(Vector3(0, 0.36, 0), Vector3(0.66, 0.44, 0.08), 0.04, Color("8ad0c0")).soft(Vector3(0, 0.36, 0.05), Vector3(0.5, 0.3, 0.04), 0.03, Color("a8e4d4")).box(Vector3(0.36, 0.36, 0), Vector3(0.1, 0.14, 0.05), Color("8ad0c0")).done()), Vector2(130, 80))
+
 	func _draw() -> void:
 		frame("L", "%s: steer. He's got the pedals." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 390))
@@ -92,9 +131,8 @@ class Learner extends Mini:
 			var cx := fposmod(i * 237.0 - gone() * 120.0, 1100.0) - 130.0
 			var cy := 90.0 + (i * 131) % 260 + up * 300.0
 			if cy > 350.0: continue
-			for k in 3:
-				var c := r.position + Vector2(cx + k * 34, cy - (k % 2) * 12)
-				if c.x > r.position.x + 28 and c.x < r.end.x - 28: draw_circle(c, 26, Color(1, 1, 1, 0.4))
+			if bits.is_empty(): _bits_()
+			bits.cloud.stand(self, r.position + Vector2(cx + 34, cy + 34), r, Color(1, 1, 1, 0.75))
 		for q: Array in out:
 			var c := r.position + Vector2(q[1], q[2])
 			if c.x < r.position.x + 46 or c.x > r.end.x - 46: continue
@@ -102,10 +140,11 @@ class Learner extends Mini:
 		var me := r.position + Vector2(x, y) + (Vector2(randf_range(-5, 5), randf_range(-5, 5)) if jolt > 0.0 else Vector2.ZERO)
 		var tilt := clampf(v.x / 230.0, -1, 1) * 0.16
 		draw_set_transform(me, tilt)
-		draw_circle(Vector2(0, -8), 22, Color("a8e8d8", 0.75)); draw_circle(Vector2(-8, -10), 7, Color("8ad8e8")); draw_circle(Vector2(8, -9), 7, Color("e8bca0")); draw_rect(Rect2(1, -20, 14, 5), Color("3a3a44"))
-		draw_colored_polygon(PackedVector2Array([Vector2(-48, 6), Vector2(-26, -5), Vector2(26, -5), Vector2(48, 6), Vector2(24, 16), Vector2(-24, 16)]), Color("b8bcc8"))
-		for i in 4: draw_circle(Vector2(-30 + i * 20, 7), 4, UI.AMBER if (i + int(t * 6)) % 2 else Color("6a5a3a"))
-		draw_rect(Rect2(-60, -10, 20, 22), Color.WHITE); draw_string(Kit.bold, Vector2(-56, 9), "L", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("c8241c"))
+		Dolls.bust(self, "Zib", Vector2(-13, -24), 9.0, {"face": 1.0, "clip": Rect2(-40, -70, 80, 70)})
+		Dolls.bust(self, "Norb", Vector2(15, -23), 8.5, {"face": 1.0, "gape": 0.8 if jolt > 0.0 or mixed > 0.0 else -1.0, "clip": Rect2(-40, -70, 80, 70)})
+		if bits.is_empty(): _bits_()
+		bits.ship.stand(self, Vector2(0, 25))
+		for i in 4: draw_circle(Vector2(-30 + i * 20, 8), 3, UI.AMBER if (i + int(t * 6)) % 2 else Color("6a5a3a"))
 		draw_set_transform(Vector2.ZERO)
 		draw_rect(Rect2(r.position + Vector2(0, 338), Vector2(840, 52)), Color(0, 0, 0, 0.72))
 		text(r.position + Vector2(18, 371), said, 23, UI.AMBER if mixed > 0.0 else UI.TEXT, Kit.bold)
@@ -115,26 +154,15 @@ class Learner extends Mini:
 
 	func _thing(k: int, c: Vector2, hit: bool) -> void:
 		var spin := t * (6.0 if hit else 0.7) + c.y
-		match THINGS[k][0]:
-			"cow":
-				draw_set_transform(c, sin(spin) * 0.5)
-				draw_rect(Rect2(-26, -14, 48, 28), Color("f4f0e8")); draw_circle(Vector2(-8, -4), 8, Color("2a2628")); draw_circle(Vector2(12, 5), 7, Color("2a2628")); draw_rect(Rect2(18, -22, 20, 18), Color("f4f0e8")); draw_rect(Rect2(32, -14, 9, 10), Color("e8a8a0"))
-				for i in 4: draw_rect(Rect2(-24 + i * 13, 14, 6, 13), Color("f4f0e8"))
-			"dish":
-				draw_set_transform(c, spin * 0.4)
-				draw_rect(Rect2(-12, -12, 24, 24), Color("c8a848")); draw_rect(Rect2(-44, -9, 28, 18), Color("3a5a9a")); draw_rect(Rect2(16, -9, 28, 18), Color("3a5a9a"))
-			"geese":
-				for i in 5:
-					var g_ := c + Vector2(absi(i - 2) * 17 - 12, (i - 2) * 17)
-					draw_circle(g_, 7, Color("d8d0c0")); draw_circle(g_ + Vector2(-9, -3), 4, Color("2a2628")); draw_line(g_, g_ + Vector2(9, sin(t * 9 + i) * 13), Color("8a8070"), 4)
-				return
-			"sign":
-				draw_rect(Rect2(c - Vector2(46, 30), Vector2(92, 60)), Color("f4ead0")); draw_rect(Rect2(c - Vector2(46, 30), Vector2(92, 60)), Color("5a4630"), false, 4)
-				middle(c + Vector2(0, -3), "OHIO", 24, Color("a8241c"), Kit.bold); middle(c + Vector2(0, 20), "COME BACK", 13, INK, Kit.bold)
-				return
-			_:
-				draw_set_transform(c, spin)
-				draw_rect(Rect2(-24, -16, 48, 32), Color("8ad0c0")); draw_rect(Rect2(-19, -11, 38, 22), Color("a8e4d4"), false, 3)
+		var what: String = THINGS[k][0]
+		if bits.is_empty(): _bits_()
+		if what == "geese":
+			for i in 5:
+				draw_set_transform(c + Vector2(absi(i - 2) * 19 - 12, (i - 2) * 19 + sin(t * 9 + i) * 2.0), sin(t * 9 + i) * 0.12)
+				bits.geese.stand(self, Vector2(0, 14))
+		else:
+			draw_set_transform(c, sin(spin) * 0.5 if what == "cow" else sin(spin) * 0.08 if what == "sign" else spin * 0.4 if what == "dish" else spin)
+			bits[what].stand(self, Vector2(0, 30 if what == "cow" else 35))
 		draw_set_transform(Vector2.ZERO)
 
 
@@ -446,21 +474,39 @@ class Beds extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var yard: Scenery
+	var cart: Scenery
+	var of_ := -1
+
+	func _cart(col: Color) -> Node3D:
+		var m := Kit.Mesher.new()
+		var wire := Color("aab0b4")
+		for x: float in [-0.8, 0.8]: for z: float in [-0.3, 0.3]: m.at(Vector3(x, 0.1, z), Vector3(90, 0, 0)).cyl(Vector3(0, -0.04, 0), 0.1, 0.1, 0.08, Color("20242a"), 0, 0, 12).at().bar(Vector3(x, 0.2, z), Vector3(x * 1.1, 0.3, z), 0.025, wire)
+		for y in 4: for z: float in [-0.4, 0.4]: m.bar(Vector3(-1.05 - y * 0.03, 0.3 + y * 0.13, z), Vector3(1.05 + y * 0.03, 0.3 + y * 0.13, z), 0.018, wire)
+		for i in 15: m.bar(Vector3(-1.05 + i * 0.15, 0.3, 0.41), Vector3(-1.1 + i * 0.157, 0.69, 0.42), 0.014, wire)
+		m.box(Vector3(0, 0.31, 0), Vector3(2.1, 0.03, 0.8), wire.darkened(0.3)).bar(Vector3(-1.14, 0.7, 0.4), Vector3(-1.3, 0.94, 0.4), 0.025, wire).bar(Vector3(-1.3, 0.94, -0.4), Vector3(-1.3, 0.94, 0.42), 0.04, Color("c83a34"))
+		m.ball(Vector3(-0.1, 0.62, 0), Vector3(0.94, 0.52, 0.38), col, 16, 0, 9, 20).ball(Vector3(0.76, 0.76, 0), Vector3(0.32, 0.36, 0.34), col, 16).ball(Vector3(-0.78, 0.72, 0), Vector3(0.24, 0.32, 0.3), col, 16)
+		return Kit.show(m.done())
+
 	func _draw() -> void:
 		frame("WHO'S THIS?", "%s: choose where they go.  %s: put them back." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		var r := Rect2(a + Vector2(20, 58), Vector2(840, 184))
-		draw_rect(r, Color("2c3048")); draw_rect(Rect2(r.position + Vector2(0, 140), Vector2(840, 44)), Color("3a5a3c"))
-		for i in 24: draw_circle(r.position + Vector2(Looker.speck(i).x * 830.0 + 5, Looker.speck(i).y * 90.0 + 6), 1.4, Color(1, 1, 0.9, 0.5))
+		if yard == null:
+			yard = Scenery.new(self, r.size, 120, {"night": true, "sky": Color("2c3048"), "tilt": 16.0})
+			yard.homes(2, true)
+			yard.m.box(yard.floor_at(420, 164) + Vector3(0, 0.02, 0), Vector3(12, 0.05, 2.0), Color("5a5c68"), 7)
+			yard.prop("lamppost", 30, 138, {}, 0.0, 0.62)
+			yard.m.light(yard.floor_at(60, 160) + Vector3(0, 1.4, 0), Color("ffd890"), 2.0, 3.4)
+		yard.show(self, r.position)
+		draw_rect(Rect2(r.position + Vector2(248, 10), Vector2(582, 166)), Color(0.05, 0.05, 0.08, 0.8))
 		# somebody in a shopping cart, under a blanket
 		var b := r.position + Vector2(130, 118 + sin(t * 1.7) * 2.0)
-		var col := Color.from_hsv(fmod(n * 0.37 + 0.1, 1.0), 0.35, 0.72)
-		draw_circle(b + Vector2(-62, 44), 9, Color("20242a")); draw_circle(b + Vector2(62, 44), 9, Color("20242a"))
-		draw_rect(Rect2(b + Vector2(-86, 6), Vector2(172, 30)), Color("8c9296"), false, 4)
-		var hump := PackedVector2Array()
-		for i in 21: hump.append(b + Vector2(-80 + i * 8, 24 - sin(i / 20.0 * PI) * (54.0 + sin(t * 1.7) * 4.0) - (16.0 if i in [14, 15, 16, 17] else 0.0)))
-		draw_colored_polygon(hump, col)
-		for i in 4: draw_line(b + Vector2(-54 + i * 30, 18), b + Vector2(-48 + i * 30, -20), col.darkened(0.2), 5)
+		if of_ != n:
+			of_ = n
+			if cart: cart.view.queue_free()
+			cart = Scenery.alone(self, _cart(Color.from_hsv(fmod(n * 0.37 + 0.1, 1.0), 0.45, 0.75)), Vector2(220, 150))
+		cart.stand(self, b + Vector2(0, 53))
 		draw_string(Kit.bold, b + Vector2(78, -34 - fmod(t, 1.6) * 12.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color("cfe0ff"))
 		for i in heard:
 			text(r.position + Vector2(256, 42 + i * 36), lines[i], 24, Color("fff2d0") if i == heard - 1 else Color("c8c4d8"), Kit.hand)
