@@ -878,7 +878,7 @@ class Claw extends Mini:
 		if state == 0 and fall.is_empty() and t > 0.3: _drop()
 
 	func _draw() -> void:
-		frame("GRABDUCTION", "%s moves the claw. It SWINGS. %s drops it. Get a cow." % [Controls.key("move"), Controls.key("use")])
+		frame("GRABDUCTION", "%s moves the claw. It swings. %s drops it. Get a cow." % [Controls.key("move"), Controls.key("use")])
 		var o_ := area.position
 		draw_rect(Rect2(o_ + Vector2(40, 60), Vector2(800, 410)), Color("3a1a3a"))
 		for i in 34: # it's space, in there
