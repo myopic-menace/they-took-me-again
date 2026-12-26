@@ -86,7 +86,7 @@ static func _one(who: String, kind: int, level: int, pts := 0) -> Dictionary:
 
 static func make(id: String) -> Mini:
 	match id:
-		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8})
+		"stack": return Mini2.Stack.new({"title": "THE TENDER TOWER", "yes": "CRISP.", "no": "TIMBER.", "done": "LOAD BEARING.", "layers": 8, "room": "diner"})
 		"catch": return Mini2.Catch.new({"need": 40, "by": ""})
 		"invaders": return Mini2.Invaders.new({"waves": 9})
 		"eat": return Fair.Eat.new()

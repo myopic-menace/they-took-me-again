@@ -618,11 +618,18 @@ class Greeting extends Mini:
 			_: # not sure yet
 				draw_circle(p, 32, skin); for i in 4: draw_line(p, p + Vector2(-side * (30 + i * 4), -28 + i * 16), skin, 12)
 
+	var hall: Scenery
+
 	func _draw() -> void:
 		frame("THE FIRST EVER HELLO", "Left, up, or right. You've both got to do the SAME one.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 310))
-		draw_rect(r, Color("2a3a38"))
-		for i in 21: draw_line(r.position + Vector2(i * 42, 0), r.position + Vector2(i * 42, 310), Color("304440"), 3)
+		if hall == null:
+			hall = Scenery.new(self, r.size, 236, {"dim": 0.6})
+			hall.wall(Color("6a8a84"), 10, Color("2e3e3c")).ground(Color("7a8a86"), 5)
+			for i in 3: hall.panel(Rect2(105 + i * 250, 48, 130, 74), Color("22302e"), 0, 0.06).panel(Rect2(111 + i * 250, 54, 118, 62), Color("3a5a9a"), 0, 0.08, 0.25)
+			hall.prop("alienplant", 60, 250)
+			hall.prop("alienplant", 786, 250)
+		hall.show(self, r.position)
 		var c := r.position + Vector2(420, 150)
 		var in_ := clampf((2.2 - show_) * 5.0, 0.0, 1.0) if show_ > 0.0 else 0.0
 		var shake := Vector2(sin(t * 60.0), cos(t * 47.0)) * 5.0 * maxf(0.0, 1.0 - absf(in_ - 1.0) * 4.0) * clampf(show_ - 1.6, 0.0, 1.0)
@@ -739,28 +746,43 @@ class BePerson extends Mini:
 		if up: o_.right = p + Vector2(30, -34) # what did he come in here for
 		Dolls.draw(self, "Zib", p + Vector2(0, 142 - sit * 8.0), 1.55, o_)
 
+	var stage_: Scenery
+	var sets: Array[Node3D] = [] # what's on it, for each act
+	var shown := -1
+
+	func _stage() -> void:
+		stage_ = Scenery.new(self, Vector2(840, 360), 262, {"dim": 0.7})
+		stage_.wall(Color("4a2440")).ground(Color("a87848"), 1)
+		for i in 29: stage_.m.cyl(stage_.wall_at(i * 30.0, 268, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 4.0, Color("8a3a62").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		for x: float in [125.0, 705.0]:
+			var way := Kit.Mesher.new().box(Vector3(0, 1.27, 0), Vector3(1.5, 2.54, 0.06), Color("20141c"))
+			for q: float in [-0.79, 0.79]: way.box(Vector3(q, 1.31, 0.04), Vector3(0.12, 2.62, 0.16), Color("c8a070"), 1)
+			sets.append(stage_.put(Kit.show(way.box(Vector3(0, 2.6, 0.04), Vector3(1.7, 0.12, 0.16), Color("c8a070"), 1).done()), stage_.floor_at(x, 276))) # a door, and nothing else
+		sets.append(stage_.prop("armchair", 420, 286, {"c": "a84a5a"}, 0.0, 2.0))
+
 	func _draw() -> void:
 		frame("BE A PERSON", HOW[act] % Controls.key("use") if "%s" in HOW[act] else HOW[act])
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 360))
-		draw_rect(r, Color("3a2038"))
-		for i in 14: draw_rect(Rect2(r.position + Vector2(i * 60, 0), Vector2(30, 278)), Color("46283f")) # the curtain
-		draw_rect(Rect2(r.position + Vector2(0, 278), Vector2(840, 82)), Color("7a5638"))
+		if stage_ == null: _stage()
+		if shown != act:
+			shown = act
+			for i in sets.size(): sets[i].visible = i == act
+			stage_.again()
+		stage_.show(self, r.position)
 		draw_colored_polygon(PackedVector2Array([r.position + Vector2(330, 0), r.position + Vector2(510, 0), r.position + Vector2(690, 278), r.position + Vector2(150, 278)]), Color(1, 0.95, 0.7, 0.1))
 		middle(r.position + Vector2(420, 36), ACTS[act], 26, Color("ffe8c0"), Kit.bold)
 		for i in 3: draw_circle(r.position + Vector2(780 + i * 22 - 22, 28), 8, Color("5a4a58") if i >= marks.size() else UI.GREEN if marks[i] else Color("ff6a5a"))
 		match act:
 			0:
-				draw_rect(Rect2(r.position + Vector2(70, 80), Vector2(110, 198)), Color("20141c")); draw_rect(Rect2(r.position + Vector2(62, 72), Vector2(126, 206)), Color("c8a070"), false, 8) # a door, and nothing else
 				var p := r.position + Vector2(130 + x * 600, 146)
 				_zib(p)
 				if forgot > 0.0: shout(p + Vector2(86, -40), "?", 54, Color("ffe08a"), Kit.title)
 			1:
-				draw_rect(Rect2(r.position + Vector2(650, 80), Vector2(110, 198)), Color("20141c")); draw_rect(Rect2(r.position + Vector2(642, 72), Vector2(126, 206)), Color("c8a070"), false, 8); middle(r.position + Vector2(705, 116), "OUT", 22, Color("8affa0"), Kit.bold)
+				middle(r.position + Vector2(705, 116), "OUT", 22, Color("8affa0"), Kit.bold)
 				for i in 3: Dolls.draw(self, ["Vleem 2", "Tourist", "Vleem 3"][i], r.position + Vector2(120 + i * 62, 296 - (i % 2) * 12), 1.1, {"face": 1.0 if i == 0 else -1.0, "walk": 0.0}) # the party
 				_zib(r.position + Vector2(430 + x * 260, 146))
 				bar(r.position + Vector2(320, 334), 200, float(byes) / BYES.size(), UI.GREEN)
 			2:
-				draw_rect(Rect2(r.position + Vector2(350, 150), Vector2(140, 140)), Color("8a3a4a")); draw_rect(Rect2(r.position + Vector2(338, 236), Vector2(164, 46)), Color("a84a5a"))
 				_zib(r.position + Vector2(420, 118 + minf(x, 1.2) * 46.0), clampf(x, 0.0, 1.0))
 				if x > 0.05: shout(r.position + Vector2(640, 170), "O" + "o".repeat(int(clampf(x, 0.0, 1.2) * 9.0)) + ("f." if show_ > 0.0 else ""), 34, Color("ffe08a"), Kit.title)
 				bar(r.position + Vector2(320, 334), 200, x / 1.16, UI.GREEN if x > 0.86 else UI.AMBER)
