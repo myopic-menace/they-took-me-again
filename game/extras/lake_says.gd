@@ -125,7 +125,8 @@ class Shouts extends Turns.Desk:
 
 	func _lake() -> void:
 		lake = Scenery.new(self, Vector2(514, 376), 126, {"sky": Looker.sky(Color("b4c4c8"))}).open()
-		lake.m.box(Vector3(0, -0.1, 0), Vector3(20, 0.1, 60), Looker.water(Color("5a8090")), 19)
+		lake.m.box(Vector3(0, -0.1, 0), Vector3(20, 0.1, 60), Looker.water(Color("5a8090")), 19, Scenery.OPEN)
+		lake.ice(Vector2(0, 134), Vector2(514, 134), 0.9).ice(Vector2(0, 340), Vector2(110, 366)).ice(Vector2(430, 366), Vector2(514, 330))
 		for i in 9: lake.prop("pine", 10 + i * 62, 124, {}, i * 40.0, 0.62)
 		lake.m.box(lake.floor_at(257, 372) + Vector3(0, 0.1, 0), Vector3(1.5, 0.12, 2.6), Color("8a6a48"), 1) # the end of the dock
 		for x: float in [-0.7, 0.7]: lake.m.cyl(lake.floor_at(257, 340) + Vector3(x, -0.3, 0), 0.09, 0.09, 0.8, Color("6a5038"), 1)
@@ -353,7 +354,7 @@ class Jinx extends Turns.Desk:
 
 	func _dock() -> void:
 		dock = Scenery.new(self, Vector2(848, 244), 96, {"sky": Looker.sky(Color("a4bcc4")), "night": Looker.dark()})
-		dock.open().ground(Looker.water(Color("5a8a9a")), 19)
+		dock.open().ground(Looker.water(Color("5a8a9a")), 19).ice(Vector2(0, 104), Vector2(848, 104), 0.5)
 		dock.m.box(dock.floor_at(424, 92), Vector3(11.8, 0.16, 0.5), Looker.ground(Color("5c7a48")), 6)
 		for i in 15: dock.prop("pine", 10 + i * 60, 88, {"s": 0.3 + (i * 5 % 4) * 0.05}, i * 50.0)
 		dock.m.box(dock.floor_at(424, 224) + Vector3(0, 0.06, 0), Vector3(11.8, 0.16, 3.2), Color("6a4c34"))
