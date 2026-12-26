@@ -17,16 +17,19 @@ var size: Vector2
 var edge: float # where the wall meets the floor
 var per: float # how many dots a meter is. 75 goes with a person at 1.0
 var m := Kit.Mesher.new() # for whatever isn't furniture. It's shown the first time there's a picture
+var tilt := TILT # and for a game played on the floor, from higher up
 var _drawn := false
 var _due := 0
 
 
-## `o`: "per", "sky" (a color), "night" (true), and "dim" (1.0 is as bright as a room), and "clear" (true for
+## `o`: "per", "tilt" (60 looks down on the floor, 0 straight at a wall),
+## "sky" (a color), "night" (true), and "dim" (1.0 is as bright as a room), and "clear" (true for
 ## something that goes in front of somebody, with nothing behind it).
 func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 	size = size_
 	edge = edge_
 	per = o.get("per", 75.0)
+	tilt = o.get("tilt", TILT)
 	var night: bool = o.get("night", false)
 	view = SubViewport.new()
 	view.size = Vector2i(size / 2.0)
@@ -37,7 +40,7 @@ func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 	cam.size = size.y / per
 	cam.far = 80.0
 	view.add_child(cam)
-	cam.rotation_degrees.x = -TILT
+	cam.rotation_degrees.x = -tilt
 	cam.position = Vector3(0, HIGH, 0) + cam.basis.y * ((edge - size.y / 2.0) / per) + cam.basis.z * 30.0
 	var we := WorldEnvironment.new()
 	we.environment = Environment.new()
@@ -59,16 +62,16 @@ func _init(c: CanvasItem, size_: Vector2, edge_: float, o := {}) -> void:
 
 ## Where on the floor that dot of the picture is. Further down is nearer.
 func floor_at(x: float, y: float) -> Vector3:
-	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(TILT)))
+	return Vector3((x - size.x / 2.0) / per, 0.0, (y - edge) / per / sin(deg_to_rad(tilt)))
 
 
 ## And where on the wall.
 func wall_at(x: float, y: float, out := 0.0) -> Vector3:
-	return Vector3((x - size.x / 2.0) / per, ((edge - y) / per + out * sin(deg_to_rad(TILT))) / cos(deg_to_rad(TILT)), out)
+	return Vector3((x - size.x / 2.0) / per, ((edge - y) / per + out * sin(deg_to_rad(tilt))) / cos(deg_to_rad(tilt)), out)
 
 
 func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
-	var tall := edge / per / cos(deg_to_rad(TILT)) + 0.2
+	var tall := edge / per / cos(deg_to_rad(tilt)) + 0.2
 	m.box(Vector3(0, tall / 2.0, -0.05), Vector3(size.x / per + 0.4, tall, 0.1), col, pat)
 	if skirt.a > 0.0: m.box(Vector3(0, 0.07, 0.015), Vector3(size.x / per + 0.4, 0.14, 0.03), skirt)
 	return self
@@ -76,14 +79,14 @@ func wall(col: Color, pat := 0, skirt := Color.TRANSPARENT) -> Scenery:
 
 ## Indoors it goes as far as the wall. Outdoors, with "far", as far back as that, and there's sky behind it.
 func ground(col: Color, pat := 0, far := 0.0) -> Scenery:
-	var deep := (size.y - edge) / per / sin(deg_to_rad(TILT)) + 0.4
+	var deep := (size.y - edge) / per / sin(deg_to_rad(tilt)) + 0.4
 	m.box(Vector3(0, -0.05, (deep - far) / 2.0), Vector3(size.x / per + 0.4, 0.1, deep + far), col, pat)
 	return self
 
 
 ## Anything on the wall, flat: a window, a sign, a door.
 func panel(r: Rect2, col: Color, pat := 0, out := 0.03, glow := 0.0) -> Scenery:
-	var c := cos(deg_to_rad(TILT))
+	var c := cos(deg_to_rad(tilt))
 	m.box(wall_at(r.get_center().x, r.get_center().y, out / 2.0), Vector3(r.size.x / per, r.size.y / per / c, out), col, pat, glow)
 	return self
 
@@ -124,7 +127,7 @@ func show(c: CanvasItem, at: Vector2) -> void:
 
 ## Standing on something, or up in the air: it's above that dot of the floor, by this many dots of the picture.
 func over(x: float, y: float, foot: float) -> Vector3:
-	return floor_at(x, foot) + Vector3(0, (foot - y) / per / cos(deg_to_rad(TILT)), 0)
+	return floor_at(x, foot) + Vector3(0, (foot - y) / per / cos(deg_to_rad(tilt)), 0)
 
 
 ## Outdoors, right at the back of it: the sun, or a barn.

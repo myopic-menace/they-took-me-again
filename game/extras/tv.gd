@@ -697,12 +697,19 @@ class Swallow extends Mini:
 			Sound.play("ding")
 			end(1.0 - slips / 6.0, 0.7)
 
+	var set_: Scenery # what's behind them, and the desk that's in front
+
+	func _studio() -> void:
+		set_ = Scenery.new(self, Vector2(840, 420), 330, {"dim": 0.6})
+		set_.wall(Color("5a4a7a"), 15, Color("2a2240")).ground(Color("2a2238"), 4)
+		for i in 8: set_.m.box(set_.wall_at(i * 120, 165, 0.05), Vector3(0.5, 4.8, 0.1), Color("6a5890"), 15)
+		for i in 3: set_.panel(Rect2(66 + i * 260, 92, 188, 126), Color("1c1a28"), 0, 0.12).panel(Rect2(74 + i * 260, 100, 172, 110), [Color("3a6a9a"), Color("8a4a7a"), Color("3a6a9a")][i], 0, 0.14, 0.35)
+
 	func _draw() -> void:
 		frame("JUST NOD", "Hold %s to bite your tongue. Let go to breathe." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
-		draw_rect(r, Color("241c34"))
-		for i in 7: draw_rect(Rect2(r.position + Vector2(i * 120, 0), Vector2(60, 330)), Color("2c2340"))
-		draw_rect(Rect2(r.position + Vector2(0, 330), Vector2(840, 90)), Color("18131f"))
+		if set_ == null: _studio()
+		set_.show(self, r.position)
 		var q := r.position + Vector2(230, 200) # Rex, pleased with himself
 		var bob := sin(t * 9) * 3 if bad() else 0.0
 		Dolls.bust(self, "Rex Verity", q + Vector2(0, bob), 52.0, {"face": 1.0, "turn": 16.0, "talk": bad(), "clip": Rect2(r.position, Vector2(840, 340))})
@@ -711,6 +718,7 @@ class Swallow extends Mini:
 		var hot := maxf(urge, 1.0 - air)
 		var j := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * urge * 6.0
 		Dolls.bust(self, Dolls.him_flushed(Color("e8584a") if urge > 1.0 - air else Color("9a7ad0"), hot * 0.8), p + j, 58 + hot * 9, {"gaze": Vector2(-0.3, 0), "lids": 1.0, "gape": 1.0 if burst > 0.0 else 0.0 if held else 0.3, "clip": Rect2(r.position, Vector2(840, 340))})
+		draw_rect(Rect2(r.position + Vector2(0, 330), Vector2(840, 90)), Color("18131f"))
 		if clock > 0.4 or burst > 0.0:
 			var mine := burst > 0.0
 			var f := Rect2(r.position + Vector2(420 if mine else 30, 18), Vector2(390 if mine else 430, 50))

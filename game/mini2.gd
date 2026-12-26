@@ -81,45 +81,68 @@ class Mow extends Mini:
 			Sound.play("win" if left > 0.0 or cut.size() > total() * 0.9 else "bonk")
 			end(float(cut.size()) / total(), 0.9)
 
-	func _draw() -> void:
-		var snow: bool = o.get("snow", false) # then it's a shovel, and it all comes off in one go
-		frame(o.get("title", "MOW THE LAWN"), ("%s pushes. Shift it all. Watch the gnomes." if snow else "%s drives. Cut it all. Watch the gnomes.") % Controls.key("move"))
-		var k := 52.0
-		var o_ := area.position + Vector2(50, 62)
+	const K := 52.0 # dots to a square
+	var yard: Scenery
+	var long := {} # Vector2i: the grass that's still up, or the snow
+	var him: Person
+	var pushed: Node3D
+
+	func _yard() -> void:
+		var snow: bool = o.get("snow", false)
+		yard = Scenery.new(self, Vector2(W, H) * K, 0, {"per": K, "tilt": 60.0})
 		for y in H:
 			for x in W:
 				var c := Vector2i(x, y)
+				var at := yard.floor_at((x + 0.5) * K, (y + 0.5) * K)
+				yard.m.box(at, Vector3(1, 0.06, 1.16), [Color("6aa850"), Color("7cba5c")][(x + y) % 2] if not snow else [Color("758763"), Color("7d8f6a")][(x + y) % 2], 6, 0.02)
+				if c in gnomes:
+					yard.put(Kit.prop("gnome", {"c": ["c83a3a", "3a6ac8", "e8b030"][(x + y) % 3]}), at + Vector3(0, 0.03, 0.12), 0.0, 1.35)
+				elif snow:
+					var b := Kit.Mesher.new().box(Vector3(0, 0.12, 0), Vector3(1, 0.2, 1.16), Color("dfe8f2"))
+					for i in 3: b.ball(Vector3(-0.3 + i * 0.3, 0.2, sin(i * 4.0 + x * 7 + y * 3) * 0.36), Vector3(0.24, 0.09, 0.22), Color("eaf1f8"))
+					long[c] = yard.put(Kit.show(b.done()), at)
+				else:
+					long[c] = yard.put(Kit.prop("od_grass", {"n": (x * 3 + y * 5) % 4}), at + Vector3(0, 0.02, 0))
+					long[c].scale.z = 1.16
+		for n: Node3D in long.values(): # there's a lot of it, and nobody misses its shadow
+			for q: Node in [n] + n.find_children("*", "GeometryInstance3D", true, false):
+				if q is GeometryInstance3D: (q as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if snow:
+			pushed = Kit.show(Kit.Mesher.new().box(Vector3(0, 0.22, 0.1), Vector3(0.86, 0.42, 0.06), Color("c8382e")).bar(Vector3(0, 0.3, 0.06), Vector3(0, 0.98, -0.66), 0.03, Color("a87c50"), 1).soft(Vector3(0, 0.2, 0.3), Vector3(0.8, 0.34, 0.4), 0.14, Color("f4f8fc")).done())
+			yard.put(pushed, Vector3.ZERO)
+		else: pushed = yard.put(Kit.prop("mower", {"c": "c8382e"}), Vector3.ZERO)
+		him = Person.make("Norb", Game.norb_look())
+		him.pose = "hold"
+		yard.put(him, Vector3.ZERO)
+
+	func _set_out() -> void:
+		for c: Vector2i in long: long[c].visible = not cut.has(c)
+		var at := yard.floor_at(pos.x * K, pos.y * K) + Vector3(0, Scenery.HIGH + 0.03, 0)
+		var on := Vector3(dir.x, 0, dir.y).normalized()
+		pushed.position = at
+		pushed.rotation.y = atan2(on.x, on.z)
+		him.position = at - on * 0.8
+		him.rotation.y = pushed.rotation.y
+		him.speed = 3.0 if not ended and Controls.stick().length() > 0.25 else 0.0
+		yard.again()
+
+	func _draw() -> void:
+		var snow: bool = o.get("snow", false) # then it's a shovel, and it all comes off in one go
+		frame(o.get("title", "MOW THE LAWN"), ("%s pushes. Shift it all. Watch the gnomes." if snow else "%s drives. Cut it all. Watch the gnomes.") % Controls.key("move"))
+		var k := K
+		if yard == null: _yard()
+		_set_out()
+		var o_ := area.position + Vector2(50, 62)
+		yard.show(self, o_)
+		for y in H:
+			for x in W:
+				var c := Vector2i(x, y)
+				if c in gnomes: continue
 				var r := Rect2(o_ + Vector2(c) * k, Vector2(k, k))
 				var short := cut.has(c)
-				if snow: draw_rect(r, (Color("7d8f6a") if (x + y) % 2 else Color("758763")) if short else Color("dfe8f2"))
-				else: draw_rect(r, (Color("7fb04f") if (x + y) % 2 else Color("77a849")) if short else Color("3f6a2e"))
 				if not short and cut.size() > total() * 0.85: draw_rect(r, Color(1.0, 0.9, 0.4, 0.22 + 0.16 * sin(t * 6.0))) # where the last of it is
 				if not short:
 					if hid.has(c) and fmod(t + x * 0.37, 2.2) < 0.3: draw_circle(r.position + Vector2(34, 16), 4, Color(0.9, 0.62, 0.2) if snow else Color(1, 1, 0.85))
-					if snow:
-						for i in 3: draw_arc(r.position + Vector2(10 + i * 16, 18 + (i * 13 + x * 7) % 24), 6, PI, TAU, 8, Color("b4c2d4"), 2)
-					else: for i in 5:
-						var a := r.position + Vector2(6 + i * 10, 44 - (i * 7 + x) % 9)
-						draw_line(a, a + Vector2(3 - (i % 3) * 3, -16), Color("6a9a40"), 3)
-		for g: Vector2i in gnomes:
-			var p := o_ + (Vector2(g) + Vector2(0.5, 0.5)) * k
-			draw_circle(p + Vector2(0, 8), 15, Color("3a6aa6"))
-			draw_circle(p + Vector2(0, -2), 11, Color("e8c4a8"))
-			draw_circle(p + Vector2(0, 6), 9, Color("f0ece0"))
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-12, -8), p + Vector2(12, -8), p + Vector2(2, -34)]), Color("c83a32"))
-		draw_set_transform(o_ + pos * k, dir.angle())
-		if snow:
-			draw_line(Vector2(6, 0), Vector2(-42, 0), Color("a87c50"), 6)
-			draw_rect(Rect2(4, -24, 16, 48), Color("c8382e"))
-			for i in 4: draw_circle(Vector2(24, -18 + i * 12), 8, Color("f4f8fc")) # what he's pushing
-		else:
-			draw_rect(Rect2(-26, -20, 46, 40), Color("c8382e"))
-			draw_rect(Rect2(-14, -12, 22, 24), Color("3a3e42"))
-			draw_line(Vector2(-26, -11), Vector2(-42, -11), Color("9aa0a4"), 5)
-			draw_line(Vector2(-26, 11), Vector2(-42, 11), Color("9aa0a4"), 5)
-		draw_circle(Vector2(-48, 0), 16, Color("2b2a30"))
-		draw_circle(Vector2(-46, 0), 10, Color("33313a"))
-		draw_set_transform(Vector2.ZERO)
 		text(area.position + Vector2(650, 40), "%d%%   %d s" % [roundi(100.0 * cut.size() / total()), maxi(0, ceili(left))], 28, UI.AMBER, Kit.bold)
 		if said_t > 0.0:
 			var half := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x / 2 + 14

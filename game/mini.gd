@@ -738,44 +738,58 @@ class Bowl extends Mini:
 			spin = (1.0 - power) * randf_range(-34, 34)
 			Sound.play("roll")
 
+	var alley: Scenery
+	var standing: Array[Node3D] = [] # the pins, as they are in the list
+	var rolling: Node3D
+
+	func _alley() -> void:
+		alley = Scenery.new(self, Vector2(840, 448), 0, {"per": 100.0, "tilt": 74.0})
+		alley.ground(Color("4a3a5e"), 4)
+		for x: float in [60.0, 420.0, 780.0]: # theirs, and the ones either side
+			alley.m.box(alley.floor_at(x, 224) + Vector3(0, -0.06, 0), Vector3(3.0, 0.14, 5.2), Color("34343a")).box(alley.floor_at(x, 224), Vector3(2.24, 0.1, 5.2), Color("d8a868"), 1)
+			for q: float in [-150.0, 150.0]: alley.m.box(alley.floor_at(x + q, 224) + Vector3(0, 0.05, 0), Vector3(0.1, 0.16, 5.2), Color("7a5236"), 1)
+			for i in 7: alley.m.box(alley.floor_at(x - 84 + i * 28, 300 + absi(i - 3) * 12) + Vector3(0, 0.05, 0), Vector3(0.05, 0.012, 0.16), Color("6a3a24"))
+		for i in 10:
+			standing.append(alley.put(Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.075, 0.11, 0.14, Color("f4f0e6")).cyl(Vector3(0, 0.14, 0), 0.11, 0.05, 0.18, Color("f4f0e6")).cyl(Vector3(0, 0.3, 0), 0.062, 0.056, 0.035, Color("c83a32")).ball(Vector3(0, 0.39, 0), Vector3(0.07, 0.08, 0.07), Color("f4f0e6")).done()), Vector3.ZERO))
+		var b := Kit.Mesher.new().ball(Vector3.ZERO, Vector3.ONE * 0.22, Color(o.get("ball", "7a3aa0")), 0, 0.0, 12, 18)
+		for i in 3: b.ball(Vector3(sin(i * 2.1) * 0.05, 0.206, cos(i * 2.1) * 0.05), Vector3(0.024, 0.014, 0.024), Color("2a1040"))
+		rolling = alley.put(Kit.show(b.done()), Vector3.ZERO)
+
+	func _set_out() -> void: # everything's where the sums say it is
+		for i in pins.size():
+			var p: Array = pins[i]
+			var n := standing[i]
+			n.visible = p[0].y > -236.0 and absf(p[0].x) <= 145.0
+			n.position = alley.floor_at(420 + p[0].x, 244 + p[0].y) + Vector3(0, Scenery.HIGH + (0.05 if p[2] else 0.12), 0)
+			n.rotation = Vector3.ZERO if p[2] else Vector3(PI / 2.0, PI / 2.0 - p[1].angle(), 0)
+		rolling.visible = ball.y > -236.0
+		rolling.position = alley.floor_at(420 + ball.x, 244 + ball.y) + Vector3(0, Scenery.HIGH + 0.27, 0)
+		rolling.rotation.x = 0.5 - (178.0 - ball.y) / 22.0
+		alley.again()
+
 	func _draw() -> void:
 		frame(o.get("title", "LEAGUE NIGHT"), ["%s to set your aim." % Controls.key("use"), "%s to set your power." % Controls.key("use"), "%s: LEAN." % Controls.key("move"), ""][state])
 		var c := area.get_center() + Vector2(0, 8)
-		draw_rect(Rect2(c.x - 150, area.position.y + 56, 300, 440), Color("3a3a40"))
-		draw_rect(Rect2(c.x - 112, area.position.y + 56, 224, 440), Color("d8a868"))
-		for i in 7:
-			draw_line(Vector2(c.x - 112 + i * 37, area.position.y + 56), Vector2(c.x - 112 + i * 37, area.position.y + 496), Color(0.4, 0.25, 0.1, 0.35), 2)
+		if alley == null: _alley()
+		_set_out()
+		alley.show(self, Vector2(c.x - 420, area.position.y + 48))
+		draw_rect(Rect2(area.position + Vector2(20, 84), Vector2(196, 284)), Color(0.05, 0.05, 0.08, 0.82)) # the score
 		var o_ := Vector2(c.x, area.position.y + 292)
 		if state < 2:
 			var d := Vector2(sin(aim), -cos(aim))
 			for i in 9:
 				draw_circle(o_ + ball + d * (40 + i * 26), 4, Color(1, 1, 1, 0.8 - i * 0.07))
-		for p: Array in pins:
-			var q: Vector2 = o_ + p[0]
-			if q.y < area.position.y + 60 or absf(p[0].x) > 145:
-				continue
-			if p[2]:
-				draw_circle(q + Vector2(2, 3), 11, Color(0, 0, 0, 0.3))
-				draw_circle(q, 11, Color("f0ece0"))
-				draw_arc(q, 6, 0, TAU, 12, Color("c83a32"), 3)
-			else:
-				var a: float = p[1].angle()
-				draw_line(q, q + Vector2.from_angle(a) * 24, Color("f0ece0"), 13)
-				draw_circle(q, 9, Color("f0ece0"))
-		if o_.y + ball.y > area.position.y + 78:
-			draw_circle(o_ + ball + Vector2(3, 5), 22, Color(0, 0, 0, 0.3))
-			draw_circle(o_ + ball, 22, Color(o.get("ball", "7a3aa0")))
-			for i in 3:
-				draw_circle(o_ + ball + Vector2.from_angle(t * vel.length() * 0.02 + i * 0.8) * 9, 3.5, Color("2a1040"))
 		text(area.position + Vector2(36, 120), "NORB", 26, UI.GREEN, Kit.bold)
 		text(area.position + Vector2(36, 176), str(mine), 54, UI.TEXT, Kit.pc)
 		text(area.position + Vector2(36, 250), o.get("who", "STEVE"), 26, UI.AMBER, Kit.bold)
 		text(area.position + Vector2(36, 306), str(his), 54, UI.TEXT, Kit.pc)
 		text(area.position + Vector2(36, 350), "Frame %d of 3" % mini(turn + 1, 3), 21, UI.DIM)
 		if by._pic:
+			draw_rect(Rect2(area.position + Vector2(622, 76), Vector2(238, 292)), Color(0.05, 0.05, 0.08, 0.82))
 			by.face(self, Rect2(area.position + Vector2(664, 84), Vector2(150, 150)))
 			by.words(self, area.position + Vector2(630, 296), 224, 90)
 		if state == 1:
+			draw_rect(Rect2(area.position + Vector2(628, 396), Vector2(224, 64)), Color(0.05, 0.05, 0.08, 0.82))
 			bar(area.position + Vector2(640, 432), 200, power, UI.AMBER)
 			text(area.position + Vector2(640, 422), "POWER", 20, UI.DIM)
 		if said != "":

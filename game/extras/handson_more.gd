@@ -438,15 +438,20 @@ class Tasting extends HandsOn.Hands:
 
 	func _box(i: int) -> Rect2: return Rect2(pic().position + Vector2(40 + i * 262, 300), Vector2(236, 60))
 
+	var room: Scenery # a curtain. It's a serious tasting
+
 	func _draw() -> void:
 		frame("BLIND TASTING", "Say it as soon as you know. Left, right, or down to spit it out.")
 		var r := pic()
 		var a := r.position
-		draw_rect(r, Color("2a2030"))
-		for i in 14: draw_rect(Rect2(a + Vector2(i * 60, 0), Vector2(30, 374)), Color("30263a"))
+		if room == null:
+			room = Scenery.new(self, r.size, r.size.y, {"dim": 0.5})
+			room.wall(Color("4a3a5e"))
+			for i in 29: room.m.cyl(room.wall_at(i * 30.0, r.size.y + 10, 0.12 + 0.1 * (i % 2)), 0.24, 0.2, 5.8, Color("6a5488").darkened(0.12 if i % 2 else 0.0), 15, 0, 8)
+		room.show(self, a)
 		var c := a + Vector2(200, 180)
 		var jaw := absf(sin(chew * 6.0)) if rest <= 0.0 and not ended else 0.1
-		Dolls.bust(self, "Norb", c + Vector2(0, 2), 90.0, {"gape": jaw, "nod": jaw * 0.06, "clip": r})
+		Dolls.bust(self, Dolls.him_without(["glasses"]), c + Vector2(0, 2), 90.0, {"gape": jaw, "nod": jaw * 0.06, "clip": r})
 		draw_rect(Rect2(c + Vector2(-94, -30), Vector2(188, 66)), Color("a8382e"))
 		for i in 8: draw_circle(c + Vector2(-82 + i * 23.5, 3), 6, Color("f4ecd4"))
 		draw_colored_polygon([c + Vector2(90, -8), c + Vector2(148, -32 + sin(t * 3.0) * 4), c + Vector2(142, 18)], Color("a8382e"))

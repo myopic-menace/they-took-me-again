@@ -229,7 +229,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				m.bar(v(x, 0, -0.35), v(x, 0.58, 0.25), 0.018, STEEL)
 		"mower":
 			m.size = v(0.6, 1.0, 1.1)
-			m.soft(v(0, 0.2, 0.2), v(0.56, 0.22, 0.7), 0.06, Color("4a7a3a"))
+			m.soft(v(0, 0.2, 0.2), v(0.56, 0.22, 0.7), 0.06, col if has else Color("4a7a3a"))
 			m.cyl(v(0, 0.3, 0.2), 0.14, 0.12, 0.14, BLACK)
 			for x: float in [-0.22, 0.22]:
 				m.bar(v(x, 0.25, -0.1), v(x, 1.0, -0.6), 0.02, STEEL)

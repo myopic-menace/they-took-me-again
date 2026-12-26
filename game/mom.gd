@@ -739,26 +739,48 @@ class Sew extends Mini:
 				get_viewport().set_input_as_handled()
 				return
 
+	var coat: Scenery
+	var button: Node3D
+	var hand: Node3D # hers, and what's in it
+
+	func _coat() -> void:
+		coat = Scenery.new(self, Vector2(840, 340), 340, {"tilt": 0.0})
+		coat.wall(Color("7a66a4"), 15) # his uniform
+		coat.m.box(coat.wall_at(146, 170, 0.04), Vector3(4.2, 4.8, 0.1), Color("6e5a98"), 15).box(coat.wall_at(296, 170, 0.1), Vector3(0.12, 4.8, 0.06), Color("5a487e"))
+		for i in 12: coat.m.box(coat.wall_at(278, 14 + i * 29, 0.1), Vector3(0.03, 0.2, 0.03), Color("d8c8f0")) # stitches
+		var b := Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, 0, 0.16), 1.6, Color("d8b04a"), 0, 0, 36).bar(Vector3(0, 0, 0.16), Vector3(0, 0, 0.17), 1.36, Color("b88a30"), 0, 0, 36)
+		for i in 36: b.bar(Vector3(cos(i * TAU / 36), sin(i * TAU / 36), 0.02) * 1.47 + Vector3(0, 0, 0.13), Vector3(cos((i + 1) * TAU / 36), sin((i + 1) * TAU / 36), 0.02) * 1.47 + Vector3(0, 0, 0.13), 0.1, Color("f0d070"))
+		for k: String in HOLES: b.bar(Vector3(HOLES[k].x, -HOLES[k].y, 0) * 62 / 75.0 + Vector3(0, 0, 0.16), Vector3(HOLES[k].x, -HOLES[k].y, 0) * 62 / 75.0 + Vector3(0, 0, 0.18), 0.2, Color("2a2034"), 0, 0, 14)
+		button = coat.put(Kit.show(b.done()), Vector3.ZERO)
+		var skin := Color("ecb8a0")
+		var h := Kit.Mesher.new().bar(Vector3(0, 0, 0), Vector3(0.86, 0.42, 0.1), 0.03, Color("e8ecf0"), 0, 0, 6, 0.04)
+		h.soft(Vector3(1.18, 0.56, 0.12), Vector3(0.62, 0.56, 0.34), 0.15, skin)
+		h.bar(Vector3(1.0, 0.66, 0.24), Vector3(0.72, 0.4, 0.2), 0.09, skin, 0, 0, 8, 0.075).bar(Vector3(1.0, 0.4, 0.22), Vector3(0.74, 0.3, 0.2), 0.085, skin, 0, 0, 8, 0.07)
+		for i in 3: h.bar(Vector3(1.02 + i * 0.13, 0.36, 0.26), Vector3(0.94 + i * 0.13, 0.16, 0.2), 0.075, skin.darkened(0.04 * i), 0, 0, 8, 0.06)
+		h.ball(Vector3(0.71, 0.4, 0.27), Vector3(0.05, 0.05, 0.03), Color("d84a6a"))
+		h.bar(Vector3(1.42, 0.68, 0.12), Vector3(5.0, 2.3, 0.2), 0.32, Color("d86a8a"), 15, 0, 12).bar(Vector3(1.38, 0.66, 0.12), Vector3(1.6, 0.76, 0.12), 0.36, Color("f0e4ea"), 0, 0, 12)
+		hand = coat.put(Kit.show(h.done()), Vector3.ZERO)
+
 	func _draw() -> void:
 		frame("ONE BUTTON", "Left, up, right, down. Take the needle to the hole that's lit.")
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 340))
-		draw_rect(r, Color("5a4a7a"))
-		for i in 22: draw_line(r.position + Vector2(i * 40, 0), r.position + Vector2(i * 40, 340), Color("645486"), 3) # his uniform
-		draw_line(r.position + Vector2(300, 0), r.position + Vector2(300, 340), Color("4a3c66"), 6)
 		var c := area.position + Vector2(440, 226)
 		var j := Vector2(sin(t * 70.0) * 5.0, 0) * jab
-		draw_circle(c + j + Vector2(5, 8), 122, Color(0, 0, 0, 0.3)); draw_circle(c + j, 120, Color("d8b04a")); draw_circle(c + j, 102, Color("c89a38")); draw_arc(c + j, 110, 0, TAU, 40, Color("f0d070"), 5)
+		var from := at(WAY[n - 1]) if n > 0 else c + Vector2(-210, 80)
+		var to := from.lerp(c + Vector2(240, -120), 0.42 + sin(t * 2.0) * 0.03) if not ended else c + Vector2(260, -150)
+		if coat == null: _coat()
+		var up := Vector3(0, Scenery.HIGH, 0)
+		button.position = coat.wall_at(420 + j.x, 166, 0.1) + up
+		hand.position = coat.wall_at(to.x - r.position.x, to.y - r.position.y, 0.7) + up
+		coat.again()
+		coat.show(self, r.position)
 		for i in range(1, n): draw_line(at(WAY[i - 1]) + j, at(WAY[i]) + j, Color("f4f0e6"), 9) if i % 2 == 1 else draw_line(at(WAY[i - 1]) + j, at(WAY[i]) + j, Color(0.3, 0.2, 0.1, 0.35), 5) # over the top, and then under
 		for k: String in HOLES:
 			var lit: bool = not ended and k == WAY[mini(n, WAY.size() - 1)]
 			if lit: draw_circle(at(k) + j, 25 + sin(t * 6.0) * 3.0, Color(0.5, 1.0, 0.6, 0.55))
-			draw_circle(at(k) + j, 15, Color("2a2034"))
 		if n > 0:
 			for i in range(0, n - 1, 2): draw_circle(at(WAY[i]) + j, 7, Color("f4f0e6")); draw_circle(at(WAY[i + 1]) + j, 7, Color("f4f0e6"))
-		var from := at(WAY[n - 1]) if n > 0 else c + Vector2(-210, 80)
-		var to := from.lerp(c + Vector2(240, -120), 0.42 + sin(t * 2.0) * 0.03) if not ended else c + Vector2(260, -150)
-		draw_line(from + j, to, Color("f4f0e6"), 4) # the needle, and whose hand it's in
-		draw_line(to, to + Vector2(58, -28), Color("e8ecf0"), 5); draw_circle(to + Vector2(84, -38), 25, Color("ecb8a0")); draw_line(to + Vector2(84, -38), to + Vector2(250, -110), Color("d86a8a"), 46); draw_circle(to + Vector2(62, -24), 11, Color("ecb8a0"))
+		draw_line(from + j, to, Color("f4f0e6"), 4) # as far as the needle
 		middle(Vector2(area.get_center().x, area.position.y + 434), said, mini(23, int(1750.0 / said.length())), UI.AMBER if jab <= 0.0 else Color("ff8a6a"), Kit.bold)
 		bar(area.position + Vector2(660, 26), 196, float(n) / WAY.size(), UI.GREEN)
 
