@@ -569,6 +569,42 @@ class Measure extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var set_: Scenery
+
+	func _shopfront() -> void: # the front of the Gulp 'n' Go, as it is outside
+		set_ = Scenery.new(self, Vector2(832, 346), 330, {"tilt": 4.0})
+		set_.wall(Color("d2c9ae"), 9).ground(Looker.ground(Color("9a9a94")), 13)
+		set_.panel(Rect2(120, -10, 270, 342), Color("35604a"), 0, 0.08).panel(Rect2(138, -10, 234, 330), Color("4a7a5a"), 0, 0.12)
+		set_.panel(Rect2(162, 24, 186, 120), Color("9ac0c8"), 0, 0.14, 0.08).panel(Rect2(162, 196, 186, 92), Color("437050"), 0, 0.14)
+		set_.m.ball(set_.wall_at(352, 176, 0.2), Vector3.ONE * 0.11, Color("d8c070")).box(set_.wall_at(255, 166, 0.18), Vector3(2.3, 0.07, 0.05), Color("d8c070"))
+		set_.panel(Rect2(440, -10, 60, 340), Color("f2ead2"), 0, 0.03) # the strip, with the real ones on it
+		set_.panel(Rect2(620, -10, 230, 230), Color("e8e0d0"), 0, 0.05).panel(Rect2(632, -10, 200, 218), Color("5a7a88"), 0, 0.07, 0.08)
+		set_.prop("newsbox", 690, 336)
+
+	func _library() -> void: # wherever there's room for a ball that big
+		set_ = Scenery.new(self, Vector2(832, 346), 290, {"tilt": 10.0, "dim": 0.8})
+		set_.wall(Color("8a7a66"), 1, Color("4a3426")).ground(Color("7a583e"), 1)
+		set_.prop("ropeline", 150, 330)
+		set_.prop("ropeline", 690, 330)
+		var c := set_.wall_at(416, 173, 2.0)
+		set_.m.cyl(c - Vector3(0, 1.95, 0), 1.3, 1.1, 0.4, Color("5a4030"), 1, 0, 24).ball(c, Vector3.ONE * 1.76, Color("a85a48"), 15, 0, 14, 28)
+		for i in 60: # nine thousand of them, more or less
+			var up := Vector3(sin(i * 2.399) * sin(i * 0.7 + 0.4), cos(i * 1.31), cos(i * 2.399) * sin(i * 0.7 + 0.4)).normalized()
+			var side := up.cross(Vector3(0.3, 0.2, 1.0)).normalized()
+			var fore := side.cross(up)
+			for k in 7:
+				var p0 := side * cos(k * 0.2) + fore * sin(k * 0.2)
+				var p1 := side * cos((k + 1) * 0.2) + fore * sin((k + 1) * 0.2)
+				if p0.z > -0.2: set_.m.bar(c + p0 * 1.76, c + p1 * 1.76, 0.045, Color(["c87a50", "8a4a58", "5a7a8a", "c8a858", "6a8a5a", "b86a78"][i % 6]), 0, 0, 5)
+
+	func _gate() -> void:
+		set_ = Scenery.new(self, Vector2(832, 346), 270, {"sky": Looker.sky(Color("9ac0d0")), "tilt": 12.0})
+		set_.ground(Looker.ground(Color("7a9a5c")), 6, 9.0)
+		for i in 9: set_.prop("tree" if i % 3 == 1 else "pine", 10 + i * 104, 232, {}, i * 40.0, 0.7)
+		for q: float in [111.0, 721.0]: set_.m.box(set_.floor_at(q, 336) + Vector3(0, 2.4, 0), Vector3(0.42, 4.8, 0.4), Color("d8d0bc"), 1) # the two posts
+		for i in 12: set_.prop("tuft", 20 + i * 74, 310 + (i * 13) % 30)
+		for q: Array in [[-0.6, 0.0], [10.9, 0.0]]: for y: float in [0.7, 1.4]: set_.m.box(set_.floor_at(q[0] * 75.0, 330) + Vector3(0, y, 0), Vector3(3.0, 0.16, 0.1), Color("c8c0ac"), 1)
+
 	func _draw() -> void:
 		frame(TITLE[how], ("" if gone > 0.0 else {"up": "Up and down. %s to mark it", "wide": "Up and down. %s to read it", "gate": "Left and right. %s when the ends line up"}[how] % Controls.key("use")))
 		var a := area.position + Vector2(24, 62)
@@ -586,13 +622,8 @@ class Measure extends Mini:
 		for i in range(1, 36): draw_line(p + Vector2(0, -i * tall / 36.0), p + Vector2(18 if i % 12 == 0 else 11 if i % 3 == 0 else 6, -i * tall / 36.0), Color("4a3018"), 1.5)
 
 	func _door(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("d2c9ae")) # the front of the Gulp 'n' Go, as it is outside
-		draw_rect(Rect2(a + Vector2(120, 0), Vector2(270, 346)), Color("35604a"))
-		draw_rect(Rect2(a + Vector2(138, 0), Vector2(234, 330)), Color("4a7a5a"))
-		for i in 8: draw_line(a + Vector2(138, 40 + i * 41), a + Vector2(372, 40 + i * 41), Color("3f6b4e"), 2)
-		draw_circle(a + Vector2(352, 176), 8, Color("d8c070"))
-		draw_rect(Rect2(a + Vector2(0, 330), Vector2(832, 16)), Color("8a8a86") if not SdInch.snowy() else Color("e8eef4"))
-		draw_rect(Rect2(a + Vector2(440, 0), Vector2(60, 330)), Color("f2ead2")) # the strip, with the real ones on it
+		if set_ == null: _shopfront()
+		set_.show(self, a)
 		for i in range(1, 75):
 			var yy := 330.0 - i * IN
 			if yy < 2.0: break
@@ -615,15 +646,9 @@ class Measure extends Mini:
 		draw_line(a + Vector2(506, 330.0 - mark * IN), a + Vector2(560, 330.0 - mark * IN), Color("2a4a8a"), 3)
 
 	func _ball(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("8a7a66"))
-		draw_rect(Rect2(a + Vector2(0, 290), Vector2(832, 56)), Color("6a4a34"))
+		if set_ == null: _library()
+		set_.show(self, a)
 		var c := a + Vector2(416, 173)
-		draw_circle(c, 135, Color("a85a48"))
-		for i in 44: # nine thousand of them, more or less
-			var q := i * 2.399 + sin(t * 0.3) * 0.02
-			var r := 24.0 + (i * 29 % 105)
-			var m := Vector2.from_angle(q) * (r * 0.5)
-			draw_arc(c + m, 135.0 - m.length() - 5.0, q, q + 1.5, 14, Color(["c87a50", "8a4a58", "5a7a8a", "c8a858", "6a8a5a", "b86a78"][i % 6]), 6)
 		var w := 135.0 * sqrt(maxf(0.0, 1.0 - pow(y / 135.0, 2.0)))
 		var l := c + Vector2(-w, y)
 		draw_rect(Rect2(l, Vector2(w * 2, 17)), Color("f0d860"))
@@ -640,10 +665,8 @@ class Measure extends Mini:
 
 	## His against ours. They start together, and then one of them runs out.
 	func _both(a: Vector2) -> void:
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("8aa06a") if not SdInch.snowy() else Color("b8c8d4"))
-		if SdInch.snowy(): draw_rect(Rect2(a + Vector2(0, 326), Vector2(832, 20)), Color("eef3f7"))
-		for i in 28: draw_line(a + Vector2(i * 29, 346), a + Vector2(i * 29 + 6, 322 - (i * 7 % 18)), Color("5a7a44"), 3)
-		for q: float in [96.0, 706.0]: draw_rect(Rect2(a + Vector2(q, 0), Vector2(30, 346)), Color("d8d0bc")) # the two posts
+		if set_ == null: _gate()
+		set_.show(self, a)
 		var long := 580.0 # that's his thirty four
 		draw_rect(Rect2(a + Vector2(126, 96), Vector2(long, 46)), Color("e0b868"))
 		draw_rect(Rect2(a + Vector2(126, 96), Vector2(long, 46)), Color("6a4a28"), false, 2)
@@ -658,8 +681,10 @@ class Measure extends Mini:
 			draw_line(a + Vector2(xx, 170), a + Vector2(xx, 190 if i % 6 == 0 else 180), Color("3a3020"), 2)
 			if i % 6 == 0 and i > 0: middle(a + Vector2(xx, 206), str(i), 16, Color("a83a34") if i % 12 == 0 else Color("3a3020"), Kit.bold)
 		draw_line(a + Vector2(126, 84), a + Vector2(126, 226), Color("fff4d8", 0.8), 2)
-		text(a + Vector2(140, 82), "MOTHER'S STICK", 18, Color("2a3420"), Kit.bold)
-		text(a + Vector2(140, 240), "HIS TAPE", 18, Color("2a3420"), Kit.bold)
+		draw_rect(Rect2(a + Vector2(132, 64), Vector2(148, 24)), Color(0.05, 0.05, 0.06, 0.8))
+		text(a + Vector2(140, 82), "MOTHER'S STICK", 18, UI.TEXT, Kit.bold)
+		draw_rect(Rect2(a + Vector2(132, 222), Vector2(92, 24)), Color(0.05, 0.05, 0.06, 0.8))
+		text(a + Vector2(140, 240), "HIS TAPE", 18, UI.TEXT, Kit.bold)
 		if gone > 0.8:
 			for q: Array in [["36", 40.0], ["34", 224.0]]:
 				draw_rect(Rect2(a + Vector2(676, q[1]), Vector2(60, 48)), Color("1c1f20"))
@@ -745,36 +770,44 @@ class Toss extends Mini:
 			q += Vector2(0.0 if goes_in() else -f * 130.0, f * f * 420.0)
 		return Vector2(q.x, minf(q.y, 300.0))
 
-	func _hoop(a: Vector2, at: Vector2, worn: bool) -> void:
-		var c := Color("e8e4dc") if worn else Color("fbfbff")
-		draw_rect(Rect2(a + at + Vector2(56, -40), Vector2(12, 352 - at.y)), Color("7a6a5a") if worn else Color("4a5a78"))
-		draw_rect(Rect2(a + at + Vector2(34, -62), Vector2(20, 82)), c)
-		draw_rect(Rect2(a + at + Vector2(34, -62), Vector2(20, 82)), Color("c8402e"), false, 3)
-		draw_line(a + at + Vector2(-30, 0), a + at + Vector2(36, 0), Color("e07a30"), 6)
-		for i in 5: draw_line(a + at + Vector2(-28 + i * 14, 2), a + at + Vector2(-19 + i * 9.5, 36), Color("f0ece0", 0.55 if worn else 0.95), 2)
-		draw_rect(Rect2(a + at + Vector2(72, 104), Vector2(76, 30)), c)
-		middle(a + at + Vector2(110, 126), "10 FT", 20, Color("a83a34"), Kit.bold)
+	func _hoop(at: Vector2, worn: bool) -> void:
+		var c := Color("d8d4cc") if worn else Color("fbfbff")
+		var p := func(x: float, y: float, z := 0.0) -> Vector3: return drive.over(at.x + x, at.y + y, 310) + Vector3(0, 0, z)
+		drive.m.bar(p.call(62, -40), p.call(62, 312 - at.y), 0.085, Color("7a6a5a") if worn else Color("4a5a78"), 0, 0, 8)
+		drive.m.box(p.call(44, -21), Vector3(0.12, 1.12, 1.5), c).box(p.call(38, -21), Vector3(0.04, 1.0, 1.36), Color("c8402e")).box(p.call(36, -21), Vector3(0.04, 0.88, 1.24), c)
+		for i in 16: drive.m.bar(p.call(3, 0) + Vector3(cos(i * TAU / 16.0), 0, sin(i * TAU / 16.0)) * 0.44, p.call(3, 0) + Vector3(cos((i + 1) * TAU / 16.0), 0, sin((i + 1) * TAU / 16.0)) * 0.44, 0.035, Color("e07a30"))
+		if not worn: for i in 12: drive.m.bar(p.call(3, 0) + Vector3(cos(i * TAU / 12.0), 0, sin(i * TAU / 12.0)) * 0.43, p.call(3, 34) + Vector3(cos(i * TAU / 12.0 + 0.4), 0, sin(i * TAU / 12.0 + 0.4)) * 0.28, 0.015, Color("f4f0e4"))
+		else: for i in 5: drive.m.bar(p.call(3, 0) + Vector3(cos(i * TAU / 5.0), 0, sin(i * TAU / 5.0)) * 0.43, p.call(3, 18 + i * 4) + Vector3(cos(i * TAU / 5.0), 0, sin(i * TAU / 5.0)) * 0.34, 0.015, Color("c8c0b0"))
+
+	var drive: Scenery
+	var basket: Scenery
+
+	func _drive() -> void:
+		var day := G.hour > 6.5 and G.hour < 19.5
+		drive = Scenery.new(self, Vector2(832, 346), 244, {"sky": (Color("9ac0d4") if not SdInch.snowy() else Color("a4b6c4")) if day else Color("2c3a54"), "night": not day, "tilt": 14.0})
+		drive.homes(1, not day)
+		drive.m.box(drive.floor_at(416, 330) + Vector3(0, 0.02, 0), Vector3(12, 0.05, 2.6), Looker.ground(Color("8e8e8a"), 0.6), 13)
+		_hoop(OLD, true)
+		_hoop(NEW, false)
+		var b := Kit.Mesher.new().ball(Vector3(0, 0.19, 0), Vector3.ONE * 0.19, Color("d8783a"), 0, 0, 10, 16).cyl(Vector3(0, 0.18, 0), 0.196, 0.196, 0.02, Color("6a3418"), 0, 0, 18)
+		for i in 12: for x: float in [0.0, 0.07]: b.bar(Vector3(x, 0.19 + cos(i * TAU / 12.0) * 0.19, sin(i * TAU / 12.0) * 0.19), Vector3(x, 0.19 + cos((i + 1) * TAU / 12.0) * 0.19, sin((i + 1) * TAU / 12.0) * 0.19), 0.01, Color("6a3418"), 0, 0, 4)
+		basket = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70))
 
 	func _draw() -> void:
 		frame("CRAIG'S DRIVEWAY", "Hold %s, and let go to throw" % Controls.key("use") if n < 6 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), (Color("9ac0d4") if not SdInch.snowy() else Color("a4b6c4")) if G.hour > 6.5 and G.hour < 19.5 else Color("2c3a54"))
-		draw_rect(Rect2(a + Vector2(0, 312), Vector2(832, 34)), Color("8a8a86") if not SdInch.snowy() else Color("c4ccd2"))
-		draw_rect(Rect2(a + Vector2(0, 236), Vector2(832, 76)), Color("7a9a5c") if not SdInch.snowy() else Color("eaf0f5"))
-		_hoop(a, OLD, true)
-		_hoop(a, NEW, false)
+		if drive == null: _drive()
+		drive.show(self, a)
+		for h: Vector2 in [OLD, NEW]:
+			draw_rect(Rect2(a + h + Vector2(72, 104), Vector2(76, 30)), Color("f4f0e4"))
+			middle(a + h + Vector2(110, 126), "10 FT", 20, Color("a83a34"), Kit.bold)
 		if n >= 6: for h: Vector2 in [OLD, NEW]: draw_dashed_line(a + Vector2(0, h.y), a + Vector2(832, h.y), Color("fff4d8", 0.8), 2, 10)
 		var me := a + Vector2(84 if n < 3 else 454, 312)
-		draw_rect(Rect2(me + Vector2(-17, -66), Vector2(34, 56)), Color("34323a")) # him, from the back
-		draw_rect(Rect2(me + Vector2(-12, -12), Vector2(9, 12)), Color("3a3430"))
-		draw_rect(Rect2(me + Vector2(3, -12), Vector2(9, 12)), Color("3a3430"))
-		draw_circle(me + Vector2(0, -78), 14, Color("e0b090"))
-		draw_rect(Rect2(me + Vector2(-24, -90), Vector2(48, 5)), Color("3c3a42"))
-		draw_rect(Rect2(me + Vector2(-14, -104), Vector2(28, 15)), Color("3c3a42"))
-		draw_line(me + Vector2(15, -58), a + (ball() if fly < 0.0 else Vector2(110 if n < 3 else 480, 250)) + Vector2(-6, 4), Color("34323a"), 9)
-		draw_circle(a + ball(), 14, Color("d8783a"))
-		draw_arc(a + ball(), 14, 0, TAU, 20, Color("7a3a1c"), 2)
-		draw_line(a + ball() - Vector2(13, 0), a + ball() + Vector2(13, 0), Color("7a3a1c"), 1.5)
+		var hand_ := a + ball() + Vector2(-6, 4) if fly < 0.0 else a + Vector2(110 if n < 3 else 480, 236)
+		Dolls.draw(self, "Norb", me, 0.85, {"face": 1.0, "right": hand_, "left": hand_ + Vector2(-2, 6), "walk": 0.0})
+		draw_set_transform(a + ball(), fly * 7.0 if fly >= 0.0 else 0.0)
+		basket.stand(self, Vector2(0, 14))
+		draw_set_transform(Vector2.ZERO)
 		if held: bar(me + Vector2(-50, -128), 100, force, UI.AMBER)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
 		middle(a + Vector2(416, 385), says, 24, UI.TEXT, Kit.hand)
@@ -977,13 +1010,35 @@ class StepBack extends Mini:
 	var k := 0.0 # how far back he is
 	var on := false
 	var gone := 0.0
-	var back: Bench
+	var room: Scenery
 
 	func begin() -> void:
-		back = Bench.new()
-		back.clip_contents = true
-		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(back)
+		room = Scenery.new(self, Vector2(832, 346), 330, {"tilt": 5.0, "dim": 0.9})
+		room.m.box(Vector3(0, 4.0, -0.05), Vector3(30, 9.0, 0.1), Color("8a9a8c"), 1).box(Vector3(0, -0.05, 3.0), Vector3(30, 0.1, 6.4), Color("7e6046"), 1)
+		for i in 12: room.panel(Rect2(-60 + i * 84, 10, 74, 120), Color("7a5a3c"), 1, 0.3).m.ball(room.wall_at(-23 + i * 84, 74, 0.34), Vector3.ONE * 0.07, Color("c8a858"))
+		var w := Color("b07a48")
+		var d := Color("8a5a32")
+		var p := func(x: float, y: float, z: float) -> Vector3: return room.wall_at(x, y, z)
+		for q: Array in [[250, 178, 216, 322, 0.5, d, 0.12], [530, 178, 536, 322, 0.5, d, 0.12], [286, 180, 268, 328, 1.4, w, 0.15], [540, 180, 556, 312, 1.4, w, 0.15]]: room.m.bar(p.call(q[0], q[1], q[4]), p.call(q[2], q[3], q[4]), q[6], q[5], 1, 0, 8, q[6] * 0.8)
+		var at: Vector3 = p.call(556, 322, 1.4) # and what's under that one
+		room.m.box(at, Vector3(0.7, 0.2, 0.3), Color("e0b868"), 1)
+		for i in 3: room.m.box(at + Vector3(-0.26 + i * 0.28, 0.07, 0.152), Vector3(0.012, 0.07, 0.004), Color("4a3018"))
+		var top := [[210, 157, 58], [250, 158, 50], [290, 163, 44], [340, 168, 34], [390, 171, 30], [436, 165, 36], [480, 162, 42], [520, 155, 54], [562, 149, 66]] # it sits lower in the middle
+		for i in top.size() - 1:
+			var q: Array = top[i]
+			var e: Array = top[i + 1]
+			room.m.bar(p.call(q[0], q[1], 0.95), p.call(e[0], e[1], 0.95), q[2] / 150.0, w, 1, 0, 12, e[2] / 150.0)
+		room.m.ball(p.call(212, 157, 0.95), Vector3.ONE * 0.39, w, 1)
+		room.m.bar(p.call(545, 146, 0.95), p.call(630, 60, 0.95), 0.36, w, 1, 0, 12, 0.28) # where the tools hang
+		room.m.bar(p.call(624, 62, 0.95), p.call(698, 104, 0.95), 0.3, w, 1, 0, 12, 0.18).ball(p.call(628, 60, 0.95), Vector3.ONE * 0.31, w, 1)
+		room.m.ball(p.call(702, 105, 0.95), Vector3.ONE * 0.18, Color("7a828a")).box(p.call(706, 104, 1.1), Vector3(0.07, 0.4, 0.2), Color("5a6268")) # a vise, for a nose
+		room.m.ball(p.call(652, 64, 1.22), Vector3(0.07, 0.07, 0.04), Color("2a2018")) # a knot
+		for q: float in [604.0, 628.0]: room.m.bar(p.call(q + 6, 46, 1.0), p.call(q + 6, 8, 1.0), 0.13, d, 1, 0, 7, 0.02)
+		for i in 7: room.m.bar(p.call(212, 134, 0.95), p.call(160 + i * 5, 238 + (i % 3) * 9, 0.8 + i * 0.05), 0.035, Color("d8c090"), 15, 0, 5) # and a rope, for whatever that's for
+		for q: Array in [[120, 0.3, "7a8a92"], [760, 0.3, "a85a48"]]: room.m.box(p.call(q[0], 300, 0.8), Vector3(1.1, 0.8, 0.7), Color(q[2]), 1)
+		var words := Kit.label(Transform3D(Basis.IDENTITY, at + Vector3(0.02, -0.03, 0.156)), "WHOA", 0.12, Color("3a3430"))
+		words.position.y += Scenery.HIGH
+		room.view.add_child(words)
 
 	func hold() -> bool: return Input.is_action_pressed("g_use") or Input.is_action_pressed("g_down") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
@@ -1015,46 +1070,11 @@ class StepBack extends Mini:
 		while i < PATH.size() - 2 and k > PATH[i + 1][0]: i += 1
 		var w := smoothstep(PATH[i][0], PATH[i + 1][0], k)
 		var a := area.position + Vector2(24, 62)
-		back.position = a
-		back.size = Vector2(832, 346)
-		back.zoom = lerpf(PATH[i][3], PATH[i + 1][3], w)
-		back.mid = Vector2(PATH[i][1], PATH[i][2]).lerp(Vector2(PATH[i + 1][1], PATH[i + 1][2]), w)
-		back.glow = minf(1.0, gone)
-		back.queue_redraw()
+		room.near(Vector2(PATH[i][1], PATH[i][2]).lerp(Vector2(PATH[i + 1][1], PATH[i + 1][2]), w), lerpf(PATH[i][3], PATH[i + 1][3], w))
+		room.show(self, a)
+		if gone > 0.0: draw_rect(Rect2(a, Vector2(832, 346)), Color("ffe8a8", 0.8 * minf(1.0, gone)), false, 8)
 		draw_rect(Rect2(a + Vector2(0, 352), Vector2(832, 50)), Color("1c1f20"))
 		middle(a + Vector2(416, 385), line(), 24, UI.GREEN if gone > 0.0 else UI.TEXT, Kit.hand)
-
-
-class Bench extends Control:
-	var zoom := 1.0
-	var mid := Vector2.ZERO
-	var glow := 0.0
-
-	func _draw() -> void:
-		draw_set_transform(size / 2 - mid * zoom, 0.0, Vector2(zoom, zoom))
-		draw_rect(Rect2(-600, -400, 2000, 730), Color("8a9a8c"))
-		for i in 12: draw_rect(Rect2(-60 + i * 84, 10, 74, 120), Color("7a5a3c"))
-		for i in 12: draw_circle(Vector2(-23 + i * 84, 74), 5, Color("c8a858"))
-		draw_rect(Rect2(-600, 330, 2000, 400), Color("6e543c"))
-		var w := Color("b07a48")
-		var d := Color("8a5a32")
-		draw_line(Vector2(250, 178), Vector2(216, 330), d, 18) # the far legs, and the near ones
-		draw_line(Vector2(530, 178), Vector2(536, 330), d, 18)
-		draw_line(Vector2(286, 180), Vector2(268, 330), w, 22)
-		draw_line(Vector2(540, 180), Vector2(556, 314), w, 22)
-		draw_rect(Rect2(530, 314, 52, 16), Color("e0b868")) # and what's under that one
-		for i in 3: draw_line(Vector2(536 + i * 21, 314), Vector2(536 + i * 21, 319), Color("4a3018"), 1)
-		draw_string(Kit.hand, Vector2(538, 328), "WHOA", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("3a3430"))
-		draw_colored_polygon(PackedVector2Array([Vector2(210, 128), Vector2(290, 140), Vector2(390, 156), Vector2(480, 140), Vector2(560, 116), Vector2(566, 182), Vector2(212, 186)]), w) # it sits lower in the middle
-		for i in 3: draw_line(Vector2(222, 146 + i * 13), Vector2(556, 150 + i * 13), d, 1.5)
-		draw_colored_polygon(PackedVector2Array([Vector2(520, 130), Vector2(566, 160), Vector2(650, 74), Vector2(606, 40)]), w) # where the tools hang
-		draw_colored_polygon(PackedVector2Array([Vector2(600, 36), Vector2(652, 44), Vector2(712, 92), Vector2(694, 116), Vector2(640, 92)]), w)
-		draw_circle(Vector2(700, 104), 13, Color("7a828a")) # a vise, for a nose
-		draw_line(Vector2(700, 90), Vector2(700, 120), Color("5a6268"), 5)
-		draw_circle(Vector2(650, 66), 5, Color("2a2018")) # a knot
-		for q: float in [606.0, 632.0]: draw_colored_polygon(PackedVector2Array([Vector2(q, 42), Vector2(q + 7, 12), Vector2(q + 18, 44)]), d)
-		for i in 7: draw_line(Vector2(212, 134), Vector2(160 + i * 5, 238 + (i % 3) * 9), Color("d8c090"), 4) # and a rope, for whatever that's for
-		if glow > 0.0: draw_arc(Vector2(416, 160), 300, 0, TAU, 60, Color("ffe8a8", 0.25 * glow), 8)
 
 
 # ================================================================ what it all looks like

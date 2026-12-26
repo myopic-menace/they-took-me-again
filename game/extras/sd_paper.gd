@@ -420,31 +420,42 @@ class Behind extends Mini:
 			on.append(n)
 			if along < 0.4 or on.size() > 1 or turns % 2 == 0: return
 
+	var square: Scenery
+	var men: Array[Person] = []
+
+	func _square() -> void:
+		square = Scenery.new(self, Vector2(832, 346), 0, {"tilt": 60.0})
+		square.ground(Looker.ground(Color("9a968a"), 0.6), 13, 2.0)
+		for y in 5: square.m.box(square.floor_at(416, 8 + y * 82) + Vector3(0, 0.005, 0), Vector3(12, 0.03, 0.05), Color("7a766c"))
+		for x in 11: square.m.box(square.floor_at(20 + x * 79, 173) + Vector3(0, 0.005, 0), Vector3(0.05, 0.03, 6.0), Color("7a766c"))
+		square.prop("bench", 40, 176, {"c": PAINT.to_html(false)}, 90)
+		for q: Array in [[60, 30], [300, 356], [470, 12], [790, 20], [800, 350]]: square.prop("bush", q[0], q[1], {}, q[0], 0.8)
+		square.prop("lamppost", 210, 30, {}, 0.0, 0.5)
+		for i in 4: men.append(square.person(folk[i][1], folk[i][0].x, folk[i][0].y, 0.0, 1.15))
+		men.append(square.person("Norb", me().x, me().y, 0.0, 1.25))
+		men[4].add_child(Kit.show(Kit.Mesher.new().box(Vector3(0, 1.02, -0.36), Vector3(0.5, 0.62, 0.03), Color("f8f4ea"), 0, 0.2).done())) # and that's what's behind him
+
 	func _draw() -> void:
 		frame("KEEP IT BEHIND YOU", "Face whoever's looking. (%s)" % "The arrows, or the stick")
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(24, 62), Vector2(832, 346)), Color("9a968a"))
-		for i in 13: draw_line(a + Vector2(24 + i * 69, 62), a + Vector2(24 + i * 69, 408), Color(0, 0, 0, 0.07), 2)
-		for i in 6: draw_line(a + Vector2(24, 62 + i * 69), a + Vector2(856, 62 + i * 69), Color(0, 0, 0, 0.07), 2)
-		for i in 4: draw_rect(Rect2(a + Vector2(38 + i * 13, 150), Vector2(10, 146)), PAINT) # the bench
+		if square == null: _square()
 		var m := a + me()
+		_stand(men[4], me(), way)
+		for i in 4: # everybody else
+			var there: Vector2 = folk[i][0]
+			_stand(men[i], there, (me() - there).angle() + (0.0 if looks.any(func(z: Array) -> bool: return z[0] == i) else PI + sin(t * 0.7 + i) * 0.5))
+		square.again()
+		square.show(self, a + Vector2(24, 62))
 		for i in 4:
 			var at: Vector2 = a + folk[i][0]
 			var q := looks.filter(func(z: Array) -> bool: return z[0] == i)
 			var now: bool = not q.is_empty() and q[0][1] <= 0.0
 			var to := (m - at).angle()
-			var look := to if not q.is_empty() else to + PI + sin(t * 0.7 + i) * 0.5
 			if now:
 				var c := Color("ff6a4a") if not hidden(i) else Color("ffe08a")
 				var side := Vector2.from_angle(to + PI / 2)
 				draw_colored_polygon(PackedVector2Array([at, m + side * 34, m - side * 34]), Color(c, 0.32))
-			_body(at, look, Color(folk[i][2]), Color("5a4030"), 0.72 if i == 3 else 1.0)
-			if not q.is_empty(): middle(at + Vector2(0, -44), "!" if now else "?", 38, Color("ff6a4a") if now else Color("ffffff"), Kit.bold)
-		_body(m, way, Color("2a2a2e"), Color("1c1c20"), 1.25)
-		draw_circle(m, 27, Color("1c1c20"), false, 4) # the hat's got a brim
-		draw_set_transform(m - Vector2.from_angle(way) * 31, way + PI / 2)
-		draw_rect(Rect2(-17, -4, 34, 9), Color("f8f4ea"))
-		draw_set_transform(Vector2.ZERO)
+			if not q.is_empty(): middle(Vector2(at.x, maxf(at.y - 62, a.y + 96)), "!" if now else "?", 38, Color("ff6a4a") if now else Color("ffffff"), Kit.bold)
 		draw_rect(Rect2(a + Vector2(24, 418), Vector2(832, 60)), Color("1c1f20"))
 		if huh > 0.0: text(a + Vector2(44, 456), "\"%s\"  %s" % [words, SO[(missed - 1) % SO.size()]], 24, Color("ffb08a"), Kit.hand)
 		else:
@@ -452,14 +463,12 @@ class Behind extends Mini:
 			draw_rect(Rect2(a + Vector2(290, 440), Vector2(540, 18)), Color("0e1112"))
 			draw_rect(Rect2(a + Vector2(290, 440), Vector2(540 * clampf(seen, 0.0, 1.0), 18)), Color("ffe08a").lerp(Color("ff5a3a"), seen))
 
-	func _body(at: Vector2, look: float, coat: Color, hair: Color, k: float) -> void:
-		draw_set_transform(at, look, Vector2(k, k))
-		draw_circle(Vector2(0, -20), 10, coat)
-		draw_circle(Vector2(0, 20), 10, coat)
-		draw_rect(Rect2(-12, -22, 24, 44), coat)
-		draw_circle(Vector2(13, 0), 6, Color("e8b898")) # a nose, so it's plain where their front is
-		draw_circle(Vector2.ZERO, 15, hair)
-		draw_set_transform(Vector2.ZERO)
+	func _stand(p: Person, at: Vector2, look: float) -> void:
+		var was := p.position
+		p.position = square.floor_at(at.x - 24, at.y - 62 + 42) + Vector3(0, Scenery.HIGH, 0)
+		p.rotation_degrees.y = 90.0 - rad_to_deg(look)
+		p.speed = 1.3 if p.position.distance_to(was) > 0.002 else 0.0
+
 
 
 # ================================================================ what it looks like

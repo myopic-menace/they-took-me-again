@@ -106,32 +106,40 @@ class Sunny extends Mini:
 			ready_in = 0.75
 			Sound.play("whoosh", -8.0, 1.3)
 
+	const HIM := {"skin": "e8bc9c", "hair": "5a4030", "hair_style": "short", "top": "d8604a"}
+	var street: Scenery
+	var hedge: Scenery
+	var car: Scenery
+
+	func _street() -> void:
+		street = Scenery.new(self, Vector2(876, 380), 158, {"sky": Looker.sky(Color("8accec")), "tilt": 24.0})
+		street.homes()
+		street.m.box(street.floor_at(438, 243) + Vector3(0, 0.03, 0), Vector3(12.2, 0.08, 0.5), Looker.ground(Color("b8b4a8"), 0.7), 13)
+		street.m.box(street.floor_at(438, 316) + Vector3(0, 0.02, 0), Vector3(12.2, 0.04, 4.3), Looker.ground(Color("55575f"), 0.5), 7)
+		for i in 11: street.m.box(street.floor_at(39 + i * 78, 298) + Vector3(0, 0.05, 0), Vector3(0.5, 0.02, 0.14), Color("e0c860"))
+		street.prop("mailbox", 392, 232)
+		hedge = Scenery.new(self, Vector2(876, 70), 60, {"clear": true, "tilt": 20.0})
+		for i in 13: hedge.prop("bush", 4 + i * 72, 62, {}, i * 47.0, 1.1)
+		var c := Color("3f8a52")
+		var b := Kit.Mesher.new().soft(Vector3(0, 0.42, 0), Vector3(2.1, 0.46, 0.9), 0.1, c).soft(Vector3(-0.08, 1.02, 0), Vector3(0.84, 0.09, 0.8), 0.04, c.darkened(0.1))
+		for q: Array in [[-0.6, -0.42], [-0.1, -0.1], [0.56, 0.28]]: b.bar(Vector3(q[0], 0.62, 0.4), Vector3(q[1], 1.02, 0.36), 0.045, c.darkened(0.1))
+		b.box(Vector3(0, 0.46, 0.455), Vector3(2.0, 0.04, 0.01), c.lightened(0.3)).ball(Vector3(1.04, 0.48, 0.28), Vector3(0.05, 0.09, 0.1), Color("ffe8b0"), 0, 0.6).box(Vector3(-1.04, 0.48, 0.3), Vector3(0.04, 0.1, 0.2), Color("d8402e"))
+		for x: float in [-0.62, 0.62]: b.at(Vector3(x, 0.22, 0.34), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.22, 0.22, 0.14, Color("1c1c22"), 0, 0, 16).cyl(Vector3(0, 0.13, 0), 0.1, 0.1, 0.03, Color("c8ccd4")).at()
+		car = Scenery.alone(self, Kit.show(b.done()), Vector2(190, 110), {"tilt": 6.0})
+
 	func _draw() -> void:
 		frame("FOUR SUNNY DAYS", "%s squirts his windshield. Make him wipe it at somebody: that's a wave." % Controls.key("use"))
 		var a := area.position
 		var r := Rect2(a + Vector2(2, 58), Vector2(876, 380))
-		draw_rect(r, Color("8accec"))
+		if street == null: _street()
+		street.show(self, r.position)
 		draw_circle(r.position + Vector2(800, 46), 26 + day * 4 + sin(t * 2.0) * 2.0, Color("ffe07a"))
-		draw_rect(Rect2(r.position + Vector2(0, 150), Vector2(876, 90)), Looker.ground(Color("6a9a4e")))
-		for i in 4: # the houses
-			var h := Rect2(r.position + Vector2(20 + i * 222, 64), Vector2(170, 104))
-			var c: Color = [Color("c8a888"), Color("a8b8a0"), Color("b8a0b0"), Color("d0c090")][i]
-			draw_rect(h, c)
-			draw_colored_polygon(PackedVector2Array([h.position + Vector2(-10, 0), h.position + Vector2(85, -40), h.position + Vector2(180, 0)]), c.darkened(0.45))
-			draw_rect(Rect2(h.position + Vector2(18, 26), Vector2(34, 34)), Color("5a7a8a"))
-			draw_rect(Rect2(h.position + Vector2(118, 26), Vector2(34, 34)), Color("5a7a8a"))
-			draw_rect(Rect2(h.position + Vector2(70, 40), Vector2(30, 64)), c.darkened(0.6))
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(876, 14)), Color("b8b4a8"))
-		draw_rect(Rect2(r.position + Vector2(0, 250), Vector2(876, 96)), Color("4a4c54"))
-		for i in 11: draw_rect(Rect2(r.position + Vector2(i * 78 + 20, 296), Vector2(38, 5)), Color("e0c860"))
 		# whoever's out
 		var them: Array = DAYS[day][2]
 		for i in them.size():
-			var f := Rect2(r.position + Vector2(them[i][1] - 38, 146), Vector2(76, 76))
-			if did[i] == 1: f.position.y -= absf(sin(t * 9.0)) * 5.0
-			draw_rect(Rect2(f.position + Vector2(33, 76), Vector2(10, 18)), Color("6a4e34"))
-			CandleGames.face(self, them[i][0], f, Color.WHITE if did[i] >= 0 else Color(0.62, 0.62, 0.7))
-			draw_rect(f, UI.GREEN if did[i] == 1 else Color("fff8e8"), false, 3.0)
+			var yes: bool = did[i] == 1
+			var foot := r.position + Vector2(them[i][1], 240.0 - (absf(sin(t * 9.0)) * 5.0 if yes else 0.0))
+			Dolls.draw(self, them[i][0], foot, 0.72, {"face": clampf((x - float(them[i][1])) / 80.0, -0.8, 0.8), "pose": "cheer" if yes else "stand" if did[i] == 0 else "arms", "walk": 0.0})
 		for i in them.size():
 			if did[i] == 0 or x - them[i][1] > 330.0: continue
 			var s: String = them[i][2] if did[i] == 1 else them[i][3]
@@ -141,15 +149,12 @@ class Sunny extends Mini:
 			draw_string(Kit.bold, b.position + Vector2(10, 23), s, HORIZONTAL_ALIGNMENT_LEFT, w - 14, fit(Kit.bold, s, 19, w - 16), CandleGames.INK)
 		_car(r.position + Vector2(x, 322))
 		# a hedge, with somebody in it
-		draw_rect(Rect2(r.position + Vector2(0, 346), Vector2(876, 34)), Color("2f5a34"))
-		for i in 21: draw_circle(r.position + Vector2(33 + i * 40.5, 362), 20 + (i * 7) % 9, Color("2f5a34").lightened(0.05 * (i % 3)))
+		Dolls.bust(self, "Norb", r.position + Vector2(384, 326), 15.0, {"face": 0.5, "clip": Rect2(r.position, Vector2(876, 352))})
+		hedge.show(self, r.position + Vector2(0, 314))
 		draw_rect(Rect2(r.position + Vector2(0, 380), Vector2(876, 14)), Color("121416"))
 		var nose := r.position + Vector2(438, 344)
 		draw_line(nose + Vector2(-20, 26), nose, Color("4a8a4a"), 9)
 		draw_line(nose, nose + Vector2(5, -8), Color("d8b050"), 9)
-		draw_rect(Rect2(nose + Vector2(-76, 2), Vector2(46, 6)), Color("1c1c22")) # that's a hat
-		draw_rect(Rect2(nose + Vector2(-65, -7), Vector2(24, 10)), Color("1c1c22"))
-		for sx: float in [-62.0, -47.0]: draw_circle(nose + Vector2(sx, 14), 3.0, Color.WHITE)
 		for s: float in shots:
 			var k := clampf(1.0 - s / 0.3, 0.0, 1.0)
 			var to := r.position + Vector2(x + 34 + DAYS[day][1] * s, 262)
@@ -161,19 +166,11 @@ class Sunny extends Mini:
 		text(a + Vector2(754, 470), "%d waves" % hits, 21, UI.GREEN, Kit.bold)
 
 	func _car(at: Vector2) -> void:
-		var c := Color("3f8a52")
 		var hop := sin(t * 14.0) * 1.0 if rest <= 0.0 else 0.0
 		at.y += hop
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-44, -40), at + Vector2(-30, -76), at + Vector2(18, -76), at + Vector2(44, -40)]), c.darkened(0.1))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-36, -42), at + Vector2(-26, -70), at + Vector2(-6, -70), at + Vector2(-6, -42)]), Color("bfe0e8"))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -42), at + Vector2(0, -70), at + Vector2(15, -70), at + Vector2(35, -42)]), Color("bfe0e8"))
-		draw_circle(at + Vector2(8, -54), 9, Color("e8bc9c")) # him
-		draw_arc(at + Vector2(8, -57), 9, PI, TAU, 10, Color("5a4030"), 4.0)
-		draw_rect(Rect2(at + Vector2(-78, -42), Vector2(156, 30)), c)
-		draw_rect(Rect2(at + Vector2(66, -36), Vector2(12, 9)), Color("ffe8b0"))
-		for wx: float in [-46.0, 46.0]:
-			draw_circle(at + Vector2(wx, -10), 16, Color("1c1c22"))
-			draw_circle(at + Vector2(wx, -10), 7, Color("c8ccd4"))
+		draw_colored_polygon(PackedVector2Array([at + Vector2(-34, -40), at + Vector2(-24, -72), at + Vector2(16, -72), at + Vector2(36, -40)]), Color("26333c"))
+		Dolls.bust(self, HIM, at + Vector2(8, -54), 9.0, {"face": 1.0, "clip": Rect2(at + Vector2(-34, -84), Vector2(70, 46))})
+		car.stand(self, at + Vector2(0, 8))
 		if arm > 0.0:
 			for i in 5: draw_circle(at + Vector2(34 + (i * 17) % 22, -66 + (i * 11) % 24), 2.5, Color("d8f2ff"))
 			var up := at + Vector2(34 + sin(t * 17.0) * 17.0, -98)

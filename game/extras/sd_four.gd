@@ -293,20 +293,34 @@ class Kick extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var field: Scenery
+	var foot: Scenery
+
+	func _field(z: Vector2) -> void:
+		field = Scenery.new(self, z, 168, {"sky": Looker.sky(Color("8ab0c8")), "tilt": 28.0})
+		field.ground(Looker.ground(Color("5f8440")), 6, 2.4)
+		for i in 10: field.prop("tree" if i % 3 else "pine", 10 + i * 96, 138, {}, i * 40.0, 0.62)
+		for i in 3: field.m.box(field.floor_at(130, 160) + Vector3(0, 0.2 + i * 0.26, -i * 0.36), Vector3(2.4, 0.08, 0.34), Color("b8bcc0"), 1).box(field.floor_at(730, 160) + Vector3(0, 0.2 + i * 0.26, -i * 0.36), Vector3(1.4, 0.08, 0.34), Color("b8bcc0"), 1)
+		for i in 6: field.m.box(field.floor_at(z.x / 2.0, 176 + i * i * 7) + Vector3(0, 0.01, 0), Vector3(12.2, 0.02, 0.07 + i * 0.012), Color("9ab0c4") if Looker.white() else Color("dfe8d4"))
+		var gold := Color("e8c84a")
+		var p := func(x: float, y: float) -> Vector3: return field.over(z.x / 2.0 + x, y, 176)
+		for x: float in [-1.0, 1.0]: field.m.bar(p.call(x * WIDE * 330, 20), p.call(x * WIDE * 330, 118), 0.045, gold, 0, 0.1)
+		field.m.bar(p.call(-WIDE * 330, 118), p.call(WIDE * 330, 118), 0.045, gold, 0, 0.1).bar(p.call(0, 118), p.call(0, 176), 0.06, gold, 0, 0.1)
+		field.m.bar(field.over(z.x - 90, 30, 176), field.over(z.x - 90, 176, 176), 0.03, Color("d8d8d0"))
+		var b := Kit.Mesher.new().ball(Vector3(0, 0.32, 0), Vector3(0.2, 0.32, 0.2), Color("8a4a2a"), 15, 0, 12, 14)
+		for y: float in [0.13, 0.49]: b.cyl(Vector3(0, y, 0), 0.165, 0.165, 0.03, Color("f4ead8"), 0, 0, 14)
+		b.box(Vector3(0, 0.33, 0.19), Vector3(0.03, 0.2, 0.03), Color("f4ead8"))
+		for i in 4: b.box(Vector3(0, 0.26 + i * 0.05, 0.2), Vector3(0.1, 0.015, 0.02), Color("f4ead8"))
+		foot = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 80))
+
 	func _draw() -> void:
 		frame("ONE KICK", "%s: line it up, and how hard. %s: kick. %s: another time" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		var a := area.position + Vector2(24, 58)
 		var w := area.size.x - 48.0
-		draw_rect(Rect2(a, Vector2(w, 180)), Color("8ab0c8"))
-		draw_rect(Rect2(a + Vector2(0, 168), Vector2(w, 214)), Sides.ground(Color("5f8440")))
 		var mid := Vector2(area.get_center().x, a.y)
-		for i in 6: draw_line(Vector2(a.x, a.y + 176 + i * i * 7), Vector2(a.x + w, a.y + 176 + i * i * 7), Color("9ab0c4") if Looker.white() else Color(1, 1, 1, 0.35), 1.5 + i * 0.5)
-		for x: float in [-1.0, 1.0]: draw_line(mid + Vector2(x * WIDE * 330, 20), mid + Vector2(x * WIDE * 330, 118), Color("e8c84a"), 7)
-		draw_line(mid + Vector2(-WIDE * 330, 118), mid + Vector2(WIDE * 330, 118), Color("e8c84a"), 7)
-		draw_line(mid + Vector2(0, 118), mid + Vector2(0, 176), Color("e8c84a"), 9)
+		if field == null: _field(Vector2(w, 382))
+		field.show(self, a)
 		var pole := a + Vector2(w - 90, 34) # the flag says which way, and how much
-		if wind < 0: pole.x -= 10
-		draw_line(pole, pole + Vector2(0, 140), Color("d8d8d0"), 4)
 		var l := absf(wind) * 130.0 * signf(wind)
 		var wave := sin(t * 5.0) * 4.0
 		draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(l, 5 + wave), pole + Vector2(l, 33 + wave), pole + Vector2(0, 30)]), Color("c84a3a"))
@@ -333,10 +347,10 @@ class Kick extends Mini:
 	func _to(q: Vector2) -> Vector2: return Vector2(area.get_center().x + q.x * 330.0, area.position.y + 58 + 190 - q.y * 170.0)
 
 	func _ball(p: Vector2, k: float) -> void:
-		draw_set_transform(p, fly * 14.0 if fly >= 0.0 else 0.0, Vector2(k, k * 1.4))
-		draw_circle(Vector2.ZERO, 16, Color("8a4a2a"))
-		draw_line(Vector2(0, -7), Vector2(0, 7), Color("f4ead8"), 3)
+		draw_set_transform(p, fly * 14.0 if fly >= 0.0 else 0.0, Vector2(k, k))
+		foot.stand(self, Vector2(0, 24))
 		draw_set_transform(Vector2.ZERO)
+
 
 
 # ================================================================ a test

@@ -200,22 +200,56 @@ class Bump extends Turns.Desk:
 
 	func square(r: int, c: int) -> Rect2: return Rect2(area.position + Vector2(130 + c * 98, 104 + r * 98), Vector2(98, 98))
 
+	var park: Scenery
+	var table_: Scenery
+	var truck_: Scenery
+	var finger: Scenery
+	var pieces := {}
+
+	func _park() -> void:
+		park = Scenery.new(self, Vector2(848, 376), 0, {"tilt": 58.0})
+		park.ground(Looker.ground(Color("5a7a4a")), 6, 2.0)
+		park.m.box(park.floor_at(424, 8) + Vector3(0, 0.02, 0), Vector3(12, 0.04, 0.9), Looker.ground(Color("4a4a50"), 0.6), 7).box(park.floor_at(424, 40) + Vector3(0, 0.04, 0), Vector3(12, 0.1, 0.16), Color("a8a498"), 13) # Skillet Road
+		for q: Array in [[44, 120], [40, 330], [812, 140], [806, 350]]: park.prop("bush", q[0], q[1], {}, q[1], 0.9)
+		for i in 7: park.prop("tuft", 60 + i * 120, 60 + (i * 37) % 30)
+		for y: float in [70.0, 372.0]: park.m.box(park.floor_at(408, y) + Vector3(0, 0.3, 0), Vector3(6.4, 0.1, 0.4), Color("8a8c88"), 13)
+		table_ = Scenery.new(self, Vector2(WIDE * 98 + 40, TALL * 98 + 50), 20, {"tilt": 62.0, "clear": true})
+		var z := 98.0 / 75.0 / sin(deg_to_rad(62.0))
+		var c := table_.floor_at(20 + WIDE * 49, 20 + TALL * 49)
+		table_.m.soft(c + Vector3(0, -0.12, 0), Vector3(WIDE * 98 / 75.0 + 0.3, 0.2, TALL * z + 0.3), 0.06, Color("8a8c88"), 13)
+		for i in WIDE * TALL: table_.m.box(c + Vector3((i % WIDE - (WIDE - 1) / 2.0) * 98.0 / 75.0, 0, (i / WIDE - (TALL - 1) / 2.0) * z), Vector3(98.0 / 75.0, 0.05, z), Color("e8dcc0") if (i / WIDE + i % WIDE) % 2 == 0 else Color("a8825a"), 13)
+		var b := Kit.Mesher.new().soft(Vector3(-0.2, 0.36, 0), Vector3(1.5, 0.5, 0.5), 0.05, Color("e8e4dc")).soft(Vector3(0.74, 0.3, 0), Vector3(0.4, 0.38, 0.46), 0.08, Color("4a7aa8")).box(Vector3(0.8, 0.38, 0.22), Vector3(0.2, 0.16, 0.04), Color("bfe0e8"))
+		for x: float in [-0.7, 0.66]: b.at(Vector3(x, 0.12, 0.2), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.13, 0.13, 0.08, Color("1c1c20")).at()
+		var t_ := Kit.show(b.done())
+		t_.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(-0.2, 0.38, 0.27)), "LIDS", 0.3, Color("4a7aa8")))
+		truck_ = Scenery.alone(self, t_, Vector2(160, 70))
+		finger = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(0, 0.1, 0), Vector3(0.24, 0.4, 0), 0.1, Color("e8bc9c"), 0, 0, 8).ball(Vector3(0.4, 0.62, 0), Vector3(0.24, 0.26, 0.2), Color("e8bc9c")).bar(Vector3(0.46, 0.72, 0), Vector3(0.9, 1.2, 0), 0.22, Color("2b2a30"), 15).done()), Vector2(150, 110))
+		for q: String in ["w", "b"]:
+			var col := Color("f8f2e4") if q == "w" else Color("3e3844")
+			var rim := Color("d8c8a4") if q == "w" else Color("6a6074")
+			for what: String in ["king", "queen", "horse"]:
+				b = Kit.Mesher.new().cyl(Vector3.ZERO, 0.4, 0.34, 0.12, col, 0, 0, 18).cyl(Vector3(0, 0.12, 0), 0.33, 0.27, 0.08, rim, 0, 0, 18)
+				if what != "horse": b.cyl(Vector3(0, 0.2, 0), 0.25, 0.14, 0.4, col, 0, 0, 16).cyl(Vector3(0, 0.58, 0), 0.23, 0.23, 0.05, rim, 0, 0, 16).cyl(Vector3(0, 0.63, 0), 0.14, 0.24, 0.24, col, 0, 0, 16)
+				match what:
+					"king": b.box(Vector3(0, 1.02, 0), Vector3(0.09, 0.34, 0.09), rim).box(Vector3(0, 1.05, 0), Vector3(0.27, 0.09, 0.09), rim)
+					"queen":
+						for i in 7: b.ball(Vector3(cos(i * TAU / 7.0) * 0.22, 0.92, sin(i * TAU / 7.0) * 0.22), Vector3.ONE * 0.065, rim)
+						b.ball(Vector3(0, 0.94, 0), Vector3.ONE * 0.09, col)
+					"horse":
+						b.bar(Vector3(-0.04, 0.2, 0), Vector3(-0.08, 0.72, 0), 0.23, col, 0, 0, 10, 0.17).bar(Vector3(-0.1, 0.78, 0), Vector3(0.3, 0.6, 0), 0.17, col, 0, 0, 9, 0.11).ball(Vector3(-0.08, 0.78, 0), Vector3.ONE * 0.18, col)
+						for x: float in [-0.08, 0.08]: b.bar(Vector3(-0.12, 0.9, x), Vector3(-0.12, 1.06, x), 0.05, col, 0, 0, 5, 0.01)
+						for i in 4: b.box(Vector3(-0.26 + i * 0.02, 0.84 - i * 0.14, 0), Vector3(0.12, 0.13, 0.08), rim)
+						b.ball(Vector3(0.05, 0.8, 0.14), Vector3.ONE * 0.035, Color("1a161c") if q == "w" else Color("e8e0d0"))
+				pieces[q + what] = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 110), {"tilt": 26.0})
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: pick a piece     %s: hold it, and wait for the truck     %d of %d" % [Controls.key("move"), Controls.key("use"), on + 1, o.games.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
-		draw_rect(r, Color("5a7a4a"))
-		draw_rect(Rect2(r.position, Vector2(848, 30)), Color("3a3a3e")) # Skillet Road
-		if jolt > 0.0: # there it goes
-			var x := r.position.x - 150 + (1.0 - jolt / 0.9) * 1000.0
-			var a := maxf(x, r.position.x)
-			var b := minf(x + 130, r.end.x)
-			if b > a: draw_rect(Rect2(Vector2(a, r.position.y + 2), Vector2(b - a, 24)), Color("4a7aa8"))
-			if x > r.position.x and x + 90 < r.end.x: middle(Vector2(x + 60, r.position.y + 21), "LIDS", 19, Color.WHITE, Kit.bold)
+		if park == null: _park()
+		park.show(self, r.position)
+		if jolt > 0.0: truck_.stand(self, r.position + Vector2(-90 + (1.0 - jolt / 0.9) * 1030.0, 34), r) # there it goes
 		var shake := Vector2(sin(jolt * 90.0) * 4.0, cos(jolt * 70.0) * 3.0) * jolt
-		draw_rect(Rect2(square(0, 0).position + shake - Vector2(12, 12), Vector2(WIDE * 98 + 24, TALL * 98 + 24)), Color("8a8c88"))
-		for i in WIDE * TALL:
-			var s := square(i / WIDE, i % WIDE)
-			draw_rect(Rect2(s.position + shake, s.size), Color("e8dcc0") if (i / WIDE + i % WIDE) % 2 == 0 else Color("a8825a"))
+		table_.show(self, square(0, 0).position + shake - Vector2(20, 20))
 		for i in men.size():
 			var q: Array = men[i]
 			var s := square(q[2], q[3])
@@ -224,29 +258,10 @@ class Bump extends Turns.Desk:
 				draw_rect(s.grow(-3), UI.GREEN, false, 5.0)
 		if jolt > 0.0 and pick < men.size() and men[pick][4] <= 0.0: # his finger
 			var f := square(men[pick][2], men[pick][3]).get_center() + Vector2(0, -34)
-			draw_line(f + Vector2(34, -44), f, Color("e8bc9c"), 17)
-			draw_circle(f, 8.5, Color("e8bc9c"))
+			finger.stand(self, f + Vector2(0, 8))
 		for q: Array in fall:
 			if q[3] < 0.9: _man(square(q[2], WIDE).get_center() + Vector2(q[3] * 30.0 - 20.0, minf(q[3] * q[3] * 200.0, r.end.y - 50 - square(q[2], 0).get_center().y)), q[0], q[1], 1.0 - q[3])
 		speaks(436)
 
 	func _man(c: Vector2, whose: String, what: String, a := 1.0) -> void:
-		var col := Color("f8f2e4", a) if whose == "w" else Color("2e2a30", a)
-		var rim := Color("6a5a48", a) if whose == "w" else Color("c8c0b0", a)
-		for k in 2:
-			var g := 3.0 if k == 0 else 0.0
-			var q := rim if k == 0 else col
-			draw_rect(Rect2(c + Vector2(-27 - g, 24 - g), Vector2(54 + g * 2, 12 + g * 2)), q)
-			match what:
-				"king":
-					draw_colored_polygon(PackedVector2Array([c + Vector2(-20 - g, 26), c + Vector2(-13 - g, -14 - g), c + Vector2(13 + g, -14 - g), c + Vector2(20 + g, 26)]), q)
-					draw_rect(Rect2(c + Vector2(-4 - g, -40 - g), Vector2(8 + g * 2, 26 + g * 2)), q)
-					draw_rect(Rect2(c + Vector2(-12 - g, -33 - g), Vector2(24 + g * 2, 8 + g * 2)), q)
-				"queen":
-					draw_colored_polygon(PackedVector2Array([c + Vector2(-19 - g, 26), c + Vector2(-12 - g, -8), c + Vector2(12 + g, -8), c + Vector2(19 + g, 26)]), q)
-					for d: float in [-18.0, 0.0, 18.0]:
-						draw_line(c + Vector2(d * 0.5, -4), c + Vector2(d, -26), q, 10 + g * 2)
-						draw_circle(c + Vector2(d, -29), 6 + g, q)
-				"horse":
-					draw_colored_polygon(PackedVector2Array([c + Vector2(-19 - g, 26), c + Vector2(-13 - g, -22 - g), c + Vector2(4, -38 - g), c + Vector2(28 + g, -10 - g), c + Vector2(24 + g, 3 + g), c + Vector2(4 + g, -3), c + Vector2(18 + g, 26)]), q)
-		if what == "horse": draw_circle(c + Vector2(7, -18), 3.5, rim)
+		pieces[whose + what].stand(self, c + Vector2(0, 38), Rect2(), Color(1, 1, 1, a))
