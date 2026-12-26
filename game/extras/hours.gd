@@ -154,7 +154,7 @@ static func pass_(g: Game, dt: float) -> void:
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])
-			if G.place != "basement" or q[0] in [0.0, 2.0]: g.bark(q[2][(int(G.seconds) / 7) % q[2].size()])
+			if G.place not in ["basement", "under"] or q[0] in [0.0, 2.0]: g.bark(q[2][(int(G.seconds) / 7) % q[2].size()])
 
 
 ## The time in words, for a line that has it in: {clock} is 2:31 PM, {about} is two, {part} is morning, afternoon or evening.
