@@ -604,6 +604,7 @@ func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 			break
 	place.enter(norb.position)
 	stage.focus = norb.position + Vector3(0, 0.8, 0)
+	stage._draw_ahead()
 	_going = Vector3.ZERO
 	stage.watch = null
 	stage.want_zoom = _closeness()
@@ -1244,16 +1245,9 @@ func beam(at: Vector3) -> void:
 	m.top_radius = 0.7 if place.sky else 0.5
 	m.bottom_radius = 1.35
 	m.height = tall
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.albedo_color = Color(0.45, 1.0, 0.75, 0.16)
-	mat.render_priority = 110
 	_beam = MeshInstance3D.new()
 	_beam.mesh = m
-	_beam.material_override = mat
+	_beam.material_override = LastStreet._thin(Color(0.45, 1.0, 0.75, 0.16))
 	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(_beam)
 	_beam.position = at + Vector3(0, tall / 2, 0)
