@@ -48,13 +48,13 @@ class Which extends Mini:
 	const KEYS := ["g_left", "g_up", "g_right"]
 	## [what's on the ground, [the three roads], which it was, what he makes of it, what Zib makes of it]
 	const FORKS := [
-		["It put its blinker on, back there. For a whole block.", ["A shortcut, across a lawn", "A road with a STOP sign", "An alley. \"NO ENTRY\""], 1, "Norb: \"It STOPPED. At a stop sign. It's a creature of HABIT.\""],
-		["A drip of cheese sauce. Only one. There's something in the back that mustn't tip.", ["Nine speed bumps", "A flight of stairs", "The long way. It's flat"], 2, "Norb: \"It's keeping LEVEL. It must be hurt.\""],
-		["Somebody heard it go \"WOO\". It got lower, and lower.", ["Down. It's a long hill", "Up. It's a long hill", "Flat. There's a bench"], 0, "Norb: \"It howls when it falls. Poor THING.\""],
+		["It put its blinker on, back there. For a whole block.", ["A shortcut, across a lawn", "A road with a STOP sign", "An alley. \"NO ENTRY\""], 1, "Norb: \"It stopped. At a stop sign. It's a creature of habit.\""],
+		["A drip of cheese sauce. Only one. There's something in the back that mustn't tip.", ["Nine speed bumps", "A flight of stairs", "The long way. It's flat"], 2, "Norb: \"It's keeping level. It must be hurt.\""],
+		["Somebody heard it go \"WOO\". It got lower, and lower.", ["Down. It's a long hill", "Up. It's a long hill", "Flat. There's a bench"], 0, "Norb: \"It howls when it falls. Poor thing.\""],
 		["There are flowers all over. And there's not one petal on the ground.", ["A flower bed. It's been flattened", "A road that goes AROUND a flower bed", "A wall, with a hole in it"], 1, "Norb: \"It went AROUND them. It's a plant eater.\""],
-		["It's late. It's turned its big lights down to the little ones.", ["A street with a brass band on it", "A building site. All night", "A street where everybody's asleep"], 2, "Norb: \"It doesn't want to be SEEN.\" Zib: \"Or it's being nice.\""],
-		["There's a cone here. Somebody knocked it over, and then stood it back up.", ["A row of cones. All standing up", "A row of cones. All lying down", "No cones. There's a sign: \"CONES WANTED\""], 0, "Norb: \"It's got HANDS.\" Zib: \"It's got MANNERS.\""],
-		["The green drips have stopped. It's run out of goo.", ["Up, to the goo station", "Down, to the lookout", "Up, to the clock tower"], 1, "Norb: \"It could only ROLL. It's down there. It's at the LOOKOUT.\""]]
+		["It's late. It's turned its big lights down to the little ones.", ["A street with a brass band on it", "A building site. All night", "A street where everybody's asleep"], 2, "Norb: \"It doesn't want to be seen.\" Zib: \"Or it's being nice.\""],
+		["There's a cone here. Somebody knocked it over, and then stood it back up.", ["A row of cones. All standing up", "A row of cones. All lying down", "No cones. There's a sign: \"CONES WANTED\""], 0, "Norb: \"It's got hands.\" Zib: \"It's got manners.\""],
+		["The green drips have stopped. It's run out of goo.", ["Up, to the goo station", "Down, to the lookout", "Up, to the clock tower"], 1, "Norb: \"It could only roll. It's down there. It's at the lookout.\""]]
 	var order: Array = []
 	var way: Array = []
 	var n := 0
@@ -107,7 +107,7 @@ class Which extends Mini:
 			Sound.play("good", -6.0)
 		else:
 			out.append(i)
-			said = ["Zib: \"There's nothing down here. It's very CLEAN nothing.\"", "Norb: \"No tracks. Back up. Mind the NET.\"", "Zib: \"I don't think it'd LIKE this one.\""][(n + out.size()) % 3]
+			said = ["Zib: \"There's nothing down here. It's very CLEAN nothing.\"", "Norb: \"No tracks. Back up. Mind the net.\"", "Zib: \"I don't think it'd LIKE this one.\""][(n + out.size()) % 3]
 			show_ = 1.6
 			Sound.play("bonk", -8.0)
 
@@ -160,11 +160,11 @@ class Easy extends Mini:
 	## Everybody thinks it's an animal. He's out in front with his hand up, and there are two mothers under the dashboard, and four things it can do.
 	const KEYS := ["g_left", "g_up", "g_right", "g_down"]
 	const CAN := ["WINK", "HONK", "WIPERS", "LIGHTS OUT"]
-	const SAYS := ["\"It WINKED at me!\"", "\"It SPOKE!\"", "\"Oh, it's having a little CRY.\"", "\"Shh. It's shut its eyes.\""]
+	const SAYS := ["\"It WINKED at me!\"", "\"It SPOKE!\"", "\"Oh, it's having a little cry.\"", "\"Shh. It's shut its eyes.\""]
 	## [what somebody shouts, which it is]
-	const WANT := [["\"Does it LIKE me?\"", 0], ["\"Make it say something!\"", 1], ["\"Is it SAD?\"", 2], ["\"Look at that. It's TIRED.\"", 3],
-		["\"I think it's got a secret.\"", 0], ["\"My husband's a little deaf. Is it REAL?\"", 1], ["\"It's got something in its EYE!\"", 2], ["\"It's STARING at my baby!\"", 3],
-		["\"Which way's it going to turn?\"", 0], ["\"There's a duck in the road!\"", 1], ["\"It's homesick. Look at its little FACE.\"", 2], ["\"Shh! This is a BEDROOM street!\"", 3]]
+	const WANT := [["\"Does it LIKE me?\"", 0], ["\"Make it say something!\"", 1], ["\"Is it sad?\"", 2], ["\"Look at that. It's tired.\"", 3],
+		["\"I think it's got a secret.\"", 0], ["\"My husband's a little deaf. Is it real?\"", 1], ["\"It's got something in its EYE!\"", 2], ["\"It's STARING at my baby!\"", 3],
+		["\"Which way's it going to turn?\"", 0], ["\"There's a duck in the road!\"", 1], ["\"It's homesick. Look at its little face.\"", 2], ["\"Shh! This is a BEDROOM street!\"", 3]]
 	const TURNS := 9
 	var order: Array = []
 	var n := 0
@@ -220,7 +220,7 @@ class Easy extends Mini:
 		if right_:
 			good += 1
 			said = SAYS[i]
-		else: said = "Norb: \"It's SHY! It's just very shy! Put the NETS down!\"" if i < 0 else "Norb: \"That's just how it says HELLO! Put the nets DOWN!\""
+		else: said = "Norb: \"It's SHY! It's just very shy! Put the nets down!\"" if i < 0 else "Norb: \"That's just how it says HELLO! Put the nets DOWN!\""
 		Sound.play(["tick", "horn", "squeak", "clunk"][i] if i >= 0 else "alert", -6.0)
 		Sound.play("good" if right_ else "bonk", -9.0)
 

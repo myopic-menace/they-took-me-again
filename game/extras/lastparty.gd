@@ -323,7 +323,7 @@ func _chair() -> void:
 	await say("Mom", "Norbert, honey. Who's N.P.?")
 	await say("Norb", "I never found out. He doesn't get out much. He's got a big head, and he likes tenders. And nobody's TOLD him.")
 	await say("Mom", "And what's his name, sweetheart? All of it.")
-	var i := await g.ask(["\"Nigel... Plum?\"", "\"I just told you, I don't KNOW.\"", "\"...\""])
+	var i := await g.ask(["\"Nigel... Plum?\"", "\"I just told you, I don't know.\"", "\"...\""])
 	if i < 2: await say("Mom", ["No, hon. Try yours.", "I think you do, hon. Try yours."][i])
 	g.norb.pose = "stand"
 	await say("Norb", "Norbert Plunkett. ...N.")
@@ -382,7 +382,7 @@ func _cake() -> void:
 	g.lock()
 	if _met() < 3 and not g.robot:
 		await say("Mom", "They've all been behind a pew for an hour, hon. Say hello to a few of them first?")
-		var j := await g.ask(["\"I'll go around once.\"", "\"Candles first. They're DRIPPING.\""])
+		var j := await g.ask(["\"I'll go around once.\"", "\"Candles first. They're dripping.\""])
 		if j == 0:
 			g.hush()
 			g.loose()

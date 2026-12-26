@@ -350,9 +350,9 @@ class Shift extends Mini:
 	## Somebody shouts, a word at a time. Then it's his turn: held for as long as they held it, let go in the gaps. And whatever he knows about it, he keeps to himself.
 	## [who, [[word, seconds], ...], what he'd like to add, what they say if he does, what they say when he's got it right]
 	const ALL := [
-		["A man in shorts", [["HEL", 0.4], ["LO!", 0.9]], "", "", "\"It's a good one. It's better than the CANYON.\""],
+		["A man in shorts", [["HEL", 0.4], ["LO!", 0.9]], "", "", "\"It's a good one. It's better than the canyon.\""],
 		["A lady with a map", [["YOO", 0.5], ["HOO!", 0.5], ["YOO", 0.5], ["HOO!", 0.9]], "", "", "\"She sounds just like me. Only braver.\""],
-		["A man with a sandwich", [["BIRDS", 0.7], ["AREN'T", 0.45], ["DINO", 0.5], ["SAURS!", 0.8]], "WELL, ACTUALLY", "\"WELL, ACTUALLY, THEY'RE THE ONLY ONES LEFT!\"  \"...Honey, it's doing it AGAIN.\"", "\"See? Even the ECHO says so.\""],
+		["A man with a sandwich", [["BIRDS", 0.7], ["AREN'T", 0.45], ["DINO", 0.5], ["SAURS!", 0.8]], "WELL, ACTUALLY", "\"WELL, ACTUALLY, THEY'RE THE ONLY ONES LEFT!\"  \"...Honey, it's doing it again.\"", "\"See? Even the ECHO says so.\""],
 		["Somebody on one knee", [["MARRY", 0.6], ["ME,", 0.5], ["BAR", 0.3], ["BARA!", 0.9]], "WELL, STATISTICALLY", "\"WELL, STATISTICALLY, HALF OF...\"  \"WHO SAID THAT?\"", "\"YES!\"  \"...Yes!\" (That one was for free.)"],
 		["Brad", [["A", 0.25], ["LIENS", 0.55], ["AREN'T", 0.45], ["REAL,", 0.6], ["BRO!", 0.9]], "THAT'S A LIE, BRAD", "\"THAT'S A LIE, BRAD!\"  \"...How does it know my NAME, bro?\"", "\"BOOM. The whole HILL agrees with me, bro.\""],
 	]
@@ -414,8 +414,8 @@ class Shift extends Mini:
 
 	func _judge() -> void:
 		var all: float = words().reduce(func(at: float, w: Array) -> float: return at + float(w[1]), 0.0)
-		if full < all * 0.55 / kind: _done(false, ["\"...Is it BROKEN?\"", "\"It mumbled.\"", "\"I think it's shy.\""][fails % 3])
-		elif spill > all * 0.22 * kind: _done(false, ["\"It's all one word. It's like shouting at a COW.\"", "\"It didn't stop to BREATHE.\""][fails % 2])
+		if full < all * 0.55 / kind: _done(false, ["\"...Is it broken?\"", "\"It mumbled.\"", "\"I think it's shy.\""][fails % 3])
+		elif spill > all * 0.22 * kind: _done(false, ["\"It's all one word. It's like shouting at a cow.\"", "\"It didn't stop to breathe.\""][fails % 2])
 		else: _done(true, ALL[n][4])
 
 	func _done(right: bool, what: String) -> void:

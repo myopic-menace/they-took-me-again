@@ -117,7 +117,7 @@ func steps() -> Array:
 			var i := await g.ask(["Read it", "Read it, but suspiciously", "Smell it first"])
 			await say("Norb", ["\"Dear me.\"", "\"Dear me.\" That's EXACTLY what I'd say.", "Paprika. It's genuine. \"Dear me.\""][i])
 			await say("Norb", "\"Have you found them yet? Are you tall? Have you got your own basement?\"")
-			await say("Norb", "\"I had lunch in the boiler room again. It's fine. It's quieter. I'm going to find something so BIG that everybody has to come and sit at MY table.\"")
+			await say("Norb", "\"I had lunch in the boiler room again. It's fine. It's quieter. I'm going to find something so BIG that everybody has to come and sit at my table.\"")
 			await say("Norb", "\"P.S. If you did it, save me a seat.\"")
 			await say("Norb", "...")
 			await say("Norb", "I'm still not tall, kid.")

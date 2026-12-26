@@ -356,7 +356,7 @@ func _offer() -> void:
 	await say("Norb", "Forever?")
 	await say("Mr. Batterby", "You'd just have to live here. And never tell a soul what's in them. Here's the key.")
 	if g._robot: s.right = 0
-	var i := await g.ask(["Take the key", "\"This is going on the FORUM.\"", "\"I've got to get home.\""])
+	var i := await g.ask(["Take the key", "\"This is going on the forum.\"", "\"I've got to get home.\""])
 	s.right = -1
 	match i:
 		0:

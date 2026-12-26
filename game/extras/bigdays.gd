@@ -781,7 +781,7 @@ class Death extends Mini:
 	## It's got steps. It ends several times.
 	const KEYS := ["g_left", "g_up", "g_right", "g_down"]
 	const MOVES := [["STAGGER", "CLUTCH", "REEL", "SINK"], ["WOBBLE", "REACH", "SPIN", "KNEEL"], ["CRAWL", "\"IS THAT A LIGHT?\"", "ROLL", "TWITCH"]]
-	const WORDS := [["\"Tell my mother...\"", "\"...I've left the oven on.\"", "\"It's getting DARK.\"", "\"No. That's my HAT.\""], ["\"Wait. One more THING.\"", "\"My turnip goes to Kiran.\"", "\"NOT the coat.\"", "\"I can see a farm.\""], ["\"I'm not done.\"", "\"Somebody hold my GLASSES.\"", "\"Rain...\"", "\"...'s coming.\""]]
+	const WORDS := [["\"Tell my mother...\"", "\"...I've left the oven on.\"", "\"It's getting dark.\"", "\"No. That's my hat.\""], ["\"Wait. One more thing.\"", "\"My turnip goes to Kiran.\"", "\"NOT the coat.\"", "\"I can see a farm.\""], ["\"I'm not done.\"", "\"Somebody hold my glasses.\"", "\"Rain...\"", "\"...'s coming.\""]]
 	var notes: Array = [] # [when, which, how it went]
 	var act := 0
 	var from := 0.0 # when this act began

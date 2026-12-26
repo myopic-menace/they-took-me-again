@@ -197,8 +197,8 @@ static func hello(s: Story, who: String) -> bool:
 static func chat(s: Story, who: String) -> Array:
 	if not open() or not ready(): return []
 	if who == "Mom" and at("level") == 0: return [["\"Did anything ever come for me?\"", func() -> void: await Spy.mom(s)]]
-	if who == "Sheriff Buckley" and at("level") == 1 and done() >= NEED[2]: return [["\"I'd like a LICENSE.\"", func() -> void: await Spy.dale(s)]]
-	if who == "Ms. Quill" and at("level") == 2 and done() >= NEED[3]: return [["\"I need to be a GOVERNMENT.\"", func() -> void: await Spy.quill(s)]]
+	if who == "Sheriff Buckley" and at("level") == 1 and done() >= NEED[2]: return [["\"I'd like a license.\"", func() -> void: await Spy.dale(s)]]
+	if who == "Ms. Quill" and at("level") == 2 and done() >= NEED[3]: return [["\"I need to be a government.\"", func() -> void: await Spy.quill(s)]]
 	if at("brick") > 0 and s.g.at_large():
 		for i in 3:
 			var k := slot(i)
@@ -226,7 +226,7 @@ static func mom(s: Story) -> void:
 
 static func dale(s: Story) -> void:
 	await Workshop.say(s, [["Norb", "I want a license, Dale. To investigate. PRIVATELY."], ["Sheriff Buckley", "I've been hearing about you. I've been hearing it from people who told me not to tell you they'd told me."], ["Sheriff Buckley", "There's an exam. It's one question. What's the first thing you do, when you get to the scene?"]])
-	await Workshop.quiz(s, ["\"Dust EVERYTHING.\"", "\"Tell everybody not to touch the donuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. I found a sandwich under H through K. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
+	await Workshop.quiz(s, ["\"Dust everything.\"", "\"Tell everybody not to touch the donuts.\"", "\"Look for the ONE thing that's out of place.\""], [["Sheriff Buckley", "It'd be nice. I found a sandwich under H through K. But no."], ["", ""], ["Sheriff Buckley", "That's in the movies, son. In here it's all out of place. Try again."]], 1)
 	await Workshop.say(s, [["Sheriff Buckley", "That's right. You'd be amazed how many get that wrong."], ["Sheriff Buckley", "There. \"PRIVATE INVESTIGATOR.\" I've laminated it. I've laminated the laminator's instructions. I had the afternoon."], ["Norb", "There's a hair in it."], ["Sheriff Buckley", "That's so nobody can forge it."]])
 	_up(s, 2, "Allowed: a licensed investigator", "The Big Ear. The Mouse Car. I've got a license. I'm going to read it in the tub.")
 
@@ -237,7 +237,7 @@ static func quill(s: Story) -> void:
 	var i := await Workshop.choose(s, names)
 	box()["land"] = names[i]
 	await Workshop.say(s, [["Ms. Quill", "\"%s.\" Population?" % names[i]], ["Norb", "One."], ["Norb", "And a cat. And my mother owns it. And there's somebody under the laundry, sometimes."], ["Ms. Quill", "I'll put \"growing\"."], ["Ms. Quill", "And its chief export?"]])
-	var j := await Workshop.choose(s, ["\"The TRUTH.\"", "\"Cans.\"", "\"We don't EXPORT. We've got standards.\""])
+	var j := await Workshop.choose(s, ["\"The truth.\"", "\"Cans.\"", "\"We don't export. We've got standards.\""])
 	await Workshop.say(s, [["Ms. Quill", ["Most countries put \"wheat\". This is more ambitious.", "That's the first honest answer anybody has ever given on this form.", "An isolationist. How bracing."][j]], ["Ms. Quill", "Congratulations, Your Excellency. You owe this library four dollars."], ["Norb", "I'm IMMUNE."], ["Ms. Quill", "You are not."]])
 	_up(s, 3, "Allowed: a government", "%s's first act is to buy one twelfth of a satellite." % names[i])
 

@@ -150,8 +150,8 @@ func _stood(at: Vector3, turn: float, pose := "stand") -> void:
 ## The offer of another, and what he can say to it: yes, and no.
 const MORE := [
 	["There is another one ready. If you are not busy. Are you ever busy?", "\"I'm VERY busy. ...Go on, then.\"", "\"Take me home. I've left a soda open.\""],
-	["I have a new one. I have also moved the chair. Those are not connected.", "\"I never said they WERE. ...Go on, then.\"", "\"Take me home. I liked the chair where it was.\""],
-	["I practiced smiling for the next one. Tell me when it starts.", "\"It's STARTED. ...Go on, then.\"", "\"That's very good. Take me home.\""],
+	["I have a new one. I have also moved the chair. Those are not connected.", "\"I never said they were. ...Go on, then.\"", "\"Take me home. I liked the chair where it was.\""],
+	["I practiced smiling for the next one. Tell me when it starts.", "\"It's started. ...Go on, then.\"", "\"That's very good. Take me home.\""],
 	["The next one does not need the towel. ...I should not have said towel.", "\"WHAT towel? ...Go on, then.\"", "\"Take me home. I've got my own towel.\""]]
 const BYES := ["Please hold on to your hat. It is not attached. We checked.", "Mind the hat. We have grown fond of it.",
 	"Thank you. You were ninety percent. I am not allowed to say of what.", "You may feel taller. That is only the floor."]
@@ -230,21 +230,21 @@ func steps() -> Array:
 			await say("Norb", "You want comedy? You've come to the right man. I'm the funniest person on four forums.")
 			await say("Plorb", "This is your audience. They have never laughed. Please be gentle.")
 			await say("Norb", "Okay. OKAY. Good evening, low orbit! Why did the chicken cross the road?")
-			await pick(["\"To get to the other SIDE!\"", "\"It was BREADED, and it RAN!\"", "\"I don't know. I gave up roads in April.\""],
+			await pick(["\"To get to the other SIDE!\"", "\"It was breaded, and it RAN!\"", "\"I don't know. I gave up roads in April.\""],
 				[["Vleem", "And did it? ...Is it all right?"], ["Blurna", "THAT IS NOT A JOKE. THAT IS A RECIPE."], [""]])
 			await say("Norb", "I don't KNOW if it's all right. I gave up roads in April. I've only just gone back. They're very wide.")
 			await _roar()
 			await say("Norb", "...That wasn't the joke.")
 			await say("Plorb", "Subject... gave up... roads. Audience... delighted. Please continue.")
 			await say("Norb", "So I went to the doctor. He says, you've got to get out more.")
-			await pick(["\"So I went OUT. Of his OFFICE!\"", "\"I said, doc, I've been to SPACE!\"", "\"He was right. It's on the fridge.\""],
+			await pick(["\"So I went out. Of his OFFICE!\"", "\"I said, doc, I've been to SPACE!\"", "\"He was right. It's on the fridge.\""],
 				[["Guard", "That is the normal way to leave an office, sir."], ["Vleem 2", "Which space? This one? This one's only all right."], [""]])
 			await say("Norb", "It isn't FUNNY! He wrote it DOWN! My mom's got it on the FRIDGE! Under a magnet shaped like a HAM!")
 			await _roar()
 			await say("Norb", "Stop it. Stop laughing. I haven't gotten to the funny part!")
 			await say("Vleem", "There's a funny part?")
 			await say("Norb", "What's the deal with MATTRESS STORES?")
-			await pick(["\"There's FOUR of them! Who's BUYING?\"", "\"They never CLOSE! What are they HIDING?\"", "\"I watched one for eight months. On my own.\""],
+			await pick(["\"There's FOUR of them! Who's buying?\"", "\"They never CLOSE! What are they hiding?\"", "\"I watched one for eight months. On my own.\""],
 				[["Blurna", "FOUR IS NOT MANY."], ["Vleem", "...Beds, I would have thought."], [""]])
 			await say("Norb", "I sat across the street in a lawn chair. For eight months. I brought two sandwiches. One for the other guy.")
 			await say("Norb", "There WAS no other guy.")
@@ -486,7 +486,7 @@ func steps() -> Array:
 			await say("Norb", "...I get to experiment on you?")
 			await say("Plorb", "I have moved the duck, so that you can reach it.")
 			await say("Norb", "Eleven years I've waited for this. All right, space man. No more games. I ask the questions.")
-			await pick(["\"What do you do when you're NOT doing this?\"", "\"Do you ever get anything RIGHT?\"", "\"What's the DUCK for?\""],
+			await pick(["\"What do you do when you're NOT doing this?\"", "\"Do you ever get anything right?\"", "\"What's the DUCK for?\""],
 				[["Plorb", "I have a small boat. I have never been in it. I like knowing that it's there."], ["Plorb", "Once. In April. I had it framed. It turned out to be wrong."], ["Plorb", "The duck was always for me."]])
 			await say("Norb", "...Interesting. I'm writing that down. I'm drawing a little boat.")
 			await say("Norb", "Next. Reflexes. Which one of these is your knee?")

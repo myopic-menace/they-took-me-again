@@ -71,7 +71,7 @@ const MURMUR := [
 	["\"Shut that window. You'll let the sea in.\"", "It'd be a start."],
 	["\"I'm not selling the boat. We've never even been OUT in it.\"", "It's never been IN, either. It's a boat with no enemies."],
 	["\"If it's not here by Thursday, I'm painting the fence.\"", "She's giving it till Thursday. That's a warning."],
-	["\"There's sand in my shoe.\" \"There ISN'T.\" \"There is! There's a bit!\"", "They're CHEERING in there."],
+	["\"There's sand in my shoe.\" \"There isn't.\" \"There is! There's a bit!\"", "They're CHEERING in there."],
 ]
 const LATE := [["\"Zzz. ...Is it in? ...Zzz.\"", ""], ["\"Leave the porch light on. It might come in the night.\"", "That's what I say. About something else."]]
 

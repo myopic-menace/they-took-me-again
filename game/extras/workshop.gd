@@ -594,7 +594,7 @@ static func _roof(s: Story, id: String) -> void:
 static func _man(s: Story) -> void:
 	await say(s, [["The Man, up a ladder", "Don't come any closer. You'll tip it."], ["Norb", "It's a building."], ["The Man, up a ladder", "I went up a rung. Then I went up another one. Then there weren't any more, and I was here."], ["Norb", "How long have you been here?"], ["The Man, up a ladder", "What day is it?"], ["Norb", "I never know that."], ["The Man, up a ladder", "I saw the top of everything. The top of the bank. The top of a bus. There's a sandwich up there. On the bus."],
 		["The Man, up a ladder", "I'm scared of heights. My dad was scared of heights. How do I get down?"]])
-	await quiz(s, ["\"Look down. It's not that far.\"", "\"Jump. I'll catch you.\"", "\"Look at the ladder. You've carried it for years. Let it carry YOU.\""], [["The Man, up a ladder", "I looked. It's worse. There's more of it than there was."], ["The Man, up a ladder", "I've seen you catch things."], []], 2)
+	await quiz(s, ["\"Look down. It's not that far.\"", "\"Jump. I'll catch you.\"", "\"Look at the ladder. You've carried it for years. Let it carry you.\""], [["The Man, up a ladder", "I looked. It's worse. There's more of it than there was."], ["The Man, up a ladder", "I've seen you catch things."], []], 2)
 	await say(s, [["The Man, up a ladder", "..."], ["The Man, up a ladder", "It's only ever been over my shoulder. I've never been over its."], ["The Man, up a ladder", "All right. One rung. ...Two."], [null, "steps"], ["The Man, up a ladder", "HEY! I CAN SEE THE BOTTOM OF EVERYTHING!"], ["Norb", "That's just the ground."]])
 	put("man_down")
 	s.g.place.drop("The Man, up a ladder")
@@ -757,7 +757,7 @@ static func _seat(s: Story, who: String) -> void:
 			await say(s, [["The Chair, 1978", "You know what? Let's take that all as read."]])
 			break
 	await say(s, [["The Chair, 1978", "Well. That's everything on the list."], ["Joan, minutes", "That's... that's never happened."], ["The Chair, 1978", "There's just the one thing left. I have to ask it. I ask it every day. Somebody always says something."], ["The Chair, 1978", "Is there any other business?"]])
-	await quiz(s, ["\"What about parking?\"", "\"Well, ACTUALLY...\"", "\"...No.\""], [["Roger", "Oh, he's right. What ABOUT parking?"], ["Norb", "No. NO. Put it down, Norb. Put the finger down."], []], 2)
+	await quiz(s, ["\"What about parking?\"", "\"Well, actually...\"", "\"...No.\""], [["Roger", "Oh, he's right. What ABOUT parking?"], ["Norb", "No. NO. Put it down, Norb. Put the finger down."], []], 2)
 	await say(s, [["The Chair, 1978", "..."], ["Joan, minutes", "..."], ["Roger", "..."], ["The Intern", "He said \"no\"."], ["The Chair, 1978", "Then that's the end of the meeting."], [null, "door"], ["Joan, minutes", "I don't know how to write that down."], ["Somebody's Husband", "What do we do now?"], ["The Chair, 1978", "I believe people go home."], ["Roger", "..."], ["The Chair, 1978", "..."], ["Roger", "Same time tomorrow?"], ["The Chair, 1978", "Oh, thank God. Yes."],
 		["The Chair, 1978", "There's something of yours in the back, sir. A man left it. We had a vote about it."]])
 	put("adjourned")
@@ -786,7 +786,7 @@ static func _crew(s: Story, who: String) -> void:
 		return
 	if at("crew") == 0:
 		await say(s, [["Weatherman Dell", "Sir? You've got a radio, down there. You talk to people."], ["Weatherman Nell", "We've only ever wanted to ask. Are we meant to come down?"]])
-		var i := await choose(s, ["\"Stay up. Somebody's got to watch.\"", "\"Come down. You've done it. It's DONE.\""])
+		var i := await choose(s, ["\"Stay up. Somebody's got to watch.\"", "\"Come down. You've done it. It's done.\""])
 		put("crew", i + 1)
 		if i == 0: await say(s, [["Weatherman Nell", "Oh, I HOPED you'd say that."], ["Weatherman Dell", "We'd only be underfoot."], ["Weatherman Nell", "We'll keep an eye on you. We always have. You left your dish light on, last Tuesday. We didn't like to say."]])
 		else: await say(s, [["Weatherman Dell", "..."], ["Weatherman Dell", "Down."], ["Weatherman Nell", "I left a pie in the oven, Dell."], ["Weatherman Dell", "We'll follow you. We'll just get our coats. Is there still a park?"], ["Norb", "It's got a pond in it. There's no ducks."], ["Weatherman Nell", "Then it's just how we left it."]])

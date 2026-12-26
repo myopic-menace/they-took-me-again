@@ -78,7 +78,7 @@ const LIST := [
 		"start": [["Norb", "It's my chair. It's just... out here. And somebody's left a door open."]],
 		"stops": [
 			{"at": "dreamchair", "talk": [["My Chair", "There he is. Sit down. You look tired."], ["Norb", "I'm asleep."], ["My Chair", "I know. You're dribbling on my cousin."], ["Norb", "Are you going to make a speech? Everything makes a speech."], ["My Chair", "I'm a chair, Norbert. I've only got one thing to say. ...My gas lift's going."], ["Norb", "Since WHEN?"], ["My Chair", "2014. I've been holding you up with willpower."]],
-				"ask": [["\"I'll get you a new one.\"", "My Chair", "I don't want a new one. I want a rest."], ["\"Why didn't you SAY?\"", "My Chair", "You looked so comfy."], ["\"I'll never leave you.\"", "My Chair", "You went to SPACE, Norbert. I had a lovely week."]],
+				"ask": [["\"I'll get you a new one.\"", "My Chair", "I don't want a new one. I want a rest."], ["\"Why didn't you say?\"", "My Chair", "You looked so comfy."], ["\"I'll never leave you.\"", "My Chair", "You went to SPACE, Norbert. I had a lovely week."]],
 				"then": [["My Chair", "I like it when you go out. You come back with news."], ["My Chair", "Go on. There's somebody laughing through there. I'll keep it warm."]]},
 			{"at": "dreamdoor", "talk": [["Norb", "It's lunch. I can smell lunch. There's a lot of people. They've left a gap at the table. It's got a coaster."], ["Norb", "...I'll be right back."], ["My Chair", "I know. You always are."]]}],
 		"wake": "...Good morning, chair.", "journal": "My chair told me to go out. It's got my best interests at heart. It's got springs."},

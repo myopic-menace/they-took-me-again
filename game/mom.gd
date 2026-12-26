@@ -366,7 +366,7 @@ func steps() -> Array:
 			await say("Barb", "There, there. Deep breath. In through the... whichever one of those is a nose.")
 			p.pose = "stand"
 			await say("Plorb", "You talk? The soft parasite talks?")
-			var i := await g.ask(["\"I'm Barb. I'm a human. That's a car.\"", "\"When did you last eat, sweetheart?\"", "\"Who is your MOTHER?\""])
+			var i := await g.ask(["\"I'm Barb. I'm a human. That's a car.\"", "\"When did you last eat, sweetheart?\"", "\"Who is your mother?\""])
 			await say("Barb", ["I'm Barb. I'm a human, hon. That's my car.", "When did you last eat, sweetheart?", "And who is your mother?"][i])
 			await say("Plorb", ["But it has a face. It has a grille. ...I've just spent an hour asking it about its feelings.", "...Tuesday. There's only goo. I don't like goo. I've never TOLD anybody that.", "She's in Accounts. She said I'd be good at this. ...I don't think I'm good at this."][i])
 			await say("Plorb", "It's my first day. Everybody's upset. We've been flying in circles since lunch, and nobody will ASK for directions.")
@@ -693,15 +693,15 @@ class Sew extends Mini:
 	## The Guard's button. The needle goes where the thread's pointing, and there's a bit of small talk with every stitch.
 	const HOLES := {"g_left": Vector2(-1, 0), "g_up": Vector2(0, -1), "g_right": Vector2(1, 0), "g_down": Vector2(0, 1)}
 	const WAY := ["g_left", "g_right", "g_up", "g_down", "g_right", "g_left", "g_down", "g_up"]
-	const TALK := ["Barb: \"Cold out?\"  Guard: \"...It's SPACE.\"", "Barb: \"Have they got you on nights?\"  Guard: \"What's a night?\"", "Barb: \"You must get to meet people.\"  Guard: \"I tell them to HALT.\"", "Barb: \"And do they?\"  Guard: \"...Yes. And then nobody knows what to say.\"",
-		"Barb: \"You could ask how they ARE.\"  Guard: \"Is that ALLOWED?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Try it AGAIN, hon.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a BUTTON.\""]
-	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for LOOKS.\"", "Guard: \"Is it supposed to go through the PANTS?\""]
+	const TALK := ["Barb: \"Cold out?\"  Guard: \"...It's space.\"", "Barb: \"Have they got you on nights?\"  Guard: \"What's a night?\"", "Barb: \"You must get to meet people.\"  Guard: \"I tell them to halt.\"", "Barb: \"And do they?\"  Guard: \"...Yes. And then nobody knows what to say.\"",
+		"Barb: \"You could ask how they are.\"  Guard: \"Is that allowed?\"", "Barb: \"How are you?\"  Guard: \"HALT.\"  Barb: \"That's all right. Try it AGAIN, hon.\"", "Barb: \"How are you?\"  Guard: \"...My feet hurt.\"", "Barb: \"There. That's a conversation. And that's a button.\""]
+	const OUCH := ["Guard: \"Ow.\"  Barb: \"That was you, not the button.\"", "Barb: \"Not that one, hon. That one's for looks.\"", "Guard: \"Is it supposed to go through the pants?\""]
 	var n := 0
 	var slips := 0
 	var pull := 0.0
 	var jab := 0.0
 	var idle := 0.0
-	var said := "Barb: \"Hold still. This won't hurt. I've done this on a moving BUS.\""
+	var said := "Barb: \"Hold still. This won't hurt. I've done this on a moving bus.\""
 
 	func matters() -> int: return 1
 

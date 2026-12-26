@@ -129,7 +129,7 @@ class Deal extends Mini:
 
 class Walk extends Mini:
 	## He walks away, and they come down. Hold to look back: they'll wait longer, but they'll stop coming down.
-	const LURE := ["\"Come on. For YOU.\"", "\"I'm not even making anything on this.\"", "\"It's a one off. I've got two.\"", "\"My kids have to EAT.\"", "\"You'll think about it all night.\""]
+	const LURE := ["\"Come on. For you.\"", "\"I'm not even making anything on this.\"", "\"It's a one off. I've got two.\"", "\"My kids have to eat.\"", "\"You'll think about it all night.\""]
 	const OTHER := ["\"Ooh. How much is THAT?\"", "\"Is this taken?\"", "\"I've been looking for one of these!\""]
 	var ask := 2.0
 	var from := 2.0

@@ -16,7 +16,7 @@ const FACTS := [
 ## who's read it, and how that went].
 const CASES_ := [
 	["A stapler", [
-		["Say what it IS", "STAPLER", "\"Stapler. It joins paper. It's always just run OUT.\"", "It's the truth. It's a very plain truth.",
+		["Say what it IS", "STAPLER", "\"Stapler. It joins paper. It's always just run out.\"", "It's the truth. It's a very plain truth.",
 			"Vleem", [["Vleem", "Somebody read your plaque. And then they went to the big one, in the square, and they put PAPER in it."], ["Norb", "And?"], ["Vleem", "It works. We've all had to sit down."]]],
 		["Leave them the magic", "THE BINDER.\nIT JAMS", "\"The Binder. It joins what was apart. Some days, it jams.\"", "It's the most honest thing anybody's ever written about a god.",
 			"Vleem", [["Vleem", "It says it jams. The Binder. Some days."], ["Norb", "I'm sorry. I thought you should know."], ["Vleem", "No, no. It's been a great comfort. I've had a week like that."]]],
@@ -25,7 +25,7 @@ const CASES_ := [
 	["A remote", [
 		["Say what it IS", "REMOTE\nCONTROL", "\"Remote control. It changes the channel. It's never where you left it.\"", "There's nothing in there about the batteries. I'm not getting INTO the batteries.",
 			"Vleem 3", [["Vleem 3", "I LOST MINE ON PURPOSE. SO THAT I COULD FEEL HUMAN."], ["Norb", "How was it?"], ["Vleem 3", "HORRIBLE. IT WAS IN THE COUCH. I'M DOING IT AGAIN TONIGHT."]]],
-		["Leave them the magic", "MAGIC WAND.\nHIT IT", "\"Magic wand. If it doesn't work, hit it. If it still doesn't work, point it HARDER.\"", "That's not even a lie. That's the manual.",
+		["Leave them the magic", "MAGIC WAND.\nHIT IT", "\"Magic wand. If it doesn't work, hit it. If it still doesn't work, point it harder.\"", "That's not even a lie. That's the manual.",
 			"Vleem 3", [["Vleem 3", "I HAVE HIT EVERYTHING IN MY HOUSE."], ["Norb", "I only meant the wand."], ["Vleem 3", "TWO THINGS WORK NOW THAT NEVER WORKED BEFORE. ONE OF THEM IS MY BROTHER."]]],
 		["Say where to look", "LOOK UNDER\nMOTHER", "\"Missing since 2011. If lost, look under Mother.\"", "It's where it was. It was where it ALWAYS was.",
 			"Vleem 3", [["Vleem 3", "I LOOKED UNDER MY MOTHER."], ["Norb", "What did she say?"], ["Vleem 3", "NOTHING I CAN REPEAT. BUT IT WAS THERE."]]]]],

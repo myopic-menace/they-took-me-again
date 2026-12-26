@@ -301,7 +301,7 @@ func _sum() -> void:
 	await say("Norb", "Tonight something went wrong.")
 	g.hush()
 	g.loose()
-	var i := await pick("he_who", ["\"It's the guard. He's SWEATING.\"", "\"It's the Professor. He wants it for HIMSELF.\"", "\"It's a master criminal. With a very short ROUTE.\""])
+	var i := await pick("he_who", ["\"It's the guard. He's sweating.\"", "\"It's the Professor. He wants it for himself.\"", "\"It's a master criminal. With a very short route.\""])
 	await talk([[["Zib", "He's put his sandwich down for it, Norb."], ["Norb", "That's either guilt or bait."]], [["Zib", "He can't drive. He got stuck in the revolving door."], ["Norb", "That's just what he'd WANT us to have seen."]], [["Zib", "Nine miles isn't very far."], ["Norb", "That's how you know he's a master."]]][i])
 	await talk([["Norb", "There's always somebody who saw something. Where's everybody gone?"], ["Zib", "They're in the plaza. They've got nets."]])
 	s.done("he_scened")
@@ -367,7 +367,7 @@ func _v4() -> void:
 
 func _add() -> void:
 	await talk([["Norb", "So. It goes woo. In two parts. It's got four hands. It smells like tuna. It laughs at cones, and it says SORRY to them."], ["Zib", "Norb."], ["Norb", "What?"], ["Zib", "My mother makes tuna."], ["Norb", "...EVERYBODY'S mother makes tuna, Zib."]])
-	var i := await pick("he_guess", ["\"It's TEENAGERS.\"", "\"It's a cry for HELP.\"", "\"...You don't think it's...\""])
+	var i := await pick("he_guess", ["\"It's teenagers.\"", "\"It's a cry for help.\"", "\"...You don't think it's...\""])
 	await talk([[["Zib", "Do teenagers put the cone back?"], ["Norb", "The really DANGEROUS ones do."]], [["Zib", "It sounded like it was having a nice time."], ["Norb", "That's how you know it's serious."]], [["Zib", "What?"], ["Norb", "No. She's got two hundred and fourteen miles on that car. She doesn't GO anywhere. And she's never said woo in her life."], ["Zib", "Mine said \"whee\" once. She was falling off a chair."], ["Norb", "There you go, then. It's NOT them."]]][i])
 	await talk([["Norb", "It went east. Get behind me, Zib. I'm going to TRACK it."]])
 	s.done("he_asked")
@@ -436,7 +436,7 @@ func _look_run() -> void:
 	await say("Glorna", "I got the wrong goo tonight. I didn't read the can. It's decaf.")
 	g.hush()
 	g.loose()
-	var i := await pick("he_why", ["\"Why didn't you TELL me?\"", "\"You were doing FORTY.\"", "\"You went WOO.\""])
+	var i := await pick("he_why", ["\"Why didn't you TELL me?\"", "\"You were doing forty.\"", "\"You went WOO.\""])
 	g.lock()
 	match i:
 		0:

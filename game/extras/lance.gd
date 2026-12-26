@@ -60,7 +60,7 @@ const PARTS := [
 		"Who's the lady in the picture, Norbert?", ["The Baroness", "It's NURSE VIVIAN", "His MOTHER"], 1,
 		[["Nurse Vivian", "It's me, Lance. We've been married for fourteen years. I took a job here, so that you'd keep on meeting me."], ["Dr. Lance", "...How do you do."], ["Nurse Vivian", "Every day. I don't mind it."]]],
 	["THE LAST ONE", [["Mom", "It's the last one, hon. Get comfortable."], ["Dr. Lance", "Excuse me, Nurse. Have we met?"], ["Nurse Vivian", "Not today."], ["Dr. Lance", "I'd like to. If that's all right."], ["Nurse Vivian", "It's all right."], ["Mom", "..."], ["Norb", "There's something in my eye."], ["Mom", "It's in both of them, sweetie."]],
-		"Do you think he'll know her tomorrow?", ["\"NO.\"", "\"YES.\"", "\"It doesn't MATTER.\""], -1,
+		"Do you think he'll know her tomorrow?", ["\"NO.\"", "\"YES.\"", "\"It doesn't matter.\""], -1,
 		[["The Announcer", "Tonight, on Dr. Lance, Space Surgeon! From the very beginning!"], ["Norb", "They're showing it all again."], ["Mom", "I know, hon. I've seen this one. So has he."]]]]
 const LAST_WORDS := ["No, I don't suppose he will. She'll be there, though.", "Well, that's nice, hon. I always say yes, too.", "...No. It doesn't, does it."]
 const RIGHT := ["You got it, hon! That's two dollars.", "Well, look at you. That's two dollars.", "I thought so too. I didn't like to say. Two dollars, sweetie."]
