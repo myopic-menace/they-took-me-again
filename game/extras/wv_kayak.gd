@@ -237,14 +237,49 @@ class River extends Mini:
 
 	func _see(p: Vector2) -> Vector2: return Vector2(area.get_center().x + p.x, area.position.y + 372 - (p.y - at.y))
 
+	var tiles := {}
+
+	func _tiles() -> void:
+		var f := Scenery.new(self, Vector2(832, 448), 0, {"tilt": 90.0})
+		f.ground(Color("b0844e"), 17, 2.0)
+		tiles.floor = f
+		var g_ := Scenery.new(self, Vector2(832, 448), 0, {"tilt": 90.0})
+		g_.ground(Color("5a7e44"), 6, 2.0)
+		for i in 26:
+			var p := g_.floor_at(20 + (i * 211) % 800, 16 + (i * 97) % 416)
+			if i % 3 == 0: g_.m.ball(p, Vector3(0.3, 0.2, 0.28), Color("4a7038"), 20)
+			else: for k in 3: g_.m.ball(p + Vector3(k * 0.12, 0.05, (k % 2) * 0.12), Vector3(0.05, 0.05, 0.05), [Color("f0e070"), Color("f4f0ec"), Color("d88ab0")][i % 3])
+		tiles.grass = g_
+		var w := Scenery.new(self, Vector2(416, 416), 0, {"tilt": 90.0})
+		w.ground(Color("3a7a9a"), 19, 2.0)
+		tiles.water = w
+		var falls := int(o.get("river", 0)) == 2
+		var e := Scenery.new(self, Vector2(832, 440), 0, {"tilt": 90.0}) # the shore, or the falls
+		e.ground(Color("dff0f8") if falls else Color("d8c48a"), 19 if falls else 12, 2.0)
+		for i in 40: e.m.ball(e.floor_at(i * 21, 432 + (i % 3) * 4), Vector3(0.24, 0.1, 0.16), Color.WHITE if falls else Color("f0e4b8"))
+		tiles.end = e
+		tiles.rock = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(0, 0.7333, 0), Vector3(0.6, 0.56, 0.4), Color("7a7e84"), 13, 0, 6, 9).ball(Vector3(-0.16, 0.86, 0.2), Vector3(0.36, 0.34, 0.3), Color("9aa0a6"), 13, 0, 5, 8).ball(Vector3(0.24, 0.56, 0.2), Vector3(0.26, 0.24, 0.24), Color("8a8e94"), 13, 0, 5, 7).done()), Vector2(130, 130), {"tilt": 0.0})
+		tiles.fish = Scenery.alone(self, Kit.show(Kit.Mesher.new().ball(Vector3(-0.08, 0.24, 0), Vector3(0.18, 0.13, 0.08), Color("ff9a3a"), 0, 0.1).at(Vector3(0.18, 0.24, 0), Vector3(0, 0, 90)).cyl(Vector3(0, -0.12, 0), 0.13, 0.02, 0.14, Color("ff7a2a"), 0, 0.1, 4).at().ball(Vector3(-0.15, 0.28, 0.07), Vector3.ONE * 0.028, Color("26282e")).bar(Vector3(-0.1, 0.36, 0), Vector3(0.02, 0.34, 0), 0.03, Color("ff7a2a")).done()), Vector2(130, 70), {"tilt": 0.0})
+		var b := Kit.Mesher.new() # seen from right above, so up the picture's the way it goes
+		for i in 10:
+			var u := -0.5 + i * 0.105
+			var v := u + 0.105
+			var wide := func(y: float) -> float: return 0.21 * pow(maxf(0.0, 1.0 - pow(absf(y - 0.02) / 0.56, 2.4)), 0.6) + 0.012
+			b.bar(Vector3(0, 0.7333 + u, 0), Vector3(0, 0.7333 + v, 0), wide.call(u), Color("c8483a"), 0, 0, 12, wide.call(v))
+		b.ball(Vector3(0, 0.64, 0.12), Vector3(0.15, 0.22, 0.12), Color("5a1c18")).soft(Vector3(0, 0.66, 0.22), Vector3(0.34, 0.2, 0.16), 0.07, Color("2b2a30"))
+		b.at(Vector3(0, 0.68, 0.34), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.19, 0.19, 0.03, Color("26262e"), 0, 0, 20).cyl(Vector3(0, 0.02, 0), 0.12, 0.1, 0.12, Color("3a3a44"), 0, 0, 18).cyl(Vector3(0, 0.03, 0), 0.124, 0.12, 0.04, Color("8a2a34"), 0, 0, 18).at()
+		tiles.boat = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 130), {"tilt": 0.0})
+		tiles.oar = Scenery.alone(self, Kit.show(Kit.Mesher.new().bar(Vector3(-0.5, 0.2, 0), Vector3(0.5, 0.2, 0), 0.026, Color("d8b070")).ball(Vector3(-0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).ball(Vector3(0.56, 0.2, 0), Vector3(0.14, 0.07, 0.03), Color("e8c88a")).done()), Vector2(130, 70), {"tilt": 0.0})
+
 	func _draw() -> void:
 		frame(row[0], "%s %s: paddle   %s: leave" % [Controls.key("left"), Controls.key("right"), Controls.key("back")])
 		var r := Rect2(area.position + Vector2(24, 60), Vector2(832, 426))
 		var real := clampf(at.y / 900.0, 0.0, 1.0) # how far he's stopped seeing the floor
-		draw_rect(r, Color("b0844e").lerp(Color("4a6a3a"), real))
-		for i in 14: # boards, and then grass
-			var y := r.position.y + fposmod(at.y + i * 32.0, 448.0) - 11.0
-			if y > r.position.y and y < r.end.y: draw_line(Vector2(r.position.x, y), Vector2(r.end.x, y), Color(0, 0, 0, 0.13 * (1.0 - real * 0.7)), 2.0)
+		if tiles.is_empty(): _tiles()
+		for i in 2: # boards, and then grass
+			var foot := r.position + Vector2(416, fposmod(at.y, 448.0) + (i - 1) * 448.0 + 438.0)
+			if real < 1.0: tiles.floor.stand(self, foot, r)
+			if real > 0.0: tiles.grass.stand(self, foot, r, Color(1, 1, 1, minf(real, 0.999)))
 		var l := PackedVector2Array()
 		var rr := PackedVector2Array()
 		for i in 28:
@@ -255,7 +290,11 @@ class River extends Mini:
 		var back := rr.duplicate()
 		back.reverse()
 		water.append_array(back)
-		draw_colored_polygon(water, Color("a87c48").lerp(Color("3a7a9a"), real))
+		var uvs := PackedVector2Array()
+		for q in water: uvs.append(Vector2(q.x - r.position.x, q.y - r.position.y - at.y) / 416.0)
+		tiles.water.show(self, Vector2(-9000, 0)) # or there's no picture of it
+		texture_repeat = CanvasItem.TEXTURE_REPEAT_MIRROR
+		draw_polygon(water, PackedColorArray([Color("d8a468").lerp(Color.WHITE, real)]), uvs, tiles.water.view.get_meta("pic"))
 		for i in 26: # what's moving in it
 			var y := floorf(at.y / 426.0) * 426.0 - 100.0 + fposmod(i * 97.0 + t * float(row[4]) * 0.4, 852.0)
 			var x := mid(y) + sin(i * 12.9) * half(y) * 0.8
@@ -266,18 +305,17 @@ class River extends Mini:
 			var q := _see(f[0])
 			if f[1] or not r.grow(-16).has_point(q): continue
 			q.y += sin(t * 2.0 + f[0].y) * 3.0
-			draw_circle(q, 11, Color("ff9a3a"))
-			draw_colored_polygon(PackedVector2Array([q + Vector2(8, 0), q + Vector2(21, -9), q + Vector2(21, 9)]), Color("ff9a3a"))
-			draw_circle(q + Vector2(-5, -3), 2.5, Color("26282e"))
+			tiles.fish.stand(self, q + Vector2(6, 27))
 		for q: Array in rocks:
 			var c := _see(q[0])
 			if not r.grow(-q[1]).has_point(c): continue
-			draw_circle(c + Vector2(2, 4), q[1], Color(0, 0, 0, 0.25))
-			draw_circle(c, q[1], Color("7a7e84"))
-			draw_circle(c + Vector2(-4, -5), q[1] * 0.55, Color("9aa0a6"))
+			draw_circle(c + Vector2(2, 5), q[1] * 1.05, Color(0.8, 0.95, 1.0, 0.35))
+			draw_set_transform(c, q[0].x, Vector2.ONE * q[1] / 45.0)
+			tiles.rock.stand(self, Vector2(0, 55))
+			draw_set_transform(Vector2.ZERO)
 		var end_ := _see(Vector2(0, row[1])).y
 		if end_ > r.position.y: # the shore, or the falls
-			draw_rect(Rect2(r.position.x, r.position.y, r.size.x, minf(end_ - r.position.y, r.size.y)), Color("dff0f8") if int(o.get("river", 0)) == 2 else Color("d8c48a"))
+			tiles.end.stand(self, Vector2(r.position.x + 416, end_ - 10.0 + 20.0), r)
 		_boat(_see(at))
 		if line_t > 0.0 and line != "": shout(Vector2(r.get_center().x, r.position.y + 40), line, 25, Color.WHITE, Kit.bold)
 		var fw := area.position + Vector2(44, 88)
@@ -287,14 +325,8 @@ class River extends Mini:
 
 	func _boat(c: Vector2) -> void:
 		draw_set_transform(c, a + sin(t * 40.0) * 0.05 * sore)
-		var hull := PackedVector2Array([Vector2(0, -44), Vector2(12, -24), Vector2(15, 4), Vector2(11, 30), Vector2(0, 38), Vector2(-11, 30), Vector2(-15, 4), Vector2(-12, -24)])
-		draw_colored_polygon(hull, Color("c8483a"))
-		draw_polyline(hull + PackedVector2Array([hull[0]]), Color("6a2420"), 3.0)
-		draw_circle(Vector2(0, 6), 12, Color("4a4654")) # the fedora
-		draw_circle(Vector2(0, 6), 7, Color("5e5a6a"))
+		tiles.boat.stand(self, Vector2(0, 55))
 		var dip: float = stroke[0] - stroke[1]
-		var up := Vector2(-40, 2 - dip * 14)
-		var dn := Vector2(40, 2 + dip * 14)
-		draw_line(up, dn, Color("d8b070"), 4.0)
-		for p: Array in [[up, stroke[0]], [dn, stroke[1]]]: draw_circle(p[0], 8.0 + p[1] * 3.0, Color("e8c88a"))
+		draw_set_transform_matrix(Transform2D(a + sin(t * 40.0) * 0.05 * sore, c) * Transform2D(-dip * 0.34, Vector2(0, 2)))
+		tiles.oar.stand(self, Vector2(0, 25))
 		draw_set_transform(Vector2.ZERO)

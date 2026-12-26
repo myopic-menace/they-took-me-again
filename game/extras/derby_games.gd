@@ -79,9 +79,6 @@ static func hill(which: int, short := 1.0) -> Dictionary:
 static func cart(on: CanvasItem, at: Vector2, c: Dictionary, q := {}, big := 1.7) -> void:
 	on.draw_set_transform(at, q.get("turn", 0.0), Vector2(big, big))
 	var wheels: String = c.get("wheels", "pram")
-	var small := wheels in ["skates", "office"]
-	for z: float in [-1.0, 1.0]:
-		on.draw_rect(Rect2(z * 31 - 6, -12 if small else -22, 12, 14 if small else 24), Color("1c1a1c")); on.draw_rect(Rect2(z * 31 - 2, -9 if small else -17, 4, 8 if small else 14), {"skates": Color("c8483a"), "mower": Color("e8c040"), "office": Color("5a6a7a")}.get(wheels, Color("a8b0b8")))
 	if q.get("feet", false):
 		for z: float in [-1.0, 1.0]:
 			on.draw_line(Vector2(z * 26, -24), Vector2(z * 48, 0), Color("ecc4aa"), 8)
@@ -92,22 +89,41 @@ static func cart(on: CanvasItem, at: Vector2, c: Dictionary, q := {}, big := 1.7
 	var x := -13.0 if q.get("two", false) else 0.0
 	if not q.get("empty", false):
 		Dolls.bust(on, "Norb", Vector2(x, -75 + low), 14.0, {"turn": 180.0, "bend": Vector3(0, 0, clampf(float(q.get("lean", 0.0)) * 0.03, -0.3, 0.3)), "clip": Rect2(-80, -140, 160, 104)})
-	match c.get("tub", "tub"):
-		"trolley":
-			on.draw_rect(Rect2(-32, -48, 64, 32), Color(0.7, 0.75, 0.8, 0.35)); on.draw_rect(Rect2(-34, -52, 68, 6), Color("d8483a"))
-			for i in 7: on.draw_line(Vector2(-32 + i * 10.6, -48), Vector2(-32 + i * 10.6, -16), Color("c8d0d8"), 2)
-			for i in 4: on.draw_line(Vector2(-32, -48 + i * 10.6), Vector2(32, -48 + i * 10.6), Color("c8d0d8"), 2)
-		"couch": on.draw_rect(Rect2(-40, -46, 80, 32), Color("8a6a4a")); on.draw_rect(Rect2(-46, -40, 14, 28), Color("7a5a3c")); on.draw_rect(Rect2(32, -40, 14, 28), Color("7a5a3c")); on.draw_line(Vector2(0, -44), Vector2(0, -16), Color("7a5a3c"), 3)
-		"cabinet": on.draw_rect(Rect2(-32, -48, 64, 36), Color("8a929a")); on.draw_rect(Rect2(-28, -44, 56, 28), Color("a0a8b0")); on.draw_rect(Rect2(-10, -36, 20, 5), Color("4a5058")); on.draw_rect(Rect2(-9, -28, 18, 8), Color("f4ecd8"))
-		"trilby": on.draw_rect(Rect2(-56, -20, 112, 8), Color("16161a")); on.draw_colored_polygon(PackedVector2Array([Vector2(-36, -20), Vector2(-30, -50), Vector2(30, -50), Vector2(36, -20)]), Color("2c2c36")); on.draw_rect(Rect2(-35, -28, 70, 8), Color("6a2f36"))
-		"13": on.draw_colored_polygon(PackedVector2Array([Vector2(-36, -46), Vector2(36, -46), Vector2(30, -12), Vector2(-30, -12)]), Color("4a7a5a")); on.draw_circle(Vector2(0, -29), 14, Color("f4ecd8")); on.draw_string(Kit.title, Vector2(-10, -22), "13", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2a2628"))
-		_: on.draw_colored_polygon(PackedVector2Array([Vector2(-38, -46), Vector2(38, -46), Vector2(28, -12), Vector2(-28, -12)]), Color("f0f0ec")); on.draw_rect(Rect2(-41, -49, 82, 7), Color("ffffff")); on.draw_rect(Rect2(-5, -40, 10, 12), Color("c8b060"))
-	match c.get("nose", ""): # it's on the front, so it sticks up
-		"duck": on.draw_circle(Vector2(27, -57), 8, Color("ffd84a")); on.draw_circle(Vector2(30, -68), 5.5, Color("ffd84a"))
-		"pillow": on.draw_rect(Rect2(16, -60, 26, 14), Color("dce4f0"))
-		"plunger": on.draw_line(Vector2(28, -48), Vector2(30, -84), Color("c89a5a"), 4); on.draw_circle(Vector2(30, -86), 8, Color("b83a2a"))
-		"horn": on.draw_colored_polygon(PackedVector2Array([Vector2(20, -52), Vector2(24, -52), Vector2(40, -72), Vector2(14, -72)]), Color("e8e4dc"))
+	var key := "cart_%s_%s_%s" % [c.get("tub", "tub"), wheels, c.get("nose", "")]
+	if not on.has_meta(key): on.set_meta(key, Scenery.alone(on, _cart(c.get("tub", "tub"), wheels, c.get("nose", "")), Vector2(160, 140), {"tilt": 14.0}))
+	(on.get_meta(key) as Scenery).stand(on, Vector2(0, 3))
 	on.draw_set_transform(Vector2.ZERO)
+
+
+## From behind, which is how he's seen.
+static func _cart(tub: String, wheels: String, nose: String) -> Node3D:
+	var b := Kit.Mesher.new()
+	var u := 1.0 / 75.0
+	var small := wheels in ["skates", "office"]
+	var r := 0.1 if small else 0.18
+	var hub: Color = {"skates": Color("c8483a"), "mower": Color("e8c040"), "office": Color("5a6a7a")}.get(wheels, Color("a8b0b8"))
+	for x: float in [-0.42, 0.42]: for z: float in [-0.34, 0.2]: b.at(Vector3(x, r, z), Vector3(0, 0, 90)).cyl(Vector3(0, -0.07, 0), r, r, 0.14, Color("1c1a1c"), 0, 0, 16).cyl(Vector3(0, -0.08, 0), r * 0.5, r * 0.5, 0.16, hub, 0, 0, 12).at()
+	b.bar(Vector3(-0.42, r, 0.2), Vector3(0.42, r, 0.2), 0.025, Color("8a929a"))
+	match tub:
+		"trolley":
+			for x in 8: b.bar(Vector3(-0.42 + x * 0.12, 0.64, 0.36), Vector3(-0.38 + x * 0.108, 0.24, 0.3), 0.014, Color("d8e0e8"))
+			for y in 4: b.bar(Vector3(-0.42 + y * 0.012, 0.62 - y * 0.12, 0.36 - y * 0.02), Vector3(0.42 - y * 0.012, 0.62 - y * 0.12, 0.36 - y * 0.02), 0.014, Color("d8e0e8"))
+			for x: float in [-0.42, 0.42]: for y in 4: b.bar(Vector3(x, 0.62 - y * 0.12, 0.36), Vector3(x, 0.62 - y * 0.12, -0.5), 0.014, Color("d8e0e8"))
+			b.box(Vector3(0, 0.24, -0.08), Vector3(0.78, 0.03, 0.8), Color("a8b0b8")).bar(Vector3(-0.46, 0.67, 0.4), Vector3(0.46, 0.67, 0.4), 0.045, Color("d8483a"))
+		"couch": b.soft(Vector3(0, 0.4, 0.2), Vector3(1.06, 0.46, 0.22), 0.09, Color("8a6a4a"), 15).soft(Vector3(0, 0.3, -0.1), Vector3(1.0, 0.24, 0.6), 0.06, Color("9a7a58"), 15).soft(Vector3(-0.54, 0.36, 0), Vector3(0.2, 0.4, 0.7), 0.08, Color("7a5a3c"), 15).soft(Vector3(0.54, 0.36, 0), Vector3(0.2, 0.4, 0.7), 0.08, Color("7a5a3c"), 15).bar(Vector3(0, 0.6, 0.32), Vector3(0, 0.2, 0.32), 0.012, Color("6a4a30"))
+		"cabinet": b.box(Vector3(0, 0.4, 0), Vector3(0.86, 0.5, 0.7), Color("8a929a")).box(Vector3(0, 0.4, 0.36), Vector3(0.75, 0.38, 0.03), Color("a0a8b0")).box(Vector3(0, 0.46, 0.39), Vector3(0.27, 0.06, 0.05), Color("4a5058")).box(Vector3(0, 0.33, 0.38), Vector3(0.24, 0.1, 0.02), Color("f4ecd8"))
+		"trilby": b.cyl(Vector3(0, 0.2, 0), 0.74, 0.76, 0.07, Color("16161a"), 15, 0, 28).cyl(Vector3(0, 0.26, 0), 0.48, 0.4, 0.42, Color("2c2c36"), 15, 0, 26).cyl(Vector3(0, 0.27, 0), 0.49, 0.475, 0.11, Color("6a2f36"), 0, 0, 26)
+		"13": b.bar(Vector3(0, 0.18, 0), Vector3(0, 0.62, 0), 0.4, Color("4a7a5a"), 0, 0, 24, 0.48).at(Vector3(0, 0.4, 0.42), Vector3(82, 0, 0)).cyl(Vector3.ZERO, 0.19, 0.19, 0.05, Color("f4ecd8"), 0, 0, 20).at()
+		_: b.bar(Vector3(0, 0.18, 0), Vector3(0, 0.6, 0), 0.38, Color("f0f0ec"), 0, 0, 26, 0.5).cyl(Vector3(0, 0.59, 0), 0.54, 0.54, 0.08, Color("ffffff"), 0, 0.05, 26).box(Vector3(0, 0.44, 0.45), Vector3(0.13, 0.15, 0.05), Color("c8b060"))
+	match nose: # it's on the front, so it sticks up
+		"duck": b.ball(Vector3(0.36, 0.76, -0.1), Vector3(0.13, 0.1, 0.13), Color("ffd84a")).ball(Vector3(0.4, 0.92, -0.12), Vector3.ONE * 0.08, Color("ffd84a"))
+		"pillow": b.soft(Vector3(0.38, 0.72, -0.1), Vector3(0.38, 0.2, 0.26), 0.08, Color("dce4f0"), 15)
+		"plunger": b.bar(Vector3(0.37, 0.6, -0.1), Vector3(0.4, 1.12, -0.1), 0.03, Color("c89a5a"), 1).cyl(Vector3(0.4, 1.1, -0.1), 0.07, 0.12, 0.1, Color("b83a2a"), 0, 0, 16)
+		"horn": b.bar(Vector3(0.3, 0.66, -0.1), Vector3(0.36, 0.96, -0.1), 0.03, Color("e8e4dc"), 0, 0, 14, 0.18)
+	var all := Node3D.new()
+	all.add_child(Kit.show(b.done()))
+	if tub == "13": all.add_child(Kit.label(Transform3D(Basis.IDENTITY, Vector3(0, 0.4, 0.5)), "13", 0.24, Color("2a2628")))
+	return all
 
 
 # ================================================================ the race
@@ -546,6 +562,8 @@ class Bench extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var shed: Scenery
+
 	func _draw() -> void:
 		frame("THE BENCH", "%s to choose, %s when it's right. Fast ones slide. Steady ones don't." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
@@ -563,7 +581,15 @@ class Bench extends Mini:
 		draw_rect(g, Color("2a7a4a") if row == 3 else Color("28422f")); draw_rect(g, UI.AMBER if row == 3 else UI.LINE, false, 4 if row == 3 else 1)
 		middle(g.get_center() + Vector2(0, 10), "THAT'S THE ONE", 28, Color.WHITE, Kit.bold)
 		var p := Rect2(a + Vector2(510, 74), Vector2(350, 352))
-		draw_rect(p, Color("4a4a52")); draw_rect(Rect2(p.position, Vector2(350, 150)), Color("6a7a8a"))
+		if shed == null:
+			shed = Scenery.new(self, p.size, 176, {"tilt": 20.0})
+			shed.wall(Color("8a7a64"), 1, Color("5a4a3a")).ground(Color("6a6a70"), 13)
+			shed.panel(Rect2(24, 20, 120, 78), Color("b8925e"), 0, 0.05).panel(Rect2(220, 20, 104, 74), Color("e8e0d0"), 0, 0.05).panel(Rect2(227, 27, 90, 60), Color("a8d0e8"), 0, 0.07, 0.3).panel(Rect2(270, 27, 4, 60), Color("e8e0d0"), 0, 0.09)
+			for i in 5: shed.m.bar(shed.wall_at(40 + i * 22, 32, 0.1), shed.wall_at(40 + i * 22, 62 + (i % 3) * 10, 0.1), 0.03, [Color("c84a3a"), Color("8a9298"), Color("d8a83a"), Color("5a7a9a")][i % 4])
+			shed.prop("bin", 34, 196, {}, 0.0, 0.8)
+			for i in 3: shed.m.at(shed.floor_at(312, 190) + Vector3(0, 0.1 + i * 0.17, 0), Vector3.ZERO).cyl(Vector3.ZERO, 0.32, 0.32, 0.15, Color("2a2a2e"), 0, 0, 20).at()
+		shed.show(self, p.position)
+		draw_rect(Rect2(p.position + Vector2(0, 240), Vector2(350, 112)), Color(0.05, 0.05, 0.06, 0.75))
 		DerbyGames.cart(self, p.position + Vector2(175, 218), c, {}, 1.75)
 		var s := DerbyGames.stats(c)
 		for i in 3:

@@ -588,34 +588,44 @@ class Wash extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	var wall_: Scenery
+	var lit: Scenery
+	var dark: Scenery
+	var gun: Scenery
+
+	func _wall() -> void:
+		wall_ = Scenery.new(self, Vector2(W, H) * PX, H * PX, {"tilt": 0.0})
+		wall_.m.box(wall_.wall_at(W * PX / 2.0, H * PX / 2.0, -0.05), Vector3(11.6, 5.6, 0.1), Color("b89a80"), 2)
+		for i in 2:
+			var b := Kit.Mesher.new().box(Vector3(0, 0.64, 0), Vector3(1.387, 1.28, 0.1), Color("e8e0d0")).box(Vector3(0, 0.64, 0.02), Vector3(1.2, 1.09, 0.1), Color("ffd890") if i == 0 else Color("a8c8e8"), 0, 0.4 if i == 0 else 0.1)
+			for x: float in [-1.0, 1.0]: for k in 3: b.bar(Vector3(x * (0.54 - k * 0.11), 1.16, 0.1), Vector3(x * (0.56 - k * 0.03), 0.14, 0.1), 0.07, Color("c86a6a").lightened(k * 0.05), 15)
+			b.box(Vector3(0, 0.02, 0.12), Vector3(1.5, 0.08, 0.24), Color("d8d0c0"))
+			var one_ := Scenery.alone(self, Kit.show(b.done()), Vector2(150, 120), {"tilt": 0.0})
+			if i == 0: lit = one_
+			else: dark = one_
+		gun = Scenery.alone(self, Kit.show(Kit.Mesher.new().at(Vector3(0, 0.45, 0), Vector3.ZERO).bar(Vector3(0, -0.1, 0), Vector3(0, 0.42, 0), 0.1, Color("e8c040")).bar(Vector3(0, 0.42, 0), Vector3(0, 0.7, 0), 0.05, Color("3a3a40")).ball(Vector3(0.08, 0.16, 0.08), Vector3(0.19, 0.16, 0.16), Color("ecc4aa")).bar(Vector3(0.14, 0.08, 0), Vector3(0.44, -0.5, 0), 0.17, Color("2b2a30"), 15, 0, 10, 0.2).done()), Vector2(130, 100), {"tilt": 0.0})
+
 	func _draw() -> void:
 		frame("A WALL", "%s: where          hold %s: SPRAY" % [Controls.key("move"), Controls.key("use")])
 		var p := area.position + Vector2(16, 60)
 		var r := Rect2(p, Vector2(W, H) * PX)
-		draw_rect(r, Color("b89a80"))
-		for y in 20: # bricks
-			draw_line(p + Vector2(0, y * 20), p + Vector2(848, y * 20), Color(0.35, 0.22, 0.16, 0.35), 2.0)
-			for x in 18: draw_line(p + Vector2(x * 48 + (y % 2) * 24, y * 20), p + Vector2(x * 48 + (y % 2) * 24, y * 20 + 20), Color(0.35, 0.22, 0.16, 0.35), 2.0)
+		if wall_ == null: _wall()
+		wall_.show(self, p)
 		draw_set_transform(p)
 		OddWalls.draw(self, o.wall)
 		draw_set_transform(Vector2.ZERO)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		draw_texture_rect(tex, r, false)
 		var h := Rect2(p + home.position * PX, home.size * PX) # it's lit, it's got curtains, and somebody's in
-		draw_rect(h, Color("e8e0d0"))
-		draw_rect(h.grow(-7), Color("ffd890") if wet <= 0.0 else Color("a8c8e8"))
-		for s: float in [0.0, 1.0]: draw_colored_polygon(PackedVector2Array([h.position + Vector2(7 if s == 0.0 else h.size.x - 7, 7), h.position + Vector2(34 if s == 0.0 else h.size.x - 34, 7), h.position + Vector2(10 if s == 0.0 else h.size.x - 10, h.size.y - 7)]), Color("c86a6a"))
-		if wet > 0.0:
-			draw_circle(h.get_center() + Vector2(0, 12), 17, Color("e8b898"))
-			for s: float in [-6.0, 6.0]: draw_circle(h.get_center() + Vector2(s, 8), 2.5, Color("2a2020"))
-			draw_arc(h.get_center() + Vector2(0, 22), 6, PI, TAU, 10, Color("2a2020"), 2.5)
+		(lit if wet <= 0.0 else dark).stand(self, Vector2(h.get_center().x, h.end.y + 10))
+		if wet > 0.0: Dolls.bust(self, {"dot": "Dot", "wanda": "Wanda", "quill": "Ms. Quill", "dale": "Dale", "carl": "Carl", "gary": "Gary", "gus": "Gus", "mom": "Mom"}.get(o.wall, "Dot"), h.get_center() + Vector2(0, 8), 17.0, {"lids": 0.4, "gape": 0.9, "clip": h.grow(-7)})
 		for d: Array in drops: draw_circle(p + d[0], 2.6, Color(0.85, 0.95, 1.0, 0.8))
 		var c := p + at * PX
 		if not ended:
-			var from := p + Vector2(clampf(at.x * PX * 0.6 + 170, 60, 790), 412)
-			if on and tank > 0.0: for i in 5: draw_line(from, c + Vector2((i - 2) * 11, sin(t * 40.0 + i) * 6), Color(0.85, 0.95, 1.0, 0.35), 3.0)
+			var from := p + Vector2(clampf(at.x * PX * 0.6 + 170, 60, 790), 356)
+			if on and tank > 0.0: for i in 5: draw_line(from + from.direction_to(c) * 24.0, c + Vector2((i - 2) * 11, sin(t * 40.0 + i) * 6), Color(0.85, 0.95, 1.0, 0.35), 3.0)
 			draw_arc(c, R * PX, 0, TAU, 28, Color(1, 1, 1, 0.75 if on else 0.4), 2.0)
-			draw_line(from + Vector2(0, 14), from, Color("e8c040"), 11.0)
+			gun.turned(self, from, (c - from).angle() + PI / 2.0, Vector2(0, 60), r)
 		text(area.position + Vector2(300, 38), "Clean: %d%%" % mini(100, int(gone / all * 100.0 + 0.5)), 21, UI.TEXT)
 		text(area.position + Vector2(470, 38), "WATER", 18, UI.DIM)
 		bar(area.position + Vector2(536, 24), 320.0, tank, Color("6ab8e8") if tank > 0.25 else UI.AMBER)

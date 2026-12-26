@@ -164,19 +164,41 @@ class Line extends Mini:
 				back("She's put me back one. That's fair.")
 				away()
 
+	var hall: Scenery
+	var was := -1.0
+
+	func _hall() -> void: # all of it, however long the line is. He goes by it to the left
+		hall = Scenery.new(self, Vector2(876, 410), 274, {"sky": Looker.sky(Color("a8c8dc"))})
+		var long := (from + 2) * 74.0 + 900.0
+		var mid := 876.0 - long / 2.0
+		hall.m.box(hall.floor_at(mid, 274) + Vector3(0, 1.7, -0.3), Vector3(long / 75.0, 3.4, 0.6), Color("a8b4bc"), 13).box(hall.floor_at(mid, 274) + Vector3(0, 3.42, -0.25), Vector3(long / 75.0, 0.16, 0.8), Looker.ground(Color("5a6874"), 0.9))
+		hall.m.box(hall.floor_at(mid, 330) + Vector3(0, -0.04, 0), Vector3(long / 75.0, 0.1, 12), Looker.ground(Color("a09c92"), 0.5), 13)
+		for i in int(long / 150.0):
+			var x := 800.0 - i * 150.0
+			if x < 520.0 and x > 330.0: continue
+			hall.m.box(hall.wall_at(x, 150, 0.02), Vector3(1.2, 1.3, 0.06), Color("e8e4da")).box(hall.wall_at(x, 150, 0.04), Vector3(1.08, 1.18, 0.06), [Color("4a6a8a"), Color("7a4a8a"), Color("4a6a8a"), Color("a85a3a")][i % 4], 0, 0.05)
+			if i % 4 == 1: hall.m.ball(hall.wall_at(x, 150, 0.08), Vector3(0.3, 0.38, 0.04), Color("8ad8a0")).ball(hall.wall_at(x - 9, 147, 0.12), Vector3(0.08, 0.12, 0.03), Color("16161a")).ball(hall.wall_at(x + 9, 147, 0.12), Vector3(0.08, 0.12, 0.03), Color("16161a"))
+			elif i % 4 == 3: hall.m.bar(hall.wall_at(x - 20, 180, 0.1), hall.wall_at(x + 12, 126, 0.1), 0.09, Color("e8e4da"), 0, 0, 9, 0.02).ball(hall.wall_at(x + 24, 122, 0.08), Vector3(0.09, 0.09, 0.03), Color("ffe08a"), 0, 0.5)
+			else: hall.m.box(hall.wall_at(x, 150, 0.07), Vector3(0.05, 1.18, 0.04), Color("e8e4da"))
+		for i in int(long / 148.0) + 1: # and the rope
+			var x := 860.0 - i * 148.0
+			hall.m.cyl(hall.floor_at(x, 300), 0.14, 0.14, 0.05, Color("c8a040")).bar(hall.floor_at(x, 300), hall.floor_at(x, 300) + Vector3(0, 0.86, 0), 0.03, Color("c8a040")).ball(hall.floor_at(x, 300) + Vector3(0, 0.9, 0), Vector3.ONE * 0.06, Color("c8a040"))
+			for k in 6:
+				var u := k / 6.0
+				var v := (k + 1) / 6.0
+				hall.m.bar(hall.floor_at(x - 148.0 * u, 300) + Vector3(0, 0.82 - sin(u * PI) * 0.24, 0), hall.floor_at(x - 148.0 * v, 300) + Vector3(0, 0.82 - sin(v * PI) * 0.24, 0), 0.035, Color("a83a42"))
+		hall.panel(Rect2(366, 58, 162, 216), Color("3a2a4a"), 0, 0.12).panel(Rect2(378, 70, 138, 204), Color("ffe8a8"), 0, 0.16, 0.7).panel(Rect2(442, 70, 8, 204), Color("3a2a4a"), 0, 0.2)
+		hall.panel(Rect2(356, 24, 182, 32), Color("7a4a9a"), 0, 0.3)
+
 	func _draw() -> void:
 		frame("THE LINE", "%s right: step up, when there's room.   %s: send line cutters back. Yellow lanyards work here." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 60), Vector2(876, 260)), Color("8aa0b0"))
-		draw_rect(Rect2(a + Vector2(2, 60), Vector2(876, 150)), Color("a8b8c0"))
-		draw_rect(Rect2(a + Vector2(2, 320), Vector2(876, 150)), Color("6f6e6a"))
-		for i in 9: # the side of the building, going by
-			var x := fmod(i * 120.0 + (place + gap) * 40.0, 1080.0) - 110.0
-			if x > -10 and x < 780: draw_rect(Rect2(a + Vector2(x + 10, 96), Vector2(64, 96)), Color("5f7484"))
-		if place < 7: # the doors, at last
-			var x := 372.0 + (place + gap) * 74.0
-			if x < 800: draw_rect(Rect2(a + Vector2(x, 84), Vector2(minf(150, 872 - x), 236)), Color("3a2a4a")); draw_rect(Rect2(a + Vector2(x + 10, 96), Vector2(minf(130, 862 - x), 224)), Color("ffe8a8"))
-		draw_line(a + Vector2(2, 334), a + Vector2(878, 334), Color("a83a42"), 5)
+		if hall == null: _hall()
+		var on := (place + gap) * 74.0 # how far along the side of the building he's got
+		if absf(on - was) > 0.2:
+			was = on
+			hall.near(Vector2(438.0 - on, 205.0), 1.0)
+		hall.show(self, a + Vector2(2, 60))
 		var me := a + Vector2(300, 440)
 		for i in range(5, 0, -1): # the ones behind
 			var q := me - Vector2(i * 74, 0)
@@ -628,13 +650,47 @@ class Aisle extends Mini:
 
 	func _y(r: float) -> float: return 462.0 - r * 43.0
 
+	var floor_: Scenery
+	var bits := {}
+
+	func tray_(n: int) -> Scenery:
+		var key := "tray %d" % n
+		if not bits.has(key):
+			var b := Kit.Mesher.new().soft(Vector3(0, 0.08, 0), Vector3(0.96, 0.16, 0.5), 0.05, Color("e8e0d0")).ball(Vector3(0.24, 0.17, 0.06), Vector3(0.17, 0.07, 0.15), Color("f0a030"), 0, 0.1)
+			for i in n: b.at(Vector3(-0.36 + i * 0.16, 0.28, (i % 2) * 0.12), Vector3(74, 0, i * 25 - 40)).cyl(Vector3(0, -0.02, 0), 0.22, 0.22, 0.045, Color("ffc03a"), 12, 0.05, 3).at()
+			bits[key] = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 70), {"tilt": 24.0})
+		return bits[key]
+
+	func _floor() -> void: # it goes up from the counter, to where he's sitting
+		floor_ = Scenery.new(self, Vector2(876, 434), 0, {"tilt": 60.0, "dim": 0.85})
+		var s_ := sin(deg_to_rad(60.0))
+		for r in ROWS + 2:
+			var c := Color("7a5a8c") if r == 0 or r == 5 or r == ROWS + 1 else Color("6a6a74") if r % 2 else Color("60606a")
+			floor_.m.box(floor_.floor_at(438, _y(r) - 5.5 - 44) + Vector3(0, -0.02, 0), Vector3(12, 0.06, 43.0 / 75.0 / s_), c, 4 if r in [0, 5, ROWS + 1] else 13)
+		for r in [2, 4, 7]: for i in 12: floor_.m.box(floor_.floor_at(40 + i * 74, _y(r) + 16 - 44) + Vector3(0, 0.015, 0), Vector3(0.4, 0.01, 0.05), Color("d8c060"))
+		for i in 9: # the seats
+			var at := floor_.floor_at(50 + i * 98, _y(ROWS + 1) - 8 - 44)
+			var c := Color("a89ac0") if i != 4 else UI.GREEN.darkened(0.3)
+			floor_.m.soft(at + Vector3(0, 0.12, 0.06), Vector3(0.8, 0.2, 0.4), 0.05, c, 15).soft(at + Vector3(0, 0.3, -0.2), Vector3(0.8, 0.5, 0.12), 0.05, c, 15)
+		for x: float in [160.0, 720.0]:
+			floor_.m.box(floor_.floor_at(x, _y(0) - 6 - 44) + Vector3(0, 0.2, 0), Vector3(3.0, 0.4, 0.44), Color("b8402e"), 1).box(floor_.floor_at(x, _y(0) - 6 - 44) + Vector3(0, 0.42, 0), Vector3(3.1, 0.05, 0.52), Color("e8e0d0"))
+			for i in 4: floor_.m.soft(floor_.floor_at(x + 30 + (i - 1) * 34, _y(0) - 6 - 44) + Vector3(0, 0.5, 0), Vector3(0.3, 0.1, 0.24), 0.03, Color("ffc03a"))
+		var b := Kit.Mesher.new().soft(Vector3(0, 0.34, 0), Vector3(0.66, 0.24, 0.4), 0.06, Color("3a6a9a"), 15)
+		for i in 6: b.bar(Vector3(cos(i * 0.42) * 0.3, 0.42 + sin(i * 0.42) * 0.3, 0), Vector3(cos((i + 1) * 0.42) * 0.3, 0.42 + sin((i + 1) * 0.42) * 0.3, 0), 0.17, Color("4a7aac"), 15)
+		for x: float in [-0.24, 0.24]: b.at(Vector3(x, 0.09, 0.18), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.09, 0.09, 0.05, Color("1c1c20"), 0, 0, 12).at()
+		bits.pram = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 80), {"tilt": 20.0})
+		var g := Color("5a9a4a")
+		b = Kit.Mesher.new().ball(Vector3(0, 0.36, 0), Vector3(0.36, 0.34, 0.26), g).ball(Vector3(0.2, 0.74, 0), Vector3(0.22, 0.17, 0.18), g).soft(Vector3(0.38, 0.7, 0), Vector3(0.24, 0.16, 0.24), 0.05, g).bar(Vector3(0.06, 0.5, 0), Vector3(0.16, 0.72, 0), 0.17, g).bar(Vector3(-0.2, 0.34, 0), Vector3(-0.72, 0.12, 0), 0.22, g, 0, 0, 10, 0.03).ball(Vector3(0.02, 0.32, 0.12), Vector3(0.24, 0.26, 0.18), Color("c8d88a"))
+		for x: float in [-0.12, 0.14]: b.bar(Vector3(x, 0.2, 0.08), Vector3(x + 0.03, 0.02, 0.1), 0.08, g).ball(Vector3(x + 0.08, 0.03, 0.12), Vector3(0.11, 0.05, 0.08), g)
+		b.ball(Vector3(0.24, 0.82, 0.16), Vector3.ONE * 0.05, Color.WHITE).ball(Vector3(0.26, 0.82, 0.2), Vector3.ONE * 0.026, Color.BLACK).bar(Vector3(0.26, 0.42, 0.16), Vector3(0.4, 0.44, 0.2), 0.04, g)
+		for i in 5: b.at(Vector3(-0.42 + i * 0.13, 0.42 + i * 0.09, 0), Vector3(0, 0, 40 - i * 10)).cyl(Vector3.ZERO, 0.08, 0.0, 0.15, Color("e8b03a"), 0, 0, 4).at()
+		bits.dino = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 90))
+
 	func _draw() -> void:
 		frame("THE AISLE", "%s: get the nachos to your seat. Nobody's going to stop." % Controls.key("move"))
 		var a := area.position
-		for r in ROWS + 2:
-			var c := Color("6a4a7a") if r == 0 or r == 5 or r == ROWS + 1 else Color("5a5a62") if r % 2 else Color("535359")
-			draw_rect(Rect2(a + Vector2(2, _y(r) - 27), Vector2(876, 43)), c)
-		for i in 9: draw_rect(Rect2(a + Vector2(20 + i * 98, _y(ROWS + 1) - 24), Vector2(60, 26)), Color("8a7a9a") if i != 4 else UI.GREEN.darkened(0.3))
+		if floor_ == null: _floor()
+		floor_.show(self, a + Vector2(2, 44))
 		middle(a + Vector2(442, _y(ROWS + 1) - 4), "MINE", 15 if Settings.large else 18, Color("0e2018"), Kit.bold)
 		text(a + Vector2(24, _y(0) + 8), "NACHOS", 22, Color("ffd86a"), Kit.bold)
 		for r in range(ROWS + 1, -1, -1):
@@ -643,8 +699,9 @@ class Aisle extends Mini:
 			if roundi(y) == r and (hurt < 0.1 or fmod(hurt, 0.2) < 0.12):
 				var p := a + Vector2(x, _y(y) + 13)
 				ConGames.norb(self, p, 0.42)
-				draw_rect(Rect2(p + Vector2(-15, -44), Vector2(30, 7)), Color("e8e0d0"))
-				for i in chips: draw_colored_polygon(PackedVector2Array([p + Vector2(-13 + i * 6, -44), p + Vector2(-9 + i * 6, -55), p + Vector2(-5 + i * 6, -44)]), Color("ffc03a"))
+				draw_set_transform(p + Vector2(0, -34), 0.0, Vector2.ONE * 0.44)
+				tray_(chips).stand(self, Vector2.ZERO)
+				draw_set_transform(Vector2.ZERO)
 		for f: Array in falls: draw_circle(a + f[0], 5, Color("ffc03a"))
 		for i in 5: draw_colored_polygon(PackedVector2Array([a + Vector2(690 + i * 32, 44), a + Vector2(702 + i * 32, 20), a + Vector2(714 + i * 32, 44)]), Color("ffc03a") if i < chips else Color("2a2e30"))
 		if said_t > 0.0: ConGames.bubble(self, a + Vector2(420, 40), said, UI.AMBER, 22)
@@ -657,8 +714,7 @@ class Aisle extends Mini:
 				for z: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([p + Vector2(z * 4, -34), p + Vector2(z * 60, -56), p + Vector2(z * 64, -26), p + Vector2(z * 30, -14)]), Color("e8ecff"))
 				ConGames.body(self, p, 0.4, Color("8a5ac0"), SKIN, Color("e8c850"), "", f)
 			"stroller":
-				draw_arc(p + Vector2(0, -24), 20, PI, TAU, 14, Color("3a6a9a"), 9); draw_rect(Rect2(p + Vector2(-25, -26), Vector2(50, 16)), Color("3a6a9a"))
-				for z: float in [-17.0, 17.0]: draw_circle(p + Vector2(z, -4), 6, Color("1c1c20"))
+				bits.pram.stand(self, p + Vector2(0, 2))
 				ConGames.body(self, p - Vector2(f * 34, 0), 0.4, Color("c8963a"), Color("a87250"), Color("2a1e1a"), "", f)
 			"conga":
 				for i in 6: ConGames.body(self, p + Vector2((i - 2.5) * 38, -absf(sin(t * 6.0 + i)) * 6), 0.4, Color(Line.TOPS[i]), Color("e0b090"), Color("5a3a24"), Line.HATS[(i * 3 + 1) % 8] if i % 2 else "horns", f)
@@ -669,8 +725,9 @@ class Aisle extends Mini:
 				ConGames.body(self, p + Vector2(48, 0), 0.42, Color("d85a4a"), SKIN, Color("e86aa0"), "helmet", -1.0)
 				if w.stop < 0.7: draw_circle(p + Vector2(-30, -42), 14 * (0.7 - w.stop) / 0.7 + 3, Color(1, 1, 1, 0.85))
 			"dino":
-				draw_circle(p + Vector2(0, -24), 27, Color("5a9a4a")); draw_circle(p + Vector2(f * 14, -52), 15, Color("5a9a4a")); draw_colored_polygon(PackedVector2Array([p + Vector2(-f * 18, -34), p + Vector2(-f * 52, -8), p + Vector2(-f * 14, -8)]), Color("5a9a4a"))
-				draw_circle(p + Vector2(f * 18, -55), 3.5, Color.BLACK)
+				draw_set_transform(p, sin(t * 9.0) * 0.08, Vector2(f, 1.0))
+				bits.dino.stand(self, Vector2.ZERO)
+				draw_set_transform(Vector2.ZERO)
 
 
 # ================================================================ the quiz
@@ -804,10 +861,27 @@ class Quiz extends Mini:
 
 	func box(i: int) -> Rect2: return Rect2(area.position + Vector2(190, 236 + i * 54), Vector2(500, 47))
 
+	var stage: Scenery
+	var stand_: Scenery
+
+	func _stage() -> void:
+		stage = Scenery.new(self, Vector2(876, 420), 330, {"dim": 0.62})
+		stage.wall(Color("3a2a5a"), 15).ground(Color("6a4a3a"), 1)
+		for i in 30: stage.m.cyl(stage.wall_at(15 + i * 29.2, 340, 0.05), 0.21, 0.21, 5.2, Color("52367a") if i % 2 else Color("462e6a"), 15, 0, 10)
+		stage.panel(Rect2(52, 6, 772, 152), Color("c8a040"), 0, 0.4)
+		for i in 26: for y: float in [12.0, 152.0]: stage.m.ball(stage.wall_at(64 + i * 30, y, 0.46), Vector3.ONE * 0.07, Color("fff0b0"), 0, 1.2 if i % 2 else 0.2)
+		for q: Array in [[230, 210, 0.3], [640, 250, 0.22], [580, 200, 0.16]]: # planets, on strings
+			stage.m.bar(stage.wall_at(q[0], 0, 0.3), stage.wall_at(q[0], q[1], 0.3), 0.01, Color("a8a0b8")).ball(stage.wall_at(q[0], q[1], 0.3), Vector3.ONE * float(q[2]), Color("d8a060") if q[2] > 0.25 else Color("6aa8c8"), 12)
+		var b := Kit.Mesher.new().soft(Vector3(0, 0.42, 0), Vector3(1.24, 0.84, 0.5), 0.05, Color("4a5a9a")).box(Vector3(0, 0.88, 0), Vector3(1.36, 0.08, 0.6), Color("c8a040")).box(Vector3(0, 0.44, 0.26), Vector3(0.94, 0.5, 0.02), Color("2a3468"))
+		b.cyl(Vector3(0, 0.92, 0.1), 0.14, 0.12, 0.08, Color("e8483a"), 0, 0.3)
+		stand_ = Scenery.alone(self, Kit.show(b.done()), Vector2(150, 110))
+
 	func _draw() -> void:
 		frame("THE QUASAR QUIZ", ["%s to buzz in. Before he does." % Controls.key("use"), "%s chooses, %s answers. QUICKLY." % [Controls.key("move"), Controls.key("use")], ""][state])
 		var a := area.position
 		var r := Rect2(a + Vector2(70, 76), Vector2(740, 128))
+		if stage == null: _stage()
+		stage.show(self, a + Vector2(2, 58))
 		draw_rect(r, Color("1c2c6a")); draw_rect(r, Color("ffe08a"), false, 3)
 		draw_multiline_string(Kit.bold, r.position + Vector2(24, 50), q()[1].left(int(shown)) if state == 0 else q()[1], HORIZONTAL_ALIGNMENT_LEFT, 692, 29, 3, Color.WHITE)
 		if q()[0] in o.get("known", []): text(a + Vector2(72, 226), "I read this. It's on one of the exhibits.", 19, UI.GREEN, Kit.hand)
@@ -817,13 +891,14 @@ class Quiz extends Mini:
 			var on := i == pick and state == 1
 			var c := Color(0.54, 1.0, 0.78, 0.2) if on else Color(1, 1, 1, 0.05)
 			if state == 2 and opts[i] == q()[2][0]: c = Color(0.3, 0.8, 0.5, 0.6)
-			draw_rect(b, c); draw_rect(b, UI.GREEN if on else UI.LINE, false, 1.5)
+			draw_rect(b, Color(0.05, 0.05, 0.07, 0.86)); draw_rect(b, c); draw_rect(b, UI.GREEN if on else UI.LINE, false, 1.5)
 			text(b.position + Vector2(18, 32), opts[i], 24, UI.TEXT if not gone.has(i) else Color("4a4a48"), Kit.bold)
 			if gone.has(i): draw_line(b.position + Vector2(14, 24), b.position + Vector2(24 + Kit.bold.get_string_size(opts[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, 24), Color("6a6a66"), 2)
 		if state == 1: bar(a + Vector2(190, 212), 500, clock / ConGames.by(9.0, 6.0), UI.AMBER)
-		if state == 2: middle(a + Vector2(440, 482), said, 23, UI.GREEN if good else RED, Kit.bold)
+		if state == 2 and said != "": shout(a + Vector2(440, 474), said, 23, UI.GREEN if good else RED, Kit.bold)
 		ConGames.norb(self, a + Vector2(96, 470), 1.05)
 		ConGames.body(self, a + Vector2(786, 470), 1.05, Color("3a2f3a"), Color("e4bca4"), Color("3a2a1c"), "fedora", -1.0)
+		for x: float in [96.0, 786.0]: stand_.stand(self, a + Vector2(x, 478))
 		for i in goal:
 			draw_circle(a + Vector2((370 if Settings.large else 330) + i * 20 - goal * 10, 32), 7, UI.GREEN if i < mine else Color("2a2e30"))
 			draw_circle(a + Vector2(790 - i * 20, 32), 7, RED if i < his else Color("2a2e30"))
@@ -1109,18 +1184,32 @@ class Runway extends Mini:
 				return
 			return
 
+	var room: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(876, 420), 196, {"tilt": 26.0, "dim": 0.62})
+		room.wall(Color("3a2a50"), 15).ground(Color("2a2036"), 4)
+		for i in 22: room.m.cyl(room.wall_at(14 + i * 26, 210, 0.05), 0.19, 0.19, 3.2, Color("4a3466") if i % 2 else Color("402c5a"), 15, 0, 10)
+		room.panel(Rect2(170, -4, 220, 200), Color("1a1424"), 0, 0.3).panel(Rect2(180, 6, 200, 190), Color("8a5ac8"), 0, 0.34, 0.25)
+		var a := room.floor_at(278, 196)
+		var deep := 236.0 / 75.0 / sin(deg_to_rad(26.0))
+		room.m.box(a + Vector3(0, 0.12, deep / 2.0), Vector3(2.9, 0.24, deep), Color("8a68ac"), 14)
+		for x: float in [-1.0, 1.0]: for i in 9: room.m.ball(a + Vector3(x * 1.4, 0.28, 0.4 + i * 0.84), Vector3.ONE * 0.085, Color("fff0b0"), 0, 1.4 if (i % 2) else 0.7)
+		room.m.light(a + Vector3(0, 3.2, 3.6), Color("ffe0b0"), 2.6, 5.0)
+		room.m.bar(room.wall_at(0, 14, 1.0), room.wall_at(560, 14, 1.0), 0.05, Color("5a5a66"))
+		for i in 6: room.m.bar(room.wall_at(50 + i * 92, 16, 1.0), room.wall_at(56 + i * 88, 40, 1.2), 0.13, Color("2a2a32"), 0, 0, 12, 0.17)
+
 	func _draw() -> void:
 		frame("THE RUNWAY", "%s: strike the pose as it reaches the line." % Controls.key("move"))
 		var a := area.position
-		draw_rect(Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("241c30"))
+		if room == null: _room()
+		room.show(self, a + Vector2(2, 58))
 		for i in 3: draw_colored_polygon(PackedVector2Array([a + Vector2(180 + i * 60, 58), a + Vector2(200 + i * 60, 58), a + Vector2(330 + sin(t + i * 2.0) * 90, 440), a + Vector2(210 + sin(t + i * 2.0) * 90, 440)]), Color(1.0, 0.85, 0.6, 0.07))
-		draw_colored_polygon(PackedVector2Array([a + Vector2(210, 250), a + Vector2(350, 250), a + Vector2(470, 478), a + Vector2(90, 478)]), Color("7a5a9a"))
 		Costume.dressed(self, a + Vector2(280, 420), 1.55, o.get("pick", [0, 0, 0, 0]), pose, t)
-		for i in 12: # hands in the air, if they like it
-			var x := 30.0 + i * 46.0
-			var up := 34.0 * crowd * (0.6 + 0.4 * sin(t * 7.0 + i * 1.3))
-			draw_circle(a + Vector2(x, 474 - up * 0.4), 17, Color("15101c"))
-			if crowd > 0.5: draw_line(a + Vector2(x + 16, 476), a + Vector2(x + 18, 444 - up), Color("15101c"), 9)
+		for i in 8: # hands in the air, if they like it
+			var at := a + Vector2(30.0 + i * 70.0, 462 - 13.0 * crowd * absf(sin(t * 7.0 + i * 1.3)))
+			var up := {"left": at + Vector2(-34, -54), "right": at + Vector2(34, -54)} if crowd > 0.5 and i % 2 == int(t * 1.5) % 2 else {}
+			Dolls.bust(self, Dolls.stranger(Color(Line.TOPS[i]), [SKIN, Color("a87250"), Color("7a5038")][i % 3], [Color("3a2a1c"), Color("c8a050"), Color("1e1a1c"), Color("a83a3a")][i % 4]), at, 17.0, {"turn": 180.0, "walk": 0.0, "tint": Color(0.5, 0.44, 0.6), "clip": Rect2(a + Vector2(2, 58), Vector2(560, 420))}.merged(up))
 		var o_ := a + Vector2(586, 126)
 		draw_rect(Rect2(a + Vector2(560, 60), Vector2(264, 416)), Color("15111c"))
 		for i in 4: _arrow(o_ + Vector2(i * 70, 0), i, Color("4a4458"), pose == DIRS[i])

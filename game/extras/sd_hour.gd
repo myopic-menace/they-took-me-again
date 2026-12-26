@@ -357,13 +357,30 @@ class Pass extends Mini:
 		elif not e.is_action("g_use") and not e.is_action("g_right"): return
 		get_viewport().set_input_as_handled()
 
+	var room: Scenery
+	var desk: Scenery
+	var chair: Scenery
+
+	func _room() -> void:
+		room = Scenery.new(self, Vector2(832, 346), 190, {"tilt": 16.0})
+		room.wall(Color("c8d0a8"), 0, Color("7a8a5a")).ground(Color("b89468"), 1)
+		room.panel(Rect2(150, 12, 532, 128), Color("6a4a30"), 1, 0.06).panel(Rect2(158, 20, 516, 112), Color("2c4438"), 0, 0.09).panel(Rect2(158, 134, 516, 7), Color("8a6440"), 1, 0.2)
+		for i in 3: room.m.bar(room.wall_at(220 + i * 40, 132, 0.18), room.wall_at(232 + i * 40, 132, 0.18), 0.025, Color("f4f0e8"))
+		for x: float in [74.0, 758.0]:
+			room.panel(Rect2(x - 52, 18, 104, 104), Color("f0ece0"), 0, 0.05).panel(Rect2(x - 45, 25, 90, 90), Color("a8d8f0"), 0, 0.07, 0.4).panel(Rect2(x - 2, 25, 4, 90), Color("f0ece0"), 0, 0.09).panel(Rect2(x - 45, 68, 90, 4), Color("f0ece0"), 0, 0.09)
+		for i in 13: room.m.box(room.wall_at(162 + i * 42, 3, 0.05), Vector3(0.4, 0.16, 0.02), [Color("d85a5a"), Color("e8c04a"), Color("5aa8c8"), Color("7ab86a")][i % 4])
+		var b := Kit.Mesher.new().box(Vector3(0, 0.84, 0), Vector3(1.36, 0.09, 0.62), Color("c89a5a"), 1).box(Vector3(0, 0.7, 0), Vector3(1.2, 0.2, 0.5), Color("8a9298"))
+		for x: float in [-0.56, 0.56]: b.bar(Vector3(x, 0, 0.2), Vector3(x, 0.8, 0.2), 0.03, Color("6a7278")).bar(Vector3(x, 0, -0.2), Vector3(x, 0.8, -0.2), 0.03, Color("6a7278"))
+		desk = Scenery.alone(self, Kit.show(b.done()), Vector2(140, 100), {"tilt": 16.0})
+		b = Kit.Mesher.new().soft(Vector3(0, 0.62, 0), Vector3(0.94, 0.34, 0.08), 0.04, Color("4a7a9a")).box(Vector3(0, 0.3, -0.24), Vector3(0.84, 0.07, 0.5), Color("4a7a9a"))
+		for x: float in [-0.36, 0.36]: b.bar(Vector3(x, 0, 0.02), Vector3(x, 0.72, 0), 0.03, Color("8a9298"))
+		chair = Scenery.alone(self, Kit.show(b.done()), Vector2(130, 80), {"tilt": 16.0})
+
 	func _draw() -> void:
 		frame("PASS IT ON", "Hold %s to pass it. Let go when the chalk stops" % Controls.key("use") if part < 2 else "")
 		var a := area.position + Vector2(24, 62)
-		draw_rect(Rect2(a, Vector2(832, 346)), Color("b8c89a"))
-		draw_rect(Rect2(a, Vector2(832, 150)), Color("a8c8d8"))
-		draw_rect(Rect2(a + Vector2(150, 12), Vector2(532, 128)), Color("6a4a30"))
-		draw_rect(Rect2(a + Vector2(158, 20), Vector2(516, 112)), Color("2c4438"))
+		if room == null: _room()
+		room.show(self, a)
 		for i in 4: # what she's written so far
 			var k := clampi(int(wrote * 7.0) - i * 26, 0, 26)
 			text(a + Vector2(176, 46 + i * 25), LINES[(i + n) % 4].left(k), 18, Color("e8ece0"), Kit.hand)
@@ -397,10 +414,10 @@ class Pass extends Mini:
 	## One of them, from behind, at a desk that's too small.
 	func _kid(c: Vector2, coat: Color, i: int, lean: bool) -> void:
 		var tilt := sin(t * 7.0 + i) * 3.0 if lean else 0.0
-		draw_rect(Rect2(c + Vector2(-46, 2), Vector2(92, 12)), Color("c89a5a"))
+		desk.stand(self, c + Vector2(0, 66))
 		var who: Variant = ["Norb", "Brad", "Officer Tweed", {"skin": "a87450", "hair": "2a2422", "beard": "full", "top": coat.to_html(false), "hat": "cap", "hat_c": "f0ece4", "belly": 0.5}, "Regular Steve"][i]
 		Dolls.bust(self, who, c + Vector2(tilt, -42), 20.0, {"turn": 180.0, "clip": Rect2(c + Vector2(-90, -140), Vector2(180, 196))})
-		draw_rect(Rect2(c + Vector2(-38, 52), Vector2(76, 9)), Color("5a6468"))
+		chair.stand(self, c + Vector2(0, 82))
 
 
 # ================================================================ what it looks like
