@@ -5,7 +5,7 @@ extends RefCounted
 const LINES := {
 	"dishes": {"who": "Mom", "start": ["Biggest on the bottom, hon."], "good": ["Oh, that's lovely.", "You've got a GIFT, Norbert.", "I'd put that in the window."], "ok": ["That'll dry.", "Close enough, sweetie.", "It's got character."],
 		"fall": ["That's all right, hon. They bounce."], "last": ["That's the one from upstairs. It likes to be asked."], "done": ["Ten! ...It's still humming. That's just manners."]},
-	"scrub": {"who": "Mom", "start": ["You wash, hon. I'll dry."], "good": ["I've done one too. That's two!", "Oh, that's lovely.", "You've got a GIFT, Norbert."], "last": ["That's the last one. Be nice to it."], "done": ["Ten! ...It's humming. That's just manners."]},
+	"scrub": {"who": "Mom", "start": ["You wash, hon. I'll dry."], "good": ["Look at that. I can see my curlers.", "Oh, that's lovely.", "You've got a GIFT, Norbert."], "last": ["That's the last one. Be nice to it."], "done": ["All dry! ...That one's humming. That's just manners."]},
 	"tower": {"who": "Wanda", "start": ["Nobody's ever finished one, sugar."], "good": ["Look at that.", "You've got the hands for it, hon.", "Steady. STEADY."], "ok": ["It's leaning, sugar.", "That's holding on by the breading.", "I've seen worse. It fell."],
 		"fall": ["I'll get the broom."], "last": ["That's the golden one. Don't you dare."], "done": ["I'm not even going to charge you."]},
 	"lids": {"who": "Mom", "start": ["Two of each, hon. Every lid has a friend."], "good": ["There they are.", "Oh, they've MISSED each other.", "I'll write that down."], "ok": ["Not those two. They had a falling out.", "Try to remember where that was, hon.", "Nope! Lids are private people."],

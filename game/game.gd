@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.69.0"
+const VERSION := "0.69.1"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -1118,6 +1118,9 @@ func clue(id: String) -> void:
 	ui.toast("Clue: " + G.CLUES[id][0], G.CLUES[id][1])
 
 
+var _left_from := Vector3.ZERO # where he was when a scene let go of him and the picture was still on something else
+
+
 func cam(what: Variant, zoom := 0.0) -> void:
 	if what is String:
 		what = place.spots[what]
@@ -1515,6 +1518,10 @@ func _process(dt: float) -> void:
 	Earshot.listen(self)
 	_puffing = false
 	Bike.watch(self, dt)
+	if tied() or stage.watch == null: _left_from = norb.position
+	elif ((norb.position - _left_from) * Vector3(1, 0, 1)).length() > 5.0: # a scene's over and never gave the picture back: it comes along with him anyway
+		if robot: push_error("ROBOT FAILED: the picture stayed behind, at %s in %s" % [story.now.get("id", "?"), place.key])
+		cam_back()
 	if not tied():
 		_move(dt)
 		if norb: _excuse_me(dt)
