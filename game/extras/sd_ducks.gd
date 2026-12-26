@@ -397,8 +397,9 @@ class Strings extends Mini:
 
 	func _pond() -> void:
 		pond = Scenery.new(self, Vector2(832, 346), 40, {"sky": Looker.sky(Color("a8c4cc")), "tilt": 30.0})
-		pond.m.box(Vector3(0, -0.1, 3.0), Vector3(12, 0.1, 12), Looker.water(Color("4d7a8a")), 19).box(Vector3(0, -0.08, -3.6), Vector3(12, 0.2, 6), Looker.ground(Color("6a8a4a")), 6)
+		pond.m.box(Vector3(0, -0.1, 3.0), Vector3(12, 0.1, 12), Looker.water(Color("4d7a8a")), 19, Scenery.OPEN).box(Vector3(0, -0.08, -3.6), Vector3(12, 0.2, 6), Looker.ground(Color("6a8a4a")), 6)
 		pond.m.box(pond.floor_at(416, 330) + Vector3(0, 0.05, 1.0), Vector3(12, 0.3, 3.4), Looker.ground(Color("6a5a40")), 12)
+		pond.ice(Vector2(0, 58), Vector2(832, 58), 0.6).ice(Vector2(0, 306), Vector2(832, 306), 0.5)
 		for i in 10: pond.prop("reeds", 20 + i * 90, 46 + (i * 17) % 12, {}, i * 50.0, 0.8)
 		for q: Array in [[60, 292], [330, 96], [610, 90]]: pond.prop("lilypads", q[0], q[1])
 		for i in 5: birds.append(pond.put(Scenery.duck(Color("b08a5c"), Color("3a6a4a")), pond.floor_at(AT[i].x - 24, AT[i].y - 62 + 6), 90.0, 1.7))

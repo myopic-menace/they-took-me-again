@@ -1119,8 +1119,9 @@ class Shot extends Mini:
 			"duckpond":
 				for i in 8: yard.prop("tree", 30 + i * 118, 112 + (i % 2) * 10, {"n": i, "s": 0.62, "c": Looker.ground(Color("4a7a3e") if i % 2 else Color("56884a"), 0.7).to_html(false)})
 				var mid := yard.floor_at(400, 270)
-				yard.m.at(mid, Vector3.ZERO, Vector3(1, 1, 0.55)).cyl(Vector3.ZERO, 6.1, 6.0, 0.03, Looker.water(Color("a89878")), 12, 0, 28)
-				yard.m.cyl(Vector3(0, 0.02, 0), 5.8, 5.8, 0.03, Looker.water(Color("b8d8e8") if snowy else Color("66aecb")), 0, 0.12, 28).at()
+				yard.m.at(mid, Vector3.ZERO, Vector3(1, 1, 0.55)).cyl(Vector3.ZERO, 6.1, 6.0, 0.03, Looker.ground(Color("a89878"), 0.62), 12, 0, 28)
+				if snowy: yard.m.cyl(Vector3(0, 0.01, 0), 5.95, 5.95, 0.03, Color("d4e2ea"), 0, 0, 28) # there's ice round the edge of it
+				yard.m.cyl(Vector3(0, 0.02, 0), 5.4 if snowy else 5.8, 5.4 if snowy else 5.8, 0.03, Looker.water(Color("66aecb")), 0, 0.12, 28).at()
 				var s := yard.floor_at(299, 196)
 				yard.m.box(s + Vector3(0, 0.5, 0), Vector3(0.14, 1.0, 0.1), Color("6a4a30"), 1).box(s + Vector3(0, 1.0, 0.08), Vector3(2.04, 1.1, 0.06), Color("6a4a30"), 1).box(s + Vector3(0, 1.0, 0.12), Vector3(1.94, 1.0, 0.04), Color("f0e8d0"))
 				for q: Array in [["d8d0c0", "3a7a4a"], ["8a6a4a", "7a5a3e"]]: birds.append(yard.put(Scenery.duck(Color(q[0]), Color(q[1])), mid, 90.0, 1.7))

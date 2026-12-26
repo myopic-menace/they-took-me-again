@@ -18,6 +18,7 @@ global uniform vec4 far_off; // the dark past the edge of the map, and whether t
 global uniform vec4 leaves; // the time of year (seasons.gd): turned, fallen, in blossom, and lying on the grass
 global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes, and how hard the sun's on the snow
 instance uniform float dry = 0.0; // people shake it off
+instance uniform float in_season = 0.0; // 1 in a small game that's out of doors, and less if it's seen from too high up for leaves
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
 varying vec3 world_n;
@@ -171,7 +172,7 @@ vec3 dried(vec3 c) {
 vec3 lawn(vec3 c) {
 	float l = dot(c, vec3(0.3, 0.5, 0.2)) / 0.40;
 	c = mix(c, vec3(0.56, 0.50, 0.33) * l, turf.x * (c.g > c.r && c.g > c.b ? 1.0 : 0.0));
-	if (leaves.w + turf.y < 0.01 || world_at.y > 0.05) return c;
+	if (leaves.w + turf.y < 0.01 || world_at.y > 500.0 && in_season < 0.9 || (world_at.y > 500.0 ? world_at.y - 1000.0 : world_at.y) > 0.05) return c; // small games are 1000 up (scenery.gd)
 	vec2 bit = floor(world_at.xz * 9.0);
 	float n = hash(bit);
 	vec2 q = world_at.xz * 0.45; vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);

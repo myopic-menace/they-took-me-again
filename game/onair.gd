@@ -610,13 +610,13 @@ class Climb extends Mini:
 		said_t = 1.6
 
 	func _town() -> void:
-		town = Scenery.new(self, Vector2(maxf(size.x, 1280.0), 330), 30, {"per": 34.0, "tilt": 38.0, "night": true, "clear": true})
+		town = Scenery.new(self, Vector2(maxf(size.x, 1280.0), 330), 30, {"per": 34.0, "tilt": 38.0, "night": true, "clear": true, "aloft": true}).open()
 		town.m.box(Vector3(0, -0.1, 9.0), Vector3(60, 0.2, 19.0), (Color("26333a").lerp(Color("8a96a8"), 0.7) if Looker.white() else Color("26333a")), 6)
 		for i in 78:
 			var q := Vector2(((i % 13) + 0.5 + 0.5 * (i / 13 % 2)) / 13.0 + (Looker.speck(i).x - 0.5) * 0.02, 44 + (i / 13) * 46 + Looker.speck(i).y * 8)
 			if absf(q.x - 0.5) < 0.04: continue
 			town.put(Scenery.house(1.5 + 0.5 * (i % 3), 1.1, [Color("d8c09a"), Color("a8b8a8"), Color("9ab0c4")][i % 3], [Color("8a4a3a"), Color("5a5a68")][i % 2], i % 4 != 1), town.floor_at(q.x * town.size.x, q.y))
-		hill = Scenery.new(self, Vector2(town.size.x, 260), 14, {"night": true, "clear": true, "tilt": 24.0})
+		hill = Scenery.new(self, Vector2(town.size.x, 260), 14, {"night": true, "clear": true, "tilt": 24.0}).open()
 		hill.m.box(Vector3(0, -0.1, 8.0), Vector3(30, 0.2, 16.0), (Color("4a6040").lerp(Color("c8d2de"), 0.85) if Looker.white() else Color("4a6040")), 6)
 		for i in 16: hill.prop("bush", Looker.speck(i).x * town.size.x, 20 + Looker.speck(i).y * 90, {}, i * 40.0, 0.7)
 		var b := Kit.Mesher.new()

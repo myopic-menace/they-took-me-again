@@ -225,7 +225,7 @@ class Pull extends Turns.Desk:
 	var lit: Node3D
 
 	func _bed() -> void: # from the side, so that there's some underneath
-		bed = Scenery.new(self, Vector2(848, 376), 286, {"tilt": 0.0, "sky": Color("1c2844"), "night": true, "dim": 0.85})
+		bed = Scenery.new(self, Vector2(848, 376), 286, {"tilt": 0.0, "sky": Color("1c2844"), "night": true, "dim": 0.85}).open()
 		bed.m.box(bed.wall_at(424, 336, 0.0), Vector3(11.8, 1.3, 0.2), Color("7a5a40"), 12).box(bed.wall_at(424, 290, 0.02), Vector3(11.8, 0.16, 0.3), Color("5a8a48"), 6)
 		for i in 9: bed.m.ball(bed.wall_at(40 + i * 98, 326 + (i * 5 % 4) * 11, 0.1), Vector3(0.09, 0.06, 0.05), Color("a08c74"))
 		for i in 30: bed.m.box(bed.wall_at(8 + Looker.speck(i).x * 824, 6 + Looker.speck(i).y * 200, -9.0), Vector3.ONE * 0.04, Color("fffce0"), 0, 0.9)

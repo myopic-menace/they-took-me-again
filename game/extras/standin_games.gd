@@ -361,7 +361,7 @@ class Round extends Shift:
 			if l.broke: for i in 6: a.m.bar(a.wall_at(w, 90, 0.09), a.wall_at(w + cos(i * 1.05 + 0.3) * 27.0, 90 + sin(i * 1.05 + 0.3) * 25.0, 0.09), 0.016, Color("d8ecf4"), 0, 0.3)
 			else: a.panel(Rect2(w - 1.5, 64, 3, 52), Color("e8e0d0"), 0, 0.09).panel(Rect2(w - 28, 89, 56, 3), Color("e8e0d0"), 0, 0.09)
 		a.m.box(a.floor_at(l.mat, 180) + Vector3(0, 0.02, 0), Vector3(0.36, 0.05, 76.0 / 75.0 / 0.5), Looker.ground(Color("b8b2a4"), 0.4), 13) # the path, and the mat
-		a.m.box(a.floor_at(l.mat, MAT) + Vector3(0, 0.05, 0), Vector3(0.7, 0.07, 0.76), Color("6a4a2c"), 1).box(a.floor_at(l.mat, MAT) + Vector3(0, 0.08, 0), Vector3(0.62, 0.06, 0.62), Color("d89a4a") if l.sub else Color("6a6a6a"), 23)
+		a.m.box(a.floor_at(l.mat, MAT) + Vector3(0, 0.05, 0), Vector3(0.7, 0.07, 0.76), Color("6a4a2c"), 1).box(a.floor_at(l.mat, MAT) + Vector3(0, 0.08, 0), Vector3(0.62, 0.06, 0.62), Color("d89a4a") if l.sub else Color("6a6a6a"), 4, Scenery.OPEN) # swept: what glows has no snow on it
 		a.prop("bush", 22 if l.mat > 100 else 214, 152, {}, l.x, 0.5)
 		return a
 
@@ -450,7 +450,9 @@ class Round extends Shift:
 		var dx: float = hx + l.mat
 		# the mat, and the step it's on
 		var good: bool = l.sub and l.got == 0
-		if good: c.draw_rect(Rect2(dx - 29, MAT - 17, 58, 34), Color("fff0a0", 0.55 + 0.45 * sin(t * 6.0)), false, 3.0)
+		if good:
+			c.draw_rect(Rect2(dx - 29, MAT - 17, 58, 34), Color("3a2a1c", 0.85), false, 7.0) # or it's lost in the snow
+			c.draw_rect(Rect2(dx - 29, MAT - 17, 58, 34), Color("fff0a0", 0.55 + 0.45 * sin(t * 6.0)), false, 3.0)
 		if l.cookie and good:
 			c.draw_circle(Vector2(dx + 38, MAT + 4), 8, Color("a86a30")); c.draw_circle(Vector2(dx + 37, MAT + 3), 7, Color("c88a4a"))
 			for q: Vector2 in [Vector2(-3, -2), Vector2(2, 1), Vector2(-1, 3)]: c.draw_circle(Vector2(dx + 37, MAT + 3) + q, 1.4, Color("4a2a18"))

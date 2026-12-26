@@ -69,6 +69,7 @@ class Row extends Mini:
 
 	var lake: Scenery
 	var banks: Array = []
+	var ice: Array = [] # in winter, along the banks. It's open where he rows
 	var flotsam := [[], [], []] # logs, rocks and ducks: as many as there've ever been at once
 	var boat: Node3D
 	var neck: Node3D
@@ -77,9 +78,12 @@ class Row extends Mini:
 		if lake: lake.view.queue_free()
 		banks = []
 		flotsam = [[], [], []]
-		lake = Scenery.new(self, size, size.y / 2.0, {"tilt": 62.0, "sky": Color("23414e"), "dim": 0.8})
-		lake.m.box(Vector3(0, -0.12, 0), Vector3(size.x / 75.0 + 1.0, 0.1, size.y / 75.0 + 6.0), Looker.water(Color("2c5262")), 19)
+		lake = Scenery.new(self, size, size.y / 2.0, {"tilt": 62.0, "sky": Color("23414e"), "dim": 0.8}).open()
+		lake.m.box(Vector3(0, -0.12, 0), Vector3(size.x / 75.0 + 1.0, 0.1, size.y / 75.0 + 6.0), Looker.water(Color("2c5262")), 19, Scenery.OPEN)
 		for i in 26: banks.append(lake.prop(["pine", "bush", "tree"][i % 3], 0, 0, {"s": 0.8} if i % 3 == 0 else {}, i * 40.0, [0.7, 1.3, 0.62][i % 3]))
+		ice = []
+		if Looker.white():
+			for i in 34: ice.append(lake.put(Kit.show(Kit.Mesher.new().cyl(Vector3.ZERO, 0.5 + 0.5 * Looker.speck(i).x, 0.5 + 0.5 * Looker.speck(i).x, 0.04, Color("d4e2ea"), 0, 0, 7).done()), Vector3.ZERO, i * 50.0))
 		boat = lake.prop("rowboat", 0, 0, {}, 0, 0.84)
 		var me := Person.make("doll", Dolls.him())
 		me.pose = "sit"
@@ -96,6 +100,7 @@ class Row extends Mini:
 		if lake == null or lake.size != size: _lake()
 		var c := size / 2
 		for i in banks.size(): banks[i].position = lake.floor_at(c.x + (-1.0 if i % 2 else 1.0) * (510 + (i * 53) % 60), fposmod(i * 35.5 + went * 3600.0, 923.0) - 60) + Vector3(0, Scenery.HIGH, 0)
+		for i in ice.size(): ice[i].position = lake.floor_at(c.x + (-1.0 if i % 2 else 1.0) * (500 + (i * 37) % 110), fposmod(i * 27.1 + went * 3600.0, 923.0) - 60) + Vector3(0, Scenery.HIGH - 0.06, 0)
 		var used := [0, 0, 0]
 		for q: Array in things:
 			var k: int = [0, 0, 1, 2][q[2]]
@@ -115,6 +120,7 @@ class Row extends Mini:
 		for i in 7: # fog
 			var p := Vector2(fposmod(i * 260.0 + t * (14 + i * 3), size.x + 700) - 350, 70 + i * 34 + sin(t * 0.4 + i) * 20)
 			for k in 4: draw_circle(p + Vector2(k * 90, sin(k * 2.0) * 20), 110, Color(0.8, 0.88, 0.9, 0.045 + went * 0.03))
+		draw_rect(Rect2(24, 22, Kit.bold.get_string_size("THE UNSINKABLE III", HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x + 32, 82 if went < 1.0 else 54), Color(0, 0, 0, 0.6))
 		text(Vector2(40, 60), "THE UNSINKABLE III", 32, UI.GREEN, Kit.bold)
 		if went < 1.0:
 			bar(Vector2(40, 78), 260, went, UI.AMBER)
@@ -123,7 +129,7 @@ class Row extends Mini:
 		else:
 			middle(Vector2(c.x, size.y - 36), "%s takes the picture. Wait for the neck." % Controls.key("use"), 26, UI.AMBER)
 		if said_t > 0.0:
-			middle(Vector2(c.x, 150), said, 34, UI.AMBER, Kit.title)
+			shout(Vector2(c.x, 150), said, 34, UI.AMBER, Kit.title)
 		if shot:
 			draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, clampf(said_t - 1.5, 0, 0.8)))
 

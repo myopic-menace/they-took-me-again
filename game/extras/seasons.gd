@@ -118,6 +118,8 @@ static func num(k: String, of: String) -> int: return int(sub(k).get(of, 0))
 static func at() -> float: return hold if hold >= 0.0 else fposmod(START + float(box().get("t", 0.0)) / YEAR * 4.0, 4.0)
 ## Whether there's snow lying about.
 static func white(p: Place) -> bool: return p.snow or here(p) and _of(SNOW, at()) >= 0.35
+## How far the grass has gone to straw.
+static func straw(p: Place) -> float: return _of(STRAW, at()) if hold >= 0.0 or p != null and here(p) else 0.0
 ## And whether there is out there, wherever he is himself.
 static func snowed() -> bool: return _of(SNOW, at()) >= 0.35
 ## The sprinkler's off in the snow. She's got the snow blower out.

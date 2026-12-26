@@ -85,11 +85,16 @@ static func sky(c: Color) -> Color:
 
 ## Grass, or a road, or a roof. How much of it's under the snow.
 static func ground(c: Color, under := 0.94) -> Color:
+	if c.g > c.r and c.g > c.b: # grass goes to straw in the fall, as it does in shaders/world.gdshaderinc
+		var straw := Seasons.straw(Game.me.place if Game.me != null else null)
+		if straw > 0.0: c = c.lerp(Color(0.56, 0.50, 0.33) * ((c.r * 0.3 + c.g * 0.5 + c.b * 0.2) / 0.40), straw)
 	if white(): c = c.lerp(Color("e6edf4"), under)
 	return c.darkened(0.38) if dark() else c
 
-## And a pond's frozen.
-static func water(c: Color) -> Color: return ground(c, 0.62)
+## And a pond's cold, but it's open: there's always somebody rowing on it, or a duck. Any ice is along the shore (Scenery.ice).
+static func water(c: Color) -> Color:
+	if white(): c = c.lerp(Color("5f8296"), 0.45)
+	return c.darkened(0.38) if dark() else c
 
 
 # ================================================================ where it is
