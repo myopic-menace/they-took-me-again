@@ -77,7 +77,8 @@ static func people(p: Place) -> void:
 
 static func todo() -> Dictionary:
 	return {"id": "fl", "kind": "work", "words": "Fix the FLAT on my bike.", "at": "Dad's workbench, in the basement.", "n": so_far(), "can": on(), "to": ["basement", WHEEL], "name": "My front wheel",
-		"mom": [[["Norb", "I fixed my own tire today, Mother."], ["Mom", "At your father's bench? Oh, hon. Did you put the lid back on the glue?"], ["Norb", "..."], ["Mom", "He never did either."]]]}
+		"mom": [[["Norb", "I fixed my own tire today, Mother."], ["Mom", "At your father's bench? Oh, hon. Did you put the lid back on the glue?"], ["Norb", "..."], ["Mom", "He never did either."]],
+			[["Norb", "I had a flat. I've dealt with it."], ["Mom", "I wondered who'd used my good salad bowl."], ["Norb", "It was the best one for BUBBLES."]]]}
 
 
 static func verb(id: String) -> String: return "Fix the tire" if id == WHEEL else ""
@@ -96,7 +97,7 @@ static func fix(g: Game) -> void:
 	Sound.play("steam", -14.0, 1.4)
 	if so_far() == 0:
 		await g.talk([["Norb", "Dad's got a tin for this. \"FLATS.\" There's a tube of glue in it, and a note."], ["Norb", "\"FIND THE HOLE. THEN FIND WHAT MADE IT. THEN CALM DOWN.\""], ["Norb", "He's got the order right."]])
-	await g.talk([["Norb", "Into the bucket. Look for the bubbles. ...There you are."], ["Norb", it[0]], ["Norb", it[1]]])
+	await g.talk([["Norb", "Into the water. Look for the bubbles. ...There you are."], ["Norb", it[0]], ["Norb", it[1]]])
 	var i := clampi(await g.ask(PATCHES), 0, 2)
 	g.hush()
 	Sound.play("press", -8.0)
