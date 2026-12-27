@@ -143,9 +143,9 @@ static func _turn(s: Story, p: Place, id: String, shut: bool) -> void:
 	if _due(s, p, id) < 0: return # he's gone somewhere else in the meantime
 	var q: Dictionary = LOCKS[id]
 	var dd: Array = p.doors.filter(func(d: Dictionary) -> bool: return d.id == id)
-	shut = shut and not opened(id)
-	if shut == (dd[0].lock != ""): return
 	var me := Vector2(s.g.norb.position.x, s.g.norb.position.z)
+	shut = shut and not opened(id) and not (q["in"] as Rect2).has_point(me) # a story can put him down in there
+	if shut == (dd[0].lock != ""): return
 	if not shut: p.unlock(id)
 	elif not (q["in"] as Rect2).grow(0.6).has_point(me) and me.distance_to(Vector2(dd[0].at.x, dd[0].at.z)) > 3.0: p.lock(id, q.shut)
 	padlock(dd[0].leaf, dd[0].lock != "" and q.has("key"))

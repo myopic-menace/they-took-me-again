@@ -188,9 +188,10 @@ static func _room(p: Place, id: String) -> Rect2:
 static func _shut(p: Place, id: String, room: Rect2, late: bool, why: String) -> bool:
 	var dd: Array = p.doors.filter(func(d: Dictionary) -> bool: return d.id == id)
 	if dd.is_empty() or dd[0].lock not in ["", why]: return false # somebody else has it nailed up
-	if late and dd[0].lock == "" and Game.me and Game.me.norb and Game.me.place == p:
+	if late and Game.me and Game.me.norb and Game.me.place == p:
 		var me := Vector2(Game.me.norb.position.x, Game.me.norb.position.z)
-		if room.grow(0.6).has_point(me) or me.distance_to(Vector2(dd[0].at.x, dd[0].at.z)) < 1.6: return false
+		if room.has_point(me): late = false # a story can put him down in there
+		elif dd[0].lock == "" and (room.grow(0.6).has_point(me) or me.distance_to(Vector2(dd[0].at.x, dd[0].at.z)) < 1.6): return false
 	if late != (dd[0].lock != ""):
 		if late: p.lock(id, why)
 		else: p.unlock(id)
