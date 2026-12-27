@@ -30,7 +30,7 @@ const NAMES := {"Retired Pilot": "a8c4e8", "Real Estate Agent": "f0b8a0", "Retir
 	"Piano Tuner": "c8b0f0", "Grandpa With A Thermos": "d8b890", "Night Nurse": "98d8d8", "Man Walking Backwards": "b8e0a8", "Girl With A Clipboard": "ff9a9a", "Woman In Gardening Gloves": "a0d8a0", "Boy Selling Candy Bars": "e8b870", "Baker On The Early Shift": "f0e4c8", "Bus Driver Off Duty": "90b8e8", "Mail Carrier": "a8c8ff"}
 const LOOKS := {
 	"Retired Pilot": {"skin": "e0b090", "hair": "d8d8d8", "hair_style": "short", "beard": "tache", "top": "f0f0f0", "tie": "26304a", "coat": "2a3654", "legs": "2a3044", "tall": 1.03},
-	"Real Estate Agent": {"skin": "c88a66", "hair": "3a2620", "hair_style": "bow", "top": "f4ece0", "coat": "c84a5a", "legs": "3a3440", "badge": true, "tall": 0.97},
+	"Real Estate Agent": {"skin": "c88a66", "hair": "3a2620", "hair_style": "waves", "top": "f4ece0", "coat": "c84a5a", "legs": "3a3440", "badge": true, "tall": 0.97},
 	"Retired Crossing Guard": {"skin": "7a4e38", "hair": "c8c4c0", "hair_style": "curlers", "top": "f07a2a", "legs": "4a4e5a", "shoes": "f0f0f0", "belly": 0.5, "tall": 0.93},
 	"Substitute Teacher": {"skin": "ecc4a4", "hair": "9a6a3a", "hair_style": "ring", "glasses": "3a3a3a", "top": "8a9a5a", "coat": "7a6248", "tie": "a84a3a", "legs": "5a5040", "belly": 0.2},
 	"Man In An Interview Suit": {"skin": "a8704e", "hair": "1e1a1a", "hair_style": "short", "top": "f4f4f4", "tie": "c83a3a", "coat": "4a5668", "legs": "4a5668", "shoes": "2a2020", "tall": 1.05},

@@ -7,7 +7,7 @@ extends RefCounted
 ## Extras.box("lance"): "n" how many he's seen, "day" the page he last saw one on, "guess" what he said, "right" how many this season, "best"
 
 const KEEPS := ["lance"]
-const NAMES := {"Dr. Lance": "8ad8e8", "Nurse Vivian": "f0a8c0", "Captain Drake": "e8b070", "The Baroness": "c8a0f0", "The Announcer": "d8d8d0", "The Voice": "a0a8d8", "The Judge": "d8c898"}
+const NAMES := {"Dr. Lance": "8ad8e8", "Nurse Vivian": "f0a8c0", "Captain Drake": "e8b070", "The Baroness": "c8a0f0", "The Announcer": "d8d8d0", "The Voice": "a0a8d8", "The Judge, on TV": "d8c898"}
 const LOOKS := {
 	"Dr. Lance": {"skin": "e0b090", "hair": "1c1a1c", "hair_style": "messy", "top": "e8f0f0", "coat": "f4f6f6", "legs": "8ab0b8", "tall": 1.06},
 	"Nurse Vivian": {"skin": "8a5a40", "hair": "2a1e1e", "hair_style": "bun", "dress": "f0e4ea", "tall": 0.96},
@@ -15,7 +15,7 @@ const LOOKS := {
 	"The Baroness": {"skin": "f0d0c0", "hair": "e8e4f0", "hair_style": "beehive", "dress": "6a2a6a", "glasses": "e0c050", "tall": 1.0},
 	"The Announcer": {"skin": "d8a080", "hair": "4a3a30", "hair_style": "short", "top": "2a2a34", "tie": "c83a3a", "legs": "2a2a34", "tall": 1.0},
 	"The Voice": {"skin": "b8a0a8", "hair": "2a2a30", "hair_style": "short", "top": "1e1e28", "coat": "1e1e28", "legs": "1e1e28", "tall": 1.05},
-	"The Judge": {"skin": "e0b090", "hair": "e8e8e4", "hair_style": "long", "dress": "26262e", "tall": 1.06}}
+	"The Judge, on TV": {"skin": "e0b090", "hair": "a4a09a", "hair_style": "messy", "beard": "full", "glasses": "c8a040", "dress": "26262e", "tall": 1.06}}
 const MEDALS := {"dl_season": ["A Whole Season", "Twelve parts. I wasn't crying. It was the picture. It's an old television.", "Watch a whole season of Dr. Lance with Mom."],
 	"dl_eye": ["Space Detective", "Eight right in one season. She says it runs in the family. She didn't say which side.", "Guess how it comes out eight times in one season of Dr. Lance."]}
 const FACTS := ["They're called soap operas because soap paid for them. There's no soap in them, and there's no opera. That's two lies in two words.",
@@ -50,7 +50,7 @@ const PARTS := [
 	["THE LONG SLEEP", [["Nurse Vivian", "The Captain won't wake up. We've tried the alarm. We've tried a brass band."], ["The Baroness", "I've kissed him twice, darling. Nothing."], ["Dr. Lance", "His nose moved."], ["Nurse Vivian", "It does that at four o'clock, Doctor. When the tea cart goes by."]],
 		"What's going to wake him up?", ["The TEA CART", "True LOVE", "A BIGGER band"], 0,
 		[["Captain Drake", "...Is that a Danish?"], ["Nurse Vivian", "He's BACK!"], ["The Baroness", "I'm trying not to take it personally."]]],
-	["THE TRIAL", [["The Judge", "Order! Dr. Lance, you're charged with leaving a trumpet in a man."], ["Dr. Lance", "Did it help?"], ["Captain Drake", "He's a good doctor, your honor! He's done this leg THREE times!"], ["The Judge", "SILENCE! You always were Mother's favori... I mean, ORDER!"]],
+	["THE TRIAL", [["The Judge, on TV", "Order! Dr. Lance, you're charged with leaving a trumpet in a man."], ["Dr. Lance", "Did it help?"], ["Captain Drake", "He's a good doctor, your honor! He's done this leg THREE times!"], ["The Judge, on TV", "SILENCE! You always were Mother's favori... I mean, ORDER!"]],
 		"How's it going to come out?", ["GUILTY", "Not guilty", "That's not a judge. That's the twin"], 2,
 		[["The Voice", "Curse you, brother! You'd have got LIFE!"], ["Dr. Lance", "I've got one, thank you. It's very full."]]],
 	["THE ASTEROID", [["Captain Drake", "It's eleven miles across, and it's heading straight for us!"], ["The Baroness", "I shall pack, darling."], ["Nurse Vivian", "Doctor, listen to it. It goes... thump. Thump. Thump."], ["Dr. Lance", "Poor thing. It's nervous."]],

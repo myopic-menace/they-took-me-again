@@ -1080,6 +1080,7 @@ func paintings() -> void:
 	check(left.size() <= Sitters.WAITING, "nobody new is without a picture: %d still to be painted, and no more than %d may be. %s" % [left.size(), Sitters.WAITING, left if left.size() < 20 else ""])
 	for l: Dictionary in [ConCon.suit(), Shower.bare(), Cast.NORB.merged({"coat": "b8a684"}, true), Cast.NORB.merged({"coat": "16161c", "hat": ""}, true), Cast.NORB.merged({"hat": "nightcap", "top": "5a78b0"}, true), Cast.NORB.merged({"hat": "cow"}, true), Cast.NORB.merged({"hat": "fishbowl"}, true)]:
 		check(Art.face("Norb", l) != null, "a picture of him in " + Art.norb(l))
+	check(Art.face("Dad", Extras.table("LOOKS")["Dad, Hatless"]) != Art.face("Dad", Cast.LOOKS["Dad"]), "he has no hat on in his picture when he hasn't got it on")
 	for id: String in Prints.LIST:
 		var q: Array = Prints.LIST[id]
 		check(ResourceLoader.exists("res://art/%s.webp" % id), "the picture of " + id)
@@ -1119,6 +1120,7 @@ func _thin() -> void:
 ## Every hat, hairdo and beard in the game can be seen. A bucket hat nobody had made left eight people bareheaded.
 func _worn() -> void:
 	var src := FileAccess.get_file_as_string("res://person.gd")
+	src = src.left(src.find('look.get("wears"')) # what a sock wears is no hairdo for anybody else
 	var all: Dictionary = Cast.LOOKS.duplicate()
 	var more: Dictionary = Extras.table("LOOKS")
 	for who: String in more:
