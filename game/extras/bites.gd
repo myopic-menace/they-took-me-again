@@ -73,7 +73,10 @@ const FACTS := ["The hot dog and the bun come in different numbers. Somebody's g
 ## How much of the bar something fills, for him: he may have a stomach, or be fussy.
 static func fizz(cost: int) -> float: return minf(1.0, WORTH[clampi(cost, 0, WORTH.size() - 1)] * Traits.food())
 static func row(name_: String, cost: int) -> String: return "%s: $%d, Fizz +%d%%" % [name_, cost, roundi(fizz(cost) * 100.0)]
-static func have() -> String: return " (Fizz %d%%. He's got $%d.)" % [roundi(G.fizz * 100.0), Purse.cash()]
+## It isn't theirs to say, so it goes on a line of its own over the choices, the next time he's asked (ui.gd).
+static func have() -> String:
+	Game.me.ui.sum = "Fizz %d%%   He's got $%d" % [roundi(G.fizz * 100.0), Purse.cash()]
+	return ""
 
 
 ## He's had it. What it cost says how much good it does.

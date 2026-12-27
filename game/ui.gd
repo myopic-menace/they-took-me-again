@@ -23,6 +23,7 @@ var talk_text: Label
 var talk_more: Label
 var face: TextureRect
 var choices: VBoxContainer
+var sum := "" # what he has to spend, over the choices at a counter. Once, and then it's forgotten
 var notes: PanelContainer # what he's got written down, while he's working out whose name to say
 var goal_box: PanelContainer
 var goal_label: Label
@@ -620,6 +621,14 @@ func ask(options: Array, first := 0) -> void:
 	_choice = first
 	for c in choices.get_children():
 		c.queue_free()
+	if sum != "":
+		var l := Label.new()
+		l.text = sum
+		l.add_theme_font_override("font", Kit.ui)
+		l.add_theme_color_override("font_color", DIM)
+		size_of(l, 20)
+		choices.add_child(l)
+		sum = ""
 	for i in options.size():
 		var b := Button.new()
 		b.text = str(options[i])
@@ -717,7 +726,7 @@ func handle(e: InputEvent) -> bool:
 	if _asking:
 		var n := 0
 		for b in choices.get_children():
-			if not b.is_queued_for_deletion():
+			if b is Button and not b.is_queued_for_deletion():
 				n += 1
 		if n == 0:
 			return true

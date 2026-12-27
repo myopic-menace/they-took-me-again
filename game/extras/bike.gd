@@ -1017,7 +1017,6 @@ static func robot(g: Game) -> void:
 		g.free_for = 1000.0
 		s._doing = ""
 		if (q.at as String).begins_with("bi_"): g.norb.position = p.nearest_free(p.things[q.at].at)
-		elif (q.at as String).begins_with("@"): g.norb.position = p.nearest_free(p.folk[(q.at as String).substr(1)].position + Vector3(0.9, 0, 0.9))
 		await s.use(q.at)
 		_lay(p)
 		tick(g, 0.0)
