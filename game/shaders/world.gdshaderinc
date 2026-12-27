@@ -278,9 +278,9 @@ vec3 pressed(vec3 at, vec3 n, float pattern) {
 	float cut = cut_at();
 	if (at.y <= cut || n.y < 0.3 || gone(pattern)) return at;
 	at.y = cut + (at.y - cut) * 0.004;
-	vec2 in_ = clamp(at.xz, stands.xy - 0.08, stands.zw + 0.08); // the eaves go in, so that he can stand by the wall
+	vec2 in_ = clamp(at.xz, stands.xy - 0.08, stands.zw + 0.08); // the eaves and porch roofs go in, so that he can stand by the wall and doesn't see the front
 	vec2 by = abs(at.xz - in_);
-	if (max(by.x, by.y) < 0.8) at.xz = mix(at.xz, in_, parted);
+	if (max(by.x, by.y) < 9.0) at.xz = mix(at.xz, in_, parted);
 	return at;
 }
 #endif

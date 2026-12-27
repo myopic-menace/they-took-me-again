@@ -1322,7 +1322,7 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
 ## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
 const SIGHTS := ["cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
-	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big"]
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle"]
 const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
@@ -1358,14 +1358,14 @@ func _tucked(p: Vector3) -> bool:
 
 
 ## Whether there's a building that's down between him and this spot, so that it's black there. edges.gdshader draws that, the same way.
-func dark(p: Vector3, most := 1.7) -> bool:
+func dark(p: Vector3, most := 1.7, own := "") -> bool:
 	if inside_house != "": return false
 	var from := Vector2(looks_from.x, looks_from.z)
 	var way := Vector2(p.x, p.z) - from
 	if absf(way.x) < 0.001: way.x = 0.001
 	if absf(way.y) < 0.001: way.y = 0.001
 	for id: String in _round:
-		if _round[id] < 0.5 or not _blocks(id): continue
+		if _round[id] < 0.5 or id == own or not _blocks(id): continue
 		for r: Rect2 in _parts[id][6]:
 			var a := (r.position - from) / way
 			var b := (r.end - from) / way
@@ -1382,7 +1382,7 @@ func _clear_dark() -> void:
 		if _round[id] < 0.5 or not _blocks(id): continue
 		if _parts[id][4] == null: _parts[id][4] = _tall.filter(func(n: Variant) -> bool: return is_instance_valid(n) and (_parts[id][2] as Rect2).grow(20.0).has_point(Vector2(n.position.x, n.position.z)))
 		for n: Variant in _parts[id][4]:
-			if is_instance_valid(n) and dark(n.position, 1.2): unseen[n] = true
+			if is_instance_valid(n) and dark(n.position, 1.2, n.get_meta("part", "")): unseen[n] = true
 	for n: Variant in _unseen.keys():
 		if unseen.has(n): continue
 		_unseen.erase(n)
@@ -1638,13 +1638,15 @@ func _sort_part(n: Node) -> void:
 		return
 	var kind: String = n.get_meta("kind", "")
 	var stands: Vector3 = n.get_meta("size", Vector3.ZERO)
-	if kind != "rangertruck" and (kind == "" or kind in TREES or kind in SIGHTS or box.end.y < 2.2 or minf(box.size.x, box.size.z) < 1.8) \
+	if kind != "rangertruck" and (kind == "" or kind in TREES or kind in SIGHTS or box.end.y < 2.2 or box.position.y > 2.2 or minf(box.size.x, box.size.z) < 1.8) \
 			or stands != Vector3.ZERO and minf(stands.x, stands.z) < 1.0: # an umbrella's wide at the top, and there's nobody in it
-		if box.end.y > 1.2 and n.get_parent() == _still: _tall.append(n)
+		if box.end.y > 1.2 and box.position.y < 2.2 and n.get_parent() == _still: _tall.append(n) # not a balloon, which he sees over the roof
 		return
 	id = "%s %s" % [kind, mid]
 	var r := Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
 	_parts[id] = [[], [], r, 0.0, null, Vector2.ZERO, [r]]
+	n.set_meta("part", id)
+	if n.get_parent() == _still: _tall.append(n) # a van's in the way of nothing when a whole building's between them
 	_claim(n, id)
 
 

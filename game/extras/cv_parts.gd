@@ -78,7 +78,9 @@ static func portico(m: Kit.Mesher, x0: float, x1: float, z: float, deep: float, 
 		if n % 2 == 0 or i != n / 2: post(m, x0 + 0.4 + (x1 - x0 - 0.8) * i / (n - 1), z + deep - 0.4, 0.0, y, 0.24, c)
 	bx(m, x0, x1, z, z + deep, y, y + 0.62, c, 13)
 	bx(m, x0 - 0.15, x1 + 0.15, z, z + deep + 0.15, y + 0.62, y + 0.78, c.lightened(0.06), 13)
+	m.loose = true # it's at the front, and nobody behind the building sees that
 	m.at(v((x0 + x1) / 2, y + 0.78, z + deep / 2 - 0.6) + O, v(0, 90, 0)).gable(v(0, 0, 0), v(deep + 1.6, rise, x1 - x0 + 0.6), rc, 3, c.darkened(0.06), 13).at()
+	m.loose = false
 
 
 static func clock(m: Kit.Mesher, x: float, y: float, z: float, r: float, east := false) -> void:
