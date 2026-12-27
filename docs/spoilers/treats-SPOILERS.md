@@ -6,8 +6,8 @@
 - **Saving up**: whatever he last couldn't afford is kept in `Extras.box("purse").want`, and every payment says how far along he is. Give
   `Purse.spend(n, "its name")` a name for anything over a few dollars. Small change needs none.
 - **Good Boy Points** used to run out of things to buy at 65 points, after about 25 cases. The chart now goes on: an allowance and a raise
-  (today's list pays $6, then $8), new soles (10% more breath), air in the bicycle's tires (6% faster), three scenes with Mom (cards,
-  cocoa, a cake), about 100 points in all. After that the jar: 4 points for $5, for good.
+  (today's list pays $6, then $8), new soles (a third more breath), a packed lunch, his coat taken up, air in the bicycle's tires (15% faster), a curtain (skills go up faster), three scenes with Mom (cards,
+  cocoa, a cake), about 150 points in all. After that the jar: 5 points for $5, for good.
 - **Closing a case** pays $4 (a quick one) or $8 (a long one, or the main story's), $2 more for a right first try, and for how far across
   town it went (Purse.fee and Purse.fare): up to $30, $10 for anywhere outside town. Before, only the distance paid, which came to nothing
   for 79 of the 118 cases, so a test game had $30 to its name with eight cases closed. An old save gets the difference once, up to $60.

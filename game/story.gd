@@ -53,7 +53,7 @@ func _all() -> void:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
-			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else []:
+			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else Gear.story(self, q.id):
 				more["ch"] = l[0]
 				steps.append(more)
 
@@ -167,7 +167,7 @@ func come_back() -> void:
 
 ## In the open parts of the story, "right where you left it" is exactly that: the same spot, at the same hour, with nothing
 ## said twice.
-const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle"] # how these begin has to happen again
+const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle", "ge_film", "ge_felt", "ge_loupe", "ge_hem"] # how these begin has to happen again
 const ONLY_TALK := ["job", "parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
 
 
@@ -396,9 +396,8 @@ func _use(id: String) -> void:
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
 		g.bark(Noel.SHUT[id])
 		return
-	if now.get("id", "") == "photos" and id not in G.photos and (id in ["duckpond", "stevebox"] or id.begins_with("gnome") and "gnome0" not in G.photos) and not G.looked.has("for_camera"):
-		G.looked["for_camera"] = true
-		g.bark("That's one for the camera. %s, and hold still." % Controls.called("photo", 1 if Controls.pad else 0))
+	if g._aimed_at(id): # it's one for the camera, whichever button he goes for
+		await g.photo()
 		return
 	var c := case_at(id)
 	# somebody the story has words for, but the case he is following needs more. What he picked comes first, also when it's
@@ -466,10 +465,10 @@ func _use(id: String) -> void:
 				else: # and every one after that goes to somebody
 					var cows := int(G.looked.get("claw_cows", 0)) + 1
 					G.looked["claw_cows"] = cows
-					G.points += 1
+					if cows <= 5: G.points += 1 # any more, and it's a way to get as many as he likes
 					G.save()
 					g.bark(["Another cow. I've given her to a kid by the fountain. He saluted.", "That's a second one for the kid. He's got a herd.", "This one's for Wanda. She's put it by the register. It's watching the tips.", "I left her on Mrs. Hendershot's step. She'll think it's a warning.", "Mother's got one now. She's knitted it a coat."][(cows - 1) % 5])
-					g.ui.toast("A cow for somebody", "One Good Boy Point. That's %d he's given away." % cows, UI.AMBER)
+					g.ui.toast("A cow for somebody", ("One Good Boy Point. " if cows <= 5 else "") + "That's %d he's given away." % cows, UI.AMBER)
 			else:
 				g.bark("It's rigged. It's got the grip of a wet sock. ...One more go.")
 		"room6":
@@ -1212,7 +1211,8 @@ func case_wait(k: String) -> String:
 ## What to do next about a case, in his words.
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
-	return why if why != "" else Cases.next(k).get("hint", "")
+	var n := Cases.next(k)
+	return why if why != "" else str(n.get("hint", "")) + (Controls.words(" Needs the camera: {photo}, close up.") if n.has("snap") else "")
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.
@@ -2153,8 +2153,8 @@ func _odd_left() -> String:
 	var l := []
 	for q: Array in [["duckpond", "the duck pond"], ["stevebox", "Regular Steve's mailbox"], ["gnome0", "the gnomes"]]:
 		if q[0] not in G.photos: l.append(q[1])
-	if l.is_empty(): return "Get close and press {photo}."
-	return "Get close and press {photo}. Try %s." % (l[0] if l.size() == 1 else "%s and %s" % [", ".join(PackedStringArray(l.slice(0, -1))), l[-1]]) + (" They're all on the way home." if l.size() == 3 else "")
+	if l.is_empty(): return "Needs the camera: get close and press {photo}."
+	return "Needs the camera: get close and press {photo}. Try %s." % (l[0] if l.size() == 1 else "%s and %s" % [", ".join(PackedStringArray(l.slice(0, -1))), l[-1]]) + (" They're all on the way home." if l.size() == 3 else "")
 
 
 ## The first one's no good. The second one's his own fault. The third one's perfect, and nobody'd ever believe that.
@@ -2270,7 +2270,7 @@ func _two() -> Array:
 
 	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "The Sheriff wants a photo, in focus. East on Maple Street, past the square.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
-			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you exposure. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."]])
+			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars. Film's, like, separate."], ["Norb", "I can offer you exposure. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."]])
 			var taped := RealDays.today() == "xmas" and str(RealDays.box().get("gift", "")) != "" and Purse.cash() >= 11 # he may well have it on him, today of all days
 			var rich := [["Norb", "I've GOT eleven dollars. It was taped to July."], ["Kiran", "So... eleven dollars."], ["Norb", "I can't break JULY, Kiran. She taped it."]] if taped \
 				else [["Norb", "I DO have money. It's all spoken for. It's for a FIGURINE."], ["Kiran", "So buy the camera instead."], ["Norb", "He's already got a space on the SHELF, Kiran."]] if Purse.cash() >= 11 else []
@@ -2337,7 +2337,8 @@ func _two() -> Array:
 			if G.photos.size() >= 3: G.flags["shot3"] = true
 			elif not G.looked.has("left_behind"):
 				G.looked["left_behind"] = true
-				await g.talk([["Norb", "One camera. No spaceship. ...But they've been all over this town. There's bound to be something they've left."]]),
+				await g.talk([["Norb", "One camera. No spaceship. ...But they've been all over this town. There's bound to be something they've left."]])
+				g.ui.toast("This one needs the camera", "Whatever's worth a picture has a little camera over it.", UI.AMBER),
 		"after": func() -> void: if g.place.folk.has(MOM_OUT): g.place.drop(MOM_OUT),
 		"on": {"@" + MOM_OUT: _mom_met, "@Regular Steve": func() -> void:
 			if "steve" in G.clues:

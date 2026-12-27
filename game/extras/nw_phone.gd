@@ -195,7 +195,7 @@ class Board extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame(o.get("title", "THE SWITCHBOARD"), "%s: put the plug in" % Controls.key("use"))
+		frame(o.get("title", "THE SWITCHBOARD"), "Who do they mean? %s: put the plug in" % Controls.key("use"))
 		var top := Rect2(area.position + Vector2(24, 62), Vector2(832, 124))
 		Solid.table(self, Rect2(area.position + Vector2(16, 196), Vector2(848, 288)), Color("5a4230"), 17, Color("8a6440"), 11.0)
 		draw_rect(top, Color("2a211a"))

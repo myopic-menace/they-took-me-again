@@ -91,7 +91,7 @@ class Print extends Mini:
 				2: draw_polyline(PackedVector2Array([p + Vector2(-0.38, 0.24) * k, p + Vector2(0, -0.24) * k, p + Vector2(0.38, 0.24) * k]), c, k * 0.2)
 
 	func _draw() -> void:
-		frame("A FOOTPRINT, IN THE FLOUR", "%s: look. %s: that shoe made it. %s" % [Controls.key("move"), Controls.key("use"), "One more go." if tries == 1 else ""])
+		frame("A FOOTPRINT, IN THE FLOUR", "Which shoe made it? %s: look. %s: that one. %s" % [Controls.key("move"), Controls.key("use"), "One more go." if tries == 1 else ""])
 		var a := area.position
 		Solid.table(self, Rect2(a + Vector2(2, 58), Vector2(876, 420)), Color("5e4232"))
 		for i in 34: # it went everywhere
@@ -242,7 +242,7 @@ class Casebook extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("THE CASEBOOK", "%s: look and change. %s: pick.%s" % [Controls.key("move"), Controls.key("use"), ("  %s for another look" if many() == 5 else "  %s to think a moment") % Controls.key("back")])
+		frame("THE CASEBOOK", "Say who, with what, and why. %s: change it. %s: pick.%s" % [Controls.key("move"), Controls.key("use"), ("  %s for another look" if many() == 5 else "  %s to think a moment") % Controls.key("back")])
 		var a := area.position
 		draw_rect(Rect2(a + Vector2(2, 54), Vector2(876, 336)), PAPER)
 		for i in o.clues.size():

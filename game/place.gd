@@ -569,15 +569,67 @@ func _make_house(id: String, walls: Array) -> void:
 				m.box(Vector3(long * 0.28, span * 0.3, -span * 0.2), Vector3(0.6, 1.5, 0.6), Color("8a5a4a"), 2)
 			m.at()
 		else:
-			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.1, 0.16, r.size.y + 0.1), rc, 13) # inside the edge, or the two show through each other
-			for q: Array in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
-				var along: bool = q[0] == 0
-				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)
-			m.box(mid + Vector3(r.size.x * 0.2, 0.5, -r.size.y * 0.15), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
-			m.cyl(mid + Vector3(-r.size.x * 0.25, 0.15, -r.size.y * 0.2), 0.16, 0.16, 0.7, Props.STEEL)
+			var side := Color(o.get("c", "a8a090")).darkened(0.1)
+			var over := _roofed(id, r)
+			var one := over.size() == 1
+			for q: Rect2 in over:
+				var c := Vector3(q.get_center().x, top, q.get_center().y)
+				m.box(c + Vector3(0, 0.08, 0), Vector3(q.size.x + (0.1 if one else 0.0), 0.16, q.size.y + (0.1 if one else 0.0)), rc, 13) # inside the edge, or the two show through each other
+			for q: Array in _brim(over):
+				m.box(Vector3(q[0].x, top + 0.3, q[0].y), Vector3(q[1].x, 0.55, q[1].y), side, 13)
+			for q: Array in [[Vector2(0.2, -0.15), true], [Vector2(-0.25, -0.2), false]]:
+				var at: Vector2 = Vector2(mid.x, mid.z) + Vector2(r.size) * q[0]
+				if not over.any(func(k: Rect2) -> bool: return k.grow(-0.7).has_point(at)): continue
+				if q[1]: m.box(Vector3(at.x, top + 0.5, at.y), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
+				else: m.cyl(Vector3(at.x, top + 0.15, at.y), 0.16, 0.16, 0.7, Props.STEEL)
 		var n := Kit.show(m.done())
 		add_child(n)
 		h.roof = n
+
+
+## What a flat roof covers: all of it, or, where a corner has no rooms in it (the motel's pool), only what has.
+func _roofed(id: String, r: Rect2i) -> Array:
+	var mine: Array = rooms.filter(func(m: Dictionary) -> bool: return m.house == id).map(func(m: Dictionary) -> Rect2i: return m.rect)
+	var out: Array = []
+	if mine.is_empty(): return [Rect2(r)]
+	for z in range(r.position.y, r.end.y):
+		var from := -1
+		for x in range(r.position.x, r.end.x + 1):
+			var has := x < r.end.x and mine.any(func(k: Rect2i) -> bool: return k.has_point(Vector2i(x, z)))
+			if has and from < 0: from = x
+			elif not has and from >= 0:
+				var above: Array = out.filter(func(k: Rect2) -> bool: return k.position.x == from and k.end.x == x and k.end.y == z)
+				if above.is_empty(): out.append(Rect2(from, z, x - from, 1))
+				else: out[out.find(above[0])] = Rect2(from, above[0].position.y, x - from, above[0].size.y + 1)
+				from = -1
+	return out
+
+
+## The raised edge round a flat roof, [middle, size] a piece: along whatever has no more roof beyond it.
+func _brim(over: Array) -> Array:
+	var out: Array = []
+	if over.size() == 1:
+		var r: Rect2 = over[0]
+		for q: Vector2 in [Vector2(0, -1), Vector2(0, 1), Vector2(-1, 0), Vector2(1, 0)]:
+			out.append([r.get_center() + q * (r.size / 2.0 + Vector2(0.05, 0.05)), Vector2(r.size.x + 0.4, 0.2) if q.x == 0 else Vector2(0.2, r.size.y + 0.4)])
+		return out
+	var has := func(x: float, z: float) -> bool: return over.any(func(k: Rect2) -> bool: return k.has_point(Vector2(x, z)))
+	for r: Rect2 in over:
+		for q: Vector2 in [Vector2(0, -1), Vector2(0, 1), Vector2(-1, 0), Vector2(1, 0)]:
+			var flat := q.x == 0
+			var from := -1.0
+			var n := int(r.size.x if flat else r.size.y)
+			for i in n + 1:
+				var a := r.position + (Vector2(i + 0.5, 0) if flat else Vector2(0, i + 0.5))
+				var b := Vector2(a.x, r.position.y - 0.5 if q.y < 0 else r.end.y + 0.5) if flat else Vector2(r.position.x - 0.5 if q.x < 0 else r.end.x + 0.5, a.y)
+				var edge: bool = i < n and not has.call(b.x, b.y)
+				if edge and from < 0.0: from = i
+				elif not edge and from >= 0.0:
+					var mid := (from + i) / 2.0
+					var at := Vector2(r.position.x + mid, r.position.y if q.y < 0 else r.end.y) if flat else Vector2(r.position.x if q.x < 0 else r.end.x, r.position.y + mid)
+					out.append([at + q * 0.05, Vector2(i - from + 0.3, 0.2) if flat else Vector2(0.2, i - from + 0.3)])
+					from = -1.0
+	return out
 
 
 func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
@@ -1029,11 +1081,32 @@ func _fold(id: String, down: bool) -> void:
 			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
-
-
+		if not h.has("hung"): h["hung"] = _hung(Rect2(q))
+		_put_away(h.hung, down)
+		if down: folded[k] = true
+		else: folded.erase(k)
 	if not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
-	for n: Variant in houses[id].front: # what stands there casts its shadow, and that's all
-		if is_instance_valid(n): (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_put_away(houses[id].front, down)
+
+
+var folded := {} # the houses that are cut down because he's in the one behind them
+var _away := {} # what's gone with them, and wasn't before
+
+## Gone altogether, shadow and all: a shadow with nothing standing in it looks like a mistake.
+func _put_away(l: Array, down: bool) -> void:
+	for n: Variant in l:
+		if not is_instance_valid(n): continue
+		if down and n.visible: _away[n] = true
+		if down: n.visible = false
+		elif _away.erase(n): n.visible = true
+
+
+## What's on the outside of a house's walls, and would hang in the air without them: a shut door, an awning, a sign over the window.
+func _hung(r: Rect2) -> Array:
+	return _still.get_children().filter(func(n: Node) -> bool:
+		if not n is GeometryInstance3D or not r.grow(0.7).has_point(Vector2(n.position.x, n.position.z)) or r.grow(-0.2).has_point(Vector2(n.position.x, n.position.z)): return false
+		if room_of(n.position + n.basis.z.normalized() * 0.3) >= 0: return false # indoors
+		return n.has_meta("wall") or (n.transform * (n as GeometryInstance3D).get_aabb()).position.y > 0.6)
 
 
 ## Whether a house is tall enough, and near enough, to be in the way of a room. The higher up its roof goes, the narrower it is.
@@ -1444,7 +1517,7 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("vision_a", _tex[1])
 	rs.global_shader_parameter_set("vision_b", _tex[0])
 	rs.global_shader_parameter_set("vision_rect", Vector4(x0, z0, w, d))
-	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
+	rs.global_shader_parameter_set("open_sky", 0.85 if sky or key == "moon" else 0.0) # there's no weather up there, but there are roofs
 	Seasons.show(self)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
