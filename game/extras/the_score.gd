@@ -5,7 +5,7 @@ extends RefCounted
 
 const CRAIG := "Craig From School"
 const BOARD := [-77.4, 148.4] # the end of the football field, well away from the big one
-const CAMP := [-21.7, 92.0] # by a bench in the little park
+const CAMP := [-21.7, 92.0] # by a bench in Pocket Park
 const CARS := [[-86.6, 37.1, "8a9a6a"], [-81.4, 37.1, "b0a090"]] # what they came in, up on the sidewalk, out of the way of the traffic
 const HIS := [-100.4, 37.1, "4a6a8a"]
 
@@ -15,7 +15,7 @@ const CASES := [
 			{"at": "tq_score", "place": "pudding", "hint": "It's the football field, out west. Down Whisk Lane, past the elementary school, and it's right after Custard Street. Not the BIG scoreboard. The little one, by the end zone.", "got": "VISITORS 41, home 0. And a 42's already been put out, for tomorrow.",
 				"talk": [["Norb", "\"VISITORS 41. HOME 0.\" We're getting CREAMED."], ["Norb", "The big one hasn't changed in forty years. This one's for the little kids, and it's changed every night."], ["Norb", "It's hung up on nails. There's a 40 in the grass. That was yesterday's."], ["Norb", "And there's a 42, leaning on the post. They know the score BEFORE it happens."],
 					["Norb", "There's a print, too. Long. Flat. No heel."], ["Norb", "That's a slipper. They've come all this way, and they've come in slippers."]]},
-			{"at": "tq_camp", "place": "pudding", "hint": "The slippers go up Whisk Lane, and east, to the little park on Biscuit Street. I'll look by the benches.", "got": "A cereal bowl, a toothbrush and a front door key. Somebody spends his MORNINGS out here.",
+			{"at": "tq_camp", "place": "pudding", "hint": "The slippers go up Whisk Lane, and east, to Pocket Park, by Biscuit Street. I'll look by the benches.", "got": "A cereal bowl, a toothbrush and a front door key. Somebody spends his MORNINGS out here.",
 				"talk": [["Norb", "One bowl. One spoon. One toothbrush, in a mug. It's all been rinsed. It's a very tidy invasion."], ["Norb", "And that's a front door key. So he's got a house. And he's brushing his teeth next to a DUCK POND."],
 					["Norb", "There's a page out of the phone book. MOTELS. There's a circle around one, and it says \"ask them??\""], ["Norb", "Then that's crossed out. Then it's been circled again."], ["Norb", "The tag on the key says Maple. That's MY street."]]},
 			{"at": "tq_cars", "place": "pudding", "hint": "Maple Street, but the far WEST end of it. I go by Wanda's house, over Whisk Lane, and I look for something that isn't from around here.", "got": "Two cars from NEBRASKA, with cobwebs on the tires. And a car from here, with a bed made up in the back.",

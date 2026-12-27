@@ -30,7 +30,7 @@ const CASES := [
 				"talk": [["Norb", "Something with three feet went by your window last night. What was it?"], ["Mrs. Hendershot", "I didn't see anything, dear."], ["Norb", "..."], ["Norb", "You logged a leaf once. You gave it a name."], ["Mrs. Hendershot", "It was a very quiet night, Norbert. Mind my clogs. They're drying."]]},
 			{"at": "rt_fall", "place": "pudding", "wet": true, "hint": "Follow the tracks. They go west on Maple Street, and south on Farm Lane, nearly to Gravy Boulevard.", "early": "It's dried up. There's nothing to follow till there's some more mud.", "got": "It fell over, and left two dents: a long one and a short one. There's a pink curler in the short one.", "no": "That's a curler, sweetie. Half of Maple Street has curlers.",
 				"talk": [["Norb", "It fell over. There's a long dent, and there's a short dent, side by side."], ["Norb", "And there's a tally, done with a finger. That's seven. It's fallen over seven times, and it's keeping score."], ["Norb", "There's something in the mud. It's pink. It's a hair curler."]]},
-			{"at": "rt_tape", "place": "pudding", "hint": "They go on south, across the road, and into the little park.", "got": "A washing line, tied across the park at chest height. And our own egg timer, set to forty seconds.",
+			{"at": "rt_tape", "place": "pudding", "hint": "They go on south, across the road, and into Pocket Park.", "got": "A washing line, tied across the park at chest height. And our own egg timer, set to forty seconds.",
 				"talk": [["Norb", "That's a washing line. It's tied across the grass, chest high. You couldn't dry a sock on that."], ["Norb", "There's an egg timer on the stump. It's set to forty seconds. Nobody's ever eaten a forty second egg."], ["Norb", "...That's our egg timer."]]}],
 		"at": "@Mom", "place": "pudding", "hint": "That's our egg timer. Ask Mom who's been borrowing it.", "talk": [["Norb", "Mother. Sit down. Something with three feet has got our egg timer."], ["Mom", "Oh, hon. Did you see what it said?"], ["Norb", "Forty seconds."], ["Mom", "(She's very pleased about something.)"]],
 		"q": ["It's one man, with a very wide CANE", "It's two people, tied together at the ANKLE", "It's a stool. It's gotten LOOSE"], "right": 1,
@@ -39,7 +39,7 @@ const CASES := [
 			["Norb", "It's the middle one, Mother. It's been the middle one the whole way down Farm Lane."], ["Mom", "(She's writing it on her hand.)"]],
 		"truth": "It's my mother and Mrs. Hendershot, tied together with a dish towel, at five in the morning. I told them to start on the middle foot. They haven't fallen over since.",
 		"end": "There's new tracks by the gate. They've got FOUR feet now. They've let Wanda in.",
-		"post": ["PAIR FINISHES RACE", "\"So that's what's down there,\" say neighbors", "Two Maple Street women have reached the far end of the little park for the first time in twenty-six years. They put it down to coaching. The coach, who would not give his name, or stand up, said it was a matter of evidence."]},
+		"post": ["PAIR FINISHES RACE", "\"So that's what's down there,\" say neighbors", "Two Maple Street women have reached the far end of Pocket Park for the first time in twenty-six years. They put it down to coaching. The coach, who would not give his name, or stand up, said it was a matter of evidence."]},
 
 	{"id": "occupant", "turn": 62, "from": 5, "sticker": "eye", "tell": 2, "title": "Dear Occupant", "lead": "Nobody in this town's had a tender coupon in four months. Somebody's got ALL of them, and he's not even using them.",
 		"stops": [
@@ -101,7 +101,7 @@ static func mouth() -> Vector3:
 
 # ================================================================ what's out there
 
-## Along Maple Street, down Farm Lane, over Gravy Boulevard, and into the little park.
+## Along Maple Street, down Farm Lane, over Gravy Boulevard, and into Pocket Park.
 const TRAIL := [[20.8, 37.2], [0.8, 37.2], [-1.0, 39.0], [-1.0, 57.6], [-1.0, 71.2], [-14.0, 71.4], [-16.0, 76.0], [-18.5, 82.0]]
 const FALL := [-1.0, 57.6]
 const TAPE := [-18.5, 82.8]

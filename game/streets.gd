@@ -73,14 +73,14 @@ const LOTS := {
 ## Bigger things: where, which stage they're in, and what they're called on his map. Whoever builds one keeps inside it, and
 ## nothing else is put there. The south side of each is on a sidewalk.
 const GROUNDS := {
-	"elementary": [Rect2i(-132, 74, 60, 46), 1, "Elementary school"], "small_park": [Rect2i(-60, 74, 50, 46), 1, "Little park"],
+	"elementary": [Rect2i(-132, 74, 60, 46), 1, "Elementary school"], "small_park": [Rect2i(-60, 74, 50, 46), 1, "Pocket Park"],
 	"city_hall": [Rect2i(128, 74, 48, 18), 2, "City Hall"], "grocery": [Rect2i(186, 130, 48, 18), 2, "Groceries"],
 	"used_cars": [Rect2i(128, 186, 24, 18), 2, "Used cars"], "car_wash": [Rect2i(152, 186, 12, 18), 2, "Car wash"], "lodge": [Rect2i(164, 186, 12, 18), 2, "The lodge"], "storage": [Rect2i(186, 186, 48, 18), 2, "Storage"],
 	"hospital": [Rect2i(246, 18, 50, 18), 2, "Hospital"], "courthouse": [Rect2i(246, 46, 25, 18), 2, "Courthouse"], "jail": [Rect2i(271, 46, 25, 18), 2, "Jail"],
 	"fire": [Rect2i(246, 74, 25, 18), 2, "Fire station"], "community": [Rect2i(271, 74, 25, 18), 2, "Community center"], "senior": [Rect2i(246, 102, 25, 18), 2, "Senior center"], "buses": [Rect2i(271, 102, 25, 18), 2, "Bus station"],
 	"market": [Rect2i(246, 130, 25, 18), 2, "Market lot"], "dog_park": [Rect2i(271, 130, 25, 18), 2, "Dog park"], "garden": [Rect2i(246, 158, 50, 18), 2, "Community garden"], "motel": [Rect2i(246, 186, 50, 18), 2, "Motel"],
 	"high": [Rect2i(-132, 130, 60, 46), 3, "High school"], "church": [Rect2i(-132, 186, 20, 40), 3, "Church"], "graveyard": [Rect2i(-111, 186, 39, 40), 3, "Graveyard"], "farm_stand": [Rect2i(-132, 240, 20, 20), 3, "Farm stand"], "crops": [Rect2i(-111, 232, 39, 28), 3, "Somebody's corn"],
-	"trailers": [Rect2i(-60, 216, 108, 44), 3, "Trailer park"], "factory": [Rect2i(60, 216, 58, 44), 3, "Factory"], "big_park": [Rect2i(130, 214, 104, 46), 3, "Big park"], "old_works": [Rect2i(246, 216, 50, 44), 3, "The old works"],
+	"trailers": [Rect2i(-60, 216, 108, 44), 3, "Trailer park"], "factory": [Rect2i(60, 216, 58, 44), 3, "Factory"], "big_park": [Rect2i(130, 214, 104, 46), 3, "Custard Park"], "old_works": [Rect2i(246, 216, 50, 44), 3, "The old works"],
 	"middle": [Rect2i(306, 184, 60, 20), 3, "Middle school"], "preschool": [Rect2i(306, 232, 24, 28), 3, "Preschool"], "water_tower": [Rect2i(336, 232, 20, 28), 3, "Water tower"],
 	"power": [Rect2i(130, 270, 50, 16), 3, "Power station"], "water": [Rect2i(186, 270, 48, 16), 3, "Water works"], "factory2": [Rect2i(246, 270, 60, 16), 3, "Factory"], "radio": [Rect2i(312, 270, 40, 16), 3, "Radio station"],
 }
@@ -366,4 +366,4 @@ static func notes() -> Array:
 
 ## The parts of town, for the page of his map with all of it on: what he calls them, not what they're called.
 static func parts() -> Array:
-	return [[52, 27, "HOME BASE"], [-100, -10, "Our side"], [212, 84, "Downtown"], [212, -20, "The nice end"], [336, 110, "The far end"], [30, 160, "Down the hill"], [-100, 150, "SCHOOL"], [-90, 208, "Graves"], [184, 238, "Big park"], [90, 238, "Factory"], [-6, 238, "Trailers"], [270, 26, "Hospital"], [270, 194, "Motel"]]
+	return [[52, 27, "HOME BASE"], [-100, -10, "Our side"], [212, 84, "Downtown"], [212, -20, "The nice end"], [336, 110, "The far end"], [30, 160, "Down the hill"], [-100, 150, "SCHOOL"], [-90, 208, "Graves"], [184, 238, "Custard Park"], [90, 238, "Factory"], [-6, 238, "Trailers"], [270, 26, "Hospital"], [270, 194, "Motel"]]
