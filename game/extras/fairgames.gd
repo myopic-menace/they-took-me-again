@@ -276,9 +276,10 @@ class Scream extends Turns.Desk:
 		draw_circle(k, 15, Color("3a4a5a"))
 		draw_circle(k, 9, Color("0a0c10"))
 		draw_circle(k + Vector2(25, -12), 7 if red else 4, Color("ff4a3a") if red else Color("5a2a2a"))
-		draw_rect(Rect2(room.position + Vector2(28, 282), Vector2(330, 16)), Color(0, 0, 0, 0.5)) # his lungs
-		draw_rect(Rect2(room.position + Vector2(28, 282), Vector2(330 * air, 16)), Color("e05a4a") if spent or air < 0.25 else UI.GREEN)
-		text(room.position + Vector2(28, 318), "BREATHE!" if spent else "AIR", 19, UI.AMBER if spent else UI.DIM, Kit.bold)
+		if not done: # his lungs. What he says at the end goes there
+			draw_rect(Rect2(room.position + Vector2(28, 282), Vector2(330, 16)), Color(0, 0, 0, 0.5))
+			draw_rect(Rect2(room.position + Vector2(28, 282), Vector2(330 * air, 16)), Color("e05a4a") if spent or air < 0.25 else UI.GREEN)
+			text(room.position + Vector2(28, 318), "BREATHE!" if spent else "AIR", 19, UI.AMBER if spent else UI.DIM, Kit.bold)
 		if shown <= 0.0 and not done and clock >= 0.0:
 			var w := mini(int(clock / BEAT), o.shots[shot].size() - 1)
 			block(Rect2(room.position + Vector2(400, 16), Vector2(430, 70)), o.shots[shot][w], 46 if not surprise() else 25, PAPER, Kit.bold, true)

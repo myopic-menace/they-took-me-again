@@ -2917,7 +2917,8 @@ func _four() -> Array:
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
 			await say("Norb", ["I'm... taking the trash for a walk.", "I'm not Norbert. I'm a SHRUB, ma'am.", "I'm inspecting the sidewalk. It's... all here."][(int(G.looked.mom_saw) - 1) % 3])
 			g.hush()
-			await Nabbed.back(self, g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2)),
+			await Nabbed.back(self),
+		"sent": func() -> Vector3: return g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2), # behind her, not at the kitchen table
 		},
 
 	{"id": "bowl", "place": "pudding", "back": "lanes", "goal": "Look around Pudding Lanes", "sub": "Mom came in here, with a hot dish. So where is she?", "at": func() -> String: return "trophies" if "trophy" not in G.clues else "@Regular Steve", "need": ["bowled"], "mom_away": true, "clues": ["trophy", "steve"], "wears": {"shoes": "bowling"}, "gives": ["shoes"],
@@ -3949,7 +3950,7 @@ func _six() -> Array:
 		"cast": func() -> void:
 			if G.place == "basement":
 				var chair: bool = G.flags.get("ending", "") == "zib" # he's put one out for him
-				g.place.person("Zib", 7.3, 4.5, 270, "sit" if chair else "stand")
+				if not WhoSpoon.away(g): g.place.person("Zib", 7.3, 4.5, 270, "sit" if chair else "stand")
 				if chair and not g.place.things.has("zib_chair"):
 					g.place.put("chair", 7.3, 4.5, 270, {}, {"id": "zib_chair", "free": true, "name": "Zib's chair", "look": "It's got his name on it. I laminated it."})
 				g.place.unlock("storage_door")

@@ -448,7 +448,7 @@ class Dishes extends Hands:
 	func _gui_input(e: InputEvent) -> void:
 		if ended or shine > 0.0 or not e is InputEventMouseMotion: return
 		var was := sponge
-		sponge = (mouse_at(e) - area.position - Vector2(20, 60)).clamp(Vector2(60, 60), Vector2(780, 350))
+		sponge = (e.position - area.position - Vector2(20, 60)).clamp(Vector2(60, 60), Vector2(780, 350))
 		rub(was, sponge.move_toward(was, maxf(0.0, was.distance_to(sponge) - 40.0)), 0.016)
 
 	func _draw() -> void:
@@ -613,7 +613,7 @@ class Bag extends Hands:
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion and not ended and rest <= 0.0:
-			hand = (mouse_at(e) - area.position - Vector2(20, 60)).clamp(Vector2(110, 150), Vector2(730, 340))
+			hand = (e.position - area.position - Vector2(20, 60)).clamp(Vector2(110, 150), Vector2(730, 340))
 			_feel()
 
 	func _draw() -> void:
@@ -775,7 +775,7 @@ class Brush extends Hands:
 	func _gui_input(e: InputEvent) -> void:
 		if ended or rest > 0.0 or not e is InputEventMouseMotion: return
 		var was := at
-		at = (mouse_at(e) - area.position - Vector2(20, 60)).clamp(Vector2(60, 50), Vector2(610, 350))
+		at = (e.position - area.position - Vector2(20, 60)).clamp(Vector2(60, 50), Vector2(610, 350))
 		stroke(minf(was.distance_to(at), 40.0))
 
 	func _draw() -> void:
