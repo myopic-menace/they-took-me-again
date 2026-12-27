@@ -17,8 +17,8 @@ extends RefCounted
 const WEAR := {
 	"hv": {"coat": "", "print": "", "top": "4a6a8a", "legs": "3a4458", "shorts": false, "sandals": "", "socks": "", "shoes": "8a5a30", "vest": "f07a28", "strips": "f0f0d8", "hat": "hardhat", "hat_c": "f4f0e4", "holds": "clipboard"},
 	"st": {"coat": "", "print": "", "top": "f0ece0", "legs": "3a3a44", "shorts": false, "bib": "3a7a4a", "hat": "papercap"},
-	"dl": {"coat": "", "print": "", "top": "a07040", "legs": "a07040", "hat": "cap", "hat_c": "7a4e28", "sandals": "", "shoes": "2a2220", "holds": "parcel", "badge": true},
-	"tr": {"coat": "", "print": "", "top": "e0584a", "pat": 4, "legs": "d8c8a0", "camera": true, "hat": "bucket", "hat_c": "f0e8d0"},
+	"dl": {"coat": "", "print": "", "top": "7a4a2c", "legs": "7a4a2c", "hat": "cap", "hat_c": "5e3a22", "sandals": "", "shoes": "2a2220", "holds": "parcel", "badge": true},
+	"tr": {"coat": "", "print": "", "top": "c83c34", "pat": 4, "legs": "d8c8a0", "camera": true, "hat": "bucket", "hat_c": "e4d4a8"},
 	"gu": {"coat": "", "print": "", "top": "4a6498", "legs": "2c3450", "shorts": false, "sandals": "", "socks": "", "shoes": "1a1a1e", "tie": "14161e", "badge": true, "hat": "cap", "hat_c": "2c3c68", "holds": "flashlight"},
 	"sc": {"coat": "f4f4f0", "print": "", "top": "4aa8a0", "legs": "4aa8a0", "shorts": false, "steth": true, "hat": ""},
 	"bw": {"coat": "", "print": "", "top": "f4f0e0", "legs": "f4f0e0", "shorts": false, "sandals": "", "socks": "", "shoes": "e8e0c8", "gloves": "d8b060", "hat": "veil"},

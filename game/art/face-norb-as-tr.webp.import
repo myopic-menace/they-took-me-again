@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5c1u6qu3gqav"
-path="res://.godot/imported/face-norb-st-bare.webp-40a7b8916be87f02a81108db17fd93a2.ctex"
+uid="uid://dmig27sibbau4"
+path="res://.godot/imported/face-norb-as-tr.webp-5b05a63f20c8c65e59d8d2a823234bc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/face-norb-st-bare.webp"
-dest_files=["res://.godot/imported/face-norb-st-bare.webp-40a7b8916be87f02a81108db17fd93a2.ctex"]
+source_file="res://art/face-norb-as-tr.webp"
+dest_files=["res://.godot/imported/face-norb-as-tr.webp-5b05a63f20c8c65e59d8d2a823234bc3.ctex"]
 
 [params]
 
