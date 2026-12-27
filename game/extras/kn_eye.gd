@@ -4,7 +4,7 @@ extends RefCounted
 ## numbered card. The last one leads to something. And going back over his notes on a case, which rules out a clue that proves nothing
 ## (proof.gd, for as long as that's there). SPOILERS: docs/spoilers/knacks-SPOILERS.md
 
-const OVER := "Go back over my notes"
+const AGAIN := "Go back over my notes"
 const SPOTS := {
 	"eye_bus": {"at": 2, "by": "busstop", "off": [-2.4, 1.0], "name": "Two heel marks", "say": [["Norb", "Somebody stands here every morning. The left heel's deeper. He leans left."], ["Norb", "The bus comes from the right. ...He isn't looking for the bus. He's looking at whoever's on the bench."]]},
 	"eye_mat": {"at": 2, "by": "dinerdoor", "off": [1.5, 1.2], "name": "A doormat", "say": [["Norb", "It's worn out on the inside half. The outside half's like new."], ["Norb", "They come in fast, and they leave slowly."]]},
@@ -28,7 +28,7 @@ static func left_for(id: String) -> int:
 
 
 ## What else he can pick when he's naming somebody, or showing what proves it (proof.gd asks for it).
-static func naming(s: Story, id: String) -> Array: return [[OVER, over.bind(s, id)]] if left_for(id) > 0 else []
+static func naming(s: Story, id: String) -> Array: return [[AGAIN, over.bind(s, id)]] if left_for(id) > 0 else []
 
 
 static func over(s: Story, id: String) -> void:
