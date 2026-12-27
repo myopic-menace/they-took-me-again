@@ -180,6 +180,7 @@ static func got(id: String) -> Array:
 	var out: Array = []
 	for i in Cases.clues(id).x:
 		if line(id, i) != "": out.append(line(id, i))
+	if Grill.more(id) != "": out.append(Grill.more(id)) # last, so that nothing else changes places
 	return out
 
 

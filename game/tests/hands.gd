@@ -498,7 +498,7 @@ func fees() -> void:
 	for c: Dictionary in Cases.LIST:
 		var n := Purse.fee(g, c, false)
 		if n < Purse.CASE or n > 40: check(false, "%s pays $%d" % [c.id, n])
-	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Purse.FIRST, "a quick one near home pays the least")
+	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Clean.QUICK, "a quick one near home pays the least")
 	Extras.box("purse").clear()
 	G.cases = {"pie": -1}
 	check(Purse.late() == 0 and Purse.late() == 0, "a new game isn't owed anything")

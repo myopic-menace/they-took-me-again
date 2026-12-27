@@ -102,10 +102,12 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	o["keep"] = bool(c.has("gift") and c.gift not in G.owned)
 	if o.keep: G.owned.append(c.gift)
 	o["paper"] = Cases.closed() == 1
-	o["cash"] = Purse.fee(s.g, c, first)
+	o["clean"] = Clean.shut(c.id, first)
+	o["cash"] = Purse.fee(s.g, c, o.clean)
+	o["client"] = Clients.pays(c, o.clean)
 	o["from"] = Fresh.of(Purse.FROM)
 	var had := Purse.cash()
-	Purse.earn(null, int(o.cash)) # it's on the card, so it doesn't need a notice too
+	Purse.earn(null, int(o.cash) + int(o.client)) # it's on the card, so it doesn't need a notice too
 	G.points += int(o.points)
 	G.cred += int(o.cred)
 	o["rank"] = risen()
@@ -160,10 +162,14 @@ class Card extends Mini:
 		if draws: draw_multiline_string(f, top() + Vector2(x, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, wide, px, -1, c)
 		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, wide, px).y
 
+	func c_() -> Dictionary: return o.c
+
 	## What he got, on one line, and anything that doesn't come with every case under it.
 	func got() -> Array:
 		var l: Array = ["+%d Good Boy Point%s     +%d credibility" % [o.points, "" if o.points == 1 else "s", o.cred]]
+		if int(o.get("client", 0)) > 0: l.append("+$%d from %s" % [o.client, c_().client.who])
 		if int(o.get("cash", 0)) > 0: l.append("+$%d %s (%s)" % [o.cash, o.get("from", Purse.FROM[0]), Purse.so_far()])
+		if o.get("clean", false) and Cases.closed() >= Clean.FROM: l.append("Clean work: $%d of that" % (Clean.worth(c_()) + Clients.tip(c_())))
 		if o.keep: l.append("Something new in his pockets")
 		if o.level > 0: l.append("Detecting: level %d" % o.level)
 		if o.paper: l.append("He's in the paper! The box is on Maple Street.")
