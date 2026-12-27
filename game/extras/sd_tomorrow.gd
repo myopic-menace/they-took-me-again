@@ -7,7 +7,7 @@ extends RefCounted
 ## There's no clock on this one, and nobody behind him. That's the first clue.
 ## Sides.sub("sd_tomorrow"): cop, ida, dot, kiran (he's tried to stop that one), read (all fourteen), made (his own front page), k (what she's said since).
 
-const SIDE := {"id": "sd_tomorrow", "n": 7.4, "title": "Tomorrow's Paper", "sticker": "paper", "long": true,
+const SIDE := {"id": "sd_tomorrow", "n": 7.45, "title": "Tomorrow's Paper", "sticker": "paper", "long": true,
 	"lead": "It's TOMORROW'S paper, and it's got today in it. It says what everybody's going to do. It knew I'd open it.",
 	"truth": "Merritt Crane asked everybody what they always do, and wrote it down two weeks ahead. She was off to Toledo. I printed a different one."}
 const CRANE := {"win": ["COLUMMNIST MISSES BUS", "by N. Plunkett, guest", "Merritt Crane didn't go to Toledo. She found a mistake on a board. A man gave her a newspaper, and she argued with it. \"Toledo will keep,\" she said. The writer of this column would like it known that he called it."]}

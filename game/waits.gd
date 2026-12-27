@@ -81,11 +81,17 @@ static func _behind(id: String) -> Dictionary:
 	return CvTown.INFO.get(k.substr(3), {}) if k.begins_with("cv_") else {}
 
 
+## Who works there. One place has somebody else every day, and lists them all.
+static func _staff(i: Dictionary) -> Array:
+	var who: Variant = i.get("who", "")
+	return (who as Dictionary).keys() if who is Dictionary else who if who is Array else [who]
+
+
 static func _wanted(s: Story, id: String, i: Dictionary) -> bool:
 	if not i.has("hours"): return false
 	var at: String = str(Cases.next(G.follow).get("at", "")) if G.follow != "" else s.goal_id()
 	at = at.get_slice(":", at.count(":"))
-	var who: Array = (i.who.keys() if i.get("who") is Dictionary else [i.get("who", "")]) + i.get("too", []).map(func(q: Array) -> String: return q[0])
+	var who: Array = _staff(i) + i.get("too", []).map(func(q: Array) -> String: return q[0])
 	if at.begins_with("@"): return at.substr(1) in who
 	var p := s.g.place
 	return p.things.has(at) and at != id and p.room_of(p.things[at].at) >= 0 and p.room_of(p.things[at].at) == p.room_of(p.things[id].at + Vector3(0, 0, -1.2))
@@ -97,5 +103,5 @@ static func stand_in(p: Place, id: String) -> String:
 	for q: Array in [["shops", "sh_"], ["eats", "et_"], ["services", "sv_"]]:
 		for k: String in p.get_meta(q[0], {}):
 			var door_: String = q[1] + k + "_door"
-			if _behind(door_).get("who", "") == id.substr(1) and p.things.has(door_): return door_
+			if id.substr(1) in _staff(_behind(door_)) and p.things.has(door_): return door_
 	return id
