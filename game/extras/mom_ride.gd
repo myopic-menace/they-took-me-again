@@ -17,23 +17,23 @@ const WAY := [Vector2(90, 41), Vector2(125, 41), Vector2(125, 95), Vector2(-3, 9
 const STATION := [
 	[[DALE, "I've called your mother."], ["Norb", "You did WHAT?"], [DALE, "It's procedure."], ["Norb", "I'm thirty four!"], [DALE, "It's on the form, son. \"In case of Norbert.\""], ["in"],
 		["Mom", "Hello, Dale. What was it this time?"], ["why"], ["Mom", "Did he have his scarf on?"], [DALE, "He did, Barb."], ["Mom", "Well, that's something. Come along, hon."]],
-	[[DALE, "She's on her way."], ["Norb", "You could just lock me UP. I've got RIGHTS."], [DALE, "I offered, son. She says you don't sleep in a strange bed."], ["in"], ["Mom", "I brought you a plate, Dale."], ["why"],
+	[[DALE, "She's on her way."], ["Norb", "You could just lock me up. I've got rights."], [DALE, "I offered, son. She says you don't sleep in a strange bed."], ["in"], ["Mom", "I brought you a plate, Dale."], ["why"],
 		["Norb", "You're BRIBING him!"], ["Mom", "It's meatloaf, sweetie. Get your hat."]],
 	[["Norb", "I want my phone call."], [DALE, "Go ahead."], ["Norb", "..."], ["Norb", "I don't know any other numbers."], ["in"], ["Mom", "I was already in the car, hon."], ["why"], ["Mom", "Again?"], ["Norb", "It was a DIFFERENT again."]]]
 const RIDES := [
 	[["Norb", "Home's the other way. I can SEE it."], ["Mom", "I know, hon. I thought we'd take the long way."], ["Norb", "It's on the same STREET!"], ["Mom", "Seat belt."], ["Norb", "..."], ["Mom", "You know you can tell me anything."],
 		["Norb", "The Fifth Amendment says I don't have to."], ["Mom", "That's all right. I'll wait."], ["Norb", "How long IS the long way?"], ["Mom", "It depends on you, sweetie."], ["Norb", "That's an interrogation. This is a MOBILE interrogation."], ["Mom", "There's a mint in the glove box."], ["Norb", "...Thank you."]],
-	[["Norb", "Your blinker's on."], ["Mom", "I'm turning, hon."], ["Norb", "When?"], ["Mom", "When we get there."], ["Norb", "It's been on since the library."], ["Mom", "Then everybody's had plenty of notice."], ["Norb", "A man just passed us, Mother. He was WALKING."],
+	[["Norb", "Your blinker's on."], ["Mom", "I'm turning, hon."], ["Norb", "When?"], ["Mom", "When we get there."], ["Norb", "It's been on since the library."], ["Mom", "Then everybody's had plenty of notice."], ["Norb", "A man just passed us, Mother. He was walking."],
 		["Mom", "Well, wave to him."], ["Norb", "He waved first. He's ENJOYING this."], ["Mom", "When you were six you got stuck in a mailbox."], ["Norb", "I was checking it."], ["Mom", "They had to cut the mailbox, sweetie."], ["Norb", "It was a very suspicious mailbox."]],
-	[["Mom", "I'm not mad."], ["Norb", "Okay."], ["Mom", "I'm not even disappointed."], ["Norb", "That's WORSE! What's LEFT?"], ["Mom", "I'm just driving, hon."], ["Norb", "..."], ["Norb", "Say something."], ["Mom", "Ida's got a new hose."],
-		["Norb", "How many gallons a minute?"], ["Mom", "I didn't ask."], ["Norb", "You didn't ASK? Mother! That's the whole STORY!"], ["Mom", "You can ask her tomorrow. If you're home."]],
-	[["Mom", "Shall we have the radio on?"], ["Norb", "They listen through it."], ["Mom", "It's only the polka hour."], ["Norb", "That's when they LISTEN."], ["Mom", "Oh, I like this one."], ["Norb", "They've got a man in there on the tuba."], ["Mom", "(She's humming.)"],
-		["Norb", "...It's catchy. That's how they get you."], ["Mom", "You used to dance to this one. On the coffee table."], ["Norb", "That was never PROVED."], ["Mom", "There's a photograph, hon."]],
+	[["Mom", "I'm not mad."], ["Norb", "Okay."], ["Mom", "I'm not even disappointed."], ["Norb", "That's WORSE! What's left?"], ["Mom", "I'm just driving, hon."], ["Norb", "..."], ["Norb", "Say something."], ["Mom", "Ida's got a new hose."],
+		["Norb", "How many gallons a minute?"], ["Mom", "I didn't ask."], ["Norb", "You didn't ask? Mother! That's the whole STORY!"], ["Mom", "You can ask her tomorrow. If you're home."]],
+	[["Mom", "Shall we have the radio on?"], ["Norb", "They listen through it."], ["Mom", "It's only the polka hour."], ["Norb", "That's when they listen."], ["Mom", "Oh, I like this one."], ["Norb", "They've got a man in there on the tuba."], ["Mom", "(She's humming.)"],
+		["Norb", "...It's catchy. That's how they get you."], ["Mom", "You used to dance to this one. On the coffee table."], ["Norb", "That was never proved."], ["Mom", "There's a photograph, hon."]],
 	[["Mom", "And did you find what you were looking for?"], ["Norb", "I was looking for the truth."], ["Mom", "Was it in there?"], ["Norb", "They came in before I got to it."], ["Mom", "It's always in the last place, hon. That's where I found your other sandal."],
 		["Norb", "You used to be on nights, Mother. In the kitchen. I SAW you. Ten o'clock, with a cookie."], ["Mom", "When was this?"], ["Norb", "1996. I was in the cupboard. I had a flashlight."], ["Mom", "..."], ["Mom", "Well. Now we've both been caught."]]]
 const HOME := [
 	[["Mom", "Here we are. There's soup on."], ["Norb", "What kind?"], ["Mom", "The kind you like, sweetie. I put it on before Dale called."]],
-	[["Mom", "There. Home. Now, that wasn't so long."], ["Norb", "It was a YEAR."], ["Mom", "Wipe your feet, hon."]],
+	[["Mom", "There. Home. Now, that wasn't so long."], ["Norb", "It was a year."], ["Mom", "Wipe your feet, hon."]],
 	[["Norb", "Can we not tell anybody about this?"], ["Mom", "I won't say a word."], ["Mom", "Ida already waved, hon. From the window."]]]
 const FACTS := ["You get one phone call. That's not actually a law. It's just something people SAY on television.", "The first police car ran on batteries. In Ohio. It got as far as the first drunk man, and it stopped."]
 

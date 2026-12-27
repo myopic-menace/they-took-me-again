@@ -26,8 +26,8 @@ const HUH := {"Night Guard Phil": ["Hello? We do have maps!", "Is that the floor
 	"Ms. Quill": ["That floor is overdue."]}
 const ANYBODY := ["What was that?", "Somebody there?", "Hm?", "That's not the pipes."]
 const NOBODY := ["Nobody. Huh.", "Must be the cat.", "It's an old floor.", "I'm hearing things again."]
-const OOPS := ["That one was load bearing.", "The floor's an informant.", "That wasn't me. That was 1911.", "It's telling them where I am. In CREAK.", "Every house has one that talks."]
-const CRUNCH := ["It's like walking on cereal.", "Gravel. It's a doorbell for your feet.", "That's not a path. That's an ALARM.", "Who puts down LOUD ground?"]
+const OOPS := ["That one was load bearing.", "The floor's an informant.", "That wasn't me. That was 1911.", "It's telling them where I am. In creak.", "Every house has one that talks."]
+const CRUNCH := ["It's like walking on cereal.", "Gravel. It's a doorbell for your feet.", "That's not a path. That's an alarm.", "Who puts down LOUD ground?"]
 const FACTS := ["Some castles had floors that chirped when you stepped on them. On purpose. They called it a nightingale floor. I call it my mother's landing.",
 	"A creak is two pieces of wood that disagree.", "Gravel's the oldest burglar alarm there is. You can't cut the wire.",
 	["night", "Sound carries farther at night. That's not spooky, it's the cold air. It's ALSO spooky."]]

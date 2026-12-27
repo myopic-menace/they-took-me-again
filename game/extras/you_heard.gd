@@ -33,14 +33,14 @@ const HEARD := {
 		"Ms. Quill": [["Ms. Quill", "The gentleman came in, Mr. Plunkett. He stood at my desk for the whole of a morning."], ["Norb", "What did he say?"], ["Ms. Quill", "\"B flat.\""], ["Norb", "And what did YOU say?"], ["Ms. Quill", "I have lent him the sequel. It has every page. I counted them in front of him."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "I had a call, son. Two men running down Maple Street, and one of them was yelling about a library."], ["Norb", "Did you look into it?"], ["Sheriff Buckley", "I figured it was reading week."]]},
 	"sd_curb": {
-		"Mom": [["Mom", "The trash man wouldn't take the trash today, hon. He asked me if I'd LOOKED through it first."], ["Norb", "He's right, Mother. You should."], ["Mom", "It was potato peels."], ["Norb", "How MANY?"]],
+		"Mom": [["Mom", "The trash man wouldn't take the trash today, hon. He asked me if I'd LOOKED through it first."], ["Norb", "He's right, Mother. You should."], ["Mom", "It was potato peels."], ["Norb", "How many?"]],
 		"Gus": [["Gus", "Trash man's in here with a box."], ["Norb", "What does he do with it?"], ["Gus", "Reads. Says \"no\". Reads."]]},
 	"sd_steps": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I've had nine people in here, son. They all say they're being followed. By somebody short."], ["Norb", "And what did you tell them?"], ["Sheriff Buckley", "Four. On a scale of one to five."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "That child asked me if I feel WATCHED, Norbert."], ["Norb", "What did you say?"], ["Mrs. Hendershot", "I said I'm fully booked on the other side of it."]]},
 	"sd_left": {
 		"Dot": [["Dot", "A little car came through here, hon. It had a boot on it. It waited at the pump."], ["Norb", "What did you do?"], ["Dot", "I washed its windshield. It's the size of a cracker."]],
-		"Wanda": [["Wanda", "Somebody's bought that house on Biscuit Street, sugar. They said the lady was so COMFORTABLE."], ["Norb", "That's the cork."]]},
+		"Wanda": [["Wanda", "Somebody's bought that house on Biscuit Street, sugar. They said the lady was so comfortable."], ["Norb", "That's the cork."]]},
 	"sd_dish": {
 		"Wanda": [["Wanda", "The dish was on my step this morning, sugar. Twenty years I've fed this town. Nobody ever left ME supper."], ["Norb", "What was in it?"], ["Wanda", "I don't know yet, hon. I'm still looking at the lid."]],
 		"Gus": [["Gus", "Dish came."], ["Norb", "Did you fill it?"], ["Gus", "Eggs."], ["Norb", "How many eggs?"], ["Gus", "It's a big dish."]]},
@@ -55,7 +55,7 @@ const HEARD := {
 		"Mom": [["Mom", "They showed the end again on Sunday, hon. For everybody who missed it."], ["Norb", "What was behind the door?"], ["Mom", "Another door."]]},
 	"sd_cord": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I told all forty of them whose it was."], ["Norb", "Were they angry?"], ["Sheriff Buckley", "Thirty of them asked if there was a waiting list."]],
-		"Mrs. Hendershot": [["Mrs. Hendershot", "10:40. Your mother, in her good coat, with a very long rope and a little girl."], ["Norb", "You KNEW?"], ["Mrs. Hendershot", "I'm on the third socket, dear."]]},
+		"Mrs. Hendershot": [["Mrs. Hendershot", "10:40. Your mother, in her good coat, with a very long rope and a little girl."], ["Norb", "You knew?"], ["Mrs. Hendershot", "I'm on the third socket, dear."]]},
 	"sd_ducks": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say pine.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},

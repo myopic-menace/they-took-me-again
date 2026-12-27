@@ -18,7 +18,7 @@ static var force := "" # for tests and pictures: "snow" or "dark"
 static var heavy := 1.0 # how hard it comes down that day: 0 is any other snow
 static var pitch := 1.0 # how dark it gets without the street lights: 0 is any other night
 
-const FACTS := ["The longest anybody's ever been snowed in is on a mountain, in Antarctica, on PURPOSE. They get a hat.",
+const FACTS := ["The longest anybody's ever been snowed in is on a mountain, in Antarctica, on purpose. They get a hat.",
 	"A snow plow's just a truck that's been told it can't get through.",
 	["night", "When the lights went out in Los Angeles, people called the police about a big cloud in the sky. It was the MILKY WAY. It had been there the whole time."],
 	["night", "A candle's got about the same light in it as one firefly's good weekend. I worked it out on a napkin."]]
@@ -40,7 +40,7 @@ const TALK := {
 		"Wanda": [["Wanda", "The freezer's off, so it's all half price till it melts."], ["Norb", "What's melted so far?"], ["Wanda", "Me, sugar. I've been carrying ice cream."]],
 		"Dot": [["Dot", "Pumps are out."], ["Norb", "What about the donuts?"], ["Dot", "Donuts don't plug in."]],
 		"Kiran": [["Kiran", "It's so quiet, dude. I can hear my own shirt."], ["Norb", "What's it saying?"], ["Kiran", "\"Go home, Kiran.\""]],
-		"Sheriff Buckley": [["Sheriff Buckley", "Evening, son. Watch your step."], ["Norb", "Is there anything I should KNOW?"], ["Sheriff Buckley", "There's a curb. It's got me twice."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "Evening, son. Watch your step."], ["Norb", "Is there anything I should know?"], ["Sheriff Buckley", "There's a curb. It's got me twice."]],
 		"Regular Steve": [["Regular Steve", "SOMEBODY HAS TURNED OFF THE OUTSIDE."], ["Norb", "It'll come back on."], ["Regular Steve", "I WILL WAIT HERE, AND LOOK SURPRISED."]]}}
 
 
@@ -265,7 +265,7 @@ static func _turn(g: Game) -> void:
 
 static func _told(g: Game) -> void:
 	box()["told"] = true
-	g.ui.toast("The power's out", "It went at 9:14. The whole town. That wasn't a FUSE.", Color("ffb870"))
+	g.ui.toast("The power's out", "It went at 9:14. The whole town. That wasn't a fuse.", Color("ffb870"))
 	g.bark("I've got a flashlight, and I've got a coat. I've been READY for this.")
 
 

@@ -30,11 +30,11 @@ const CASES := [
 					["Norb", "How would HE know?"], ["Dot", "He does the parking. He knows what time everything is."], ["Dot", "He left one of these. It was in with the gum."], ["Norb", "\"RECEIVED: 1 (ONE) BELL. IT WAS A NICE ONE.\""]]},
 			{"at": "@Odessa", "door": "sh_po_door", "place": "pudding", "hint": "First a sign, and then a bell. Whatever's next, somebody's going to write to somebody about it. Odessa sees all of it, at the post office. It's downtown, on Gravy Boulevard, past Fork Lane. (8 to 5.)",
 				"hours": [8.0, 17.0], "wait": 9.0, "early": "The post office is 8 to 5. I'll just stand here and be first.", "got": "It's on a PARKING ticket. The back says, \"Lesson One. Three things nobody will miss. (10 points.)\"",
-				"talk": [["Odessa", "Number forty-one."], ["Norb", "I haven't got a number."], ["Odessa", "Nobody has. Somebody took the machine. It stopped at forty-one, and forty-one went home."], ["Norb", "So who's next?"], ["Odessa", "There's no next, baby. I've had to look at people and DECIDE."],
+				"talk": [["Odessa", "Number forty-one."], ["Norb", "I haven't got a number."], ["Odessa", "Nobody has. Somebody took the machine. It stopped at forty-one, and forty-one went home."], ["Norb", "So who's next?"], ["Odessa", "There's no next, baby. I've had to look at people and decide."],
 					["Norb", "Did he leave a receipt?"], ["Odessa", "On the counter. He'd wiped the counter."], ["Norb", "This one's on a form. It says \"VEHICLE\", and he's crossed it out, and he's put \"MACHINE, NUMBER\"."], ["Norb", "That's a parking ticket. There's only one man in town who's got those. He does the chalk."],
 					["Norb", "And there's printing on the back. \"LESSON ONE. TAKE THREE THINGS NOBODY WILL MISS. (10 POINTS.)\""], ["Odessa", "Nobody'll miss?"], ["Odessa", "You find that man, and you tell him I missed it at ten, and I missed it at ten fifteen."]],
 				"choose": "lessons:how1"},
-			{"at": "ls_cart", "place": "pudding", "hint": "Officer Tweed's got a little cart. It'll be parked somewhere near the post office, on Biscuit Street, by Ladle Lane. It'll be parked WELL.",
+			{"at": "ls_cart", "place": "pudding", "hint": "Officer Tweed's got a little cart. It'll be parked somewhere near the post office, on Biscuit Street, by Ladle Lane. It'll be parked well.",
 				"hints": {"box:lessons:how1=0": "Blue footprints. They start outside the post office, and they go off east along Gravy Boulevard. I'm going to see where they stop.",
 					"box:lessons:how1=1": "He's got Dot's bell in his pocket. It's coming from somewhere south of the post office. It gets louder when I'm warmer.",
 					"box:lessons:how1=2": "His cart's on Biscuit Street, at the corner of Ladle Lane, by the pizza place. He's got to come back to it sometime."},
@@ -43,35 +43,35 @@ const CASES := [
 				"mini": "lessons:wait", "mini_if": "box:lessons:how1=2",
 				"then": [["Norb", "FREEZE!"], [HIM, "May I put it down first, sir?"]]},
 			],
-		"at": "@Officer Tweed", "place": "pudding", "hint": "I've got him. He's at his cart, on Biscuit Street, by Ladle Lane. He isn't running. He's waiting for me to finish. What I don't know is WHY.",
+		"at": "@Officer Tweed", "place": "pudding", "hint": "I've got him. He's at his cart, on Biscuit Street, by Ladle Lane. He isn't running. He's waiting for me to finish. What I don't know is why.",
 		"talk": [[HIM, "Is there a problem, sir?"], ["Norb", "There's a sign, a bell and a number machine in this cart."], [HIM, "Yes, sir. I left receipts."], ["Norb", "And there's a parking ticket on the window. It's in your handwriting."], [HIM, "I was four minutes over, sir."],
 			["Norb", "You gave YOURSELF a ticket?"], [HIM, "I asked myself nicely. I hadn't got an excuse."], ["Norb", "Why'd you do it, officer? Why those three?"]],
 		"q": ["You can't stand NOISE. They all make a noise", "You're a master thief. The chalk's just a COVER", "It's HOMEWORK"], "right": 2,
 		"wrong": ["I like a bell, sir. I gave it a ring when I took it. It seemed polite.", "That's very kind of you, sir. I got a six.", ""],
-		"after": [[HIM, "...It's due on Friday, sir."], ["Norb", "What is?"], [HIM, "Burglary. It's a course, by mail. There are nine lessons."], ["Norb", "You're a POLICEMAN. Why would you sign up for burglary?"], [HIM, "I was aiming for Watercolors. It's the next box down."],
+		"after": [[HIM, "...It's due on Friday, sir."], ["Norb", "What is?"], [HIM, "Burglary. It's a course, by mail. There are nine lessons."], ["Norb", "You're a policeman. Why would you sign up for burglary?"], [HIM, "I was aiming for Watercolors. It's the next box down."],
 			["Norb", "So write and tell them!"], [HIM, "It's ticked, sir. In ink."], ["Norb", "Then quit! People quit things all the time!"], [HIM, "There's a procedure for that. It's Lesson Nine."], ["Norb", "..."],
 			["Norb", "It said three things nobody'd miss. You took a quiet, a ding and a turn. The whole town runs on those."], [HIM, "I thought about it for a week, sir. I'll have them back by five."],
 			[HIM, "There's just this bit at the bottom. \"HOW WERE YOU CAUGHT? WHAT WILL YOU CHANGE?\" I never know what to put."], ["Norb", "Well, it's not my place to... give me the pen."],
-			["Norb", "It was your FEET. You're in chalk all day, officer. You can't rob a town in your work shoes.", "box:lessons:how1=0"], [HIM, "Slower, please, sir. \"Not... in... my... work... shoes.\"", "box:lessons:how1=0"],
-			["Norb", "It was your POCKET. You jingled. You want to put a thing like that in a sock.", "box:lessons:how1=1"], [HIM, "Slower, please, sir. \"In... a... sock.\" Any particular sock?", "box:lessons:how1=1"],
-			["Norb", "It was your HANDS. They were both full. Never go back to the cart. The cart's the first place anybody'd wait.", "box:lessons:how1=2"], [HIM, "Slower, please, sir. \"The... first... place.\" That's very good. Did you read that somewhere?", "box:lessons:how1=2"]],
+			["Norb", "It was your feet. You're in chalk all day, officer. You can't rob a town in your work shoes.", "box:lessons:how1=0"], [HIM, "Slower, please, sir. \"Not... in... my... work... shoes.\"", "box:lessons:how1=0"],
+			["Norb", "It was your pocket. You jingled. You want to put a thing like that in a sock.", "box:lessons:how1=1"], [HIM, "Slower, please, sir. \"In... a... sock.\" Any particular sock?", "box:lessons:how1=1"],
+			["Norb", "It was your hands. They were both full. Never go back to the cart. The cart's the first place anybody'd wait.", "box:lessons:how1=2"], [HIM, "Slower, please, sir. \"The... first... place.\" That's very good. Did you read that somewhere?", "box:lessons:how1=2"]],
 		"truth": "He ticked the wrong box on a form, and he's too polite to stop. He's got eight lessons to go. I told him everything I know about not getting caught. It took forty minutes. He used both sides.",
 		"end": "He asked me how to spell \"Plunkett\". He said it was for the FOOTNOTES.",
 		"post": ["SIGN, BELL AND NUMBER RETURNED", "\"We hardly missed them,\" says nobody", "Three stolen items were back in place by five o'clock, each with a receipt. The library is quiet, the gas station is not, and the post office has called number forty-two. He asked for one stamp."]},
 
-	{"id": "ls2", "from": 5, "needs": ["ls1", "pump", "fedora"], "rest": ["ls1", 6], "sticker": "eye", "tell": 1, "far": true, "title": "Received With Thanks", "lead": "Regular Steve says his mailbox has gone THIN. He put a letter in it, and it fell over.",
+	{"id": "ls2", "from": 5, "needs": ["ls1", "pump", "fedora"], "rest": ["ls1", 6], "sticker": "eye", "tell": 1, "far": true, "title": "Received With Thanks", "lead": "Regular Steve says his mailbox has gone thin. He put a letter in it, and it fell over.",
 		"stops": [
 			{"at": "@Regular Steve", "place": "pudding", "hint": "Regular Steve's got a complaint about his mailbox. He's on Maple Street, just past Mrs. Hendershot's.", "got": "It's a PAINTING of a mailbox. The receipt says the real one's \"being kept somewhere legal\".",
-				"talk": [[null, "go:Regular Steve:ls_box"], ["Regular Steve", "NORBERT. LOOK AT MY MAILBOX FROM THE FRONT."], ["Norb", "It's a mailbox, Steve."], ["Regular Steve", "NOW LOOK AT IT FROM THE SIDE."], ["Norb", "...Where does it GO?"],
+				"talk": [[null, "go:Regular Steve:ls_box"], ["Regular Steve", "NORBERT. LOOK AT MY MAILBOX FROM THE FRONT."], ["Norb", "It's a mailbox, Steve."], ["Regular Steve", "NOW LOOK AT IT FROM THE SIDE."], ["Norb", "...Where does it go?"],
 					["Regular Steve", "I PUT A LETTER IN IT. THE LETTER IS ON THE GRASS. I PUT IT IN AGAIN."], ["Norb", "It's a painting. It's a really good one. He's done the rust."], ["Norb", "And there's a slip on the back. \"RECEIVED: 1 (ONE) MAILBOX. IT IS BEING KEPT SOMEWHERE LEGAL.\""],
 					["Norb", "It's him. He's on Lesson Four."], ["Regular Steve", "WILL I GET THE OTHER ONE BACK."], ["Norb", "Don't you like this one?"], ["Regular Steve", "IT IS BEAUTIFUL. IT DOES NOT HOLD MAIL."]]},
 			{"at": "ls_pump", "place": "pudding", "hint": "Dot's been on the phone. She's got a customer who won't leave. It's the pumps at the Gulp 'n' Go, on Gravy Boulevard.", "got": "Officer Tweed buys two dollars in dimes from Dot. Every morning. He says they're \"for the bench\".",
-				"talk": [[null, "go:Dot:ls_pump"], ["Dot", "Touch it."], ["Norb", "It's a gas pump."], ["Dot", "Touch it."], ["Norb", "...It's WET."], ["Dot", "I've had four cars at that thing since eight. Three of them drove off happy."], ["Norb", "What about the fourth?"],
+				"talk": [[null, "go:Dot:ls_pump"], ["Dot", "Touch it."], ["Norb", "It's a gas pump."], ["Dot", "Touch it."], ["Norb", "...It's wet."], ["Dot", "I've had four cars at that thing since eight. Three of them drove off happy."], ["Norb", "What about the fourth?"],
 					["Dot", "That was Brad. He held his gas cap up to it for ten minutes. He said it was slow."], ["Norb", "\"RECEIVED: 1 (ONE) PUMP. IT WAS HEAVIER THAN IT LOOKED.\" It's him, all right."], ["Dot", "He's painted the gum on it. That's MY gum. That's the exact gum."],
 					["Norb", "Has he been in? Officer Tweed?"], ["Dot", "Every morning. Two dollars in dimes. I said, what's that for, and he said, \"The bench.\""], ["Norb", "What bench?"]]},
-			{"at": "ls_bench", "place": "pudding", "hint": "\"The bench.\" There's benches in the square, on Maple Street, by the statue. I'll sit down and think about which one he meant.", "got": "He chalked the ground where the bench was, like he does with a tire. And I'm in his FOOTNOTES.",
+			{"at": "ls_bench", "place": "pudding", "hint": "\"The bench.\" There's benches in the square, on Maple Street, by the statue. I'll sit down and think about which one he meant.", "got": "He chalked the ground where the bench was, like he does with a tire. And I'm in his footnotes.",
 				"talk": [["Norb", "One, two, three benches. They're all here. I'll take a load off."], [null, "thud"], ["Norb", "...There was less bench than I expected."], ["Norb", "He's even got the scratch on it. I made that scratch. It says \"THEY KNOW\"."],
-					["Norb", "There's a blue chalk mark on the ground, where the real one was. That's what he does to TIRES."], ["Norb", "And there's something stapled to the back. \"LESSON FOUR. LEAVE SOMETHING IN ITS PLACE, SO IT ISN'T MISSED. Show your work.\""],
+					["Norb", "There's a blue chalk mark on the ground, where the real one was. That's what he does to tires."], ["Norb", "And there's something stapled to the back. \"LESSON FOUR. LEAVE SOMETHING IN ITS PLACE, SO IT ISN'T MISSED. Show your work.\""],
 					["Norb", "\"Last time, I was let down by my shoes (Plunkett, in conversation). I have taken steps.\"", "box:lessons:how1=0"], ["Norb", "\"Last time, I was let down by my pockets (Plunkett, in conversation). Please see sock.\"", "box:lessons:how1=1"],
 					["Norb", "\"Last time, I was let down by my own cart (Plunkett, in conversation). I have made another one.\"", "box:lessons:how1=2"], ["Norb", "I'm in the footnotes."]],
 				"choose": "lessons:how2"},
@@ -82,7 +82,7 @@ const CASES := [
 				"talk": [["Norb", "They stop right here. At his shoes.", "box:lessons:how1=0"], ["Norb", "There's nobody in them. There's a note in the left one. \"You were right about the shoes, sir. I'm in my socks.\"", "box:lessons:how1=0"],
 					["Norb", "It's a sock. It's full of dimes, and it's hanging on a stick. It's a wind chime.", "box:lessons:how1=1"], ["Norb", "There's a note in it. \"You were right about the sock, sir. This is my spare.\"", "box:lessons:how1=1"],
 					["Norb", "Any minute now. He's got to come back to his cart.", "box:lessons:how1=2"], [null, "clocks", "box:lessons:how1=2"], ["Norb", "...The wheels aren't touching the ground.", "box:lessons:how1=2"],
-					["Norb", "It's a PAINTING. I've been staking out a painting. And there's a ticket on my coat. \"LEFT STANDING: 40 MINUTES.\"", "box:lessons:how1=2"],
+					["Norb", "It's a painting. I've been staking out a painting. And there's a ticket on my coat. \"LEFT STANDING: 40 MINUTES.\"", "box:lessons:how1=2"],
 					["Norb", "He did everything I told him to."], ["Norb", "Nobody's ever done everything I told them to."]],
 				"choose": "lessons:again"},
 			{"at": "ls_cart", "place": "pudding", "hint": "His cart's got to be downtown somewhere. It's on Custard Street, by Fork Lane. He'll have left it by a meter.",
@@ -94,7 +94,7 @@ const CASES := [
 				"mini": "lessons:wait", "mini_if": "box:lessons:how2=2",
 				"then": [["Norb", "FREEZE!"], [HIM, "That was very quick, sir. I'd put you down for tomorrow."]]},
 			],
-		"at": "@Officer Tweed", "place": "pudding", "hint": "He's at his cart, on Custard Street, outside Old News. The cart's EMPTY. So where do you keep a gas pump?",
+		"at": "@Officer Tweed", "place": "pudding", "hint": "He's at his cart, on Custard Street, outside Old News. The cart's empty. So where do you keep a gas pump?",
 		"talk": [["Norb", "All right. There's a mailbox, a gas pump and a bench missing, and there's nothing in this cart."], [HIM, "It's a very small cart, sir. It was a lot of trips."], ["Norb", "And it's got another ticket on it."], [HIM, "I was doing the rust, sir. You lose track of the time."],
 			["Norb", "So where are they?"], [HIM, "I can't say, sir. That's the bonus question."]],
 		"q": ["In the RIVER. Nobody'd look there", "You've SOLD them. That's what the dimes are", "They're PARKED. And you've paid the meters"], "right": 2,
@@ -108,8 +108,8 @@ const CASES := [
 
 	{"id": "ls3", "since": "after", "from": 7, "needs": ["ls2"], "rest": ["ls2", 6], "sticker": "question", "tell": 3, "title": "Owner Must Be Present", "lead": "There's a notice by our front door. I'm being robbed tonight, between eight and nine. It asks if that's convenient.",
 		"stops": [
-			{"at": "ls_notice", "place": "pudding", "hint": "There's a notice next to our own front door, on Maple Street. I've read it four times. I'm going to read it out LOUD.", "got": "\"One item. Between 8 and 9. The owner won't get it back.\" And Mom told him I'd be in.",
-				"talk": [["Norb", "\"NOTICE OF REMOVAL. 1 (ONE) ITEM. OWNER: N. PLUNKETT. BETWEEN 8 AND 9 PM. OWNER MUST BE PRESENT.\""], ["Norb", "\"THE ITEM CAN NOT BE RETURNED. SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "It's the exam. It's Officer Tweed's exam, and it's ME."],
+			{"at": "ls_notice", "place": "pudding", "hint": "There's a notice next to our own front door, on Maple Street. I've read it four times. I'm going to read it out loud.", "got": "\"One item. Between 8 and 9. The owner won't get it back.\" And Mom told him I'd be in.",
+				"talk": [["Norb", "\"NOTICE OF REMOVAL. 1 (ONE) ITEM. OWNER: N. PLUNKETT. BETWEEN 8 AND 9 PM. OWNER MUST BE PRESENT.\""], ["Norb", "\"THE ITEM CAN NOT BE RETURNED. SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "It's the exam. It's Officer Tweed's exam, and it's me."],
 					["Norb", "MOM! Did a man come to the door?"], ["Mom", "(from inside) With the lovely handwriting? He asked if tonight was all right, hon."], ["Norb", "What did you TELL him?"], ["Mom", "(from inside) I said you'd be in."],
 					["Norb", "What have I got that I couldn't get back?"]]},
 			{"at": "ls_notice", "place": "pudding", "hint": "Eight o'clock. Our front door, on Maple Street. The owner's going to be VERY present.", "hours": [19.9, 20.9], "wait": 20.0, "early": "It says between eight and nine. He'll be on time. He's the only man in town who is.", "got": "I stood there for an hour. I've still got everything. But there's a receipt, and paint over the word.",
@@ -118,17 +118,17 @@ const CASES := [
 			{"at": "ls_spot", "place": "pudding", "hint": "Blue paint. It's still wet. So he was HERE, and he was standing somewhere he could see me. I'll look across the street from our front door.", "got": "Three little holes in the ground, across from our house. That's an easel. He was here a long time.",
 				"talk": [["Norb", "Three little holes in the ground. That's an easel."], ["Norb", "You can see our whole front door from here. You can see the light on. You can see right where I was."], ["Norb", "And he's cleaned his brush on a leaf. There's yellow, and black. And a LOT of hat color."],
 					["Norb", "He didn't come to the door. He never crossed the street. So how'd he take anything?"]]},
-			{"at": "ls_tix", "place": "pudding", "hint": "He can't help himself. Wherever he goes, he writes tickets, and he always puts the TIME. There's one car in this town that's never been parked right. It's the Sheriff's. That's on Maple Street, past the library.", "got": "He tickets that cruiser every twelve minutes. There's one at 7:52, and one at 9:04. In between, NOTHING.",
-				"talk": [["Norb", "\"7:28.\" \"7:40.\" \"7:52.\" It's the Sheriff's own car, and he's ticketed it every twelve minutes."], ["Norb", "And then it's \"9:04\"."], ["Norb", "He missed five. He's never missed ONE. He's ticketed himself at a funeral."],
+			{"at": "ls_tix", "place": "pudding", "hint": "He can't help himself. Wherever he goes, he writes tickets, and he always puts the time. There's one car in this town that's never been parked right. It's the Sheriff's. That's on Maple Street, past the library.", "got": "He tickets that cruiser every twelve minutes. There's one at 7:52, and one at 9:04. In between, nothing.",
+				"talk": [["Norb", "\"7:28.\" \"7:40.\" \"7:52.\" It's the Sheriff's own car, and he's ticketed it every twelve minutes."], ["Norb", "And then it's \"9:04\"."], ["Norb", "He missed five. He's never missed one. He's ticketed himself at a funeral."],
 					["Norb", "And there's a thumbprint on the last one. It's yellow. It's still wet."], ["Norb", "So he's close."]]},
 			],
-		"at": "@Officer Tweed", "place": "pudding", "hint": "The paint's still wet. The square's right next to the Sheriff's, on Maple Street. There's somebody by the statue, with an EASEL.",
-		"talk": [[HIM, "Good evening, sir. Mind the edges. It's drying."], ["Norb", "I know you took something. I've been through my pockets. I've been through my FILES."], [HIM, "Yes, sir. I left a receipt."], ["Norb", "The word's run. It says \"RECEIVED: 1 (ONE)\", and then it's just blue."],
+		"at": "@Officer Tweed", "place": "pudding", "hint": "The paint's still wet. The square's right next to the Sheriff's, on Maple Street. There's somebody by the statue, with an easel.",
+		"talk": [[HIM, "Good evening, sir. Mind the edges. It's drying."], ["Norb", "I know you took something. I've been through my pockets. I've been through my files."], [HIM, "Yes, sir. I left a receipt."], ["Norb", "The word's run. It says \"RECEIVED: 1 (ONE)\", and then it's just blue."],
 			[HIM, "I'm sorry, sir. I was working fast. The light was going."]],
 		"q": ["My HAT. This one's a copy", "NOTHING. You lost your nerve", "An HOUR. You took an hour of my time"], "right": 2,
 		"wrong": ["I wouldn't, sir. It'd be like taking the roof off.", "I had it all, sir. From eight till nine.", ""],
 		"after": [[HIM, "Eight till nine, sir. I'm afraid it's been used."], ["Norb", "I stood there for an HOUR! I didn't sit down! I didn't eat my sandwich!"], [HIM, "I know, sir. You hold very still."], [HIM, "You'd better have a look."], [null, "show:lessons:eight"],
-			["Norb", "That's our front door. That's the light on. That's ME."], [HIM, "I needed an hour of you, sir. I didn't think you'd say yes."], ["Norb", "Is that Mom? In the window?"], [HIM, "She looked out four times. I could only fit one."],
+			["Norb", "That's our front door. That's the light on. That's me."], [HIM, "I needed an hour of you, sir. I didn't think you'd say yes."], ["Norb", "Is that Mom? In the window?"], [HIM, "She looked out four times. I could only fit one."],
 			["Norb", "..."], ["Norb", "I look like I live there."],
 			[HIM, "There's only the form, sir. It has to be ticked by whoever tried to stop me. In ink."]],
 		"choose": "lessons:form",
@@ -137,10 +137,10 @@ const CASES := [
 		"post": ["MAN ROBBED, PLEASED", "\"Take another one,\" says victim", "The Sheriff isn't looking for anybody. The missing hour is described as quiet, between eight and nine, with one squirrel in it. Anybody who finds it can keep it."]},
 ]
 const FACTS := ["Most burglars go in by the front door. Everybody does. It's got a HANDLE on it.", "They put a clock in a parking meter so the street would know when you'd left. The street doesn't care. The street's asphalt.",
-	["@Odessa", "She's got a machine that knows who's next. I've asked it. It only says who's next for STAMPS."]]
+	["@Odessa", "She's got a machine that knows who's next. I've asked it. It only says who's next for stamps."]]
 const HOWS := ["Follow the blue footprints", "Listen for the bell in his pocket", "Wait for him by his cart"]
 const HOWS2 := ["Follow the blue footprints", "Listen for two dollars in dimes", "Wait for him by his cart"]
-const GO := ["He's walked blue chalk right out of the door. He's got very tidy feet.", "He's got Dot's bell in his pocket. Every time he moves, he's a door.", "He'll have to go back to his cart. It's on a METER."]
+const GO := ["He's walked blue chalk right out of the door. He's got very tidy feet.", "He's got Dot's bell in his pocket. Every time he moves, he's a door.", "He'll have to go back to his cart. It's on a meter."]
 const GO2 := ["He's in new shoes, and he's walked them through the same old chalk.", "He's got two dollars in dimes on him. That's not a pocket. That's a tambourine.", "He'll be back to feed the meter. He couldn't live with himself."]
 
 
@@ -203,7 +203,7 @@ static func _guard(s: Story) -> void:
 		await g.wait(0.5)
 		await g.ui.fade(0.0, 0.5)
 		await s.say("Norb", q[1])
-		await g.ask([["Keep watching", "Don't blink"], ["Look serious", "Keep watching"], ["Keep watching", "Ignore him. I'm BUSY"]][[20.25, 20.5, 20.8].find(q[0])])
+		await g.ask([["Keep watching", "Don't blink"], ["Look serious", "Keep watching"], ["Keep watching", "Ignore him. I'm busy"]][[20.25, 20.5, 20.8].find(q[0])])
 	g.hush()
 	await g.ui.fade(0.8, 0.5)
 	g.set_hour(21.1, true)
@@ -224,7 +224,7 @@ static func _guard(s: Story) -> void:
 static func _form(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await s.say("Norb", "\"DID THE STUDENT...\" There's two boxes. I've got to pick ONE.")
+	await s.say("Norb", "\"DID THE STUDENT...\" There's two boxes. I've got to pick one.")
 	var i := await g.ask(["\"I caught him\"", "\"He got away with it\""])
 	box()["passed"] = i
 	Sound.play("stamp")
@@ -279,7 +279,7 @@ static func _want() -> Dictionary:
 		if at("ls3") >= 2: d["ls_spot"] = ["ls_holes", 12.6, 44.6, 0, {}, {"free": true, "name": "Three little holes", "reach": 1.5, "look": "It's an easel. Or it's a very small, very heavy stool."}]
 		if at("ls3") >= 3: d["ls_tix"] = ["ls_tix", 89.0, 33.35, 0, {}, {"free": true, "name": "A lot of parking tickets", "reach": 1.5, "look": "Every twelve minutes. You could set a clock by him."}]
 		if at("ls3") >= 4: d["ls_easel"] = ["ls_easel", LAST[0] + 1.0, LAST[1] + 0.4, 30, {}, {"name": "", "reach": -9.0}]
-	if at("ls3") == -1: d["ls_frame"] = ["ls_frame", 10.6, 28.1, 0, {}, {"free": true, "name": "\"8 to 9\"", "reach": 2.0, "look": Fresh.of(["\"8 TO 9. Watercolor. O. TWEED.\" I'm holding very still in it.", "He's got the light right. It's a sixty watt. You can TELL.", "Mom's in the window. He says she looked out four times. I've asked her. She said it was five."])}]
+	if at("ls3") == -1: d["ls_frame"] = ["ls_frame", 10.6, 28.1, 0, {}, {"free": true, "name": "\"8 to 9\"", "reach": 2.0, "look": Fresh.of(["\"8 TO 9. Watercolor. O. TWEED.\" I'm holding very still in it.", "He's got the light right. It's a sixty watt. You can tell.", "Mom's in the window. He says she looked out four times. I've asked her. She said it was five."])}]
 	return d
 
 
@@ -710,7 +710,7 @@ class Wait extends Turns.Desk:
 	var phase := 0 # on his way, at the cart, on his way back
 	var done := false
 
-	func teach() -> Array: return ["He keeps coming back to his cart.", "Jump out when he's AT the cart, with something in BOTH hands."]
+	func teach() -> Array: return ["He keeps coming back to his cart.", "Jump out when he's AT the cart, with something in both hands."]
 
 	func begin() -> void:
 		said = "He's got to come back sometime. I've cut two holes in this."
@@ -791,7 +791,7 @@ class Wait extends Turns.Desk:
 			end(marks(), 2.4)
 			return
 		hush = 1.0
-		say(EARLY[slips % EARLY.size()] if phase == 1 and load_() == 1 else EARLY[1] if phase == 1 else "He's not at the cart. I'd be jumping out at a SIDEWALK.", false)
+		say(EARLY[slips % EARLY.size()] if phase == 1 and load_() == 1 else EARLY[1] if phase == 1 else "He's not at the cart. I'd be jumping out at a sidewalk.", false)
 
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: jump out" % Controls.key("use"))

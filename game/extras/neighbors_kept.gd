@@ -59,7 +59,7 @@ const TALES := {
 		["Dot", [["Dot", "Yeah, I got one. I figure it's about the coffee."], ["Norb", "What about the coffee?"], ["Dot", "I don't charge the night nurses. I never told anybody that. So now I charge them."], ["Norb", "You stopped?"], ["Dot", "Somebody knew."]]],
 		["Kiran", [["Kiran", "\"I KNOW WHAT YOU DID. THANK YOU.\" I couldn't think of anything, man. I figured they had the wrong guy."], ["Norb", "So what did you do?"], ["Kiran", "I've been doing stuff. In case. I walked nine dogs. I mowed four driveways."], ["Norb", "You can't mow a driveway, Kiran."], ["Kiran", "I know. It was really hard."]]],
 		["Brad", [["Brad", "Bro. I got the letter. I'm freaking out."], ["Norb", "What did you do?"], ["Brad", "Nothing! I never do anything! That's, like, my whole deal! So what do they know?"]],
-			["\"It's BLACKMAIL.\"", "\"It's a warning.\"", "\"What did you do on Saturday?\""], [
+			["\"It's blackmail.\"", "\"It's a warning.\"", "\"What did you do on Saturday?\""], [
 				[["Brad", "They're not asking for any money, though."], ["Norb", "That's the expensive kind."]],
 				[["Brad", "About what?"], ["Norb", "They're THANKING you. For something you haven't done yet."], ["Brad", "...I'm going to stay in the car."]],
 				[["Brad", "Nothing. I pushed some lady's car. For, like, a mile. Then I walked back."], ["Brad", "...Huh."]]]],

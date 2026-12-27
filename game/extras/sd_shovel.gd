@@ -6,10 +6,10 @@ extends RefCounted
 ## Only the snow day hands it out (bigday.gd). Sides.sub("sd_shovel"): told {who: 1}, saw (he's found the walls), done with the fight.
 
 const SIDE := {"id": "sd_shovel", "n": 41, "long": true, "title": "Nobody Shovels For Nothing", "sticker": "question",
-	"lead": "Three kids are shoveling the whole town. For FREE. They wouldn't even take a quarter. So what are they really getting?",
+	"lead": "Three kids are shoveling the whole town. For free. They wouldn't even take a quarter. So what are they really getting?",
 	"truth": "It was never the money. They wanted the snow. They built two walls out of everybody's front walk, and one of them had my name on it."}
 const FACTS := ["Shoveling snow's one of the only jobs where you can see exactly how much you've done, and then it snows.",
-	["@Wanda", "A pie box folds out of one piece of cardboard. No glue. It's held up by nothing but SPITE."]]
+	["@Wanda", "A pie box folds out of one piece of cardboard. No glue. It's held up by nothing but spite."]]
 const KIDS := {"Augie": "Augie, with a shovel", "Posy": "Posy, with the sled", "Moe": "Moe, with a bucket"}
 const WALK := {"Augie": [25.4, 37.0, 60, "hold"], "Posy": [27.0, 37.3, 300, "stand"], "Moe": [26.2, 38.0, 330, "stand"]} # by the walk between his place and Mrs. Hendershot's
 const FORT := {"Augie": [48.3, 50.6, 90, "stand"], "Posy": [48.0, 51.9, 90, "stand"], "Moe": [50.6, 50.0, 200, "stand"]}
@@ -17,12 +17,12 @@ const WALLS := [[49.3, 51.6, 90], [52.3, 51.6, 90]] # theirs, and his
 const ENOUGH := 3
 
 const ASK := {
-	"Mrs. Hendershot": [["Norb", "Did you see who did your walk?"], ["Mrs. Hendershot", "Three of them, dear. I went out with a dollar, and they said no, thank you."], ["Norb", "They said NO?"], ["Mrs. Hendershot", "They asked if they could keep the pile. I watched them pull it off across the road, by the pond."]],
-	"Wanda": [["Norb", "How much did they charge you for the parking lot?"], ["Wanda", "Not a cent, sugar. So I gave them a pie, and they gave it back."], ["Norb", "They gave back a PIE?"], ["Wanda", "They kept the box. Then they asked for all my other boxes. They went off up toward the pond with forty of them."]],
-	"Regular Steve": [["Regular Steve", "THREE SMALL PEOPLE HAVE TAKEN MY SNOW."], ["Norb", "Did they say what it was FOR?"], ["Regular Steve", "THEY SAID \"THANK YOU\". THEN THEY PULLED IT OVER THE ROAD, TO THE POND."], ["Norb", "And you just let them?"], ["Regular Steve", "I DID NOT HAVE A RECEIPT FOR IT."]],
+	"Mrs. Hendershot": [["Norb", "Did you see who did your walk?"], ["Mrs. Hendershot", "Three of them, dear. I went out with a dollar, and they said no, thank you."], ["Norb", "They said no?"], ["Mrs. Hendershot", "They asked if they could keep the pile. I watched them pull it off across the road, by the pond."]],
+	"Wanda": [["Norb", "How much did they charge you for the parking lot?"], ["Wanda", "Not a cent, sugar. So I gave them a pie, and they gave it back."], ["Norb", "They gave back a pie?"], ["Wanda", "They kept the box. Then they asked for all my other boxes. They went off up toward the pond with forty of them."]],
+	"Regular Steve": [["Regular Steve", "THREE SMALL PEOPLE HAVE TAKEN MY SNOW."], ["Norb", "Did they say what it was for?"], ["Regular Steve", "THEY SAID \"THANK YOU\". THEN THEY PULLED IT OVER THE ROAD, TO THE POND."], ["Norb", "And you just let them?"], ["Regular Steve", "I DID NOT HAVE A RECEIPT FOR IT."]],
 	"Ms. Quill": [["Norb", "Have three kids been in here?"], ["Ms. Quill", "They did the steps, Mr. Plunkett. All they wanted was a book. \"Castles, And How To Keep People Out Of Them.\""], ["Norb", "Keep WHO out?"], ["Ms. Quill", "I did ask. The smallest one said, \"It's a surprise.\" They're reading it down by the pond."]]}
 const GOT := {"Mrs. Hendershot": "Mrs. Hendershot offered them a dollar. They asked for the pile.", "Wanda": "Wanda gave them a pie. They gave it back, and kept the box. They took forty boxes.",
-	"Regular Steve": "Steve's snow is gone. They said thank you, and pulled it over the road.", "Ms. Quill": "They borrowed a book from Ms. Quill. It's about CASTLES. It's about keeping people out."}
+	"Regular Steve": "Steve's snow is gone. They said thank you, and pulled it over the road.", "Ms. Quill": "They borrowed a book from Ms. Quill. It's about castles. It's about keeping people out."}
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -44,7 +44,7 @@ static func note() -> Dictionary:
 static func got() -> Array:
 	var l: Array = ["They're doing the whole town. They won't take money. They asked if they could have the snow."]
 	for who: String in told(): l.append(GOT.get(who, ""))
-	if sub().has("saw"): l.append("Two walls, by the pond. The big one says NORB.")
+	if sub().has("saw"): l.append("Two walls, by the pond. The big one says Norb.")
 	return l
 
 
@@ -115,7 +115,7 @@ static func _asked(s: Story, who: String) -> void:
 	await s.g.talk(ASK[who])
 	told()[who] = 1
 	Sides.found(s.g, SIDE.id, GOT[who])
-	if enough(): await s.g.talk([["Norb", "Snow. Boxes. A book on how to keep people OUT. And all of it went to the same pond."]])
+	if enough(): await s.g.talk([["Norb", "Snow. Boxes. A book on how to keep people out. And all of it went to the same pond."]])
 
 
 static func use(s: Story, id: String) -> bool:
@@ -177,11 +177,11 @@ static func _fight(s: Story) -> void:
 	if won: b["won"] = SnowFight.num("won") + 1
 	b["next"] = G.seconds + 600.0
 	if Sides.at(SIDE.id) == Sides.DONE:
-		g.bark(Fresh.of(["That's the best wall I've ever had.", "I'm wet, and I'm UNDEFEATED.", "Same time tomorrow. If there's still a wall."] if won else ["The wall held. It was the rest of me.", "They've been reading. It SHOWS."]))
+		g.bark(Fresh.of(["That's the best wall I've ever had.", "I'm wet, and I'm undefeated.", "Same time tomorrow. If there's still a wall."] if won else ["The wall held. It was the rest of me.", "They've been reading. It shows."]))
 		return
 	g.lock()
 	if won: await g.talk([["Posy", "You won. Even with us having the book."], ["Norb", "I had a very good wall."], ["Augie", "It took us ALL MORNING, that wall."], ["Norb", "Why'd you make mine the big one?"], ["Posy", "You're bigger."], ["Moe", "And there's more of us."], ["Norb", "...That's the fairest thing anybody's ever built me."], ["Moe", "I did the B."]])
-	else: await g.talk([["Augie", "We WON! And you had the BIG wall!"], ["Norb", "I felt very safe, the whole time I was losing."], ["Posy", "You can keep it. It's got your name on it."], ["Norb", "How long does it last?"], ["Posy", "Till it's warm."], ["Norb", "...I've had worse deals than that."], ["Moe", "I did the B."]])
+	else: await g.talk([["Augie", "We WON! And you had the big wall!"], ["Norb", "I felt very safe, the whole time I was losing."], ["Posy", "You can keep it. It's got your name on it."], ["Norb", "How long does it last?"], ["Posy", "Till it's warm."], ["Norb", "...I've had worse deals than that."], ["Moe", "I did the B."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 14, "All the quarters the kids wouldn't take. Mrs. Hendershot said somebody had better have them.")

@@ -7,13 +7,13 @@ extends RefCounted
 
 const SIDE := {"id": "sd_curb", "n": 1.6, "title": "Do Not", "sticker": "locked",
 	"lead": "I wrote \"DO NOT THROW OUT\" on that box myself. So who threw it out?",
-	"truth": "There was a man on Biscuit Street every night for six years, watching the same light as me. He's got a very good hat. He's my REFLECTION."}
+	"truth": "There was a man on Biscuit Street every night for six years, watching the same light as me. He's got a very good hat. He's my reflection."}
 const TRUCK := "The Trash Truck"
 const NAMES := {TRUCK: "9ad8a0"}
 const THING := "sd_cu_tape"
 const AT := Vector3(16.5, 0, 36.7)
 const GO := ["PULL OVER! You've got my BOX!", "That's MY truck! For the next few minutes!"]
-const NEAR := ["He's seen me in his mirror. He's waving. It isn't \"hello\".", "He sped UP? It's a TRASH truck!", "He went right past a bin. He's never skipped a BIN."]
+const NEAR := ["He's seen me in his mirror. He's waving. It isn't \"hello\".", "He sped up? It's a TRASH truck!", "He went right past a bin. He's never skipped a bin."]
 const GONE := ["He's gone around a corner. I can still SMELL which one.", "Lost him. But he does every street. That's the whole job.", "He got away. In a truck that says \"TRASH\" on both sides."]
 const FACTS := ["There's a museum in New York with nothing in it but things that garbage men thought were too good to throw away."]
 
@@ -86,7 +86,7 @@ static func wants(id: String) -> bool: return id == THING and Sides.at(SIDE.id) 
 
 static func use(s: Story, id: String) -> bool:
 	if id != THING: return false
-	await s.g.talk([["Norb", "There's a clean square on the curb. It's exactly the size of my BOX."], ["Norb", "It was by the stairs. It's got the streetlights in it. When they come on, when they go off, and who was STANDING there."],
+	await s.g.talk([["Norb", "There's a clean square on the curb. It's exactly the size of my box."], ["Norb", "It was by the stairs. It's got the streetlights in it. When they come on, when they go off, and who was STANDING there."],
 		["Norb", "I wrote on the side of it. \"DO NOT THROW OUT\". In marker. On tape."], ["Norb", "Here's a bit of the tape. It says \"DO NOT\"."], ["Norb", "..."], ["Norb", "So what did the BOX say?"]])
 	Sides.begin(s.g, SIDE.id)
 	people(s.g.place)
@@ -97,7 +97,7 @@ static func first(s: Story, id: String) -> bool:
 	if id != "@Mom" or not Sides.on(SIDE.id) or has("mom"): return false
 	var g := s.g
 	await g.talk([["Norb", "Mother. The box by the stairs."], ["Mom", "It's out, hon. It said \"THROW OUT\". You'd written it so nicely."], ["Norb", "It said \"DO NOT\" first! It fell OFF!"], ["Mom", "Oh, sweetie. I thought it was a big step for you."],
-		["Norb", "That's six YEARS of streetlights!"], ["Mom", "Well, the truck's only just been. He goes all over town after us. You'd never catch him on foot."], ["Norb", "I've got WHEELS."], ["Mom", "Take a sweater."]])
+		["Norb", "That's six YEARS of streetlights!"], ["Mom", "Well, the truck's only just been. He goes all over town after us. You'd never catch him on foot."], ["Norb", "I've got wheels."], ["Mom", "Take a sweater."]])
 	sub()["mom"] = true
 	_t = 1.0
 	Sides.found(g, SIDE.id, "The trash truck has my box, and it's still going around town. I need my bike.")
@@ -108,10 +108,10 @@ static func caught(g: Game) -> void:
 	g.lock()
 	_car.halt = true
 	if g.place.key == "pudding": Bike.get_off(g)
-	await g.talk([["Norb", "You've got my BOX."], [TRUCK, "It's not in the back."], ["Norb", "Then why did you RUN?"], [TRUCK, "I drove."], ["Norb", "Why did you DRIVE?"], [TRUCK, "..."], [TRUCK, "It's up here. With me."],
+	await g.talk([["Norb", "You've got my box."], [TRUCK, "It's not in the back."], ["Norb", "Then why did you run?"], [TRUCK, "I drove."], ["Norb", "Why did you drive?"], [TRUCK, "..."], [TRUCK, "It's up here. With me."],
 		["Norb", "That's your lunch. That's your lunch on MY BOX."], [TRUCK, "Your mother puts one out every spring. The bottom fell out of the first one, and I saw a page. I'm four years in, pal. I read you on my break."],
 		["Norb", "I thought the GOVERNMENT had those."], [TRUCK, "Nah. They're in my den. In order."], [TRUCK, "Listen, before I give it back. I've got to know. The guy."], ["Norb", "What guy?"],
-		[TRUCK, "The GUY. Biscuit Street, ten after nine, every night. He's across from the streetlight, and he's watching it. Same as you. Six years! And you never say who he IS!"]])
+		[TRUCK, "The guy. Biscuit Street, ten after nine, every night. He's across from the streetlight, and he's watching it. Same as you. Six years! And you never say who he IS!"]])
 	for n in 3:
 		var i := await g.ask(["He's from the power company", "I never got close to him", "He's STILL out there"])
 		if g.robot: i = 1
@@ -119,7 +119,7 @@ static func caught(g: Game) -> void:
 		if i == 1: break
 		await g.talk([[TRUCK, "Page eighty, you follow a guy from the power company. He's five foot two. It's not him."]] if i == 0 else [[TRUCK, "I KNOW he's still out there! I check when I go by!"]])
 	await g.talk([["Norb", "Every time I stood up, HE stood up. Every time I wrote something down, he was writing, too. He's a professional."], [TRUCK, "What's he wearing? You never say."], ["Norb", "A long coat. And a very good hat."], [TRUCK, "..."],
-		[TRUCK, "And what's behind him?"], ["Norb", "Nothing. A store. It's got a big window."], [TRUCK, "..."], ["Norb", "..."], ["Norb", "Oh."], [TRUCK, "Oh, that's GOOD."], [TRUCK, "It was him the whole time! It was right THERE! That's the best ending I ever read!"],
+		[TRUCK, "And what's behind him?"], ["Norb", "Nothing. A store. It's got a big window."], [TRUCK, "..."], ["Norb", "..."], ["Norb", "Oh."], [TRUCK, "Oh, that's good."], [TRUCK, "It was him the whole time! It was right THERE! That's the best ending I ever read!"],
 		["Norb", "I'm going to need that box back."], [TRUCK, "Sure, sure. Here. What have you got coming up next?"], ["Norb", "...Storm drains."], [TRUCK, "Put me down for storm drains."]])
 	Sound.play("horn", -6.0)
 	_car.halt = false

@@ -119,7 +119,7 @@ static func place(key: String, p: Place) -> void:
 	for i in CROSSES.size(): p.put("sd_fk_x", CROSSES[i][0], CROSSES[i][1], 0, {}, u.call("x%d" % i, "A pencil mark", "", {"free": true, "reach": 0.8}))
 	p.put("stove", 6.0, 10.6)
 	p.put("fridge", 11.6, 10.6)
-	p.put("table", 10.6, 14.2, 0, {"w": 1.2, "d": 0.9, "set": 1}, u.call("table", "The kitchen table", "It's laid for breakfast. There's a card by HIS plate. It's sealed. It's sealed really WELL."))
+	p.put("table", 10.6, 14.2, 0, {"w": 1.2, "d": 0.9, "set": 1}, u.call("table", "The kitchen table", "It's laid for breakfast. There's a card by HIS plate. It's sealed. It's sealed really well."))
 	p.put("picture", 20.1, 10.08, 0, {"c": "c8b0a0", "w": 0.8}, u.call("photo", "A wedding photograph", "He's got his ear against her veil.", {"free": true, "reach": 1.8}))
 	p.put("coatrack", 20.4, 15.3, 0)
 	p.put("couch", 25.0, 14.9, 180, {"c": "8a5a5a"})
@@ -127,7 +127,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("plant", 28.3, 10.8)
 	p.put("workbench", 9.6, 4.8, 0, {}, u.call("bench", "His workbench", "Hammers the size of my thumb. And eleven pencil stubs. That's a LOT of pencil for a man with a hammer."))
 	p.put("sd_fk_forks", 5.4, 7.0, 90, {}, u.call("forks", "Tuning forks, on hooks", "There's one for every note, and an empty hook. It's got a little ring drawn around it."))
-	p.put("bed", 12.4, 5.4, 0, {"c": "6a5a7a"}, u.call("cot", "A folding bed", "He's put a bed in his workshop. That's either love, or it's BEES."))
+	p.put("bed", 12.4, 5.4, 0, {"c": "6a5a7a"}, u.call("cot", "A folding bed", "He's put a bed in his workshop. That's either love, or it's bees."))
 	p.put("sd_fk_piano", 26.0, 4.75, 0, {}, u.call("piano", "The piano", "", {"reach": 1.5}))
 	p.put("stool", 18.6, 4.8)
 	p.put("shelf", 16.2, 4.4, 0, {"of": "books", "n": 3})
@@ -221,7 +221,7 @@ static func first(s: Story, id: String) -> bool:
 ## It answers in the end, whichever of them's in.
 static func door(s: Story, lot: String) -> bool:
 	if lot != LOT or Sides.at(SIDE.id) < Sides.ON: return false
-	await s.g.talk([[HIM, "It's open. It's always open. It's in F."]] if Sides.at(SIDE.id) == Sides.DONE else [["Norb", "(If I knock, he'll know my KNOCK.)"]])
+	await s.g.talk([[HIM, "It's open. It's always open. It's in F."]] if Sides.at(SIDE.id) == Sides.DONE else [["Norb", "(If I knock, he'll know my knock.)"]])
 	return true
 
 
@@ -242,8 +242,8 @@ static func _ask(g: Game) -> void:
 		await g.talk([["Norb", "You're sneaking up on your own house."], [HER, "Shh! He'll hear."], ["Norb", "WHO will?"], [HER, "My husband. He tunes pianos. He can hear a cake rise."], ["Norb", "Blink twice if you're being held."],
 			[HER, "It's our anniversary tomorrow. Thirty years. He sold his first tuning fork to buy my ring, and I've found it. It was in a jar at a yard sale, with some spoons."],
 			[HER, "He plays at eight. Then he shuts the lid, and he doesn't lift it till breakfast. So it's got to go in the piano tonight."], ["Norb", "Then put it in."],
-			[HER, "I've tried it three nights running. I get as far as the hall, and he calls out, \"Can't sleep, dear?\" He knows my step. He knows my BREATHING."], ["Norb", "...He doesn't know mine."],
-			[HER, "He's still up, and I don't know what he's doing in there. You'd have to be quiet. Here. Put these on over the sandals. They're good thick wool."], ["Norb", "Socks. OVER sandals. Why did nobody ever TELL me about this?"]])
+			[HER, "I've tried it three nights running. I get as far as the hall, and he calls out, \"Can't sleep, dear?\" He knows my step. He knows my breathing."], ["Norb", "...He doesn't know mine."],
+			[HER, "He's still up, and I don't know what he's doing in there. You'd have to be quiet. Here. Put these on over the sandals. They're good thick wool."], ["Norb", "Socks. OVER sandals. Why did nobody ever tell me about this?"]])
 		sub()["told"] = true
 		Racket.box()["socks"] = true
 		Sound.play("item", -4.0)
@@ -277,7 +277,7 @@ static func _lid(g: Game) -> void:
 			g.lock()
 			Sound.play("creak", -14.0, 1.6)
 			await g.wait(0.4)
-			await g.talk([["Norb", "There's something in here ALREADY. It's a page of dots. In pencil."], ["Norb", "\"FOR HER. NOT TILL MORNING.\" A secret document. In a PIANO."]])
+			await g.talk([["Norb", "There's something in here already. It's a page of dots. In pencil."], ["Norb", "\"FOR HER. NOT TILL MORNING.\" A secret document. In a piano."]])
 			g.loose()
 			Sound.play("door", -6.0)
 			g.ui.toast("He's coming this way", "Get in a closet.", UI.AMBER)
@@ -289,7 +289,7 @@ static func _lid(g: Game) -> void:
 		2:
 			sub()["stage"] = 3
 			Sound.play("ding", -6.0, 1.0)
-			await g.talk([["Norb", "One fork. One page. Next to each other."], ["Norb", "They've been creeping around each other all week. In the same SOCKS."]])
+			await g.talk([["Norb", "One fork. One page. Next to each other."], ["Norb", "They've been creeping around each other all week. In the same socks."]])
 			Sides.found(g, SIDE.id, "It's in the piano. Now out, by the gate.")
 		_: g.bark("It's shut. Whatever happens in there now, it's between a fork and a page.")
 
@@ -333,7 +333,7 @@ static func _end(g: Game) -> void:
 	if p.folk.has(HER):
 		g.face(g.norb, p.folk[HER])
 		g.face(p.folk[HER], g.norb)
-	await g.talk([[HER, "Well? Did he hear you?"], ["Norb", "He heard the gas man." if int(sub().get("fails", 0)) > 0 else "Nobody hears me. I'm VAPOR."],
+	await g.talk([[HER, "Well? Did he hear you?"], ["Norb", "He heard the gas man." if int(sub().get("fails", 0)) > 0 else "Nobody hears me. I'm vapor."],
 		[HER, "And what's he up to? I lie there at night, and I can't hear him. I can ALWAYS hear him."], ["Norb", "..."], ["Norb", "That's classified till breakfast."], [HER, "Is it bad?"],
 		["Norb", "Open the lid together. At the same time. And ma'am? When you go in tonight, walk normal."], [HER, "Normal?"], ["Norb", "He'd miss it."],
 		[HER, "...You keep those socks, hon. I don't think I'll need them."]])

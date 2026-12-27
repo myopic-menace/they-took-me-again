@@ -72,7 +72,7 @@ static func use(s: Story, id: String) -> bool:
 	var q: Person = p.folk[HIM]
 	var far := Chase.curb(p, Chase.corner(p, q.position + Vector3(-30, 0, 0)), q.position)
 	g.walk(q, far, 4.6)
-	await g.talk([["Norb", "Ow! That was my FOOT. That was on PURPOSE."], ["Norb", "He's dropped his bookmark. \"PUDDING FALLS LIBRARY. DUE BACK: MARCH 3.\""], ["Norb", "There's a coffee ring on it. There's a coffee ring on the coffee ring."]])
+	await g.talk([["Norb", "Ow! That was my foot. That was on purpose."], ["Norb", "He's dropped his bookmark. \"PUDDING FALLS LIBRARY. DUE BACK: MARCH 3.\""], ["Norb", "There's a coffee ring on it. There's a coffee ring on the coffee ring."]])
 	Walks.let_go(p, HIM)
 	Sides.begin(g, SIDE.id)
 	g.loose()
@@ -93,7 +93,7 @@ static func first(s: Story, id: String) -> bool:
 		return true
 	if not has("got"): return false
 	await g.talk([["Norb", "\"Death Takes The Stairs\". It's got three hundred and eleven pages, and yours."], [HER, "..."], [HER, "It's in very good condition."], ["Norb", "Where did you GET page 312?"],
-		[HER, "It was on the floor, under the return slot. The day he took it out. I picked it up. One reads what one picks up."], ["Norb", "So you've known who did it for sixteen YEARS."], [HER, "It was the piano tuner."], ["Norb", "And?"],
+		[HER, "It was on the floor, under the return slot. The day he took it out. I picked it up. One reads what one picks up."], ["Norb", "So you've known who did it for sixteen years."], [HER, "It was the piano tuner."], ["Norb", "And?"],
 		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at six."], [HER, "Today we are closing now."]])
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 11 + Chase.bonus(SIDE.id), "from Ms. Quill, out of the fines")
@@ -111,7 +111,7 @@ static func caught(g: Game) -> void:
 	q.puffed = false
 	Sound.play("paper")
 	await g.talk([[HIM, "It's a page. It's page three hundred and..."], [HIM, "It's THE page."], ["Norb", "What page?"],
-		[HIM, "It stops at 311! They're all in the parlor. The inspector says, \"It was you,\" and he turns around, and there's no more BOOK."], [HIM, "I couldn't take it back with a page gone. They'd think I did it. I've looked for it in every school in the county."]])
+		[HIM, "It stops at 311! They're all in the parlor. The inspector says, \"It was you,\" and he turns around, and there's no more book."], [HIM, "I couldn't take it back with a page gone. They'd think I did it. I've looked for it in every school in the county."]])
 	var i := await g.ask(["So read it", "Who do you THINK it was?", "I'd have written my own"])
 	g.hush()
 	await g.talk([[[HIM, "I'm going to need everybody to be quiet for one minute."]], [[HIM, "The widow. I've been sure for nine years. Before that it was the other widow."]], [[HIM, "I did. I've got forty. In most of them it's the horse."]]][clampi(i, 0, 2)])

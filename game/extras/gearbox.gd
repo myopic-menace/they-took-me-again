@@ -12,12 +12,12 @@ const LIST := [
 	["wire", "gb_basket", "The wire basket", 18, "One parcel a day, from any store in town. I'm a courier with a hat.", [0, 0]],
 	["wicker", "gb_basket", "The wicker basket", 30, "It's got a lining. I could ride into a wall, and the eggs wouldn't even wake up.", [3, 8]],
 	["crate", "gb_basket", "The big crate", 44, "It holds more, so it's TWO parcels a day.", [5, 14]],
-	["round", "gb_lamp", "The big headlamp", 26, "One long beam. If something's lying around out there at night, it's going to SHINE.", [5, 14]],
+	["round", "gb_lamp", "The big headlamp", 26, "One long beam. If something's lying around out there at night, it's going to shine.", [5, 14]],
 	["lantern", "gb_lamp", "The lantern", 34, "It lights up the street all the way around me, and it stays on when I'm parked.", [5, 16]],
-	["twin", "gb_lamp", "The twin headlights", 46, "Twice as wide. They'll find twice as much. Other bikes will think I'm a CAR.", [7, 24]],
+	["twin", "gb_lamp", "The twin headlights", 46, "Twice as wide. They'll find twice as much. Other bikes will think I'm a car.", [7, 24]],
 	["gold", "gb_gears", "The gold gears", 48, "The fastest there are. They don't care about grass or rain.", [6, 20]],
 	["stick", "gb_gears", "The stick shift", 60, "I'm off like a shot, and when I stand on the pedals there's a KICK in it.", [7, 24]],
-	["rainbow", "gb_gears", "The rainbow gears", 72, "They've got springs in them. It JUMPS. Nobody at the store could tell me why.", [8, 28]]]
+	["rainbow", "gb_gears", "The rainbow gears", 72, "They've got springs in them. It jumps. Nobody at the store could tell me why.", [8, 28]]]
 const TRADE := 8 # off his first lamp, for the little one he bought before
 const MOST := 1.35
 const FASTER := {"gold": 1.13, "stick": 1.06, "rainbow": 1.06}

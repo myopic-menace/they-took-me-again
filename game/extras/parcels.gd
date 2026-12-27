@@ -12,7 +12,7 @@ const LIST := [
 		[["Gunnar", "Is for Inez. Is muffler."], ["Norb", "She doesn't have a car."], ["Gunnar", "Is not for car. Is for tuba."]],
 		[["Norb", "One muffler. For the tuba."], ["Inez", "Finally. The dentist next door has been sending me letters."], ["Norb", "Does it work?"], ["Inez", "It takes an inch off the bottom end. And now it smells of highway."]]],
 	["do", "ck", "A dozen donuts", "box", true,
-		[["Dutch", "A dozen for Ansel. Keep them flat, or the jelly gets ideas."], ["Norb", "He eats TWELVE?"], ["Dutch", "One an hour, on the hour. By closing he's never sure if he's full or it's five."]],
+		[["Dutch", "A dozen for Ansel. Keep them flat, or the jelly gets ideas."], ["Norb", "He eats twelve?"], ["Dutch", "One an hour, on the hour. By closing he's never sure if he's full or it's five."]],
 		[["Ansel", "Ah! What time is it?"], ["Norb", "You're asking ME?"], ["Ansel", "If it's early, I'm allowed half."]]],
 	["ph", "la", "Something private", "box", false,
 		[["Mr. Fenn", "THIS IS FOR IRMA! IT'S PRIVATE! IT'S HER HAND CREAM!"], ["Norb", "..."], ["Mr. Fenn", "(I've put it in a plain bag.)"]],
@@ -27,30 +27,30 @@ const LIST := [
 		[["Geneva", "Four dozen, for Dutch. You ever carried eggs on a bicycle, hon?"], ["Norb", "No."], ["Geneva", "Neither had the last fella."]],
 		[["Dutch", "My eggs! How was the road?"], ["Norb", "It's got opinions, by the post office."], ["Dutch", "I crack them all anyhow. But I like to be the one who does it."]]],
 	["ct", "mt", "A crown. It's still wet", "crown", true,
-		[["Mabel", "It's a new crown for Roscoe! The glue's still wet! Don't let it touch anything!"], ["Norb", "It's in a BASKET."], ["Mabel", "Then don't let it touch the basket!"]],
-		[["Roscoe", "At LAST. The old one had a coupon showing. How do I look?"], ["Norb", "Can you take it off?"], ["Roscoe", "..."], ["Roscoe", "A count doesn't take it off."]]],
+		[["Mabel", "It's a new crown for Roscoe! The glue's still wet! Don't let it touch anything!"], ["Norb", "It's in a basket."], ["Mabel", "Then don't let it touch the basket!"]],
+		[["Roscoe", "At last. The old one had a coupon showing. How do I look?"], ["Norb", "Can you take it off?"], ["Roscoe", "..."], ["Roscoe", "A count doesn't take it off."]]],
 	["vi", "cr", "A video, on hold for a month", "box", false,
 		[["Rory", "It's for the lady with the cards. It finally came back. It's, like, a mystery."], ["Norb", "Who did it?"], ["Rory", "I haven't seen it."]],
-		[["Ramona", "Is that my movie? Don't tell me how it ends."], ["Norb", "You're a PSYCHIC."], ["Ramona", "From ten to six. After that I'd like to be surprised."]]],
+		[["Ramona", "Is that my movie? Don't tell me how it ends."], ["Norb", "You're a psychic."], ["Ramona", "From ten to six. After that I'd like to be surprised."]]],
 	["hw", "ar", "Forty feet of rope", "rope", false,
-		[["Birdie", "Forty feet of rope, for Edith. She didn't say why."], ["Norb", "Did you ASK?"], ["Birdie", "She said it was need to know. Then she asked if it came in blue."]],
-		[["Edith", "On time. Lay it down."], ["Norb", "What's it for? Is it a WALL? Are we going over a wall?"], ["Edith", "It's a clothesline."], ["Norb", "..."], ["Edith", "I've got two hundred pairs of socks, private. It's an operation."]]],
+		[["Birdie", "Forty feet of rope, for Edith. She didn't say why."], ["Norb", "Did you ask?"], ["Birdie", "She said it was need to know. Then she asked if it came in blue."]],
+		[["Edith", "On time. Lay it down."], ["Norb", "What's it for? Is it a wall? Are we going over a wall?"], ["Edith", "It's a clothesline."], ["Norb", "..."], ["Edith", "I've got two hundred pairs of socks, private. It's an operation."]]],
 	["po", "vi", "A package from Nebraska", "box", false,
 		[["Odessa", "This one's addressed to \"VIDEO, OHIO\"."], ["Norb", "And you worked it out?"], ["Odessa", "Baby, it rattles. And it says \"SORRY\" on the back."]],
 		[["Rory", "Whoa. That's one of ours. It went out nineteen years ago."], ["Norb", "What's the LATE FEE on that?"], ["Rory", "It's, like, a house."], ["Rory", "...They rewound it, though. So I'm calling it even."]]],
 	["mu", "gr", "A cymbal, probably", "round", false,
-		[["Inez", "Somebody left this on my counter, so I've been playing it. It's not mine, kid. It's Geneva's."], ["Norb", "Geneva's got a CYMBAL?"], ["Inez", "She's got a big pot. Look at the handle."]],
+		[["Inez", "Somebody left this on my counter, so I've been playing it. It's not mine, kid. It's Geneva's."], ["Norb", "Geneva's got a cymbal?"], ["Inez", "She's got a big pot. Look at the handle."]],
 		[["Geneva", "That's my lid. I've had foil on that chicken since the weekend."], ["Norb", "Inez has been playing it."], ["Geneva", "How'd it sound?"], ["Norb", "Like chicken was ready."]]],
 	["th", "ta", "A gray jacket", "cloth", false,
 		[["Bernadine", "Somebody dropped this off yesterday, sugar. Winona's label's in it. Run it by her."], ["Norb", "Is it evidence?"], ["Bernadine", "It's a forty-two long."]],
-		[["Winona", "I finished this jacket on Friday."], ["Norb", "And he gave it AWAY?"], ["Winona", "He gave away the wrong one. So he is walking around in the old one, and he thinks he looks wonderful."], ["Norb", "Are you going to tell him?"], ["Winona", "On Monday. Let him have the weekend."]]],
+		[["Winona", "I finished this jacket on Friday."], ["Norb", "And he gave it away?"], ["Winona", "He gave away the wrong one. So he is walking around in the old one, and he thinks he looks wonderful."], ["Norb", "Are you going to tell him?"], ["Winona", "On Monday. Let him have the weekend."]]],
 ]
 ## Once he's done them all, there's still something to carry.
 const AGAIN := [["The usual, for the usual place.", "I like a man with a basket.", "Same again. They liked it, or they lost it."], ["Right on time. I hadn't set one.", "You again! Put it anywhere.", "It's here! And so are you."]]
-const NOTE := ["There's a note in my basket. It's from %s. They've got a parcel.", "Somebody's left a note in the basket. %s. They need a COURIER.", "A note in the basket. %s wants something moved. No questions. I've got SOME questions."]
-const SMOOTH := ["It's not even warm. I took the corners like a WAITER.", "Not a scratch. I talked to it the whole way.", "Perfect condition. It arrived calmer than I did."]
-const ROUGH := ["There's a dent. It had that. ...It has it NOW.", "It got here. Most of it got here together.", "I met a wall on the way. We both leaned in."]
-const BUMP := ["Shh. Shh. That was only a WALL.", "Something in the basket went \"tink\".", "That's coming out of my tip."]
+const NOTE := ["There's a note in my basket. It's from %s. They've got a parcel.", "Somebody's left a note in the basket. %s. They need a courier.", "A note in the basket. %s wants something moved. No questions. I've got SOME questions."]
+const SMOOTH := ["It's not even warm. I took the corners like a waiter.", "Not a scratch. I talked to it the whole way.", "Perfect condition. It arrived calmer than I did."]
+const ROUGH := ["There's a dent. It had that. ...It has it now.", "It got here. Most of it got here together.", "I met a wall on the way. We both leaned in."]
+const BUMP := ["Shh. Shh. That was only a wall.", "Something in the basket went \"tink\".", "That's coming out of my tip."]
 const KEEPS := ["parcels"]
 const PAY := 4
 const METERS := 45.0 # across town, for each dollar on top

@@ -12,7 +12,7 @@ const KINDS := {"closet": ["A closet", "Get in the closet", 1.2], "bush": ["A bi
 const EYES := {"closet": Vector3(0.04, 1.52, 0.2), "bush": Vector3(0, 0.62, 0.62), "bin": Vector3(0, 1.2, 0.3)} # where he looks out
 const NOISE := {"bush": "rustle", "bin": "clunk"}
 const SAW := {"closet": ["I can see you, you know. It's a closet.", "I watched you get in there."], "bush": ["That bush has got a hat on.", "I can see you, you know. It's a bush."], "bin": ["That's not trash day.", "I watched you get in there."], "": ["I can see you in there, you know."]}
-const IN := {"closet": ["Mothballs. The smell of SECRETS.", "It's roomy. I've had smaller apartments. I've had NO apartments."], "bush": ["I'm foliage.", "Something in here's got a nest. We've agreed not to talk."],
+const IN := {"closet": ["Mothballs. The smell of secrets.", "It's roomy. I've had smaller apartments. I've had NO apartments."], "bush": ["I'm foliage.", "Something in here's got a nest. We've agreed not to talk."],
 	"bin": ["It's been rinsed. Somebody RINSES it. Who are these people?", "It's recycling. I'm being USED again."]}
 const OOPS := ["They WATCHED me get in. It doesn't count.", "It only works if nobody's looking!"]
 

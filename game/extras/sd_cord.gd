@@ -7,7 +7,7 @@ extends RefCounted
 ## {which: 1} of what's plugged in on the way, sign (what he put up at the end, 1 or 2).
 
 const SIDE := {"id": "sd_cord", "n": 44, "long": true, "title": "One Lit Window", "sticker": "eye",
-	"lead": "Everybody's got candles, and one window on Biscuit Street's got a LAMP. The Sheriff's had forty calls. Where's it getting the power?",
+	"lead": "Everybody's got candles, and one window on Biscuit Street's got a lamp. The Sheriff's had forty calls. Where's it getting the power?",
 	"truth": "It was my emergency batteries. Mom gave them away for a snail that's afraid of the dark. It was an emergency. It just wasn't mine."}
 const FACTS := ["An extension cord's the only thing in the garage that gets LONGER when you lend it out.",
 	["night", "Snails can sleep for three years. Nobody knows what they're waiting for."]]
@@ -18,8 +18,8 @@ const HOUSE := "b7"
 const BOX := Vector3(9.4, 0, 33.2) # by the front window, at home
 const PLUGS := [
 	["Somebody's fish tank", "It's a fish tank, with a note. \"HE'S GERALD. HE NEEDS THE BUBBLES.\"", "A fish named Gerald. For the bubbles."],
-	["Four alarm clocks", "Four alarm clocks. They're all blinking twelve. At least they AGREE.", "Four alarm clocks. They're blinking."],
-	["A waffle iron", "It's still warm. There's syrup on the cord. Somebody's had WAFFLES.", "A waffle iron. Recently."]]
+	["Four alarm clocks", "Four alarm clocks. They're all blinking twelve. At least they agree.", "Four alarm clocks. They're blinking."],
+	["A waffle iron", "It's still warm. There's syrup on the cord. Somebody's had waffles.", "A waffle iron. Recently."]]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -134,7 +134,7 @@ static func wants(id: String) -> bool:
 ## Any time he talks to her at home, once he's on the end of it: it's sitting there next to her.
 static func chat(s: Story, who: String) -> Array:
 	if who == COP and Sides.at(SIDE.id) == Sides.WAITING: return [["What are the forty calls about?" if out() else "What were the forty calls about?", func() -> void: await _asked(s)]]
-	if who == "Mom" and Sides.on(SIDE.id) and sub().has("window"): return [["\"There's a cord coming out of our HOUSE.\"", func() -> void: await _home(s)]]
+	if who == "Mom" and Sides.on(SIDE.id) and sub().has("window"): return [["\"There's a cord coming out of our house.\"", func() -> void: await _home(s)]]
 	return []
 
 
@@ -165,7 +165,7 @@ static func use(s: Story, id: String) -> bool:
 
 static func _asked(s: Story) -> void:
 	if out(): await s.g.talk([[COP, "I've had forty calls tonight, son."], ["Norb", "About the blackout?"], [COP, "About the one house that isn't having it."], ["Norb", "Somebody's got a real LAMP on?"], [COP, "One window. Biscuit Street, the last house before Fork Lane. The whole street's looking at it."]])
-	else: await s.g.talk([[COP, "I had forty calls that night, son."], ["Norb", "About the blackout?"], [COP, "About the one house that didn't have it. And it's still running off something."], ["Norb", "Which HOUSE?"], [COP, "Biscuit Street, the last one before Fork Lane. There's a window around the side."]])
+	else: await s.g.talk([[COP, "I had forty calls that night, son."], ["Norb", "About the blackout?"], [COP, "About the one house that didn't have it. And it's still running off something."], ["Norb", "Which house?"], [COP, "Biscuit Street, the last one before Fork Lane. There's a window around the side."]])
 	await s.g.talk([["Norb", "Did you knock?"], [COP, "A very small girl told me it was private."], ["Norb", "..."], [COP, "Folks get cross in the dark, son. I'd like to tell them where it's coming from, before one of them goes and pulls it out."]])
 	Sides.begin(s.g, SIDE.id)
 	people(s.g.place)
@@ -178,7 +178,7 @@ static func _window(s: Story) -> void:
 	await g.talk([["Posy", "(You can't turn it off.)"], ["Norb", "(I'm not going to turn it off. What IS it?)"], ["Posy", "(It's Moe's snail. He can't sleep without the snail.)"], ["Norb", "(The whole TOWN'S out. Where's it getting the power?)"], ["Posy", "(Down there.)"],
 		["Norb", "(That's a very long cord.)"], ["Posy", "(It's nineteen cords. Everybody had one.)"], ["Norb", "(Who's on the other end?)"], ["Posy", "(I'm not supposed to say. She said you'd make a fuss.)"], ["Norb", "(...I'D make a fuss?)"]])
 	sub()["window"] = 1
-	Sides.found(g, SIDE.id, "It's a night light, on nineteen cords. They go off across the lawns. I'm going to see where they STOP.")
+	Sides.found(g, SIDE.id, "It's a night light, on nineteen cords. They go off across the lawns. I'm going to see where they stop.")
 
 
 static func _home(s: Story) -> void:
@@ -187,9 +187,9 @@ static func _home(s: Story) -> void:
 	if g.place.folk.has("Mom"):
 		g.face(g.place.folk.Mom, g.norb)
 		g.face(g.norb, g.place.folk.Mom)
-	await g.talk([["Norb", "Mother. There's a cord coming out of our HOUSE."], ["Mom", "Is it in the way, hon?"], ["Norb", "It's in my EMERGENCY batteries."], ["Mom", "You said they were for when the lights went out."], ["Norb", "For when they went out for ME."], ["Mom", "..."],
-		["Mom", "Posy came to the door in her slippers. She asked if we had any light we weren't using."], ["Norb", "That's four blocks. In the DARK."], ["Mom", "I know. So I walked her home, and we unrolled it on the way."],
-		["Norb", "There's a fish on it. There's WAFFLES."] if seen().size() > 1 else ["Norb", "It's not just the snail. There's a whole STREET on it."], ["Mom", "Well, once it was out there, people asked."], ["Norb", "How much is left?"], ["Mom", "It'll go till morning, if nobody makes any more waffles."]])
+	await g.talk([["Norb", "Mother. There's a cord coming out of our house."], ["Mom", "Is it in the way, hon?"], ["Norb", "It's in my EMERGENCY batteries."], ["Mom", "You said they were for when the lights went out."], ["Norb", "For when they went out for me."], ["Mom", "..."],
+		["Mom", "Posy came to the door in her slippers. She asked if we had any light we weren't using."], ["Norb", "That's four blocks. In the dark."], ["Mom", "I know. So I walked her home, and we unrolled it on the way."],
+		["Norb", "There's a fish on it. There's waffles."] if seen().size() > 1 else ["Norb", "It's not just the snail. There's a whole STREET on it."], ["Mom", "Well, once it was out there, people asked."], ["Norb", "How much is left?"], ["Mom", "It'll go till morning, if nobody makes any more waffles."]])
 	g.lock()
 	s.right = 0 if g.robot else -1
 	var i := await g.ask(["Leave it on, and put up a sign: \"NO WAFFLES\"", "Leave it on, and put up a sign: \"FOUR SOCKETS LEFT\""])
@@ -198,7 +198,7 @@ static func _home(s: Story) -> void:
 	g.loose()
 	sub()["sign"] = i + 1
 	Sound.play("paper")
-	if i == 0: await g.talk([["Mom", "That's a very firm sign, sweetie."], ["Norb", "It's an emergency. There are RULES."]])
+	if i == 0: await g.talk([["Mom", "That's a very firm sign, sweetie."], ["Norb", "It's an emergency. There are rules."]])
 	else: await g.talk([["Mom", "That's a very kind sign, sweetie."], ["Norb", "It's an inventory."]])
 	await g.talk([["Norb", "I've got to call the Sheriff. He's got forty people waiting to hear whose it is."], ["Mom", "What are you going to tell them?"], ["Norb", "...To bring an adapter."]])
 	g.loose()

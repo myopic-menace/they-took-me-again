@@ -14,9 +14,9 @@ const CAR := "sd_le_car"
 const STOPS := [Vector3(47, 0, 121), Vector3(173, 0, 149), Vector3(293, 0, 93)] # the open houses. It goes to each, and she's at the last
 const LEFT := [1, 4, 7] # how many shoes it's got on it by then
 const GO := ["It's got my SANDAL! Follow that tiny car!", "It's off. It didn't even signal."]
-const GONE := ["It went under a truck. It's four inches tall. It can go under ANYTHING.", "I can't see it. I can hear it, though. It sounds like a bee with a job."]
+const GONE := ["It went under a truck. It's four inches tall. It can go under anything.", "I can't see it. I can hear it, though. It sounds like a bee with a job."]
 const SEEN := ["It's stopped. There's a sign. \"OPEN HOUSE.\" There's a lady on it, with a lot of teeth. ...It's got more shoes now.", "It's stopped again. \"OPEN HOUSE.\" It's the same teeth. And they're ALL left shoes. Who only wants the left?"]
-const FACTS := ["Shoes used to be the same for both feet. Then somebody LOOKED."]
+const FACTS := ["Shoes used to be the same for both feet. Then somebody looked."]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -96,7 +96,7 @@ static func _stopped(g: Game) -> void:
 	Chase._end()
 	sub()["there"] = true
 	people(p)
-	Sides.found(g, SIDE.id, "It's stopped, at the lady on the sign. She's got a purse with an ANTENNA.")
+	Sides.found(g, SIDE.id, "It's stopped, at the lady on the sign. She's got a purse with an antenna.")
 
 
 static func verb(id: String) -> String: return "Look closer" if id == MAT else "Grab it" if id == CAR else ""
@@ -106,13 +106,13 @@ static func wants(id: String) -> bool: return id == MAT and Sides.at(SIDE.id) ==
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if id == MAT:
-		await g.talk([["Norb", "There's one sandal here. I left TWO."], ["Norb", "It's the right one that's left. The left one's gone."], ["Norb", "...What's that buzzing?"], ["Norb", "There's a tiny car at the corner. It's got an antenna. It's got my SANDAL on it."], ["Norb", "It's looking at me."]])
+		await g.talk([["Norb", "There's one sandal here. I left two."], ["Norb", "It's the right one that's left. The left one's gone."], ["Norb", "...What's that buzzing?"], ["Norb", "There's a tiny car at the corner. It's got an antenna. It's got my SANDAL on it."], ["Norb", "It's looking at me."]])
 		Sides.begin(g, SIDE.id)
 		people(g.place)
 		return true
 	if id == CAR:
-		if there(): g.bark("It's got a sticker on it. \"PROPERTY OF TREVOR. AGE 8.\" It can't be Trevor. Trevor's got SCHOOL.")
-		else: g.bark(Fresh.of(["It moved. It moved just ENOUGH.", "It went between my feet. It's playing with me. I need my bike.", "I grabbed it! That's a leaf. I've grabbed a leaf."]))
+		if there(): g.bark("It's got a sticker on it. \"PROPERTY OF TREVOR. AGE 8.\" It can't be Trevor. Trevor's got school.")
+		else: g.bark(Fresh.of(["It moved. It moved just enough.", "It went between my feet. It's playing with me. I need my bike.", "I grabbed it! That's a leaf. I've grabbed a leaf."]))
 		return true
 	if id.begins_with("sd_le_s"):
 		g.bark("\"OPEN HOUSE. COME IN! TAKE YOUR SHOES OFF!\"")
@@ -126,7 +126,7 @@ static func first(s: Story, id: String) -> bool:
 	g.lock()
 	await g.talk([[HER, "Hello! Three beds, two baths, motivated seller. Don't look down."], ["Norb", "I'm looking down."], [HER, "I did ask."], ["Norb", "You've got one shoe on. And there's an ANTENNA coming out of your purse."],
 		[HER, "My left one went down the storm drain at nine o'clock this morning. I've got three houses to show. You can't show a house in one shoe. People look at the shoe."],
-		["Norb", "So you took everybody ELSE'S."], [HER, "One each! It's my nephew's car. And I leave the right ones. If I took two, that would be stealing."], ["Norb", "And one?"], [HER, "One's a sample."],
+		["Norb", "So you took everybody else's."], [HER, "One each! It's my nephew's car. And I leave the right ones. If I took two, that would be stealing."], ["Norb", "And one?"], [HER, "One's a sample."],
 		["Norb", "There's seven shoes here."], [HER, "There's a boot, a clog, three slippers and a child's roller skate. None of them's a seven and a half."], [HER, "And whatever THIS is."], ["Norb", "That's my sandal. My mother ordered it. It's got ARCH SUPPORT."]])
 	var i := clampi(await g.ask(["Try it on", "I'd like it back", "What's the house like?"]), 0, 2)
 	g.hush()
@@ -143,7 +143,7 @@ static func first(s: Story, id: String) -> bool:
 	await g.talk([[HER, "SOLD! They said I seemed very grounded!"], ["Norb", "And the other shoes?"], [HER, "Trevor's driving them all home after supper. With a note. I've put \"INSPECTED\"."], [HER, "Here's yours. And that's your share. You were half of the outfit."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
-	Purse.earn(g, 21 + Chase.bonus(SIDE.id), "It's a commission. On a HOUSE")
+	Purse.earn(g, 21 + Chase.bonus(SIDE.id), "It's a commission. On a house")
 	people(g.place)
 	return true
 

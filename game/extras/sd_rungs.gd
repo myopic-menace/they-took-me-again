@@ -8,18 +8,18 @@ extends RefCounted
 ## have been up there before anybody asked him to.
 
 const SIDE := {"id": "sd_rungs", "n": 4.25, "title": "Nine Rungs", "sticker": "eye",
-	"lead": "The man with the ladder's never been up it. His dad bolted ladders to four buildings, and wrote something down up there. I'm going UP.",
+	"lead": "The man with the ladder's never been up it. His dad bolted ladders to four buildings, and wrote something down up there. I'm going up.",
 	"truth": "His dad was scared of heights, and he went up anyway. Four times. With a bucket. It wasn't a message about roofs."}
 const MAN := "Man With A Ladder"
 const AT := Vector3(75.2, 0, 32.8) # by the library's
 ## roof: [what's painted on it, how tall the letters are, what he makes of it, for his page]
 const WORDS := {
-	"lids": ["SON,", 3.6, "\"SON,\" With a comma. ...That's not a code. That's somebody's DAD.", "Consolidated Lid: \"SON,\""],
-	"gr": ["IT ISN'T", 3.0, "\"IT ISN'T.\" Then what IS it? That's a denial. Nobody denies a thing that isn't HAPPENING.", "The grocery store: \"IT ISN'T\""],
-	"hosp": ["THAT", 3.4, "\"THAT.\" They had one word to put on a hospital. They went with THAT.", "The hospital: \"THAT\""],
+	"lids": ["SON,", 3.6, "\"SON,\" With a comma. ...That's not a code. That's somebody's dad.", "Consolidated Lid: \"SON,\""],
+	"gr": ["IT ISN'T", 3.0, "\"IT ISN'T.\" Then what IS it? That's a denial. Nobody denies a thing that isn't happening.", "The grocery store: \"IT ISN'T\""],
+	"hosp": ["THAT", 3.4, "\"THAT.\" They had one word to put on a hospital. They went with that.", "The hospital: \"THAT\""],
 	"lib": ["HIGH.", 2.6, "\"HIGH.\" In letters bigger than me. High what? High WHO?", "The library: \"HIGH.\""],
 }
-const FACTS := ["A ladder's only got two directions. It's the most honest thing in the hardware store.", "Most people who fall off a ladder fall off the bottom rung. So the top's SAFER. Nobody'll print that."]
+const FACTS := ["A ladder's only got two directions. It's the most honest thing in the hardware store.", "Most people who fall off a ladder fall off the bottom rung. So the top's safer. Nobody'll print that."]
 
 static var _look := 0.0
 
@@ -108,16 +108,16 @@ static func hello(s: Story, who: String) -> bool:
 		Sides.DONE:
 			if sub().has("since"): return false
 			sub()["since"] = true
-			await g.talk([[MAN, "I did the library's gutters this morning."], ["Norb", "How were they?"], [MAN, "Full. Thirty years, I've been telling people they looked fine from HERE."]])
+			await g.talk([[MAN, "I did the library's gutters this morning."], ["Norb", "How were they?"], [MAN, "Full. Thirty years, I've been telling people they looked fine from here."]])
 		_: return false
 	return true
 
 
 static func _ask(g: Game) -> void:
 	await g.talk([["Norb", "You're looking at that ladder like it owes you money."], [MAN, "My dad put that up. Him and four bolts. There's three more like it around town."], ["Norb", "What's up there?"], [MAN, "Couldn't tell you. I'm scared of heights."],
-		["Norb", "You're the man with the LADDER."], [MAN, "It's nine rungs. I've met one of them."], ["Norb", "So what'd he want on a roof?"], [MAN, "That's just it. He was scared of heights too. He told everybody."],
+		["Norb", "You're the man with the ladder."], [MAN, "It's nine rungs. I've met one of them."], ["Norb", "So what'd he want on a roof?"], [MAN, "That's just it. He was scared of heights too. He told everybody."],
 		[MAN, "He left me the business, and a note. It says, \"It's written down. You'll have to go up.\" I've been standing here every day since March."],
-		["Norb", "A man who hates roofs, going up on four of them. At NIGHT, I bet. With EQUIPMENT."], [MAN, "He had a bucket."], ["Norb", "...I'll go. If I'm not back in an hour, it was the pigeons."]])
+		["Norb", "A man who hates roofs, going up on four of them. At NIGHT, I bet. With equipment."], [MAN, "He had a bucket."], ["Norb", "...I'll go. If I'm not back in an hour, it was the pigeons."]])
 	sub()["told"] = true
 	Sides.begin(g, SIDE.id)
 	G.save()
@@ -125,14 +125,14 @@ static func _ask(g: Game) -> void:
 
 ## The words he's got, and what order they go in.
 static func _tell(g: Game) -> void:
-	await g.talk([["Norb", "I've been up all four. There's a word on every one. It's in white paint, and it's BIG."], [MAN, "That's his exterior gloss. What's it say?"]])
+	await g.talk([["Norb", "I've been up all four. There's a word on every one. It's in white paint, and it's big."], [MAN, "That's his exterior gloss. What's it say?"]])
 	while true:
 		var i := await g.ask(["\"HIGH SON, THAT IT ISN'T.\"", "\"SON, IT ISN'T THAT HIGH.\"", "\"THAT ISN'T HIGH. IT, SON.\""])
 		g.hush()
 		if i == 1: break
 		sub()["wrong"] = int(sub().get("wrong", 0)) + 1
-		await g.talk([[MAN, "He was a painter. He wasn't a POET." if i == 0 else "...Who's Itson?"], ["Norb", "Hold on. I've got them on my arm. I read them off at the elbow."]])
-	await g.talk([[MAN, "..."], [MAN, "He was scared of heights. He wouldn't stand on a CHAIR."], ["Norb", "He went up four times. With a bucket."], [MAN, "That's a two coat job, that gloss."], ["Norb", "...EIGHT times."],
+		await g.talk([[MAN, "He was a painter. He wasn't a poet." if i == 0 else "...Who's Itson?"], ["Norb", "Hold on. I've got them on my arm. I read them off at the elbow."]])
+	await g.talk([[MAN, "..."], [MAN, "He was scared of heights. He wouldn't stand on a chair."], ["Norb", "He went up four times. With a bucket."], [MAN, "That's a two coat job, that gloss."], ["Norb", "...EIGHT times."],
 		[MAN, "..."], [MAN, "Hold the bottom, would you?"]])
 	await _up_it(g)
 	Sides.finish(g, SIDE.id)
@@ -164,7 +164,7 @@ static func _up_it(g: Game) -> void:
 	g.cam(Vector3(b.x + 2.6, y, b.y), 9.0)
 	await g.ui.fade(0.0, 0.8)
 	await g.talk([[MAN, "Tell me when it's over."], ["Norb", "It's over. That was all nine."], [MAN, "Are my eyes open?"], ["Norb", "No."], [MAN, "...Now?"], [func() -> void: g.stage.want_zoom = 22.0],
-		[MAN, "..."], [MAN, "There's my HOUSE."], [MAN, "My gutters are a disgrace."], ["Norb", "How's the height?"], [MAN, "..."], [MAN, "It isn't that high."]])
+		[MAN, "..."], [MAN, "There's my house."], [MAN, "My gutters are a disgrace."], ["Norb", "How's the height?"], [MAN, "..."], [MAN, "It isn't that high."]])
 	await g.wait(0.8)
 	await g.ui.fade(1.0, 0.6)
 	if is_instance_valid(him): him.position = was

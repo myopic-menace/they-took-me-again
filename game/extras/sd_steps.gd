@@ -6,7 +6,7 @@ extends RefCounted
 ## Sides.sub("sd_steps"): asked (how many of her questions he's answered), shaken (he got away), knows (it's over but for the talk), at, said [his answers].
 
 const SIDE := {"id": "sd_steps", "n": 1.75, "title": "On A Scale Of One To Five", "sticker": "print",
-	"lead": "Somebody's walking behind me. When I stop, they stop. They stop one step LATE.",
+	"lead": "Somebody's walking behind me. When I stop, they stop. They stop one step late.",
 	"truth": "Four percent of people in Pudding Falls felt like they were being followed. So she followed them, to ask again. Now it's everybody."}
 const HER := "Girl With A Clipboard"
 const THING := "sd_st_pencil"
@@ -30,14 +30,14 @@ static func can(p: Place) -> bool:
 
 static func note() -> Dictionary:
 	var p := Game.me.place
-	if has("shaken"): return {"hint": "I got away. They're standing %s, looking for me. So now I'm behind THEM." % Chase.said(p, Chase.where(SIDE.id, AT)), "at": "@" + HER}
+	if has("shaken"): return {"hint": "I got away. They're standing %s, looking for me. So now I'm behind them." % Chase.said(p, Chase.where(SIDE.id, AT)), "at": "@" + HER}
 	if not day(): return {"hint": "Whoever it is goes home at night. They'll be back in the morning. Out on Biscuit Street.", "at": ""}
-	return {"hint": "I'm being FOLLOWED. If I run, and I take a couple of corners, they'll lose me. Then I can see who it is." if Chase.with(SIDE.id) else "They stopped when I stopped. They're somewhere near %s. I'll walk by, and I'll LISTEN." % Chase.said(p, Chase.where(SIDE.id, AT)).trim_prefix("at "), "at": "" if Chase.with(SIDE.id) else "@" + HER}
+	return {"hint": "I'm being followed. If I run, and I take a couple of corners, they'll lose me. Then I can see who it is." if Chase.with(SIDE.id) else "They stopped when I stopped. They're somewhere near %s. I'll walk by, and I'll listen." % Chase.said(p, Chase.where(SIDE.id, AT)).trim_prefix("at "), "at": "" if Chase.with(SIDE.id) else "@" + HER}
 
 
 static func got() -> Array:
-	var l: Array = ["A pencil, on the sidewalk. It was still ROLLING.", "There's tooth marks on it. Small ones. So they're small, and they're nervous."]
-	if asked() > 0: l.append("They caught up with me. They've got a clipboard. They've got QUESTIONS.")
+	var l: Array = ["A pencil, on the sidewalk. It was still rolling.", "There's tooth marks on it. Small ones. So they're small, and they're nervous."]
+	if asked() > 0: l.append("They caught up with me. They've got a clipboard. They've got questions.")
 	if has("shaken"): l.append("I took a corner, and there was nobody behind me. That's the first time since 1993.")
 	return l
 
@@ -72,7 +72,7 @@ static func wants(id: String) -> bool: return id == THING and Sides.at(SIDE.id) 
 static func use(s: Story, id: String) -> bool:
 	if id != THING: return false
 	var g := s.g
-	await g.talk([["Norb", "It's a pencil. It's still ROLLING."], ["Norb", "I heard steps behind me, just now. I stopped, and they stopped."], ["Norb", "They stopped one step late."], ["Norb", "There's tooth marks on it. Small ones. ...Whoever it is, they've been waiting a while."]])
+	await g.talk([["Norb", "It's a pencil. It's still rolling."], ["Norb", "I heard steps behind me, just now. I stopped, and they stopped."], ["Norb", "They stopped one step late."], ["Norb", "There's tooth marks on it. Small ones. ...Whoever it is, they've been waiting a while."]])
 	Sides.begin(g, SIDE.id)
 	var p := g.place
 	var me := g.norb.position
@@ -102,7 +102,7 @@ static func over(g: Game, what: String) -> void:
 		sub()["asked"] = asked() + 1
 		g.loose()
 		if asked() < 3:
-			g.bark(Fresh.of(["She's writing it DOWN. Go. Go!", "Her head's down. NOW."]))
+			g.bark(Fresh.of(["She's writing it down. Go. Go!", "Her head's down. NOW."]))
 			G.save()
 			return
 		Chase._end()
@@ -121,7 +121,7 @@ static func over(g: Game, what: String) -> void:
 static func first(s: Story, id: String) -> bool:
 	if id != "@" + HER or not Sides.on(SIDE.id) or not Walks.taken.has(HER): return false
 	if has("shaken"): await _tell(s.g, s.g.place.folk[HER])
-	else: s.g.bark("Don't look at her. Keep WALKING.")
+	else: s.g.bark("Don't look at her. Keep walking.")
 	return true
 
 
@@ -129,14 +129,14 @@ static func _tell(g: Game, q: Person) -> void:
 	g.lock()
 	g.face(q, g.norb)
 	if has("shaken"):
-		await g.talk([["Norb", "Looking for somebody?"], [HER, "AAH!"], [HER, "That's not how it works! I'M behind YOU!"]])
+		await g.talk([["Norb", "Looking for somebody?"], [HER, "AAH!"], [HER, "That's not how it works! I'm behind YOU!"]])
 	else: await g.talk([["Norb", "All right! You've got me. You've been behind me for SIX BLOCKS."], [HER, "Four and a half. I've got it written down."]])
 	await g.talk([["Norb", "Who do you work for?"], [HER, "Fourth grade."], ["Norb", "..."], [HER, "It's for the science fair. \"DO PEOPLE IN PUDDING FALLS FEEL LIKE THEY'RE BEING FOLLOWED?\""],
 		["Norb", "Finally! Finally somebody's LOOKING into it! What have you got?"], [HER, "In September it was four percent."], ["Norb", "And now?"], [HER, "Well, people kept walking off before the last question. So I had to go after them."], [HER, "Now it's a hundred."],
-		["Norb", "A HUNDRED PERCENT?"], [HER, "It goes up every time I check."], ["Norb", "That's the most important thing anybody's found out in this TOWN."], [HER, "It's due Monday. I still need a conclusion."]])
+		["Norb", "A HUNDRED PERCENT?"], [HER, "It goes up every time I check."], ["Norb", "That's the most important thing anybody's found out in this town."], [HER, "It's due Monday. I still need a conclusion."]])
 	var i := clampi(await g.ask(["\"They ARE being followed\"", "\"Check less often\"", "\"Walk faster\""]), 0, 2)
 	g.hush()
-	await g.talk([[[HER, "\"They are being followed.\" By who?"], ["Norb", "Put \"UNKNOWN\"."], [HER, "It's a very good word. How do you spell it?"]], [[HER, "But then I wouldn't KNOW."], ["Norb", "That's what I tell people about the moon."]],
+	await g.talk([[[HER, "\"They are being followed.\" By who?"], ["Norb", "Put \"UNKNOWN\"."], [HER, "It's a very good word. How do you spell it?"]], [[HER, "But then I wouldn't know."], ["Norb", "That's what I tell people about the moon."]],
 		[[HER, "I tried that. The fast ones are the MOST worried."], ["Norb", "They'd have to be. Look who's behind them."]]][i])
 	await g.talk([[HER, "Thank you for taking part. You were my best one. Most people only run for a block."], ["Norb", "Here's your pencil."], [HER, "That's not mine."], ["Norb", "..."], ["Norb", "Then WHOSE is it?"]])
 	g.loose()

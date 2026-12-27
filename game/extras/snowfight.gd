@@ -5,7 +5,7 @@ extends RefCounted
 ## Losing costs nothing. Extras.box("snowfight"): "n" fights, "won", "hit" how often they've got him in the street, "next" when.
 
 const MEDALS := {"sf_five": ["Snow Marshal", "They had the numbers. I had the longer coat.", "Win five snowball fights."]}
-const FACTS := ["The best snow for a snowball is just above freezing. Any colder and it won't stick. The kids on this street check a THERMOMETER.",
+const FACTS := ["The best snow for a snowball is just above freezing. Any colder and it won't stick. The kids on this street check a thermometer.",
 	"George Washington met his bodyguard by breaking up a snowball fight. It's how I'd hire.",
 	"No two snowflakes are the same. Somebody looked at about five thousand of them and called it a day.",
 	["@Some Kid", "A snowball should be the size of an orange. Any bigger, and you're only moving snow."]]
@@ -326,7 +326,7 @@ class Fight extends HandsOn.Hands:
 		"Augie": ["INCOMING!", "This one's got your NAME on it!", "Heads UP!"],
 		"Posy": ["Made you look.", "That wasn't it. This isn't either.", "Wait for it."],
 		"Moe": ["Here it comes.", "This is the big one.", "I need help lifting. No I don't."]}
-	const GOT := ["Good arm, for a robe.", "Hey! That was my EAR!", "He's been PRACTICING!", "I meant to do that.", "It's in my boot. How's it in my BOOT?"]
+	const GOT := ["Good arm, for a robe.", "Hey! That was my EAR!", "He's been PRACTICING!", "I meant to do that.", "It's in my boot. How's it in my boot?"]
 	const HURT := ["That's the hat.", "That's the hat again. It's a big target. It's a great hat.", "There's some in my ear. I can hear the ocean.", "I felt that in my childhood.", "My glasses are a snow globe.", "That one had a carrot in it."]
 	var x := 420.0
 	var duck := 0.0

@@ -679,7 +679,7 @@ static func _shop(s: Story) -> void:
 		else: await _parts(s, ways[i])
 
 
-const WAYS := {"gb_basket": "For taking things across town. For MONEY.", "gb_lamp": "For the dark. It's been getting darker. I've noticed.", "gb_gears": "For going. And for some other things.",
+const WAYS := {"gb_basket": "For taking things across town. For money.", "gb_lamp": "For the dark. It's been getting darker. I've noticed.", "gb_gears": "For going. And for some other things.",
 	"trim": "They don't DO anything. They're very important.", "paint": "It dries on the way home."}
 
 

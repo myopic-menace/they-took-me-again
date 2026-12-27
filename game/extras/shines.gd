@@ -7,8 +7,8 @@ extends RefCounted
 ## Extras.box("shines"): "n" (how many, in the order of LIST), "day" and "night" (how many on that day)
 
 const LIST := [["A reflector", "It's off a bicycle. It's been lying here, waiting for another bicycle."], ["A house key", "It says \"DO NOT COPY\". There's two of them on the ring."],
-	["Half a pair of glasses", "One side. So somebody's out there, half SURE."], ["A belt buckle", "It says \"BUCKLE\". That's for in case it comes up."], ["A very small trophy", "\"SECOND PLACE.\" It's an inch tall. What did THIRD get?"],
-	["The end of a trumpet", "It's the bit you blow in. So somewhere there's a trumpet that can only listen."], ["A thimble", "Armor. For one finger. Whose finger was in TROUBLE?"], ["A compass", "It says north's over there. It's very calm about it."],
+	["Half a pair of glasses", "One side. So somebody's out there, half sure."], ["A belt buckle", "It says \"BUCKLE\". That's for in case it comes up."], ["A very small trophy", "\"SECOND PLACE.\" It's an inch tall. What did THIRD get?"],
+	["The end of a trumpet", "It's the bit you blow in. So somewhere there's a trumpet that can only listen."], ["A thimble", "Armor. For one finger. Whose finger was in trouble?"], ["A compass", "It says north's over there. It's very calm about it."],
 	["A tin badge", "\"JUNIOR FIRE MARSHAL.\" It doesn't say when it runs out. So I outrank people."], ["A bell, off a collar", "Some cat got tired of being ANNOUNCED."], ["A watch", "It's stopped at 4:40. It's been right twice a day, out here, with nobody around."],
 	["A bicycle bell", "I rang it. Mine answered. I had both of my hands in my pockets."]]
 const SEEN := ["Something shined back.", "There. By the curb. That WINKED at me.", "The lamp's found something. Good lamp."]
@@ -17,7 +17,7 @@ const NIGHTLY := 3
 const APART := 50.0 # seconds on the road between two of them
 const THING := "gs_it"
 const KEEPS := ["shines"]
-const MEDALS := {"gs_all": ["Curb Appeal", "Twelve shiny things. The road had them the whole time. It never SAID.", "Find everything that shines back at the bicycle lamp."]}
+const MEDALS := {"gs_all": ["Curb Appeal", "Twelve shiny things. The road had them the whole time. It never said.", "Find everything that shines back at the bicycle lamp."]}
 
 static var _wait := 14.0
 static var _t := 0.0

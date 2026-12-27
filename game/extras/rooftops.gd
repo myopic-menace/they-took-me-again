@@ -21,19 +21,19 @@ const ROOFS := {
 }
 ## What there is to look at from each of them, besides parcels and paper: [id, x, z, what he says]
 const SIGHTS := {
-	"lib": [["home", 14.0, 28.0, "That's my house. You can see the whole ROOF of it. That's exposed. I'll have to talk to Mom."], ["square", 96.0, 30.0, "From up here, the Square isn't square. I'm not going to say anything. But it ISN'T."]],
-	"gr": [["market", 258.0, 139.0, "The market lot. All those lines on the ground, and nobody told anybody what they're FOR."], ["movies", 204.0, 84.0, "That's the movies, from behind. It's a box. They've got the whole world in there, and it's a BOX."]],
-	"hosp": [["fire", 258.0, 83.0, "The fire station. If they leave, I'll see it. I'll know before the FIRE does."], ["jail", 283.0, 55.0, "That's the jail. It looks small from up here. I expect it doesn't from in THERE."]],
-	"lids": [["acres", 20.0, 238.0, "Shady Acres. From up here you can see all the shade. I've counted it. It's none."], ["last", 100.0, 200.0, "Last Street. I can see past the end of it. There's MORE."]],
+	"lib": [["home", 14.0, 28.0, "That's my house. You can see the whole ROOF of it. That's exposed. I'll have to talk to Mom."], ["square", 96.0, 30.0, "From up here, the Square isn't square. I'm not going to say anything. But it isn't."]],
+	"gr": [["market", 258.0, 139.0, "The market lot. All those lines on the ground, and nobody told anybody what they're for."], ["movies", 204.0, 84.0, "That's the movies, from behind. It's a box. They've got the whole world in there, and it's a box."]],
+	"hosp": [["fire", 258.0, 83.0, "The fire station. If they leave, I'll see it. I'll know before the FIRE does."], ["jail", 283.0, 55.0, "That's the jail. It looks small from up here. I expect it doesn't from in there."]],
+	"lids": [["acres", 20.0, 238.0, "Shady Acres. From up here you can see all the shade. I've counted it. It's none."], ["last", 100.0, 200.0, "Last Street. I can see past the end of it. There's more."]],
 }
 ## Parcels that fell off a truck, or a drone, or a stork. They're behind things. [x, z]
 const PARCELS := {"lib": [[53.6, 17.4], [90.5, 19.4]], "gr": [[185.0, 128.0], [226.4, 128.6]], "hosp": [[250.0, 31.0], [287.4, 17.6]], "lids": [[60.6, 248.2], [119.4, 252.4]]}
-const SPOTTED := ["There's a parcel down there. BEHIND everything. That's either lost or it's hiding.", "A parcel. Nobody's looking for it. I can tell from up here.", "Somebody's dropped a parcel. You'd never see it from the street. That's what the street WANTS."]
+const SPOTTED := ["There's a parcel down there. BEHIND everything. That's either lost or it's hiding.", "A parcel. Nobody's looking for it. I can tell from up here.", "Somebody's dropped a parcel. You'd never see it from the street. That's what the street wants."]
 const PAPER := ["There's paper up on a wall down there. I'll want to read that.", "That's a poster. I can see it. I can't READ it. That's how they get you.", "Somebody's put something up on that wall. It's on my map now."]
 const FIRST := {"lib": "I'm TALLER than the library.", "gr": "So this is where they keep the outsides of ceilings.", "hosp": "I can see everybody. Nobody's looking up. NOBODY ever looks up.", "lids": "It's windier up here. There's nobody to stop it."}
-const NOT_NOW := ["Not NOW. I'm in the middle of something.", "I can't be up a ladder for this."]
+const NOT_NOW := ["Not now. I'm in the middle of something.", "I can't be up a ladder for this."]
 const OPENED := ["It's addressed to \"OCCUPANT\". I'm occupying.", "It's been out in the rain. The tape gave up before I did.", "\"DO NOT BEND.\" I didn't. I tore."]
-const FACTS := ["Nobody looks up. You could keep anything on a roof. They DO.", "A pigeon's seen the top of every building in town. And they won't talk.", ["pudding", "There's a yellow ladder on the side of the library. It doesn't say not to."],
+const FACTS := ["Nobody looks up. You could keep anything on a roof. They do.", "A pigeon's seen the top of every building in town. And they won't talk.", ["pudding", "There's a yellow ladder on the side of the library. It doesn't say not to."],
 	"The higher up you go, the slower you age. No. FASTER. That's why pilots have mustaches."]
 const RANGE := 60.0
 

@@ -11,13 +11,13 @@ const BIRD := [98.6, 31.2]
 const CASES := [
 	{"id": "onestar", "from": 6, "needs": ["stars"], "rest": ["stars", 12], "sticker": "television", "tell": 3, "far": true, "title": "One Star", "lead": "I closed this one. \"It's a PIGEON.\" But there's a new review, and it's OF the pigeon. He only got one star.",
 		"stops": [
-			{"at": "@Kiran", "place": "pudding", "hint": "\"PIGEON. One star.\" It came off Kiran's tablet, same as the rest. He's at Circuit Barn, on Maple Street.", "got": "It was posted at noon, and the pigeon wasn't there. He hasn't been there in weeks. So I got it WRONG.",
-				"talk": [["Kiran", "Dude. Somebody's being mean to the bird."], ["Norb", "\"PIGEON. One star. Takes all the credit.\" He's reviewed HIMSELF?"], ["Kiran", "That's what I said. But he hasn't been in, man. Not since I told everybody it was him."],
+			{"at": "@Kiran", "place": "pudding", "hint": "\"PIGEON. One star.\" It came off Kiran's tablet, same as the rest. He's at Circuit Barn, on Maple Street.", "got": "It was posted at noon, and the pigeon wasn't there. He hasn't been there in weeks. So I got it wrong.",
+				"talk": [["Kiran", "Dude. Somebody's being mean to the bird."], ["Norb", "\"PIGEON. One star. Takes all the credit.\" He's reviewed himself?"], ["Kiran", "That's what I said. But he hasn't been in, man. Not since I told everybody it was him."],
 					["Norb", "Who'd you tell?"], ["Kiran", "Like, everybody. He's a famous critic now. He's over at the statue. It's mostly crackers."], ["Norb", "This was posted at noon. YESTERDAY noon."], ["Kiran", "Yeah."],
 					["Norb", "Then who's been using your tablet?"], ["Kiran", "You said it was a pigeon, man."], ["Norb", "I know what I said."]]},
-			{"at": "os_bird", "place": "pudding", "hint": "The famous critic's got himself a spot. He's at the statue, in the square, on Maple Street. I've got to ask him some questions. I'll bring a cracker.", "got": "He doesn't FLY. He won't. And there's stripes across his toes, in the color of every house in town.",
-				"talk": [["Norb", "\"OUR CRITIC. PLEASE TIP.\" He's the size of a cantaloupe."], ["Norb", "He's looking at the step. He wants to get down off it. He's looking at ME."], ["Norb", "Go on, then. You're a bird. ...No? He's shaking his head."],
-					["Norb", "He's walking around to the side, where it's lower."], ["Norb", "He doesn't fly. So how'd he get on Ezekiel's shoulders? How'd he get on the ROOF of the DINER?"], [null, "paper"],
+			{"at": "os_bird", "place": "pudding", "hint": "The famous critic's got himself a spot. He's at the statue, in the square, on Maple Street. I've got to ask him some questions. I'll bring a cracker.", "got": "He doesn't fly. He won't. And there's stripes across his toes, in the color of every house in town.",
+				"talk": [["Norb", "\"OUR CRITIC. PLEASE TIP.\" He's the size of a cantaloupe."], ["Norb", "He's looking at the step. He wants to get down off it. He's looking at me."], ["Norb", "Go on, then. You're a bird. ...No? He's shaking his head."],
+					["Norb", "He's walking around to the side, where it's lower."], ["Norb", "He doesn't fly. So how'd he get on Ezekiel's shoulders? How'd he get on the ROOF of the diner?"], [null, "paper"],
 					["Norb", "He's got stripes across his toes. White, green, blue, barn red. It's house paint. He's been standing on something."], ["Norb", "He had a job. He saw the whole town. And I got him a sign."]]},
 			{"at": "@Kiran", "place": "pudding", "hint": "A pigeon who won't fly, and a review he never wrote. Something goes on at that counter at noon, and I need to HEAR it. Back to Kiran, at Circuit Barn, on Maple Street.", "got": "It's a man's voice. He asks the pigeon what it was like up there, and then he says it out loud for him.",
 				"talk": [["Norb", "Show me the tablet. Which key's the most worn?"], ["Kiran", "The little microphone. It's, like, the only one."], ["Norb", "That's not typing."], ["Kiran", "No, man. You say it, and it types it. That's why his spelling's so good."],
@@ -31,11 +31,11 @@ const CASES := [
 		"talk": [[HIM, "Watch your head."], ["Norb", "You stop at Circuit Barn at noon. You never go in."], [HIM, "It doesn't do corners."], ["Norb", "I told everybody it was the pigeon."], [HIM, "...I saw. He's got a sign."]],
 		"q": ["It was YOU. You've been up on every roof in town", "It's the LADDER. It's been working alone", "He does the stars. You do the WORDS"], "right": 2,
 		"wrong": ["I've never been up there. I've met one rung.", "It isn't much of a talker.", ""],
-		"after": [[HIM, "Well. He can't spell."], [HIM, "I was just standing there one day, holding it. And he walked up."], ["Norb", "He WALKED?"], [HIM, "He doesn't care for flying. He likes a rung."], [HIM, "He gets to the top, and he has a good look around. Then he comes down, and I ask him."],
+		"after": [[HIM, "Well. He can't spell."], [HIM, "I was just standing there one day, holding it. And he walked up."], ["Norb", "He walked?"], [HIM, "He doesn't care for flying. He likes a rung."], [HIM, "He gets to the top, and he has a good look around. Then he comes down, and I ask him."],
 			["Norb", "And he pecks."], [HIM, "Once for each star. I say what I think he meant."], [HIM, "I've lived here all my life. I'd never seen the top of any of it."], ["Norb", "..."], ["Norb", "And then I got him a sign."],
 			[HIM, "It's all right. He's done very well."], [HIM, "We'd got to four hundred and six."], ["Norb", "Bring the ladder."], [HIM, "Where to?"], ["Norb", "The statue. He can have his job back. And YOU'RE going up."], [HIM, "Who'll hold it?"], ["Norb", "I will."]],
-		"encore": {"mini": "one_star:hold", "then": [[HIM, "He gave you four, you know. The first time."], ["Norb", "It says TWO. \"Man in hat. Two stars.\""], [HIM, "I took two off."], ["Norb", "WHY?"], [HIM, "You never look up."]]},
-		"truth": "A pigeon gives the stars, and a man who's scared of heights holds the ladder and does the words. The first time, I stopped looking when it got FUNNY.",
+		"encore": {"mini": "one_star:hold", "then": [[HIM, "He gave you four, you know. The first time."], ["Norb", "It says two. \"Man in hat. Two stars.\""], [HIM, "I took two off."], ["Norb", "WHY?"], [HIM, "You never look up."]]},
+		"truth": "A pigeon gives the stars, and a man who's scared of heights holds the ladder and does the words. The first time, I stopped looking when it got funny.",
 		"end": "\"TOP OF LADDER. Five stars. Windy. Would not do again.\" He's been up twice since.",
 		"post": ["CRITIC HAD HELP", "A correction, and a man with a ladder", "The Post said a pigeon did it. It did about a fifth of it. The reviews will go on, at noon, by the same two parties. The sign at the statue has been taken down, and the public is thanked, and asked to please stop with the crackers."]},
 ]
@@ -158,7 +158,7 @@ class Tape extends Turns.Desk:
 	## An hour of a shop with nobody in it. Go along it, and it clears up where somebody's talking. Keep what the man says.
 	## [where in the hour, how loud, what's heard, whether it's him, what Norb says about it]
 	const HEARD := [
-		[0.06, 0.5, "I'm going to lunch, breeze. You're in charge.", false, "That's Kiran. He's talking to the DOOR."],
+		[0.06, 0.5, "I'm going to lunch, breeze. You're in charge.", false, "That's Kiran. He's talking to the door."],
 		[0.19, 0.9, "Watch your head.", true, "That isn't Kiran. That's somebody outside."],
 		[0.31, 0.7, "HELLO. IS THIS A STORE. IT IS AJAR.", false, "That's Steve. You can hear the hat."],
 		[0.43, 0.8, "Well? What's it like up there? Is it windy?", true, "Up WHERE? Who's he asking?"],
@@ -174,7 +174,7 @@ class Tape extends Turns.Desk:
 
 	func teach() -> Array: return ["Go along the tape with left and right.", "The words clear up when you're close. The tall bits are voices.", "Keep the four things the man at the door says."]
 
-	func begin() -> void: said = "It's an hour of nobody. I'll go along till it's SOMEBODY."
+	func begin() -> void: said = "It's an hour of nobody. I'll go along till it's somebody."
 
 	func need() -> int: return HEARD.filter(func(q: Array) -> bool: return q[3]).size()
 
@@ -282,7 +282,7 @@ class Hold extends Turns.Desk:
 	func teach() -> Array: return ["The wind pushes the ladder over. Push it back with left and right.", "He only climbs while it's near enough straight.", "There's no hurry. He's not in one."]
 
 	func begin() -> void:
-		said = "Don't look down. Don't look up, either. Look at the RUNG."
+		said = "Don't look down. Don't look up, either. Look at the rung."
 		var night: bool = Game.me != null and Hours.dark(Game.me.hour)
 		view = SpyGames.world(self, Vector2i(PIC), Vector3(0.6, 3.6, 14.0), Vector3(0.2, 2.45, 0), 5.5, Color("2a3a62") if night else Color("9cc4d8"), night)
 		var m := Kit.Mesher.new()

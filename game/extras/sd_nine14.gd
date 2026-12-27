@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_nine14"): asked {who: 1}, form (it's filled in).
 
 const SIDE := {"id": "sd_nine14", "n": 43, "long": true, "title": "Nine Fourteen", "sticker": "television",
-	"lead": "The whole town went out at 9:14, all at once. The man with the switch can't throw it till somebody tells him WHY.",
+	"lead": "The whole town went out at 9:14, all at once. The man with the switch can't throw it till somebody tells him why.",
 	"truth": "Dr. Lance went to a commercial, and the whole town got up for a snack. Every one of them thought they were the only one."}
 const FACTS := ["When a big soccer match ends in England, a million people put the kettle on at the same time. There's a man whose JOB is to see it coming.",
 	["night", "A light switch has only got two positions. That's more than most people will ADMIT to."]]
@@ -18,11 +18,11 @@ const BOARD := [58.0, 43.6]
 const ENOUGH := 3
 
 const ASK := {
-	"Wanda": [["Norb", "What did you turn on at nine fourteen?"], ["Wanda", "Is that when it was? I'd just put the coffee on, sugar. Both pots."], ["Norb", "Why BOTH?"], ["Wanda", "Dr. Lance had gone to a commercial. I've got two minutes, and one pot won't do me till the end."]],
-	"Dot": [["Norb", "What did you turn on at nine fourteen?"], ["Dot", "Burrito."], ["Norb", "You turned on a BURRITO?"], ["Dot", "Microwave. Takes a minute fifty."], ["Norb", "Why right then?"], ["Dot", "Commercials are two."]],
-	"Mrs. Hendershot": [["Norb", "Have you got anything written down for nine fourteen?"], ["Mrs. Hendershot", "9:14. Kettle on. 9:14. Lights out."], ["Norb", "Nothing in BETWEEN?"], ["Mrs. Hendershot", "I write quickly, dear, but not that quickly. They'd only just gone to the soap commercial. I always boil during the soap."]],
+	"Wanda": [["Norb", "What did you turn on at nine fourteen?"], ["Wanda", "Is that when it was? I'd just put the coffee on, sugar. Both pots."], ["Norb", "Why both?"], ["Wanda", "Dr. Lance had gone to a commercial. I've got two minutes, and one pot won't do me till the end."]],
+	"Dot": [["Norb", "What did you turn on at nine fourteen?"], ["Dot", "Burrito."], ["Norb", "You turned on a burrito?"], ["Dot", "Microwave. Takes a minute fifty."], ["Norb", "Why right then?"], ["Dot", "Commercials are two."]],
+	"Mrs. Hendershot": [["Norb", "Have you got anything written down for nine fourteen?"], ["Mrs. Hendershot", "9:14. Kettle on. 9:14. Lights out."], ["Norb", "Nothing in between?"], ["Mrs. Hendershot", "I write quickly, dear, but not that quickly. They'd only just gone to the soap commercial. I always boil during the soap."]],
 	"Mom": [["Norb", "Mother, where were you at nine fourteen?"], ["Mom", "In the kitchen, hon. I was making popcorn."], ["Norb", "Can anybody back that up?"], ["Mom", "The popcorn can. Dr. Lance was just about to open the door, and they stopped for a commercial."], ["Norb", "What was BEHIND the door?"], ["Mom", "Well, I'll never know now, will I?"]],
-	"Kiran": [["Norb", "How many TVs were on at nine fourteen?"], ["Kiran", "All of them, man. They've been on since Monday, though. That's not it."], ["Norb", "What did you turn on that was NEW?"], ["Kiran", "The nacho machine. You've got to do it in the commercials, dude, or you miss Dr. Lance."]],
+	"Kiran": [["Norb", "How many TVs were on at nine fourteen?"], ["Kiran", "All of them, man. They've been on since Monday, though. That's not it."], ["Norb", "What did you turn on that was new?"], ["Kiran", "The nacho machine. You've got to do it in the commercials, dude, or you miss Dr. Lance."]],
 	"Sheriff Buckley": [["Norb", "Where were you at nine fourteen, Sheriff?"], ["Sheriff Buckley", "Am I being questioned, son?"], ["Norb", "EVERYBODY is."], ["Sheriff Buckley", "Fair enough. I was warming up a slice of pie at the station. Dr. Lance had stopped for a commercial."]]}
 const GOT := {"Wanda": "Wanda: two pots of coffee, in the commercials.", "Dot": "Dot: one burrito. A minute fifty. Commercials are two.", "Mrs. Hendershot": "Mrs. Hendershot: the kettle. She boils during the soap.",
 	"Mom": "Mom: popcorn. Dr. Lance was about to open the door.", "Kiran": "Kiran: a nacho machine. You do it in the commercials.", "Sheriff Buckley": "The Sheriff: pie, in the microwave. Dr. Lance had stopped for a commercial."}
@@ -100,7 +100,7 @@ static func _ask(s: Story, who: String) -> void:
 	await s.g.talk(ASK[who])
 	asked()[who] = 1
 	Sides.found(s.g, SIDE.id, GOT[who])
-	if enough(): await s.g.talk([["Norb", "Three people. Three snacks. One commercial."], ["Norb", "...How many people are there in this TOWN?"]])
+	if enough(): await s.g.talk([["Norb", "Three people. Three snacks. One commercial."], ["Norb", "...How many people are there in this town?"]])
 
 
 static func use(s: Story, id: String) -> bool:
@@ -110,7 +110,7 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if id == "sd_ni_board":
 		if Sides.on(SIDE.id) and sub().has("form"): await _board(s)
-		else: g.bark("Eight switches, and a needle. I'm not touching it. Not without a FORM.")
+		else: g.bark("Eight switches, and a needle. I'm not touching it. Not without a form.")
 		return true
 	if id != "@" + CHET: return false
 	if Sides.at(SIDE.id) == Sides.WAITING: await _met(s)
@@ -123,10 +123,10 @@ static func use(s: Story, id: String) -> bool:
 
 static func _met(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Chet", "Don't touch anything! I haven't touched anything."], ["Norb", "Are you the power company?"], ["Chet", "Since four o'clock. I'm from the temp agency. They had me down for socks."], ["Norb", "And they gave you the TRUCK?"], ["Chet", "The phone rang, and I was the only one in the building. So I said hello."]])
+	await g.talk([["Chet", "Don't touch anything! I haven't touched anything."], ["Norb", "Are you the power company?"], ["Chet", "Since four o'clock. I'm from the temp agency. They had me down for socks."], ["Norb", "And they gave you the truck?"], ["Chet", "The phone rang, and I was the only one in the building. So I said hello."]])
 	if out(): await g.talk([["Norb", "Can you turn it back on?"], ["Chet", "There's a switch for it. But I've got to fill in the form first, or the switch won't go."]])
-	else: await g.talk([["Norb", "The lights came back. You're DONE."], ["Chet", "Those are borrowed. The next county lent us some. They'd like it back, and ours won't go on till I've done the form."]])
-	await g.talk([["Norb", "What does it want to know?"], ["Chet", "\"CAUSE.\" And under that it says, \"DO NOT WRITE 'UNKNOWN'.\""], ["Norb", "So it's happened BEFORE."], ["Chet", "All I know is it was fourteen minutes past nine. The needle went all the way up, and then there wasn't a needle."],
+	else: await g.talk([["Norb", "The lights came back. You're done."], ["Chet", "Those are borrowed. The next county lent us some. They'd like it back, and ours won't go on till I've done the form."]])
+	await g.talk([["Norb", "What does it want to know?"], ["Chet", "\"CAUSE.\" And under that it says, \"DO NOT WRITE 'UNKNOWN'.\""], ["Norb", "So it's happened before."], ["Chet", "All I know is it was fourteen minutes past nine. The needle went all the way up, and then there wasn't a needle."],
 		["Norb", "Something in this town took all of it. In one go."], ["Chet", "Could you ask people? I can't leave the truck. I don't know how to turn it off."]])
 	Sides.begin(g, SIDE.id)
 
@@ -144,7 +144,7 @@ static func _cause(s: Story) -> void:
 		if i == 0: await g.talk([["Chet", "What kind of machine?"], ["Norb", "A big one. It hums."], ["Chet", "...Did anybody SAY they had a machine?"], ["Norb", "They said they had a burrito, or something like it."]])
 		elif i == 1: await g.talk([["Chet", "One bag of popcorn?"], ["Norb", "She shakes it."], ["Chet", "It'd have to be a bag about the size of a bank."], ["Norb", "...It was the small bag."]])
 		else: break
-	await g.talk([["Norb", "It wasn't one big thing. It was everybody's small thing, all at once."], ["Chet", "On PURPOSE?"], ["Norb", "Dr. Lance went to a commercial, and the whole town stood up."], ["Chet", "So they were all at home, on their own, doing the same thing."],
+	await g.talk([["Norb", "It wasn't one big thing. It was everybody's small thing, all at once."], ["Chet", "On purpose?"], ["Norb", "Dr. Lance went to a commercial, and the whole town stood up."], ["Chet", "So they were all at home, on their own, doing the same thing."],
 		["Norb", "And every one of them thought it was just them."], ["Chet", "..."], ["Chet", "There's only room in the box for one word."], ["Norb", "Give me the pen."], ["Chet", "\"TOGETHER.\""], ["Chet", "...It's gone green. It TOOK it."]])
 	sub()["form"] = 1
 	Sides.found(g, SIDE.id, "CAUSE: TOGETHER. The form's happy. Now it wants the town brought back a street at a time.")
@@ -162,7 +162,7 @@ static func _board(s: Story) -> void:
 	BigDay.restore(g)
 	Sides.put(SIDE.id, Sides.DONE)
 	await g.wait(1.6 if dark else 0.4)
-	if dark: await g.talk([["Norb", "Look at that. It's coming back one street at a time."], ["Chet", "Did we do that?"], ["Norb", "We gave it PERMISSION."]])
+	if dark: await g.talk([["Norb", "Look at that. It's coming back one street at a time."], ["Chet", "Did we do that?"], ["Norb", "We gave it permission."]])
 	else: await g.talk([["Chet", "It's on ours now. You can't tell any difference."], ["Norb", "I can. Ours has a warmer hum."]])
 	await g.talk([["Chet", "What do I do now?"], ["Norb", "You go home."], ["Chet", "That was my first day."], ["Norb", "How was it?"], ["Chet", "Dark."]])
 	g.loose()
@@ -193,7 +193,7 @@ class Switches extends HandsOn.Hands:
 
 	func begin() -> void:
 		for i in STREETS.size(): on.append(-1.0)
-		say("Eight streets. One needle. No PRESSURE.")
+		say("Eight streets. One needle. No pressure.")
 
 	## Every time it trips, a few more people think to unplug the waffle iron.
 	func gulp(i: int) -> float: return float(STREETS[i][1]) * Settings.by(0.75, 1.0) * maxf(0.4, 1.0 - 0.12 * trips)
@@ -229,7 +229,7 @@ class Switches extends HandsOn.Hands:
 		l.sort_custom(func(a: int, b: int) -> bool: return on[a] < on[b])
 		for i in l.size(): if i < (2 if trips < 3 else 1): on[l[i]] = -1.0
 		Sound.play("static", -4.0)
-		say(Fresh.of(["Too much! They've gone off again.", "That's the red. The red's BAD.", "They'd only just reset their clocks. ...They're unplugging things. That'll help."]), Color("ffb0a0"))
+		say(Fresh.of(["Too much! They've gone off again.", "That's the red. The red's bad.", "They'd only just reset their clocks. ...They're unplugging things. That'll help."]), Color("ffb0a0"))
 
 	func step(dt: float) -> void:
 		said_t += dt
@@ -252,7 +252,7 @@ class Switches extends HandsOn.Hands:
 			sel = posmod(sel + int(signf(s.x)), 8) if absf(s.x) > absf(s.y) else posmod(sel + 4, 8)
 			Sound.play("tick", -14.0)
 		if on.all(func(a: float) -> bool: return a > 0.5):
-			say("All eight. The whole town's ON.", UI.GREEN)
+			say("All eight. The whole town's on.", UI.GREEN)
 			end(maxf(0.45, 1.0 - 0.14 * trips), 1.3)
 
 	func spot(i: int) -> Vector2: return pic().position + Vector2(120.0 + (i % 4) * 200.0, 204.0 + (i / 4) * 110.0)

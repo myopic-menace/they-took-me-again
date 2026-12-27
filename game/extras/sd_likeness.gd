@@ -9,8 +9,8 @@ extends RefCounted
 const SIDE := {"id": "sd_likeness", "n": 42, "long": true, "title": "A Good Likeness", "sticker": "eye",
 	"lead": "There's a snowman of the Sheriff, outside the Sheriff's. People keep reporting things to it. He'd like to know who made it.",
 	"truth": "Nobody was out in the snow, so Mrs. Hendershot had nobody to write down. She put everybody out herself, where they belong. Now she's out there too."}
-const FACTS := ["The biggest snowman ever built was a snow WOMAN. She was a hundred and twenty two feet tall. Her eyelashes were skis.",
-	["@Mrs. Hendershot", "She's got forty years of who walked past. That's not a diary. That's the only copy of the TOWN."]]
+const FACTS := ["The biggest snowman ever built was a snow woman. She was a hundred and twenty two feet tall. Her eyelashes were skis.",
+	["@Mrs. Hendershot", "She's got forty years of who walked past. That's not a diary. That's the only copy of the town."]]
 const IDA := "Mrs. Hendershot"
 
 ## Each of them: where, which way they're facing, and what he says.
@@ -19,7 +19,7 @@ const MEN := {
 	"wanda": [17.6, 63.6, 20, "Wanda, in snow", ["She's got a pot. It's in her LEFT hand.", "She only changed over in the spring, because of her wrist. Who'd know that?"]],
 	"quill": [69.6, 36.4, 350, "Ms. Quill, in snow", ["She's got one finger up. She's about to say \"shh\".", "She comes out and does that at noon, when the school bus goes by. EVERY noon."]],
 	"kiran": [107.2, 35.5, 15, "Kiran, in snow", ["He's leaning on nothing. That's just how he leans.", "His name tag's upside down. It's only upside down when he's opening up."]],
-	"norb": [15.4, 36.7, 30, "Me, in snow", ["That's me. My collar's up on one side.", "I only do that side on my way OUT. Whoever did this has watched me LEAVE."]]}
+	"norb": [15.4, 36.7, 30, "Me, in snow", ["That's me. My collar's up on one side.", "I only do that side on my way out. Whoever did this has watched me leave."]]}
 const GOT := {"cop": "The Sheriff: thumbs in his belt.", "wanda": "Wanda: the pot's in her left hand. It's only been her left since the spring.", "quill": "Ms. Quill: finger up, for the noon bus.",
 	"kiran": "Kiran: name tag upside down. He's opening up.", "norb": "Me: collar up on one side. I'm on my way out."}
 const SPOT := [29.4, 0.0, 36.9] # by her own gate
@@ -48,8 +48,8 @@ static func note() -> Dictionary:
 		var where := {"cop": "outside the Sheriff's", "quill": "at the library", "kiran": "by Circuit Barn", "norb": "in front of MY house", "wanda": "outside the Greasy Comet"}
 		var l: Array = where.keys().filter(func(k: String) -> bool: return not seen().has(k))
 		return {"hint": "Look at all of them. There's one %s. (%d of %d.)" % [", and one ".join(l.map(func(k: String) -> String: return where[k])), seen().size(), MEN.size()]}
-	if int(sub().get("no", 0)) > 0 or Settings.level == 0: return {"hint": "It's somebody who sits at a window, and writes down the TIME. Mrs. Hendershot's, next door to us.", "at": "@" + IDA}
-	return {"hint": "Whoever made them knows where everybody stands, and WHEN. Who sees all of that? And who isn't out here in snow? I'll go and ask."}
+	if int(sub().get("no", 0)) > 0 or Settings.level == 0: return {"hint": "It's somebody who sits at a window, and writes down the time. Mrs. Hendershot's, next door to us.", "at": "@" + IDA}
+	return {"hint": "Whoever made them knows where everybody stands, and when. Who sees all of that? And who isn't out here in snow? I'll go and ask."}
 
 
 static func got() -> Array:
@@ -103,8 +103,8 @@ static func chat(s: Story, who: String) -> Array:
 
 
 static func _asked(s: Story) -> void:
-	await s.g.talk([["Sheriff Buckley", "Son, look out front, and tell me what you see."], ["Norb", "It's you."], ["Sheriff Buckley", "It's snow."], ["Norb", "It's got your BELT."], ["Sheriff Buckley", "It's had four complaints since breakfast, and a confession. Nobody's come in here at all."],
-		["Norb", "What did they confess TO?"], ["Sheriff Buckley", "I don't know, son. I was in here."], ["Norb", "..."], ["Sheriff Buckley", "There's more of them. All over. I'd like to know who's doing it, so I can ask them to put a sign on mine."]])
+	await s.g.talk([["Sheriff Buckley", "Son, look out front, and tell me what you see."], ["Norb", "It's you."], ["Sheriff Buckley", "It's snow."], ["Norb", "It's got your belt."], ["Sheriff Buckley", "It's had four complaints since breakfast, and a confession. Nobody's come in here at all."],
+		["Norb", "What did they confess to?"], ["Sheriff Buckley", "I don't know, son. I was in here."], ["Norb", "..."], ["Sheriff Buckley", "There's more of them. All over. I'd like to know who's doing it, so I can ask them to put a sign on mine."]])
 	Sides.begin(s.g, SIDE.id)
 	people(s.g.place)
 
@@ -119,24 +119,24 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var k := id.trim_prefix("sd_li_")
 	if id == "sd_li_sign": g.bark("\"NOT THE SHERIFF.\" It's had two more complaints. They're about the sign.")
-	elif id == "sd_li_ida": g.bark(Fresh.of(["She's looking right at the snow me. She's going to write THAT down.", "She's got the best view on the street. She always did.", "She's outside. She's finally OUTSIDE."]))
+	elif id == "sd_li_ida": g.bark(Fresh.of(["She's looking right at the snow me. She's going to write THAT down.", "She's got the best view on the street. She always did.", "She's outside. She's finally outside."]))
 	elif id == "sd_li_spot": await _make(s)
 	elif not MEN.has(k): return false
-	elif not Sides.on(SIDE.id) or seen().has(k): g.bark(Fresh.of([MEN[k][4][0], "It's snow. I checked. I checked TWICE.", "It's a very good likeness."]))
+	elif not Sides.on(SIDE.id) or seen().has(k): g.bark(Fresh.of([MEN[k][4][0], "It's snow. I checked. I checked twice.", "It's a very good likeness."]))
 	else:
 		await g.talk([["Norb", MEN[k][4][0]], ["Norb", MEN[k][4][1]]])
 		seen()[k] = 1
 		Sides.found(g, SIDE.id, GOT[k])
-		if all_(): await g.talk([["Norb", "Five people. They're all in the right place, at the right TIME."], ["Norb", "And none of them's whoever made them."]])
+		if all_(): await g.talk([["Norb", "Five people. They're all in the right place, at the right time."], ["Norb", "And none of them's whoever made them."]])
 	return true
 
 
 static func _her(s: Story) -> void:
 	var g := s.g
-	await g.talk([["Norb", "You made the snow people."], [IDA, "What makes you say so, dear?"], ["Norb", "Wanda's got the pot in her left hand. You'd have to have been WATCHING."], [IDA, "It's her wrist. I do hope she's seeing somebody about it."], ["Norb", "But WHY?"],
+	await g.talk([["Norb", "You made the snow people."], [IDA, "What makes you say so, dear?"], ["Norb", "Wanda's got the pot in her left hand. You'd have to have been watching."], [IDA, "It's her wrist. I do hope she's seeing somebody about it."], ["Norb", "But WHY?"],
 		[IDA, "7:00. Nobody. 7:15. Nobody. 7:30, a glove."], ["Norb", "It was snowing. Everybody stayed in."], [IDA, "I know it was, dear. I wrote that down. It only takes up the one line."], [IDA, "Forty years, and I've never had a page with nobody on it."],
 		["Norb", "..."], [IDA, "So I put my boots on, and I put everybody out. And then I came in and filled in the page."], ["Norb", "You did my collar."], [IDA, "You always have it up on that side, when you're off somewhere."],
-		["Norb", "There's one missing."], [IDA, "There isn't. I checked them off."], ["Norb", "There's no YOU."], [IDA, "Well, no, dear. I'm never out there."]])
+		["Norb", "There's one missing."], [IDA, "There isn't. I checked them off."], ["Norb", "There's no you."], [IDA, "Well, no, dear. I'm never out there."]])
 	sub()["told"] = 1
 	people(g.place)
 	Sides.found(g, SIDE.id, "She's put the whole town out there, and left herself off. There's some good snow by her gate.")
@@ -160,7 +160,7 @@ static func _make(s: Story) -> void:
 	Sides.put(SIDE.id, Sides.DONE)
 	people(g.place)
 	Sides.put(SIDE.id, Sides.ON)
-	await g.talk([["Norb", ["They're two bottle caps and a stick. She'll see for MILES.", "It's only got what's true in it. And a drawing of a hubcap.", "It's snow tea. It's going to stay warm exactly as long as she does."][i]],
+	await g.talk([["Norb", ["They're two bottle caps and a stick. She'll see for miles.", "It's only got what's true in it. And a drawing of a hubcap.", "It's snow tea. It's going to stay warm exactly as long as she does."][i]],
 		[IDA, "[From the window.] Who's that by my gate?"], ["Norb", "It's you."], [IDA, "What am I doing?"], ["Norb", "Watching the street."], [IDA, "Is there anybody on it?"], ["Norb", "Everybody."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
