@@ -71,11 +71,11 @@ static func front(p: Place, what: String) -> Vector3:
 
 
 ## And where the next one stands: whichever side there's room, and not in anybody.
-static func beside(p: Place, at: Vector3, from: Vector3) -> Vector3:
+static func beside(p: Place, at: Vector3, from: Vector3, taken: Array = []) -> Vector3:
 	var best := Vector3.INF
 	for i in 8:
 		var by := p.nearest_free(at + Vector3(BESIDE, 0, 0).rotated(Vector3.UP, i * PI / 4.0))
-		if by.distance_to(at) < 0.85 or by.distance_to(at) > 2.0 or not p.clear(by, at): continue
+		if by.distance_to(at) < 0.85 or by.distance_to(at) > 2.0 or not p.clear(by, at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(by) < 0.7): continue
 		if not best.is_finite() or by.distance_to(from) < best.distance_to(from): best = by
 	return best if best.is_finite() else from
 
@@ -186,15 +186,19 @@ static func go(g: Game, names: Array, what: String) -> void:
 	if not to_norb and not here.things.has(what):
 		if g.robot and not anywhere: push_error("ROBOT FAILED: %s can't go to the %s, there isn't one in %s" % [names[0], what, here.key])
 		return
+	if to_norb:
+		for n: String in names: _fetch(g, n)
 	var at: Vector3 = beside(here, g.norb.position, who(g, names[0]).position if who(g, names[0]) else g.norb.position) if to_norb else before(here, here.things[what].at, who(g, names[0]).position) if what.begins_with("@") and who(g, names[0]) else front(here, what)
 	var left := [0]
+	var taken := []
 	g.hush()
 	for i in names.size():
 		var p := who(g, names[i])
 		if p == null:
 			if g.robot and not anywhere: push_error("ROBOT FAILED: %s isn't here to go to the %s" % [names[i], what])
 			continue
-		var to := at if i == 0 else beside(here, at, p.position)
+		var to := at if i == 0 else beside(here, g.norb.position if to_norb else at, p.position, taken)
+		taken.append(to)
 		left[0] += 1
 		_one(g, p, to, i * 0.35, left)
 	while left[0] > 0 and g.place == here: await g.get_tree().process_frame
@@ -206,6 +210,25 @@ static func go(g: Game, names: Array, what: String) -> void:
 		else: p.face_to(here.things[what].node.global_position)
 		if i == 0 and not to_norb: p.set_meta("at_work", what)
 	if to_norb: g.face(g.norb, who(g, names[0]))
+
+
+const SHOWN := 7.0 # as much of a long walk as anybody wants to watch
+
+## Somebody he's called for who's streets away, or indoors: they come round the corner.
+static func _fetch(g: Game, n: String) -> void:
+	if who(g, n) and who(g, n).position.distance_to(g.norb.position) < SHOWN * 2.0: return
+	var here := g.place
+	var from := g.norb.position
+	for i in 12:
+		var by := here.nearest_free(g.norb.position + Vector3(SHOWN, 0, 0).rotated(Vector3.UP, i * PI / 6.0))
+		if here.room_of(by) == here.room_of(g.norb.position) and steps(here, by, g.norb.position) > 0.0 and steps(here, by, g.norb.position) < SHOWN * 1.6:
+			from = by
+			if from.distance_to(g.norb.position) > SHOWN * 0.7: break
+	var p := who(g, n)
+	if p == null: p = here.folk.get(n)
+	if p == null: p = here.person(n, from.x, from.z, 0)
+	_up(g, p)
+	p.position = from
 
 
 ## Somebody comes over from wherever he is. If that's a long way, it's only the last few steps that show.
