@@ -420,7 +420,7 @@ func _use(id: String) -> void:
 		return
 	if FirstGames.odd(self, id): return
 	if G.hero in ["Barb", "Goose"] or G.hero != "Norb" and id not in ["zup", "zibdown", "contube", "conexit"]:
-		look(id)
+		await look(id)
 		return
 	if await Extras.use(self, id): return
 	match id:
@@ -470,7 +470,7 @@ func _use(id: String) -> void:
 				g.bark("It's rigged. It's got the grip of a wet sock. ...One more go.")
 		"room6":
 			if G.did("case_room6"): g.bark("Night, Brad.")
-			else: look(id)
+			else: await look(id)
 		"bunkerup": await _travel("east", "road")
 		"zibdown":
 			if at_least("meet_zib"): await _travel("zib", "stairs")
@@ -522,7 +522,7 @@ func _use(id: String) -> void:
 				return
 			g.bark("The Don. We don't use names out here. He gave me a nod." if int(G.cases.get("rustle", 0)) < 0 else "He's a raccoon. In a hat. He's washing a nickel. He hasn't looked up.")
 		"wpudmic":
-			if OnAir.next("hill").is_empty(): look(id)
+			if OnAir.next("hill").is_empty(): await look(id)
 			else: await OnAir.broadcast(self, OnAir.next("hill"))
 		"cork": await g.papers("board")
 		"chart":
@@ -556,18 +556,18 @@ func _use(id: String) -> void:
 			g.bark(Fresh.of(FirstGames.FIZZ[0 if id == "minifridge" else 1]))
 		"cat", "zcat":
 			Sound.play("meow", -6.0)
-			look(id)
+			await look(id)
 		"cow46", "cowstack":
 			Sound.play("moo", -6.0)
-			look(id)
+			await look(id)
 		"duck":
 			Sound.play("squeak")
-			look(id)
+			await look(id)
 		"bed": await Dreams.bed(self)
 		"scope": await NightSky.use(self)
 		"mirror", "gamechair":
 			G.nerve = minf(1.0, G.nerve + 0.4)
-			look(id)
+			await look(id)
 		"mailbox":
 			if G.looked.has("post") and Post.fresh() > 0: await _paper() # he's had it delivered since the first one
 			else: g.bark("Bills, coupons, and a flyer for a gym. Somebody knows where I live.")
@@ -586,7 +586,7 @@ func _use(id: String) -> void:
 		"zboard": g.bark("It's MY board. Same string. Same gaps. In the middle, a blurry photo of my satellite dish.")
 		"podium": g.bark("It smells like fear and lemon polish.")
 		"bench": g.bark("The Auditor's gavel is a stapler.")
-		"lab_door", "cell_door": look(id)
+		"lab_door", "cell_door": await look(id)
 		_: await _rummage(id)
 
 
@@ -979,10 +979,10 @@ func _rummage(id: String) -> void:
 		if id.begins_with("x_") or g.place.things.has(id) and g.place.things[id].has("kind") and g.place.things[id].look == "":
 			g.bark(Fresh.of(["Empty. I've already kept it all safe.", "Just my own fingerprints. ...I should wipe those.", "Nothing left but dust. I've got dust at home.", "I've been here. I left it tidier than I found it.", "Still empty. I checked in case it had thought about it.", "I've done this one. I'm nothing if not thorough.", "It's just as empty as I left it. That's good storage.", "No. I remember this one. We've got nothing left to say to each other.", "The bottom. I know it well.", "Nobody's put anything back. I'd have been touched.", "I could look again. ...I looked again."]))
 		else:
-			look(id)
+			await look(id)
 		return
 	if not id.begins_with("x_") and g.place.things[id].look != "":
-		look(id)
+		await look(id)
 	var list := Loot.inside(g.place, id)
 	G.looked["got_%s_%s" % [g.place.key, id]] = 1
 	Traits.learn("rummage", 2.0)

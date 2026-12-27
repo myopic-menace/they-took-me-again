@@ -316,5 +316,19 @@ static func robot(g: Game) -> void:
 	Seasons.hold = 3.6
 	need_.call(Waits.soft(g), "no tracks in the snow")
 	Seasons.hold = -1.0
+	# whoever he's come for isn't in yet, so he can wait on the mat
+	if Hours.whole():
+		G.follow = "occupant"
+		G.cases["occupant"] = 1
+		g.set_hour(20.0, true)
+		g.norb.position = g.place.nearest_free(g.place.things.sh_po_door.at + Vector3(0, 0, 1.0))
+		Extras.people(g.place)
+		need_.call(not g.place.folk.has("Odessa") and s.case_id() == "sh_po_door", "nothing leads to the post office at night")
+		s.right = 1
+		await s.use("sh_po_door")
+		need_.call(not g.place.folk.has("Odessa"), "it opened while he was gone")
+		s.right = -1
+		await s.use("sh_po_door")
+		need_.call(g.place.folk.has("Odessa") and G.hour < 9.0 and s.case_id() == "@Odessa", "he waited all night, and it's still shut")
 	need_.call(g.busy == 0, "he's still waiting")
 	print("RIGHT TIME ok")
