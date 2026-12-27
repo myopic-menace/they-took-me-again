@@ -16,7 +16,7 @@ const MACHINES := {
 	"jd_vend": ["\"MISTRIAL MIST.\" It's green. It's cold. The jury's in.", "Another Mist. I'll allow it."],
 }
 const WHERE := {"basement": "Running low. There's a can in my mini fridge. There's ALWAYS a can in my mini fridge.", "home": "Running low. There's a can in my mini fridge, downstairs. If I can get to the stairs.",
-	"pudding": "I'm nearly out of fizz. There's my fridge, and there's the machine outside Circuit Barn. It takes my dollar and gives me two."}
+	"pudding": "I'm nearly out of fizz. There's my fridge, there's the machine outside Circuit Barn, and Dot sells snacks at the Gulp 'n' Go."}
 const AWAY := "I'm nearly out of fizz. If I stop for a minute it comes back a bit. Or there's vending machines. THEY get thirsty too."
 ## He's said where the cans are, twice. After that it's only a grumble.
 const LOW := ["Fizz. I need fizz.", "The tank's nearly empty. I can hear it echo."]

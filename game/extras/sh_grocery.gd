@@ -114,6 +114,7 @@ static func uses(s: Story, id: String) -> bool:
 			if Shops.rested("gr_tray", 420.0):
 				Sound.play("item", -8.0)
 				G.nerve = minf(1.0, G.nerve + 0.25)
+				G.fizz = minf(1.0, G.fizz + Bites.fizz(0))
 				g.bark(Fresh.of(["It's a cube of cheese, on a stick. For free. I ate it slowly, so that they'd get their money's worth.", "It's a cracker with something on it. The sign says \"SOMETHING NEW.\" That's all it says.", "One grape. It had its own little cup."]))
 			else: g.bark(Fresh.of(["\"ONE EACH, PLEASE.\" I've had my one. I'm walking past it. I'm a man walking past.", "I could go out and come in with a different hat. Geneva says she'd know."]))
 		"gr_horse":
