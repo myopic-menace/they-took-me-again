@@ -170,7 +170,6 @@ static func _night(g: Game) -> void:
 	if i != 0: return
 	g.lock()
 	await g.ui.fade(1.0, 0.6)
-	Pals.home(p, IDA)
 	g.set_hour(2.25, true)
 	g.stage.light(2.25)
 	var a := step(p)
@@ -178,15 +177,15 @@ static func _night(g: Game) -> void:
 	var y := p.nearest_free(a + Vector3(6.0, 0, 2.6))
 	g.norb.position = y
 	g.norb.turn(-2.0, true)
-	var h := _put(p, IDA, y + Vector3(1.1, 0, 0.5), 250)
+	var h := Pals.call_(p, IDA, y + Vector3(1.1, 0, 0.5)) # there's only one of her
+	h.turn(deg_to_rad(250), true)
 	var crew := {}
-	for q: Array in [["Dot", 0.0, 1.3, 180], ["Gus", 1.6, 1.8, 215], ["Regular Steve", -1.5, 1.6, 150], ["Kiran", -0.4, 2.8, 170], ["Wanda", 1.2, 3.1, 190]]: crew[q[0]] = _put(p, q[0], clip + Vector3(q[1], 0, q[2]), q[3])
-	for w: String in ["Kiran", "Wanda"]: crew[w].visible = false
+	for q: Array in [["Dot", 0.0, 1.3, 180], ["Gus", 1.6, 1.8, 215], ["Regular Steve", -1.5, 1.6, 150]]: crew[q[0]] = _put(p, q[0], clip + Vector3(q[1], 0, q[2]), q[3])
 	g.cam((y + clip) / 2.0 + Vector3(0, 0.3, 0.8), 9.0)
 	g.ui.fade(0.0, 1.0)
 	await g.wait(1.2)
 	await g.talk([[IDA, "Hold still, dear. You're a gnome."], ["Norb", "I've been a gnome for two hours."], [IDA, "And you're the best one I've got. Look."]])
-	g.cam(clip + Vector3(0, 0.4, 1.8), 7.0)
+	g.cam(clip + Vector3(0.8, 0.4, 2.7), 7.5)
 	crew.Dot.act = "read"
 	await g.talk([["Dot", "\"Nothing.\""], ["Regular Steve", "I WAS TOLD I WOULD BE RELIEVED. I DO NOT FEEL RELIEVED."], ["Gus", "Shh."], ["Regular Steve", "THIS IS ME WHISPERING."], ["Gus", "Seen anythin'?"], ["Dot", "Nothing."], ["Gus", "Yep."]])
 	crew.Dot.act = ""
@@ -194,9 +193,7 @@ static func _night(g: Game) -> void:
 	for w: String in crew: g.face(crew[w], h)
 	g.face(h, crew.Dot)
 	await g.talk([[IDA, "There's no such thing as nothing, Dot."], ["Dot", "..."], ["Regular Steve", "IT IS THE HENDERSHOT. EVERYBODY BE A GNOME."]])
-	for w: String in ["Kiran", "Wanda"]:
-		crew[w].visible = true
-		crew[w].position = p.nearest_free(clip + Vector3(-7.0 if w == "Kiran" else -8.2, 0, 3.0))
+	for w: String in ["Kiran", "Wanda"]: crew[w] = _put(p, w, clip + Vector3(-7.0 if w == "Kiran" else -8.2, 0, 3.0), 90)
 	g.walk(crew.Wanda, p.nearest_free(clip + Vector3(1.0, 0, 3.2)), 3.6)
 	await g.walk(crew.Kiran, p.nearest_free(clip + Vector3(-0.6, 0, 3.0)), 3.6)
 	for w: String in crew: g.face(crew[w], h)
@@ -209,7 +206,7 @@ static func _night(g: Game) -> void:
 	await g.talk([[IDA, "You'll do it again tomorrow night, all of you, and you'll do it properly. There's a pencil each. And Dot can't have two hours, she's got a shop to open."], ["Dot", "Thanks."], [IDA, "So there's a hole at half past two."], ["Norb", "..."], ["Norb", "Why's everybody looking at ME?"]])
 	await g.ui.fade(1.0, 0.5)
 	for w: String in crew: p.drop(w + NIGHT)
-	p.drop(IDA + NIGHT)
+	h.position = Vector3(35.0, 0, 27.0) # indoors, by the window
 	g.set_hour(2.5, true)
 	g.stage.light(2.5)
 	g.norb.position = p.nearest_free(clip + Vector3(0.1, 0, 1.0))
@@ -222,6 +219,7 @@ static func _night(g: Game) -> void:
 	await g.wait(0.8)
 	await g.talk([["Norb", "\"2:31. Large man in a hat. On Mrs. Hendershot's front step. He's got a clipboard.\""], ["Norb", "\"SUSPICIOUS.\""]])
 	g.norb.act = ""
+	Pals.home(p, IDA)
 	g.cam_back()
 	g.loose()
 	Sides.finish(g, SIDE.id)
