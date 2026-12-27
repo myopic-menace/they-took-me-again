@@ -148,6 +148,8 @@ const TOWN := {
 	"sd_bo2": "City Hall, Biscuit Street",
 	"sd_bo3": "Dentist, Noodle Street",
 	"sd_bo4": "HOME BASE, Maple Street",
+	"sd_dr_car": "Biscuit Street",
+	"sd_dr_door": "Fire station, Biscuit Street",
 	"sd_ec_0": "Butter Street",
 	"sd_ec_horn": "A house, Waffle Street",
 	"sd_ho_horn": "Last Street",

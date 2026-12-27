@@ -109,6 +109,20 @@ static func story(s: Story, after: String) -> Array:
 	return []
 
 
+## What the main story's still got to cost him in this chapter, in dollars: what it's asking for now, or the next thing it will. 0 is nothing.
+## For anybody who's about to take his money for something that can wait.
+static func owed(s: Story) -> int:
+	if G.hero != "Norb" or s == null: return 0
+	var i := s.index(str(s.now.get("id", "")))
+	while i >= 0 and i < s.steps.size() and s.steps[i].ch == s.now.get("ch", 0):
+		var id: String = s.steps[i].id
+		if id == "ge_film" and not G.did(id): return at_level(FILM)
+		var k := _of(id)
+		if k != "" and not has(k): return price(k)
+		i += 1
+	return 0
+
+
 ## The store that the story's sent him to doesn't shut.
 static func wanted(store: String) -> bool:
 	var k := _of(str(Game.me.story.now.get("id", ""))) if Game.me != null and Game.me.story != null else ""
@@ -313,6 +327,7 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 # ================================================================ a test
 static func robot(g: Game) -> void:
 	var s := g.story
+	owed(s)
 	var need_ := func(ok: bool, what: String) -> void: if not ok: push_error("ROBOT FAILED: gear, " + what)
 	G.extra.erase("gear")
 	Extras.box("purse").clear()

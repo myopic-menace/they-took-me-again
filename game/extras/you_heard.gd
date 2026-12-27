@@ -35,6 +35,9 @@ const HEARD := {
 	"sd_mine": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I pulled the file on that mine, son. There's one page in it."], ["Norb", "What does it SAY, Dale?"], ["Sheriff Buckley", "\"Mind your own business. Nicely.\""]],
 		"Wanda": [["Wanda", "Forty men used to come in the diner every Friday, sugar. Clean as a whistle. One smudge each, on the chin."], ["Norb", "And you never asked?"], ["Wanda", "I'd never seen a smudge in the same place forty times, hon. I figured they had their reasons."]]},
+	"sd_draw": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I've been writing Bea a warning for that canoe since I got the badge, son."], ["Norb", "Did you ever ask her about it?"], ["Sheriff Buckley", "It says \"OVERSIZE LOAD\". I figured that covered it."]],
+		"Mom": [["Mom", "I had a ticket in that raffle, hon. Number 90."], ["Norb", "You wanted a CANOE, Mother?"], ["Mom", "I wanted the ham."]]},
 	"sd_eyes": {
 		"Sheriff Buckley": [["Sheriff Buckley", "Got a report of nobody, down at the water works."], ["Norb", "What did he LOOK like, Dale?"], ["Sheriff Buckley", "Morris says about your height."]],
 		"Mom": [["Mom", "Morris Teague called, hon. He said thank you."], ["Norb", "What for? I wasn't there."], ["Mom", "That's what he said you'd say."]]},
