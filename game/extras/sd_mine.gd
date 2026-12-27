@@ -485,7 +485,7 @@ class Noises extends Mini:
 		for i in range(maxi(0, n - 2), mini(SHEET.size(), n + 4)):
 			var y := r.position.y + 80 + (i - n + 2) * 40.0 - (40.0 if n < 2 else 0.0) * (2 - mini(n, 2)) * 0.0
 			var q: Array = SHEET[i]
-			var c := Color("3a3028") if i >= n else Color("a89a80")
+			var c := Color("3a3028") if i >= n else Color("6e614e")
 			if i == n:
 				draw_rect(Rect2(r.position.x + 8, y - 26, 344, 36), Color("f0d060"))
 				draw_rect(Rect2(r.position.x + 8, y + 6, 344 * clampf(1.0 - been / long(), 0.0, 1.0), 4), Color("c03a2a"))

@@ -28,7 +28,7 @@ const EYES := [
 	[33.4, 3.45, -0.3, 0.95, 0.66, 11.0]]
 const STILL := 2
 const SAID := ["That's me on the tape. I was only THERE for a second.", "It clicked. It got my good side.", "They'll need a wider screen.", "I was nearly furniture."]
-const HEARD := ["The floor heard that. It's telling the others.", "That was one foot. ONE."]
+const TOO_LOUD := ["The floor heard that. It's telling the others.", "That was one foot. ONE."]
 const AFTER := [
 	[[HIM, "They took the cameras down. Sent them to the high school. They're watching the lunch line."], ["Norb", "Who's watching the water?"], [HIM, "Same as ever."]],
 	[["Norb", "What do you DO all night?"], [HIM, "Same as you. Only somebody signs for it."]],
@@ -182,7 +182,7 @@ static func caught(s: Story) -> bool:
 	g.norb.turn(PI * 0.5, true)
 	await g.wait(0.3)
 	await g.ui.fade(0.0, 0.4)
-	g.bark(Fresh.of(HEARD if _noise else SAID))
+	g.bark(Fresh.of(TOO_LOUD if _noise else SAID))
 	_noise = false
 	return true
 
