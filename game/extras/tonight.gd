@@ -276,6 +276,10 @@ static func _thing(p: Place, id: String, where: Vector3, turn: float, want: bool
 
 const CROWD := {"Sheriff Buckley": [Vector3(-1.6, 0, 1.9), 0], "Wanda": [Vector3(-0.2, 0, 2.1), 0], DRIVER: [Vector3(2.9, 0, 1.9), 0], "Dot": [Vector3(-3.2, 0, 3.3), 120], "Mrs. Hendershot": [Vector3(2.1, 0, 3.2), 215], "Mom": [Vector3(-2.2, 0, 4.4), 150]} # in the road, on this side of it, from the middle of the bus
 static var _from := {}
+
+## They're all at the bus, saying goodbye to it.
+static func gathered() -> bool: return not _from.is_empty()
+
 static var _trees: Array = [] # and what stood in front of them
 
 ## Half past nine, and there they all are.

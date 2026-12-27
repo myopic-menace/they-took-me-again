@@ -377,6 +377,18 @@ static func whereabouts(id: String, there: String, lead := "") -> String:
 	return (by + (" " if by.right(1) in ["?", "!", "."] else ". ") if by != "" else "") + way + "."
 
 
+static var _road := ["", 0, ""]
+
+## What the map says about where it is, without the steps: those would never stand still in the corner.
+static func road(id: String, there: String) -> String:
+	var now := Time.get_ticks_msec()
+	if _road[0] != id + there or now > _road[1]:
+		var at: Variant = Game.me.story.target(id) if there == Game.me.place.key else null
+		var said := address(Game.me.place, at) if at != null else whereabouts(id, there) if there != Game.me.place.key else ""
+		_road = [id + there, now + 700, said + ("" if said == "" or said.right(1) in ["?", "!", "."] else ".")]
+	return _road[2]
+
+
 ## A word for where the next bit of that is, for a list: a building, a street, or the place, if it isn't town.
 static func word(id: String) -> String:
 	var there := Track.where(id)
