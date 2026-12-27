@@ -89,7 +89,9 @@ static func tick(g: Game, dt: float) -> void:
 			box()["told"] = true
 			if on() == "block": g.ui.toast("After the storm", "The power's out on Pickle Street. Only on ONE block.", Color("ffb870"))
 			else: g.ui.toast("After the storm", "There's a tree down across %s. Nothing's getting through there with WHEELS on." % TREES[on()][2], Color("b8d0a0"))
-	if g.place.key == "pudding": _set_out(g.place)
+	if g.place.key != "pudding": return
+	_set_out(g.place)
+	if dark(g.place): _torch(g.place)
 
 
 # ================================================================ what's there
@@ -104,15 +106,34 @@ static func _set_out(p: Place) -> void:
 		if tree() == k and not p.things.has(id): _fell(p, k, box().has("cut"))
 		elif tree() != k and p.things.has(id): _haul(p, k)
 	var out := dark(p)
-	if out and not p.things.has("st_box"): BigDay.plugged(p.put("st_box", BOX[0], BOX[1], 0, {}, {"id": "st_box", "name": "A box on a post, with a red light", "reach": 1.3}))
-	elif not out and p.things.has("st_box") and (Game.me.norb == null or Game.me.norb.position.distance_to(at("block")) > 30.0): p.remove("st_box")
+	var turned: bool = p.things.has("st_box") and p.get_meta("st_red", out) != out
+	if turned: p.remove("st_box")
+	if (out or turned) and not p.things.has("st_box"):
+		p.set_meta("st_red", out)
+		BigDay.plugged(p.put("st_box", BOX[0], BOX[1], 0, {"on": not out}, {"id": "st_box", "name": "A box on a post, with a %s light" % ("red" if out else "green"), "reach": 1.3}))
+	elif not out and p.things.has("st_box") and not _near(30.0): p.remove("st_box")
 	if p.get_meta("st_dark", false) == out: return
 	p.set_meta("st_dark", out)
 	RenderingServer.global_shader_parameter_set("dead_block", Vector4(BLOCK.position.x, BLOCK.position.y, BLOCK.end.x, BLOCK.end.y) if out else Vector4.ZERO)
-	for q: Array in p.get_meta("hs_lamps", []):
-		var n := q[1] as GeometryInstance3D
-		if in_block(n.global_position): n.set_instance_shader_parameter("candle", 0.7 if out and absi(hash(n.global_position.round())) % 3 > 0 else 0.0)
+	for n: GeometryInstance3D in _lamps(p): n.set_instance_shader_parameter("candle", 0.0)
+	if out: for n: GeometryInstance3D in _lamps(p).slice(1, 2): n.set_instance_shader_parameter("candle", 0.35) # one candle
 	if Game.me.stage: Game.me.stage.relight()
+
+
+static func _near(far: float) -> bool: return Game.me.norb != null and Game.me.norb.position.distance_to(at("block")) < far
+
+
+## Everybody's window on that block, the nearest to the box first.
+static func _lamps(p: Place) -> Array:
+	var l: Array = p.get_meta("hs_lamps", []).map(func(q: Array) -> GeometryInstance3D: return q[1]).filter(func(n: GeometryInstance3D) -> bool: return is_instance_valid(n) and in_block(n.global_position))
+	l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_squared_to(at("block")) < b.global_position.distance_squared_to(at("block")))
+	return l
+
+
+## The rest of them have gone to bed, and one's playing flashlight tag.
+static func _torch(p: Place) -> void:
+	var l := _lamps(p)
+	if not l.is_empty(): l[0].set_instance_shader_parameter("candle", [0.0, 0.75, 0.2, 0.0, 0.9, 0.45][randi() % 6])
 
 
 ## Down it comes. The one that stood there is the one that's lying there.
@@ -163,11 +184,16 @@ static func use(s: Story, id: String) -> bool:
 	await g.wait(0.5)
 	Sound.play("clunk")
 	g.norb.pose = "stand"
-	g.loose()
+	g.cam(at("block") + Vector3(0, 0, -2.0), 15.0)
+	await g.wait(0.9)
 	if force == "block": force = ""
 	box()["on"] = ""
 	_set_out(g.place)
 	g.stage.relight()
+	Sound.play("chime")
+	await g.wait(1.4)
+	g.cam_back()
+	g.loose()
 	await g.talk([["Tilly", "[From a window.] HEY! I was winning!"], ["Norb", "At what?"], ["Tilly", "Flashlight tag!"], ["Norb", "Against who?"], ["Tilly", "Nobody else had a flashlight!"]])
 	Purse.earn(g, 5, "It was in the box, in an envelope. \"FOR WHOEVER READS THE SIGN.\"")
 	return true
@@ -180,9 +206,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = Vector3(0.4, 1.5, 0.3)
 			m.bar(Vector3(0, 0, 0), Vector3(0, 1.0, 0), 0.05, Color("6a6e72")).soft(Vector3(0, 1.25, 0), Vector3(0.46, 0.6, 0.24), 0.04, Color("7a8a80"))
 			m.box(Vector3(0, 1.33, 0.125), Vector3(0.34, 0.2, 0.01), Color("f0e8d0")).say(Vector3(0, 1.36, 0.135), Vector3.ZERO, "TRIPPED?", 0.075, Color("a8302a"), "bold").say(Vector3(0, 1.28, 0.135), Vector3.ZERO, "PUSH UP", 0.075, Color("a8302a"), "bold")
-			m.bar(Vector3(0.28, 1.14, 0), Vector3(0.36, 1.02, 0.08), 0.022, Color("c83a2a"))
-			m.ball(Vector3(0, 1.6, 0), Vector3(0.05, 0.05, 0.05), Color("ff4a34"), 0, 1.6)
-			m.light(Vector3(0, 1.6, 0.4), Color("ff5a40"), 0.8, 3.0)
+			m.bar(Vector3(0.28, 1.14, 0), Vector3(0.36, 1.26 if o.get("on", false) else 1.02, 0.08), 0.022, Color("c83a2a"))
+			m.ball(Vector3(0, 1.6, 0), Vector3(0.05, 0.05, 0.05), Color("4aff6a") if o.get("on", false) else Color("ff4a34"), 0, 1.6)
+			m.light(Vector3(0, 1.6, 0.4), Color("50ff70") if o.get("on", false) else Color("ff5a40"), 0.8, 3.0)
 		_: return false
 	return true
 
@@ -255,6 +281,7 @@ static func robot(g: Game) -> void:
 	if g.norb.position.distance_to(at("block")) > 1.5: bad.call("he can't get to the box")
 	await g.story.use("st_box")
 	if dark(p) or on() != "": bad.call("it's still dark")
+	if p.get_meta("st_red", true) or not p.things.has("st_box"): bad.call("the light on the box is still red")
 	if g.busy != 0: bad.call("he's stuck")
 	G.extra.erase("sides")
 	G.extra.erase("storm")
