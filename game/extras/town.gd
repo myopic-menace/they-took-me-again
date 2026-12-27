@@ -206,6 +206,7 @@ static func robot(g: Game) -> void:
 	var s := g.story
 	for c: Dictionary in Cases.LIST + Chores.LIST: G.cases[c.id] = -1
 	G.chapter = maxi(G.chapter, 4)
+	Extras.box("sides")["next"] = 1e12 # whoever has a mission for him says that first
 	for id: String in Neighbors.TALES: Neighbors.box()[id] = 99
 	for k: String in Afters.CODA: Afters.box()["told_" + k] = 1
 	await g.go("pudding", "square")

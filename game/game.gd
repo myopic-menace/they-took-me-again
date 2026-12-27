@@ -82,7 +82,8 @@ static func norb_look() -> Dictionary:
 	if G.looks.get("shoes", "") == "bowling":
 		l.erase("sandals")
 		l.shoes = "d86a5a"
-	return l
+	var df := Disguise.wearing()
+	return l if df == "" else Disguise.dressed(l, df)
 
 
 func _notification(what: int) -> void:
@@ -1342,7 +1343,7 @@ func guard(who: String, look: String, points: Array, opts := {}) -> Person:
 	cone.material_override = m
 	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(cone)
-	guards.append({"p": p, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
+	guards.append({"p": p, "who": who, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
 	p.tree_exiting.connect(func() -> void:
 		if is_instance_valid(cone): cone.queue_free())
 	return p
@@ -1395,6 +1396,10 @@ func _guards(dt: float) -> void:
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+		if sees and Disguise.grace > 0.0: sees = false # they're still working out what was wrong with him
+		elif sees and Disguise.fits(G.place, q.who): # one of them, as far as they know
+			sees = false
+			Disguise.eyed(self, q, dt)
 		if sees:
 			q.saw += dt * (1.75 - to_me.length() / reach * 1.1) * Settings.by(0.65, 1.0) * story.easier() # a second and a half from the far edge, to step back in
 			if q.saw > 0.25 and not q.has("yelled"):
@@ -1409,6 +1414,7 @@ func _guards(dt: float) -> void:
 				q.erase("yelled")
 		worst = maxf(worst, q.saw)
 		_draw_cone(q, reach)
+	worst = maxf(worst, minf(0.99, Disguise.bar(self, dt)))
 	alarm = worst
 	ui.show_caught(worst)
 	if worst >= 1.0 and not tied() and not robot:
@@ -1427,6 +1433,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 		return
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var c := Color(1.0, 0.85, 0.3, 0.30).lerp(Color(1.0, 0.25, 0.2, 0.5), clampf(q.saw * 1.6, 0, 1))
+	if q.saw < 0.05 and Disguise.fits(G.place, q.who): c = Color(0.45, 0.9, 0.75, 0.2) # they'll see him, and that's all right
 	var last := Vector3.ZERO
 	for i in 15:
 		var a := p.rotation.y - 0.62 + 1.24 * i / 14.0
