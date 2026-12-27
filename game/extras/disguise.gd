@@ -50,6 +50,11 @@ const FOOLS := {"gu": {"museum": ["Night Guard Phil", "Night Guard Bill"]}}
 ## Nowhere he'd get to change, and nobody there who'd know what it was.
 const NOT_HERE := ["ship", "home", "quest", "zib", "moon", "audit", "dream", "noir", "sim", "lint", "noel", "noelbase", "noelroof", "lanes89"]
 const KEEPS := ["disguise"]
+## The ones he buys: [the store, dollars before the challenge setting, where it stands from the store's corner, what he says when he's looking at it, who's asking and what they say when it's his].
+const SOLD := {
+	"hv": ["hw", 14, [4.4, 6.5], "It's a vest, a hard hat and a clipboard. It says \"ONE SIZE\". It doesn't say one size of WHAT.", [["Birdie", "What are you digging?"], ["Norb", "Nothing."], ["Birdie", "Then you'll want the clipboard."]]],
+	"gu": ["ar", 28, [2.2, 6.6], "A guard's uniform. It's pressed. It's got a badge, a tie, and somebody else's posture.", [["Edith", "That belonged to a man who guarded a bridge."], ["Norb", "What happened to the bridge?"], ["Edith", "Nothing. He was very good."]]],
+	"tx": ["ta", 55, [2.0, 6.6], "A black tie suit, with a top hat. Somebody ordered it and never came. That's a whole movie, right there.", []]}
 
 const CALM := 0.35 # how much of the bar looking busy takes off
 const SEEN := 0.3 # and how much going through things in front of somebody puts on
@@ -247,6 +252,62 @@ static func found(g: Game) -> void:
 	var p := onlooker(g, 12.0)
 	if p != null: g.ui.bark(p, Fresh.of(FOUND), Color("ff9a70"), 2.6)
 	g.ui.toast("They're on to him", "Walk out, before anybody has a proper look. They'll have forgotten in a minute.", Color("ff9a70"))
+
+
+# ================================================================ in the stores
+
+static func price(id: String) -> int: return roundi(SOLD[id][1] * [0.75, 1.0, 1.15, 1.3][clampi(Settings.level, 0, 3)])
+## He can buy one from the day somebody lent him the first.
+static func on_sale(id: String) -> bool: return SOLD.has(id) and not has(id) and not owned().is_empty()
+static func where(id: String) -> String: return "%s, $%d" % [Shops.info(SOLD[id][0]).name, price(id)]
+
+
+static func people(p: Place) -> void:
+	var here: Dictionary = p.get_meta("shops", {})
+	for id: String in SOLD:
+		var thing := "dg_" + id
+		if not here.has(SOLD[id][0]): continue
+		if on_sale(id) == p.things.has(thing): continue
+		if p.things.has(thing): p.remove(thing)
+		else:
+			var c: Vector2i = here[SOLD[id][0]]
+			p.put("dg_rack", c.x + SOLD[id][2][0], c.y + SOLD[id][2][1], 0, {"fit": id}, {"id": thing, "name": name_of(id), "reach": 1.6})
+
+
+static func verb(id: String) -> String: return "Look at it" if id.begins_with("dg_") else ""
+static func wants(id: String) -> bool: return id.begins_with("dg_") and Undercover.needed() == id.trim_prefix("dg_")
+
+
+static func use(s: Story, id: String) -> bool:
+	if not id.begins_with("dg_"): return false
+	var fit := id.trim_prefix("dg_")
+	var q: Array = SOLD[fit]
+	if await Shops.pick(s.g, ["Norb", "%s It's $%d. (He's got $%d.)" % [q[3], price(fit), Purse.cash()]], ["Buy it: $%d" % price(fit)], "(Leave it on the hook)") < 0: return true
+	if await Shops.short(s, q[0], price(fit), name_of(fit)): return true
+	give(s.g, fit)
+	if not q[4].is_empty(): await s.g.talk(q[4])
+	people(s.g.place)
+	return true
+
+
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if kind != "dg_rack": return false
+	var w: Dictionary = WEAR[o.get("fit", "gu")]
+	var top := Color(w.get("vest", w.coat if w.coat != "" else w.top))
+	m.size = Vector3(0.7, 1.8, 0.5)
+	m.cyl(Vector3(0, 0.03, 0), 0.26, 0.26, 0.06, Color("4a4a50")).cyl(Vector3(0, 0.75, 0), 0.03, 0.03, 1.4, Color("8a8a90"))
+	m.soft(Vector3(0, 1.12, 0), Vector3(0.62, 0.66, 0.3), 0.12, top, 15)
+	for x: float in [-0.36, 0.36]: m.at(Vector3(x, 1.08, 0), Vector3(0, 0, x * 26)).soft(Vector3.ZERO, Vector3(0.16, 0.6, 0.2), 0.07, Color(w.top) if w.has("vest") else top, 15).at()
+	m.soft(Vector3(0, 0.56, 0), Vector3(0.44, 0.5, 0.22), 0.08, Color(w.legs), 15)
+	if w.has("strips"): for x: float in [-0.15, 0.15]: m.box(Vector3(x, 1.12, 0.155), Vector3(0.07, 0.62, 0.01), Color(w.strips), 0, 0.2)
+	if w.has("tie"): m.box(Vector3(0, 1.14, 0.157), Vector3(0.07, 0.46, 0.01), Color(w.tie))
+	if w.has("badge"): m.box(Vector3(0.17, 1.26, 0.158), Vector3(0.09, 0.11, 0.01), Color("d8c050"), 0, 0.3)
+	if w.has("bow"): m.box(Vector3(0, 1.2, 0.156), Vector3(0.2, 0.44, 0.01), Color(w.top)).box(Vector3(0, 1.4, 0.165), Vector3(0.2, 0.07, 0.03), Color(w.bow))
+	match w.hat:
+		"hardhat": m.ball(Vector3(0, 1.58, 0), Vector3(0.19, 0.15, 0.21), Color(w.hat_c)).cyl(Vector3(0, 1.55, 0.03), 0.24, 0.24, 0.03, Color(w.hat_c))
+		"tophat": m.cyl(Vector3(0, 1.54, 0), 0.27, 0.27, 0.03, Color("14141a")).cyl(Vector3(0, 1.7, 0), 0.17, 0.18, 0.3, Color("14141a"))
+		_: m.cyl(Vector3(0, 1.58, 0), 0.19, 0.17, 0.12, Color(w.hat_c)).box(Vector3(0, 1.53, 0.18), Vector3(0.26, 0.02, 0.16), Color("14161e"))
+	return true
 
 
 # ================================================================ what people make of it

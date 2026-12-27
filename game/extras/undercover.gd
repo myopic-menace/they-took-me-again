@@ -77,6 +77,22 @@ static func enter(g: Game, j: Dictionary, spot := "in", turn := 0.0) -> bool:
 	return true
 
 
+## It isn't time yet. He can stand and wait for it, right here. True if he does.
+static func till(g: Game, hour: float, says: String) -> bool:
+	g.lock()
+	g.norb.pose = "stand"
+	await g.say("Norb", says)
+	var k := await g.ask(["Wait here till %s" % Shops.clock(hour), "Come back later"])
+	g.hush()
+	if k == 0:
+		await g.ui.fade(1.0, 0.5)
+		g.set_hour(hour, true)
+		await g.wait(0.3)
+		g.ui.fade(0.0, 0.5)
+	g.loose()
+	return k == 0
+
+
 ## Out again, in whatever he came in.
 static func leave(g: Game, j: Dictionary) -> void:
 	g.lock()
