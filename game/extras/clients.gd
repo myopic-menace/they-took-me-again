@@ -54,7 +54,7 @@ const CASES := [
 		"stops": [
 			{"at": "cl_sign", "place": "pudding", "hint": "Enid and Burt live at the west end of Pickle Street. The sign's out front. Have a look at BOTH sides of it.", "got": "The sign's been used twice. The front says \"FOR SALE.\" The back says \"LOST,\" in crayon.",
 				"talk": [["Norb", "\"FOR SALE.\" It's been knocked in with a shoe. There's a heel mark on the top."], ["Norb", "A real estate agent's got a mallet. So this isn't one."], ["Norb", "There's something on the back. It's crayon. \"LOST.\" And the rain's had the rest of it."], ["Norb", "Nobody loses a house. They're very easy to find."]]},
-			{"at": "@" + KID, "place": "pudding", "hint": "Crayon, and shoes that size. That's Some Kid. He's out and about around Maple Street in the daytime. He scares easily.", "got": "Some Kid puts up the signs. He's lost somebody called Boulder, who's gray, and doesn't hurry.",
+			{"at": "@" + KID, "place": "pudding", "hint": "Crayon, and shoes that size. That's Some Kid. He's usually around Gravy Boulevard in the daytime. He scares easily.", "got": "Some Kid puts up the signs. He's lost somebody called Boulder, who's gray, and doesn't hurry.",
 				"talk": [["Norb", "You're the only person in town with crayon on both elbows."], [KID, "It's art."]], "mini": "clients:kid",
 				"then": [["Norb", "What's his name?"], [KID, "Boulder. If you see him, don't call him. He won't come. He'll just look like he's thinking about it."]]},
 			{"at": "cl_rock", "place": "pudding", "hint": "Back to the lawn on Pickle Street. Enid says strangers keep turning up. Has anything ELSE turned up?", "got": "There's a rock in Enid's flowers. It's crossed the lawn on its own, and it's been at the petunias.",
@@ -127,7 +127,7 @@ const CASES := [
 				["Norb", "..."], ["Brad", "I've got forty-one thousand subscribers, and somebody out there knows stuff. I need to know who I'm up against."]]},
 		"lead": "Somebody corrects every video Brad puts up, politely, with a page number. They're always right. He'd like me to find out who. I'd like to shake their hand.",
 		"stops": [
-			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his van, on Maple Street. The comments are all in there. Read them.", "got": "The comments come right after the last second of every video. There's never been one after six at night.",
+			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his hatchback, by the pumps on Gravy Boulevard. The comments are all in there. Read them.", "got": "The comments come right after the last second of every video. There's never been one after six at night.",
 				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after six at night. That's when somebody locks up."]]},
 			{"at": "libshelf2", "place": "pudding", "hint": "Page 212 of WHAT? The library's on Maple Street. The answer's on a shelf.", "got": "There's a small, sharp pencil dot next to everything Brad's gotten wrong. The books are all back in order.",
 				"talk": [["Norb", "\"The Pyramids: What They Were Not.\" Page 212. There's a dot in the margin. It's pencil. You could thread a needle with that dot."], ["Norb", "And \"Sharks.\" Page 12. The same dot."], ["Norb", "Somebody's come in here, looked up every single thing he said, and put the books back in order. That isn't a stalker. That's staff."]]},
@@ -136,11 +136,11 @@ const CASES := [
 				"then": [[QUILL, "You will tell him, I suppose."], ["Norb", "He's a client."], [QUILL, "Then tell him that the one about sharks was nearly good."]]}],
 		"at": "@Brad", "place": "pudding", "hint": "Tell Brad. He's on Maple Street, by the square. He'll be filming.",
 		"talk": [["Brad", "Did you find him? Is he big?"], ["Norb", "How many people watch your videos to the very end, Brad?"], ["Brad", "It says one, bro. I figured it was a glitch."]],
-		"q": ["It's a rival channel. They're after your van", "It's Ms. Quill, and she's on your side", "It's me. I've been doing it in my sleep"], "right": 1,
-		"wrong": ["Nobody's after the van, bro. I've had it for sale.", "", "No way. Yours have way more capitals."],
+		"q": ["It's a rival channel. They're after your car", "It's Ms. Quill, and she's on your side", "It's me. I've been doing it in my sleep"], "right": 1,
+		"wrong": ["Nobody's after the car, bro. I've had it for sale.", "", "No way. Yours have way more capitals."],
 		"after": [["Brad", "The LIBRARY lady?"], ["Norb", "She's seen all of them. She started at the beginning."], ["Brad", "Bro. My mom skips to the end."], ["Brad", "So what's she want? Is it a takedown?"], ["Norb", "She wants you to look things up. She says the shark one was nearly good."], ["Brad", "..."], ["Brad", "She said nearly?"]],
 		"truth": "Ms. Quill's been correcting Brad because she thinks he could get better. That's two hundred and six videos, and she hasn't given up. I've met people who gave up on me in one.",
-		"end": "Brad's put a new one up. He says where he got everything, with the page. There's one comment. It says, \"Improving.\" He's had it printed. It's on the van.",
+		"end": "Brad's put a new one up. He says where he got everything, with the page. There's one comment. It says, \"Improving.\" He's had it printed. It's on the dash.",
 		"extra": "She isn't out to sink him. She'd like him to look things up.",
 		"post": ["LOCAL VIDEO MAN CITES SOURCE", "Viewers thought it was a prank", "A popular video about the moon has ended, for the first time, with a list of books. The library reports that all nine have been borrowed. They were all borrowed by the same man, who asked where the ON button was."]},
 
@@ -183,7 +183,7 @@ const GRILLS := {
 	"quill": {"who": QUILL, "case": "cl_polite", "title": "MS. QUILL, ABOUT HER EVENINGS", "ask": "Why does she watch them?", "shuts": "She's picked up the stamp. She's stamping things that don't need it.",
 		"rounds": [
 			["I do not use the terminal for amusement, Mr. Plunkett.", "She's straightened a pile of cards that was already straight.", "\"I'm sure it was for work.\"", "\"You're the only one who watches to the end.\"", 0, "It was for work. People come in and ask for things that do not exist. I like to know where they are getting them.", "I was not aware that anybody could see that."],
-			["I could not tell you which... programs.", "She's daring you to say it.", "\"It's all right. We don't have to talk about it.\"", "\"The ones with the van. You've seen every one.\"", 1, "Two hundred and six. One has to begin at the beginning, or it makes no sense. It makes no sense either way.", "Good. Then we shall not."],
+			["I could not tell you which... programs.", "She's daring you to say it.", "\"It's all right. We don't have to talk about it.\"", "\"The ones in the hatchback. You've seen every one.\"", 1, "Two hundred and six. One has to begin at the beginning, or it makes no sense. It makes no sense either way.", "Good. Then we shall not."],
 			["He is wrong about very nearly everything.", "There's a book open on her desk. It's about something he hasn't gotten wrong yet.", "\"And you keep watching.\"", "\"So you want him to quit.\"", 0, "He held up a library book, in the fourth one. He had it the right way up. One does not give up on a person like that.", "I want him to look it UP, Mr. Plunkett."]]},
 	"steve": {"who": STEVE, "case": "cl_forty", "title": "STEVE, ABOUT WHAT HE DIDN'T SEE", "ask": "Who took the files?", "shuts": "He's turned to face a wall. He thinks that's how it works.",
 		"rounds": [
