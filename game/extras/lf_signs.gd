@@ -171,3 +171,7 @@ static func robot(g: Game) -> void:
 	await g.go("basement", "stairs")
 	if not Atlas.road("@Wanda", "pudding").contains("Boulevard. Up the stairs"): push_error("ROBOT FAILED: from the basement she's at \"%s\"" % Atlas.road("@Wanda", "pudding"))
 	print("SIGNS: from the basement: ", Atlas.road("@Wanda", "pudding"))
+	g.errand = ["pudding", "@Wanda", "Wanda"] # and that's what the corner of the screen says
+	for i in 90: await g.get_tree().process_frame
+	if not g.ui.case_box.visible or not g.ui.case_sub.text.contains("Boulevard. Up the stairs"): push_error("ROBOT FAILED: the corner says \"%s\"" % g.ui.case_sub.text)
+	g.errand = []

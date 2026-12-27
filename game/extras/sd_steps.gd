@@ -76,6 +76,7 @@ static func use(s: Story, id: String) -> bool:
 	Sides.begin(g, SIDE.id)
 	var p := g.place
 	var me := g.norb.position
+	sub()["from"] = [me.x, me.z]
 	people(p)
 	var best := me
 	for a in 12: # behind him, and not too near
@@ -93,6 +94,10 @@ static func over(g: Game, what: String) -> void:
 	if q == null: return
 	if what == "asked":
 		var l: Array = ASKS[asked() % 3]
+		var me := g.norb.position
+		var from: Array = sub().get("from", [])
+		if from.size() < 2 or Vector2(from[0], from[1]).distance_to(Vector2(me.x, me.z)) > 8.0: sub()["went"] = true
+		sub()["from"] = [me.x, me.z]
 		g.lock()
 		g.face(q, g.norb)
 		await g.talk([l[0]])
@@ -130,6 +135,7 @@ static func _tell(g: Game, q: Person) -> void:
 	g.face(q, g.norb)
 	if has("shaken"):
 		await g.talk([["Norb", "Looking for somebody?"], [HER, "AAH!"], [HER, "That's not how it works! I'm behind YOU!"]])
+	elif not has("went"): await g.talk([["Norb", "All right! You've got me. It was the RUNNING that gave me away."], [HER, "You didn't run. You didn't walk. I've got it written down."], ["Norb", "I was BLENDING IN."]])
 	else: await g.talk([["Norb", "All right! You've got me. You've been behind me for SIX BLOCKS."], [HER, "Four and a half. I've got it written down."]])
 	await g.talk([["Norb", "Who do you work for?"], [HER, "Fourth grade."], ["Norb", "..."], [HER, "It's for the science fair. \"DO PEOPLE IN PUDDING FALLS FEEL LIKE THEY'RE BEING FOLLOWED?\""],
 		["Norb", "Finally! Finally somebody's LOOKING into it! What have you got?"], [HER, "In September it was four percent."], ["Norb", "And now?"], [HER, "Well, people kept walking off before the last question. So I had to go after them."], [HER, "Now it's a hundred."],
@@ -138,7 +144,7 @@ static func _tell(g: Game, q: Person) -> void:
 	g.hush()
 	await g.talk([[[HER, "\"They are being followed.\" By who?"], ["Norb", "Put \"UNKNOWN\"."], [HER, "It's a very good word. How do you spell it?"]], [[HER, "But then I wouldn't know."], ["Norb", "That's what I tell people about the moon."]],
 		[[HER, "I tried that. The fast ones are the MOST worried."], ["Norb", "They'd have to be. Look who's behind them."]]][i])
-	await g.talk([[HER, "Thank you for taking part. You were my best one. Most people only run for a block."], ["Norb", "Here's your pencil."], [HER, "That's not mine."], ["Norb", "..."], ["Norb", "Then WHOSE is it?"]])
+	await g.talk([[HER, "Thank you for taking part. You were my best one. " + ("Most people only run for a block." if has("shaken") or has("went") else "Most people leave.")], ["Norb", "Here's your pencil."], [HER, "That's not mine."], ["Norb", "..."], ["Norb", "Then WHOSE is it?"]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 13 + (3 if has("shaken") else 0), "from the fourth grade, in an envelope marked SUBJECT 41")

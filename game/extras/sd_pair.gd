@@ -138,15 +138,20 @@ static func first(s: Story, id: String) -> bool:
 		sub()["k"] = k + 1
 		await g.talk({"Regular Steve": [["Norb", "Do you know the way?"], ["Regular Steve", "I AM FOLLOWING YOUR HAT."]], "Mrs. Hendershot": [["Norb", "Is this too fast?"], ["Mrs. Hendershot", "Is this FAST, dear?"]], "Brad": [["Brad", "What's our name, bro?"], ["Norb", "We don't need a name."], ["Brad", "WE DON'T NEED A NAME! That's SICK!"]]}[who])
 		return true
+	if sub().get("not", "") == who: # he's said not this one, so next time it's about something else
+		sub().erase("not")
+		return false
 	g.lock()
 	await g.talk(PALS[who].ask + ([["Norb", "You've been practicing. At five in the morning. With my mother."], [who, "That's practice, dear. I'd like to see what it's like to finish."]] if who == "Mrs. Hendershot" and RightTime.closed("threefeet") else []))
 	var i := await g.ask(["Take %s to the race" % who, "Ask somebody else"])
 	g.hush()
 	if i == 0:
 		sub()["who"] = who
+		sub().erase("not")
 		_said = 0
 		_t = 0.0
 		await g.talk([["Norb", "It's at the high school field. We're walking. I'm saving my legs."]])
+	else: sub()["not"] = who
 	g.loose()
 	if i == 0: Sides.found(g, SIDE.id, "%s is coming. So that's three legs." % who)
 	return true
@@ -503,7 +508,11 @@ static func robot(g: Game) -> void:
 			bad.call("%s isn't in town" % who)
 			continue
 		Sides.nip(g, p.things["@" + who].at + Vector3(0, 0, 1.3))
-		for i in 8: if pal() == "": await s.use("@" + who) # the robot says no, now and then
+		sub()["not"] = who
+		if await first(s, "@" + who) or sub().has("not"): bad.call("%s only ever talks about the race" % who)
+		for i in 8: # the robot says no, now and then
+			sub().erase("not")
+			if pal() == "": await s.use("@" + who)
 		if pal() != who or note().at != "sd_pr_line": bad.call("%s won't come" % who)
 		await s.use("@" + who)
 		Sides.nip(g, p.things.sd_pr_line.at + Vector3(0, 0, 1.4))
