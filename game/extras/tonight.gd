@@ -423,7 +423,7 @@ class Bell extends Turns.Desk:
 		end(marks(), 2.2)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "[%s] [%s] turn the screw     %s: ring it" % [Controls.key("left"), Controls.key("right"), Controls.key("use")])
+		frame(o.title, "" if done else "%s: turn the screw     %s: ring it" % [Controls.sides(), Controls.key("use")])
 		var a := area.position
 		for k in 2: # two brass bars, on a board
 			var c := a + Vector2(330 + k * 220, 170)
@@ -504,7 +504,7 @@ class Load extends Turns.Desk:
 			tried = true
 
 	func _draw() -> void:
-		frame("%s   %d of %d" % [o.title, n + 1, THINGS.size()], "" if done else "[%s] back to Steve's     [%s] to Biscuit Street" % [Controls.key("left"), Controls.key("right")])
+		frame("%s   %d of %d" % [o.title, n + 1, THINGS.size()], "" if done else "%s: back to Steve's, or on to Biscuit Street" % Controls.sides())
 		var a := area.position
 		for k in 2:
 			var r := Rect2(a + Vector2(40 + k * 640, 100), Vector2(160, 160))
@@ -585,7 +585,7 @@ class Cake extends Turns.Desk:
 			end(marks(), 3.0)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "[%s] [%s] tip the tray" % [Controls.key("left"), Controls.key("right")])
+		frame(o.title, "" if done else "%s: tip the tray" % Controls.sides())
 		var a := area.position
 		var win := Rect2(a + Vector2(40, 64), Vector2(800, 130)) # the back window, and the town going away in it
 		draw_rect(win.grow(8), Color("5a5244"))

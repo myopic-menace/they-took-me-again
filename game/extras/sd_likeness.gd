@@ -61,7 +61,7 @@ static func got() -> Array:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE: return
-	var on := Seasons.white(p) and (Sides.on(SIDE.id) or BigDay.deep(p) > 0.0)
+	var on := Seasons.white(p) and (Sides.at(SIDE.id) in [Sides.ON, Sides.DONE] or BigDay.deep(p) > 0.0)
 	for k: String in MEN:
 		var id := "sd_li_" + k
 		if on and not p.things.has(id):

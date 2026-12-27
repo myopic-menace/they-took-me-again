@@ -287,7 +287,7 @@ class Dial extends Turns.Desk:
 		for k in 3: for i in 9: draw_string(f, p + Vector2.from_angle(i * TAU / 9 + k * 0.4) * r * (k + 1) / 3.0, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(0.08, 0.08, 0.1, 0.07))
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "[%s] [%s] turn the dial" % [Controls.key("left"), Controls.key("right")])
+		frame(o.title, "" if done else "%s: turn the dial" % Controls.sides())
 		var r := Rect2(area.position + Vector2(250, 66), Vector2(380, 270))
 		draw_rect(r.grow(8), Color("4a5a64"))
 		draw_rect(r, Color("f4f0e4"))

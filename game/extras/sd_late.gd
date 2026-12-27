@@ -28,6 +28,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Streets.STAGE >
 
 static func note() -> Dictionary:
 	var p := Game.me.place
+	if Chase.on(): return {"hint": "After him!", "at": "@" + HIM}
 	if not has("quill"): return {"hint": "It's a library bookmark. Ms. Quill will know whose. She's at the library, on Maple Street.", "at": "@" + HER}
 	if has("got"): return {"hint": "Take \"Death Takes The Stairs\" back to Ms. Quill, at the library. It's only sixteen years late.", "at": "@" + HER}
 	return {"hint": "He's %s, out in the open. He'll run. So I'll have to run, too.%s" % [Chase.said(p, Chase.where(SIDE.id, THEN)) if p.key == "pudding" else "somewhere downtown", "" if day() else " (By day.)"], "at": "@" + HIM}
@@ -94,7 +95,7 @@ static func first(s: Story, id: String) -> bool:
 	if not has("got"): return false
 	await g.talk([["Norb", "\"Death Takes The Stairs\". It's got three hundred and eleven pages, and yours."], [HER, "..."], [HER, "It's in very good condition."], ["Norb", "Where did you GET page 312?"],
 		[HER, "It was on the floor, under the return slot. The day he took it out. I picked it up. One reads what one picks up."], ["Norb", "So you've known who did it for sixteen years."], [HER, "It was the piano tuner."], ["Norb", "And?"],
-		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at six."], [HER, "Today we are closing now."]])
+		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at eight."], [HER, "Today we are closing now."]])
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 11 + Chase.bonus(SIDE.id), "from Ms. Quill, out of the fines")
 	return true

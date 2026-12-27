@@ -127,8 +127,8 @@ const CASES := [
 				["Norb", "..."], ["Brad", "I've got forty-one thousand subscribers, and somebody out there knows stuff. I need to know who I'm up against."]]},
 		"lead": "Somebody corrects every video Brad puts up, politely, with a page number. They're always right. He'd like me to find out who. I'd like to shake their hand.",
 		"stops": [
-			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his hatchback, by the pumps on Gravy Boulevard. The comments are all in there. Read them.", "no": "That says when, bro. It doesn't say who.", "got": "The comments come right after the last second of every video. There's never been one after six at night.",
-				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after six at night. That's when somebody locks up."]]},
+			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his hatchback, by the pumps on Gravy Boulevard. The comments are all in there. Read them.", "no": "That says when, bro. It doesn't say who.", "got": "The comments come right after the last second of every video. There's never been one after eight at night.",
+				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after eight at night. That's when somebody locks up."]]},
 			{"at": "libshelf2", "place": "pudding", "hint": "Page 212 of WHAT? The library's on Maple Street. The answer's on a shelf.", "got": "There's a small, sharp pencil dot next to everything Brad's gotten wrong. The books are all back in order.",
 				"talk": [["Norb", "\"The Pyramids: What They Were Not.\" Page 212. There's a dot in the margin. It's pencil. You could thread a needle with that dot."], ["Norb", "And \"Sharks.\" Page 12. The same dot."], ["Norb", "Somebody's come in here, looked up every single thing he said, and put the books back in order. That isn't a stalker. That's staff."]]},
 			{"at": "@" + QUILL, "place": "pudding", "hint": "I know somebody with a pencil like that. Ms. Quill, at the library, on Maple Street. She won't like being asked.", "got": "Ms. Quill's seen all two hundred and six of them. She says the one about sharks was nearly good.",
@@ -295,6 +295,9 @@ static func _go(g: Game, dt: float) -> void:
 	var who: Person = now.who
 	if not now.path.is_empty():
 		var d: Vector3 = (now.path[0] - who.position) * Vector3(1, 0, 1)
+		if not now.has("off") and who.position.distance_to(g.norb.position) < 1.3 and d.dot(g.norb.position - who.position) > 0.0: # he's standing in the way. This is near enough
+			now.path = PackedVector3Array()
+			return
 		if d.length() < 0.12:
 			now.path.remove_at(0)
 			if now.path.is_empty():
@@ -312,6 +315,7 @@ static func _go(g: Game, dt: float) -> void:
 		now = {}
 		return
 	now.there = true
+	if not home: g.place.things["@" + who.who]["reach"] = 3.4 # he may be behind his counter
 	g.face(who, g.norb)
 	now.said -= dt
 	if now.said <= 0.0:
