@@ -54,7 +54,7 @@ const KEEPS := ["disguise"]
 const SOLD := {
 	"hv": ["hw", 14, [4.4, 6.5], "It's a vest, a hard hat and a clipboard. It says \"ONE SIZE\". It doesn't say one size of WHAT.", [["Birdie", "What are you digging?"], ["Norb", "Nothing."], ["Birdie", "Then you'll want the clipboard."]]],
 	"gu": ["ar", 28, [2.2, 6.6], "A guard's uniform. It's pressed. It's got a badge, a tie, and somebody else's posture.", [["Edith", "That belonged to a man who guarded a bridge."], ["Norb", "What happened to the bridge?"], ["Edith", "Nothing. He was very good."]]],
-	"tx": ["ta", 55, [2.0, 6.6], "A black tie suit, with a top hat. Somebody ordered it and never came. That's a whole movie, right there.", []]}
+	"tx": ["ta", 55, [2.0, 6.6], "A black tie suit, with a top hat. Somebody ordered it and never came. That's a whole movie, right there.", [["Winona", "It was ordered for a man who changed his mind."], ["Norb", "About the suit?"], ["Winona", "He never said. You have his shoulders."]]]}
 
 const CALM := 0.35 # how much of the bar looking busy takes off
 const SEEN := 0.3 # and how much going through things in front of somebody puts on
