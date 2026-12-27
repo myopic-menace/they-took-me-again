@@ -32,7 +32,7 @@ static func lanes(p: Place) -> void:
 	p.put("ballrack", 18.4, 13.7, 0)
 	for q: Array in [[6.2, 17.0, "b85a3a"], [9.4, 17.0, "3a7a8a"], [17.0, 17.6, "b8883a"], [20.4, 17.6, "7a4a8a"]]:
 		p.put("booth", q[0], q[1], 90, {"c": q[2]})
-	p.put("mirrorball", 13.6, 15.0, 0, {}, {"free": true, "s": 1.25, "y": -0.65})
+	p.put("mirrorball", 13.6, 15.0, 0, {}, {"free": true, "s": 1.0})
 	p.put("jukebox", 24.0, 18.9, 90, {}, u("b_juke", "Jukebox", ""))
 	p.put("trophies", 5.2, 13.4, 90, {}, u("b_trophies", "The trophy shelf", ""))
 	p.put("arcade", 5.0, 19.6, 90, {"t": "GNOME INVADERS", "c": "7a3a3a"}, u("b_arcade", "Gnome Invaders", ""))

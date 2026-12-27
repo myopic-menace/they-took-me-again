@@ -123,7 +123,7 @@ static func use(s: Story, id: String) -> bool:
 	if id == "sd_ec_horn":
 		if Sides.on(SIDE.id) and many() == 3 and g.place.folk.has(HER): await _home(s)
 		elif Sides.at(SIDE.id) == Sides.DONE: g.bark(Fresh.of(["HELLO! ...Nobody's asked. I just like the feel of it.", "She's let me have Sundays. I'm the relief.", "There's a note on it. \"NORBERT. NO FACTS.\""]))
-		else: g.bark("It's a big brass horn, and it's pointing out of the window. She says it came with the house.")
+		else: g.bark("It's a big brass horn, and it's pointing out the window. She says it came with the house.")
 		return true
 	var i := int(id.right(1))
 	if Sides.at(SIDE.id) == Sides.DONE:
@@ -531,7 +531,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.say(Vector3(0, 1.4, 0.1), Vector3.ZERO, "No. %d OF 3" % int(o.get("n", 1)), 0.13, Color("f0d080"))
 			m.say(Vector3(0, 1.23, 0.1), Vector3.ZERO, "PLEASE SHOUT CLEARLY", 0.1, Color("fdf4d8"))
 			m.say(Vector3(0, 1.07, 0.1), Vector3.ZERO, "ECHO HOURS: 8 TO 9", 0.1, Color("fdf4d8"))
-		"sd_ec_horn": # it points west, out of the window
+		"sd_ec_horn": # it points west, out the window
 			m.size = Vector3(0.7, 1.5, 0.7)
 			for k in 3: m.bar(Vector3(0, 1.0, 0), Vector3(cos(TAU * k / 3.0) * 0.28, 0, sin(TAU * k / 3.0) * 0.28), 0.022, Color("6a4a30"))
 			m.at(Vector3(0.28, 1.1, 0), Vector3(0, 0, 80)).cyl(Vector3.ZERO, 0.045, 0.09, 0.4, Color("d8a83a"), 0, 0, 12).cyl(Vector3(0, 0.4, 0), 0.09, 0.32, 0.36, Color("e0b44a"), 0, 0, 14).at()

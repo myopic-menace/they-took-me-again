@@ -503,6 +503,8 @@ func _here() -> void:
 	_compass(ink)
 	_beside.clear()
 	for f: Array in flags: taken.append(Rect2(on_paper(spot(f[0].x, f[0].z)) - Vector2(17, 17), Vector2(34, 34)))
+	var dots := _dots(st)
+	_specks.assign(dots.map(func(at: Vector2) -> Rect2: return Rect2(at - Vector2(9, 9), Vector2(18, 18))))
 	for f: Array in flags: _find_room(f[0], f[2])
 	for n: Array in written(place.key) if not all else Streets.parts():
 		var s: String = n[2]
@@ -514,13 +516,13 @@ func _here() -> void:
 		if q.x + wide < 0 or q.x > sheet.size.x or q.y < 14 or q.y > sheet.size.y - 4: continue # not half a name, along the edge
 		q = room_for(q, wide)
 		if q == Vector2.INF: continue
-		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
+		sheet.draw_rect(Rect2(q + Vector2(-3, -16) * _grown(), Vector2(wide + 6, 21 * _grown())), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	if place.key == "pudding":
 		Sides.sketch(self) # what he's marked on it for a mission
 		Pointed.sketch(self)
 		Wayside.sketch(self) # and what somebody's told him about
-	_others(st)
+	_others(st, dots)
 	for i in flags.size():
 		if i == 0 and not street.is_empty() or not Otherwise.lost(Game.me): _ring(flags[i][0], flags[i][1], flags[i][2])
 	var q := here
@@ -545,8 +547,12 @@ func _names(ink: Color) -> void:
 	if page == 2 or k < 2.5: # too small to write along every block
 		for n: Array in Streets.ends():
 			var long := Kit.hand.get_string_size(n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-			for i in 5: taken.append(Rect2(spot(n[0], n[1]) + Vector2.from_angle(up if n[3] else over) * long * (i / 4.0) * (-1 if n[3] else 1) - Vector2(8, 7), Vector2(16, 14)))
-			sheet.draw_set_transform(spot(n[0], n[1]), up if n[3] else over)
+			var at := spot(n[0], n[1])
+			var way := Vector2.from_angle(up if n[3] else over) * long * (-1 if n[3] else 1)
+			var paper := Rect2(Vector2.ZERO, sheet.size).grow(-10.0)
+			at += (at + way).clamp(paper.position, paper.end) - (at + way) # all of it's on the paper
+			for i in 5: taken.append(Rect2(at + way * (i / 4.0) - Vector2(8, 7), Vector2(16, 14)))
+			sheet.draw_set_transform(at, up if n[3] else over)
 			sheet.draw_string(Kit.hand, Vector2(-long if n[3] else 0.0, 5), n[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ink)
 		sheet.draw_set_transform(Vector2.ZERO)
 		return
@@ -560,15 +566,22 @@ func _names(ink: Color) -> void:
 		for i in 5: taken.append(Rect2(at + Vector2.from_angle(up if n[3] else over) * wide * (i / 4.0 - 0.5) * 0.9 - Vector2(9, 8), Vector2(18, 16)))
 
 
-## A dot for everything else he could be getting on with here.
-func _others(st: Story) -> void:
-	if not st.cases_open() or Otherwise.lost(Game.me): return
-	if open_.size() < 2: return
+## Where there's a dot for everything else he could be getting on with here.
+func _dots(st: Story) -> Array[Vector2]:
+	var l: Array[Vector2] = []
+	if not st.cases_open() or Otherwise.lost(Game.me): return l
 	for i in range(1, open_.size()):
 		var a: Variant = st.target(open_[i][1])
 		if a == null or i == sel or open_[i][0] == Track.STORY: continue # that has a ring of its own
-		sheet.draw_circle(spot(a.x, a.z), 8 if page == 0 else 5, Color("e8dcc0"))
-		sheet.draw_circle(spot(a.x, a.z), 6 if page == 0 else 4, Color("c87818"))
+		l.append(spot(a.x, a.z))
+	return l
+
+
+func _others(st: Story, dots: Array[Vector2]) -> void:
+	if not st.cases_open() or Otherwise.lost(Game.me) or open_.size() < 2: return
+	for d in dots:
+		sheet.draw_circle(d, 8 if page == 0 else 5, Color("e8dcc0"))
+		sheet.draw_circle(d, 6 if page == 0 else 4, Color("c87818"))
 	var words := "%s See what else is open" % Controls.key("bag")
 	var long := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	var o := Vector2(sheet.size.x - long - 18 if page == 0 else 38.0, sheet.size.y - 18)
@@ -601,15 +614,27 @@ func _compass(ink: Color) -> void:
 
 
 var taken: Array = [] # where there's writing already
+var _specks: Array[Rect2] = [] # and the dots, which a name only covers if there's nowhere else for it
 
 
-## The nearest clear bit of paper to write on, a line up or down, if there is one.
+static func _grown() -> float: return Kit.grown(Kit.hand)
+
+
+## Where else a name can go, across and in lines down, nearest first: far from its own house it'd be on somebody else's.
+const NUDGES: Array[Vector2] = [Vector2(0, 0), Vector2(18, 0), Vector2(-18, 0), Vector2(0, -0.5), Vector2(0, 0.5), Vector2(36, 0), Vector2(-36, 0), Vector2(26, -0.5),
+	Vector2(-26, -0.5), Vector2(26, 0.5), Vector2(-26, 0.5), Vector2(0, -1), Vector2(0, 1), Vector2(54, 0), Vector2(-54, 0), Vector2(0, -2), Vector2(0, 2), Vector2(0, -3)]
+
+
+## The nearest clear bit of paper to write on, if there is one.
 func room_for(q: Vector2, wide: float) -> Vector2:
-	for dy: float in [0.0, -23.0, 23.0, -46.0, 46.0, -69.0]:
-		var r := Rect2(q + Vector2(-3, -16 + dy), Vector2(wide + 6, 21))
-		if not taken.any(func(o: Rect2) -> bool: return o.intersects(r)):
-			taken.append(r)
-			return q + Vector2(0, dy)
+	var big := _grown()
+	for full: Array in [taken + _specks, taken] if page == 0 else [taken + _specks]:
+		for by in NUDGES:
+			var to := by * Vector2(1, 23.0 * big)
+			var r := Rect2(q + to + Vector2(-3, -16 * big), Vector2(wide + 6, 21 * big))
+			if (page != 2 or r.position.y > 6.0) and not full.any(func(o: Rect2) -> bool: return o.intersects(r)):
+				taken.append(r)
+				return q + to
 	return Vector2.INF # there isn't any
 
 

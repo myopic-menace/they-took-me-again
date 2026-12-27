@@ -114,7 +114,7 @@ class Pies extends HandsOn.Hands:
 			var b := Rect2(a + Vector2(256, 86 + sin(t * 9.0) * 3.0), Vector2(530, 110))
 			draw_rect(b, Color("f4ecd4"))
 			draw_colored_polygon([b.position + Vector2(2, 40), b.position + Vector2(-22, 56), b.position + Vector2(2, 72)], Color("f4ecd4"))
-			middle(b.get_center() + Vector2(0, 11), CUTS[cut][1], 31, Color("a83028"), Kit.bold)
+			middle(b.get_center() + Vector2(0, 11), CUTS[cut][1], fit(Kit.bold, CUTS[cut][1], 31, b.size.x - 28.0), Color("a83028"), Kit.bold)
 			for i in 3:
 				draw_rect(_card(i), Color("efe8d2") if i == pick else Color("a8a290"))
 				middle(_card(i).get_center() + Vector2(0, 14), str(order[i]), 38, Color("2a2420"), Kit.title)
