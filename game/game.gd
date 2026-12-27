@@ -629,7 +629,7 @@ func retune() -> void:
 
 
 ## What he walks on, by the pattern it's drawn with. Anything else is hard.
-const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
+const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal", 30: "stepgravel"}
 
 const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal": -4.0} # these carry
 
@@ -638,6 +638,7 @@ func _footstep() -> void:
 	if place == null or norb == null: return
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
 	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
+	if Racket.step(self): return # a board that creaks, or gravel: it sees to what that sounds like
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
 
@@ -1333,7 +1334,7 @@ func guard(who: String, look: String, points: Array, opts := {}) -> Person:
 	cone.material_override = m
 	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(cone)
-	guards.append({"p": p, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
+	guards.append({"p": p, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "deaf": opts.get("deaf", false), "saw": 0.0})
 	p.tree_exiting.connect(func() -> void:
 		if is_instance_valid(cone): cone.queue_free())
 	return p
@@ -1357,6 +1358,7 @@ func _guards(dt: float) -> void:
 			continue
 		if q.bored > 0.0:
 			p.speed = 0.0
+		elif Racket.seeing_to(self, q, dt): pass
 		elif q.wait > 0.0:
 			q.wait -= dt
 			p.speed = 0.0
@@ -1381,7 +1383,7 @@ func _guards(dt: float) -> void:
 		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier() * Nabbed.reach()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
+		if (locker == "" or q.get("onto", false)) and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
@@ -1405,6 +1407,8 @@ func _guards(dt: float) -> void:
 	if worst >= 1.0 and not tied() and not robot:
 		for q in guards:
 			q.saw = 0.0
+			q.erase("heard")
+		Tucked.get_out(self)
 		Sound.play("caught")
 		story.caught()
 
@@ -1903,9 +1907,7 @@ func use(id: String) -> void:
 	norb.face_to(q.at)
 	Sound.play("tick", -10.0)
 	if id.begins_with("hide"):
-		locker = id
-		norb.visible = false
-		Sound.play("door")
+		Tucked.get_in(self, id)
 		return
 	story.use(id)
 
@@ -1952,9 +1954,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if Bike.pressed(self, e): return
 	if e.is_action_pressed("g_use"):
 		if locker != "":
-			locker = ""
-			norb.visible = true
-			Sound.play("door")
+			Tucked.get_out(self)
 		elif near != "":
 			use(near)
 		elif norb.speed > 0.5: _pressed = 0.22

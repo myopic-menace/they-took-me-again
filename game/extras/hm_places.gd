@@ -82,6 +82,7 @@ static func _petersons(p: Place) -> void:
 		if i == 1: p.put("hm_bear", x.call(5.6), 5.5, 0, {}, {"free": true, "y": 0.62})
 		p.put("dresser", x.call(1.6), 5.4, 0, {"lamp": 1}, u("hm_p_dresser" + w, "A dresser", "", {"reach": 1.6}))
 		p.put("locker", x.call(0.65), 7.9, 90.0 * -s, {"c": "7a5a40"}, u("hide_hm_pet" + w, "A closet", "", {"reach": 1.1}))
+		Racket.board(p, x.call(3.3), 7.6, 0)
 		light(p, x.call(3.5), 11.4)
 		light(p, x.call(3.5), 7.0, "fff0d8", 0.7, 5.0)
 
@@ -114,6 +115,7 @@ static func _sheriff(p: Place) -> void:
 	p.put("bunk", 33.2, 6.2, 0, {"c": "6a6a6a"}, u("hm_c_bunk", "A cell bed", "", {"reach": 1.9}))
 	p.put("hm_nightlight", 31.4, 5.12, 0, {}, u("hm_c_light", "A night light", "It's a little moon. He's drawn a hat on it.", {"free": true, "reach": 2.0}))
 	p.put("desk", 30.0, 5.5, 0, {}, u("hm_c_book", "The arrest book", "", {"reach": 1.7}))
+	Racket.board(p, 32.4, 10.6, 90)
 	light(p, 29.0, 11.6)
 	light(p, 26.4, 7.0, "fff0d8", 0.6, 5.0)
 	light(p, 31.6, 6.4, "a8c0ff", 0.7, 5.0)
@@ -145,6 +147,7 @@ static func _quill(p: Place) -> void:
 	p.put("poster", 49.0, 5.08, 0, {"c": "2a2030", "t": "THE\nLATE\nFEES", "px": 0.2, "tc": "ff7ab0"}, u("hm_q_poster", "A poster", "", {"free": true, "reach": 2.0}))
 	p.put("hm_eggs", 46.0, 5.06, 0, {}, {"free": true})
 	p.put("locker", 49.5, 8.2, 270, {"c": "3a3440"}, u("hide_hm_qui2", "A flight case", "", {"reach": 1.1}))
+	Racket.board(p, 42.4, 7.4, 90)
 	light(p, 44.0, 11.6, "ffe0d0", 0.8)
 	light(p, 41.6, 7.0, "ffe8c8", 0.7, 5.0)
 	light(p, 47.4, 7.0, "ff9ad0", 0.9, 5.0)
@@ -224,7 +227,7 @@ static func _jogger(p: Place) -> void:
 	p.put("trophies", 26.0, 25.4, 0, {}, u("hm_j_medals", "Medals", "He's come first in a race every year. It's always the same race. He's the only one running."))
 	p.put("bed", 31.8, 26.4, 0, {"c": "e08a4a"}, u("hm_j_bed", "His bed", "It's made. There's a note on the pillow, from him. \"BACK IN TEN MINS!\""))
 	p.put("treadmill", 28.9, 26.2, 0, {}, u("hm_j_mill", "A treadmill", "There are clothes on it. That's what they're for."))
-	p.put("locker", 24.5, 27.6, 90, {"c": "7a5a40"})
+	p.put("locker", 24.5, 27.6, 90, {"c": "7a5a40"}, u("hide_hm_jog", "A closet", "", {"reach": 1.1}))
 	light(p, 28.4, 31.6)
 	light(p, 28.6, 27.0, "fff0d8", 0.7, 5.0)
 

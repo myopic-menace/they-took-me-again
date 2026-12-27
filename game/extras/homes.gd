@@ -143,7 +143,7 @@ static func people(p: Place) -> void:
 	HmSits.set_out(p)
 	if HmReports.due(): Game.me.ui.toast("There's a report at Number 7", "It's in the log. I'm in there more than the weather.", UI.AMBER)
 	if at("done_kid") == 0:
-		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35)})
+		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35), "deaf": true}) # she's vacuuming
 		mom.add_child(Kit.prop("hm_vac", {}))
 
 

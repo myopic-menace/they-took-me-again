@@ -143,6 +143,14 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		c = s > 0.56 ? vec3(0.13, 0.11, 0.11) : c;
 	} else if (k == 19) { // water
 		c *= 0.85 + 0.25 * hash(floor(uv * 6.0 + vec2(TIME * 0.7, sin(TIME) * 0.4)));
+	} else if (k == 30) { // loose gravel (racket.gd): stones as big as a thumb, each with its own shade and a dark side
+		vec2 q = uv * 7.0;
+		vec2 row = vec2(0.5 * mod(floor(q.y), 2.0), 0.0);
+		vec2 g = floor(q + row);
+		vec2 f = fract(q + row) - 0.5 - (vec2(hash(g), hash(g + 3.1)) - 0.5) * 0.3;
+		float shade = hash(g + 9.7);
+		float stone = length(f * vec2(0.9 + 0.35 * hash(g + 5.3), 1.1));
+		c *= stone < 0.40 ? 0.86 + shade * 0.46 - (f.y < -0.14 ? 0.16 : 0.0) + (f.y > 0.12 && f.x < 0.1 ? 0.14 : 0.0) : 0.42;
 	} else {
 		c *= 0.96 + n * 0.06;
 	}

@@ -53,6 +53,7 @@ static func museum(p: Place) -> void:
 	p.put("fj_churn", 40.8, 24.0, 270, {}, u("fj_churn", "A butter churn", "\"PLEASE DO NOT CHURN.\" Now I WANT to."))
 	p.put("waitbench", 33.0, 29.2, 180)
 	p.put("fj_case", 25.2, 21.6, 90, {"k": "none"}, u("hide_case2", "An empty case", "\"ON LOAN.\" Nobody'd look twice.", {"reach": 1.6}))
+	for q: Array in [[29.4, 23.4, 90], [30.6, 26.4, 0], [36.8, 21.4, 0], [39.0, 25.6, 90]]: Racket.board(p, q[0], q[1], q[2]) # "1911. IT CREAKS."
 	# ---- hats
 	var hats := [["bowler", "The First Bowler. It was made for a man who kept hitting his head on branches."], ["tophat", "\"THE FIRST TOP HAT. PEOPLE SCREAMED.\" I know the feeling."], ["deerstalker", "\"A DETECTIVE'S HAT.\" The detective wasn't even real. I'm real. Where's MY case?"], ["crown", "\"KING OF THE 1974 CORN FESTIVAL.\" That's a real king. I looked for his grave. It's all corn."], ["viking", "\"VIKINGS DID NOT WEAR THESE.\" Then why's there a CASE for it?"]]
 	for i in hats.size(): p.put("fj_case", 12.4 + i * 3.6, 7.2, 0, {"k": hats[i][0]}, u("fj_hat%d" % i, "A hat", hats[i][1]))

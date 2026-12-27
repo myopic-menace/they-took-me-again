@@ -256,6 +256,15 @@ Darlene shows him. They aren't running from anything. There's one bit of shade i
 four, and nobody wants to be rude, so they've all been sneaking up on it. Then they see the size of Norb's shadow. He's an acre, and he's a
 clock. From then on there's an old coat and hat of his on a beach umbrella out there, and it's just like him, only it doesn't say anything.
 
+## Quiet, Please (sd_fork.gd)
+The woman with the basket is on tiptoe on her own lawn on Last Street, in the evening. Her husband's the piano tuner. It's thirty years tomorrow, she's
+found the tuning fork he sold to buy her ring, and it's got to be in his piano before breakfast. She can't do it: he knows her step. Norb gets thick
+wool socks (they go on over the sandals by themselves when he creeps, for good) and goes in around the back, past gravel and boards that creak.
+
+Somebody's penciled crosses on the quiet boards by the piano, and there's a page in it already. It's the husband. He's sneaking about at night too, writing
+down the sound of her coming in at the door, for her. Norb's in the closet while he finishes it. The fork goes in next to the page, neither of them finds
+out before the other, and Norb tells her two things: open it together, and tonight, walk normal.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

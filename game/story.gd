@@ -1021,7 +1021,7 @@ func usable(id: String) -> bool:
 	if id.begins_with("@"):
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
 	if id.begins_with("hide"):
-		return not g.guards.is_empty()
+		return not g.guards.is_empty() or Tucked.kind_of(g, id) != "" # he'll get in a bush whether anybody's after him or not
 	if Glances.scenery(id): return false
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):

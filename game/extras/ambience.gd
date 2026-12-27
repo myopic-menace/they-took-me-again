@@ -13,7 +13,7 @@ const HOUSES := {
 	"sv_": "airoffice", "sv_fu": "airbooks", "sv_tt": "airshop", "cv_": "airhall", "cv_hosp": "airoffice", "cv_old": "airhome", "ld_church": "airhall", "ld_lodge": "airbooks",
 	"up_": "airshop", "up_bijou": "airhall", "up_bank": "airoffice", "up_fire": "airhall", "oodle": "aircold", "nd": "airbooks",
 	# further off
-	"barn": "airbarn", "king": "airshop", "queen": "airshop", "inn": "airhome", "falls": "airshop", "golf": "airshop", "booth": "airroom", "moonshop": "airshop", "lost": "airshop", "hut": "airroom",
+	"barn": "airbarn", "king": "airshop", "queen": "airshop", "inn": "airhome", "falls": "airshop", "golf": "airshop", "booth": "airroom", "moonshop": "airshop", "fk": "airroom", "lost": "airshop", "hut": "airroom",
 	"mall": "airhall", "wpud": "airoffice", "mess": "airhall", "cabin": "airbarn", "under": "aircave", "eat": "airfair", "butter": "aircold", "spook": "airbarn", "school": "airhall", "plant": "airworks",
 	"noir": "airbooks", "terminal": "airhall", "tavern": "airfood", "dungeon": "aircave", "museum": "airhall", "dmv": "airoffice", "show": "airhome", "court": "airhall", "bunker": "airoffice", "con": "airhall", "hall": "airhall",
 	"alley": "airlanes", "cx": "airbooks", "rink": "airhall", "stacks": "airbooks", "bod": "airhall", "shop": "aircold", "ex": "airbooks", "tr": "airbooks", "stor": "airhall", "cave": "aircave", "meet": "airoffice",

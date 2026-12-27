@@ -38,6 +38,7 @@ const ECHO := {
 	"sd_ticket": {"Jogging Man": "Can't stop! They TICKET you!", "Man With A Ladder": "I got a ticket for my ladder. Under \"make\", it says \"tall\"."},
 	"sd_spare": {"Paperboy": "I've got you down for TWO papers. One of them goes to a storage unit."},
 	"sd_ladles": {"Paperboy": "There's a chalk spoon on my own PORCH! What did I do?", "One Peterson": "I went to the supper. I sat next to him. By accident."},
+	"sd_fork": {"Paperboy": "I threw the paper on Last Street, and a man came out and said it was a C SHARP!", "Lady With A Leash": "Duchess goes on tiptoe past that house, dear. It's only polite."},
 	"sd_paper": {"The Other Peterson": "Have I got something on my back?", "Lady With A Leash": "Duchess has stripes, dear. It doesn't come out.", "Jogging Man": "Can't sit down! Don't TRUST it!"},
 	"sd_lodge": {"Man With A Ladder": "I've painted that lodge twice. They never let me do the back room. They passed the paint in."},
 	"sd_sender": {"Some Kid": "I mailed myself a frog.", "One Peterson": "I'm refusing all my mail now. It's very FREEING."},
@@ -69,6 +70,7 @@ const WORD := {
 	"sd_ticket": "There's a ticket on that meter on Maple Street. There isn't a car.",
 	"sd_spare": "There's a light on at Stow & Go, on Last Street. Under the second door.",
 	"sd_ladles": "Somebody's been drawing on Gravy Boulevard. In chalk.",
+	"sd_fork": "There's a woman tiptoeing up and down her own lawn on Last Street. She's out there every evening.",
 	"sd_paper": "There's some paper on the green bench by the statue. I didn't like to look.",
 	"sd_lodge": "They're arguing at the lodge again. Something about 1904.",
 	"sd_sender": "The mailman's left you a slip. It's on a stick, outside your house.",
@@ -100,6 +102,7 @@ const PASSING := {
 	"sd_ticket": ["sd_ticket", "That meter's got a ticket. And no car."],
 	"sd_spare": ["sd_sp_light", "There's a light on under that door. Who STORES a light?"],
 	"sd_ladles": ["sd_la0", "Is that chalk? On a grown-up's wall?"],
+	"sd_fork": ["@Woman With A Basket", "She's tiptoeing. On her own LAWN."],
 	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it quietly."],
 	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
 	"sd_slips": ["sd_sl_chair", "There's a chair on the sidewalk. FACING me."],
@@ -355,7 +358,7 @@ static func call_over(g: Game, alone := false) -> String:
 	return id
 
 
-const START_FOLK := {"Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1} # they've each got their own to talk about
+const START_FOLK := {"Woman With A Basket": 1, "Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1} # they've each got their own to talk about
 
 
 ## The nearest one that's out there and that nobody's told him about. Or else the nearest that could be, if he hasn't got his hands full.

@@ -65,6 +65,9 @@ const HEARD := {
 	"sd_sample": {
 		"Regular Steve": [["Regular Steve", "I HAVE JOINED THE LIBRARY."], ["Norb", "As YOU?"], ["Regular Steve", "THEY HAVE GIVEN ME MY OWN ROOM."]],
 		"Mom": [["Mom", "Did your friend find the bus all right, hon?"], ["Norb", "What friend?"], ["Mom", "Never mind, sweetie. Is that the blue one? Good."]]},
+	"sd_fork": {
+		"Gus": [["Gus", "Fella on Last Street says my truck's an F."], ["Norb", "What's a good truck?"], ["Gus", "He said F's good."]],
+		"Mom": [["Mom", "I didn't hear you come in, hon."], ["Norb", "Nobody does. It's the socks."], ["Mom", "I heard the refrigerator open, sweetie."]]},
 	"sd_him": {
 		"Wanda": [["Wanda", "You STAYED, sugar. I won the pool."], ["Norb", "There was a pool?"], ["Wanda", "Dale had one minute. I had four. Your mother had \"all night\", hon. She always does."]]},
 	"sd_ticket": {
