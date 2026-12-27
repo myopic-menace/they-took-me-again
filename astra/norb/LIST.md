@@ -114,17 +114,17 @@ Source: main at 23d65fda9b0b936cb5b26a9660cdf95a4add095a. All portraits are 1024
 - [x] `hat-td_napkin.png` — The Napkin: Mom folded it. It's a boat. It's also a hat. It's the only thing we've both ever been right about. (game/extras/today.gd)
 - [x] `hat-wa_pins.png` — The Pin Hat: Nine pins. It rattles when I think. (game/extras/wanderers.gd)
 - [x] `hat-wk_stack.png` — All Of Them: It's every hat. It's EVERY HAT. My neck's never been so proud. (game/extras/weekender.gd)
-- [ ] `hat-wg_bowl.png` — The Bowl: It's a cereal bowl. It's upside down. There's still a spoon IN it. (game/extras/whospoon.gd)
-- [ ] `hat-wv_visor.png` — The Dealer's Visor: It's green, and you can see through it. Everybody looks like they're lying. They are. (game/extras/wv_cards.gd)
-- [ ] `hat-propeller.png` — Propeller beanie: Lift: none. Drag: considerable. (game/chores.gd)
-- [ ] `hat-deerstalker.png` — Detective hat: Elementary. That's the school I got it from. (game/chores.gd)
-- [ ] `hat-wizard.png` — Wizard hat: I cast LOCKED DOOR. (game/chores.gd)
-- [ ] `hat-viking.png` — Viking helmet: Historically inaccurate. I've written to them about it. (game/chores.gd)
-- [ ] `hat-tophat.png` — Top hat: For formal abductions. (game/chores.gd)
+- [x] `hat-wg_bowl.png` — The Bowl: It's a cereal bowl. It's upside down. There's still a spoon IN it. (game/extras/whospoon.gd)
+- [x] `hat-wv_visor.png` — The Dealer's Visor: It's green, and you can see through it. Everybody looks like they're lying. They are. (game/extras/wv_cards.gd)
+- [x] `hat-propeller.png` — Propeller beanie: Lift: none. Drag: considerable. (game/chores.gd)
+- [x] `hat-deerstalker.png` — Detective hat: Elementary. That's the school I got it from. (game/chores.gd)
+- [x] `hat-wizard.png` — Wizard hat: I cast LOCKED DOOR. (game/chores.gd)
+- [x] `hat-viking.png` — Viking helmet: Historically inaccurate. I've written to them about it. (game/chores.gd)
+- [x] `hat-tophat.png` — Top hat: For formal abductions. (game/chores.gd)
 
 ## Additional variants
 
-- [ ] `norb-bare.png` — no hat, natural hairline and same ponytail
+- [x] `norb-bare.png` — no hat, natural hairline and same ponytail
 - [ ] `face-norb-beige.png` — fresh repaint matching existing variant
 - [ ] `face-norb-black.png` — fresh repaint matching existing variant
 - [ ] `face-norb-cow.png` — fresh repaint matching existing variant
