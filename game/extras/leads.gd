@@ -35,7 +35,7 @@ const ALL := {
 }
 const ASK := ["Hold on. These can't all be true.", "Wait. Somebody's told me something that isn't so.", "Hang on. One of these doesn't go with the rest."]
 const SEEN := ["No, that one's good. I saw it myself.", "I was standing right there. That one's true.", "Nobody told me that. I found it."]
-const HEARD := ["No. That goes with everything else I've got.", "There's nothing here that says that's wrong.", "I've got no reason to cross that out. I looked for one."]
+const HEARD_SO := ["No. That goes with everything else I've got.", "There's nothing here that says that's wrong.", "I've got no reason to cross that out. I looked for one."]
 const SURE := "I'm sure of this one. So what can't be true, if this is?"
 const SHOWN := 4
 const FACTS := ["In 1835, a newspaper said there were beavers on the Moon, and they walked on two legs. It sold out for a week. I'd have bought two."]
@@ -120,7 +120,7 @@ static func sort(s: Story, c: Dictionary) -> bool:
 			return true
 		Proof.tried(id).clues.append(i)
 		Proof.tried(id)["off"] = true
-		await s.say("Norb", Fresh.of(HEARD if str(c.stops[i].at).begins_with("@") else SEEN))
+		await s.say("Norb", Fresh.of(HEARD_SO if str(c.stops[i].at).begins_with("@") else SEEN))
 		Proof._missed(s, c, Proof.CLUE_COSTS)
 		if Proof.tried(id).has("rung"):
 			g.ui.note(Clues.got(id), Proof.at(id, sure))
