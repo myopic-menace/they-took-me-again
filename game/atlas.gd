@@ -163,7 +163,8 @@ func _under(e: InputEvent) -> int:
 		var a: Variant = Game.me.story.target(open_[i][1])
 		if a == null: continue
 		var gap := spot(a.x, a.z).distance_to(pointer)
-		if gap < distance:
+		# Several leads can send him to the same person. Honour the one he's previewing.
+		if gap < distance or (i == sel and best >= 0 and gap == distance):
 			distance = gap
 			best = i
 	return best

@@ -776,7 +776,18 @@ func bound() -> void:
 	m = Atlas.new({"show": near})
 	g.ui.over.add_child(m)
 	check(m.page == 0 and m.open_[m.sel][0] == near and G.follow == "", "the map opens on the one he was reading about, without tracking it")
-	m._track()
+	# Two leads at one address: a click should confirm the preview, even without prior mouse movement.
+	var pin: Vector3 = g.story.target(m.open_[m.sel][1])
+	m.open_.insert(1, ["other", m.open_[m.sel][1], "Other lead", ""])
+	m.sel += 1
+	m.sheet.size = Vector2(840, 416)
+	m.mid = m.sheet.size / 2 - m.spot(pin.x, pin.z)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = m.get_global_transform() * (m.sheet.position + m.sheet.size / 2)
+	check(m._under(click) == m.sel, "the preview wins when two leads share a pin")
+	m._input(click)
 	check(G.follow == near and m.sel == 0 and m.open_[0][0] == near, "and can track it")
 	m.free()
 	m = Atlas.new({"show": far})
