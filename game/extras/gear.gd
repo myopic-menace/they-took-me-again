@@ -9,13 +9,13 @@ extends RefCounted
 
 ## id: [name, dollars, the store (shops.gd), where in it, turned, what it does, what whoever sells it says, what he says once it's his]
 const ALL := {
-	"zinc": ["Zinc for his nose", 8, "ph", [8.7, 6.5], 250, "The sun takes twice as long to get to him.", "(It's for the nose. It's quite white.) IT'S FOR THE NOSE!", "I've got a white nose. From above, I'm a very small cloud."],
-	"cards": ["Fifty cards that say \"BUSY\"", 20, "po", [1.2, 2.6], 90, "People tire him out a lot less.", "Man ordered fifty of these and never picked them up. I guess he was.", "I hand one over, and I go. It's the best conversation I've ever had."],
-	"lamp": ["A miner's lamp", 28, "hw", [7.7, 6.7], 200, "He finds something in more drawers. And he can work in the dark.", "Straps on over a hat. Even that hat.", "It goes where I look. So now everybody KNOWS where I'm looking. I'll have to look somewhere else first."],
-	"felt": ["Felt overshoes", 32, "ar", [8.7, 6.4], 250, "He sneaks faster, and guards have to be closer to notice him.", "Walk to the door and back. ...Have you gone yet?", "I can't hear my own feet. I keep checking they came with me."],
-	"flask": ["A half gallon thermos", 48, "pw", [1.2, 6.6], 120, "Fizz lasts a lot longer.", "Belonged to a crossing guard. He never once had to go home for lunch, my friend.", "It holds SIX cans. It's not a drink any more. It's a supply line."],
-	"point": ["A telescoping pointer", 60, "an", [1.2, 6.7], 120, "People he explains to drop off a lot sooner.", "I know what that's for. It's the only thing in here I know what it's for.", "It goes out to four feet. I've never had an argument with four feet of REACH before."],
-	"loupe": ["A jeweler's eyeglass", 50, "ck", [8.6, 6.4], 250, "Every case he closes pays $2 more, and it's worth 3 more credibility.", "Ten times larger. Please do not look at me with it. I know what is there.", "I looked at my thumb. There's a whole THUMB in there."]}
+	"zinc": ["Zinc for his nose", 8, "ph", [8.7, 6.5], 15, "The sun takes twice as long to get to him.", "(It's for the nose. It's quite white.) IT'S FOR THE NOSE!", "I've got a white nose. From above, I'm a very small cloud."],
+	"cards": ["Fifty cards that say \"BUSY\"", 20, "po", [1.2, 2.6], 60, "People tire him out a lot less.", "Man ordered fifty of these and never picked them up. I guess he was.", "I hand one over, and I go. It's the best conversation I've ever had."],
+	"lamp": ["A miner's lamp", 28, "hw", [7.7, 6.7], 15, "He finds something in more drawers. And he can work in the dark.", "Straps on over a hat. Even that hat.", "It goes where I look. So now everybody KNOWS where I'm looking. I'll have to look somewhere else first."],
+	"felt": ["Felt overshoes", 32, "ar", [8.7, 6.4], 15, "He sneaks faster, and guards have to be closer to notice him.", "Walk to the door and back. ...Have you gone yet?", "I can't hear my own feet. I keep checking they came with me."],
+	"flask": ["A half gallon thermos", 48, "pw", [1.2, 6.6], 60, "Fizz lasts a lot longer.", "Belonged to a crossing guard. He never once had to go home for lunch, my friend.", "It holds SIX cans. It's not a drink any more. It's a supply line."],
+	"point": ["A telescoping pointer", 60, "an", [1.2, 6.7], 60, "People he explains to drop off a lot sooner.", "I know what that's for. It's the only thing in here I know what it's for.", "It goes out to four feet. I've never had an argument with four feet of REACH before."],
+	"loupe": ["A jeweler's eyeglass", 50, "ck", [8.6, 6.4], 15, "Every case he closes pays $2 more, and it's worth 3 more credibility.", "Ten times larger. Please do not look at me with it. I know what is there.", "I looked at my thumb. There's a whole THUMB in there."]}
 const ORDER := ["zinc", "cards", "lamp", "felt", "flask", "loupe", "point"] # by price
 const KEEPS := ["gear"]
 const NEWS := {"gear": {"when": ["card", 4], "in": "pudding", "say": ["Proper equipment", "I looked in at the army surplus. There's a pair of overshoes in there that would CHANGE me. I'll bet every store's got one."], "c": "e8c040"}}
