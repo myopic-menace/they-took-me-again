@@ -276,7 +276,7 @@ static func _bait(g: Game) -> void:
 
 class Bait extends Turns.Desk:
 	## A sandwich on a crate, and him behind a mailbox with the string. They all want it. They look, they touch, they put it straight. Only one will pick it up.
-	const WHO := [["Jogging Man", ["Ooh! Meatball! ...It's the last one.", "Can't! I'd feel it! For MILES!"], "poke"], ["Lady With A Leash", ["Is that for anybody, dear?", "I'll just put it straight. There."], "straight"], ["Man With A Ladder", ["That's lunch, that is.", "...No. Somebody'll be back for that."], "poke"],
+	const WHO := [["Jogging Man", ["Ooh! Meatball! ...It's the last one.", "Can't! I'd feel it! For MILES!"], "poke"], ["Lady With A Leash", ["Is that for anybody, dear?", "I'll just put it straight. There."], "straight"], ["Man With A Ladder", ["Now THAT'S lunch.", "...No. Somebody'll be back for that."], "poke"],
 		["Merritt Crane", ["\"One sandwich. Unattended.\"", "I can see your hat, Mr. Plunkett."], "look"], ["Paperboy", ["Free sandwich! Read all ABOUT it!", "Mom'd find out."], "straight"], ["Wade Bixby", ["Oh, look. There's just the one.", "Well, then."], "lift"]]
 	const CRATE := Vector2(420, 306) # its top, in the picture
 	var street: Scenery

@@ -1011,7 +1011,7 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()
-	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * (Vector2(0, 14) if not Settings.large else Vector2(0, size.y - 48.0))).y - (p.size.y if Settings.large else 0.0)) # with large text the page has its name up there
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * (Vector2(0, 14) if not Settings.large else Vector2(0, size.y - 93.0))).y - (p.size.y if Settings.large else 0.0)) # with large text the page has its name up there
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)

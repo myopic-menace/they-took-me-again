@@ -28,6 +28,12 @@ const WORDS := {
 	"tn2": ["It's 9:30. ...The truck's still here. They each thought the other one had the keys.", "The truck didn't go. They each thought the other one had the keys.", "That's half my time gone. That truck goes at 9:30.", "It's nearly 9:30. I can hear somebody looking for his keys."],
 	"tn3": ["It's 9:30. ...She wouldn't start. She just sat there. Wanda's squeezed \"(AGAIN)\" onto the cake.", "It didn't go. They had the cake, and the speech, and she wouldn't start. So it's all on again.", "That's half my time gone. It's all happening at 9:30.", "It's nearly 9:30. You can't be late for GOODBYE."]}
 
+## And before he's got to the last of it, when he can't know who it's about, or what.
+const EARLY := {
+	"tn1": ["That's the 9:30. ...The suitcase is still there. Nobody came for it.", "The suitcase is still there. Whoever it is, they missed their bus."],
+	"tn2": ["It's 9:30. ...The truck's still here.", "The truck didn't go."],
+	"tn3": ["It's 9:30. ...And nothing's happened. They're all still here.", "Nothing went anywhere. They've put it off."]}
+
 const CASES := [
 	{"id": "tn1", "from": 2, "sticker": "key", "tell": 2, "proves": [2], "title": "The Last Name On The List", "lead": "There's a suitcase at the bus stop, and there's nobody with it. There's a hammer in it. And there's a list.",
 		"stops": [
@@ -36,7 +42,7 @@ const CASES := [
 			{"at": "@Wanda", "place": "pudding", "hint": "WANDA's crossed off. Please let her be all right. She's at the diner, on Gravy Boulevard.", "got": "He put something of Wanda's \"out of its misery\". He listened to it first, and he said that he was sorry.", "no": "It was a very old timer. It didn't feel a thing.",
 				"talk": [["Norb", "Wanda! You're ALIVE!"], ["Wanda", "So far, hon."], ["Norb", "Has there been a man in here? With a little hammer?"], ["Wanda", "Oh, him! What a sweetheart. He came about the pie timer. It's been going \"eeeeh\" since the fall."], ["Norb", "And what did he DO to it?"],
 					["Wanda", "He put his ear on it, and he shut his eyes. And he said, \"I'm so sorry. I can put it out of its misery.\""], ["Norb", "..."], ["Wanda", "It was very quick. He'd brought his own felt."]]},
-			{"at": "@Dot", "place": "pudding", "hint": "DOT's crossed off, too. She's at the Gulp 'n' Go, next door but one, on Gravy Boulevard. If anybody could take a hammer, it's Dot.", "got": "He hits a thing, and then he listens to it. Dot's door went \"dunk\" for ten years. Now it goes \"ding\".",
+			{"at": "@Dot", "place": "pudding", "hint": "DOT's crossed off, too. She's at the Gulp 'n' Go, two doors down, on Gravy Boulevard. If anybody could take a hammer, it's Dot.", "got": "He hits a thing, and then he listens to it. Dot's door went \"dunk\" for ten years. Now it goes \"ding\".",
 				"talk": [["Dot", "He hit my bell."], ["Norb", "He HIT it?"], ["Dot", "With the little hammer. Then he listened. Then he hit it again, but nicer."], ["Dot", "It used to go \"dunk\". Ten years. I told people it was the door."], [null, "ding"], ["Norb", "...That's a \"ding\"."], ["Dot", "I know. I've been in and out nine times. I've charged myself."],
 					["Norb", "What does he WANT, Dot?"], ["Dot", "He's got one more to do, and then he can go. He says it's the worst one he's ever heard. He says it keeps him up."]]},
 			{"at": "@Mom", "place": "pudding", "hint": "He's got one more to do, and it's PLUNKETT. That's me. It's also my mother! I've got to get home!", "got": "Mom CALLED him. It's about \"the noise\". It happens every time anybody comes to see us.", "no": "She was very nice about it. She said it was nobody's fault.",
@@ -142,12 +148,15 @@ static func _here(id: String) -> bool:
 	return g.place.things.has(who) and g.place.things[who].at.distance_to(g.norb.position) < HERE
 
 
+static func _missed(id: String) -> Array: return (WORDS if at(id) >= Cases.find(id).stops.size() else EARLY)[id]
+
+
 ## What the line in the corner ends with: when it goes, and what time it is now.
 static func note(id: String) -> String:
 	if not WORDS.has(id) or at(id) <= 0 or not box().has(id): return ""
 	var far := left_of(id)
 	var today := float(box()[id].due) - Hours.days() * 24.0 < 24.0
-	var why: String = WORDS[id][1] + " " if int(box()[id].late) > 0 and not today else ""
+	var why: String = _missed(id)[1] + " " if int(box()[id].late) > 0 and not today else ""
 	var goes := " %sIt all goes at 9:30 tonight. It's %s now." if id == "tn3" else " %sThe %s goes at 9:30 tonight. It's %s now." % ["%s", "truck" if id == "tn2" else "bus", "%s"]
 	if Settings.level == 0 and today and far <= 0.26: return " It's running late. There's still time."
 	return (goes if today else goes.replace("tonight", "tomorrow night")) % [why, clock()]
@@ -171,7 +180,7 @@ static func _watch(g: Game) -> void:
 		b.late = int(b.late) + 1
 		b.said = 2
 		Sound.play("horn" if id != "tn2" else "clunk", -10.0)
-		g.bark(WORDS[id][0])
+		g.bark(_missed(id)[0])
 	elif far <= 0.6 and int(b.said) < 2:
 		b.said = 2
 		g.bark(WORDS[id][3])
@@ -656,7 +665,7 @@ static func robot(g: Game) -> void:
 					need_.call(int(b.late) == 0 and "still time" in note(id), "Gentle was late")
 					continue
 				need_.call(secs >= LASTS[hard] * 59.0, "%s from %s took %d seconds" % [id, h, secs])
-				need_.call(int(b.late) == 1 and left_of(id) > 23.0 and WORDS[id][1] in note(id), "%s was missed, and it isn't on again: %s" % [id, note(id)])
+				need_.call(int(b.late) == 1 and left_of(id) > 23.0 and _missed(id)[1] in note(id), "%s was missed, and it isn't on again: %s" % [id, note(id)])
 				need_.call(at(id) == 1, "he lost a clue")
 	Settings.level = level
 	for id: String in WORDS:

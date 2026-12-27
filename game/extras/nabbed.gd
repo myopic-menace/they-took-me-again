@@ -43,10 +43,10 @@ const EXCUSES := {
 		["Where are you walking to, sir?", ["\"Another room.\"", "There are several. Good luck."], ["\"The green door.\"", "There isn't a green door, sir. I'd know. I painted it."], ["\"Somewhere exciting.\"", "Not in this building, sir."]],
 		["Did you just sniff, sir?", ["\"No more than usual.\"", "Then I won't write it down."], ["\"I smell a cover-up.\"", "That's the carpet, sir."], ["\"I smell the truth.\"", "That's upstairs, sir. It's a mattress store."]]],
 	"fj_halls": [
-		["Evening, sir. Can I help you?", ["\"Just looking.\"", "That's what it's for, sir. Take your time."], ["\"I was never here.\"", "Oh. Only, we count everybody in, sir. Come and be uncounted."], ["\"This isn't a robbery.\"", "What isn't, sir? ...Would you like a sit down?"]],
+		["Evening, sir. Can I help you?", ["\"Just looking.\"", "That's what it's for, sir. Take your time."], ["\"I was never here.\"", "Oh. Only, we count everybody in, sir. Come and be uncounted."], ["\"This isn't a robbery.\"", "What isn't, sir? ...Would you like to sit down?"]],
 		["You're crawling, sir.", ["\"I've dropped something.\"", "I'll watch where I step, then."], ["\"It's for my back.\"", "There's a bench for that, sir. This way."], ["\"No, I'm not.\"", "You're still doing it, sir."]]],
 	"fj_beams": [
-		["Are you finding everything all right, sir?", ["\"I'm waiting for my friends.\"", "It's nice to have friends who like a museum."], ["\"Everything but the vault.\"", "I'll walk you back to the map, sir."], ["\"I'M the guard.\"", "Then you're on my shift, sir. I'll show you where the kettle is."]],
+		["Are you finding everything all right, sir?", ["\"I'm waiting for my friends.\"", "It's nice to have friends who like a museum."], ["\"Everything but the vault.\"", "I'll walk you back to the map, sir."], ["\"I'M the guard.\"", "Then you're on my shift, sir. I'll show you where the coffee pot is."]],
 		["It's getting late, sir.", ["\"Five more minutes?\"", "That's all anybody ever wants. Go on."], ["\"Late for WHAT?\"", "Bed, mostly, sir."], ["\"Time isn't real.\"", "It is on my timecard, sir."]]],
 	"cu_sneak": [
 		["Sir. This is a closed set.", ["\"I'm the light stand.\"", "...Well, don't block the fire exit."], ["\"I'm TALENT.\"", "Talent's got a trailer, sir. And a towel."], ["\"It's open now.\"", "That's what's the matter with it, sir."]],
