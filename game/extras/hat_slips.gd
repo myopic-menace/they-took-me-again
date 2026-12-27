@@ -60,7 +60,7 @@ func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(66 + i * 254, 1
 
 
 func _draw() -> void:
-	frame(o.title, "" if done else "%s: pick     %s: that's whose it is" % [Controls.key("move"), Controls.key("use")])
+	frame(o.title, "" if done else "Whose head is it for?     %s: pick     %s: that one" % [Controls.key("move"), Controls.key("use")])
 	cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 	if done:
 		for i in had.size():

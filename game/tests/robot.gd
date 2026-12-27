@@ -25,6 +25,7 @@ var standing_in := {} # who's in what, and for how many frames
 var quits := false
 var detours := false
 var quit_at := {} # every moment he has quit at: once each, or two places in one step send him back and forth for good
+var where_on := false # --where
 var film := "" # folder for pictures
 var lines := 0
 var aim := ""
@@ -67,6 +68,7 @@ func _ready() -> void:
 			life = true
 			where = a.get_slice("=", 1).split(",") if "=" in a else PackedStringArray()
 			cases = true
+		if a == "--where": where_on = true
 		if a == "--clumsy": clumsy = true
 		if a == "--look": looking = true
 		if a == "--quits": quits = true
@@ -126,7 +128,7 @@ func _second(way: String) -> void:
 ## Something is on screen that a player would read. With --film, take its picture.
 func seen(what: String) -> void:
 	lines += 1
-	if film == "" or life_on or (what == "say" and lines % 5 != 2):
+	if film == "" or life_on or (what == "say" and lines % 5 != 2 and not where_on):
 		await get_tree().process_frame
 		return
 	await snap(what)
@@ -249,6 +251,29 @@ func count(words: String) -> void:
 	if pace:
 		spent[0] += words.length() * 0.06
 		spent[2] += 1
+
+
+## Who's talking, where they are, and what they're next to. --where writes it all down.
+func said(who: String, p: Person, words: String) -> void:
+	if not where_on or g.place == null: return
+	var c: String = g.story._doing + " " + g.story.case_id()
+	var line := "WHERE\t%s\t%s\t%.1f\t%s\t" % [c, g.place.key, G.hour, who]
+	if p == null: line += "-"
+	else:
+		line += "%.1f,%.1f %s %dm r%d by %s" % [p.position.x, p.position.z, p.pose, roundi(p.position.distance_to(g.norb.position)), g.place.room_of(p.position), ",".join(_by(p))]
+	print(line, "\t", words.replace("\n", " / "))
+
+
+## What's within reach of somebody, nearest first. A star is what they're turned to.
+func _by(p: Person) -> Array:
+	var l: Array = []
+	for id: String in g.place.things:
+		var q: Dictionary = g.place.things[id]
+		if q.get("person") == p: continue
+		var d: float = Vector2(q.at.x - p.position.x, q.at.z - p.position.z).length()
+		if d < 2.0: l.append([d, id + ("*" if p.facing().dot((q.at - p.position).normalized()) > 0.6 else "")])
+	l.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	return l.slice(0, 3).map(func(q: Array) -> String: return q[1])
 
 
 func fail(why: String) -> void:
