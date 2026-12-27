@@ -8,7 +8,7 @@ extends RefCounted
 ## const SNEAK := {"side": its SIDE id, "door": the door, "room": Rect2, "who", "from", "till" (hours), "points": where they walk, "speed", "reach",
 ##   "screens": [Rect2] furniture that's too tall to see over, "closet": [x, z, turn], "boards": [[x, z, turn], ...], "out": where he's put,
 ##   "ajar": true if somebody's left it open, "mutter": [what they say to themselves], "asks": [[what they ask, [the right answer, what they
-##   say to it], [another, ...], [another, ...]], ...], "back": [what they say at the door], "why": what his mother's told}
+##   say to it], [another, ...], [another, ...]], ...], "back": [what they say at the door], "why": what his mother's told, "home": who's gone home by then}
 
 const AWAY := 7.0
 const NEAR := 9.0 # from the door, when there's somebody in there
@@ -29,8 +29,24 @@ static func busy(who: String) -> bool: return _on != null and _on.SNEAK.who == w
 
 static func _due() -> GDScript:
 	if G.hero != "Norb" or G.special != "" or not AfterHours.on(): return null
-	for f: GDScript in _files(): if Sides.on(f.SNEAK.side) and WeeHours.between(f.SNEAK.from, f.SNEAK.till) and f.call("sneaky"): return f
-	return null
+	var l := _tonight()
+	if l.size() > 1 and Game.me != null and Game.me.norb != null and Game.me.place != null: # there can be two at once, across town from each other
+		var far := func(f: GDScript) -> float: return Game.me.norb.position.distance_to(Game.me.place.things[f.SNEAK.door].at) if Game.me.place.things.has(f.SNEAK.door) else INF
+		l.sort_custom(func(a: GDScript, b: GDScript) -> bool: return far.call(a) < far.call(b))
+	return null if l.is_empty() else l[0]
+
+
+static func _tonight() -> Array: return _files().filter(func(f: GDScript) -> bool: return Sides.on(f.SNEAK.side) and WeeHours.between(f.SNEAK.from, f.SNEAK.till) and f.call("sneaky"))
+
+
+## Whoever that place belongs to by day has gone home for it, whatever else they'd be doing at that hour.
+static func sent_home(who: String) -> bool:
+	if G.hero != "Norb" or G.special != "" or not AfterHours.on(): return false
+	return _tonight().any(func(f: GDScript) -> bool: return f.SNEAK.get("home", "") == who)
+
+
+## What he's come to look at can only be looked at while there's somebody in there who mustn't see him do it.
+static func tonight(side: String) -> bool: return not AfterHours.on() or _on != null and _on.SNEAK.side == side
 
 
 static func is_in(g: Game) -> bool: return _on != null and g.place == _in and g.norb != null and (_on.SNEAK.room as Rect2).has_point(Vector2(g.norb.position.x, g.norb.position.z))
@@ -85,6 +101,8 @@ static func _bring(_g: Game) -> void:
 	var q: Dictionary = _on.SNEAK
 	var w: Person = _in.folk.get(q.who)
 	if w != null and w.has_meta("sneak"): return
+	var by_day: Person = _in.folk.get(q.get("home", ""))
+	if by_day != null and not WeeHours.away(by_day): WeeHours.put_away(_in, q.home)
 	var at := _in.nearest_free(q.points[0])
 	if w == null: w = Walks.take(_in, q.who, at) if PassersBy.WHO.has(q.who) else _in.person(q.who, at.x, at.z)
 	else:

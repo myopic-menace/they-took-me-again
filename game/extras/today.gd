@@ -191,14 +191,12 @@ static func _been(p: String) -> bool: return p in ["pudding", "basement"] or G.d
 ## The neighbor's story that's got a next bit.
 static func _tale() -> String:
 	if G.chapter < 2 or Game.me == null: return ""
-	for k: String in Neighbors.TALES:
-		if not Neighbors.over(k) and Game.me.story.at_least(Neighbors.TALES[k].get("after", "wake")) and _been(Neighbors.where(k)) and G.seconds >= float(Neighbors.box().get("t_" + k, 0.0)): return k
-	return ""
+	return Neighbors.due()
 
 
 static func _teller() -> String:
 	var k := _tale()
-	return Neighbors.TALES[k].parts[Neighbors.at(k)][0] if k != "" else "Wanda"
+	return Neighbors.TALES[k].parts[Neighbors.at(k)][0] if k != "" else str(box().get("who", "Wanda"))
 
 
 static func _chair() -> Array:

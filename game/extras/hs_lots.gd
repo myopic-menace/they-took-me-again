@@ -95,6 +95,8 @@ static func lights(p: Place, h: float) -> void:
 		var shell: Variant = p.houses[q[0]].get("shell") if p.houses.has(q[0]) else null
 		var up: bool = not is_instance_valid(shell) or (shell as Node3D).visible # or it's out of the way of the one next door
 		var on := awake(q, h) if q[0] != p.inside_house and up else "" # with him in there, the wall they're on isn't up
+		var his := SdOwls.at_home(p, q[0]) if on != "" or SdOwls.out_with_bags() else ""
+		if his != "" and q[0] != p.inside_house and up: on = "" if his == "off" else "lamp"
 		q[1].visible = on == "lamp"
 		q[2].visible = on == "tv"
 
@@ -260,7 +262,7 @@ static func _murmur(g: Game, dt: float) -> void:
 	_hush -= dt
 	if _hush > 0.0: return
 	_hush = 2.0
-	if g.place.inside_house != "" or not g.guards.is_empty(): return
+	if g.place.inside_house != "" or not g.guards.is_empty() or SdOwls.out_with_bags(): return
 	for n: Node3D in g.place.get_meta("hs_fronts", []):
 		var k := "hs_k_" + str(n.get_meta("lot"))
 		if not g.place.things.has(k) or n.position.distance_to(g.norb.position) > 8.0: continue

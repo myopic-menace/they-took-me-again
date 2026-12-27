@@ -973,8 +973,8 @@ class Bottle extends Mini:
 		for i in 26: # it's on
 			var y := fposmod(i * 71.0 + t * 520.0, 330.0)
 			draw_line(a + Vector2(470 + (i * 37) % 230, 122 + y), a + Vector2(470 + (i * 37) % 230, 134 + y), Color(0.75, 0.9, 1.0, 0.3), 2)
-		for i in 3: middle(a + Vector2(171, 206 + i * 62), ["LATHER.", "RINSE.", "REPEAT."][i], 32, Color("c83a32") if i == 2 and (state == 2 or state == 4) else Color("4a6a74"), Kit.title)
-		middle(a + Vector2(171, 376), "time number %d" % (n + 1 + extra), 18, UI.DIM)
+		for i in 3: middle(a + Vector2(171, 206 + i * 62), ["LATHER.", "RINSE.", "REPEAT."][i], 32, Color("c83a32") if i == 2 and (state == 2 or state == 4) else Color("22343a"), Kit.title)
+		middle(a + Vector2(171, 376), "time number %d" % (n + 1 + extra), 18, Color("5a6a6a"))
 		var c := a + Vector2(585, 262)
 		for i in 4:
 			var d: Vector2 = [Vector2(-128, 0), Vector2(128, 0), Vector2(0, -98), Vector2(0, 98)][i]

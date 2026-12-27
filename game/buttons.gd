@@ -137,8 +137,14 @@ func _answer(e: InputEvent) -> void:
 		return
 	asking = false
 	said = "Done."
-	for l: Array in LIST:
-		if l[0] == moved: said = "Done. \"%s\" was there, so it's on %s now." % [l[1], Controls.called(moved, hand)]
+	if moved.is_empty(): return
+	var on := moved.map(func(a: String) -> String: return "\"%s\" is on %s" % [_name(a), Controls.called(a, hand)])
+	said = "Done. %s now." % ", and ".join(on)
+
+
+static func _name(a: String) -> String:
+	for l: Array in LIST: if l[0] == a: return l[1]
+	return "Walk"
 
 
 func _draw() -> void:

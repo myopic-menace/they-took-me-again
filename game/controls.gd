@@ -85,16 +85,30 @@ static func _clash(a: String, b: String) -> bool:
 
 
 ## Puts something on another button. Whatever was there gets the old one. Says what had to move, if anything did.
-static func put(a: String, hand: int, to: int) -> String:
+static func put(a: String, hand: int, to: int) -> Array[String]:
 	var was := button(a, hand)
-	var moved := ""
+	var moved: Array[String] = []
+	if to == was: return moved
 	for b: String in KEYS:
-		if b != a and _clash(a, b) and button(b, hand) == to:
+		if b == a or not _clash(a, b) or button(b, hand) != to: continue
+		if hand == 0 and was in ALWAYS.values(): _give(b, hand, _spare(b)) # that one's never given up, so it's no good to anybody else
+		else:
+			for c: String in KEYS: # and what shared the old one, and can't share it with this
+				if c != a and c != b and c not in moved and _clash(b, c) and button(c, hand) == was:
+					_give(c, hand, to)
+					moved.append(c)
 			_give(b, hand, was)
-			moved = b
+		moved.push_front(b)
 	_give(a, hand, to)
 	keep()
 	return moved
+
+
+## A key that nothing's on: one it answers to already, if it can be.
+static func _spare(a: String) -> int:
+	for k: int in KEYS[a] + [KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_N, KEY_O, KEY_U, KEY_V, KEY_X, KEY_Y, KEY_Z, KEY_Q, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]:
+		if k not in ALWAYS.values() and not KEYS.keys().any(func(b: String) -> bool: return button(b, 0) == k): return k
+	return KEYS[a][0]
 
 
 static func _give(a: String, hand: int, to: int) -> void:

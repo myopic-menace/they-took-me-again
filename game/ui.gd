@@ -954,6 +954,7 @@ var carding := false # there's a card up, so it's dark on purpose
 
 ## A few words on black, or under a painting.
 func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) -> void:
+	secs *= linger()
 	card_small.text = small
 	card_big.text = big
 	card.alignment = BoxContainer.ALIGNMENT_END if over_ else BoxContainer.ALIGNMENT_CENTER

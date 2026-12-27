@@ -104,11 +104,31 @@ static func ready(who: String) -> String:
 	var breath := G.seconds < float(box().get("breath", 0.0))
 	for id: String in TALES:
 		if over(id) or breath and not _warm(id) or where(id) != G.place or not Game.me.story.at_least(TALES[id].get("after", "wake")): continue
-		if at(id) == 0 and [NeighborsCrossed.TALES, NeighborsKept.TALES, NeighborsSilly.TALES, NeighborsBarrow.TALES].any(func(l: Dictionary) -> bool: return l.has(id) and l.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k))): continue # each of these three go one at a time
-		if id == "barrow" and at(id) == 0 and not NeighborsBarrow.can(): continue
-		if at(id) == 0 and AFTER.has(id) and not over(AFTER[id]): continue
+		if not _open(id): continue
 		if TALES[id].parts[at(id)][0] == who and G.seconds >= float(box().get("t_" + id, 0.0)): return id
 	return ""
+
+
+## Whether it's this one's turn: some of them only start when another one's over.
+static func _open(id: String) -> bool:
+	if at(id) > 0: return true
+	if [NeighborsCrossed.TALES, NeighborsKept.TALES, NeighborsSilly.TALES, NeighborsBarrow.TALES].any(func(l: Dictionary) -> bool: return l.has(id) and l.keys().any(func(k: String) -> bool: return at(k) > 0 and not over(k))): return false # each of these three go one at a time
+	if id == "barrow" and not NeighborsBarrow.can(): return false
+	return not AFTER.has(id) or over(AFTER[id])
+
+
+## The first one with a bit he could go and hear now, and "" if there isn't one.
+static func due() -> String:
+	var breath := G.seconds < float(box().get("breath", 0.0))
+	for id: String in TALES:
+		if over(id) or breath and not _warm(id) or not Game.me.story.at_least(TALES[id].get("after", "wake")) or not _open(id): continue
+		if Today._been(where(id)) and G.seconds >= float(box().get("t_" + id, 0.0)): return id
+	return ""
+
+
+## Somebody he might only know by where they work.
+static func _whom(who: String) -> String:
+	return who + {"Loretta": ", at the dentist's,", "Odessa": ", at the post office,", "Otto": ", at the bakery,", "Flo": ", at the ice cream place,"}.get(who, "")
 
 
 ## Two of them have a marker at a time. The others have something to say too, to anybody who says hello.
@@ -155,7 +175,8 @@ static func hello(s: Story, who: String) -> bool:
 		G.cred += 3
 		Sound.play("win")
 		g.ui.toast("The end: " + t.title, {"dog": "He's in the basement, by the couch. He hasn't moved.", "soup": "There's a new sign outside the diner. It's in my handwriting.", "hedge": "There's a gate in the hedge. It isn't level.", "ticket": "There are two chairs by the pumps. One's reserved.", "overdue": "Story time, Saturdays at ten. My HAT's on the sign."}.get(id, t.get("end", "")), UI.AMBER)
-	elif t.has("slow"): g.ui.toast(t.title, "%s might know more." % t.parts[n + 1][0] if _warm(id) else "That's all for now. Give it a while, and then see %s." % t.parts[n + 1][0], UI.AMBER)
+	elif t.has("slow"): g.ui.toast(t.title, "%s might know more." % _whom(t.parts[n + 1][0]) if _warm(id) else "That's all for now. Give it a while, and then see %s." % _whom(t.parts[n + 1][0]).trim_suffix(","), UI.AMBER)
+	elif t.parts[n + 1][0] != who: g.ui.toast(t.title, "There's more to this. Give it a while, and then see %s." % _whom(t.parts[n + 1][0]).trim_suffix(","), UI.AMBER)
 	elif n == 0: g.ui.toast(t.title, "There's more to this. It'll keep. Say hello again in a while.", UI.AMBER)
 	else: Sound.play("clue", -8.0)
 	people(g.place)
