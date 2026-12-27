@@ -52,7 +52,7 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if raced(): return {"hint": "They went off behind the bleachers, at the scoreboard end. And I don't think there's TWO of them.", "at": "@" + JOG}
+	if raced(): return {"hint": "They went off along the bleachers, to the scoreboard end. And I don't think there's TWO of them.", "at": "@" + JOG}
 	if pal() != "": return {"hint": "The Ankle Derby's at the high school field, on the far side of the school. %s is coming with me." % pal(), "at": "sd_pr_line"}
 	var l := PALS.keys().filter(func(k: String) -> bool: return Game.me.place.key == "pudding" and Game.me.place.folk.has(k))
 	return {"hint": "It's pairs only. I need somebody to be tied to: Regular Steve, Mrs. Hendershot or Brad. They're all on Maple Street, most days. I only need one.", "at": "@" + (l[0] if not l.is_empty() else "Mrs. Hendershot")}
@@ -206,7 +206,7 @@ static func _race(g: Game) -> void:
 	g.face(g.norb, w)
 	g.face(w, g.norb)
 	await g.talk(PALS[pal()].saw)
-	await g.talk([["Norb", "..."], ["Norb", "That isn't a pair. That's ONE man, and he's brought somebody who isn't."], ["Norb", "They went behind the bleachers. By the scoreboard."]])
+	await g.talk([["Norb", "..."], ["Norb", "That isn't a pair. That's ONE man, and he's brought somebody who isn't."], ["Norb", "They went off along the bleachers. By the scoreboard."]])
 	Pals.home(p, DEL)
 	Crane._trail = PackedVector3Array([w.position, g.norb.position])
 	g.cam_back()
@@ -294,7 +294,9 @@ static func _caught(g: Game) -> void:
 ## The two of them, side by side, at his speed.
 static func _side(g: Game, j: Person, x: float) -> void:
 	var p := g.place
-	g.cam(on_field(p, x - 2.0, 1.2) + Vector3(0, 0.3, 0), 7.0)
+	g.cam(on_field(p, x - 1.2, 1.8) + Vector3(0, 0.3, 0), 7.0)
+	g.norb.position = p.nearest_free(on_field(p, x - 3.0, 1.0))
+	j.position = p.nearest_free(on_field(p, x - 3.0, 1.75))
 	g.walk(g.norb, p.nearest_free(on_field(p, x, 1.0)), 1.5)
 	g.walk(j, p.nearest_free(on_field(p, x, 1.75)), 1.5)
 
@@ -417,12 +419,12 @@ class Ankle extends Turns.Desk:
 		var shake := sin(trip * 30.0) * 0.16 * clampf(trip, 0.0, 1.0)
 		var walks := 0.0 if trip > 0.0 or clock < 0.0 else 2.0
 		var up := 10.0 * clampf(1.0 - absf(stomp - 0.12) / 0.12, 0.0, 1.0)
-		Dolls.draw(self, o.who, foot + Vector2(-34, -10 - up), 1.12, {"face": 1.0, "walk": walks, "tip": shake, "slot": 2, "clip": r, "talk": stomp < 0.4 and call_ != ""})
-		Dolls.draw(self, "Norb", foot + Vector2(34, 4 - up), 1.12, {"face": 1.0, "walk": walks, "tip": -shake, "clip": r, "pose": "panic"} if trip > 0.0 else {"face": 1.0, "walk": walks, "clip": r})
+		Dolls.draw(self, o.who, foot + Vector2(-38, -10 - up), 1.4, {"face": 1.0, "walk": walks, "tip": shake, "slot": 2, "clip": r, "talk": stomp < 0.4 and call_ != ""})
+		Dolls.draw(self, "Norb", foot + Vector2(38, 4 - up), 1.4, {"face": 1.0, "walk": walks, "tip": -shake, "clip": r, "pose": "panic"} if trip > 0.0 else {"face": 1.0, "walk": walks, "clip": r})
 		draw_line(foot + Vector2(-16, -14 - up), foot + Vector2(18, -10 - up), Color("c83028"), 6) # the rope
 		draw_line(foot + Vector2(0, -12 - up), foot + Vector2(-6, 2 - up), Color("c83028"), 4)
 		if call_ != "" and stomp < 0.55 and trip <= 0.0:
-			var b := Rect2(foot + Vector2(-190, -236), Vector2(190, 44))
+			var b := Rect2(foot + Vector2(-230, -262), Vector2(190, 44))
 			paper(b, Color("fbf8ee"))
 			block(b.grow(-6), call_, 21, INK, Kit.hand, true)
 		for i in MANY: draw_circle(area.position + Vector2(40 + i * 18, 76), 6, UI.GREEN if hit[i] == 1 else RED if hit[i] == -1 else Color(0, 0, 0, 0.35))
@@ -493,7 +495,7 @@ static func robot(g: Game) -> void:
 		for i in 3: tick(g, 0.1)
 		if p.folk[who].position.distance_to(g.norb.position) > 6.0: bad.call("%s isn't with him" % who)
 		await s.use("sd_pr_line")
-		if not raced() or not p.folk.has(JOG) or p.folk.has(COAT): bad.call("there's nobody behind the bleachers")
+		if not raced() or not p.folk.has(JOG) or p.folk.has(COAT): bad.call("there's nobody by the bleachers")
 		Sides.nip(g, p.folk[JOG].position + Vector3(0, 0, 1.6))
 		await s.use("@" + JOG)
 		if not over() or p.folk.has(JOG) or p.folk.has(COAT) or p.folk[who].has_meta("pal"): bad.call("it isn't over, with %s" % who)
