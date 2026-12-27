@@ -241,6 +241,7 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 		_hush = randf_range(16.0, 34.0)
 		w.said = 70.0
 		var hat := YouWore.passing()
+		if hat == "" and randf() < 0.5: hat = Pointed.word(g) # something odd, a street or two over
 		g.bark(hat if hat != "" else Fresh.of(PassersBy.PASSING[w.who]), q)
 	if near < 1.9 and w.met <= 0.0 and not w.cross: # a moment, in case he wants something
 		w.met = 22.0

@@ -206,6 +206,7 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("hs_y_"):
 		var t: Dictionary = s.g.place.things.get(id, {})
 		if not t.has("yard"): return false
+		if WayHome.closer(s.g, id): return true
 		var n := int(t.get("seen", 0))
 		t.seen = n + 1
 		s.g.bark(HsAgain.yard(id.trim_prefix("hs_y_"), t.yard, n))

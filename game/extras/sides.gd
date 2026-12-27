@@ -186,6 +186,7 @@ static func heard() -> Array: return waiting().filter(func(k: String) -> bool: r
 ## What whoever's going by has to say about something he's finished, if they haven't said it yet.
 static func echo(who: String) -> String:
 	var news := word()
+	if news == "": news = Pointed.word(Game.me)
 	if news != "": return news
 	var said: Array = box().get("echo", [])
 	for id: String in ECHO:
