@@ -156,6 +156,7 @@ static func _fall(s: Story) -> void:
 static func robot(g: Game) -> void:
 	await g.go("mall", "bus")
 	if g.place.folk.has("Dad") or not g.place.folk.has(LINE): push_error("ROBOT FAILED: anybody can see who's in the line")
+	else: g.norb.position = g.place.nearest_free(g.place.folk[LINE].position + Vector3(0.9, 0, 0.9))
 	await hello(g.story, LINE)
 	if not box().has("met") or await hello(g.story, LINE): push_error("ROBOT FAILED: he says it twice, or never")
 	G.cases["solder"] = 3

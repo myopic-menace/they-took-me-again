@@ -11,13 +11,13 @@ const NOTICE := 5.6 # and from how far they'd see him coming, if he isn't trying
 const LIST := [
 	{"id": "ears_cards", "who": ["Mail Carrier", "Retired Crossing Guard"], "find": "cards", "say": [[0, "I don't read the postcards."], [1, "Of course not, hon."], [0, "But if I did."], [1, "If you did."], [0, "Somebody named Frank is having a wonderful time in Toledo."],
 		[1, "Good for Frank."], [0, "He mails them from the corner of Maple. To himself."], [1, "...What do you do with them?"], [0, "I put a stamp on. He keeps forgetting the stamp."], [0, "The ones with no address, I keep in a can. By the bus stop."]]},
-	{"id": "ears_pens", "who": ["Woman With A Petition", "Substitute Teacher"], "find": "pens", "say": [[1, "What's it a petition FOR?"], [0, "I can't say till you've signed."], [1, "What if I'm against it?"], [0, "Then you've signed it."], [1, "How many have you got?"],
+	{"id": "ears_pens", "who": ["Woman With A Petition", "Substitute Teacher"], "find": "pens", "say": [[1, "What's it a petition for?"], [0, "I can't say till you've signed."], [1, "What if I'm against it?"], [0, "Then you've signed it."], [1, "How many have you got?"],
 		[0, "Three hundred and six. One's a dog."], [1, "And what does it say?"], [0, "That there are too many petitions."], [1, "...Give me the pen."], [0, "Take a spare. There's a can of them outside the library."]]},
 	{"id": "ears_fork", "who": ["Piano Tuner", "Grandpa With A Thermos"], "find": "fork", "say": [[0, "I've been tuning the church organ flat."], [1, "By accident?"], [0, "A hair a year. Since 1991."], [1, "What for?"], [0, "The choir's been going flat a hair a year. They think they're perfect."],
 		[1, "What if somebody brings a flute?"], [0, "I've got a man watching the flute."], [1, "...Who?"], [0, "He plays the flute."], [0, "The true note's in a can, by the diner. If I'm ever hit by a bus."]]},
 ]
 const POTATO := [[0, "...and THAT'S how you store potatoes."], [1, "Dark and dry. Yes."], [0, "Potatoes. Potatoes, potatoes."], [1, "I do like a potato."], [0, "Is he still there?"], [1, "He's still there. Potatoes."]]
-const HINT := ["Two people, whispering. If I walk up, they'll stop. If I tiptoe...", "They stopped. They were whispering, and they stopped. I need softer FEET.", "They've started up again. On my toes, this time."]
+const HINT := ["Two people, whispering. If I walk up, they'll stop. If I tiptoe...", "They stopped. They were whispering, and they stopped. I need softer feet.", "They've started up again. On my toes, this time."]
 
 static var _on := {} # {"q", "p": [people], "place", "i", "wait", "hush", "pot", "told"}
 static var _look := 20.0

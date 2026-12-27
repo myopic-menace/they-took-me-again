@@ -23,7 +23,7 @@ const LIST := [
 			["Part of the problem", "It makes you part of it. That's what the penny people would say. Word for word."], ["A rounding error", "In my chart you're a rounding error. It's a technical term. It's page nine."]]],
 		["Woman On Skates", "Is there a part for me? I can't stop!", [["You're the penny", "You're the penny! Go around the back! There. Everybody saw her leave. Who saw where she went?"], ["Please stand still", "Could you stand still, please? I'll wait. ...I'll wait on this side as well."],
 			["There's a handout", "There's a handout. It's got a diagram of somebody standing still."]]],
-		["Kid In A Cape", "Where does it GO?", [["I don't know. Yet", "I don't know. I've got nineteen notebooks, and I don't know. If you find one, look at the date, and call me."], ["Switzerland", "Switzerland. I can't prove it. I can't spell it, either."],
+		["Kid In A Cape", "Where does it go?", [["I don't know. Yet", "I don't know. I've got nineteen notebooks, and I don't know. If you find one, look at the date, and call me."], ["Switzerland", "Switzerland. I can't prove it. I can't spell it, either."],
 			["Ask me when you're older", "I'll tell you when you're thirty four. It doesn't help, but I'll tell you."]]]]},
 	{"id": "talk_all", "at": 8, "n": 18, "name": "EVERYTHING, BRIEFLY", "pay": 14, "end": ["Kid In A Cape", "What are we looking at?"], "last": "Good question. Keep looking.", "asks": [
 		["Retired Pilot", "Thirty one years up there, son. I never saw one.", [["What DID you see?", "What did you see, then? ...A barn. In the wrong place. Write that down, everybody. A barn."], ["You weren't looking", "Then you weren't looking. I've got slides of you not looking."],

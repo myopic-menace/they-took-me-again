@@ -34,7 +34,7 @@ static func next() -> Dictionary: # the first he hasn't won, and after that whic
 static func chat(s: Story, who: String) -> Array:
 	if who != HIM or s.g.place.key != "pudding" or on() or not Knacks.shown(s): return []
 	var q := next()
-	if q.is_empty(): return [["Race him" + Knacks.how("cardio", 2), func() -> void: s.g.bark("He said, \"To where?\" I looked at the corner, and my knees said no. Out LOUD.")]]
+	if q.is_empty(): return [["Race him" + Knacks.how("cardio", 2), func() -> void: s.g.bark("He said, \"To where?\" I looked at the corner, and my knees said no. Out loud.")]]
 	return [["Race him to %s" % q.where, func() -> void: await start(s, q)]]
 
 
@@ -47,7 +47,7 @@ static func start(s: Story, q: Dictionary) -> void:
 	await g.talk([["Norb", "From the square, to %s. On foot." % q.where], [HIM, "You're ON! I mean, I was going that way! I'm always going that way!"]])
 	await g.ui.fade(1.0, 0.35)
 	var to: Vector3 = p.nearest_free(p.spots[q.to] + Vector3(0, 0, 1.0))
-	if not p.things.has("kn_tape"): p.put("kn_tape", to.x, to.z, 0, {}, Places.u("kn_tape", "The finish", "It says FINISH. It's a really good word.", {"free": true, "reach": 0.9}))
+	if not p.things.has("kn_tape"): p.put("kn_tape", to.x, to.z, 0, {}, Places.u("kn_tape", "The finish", "It says finish. It's a really good word.", {"free": true, "reach": 0.9}))
 	var from: Vector3 = p.nearest_free(p.spots[FROM])
 	g.norb.position = from
 	var him := KnFolk.bring(p, HIM, p.nearest_free(from + Vector3(1.0, 0, 0.6)))

@@ -187,6 +187,7 @@ static func hello(s: Story, who: String) -> bool:
 
 
 static func robot(g: Game) -> void:
+	Blocking.anywhere = true # everybody's lines, one after another, from wherever he is
 	var was: Dictionary = g.story.now
 	for q: Array in DURING:
 		for id: String in q[0]:

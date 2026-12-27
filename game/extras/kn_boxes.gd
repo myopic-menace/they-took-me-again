@@ -10,11 +10,11 @@ const PLACES := {KEY: {"door": "in", "out": "kn_b_out", "zoom": 11.0, "clock": "
 const CARD := Color("a9824f")
 const FOUND := [["Norb", "It's them. It's the little tables."], ["Norb", "\"TABLE, MINIATURE. HOLDS THE LID UP.\" Forty to a tray. Nine trays."], ["Norb", "I've taken these out of the pizza my whole life. I've set them for dinner. I thought they were a gift."],
 	["Norb", "..."], ["Norb", "Who makes a table that small, and doesn't make a chair?"], [null, "creak"], ["Norb", "There's somebody behind that door."]]
-const HERS := [[HER, "Shut the door. There's a draft, and I've got varnish out."], ["Norb", "You're the statue. From the sidewalk."], [HER, "Days, I'm a statue. Nights and lunch hours, I'm here."], ["Norb", "You're making CHAIRS."],
+const HERS := [[HER, "Shut the door. There's a draft, and I've got varnish out."], ["Norb", "You're the statue. From the sidewalk."], [HER, "Days, I'm a statue. Nights and lunch hours, I'm here."], ["Norb", "You're making chairs."],
 	[HER, "I stand still for nine hours a day. What do you think I think about?"], ["Norb", "Do they know? Out front?"], [HER, "The man with the clipboard counted me in the spring. I'm down as a fixture."],
 	["Norb", "Where do they go?"], [HER, "One in every thousand boxes. Next to the table."], ["Norb", "Why only one?"], [HER, "Two's furniture. One's an invitation."], [HER, "Here. You came in by the window. You've earned a seat."]]
 const AFTER := [[HER, "Watch the varnish."], [HER, "Did you put it by the table?"], [HER, "I held still for a pigeon today. It was mutual."], [HER, "Oak, for the big orders. For you I used maple."]]
-const SEEN := [[[HIM, "Four thousand and six. Four thousand and... who are you?"], ["Norb", "...Four thousand and seven?"], [HIM, "Ha. Very good. Out."]], [[HIM, "One thousand and one. One thousand and... oh, come ON."], ["Norb", "You were doing really well."]],
+const SEEN := [[[HIM, "Four thousand and six. Four thousand and... who are you?"], ["Norb", "...Four thousand and seven?"], [HIM, "Ha. Very good. Out."]], [[HIM, "One thousand and one. One thousand and... oh, come on."], ["Norb", "You were doing really well."]],
 	[[HIM, "I had it. I had the whole north wall."], ["Norb", "I could help you count."], [HIM, "You could help me by being a box."]]]
 const LOOKS := {}
 
