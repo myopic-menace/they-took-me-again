@@ -1140,11 +1140,23 @@ static func arrowed() -> bool:
 
 
 func _draw_arrow() -> void:
-	if talk.visible or over.get_child_count() > 0 or not arrowed():
-		return
+	if talk.visible or over.get_child_count() > 0: return
+	_draw_shots()
+	if not arrowed(): return
 	if second: # one arrow, and it's for what he picked
 		if target_case != null: _point(target_case, GREEN)
 	elif target != null and goal_box.visible: _point(target, GREEN)
+
+
+## A camera over whatever a mission wants a photograph of. Once he's close enough, the button's there instead.
+func _draw_shots() -> void:
+	var g := Game.me
+	if g == null or g.place == null or g.norb == null or g.tied(): return
+	for q: Array in Aim.wanted(g.story):
+		if q[0] == g.aim: continue
+		var at := stage.to_screen(g.place.things[q[0]].at + Vector3(0, 1.8, 0)) - Vector2(0, 50)
+		if [goal_box, case_box].any(func(b: Control) -> bool: return b.visible and b.get_rect().grow(18.0).has_point(at)): continue
+		if Rect2(Vector2.ZERO, size).grow(-24.0).has_point(at): Aim.sign_(_arrow, at, GREEN)
 
 
 func _point(at: Vector3, col: Color) -> void:

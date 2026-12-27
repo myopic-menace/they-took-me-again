@@ -56,6 +56,14 @@ static func so_far() -> String:
 	return "he's got $%d" % cash() if w.is_empty() or cash() >= int(w[1]) else "$%d of $%d for %s" % [cash(), int(w[1]), w[0]]
 
 
+## For the robot players: he's got this much, whatever he had.
+static func at_least(n: int) -> void: Extras.box("purse")["cash"] = maxi(cash(), n)
+
+
+## What goes after a price that he hasn't got: how much more it takes. Nothing, if he has.
+static func short(n: int) -> String: return "" if cash() >= n else ", $%d more to go" % (n - cash())
+
+
 ## True if he had it. Then it's gone. If he hadn't, and it's got a name, that's what he's saving up for.
 static func spend(n: int, what := "") -> bool:
 	if n > cash():
@@ -96,7 +104,7 @@ const LATE := 60 # the most he's sent for the ones he closed before it paid for 
 
 ## What closing a case is worth in dollars. Most of them are near home, so the walk on its own came to nothing.
 static func fee(g: Game, c: Dictionary, clean: bool) -> int:
-	return CASE * (1 if Cases.part(c.id) == 1 else 2) + (Clean.worth(c) if clean else 0) + fare(g, c.stops + [c])
+	return Gear.fee() + CASE * (1 if Cases.part(c.id) == 1 else 2) + (Clean.worth(c) if clean else 0) + fare(g, c.stops + [c])
 
 
 ## What he's owed for the ones he'd closed before any of them paid, not counting this one. It's only ever sent once.

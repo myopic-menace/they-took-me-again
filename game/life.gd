@@ -410,7 +410,7 @@ func tick(dt: float) -> void:
 			if is_instance_valid(c.p):
 				_walk(c, dt, me)
 				c.last = c.p.position
-		if Traffic.on(place): Traffic.tick(g, dt)
+		if Traffic.on(place): Traffic.run(g, dt)
 		else:
 			for c: Dictionary in cars: _drive(c, dt, me)
 		for b: Dictionary in beasts:

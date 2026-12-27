@@ -97,7 +97,7 @@ static func _stop(g: Game) -> void:
 	_wait = 150.0 # and then it comes around again
 
 
-## Called by Traffic.tick, so that it doesn't freeze while he's talking.
+## Called by Traffic.run, so that it doesn't freeze while he's talking.
 static func step(g: Game, dt: float) -> void:
 	if _on.is_empty(): return
 	if not is_instance_valid(_on.p) or _on.p != g.place or _on.floats.any(func(c: Dictionary) -> bool: return not is_instance_valid(c.n)): # he's been out of town: life.fill() has had the floats
@@ -274,7 +274,7 @@ static func robot(g: Game) -> void:
 		var ran := 0.0
 		var least := 99.0
 		for i in 30 * 170:
-			Traffic.tick(g, 1.0 / 30.0)
+			Traffic.run(g, 1.0 / 30.0)
 			tick(g, 1.0 / 30.0)
 			if i % 30 == 0: await g.get_tree().process_frame
 			if _on.is_empty():
