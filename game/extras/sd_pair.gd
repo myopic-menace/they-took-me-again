@@ -139,7 +139,7 @@ static func first(s: Story, id: String) -> bool:
 		await g.talk({"Regular Steve": [["Norb", "Do you know the way?"], ["Regular Steve", "I AM FOLLOWING YOUR HAT."]], "Mrs. Hendershot": [["Norb", "Is this too fast?"], ["Mrs. Hendershot", "Is this FAST, dear?"]], "Brad": [["Brad", "What's our name, bro?"], ["Norb", "We don't need a name."], ["Brad", "WE DON'T NEED A NAME! That's SICK!"]]}[who])
 		return true
 	g.lock()
-	await g.talk(PALS[who].ask)
+	await g.talk(PALS[who].ask + ([["Norb", "You've been practicing. At five in the morning. With my mother."], [who, "That's practice, dear. I'd like to see what it's like to finish."]] if who == "Mrs. Hendershot" and RightTime.closed("threefeet") else []))
 	var i := await g.ask(["Take %s to the race" % who, "Ask somebody else"])
 	g.hush()
 	if i == 0:

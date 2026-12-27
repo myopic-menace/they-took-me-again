@@ -59,7 +59,7 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if down(LAST): return {"hint": "That's all six. Tell Gunnar. And ask who's been paying for the one with no name on it.", "at": "sh_fl_door"}
+	if down(LAST): return {"hint": "That's all six. Tell Gunnar. And ask who's been paying for the one with no name on it.", "at": "@Gunnar"}
 	if many("put") == 5 and swaps() < 4:
 		return [{"hint": "That's five. There's one bunch left, and one stone left. Easy."}, {"hint": "Harold's got the DAISIES, and Doris has got the poppies. I didn't do that. Put them back the right way around."},
 			{"hint": "Back how they were. Now for the last one."}, {"hint": "They've been swapped again. I was four steps away. There's somebody here. Get behind the angel, and wait.", "at": "pk_angel"}][swaps()]

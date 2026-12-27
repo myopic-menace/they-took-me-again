@@ -20,7 +20,8 @@ static func early(g: Game, stop: Dictionary) -> bool: return stop.has("hours") a
 ## The end of the line in the corner: what it's waiting for, as long as it is.
 static func note(g: Game, stop: Dictionary) -> String:
 	if g.place == null or not early(g, stop): return ""
-	return " It's too early. I can wait there." if stop.has("hours") else " It's too dry. I can wait there."
+	if not stop.has("hours"): return " It's too dry. I can wait there."
+	return " It's too early. I can wait there." if G.hour < stop.hours[0] else " It's too late today. I can wait there till %s." % ("morning" if fposmod(stop.wait, 24.0) < 12.0 else "tomorrow")
 
 
 static func clock(h: float) -> String:

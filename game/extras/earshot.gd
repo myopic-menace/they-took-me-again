@@ -24,6 +24,8 @@ const KINDS := {
 	"sv_press": ["press", 9.0, -10.0, 1.0], "stamper": ["press", 9.0, -9.0, 0.8], "mixer": ["press", 7.0, -13.0, 1.3], "pumps": ["press", 7.0, -12.0, 0.65], "tenderbelt": ["boiler", 8.0, -11.0, 1.6], "gasmachine": ["press", 9.0, -10.0, 0.7],
 	"batterfall": ["rain", 12.0, -11.0, 0.7], "projector": ["projector", 8.0, -9.0, 1.0], "up_screen": ["projector", 11.0, -15.0, 0.9], "hearth": ["hearth", 9.0, -9.0, 1.0], "sh_cages": ["cages", 9.0, -10.0, 1.0], "fishtank": ["bubbles", 6.0, -10.0, 1.1],
 }
+## What stops when the power's out.
+const PLUGGED := ["mains", "telly", "bleeps", "wash", "bubbles", "boiler", "press", "projector", "popping", "steam"]
 ## A works can be heard from the street, while they're at it.
 const WORKS := {"factory": 0.62, "factory2": 0.75}
 const FACTS := ["Every power line in America hums the same note. It's between a B flat and a B. So who's HOLDING it there?"]
@@ -87,7 +89,9 @@ static func hear(p: Place, me: Vector3, hour: float, cars: Array, say: Callable)
 		_room = r
 		_now = _here.filter(func(q: Array) -> bool: return not q[4] or _stands(p, q) == r)
 	var best := {} # the nearest one, of each sound
+	var out := BigDay.dark(p)
 	for q: Array in _now:
+		if out and q[0] in PLUGGED: continue
 		if q[6] == "falls" and (hour > 21.0 or hour < 5.5): continue # they turn it off at night
 		var k := near(me, q[5], q[1])
 		if k <= 0.0 or k <= float(best.get(q[0], [0.0])[0]) or (not p.things.has(q[6]) if q[7] == null else not is_instance_valid(q[7])): continue
@@ -171,6 +175,13 @@ static func robot(g: Game) -> void:
 			heard.clear()
 			hear(p, q[5] + (q[7] as Node3D).basis.z.normalized() * 0.3, 12.0, [], say)
 			if not heard.has(q[0]): push_error("ROBOT FAILED: he can't hear the %s at %s" % [q[6], q[5]])
+	BigDay.force = "dark"
+	heard.clear()
+	var town := g.get_place("pudding")
+	_make_out(town)
+	for q: Array in _here: hear(town, q[5], 21.0, [], say)
+	if PLUGGED.any(func(n: String) -> bool: return heard.has(n)): push_error("ROBOT FAILED: something's still humming in the dark: %s" % [heard.keys()])
+	BigDay.force = ""
 	var nothing: Vector3 = Kit.prop("there's no such thing").get_meta("size")
 	for kind: String in KINDS:
 		if Kit.prop(kind).get_meta("size") == nothing: push_error("ROBOT FAILED: there's no such thing as a " + kind)

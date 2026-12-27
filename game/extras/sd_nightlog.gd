@@ -22,6 +22,12 @@ const THREE := {
 	"kiran": {"who": "Kiran", "where": "\"Kiran. Circuit Barn, just east of the square. He's got his head on the counter, dear, but he's in.\"", "found": "Kiran's \"on nights\". The shop's shut at night. He yawned four times, and she's got all four written down.",
 		"talk": [["Norb", "You look terrible."], ["Kiran", "I'm on nights, man."], ["Norb", "The shop's SHUT at night."], ["Kiran", "...Right. Yeah. So I'm on, like, regular nights. In a bed."], [IDA, "That's four yawns."], ["Kiran", "Are you writing down my yawns?"], [IDA, "Five."]]}}
 
+## On the way out again.
+const AFTER := {
+	"dot": [[IDA, "She's hiding something, dear. She blinked twice."], ["Norb", "What's she hiding?"], [IDA, "I only write it down. The meaning's YOUR end."]],
+	"wanda": [[IDA, "She took that salt very personally."], ["Norb", "It wasn't even HER pie."], [IDA, "That's what I've put, dear. With a question mark."]],
+	"kiran": [[IDA, "He's a very poor liar."], ["Norb", "What's he lying about?"], [IDA, "I couldn't say. But I've underlined it."]]}
+
 ## What she's got to say on the way. She's been watching this street since before he was born.
 const ALONG := [[[IDA, "That curtain's new."], ["Norb", "It's a blind."], [IDA, "That's what they'd LIKE you to think, dear."], ["Norb", "...I've never felt so understood."]],
 	[["Norb", "How do you know where everybody IS?"], [IDA, "I look, dear. And then I write it down."], ["Norb", "That's my whole method."], [IDA, "You skip the second part."]],
@@ -57,7 +63,7 @@ static func got() -> Array:
 	var l: Array = ["Five lines, from the middle of the night. She goes to bed at midnight. It isn't the watching that bothers her, it's the spelling."]
 	for k: String in THREE: if has(k): l.append(THREE[k].found)
 	if has("read"): l.append("Kiran, Regular Steve, Dot, Gus and Wanda. An hour each. It's not a secret society. It's a ROTA.")
-	if over(): l.append("In the spring she fell asleep at her desk, and there was a hole in the log from midnight till six. So they filled it in. Badly.")
+	if over(): l.append("In the spring she fell asleep at her desk, and there was a hole in the log from midnight till five. So they filled it in. Badly.")
 	return l
 
 
@@ -117,7 +123,7 @@ static func first(s: Story, id: String) -> bool:
 		await g.talk(THREE[k].talk)
 		sub()[k] = true
 		if many() == 3: await g.talk([[IDA, "They've ALL been up. I don't know what's gotten into this town, dear. They're none of them getting any sleep."], ["Norb", "(She's got every bit of it written down. And she can't SEE it.)"], ["Norb", "I'd like another look at that clipboard."]])
-		else: await g.talk([[IDA, "He's a very poor liar." if k == "kiran" else "She's hiding something, dear. She blinked twice."], ["Norb", "What's she hiding?" if k != "kiran" else "What's he lying about?"], [IDA, "I only write it down. The meaning's YOUR end."]])
+		else: await g.talk(AFTER[k])
 		g.loose()
 		Sides.found(g, SIDE.id, THREE[k].found)
 		return true
@@ -135,7 +141,7 @@ static func _start(g: Game) -> void:
 	await g.walk(h, p.nearest_free(g.norb.position + Vector3(-1.2, 0, 0.5)), 2.2)
 	g.face(h, g.norb)
 	g.face(g.norb, h)
-	await g.talk([["Norb", "You're watching my TRASH now?"], [IDA, "I didn't write that, dear."], ["Norb", "It's your log."], [IDA, "I'm in bed by midnight, and I'm up at six. And there's a line in it for every hour in between."],
+	await g.talk([["Norb", "You're watching my TRASH now?"], [IDA, "I didn't write that, dear."], ["Norb", "It's your log."], [IDA, "I'm in bed by midnight, and I'm up at five. And there's a line in it for every hour in between."],
 		["Norb", "Somebody's in your yard. At night. With a pencil."], [IDA, "I don't mind the yard. It's the spelling."], ["Norb", "Why don't you stay up, and catch them?"], [IDA, "I'd miss the morning."],
 		[IDA, "So you'll ask the questions, and I'll come along. I know where everybody is."], ["Norb", "Everybody? Right NOW?"], [IDA, "Most of them have been there since breakfast."]])
 	g.loose()
@@ -198,7 +204,7 @@ static func _night(g: Game) -> void:
 	await g.walk(crew.Kiran, p.nearest_free(clip + Vector3(-0.6, 0, 3.0)), 3.6)
 	for w: String in crew: g.face(crew[w], h)
 	g.walk(g.norb, p.nearest_free(clip + Vector3(3.6, 0, 2.8)), 2.4)
-	await g.talk([["Kiran", "Dude, I heard shouting. Is it... oh. Hey, Mrs. H."], [IDA, "Who'd like to explain this to me?"], ["Wanda", "You fell asleep at your desk, hon. In the spring. There wasn't a word in it, midnight to six, and you were beside yourself."], [IDA, "I'd missed a cat."],
+	await g.talk([["Kiran", "Dude, I heard shouting. Is it... oh. Hey, Mrs. H."], [IDA, "Who'd like to explain this to me?"], ["Wanda", "You fell asleep at your desk, hon. In the spring. There wasn't a word in it, midnight to five, and you were beside yourself."], [IDA, "I'd missed a cat."],
 		["Wanda", "So we split it up. It's only an hour each."], ["Regular Steve", "I CHOSE ONE O'CLOCK. IT HAS ONLY ONE IN IT."]])
 	h.act = "read"
 	await g.talk([[IDA, "\"Car passed.\" Which way?"], ["Regular Steve", "FORWARD."], [IDA, "\"So much nothing.\" How much, Kiran?"], ["Kiran", "Like... a lot?"], [IDA, "\"There's a pie.\" That's not a sighting, Wanda. You BROUGHT it."], ["Gus", "How's mine?"], [IDA, "\"One sock.\" Yes. That's very good, Gus. You can see it."], ["Norb", "Can we take that one out?"]])
