@@ -265,7 +265,7 @@ static func _toast(s: Story) -> void:
 	await g.ui.fade(0.0, 0.6)
 	g.loose()
 	await g.talk([["Dot", "She read it out once. MARSHMALLOWS. Fourteen houses have been buying them every week since."], ["Mrs. Hendershot", "I never said marshmallows, dear. I'd have remembered. They stick."],
-		["Dot", "Somebody got on her frequency. Somebody with equipment."], ["Norb", "..."], ["Norb", "That could be ANYBODY."],
+		["Dot", "Somebody got on her frequency. Somebody with equipment."], ["Norb", "..."], ["Norb", "That could be anybody."],
 		["Mom", "Have a stick, hon."], ["Regular Steve", "MINE IS ON FIRE. IS IT FINISHED."], ["Norb", "That's the best part, Steve. Now you blow it out."], ["Regular Steve", "IT WAS SO BRAVE."],
 		["Mrs. Hendershot", "Thirty years of prunes, Norbert, and nobody ever lit a fire."]])
 	g.lock()
@@ -344,9 +344,9 @@ static func hello(s: Story, who: String) -> bool:
 			box()["line"] = line
 			await s._case_talk([["Some Kid", "Hey, mister. Did you know this?"], ["Some Kid", line], ["Norb", "...Where did you hear that?"], ["Some Kid", "Everybody knows it."], ["Norb", "Well. It's about time."]])
 		"Brad":
-			await s._case_talk([["Brad", "Bro. This one's real. I looked into it."], ["Brad", line], ["Norb", "Who's your source?"], ["Brad", "A kid. But he was, like, really sure."], ["Norb", "That's two people now. That's CONFIRMED."]])
+			await s._case_talk([["Brad", "Bro. This one's real. I looked into it."], ["Brad", line], ["Norb", "Who's your source?"], ["Brad", "A kid. But he was, like, really sure."], ["Norb", "That's two people now. That's confirmed."]])
 		"Ms. Quill":
-			await s._case_talk([["Ms. Quill", "Mr. Plunkett. A reader has asked me to check something. It's in the new almanac. Page nine."], ["Ms. Quill", line], ["Norb", "It's in PRINT?"], ["Ms. Quill", "There's a footnote. \"N. Plunkett.\" Is it true?"]])
+			await s._case_talk([["Ms. Quill", "Mr. Plunkett. A reader has asked me to check something. It's in the new almanac. Page nine."], ["Ms. Quill", line], ["Norb", "It's in print?"], ["Ms. Quill", "There's a footnote. \"N. Plunkett.\" Is it true?"]])
 			g.lock()
 			var i := await g.ask(["\"It must be. It's in a book.\"", "\"I was hoping that you'd know.\""])
 			g.hush()

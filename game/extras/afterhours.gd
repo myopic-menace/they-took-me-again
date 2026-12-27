@@ -25,8 +25,8 @@ const HOME := [22.5, 7.0]
 const NIGHT_IN := ["The lights are off. That's a person who's got a bedtime. I RESPECT it, from a distance.", "It's locked. It's the middle of the night. They're being very normal about it.",
 	"There's nobody up. I could knock. Then they'd be up, and it'd be ME that did it.", "It's all dark. Somebody's snoring, in a good way."]
 const NEAR := 45.0
-const FACTS := [["night", "Everything shuts at night except the diner, the Gulp and the Sheriff. That's coffee, gas and the LAW. That's all you need for a country."],
-	"A sign that says SHUT is just a sign that says OPEN on its other side. They could turn around at any time."]
+const FACTS := [["night", "Everything shuts at night except the diner, the Gulp and the Sheriff. That's coffee, gas and the law. That's all you need for a country."],
+	"A sign that says SHUT is just a sign that says open on its other side. They could turn around at any time."]
 
 static var sneaking := ""
 static var _next := 0.0
@@ -127,7 +127,7 @@ static func use(s: Story, id: String) -> bool:
 	return true
 
 
-const UP := ["I counted bricks. There's more than you'd think.", "First in line. It's a line of ONE. I'm winning it.", "I didn't sleep. I leaned, with my eyes shut.", "That's a whole night of looking at a door. I know that door now.", "My knees have gone to sleep. The rest of me was on DUTY."]
+const UP := ["I counted bricks. There's more than you'd think.", "First in line. It's a line of one. I'm winning it.", "I didn't sleep. I leaned, with my eyes shut.", "That's a whole night of looking at a door. I know that door now.", "My knees have gone to sleep. The rest of me was on duty."]
 
 ## The night goes by, and he's still there. Everybody's where they'd be by then.
 static func wait(g: Game, to: float) -> void:
