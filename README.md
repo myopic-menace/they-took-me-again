@@ -26,6 +26,7 @@ is made by code in this repository, apart from painted pictures and thirteen rec
 | `game/daily.gd` | The Conspiracy A Day calendar: one small case for every real day, dealt from the date |
 | `game/extras/badges.gd` | Merit badges, for doing a mission well when it is played again |
 | `game/extras/left.gd` | What is left to find, in the pause menu |
+| `game/extras/perks.gd` | What the basement does for him, once it is done up: a step at a time, and a set at a time |
 | `game/extras/plus.gd` | Again, From The Top: the story a second time, with cases that have changed |
 | `game/settings.gd` | What the player likes, with `by(gentle, regular)`: every small game's numbers go through it, for the four challenge levels |
 | `game/traits.gd` | Good points, known issues, and skills: the form at the start and what each one does |
