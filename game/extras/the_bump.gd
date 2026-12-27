@@ -12,13 +12,13 @@ const SEAT := [202.4, 239.0]
 const CASES := [
 	{"id": "bump", "from": 4, "sticker": "pyramid", "tell": 2, "turn": 56, "title": "Your Move", "lead": "There's a chess table in Custard Park, way down south. The pieces move. There's nobody there, and they're winning.",
 		"stops": [
-			{"at": "tq_book", "place": "pudding", "hint": "Custard Park's in the south, between Last Street and Skillet Road. The chess table's on the east side. I'm not going to TOUCH anything.", "got": "\"ME v. LEROY\": fourteen years. Then \"ME v. ?\" He's down 41 games to 6, and he's never SEEN him.",
+			{"at": "tq_book", "place": "pudding", "hint": "Custard Park's at the bottom of Ladle Lane, where the lane runs out. The chess table's on the east side. I'm not going to TOUCH anything.", "got": "\"ME v. LEROY\": fourteen years. Then \"ME v. ?\" He's down 41 games to 6, and he's never SEEN him.",
 				"talk": [["Norb", "It's a notebook. \"ME v. LEROY.\" That's fourteen years of games, and then Leroy moved away."], ["Norb", "Then it's \"ME v. ?\" It's a QUESTION mark. He sits down in the morning, and somebody's moved."],
 					["Norb", "\"He's quick. He's rude. He opens with everything at once.\" And he's written down what time."], ["Norb", "\"4:10. 5:25. 6:40.\" Who plays chess at 5:25 in the morning?"], ["Norb", "...The horse just moved."], ["Norb", "It MOVED! I was looking right at it! It went one square to the RIGHT!"]]},
 			{"at": "tq_hole", "place": "pudding", "hint": "Something went by on Skillet Road, just when the horse moved. That's straight south of the chess table. I'll look at the road.", "got": "It's a pothole the size of a bathtub. There's a hubcap in it, and there's a lid.",
 				"talk": [["Norb", "You could keep a DOG in that."], ["Norb", "Somebody's put up a sign. \"BUMP.\" Somebody else has put, \"YES.\""], ["Norb", "There's a hubcap in it. And there's a lid. It's a jar lid. It hasn't got a jar."],
 					["Norb", "My teeth are humming. The GROUND'S humming. ...There it goes again. Something very big just went by."]]},
-			{"at": "tq_times", "place": "pudding", "hint": "There's only one place that's got lids to spare. Consolidated Lid's on Skillet Road too, a long way west. I'll see what they've put up outside.", "got": "\"TRUCKS OUT: 4:10. 5:25. 6:40.\" Forty a week. They go east, past the park.",
+			{"at": "tq_times", "place": "pudding", "hint": "There's only one place that's got lids to spare. Consolidated Lid's on Skillet Road too, a long way west, over Fork Lane. I'll see what they've put up outside.", "got": "\"TRUCKS OUT: 4:10. 5:25. 6:40.\" Forty a week. They go east, past the park.",
 				"talk": [["Norb", "\"TRUCKS OUT.\" It's a timetable. 4:10. 5:25. 6:40."], ["Norb", "Those are HIS times. They're in his notebook. It's the same ones, to the minute."], ["Norb", "\"DRIVERS: MIND THE HOLE. We're losing one lid in every forty.\""],
 					["Norb", "And there's nothing on Sundays. In the notebook, he's never lost on a Sunday."]]}],
 		"at": "@" + MAN, "place": "pudding", "hint": "4:10, 5:25, 6:40, and never on a Sunday. He'll be at his table, in Custard Park. Tell the old man who's been beating him.",
