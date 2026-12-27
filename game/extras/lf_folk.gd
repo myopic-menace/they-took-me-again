@@ -18,7 +18,7 @@ const WHO := {
 	"Piano Tuner": {"out": [8.0, 20.0], "pace": 1.2, "news": "I heard this through a wall."},
 	"Grandpa With A Thermos": {"out": [5.0, 22.5], "pace": 0.85, "news": "Let me get the lid back on. All right."},
 	"Night Nurse": {"out": [19.0, 7.5], "pace": 1.25, "news": "One of my patients told me this. He was very awake."},
-	"Man Walking Backwards": {"out": [7.0, 20.0], "pace": 0.95, "back": true, "news": "I passed this a minute ago. Here it comes."},
+	"Man Walking Backwards": {"out": [9.4, 20.0], "pace": 0.95, "back": true, "news": "I passed this a minute ago. Here it comes."},
 	"Girl With A Clipboard": {"out": [14.5, 19.0], "pace": 1.2, "with": "clipboard", "news": "I wrote this down. I've got two sources."},
 	"Woman In Gardening Gloves": {"out": [7.0, 20.5], "pace": 1.0, "news": "I was only weeding. I couldn't help hearing."},
 	"Boy Selling Candy Bars": {"out": [14.5, 19.5], "pace": 1.1, "with": "box", "news": "The candy's two dollars. This part's free."},

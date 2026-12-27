@@ -181,6 +181,7 @@ func _drape(m: Kit.Mesher, mid: Vector2, s: Vector2, col: Color, pat := 0, lift 
 			var x := mid.x + s.x * (float(i) / nx - 0.5)
 			var y := mid.y + s.y * (0.5 - float(j) / ny)
 			var z := _front(x, y) + lift
+			if z < -0.5: z = maxf(_front(x * 0.7, y - 0.05), 0.06) + lift # off the edge of somebody thin
 			if j > 0: z = maxf(z, rows[j - 1][i].z - 0.012)
 			row.append(Vector3(x, y, z))
 		rows.append(row)
