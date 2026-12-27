@@ -1368,6 +1368,7 @@ func helped(run: Callable) -> void:
 	page().end(1.0)
 	await frames(100)
 	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		if not late.teach().is_empty(): G.flags[Mini.How.key(late.teach())] = true # he's read how it's played
 		run.call(late)
 		await frames(60)
 		var had: Variant = late.get("left")
@@ -1703,10 +1704,11 @@ func holding() -> void:
 ## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
 func photos() -> void:
 	await jump("photos")
-	var there := func(at: Vector3) -> void:
+	var there := func(at: Vector3, with := "") -> void:
 		g.norb.position = g.place.nearest_free(at)
 		await frames(4)
-		g.photo()
+		if with == "": g.photo()
+		else: g.use(with)
 		await frames(6)
 		await read_on()
 		for i in 600: # and he takes it again, properly
@@ -1719,6 +1721,12 @@ func photos() -> void:
 	await there.call(Vector3(39.0, 0, 51.5))
 	check("duckpond" in G.photos, "the pond counts from the far side")
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+	check(Aim.wanted(g.story).map(func(q: Array) -> String: return q[0]) == ["stevebox"], "only what's left has a camera over it")
+	g.norb.position = g.place.nearest_free(g.place.things.stevebox.at)
+	await frames(10)
+	check(g.aim == "stevebox" and Controls.key("photo") in g.ui.prompt_label.text, "the camera button's on it, close up: %s" % g.ui.prompt_label.text)
+	await there.call(g.place.things.stevebox.at, "stevebox")
+	check("stevebox" in G.photos, "and the other button takes it, too: %s" % [G.photos])
 
 
 ## The bars are bars. A game that was saved in there, from before they were, comes back outside them.
