@@ -153,7 +153,7 @@ static func terms(s: Story) -> void:
 	if not known() or letters() < writers().size():
 		var l: Array = []
 		if not known(): l.append("They'll want an authority. I'm \"%s.\" It's on my cabinet. So that's %d more credibility." % [Standing.RANKS[Standing.rank()][1], NEED - G.cred])
-		if letters() < writers().size(): l.append("They want letters from people I've worked for. The ones who came to MY door. I've got %d. They want %d." % [letters(), writers().size()])
+		if letters() < writers().size(): l.append("They want letters from people who came to MY door. I close the case, and I get a letter. I've got %d. They want %d." % [letters(), writers().size()])
 		await g.talk(l.map(func(t: String) -> Array: return ["Norb", t]))
 		Purse.want("the office", price(0))
 		g.loose()

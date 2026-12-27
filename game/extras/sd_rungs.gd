@@ -8,7 +8,7 @@ extends RefCounted
 ## have been up there before anybody asked him to.
 
 const SIDE := {"id": "sd_rungs", "n": 4.25, "title": "Nine Rungs", "sticker": "eye",
-	"lead": "The man with the ladder's never been up it. His dad bolted ladders to four buildings, and wrote something down up there. I'm going up.",
+	"lead": "The man with the ladder won't go up his dad's. There's four of them, bolted to four buildings, and something's written down up there. I'm going up.",
 	"truth": "His dad was scared of heights, and he went up anyway. Four times. With a bucket. It wasn't a message about roofs."}
 const MAN := "Man With A Ladder"
 const AT := Vector3(75.2, 0, 32.8) # by the library's
@@ -39,7 +39,7 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["His dad put up four ladders, and told everybody he was scared of heights. The note says, \"It's written down. You'll have to go up.\"", "He's met one rung. It's got nine."]
+	var l: Array = ["His dad put up four ladders, and told everybody he was scared of heights. The note says, \"It's written down. You'll have to go up.\"", "Nine rungs, and then there's a roof. He's only ever met the first one of his dad's."]
 	for k: String in WORDS: if read(k): l.append(WORDS[k][3])
 	if Sides.at(SIDE.id) == Sides.DONE: l.append("SON, IT ISN'T THAT HIGH.")
 	return l
@@ -115,7 +115,7 @@ static func hello(s: Story, who: String) -> bool:
 
 static func _ask(g: Game) -> void:
 	await g.talk([["Norb", "You're looking at that ladder like it owes you money."], [MAN, "My dad put that up. Him and four bolts. There's three more like it around town."], ["Norb", "What's up there?"], [MAN, "Couldn't tell you. I'm scared of heights."],
-		["Norb", "You're the man with the ladder."], [MAN, "It's nine rungs. I've met one of them."], ["Norb", "So what'd he want on a roof?"], [MAN, "That's just it. He was scared of heights too. He told everybody."],
+		["Norb", "You're the man with the ladder."], [MAN, "I've been up mine, for the bird. I had my eyes shut. Dad's go on roofs." if RightTime.closed("onestar") else "It's nine rungs. I've met one of them."], ["Norb", "So what'd he want on a roof?"], [MAN, "That's just it. He was scared of heights too. He told everybody."],
 		[MAN, "He left me the business, and a note. It says, \"It's written down. You'll have to go up.\" I've been standing here every day since March."],
 		["Norb", "A man who hates roofs, going up on four of them. At NIGHT, I bet. With equipment."], [MAN, "He had a bucket."], ["Norb", "...I'll go. If I'm not back in an hour, it was the pigeons."]])
 	sub()["told"] = true
