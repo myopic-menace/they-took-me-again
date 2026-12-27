@@ -186,9 +186,9 @@ static func _hem(s: Story) -> void:
 	if G.points < n:
 		var before := G.looked.has("ge_hem_no")
 		G.looked["ge_hem_no"] = true
-		await g.talk([["Mom", "%d more, sweetheart. I've got the pins out ready." % (n - G.points)]] if before else [["Norb", "Mother. The coat has to be QUIET."], ["Mom", "That's %d points on the chart, hon. You've got %d." % [n, G.points]], ["Norb", "This is an emergency."], ["Mom", "Then you'd better start with the dishes."]])
+		await g.talk([["Mom", "%d more, sweetheart. I've got the pins out ready." % (n - G.points)]] if before else [["Norb", "Mother. The coat has to be quiet."], ["Mom", "That's %d points on the chart, hon. You've got %d." % [n, G.points]], ["Norb", "This is an emergency."], ["Mom", "Then you'd better start with the dishes."]])
 		return
-	await g.talk([["Norb", "Mother. I need the coat taken up an inch. It has to be QUIET."], ["Mom", "That's %d points, hon." % n], ["Norb", "I've got %d." % G.points], ["Mom", "What's it for?"], ["Norb", "...Church."], ["Mom", "That's nice. Arms up."]])
+	await g.talk([["Norb", "Mother. I need the coat taken up an inch. It has to be quiet."], ["Mom", "That's %d points, hon." % n], ["Norb", "I've got %d." % G.points], ["Mom", "What's it for?"], ["Norb", "...Church."], ["Mom", "That's nice. Arms up."]])
 	if Treats.has(COAT): return
 	g.lock()
 	await g.ui.fade(1.0, 0.5)
@@ -228,7 +228,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var q: Array = ALL[k]
 	if has(k):
-		g.bark(Fresh.of(["I've got one of these. This one's just here to show people what I've got.", "That's the spare. In case there's another me.", "Mine's better. Mine's MINE."]))
+		g.bark(Fresh.of(["I've got one of these. This one's just here to show people what I've got.", "That's the spare. In case there's another me.", "Mine's better. Mine's mine."]))
 		return true
 	var cost := price(k)
 	if g.robot and s.now.get("id", "") == "ge_" + k: Purse.at_least(cost)
