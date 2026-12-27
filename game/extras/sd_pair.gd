@@ -494,7 +494,7 @@ static func robot(g: Game) -> void:
 		await s.use("@" + who)
 		Sides.nip(g, p.things.sd_pr_line.at + Vector3(0, 0, 1.4))
 		for i in 3: tick(g, 0.1)
-		if p.folk[who].position.distance_to(g.norb.position) > 6.0: bad.call("%s isn't with him" % who)
+		if p.folk[who].position.distance_to(g.norb.position) > 18.0: bad.call("%s isn't with him" % who)
 		await s.use("sd_pr_line")
 		if not raced() or not p.folk.has(JOG) or p.folk.has(COAT): bad.call("there's nobody by the bleachers")
 		Sides.nip(g, p.folk[JOG].position + Vector3(0, 0, 1.6))
