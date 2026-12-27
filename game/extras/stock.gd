@@ -63,6 +63,15 @@ const MINE := {"people": "People would tire me out less", "drawers": "I'd find s
 	"sun": "The sun would take longer to get to me", "thirst": "My Fizz would last longer", "fee": "Every case I closed would pay $1 more"}
 
 
+## The rare ones help for good, and most of them only a little, so that's what it says.
+static func help(id: String, own := false) -> String:
+	var q := row(id)
+	var s: String = (MINE if own else DOES)[q[2]]
+	if RARE.has(id) and q[3] is float and absf(q[3] - 1.0) < 0.1:
+		for w: String in ["less", "faster", "sooner", "longer"]: s = s.replace(" " + w, " a little " + w)
+	return s
+
+
 static func box() -> Dictionary: return Extras.box("stock")
 static func sub(k: String) -> Dictionary:
 	if not box().get(k) is Dictionary: box()[k] = {}
@@ -175,7 +184,7 @@ static func use(s: Story, id: String) -> bool:
 	var cost := price(now)
 	var one := RARE.has(now)
 	if one: await g.talk([[Shops.info(store).who, q[9]]])
-	var words := "%s. %s, %s." % [q[0], MINE[q[2]], "for good" if one else "for a quarter of an hour"]
+	var words := "%s. %s, %s." % [q[0], help(now, true), "for good" if one else "for a quarter of an hour"]
 	if not one and using() != "": words += " (Instead of: %s.)" % GOODS[using()][0].to_lower()
 	if await Shops.pick(g, ["Norb", words], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Leave it there)") < 0: return true
 	if out(store) != now: return true # it's gone midnight
@@ -185,7 +194,7 @@ static func use(s: Story, id: String) -> bool:
 	else:
 		sub("sold")[store] = TownDays.day()
 		box()["what"] = {"id": now, "till": G.seconds + LASTS}
-	g.ui.toast(q[0], DOES[q[2]] + (". It's his for good, and it doesn't need a pocket." if one else ", for a quarter of an hour."), Color("f0d060") if one else Color("e8b070"))
+	g.ui.toast(q[0], help(now) + (". It's his for good, and it doesn't need a pocket." if one else ", for a quarter of an hour."), Color("f0d060") if one else Color("e8b070"))
 	g.bark(q[7])
 	_lay(g.place, store)
 	G.save()
