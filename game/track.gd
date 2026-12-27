@@ -29,6 +29,16 @@ static func pick(id: String) -> void:
 	else: G.flags.erase("track_story")
 
 
+## Whether he can put down what he's tracking. Only when there's nothing the arrow would go to in its place: he said to
+## track this one, and not the main story, which has a row of its own.
+static func can_stop() -> bool: return G.follow != "" and story_goal() == ""
+
+
+static func stop() -> void:
+	G.follow = ""
+	G.flags.erase("track_story")
+
+
 ## Whether the case he picked is what the arrow is on. In the middle of a mission, that has it, and while a case has to
 ## wait (he's in space, and it isn't), the story does.
 static func on_case() -> bool: return G.follow != "" and (Game.me.story.case_id() != "" or searching() or Sides.on(G.follow) and Game.me.story.cases_open()) # those have no arrow, only words

@@ -175,7 +175,7 @@ static func _bark(g: Game, q: Array) -> void:
 static func _tok(g: Game, at: Vector3, i: int) -> void:
 	if at == Vector3.INF: return
 	var d := (at - g.norb.position) * Vector3(1, 0, 1)
-	Sound.play("thud", clampf(-3.0 - d.length() * 0.3, -24.0, -3.0), 1.7 if i in [2, 3] else 1.45)
+	Sound.from(at, "thud", clampf(-3.0 - d.length() * 0.3, -24.0, -3.0), 1.7 if i in [2, 3] else 1.45)
 	var k := 0 if i < 5 else 1
 	if not is_instance_valid(_spots[k]) or _spots[k].get_parent() != g.place:
 		_spots[k] = Node3D.new()

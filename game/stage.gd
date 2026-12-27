@@ -17,6 +17,7 @@ var wide := 0.0 # how much more there is to see just now, when he's going fast
 var shake := 0.0
 var _shot: TextureRect
 var _edge: MeshInstance3D
+var _lows := 0 # how many buildings are down
 var _dots := 2
 var _ink: ShaderMaterial
 var _glitch: ShaderMaterial
@@ -128,6 +129,7 @@ func _fit() -> void:
 		_dots = maxi(1, roundi(win.y / 1100.0))
 	view.size = Vector2i(ceili(win.x / _dots) + 2, ceili(win.y / _dots) + 2)
 	_edge.visible = Settings.outlines
+	(_edge.material_override as ShaderMaterial).set_shader_parameter("lines", 1.0 if Settings.outlines else 0.0)
 	_hour = -1.0
 
 
@@ -291,6 +293,7 @@ func _process(dt: float) -> void:
 	env.background_color = back.darkened(lerpf(0.8, 0.55, _day) * indoors)
 	var bg := env.background_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and place.sky else 0.0))
+	_far_side()
 	var target := focus
 	shake = maxf(0.0, shake - dt * 1.4)
 	if shake > 0.0 and Settings.jolts:
@@ -306,6 +309,32 @@ func _process(dt: float) -> void:
 	var s := size.y / float(get_tree().root.size.y) * _dots
 	_shot.size = Vector2(view.size) * s
 	_shot.position = Vector2(-s - (x - sx) * s, -s + (y - sy) * s)
+
+
+## A building that's down is still in his way: what's on the far side of it goes dark (edges.gdshader).
+func _far_side() -> void:
+	var l: Array = place.lows() if place else []
+	if l.is_empty() and _lows == 0: return
+	_lows = l.size()
+	_edge.visible = Settings.outlines or _lows > 0
+	var m: ShaderMaterial = _edge.material_override
+	m.set_shader_parameter("lows", _lows)
+	if _lows == 0: return
+	var where := PackedVector4Array()
+	var how := PackedFloat32Array()
+	var of := PackedInt32Array()
+	for q: Array in l:
+		var r: Rect2 = q[0]
+		where.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+		how.append(q[1])
+		of.append(q[2])
+	where.resize(6)
+	how.resize(6)
+	of.resize(6)
+	m.set_shader_parameter("low", where)
+	m.set_shader_parameter("low_how", how)
+	m.set_shader_parameter("low_of", of)
+	m.set_shader_parameter("eye", Vector2(place.looks_from.x, place.looks_from.z))
 
 
 ## Something big has just happened, so it goes in a little closer for a while, and back out by itself. When a scene's looking at

@@ -433,6 +433,7 @@ func _here() -> void:
 			var f: Vector3 = place.folk[id].position
 			sheet.draw_circle(spot(f.x, f.z), 4, Color("5a7a4a"))
 	Hum.sketch(self)
+	var street := Trouble.spot() if place == Game.me.place else []
 	var st := Game.me.story
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
@@ -462,6 +463,7 @@ func _here() -> void:
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
 	_others(st)
+	if not street.is_empty(): _ring(street[0], Color("d8860a"), street[1] if not all else "")
 	if sel > 0: _flag(open_[sel][1], Color("b86a10"), "THIS ONE")
 	if c != st.goal_id() and not _same_edge(st.goal_id(), c): _flag(st.goal_id(), Color("a83028"), "STORY" if not all else "")
 	if sel == 0 or not _same_edge(open_[sel][1], c): _flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
@@ -607,8 +609,10 @@ func scrap(at: Vector2, words: String, px: int, c: Color) -> void:
 func _flag(id: String, c: Color, words: String) -> void:
 	if Otherwise.lost(Game.me): return
 	var a: Variant = Game.me.story.target(id)
-	if a == null:
-		return
+	if a != null: _ring(a, c, words)
+
+
+func _ring(a: Vector3, c: Color, words: String) -> void:
 	var to := spot(a.x, a.z)
 	var q := on_paper(to)
 	if q != to and page == 0 and drawn.z > 0.0 and look == Vector2.ZERO: return # it's what he's drawn that matters, till he looks around
@@ -617,7 +621,7 @@ func _flag(id: String, c: Color, words: String) -> void:
 		var d := (to - q).normalized()
 		var tip := q + d * (12.0 + sin(t * 4.0) * 3.0)
 		sheet.draw_colored_polygon(PackedVector2Array([tip, tip - d * 26 + d.orthogonal() * 13, tip - d * 26 - d.orthogonal() * 13]), c)
-		words = words.replace("GO HERE", "THIS WAY")
+		words = words.replace("GO HERE", "THIS WAY").replace("GOES HERE", "THIS WAY")
 	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
 	var me := spot(Game.me.norb.position.x, Game.me.norb.position.z)
 	var left := q.x + 26 + wide > sheet.size.x or q.x - 26 - wide > 0 and Rect2(q + Vector2(17, 0), Vector2(wide + 6, 26)).intersects(Rect2(me - Vector2(18, 34), Vector2(60, 64)))

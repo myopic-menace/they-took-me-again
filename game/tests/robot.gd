@@ -940,6 +940,7 @@ func _tips() -> void:
 ## way there is to close a case, and everything that only one sort of Norb would notice.
 func _daily() -> void:
 	set_process(false)
+	Blocking.by_hand = true
 	while g.busy > 0 or g.norb == null or g.story._busy_enter: await get_tree().process_frame
 	var all := ["pudding", "farm", "east", "mall", "hill", "lake", "fair"]
 	var by := {}
@@ -1032,6 +1033,7 @@ func _daily() -> void:
 ## The test one feature brought along with it.
 func _extra(which: String) -> void:
 	set_process(false)
+	Blocking.by_hand = true
 	while g.busy > 0 or g.place == null: await get_tree().process_frame
 	await load("res://extras/%s.gd" % which).call("robot", g)
 	print("ROBOT DONE")

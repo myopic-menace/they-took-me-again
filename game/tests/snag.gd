@@ -170,6 +170,7 @@ func pick() -> void:
 					else: by[it] = int(by.get(it, 0)) + 1
 			if tried == 0: continue
 			all += 1
+			if got * 3 < tried and by.keys().any(func(k: String) -> bool: return k.begins_with("@") and int(by[k]) * 2 > tried) and g.place.things.get(id, {}).has("seat"): continue # somebody's sitting in it
 			if got * 3 < tried:
 				bad += 1
 				print("PICK %s/%s (%s): %d of %d, instead %s" % [key, id, q.name, got, tried, by])
