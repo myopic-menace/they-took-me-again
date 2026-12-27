@@ -150,8 +150,10 @@ static func robot(g: Game) -> void:
 	var was := Settings.level
 	for f: GDScript in all():
 		var id: String = f.SIDE.id
-		for k: String in ["win", "scoop", "fix"]:
+		var clock: bool = f.CRANE.has("on") # one of them has no hurry in it, and only the one front page
+		for k: String in ["win", "scoop", "fix"] if clock else ["win"]:
 			if f.CRANE.get(k, []).size() != 3 or paper(id + "_" + k) != f.CRANE[k]: bad.call("%s has no front page for %s" % [id, k])
+		if not clock: continue
 		for level in 4:
 			Settings.level = level
 			Sides.box().erase(id)
