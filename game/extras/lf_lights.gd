@@ -64,7 +64,7 @@ static func _panes(id: String, l: Array) -> Node3D:
 static func settle(p: Place, at: Vector3, all := false) -> void:
 	var night := dark(G.hour)
 	for q: Array in _all(p):
-		var on: bool = night and (q[1] as Vector2).distance_to(Vector2(at.x, at.z)) < NEAR and p.inside_house != q[0] and open(q[0])
+		var on: bool = night and (q[1] as Vector2).distance_to(Vector2(at.x, at.z)) < NEAR and p.inside_house != q[0] and not p.folded.has(q[0]) and open(q[0])
 		if on and q[3] == null:
 			q[3] = _panes(q[0], q[2])
 			p.add_child(q[3])

@@ -443,9 +443,9 @@ func label(xf: Transform3D, words: String, px: float, col: Color, font := "bold"
 ## What a lamp on the ceiling throws on the floor under it. It's the lamp's child, so it goes out with it.
 func pool(of: OmniLight3D) -> SpotLight3D:
 	var l := SpotLight3D.new()
-	l.position.y = 0.85
+	l.position.y = 0.45 # under a flat roof: above it, there's a white dot on the snow up there
 	l.rotation_degrees.x = -90.0
-	l.spot_angle = 38.0
+	l.spot_angle = 42.2
 	l.spot_angle_attenuation = 0.7
 	l.spot_range = 5.0
 	l.spot_attenuation = 0.6

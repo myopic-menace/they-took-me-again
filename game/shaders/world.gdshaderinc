@@ -42,6 +42,7 @@ float at_home() {
 // 1 where the weather gets in.
 float roofless() {
 	float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2 - vision_rect.xy) / vision_rect.zw).r;
+	if (world_at.y < 0.3 && open > 0.9) return 1.0; // the corner of a house that has no rooms in it, like the motel's pool
 	return indoors > 0.0 ? open * (1.0 - indoors * at_home()) : open;
 }
 
@@ -186,10 +187,11 @@ vec3 lawn(vec3 c) {
 
 // Snow doesn't come and go all at once. It lies in patches, and the patches meet.
 float patchy() {
-	if (snow > 0.99) return 1.0;
+	float deep = snow * (world_at.y > 2.3 ? 1.15 : 1.0); // nobody walks on a roof: in the middle of winter it's white all over
+	if (deep > 0.99) return 1.0;
 	vec2 q = world_at.xz * 0.5; vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);
 	float lump = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-	return step(lump * 0.8 + hash(floor(world_at.xz * 14.0)) * 0.2, snow * 1.02);
+	return step(lump * 0.8 + hash(floor(world_at.xz * 14.0)) * 0.2, deep * 1.02);
 }
 
 // Paths, sidewalks and flower beds get walked on and dug out: what's under the snow shows through.

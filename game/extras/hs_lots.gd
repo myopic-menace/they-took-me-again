@@ -92,7 +92,9 @@ static func awake(q: Array, h: float) -> String:
 
 static func lights(p: Place, h: float) -> void:
 	for q: Array in p.get_meta("hs_lamps", []):
-		var on := awake(q, h) if q[0] != p.inside_house else "" # with him in there, the wall they're on isn't up
+		var shell: Variant = p.houses[q[0]].get("shell") if p.houses.has(q[0]) else null
+		var up: bool = not is_instance_valid(shell) or (shell as Node3D).visible # or it's out of the way of the one next door
+		var on := awake(q, h) if q[0] != p.inside_house and up else "" # with him in there, the wall they're on isn't up
 		q[1].visible = on == "lamp"
 		q[2].visible = on == "tv"
 
