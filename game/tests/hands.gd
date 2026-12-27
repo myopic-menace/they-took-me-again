@@ -1757,6 +1757,18 @@ func photos() -> void:
 	g.norb.position = g.place.nearest_free(g.place.things.stevebox.at)
 	await frames(10)
 	check(g.aim == "stevebox" and Controls.key("photo") in g.ui.prompt_label.text, "the camera button's on it, close up: %s" % g.ui.prompt_label.text)
+	Hints._help = 60.0 # he's been given every hint there is, and still not that one twice
+	var below: Array[String] = []
+	for i in 900:
+		await frames(1)
+		if g.ui.hint_box.modulate.a > 0.0 and g.ui.prompt.visible and g.ui.hints.text not in below: below.append(g.ui.hints.text)
+	check(below.size() > 1 and not below.any(func(s: String) -> bool: return s.left(1) in g.ui.prompt_label.text), "and the same button isn't at his feet as well: %s" % [below])
+	g.bark("This is where I'd stand, if I were a picture. Which I'm not, as far as I know.")
+	for i in 60:
+		await frames(1)
+		if not g.ui.barks.is_empty(): g.ui.barks[0][3] = -1.0 # as low as talk ever gets
+	check(not g.ui.barks.is_empty() and g.ui.hint_box.modulate.a == 0.0, "nothing at his feet while there's talk there")
+	Hints._help = 0.0
 	await there.call(g.place.things.stevebox.at, "stevebox")
 	check("stevebox" in G.photos, "and the other button takes it, too: %s" % [G.photos])
 
