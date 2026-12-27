@@ -16,7 +16,7 @@ const NAMES := {BRAD: "ff8a8a", FIVE: "e8b8d8", TWO: "a8d0b8"}
 const LOOKS := {
 	BRAD: {"skin": "e8b898", "hair": "e0c070", "hair_style": "spike", "top": "e8e8ee", "print": "ff4a4a", "legs": "2a3444", "shoes": "f0f0f0", "sleeves": false, "tall": 1.03},
 	FIVE: {"skin": "c89878", "hair": "a83a2a", "hair_style": "curlers", "dress": "3a9a8a", "belly": 0.2, "tall": 1.04},
-	TWO: {"skin": "e8c0a0", "hair": "3a2c24", "hair_style": "messy", "beard": "stubble", "glasses": "2a2a2a", "top": "8ab0d8", "legs": "8ab0d8", "shoes": "e8e0d0", "tall": 0.93, "wide": 0.9}}
+	TWO: {"skin": "e8c0a0", "hair": "3a2c24", "hair_style": "bald", "glasses": "2a2a2a", "top": "8ab0d8", "legs": "8ab0d8", "shoes": "e8e0d0", "tall": 0.93, "wide": 0.9}}
 const FACTS := ["\"Shave and a haircut\" is over a hundred years old. So somebody knocked it once, for the FIRST time, and had to explain it.", ["night", "Sound goes four times faster through a pipe than it does through the air. That's why you never hear a plumber coming."],
 	"The other half of a secret knock is somebody who's been told. That's the expensive half."]
 

@@ -8,7 +8,7 @@ const OPEN := [8.0, 16.5]
 const MANY := 3
 const NAMES := {"Woman With A Cash Box": "f0a8c0", "Man With Too Many Radios": "a8d0a0", "Girl In Charge Of Prices": "f0d070"}
 const LOOKS := {
-	"Woman With A Cash Box": {"skin": "e0ac88", "hair": "8a4a2a", "hair_style": "neck", "top": "5a9a8a", "pat": 16, "legs": "e8dcc0", "shoes": "a85a3a", "hat": "straw", "belly": 0.3, "tall": 0.96},
+	"Woman With A Cash Box": {"skin": "e0ac88", "hair": "5a3a2a", "hair_style": "short", "top": "5a9a8a", "pat": 16, "legs": "e8dcc0", "shoes": "a85a3a", "hat": "straw", "belly": 0.3, "tall": 0.96},
 	"Man With Too Many Radios": {"skin": "8e5e44", "hair": "5a5450", "hair_style": "ring", "glasses": "2a2a2a", "top": "d8a040", "straps": "5a3a2a", "legs": "5a5a4a", "belly": 0.5, "tall": 1.02},
 	"Girl In Charge Of Prices": {"skin": "f0c8a8", "hair": "c87a3a", "hair_style": "pony", "top": "8a6ac8", "legs": "4a5a8a", "shoes": "f0f0f0", "badge": true, "tall": 0.66}}
 const HELLO := {

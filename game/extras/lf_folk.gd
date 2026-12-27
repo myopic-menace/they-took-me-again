@@ -37,7 +37,7 @@ const LOOKS := {
 	"Woman Who's New Here": {"skin": "f0c8a8", "hair": "d8a850", "hair_style": "long", "top": "d86a9a", "legs": "4a6a9a", "shoes": "f0f0f0"},
 	"Teenager": {"skin": "d8a080", "hair": "2a2a3a", "hair_style": "long", "top": "3a3a44", "print": "8ac850", "legs": "2a3a5a", "shoes": "e8e8e8", "tall": 0.95},
 	"Woman With A Petition": {"skin": "8a5a40", "hair": "2a201c", "hair_style": "afro", "glasses": "c84a2a", "top": "e8c840", "legs": "6a4a3a", "lanyard": "c84a2a", "tall": 0.98},
-	"Piano Tuner": {"skin": "e8bc9c", "hair": "6a5a6a", "hair_style": "neck", "top": "5a4a7a", "coat": "3e3658", "legs": "2e2a3a", "tall": 1.08},
+	"Piano Tuner": {"skin": "e8bc9c", "hair": "6a5a6a", "hair_style": "bald", "top": "5a4a7a", "coat": "3e3658", "legs": "2e2a3a", "tall": 1.08},
 	"Grandpa With A Thermos": {"skin": "dca888", "hair": "e8e8e4", "hair_style": "ring", "glasses": "8a7a5a", "top": "a86a3a", "pat": 16, "legs": "6a5a48", "belly": 0.6, "tall": 0.92},
 	"Night Nurse": {"skin": "6a4432", "hair": "1e1818", "hair_style": "bun", "top": "5ab0b0", "legs": "5ab0b0", "shoes": "f4f4f4", "badge": true},
 	"Man Walking Backwards": {"skin": "e0a888", "hair": "b86a3a", "hair_style": "short", "beard": "full", "top": "6aa050", "legs": "5a5a62", "shorts": true, "socks": "f0f0f0", "shoes": "d8d8d8", "tall": 1.01},
@@ -45,7 +45,7 @@ const LOOKS := {
 	"Woman In Gardening Gloves": {"skin": "f0c4a8", "hair": "b8b0a8", "hair_style": "bun", "top": "f0e0c0", "straps": "4a7a4a", "legs": "4a7a4a", "hat": "straw", "belly": 0.3, "tall": 0.94},
 	"Boy Selling Candy Bars": {"skin": "e8b494", "hair": "5a3020", "hair_style": "short", "top": "4a7ac8", "print": "f0f0f0", "legs": "8a7a58", "shorts": true, "tall": 0.66},
 	"Baker On The Early Shift": {"skin": "b07a58", "hair": "2a2220", "beard": "tache", "top": "f4f4f0", "legs": "8a96a4", "hat": "toque", "belly": 0.7, "tall": 0.99},
-	"Mail Carrier": {"skin": "b87a58", "hair": "3a3030", "hair_style": "neck", "top": "a8c0dc", "legs": "3a4660", "shorts": true, "socks": "f0f0f0", "shoes": "2a2a2a", "hat": "cap", "hat_c": "3a4660", "tall": 0.98},
+	"Mail Carrier": {"skin": "b87a58", "hair": "3a3030", "hair_style": "short", "top": "a8c0dc", "legs": "3a4660", "shorts": true, "socks": "f0f0f0", "shoes": "2a2a2a", "hat": "cap", "hat_c": "3a4660", "tall": 0.98},
 	"Bus Driver Off Duty": {"skin": "9a6448", "hair": "4a4040", "hair_style": "short", "top": "8ab0d8", "tie": "2a3a5a", "legs": "2a3a5a", "hat": "cap", "hat_c": "2a3a5a", "belly": 0.5, "tall": 1.0},
 }
 ## Said in passing, when he's close.
