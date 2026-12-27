@@ -519,7 +519,7 @@ func settings() -> void:
 		return [func() -> String: return "%s: %d%%" % [name_, roundi(float(Settings.get(k)) * 100)], func(way: int) -> void:
 			Settings.set(k, clampf(float(Settings.get(k)) + way * 0.1, 0.0, 1.0))
 			Settings.save(), 1, ""]
-	var back := func() -> void:
+	var back := func() -> void: # and this save keeps its own as they're changed, for whoever closes the game from here
 		Saves.keep(self)
 		_shut()
 	var sure := [0] # asked, and then done
@@ -527,15 +527,15 @@ func settings() -> void:
 		["Controls", func() -> void: ui.over.add_child(_awake(ButtonsPage.new({"back": _shut}))), 0, "See and change every button."],
 		[func() -> String: return "Text: " + ("large" if Settings.large else "regular"), func(_w: int) -> void: Settings.large = not Settings.large; Settings.save(), 1, ""],
 		pct.call("music", "Music"), pct.call("sound", "Sounds"),
-		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "Hold %s to hurry any talk along." % Controls.key("use")],
+		[func() -> String: return "Talking speed: " + ["slow", "regular", "fast", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(); Saves.keep(self), 1, "Hold %s to hurry any talk along." % Controls.key("use")],
 		[func() -> String: return "Button hints: " + ["while they're new", "always", "never"][Settings.hints], func(way: int) -> void: Settings.hints = posmod(Settings.hints + way, 3); Settings.save(), 1, "Stand still for a bit, and they come back."],
 		[func() -> String: return "Green arrow: " + ("on" if Settings.arrow else "off"), func(_w: int) -> void: Settings.arrow = not Settings.arrow; Settings.save(), 1, "Off: find your way by the map (%s)." % Controls.key("map")],
-		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(), 1, "One press: he runs until he stops walking."],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), func(_w: int) -> void: Settings.run_on = not Settings.run_on; Settings.save(); Saves.keep(self), 1, "One press: he runs until he stops walking."],
 		[func() -> String: return "Rumble: " + ("on" if Settings.rumble else "off"), func(_w: int) -> void: Settings.rumble = not Settings.rumble; Settings.save(); Sound.play("bonk", -10.0), 1, ""],
 		[func() -> String: return "Pixels: " + ["", "fine", "chunky", "very chunky"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, ""],
 		[func() -> String: return "Outlines: " + ("on" if Settings.outlines else "off"), func(_w: int) -> void: Settings.outlines = not Settings.outlines; Settings.save(), 1, "A dark line around people and things."],
 		[func() -> String: return "Smoothness: " + {30: "30 a second", 40: "40 a second", 45: "45 a second", 60: "60 a second", 0: "as smooth as it goes"}.get(Settings.speed, "as smooth as it goes"), func(way: int) -> void: Settings.speed = [0, 60, 45, 40, 30][posmod([0, 60, 45, 40, 30].find(Settings.speed) + way, 5)]; Settings.save(), 1, "Lower saves battery."],
-		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(); Saves.keep(self), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Full screen: " + ("on" if Settings.full else "off"), func(_w: int) -> void: Settings.full = not Settings.full; Settings.save(), 1, ""],
 		[func() -> String: return "Shakes and flashes: " + ("on" if Settings.jolts else "soft"), func(_w: int) -> void: Settings.jolts = not Settings.jolts; Settings.save(), 1, ""],
 		[func() -> String: return ["Reset this page", "Reset it all? Press again", "Done. It's how it came"][sure[0]], func() -> void:

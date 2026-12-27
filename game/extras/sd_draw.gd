@@ -202,7 +202,7 @@ static func _desk(s: Story) -> void:
 		await _tells(s)
 		return
 	if has("way"):
-		await g.talk([[CYRIL, {"cards": "Take your time in there. I'd say I'm busy, but you've got the card.", "talk": "Mind the drum, %s. It's jammed. I've told you that. It's on the form.", "sneak": "I've been around twice. There's nobody here. ...Good evening."}[str(sub().way)].replace("%s", _title())]])
+		await g.talk([[CYRIL, {"cards": "Take your time in there. I'd say I'm busy, but you've got the card.", "talk": "Watch the drum, %s. It's jammed. I've told you that. It's on the form.", "sneak": "I've been around twice. There's nobody here. ...Good evening."}[str(sub().way)].replace("%s", _title())]])
 		return
 	if not has("met"):
 		await g.talk([[CYRIL, "Raffle's closed."], ["Norb", "I just want to see the drum."], [CYRIL, "The drum's jammed. It jammed on May 8, 1971, at two minutes past eight."], ["Norb", "Has anybody tried to FIX it?"],

@@ -238,6 +238,7 @@ static func _ride(g: Game, secs: float, f: Callable, off: Variant = null) -> voi
 		var t := 0.0
 		while t < secs and is_instance_valid(n) and g.norb == n:
 			await g.get_tree().process_frame
+			if not is_instance_valid(g) or not g.is_inside_tree(): return # he's quit, halfway through
 			if g.get_tree().paused: continue
 			t += g.get_process_delta_time()
 			f.call(minf(t, secs))
@@ -288,6 +289,7 @@ static func _swing(g: Game, n: Node3D, line: String) -> void:
 		if int(t * 2.4 / PI) != last[0]:
 			last[0] = int(t * 2.4 / PI)
 			Sound.play("creak", -17.0, 1.3))
+	if not is_instance_valid(g): return
 	if is_instance_valid(seat): seat.rotation.x = 0.0
 	if line != "": g.bark(line)
 
@@ -306,6 +308,7 @@ static func _slide(g: Game, n: Node3D) -> void:
 			g.norb.pose = "sit"
 			var k := pow(clampf((t - 1.6) / 1.2, 0.0, 1.0), 2.0)
 			g.norb.position = n.position + b * Vector3(0, lerpf(1.18, -0.2, k), lerpf(-0.5, 1.4, k)), n.position + b * Vector3(0, 0, 1.9))
+	if not is_instance_valid(g): return
 	g.bark(say("slide"))
 
 
@@ -321,6 +324,7 @@ static func bounce(g: Game, n: Node3D) -> void:
 		var k := fposmod(t, 0.8) / 0.8
 		g.norb.pose = "stand"
 		g.norb.position = n.position + Vector3(0, 0.6 + 4.0 * k * (1.0 - k) * [0.3, 0.6, 0.9, 1.3, 1.0, 0.6, 0.3, 0.0][mini(hop, 7)], 0))
+	if not is_instance_valid(g): return
 	g.bark(say("bounce"))
 
 
@@ -349,6 +353,7 @@ static func shoot(g: Game, n: Node3D) -> void:
 		if g.robot: t += 0.5
 		else:
 			await g.get_tree().process_frame
+			if not is_instance_valid(g) or not g.is_inside_tree(): return # he's quit, halfway through
 			if g.get_tree().paused: continue
 			t += g.get_process_delta_time()
 	if is_instance_valid(ball): ball.queue_free()

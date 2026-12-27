@@ -18,7 +18,7 @@ const SPOTS := {
 		"sells": [["A Blue", 1, ["It tastes like the color. I couldn't tell you which fruit was in charge.", "My tongue's blue. If I'm ever missing, that's how they'll know me."]],
 			["A Big Blue", 2, ["It's got two straws. I used both. Nobody was coming.", "Halfway down it says \"KEEP GOING\". So somebody's on my side."]],
 			["The Bucket", 3, ["It's got a handle. It's got a lid with a handle. I walked out of there like a milkman.", "Dot rang it up as a plumbing item."]]]},
-	"bt_diner": {"in": "pudding", "who": "Wanda", "verb": "Order something", "ask": "Order something", "says": ["What can I get you, hon?", "Kitchen's open. Mind the third stool.", "Sit anywhere. You'll sit in the corner, but sit anywhere."],
+	"bt_diner": {"in": "pudding", "who": "Wanda", "verb": "Order something", "ask": "Order something", "says": ["What can I get you, hon?", "Kitchen's open. Watch the third stool.", "Sit anywhere. You'll sit in the corner, but sit anywhere."],
 		"sells": [["Coffee", 1, ["She fills it up when I look away. I've never seen the bottom of this cup.", "It's hot and it's brown, and she remembered how I take it. I take it with a lid."]],
 			["Fries", 2, ["One of them's curly. It's a straight fries place. I'm keeping quiet about it.", "I made a small log cabin. Then I ate the evidence that I'd been happy."]],
 			["Grilled cheese", 3, ["She cuts it corner to corner. That's how you know somebody's thinking of you.", "It's two slices of bread keeping a secret, and I got it out of them."]]]},

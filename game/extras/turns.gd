@@ -291,7 +291,7 @@ const SETS := {
 		"good": ["There goes the king. He didn't even say GOOD GAME.", "Off the edge! And the queen never moved a HAIR!", "That's checkmate. That's better than checkmate. He's on the grass."],
 		"no": ["That one was ours. It's under the bench. Again.", "It's gone down the drain. I'll get it later. Again.", "The truck's good. I'll give it that. Again."], "slow": "He's still up there. We're out of trucks till tomorrow. Again."},
 	"roll": {"kind": "roll", "title": "WHO'S A PERSON", "ask": "Cross out everybody who ISN'T a person. Look at where he leaves the paper.",
-		"list": [["MR. A. HEDGE", "Butter Street. Leave it in him.", false, "Mr. Hedge. He was a good listener. He was a hedge."], ["ROSE BUSCH", "12 Syrup Street. Mind the dog.", true, "She's got a dog. A bush wouldn't get a dog. It'd know better."],
+		"list": [["MR. A. HEDGE", "Butter Street. Leave it in him.", false, "Mr. Hedge. He was a good listener. He was a hedge."], ["ROSE BUSCH", "12 Syrup Street. Watch the dog.", true, "She's got a dog. A bush wouldn't get a dog. It'd know better."],
 			["MR. F. HYDRANT", "Corner of Whisk Lane. Short, red.", false, "Short, red, and full of water. I've got an UNCLE like that. But no."], ["MS. L. POST", "Syrup Street. Tie it on.", false, "You don't tie a paper to a woman."],
 			["STEPHEN STONE", "4 Waffle Street. He's upstairs.", true, "He's got an upstairs. A rock hasn't got an upstairs."], ["MRS. B. DRAIN", "Butter Street. Drop it in.", false, "She's a long way down. You have to wait for the splash."],
 			["WOODY FENCE", "9 Waffle Street. Tips at Christmas.", true, "He tips. A fence has never given anybody a dollar."], ["MR. W. BARROW", "Behind the Finches'. Tip him first.", false, "You don't tip him money. You just tip him."],

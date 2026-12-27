@@ -19,7 +19,7 @@ const SNEAK := {"side": "sd_toaster", "door": "barndoor", "room": Rect2(103, 25,
 		["Hold it there! What's that behind your back?", ["\"It's broken.\"", "...Is it? Leave it on the bench, friend. I never saw you."], ["\"Nothing.\"", "Then you've come to take something. It's one or the other."], ["\"It's my other hand.\"", "Then you can use it to open the door."]],
 		["You're not from head office?", ["\"Do I LOOK like I'm from head office?\"", "...No. No, you've got gravy on you. Carry on."], ["\"Yes.\"", "In sandals? Out you go, friend."], ["\"Who's asking?\"", "The man with the flashlight. It's in the job."]],
 		["You again. What's it about THIS time?", ["\"I heard a hum.\"", "That's a sixty cycle! You can HEAR that? ...Go on. Two minutes. Listen."], ["\"I left something.\"", "Everybody leaves something here. That's how we've got twenty six."], ["\"The door was open.\"", "It wasn't. I check it every hour. I've got nothing else to check."]]],
-	"back": ["I've got to walk you out. It's the only thing on the list that I haven't done tonight.", "Mind the step. I fixed that, too.", "Out you go. Come back at nine and BUY something."],
+	"back": ["I've got to walk you out. It's the only thing on the list that I haven't done tonight.", "Watch the step. I fixed that, too.", "Out you go. Come back at nine and BUY something."],
 	"why": "He was in with the toasters, Barb. The night man says he was no trouble. He says he hummed."}
 const LOOKS := {
 	"sd_to_box": ["The box by the workbench", "\"RETURNS. DEAD. DO NOT SELL.\" It's empty. There's a chalk line on the side for every one that's gone. It's a very neat escape.", "The box that says DEAD is empty. Whatever was in it has gotten up."],

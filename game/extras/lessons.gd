@@ -123,7 +123,7 @@ const CASES := [
 					["Norb", "And there's a thumbprint on the last one. It's yellow. It's still wet."], ["Norb", "So he's close."]]},
 			],
 		"at": "@Officer Tweed", "place": "pudding", "hint": "The paint's still wet. The square's right next to the Sheriff's, on Maple Street. There's somebody by the statue, with an easel.",
-		"talk": [[HIM, "Good evening, sir. Mind the edges. It's drying."], ["Norb", "I know you took something. I've been through my pockets. I've been through my files."], [HIM, "Yes, sir. I left a receipt."], ["Norb", "The word's run. It says \"RECEIVED: 1 (ONE)\", and then it's just blue."],
+		"talk": [[HIM, "Good evening, sir. Watch the edges. It's drying."], ["Norb", "I know you took something. I've been through my pockets. I've been through my files."], [HIM, "Yes, sir. I left a receipt."], ["Norb", "The word's run. It says \"RECEIVED: 1 (ONE)\", and then it's just blue."],
 			[HIM, "I'm sorry, sir. I was working fast. The light was going."]],
 		"q": ["My HAT. This one's a copy", "NOTHING. You lost your nerve", "An HOUR. You took an hour of my time"], "right": 2,
 		"wrong": ["I wouldn't, sir. It'd be like taking the roof off.", "I had it all, sir. From eight till nine.", ""],
