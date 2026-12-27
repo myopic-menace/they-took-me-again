@@ -168,7 +168,9 @@ static func _listen(g: Game, who: String) -> void:
 	g.face(g.norb, p)
 	await g.say(who, q.hi)
 	for l: Array in q.go:
+		g.story.right = [l[0], l[2]].find("Mm-hm.")
 		var k := await g.ask([l[0], l[2]])
+		g.story.right = -1
 		g.hush()
 		await g.say("Norb", l[k * 2])
 		if l[k * 2] == "Mm-hm.": Sound.play("clue", -12.0)
@@ -252,9 +254,8 @@ static func robot(g: Game) -> void:
 		if g.place.path(g.place.spots["in"], g.place.nearest_free(Vector3(ILL[who].at[0], 0, 4.0))).is_empty(): bad.call("he can't get to " + who)
 		for l: Array in ILL[who].go: if [l[0], l[2]].count("Mm-hm.") != 1: bad.call("there's one \"Mm-hm.\" each time: " + l[0])
 		if note().hint == "": bad.call("no hint")
-		for i in 40: # one right answer at a time is all he can manage, so it's as it comes
+		for i in 6:
 			if heard().has(who): break
-			s.right = -1
 			await s.use("@" + who)
 		if not heard().has(who): bad.call("%s won't say" % who)
 		await s.use("@" + who)
