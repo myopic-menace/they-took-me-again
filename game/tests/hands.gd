@@ -1227,6 +1227,18 @@ func pausing() -> void:
 	check(get_tree().paused and page() is Mini.Menu, "start pauses a conversation")
 	check(not page().rows.any(func(q: Array) -> bool: return q[0] is String and q[0] == "Title screen"), "and doesn't offer the title screen halfway through")
 	var line: String = g.ui.talk_text.text
+	var history := Said.lines.duplicate()
+	Said.note("Norb", "One more thing.\n".repeat(24), UI.TEXT)
+	var log_page := Said.new({"back": g._shut})
+	g.ui.over.add_child(g._awake(log_page))
+	await frames(3)
+	check(log_page.heights.back() > Said.WINDOW.y and log_page.paper.clip_contents, "a speech taller than the page has a scrolling window")
+	log_page.up = 100000
+	log_page.step(0)
+	check(is_equal_approx(log_page.up, log_page.tall - Said.WINDOW.y), "scrolling stops at the oldest line")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	Said.lines = history
 	await frames(200)
 	check(g.ui.talk_text.text == line, "nobody talks while it's paused")
 	await press(JOY_BUTTON_B)
