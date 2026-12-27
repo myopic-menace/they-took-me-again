@@ -292,7 +292,7 @@ static func _garage(g: Game, v_: int) -> void:
 			match await _chose(g, "wy_garage", ["Push it", "Have a word with it", "Sit down and watch"]):
 				0:
 					Sound.play("groan")
-					await g.talk([["Norb", "Nnngh."], [D, "It's MOVED. It's up an inch!"], [D, "I can see sandals."]])
+					await g.talk([["Norb", "Nnngh."], [D, "It's moved. It's up an inch!"], [D, "I can see sandals."]])
 				1:
 					Sound.play("creak")
 					await g.talk([["Norb", "Listen. Nobody's making you. You take as long as you want."], [D, "...It's gone up an inch."], ["Norb", "They only ever get shouted at."]])
@@ -307,7 +307,7 @@ static func _garage(g: Game, v_: int) -> void:
 				1: await g.talk([[D, "Thank it? It's had eleven years off me."], ["Norb", "That's why it's got to be you."]])
 				2: await g.talk([[D, "Nothing at all?"], ["Norb", "You'll be standing in a door that's open. That's the whole speech."]])
 		2:
-			await g.talk([["Norb", "It's OPEN."], [D, "It went up at four this morning. By itself. There wasn't anybody here."], ["Norb", "Oh."], [D, ["I said \"good morning\" anyway. A cat looked at me.", "I thanked it anyway. It went back down a bit. I think it was moved.", "So I just stood in it. You were right. I stood there till it got light."][pick("wy_garage", 1)]],
+			await g.talk([["Norb", "It's open."], [D, "It went up at four this morning. By itself. There wasn't anybody here."], ["Norb", "Oh."], [D, ["I said \"good morning\" anyway. A cat looked at me.", "I thanked it anyway. It went back down a bit. I think it was moved.", "So I just stood in it. You were right. I stood there till it got light."][pick("wy_garage", 1)]],
 				["Norb", "So that's it. You're out."], [D, "I'm out. It's wonderful."], [D, "...I can't get it to shut."], ["Norb", "I'll sit down."]])
 			Purse.earn(g, 9, "He's cut the ribbon into tickets. He's buying yours back.")
 
@@ -323,7 +323,7 @@ static func _lids(g: Game, v_: int) -> void:
 			else: await g.talk([["Norb", "I didn't see a thing. Keep to the right."], ["Norb", "It's gone up the road. There are pots in this town that've been waiting years."]])
 		1:
 			await g.talk([["Norb", "\"GONE: 63.\" It's underlined."], ["Norb", "\"WHOEVER'S HELPING THEM: THEY'LL BE SORRY. IT'S ALL SAUCEPANS OUT THERE.\""], ["Norb", "Nobody fits anything if they stay in a factory. I read that. On a napkin. I wrote the napkin."]])
-			if await _chose(g, "wy_lids", ["Put up a sign for the lids", "Put out a pot"]) == 0: await g.talk([["Norb", "\"POTS, THIS WAY.\" I've put an arrow on it."], ["Norb", "I don't know if they can read. I don't know if they CAN'T."]])
+			if await _chose(g, "wy_lids", ["Put up a sign for the lids", "Put out a pot"]) == 0: await g.talk([["Norb", "\"POTS, THIS WAY.\" I've put an arrow on it."], ["Norb", "I don't know if they can read. I don't know if they can't."]])
 			else: await g.talk([["Norb", "It's one of Mom's. It lost its lid in the move. She's never got over it."], ["Norb", "I'll just leave it here. No pressure."]])
 		2:
 			await g.talk([["Norb", "\"GONE: 64.\" And then it stops."], ["Norb", "There's a pot on the sidewalk, and there's a lid on it. It's a perfect fit." if pick("wy_lids", 1) == 1 else "There's a pot under my sign, and there's a lid on it. It's a perfect fit. Somebody read it."],
@@ -356,7 +356,7 @@ static func _ride(g: Game) -> void:
 	Sound.play("clunk")
 	await g.ui.fade(0.0, 0.35)
 	g.loose()
-	if box().has("belt"): g.bark(Fresh.of(["Straight through. I kept my elbows in.", "It's dark, it's warm, and somebody stamps you. I've got \"9 INCH\" on my sleeve.", "I've been inspected. I PASSED."]))
+	if box().has("belt"): g.bark(Fresh.of(["Straight through. I kept my elbows in.", "It's dark, it's warm, and somebody stamps you. I've got \"9 INCH\" on my sleeve.", "I've been inspected. I passed."]))
 	else: await g.talk([["Norb", "I'm on the other side of the factory."], ["Norb", "I went through a stamp. It says I'm a \"9 INCH, WITH KNOB\". I'm choosing to be flattered."]])
 	box()["belt"] = 1
 
@@ -381,6 +381,7 @@ static func _play(last: int, db := 0.0) -> void:
 ## Comes down the street from whatever there is to find, till he's found it. After that only now and then, and only if he's near.
 class Trail extends Node3D:
 	var next := 3.0
+	var sent := 0 # since he got here: after a few, he's either seen it or he isn't interested
 	var going: Array = [] # [what, which way, how old, its kind, which one it's from]
 
 	func _process(dt: float) -> void:
@@ -415,7 +416,8 @@ class Trail extends Node3D:
 			var way := Vector3(me.x - at.x, 0, me.z - at.z)
 			if absf(way.x) > 62.0 or absf(way.z) > (10.0 if id != "wy_lids" else 16.0) or way.length() < 5.0: continue
 			send(id, at, me)
-			next = randf_range(5.0, 7.5) if Wayside.n(id) == 0 else 40.0
+			sent += 1
+			next = 40.0 if Wayside.n(id) > 0 or sent > 8 else 11.0 if id == "wy_chimes" else randf_range(5.0, 7.5)
 			if id == "wy_chimes": Wayside._play(Wayside.pick(id, 0) if Wayside.n(id) else -1, -9.0 - way.length() * 0.28)
 			if Wayside.n(id) == 0 and not Wayside.sub("saw").has(id) and g.busy == 0 and g.guards.is_empty() and g.norb.talking <= 0.0 and not g.robot:
 				Wayside.sub("saw")[id] = 1
