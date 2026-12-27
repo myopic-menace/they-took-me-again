@@ -34,7 +34,7 @@ const ALL := {
 		"right": [["Norb", "Empty? It's warm in there. It bubbles. It's got a Rhonda in it."], ["Norb", "He's a good kid. He lies like he's reading it off a card."]]},
 }
 const ASK := ["Hold on. These can't all be true.", "Wait. Somebody's told me something that isn't so.", "Hang on. One of these doesn't go with the rest."]
-const SEEN := ["No, that one's good. I saw it myself.", "I was standing right there. That one's true.", "Nobody told me that. I found it."]
+const SEEN := ["No, that one's good. I saw it myself.", "I've looked at that one twice. It's true.", "Nobody told me that. I found it."]
 const HEARD_SO := ["No. That goes with everything else I've got.", "There's nothing here that says that's wrong.", "I've got no reason to cross that out. I looked for one."]
 const SURE := "I'm sure of this one. So what can't be true, if this is?"
 const SHOWN := 4
@@ -97,7 +97,8 @@ static func sort(s: Story, c: Dictionary) -> bool:
 	if not box().has("shown"):
 		box()["shown"] = 1
 		g.ui.toast("One of these isn't true", "Cross out the one that can't be, if the others are.", UI.AMBER)
-	g.ui.note(Clues.got(id), Proof.at(id, sure) if Proof.tried(id).has("rung") else -1)
+	if Proof.tried(id).has("rung"): g.ui.note([Clues.line(id, sure)], 0) # the choices are his clues already. The paper's only for the one with the ring
+	else: g.ui.note([])
 	await s.say("Norb", Fresh.of(ASK))
 	while true:
 		var all := choices(id)
@@ -123,7 +124,7 @@ static func sort(s: Story, c: Dictionary) -> bool:
 		await s.say("Norb", Fresh.of(HEARD_SO if str(c.stops[i].at).begins_with("@") else SEEN))
 		Proof._missed(s, c, Proof.CLUE_COSTS)
 		if Proof.tried(id).has("rung"):
-			g.ui.note(Clues.got(id), Proof.at(id, sure))
+			g.ui.note([Clues.line(id, sure)], 0)
 			await s.say("Norb", SURE)
 	return false
 

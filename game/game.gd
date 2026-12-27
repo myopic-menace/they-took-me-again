@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.77.1"
+const VERSION := "0.77.2"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -82,7 +82,8 @@ static func norb_look() -> Dictionary:
 	if G.looks.get("shoes", "") == "bowling":
 		l.erase("sandals")
 		l.shoes = "d86a5a"
-	return l
+	var df := Disguise.wearing()
+	return l if df == "" else Disguise.dressed(l, df)
 
 
 func _notification(what: int) -> void:
@@ -565,19 +566,27 @@ func _leave() -> void:
 	alarm = 0.0
 
 
+## They're gone at once, before the next town goes up, and not at the end of the frame: there's no room on the graphics card
+## for two towns and everywhere else he's been, and whatever doesn't fit is never drawn at all.
+func _lose(old: Array) -> void:
+	if place in old: place = null
+	if stage.place in old: stage.place = null
+	for p: Place in old: p.free()
+
+
 ## Takes Norb somewhere. `spot` is a name from the place, or a point.
 func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	if not quick and ui.black.color.a < 0.9:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
-	for p: Place in _gone: p.queue_free()
+	_lose(_gone)
 	_gone.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:
 			if places.has(k):
-				places[k].queue_free()
+				_lose([places[k]])
 				places.erase(k)
 	place = get_place(which)
 	stage.show_place(place)
@@ -777,6 +786,7 @@ func say(who: String, text: String, alias := "") -> void:
 	text = Hours.fit(text)
 	ui.say(who, text, alias)
 	Dossier.heard(who)
+	MomBook.heard(self, who, text)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
 	ui.painted.material = ui.face.material
 	if who == "Goose": Flock.call_out(text)
@@ -1019,13 +1029,16 @@ static func leave(code := 0) -> void:
 ## The case files, the dossier, and The Board: three pages of one folder.
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
+		var m: Mini = (Wall.Page.new() if Wall.on() else Mini.Board.new()) if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
 		var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
 		var called := {"files": "Files", "people": "Dossier", "board": "Board"}
 		if which in ["book", "secrets"]: m.sides = ["", "Files"]
 		elif all.size() == 2: m.sides = ["", called[all[1 - all.find(which)]]]
 		elif all.size() > 2: m.sides = [called[all[posmod(all.find(which) - 1, all.size())]], called[all[posmod(all.find(which) + 1, all.size())]]]
 		await play(m)
+		if m is Wall.Page and m.opened != "":
+			Wall.begin(self, m.opened)
+			return
 		if m is Dossier.Page and not m.way.is_empty():
 			lead(m.way)
 			return
@@ -1342,7 +1355,7 @@ func guard(who: String, look: String, points: Array, opts := {}) -> Person:
 	cone.material_override = m
 	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(cone)
-	guards.append({"p": p, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
+	guards.append({"p": p, "who": who, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
 	p.tree_exiting.connect(func() -> void:
 		if is_instance_valid(cone): cone.queue_free())
 	return p
@@ -1395,6 +1408,10 @@ func _guards(dt: float) -> void:
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
 			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+		if sees and Disguise.grace > 0.0: sees = false # they're still working out what was wrong with him
+		elif sees and Disguise.fits(G.place, q.who): # one of them, as far as they know
+			sees = false
+			Disguise.eyed(self, q, dt)
 		if sees:
 			q.saw += dt * (1.75 - to_me.length() / reach * 1.1) * Settings.by(0.65, 1.0) * story.easier() # a second and a half from the far edge, to step back in
 			if q.saw > 0.25 and not q.has("yelled"):
@@ -1409,6 +1426,7 @@ func _guards(dt: float) -> void:
 				q.erase("yelled")
 		worst = maxf(worst, q.saw)
 		_draw_cone(q, reach)
+	worst = maxf(worst, minf(0.99, Disguise.bar(self, dt)))
 	alarm = worst
 	ui.show_caught(worst)
 	if worst >= 1.0 and not tied() and not robot:
@@ -1427,6 +1445,7 @@ func _draw_cone(q: Dictionary, reach: float) -> void:
 		return
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var c := Color(1.0, 0.85, 0.3, 0.30).lerp(Color(1.0, 0.25, 0.2, 0.5), clampf(q.saw * 1.6, 0, 1))
+	if q.saw < 0.05 and Disguise.fits(G.place, q.who): c = Color(0.45, 0.9, 0.75, 0.2) # they'll see him, and that's all right
 	var last := Vector3.ZERO
 	for i in 15:
 		var a := p.rotation.y - 0.62 + 1.24 * i / 14.0

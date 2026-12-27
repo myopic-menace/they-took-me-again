@@ -19,6 +19,7 @@ static func looks() -> Dictionary:
 	for q: Array in [["cow", {"hat": "cow"}], ["beige", {"coat": "beige"}], ["pants", {"pants": "wrong"}], ["shoes", {"shoes": "bowling"}]]:
 		G.looks = q[1]
 		all["Norb, " + q[0]] = Game.norb_look()
+	for id: String in Disguise.WEAR: all["Norb, as " + id] = Disguise.dressed(Cast.NORB.duplicate(), id)
 	G.looks = {}
 	G.place = "museum"
 	all["Norb, museum"] = Game.norb_look()

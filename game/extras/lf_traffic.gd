@@ -29,8 +29,12 @@ static func on(p: Place) -> bool: return p != null and p.key == "pudding"
 ## How many there should be about, around him, at this hour.
 static func want(p: Place, at: Vector3, h: float) -> int:
 	if Extras.having("no_cars").any(func(f: GDScript) -> bool: return f.call("no_cars", p, at)): return 0
-	var n := 1 if h < 5.5 or h >= 23.0 else 2 if h >= 21.0 or h < 6.5 else 5 if h >= 7.5 and h < 9.0 or h >= 16.5 and h < 18.5 else 4
-	return clampi(n - int(quiet(p, at)), 1, maxi(2, 10 - Parked.near(p, at))) # ten cars about him, counting the parked ones
+	var n := 1 if h < 5.0 or h >= 23.0 else 2 if h >= 21.0 or h < 6.5 else 3 if h >= 19.5 else 5 if h >= 7.5 and h < 9.0 or h >= 16.5 and h < 18.5 else 4
+	return clampi(n - int(quiet(p, at)), 0 if n == 1 else 1, maxi(2, 10 - Parked.near(p, at))) # ten cars about him, counting the parked ones
+
+
+## How long till the next one, once one's gone by. At night the road's empty for a while in between.
+static func _gap(h: float) -> float: return randf_range(35.0, 90.0) if h < 5.0 or h >= 23.0 else randf_range(10.0, 28.0) if h >= 21.0 or h < 6.0 else randf_range(0.8, 3.0)
 
 
 ## Houses, and nothing else, for a way around.
@@ -254,15 +258,17 @@ static func run(g: Game, dt: float) -> void:
 		if c.n == null or not is_instance_valid(c.n) or not _drive(g, c, dt, folk):
 			_gone(c)
 			cars.remove_at(i)
+			if g.hour >= 21.0 or g.hour < 6.0: _next = maxf(_next, _gap(g.hour))
 		elif not c.has("keep"): n += 1
 	for k: int in _own.keys(): # whoever had it has gone home with it
 		if not cars.any(func(c: Dictionary) -> bool: return is_same(c, _own[k])): _own.erase(k)
 	_next -= dt
 	if _next <= 0.0:
-		_next = randf_range(0.8, 3.0) if n < want(p, me, g.hour) else 2.0
+		_next = _gap(g.hour) if n < want(p, me, g.hour) else 2.0
 		if n < want(p, me, g.hour):
 			var q := _somewhere(g)
 			if not q.is_empty(): start(g, q[0], q[1])
+			else: _next = 2.0
 
 
 ## Anybody on foot who isn't in place.folk. Whoever walks them fills this in, every frame.

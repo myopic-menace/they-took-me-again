@@ -100,11 +100,10 @@ static func place(key: String, p: Place) -> void:
 
 # ================================================================ opening hours
 
-## In the first chapters the story says what time it is, so nobody shuts on him.
+## In some parts of the story the clock stands still, and nobody shuts on him by day (Hours.trading).
 static func open(id: String) -> bool:
-	if not Hours.whole() or Gear.wanted(id): return true
-	var h: Array = info(id).hours
-	return G.hour >= float(h[0]) and G.hour < float(h[1])
+	if Gear.wanted(id) and (not AfterHours.on() or G.hour >= 6.5 and G.hour < 20.5): return true # the story needs something from there. At night he can wait at the door
+	return Hours.trading(info(id).hours[0], info(id).hours[1])
 
 
 static func clock(h: float) -> String: return "midnight" if h >= 24.0 else "noon" if h == 12.0 else "%d %s" % [int(h) if h < 13.0 else int(h) - 12, "AM" if h < 12.0 else "PM"]
