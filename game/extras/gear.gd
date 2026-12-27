@@ -22,6 +22,9 @@ const ALL := {
 const MINE := {"zinc": "The sun would take twice as long to get to me.", "cards": "People would tire me out a lot less.", "lamp": "I'd find something in more drawers. And I could work in the dark.", "felt": "I'd sneak faster. Guards would have to be closer to notice me.",
 	"flask": "My Fizz would last a lot longer.", "loupe": "Every case would pay $2 more, and I'd be more credible. By three.", "point": "I'd explain, and they'd drop off a lot sooner."}
 const MORE := {"lens": ["A zoom lens", 30, "Circuit Barn"]}
+## The word on the cards, in strokes: from and to, a letter to each step across and two up.
+const BUSY := [[0, 0, 0, 2], [0, 2, 0.6, 1.5], [0.6, 1.5, 0, 1], [0, 1, 0.65, 0.5], [0.65, 0.5, 0, 0], [1.2, 2, 1.2, 0], [1.2, 0, 1.8, 0], [1.8, 0, 1.8, 2],
+	[3.0, 2, 2.4, 2], [2.4, 2, 2.4, 1], [2.4, 1, 3.0, 1], [3.0, 1, 3.0, 0], [3.0, 0, 2.4, 0], [3.6, 2, 3.9, 1], [4.2, 2, 3.9, 1], [3.9, 1, 3.9, 0]]
 const POCKETS := 3
 const ORDER := ["zinc", "cards", "lamp", "felt", "loupe", "flask", "point"] # by price
 const KEEPS := ["gear"]
@@ -367,7 +370,8 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 			m.cyl(v.call(0, 0, 0), 0.13, 0.14, 0.11, Color("f4f4ee")).cyl(v.call(0, 0.11, 0), 0.15, 0.15, 0.05, Color("e88a2a")).box(v.call(0, 0.055, 0.137), v.call(0.13, 0.06, 0.012), Color("e8c040"))
 		"cards":
 			for i in 3: m.box(v.call(-0.09 + i * 0.015, 0.02 + i * 0.035, 0), v.call(0.26, 0.03, 0.17), Color("f8f4e6"))
-			m.box(v.call(0.1, 0.12, 0.03), v.call(0.27, 0.17, 0.012), Color("fffdf4")).say(v.call(0.1, 0.12, 0.042), Vector3.ZERO, "BUSY", 0.075, Color("a83028"))
+			m.box(v.call(0.06, 0.15, 0.09), v.call(0.36, 0.22, 0.012), Color("fffdf4"))
+			for q: Array in BUSY: m.bar(v.call(-0.087 + q[0] * 0.07, 0.1 + q[1] * 0.05, 0.1), v.call(-0.087 + q[2] * 0.07, 0.1 + q[3] * 0.05, 0.1), 0.009, Color("a83028"), 0, 0.05, 6) # not a label: those don't show in every picture
 		"lamp":
 			for i in 14: m.bar(v.call(cos(TAU * i / 14) * 0.17, 0.1, sin(TAU * i / 14) * 0.17), v.call(cos(TAU * (i + 1) / 14) * 0.17, 0.1, sin(TAU * (i + 1) / 14) * 0.17), 0.025, Color("5a4030"))
 			m.bar(v.call(0, 0.13, 0.15), v.call(0, 0.13, 0.27), 0.075, brass, 0, 0.0, 14, 0.11).bar(v.call(0, 0.13, 0.27), v.call(0, 0.13, 0.275), 0.09, Color("fff0b0"), 0, 0.7, 14, 0.09)
@@ -380,8 +384,10 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 		"point":
 			m.bar(v.call(-0.26, 0.05, 0.06), v.call(-0.08, 0.13, 0.0), 0.03, dark, 0, 0.0, 8).bar(v.call(-0.08, 0.13, 0), v.call(0.1, 0.21, -0.05), 0.02, steel, 0, 0.05, 8).bar(v.call(0.1, 0.21, -0.05), v.call(0.26, 0.28, -0.1), 0.013, steel, 0, 0.05, 8).ball(v.call(0.27, 0.285, -0.1), v.call(0.028, 0.028, 0.028), Color("d8322a"))
 		"loupe":
-			m.xf = m.xf * Transform3D(Basis.from_euler(Vector3(0.3, 0.4, 0)), v.call(0, 0.13, 0))
-			m.bar(v.call(0, 0, -0.1), v.call(0, 0, 0.06), 0.08, dark, 0, 0.0, 16, 0.13).bar(v.call(0, 0, 0.06), v.call(0, 0, 0.09), 0.135, brass, 0, 0.0, 16, 0.135).bar(v.call(0, 0, 0.09), v.call(0, 0, 0.094), 0.11, Color("a8d8e8"), 0, 0.2, 16, 0.11)
+			# a black cup that widens up to the glass, leaning over so that the glass can be seen, and the cord it hangs on
+			m.xf = m.xf * Transform3D(Basis.from_euler(Vector3(0.62, 0, 0.12)), v.call(0, 0.02, -0.06))
+			m.cyl(v.call(0, 0, 0), 0.075, 0.135, 0.2, Color("3a3a42"), 0, 0.0, 16).cyl(v.call(0, 0.06, 0), 0.1, 0.103, 0.015, brass, 0, 0.0, 16).cyl(v.call(0, 0.2, 0), 0.145, 0.145, 0.03, brass, 0, 0.0, 16).cyl(v.call(0, 0.23, 0), 0.115, 0.115, 0.004, Color("a8d8e8"), 0, 0.2, 16)
+			for i in 8: m.bar(v.call(0.1 + sin(PI * i / 8.0) * 0.16, 0.05 + i * 0.02, 0), v.call(0.1 + sin(PI * (i + 1) / 8.0) * 0.16, 0.05 + (i + 1) * 0.02, 0), 0.01, Color("c84a3a"), 0, 0.0, 6)
 
 
 # ================================================================ a test
