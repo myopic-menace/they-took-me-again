@@ -299,7 +299,7 @@ const AWAY := {
 	"@Goldie": 219,
 	"@Kiran": 100,
 	"@Lyle, in line": 83,
-	"@Man With A Ladder": 64,
+	"@Man With A Ladder": 81,
 	"@Marlene, in line": 83,
 	"@Mom": 9,
 	"@Mrs. Hendershot": 19,
