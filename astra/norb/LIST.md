@@ -4,14 +4,14 @@ Source: main at 23d65fda9b0b936cb5b26a9660cdf95a4add095a. All portraits are 1024
 
 ## Disguises
 
-- [ ] `disguise-hv.png` — orange safety vest over blue shirt; cream hard hat
-- [ ] `disguise-st.png` — cream shirt, green apron, paper cap
-- [ ] `disguise-dl.png` — brown delivery uniform and brown cap with blank badge
-- [ ] `disguise-tr.png` — loud red patterned shirt, camera on strap, cream bucket hat
-- [ ] `disguise-gu.png` — blue guard uniform, black tie, blank badge, navy cap
-- [ ] `disguise-sc.png` — teal scrubs, white coat, stethoscope, no hat
-- [ ] `disguise-bw.png` — cream beekeeper suit, hat with mesh veil, face visible
-- [ ] `disguise-tx.png` — black tuxedo, bow tie, top hat
+- [x] `disguise-hv.png` — orange safety vest over blue shirt; cream hard hat
+- [x] `disguise-st.png` — cream shirt, green apron, paper cap
+- [x] `disguise-dl.png` — brown delivery uniform and brown cap with blank badge
+- [x] `disguise-tr.png` — loud red patterned shirt, camera on strap, cream bucket hat
+- [x] `disguise-gu.png` — blue guard uniform, black tie, blank badge, navy cap
+- [x] `disguise-sc.png` — teal scrubs, white coat, stethoscope, no hat
+- [x] `disguise-bw.png` — cream beekeeper suit, hat with mesh veil, face visible
+- [x] `disguise-tx.png` — black tuxedo, bow tie, top hat
 
 ## Fedoras and trilbies
 
