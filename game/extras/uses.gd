@@ -50,7 +50,7 @@ const STORY := {
 	"washkey": "It opens Spin Doctor, at night.",
 	"comickey": "It opens The Longest Box, at night.",
 	"hanger": "It goes on top of the radio, in the basement.",
-	"camera": "For proof. {photo} takes a picture, any time I'm out walking.",
+	"camera": "For proof. {photo} takes a picture, any time I'm out walking. A mission that needs one says so.",
 	"torch": "For the dark. {torch} turns it on and off.",
 	"note": "It's told me all it knows. Just to keep.",
 	"cash": "It's for a camera. Kiran sells them.",
