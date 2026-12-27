@@ -56,6 +56,9 @@ const HEARD := {
 	"sd_cord": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I told all forty of them whose it was."], ["Norb", "Were they angry?"], ["Sheriff Buckley", "Thirty of them asked if there was a waiting list."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "10:40. Your mother, in her good coat, with a very long rope and a little girl."], ["Norb", "You knew?"], ["Mrs. Hendershot", "I'm on the third socket, dear."]]},
+	"sd_lent": {
+		"Wanda": [["Wanda", "The Petersons were in. Both of them. In ONE booth."], ["Norb", "What did they have?"], ["Wanda", "One pie, two forks, and a saw. I put it by the coats."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "6:00. A Peterson, going over to borrow a rake."], ["Norb", "Which Peterson?"], ["Mrs. Hendershot", "They'd both set off, dear. They met in the middle."]]},
 	"sd_ducks": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say pine.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},

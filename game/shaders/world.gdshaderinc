@@ -11,6 +11,7 @@ global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
 global uniform float mains; // 0 when the power's out: nothing's lit that's plugged in (extras/bigday.gd)
+global uniform vec4 dead_block; // x, z, and the far corner, of a block that's got no power (extras/storm.gd)
 global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
 global uniform float daylight; // 1 with the sun up, 0 at night
 global uniform vec4 home_rect; // that house: x, z, and the far corner
