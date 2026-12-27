@@ -3,7 +3,8 @@ extends RefCounted
 ## What closing a case is worth: Good Boy Points, credibility, and one card that says so, in place of a string of notices.
 ## Credibility is G.cred, which nearly everything he does has always added to. It's never spent. A rank comes with every so many.
 ##
-## Extras.box("standing"): "rank" the last one he was told about, "hush" when somebody in the street may next say something.
+## Extras.box("standing"): "rank" the last one he was told about, "cards" how many have said what it's all for, "told" {"points",
+## "cred", "cash": he's been told what that one's for}, "hush" when somebody in the street may next say something.
 
 ## [how much, what he's called, what comes with it, what he says]. Ranks only ever go on the end.
 const RANKS := [
@@ -16,8 +17,9 @@ const RANKS := [
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
 ]
 const GOLD := Color("ffd05a")
-## What each thing he gets is for, in as few words as will do.
+## What each thing he gets is for, wherever it's shown. The card has room for no more than this.
 const FOR := {"points": "For rewards on Mom's chart", "cred": "Fills up to his next rank", "cash": "For the shops in town", "detect": "Each case earns more credibility"}
+const CARDS := 2 # how many cards say so
 const HATS := [["cr_press", "The Press Hat", "There's a card in the band. It says press. People tell you things. Mostly the time.", "won"]]
 const HELLO := {
 	2: ["Aren't you the one with the folder?", "Found anything good today?", "My cousin says you found something out. Good for you, dear.", "You're the detective. From Maple Street."],
@@ -115,6 +117,10 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	Said.note("Notice", "%s: %s" % [str(o.loose).capitalize(), c.end], Color("ff8a7a"))
 	G.save()
 	Sound.play("win")
+	o["why"] = int(box().get("cards", 0)) < CARDS
+	if o.why:
+		box()["cards"] = int(box().get("cards", 0)) + 1
+		for k: String in WHERE: told()[k] = 1
 	await s.g.play(Card.new(o))
 	Purse.enough(s.g, had)
 	Purse.earn(s.g, Purse.late(), "The Post went back and counted. It's for all the other ones.")
@@ -354,8 +360,44 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 	return true
 
 
+## The three things he collects, where each one goes, and what's worth having it for: for the notices, and for the page in the
+## pause menu. Somebody who's had them for hours is told as well, once.
+const WHERE := {"points": "Spend them at Mom's chart, in the kitchen.", "cred": "More of it raises his rank. Ranks come with perks.", "cash": "For the shops in town. Cases and odd jobs pay."}
+const EVERY := 45.0 # seconds between them
+static var _calm := 0.0
+
+
+static func told() -> Dictionary: return box().get_or_add("told", {})
+
+
+static func has(k: String) -> int: return G.points if k == "points" else G.cred if k == "cred" else Purse.cash()
+
+
+static func called(k: String) -> String:
+	if k == "points": return "%d Good Boy Point%s" % [G.points, "" if G.points == 1 else "s"]
+	return "Credibility: %d" % G.cred if k == "cred" else "$%d" % Purse.cash()
+
+
+## What the next rank brings, and when.
+static func next() -> String:
+	return "" if rank() + 1 >= RANKS.size() else "At %d: %s" % [RANKS[rank() + 1][0], RANKS[rank() + 1][2]]
+
+
+static func _explain(g: Game, dt: float) -> void:
+	if told().size() >= WHERE.size() or G.special != "" or G.hero != "Norb": return
+	_calm = 0.0 if g.tied() or g.ui.toasts.get_child_count() > 0 or Pace.hush(g.story) else _calm + dt
+	if _calm < 6.0 or G.seconds < float(box().get("next", 0.0)): return
+	for k: String in WHERE:
+		if told().has(k) or has(k) <= 0: continue
+		told()[k] = 1
+		box()["next"] = G.seconds + EVERY
+		g.ui.toast(called(k), WHERE[k], {"points": UI.AMBER, "cred": GOLD, "cash": Purse.GREEN}[k])
+		return
+
+
 static func tick(g: Game, dt: float) -> void:
 	if not g.story.cases_open(): return
+	_explain(g, dt)
 	if not box().has("rank") and rank() > 0 and G.cred > 25: # he'd earned it before anybody was counting
 		var n := risen()
 		g.ui.toast("Word's got around: \"%s\"" % RANKS[n][1], "There's a hat with it." if n >= 3 else RANKS[n][2], GOLD)
