@@ -876,6 +876,9 @@ func _case_talk(lines: Array, big := false) -> void:
 		if l[0] == null and (l[1] as String).begins_with("at:"):
 			from = await _look_in(l[1].substr(3), from)
 			continue
+		if Blocking.is_one(l):
+			await Blocking.run(self, l)
+			continue
 		if l[0] == null:
 			g.hush()
 			Sound.play(l[1])
@@ -885,10 +888,11 @@ func _case_talk(lines: Array, big := false) -> void:
 		if p:
 			if p.pose == "asleep":
 				p.pose = "stand"
-			g.face(p, g.norb)
+			if not Blocking.working(p): g.face(p, g.norb)
 			g.face(g.norb, p)
 		if big and is_same(l, lines.back()): g.stage.lean_in(3.5)
 		await say(l[0], l[1])
+	Blocking.rest(g)
 	g.hush()
 	g.loose()
 

@@ -112,7 +112,7 @@ class Clips extends Turns.Desk:
 		end(1.0, 5.0)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "%s: look     %s: cut it out" % [Controls.key("move"), Controls.key("use")])
+		frame(o.title, "" if done else "Any of them will do     %s: look     %s: cut it out" % [Controls.key("move"), Controls.key("use")])
 		draw_rect(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)), Color("7a5a3c"))
 		var sheet := Rect2(area.position + Vector2(36, 68), Vector2(496, 348)) if not done else Rect2(area.position + Vector2(150, 62), Vector2(580, 360))
 		draw_rect(Rect2(sheet.position + Vector2(5, 6), sheet.size), Color(0, 0, 0, 0.3))

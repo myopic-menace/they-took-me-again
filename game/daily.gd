@@ -168,6 +168,8 @@ static func deal(day: String, places: Array) -> Dictionary:
 		if kinds.any(func(k: int) -> bool: return _left(l, c, kinds.filter(func(j: int) -> bool: return j != k)) < 2): continue # every clue has to matter
 		var spots := [["pudding", p[3]]]
 		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3] and (q.size() < 3 or G.chapter >= q[2]))
+		var across := could.filter(func(q: Array) -> bool: return q.size() > 2)
+		if not across.is_empty() and rng.randi() % 2 == 0: could = across # half the days it's across town, or they'd nearly all be on his own streets
 		spots.append(could[rng.randi() % could.size()])
 		spots.append(["pudding", "@" + FOLK[rng.randi() % FOLK.size()]])
 		var says := []

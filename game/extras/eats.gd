@@ -227,9 +227,11 @@ static func short(s: Story, id: String, cost: int) -> bool:
 	return true
 
 
-## Something to eat or drink. It settles him, the way a tender would.
-static func had(g: Game, words: String, sound := "munch") -> void:
+## Something to eat or drink. It settles him, the way a tender would, and what he paid for it says how much Fizz is in it.
+## Nothing is a free taste, and -1 isn't food at all.
+static func had(g: Game, words: String, sound := "munch", cost := 0) -> void:
 	Sound.play(sound)
+	if cost >= 0: Bites.give(g, cost)
 	G.nerve = 1.0
 	g.bark(words)
 
