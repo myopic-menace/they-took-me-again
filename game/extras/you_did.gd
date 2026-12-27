@@ -70,7 +70,7 @@ const SAW := {
 		"Mom": [["Mom", "You stood there so long {day}, hon. I nearly brought you a blanket."], ["Norb", "I was on a stakeout."], ["Mom", "I know. I told everybody not to look at you."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "{Day}, {when}. \"Norbert, standing.\" And then \"ditto\", dear, all the way down."], ["Norb", "I was thinking."], ["Mrs. Hendershot", "I've put that with a question mark."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "You stood in one place so long {day}, son, I nearly wrote you a ticket."], ["Norb", "For WHAT?"], ["Sheriff Buckley", "Parking."]],
-		"Kiran": [["Kiran", "Were you, like, paused {day}, man?"], ["Norb", "I was OBSERVING."], ["Kiran", "Cool. I didn't want to touch anything and lose your spot."]],
+		"Kiran": [["Kiran", "Were you, like, paused {day}, man?"], ["Norb", "I was observing."], ["Kiran", "Cool. I didn't want to touch anything and lose your spot."]],
 		"Dot": [["Dot", "You were standing around {day}. Guy asked me how much you were."], ["Norb", "What did you TELL him?"], ["Dot", "I said make an offer."]],
 		"Regular Steve": [["Regular Steve", "YOU STOOD STILL FOR A LONG TIME {DAY}. THAT IS MY FAVORITE ONE."], ["Norb", "Your favorite what?"], ["Regular Steve", "OF THE THINGS PEOPLE DO."]],
 		"Gus": [["Gus", "You stood real good {day}."], ["Norb", "...Thank you?"], ["Gus", "Most folks fidget."]]},

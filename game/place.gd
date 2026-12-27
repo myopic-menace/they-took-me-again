@@ -1067,6 +1067,8 @@ func _all_up(dt: float) -> void:
 	if moved: _clear_dark()
 
 
+var screens: Array[Rect2] = [] # furniture too tall to see over, while that matters to anybody (sneak_in.gd)
+
 ## Can something at `a` see `b`? Walls and shut doors are in the way, windows are not.
 func clear(a: Vector3, b: Vector3) -> bool:
 	var s := b - a
@@ -1076,6 +1078,7 @@ func clear(a: Vector3, b: Vector3) -> bool:
 		var q := a + s * (float(i + 1) / n)
 		if _crosses(p, q):
 			return false
+		if screens.any(func(r: Rect2) -> bool: return r.has_point(Vector2(q.x, q.z))): return false
 		p = q
 	return true
 

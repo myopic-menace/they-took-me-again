@@ -123,6 +123,14 @@ const HEARD := {
 	"sd_sample": {
 		"Regular Steve": [["Regular Steve", "I HAVE JOINED THE LIBRARY."], ["Norb", "As YOU?"], ["Regular Steve", "THEY HAVE GIVEN ME MY OWN ROOM."]],
 		"Mom": [["Mom", "Did your friend find the bus all right, hon?"], ["Norb", "What friend?"], ["Mom", "Never mind, sweetie. Is that the blue one? Good."]]},
+	"sd_owls": {
+		"Mom": [["Mom", "That bus was late tonight, hon."], ["Norb", "Who told you?"], ["Mom", "Forty one people waved at my kitchen, sweetie."]]},
+	"sd_duke": {
+		"Dot": [["Dot", "You're number nine for the Duke, doll. I'm four."], ["Norb", "There's a list?"], ["Dot", "There's a list for the list."]]},
+	"sd_toaster": {
+		"Dot": [["Dot", "Kiran gave me a toaster. It had a note on."], ["Norb", "What did it say?"], ["Dot", "\"BE KIND.\" I've never been so careful with a bagel."]]},
+	"sd_gutter": {
+		"Mom": [["Mom", "The Petersons have asked me for lessons, hon."], ["Norb", "To win?"], ["Mom", "They were very vague about it, sweetie."]]},
 	"sd_rungs": {
 		"Ms. Quill": [["Ms. Quill", "There's a gentleman on my roof, Mr. Plunkett. He's been very quiet."], ["Norb", "Do you want him down?"], ["Ms. Quill", "He's the best behaved person in the building."]],
 		"Mom": [["Mom", "Were you up on the library, hon?"], ["Norb", "Who TOLD you?"], ["Mom", "I was hanging out the wash, sweetie. You waved."]]},
