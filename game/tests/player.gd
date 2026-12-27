@@ -81,6 +81,9 @@ func _process(_dt: float) -> void:
 		if step != "": print("PLAYER %s took %.0f s" % [step, G.seconds - began])
 		step = id
 		began = G.seconds
+		if id.begins_with("ge_"): # it only follows the arrow, so it never earns anything on the way. A person has by now
+			Purse.at_least(100)
+			G.points = maxi(G.points, 40)
 		if step == "after" and part != "" and not shared:
 			shared = true
 			G.flags["files"] = true
