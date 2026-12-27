@@ -302,6 +302,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 class Book extends Mini:
 	## Three to two pages: a big one on the left, and two on the right.
 	const EACH := 3
+	var sheet: Texture2D = Art.pic("stickers") # kept: a picture let go of in _draw is gone before the frame is drawn
 	const PEN := Color("2c4a94")
 	const PAPERS := [Color("e59a9a"), Color("8fb8a0"), Color("9ab0d8"), Color("e8c070")]
 	const TAPES := [Color("d86a7a"), Color("5a9a7a"), Color("5a7ac0"), Color("d89a3a")]
@@ -397,7 +398,6 @@ class Book extends Mini:
 		else: # she's drawn round where it'd go
 			draw_rect(o_, Color("d8ccb0"))
 			draw_texture_rect(Filing.grain(), o_, true)
-			var sheet := Art.pic("stickers")
 			var i := maxi(0, Art.STICKERS.find(q.get("sticker", "question")))
 			var k := s.y * 0.72
 			draw_texture_rect_region(sheet, Rect2(-k / 2.0, -k / 2.0, k, k), Rect2(i % 6 * 192, i / 6 * 192, 192, 192))
