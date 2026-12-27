@@ -29,7 +29,7 @@ static var _loud := 0.0 # a sneeze carries, for a moment
 
 static func box() -> Dictionary: return Extras.box("chill")
 static func has(id: String) -> bool: return box().get("own", {}).has(id)
-static func price(id: String) -> int: return Gear.at_level(KIT[id][1])
+static func price(id: String) -> int: return Loyal.off(KIT[id][2], Gear.at_level(KIT[id][1]))
 static func ill() -> bool: return box().get("ill", false) and G.hero == "Norb" and G.special == ""
 
 

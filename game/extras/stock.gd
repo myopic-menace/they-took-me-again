@@ -116,7 +116,7 @@ static func out(store: String) -> String:
 
 
 static func row(id: String) -> Array: return RARE[id] if RARE.has(id) else GOODS[id]
-static func price(id: String) -> int: return Gear.at_level(row(id)[1]) if RARE.has(id) else row(id)[1]
+static func price(id: String, store: String) -> int: return Loyal.off(store, Gear.at_level(row(id)[1]) if RARE.has(id) else row(id)[1])
 
 
 static func people(p: Place) -> void:
@@ -172,7 +172,7 @@ static func use(s: Story, id: String) -> bool:
 		g.bark(Fresh.of(["It's a table with a card on it. \"MORE TOMORROW.\" That's what I say about everything.", "I bought what was on it. They've left the table out, so I can see what I've done."]))
 		return true
 	var q := row(now)
-	var cost := price(now)
+	var cost := price(now, store)
 	var one := RARE.has(now)
 	if one: await g.talk([[Shops.info(store).who, q[9]]])
 	var words := "%s. %s, %s." % [q[0], MINE[q[2]], "for good" if one else "for a quarter of an hour"]

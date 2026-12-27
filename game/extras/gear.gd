@@ -87,7 +87,7 @@ static func fee() -> int: return 2 if worn("loupe") else 0
 
 
 ## What it costs, by how hard he likes it.
-static func price(id: String) -> int: return at_level(row(id)[1])
+static func price(id: String) -> int: return Loyal.off(ALL[id][2] if ALL.has(id) else "", at_level(row(id)[1]))
 static func at_level(n: int) -> int: return roundi(n * [0.75, 1.0, 1.15, 1.3][clampi(Settings.level, 0, 3)])
 
 
