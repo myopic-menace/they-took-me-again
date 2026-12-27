@@ -11,7 +11,7 @@ const HOME := {
 	"Lloyd": [20.5, 7.0],
 	"Tyler, in line": [21.5, 6.5, "line"], "Marlene, in line": [21.5, 6.5, "line"], "Otis, in line": [21.5, 6.5, "line"], "Monty, in line": [21.5, 6.5, "line"], "Lyle, in line": [21.5, 6.5, "line"],
 	"Some Kid, busy": [20.5, 7.5, "holdthis"], "Goldie": [22.0, 7.0, "roast"],
-	"Delmar Fitch": [22.0, 7.0, "sd_four"], "Clement Abernathy": [20.5, 7.5, "sd_stood"]}
+	"Delmar Fitch": [22.0, 7.0, "sd_four"], "Clement Abernathy": [20.5, 7.5, "sd_stood"], "Hester Mott": [19.5, 7.0, "sd_noon"], "Hazel Grady": [19.5, 7.0, "sd_mine"]}
 ## What he says when he comes by, and what's left is the thing they were standing at: {thing: [who, line]}
 const EMPTY := {
 	"ln_sign": ["Tyler, in line", "Everybody's gone home. That makes me first. ...First for what?"],
