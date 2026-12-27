@@ -166,7 +166,7 @@ static func _even(s: Story) -> void:
 ## He said he would.
 static func _gloves(g: Game) -> void:
 	var p: Person = g.place.folk.get(THEM[ONE][0])
-	if is_instance_valid(p) and not p.look.has("gloves"): p.wear(p.look.merged({"gloves": "c8a060"}))
+	if is_instance_valid(p) and not p.look.has("gloves"): p.wear(p.look.merged({"gloves": "f0c020"}))
 
 
 static func _saw(s: Story) -> void:
