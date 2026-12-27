@@ -7,6 +7,12 @@ extends RefCounted
 const REST := 150.0 # seconds between two
 
 const HEARD := {
+	"sd_bells": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I bought one of those bells, dear. Nine dollars. I had to send it back."], ["Norb", "Did it go off by ITSELF?"], ["Mrs. Hendershot", "It went off with somebody standing there. I like to know before that."]],
+		"Kiran": [["Kiran", "So like, nobody was ringing the bell, man?"], ["Norb", "EVERYBODY was ringing the bell."], ["Kiran", "Whoa."], ["Kiran", "That's kind of the same thing, though."]]},
+	"sd_last": {
+		"Wanda": [["Wanda", "There's one tender left, sugar."], ["Norb", "..."], ["Norb", "You have it."], ["Wanda", "I made it, hon. I can't have it."], ["Norb", "Then what do we DO?"], ["Wanda", "I'm going to go in the back and drop some more."]],
+		"Regular Steve": [["Regular Steve", "I TOOK THE LAST NAPKIN. IT WAS EXTREMELY POLITE. I SAID SORRY TO IT."], ["Norb", "What did the NAPKIN say?"], ["Regular Steve", "IT SAID \"THANK YOU, COME AGAIN.\" I DID."]]},
 	"sd_manager": {
 		"Wanda": [["Wanda", "Kenny came in for coffee, sugar. I said, \"Is that a mustache?\" He left me nine dollars."], ["Norb", "On a one dollar COFFEE?"], ["Wanda", "I've been saying it to everybody since."]],
 		"Gus": [["Gus", "Saw the Kenny boy."], ["Norb", "Did you say anything?"], ["Gus", "\"Yep.\""], ["Norb", "What did HE say?"], ["Gus", "Cried."]]},

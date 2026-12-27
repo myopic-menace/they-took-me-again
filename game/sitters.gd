@@ -23,7 +23,7 @@ const HEARD := {
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]
 
 const NEW := {
-	"Merritt Crane": "merritt-crane", "Kenny": "kenny",
+	"Merritt Crane": "merritt-crane", "Kenny": "kenny", "Wade Bixby": "wade-bixby",
 	"A Builder": "a-builder", "A Knight": "a-knight", "A Lady": "a-lady", "A Lawyer From Toledo": "a-lawyer-from-toledo", "A Rancher": "a-rancher", "A Schoolboy": "a-schoolboy",
 	"A Wealthy Man": "a-wealthy-man", "Abner": "abner", "Adele": "adele", "Agnes": "agnes", "Alvin": "alvin", "Ambrose": "ambrose",
 	"An Elf": "an-elf", "Baker On The Early Shift": "baker-on-the-early-shift", "Balloon Lady": "balloon-lady", "Barb": "barb", "Barnaby": "barnaby", "Barney": "barney",

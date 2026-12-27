@@ -1,5 +1,6 @@
-"""Merritt Crane and Kenny, put together from paintings that are already there, the way build_mended_faces.py does it:
-Merritt is Philippa with Skip's cap on, in the colors of extras/crane.gd, and Kenny is Greg with what he's been growing, in the store's green.
+"""Merritt Crane, Kenny and Wade Bixby, put together from paintings that are already there, the way build_mended_faces.py does it:
+Merritt is Philippa with Skip's cap on, in the colors of extras/crane.gd, and Kenny is Greg with what he's been growing, in the store's green,
+and Wade is Norris in beige.
     python art/src/build_rival_faces.py
 """
 import math, pathlib
@@ -47,7 +48,14 @@ def kenny():
         lean = (u - .5) * 16
         d.line([(x * 2, v * 2), ((x + lean * .5) * 2, (v + 6) * 2), ((x + lean) * 2, (v + 11 + (i % 3) * 2) * 2)], fill=(58, 36, 24), width=5)
     return out.resize((BIG, BIG), Image.LANCZOS)
+
+def wade():
+    a = load('norris'); n = np.asarray(a).astype(int); y = np.mgrid[:BIG, :BIG][0]
+    hair = (y < 520) & (n[..., 0] > n[..., 1] * 1.75) & (n[..., 0] < 185)
+    shirt = (y > 560) & (n[..., 0] > 150) & (n[..., 2] > 120) & (n[..., 0] - n[..., 2] < 75)
+    return dyed(dyed(a, soft(hair), (176, 146, 98)), soft(shirt), (206, 184, 142))
+
 LIP = [(456, 442), (580, 440)]
 
 if __name__ == '__main__':
-    save(merritt(), 'merritt-crane'); save(kenny(), 'kenny')
+    save(merritt(), 'merritt-crane'); save(kenny(), 'kenny'); save(wade(), 'wade-bixby')

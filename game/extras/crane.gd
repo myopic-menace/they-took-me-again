@@ -101,6 +101,39 @@ static func stand(p: Place, at: Vector3, turn: float, name_: String, pose := "st
 	return w
 
 
+## A talk with noises in it: [null, "ding"].
+static func scene(g: Game, lines: Array) -> void:
+	var l: Array = []
+	for q: Array in lines + [[null, ""]]:
+		if q[0] != null:
+			l.append(q)
+			continue
+		if not l.is_empty(): await g.talk(l)
+		l = []
+		if q[1] == "": break
+		Sound.play(q[1], -4.0, 0.9)
+		await g.wait(0.6)
+
+
+static var _trail: PackedVector3Array = []
+
+## Somebody goes where he's been, a few steps behind: once a frame, while they're out together. `back` is how many steps.
+static func tail(p: Place, n: Person, me: Vector3, dt: float, back := 12) -> void:
+	if _trail.is_empty() or _trail[-1].distance_to(me) > 12.0: _trail = PackedVector3Array([me])
+	elif _trail[-1].distance_to(me) > 0.25: _trail.append(me)
+	if _trail.size() > 100: _trail = _trail.slice(30)
+	n.speed = 0.0
+	if _trail.size() <= back: return
+	var to := _trail[_trail.size() - 1 - back]
+	var d := (to - n.position) * Vector3(1, 0, 1)
+	if d.length() > 18.0: n.position = p.nearest_free(to)
+	elif d.length() > 0.15:
+		var v := clampf(d.length() * 2.0, 1.0, 6.0)
+		n.position += d.normalized() * minf(d.length(), v * dt)
+		n.speed = v
+		n.turn(atan2(d.x, d.z))
+
+
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 	if which != "cr_newsboy": return false
 	var c := Color("6a5a44")

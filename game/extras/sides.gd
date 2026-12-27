@@ -30,6 +30,8 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
+	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
+	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
 	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already IN.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
@@ -62,6 +64,8 @@ const ECHO := {
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
 const WORD := {
+	"sd_bells": "There's a flyer up on Waffle Street, the downtown end. They can't get any PEACE up there.",
+	"sd_last": "Bruno's down to ONE sandwich. Prime Suspects, on Gravy Boulevard, downtown. There's a sign.",
 	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
@@ -94,6 +98,8 @@ const WORD := {
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
+	"sd_bells": ["sd_be_flyer", "There's a flyer on a stick. It's in a lot of different handwriting."],
+	"sd_last": ["sd_lo_board", "\"ONE MEATBALL SANDWICH LEFT.\" One."],
 	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
 	"sd_dish": ["sd_dish", "That's a dish. With nobody holding it."],
 	"sd_echo": ["sd_ec_0", "What's that sign want? It says shout."],
@@ -300,7 +306,7 @@ static func _indoors(g: Game, dt: float) -> void:
 
 
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
-const START := {"sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+const START := {"sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
 	"sd_slips": [322, 127], "sd_acre": [6, 229]}
 const OUT := 95.0 # metres from his own front door that count as a long way
