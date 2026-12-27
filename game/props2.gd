@@ -165,6 +165,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for i in 3:
 				m.ball(v(-0.24 + i * 0.25, 0.24, (i % 2) * 0.2 - 0.1), v(0.27, 0.27, 0.25), Color("2a2c30"))
 				m.cyl(v(-0.24 + i * 0.25, 0.46, (i % 2) * 0.2 - 0.1), 0.05, 0.1, 0.13, Color("2a2c30"))
+		"groceries": # a row of paper bags, all with the same things sticking out
+			m.size = v(0.3 * o.get("n", 4), 0.6, 0.3)
+			for i: int in o.get("n", 4):
+				var x: float = (i - (o.get("n", 4) - 1) / 2.0) * 0.3
+				m.box(v(x, 0.19, 0), v(0.23, 0.38, 0.17), Color("b08a58").darkened(0.06 * (i % 2)))
+				m.box(v(x - 0.05, 0.42, 0.02), v(0.08, 0.12, 0.08), WHITE)
+				m.box(v(x + 0.05, 0.4, -0.02), v(0.09, 0.07, 0.07), Color("6a4a78"))
 		"gnome":
 			m.size = v(0.3, 0.7, 0.3)
 			var hat := col if has else RED
@@ -206,7 +213,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				for z: float in [-0.7, 0.7]:
 					m.bar(v(x, 0, z), v(x, 2.3, 0), 0.04, Color("5a88a0"))
 			m.bar(v(-1.3, 2.3, 0), v(1.3, 2.3, 0), 0.045, Color("5a88a0"))
-			for x: float in [-0.6, 0.6]:
+			for x: float in ([] if o.has("bare") else [-0.6, 0.6]): # TryIt hangs seats that move
 				for dx: float in [-0.2, 0.2]:
 					m.bar(v(x + dx, 2.3, 0), v(x + dx, 0.5, 0), 0.01, STEEL, 0, 0, 4)
 				m.box(v(x, 0.5, 0), v(0.46, 0.04, 0.2), BLACK)
