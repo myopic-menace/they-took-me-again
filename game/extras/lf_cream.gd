@@ -223,7 +223,7 @@ static func robot(g: Game) -> void:
 		_wait = 0.0
 		var got := false
 		for i in 30 * 300: # it goes by what else is on the road, and one time in ten it takes more than two and a half minutes
-			Traffic.tick(g, 1.0 / 30.0)
+			Traffic.run(g, 1.0 / 30.0)
 			tick(g, 1.0 / 30.0)
 			if g.place.things.has("lf_cream"):
 				got = true
@@ -232,7 +232,7 @@ static func robot(g: Game) -> void:
 		stops += 1
 		if g.place.path(g.norb.position, g.place.nearest_free(g.place.things.lf_cream.at)).is_empty(): push_error("ROBOT FAILED: he can't get to the hatch")
 		for i in 30 * 22:
-			Traffic.tick(g, 1.0 / 30.0)
+			Traffic.run(g, 1.0 / 30.0)
 			tick(g, 1.0 / 30.0)
 		if g.place.things.has("lf_cream"): push_error("ROBOT FAILED: it's still there")
 	if stops < 2: push_error("ROBOT FAILED: it only stopped %d times" % stops)

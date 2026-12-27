@@ -67,7 +67,7 @@ func go() -> void:
 					var from: Vector3 = g.norb.position
 					g.norb.position = p.slide(from, d.limit_length(minf(d.length(), (4.2 if seed_ % 2 else 1.9) * dt)))
 		var t0 := Time.get_ticks_usec()
-		Traffic.tick(g, dt)
+		Traffic.run(g, dt)
 		t0 = Time.get_ticks_usec() - t0
 		cost += t0
 		G.seconds += dt
