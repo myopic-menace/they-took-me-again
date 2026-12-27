@@ -5,7 +5,7 @@ extends RefCounted
 
 const BOX := [81.6, 90.9] # on Biscuit Street
 const BENCH := [104.8, 90.7]
-const WAGON := [75.0, 126.0] # on Custard Street, across the road from the spoon
+const WAGON := [75.0, 128.6] # on Custard Street, across the road from the spoon
 
 const CASES := [
 	{"id": "mended", "from": 2, "sticker": "key", "tell": 2, "turn": 10, "title": "Nobody Called a Repairman", "lead": "Things on Biscuit Street are getting fixed. In the night. Nobody asked, and there's never a bill. Emmett says somebody's up to something, and he wants it stopped.",
