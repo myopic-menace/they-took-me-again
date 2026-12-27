@@ -11,7 +11,7 @@ const PLAN := [-86.4, 207.9]
 const CASES := [
 	{"id": "plot", "from": 3, "sticker": "key", "tell": 2, "turn": 21, "title": "Row One", "lead": "There's a new stone in the graveyard. It's got my NAME on it. I've checked myself over, and I'm fine.",
 		"stops": [
-			{"at": "tq_stone", "place": "pudding", "hint": "The graveyard's down Whisk Lane, past the high school, next to the church. It's a new stone, on the east side. It'll be the one I DON'T like.", "got": "\"N. PLUNKETT. HE WAS RIGHT ABOUT\" ...and then nothing. The date's been left BLANK, too.",
+			{"at": "tq_stone", "place": "pudding", "hint": "The graveyard's next to the church. Down Whisk Lane, past the high school, and over Pickle Street. It's a new stone, on the east side. It'll be the one I DON'T like.", "got": "\"N. PLUNKETT. HE WAS RIGHT ABOUT\" ...and then nothing. The date's been left BLANK, too.",
 				"talk": [["Norb", "\"N. PLUNKETT.\" It could be another one. There could be a Nigel."], ["Norb", "..."], ["Norb", "There's a little HAT carved on it."], ["Norb", "\"HE WAS RIGHT ABOUT.\" And then it stops. About what? They've left it BLANK!"],
 					["Norb", "There's a tag on it, like a ham. \"REST ASSURED, Pickle Street.\" So somebody had this delivered."]]},
 			{"at": "tq_crate", "place": "pudding", "hint": "Rest Assured is on Pickle Street, just east of the graveyard, over Whisk Lane. I'm not going in. I'll look at what they've put out front.", "got": "It's one of TWENTY THREE. They were paid for at the group rate. And there's a gold star on the bill.",
