@@ -326,6 +326,9 @@ static func inside(p: Place, id: String) -> Array:
 		if k != "" and useful(k) and rng.randf() > 0.4: # something else, then, most of the time
 			var rest := l.filter(func(q: String) -> bool: return not useful(q))
 			if not rest.is_empty(): k = rest[rng.randi() % rest.size()]
+		if k != "" and p.key == "pudding" and NewTown.good(k) != NewTown.afar(p, id) and rng.randf() > NewTown.KEEP: # the good ones are a walk away
+			var rest := l.filter(func(q: String) -> bool: return NewTown.good(q) == NewTown.afar(p, id) and not useful(q))
+			if not rest.is_empty(): k = rest[rng.randi() % rest.size()]
 		there = NewTown.by_chance(p, id) or rng.randf() < more * (0.4 if k != "" and useful(k) else 1.0)
 	if k != "" and k not in out and (there or out.is_empty() and not G.did("first_finds")): out.append(k)
 	return out
@@ -356,7 +359,7 @@ static func where(p: Place, h: Array) -> String:
 	all.sort()
 	var n := absi(NewTown.drawer(h[0]))
 	if h[0] not in G.owned:
-		for l: Array in [good, all]:
+		for l: Array in [NewTown.placed(p, good, true), good, all]: # it's a walk to a good hat
 			for i in l.size():
 				if full(p, l[(n + i) % l.size()]): return l[(n + i) % l.size()]
 	return good[n % good.size()]
