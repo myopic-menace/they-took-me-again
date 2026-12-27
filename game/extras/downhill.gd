@@ -125,8 +125,8 @@ class Bounce extends Turns.Desk:
 	const DRAIN := Vector2(300, 236)
 	const SPEED := 430.0
 	const ALL := 8
-	var aim := 0.34 # the gutter
-	var turn := -0.18 # the board
+	var aim := 0.56 # the gutter: straight down the drain, till he does something about it
+	var turn := 0.2 # the board
 	var ball := TOP
 	var v := Vector2.ZERO
 	var rolling := false
@@ -266,7 +266,7 @@ class Bounce extends Turns.Desk:
 			m.ball(hill.floor_at(q[0], q[1]) + Vector3(0, 0.25, 0), Vector3.ONE * float(q[2]), Color("3f7a3c"), 20)
 		var k := Kit.Mesher.new()
 		Downhill.orange(k, Vector3(0, 0.3, 0), 0.3)
-		fruit = Scenery.alone(self, Kit.show(k.done()), Vector2(60, 60), {"tilt": 60.0})
+		fruit = Scenery.alone(self, Kit.show(k.done()), Vector2(130, 130)) # no smaller, or it squashes
 
 	func _bar(at_: Vector2, how: float, half: float, thick: float, c: Color) -> void:
 		var d := Vector2.from_angle(how)
