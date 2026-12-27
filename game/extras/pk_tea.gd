@@ -111,7 +111,7 @@ static func _steam(g: Game, dt: float) -> void:
 		n.transparency = q[1]
 	if blow and _whistle + dt >= 0.0 and _puffs.size() > 0:
 		var far: float = g.norb.position.distance_to(_puffs[0][2])
-		if far < 26.0 and g.busy == 0: Sound.play("squeak", -8.0 - far * 0.6, 1.7)
+		if far < 26.0 and g.busy == 0: Sound.from(_puffs[0][2], "squeak", -8.0 - far * 0.6, 1.7)
 
 
 static func tube(s: Story, n: int) -> void:

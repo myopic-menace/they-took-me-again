@@ -557,10 +557,11 @@ static func _crossed(g: Game) -> void:
 	elif n % 4 == 0: g.bark(["Six of us. One light. No cars. It's civilization.", "I looked both ways. They looked both ways. We've all had the same teacher."][n % 8 / 4])
 
 
+const CONE := Vector3(23.4, 0, 39.4)
 ## It plays by itself, over there, with the end missing.
 static func _jingle(g: Game, dt: float) -> void:
 	if num("cone") > 0: return
-	var far := g.norb.position.distance_to(Vector3(23.4, 0, 39.4))
+	var far := g.norb.position.distance_to(CONE)
 	if far < 24.0: Sound.aside(1.2 - far / 24.0)
 	_tune -= dt
 	if _tune > 0.0: return
@@ -573,7 +574,7 @@ static func _jingle(g: Game, dt: float) -> void:
 		_tune = 7.0
 		return
 	_tune = 0.3
-	Sound.play("cn_pin", -10.0 - far * 0.7, pow(2.0, TUNE[_note] / 12.0))
+	Sound.from(CONE, "cn_pin", -10.0 - far * 0.7, pow(2.0, TUNE[_note] / 12.0))
 
 
 # ---------------------------------------------------------------- the map

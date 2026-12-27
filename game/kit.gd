@@ -116,6 +116,8 @@ class Mesher:
 	var uv := PackedVector2Array()
 	var uv2 := PackedVector2Array()
 	var xf := Transform3D()
+	var loose := false # what comes next only stands on the roof: it isn't there when the building's down (Place._see_round)
+	var yard := false # what comes next stands beside it, in the yard, and stays as it is
 	var size := Vector3.ONE # footprint and height, for bumping into
 	var texts: Array = []
 	var lights: Array = []
@@ -146,6 +148,7 @@ class Mesher:
 			n.push_back(nb); n.push_back(nd)
 			uv.push_back(ub); uv.push_back(ud)
 		c.push_back(col); c.push_back(col); c.push_back(col)
+		if loose or yard: k.x += 0.25 if loose else -0.25 # the shader reads the pattern as a whole number, and this as well
 		uv2.push_back(k); uv2.push_back(k); uv2.push_back(k)
 
 	func quad(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color, pat := 0, glow := 0.0, off := Vector2.ZERO) -> Mesher:

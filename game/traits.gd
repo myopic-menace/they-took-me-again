@@ -72,7 +72,7 @@ static func learn(id: String, xp: float, says := true) -> void:
 	if G.hero != "Norb" or Game.me == null or not Game.me.playing:
 		return
 	var was := level(id)
-	G.skills[id] = float(G.skills.get(id, 0.0)) + xp * Snacks.k("learn") * Treats.curtain()
+	G.skills[id] = float(G.skills.get(id, 0.0)) + xp * Snacks.k("learn") * Treats.curtain() * Perks.k("learn")
 	var now := level(id)
 	if now == was or not says:
 		return
@@ -85,30 +85,30 @@ static func learn(id: String, xp: float, says := true) -> void:
 
 
 static func pace(run: bool, sneaking: bool) -> float:
-	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace") * Moods.pace()
+	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace") * Moods.pace() * Perks.k("pace")
 	if sneaking:
 		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03) * Gear.sneaks()
 	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace()
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst()
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst() * Perks.k("thirst")
 
 
 static func people() -> float:
-	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_()
+	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_() * Perks.k("people")
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem()
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Perks.k("noticed")
 
 
 static func bores() -> float:
-	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores()
+	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores() * Perks.k("bores")
 
 
 static func food() -> float:
-	return (2.0 if has("stomach") else 1.0) * (0.5 if has("fussy") else 1.0) * (1.0 + level("snack") * 0.05) * Snacks.k("food")
+	return (2.0 if has("stomach") else 1.0) * (0.5 if has("fussy") else 1.0) * (1.0 + level("snack") * 0.05) * Snacks.k("food") * Perks.k("food")
 
 
 # ================================================================ the form

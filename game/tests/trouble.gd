@@ -49,6 +49,7 @@ func _ready() -> void:
 				if Trouble.ev.is_empty(): continue
 				var was := Trouble.num("n")
 				var t := 0.0
+				var road := PackedVector3Array()
 				while not Trouble.ev.is_empty() and t < 200.0: # he runs at it, and has to stop for breath
 					t += 0.033
 					var ev := Trouble.ev
@@ -69,6 +70,15 @@ func _ready() -> void:
 									if q.n.position.distance_to(g.norb.position) < best:
 										best = q.n.position.distance_to(g.norb.position)
 										to = q.n.position
+							"cow":
+								if not ev.with:
+									to = ev.n.position
+									if g.norb.position.distance_to(to) < 1.8:
+										await Trouble.use(g.story, Trouble.COW)
+										road = g.place.path(g.norb.position, Trouble.HOME)
+								elif not road.is_empty():
+									to = road[0]
+									if (to - g.norb.position).length() < 0.5: road.remove_at(0)
 							"duchess": to = ev.dog + Vector3(sin(t * 0.7), 0, cos(t * 0.9)) * 2.0
 					var d := (to - g.norb.position) * Vector3(1, 0, 1)
 					g.norb.position = g.place.slide(g.norb.position, d.limit_length((4.5 if fmod(t, 9.0) < 5.0 else 2.55) * 0.033))

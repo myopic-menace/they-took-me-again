@@ -11,7 +11,7 @@ const LIST := [
 	{"id": "c_lids", "chore": 2, "from": 1, "title": "Match the Tupperware lids", "lead": "\"Every lid has a home, Norbert. EVERY lid.\"",
 		"stops": [{"at": "tupper", "hint": "The Tupperware's on the kitchen counter, next to the stove.", "talk": [["Norb", "Six lids. Six bowls. One ledger. The pressure's unbelievable."]], "mini": "pairs", "then": [["Norb", "They're all home. I feel... peace? Is that what that is?"]]}]},
 	{"id": "c_lawn", "chore": 3, "from": 2, "title": "Mow the lawn", "lead": "\"The grass is up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
-		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], [null, "go:Mrs. Hendershot:Norb"], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
 	{"id": "c_cat", "chore": 2, "from": 2, "title": "Brush Commander Biscuits", "lead": "\"He's a long haired cat, hon. He's not SUPPOSED to be round.\"",
 		"stops": [{"at": "cat", "place": "basement", "hint": "He's on my bed. It's his bed.", "talk": [["Norb", "Commander. Permission to brush?"]],
 			"mini": "handson:cat",
@@ -72,7 +72,7 @@ static func find(id: String) -> Dictionary:
 ## With snow on the ground there's another way to do some of them. Nobody mows that.
 const WHITE := {
 	"c_lawn": {"title": "Shovel the yard", "lead": "\"The snow's up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
-		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], [null, "go:Mrs. Hendershot:Norb"], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
 }
 
 static func now(c: Dictionary) -> Dictionary: return c.merged(WHITE[c.id], true) if WHITE.has(c.id) and Seasons.snowed() else c
@@ -207,8 +207,12 @@ class Page extends Mini:
 			var c: Dictionary = rows()[at_]
 			if int(G.cases.get(c.id, 0)) < 0:
 				return
-			Track.pick(Track.STORY if G.follow == c.id else c.id)
-			Sound.play("item" if G.follow != "" else "tick")
+			if G.follow != c.id or not Game.me.errand.is_empty():
+				Track.pick(c.id)
+				Sound.play("item")
+			elif Track.can_stop():
+				Track.stop()
+				Sound.play("tick")
 			return
 		var r: Array = rows()[at_]
 		if r[4] == "hat" and r[0] in G.owned:
@@ -294,13 +298,18 @@ class Page extends Mini:
 		elif said != "":
 			draw_multiline_string(Kit.hand, x + Vector2(18, 262), said, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 3, Color("a83028"))
 		var use_ := ""
-		if not shop: use_ = "Tracking it. Drop it" if G.follow == it.id else "Track this one" if int(G.cases.get(it.id, 0)) >= 0 else ""
+		if not shop: use_ = _on_it() if G.follow == it.id else "Track this one" if int(G.cases.get(it.id, 0)) >= 0 else ""
 		elif it[0] not in G.owned: use_ = "Get it" if G.points >= Treats.cost(it) else "%s to go" % Kit.count(Treats.cost(it) - G.points, "more point")
 		elif it[4] == "hat": use_ = "Take it off" if G.looks.get("pick", "") == it[0] else "Put it on"
 		if use_ != "":
 			var short: bool = use_.ends_with(" to go")
 			draw_rect(Rect2(x + Vector2(0, 338), Vector2(410, 34)), Color("8a8272") if short else Color("3a6a3a"))
-			text(x + Vector2(12, 362), use_ if short else "%s %s" % [Controls.key("use"), use_], 21, Color("f4efdc"), Kit.bold)
+			text(x + Vector2(12, 362), use_ if short or use_ == "Tracking this one" else "%s %s" % [Controls.key("use"), use_], 21, Color("f4efdc"), Kit.bold)
+
+	## What the button does to the one he's tracking, if it does anything.
+	func _on_it() -> String:
+		if not Game.me.errand.is_empty(): return "Back to tracking this one"
+		return "Stop tracking it" if Track.can_stop() else "Tracking this one"
 
 	func _star(p: Vector2, r: float, c: Color) -> void:
 		var pts := PackedVector2Array()
