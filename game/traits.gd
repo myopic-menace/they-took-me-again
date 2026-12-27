@@ -183,9 +183,9 @@ class Form extends Mini:
 			at_ = 2
 			said = "Ready? Then sign it. %s" % Controls.key("use")
 		elif e.is_action_pressed("g_back"):
-			if not got.is_empty() and not _sure:
+			if not _sure: # there's only ever the one form
 				_sure = true
-				said = "Throw the form away? %s again, and it's in the trash." % Controls.key("back")
+				said = ("Throw the form away? %s again, and it's in the trash." if not got.is_empty() else "Hand it in blank? You only get the one. %s again, and it's gone.") % Controls.key("back")
 			else: end(-1.0)
 		else:
 			return

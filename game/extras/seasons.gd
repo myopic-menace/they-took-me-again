@@ -159,7 +159,7 @@ static func show(p: Place) -> void:
 	var t := at()
 	rs.global_shader_parameter_set("leaves", Vector4(_of(TURNED, t), _of(FALLEN, t), _of(FRESH, t), _of(LITTER, t)))
 	rs.global_shader_parameter_set("turf", Vector4(_of(STRAW, t), _of(DAISIES, t), _of(PETALS, t), _glare()))
-	rs.global_shader_parameter_set("snow", _of(SNOW, t))
+	rs.global_shader_parameter_set("snow", 1.0 + BigDay.deep(p) if BigDay.deep(p) > 0.0 else _of(SNOW, t))
 
 
 ## How hard the sun is on the snow, 0 to 1: in the middle of the day it has to be painted darker, or it's all one white.

@@ -11,7 +11,7 @@ extends RefCounted
 const ALL := {
 	"zinc": ["Zinc for his nose", 8, "ph", [8.7, 6.5], 15, "The sun takes twice as long to get to him.", "(It's for the nose. It's quite white.) IT'S FOR THE NOSE!", "I've got a white nose. From above, I'm a very small cloud."],
 	"cards": ["Fifty cards that say \"BUSY\"", 20, "po", [1.2, 2.6], 60, "People tire him out a lot less.", "Man ordered fifty of these and never picked them up. I guess he was.", "I hand one over, and I go. It's the best conversation I've ever had."],
-	"lamp": ["A miner's lamp", 28, "hw", [7.7, 6.7], 15, "He finds something in more drawers. And he can work in the dark.", "Straps on over a hat. Even that hat.", "It goes where I look. So now everybody KNOWS where I'm looking. I'll have to look somewhere else first."],
+	"lamp": ["A miner's lamp", 28, "hw", [7.7, 6.7], 15, "He finds something in more drawers. And it gets him down dark holes.", "Straps on over a hat. Even that hat.", "It goes where I look. So now everybody KNOWS where I'm looking. I'll have to look somewhere else first."],
 	"felt": ["Felt overshoes", 32, "ar", [8.7, 6.4], 15, "He sneaks faster, and guards have to be closer to notice him.", "Walk to the door and back. ...Have you gone yet?", "I can't hear my own feet. I keep checking they came with me."],
 	"flask": ["A half gallon thermos", 48, "pw", [1.2, 6.6], 60, "Fizz lasts a lot longer.", "Belonged to a crossing guard. He never once had to go home for lunch, my friend.", "It holds SIX cans. It's not a drink any more. It's a supply line."],
 	"point": ["A telescoping pointer", 60, "an", [1.2, 6.7], 60, "People he explains to drop off a lot sooner.", "I know what that's for. It's the only thing in here I know what it's for.", "It goes out to four feet. I've never had an argument with four feet of REACH before."],
@@ -19,9 +19,13 @@ const ALL := {
 ## Things a mission can need that aren't his to wear: no effect, nobody takes them off him, and whoever put them here sells them.
 ## [name, dollars, where, as it's said]. has(), give(), price(), need() and where() know them.
 ## The same as what it does, when it's Norb who's saying it.
-const MINE := {"zinc": "The sun would take twice as long to get to me.", "cards": "People would tire me out a lot less.", "lamp": "I'd find something in more drawers. And I could work in the dark.", "felt": "I'd sneak faster. Guards would have to be closer to notice me.",
+const MINE := {"zinc": "The sun would take twice as long to get to me.", "cards": "People would tire me out a lot less.", "lamp": "I'd find something in more drawers. And I could go down dark holes.", "felt": "I'd sneak faster. Guards would have to be closer to notice me.",
 	"flask": "My Fizz would last a lot longer.", "loupe": "Every case would pay $2 more, and I'd be more credible. By three.", "point": "I'd explain, and they'd drop off a lot sooner."}
 const MORE := {"lens": ["A zoom lens", 30, "Circuit Barn"]}
+const KIND := {"zinc": ", the drugstore", "lamp": ", the hardware store", "felt": ", the surplus store", "flask": ", the pawn shop", "loupe": ", the clock shop", "point": ", the antique shop"} # the map calls them that
+## The word on the cards, in strokes: from and to, a letter to each step across and two up.
+const BUSY := [[0, 0, 0, 2], [0, 2, 0.6, 1.5], [0.6, 1.5, 0, 1], [0, 1, 0.65, 0.5], [0.65, 0.5, 0, 0], [1.2, 2, 1.2, 0], [1.2, 0, 1.8, 0], [1.8, 0, 1.8, 2],
+	[3.0, 2, 2.4, 2], [2.4, 2, 2.4, 1], [2.4, 1, 3.0, 1], [3.0, 1, 3.0, 0], [3.0, 0, 2.4, 0], [3.6, 2, 3.9, 1], [4.2, 2, 3.9, 1], [3.9, 1, 3.9, 0]]
 const POCKETS := 3
 const ORDER := ["zinc", "cards", "lamp", "felt", "loupe", "flask", "point"] # by price
 const KEEPS := ["gear"]
@@ -87,7 +91,7 @@ static func fee() -> int: return 2 if worn("loupe") else 0
 
 
 ## What it costs, by how hard he likes it.
-static func price(id: String) -> int: return at_level(row(id)[1])
+static func price(id: String) -> int: return Loyal.off(ALL[id][2] if ALL.has(id) else "", at_level(row(id)[1]))
 static func at_level(n: int) -> int: return roundi(n * [0.75, 1.0, 1.15, 1.3][clampi(Settings.level, 0, 3)])
 
 
@@ -101,7 +105,7 @@ static func need(g: Game, id: String) -> bool:
 
 
 ## "$18 at Grommet & Daughter. He's got $11."
-static func where(id: String) -> String: return "$%d at %s. He's got $%d." % [price(id), shop(id).trim_suffix("."), Purse.cash()]
+static func where(id: String) -> String: return "$%d at %s. Norb's got $%d." % [price(id), shop(id).trim_suffix("."), Purse.cash()]
 
 
 # ================================================================ what the story needs
@@ -113,11 +117,11 @@ const ASKS := { # why he needs it
 	"felt": [["Gus", "One thing, Norb. Walk over to the barn and back."], ["Norb", "...How was that?"], ["Gus", "They'll hear you comin'."], ["Norb", "I weigh less than a cow, Gus."], ["Gus", "Yep. And I've never heard a cow from inside the house."], ["Norb", "It's the sandals. What do I do about the sandals?"],
 		["Gus", "Edith's got felt overshoes. At the army surplus. I buy 'em for the goat."], ["Norb", "What does the goat need them for?"], ["Gus", "He don't say."]],
 	"loupe": [["Norb", "Hold on. The Bureau's card. Under the address they've crossed out, there's small print."], ["Norb", "And under the small print, there's SMALLER print. I thought it was a line."], ["Norb", "The bus can wait. I'm not walking into a government building without reading what I've agreed to. I need one of those eyeglasses that jewelers have."]],
-	"hem": [["Norb", "Tonight's league night. She leaves at seven, and I'll be right behind her."], ["Norb", "It's the coat. It SWISHES. It's like being followed by a tent."], ["Norb", "There's only one person who can take up this coat. And she's the one I'm following."]]}
+	"hem": [["Norb", "Tonight's league night. She leaves at seven twenty four, and I'll be right behind her."], ["Norb", "It's the coat. It SWISHES. It's like being followed by a tent."], ["Norb", "There's only one person who can take up this coat. And she's the one I'm following."]]}
 const HAS := { # and if he's got it already
 	"felt": [["Gus", "One thing, Norb. Walk over to the barn and back."], ["Norb", "...How was that?"], ["Gus", "You go yet?"], ["Norb", "It's felt. From the army surplus."], ["Gus", "Huh. Goat's got those."]],
 	"loupe": [["Norb", "Hold on. The Bureau's card. Under the address they've crossed out, there's small print. And I've got just the EYE for it."]],
-	"hem": [["Norb", "Tonight's league night. She leaves at seven, and I'll be right behind her. In a coat that doesn't swish."], ["Norb", "She took it up herself. She never asked what for."]]}
+	"hem": [["Norb", "Tonight's league night. She leaves at seven twenty four, and I'll be right behind her. In a coat that doesn't swish."], ["Norb", "She took it up herself. She never asked what for."]]}
 const THEN := {"loupe": [["Norb", "\"BY READING THIS FAR, YOU AGREE THAT YOU DIDN'T.\""], ["Norb", "And then there's one more. \"VISITORS: KINDLY LIE DOWN.\""], ["Norb", "...That's a threat. Or it's directions."]]}
 
 
@@ -211,10 +215,10 @@ static func _got(s: Story, k: String) -> void:
 static func _sub(id: String) -> String:
 	if id == "ge_hem":
 		var n: int = Treats.find(COAT)[2]
-		return "Mom can do it, for %d Good Boy Points." % n + ("" if G.points >= n else " He's got %d. Chores and cases both pay in points." % G.points)
+		return "Mom can do it, for %d Good Boy Points." % n + ("" if G.points >= n else " Norb's got %d. Chores and cases both pay in points." % G.points)
 	var cost := at_level(FILM) if id == "ge_film" else price(_of(id))
-	var at := "Kiran's selling it, by the jukebox." if id == "ge_film" else "It's at %s, on %s." % [shop(_of(id)).trim_suffix("."), _street(_of(id))]
-	return "%s $%d." % [at, cost] + ("" if Purse.cash() >= cost else " He's got $%d. Cases, odd jobs and side missions all pay." % Purse.cash())
+	var at := "Kiran's selling it, by the jukebox." if id == "ge_film" else "It's at %s, on %s." % [shop(_of(id)).trim_suffix(".") + KIND.get(_of(id), ""), _street(_of(id))]
+	return "%s $%d." % [at, cost] + ("" if Purse.cash() >= cost else " Norb's got $%d. %s" % [Purse.cash(), "Cases, odd jobs and side missions all pay." if Pace.open("odd") else "Every case he closes pays."])
 
 
 static func _street(k: String) -> String:
@@ -367,7 +371,8 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 			m.cyl(v.call(0, 0, 0), 0.13, 0.14, 0.11, Color("f4f4ee")).cyl(v.call(0, 0.11, 0), 0.15, 0.15, 0.05, Color("e88a2a")).box(v.call(0, 0.055, 0.137), v.call(0.13, 0.06, 0.012), Color("e8c040"))
 		"cards":
 			for i in 3: m.box(v.call(-0.09 + i * 0.015, 0.02 + i * 0.035, 0), v.call(0.26, 0.03, 0.17), Color("f8f4e6"))
-			m.box(v.call(0.1, 0.12, 0.03), v.call(0.27, 0.17, 0.012), Color("fffdf4")).say(v.call(0.1, 0.12, 0.042), Vector3.ZERO, "BUSY", 0.075, Color("a83028"))
+			m.box(v.call(0.06, 0.15, 0.09), v.call(0.36, 0.22, 0.012), Color("fffdf4"))
+			for q: Array in BUSY: m.bar(v.call(-0.087 + q[0] * 0.07, 0.1 + q[1] * 0.05, 0.1), v.call(-0.087 + q[2] * 0.07, 0.1 + q[3] * 0.05, 0.1), 0.009, Color("a83028"), 0, 0.05, 6) # not a label: those don't show in every picture
 		"lamp":
 			for i in 14: m.bar(v.call(cos(TAU * i / 14) * 0.17, 0.1, sin(TAU * i / 14) * 0.17), v.call(cos(TAU * (i + 1) / 14) * 0.17, 0.1, sin(TAU * (i + 1) / 14) * 0.17), 0.025, Color("5a4030"))
 			m.bar(v.call(0, 0.13, 0.15), v.call(0, 0.13, 0.27), 0.075, brass, 0, 0.0, 14, 0.11).bar(v.call(0, 0.13, 0.27), v.call(0, 0.13, 0.275), 0.09, Color("fff0b0"), 0, 0.7, 14, 0.09)
@@ -380,8 +385,10 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 		"point":
 			m.bar(v.call(-0.26, 0.05, 0.06), v.call(-0.08, 0.13, 0.0), 0.03, dark, 0, 0.0, 8).bar(v.call(-0.08, 0.13, 0), v.call(0.1, 0.21, -0.05), 0.02, steel, 0, 0.05, 8).bar(v.call(0.1, 0.21, -0.05), v.call(0.26, 0.28, -0.1), 0.013, steel, 0, 0.05, 8).ball(v.call(0.27, 0.285, -0.1), v.call(0.028, 0.028, 0.028), Color("d8322a"))
 		"loupe":
-			m.xf = m.xf * Transform3D(Basis.from_euler(Vector3(0.3, 0.4, 0)), v.call(0, 0.13, 0))
-			m.bar(v.call(0, 0, -0.1), v.call(0, 0, 0.06), 0.08, dark, 0, 0.0, 16, 0.13).bar(v.call(0, 0, 0.06), v.call(0, 0, 0.09), 0.135, brass, 0, 0.0, 16, 0.135).bar(v.call(0, 0, 0.09), v.call(0, 0, 0.094), 0.11, Color("a8d8e8"), 0, 0.2, 16, 0.11)
+			# a black cup that widens up to the glass, leaning over so that the glass can be seen, and the cord it hangs on
+			m.xf = m.xf * Transform3D(Basis.from_euler(Vector3(0.62, 0, 0.12)), v.call(0, 0.02, -0.06))
+			m.cyl(v.call(0, 0, 0), 0.075, 0.135, 0.2, Color("3a3a42"), 0, 0.0, 16).cyl(v.call(0, 0.06, 0), 0.1, 0.103, 0.015, brass, 0, 0.0, 16).cyl(v.call(0, 0.2, 0), 0.145, 0.145, 0.03, brass, 0, 0.0, 16).cyl(v.call(0, 0.23, 0), 0.115, 0.115, 0.004, Color("a8d8e8"), 0, 0.2, 16)
+			for i in 8: m.bar(v.call(0.1 + sin(PI * i / 8.0) * 0.16, 0.05 + i * 0.02, 0), v.call(0.1 + sin(PI * (i + 1) / 8.0) * 0.16, 0.05 + (i + 1) * 0.02, 0), 0.01, Color("c84a3a"), 0, 0.0, 6)
 
 
 # ================================================================ a test

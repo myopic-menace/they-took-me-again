@@ -361,6 +361,7 @@ func _myself() -> void:
 	g.place.drop("Judge Pike")
 	_witness("Judge Pike")
 	g.hush()
+	g.cam_back()
 	g.loose()
 
 

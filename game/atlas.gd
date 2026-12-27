@@ -34,9 +34,14 @@ const NOTES := {
 
 static func notes(which: String) -> Array:
 	if which == "bk_woods": return Back.notes() + Bike.notes(which) # as he finds them
-	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which)
+	if which == "pudding": return NOTES[which] + Streets.notes() + Bike.notes(which) + Rooftops.notes(which)
 	var l: Array = NOTES.get(which, Extras.table("PLACES").get(which, {}).get("notes", []))
 	return l if l.is_empty() else l + Bike.notes(which)
+
+
+## The ones he's been near enough to write down. He knows his own town, and his own basement.
+static func written(which: String) -> Array:
+	return notes(which) if which in ["pudding", "bk_woods", "basement"] else notes(which).filter(func(n: Array) -> bool: return Drawn.has(which, n[2]))
 
 
 ## Whether there's a map of it at all. It's asked every frame, and town has more on it than can be listed that often.
@@ -68,6 +73,8 @@ var mid := Vector2.ZERO
 var place: Place
 var sheet: Control # the paper, which cuts off whatever runs over its edge
 var look := Vector2.ZERO # how far he has dragged it
+var _seen := Vector2.INF
+var _since := 0.0
 
 
 func begin() -> void:
@@ -119,7 +126,7 @@ func leads() -> Array:
 
 static func _story() -> Array:
 	var ui := Game.me.ui
-	return [ui.goal_label.text, ui.goal_sub.text]
+	return [ui.goal_label.text, Controls.words(ui._goal_words)]
 
 
 ## What he's on now, as one of those.
@@ -190,11 +197,15 @@ func _input(e: InputEvent) -> void:
 func step(dt: float) -> void:
 	sheet.visible = page != 1
 	sheet.position = area.position + Vector2(20, 66)
-	sheet.size = Vector2(840, 416)
+	sheet.size = Vector2(840, 416 - lift())
 	if page == 2: sheet.queue_redraw()
 	if page == 0:
 		look = (look - Controls.stick() * dt * 420.0).limit_length(maxf(700.0, (place.w + place.d) * k * 0.6))
-		sheet.queue_redraw()
+		_since += dt
+		if look != _seen or _since > 0.05: # there's a lot of town on it, and when he isn't moving it only blinks
+			_seen = look
+			_since = 0.0
+			sheet.queue_redraw()
 
 
 ## A place so big that there's a page with all of it on, too.
@@ -269,11 +280,11 @@ func edge(r: Rect2, c: Color, w: float) -> void:
 func _draw() -> void:
 	frame("NORB'S MAP: " + ([_street(), "EVERYWHERE", "ALL OF TOWN"][page]), "")
 	out_at("%s%s Turn it over     %s Fold it, badly" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")])
-	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440))
+	var paper := Rect2(area.position + Vector2(20, 54), Vector2(840, 440 - lift()))
 	draw_rect(paper, Color("e8dcc0"))
 	for i in 22: # a scalloped place mat
 		draw_circle(paper.position + Vector2(i * 40, 0), 12, Color("121416"))
-		draw_circle(paper.position + Vector2(i * 40, 440), 12, Color("121416"))
+		draw_circle(Vector2(paper.position.x + i * 40, paper.end.y), 12, Color("121416"))
 	draw_circle(paper.position + Vector2(742, 366), 40, Color("c8a878", 0.35)) # coffee
 	draw_circle(paper.position + Vector2(742, 366), 33, Color("e8dcc0"))
 	var ink := Color("3a3f6a")
@@ -289,23 +300,38 @@ func _street() -> String:
 	return on.to_upper() if on != "" else "RIGHT HERE"
 
 
+## Whether the one he's looking at isn't what he's on.
+func _other() -> bool: return not away.is_empty() if page == 1 else sel > 0
+
+
+## Which one he's looking at, as one of those from leads().
+func _on() -> Array: return away if page == 1 and _other() else open_[sel if page != 1 else 0]
+
+
+func _wide() -> float: return 836.0 - (Kit.ui.get_string_size("%s Track this one" % Controls.key("use"), HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 24 if _other() else 0.0)
+
+
+## A long hint has two lines under the map, and the map's that much shorter.
+func lift() -> float:
+	if Otherwise.lost(Game.me) or open_.is_empty(): return 0.0
+	return 22.0 if Kit.ui.get_string_size(_on()[3], HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x > _wide() else 0.0
+
+
 ## Under the map: what the one he's looking at is, where, and what to do about it.
 func _foot() -> void:
 	if Otherwise.lost(Game.me) or open_.is_empty(): return
-	var other := not away.is_empty() if page == 1 else sel > 0 # than what he's on
-	var q: Array = open_[sel if page != 1 else 0] if page != 1 or not other else away
-	var at := area.position + Vector2(22, 513)
+	var other := _other()
+	var q := _on()
+	var at := area.position + Vector2(22, 513 - lift())
 	var where := whereabouts(q[1], Track.bound() if not other else place.key if page != 1 else Track.where(q[0]), q[0])
-	var wide := 836.0
-	if other:
-		var does := "%s Track this one" % Controls.key("use")
-		wide -= Kit.ui.get_string_size(does, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 24
-		out_at(does, area.position + Vector2(860, 526))
+	var wide := _wide()
+	if other: out_at("%s Track this one" % Controls.key("use"), area.position + Vector2(860, 526))
 	var c := UI.AMBER if other else UI.GREEN
 	var long := Kit.bold.get_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
 	draw_string(Kit.bold, at, q[2], HORIZONTAL_ALIGNMENT_LEFT, wide, 21, c)
 	if where != "" and long + 40 < wide: draw_string(Kit.ui, at + Vector2(long + 14, 0), where, HORIZONTAL_ALIGNMENT_LEFT, wide - long - 14, fits(where, wide - long - 14, 20), UI.TEXT)
-	draw_string(Kit.ui, at + Vector2(0, 20), q[3], HORIZONTAL_ALIGNMENT_LEFT, wide, fits(q[3], wide, 18), UI.DIM)
+	if lift() == 0.0: draw_string(Kit.ui, at + Vector2(0, 20), q[3], HORIZONTAL_ALIGNMENT_LEFT, wide, fits(q[3], wide, 18), UI.DIM)
+	else: draw_multiline_string(Kit.ui, at + Vector2(0, 20), q[3], HORIZONTAL_ALIGNMENT_LEFT, wide, fits(q[3], wide * 1.85, 18), 2, UI.DIM)
 
 
 ## As big as that, or as small as it has to be.
@@ -331,7 +357,7 @@ static func whereabouts(id: String, there: String, lead := "") -> String:
 	var by := address(g.place, a)
 	var far := Vector2(a.x - g.norb.position.x, a.z - g.norb.position.z)
 	var way := "Right here" if far.length() < 4.0 else "%d steps %s" % [roundi(far.length() * 1.4 / 5.0) * 5, ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"][posmod(roundi(far.angle() / (PI / 4.0)), 8)]]
-	return (by + ". " if by != "" else "") + way + "."
+	return (by + (" " if by.right(1) in ["?", "!", "."] else ". ") if by != "" else "") + way + "."
 
 
 ## A word for where the next bit of that is, for a list: a building, a street, or the place, if it isn't town.
@@ -375,6 +401,11 @@ static func _known(id: String) -> String:
 static func address(p: Place, at: Vector3) -> String:
 	var here := Vector2(at.x, at.z)
 	var name_ := ""
+	if p.key != "pudding": # one roof over all of it, so it's whichever's nearest, if he's been there
+		var near := notes(p.key).filter(func(n: Array) -> bool: return n.size() > 2)
+		if near.is_empty(): return ""
+		near.sort_custom(func(a: Array, b: Array) -> bool: return here.distance_squared_to(Vector2(a[0], a[1])) < here.distance_squared_to(Vector2(b[0], b[1])))
+		return str(near[0][2]).get_slice(" (", 0) if near[0] in written(p.key) and here.distance_to(Vector2(near[0][0], near[0][1])) < 12.0 else ""
 	var least := 4.0
 	var in_ := Rect2()
 	for h: String in p.houses:
@@ -386,7 +417,6 @@ static func address(p: Place, at: Vector3) -> String:
 			least = far
 			name_ = n[2]
 	name_ = name_.get_slice(" (", 0)
-	if p.key != "pudding": return name_
 	var on := Streets.on(at.x, at.z)
 	if name_ == "" and in_.has_area(): name_ = "A house"
 	if name_ == "" and on == "": # out on the grass somewhere
@@ -449,7 +479,7 @@ func _here() -> void:
 	taken.append(Rect2(0 if all else sheet.size.x - 330, sheet.size.y - 40, 330, 40))
 	if place.key == "pudding": _names(ink)
 	_compass(ink)
-	for n: Array in notes(place.key) if not all else Streets.parts():
+	for n: Array in written(place.key) if not all else Streets.parts():
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
 		var wide := Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x

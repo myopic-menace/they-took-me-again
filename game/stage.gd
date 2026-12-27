@@ -119,6 +119,7 @@ func _ready() -> void:
 	view.add_child(fill)
 	Settings.changed.connect(_fit)
 	get_tree().root.size_changed.connect(_fit)
+	resized.connect(_fit)
 	_fit()
 
 
@@ -128,6 +129,9 @@ func _fit() -> void:
 	if Settings.pixels == 1:
 		_dots = maxi(1, roundi(win.y / 1100.0))
 	view.size = Vector2i(ceili(win.x / _dots) + 2, ceili(win.y / _dots) + 2)
+	var s := size.y / win.y * _dots # _process does this too, but not while the game's paused
+	_shot.size = Vector2(view.size) * s
+	_shot.position = Vector2(-s, -s)
 	_edge.visible = Settings.outlines
 	(_edge.material_override as ShaderMaterial).set_shader_parameter("lines", 1.0 if Settings.outlines else 0.0)
 	_hour = -1.0
@@ -249,6 +253,10 @@ func light(hour: float) -> void:
 		sun.light_energy = 0.42
 		env.ambient_light_color = Color("5a6a9c")
 		env.ambient_light_energy = 0.95 if place.key == "hill" else 0.55 # few lamps up there
+		if place.key in Bike.RIDES and not BigDay.dark(place): # and darker still, once there's a lamp for his bicycle
+			sun.light_energy *= Gearbox.nights()
+			env.ambient_light_energy *= Gearbox.nights()
+	if BigDay.dark(place): BigDay.night(self, up)
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
 	back = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
@@ -263,6 +271,7 @@ func gloom() -> float:
 
 
 func _lamps(on: float) -> void:
+	var out := BigDay.dark(place) # the power is
 	for l: OmniLight3D in get_tree().get_nodes_in_group("lamps"):
 		var at := l.global_position
 		var was: Variant = l.get_meta("lit") if l.has_meta("lit") else null # [where it was, whether that's out of doors, in which place]: hardly any of them ever move
@@ -270,6 +279,8 @@ func _lamps(on: float) -> void:
 			was = [at, place != null and place.sky and place.is_ancestor_of(l) and place.room_of(at) < 0, place]
 			l.set_meta("lit", was)
 		var energy := float(l.get_meta("energy")) * (on if was[1] else 1.0) * 1.45
+		if out: energy *= 1.0 if l.has_meta("own") else BigDay.lamp(l, was[1])
+		elif l.has_meta("color"): BigDay.lit_again(l)
 		if energy == l.light_energy and l.visible == (energy > 0.02): continue
 		l.light_energy = energy
 		l.visible = energy > 0.02

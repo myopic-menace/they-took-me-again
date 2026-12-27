@@ -63,7 +63,7 @@ const OWN_LIST := {
 	"dailyone": ["The Calendar Year (Abridged)", "Twenty pages, first guess. The calendar's afraid of ME now.", "Solve twenty days of the calendar, first try."],
 	"ways": ["A Man Of Many Methods", "Ten cases closed MY way. There isn't a manual. I'd be the manual.", "Close ten cases your own way."],
 	"petty": ["The Petty Cross", "Ten small crimes. Somebody had to care.", "The Sheriff's got a drawer."],
-	"streak": ["Never Wrong", "Five in a row, first try. I've told everyone. I've told Steve.", "Name the right name, first time, five times running."],
+	"streak": ["Never Wrong", "Five in a row, first try. I've told everyone. I've told Steve.", "Five of the Sheriff's small crimes in a row, first try."],
 	"medal": ["The Medal Medal", "For having every other medal. It's a picture of the other medals.", "Get the rest."],
 }
 

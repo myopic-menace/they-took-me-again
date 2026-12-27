@@ -366,6 +366,7 @@ static func ready(style: String, paint: int, kind := "hs_house") -> Dictionary:
 ## The same windows with the light on, a hair further out. `kind`: "" a lamp, "tv" a television, "one" only the first of them.
 static func lit(m: Kit.Mesher, o: Dictionary, kind := "") -> void:
 	var l := windows(o)
+	if o.has("glass"): l = o.glass + l.filter(func(q: Array) -> bool: return q[2] > FLOOR)
 	if o.style == "aframe": l = l.filter(func(q: Array) -> bool: return q[0] == 0)
 	if kind != "": l = l.slice(0, 1)
 	var warm := Color("ffc070") if kind != "tv" else Color("8ab8ff")

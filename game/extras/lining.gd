@@ -194,7 +194,7 @@ func _fill() -> void:
 		if k != "": _one(k, room.wall_at(330.0 + i * 310.0, SITS[k][0], 0.26), SITS[k][1], SITS[k][2], Color("5a1e28") if Gear.held(k) else Color.TRANSPARENT)
 	var l := loose()
 	for i in l.size():
-		if l[i] != hand: _one(l[i], room.wall_at(stand(i).x - from().x, PLANK, 0.4), 1.15 if l.size() < 6 else 0.85, 0.0, Color.TRANSPARENT if Gear.has(l[i]) else Color("4a1a20"))
+		if l[i] != hand: _one(l[i], room.wall_at(stand(i).x - from().x, PLANK, 0.4), (1.15 if l.size() < 6 else 0.85) * (0.85 if l[i] == "flask" else 1.0), 0.0, Color.TRANSPARENT if Gear.has(l[i]) else Color("4a1a20"))
 	room.again()
 
 
@@ -214,8 +214,8 @@ func _draw() -> void:
 			for j in 2: middle(Vector2(x, a.y + 394 + j * 24), DOES[k][j] if not Gear.held(k) else ["Somebody's holding on", "to it for now"][j], 19, Color("f4dcc8"))
 	draw_rect(pocket(at_) if at_ < 3 else shelf(at_ - 3), UI.AMBER, false, 4.0)
 	if hand != "" and at_ < 3: PocketPics.draw(self, pocket(at_).position + Vector2(226, 20), "gear:" + hand, 1.4)
-	middle(a + Vector2(640, 500), "STAYING HOME" if loose().any(Gear.has) else "NOT YET", 20, Color("ffe4d4"), Kit.bold)
-	if said != "": captioned(a + Vector2(640 - Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x / 2.0, 536), said, 22, UI.TEXT)
+	if said == "": middle(a + Vector2(640, 500), "STAYING HOME" if loose().any(Gear.has) else "NOT YET", 20, Color("ffe4d4"), Kit.bold)
+	if said != "": captioned(a + Vector2(640 - Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x / 2.0, 494), said, 22, UI.TEXT)
 	if at_ > 2 and hand == "": # what that is, on the front of the plank
 		var k: String = loose()[at_ - 3]
 		var t_ := "%s. %s" % [Gear.name_of(k), Gear.ALL[k][5]] if Gear.has(k) else "Something he hasn't got. $%d, at %s" % [Gear.price(k), Gear.shop(k)]

@@ -14,6 +14,10 @@ const THINGS := {
 	"sd_bells": ["A Doorbell Button", "He was picking leaves off his hat all evening. I asked who he'd been with. He said, \"Nobody.\"", "It's a term."],
 	"sd_last": ["A Piece Of String", "There's one biscuit left in the tin. It's been there since he told me about this. We both know it's there.", "It's hers. ...She says it's mine."],
 	"sd_manager": ["A Ballpoint Pen", "Kenny at the store has a very nice mustache now. I told him so the first week. He must have thought I meant his tie.", "She knew?"],
+	"sd_late": ["An Envelope", "It's empty. It says \"To Be Opened Standing Still\". He came home and ate two suppers.", "I ran a LONG way with that."],
+	"sd_curb": ["A Strip Of Tape", "\"DO NOT.\" I've put it up here, so I'll see it. The box is by the stairs again. The trash man sent a bookmark.", "He's on year five. Don't tell him anything."],
+	"sd_steps": ["A Pencil", "Tooth marks. They aren't his. I checked it against the other pencils.", "Then whose ARE they?"],
+	"sd_left": ["One Clog", "It came to us by mistake, in a tiny car. I rang everybody. Nobody's owned up to it.", "Somebody out there's got the right one."],
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an operation."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, large. It's on the record."],
@@ -23,6 +27,8 @@ const THINGS := {
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
 	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see anybody."],
 	"sd_spare": ["A Grape", "This is the old one. He asked me to keep it, so he can compare.", "It's the CONTROL grape."],
+	"sd_rungs": ["A Rung", "It came off a ladder that wasn't using it. He's been up on the library, and he didn't think I'd mind.", "I had a hand on it the whole TIME, Mom."],
+	"sd_fork": ["A Gray Wool Thread", "He's wearing socks over his sandals now. He says it's professional.", "It IS professional. You didn't hear me come in."],
 	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
 	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in first. That's all I can say."],
 	"sd_sender": ["A Canceled Stamp", "He says it's been proved that he isn't him. I told him to eat something.", "I had to be sure."],
@@ -55,6 +61,10 @@ const THINGS := {
 	"sd_hole": ["A Small Cone", "He came home clean, from down a hole. I've never been so proud.", "I was SUPERVISING."],
 	"sd_guest": ["A Place Card", "It says Mr. Pembroke. He tells me they've met.", "He's been called away."],
 	"sd_ward": ["A Hospital Spoon", "He had something the matter with his knee, till I told him we had pudding here.", "It's cleared up. Mostly."],
+	"sd_shovel": ["A Pie Box, Flat", "It was in his coat, and it was soaking wet. He says it's part of a wall.", "It's load bearing."],
+	"sd_likeness": ["A Carrot", "I went to put it in the stew, and he said it was somebody's nose.", "It's EVIDENCE of a nose."],
+	"sd_nine14": ["A Fuse", "He told the power company it was my popcorn. I've had a very nice letter.", "I told them it WASN'T your popcorn."],
+	"sd_cord": ["A Night Light Bulb", "This is the spare one. Snails go through them.", "It was an emergency."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
@@ -218,10 +228,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	m.box(Vector3(0, 0.72, -0.15), Vector3(1.74, 1.4, 0.03), wood.darkened(0.25))
 	for y: float in [0.1, 0.55, 1.0, 1.45]: m.box(Vector3(0, y, 0), Vector3(1.82 if y > 1.4 else 1.72, 0.045, 0.34 if y > 1.4 else 0.31), wood.lightened(0.08))
 	var i := 0
-	var row := maxi(10, ceili(THINGS.size() / 3.0)) # ten on each, or closer together once there are more than 30
+	var row := maxi(14, ceili(THINGS.size() / 3.0)) # fourteen on each, or closer together and smaller once there are more than 42
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.756 + (i % row) * 1.512 / (row - 1), 1.025 - (i / row) * 0.45, 0.0))
+		m.at(Vector3(-0.78 + (i % row) * 1.56 / (row - 1), 1.025 - (i / row) * 0.45, 0.02 if i % 2 else -0.04), Vector3.ZERO, Vector3.ONE * minf(0.74, 10.4 / row))
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
@@ -235,6 +245,10 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 	var paper := Color("f0ead8")
 	var steel := Color("b8bcc4")
 	match id:
+		"sd_late": m.box(Vector3(0, 0.08, -0.02), Vector3(0.22, 0.15, 0.008), paper).bar(Vector3(-0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).bar(Vector3(0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).ball(Vector3(0, 0.08, -0.01), Vector3(0.018, 0.018, 0.008), Color("a83a34"))
+		"sd_curb": m.box(Vector3(0, 0.1, -0.02), Vector3(0.24, 0.08, 0.008), Color("e8dca8")).say(Vector3(0, 0.1, -0.012), Vector3.ZERO, "DO NOT", 0.05, Color("26222a"))
+		"sd_steps": m.bar(Vector3(-0.09, 0.02, 0), Vector3(0.08, 0.02, 0.02), 0.014, Color("f0b83a")).bar(Vector3(0.08, 0.02, 0.02), Vector3(0.12, 0.02, 0.025), 0.009, Color("e8cfa0")).bar(Vector3(-0.12, 0.02, -0.004), Vector3(-0.09, 0.02, 0), 0.015, Color("e88a9a"))
+		"sd_left": m.soft(Vector3(0, 0.02, 0), Vector3(0.09, 0.04, 0.22), 0.015, Color("7a4a26")).soft(Vector3(0, 0.065, 0.05), Vector3(0.09, 0.08, 0.13), 0.035, Color("3a6a3a"))
 		"sd_dish", "sd_four":
 			if id == "sd_dish": m.bar(Vector3(0, 0, 0), Vector3(0, 0.22, -0.05), 0.012, steel).ball(Vector3(0, 0.27, -0.06), Vector3(0.05, 0.07, 0.02), steel)
 			else: m.cyl(Vector3.ZERO, 0.07, 0.03, 0.09, Color("e0762a")).ball(Vector3(0, 0.19, 0), Vector3(0.07, 0.11, 0.07), Color("7a4226")).box(Vector3(0, 0.2, 0.066), Vector3(0.012, 0.08, 0.012), paper)
@@ -270,6 +284,12 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_hole": m.cyl(Vector3.ZERO, 0.055, 0.012, 0.17, Color("f07a28")).cyl(Vector3(0, 0.06, 0), 0.042, 0.03, 0.045, Color("f8f4e8")).box(Vector3(0, 0.008, 0), Vector3(0.14, 0.016, 0.14), Color("e86a20"))
 		"sd_guest": m.box(Vector3(0, 0.05, 0.02), Vector3(0.18, 0.1, 0.008), paper).say(Vector3(0, 0.055, 0.026), Vector3.ZERO, "PEMBROKE", 0.03, Color("3a3a40"))
 		"sd_ward": m.bar(Vector3(-0.07, 0.012, 0), Vector3(0.04, 0.012, 0), 0.009, Color("d0d4dc"), 0, 0.2).ball(Vector3(0.065, 0.014, 0), Vector3(0.034, 0.01, 0.024), Color("d0d4dc"), 0, 0.2)
+		"sd_rungs": m.bar(Vector3(-0.13, 0.03, 0), Vector3(0.13, 0.03, 0), 0.026, Color("f0b428")).box(Vector3(-0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50")).box(Vector3(0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50"))
+		"sd_fork": for k in 14: m.bar(Vector3(sin(k * 1.1) * 0.05, 0.02 + k * 0.011, cos(k * 1.1) * 0.05), Vector3(sin(k * 1.1 + 1.1) * 0.05, 0.031 + k * 0.011, cos(k * 1.1 + 1.1) * 0.05), 0.012, Color("9a9ca4"))
+		"sd_shovel": m.box(Vector3(0, 0.12, 0), Vector3(0.24, 0.24, 0.012), Color("f0ece0")).box(Vector3(0, 0.12, 0.009), Vector3(0.13, 0.13, 0.006), Color("c8483a"))
+		"sd_likeness": m.at(Vector3(-0.09, 0.03, 0), Vector3(0, 0, -86)).cyl(Vector3.ZERO, 0.035, 0.004, 0.2, Color("f08a2a"), 0, 0, 10).at().bar(Vector3(-0.09, 0.03, 0), Vector3(-0.14, 0.07, 0), 0.008, Color("5a9a4a"))
+		"sd_nine14": m.cyl(Vector3(0, 0, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10).cyl(Vector3(0, 0.05, 0), 0.028, 0.028, 0.07, Color("d8f0f0"), 0, 0.15, 10).cyl(Vector3(0, 0.12, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10)
+		"sd_cord": m.cyl(Vector3.ZERO, 0.02, 0.02, 0.05, Color("b8bcc0"), 0, 0, 8).ball(Vector3(0, 0.1, 0), Vector3(0.045, 0.06, 0.045), Color("ffe9a8"), 0, 0.7, 6, 10)
 		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
 		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_draw": m.box(Vector3(0, 0.05, 0), Vector3(0.2, 0.1, 0.012), Color("f0c84a")).say(Vector3(0, 0.05, 0.008), Vector3.ZERO, "212", 0.07, Color("8a2a24"))

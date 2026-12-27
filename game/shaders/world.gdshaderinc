@@ -10,6 +10,7 @@ global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
+global uniform float mains; // 0 when the power's out: nothing's lit that's plugged in (extras/bigday.gd)
 global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
 global uniform float daylight; // 1 with the sun up, 0 at night
 global uniform vec4 home_rect; // that house: x, z, and the far corner
@@ -18,6 +19,7 @@ global uniform vec4 far_off; // the dark past the edge of the map, and whether t
 global uniform vec4 leaves; // the time of year (seasons.gd): turned, fallen, in blossom, and lying on the grass
 global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes, and how hard the sun's on the snow
 instance uniform float dry = 0.0; // people shake it off
+instance uniform float candle = 0.0; // how much of its glow is its own, whatever the power's doing. 2: it's got a battery, or a truck
 instance uniform float in_season = 0.0; // 1 in a small game that's out of doors, and less if it's seen from too high up for leaves
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
@@ -143,6 +145,14 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		c = s > 0.56 ? vec3(0.13, 0.11, 0.11) : c;
 	} else if (k == 19) { // water
 		c *= 0.85 + 0.25 * hash(floor(uv * 6.0 + vec2(TIME * 0.7, sin(TIME) * 0.4)));
+	} else if (k == 30) { // loose gravel (racket.gd): stones as big as a thumb, each with its own shade and a dark side
+		vec2 q = uv * 7.0;
+		vec2 row = vec2(0.5 * mod(floor(q.y), 2.0), 0.0);
+		vec2 g = floor(q + row);
+		vec2 f = fract(q + row) - 0.5 - (vec2(hash(g), hash(g + 3.1)) - 0.5) * 0.3;
+		float shade = hash(g + 9.7);
+		float stone = length(f * vec2(0.9 + 0.35 * hash(g + 5.3), 1.1));
+		c *= stone < 0.40 ? 0.86 + shade * 0.46 - (f.y < -0.14 ? 0.16 : 0.0) + (f.y > 0.12 && f.x < 0.1 ? 0.14 : 0.0) : 0.42;
 	} else {
 		c *= 0.96 + n * 0.06;
 	}

@@ -140,6 +140,7 @@ static func _basket(q: Person) -> void:
 
 static func hello(s: Story, who: String) -> bool:
 	if not WHERE.has(who): return false
+	if who == SHOPPER and SdFork.asks(s.g): return false # that's about something else, on her own lawn
 	if who == SHOPPER: await _shopper(s)
 	elif who == FIDDLE: await _plays(s)
 	else: await _stall(s, who)

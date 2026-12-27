@@ -13,7 +13,7 @@ const KID := "Some Kid"
 const MAN := "Man With A Clipboard"
 const NAMES := {MAN: "c8c0a0"}
 const LOOKS := {MAN: {"skin": "e0b898", "hair": "8a7a5a", "hair_style": "short", "glasses": "3a3a3a", "top": "b8b090", "tie": "6a5a3a", "legs": "7a7058", "tall": 1.04, "wide": 0.9}}
-const FACTS := ["There's more small print in the world than big print. It just doesn't make a fuss.", "The first lemonade was for sailors. The second one was for PROFIT.", "A permit's just a note from your mom, but from the city."]
+const FACTS := ["There's more small print in the world than big print. It just doesn't make a fuss.", "The first lemonade was for sailors. The second one was for profit.", "A permit's just a note from your mom, but from the city."]
 const AT := [-13.0, 43.0]
 
 const WHO := {

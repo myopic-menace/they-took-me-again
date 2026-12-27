@@ -181,6 +181,7 @@ static func got(id: String) -> Array:
 	for i in Cases.clues(id).x:
 		if line(id, i) != "": out.append(line(id, i))
 		if Leads.on(id) and Leads.stop(c, int(Leads.of(id).stop)) == i: out.append(Leads.of(id).line)
+	if Grill.more(id) != "": out.append(Grill.more(id)) # last, so that nothing else changes places
 	return out
 
 

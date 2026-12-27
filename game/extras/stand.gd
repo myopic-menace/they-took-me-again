@@ -104,6 +104,7 @@ static func use(s: Story, id: String) -> bool:
 	return true
 
 
+const AGAIN := 420.0 # till the street's hungry again, and it pays properly. A shift for fun can be any time.
 static func paid(s: Story, i: int, money: int, served: int) -> void:
 	var g := s.g
 	var id: String = SHIFTS[i][0]
@@ -119,8 +120,10 @@ static func paid(s: Story, i: int, money: int, served: int) -> void:
 		Sound.play("win")
 		g.ui.toast("%d star%s: %s" % [now, "" if now == 1 else "s", SHIFTS[i][1]], "+%d Good Boy Point%s" % [now - had, "" if now - had == 1 else "s"], Color("ffb070"))
 	elif money > was: g.ui.toast("Best yet: $%d" % money, "At the snack stand.", Color("ffb070"))
-	var kept := mini(2 if g.skipped else 30, money / 5) # what's left once he's paid for the ingredients
-	Purse.earn(g, kept, "From the snack stand, after costs.")
+	var full := not box().has("paid") or G.seconds - float(box().paid) > AGAIN
+	var kept := mini(2 if g.skipped else 30 if full else 3, money / 5) # what's left once he's paid for the ingredients
+	if full and kept > 3: box()["paid"] = G.seconds
+	Purse.earn(g, kept, "From the snack stand, after costs." if full else "From the snack stand. Everybody's just eaten, so it's mostly tips.")
 	g.bark(Fresh.of(["$%d. In coins. I'm a businessman. I can hardly walk." % money, "$%d! I'm going to invest it. In chips." % money, "$%d. After costs, that's... I don't know what costs are." % money]) if money >= int(SHIFTS[i][7][0]) else Fresh.of(["$%d. The market's not ready." % money, "It's a soft launch. It was very soft."]))
 	if all_stars() >= 6 and "st_paper" not in G.owned: await s._new_hat("st_paper")
 	G.save()

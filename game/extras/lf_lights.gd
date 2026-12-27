@@ -20,6 +20,7 @@ static func open(id: String) -> bool:
 	if id.begins_with("et_") and Eats.all().has(key): return Eats.open(key)
 	var late := absi(hash(id)) % 10 / 10.0
 	var q: Array = IN.get(id, [7.0, 20.2 + late * 2.0])
+	if BigDay.kind() == "dark" and not IN.has(id): q = [7.0, 23.0 + late]
 	return G.hour >= q[0] and G.hour < q[1]
 
 
@@ -67,6 +68,8 @@ static func settle(p: Place, at: Vector3, all := false) -> void:
 		if on and q[3] == null:
 			q[3] = _panes(q[0], q[2])
 			p.add_child(q[3])
+			p.goes_with(q[3], q[0])
+			BigDay.pane(q[3])
 			if not all: return # one at a time
 		if q[3] != null: q[3].visible = on
 

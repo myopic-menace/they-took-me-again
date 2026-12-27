@@ -139,7 +139,7 @@ const SAYS := {
 	"Ms. Quill": [["book", [["Ms. Quill", "You had our only copy of \"How To Throw A Surprise Party\" for nine weeks, Mr. Plunkett."], ["Norb", "I thought it was about AMBUSHES."], ["Ms. Quill", "We had to do it from memory. That'll be four dollars ten."]]],
 		["", [["Ms. Quill", "Five rehearsals. I gave notes. The Sheriff was early at every one of them."], ["Norb", "He's very consistent."], ["Ms. Quill", "You may be as loud as you like tonight. I've brought earplugs. I've brought them for the street."]]]],
 	"Kiran": [["birds", [["Kiran", "Six parties, Gerald's sent me the same thing. \"N.P. HAS NOT LEFT.\" Tonight I got the other one. I had to pull the van over."], ["Norb", "What did it say?"], ["Kiran", "It said \"BRING ICE\"."]]],
-		["stars", [["Kiran", "Gerald reviewed you again. He went right across the keys while I was tying balloons."], ["Norb", "How many stars?"], ["Kiran", "Five, man. And then it just says \"GRAVEL\"."]]],
+		["stars", [["Kiran", "You got another review, man. It came in at noon, while I was out getting balloons."], ["Norb", "How many stars?"], ["Kiran", "Five, man. And then it just says \"GRAVEL\"."]]],
 		["", [["Kiran", "You come in every day, man. EVERY day. I had two hundred balloons behind the counter."], ["Norb", "You said they were batteries."], ["Kiran", "And then you explained batteries to me."]]]],
 	"Dot": [["gator", [["Dot", "There's two toilets for all of us. I've put a hubcap on each key. Nobody's walking off with it."]]],
 		["", [["Dot", "Every one of those balloons came off my pump."], ["Norb", "Is it regular?"], ["Dot", "It's premium. It's your birthday."]]]],

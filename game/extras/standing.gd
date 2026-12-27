@@ -106,10 +106,12 @@ static func close(s: Story, c: Dictionary, first: bool, proof := false) -> void:
 	o["keep"] = bool(c.has("gift") and c.gift not in G.owned)
 	if o.keep: G.owned.append(c.gift)
 	o["paper"] = Cases.closed() == 1
-	o["cash"] = Purse.fee(s.g, c, first)
+	o["clean"] = Clean.shut(c.id, first)
+	o["cash"] = Purse.fee(s.g, c, o.clean)
+	o["client"] = Clients.pays(c, o.clean)
 	o["from"] = Fresh.of(Purse.FROM)
 	var had := Purse.cash()
-	Purse.earn(null, int(o.cash)) # it's on the card, so it doesn't need a notice too
+	Purse.earn(null, int(o.cash) + int(o.client)) # it's on the card, so it doesn't need a notice too
 	G.points += int(o.points)
 	G.cred += int(o.cred)
 	o["rank"] = risen()
@@ -216,7 +218,9 @@ class Card extends Mini:
 		var why: bool = o.get("why", false)
 		var l: Array = [["points", "+%d" % o.points, "Good Boy Point%s" % ("" if o.points == 1 else "s"), FOR.points]]
 		l.append(["cred", "+%d" % o.cred, "Credibility", "New rank: %s" % RANKS[o.rank][1] if o.rank > 0 else "The top rank there is" if Standing.along(G.cred) >= 1.0 else FOR.cred])
-		if int(o.get("cash", 0)) > 0: l.append(["cash", "+$%d" % o.cash, "from the Post", FOR.cash if why else Purse.so_far().left(1).to_upper() + Purse.so_far().substr(1)])
+		var told: bool = o.get("clean", false) and Cases.closed() >= Clean.FROM # clean work's a part of what each of them pays
+		if int(o.get("client", 0)) > 0: l.append(["cash", "+$%d" % o.client, "from %s" % o.c.client.who, "$%d of it is for clean work" % Clients.tip(o.c) if told else "For taking it on"])
+		if int(o.get("cash", 0)) > 0: l.append(["cash", "+$%d" % o.cash, "from the Post", FOR.cash if why else "$%d of it is for clean work" % Clean.worth(o.c) if told else Purse.so_far().left(1).to_upper() + Purse.so_far().substr(1)])
 		if o.level > 0: l.append(["detect", "Level %d" % o.level, "Detecting", FOR.detect])
 		if o.keep: l.append(["gift", "New", "in his pockets", "It's in his coat"])
 		return l

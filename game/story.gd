@@ -277,6 +277,7 @@ func _enter(fresh := false) -> void:
 	if away != "" and Clues.away() != away: _got(away) # back from a mission, and now he knows
 	Pace.look_round(self, turned)
 	if _enough() and not s.has("no_cases"): await _to_the_board() # a save that was there already
+	elif not s.has("no_cases"): await _pin_them()
 	if turned and G.did("files"):
 		for q: Dictionary in OnAir.SHOWS:
 			if int(q.from) == G.chapter and not q.has("place"):
@@ -718,7 +719,8 @@ func _not_yet(k: String, id: String) -> bool:
 		await _case_talk([["Norb", s.amiss[id]]])
 		return true
 	if s.has("either") and id != s.at: G.looked["either_" + k] = 1
-	return await Waits.stop(self, s)
+	if await Waits.stop(self, s): return true
+	return s.has("door") and id == s.door # it's open now. He's still got to go in
 
 
 func _case(k: String) -> void:
@@ -749,11 +751,11 @@ func _case(k: String) -> void:
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
+			if not Clients.told(k): g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
 		await Blocking.at_home(self, s)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk, Cases.clues(k).y > 0 and not s.has("story"))
-		if s.has("play") or s.has("mini"):
+		if (s.has("play") or s.has("mini")) and OnTheDay.fits(s.get("mini_if", "")): # some small games go with only one way of doing it
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
 		elif s.has("mail"):
@@ -770,7 +772,8 @@ func _case(k: String) -> void:
 			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s" % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
 			G.save()
 			return
-		G.cases[k] = n + 1
+		G.cases[k] = n + 1 + (await _choose(s.choose) if s.has("choose") else 0)
+		Extras.moved_on(self, k)
 		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("story"): _got(k)
 		if s.has("cast"):
@@ -809,9 +812,11 @@ func _case(k: String) -> void:
 	if c.has("encore"): # and he's right, and it isn't over
 		await g.play(Chores.play(c.encore.mini))
 		await _case_talk(c.encore.then)
+	if c.has("choose"): await _choose(c.choose)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	Pace.shut(k)
+	Extras.moved_on(self, k)
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
@@ -821,7 +826,12 @@ func _case(k: String) -> void:
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
+	else: await _pin_them()
 	G.save()
+
+
+## How he goes about it is up to him: "file:what" is choose(story, what) in extras/file.gd, which says how many stops that leaves out.
+func _choose(q: String) -> int: return await load("res://extras/%s.gd" % q.get_slice(":", 0)).choose(self, q.get_slice(":", 1))
 
 
 ## He's found something out. What it was, how many that makes, and whether that's all there is.
@@ -842,6 +852,10 @@ func _case_talk(lines: Array, big := false) -> void:
 			continue
 		if Blocking.is_one(l):
 			await Blocking.run(self, l)
+			continue
+		if l[0] == null and (l[1] as String).begins_with("show:"): # something to look at, as big as it goes
+			g.hush()
+			await g.play(Chores.play(l[1].substr(5)))
 			continue
 		if l[0] == null:
 			g.hush()
@@ -898,13 +912,29 @@ func _enough() -> bool:
 	return at_least("after") and not G.cases.has("last") and G.special == "" and int(G.cases.get("bingo", 0)) < 0 and ends().size() >= ENOUGH
 
 
+## The files that would get him to The Board, if everything's over but he hasn't got enough of them. They get a red pin.
+func pinned() -> Array:
+	if not at_least("after") or G.cases.has("last") or G.special != "" or int(G.cases.get("bingo", 0)) >= 0 or ends().size() >= ENOUGH: return []
+	return ENDS.keys().filter(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0 and Cases.could(k))
+
+
+## He says so, once, and they all turn up in The Files, whether or not there was room for them.
+func _pin_them() -> void:
+	if pinned().is_empty() or G.looked.has("pinned"): return
+	G.looked["pinned"] = 1
+	for k: String in pinned(): Pace.sub("off")[k] = 1
+	var n := ENOUGH - ends().size()
+	await g.talk([["Norb", "The Board's nearly a picture. It's got a few holes in it, that's all."], ["Norb", ("One more loose end, and I'd see it." if n == 1 else "%s more loose ends, and I'd see it." % ["Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n - 2]) + " I've put a red pin in the files that'd have one."]])
+	Pace.look_round(self)
+
+
 func _to_the_board() -> void:
 	G.cases["last"] = 0
 	G.follow = "last"
 	g.lock()
 	await g.wait(1.0)
 	g.loose()
-	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "Pie. Balloons. Tenders. Hats. Thirty four of everything. I need The Board."]])
+	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "%s It keeps coming out at thirty four. I need The Board." % " ".join(ends().slice(0, 4))]])
 
 
 func _theory() -> void:
@@ -1011,7 +1041,7 @@ func usable(id: String) -> bool:
 	if id.begins_with("@"):
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
 	if id.begins_with("hide"):
-		return not g.guards.is_empty()
+		return not g.guards.is_empty() or Tucked.kind_of(g, id) != "" # he'll get in a bush whether anybody's after him or not
 	if Glances.scenery(id): return false
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):
@@ -1402,6 +1432,7 @@ func _paper() -> void:
 
 
 func _news() -> String:
+	if at_least("after"): return "\"SPACESHIP PAYS PARKING TICKET. SHERIFF: 'FOUR DOLLARS OF GAS.'\""
 	if at_least("signs"): return "\"LARGE SHADOW OVER TOWN. SHERIFF: 'GAS.'\""
 	if at_least("bill"): return "\"BOWLING LEAGUE NIGHT TONIGHT. PLUNKETT FAVORED.\""
 	if at_least("cows_look"): return "\"COWS STACKED. FARMER: 'GOOD FOR THEM.'\""
@@ -1559,6 +1590,7 @@ func people(p: String) -> void:
 			Sound.play("ring", -12.0)
 		if int(G.cases.get("solder", 0)) < 0:
 			pl.person("Dad", 12.2, 2.4, 180)
+			if pl.things.has("workbench"): pl.things.workbench.look = "Dad's workbench. I don't have to dust around it any more. He does that."
 	if p == "basement" and at_least("signs"):
 		pl.unlock("storage_door")
 	if not _busy_enter: Pace.look_round(self) # and if it's a new step, that does it
@@ -1575,8 +1607,8 @@ func chapter() -> int:
 
 const CHATS := {
 	"Mom": [["You're up! It's only {about}.", "There's meatloaf. There's always meatloaf.", "Did you take the trash out? I saw the trash. It looked in.", "I knocked twice. Twice means lunch. Three times means lunch is over.", "Your socks are on the radiator. I've put them in the order I'd wear them."], ["Those aren't your pants, hon.", "Abducted? That's nice. Did you eat?", "Wear a jacket if you're going to be taken.", "You missed supper, so I made you a plate. It's under the other plate.", "I told Ida you've been getting out more. I didn't say how."], ["The end of the world? What time, hon? I've got a chicken out.", "Did you make any friends up there? Not that I'd know where \"up there\" is.", "Your father believed in aliens. He mostly believed in the hardware store.", "Four minutes on defrost. And you have to STAND there, hon. It can tell."], ["Thursday's bowling. Don't wait up.", "Have you talked to anyone your own age lately?", "If the phone rings, let it do five. I like to know they mean it."], ["You were in space and you still didn't call."], ["Sit up straight. You're saving the world."], ["Zib's such a nice boy. He ate the coasters.", "Look at you. Shoes on. Twice in one week.", "I counted the forks. Eleven. We had twelve. I'm not upset. I'm just saying eleven.", "You went out at ten past nine, and you came home at twenty to four. I wrote it on the calendar. I drew a little sun."]],
-	"Sheriff Buckley": [["{Part}, Norbert. Whatever it is, it's swamp gas.", "Eleven calls this week, Norbert. Ten were you. One was you doing a voice.", "I've got a form for this. It's the same form. I just change the date."], ["Swamp gas.", "We don't have a swamp. The gas took it.", "Did it have lights? Everything's got lights, Norbert. My refrigerator's got a light."], ["Stacked cows? Tall gas.", "I paced it out. It was forty one paces of gas.", "The cows aren't pressing charges. I asked. I had to crouch."], ["If I see one more light in the sky, I'm going to close my curtains.", "You say it was the size of a football field. Which end were you at?", "I punch out at five. Whatever you find at ten past, that's a tomorrow thing."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas.", "I've put out four cones. I don't know what else you do. I've only got four cones."], ["Zero crimes this week. One parking ticket. It was a spaceship. He paid it. Four dollars.", "That saucer's eleven inches from the curb. The law says twelve. I let it go. I wanted you to know I let it go.", "I looked up, last night. On purpose. It was all right."]],
-	"Mrs. Hendershot": [["I see you, Norbert. {clock}. Noted.", "You went out at four minutes past two, and you were back in at six minutes past. What was THAT for?", "Your mailbox flag's been up since Tuesday. I haven't slept."], ["They turned my gnomes. All nine. At night. I was watching, and I blinked.", "You scream very high. It sets off Mr. Pickles.", "That hedge is five foot four on your side. On my side, it's level."], ["Lights again last night. Your mother waved at them. Neighborly.", "Somebody's moved my left flowerpot. A quarter of an inch. I've let them know I know."], ["That Steve fellow asked me what a \"Tuesday\" tastes like.", "Your mother leaves at eight minutes to seven on Thursdays. Seven minutes to, if there's ice. I don't ask."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant.", "I went over and asked it to keep the noise down. A man came out and apologized. He had a thumb on both sides."], ["All quiet. I don't care for it.", "{clock}. Norbert smiles. I had to look up how to spell it.", "I've filled the notebook. I've had to start on the back of the phone bill.", "You waved at me on Tuesday. I've put it in pen."]],
+	"Sheriff Buckley": [["{Part}, Norbert. Whatever it is, it's swamp gas.", "Eleven calls this week, Norbert. Ten were you. One was you doing a voice.", "I've got a form for this. It's the same form. I just change the date."], ["Swamp gas.", "We don't have a swamp. The gas took it.", "Did it have lights? Everything's got lights, Norbert. My refrigerator's got a light."], ["Stacked cows? Tall gas.", "I paced it out. It was forty one paces of gas.", "The cows aren't pressing charges. I asked. I had to crouch."], ["If I see one more light in the sky, I'm going to close my curtains.", "You say it was the size of a football field. Which end were you at?", "I punch out at five. Whatever you find at ten past, that's a tomorrow thing."], [""], ["There's a ship over my town, Norbert. I'm ninety percent sure it's gas.", "I've put out four cones. I don't know what else you do. I've only got four cones."], ["Zero crimes this week. One parking ticket. It was a spaceship. He paid it. Four dollars.", "That saucer's thirteen inches from the curb. The law says twelve. I let it go. I wanted you to know I let it go.", "I looked up, last night. On purpose. It was all right."]],
+	"Mrs. Hendershot": [["I see you, Norbert. {clock}. Noted.", "You went out at four minutes past two, and you were back in at six minutes past. What was THAT for?", "Your mailbox flag's been up since Tuesday. I haven't slept."], ["They turned my gnomes. All nine. At night. I was watching, and I blinked.", "You scream very high. It sets off Mr. Pickles.", "That hedge is five foot four on your side. On my side, it's level."], ["Lights again last night. Your mother waved at them. Neighborly.", "Somebody's moved my left flowerpot. A quarter of an inch. I've let them know I know."], ["That Steve fellow asked me what a \"Tuesday\" tastes like.", "Your mother leaves at twenty four minutes past seven on Thursdays. Twenty three, if there's ice. I don't ask."], [""], ["I've logged that thing's plate number. It's double parked over a hydrant.", "I went over and asked it to keep the noise down. A man came out and apologized. He had a thumb on both sides."], ["All quiet. I don't care for it.", "{clock}. Norbert smiles. I had to look up how to spell it.", "I've filled the notebook. I've had to start on the back of the phone bill.", "You waved at me on Tuesday. I've put it in pen."]],
 	"Regular Steve": [["HELLO FELLOW BIPED.", "I AM ENJOYING THIS LAWN IN THE NORMAL WAY.", "MY JOB IS BUSINESS.", "I HAVE TWO EYES AND I USE BOTH."], ["PLEASE DO NOT PHOTOGRAPH MY NORMAL HANDS.", "HOW IS YOUR WEATHER. MINE IS ALSO WEATHER."], ["I TOO SLEEP LYING DOWN.", "I HAVE EATEN ONE LUNCH TODAY. THAT IS THE NUMBER OF LUNCHES.", "MY FAVORITE SPORT IS THE SCORE."], ["THURSDAY IS BOWLING. I HAVE PRACTICED FALLING PINS.", "I OWN ONE HUNDRED AND SIX LAMPS. IT BECOMES A HOBBY AT ONE HUNDRED."], [""], ["I AM REGULAR STEVE. THIS IS MY REAL FACE. I AM SO TIRED.", "IF THE PLANET CLOSES, I WOULD LIKE MY DEPOSIT BACK. IT WAS TWO LAMPS."], ["EVERYBODY KNOWS NOW. NOBODY MINDS. I BOUGHT A LAMP TO CELEBRATE. THAT IS ONE HUNDRED AND SEVEN.", "I TOLD THE MAILMAN WHAT I AM. HE SAID I STILL HAVE TO MOVE MY CAR.", "WE ARE GOING TO SAY GOOD MORNING. YOU FIRST. I STILL COME IN EARLY."]],
 	"Ms. Quill": [["Shh.", "The pencils go out eight inches long. They come back eight inches long."], ["Shh. Is it overdue, or are you?", "You've had \"They Walk Among Us\" out six times. It's about hedges."], ["UFOs are in Fiction. Fiction is in the basement. We don't have a basement.", "It's thirty one decibels in here. You make it thirty four. I'd like those three back."], ["Your mother's library card is older than the library.", "I lock up at six. At one minute past six, I whistle. Nobody's ever heard it."], [""], ["If the planet's canceled, are fines canceled? Asking for the budget.", "A gentleman from the ship asked for a map. I gave him Nebraska. It'll buy us an hour."], ["We've moved UFOs to Nonfiction. It took three of us and a cart.", "You brought one back on time. I've kept the slip. I showed my sister.", "One of them took out six books, and brought back seven. I don't have a stamp for that."]],
 	"Kiran": [["No, I can't get you a \"government grade\" anything.", "That's the display model. You've been displaying it for an hour and ten minutes."], ["You've bought forty blank tapes and brought back forty blank tapes.", "You found a signal from the stars? Okay. Do you need a bag?", "Your loyalty card's full. It gets you a battery. Please come and get the battery."], ["Something up there keeps ordering batteries. Prepaid. I don't ask.", "I sold one cable today. He brought it back. I've had a whole day of that cable."], ["Thursday? Steve buys every lamp on Thursday.", "I can tell it's you by the sandals. You go flip, flop, \"well, actually\"."], [""], ["I closed early. There's a mothership. That's in my contract, actually.", "We do price match. Somebody up there's giving the whole town away for nothing."], ["Tourists. From space. They bought every blank tape I had.", "One of them asked if I was the King of Batteries. It was four in the afternoon. Nobody was here. I said yes.", "The saucer was under warranty. I looked it up. You missed it by a weekend."]],
@@ -1848,7 +1880,11 @@ func _one() -> Array:
 			done("read")}},
 
 	{"id": "pie", "place": "basement", "hour": 14.5, "only_case": "pie", "goal": "Solve the case of the missing pie", "at": func() -> String: return "pudding:" + str(Cases.next("pie").get("at", "@Wanda")), "need": ["case_pie"], "cases": {"pie": -1},
-		"run": func() -> void: now["sub"] = ("The green arrow follows the case." if Settings.arrow else "The map shows where the case goes.") + " {board} opens your files.",
+		"run": func() -> void:
+			now["sub"] = ("The green arrow follows the case." if Settings.arrow else "The map shows where the case goes.") + " {board} opens your files."
+			if G.did("told_map") or g.robot: return
+			G.flags["told_map"] = true
+			g.ui.toast("%s is the map" % Controls.key("map"), "It shows where the case goes next, and what the streets are called.", UI.AMBER),
 		"arrive": func(p: String) -> void:
 			if p == "pudding" and not G.did("upstairs"):
 				G.flags["upstairs"] = true
@@ -2754,7 +2790,7 @@ func _three() -> Array:
 		"cast": func() -> void:
 			_ship_doors([])
 			if G.place != "ship" or g.place.things.has("snackcurtain0"): return
-			for i in 8: g.place.put("curtain", 17.4 + (i % 4) * 0.21 + (i >> 2) * 1.68, 18.7, 0, {"c": "8a5a9a"}, {"id": "snackcurtain%d" % i, "free": true, "name": "", "look": "It's a curtain. It's breathing."})
+			for i in 8: g.place.put("curtain", 17.4 + (i % 4) * 0.21 + (i >> 2) * 1.68, 18.7, 0, {"c": "8a5a9a"}, {"id": "snackcurtain%d" % i, "free": true, "stands": true, "name": "", "look": "It's a curtain. It's breathing."})
 			g.place.person("Plorb", 22.0, 20.6, 260),
 		"run": func() -> void:
 			g.take("cowsuit")
@@ -3970,9 +4006,13 @@ func _sunup() -> void:
 	g.face(g.place.folk["Mom"], g.norb)
 	await say("Mom", "They're going, hon. Don't you want to look? You always look.")
 	await say("Norb", "I've seen them.")
+	g.hush()
+	g.cam(Vector3(99.2, 0.4, 27.6), 9.5) # they go and stand under it, so there's no doubt which one he means
+	if g.place.folk.has("Mom"): g.walk(g.place.folk["Mom"], Vector3(100.4, 0, 28.0), 2.2)
+	await g.walk(g.norb, Vector3(98.5, 0, 27.6), 2.2)
 	g.norb.face_to(Vector3(99.6, 0, 25.8))
-	g.cam(Vector3(98.6, 1.0, 28.6), 12.0) # all of it, up to the top
-	await g.wait(0.8)
+	await g.wait(0.6)
+	if g.place.folk.has("Mom"): g.place.folk["Mom"].face_to(Vector3(99.6, 0, 25.8))
 	await say("Norb", "...Mom? Has that tree always been there?")
 	await say("Mom", "Thirty four years, Norbert.")
 	await say("Norb", "Huh. It's a good tree.")
