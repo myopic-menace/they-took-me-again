@@ -237,10 +237,6 @@ func _build_human() -> void:
 			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
 			_drape(m, Vector2(0, 0.33), Vector2(0.06, 0.32), _c("tie", "a83a32"), 0, 0.018)
-		if look.has("bow"):
-			var z := _front(0.0, 0.47) + 0.03
-			for x: float in [-1.0, 1.0]: m.at(Vector3(x * 0.045, 0.49, z), Vector3(0, 0, x * 8)).soft(Vector3.ZERO, Vector3(0.075, 0.06, 0.035), 0.015, _c("bow", "a83a32")).at()
-			m.ball(Vector3(0, 0.49, z + 0.008), Vector3(0.018, 0.022, 0.018), _c("bow", "a83a32").darkened(0.25))
 		if look.has("scarf"):
 			var c := _c("scarf", "e0a030")
 			m.cyl(Vector3(0, 0.47, 0.0), 0.16, 0.125, 0.1, c, 15, 0, 14)

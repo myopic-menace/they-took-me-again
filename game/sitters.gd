@@ -13,7 +13,7 @@ const SAME := {
 	"Mom, singing": "Mom", "Mom, version 1": "Mom", "Moss, coach": "Mr. Moss", "Moss, lunch": "Mr. Moss", "Moss, principal": "Mr. Moss",
 	"Moss, teacher": "Mr. Moss", "Harold, Unit 1": "Harold", "The Man, up a ladder": "Man With A Ladder", "Norb, narrating": "Norb", "Plorb, Out": "Plorb",
 	"The Triplet (Norb)": "The Twin (Norb)", "The goose": "Goose", "Guard 2": "Guard", "Zib, radio": "Zib", "Glorna, phone": "Glorna",
-	"Cow 46": "Cow 47", "Merritt Crane": "Man In An Interview Suit", "Kenny": "Greg"}
+	"Cow 46": "Cow 47"}
 
 ## Who's only heard. Whoever isn't here, and isn't anybody, is a speaker.
 const HEARD := {
@@ -23,6 +23,7 @@ const HEARD := {
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]
 
 const NEW := {
+	"Merritt Crane": "merritt-crane", "Kenny": "kenny",
 	"A Builder": "a-builder", "A Knight": "a-knight", "A Lady": "a-lady", "A Lawyer From Toledo": "a-lawyer-from-toledo", "A Rancher": "a-rancher", "A Schoolboy": "a-schoolboy",
 	"A Wealthy Man": "a-wealthy-man", "Abner": "abner", "Adele": "adele", "Agnes": "agnes", "Alvin": "alvin", "Ambrose": "ambrose",
 	"An Elf": "an-elf", "Baker On The Early Shift": "baker-on-the-early-shift", "Balloon Lady": "balloon-lady", "Barb": "barb", "Barnaby": "barnaby", "Barney": "barney",

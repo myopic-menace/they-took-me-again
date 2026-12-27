@@ -52,7 +52,7 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["\"YOUR MANAGER TODAY: KENNY.\" There's a mustache on him, in pen. It was wet at five past the hour.", "There's another detective. White hat. White COAT. Merritt Crane, of the Pudding Post."]
+	var l: Array = ["\"YOUR MANAGER TODAY: KENNY.\" There's a mustache on him, in pen. It was wet at five past the hour.", "There's another detective. A flat cap, a scarf, and a bag full of notes. Merritt Crane, of the Pudding Post."]
 	if has("gen"): l.append("Geneva didn't want to be manager. She's got it in writing. She said, \"The one on the picture?\" As if there's another one.")
 	if has("pen"): l.append("The good pen. Out at ten to seven, back at five to. Signed, MANAGEMENT. They've stolen his face AND his job.")
 	if has("box"): l.append("The machine prints a clean one every night. By morning there's a mustache. It's one whisker bigger every day.")
@@ -123,7 +123,7 @@ static func first(s: Story, id: String) -> bool:
 	if id != "@Geneva" or not Sides.on(SIDE.id) or has("gen"): return false
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "Did you draw on the manager?"], ["Geneva", "You're the second one who's asked, hon. The first one was dressed for a boat."], ["Norb", "Crane says they passed you over."], ["Geneva", "They offered it to me. It comes with a picture out front. I wrote back, and I said it's not that kind of face."], ["Norb", "Can I see the letter?"], ["Geneva", "It's under the tray. I read it when we're slow."],
+	await g.talk([["Norb", "Did you draw on the manager?"], ["Geneva", "You're the second one who's asked, hon. The first one wrote it down before I'd answered."], ["Norb", "Crane says they passed you over."], ["Geneva", "They offered it to me. It comes with a picture out front. I wrote back, and I said it's not that kind of face."], ["Norb", "Can I see the letter?"], ["Geneva", "It's under the tray. I read it when we're slow."],
 		["Norb", "Has Kenny said anything? About the mustache?"], ["Geneva", "..."], ["Geneva", "The one on the picture?"], ["Norb", "What other one IS there?"], ["Geneva", "Have a grape, hon."]])
 	sub()["gen"] = true
 	g.loose()
@@ -154,7 +154,7 @@ static func _sign(g: Game) -> void:
 		["Norb", "..."], [Crane.WHO, "This one's simple enough. The cashier was passed over for manager, and she owns a pen. I'll write it up after the samples."], ["Norb", "You haven't even gone IN."], [Crane.WHO, "I read the sign. It's nearly always on the sign."]])
 	await g.walk(w, p.nearest_free(p.spots.sh_gr))
 	p.drop(BY)
-	await g.talk([["Norb", "That's MY case. I was looking at it first."], ["Norb", "And the hat's WHITE. Where's the mystery in that?"]])
+	await g.talk([["Norb", "That's MY case. I was looking at it first."], ["Norb", "And that's a CAP. Where's the BRIM on it?"]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 	Crane.begin(SIDE.id)
@@ -238,12 +238,13 @@ static func _show(g: Game) -> void:
 		if i == 0: break
 		await g.talk([[], [["Norb", "It drew itself."], [Crane.WHO, "I've printed worse."], ["Norb", "...No. It had to sign for the pen."]], [["Norb", "The horse. He's been outside that door every night for YEARS."], ["Geneva", "He's bolted down, hon."], ["Norb", "...That's what I'd say, if I was covering for a horse."]]][i])
 	var k: Person = p.folk[KENNY]
-	await g.walk(k, p.nearest_free(Vector3(c.x + 15.4, 0, c.y + 12.9)))
+	await g.walk(k, p.nearest_free(Vector3(c.x + 15.3, 0, c.y + 11.2)))
 	g.face(k, g.norb)
 	g.face(g.norb, k)
 	g.face(w, k)
-	g.cam(k.position + Vector3(0, 0.9, 0), 3.4)
 	await g.talk([["Norb", "Kenny. Turn to the LIGHT."]])
+	k.turn(deg_to_rad(45))
+	g.cam(k.position + Vector3(0, 0.9, 0), 3.0)
 	await g.wait(1.0)
 	await g.talk([["Norb", "..."], ["Norb", "That isn't a shadow."], [KENNY, "It's coming in, right?"], ["Norb", "YOU did it. You've been drawing on YOURSELF."], [KENNY, "It says on the back. \"PICTURE MUST RESEMBLE MANAGER.\" The machine only knows the old me. So I fix it, every morning."],
 		["Geneva", "I thought it was chocolate milk, hon."], [KENNY, "For five WEEKS?"], ["Geneva", "I thought, that boy loves his milk."]])

@@ -11,7 +11,7 @@ extends RefCounted
 
 const WHO := "Merritt Crane"
 const NAMES := {WHO: "f0d8a0"}
-const LOOKS := {WHO: {"skin": "e8bc9c", "hair": "4a3020", "hair_style": "short", "beard": "stubble", "coat": "ece4d0", "top": "f8f4ea", "tie": "2a5a6a", "legs": "d8ceb4", "shoes": "8a5a34", "hat": "cr_white", "tall": 1.06}}
+const LOOKS := {WHO: {"skin": "f0c8ac", "hair": "b0482a", "hair_style": "waves", "coat": "b8883a", "top": "f0ece0", "scarf": "2f6a5e", "legs": "3a3444", "shoes": "6a3a24", "glasses": "3a2a22", "hat": "cr_newsboy", "satchel": "7a4a2a", "tall": 0.97}}
 const SPAN := [INF, 20.0, 14.0, 10.0] # minutes, by how hard he likes it
 const AMBER := Color("f0d8a0")
 
@@ -102,16 +102,10 @@ static func stand(p: Place, at: Vector3, turn: float, name_: String, pose := "st
 
 
 static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
-	match which:
-		"cr_white": m.at(Vector3(0, y, -0.01), Vector3(-6, 0, -5)).cyl(Vector3.ZERO, 0.225, 0.215, 0.02, Color("f4eedc"), 15, 0.0, 18).cyl(Vector3(0, 0.015, 0), 0.155, 0.125, 0.14, Color("f4eedc"), 15, 0.0, 14).cyl(Vector3(0, 0.02, 0), 0.158, 0.153, 0.035, Color("2a5a6a"), 0, 0.0, 14).box(Vector3(0, 0.155, 0), Vector3(0.04, 0.02, 0.2), Color("b8b09a")).at()
-		"cr_newsboy":
-			var c := Color("6a5a44")
-			m.ball(Vector3(0, y + 0.045, -0.02), Vector3(0.215, 0.075, 0.215), c, 15).cyl(Vector3(0, y - 0.03, 0), 0.16, 0.165, 0.05, c.darkened(0.2), 15, 0, 16)
-			m.at(Vector3(0, y - 0.01, 0.17), Vector3(14, 0, 0)).ball(Vector3.ZERO, Vector3(0.13, 0.014, 0.09), c.darkened(0.12), 15).at().ball(Vector3(0, y + 0.12, -0.02), Vector3(0.022, 0.014, 0.022), c.darkened(0.3))
-		"cr_beret":
-			var c := Color("26262c")
-			m.at(Vector3(0.05, y + 0.03, -0.02), Vector3(0, 0, -14)).ball(Vector3.ZERO, Vector3(0.23, 0.06, 0.22), c, 15).bar(Vector3(0, 0.04, 0), Vector3(0.01, 0.1, 0), 0.012, c).at().cyl(Vector3(0, y - 0.03, 0), 0.158, 0.162, 0.04, c.darkened(0.2), 0, 0, 16)
-		_: return false
+	if which != "cr_newsboy": return false
+	var c := Color("6a5a44")
+	m.ball(Vector3(0, y + 0.045, -0.02), Vector3(0.215, 0.075, 0.215), c, 15).cyl(Vector3(0, y - 0.03, 0), 0.16, 0.165, 0.05, c.darkened(0.2), 15, 0, 16)
+	m.at(Vector3(0, y - 0.01, 0.17), Vector3(14, 0, 0)).ball(Vector3.ZERO, Vector3(0.13, 0.014, 0.09), c.darkened(0.12), 15).at().ball(Vector3(0, y + 0.12, -0.02), Vector3(0.022, 0.014, 0.022), c.darkened(0.3))
 	return true
 
 
