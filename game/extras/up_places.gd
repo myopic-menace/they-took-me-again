@@ -183,7 +183,7 @@ static func _oodle(p: Place) -> void:
 	p.put("up_oodle", 60.5, 46.05, 0, {}, {"free": true})
 	for i in 10: p.put("bigshelf", 46.1 + i * 2.6, 36.2, 90, {"w": 6.0, "n": i * 3 + 1})
 	for i in 9: p.put("up_aisle", aisle_x(i), 39.9, 0, {"n": NUMBERS[i], "t": AISLES[i]}, u("up_aisle%d" % NUMBERS[i], "Aisle %d" % NUMBERS[i], "", {"free": true, "reach": 1.3}))
-	for i in 5: p.put("cooler", 47.0 + i * 2.2, 28.6, 0, {}, {} if i != 1 else u("up_milk", "Milk", ""))
+	for i in 5: p.put("cooler", 47.0 + i * 2.2, 28.6, 0, {}, u("up_milk", "Milk", "") if i == 1 else u("bt_oodle", "Cold drinks", "Forty kinds. They're all facing me.") if i == 3 else {})
 	p.put("up_tvs", 62.0, 28.5, 0, {}, u("up_tvs", "A wall of televisions", ["Ten of them. They've got a camera, so you can see yourself. There's TEN of me. I'm in color. I look like a man who'd know things.", "I waved. I waved back. Late. By HALF A SECOND. I'm being BUFFERED."], {"reach": 1.7}))
 	p.put("up_massage", 67.6, 29.4, 0, {}, u("up_massage", "Massage chair"))
 	p.put("up_case", 75.6, 38.4, 0, {}, u("up_case", "The Security counter", "", {"reach": 1.9}))

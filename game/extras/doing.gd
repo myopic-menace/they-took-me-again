@@ -73,7 +73,7 @@ class Pose extends Turns.Desk:
 		if left <= 0.0: judged(false)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "%s: up and down to pick, left and right to move it     %d of %d" % [Controls.key("move"), on + 1, o.rounds.size()])
+		frame(o.title, "" if done else "Match the drawing     %s: up and down to pick, left and right to move it     %d of %d" % [Controls.key("move"), on + 1, o.rounds.size()])
 		var r := Rect2(area.position + Vector2(16, 54), Vector2(848, 376))
 		if stage == null:
 			stage = Scenery.new(self, r.size, 292, {"tilt": 16.0, "dim": 0.85})

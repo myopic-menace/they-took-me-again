@@ -14,6 +14,10 @@ const BEHIND := {"ws_stor": "key", "ws_roof": "hook", "ws_dogs": "whistle", "ws_
 const NOTICED := ["That wasn't up before.", "Somebody's put something up. While I was out.", "New paper. Old wall. Somebody's been busy.", "There's something on that wall. There wasn't."]
 const FACTS := ["Paper's made from trees. So a poster's a tree, telling you about a sale.", "Nobody ever sees who puts posters up. Ask anybody. They were just there."]
 
+const APART := 18.0 # how far from each other they have to be in town, in metres
+const ROOMY := 9.0 # and anywhere else, where there's less room
+const NEARBY := 7 # how many can be up within 110 metres of his house on the first day, his own included
+
 static var _at: Place # where it was last sorted out
 static var _off := {} # what's not up there just now, and what there was to say about it
 
@@ -79,6 +83,14 @@ static func robot(g: Game) -> void:
 	var was := [G.looked.duplicate(), G.step, g.hour, G.extra.duplicate(true)]
 	for id: String in WHEN:
 		if not Prints.LIST.has(id) or not g.story.steps.any(func(q: Dictionary) -> bool: return q.id == WHEN[id].step): bad.call("%s never goes up" % id)
+	var spot := func(id: String) -> Vector2: return Vector2(Prints.LIST[id][3], Prints.LIST[id][4])
+	var town := g.get_place("pudding")
+	var door := Vector2(town.spots.porch.x, town.spots.porch.z)
+	for id: String in Prints.LIST: # he isn't to come across a whole wall of them
+		for other: String in Prints.LIST:
+			var where: String = Prints.LIST[id][1]
+			var apart: float = spot.call(id).distance_to(spot.call(other))
+			if id < other and Prints.LIST[other][1] == where and apart < (APART if where == "pudding" else ROOMY): bad.call("%s and %s are only %.0f metres from each other" % [id, other, apart])
 	for key: String in ["pudding"]:
 		await g.go(key, g.get_place(key).spots.keys()[0])
 		var here: Array = WHEN.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == key)
@@ -99,10 +111,12 @@ static func robot(g: Game) -> void:
 		G.step = g.story.index("pie")
 		tick(g, 0.0)
 		var easy: Array = Prints.LIST.keys().filter(func(id: String) -> bool: return Prints.LIST[id][1] == key and g.place.things.has("pr_" + id))
-		if here.any(func(id: String) -> bool: return id in easy) or easy.size() > 14: bad.call("too many are up on the first day: %s" % [easy])
+		if here.any(func(id: String) -> bool: return id in easy): bad.call("some are up on the first day that shouldn't be")
+		var near: Array = easy.filter(func(id: String) -> bool: return spot.call(id).distance_to(door) < 110.0)
+		if near.size() > NEARBY: bad.call("too many are up near home on the first day: %s" % [near])
 		for id: String in Prints.LIST:
 			if Prints.rough(id) == "": bad.call("no hint for " + id)
-		print("PUT UP: ", easy.size(), " in town on the first day, of ", Prints.LIST.size(), " ", easy)
+		print("PUT UP: ", near.size(), " near home and ", easy.size(), " in town on the first day, of ", Prints.LIST.size(), " ", easy)
 	for id: String in Prints.LIST: # and there's a way to every one of them, from where he comes in. He has the keys by now
 		var p := g.get_place(Prints.LIST[id][1])
 		if p.key == "pudding": Keys._swing(p)
