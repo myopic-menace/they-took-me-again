@@ -172,10 +172,11 @@ static func robot(g: Game) -> void:
 			G.fizz = 0.0
 			var had := Purse.cash()
 			s.right = i
-			await use(s, id)
 			var cost: int = q.sells[i][1] if i < q.sells.size() else 0
+			var good := fizz(cost) if cost > 0 else 0.0 # before he's eaten it: he may get better at Snacking on the way down
+			await use(s, id)
 			if had - Purse.cash() != cost: bad.call("%s cost $%d" % [id, had - Purse.cash()])
-			if absf(G.fizz - (fizz(cost) if cost > 0 else 0.0)) > 0.02: bad.call("%s gave him %.2f" % [id, G.fizz])
+			if absf(G.fizz - good) > 0.02: bad.call("%s gave him %.2f" % [id, G.fizz])
 		if q.has("ask") and g.place.folk.has(q.who) and chat(s, q.who).is_empty(): bad.call(q.who + " doesn't sell anything")
 	var all := Purse.cash()
 	Purse.spend(all)
