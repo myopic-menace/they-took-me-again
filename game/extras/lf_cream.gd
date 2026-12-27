@@ -173,7 +173,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	_hold = true
 	var l := today()
-	var i := await Shops.pick(g, ["Ice Cream Driver", "%s (Norb's got $%d.)" % [Fresh.of(SAYS), Purse.cash()]], l.map(func(k: int) -> String: return "%s: $%d" % [SELLS[k][0], PRICE]), "(Just look at the pictures)")
+	var i := await Shops.pick(g, ["Ice Cream Driver", Fresh.of(SAYS) + Bites.have()], l.map(func(k: int) -> String: return Bites.row(SELLS[k][0], PRICE)), "(Just look at the pictures)")
 	if i < 0: await g.talk([["Ice Cream Driver", Fresh.of(NONE)]])
 	elif not Purse.spend(PRICE):
 		Sound.play("bonk", -8.0)
@@ -182,8 +182,7 @@ static func use(s: Story, id: String) -> bool:
 		var k := str(l[i])
 		had()[k] = int(had().get(k, 0)) + 1
 		if had()[k] == 1: g.ui.toast(SELLS[l[i]][0], "%d of the %d on the side of the truck." % [had().size(), SELLS.size()], Color("ffc0d8"))
-		G.fizz = minf(1.0, G.fizz + 0.2)
-		Eats.had(g, SELLS[l[i]][1])
+		Eats.had(g, SELLS[l[i]][1], "munch", PRICE)
 		G.save()
 	_hold = false
 	if not _t.is_empty(): _t.left = minf(_t.left, 4.0)

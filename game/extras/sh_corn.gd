@@ -42,11 +42,11 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if G.hero != "Norb": return false
 	if id == "corn_stand":
-		if await Shops.pick(g, ["Norb", "One ear, one dollar. Nobody's looking. That's what makes it so serious. (He's got $%d.)" % Purse.cash()], ["Put a dollar in the box"], "(Leave the corn)") < 0: return true
+		if await Shops.pick(g, ["Norb", "One ear, one dollar. Nobody's looking. That's what makes it so serious." + Bites.have()], [Bites.row("Take an ear", 1)], "(Leave the corn)") < 0: return true
 		if not Purse.spend(1):
 			g.bark("I don't have a dollar. I told the box. I felt it should know.")
 			return true
-		G.nerve = 1.0
+		Bites.give(g, 1)
 		Sound.play("item", -6.0)
 		g.bark(Fresh.of(["I ate it standing up, looking at where it came from. I said thank you to the field.", "It's sweet. It's still warm from the sun. I put the husk in the husk bucket. There's a bucket.", "Left to right, like a typewriter. My mother does it around and around. We sit at opposite ends."]))
 		Shops.add("corn_ate")
