@@ -218,6 +218,10 @@ func _build(id: String) -> bool:
 	if id.begins_with("df_"):
 		_outfit(id.substr(3))
 		return true
+	if id.begins_with("gear:"):
+		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
+		Gear.thing(m, id.trim_prefix("gear:"))
+		return true
 	match id:
 		# ------------------------------------------------ to eat
 		"tender":

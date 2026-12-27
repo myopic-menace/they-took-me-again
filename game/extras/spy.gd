@@ -505,7 +505,7 @@ class Catalog extends Workshop.Paper:
 		else:
 			hand(r.position + Vector2(36, 474), "Allowed: %s" % (Spy.LEVELS[Spy.at("level")] as String).to_lower(), 22, Color("5a4a3a"), 366)
 			hand(Vector2(x, r.position.y + 474), "In my sock: $%d" % Purse.cash(), 22, Color("5a4a3a"), 366)
-		middle(Vector2(r.get_center().x, r.end.y + 34), "%s: turn the page     %s: %s     %s: put it back" % [Controls.key("move"), Controls.key("use"), "BUY it" if o.get("shop", false) else "send off for it", Controls.key("back")], 21, UI.TEXT)
+		middle(Vector2(r.get_center().x, r.end.y + 34), "%s: turn the page     %s: %s     %s: put it back" % [Controls.key("move"), Controls.key("use"), "$%d more to go" % (int(q[1]) - Purse.cash()) if st == "poor" else "BUY it" if o.get("shop", false) else "send off for it", Controls.key("back")], 21, UI.TEXT)
 
 	func _art(k: String, c: Vector2) -> void:
 		var ink := Color("2a2420")
