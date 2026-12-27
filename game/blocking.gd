@@ -8,6 +8,8 @@ extends RefCounted
 ##   [null, "pose:Mom:hold"]      how she stands from here on (person.gd)
 ## Whoever's there already only turns to it. Afterwards they stay there until he's gone, and then they're back at their day.
 
+static var anywhere := false # a test that has the talks without going to where they are
+
 const BESIDE := 1.15 # how far apart two people stand at the same thing
 
 
@@ -66,7 +68,7 @@ static func go(g: Game, names: Array, what: String) -> void:
 	var here := g.place
 	var to_norb := what == G.hero
 	if not to_norb and not here.things.has(what):
-		if g.robot: push_error("ROBOT FAILED: %s can't go to the %s, there isn't one in %s" % [names[0], what, here.key])
+		if g.robot and not anywhere: push_error("ROBOT FAILED: %s can't go to the %s, there isn't one in %s" % [names[0], what, here.key])
 		return
 	var at: Vector3 = beside(here, g.norb.position, who(g, names[0]).position if who(g, names[0]) else g.norb.position) if to_norb else front(here, what)
 	var left := [0]
@@ -74,7 +76,7 @@ static func go(g: Game, names: Array, what: String) -> void:
 	for i in names.size():
 		var p := who(g, names[i])
 		if p == null:
-			if g.robot: push_error("ROBOT FAILED: %s isn't here to go to the %s" % [names[i], what])
+			if g.robot and not anywhere: push_error("ROBOT FAILED: %s isn't here to go to the %s" % [names[i], what])
 			continue
 		var to := at if i == 0 else beside(here, at, p.position)
 		left[0] += 1
