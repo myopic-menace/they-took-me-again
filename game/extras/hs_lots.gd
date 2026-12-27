@@ -201,6 +201,8 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 static func verb(id: String) -> String:
 	if id.begins_with("hs_k_"): return "Knock"
+	if id.begins_with("hs_y_") and Game.me.place.things.has(id) and int(Game.me.place.things[id].get("seen", 0)) > 0:
+		return {"hoop": "Take a shot", "well": "Make a wish ($1)", "trampoline": "Have a bounce" if int(Game.me.place.things[id].seen) > 1 else ""}.get(Game.me.place.things[id].get("yard", ""), "")
 	return ""
 
 
@@ -210,7 +212,10 @@ static func use(s: Story, id: String) -> bool:
 		if not t.has("yard"): return false
 		var n := int(t.get("seen", 0))
 		t.seen = n + 1
-		s.g.bark(HsAgain.yard(id.trim_prefix("hs_y_"), t.yard, n))
+		if n > 0 and t.yard == "hoop": await TryIt.shoot(s.g, t.node) # he's said what he thinks of it, so he can use it
+		elif n > 0 and t.yard == "well": TryIt.wish(s.g)
+		elif n > 1 and t.yard == "trampoline": await TryIt.bounce(s.g, t.node)
+		else: s.g.bark(HsAgain.yard(id.trim_prefix("hs_y_"), t.yard, n))
 		return true
 	if id.begins_with("hs_k_"):
 		await knock(s, id.trim_prefix("hs_k_"))

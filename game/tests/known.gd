@@ -26,10 +26,14 @@ func _ready() -> void:
 		var ids := all.keys()
 		ids.sort()
 		var head := FileAccess.get_file_as_string(FILE).get_slice("const TOWN", 0)
-		FileAccess.open(FILE, FileAccess.WRITE).store_string(head + "const TOWN := {\n" + "".join(ids.map(func(k: String) -> String: return "\t%s: %s,\n" % [JSON.stringify(k), JSON.stringify(all[k])])) + "}\n")
+		var far := away(g.place)
+		var to := far.keys()
+		to.sort()
+		FileAccess.open(FILE, FileAccess.WRITE).store_string(head + "const TOWN := {\n" + "".join(ids.map(func(k: String) -> String: return "\t%s: %s,\n" % [JSON.stringify(k), JSON.stringify(all[k])])) + "}\n"
+			+ "\n## Meters from his front door to everything a case sends him to. Pace goes by it, so that the first few each go a little farther.\nconst AWAY := {\n" + "".join(to.map(func(k: String) -> String: return "\t%s: %d,\n" % [JSON.stringify(k), far[k]])) + "}\n")
 		print("KNOWN written: ", all.size())
 	else:
-		var bad := wrong(all)
+		var bad := wrong(all) + astray(away(g.place))
 		print("KNOWN PASSED" if bad.is_empty() else "KNOWN FAILED, run it with --write:\n" + "\n".join(bad))
 	await below(g)
 	Game.leave()
@@ -68,3 +72,21 @@ static func live(p: Place) -> Dictionary:
 
 static func wrong(all: Dictionary) -> Array:
 	return all.keys().filter(func(k: String) -> bool: return Known.TOWN.get(k, "") != all[k]).map(func(k: String) -> String: return "%s: %s, and it's written down as %s" % [k, all[k], Known.TOWN.get(k, "nothing")])
+
+
+## How far it is from the front door to each thing in town that a case goes to.
+static func away(p: Place) -> Dictionary:
+	var o := {}
+	for c: Dictionary in Cases.LIST:
+		for q: Dictionary in c.get("stops", []) + [c]:
+			var id := str(q.get("at", "")).trim_prefix("pudding:")
+			if not p.things.has(id) or q.get("place", "pudding") != "pudding" and not q.at.begins_with("pudding:"): continue
+			var at: Vector3 = p.things[id].at
+			var who: Person = p.folk.get(id.trim_prefix("@"))
+			if who != null and who.has_meta("home"): at = who.get_meta("home")[0]
+			o[id] = roundi(at.distance_to(p.spots["porch"]))
+	return o
+
+
+static func astray(far: Dictionary) -> Array: # people don't always stand on the very same spot
+	return far.keys().filter(func(k: String) -> bool: return absi(int(Known.AWAY.get(k, -99)) - far[k]) > 12).map(func(k: String) -> String: return "%s is %d meters away, and it's written down as %d" % [k, far[k], Known.AWAY.get(k, -99)])

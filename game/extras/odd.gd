@@ -308,7 +308,7 @@ static func work(s: Story, k: String, extra := 0) -> void:
 			box().erase("slip_%d" % i)
 			box()["wait_%d" % i] = WAIT
 	if first or n > 1: await Workshop.say(s, j[5] if first and n > 0 else [["Norb", PAID[n]]])
-	Purse.earn(g, PAY[n] + (FIRST if first else 0) + extra, "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n] + (" And $%d for coming all this way." % extra if extra > 0 else ""))
+	Purse.earn(g, PAY[n] + (FIRST if first else 0) + Perks.more("odd") + extra, "★".repeat(n) + "☆".repeat(3 - n) + "  " + PAID[n] + (" And $%d for coming all this way." % extra if extra > 0 else ""))
 	G.points += 1 + (2 if first else 0)
 	if j[1] in Astir.FOLK and (n == 3 or n == 0): Astir.nudge(j[1], 1 if n == 3 else -1) # they talk
 	if done() == JOBS.size() and "od_bag" not in G.owned: await s._new_hat("od_bag")
@@ -400,9 +400,9 @@ class Slips extends Workshop.Paper:
 			hand(r.position + Vector2(18, 84), j[2], 21, INK, 232, 180)
 			hand(r.position + Vector2(18, 262), "signed, " + (j[1] as String), 19, Color("4a4a5a"), 232)
 			var got := OddJobs.stars(k)
-			if OddJobs.at("best_" + k) == 0: hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1] + OddJobs.FIRST, OddJobs.PAY[3] + OddJobs.FIRST], 24, Color("2a6a3a"), 232)
+			if OddJobs.at("best_" + k) == 0: hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1] + OddJobs.FIRST + Perks.more("odd"), OddJobs.PAY[3] + OddJobs.FIRST + Perks.more("odd")], 24, Color("2a6a3a"), 232)
 			else:
-				hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1], OddJobs.PAY[3]], 24, Color("2a6a3a"), 140)
+				hand(r.position + Vector2(18, 298), "$%d to $%d" % [OddJobs.PAY[1] + Perks.more("odd"), OddJobs.PAY[3] + Perks.more("odd")], 24, Color("2a6a3a"), 140)
 				for q in 3: _star(r.position + Vector2(166 + q * 30, 292), 11.0, q < got)
 
 	func _star(c: Vector2, r: float, on: bool) -> void:

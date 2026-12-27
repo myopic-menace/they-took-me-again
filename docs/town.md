@@ -55,7 +55,15 @@ there's a house (`p.house` or `Closed.building`) inside it.
 
 ## So that he can see behind it
 
-A building he's west or north of leaves out whatever's in front of the ground behind it (`Place._see_round()`, `building.gdshader`). Its inside never shows. Houses, shut lots, and big props such as trailers get this by themselves. Trees don't. `tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
+A building he's behind, or that has something he can use behind it, goes down until it's only as high as `Place.LOW`, with a flat top, and comes up again when he's past (`Place._see_round()`, `building.gdshader`). It's still in his way: what's on the far side of it is dark (`Stage._far_side()`, `edges.gdshader`), and people, trees and lamp posts there aren't drawn (`Place.dark()`). Shadows and light stay as they were. Houses, shut lots, and big props such as trailers get all this by themselves. Trees don't go down.
+
+When you build one:
+
+- Whatever only stands on the roof (a chimney, a vent, a clock tower) goes between `m.loose = true` and `m.loose = false`, or it's a patch in the middle of the flat top. A small prop put above 2.4 m gets that by itself.
+- What stands beside it in the same mesh, such as the tanks at the water works, goes between `m.yard = true` and `m.yard = false`, and the house gets a `body` without its yard.
+- Something big that he sees past, or a truck, goes in `Place.AIRY`. Something he walks up to because it's tall goes in `Place.SIGHTS`, and stays whole.
+
+`tests/behind.tscn` says which things he can use can't be seen from where he'd stand; `-- --before` lists what buildings would hide without it.
 
 ## A spot for a story
 
