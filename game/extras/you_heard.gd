@@ -32,6 +32,9 @@ const HEARD := {
 	"sd_lodge": {
 		"Gus": [["Gus", "Got a new hat."], ["Norb", "It's the tenth, Gus. There were only ever nine."], ["Gus", "What's it for?"], ["Norb", "Nobody knows."], ["Gus", "Good hat."]],
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an OATH, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
+	"sd_noon": {
+		"Ms. Quill": [["Ms. Quill", "I went to that school, Mr. Plunkett. We had a perfectly ordinary lunch."], ["Norb", "It got longer. In 1992."], ["Ms. Quill", "..."], ["Ms. Quill", "I'd like those nine minutes looked into."]],
+		"Mom": [["Mom", "You've caught the sun, hon."], ["Norb", "It's been after me since I was eight, Mother."], ["Mom", "I know, sweetie. I got the note."]]},
 	"sd_four": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I was at that game, son. I was in the band. All these years, I thought we lost."], ["Norb", "It's sixty one to seven, Dale."], ["Sheriff Buckley", "There's a second left."]],
 		"Gus": [["Gus", "Delmar's got his spoon back."], ["Norb", "How'd you know?"], ["Gus", "He had soup."]]},

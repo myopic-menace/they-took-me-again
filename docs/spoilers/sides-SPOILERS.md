@@ -256,6 +256,16 @@ Darlene shows him. They aren't running from anything. There's one bit of shade i
 four, and nobody wants to be rude, so they've all been sneaking up on it. Then they see the size of Norb's shadow. He's an acre, and he's a
 clock. From then on there's an old coat and hat of his on a beach umbrella out there, and it's just like him, only it doesn't say anything.
 
+## Until Noon (sd_noon.gd)
+Needs: zinc ($8). The wind's had the pointer off the sundial in the big park. Hester Mott has to know where noon is before the new one goes on, and
+noon's when a shadow's shortest, so somebody has to stand up on the dial in the sun, and not move, while she marks the end of his shadow with
+spoons. Norb burns, so he can't without zinc. The small game (`Still`) is lost by playing it: everything it says he can press is a trick, the
+"YOU DID IT!" as well. A slip costs the bit he's on, and after three at one bit it lets him through.
+
+The old noon line's nine minutes early. A little boy stood in for the pointer in 1992, and he leaned, because there was something round and
+shiny up there. It was the sun, and the boy was Norb. The school rings its lunch in by the dial and out by the clock, so everybody's had nine extra minutes since.
+He picks: the new pointer goes on straight, or leaning. Either way it's a little tin Norb, traced from his shadow, for good (`hand` on pk_sundial).
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
