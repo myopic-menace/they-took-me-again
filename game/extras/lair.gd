@@ -831,7 +831,7 @@ class Plan extends Mini:
 				var in_: int = q[2].filter(func(id: String) -> bool: return Lair.sub("at").has(id)).size()
 				var names := ""
 				for id: String in q[2]: names += ("" if names == "" else ", ") + ((Lair.find(id)[1] as String) if Lair.has(id) or Lair.find(id)[3] > 0 else "???")
-				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), names + ". " + Perks.SETS[q[0]][2]])
+				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), Perks.SETS[q[0]][2] + " Needs: " + names + "."])
 		elif page == 4:
 			l = Lair.hobbies()
 		else:

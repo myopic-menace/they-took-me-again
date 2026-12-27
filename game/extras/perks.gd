@@ -93,7 +93,8 @@ static func says(k: String, n: int) -> String:
 	var i := step(k, n)
 	var now: String = "" if i == 0 else SCORES[k][2] % STEPS[i] + " "
 	if i == 3: return now + "That's as far as it goes."
-	return now + ("%s at %d" % [SCORES[k][3], MARKS[k][0]] if i == 0 else "%d%% at %d" % [STEPS[i + 1], MARKS[k][i]]) + (" or less." if k == "s" else ".")
+	var at := "%d%s" % [MARKS[k][i], " or less" if k == "s" else ""]
+	return now + ("%s at %s." % [SCORES[k][3], at] if i == 0 else "At %s, it's %d%%." % [at, STEPS[i + 1]])
 
 
 ## Something's gone down, or been cleaned: does it do more for him than it ever has?
