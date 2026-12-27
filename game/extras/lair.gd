@@ -57,7 +57,7 @@ const THINGS := [
 	["tank", "Castle, in a fish tank", "floor", -3, 2, 1, 2, 0, "There's a castle. There's no fish. They're under siege."],
 	["swing", "Bookcase that swings", "floor", -3, 3, 0, 3, 0, "You pull the third book, and it swings open. Behind it, there's a wall."],
 	["chandelier", "Chandelier", "flat", -3, 6, 1, 0, 0, "It's got eight bulbs. I've got a nine foot ceiling and an eight foot HAT situation."],
-	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's LOOKED at."],
+	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's looked at."],
 	["foosball", "Foosball table", "floor", -3, 0, 4, 1, 0, "Me against me. I know all my moves."],
 	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing into."],
 	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on low."],
