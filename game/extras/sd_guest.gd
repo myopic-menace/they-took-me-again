@@ -304,7 +304,7 @@ static func _report(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	await g.talk([[WANDA, "Well, sugar? What was wrong with it?"], ["Norb", "Nothing. It was cherry. I had the whole thing."], [WANDA, "Then why won't he EAT it?"], ["Norb", "He's a chair, Wanda."], [WANDA, "..."], ["Norb", "They had to be five, to get the room. So they made one up."],
-		[WANDA, "Fifteen years. I worried about that man. I thought he had a stomach."], ["Norb", "Will you send four, from now on?"], [WANDA, "..."], [WANDA, "I'll send five, hon. What if he comes?"], [WANDA, "Here. They tip for him, too. I never knew where to put it."]])
+		[WANDA, "Fifteen years. I worried about that man. I thought he had a stomach."], ["Norb", "Will you send four, from now on?"], [WANDA, "..."], [WANDA, "I'll send five, hon. What if he comes?"], [WANDA, "Here. They tip for him, too. It's in a jar. It says \"OTHER\"."]])
 	Purse.earn(g, 25, "Mr. Pembroke's tips. He'd want it that way.")
 	g.loose()
 	Sides.finish(g, SIDE.id)

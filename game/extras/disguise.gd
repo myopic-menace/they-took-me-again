@@ -144,7 +144,7 @@ static func change(g: Game, id: String) -> String:
 	if G.place in NOT_HERE: return "Not here. It'd only confuse them."
 	if not g.guards.is_empty(): return "Not in here. It'd be the first thing they noticed."
 	var who := watched(g)
-	if who != "": return Fresh.of(["Not with somebody looking. That's the whole POINT of it.", "%s can see me. I need a corner." % who, "Somebody's watching. I'll go around the side of something."])
+	if who != "": return Fresh.of(["Not with somebody looking. They'd only remember the part in between.", "%s can see me. I need a corner." % who, "Somebody's watching. I'll go around the side of something."])
 	var on := str(box().get("on", "")) == id
 	put_on(g, "" if on else id)
 	Sound.play("item")
@@ -317,7 +317,7 @@ const HAIL := {
 	"hv": ["Is the water off again?", "How much longer with that hole?", "I'll move my car! I'm moving it!", "You missed a bit. On Butter Street.", "Is it safe? Should I walk around?"],
 	"st": ["Do you have these in a bigger size?", "Where's the rice?", "You're out of the good mustard.", "Is it true you throw away the bent cans?", "Excuse me. Do you work... oh. Of course you do."],
 	"dl": ["Is that for me? No? All right.", "You leave it with the neighbor, and she reads it.", "Just throw it over the hedge.", "I've been in ALL DAY. You didn't knock.", "Is it fragile? It sounds fragile."],
-	"tr": ["The statue's that way, hon.", "First time in Ohio?", "Do you want me to take one with you in it?", "You're standing in the good part.", "Try the pie. Tell them we sent you."],
+	"tr": ["The statue's that way, hon.", "First time in Ohio?", "Give me the camera, hon. You get in it.", "You're standing in the good part.", "Try the pie. Tell them we sent you."],
 	"gu": ["Evening, officer. Sort of.", "I'm just walking. Is that allowed?", "What are you guarding?", "Somebody should. Good for you.", "Everything all right? Should I have locked it?"],
 	"sc": ["Doctor. It's my knee. It's always my knee.", "Is it bad? You can tell me.", "Say, while you're here.", "I've stopped eating salt. Just so you know.", "You look tired. You should see somebody."],
 	"bw": ["Are they on you NOW?", "I'll just cross over.", "Don't make any sudden moves, Harold.", "How many have you got in there?", "Is he getting them, or bringing them?"],

@@ -24,11 +24,11 @@ const CREW := {
 	BACK: {"walk": [Vector3(12.6, 0, 8.6), Vector3(12.6, 0, 4.6), Vector3(8.6, 0, 8.4)], "post": Vector3(13.4, 0, 2.6), "turn": 180.0, "ask": "What'll it be, boss?", "a": ["Shut the valve", "Open the valve", "Back up a little"], "right": 1,
 		"yes": [[BACK, "Open it! You got it."], ["Norb", "(He's turning it the wrong way.)"], ["Norb", "(It's shut. That's it. That's the way you talk to him.)"]],
 		"no": [[[BACK, "Shut it! You got it."], ["Norb", "...That's MORE water."], [BACK, "It always goes the other way on me."], ["Norb", "Put it back how it was."]], [], [[BACK, "Backing up! Backing up. ...Boss, that's the wall."], ["Norb", "How is it?"], [BACK, "It's about as far as I go."]]]},
-	CUPS: {"walk": [Vector3(5.4, 0, 8.8), Vector3(9.4, 0, 6.4)], "post": Vector3(7.2, 0, 2.6), "turn": 180.0, "ask": "Morning. I'd shake your hand, but I'm holding these.", "a": ["Put those down", "Dig", "Catch the drip"], "right": 2,
+	CUPS: {"walk": [Vector3(5.4, 0, 8.8), Vector3(9.4, 0, 6.4)], "post": Vector3(7.2, 0, 2.6), "turn": 180.0, "ask": "Morning. I've only got the two hands, and they're both coffee.", "a": ["Put those down", "Dig", "Catch the drip"], "right": 2,
 		"yes": [[CUPS, "In a cup?"], ["Norb", "In a cup."], [CUPS, "I've got a cup."], ["Norb", "I know you have."]],
 		"no": [[["Norb", "Put those down."], [CUPS, "Down where?"], ["Norb", "On the ground."], [CUPS, "It's a hole. There isn't any ground. There's only sides."]], [["Norb", "Dig."], [CUPS, "With what?"], ["Norb", "With your hands."], [CUPS, "..."], [CUPS, "They've got cups in them."]], []]},
 	ARM: {"walk": [Vector3(3.8, 0, 5.6), Vector3(3.8, 0, 8.6)], "post": Vector3(9.6, 0, 3.0), "turn": 200.0, "ask": "Say the word, chief.", "a": ["Hold up the lamp", "Hold up a minute", "Give me a hand"], "right": 0,
-		"yes": [[ARM, "Up here? Or higher?"], ["Norb", "There. Don't move."], [ARM, "I've been training for this my whole life."]],
+		"yes": [[ARM, "Up here? Or higher?"], ["Norb", "There. Don't move."], [ARM, "My mother said I'd get tired of it. I haven't yet."]],
 		"no": [[], [["Norb", "Hold up a minute."], [ARM, "Sure thing."], ["Norb", "...What are you doing?"], [ARM, "I'm holding it up. It's got twenty seconds left on it."]], [["Norb", "Give me a hand."], [ARM, "You can have the left one. The right one's busy."]]]}}
 
 const JOB := {"key": KEY, "side": "sd_hole", "fit": FIT,
@@ -207,7 +207,7 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		HOLE: await _climb(g)
 		"sd_ho_out": await Undercover.leave(g, JOB)
-		"sd_ho_valve": g.bark("It's shut. He opened it. I'm not going to think about it too hard." if set_().has(BACK) else "One way's OPEN, and one way's shut. It's rusted solid. It'd take somebody who does this every day.")
+		"sd_ho_valve": g.bark("It's shut. He opened it. I don't want to know how." if set_().has(BACK) else "One way's OPEN, and one way's shut. It's rusted solid. It'd take somebody who does this every day.")
 		"sd_ho_joint":
 			if set_().size() == CREW.size(): await _fix(s)
 			elif known(): g.bark("I can't fix it like this. " + " ".join([[BACK, "The water's on."], [ARM, "I can't see it."], [CUPS, "It's dripping on my sandals."]].filter(func(q: Array) -> bool: return not set_().has(q[0])).map(func(q: Array) -> String: return q[1])))

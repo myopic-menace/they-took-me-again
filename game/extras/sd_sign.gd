@@ -218,7 +218,7 @@ static func _seek(g: Game, id: String) -> void:
 	_out(g.place, who)
 	await g.ui.fade(0.0, 0.25)
 	g.loose()
-	if found().size() == FOUND.size(): g.bark("That's three, for three cups of coffee. And not one of them's got a pen.")
+	if found().size() == FOUND.size(): g.bark("That's three, for three cups of coffee. There isn't one pen between them.")
 	G.save()
 
 

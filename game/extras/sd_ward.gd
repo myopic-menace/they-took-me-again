@@ -212,8 +212,8 @@ static func _report(s: Story) -> void:
 	var k := await g.ask(["Sell it at the front desk", "Give it to anybody who asks"])
 	g.hush()
 	sub()["told"] = k
-	await g.talk([[["Norb", "Sell it up here. Fifty cents. Then nobody's got to be ill for it."], [GINNY, "With a sign?"], ["Norb", "\"NO SYMPTOMS NECESSARY.\""]],
-		[["Norb", "If anybody asks for one, give them one. Then nobody's got to be ill for it."], [GINNY, "They'd only have to ask?"], ["Norb", "It's the last thing they'd think of."]]][k])
+	await g.talk([[["Norb", "Sell it up here. Fifty cents. Then nobody's got to be sick for it."], [GINNY, "With a sign?"], ["Norb", "\"NO SYMPTOMS NECESSARY.\""]],
+		[["Norb", "If anybody asks for one, give them one. Then nobody's got to be sick for it."], [GINNY, "They'd only have to ask?"], ["Norb", "It's the last thing they'd think of."]]][k])
 	await g.talk([[GINNY, "You kept quiet the whole time?" if int(sub().get("slip", 0)) == 0 else "And you didn't explain anything?"], ["Norb", "Not one word. It was like holding my breath." if int(sub().get("slip", 0)) == 0 else "...I explained a small amount."],
 		[GINNY, "Keep the coat. And here, it's from the drawer. That's three beds I've got back. There's one left over, if you're hungry."], ["Norb", "..."], ["Norb", "Is that the nutmeg?"], ["Norb", "...My knee feels strange."]])
 	Sound.play("munch")

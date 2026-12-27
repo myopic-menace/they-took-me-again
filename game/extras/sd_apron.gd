@@ -22,7 +22,7 @@ const JOB := {"key": KEY, "side": "sd_apron", "fit": FIT,
 	"busy": {
 		"sd_ap_flat": ["Flatten a box", "That's one more box that isn't hiding anything.", "There's a knack to it. You have to let it think it's still a box.", "Flat. I've read the bottom, too. It says \"BOTTOM\"."],
 		"sd_ap_mop": ["Mop a bit", "I've mopped it. I've been over the same yard twice, like a professional.", "It's a very clean floor. I'm only introducing it to more water.", "There's a wheel on it that squeaks. Everybody knows where I am. That's fine. I'm mopping."],
-		"sd_ap_cans": ["Face the cans", "They're all looking the same way now. It's a bit much, if you're standing in front.", "One of these was backward. I didn't ask it why.", "Labels out. That's the first thing they teach you. It's also the last."]},
+		"sd_ap_cans": ["Face the cans", "That's the whole shelf facing front. It's a bit much, if you're standing there.", "One of these was backward. I didn't ask it why.", "Labels out. There's a day of training. That's the day."]},
 	"look": {
 		"sd_ap_rota": {"verb": "Read the schedule", "says": "Monday, Wednesday, Friday. Somebody's written a \"W\" at five to four, with a circle around it. There's nobody here that starts with a W.", "note": "The schedule: a \"W\", three days a week, at five to four.", "again": "Five to four. \"W.\" In a circle."},
 		"sd_ap_map": {"verb": "Look at the map of the store", "says": "It's the whole store, with one line through it. In at the door. Cans, cereal, the coolers, baking. Somebody always walks the same way around.", "note": "A map with a line on it: cans, cereal, the coolers, baking. In that order.", "again": "Cans, cereal, the coolers, baking. In that order."},
@@ -32,8 +32,8 @@ const JOB := {"key": KEY, "side": "sd_apron", "fit": FIT,
 	"quiz": [
 		{"who": KID, "q": "Hey. New guy. Where's the oatmeal go?", "a": ["Top shelf", "Where you can reach it", "By the soap"], "right": 1, "know": "sd_ap_box", "yes": [["Norb", "Where you can reach it. Nothing above the shoulder."], [KID, "...Huh. Somebody told you."], ["Norb", "I read the box."]],
 			"no": [[["Norb", "Top shelf. Oatmeal likes a view."], [KID, "Who trained you?"]], [], [["Norb", "By the soap. So people think of breakfast."], [KID, "Who does that?"]]]},
-		{"who": OLD, "q": "You'll want to be done by a certain time, son. You know when?", "a": ["Half past nine", "When the lid's off", "Five to four"], "right": 2, "know": "sd_ap_rota", "yes": [["Norb", "Five to four."], [OLD, "That's right. Not four. Four's too late."]],
-			"no": [[["Norb", "Half past nine."], [OLD, "That's bedtime."]], [["Norb", "When the lid's off."], [OLD, "Off what?"], ["Norb", "...Your thermos."], [OLD, "That's any time, son."]], []]},
+		{"who": OLD, "q": "You'll want to be done by a certain time, son. You know when?", "a": ["Nine thirty", "When the lid's off", "Five to four"], "right": 2, "know": "sd_ap_rota", "yes": [["Norb", "Five to four."], [OLD, "That's right. Not four. Four's too late."]],
+			"no": [[["Norb", "Nine thirty."], [OLD, "That's bedtime."]], [["Norb", "When the lid's off."], [OLD, "Off what?"], ["Norb", "...Your thermos."], [OLD, "That's any time, son."]], []]},
 		{"who": KID, "q": "So if you make a sign. Like, how big?", "a": ["Regular", "Small. It's classier", "Parking lot big"], "right": 2, "know": "sd_ap_tags", "yes": [["Norb", "You ought to be able to read it from the parking lot."], [KID, "Okay. Yeah. You're fine."]],
 			"no": [[["Norb", "Regular."], [KID, "Regular's what got us here."]], [["Norb", "Small. It's classier."], [KID, "For who? Ants?"]], []]}],
 	"out": [[[KID, "Hey. You don't work here."], ["Norb", "I'm new."], [KID, "I'm new. You're, like, a stranger in an apron."]], [[OLD, "Son, did somebody hire you?"], ["Norb", "...It was more of a loan."], [OLD, "Then you'd better go and see her about it."]]]}
