@@ -567,19 +567,27 @@ func _leave() -> void:
 	alarm = 0.0
 
 
+## They're gone at once, before the next town goes up, and not at the end of the frame: there's no room on the graphics card
+## for two towns and everywhere else he's been, and whatever doesn't fit is never drawn at all.
+func _lose(old: Array) -> void:
+	if place in old: place = null
+	if stage.place in old: stage.place = null
+	for p: Place in old: p.free()
+
+
 ## Takes Norb somewhere. `spot` is a name from the place, or a point.
 func go(which: String, spot: Variant, turn := 45.0, quick := false) -> void:
 	if not quick and ui.black.color.a < 0.9:
 		await ui.fade(1.0, 0.35 if not robot else 0.01)
 	ui.quiet()
 	_leave()
-	for p: Place in _gone: p.queue_free()
+	_lose(_gone)
 	_gone.clear()
 	if _past != (G.hero in ["Barb", OneMore.KID]): # these look different in 1989, and in 1994
 		_past = not _past
 		for k: String in ["home", "ship", "pudding", "basement"]:
 			if places.has(k):
-				places[k].queue_free()
+				_lose([places[k]])
 				places.erase(k)
 	place = get_place(which)
 	stage.show_place(place)
