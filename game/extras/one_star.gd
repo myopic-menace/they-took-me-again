@@ -19,7 +19,7 @@ const CASES := [
 				"talk": [["Norb", "\"OUR CRITIC. PLEASE TIP.\" He's the size of a cantaloupe."], ["Norb", "He's looking at the step. He wants to get down off it. He's looking at ME."], ["Norb", "Go on, then. You're a bird. ...No? He's shaking his head."],
 					["Norb", "He's walking around to the side, where it's lower."], ["Norb", "He doesn't fly. So how'd he get on Ezekiel's shoulders? How'd he get on the ROOF of the DINER?"], [null, "paper"],
 					["Norb", "He's got stripes across his toes. White, green, blue, barn red. It's house paint. He's been standing on something."], ["Norb", "He had a job. He saw the whole town. And I got him a sign."]]},
-			{"at": "@Kiran", "place": "pudding", "hint": "A pigeon who won't fly, and a review he never wrote. Something goes on at that counter at noon, and I need to HEAR it. Back to Kiran, at Circuit Barn, on Maple Street.", "got": "It's a man's voice. Every noon he asks the pigeon what it was like up there, and then he says it out loud for him.",
+			{"at": "@Kiran", "place": "pudding", "hint": "A pigeon who won't fly, and a review he never wrote. Something goes on at that counter at noon, and I need to HEAR it. Back to Kiran, at Circuit Barn, on Maple Street.", "got": "It's a man's voice. He asks the pigeon what it was like up there, and then he says it out loud for him.",
 				"talk": [["Norb", "Show me the tablet. Which key's the most worn?"], ["Kiran", "The little microphone. It's, like, the only one."], ["Norb", "That's not typing."], ["Kiran", "No, man. You say it, and it types it. That's why his spelling's so good."],
 					["Norb", "You told me that was AUTOCORRECT!"], ["Kiran", "I said it was really good autocorrect."], ["Norb", "...You did. You did say that. I wrote it down."], ["Norb", "Does it keep what it hears?"], ["Kiran", "Oh, yeah. It keeps everything. There's a whole noon in there. It's mostly the door."]],
 				"mini": "one_star:tape", "then": [["Norb", "It's a man, and he's asking the pigeon. \"What's it like up there?\""], ["Kiran", "What does the pigeon say?"], ["Norb", "He pecks. Once for each star."], ["Norb", "He said, \"Mind the top one.\" The top WHAT?"]]},
@@ -27,7 +27,7 @@ const CASES := [
 				"talk": [["Norb", "It's four inches. He'd fit an arm in. He could just about reach the tablet."], ["Norb", "And there's two scrapes on the step, a foot apart. It's the same paint. It's what's on the pigeon."],
 					["Norb", "He leaves something out here, every day at noon. It's got two feet. It's been to every house in town, and it won't go through a door."]]},
 			],
-		"at": "@Man With A Ladder", "place": "pudding", "hours": [8, 18.8], "wait": 9, "early": "He takes it home at seven. He'll be out again in the morning.", "hint": "It's got two feet, and paint from every house in town, and somebody carries it. He goes up and down Gravy Boulevard, past the diner, from eight till seven. He always says, \"Watch your head.\"",
+		"at": "@Man With A Ladder", "place": "pudding", "hint": "It's got two feet, and paint from every house in town, and somebody carries it. He goes up and down Gravy Boulevard, past the diner. He always says, \"Watch your head.\"",
 		"talk": [[HIM, "Watch your head."], ["Norb", "You stop at Circuit Barn at noon. You never go in."], [HIM, "It doesn't do corners."], ["Norb", "I told everybody it was the pigeon."], [HIM, "...I saw. He's got a sign."]],
 		"q": ["It was YOU. You've been up on every roof in town", "It's the LADDER. It's been working alone", "He does the stars. You do the WORDS"], "right": 2,
 		"wrong": ["I've never been up there. I've met one rung.", "It isn't much of a talker.", ""],
@@ -71,13 +71,18 @@ static func _want() -> Dictionary:
 	return d
 
 
-static func people(p: Place) -> void: if out(p): _set_out(p, Vector3.INF)
+static func people(p: Place) -> void: if out(p): _set_out(p)
 
 
-static func moved(s: Story, _id: String) -> void: if out(s.g.place) and s.g.norb != null: _set_out(s.g.place, Vector3.INF)
+static func moved(s: Story, _id: String) -> void:
+	var g := s.g
+	if not out(g.place) or g.norb == null: return
+	_set_out(g.place)
+	if at() == CASES[0].stops.size() and not g.place.folk.has(HIM) and g.life.place == g.place: # it's late, and he's still out: he's got nobody to go home for
+		g.life._join(HIM, g.place.nearest_free(Vector3(Life.WHO[HIM].goes[0][0], 0, Life.WHO[HIM].goes[0][1])))
 
 
-static func _set_out(p: Place, _me: Vector3) -> void:
+static func _set_out(p: Place) -> void:
 	var d := _want()
 	var new_ := false
 	for id: String in ["os_bird", "os_door"]:
@@ -278,11 +283,12 @@ class Hold extends Turns.Desk:
 
 	func begin() -> void:
 		said = "Don't look down. Don't look up, either. Look at the RUNG."
-		view = SpyGames.world(self, Vector2i(PIC), Vector3(0.6, 3.6, 14.0), Vector3(0.2, 2.45, 0), 5.5, Color("9cc4d8"))
+		var night: bool = Game.me != null and Hours.dark(Game.me.hour)
+		view = SpyGames.world(self, Vector2i(PIC), Vector3(0.6, 3.6, 14.0), Vector3(0.2, 2.45, 0), 5.5, Color("2a3a62") if night else Color("9cc4d8"), night)
 		var m := Kit.Mesher.new()
 		m.box(Vector3(0, -0.06, 0), Vector3(20, 0.1, 6), Color("b4aea0"), 13).box(Vector3(0, 0.6, -2.6), Vector3(20, 1.2, 0.8), Color("4a7a44"), 15)
 		for i in 7: m.bar(Vector3(-7.5 + i * 2.5, 0, -3.2), Vector3(-7.5 + i * 2.5, 2.4, -3.2), 0.13, Color("5a4030")).ball(Vector3(-7.5 + i * 2.5, 2.7 + (i % 3) * 0.3, -3.2), Vector3(1.0, 0.9, 0.6), Color("5a8a4a").darkened((i % 2) * 0.12), 15)
-		for q: Array in [[-4.2, 4.5, 1.5], [3.6, 4.0, 1.9], [0.4, 4.8, 1.1]]: m.ball(Vector3(q[0], q[1], -5.0), Vector3(q[2], 0.22, 0.2), Color("f4f8fa"), 0, 0.3)
+		for q: Array in [[-4.2, 4.5, 1.5], [3.6, 4.0, 1.9], [0.4, 4.8, 1.1]]: m.ball(Vector3(q[0], q[1], -5.0), Vector3(q[2], 0.22, 0.2), Color("4a5a88") if night else Color("f4f8fa"), 0, 0.3)
 		SpyGames.stand(view, Kit.show(m.done()), 0, 0)
 		SpyGames.stand(view, Kit.prop("statue"), 0.9, -0.9)
 		ladder = Node3D.new()

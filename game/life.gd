@@ -262,7 +262,7 @@ func fill() -> void:
 	var night: bool = Hours.dark(g._light_to)
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
-		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
+		if w.in != place.key or (night and w.get("day", false) and not WeeHours.needed(g, who)) or not _about(who):
 			continue
 		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
 		_join(who, were.get(who, place.nearest_free(at)))

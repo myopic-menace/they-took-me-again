@@ -29,7 +29,7 @@ const CASES := [
 					["Dot", "I turned around at noon and there was Steve. He'd had a whole hot dog. I've been snuck up on nine times since."], ["Norb", "So it could have gone any time this morning."], ["Dot", "Officer Tweed says 11:06. He held the door for me while I looked."],
 					["Norb", "How would HE know?"], ["Dot", "He does the parking. He knows what time everything is."], ["Dot", "He left one of these. It was in with the gum."], ["Norb", "\"RECEIVED: 1 (ONE) BELL. IT WAS A NICE ONE.\""]]},
 			{"at": "@Odessa", "door": "sh_po_door", "place": "pudding", "hint": "First a sign, and then a bell. Whatever's next, somebody's going to write to somebody about it. Odessa sees all of it, at the post office. It's downtown, on Gravy Boulevard, past Fork Lane. (8 to 5.)",
-				"hours": [8.0, 17.0], "wait": 9.0, "early": "The post office is 8 to 5. I'll just stand here and be first.", "got": "The third receipt's on a PARKING ticket. The back says, \"Lesson One. Three things nobody will miss. (10 points.)\"",
+				"hours": [8.0, 17.0], "wait": 9.0, "early": "The post office is 8 to 5. I'll just stand here and be first.", "got": "It's on a PARKING ticket. The back says, \"Lesson One. Three things nobody will miss. (10 points.)\"",
 				"talk": [["Odessa", "Number forty-one."], ["Norb", "I haven't got a number."], ["Odessa", "Nobody has. Somebody took the machine. It stopped at forty-one, and forty-one went home."], ["Norb", "So who's next?"], ["Odessa", "There's no next, baby. I've had to look at people and DECIDE."],
 					["Norb", "Did he leave a receipt?"], ["Odessa", "On the counter. He'd wiped the counter."], ["Norb", "This one's on a form. It says \"VEHICLE\", and he's crossed it out, and he's put \"MACHINE, NUMBER\"."], ["Norb", "That's a parking ticket. There's only one man in town who's got those. He does the chalk."],
 					["Norb", "And there's printing on the back. \"LESSON ONE. TAKE THREE THINGS NOBODY WILL MISS. (10 POINTS.)\""], ["Odessa", "Nobody'll miss?"], ["Odessa", "You find that man, and you tell him I missed it at ten, and I missed it at ten fifteen."]],
@@ -89,7 +89,7 @@ const CASES := [
 				"hints": {"box:lessons:how2=0": "Blue footprints, from the bench. They go off east, along Maple Street, and then they turn south. I'm going after them.",
 					"box:lessons:how2=1": "Two dollars in dimes. I can hear them. He's a long way south east of the square, down past City Hall. It gets louder when I'm warmer.",
 					"box:lessons:how2=2": "His cart's on Custard Street, outside Old News. That's downtown, two streets south of the post office. This time I'll knock on it first."},
-				"got": "He hasn't got them on him, and he's ticketed his own cart again. He can't leave ANYTHING where it isn't allowed.",
+				"got": "They aren't in it, and he's ticketed his own cart again. He can't leave ANYTHING where it isn't allowed.",
 				"talk": [["Norb", "Blue feet. A cart. It's a real one. I kicked it.", "box:lessons:how2=0"], ["Norb", "That's dimes. That's a man standing very still, with a lot of dimes.", "box:lessons:how2=1"], ["Norb", "I've knocked on it. It's a real cart. Now I wait.", "box:lessons:how2=2"]],
 				"mini": "lessons:wait", "mini_if": "box:lessons:how2=2",
 				"then": [["Norb", "FREEZE!"], [HIM, "That was very quick, sir. I'd put you down for tomorrow."]]},
@@ -112,13 +112,13 @@ const CASES := [
 				"talk": [["Norb", "\"NOTICE OF REMOVAL. 1 (ONE) ITEM. OWNER: N. PLUNKETT. BETWEEN 8 AND 9 PM. OWNER MUST BE PRESENT.\""], ["Norb", "\"THE ITEM CAN NOT BE RETURNED. SORRY FOR ANY INCONVENIENCE.\""], ["Norb", "It's the exam. It's Officer Tweed's exam, and it's ME."],
 					["Norb", "MOM! Did a man come to the door?"], ["Mom", "(from inside) With the lovely handwriting? He asked if tonight was all right, hon."], ["Norb", "What did you TELL him?"], ["Mom", "(from inside) I said you'd be in."],
 					["Norb", "What have I got that I couldn't get back?"]]},
-			{"at": "ls_notice", "place": "pudding", "hint": "Eight o'clock. Our front door, on Maple Street. The owner's going to be VERY present.", "hours": [19.9, 20.9], "wait": 20.0, "early": "It says between eight and nine. He'll be on time. He's the only man in town who is.", "got": "I stood there for the whole hour. I've still got everything. But there's a receipt, and there's paint over the word.",
+			{"at": "ls_notice", "place": "pudding", "hint": "Eight o'clock. Our front door, on Maple Street. The owner's going to be VERY present.", "hours": [19.9, 20.9], "wait": 20.0, "early": "It says between eight and nine. He'll be on time. He's the only man in town who is.", "got": "I stood there for an hour. I've still got everything. But there's a receipt, and paint over the word.",
 				"talk": [["Norb", "Eight o'clock. I've got a flashlight. I've got a sandwich. Nobody gets past me."]],
 				"choose": "lessons:guard"},
-			{"at": "ls_spot", "place": "pudding", "hint": "Blue paint. It's still wet. So he was HERE, and he was standing somewhere he could see me. I'll look across the street from our front door.", "got": "There's three little holes in the ground, across from our house. That's an easel. He was here for a long time.",
+			{"at": "ls_spot", "place": "pudding", "hint": "Blue paint. It's still wet. So he was HERE, and he was standing somewhere he could see me. I'll look across the street from our front door.", "got": "Three little holes in the ground, across from our house. That's an easel. He was here a long time.",
 				"talk": [["Norb", "Three little holes in the ground. That's an easel."], ["Norb", "You can see our whole front door from here. You can see the light on. You can see right where I was."], ["Norb", "And he's cleaned his brush on a leaf. There's yellow, and black. And a LOT of hat color."],
 					["Norb", "He didn't come to the door. He never crossed the street. So how'd he take anything?"]]},
-			{"at": "ls_tix", "place": "pudding", "hint": "He can't help himself. Wherever he goes, he writes tickets, and he always puts the TIME. There's one car in this town that's never been parked right. It's the Sheriff's. That's on Maple Street, past the library.", "got": "He tickets that cruiser every twelve minutes. There's one at 7:52, and one at 9:04. For one hour, there's NOTHING.",
+			{"at": "ls_tix", "place": "pudding", "hint": "He can't help himself. Wherever he goes, he writes tickets, and he always puts the TIME. There's one car in this town that's never been parked right. It's the Sheriff's. That's on Maple Street, past the library.", "got": "He tickets that cruiser every twelve minutes. There's one at 7:52, and one at 9:04. In between, NOTHING.",
 				"talk": [["Norb", "\"7:28.\" \"7:40.\" \"7:52.\" It's the Sheriff's own car, and he's ticketed it every twelve minutes."], ["Norb", "And then it's \"9:04\"."], ["Norb", "He missed five. He's never missed ONE. He's ticketed himself at a funeral."],
 					["Norb", "And there's a thumbprint on the last one. It's yellow. It's still wet."], ["Norb", "So he's close."]]},
 			],
@@ -261,7 +261,7 @@ static func _want() -> Dictionary:
 			d["ls_cart"] = ["ls_cart", CARTS[i][0], CARTS[i][1], 0, {"n": i}, {"name": "A very small cart", "reach": 1.9, "look": "It's got a ticket on it. It's his own cart."}]
 			d["ls_meter"] = ["sd_ticket_meter", CARTS[i][0] + 1.5, CARTS[i][1] + 0.5, 0, {"n": 0}, {"free": true, "name": "A parking meter", "reach": 1.0, "look": "It's run out. He's written it up."}]
 	if at("ls1") == -1 or Cases.is_open("ls1"): d["ls_nail"] = ["ls_nail", 68.6, 34.2, 25, {"up": at("ls1") == -1}, {"free": true, "name": "The \"SHH\" sign" if at("ls1") == -1 else "A nail", "reach": 1.3, "look": Fresh.of(["I read it in a whisper.", "It's back up. She's dusted it.", "He's put it up straighter than it was."]) if at("ls1") == -1 else "It's a nail, with nothing on it. It's the loudest thing in here."}]
-	if at("ls2") >= 0 and Cases.is_open("ls2"):
+	if at("ls2") >= 0 and (G.follow == "ls2" or Cases.is_open("ls2")):
 		d["ls_box"] = ["ls_paint", 46.6, 35.72, 0, {"n": 0}, {"name": "Steve's mailbox", "reach": 1.3, "look": "\"REGULAR STEVE. HUMAN. NO JUNK MAIL.\" ...It's got no sides."}]
 		d["ls_pump"] = ["ls_paint", 45.4, 57.95, 65, {"n": 1}, {"name": "Gas pump", "reach": 1.6, "look": "$1.09. It smells like paint."}]
 		d["ls_bench"] = ["ls_paint", 93.75, 28.0, 90, {"n": 2}, {"name": "A bench", "reach": 1.6, "look": "It's a nice bench. It's a very FLAT bench."}]
@@ -274,7 +274,7 @@ static func _want() -> Dictionary:
 	if at("ls2") == 3: d["ls_note"] = [["ls_shoes", "ls_sock", "ls_paint"][clampi(num("how1"), 0, 2)], NOTE[0], NOTE[1], 0, {"n": 3}, {"name": ["A pair of shoes", "A sock, on a stick", "A very small cart"][clampi(num("how1"), 0, 2)], "reach": 1.5, "look": "He listened to me."}]
 	if at("ls2") == -1:
 		for i in 2: d["ls_hung%d" % i] = ["ls_paint", [62.4, 71.3][i], [34.5, 28.8][i], [0, 35][i], {"n": i + 1}, {"free": true, "name": ["\"Pump\"", "\"Bench\""][i], "reach": 1.3, "look": ["\"PUMP. Watercolor. O. TWEED.\" There's a mark where somebody's tried to pay it.", "\"BENCH. Watercolor. O. TWEED. PLEASE DO NOT SIT.\" There's a footprint on it."][i]}]
-	if at("ls3") >= 0 and Cases.is_open("ls3"):
+	if at("ls3") >= 0 and (G.follow == "ls3" or Cases.is_open("ls3")):
 		d["ls_notice"] = ["ls_notice", 12.25, 34.12, 0, {}, {"free": true, "name": "A notice", "reach": 1.4, "look": "\"SORRY FOR ANY INCONVENIENCE.\""}]
 		if at("ls3") >= 2: d["ls_spot"] = ["ls_holes", 12.6, 44.6, 0, {}, {"free": true, "name": "Three little holes", "reach": 1.5, "look": "It's an easel. Or it's a very small, very heavy stool."}]
 		if at("ls3") >= 3: d["ls_tix"] = ["ls_tix", 89.0, 33.35, 0, {}, {"free": true, "name": "A lot of parking tickets", "reach": 1.5, "look": "Every twelve minutes. You could set a clock by him."}]
@@ -313,7 +313,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _wait > 0.0: return
 	_wait = 0.25
 	if not out(g.place) or g.norb == null: return
-	var now := [at("ls1"), at("ls2"), at("ls3"), Cases.is_open("ls1"), Cases.is_open("ls2"), Cases.is_open("ls3"), num("how1"), num("how2"), num("here")]
+	var now := [G.follow, at("ls1"), at("ls2"), at("ls3"), Cases.is_open("ls1"), Cases.is_open("ls2"), Cases.is_open("ls3"), num("how1"), num("how2"), num("here")]
 	if now == _was and _settled: return
 	_was = now
 	_set_out(g.place, g.norb.position)
