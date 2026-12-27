@@ -128,6 +128,7 @@ static func _come(g: Game, m: Person) -> void:
 	m.set_meta("stays", true)
 	m.set_meta("sd_lim", true)
 	m.pose = "stand"
+	_dressed(m, true)
 	if m.position.distance_to(g.norb.position) > 6.0: m.position = g.place.nearest_free(g.norb.position + Vector3(-1.4, 0, 1.0))
 	_trail = PackedVector3Array([m.position, g.norb.position])
 
@@ -138,8 +139,18 @@ static func _home(p: Place, m: Person) -> void:
 	m.turn(h[1], true)
 	m.pose = h[2]
 	m.speed = 0.0
+	_dressed(m, false)
 	for k: String in ["stays", "sd_lim"]: m.remove_meta(k)
 	if p.things.has("@Mom"): p.things["@Mom"]["at"] = m.position
+
+
+## Her good coat, and her purse. The curlers stay in. It's only downtown.
+static func _dressed(m: Person, out_: bool) -> void:
+	var l: Dictionary = Cast.LOOKS["Mom"].duplicate()
+	if out_:
+		l.erase("apron")
+		l.merge({"coat": "4e6a86", "holds": "purse"})
+	m.wear(l)
 
 
 ## Where he's been, a few steps behind. If he takes the bus, or the bicycle, she's there when he gets off. She never says how.
@@ -284,6 +295,7 @@ static func _comet(s: Story) -> void:
 	var p := g.place
 	var m: Person = p.folk["Mom"]
 	var w: Person = p.folk["Wanda"]
+	if Astir.strolling(p, "Wanda"): await Blocking.at_home(s, {"at": "@Wanda"})
 	var was := g.norb.position
 	var home := [w.position, w.rotation.y, w.pose]
 	g.lock()
@@ -417,14 +429,27 @@ class Strangers extends Mini:
 
 	var shop: Scenery
 
+	## What's on his wall: where everything is on a chicken.
+	func _chart(c: Vector2) -> void:
+		var ink := Color("a8493a")
+		for x: float in [-6.0, 8.0]: draw_rect(Rect2(c + Vector2(x, 14), Vector2(3, 14)), ink)
+		draw_circle(c, 19, ink)
+		draw_circle(c, 16, Color("f0c8a0"))
+		draw_circle(c + Vector2(24, -15), 10, ink)
+		draw_circle(c + Vector2(24, -15), 7, Color("f0c8a0"))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(33, -18), c + Vector2(44, -14), c + Vector2(33, -11)]), Color("e0a030"))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -8), c + Vector2(-34, -20), c + Vector2(-30, 2)]), ink)
+		for l: Array in [[Vector2(-5, -15), Vector2(-5, 15)], [Vector2(-5, 0), Vector2(16, 0)]]: draw_dashed_line(c + l[0], c + l[1], ink, 2.0, 4.0)
+
 	func _draw() -> void:
 		frame("TWO STRANGERS", "Hold %s to let her fix you. Let go before Bruno looks up." % Controls.key("use"))
 		var a := area.position + Vector2(24, 62)
 		if shop == null:
 			shop = Scenery.new(self, Vector2(832, 416), 250)
 			shop.wall(Color("e8dcd0"), 0, Color("a84038")).ground(Color("b8b0a8"), 5)
-			for i in 2: shop.panel(Rect2(70 + i * 262, 40, 168, 96), Color("7a4a34"), 0, 0.05).panel(Rect2(78 + i * 262, 48, 152, 80), Color("f4ead8"), 0, 0.07)
+			shop.panel(Rect2(318, 40, 168, 96), Color("7a4a34"), 0, 0.05).panel(Rect2(326, 48, 152, 80), Color("f4ead8"), 0, 0.07)
 		shop.show(self, a)
+		_chart(a + Vector2(402, 80))
 		var box := Rect2(a, Vector2(832, 416))
 		# Bruno, with his counter in front of him
 		var b := a + Vector2(190, 178 + (10.0 if not up and not hm else 0.0))

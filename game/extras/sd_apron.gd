@@ -43,6 +43,7 @@ const STOPS := [["ca", "The peaches", "Peaches. And right there in front of me."
 	["ce", "The oatmeal", "Oatmeal! It says so. It practically yells it.", "Is this oatmeal? It might be a very serious cereal."],
 	["co", "The eggs", "Twelve eggs. I can see every one of them.", "These could be eggs. I won't open it. In case they aren't."],
 	["ba", "The flour", "There's my flour. This is the easiest store in town.", "It's a white bag. That's as far as I've got."]]
+const FRONT := Vector3(12.5, 0, 13.2) # by the door, where she came in
 const PACE := 1.25
 const LOOKING := 5.5 # seconds she stands at each shelf
 const SPOT := {"ca": Vector3(14.0, 0, 7.8), "ce": Vector3(5.0, 0, 7.8), "co": Vector3(5.2, 0, 4.7), "ba": Vector3(5.0, 0, 10.6)} # from the corner of the store
@@ -157,8 +158,8 @@ static func _signs(p: Place, only := -1) -> void:
 	for i in STOPS.size():
 		var id := "sd_ap_s%d" % i
 		if only >= 0 and i != only or p.things.has(id): continue
-		var c: Vector3 = corner(p) + [Vector3(14.0, 1.75, 6.65), Vector3(5.0, 1.75, 6.65), Vector3(5.2, 2.25, 3.9), Vector3(5.0, 1.75, 9.45)][i]
-		p.put("sd_ap_sign", c.x, c.z, 0, {"t": ["PEACHES", "OATMEAL", "EGGS", "FLOUR"][i], "y": c.y}, {"id": id, "name": "A very big sign", "free": true, "y": c.y, "reach": 0.1})
+		var c: Vector3 = corner(p) + [Vector3(14.0, 1.12, 7.02), Vector3(5.0, 1.12, 7.02), Vector3(5.2, 1.55, ShGrocery.BACK + 0.86), Vector3(5.0, 1.12, 9.82)][i] # on the front of whatever it's about
+		p.put("sd_ap_sign", c.x, c.z, 0, {"t": ["PEACHES", "OATMEAL", "EGGS", "FLOUR"][i], "y": 0.0}, {"id": id, "name": "A very big sign", "free": true, "y": c.y, "reach": 0.1})
 
 
 # ================================================================ whom he talks to, and what he does
@@ -320,10 +321,16 @@ static func tick(g: Game, dt: float) -> void:
 		shift.still -= dt
 		return
 	var k: String = STOPS[shift.i][0]
-	var to := p.nearest_free(c + SPOT[k])
+	var to := p.nearest_free(c + (FRONT if shift.has("front") else SPOT[k]))
 	if (shift.path as PackedVector3Array).is_empty() and her.position.distance_to(to) > 0.5: shift.path = p.path(her.position, to)
 	if her.position.distance_to(to) <= 0.5 or (shift.path as PackedVector3Array).is_empty():
-		_arrives(g, her, k)
+		if shift.has("front"):
+			shift.erase("front")
+			shift.path = PackedVector3Array()
+			shift.still = LOOKING if not g.robot else 0.0
+			her.face_to(c + Vector3(12.5, 0, 20))
+			g.bark(Fresh.of(["Now, what was I doing over here?", "I only wanted to look at the weather. It's still out there."]), her)
+		else: _arrives(g, her, k)
 		return
 	var way: PackedVector3Array = shift.path
 	var d: Vector3 = (way[0] - her.position) * Vector3(1, 0, 1)
@@ -357,6 +364,7 @@ static func _arrives(g: Game, her: Person, k: String) -> void:
 			shift.lap += 1
 			if not g.robot: g.bark("She's going around again. She thinks it's her.")
 		if not shift.got.has(STOPS[shift.i][0]): break
+	if STOPS[shift.i][0] == k and not shift.got.has(k): shift.front = true # it's the only one left, so she goes up to the front first, or he'd never get near it
 
 
 static func _off(p: Place) -> void:
@@ -452,6 +460,17 @@ static func robot(g: Game) -> void:
 		s.right = 0
 		await s.use("sd_ap_cart")
 		if note().hint == "": bad.call("no hint")
+		if i == STOPS.size() - 1: # too late with the last one: she has to go away again, so he can get to it
+			for n in 4000:
+				if shift.has("front"): break
+				tick(g, 0.05)
+			if not shift.has("front"): return bad.call("she stands at the last shelf for good")
+			var far := 0.0
+			for n in 4000:
+				if not shift.has("front"): break
+				tick(g, 0.05)
+				far = maxf(far, g.place.folk[HER].position.distance_to(corner(g.place) + SPOT[STOPS[i][0]]))
+			if far < 5.0: bad.call("she only goes %.1f away from the last shelf" % far)
 		await s.use("gr_" + STOPS[i][0])
 		if not shift.put.has(STOPS[i][0]): bad.call("he can't put out %s" % STOPS[i][1])
 		for k in 7: Market.settle(null, g.place, Vector3(400, 0, 400))

@@ -157,13 +157,21 @@ static func _even(s: Story) -> void:
 		if i == 0: await g.talk([[ONE, "Even."], ["Norb", "That's what he said."], [ONE, "Well. I suppose that's that, then."], ["Norb", "..."], ["Norb", "(That's the saddest a man's ever been about a rake.)"], [ONE, "He didn't say anything else?"]])
 		else: await g.talk([[ONE, "He's never said that. Is he ill?"], ["Norb", "He might not have used those exact words."], [ONE, "What were the exact words?"]])
 	await g.talk([[ONE, "A saw? What does he want with a saw?"], ["Norb", "There's a tree in the road."], [ONE, "I've got a saw. It's a two man saw, though. He'd need somebody on the other end."], ["Norb", "..."], [ONE, "..."], [ONE, "I'll get my gloves."]])
+	_gloves(g)
 	sub()["at"] = 4
 	Sides.found(g, SIDE.id, "It's a saw with two handles. He's gone and gotten his gloves.")
 	await _saw(s)
 
 
+## He said he would.
+static func _gloves(g: Game) -> void:
+	var p: Person = g.place.folk.get(ONE)
+	if is_instance_valid(p) and not p.look.has("gloves"): p.wear(p.look.merged({"gloves": "c8a060"}))
+
+
 static func _saw(s: Story) -> void:
 	var g := s.g
+	_gloves(g)
 	if sub().has("tried"): await g.talk([[ONE, "Whose turn is it?"], [OTHER, "[Through the leaves.] He knows whose turn it is."]])
 	else: await g.talk([[OTHER, "[Through the leaves.] What's that noise?"], ["Norb", "It's the saw you ASKED for."], [OTHER, "I never asked for a..."], [OTHER, "..."], [OTHER, "Which end's mine?"], ["Norb", "The one that's poking you."], [ONE, "Tell him to pull."], [OTHER, "Tell him to pull first."], ["Norb", "I'll say when."]])
 	sub()["tried"] = 1

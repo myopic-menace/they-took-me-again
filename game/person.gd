@@ -166,6 +166,7 @@ static func _slab(x: float, y: float, s: Vector3, r: float) -> float: # a rounde
 func _holding(m: Kit.Mesher) -> void:
 	match look.get("holds", ""):
 		"clipboard": m.box(Vector3(0.045, -0.27, 0.05), Vector3(0.018, 0.3, 0.22), Color("8a5a34")).box(Vector3(0.057, -0.28, 0.05), Vector3(0.008, 0.25, 0.19), Color("f8f6ee")).box(Vector3(0.06, -0.135, 0.05), Vector3(0.02, 0.03, 0.09), Color("b8bcc4"))
+		"purse": m.soft(Vector3(0.03, -0.46, 0.02), Vector3(0.1, 0.18, 0.26), 0.03, Color("6a2e34")).bar(Vector3(0.03, -0.38, -0.08), Vector3(0.0, -0.27, 0.0), 0.012, Color("6a2e34")).bar(Vector3(0.03, -0.38, 0.12), Vector3(0.0, -0.27, 0.04), 0.012, Color("6a2e34")).box(Vector3(0.085, -0.4, 0.02), Vector3(0.012, 0.035, 0.05), Color("e0c060"))
 		"parcel": m.box(Vector3(0.0, -0.36, 0.05), Vector3(0.18, 0.2, 0.28), Color("b88a54"), 9).box(Vector3(0.0, -0.36, 0.05), Vector3(0.186, 0.205, 0.05), Color("dcc48c")).box(Vector3(0.095, -0.34, 0.12), Vector3(0.006, 0.07, 0.09), Color("f8f6ee"))
 		"flashlight": m.at(Vector3(0.0, -0.28, 0.08), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.026, 0.026, 0.2, Color("26262c"), 0, 0, 10).cyl(Vector3(0, 0.11, 0), 0.03, 0.045, 0.05, Color("3a3a44"), 0, 0, 12).at().ball(Vector3(0, -0.28, 0.24), Vector3(0.038, 0.038, 0.012), Color("ffe8a0"), 0, 0.8)
 

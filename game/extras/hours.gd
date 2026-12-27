@@ -19,7 +19,8 @@ const LATE := {"post": [20.5, 5.0], "circle": [21.5, 4.5]}
 const MORE := ["Regular Steve", "Brad", "Gus"] # and everybody in Astir.FOLK
 const SHIFTS := {
 	"Mrs. Hendershot": [
-		[0, 6, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your trash can, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
+		[0, 5, 36.45, 27.95, 0, "lie", ["Zzz... four oh six. A cat. Not ours... zzz.", "Zzz... that's not your trash can, Norbert... zzz."], [["Mrs. Hendershot", "Zzz... who's THAT?"], ["Norb", "Nobody. A gnome."], ["Mrs. Hendershot", "...Which one? ...Zzz."]]],
+		[5, 6, 34.0, 36.0, 0, "stand", ["Five oh two. The gnomes slept in.", "I'm drying the lawn, dear. Somebody has to."], [["Norb", "Is that a towel?"], ["Mrs. Hendershot", "It's dew, dear. It comes every night, and nobody ever does anything about it."], ["Norb", "...Who SENDS it?"], ["Mrs. Hendershot", "I've got a list."]]],
 		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they answer?"], ["Mrs. Hendershot", "Eight of them do."]]],
 		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened today?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
 	"Sheriff Buckley": [
