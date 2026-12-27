@@ -127,7 +127,7 @@ func steps() -> Array:
 				s.done("oh_r_lawn"),
 			"@Fry Vleem": func() -> void:
 				if G.did("oh_r_food"):
-					await talk([["Fry Vleem", "I've put the feeling in. Try it now."], [null, "munch"], ["Norb", "...That's a spoon. But it's a spoon that CARES."]])
+					await talk([["Fry Vleem", "I've put the feeling in. Try it now."], [null, "munch"], ["Norb", "...That's a spoon. But it's a spoon that cares."]])
 					return
 				await talk([["Fry Vleem", "Real Earth food! Fresh from the ground!"], ["Norb", "That's a remote control. In BREADCRUMBS."], ["Fry Vleem", "It's very crunchy."], ["Norb", "The sign says tenders."], ["Fry Vleem", "It says \"TENDERS, WE THINK\". We looked it up. It said tender's a feeling."], ["Norb", "It's not a feeling, it's a..."], ["Norb", "..."], ["Norb", "No. It is. It IS a feeling. But it's also a chicken. Get a pencil. I'm only going to say this for an hour."]])
 				await g.ui.fade(1.0, 0.4)
