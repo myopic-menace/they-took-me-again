@@ -10,7 +10,7 @@ const SIDE := {"id": "sd_likeness", "n": 42, "long": true, "title": "A Good Like
 	"lead": "There's a snowman of the Sheriff, outside the Sheriff's. People keep reporting things to it. He'd like to know who made it.",
 	"truth": "Nobody was out in the snow, so Mrs. Hendershot had nobody to write down. She put everybody out herself, where they belong. Now she's out there too."}
 const FACTS := ["The biggest snowman ever built was a snow woman. She was a hundred and twenty two feet tall. Her eyelashes were skis.",
-	["@Mrs. Hendershot", "She's got forty years of who walked past. That's not a diary. That's the only copy of the town."]]
+	["@Mrs. Hendershot", "She's got thirty one years of who walked past. That's not a diary. That's the only copy of the town."]]
 const IDA := "Mrs. Hendershot"
 
 ## Each of them: where, which way they're facing, and what he says.
@@ -61,7 +61,7 @@ static func got() -> Array:
 
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE: return
-	var on := Seasons.white(p) and (Sides.on(SIDE.id) or BigDay.deep(p) > 0.0)
+	var on := Seasons.white(p) and (Sides.at(SIDE.id) in [Sides.ON, Sides.DONE] or BigDay.deep(p) > 0.0)
 	for k: String in MEN:
 		var id := "sd_li_" + k
 		if on and not p.things.has(id):

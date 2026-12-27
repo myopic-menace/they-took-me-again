@@ -237,7 +237,7 @@ class Tape extends Turns.Desk:
 		return s
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "[%s] [%s] go along     %s: keep that bit     %d of %d" % [Controls.key("left"), Controls.key("right"), Controls.key("use"), got.size(), need()])
+		frame(o.title, "" if done else "%s: go along     %s: keep that bit     %d of %d" % [Controls.sides(), Controls.key("use"), got.size(), need()])
 		var r := Rect2(area.position + PIC.position, PIC.size)
 		draw_rect(r.grow(8), Color("1c2024"))
 		draw_rect(r, Color("16282a"))
@@ -255,7 +255,7 @@ class Tape extends Turns.Desk:
 		text(area.position + Vector2(796, 280), "1:00", 18, UI.DIM)
 		block(Rect2(area.position + Vector2(60, 282), Vector2(760, 60)), "\"%s\"" % words(), 27, UI.TEXT if near() >= 0 else UI.DIM, Kit.hand, true)
 		for i in got.size(): middle(area.position + Vector2(440, 366 + i * 24), HEARD[got[i]][2], 19, UI.GREEN, Kit.hand)
-		speaks(462)
+		speaks(452)
 
 
 class Hold extends Turns.Desk:
@@ -377,7 +377,7 @@ class Hold extends Turns.Desk:
 			end(marks(), 1.4)
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "%s: go on" % Controls.key("use") if top >= 0.0 else "[%s] [%s] keep it straight     rung %d of %d" % [Controls.key("left"), Controls.key("right"), rung, TOP])
+		frame(o.title, "" if done else "%s: go on" % Controls.key("use") if top >= 0.0 else "%s: keep it straight     rung %d of %d" % [Controls.sides(), rung, TOP])
 		draw_texture_rect(view.get_texture(), Rect2(area.position + Vector2(16, 54), PIC), false)
 		if top < 0.0:
 			var c := area.position + Vector2(440, 74)

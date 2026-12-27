@@ -46,6 +46,8 @@ const ASKS := [
 
 static func box() -> Dictionary: return Extras.box("office")
 static func paid() -> int: return int(box().get("paid", 0))
+const CHAIR := Vector2(14.2, 5.05) # behind his own counter
+
 static func mine() -> bool: return box().has("mine")
 static func on() -> bool: return G.hero == "Norb" and G.special == "" and (G.chapter >= FROM or box().has("read"))
 static func price(n: int) -> int: return int(round(PARTS[n] * EASE[Settings.level] / 5.0)) * 5
@@ -75,7 +77,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("board", 14.0, 3.1, 0, {"t": "ISSUE ONE", "w": 5.0, "h": 0.8, "c": "e8b83a", "tc": "b8283a", "px": 0.5, "y": 2.2, "glow": "ffe080"}, f)
 	for i in 6: p.put("of_rack", 9.2 + i * 1.5, 3.4, 0, {"n": i}, Places.u("of_rack%d" % i, "A rack", "") if i in [0, 5] else {})
 	p.put("of_counter", 14.2, 6.2, 0, {"c": "d84a3a"}, Places.u("of_desk", "My desk", ""))
-	p.put("gamechair", 14.2, 5.1, 188)
+	p.put("gamechair", 14.2, 5.0, 180, {}, f)
 	p.put("beanbag", 12.8, 8.6, 160, {"c": "3a8ad8"})
 	p.put("beanbag", 15.4, 8.8, 200, {"c": "e8a83a"})
 	for i in 4: p.put("of_longbox", 16.6 + i * 0.62, 5.2, 0, {"n": i})
@@ -134,7 +136,15 @@ static func use(s: Story, id: String) -> bool:
 			Sound.play("door")
 			await g.go("pudding", "sh_cm", 0.0)
 			g.ui.fade(0.0, 0.4)
-		"of_desk": g.bark(Fresh.of(["It's got my name on it. It's got an exclamation point. I've never had one of those.", "This is where they ask me things. I've put a pencil here. It's very sharp.", "I'm sitting at a counter in a closed comic shop. I've never been so official.", "There's a drawer. There's meatloaf in the drawer."]))
+		"of_desk":
+			g.lock()
+			if g.norb.pose != "sit":
+				await g.walk(g.norb, g.place.nearest_free(Vector3(CHAIR.x, 0, CHAIR.y)))
+				g.norb.position = Vector3(CHAIR.x, 0, CHAIR.y)
+				g.norb.turn(0.0, true)
+				g.norb.pose = "sit"
+			g.loose()
+			g.bark(Fresh.of(["It's got my name on it. It's got an exclamation point. I've never had one of those.", "This is where they ask me things. I've put a pencil here. It's very sharp.", "I'm sitting at a counter in a closed comic shop. I've never been so official.", "There's a drawer. There's meatloaf in the drawer."]))
 		"of_shelf": g.bark("There's room on it for six. I'll need something from everybody." if Clients.every().all(func(c: Dictionary) -> bool: return not Clients.done(c.id)) else Fresh.of(["It's something from everybody who ever asked. I dust it. I don't dust anything else.", "People think you get paid in money. That's just the part that folds."]))
 		"of_hero": g.bark(Fresh.of(["He's cardboard. He's got one leg behind him, like he's leaving. He's been leaving since they opened.", "He came with the place. He was here first, so I ask him things. He's a very good listener. He's flat.", "\"No. 1.\" No. 1 of what? There was only ever the one."]))
 		"of_rack0", "of_rack5": g.bark(Fresh.of(["It's all issue one. Nobody in here ever finds out what happens.", "\"To be continued.\" It wasn't.", "This one ends with him hanging off a building. That was years ago. He must be so tired."]))
@@ -199,7 +209,10 @@ static func _keys(s: Story) -> void:
 	await g.walk(g.norb, g.place.nearest_free(Vector3(11.4, 0, 7.8)))
 	g.face(mom, g.norb)
 	g.face(g.norb, mom)
-	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the racks."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."]])
+	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the racks."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."], ["Mom", "I'll get out of your way, hon. Somebody might come in."]])
+	await g.walk(mom, g.place.nearest_free(g.place.spots["door"]))
+	if g.place.folk.has("Mom"): g.place.drop("Mom")
+	Sound.play("door")
 	Sound.play("win")
 	g.ui.toast("The office is yours", "Some people won't come to a basement. They'll come here. So will anybody with a small thing on their mind.", UI.AMBER)
 

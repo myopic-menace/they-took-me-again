@@ -51,10 +51,13 @@ static func hold(s: Story, words: String, till: float) -> bool:
 	await g.ui.fade(1.0, 0.6)
 	if till >= 0.0: Hours.skip(g, fposmod(till, 24.0))
 	else:
-		Sound.play("rain", -10.0)
 		Hours.skip(g, fposmod(G.hour + 1.0, 24.0))
 		g.weather.soak()
-		await g.wait(1.2)
+		var left := 1.2
+		while left > 0.0 and not g.robot: # it rains for as long as he waits, and not on into the sunshine
+			Sound.layer("waited", "rain", -5.0)
+			await g.get_tree().process_frame
+			left -= g.get_process_delta_time()
 	await g.wait(0.4)
 	Extras.people(g.place) # whoever's about at this hour
 	AfterHours.settle(g)

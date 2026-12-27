@@ -8,10 +8,10 @@ class_name Pace
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
-	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "ls1", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "ls2", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
-	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
-	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "onestar", "squeeze", "hatgnome", "hangup", "pages",
+	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "pr1", "ls1", "ransom", "decaf", "tn1", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
+	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "pr2", "ls2", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
+	"room6", "tn2", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
+	"solder", "tn3", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "onestar", "squeeze", "hatgnome", "hangup", "pages",
 	"forecast", "notreal", "brim", "clocks", "knows", "holdthis", "hoa", "crow",
 	"butter", "guess", "wheel",
 	"el3", "geese", "human", "vote", "diploma", "spook", "lane89", "goose", "record", "ohio", "carton", "contest", "ls3", "postcard", "shapes", "todd", "lost", "tenderwar", "smallstep", "rustle", "socks"]

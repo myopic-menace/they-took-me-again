@@ -224,7 +224,7 @@ class Tomorrow extends Turns.Desk:
 
 	func begin() -> void: said = "It hasn't happened yet. So I've got to get it right."
 	func matters() -> int: return 1
-	func teach() -> Array: return ["There are four words missing from tomorrow's paper.", "The note on the right says what he knows about her. Pick the word that fits.", "Left and right tries another one. Press to print it."]
+	func teach() -> Array: return ["There are four words missing from tomorrow's paper.", "The note on the right is what he knows. Pick the word that fits.", "Left and right tries another one. Press to print it."]
 
 	func auto() -> void:
 		if set_[at_]: at_ = set_.find(false)

@@ -23,12 +23,29 @@ func _input(e: InputEvent) -> void:
 	var was: int = _was.get(k, 0)
 	var on := 0.55 if was == 0 else 0.4 # it has to come back a bit before it counts again
 	var now := int(signf(e.axis_value)) if absf(e.axis_value) > on else 0
-	if now != 0 and _listed(_page()) and absf(Input.get_joy_axis(e.device, e.axis ^ 1)) > absf(e.axis_value): # going down a page, a bit crooked: that's not a turn to the next tab
-		get_viewport().set_input_as_handled()
-		return
+	if now != 0 and _listed(_page()):
+		if e.axis == JOY_AXIS_LEFT_X and was == 0: # the other half of a push comes just after this one, so it's judged with both of them in
+			get_viewport().set_input_as_handled()
+			_sideways.call_deferred(e.device)
+			return
+		if absf(Input.get_joy_axis(e.device, e.axis ^ 1)) > absf(e.axis_value): # going down a page, a bit crooked: that's not a turn to the next tab
+			get_viewport().set_input_as_handled()
+			return
 	_was[k] = now
 	if now == was: get_viewport().set_input_as_handled()
 	elif now == 0: e.axis_value = 0.0 # let go
+
+
+## A push to the side on a page, once the whole of it's in.
+func _sideways(pad: int) -> void:
+	var k := Vector2i(pad, JOY_AXIS_LEFT_X)
+	var x := Input.get_joy_axis(pad, JOY_AXIS_LEFT_X)
+	if _was.get(k, 0) != 0 or absf(x) <= 0.55 or absf(Input.get_joy_axis(pad, JOY_AXIS_LEFT_Y)) > absf(x): return
+	_was[k] = int(signf(x))
+	var e := InputEventAction.new()
+	e.action = "g_right" if x > 0.0 else "g_left"
+	e.pressed = true
+	get_viewport().push_input(e)
 
 
 func _page() -> Mini:

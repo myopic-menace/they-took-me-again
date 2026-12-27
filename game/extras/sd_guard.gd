@@ -22,7 +22,7 @@ const FACTS := ["Nobody guards a thing that's worth nothing. So if you want peop
 ## Who they are when nobody's looking: [where they walk, what they do, what he writes down, what he could say they are, which is right, what they say to that]
 const WHO := {
 	LOLLY: [[Vector3(4.0, 0, 3.6), Vector3(9.0, 0, 3.6), Vector3(9.0, 0, 7.4)], ["Hold it. Hold it. ...All right, sweetheart, walk.", "Both ways, hon. Even in here."], "She held up a hand and stopped the traffic. There's no traffic. It's a box factory.",
-		["A crossing guard", "A traffic cop", "A choir director"], 0, "...Thirty years, on the corner of Custard and Third. They put in a light."],
+		["A crossing guard", "A traffic cop", "A choir director"], 0, "...Thirty years, on the corner of Custard and Fork Lane. They put in a light."],
 	SUIT: [[Vector3(18.0, 0, 3.4), Vector3(18.0, 0, 7.6), Vector3(13.4, 0, 7.6)], ["My greatest strength? Guarding. My greatest weakness? ...Guarding too much.", "Firm handshake. Eye contact. Thank you for seeing me, sir."], "He shook hands with a stack of boxes. He asked it when he'd hear back.",
 		["The boss", "A man looking for a job", "A shoe salesman"], 1, "I came in to ask if they were hiring. She said, \"You're late.\" So I stood over there."],
 	SUB: [[Vector3(4.0, 0, 11.8), Vector3(4.0, 0, 16.2), Vector3(9.4, 0, 16.2)], ["I'll wait. ...I can wait all night.", "Who can tell me how many sides a box has? Anybody? The box?"], "He told the boxes he'd wait for quiet. They were quiet. He waited anyway.",
@@ -87,7 +87,7 @@ static func place(key: String, p: Place) -> void:
 	p.glow = 0.4
 	p.tune = "tense"
 	p.house("gu", 1, 1, 21, 18, {"roof": "none", "c": "6a5a48", "p": 13})
-	p.room("gu", "Pudding Falls Box Company", 1, 1, 21, 18, Color("6a625a"), 1, Color("9a8a70"), 2)
+	p.room("gu", "Falls Box Co.", 1, 1, 21, 18, Color("6a625a"), 1, Color("9a8a70"), 2)
 	var u := func(id: String, name_: String, more := {}) -> Dictionary: return Places.u("sd_gu_" + id, name_, "", {"reach": 1.7}.merged(more, true))
 	for i in STACKS.size(): p.put("sd_gu_stack", STACKS[i][0], STACKS[i][1], STACKS[i][2] * 90, {"n": i})
 	p.put("table", 11.2, 17.4, 0, {"w": 1.8, "d": 0.9}, u.call("log", "The logbook"))

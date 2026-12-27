@@ -344,7 +344,7 @@ class Mark extends Control:
 		var r := Rect2(Vector2.ZERO, size).grow(-54.0)
 		if r.has_point(at): return
 		var to := at.clamp(r.position, r.end)
-		if to.x > size.x - 200.0: to.y = maxf(to.y, 112.0) # clear of the clock
+		if to.x > size.x - 240.0: to.y = maxf(to.y, g.ui.moods.get_global_rect().end.y + 44.0) # clear of the clock, and of how he's doing
 		var d := (at - to).normalized()
 		var k := 1.0 + 0.12 * sin(Chase.now.t * 7.0)
 		draw_circle(to, 25.0 * k, Color(0.06, 0.06, 0.1, 0.78))

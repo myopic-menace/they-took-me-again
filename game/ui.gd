@@ -799,6 +799,9 @@ func _say_tag(h: HBoxContainer, what: String, how: String) -> void:
 	h.get_child(1).text = how
 
 
+var alone := false # a scene that wants the screen to itself: nothing in the corner for as long as it's on
+
+
 ## What he's tracking goes on top, with the arrow. When that's a case, the story is one line under it.
 func tracking(what: String, how: String, case: bool, story: bool) -> void:
 	second = case
@@ -812,6 +815,9 @@ func tracking(what: String, how: String, case: bool, story: bool) -> void:
 	goal_sub.visible = goal_sub.text != "" and not case
 	goal_box.position.y = case_box.position.y + case_box.size.y + 8 if case else 18.0
 	if not case: case_box.position.y = goal_box.position.y + goal_box.size.y + 8 if goal_box.visible else 18.0
+	if alone:
+		goal_box.visible = false
+		case_box.visible = false
 
 
 func case_line(text: String, sub: String) -> void:

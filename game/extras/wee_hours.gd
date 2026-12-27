@@ -3,7 +3,7 @@ extends RefCounted
 ## Everybody goes to bed. Once there's a night to get to (Hours.whole()), whoever has a home to go to goes, Mom and Mrs. Hendershot
 ## are in their beds, and in the morning they're all back. Nobody goes while he's looking, and nobody a case needs goes at all.
 ##
-## Who's left at night: the diner, the Gulp, Oodlemart and the Sheriff never shut.
+## Who's left at night: the diner, the Gulp, Oodlemart and the station never shut. The Sheriff's out on his rounds till one (patrol.gd).
 
 ## Whose shop's empty, and between when: {place: {who: [from, till, what he says when he finds nobody there]}}
 const HOME := {
@@ -13,6 +13,7 @@ const HOME := {
 		"Brad": [0, 9, ""],
 		"Gus": [22, 4, ""],
 		"Wanda": [23, 5, "Nobody's watching the pies. This is a test."], # these two only once they've got a house to go to, and one's back before the other goes
+		"Sheriff Buckley": [21, 1, "There's a note on his chair. \"OUT ON MY ROUNDS. BACK AT ONE. IF IT'S GAS, OPEN A WINDOW.\""],
 		"Dot": [5, 9.5, "No Dot. I could touch anything. For nothing."]},
 	"up_town": {
 		"Marlene": [18, 8, "An empty bank. This is what it looks like before."],
@@ -77,6 +78,7 @@ static func away(p: Person) -> bool: return p != null and p.has_meta("away")
 static func due(g: Game, who: String) -> bool:
 	var q: Array = HOME.get(g.place.key, {}).get(who, [])
 	if q.is_empty() or who in ["Wanda", "Dot"] and not FolkHomes.has(g.place, who): return false
+	if who == Patrol.DALE: return Patrol.out()
 	if AfterHours.gone(g, who): return true
 	var from: float = 20.0 if who == "Ms. Quill" and g.weather.kind in ["rain", "storm"] else float(q[0]) # nobody reads the sky in that
 	return between(from, q[1]) and not needed(g, who)
@@ -92,7 +94,7 @@ static func off(key: String, who: String) -> bool:
 static func settle(g: Game, now := false) -> void:
 	var p := g.place
 	for who: String in HOME.get(p.key, {}):
-		if not p.folk.has(who): continue
+		if not p.folk.has(who) or SneakIn.busy(who): continue
 		var w: Person = p.folk[who]
 		var go := on() and due(g, who)
 		if go and away(w) and AfterHours.WORKS.has(who): _elsewhere(g, w, now)
@@ -222,7 +224,7 @@ static func robot(g: Game) -> void:
 			for who: String in HOME[key]:
 				var w: Person = g.place.folk.get(who)
 				fail.call(w != null, "%s isn't in %s at all" % [who, key])
-				if w == null or who in ["Wanda", "Dot"]: continue # by turns, and folk_homes.gd sees to it
+				if w == null or who in ["Wanda", "Dot", Patrol.DALE]: continue # by turns, and folk_homes.gd sees to it. The Sheriff's back by three
 				fail.call(away(w) == (h == 3.0) or needed(g, who), "%s is in the wrong place at %d" % [who, h])
 				if h == 15.0: fail.call(w.position.y > -1.0 and g.place.things["@" + who].reach > 1.0, "%s never came back up" % who)
 	# somebody he needs is there all night, unless they've got a shop to shut: then it's in the morning
