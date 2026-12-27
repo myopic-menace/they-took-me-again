@@ -77,7 +77,7 @@ static func wants(id: String) -> bool:
 	return id == "@" + who() and not (sub().get("told", false) and (num("k") == 0 and not _of("seen").has("window") or num("k") == 3 and _of("done").size() < 3))
 
 
-static func verb(id: String) -> String: return {"sd_ow_window": "Look in", "sd_ow_box": "Look at it"}.get(id, "Put the bag down" if id.begins_with("sd_ow_step") else "")
+static func verb(id: String) -> String: return {"sd_ow_window": "Look in", "sd_ow_box": "Look at it"}.get(id, ("Look at the bag" if _of("done").has(id.right(1)) else "Put the bag down") if id.begins_with("sd_ow_step") else "")
 
 
 # ================================================================ who's where
@@ -227,9 +227,9 @@ static func first(s: Story, id: String) -> bool:
 
 ## Who goes by while he's up there, what they say, and what he mustn't.
 const TEMPT := [
-	["Teenager", ["Whoa. Is that a new one?", "Nice fedora."], "It's a TRILBY", ["It's a trilby.", "The statue's got, like, opinions."], 4.5],
-	["Retired Pilot", ["Folks, on our left, a bronze of a man who's never been anywhere."], "I've been to SPACE", ["I've been to space.", "...Folks, we're turning around."], 5.0],
-	["Man In An Interview Suit", ["I'm practicing small talk. You don't mind, do you?", "So. Nobody's ever really been abducted. Have they?"], "Well, ACTUALLY", ["Well, actually...", "Oh! ...I'll put that down as an interview."], 7.0]]
+	["Teenager", ["Whoa. Is that a new one?", "Nice fedora."], "It's a TRILBY", ["It's a trilby.", "The statue's got, like, opinions."], 4.5, ["It's in the brim. Look at the brim.", "I'm going to go look at a different statue."]],
+	["Retired Pilot", ["Folks, on our left, a bronze of a man who's never been anywhere."], "I've been to SPACE", ["I've been to space.", "...Folks, we're turning around."], 5.0, ["TWICE.", "Folks, please remain calm. It's a very well made bronze."]],
+	["Man In An Interview Suit", ["I'm practicing small talk. You don't mind, do you?", "So. Nobody's ever really been abducted. Have they?"], "Well, ACTUALLY", ["Well, actually...", "Oh! ...I'll put that down as an interview."], 7.0, ["There's a FORM for it.", "Do you validate parking?"]]]
 
 static var _slip := false # the robot can't help itself
 
@@ -301,7 +301,8 @@ static func _hold(g: Game, t: Array, at: Vector3, tries: int) -> bool:
 	var ok := await _itch(g, t[2], float(t[4]) * Settings.by(0.7, 1.0))
 	g.ui.prompt.visible = false
 	if not ok:
-		await g.talk([["Norb", t[3][0]], [t[0], t[3][1]]])
+		var l: Array = t[3 if tries == 0 else 5]
+		await g.talk([["Norb", l[0]], [t[0], l[1]]])
 		if tries < (0 if Settings.level == 0 else 1): return false
 	elif tries > 0 or t[0] == "Teenager": g.bark("...Huh.", w)
 	await g.walk(w, p.nearest_free(Vector3(at.x - 8.0, 0, at.z + 2.4)), 2.8)
@@ -377,7 +378,7 @@ static func _baker(g: Game) -> void:
 			[BAKER, "Three bags. By the front doors, up and down the street here. Creep the last bit, or a light goes on. It's fourteen dollars, less two for every light."]])
 		sub()["told"] = true
 		people(g.place)
-		g.ui.toast("Three doorsteps", "Hold %s to creep when I'm close." % Controls.key("sneak"), UI.AMBER)
+		g.ui.toast("Three doorsteps", "%s to creep when I'm close. It stays on till I press it again." % Controls.key("sneak"), UI.AMBER)
 		return
 	if _of("done").size() < 3:
 		await g.talk([[BAKER, "%s to go. ...No, don't make me point. My sleeve squeaks." % ["Three", "Two", "One"][_of("done").size()]]])
@@ -403,6 +404,17 @@ static func _creep(g: Game, dt: float) -> void:
 		_t = 0.0
 		wake(g, i)
 		return
+
+
+## Whether that house is one of the three, and it's dark: "" if it's nothing to do with him, "off" or "lamp".
+static func at_home(p: Place, house: String) -> String:
+	if not out_with_bags(): return ""
+	for i in DOORS.size():
+		if house == ["ida", "steve", "m6"][i] or p.houses.has(house) and p.things.has(DOORS[i]) and Rect2(p.houses[house].rect).grow(0.7).has_point(Vector2(p.things[DOORS[i]].at.x, p.things[DOORS[i]].at.z)): return "lamp" if awake(i) else "off"
+	return ""
+
+
+static func out_with_bags() -> bool: return Sides.on(SIDE.id) and num("k") == 3 and bool(sub().get("told", false))
 
 
 static func awake(i: int) -> bool: return G.seconds < float(_of("spent").get(str(i), -9.0))

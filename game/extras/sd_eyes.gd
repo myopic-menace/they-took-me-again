@@ -160,7 +160,7 @@ static func tick(g: Game, dt: float) -> void:
 		sub()["stop"] = stop + 1
 		sub()["fails"] = 0
 		Sound.play("clue", -8.0)
-		g.ui.toast(SIDE.title, ["", "The floor's loud in here. Hold %s to creep, and stop when it's listening." % Controls.key("sneak"), "Nobody on the tape yet. One more hall."][stop + 1], Color("9ad0c8"))
+		g.ui.toast(SIDE.title, ["", "The floor's loud in here. %s to creep, and stop when it's listening." % Controls.key("sneak"), "Nobody on the tape yet. One more hall."][stop + 1], Color("9ad0c8"))
 	if x > 14.0 and x < 26.0:
 		_noise = g.norb.speed > 0.1
 		if _noise and not g.robot: g.guards[STILL].saw += dt * loud(g.norb.speed > 3.2, g.norb.sneaking)

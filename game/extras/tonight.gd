@@ -156,16 +156,8 @@ static func note(id: String) -> String:
 	if not WORDS.has(id) or at(id) <= 0 or not box().has(id): return ""
 	var far := left_of(id)
 	var today := float(box()[id].due) - Hours.days() * 24.0 < 24.0
-	var why: String = _missed(id)[1] + " " if int(box()[id].late) > 0 and not today else ""
-	var goes := " %sIt all goes at 9:30 tonight. It's %s now." if id == "tn3" else " %sThe %s goes at 9:30 tonight. It's %s now." % ["%s", "truck" if id == "tn2" else "bus", "%s"]
 	if Settings.level == 0 and today and far <= 0.26: return " It's running late. There's still time."
-	return (goes if today else goes.replace("tonight", "tomorrow night")) % [why, clock()]
-
-
-## To the last five minutes, so that it isn't always moving.
-static func clock() -> String:
-	var h := int(G.hour) % 24
-	return "%d:%02d %s" % [(h + 11) % 12 + 1, int(fmod(G.hour, 1.0) * 12.0) * 5, "AM" if h < 12 else "PM"]
+	return " It goes at 9:30 tonight." if today else " It's on again tomorrow, at 9:30." if int(box()[id].late) > 0 else " It goes at 9:30 tomorrow night."
 
 
 static func _watch(g: Game) -> void:
@@ -280,6 +272,61 @@ static func _thing(p: Place, id: String, where: Vector3, turn: float, want: bool
 	return true
 
 
+# ================================================================ the send-off
+
+const CROWD := {"Wanda": Vector3(1.0, 0, -0.5), "Sheriff Buckley": Vector3(-1.0, 0, 0.35), "Dot": Vector3(2.4, 0, -0.1), "Mrs. Hendershot": Vector3(-2.5, 0, 0.0), "Mom": Vector3(3.6, 0, -0.6)}
+static var _from := {}
+
+## Half past nine, and there they all are.
+static func send_off(g: Game) -> void:
+	var p := g.place
+	if p.key != "pudding": return
+	g.lock()
+	await g.ui.fade(1.0, 0.7)
+	if Hours.whole() and G.hour < 21.4 and G.hour > 5.0: Hours.skip(g, 21.4)
+	for w: String in CROWD:
+		if not is_instance_valid(p.folk.get(w)): continue
+		var q: Person = p.folk[w]
+		_from[w] = [q.position, q.rotation.y, q.pose, q.get_meta("busy", false)]
+		q.set_meta("busy", true)
+		q.position = p.nearest_free(STOP + CROWD[w])
+		q.pose = "stand"
+		q.speed = 0.0
+		q.visible = true
+		q.face_to(BUS)
+		if w == "Wanda": p.put("tn_cake", q.position.x + 0.1, q.position.z + 0.42, 0, {}, {"id": "tn_cake", "name": "The cake", "free": true, "y": 0.0, "reach": 0.0})
+	g.norb.position = p.nearest_free(STOP + Vector3(0.1, 0, 0.7))
+	g.norb.face_to(BUS)
+	if p.folk.has("Sheriff Buckley"): g.norb.face_to(p.folk["Sheriff Buckley"].position)
+	g.cam(STOP + Vector3(0.4, 0.4, 1.0), 9.0)
+	await g.ui.fade(0.0, 0.8)
+	await g.talk([["Sheriff Buckley", "\"In all that time, she never once left anybody behind.\""], ["Sheriff Buckley", "\"Rain or snow, always there. You could hear her coming a mile off.\""], ["Sheriff Buckley", "\"Smelled a little...\""], ["Sheriff Buckley", "..."], ["Dot", "We got used to it, Dale."],
+		["...", "(He folds it up, very small, and he puts it in his hat.)"], ["Mrs. Hendershot", "Somebody give me a hand up. I'm not saying goodbye to her from the curb."], ["Norb", "It's a big step, Mrs. Hendershot."], ["Mrs. Hendershot", "It always was, dear. I used to have a run at it."],
+		["Wanda", "You hold the cake, sugar. You're the only one without a hanky out."], ["Norb", "(I've got one in my sleeve. I'm not telling her.)"]])
+	g.hush()
+	g.loose()
+
+
+## They go home, or wherever it was.
+static func all_home(g: Game) -> void:
+	var p := g.place
+	if _from.is_empty(): return
+	g.lock()
+	await g.ui.fade(1.0, 0.7)
+	for w: String in _from:
+		if not is_instance_valid(p.folk.get(w)): continue
+		var q: Person = p.folk[w]
+		q.position = _from[w][0]
+		q.turn(_from[w][1], true)
+		q.pose = _from[w][2]
+		if not _from[w][3]: q.remove_meta("busy")
+	_from.clear()
+	p.remove("tn_cake")
+	g.cam_back()
+	await g.ui.fade(0.0, 0.7)
+	g.loose()
+
+
 ## Nobody drives down there while the old bus is at the stop.
 static func no_cars(p: Place, near_: Vector3) -> bool: return p.things.has("tn_bus") and near_.distance_to(BUS) < 45.0
 
@@ -312,6 +359,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.box(Vector3(x * 0.91, 1.45, 1.8), Vector3(0.02, 0.42, 0.7), Color("26333c"), 0, 0.1)
 				for z: float in [1.6, -1.6]: m.at(Vector3(x * 0.84, 0.4, z), Vector3(0, 0, 90)).cyl(Vector3(0, -0.12, 0), 0.4, 0.4, 0.24, black, 0, 0, 14).at()
 				m.box(Vector3(x * 0.6, 0.85, 2.42), Vector3(0.26, 0.18, 0.04), Color("f0e8c0"), 0, 0.5)
+		"tn_cake":
+			m.size = Vector3.ZERO
+			m.cyl(Vector3(0, 0.98, 0), 0.24, 0.24, 0.02, Color("d8dce4"), 0, 0, 16).cyl(Vector3(0, 1.0, 0), 0.19, 0.19, 0.13, Color("f4e4d0"), 0, 0, 16).cyl(Vector3(0, 1.12, 0), 0.2, 0.19, 0.03, Color("fff6ec"), 0, 0, 16).cyl(Vector3(0, 1.05, 0), 0.195, 0.195, 0.025, Color("e8a0a8"), 0, 0, 16)
+			for i in 3: m.bar(Vector3(-0.09 + i * 0.09, 1.15, 0), Vector3(-0.09 + i * 0.09, 1.24, 0), 0.012, Color("7ab8d8")).ball(Vector3(-0.09 + i * 0.09, 1.26, 0), Vector3(0.014, 0.022, 0.014), Color("ffd060"), 0, 1.5)
+			m.light(Vector3(0, 1.35, 0.2), Color("ffd890"), 0.7, 2.6)
+		"tn_item": _item(m, int(o.get("n", 0)))
 		"tn_bus":
 			m.size = Vector3(2.4, 2.9, 8.0)
 			var farm: bool = o.has("n")
@@ -334,6 +387,40 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.ball(Vector3(0, 1.45, 4.12), Vector3(0.1, 0.1, 0.08), Color("a82a3a"))
 		_: return false
 	return true
+
+
+## What's on the back of the truck, one by one: Load.THINGS.
+static func _item(m: Kit.Mesher, n: int) -> void:
+	var card := Color("b8905c")
+	var tag := Color("f4efe0")
+	var ink := Color("2a2a2a")
+	match n:
+		0:
+			m.cyl(Vector3.ZERO, 0.24, 0.2, 0.06, Color("8a6a3a"), 0, 0, 16).bar(Vector3(0, 0.05, 0), Vector3(0, 0.95, 0), 0.035, Color("c8a058")).cyl(Vector3(0, 0.9, 0), 0.42, 0.24, 0.5, Color("f0d8a0"), 0, 0.35, 18)
+			m.bar(Vector3(0.1, 0.92, 0.3), Vector3(0.28, 0.66, 0.36), 0.008, ink).at(Vector3(0.32, 0.5, 0.38), Vector3(0, 0, -7)).box(Vector3.ZERO, Vector3(0.62, 0.34, 0.012), tag).say(Vector3(0, 0, 0.012), Vector3.ZERO, "THIS LAMP\nIS ORDINARY.", 0.11, ink, "bold").at()
+		1: m.box(Vector3(0, 0.5, 0), Vector3(1.5, 1.0, 0.8), card).box(Vector3(0, 1.005, 0), Vector3(1.5, 0.01, 0.16), Color("d8c090")).say(Vector3(0, 0.62, 0.41), Vector3.ZERO, "BATHROOM", 0.24, ink, "bold").say(Vector3(0, 0.34, 0.41), Vector3(0, 0, 3), "OPEN FIRST!!!", 0.2, Color("b0302a"), "bold")
+		2:
+			m.at(Vector3(0, 0.62, 0), Vector3(-6, 0, 0)).box(Vector3.ZERO, Vector3(1.3, 1.2, 0.08), Color("6a4a2c")).box(Vector3(0, 0, 0.042), Vector3(1.14, 1.04, 0.01), Color("9ab0b0"))
+			m.box(Vector3(0, -0.02, 0.055), Vector3(0.4, 0.06, 0.02), Color("a8622a")).box(Vector3(0, 0.18, 0.052), Vector3(0.36, 0.34, 0.012), Color("c07a3a"))
+			for x: float in [-0.16, 0.16]: m.box(Vector3(x, -0.17, 0.052), Vector3(0.05, 0.28, 0.012), Color("8a4e22"))
+			m.box(Vector3(0, -0.42, 0.056), Vector3(0.62, 0.15, 0.01), tag).say(Vector3(0, -0.42, 0.066), Vector3.ZERO, "MY CHAIR.", 0.12, ink, "bold").at()
+		3:
+			for i in 5: m.at(Vector3(-0.52 + i * 0.26, 0.5 + (0.09 if i == 3 else 0.0), 0), Vector3(0, 32 if i % 2 else -32, 9 if i == 3 else 0)).box(Vector3.ZERO, Vector3(0.3, 0.86, 0.012), Color("e8e0b8") if i % 2 else Color("d8d8a8")).box(Vector3(0, 0.1 * (i % 3), 0.009), Vector3(0.3, 0.035, 0.006), Color("c8503a")).box(Vector3(0.05, -0.16, 0.009), Vector3(0.03, 0.44, 0.006), Color("4a80a8")).box(Vector3(-0.07, -0.26, 0.009), Vector3(0.11, 0.18, 0.006), Color("7aa860")).at()
+		4:
+			for i in 9:
+				var col := Color(["5a3a24", "2a2a30", "a83a30", "3a5a8a", "8a6a3a", "e8e0d0", "4a6a4a", "7a3a6a", "c89030"][i])
+				m.at(Vector3(-0.62 + (i % 5) * 0.31 + (0.15 if i > 4 else 0.0), 0, -0.2 if i > 4 else 0.25), Vector3(0, 8, 0)).box(Vector3(0, 0.025, 0.02), Vector3(0.15, 0.05, 0.4), Color("1c1c20")).soft(Vector3(-0.012, 0.09, 0.08), Vector3(0.15, 0.12, 0.27), 0.05, col).soft(Vector3(0, 0.14, -0.1), Vector3(0.14, 0.2, 0.16), 0.05, col).at()
+		5:
+			var c := Color("7a8a5a")
+			m.soft(Vector3(0, 0.3, 0), Vector3(1.9, 0.42, 0.8), 0.08, c).soft(Vector3(0, 0.66, -0.3), Vector3(1.9, 0.72, 0.24), 0.1, c.lightened(0.06))
+			for x: float in [-1.0, 1.0]: m.soft(Vector3(x * 0.95, 0.46, 0), Vector3(0.24, 0.62, 0.82), 0.1, c.darkened(0.08))
+			m.soft(Vector3(-0.42, 0.55, 0.06), Vector3(0.8, 0.16, 0.64), 0.06, c.lightened(0.14)).at(Vector3(0.43, 0.63, 0.06), Vector3(0, 0, 11)).soft(Vector3.ZERO, Vector3(0.8, 0.16, 0.64), 0.06, c.lightened(0.14)).at()
+			for q: Array in [[0.2, "d83a3a", 12], [0.42, "3a7ad8", -18], [0.6, "e8b030", 30]]: m.at(Vector3(q[0], 0.43, 0.41), Vector3(0, 0, q[2])).box(Vector3.ZERO, Vector3(0.24, 0.025, 0.012), Color(q[1])).at()
+		6: m.box(Vector3(0, 0.5, 0), Vector3(1.5, 1.0, 0.8), card).box(Vector3(0, 1.005, 0), Vector3(1.5, 0.01, 0.16), Color("d8c090")).say(Vector3(0, 0.5, 0.41), Vector3.ZERO, "HUMAN ITEMS.", 0.22, ink, "bold")
+		7: m.at(Vector3(0, 0.42, 0), Vector3(68, 0, 0)).box(Vector3.ZERO, Vector3(1.6, 0.05, 0.9), Color("a87a44")).box(Vector3(0, 0.03, 0), Vector3(1.46, 0.02, 0.76), Color("c09258")).say(Vector3(0, 0.045, 0), Vector3(-90, 0, 0), "WELCOME", 0.32, Color("3a2a1c"), "bold").at()
+		8:
+			m.soft(Vector3(0, 0.36, 0), Vector3(1.0, 0.62, 0.5), 0.12, Color("c0c8d0")).box(Vector3(0, 0.05, 0), Vector3(1.0, 0.1, 0.5), Color("26262c")).box(Vector3(0.52, 0.4, 0), Vector3(0.08, 0.06, 0.16), Color("26262c"))
+			m.cyl(Vector3(0, 0.66, 0), 0.5, 0.5, 0.03, Color("3a3440"), 0, 0, 18).cyl(Vector3(0, 0.69, 0), 0.3, 0.27, 0.3, Color("3a3440"), 0, 0, 18).cyl(Vector3(0, 0.7, 0), 0.31, 0.305, 0.07, Color("8a2a34"), 0, 0, 18)
 
 
 static func _hen(m: Kit.Mesher, where: Vector3, turn: float) -> void:
@@ -431,9 +518,18 @@ class Bell extends Turns.Desk:
 		Sound.play("ding", 0.0, 0.72)
 		end(marks(), 2.2)
 
+	var porch: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: turn the screw     %s: ring it" % [Controls.sides(), Controls.key("use")])
 		var a := area.position
+		if porch == null: # by the front door, and she's behind it
+			porch = Scenery.new(self, Vector2(840, 230), 214)
+			porch.wall(Color("d8d2bc")).ground(Color("8a8478"))
+			for i in 9: porch.panel(Rect2(0, 12 + i * 23, 840, 2), Color("b4ae98"), 0, 0.012)
+			porch.panel(Rect2(48, 0, 150, 214), Color("f0ece0"), 0, 0.04).panel(Rect2(60, 0, 126, 210), Color("7a4030"), 1, 0.06).panel(Rect2(80, 20, 86, 74), Color("f0c878"), 0, 0.075, 0.5).panel(Rect2(80, 56, 86, 5), Color("7a4030"), 0, 0.085).panel(Rect2(168, 118, 9, 9), Color("d8b048"), 0, 0.12)
+			porch.panel(Rect2(676, 26, 124, 104), Color("f0ece0"), 0, 0.04).panel(Rect2(686, 36, 104, 84), Color("f0c878"), 0, 0.055, 0.5).panel(Rect2(735, 36, 6, 84), Color("f0ece0"), 0, 0.07).panel(Rect2(686, 75, 104, 6), Color("f0ece0"), 0, 0.07)
+		porch.show(self, a + Vector2(20, 58))
 		for k in 2: # two brass bars, on a board
 			var c := a + Vector2(330 + k * 220, 170)
 			var on: bool = k == n and not done
@@ -512,27 +608,35 @@ class Load extends Turns.Desk:
 			say(q[3], false)
 			tried = true
 
+	var bay: Scenery
+	var item: Scenery
+	var shown := -1
+
 	func _draw() -> void:
 		frame("%s   %d of %d" % [o.title, n + 1, THINGS.size()], "" if done else "%s: back to Steve's, or on to Biscuit Street" % Controls.sides())
 		var a := area.position
+		var all := Rect2(a + Vector2(20, 60), Vector2(840, 330))
+		if bay == null: # in the back of it, with everything else that's still to come
+			bay = Scenery.new(self, all.size, 196)
+			bay.wall(Color("8f8878"), 1).ground(Color("6a5238"), 1)
+			for i in 6: bay.panel(Rect2(66 + i * 140, 0, 12, 196), Color("6f6a60"), 0, 0.06)
+			for q: Array in [[60, 232, 0], [150, 214, 1], [92, 206, 2], [700, 214, 1], [790, 230, 0], [742, 204, 2]]: bay.prop("boxes" if q[2] == 0 else "crate", q[0], q[1], {}, q[2] * 9.0)
+		bay.show(self, all.position)
+		draw_rect(Rect2(all.position + Vector2(0, 262), Vector2(840, 68)), Color(0.05, 0.05, 0.06, 0.72))
 		for k in 2:
 			var r := Rect2(a + Vector2(40 + k * 640, 100), Vector2(160, 160))
 			face(["Regular Steve", Tonight.NEW][k], r)
 			if side == (k * 2 - 1): draw_rect(r.grow(4), UI.GREEN, false, 4)
-			middle(a + Vector2(120 + k * 640, 290), ["STEVE'S", "BISCUIT STREET"][k], 19, UI.AMBER, Kit.bold)
-		draw_line(a + Vector2(222, 180), a + Vector2(252, 165), UI.DIM, 3.0)
-		draw_line(a + Vector2(222, 180), a + Vector2(252, 195), UI.DIM, 3.0)
-		draw_line(a + Vector2(658, 180), a + Vector2(628, 165), UI.DIM, 3.0)
-		draw_line(a + Vector2(658, 180), a + Vector2(628, 195), UI.DIM, 3.0)
+			middle(a + Vector2(120 + k * 640, 352), ["STEVE'S", "BISCUIT STREET"][k], 19, UI.AMBER, Kit.bold)
+		for k: float in [-1.0, 1.0]: for y: float in [-15.0, 15.0]: draw_line(a + Vector2(440 + k * 218, 180), a + Vector2(440 + k * 188, 180 + y), UI.TEXT, 4.0)
 		if done: return
 		var far := smoothstep(0.55, 1.0, gone)
-		var c := a + Vector2(440 + side * far * 330, 190 + sin(far * PI) * -40.0)
-		draw_set_transform(c, side * far * 0.3, Vector2.ONE * (1.0 - far * 0.6))
-		draw_rect(Rect2(-164, -92, 328, 184), Color("8a6a40"))
-		draw_rect(Rect2(-158, -86, 316, 172), Color("b8905c"))
-		draw_rect(Rect2(-158, -86, 316, 22), Color("d0b98a"))
-		block(Rect2(-138, -56, 276, 132), THINGS[order[n]][0], 27, Color("2a1e14"), Kit.hand, true)
-		draw_set_transform(Vector2.ZERO)
+		if shown != order[n]:
+			shown = order[n]
+			if item: item.view.queue_free()
+			item = Scenery.alone(self, Kit.prop("tn_item", {"n": shown}), Vector2(300, 210), {"per": 118.0, "tilt": 16.0})
+		item.turned(self, a + Vector2(440 + side * far * 330, 306 + sin(far * PI) * -40.0), side * far * 0.3, Vector2.ZERO, all, 1.0 - far * 0.6)
+		if far <= 0.0: block(Rect2(a + Vector2(220, 326), Vector2(440, 60)), THINGS[order[n]][0], 24, Color("f0e4c8"), Kit.hand, true)
 		speaks(400)
 
 
@@ -593,6 +697,8 @@ class Cake extends Turns.Desk:
 			Sound.play("clue", -6.0)
 			end(marks(), 3.0)
 
+	var seat: Scenery
+
 	func _draw() -> void:
 		frame(o.title, "" if done else "%s: tip the tray" % Controls.sides())
 		var a := area.position
@@ -611,8 +717,13 @@ class Cake extends Turns.Desk:
 				var lit := Rect2(p - Vector2(size_ * 0.2, size_ * 0.6), Vector2(size_ * 0.36, size_ * 0.26)).intersection(win)
 				if lit.size.x > 1.0 and lit.size.y > 1.0 and i % 3 != 1: draw_rect(lit, Color("ffd890"))
 		draw_rect(Rect2(win.position + Vector2(0, 116), Vector2(win.size.x, 14)), Color("20242c"))
-		draw_rect(Rect2(a + Vector2(40, 206), Vector2(800, 180)), Color("3f5a58")) # the seat in front
-		for i in 7: draw_rect(Rect2(a + Vector2(56 + i * 113, 214), Vector2(100, 164)), Color("4a6a68"))
+		if seat == null: # the back of it: one long bench, with the stuffing coming out in one place
+			seat = Scenery.new(self, Vector2(800, 180), 178, {"tilt": 6.0})
+			seat.wall(Color("33413f"))
+			for i in 7: seat.m.soft(seat.wall_at(66 + i * 111, 88, 0.12), Vector3(1.42, 1.95, 0.34), 0.13, Color("4a6a68") if i % 2 else Color("456360"))
+			seat.m.box(seat.wall_at(400, 172, 0.36), Vector3(10.8, 0.3, 0.5), Color("3a5553"))
+			seat.m.box(seat.wall_at(622, 70, 0.3), Vector3(0.34, 0.05, 0.03), Color("e8dcc0")).box(seat.wall_at(622, 70, 0.31), Vector3(0.05, 0.3, 0.03), Color("c8c0a8"))
+		seat.show(self, a + Vector2(40, 206))
 		var c := a + Vector2(440, 356)
 		draw_set_transform(c, tip * 0.12 + lean)
 		draw_rect(Rect2(-250, 0, 500, 12), Color("b8bcc4"))
@@ -665,7 +776,7 @@ static func robot(g: Game) -> void:
 					need_.call(int(b.late) == 0 and "still time" in note(id), "Gentle was late")
 					continue
 				need_.call(secs >= LASTS[hard] * 59.0, "%s from %s took %d seconds" % [id, h, secs])
-				need_.call(int(b.late) == 1 and left_of(id) > 23.0 and _missed(id)[1] in note(id), "%s was missed, and it isn't on again: %s" % [id, note(id)])
+				need_.call(int(b.late) == 1 and left_of(id) > 23.0 and "again tomorrow" in note(id), "%s was missed, and it isn't on again: %s" % [id, note(id)])
 				need_.call(at(id) == 1, "he lost a clue")
 	Settings.level = level
 	for id: String in WORDS:

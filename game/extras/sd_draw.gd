@@ -271,7 +271,7 @@ static func _hides(g: Game) -> void:
 	await g.wait(0.4)
 	await g.ui.fade(0.0, 0.5)
 	g.loose()
-	g.ui.toast("He's doing his rounds", "Hold %s to creep, from one lot of coats to the next. He'll hear a step." % Controls.key("sneak"), UI.AMBER)
+	g.ui.toast("He's doing his rounds", "%s to creep, from one lot of coats to the next. He'll hear a step." % Controls.key("sneak"), UI.AMBER)
 
 
 static func _rounds(g: Game) -> void:

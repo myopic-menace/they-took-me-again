@@ -79,6 +79,7 @@ static func due(g: Game, who: String) -> bool:
 	var q: Array = HOME.get(g.place.key, {}).get(who, [])
 	if q.is_empty() or who in ["Wanda", "Dot"] and not FolkHomes.has(g.place, who): return false
 	if who == Patrol.DALE: return Patrol.out()
+	if SneakIn.sent_home(who): return true
 	if AfterHours.gone(g, who): return true
 	var from: float = 20.0 if who == "Ms. Quill" and g.weather.kind in ["rain", "storm"] else float(q[0]) # nobody reads the sky in that
 	return between(from, q[1]) and not needed(g, who)
@@ -104,13 +105,7 @@ static func settle(g: Game, now := false) -> void:
 		var near := at.distance_to(g.norb.position) < FAR or p.seen(at)
 		if not now and near and not back: continue
 		if go:
-			w.set_meta("away", at)
-			w.set_meta("stood", w.pose)
-			if FolkHomes.has(p, who) and not AfterHours.gone(g, who):
-				FolkHomes.put_in(p, w, FolkHomes.home_of(who))
-				continue
-			w.position = Vector3(at.x, UNDER, at.z)
-			p.things["@" + who]["reach"] = 0.0
+			put_away(p, who)
 		else:
 			for q: Vector3 in [Vector3.ZERO, Vector3(1.3, 0, 0), Vector3(-1.3, 0, 0), Vector3(0, 0, 1.3), Vector3(0, 0, -1.3), Vector3(2.4, 0, 0)]: # he may be standing right there
 				var by := at if q == Vector3.ZERO else p.nearest_free(at + q)
@@ -128,6 +123,16 @@ static func settle(g: Game, now := false) -> void:
 				Sound.play("door", -8.0)
 				g.face(w, g.norb)
 				g.bark(Fresh.of(BACK), w)
+
+
+## Home, if they've got one here, or nowhere he can see.
+static func put_away(p: Place, who: String) -> void:
+	var w: Person = p.folk[who]
+	w.set_meta("away", w.position)
+	w.set_meta("stood", w.pose)
+	if FolkHomes.has(p, who) and not AfterHours.gone(Game.me, who): return FolkHomes.put_in(p, w, FolkHomes.home_of(who))
+	w.position = Vector3(w.position.x, UNDER, w.position.z)
+	p.things["@" + who]["reach"] = 0.0
 
 
 ## Somebody he wants, whose shop's shut, isn't to be found in bed either, or he'd be sent there. The arrow goes to the shop, and he waits.

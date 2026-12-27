@@ -820,8 +820,10 @@ func _case(k: String) -> void:
 	g.loose()
 	await _case_talk(c.after)
 	if c.has("encore"): # and he's right, and it isn't over
+		if k == "tn3": await Tonight.send_off(g)
 		await g.play(Chores.play(c.encore.mini))
 		await _case_talk(c.encore.then)
+		if k == "tn3": await Tonight.all_home(g)
 	if c.has("choose"): await _choose(c.choose)
 	G.cases[k] = -1
 	Plus.shut(k, first)
