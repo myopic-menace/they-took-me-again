@@ -53,7 +53,7 @@ static func people(p: Place) -> void:
 		if Game.me.busy == 0: Walks.let_go(p, HER)
 		return
 	if at == Sides.WAITING and not p.things.has(MAT):
-		var q := p.nearest_free(p.spots.porch + Vector3(-1.3, 0, -0.5))
+		var q := p.nearest_free(p.spots.porch + Vector3(-0.4, 0, -0.3))
 		p.put(MAT, q.x, q.z, 0, {}, {"id": MAT, "name": "One sandal", "reach": 1.6, "free": true})
 	if at == Sides.ON:
 		if p.things.has(MAT): p.remove(MAT)

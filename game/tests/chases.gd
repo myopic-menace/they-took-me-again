@@ -97,7 +97,7 @@ func _ready() -> void:
 	if "left" in only:
 		Sides.put("sd_left", Sides.WAITING)
 		SdLeft.people(p)
-		await by.call(p.things[SdLeft.MAT].at, Vector3(1.2, 0, 0.6))
+		await by.call(p.things[SdLeft.MAT].at, Vector3(-1.2, 0, 1.2))
 		await snap.call("left0", g.norb.position, 5.0)
 		Sides.put("sd_left", Sides.ON)
 		SdLeft.people(p)

@@ -58,7 +58,16 @@ static func tick(g: Game, dt: float) -> void:
 		_t = 4.0
 		_car = Traffic.send(g, "lf_garbage", {"c": "3a7a4a"})
 		if _car.is_empty(): return
+		if _car.leg.to < 0: # not one that's on its way out
+			g.life.cars = g.life.cars.filter(func(c: Dictionary) -> bool: return not is_same(c, _car))
+			_car.n.queue_free()
+			_car = {}
+			_t = 0.5
+			return
 		_car.top = 3.4
+		_car.pick = func(_c: Dictionary, l: Array) -> Dictionary: # it isn't leaving town with it
+			var on_ := l.filter(func(q: Dictionary) -> bool: return q.to >= 0 and Traffic.legs(g.place).any(func(r: Dictionary) -> bool: return r.from == q.to and r.to >= 0 and r.d.dot(q.d) > -0.5))
+			return (l if on_.is_empty() else on_).pick_random()
 		g.bark(Fresh.of(["That's the truck. I'd know that groan anywhere.", "I can hear it. It's eating somebody's couch.", "There! It's got MY box in it!"]))
 		return
 	var gap: float = _car.n.position.distance_to(g.norb.position)
@@ -168,6 +177,7 @@ static func robot(g: Game) -> void:
 				if not _car.is_empty() and is_instance_valid(_car.n) and i % 5 == 0 and _car.n.position.distance_to(g.norb.position) < 60.0: g.norb.position = p.nearest_free(g.norb.position.move_toward(_car.n.position, 3.0))
 			if not Chase.on(): return bad.call("no truck: %s" % [[g.tied(), g.busy, Bike.on, Chase.clear(g), after(), day(), p.inside, _car.is_empty(), g.norb.position, _car.n.position if not _car.is_empty() else null]])
 			took = Chase.play(g, 0.97)
+			if took < 0.0 or Chase.lost(SIDE.id) > go: print("  it got away: ", [level, took, _car.keys(), _car.get("v"), g.norb.position, _car.n.position if not _car.is_empty() and is_instance_valid(_car.n) else "gone", Chase.now.get("near_"), Chase.now.get("burst"), Chase.now.get("far")])
 			if Chase.lost(SIDE.id) <= go: break
 		for k in 900: if Sides.on(SIDE.id): await g.get_tree().process_frame
 		print("  level %d: caught in %.0f seconds, after losing it %d times" % [level, took, Chase.lost(SIDE.id)])
