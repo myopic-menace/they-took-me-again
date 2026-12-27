@@ -1912,7 +1912,7 @@ func _moods(dt: float) -> void:
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
-	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) if out else -dt / 60.0), 0.0, 1.0)
+	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
 	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return
@@ -2001,6 +2001,10 @@ func _click(at: Vector2) -> void:
 
 
 func photo() -> void:
+	if story.now.get("id", "") == "ge_film":
+		Sound.play("camera")
+		bark(Fresh.of(["It made the noise. That's all it does, till there's film in it.", "Click. That one was for practice."]))
+		return
 	if story.no_camera():
 		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
 		return
