@@ -1354,7 +1354,7 @@ func dropped(line := "") -> void:
 # ================================================================ guards
 
 func guard(who: String, look: String, points: Array, opts := {}) -> Person:
-	var p := place.person(look, points[0].x, points[0].z, 0, "stand", who)
+	var p: Person = opts.person if opts.has("person") else place.person(look, points[0].x, points[0].z, 0, "stand", who)
 	var cone := MeshInstance3D.new()
 	cone.mesh = ImmediateMesh.new()
 	var m := StandardMaterial3D.new()
