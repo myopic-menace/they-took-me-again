@@ -23,6 +23,7 @@ var hold := false # something is watching: the robot should stand still
 var _aims: Array = [] # what the arrows point at: when two things are close together, it's this one
 var game_on: Mini # the small game he's playing, if there is one
 var near := "" # the thing in reach
+var aim := "" # what a mission wants a photograph of, if he could take it from here
 var route := PackedVector3Array()
 var route_use := ""
 var guards: Array[Dictionary] = []
@@ -1826,6 +1827,7 @@ func _reach(dt := 0.0) -> void:
 			use(near)
 			return
 	else: _pressed = 0.0
+	aim = Aim.near(self) if locker == "" and not tied() and not Bike.on else ""
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on):
@@ -1844,10 +1846,19 @@ func _reach(dt := 0.0) -> void:
 			_verb_of = near
 			_verb_for = 12
 			_verb = story.verb(near)
-		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
+		if aim == "": ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
+		else: ui.prompt_label.text = Aim.words() if _aimed_at(near) else "%s  %s     %s" % [Controls.key("use"), _verb, Aim.words()]
 		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
+	elif aim != "":
+		ui.prompt.visible = ui.over.get_child_count() == 0
+		ui.prompt_label.text = Aim.words()
+		_prompt_at(place.things[aim].at + Vector3(0, _top_of(place.things[aim]), 0))
 	else:
 		ui.prompt.visible = false
+
+
+## Any of the gnomes is the gnomes.
+func _aimed_at(id: String) -> bool: return aim != "" and (id == aim or aim == "gnome0" and id.begins_with("gnome"))
 
 
 ## How high to hang the prompt over a thing, so that it doesn't cover what it's about.
@@ -2011,16 +2022,20 @@ func photo() -> void:
 	Sound.play("camera")
 	snap_flash()
 	var hit := ""
-	var far := 5.5
+	var far := Aim.NEAR
 	var at := Vector3.ZERO
-	for id: String in Story.ODDITIES:
+	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
+	if want != "":
+		hit = want
+		at = Aim.spot(self, want)
+	for id: String in Story.ODDITIES if want == "" else {}:
 		for q: Vector3 in story.sights(id):
-			if q.distance_to(norb.position) < far and place.clear(norb.position, q + (norb.position - q).limit_length(0.8)):
+			if q.distance_to(norb.position) < far and Aim.sees(self, q):
 				far = q.distance_to(norb.position)
 				hit = id
 				at = q
 	var them: Person = null
-	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
+	if want == "" and (hit == "" or hit in G.photos and Photos.tex(hit) != null): # he's got that one, so whoever's nearest will do
 		far = 3.6
 		for q: Person in place.folk.values():
 			if q != norb and q.visible and q.position.distance_to(norb.position) < far:
@@ -2038,6 +2053,7 @@ func photo() -> void:
 	await wait(0.3)
 	norb.pose = "stand"
 	loose()
+	if want != "" and await Aim.got(story, want): return
 	if them:
 		G.looked["shot_" + them.who] = true
 		bark(Fresh.of(["Got you. For the file.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, noted.", "Look natural. ...No. More natural than that."]))
@@ -2062,4 +2078,4 @@ func photo() -> void:
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
 		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my thumb.", "That's a good one. That's evidence.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was mine."]))
-		story.photographed(hit)
+		await story.photographed(hit)
