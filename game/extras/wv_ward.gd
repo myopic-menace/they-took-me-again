@@ -80,7 +80,7 @@ static func use(s: Story, id: String) -> bool:
 				["Nurse Ginny", "Here. It's the badge from when I started. It says \"TRAINEE\". You're the first one I've had."], ["Norb", "It's got a PIN on it. I'll carry it."]])
 			G.fizz = minf(1.0, G.fizz + 0.15)
 		_: await g.talk([Fresh.of([["Nurse Ginny", "Shoes off, feet up, and nobody died. That's a good ten minutes."], ["Nurse Ginny", "The doctor asked who's on the desk. I said \"a specialist\"."], ["Nurse Ginny", "Your mother brought a pie for the front desk. She wouldn't say which one of us."]])])
-	Purse.earn(g, 4 if n <= 3 else 2, "Ten minutes on the front desk.")
+	Purse.earn(g, g.fair_wage(4 if n <= 3 else 2, n <= 3), "Ten minutes on the front desk.")
 	G.save()
 	return true
 

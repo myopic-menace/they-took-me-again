@@ -40,6 +40,10 @@ func _ready() -> void:
 			if box.end.y < 4.5 or p._parts.keys().all(func(q: String) -> bool: return not t.node in p._parts[q][0] or p.houses.has(q)): continue
 			bad += 1
 			print("CUT DOWN %s %s (%s): put its kind in Place.SIGHTS" % [k, id, t.name])
+		for id: String in p.houses:
+			if not p._roofed(id, p.houses[id].rect).is_empty(): continue
+			bad += 1
+			print("NO ROOF on %s in %s" % [id, k])
 		var whose := {}
 		for id: String in p._parts:
 			for q: Node in p._parts[id][0]: whose[q] = id

@@ -31,7 +31,7 @@ static func use(s: Story, id: String) -> bool:
 	await g.play(m)
 	if m.quit: return true
 	box()["done"] = n + 1
-	Purse.earn(g, 3 if n < 3 else 2, "Irma pays a dollar a pair." if n < 3 else "For the socks.")
+	Purse.earn(g, g.fair_wage(3 if n < 3 else 2, n < 3), "Irma pays a dollar a pair." if n < 3 else "For the socks.")
 	match n:
 		0: await g.talk([["Irma", "Well, look at that. The argyles have been up there since Easter."], ["Norb", "They were four inches apart."], ["Irma", "Sometimes that's all it is, honey."]])
 		1: await g.talk([["Norb", "Who brings them in?"], ["Irma", "Everybody. They find one in a sleeve and they can't throw it out. So it comes to me, on a pin."], ["Norb", "And they come back for the pair?"], ["Irma", "They come back and look. They say they need change for the dryer."]])

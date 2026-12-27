@@ -67,7 +67,7 @@ func _ready() -> void:
 		if Tips.pool(g.story).any(func(q: Array) -> bool: return int(Tips.FAR.get(q[0], 0)) > ch):
 			bad += 1
 			print("FAIL: too far for chapter ", ch)
-	for k: Array in [["loaf", 0, 0], ["mayor", 10, 16], ["bi_job", 24, 30]]: # and what the walk's worth
+	for k: Array in [["loaf", 0, 0], ["mayor", 10, 16], ["bi_job", 7, 14]]: # and what the walk's worth
 		var c := Cases.find(k[0])
 		var n := Purse.fare(g, c.stops + [c])
 		print("FARE %s $%d" % [k[0], n])

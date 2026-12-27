@@ -180,7 +180,7 @@ func _next_turn(n: String) -> void:
 
 ## Somebody's playing something of their own, this near (1.0 is right here): the tune makes way for it, for so many seconds.
 func aside(near: float, seconds := 1.5) -> void:
-	_aside = clampf(near, 0.0, 1.0)
+	_aside = clampf(near, 0.0, 1.0) if Settings.sound > 0.0 else 0.0 # he can't hear it, so it needn't make way
 	_aside_t = seconds
 
 
@@ -256,6 +256,7 @@ func _process(dt: float) -> void:
 	if _air_old.playing:
 		_air_old.volume_db = move_toward(_air_old.volume_db, -60.0, dt * 36.0)
 		if _air_old.volume_db < -57.0: _air_old.stop()
+	_hiss.stream_paused = get_tree().paused
 	if _hiss.playing:
 		_hiss.volume_db = lerpf(_hiss.volume_db, _db(maxf(_hiss_to, 0.001) * Settings.sound) - 14.0, minf(1.0, dt * 9.0))
 		if _hiss_to <= 0.0:

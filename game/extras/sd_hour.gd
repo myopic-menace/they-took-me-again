@@ -232,7 +232,7 @@ static func _hand_up(s: Story) -> void:
 	g.cam(Vector3(335.6, 0.4, 216.0), 6.5)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.6)
-	await g.talk([["Norb", "Everybody else can go. Class DISMISSED. I've waited twenty two years to say that."], ["Norb", "And I'm going home."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "...For how long?"], [MISS, "It's an hour. It's in the book."]])
+	await g.talk([["Norb", "Everybody else can go. Class dismissed. I've waited twenty two years to say that."], ["Norb", "And I'm going home."], [MISS, "Somebody's got to watch me, Norbert."], ["Norb", "...For how long?"], [MISS, "It's an hour. It's in the book."]])
 	await g.ui.fade(1.0, 0.5)
 	await g.wait(0.5)
 	g.ui.fade(0.0, 0.5)

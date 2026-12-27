@@ -13,10 +13,10 @@ const HOUSES := {
 	"sv_": "airoffice", "sv_fu": "airbooks", "sv_tt": "airshop", "cv_": "airhall", "cv_hosp": "airoffice", "cv_old": "airhome", "ld_church": "airhall", "ld_lodge": "airbooks",
 	"up_": "airshop", "up_bijou": "airhall", "up_bank": "airoffice", "up_fire": "airhall", "oodle": "aircold", "nd": "airbooks",
 	# further off
-	"barn": "airbarn", "king": "airshop", "queen": "airshop", "inn": "airhome", "falls": "airshop", "golf": "airshop", "booth": "airroom", "moonshop": "airshop", "lost": "airshop", "hut": "airroom",
+	"barn": "airbarn", "king": "airshop", "queen": "airshop", "inn": "airhome", "falls": "airshop", "golf": "airshop", "booth": "airroom", "moonshop": "airshop", "fk": "airroom", "lost": "airshop", "hut": "airroom",
 	"mall": "airhall", "wpud": "airoffice", "mess": "airhall", "cabin": "airbarn", "under": "aircave", "eat": "airfair", "butter": "aircold", "spook": "airbarn", "school": "airhall", "plant": "airworks",
 	"noir": "airbooks", "terminal": "airhall", "tavern": "airfood", "dungeon": "aircave", "museum": "airhall", "dmv": "airoffice", "show": "airhome", "court": "airhall", "bunker": "airoffice", "con": "airhall", "hall": "airhall",
-	"alley": "airlanes", "cx": "airbooks", "rink": "airhall", "stacks": "airbooks", "bod": "airhall", "shop": "aircold", "ex": "airbooks", "tr": "airbooks", "stor": "airhall", "cave": "aircave", "meet": "airoffice",
+	"alley": "airlanes", "cx": "airbooks", "of": "airbooks", "rink": "airhall", "stacks": "airbooks", "bod": "airhall", "shop": "aircold", "ex": "airbooks", "tr": "airbooks", "stor": "airhall", "cave": "aircave", "meet": "airoffice",
 	"lk": "airbooks", "mn": "airshop", "ca": "airbooks", "tt_room": "airhome", "sp": "airboiler", "mi": "aircave", "ey": "airworks", "dr": "airbooks", "base": "airboiler", "zbase": "airship", "makeup": "airroom", "props": "airshop", "edit": "airroom", "rex": "airhome",
 	"pet": "airhome", "cop": "airhome", "qui": "airbooks", "sev": "airhome", "led": "airhome", "jog": "airhome", "kid": "airhome",
 }
@@ -40,7 +40,7 @@ const SOON := 2.5 # seconds in another part of town before it sounds like it
 ## Small games that aren't set where he's standing, by file and class: "handson.Bag". Any other sounds like the room he's in, or like out of
 ## doors if that's what's drawn behind it. "out", "town" and "woods" go by the hour and by the time of year.
 const GAMES := {
-	"out": "bigdays.Death bigdays.Joust everybody_games.Beds everybody_games.Learner firstgames.Envelopes firstgames.Herd firstgames.Shot flock.Press give_it_back.Harp hold_this.Hold homemade.Pull mini2.Mow neighbors_don.Chair neighbors_hose.Sunny odd_more.Mow ohio.Commute one_over.Movers onemore.Ten quarters.Lawn sd_acre.Backs sd_career.Hands sd_ducks.Strings sd_four.Kick sd_inch.Toss sd_inch.Heels sd_inch.Measure sd_paper.Behind sd_radio.Quiet sd_stand.Moving stand.Rush standin_games.Cross standin_games.Round suggest.Wish swapmeet_games.Walk swapmeet_games.Dig the_bump.Bump the_plot.Right zibs.Footage",
+	"out": "bigdays.Death bigdays.Joust everybody_games.Beds everybody_games.Learner firstgames.Envelopes firstgames.Herd firstgames.Shot flock.Press give_it_back.Harp hold_this.Hold homemade.Pull mini2.Mow neighbors_don.Chair neighbors_hose.Sunny odd_more.Mow ohio.Commute one_over.Movers onemore.Ten quarters.Lawn sd_acre.Backs sd_career.Hands sd_ducks.Strings sd_four.Kick sd_inch.Toss sd_inch.Heels sd_inch.Measure sd_paper.Behind sd_radio.Quiet sd_stand.Moving sd_nine14.Switches snowfight.Fight stand.Rush standin_games.Cross standin_games.Round suggest.Wish swapmeet_games.Walk swapmeet_games.Dig the_bump.Bump the_plot.Right zibs.Footage",
 	"town": "dayoff_games.Line mlady.Tip spy_games.Tail the_line.Shuffle the_steady.Stare tuesday.Called tuesday.Catch",
 	"woods": "camp.Cups camp.Marsh camp.Row camp.Tip cover_games.Key dayoff_games.Clouds lake_says.Jinx lake_says.Shouts lake_says.Swan wv_kayak.River",
 	"airfair": "fair.Eat fair.Race fair.Toss fairgames.Loop fairgames.Scream fairgames.Stroll",

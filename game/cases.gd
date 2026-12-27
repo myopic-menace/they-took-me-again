@@ -394,7 +394,7 @@ const TOWN := [
 
 	{"id": "carton", "from": 7, "needs": ["diploma"], "title": "The Boy On The Milk", "lead": "There's a boy on the milk cartons at the high school. MISSING. He's got a hat that's too big. ...He's got MY NAME. How long have I been missing? And has anybody told Mom?",
 		"stops": [
-			{"at": "n_milk", "place": "school", "hint": "The milk, in the cafeteria at Pudding Falls High. Look at him. LOOK at him.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT.\" There's no picture. There's just a gray square, with a hat drawn on it."], ["Norb", "And a phone number. Five five five, oh one four seven. That's the Gulp 'n' Go."]]},
+			{"at": "n_milk", "place": "school", "hint": "The milk, in the cafeteria at Pudding Falls High. Look at him. LOOK at him.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT.\" There's no picture. There's just a gray square, with a hat drawn on it."], ["Norb", "And a phone number. Five five five, oh one one nine. That's the Gulp 'n' Go."]]},
 			{"at": "@Dot", "hint": "The number's for the Gulp 'n' Go. Ask Dot how long she's been looking for me.", "talk": [["Norb", "I'm here, Dot. You can stop looking. I've been found."], ["Dot", "That's nice, hon. Who lost you?"], ["Norb", "You did! You put me on the MILK!"], ["Dot", "...Oh! I was on the yearbook committee. We ran a notice. Gus did the printing, at the dairy."]]},
 			{"at": "@Gus", "place": "farm", "hint": "Gus printed the cartons. Ask him what it was SUPPOSED to say.", "talk": [["Norb", "You put me on eleven thousand cartons, Gus."], ["Gus", "Nope. Didn't have your face. That was the trouble."], ["Gus", "It was a long notice. Short carton. It goes around the back."]]}],
 		"at": "n_milk", "place": "school", "hint": "Short carton. It goes around the back. Turn it over.", "talk": [["Norb", "\"MISSING. NORBERT PLUNKETT...\" Okay. Around the back. Slowly."]],
@@ -581,7 +581,7 @@ const TOWN := [
 		"stops": [
 			{"at": "gnome0", "place": "pudding", "hint": "Next door. The gnomes. One of them's got a note on him.", "talk": [["Norb", "\"BETTER.\" And there's a stamp. \"L.P.H.O.A.\" And a fine. For four dollars. For moss."], ["Norb", "And he's got dirt on him. On the bottom. Somebody moved this gnome from underneath."]]},
 			{"at": "undergnome", "place": "under", "hint": "Down the hatch. There's a street under the street. Look for gnomes.", "talk": [["Norb", "It's a lawn. It's a plastic lawn, with a gnome on it. And he's looking straight up."], ["Norb", "There's a whole other MAPLE STREET. With rules."]]},
-			{"at": "lawnmap", "place": "under", "hint": "\"Homeowners Association.\" Go in. Wipe your feet.", "talk": [["Norb", "It's every garden in town, from below. There's Mrs. Hendershot's. \"PRESSURE WASHER. SUNDAYS. 6 AM. MONSTER.\""], ["Norb", "And there's ours. \"MOSS. AGAIN. ALSO A HOT TUB OF SOME KIND?\" That's just where I SPILLED something."]]}],
+			{"at": "lawnmap", "place": "under", "hint": "\"Homeowners Association.\" Go in. Wipe your feet.", "talk": [["Norb", "It's every garden in town, from below. There's Mrs. Hendershot's. \"PRESSURE WASHER. SUNDAYS. 6 AM. MONSTER.\""], ["Norb", "And there's ours. \"MOSS. AGAIN. ALSO A HOT TUB OF SOME KIND? ALSO, DANGLING.\" That's just where I SPILLED something."]]}],
 		"at": "@Marjorie", "place": "under", "hint": "Talk to the lady with the stamps.", "talk": [["Marjorie", "Plunkett. Number three hundred. You've got a FILE, young man."], ["Norb", "I've got a file on you."]],
 		"q": ["\"You're going to INVADE. Lawn by LAWN.\"", "\"You're after our GNOMES.\"", "\"You just want us to trim our roots.\""], "right": 2,
 		"wrong": ["Up there? With that sky? It's not up to code.", "We've got gnomes, dear. OURS are level.", ""],
@@ -627,7 +627,7 @@ const TOWN := [
 		"q": ["\"You decide who's PRESIDENT.\"", "\"You control the WEATHER. All of it.\"", "\"Nothing. You just come out here to sit.\""], "right": 2,
 		"wrong": ["We tried to decide on a dip once. It took four years.", "If we did that, Len's knee would be better.", ""],
 		"after": [["The Grand Brim", "Since 1911. A hundred years of men who said they were going out for a bit, and went and sat down."], ["Norb", "And the robes?"], ["The Grand Brim", "If you tell your wife you're going to go and sit in the woods, she's got questions. If you tell her it's a CULT, she says have a nice time."],
-			["Norb", "...Hang on. I know that voice. You're MISTER Hendershot. Mrs. Hendershot told me you were dead."], ["The Grand Brim", "She tells everybody that. It keeps the salesmen off."], ["Norb", "Can I join?"], ["The Grand Brim", "Is there going to be talking?"], ["Norb", "I've got SO much to say."], ["The Grand Brim", "We know, son. We took a vote. You can be a member by mail."]],
+			["Norb", "...Hang on. I know that voice. You're MISTER Hendershot. I thought you were dead."], ["The Grand Brim", "That was Harold. He was the first. Ida lets people think it's me. It keeps the salesmen off."], ["Norb", "Can I join?"], ["The Grand Brim", "Is there going to be talking?"], ["Norb", "I've got SO much to say."], ["The Grand Brim", "We know, son. We took a vote. You can be a member by mail."]],
 		"truth": "The most secret society in Ohio is nineteen husbands, in hats, taking the weight off. I'm an honorary member. By mail.", "gift": "brimrobe", "end": "It's in the minutes. \"MOTION: THAT NOBODY EVER TELLS IDA ABOUT THE WOODS. WITHDRAWN. IDA SEWED THE ROBES.\""},
 
 	{"id": "todd", "from": 7, "title": "The Counselor Who Vanished", "lead": "July 1986. Camp Soggy Bottom. A counselor walks into the woods, laughing. He's never seen again. They shut the camp. They kept the sign.",
@@ -661,7 +661,7 @@ const TOWN := [
 			{"at": "idalog", "hint": "It's next door. Look at the log on Mrs. Hendershot's desk.", "talk": [["Norb", "Every night at nine. Same entry. Forty six years of it. \"9:00 PM. Waved.\""], ["Norb", "She was never watching me. My house was just... underneath."]]}],
 		"at": "@Mrs. Hendershot", "hint": "Give Mrs. Hendershot her mail.", "talk": [["Norb", "Ida. I've got some mail for you. It's a bit late."], ["Mrs. Hendershot", "How late?"], ["Norb", "...Forty six years."]],
 		"q": ["\"You've been waving at the Moon.\"", "\"You've been signaling the RUSSIANS.\"", "\"You owe the postage.\""], "right": 0,
-		"wrong": ["", "I'm ninety four, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
+		"wrong": ["", "I'm eighty one, Norbert. I'm signaling for a sandwich.", "I'll owe it, then. Give it here."],
 		"after": [["Mrs. Hendershot", "\"Running late.\""], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "He was late for his own birth."], ["Norb", "He's got a good job. He's in customer service."], ["Mrs. Hendershot", "Is he eating?"], ["Norb", "There's a cheese counter."],
 			["Mrs. Hendershot", "{clock}. Norbert Plunkett did something kind. ...I'm putting that one in pen."]],
 		"truth": "Mrs. Hendershot isn't nosy. She's been looking up. She just had to look past me to do it.", "end": "The next page of her log's already filled in. \"TUESDAY, 8 PM. WEAR THE HAT. DON'T CRY. N.P.\""},
@@ -814,7 +814,7 @@ const TOWN := [
 	{"id": "sniper", "from": 3, "gift": "stratoliner", "title": "The Hat Sniper", "lead": "Every hat I've ever bid on. Every single one. Somebody beats me. By one dollar. At the last second. It isn't luck. It's a campaign.",
 		"stops": [
 			{"at": "pc", "place": "basement", "hint": "There's a hat on BidBarn right now. A big one. Sit down at the computer, and WIN it.", "talk": [["Norb", "Stratoliner. 1958. One owner. One head. This is it. This is the one they'll bury me in."]], "mini": "snipe", "then": [["Norb", "\"SOLD. TO LUCKYDUCK_61.\" ...I had it. I HAD it. By a dollar."], ["Norb", "Who ARE you, LuckyDuck? And how many heads have you got?"]]},
-			{"at": "@Kiran", "hint": "Somebody who knows computers could trace the bid. Kiran, at Circuit Barn. He KIND of knows computers.", "talk": [["Norb", "I need you to trace a duck."], ["Kiran", "Okay. So it's a username. And it's on dial-up. And the phone line's... huh."], ["Norb", "Huh what?"], ["Kiran", "Dude. The bids are coming from inside your house."], ["Norb", "I'm bidding against myself? In my sleep?"], ["Kiran", "Is there, like... anybody ELSE in your house?"], ["Norb", "No. Just me and Mom."]]},
+			{"at": "@Kiran", "hint": "Somebody who knows computers could trace the bid. Kiran, at Circuit Barn. He KIND of knows computers.", "talk": [["Norb", "I need you to trace a duck."], ["Kiran", "Okay. So it's a username. And it's on dial-up. And the phone line's... huh."], ["Norb", "Huh what?"], ["Kiran", "Dude. The bids are coming from inside your house."], ["Norb", "I'm bidding against myself? In my sleep?"], ["Kiran", "Is there, like... anybody ELSE in your house?"], ["Norb", "No. Just me and Mom.", "not dad"], ["Norb", "Just me, Mom and Dad. And Dad's been gone for most of the bids. He's got an alibi.", "dad"]]},
 			{"at": "momdresser", "hint": "It's somebody in the house. Check upstairs. Start with Mom's room, to rule her out.", "talk": [["Norb", "Jewelry. Coupons. A receipt. A receipt. A receipt. \"BIDBARN. SOLD TO...\""], ["Norb", "There's a list. In her handwriting. \"Hats he's nearly bought.\" It's got PRICES on it."], ["Norb", "Somebody's planted this in my mother's room. That's low."]]}],
 		"at": "@Mom", "hint": "Warn Mom that she's being framed.", "talk": [["Norb", "Mother. Don't panic. Somebody's been using your dresser."], ["Mom", "Have they, hon?"], ["Norb", "A sniper. A hat sniper. They call themselves LuckyDuck."], ["Mom", "...Quack."]],
 		"q": ["\"They've got to you TOO?\"", "\"You've been buying my hats?\"", "\"Who taught you to quack?\""], "right": 1,
@@ -958,7 +958,24 @@ static func next(id: String) -> Dictionary:
 	var n := int(G.cases.get(id, 0))
 	if c.is_empty() or n < 0 or not is_open(id):
 		return {}
-	return c.stops[n] if n < c.stops.size() else c
+	return _said_so(c.stops[n] if n < c.stops.size() else c)
+
+
+## Where the next thing to do hangs on something he chose: "hints" is {when (on_the_day.gd): what it says then}.
+## Somebody in a store is only there when he's close by and it's open: till then it's "door" he's after.
+static func _said_so(s: Dictionary) -> Dictionary:
+	if s.has("door") and Game.me != null and Game.me.place != null and Game.me.place.things.has(s.door) and not Game.me.place.things.has(s.at): return s.merged({"at": s.door}, true)
+	if not s.has("hints"): return s
+	for k: String in s.hints: if OnTheDay.fits(k): return s.merged({"hint": s.hints[k]}, true)
+	return s
+
+
+## Whether it's been long enough since another case was closed: "rest" is [which, how many cases since]. An hour and a half of play
+## does as well, for when there aren't that many left. In a save from before this was kept, it was closed long ago.
+static func rested(q: Array) -> bool:
+	if int(G.cases.get(q[0], 0)) >= 0 or Plus.changed(q[0]): return false
+	var had: Array = Extras.box("pace").get("shut_at", {}).get(q[0], [0, -INF])
+	return closed() - int(had[0]) >= int(q[1]) or G.seconds - float(had[1]) >= 5400.0
 
 
 ## How many of a case's clues he's got, and how many there are. Nothing for the ones that aren't kept that way.
@@ -1000,10 +1017,12 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
+	if c.has("client") and not Clients.known(id): return false # nobody's knocked yet
 	if int(G.cases.get(id, 0)) > 0: return true # he's on it already, in a save from when it turned up sooner
 	if c.has("thread") and not Wall.tied(id): return false # it's three photos on the wall, till he sees what they've got in common
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
+	if c.has("rest") and int(G.cases.get(id, 0)) == 0 and not rested(c.rest): return false
 	return reached(c)
 
 
@@ -1074,6 +1093,7 @@ class Files extends Mini:
 		for k: String in rows:
 			if not _shut(k) and k in rows and Game.me.story.case_wait(k) == "" and not Otherwise.lost(Game.me): by[k] = Atlas.word(k)
 		at_ = maxi(0, rows.find(Track.now()))
+		pins = Game.me.story.pinned()
 
 	func auto() -> void:
 		end()
@@ -1083,6 +1103,7 @@ class Files extends Mini:
 	var tall := 0.0
 	var shown_ := -1
 
+	var pins: Array = [] # Story.pinned()
 	var ids_: Array = [] # nothing opens or shuts while he's reading
 
 	func ids() -> Array:
@@ -1257,6 +1278,9 @@ class Files extends Mini:
 			if begun: _right(r.position + Vector2(r.size.x - 30, 29 if where != "" else 23), "%d of %d" % [got.x, got.y], 15 if where != "" else 19, Color("6a3a20"))
 			if not shut and Track.where(id) == Game.me.place.key: # the next bit's in this very place
 				draw_colored_polygon(PackedVector2Array([r.position + Vector2(2, 9), r.position + Vector2(9, 16), r.position + Vector2(2, 23)]), Color("2a7a4a"))
+			if id in pins:
+				draw_line(r.position + Vector2(4, 2), r.position + Vector2(-2, -4), Color("e8e8f0"), 2.0)
+				draw_circle(r.position + Vector2(-4, -6), 5, Color("d8322a"))
 			if Track.now() == id:
 				draw_circle(r.position + Vector2(r.size.x - 17, 16), 8, Color("d8322a"))
 		if l.any(func(k: String) -> bool: return not _shut(k) and Track.where(k) == Game.me.place.key):
@@ -1288,6 +1312,9 @@ class Files extends Mini:
 				text(page.position + Vector2(428 - Kit.bold.get_string_size(see, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x, 397), see, 20, Color("f4efdc"), Kit.bold)
 		if tall > sheet.size.y + 4.0:
 			draw_rect(Rect2(page.end.x - 6, page.position.y + 6 + scroll / tall * sheet.size.y, 4, sheet.size.y * sheet.size.y / tall), Color("a83028", 0.6))
+			if scroll < tall - sheet.size.y - 4.0:
+				var on_ := "%s: read on" % Controls.key("farther")
+				text(Vector2(page.end.x - Kit.ui.get_string_size(on_, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x, page.end.y + 27), on_, 18, UI.DIM)
 
 	func _right(at: Vector2, s: String, px: int, c: Color) -> void:
 		draw_string(Kit.bold, at - Vector2(Kit.bold.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
@@ -1348,6 +1375,7 @@ class Files extends Mini:
 			y = Badges.draw(sheet, id, y)
 			Filing.stamp(sheet, Vector2(190, 82 - scroll), "CLOSED", 28, Color(red).lightened(0.15), -0.1)
 		else:
+			if id in pins: y = _para(y, Kit.bold, "Red pin: there's a loose end in this one, for The Board.", 19, red) + 8
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)
 			y = _where_is(y, id) + 12

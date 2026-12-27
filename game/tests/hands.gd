@@ -195,6 +195,9 @@ func _form() -> void:
 	g._form()
 	await frames(4)
 	await press(JOY_BUTTON_B)
+	await frames(20)
+	check(page() is Traits.Form, "B asks before the form's gone")
+	await press(JOY_BUTTON_B)
 	await frames(80)
 	check(not page() is Traits.Form and G.traits.is_empty(), "B leaves the form blank")
 	g._form()
@@ -525,7 +528,7 @@ func fees() -> void:
 	for c: Dictionary in Cases.LIST:
 		var n := Purse.fee(g, c, false)
 		if n < Purse.CASE or n > 40: check(false, "%s pays $%d" % [c.id, n])
-	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Purse.FIRST, "a quick one near home pays the least")
+	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Clean.QUICK, "a quick one near home pays the least")
 	Extras.box("purse").clear()
 	G.cases = {"pie": -1}
 	check(Purse.late() == 0 and Purse.late() == 0, "a new game isn't owed anything")
@@ -796,6 +799,7 @@ func bound() -> void:
 	await frames(4)
 	check(page() == null, "and then A folds it")
 	await drawn()
+	await clicks()
 	await addresses()
 
 
@@ -828,6 +832,28 @@ func drawn() -> void:
 	Track.pick(Track.STORY)
 
 
+## A click goes on to the next line wherever it lands, on the words themselves too.
+func clicks() -> void:
+	var at := {"n": 0}
+	(func() -> void:
+		await g.talk([["Norb", "One."], ["Norb", "Two."]])
+		at.n = 1).call()
+	await frames(30)
+	for i in 6:
+		if at.n: break
+		var where := g.ui.talk.get_global_rect().get_center()
+		for down: bool in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.position = where
+			e.global_position = where
+			e.pressed = down
+			get_viewport().push_input(e)
+		await frames(20)
+	check(at.n == 1, "clicking on what he's saying goes on to the next line")
+	if not at.n: g.ui.advanced.emit()
+
+
 ## With no arrow, every case in town is somewhere he can say in words, and find by a name on his map.
 func addresses() -> void:
 	var on := Streets.notes().map(func(n: Array) -> String: return n[2]) + Atlas.NOTES.pudding.map(func(n: Array) -> String: return n[2])
@@ -844,6 +870,7 @@ func addresses() -> void:
 			if a == null: continue
 			var who: Person = g.place.folk.get(id.substr(1)) if id.begins_with("@") else null
 			if who and who.has_meta("home"): a = who.get_meta("home")[0] # out for a walk, till somebody wants them
+			for t: Array in Clients.SPOTS: if t[0] == c.id and "@" + str(t[2]) == id: a = t[3] # always walking, but he waits there for this
 			var said := Atlas.address(g.place, a)
 			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another

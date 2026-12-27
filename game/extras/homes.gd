@@ -143,7 +143,7 @@ static func people(p: Place) -> void:
 	HmSits.set_out(p)
 	if HmReports.due(): Game.me.ui.toast("There's a report at Number 7", "It's in the log. I'm in there more than the weather.", UI.AMBER)
 	if at("done_kid") == 0:
-		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35)})
+		var mom := Game.me.guard("Some Kid's Mom", "Some Kid's Mom", [Vector3(41.6, 0, 31.8), Vector3(45.6, 0, 32.6), Vector3(48.2, 0, 30.4), Vector3(48.4, 0, 33.0), Vector3(45.4, 0, 30.6), Vector3(41.6, 0, 27.6)], {"reach": by(3.6, 4.6), "speed": by(1.0, 1.35), "deaf": true}) # she's vacuuming
 		mom.add_child(Kit.prop("hm_vac", {}))
 
 
@@ -299,6 +299,10 @@ static func caught(s: Story) -> bool:
 		"Dewey": await say(s, [["Dewey", "RUNNING! RUNNING! IN THE HOUSE!"], ["Norb", "I'm GOING! I'm walking! Look! WALKING!"], ["Dewey", "FINE! TEN CENTS!"]] if n == 0 else [["Dewey", "TWENTY CENTS!"], ["Norb", "It's going up?"]])
 		"Duchess": await say(s, [[null, "ding"], ["Norb", "Something's got my robe."], ["Norb", "Something's got my robe, and it's pulling, and there's NOTHING THERE!"], [null, "squeak"], ["Norb", "All right! All RIGHT! Good girl! I'm LEAVING!"]] if n == 0 else [[null, "ding"], ["Norb", "I know. I know. I need something to give you. ...There's a jar in the kitchen."]])
 		"Some Kid's Mom": await say(s, [["Some Kid's Mom", "HEY! SHOES!"], ["Norb", "They're SANDALS!"], ["Some Kid's Mom", "ON MY CARPET? OUT!"]] if n == 0 else [["Some Kid's Mom", "You again. Is this about the drip?"], ["Norb", "It's always been about the drip, ma'am."], ["Some Kid's Mom", "OUT."]])
+	if MomRide.third(k):
+		await MomRide.fetch(s, "He was in somebody's house, Barb. It's the third time today.")
+		g.loose()
+		return true
 	await g.go("hm_court", k, 0.0)
 	Sound.play("slam")
 	await g.ui.fade(0.0, 0.4)

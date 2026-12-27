@@ -56,12 +56,12 @@ void fragment() {
 		float lie = smoothstep(0.42, 0.62, up + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		if (kind == 7) { // roads get driven on
 			float rut = smoothstep(0.18, 0.4, abs(fract(over * 0.5 + 0.25) - 0.5));
-			lie *= 0.10 + 0.50 * rut * (0.6 + 0.4 * hash(floor(world_at.xz * 1.5)));
+			lie *= mix(0.10 + 0.50 * rut * (0.6 + 0.4 * hash(floor(world_at.xz * 1.5))), 0.72 + 0.28 * rut, max(snow - 1.0, 0.0));
 		}
-		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= trodden() * 0.55; // so that he can see where the paths go
+		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= mix(trodden() * 0.55, 0.62 + 0.3 * trodden(), max(snow - 1.0, 0.0)); // so that he can see where the paths go
 		vec3 white = mix(vec3(0.62, 0.70, 0.86), vec3(0.41, 0.48, 0.60), turf.w) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
 		if (kind == 6) white *= 1.12; // nobody's been on the lawn
-		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * snow) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
+		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * min(snow, 1.0)) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, kind);
 	float seen = sight(at);
@@ -74,7 +74,13 @@ void fragment() {
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
-	EMISSION = c * UV2.y * seen + flash.rgb * flash.a * 0.35;
+	float lit = UV2.y;
+	if (mains < 1.0 && world_at.y < 500.0) lit *= mix(candle > 1.5 ? 1.0 : candle * (0.86 + 0.14 * sin(TIME * (5.0 + own * 4.0) + own * 40.0)), 1.0, mains);
+	if (mains < 1.0 && world_at.y < 500.0 && UV2.y > 0.3) { // a bulb that's off is only glass, and a candle's redder than a lamp
+		ALBEDO *= mix(candle > 1.5 ? 1.0 : 0.22, 1.0, mains);
+		if (candle < 1.5) c = mix(c, c * vec3(1.15, 0.62, 0.28), candle * (1.0 - mains));
+	}
+	EMISSION = c * lit * seen + flash.rgb * flash.a * 0.35;
 	if (mist > 0.01 && world_at.y < 500.0) {
 		float thick = fogged();
 		ALBEDO *= 1.0 - thick;

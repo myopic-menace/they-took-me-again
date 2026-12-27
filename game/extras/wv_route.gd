@@ -65,7 +65,7 @@ static func use(s: Story, id: String) -> bool:
 			Purse.earn(g, 9, "Fares that rolled under the seat.")
 			return true
 		_: await g.talk([Fresh.of([["Virgil, on the radio", "On time. That'll do, driver."], ["Virgil, on the radio", "The harp lady says you're smoother than I was. She isn't real today, but she'd say it."], ["Virgil, on the radio", "Same time tomorrow? It's always the same time."]])])
-	Purse.earn(g, 3 if run < 2 else 2, "Driver's pay, for Route 9.")
+	Purse.earn(g, g.fair_wage(3 if run < 2 else 2, run < 2), "Driver's pay, for Route 9.")
 	G.save()
 	return true
 

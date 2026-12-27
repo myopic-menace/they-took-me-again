@@ -256,11 +256,12 @@ static func buy(s: Story, thing: String) -> void:
 	var g := s.g
 	var id: String = SOLD_AT[thing]
 	var q := Lair.find(thing)
+	var cost := Loyal.off(id, PRICES[thing])
 	if Lair.has(thing):
 		g.bark("I've got mine. It's at home, being LOOKED at.")
 		return
-	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, PRICES[thing], Purse.cash()]], ["Buy it: $%d%s" % [PRICES[thing], Purse.short(PRICES[thing])]], "(Keep looking at it)") < 0: return
-	if await short(s, id, PRICES[thing], q[1]): return
+	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, cost, Purse.cash()]], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Keep looking at it)") < 0: return
+	if await short(s, id, cost, q[1]): return
 	Lair.sub("own")[thing] = true
 	Sound.play("win")
 	g.ui.toast(q[1], "In the pile by the comics, in the basement.", Color("ffb070"))
@@ -286,6 +287,7 @@ static func work(s: Story, id: String, m: ShJob, after: Array) -> void:
 	box()[k] = G.seconds + REST
 	var well := 2 if out.good >= many else 1 if out.pay > 0 else 0
 	if out.pay > 0: Purse.earn(g, out.pay, "%s. %s" % [info(id).name, cheer % [out.good, many]])
+	if well > 0: Loyal.shift(id)
 	if well == 2: add("best_" + id)
 	await g.talk([[info(id).who, after[well]]])
 	G.save()

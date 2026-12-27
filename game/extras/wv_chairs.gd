@@ -3,7 +3,7 @@ extends RefCounted
 ## The first time he's near one of his lawn chairs (see stakeout.gd), he says what it's doing there. Once, and never over anything else.
 ## G.flags: so_told.
 
-const SAYS := "That's MY lawn chair. I leave them where there's somebody worth watching. I sit down, and I take notes."
+const SAYS := "That's MY lawn chair. I put one by everybody worth watching, back in 2009. I'd sit down, and I'd take notes."
 static var _wait := 0.0
 
 
@@ -12,6 +12,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _wait > 0.0: return
 	_wait = 0.4
 	if g.busy > 0 or g.norb == null or g.place == null or G.hero != "Norb" or not G.did("files") or not g.story.cases_open(): return
+	if Cases.closed() < 1 and not g.robot: return # on his first day out there's enough to look at
 	if G.did("so_told") or Stakeout.done() > 0 or not near(g): return
 	G.flags["so_told"] = true
 	g.bark(SAYS)

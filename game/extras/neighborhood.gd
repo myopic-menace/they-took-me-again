@@ -245,7 +245,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(1.0, 5.1, 0.2), v(1.0, 6.0, 0.2), 0.03, steel, 0, 0, 5).box(v(1.28, 5.82, 0.2), v(0.55, 0.32, 0.02), Color("d84a3a"))
 			m.bar(v(1.35, 3.7, 1.7), v(1.35, 3.0, 1.7), 0.035, Color("d8c89a"), 0, 0, 5) # the rope, rolled up out of reach
 			m.cyl(v(1.35, 2.75, 1.7), 0.2, 0.2, 0.26, Color("d8c89a"), 0, 0, 9)
-			m.bar(v(-1.9, 6.0, 0.6), v(-1.9, 1.0, 0.6), 0.02, Color("d8c89a"), 0, 0, 4).at(v(-1.9, 0.8, 0.6), v(90, 0, 0)).cyl(v(0, -0.1, 0), 0.4, 0.4, 0.2, Color("2a282c"), 0, 0, 14).at()
+			m.bar(v(-1.9, 6.0, 0.6), v(-1.9, 1.2, 0.6), 0.045, Color("d8c89a"), 0, 0, 5)
+			for i in 12: # a tire, so there's a hole in it
+				var a := i * TAU / 12.0
+				var b := (i + 1.15) * TAU / 12.0
+				m.bar(v(-1.9 + sin(a) * 0.36, 0.82 + cos(a) * 0.36, 0.6), v(-1.9 + sin(b) * 0.36, 0.82 + cos(b) * 0.36, 0.6), 0.11, Color("3a383e"), 0, 0, 6)
 		"nb_crown":
 			m.size = v(0, 0, 0)
 			var rng := RandomNumberGenerator.new()
