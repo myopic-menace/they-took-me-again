@@ -733,9 +733,16 @@ func bound() -> void:
 	check("back to" in f.does(far), "The Files say how to drop that")
 	f.choose()
 	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
-	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	var was: Dictionary = g.story.now
+	g.story.now = {"goal": "Something"}
+	check(f.does(far) in ["Tracking this one", "Tracking this one, as soon as I can"], "and that he's tracking it, with no other offer: " + f.does(far))
 	f.choose()
-	check(G.follow == "", "which stops")
+	check(G.follow == far, "and pressing again leaves it as it is")
+	g.story.now = {}
+	check("stop" in f.does(far) and Controls.key("use") in f.does(far), "with no story to go to, how to stop: " + f.does(far))
+	f.choose()
+	g.story.now = was
+	check(G.follow == "" and not G.did("track_story"), "which stops")
 	f.at_ = f.ids().find(near)
 	check(f.mappable(), "and the map button shows where one is")
 	f.free()
