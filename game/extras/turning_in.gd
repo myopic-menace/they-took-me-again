@@ -6,12 +6,12 @@ extends RefCounted
 
 ## {who: [home from, till, the case or side mission they're there for, if they are]}
 const HOME := {
-	"Welcome Basket Lady": [20.5, 8.0], "Census Man": [19.0, 8.5], "Biscuit Street Emmett": [22.5, 6.5], "Custard Street Pam": [22.0, 7.0],
-	"Mrs. Pruitt": [20.0, 7.0], "Craig From School": [22.5, 8.0], "Jogging Janice": [21.5, 5.5], "The Paper Kid": [19.5, 5.5], "Man With A Leash": [23.0, 6.0],
-	"Lloyd": [20.5, 7.0],
-	"Tyler, in line": [21.5, 6.5, "line"], "Marlene, in line": [21.5, 6.5, "line"], "Otis, in line": [21.5, 6.5, "line"], "Monty, in line": [21.5, 6.5, "line"], "Lyle, in line": [21.5, 6.5, "line"],
-	"Some Kid, busy": [20.5, 7.5, "holdthis"], "Goldie": [22.0, 7.0, "roast"],
-	"Delmar Fitch": [22.0, 7.0, "sd_four"], "Clement Abernathy": [20.5, 7.5, "sd_stood"], "Hester Mott": [19.5, 7.0, "sd_noon"], "Hazel Grady": [19.5, 7.0, "sd_mine"], "Bea Lockhart": [20.0, 7.5, "sd_draw"], "Morris Teague": [6.0, 20.0, "sd_eyes"]}
+	"Welcome Basket Lady": [20.5, 8.0], "Census Man": [19.0, 8.5], "Biscuit Street Emmett": [20.5, 6.5], "Custard Street Pam": [20.0, 7.0],
+	"Mrs. Pruitt": [20.0, 7.0], "Craig From School": [21.0, 8.0], "Jogging Janice": [20.0, 5.5], "The Paper Kid": [19.5, 5.5], "Man With A Leash": [21.5, 6.0],
+	"Lloyd": [20.0, 7.0], "Man On The Pier": [21.0, 5.5], "Darlene": [20.5, 7.5],
+	"Tyler, in line": [20.5, 6.5, "line"], "Marlene, in line": [20.5, 6.5, "line"], "Otis, in line": [20.5, 6.5, "line"], "Monty, in line": [20.5, 6.5, "line"], "Lyle, in line": [20.5, 6.5, "line"],
+	"Some Kid, busy": [20.5, 7.5, "holdthis"], "Goldie": [21.0, 7.0, "roast"], "Brad, out of breath": [21.0, 7.0, "roast"], "Regular Steve, holding on": [21.0, 7.0, "holdthis"],
+	"Delmar Fitch": [20.5, 7.0, "sd_four"], "Clement Abernathy": [20.5, 7.5, "sd_stood"], "Hester Mott": [19.5, 7.0, "sd_noon"], "Hazel Grady": [19.5, 7.0, "sd_mine"], "Bea Lockhart": [20.0, 7.5, "sd_draw"], "Morris Teague": [6.0, 20.0, "sd_eyes"]}
 ## What he says when he comes by, and what's left is the thing they were standing at: {thing: [who, line]}
 const EMPTY := {
 	"ln_sign": ["Tyler, in line", "Everybody's gone home. That makes me first. ...First for what?"],

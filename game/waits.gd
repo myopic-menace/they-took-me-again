@@ -48,14 +48,15 @@ static func hold(s: Story, words: String, till: float) -> bool:
 		g.loose()
 		return true
 	await g.ui.fade(1.0, 0.6)
-	if till >= 0.0: g.set_hour(fposmod(till, 24.0), true)
+	if till >= 0.0: Hours.skip(g, fposmod(till, 24.0))
 	else:
 		Sound.play("rain", -10.0)
-		g.set_hour(fposmod(G.hour + 1.0, 24.0), true)
+		Hours.skip(g, fposmod(G.hour + 1.0, 24.0))
 		g.weather.soak()
 		await g.wait(1.2)
 	await g.wait(0.4)
 	Extras.people(g.place) # whoever's about at this hour
+	AfterHours.settle(g)
 	await g.ui.fade(0.0, 0.6)
 	g.loose()
 	return false

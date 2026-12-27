@@ -78,7 +78,7 @@ static func dream(p: Place) -> void:
 	add.call(4, "hatstand", 5.6, 1.6)
 	# the reunion
 	add.call(5, "bleachers", 9, 1.8, 0, {"w": 14.0})
-	add.call(5, "bigsign", 9, 3.6, 0, {"t": "WELCOME BACK, EVERYONE (AND NORBERT)", "w": 6.4, "h": 0.6, "y": 2.3, "px": 0.34, "c": "7a2a4a"}, u("dreambanner", "The banner", "\"WELCOME BACK, EVERYONE. (AND NORBERT.)\" They've put me in BRACKETS.", {"free": true, "reach": 1.8}))
+	add.call(5, "bigsign", 9, 3.6, 0, {"t": "WELCOME BACK, EVERYONE (AND NORBERT)", "w": 6.4, "h": 0.6, "y": 2.3, "px": 0.34, "c": "7a2a4a"}, u("dreambanner", "The banner", "\"WELCOME BACK, EVERYONE. (AND NORBERT.)\" They've put me in brackets.", {"free": true, "reach": 1.8}))
 	add.call(5, "pantspodium", 9, 5.4, 0, {}, u("dreampants", "My pants", "", {"reach": 2.0}))
 	for i in 6:
 		var q := Vector2([4.0, 6.0, 12.0, 14.0, 5.0, 13.2][i], [8.2, 9.8, 9.8, 8.2, 11.6, 11.8][i])

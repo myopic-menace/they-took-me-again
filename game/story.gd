@@ -615,7 +615,7 @@ func _bus() -> void:
 	right = -1
 	g.hush()
 	g.loose()
-	if i < stops.size():
+	if i < stops.size() and await AfterHours.ride(g, stops[i][0]):
 		await _travel(stops[i][0], stops[i][2])
 
 
@@ -1172,8 +1172,10 @@ func case_wait(k: String) -> String:
 ## What to do next about a case, in his words.
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
+	if why != "": return why
 	var n := Cases.next(k)
-	return why if why != "" else str(n.get("hint", "")) + Aim.note(n) + Waits.note(g, n)
+	var late := Waits.note(g, n)
+	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late, AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

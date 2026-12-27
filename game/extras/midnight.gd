@@ -39,7 +39,7 @@ const CASES := [
 ]
 ## Why they could go home, if only somebody said so: what gives it away, and what they need to hear.
 const WHY := {
-	"cold": ["You could be warm. At home", ["I can't feel my thumbs. I wasn't using them.", "Is it the wind, or is it me? I think I might be the wind.", "I wore my summer socks. It was summer at LUNCHTIME.", "I'm not shivering. I'm just agreeing with everybody.", "I've got a cup. There's nothing in it. I'm only holding it."]],
+	"cold": ["You could be warm. At home", ["I can't feel my thumbs. I wasn't using them.", "Is it the wind, or is it me? I think I might be the wind.", "I wore my summer socks. It was summer at lunchtime.", "I'm not shivering. I'm just agreeing with everybody.", "I've got a cup. There's nothing in it. I'm only holding it."]],
 	"hungry": ["There's a kitchen. With FOOD in it", ["I had a sandwich. At four. I think about it.", "Can you smell onions? There aren't any onions.", "I've read the back of my gum. Twice.", "That cloud looks like a potato. They ALL do.", "Somebody said \"roll up\" and I thought they meant a roll."]],
 	"bored": ["You don't HAVE to be here", ["I've counted the bricks. I'm doing them again, by color.", "I've named my fingers. That one's Phil.", "I don't know what it is. There was a line, so I got in it.", "I've been humming the same song since five. It's my microwave.", "What do YOU think about? Just in general?"]],
 	"worried": ["You could just go and CHECK", ["I've got a feeling about the iron. It's not a GOOD feeling.", "My cat can open doors. I've only just remembered.", "The sitter said she was fourteen. She said it like a question.", "I told my wife ten minutes. She's stopped texting.", "Does that alarm sound like a Burdick to you?"]]}

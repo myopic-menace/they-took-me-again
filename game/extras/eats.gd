@@ -102,8 +102,8 @@ static func place(key: String, p: Place) -> void:
 
 ## Some go on after midnight: [16, 26] is four in the afternoon till two in the morning.
 static func within(a: float, b: float) -> bool: return G.hour >= a and G.hour < b or G.hour + 24.0 < b
-## In the first chapters the story says what time it is, so nobody shuts on him.
-static func open(id: String) -> bool: return not Hours.whole() or within(info(id).hours[0], info(id).hours[1])
+## In some parts of the story the clock stands still, and nobody shuts on him by day (Hours.trading).
+static func open(id: String) -> bool: return Hours.trading(info(id).hours[0], info(id).hours[1])
 static func clock(h: float) -> String: return Shops.clock(fposmod(h, 24.0)) if fposmod(h, 24.0) > 0.0 else "midnight"
 
 

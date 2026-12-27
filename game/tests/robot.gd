@@ -356,8 +356,11 @@ func _sweep(share: String) -> void:
 						if g.story.case_at(id) != q[0]: bad["%s: answers to %s: %s" % [s.id, g.story.case_at(id), what]] = 1
 						WeeHours.settle(g) # whoever it is has come back in
 						Keys._look(g.story, g.place) # and he's on it, so whatever it's behind is open
+						var was := g.hour
+						_waits(id)
 						var way := g.place.path(from, g.place.things[id].at)
 						if way.is_empty() or (way[-1] - g.place.things[id].at).length() > g.place.things[id].reach + 0.8: bad["%s: can't walk to %s" % [s.id, what]] = 1
+						if g.hour != was: g.set_hour(was, true)
 					if had == null: G.cases.erase(q[0])
 					else: G.cases[q[0]] = had
 			print("SWEPT ", s.id, " ", by.keys(), " not from here: ", ways.keys())
@@ -369,6 +372,15 @@ func _sweep(share: String) -> void:
 		return
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## It's shut for the night: he waits at the door till it opens.
+func _waits(to: String) -> bool:
+	var shut := AfterHours.opens(AfterHours.behind(g.place, to))
+	if shut < 0.0: return false
+	Hours.skip(g, shut)
+	AfterHours.settle(g)
+	return true
 
 
 ## Wherever a bus or a road can take him in the middle of something, there must be a way back to it.
@@ -1319,6 +1331,7 @@ func _process(dt: float) -> void:
 		elif not g.place.spots.has(to) and not g.story._busy_enter: # still on the way there
 			fail("no such thing: %s in %s" % [to, G.place])
 		return
+	if _waits(to): return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
 		if (id == "lecture" and to == g.story.goal_id() and to == "@Brad") or g.story.now.get("hold", "") == to:

@@ -21,7 +21,7 @@ var here := false # he has been near enough for them to come out
 
 
 static func awake(q: Dictionary, hour: float) -> bool:
-	var day := hour > 7.0 and hour < 21.0
+	var day := hour > 7.0 and hour < 20.0
 	return day if q.get("day", false) else not day if q.get("night", false) else true
 
 

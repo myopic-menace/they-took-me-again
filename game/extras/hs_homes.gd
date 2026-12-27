@@ -139,7 +139,7 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 		n.position = mid
 		return n})
 	p.room(id, q.room, x0 + side, z0, w - side, d, Color(q.f[0]), q.f[1], Color(q.w[0]), q.w[1])
-	p.door(floori(door.x), z0 + d, 0, {"c": plan.dc})
+	p.door(floori(door.x), z0 + d, 0, {"c": plan.dc, "id": "hs_f_" + home, "name": "The front door"})
 	for s: Array in plan.win.slice(0, -1) if side else plan.win:
 		var n := maxi(1, roundi(s[1]))
 		p.window(roundi(mid.x + s[0] - n / 2.0), z0 + d, 0, n)

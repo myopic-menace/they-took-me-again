@@ -107,12 +107,10 @@ static func place(key: String, p: Place) -> void:
 
 # ================================================================ opening hours
 
-## In the first chapters the story says what time it is, so nobody shuts on him.
+## In some parts of the story the clock stands still, and nobody shuts on him by day (Hours.trading).
 static func open(id: String) -> bool:
 	if never(id): return false
-	if not Hours.whole(): return true
-	var h: Array = info(id).hours
-	return G.hour >= float(h[0]) and G.hour < float(h[1])
+	return Hours.trading(info(id).hours[0], info(id).hours[1])
 
 
 static func _within(p: Place, id: String, at: Vector3) -> bool:

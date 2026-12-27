@@ -850,7 +850,7 @@ const TOWN := [
 	{"id": "gasman", "from": 3, "title": "Who Is GasMan_Dale?", "lead": "\"Swamp gas.\" \"Nice gnomes.\" \"Swamp mint.\" GasMan_Dale's answered every post I've ever made. For eleven years. Who's he WORKING for?",
 		"stops": [
 			{"at": "swampfile", "hint": "Dale's got an account. I want to know why. Start with the filing cabinet in the Sheriff's office.", "talk": [["Norb", "Every file says \"SWAMP GAS\". Same words as the forum. Same spelling."], ["Norb", "There's a sticker on this one. \"NORBERT, LIGHTS, NIGHT 4,017. ANSWERED.\" Answered."], ["Norb", "And he's got a bookmark in it. \"LIBRARY COMPUTER. ONE HOUR EACH.\""]]},
-			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at five, Mr. Plunkett."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. It's decaf. He types with one finger."]]},
+			{"at": "@Ms. Quill", "hint": "The posts come from the library's computer. Ask Ms. Quill who uses it.", "talk": [["Norb", "Who's on the library computer at three in the morning?"], ["Ms. Quill", "We close at eight, Mr. Plunkett."], ["Norb", "EXACTLY."], ["Ms. Quill", "...He's got a key. He brings his own coffee. It's decaf. He types with one finger."]]},
 			{"at": "copcoffee", "hint": "One finger. Decaf. Look at the coffee in the Sheriff's office.", "find": {"kind": "follow", "him": "Sheriff Buckley", "night": true, "seed": 4,
 				"notes": ["That's a key. That's the library's key. On HIS belt.", "He's brought his own coffee. He's SMELLING it. Decaf.", "He's practicing. In the air. With ONE FINGER."]}, "talk": [["Norb", "There's a notebook, behind the filters. He writes them out first."], ["Norb", "\"GASMAN_DALE. REPLY 4,016.\" ...They're all to me. Every one of them's to me."]]}],
 		"at": "@Sheriff Buckley", "hint": "Unmask him.", "talk": [["Norb", "Dale. Or should I say... DALE."], ["Sheriff Buckley", "That's my name, Norbert."]],
@@ -1001,9 +1001,14 @@ static func could(id: String) -> bool:
 	if id == "last":
 		return true
 	if int(G.cases.get(id, 0)) > 0: return true # he's on it already, in a save from when it turned up sooner
+	if c.has("thread") and not Wall.tied(id): return false # it's three photos on the wall, till he sees what they've got in common
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
-	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
+	return reached(c)
+
+
+## Whether the story has come as far as a case needs.
+static func reached(c: Dictionary) -> bool: return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
 
 
 static var _nth := {}
