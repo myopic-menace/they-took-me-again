@@ -33,7 +33,7 @@ const LIFE := {
 		"re": ["Faster! At his age. I must slow down.", "A dog. That explains the photograph.", "Oh, dear. And you were so close. I nearly spilled."],
 		"back": "We were all so worried about your horse, dear. Tell them what it was. I always get it wrong.", "then": ["I rode him once. I didn't spill a drop.", "I threw him a stick, at Easter. I thought he was being polite.", "He's written to me, you know. He's sorry. He can't spell it."]}}
 
-const JOB := {"key": KEY, "side": "sd_guest", "fit": FIT,
+const JOB := {"key": KEY, "clock": "NAME TAG TIME", "side": "sd_guest", "fit": FIT,
 	"busy": {
 		"sd_gt_tray": ["Have something on a stick", "It's a cube of cheese, on a stick. The stick's the same as anybody's. It's the HOLDING that costs money.", "I've had another. I looked at it first, as though I might send it back.", "It's an olive. I've put it in my pocket. I'll deal with it as myself."],
 		"sd_gt_vault": ["Admire the vault", "\"Mmm,\" I said. Out loud. That's what you say to a big door.", "I tapped it. It's a good vault. It didn't tell me anything.", "I've nodded at it. Slowly. From money, to money."]},

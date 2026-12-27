@@ -637,6 +637,10 @@ func _travel(p: String, spot: String) -> void:
 
 # ---------------------------------------------------------------- the basement files
 
+## On what he's following: not on a sneak, unless the sneak's what he's following.
+func on_it() -> bool: return cases_open() or not g.guards.is_empty() and Sides.on(G.follow) and Cases.next(G.follow).get("place", "") == G.place
+
+
 func cases_open() -> bool:
 	return G.did("files") and not now.get("no_cases", false) and not now.has("grounded") and g.guards.is_empty()
 
@@ -1173,7 +1177,7 @@ func _way(p: String, a: String) -> String:
 
 ## Where the case he is following leads next.
 func case_id() -> String:
-	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
+	var n := Cases.next(G.follow) if G.follow != "" and on_it() and Dreams.on == "" else {}
 	if n.is_empty() or case_wait(G.follow) != "": return ""
 	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2 and _beside(n.at): return "" # he's in the room, looking for it. The arrow's back once he's been wrong twice
 	return Waits.stand_in(g.place, _way(n.get("place", "pudding"), n.at))

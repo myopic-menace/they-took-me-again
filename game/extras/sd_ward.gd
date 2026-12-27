@@ -27,7 +27,7 @@ const ILL := {
 	LOT: {"at": [11.4, 3.0], "said": "Plot Seven: one ear's further away than the other. It needs a spoon.", "hi": "One of my ears is further away than it was.",
 		"go": [["Further away from WHAT? You need a third point.", "Third point of what? Are you sure you're a doctor?", "Mm-hm.", "The left one. It's been drifting. Mostly evenings."], ["Mm-hm.", "The other fella in my garden's got both of his where they belong. It isn't right.", "That's tectonic. I can explain tectonic.", "I'd sooner you didn't."], ["Mm-hm.", "All I need is a bed, and a spoon. ...I mean a bed.", "Ears are how they count us.", "Who's counting?"]]}}
 
-const JOB := {"key": KEY, "side": "sd_ward", "fit": FIT,
+const JOB := {"key": KEY, "clock": "VISITING HOURS", "side": "sd_ward", "fit": FIT,
 	"busy": {"sd_wd_steth": ["Listen to the wall", "It's a good strong wall. I nodded at it. Everybody relaxed.", "I listened to it again. I said \"Mm-hm.\" A man in bed two said, \"Is it serious?\"", "Still a wall. I wrote \"wall\"."]},
 	"look": {
 		"sd_wd_chart": {"verb": "Read the charts", "says": "Three charts. In at seven, every night. Out by breakfast. Under \"Treatment\" it says \"none\". Under \"Seconds\" it says \"yes\".", "note": "They come in at seven, and they're better by breakfast. There's a box for \"Seconds\", and it says \"yes\".", "again": "In at seven, out by breakfast. Nobody's this punctual about being ill."},

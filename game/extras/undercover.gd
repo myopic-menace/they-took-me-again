@@ -70,6 +70,9 @@ static func enter(g: Game, j: Dictionary, spot := "in", turn := 0.0) -> bool:
 		_was = {"on": str(Disguise.box().get("on", ""))}
 		Disguise.put_on(g, j.fit)
 		Sound.play("item")
+	if Sides.on(j.side) and G.follow != j.side: # the corner says what he's doing in here
+		_was.follow = G.follow
+		G.follow = j.side
 	await g.go(j.key, spot, turn)
 	g.ui.fade(0.0, 0.4)
 	g.loose()
@@ -100,6 +103,7 @@ static func leave(g: Game, j: Dictionary) -> void:
 	var f := file_at(j.key)
 	await g.go("pudding", f.gate(g.get_place("pudding")))
 	Disguise.put_on(g, _was.get("on", ""))
+	if _was.has("follow") and G.follow == j.side: G.follow = _was.follow
 	_was = {}
 	g.ui.fade(0.0, 0.4)
 	g.loose()
@@ -220,6 +224,8 @@ static func quiz(g: Game, j: Dictionary, i: int) -> bool:
 ## Everything that's the matter with a job, before anybody's played it.
 static func amiss(g: Game, j: Dictionary) -> Array:
 	var bad := []
+	if Sides.on(j.side) and not (G.follow == j.side and Track.on_case() and Game.me.story.case_hint(G.follow) != ""): bad.append("the corner doesn't say what he's doing here")
+	if not j.has("clock"): bad.append("the clock doesn't say anything")
 	var p := g.place
 	for id: String in j.busy.keys() + j.look.keys():
 		if not p.things.has(id): bad.append(id + " isn't there")
