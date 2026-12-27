@@ -7,6 +7,28 @@ extends RefCounted
 const REST := 150.0 # seconds between two
 
 const HEARD := {
+	"sd_pair": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "He walked past this morning, dear. The Jogging Man. WALKED."], ["Norb", "How far?"], ["Mrs. Hendershot", "Nine steps. Then he heard something."]],
+		"Regular Steve": [["Regular Steve", "I HAVE WRITTEN TO GLENN."], ["Norb", "What did he say?"], ["Regular Steve", "NOTHING. HE IS VERY WISE."]]},
+	"sd_nightlog": {
+		"Dot": [["Dot", "Three moths."], ["Norb", "What?"], ["Dot", "Last night. Three. She likes a number."]],
+		"Kiran": [["Kiran", "So I got a B, man."], ["Norb", "In WHAT?"], ["Kiran", "Nothing. She says my nothing's coming along."]]},
+	"sd_tomorrow": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I didn't spill it today, son."], ["Norb", "What happened?"], ["Sheriff Buckley", "Nothing. I've got a clean shirt on over a clean shirt. I'm very warm."]],
+		"Kiran": [["Kiran", "I was on time again, man."], ["Norb", "How is it?"], ["Kiran", "There's nobody HERE, dude. There's a whole hour of it."]]},
+	"sd_bells": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I bought one of those bells, dear. Nine dollars. I had to send it back."], ["Norb", "Did it go off by itself?"], ["Mrs. Hendershot", "It went off with somebody standing there. I like to know before that."]],
+		"Kiran": [["Kiran", "So like, nobody was ringing the bell, man?"], ["Norb", "EVERYBODY was ringing the bell."], ["Kiran", "Whoa."], ["Kiran", "That's kind of the same thing, though."]]},
+	"sd_last": {
+		"Wanda": [["Wanda", "There's one tender left, sugar."], ["Norb", "..."], ["Norb", "You have it."], ["Wanda", "I made it, hon. I can't have it."], ["Norb", "Then what do we DO?"], ["Wanda", "I'm going to go in the back and drop some more."]],
+		"Regular Steve": [["Regular Steve", "I TOOK THE LAST NAPKIN. IT WAS EXTREMELY POLITE. I SAID SORRY TO IT."], ["Norb", "What did the NAPKIN say?"], ["Regular Steve", "IT SAID \"THANK YOU, COME AGAIN.\" I DID."]]},
+	"sd_manager": {
+		"Wanda": [["Wanda", "Kenny came in for coffee, sugar. I said, \"Is that a mustache?\" He left me nine dollars."], ["Norb", "On a one dollar coffee?"], ["Wanda", "I've been saying it to everybody since."]],
+		"Gus": [["Gus", "Saw the Kenny boy."], ["Norb", "Did you say anything?"], ["Gus", "\"Yep.\""], ["Norb", "What did HE say?"], ["Gus", "Cried."]]},
+	"sd_desk": {
+		"Mom": [["Mom", "I've got all ten of them up on the fridge, sweetie."], ["Norb", "They spelled my name wrong on nine."], ["Mom", "I've fixed those, hon. In pen."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I've cut out your sunset, Norbert. I've written the time on it."], ["Norb", "What for?"], ["Mrs. Hendershot", "So it knows."]],
+		"Brad": [["Brad", "Bro, that kite photo's fake."], ["Norb", "It's a KITE, Brad."], ["Brad", "Exactly. Who just HAS a kite?"]]},
 	"sd_dish": {
 		"Wanda": [["Wanda", "The dish was on my step this morning, sugar. Twenty years I've fed this town. Nobody ever left ME supper."], ["Norb", "What was in it?"], ["Wanda", "I don't know yet, hon. I'm still looking at the lid."]],
 		"Gus": [["Gus", "Dish came."], ["Norb", "Did you fill it?"], ["Gus", "Eggs."], ["Norb", "How many eggs?"], ["Gus", "It's a big dish."]]},

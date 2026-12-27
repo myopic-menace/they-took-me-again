@@ -358,7 +358,7 @@ static func _plot(p: Place, c: Vector2, m: Kit.Mesher) -> void:
 	_gate(p, c, 25, 1.0, "THE PLOT THICKENS", 5.2, "5a7a3a", 0.36)
 	for i in 25:
 		if absf(i - 12.0) > 1.0: _lay(p, "pk_rail", c.x + 1.0 + i * 2.0, c.y + 0.9)
-		_lay(p, "pk_rail", c.x + 1.0 + i * 2.0, c.y + 17.2)
+		if i != 14: _lay(p, "pk_rail", c.x + 1.0 + i * 2.0, c.y + 17.2) # that one's loose: wayside.gd
 	var beds := [[2.6, 4.6, "cabbage"], [6.0, 4.6, "beans"], [9.4, 4.6, "flowers"], [12.8, 4.6, "tomato"], [16.2, 4.6, "sunflower"], [33.0, 4.6, "turnip"], [17.6, 12.6, "zucchini"], [21.6, 12.6, "cabbage"], [29.6, 12.6, "tomato"], [33.0, 12.6, "flowers"], [36.4, 12.6, "beans"], [29.6, 4.6, "tomato"]]
 	for q: Array in beds:
 		if q[2] in ["zucchini", "sunflower"]: p.put("pk_bed", c.x + q[0], c.y + q[1], 0, {"n": 7 if q[2] == "zucchini" else 5, "crop": q[2], "grown": 3}, u("pk_" + q[2], "Plot seven" if q[2] == "zucchini" else "Plot five", "It's a zucchini. It's the size of a canoe. It's got a pillow." if q[2] == "zucchini" else "Sunflowers. They all turned and looked at me. ...No. They're looking at the sun. It's behind me."))

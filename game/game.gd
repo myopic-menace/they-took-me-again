@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.77.0"
+const VERSION := "0.77.1"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -2035,15 +2035,18 @@ func photo() -> void:
 	if story.no_camera():
 		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
 		return
+	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
+	var up := Aim.high(self, want)
+	if up != Vector3.ZERO and Lens.missing(self, Cases.next(G.follow)): return
+	if await SdDesk.photo(self): return # one for the paper: he looks through it
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)
 	Sound.play("camera")
 	snap_flash()
 	var hit := ""
-	var far := Aim.NEAR
+	var far := Aim.NEAR * Lens.zoom()
 	var at := Vector3.ZERO
-	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
 	if want != "":
 		hit = want
 		at = Aim.spot(self, want)
@@ -2064,7 +2067,7 @@ func photo() -> void:
 	norb.visible = false # he's behind the camera, and it's all white anyway
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var im := Photos.look(stage, at if hit != "" else them.position if them else norb.position)
+	var im: Image = await Lens.look(stage, at + up) if up != Vector3.ZERO else Photos.look(stage, at if hit != "" else them.position if them else norb.position)
 	norb.visible = locker == "" # through the slats, he's still in there
 	var new := hit != "" and Photos.tex(hit) == null
 	if im:

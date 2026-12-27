@@ -364,7 +364,7 @@ static func _sheriff(p: Place) -> void:
 static func _square(p: Place) -> void:
 	p.ground(92, 25, 9, 12, Color("9a968a"), 14)
 	p.put("statue", 96.5, 29.5, 0, {}, u("statue", "Ezekiel Pudding", "Our founder. He discovered the falls by going over them."))
-	p.put("bench", 93.2, 28.0, 90)
+	p.put("bench", 93.2, 26.9, 90) # clear of where Ezekiel lies down (extras/right_time.gd)
 	p.put("bench", 93.2, 32.0, 90)
 	p.put("bench", 99.8, 30.0, 270)
 	p.put("fedora", 96.5, 29.5, 0, {}, {"free": true, "y": 3.0, "s": 1.2})

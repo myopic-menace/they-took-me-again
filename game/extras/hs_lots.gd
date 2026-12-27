@@ -210,6 +210,7 @@ static func use(s: Story, id: String) -> bool:
 	if id.begins_with("hs_y_"):
 		var t: Dictionary = s.g.place.things.get(id, {})
 		if not t.has("yard"): return false
+		if WayHome.closer(s.g, id): return true
 		var n := int(t.get("seen", 0))
 		t.seen = n + 1
 		if n > 0 and t.yard == "hoop": await TryIt.shoot(s.g, t.node) # he's said what he thinks of it, so he can use it
