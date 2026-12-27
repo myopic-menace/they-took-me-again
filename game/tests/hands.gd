@@ -1093,7 +1093,7 @@ func paintings() -> void:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
 	for h: Array in Loot.HATS: # there was a fedora under all of them, once
 		var worn := Cast.NORB.merged({"hat": h[0]}, true)
-		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
+		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-" + Art._painted("hat", h[0]) if Art._painted("hat", h[0]) != "" else "face-norb-bare"), "one hat at a time: " + h[0])
 	_worn()
 	_thin()
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:

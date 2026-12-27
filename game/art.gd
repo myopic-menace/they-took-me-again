@@ -59,6 +59,15 @@ static func face(who: String, look: Dictionary) -> Texture2D:
 	return Sitters.pic(Sitters.file(who))
 
 
+## Norb painted whole, in a disguise ("as") or in a hat ("hat"). Everett, Dec 27 2026: paintings, not hats laid on a picture.
+## Put art/face-norb-hat-ID.webp in and it's used, with nothing laid over it. Until then he's drawn the old way.
+const PAINTED := "norb-%s-%s"
+static var _has := {}
+static func _painted(kind: String, id: String) -> String:
+	var f := PAINTED % [kind, id]
+	return f if _has.get_or_add(f, ResourceLoader.exists("res://art/face-%s.webp" % f)) else ""
+
+
 ## Which one of Norb. The ones called "bare" are without a hat, and ui.gd puts on whichever he's wearing.
 static func norb(look: Dictionary) -> String:
 	if look.is_empty(): return "norb"
@@ -66,9 +75,13 @@ static func norb(look: Dictionary) -> String:
 	var top := str(look.get("top", ""))
 	if hat in ["fishbowl", "cow"]: return "norb-" + hat
 	if top == "5a78b0": return "norb-pajamas" # with the cap
-	if look.has("outfit"): return "norb-%s%s" % [look.outfit, "" if hat == "veil" else "-bare"] # extras/disguise.gd
+	if look.has("outfit"):
+		var whole := _painted("as", look.outfit)
+		if whole != "": return whole
+		return "norb-%s%s" % [look.outfit, "" if hat == "veil" else "-bare"] # extras/disguise.gd
 	var which: String = {"b8a684": "-beige", "16161c": "-black"}.get(str(look.get("coat", "")), "")
 	if which == "": which = {"c8d0d8": "-foil", "f08030": "-cone", "a87a4a": "-box", "5aa860": "-tree", "3a5a8a": "-shower"}.get(top, "")
+	if which == "" and hat != "fedora" and _painted("hat", hat) != "": return _painted("hat", hat) # the paintings have his own coat on
 	return "norb" + which + ("" if hat == "fedora" else "-bare")
 
 

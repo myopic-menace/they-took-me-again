@@ -174,9 +174,49 @@ func _wrench(x: float, y: float, turn: float, c: String) -> void:
 	m.xf = was
 
 ## Builds it. No, if there's no such thing.
+## A whole outfit, folded, with the thing on top that you'd know it by.
+func _outfit(id: String) -> void:
+	var w: Dictionary = Disguise.WEAR[id]
+	var top: String = w.get("vest", w.get("coat", "")) if w.get("vest", w.get("coat", "")) != "" else w.top
+	_turn(0, 12, 0)
+	_soft(0, -0.34, 0, 0.74, 0.16, 0.5, 0.07, w.get("legs", "4a4a50"))
+	_soft(0, -0.18, 0, 0.72, 0.18, 0.5, 0.08, top)
+	match id:
+		"hv":
+			for x: float in [-0.2, 0.2]: _box(x, -0.085, 0.0, 0.08, 0.02, 0.5, "f0f0d8")
+			_ball(0, 0.02, 0, 0.25, 0.22, 0.25, "f4f0e4")
+			_cyl(0, -0.06, 0.03, 0.31, 0.31, 0.04, "f4f0e4")
+		"st":
+			_soft(0, -0.1, 0.05, 0.5, 0.06, 0.4, 0.03, w.bib)
+			_box(0, 0.02, 0, 0.5, 0.16, 0.2, "fbf8ee")
+		"dl":
+			_box(0, 0.08, 0, 0.44, 0.34, 0.34, "c89a60")
+			_box(0, 0.08, 0.175, 0.06, 0.34, 0.01, "e8d8b0")
+		"tr":
+			_box(0, 0.02, 0, 0.36, 0.22, 0.16, "2a2c32")
+			_disc(0, 0.02, 0.12, 0.09, 0.08, "9ab8c8")
+		"gu":
+			_box(0, 0.0, 0, 0.44, 0.16, 0.36, "2c3c68")
+			_box(0, -0.04, 0.22, 0.4, 0.03, 0.14, "14161e")
+			_disc(0, 0.04, 0.19, 0.05, 0.02, "e8c84a")
+		"sc":
+			_ring(0, 0.08, 0.18, 0.025, "3a3e48", -20.0, 200.0, 0.1)
+			_disc(0.17, -0.06, 0.12, 0.07, 0.03, "c8d0d8")
+		"bw":
+			_cyl(0, -0.08, 0, 0.3, 0.3, 0.03, "f0e8c8")
+			_cyl(0, -0.05, 0, 0.17, 0.15, 0.2, "f0e8c8")
+		"tx":
+			_cyl(0, -0.08, 0, 0.27, 0.27, 0.03, "14141a")
+			_cyl(0, -0.05, 0, 0.17, 0.19, 0.34, "14141a")
+			_cyl(0, -0.03, 0, 0.18, 0.18, 0.06, "8a2a34")
+
+
 func _build(id: String) -> bool:
 	if not Loot.words(id).is_empty() or id in Chores.REWARDS.map(func(r: Array) -> String: return r[0]):
 		_hat(id)
+		return true
+	if id.begins_with("df_"):
+		_outfit(id.substr(3))
 		return true
 	match id:
 		# ------------------------------------------------ to eat
