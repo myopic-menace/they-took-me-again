@@ -11,3 +11,9 @@
 **Nine Fourteen** (`sd_nine14.gd`). Chet, a temp, can't throw the switch until the box marked CAUSE is filled in. Nobody did anything big: Dr. Lance went to a commercial, and the whole town got up for a snack, each thinking they were the only one. CAUSE: TOGETHER. Then Norb brings the town back a street at a time.
 
 **One Lit Window** (`sd_cord.gd`). One real lamp on Biscuit Street, on nineteen extension cords. It's Moe's night light, a snail. The other end's in Norb's own front room: Mom's lent out his emergency batteries, and once the cord was out there, everybody asked. He leaves it on, and puts up a sign.
+
+# After a storm
+
+`extras/storm.gd`. From chapter three with six cases closed, when a storm's over and he isn't near. First there's a tree across Custard Street, which stays till its mission is done. The next storm takes the power on one block of Pickle Street, and there's a box on a post that he can reset. After that they take turns, with a tree on Waffle Street or the far end of Gravy Boulevard, gone by the day after. A tree never comes down within 25 meters of what he's after, and one with nobody waiting at it is cleared away if a mission turns up there. The way around on foot is between 11 and 19 meters.
+
+**Something Borrowed** (`sd_lent.gd`). A Peterson on each side of the tree, four seconds apart. Neither will walk around it, or admit to worrying about the other. Norb carries a survey, an umbrella and a rake. That makes them even, and it's a disaster: borrowing things was their only reason to knock. Norb tells One Peterson that his brother asked for a saw. It's a two man saw. They cut a gap in the tree, and the Other Peterson hangs on to his end of it.

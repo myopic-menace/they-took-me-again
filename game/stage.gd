@@ -272,6 +272,7 @@ func gloom() -> float:
 
 func _lamps(on: float) -> void:
 	var out := BigDay.dark(place) # the power is
+	var block := Storm.dark(place)
 	for l: OmniLight3D in get_tree().get_nodes_in_group("lamps"):
 		var at := l.global_position
 		var was: Variant = l.get_meta("lit") if l.has_meta("lit") else null # [where it was, whether that's out of doors, in which place]: hardly any of them ever move
@@ -280,6 +281,7 @@ func _lamps(on: float) -> void:
 			l.set_meta("lit", was)
 		var energy := float(l.get_meta("energy")) * (on if was[1] else 1.0) * 1.45
 		if out: energy *= 1.0 if l.has_meta("own") else BigDay.lamp(l, was[1])
+		elif block and Storm.in_block(at): energy *= 1.0 if l.has_meta("own") else BigDay.lamp(l, was[1])
 		elif l.has_meta("color"): BigDay.lit_again(l)
 		if energy == l.light_energy and l.visible == (energy > 0.02): continue
 		l.light_energy = energy
