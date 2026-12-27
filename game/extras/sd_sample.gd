@@ -500,7 +500,7 @@ class Form extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("COUNTY FORM 1. PERSON.", "%s to answer" % Controls.key("use") if gone <= 0.0 else "")
+		frame("COUNTY FORM 1. PERSON.", "It has to fit what they've got on him. %s: answer" % Controls.key("use") if gone <= 0.0 else "")
 		var a := area.position + Vector2(24, 62)
 		Solid.table(self, Rect2(a, Vector2(832, 346)), Color("6a5038"))
 		Solid.sheet(self, Rect2(a + Vector2(16, 12), Vector2(430, 322)), Color("f2ead2"))
