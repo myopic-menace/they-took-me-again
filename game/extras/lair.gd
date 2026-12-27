@@ -964,7 +964,7 @@ class Plan extends Mini:
 			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["on the walls", "on the floor", "out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort", "cash"] or l[i][3].begins_with("$") else UI.DIM))
 		if l.size() > SHOWN: draw_rect(Rect2(area.position + Vector2(540, 104 + 341.0 * top / l.size()), Vector2(4, 341.0 * SHOWN / l.size())), UI.LINE)
 		var at := area.position + Vector2(574, 96)
-		text(at, "The lair so far", 25, Color("d8e8f8"), Kit.hand)
+		text(at, "What guests look at", 25, Color("d8e8f8"), Kit.hand)
 		var d := Lair.score()
 		var y := 38
 		for k: String in ["m", "c", "w", "s"]:

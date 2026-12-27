@@ -55,6 +55,7 @@ var heads: Control ## the layer they're on. It goes away while there's a page to
 var caught: ProgressBar
 var breath: ProgressBar # how much of a run he has left
 var breath_label: Label
+var caught_label: Label # what the red bar is, the first few times
 var _face_view: SubViewport
 var _face_root: Node3D
 var _face_who := ""
@@ -246,6 +247,12 @@ func _ready() -> void:
 	breath_label.add_theme_constant_override("outline_size", 6)
 	_place(breath_label, [0.5, 0, 0.5, 0], [-200, 40, 200, 66])
 	breath_label.modulate.a = 0.0
+	caught_label = words("Somebody's noticing him. Get out of sight", 19, TEXT)
+	caught_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caught_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	caught_label.add_theme_constant_override("outline_size", 6)
+	_place(caught_label, [0.5, 0, 0.5, 0], [-240, 42, 240, 68])
+	caught_label.visible = false
 	heads = Control.new()
 	heads.set_anchors_preset(Control.PRESET_FULL_RECT)
 	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -924,7 +931,25 @@ func show_breath(k: float, spent: bool, on: bool) -> void:
 	breath.self_modulate = Color("ffb0a0") if spent else Color.WHITE
 	var up := on and (spent or k < 0.7 or breath.modulate.a > 0.0 and k < 0.99)
 	breath.modulate.a = move_toward(breath.modulate.a, 1.0 if up else 0.0, dt * 4.0)
-	breath_label.modulate.a = move_toward(breath_label.modulate.a, 1.0 if on and spent else 0.0, dt * 5.0)
+	var new := up and not spent and not Hints.knows("breath") # what the blue bar is, the first few times
+	if on and spent: breath_label.text = "Getting his breath back"
+	elif new: breath_label.text = "How far he can still run"
+	breath_label.modulate.a = move_toward(breath_label.modulate.a, 1.0 if on and (spent or new) else 0.0, dt * 5.0)
+	if up: _puffed = true
+	elif _puffed:
+		_puffed = false
+		if on: Hints.used("breath")
+
+
+var _puffed := false
+
+
+## How close somebody is to catching him, from 0 to 1.
+func show_caught(k: float) -> void:
+	if caught.visible and k <= 0.02: Hints.used("caught")
+	caught.visible = k > 0.02
+	caught.value = k
+	caught_label.visible = caught.visible and not Hints.knows("caught")
 
 
 func show_moods(list: Array) -> void:

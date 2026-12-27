@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.76.4"
+const VERSION := "0.76.5"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -450,7 +450,7 @@ func pause(why := "") -> void:
 		_shut()
 		back.call()
 		lead(way)}))), 0, "Three things to do."])
-	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "What the squares in the corner mean."])
+	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The squares in the corner, and what points and credibility do."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -473,7 +473,7 @@ func pause(why := "") -> void:
 	rows.append(["Quit", func() -> void:
 		if held or G.save(true): leave()
 		else: _not_kept(leave), 0, "" if not held else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") or G.points > 0 else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -1401,8 +1401,7 @@ func _guards(dt: float) -> void:
 		worst = maxf(worst, q.saw)
 		_draw_cone(q, reach)
 	alarm = worst
-	ui.caught.visible = worst > 0.02
-	ui.caught.value = worst
+	ui.show_caught(worst)
 	if worst >= 1.0 and not tied() and not robot:
 		for q in guards:
 			q.saw = 0.0
