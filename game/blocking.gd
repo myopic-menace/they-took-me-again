@@ -13,6 +13,7 @@ extends RefCounted
 ## And nobody has to write this one: a stop or an ending of a case that's with somebody who's out in the street, or at the television,
 ## begins with them taking him in, because that's where it's written for (at_home). A stop with "anywhere": true doesn't.
 static var anywhere := false # a test that has the talks without going to where they are
+static var by_hand := false # the same, where only how far off everybody is means nothing (robot.gd: --extra, --daily)
 
 const BESIDE := 1.15 # how far apart two people stand at the same thing
 const FAR := 14.0 # more of a walk than this, and it's skipped
@@ -287,7 +288,7 @@ const SAYS := [["I'm sitting down", "sits"], ["this kitchen", "kitchen"], ["In s
 static func check(g: Game, p: Person, name_: String, words: String, lines: Array) -> void:
 	if anywhere: return
 	var why := misplaced(g, p, words)
-	if p == null and g.place.folk.has(name_) and not lines.any(func(l: Array) -> bool: return l[0] == null and l[1] in ["ring", "paper"]): why = "is at the other end of town"
+	if p == null and not by_hand and g.place.folk.has(name_) and not lines.any(func(l: Array) -> bool: return l[0] == null and l[1] in ["ring", "paper"]): why = "is at the other end of town"
 	if why != "": push_error("ROBOT FAILED: %s %s, at %.1f, for \"%s\"" % [name_, why, G.hour, words.left(60)])
 
 
@@ -296,13 +297,14 @@ static func misplaced(g: Game, p: Person, words: String) -> String:
 	var here := g.place
 	if p != g.norb:
 		if p.pose in ["asleep", "lie"]: return "talks lying down"
+	if p != g.norb and not by_hand:
 		var far := p.position.distance_to(g.norb.position)
 		if far > (SHOUTED if words == words.to_upper() else HEARD): return "is %.0f m away" % far
 		if far > CALLED and here.room_of(p.position) != here.room_of(g.norb.position): return "is in another room"
 	for q: Array in SAYS:
 		if not words.contains(q[0]): continue
 		match q[1]:
-			"near": if p != g.norb and p.position.distance_to(g.norb.position) > 3.2: return "is too far off to hand it over"
+			"near": if p != g.norb and not by_hand and p.position.distance_to(g.norb.position) > 3.2: return "is too far off to hand it over"
 			"sits": if p.pose != "sit": return "isn't sitting"
 			"indoors": if here.room_of(p.position) < 0: return "is outdoors"
 			"kitchen": if not here.things.has("stove") or here.room_of(here.things["stove"].at) != here.room_of(p.position): return "isn't in the kitchen"
