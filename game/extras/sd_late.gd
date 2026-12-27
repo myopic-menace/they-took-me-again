@@ -55,7 +55,7 @@ static func tick(g: Game, _dt: float) -> void:
 	var q: Person = g.place.folk[HIM]
 	if q.position.distance_to(g.norb.position) > 9.0 or g.place.inside >= 0 or not g.place.clear(q.position, g.norb.position): return
 	if Bike.on: Bike.get_off(g)
-	Chase.run(g, {"id": SIDE.id, "how": "catch", "n": q, "go": GO, "near": NEAR, "gone": GONE, "shouts": SHOUTS, "then": func(_how: String) -> void: caught(g)})
+	Chase.run(g, {"id": SIDE.id, "how": "catch", "n": q, "go": GO, "near": NEAR, "gone": GONE, "shouts": SHOUTS, "then": func(_how: String) -> void: got_it(g)})
 
 
 static func wants(id: String) -> bool:
@@ -100,7 +100,7 @@ static func first(s: Story, id: String) -> bool:
 	return true
 
 
-static func caught(g: Game) -> void:
+static func got_it(g: Game) -> void:
 	var q: Person = g.place.folk.get(HIM)
 	if q == null: return
 	g.lock()

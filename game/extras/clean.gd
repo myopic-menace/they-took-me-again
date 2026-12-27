@@ -25,7 +25,7 @@ static func bad() -> Dictionary:
 
 
 ## Somebody caught him, and it got as far as being sent back. An excuse that works doesn't count, and nor does somebody who only looked twice.
-static func caught() -> void:
+static func seen_() -> void:
 	var k := Clues.away()
 	if k == "" and G.follow != "" and int(G.cases.get(G.follow, 0)) > 0: k = G.follow
 	wrong(k)
@@ -74,7 +74,7 @@ static func robot(g: Game) -> void:
 	need.call(shut("loaf", true), "it's held against him the next time")
 	G.cases["loaf"] = 1
 	G.follow = "loaf"
-	caught()
+	seen_()
 	need.call(not spotless("loaf"), "getting caught is clean")
 	need.call(Purse.fee(g, Cases.find("loaf"), true) - Purse.fee(g, Cases.find("loaf"), false) == QUICK, "it pays $%d" % (Purse.fee(g, Cases.find("loaf"), true) - Purse.fee(g, Cases.find("loaf"), false)))
 	for i in 10: shut("loaf", true)

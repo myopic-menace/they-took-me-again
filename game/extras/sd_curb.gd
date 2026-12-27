@@ -73,7 +73,7 @@ static func tick(g: Game, dt: float) -> void:
 	var gap: float = _car.n.position.distance_to(g.norb.position)
 	if gap > 17.0 or g.tied() or not Bike.on or not Chase.clear(g): return
 	_car.keep = true
-	Chase.run(g, {"id": SIDE.id, "how": "truck", "n": _car.n, "car": _car, "go": GO, "near": NEAR, "gone": GONE, "then": func(_how: String) -> void: caught(g),
+	Chase.run(g, {"id": SIDE.id, "how": "truck", "n": _car.n, "car": _car, "go": GO, "near": NEAR, "gone": GONE, "then": func(_how: String) -> void: got_it(g),
 		"away": func() -> void:
 			_car.erase("keep")
 			_car.top = 5.0
@@ -104,7 +104,7 @@ static func first(s: Story, id: String) -> bool:
 	return true
 
 
-static func caught(g: Game) -> void:
+static func got_it(g: Game) -> void:
 	g.lock()
 	_car.halt = true
 	if g.place.key == "pudding": Bike.get_off(g)
