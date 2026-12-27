@@ -440,9 +440,9 @@ class Year extends Mini:
 	func _draw() -> void:
 		grow()
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.66))
-		draw_rect(Rect2(area.position + Vector2(8, 10), area.size), Color(0, 0, 0, 0.4))
-		draw_rect(area, Color("efe8d2"))
+		Filing.folder(self, area, 6.0)
 		draw_rect(Rect2(area.position, Vector2(area.size.x, 10)), RED)
+		for i in 2: Filing.tape(self, area.position + Vector2(90 + i * 700, 6), 0.05 - i * 0.09)
 		text(area.position + Vector2(24, 48), "THE OTHER CALENDAR", 32, INK, Kit.bold)
 		var seen: Dictionary = RealDays.sub("seen")
 		var many := "%d of %d" % [seen.size(), YEAR.size()]
@@ -451,6 +451,7 @@ class Year extends Mini:
 			var r := _spot(i)
 			var got := seen.has(YEAR[i][0])
 			draw_rect(r, Color("fffaf0") if got else Color("ddd4ba"))
+			draw_texture_rect(Filing.grain(), r, true)
 			draw_rect(r, RED if i == at_ else Color("b0a588"), false, 4.0 if i == at_ else 1.5)
 			text(r.position + Vector2(9, 27), YEAR[i][1], 21, INK, Kit.bold)
 			if got: # he's put a ring round it, by hand

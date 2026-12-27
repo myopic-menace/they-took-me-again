@@ -25,7 +25,7 @@ const WHY := {
 	"hose": ["It's got its eyes open. That's more than most hoses.", "It LOOKED at me."], "goose": ["Raincoat. Bonnet. That goose is ready.", "It knows what it did."],
 	"well": ["I got my wish. I wished it'd pass.", "It's a bucket. It's been LYING to people."], "trampoline": ["It said \"boing\". That's the correct answer.", "It says \"NO JUMPING\". Then what IS it?"],
 	"hoop": ["I got one in. It's a very fair hoop.", "I didn't get one in. It's crooked."], "rocket": ["It's got a blanket. NASA never thinks of a blanket.", "There's only one sandwich, and it's a long way to Mars."],
-	"sandbox": ["The trial was fair. The triceratops had a lawyer.", "The judge was a leaf."], "birdhouses": ["There's a balcony. Somebody CARES.", "\"NO GULLS.\" That's how it starts."],
+	"sandbox": ["The trial was fair. The triceratops had a lawyer.", "The judge was a leaf."], "birdhouses": ["There's a balcony. Somebody cares.", "\"NO GULLS.\" That's how it starts."],
 	"bath": ["Roses, up to the neck. That's what a bath's for.", "There's no curtain. Those roses are just OUT there."], "swan": ["It used to be a tire. I believe in second chances.", "It's a tire. I'm not going to be told it's a swan."],
 	"rocks": ["The whole family's here, and nobody's fighting. They're rocks.", "There's two Kevins. One of them's got some EXPLAINING to do."], "snowman": ["He's out here all year. That's DEDICATION.", "He's PLUGGED IN. Who's on the other end?"],
 	"mower": ["He got halfway. That's further than I'VE ever got.", "Half. I can only pass half."], "cards": ["Everybody's got four aces. So it's fair.", "Everybody's got four aces. So it's a trap."],

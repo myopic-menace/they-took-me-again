@@ -414,7 +414,7 @@ class Setting extends Mini:
 		get_viewport().set_input_as_handled()
 
 	func _draw() -> void:
-		frame("ONE CORRECTION", "%s: another letter. %s: put it in. %s: later" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		frame("ONE CORRECTION", "It prints backward. %s: another letter. %s: put it in. %s: later" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		var mid := area.get_center().x
 		draw_rect(Rect2(area.position + Vector2(60, 66), Vector2(area.size.x - 120, 66)), Color("e6dcc0")) # what it should say
 		middle(Vector2(mid, area.position.y + 110), LINE, 36, Color("2a2622"), Kit.bold)
