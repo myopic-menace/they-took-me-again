@@ -58,9 +58,9 @@ class Bar:
 		var g := s.g
 		match id:
 			"et_bottles":
-				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Just lean on it)")
+				var i := await Eats.pick(g, ["Hattie", "What'll it be, baby?" + Bites.have()], DRINKS.map(func(q: Array) -> String: return Bites.row(q[0], q[1])), "(Just lean on it)")
 				if i < 0 or await Eats.short(s, "br", DRINKS[i][1]): return true
-				Eats.had(g, DRINKS[i][2], "fizz")
+				Eats.had(g, DRINKS[i][2], "fizz", DRINKS[i][1])
 			"et_tunes": g.bark(Fresh.of(["Every song on it's about leaving. Everybody here's been sitting down since 1980.", "\"OUT OF ORDER.\" Under it: \"SO AM I. M.\" Amos is a poet.", "Somebody's paid for the same song nine times. It's still going. It's got a very long SAD bit."]))
 			"et_stool": g.bark(Fresh.of(["There's a little brass plate on it. \"CLEM. NEVER MISSED A WEDNESDAY.\" It's worn smooth.", "Nobody sits there. Nobody says why. I took my hat off to it."]))
 		return true
@@ -213,6 +213,7 @@ class Pictures:
 		Eats.rest("mo")
 		Eats.add("mo_n")
 		G.nerve = 1.0
+		G.fizz = minf(1.0, G.fizz + Bites.fizz(3) * float(out.ate)) # as much as he had of the popcorn
 		await g.talk(f.end)
 		if out.ate >= 1.0 and out.shh == 0:
 			if Eats.got(g, "mo_clean", str(which), f.name, EtGames.Hush.FILMS.size(), "films without a \"shh\""): await g.talk([["Imogen", "A whole bag. And nobody turned around. Darling, I've worked here for nineteen years."]])
@@ -285,7 +286,7 @@ class Fancy:
 		if await Eats.pick(g, ["Anton", "Monsieur's table is ready. It is $20." if first else "The usual table, monsieur? It is $20."], ["Have dinner: $20"], "(Twenty DOLLARS)") < 0 or await Eats.short(s, "fa", 20): return
 		Eats.add("fa_been")
 		ready(g.place)
-		G.nerve = 1.0
+		Bites.give(g, 20)
 		Sound.play("ding", -6.0)
 		if not first:
 			await g.talk([["Anton", ["Tonight, a carrot. It has been told about you.", "Tonight, a soup. It is in the spoon. That is all of it.", "Tonight, chicken. In strips. In a crumb. ...The chef has been going out, on Thursdays."][Eats.num("fa_been") % 3]], ["Norb", ["It's nodding at me.", "It was over so fast. I miss it already.", "...That's a tender. That's a tender on a big WHITE PLATE."][Eats.num("fa_been") % 3]]])
@@ -381,8 +382,8 @@ class Doilies:
 		var g := s.g
 		match id:
 			"et_tea":
-				if await Eats.pick(g, ["Mrs. Crimm", "It's $2, dear. There's a cookie with it."], ["Have tea: $2"], "(His hands are too BIG for that cup)") < 0 or await Eats.short(s, "bb", 2): return true
-				Eats.had(g, ["The cup's got a handle for one finger. I didn't know which one. I went with the middle, and she tutted.", "It's got milk in it, and it's in a cup, on a saucer, on a doily. It's a very well SUPPORTED drink.", "She asked if I was courting. I said, \"On the FORUM.\" She gave me another cookie."].pick_random(), "fizz")
+				if await Eats.pick(g, ["Mrs. Crimm", "There's a cookie with it, dear." + Bites.have()], [Bites.row("Have tea", 2)], "(His hands are too BIG for that cup)") < 0 or await Eats.short(s, "bb", 2): return true
+				Eats.had(g, ["The cup's got a handle for one finger. I didn't know which one. I went with the middle, and she tutted.", "It's got milk in it, and it's in a cup, on a saucer, on a doily. It's a very well SUPPORTED drink.", "She asked if I was courting. I said, \"On the FORUM.\" She gave me another cookie."].pick_random(), "fizz", 2)
 			"et_doily":
 				var i := (Eats.add("bb_n") - 1) % COUNTS.size()
 				var words: String = SAYS[i]

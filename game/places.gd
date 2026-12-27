@@ -447,7 +447,7 @@ static func _gulp(p: Place) -> void:
 	p.window(34, 61, 0, 3)
 	p.put("board", 33.0, 61.1, 0, {"t": "GULP 'N' GO", "w": 5.0, "c": "2f5a3a", "tc": "f0e060", "glow": "a0ffb0"}, {"free": true})
 	p.put("cooler", 29.4, 53.5, 0, {}, u("cooler", "Cooler", "Every drink here is blue. None of them are blue flavored."))
-	p.put("cooler", 31.6, 53.5, 0)
+	p.put("cooler", 31.6, 53.5, 0, {}, u("bt_cooler", "The other cooler", "These are the same drinks as in that one. They've been separated."))
 	p.put("bigshelf", 30.4, 56.8, 0, {"w": 2.6, "n": 1}, u("snacks", "Snack aisle", "Corn Nuggets, Nugget Corns, and Corn. The three food groups."))
 	p.put("bigshelf", 34.0, 56.8, 0, {"w": 2.2, "n": 7})
 	p.put("bar", 36.2, 59.0, 90, {"w": 2.4, "c": "4a6a4a", "till": 1, "p": 0})

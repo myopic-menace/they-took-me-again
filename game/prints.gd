@@ -4,74 +4,75 @@ class_name Prints
 
 ## At home there's only what he or his mom would have put up themselves. The rest hang where somebody would have hung them, and only in places
 ## he can go back to. tests/prints.tscn measures how well each one can be seen.
+## Never two close together, and few near his house: they're a reason to go and see the rest of town. extras/putup.gd's robot checks that.
 ## Some only go up at a time of day, or later on in the story: extras/putup.gd.
 ## id: [name, place, which wall it's on ("n" or "w"), that wall's tile, where it is on the sheet of small ones, what he says]
 const LIST := {
 	"mag-below": ["Below magazine", "up_town", "w", 4, 9, Rect2(480, 256, 91, 128),
 		"\"The exposed pipe returns.\" Mine never left. I'm fourteen years ahead of this magazine."],
-	"poster-moon": ["Moon Rent poster", "up_town", "n", 41, 16, Rect2(576, 640, 96, 95),
+	"poster-moon": ["Moon Rent poster", "pudding", "n", -6, 230, Rect2(576, 640, 96, 95),
 		"\"$9.99 per month.\" For the moon. I pay nothing, and I do dishes. I've got the better deal."],
-	"poster-corn": ["Check Your Corn poster", "farm", "n", 7, 17, Rect2(0, 640, 96, 96),
+	"poster-corn": ["Check Your Corn poster", "pudding", "n", -93, 227, Rect2(0, 640, 96, 96),
 		"I check my corn. Twice across, once down. In forty years it's blinked once."],
-	"mag-the-single": ["The Single magazine", "basement", "w", 10, 3, Rect2(864, 384, 91, 128),
+	"mag-the-single": ["The Single magazine", "pudding", "n", 196, 165, Rect2(864, 384, 91, 128),
 		"A magazine about one sock. It's sad. I've read it four times. I subscribe."],
 	"box-cluck": ["Tender carton, flattened", "basement", "n", 1, 1, Rect2(576, 128, 96, 97),
 		"Cluck. Nine tenders to a box. I keep the boxes flat, in order. This one's number 212."],
 	"mag-chairman": ["Chairman magazine", "ws_meet", "w", 2, 6, Rect2(576, 256, 91, 128),
 		"\"The art of sitting perfectly still.\" Page one, the feet. I don't need page one."],
-	"mag-on-hold": ["On Hold magazine", "hill", "n", 29, 13, Rect2(384, 384, 91, 128),
+	"mag-on-hold": ["On Hold magazine", "pudding", "w", 263, 26, Rect2(384, 384, 91, 128),
 		"They rate hold music out of ten. Nothing's ever got a ten. There was a four, once. In Dayton."],
 	"mag-dip": ["Dip magazine", "pudding", "w", 12, 27, Rect2(768, 256, 96, 111),
 		"\"Twelve new sauce ideas.\" It's Mom's. She's crossed out eleven of them. In pen."],
-	"ad-gulp-plumbing": ["Gulp Plumbing ad", "pudding", "w", 38, 57, Rect2(384, 0, 91, 128),
+	"ad-gulp-plumbing": ["Gulp Plumbing ad", "pudding", "n", 138, 33, Rect2(384, 0, 91, 128),
 		"\"We bring our own towel.\" That's what a man says when it's gone wrong before."],
-	"mag-postmark": ["Postmark magazine", "bk_woods", "n", 80, 35, Rect2(480, 384, 91, 128),
+	"mag-postmark": ["Postmark magazine", "pudding", "w", 141, 54, Rect2(480, 384, 91, 128),
 		"\"Special delivery from the sky.\" Finally. Somebody in the mail is talking."],
-	"ad-goose-works": ["Goose Works ad", "bk_woods", "n", 12, 64, Rect2(288, 0, 91, 128),
+	"ad-goose-works": ["Goose Works ad", "pudding", "n", -36, 105, Rect2(288, 0, 91, 128),
 		"Concrete geese. \"Half the noise, twice the weight.\" So she's not buying them. She's keeping FILES on them."],
 	"photo-silo": ["Evidence photo", "bk_woods", "n", 17, 12, Rect2(576, 512, 96, 95),
 		"October 14, 1997, 9:26 PM. That's a saucer. Or a lid. I've got both on my list."],
-	"photo-track": ["Evidence photo", "bk_woods", "n", 46, 32, Rect2(672, 512, 96, 95),
+	"photo-track": ["Evidence photo", "pudding", "n", 182, -48, Rect2(672, 512, 96, 95),
 		"One bare foot. In the flower bed. 7:42 AM. That's not Bigfoot. That's a man who's locked himself out."],
 	"ad-sofa-county": ["Sofa County ad", "ws_stor", "w", 4, 13, Rect2(288, 128, 91, 128),
 		"\"Sits five. Six if nobody asks questions.\" I'd ask one. Who's number six?"],
-	"ad-buzz-cuts": ["Buzz Cuts ad", "ws_cave", "n", 4, 4, Rect2(0, 0, 91, 128),
+	"ad-buzz-cuts": ["Buzz Cuts ad", "pudding", "n", -71, -23, Rect2(0, 0, 91, 128),
 		"\"Your grass is too tall. We measured it last night.\" That's honest. They signed it. I'm calling the police."],
 	"mag-mossback": ["Mossback magazine", "bk_woods", "n", 74, 57, Rect2(192, 384, 91, 128),
 		"\"Why every trail ends at a snack bar.\" He's not a monster. He's a man with a routine."],
-	"mag-nerve": ["Nerve magazine", "bk_woods", "n", 90, 19, Rect2(288, 384, 96, 112),
+	"mag-nerve": ["Nerve magazine", "pudding", "w", 165, 142, Rect2(288, 384, 96, 112),
 		"The opossum. Up all night, hates the light, faints when you talk to it. It's nice to be seen."],
-	"poster-big-ears": ["Big Ears radio poster", "bk_woods", "n", 32, 57, Rect2(864, 512, 91, 128),
+	"poster-big-ears": ["Big Ears radio poster", "pudding", "w", 248, 112, Rect2(864, 512, 91, 128),
 		"\"We heard that. We heard that too.\" It's a gossip show. It's Mrs. Hendershot with a budget."],
-	"poster-tape-delay": ["Tape Delay radio poster", "bk_woods", "n", 36, 14, Rect2(96, 768, 91, 128),
+	"poster-tape-delay": ["Tape Delay radio poster", "pudding", "w", 129, 139, Rect2(96, 768, 91, 128),
 		"Yesterday With Dale. He reads out yesterday's news. He's got through four yesterdays."],
 	"ad-key-maybe": ["Key Maybe ad", "pudding", "w", 83, 28, Rect2(768, 0, 91, 128),
 		"\"We open almost anything.\" It's stuck up INSIDE the cell. That's not an ad. That's hope."],
-	"ad-hush-cases": ["Hush Cases ad", "pudding", "n", 83, 35, Rect2(672, 0, 91, 128),
-		"\"What's in the case? None of our business.\" Three doors from the Sheriff. Nobody's noticed. I've noticed."],
+	"ad-hush-cases": ["Hush Cases ad", "pudding", "w", 163, 111, Rect2(672, 0, 91, 128),
+		"\"What's in the case? None of our business.\" And it's on the side of the PAWN SHOP. Nobody's noticed. I've noticed."],
 	"poster-warm-tubes": ["Warm Tubes radio poster", "school", "w", 19, 11, Rect2(288, 768, 91, 128),
 		"\"If you can hear this, we fixed it.\" It's a perfect show. It can't be wrong."],
-	"mag-static": ["Static magazine", "hill", "w", 36, 18, Rect2(768, 384, 96, 112),
+	"mag-static": ["Static magazine", "pudding", "n", 319, 283, Rect2(768, 384, 96, 112),
 		"October, 1958. \"Build a better radio.\" I built a worse one. It works on Tuesdays."],
 	"poster-moon-shift": ["Moon Shift radio poster", "ws_cave", "w", 11, 3, Rect2(672, 640, 91, 128),
 		"Midnight With Lou. \"For everybody still up for no good reason.\" I've got a reason. It's laminated."],
-	"poster-pan-signal": ["Pan Signal radio poster", "pudding", "w", 8, 57, Rect2(768, 640, 91, 128),
+	"poster-pan-signal": ["Pan Signal radio poster", "pudding", "n", -62, 62, Rect2(768, 640, 91, 128),
 		"Breakfast With Wanda, 6:30 in the morning. I've heard there IS one."],
 	"ad-wanda": ["Coffee ad", "pudding", "n", 18, 56, Rect2(480, 128, 96, 96),
 		"\"Coffee all day.\" I tried it. By four o'clock I could hear the wallpaper."],
 	"ad-stack-shack": ["Stack Shack ad", "up_town", "n", 62, 16, Rect2(384, 128, 91, 128),
 		"\"Ladder deposit refunded at closing.\" Lunch shouldn't need a deposit. Or a permit."],
-	"poster-pot-luck": ["Pot Luck radio poster", "bk_woods", "n", 29, 38, Rect2(0, 768, 91, 128),
+	"poster-pot-luck": ["Pot Luck radio poster", "pudding", "n", -119, 215, Rect2(0, 768, 91, 128),
 		"\"One more cup and we'll solve everything.\" That's my whole method. Except I use soda."],
-	"mag-saucer": ["Saucer magazine", "up_town", "w", 48, 12, Rect2(576, 384, 91, 128),
+	"mag-saucer": ["Saucer magazine", "pudding", "w", 211, 55, Rect2(576, 384, 91, 128),
 		"\"Five signs your cup is occupied.\" I've got three of them. I'm switching to a straw."],
-	"box-dunk": ["Tender carton, on display", "pudding", "w", 28, 56, Rect2(768, 128, 96, 96),
+	"box-dunk": ["Tender carton, on display", "pudding", "w", 153, 169, Rect2(768, 128, 96, 96),
 		"Dunk Six. Six tenders. I've written to them. I've asked about seven."],
-	"ad-dot": ["Dot's repairs ad", "pudding", "n", 35, 53, Rect2(192, 0, 96, 96),
+	"ad-dot": ["Dot's repairs ad", "pudding", "n", 338, 61, Rect2(192, 0, 96, 96),
 		"\"Fixes, tunes, repairs. All of it.\" She fixed my shopping cart. It goes left now. It used to go left angrily."],
-	"ad-slight-tow": ["Slight Tow ad", "ws_stor", "n", 14, 8, Rect2(192, 128, 91, 128),
+	"ad-slight-tow": ["Slight Tow ad", "pudding", "w", 133, 197, Rect2(192, 128, 91, 128),
 		"\"We take your car places.\" So does my mother, and she stops for ice cream."],
-	"mag-lane-fever": ["Lane Fever magazine", "pudding", "w", 60, 51, Rect2(96, 384, 91, 128),
+	"mag-lane-fever": ["Lane Fever magazine", "pudding", "w", 223, 83, Rect2(96, 384, 91, 128),
 		"\"Can your ball hold a grudge?\" Mom's does. She calls it Denise."],
 	"poster-pin-drop": ["Pin Drop radio poster", "pudding", "n", 66, 63, Rect2(864, 640, 91, 128),
 		"Bowling. On the radio. Forty minutes of a rumble, and then somebody says \"Oh.\""],
@@ -79,21 +80,21 @@ const LIST := {
 		"\"Teeth to go.\" Try them on a corn cob, in the store. It's one cob. I asked. It's one cob."],
 	"poster-tight-line": ["Tight Line radio poster", "bk_woods", "n", 48, 17, Rect2(192, 768, 91, 128),
 		"You call in, with a can. On a string. It can't be tapped. It can be tripped over."],
-	"ad-cat-rinse": ["Cat Rinse ad", "up_town", "n", 33, 16, Rect2(96, 0, 91, 128),
+	"ad-cat-rinse": ["Cat Rinse ad", "pudding", "n", 158, 200, Rect2(96, 0, 91, 128),
 		"\"One wash only.\" The Commander's been. He came home clean. The van didn't come home."],
 	"poster-barn-wave": ["Barn Wave radio poster", "farm", "n", 15, 5, Rect2(768, 512, 91, 128),
 		"Gus On The Air. Weather, for the north end of one field. He's never been wrong. It's right there."],
-	"ad-gus": ["Gus's milk ad", "farm", "w", 4, 8, Rect2(480, 0, 96, 95),
+	"ad-gus": ["Gus's milk ad", "pudding", "w", 197, 139, Rect2(480, 0, 96, 95),
 		"\"Local milk from Gus.\" It ought to say cows. That sign's raised more questions than I have."],
 	"photo-roof": ["Evidence photo", "farm", "n", 9, 17, Rect2(480, 512, 96, 95),
 		"August 30, 1958. Cow. Roof. So it's been going on for YEARS, and they've always been this tidy."],
-	"mag-husk": ["Husk magazine", "farm", "n", 13, 17, Rect2(0, 384, 91, 128),
+	"mag-husk": ["Husk magazine", "pudding", "w", 223, 111, Rect2(0, 384, 91, 128),
 		"Formal wear, for corn. He looks better in that than I did at my prom. I didn't go to my prom."],
-	"mag-silo": ["Silo magazine", "farm", "w", 18, 13, Rect2(672, 384, 96, 113),
+	"mag-silo": ["Silo magazine", "pudding", "n", 342, 243, Rect2(672, 384, 96, 113),
 		"\"Silos for a stronger tomorrow.\" It's from 1958. It IS tomorrow. I don't feel stronger."],
 	"ad-regal-rest": ["Regal Rest ad", "east", "n", 10, 13, Rect2(864, 0, 91, 128),
 		"\"Someone else broke it in.\" Who? They never say who. It's always \"someone\"."],
-	"mag-hitched": ["Hitched magazine", "east", "n", 39, 17, Rect2(864, 256, 91, 128),
+	"mag-hitched": ["Hitched magazine", "pudding", "w", 276, 196, Rect2(864, 256, 91, 128),
 		"Campgrounds with vertical parking. It's got a star rating. The ship gets two. That's fair."],
 	"ad-rug-depot-9": ["Rug Depot 9 ad", "east", "n", 50, 19, Rect2(0, 128, 91, 128),
 		"\"Hide a stain with a bigger one.\" There are eight other Rug Depots. Nobody's found them. Look down."],
@@ -105,7 +106,7 @@ const LIST := {
 		"The Drizzle. Number 417. Wetproof. I've never been out in the rain. But now I could."],
 	"catalog-formal": ["Hat catalog, The Formal", "mall", "n", 16, 5, Rect2(192, 256, 96, 99),
 		"The Formal. $8.95. For special occasions. I'd have to start HAVING some."],
-	"ad-hat": ["Hat repair ad", "mall", "n", 16, 20, Rect2(576, 0, 96, 96),
+	"ad-hat": ["Hat repair ad", "pudding", "n", 174, 61, Rect2(576, 0, 96, 96),
 		"\"Clean, block, reband. Since 1948.\" Seventy years. One man. No windows. That's a calling."],
 	"box-crumb": ["Crumb Club carton", "mall", "w", 30, 8, Rect2(672, 128, 96, 97),
 		"The Crumb Club. There's a salute. I know the salute. I've known it since I was six."],
@@ -117,7 +118,7 @@ const LIST := {
 		"The Gale. It's got a chin strap. A hat with a seat belt. Somebody up here understands me."],
 	"mag-crust": ["Crust magazine", "lake", "n", 48, 6, Rect2(672, 256, 91, 128),
 		"A face in the toast. They interviewed the other slice. It said, \"I'm not surprised.\""],
-	"poster-hoot-call": ["Hoot Call radio poster", "lake", "w", 63, 20, Rect2(288, 640, 91, 128),
+	"poster-hoot-call": ["Hoot Call radio poster", "pudding", "n", 182, 232, Rect2(288, 640, 91, 128),
 		"\"An entire hour of asking who.\" It's an owl. He's asked it nine hundred times. He's a reporter."],
 	"photo-cart": ["Evidence photo", "lake", "n", 67, 24, Rect2(96, 512, 96, 96),
 		"July 21, 1999. A shopping cart, underwater, going the speed limit."],
@@ -137,6 +138,9 @@ const LIST := {
 		"\"Trust no lawn.\" And it's facing Steve's. So she knows. Mrs. Hendershot knows about the lawns."],
 }
 
+## Out in the open, where there's no wall: each of these has a board of its own to be pinned to.
+const BOARDS := ["ad-goose-works", "ad-buzz-cuts", "poster-moon", "poster-corn", "mag-silo", "poster-hoot-call", "photo-track", "ad-dot", "poster-pan-signal"]
+
 static var paper: ShaderMaterial
 static var margin: ShaderMaterial
 
@@ -147,6 +151,9 @@ static func hang(p: Place) -> void:
 		var q: Array = LIST[id]
 		if q[1] != p.key:
 			continue
+		if id in BOARDS:
+			p.edges[Vector3i(q[3], q[4], 0)] = {"kind": "board", "house": "", "shut": false}
+			p.put("bk_board", q[3] + 0.5, q[4], 0, {}, {"free": true})
 		var n := Node3D.new()
 		var at := Vector3(q[3] + 0.5, 0, q[4] + 0.085) if q[2] == "n" else Vector3(q[3] + 0.085, 0, q[4] + 0.5)
 		n.position = at
@@ -220,8 +227,10 @@ static func _where(id: String) -> String:
 	var q: Array = LIST[id]
 	if q[1] == "pudding":
 		if Rect2(8, 24, 12, 10).has_point(Vector2(q[3], q[4])): return "Upstairs, at home. Don't tell Mom."
-		var street: Array = Streets.ROWS.values().reduce(func(a: Array, b: Array) -> Array: return b if absf(b[1] + 2.0 - q[4]) < absf(a[1] + 2.0 - q[4]) else a)
-		return "On %s, %s." % [street[0], "west of my house" if q[3] < 0 else "not far from my house" if q[3] < 40 else "over by the library" if q[3] < 80 else "over by Circuit Barn" if q[3] < 122 else "downtown" if q[3] < 300 else "right over on the east side"]
+		var on := Streets.ROWS.values().filter(func(r: Array) -> bool: return (q[3] >= 0 and q[3] < 118 and r[0] in ["Maple Street", "Gravy Boulevard"]) or r[2].any(func(part: Array) -> bool: return q[3] >= part[0] and q[3] < part[1]))
+		var street: Array = on.reduce(func(a: Array, b: Array) -> Array: return b if absf(b[1] + 2.0 - q[4]) < absf(a[1] + 2.0 - q[4]) else a)
+		var part := "way out west" if q[3] < -60 else "west of my house" if q[3] < 0 else "not far from my house" if q[3] < 40 else "over by the library" if q[3] < 80 else "over by Circuit Barn" if q[3] < 122 else "right over on the east side" if q[3] >= 300 else "up on the north side" if q[4] < 14 else "downtown"
+		return "%s %s, %s." % ["By" if id in BOARDS else "On", street[0], "way down south" if q[4] > 206 and absi(q[3]) < 60 else part]
 	return {"basement": "Very close to the chair.", "up_town": "In Upper Pudding. The turn's just past Circuit Barn.", "bk_woods": "In the woods. There's a gap in the trees, by the library.", "farm": "On a farm.", "east": "Out on Route 9.", "mall": "In a mall with no shops.", "hill": "Up a hill.", "lake": "By a lake.", "fair": "At a fair.", "under": "Underneath.", "moon": "Somewhere with no weather.",
 		"school": "At the high school. It's only open after dark.", "ws_stor": "In the storage units, across from the bowling.", "ws_cave": "Behind a waterfall.", "ws_meet": "Behind the beige door, at the mall."}[q[1]]
 
