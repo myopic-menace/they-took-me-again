@@ -30,7 +30,7 @@ const SKILLS := [
 	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I waited.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on purpose.", "I asked about her knee. She's got TWO of them. We did both.", "There was a silence. I didn't put a fact in it.", "I said \"you too\", and it was the right time to say it.", "Somebody waved. I waved back. We were BOTH finished at the same time.", "I remembered his kid's name. He had to look it up."]],
 	["snack", "Snacking", "Food does more good.", ["I can taste the year.", "I've started bringing my own napkin. It's got my initials on it.", "I've stopped chewing the easy ones.", "I had one now, and I saved one for later. Later was the porch.", "I can tell which side it was fried on.", "I shared one. I gave him the good one. I don't know what's happening to me.", "There's a right order. It's crispy, soft, crispy."]],
 	["detect", "Detecting", "Each case he closes is worth 1 more credibility.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice.", "I didn't say anything. I just raised the brim. He told me everything.", "It's never who you think. So I've started thinking of somebody else.", "I looked at the shoes first. It's always in the shoes.", "I was wrong twice, and I got there quicker."]],
-	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed down. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
+	["sit", "Sitting", "People sit down beside him.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed down. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
 ]
 const TOP := 10
 
@@ -79,9 +79,16 @@ static func learn(id: String, xp: float, says := true) -> void:
 	Sound.play("clue", -6.0)
 	for q: Array in SKILLS:
 		if q[0] == id:
-			Game.me.ui.toast("%s: level %d" % [q[1], now], q[2], Color("9ad0ff"))
+			var opened := Knacks.up(id, now)
+			Game.me.ui.toast("%s: level %d" % [q[1], now], opened if opened != "" else q[2], Color("9ad0ff"))
 			if Game.me.busy == 0:
 				Game.me.bark(q[3][(now - 1) % q[3].size()])
+
+
+## What a skill does for him by now, for its page in the coat.
+static func does(id: String) -> String:
+	for q: Array in SKILLS: if q[0] == id: return q[2] + "\n" + Knacks.page(id)
+	return ""
 
 
 static func pace(run: bool, sneaking: bool) -> float:
@@ -92,7 +99,7 @@ static func pace(run: bool, sneaking: bool) -> float:
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst")
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * KnMenu.fed()
 
 
 static func people() -> float:
