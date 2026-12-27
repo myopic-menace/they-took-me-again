@@ -168,10 +168,12 @@ static func door(s: Story, lot: String) -> bool:
 		Sound.play("thud", -8.0, 1.5)
 	await g.wait(0.6)
 	await g.talk((RUNG if i == 0 else KNOCKED)[n % 3])
-	if has(lot): await g.talk([[V, "No, it's still doing it! Try next door!"]])
-	else:
-		await Crane.scene(g, ASKED[lot].talk)
-		sub()[lot] = true
+	if has(lot):
+		await g.talk([[V, "No, it's still doing it! Try next door!"]])
+		g.loose()
+		return true
+	await Crane.scene(g, ASKED[lot].talk)
+	sub()[lot] = true
 	g.loose()
 	Sides.found(g, SIDE.id, ASKED[lot].found)
 	if many() == LOTS.size(): await g.talk([["Norb", "That's five doors, and it went off at every one of them. While I was STANDING there."], ["Norb", "It knows when I'm coming. So I won't come. I'll already BE there."], ["Norb", "I need a hedge."]])

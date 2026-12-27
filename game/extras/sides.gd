@@ -30,6 +30,9 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
+	"sd_pair": {"One Peterson": "We nearly entered. We couldn't agree on a leg.", "Lady With A Leash": "I've been tied to somebody for nine years, dear. He's a terrier.", "Paperboy": "COAT WINS DERBY! Read all about it!"},
+	"sd_nightlog": {"One Peterson": "She's asked if we can do Fridays.", "Paperboy": "She's given me a PENCIL. She says I'm up early anyway.", "Man With A Ladder": "I'm in it. \"Up.\" And then, \"Still up.\""},
+	"sd_tomorrow": {"One Peterson": "I read that I'd be out walking. So I went out walking.", "Paperboy": "I've got two weeks of papers, and they're all WRONG now!", "Man With A Ladder": "It said I'd be up this by noon. I thought, \"Well, I'd better.\""},
 	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
 	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
 	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already IN.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
@@ -64,6 +67,9 @@ const ECHO := {
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
 const WORD := {
+	"sd_pair": "There's a sign-up sheet by the town square, for the Ankle Derby. Your name's on it.",
+	"sd_nightlog": "Mrs. Hendershot's been staring at her own clipboard all morning. It's on the hook by her front door.",
+	"sd_tomorrow": "Somebody's left a whole bundle of papers by the newspaper box on Maple Street. It says not to open it.",
 	"sd_bells": "There's a flyer up on Waffle Street, the downtown end. They can't get any PEACE up there.",
 	"sd_last": "Bruno's down to ONE sandwich. Prime Suspects, on Gravy Boulevard, downtown. There's a sign.",
 	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
@@ -98,6 +104,9 @@ const WORD := {
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
+	"sd_pair": ["sd_pr_sign", "There's a sign-up sheet. And my NAME's on it."],
+	"sd_nightlog": ["sd_nl_clip", "Mrs. Hendershot's left her clipboard out. I'm in it."],
+	"sd_tomorrow": ["sd_to_bundle", "There's a bundle of papers. It's got tomorrow's DATE on it."],
 	"sd_bells": ["sd_be_flyer", "There's a flyer on a stick. It's in a lot of different handwriting."],
 	"sd_last": ["sd_lo_board", "\"ONE MEATBALL SANDWICH LEFT.\" One."],
 	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
@@ -306,7 +315,7 @@ static func _indoors(g: Game, dt: float) -> void:
 
 
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
-const START := {"sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+const START := {"sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
 	"sd_slips": [322, 127], "sd_acre": [6, 229]}
 const OUT := 95.0 # metres from his own front door that count as a long way

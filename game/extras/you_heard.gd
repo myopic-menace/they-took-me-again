@@ -7,6 +7,15 @@ extends RefCounted
 const REST := 150.0 # seconds between two
 
 const HEARD := {
+	"sd_pair": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "He walked past this morning, dear. The Jogging Man. WALKED."], ["Norb", "How far?"], ["Mrs. Hendershot", "Nine steps. Then he heard something."]],
+		"Regular Steve": [["Regular Steve", "I HAVE WRITTEN TO GLENN."], ["Norb", "What did he say?"], ["Regular Steve", "NOTHING. HE IS VERY WISE."]]},
+	"sd_nightlog": {
+		"Dot": [["Dot", "Three moths."], ["Norb", "What?"], ["Dot", "Last night. Three. She likes a number."]],
+		"Kiran": [["Kiran", "So I got a B, man."], ["Norb", "In WHAT?"], ["Kiran", "Nothing. She says my nothing's coming along."]]},
+	"sd_tomorrow": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I didn't spill it today, son."], ["Norb", "What HAPPENED?"], ["Sheriff Buckley", "Nothing. I've got a clean shirt on over a clean shirt. I'm very warm."]],
+		"Kiran": [["Kiran", "I was on time again, man."], ["Norb", "How is it?"], ["Kiran", "There's nobody HERE, dude. There's a whole hour of it."]]},
 	"sd_bells": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I bought one of those bells, dear. Nine dollars. I had to send it back."], ["Norb", "Did it go off by ITSELF?"], ["Mrs. Hendershot", "It went off with somebody standing there. I like to know before that."]],
 		"Kiran": [["Kiran", "So like, nobody was ringing the bell, man?"], ["Norb", "EVERYBODY was ringing the bell."], ["Kiran", "Whoa."], ["Kiran", "That's kind of the same thing, though."]]},
