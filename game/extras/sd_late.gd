@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_late"): quill (she's told him), got (he's been caught, and Norb has the book), lost, at.
 
-const SIDE := {"id": "sd_late", "n": 1.5, "title": "Sixteen Years Overdue", "sticker": "print",
+const SIDE := {"id": "sd_late", "n": 1.55, "title": "Sixteen Years Overdue", "sticker": "print",
 	"lead": "A teacher stepped on my foot and ran. All I did was say hello. With a library card.",
 	"truth": "He had every page but the last one. Ms. Quill had the last one, and none of the others. They've both been stuck for sixteen years, two streets apart."}
 const HIM := "Substitute Teacher"

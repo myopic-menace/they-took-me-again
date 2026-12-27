@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_left"): leg (how many places it's been to), there (he knows who's driving), lost, at.
 
-const SIDE := {"id": "sd_left", "n": 1.8, "title": "The Left One", "sticker": "print",
+const SIDE := {"id": "sd_left", "n": 1.85, "title": "The Left One", "sticker": "print",
 	"lead": "I left two sandals on the porch. There's one. The other one's DRIVING AWAY.",
 	"truth": "It wasn't a thief. It was a real estate agent with one shoe and her nephew's car. She sold the house in my left sandal."}
 const HER := "Real Estate Agent"
