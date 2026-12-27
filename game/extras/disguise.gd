@@ -370,7 +370,8 @@ static func robot(g: Game) -> void:
 	from["tr"] = SdTour # out in the street, with nobody on guard
 	for id: String in WEAR:
 		if not from.has(id): bad.call("nothing's for " + id)
-		if not SOLD.has(id) and not FileAccess.get_file_as_string(from[id].resource_path).contains("Disguise.give(g, "): bad.call("nobody gives him " + id)
+		var code := FileAccess.get_file_as_string(from[id].resource_path) # the finished game has none to read
+		if not SOLD.has(id) and code != "" and not code.contains("Disguise.give(g, "): bad.call("nobody gives him " + id)
 		if not ResourceLoader.exists("res://art/face-norb-as-%s.webp" % id): bad.call("there's no painting of " + id)
 		for l: Dictionary in [WHAT, HAIL, MOM]: if not l.has(id): bad.call("no words for " + id)
 		give(g, id, true)
