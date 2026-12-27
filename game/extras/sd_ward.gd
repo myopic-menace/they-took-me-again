@@ -178,10 +178,12 @@ static func _listen(g: Game, who: String) -> void:
 		await g.say(who, l[k * 2 + 1])
 		if l[k * 2] != "Mm-hm.":
 			sub()["slip"] = int(sub().get("slip", 0)) + 1
+			g.hush()
 			g.loose()
 			g.bark(Fresh.of(["I EXPLAINED something. Doctors don't explain. They say \"Mm-hm.\"", "It's just two sounds. \"Mm.\" And \"hm.\" I can do two sounds."]))
 			return
 	heard()[who] = 1
+	g.hush()
 	g.loose()
 	Sound.play("clue", -6.0)
 	g.ui.toast("%d of %d" % [heard().size(), ILL.size()], q.said, Color("9ad0c8"))
