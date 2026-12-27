@@ -89,6 +89,8 @@ static func num() -> int: return int(sub().get("i", 0))
 static func state() -> int: return int(sub().get("st", IDLE))
 static func job() -> Dictionary: return JOBS[mini(num(), JOBS.size() - 1)]
 static func out() -> bool: return Sides.on(SIDE.id) and num() < JOBS.size() and state() != IDLE
+## Whether he's handed in the picture of that already, good or not.
+static func shot(id: String) -> bool: return JOBS.slice(0, num()).any(func(q: Dictionary) -> bool: return q.id == id)
 static func card_up() -> bool: return Sides.on(SIDE.id) and state() == IDLE and num() < JOBS.size() and G.seconds >= float(sub().get("next", 0.0)) and Cases.closed() >= GATE[num()] and (Hours.whole() or not (job().has("sun") or job().has("night")))
 static func at_(q: Dictionary) -> Vector3: return Vector3(q.at[0], 0, q.at[1])
 static func here(g: Game) -> bool: return out() and _there(g.place) and g.norb != null and g.place.inside < 0 and g.norb.position.distance_to(at_(job())) < job().r
@@ -295,7 +297,7 @@ static func tick(g: Game, dt: float) -> void:
 	if here(g) and g.busy == 0 and not sub().get_or_add("here", {}).has(job().id):
 		sub().here[job().id] = 1
 		Sound.play("clue", -8.0)
-		g.bark(job().here)
+		g.bark("I know what it says at night. I know who it's for. But they want a picture. ...It flickered." if job().id == "motel" and RightTime.closed("theend") else job().here)
 
 
 ## Whoever and whatever it needs, before he gets there.

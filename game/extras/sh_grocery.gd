@@ -147,6 +147,7 @@ static func _still(q: Dictionary, cart: Dictionary) -> String: return " and ".jo
 
 
 static func _till(s: Story) -> void:
+	if await Sides.first(s, "@Geneva"): return # it's her he wants, and this is where she stands
 	var g := s.g
 	var l := list()
 	if not l.has("which"):

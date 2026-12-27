@@ -6,6 +6,8 @@ extends RefCounted
 
 static func fits(when: String) -> bool:
 	if when.begins_with("box:"): return kept(when.substr(4))
+	if when.begins_with("side:"): return Sides.at(when.substr(5)) == Sides.DONE
+	if when.begins_with("shot:"): return SdDesk.shot(when.substr(5))
 	var festive := RealDays.today() if RealDays.told() else ""
 	match when:
 		"snow": return Game.me != null and Game.me.place != null and Seasons.white(Game.me.place)

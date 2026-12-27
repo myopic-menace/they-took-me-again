@@ -45,10 +45,10 @@ static func note() -> Dictionary:
 	var late := "" if open() else " (They open at seven.)"
 	if all_three(): return {"hint": "Crane's in Spoon & Save, by the free samples, telling people how it was done. And I've got three things that say it wasn't." + late + Crane.note(SIDE.id), "at": "@" + IN if Game.me.place.folk.has(IN) else "sh_gr_door"}
 	var l: Array = []
-	if not has("gen"): l.append("ask Geneva, at the register, if she did it")
-	if not has("pen"): l.append("find out who's had the good pen")
-	if not has("box"): l.append("look at the old pictures, in the box by the carts")
-	return {"hint": "Spoon & Save, downtown. I should " + (", and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]) + "." + late + Crane.note(SIDE.id), "at": "gr_till" if not has("gen") or not has("pen") else "sd_ma_box"}
+	if not has("gen"): l.append("ask Geneva, at the register")
+	if not has("pen"): l.append("see who's had the good pen")
+	if not has("box"): l.append("look in the box by the carts")
+	return {"hint": "Spoon & Save, downtown. I should " + (", and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0]) + "." + late + Crane.note(SIDE.id), "at": "@Geneva" if not has("gen") else "sd_ma_pen" if not has("pen") else "sd_ma_box"}
 
 
 static func got() -> Array:
@@ -239,6 +239,7 @@ static func _show(g: Game) -> void:
 		await g.talk([[], [["Norb", "It drew itself."], [Crane.WHO, "I've printed worse."], ["Norb", "...No. It had to sign for the pen."]], [["Norb", "The horse. He's been outside that door every night for years."], ["Geneva", "He's bolted down, hon."], ["Norb", "...That's what I'd say, if I was covering for a horse."]]][i])
 	var k: Person = p.folk[KENNY]
 	await g.walk(k, p.nearest_free(Vector3(c.x + 15.3, 0, c.y + 11.2)))
+	w.position = p.nearest_free(Vector3(c.x + 16.8, 0, c.y + 10.6)) # where she can see it, and we can see her
 	g.face(k, g.norb)
 	g.face(g.norb, k)
 	g.face(w, k)
@@ -345,8 +346,9 @@ class Whiskers extends Turns.Desk:
 				var from := mid + Vector2(x * (1.5 + u * 17.0), 9.5 + u * 1.5) * k
 				draw_line(from, from + Vector2(x * (2.0 + day * 0.14), 3.0 + day * 0.09) * k, ink, 1.7 * k)
 		if day > 28.0: for x: float in [-1.0, 1.0]: draw_arc(mid + Vector2(x * 21.0, 9.0) * k, 4.5 * k, 0.4 if x > 0.0 else PI - 0.4, (2.6 if x > 0.0 else PI - 2.6) - (PI if x > 0.0 else -PI), 10, ink, 1.6 * k)
-		block(Rect2(r.position + Vector2(4, 140) * k, Vector2(104, 20) * k), "YOUR MANAGER TODAY", int(13 * k), Color("3a7a4a"), Kit.bold, true)
-		block(Rect2(r.position + Vector2(4, 160) * k, Vector2(104, 26) * k), "KENNY", int(20 * k), INK, Kit.bold, true)
+		var big := k > 1.5 # there's no room for all of it on the small ones
+		if big: block(Rect2(r.position + Vector2(4, 137) * k, Vector2(104, 20) * k), "YOUR MANAGER TODAY", Atlas.fits("YOUR MANAGER TODAY", 100.0 * k, 22), Color("3a7a4a"), Kit.bold, true)
+		block(Rect2(r.position + Vector2(4, 156 if big else 146) * k, Vector2(104, 28) * k), "KENNY", int(20 * k), INK, Kit.bold, true)
 
 	func _draw() -> void:
 		frame("FIVE WEEKS OF KENNY", "" if done > 0.0 else ("%s: move it along     %s: put it down     %s leaves it" if held else "%s: pick one     %s: pick it up     %s leaves it") % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
@@ -430,7 +432,8 @@ static func robot(g: Game) -> void:
 		for i in 3:
 			await s.use("@" + KENNY)
 			await s.use("@" + IN)
-		await s.use("@Geneva")
+		await s.use("gr_till" if late == 0 else "@Geneva") # she's at the register
+		if not has("gen"): bad.call("the register only talks about the list")
 		await s.use("sd_ma_pen")
 		if not all_three() or note().at != "@" + IN: bad.call("he hasn't got all three")
 		await s.use("@" + IN)
