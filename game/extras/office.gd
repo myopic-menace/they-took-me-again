@@ -199,7 +199,10 @@ static func _keys(s: Story) -> void:
 	await g.walk(g.norb, g.place.nearest_free(Vector3(11.4, 0, 7.8)))
 	g.face(mom, g.norb)
 	g.face(g.norb, mom)
-	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the racks."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."]])
+	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the racks."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."], ["Mom", "I'll get out of your way, hon. Somebody might come in."]])
+	await g.walk(mom, g.place.nearest_free(g.place.spots["door"]))
+	if g.place.folk.has("Mom"): g.place.drop("Mom")
+	Sound.play("door")
 	Sound.play("win")
 	g.ui.toast("The office is yours", "Some people won't come to a basement. They'll come here. So will anybody with a small thing on their mind.", UI.AMBER)
 

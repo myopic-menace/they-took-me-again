@@ -239,7 +239,11 @@ static func _busy(g: Game, who: String) -> bool:
 
 static func ready(g: Game) -> bool:
 	return not g.robot and G.hero == "Norb" and G.special == "" and g.place.key in ["basement", "of_office"] and g.busy == 0 and g.story.cases_open() and not g.story.now.get("no_cases", false) and g.guards.is_empty() \
-		and g.hour > 8.5 and g.hour < 20.0 and SmallGuest.now.is_empty() and g.ui.toasts.get_child_count() == 0 and G.seconds >= float(box().get("next", 0.0)) and g.place.folk.values().all(func(p: Person) -> bool: return p == g.norb or not p.visible)
+		and g.hour > 8.5 and g.hour < 20.0 and SmallGuest.now.is_empty() and g.ui.toasts.get_child_count() == 0 and G.seconds >= float(box().get("next", 0.0)) and alone(g)
+
+
+## Nobody else is down there with him. Zib doesn't count: by the end he's there for good, and he can be furniture.
+static func alone(g: Game) -> bool: return g.place.folk.values().all(func(p: Person) -> bool: return p == g.norb or not p.visible or p.who == "Zib")
 
 
 static var _home := 0.0
@@ -269,6 +273,7 @@ static func come(g: Game, c: Dictionary) -> void:
 	now = {"g": g, "at": g.place, "id": c.id, "name": c.client.who, "ask": c.client if c.id == "" else {}, "wait": 3.4, "path": PackedVector3Array(), "who": null, "there": false, "said": 0.0}
 	Sound.play("ding")
 	g.bark("That's the door. MY door." if g.place.key != "basement" else "That's the front door. ...Mother says it's for me." if sub("known").is_empty() else Fresh.of(["That's the front door. Mother says it's for me.", "Somebody's asked for me at the door. Mother's showing them down.", "There's somebody here for me. I can hear Mother telling them to watch the third step."]))
+	if g.place.folk.has("Zib"): g.bark(Fresh.of(["I will be a lamp.", "I am not here. I've practiced.", "Tell them I came with the couch."]), g.place.folk["Zib"])
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -528,6 +533,8 @@ static func robot(g: Game) -> void:
 		var there := "of_office" if c.client.has("office") else "basement"
 		if G.place != there: await g.go(there, "in" if there == "of_office" else "room", 0.0, true)
 		g.ui.fade(0.0, 0.01)
+		if there == "basement" and not g.place.folk.has("Zib"): g.place.person("Zib", 7.3, 4.5, 270) # as he is once it's all over
+		if not alone(g): bad.call("nobody would knock in %s, with %s there" % [there, g.place.folk.keys()])
 		come(g, c)
 		for n in 900:
 			_go(g, 0.05)
