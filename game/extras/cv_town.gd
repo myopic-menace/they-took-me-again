@@ -483,10 +483,9 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 
 # ================================================================ opening hours
 
-## In the first chapters the story says what time it is, so nobody shuts on him.
+## In some parts of the story the clock stands still, and nobody shuts on him by day (Hours.trading).
 static func open(id: String) -> bool:
-	if not Hours.whole(): return true
-	return G.hour >= float(INFO[id].hours[0]) and G.hour < float(INFO[id].hours[1])
+	return Hours.trading(INFO[id].hours[0], INFO[id].hours[1])
 
 
 static func _within(p: Place, id: String, at: Vector3) -> bool:
