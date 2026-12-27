@@ -930,6 +930,8 @@ class Costume extends Mini:
 	var told := false
 	var said := "Three judges. I've got their notes. I found them. In their bags."
 
+	func teach() -> Array: return ["Each judge has a note about what they like.", "Change the four parts till every note's true, then try it on.", "They only say how many you've got right."]
+
 	func matters() -> int: return 1
 
 	func begin() -> void:

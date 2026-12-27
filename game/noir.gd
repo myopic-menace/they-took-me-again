@@ -736,7 +736,7 @@ class Lineup extends Mini:
 				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: out(i)
 
 	func _draw() -> void:
-		frame("THE LINEUP", "Left and right choose. %s sends one home." % Controls.key("use"))
+		frame("THE LINEUP", "Send home whoever doesn't match. %s: that one." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("1a1a1e"))
 		draw_rect(Rect2(r.position + Vector2(20, 78), Vector2(800, 300)), Color("d8d6cc"))

@@ -951,6 +951,8 @@ class Duel extends Mini:
 	var clock := 0.0
 	var said := ""
 
+	func teach() -> Array: return ["Whoever's turn it is calls a number. The bigger one wins the card.", "So play a card, and call its best number.", "First to three."] if twist() == "" else []
+
 	func begin() -> void: deal()
 
 	func deal() -> void:
