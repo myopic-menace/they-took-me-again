@@ -209,7 +209,7 @@ static func _backs(p: Place) -> void:
 static func _north(p: Place) -> void:
 	for q: Array in [[3.4, 17.6, "a8b8a0"], [35.0, 48.4, "e8e4d8"], [74.4, 88.0, "c8a878"], [104.6, 117.4, "a8b8a0"]]:
 		_yard(p, q[0], q[1], 74.4, 78.4, q[2])
-	_put(p, "swing", 8.0, 76.6)
+	_put(p, "swing", 8.0, 76.6, 0, {"bare": 1})
 	_put(p, "birdbath", 13.4, 76.4, 0, {}, u("bsc_bath", "A bird bath", "There's a towel folded over the side. It's a very small towel."))
 	_put(p, "bsc_line", 41.4, 76.6, 0, {"n": 4})
 	_put(p, "mower", 46.4, 76.0, 40, {}, u("bsc_mower", "A lawn mower", "It's still warm. The grass isn't any shorter. So what's it been doing?"))
@@ -234,7 +234,7 @@ static func _yard(p: Place, x0: float, x1: float, z0: float, z1: float, c: Strin
 static func _south(p: Place) -> void:
 	_put(p, "picnic", 24.0, 130.4)
 	p.put("sign", 40.0, 128.6, 0, {"t": "END OF TOWN (SO FAR)", "w": 2.4, "h": 0.4, "y": 0.7, "px": 0.19}, u("bsc_end", "A sign", ["\"END OF TOWN (SO FAR).\" It's the \"SO FAR\" that keeps me up.", "They've built the rest of the town BEHIND it. Nobody's told the sign."]))
-	_put(p, "swing", 84.0, 130.8)
+	_put(p, "swing", 84.0, 130.8, 0, {"bare": 1})
 
 
 # ================================================================ things, built

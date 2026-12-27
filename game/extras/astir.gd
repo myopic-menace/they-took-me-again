@@ -280,7 +280,7 @@ static func off_duty(g: Game, w: String) -> bool:
 	if _cast(g, w): return false
 	if g.story.goal_id() == "@" + w or (g.story.now.get("on", {}) as Dictionary).has("@" + w): return false
 	if Petty.on() and Petty.wants("@" + w): return false
-	return not sent_to().has("@" + w)
+	return not sent_to().has("@" + w) and not WeeHours.heard_from().has(w)
 
 
 static var _sent := {}

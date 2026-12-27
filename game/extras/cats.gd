@@ -43,7 +43,7 @@ const FACTS := [
 ## They end up on the nearest bit of floor. The first is for a town that hasn't got its new streets yet.
 const HAUNTS := {
 	"ash": [["pudding", 22.0, 43.4], ["fair", 31.0, 22.4], ["longbox", 5.4, 3.4], ["pudding", "big_park", 57.0, 24.0], ["pudding", "B6", 12.0, 10.0], ["pudding", "community", 2.0, 16.5]], # wherever there'd be people looking
-	"margot": [["pudding", 34.0, 43.6], ["mall", 41.0, 20.0], ["up_town", 18.0, 40.0], ["pudding", "church", 17.5, 37.0], ["pudding", "radio", 36.5, 14.5], ["pudding", "middle", 2.0, 19.0]], # wherever it carries
+	"margot": [["pudding", 35.4, 43.2], ["mall", 41.0, 20.0], ["up_town", 18.0, 40.0], ["pudding", "church", 14.5, 43.0], ["pudding", "radio", 37.5, 9.0], ["pudding", "middle", 2.0, 19.0]], # wherever it carries, and out in the open: she's heard, so she's looked for
 	"magnus": [["pudding", 68.0, 43.6], ["lake", 36.0, 28.0], ["up_town", 7.0, 14.2], ["pudding", "C5", 12.0, 10.0], ["pudding", "P5", 12.0, 10.0], ["pudding", "M1", 12.0, 10.0]], # yarn, socks, rope, fishing line
 	"chip": [["pudding", 19.5, 36.9], ["lake", 30.0, 24.0], ["farm", 24.0, 32.0], ["pudding", "small_park", 40.0, 38.0], ["pudding", "garden", 25.0, 16.0], ["pudding", "big_park", 80.0, 38.0]], # grass, and room
 	"alice": [["pudding", 60.0, 37.2], ["mall", 58.0, 26.0], ["east", 46.0, 30.0], ["pudding", "storage", 46.5, 16.0], ["pudding", "grocery", 46.5, 16.0], ["pudding", "C3", 12.0, 10.0]], # where there's something to get into
@@ -316,11 +316,9 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 	match who:
 		"ash": if far < 6.0: face(n, off, dt) # is anybody looking?
 		"margot":
-			if far < 7.0: face(n, off, dt)
-			if c.t <= 0.0 and far < 18.0 and not g.tied(): # she's heard before she's seen
-				c.t = randf_range(9.0, 16.0)
-				Sound.play("meow", -9.0 - far, 0.85)
-				if far < 8.0: g.bark(Fresh.of(YELLS), n)
+			if far < 12.0: face(n, off, dt)
+			if c.t <= 0.0 and far < CALLS and not g.tied() and g.place.room_of(g.norb.position) == g.place.room_of(n.position): # she's heard before she's seen
+				yell(g, c, far)
 		"magnus":
 			if c.t <= 0.0:
 				c.mode = "spin"
@@ -348,6 +346,31 @@ static func live(g: Game, who: String, c: Dictionary, dt: float) -> void:
 				c.mug.position = Vector3(c.home.x, 0, c.home.z) + Vector3(0.2 + a * 0.32, 0.36 * (1.0 - maxf(0.0, a - 0.55) / 0.45) + 0.05 * float(a >= 1.0), 0.16 + a * 0.16)
 				c.mug.rotation.z = -maxf(0.0, a - 0.5) * 3.2
 				if a >= 1.0: Sound.play("clunk", -8.0, 1.4)
+
+
+const CALLS := 18.0 # how far off she's heard
+const SEES := 9.0 # and from here on she's on the screen, so there are words over her
+const ENOUGH := 4 # she's told him this many times where she is. She'll do it herself
+
+## From her side, louder with every step he takes towards her, and more often. Nobody's to look for her for long: if he's been about and
+## hasn't found her, she comes and finds him. Once he's said hello she's got less to say.
+static func yell(g: Game, c: Dictionary, far: float) -> void:
+	var n: Node3D = c.node
+	c["told"] = int(c.get("told", 0)) + 1
+	c.t = randf_range(30.0, 45.0) if c.has("petted") else lerpf(5.0, 12.0, far / CALLS) * randf_range(0.9, 1.2)
+	Sound.from(n.position, "meow", -6.0 - far * 1.25, 0.85)
+	if far < SEES: g.bark(Fresh.of(YELLS), n)
+	if c.has("petted") or c.told < ENOUGH or far < 2.5 or Bike.on: return
+	c.told = 0
+	var me := g.norb.position
+	for i in 8:
+		var to := g.place.nearest_free(me + ((n.position - me) * Vector3(1, 0, 1)).normalized().rotated(Vector3.UP, (i + 1) / 2 * (1 if i % 2 else -1) * TAU / 8.0) * 1.4)
+		if g.place.sky and g.place.underfoot(to) == Roads.ASPHALT or to.distance_to(me) > 2.5: continue # not in the middle of the street
+		var way := g.place.path(n.position, to)
+		if way.is_empty() or way[-1].distance_to(to) > 0.6: continue
+		c.path = way
+		c.mode = "go"
+		return
 
 
 static func face(n: Node3D, off: Vector3, dt: float) -> void:
@@ -397,6 +420,7 @@ static func use(s: Story, id: String) -> bool:
 		Medals.give(g)
 		G.save()
 	else: g.bark(AGAIN[who][int(met()[who]) % 4])
+	if here.has(who): here[who]["petted"] = true
 	react(g, who)
 	return true
 
@@ -534,6 +558,19 @@ static func robot(g: Game) -> void:
 			await use(g.story, "cats_" + who)
 			for t in 100: tick(g, 0.05)
 			if c.node.position.y > 0.6: bad.call("it's taken off")
+	_clear(g.place) # he hears her, and he's no good at looking
+	here = {}
+	_at = g.place
+	var out := g.place.nearest_free(g.place.spots.values()[0])
+	add(g.place, "margot", out)
+	g.norb.position = out
+	for i in 8:
+		var to := g.place.nearest_free(out + Vector3(8, 0, 0).rotated(Vector3.UP, i * TAU / 8.0))
+		if not g.place.path(out, to).is_empty() and g.place.room_of(to) == g.place.room_of(out) and to.distance_to(out) > g.norb.position.distance_to(out): g.norb.position = to
+	var far_ := g.norb.position.distance_to(out)
+	for t in 1800: tick(g, 0.05)
+	var now_ := g.norb.position.distance_to(here.margot.node.position)
+	if far_ < 4.0 or now_ > 2.6: push_error("ROBOT FAILED she was %.1f away, and she's still %.1f away" % [far_, now_])
 	if not medal("cats_all"): push_error("ROBOT FAILED he hasn't met them all: %s" % [met()])
 	await g.go("basement", "room")
 	if not medal("cats_pile") or here.size() != 5: push_error("ROBOT FAILED they haven't all come")

@@ -101,8 +101,6 @@ static func _go(g: Game, dt: float) -> void:
 		now.wait = 2.6
 		Sound.play("steps")
 		g.bark("Hi.", now.kid)
-		if num("n") == 0 and not box().has("told"): g.ui.toast("Somebody small", "Nobody let him in. Talk to him when he stops at something.", Color("ffd86a"))
-		box()["told"] = 1
 		return
 	var kid: Person = now.kid
 	if g.busy > 0: # he's being spoken to
@@ -141,6 +139,12 @@ static func _there(g: Game) -> void:
 	g.bark(now.l[now.i][1], kid)
 	if kid.position.x > 10.0 and g.norb.position.x < 10.0: g.bark("He's gone around the corner.")
 	now.wait = 7.5
+
+
+## For the box in the corner, like the things in the street (trouble.gd).
+static func says() -> Array:
+	if now.is_empty() or now.kid == null or now.at != Game.me.place: return ["", ""]
+	return ["Somebody small", "Talk to him when he stops to look at something."]
 
 
 static func wants(id: String) -> bool:

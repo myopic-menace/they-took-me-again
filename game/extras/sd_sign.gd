@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_sign"): saw, k (undercover.gd), found {who: 1}, over (only Odessa's left)
 
-const SIDE := {"id": "sd_sign", "n": 3.45, "title": "Sign Here", "sticker": "question", "ahead": true,
+const SIDE := {"id": "sd_sign", "n": 3.5, "title": "Sign Here", "sticker": "question", "ahead": true,
 	"lead": "There's a parcel nobody'll sign for. It's been to City Hall nine times. Every time, the coffee's hot and the room's empty.",
 	"truth": "Nothing's received till it's been stamped \"RECEIVED\". They'd lost the stamp. The new one was in the parcel."}
 const KEY := "sdmail"

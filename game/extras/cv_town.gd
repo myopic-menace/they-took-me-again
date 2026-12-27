@@ -164,6 +164,8 @@ static func _building(p: Place, id: String, x: int, z: int) -> void:
 		_inside(p, id, x, z)
 	else: # nobody's getting in, and nobody's seeing through it
 		p.houses[h] = {"rect": Rect2i(x, z, w, d), "o": {"roof": "none"}, "lines": [], "roof": null} # for his map
+		if id == "water": p.houses[h].o["body"] = Rect2i(0, 0, 9, 7) # the rest of it's yard
+		if id == "power": p.houses[h].o["body"] = Rect2i(0, 2, 16, 8)
 		var solid: Array = {"court": [[0, 0, 16, 10], [16, 1, 9, 8]], "water": [[0, 0, 9, 7], [11, 1, 19, 9]], "power": [[0, 2, 16, 8], [17, 3, 12, 6]], "elem": [[0, 0, 32, 9]], "high": [[0, 0, 24, 11], [24, 0, 14, 12]]}.get(id, [[0, 0, w, d]])
 		for q: Array in solid:
 			var see: bool = q[0] > 0 and id in ["water", "power"] # tanks and wires
@@ -343,7 +345,7 @@ static func _grounds(p: Place, id: String, x: int, z: int, yard := Rect2i()) -> 
 			_yard(p, id, x, z, {"c": "7a9ab0"}, yard)
 			p.put("cv_flag", x + 12.6, z + 14.0, 0, {"c": "3a6a9a"})
 			p.put("cv_court", x + 22.0, z + 14.0, 0, {}, {"free": true})
-			p.put("swing", x + 4.6, z + 15.4)
+			p.put("swing", x + 4.6, z + 15.4, 0, {"bare": 1})
 			p.put("hoop", x + 30.0, z + 12.6, 0)
 			p.put("bench", x + 9.0, z + 12.0, 0)
 			for k: float in [2.0, 8.6]: p.put("tree", x + k, z + 17.4, 0, {"n": int(k), "s": 0.8})
