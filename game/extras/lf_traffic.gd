@@ -167,6 +167,7 @@ static func start(g: Game, leg: Dictionary, far: float, kind := "", o := {}) -> 
 	c.kind = kind
 	c.n = Kit.prop(kind, {"c": PAINT[randi() % PAINT.size()]} if o.is_empty() else o)
 	p.add_child(c.n)
+	if Hours.dark(g.hour): g.life._headlights(c.n)
 	c.n.position = Vector3(at.x, 0, at.y)
 	c.n.rotation.y = atan2(leg.d.x, leg.d.y)
 	_ahead(p, c)

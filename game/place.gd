@@ -305,7 +305,7 @@ func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_
 func speaker(who: String, from: Vector3) -> Person:
 	var best: Person = null
 	for id: String in folk:
-		if id != who and not id.begins_with(who + ", ") or not is_instance_valid(folk[id]): continue
+		if id != who and not id.begins_with(who + ", ") and not (", " in id and who.begins_with(id.get_slice(", ", 0) + " ")) or not is_instance_valid(folk[id]): continue
 		if best == null or folk[id].position.distance_to(from) < best.position.distance_to(from): best = folk[id]
 	return best if best and best.position.distance_to(from) < 40.0 else null
 
@@ -1070,6 +1070,8 @@ func _all_up(dt: float) -> void:
 	if moved: _clear_dark()
 
 
+var screens: Array[Rect2] = [] # furniture too tall to see over, while that matters to anybody (sneak_in.gd)
+
 ## Can something at `a` see `b`? Walls and shut doors are in the way, windows are not.
 func clear(a: Vector3, b: Vector3) -> bool:
 	var s := b - a
@@ -1079,6 +1081,7 @@ func clear(a: Vector3, b: Vector3) -> bool:
 		var q := a + s * (float(i + 1) / n)
 		if _crosses(p, q):
 			return false
+		if screens.any(func(r: Rect2) -> bool: return r.has_point(Vector2(q.x, q.z))): return false
 		p = q
 	return true
 
@@ -1413,8 +1416,8 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
 ## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
 const SIGHTS := ["wy_garage", "cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
-	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tp_pot", "ah_clock", "st_tree"]
-const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tp_pot", "ah_clock", "st_tree", "tn_bus"]
+const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn", "tn_truck"] # what he sees past, even so, or it's only a truck
 const VAST := 200.0 # square metres. Everything up to a shop is smaller
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 

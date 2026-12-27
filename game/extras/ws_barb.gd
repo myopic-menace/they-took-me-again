@@ -16,7 +16,7 @@ const FILES := [
 		"a": ["pudding", 7.9, 35.4, 0, "A pie tin", "It's a pie tin, with a geranium in it. On the bottom, it says \"RETURN TO H.\" Nobody has.", ["PIE", "GERANIUM"]],
 		"b": ["pudding", 22.9, 36.6, 0, "A path in the grass", "There's a path worn in this grass, from her gate to our step and back. The way back's deeper. Somebody was running.", ["IN A HURRY", "GRASS"]],
 		"who": "Mrs. Hendershot", "where": "Somebody next door had a lot of pie.",
-		"talk": [["Norb", "Mrs. Hendershot. Sixty years ago. Sundays. Our bell."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'd just moved in. I was twenty two. I didn't know a soul."], ["Mrs. Hendershot", "I only knew how to bake for eleven. There'd always been eleven of us. And then there was me."],
+		"talk": [["Norb", "Mrs. Hendershot. Sixty years ago. Sundays. Our bell."], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I'd just moved in. I was twenty one. I didn't know a soul."], ["Mrs. Hendershot", "I only knew how to bake for eleven. There'd always been eleven of us. And then there was me."],
 			["Norb", "So you rang the bell, and you ran?"], ["Mrs. Hendershot", "I was going to stay. Every week, I was going to stay. I got as far as the bell."]], "c": ["MRS. HENDERSHOT", "SHY", "ELEVEN"],
 		"line": [0, " rang it, and ran. She'd made too much ", 1, ", and she was too ", 2, " to stay."], "fill": ["MRS. HENDERSHOT", "PIE", "SHY"],
 		"end": [["Norb", "She watches our house through binoculars. I always thought that was SPYING."], ["Norb", "She's still working up to it."]]},

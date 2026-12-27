@@ -345,6 +345,9 @@ func use(id: String) -> void:
 	if _doing != it: return
 	_doing = ""
 	if g.robot and lit and g.ui.fading > 0.9 and g.busy <= was and G.step == at and not _busy_enter and not parting: push_error("ROBOT FAILED: it's all gone black after \"%s\"" % it)
+	if g.robot and G.follow != "" and Sides.on(G.follow) and Sides.file(G.follow).get_script_constant_map().get("KEY") == G.place: # words with nowhere to go with them get the way out
+		var n: Dictionary = Sides.file(G.follow).note()
+		if n.get("at", "") == "" and not n.has("place"): push_error("ROBOT FAILED: the arrow shows him out, and it says \"%s\"" % n.hint)
 	if g.busy > was: _held(it, was, at)
 	elif g.busy == 0 and g.ui.talk.visible and not g.ui._asking and g.ui.advanced.get_connections().is_empty(): # somebody's last words are still up, and nothing's waiting for the button
 		if g.robot: push_error("ROBOT FAILED: the words stay up after \"%s\"" % it)
@@ -941,7 +944,7 @@ func _to_the_board() -> void:
 	g.lock()
 	await g.wait(1.0)
 	g.loose()
-	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "%s It keeps coming out at thirty four. I need The Board." % " ".join(ends().slice(0, 4))]])
+	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "%s It all comes out somewhere. I need The Board." % " ".join(ends().slice(0, 4))]])
 
 
 func _theory() -> void:
@@ -1212,7 +1215,7 @@ func case_hint(k: String) -> String:
 	if why != "": return why
 	var n := Cases.next(k)
 	var late := Waits.note(g, n)
-	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late, AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
+	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late + Tonight.note(k), AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

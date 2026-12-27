@@ -129,6 +129,21 @@ static func _room(p: Place, id: String) -> Variant:
 	return null
 
 
+## Which way he faces on a stool: whatever it's been pulled up to, and if that's nothing, the way he was going.
+static func _to_counter(g: Game, at: Vector3) -> float:
+	var way := g.norb.facing()
+	var best := way
+	var most := -INF
+	for to: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
+		var there := at * Vector3(1, 0, 1) + to * 0.9
+		if not g.place.grid.is_point_solid(g.place.cell(there)): continue
+		if g.place.things.keys().any(func(k: String) -> bool: return g.place.things[k].get("seat", "") == "stool" and (g.place.things[k].at * Vector3(1, 0, 1)).distance_to(there) < 0.6): continue
+		if way.dot(to) > most:
+			most = way.dot(to)
+			best = to
+	return atan2(best.x, best.z)
+
+
 static func _sit(g: Game, id: String) -> void:
 	var at: Variant = _room(g.place, id)
 	if at == null:
@@ -139,7 +154,7 @@ static func _sit(g: Game, id: String) -> void:
 	g._going = Vector3.ZERO
 	g.route = PackedVector3Array()
 	g.norb.position = at
-	g.norb.turn(g.place.things[id].node.rotation.y, true)
+	g.norb.turn(_to_counter(g, at) if g.place.things[id].seat == "stool" else g.place.things[id].node.rotation.y, true)
 	g.norb.speed = 0.0
 	g.norb.pose = "sit"
 	G.nerve = maxf(0.0, G.nerve - 0.3)

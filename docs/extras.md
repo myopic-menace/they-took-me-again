@@ -143,6 +143,17 @@ showing the clue that proves it. A case brings its own with `"false": {"stop": 1
 - Whoever says it has a reason: they're hiding something, they were fooled, or they were half asleep.
 - Not in the main story, and keep it to a few cases, or he'll stop believing anybody.
 
+## Against the clock
+
+A few cases end at half past nine tonight (`game/extras/tonight.gd`). A row in `Tonight.WORDS` puts a case on the clock: what he says when he's
+missed it, why it's still on tomorrow, halfway there, and near the end.
+
+- It's the town's own clock. `Tonight.note(id)` ends the line in the corner with when it goes and what time it is, so he always knows.
+- It starts at his first clue. With less than an hour and a half left it's tomorrow night instead. While he's on it the hours go by more slowly,
+  so there are always at least the minutes in `LASTS`, by how hard he likes it. Once he's near whoever he's come for at the end, it stops.
+- Missing it only moves it to the next night, and he keeps his clues. There has to be a reason, and it's never his fault.
+- Only one at a time: give each a `"rest"` after the one before. Everybody in one has to be out at any hour (`WeeHours`, or `Walks.take`).
+
 ## Getting caught
 
 `game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.
@@ -161,3 +172,6 @@ showing the clue that proves it. A case brings its own with `"false": {"stop": 1
 - `Tucked` (tucked.gd): `Tucked.put(p, "closet" | "bush" | "bin", "hide_xx", x, z, turn)` is somewhere to hide, and it needs nothing else. It's no use if somebody watched him get in. Put it down after `size_up`, in the same function, or it's wiped.
 - `MomRide` (mom_ride.gd): `await MomRide.fetch(s, "what the Sheriff tells her")` has Mom pick him up and take the long way home. It ends in his front hall, an hour later. Only if `MomRide.third(place)` says so, or `MomRide.ready()` and you've counted yourself. It never takes anything from him.
 - `Rooftops` (rooftops.gd): a row in `ROOFS` is a flat roof with a yellow ladder on its east side. Up there, `Place.aloft` is where he can walk, and only things with `"aloft": true` can be used. `Rooftops.on()` says whether he is. Whatever scene gets hold of him, he's put back on the ground first.
+- `SneakIn` (sneak_in.gd): a shop in town at night, with somebody still in there. A side mission says who and where in `const SNEAK`, and `sneaky()` says whether there's any reason to go in. The rest comes by itself: the rounds, shelves he can't be seen through, what they ask when they catch him. `SneakIn.check(g, file, things)` is for its robot
+- `Patrol` (patrol.gd): the Sheriff's rounds. `if await Patrol.pinched(s, "what the Sheriff tells his mother")` is for anybody else who has the law called on him. True if she's been to fetch him
+- `LunchRush` (lunch.gd): noon to one, a line at the diner or one of two more places, one place at a time. `LunchRush.rush()` is whether it's on, `LunchRush.crowded()` whether he's in the middle of enough people to follow somebody unseen, and to be seen sneaking. A follow that `Tail` runs gets its crowd by itself. He never has to wait in the line
