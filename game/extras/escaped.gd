@@ -607,6 +607,7 @@ func _ride_run() -> void:
 	var car: Node3D = g.place.things["he_car"]["node"]
 	var riders: Array = ["Glorna", "Mom", "Zib", "Norb"].map(func(n: String) -> Person: return g.place.folk[n])
 	var goes := func(x: float) -> void:
+		if not is_instance_valid(car): return # he has gone somewhere else meanwhile
 		car.position.x = x
 		for i in 4: riders[i].position.x = x + [0.35, 0.35, -0.75, -0.75][i]
 	var t := g.create_tween()
