@@ -55,6 +55,7 @@ static func pic(name_: String) -> Texture2D:
 static func face(who: String, look: Dictionary) -> Texture2D:
 	if who.begins_with("Agent"): return pic("face-agent")
 	if Sitters.SAME.get(who, who) == "Norb": return Sitters.pic(norb(look))
+	if who == "Dad" and not look.is_empty() and not look.has("hat"): who = "Dad, Hatless"
 	return Sitters.pic(Sitters.file(who))
 
 

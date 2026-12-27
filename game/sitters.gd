@@ -9,7 +9,7 @@ const WAITING := 0
 const SAME := {
 	"Brad, Whispering": "Brad", "Brad, level one": "Brad", "Buckley, claus": "Sheriff Buckley", "Dot, claus": "Dot", "Gus, claus": "Gus",
 	"Ida, claus": "Mrs. Hendershot", "Quill, claus": "Ms. Quill", "Steve, claus": "Regular Steve", "Wanda, claus": "Wanda", "Carl, fair": "Carl",
-	"Dad, Hatless": "Dad", "Man In Line": "Dad", "Deputy Dale, 1994": "Dale, 1989", "Ida, 1994": "Ida, 1989", "Wanda, 1994": "Wanda, 1989", "Mom, bowling": "Mom",
+	"Man In Line": "Dad", "The Judge, on TV": "Judge Pike", "Deputy Dale, 1994": "Dale, 1989", "Ida, 1994": "Ida, 1989", "Wanda, 1994": "Wanda, 1989", "Mom, bowling": "Mom",
 	"Mom, singing": "Mom", "Mom, version 1": "Mom", "Moss, coach": "Mr. Moss", "Moss, lunch": "Mr. Moss", "Moss, principal": "Mr. Moss",
 	"Moss, teacher": "Mr. Moss", "Harold, Unit 1": "Harold", "The Man, up a ladder": "Man With A Ladder", "Norb, narrating": "Norb", "Plorb, Out": "Plorb",
 	"The Triplet (Norb)": "The Twin (Norb)", "The goose": "Goose", "Guard 2": "Guard", "Zib, radio": "Zib", "Glorna, phone": "Glorna",
@@ -30,7 +30,7 @@ const NEW := {
 	"Birdwatcher": "birdwatcher", "Blad": "blad", "Blorb": "blorb", "Bo": "bo", "Boggs": "boggs", "Boom Mike": "boom-mike",
 	"Bootie": "bootie", "Bored teenager": "bored-teenager", "Boy Selling Candy Bars": "boy-selling-candy-bars", "Brother Gerald": "brother-gerald", "Brother Len": "brother-len", "Bus Driver Off Duty": "bus-driver-off-duty",
 	"Captain Drake": "captain-drake", "Chuck": "chuck", "Clarence": "clarence", "Cleo": "cleo", "Cliff": "cliff", "Clown On A Break": "clown-on-a-break",
-	"Clyde": "clyde", "Commuter": "commuter", "Cornelius": "cornelius", "Costume seller": "costume-seller", "Cow 47": "cow-47", "Dad": "dad",
+	"Clyde": "clyde", "Commuter": "commuter", "Cornelius": "cornelius", "Costume seller": "costume-seller", "Cow 47": "cow-47", "Dad": "dad", "Dad, Hatless": "dad-hatless",
 	"Dale, 1989": "dale-1989", "Darla": "darla", "Deb": "deb", "Definitely A Human": "definitely-a-human", "Different Lady": "different-lady", "Dinah": "dinah",
 	"Director Vlan": "director-vlan", "Dog, unfinished": "dog-unfinished", "Dolores": "dolores", "Doris": "doris", "Doug": "doug", "Dr. Bole": "dr-bole",
 	"Dr. Lance": "dr-lance", "Duane": "duane", "Duke": "duke", "Duncan": "duncan", "Dwight": "dwight", "Earl": "earl",
