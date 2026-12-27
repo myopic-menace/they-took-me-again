@@ -5,14 +5,14 @@ extends Node
 ## who: where, how fast, from which chapter, and what they are like. "goes" are points to wander between, and the place's own list is used without it.
 ## "out": from when till when they're about, once the day goes round (Hours.whole()). Anybody without it never goes home.
 const WHO := {
-	"Jogging Man": {"in": "pudding", "out": [5, 22], "speed": 3.1},
-	"Lady With A Leash": {"in": "pudding", "out": [6.5, 22.5], "speed": 1.1, "with": "leash"},
-	"Paperboy": {"in": "pudding", "out": [5.5, 19], "speed": 1.6, "day": true},
-	"Some Kid": {"in": "pudding", "out": [7.5, 20.5], "speed": 2.0, "day": true, "follows": true},
-	"One Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
-	"The Other Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
+	"Jogging Man": {"in": "pudding", "out": [5, 20.5], "speed": 3.1},
+	"Lady With A Leash": {"in": "pudding", "out": [6.5, 21.5], "speed": 1.1, "with": "leash"},
+	"Paperboy": {"in": "pudding", "out": [5.5, 18], "speed": 1.6, "day": true},
+	"Some Kid": {"in": "pudding", "out": [7.5, 19.5], "speed": 2.0, "day": true, "follows": true},
+	"One Peterson": {"in": "pudding", "out": [7, 20], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
+	"The Other Peterson": {"in": "pudding", "out": [7, 21], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
 	"Man With A Ladder": {"in": "pudding", "out": [8, 19], "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
-	"Town Mime": {"in": "pudding", "out": [9, 23], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
+	"Town Mime": {"in": "pudding", "out": [9, 20.5], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
 	"Big Lorraine": {"in": "east", "speed": 1.3},
 	"Hitchhiker": {"in": "east", "speed": 0.0, "at": [33.0, 28.9], "turn": 0, "pose": "point"},
 	"Bev": {"in": "mall", "speed": 2.4},

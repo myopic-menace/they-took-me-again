@@ -1,12 +1,13 @@
 class_name Keys
 extends RefCounted
 ## Doors that are shut at sensible times, and where the key to each of them is. A lock never gets in the way of anything:
-## whatever the story, a case or a chore wants in there, it's open. It never shuts while he's inside, or on his nose.
+## shut for the night, he can wait at it till it opens (afterhours.gd), and any other lock's open for whatever the story, a case or
+## a chore wants in there. It never shuts while he's inside, or on his nose.
 ## Once he has a key, he keeps it. Kept in Extras.box("keys"): the doors he has opened, till the next time they're shut.
 
 ## door: where it is, what's behind it, the key (in G.ITEMS), where that is [thing, prop, x, z, turn, name], what he says at the
 ## door, when he finds the key and when it opens, and the hours it's shut. No hours: always, till he's opened it once.
-## after: what he says where the key was, if there's anything left there. empty: it's only shut when there's nobody in.
+## after: what he says where the key was, if there's anything left there. empty: before there are nights to get to, it's only shut when there's nobody in.
 ## No key: it's only ever a matter of waiting.
 const LOCKS := {
 	"celldoor": {"place": "pudding", "in": Rect2(83, 26, 4, 5.1), "key": "cellkey", "at": ["ky_cell", "ky_hook", 77.09, 31.5, 90, "Nail on the wall"],
@@ -82,7 +83,13 @@ static func _begun(c: String) -> bool:
 
 
 ## Something in there that he's been sent to, by the story or by anything he's in the middle of.
-static func _needed(s: Story, q: Dictionary) -> bool: return _minded(s, q) or _in_there(s, q).any(func(id: String) -> bool: return _sent_to(s, id))
+## Shut for the night is shut: then he can wait at the door till it opens (afterhours.gd).
+static func _needed(s: Story, q: Dictionary) -> bool:
+	if _strict(q): return AfterHours.early(LOCKS.find_key(q)) or AfterHours.at_night(s.g.place, q["in"])
+	return _minded(s, q) or _in_there(s, q).any(func(id: String) -> bool: return _sent_to(s, id))
+
+
+static func _strict(q: Dictionary) -> bool: return AfterHours.on() and q.has("hours") and q.get("key", "") != "boothkey"
 
 
 ## Somebody's in, where it only shuts if there's nobody.
@@ -203,6 +210,9 @@ static func tick(g: Game, dt: float) -> void:
 		_asked = _round.pop_back()
 		var due := _due(g.story, g.place, _asked)
 		if due < 0: return
+		if due > 0 and _strict(LOCKS[_asked]):
+			_turn(g.story, g.place, _asked, not _needed(g.story, LOCKS[_asked]))
+			return
 		if due > 0 and not _minded(g.story, LOCKS[_asked]): _ask = _in_there(g.story, LOCKS[_asked])
 		if _ask.is_empty(): _turn(g.story, g.place, _asked, due > 0 and not _minded(g.story, LOCKS[_asked]))
 		return
@@ -330,6 +340,9 @@ static func robot(g: Game) -> void:
 		if opened(id): bad.call("%s opened by itself" % id)
 		await s.use(a[0])
 		if q.key not in G.items: bad.call("%s wasn't there" % q.key)
+		if q.has("hours"): # he'd waited there till it opened
+			g.set_hour(float(q.hours[0]) + 1.0, true)
+			_look(s, p)
 		g.free_for = 99.0
 		await g.wait(0.3)
 		await use(s, id)

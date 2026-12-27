@@ -77,6 +77,7 @@ static func away(p: Person) -> bool: return p != null and p.has_meta("away")
 static func due(g: Game, who: String) -> bool:
 	var q: Array = HOME.get(g.place.key, {}).get(who, [])
 	if q.is_empty() or who in ["Wanda", "Dot"] and not FolkHomes.has(g.place, who): return false
+	if AfterHours.gone(g, who): return true
 	var from: float = 20.0 if who == "Ms. Quill" and g.weather.kind in ["rain", "storm"] else float(q[0]) # nobody reads the sky in that
 	return between(from, q[1]) and not needed(g, who)
 
@@ -94,6 +95,7 @@ static func settle(g: Game, now := false) -> void:
 		if not p.folk.has(who): continue
 		var w: Person = p.folk[who]
 		var go := on() and due(g, who)
+		if go and away(w) and AfterHours.WORKS.has(who): _elsewhere(g, w, now)
 		if go == away(w): continue
 		var at: Vector3 = w.get_meta("away") if away(w) else w.position
 		var back := not go and needed(g, who) # he's picked a case that wants them, right there in the empty shop
@@ -102,7 +104,7 @@ static func settle(g: Game, now := false) -> void:
 		if go:
 			w.set_meta("away", at)
 			w.set_meta("stood", w.pose)
-			if FolkHomes.has(p, who):
+			if FolkHomes.has(p, who) and not AfterHours.gone(g, who):
 				FolkHomes.put_in(p, w, FolkHomes.home_of(who))
 				continue
 			w.position = Vector3(at.x, UNDER, at.z)
@@ -124,6 +126,22 @@ static func settle(g: Game, now := false) -> void:
 				Sound.play("door", -8.0)
 				g.face(w, g.norb)
 				g.bark(Fresh.of(BACK), w)
+
+
+## Somebody he wants, whose shop's shut, isn't to be found in bed either, or he'd be sent there. The arrow goes to the shop, and he waits.
+static func _elsewhere(g: Game, w: Person, now: bool) -> void:
+	var p := g.place
+	var out := AfterHours.gone(g, w.who)
+	if out == not w.has_meta("fk") or not FolkHomes.has(p, w.who): return
+	var bed := w.position if out else FolkHomes.where_to(p, FolkHomes.spot(p, FolkHomes.home_of(w.who)))
+	if not now and (bed.distance_to(g.norb.position) < FAR or p.seen(bed)): return
+	if out:
+		FolkHomes.put_out(w)
+		var at: Vector3 = w.get_meta("away")
+		w.position = Vector3(at.x, UNDER, at.z)
+		p.things["@" + w.who]["at"] = at
+		p.things["@" + w.who]["reach"] = 0.0
+	else: FolkHomes.put_in(p, w, FolkHomes.home_of(w.who))
 
 
 static func people(p: Place) -> void:
@@ -207,13 +225,16 @@ static func robot(g: Game) -> void:
 				if w == null or who in ["Wanda", "Dot"]: continue # by turns, and folk_homes.gd sees to it
 				fail.call(away(w) == (h == 3.0) or needed(g, who), "%s is in the wrong place at %d" % [who, h])
 				if h == 15.0: fail.call(w.position.y > -1.0 and g.place.things["@" + who].reach > 1.0, "%s never came back up" % who)
-	# somebody he needs is there all night
+	# somebody he needs is there all night, unless they've got a shop to shut: then it's in the morning
 	g.set_hour(3.0, true)
 	for c: Dictionary in Cases.LIST:
 		if Cases.is_open(c.id) and int(G.cases.get(c.id, 0)) == 0 and Cases.next(c.id).get("at", "") == "@Kiran":
 			G.follow = c.id
 			await g.go("pudding", "porch")
-			fail.call(not away(g.place.folk["Kiran"]), "Kiran's gone home, and %s needs him" % c.id)
+			fail.call(away(g.place.folk["Kiran"]) and AfterHours.gone(g, "Kiran"), "Kiran's up all night for %s" % c.id)
+			await AfterHours.wait(g, 9.0)
+			fail.call(not away(g.place.folk["Kiran"]), "Kiran isn't in when he opens, and %s needs him" % c.id)
+			g.set_hour(3.0, true)
 			break
 	G.follow = ""
 	settle(g, true)

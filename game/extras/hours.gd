@@ -129,7 +129,13 @@ static var at_all_hours := -1.0
 static var _lost := 0
 static func _late(g: Game) -> void:
 	if not whole() or not going(g): return
-	if absf(g.hour - at_all_hours) > 0.1: g.set_hour(at_all_hours, true)
+	var h := at_all_hours
+	for to: String in [g.story.goal_id(), g.story.case_id()]: # it's shut at that hour, and he's waited at the door
+		var q := AfterHours.hours(AfterHours.behind(g.place, to)) if to != "" else []
+		if not q.is_empty() and not (h >= float(q[0]) and h < float(q[1]) or h + 24.0 < float(q[1])): h = float(q[0]) + 0.5
+	if absf(g.hour - h) > 0.1:
+		g.set_hour(h, true)
+		AfterHours.settle(g)
 	var id: String = ([g.story.goal_id(), g.story.case_id()].filter(func(q: String) -> bool: return q.begins_with("@") and WeeHours.away(g.place.folk.get(q.substr(1)))) + [""])[0]
 	_lost = _lost + 1 if id != "" else 0
 	if _lost == 60: push_error("ROBOT FAILED: %s has gone home, in %s, following %s" % [id, G.step_id, G.follow]) # two seconds of it
@@ -150,7 +156,7 @@ static func pass_(g: Game, dt: float) -> void:
 	if light(was) != light(h): g.retune()
 	if dark(h) and not dark(was) and whole() and not box().get("told", false) and not Pace.sub("told").has("hours") and G.place == "pudding":
 		box()["told"] = true
-		Pace.later("It gets dark now", "Some of the shops shut. Anybody you need stays up. Lying down in the basement skips it.", Color("8a9ae8"))
+		Pace.later("It gets dark now", "Most places shut. The hours are by the door, and you can wait there. Lying down in the basement skips the night.", Color("8a9ae8"))
 	for q: Array in TURNS:
 		if h >= q[0] and h < q[1] and int(box().get("said", -1)) != int(q[0]):
 			box()["said"] = int(q[0])
@@ -179,6 +185,19 @@ static func at(who: String) -> Array:
 	return []
 
 
+## It's that time, all at once. Whoever makes the clock jump forward goes through here, so that midnight's counted.
+static func skip(g: Game, to: float) -> void:
+	if to < G.hour: _midnight()
+	g.set_hour(to, true)
+	Astir.turn()
+
+
+## Whether a place with those hours is open. In the parts of the story where the clock stands still, nobody shuts on him by day.
+static func trading(from: float, till: float) -> bool:
+	if not whole() and (G.special != "" or G.hour >= 6.5 and G.hour < 20.5): return true
+	return G.hour >= from and G.hour < till or G.hour + 24.0 < till
+
+
 ## Lying down till later: what it's called, and what time it is then.
 static func nap() -> Array: return ["Lie here till the sun goes away", 21.0] if G.hour >= 5.0 and G.hour < 20.0 else ["Lie here till it's light. If I must", 8.0]
 
@@ -192,10 +211,8 @@ static func lie_down(g: Game) -> void:
 	Sound.play("sleep")
 	await g.wait(0.9)
 	await g.ui.fade(1.0, 0.8)
-	if to < g.hour: _midnight()
-	g.set_hour(to, true)
+	skip(g, to)
 	G.nerve = 1.0
-	Astir.turn()
 	await g.wait(0.5)
 	g.ui.fade(0.0, 0.8)
 	await g.wait(0.5)

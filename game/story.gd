@@ -1206,7 +1206,8 @@ func case_wait(k: String) -> String:
 ## What to do next about a case, in his words.
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
-	return why if why != "" else Cases.next(k).get("hint", "")
+	if why != "": return why
+	return " ".join([Cases.next(k).get("hint", ""), AfterHours.when_in(Cases.next(k).get("at", ""))]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

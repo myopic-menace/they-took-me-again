@@ -13,7 +13,7 @@ const WHO := {
 	"Substitute Teacher": {"out": [15.0, 21.0], "pace": 1.3, "news": "I heard this in the teachers' lounge."},
 	"Man In An Interview Suit": {"out": [7.5, 18.0], "pace": 1.55, "news": "I heard this in a waiting room."},
 	"Woman Who's New Here": {"out": [9.0, 22.0], "pace": 1.1, "news": "Is this true? Somebody told me this."},
-	"Teenager": {"out": [14.0, 23.5], "pace": 1.05, "news": "So this is a thing, I guess."},
+	"Teenager": {"out": [14.0, 22.5], "pace": 1.05, "news": "So this is a thing, I guess."},
 	"Woman With A Petition": {"out": [9.0, 20.0], "pace": 1.35, "news": "You don't have to sign anything. It's only news."},
 	"Piano Tuner": {"out": [8.0, 20.0], "pace": 1.2, "news": "I heard this through a wall."},
 	"Grandpa With A Thermos": {"out": [5.0, 22.5], "pace": 0.85, "news": "Let me get the lid back on. All right."},

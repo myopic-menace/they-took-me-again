@@ -13,10 +13,17 @@ static var _next := 1.0
 static var _hush := 6.0
 
 
+## When there's hardly anybody out. One goes by now and then, and in between the street's empty.
+static func late(h: float) -> bool: return h < 5.5 or h >= 21.0
+
+
+static func _gap(h: float) -> float: return randf_range(50.0, 130.0) if h < 5.0 or h >= 23.0 else randf_range(18.0, 50.0) if late(h) else randf_range(0.6, 2.0)
+
+
 ## How many there should be. The old town has its own.
 static func want(p: Place, me: Vector3, h: float) -> int:
 	if Streets.STAGE < 1 or p.key != "pudding": return 0
-	var n := 1 if h < 5.5 or h >= 23.0 else 3 if h < 7.5 or h >= 20.5 else 6
+	var n := 1 if late(h) else 2 if h < 7.5 or h >= 19.5 else 6
 	if Rect2(-4, 20, 126, 56).has_point(Vector2(me.x, me.z)): return mini(n, 2)
 	n += 2 if n > 1 and Parked.busy(p, me) else 0
 	var others := Traffic.more_folk.size() # twelve people about him, counting everybody, and a parade
@@ -151,7 +158,7 @@ static func step(g: Game, dt: float) -> void:
 	if _in != p or not is_instance_valid(_in):
 		_in = p
 		_out.clear()
-		_next = 0.0
+		_next = _gap(g.hour) * 0.5 if late(g.hour) else 0.0
 	if Streets.STAGE < 1: return
 	var me := g.norb.position
 	for i in range(_out.size() - 1, -1, -1):
@@ -160,10 +167,11 @@ static func step(g: Game, dt: float) -> void:
 		elif w.p.position.distance_to(me) > FAR or (home(w.who, g.hour) or p.inside >= 0) and Traffic.out_of_sight(g, w.p.position, 60.0):
 			_away(p, w)
 			_out.remove_at(i)
+			if late(g.hour): _next = _gap(g.hour)
 		else: _walk(g, w, dt)
 	_next -= dt
 	if _next <= 0.0:
-		_next = randf_range(0.6, 2.0)
+		_next = randf_range(0.6, 2.0) # or he hasn't found a spot, and he tries again
 		if p.inside < 0 and _out.size() < want(p, me, g.hour): _come(g)
 
 
