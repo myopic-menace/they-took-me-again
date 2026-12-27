@@ -74,6 +74,9 @@ static func people(p: Place) -> void:
 	var here: bool = how in [Sides.WAITING, Sides.ON] and not sneaky() and G.hour >= 11.5
 	var w: Person = p.folk.get(ONE)
 	var mine: bool = w != null and w.has_meta("sd_gutter")
+	if here and w != null and not mine and (Game.me.norb == null or not p.seen(w.position)): # he was somewhere else in town, and he can't be in both
+		p.drop(ONE)
+		w = null
 	if here and w == null:
 		var at := p.nearest_free(STAND)
 		w = p.person(ONE, at.x, at.z, 20)
@@ -256,7 +259,8 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	await g.ui.fade(0.0, 0.01)
 	var p := g.place
-	for w: String in [ONE, OTHER]: if p.folk.has(w): p.drop(w)
+	if p.folk.has(OTHER): p.drop(OTHER)
+	if not p.folk.has(ONE): p.person(ONE, 24.0, 38.0) # he's about in town already, as he is by day
 	if not can(p): return bad.call("it can't happen")
 	Sides.put(SIDE.id, Sides.WAITING)
 	G.follow = SIDE.id

@@ -127,6 +127,7 @@ static func first(s: Story, id: String) -> bool:
 
 static func _in(g: Game) -> void:
 	await g.go(KEY, "in", 180.0)
+	g.ui.fade(0.0, 0.5)
 
 
 static func use(s: Story, id: String) -> bool:
@@ -137,7 +138,9 @@ static func use(s: Story, id: String) -> bool:
 		"light":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _begin(s)
 			else: await _in(g)
-		"out": await g.go("pudding", _front(g.get_place("pudding")))
+		"out":
+			await g.go("pudding", _front(g.get_place("pudding")))
+			g.ui.fade(0.0, 0.5)
 		"rug":
 			if Sides.on(SIDE.id) and not has("same") and saw().size() >= NEED: await _same(s)
 			else: g.bark("It's my rug. It doesn't know it's the OTHER one." if not over() else "This one's never been stood on by anybody worried.")
@@ -176,6 +179,7 @@ static func _begin(s: Story) -> void:
 	await g.ui.fade(1.0, 0.4)
 	await g.go(KEY, "in", 180.0)
 	g.norb.turn(PI, true)
+	g.ui.fade(0.0, 0.8)
 	await g.wait(0.5)
 	await g.talk([["Norb", "That's my chair."], ["Norb", "That's my radio."], ["Norb", "I just came FROM here. I went up the stairs, and I went out, and I walked all the way across town. And I'm home."], ["Norb", "...Hello?"], ["Norb", "(It smells like fabric softener. So it isn't me.)"]])
 	Sides.begin(g, SIDE.id)
