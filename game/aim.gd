@@ -9,7 +9,7 @@ class_name Aim
 const NEAR := 5.5 # how close he has to get, in meters
 
 
-## [[its id, where it can be taken from], ...], here.
+## [[its id, where it can be taken from, how close], ...], here. A fourth is what to zoom in on, from there, if that takes the zoom lens (extras/lens.gd).
 static func wanted(s: Story) -> Array:
 	if G.hero != "Norb" or not G.has("camera") or s.g.place == null: return []
 	var l: Array = []
@@ -17,7 +17,7 @@ static func wanted(s: Story) -> Array:
 		for id: String in Story.ERRANDS:
 			if id not in G.photos and s.g.place.things.has(id): l.append([id, s.sights(id), NEAR])
 	var stop := _stop(s)
-	if stop != "": l.append([stop, [s.g.place.things[stop].at], NEAR])
+	if stop != "": l.append([stop, [s.g.place.things[stop].at], NEAR] + ([Cases.next(G.follow).zoom] if Cases.next(G.follow).has("zoom") else []))
 	for f: GDScript in Extras.having("snaps"): l += f.call("snaps", s)
 	return l.filter(func(q: Array) -> bool: return s.g.place.things.has(q[0]))
 
@@ -32,7 +32,14 @@ static func _stop(s: Story) -> String:
 ## He's got it. True if it was for one of these, and they've said what they had to say.
 static func got(s: Story, id: String) -> bool:
 	if id == _stop(s):
+		var q := Cases.next(G.follow)
+		if await Waits.stop(s, q): return true
+		var print_: Control = Lens.Print.new(id) if q.has("zoom") and Photos.tex(id) != null else null
+		if print_:
+			s.g.ui.add_child(print_)
+			await s.g.wait(0.6)
 		await s._case(G.follow)
+		if print_: print_.queue_free()
 		return true
 	for f: GDScript in Extras.having("snaps"):
 		if (f.call("snaps", s) as Array).any(func(q: Array) -> bool: return q[0] == id):
@@ -57,7 +64,7 @@ static func _nearest(g: Game) -> Array:
 	for q: Array in wanted(g.story):
 		for at: Vector3 in q[1]:
 			var d := at.distance_to(g.norb.position)
-			if d < minf(far, float(q[2])) and sees(g, at):
+			if d < minf(far, float(q[2]) * (Lens.FAR if q.size() > 3 else Lens.zoom())) and sees(g, at):
 				far = d
 				got = [q[0], at]
 	return got
@@ -81,3 +88,16 @@ static func sign_(c: CanvasItem, q: Vector2, col: Color) -> void:
 	c.draw_circle(q + Vector2(0, 1), 7.5, dark)
 	c.draw_circle(q + Vector2(0, 1), 4.0, col)
 	c.draw_rect(Rect2(q + Vector2(8, -7), Vector2(4, 3)), dark)
+
+
+## What to zoom in on, measured from the thing itself, or nothing if the camera can do it as it is.
+static func high(g: Game, id: String) -> Vector3:
+	for q: Array in wanted(g.story): if q[0] == id and q.size() > 3: return Vector3(q[3][0], q[3][1], q[3][2])
+	return Vector3.ZERO
+
+
+## The end of the line in the corner, for a stop that wants a picture.
+static func note(stop: Dictionary) -> String:
+	if not stop.has("snap"): return ""
+	if not stop.has("zoom"): return Controls.words(" Needs the camera: {photo}, close up.")
+	return Controls.words(" Needs the camera: {photo}.") if Lens.has() else " Needs the camera, with a zoom lens: $%d at Circuit Barn, on Maple Street." % Gear.price(Lens.ID)
