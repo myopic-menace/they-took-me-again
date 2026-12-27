@@ -51,7 +51,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and p.spots.has("cv
 static func note() -> Dictionary:
 	if G.place == KEY:
 		return {"hint": ["Get to the back without being on the tape. There's corners the cameras can't see into.", "The floor's loud. Creep, and stop when it's listening. And one camera doesn't move, so I'll have to move it." if not has("turned") else "It's looking at the wall. Now the floor. Creep, and stop when it's listening.", "One more hall. Then his chair."][int(sub().get("stop", 0))]}
-	if not Gear.has(NEEDS): return {"hint": "One of the cameras doesn't move, so somebody's got to push it. It'd take four feet of reach. There's a pointer for $%d at %s." % [Gear.price(NEEDS), Gear.shop(NEEDS).trim_suffix(".")], "at": "ge_" + NEEDS}
+	if not Gear.has(NEEDS): return {"hint": "One of the cameras doesn't move, so somebody's got to push it. It'd take four feet of reach. There's a pointer for $%d at %s." % [Gear.price(NEEDS), Gear.whereabouts(NEEDS)], "at": "ge_" + NEEDS}
 	return {"hint": "I've got the reach. Morris is at the water works gate, on Skillet Road, in the south. After nine, at night." + ("" if Traits.level("sneak") >= GOOD else " The floor's got ears. I'd be better off with more Sneaking."), "at": "@" + HIM}
 
 

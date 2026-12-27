@@ -102,7 +102,7 @@ static func copy(what: String, n: int) -> int:
 	if not Disk.write(file(what, to), JSON.stringify(d), G.whole): return 0
 	if what == "story": Photos.copy(n, to)
 	var c := card(what, n).duplicate()
-	if c.get("name", "") != "": c.name = (str(c.name) + " 2").right(NameIt.LONG)
+	if c.get("name", "") != "": c.name = str(c.name).left(NameIt.LONG - 2) + " 2"
 	if not c.is_empty(): note(what, to, c)
 	return to
 

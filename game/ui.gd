@@ -1117,7 +1117,7 @@ func _process(dt: float) -> void:
 			if barks.slice(0, barks.find(b)).any(func(c: Array) -> bool: return under_.intersects(c[1].get_rect())): l.position.x = box_.position.x + box_.size.x + 8.0 # somebody's words are there already
 			else: l.position.y = under_.position.y
 		if talk.visible and l.get_rect().intersects(talk.get_global_rect()): l.position.y = maxf(8.0, talk.global_position.y - l.size.y - 4.0) # not half behind what's being said
-		if Settings.large: l.position = _clear_of(l, barks.slice(0, barks.find(b)))
+		if Settings.large or _over_news(l): l.position = _clear_of(l, barks.slice(0, barks.find(b)))
 	var low := 60.0 if Settings.large else 54.0 # some missions keep something of their own in that corner
 	for h: Control in get_tree().get_nodes_in_group("corner"): low = maxf(low, h.low())
 	moods.offset_top = low
@@ -1138,6 +1138,7 @@ func _process(dt: float) -> void:
 	var under := over.get_child_count() > 0
 	var full := under or talk.visible and Settings.large and toasts.get_combined_minimum_size().y > talk.global_position.y - 20.0 # the news waits till there's room for it
 	toasts.visible = not full
+	warning.visible = not under # not through the page he's reading
 	var told := goal_label.text + case_label.text
 	if told != _told: # long enough to read it, if he's walking
 		_told = told
@@ -1163,7 +1164,8 @@ func _clear_of(l: Label, before: Array) -> Vector2:
 		if box_.visible: full.append(box_.get_rect())
 	if prompt.visible: full.append(about)
 	if moods.get_child_count() > 0: full.append(_mood_rect())
-	if warning.text != "": full.append(warning.get_rect())
+	if warning.text != "": full.append(_warning_rect())
+	if toasts.visible: for c: Control in toasts.get_children(): full.append(c.get_global_rect())
 	if hint_box.visible and hints.text != "" and hint_box.modulate.a > 0.1: full.append(hint_box.get_rect())
 	if talk.visible: full.append(talk.get_global_rect())
 	var best := l.position
@@ -1177,6 +1179,19 @@ func _clear_of(l: Label, before: Array) -> Vector2:
 			best = at
 			least = far
 	return best
+
+
+## Whether a line has come out over the warning, or a notice.
+func _over_news(l: Label) -> bool:
+	if warning.text != "" and l.get_rect().intersects(_warning_rect()): return true
+	return toasts.visible and toasts.get_children().any(func(c: Control) -> bool: return c.get_global_rect().intersects(l.get_rect()))
+
+
+## The warning's box goes right across the screen, but the words are only in the middle of it.
+func _warning_rect() -> Rect2:
+	var r := warning.get_rect()
+	var w := minf(r.size.x, warning.get_minimum_size().x)
+	return Rect2(r.get_center().x - w / 2.0, r.position.y, w, r.size.y) if warning.autowrap_mode == TextServer.AUTOWRAP_OFF else r
 
 
 ## Where the moods really are: their box is wider than they need, unless the small print's there.

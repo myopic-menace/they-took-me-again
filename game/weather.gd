@@ -75,6 +75,8 @@ const TALK := {
 const FORECAST := {"rain": ["Wet. I TOLD you.", "It's coming down. Everything does, in the end.", "Rain. Bag your hats."], "storm": ["Loud, with some very sharp light.", "Stay in. I'm not in. Do as I say.", "The sky's having an argument with itself."], "fog": ["I can't see it, so I can't say.", "Gray. All the way down.", "Fog. If you can read this, you're too close to the radio."], "snow": ["White. Quiet. Up to something.", "It's snowing. Walk like a penguin. I do anyway.", "Cold, with bits in."], "nuggets": ["Oh my God.", "Golden, with a light breading."]}
 
 static var force := "" # for tests and pictures
+static var murk := Color.BLACK # the color of the fog
+static var thick := 0.0 # and how much of it there is
 var g: Game
 var kind := "" # what it's doing, or "" for nothing much
 var amount := 0.0
@@ -229,6 +231,8 @@ func _process(dt: float) -> void:
 		var f := Color("1a2234").lerp(Color("8f9cab"), day)
 		if kind == "storm": f = f.darkened(0.45 * amount)
 		rs.global_shader_parameter_set("fog_colour", Vector4(f.r, f.g, f.b, 1.0))
+		murk = f
+	thick = amount if out and kind == "fog" else 0.0
 	_drops.visible = out and raining > 0.02
 	if _drops.visible:
 		_mat.set_shader_parameter("middle", g.stage.focus)

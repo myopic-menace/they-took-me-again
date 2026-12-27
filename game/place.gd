@@ -1168,12 +1168,12 @@ func _fold(id: String, down: bool) -> void:
 			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
-		if not h.has("hung"): h["hung"] = _hung(Rect2(q))
-		_put_away(h.hung, down)
+		if down and not h.has("hung"): h["hung"] = _hung(Rect2(q)) # there's a lot to look through, and most of them never are
+		if h.has("hung"): _put_away(h.hung, down)
 		if down: folded[k] = true
 		else: folded.erase(k)
-	if not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
-	_put_away(houses[id].front, down)
+	if down and not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
+	if houses[id].has("front"): _put_away(houses[id].front, down)
 
 
 var folded := {} # the houses that are cut down because he's in the one behind them

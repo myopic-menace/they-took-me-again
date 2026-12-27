@@ -61,7 +61,7 @@ void fragment() {
 		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= mix(trodden() * 0.55, 0.62 + 0.3 * trodden(), max(snow - 1.0, 0.0)); // so that he can see where the paths go
 		vec3 white = mix(vec3(0.62, 0.70, 0.86), vec3(0.41, 0.48, 0.60), turf.w) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
 		if (kind == 6) white *= 1.12; // nobody's been on the lawn
-		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * min(snow, 1.0)) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
+		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * min(snow, 1.0)) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy(kind == 3)); // some roofs come right down to the ground
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, kind);
 	float seen = sight(at);

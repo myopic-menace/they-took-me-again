@@ -392,6 +392,7 @@ func _from_title() -> void:
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
+	errand = (G.extra.get("way", []) as Array).duplicate() # what he'd asked the way to
 	if not robot: Saves.wear.call_deferred(self)
 
 
@@ -656,7 +657,7 @@ const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal
 func _footstep() -> void:
 	if place == null or norb == null: return
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
-	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
+	if weather.soaked(): n = "stepwet" # not in fog, or on snow
 	if Racket.step(self): return # a board that creaks, or gravel: it sees to what that sounds like
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
@@ -1009,7 +1010,7 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()
-	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * Vector2(0, 14)).y)
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * (Vector2(0, 14) if not Settings.large else Vector2(0, size.y - 48.0))).y - (p.size.y if Settings.large else 0.0)) # with large text the page has its name up there
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)

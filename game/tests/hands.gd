@@ -1841,7 +1841,9 @@ func photos() -> void:
 	for i in 60:
 		await frames(1)
 		if not g.ui.barks.is_empty(): g.ui.barks[0][3] = -1.0 # as low as talk ever gets
-	check(not g.ui.barks.is_empty() and g.ui.hint_box.modulate.a == 0.0, "nothing at his feet while there's talk there")
+	var said_: Array = g.ui.barks.filter(func(q: Array) -> bool: return q[1].visible).map(func(q: Array) -> Rect2: return q[1].get_rect()) # his, and anybody's who's walking by
+	var feet_: Rect2 = g.ui.hint_box.get_rect()
+	check(not said_.is_empty() and (g.ui.hint_box.modulate.a == 0.0 or not said_.any(func(r: Rect2) -> bool: return r.intersects(feet_))), "nothing at his feet on top of talk there: %s, %s" % [said_, feet_])
 	Hints._help = 0.0
 	await there.call(g.place.things.stevebox.at, "stevebox")
 	check("stevebox" in G.photos, "and the other button takes it, too: %s" % [G.photos])
