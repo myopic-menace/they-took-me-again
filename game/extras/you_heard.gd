@@ -84,6 +84,26 @@ const HEARD := {
 	"sd_radio": {
 		"Kiran": [["Kiran", "I found a walkie talkie in the lost and found, man. It said, \"Copy that.\" So I did."], ["Norb", "You did WHAT?"], ["Kiran", "I made, like, forty copies. It's hard to get them to lie flat."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Somebody put a traffic cone on Ezekiel's head."], ["Norb", "Did you take it off?"], ["Sheriff Buckley", "You can't just move a cone, son. I had everybody go around."]]},
+	"sd_tour": {
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I had nine of them at three o'clock, Norbert. I waved, from the wrist."], ["Norb", "They're supposed to think you haven't noticed them."], ["Mrs. Hendershot", "I've got a new hat for not noticing them in."]],
+		"Dot": [["Dot", "A busload came in, and they all wanted to stand where you stood."], ["Norb", "Where did I stand?"], ["Dot", "By the ice. I put some tape down. It's a dollar."]]},
+	"sd_apron": {
+		"Mom": [["Mom", "They've got nice big signs up at the grocery, hon. I could leave my glasses at home."], ["Norb", "And did you?"], ["Mom", "I came back with nine cans of the wrong thing. But I could READ it."]]},
+	"sd_sign": {
+		"Ms. Quill": [["Ms. Quill", "City Hall has replied to me, Mr. Plunkett. I wrote to them about the gutter."], ["Norb", "When?"], ["Ms. Quill", "There was a different gutter."]],
+		"Sheriff Buckley": [["Sheriff Buckley", "City Hall sent me a letter, son. \"RECEIVED.\" That's all it said."], ["Norb", "What did you send them?"], ["Sheriff Buckley", "A Christmas card."]]},
+	"sd_swarm": {
+		"Wanda": [["Wanda", "I hear you moved forty thousand bees."], ["Norb", "I moved five PEOPLE. The bees were very reasonable."], ["Wanda", "Sugar, that's been my experience too."]]},
+	"sd_guard": {
+		"Gus": [["Gus", "Four new ones for breakfast. Six in the morning."], ["Norb", "What do they have?"], ["Gus", "They stand up when I bring the toast."]],
+		"Kiran": [["Kiran", "Dude, I took a shortcut by the box factory, and a guy told me to wait for quiet."], ["Norb", "Did you?"], ["Kiran", "It was actually pretty nice."]]},
+	"sd_hole": {
+		"Dot": [["Dot", "Three guys in vests came in. They wanted three coffees, as yesterday."], ["Norb", "And what did they have yesterday?"], ["Dot", "I've never seen them before in my life."]]},
+	"sd_guest": {
+		"Brad": [["Brad", "Bro, everybody's talking about this Pembroke guy. I think I partied with him."], ["Norb", "What was he like?"], ["Brad", "Super quiet."]],
+		"Ms. Quill": [["Ms. Quill", "A Mr. Pembroke has applied for a library card. By post. In four different hands."], ["Norb", "Did you give him one?"], ["Ms. Quill", "He's the only member who has never been late."]]},
+	"sd_ward": {
+		"Regular Steve": [["Regular Steve", "I WENT TO THE HOSPITAL. THEY ASKED WHERE IT HURT. I SAID, \"VANILLA.\""], ["Norb", "And?"], ["Regular Steve", "I HAVE BEEN CURED TWICE."]]},
 	"sd_hour": {
 		"Mom": [["Mom", "The school called, hon. About the bell. They say it wasn't you."], ["Norb", "I SAID it wasn't me!"], ["Mom", "I know, sweetie. I sent them a letter at the time."], ["Norb", "What did it say?"], ["Mom", "\"My son would never hurt that bell.\""]],
 		"Sheriff Buckley": [["Sheriff Buckley", "Officer Tweed's been different since that detention. He puts his hand up."], ["Norb", "Do you call on him?"], ["Sheriff Buckley", "When it's his turn."]],

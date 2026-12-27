@@ -58,6 +58,13 @@ const ECHO := {
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
 	"sd_tour": {"Man With A Ladder": "I had a whole tour look up at me. The fella told them I was part of the gutter.", "Paperboy": "I sold TWELVE papers to one tour! They wanted the old ones!"},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
+	"sd_apron": {"Lady With A Leash": "They've put the rice back where it goes, dear. Duchess noticed first.", "Jogging Man": "Bought one banana! The boy asked if I'd found everything! I SAID, \"I'M STILL LOOKING!\""},
+	"sd_sign": {"Paperboy": "City Hall ANSWERS letters now! Mine just says \"RECEIVED\"!", "Man With A Ladder": "I put in for a permit when I had hair. It came back stamped on Friday."},
+	"sd_swarm": {"Paperboy": "Man in white clears lawn! Reporter runs FIRST!", "Lady With A Leash": "Duchess ate a bee once, dear. She was very quiet about it.", "Some Kid": "Do you still have the hat? Can I wear the hat?"},
+	"sd_guard": {"Man With A Ladder": "I went by the box factory last night. I got saluted. Twice.", "Jogging Man": "I ran past the factory! A lady stopped traffic for me! There WASN'T any!"},
+	"sd_hole": {"Lady With A Leash": "They've filled in that hole, dear. Duchess had plans for it.", "Jogging Man": "I've gone around that hole for six years! Now my route's too SHORT!", "One Peterson": "I'm washing my own shirts again. HE still smells of the sink."},
+	"sd_guest": {"Paperboy": "Mystery man eats pie! Leaves! Page two!", "The Other Peterson": "I know that Mr. Pembroke. We go way back. He'd say the same."},
+	"sd_ward": {"Man With A Ladder": "I had a pudding at the hospital. I'm not ill. They didn't even ask.", "Some Kid": "My elbow hums too. Mom says it's not enough."},
 }
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
@@ -91,6 +98,13 @@ const WORD := {
 	"sd_sample": "There's a FINAL notice up outside City Hall. It's somebody's fourth.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 	"sd_tour": "Mrs. Hendershot's been looking for you. She's got the log out. She's underlined something.",
+	"sd_apron": "Geneva's looking for somebody. At Spoon & Save. She's got a clipboard, and it's all question marks.",
+	"sd_sign": "Odessa's got a parcel at the post office that won't stay delivered.",
+	"sd_swarm": "The honey lady's in a state. She's at the farmers' market. That's every other day, till three.",
+	"sd_guard": "The Sheriff's been asking about the box factory. He never asks about BOXES.",
+	"sd_hole": "They're digging outside the laundromat again. Pickle Street. Poor Irma's got no water till nine.",
+	"sd_guest": "Wanda's been staring at a pie since breakfast. Somebody sent it back.",
+	"sd_ward": "They've run out of beds at the hospital. Nurse Ginny can't work out what anybody's GOT.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -119,6 +133,13 @@ const PASSING := {
 	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
 	"sd_tour": ["@Mrs. Hendershot", "She's got the log open. She's holding her place in it."],
+	"sd_apron": ["@Geneva", "She's counting the shelves. She doesn't like what she's getting."],
+	"sd_sign": ["@Odessa", "That parcel's got nine stamps on it. It's been places."],
+	"sd_swarm": ["@Beekeeper", "She's only got half her bees. She keeps looking at the sky."],
+	"sd_guard": ["@Sheriff Buckley", "Dale's drawing boxes in his notebook. Just boxes."],
+	"sd_hole": ["sd_ho_hole", "Somebody's been digging here. It doesn't look like the first time."],
+	"sd_guest": ["@Wanda", "She's got a whole pie there, and she's GLARING at it."],
+	"sd_ward": ["@Nurse Ginny", "She's looking at three charts at once. She's turned one upside down."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again

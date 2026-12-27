@@ -36,6 +36,14 @@ const THINGS := {
 	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it is."],
 	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever wrote. He knew it was cold."],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
+	"sd_tour": ["A Camera Strap", "People pay to look at our street now. I've been doing it for free.", "Third stop. They slow down for it."],
+	"sd_apron": ["A Big Price Tag", "\"OATMEAL.\" I can read it from the stairs. I've asked him for one that says \"NORBERT\".", "I'm not for SALE, Mother."],
+	"sd_sign": ["A Rubber Stamp", "\"RECEIVED.\" He's stamped the toaster, and he's stamped me.", "You were. In person. I've got it in writing now."],
+	"sd_swarm": ["A Honey Stick", "He says there was a queen, and everybody just went where she went. Then he did the dishes.", "I was passing the sink."],
+	"sd_guard": ["A Whistle", "I blew it once, to see. He was up those stairs in four seconds.", "Five. I stopped to salute."],
+	"sd_hole": ["A Small Cone", "He came home clean, from down a hole. I've never been so proud.", "I was SUPERVISING."],
+	"sd_guest": ["A Place Card", "It says Mr. Pembroke. He tells me they've met.", "He's been called away."],
+	"sd_ward": ["A Hospital Spoon", "He had something the matter with his knee, till I told him we had pudding here.", "It's cleared up. Mostly."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
@@ -242,6 +250,14 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
 		"sd_sample": m.box(Vector3(0, 0.1, 0), Vector3(0.13, 0.2, 0.01), paper).box(Vector3(0, 0.03, 0.02), Vector3(0.15, 0.1, 0.01), Color("a8c0d8"))
 		"sd_inch": m.box(Vector3(0, 0.2, 0), Vector3(0.045, 0.4, 0.015), Color("e0b868")).box(Vector3(0.008, 0.1, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.2, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.3, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018"))
+		"sd_tour": m.bar(Vector3(-0.08, 0.16, 0), Vector3(0, 0.03, 0.03), 0.012, Color("c83c34")).bar(Vector3(0, 0.03, 0.03), Vector3(0.08, 0.16, 0), 0.012, Color("c83c34")).box(Vector3(0, 0.03, 0.03), Vector3(0.05, 0.04, 0.02), Color("d8d8e0"))
+		"sd_apron": m.box(Vector3(0, 0.11, -0.02), Vector3(0.24, 0.2, 0.01), Color("f8f0b0")).say(Vector3(0, 0.12, -0.012), Vector3.ZERO, "OATMEAL", 0.045, Color("c83a2a"))
+		"sd_sign": m.cyl(Vector3.ZERO, 0.045, 0.045, 0.035, Color("3a2a26")).cyl(Vector3(0, 0.035, 0), 0.02, 0.016, 0.08, Color("a86a3a")).ball(Vector3(0, 0.13, 0), Vector3(0.032, 0.026, 0.032), Color("a86a3a"))
+		"sd_swarm": m.bar(Vector3(-0.07, 0.02, 0), Vector3(0.05, 0.17, -0.02), 0.013, Color("f0a820"), 0, 0.2)
+		"sd_guard": m.cyl(Vector3(0, 0.02, 0), 0.05, 0.05, 0.06, Color("d8d8e0"), 0, 0.3).box(Vector3(0.07, 0.06, 0), Vector3(0.09, 0.03, 0.05), Color("d8d8e0"), 0, 0.3)
+		"sd_hole": m.cyl(Vector3.ZERO, 0.055, 0.012, 0.17, Color("f07a28")).cyl(Vector3(0, 0.06, 0), 0.042, 0.03, 0.045, Color("f8f4e8")).box(Vector3(0, 0.008, 0), Vector3(0.14, 0.016, 0.14), Color("e86a20"))
+		"sd_guest": m.box(Vector3(0, 0.05, 0.02), Vector3(0.18, 0.1, 0.008), paper).say(Vector3(0, 0.055, 0.026), Vector3.ZERO, "PEMBROKE", 0.03, Color("3a3a40"))
+		"sd_ward": m.bar(Vector3(-0.07, 0.012, 0), Vector3(0.04, 0.012, 0), 0.009, Color("d0d4dc"), 0, 0.2).ball(Vector3(0.065, 0.014, 0), Vector3(0.034, 0.01, 0.024), Color("d0d4dc"), 0, 0.2)
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

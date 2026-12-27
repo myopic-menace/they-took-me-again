@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_ward"): saw, k (undercover.gd), heard {who: 1}, slip (how often he explained something), over (only the nurse is left), told
 
-const SIDE := {"id": "sd_ward", "n": 5.35, "title": "Under Observation", "sticker": "question", "ahead": true,
+const SIDE := {"id": "sd_ward", "n": 5.45, "title": "Under Observation", "sticker": "question", "ahead": true,
 	"lead": "Three people go to the hospital every night. They've each got something nobody's ever heard of. It's gone by breakfast.",
 	"truth": "It was the pudding. You only get it if you're staying the night, and it comes around at eight."}
 const KEY := "sdward"
