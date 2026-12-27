@@ -460,9 +460,9 @@ static func robot(g: Game) -> void:
 	for d: String in ["res://", Extras.DIR]:
 		for f: String in DirAccess.get_files_at(d):
 			if f.ends_with(".gd") and f != "album.gd" and FileAccess.file_exists(d + f): all += FileAccess.get_file_as_string(d + f).c_unescape()
-	for id: String in every():
+	for id: String in every(): # the built game hasn't got the words in it to look through
 		var q := one(id)
-		if not all.contains("\"%s\"" % q.on): bad.call("nobody says \"%s\" anymore, so %s would never be taken" % [q.on, id])
+		if all != "" and not all.contains("\"%s\"" % q.on): bad.call("nobody says \"%s\" anymore, so %s would never be taken" % [q.on, id])
 		if q.cap.length() > 90: bad.call("too long under %s" % id)
 		if str(q.get("note", "")).length() > 40: bad.call("too long on %s" % id)
 		if q.sticker not in Art.STICKERS: bad.call("no sticker called %s" % q.sticker)
