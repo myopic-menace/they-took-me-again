@@ -111,7 +111,7 @@ const NEARLY := [
 	[["Norb", "The tape's lifting. By itself. If it opened by itself, that's not me."], ["Norb", "..."], ["Norb", "I've pressed it back down. My thumbs aren't allowed in that room anymore."]],
 	[["Norb", "I could cut the bottom. Nobody ever looks at the bottom."], ["Mom", "Everything all right down there, hon?"], ["Norb", "NOTHING'S HAPPENING, MOTHER."]],
 	[["Norb", "I had the dream again. I opened it. There was a smaller box."], ["Norb", "And in the smaller box there was a tiny me. And he was holding a box."]],
-	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that movie."], ["Norb", "He's not a toy. He's an INVESTMENT. He doesn't want anything."]],
+	[["Norb", "Think about it logically. He's a toy. Toys want to be played with. Everybody's seen that movie."], ["Norb", "He's not a toy. He's an investment. He doesn't want anything."]],
 	[["Mom", "Is that the one from the closet? I can get you the good scissors."], ["Norb", "PUT THEM DOWN. Put them down, and walk backward."], ["Mom", "They're only for coupons, sweetie."]],
 	[["Norb", "I know what this is. It isn't about what's in the box."], ["Norb", "It's that she got me the right one. She stood in a line. She got the RIGHT one. And as long as it's shut, it's still my birthday."], ["Norb", "..."], ["Norb", "I'm getting it a second box."]],
 ]

@@ -20,20 +20,20 @@ const SEES := {
 
 	"home": ["home", 1, [["Mom", "I found your bicycle, hon. It was clear across town."], ["Norb", "You CARRIED it?"], ["Mom", "I rode it. I went the long way."]]],
 	"paint": ["paint", "", [["Mom", "You've painted the bicycle."], ["Norb", "Now nobody'll know whose it is."], ["Mom", "I know. I wrote our number on the seat."]]],
-	"horn": ["part", "bi_horn", [["Mom", "Was there a goose out front, hon?"], ["Norb", "That was my HORN."], ["Mom", "Oh. I threw it some bread."]]],
-	"stream": ["part", "bi_stream", [["Mom", "I love the ribbons."], ["Norb", "They're INSTRUMENTS. They measure the wind."], ["Mom", "Which way's it going?"], ["Norb", "Backward. Every time."]]],
+	"horn": ["part", "bi_horn", [["Mom", "Was there a goose out front, hon?"], ["Norb", "That was my horn."], ["Mom", "Oh. I threw it some bread."]]],
+	"stream": ["part", "bi_stream", [["Mom", "I love the ribbons."], ["Norb", "They're instruments. They measure the wind."], ["Mom", "Which way's it going?"], ["Norb", "Backward. Every time."]]],
 	"cards": ["part", "bi_cards", [["Mom", "I had the girls over, and they heard a motorcycle."], ["Norb", "That was me."], ["Mom", "I know, sweetie. I told them it was a motorcycle."]]],
-	"lamp": ["part", "bi_lamp gb_lamp", [["Mom", "I like that light on your bicycle. I can see you coming."], ["Norb", "So can EVERYBODY."], ["Mom", "Well, I'm the only one who puts the soup on."]]],
+	"lamp": ["part", "bi_lamp gb_lamp", [["Mom", "I like that light on your bicycle. I can see you coming."], ["Norb", "So can everybody."], ["Mom", "Well, I'm the only one who puts the soup on."]]],
 	"basket": ["part", "gb_basket", [["Mom", "Oh, you got a basket!"], ["Norb", "It's for FREIGHT."], ["Mom", "Would it hold a quart of milk?"], ["Norb", "...Two percent, or whole?"]]],
 	"gears": ["part", "gb_gears", [["Mom", "Has it still got brakes, now that it goes so fast?"], ["Norb", "It's got TWO kinds."], ["Mom", "What's the other kind?"], ["Norb", "The hedge."]]],
-	"miles": ["miles", 6.0, [["Mom", "How far have you gone on that thing?"], ["Norb", "{miles} miles. I keep a log."], ["Mom", "You could've been halfway to Dayton, hon."], ["Norb", "I know. That's why I keep turning AROUND."]]],
+	"miles": ["miles", 6.0, [["Mom", "How far have you gone on that thing?"], ["Norb", "{miles} miles. I keep a log."], ["Mom", "You could've been halfway to Dayton, hon."], ["Norb", "I know. That's why I keep turning around."]]],
 
-	"board1": ["board", 4, [["Mom", "I saw that board of yours when I did the laundry."], ["Norb", "That's CLASSIFIED."], ["Mom", "I know, hon. I only read the left side."]]],
+	"board1": ["board", 4, [["Mom", "I saw that board of yours when I did the laundry."], ["Norb", "That's classified."], ["Mom", "I know, hon. I only read the left side."]]],
 	"board2": ["board", 10, [["Mom", "That red yarn on your board. Is that my good red?"], ["Norb", "It's EVIDENCE now."], ["Mom", "It was going to be a scarf."], ["Norb", "Whose?"], ["Mom", "Eat something, sweetie."]]],
-	"board3": ["board", 18, [["Mom", "I straightened up the pictures on your board."], ["Norb", "They were crooked on PURPOSE. It's how I'd know if somebody touched them."], ["Mom", "Did it work?"], ["Norb", "...It worked perfectly."]]],
+	"board3": ["board", 18, [["Mom", "I straightened up the pictures on your board."], ["Norb", "They were crooked on purpose. It's how I'd know if somebody touched them."], ["Mom", "Did it work?"], ["Norb", "...It worked perfectly."]]],
 	"board4": ["board", 27, [["Mom", "There was an empty spot in the middle of your board, hon."], ["Norb", "That's where the ANSWER goes."], ["Mom", "I put a coupon there. It's good till Friday."]]],
 	"string": ["string", 3, [["Mom", "I had to duck under your yarn to get to the dryer."], ["Norb", "That's a CONSPIRACY, Mother."], ["Mom", "Could you conspire a little higher, hon?"]]],
-	"you": ["you", "al_out", [["Mom", "I put a photo of you up on your board, hon. You'd left yourself out."], ["Norb", "I'm the INVESTIGATOR."], ["Mom", "Well, you were at every single one of them."]]],
+	"you": ["you", "al_out", [["Mom", "I put a photo of you up on your board, hon. You'd left yourself out."], ["Norb", "I'm the investigator."], ["Mom", "Well, you were at every single one of them."]]],
 }
 ## The one she puts up (wall.gd). It's her own copy, out of the album.
 const PINS := {"ms_you": ["Norbert", "Mother's put me up. I'm not a suspect. ...It's a very good photo."]}
