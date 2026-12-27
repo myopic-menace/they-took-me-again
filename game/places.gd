@@ -505,7 +505,7 @@ static func _outskirts(p: Place) -> void:
 				p.ground(i, j, 1, 1, Color("5a8494"), Place.OPEN if Vector2(i - 38.5, (j - 47.5) * 1.5).length() < 2.9 else 19) # there's ice round the edge, in winter
 				p.block(Vector3(i + 0.5, 0, j + 0.5), Vector3(1, 1, 1))
 	p.put("sign", 33.0, 44.8, 0, {"t": "DUCK POND\nNO DUCKS", "w": 1.7, "h": 0.8, "y": 0.8, "px": 0.26}, u("duckpond", "Duck Pond", "There used to be ducks. Then one night, no ducks. The Sheriff wrote \"MIGRATED (GAS)\"."))
-	p.put("swing", 18.0, 45.4, 0, {}, u("swing", "Swings", "I hold the record. It was not a height record."))
+	p.put("swing", 18.0, 45.4, 0, {"bare": 1}, u("swing", "Swings", "I hold the record. It was not a height record."))
 	p.put("slide", 11.2, 46.0, 0)
 	p.put("bench", 22.5, 45.0, 0)
 	p.put("bench", 30.5, 48.6, 180)

@@ -1790,6 +1790,7 @@ func _nearest(was := "") -> String:
 	for id in _about:
 		if not place.things.has(id): continue
 		var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) - (0.12 if id == was else 0.0) # whatever it's parked by comes first
+		if d < 90.0 and (TryIt._on != "" or id.begins_with("ty_")): d += TryIt.shy(self, id)
 		if d < best and story.usable(id):
 			best = d
 			got = id
