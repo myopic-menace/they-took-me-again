@@ -81,7 +81,7 @@ const PRICES := {"case": 35, "neon": 40, "fizz": 90, "massage": 60, "gong": 45, 
 ## Things from elsewhere that he can move about: [thing in the basement, name, majesty, comfort, weirdness]
 const OTHERS := [["own_beanbag", "Bean bag", 0, 3, 0], ["own_fish", "Roswell the fish", 1, 1, 1], ["own_lava", "Lava lamp", 0, 1, 2], ["own_cabinet9", "Arcade cabinet", 1, 2, 1], ["own_plushcow", "Plush cow", 0, 1, 2], ["mt_binder", "The Collection", 3, 0, 1], ["sn_table", "Snack Laboratory", 0, 0, 2]]
 ## Left out for the trash: [thing, place, x, z]
-const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 58.0, 64.4], ["barrel", "pudding", 88.0, 64.4], ["sign", "pudding", 108.0, 37.2], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 17.0, 20.6], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
+const CURB := [["couch", "pudding", 22.0, 36.8], ["cone", "pudding", 152.0, 259.0], ["barrel", "pudding", 58.0, 177.0], ["sign", "pudding", -128.0, 65.0], ["brenda", "mall", 52.0, 33.0], ["fishy", "lake", 34.0, 25.0], ["stain", "east", 30.0, 29.0], ["signal", "east", 60.0, 46.6], ["tub", "farm", 17.0, 20.6], ["jukebox", "fair", 48.0, 30.0], ["meter", "east", 40.0, 46.6], ["gator", "lake", 44.0, 26.0], ["clock", "pudding", 66.0, 37.0]]
 const LAMPS := ["candle", "cone", "lights", "signal", "strip", "normal", "disco", "bubble", "neon", "chandelier"]
 ## Things that belong together: [id, name, which, what it adds, what he says]
 const SETS := [
@@ -109,7 +109,7 @@ const ISSUES := [
 	["The Big One", {"many": 22}, "Dear reader: EVERYTHING. We've got a fold-out page.", "\"There's a floor in there somewhere. Congratulations to everybody.\""],
 ]
 const ASKS := {"m": "Majesty %d", "c": "Comfort %d", "w": "Weirdness %d", "s": "Stuffy %d or less", "curb": "%d things off a curb", "lamps": "%d things that glow", "few": "%d things out, at the most", "many": "%d things out", "walls": "%d things on the walls", "sets": "%d whole sets"}
-const CRATES := [["pudding", 16.0, 64.4], ["pudding", 46.0, 37.0], ["pudding", 100.0, 64.0], ["pudding", 80.0, 37.2], ["farm", 38.0, 20.0], ["east", 50.0, 29.0], ["east", 10.0, 46.4], ["mall", 20.0, 33.0], ["mall", 70.0, 33.0], ["fair", 30.0, 30.0]]
+const CRATES := [["pudding", 16.0, 64.4], ["pudding", -44.0, 121.0], ["pudding", 284.0, 93.0], ["pudding", 212.0, 205.0], ["farm", 38.0, 20.0], ["east", 50.0, 29.0], ["east", 10.0, 46.4], ["mall", 20.0, 33.0], ["mall", 70.0, 33.0], ["fair", 30.0, 30.0]]
 const FLAVORS := ["Ranch Regret", "Extra Beige", "Cheese (Alleged)", "Sour Cream And Sorrow", "Barbecue, 4 PM", "Dill Or Nothing", "Pizza, Remembered", "Hot Lawn", "Plain, But Angry", "Mystery (It's Plain)"]
 const THRONE := [
 	[1, "Armrests", "Two of them. One for each opinion."],

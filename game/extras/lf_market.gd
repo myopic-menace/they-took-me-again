@@ -48,6 +48,7 @@ static func there() -> bool: return Streets.STAGE > 0 and Streets.out("market")
 static func on() -> bool: return TownDays.day() % 2 == 0 and G.hour >= OPEN[0] and G.hour < OPEN[1]
 static func corner() -> Vector2i: return Streets.GROUNDS.market[0].position
 static func left() -> Array: return [["Baskets filled", mini(num("right"), 3), 3, "The farmers' market is every other day, till three. Somebody there has lost her list.", "There's a lot downtown with a sign that says MARKET"]] if there() else []
+static func food(who: String, k: String) -> bool: return who != "Flower Farmer" and k != "candle"
 static func sells(who: String) -> Array: return STALLS[who].keys()
 static func of(id: String) -> Array:
 	for who: String in STALLS: if STALLS[who].has(id): return STALLS[who][id]
@@ -189,7 +190,7 @@ static func _stall(s: Story, who: String) -> void:
 	var b := _today()
 	var l := sells(who)
 	var for_her: bool = b.want.size() > b.got.size()
-	var i := await Shops.pick(g, [who, Fresh.of(HELLO[who])], l.map(func(k: String) -> String: return ("For her basket: %s" if for_her else "%s: $1") % STALLS[who][k][0]), "(Go over her list again)" if for_her else "(Keep walking)")
+	var i := await Shops.pick(g, [who, Fresh.of(HELLO[who]) + ("" if for_her or who == "Flower Farmer" else Bites.have())], l.map(func(k: String) -> String: return "For her basket: %s" % STALLS[who][k][0] if for_her else Bites.row(STALLS[who][k][0], 1) if food(who, k) else "%s: $1" % STALLS[who][k][0]), "(Go over her list again)" if for_her else "(Keep walking)")
 	if i < 0:
 		if for_her: await g.talk(b.want.map(func(k: String) -> Array: return ["Norb", "\"%s\"" % of(k)[1]]) + [["Norb", "That's %s in the basket." % ["nothing", "one", "two"][b.got.size()]]])
 		return
@@ -206,7 +207,7 @@ static func _stall(s: Story, who: String) -> void:
 		Sound.play("bonk", -8.0)
 		await g.talk([[who, "You're a dollar short. It's only a dollar."]])
 		return
-	Eats.had(g, EATEN[k], "munch" if who != "Flower Farmer" and k != "candle" else "rustle")
+	Eats.had(g, EATEN[k], "munch" if food(who, k) else "rustle", 1 if food(who, k) else -1)
 	G.save()
 
 

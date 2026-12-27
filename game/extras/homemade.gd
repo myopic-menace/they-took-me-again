@@ -48,7 +48,7 @@ class Duet extends Turns.Desk:
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(516, 70 + i * 92), Vector2(334, 82))
 
 	func _draw() -> void:
-		frame(o.title, "" if done else "%s: pick     %s: write it" % [Controls.key("move"), Controls.key("use")])
+		frame(o.title, "" if done else "Whatever you like     %s: pick     %s: write it" % [Controls.key("move"), Controls.key("use")])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		var r := Rect2(area.position + Vector2(36, 70), Vector2(808 if done else 460, 344))
 		paper(r)

@@ -25,6 +25,7 @@ const APART := 180.0 # seconds of being about, from one new thing in town to the
 const DRY := 420.0 # and when nothing's turned up for this long, the next one doesn't wait for its cases
 const AHEAD := 3 # as long as it's no more than this many short of them
 const PICK := 5 # the next case is one of the next few in line: whichever's least like what he's just done, and what he's got waiting
+const AFIELD := 2 # how many that go to the other end of town can wait at once. The rest are kept for later
 const QUIET := 20.0 # and it waits for a real gap, so that notices don't come one on top of another
 
 ## What isn't in extras/, and has to be told some time.
@@ -154,11 +155,14 @@ static func _change(l: Array, had: Array) -> Dictionary:
 	if rank(best.id) < 5: return best
 	var low := 9999
 	var last: Array = (box().get("last", []) as Array).map(Cases.find)
-	for c: Dictionary in l.slice(0, PICK):
+	var out := had.filter(far).size()
+	var few: Array = l.slice(0, PICK)
+	if out == 0 and not few.any(far): few += l.filter(far).slice(0, 1) # there's always a reason to cross town, if there's one left
+	for c: Dictionary in few:
 		var n := 0
 		for b: Dictionary in had: n += alike(c, b)
 		for i in last.size(): n += alike(c, last[i]) * (2 if i == last.size() - 1 else 1)
-		if far(c) and not last.any(far) and not had.any(far): n -= 4 # it's a big town, and he's been hanging around the house
+		if far(c): n += -8 if out == 0 else 0 if out < AFIELD else 8 # it's a big town, and he's been hanging around the house. But there aren't many of them, and they've got to last
 		if n < low:
 			low = n
 			best = c

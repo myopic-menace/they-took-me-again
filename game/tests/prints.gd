@@ -77,8 +77,8 @@ func _ready() -> void:
 func _stand(p: Place, q: Dictionary, out: Vector3, far: float) -> Vector3:
 	var best := Vector3.INF
 	var want: Vector3 = q.at + out * far
-	for z in range(maxi(0, int(q.at.z * 2) - 10), mini(p.d * 2, int(q.at.z * 2) + 11)):
-		for x in range(maxi(0, int(q.at.x * 2) - 10), mini(p.w * 2, int(q.at.x * 2) + 11)):
+	for z in range(maxi(p.z0 * 2, int(q.at.z * 2) - 10), mini((p.z0 + p.d) * 2, int(q.at.z * 2) + 11)):
+		for x in range(maxi(p.x0 * 2, int(q.at.x * 2) - 10), mini((p.x0 + p.w) * 2, int(q.at.x * 2) + 11)):
 			var at := Vector3(x * 0.5 + 0.25, 0, z * 0.5 + 0.25)
 			if (at - q.at).dot(out) > 0.2 and not p.grid.is_point_solid(Vector2i(x, z)) and at.distance_to(want) < best.distance_to(want) and p.clear(at, q.at + (at - q.at).limit_length(0.1)): best = at
 	return best
