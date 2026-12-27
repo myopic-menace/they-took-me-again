@@ -35,7 +35,7 @@ static func note() -> Dictionary:
 
 static func got() -> Array:
 	var l: Array = ["A bookmark. \"DUE BACK: MARCH 3.\" It doesn't say of WHICH year."]
-	if has("quill"): l.append("The book's \"Death Takes The Stairs\". There isn't a fine any more. She's written to him about it. She's called after him in the street.")
+	if has("quill"): l.append("The book's \"Death Takes The Stairs\". She's torn up the fine. She's written to tell him so. She's called after him in the street.")
 	if has("quill") and not has("got"): l.append("I've got an envelope for him. She says it isn't a bill. She won't say what it is.")
 	if has("got"): l.append("It was page 312. It's the last page. He's been looking for it since the day he took the book out.")
 	return l
@@ -84,7 +84,7 @@ static func first(s: Story, id: String) -> bool:
 	var g := s.g
 	if not has("quill"):
 		await g.talk([["Norb", "A teacher stepped on me and ran. He dropped this."], [HER, "That is our bookmark, Mr. Plunkett. That is \"Death Takes The Stairs\"."], ["Norb", "How late is it?"], [HER, "Sixteen years, in March."],
-			["Norb", "What's the FINE on that?"], [HER, "There isn't one. We did away with fines. I have written to him. I have called after him in the street. He goes through hedges."],
+			["Norb", "What's the FINE on that?"], [HER, "I tore it up. I wrote to him to say so. I have said it to him in the street, at the top of my voice. He goes through hedges."],
 			["Norb", "Why don't you go after him?"], [HER, "I have told two generations of children not to run, Mr. Plunkett. Somebody would see."],
 			[HER, "Would you give him this? He has to open it himself. He won't stand still long enough to be handed an envelope."], ["Norb", "Is it a bill?"], [HER, "It is not a bill."], ["Norb", "You've gone a bit pink."], [HER, "Good afternoon, Mr. Plunkett."]])
 		sub()["quill"] = true
@@ -96,7 +96,7 @@ static func first(s: Story, id: String) -> bool:
 		[HER, "It was on the floor, under the return slot. The day he took it out. I picked it up. One reads what one picks up."], ["Norb", "So you've known who did it for sixteen YEARS."], [HER, "It was the piano tuner."], ["Norb", "And?"],
 		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at six."], [HER, "Today we are closing now."]])
 	Sides.finish(g, SIDE.id)
-	Purse.earn(g, 11 + Chase.bonus(SIDE.id), "from Ms. Quill, out of the jar that used to be for fines")
+	Purse.earn(g, 11 + Chase.bonus(SIDE.id), "from Ms. Quill, out of the fines")
 	return true
 
 
@@ -106,7 +106,7 @@ static func caught(g: Game) -> void:
 	g.lock()
 	q.puffed = true
 	g.face(q, g.norb)
-	await g.talk([[HIM, "All right! All RIGHT. ...Hands on knees. In through the nose."], [HIM, "What do I owe? Is it a thousand? I've got a jar. I've been putting in a dollar a week."], ["Norb", "There's no fine. She WROTE to you."],
+	await g.talk([[HIM, "All right! All RIGHT. ...Hands on knees. In through the nose."], [HIM, "What do I owe? Is it a thousand? I've got a jar. I've been putting in a dollar a week."], ["Norb", "She tore up the fine! She WROTE to you."],
 		[HIM, "I don't open things from the library!"], ["Norb", "Open this one. I've run a LONG way with it."]])
 	q.puffed = false
 	Sound.play("paper")
