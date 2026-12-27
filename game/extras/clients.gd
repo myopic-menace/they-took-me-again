@@ -368,7 +368,7 @@ static func hear(s: Story) -> void:
 	var who: String = c.client.who
 	now.path = PackedVector3Array()
 	g.lock()
-	await g.talk(c.client.door)
+	await g.talk(c.client.door if g.place.key == "basement" else in_shop(c.client.door))
 	s.right = 0
 	var i := await g.ask(["I'll take the case", "Not today"])
 	s.right = -1
@@ -513,6 +513,11 @@ static func _test_step(g: Game, bad: Callable) -> void:
 	CvTown.people(g.place)
 	if g.place.things["cv_hall_door15"].door.lock != "": bad.call("he's waited, and City Hall's still shut")
 	g.robot = was
+
+
+## What they say at the door, once he's got one of his own.
+static func in_shop(l: Array) -> Array:
+	return l.map(func(q: Array) -> Array: return [q[0], q[1].replace("Plunkett's basement?", "Plunkett's office?").replace("warm down here?", "warm in here?").replace("It's the boiler.", "It's the sign.")] if q.size() == 2 and q[1] is String else q)
 
 
 static func robot(g: Game) -> void:

@@ -76,6 +76,9 @@ static func use(s: Story, id: String) -> bool:
 			if has("read"):
 				g.bark("Twelve dukes. I've seen enough dukes.")
 				return true
+			if not SneakIn.tonight(SIDE.id):
+				g.bark(Fresh.of(["She's standing right there. She's got one hand on it.", "Not in the daytime. She never leaves this counter. I've asked the counter."]))
+				return true
 			sub()["read"] = true
 			Sound.play("paper", -10.0)
 			await g.talk([["Norb", "(\"Plunkett, N.\" \"Plunkett, N.\" It's all in purple ink. There's a little flourish on the N.)"], ["Norb", "(I can't do a flourish. I've had complaints.)"],

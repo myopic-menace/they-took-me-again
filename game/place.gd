@@ -200,6 +200,9 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		add_thing(id, n, Loot.CALLED.get(kind, kind.capitalize()), "", 0.75 + maxf(s.x, s.z) * 0.5)
 		things[id].kind = kind
 	if grid.region.size.x > 0 and _hangs(n): _hang_up(n) # it's all standing already
+	elif sky and not _img.is_empty() and s.y > LOW and room_of(n.position) >= 0: # as tall as that, it's gone with the room, or it stands out through the roof
+		_indoors.append(_indoor(n, room_of(n.position)))
+		_hide_unseen(cell(n.position), 1)
 	if not _parts.is_empty() and room_of(n.position + n.basis.z.normalized() * 0.3) < 0: # something new, since he got here
 		_sort_part(n)
 		for id: String in _round: _swap(id, true)
@@ -1871,6 +1874,7 @@ func _been_through(at: Vector3) -> void:
 func reveal() -> void:
 	RenderingServer.global_shader_parameter_set("see_round", 0.0)
 	for q: Array in _indoors:
+		if not is_instance_valid(q[0]): continue
 		(q[0] as Node3D).visible = true
 		for l: Array in q[3]: (l[0] as Label3D).modulate = l[1]
 	_img.fill(255)

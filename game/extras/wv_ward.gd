@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Extras.box("wv_ward"): shifts, best, met (who's been, so nobody comes twice till everybody has).
 
-const MEDALS := {"wv_ward": ["Head of Front Desk", "I looked at twenty four people and I said what was wrong with them. For once it was my job.", "Mind the front desk at the hospital three times, and do it well."]}
+const MEDALS := {"wv_ward": ["Head of Front Desk", "I looked at twenty four people and I said what was wrong with them. For once it was my job.", "Work the front desk at the hospital three times, and do it well."]}
 const NEWS := {"wv_ward": {"when": ["bill", 5], "in": "pudding", "thing": "wv_desk", "say": ["Nurse Ginny's on her feet", "She's been on them all day. The stool behind the front desk is empty."], "c": "8ad8d0"}}
 const FACTS := [["@Nurse Ginny", "She can tell who's really sick by how they shut the door. She won't say WHICH way."],
 	"Hospital clocks are all set by one clock in the basement. Every hospital's got a basement."]
@@ -43,7 +43,7 @@ static func box() -> Dictionary: return Extras.box("wv_ward")
 static func num(k: String) -> int: return int(box().get(k, 0))
 static func medal(id: String) -> bool: return id == "wv_ward" and num("shifts") >= 3
 static func left() -> Array: return [["Shifts at the hospital's front desk", mini(num("shifts"), 3), 3, "The stool behind the desk. Go by what you notice.", "Nurse Ginny needs to sit down."]] if G.did("files") and num("shifts") > 0 else []
-static func verb(id: String) -> String: return ("Look at the empty stool" if not box().get("in_", false) else "Mind the front desk") if id == "wv_desk" else ""
+static func verb(id: String) -> String: return ("Look at the empty stool" if not box().get("in_", false) else "Work the front desk") if id == "wv_desk" else ""
 
 
 static func use(s: Story, id: String) -> bool:

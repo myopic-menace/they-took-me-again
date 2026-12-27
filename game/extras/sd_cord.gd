@@ -32,7 +32,7 @@ static func out() -> bool: return BigDay.kind() == "dark"
 
 static func note() -> Dictionary:
 	if not sub().has("window"): return {"hint": "One window with a real lamp in it, on Biscuit Street. It's the last house before Fork Lane, around the side.", "at": "@" + POSY}
-	return {"hint": "An orange cord comes out of the window, and goes off across everybody's lawns. Something's at the other END of it. Follow it."}
+	return {"hint": "An orange cord comes out the window, and goes off across everybody's lawns. Something's at the other END of it. Follow it."}
 
 
 static func got() -> Array:

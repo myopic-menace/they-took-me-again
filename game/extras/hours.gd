@@ -180,7 +180,7 @@ static func part() -> int: return int(G.hour * 2.0)
 
 ## Where they've got to be now, as [x, z, turn, how he stands, what he says, a few words], or nothing.
 static func at(who: String) -> Array:
-	if not whole() or SneakIn.busy(who): return []
+	if not whole() or SneakIn.busy(who) or SneakIn.sent_home(who): return []
 	for q: Array in SHIFTS.get(who, []):
 		if G.hour >= float(q[0]) and G.hour < float(q[1]): return q.slice(2, 6) + BEFORE if who == "Sheriff Buckley" and q[0] == 1 and not G.did("case_pie") else q.slice(2)
 	return []

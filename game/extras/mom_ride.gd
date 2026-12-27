@@ -151,7 +151,7 @@ static func _roll(far: float, g: Game) -> void:
 	if g.norb: g.norb.position = _car.position
 
 
-## Two heads, and his is out of the window.
+## Two heads, and his is out the window.
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind != "mr_two": return false
 	m.size = Vector3.ZERO

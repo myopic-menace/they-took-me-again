@@ -420,6 +420,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for r in 4:
 				for i in r + 1:
 					var p := v((i - r / 2.0) * 0.26, 0.04, 0.3 - r * 0.2)
+					if o.get("down", false): # every one of them
+						var j := r * (r + 1) / 2 + i
+						m.at(v(p.x * 1.5 + 0.05, 0.07, p.z + 0.12 + (j % 3) * 0.13), v(90, j * 47 + 20, 0)).cyl(v(0, 0, 0), 0.045, 0.065, 0.14, WHITE, 0, 0, 7).cyl(v(0, 0.14, 0), 0.065, 0.03, 0.13, WHITE, 0, 0, 7).cyl(v(0, 0.27, 0), 0.032, 0.032, 0.03, RED, 0, 0, 7).ball(v(0, 0.33, 0), v(0.04, 0.05, 0.04), WHITE, 0, 0, 4, 7).at()
+						continue
 					m.cyl(p, 0.045, 0.065, 0.14, WHITE, 0, 0, 7).cyl(p + v(0, 0.14, 0), 0.065, 0.03, 0.13, WHITE, 0, 0, 7)
 					m.cyl(p + v(0, 0.27, 0), 0.032, 0.032, 0.03, RED, 0, 0, 7).ball(p + v(0, 0.33, 0), v(0.04, 0.05, 0.04), WHITE, 0, 0, 4, 7)
 		"ballrack":

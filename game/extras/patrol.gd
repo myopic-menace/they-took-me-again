@@ -25,7 +25,7 @@ const REASONS := [
 	["\"Walking.\"", "On purpose? I'll put \"exercise\". Nobody's going to believe me."],
 	["\"Investigating.\"", "Me too. What've you got? ...No. Same here."],
 	["\"What are YOU doing out?\"", "Nine till one, every night. Then I check on the diner. It's usually fine."]]
-const FIRST_OUT := [DALE, "Mind how you go. Next time I'll want a reason, son. There's a box for it."]
+const FIRST_OUT := [DALE, "Get home safe. Next time I'll want a reason, son. There's a box for it."]
 
 ## What he asks, what lets him off the form, and two that don't.
 const ASKS := [
@@ -227,7 +227,7 @@ static func tick(g: Game, dt: float) -> void:
 		_car["been"] = true
 		if tonight() >= (1 if Settings.level == 0 or knows() else 2) or g.norb.pose == "ride" or not out():
 			Sound.from(n.position, "beepbeep", -12.0, 1.2)
-			g.bark(Fresh.of(["Evening, son.", "Still you, then.", "Mind how you go."]), n)
+			g.bark(Fresh.of(["Evening, son.", "Still you, then.", "Get home safe."]), n)
 			return
 		if AT_WORK.has(Disguise.wearing()): # they've got every reason to be out
 			g.bark(AT_WORK[Disguise.wearing()], n)

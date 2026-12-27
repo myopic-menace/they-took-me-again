@@ -77,7 +77,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("board", 14.0, 3.1, 0, {"t": "ISSUE ONE", "w": 5.0, "h": 0.8, "c": "e8b83a", "tc": "b8283a", "px": 0.5, "y": 2.2, "glow": "ffe080"}, f)
 	for i in 6: p.put("of_rack", 9.2 + i * 1.5, 3.4, 0, {"n": i}, Places.u("of_rack%d" % i, "A rack", "") if i in [0, 5] else {})
 	p.put("of_counter", 14.2, 6.2, 0, {"c": "d84a3a"}, Places.u("of_desk", "My desk", ""))
-	p.put("gamechair", 14.2, 5.0, 180, {}, f)
+	p.put("gamechair", 14.2, 5.0, 0, {}, f)
 	p.put("beanbag", 12.8, 8.6, 160, {"c": "3a8ad8"})
 	p.put("beanbag", 15.4, 8.8, 200, {"c": "e8a83a"})
 	for i in 4: p.put("of_longbox", 16.6 + i * 0.62, 5.2, 0, {"n": i})

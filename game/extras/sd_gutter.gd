@@ -103,6 +103,9 @@ static func use(s: Story, id: String) -> bool:
 	if saw().has(id):
 		g.bark("I've got that one. I've got it in writing.")
 		return true
+	if not SneakIn.tonight(SIDE.id):
+		g.bark(Fresh.of(["Not yet. It only means something with the lights off, and HIM in here.", "He'll be in after midnight. I want to see it the way he leaves it."]))
+		return true
 	saw()[id] = 1
 	Sound.play("paper", -14.0)
 	g.bark(LOOKS[id][1])
@@ -140,6 +143,15 @@ static func _ask(g: Game) -> void:
 	people(g.place)
 
 
+## The pins on the middle lane, all lying down, or all standing up again.
+static func _down(p: Place, flat: bool) -> void:
+	for n: Node in p._still.get_children():
+		if n.is_queued_for_deletion() or n.get_meta("kind", "") != "pins" or (n as Node3D).position.distance_to(Vector3(67.6, 0, 50.0)) > 0.3: continue
+		n.queue_free()
+		p.put("pins", 67.6, 50.0, 0, {"t": "12", "c": "3a5a7a", "down": flat}, {"free": true})
+		return
+
+
 ## He's got all three, and he only has to look up.
 static func _bowls(g: Game) -> void:
 	var p := g.place
@@ -167,12 +179,19 @@ static func _bowls(g: Game) -> void:
 	var t := ball.create_tween()
 	t.tween_property(ball, "position", Vector3(67.6, 0, 50.6), 1.5)
 	await g.wait(1.5)
-	ball.queue_free()
 	Sound.play("pin")
+	ball.queue_free()
+	_down(p, true)
+	var last := p.put("sd_gb_pin", 67.9, 50.9, 90, {}, {"free": true}) # and that one's still going
+	var u := last.create_tween().set_parallel()
+	u.tween_property(last, "position", Vector3(69.0, 0, 53.4), 3.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	u.tween_property(last, "rotation:y", 9.0, 3.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	await g.wait(0.9)
 	await g.talk([["...", "(All ten. They're still rolling.)"], [OTHER, "...Oh, no."], ["Norb", "(...)"], [OTHER, "Not on a Wednesday. I've got to do it all again."]])
 	sub()["seen"] = true
 	await g.ui.fade(1.0, 0.4)
+	last.queue_free()
+	_down(p, false)
 	g.hush()
 	g.cam_back()
 	g.norb.position = p.nearest_free(SNEAK.out)
@@ -217,6 +236,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 		"sd_gb_shoe":
 			for k in 2: m.box(Vector3(0, 0.05 + k * 0.06, 0.02 - k * 0.07), Vector3(0.13, 0.07, 0.32 - k * 0.13), Color("c84a3a") if k == 0 else Color("3a5aa0"))
 			m.say(Vector3(0, 0.13, -0.14), Vector3.ZERO, "9", 0.08, Color("fff4d8"))
+		"sd_gb_pin": m.at(Vector3(0, 0.07, -0.16), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.045, 0.065, 0.14, Color("f4f4ea"), 0, 0, 9).cyl(Vector3(0, 0.14, 0), 0.065, 0.03, 0.13, Color("f4f4ea"), 0, 0, 9).cyl(Vector3(0, 0.27, 0), 0.032, 0.032, 0.03, Color("c8392c"), 0, 0, 9).ball(Vector3(0, 0.33, 0), Vector3(0.04, 0.05, 0.04), Color("f4f4ea"), 0, 0, 4, 9).at()
 		"sd_gb_ball": m.ball(Vector3(0, 0.15, 0), Vector3(0.14, 0.14, 0.14), Color("2a4a8a"), 0, 0.2)
 		_: return false
 	return true
@@ -248,6 +268,15 @@ static func robot(g: Game) -> void:
 	g.set_hour(0.5, true)
 	AfterHours.settle(g)
 	people(p)
+	Sides.put("sd_toaster", Sides.ON) # somebody's in the Barn tonight as well
+	Sides.sub("sd_toaster")["asked"] = true
+	var stood := g.norb.position
+	for q: Array in [["barndoor", SdToaster], ["lanesdoor", SdGutter]]:
+		g.norb.position = p.nearest_free(p.things[q[0]].at + Vector3(0, 0, 2.0))
+		if SneakIn._due() != q[1]: bad.call("two on one night, and nobody's in behind the %s" % q[0])
+	g.norb.position = stood
+	Sides.box().at.erase("sd_toaster")
+	Sides.box().erase("sd_toaster")
 	var why: String = await SneakIn.check(g, load("res://extras/sd_gutter.gd"), LOOKS.keys())
 	if why != "": bad.call(why)
 	AfterHours.settle(g)

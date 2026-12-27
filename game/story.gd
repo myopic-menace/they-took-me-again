@@ -820,8 +820,10 @@ func _case(k: String) -> void:
 	g.loose()
 	await _case_talk(c.after)
 	if c.has("encore"): # and he's right, and it isn't over
+		if k == "tn3": await Tonight.send_off(g)
 		await g.play(Chores.play(c.encore.mini))
 		await _case_talk(c.encore.then)
+		if k == "tn3": await Tonight.all_home(g)
 	if c.has("choose"): await _choose(c.choose)
 	G.cases[k] = -1
 	Plus.shut(k, first)
@@ -1759,7 +1761,9 @@ func _forum() -> Array:
 		l.append({"title": "WHY IS THERE A SHIP OVER OHIO", "from": "everyone, just now, 11,204 replies", "text": "Every person who ever called me a liar is in this thread.\n\nThey're all typing.\n\nNone of them has said sorry. One of them has said \"first\"."})
 	if ch >= 3:
 		l.append({"title": "Has anyone else been given a MINT by them", "from": "GusT, 4 replies", "text": "Nice bunch. Soft hands. No complaints.\n\n> GasMan_Dale: swamp mint\n\n> TruthHound_88: GUS?!\n\n> GusT: hey norb"})
-	if ch >= 2:
+	if ch >= 2 and int(G.choices.get("gnome", -1)) == 3:
+		l.append({"title": "WHAT IS A THUMB. PLEASE ANSWER.", "from": "BelieverInSurface, 2 replies", "text": "I saw a picture of a large pink shape in front of a lawn. IS IT REAL. IS IT IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same.\n\n> TruthHound_88: %s" % GNOMES[3].trim_prefix("\"").trim_suffix("\"")})
+	elif ch >= 3 or G.choices.has("gnome"):
 		l.append({"title": "WHAT IS A GNOME. PLEASE ANSWER.", "from": "BelieverInSurface, 2 replies", "text": "I saw a picture of small bearded men who look at the sky. ARE THEY REAL. ARE THEY IN CHARGE.\n\nI have been searching for proof of you for nine years. My mother says to go outside.\n\n> TruthHound_88: dude. Same.\n\n> TruthHound_88: %s" % str(GNOMES[clampi(int(G.choices.get("gnome", 1)), 0, 2)]).trim_prefix("\"").trim_suffix("\"")})
 	l.append_array(Inbox.threads(self))
 	l.append_array(Photos.threads())

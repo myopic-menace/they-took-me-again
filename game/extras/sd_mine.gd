@@ -490,7 +490,9 @@ class Noises extends Mini:
 				draw_rect(Rect2(r.position.x + 8, y - 26, 344, 36), Color("f0d060"))
 				draw_rect(Rect2(r.position.x + 8, y + 6, 344 * clampf(1.0 - been / long(), 0.0, 1.0), 4), Color("c03a2a"))
 			text(Vector2(r.position.x + 20, y), q[0], 22, c, Kit.bold)
-			text(Vector2(r.position.x + 92, y), q[1] if q[2] != 3 else "Whistle. So she knows when.", 21, c if q[2] != 3 else Color("2a4a9a"), Kit.ui if q[2] != 3 else Kit.hand)
+			var words: String = q[1] if q[2] != 3 else "Whistle. So she knows when."
+			var f := Kit.ui if q[2] != 3 else Kit.hand
+			text(Vector2(r.position.x + 92, y), words, fit(f, words, 21, 256.0), c if q[2] != 3 else Color("2a4a9a"), f)
 		if says != "" and says != "...": shout(a + Vector2(228, 292), says if nice else "\"%s\"" % says.get_slice(". ", 0) + "", 21, UI.GREEN if nice else Color("ffb08a"), Kit.hand)
 		for i in 4:
 			var b := spot(i)
