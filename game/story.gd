@@ -346,6 +346,9 @@ func use(id: String) -> void:
 	_doing = ""
 	if g.robot and lit and g.ui.fading > 0.9 and g.busy <= was and G.step == at and not _busy_enter and not parting: push_error("ROBOT FAILED: it's all gone black after \"%s\"" % it)
 	if g.busy > was: _held(it, was, at)
+	elif g.busy == 0 and g.ui.talk.visible and not g.ui._asking and g.ui.advanced.get_connections().is_empty(): # somebody's last words are still up, and nothing's waiting for the button
+		if g.robot: push_error("ROBOT FAILED: the words stay up after \"%s\"" % it)
+		g.hush()
 
 
 ## Something he did is over, and he still can't move. It may only be going on by itself, so give it a moment, in which nobody
