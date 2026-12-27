@@ -29,7 +29,7 @@ const CASES := [
 			["Norb", "And you PAY for it? It's your own register!"], ["Dot", "It's not the store's cough."], ["Norb", "..."], ["Norb", "He's asked me who it is, Dot. He's got a right to know."], ["Dot", "He'd say thanks."], ["Norb", "...And he'd leave it on the counter."], ["Dot", "Yep."]],
 		"truth": "I told Kiran I'd looked into the universe, and it checks out. It gets up at five, it pays its own way, and it doesn't want to talk about it.",
 		"end": "There was an orange on our front step this morning. We're not even on a hill. It said, \"YOU TOO.\"",
-		"post": ["UNIVERSE SENDS FRUIT", "\"It knew I had a cough,\" says local man", "A Waffle Street man who gets an orange every morning, by hill, says he's never felt better. We asked the staff of the Gulp 'n' Go if they knew anything about it. They said, \"Next.\""]},
+		"post": ["UNIVERSE SENDS FRUIT", "\"It knew I had a cough,\" says local man", "A Waffle Street man gets an orange every morning, by hill, and he's never felt better. We asked the Gulp 'n' Go if they knew anything about it. They said, \"Next.\""]},
 ]
 
 const FACTS := ["Oranges float. If you peel them, they sink. So whatever's holding them up, it's in the PEEL.", ["@Dot", "Sold one orange today. Good customer."]]

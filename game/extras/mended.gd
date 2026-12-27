@@ -19,18 +19,18 @@ const CASES := [
 			{"at": "fx_wagon", "place": "pudding", "hint": "The drops of paint go one street south, over to Custard Street. They stop at a little red wagon, across the road from the big spoon.", "got": "The list's all Biscuit Street. Nearly all of it's Emmett's. \"Do his first. He won't say it's broken. He'll just stop using it.\"",
 				"talk": [["Norb", "It's a wagon, with a sheet over it. Oil. Sandpaper. A baby food jar full of brass screws."], ["Norb", "And here's the list. \"1. Hydrant, drips. 2. E.'s step. 3. E.'s gutter, all of it.\" It's crossed out, right down to 15."], ["Norb", "\"16. Birdhouse. He's only gotten halfway.\""],
 					["Norb", "It's all Biscuit Street. There's not ONE thing on here from this side."], ["Norb", "And at the bottom, it says, \"Do his first. He won't say it's broken. He'll just stop using it.\""], ["Norb", "...That's a very strange way to talk about somebody you're robbing."]]}],
-		"at": "@Custard Street Pam", "place": "pudding", "hint": "There's a lady on Custard Street who's always out in her yard, by the big spoon. She's in yellow. It's the same yellow as that thread. Tell Pam what she's been doing over there.",
+		"at": "@Custard Street Pam", "place": "pudding", "hint": "There's a lady who's always out in her yard on Custard Street, by the big spoon. She's in the same yellow as that thread. Tell Pam what she's been doing over there.",
 		"talk": [["Norb", "Is that your wagon, Pam?"], ["Custard Street Pam", "It's for the garden, hon."], ["Norb", "There's half a birdhouse in it."], ["Custard Street Pam", "It's a big garden."]],
 		"doubt": {"mini": "turns:mended", "then": [["Custard Street Pam", "...All right, hon. What is it you think I'm up to?"]]},
 		"q": ["You're COPYING Biscuit Street. One screw at a time", "You're wearing them down. First they go soft, then you move IN", "You're fixing it for EMMETT, so he won't have to ask"], "right": 2,
 		"wrong": ["Copy it, hon? Have you SEEN it?", "Move in? With that hydrant?", ""],
 		"after": [["Custard Street Pam", "Not so loud, hon. He can hear a screwdriver from the porch."], ["Norb", "Why don't you just tell him?"], ["Custard Street Pam", "He used to do all of it. Both streets. If you had a squeak, you got my brother."],
 			["Custard Street Pam", "Then he started dropping the hammer. He put it in a drawer, and he told everybody the mailbox was SUPPOSED to lean."], ["Norb", "..."], ["Custard Street Pam", "If I say I'm helping, it's a fight. If it's a mystery, he's out there by seven, in his good hat, looking for footprints."],
-			["Norb", "He wants it stopped, Pam."], ["Custard Street Pam", "He's bought a magnifying glass, hon."], ["Norb", "...What size?"], ["Norb", "So what do I tell him?"], ["Custard Street Pam", "What do you usually tell people?"], ["Norb", "That it goes all the way to the top."],
+			["Norb", "He wants it stopped, Pam."], ["Custard Street Pam", "He's bought a magnifying glass, hon."], ["Norb", "...What size?"], ["Norb", "So what do I tell him?"], ["Custard Street Pam", "What do you usually tell people?"], ["Norb", "That it's bigger than any of us."],
 			["Custard Street Pam", "Oh, he'd love that."]],
-		"truth": "Nobody's taking over Biscuit Street. There's one lady with a wagon, putting it back the way he had it. I told Emmett it goes all the way to the top. He's started a CHART. I lent him some string.",
+		"truth": "Nobody's taking over Biscuit Street. There's one lady with a wagon, putting it back the way he had it. I told Emmett it's very big. He's started a CHART. I lent him some string.",
 		"end": "Last night, somebody polished the big spoon on Custard Street. All of it. Nobody's owned up. Emmett's got a sore arm, and he says it's from pointing.",
-		"post": ["BISCUIT STREET IN PERFECT WORKING ORDER", "Resident demands to know why", "Fifteen things have been repaired on Biscuit Street by a person or persons unknown. \"I won't stand for it,\" said one homeowner, from the bench. He says it's never been so comfortable."]},
+		"post": ["BISCUIT STREET IN TOP SHAPE", "Resident demands to know why", "Fifteen things have been repaired on Biscuit Street, and nobody will say who did it. \"I won't stand for it,\" said one homeowner, from the bench. It's never been so comfortable."]},
 ]
 
 const FACTS := ["The first screwdriver came three hundred years after the first screw. They just had to look at it, till then.", ["@Custard Street Pam", "She's lent me a level. My whole basement leans to the left. I thought it was ME."]]
