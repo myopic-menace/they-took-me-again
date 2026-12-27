@@ -96,7 +96,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _t > 0.0 or g.place == null or g.place.key != "pudding": return
 	_t = 1.0
 	if not job().is_empty() and not has_it() and not Shops.open(job()[0]): box().erase("now") # they've gone home, so it goes some other day
-	if Bike.on and job().is_empty() and can() and not g.tied() and g.ui.toasts.get_child_count() == 0: offer(g, _pick())
+	if Bike.on and job().is_empty() and can() and not g.tied() and not Chase.on() and g.ui.toasts.get_child_count() == 0: offer(g, _pick())
 
 
 static func offer(g: Game, i: int) -> void:

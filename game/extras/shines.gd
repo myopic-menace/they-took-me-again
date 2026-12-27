@@ -48,7 +48,7 @@ static func tick(g: Game, dt: float) -> void:
 			p.remove(THING) # it'll turn up again, somewhere else
 			_wait = 10.0
 		return
-	if not Bike.on or not Gearbox.has("gb_lamp") or not Gearbox.dark(g) or Bike.speed < 2.0 or not _more(): return
+	if not Bike.on or not Gearbox.has("gb_lamp") or not Gearbox.dark(g) or Bike.speed < 2.0 or Chase.on() or not _more(): return
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = 1.0

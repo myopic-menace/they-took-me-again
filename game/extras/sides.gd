@@ -262,7 +262,7 @@ static func finish(g: Game, id: String) -> void:
 ## When he gets to town, there may be something new in it. One at a time, and never more than two he hasn't finished. One he hasn't found
 ## for a long while still waits, but it doesn't count.
 static func people(p: Place) -> void:
-	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
+	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open() or Chase.on(): return
 	if G.seconds < float(box().get("next", 0.0)): return
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) != DONE and f.can(p))
 	for f: GDScript in l: # one that everything he's done so far leads to doesn't wait for the rest
@@ -319,7 +319,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _look > 0.0: return
 	_look = 1.0
 	var p := g.place
-	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty(): return
+	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty() or Chase.on(): return
 	if _answer > 0:
 		_answer -= 1
 		if _answer == 0: g.bark(Fresh.of(ALL_RIGHT))

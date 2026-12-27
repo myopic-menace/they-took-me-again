@@ -207,7 +207,8 @@ static func why(g: Game) -> String:
 	if G.hero != "Norb" or G.special != "" or g.place == null or g.norb == null: return "Not now."
 	if g.place.key not in RIDES or g.place.room_of(g.norb.position) >= 0: return "Not indoors. It's got OPINIONS about carpet."
 	if not g.guards.is_empty(): return "It squeaks. This is a job for socks."
-	if Wind.scared(g) or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not now. Some things you do on foot."
+	if Chase.on() and not Chase.bike(): return "They went over a hedge. This one's for feet."
+	if Wind.scared(g) and not Chase.bike() or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not now. Some things you do on foot."
 	return ""
 
 
@@ -354,6 +355,7 @@ static func pressed(g: Game, e: InputEvent) -> bool:
 
 
 static func ring(g: Game) -> void:
+	Chase.shout(g, false)
 	var horn := own().has("bi_horn")
 	Sound.play("horn" if horn else "bell", -6.0, 1.25 if horn else 1.5)
 	if _bump <= 0.0:

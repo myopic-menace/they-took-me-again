@@ -276,7 +276,7 @@ static func hush(s: Story) -> bool:
 
 ## Every frame that he's free to walk: one thing at a time, and never two close together.
 static func tick(g: Game, dt: float) -> void:
-	if not G.did("files") or hush(g.story) or not g.story.cases_open() or not g.story._open_at(G.place) or g.ui.toasts.get_child_count() > 0: # never in the middle of something only the story goes to
+	if not G.did("files") or Chase.on() or hush(g.story) or not g.story.cases_open() or not g.story._open_at(G.place) or g.ui.toasts.get_child_count() > 0: # never in the middle of something only the story goes to
 		_still = 0.0
 		return
 	_been(g, dt)
