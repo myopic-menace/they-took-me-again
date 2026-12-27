@@ -381,7 +381,7 @@ class Book extends Mini:
 	func _small(r: Rect2, id: String, right: bool) -> void:
 		var w := 202.0
 		_pic(r.position + Vector2(r.size.x - 128 if right else 130, 104), w, id, 0.02 if right else -0.024)
-		_words(Rect2(r.position + Vector2(20 if right else 250, 16), Vector2(r.size.x - 270, 204)), id, 24)
+		_words(Rect2(r.position + Vector2(20 if right else 262, 16), Vector2(r.size.x - 282, 204)), id, 24)
 
 	## The picture, how it's held on, and what he's stuck on it.
 	func _pic(at: Vector2, w: float, id: String, turn_: float) -> void:
@@ -406,7 +406,7 @@ class Book extends Mini:
 		draw_set_transform(Vector2.ZERO)
 		for x: float in [-1.0, 1.0]: _washi(at + Vector2(c.size.x / 2.0 * x, -c.size.y / 2.0).rotated(turn_), 0.7 * x, id)
 		if q.get("note", "") == "": return
-		if w > 300: _note(at + Vector2(s.x * 0.5 - 54.0, s.y * 0.5 - 18.0), q.note, 0.05, true)
+		if w > 300: _note(at + Vector2(s.x * 0.5 - 68.0, s.y * 0.5 - 14.0), q.note, 0.05, true)
 		else: _note(at + Vector2(s.x * 0.5 - 66.0, s.y * 0.5 - 24.0 + _tall(Kit.hand, q.note, 18, 150.0) / 2.0), q.note, 0.03, false) # it hangs off the bottom of a small one, so there's a picture left to look at
 
 	func _washi(at: Vector2, a: float, id: String) -> void:
@@ -418,7 +418,7 @@ class Book extends Mini:
 
 	## His own go on top, on something yellow.
 	func _note(at: Vector2, s: String, a: float, big: bool) -> void:
-		var wide := 138.0 if big else 164.0
+		var wide := 172.0 if big else 164.0
 		var px := 21 if big else 18
 		var tall := _tall(Kit.hand, s, px, wide - 14.0)
 		var r := Rect2(-wide / 2.0, -tall / 2.0 - 7.0, wide, tall + 16.0)
