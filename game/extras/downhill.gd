@@ -58,6 +58,22 @@ static func tick(g: Game, dt: float) -> void:
 	if not g.place.things.has("og_crate"): people(g.place)
 
 
+## Each of its things turns up when it's wanted, and can be walked up to.
+static func robot(g: Game) -> void:
+	var was: Variant = G.cases.get("orange")
+	for n in [1, -1]:
+		G.cases["orange"] = n
+		await g.go("basement", "stairs")
+		g.places.erase("pudding")
+		await g.go("pudding", "porch")
+		people(g.place)
+		for id: String in ["og_crate", "og_board", "og_ramp"]:
+			var there := g.place.things.has(id)
+			if not there: push_error("ROBOT FAILED %s isn't there at %d" % [id, n])
+			elif g.place.path(g.norb.position, g.place.things[id].at).is_empty(): push_error("ROBOT FAILED no way to " + id)
+	if was == null: G.cases.erase("orange")
+	else: G.cases["orange"] = was
+
 static func orange(m: Kit.Mesher, at_: Vector3, r := 0.09) -> void:
 	m.ball(at_, Vector3.ONE * r, Color("f08a28")).ball(at_ + Vector3(0, r * 0.94, 0), Vector3.ONE * r * 0.16, Color("4c8a3c"))
 

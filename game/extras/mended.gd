@@ -60,6 +60,22 @@ static func tick(g: Game, dt: float) -> void:
 	elif at() < 0 and g.place.things.has("fx_wagon") and g.norb.position.distance_to(Vector3(WAGON[0], 0, WAGON[1])) > 30.0: g.place.remove("fx_wagon")
 
 
+## Each of its things turns up when it's wanted, and can be walked up to.
+static func robot(g: Game) -> void:
+	var was: Variant = G.cases.get("mended")
+	for n in [1, -1]:
+		G.cases["mended"] = n
+		await g.go("basement", "stairs")
+		g.places.erase("pudding")
+		await g.go("pudding", "porch")
+		people(g.place)
+		for id: String in ["fx_box", "fx_bench", "fx_wagon"]:
+			var there := g.place.things.has(id)
+			if there != (n > 0 or id != "fx_wagon"): push_error("ROBOT FAILED %s at %d: %s" % [id, n, there])
+			elif there and g.place.path(g.norb.position, g.place.things[id].at).is_empty(): push_error("ROBOT FAILED no way to " + id)
+	if was == null: G.cases.erase("mended")
+	else: G.cases["mended"] = was
+
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	var tape := Color("f0e6c0")
 	match kind:
