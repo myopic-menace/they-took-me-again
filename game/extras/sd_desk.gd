@@ -59,7 +59,7 @@ const JOBS := [
 		"good": ["DUCHESS: A PORTRAIT", "\"She never sits still,\" says owner", "Duchess, who's half poodle, sat for the Post at the dog park. Readers who can't see her are asked to look again, and to be nice about it."], "good_cap": "Duchess, looking right at you.",
 		"plain": ["LEASH: A PORTRAIT", "Dog was looking the other way", "The Post went to the dog park to photograph Duchess, and got her bad side. Her owner's asked us not to run it. We've run it anyway. We honestly can't tell."], "plain_cap": "Not her best side.", "by": "Norbert Plunkett's Thumb"},
 	{"id": "motel", "say": "The motel sign. People see it at night, and they check out. Find out what it says.", "where": "The Second Wind, on Last Street, far east side", "at": [279.0, 200.2], "r": 17.0, "pay": [7, 14], "night": true,
-		"here": "THE SECOND WIND. That's what it says. That's ALL it says. ...It flickered.", "tip": "Some of the letters keep going out. {photo} to look, and wait for it.",
+		"here": "THE SECOND WIND. That's what it says. That's all it says. ...It flickered.", "tip": "Some of the letters keep going out. {photo} to look, and wait for it.",
 		"good": ["THE END", "It's only the sign", "Guests at the Second Wind have been leaving early. Some of the letters in the sign go out at night, and what's left has been upsetting people. The owner says he'll have it fixed by Thursday, if there is one."], "good_cap": "The sign, as seen from Room 4.",
 		"plain": ["MOTEL HAS SIGN", "It's on the roof", "There's a sign on the Second Wind, with \"The Second Wind\" on it. We'd heard that at night it says something else. The Post will keep looking up."], "plain_cap": "The sign, saying what it says.", "by": "Robert Norbert"},
 	{"id": "tower", "say": "The water tower out east. All of it. A reader says it's gone.", "where": "The far east side, past the end of Last Street", "at": [346.0, 251.0], "r": 40.0, "pay": [8, 16], "when": [6.5, 18.8, 9.0, "It's too dark. All I can see is a red light, and that could be anybody."],
@@ -74,8 +74,8 @@ const JOBS := [
 ## With the envelope: what she's written on it.
 const NOTES := [["\"He's got a hat on. The founder. Did you know that? I never look up.\"", "\"It's a very nice empty statue.\""], ["\"HOW? Don't tell me.\"", "\"That's them. That's the usual distance.\""],
 	["\"1994 can finally go home.\"", "\"It's a bit high. I'll say it was morning.\""], ["\"Not a soul. I've sent it to the mayor.\"", "\"Who's that in front? What's he waiting for?\""],
-	["\"He's got EYEBROWS.\"", "\"Twelve left shoes. Thank you.\""], ["\"I've looked at it for ten minutes. I've got a tan.\"", "\"Good kite. I'd wanted it to be more of an event.\""],
-	["\"Good girl.\"", "\"I'm told that's the back.\""], ["\"I'm running that as it is. Biggest type we've got.\"", "\"It says THE SECOND WIND. I know what it SAYS.\""],
+	["\"He's got eyebrows.\"", "\"Twelve left shoes. Thank you.\""], ["\"I've looked at it for ten minutes. I've got a tan.\"", "\"Good kite. I'd wanted it to be more of an event.\""],
+	["\"Good girl.\"", "\"I'm told that's the back.\""], ["\"I'm running that as it is. Biggest type we've got.\"", "\"It says THE SECOND WIND. I know what it says.\""],
 	["\"Then what's he been looking at?\"", "\"I'll put 'part'.\""], ["", ""]]
 
 static var _n := {} # what he's put out for this one: the thing, and whatever moves
@@ -178,7 +178,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "@" + HER or Sides.at(SIDE.id) != Sides.WAITING or not can(s.g.place): return false
 	var g := s.g
 	g.lock()
-	await g.talk([[HER, "Is that a camera?"], ["Norb", "Who's ASKING?"], [HER, "The Pudding Post. That's me. All of it. Mine fell in the press."], ["Norb", "Is it broken?"], [HER, "It's on page four. In every copy."],
+	await g.talk([[HER, "Is that a camera?"], ["Norb", "Who's asking?"], [HER, "The Pudding Post. That's me. All of it. Mine fell in the press."], ["Norb", "Is it broken?"], [HER, "It's on page four. In every copy."],
 		["Norb", "So what do you want with mine?"], [HER, "I can write the paper, or I can go and look at things. I can't do both. I've got eight pages, and I've drawn the last three pictures myself."], ["Norb", "What's it pay?"],
 		[HER, "It's on the card, and so is what I need. Three marks. Get two, and I can print it. Get all three, and it's good, and it pays double."], ["Norb", "That's very clear."], [HER, "I've worked with photographers."],
 		[HER, "The cards go up here, on the box. Put the picture in the slot, and take the envelope you've earned."], ["Norb", "You'd TRUST me?"], [HER, "It's three dollars, hon."]])
@@ -191,8 +191,8 @@ static func use(s: Story, id: String) -> bool:
 ## What the people in it think of the idea.
 const SAYS := {
 	"twins": {"One Peterson": [["Norb", "Could you stand next to your brother?"], ["One Peterson", "I am. That's how close we stand."]], "The Other Peterson": [["Norb", "Could you stand next to your brother?"], ["The Other Peterson", "He started it."], ["Norb", "Started what?"], ["The Other Peterson", "Standing."]]},
-	"hall": {"Man With A Ladder": [["Man With A Ladder", "Is this the line?"], ["Norb", "There ISN'T a line."], ["Man With A Ladder", "Then I'm first."]], "Paperboy": [["Norb", "What are you waiting for?"], ["Paperboy", "I don't know, mister. But I was here before HIM."]], "Some Kid": [["Some Kid", "What are we in line for?"], ["Norb", "Nothing."], ["Some Kid", "Do they ever run out?"]]},
-	"jogger": {"Jogging Man": [["Norb", "Could you hold STILL?"], ["Jogging Man", "I'll do it on the way back!"]]},
+	"hall": {"Man With A Ladder": [["Man With A Ladder", "Is this the line?"], ["Norb", "There ISN'T a line."], ["Man With A Ladder", "Then I'm first."]], "Paperboy": [["Norb", "What are you waiting for?"], ["Paperboy", "I don't know, mister. But I was here before him."]], "Some Kid": [["Some Kid", "What are we in line for?"], ["Norb", "Nothing."], ["Some Kid", "Do they ever run out?"]]},
+	"jogger": {"Jogging Man": [["Norb", "Could you hold still?"], ["Jogging Man", "I'll do it on the way back!"]]},
 	"duchess": {"Lady With A Leash": [["Norb", "It's for the paper, ma'am. Could she look this way?"], ["Lady With A Leash", "She looks at whoever's talking, dear. She's very polite."], ["Norb", "I can talk."], ["Lady With A Leash", "We know, dear."]]},
 }
 
@@ -228,7 +228,7 @@ static func _hand_in(s: Story) -> void:
 	_clear(g.place)
 	Sound.play("paper")
 	if good: G.cred += 1
-	Purse.earn(g, q.pay[1 if good else 0], ("The envelope marked GOOD. " if good else "The other envelope. ") + (("On the back, " + note_) if note_ != "" else "It's got a stamp on it, and no address."))
+	Purse.earn(g, q.pay[1 if good else 0], ("The envelope marked good. " if good else "The other envelope. ") + (("On the back, " + note_) if note_ != "" else "It's got a stamp on it, and no address."))
 	if G.follow == SIDE.id and num() < JOBS.size(): G.follow = Cases.unfinished()
 	G.save()
 	if num() >= JOBS.size(): people(g.place)

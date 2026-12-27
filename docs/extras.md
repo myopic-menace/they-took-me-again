@@ -78,6 +78,11 @@ Write down how your story ends in a file of your own, `docs/spoilers/<name>-SPOI
 
 What a whole place sounds like is in `ambience.gd`: a new house gets a line in `HOUSES` by its id or by how its id begins (`sh_` is a shop, `et_` somewhere to eat, a lot in town is a home), and a room that isn't like the rest of its building one in `ROOMS`. Out of doors it goes by what's standing there, the hour and the season, by itself. A small game sounds like the room he's in; one that's set somewhere else gets its name in `GAMES`, and one where he has to listen goes under `""`. Some props make a noise wherever they're put: `Earshot.KINDS`. Nothing in the background may sound like something he'd go and look for (a doorbell, a telephone, steps, a voice).
 
+## Looking through the camera
+`await Finder.shoot(g, {...})` (finder.gd) shows the town through his eyes, with a card beside it: what's wanted, and three marks that light up
+as he moves. Two make a picture that'll do, three make a good one. Its header explains every option, and `Finder.fills`, `whole` and `sees` answer the usual
+questions about what's in it. The sign over what to photograph is aim.gd's (`snaps`). A front page with his own photo on it goes through `Post.words`.
+
 ## The time of year
 
 `seasons.gd` turns the year over: about seven hours of walking about, from late summer. `Seasons.now()` is "spring", "summer", "autumn" or

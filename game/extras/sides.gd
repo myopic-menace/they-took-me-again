@@ -56,7 +56,7 @@ const ECHO := {
 	"sd_career": {"Some Kid": "How do you know?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
-	"sd_desk": {"One Peterson": "We weren't together. It was the ANGLE.", "Lady With A Leash": "Duchess has her picture up at home, dear. She doesn't think it's her.", "Paperboy": "Your name's in the paper! Down the SIDE! In tiny letters!"},
+	"sd_desk": {"One Peterson": "We weren't together. It was the angle.", "Lady With A Leash": "Duchess has her picture up at home, dear. She doesn't think it's her.", "Paperboy": "Your name's in the paper! Down the SIDE! In tiny letters!"},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
