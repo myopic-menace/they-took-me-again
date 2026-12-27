@@ -475,7 +475,11 @@ class Cross extends Mini:
 
 	func rolls() -> Array: return ["up", "down", "left", "right"]
 
+	var moused := false # it was the mouse he touched last
+
 	func _input(e: InputEvent) -> void:
+		if e is InputEventMouse: moused = true
+		elif e is InputEventKey or e is InputEventJoypadButton: moused = false
 		if ended or t < 0.4 or won: return
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"):
 			row = wrapi(row + (1 if e.is_action_pressed("g_down") else -1), 0, 4)
@@ -515,7 +519,7 @@ class Cross extends Mini:
 		return Rect2(area.position + Vector2(24 + i * (w + 10), 280), Vector2(w, 112))
 
 	func _draw() -> void:
-		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a lie." % Controls.key("use"))
+		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Click what they said, then the proof that says it's a lie." if moused else "Up and down: what they said. Left and right: your proof. %s: that's a lie." % Controls.key("use"))
 		var a := area.position + Vector2(24, 58)
 		for i in 4:
 			var r := claim(i)

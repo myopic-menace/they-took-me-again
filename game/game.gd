@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.77.8"
+const VERSION := "0.77.9"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -1646,7 +1646,8 @@ func _process(dt: float) -> void:
 	var on_case := Track.on_case() or way_to != ""
 	var todays := Today.corner() if way_to == "" and G.follow == "" and Track.story_goal() == "" else ["", ""]
 	ui.target_case = story.target(c) if c != "" and not Otherwise.lost(self) else null
-	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "")
+	if Tonight.gathered(): ui.case_line("", "") # nobody's looking at a list
+	elif way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), Atlas.road(way_to, errand[0]))
 	elif todays[0] != "": ui.case_line(todays[0], todays[1])
 	else: ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
 	ui.street.callv(Trouble.says())

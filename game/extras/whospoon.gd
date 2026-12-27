@@ -89,7 +89,14 @@ static func away(g: Game) -> bool:
 	return (g.hour >= 21.0 or g.hour < 6.0) and not g.story.wants("@Zib") # unless somebody's sent Norb to see him
 
 
+const NIGHT := ["Good night, Norb. I'll be on the radio. In ten minutes.", "It's nine. Mother counts us. There's only me, and she still counts.", "Good night. Don't solve anything without me.", "I'm going home. I'll wave. You won't see it. But I'll have waved."] # it goes the way he goes: up the stairs
+const MORNING := ["Morning! Did anything happen? Don't tell me. ...Tell me.", "Good morning. Your mother gave me a waffle. I think it was a test.", "I'm back! It smells the same. I LIKE how it smells.", "Morning. I waved. Did you see it?"]
+const BUSY := "I've got a thing at home. It isn't a secret. It's only a thing."
+const FOOT := Vector3(9.3, 0, 6.3)
+const TOP := Vector3(9.3, 2.55, 2.9)
+
 static var _look := 0.0
+static var _left: Place # where he went up the stairs, so he comes down them again
 
 static func tick(g: Game, dt: float) -> void:
 	_look -= dt
@@ -98,13 +105,51 @@ static func tick(g: Game, dt: float) -> void:
 	if g.place == null or G.place != "basement" or G.special != "" or G.hero != "Norb" or g.story.now.get("id", "") != "after" or g.tied(): return
 	var z: Person = g.place.folk.get("Zib")
 	if away(g) == (z == null) or z and z.has_meta("off"): return
+	var p := g.place
+	var chair := p.things.has("zib_chair")
 	if z == null:
-		g.place.person("Zib", 7.3, 4.5, 270, "sit" if g.place.things.has("zib_chair") else "stand")
+		z = p.person("Zib", 7.3, 4.5, 270, "sit" if chair else "stand")
+		if g.robot or not is_instance_valid(_left) or _left != p: return
+		_left = null
+		z.set_meta("off", true)
+		z.pose = "stand"
+		z.position = TOP
+		if not await _climb(g, z, FOOT): return
+		g.bark(MORNING[_turn("came") % MORNING.size()], z)
+		await g.walk(z, Vector3(7.3, 0, 4.5), 2.0, 270.0)
+		if not is_instance_valid(z): return
+		if chair: z.pose = "sit"
+		z.remove_meta("off")
 		return
 	z.set_meta("off", true)
 	z.pose = "stand"
-	if not g.robot: await g.walk(z, Vector3(10.6, 0, 6.0), 2.0)
-	if is_instance_valid(z) and z == g.place.folk.get("Zib") and g.story.now.get("id", "") == "after": g.place.drop("Zib")
+	if not g.robot:
+		g.bark(NIGHT[_turn("went") % NIGHT.size()] if g.hour >= 21.0 or g.hour < 6.0 else BUSY, z)
+		await g.wait(1.2)
+		if is_instance_valid(z) and g.place == p: await g.walk(z, FOOT, 2.0)
+		if is_instance_valid(z) and g.place == p: await _climb(g, z, TOP)
+	if not is_instance_valid(p): return
+	_left = p
+	if is_instance_valid(z) and z == p.folk.get("Zib") and g.story.now.get("id", "") == "after": p.drop("Zib")
+
+
+static func _turn(k: String) -> int:
+	var n := int(box().get(k, 0))
+	box()[k] = n + 1
+	return n
+
+
+## Up the stairs, or down them. False if Norb's gone somewhere else in the meantime.
+static func _climb(g: Game, z: Person, to: Vector3) -> bool:
+	var p := g.place
+	while is_instance_valid(z) and g.place == p and z.position.distance_to(to) > 0.05:
+		var d := to - z.position
+		z.position += d.limit_length(minf(d.length(), 2.2 * g.get_process_delta_time()))
+		z.speed = 1.6
+		z.turn(atan2(d.x, d.z))
+		await g.get_tree().process_frame
+	if is_instance_valid(z): z.speed = 0.0
+	return is_instance_valid(z) and g.place == p
 
 
 # ================================================================ afterwards: three on the line
