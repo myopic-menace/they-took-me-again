@@ -696,7 +696,7 @@ static func _begins(g: Game, bad: Callable) -> void:
 			if l.is_empty(): continue
 			g.norb.position = g.place.nearest_free(g.place.things[l[0]].at)
 			await g.ui.fade(0.0, 0.01) # so that a door that leaves him in the dark shows
-			for i in 3: # whoever he hasn't met says hello first
+			for i in 20: # whoever he has not met says hello first, and he may say not today
 				if at(id) == WAITING and g.place.key == "pudding" and f.call("wants", l[0]): await g.story.use(l[0])
 			if at(id) != WAITING or g.place.key != "pudding": left.erase(f)
 	for f: GDScript in left: bad.call("nothing he does begins %s" % f.SIDE.id)
