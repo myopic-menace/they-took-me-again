@@ -495,9 +495,25 @@ static func door(s: Story, lot: String) -> bool:
 ## Anything at all that he uses, and anybody he talks to, before anybody else has a say. For missions that need somebody else's people.
 static func first(s: Story, id: String) -> bool:
 	if G.special != "" or G.hero != "Norb": return false
-	for f: GDScript in _sorted():
-		if at(f.SIDE.id) >= ON and has(f, "first"):
-			if await f.call("first", s, id): return true
+	for how: int in [ON, DONE]: # whatever's still to do comes before the afterwards of something he's done
+		for f: GDScript in _sorted():
+			if at(f.SIDE.id) == how and has(f, "first"):
+				if await f.call("first", s, id): return true
+		if how == ON and await wanted(s, id): return true
+	return false
+
+
+## The ones that want this very thing: to begin with, or for what's next. It's theirs before it's anybody else's in town.
+static func wanting(id: String) -> Array:
+	if G.special != "" or G.hero != "Norb": return []
+	var now: Dictionary = box().get("at", {})
+	if not now.values().any(func(how: Variant) -> bool: return int(how) in [WAITING, ON]): return []
+	return _sorted().filter(func(f: GDScript) -> bool: return int(now.get(f.SIDE.id, NONE)) in [WAITING, ON] and has(f, "wants") and f.call("wants", id))
+
+
+static func wanted(s: Story, id: String) -> bool:
+	for f: GDScript in wanting(id):
+		if has(f, "use") and await f.call("use", s, id): return true
 	return false
 
 
@@ -512,7 +528,11 @@ static func frame() -> Vector3:
 	return f.call("frame") if f != null and has(f, "frame") else Vector3.ZERO
 
 
-static func has(f: GDScript, what: String) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what)
+static var _has := {} # it's asked all day long, and going through the whole list each time is slow
+
+static func has(f: GDScript, what: String) -> bool:
+	if not _has.has(f): _has[f] = f.get_script_method_list().map(func(m: Dictionary) -> String: return m.name)
+	return what in _has[f]
 
 
 # ================================================================ in The Files
@@ -643,6 +663,50 @@ static func robot(g: Game) -> void:
 	if by == null: bad.call("there wasn't anybody there")
 	print("ROBOT %d side missions, %d of them on the map" % [_sorted().size(), _sorted().filter(func(f: GDScript) -> bool: return f.can(g.place)).size()])
 	G.extra.erase("sides")
+	await _begins(g, bad)
+
+
+const BY := {"sd_apron": "sh_gr_in", "sd_sign": "sh_po_in", "sd_hole": "sh_la_in", "sd_whoever": "sh_fl_in"} # whoever asks is indoors
+
+## What begins each of them really does, when it's used the way a player uses it. Another file may think that the thing's his.
+static func _begins(g: Game, bad: Callable) -> void:
+	var was := [G.extra.duplicate(true), G.flags.duplicate(), G.cases.duplicate(), G.chapter, Disguise.picked.duplicate(), G.hour]
+	var left: Array = _sorted().filter(func(f: GDScript) -> bool: return has(f, "wants") and f.SIDE.id not in ["sd_cord", "sd_likeness", "sd_nine14", "sd_shovel", "sd_lent"]) # those wait for the weather, and their own checks begin them
+	for hour: float in [11.0, 18.5, 23.5]:
+		await g.go("pudding", "porch")
+		for f: GDScript in left.duplicate(): # everything else is done
+			var id: String = f.SIDE.id
+			G.extra.erase("storm")
+			G.extra.erase("sides")
+			G.flags["party"] = true
+			G.chapter = 9
+			if not Disguise.picked.has(SdTour.FIT): Disguise.picked.append(SdTour.FIT)
+			for c: Dictionary in Cases.LIST: G.cases[c.id] = -1
+			for q: GDScript in _sorted(): put(q.SIDE.id, DONE)
+			put(id, WAITING)
+			g.guards.clear()
+			if g.place.key != "pudding": await g.go("pudding", "porch")
+			g.set_hour(hour, true)
+			Shops.sub("met")["fl"] = 1
+			if BY.has(id): await g.go("pudding", BY[id])
+			if not f.can(g.place): continue
+			if id == "sd_swarm" and not g.place.folk.has(SdSwarm.KEEPER): g.place.person(SdSwarm.KEEPER, SdSwarm.gate(g.place).x, SdSwarm.gate(g.place).z, 0, "stand", SdSwarm.KEEPER) # it's every other day
+			if has(f, "people"): f.call("people", g.place)
+			var l := g.place.things.keys().filter(func(k: String) -> bool: return f.call("wants", k))
+			if l.is_empty(): continue
+			g.norb.position = g.place.nearest_free(g.place.things[l[0]].at)
+			await g.ui.fade(0.0, 0.01) # so that a door that leaves him in the dark shows
+			for i in 20: # whoever he has not met says hello first, and he may say not today
+				if at(id) == WAITING and g.place.key == "pudding" and f.call("wants", l[0]): await g.story.use(l[0])
+			if at(id) != WAITING or g.place.key != "pudding": left.erase(f)
+	for f: GDScript in left: bad.call("nothing he does begins %s" % f.SIDE.id)
+	G.extra = was[0]
+	G.flags = was[1]
+	G.cases = was[2]
+	G.chapter = was[3]
+	Disguise.picked = was[4]
+	if g.place.key != "pudding": await g.go("pudding", "porch")
+	g.set_hour(was[5], true)
 
 
 static var _aside: Array = [] # whoever's standing where a scene's going to be, out of the way till it's over
