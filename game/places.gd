@@ -523,7 +523,7 @@ static func _outskirts(p: Place) -> void:
 	p.door(107, 61, 0, {"id": "bingodoor", "name": "Bingo hall", "lock": "Closed. \"BINGO CANCELED, NUMBERS MISSING.\"", "c": "4a5a7a"})
 	p.window(103, 61, 0, 3)
 	p.window(110, 61, 0, 3)
-	p.put("board", 108.0, 61.1, 0, {"t": "BINGO", "w": 2.8, "c": "4a5a7a"}, {"free": true})
+	p.put("board", 108.0, 61.52, 0, {"t": "BINGO", "w": 2.8, "c": "4a5a7a", "y": 0.12}, {"free": true, "y": 2.9})
 	for i in 3:
 		p.put("pew", 105.0, 55.0 + i * 1.4, 180)
 		p.put("pew", 110.5, 55.0 + i * 1.4, 180)

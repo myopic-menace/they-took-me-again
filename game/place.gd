@@ -1019,11 +1019,32 @@ func _fold(id: String, down: bool) -> void:
 			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
-
-
+		if not h.has("hung"): h["hung"] = _hung(Rect2(q))
+		_put_away(h.hung, down)
+		if down: folded[k] = true
+		else: folded.erase(k)
 	if not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
-	for n: Variant in houses[id].front: # what stands there casts its shadow, and that's all
-		if is_instance_valid(n): (n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if down else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_put_away(houses[id].front, down)
+
+
+var folded := {} # the houses that are cut down because he's in the one behind them
+var _away := {} # what's gone with them, and wasn't before
+
+## Gone altogether, shadow and all: a shadow with nothing standing in it looks like a mistake.
+func _put_away(l: Array, down: bool) -> void:
+	for n: Variant in l:
+		if not is_instance_valid(n): continue
+		if down and n.visible: _away[n] = true
+		if down: n.visible = false
+		elif _away.erase(n): n.visible = true
+
+
+## What's on the outside of a house's walls, and would hang in the air without them: a shut door, an awning, a sign over the window.
+func _hung(r: Rect2) -> Array:
+	return _still.get_children().filter(func(n: Node) -> bool:
+		if not n is GeometryInstance3D or not r.grow(0.7).has_point(Vector2(n.position.x, n.position.z)) or r.grow(-0.2).has_point(Vector2(n.position.x, n.position.z)): return false
+		if room_of(n.position + n.basis.z.normalized() * 0.3) >= 0: return false # indoors
+		return n.has_meta("wall") or (n.transform * (n as GeometryInstance3D).get_aabb()).position.y > 0.6)
 
 
 ## Whether a house is tall enough, and near enough, to be in the way of a room. The higher up its roof goes, the narrower it is.

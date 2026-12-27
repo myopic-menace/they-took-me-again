@@ -236,7 +236,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.bar(v(-0.22, 1.0, -0.6), v(0.22, 1.0, -0.6), 0.025, BLACK)
 		"dish":
 			m.size = v(1.2, 2.2, 1.2)
-			m.cyl(v(0, 0, 0), 0.12, 0.08, 1.2, STEEL)
+			m.cyl(v(0, 0, 0), 0.12, 0.08, 1.2, STEEL).bar(v(0, 1.15, 0), v(0, 1.5, 0.12), 0.06, STEEL)
 			m.at(v(0, 1.45, 0.1), v(50, 0, 0)).cyl(v(0, 0, 0), 0.25, 0.9, 0.25, Color("b8bcb8")).cyl(v(0, 0.24, 0), 0.85, 0.85, 0.01, Color("8f9694")).bar(v(0, 0.2, 0), v(0, 0.9, 0), 0.02, STEEL).ball(v(0, 0.92, 0), v(0.07, 0.07, 0.07), RED).at()
 		"sign", "bigsign":
 			var w: float = o.get("w", 1.4)
