@@ -196,6 +196,7 @@ func title(shown := true) -> void:
 	get_tree().paused = false
 	ui.over.z_index = 0
 	ui.hush()
+	ui.alone = false
 	ui.goal("")
 	ui.quiet()
 	ui.show_moods([])

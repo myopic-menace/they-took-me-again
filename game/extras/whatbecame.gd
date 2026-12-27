@@ -95,6 +95,7 @@ static func chat(s: Story, who: String) -> Array:
 static func play(g: Game, l: Array, all := true) -> void:
 	var back := [G.place, g.norb.position, rad_to_deg(g.norb.rotation.y), G.hour]
 	g.lock()
+	g.ui.alone = true
 	await g.ui.fade(1.0, 0.8)
 	Sound.music("")
 	Keepsake._note()
@@ -112,6 +113,7 @@ static func play(g: Game, l: Array, all := true) -> void:
 	g.set_hour(back[3], true)
 	g.hush()
 	await g.ui.fade(0.0, 0.8)
+	g.ui.alone = false
 	g.loose()
 	G.save()
 

@@ -237,7 +237,7 @@ static func _crew(s: Story) -> void:
 	g.face(g.norb, g.place.folk[OLD])
 	await g.talk([[OLD, "You read slow, son. You read all of it, though."], ["Norb", "I'm... thorough. Who's W?"], [KID, "She comes in three days a week. With, like, a basket."], [OLD, "Used to be she'd pick up a can, and she'd put it in. Then she'd pick up a can, and hold it out here. And then out here."],
 		[KID, "And then she'd put it back and buy bread. For a month. Because you can tell it's bread."], ["Norb", "...She can't read the labels."], [OLD, "She hasn't said so. So we haven't either."],
-		["Norb", "Why don't you tell Geneva?"], [KID, "Because she'd be super nice about it. On the loudspeaker."], ["Norb", "..."], ["Norb", "She's on the schedule for today."], [OLD, "She is. And my knee's gone, and he's got a chemistry test."], [KID, "It's you, new guy."]])
+		["Norb", "Why don't you tell Geneva?"], [KID, "Because she'd be super nice about it. On the loudspeaker."], ["Norb", "..."], ["Norb", "She's on the schedule for today."], [OLD, "She is. And my knee's gone, and there's a chemistry test."], [KID, "It's you, new guy."]])
 	sub()["crew"] = 1
 	g.guards.clear()
 	g.loose()
