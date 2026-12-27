@@ -90,6 +90,26 @@ func _ready() -> void:
 	rows.queue_free()
 	await frames(3)
 	check(page() is Game.TitlePage and page().rows.size() == 4 + Extras.rows(g).size(), "title is showing, with nothing to continue")
+	g.ui.ask(["One", "Two"], 1)
+	await frames(3)
+	var answer := g.ui.choices.get_child(0)
+	answer.mouse_entered.emit()
+	check(g.ui._choice == 1, "an answer appearing under the mouse leaves the default alone")
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2.RIGHT
+	answer.gui_input.emit(motion)
+	check(g.ui._choice == 0, "moving over an answer highlights it")
+	var digit := InputEventKey.new()
+	digit.keycode = KEY_2
+	digit.pressed = true
+	g.ui._asked_at = Time.get_ticks_msec()
+	g.ui.handle(digit)
+	check(g.ui._asking, "number keys respect the opening delay")
+	g.ui._asked_at -= 400
+	g.ui.handle(digit)
+	check(not g.ui._asking, "the number key answers once the choices settle")
+	g.ui.hush()
+	await frames(2)
 	await studio()
 	await menus()
 	paintings()
@@ -779,7 +799,18 @@ func bound() -> void:
 	m = Atlas.new({"show": near})
 	g.ui.over.add_child(m)
 	check(m.page == 0 and m.open_[m.sel][0] == near and G.follow == "", "the map opens on the one he was reading about, without tracking it")
-	m._track()
+	# Two leads at one address: a click should confirm the preview, even without prior mouse movement.
+	var pin: Vector3 = g.story.target(m.open_[m.sel][1])
+	m.open_.insert(1, ["other", m.open_[m.sel][1], "Other lead", ""])
+	m.sel += 1
+	m.sheet.size = Vector2(840, 416)
+	m.mid = m.sheet.size / 2 - m.spot(pin.x, pin.z)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = m.get_global_transform() * (m.sheet.position + m.sheet.size / 2)
+	check(m._under(click) == m.sel, "the preview wins when two leads share a pin")
+	m._input(click)
 	check(G.follow == near and m.sel == 0 and m.open_[0][0] == near, "and can track it")
 	m.free()
 	m = Atlas.new({"show": far})
@@ -791,6 +822,10 @@ func bound() -> void:
 	await press(JOY_BUTTON_BACK)
 	var a: Atlas = page()
 	await press(JOY_BUTTON_Y)
+	a.look = Vector2(500, 200)
+	var before_reset := Track.now()
+	await press(JOY_BUTTON_X)
+	check(a.look != Vector2(500, 200) and a.sel == 1 and Track.now() == before_reset, "resetting the map keeps the preview without tracking it")
 	var then: String = a.open_[a.sel][0]
 	check(a.sel == 1 and then != near, "Y looks at another lead: " + then)
 	await press(JOY_BUTTON_A)
@@ -1207,6 +1242,18 @@ func pausing() -> void:
 	check(get_tree().paused and page() is Mini.Menu, "start pauses a conversation")
 	check(not page().rows.any(func(q: Array) -> bool: return q[0] is String and q[0] == "Title screen"), "and doesn't offer the title screen halfway through")
 	var line: String = g.ui.talk_text.text
+	var history := Said.lines.duplicate()
+	Said.note("Norb", "One more thing.\n".repeat(24), UI.TEXT)
+	var log_page := Said.new({"back": g._shut})
+	g.ui.over.add_child(g._awake(log_page))
+	await frames(3)
+	check(log_page.heights.back() > Said.WINDOW.y and log_page.paper.clip_contents, "a speech taller than the page has a scrolling window")
+	log_page.up = 100000
+	log_page.step(0)
+	check(is_equal_approx(log_page.up, log_page.tall - Said.WINDOW.y), "scrolling stops at the oldest line")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	Said.lines = history
 	await frames(200)
 	check(g.ui.talk_text.text == line, "nobody talks while it's paused")
 	await press(JOY_BUTTON_B)

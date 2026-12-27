@@ -40,3 +40,7 @@ He can own all seven, and three of them work at a time: the ones in the pockets 
 ## What's new in (stock.gd)
 
 Twelve stores have a little table by the window. Every day it has one of that store's two small things: $4 or $5, a quarter of an hour, one at a time. From the fourth closed case on, two days in every six, one store has a thing there's only one of ($24 to $38 at the usual level): a card by the door says so, and he gets one notice. Six in all, each a small lasting help that takes no pocket. Nothing ever needs one, and one that he misses comes around again.
+
+## The regular's discount (loyal.gd)
+
+A store that he's done some good takes a tenth off whatever costs $5 or more: after one shift that went well, after a few of whatever it has for him to do (three old things at Old News, two sent home from Second Thoughts, three cans at Leftover War, two letters at the post office), or after The Last One (Bruno, Mr. Fenn, Birdie, Gunnar) or Inches (Birdie). Whoever runs it says so once. If every store gave it, all the equipment would come to about a tenth less.

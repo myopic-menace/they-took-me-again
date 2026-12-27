@@ -184,12 +184,21 @@ class Tail extends Mini:
 	var said_t := 0.0
 	var notes: Array = []
 	var grace := 0.0
+	var crowd := false # it's lunchtime, and there are people about
 
 	func begin() -> void:
 		LONG = o.get("long", 46.0)
 		view = SpyGames.world(self, Vector2i(424, 196), Vector3(4, 5.0, 11.0), Vector3(4, 1.35, 0), 5.0, Color("26304a") if o.get("night") else Color("8ab0c8"), o.get("night", false))
 		cam = view.get_child(0)
+		crowd = LunchRush.rush() and not o.get("night", false) and o.get("where", "street") == "street"
 		scene()
+		if crowd:
+			for i in 7:
+				var by_ := Person.make(LunchRush.FOLK[i % LunchRush.FOLK.size()], Cast.look(LunchRush.FOLK[i % LunchRush.FOLK.size()]))
+				view.add_child(by_)
+				by_.position = Vector3(5.0 + i * LONG / 7.0, 1000, -0.55)
+				by_.rotation.y = PI / 2 if i % 3 == 0 else -PI / 2
+			say("It's lunchtime. There's a crowd. Nobody'll ever pick me out of this.")
 		him = Person.make(o.him, o.get("look", Cast.look(o.him)))
 		view.add_child(him)
 		me = Person.make("Norb", Game.norb_look())
@@ -266,7 +275,7 @@ class Tail extends Mini:
 						left = randf_range(1.0, by(1.5, 2.2))
 			"look":
 				him.rotation.y = lerp_angle(him.rotation.y, -PI / 2, 1.0 - exp(-dt * 12.0))
-				if up < 0.6 and grace <= 0.0: seen += dt * (1.6 if absf(go) > 0.1 else 1.0) * by(1.1, 1.7)
+				if up < 0.6 and grace <= 0.0: seen += dt * (1.6 if absf(go) > 0.1 else 1.0) * by(1.1, 1.7) * (0.55 if crowd else 1.0)
 				if left <= 0.0:
 					state = "walk"
 					left = randf_range(1.8, by(4.6, 3.8))
@@ -280,7 +289,7 @@ class Tail extends Mini:
 			seen = 0.0
 			grace = 2.5
 			_slip("He's SEEN me. I waved. Why did I wave?")
-		if tx - x < 2.0 and grace <= 0.0:
+		if tx - x < (1.4 if crowd else 2.0) and grace <= 0.0:
 			grace = 3.0
 			_slip("Too close. I could smell his gum.")
 		lost = lost + dt if tx - x > 11.5 else maxf(0.0, lost - dt * 2.0)

@@ -119,7 +119,9 @@ class Doors extends Mini:
 		bar(a + Vector2(24, 76), 540, clampf(x, 0.0, 1.0), UI.GREEN)
 		text(a + Vector2(24, 116), "The counter", 18, Color("4a4a44"), Kit.bold)
 		text(a + Vector2(600, 92), "%d" % ceili(maxf(left, 0.0)), 26, Color("c8402a") if left < 5.0 else Color("4a4a44"), Kit.bold)
-		if ended: middle(a + Vector2(440, 250), "ONE PLACE UP" if x >= 1.0 else "ONE PLACE BACK", 44, Color("2a2a30"), Kit.bold)
+		if ended:
+			draw_rect(Rect2(a + Vector2(230, 204), Vector2(420, 64)), Color("f4f0e6"))
+			middle(a + Vector2(440, 250), "ONE PLACE UP" if x >= 1.0 else "ONE PLACE BACK", 44, Color("2a2a30"), Kit.bold)
 
 
 static func secs() -> float: return Settings.by(22.0, 17.0)

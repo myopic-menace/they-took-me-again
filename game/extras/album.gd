@@ -225,7 +225,9 @@ static func there() -> bool: return G.did("case_pie") and not list().is_empty()
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding" or not there() or p.things.has(ID): return
+	if p.key != "pudding": return
+	if hers() and not Game.me.robot: catch_up() # a game from before there was a book has one on the table from the start
+	if not there() or p.things.has(ID): return
 	p.put("al_book", AT[0], AT[1], 0, {}, {"id": ID, "name": "Mom's photo album", "reach": 1.7, "free": true})
 
 
@@ -300,6 +302,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 class Book extends Mini:
 	## Three to two pages: a big one on the left, and two on the right.
 	const EACH := 3
+	var sheet: Texture2D = Art.pic("stickers") # kept: a picture let go of in _draw is gone before the frame is drawn
 	const PEN := Color("2c4a94")
 	const PAPERS := [Color("e59a9a"), Color("8fb8a0"), Color("9ab0d8"), Color("e8c070")]
 	const TAPES := [Color("d86a7a"), Color("5a9a7a"), Color("5a7ac0"), Color("d89a3a")]
@@ -378,7 +381,7 @@ class Book extends Mini:
 	func _small(r: Rect2, id: String, right: bool) -> void:
 		var w := 202.0
 		_pic(r.position + Vector2(r.size.x - 128 if right else 130, 104), w, id, 0.02 if right else -0.024)
-		_words(Rect2(r.position + Vector2(20 if right else 250, 16), Vector2(r.size.x - 270, 204)), id, 24)
+		_words(Rect2(r.position + Vector2(20 if right else 262, 16), Vector2(r.size.x - 282, 204)), id, 24)
 
 	## The picture, how it's held on, and what he's stuck on it.
 	func _pic(at: Vector2, w: float, id: String, turn_: float) -> void:
@@ -395,7 +398,6 @@ class Book extends Mini:
 		else: # she's drawn round where it'd go
 			draw_rect(o_, Color("d8ccb0"))
 			draw_texture_rect(Filing.grain(), o_, true)
-			var sheet := Art.pic("stickers")
 			var i := maxi(0, Art.STICKERS.find(q.get("sticker", "question")))
 			var k := s.y * 0.72
 			draw_texture_rect_region(sheet, Rect2(-k / 2.0, -k / 2.0, k, k), Rect2(i % 6 * 192, i / 6 * 192, 192, 192))
@@ -403,7 +405,9 @@ class Book extends Mini:
 		var c := o_.grow(rim)
 		draw_set_transform(Vector2.ZERO)
 		for x: float in [-1.0, 1.0]: _washi(at + Vector2(c.size.x / 2.0 * x, -c.size.y / 2.0).rotated(turn_), 0.7 * x, id)
-		if q.get("note", "") != "": _note(at + Vector2(s.x * 0.5 - (54.0 if w > 300 else 50.0), s.y * 0.5 - (18.0 if w > 300 else 6.0)), q.note, 0.05, w > 300)
+		if q.get("note", "") == "": return
+		if w > 300: _note(at + Vector2(s.x * 0.5 - 68.0, s.y * 0.5 + 18.0 - _tall(Kit.hand, q.note, 21, 158.0) / 2.0), q.note, 0.05, true)
+		else: _note(at + Vector2(s.x * 0.5 - 66.0, s.y * 0.5 - 24.0 + _tall(Kit.hand, q.note, 18, 150.0) / 2.0), q.note, 0.03, false) # it hangs off the bottom of a small one, so there's a picture left to look at
 
 	func _washi(at: Vector2, a: float, id: String) -> void:
 		draw_set_transform(at, a)
@@ -414,10 +418,8 @@ class Book extends Mini:
 
 	## His own go on top, on something yellow.
 	func _note(at: Vector2, s: String, a: float, big: bool) -> void:
-		var wide := 138.0 if big else 112.0
-		var px := 21 if big else 19
-		for w: String in s.split(" "): # the longest word goes on in one piece
-			while px > 13 and Kit.hand.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide - 14.0: px -= 1
+		var wide := 172.0 if big else 164.0
+		var px := 21 if big else 18
 		var tall := _tall(Kit.hand, s, px, wide - 14.0)
 		var r := Rect2(-wide / 2.0, -tall / 2.0 - 7.0, wide, tall + 16.0)
 		draw_set_transform(at, a)
@@ -460,9 +462,9 @@ static func robot(g: Game) -> void:
 	for d: String in ["res://", Extras.DIR]:
 		for f: String in DirAccess.get_files_at(d):
 			if f.ends_with(".gd") and f != "album.gd" and FileAccess.file_exists(d + f): all += FileAccess.get_file_as_string(d + f).c_unescape()
-	for id: String in every():
+	for id: String in every(): # the built game hasn't got the words in it to look through
 		var q := one(id)
-		if not all.contains("\"%s\"" % q.on): bad.call("nobody says \"%s\" anymore, so %s would never be taken" % [q.on, id])
+		if all != "" and not all.contains("\"%s\"" % q.on): bad.call("nobody says \"%s\" anymore, so %s would never be taken" % [q.on, id])
 		if q.cap.length() > 90: bad.call("too long under %s" % id)
 		if str(q.get("note", "")).length() > 40: bad.call("too long on %s" % id)
 		if q.sticker not in Art.STICKERS: bad.call("no sticker called %s" % q.sticker)

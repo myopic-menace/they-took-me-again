@@ -23,7 +23,7 @@ const SHIFTS := {
 		[6, 8.5, 34.0, 36.0, 0, "stand", ["Good morning, gnomes. Good morning, gnome. Good morning, gnome.", "Six fourteen. The sun was late."], [["Norb", "Are you TALKING to them?"], ["Mrs. Hendershot", "It's roll call, dear."], ["Norb", "Do they answer?"], ["Mrs. Hendershot", "Eight of them do."]]],
 		[21, 24, 31.0, 26.8, 180, "stand", ["Nine PM. Everybody's in. Except you, dear.", "Shh. I'm writing up Wednesday."], [["Mrs. Hendershot", "I write it up at night, while it's fresh."], ["Norb", "What happened today?"], ["Mrs. Hendershot", "You did, dear. Page four, and most of page five."]]]],
 	"Sheriff Buckley": [
-		[20.5, 23.5, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too loud."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking for?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
+		[19, 21, 57.4, 37.0, 90, "stand", ["Evening, Norbert. Nothing to report. I've reported it.", "All quiet. I don't like to say it too loud."], [["Norb", "Night patrol?"], ["Sheriff Buckley", "I walk up to the library, and then I walk back."], ["Norb", "What are you looking for?"], ["Sheriff Buckley", "Bedtime, mostly."]]],
 		[1, 4, 13.6, 56.0, 180, "stand", ["I'm not here, son. This isn't pie.", "It's... evidence. It's cherry evidence."], [["Sheriff Buckley", "Couldn't sleep."], ["Norb", "How's the pie?"], ["Sheriff Buckley", "What pie?"], ["Norb", "It's on your BADGE again, Dale."], ["Sheriff Buckley", "...It's very good. Sit down, if you want. There's two forks. I don't know why there's always two forks."]]]],
 	"Ms. Quill": [
 		[20, 23, 95.0, 34.6, 200, "stand", ["They're in no order. Look at them. Any old where.", "Shh. I'm reading the sky. It's overdue."], [["Norb", "You're STARGAZING?"], ["Ms. Quill", "I'm shelving, Mr. Plunkett. In my head. It's very relaxing."], ["Norb", "Where does the Big Dipper go?"], ["Ms. Quill", "Kitchenware."]]]],
@@ -143,7 +143,7 @@ static func _late(g: Game) -> void:
 
 static func pass_(g: Game, dt: float) -> void:
 	var was := g.hour
-	var h := was + dt / (NIGHT if dark(was) else DAY)
+	var h := was + dt / Tonight.slow(NIGHT if dark(was) else DAY)
 	if not whole():
 		var end := _till(g)
 		if was >= end or was < 6.0: return
@@ -179,7 +179,7 @@ static func part() -> int: return int(G.hour * 2.0)
 
 ## Where they've got to be now, as [x, z, turn, how he stands, what he says, a few words], or nothing.
 static func at(who: String) -> Array:
-	if not whole(): return []
+	if not whole() or SneakIn.busy(who): return []
 	for q: Array in SHIFTS.get(who, []):
 		if G.hour >= float(q[0]) and G.hour < float(q[1]): return q.slice(2, 6) + BEFORE if who == "Sheriff Buckley" and q[0] == 1 and not G.did("case_pie") else q.slice(2)
 	return []

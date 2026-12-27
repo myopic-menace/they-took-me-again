@@ -641,7 +641,11 @@ func ask(options: Array, first := 0) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_override("font", Kit.ui)
 		size_of(b, 24)
-		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
+		# A new answer can appear under a parked pointer. Only deliberate motion takes the highlight.
+		b.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseMotion and e.relative != Vector2.ZERO and _choice != i and not b.is_queued_for_deletion():
+				_choice = i
+				_mark())
 		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
 	_mark.call_deferred()
@@ -726,10 +730,7 @@ func handle(e: InputEvent) -> bool:
 	if not talk.visible:
 		return false
 	if _asking:
-		var n := 0
-		for b in choices.get_children():
-			if b is Button and not b.is_queued_for_deletion():
-				n += 1
+		var n := _options.size()
 		if n == 0:
 			return true
 		if e.is_action_pressed("g_down"):
@@ -741,8 +742,10 @@ func handle(e: InputEvent) -> bool:
 		elif e.is_action_pressed("g_use"):
 			if not _too_soon(): _pick(_choice)
 			return true
-		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
-			_pick(e.keycode - KEY_1)
+		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + mini(n, 9):
+			if not _too_soon(): _pick(e.keycode - KEY_1)
+			return true
+		else:
 			return true
 		_mark()
 		return true
@@ -796,6 +799,9 @@ func _say_tag(h: HBoxContainer, what: String, how: String) -> void:
 	h.get_child(1).text = how
 
 
+var alone := false # a scene that wants the screen to itself: nothing in the corner for as long as it's on
+
+
 ## What he's tracking goes on top, with the arrow. When that's a case, the story is one line under it.
 func tracking(what: String, how: String, case: bool, story: bool) -> void:
 	second = case
@@ -809,6 +815,9 @@ func tracking(what: String, how: String, case: bool, story: bool) -> void:
 	goal_sub.visible = goal_sub.text != "" and not case
 	goal_box.position.y = case_box.position.y + case_box.size.y + 8 if case else 18.0
 	if not case: case_box.position.y = goal_box.position.y + goal_box.size.y + 8 if goal_box.visible else 18.0
+	if alone:
+		goal_box.visible = false
+		case_box.visible = false
 
 
 func case_line(text: String, sub: String) -> void:

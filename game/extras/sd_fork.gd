@@ -40,7 +40,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Streets.out(LOT
 
 static func note() -> Dictionary:
 	if G.place == KEY:
-		return {"hint": ["Get to the piano without him hearing. It's in the room at the back, on the right. Boards that have come up will creak, and so will gravel. Grass and carpet don't.", "He's coming! There's a closet right by the piano. Get in it, and don't breathe.", "He's gone to bed. Now it goes in the piano.", "It's in there. Out through the kitchen, and back to the gate."][stage()]}
+		return {"hint": ["Get to the piano without him hearing. It's in the room at the back, on the right. Boards that have come up will creak, and so will gravel. Grass and carpet don't.", "He's coming! There's a closet right by the piano. Get in it, and don't breathe.", "He's gone to bed. Now it goes in the piano.", "It's in there. Out through the kitchen, and back to the gate."][stage()], "place": KEY, "at": ["sd_fk_piano", "", "sd_fk_piano", "sd_fk_out"][stage()]}
 	return {"hint": "She's on her front lawn on Last Street, down in the south, from about five in the afternoon. It's got to be after half past eight, when he's shut the piano."}
 
 
@@ -74,6 +74,7 @@ static func _stand(p: Place) -> void:
 	if here and not p.folk.has(HER):
 		var a := p.nearest_free(lawn())
 		p.person(HER, a.x, a.z, 20).set_meta("sd_fork", true)
+		p.folk[HER].set_meta("busy", true)
 	elif not here and p.folk.has(HER) and p.folk[HER].has_meta("sd_fork") and not p.seen(p.folk[HER].position): p.drop(HER)
 
 
@@ -184,6 +185,7 @@ static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	if not id.begins_with("sd_fk_"): return false
 	if id.begins_with("sd_fk_x"):
+		g.place.things[id].reach = 0.0 # he's seen that one, and there's one right in front of the piano
 		if sub().has("cross"): g.bark(Fresh.of(["Another cross.", "This one doesn't creak, either."]))
 		else:
 			sub()["cross"] = true

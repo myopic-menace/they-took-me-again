@@ -53,7 +53,7 @@ const TALK := {
 		"Brad": [["Brad", "Statistically, you can't be hit by lightning twice."], ["Norb", "You've been hit by lightning?"], ["Brad", "No. So I've got both of them left."]],
 	},
 	"fog": {
-		"Mrs. Hendershot": [["Mrs. Hendershot", "I can't see a thing, Norbert. Forty years, and I can't see a thing."], ["Norb", "What are you going to write?"], ["Mrs. Hendershot", "\"Probably fine.\" I feel sick."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I can't see a thing, Norbert. Thirty one years, and I can't see a thing."], ["Norb", "What are you going to write?"], ["Mrs. Hendershot", "\"Probably fine.\" I feel sick."]],
 		"Regular Steve": [["Regular Steve", "I LIKE THE FOG. EVERYBODY LOOKS REGULAR IN IT."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "NOW it's swamp gas."], ["Norb", "...Is it?"], ["Sheriff Buckley", "Thirty years I've waited to be right about this, son. Let me have it."]],
 		"Gus": [["Gus", "Lost a cow in this."], ["Norb", "Which one?"], ["Gus", "Can't see."]],

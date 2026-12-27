@@ -57,7 +57,7 @@ const THINGS := [
 	["tank", "Castle, in a fish tank", "floor", -3, 2, 1, 2, 0, "There's a castle. There's no fish. They're under siege."],
 	["swing", "Bookcase that swings", "floor", -3, 3, 0, 3, 0, "You pull the third book, and it swings open. Behind it, there's a wall."],
 	["chandelier", "Chandelier", "flat", -3, 6, 1, 0, 0, "It's got eight bulbs. I've got a nine foot ceiling and an eight foot HAT situation."],
-	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's LOOKED at."],
+	["goodrug", "The Good Rug", "flat", -3, 3, 3, 0, 0, "It's not for STEPPING on. It's a rug that's looked at."],
 	["foosball", "Foosball table", "floor", -3, 0, 4, 1, 0, "Me against me. I know all my moves."],
 	["bust", "Bust of himself", "floor", -3, 6, 0, 1, 0, "He's ten percent larger than me. He's what I'm growing into."],
 	["fog", "Fog machine", "floor", -3, 1, 0, 4, 0, "It's only on low. It's only ever on low."],
@@ -800,7 +800,7 @@ class Plan extends Mini:
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] == -4: l.append(["none", q[0], q[1], "in the comic shop", "It's $%d, at The Longest Box. They won't MAIL it. I've asked." % NerdShop.PRICES[q[0]]])
 			for q: Array in Lair.THINGS:
-				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Shops.PRICES[q[0]], Shops.info(Shops.SOLD_AT[q[0]]).name]])
+				if not Lair.has(q[0]) and q[3] == -5: l.append(["none", q[0], q[1], "in a store in town", "It's $%d, at %s. I've stood NEAR it." % [Loyal.off(Shops.SOLD_AT[q[0]], Shops.PRICES[q[0]]), Shops.info(Shops.SOLD_AT[q[0]]).name]])
 			for q: Array in Lair.THINGS:
 				if not Lair.has(q[0]) and q[3] <= 0 and q[3] > -3: l.append(["none", q[0], "???", "on a curb" if q[3] == 0 else ("from a guest" if q[3] == -1 else "from the yard"), ["It's out there. By the side of a road. In the RAIN, probably.", "Somebody'll bring it. If they like it down here.", "It has to be earned. With tapes."][-q[3]]])
 		elif page == 1: l = Paint.page()

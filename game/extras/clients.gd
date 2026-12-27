@@ -229,6 +229,7 @@ static func due() -> Dictionary:
 	var l := every()
 	if l.any(func(c: Dictionary) -> bool: return sub("known").has(c.id) and not done(c.id)): return {}
 	l = l.filter(func(c: Dictionary) -> bool: return not known(c.id) and Standing.rank() >= int(c.client.rank) and (Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.from)) and (not c.client.has("office") or Office.mine()))
+	if Storm.tree() == "custard": l = l.filter(func(c: Dictionary) -> bool: return c.id != "cl_twice") # they've each got one side of a tree
 	return {} if l.is_empty() else l[0]
 
 
@@ -239,7 +240,11 @@ static func _busy(g: Game, who: String) -> bool:
 
 static func ready(g: Game) -> bool:
 	return not g.robot and G.hero == "Norb" and G.special == "" and g.place.key in ["basement", "of_office"] and g.busy == 0 and g.story.cases_open() and not g.story.now.get("no_cases", false) and g.guards.is_empty() \
-		and g.hour > 8.5 and g.hour < 20.0 and SmallGuest.now.is_empty() and g.ui.toasts.get_child_count() == 0 and G.seconds >= float(box().get("next", 0.0)) and g.place.folk.values().all(func(p: Person) -> bool: return p == g.norb or not p.visible)
+		and g.hour > 8.5 and g.hour < 20.0 and SmallGuest.now.is_empty() and g.ui.toasts.get_child_count() == 0 and G.seconds >= float(box().get("next", 0.0)) and alone(g)
+
+
+## Nobody else is down there with him. Zib doesn't count: by the end he's there for good, and he can be furniture.
+static func alone(g: Game) -> bool: return g.place.folk.values().all(func(p: Person) -> bool: return p == g.norb or not p.visible or p.who == "Zib")
 
 
 static var _home := 0.0
@@ -247,6 +252,7 @@ static var _home := 0.0
 static func tick(g: Game, dt: float) -> void:
 	if g.robot and g.place.key == "pudding" and SPOTS.any(func(q: Array) -> bool: return spot(q[2]) != Vector3.INF and not g.place.folk.has(q[2])): g.life._change_over() # a robot doesn't walk up the street first
 	if g.robot and g.busy == 0 and g.place.key == "pudding" and G.follow == "cl_street" and on("cl_street") and not CvTown.open("hall"): g.set_hour(10.0, true) # he'd wait on the step
+	if g.place.key == "of_office": g.place.things.of_desk.reach = 0.0 if g.norb.pose == "sit" else 1.6 # sat down, the button's for whoever comes in
 	_scenes(g, dt)
 	if not now.is_empty():
 		_go(g, dt)
@@ -269,6 +275,7 @@ static func come(g: Game, c: Dictionary) -> void:
 	now = {"g": g, "at": g.place, "id": c.id, "name": c.client.who, "ask": c.client if c.id == "" else {}, "wait": 3.4, "path": PackedVector3Array(), "who": null, "there": false, "said": 0.0}
 	Sound.play("ding")
 	g.bark("That's the door. MY door." if g.place.key != "basement" else "That's the front door. ...Mother says it's for me." if sub("known").is_empty() else Fresh.of(["That's the front door. Mother says it's for me.", "Somebody's asked for me at the door. Mother's showing them down.", "There's somebody here for me. I can hear Mother telling them to watch the third step."]))
+	if g.place.folk.has("Zib"): g.bark(Fresh.of(["I will be a lamp.", "I am not here. I've practiced.", "Tell them I came with the couch."]), g.place.folk["Zib"])
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -294,6 +301,9 @@ static func _go(g: Game, dt: float) -> void:
 			now.there = true
 			return
 		var d: Vector3 = (now.path[0] - who.position) * Vector3(1, 0, 1)
+		if not now.has("off") and who.position.distance_to(g.norb.position) < 1.3 and d.dot(g.norb.position - who.position) > 0.0: # he's standing in the way. This is near enough
+			now.path = PackedVector3Array()
+			return
 		if d.length() < 0.12:
 			now.path.remove_at(0)
 			if now.path.is_empty():
@@ -311,6 +321,7 @@ static func _go(g: Game, dt: float) -> void:
 		now = {}
 		return
 	now.there = true
+	if not home: g.place.things["@" + who.who]["reach"] = 3.4 # he may be behind his counter
 	g.face(who, g.norb)
 	now.said -= dt
 	if now.said <= 0.0:
@@ -425,11 +436,11 @@ static func _keep(p: Place, id: String, there: bool, where: Vector3, name_: Stri
 static var _wait := 0.0
 
 ## People who are always out walking stand still for as long as he's looking for them: the case, how far along it is, who, and where.
-const SPOTS := [["cl_sale", 1, KID, Vector3(107.0, 0, 37.2)], ["cl_twice", 0, "Paperboy", Vector3(66.5, 0, 37.2)], ["cl_twice", 1, TWO, Vector3(88.0, 0, 37.2)], ["cl_twice", 3, ONE, Vector3(66.5, 0, 37.2)]]
+const SPOTS := [["cl_sale", 1, KID, Vector3(107.0, 0, 37.2)], ["cl_twice", 0, "Paperboy", Vector3(66.5, 0, 37.2)], ["cl_twice", 1, TWO, Vector3(88.0, 0, 37.2)], ["cl_twice", 3, ONE, Vector3(66.5, 0, 37.2)], ["tn2", 3, TWO, Tonight.TRUCK + Tonight.FRONT]]
 
 static func spot(who: String) -> Vector3:
 	for q: Array in SPOTS: if q[2] == who and at(q[0]) == q[1] and on(q[0]): return q[3]
-	return Vector3.INF
+	return Tonight.spot(who)
 
 
 ## Whoever has to be there for the end of one is there when he gets there. They go back to what they were doing once he's gone.
@@ -532,6 +543,8 @@ static func robot(g: Game) -> void:
 		var there := "of_office" if c.client.has("office") else "basement"
 		if G.place != there: await g.go(there, "in" if there == "of_office" else "room", 0.0, true)
 		g.ui.fade(0.0, 0.01)
+		if there == "basement" and not g.place.folk.has("Zib"): g.place.person("Zib", 7.3, 4.5, 270) # as he is once it's all over
+		if not alone(g): bad.call("nobody would knock in %s, with %s there" % [there, g.place.folk.keys()])
 		come(g, c)
 		for n in 900:
 			_go(g, 0.05)

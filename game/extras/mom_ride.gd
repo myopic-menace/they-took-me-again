@@ -41,7 +41,7 @@ static var _car: Node3D = null
 
 
 static func box() -> Dictionary: return Extras.box("mom_ride")
-static func ready() -> bool: return Settings.level > 0 and G.hero == "Norb" and G.special == "" and Cases.closed() >= ENOUGH
+static func ready() -> bool: return Settings.level > 0 and G.hero == "Norb" and G.special == "" and not SdLimit.out() and Cases.closed() >= ENOUGH
 
 
 ## That's him caught there again. True if it's bad enough for a phone call.

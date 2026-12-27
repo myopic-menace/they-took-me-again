@@ -345,7 +345,13 @@ func use(id: String) -> void:
 	if _doing != it: return
 	_doing = ""
 	if g.robot and lit and g.ui.fading > 0.9 and g.busy <= was and G.step == at and not _busy_enter and not parting: push_error("ROBOT FAILED: it's all gone black after \"%s\"" % it)
+	if g.robot and G.follow != "" and Sides.on(G.follow) and Sides.file(G.follow).get_script_constant_map().get("KEY") == G.place: # words with nowhere to go with them get the way out
+		var n: Dictionary = Sides.file(G.follow).note()
+		if n.get("at", "") == "" and not n.has("place"): push_error("ROBOT FAILED: the arrow shows him out, and it says \"%s\"" % n.hint)
 	if g.busy > was: _held(it, was, at)
+	elif g.busy == 0 and g.ui.talk.visible and not g.ui._asking and g.ui.advanced.get_connections().is_empty(): # somebody's last words are still up, and nothing's waiting for the button
+		if g.robot: push_error("ROBOT FAILED: the words stay up after \"%s\"" % it)
+		g.hush()
 
 
 ## Something he did is over, and he still can't move. It may only be going on by itself, so give it a moment, in which nobody
@@ -636,6 +642,10 @@ func _travel(p: String, spot: String) -> void:
 
 
 # ---------------------------------------------------------------- the basement files
+
+## On what he's following: not on a sneak, unless the sneak's what he's following.
+func on_it() -> bool: return cases_open() or not g.guards.is_empty() and Sides.on(G.follow) and Cases.next(G.follow).get("place", "") == G.place
+
 
 func cases_open() -> bool:
 	return G.did("files") and not now.get("no_cases", false) and not now.has("grounded") and g.guards.is_empty()
@@ -1173,7 +1183,7 @@ func _way(p: String, a: String) -> String:
 
 ## Where the case he is following leads next.
 func case_id() -> String:
-	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
+	var n := Cases.next(G.follow) if G.follow != "" and on_it() and Dreams.on == "" else {}
 	if n.is_empty() or case_wait(G.follow) != "": return ""
 	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2 and _beside(n.at): return "" # he's in the room, looking for it. The arrow's back once he's been wrong twice
 	return Waits.stand_in(g.place, _way(n.get("place", "pudding"), n.at))
@@ -1205,7 +1215,7 @@ func case_hint(k: String) -> String:
 	if why != "": return why
 	var n := Cases.next(k)
 	var late := Waits.note(g, n)
-	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late, AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
+	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late + Tonight.note(k), AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

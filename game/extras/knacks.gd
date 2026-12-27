@@ -19,7 +19,7 @@ const OPENS := {
 	"talk": ["Dot, Kiran and Ms. Quill will tell him more.", "Wanda, Gus, Ida and the Sheriff will tell him more.", "Steve will tell him more. So will Mom."],
 	"snack": ["Flo and Otto make things that aren't on the menu.", "Paulie and Vivian make things off the menu, too.", "So do Hattie and Anton."],
 	"detect": ["He notices small things around town.", "He notices more, on more streets.", "He notices things that lead somewhere."],
-	"sit": ["Somebody might sit down next to him on a park bench.", "More people will sit down next to him.", "Even the shy ones will sit down."]}
+	"sit": ["It works on park benches now, with people he's never met.", "More people will sit down next to him.", "Even the shy ones will sit down."]}
 const NAMED := {"explain": "Explaining", "sneak": "Sneaking", "cardio": "Cardio", "rummage": "Rummaging", "talk": "Small Talk", "snack": "Snacking", "detect": "Detecting", "sit": "Sitting"}
 const KEEPS := ["knacks"]
 const NEWS := {"knacks": {"when": ["card", 5], "say": ["He's getting good at things", "Each skill opens something new at 2, 5 and 8. It's in his coat, under Himself."]}}

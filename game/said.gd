@@ -15,8 +15,24 @@ var tall := 0.0
 var back := Callable()
 
 
+const WINDOW := Vector2(832, 410)
+const WIDTH := 662
+var paper := Control.new()
+var heights: Array[float] = []
+
+
 func begin() -> void:
 	back = o.back
+	paper.clip_contents = true
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.size = WINDOW
+	paper.draw.connect(_entries)
+	add_child(paper)
+	# Conversation is paused. Measure once, including lines longer than the page.
+	for l: Array in lines:
+		var h := Kit.ui.get_multiline_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, WIDTH, 22).y + 10
+		heights.append(h)
+		tall += h
 
 
 func auto() -> void:
@@ -37,29 +53,32 @@ func _input(e: InputEvent) -> void:
 
 func step(dt: float) -> void:
 	up -= (Controls.stick().y + Input.get_axis("g_near", "g_farther")) * dt * 620.0
-	up = clampf(up, 0.0, maxf(0.0, tall - 400.0))
+	up = clampf(up, 0.0, maxf(0.0, tall - WINDOW.y))
 
 
 func _draw() -> void:
-	frame("WHAT WAS SAID", "%s: close" % Controls.key("back"))
-	var r := Rect2(area.position + Vector2(24, 64), Vector2(832, 410))
-	if lines.is_empty():
-		middle(r.get_center(), "Nothing yet. Enjoy it while it lasts.", 23, UI.DIM)
-		return
-	var y := r.end.y + up
-	tall = 0.0
-	for i in range(lines.size() - 1, -1, -1):
-		var l: Array = lines[i]
-		var h := Kit.ui.get_multiline_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 170, 22).y
-		y -= h + 10
-		tall += h + 10
-		if y >= r.position.y - 2 and y + h <= r.end.y + 2: # whole lines only
-			var again: bool = i > 0 and lines[i - 1][0] == l[0] and y - 40 > r.position.y
-			if not again:
-				draw_string(Kit.bold, Vector2(r.position.x, y + 20), l[0], HORIZONTAL_ALIGNMENT_LEFT, 150, 20, l[2])
-			draw_multiline_string(Kit.ui, Vector2(r.position.x + 160, y + 20), l[1], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 170, 22, -1, UI.TEXT)
-	if tall > r.size.y: # where he is in it
-		var k := r.size.y / tall
-		draw_rect(Rect2(r.end.x + 2, r.position.y, 4, r.size.y), Color(1, 1, 1, 0.06))
-		draw_rect(Rect2(r.end.x + 2, r.position.y + (r.size.y - r.size.y * k) * (1.0 - up / (tall - 400.0)), 4, r.size.y * k), UI.GREEN)
+	var hint := "%s Scroll     " % Controls.key("move") if tall > WINDOW.y else ""
+	frame("WHAT WAS SAID", hint + "%s: close" % Controls.key("back"))
+	paper.position = area.position + Vector2(24, 64)
+	paper.queue_redraw()
+	if heights.is_empty():
+		middle(paper.position + WINDOW / 2, "Nothing yet. Enjoy it while it lasts.", 23, UI.DIM)
+	elif tall > WINDOW.y:
+		var rail := Rect2(paper.position + Vector2(WINDOW.x + 2, 0), Vector2(4, WINDOW.y))
+		draw_rect(rail, Color(1, 1, 1, 0.06))
+		var k := WINDOW.y / tall
+		draw_rect(Rect2(rail.position + Vector2(0, WINDOW.y - (WINDOW.y + up) * k), Vector2(4, WINDOW.y * k)), UI.GREEN)
 
+
+func _entries() -> void:
+	var y := WINDOW.y + up
+	for i in range(heights.size() - 1, -1, -1):
+		var bottom := y
+		y -= heights[i]
+		if bottom <= 0: break
+		if y >= WINDOW.y: continue
+		var l: Array = lines[i]
+		# Keep the name beside the first visible part of a long speech.
+		if i == 0 or y < 40 or lines[i - 1][0] != l[0]:
+			paper.draw_string(Kit.bold, Vector2(0, clampf(0, y, bottom - 34) + 20), l[0], HORIZONTAL_ALIGNMENT_LEFT, 150, 20, l[2])
+		paper.draw_multiline_string(Kit.ui, Vector2(160, y + 20), l[1], HORIZONTAL_ALIGNMENT_LEFT, WIDTH, 22, -1, UI.TEXT)

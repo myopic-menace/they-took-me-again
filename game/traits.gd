@@ -107,7 +107,7 @@ static func people() -> float:
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Perks.k("noticed") * Stock.k("noticed") * Chill.noticed()
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Perks.k("noticed") * Stock.k("noticed") * Chill.noticed() * LunchRush.eyes()
 
 
 static func bores() -> float:
@@ -185,7 +185,7 @@ class Form extends Mini:
 		elif e.is_action_pressed("g_back"):
 			if not _sure: # there's only ever the one form
 				_sure = true
-				said = ("Throw the form away? %s again, and it's in the trash." if not got.is_empty() else "Hand it in blank? It'll still be in my coat, if I ever find out. %s again.") % Controls.key("back")
+				said = ("Throw the form away? %s again, and it's in the trash." if not got.is_empty() else "Hand it in blank? It stays in his coat, for when you know him better. %s again.") % Controls.key("back")
 			else: end(-1.0)
 		else:
 			return

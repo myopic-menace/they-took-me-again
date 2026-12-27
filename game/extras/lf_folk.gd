@@ -89,7 +89,7 @@ const TALKS := {
 	"Substitute Teacher": [
 		["I'm taking attendance. Say \"here.\"", ">Here.", "Thank you. That's everybody."],
 		["They left me a lesson plan on volcanoes. I know nine minutes of volcanoes.", ">Then what do you do?", "Quiet reading."],
-		["I can see you fidgeting.", ">I'm OBSERVING.", "Then observe with your hands still, please."],
+		["I can see you fidgeting.", ">I'm observing.", "Then observe with your hands still, please."],
 		["I've had every class in this town for one day each.", ">What did you teach them?", "That I'm not their real teacher. They pick it up fast."]],
 	"Man In An Interview Suit": [
 		["I've got an interview in two hours. I like to be early.", ">Where is it?", "That's one of my questions for them."],

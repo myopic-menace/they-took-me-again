@@ -31,7 +31,7 @@ const FOUND := {
 	RUSH: [[RUSH, "I'm just leaving."], ["Norb", "You're in a coat rack."], [RUSH, "I'm leaving very slowly."], ["Norb", "Can you sign for this?"], [RUSH, "I'd love to. But it wouldn't count. And then it'd be my fault that it's here."]],
 	LUNCH: [[LUNCH, "..."], ["Norb", "I can see your shoes."], [LUNCH, "Those are the desk's."], ["Norb", "The desk's eating a sandwich."], [LUNCH, "...It's been a long morning, for a desk."]]}
 
-const JOB := {"key": KEY, "side": "sd_sign", "fit": FIT,
+const JOB := {"key": KEY, "clock": "NEITHER RAIN NOR", "side": "sd_sign", "fit": FIT,
 	"busy": {"sd_sg_bell": ["Ring the bell", "Ding. ...I heard somebody BREATHE IN.", "Ding. Something in here said \"Shh.\"", "Ding. A bell's no good if they already know."]},
 	"look": {
 		"sd_sg_mugs": {"verb": "Look at the coffee", "says": "Three cups of coffee, and they're all hot. There's a sandwich with one bite out of it. It's a RECENT bite.", "note": "There are three hot cups of coffee, and nobody there. So there are three of them.", "again": "Three cups. The steam's all leaning the same way. They went in a hurry."},

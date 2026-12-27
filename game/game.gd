@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.77.3"
+const VERSION := "0.77.5"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -196,6 +196,7 @@ func title(shown := true) -> void:
 	get_tree().paused = false
 	ui.over.z_index = 0
 	ui.hush()
+	ui.alone = false
 	ui.goal("")
 	ui.quiet()
 	ui.show_moods([])
@@ -1354,7 +1355,7 @@ func dropped(line := "") -> void:
 # ================================================================ guards
 
 func guard(who: String, look: String, points: Array, opts := {}) -> Person:
-	var p := place.person(look, points[0].x, points[0].z, 0, "stand", who)
+	var p: Person = opts.person if opts.has("person") else place.person(look, points[0].x, points[0].z, 0, "stand", who)
 	var cone := MeshInstance3D.new()
 	cone.mesh = ImmediateMesh.new()
 	var m := StandardMaterial3D.new()
@@ -1651,8 +1652,8 @@ func _process(dt: float) -> void:
 	ui.street.callv(Trouble.says())
 	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s The Files") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
-	if busy == 0 and ui.over.get_child_count() == 0:
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", Undercover.job_at(place.key).get("clock", "??:??")))
+	if busy == 0 and ui.over.get_child_count() == 0 and not Chase.on():
 		Hints.tick(self, dt)
 		var talked := ui.barks.any(func(q: Array) -> bool: return q[1].visible and q[1].get_rect().intersects(ui.hint_box.get_rect().grow(4.0))) # never over what somebody's saying
 		var bit := "" if Bike.on or talked else Hints.one(self, dt)

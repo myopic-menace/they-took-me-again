@@ -308,7 +308,9 @@ class Page extends Mini.Board:
 			return
 		if shot(i) == "" or first < 0 or first == i:
 			if shot(i) == "": super(i)
-			elif first == i: first = -1
+			elif first == i:
+				first = -1
+				said = ""
 			else:
 				first = i
 				said = "\"%s\" and..." % Wall.words(shot(i))[0]
@@ -397,7 +399,7 @@ class Page extends Mini.Board:
 		draw_rect(r, Color(0, 0, 0, 0.35), false, 1.5)
 		var s_: String = Wall.words(id)[0]
 		Filing.mid(self, Vector2(0, h / 2 + 24), s_, Filing.fits(Kit.hand, s_, 26, WIDE + 6), Filing.INK, Kit.hand)
-		if not Wall.seen().has(id): Filing.stamp(self, c + Vector2(WIDE / 2 - 30, -h / 2 + 24).rotated(turn_(i)), "NEW", 22)
+		if not Wall.seen().has(id): Filing.stamp(self, c + Vector2(WIDE / 2 - 30, h / 2 - 16).rotated(turn_(i)), "NEW", 22)
 		draw_set_transform(c, turn_(i))
 		_ring(i, o_)
 		draw_set_transform(Vector2.ZERO)

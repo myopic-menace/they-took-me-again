@@ -272,6 +272,7 @@ func gloom() -> float:
 
 func _lamps(on: float) -> void:
 	var out := BigDay.dark(place) # the power is
+	var block := Storm.dark(place)
 	for l: OmniLight3D in get_tree().get_nodes_in_group("lamps"):
 		var at := l.global_position
 		var was: Variant = l.get_meta("lit") if l.has_meta("lit") else null # [where it was, whether that's out of doors, in which place]: hardly any of them ever move
@@ -280,6 +281,7 @@ func _lamps(on: float) -> void:
 			l.set_meta("lit", was)
 		var energy := float(l.get_meta("energy")) * (on if was[1] else 1.0) * 1.45
 		if out: energy *= 1.0 if l.has_meta("own") else BigDay.lamp(l, was[1])
+		elif block and Storm.in_block(at): energy *= 1.0 if l.has_meta("own") else BigDay.lamp(l, was[1])
 		elif l.has_meta("color"): BigDay.lit_again(l)
 		if energy == l.light_energy and l.visible == (energy > 0.02): continue
 		l.light_energy = energy
@@ -334,17 +336,21 @@ func _far_side() -> void:
 	var where := PackedVector4Array()
 	var how := PackedFloat32Array()
 	var of := PackedInt32Array()
+	var far := PackedFloat32Array()
 	for q: Array in l:
 		var r: Rect2 = q[0]
 		where.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
 		how.append(q[1])
 		of.append(q[2])
+		far.append(q[3])
 	where.resize(6)
 	how.resize(6)
 	of.resize(6)
+	far.resize(6)
 	m.set_shader_parameter("low", where)
 	m.set_shader_parameter("low_how", how)
 	m.set_shader_parameter("low_of", of)
+	m.set_shader_parameter("low_far", far)
 	m.set_shader_parameter("eye", Vector2(place.looks_from.x, place.looks_from.z))
 
 

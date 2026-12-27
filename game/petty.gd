@@ -31,7 +31,7 @@ const CRIMES := [
 		["idapic", "There's a portrait of him, on the wall. And a gap on the lawn. And a very small towel, folded."], ["duckpond", "He's in the middle. He's on an inflatable ring. He's the best duck that pond's ever had."],
 		"He'd been looking at that pond for forty years. Somebody had to take him."],
 	["flamingo", "Lamp, Interrupted", "Steve's reported a lamp. Not missing. EXTRA. He's got one more than he had.",
-		["stevelamps", "Two, three, four. FOUR lamps. One of them's got a bow on it."], ["stevebox", "There's a receipt in the mailbox. \"ONE LAMP. NO REASON.\""],
+		["stevelamps", "One, two, three, FOUR lamps. One of them's got a bow on it."], ["stevebox", "There's a receipt in the mailbox. \"ONE LAMP. NO REASON.\""],
 		"He's always so pleased with them. I wanted to see what one more would do."],
 	["copies", "Four Hundred Elbows", "The library copier's out of paper. There's four hundred copies of an elbow.",
 		["copier", "It's a good elbow. It's a STRONG elbow. It gets more confident as it goes along."], ["microfilm", "One's been filed, in the microfilm. Under \"HISTORY, LOCAL\"."],

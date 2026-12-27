@@ -30,7 +30,7 @@ const WHO := {
 	BUS: [[Vector3(17.6, 0, 11.6), Vector3(17.6, 0, 16.0), Vector3(12.8, 0, 16.0)], ["Next stop, crates. Crates, next.", "Watch the doors, folks. Move all the way to the back."], "He walked past the crates, and he called the stop. Then he waited for somebody to get off.",
 		["A bus driver", "A pilot", "An usher"], 0, "I get off at eight at night, and I'm wide awake. I'd only drive around. I saw a light on."]}
 
-const JOB := {"key": KEY, "side": "sd_guard", "fit": FIT,
+const JOB := {"key": KEY, "clock": "NIGHT SHIFT", "side": "sd_guard", "fit": FIT,
 	"busy": {
 		"sd_gu_key": ["Turn the watchman's key", "Click. It writes down that I was here. I was. I'd like that on record more often.", "Click. Somebody'll read that, one day, and know I was on time.", "Click. That's a round. I don't know what I'm around."],
 		"sd_gu_dock": ["Rattle the big door", "It's locked. I've told it so.", "Still locked. We have an understanding.", "Nobody's come in. I'd have been standing in the way."]},

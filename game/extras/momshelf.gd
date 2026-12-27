@@ -8,6 +8,10 @@ extends RefCounted
 const ID := "ms_shelf"
 const AT := [8.22, 32.85]
 const THINGS := {
+	"sd_duke": ["A Library Card", "It's his. It's got twelve dukes on it. I didn't say a word. I only asked if I could have it next.", "It's a WAITING list, Mother."],
+	"sd_toaster": ["A Toaster Tag", "It came on the toaster he brought me. \"NERVOUS. DON'T HOVER.\" So I don't. It does beautiful toast.", "We've got two toasters now. They're not speaking."],
+	"sd_gutter": ["A Bowling Pin", "One of the ten that went down on a Wednesday. I've never missed on purpose in my life, but I do understand it.", "She wins every week. She's never once said sorry."],
+	"sd_owls": ["A Paper Bag", "It says \"FROM NOBODY\", in the baker's writing. He's kept every one of them. I found the folder.", "She denied it. She had icing on her sleeve."],
 	"sd_pair": ["A Bit Of Red Rope", "He came home with grass in his hat. He'd lost to a coat. I said, \"Was it a nice coat?\"", "It was FOUR DOLLARS."],
 	"sd_nightlog": ["A Second Pencil", "He sat up on her step till three. He'd written down a moth, and a man in a hat.", "I never found out who he was."],
 	"sd_tomorrow": ["A Front Page, By Hand", "He's put two M's in it. I've had it framed. She sent him a letter about the M's, and he's framed that.", "It came true."],
@@ -52,6 +56,7 @@ const THINGS := {
 	"sd_draw": ["Ticket Number 212", "He gave this back to the man who won it, and the man gave it to him.", "Nobody wants to be holding it. It's got a CANOE on it."],
 	"sd_eyes": ["A Thermos Cup", "It's Morris's. He says Norbert was never there, and that he left it behind.", "I wasn't. I did."],
 	"sd_desk": ["The Front Page", "I told that paper nine times how it's spelled.", "She did. They've kept the messages."],
+	"sd_limit": ["A Long Spoon", "There were two of them. I put the other one in my purse. I don't know who that woman was.", "It's stealing. ...Which one's mine?"],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
 	"sd_tour": ["A Camera Strap", "People pay to look at our street now. I've been doing it for free.", "Third stop. They slow down for it."],
 	"sd_apron": ["A Big Price Tag", "\"OATMEAL.\" I can read it from the stairs. I've asked him for one that says \"NORBERT\".", "I'm not for SALE, Mother."],
@@ -65,6 +70,7 @@ const THINGS := {
 	"sd_likeness": ["A Carrot", "I went to put it in the stew, and he said it was somebody's nose.", "It's EVIDENCE of a nose."],
 	"sd_nine14": ["A Fuse", "He told the power company it was my popcorn. I've had a very nice letter.", "I told them it WASN'T your popcorn."],
 	"sd_cord": ["A Night Light Bulb", "This is the spare one. Snails go through them.", "It was an emergency."],
+	"sd_lent": ["A Leaf", "They each gave him one, to give to the other. They're the same leaf.", "I kept them separate."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
@@ -246,6 +252,10 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 	var steel := Color("b8bcc4")
 	match id:
 		"sd_late": m.box(Vector3(0, 0.08, -0.02), Vector3(0.22, 0.15, 0.008), paper).bar(Vector3(-0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).bar(Vector3(0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).ball(Vector3(0, 0.08, -0.01), Vector3(0.018, 0.018, 0.008), Color("a83a34"))
+		"sd_duke": m.box(Vector3(0, 0.07, -0.01), Vector3(0.2, 0.13, 0.006), Color("e8d4a8")).box(Vector3(0, 0.115, -0.006), Vector3(0.2, 0.03, 0.004), Color("7a4ab0")).say(Vector3(0, 0.06, -0.006), Vector3.ZERO, "N.P.", 0.05, Color("3a2a2a"))
+		"sd_toaster": m.box(Vector3(0, 0.06, -0.01), Vector3(0.11, 0.1, 0.006), Color("fff4d8")).cyl(Vector3(0, 0.1, -0.012), 0.008, 0.008, 0.01, Color("a83a30"), 0, 0, 6).bar(Vector3(0, 0.105, -0.008), Vector3(0.07, 0.15, -0.01), 0.004, Color("8a7a6a")).say(Vector3(0, 0.05, -0.006), Vector3.ZERO, "NERVOUS", 0.022, Color("3a3a4a"))
+		"sd_gutter": m.soft(Vector3(0, 0.07, 0), Vector3(0.09, 0.14, 0.09), 0.04, Color("f4f0e4")).soft(Vector3(0, 0.19, 0), Vector3(0.055, 0.11, 0.055), 0.025, Color("f4f0e4")).cyl(Vector3(0, 0.145, 0), 0.03, 0.03, 0.018, Color("c03a30"), 0, 0, 10)
+		"sd_owls": m.box(Vector3(0, 0.1, 0), Vector3(0.14, 0.2, 0.09), Color("b88a56")).box(Vector3(0, 0.195, 0), Vector3(0.15, 0.03, 0.1), Color("a07644")).box(Vector3(0, 0.1, 0.047), Vector3(0.09, 0.05, 0.004), paper)
 		"sd_curb": m.box(Vector3(0, 0.1, -0.02), Vector3(0.24, 0.08, 0.008), Color("e8dca8")).say(Vector3(0, 0.1, -0.012), Vector3.ZERO, "DO NOT", 0.05, Color("26222a"))
 		"sd_steps": m.bar(Vector3(-0.09, 0.02, 0), Vector3(0.08, 0.02, 0.02), 0.014, Color("f0b83a")).bar(Vector3(0.08, 0.02, 0.02), Vector3(0.12, 0.02, 0.025), 0.009, Color("e8cfa0")).bar(Vector3(-0.12, 0.02, -0.004), Vector3(-0.09, 0.02, 0), 0.015, Color("e88a9a"))
 		"sd_left": m.soft(Vector3(0, 0.02, 0), Vector3(0.09, 0.04, 0.22), 0.015, Color("7a4a26")).soft(Vector3(0, 0.065, 0.05), Vector3(0.09, 0.08, 0.13), 0.035, Color("3a6a3a"))
@@ -290,6 +300,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_likeness": m.at(Vector3(-0.09, 0.03, 0), Vector3(0, 0, -86)).cyl(Vector3.ZERO, 0.035, 0.004, 0.2, Color("f08a2a"), 0, 0, 10).at().bar(Vector3(-0.09, 0.03, 0), Vector3(-0.14, 0.07, 0), 0.008, Color("5a9a4a"))
 		"sd_nine14": m.cyl(Vector3(0, 0, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10).cyl(Vector3(0, 0.05, 0), 0.028, 0.028, 0.07, Color("d8f0f0"), 0, 0.15, 10).cyl(Vector3(0, 0.12, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10)
 		"sd_cord": m.cyl(Vector3.ZERO, 0.02, 0.02, 0.05, Color("b8bcc0"), 0, 0, 8).ball(Vector3(0, 0.1, 0), Vector3(0.045, 0.06, 0.045), Color("ffe9a8"), 0, 0.7, 6, 10)
+		"sd_lent": m.at(Vector3(0, 0.07, 0), Vector3(70, 0, 12)).ball(Vector3.ZERO, Vector3(0.05, 0.075, 0.006), Color("6a8a42"), 0, 0, 5, 9).bar(Vector3(0, -0.06, 0.006), Vector3(0, -0.11, 0.0), 0.004, Color("5a4030")).at()
 		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
 		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_draw": m.box(Vector3(0, 0.05, 0), Vector3(0.2, 0.1, 0.012), Color("f0c84a")).say(Vector3(0, 0.05, 0.008), Vector3.ZERO, "212", 0.07, Color("8a2a24"))
@@ -304,6 +315,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 			m.box(Vector3(0, 0.13, 0), Vector3(0.21, 0.26, 0.012), Color("e4dcc6")).box(Vector3(0, 0.225, 0.008), Vector3(0.17, 0.025, 0.004), Color("241f1a")).box(Vector3(-0.035, 0.13, 0.008), Vector3(0.1, 0.11, 0.004), Color("6a8aa0"))
 			m.box(Vector3(-0.035, 0.115, 0.011), Vector3(0.03, 0.07, 0.003), Color("6a4a34")).box(Vector3(-0.035, 0.155, 0.012), Vector3(0.05, 0.012, 0.003), Color("4a3224"))
 			for i in 4: m.box(Vector3(0.058, 0.17 - i * 0.03, 0.008), Vector3(0.05, 0.007, 0.004), Color("6a5f4e"))
+		"sd_limit": m.bar(Vector3(-0.12, 0.03, 0.02), Vector3(0.06, 0.03, 0), 0.01, steel).ball(Vector3(0.1, 0.03, 0), Vector3(0.05, 0.016, 0.034), steel)
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

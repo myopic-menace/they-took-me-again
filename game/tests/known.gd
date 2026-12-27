@@ -2,7 +2,7 @@ extends Node
 ## Whether game/known.gd still agrees with the town, and with --write it's put right: godot --headless --path game res://tests/known.tscn -- [--write]
 const FILE := "res://known.gd"
 const FROM := ["res://cases.gd", "res://petty.gd", "res://extras/secrets.gd", "res://story.gd"]
-const MOVES := ["sd_dog", "sd_dish", "@Josephine", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid", "@Man With A Ladder"] # not always in the same spot
+const MOVES := ["sd_dog", "sd_dish", "@Josephine", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid", "@Man With A Ladder", "@Woman Who's New Here", "@Piano Tuner", "@Bus Driver Off Duty", "@Real Estate Agent"] # not always in the same spot
 
 func _ready() -> void:
 	RealDays.now_ = "2026-03-03"
@@ -65,6 +65,7 @@ static func live(p: Place) -> Dictionary:
 			var who: Person = p.folk.get(id.substr(1))
 			if who == null: continue
 			if who.has_meta("home"): at = who.get_meta("home")[0]
+			at = beat(id.substr(1), at)
 		var said := Atlas.address(p, at)
 		if said != "": o[id] = said
 	return o
@@ -72,6 +73,15 @@ static func live(p: Place) -> Dictionary:
 
 static func wrong(all: Dictionary) -> Array:
 	return all.keys().filter(func(k: String) -> bool: return Known.TOWN.get(k, "") != all[k]).map(func(k: String) -> String: return "%s: %s, and it's written down as %s" % [k, all[k], Known.TOWN.get(k, "nothing")])
+
+
+## Somebody who walks up and down the same stretch is in the middle of it, wherever he happens to be just now.
+static func beat(who: String, at: Vector3) -> Vector3:
+	var goes: Array = Life.WHO.get(who, {}).get("goes", [])
+	if goes.is_empty(): return at
+	var sum := Vector2.ZERO
+	for q: Array in goes: sum += Vector2(q[0], q[1])
+	return Vector3(sum.x / goes.size(), 0, sum.y / goes.size())
 
 
 ## How far it is from the front door to each thing in town that a case goes to.
@@ -84,6 +94,8 @@ static func away(p: Place) -> Dictionary:
 			var at: Vector3 = p.things[id].at
 			var who: Person = p.folk.get(id.trim_prefix("@"))
 			if who != null and who.has_meta("home"): at = who.get_meta("home")[0]
+			at = beat(id.trim_prefix("@"), at)
+			for t: Array in Clients.SPOTS: if "@" + str(t[2]) == id: at = t[3] # always walking, but that's where he waits
 			o[id] = roundi(at.distance_to(p.spots["porch"]))
 	return o
 

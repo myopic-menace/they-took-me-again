@@ -94,6 +94,12 @@ static func at_home(s: Story, stop: Dictionary) -> void:
 	var w := (stop.at as String).trim_prefix("@")
 	var p: Person = here.folk.get(w)
 	if stop.at == w: await _back_in(g, stop.get("talk", []))
+	for l: Array in stop.get("talk", []): # they shout it from indoors, so that's where they are
+		var by: Person = here.folk.get(l[0]) if l[0] is String and str(l[1]).begins_with(INSIDE) else null
+		if by and here.room_of(by.position) < 0 and by.has_meta("home") and here.room_of(by.get_meta("home")[0]) >= 0:
+			g.lock()
+			await _home(g, by, [])
+			g.loose()
 	if here.key != "pudding" or stop.at == w or stop.has("anywhere") or not COME.has(w) or p == null or who(g, w) != p or p.has_meta("cast") or not p.has_meta("home"): return
 	if stop.has("scene") and p.has_meta("stays"): return # a scene's left them there
 	var home: Vector3 = p.get_meta("home")[0]
@@ -283,6 +289,7 @@ static func _up(g: Game, p: Person) -> void:
 const HEARD := 7.0 # nobody has a talk from farther off than this
 const SHOUTED := 14.0 # an announcer can
 const CALLED := 5.5 # from the next room
+const INSIDE := "(from inside)" # through the front door
 
 ## What somebody can't say unless they're where, or how, they say they are: [the words, what has to be true, as a word below].
 const SAYS := [["I'm sitting down", "sits"], ["this kitchen", "kitchen"], ["In she goes", "stove"], ["Close the door", "indoors"], ["behind this counter", "indoors"], ["leave the register", "indoors"], ["Here's your ", "near"], ["Here. ", "near"], ["Here you are", "near"]]
@@ -302,6 +309,9 @@ static func misplaced(g: Game, p: Person, words: String) -> String:
 	var here := g.place
 	if p != g.norb:
 		if p.pose in ["asleep", "lie"]: return "talks lying down"
+	if words.begins_with(INSIDE):
+		if here.room_of(p.position) < 0: return "is outdoors"
+		return "is %.0f m away" % p.position.distance_to(g.norb.position) if p.position.distance_to(g.norb.position) > SHOUTED else ""
 	if p != g.norb and not by_hand:
 		var far := p.position.distance_to(g.norb.position)
 		if far > (SHOUTED if words == words.to_upper() else HEARD): return "is %.0f m away" % far

@@ -28,6 +28,7 @@ static func can(p: Place) -> bool: return p.key == "pudding" and Streets.STAGE >
 
 static func note() -> Dictionary:
 	var p := Game.me.place
+	if Chase.on(): return {"hint": "After him!", "at": "@" + HIM}
 	if not has("quill"): return {"hint": "It's a library bookmark. Ms. Quill will know whose. She's at the library, on Maple Street.", "at": "@" + HER}
 	if has("got"): return {"hint": "Take \"Death Takes The Stairs\" back to Ms. Quill, at the library. It's only sixteen years late.", "at": "@" + HER}
 	return {"hint": "He's %s, out in the open. He'll run. So I'll have to run, too.%s" % [Chase.said(p, Chase.where(SIDE.id, THEN)) if p.key == "pudding" else "somewhere downtown", "" if day() else " (By day.)"], "at": "@" + HIM}
