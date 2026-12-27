@@ -612,7 +612,7 @@ func _bus() -> void:
 	right = -1
 	g.hush()
 	g.loose()
-	if i < stops.size():
+	if i < stops.size() and await AfterHours.ride(g, stops[i][0]):
 		await _travel(stops[i][0], stops[i][2])
 
 

@@ -148,13 +148,34 @@ static func settle(g: Game) -> void:
 	Services.people(p)
 	CvTown.people(p)
 	Keys._look(g.story, p)
-	_doors(p)
+	people(p)
 	for home: String in p.get_meta("hs_homes", {}): _home(p, home)
 	WeeHours.people(p)
 	TurningIn.people(p)
 
 
 static func verb(id: String) -> String: return "Try the door" if DOORS.has(id) or id.begins_with("hs_f_") else ""
+
+
+# ================================================================ Pudding Plaza
+
+const MALL := [10, 21]
+const MALL_SHUT := ["Pudding Plaza's shut. The fountain's off. It's just a BASIN, at this hour.", "It's all shutters over there till ten. I've stood there. The mannequins win every time."]
+
+## Before the Number 9 goes to the mall at night. Nobody's thrown out of it, but he can't get in. False if he'd rather stay here.
+static func ride(g: Game, to: String) -> bool:
+	if to != "mall" or not on() or _within(MALL): return true
+	g.lock()
+	await g.say("Norb", Fresh.of(MALL_SHUT))
+	g.story.right = 0 if g.robot else -1
+	var i := await g.ask(["Go, and wait at the doors till %s" % Shops.clock(MALL[0]), "Never mind"])
+	g.story.right = -1
+	g.hush()
+	if i == 0:
+		await g.ui.fade(1.0, 0.6)
+		Hours.skip(g, MALL[0])
+	g.loose()
+	return i == 0
 
 
 # ================================================================ locking up
@@ -228,8 +249,9 @@ static func people(p: Place) -> void:
 	if G.hero != "Norb" or p.key not in ["pudding", "up_town"]: return
 	for id: String in SIGNS:
 		var it := "ah_%s_hours" % id
-		if not p.things.has(id) or p.things.has(it): continue
-		_sign(p, id, it, true)
+		if not p.things.has(id): continue
+		var is_open := not on() or _within(SIGNS[id])
+		if not p.things.has(it) or p.things[it].get("open") != is_open: _sign(p, id, it, is_open)
 	if Game.me == null or Game.me.place != p or Game.me.norb == null: return
 	_doors(p)
 
@@ -241,7 +263,8 @@ static func _sign(p: Place, id: String, it: String, is_open: bool) -> void:
 	if p.things.has(it): p._outdoors = p._outdoors.filter(func(o: Array) -> bool: return o[0] != p.things[it].node)
 	p.remove(it)
 	var when := "All day and all night." if q[1] - q[0] >= 24 else "%s to %s." % [Shops.clock(q[0]), Shops.clock(q[1])]
-	p.put("sh_hours", dd.at.x - 1.2, dd.at.z + 0.1, 0, {"open": int(is_open)}, {"id": it, "name": "Opening hours", "look": "%s %s" % [when, q[2]], "reach": 0.9, "free": true})
+	p.put("sh_hours", dd.at.x + (1.2 if id == "up_d_barber" else -1.2), dd.at.z + 0.1, 0, {"open": int(is_open)}, {"id": it, "name": "Opening hours", "look": "%s %s" % [when, q[2]], "reach": 0.9, "free": true})
+	if id == "up_d_bijou": p.things[it].node.position.y -= 0.7 # out from under all those bulbs
 	p.things[it]["open"] = is_open
 	p._outdoors.append([p.things[it].node, dd.house])
 	p._note_writing(p.things[it].node)
@@ -257,7 +280,7 @@ static func tick(g: Game, dt: float) -> void:
 	for id: String in SIGNS: # one a go
 		var it := "ah_%s_hours" % id
 		if not p.things.has(it): continue
-		var is_open: bool = _within(SIGNS[id]) if on() else p.things[id].door.lock == ""
+		var is_open: bool = not on() or _within(SIGNS[id])
 		if p.things[it].get("open") != is_open:
 			_sign(p, id, it, is_open)
 			break
@@ -296,8 +319,7 @@ static func robot(g: Game) -> void:
 				else: fail.call(shut.call(p, id) == not _within(q), "%s is %s at %s" % [id, "shut" if shut.call(p, id) else "open", h])
 			for id: String in SIGNS:
 				if not p.things.has(id): continue
-				var it := "ah_%s_hours" % id
-				if p.things[it].open != _within(SIGNS[id]): _sign(p, id, it, _within(SIGNS[id]))
+				fail.call(p.things["ah_%s_hours" % id].open == _within(SIGNS[id]), "the sign's wrong at %s, at %s" % [id, h])
 				fail.call(not p.grid.is_point_solid(p.cell(p.things[id].at + Vector3(0, 0, 1))), "there's no getting to " + id)
 		g.norb.position = stand
 		if key == "pudding":
