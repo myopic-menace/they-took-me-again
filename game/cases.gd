@@ -693,7 +693,7 @@ const TOWN := [
 			{"at": "fridge", "hint": "Take a sample. The fridge.", "talk": [["Norb", "One sample. For science."], ["Norb", "...And a second sample. To check the first one."], ["Norb", "The science is going very well."]]},
 			{"at": "tupper", "turn": true, "hint": "Something in Mom's kitchen's been moved since breakfast. ONE thing. I know this kitchen like my own hat.", "amiss": {"stove": "The stove. The pot's where it always is. The spoon's where it always is. She runs a tight ship.", "sink": "Eleven cups. Same as this morning. It isn't the cups.", "fridge": "Three loaves. Same as before. A bit less of one of them. That was science."}, "talk": [["Norb", "There's a card, under the lids. \"MEATLOAF. BEEF. ONION. EGG. KETCHUP. AND...\""], ["Norb", "And then she's REDACTED it. With a heart."], ["Norb", "Fine. I've got a list, a kitchen, and five very small pans."]],
 				"mini": "turns:loaf", "then": [["Norb", "I did it right. I did everything on the card. And mine's just... supper."]]}],
-		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make one. And don't miss a thing.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to watch."], ["Mom", "It's Christmas, hon. The turkey's only just out.", "xmas"], ["Norb", "This is SCIENCE, Mother.", "xmas"], ["Mom", "All right, sweetie. Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. That isn't on the card."]],
+		"at": "@Mom", "hint": "Mine came out wrong, five times. Ask the chef to make one. And don't miss a thing.", "talk": [["Norb", "Mom. I know about the loaf."], ["Mom", "I should hope so, hon. You've used all my pans."], ["Norb", "Make one. Right now. I'm going to watch."], ["Mom", "It's Christmas, hon. The turkey's only just out.", "xmas"], ["Norb", "This is SCIENCE, Mother.", "xmas"], ["Mom", "All right, sweetie."], [null, "go:Mom,Norb:stove"], ["Mom", "Beef. Onion. Egg. Ketchup. In she goes. Hm, hm, hmm..."], ["Norb", "...Hold on. That isn't on the card."]],
 		"q": ["You switched the onion", "You never set the timer", "There's a second oven"], "right": 1,
 		"wrong": ["It's an onion, honey. It's got nothing to hide.", "", "If I had a second oven, sweetie, I'd rent it out."],
 		"after": [["Norb", "You didn't even look at the clock. How do you know when it's done?"], ["Mom", "I hum, hon. It's one song, eleven times through."], ["Norb", "What song?"], ["Mom", "The one that used to get you to sleep. I'd put the loaf in, and I'd come up and sit with you. And when I came down, it'd be ready."], ["Norb", "Eleven times?"], ["Mom", "You never got past four, sweetie. I just liked to finish."], ["Norb", "Could you hum it now? ...For the file."]],
@@ -1266,7 +1266,8 @@ class Files extends Mini:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
-		draw_rect(page, Color("efe8d2"))
+		Filing.folder(self, page, 6.0)
+		Filing.clip(self, page.position + Vector2(326, 3), -0.05, 0.8)
 		sheet.position = page.position + Vector2(0, 6)
 		sheet.size = Vector2(450, page.size.y - 48)
 		if _shut(id):
@@ -1333,14 +1334,16 @@ class Files extends Mini:
 			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
 			if Ways.note(id) != "": y = _para(y, Kit.hand, Ways.note(id), 21, Color("3a6a3a")) + 12
 			if c.has("end"):
-				y = _para(y, Kit.bold, "LOOSE END", 19, red)
-				y = _para(y, Kit.hand, c.end, 21, red) + 6
-				if Np.knew(c.end) != "": y = _para(y, Kit.hand, Np.knew(c.end), 23, Color("3a6a3a")) + 6
+				var knew := Np.knew(c.end)
+				var high := 19.0 + Kit.bold.get_height(19) + Kit.hand.get_multiline_string_size(c.end, HORIZONTAL_ALIGNMENT_LEFT, 410, 21).y + (Kit.hand.get_multiline_string_size(knew, HORIZONTAL_ALIGNMENT_LEFT, 410, 23).y if knew != "" else 0.0)
+				Filing.sheet(sheet, Rect2(10, y, 426, high), Filing.NOTE)
+				Filing.tape(sheet, Vector2(330, y + 2), 0.04, 66.0)
+				y = _para(y + 7, Kit.bold, "LOOSE END", 19, red)
+				y = _para(y, Kit.hand, c.end, 21, red)
+				if knew != "": y = _para(y, Kit.hand, knew, 23, Color("3a6a3a"))
+				y += 14
 			y = Badges.draw(sheet, id, y)
-			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
-			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
-			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
-			sheet.draw_set_transform(Vector2.ZERO)
+			Filing.stamp(sheet, Vector2(190, 82 - scroll), "CLOSED", 28, Color(red).lightened(0.15), -0.1)
 		else:
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)
@@ -1363,7 +1366,8 @@ class Files extends Mini:
 
 	## What they make of him, along the bottom.
 	func _standing() -> void:
-		var at := area.position + Vector2(410, 516)
+		var at := area.position + Vector2(410, 503)
+		text(at + Vector2(0, 27), Standing.next(), 14 if Settings.large else 16, UI.DIM)
 		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)

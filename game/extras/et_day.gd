@@ -71,11 +71,11 @@ class Pizza:
 
 	static func _slice(s: Story) -> void:
 		var g := s.g
-		var i := await Eats.pick(g, ["Paulie", "Three dollars a slice. Or catch me in a lie, and it's free."], ["Catch him in a lie", "Buy a slice: $3"], "(Just look at them)")
+		var i := await Eats.pick(g, ["Paulie", "Three dollars a slice. Or catch me in a lie, and it's free." + Bites.have()], ["Catch him in a lie", Bites.row("Buy a slice", 3)], "(Just look at them)")
 		if i < 0: return
 		if i == 1:
 			if await Eats.short(s, "pz", 3): return
-			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with most things.", "It's hot. It's too hot. I've had some anyway. That's called courage."].pick_random())
+			Eats.had(g, ["It's pointy at one end, and it folds. It's the only food with an ARROW on it.", "The cheese won't let go. I'm the same with most things.", "It's hot. It's too hot. I've had some anyway. That's called courage."].pick_random(), "munch", 3)
 			return
 		if not await Eats.rested(s, "pz"): return
 		var r: Array = ROUNDS[Eats.num("pz_at") % ROUNDS.size()]
@@ -95,7 +95,7 @@ class Pizza:
 		Eats.add("pz_at")
 		Eats.rest("pz")
 		if right:
-			Eats.had(g, "It tastes better when it's evidence.")
+			Eats.had(g, "It tastes better when it's evidence.", "munch", 3)
 			var n := Eats.add("pz_won")
 			if n == 5: g.ui.toast("Five lies", "Paulie's put his picture over the register. It says \"DON'T PLAY THIS MAN\".", Color("ff9a7a"))
 		G.save()
@@ -139,9 +139,9 @@ class Coffee:
 		var g := s.g
 		match id:
 			"et_machine":
-				var i := await Eats.pick(g, ["Juniper", "What'll it be, Norm?"], DRINKS.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Stand in the smell)")
+				var i := await Eats.pick(g, ["Juniper", "What'll it be, Norm?" + Bites.have()], DRINKS.map(func(q: Array) -> String: return Bites.row(q[0], q[1])), "(Stand in the smell)")
 				if i < 0 or await Eats.short(s, "gr", DRINKS[i][1]): return true
-				Eats.had(g, DRINKS[i][2], "fizz")
+				Eats.had(g, DRINKS[i][2], "fizz", DRINKS[i][1])
 			"et_cups": await _shift(s, EtGames.Cups.new())
 			"et_corkboard": g.bark(Fresh.of(["\"LOST: ONE GLOVE. FOUND: ONE GLOVE.\" They're next to each other. Different handwriting. I'm not getting involved.", "\"DRUMMER WANTED.\" \"QUIET ROOM WANTED.\" Same phone number. That's a man at war.", "\"BOOK CLUB. THIS MONTH: ANY BOOK.\" They've given up. I could LEAD these people."]))
 		return true
@@ -178,7 +178,7 @@ class Cones:
 		"wall": "f0c8d8", "brick": 9, "trim": "3a8a9a", "floor": "f0ece4", "floor_p": 5, "paint": "c8e8e4", "roof": "7a5a6a", "light": "f8f4ff",
 		"shut": "Shut. Good. They'll sell you ice cream in JANUARY, but not now. Somebody's got a schedule.", "poor": "You're $%d short, sweetheart. You've had ten free ones. I've been keeping count.",
 		"quiet": "Let them thaw a minute, sweetheart.",
-		"verbs": {"et_tubs": "Look at the flavors", "et_bell": "Ring the bell"}}
+		"verbs": {"et_tubs": "Get some ice cream", "et_bell": "Ring the bell"}}
 	const HELLO := [["Flo", "Hello, sweetheart! Would you like to try one?"], ["Norb", "What does it cost?"], ["Flo", "To try? Nothing."], ["Norb", "Nothing's nothing."], ["Flo", "It's a tiny spoon, sweetheart."], ["Norb", "..."], ["Norb", "How many tiny spoons are there?"],
 		["Flo", "Ten flavors, ten spoons. I've never had anybody do all ten. They get embarrassed."], ["Norb", "I don't."]]
 	const TALK := [
@@ -220,9 +220,9 @@ class Cones:
 			return
 		var at := Eats.day() % 8
 		var l := [FLAVORS[at], FLAVORS[at + 1], FLAVORS[at + 2]]
-		var i := await Eats.pick(g, ["Flo", "A whole cone, this time. $3."], l.map(func(q: Array) -> String: return q[0]), "(Look at the tiny spoons)")
+		var i := await Eats.pick(g, ["Flo", "A whole cone, this time." + Bites.have()], l.map(func(q: Array) -> String: return Bites.row(q[0], 3)), "(Look at the tiny spoons)")
 		if i < 0 or await Eats.short(s, "ic", 3): return
-		Eats.had(g, ["I've got it all down one side. It's fine. It's a side I don't use.", "It's a race, a cone. It's me against the sun. I'm winning.", "I bit it. With my front teeth. I saw my whole childhood.", l[i][1]].pick_random())
+		Eats.had(g, ["I've got it all down one side. It's fine. It's a side I don't use.", "It's a race, a cone. It's me against the sun. I'm winning.", "I bit it. With my front teeth. I saw my whole childhood.", l[i][1]].pick_random(), "munch", 3)
 
 	static func test(s: Story, bad: Callable) -> void:
 		for i in 12:
@@ -238,7 +238,7 @@ class Bread:
 		"wall": "d8b888", "trim": "6a4428", "floor": "c0a078", "paint": "f0e0c0", "roof": "6a5040", "light": "ffe4b8",
 		"shut": "It's all gone. He bakes it, and we eat it, and he does it again. Somebody should give that man a statue.", "poor": "It is $%d too little. I am sorry. The flour, it also has a family.",
 		"quiet": "It is resting. So am I.",
-		"verbs": {"et_loaves": "Look at the bread", "et_flour": "Look at the flour"}}
+		"verbs": {"et_loaves": "Buy some bread", "et_flour": "Look at the flour"}}
 	const HELLO := [["Otto", "Shh."], ["Norb", "What?"], ["Otto", "Bertram is rising."], ["Norb", "Who's Bertram?"], ["Otto", "He is the starter. For the sourdough. He is one hundred and nine."], ["Norb", "He's a HUNDRED AND NINE?"], ["Otto", "My great grandmother carried him over the sea in a hat."],
 		["Norb", "..."], ["Norb", "What kind of hat?"]]
 	const TALK := [
@@ -265,10 +265,10 @@ class Bread:
 		if int(Eats.box().get("ba_day", -1)) == Eats.day():
 			await g.talk([["Otto", "You have had yours. One loaf, one man, one day."]])
 			return true
-		var i := await Eats.pick(g, ["Otto", "Today it is %s. $2." % (q[0] as String).to_lower()], ["Eat it on the way home", "Take it home for Mom"], "(Just smell it)")
+		var i := await Eats.pick(g, ["Otto", "Today it is %s." % (q[0] as String).to_lower() + Bites.have()], [Bites.row("Eat it on the way home", 2), "Take it home for Mom: $2"], "(Just smell it)")
 		if i < 0 or await Eats.short(s, "ba", 2): return true
 		Eats.box()["ba_day"] = Eats.day()
-		if i == 0: Eats.had(g, q[1])
+		if i == 0: Eats.had(g, q[1], "munch", 2)
 		else:
 			var n := Eats.add("ba_mom")
 			Sound.play("item")
@@ -330,9 +330,9 @@ class Noodles:
 		var g := s.g
 		match id:
 			"et_wok":
-				var i := await Eats.pick(g, ["Vivian", "You'll have the long noodle. But I'll read you the others."], DISHES.map(func(q: Array) -> String: return "%s: $%d" % [q[0], q[1]]), "(Say it's too SOON)")
+				var i := await Eats.pick(g, ["Vivian", "You'll have the long noodle. But I'll read you the others." + Bites.have()], DISHES.map(func(q: Array) -> String: return Bites.row(q[0], q[1])), "(Say it's too SOON)")
 				if i < 0 or await Eats.short(s, "ch", DISHES[i][1]): return true
-				Eats.had(g, DISHES[i][2])
+				Eats.had(g, DISHES[i][2], "munch", DISHES[i][1])
 				await g.talk([["Vivian", "And your cookie."], ["Norb", COOKIES[(Eats.add("ch_ate") - 1) % COOKIES.size()]]])
 				G.save()
 			"et_cookies": await _write(s)
@@ -415,13 +415,13 @@ class Soda:
 		var g := s.g
 		var had := Eats.sub("so_had")
 		var left_ := func(i: int) -> int: return range(6).filter(func(j: int) -> bool: return j != i and not had.has(key(i, j))).size()
-		var a := await Eats.pick(g, ["Fitz", "$2, mister! What's the first squirt?"], range(6).map(func(i: int) -> String: return SYRUPS[i] + (" (%d new)" % left_.call(i) if left_.call(i) > 0 else "")), "(Watch the bubbles)")
+		var a := await Eats.pick(g, ["Fitz", "$2, mister, Fizz +%d%%! What's the first squirt?" % roundi(Bites.fizz(2) * 100.0) + Bites.have()], range(6).map(func(i: int) -> String: return SYRUPS[i] + (" (%d new)" % left_.call(i) if left_.call(i) > 0 else "")), "(Watch the bubbles)")
 		if a < 0: return
 		var l := range(6).filter(func(j: int) -> bool: return j != a)
 		var b := await Eats.pick(g, ["Fitz", "%s! And the second?" % SYRUPS[a]], l.map(func(j: int) -> String: return SYRUPS[j] + ("" if had.has(key(a, j)) else " (new)")), "(Lose his NERVE)")
 		if b < 0 or await Eats.short(s, "so", 2): return
 		var k := key(a, l[b])
-		Eats.had(g, MIXES[k][1], "fizz")
+		Eats.had(g, MIXES[k][1], "fizz", 2)
 		if not Eats.got(g, "so_had", k, MIXES[k][0], MIXES.size(), "sodas"): return
 		if had.size() == MIXES.size():
 			G.points += 1
@@ -481,12 +481,12 @@ class Yard:
 				if not g.place.folk.has("Juan"):
 					g.bark("He's gone home. The counter's still here. It's leaning toward the door.")
 					return true
-				var i := await Eats.pick(g, ["Juan", "$2 a taco, my friend. What's your way?"], ["Chicken", "Potato", "\"Whatever's good\""], "(Ask him for a minute)")
+				var i := await Eats.pick(g, ["Juan", "What's your way, my friend?" + Bites.have()], ["Chicken", "Potato", "\"Whatever's good\""].map(func(t: String) -> String: return Bites.row(t, 2)), "(Ask him for a minute)")
 				if i < 0: return true
 				if not Purse.spend(2):
 					await g.talk([["Juan", "You're a little short. It's OK. Come back when you're tall."]])
 					return true
-				Eats.had(g, ["It's chicken. It's a tender that's been to college.", "It's a potato, in corn. It's two vegetables, holding hands.", "I don't know what was in it. I didn't ask. It was the happiest I've been standing up."][i])
+				Eats.had(g, ["It's chicken. It's a tender that's been to college.", "It's a potato, in corn. It's two vegetables, holding hands.", "I don't know what was in it. I didn't ask. It was the happiest I've been standing up."][i], "munch", 2)
 			"et_salsa":
 				var n := Eats.num("ta_heat")
 				if n >= HEAT.size():
@@ -505,15 +505,15 @@ class Yard:
 			g.bark("There's nobody here. There's a sign. \"BACK SOON. DON'T GO BACON MY HEART.\"")
 			return
 		var told := Eats.sub("tips").keys()
-		var l := ["The burger: $3", "The other burger: $3"] + told.map(func(k: String) -> String: return "\"%s.\" ($4)" % SECRET[k][0])
-		var i := await Eats.pick(g, ["Bunny", "What'll it be, hon?"], l, "(Think about buns)")
+		var l := [Bites.row("The burger", 3), Bites.row("The other burger", 3)] + told.map(func(k: String) -> String: return Bites.row("\"%s\"" % SECRET[k][0], 4))
+		var i := await Eats.pick(g, ["Bunny", "What'll it be, hon?" + Bites.have()], l, "(Think about buns)")
 		if i < 0 or await Eats.short(s, "bu", 3 if i < 2 else 4): return
 		if i < 2:
-			Eats.had(g, ["It's a burger. It knows it's a burger. There's a lot of PEACE in that.", "It's the other one. I had them both, once. I couldn't tell them apart. Nobody can. That's the joke."][i])
+			Eats.had(g, ["It's a burger. It knows it's a burger. There's a lot of PEACE in that.", "It's the other one. I had them both, once. I couldn't tell them apart. Nobody can. That's the joke."][i], "munch", 3)
 			return
 		var who_: String = told[i - 2]
 		await g.talk([["Norb", "...\"%s.\"" % SECRET[who_][0]], ["Bunny", Fresh.of(["(She looks left. She looks right.)", "...Who told you that?", "Well, well. Coming up, hon."])]])
-		Eats.had(g, SECRET[who_][1])
+		Eats.had(g, SECRET[who_][1], "munch", 4)
 		Eats.got(g, "bu_had", who_, SECRET[who_][0], SECRET.size(), "that aren't on the board")
 
 	static func test(s: Story, bad: Callable) -> void:

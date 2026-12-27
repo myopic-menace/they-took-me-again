@@ -150,8 +150,7 @@ func _caught() -> void:
 	await say(GUARDED, Fresh.of(["Sir. This is a closed set.", "Sir. You had a badge, and then you ran.", "Sir. That's a light stand. You're holding a light stand. I can see you."]))
 	await say("Norb", Fresh.of(["I'm TALENT.", "I'm a CELERY inspector.", "I'm not here. This is a rerun."]))
 	g.hush()
-	await g.go("lot", "gate" if not G.did("cu_keyed") else "stage")
-	g.ui.fade(0.0, 0.4)
+	await Nabbed.back(s, "gate" if not G.did("cu_keyed") else "stage", 45.0)
 
 
 # ================================================================ chapter eight

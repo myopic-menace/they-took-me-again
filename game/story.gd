@@ -811,33 +811,9 @@ func _case(k: String) -> void:
 		await g.play(Chores.play(c.doubt.mini))
 		await _case_talk(c.doubt.then)
 	g.lock()
-	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
-	var first := true
-	var deal := Cases.dealt(c) # which of them is on each line. One he's tried comes off
-	while true:
-		right = deal.find(int(c.right))
-		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
-		var own := Ways.options(c).slice(c.q.size()) if deal.size() > 2 else [] # there may be something only he'd think of. It rules one out, and he still has to say
-		var said := await g.ask(deal.map(func(n: int) -> String: return c.q[n]) + own)
-		right = -1
-		if said >= deal.size():
-			var out: int = deal.filter(func(n: int) -> bool: return n != int(c.right))[0]
-			await Ways.solve(self, c, out)
-			deal.erase(out)
-			continue
-		var i: int = deal[said]
-		if i == c.right:
-			break
-		first = false
-		Clean.wrong(k)
-		deal.remove_at(said)
-		await say(by, c.wrong[i])
-		var then := await Otherwise.wrong(self, c)
-		if then == "told": break
-		if then == "back":
-			g.hush()
-			g.loose()
-			return
+	var got := await Proof.solve(self, c) # who it was, and how he knows
+	if not got.done: return
+	var first: bool = got.first
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.stage.lean_in(4.0)
@@ -853,7 +829,7 @@ func _case(k: String) -> void:
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
 	G.looked.erase("either_" + k)
-	await Standing.close(self, c, first)
+	await Standing.close(self, c, first, got.proof)
 	await Np.think(self)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
@@ -877,6 +853,9 @@ func _case_talk(lines: Array, big := false) -> void:
 		if l[0] == null and (l[1] as String).begins_with("at:"):
 			from = await _look_in(l[1].substr(3), from)
 			continue
+		if Blocking.is_one(l):
+			await Blocking.run(self, l)
+			continue
 		if l[0] == null:
 			g.hush()
 			Sound.play(l[1])
@@ -886,10 +865,11 @@ func _case_talk(lines: Array, big := false) -> void:
 		if p:
 			if p.pose == "asleep":
 				p.pose = "stand"
-			g.face(p, g.norb)
+			if not Blocking.working(p): g.face(p, g.norb)
 			g.face(g.norb, p)
 		if big and is_same(l, lines.back()): g.stage.lean_in(3.5)
 		await say(l[0], l[1])
+	Blocking.rest(g)
 	g.hush()
 	g.loose()
 
@@ -1289,10 +1269,9 @@ func caught() -> void:
 	tally_now()
 	if now.has("caught"): tally += 1 # out in town, somebody else sees to it
 	Badges.seen()
-	Clean.caught()
 	g.stage.shake = 0.3
 	if now.has("caught"):
-		await now.caught.call()
+		if not await Nabbed.by(self): await now.caught.call()
 	elif not await Extras.caught(self):
 		await g.wait(0.4)
 		await g.go(G.place, now.get("spot", "cell"))
@@ -2569,10 +2548,13 @@ func _locker(n: int) -> void:
 func _march(spot: String, lines: Array) -> void:
 	var n := int(G.looked.get("caught", 0))
 	G.looked["caught"] = n + 1
+	if spot != "cell": lines = lines.slice(1) # the first of them says where he's going, and it isn't so far any more
 	await say("Guard", (lines.map(func(l: Array) -> String: return l[1]) + (MARCHED if G.place == "ship" else []))[n % (lines.size() + (MARCHED.size() if G.place == "ship" else 0))])
 	g.hush()
-	await g.go(G.place, spot, 180.0)
-	g.ui.fade(0.0, 0.4)
+	if spot == "cell":
+		await g.go(G.place, spot, 180.0)
+		g.ui.fade(0.0, 0.4)
+	else: await Nabbed.back(self, spot)
 
 
 # ================================================================ THREE
@@ -2893,8 +2875,7 @@ func _four() -> Array:
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
 			await say("Norb", ["I'm... taking the trash for a walk.", "I'm not Norbert. I'm a SHRUB, ma'am.", "I'm inspecting the sidewalk. It's... all here."][(int(G.looked.mom_saw) - 1) % 3])
 			g.hush()
-			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
-			g.ui.fade(0.0, 0.5),
+			await Nabbed.back(self, g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2)),
 		},
 
 	{"id": "bowl", "place": "pudding", "back": "lanes", "goal": "Look around Pudding Lanes", "sub": "Mom came in here, with a hot dish. So where is she?", "at": func() -> String: return "trophies" if "trophy" not in G.clues else "@Regular Steve", "need": ["bowled"], "mom_away": true, "clues": ["trophy", "steve"], "wears": {"shoes": "bowling"}, "gives": ["shoes"],

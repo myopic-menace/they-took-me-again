@@ -40,6 +40,8 @@ What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's 
 
 A new find in `loot.gd` has to be good for something: food, a part in `Workshop.GADGETS`, or one of `WsOrders.SORTS`. If it's only to keep, give it a line in `Uses.FIDDLE`. A new thing in `G.ITEMS` needs one in `Uses.STORY`, saying what it's for in plain words. Something that's "in the coat" but kept in a box of your own goes in `Uses.carried()`, or he can't see it. The robot (`--extra=uses`) fails otherwise.
 
+Anything he can eat or drink goes through `bites.gd`: `Bites.row(name, dollars)` is its line on a menu, `Bites.have()` ends the question with what he's got, and `Bites.give(g, dollars)` is him eating it, so a dollar buys the same Fizz everywhere. A counter with only a joke in it can be a row in `Bites.SPOTS`.
+
 Nobody should only say "...". What people say once they've run out is in `smalltalk_town.gd`, and what people on a mission say when it's not about the mission is in `smalltalk_away.gd` (how to write it: `smalltalk.gd`). `tests/mute.tscn -- --part=0` (to 3) talks to everybody at every step and prints who's got nothing.
 
 How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.
@@ -95,3 +97,26 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
   the thing itself a glow of 0.02 or more, which snow doesn't settle on. `Seasons.white(place)` says whether there's any about.
   Paint roads with pattern 7 whichever way they go: the ground works out which way the tire tracks run.
 - Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
+
+## Showing how he knows
+
+From the third case on, Norb names somebody and is then asked which of his clues proves it (`game/extras/proof.gd`). The choices are the
+lines from `Clues.line`, only for stops he's finished, so a line must be true to what its stop showed him.
+
+- The clue that proves a case is the one `Clues.tell` gives. If others are as good, the case says so: `"proves": [1, 3]`, by stop, from 0.
+- A stop's `"no": "line"` is what he's told when he shows that clue and it doesn't prove it. Say what the clue does show, not only "no".
+- It costs a little credibility to be wrong, never on Gentle, never in the main story, and never enough to lose a rank.
+- `static func naming(s: Story, id: String) -> Array` in any extras file adds choices to both questions: rows of `[words, callable]`.
+  `Proof.rule_out(id)` crosses out one wrong clue, and `Proof.spare(id)` says whether there's one left to cross out.
+
+## Getting caught
+
+`game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.
+
+- A new step with guards needs a row in `Nabbed.EXCUSES`: one for each time he can talk his way out, with what he's asked and three things
+  to say, the one that works first. Which one works must be something he can tell from who's asking. Two rows is enough.
+- Its `"caught"` says a line and then does `await Nabbed.back(s, "spot")`: back to the last place nobody could see him, or to the spot if
+  there isn't one. Don't use `g.go` for that, because it starts the place over.
+- `Nabbed.sharp()` is how hard they're looking (0 to 2, always 0 on Gentle), and `Nabbed.held(id)` whether they've got a thing of his.
+- `static func takeable() -> Array`, `hold(id, on)` and `name_of(id)` in an extras file are things that could be held on to. He always gets
+  them back when that part's over. Never offer anything that part needs.

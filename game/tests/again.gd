@@ -34,6 +34,10 @@ func _ready() -> void:
 					m.free()
 		Game.leave()
 		return
+	if "--proof" in OS.get_cmdline_user_args():
+		await _proof()
+		Game.leave()
+		return
 	if "--closing" in OS.get_cmdline_user_args():
 		await _closing()
 		Game.leave()
@@ -208,6 +212,49 @@ func _track() -> void:
 	await _moods()
 
 
+## The longest lists of clues to pick from, in both sizes of words, and what he can say to a guard.
+func _proof() -> void:
+	Controls.pad = true
+	G.wipe()
+	g.story.jump("sneak2")
+	g.begin()
+	for i in 100: # through whatever's said first
+		await get_tree().create_timer(0.2).timeout
+		if not g.guards.is_empty() and g.busy == 0: break
+		if g.ui.talk.visible: g.ui.advanced.emit()
+	g.norb.position = g.place.nearest_free(g.guards[0].p.position + g.guards[0].p.facing() * 2.0)
+	g.story.caught()
+	for i in 60:
+		await get_tree().create_timer(0.2).timeout
+		if g.ui._asking: break
+		if g.ui.talk.visible: g.ui.advanced.emit()
+	await _snap("pr_caught", 0.6)
+	g.ui._pick(0)
+	await get_tree().create_timer(1.0).timeout
+	g.ui.hush()
+	G.wipe()
+	g.story.jump("after")
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	var words := func(id: String) -> int: return Proof.can_show(Cases.find(id)).reduce(func(n: int, i: int) -> int: return n + Clues.line(id, i).length(), 0)
+	var l := Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("q")).map(func(c: Dictionary) -> String: return str(c.id))
+	for id: String in l: G.cases[id] = Cases.find(id).stops.size()
+	l.sort_custom(func(a: String, b: String) -> bool: return words.call(a) > words.call(b))
+	for big in [false, true]:
+		Settings.large = big
+		Kit.grow_text(big)
+		for id: String in [l[0], l[1], "tenders"]:
+			var c := Cases.find(id)
+			g.ui.say(str(c.at).trim_prefix("@"), "You're SURE? Then show me what makes you sure.")
+			g.ui.note(Clues.got(id), Proof.proves(c)[0])
+			g.ui.ask(Proof.can_show(c).map(func(i: int) -> String: return Clues.line(id, i)) + ["What's wrong with this picture?", Proof.LATER])
+			await _snap("pr_%s_%s" % [id, "big" if big else "small"], 0.8)
+			g.ui._pick(0)
+			g.ui.hush()
+	Settings.large = false
+	Kit.grow_text(false)
+
+
 ## What closing a case looks like: the card, the ranks, the pile on the cabinet and the hat.
 func _closing() -> void:
 	Controls.pad = true
@@ -232,7 +279,7 @@ func _closing() -> void:
 	await _snap("cl_close", 2.0)
 	var long_: Array = Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("q"))
 	long_.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (str(a.truth) + str(a.end)).length() > (str(b.truth) + str(b.end)).length())
-	await _page(Standing.Card.new({"c": Cases.find("pie"), "first": true, "points": 2, "was": 212, "cred": 9, "level": 2, "keep": false, "paper": true, "rank": 0, "loose": "LOOSE END"}), "cl_card", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	await _page(Standing.Card.new({"c": Cases.find("pie"), "first": true, "points": 2, "was": 212, "cred": 9, "level": 2, "keep": false, "paper": true, "rank": 0, "loose": "LOOSE END", "cash": 6, "why": true}), "cl_card", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 	await _page(Standing.Card.new({"c": long_[0], "first": false, "points": 2, "was": 295, "cred": 7, "level": 0, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_long", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 	for large in [false, true]:
 		Settings.large = large
@@ -240,7 +287,7 @@ func _closing() -> void:
 		var f := Cases.Files.new()
 		f.sides = ["Medals", "The dossier"]
 		await _page(f, "cl_files%s" % ("_large" if large else ""), func() -> void: f.at_ = 3)
-	await _page(Standing.Card.new({"c": long_[0], "first": true, "points": 3, "was": 295, "cred": 7, "level": 3, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_large", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	await _page(Standing.Card.new({"c": long_[0], "first": true, "points": 3, "was": 295, "cred": 7, "level": 3, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD", "cash": 18, "why": true}), "cl_card_large", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 
 
 ## The squares in the corner, new and read, and their page.

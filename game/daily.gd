@@ -168,6 +168,8 @@ static func deal(day: String, places: Array) -> Dictionary:
 		if kinds.any(func(k: int) -> bool: return _left(l, c, kinds.filter(func(j: int) -> bool: return j != k)) < 2): continue # every clue has to matter
 		var spots := [["pudding", p[3]]]
 		var could := SPOTS.filter(func(q: Array) -> bool: return q[0] in places and q[1] != p[3] and (q.size() < 3 or G.chapter >= q[2]))
+		var across := could.filter(func(q: Array) -> bool: return q.size() > 2)
+		if not across.is_empty() and rng.randi() % 2 == 0: could = across # half the days it's across town, or they'd nearly all be on his own streets
 		spots.append(could[rng.randi() % could.size()])
 		spots.append(["pudding", "@" + FOLK[rng.randi() % FOLK.size()]])
 		var says := []
@@ -407,8 +409,8 @@ class Page extends Mini:
 		var ink := Color("2a2420")
 		var red := Color("a83028")
 		var r := Rect2(area.position + Vector2(24, 58), Vector2(832, 156))
-		draw_rect(Rect2(r.position + Vector2(5, 5), r.size), Color(0, 0, 0, 0.4))
-		draw_rect(r, Color("efe8d2"))
+		Filing.sheet(self, r, Filing.PAPER.darkened(0.07), 0.006) # tomorrow, underneath
+		Filing.sheet(self, r)
 		draw_rect(Rect2(r.position, Vector2(118, r.size.y)), red)
 		var d: PackedStringArray = str(G.daily.day).split("-")
 		middle(r.position + Vector2(59, 40), ["JAN", "FEB", "MAR", "APR", "MAY", "JUNE", "JULY", "AUG", "SEPT", "OCT", "NOV", "DEC"][clampi(int(d[1]) - 1, 0, 11)], 28, Color("f4efdc"), Kit.bold)
