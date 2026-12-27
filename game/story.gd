@@ -396,9 +396,8 @@ func _use(id: String) -> void:
 	if G.special != "" and not on.has(id) and id in Noel.SHUT:
 		g.bark(Noel.SHUT[id])
 		return
-	if now.get("id", "") == "photos" and id not in G.photos and (id in ["duckpond", "stevebox"] or id.begins_with("gnome") and "gnome0" not in G.photos) and not G.looked.has("for_camera"):
-		G.looked["for_camera"] = true
-		g.bark("That's one for the camera. %s, and hold still." % Controls.called("photo", 1 if Controls.pad else 0))
+	if g._aimed_at(id): # it's one for the camera, whichever button he goes for
+		await g.photo()
 		return
 	var c := case_at(id)
 	# somebody the story has words for, but the case he is following needs more. What he picked comes first, also when it's
@@ -1206,7 +1205,8 @@ func case_wait(k: String) -> String:
 ## What to do next about a case, in his words.
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
-	return why if why != "" else Cases.next(k).get("hint", "")
+	var n := Cases.next(k)
+	return why if why != "" else str(n.get("hint", "")) + (Controls.words(" Needs the camera: {photo}, close up.") if n.has("snap") else "")
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.
@@ -2139,8 +2139,8 @@ func _odd_left() -> String:
 	var l := []
 	for q: Array in [["duckpond", "the duck pond"], ["stevebox", "Regular Steve's mailbox"], ["gnome0", "the gnomes"]]:
 		if q[0] not in G.photos: l.append(q[1])
-	if l.is_empty(): return "Get close and press {photo}."
-	return "Get close and press {photo}. Try %s." % (l[0] if l.size() == 1 else "%s and %s" % [", ".join(PackedStringArray(l.slice(0, -1))), l[-1]]) + (" They're all on the way home." if l.size() == 3 else "")
+	if l.is_empty(): return "Needs the camera: get close and press {photo}."
+	return "Needs the camera: get close and press {photo}. Try %s." % (l[0] if l.size() == 1 else "%s and %s" % [", ".join(PackedStringArray(l.slice(0, -1))), l[-1]]) + (" They're all on the way home." if l.size() == 3 else "")
 
 
 ## The first one's no good. The second one's his own fault. The third one's perfect, and nobody'd ever believe that.
@@ -2323,7 +2323,8 @@ func _two() -> Array:
 			if G.photos.size() >= 3: G.flags["shot3"] = true
 			elif not G.looked.has("left_behind"):
 				G.looked["left_behind"] = true
-				await g.talk([["Norb", "One camera. No spaceship. ...But they've been all over this town. There's bound to be something they've left."]]),
+				await g.talk([["Norb", "One camera. No spaceship. ...But they've been all over this town. There's bound to be something they've left."]])
+				g.ui.toast("This one needs the camera", "Whatever's worth a picture has a little camera over it.", UI.AMBER),
 		"after": func() -> void: if g.place.folk.has(MOM_OUT): g.place.drop(MOM_OUT),
 		"on": {"@" + MOM_OUT: _mom_met, "@Regular Steve": func() -> void:
 			if "steve" in G.clues:
