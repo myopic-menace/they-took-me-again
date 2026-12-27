@@ -17,7 +17,7 @@ const MACHINES := {
 }
 const WHERE := {"basement": "Running low. There's a can in my mini fridge. There's ALWAYS a can in my mini fridge.", "home": "Running low. There's a can in my mini fridge, downstairs. If I can get to the stairs.",
 	"pudding": "I'm nearly out of fizz. There's my fridge, there's the machine outside Circuit Barn, and Dot sells snacks at the Gulp 'n' Go."}
-const AWAY := "I'm nearly out of fizz. If I stop for a minute it comes back a bit. Or there's vending machines. THEY get thirsty too."
+const AWAY := "I'm nearly out of fizz. If I stand still a while it comes back a bit. Or there's vending machines. THEY get thirsty too."
 ## He's said where the cans are, twice. After that it's only a grumble.
 const LOW := ["Fizz. I need fizz.", "The tank's nearly empty. I can hear it echo."]
 const FACTS := ["A human being is sixty percent water. I'm sixty percent fizz. I've had it looked at.", "The bubbles in soda were an accident. Somebody hung water over a beer vat, in 1767. And then he DRANK it. My people."]
@@ -38,10 +38,9 @@ static func use(s: Story, id: String) -> bool:
 	return true
 
 
-## He gets his breath back, standing about. Never all of it. That's what cans are for.
+## A bit of it comes back while he stands still (needs.gd). Never all of it. That's what cans are for.
 static func tick(g: Game, dt: float) -> void:
 	if G.special != "" or G.hero != "Norb" or g.norb == null: return
-	if g.norb.speed < 3.2 and G.fizz < 0.35: G.fizz = minf(0.35, G.fizz + dt * 0.012)
 	if G.fizz < 0.2 and not g.robot and G.seconds >= float(box().get("next", 0.0)) and int(box().get("said", 0)) < 4 and g.guards.is_empty():
 		var n: int = int(box().get("said", 0))
 		box()["said"] = n + 1
@@ -53,7 +52,4 @@ static func robot(g: Game) -> void:
 	for id: String in MACHINES:
 		G.fizz = 0.1
 		if verb(id) == "" or not use(g.story, id) or G.fizz < 1.0 or use(g.story, id): push_error("ROBOT FAILED thirst: %s" % id)
-	G.fizz = 0.0
-	for i in 300: tick(g, 0.1)
-	if g.norb.speed < 3.2 and absf(G.fizz - 0.35) > 0.01: push_error("ROBOT FAILED thirst: he never gets his breath back, %.2f" % G.fizz)
 	G.fizz = 1.0

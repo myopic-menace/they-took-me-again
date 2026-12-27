@@ -154,6 +154,7 @@ static func carried() -> Array:
 	if not TownDays.letter().is_empty(): l.append("mail:letter")
 	for k: String in Gear.ORDER: if Gear.has(k): l.append("gear:" + k)
 	for k: String in Stock.RARE: if Stock.has(k): l.append("rare:" + k)
+	for k: String in Chill.KIT: if Chill.has(k): l.append("chill:" + k)
 	return l
 
 
@@ -170,6 +171,7 @@ static func thing(id: String) -> Dictionary:
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
 		"gear": return {"name": Gear.ALL[k][0], "words": Gear.ALL[k][7], "say": Gear.ALL[k][5] + ("" if Gear.worn(k) else " It's staying home for now."), "to": []}
 		"rare": return {"name": Stock.RARE[k][0], "words": Stock.RARE[k][7], "say": Stock.DOES[Stock.RARE[k][2]] + ". There's only the one.", "to": []}
+		"chill": return {"name": Chill.KIT[k][0], "words": Chill.KIT[k][5], "say": Chill.KIT[k][3], "to": []}
 		"mail":
 			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't mine. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
 		"hum":

@@ -1,6 +1,6 @@
 class_name Wind
 ## His breath. He's a big man in sandals: he can run for a bit, and then he has to stop being chased by nobody.
-## Running uses it up, walking gets it back, standing still gets it back twice as fast. Walking's never any slower.
+## Running uses it up, walking gets it back, standing still gets it back twice as fast. Walking's never any slower for it (what does slow him is in extras/needs.gd).
 ## When there's something after him, or a clock on it, he doesn't notice he's tired (see `scared`), so nothing's lost for want of it.
 ## It isn't saved, and nothing but running reads it. The bar's in ui.gd (`breath`), and how he stands is in person.gd (`puffed`).
 
@@ -65,5 +65,5 @@ static func tick(g: Game, dt: float, running: bool) -> void:
 	else:
 		left = minf(1.0, left + dt / back() * (0.5 if g.norb.speed > 0.1 else 1.0))
 		if left >= SPENT: spent = false
-	g.norb.puffed = spent and G.hero == "Norb"
+	g.norb.puffed = (spent or Needs.dry and not Needs.spared(g)) and G.hero == "Norb"
 	g.ui.show_breath(left, spent, g.busy == 0 and not scared(g))

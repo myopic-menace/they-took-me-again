@@ -80,6 +80,7 @@ static func have() -> String: return " (Fizz %d%%. He's got $%d.)" % [roundi(G.f
 static func give(g: Game, cost: int) -> void:
 	G.fizz = minf(1.0, G.fizz + fizz(cost))
 	G.nerve = 1.0
+	if cost >= 3: Needs.ate(4.0) # a plate, and not a packet
 	Traits.learn("snack", 3.0 + cost)
 	if cost > 0: g.ui.toast("Fizz %d%%" % roundi(G.fizz * 100.0), "He's got $%d left." % Purse.cash(), Color("6fbf5f"))
 

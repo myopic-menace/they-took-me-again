@@ -29,6 +29,7 @@ var _held := {} # and the other way about: a node's id -> the tiles it's in
 var things := {} # id -> Dictionary(node, at, name, reach, look)
 var fresh: Array[String] = [] # which of them have only just been put there. Game looks at them and empties it
 var folk := {} # name -> Person
+var seats: Array = [] # benches and booths, for when he's tired (needs.gd)
 var spots := {} # name -> Vector3
 var doors: Array[Dictionary] = []
 var pens: Array[Dictionary] = [] # somewhere shut up with nobody meant to be in it: {"in": Rect2, "out": where they're put down instead, "shut": bool}
@@ -181,6 +182,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 	_still.add_child(n)
 	if kind in ["tree", "pine"]: _trees.append(n)
 	if Earshot.KINDS.has(kind): hums.append(n)
+	if kind in Needs.SEATS: seats.append(n)
 	var s: Vector3 = n.get_meta("size")
 	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "eaves", "wreath", "hp_sign", "hp_board", "hp_poster", "jd_plaque", "jd_eagle", "jd_scratch", "up_oodle", "up_marquee"]:
 		n.set_meta("wall", true)

@@ -182,6 +182,10 @@ func _build(id: String) -> bool:
 		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
 		Stock.thing(m, id.trim_prefix("rare:"))
 		return true
+	if id.begins_with("chill:"):
+		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
+		Chill.thing(m, id.trim_prefix("chill:"))
+		return true
 	if id.begins_with("gear:"):
 		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
 		Gear.thing(m, id.trim_prefix("gear:"))
