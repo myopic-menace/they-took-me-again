@@ -36,6 +36,7 @@ const THINGS := {
 	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it is."],
 	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever wrote. He knew it was cold."],
 	"sd_noon": ["A Garden Spoon", "I've still got the note Miss Mott sent home. \"He was very good. He leaned.\"", "You KNEW? You've known since 1992?"],
+	"sd_mine": ["A Lump Of Coal", "I tried to light it. It's the sports section.", "It's the finest fake coal I've ever seen. They used GLUE."],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
@@ -245,6 +246,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_sample": m.box(Vector3(0, 0.1, 0), Vector3(0.13, 0.2, 0.01), paper).box(Vector3(0, 0.03, 0.02), Vector3(0.15, 0.1, 0.01), Color("a8c0d8"))
 		"sd_inch": m.box(Vector3(0, 0.2, 0), Vector3(0.045, 0.4, 0.015), Color("e0b868")).box(Vector3(0.008, 0.1, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.2, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.3, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018"))
 		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
+		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

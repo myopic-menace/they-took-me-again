@@ -266,6 +266,18 @@ The old noon line's nine minutes early. A little boy stood in for the pointer in
 shiny up there. It was the sun, and the boy was Norb. The school rings its lunch in by the dial and out by the clock, so everybody's had nine extra minutes since.
 He picks: the new pointer goes on straight, or leaning. Either way it's a little tin Norb, traced from his shadow, for good (`hand` on pk_sundial).
 
+## Nothing Down There (sd_mine.gd)
+Needs: the miner's lamp ($28), and a crank he has to find. Hazel Grady's husband Wendell worked three years in a coal mine by the old pudding works,
+and there's no coal in Pudding Falls. He's left her a note: lunchbox, locker 14. City Hall says there's no mine. Down there: a painted wall of
+coal, coal made of newspaper, forty washed mugs, a ledger that's all "COAL: NONE. WAGES: FORTY. CHARGE IT TO ROADS", a tin of soot to put on before going
+home, and a timetable of noises. The lockers are behind a gate with no crank. The tool board says Grady had it last, and he was on rocks: it's under all forty.
+
+When the works shut in 1971, the mayor made up a mine so that forty families would still have a Friday, and swore them all to say nothing, because half
+of them would've quit if anybody had called it charity. Hazel knew there was no coal, because his shirts were clean. She thought he'd lost his job
+and sat in the park all day, and for forty four years she never said, so as not to embarrass him. He really was at work. She used to hear the mine
+from her kitchen, and a whistle at ten to twelve. Norb goes back down and does all the noises (`Noises`). The whistle's in Wendell's own writing on
+the sheet: "SO SHE KNOWS WHEN." The lunchbox still has the egg salad he said he ate.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

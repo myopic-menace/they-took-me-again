@@ -17,7 +17,7 @@ const HOUSES := {
 	"mall": "airhall", "wpud": "airoffice", "mess": "airhall", "cabin": "airbarn", "under": "aircave", "eat": "airfair", "butter": "aircold", "spook": "airbarn", "school": "airhall", "plant": "airworks",
 	"noir": "airbooks", "terminal": "airhall", "tavern": "airfood", "dungeon": "aircave", "museum": "airhall", "dmv": "airoffice", "show": "airhome", "court": "airhall", "bunker": "airoffice", "con": "airhall", "hall": "airhall",
 	"alley": "airlanes", "cx": "airbooks", "rink": "airhall", "stacks": "airbooks", "bod": "airhall", "shop": "aircold", "ex": "airbooks", "tr": "airbooks", "stor": "airhall", "cave": "aircave", "meet": "airoffice",
-	"lk": "airbooks", "mn": "airshop", "ca": "airbooks", "tt_room": "airhome", "sp": "airboiler", "base": "airboiler", "zbase": "airship", "makeup": "airroom", "props": "airshop", "edit": "airroom", "rex": "airhome",
+	"lk": "airbooks", "mn": "airshop", "ca": "airbooks", "tt_room": "airhome", "sp": "airboiler", "mi": "aircave", "base": "airboiler", "zbase": "airship", "makeup": "airroom", "props": "airshop", "edit": "airroom", "rex": "airhome",
 	"pet": "airhome", "cop": "airhome", "qui": "airbooks", "sev": "airhome", "led": "airhome", "jog": "airhome", "kid": "airhome",
 }
 ## Rooms that aren't like the rest of the building.
@@ -51,7 +51,7 @@ const GAMES := {
 	"airworks": "kitchen.Line plant.Belt plant.Mix under.Train",
 	"airhall": "concon_games.Aisle concon_games.Comment concon_games.Line concon_games.Quiz concon_games.Runway hair.Scan hair.Strut live.Filibuster school.Dodge",
 	# he has to listen, or keep time, and there's nothing else on
-	"": "fairgames.Ride handson.Rig heist.Safe hm_minis.Dial hs_in1.Scale hum.Dial mini.Radio murder_games.Pulse noir.Bass noir.Song nw_phone.Tone onair.Dial onair.Hunt school.Combo sd_echo.Late sd_echo.Shift sd_knock.Answer sh_music.Tune spoon_games.Whose spy_games.Listen",
+	"": "fairgames.Ride handson.Rig heist.Safe hm_minis.Dial hs_in1.Scale hum.Dial mini.Radio murder_games.Pulse noir.Bass noir.Song nw_phone.Tone sd_mine.Noises onair.Dial onair.Hunt school.Combo sd_echo.Late sd_echo.Shift sd_knock.Answer sh_music.Tune spoon_games.Whose spy_games.Listen",
 }
 
 static var _parts := {} # what's been worked out about town so far: a patch of it -> "town", "woods" or ""
