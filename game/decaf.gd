@@ -937,7 +937,7 @@ class Night extends RefCounted:
 				if full == 0: Sound.play("honk", -4.0, 0.7)
 			return
 		truck.position.x += dt * (7.0 if bus else 9.0)
-		if fmod(truck.position.x, 14.0) < dt * 9.0: Sound.play("honk", -4.0 - truck.position.distance_to(me) * 0.3, 0.5)
+		if fmod(truck.position.x, 14.0) < dt * 9.0: Sound.from(truck.position, "honk", -4.0 - truck.position.distance_to(me) * 0.3, 0.5)
 		if not bus:
 			for q in list:
 				if q.state != "up" and q.p.position.distance_to(truck.position) < 5.0:
@@ -1144,7 +1144,7 @@ class Night extends RefCounted:
 		if q.moan <= 0.0 and q.state in ["roam", "hunt", "bang"]:
 			q.moan = randf_range(5.0, 13.0)
 			if far < 13.0:
-				Sound.play("groan", -8.0 - far * 1.1, randf_range(0.75, 1.3))
+				Sound.from(p.position, "groan", -8.0 - far * 1.1, randf_range(0.75, 1.3))
 				if p.visible and long == 0.0 and DREAMS.has(p.who): _dream(p)
 				elif randf() < 0.5 and p.visible: g.bark(Fresh.of(MOAN), p)
 		match q.state:

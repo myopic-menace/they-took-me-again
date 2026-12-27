@@ -381,7 +381,7 @@ static func _drive(g: Game, c: Dictionary, dt: float, folk: Array) -> bool:
 		c.honk -= dt
 		if c.honk <= 0.0 and g.busy == 0:
 			c.honk = randf_range(5.0, 9.0)
-			if not g.robot: Sound.play("beepbeep", -10.0, 1.0 if c.kind == "car" else 0.8)
+			if not g.robot: Sound.from(n.position, "beepbeep", -10.0, 1.0 if c.kind == "car" else 0.8)
 			if _said < G.seconds and randf() < 0.35 and g.norb.talking <= 0.0:
 				_said = G.seconds + 240.0
 				g.bark(Fresh.of(SHY))

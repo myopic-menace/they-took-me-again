@@ -159,8 +159,9 @@ static func _noise(g: Game, dt: float, going: bool) -> void:
 		if far < 40.0 and not g.robot:
 			Sound.aside(1.2 - far / 40.0)
 			var i: int = _on.step % 8
-			if i % 2 == 0: Sound.play("bassnote", -9.0 - far * 0.4, [1.0, 0.75, 1.0, 0.84][i / 2])
-			Sound.play("thump", (-13.0 if i % 2 == 0 else -19.0) - far * 0.4, 1.3)
+			var at := Vector3(_on.x + 5.0, 0, _on.z)
+			if i % 2 == 0: Sound.from(at, "bassnote", -9.0 - far * 0.4, [1.0, 0.75, 1.0, 0.84][i / 2])
+			Sound.from(at, "thump", (-13.0 if i % 2 == 0 else -19.0) - far * 0.4, 1.3)
 	if g.busy > 0: return
 	if not _on.said and far < 18.0 and g.norb.talking <= 0.0:
 		_on.said = true

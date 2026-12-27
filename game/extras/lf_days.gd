@@ -155,7 +155,7 @@ static func _tip(n: Node3D, at: Vector3) -> void:
 	w.tween_property(n, "position", at + Vector3(0, 1.7, 1.1), 0.9).set_trans(Tween.TRANS_SINE)
 	w.parallel().tween_property(n, "rotation:x", 2.1, 0.9).set_trans(Tween.TRANS_SINE)
 	w.tween_callback(func() -> void:
-		if Game.me and not Game.me.robot and at.distance_to(Game.me.norb.position) < 24.0: Sound.play("slam", -14.0))
+		if Game.me and not Game.me.robot and at.distance_to(Game.me.norb.position) < 24.0: Sound.from(at, "slam", -14.0))
 	w.tween_interval(0.5)
 	w.tween_property(n, "position", at, 0.8).set_trans(Tween.TRANS_SINE)
 	w.parallel().tween_property(n, "rotation:x", 0.0, 0.8).set_trans(Tween.TRANS_SINE)

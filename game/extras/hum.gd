@@ -244,7 +244,7 @@ static func tick(g: Game, dt: float) -> void:
 	_wait = 1.0
 	if far > 45.0: return
 	_wait = lerpf(0.16, 1.1, far / 45.0)
-	Sound.play("tick", -7.0 - far * 0.2, 1.5 - far * 0.012)
+	Sound.from(spot(g.place), "tick", -7.0 - far * 0.2, 1.5 - far * 0.012)
 
 
 # ---------------------------------------------------------------- on his map
