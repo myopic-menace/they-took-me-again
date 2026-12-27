@@ -251,6 +251,7 @@ static var _home := 0.0
 static func tick(g: Game, dt: float) -> void:
 	if g.robot and g.place.key == "pudding" and SPOTS.any(func(q: Array) -> bool: return spot(q[2]) != Vector3.INF and not g.place.folk.has(q[2])): g.life._change_over() # a robot doesn't walk up the street first
 	if g.robot and g.busy == 0 and g.place.key == "pudding" and G.follow == "cl_street" and on("cl_street") and not CvTown.open("hall"): g.set_hour(10.0, true) # he'd wait on the step
+	if g.place.key == "of_office": g.place.things.of_desk.reach = 0.0 if g.norb.pose == "sit" else 1.6 # sat down, the button's for whoever comes in
 	_scenes(g, dt)
 	if not now.is_empty():
 		_go(g, dt)
