@@ -61,6 +61,10 @@ const THINGS := {
 	"sd_hole": ["A Small Cone", "He came home clean, from down a hole. I've never been so proud.", "I was SUPERVISING."],
 	"sd_guest": ["A Place Card", "It says Mr. Pembroke. He tells me they've met.", "He's been called away."],
 	"sd_ward": ["A Hospital Spoon", "He had something the matter with his knee, till I told him we had pudding here.", "It's cleared up. Mostly."],
+	"sd_shovel": ["A Pie Box, Flat", "It was in his coat, and it was soaking wet. He says it's part of a wall.", "It's load bearing."],
+	"sd_likeness": ["A Carrot", "I went to put it in the stew, and he said it was somebody's nose.", "It's EVIDENCE of a nose."],
+	"sd_nine14": ["A Fuse", "He told the power company it was my popcorn. I've had a very nice letter.", "I told them it WASN'T your popcorn."],
+	"sd_cord": ["A Night Light Bulb", "This is the spare one. Snails go through them.", "It was an emergency."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
@@ -282,6 +286,10 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_ward": m.bar(Vector3(-0.07, 0.012, 0), Vector3(0.04, 0.012, 0), 0.009, Color("d0d4dc"), 0, 0.2).ball(Vector3(0.065, 0.014, 0), Vector3(0.034, 0.01, 0.024), Color("d0d4dc"), 0, 0.2)
 		"sd_rungs": m.bar(Vector3(-0.13, 0.03, 0), Vector3(0.13, 0.03, 0), 0.026, Color("f0b428")).box(Vector3(-0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50")).box(Vector3(0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50"))
 		"sd_fork": for k in 14: m.bar(Vector3(sin(k * 1.1) * 0.05, 0.02 + k * 0.011, cos(k * 1.1) * 0.05), Vector3(sin(k * 1.1 + 1.1) * 0.05, 0.031 + k * 0.011, cos(k * 1.1 + 1.1) * 0.05), 0.012, Color("9a9ca4"))
+		"sd_shovel": m.box(Vector3(0, 0.12, 0), Vector3(0.24, 0.24, 0.012), Color("f0ece0")).box(Vector3(0, 0.12, 0.009), Vector3(0.13, 0.13, 0.006), Color("c8483a"))
+		"sd_likeness": m.at(Vector3(-0.09, 0.03, 0), Vector3(0, 0, -86)).cyl(Vector3.ZERO, 0.035, 0.004, 0.2, Color("f08a2a"), 0, 0, 10).at().bar(Vector3(-0.09, 0.03, 0), Vector3(-0.14, 0.07, 0), 0.008, Color("5a9a4a"))
+		"sd_nine14": m.cyl(Vector3(0, 0, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10).cyl(Vector3(0, 0.05, 0), 0.028, 0.028, 0.07, Color("d8f0f0"), 0, 0.15, 10).cyl(Vector3(0, 0.12, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10)
+		"sd_cord": m.cyl(Vector3.ZERO, 0.02, 0.02, 0.05, Color("b8bcc0"), 0, 0, 8).ball(Vector3(0, 0.1, 0), Vector3(0.045, 0.06, 0.045), Color("ffe9a8"), 0, 0.7, 6, 10)
 		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
 		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_draw": m.box(Vector3(0, 0.05, 0), Vector3(0.2, 0.1, 0.012), Color("f0c84a")).say(Vector3(0, 0.05, 0.008), Vector3.ZERO, "212", 0.07, Color("8a2a24"))

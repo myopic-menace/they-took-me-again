@@ -69,6 +69,10 @@ const ECHO := {
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
 	"sd_tour": {"Man With A Ladder": "I had a whole tour look up at me. The fella told them I was part of the gutter.", "Paperboy": "I sold TWELVE papers to one tour! They wanted the old ones!"},
+	"sd_shovel": {"Some Kid": "I had a dollar offered to me. I said no. I still think about it.", "Man With A Ladder": "They did my walk for free. I've checked it twice for a catch."},
+	"sd_likeness": {"Lady With A Leash": "Duchess won't walk past the snow Sheriff, dear. She thinks she's done something.", "Paperboy": "Snowman takes statement! Sheriff says it's INADMISSIBLE!"},
+	"sd_nine14": {"One Peterson": "I was making a sandwich at 9:14. I had no idea HE was.", "The Other Peterson": "I'd only gotten up for a sandwich.", "Jogging Man": "I run during the commercials! That was ALL of us?"},
+	"sd_cord": {"Lady With A Leash": "We had Duchess's blanket on that cord, dear. She's never slept so well.", "Man With A Ladder": "One of those nineteen cords is mine. I'm not asking for it back."},
 	"sd_mine": {"Paperboy": "There's a mine in Pudding Falls, and there ISN'T! Page one!", "Man With A Ladder": "My dad was down that mine. Three years. He said the hours were good, and the rocks were always the same."},
 	"sd_draw": {"Man With A Ladder": "I finally got to look at the roof of Bea's car. It's a different color.", "Paperboy": "Raffle DRAWN! Forty seven years late! Man wins a canoe, gives it BACK!"},
 	"sd_eyes": {"Jogging Man": "They've got a camera on the lunch line now! I was in it TWICE!", "Paperboy": "Nobody breaks into water works! That's what it SAYS! Nobody did it!"},
@@ -139,6 +143,10 @@ const WORD := {
 	"sd_hole": "They're digging outside the laundromat again. Pickle Street. Poor Irma's got no water till nine.",
 	"sd_guest": "Wanda's been staring at a pie since breakfast. Somebody sent it back.",
 	"sd_ward": "They've run out of beds at the hospital. Nurse Ginny can't work out what anybody's got.",
+	"sd_shovel": "Three kids are shoveling Maple Street, and they won't take any money. It's not natural.",
+	"sd_likeness": "There's a snowman outside the Sheriff's. I told it about my neighbor. It was very patient.",
+	"sd_nine14": "There's a truck from the power company on Maple Street, by Spoon Lane. There's a man next to it. He looks lost.",
+	"sd_cord": "Somebody's got a LAMP on, over on Biscuit Street. The Sheriff's had forty calls.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -191,6 +199,9 @@ const PASSING := {
 	"sd_hole": ["sd_ho_hole", "Somebody's been digging here. It doesn't look like the first time."],
 	"sd_guest": ["@Wanda", "She's got a whole pie there, and she's GLARING at it."],
 	"sd_ward": ["@Nurse Ginny", "She's looking at three charts at once. She's turned one upside down."],
+	"sd_shovel": ["sd_sh_sled", "Those kids are shoveling. For whom?"],
+	"sd_likeness": ["sd_li_cop", "That's the Sheriff. No. That's SNOW."],
+	"sd_nine14": ["sd_ni_truck", "That's the power company. He's reading the manual."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again
