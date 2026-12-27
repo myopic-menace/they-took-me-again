@@ -11,7 +11,8 @@ extends RefCounted
 
 const PLACES := {"of_office": {"door": "in", "out": "of_out", "zoom": 11.0, "clock": "OPEN", "notes": [[14, 7, "MY office"], [5.6, 7, "They wait here"]]}}
 const FROM := 6 # chapter
-const PARTS := [150, 125, 125] # dollars on the regular level
+const PARTS := [300, 400, 500] # dollars on the regular level: about what the second half of the cases pays
+const NEED := 420 # credibility: The Authority, whatever ranks come after it
 const EASE := [0.75, 1.0, 1.15, 1.3]
 const DOOR := "sh_cm_door"
 const REST := 420.0
@@ -54,7 +55,7 @@ static func total() -> int: return range(PARTS.size()).reduce(func(a: int, i: in
 ## The ones who come down to the basement each write him a letter, once he's closed theirs.
 static func writers() -> Array: return Clients.every().filter(func(c: Dictionary) -> bool: return not c.client.has("office"))
 static func letters() -> int: return writers().filter(func(c: Dictionary) -> bool: return Clients.done(c.id)).size()
-static func known() -> bool: return Standing.rank() >= Standing.RANKS.size() - 1
+static func known() -> bool: return G.cred >= NEED
 
 
 static func place(key: String, p: Place) -> void:
@@ -151,7 +152,7 @@ static func terms(s: Story) -> void:
 			["Norb", "My own front door. Nobody'd have to go through my mother."]])
 	if not known() or letters() < writers().size():
 		var l: Array = []
-		if not known(): l.append("They'll want an authority. I'm \"%s.\" It's on my cabinet. So that's %d more credibility." % [Standing.RANKS[Standing.rank()][1], int(Standing.RANKS[-1][0]) - G.cred])
+		if not known(): l.append("They'll want an authority. I'm \"%s.\" It's on my cabinet. So that's %d more credibility." % [Standing.RANKS[Standing.rank()][1], NEED - G.cred])
 		if letters() < writers().size(): l.append("They want letters from people I've worked for. The ones who came to MY door. I've got %d. They want %d." % [letters(), writers().size()])
 		await g.talk(l.map(func(t: String) -> Array: return ["Norb", t]))
 		Purse.want("the office", price(0))
@@ -164,7 +165,7 @@ static func terms(s: Story) -> void:
 		i = await g.ask(["Pay $%d. That's part %d of three" % [price(n), n + 1], "Not yet"])
 		s.right = -1
 	else:
-		await g.talk([["Norb", ["The first part's $%d. That's more than I've got. It's more than I've ever had at one time.", "The lights are $%d. I'll have to come back when I can afford to see.", "The sign's $%d. It's the last part. I can wait. I've waited in worse places."][n] % price(n)]])
+		await g.talk([["Norb", ["The first part's $%d. That's more than I've got. I'd have to find that a dollar at a time.", "The lights are $%d. I'll have to come back when I can afford to see.", "The sign's $%d. It's the last part. I can wait. I've waited in worse places."][n] % price(n)]])
 		Purse.want("the office", price(n))
 	if i == 0 and Purse.spend(price(n), "the office"):
 		Sound.play("paper")
@@ -328,7 +329,7 @@ static func robot(g: Game) -> void:
 	var had := Purse.cash()
 	await use(g.story, DOOR)
 	if paid() != 0 or Purse.cash() != had: bad.call("a man with no rank and no letters can pay for it")
-	G.cred = int(Standing.RANKS[-1][0])
+	G.cred = NEED
 	await use(g.story, DOOR)
 	if paid() != 0: bad.call("it doesn't mind about the letters")
 	for c: Dictionary in writers(): G.cases[c.id] = -1
