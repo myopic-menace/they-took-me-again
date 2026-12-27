@@ -122,6 +122,7 @@ static func look_round() -> void:
 	var n := Cases.closed()
 	var l: Array = []
 	for q: Dictionary in THREADS:
+		if not Cases.reached(Cases.find(q.case)): break # or he'd tie three together, and nothing would open
 		for i in 3: if n >= int(q.n[i]): l.append(q.of[i])
 		if int(G.cases.get(q.case, 0)) >= 0: break
 	for id: String in FROM: if int(G.cases.get(FROM[id], 0)) < 0: l.append(id)
@@ -544,6 +545,19 @@ static func robot(g: Game) -> void:
 	G.thoughts.append("bp")
 	if on(): bad.call("it's there before he's closed anything")
 	var town: Array = Cases.TOWN.map(func(c: Dictionary) -> String: return c.id)
+	var s := g.story # somebody who closes every case he can before the story's over: nothing goes up that couldn't open yet
+	var mid_story: bool = not G.flags.has("resume")
+	if mid_story: G.flags["resume"] = "bill"
+	for id: String in town: G.cases[id] = -1
+	for q: Dictionary in THREADS:
+		if not s.at_least("after") and not Cases.reached(Cases.find(q.case)):
+			look_round()
+			if q.of.any(func(id: String) -> bool: return up().has(id)): bad.call("%s goes up before the story's got that far" % q.case)
+		G.cases[q.case] = -1
+	if mid_story: G.flags.erase("resume")
+	if s.steps[s.index("board")].ch < int(Cases.find(THREADS[0].case).from): bad.call("the first string can be tied before its case can open")
+	G.extra.erase("wall")
+	G.cases = {}
 	var n := 0
 	for q: Dictionary in THREADS:
 		if q.of.any(func(id: String) -> bool: return up().has(id)): bad.call("%s starts before the last one's shut" % q.case)
