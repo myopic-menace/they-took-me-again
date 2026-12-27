@@ -83,7 +83,7 @@ func choose() -> void:
 		return
 	var id: String = l[at_ - 3]
 	if not Gear.has(id):
-		said = "I haven't got one of those. I can feel where it'd GO."
+		said = "I haven't got one of those. I can feel where it'd go."
 		Sound.play("bonk", -10.0)
 	elif Gear.on().size() < 3:
 		Gear.swap(3, id)

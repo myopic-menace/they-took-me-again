@@ -26,7 +26,7 @@ const SAID := ["There's a FIRE CODE, sir. It says you.", "The raffle's closed. I
 const AFTER := [
 	[[BEA, "We had it out on the lake, Sunday. We went around in a circle."], ["Norb", "Why?"], [CYRIL, "I only had the one paddle. The other one's second prize."]],
 	[["Norb", "So who gets second prize?"], [CYRIL, "I'd have to do another draw."], [BEA, "No."]],
-	[[BEA, "I went to the car wash yesterday. I went through it TWICE."], ["Norb", "What was it like?"], [BEA, "It's like being told a secret by a carpet."]]]
+	[[BEA, "I went to the car wash yesterday. I went through it twice."], ["Norb", "What was it like?"], [BEA, "It's like being told a secret by a carpet."]]]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -231,7 +231,7 @@ static func _in(g: Game, way: String) -> void:
 
 static func _talks(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "I'm not here about the raffle. I'm here about... the BUILDING."], [CYRIL, "Are you? There's a form for that. I'll read it to you, and then I'll read it back."], ["Norb", "(It doesn't matter what I tell him. It matters that I tell him twice.)"]])
+	await g.talk([["Norb", "I'm not here about the raffle. I'm here about... the building."], [CYRIL, "Are you? There's a form for that. I'll read it to you, and then I'll read it back."], ["Norb", "(It doesn't matter what I tell him. It matters that I tell him twice.)"]])
 	var how := await g.play(Lines.new())
 	if how > 0.0:
 		await g.talk([[CYRIL, "Well, that's the same both times. Nobody's ever the same both times."], [CYRIL, "Go on in, Inspector. Don't touch the drum. It's jammed."]])
@@ -327,7 +327,7 @@ static func _tells(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	var how: Array = {"cards": [[CYRIL, "All finished being busy?"]], "talk": [[CYRIL, "All finished, Inspector? How's the building?"]], "sneak": [[CYRIL, "How long have you been in there?"], ["Norb", "I was a coat first."]]}[str(sub().get("way", "cards"))]
-	await g.talk(how + [["Norb", "Two hundred and twelve."], [CYRIL, "..."], [CYRIL, "I was going to tell them Monday."], ["Norb", "You won it FAIR. Why'd you put it back?"],
+	await g.talk(how + [["Norb", "Two hundred and twelve."], [CYRIL, "..."], [CYRIL, "I was going to tell them Monday."], ["Norb", "You won it fair. Why'd you put it back?"],
 		[CYRIL, "I was the one who drew it. I had my hand in the drum, and the whole fire department was watching. And it was me."], [CYRIL, "They'd have talked. So I said it was jammed. It was one word. And then somebody asked if they could see it."],
 		["Norb", "So you sat down."], [CYRIL, "Only till they went home."]])
 	await g.ui.fade(1.0, 0.7)
@@ -340,9 +340,9 @@ static func _tells(s: Story) -> void:
 	g.face(p.folk[CYRIL], p.folk[BEA])
 	g.face(p.folk[BEA], p.folk[CYRIL])
 	await g.ui.fade(0.0, 0.7)
-	await g.talk([[CYRIL, "Beatrice. It's my canoe."], [BEA, "..."], [BEA, "Cyril Budge. I've driven that thing to three FUNERALS."], [CYRIL, "I know. I waved."], [BEA, "What did you even want with a canoe?"],
+	await g.talk([[CYRIL, "Beatrice. It's my canoe."], [BEA, "..."], [BEA, "Cyril Budge. I've driven that thing to three funerals."], [CYRIL, "I know. I waved."], [BEA, "What did you even want with a canoe?"],
 		[CYRIL, "I didn't. We each had five to sell, and I'd only sold four."], ["Norb", "Who bought the other four?"], [CYRIL, "She did."], [BEA, "..."], [BEA, "I wanted the canoe, Cyril."],
-		[CYRIL, "You never said!"], [BEA, "I bought FOUR."], [CYRIL, "Well, then. It's yours. I'll write it down."], [BEA, "It's been on my car for forty seven years, and I never once sat in it. It wasn't mine to sit in."], [CYRIL, "I've got a paddle upstairs."]])
+		[CYRIL, "You never said!"], [BEA, "I bought four."], [CYRIL, "Well, then. It's yours. I'll write it down."], [BEA, "It's been on my car for forty seven years, and I never once sat in it. It wasn't mine to sit in."], [CYRIL, "I've got a paddle upstairs."]])
 	await g.ui.fade(1.0, 0.6)
 	for n: Node in p.get_children(): if n.get_meta("kind", "") == "sd_dr_canoe": n.queue_free()
 	await g.wait(0.3)

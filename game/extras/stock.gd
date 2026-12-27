@@ -13,7 +13,7 @@ const STAYS := 2 # days that it's there
 const FROM := 4 # closed cases before the first
 const AT := [9.25, 4.9]
 const KEEPS := ["stock"]
-const NEWS := {"stock": {"when": ["card", 5], "in": "pudding", "say": ["The stores keep changing", "There's a little table by the window. It had one thing on it yesterday, and today it's got ANOTHER. Now and then it's the only one there is."], "c": "e8b070"}}
+const NEWS := {"stock": {"when": ["card", 5], "in": "pudding", "say": ["The stores keep changing", "There's a little table by the window. It had one thing on it yesterday, and today it's got another. Now and then it's the only one there is."], "c": "e8b070"}}
 const MEDALS := {"st_all": ["One Of One, Six Times", "They only had one of each. I've GOT one of each. So now there aren't any.", "Buy all six of the one of a kind things that turn up in the stores."]}
 const FACTS := ["Stores put the milk at the back so that you walk past everything else. I walk past it with my eyes shut. I've bought a lot of things I walked into.", "\"One only\" is what it says. I went back the next week, and it said it again. It was a different one. I respected that."]
 
@@ -24,7 +24,7 @@ const GOODS := {
 	"socks": ["Somebody's lucky socks", 4, "pace", 1.08, "roll", "4a8ac8", "e8e0d0", "They don't match. That's two kinds of luck."],
 	"scarf": ["A big man's scarf", 5, "noticed", 0.85, "roll", "6a5a8a", "8a7aaa", "I'm in here somewhere."],
 	"drops": ["Throat drops", 4, "bores", 1.2, "tin", "a83a4a", "f4e0c8", "I was going to stop talking around four. That's over."],
-	"powder": ["Foot powder", 5, "pace", 1.08, "bottle", "e8f0f0", "5a9ab8", "My feet are dry. They've never been dry. They're running AHEAD."],
+	"powder": ["Foot powder", 5, "pace", 1.08, "bottle", "e8f0f0", "5a9ab8", "My feet are dry. They've never been dry. They're running ahead."],
 	"laces": ["Bootlaces, from 1944", 4, "pace", 1.08, "roll", "5a4a30", "3a3020", "I haven't got boots. I've tied them on anyway."],
 	"cork": ["Burnt cork", 4, "noticed", 0.85, "tin", "3a3430", "8a6a48", "It goes under the eyes. I look like a man who's been told something."],
 	"visor": ["The visor from a movie about golf", 4, "sun", 1.4, "roll", "e8f0d0", "4a9a5a", "It's a hat with the hat taken out. The rest still works."],
@@ -38,7 +38,7 @@ const GOODS := {
 	"dial": ["A pocket sundial", 4, "sun", 1.4, "tin", "c8a040", "e8d8a0", "It always knows where the sun is. So now I know where not to be."],
 	"oil": ["Watch oil", 5, "pace", 1.08, "bottle", "d8b860", "2a2a2e", "It's for small moving parts. I put it on my knees."],
 	"shades": ["Sunglasses, with one arm", 4, "sun", 1.4, "card", "1a1a1e", "8a6a3a", "I've got to keep my head tilted. It makes me look like I'm onto something."],
-	"half": ["Half a pair of binoculars", 5, "drawers", 0.12, "stick", "2a2a2e", "b8c0c4", "It's a binocular. I can see one side of EVERYTHING."],
+	"half": ["Half a pair of binoculars", 5, "drawers", 0.12, "stick", "2a2a2e", "b8c0c4", "It's a binocular. I can see one side of everything."],
 	"fan": ["A paper fan", 4, "sun", 1.4, "card", "e8d0a8", "c84a4a", "I've got my own weather."],
 	"rim": ["A monocle, no glass", 5, "bores", 1.2, "tin", "d8b050", "f4f0e0", "It doesn't do anything for my eye. You should see what it does for my sentences."],
 	"spare": ["A spare button", 4, "people", 0.8, "tin", "4a4a58", "b8b0a8", "If it goes badly, I look at the button. It's a very calm button."],
@@ -52,8 +52,8 @@ const RARE := {
 	"brolly": ["A parasol that folds up to nothing", 26, "sun", 1.2, "stick", "d8c8e8", "8a5a9a", "It's shade, and it goes where I go. I used to have to use buildings.", "an", "It opened by itself, once. In March. We've never spoken of it."],
 	"fork": ["A tuning fork", 28, "people", 0.92, "fork", "c8d0d4", "8a9298", "I hit it, and I hold it up, and people wait. Nobody knows what they're waiting for.", "mu", "It's an A. Everybody needs one thing they can be sure of."],
 	"compass": ["A brass compass", 32, "pace", 1.04, "tin", "d8b050", "f4f0e0", "It says north's over there. Good. That's ONE of them.", "pw", "He crossed the whole state with it. Then he crossed back, and he pawned it."],
-	"glass": ["A four minute hourglass", 34, "bores", 1.08, "glass", "8a5a34", "e8d090", "I turn it over when I start. They watch the sand. They think there's an END.", "ck", "It is made for eggs. But one does not say so."],
-	"notes": ["A waterproof notebook", 38, "fee", 1, "card", "4a5a3a", "e8e0c8", "I can take notes in the bath. The Post pays more for a case with NOTES.", "ar", "You can write in it underwater. I did. It says \"help\"."],
+	"glass": ["A four minute hourglass", 34, "bores", 1.08, "glass", "8a5a34", "e8d090", "I turn it over when I start. They watch the sand. They think there's an end.", "ck", "It is made for eggs. But one does not say so."],
+	"notes": ["A waterproof notebook", 38, "fee", 1, "card", "4a5a3a", "e8e0c8", "I can take notes in the bath. The Post pays more for a case with notes.", "ar", "You can write in it underwater. I did. It says \"help\"."],
 }
 const DOES := {"people": "People tire him out less", "drawers": "He finds something in more drawers", "pace": "He walks and runs faster", "noticed": "Guards have to be closer to notice him", "bores": "People he explains to drop off sooner",
 	"sun": "The sun takes longer to get to him", "thirst": "Fizz lasts longer", "fee": "Every case he closes pays $1 more"}
