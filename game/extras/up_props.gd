@@ -198,7 +198,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 1.9, -1.66), v(1.3, 0.6, 0.05), TEAL).say(v(0, 2.0, -1.62), v(0, 0, 0), "CARTS SLEEP HERE", 0.14, WHITE).say(v(0, 1.8, -1.62), v(0, 0, 0), "$2 EACH. ASK ODELL", 0.1, Color("ffd24a"))
 			for i in int(o.get("n", 1)): cart(m, v(0, 0, -1.1 + i * 0.42))
 		"up_aisle": # hung over the end of the row
-			m.bar(v(-0.6, 2.5, 0), v(-0.6, 3.2, 0), 0.012, STEEL).bar(v(0.6, 2.5, 0), v(0.6, 3.2, 0), 0.012, STEEL)
+			m.bar(v(-0.6, 2.5, 0), v(-0.6, 2.7, 0), 0.012, STEEL).bar(v(0.6, 2.5, 0), v(0.6, 2.7, 0), 0.012, STEEL)
 			m.box(v(0, 2.2, 0), v(1.7, 0.72, 0.06), TEAL).say(v(-0.6, 2.2, 0.04), v(0, 0, 0), str(int(o.get("n", 1))), 0.52, Color("ffd24a"), "title")
 			m.say(v(0.22, 2.2, 0.04), v(0, 0, 0), tag, 0.17, WHITE)
 		"up_fountain":

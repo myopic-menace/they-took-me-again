@@ -42,6 +42,7 @@ is made by code in this repository, apart from painted pictures and thirteen rec
 | `game/person.gd`, `cast.gd` | how people are built and move, and who looks like what |
 | `game/game.gd` | the game itself: walking, guards, photos, menus, and the verbs the story uses |
 | `game/mini.gd`, `mini2.gd` | small games and full pages: radio, eye contact, bowling, computer, The Board, pockets |
+| `game/filing.gd` | Paper: folders, sheets, photographs, stamps, tape and the reward stickers, for every page that is on paper |
 | `game/ui.gd`, `stage.gd`, `shaders/` | panels and talking; camera, light and the pixel look |
 | `game/sound.gd` | sounds and tunes |
 | `art/src/build_audio.py` | makes every sound and tune |
