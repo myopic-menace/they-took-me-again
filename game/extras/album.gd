@@ -45,7 +45,7 @@ const MOMENTS := {
 		"cap": "This one came from a bird. I didn't like to ask.", "note": "Gerald. He must've been off duty."},
 	"al_hat": {"on": "It's a trilby. It's... that's mine. That's MY HAT.", "past": "case_hatgnome", "by": "the Harvest Fair", "sticker": "hat",
 		"cap": "He won a prize! It's the hat he went in with.", "note": "First winner since 1988."},
-	"al_butter": {"on": "It's cold in here. My glasses are doing something.", "past": "case_butter", "by": "the Butter Committee", "sticker": "cow",
+	"al_butter": {"on": "It's cold in here. My glasses are doing something.", "past": "case_butter", "by": "the Butter Committee", "sticker": "cow", "tall": 5.0,
 		"cap": "My son, in butter. They got the finger just right.", "note": "It's only butter."},
 	"al_geese": {"on": "He's standing over there. He's LOOKING at me. ...What did I say?", "past": "case_geese", "by": "the finish line", "sticker": "footprint",
 		"cap": "It's a photo finish. He lost to a goose.", "note": "The goose needed it more."},
@@ -285,8 +285,13 @@ static func chat(s: Story, who: String) -> Array:
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	if kind != "al_book": return false
 	m.size = Vector3(1.1, 0.5, 0.6)
-	m.box(Vector3(0.1, 0.435, 0.07), Vector3(0.34, 0.03, 0.28), Color("6a2430")).box(Vector3(0.105, 0.46, 0.07), Vector3(0.32, 0.03, 0.26), Color("f0e6cc")).box(Vector3(0.1, 0.485, 0.07), Vector3(0.34, 0.025, 0.28), Color("8a3040"))
-	m.box(Vector3(0.1, 0.5, 0.04), Vector3(0.16, 0.006, 0.07), Color("f6f0de"))
+	var y := 0.455 # open, on top of the magazine
+	m.box(Vector3(0.0, y, 0.06), Vector3(0.52, 0.02, 0.38), Color("c86a6a"))
+	for x: float in [-1.0, 1.0]:
+		m.box(Vector3(0.125 * x, y + 0.02, 0.06), Vector3(0.235, 0.025, 0.34), Color("f4ead0"))
+	for q: Array in [[-0.125, 0.0, 0.16, "5a7a9a"], [0.1, -0.02, 0.1, "8fb8a0"], [0.15, 0.13, 0.1, "e0a85a"]]:
+		m.box(Vector3(q[0], y + 0.036, q[1]), Vector3(q[2] + 0.03, 0.006, q[2] * 0.8 + 0.03), Color("fffdf6"))
+		m.box(Vector3(q[0], y + 0.041, q[1]), Vector3(q[2], 0.006, q[2] * 0.8), Color(q[3]))
 	return true
 
 
