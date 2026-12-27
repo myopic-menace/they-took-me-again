@@ -85,7 +85,34 @@ var nice := 0 # and right
 var last := -9 # the frame something was last heard in
 
 
-func play(n: String, db := 0.0, pitch := 1.0) -> void:
+## Something he hears before he sees it: it comes from the side it's on, and that's how he finds it. Anything out in the town that
+## makes a noise by itself is played with this, and not with play(). How loud it is from there is for whoever asks.
+func from(at: Vector3, n: String, db := 0.0, pitch := 1.0) -> void: play(n, db, pitch, side(at))
+
+
+## Which side of him that is on the screen: -1.0 is all the way over to the left.
+static func side(at: Vector3) -> float:
+	if Game.me == null or not is_instance_valid(Game.me.norb) or Game.me.stage == null: return 0.0
+	var off := (at - Game.me.norb.global_position) * Vector3(1, 0, 1)
+	return clampf(off.dot(Game.me.stage.cam.global_basis.x) / (off.length() + 1.5), -1.0, 1.0)
+
+
+## Five steps to each side are as many as anybody can tell apart. Never only in one ear.
+func _bus(way: float) -> StringName:
+	var i := roundi(way * 5.0)
+	if i == 0: return &"Master"
+	var n := StringName("side%d" % i)
+	if AudioServer.get_bus_index(n) < 0:
+		AudioServer.add_bus()
+		var k := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(k, n)
+		var pan := AudioEffectPanner.new()
+		pan.pan = i * 0.16
+		AudioServer.add_bus_effect(k, pan)
+	return n
+
+
+func play(n: String, db := 0.0, pitch := 1.0, way := 0.0) -> void:
 	last = Engine.get_process_frames()
 	if n == "bonk" or n == "bad": bad += 1
 	elif n in ["win", "good", "clue"]: nice += 1
@@ -103,6 +130,7 @@ func play(n: String, db := 0.0, pitch := 1.0) -> void:
 	_began[n] = [now, pitch]
 	var p := _free()
 	p.stream = s
+	p.bus = _bus(way)
 	p.volume_db = db - 5.0 + TRIM.get(n, 0.0) + _db(Settings.sound)
 	p.pitch_scale = pitch
 	p.play()
@@ -158,7 +186,7 @@ func aside(near: float, seconds := 1.5) -> void:
 
 ## Something near him that goes on and on: water, a motor, his own wheels. Say it every frame, for as long as it's there to be
 ## heard, and it stops by itself when nobody does.
-func layer(id: String, n: String, db: float, pitch := 1.0) -> void:
+func layer(id: String, n: String, db: float, pitch := 1.0, way := 0.0) -> void:
 	if quiet: return
 	if not _layers.has(id): _layers[id] = {"p": _player(), "n": "", "to": -60.0, "for": 0.0}
 	var l: Dictionary = _layers[id]
@@ -171,6 +199,8 @@ func layer(id: String, n: String, db: float, pitch := 1.0) -> void:
 		p.volume_db = -60.0
 		p.play(randf() * p.stream.get_length())
 	l.to = db - 5.0 + _db(Settings.sound)
+	var b := _bus(way)
+	if p.bus != b: p.bus = b
 	l.for = 0.15
 	p.pitch_scale = lerpf(p.pitch_scale, pitch, 0.2)
 

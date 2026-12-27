@@ -760,9 +760,16 @@ func bound() -> void:
 	check("back to" in f.does(far), "The Files say how to drop that")
 	f.choose()
 	check(g.errand.is_empty() and G.follow == far, "and it's back to the case he had")
-	check("Tracking" in f.does(far) and Controls.key("use") in f.does(far), "and how to stop: " + f.does(far))
+	var was: Dictionary = g.story.now
+	g.story.now = {"goal": "Something"}
+	check(f.does(far) in ["Tracking this one", "Tracking this one, as soon as I can"], "and that he's tracking it, with no other offer: " + f.does(far))
 	f.choose()
-	check(G.follow == "", "which stops")
+	check(G.follow == far, "and pressing again leaves it as it is")
+	g.story.now = {}
+	check("stop" in f.does(far) and Controls.key("use") in f.does(far), "with no story to go to, how to stop: " + f.does(far))
+	f.choose()
+	g.story.now = was
+	check(G.follow == "" and not G.did("track_story"), "which stops")
 	f.at_ = f.ids().find(near)
 	check(f.mappable(), "and the map button shows where one is")
 	f.free()
@@ -843,7 +850,7 @@ func addresses() -> void:
 				if s in str(q.get("hint", "")) and not s in said and not names.any(func(b: String) -> bool: return b != s and b in str(q.hint)): bad_.append("%s: \"%s\" but it's %s" % [c.id, q.hint, said])
 	check(bad_.is_empty(), "every case in town has an address, and the hint agrees: " + "\n".join(bad_))
 	var known: GDScript = load("res://tests/known.gd")
-	var old: Array = known.wrong(known.live(g.place))
+	var old: Array = known.wrong(known.live(g.place)) + known.astray(known.away(g.place))
 	check(old.is_empty(), "and it's written down for when he's in the basement (if not, run known.tscn with --write): " + "\n".join(old))
 	var town: Place = g.places.pudding
 	var ids := Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Track.where(k) == "pudding" and not str(Cases.next(k).at).begins_with("@")) # people go for walks

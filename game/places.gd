@@ -434,7 +434,7 @@ static func _diner(p: Place) -> void:
 	p.put("sign", 23.2, 63.6, 0, {"t": "ALL YOU CAN EAT\nTENDERS *", "w": 2.0, "h": 1.0, "y": 0.8, "px": 0.26, "c": "8a2f2a"}, u("dinerstar", "All you can eat", "All I can eat? They've got no idea what they've said."))
 	p.put("bags", 6.6, 54.5)
 	p.put("bin", 6.8, 56.0, 0, {}, u("dinerbin", "Diner dumpster", "Somebody ate the whole trash bag. Not what's in it. The bag."))
-	p.ground(0, 52, 7, 12, Color("6a6862"), 7)
+	p.ground(0, 52, 8, 12, Color("6a6862"), 7)
 	p.put("car", 2.6, 60.5, 0, {"c": "4a5a7a"})
 	p.spots.merge({"wanda": Vector3(12.4, 0, 56.8), "diner": Vector3(15.4, 0, 61.6), "booth": Vector3(21.0, 0, 60.0)})
 
@@ -505,7 +505,7 @@ static func _outskirts(p: Place) -> void:
 				p.ground(i, j, 1, 1, Color("5a8494"), Place.OPEN if Vector2(i - 38.5, (j - 47.5) * 1.5).length() < 2.9 else 19) # there's ice round the edge, in winter
 				p.block(Vector3(i + 0.5, 0, j + 0.5), Vector3(1, 1, 1))
 	p.put("sign", 33.0, 44.8, 0, {"t": "DUCK POND\nNO DUCKS", "w": 1.7, "h": 0.8, "y": 0.8, "px": 0.26}, u("duckpond", "Duck Pond", "There used to be ducks. Then one night, no ducks. The Sheriff wrote \"MIGRATED (GAS)\"."))
-	p.put("swing", 18.0, 45.4, 0, {}, u("swing", "Swings", "I hold the record. It was not a height record."))
+	p.put("swing", 18.0, 45.4, 0, {"bare": 1}, u("swing", "Swings", "I hold the record. It was not a height record."))
 	p.put("slide", 11.2, 46.0, 0)
 	p.put("bench", 22.5, 45.0, 0)
 	p.put("bench", 30.5, 48.6, 180)

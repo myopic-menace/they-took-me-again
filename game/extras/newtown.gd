@@ -51,6 +51,24 @@ const HOLDS := {"basement": {"pizza": 1, "cans": 3, "clothes": 2, "boxes": 1},
 	"farm": {"hay": 2, "trough": 2, "mailbox": 1}, "mall": {"bin": 1, "couch": 1, "gifts": 1, "showbed": 3, "desk": 1}, "lake": {"picnic": 3, "stove": 1, "bunk": 1}, "fair": {"bin": 5, "picnic": 2, "hay": 1, "counter": 1, "armchair": 1},
 	"east": {"mattstack": 1, "couch": 1, "bin": 1}, "hill": {"counter": 1, "armchair": 1, "recordshelf": 1, "picnic": 1}, "under": {"mailbox": 1, "bin": 1, "counter": 4, "filing": 1, "coatrack": 1}}
 
+const AFAR := 100.0 # meters from his front door. The good things in town are out past here, and what's closer is mostly what's in anybody's drawers
+const KEEP := 0.12 # and how often one of the good ones is somewhere close all the same, or there's nothing good in one that's far away
+
+## Whether one that's in town is a walk from his house, for a town with a number.
+static func afar(p: Place, id: String) -> bool: return p.key == "pudding" and (p.things[id].at as Vector3).distance_to(p.spots["porch"]) > AFAR
+
+
+## Whether a thing's the sort you'd cross town for: worth something, or a part for something he can build.
+static func good(what: String) -> bool: return Loot.FINDS[what][2] == "shiny" or Loot.FINDS[what][2] != "food" and Loot.useful(what)
+
+
+## The ones that are where a thing like that ought to be, or all of them, if there aren't any.
+static func placed(p: Place, l: Array, out_there: bool) -> Array:
+	if p.key != "pudding" or number() == 0: return l
+	var some := l.filter(func(x: String) -> bool: return afar(p, x) == out_there)
+	return l if some.is_empty() else some
+
+
 static var _plan := {} # thing: place, for a town with a number
 static var _sure := {} # place: {drawer: [things]}, for the town it was worked out for
 
@@ -78,6 +96,8 @@ static func sure(p: Place, id: String) -> Array:
 				if (_town_for(l[j], sort, at, j) if number() == 0 else _plan[l[j]]) != p.key or G.finds.has(l[j]): continue # he has had one: it needn't be anywhere now
 				var room := func(x: String) -> bool: return out.get(x, []).size() < 4 and l[j] in Loot.pool(p, x) # somewhere it would really be
 				var mine: Array = all.filter(func(x: String) -> bool: return Loot.sort(p, x) == sort and room.call(x))
+				if good(l[j]) and p.key == "pudding" and number() != 0 and not mine.any(func(x: String) -> bool: return afar(p, x)): mine += all.filter(func(x: String) -> bool: return afar(p, x) and room.call(x))
+				if good(l[j]): mine = placed(p, mine, true) # everyday things can be anywhere: there are many more drawers out there than here
 				if mine.is_empty(): mine = all.filter(room)
 				if mine.is_empty(): mine = all.filter(func(x: String) -> bool: return l[j] in Loot.pool(p, x))
 				if mine.is_empty(): mine = all.duplicate()

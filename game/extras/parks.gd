@@ -710,9 +710,9 @@ static func _band(g: Game, dt: float) -> void:
 	if _beat < 0.0: _beat = 0.46
 	_bar = (_bar + 1) % (WALTZ.size() * 3)
 	var note: float = pow(2.0, WALTZ[_bar / 3] / 12.0)
-	if _bar % 3 == 0: Sound.play("bassnote", -9.0 - far * 0.9, note * 0.75)
-	elif _bar % 24 == 23: Sound.play("ding", -14.0 - far * 0.9, 1.5)
-	else: Sound.play("chime", -20.0 - far * 0.9, note * (1.0 if _bar % 3 == 1 else 1.26))
+	if _bar % 3 == 0: Sound.from(_roof.position, "bassnote", -9.0 - far * 0.9, note * 0.75)
+	elif _bar % 24 == 23: Sound.from(_roof.position, "ding", -14.0 - far * 0.9, 1.5)
+	else: Sound.from(_roof.position, "chime", -20.0 - far * 0.9, note * (1.0 if _bar % 3 == 1 else 1.26))
 
 
 # ---------------------------------------------------------------- the dogs

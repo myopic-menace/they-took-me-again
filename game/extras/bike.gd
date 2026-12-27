@@ -35,13 +35,13 @@ const CASES := [
 			{"at": "bi_hedge", "place": "pudding", "hint": "The hedge at home. It's had twenty five years to think about what it's done.", "got": "It's IN the hedge. No wheel, no chain, no seat. And a note, for the thief.", "talk": [
 				["Norb", "That's a handlebar."], ["Norb", "That's MY handlebar."], ["Norb", "It's been in here the whole time. The hedge just grew around it. Like a hug."], ["Norb", "Somebody's had the front wheel off. And the chain. And the seat."],
 				["Norb", "There's a sandwich bag, tied to the frame. With a note in it."], ["Norb", "\"DEAR THIEF. HA HA. YOU CAN'T RIDE IT NOW. THE WHEEL IS HELPING SOME BEANS.\""], ["Norb", "He's TAUNTING me. In crayon. What sort of a maniac uses crayon?"]]},
-			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel.", "got": "The wheel was helping some beans. Who hides a thing, and leaves directions?", "talk": [
+			{"at": "bi_wheel", "place": "pudding", "hint": "\"THE WHEEL IS HELPING SOME BEANS.\" Somebody's growing beans up a wheel. I know of one bean patch. It's out west on Gravy Boulevard, across from the elementary school.", "got": "The wheel was helping some beans. Who hides a thing, and leaves directions?", "talk": [
 				["Norb", "Beans. And they're growing up a bicycle wheel."], ["Norb", "Excuse me, beans. ...They let go. They were very nice about it."], ["Norb", "There's another bag. \"WRONG AGAIN, THIEF. THE CHAIN IS GUARDING A GATE.\""],
 				["Norb", "Who hides something, and then leaves directions?"], ["Norb", "...I would. But I'm thorough."]]},
-			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town.", "got": "He dots his I's. They're capitals. Nobody dots a capital. Nobody but me.", "talk": [
+			{"at": "bi_chain", "place": "pudding", "hint": "\"THE CHAIN IS GUARDING A GATE.\" It'll be the best guarded gate in town. There's one downtown, where Custard Street meets Ladle Lane, and I've never seen it open.", "got": "He dots his I's. They're capitals. Nobody dots a capital. Nobody but me.", "talk": [
 				["Norb", "One gate. No fence. And it's chained shut."], ["Norb", "Twenty five years, and nobody's got through it. They've all gone around."], ["Norb", "Bag number three. \"THE SEAT IS UNDER A SMALL MAN. HE SAID IT WAS FINE.\""],
 				["Norb", "And he dots his I's. They're capitals. Nobody dots a capital."], ["Norb", "...I do."], ["Norb", "So he's been STUDYING me."]]},
-			{"at": "bi_seat", "place": "pudding", "hint": "\"UNDER A SMALL MAN.\" He'll be very small. And very comfortable.", "got": "\"YOU ARE VERY SMART. NOW PUT IT BACK.\" That's a very supportive THIEF.", "talk": [
+			{"at": "bi_seat", "place": "pudding", "hint": "\"UNDER A SMALL MAN.\" He'll be very small. And very comfortable. The smallest man I know of sits on Colander Lane, across from Custard Park.", "got": "\"YOU ARE VERY SMART. NOW PUT IT BACK.\" That's a very supportive THIEF.", "talk": [
 				["Norb", "Excuse me, sir. You're on my seat."], ["Norb", "He's not budging. He's a professional."], ["Norb", "I've given him a brick instead. He's higher up. He can see more crime."],
 				["Norb", "The last bag. \"IF YOU FOUND THIS, YOU ARE VERY SMART. NOW PUT IT BACK.\""], ["Norb", "I AM very smart."], ["Norb", "...Why would a thief want me to put it back?"]]},
 			{"at": "bi_hedge", "place": "pudding", "mini": "bike:fix", "hint": "One wheel, one chain, one seat. And there's a bicycle in the hedge, waiting.", "got": "It wasn't broken. It was taken apart, carefully. By somebody who liked it.", "talk": [
@@ -433,7 +433,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Treats.tires() * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
+	var top := (FAST if run else TOP) * Treats.tires() * Perks.k("bike") * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
 	var turned := 0.0
 	if dir != Vector3.ZERO:
 		var to_ := atan2(dir.x, dir.z)
