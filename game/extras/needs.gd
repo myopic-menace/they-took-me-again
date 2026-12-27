@@ -51,11 +51,11 @@ static func has(id: String) -> bool:
 	return false
 
 
-## What to multiply a walk by, and what the bike goes by too.
-static func legs(g: Game) -> float:
+## What to multiply a walk by, and what the bike goes by too: it doesn't mind the weight.
+static func legs(g: Game, riding := false) -> float:
 	var k := 1.0
 	if spared(g): return k
-	for id: String in SLOW: if has(id): k = minf(k, SLOW[id])
+	for id: String in SLOW: if has(id) and not (riding and id == "heavy"): k = minf(k, SLOW[id])
 	return k
 
 

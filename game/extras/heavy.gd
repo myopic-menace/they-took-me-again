@@ -88,6 +88,7 @@ static func robot(g: Game) -> void:
 	_t = 1.0
 	tick(g, 0.0)
 	if not on() or not Needs.has("heavy"): bad.call("%d isn't heavy" % _now)
+	if Needs.legs(g, true) != 1.0: bad.call("the bike minds")
 	G.finds["lint"] = 5 # he's made something of it
 	if load_() != 1: bad.call("using them up left %d" % load_())
 	G.finds["lint"] = 60
