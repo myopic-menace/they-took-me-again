@@ -18,7 +18,7 @@ const HER := "Woman With A Basket"
 const LOOK := {"sd_ap_rota": 1, "sd_ap_map": 1, "sd_ap_tags": 1, "sd_ap_box": 1, "sd_ap_locker": 1}
 const FACTS := ["Every store has a door that says \"Employees Only.\" It never says only what.", "Put on an apron, and you know where the rice is. I don't know how it works. It isn't in the pockets."]
 
-const JOB := {"key": KEY, "side": "sd_apron", "fit": FIT,
+const JOB := {"key": KEY, "clock": "EMPLOYEES ONLY", "side": "sd_apron", "fit": FIT,
 	"busy": {
 		"sd_ap_flat": ["Flatten a box", "That's one more box that isn't hiding anything.", "There's a knack to it. You have to let it think it's still a box.", "Flat. I've read the bottom, too. It says \"BOTTOM\"."],
 		"sd_ap_mop": ["Mop a bit", "I've mopped it. I've been over the same yard twice, like a professional.", "It's a very clean floor. I'm only introducing it to more water.", "There's a wheel on it that squeaks. Everybody knows where I am. That's fine. I'm mopping."],
@@ -259,7 +259,7 @@ static func _cart(s: Story) -> void:
 	if shift.is_empty():
 		g.lock()
 		var c := corner(g.place)
-		g.place.person(HER, c.x + 12.5, c.z + 13.2, 180.0)
+		g.place.person(HER, c.x + 12.5, c.z + 13.2, 180.0).set_meta("busy", true)
 		shift = {"i": 0, "put": {}, "got": {}, "carry": -1, "path": PackedVector3Array(), "t": 0.0, "lap": 0, "still": 2.5}
 		g.face(g.norb, g.place.folk[HER])
 		Sound.play("bell", -8.0)
@@ -454,6 +454,8 @@ static func robot(g: Game) -> void:
 		if note().hint == "": bad.call("no hint")
 		await s.use("gr_" + STOPS[i][0])
 		if not shift.put.has(STOPS[i][0]): bad.call("he can't put out %s" % STOPS[i][1])
+		for k in 7: Market.settle(null, g.place, Vector3(400, 0, 400))
+		if not g.place.folk.has(HER): return bad.call("she goes home with the market")
 	for i in 4000:
 		if shift.is_empty() or shift.got.size() == STOPS.size(): break
 		tick(g, 0.05)

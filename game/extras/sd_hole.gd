@@ -31,7 +31,7 @@ const CREW := {
 		"yes": [[ARM, "Up here? Or higher?"], ["Norb", "There. Don't move."], [ARM, "My mother said I'd get tired of it. I haven't yet."]],
 		"no": [[], [["Norb", "Hold up a minute."], [ARM, "Sure thing."], ["Norb", "...What are you doing?"], [ARM, "I'm holding it up. It's got twenty seconds left on it."]], [["Norb", "Give me a hand."], [ARM, "You can have the left one. The right one's busy."]]]}}
 
-const JOB := {"key": KEY, "side": "sd_hole", "fit": FIT,
+const JOB := {"key": KEY, "clock": "UNION BREAK", "side": "sd_hole", "fit": FIT,
 	"busy": {
 		"sd_ho_wall": ["Inspect the dirt", "I put my hand flat on it, and I said, \"Mm.\" They all wrote that down.", "It's dirt. I ticked it.", "I took a step back from it, and tilted my head. That's another ten minutes on the clock."],
 		"sd_ho_cones": ["Move a cone", "I moved it a foot to the left. They all nodded.", "I've moved it back. They nodded again.", "I looked at it for a while, and I DIDN'T move it. That got the biggest nod."]},
