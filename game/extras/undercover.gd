@@ -21,7 +21,7 @@ static var _did := {} # thing: when
 static var _was := {} # what he had on before he went in
 
 
-static func _files() -> Array: return Extras.files().filter(func(f: GDScript) -> bool: return f.get_script_constant_map().has("JOB"))
+static func _files() -> Array: return Extras.files().filter(func(f: GDScript) -> bool: return f.get_script_constant_map().get("JOB") is Dictionary and f.JOB.has("fit"))
 static var _known: Array = []
 
 static func file_at(place: String) -> GDScript:

@@ -306,6 +306,7 @@ static func robot(g: Game) -> void:
 	Disguise.picked = Disguise.WEAR.keys()
 	G.extra.erase("sides")
 	G.extra.erase("disguise")
+	Pace.sub("on")["disguise"] = 1
 	g.set_hour(12.0, true)
 	await g.go("pudding", "porch")
 	if not can(g.place): return bad.call("it can't happen")

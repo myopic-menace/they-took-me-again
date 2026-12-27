@@ -56,6 +56,7 @@ const ECHO := {
 	"sd_career": {"Some Kid": "How do you know?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
+	"sd_tour": {"Man With A Ladder": "I had a whole tour look up at me. The fella told them I was part of the gutter.", "Paperboy": "I sold TWELVE papers to one tour! They wanted the old ones!"},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
@@ -89,6 +90,7 @@ const WORD := {
 	"sd_inch": "Dot's put a strip of numbers on her door, at the Gulp 'n' Go. It's been upsetting people.",
 	"sd_sample": "There's a FINAL notice up outside City Hall. It's somebody's fourth.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
+	"sd_tour": "Mrs. Hendershot's been looking for you. She's got the log out. She's underlined something.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -116,6 +118,7 @@ const PASSING := {
 	"sd_stood": ["@Clement Abernathy", "He's holding a photograph up to the whole town."],
 	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
+	"sd_tour": ["@Mrs. Hendershot", "She's got the log open. She's holding her place in it."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again
