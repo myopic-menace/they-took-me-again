@@ -240,6 +240,7 @@ static func sit(s: Story) -> void:
 	if Hours.whole() and G.hour > 9.0 and G.hour < 18.5: g.set_hour(18.5, true)
 	G.nerve = 1.0
 	G.fizz = 1.0
+	Needs.dined(Needs.DINNER)
 	G.points += 1
 	var n := Today.num("good") + 1
 	box()["good"] = n

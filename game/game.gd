@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.76.6"
+const VERSION := "0.77.0"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -307,6 +307,8 @@ func _new() -> void:
 		return
 	G.wipe()
 	Wind.reset()
+	Needs.reset()
+	Chill.reset()
 	var several := not robot and Saves.last() > 0
 	var name_ := ""
 	if several:
@@ -359,6 +361,8 @@ func _decaf() -> void:
 func _begin_claus() -> void:
 	G.wipe()
 	Wind.reset()
+	Needs.reset()
+	Chill.reset()
 	_from_title()
 
 
@@ -454,6 +458,7 @@ func pause(why := "") -> void:
 		back.call()
 		lead(way)}))), 0, "Three things to do."])
 	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The squares in the corner, and what points and credibility do."])
+	if G.hero == "Norb" and G.special == "" and Gear.many() > 0: rows.insert(rows.size() - 1, ["His gear", func() -> void: ui.over.add_child(_awake(Lining.new({"back": _shut}))), 0, "Three pockets, inside his coat."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -1382,10 +1387,10 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier() * Nabbed.reach()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
+		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
@@ -1416,7 +1421,7 @@ func _guards(dt: float) -> void:
 func _draw_cone(q: Dictionary, reach: float) -> void:
 	var p: Person = q.p
 	var im: ImmediateMesh = q.cone.mesh
-	q.cone.visible = p.visible and not story.let_by
+	q.cone.visible = p.visible and not story.let_by and not Nabbed.fooled()
 	im.clear_surfaces()
 	if not q.cone.visible:
 		return
@@ -1472,6 +1477,7 @@ func _lecture(dt: float) -> void:
 	norb.pose = "lecture"
 	norb.speed = 0.0
 	norb.talking = 0.2
+	if Input.is_action_just_pressed("g_lecture"): Needs.yawn(self)
 	if G.hero == "Norb": Explain.go(self, best, dt, Input.is_action_just_pressed("g_lecture"))
 	if speaking == 0.0:
 		if G.hero != "Norb":
@@ -1611,11 +1617,12 @@ func _process(dt: float) -> void:
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
-		var bit := "" if Bike.on else Hints.one(self, dt)
+		var talked := ui.barks.any(func(q: Array) -> bool: return q[1].visible and q[1].get_rect().intersects(ui.hint_box.get_rect().grow(4.0))) # never over what somebody's saying
+		var bit := "" if Bike.on or talked else Hints.one(self, dt)
 		if bit != "" and ui.hints.text != bit:
 			ui.hints.text = bit
 			ui.hint_box.reset_size()
-		ui.hint_box.modulate.a = move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
+		ui.hint_box.modulate.a = 0.0 if talked else move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
 		var feet := stage.to_screen(norb.position) + Vector2(-ui.hint_box.size.x / 2, 22)
 		ui.hint_box.position = feet.clamp(Vector2(8, 8), size - ui.hint_box.size - Vector2(8, 8)).round()
 	else:
@@ -1645,12 +1652,13 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	run = run and (G.fizz > 0.05 or G.hero != "Norb") and Wind.can(self)
+	run = run and (G.fizz > 0.05 and (not Needs.dry or Needs.spared(self)) or G.hero != "Norb") and Wind.can(self)
 	if Bike.on:
 		Bike.ride(self, dt, run)
 		return
 	var pace := Traits.pace(run, norb.sneaking)
 	if run: pace *= Wind.pace(self)
+	elif not norb.sneaking: pace *= Needs.legs(self)
 	if story.now.has("slow"): pace *= float(story.now.slow.call())
 	if robot:
 		pace = 7.0
@@ -1929,9 +1937,9 @@ func _moods(dt: float) -> void:
 		Traits.learn("sit", dt * 0.4, busy == 0) # he learns it all the same, but not out loud in the middle of a scene
 	G.fizz = maxf(0.0, G.fizz - dt / 1500.0 * Traits.thirst())
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
-	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
+	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0 * Chill.wets())
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
-	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
+	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() / Stock.k("sun") if out else -dt / 60.0), 0.0, 1.0)
 	G.nerve = clampf(G.nerve + (dt / 200.0 * Perks.k("rest") if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return

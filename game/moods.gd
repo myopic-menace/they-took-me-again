@@ -1,15 +1,21 @@
 class_name Moods
 extends RefCounted
 ## What's up with him: the little squares in the top right corner, what each one does, and what gets rid of it.
-## All of them are small, and none of them can stop him getting anywhere. What it says is in WHAT, and how much is just under it.
+## All of them are small but being out of fizz (needs.gd), and none of them can stop him getting anywhere. What it says is in WHAT, and how much is just under it.
 
 const READ := 8.0 # seconds the small print stays, when one turns up
 ## id: [what it does, what clears it]. Short: it has to fit in the corner, too.
 const WHAT := {
-	"fizz": ["Soon he can't run.", "Buy food, or eat some."],
-	"dry": ["Eat, drink or take a break.", ""],
+	"fizz": ["Soon he's slow and can't run.", "Buy food, or eat some."],
+	"dry": ["Eat or drink something.", "Or stand still a while."],
+	"tired": ["Yawns, and walks slower.", "Lie down, or find a bench."],
+	"rested": ["Fizz lasts longer.", "Till this evening."],
+	"heavy": ["Too many finds on him.", "Go home to the basement."],
+	"fed": ["Fizz lasts longer.", ""],
 	"sun": ["Running uses more fizz.", "Go indoors."],
-	"damp": ["Running uses less fizz.", "Dries off indoors."],
+	"damp": ["Fizz runs out faster.", "Dries off indoors."],
+	"cold": ["Fizz runs out faster.", "Go in, or wrap up."],
+	"ill": ["Sneezes when he sneaks.", "Mom's soup clears it."],
 	"nerve": ["Explaining is slower.", "Rest at home, or eat."],
 	"probed": ["Light gravity: he's a bit quicker.", ""],
 	"pants": ["They stare. People tire him out faster.", ""],
@@ -36,7 +42,7 @@ static func on(id: String) -> bool:
 
 
 ## What to multiply things by, for whatever he's got.
-static func running() -> float: return (1.15 if on("sun") else 1.0) * (0.85 if on("damp") else 1.0) # the fizz it takes
+static func running() -> float: return (1.15 if on("sun") else 1.0) * (1.15 if on("damp") else 1.0) # the fizz it takes
 static func bores() -> float: return 0.88 if on("nerve") else 1.0
 static func pace() -> float: return 1.05 if on("probed") else 1.0
 static func people() -> float: return Standing.people_() * (1.25 if on("pants") else 1.0) * (0.8 if on("foil") else 1.0)
@@ -61,10 +67,16 @@ static func small(id: String, between := " ") -> String:
 ## What he's got just now: [id, name, colour, glyph].
 static func now(g: Game) -> Array:
 	var l: Array = []
-	if G.fizz <= 0.05: l.append(["dry", "Out of fizz: can't run", "6fbf5f", "F"])
+	if Needs.dry or G.fizz <= Needs.EMPTY: l.append(["dry", "Out of fizz: slow, can't run", "6fbf5f", "F"])
 	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Nearly out of fizz", "6fbf5f", "F"])
+	if Needs.has("tired"): l.append(["tired", "Tired: slow", "8a9ae8", "Z"])
+	elif Needs.rested(): l.append(["rested", "Slept well", "8a9ae8", "Z"])
+	if Heavy.on(): l.append(["heavy", "Heavy pockets: slow", "c8a878", "H"])
+	if Needs.fed(): l.append(["fed", "Proper meal", "e0a860", "M"])
 	if on("sun"): l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
 	if on("damp"): l.append(["damp", "Damp" if g._damp < 0.6 else ("Moist" if g._damp < 0.95 else "Soggy, below the hat"), "6a9ad8", "W"])
+	if not Chill.freezing(g).is_empty(): l.append(["cold", "Cold", "a8d8f0", "*"])
+	if Chill.ill(): l.append(["ill", "He's got a cold", "8ac8a0", "+"])
 	if on("nerve"): l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])
 	if Snacks.power() != "" and g.story.cases_open(): l.append(["snack", "Snack power", "ffb070", "!"])
 	if on("probed"): l.append(["probed", "Abducted", "8affc8", "A"])

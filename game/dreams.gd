@@ -112,6 +112,8 @@ static func people(p: Place) -> void:
 		p.person(q[0], c.x + q[1], c.y + q[2], q[3])
 
 
+static var _lay := 2.0
+
 static func bed(s: Story) -> void:
 	var g := s.g
 	if not s.cases_open():
@@ -144,6 +146,7 @@ static func sleep(s: Story, id: String) -> void:
 		await s.say("Norb", "Goodnight, Maurice.")
 		await s.say("Maurice", "Goodnight, Norbert.")
 		g.hush()
+	_lay = 9.0 if Hours.dark(g.hour) else 2.0 # by day it's only a nap
 	Sound.play("sleep")
 	await g.wait(1.2)
 	await g.ui.fade(1.0, 1.2)
@@ -191,6 +194,7 @@ static func wake(s: Story, d: Dictionary) -> void:
 	on = ""
 	await g.ui.fade(1.0, 0.5, Color("f0e8ff"))
 	await g.go("basement", "room")
+	Needs.slept(_lay)
 	g.set_hour(14.0, true)
 	G.nerve = 1.0
 	g.norb.position = Vector3(1.95, 0.5, 7.5)

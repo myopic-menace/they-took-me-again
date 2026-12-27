@@ -316,7 +316,7 @@ static func inside(p: Place, id: String) -> Array:
 	out += sure
 	rng.randi() # how many there were, once. What's in it is still what it was
 	var k: String = l[rng.randi() % l.size()] if not l.is_empty() else ""
-	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015 + Gear.drawers()
+	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015 + Gear.drawers() + Stock.drawers()
 	var there := false
 	if NewTown.number() == 0:
 		var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + more
@@ -508,6 +508,11 @@ class Pockets extends Mini:
 			end()
 			return
 		if page == 0:
+			if id.begins_with("gear:"):
+				filling = true
+				await Game.me.play(Lining.new())
+				filling = false
+				return
 			if id == "torch":
 				G.flags["torch_on"] = not G.did("torch_on")
 				Sound.play("tick")
@@ -569,6 +574,7 @@ class Pockets extends Mini:
 		match page:
 			0:
 				if id == "torch": return "Turn it off" if G.did("torch_on") else "Turn it on"
+				if id.begins_with("gear:"): return "Choose his gear"
 				return "Show me the way" if Game.me.leads(Uses.thing(id).to) else ""
 			1:
 				var u := Uses.of(id)
@@ -691,7 +697,7 @@ class Pockets extends Mini:
 			elif page == 3: it = [Medals.LIST[id][0], Medals.LIST[id][1]] if G.looked.has("medal_" + id) else ["Not yet", Medals.hint(id)]
 			elif page == 4 and id == "dreams": it = ["Dream journal", "\n".join(Dreams.LIST.filter(func(d: Dictionary) -> bool: return G.looked.has("dream_" + d.id)).map(func(d: Dictionary) -> String: return d.title.replace("The One ", "... ")))]
 			elif page == 4 and id == "study": it = ["\"Humans: A First Draft\"", "\n".join(range(Study.LIST.size()).filter(Study.known).map(func(k: int) -> String: return Study.LIST[k][2]))]
-			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.SKILLS[at_][2]]
+			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.does(id)]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
 			elif id in G.owned: it = [name_of(id), words_of(id)]
 			else: it = ["A hat I don't have", hint(id)]
@@ -699,7 +705,7 @@ class Pockets extends Mini:
 			if said == "" and it[1] != "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
-		var tally: String = {1: "%d of %d found" % [G.finds.size(), Loot.FINDS.size()], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
+		var tally: String = {1: "%d of %d found. Carrying %d of %d" % [G.finds.size(), Loot.FINDS.size(), Heavy.load_(), Heavy.room(Game.me)], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
 			5: "%d of %d read" % [Prints.found(), Prints.LIST.size()], 6: "%d of %d oddities" % [G.photos.size(), Story.ODDITIES.size()]}.get(page, "") # what this page counts. "What's left to find" has the rest
 		if tally != "": text(area.position + Vector2(562, 502), tally, 20, UI.DIM)
 

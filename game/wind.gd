@@ -1,11 +1,11 @@
 class_name Wind
 ## His breath. He's a big man in sandals: he can run for a bit, and then he has to stop being chased by nobody.
-## Running uses it up, walking gets it back, standing still gets it back twice as fast. Walking's never any slower.
+## Running uses it up, walking gets it back, standing still gets it back twice as fast. Walking's never any slower for it (what does slow him is in extras/needs.gd).
 ## When there's something after him, or a clock on it, he doesn't notice he's tired (see `scared`), so nothing's lost for want of it.
 ## It isn't saved, and nothing but running reads it. The bar's in ui.gd (`breath`), and how he stands is in person.gd (`puffed`).
 
 const SPENT := 0.5 # how much he has to get back, once it's all gone, before he'll run again
-const SAY := ["Hold on. Hold ON. I've got a stitch. I've got several.", "Just... looking at... this bit of the ground.", "I'm not out of breath. I'm between BREATHS.", "Four minutes. That's what the gym teacher said. I've beaten it by three and a half the wrong way.",
+const SAY := ["Hold on. Hold ON. I've got a stitch. I've got several.", "Just... looking at... this bit of the ground.", "I'm not out of breath. I'm between breaths.", "Four minutes. That's what the gym teacher said. I've beaten it by three and a half the wrong way.",
 	"The human body wasn't built for this. It was built for chairs.", "Nobody's chasing me. So why am I running?", "My coat got home before I did.", "My sandals are fine. It's the rest of me.", "Go on without me. I'll be right... no. Go on.", "I ran a whole block. Somebody should've been timing it.",
 	"Is it always this much AIR out here?", "I've got my hands on my knees. That's how athletes rest.", "That's enough of that. That's enough of that for the year.", "It's the coat. It's the coat, and the legs, and the running.",
 	"I could hear my own heart. It was asking what we were doing.", "I'm pacing myself. This is the slow part of the pace.", "Forty more steps. Then forty more. Then I'm a PLAQUE on this spot."]
@@ -65,5 +65,5 @@ static func tick(g: Game, dt: float, running: bool) -> void:
 	else:
 		left = minf(1.0, left + dt / back() * (0.5 if g.norb.speed > 0.1 else 1.0))
 		if left >= SPENT: spent = false
-	g.norb.puffed = spent and G.hero == "Norb"
+	g.norb.puffed = (spent or Needs.dry and not Needs.spared(g)) and G.hero == "Norb"
 	g.ui.show_breath(left, spent, g.busy == 0 and not scared(g))

@@ -288,6 +288,15 @@ pushes it round with the pointer. The long hall: two more. Worked out with a sea
 Morris is by the chair, with two coffees. He's heard him the whole way. The tape is twenty minutes of a hallway, and then a man pushing a cup of coffee across to nobody.
 So somebody got in, the cameras didn't see him, and the council will want to talk to whoever did. That's only Morris.
 
+## Nobody's Canoe (sd_draw.gd)
+Three ways in. Bea Lockhart's car has had first prize in the 1971 firemen's raffle on its roof for forty seven years, because the drum jammed and nobody's
+won it. She can't use a car wash. The drum's in the room over the fire station, and Cyril Budge, the committee, sits in front of the door. Norb can hand him a card
+that says "BUSY" ($20, no game), talk (he invents answers for a form, and has to give the same ones when it's read back out of order; Small Talk 5 crosses one out and
+gives more time), or hide in the coats while Cyril does his rounds (creep from one lot to the next; he hears a step). A failed try puts him back in the street, and he can try any of them again.
+
+Inside the lid: "NO. 212. IT'S MINE. I PUT IT BACK." Cyril drew his own ticket in front of the whole fire department, and said it was jammed so they wouldn't talk. The ticket book
+says Bea bought the other four he had to sell. She wanted the canoe. He gives it to her, and he's got the paddle.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
