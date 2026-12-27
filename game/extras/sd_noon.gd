@@ -342,7 +342,8 @@ static func robot(g: Game) -> void:
 	Weather.force = ""
 	g.weather.amount = 0.0
 	if not wants("@" + HESTER): bad.call("no arrow back to her")
-	await s.use("@" + HESTER)
+	for i in 8: # he may say he'll come back later
+		if Sides.at(SIDE.id) != Sides.DONE: await s.use("@" + HESTER)
 	if Sides.at(SIDE.id) != Sides.DONE or hand() not in ["tin", "leaning"]: return bad.call("it's never noon")
 	if g.busy != 0 or absf(g.norb.position.y) > 0.01: bad.call("he's still up there")
 	for w: String in ["leaning", "tin"]:
