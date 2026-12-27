@@ -534,7 +534,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(-0.3, 0.16, 0.05), v(0.6, 0.32, 0.4), Color("b8935e"), 13)
 		"wy_planes":
 			m.size = v(2.6, 0.3, 1.2)
-			for i in ([9, 13, 18, 3][clampi(had if up > had or had >= 3 else had - 1, 0, 3)] as int): _plane(m, v(sin(i * 2.4) * (0.4 + i * 0.06), 0.07 + (i % 4) * 0.075, cos(i * 2.4) * (0.25 + i * 0.035)), i * 77.0, (i % 3) * 7.0 - 5.0, 1.8, i)
+			for i in ([9, 13, 18, 3][clampi(had if up > had or had >= 3 else had - 1, 0, 3)] as int): _plane(m, v(sin(i * 2.4) * (0.4 + i * 0.075), 0.07 + (i % 4) * 0.075, cos(i * 2.4) * (0.25 + i * 0.05)), i * 77.0, (i % 3) * 7.0 - 5.0, 1.25, i)
 			m.bar(v(1.3, 0, -0.5), v(1.3, 0.85, -0.5), 0.03, WOOD, 1, 0, 5).box(v(1.3, 0.92, -0.42), v(0.4, 0.3, 0.12), Color("5a7a9a")).box(v(1.3, 0.99, -0.35), v(0.24, 0.03, 0.02), DARK)
 			if had >= 3: m.say(v(1.3, 0.88, -0.35), Vector3.ZERO, "MAIL", 0.12, WHITE)
 		"wy_garage":
@@ -599,9 +599,8 @@ static func _plane(m: Kit.Mesher, at: Vector3, turn: float, tip: float, s := 1.0
 		var a := v(0, 0, 0.24)
 		var b := v(k * 0.25, 0.03, -0.17)
 		var d := v(0, 0, -0.16)
-		if k > 0: m.quad(a, b, d, a, c, 0, 0.18).quad(d, b, a, a, c, 0, 0.1)
-		else: m.quad(a, d, b, a, c, 0, 0.12).quad(b, d, a, a, c, 0, 0.1)
-	m.at(at, v(tip, turn, 0), Vector3.ONE * s).box(v(0, -0.035, -0.02), v(0.012, 0.07, 0.3), c.darkened(0.12)).at()
+		m.quad(a, b, d, d, c, 0, 0.16).quad(a, d, b, b, c.darkened(0.06), 0, 0.12) # paper's got two sides
+	m.at(at, v(tip, turn, 0), Vector3.ONE * s).box(v(0, -0.035, -0.02), v(0.012, 0.06, 0.3), c.darkened(0.16)).at()
 
 
 static func _toaster(m: Kit.Mesher, at: Vector3, c: Color) -> void:
