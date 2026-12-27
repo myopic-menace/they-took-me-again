@@ -1,6 +1,6 @@
 extends Control
 ## Can he see what he's come for? Whatever there is to use out of doors, in every place with a sky, has to show from where he'd stand
-## to use it: either nothing's in front of it, or what is in front is a building that leaves that bit out (building.gdshader).
+## to use it: either nothing's in front of it, or what is in front is a building that goes down for it (Place._see_round), without him losing sight of it.
 ## godot --headless --path game res://tests/behind.tscn [-- --part=0/3] [-- --place=pudding] [-- --before]
 
 const LOOK := Vector3(0.5997, 0.5299, 0.5997) # from a thing to the camera, see Stage.cam
@@ -8,6 +8,7 @@ const PLACES := ["pudding", "farm", "east", "moon", "hill", "con", "lake", "fair
 
 var _tri := {}
 var _as_it_was := false
+var _down := {} # the buildings that have gone down to show it
 
 
 func _ready() -> void:
@@ -31,6 +32,7 @@ func _ready() -> void:
 		if not p.sky: continue
 		add_child(p)
 		p._sort_parts()
+		for id: String in p._parts: p._parts[id][5] = p._hides(id)
 		for id: String in p.things: # and what he walks up to because it's tall mustn't come apart when he gets there
 			var t: Dictionary = p.things[id]
 			if not is_instance_valid(t.node) or not t.node is GeometryInstance3D or t.node.get_meta("kind", "") == "oh_corn": continue
@@ -57,7 +59,13 @@ func _ready() -> void:
 			var stand := _stand(p, t)
 			if stand == Vector3.INF: continue # tests/reach.gd's business
 			n += 1
+			_down = {}
+			p._beside.assign([id])
 			var why := _hidden(p, t, stand, near, whose)
+			p._round = _down # and the ones that are down don't leave it in the dark
+			p.looks_from = stand
+			if why == "" and p.dark(t.at): why = "the dark behind " + str(_down.keys())
+			p._round = {}
 			if why != "":
 				bad += 1
 				print("HIDDEN %s %s (%s) at %.1f, %.1f from %.1f, %.1f: %s" % [k, id, t.name, t.at.x, t.at.z, stand.x, stand.z, why])
@@ -110,7 +118,7 @@ func _hidden(p: Place, t: Dictionary, stand: Vector3, near: Dictionary, whose: D
 				if q[0] == node or node.is_ancestor_of(q[0]) or not (q[1] as AABB).intersects_ray(at, LOOK): continue
 				if (q[1] as AABB).grow(0.02).has_point(at) and not whose.has(q[0]): continue # it's part of that
 				var hit := _meets(q[0], at)
-				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], hit, stand): continue
+				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], at, hit, stand): continue
 				if whose.has(q[0]) and _front(p._parts[whose[q[0]]][2], t.at): continue
 				gone += 1
 				by = "%s%s" % [q[0].get_meta("kind", q[0].get_parent().get_meta("kind", "a wall or a roof")), " of " + str(whose[q[0]]) if whose.has(q[0]) else ""]
@@ -143,11 +151,10 @@ func _meets(q: MeshInstance3D, at: Vector3) -> Vector3:
 	return Vector3.INF if hit.is_empty() else q.global_transform * (hit.position as Vector3)
 
 
-## What in_the_way() in world.gdshaderinc does, for one spot on a building.
-func _left_out(p: Place, id: String, hit: Vector3, stand: Vector3) -> bool:
-	if _as_it_was: return false
-	var r: Rect2 = p._parts[id][2]
-	var side := minf(hit.x - r.position.x, hit.z - r.position.y) / 1.1316 # metres down
-	if side + 0.15 >= hit.y: return false
-	if side * 1.6 < -0.3 and hit.y < 1.0: return false
-	return Place._behind_it(r, stand)
+## Whether it goes down when he's standing there, and is out of the way then.
+func _left_out(p: Place, id: String, at: Vector3, hit: Vector3, stand: Vector3) -> bool:
+	if _as_it_was or hit.y <= Place.LOW or not p._worth_it(id, stand): return false
+	_down[id] = 1.0
+	if at.y >= Place.LOW: return true
+	var top := at + LOOK * (Place.LOW - at.y) / LOOK.y # it's still that high
+	return not (p._parts[id][2] as Rect2).has_point(Vector2(top.x, top.z))

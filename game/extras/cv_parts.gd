@@ -111,9 +111,11 @@ static func doors(m: Kit.Mesher, x: float, z: float, h: float, c: Color, glass :
 
 ## What's on the roof, and hums.
 static func vents(m: Kit.Mesher, y: float, l: Array) -> void:
+	m.loose = true
 	for q: Array in l:
 		bx(m, q[0], q[0] + 1.3, q[1], q[1] + 1.0, y, y + 0.75, STEEL.darkened(0.15), 10)
 		m.at().cyl(v(q[0] + 0.65, y + 0.75, q[1] + 0.5) + O, 0.36, 0.36, 0.08, DARK, 0, 0, 10)
+	m.loose = false
 
 
 ## The ground floor, but for the hole in the front where there's a real room with real walls. `r` is that room. The rest is closed off
@@ -144,6 +146,7 @@ static func hall(m: Kit.Mesher) -> void:
 	portico(m, 9.6, 20.4, 10.0, 1.7, 4.9, 6, 1.7, STONE, Color("7a8a80"))
 	words(m, "CITY HALL", 15.0, 5.2, 11.74, 0.56, Color("3a3228"))
 	# the clock tower
+	m.loose = true
 	bx(m, 12.7, 17.3, 2.7, 7.3, 6.0, 6.9, STONE, 13)
 	bx(m, 13.0, 17.0, 3.0, 7.0, 6.9, 10.0, c, 13)
 	ledge(m, 13.0, 17.0, 3.0, 7.0, 10.0, 0.25)
@@ -154,6 +157,7 @@ static func hall(m: Kit.Mesher) -> void:
 	m.at().ball(v(15.0, 10.95, 5.0) + O, v(0.5, 0.6, 0.5), BRASS, 0, 0.1)
 	m.cyl(v(15.0, 11.7, 5.0) + O, 2.35, 2.35, 0.2, STONE, 13, 0, 16).soft(v(15.0, 11.9, 5.0) + O, v(4.0, 3.2, 4.0), 99.0, Color("5f9a88"), 0, 0, 8, 16)
 	m.bar(v(15.0, 13.4, 5.0) + O, v(15.0, 14.6, 5.0) + O, 0.05, BRASS).ball(v(15.0, 14.6, 5.0) + O, v(0.16, 0.16, 0.16), BRASS)
+	m.loose = false
 	vents(m, 6.05, [[3.0, 3.0], [24.0, 4.0]])
 
 
@@ -187,18 +191,22 @@ static func court(m: Kit.Mesher) -> void:
 	bx(m, 19.95, 21.05, 8.98, 9.08, 0, 2.15, Color("4a5a62"), 10)
 	bx(m, 20.25, 20.75, 9.02, 9.12, 1.45, 1.7, DARK)
 	words(m, "JAIL", 20.5, 3.1, 9.16, 0.5, Color("e8dcb8"))
+	m.loose = true
 	for i in 10: m.at().bar(v(16.2 + i * 0.96, 3.8, 9.0) + O, v(16.2 + i * 0.96, 4.7, 9.0) + O, 0.025, STEEL, 0, 0, 4)
 	for i in 9: m.bar(v(25.0, 3.8, 1.0 + i) + O, v(25.0, 4.7, 1.0 + i) + O, 0.025, STEEL, 0, 0, 4)
 	for y: float in [4.0, 4.3, 4.6]: m.bar(v(16.0, y, 9.0) + O, v(25.0, y, 9.0) + O, 0.015, STEEL, 0, 0, 3).bar(v(25.0, y, 1.0) + O, v(25.0, y, 9.0) + O, 0.015, STEEL, 0, 0, 3)
+	m.loose = false
 
 
 static func fire(m: Kit.Mesher) -> void:
 	var c := Color("a0463a")
 	mass(m, 0, 18, 0, 10, 0, 5.2, c, 2, Color("5a4a46"))
 	ledge(m, 0, 18, 0, 10, 3.35, 0.14, TRIM, 0.08)
+	m.loose = true
 	mass(m, 14.6, 18.3, 5.0, 10.3, 5.0, 8.6, c.darkened(0.05), 2, Color("5a4a46")) # where the hoses dry
 	wins(m, 15.2, 17.7, 10.3, 1, 6.3, 0.9, 1.4)
 	wins(m, 5.8, 9.5, 18.3, 2, 6.3, 0.8, 1.4, true)
+	m.loose = false
 	wins(m, 0.6, 14.4, 10.0, 6, 3.8, 1.0, 0.95)
 	wins(m, 0.8, 9.2, 18.0, 4, 3.8, 1.0, 0.95, true)
 	wins(m, 0.8, 9.2, 18.0, 3, 1.0, 1.0, 1.2, true)
@@ -248,12 +256,16 @@ static func hosp(m: Kit.Mesher) -> void:
 	words(m, "HOSPITAL", 10.0, 2.93, 15.12, 0.42, Color("2a6a70"))
 	for x: float in [5.9, 14.1]: post(m, x, 14.6, 0, 2.75, 0.13, Color("e0e0d8"))
 	# the big one, so that it can be found
+	m.loose = true
 	for x: float in [3.0, 5.0]: bx(m, x - 0.06, x + 0.06, 10.4, 10.52, 7.2, 8.0, STEEL)
 	bx(m, 2.7, 5.3, 10.3, 10.55, 7.9, 10.0, Color("2a5a9a"))
 	words(m, "H", 4.0, 8.95, 10.57, 2.0, Color("f4f0e4"))
+	m.loose = false
 	vents(m, 7.25, [[10.0, 3.0], [14.0, 6.0], [20.0, 3.0]])
+	m.loose = true
 	m.at().cyl(v(21.5, 7.25, 8.0) + O, 2.2, 2.2, 0.12, Color("6a6e70"), 13, 0, 20)
 	for q: Array in [[20.6, 20.85, 7.0, 9.0], [22.15, 22.4, 7.0, 9.0], [20.85, 22.15, 7.9, 8.1]]: bx(m, q[0], q[1], q[2], q[3], 7.36, 7.4, Color("e8d050"))
+	m.loose = false
 
 
 static func bus(m: Kit.Mesher) -> void:
@@ -262,21 +274,26 @@ static func bus(m: Kit.Mesher) -> void:
 	round_room(m, 22, 9, CvTown.INFO.bus.room, 2.6, c, 14)
 	ledge(m, 0, 22, 0, 9, 2.5, 0.75, c.lightened(0.08), 0.24)
 	for y: float in [2.62, 2.88]: ledge(m, 0, 22, 0, 9, y, 0.1, red, 0.27)
+	m.loose = true
 	mass(m, 2.4, 16.0, 0.6, 7.4, 3.2, 4.4, c, 14, Color("6e6a64"), red)
 	wins(m, 3.0, 15.4, 7.4, 7, 3.45, 1.3, 0.55)
 	wins(m, 1.0, 6.8, 16.0, 3, 3.45, 1.3, 0.55, true)
+	m.loose = false
 	bx(m, 0, 22, 0, 9, 3.2, 3.27, Color("6e6a64"), 13)
 	wins(m, 18.4, 21.6, 9.07, 2, 1.0, 1.0, 1.1)
 	wins(m, 0.8, 8.2, 22.07, 4, 1.0, 1.1, 1.1, true)
 	# a fin, for no reason
 	bx(m, 16.4, 18.0, 5.4, 9.5, 0, 8.0, red, 14)
+	m.loose = true
 	for i in 3: bx(m, 16.25 - i * 0.02, 16.42, 5.2, 9.62, 3.6 + i * 1.6, 3.72 + i * 1.6, c.lightened(0.1))
+	m.loose = false
 	words(m, "B\nU\nS", 17.2, 5.9, 9.52, 1.25, Color("fff0c8"))
 	words(m, "BUS", 18.03, 6.6, 7.45, 1.3, Color("fff0c8"), true)
-	# a roof over nobody
+	m.loose = true # a roof over nobody
 	bx(m, 22.0, 32.0, 1.6, 4.0, 3.0, 3.2, c.lightened(0.08), 13)
 	bx(m, 22.0, 32.1, 3.95, 4.1, 2.94, 3.28, red)
 	for x: float in [25.0, 31.4]: post(m, x, 2.8, 0, 3.0, 0.12, Color("e0dcd0"))
+	m.loose = false
 
 
 static func rec(m: Kit.Mesher) -> void:
@@ -308,8 +325,10 @@ static func rec(m: Kit.Mesher) -> void:
 
 
 static func old(m: Kit.Mesher) -> void: # the senior center. The walls and the roof are place.gd's
+	m.loose = true
 	m.at(v(9.0, 3.5, 4.0) + O).cyl(v(0, 0.3, 0), 0.05, 0.05, 1.7, STEEL).at()
 	bx(m, 8.4, 9.6, 3.98, 4.03, 5.1, 5.25, BRASS)
+	m.loose = false
 
 
 static func water_works(m: Kit.Mesher) -> void:
@@ -321,6 +340,7 @@ static func water_works(m: Kit.Mesher) -> void:
 	bx(m, 0.7, 8.3, 7.02, 7.12, 2.75, 3.4, Color("2a5a7a"))
 	words(m, "WATER WORKS", 4.5, 3.06, 7.14, 0.42, Color("e8f0e8"))
 	vents(m, 3.85, [[2.0, 2.0], [5.0, 3.0]])
+	m.yard = true
 	for q: Array in [[15.0, 5.0, 4.2], [25.0, 5.0, 4.2]]: # going round, very slowly
 		var at := v(q[0], 0, q[1]) + O
 		m.at().cyl(at, q[2], q[2], 1.3, Color("a8a8a0"), 13, 0, 28)
@@ -334,6 +354,7 @@ static func water_works(m: Kit.Mesher) -> void:
 		m.bar(v(9.0, 0.8, z) + O, v(11.0, 0.8, z) + O, 0.32, Color("3a7ab0"), 0, 0, 10)
 		m.at(v(9.9, 0.8, z) + O, v(0, 0, 90)).cyl(v(0, -0.08, 0), 0.42, 0.42, 0.16, Color("2a5a8a"), 0, 0, 12).at()
 	m.bar(v(19.0, 0.6, 5.0) + O, v(21.0, 0.6, 5.0) + O, 0.3, Color("3a7ab0"), 0, 0, 10)
+	m.yard = false
 
 
 static func power(m: Kit.Mesher) -> void:
@@ -344,12 +365,15 @@ static func power(m: Kit.Mesher) -> void:
 	wins(m, 2.4, 9.6, 16.0, 2, 2.2, 1.9, 2.9, true, Color("3a3a3c"), 3)
 	bx(m, 1.2, 14.8, 10.02, 10.26, 5.3, 5.95, Color("26303a"))
 	words(m, "POWER & LIGHT", 8.0, 5.6, 10.28, 0.56, Color("ffd87a"))
+	m.loose = true
 	for i in 3: # three chimneys, one of them only for show
 		var x := 3.0 + i * 5.0
 		m.at().cyl(v(x, 5.8, 4.4) + O, 0.95, 0.68, 7.4, Color("9a6a58"), 2, 0, 16)
 		for y: float in [11.4, 12.3]: m.cyl(v(x, y, 4.4) + O, 0.78, 0.76, 0.45, Color("e8e0d0"), 0, 0, 16)
 		m.cyl(v(x, 13.2, 4.4) + O, 0.78, 0.78, 0.14, DARK, 0, 0, 16)
 		m.ball(v(x, 13.45, 4.4) + O, v(0.1, 0.1, 0.1), Color("ff3a2a"), 0, 3.0, 5, 8)
+	m.loose = false
+	m.yard = true
 	for i in 3: # and what comes out
 		var x := 19.6 + i * 3.4
 		bx(m, x - 1.0, x + 1.0, 3.6, 5.4, 0.1, 2.0, Color("7a8a80"), 10)
@@ -361,6 +385,7 @@ static func power(m: Kit.Mesher) -> void:
 		for q: Array in [[-0.5, 0.5], [0.5, 0.5], [-0.5, -0.5], [0.5, -0.5]]: m.at().bar(v(x + q[0], 0, 8.2 + q[1]) + O, v(x + q[0] * 0.3, 6.6, 8.2 + q[1] * 0.3) + O, 0.05, STEEL, 0, 0, 4)
 		for y in 5: m.bar(v(x - 0.45 + y * 0.05, y * 1.2, 8.6 - y * 0.05) + O, v(x + 0.4 - y * 0.05, y * 1.2 + 1.2, 8.6 - y * 0.07) + O, 0.03, STEEL, 0, 0, 3)
 	for y: float in [4.6, 6.0]: m.at().bar(v(17.4, y, 8.2) + O, v(29.0, y, 8.2) + O, 0.07, STEEL, 0, 0, 5)
+	m.yard = false
 
 
 # ---------------------------------------------------------------- the schools
@@ -381,10 +406,12 @@ static func elem(m: Kit.Mesher) -> void:
 	bx(m, 13.9, 18.1, 9.8, 11.2, 2.5, 2.7, Color("3a6a9a"))
 	bx(m, 11.8, 20.2, 9.82, 9.95, 4.75, 5.4, Color("e8dcc0"))
 	words(m, "ELEMENTARY", 16.0, 5.06, 9.97, 0.58, Color("8a3a2a"))
+	m.loose = true
 	bx(m, 14.9, 17.1, 3.6, 5.8, 5.4, 6.6, Color("e8e0d0"), 9) # the bell
 	for q: Array in [[15.05, 3.75], [16.95, 3.75], [15.05, 5.65], [16.95, 5.65]]: bx(m, q[0] - 0.1, q[0] + 0.1, q[1] - 0.1, q[1] + 0.1, 6.6, 7.7, Color("e8e0d0"))
 	m.at().cyl(v(16, 6.85, 4.7) + O, 0.42, 0.2, 0.6, BRASS, 0, 0.05, 12)
 	m.at(v(16, 7.7, 4.7) + O, v(0, 45, 0)).cyl(v(0, 0, 0), 1.9, 0.03, 1.4, Color("4a5a60"), 3, 0, 4).at()
+	m.loose = false
 
 
 static func mid(m: Kit.Mesher) -> void:

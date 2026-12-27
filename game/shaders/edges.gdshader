@@ -7,6 +7,24 @@ uniform sampler2D normals : hint_normal_roughness_texture, filter_nearest;
 uniform float strength = 0.5;
 global uniform vec3 player_at;
 global uniform float mist;
+uniform float lines = 1.0; // 0 without the outlines: then it's only here for the dark behind a building
+// The buildings that are down so that he can be seen (Place._see_round). They're still in his way: what's on the far side is dark.
+uniform int lows = 0;
+uniform vec4 low[4]; // where each one stands: x, z, and the far corner
+uniform float low_how[4];
+uniform vec2 eye; // where he is
+global uniform vec4 far_off;
+
+// How many metres of a building there are between him and that spot. On top of it there are none.
+float through(vec2 to, float high, vec4 r) {
+	if (high > 0.55 && all(greaterThan(to, r.xy - 0.12)) && all(lessThan(to, r.zw + 0.12))) return 0.0;
+	vec2 d = to - eye;
+	d += vec2(abs(d.x) < 0.001 ? 0.001 : 0.0, abs(d.y) < 0.001 ? 0.001 : 0.0);
+	vec2 a = (r.xy - eye) / d; vec2 b = (r.zw - eye) / d;
+	float in_ = max(max(min(a.x, b.x), min(a.y, b.y)), 0.0);
+	float out_ = min(min(max(a.x, b.x), max(a.y, b.y)), 1.0);
+	return max(out_ - in_, 0.0) * length(d);
+}
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
 float far(vec2 uv, mat4 inv) {
 	vec4 v = inv * vec4(uv * 2.0 - 1.0, texture(depths, uv).r, 1.0);
@@ -25,13 +43,17 @@ void fragment() {
 		if (abs(e) < 0.15) crease += step(0.35, 1.0 - dot(n, m)) * step(dot(m, vec3(0.3, 0.8, 0.4)), dot(n, vec3(0.3, 0.8, 0.4)));
 	}
 	vec3 c = texture(screen, SCREEN_UV).rgb;
-	float show = 1.0;
-	if (mist > 0.0) { // the fog takes the outlines too, or the town's a pencil drawing
-		vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
-		vec3 w = (INV_VIEW_MATRIX * vec4(v.xyz / v.w, 1.0)).xyz;
-		if (w.y < 500.0) show -= mist * smoothstep(2.0, 11.0, length(w.xz - player_at.xz)) * 0.9;
-	}
+	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
+	vec3 at = (INV_VIEW_MATRIX * vec4(v.xyz / v.w, 1.0)).xyz;
+	float show = lines;
+	if (mist > 0.0 && at.y < 500.0) show *= 1.0 - mist * smoothstep(2.0, 11.0, length(at.xz - player_at.xz)) * 0.9; // the fog takes the outlines too, or the town's a pencil drawing
 	c *= 1.0 - clamp(edge, 0.0, 1.0) * strength * show;
-	c *= 1.0 + clamp(crease, 0.0, 1.0) * 0.16 * step(edge, 0.1);
+	c *= 1.0 + clamp(crease, 0.0, 1.0) * 0.16 * step(edge, 0.1) * lines;
+	if (lows > 0 && at.y < 500.0) {
+		vec3 out_ = (INV_VIEW_MATRIX * vec4(n, 0.0)).xyz; // a wall belongs to the side it faces
+		float dark = 0.0;
+		for (int i = 0; i < lows; i++) dark = max(dark, smoothstep(0.1, 1.8, through(at.xz + out_.xz * 0.3, at.y, low[i])) * low_how[i]);
+		c = mix(c, far_off.rgb, dark);
+	}
 	ALBEDO = c;
 }
