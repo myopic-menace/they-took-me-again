@@ -190,6 +190,8 @@ func _opening() -> void:
 	if s._enough(): fail("The Board comes from cases that have nothing to do with it")
 	for k: String in Story.ENDS.keys().slice(0, Story.ENOUGH): G.cases[k] = -1
 	if not s._enough(): fail("%d loose ends aren't enough for The Board" % s.ends().size())
+	G.cases.erase(Story.ENDS.keys()[0]) # one short, so what's left has got a red pin, and could be opened
+	if s._enough() or s.pinned().is_empty() or s.pinned().any(func(k: String) -> bool: return not Story.ENDS.has(k)): fail("the red pins are in %s" % [s.pinned()])
 	G.cases = was
 	var n := 0
 	G.cred = 500 # everybody's heard of him

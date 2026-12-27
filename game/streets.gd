@@ -85,7 +85,7 @@ const GROUNDS := {
 	"power": [Rect2i(130, 270, 50, 16), 3, "Power station"], "water": [Rect2i(186, 270, 48, 16), 3, "Water works"], "factory2": [Rect2i(246, 270, 60, 16), 3, "Factory"], "radio": [Rect2i(312, 270, 40, 16), 3, "Radio station"],
 }
 ## Bits of open ground that somebody else's story needs, kept clear: [x, z, stage]. Ask before moving one.
-const SPOTS := {"bi_hedge": [22.5, 28.5, 1], "bi_home": [20.8, 36.0, 1], "bi_wheel": [-98.0, 65.0, 1], "bi_chain": [182.0, 120.0, 2], "bi_seat": [242.0, 232.0, 3]}
+const SPOTS := {"bi_hedge": [22.5, 28.5, 1], "bi_home": [20.8, 36.0, 1], "bi_wheel": [-98.0, 65.0, 1], "bi_chain": [-52.6, 119.2, 1], "bi_seat": [73.4, 111.0, 1]}
 ## Who builds what: each has a `static func build(p: Place, key: String, x: int, z: int)`, for a building of 10 by 8 with its door
 ## in the south side, and does nothing for a key it hasn't got.
 const BUILDERS := {"shop": "res://extras/shops.gd", "food": "res://extras/eats.gd", "service": "res://extras/services.gd"}

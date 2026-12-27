@@ -923,7 +923,7 @@ class Menu extends Mini:
 			for i in rows.size():
 				if row_rect(i).has_point(mouse_at(e)):
 					get_viewport().set_input_as_handled()
-					go(i, -1 if turns(i) and Rect2(row_rect(i).end - Vector2(60, row_rect(i).size.y), Vector2(28, row_rect(i).size.y)).has_point(mouse_at(e)) else 1) # on the "<", it goes back
+					go(i, -1 if turns(i) and Rect2(row_rect(i).end - Vector2(60 * Kit.large, row_rect(i).size.y), Vector2(28 * Kit.large, row_rect(i).size.y)).has_point(mouse_at(e)) else 1) # on the "<", it goes back
 					break
 
 	func go(i: int, way: int) -> void:

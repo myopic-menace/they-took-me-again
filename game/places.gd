@@ -194,7 +194,7 @@ static func _plunketts(p: Place) -> void:
 	p.put("fridge", 15.5, 28.5, 0, {"c": "b8c8a4"}, u("fridge", "Fridge", "Meatloaf, labeled \"NOT YOURS\". Meatloaf, labeled \"NORBERT\". A third meatloaf, unlabeled. That's for emergencies."))
 	p.put("counter", 16.5, 28.35, 0, {"on": "microwave"}, u("microwave", "Microwave", "Set to 88:88. It has always been 88:88."))
 	p.put("sink", 17.5, 28.35, 0, {}, u("sink", "Sink", "Eleven cups. All mine. I use one a day and I plan ahead."))
-	p.put("stove", 18.45, 28.4, 0, {}, u("stove", "Stove", "Something is simmering. It's always simmering. The pot has never been washed. That IS the recipe."))
+	p.put("stove", 18.45, 28.4, 0, {}, u("stove", "Stove", "Something is simmering. It's always simmering. The pot's older than I am. The pot IS the recipe."))
 	p.put("counter", 19.5, 28.35, 0, {"on": "tupperware"}, u("tupper", "Tupperware", "Mom's Tupperware. Every lid is accounted for. She has a ledger."))
 	p.put("table", 17.0, 31.6, 0, {"set": 1}, u("table", "Kitchen table", "She set two places. It's {clock}. She set them for breakfast."))
 	p.put("chair", 16.6, 30.85, 0)
@@ -479,7 +479,7 @@ static func _lanes(p: Place) -> void:
 	p.put("bar", 72.8, 61.4, 90, {"w": 2.2, "c": "6a4a8a", "till": 1, "p": 17})
 	p.put("trophies", 71.9, 49.4, 0, {}, u("trophies", "League trophies"))
 	p.put("booth", 62.0, 60.9, 90, {"c": "4a6a8a"})
-	p.put("arcade", 60.6, 58.6, 90, {"t": "ALLEY CAT", "c": "7a3a3a"}, u("alleycat", "Alley Cat", "Out of order since the alley cat got in. He's got the high score."))
+	p.put("arcade", 60.6, 58.6, 90, {"t": "ALLEY CAT", "c": "7a3a3a", "still": true}, u("alleycat", "Alley Cat", "Out of order since the alley cat got in. He's got the high score."))
 	for q: Vector2 in [Vector2(63, 60), Vector2(68, 60), Vector2(72, 54)]:
 		p.put("bulb", q.x, q.y, 0, {"lc": "ffc0e0", "e": 1.3, "r": 7.0}, {"free": true})
 	p.put("tube", 65.6, 52.0, 0, {"lc": "c0d0ff"}, {"free": true})
@@ -574,7 +574,7 @@ static func farm(p: Place) -> void:
 	p.put("hay", 7.0, 6.3)
 	for q: Vector2 in [Vector2(9.0, 6.0), Vector2(10.2, 6.0), Vector2(16.8, 6.4), Vector2(16.8, 7.6), Vector2(5.0, 15.6)]:
 		p.put("baleblock", q.x, q.y)
-	p.put("tractor", 14.0, 8.4, 20, {}, u("tractor", "Tractor", "The tractor runs. Gus says it runs away, mostly."))
+	p.put("tractor", 14.6, 13.4, 20, {}, u("tractor", "Tractor", "The tractor runs. Gus says it runs away, mostly."))
 	p.put("workbench", 12.4, 5.5, 0, {}, u("farmbench", "Gus's bench", "WD-40, a hammer, and a book: \"So You've Been Abducted\". The bookmark's on page two."))
 	p.put("trough", 6.0, 12.6, 0)
 	p.put("cow", 6.6, 10.6, 100, {"t": "46"}, u("cow46", "Cow 46", "Tag 46. She's seen things. She won't blink about it."))

@@ -74,10 +74,15 @@ static func front(p: Place, what: String) -> Vector3:
 ## And where the next one stands: whichever side there's room, and not in anybody.
 static func beside(p: Place, at: Vector3, from: Vector3, taken: Array = []) -> Vector3:
 	var best := Vector3.INF
+	var least := INF
 	for i in 8:
 		var by := p.nearest_free(at + Vector3(BESIDE, 0, 0).rotated(Vector3.UP, i * PI / 4.0))
 		if by.distance_to(at) < 0.85 or by.distance_to(at) > 2.0 or not p.clear(by, at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(by) < 0.7): continue
-		if not best.is_finite() or by.distance_to(from) < best.distance_to(from): best = by
+		var off := (by - at).normalized()
+		var far := by.distance_to(from) + (5.0 if absf(off.x + off.z) > 1.2 else 0.0) # right in front of him or behind him, one of them hides the other
+		if far < least:
+			least = far
+			best = by
 	return best if best.is_finite() else from
 
 

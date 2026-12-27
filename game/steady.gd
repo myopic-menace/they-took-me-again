@@ -23,7 +23,7 @@ func _input(e: InputEvent) -> void:
 	var was: int = _was.get(k, 0)
 	var on := 0.55 if was == 0 else 0.4 # it has to come back a bit before it counts again
 	var now := int(signf(e.axis_value)) if absf(e.axis_value) > on else 0
-	if now != 0 and _page() is Mini.Computer and absf(Input.get_joy_axis(e.device, e.axis ^ 1)) > absf(e.axis_value): # going down a page, a bit crooked: that's not a turn to the next tab
+	if now != 0 and _listed(_page()) and absf(Input.get_joy_axis(e.device, e.axis ^ 1)) > absf(e.axis_value): # going down a page, a bit crooked: that's not a turn to the next tab
 		get_viewport().set_input_as_handled()
 		return
 	_was[k] = now
@@ -35,6 +35,10 @@ func _page() -> Mini:
 	var g := Game.me
 	if g == null or not is_instance_valid(g) or g.robot or g.ui == null or g.ui.over.get_child_count() == 0: return null
 	return g.ui.over.get_child(-1) as Mini
+
+
+## A page or a menu, where sideways does something else altogether than up and down.
+func _listed(m: Mini) -> bool: return m is Mini.Menu or m is ButtonsPage and not m.asking or m != null and Game.is_page(m) and not m is Atlas
 
 
 ## Sideways goes on by itself along a page, and up and down a loudness. It doesn't flick a switch on and off, or run through the tabs.
