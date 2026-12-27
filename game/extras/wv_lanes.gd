@@ -163,7 +163,8 @@ class Lane extends Mini.Bowl:
 			draw_rect(Rect2(at + Vector2(55, 6), Vector2(80, 22)), Color("b8e88a"))
 			draw_circle(at + Vector2(70, 17), 9, Color("e8ffd0"))
 			for x: float in [80.0, 110.0]: draw_line(at + Vector2(x, 6), at + Vector2(x, 28), Color("3a4a2a"), 2.0)
-			middle(at + Vector2(95, 58), "Leans to the right", 19, UI.DIM)
+			draw_rect(Rect2(at + Vector2(0, 38), Vector2(190, 28)), Color("121416"))
+			middle(at + Vector2(95, 58), "Leans to the right", 19, UI.TEXT)
 		if lane == 2: _cat(o_ + Vector2(cat, cat_y))
 		if lane == 3:
 			var r := Rect2(o_.x - 150, area.position.y + 56, 300, 440)

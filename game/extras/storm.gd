@@ -33,6 +33,7 @@ static func in_block(q: Vector3) -> bool: return BLOCK.has_point(Vector2(q.x, q.
 
 ## Whatever he's after at the moment is nowhere near there.
 static func clear(g: Game, k: String) -> bool:
+	if k == "custard" and (Clients.on("cl_twice") or Clients.on("tn2") and Clients.at("tn2") >= 3): return false # the Petersons are wanted somewhere else
 	var to: Variant = g.story.target()
 	if to is Vector3 and (to as Vector3).distance_to(at(k)) < ROOM: return false
 	return g.place.key != "pudding" or g.norb.position.distance_to(at(k)) > 60.0
@@ -176,7 +177,7 @@ static func use(s: Story, id: String) -> bool:
 		return true
 	if id != "st_box": return false
 	if not dark(g.place):
-		g.bark("It's green. I did that.")
+		g.bark("It's green now. I did that.")
 		return true
 	g.lock()
 	await g.talk([["Norb", "\"TRIPPED. PUSH UP TO RESET.\" The whole block's dark, and there's a sign."]])
@@ -194,7 +195,9 @@ static func use(s: Story, id: String) -> bool:
 	await g.wait(1.4)
 	g.cam_back()
 	g.loose()
-	await g.talk([["Tilly", "[From a window.] HEY! I was winning!"], ["Norb", "At what?"], ["Tilly", "Flashlight tag!"], ["Norb", "Against who?"], ["Tilly", "Nobody else had a flashlight!"]])
+	const KID := "Some Kid"
+	if Hours.dark(g.hour): await g.talk([[KID, "[From a window.] HEY! I was winning!"], ["Norb", "At what?"], [KID, "Flashlight tag!"], ["Norb", "Against who?"], [KID, "Nobody else had a flashlight!"]])
+	else: await g.talk([[KID, "[From a window.] HEY! I was winning!"], ["Norb", "At what?"], [KID, "Hide and seek! I was in the closet!"], ["Norb", "Who's looking for you?"], [KID, "Nobody, yet!"]])
 	Purse.earn(g, 5, "It was in the box, in an envelope. \"FOR WHOEVER READS THE SIGN.\"")
 	return true
 

@@ -229,6 +229,7 @@ static func due() -> Dictionary:
 	var l := every()
 	if l.any(func(c: Dictionary) -> bool: return sub("known").has(c.id) and not done(c.id)): return {}
 	l = l.filter(func(c: Dictionary) -> bool: return not known(c.id) and Standing.rank() >= int(c.client.rank) and (Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.from)) and (not c.client.has("office") or Office.mine()))
+	if Storm.tree() == "custard": l = l.filter(func(c: Dictionary) -> bool: return c.id != "cl_twice") # they've each got one side of a tree
 	return {} if l.is_empty() else l[0]
 
 

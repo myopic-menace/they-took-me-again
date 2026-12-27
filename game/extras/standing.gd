@@ -224,7 +224,7 @@ class Card extends Mini:
 		var l: Array = [["points", "+%d" % o.points, "Good Boy Point%s" % ("" if o.points == 1 else "s"), FOR.points]]
 		l.append(["cred", "+%d" % o.cred, "Credibility", "New rank: %s" % RANKS[o.rank][1] if o.rank > 0 else "The top rank there is" if Standing.along(G.cred) >= 1.0 else FOR.cred])
 		var told: bool = o.get("clean", false) and Cases.closed() >= Clean.FROM # clean work's a part of what each of them pays
-		if int(o.get("client", 0)) > 0: l.append(["cash", "+$%d" % o.client, "from %s" % o.c.client.who, "$%d of it is for clean work" % Clients.tip(o.c) if told else "For taking it on"])
+		if int(o.get("client", 0)) > 0: l.append(["cash", "+$%d" % o.client, "from %s" % o.c.client.who, "$%d of it is for clean work" % Clients.tip(o.c) if told else o.c.client.get("for", "For taking it on")])
 		if int(o.get("cash", 0)) > 0: l.append(["cash", "+$%d" % o.cash, "from the Post", FOR.cash if why else "$%d of it is for clean work" % Clean.worth(o.c) if told else Purse.so_far().left(1).to_upper() + Purse.so_far().substr(1)])
 		if o.level > 0: l.append(["detect", "Level %d" % o.level, "Detecting", FOR.detect])
 		if o.keep: l.append(["gift", "New", "in his pockets", "It's in his coat"])

@@ -40,7 +40,7 @@ const BACK := [
 
 const CASES := [
 	{"id": "cl_noon", "from": 3, "turn": 10, "sticker": "donut", "tell": 1, "proves": [1, 2], "title": "The Usual Bench",
-		"client": {"who": "Lyle", "rank": 2, "pay": 12, "after": "cl_dollar",
+		"client": {"who": "Lyle", "rank": 2, "pay": 12, "for": "For listening, all that time", "after": "cl_dollar",
 			"call": [["A Man's Voice", "...It's me. I've got the machine again. That's all right."], ["A Man's Voice", "I was on the bench at noon, outside the bank. I'd made two. I've eaten both of them every day this week."],
 				["A Man's Voice", "If you'd rather I didn't, just say so, and I'll only make the one."], ["Norb", "I don't know who that is."], ["Norb", "And he doesn't know who I am. He's got the wrong number."], ["Norb", "There's a man sitting on a bench, and nobody's told him."]]},
 		"lead": "A man's been leaving messages on my machine. They aren't for me. Every day at noon, he sits on a bench outside First Pudding Savings with two sandwiches, and nobody comes.",
@@ -56,9 +56,9 @@ const CASES := [
 		"q": ["Somebody's casing the bank, at lunch", "He has been calling you. He got me", "He's in love with the building"], "right": 1,
 		"wrong": ["He'd be very welcome, dear. It'd be somebody to talk to.", "", "It's a handsome door. But I don't think he'd bring it a sandwich."],
 		"after": [["Norb", "It's Lyle. His ones look like sevens. He's been telling it all to my machine."], ["Marlene", "Telling what, dear?"], ["Norb", "He's right outside, every day, at noon. He makes two. He cuts the crusts off yours."], ["Marlene", "..."],
-			["Marlene", "I've sat by that telephone since March."], ["Norb", "He's been sitting by the door."], [null, "tick"], ["Marlene", "What time is it, Mr. Plunkett?"], ["Norb", "It's..."], ["Marlene", "It's noon, dear. The bank's shut."]],
+			["Marlene", "I've sat by that telephone since March."], ["Norb", "He's been sitting by the door."], [null, "tick"], ["Marlene", "Do you have the time, Mr. Plunkett?"], ["Norb", "It's..."], ["Marlene", "It's time, dear. The bank's shut."]],
 		"truth": "Lyle was on the bench, waiting for Marlene. Marlene was by the phone, waiting for Lyle. They were thirty feet apart. They were both being careful not to miss each other.",
-		"end": "Lyle's written the number out again, very neatly. He still calls mine now and then. He says he'd gotten used to telling me things.",
+		"end": "Lyle's written the number out again, very neatly. He still calls mine now and then. He says he'd gotten used to telling me things. There were twelve dollars under my door. \"FOR THE LISTENING.\"",
 		"post": ["BANK SHUTS FOR LUNCH", "It's the first time since it opened", "First Pudding Savings will now close every day at noon, for an hour. The notice on the door gives the reason as \"egg salad.\""]},
 
 	{"id": "cl_ring", "from": 3, "turn": 12, "sticker": "broadcast", "tell": 1, "title": "It Rings At Two",
