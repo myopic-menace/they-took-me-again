@@ -8,6 +8,12 @@ extends RefCounted
 const ID := "ms_shelf"
 const AT := [8.22, 32.85]
 const THINGS := {
+	"sd_pair": ["A Bit Of Red Rope", "He came home with grass in his hat. He'd lost to a coat. I said, \"Was it a nice coat?\"", "It was FOUR DOLLARS."],
+	"sd_nightlog": ["A Second Pencil", "He sat up on her step till three. He'd written down a moth, and a man in a hat.", "I never found out who he was."],
+	"sd_tomorrow": ["A Front Page, By Hand", "He's put two M's in it. I've had it framed. She sent him a letter about the M's, and he's framed that.", "It came true."],
+	"sd_bells": ["A Doorbell Button", "He was picking leaves off his hat all evening. I asked who he'd been with. He said, \"Nobody.\"", "It's a term."],
+	"sd_last": ["A Piece Of String", "There's one biscuit left in the tin. It's been there since he told me about this. We both know it's there.", "It's hers. ...She says it's mine."],
+	"sd_manager": ["A Ballpoint Pen", "Kenny at the store has a very nice mustache now. I told him so the first week. He must have thought I meant his tie.", "She knew?"],
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an operation."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, large. It's on the record."],
@@ -251,6 +257,12 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_draw": m.box(Vector3(0, 0.05, 0), Vector3(0.2, 0.1, 0.012), Color("f0c84a")).say(Vector3(0, 0.05, 0.008), Vector3.ZERO, "212", 0.07, Color("8a2a24"))
 		"sd_eyes": m.cyl(Vector3.ZERO, 0.05, 0.062, 0.11, Color("c83a2a"), 0, 0, 12).cyl(Vector3(0, 0.1, 0), 0.052, 0.052, 0.012, Color("3a2418"), 0, 0, 12)
+		"sd_manager": m.bar(Vector3(-0.05, 0.02, 0), Vector3(0.03, 0.2, -0.04), 0.012, Color("3a5aa8")).bar(Vector3(0.03, 0.2, -0.04), Vector3(0.037, 0.215, -0.044), 0.014, Color("2a2a30"))
+		"sd_last": m.cyl(Vector3.ZERO, 0.055, 0.055, 0.05, Color("e8dcc0"), 0, 0, 14).bar(Vector3(0.05, 0.01, 0.02), Vector3(0.09, 0.01, 0.06), 0.006, Color("e8dcc0"))
+		"sd_bells": m.box(Vector3(0, 0.1, -0.02), Vector3(0.09, 0.18, 0.02), Color("c8a03a")).ball(Vector3(0, 0.1, -0.005), Vector3(0.028, 0.028, 0.016), Color("fbf6e4"))
+		"sd_tomorrow": m.box(Vector3(0, 0.12, -0.03), Vector3(0.17, 0.23, 0.014), Color("5a3a26")).box(Vector3(0, 0.12, -0.021), Vector3(0.14, 0.2, 0.006), paper).box(Vector3(0, 0.19, -0.016), Vector3(0.12, 0.025, 0.004), Color("2a2622"))
+		"sd_pair": for k in 10: m.bar(Vector3(cos(TAU * k / 10.0) * 0.055, 0.02, sin(TAU * k / 10.0) * 0.045), Vector3(cos(TAU * (k + 1) / 10.0) * 0.055, 0.02, sin(TAU * (k + 1) / 10.0) * 0.045), 0.012, Color("c83028"))
+		"sd_nightlog": m.cyl(Vector3.ZERO, 0.035, 0.035, 0.09, Color("6a8ab0")).bar(Vector3(0, 0.05, 0), Vector3(0.03, 0.22, 0), 0.01, Color("e8b838"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 
