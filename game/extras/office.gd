@@ -103,11 +103,11 @@ static func people(p: Place) -> void:
 	var now := -1 if not on() else paid()
 	if p.has_meta("of_front") and int(p.get_meta("of_front")) == now: return
 	p.set_meta("of_front", now)
-	if p.things.has("of_front"): p.remove("of_front")
+	var old: Variant = p.get_meta("of_front_node") if p.has_meta("of_front_node") else null
+	if is_instance_valid(old): (old as Node).queue_free()
 	if now < 0: return
 	var at: Vector3 = p.things[DOOR].at
-	p.put("of_front", at.x, at.z, 0, {"paid": now}, {"id": "of_front", "free": true, "name": ""})
-	p.things.erase("of_front_") # nothing to press: the door's the thing
+	p.set_meta("of_front_node", p.put("of_front", at.x, at.z, 0, {"paid": now}, {"free": true})) # nothing to press: the door's the thing
 
 
 static func verb(id: String) -> String:

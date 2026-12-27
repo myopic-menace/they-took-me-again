@@ -29,9 +29,9 @@ const CASES := [
 				["Marlene", "The man from head office is coming with his own pencil. I'd like to know whose it is before he asks."]]},
 		"lead": "Marlene at First Pudding Savings balances the drawer every day at four. For three weeks, there's been too much in it. Somebody's robbing a bank backward.",
 		"stops": [
-			{"at": "up_counter", "place": "up_town", "hint": "First Pudding Savings, in Upper Pudding. Have a look at the counter, where the money turns up.", "no": "That's how many are gone, dear. It isn't where they've gone.", "got": "The dollars turn up under the blotter, folded very small. There are six pen chains on that counter, and two pens.",
+			{"at": "up_counter", "place": "up_town", "hint": "First Pudding Savings, in Upper Pudding. Have a look at the counter, where the money turns up.", "no": "That's how many are gone, dear. It isn't where they've gone.", "got": "The dollars are under the blotter, folded very small. There are six pen chains on that counter, and two pens.",
 				"talk": [["Norb", "It's a very clean counter. Six little chains, for six pens. Two pens."], ["Marlene", "They walk off, dear. They always have. I've got a box of them."], ["Norb", "And where do you find the dollars?"], ["Marlene", "Under the blotter. Folded up small."], ["Norb", "Like somebody was hiding it."], ["Marlene", "Like somebody was sorry."]]},
-			{"at": "cl_bench", "place": "up_town", "hint": "Whoever it is comes in while she's open. There's a bench outside First Pudding Savings. I'll sit on it, and see who comes out looking pleased with himself.", "got": "Lyle the barber came out of the bank with something in his pocket. It clicks. He's written his own name with it, twice.",
+			{"at": "cl_bench", "place": "up_town", "hint": "Whoever it is comes in while she's open. There's a bench outside First Pudding Savings. I'll sit on it, and see who comes out looking pleased with himself.", "got": "Lyle the barber came out with something in his pocket. It clicks. He's written his own name with it, twice.",
 				"find": {"kind": "follow", "him": "Lyle", "seed": 7, "notes": ["He's got one hand in his pocket. He's walking like there's an egg in it.", "He's stopped. He's written his own name on a receipt. He's holding it out to look at it.", "Click. Click. He's shut his eyes. Click."]},
 				"talk": [["Norb", "He went in with a coupon, and he came out with a secret."], ["Norb", "That's not what a robber looks like. That's a man who's bought himself something nice."]]},
 			{"at": "@Gladys", "place": "up_town", "hint": "Gladys at the fire department in Upper Pudding sees everybody go by, and she writes it all in the log. Ask her what she's writing it with.", "got": "Gladys has a pen from the bank, with four inches of chain on it. She went pink. She says it's paid for.",
@@ -54,7 +54,7 @@ const CASES := [
 		"stops": [
 			{"at": "cl_sign", "place": "pudding", "hint": "Enid and Burt live at the west end of Pickle Street. The sign's out front. Have a look at BOTH sides of it.", "no": "That says it's been used before. So has my sofa.", "got": "The sign's been used twice. The front says \"FOR SALE.\" The back says \"LOST,\" in crayon.",
 				"talk": [["Norb", "\"FOR SALE.\" It's been knocked in with a shoe. There's a heel mark on the top."], ["Norb", "A real estate agent's got a mallet. So this isn't one."], ["Norb", "There's something on the back. It's crayon. \"LOST.\" And the rain's had the rest of it."], ["Norb", "Nobody loses a house. They're very easy to find."]]},
-			{"at": "@" + KID, "place": "pudding", "hint": "Crayon, and shoes that size. That's Some Kid. He's usually around Gravy Boulevard in the daytime. He scares easily.", "no": "I haven't got anybody called Boulder. I've got a rock.", "got": "Some Kid puts up the signs. He's lost somebody called Boulder, who's gray, and doesn't hurry.",
+			{"at": "@" + KID, "place": "pudding", "hint": "Crayon, and shoes that size. That's Some Kid. He's outside Circuit Barn, on Maple Street. He scares easily.", "no": "I haven't got anybody called Boulder. I've got a rock.", "got": "Some Kid puts up the signs. He's lost somebody called Boulder, who's gray, and doesn't hurry.",
 				"talk": [["Norb", "You're the only person in town with crayon on both elbows."], [KID, "It's art."]], "mini": "clients:kid",
 				"then": [["Norb", "What's his name?"], [KID, "Boulder. If you see him, don't call him. He won't come. He'll just look like he's thinking about it."]]},
 			{"at": "cl_rock", "place": "pudding", "hint": "Back to the lawn on Pickle Street. Enid says strangers keep turning up. Has anything ELSE turned up?", "got": "There's a rock in Enid's flowers. It's crossed the lawn on its own, and it's been at the petunias.",
@@ -76,16 +76,16 @@ const CASES := [
 				["Norb", "You've got a brother right there. Why come to me?"], [ONE, "Because he'll say it was him, and I'd never hear the end of it. I want it in writing. Whoever it is, I want it to be somebody else."]]},
 		"lead": "Somebody's sneaking around No. 8 Teaspoon Court at night, doing a Peterson's chores. He wants to know who. He'd like it not to be his brother.",
 		"stops": [
-			{"at": "@Paperboy", "place": "pudding", "hint": "The Paperboy does Teaspoon Court before it's light, so he'll have seen something. He's around town all day. Don't let him get started.", "no": "That says somebody's up. It doesn't say whose dishes they were.", "got": "At three in the morning, one of the Petersons does the dishes. Or he does the leaves. Nobody can say which Peterson.",
+			{"at": "@Paperboy", "place": "pudding", "hint": "The Paperboy does Teaspoon Court before it's light, so he'll have seen something. He's outside the library now, on Maple Street. Don't let him get started.", "no": "That says somebody's up. It doesn't say whose dishes they were.", "got": "At three in the morning, one of the Petersons does the dishes. Or the leaves. Nobody can say which Peterson.",
 				"talk": [["Norb", "You do Teaspoon Court. What goes on at No. 8, before it's light?"], ["Paperboy", "What DOESN'T go on, mister!"]], "mini": "clients:paper",
 				"then": [["Paperboy", "And it's not only dishes. Some nights he's out front, with a rake. Same fella."], ["Norb", "You're sure it's the same one?"], ["Paperboy", "Same robe."]]},
-			{"at": "@" + TWO, "place": "pudding", "hint": "The OTHER Peterson keeps looking at me. He's out for a walk somewhere in town. I'd better find out how much he knows.", "no": "He HIRED you? That isn't proof. That's just him all over.", "got": "The other Peterson's hired me, too. Somebody's been doing HIS chores.",
+			{"at": "@" + TWO, "place": "pudding", "hint": "The OTHER Peterson keeps looking at me. He's on Maple Street, just past the Sheriff's. I'd better find out how much he knows.", "no": "He HIRED you? That isn't proof. That's just him all over.", "got": "The other Peterson's hired me, too. Somebody's been doing HIS chores.",
 				"talk": [[TWO, "Don't look at me. Look at the tree."], ["Norb", "Which tree?"], [TWO, "I want to hire you. Somebody's been doing my half of the chores, and I don't want my brother to hear about it."], ["Norb", "...For about a month?"], [TWO, "He'll say I've been slacking. I HAVE been slacking. I'd just like it to be my own business."], ["Norb", "That's the same case."], [TWO, "What is?"], ["Norb", "Nothing. It's nine dollars."]]},
-			{"at": "hm_lane", "place": "pudding", "hint": "Whoever it is comes out at about three in the morning. Wait at the top of Teaspoon Court, off Maple Street, and see who's up.", "got": "At three in the morning, one Peterson raked his brother's leaves. While he was at it, somebody else was doing the dishes.",
+			{"at": "hm_lane", "place": "pudding", "hint": "Whoever it is comes out at about three in the morning. Wait at the top of Teaspoon Court, off Maple Street, and see who's up.", "got": "At three in the morning, one Peterson raked his brother's leaves. Somebody ELSE was in there, doing dishes.",
 				"hours": [1.0, 4.5], "wait": 3.0, "early": "The Paperboy said three in the morning. I'd have to wait here till then.",
 				"find": {"kind": "follow", "him": ONE, "night": true, "seed": 3, "notes": ["That's my client. He's got a trash can in each hand. He's carrying them like they're asleep.", "He's raking. He's only doing the left side. His own side's the right.", "He's hung the rake up on his brother's hook. He's straightened it."]},
 				"talk": [["Norb", "He's done his brother's leaves, and he hasn't touched his own."], ["Norb", "And the kitchen light's on. There's somebody at the sink, and it isn't him. He's out here."]]}],
-		"at": "@" + ONE, "place": "pudding", "hint": "Tell one Peterson. He's out walking in the daytime, and so's his brother. They'll both turn up.",
+		"at": "@" + ONE, "place": "pudding", "hint": "Tell one Peterson. He's outside the library, on Maple Street. His brother's never far behind.",
 		"talk": [[ONE, "Well? Tell me it's a burglar."], ["Norb", "Is your brother around?"], [ONE, "Why's he standing there?"], [TWO, "It's a sidewalk."]],
 		"q": ["It's you. You're doing it in your sleep", "It's your brother. And somebody's doing his", "It's a very small cleaning service"], "right": 1,
 		"wrong": ["I sleep like a plank. Ask him. He's never stopped telling people.", "", "They'd have a van. I keep a lookout for vans."],
@@ -114,14 +114,14 @@ const CASES := [
 		"talk": [["Roberta", "So there's no Trivet Lane."], ["Norb", "There never was."], ["Roberta", "Then who's at number 14, hon? Because he's got lovely margins."]],
 		"q": ["The mapmaker. He's moved in", "There's a hidden street, and that lawn's the lid", "...It's me"], "right": 2,
 		"wrong": ["He'd be a hundred and four. His hand would shake.", "I stood on it, hon. I've got the shoes to prove it.", ""],
-		"after": [["Norb", "It's my chart. I'd forgotten I did the hum in green."], ["Roberta", "You live on Maple Street."], ["Norb", "I was twenty-five. You can't put your real address on a complaint. They'd know where you LIVE. So I took one off the map that nobody was using."],
+		"after": [["Norb", "It's my chart. I'd forgotten I did the hum in green."], ["Roberta", "You live on Maple Street."], ["Norb", "I was twenty-five. You can't put your real address on a complaint. They'd know where you live. So I took one off the map that nobody was using."],
 			["Roberta", "The last one came on Monday, hon."], ["Norb", "I wrote a hundred and twenty of them that week. I gave them to my mother to mail. One a month."], ["Norb", "..."], ["Norb", "She's very reliable."], ["Roberta", "You've had it plowed, hon."], ["Norb", "I was being convincing."],
 			["Roberta", "And the drains?"], ["Norb", "A real person would've asked about the drains."], ["Roberta", "..."], ["Roberta", "So what was the noise?"], ["Norb", "It's a hum. It's in B flat. It's right under my bedroom, and it only stops when the water's hot."], ["Roberta", "...I'll send somebody."]],
 		"truth": "A mapmaker made up a street to catch thieves, and years ago I borrowed it, to write to City Hall. I forgot. My mother didn't. The trap took sixty years to go off, and it caught me.",
 		"end": "City Hall's had another letter, from number 16. It's very polite. It's about number 14.",
 		"post": ["TOWN PLOWED LAWN FOR DECADES", "\"It was a very clear lawn,\" says clerk", "City Hall has confirmed that Trivet Lane doesn't exist. Residents are asked to stop writing in. Both of them."]},
 
-	{"id": "cl_polite", "from": 4, "turn": 14, "sticker": "television", "proves": [2, 1], "tell": 0, "title": "The Last Second",
+	{"id": "cl_polite", "from": 4, "since": "after", "turn": 14, "sticker": "television", "proves": [2, 1], "tell": 0, "title": "The Last Second",
 		"client": {"who": "Brad", "rank": 4, "pay": 26, "office": true, "yes": "Sick. Don't put me in the paper, bro.", "no": "Okay. I'll just keep being wrong, then.",
 			"door": [["Brad", "Bro. Is this place real?"], ["Norb", "What do you want, Brad?"], ["Brad", "I've got a stalker, bro. A super polite one."], ["Brad", "Every video I put up, there's one comment. It's never mean. It's just right. \"The sun isn't a hologram. Page 88.\" That's the whole thing."], ["Norb", "So block them."], ["Brad", "I went and got the book, bro. It WAS on page 88."],
 				["Norb", "..."], ["Brad", "I've got forty-one thousand subscribers, and somebody out there knows stuff. I need to know who I'm up against."]]},
@@ -208,7 +208,7 @@ static func sub(k: String) -> Dictionary:
 	return box()[k]
 
 
-static func every() -> Array: return Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("client"))
+static func every() -> Array: return Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("client") and not c.client.has("call")) # the rest of them phone: calls.gd
 
 
 ## Whether he's heard about it. The robot plays them all, except in a game from the beginning, where nobody's asked for him yet.
@@ -228,7 +228,7 @@ static func tip(c: Dictionary) -> int: return ceili(int(c.client.pay) / 2.0) if 
 static func due() -> Dictionary:
 	var l := every()
 	if l.any(func(c: Dictionary) -> bool: return sub("known").has(c.id) and not done(c.id)): return {}
-	l = l.filter(func(c: Dictionary) -> bool: return not known(c.id) and Standing.rank() >= int(c.client.rank) and G.chapter >= int(c.from) and (not c.client.has("office") or Office.mine()))
+	l = l.filter(func(c: Dictionary) -> bool: return not known(c.id) and Standing.rank() >= int(c.client.rank) and (Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.from)) and (not c.client.has("office") or Office.mine()))
 	return {} if l.is_empty() else l[0]
 
 
@@ -245,6 +245,7 @@ static func ready(g: Game) -> bool:
 static var _home := 0.0
 
 static func tick(g: Game, dt: float) -> void:
+	if g.robot and g.busy == 0 and g.place.key == "pudding" and on("cl_street") and not CvTown.open("hall"): g.set_hour(10.0, true) # he'd wait on the step
 	_scenes(g, dt)
 	if not now.is_empty():
 		_go(g, dt)
@@ -312,7 +313,29 @@ static func _go(g: Game, dt: float) -> void:
 		g.bark(["Are you the one with the folder?", "I'll only be a minute. It's been a month.", "I can wait. I've brought something to look at."][G.seconds as int % 3] if who.who != STEVE else "HELLO.", who)
 
 
+## City Hall and the post office go home. If that's where he's going, he can wait on the step.
+const STEPS := {"cv_hall_door14": ["cv_hall_clerk", "@Roberta"], "cv_hall_door15": ["cv_hall_clerk", "@Roberta"], "sh_po_door": ["sh_dead"]}
+
+static func _step(s: Story, id: String) -> bool:
+	if not STEPS.has(id) or not on("cl_street") or s.g.place.things[id].door.lock == "" or str(Cases.next("cl_street").at) not in STEPS[id]: return false
+	var g := s.g
+	g.lock()
+	await s.say("Norb", "They open at eight.")
+	s.right = 0
+	var i := await g.ask(["Wait on the step till eight", "Come back later"])
+	s.right = -1
+	g.hush()
+	if i == 0:
+		await g.ui.fade(1.0, 0.6)
+		g.set_hour(8.1, true)
+		await g.wait(0.6)
+		await g.ui.fade(0.0, 0.6)
+	g.loose()
+	return true
+
+
 static func use(s: Story, id: String) -> bool:
+	if await _step(s, id): return true
 	if now.is_empty() or now.who == null or id != "@" + str(now.who.who) or now.has("off"): return false
 	await hear(s)
 	return true
@@ -389,12 +412,20 @@ static func people(p: Place) -> void:
 	_keep(p, "cl_trivet", Streets.out("p3") and (on("cl_street") or at("cl_street") < 0), LANE, "Trivet Lane", "\"TRIVET LANE.\" It's the best kept street in town. There's nobody on it to spoil it.")
 
 
-static func _keep(p: Place, id: String, there: bool, where: Vector3, name_: String, look: String, kind := "") -> void:
-	if there and not p.things.has(id): p.put(kind if kind != "" else id, where.x, where.z, 0, {}, {"id": id, "name": name_, "look": look})
+static func _keep(p: Place, id: String, there: bool, where: Vector3, name_: String, look: String, kind := "", turn := 0.0) -> void:
+	if there and not p.things.has(id): p.put(kind if kind != "" else id, where.x, where.z, turn, {}, {"id": id, "name": name_, "look": look})
 	elif not there and p.things.has(id): p.remove(id)
 
 
 static var _wait := 0.0
+
+## People who are always out walking stand still for as long as he's looking for them: the case, how far along it is, who, and where.
+const SPOTS := [["cl_sale", 1, KID, Vector3(107.0, 0, 37.2)], ["cl_twice", 0, "Paperboy", Vector3(66.5, 0, 37.2)], ["cl_twice", 1, TWO, Vector3(88.0, 0, 37.2)], ["cl_twice", 3, ONE, Vector3(66.5, 0, 37.2)]]
+
+static func spot(who: String) -> Vector3:
+	for q: Array in SPOTS: if q[2] == who and at(q[0]) == q[1] and on(q[0]): return q[3]
+	return Vector3.INF
+
 
 ## Whoever has to be there for the end of one is there when he gets there. They go back to what they were doing once he's gone.
 static func _scenes(g: Game, dt: float) -> void:
@@ -451,6 +482,23 @@ static func medal(id: String) -> bool: return id == "cl_all" and every().all(fun
 
 # ================================================================ a test
 
+## City Hall's shut, and he waits on the step for it.
+static func _test_step(g: Game, bad: Callable) -> void:
+	var was := g.robot
+	g.robot = true
+	G.cases["cl_street"] = 0
+	await g.go("pudding", Vector3(152.0, 0, 88.0), 0.0, true)
+	g.busy += 1 # so that nobody turns the clock on for him
+	g.set_hour(22.0, true)
+	CvTown.people(g.place)
+	if g.place.things["cv_hall_door15"].door.lock == "": bad.call("City Hall's open at ten at night")
+	g.busy -= 1
+	if not await _step(g.story, "cv_hall_door15"): bad.call("he can't wait for City Hall")
+	CvTown.people(g.place)
+	if g.place.things["cv_hall_door15"].door.lock != "": bad.call("he's waited, and City Hall's still shut")
+	g.robot = was
+
+
 static func robot(g: Game) -> void:
 	var bad := func(what: String) -> void: push_error("ROBOT FAILED: clients, %s" % what)
 	for k: String in GRILLS: await Grill.robot_plays(g, func() -> Mini: return play(k))
@@ -461,6 +509,10 @@ static func robot(g: Game) -> void:
 	G.chapter = 7
 	G.cred = 0
 	if not due().is_empty(): bad.call("somebody comes to a man nobody's heard of")
+	sub("known")["cl_street"] = 1
+	await _test_step(g, bad)
+	sub("known").erase("cl_street")
+	G.cases.erase("cl_street")
 	G.cred = 500
 	var seen: Array = []
 	for i in every().size():

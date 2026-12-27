@@ -18,3 +18,14 @@ They pay on top of the Post: $12, 14, 18, 22, 26 and 30, and half as much again 
 **Questioning** (in four of the six): go easy, or push. What they do with their hands says which. Two misses and they clam up, and he has to say nothing for five seconds (not on Gentle). No misses at all: an extra clue on the case's page.
 
 **The office**: the comic shop on Custard Street that shut after issue one. The terms go up in chapter six: the top rank (420), a letter from each of the four basement clients (he has it once their case is closed), and $400 in three parts (150, 125, 125, by the level). After the last one Marlene brings the key, and Mom's already in there. She's had NORB! painted on the counter. Eight walk-ins follow, one at a time, and the last is Mom: she's lost her son, and he'll be home for supper.
+
+# The answering machine (extras/calls.gd)
+
+It blinks when there's something on it. After six closed cases Mom gives him her old one, if he hasn't bought the $40 one. A message only ever talks about a case he has closed (`BACK`: twenty people calling back, once each), and two jobs come in by phone:
+
+| Case | Who | Rank | What it was |
+|---|---|---|---|
+| The Usual Bench | Lyle, once "A Dollar Too Much" is closed | 2 | He and Marlene, from the bank, had been waiting for each other thirty feet apart. |
+| It Rings At Two | Dot, once the pump case is closed | 3 | The phone company's machine has been calling the tarped pay phone since 1999, to ask if it's there. |
+
+A job by phone has `"client": {who, rank, pay, after, call: [lines]}`. A follow-up is a row in `BACK`: the case, then who says what.

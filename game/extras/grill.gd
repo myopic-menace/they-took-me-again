@@ -40,7 +40,7 @@ func _input(e: InputEvent) -> void:
 	if quiet >= 0.0:
 		if w != Vector2i.ZERO or Mini.pressed(e):
 			get_viewport().set_input_as_handled()
-			if quiet > 0.3 and quiet < WAIT:
+			if quiet > 0.3 and quiet < WAIT and talked < 4: # after that they've stopped listening
 				talked += 1
 				quiet = 0.0
 				Sound.play("bonk", -8.0)

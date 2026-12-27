@@ -837,6 +837,7 @@ func addresses() -> void:
 			if a == null: continue
 			var who: Person = g.place.folk.get(id.substr(1)) if id.begins_with("@") else null
 			if who and who.has_meta("home"): a = who.get_meta("home")[0] # out for a walk, till somebody wants them
+			for t: Array in Clients.SPOTS: if t[0] == c.id and "@" + str(t[2]) == id: a = t[3] # always walking, but he waits there for this
 			var said := Atlas.address(g.place, a)
 			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another

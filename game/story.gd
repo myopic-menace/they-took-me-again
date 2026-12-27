@@ -734,7 +734,7 @@ func _not_yet(k: String, id: String) -> bool:
 	return false
 
 
-func _clock(h: float) -> String: return "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "at night"]
+func _clock(h: float) -> String: return "noon" if h == 12.0 else "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "in the afternoon" if h < 17.0 else "at night"]
 
 
 func _case(k: String) -> void:

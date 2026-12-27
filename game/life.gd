@@ -333,6 +333,8 @@ func _change_over() -> void:
 
 
 func _stop(who: String) -> Vector3:
+	var there := Clients.spot(who) # somebody he's been told where to find waits there
+	if there != Vector3.INF and place.key == "pudding": return there
 	var l: Array = WHO[who].get("goes", GOES.get(place.key, []))
 	if l.is_empty():
 		var v: Array = place.spots.values()

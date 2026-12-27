@@ -2,7 +2,7 @@ extends Node
 ## Whether game/known.gd still agrees with the town, and with --write it's put right: godot --headless --path game res://tests/known.tscn -- [--write]
 const FILE := "res://known.gd"
 const FROM := ["res://cases.gd", "res://petty.gd", "res://extras/secrets.gd", "res://story.gd"]
-const MOVES := ["sd_dog", "sd_dish"] # not always in the same spot
+const MOVES := ["sd_dog", "sd_dish", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid"] # not always in the same spot
 
 func _ready() -> void:
 	RealDays.now_ = "2026-03-03"
