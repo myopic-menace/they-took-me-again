@@ -103,7 +103,7 @@ const CASES := [
 			["Norb", "These are good, you know. The paintings. Three people tried to buy gas from one."], [HIM, "I only did them so it wouldn't look empty."], ["Norb", "What did you get for Lesson Three?"], [HIM, "A four, sir. I'd said please."],
 			[HIM, "It's the same question at the bottom. \"HOW WERE YOU CAUGHT? WHAT WILL YOU CHANGE?\""], ["Norb", "No. I'm not doing it. I'm not helping you again."], [HIM, "No, sir. Quite right."], ["Norb", "..."], ["Norb", "I'm only going to say this once."], [HIM, "I've brought a bigger pad."]],
 		"truth": "He took a bench out of the middle of town, and left us a nicer one. He kept three meters paid for two days. He put it all back himself, and the pump and the bench he painted went to the library.",
-		"end": "There's only the EXAM left. I asked him what he's got to take. He looked at me for a long time, and he said, \"I'd rather not say, sir.\"",
+		"end": "He's racing through them. He says there's an EXAM at the end. I asked him what he's got to take. He looked at me for a long time, and he said, \"I'd rather not say, sir.\"",
 		"post": ["BENCH FOUND PARKED", "Pump and mailbox \"also well within the lines\"", "City Hall says the three had forty minutes left on the meter and were no trouble. Two of the paintings are now at the library, where a sign asks the public not to sit on them. The sign says \"SHH\" as well."]},
 
 	{"id": "ls3", "since": "after", "from": 7, "needs": ["ls2"], "rest": ["ls2", 6], "sticker": "question", "tell": 3, "title": "Owner Must Be Present", "lead": "There's a notice by our front door. I'm being robbed tonight, between eight and nine. It asks if that's convenient.",

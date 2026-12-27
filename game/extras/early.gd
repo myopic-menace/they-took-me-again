@@ -41,8 +41,8 @@ static func idle() -> bool:
 
 const DISH := ["\"TAKE A PENNY. LEAVE A PENNY.\" It's a very trusting dish.", "\"TAKE A PENNY. LEAVE A PENNY.\" I've made my move.",
 	["There's more on the card now. \"NORBERT: THE ONE WITH THE NICK IN IT.\"", "There's more on the card now. \"THAT ONE'S NORBERT'S.\" It's still there. I looked.", "There's more on the card now. \"IT'S ONLY PENNIES.\" It's underlined. She's looking at me."]]
-const DRY := ["\"N.P.\" It's dry. That's permanent. I've never been permanent before.", "One hole, one finger wide. It's dry. If you put your finger in it, it's mine.", "One left sandal, in stone. They'll find that in a thousand years, and they'll wonder about the arch.", "It dried without a mark on it. You're welcome."]
-const ART := ["\"N.P.\" CONCRETE. ARTIST UNKNOWN. ...Good. Let them wonder.", "\"HOLE, SMALL.\" CONCRETE. ON LOAN FROM THE SIDEWALK. They've lit it from the left. That's its good side.", "\"SANDAL, LEFT.\" CONCRETE. \"THE ARTIST IS WALKING AWAY FROM SOMETHING.\" I was going to lunch.", "\"UNTITLED.\" CONCRETE. \"NOBODY TOUCHED IT. WE MAY NEVER KNOW WHY.\" I walked around it. It took restraint."]
+const DRY := ["\"NORB\" It's dry. That's permanent. I've never been permanent before.", "One hole, one finger wide. It's dry. If you put your finger in it, it's mine.", "One left sandal, in stone. They'll find that in a thousand years, and they'll wonder about the arch.", "It dried without a mark on it. You're welcome."]
+const ART := ["\"NORB\". Concrete. Artist unknown. ...Good. Let them wonder.", "\"HOLE, SMALL.\" CONCRETE. ON LOAN FROM THE SIDEWALK. They've lit it from the left. That's its good side.", "\"SANDAL, LEFT.\" CONCRETE. \"THE ARTIST IS WALKING AWAY FROM SOMETHING.\" I was going to lunch.", "\"UNTITLED.\" CONCRETE. \"NOBODY TOUCHED IT. WE MAY NEVER KNOW WHY.\" I walked around it. It took restraint."]
 const BAGS := "Folding chairs, a fire drum, and a sack the size of a sheep. \"TONIGHT, AFTER SIX. BRING A STICK. PLEASE. WE HAVE SO MANY.\""
 
 
@@ -211,7 +211,7 @@ static func use(s: Story, id: String) -> bool:
 		"ea_slab":
 			if at("slab") > 0 or not idle(): return false
 			g.lock()
-			var i := await g.ask(["Write \"N.P.\"", "Poke it. Once.", "Step in it. By accident.", "Leave it alone"])
+			var i := await g.ask(["Write \"NORB\"", "Poke it. Once.", "Step in it. By accident.", "Leave it alone"])
 			g.hush()
 			g.loose()
 			box()["slab_a"] = i
@@ -381,7 +381,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.at(Vector3(0, 0.36, 0.63), Vector3(-6, 0, 2)).box(Vector3.ZERO, Vector3(0.66, 0.24, 0.015), Color("f4f0e6"), 0, 0.1).say(Vector3(0, 0, 0.012), Vector3.ZERO, "WET", 0.2, Color("8a2a20")).at()
 			else:
 				match int(o.get("a", 0)):
-					0: m.say(Vector3(0, 0.022, 0), Vector3(-90, 0, 0), "N.P.", 0.42, ink, "hand")
+					0: m.say(Vector3(0, 0.022, 0), Vector3(-90, 0, 0), "NORB", 0.42, ink, "hand")
 					1: m.cyl(Vector3(0.05, 0.012, 0.02), 0.06, 0.06, 0.008, ink, 0, 0, 12)
 					2:
 						m.cyl(Vector3(-0.02, 0.012, -0.16), 0.13, 0.13, 0.008, ink, 0, 0, 14).box(Vector3(0, 0.016, 0.02), Vector3(0.17, 0.008, 0.3), ink).cyl(Vector3(0.01, 0.012, 0.2), 0.1, 0.1, 0.008, ink, 0, 0, 14)
@@ -391,7 +391,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					var a := Vector3(q[0], 0, q[1]) * 0.7
 					var b := Vector3(q[2], 0, q[3]) * 0.7
 					for i in 6: m.bar(a.lerp(b, i / 6.0) + Vector3(0, 0.68 - sin(i / 6.0 * PI) * 0.16, 0), a.lerp(b, (i + 1) / 6.0) + Vector3(0, 0.68 - sin((i + 1) / 6.0 * PI) * 0.16, 0), 0.022, Color("a8283a"))
-				m.at(Vector3(1.25, 0, -0.1)).bar(Vector3.ZERO, Vector3(0, 0.62, 0), 0.02, steel).at(Vector3(1.25, 0.7, -0.08), Vector3(-35, 0, 0)).box(Vector3.ZERO, Vector3(0.5, 0.34, 0.02), Color("f8f6f0"), 0, 0.12).say(Vector3(0, 0, 0.014), Vector3.ZERO, ["N.P.", "HOLE,\nSMALL", "SANDAL,\nLEFT", "UNTITLED"][int(o.get("a", 0))], 0.12, Color("3a3050"), "title").at()
+				m.at(Vector3(1.25, 0, -0.1)).bar(Vector3.ZERO, Vector3(0, 0.62, 0), 0.02, steel).at(Vector3(1.25, 0.7, -0.08), Vector3(-35, 0, 0)).box(Vector3.ZERO, Vector3(0.5, 0.34, 0.02), Color("f8f6f0"), 0, 0.12).say(Vector3(0, 0, 0.014), Vector3.ZERO, ["NORB", "HOLE,\nSMALL", "SANDAL,\nLEFT", "UNTITLED"][int(o.get("a", 0))], 0.12, Color("3a3050"), "title").at()
 		"ea_drum":
 			m.size = Vector3(0.7, 0.8, 0.7)
 			m.cyl(Vector3.ZERO, 0.34, 0.34, 0.78, Color("7a4a34"), 0, 0, 18).cyl(Vector3(0, 0.76, 0), 0.31, 0.31, 0.03, Color("1c1614"), 0, 0, 18)

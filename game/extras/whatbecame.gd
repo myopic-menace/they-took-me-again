@@ -1,7 +1,7 @@
 class_name WhatBecame
 extends RefCounted
 ## SPOILERS. What became of everybody. The morning after the party, Mrs. Hendershot takes her log for a walk: it's been pointed at one
-## house for forty six years. She goes to see everybody he's helped, and she writes down how they are now. The last entry's Norb's.
+## house for thirty one years. She goes to see everybody he's helped, and she writes down how they are now. The last entry's Norb's.
 ## It plays by itself once the party's over, and after that she'll show him the book whenever he asks. Every case he closes is a page,
 ## so it goes on growing. The party's own ending is as it was: this comes after it. In a save where the party's long over, she offers.
 ## A new page for a case is a row in PAGES, or in a const PAGES_TOO of the same shape in any file here.
@@ -12,7 +12,7 @@ const IDA := "Mrs. Hendershot"
 ## [page, the case that has to be shut ("" for always), place, hour, what to look at, how close,
 ##  who's there: [name, x, z, turn, pose], things: [prop, x, z, turn, options, height], what she's written]
 const PAGES := [
-	["start", "", "pudding", 6.2, [30.4, 36.4], 8.0, [[IDA, 30.4, 36.4, 45, "hold"]], [], ["6:10 AM. I'm taking the book for a walk. It's been pointed at the one house since 1972. It's due some air."]],
+	["start", "", "pudding", 6.2, [30.4, 36.4], 8.0, [[IDA, 30.4, 36.4, 45, "hold"]], [], ["6:10 AM. I'm taking the book for a walk. It's been pointed at the one house since 1987. It's due some air."]],
 	["numbers", "numbers", "pudding", 6.2, [30.4, 36.4], 6.5, [[IDA, 30.4, 36.4, 45, "hold"]], [], ["The man in Norway read me his list this morning. We're both having the fish."]],
 	["snooze", "snooze", "pudding", 6.4, [13.0, 34.6], 11.0, [], [["wb_glow", 13.5, 34.14, 0, {}, 1.45], ["wb_glow", 17.5, 34.14, 0, {}, 1.45]], ["6:15. Two lights on in the Plunkett kitchen. It only takes one light to make coffee."]],
 	["forty", "forty", "pudding", 6.6, [38.2, 36.6], 8.0, [["The Paper Kid", 38.2, 36.6, 200, "stand"]], [], ["6:20. The paper came. He threw it on my step, and he said good morning to a hydrant."]],
@@ -22,7 +22,7 @@ const PAGES := [
 	["solder", "solder", "pudding", 7.9, [12.0, 36.8], 8.0, [["Dad", 13.0, 36.8, 60, "hold"]], [], ["7:41. Walter Plunkett went out for milk.", "7:52. Walter Plunkett came back."]],
 	["book", "book", "pudding", 8.4, [67.8, 36.3], 8.0, [["Ms. Quill", 67.4, 36.3, 60, "stand"], ["Kiran", 70.0, 36.9, 270, "hold"], ["Some Kid", 71.1, 37.0, 270, "stand"]], [], ["8:25. There's a line at the return box, and it's all for the one book. Ms. Quill has bought a second copy. She wouldn't look at me."]],
 	["birds", "birds", "pudding", 9.0, [95.6, 35.4], 7.0, [["Kiran", 97.0, 36.6, 230, "cheer"]], [], ["9:00. Gerald left the square by himself. Kiran waved him off. The real one went along, to show him where the pretzels are."]],
-	["tweed", "ls3", "pudding", 9.1, [31.4, 41.4], 8.5, [["Officer Tweed", 32.6, 41.6, 200, "hold"], [IDA, 30.0, 36.6, 45, "stand"]], [["wb_easel", 32.0, 40.5, 20, {}, 0.0]], ["9:04. Officer Tweed, across the street, with an easel. He's asked if I'd hold still. I have been holding still since 1972."]],
+	["tweed", "ls3", "pudding", 9.1, [31.4, 41.4], 8.5, [["Officer Tweed", 32.6, 41.6, 200, "hold"], [IDA, 30.0, 36.6, 45, "stand"]], [["wb_easel", 32.0, 40.5, 20, {}, 0.0]], ["9:04. Officer Tweed, across the street, with an easel. He's asked if I'd hold still. I have been holding still since 1987."]],
 	["ducks", "ducks", "pudding", 9.6, [35.0, 59.2], 6.5, [["Dot", 37.2, 59.2, 270, "stand"]], [["wb_duck", 36.2, 58.95, 40, {}, 1.05]], ["9:30. A duck came in for a small Blue. He's got his own spot on the counter. Dot says he's a display."]],
 	["hoa", "hoa", "pudding", 10.2, [34.2, 36.0], 7.0, [["Marjorie", 34.9, 36.5, 230, "stand"], [IDA, 33.4, 36.3, 70, "hold"]], [], ["10:05. Marjorie from downstairs came up and asked after my hydrangea. Out loud. We both needed a moment."]],
 	["hole9", "hole9", "east", 11.4, [23.8, 47.0], 9.0, [["Carl", 24.9, 47.6, 200, "cheer"]], [], ["11:20, Route 9. Carl's finished hole nine. The clown gave him his ball back. It gave him three."]],

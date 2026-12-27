@@ -225,7 +225,7 @@ static func _show(g: Game) -> void:
 	await g.walk(g.norb, at)
 	g.face(g.norb, w)
 	g.face(w, g.norb)
-	g.cam(Vector3(c.x + 15.4, 0.6, c.y + 11.6), 7.6)
+	g.cam(Vector3(c.x + 17.0, 0.6, c.y + 11.0), 9.4) # as far as Geneva, at her register
 	await g.talk([[Crane.WHO, "Good, everybody's here. There's the cashier, the manager, and the gentleman in the coat."], [KENNY, "What's going on?"], ["Norb", "We're going to find out who drew on you, Kenny."], [KENNY, "Oh. Okay. ...Hang on."], ["Norb", "Don't be brave. Sit this one out."], [Crane.WHO, "It was Geneva."], ["Geneva", "What was?"]])
 	if await g.play(Turns.Sink.new(CASE.duplicate(true))) <= 0.0:
 		g.cam_back()

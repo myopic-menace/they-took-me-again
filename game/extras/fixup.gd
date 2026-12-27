@@ -276,12 +276,12 @@ static func _ride(g: Game) -> void:
 	_riding = true
 	g.lock()
 	n.speed = 0.0
-	Sound.play("steam", -12.0)
 	var t := 0.0
 	const LONG := 11.0
 	while is_instance_valid(n) and g.norb == n and is_instance_valid(e) and t < LONG:
 		await g.get_tree().process_frame
 		if g.get_tree().paused: continue
+		Sound.layer("train", "wheels", -8.0, 0.7)
 		t = minf(LONG, t + (g.get_process_delta_time() if not g.robot else 1.0))
 		_along = smoothstep(0.0, LONG, t) * TAU
 		if not is_instance_valid(e) or not is_instance_valid(n): break

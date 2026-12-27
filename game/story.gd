@@ -944,7 +944,7 @@ func _to_the_board() -> void:
 	g.lock()
 	await g.wait(1.0)
 	g.loose()
-	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "%s It keeps coming out at thirty four. I need The Board." % " ".join(ends().slice(0, 4))]])
+	await g.talk([["Norb", "Hang on. That's %d cases closed. And every loose end smells the same." % Cases.closed()], ["Norb", "%s It all comes out somewhere. I need The Board." % " ".join(ends().slice(0, 4))]])
 
 
 func _theory() -> void:

@@ -305,7 +305,7 @@ func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_
 func speaker(who: String, from: Vector3) -> Person:
 	var best: Person = null
 	for id: String in folk:
-		if id != who and not id.begins_with(who + ", ") or not is_instance_valid(folk[id]): continue
+		if id != who and not id.begins_with(who + ", ") and not (", " in id and who.begins_with(id.get_slice(", ", 0) + " ")) or not is_instance_valid(folk[id]): continue
 		if best == null or folk[id].position.distance_to(from) < best.position.distance_to(from): best = folk[id]
 	return best if best and best.position.distance_to(from) < 40.0 else null
 

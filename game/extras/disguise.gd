@@ -327,7 +327,7 @@ const MOM := {
 	"hv": [["Mom", "Oh, good. The gutter's coming off at the back."], ["Norb", "It's a DISGUISE, Mother."], ["Mom", "It's got a clipboard, sweetheart. Put it on the list."]],
 	"st": [["Mom", "Well, look at you. Is it full time?"], ["Norb", "It's undercover."], ["Mom", "Do they do dental?"]],
 	"dl": [["Mom", "Is that parcel for me?"], ["Norb", "There's nothing IN it. It's a prop."], ["Mom", "I'll take the box, hon. I've got Christmas to think of."]],
-	"tr": [["Mom", "That was your uncle's shirt."], ["Norb", "Which uncle?"], ["Mom", "The one in the pictures, sweetie. Waving."]],
+	"tr": [["Mom", "That's Ida's brother-in-law's shirt. He waved in it."], ["Norb", "Waved at who?"], ["Mom", "Everybody, hon."]],
 	"gu": [["Mom", "Will you be warm enough in that?"], ["Norb", "I'm GUARDING, Mother."], ["Mom", "You can guard with a scarf on."]],
 	"sc": [["Mom", "Doctor. My son spends a lot of time in the basement."], ["Norb", "It's me."], ["Mom", "I know, hon. I just wanted to hear what you'd say."]],
 	"bw": [["Mom", "Take that off in the house. You'll have something in there."], ["Norb", "There's no BEES, Mother."], ["Mom", "I meant crumbs."]],

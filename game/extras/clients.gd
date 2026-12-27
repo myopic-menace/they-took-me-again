@@ -61,7 +61,7 @@ const CASES := [
 				"talk": [["Norb", "That's a nice rock. She's put petunias around it."], ["Norb", "There's a bite out of the petunias. It's very low down."], ["Norb", "And there's a line in the dirt behind it, all the way back to the path. It's moved. It's gone about nine feet."], ["Norb", "I've read about rocks that do that. They're in Death Valley. They haven't got petunias."]]}],
 		"at": "@Enid", "place": "pudding", "hint": "Enid's indoors, at the west end of Pickle Street. Burt's in there, too, so mind how you put it.",
 		"talk": [["Enid", "Well? Is it Burt?"], ["Norb", "That rock out front. Has it always been there?"], ["Enid", "It just turned up, one day. I've gotten very fond of it. It's a good listener."]],
-		"q": ["Burt's selling. He's found somewhere colder", "It's a real estate agent, and she's run out of houses", "Nobody's selling. Somebody's LOST, and he isn't a rock"], "right": 2,
+		"q": ["Burt's selling. He's found somewhere colder", "It's a real estate agent, and she's run out of houses", "Nobody's selling. Somebody's LOST, and you've been calling him a rock"], "right": 2,
 		"wrong": ["He couldn't sell it. We'd have to agree on a price.", "I looked out at two in the morning, and there wasn't anybody out there over four feet tall.", ""],
 		"after": [["Norb", "They've got two sides, Enid. You've been throwing them out, and you've never turned one over."], ["Enid", "\"LOST. BOULDER. HE IS A TORTOISE. HE DOESN'T KNOW HE IS LOST.\""], ["Enid", "..."], ["Enid", "I've been telling that rock about my knee."],
 			["Burt", "You thought I was selling the house?"], ["Enid", "Well, you never said you weren't."], ["Burt", "Why would I sell it? You've finally gotten it warm."], ["Enid", "It is NOT warm."]],
@@ -294,6 +294,10 @@ static func _go(g: Game, dt: float) -> void:
 		return
 	var who: Person = now.who
 	if not now.path.is_empty():
+		if not now.has("off") and who.position.distance_to(g.norb.position) < 1.2 and now.path[-1].distance_to(g.norb.position) < 1.2: # he's stood where they were going
+			now.path.clear()
+			now.there = true
+			return
 		var d: Vector3 = (now.path[0] - who.position) * Vector3(1, 0, 1)
 		if not now.has("off") and who.position.distance_to(g.norb.position) < 1.3 and d.dot(g.norb.position - who.position) > 0.0: # he's standing in the way. This is near enough
 			now.path = PackedVector3Array()
