@@ -113,12 +113,16 @@ static func night() -> String:
 static func issues() -> Array:
 	var had: Array = G.looked.get("post", [])
 	var known := had.map(func(q: Array) -> String: return q[0])
-	for id: String in [night()] + G.cases.keys().filter(func(k: String) -> bool: return LIST.has(k) and int(G.cases[k]) == -1):
+	for id: String in [night()] + G.cases.keys().filter(func(k: String) -> bool: return LIST.has(k) and int(G.cases[k]) == -1) + Crane.box().get("post", []):
 		if id not in known:
 			var l := (G.photos + Photos.own().slice(0, 3)).filter(func(k: String) -> bool: return Photos.tex(k) != null)
 			had.append([id, l[had.size() % l.size()] if not l.is_empty() else ""])
 	G.looked["post"] = had
 	return had
+
+
+## What's on one: from a case, or from the ones he and Merritt Crane both went after (crane.gd).
+static func words(id: String) -> Array: return LIST[id] if LIST.has(id) else Crane.paper(id)
 
 
 ## How many he hasn't seen.
@@ -241,7 +245,7 @@ class Page extends Mini:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.8))
 		var on := 1.0 - pow(1.0 - clampf(t * 4.0, 0.0, 1.0), 3.0)
 		var q: Array = all[at_]
-		var it: Array = Plus.paper(q[0], Post.LIST[q[0]])
+		var it: Array = Plus.paper(q[0], Post.words(q[0]))
 		var h := absi((q[0] as String).hash())
 		var r := Rect2(size / 2 - Vector2(440, 364) + Vector2(0, (1.0 - on) * 80.0 + (1.0 - turned) * 6.0), Vector2(880, 690))
 		draw_rect(Rect2(r.position + Vector2(8, 10), r.size), Color(0, 0, 0, 0.45))

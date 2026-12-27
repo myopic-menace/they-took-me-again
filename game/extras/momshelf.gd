@@ -8,6 +8,7 @@ extends RefCounted
 const ID := "ms_shelf"
 const AT := [8.22, 32.85]
 const THINGS := {
+	"sd_manager": ["A Ballpoint Pen", "Kenny at the store has a very nice mustache now. I told him so the first week. He must have thought I meant his tie.", "She KNEW?"],
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an operation."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, large. It's on the record."],

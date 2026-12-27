@@ -237,6 +237,19 @@ func _build_human() -> void:
 			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
 			_drape(m, Vector2(0, 0.33), Vector2(0.06, 0.32), _c("tie", "a83a32"), 0, 0.018)
+		if look.has("bow"):
+			var z := _front(0.0, 0.47) + 0.03
+			for x: float in [-1.0, 1.0]: m.at(Vector3(x * 0.045, 0.49, z), Vector3(0, 0, x * 8)).soft(Vector3.ZERO, Vector3(0.075, 0.06, 0.035), 0.015, _c("bow", "a83a32")).at()
+			m.ball(Vector3(0, 0.49, z + 0.008), Vector3(0.018, 0.022, 0.018), _c("bow", "a83a32").darkened(0.25))
+		if look.has("scarf"):
+			var c := _c("scarf", "e0a030")
+			m.cyl(Vector3(0, 0.47, 0.0), 0.16, 0.125, 0.1, c, 15, 0, 14)
+			_drape(m, Vector2(0.08, 0.31), Vector2(0.09, 0.36), c, 15, 0.034)
+			_drape(m, Vector2(0.08, 0.16), Vector2(0.09, 0.035), c.lightened(0.35), 0, 0.04)
+		if look.has("satchel"):
+			var c := _c("satchel", "7a4a2a")
+			m.bar(Vector3(0.12, 0.585, 0.02), Vector3(0.1, 0.46, 0.165), 0.018, c, 0, 0, 5).bar(Vector3(0.1, 0.46, 0.165), Vector3(-0.27, -0.02, 0.16), 0.018, c, 0, 0, 5).bar(Vector3(0.12, 0.585, 0.02), Vector3(-0.27, -0.02, -0.16), 0.018, c, 0, 0, 5)
+			m.soft(Vector3(-0.31, -0.13, 0.02), Vector3(0.1, 0.22, 0.32), 0.03, c, 15).box(Vector3(-0.365, -0.08, 0.02), Vector3(0.012, 0.11, 0.3), c.darkened(0.15)).box(Vector3(-0.29, 0.005, 0.02), Vector3(0.05, 0.08, 0.22), Color("efe6cc"))
 		if look.has("lanyard"):
 			for x: float in [-1.0, 1.0]: _drape(m, Vector2(x * 0.075, 0.38), Vector2(0.02, 0.24), _c("lanyard", "e8c84a"), 0, 0.022)
 			_drape(m, Vector2(0, 0.17), Vector2(0.11, 0.13), Color("f0ece0"), 0, 0.03)
@@ -269,6 +282,8 @@ func _build_human() -> void:
 				m.ball(Vector3(0, 0.03, 0.06), Vector3(0.15, 0.12, 0.12), hair, 6)
 			"stubble":
 				m.ball(Vector3(0, 0.05, 0.035), Vector3(0.137, 0.09, 0.115), skin.lerp(hair, 0.35))
+			"wisp": # he's growing one. It's early days
+				for i in 6: m.bar(Vector3((i - 2.5) * 0.022, 0.104, 0.162), Vector3((i - 2.5) * 0.027, 0.086, 0.166), 0.0045, hair)
 			"tache":
 				m.soft(Vector3(0, 0.095, 0.16), Vector3(0.19, 0.055, 0.045), 0.022, hair)
 				for x: float in [-0.085, 0.085]: m.ball(Vector3(x, 0.08, 0.15), Vector3(0.025, 0.03, 0.025), hair, 0, 0, 4, 6)

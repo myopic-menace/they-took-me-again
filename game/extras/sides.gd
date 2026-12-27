@@ -30,6 +30,7 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
+	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already IN.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},
@@ -61,6 +62,7 @@ const ECHO := {
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
 const WORD := {
+	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
 	"sd_echo": "There's a sign on Butter Street, up by Ladle Lane. You're supposed to SHOUT at it.",
@@ -92,6 +94,7 @@ const WORD := {
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
+	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
 	"sd_dish": ["sd_dish", "That's a dish. With nobody holding it."],
 	"sd_echo": ["sd_ec_0", "What's that sign want? It says shout."],
 	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
