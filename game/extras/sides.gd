@@ -104,7 +104,7 @@ const PASSING := {
 	"sd_ticket": ["sd_ticket", "That meter's got a ticket. And no car."],
 	"sd_spare": ["sd_sp_light", "There's a light on under that door. Who STORES a light?"],
 	"sd_ladles": ["sd_la0", "Is that chalk? On a grown-up's wall?"],
-	"sd_rungs": ["@Man With A Ladder", "He's got a ladder, and there's a ladder there. And he's not on EITHER of them."],
+	"sd_rungs": ["@Man With A Ladder", "He's brought a ladder to a LADDER. He's on neither one."],
 	"sd_fork": ["@Woman With A Basket", "She's tiptoeing. On her own LAWN."],
 	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it quietly."],
 	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
