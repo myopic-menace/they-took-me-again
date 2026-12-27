@@ -158,7 +158,8 @@ func rolls() -> Array:
 	return []
 
 
-## Where the mouse is, in what's drawn. The small games are drawn 880 by 540, and shown bigger, see frame().
+## Where the mouse is, in what's drawn, for _input(). In _gui_input() that's e.position already. The small games are drawn 880 by 540, and
+## shown bigger, see frame().
 func mouse_at(e: InputEvent) -> Vector2:
 	return get_global_transform().affine_inverse() * e.position
 
@@ -380,6 +381,27 @@ class How extends Mini:
 
 	func auto() -> void: end()
 
+	## Its lines, each as [words, how far under the last one]. One that's too long for the card is two rows: after a full stop if it can be.
+	func rows() -> Array:
+		var l := []
+		var wide := func(s: String) -> float: return Kit.ui.get_string_size(Controls.tidy(s), HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x
+		for s: String in o.lines:
+			if wide.call(s) <= 700.0:
+				l.append([s, 50.0])
+				continue
+			var w := s.split(" ")
+			var best := [s, ""]
+			var least := INF
+			for i in range(1, w.size()):
+				var two := [" ".join(w.slice(0, i)), " ".join(w.slice(i))]
+				var most: float = maxf(wide.call(two[0]), wide.call(two[1]))
+				if two[0].right(1) in [".", "?", "!"] and most <= 700.0: most -= 400.0
+				if most < least:
+					least = most
+					best = two
+			l += [[best[0], 50.0], [best[1], 34.0]]
+		return l
+
 	func _input(e: InputEvent) -> void:
 		if ended or not (Mini.pressed(e) or o.has("back") and (e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"))): return
 		get_viewport().set_input_as_handled()
@@ -390,12 +412,17 @@ class How extends Mini:
 	func _draw() -> void:
 		grow()
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.72))
-		var l: Array = o.lines
-		var r := Rect2(area.get_center() - Vector2(380, 92 + l.size() * 25), Vector2(760, 184 + l.size() * 50))
+		var l := rows()
+		var tall: float = l.reduce(func(h: float, q: Array) -> float: return h + q[1], 0.0)
+		var r := Rect2(area.get_center() - Vector2(380, 92 + tall / 2.0), Vector2(760, 184 + tall))
+		var name_: String = o.title if o.title != "" else "HOW IT'S DONE"
 		draw_rect(r, Color("121416"))
 		draw_rect(r, UI.LINE, false, 2.0)
-		middle(r.position + Vector2(380, 56), o.title, fit(Kit.bold, o.title, 30, 700), UI.GREEN, Kit.bold)
-		for i in l.size(): middle(r.position + Vector2(380, 114 + i * 50), l[i], fit(Kit.ui, l[i], 27, 716), UI.TEXT)
+		middle(r.position + Vector2(380, 56), name_, fit(Kit.bold, name_, 30, 700), UI.GREEN, Kit.bold)
+		var y := 64.0
+		for q: Array in l:
+			y += q[1]
+			middle(r.position + Vector2(380, y), q[0], fit(Kit.ui, q[0], 27, 716), UI.TEXT)
 		middle(Vector2(r.position.x + 380, r.end.y - 24), "%s: %s" % [Controls.key("use"), "back to it" if o.has("back") else "start"], 22, UI.DIM)
 
 

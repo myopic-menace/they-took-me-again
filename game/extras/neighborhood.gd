@@ -442,7 +442,7 @@ static func tick(g: Game, dt: float) -> void:
 
 ## What gets out through a door by itself. Knocking is hs_lots.gd's.
 static func hear(g: Game, id: String) -> bool:
-	if not is_instance_valid(_doors[id].node): return false
+	if not is_instance_valid(_doors[id].node) or SdOwls.out_with_bags(): return false # they're asleep, or they're at the window
 	var l: Array = NIGHTS if Hours.dark(g.hour) else HEARD[id]
 	var n := num("d_" + id)
 	box()["d_" + id] = n + 1

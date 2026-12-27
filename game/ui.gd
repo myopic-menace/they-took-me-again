@@ -577,12 +577,15 @@ func say(who: String, text: String, alias := "") -> void:
 	speed = PACE[Settings.reading]
 	_breath = 0.0
 	talk.visible = true
+	var told := who == "..." and text.begins_with("(") # that isn't anybody: it's what he sees
+	painted.get_parent().visible = not told
+	talk_name.visible = not told
 	_set_face(who)
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	talk_name.text = alias if alias != "" else "The mayor" if who == "Goose" else who.get_slice(",", 0)
 	talk_name.add_theme_color_override("font_color", Color(NAMES.get(who, Extras.table("NAMES").get(who, "c8d0c8"))))
 	talk_text.text = text
-	Said.note(talk_name.text, text, Color(NAMES.get(who, "c8d0c8")))
+	Said.note("" if told else talk_name.text, text, Color(NAMES.get(who, "c8d0c8")))
 	talk_text.visible_characters = 0
 	_shown = 0.0
 	_full = false
@@ -612,6 +615,7 @@ func line_done() -> bool:
 func ask(options: Array, first := 0) -> void:
 	if not talk.visible and Engine.get_process_frames() - _hushed > 3: # it's not an answer to anybody, so nobody's last words are over it
 		_set_face(G.hero)
+		painted.get_parent().visible = true
 		talk_name.text = ""
 		talk_text.text = ""
 	_asking = true

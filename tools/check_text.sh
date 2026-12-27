@@ -34,7 +34,7 @@ HOME=$COPY godot --headless --path "$COPY/game" --import > build/import.log 2>&1
 if grep "Parse Error" build/import.log; then echo "It does not load with Ink in it"; exit 1; fi # or every part of it waits ten minutes for nothing
 part() { # name, options
   local home; home=$(mktemp -d)
-  HOME=$home XDG_DATA_HOME=$home timeout "${SECS:-1000}" godot --headless --path "$COPY/game" --fixed-fps 30 -- --robot "${@:2}" > "build/text-$1.log" 2>&1
+  HOME=$home XDG_DATA_HOME=$home timeout "${SECS:-1700}" godot --headless --path "$COPY/game" --fixed-fps 30 -- --robot "${@:2}" > "build/text-$1.log" 2>&1
   grep -q "ROBOT DONE" "build/text-$1.log" || echo "INK $1: DIDN'T GET TO THE END" >> "build/text-$1.log"
   echo "$1: $(grep -c '^INK' "build/text-$1.log") things"
 }

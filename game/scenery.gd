@@ -143,7 +143,7 @@ func prop(kind: String, x: float, y: float, o := {}, turn := 0.0, k := 1.0) -> N
 ## Somebody from the town, for when they're seen from above: Dolls is better for everything else. `turn` 0 looks at us. He walks if he's got
 ## a speed, and it takes an again() every time to see it.
 func person(who: Variant, x: float, y: float, turn := 0.0, k := 1.0) -> Person:
-	var p := Person.make("doll", who if who is Dictionary else Dolls.him() if who == "Norb" else Cast.look(who))
+	var p := Person.make("doll", who if who is Dictionary else Dolls.him() if who == "Norb" else Dolls.dressed(who))
 	put(p, floor_at(x, y), turn, p.scale.x * k)
 	return p
 
