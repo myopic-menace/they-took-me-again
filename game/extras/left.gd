@@ -21,7 +21,7 @@ static func all() -> Array:
 	var missions := Cases.LIST.map(func(c: Dictionary) -> String: return Cases.mission(c.id).get_slice("_", 0)).filter(func(k: String) -> bool: return k != "")
 	for k: String in missions: badges += Badges.of(k).size()
 	var l := [
-		["Town cases", Cases.closed(), Cases.LIST.size(), _case(), "Somebody in town always wants something looked into."],
+		["Town cases", Cases.closed(), Cases.LIST.size() - Wall.hidden(), _case(), "Somebody in town always wants something looked into."],
 		["Small crimes", mini(Petty.solved(), 30), 30, "There's always another one in the Sheriff's drawer.", "The Sheriff's got a drawer he doesn't like opening."],
 		["Merit badges", Badges.total(), badges, _badge(missions), "Close a case that turns into a mission. Then look at its page in The Files."],
 		["Hats", Loot.hats_found(), Loot.HATS.size(), "They're in drawers, in prizes, and once in a while on somebody else.", "Look in things. ANY things."],
