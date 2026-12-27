@@ -461,7 +461,10 @@ func _here() -> void:
 		if q == Vector2.INF: continue
 		sheet.draw_rect(Rect2(q + Vector2(-3, -16), Vector2(wide + 6, 21)), Color("e8dcc0", 0.75))
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
-	if place.key == "pudding": Sides.sketch(self) # what he's marked on it for a mission
+	if place.key == "pudding":
+		Sides.sketch(self) # what he's marked on it for a mission
+		Pointed.sketch(self)
+		Wayside.sketch(self) # and what somebody's told him about
 	_others(st)
 	if not street.is_empty(): _ring(street[0], Color("d8860a"), street[1] if not all else "")
 	if sel > 0: _flag(open_[sel][1], Color("b86a10"), "THIS ONE")

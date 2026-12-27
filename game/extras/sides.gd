@@ -205,7 +205,7 @@ static func echo(who: String) -> String:
 		if not box().has("echo"): box()["echo"] = []
 		box().echo.append(id + who)
 		return ECHO[id][who]
-	return ""
+	return Pointed.word(Game.me) # or about something odd that isn't far
 static func files() -> Array: return Extras.files().filter(func(f: GDScript) -> bool: return f.get_script_constant_map().has("SIDE"))
 
 

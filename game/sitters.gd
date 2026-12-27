@@ -19,7 +19,7 @@ const SAME := {
 const HEARD := {
 	"The Radio": "radio", "The Jukebox": "speaker", "The Spoon": "radio", "Come Down": "radio", "Rex's Ma": "phone", "A note": "note", "Everybody": "crowd", "Everyone at home": "crowd",
 	"Norbs": "crowd", "Another voice": "dark", "A voice from above": "dark", "Somebody": "dark", "Somebody else": "dark",
-	"A Voice Under The Table": "dark", "Voice behind the curtain": "dark", "Somebody At The Door": "dark", "A human": "dark", "Winston": "dark"}
+	"A Voice Under The Table": "dark", "Voice behind the curtain": "dark", "Somebody At The Door": "dark", "A human": "dark", "The hedge": "dark", "The tent": "dark", "The garage": "dark", "Across the street": "dark", "Two doors down": "dark", "Winston": "dark"}
 const VOICES := ["speaker", "radio", "phone", "note", "crowd", "dark"]
 
 const NEW := {
