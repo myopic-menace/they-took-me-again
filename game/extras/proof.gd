@@ -23,7 +23,7 @@ const FACTS := ["\"Proof\" is also how they measure rum. I've never been sure wh
 const PROVES := {
 	"pie": [1, 2], "ducks": [1, 0], "deadair": [0, 1], "forecast": [2, 1], "carton": [0, 1, 2], "tenth": [6, 7], "todd": [1, 2], "butter": [2, 1],
 	"spook": [1, 0], "asleep": [1, 0], "missed": [2, 0], "pages": [2], "over": [2, 1], "el1": [1, 2, 3], "el2": [1, 3], "roast": [2, 3],
-	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0], "metro": [2, 1]}
+	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0], "metro": [2, 1], "orange": [2, 1]}
 
 ## What somebody says to a clue that doesn't prove it, by stop. When there's nobody to tell, it's what he thinks himself. -1 is for any of them.
 const NO := {
@@ -109,6 +109,8 @@ const NO := {
 	"steady": {1: "So he's a slow reader, darling."},
 	"clocks": {0: "That's Dot's clock, dear. I don't go by Dot.", 1: "That's Wanda's sign, dear. I don't go by Wanda.", 2: "That's my hose, dear. You haven't asked what I go by."},
 	"stars": {0: "Right, and I'm at lunch at noon. So it isn't me. That's all that says.", 1: "So he's tall?", 2: "It's a stick, man. It's a windy town."},
+	"orange": {0: "Nice pillow, hon. Anybody can own a pillow."},
+	"mended": {0: "That says it got fixed, hon. It doesn't say who for.", 1: "That's paint, hon. It says where I walked. It doesn't say why."},
 	"aisle9": {0: "Signs come down. It's a store.", 1: "Tyler's a nervous boy. He's like that about the melons."},
 }
 
