@@ -1,37 +1,61 @@
 class_name Gearbox
 extends RefCounted
-## What makes the bicycle better, and not only prettier: a basket (the shops send him across town with things, see parcels.gd),
-## a brighter lamp (shines.gd) and faster gears. They're bought at the bicycle shop, on the page in bike.gd, and nothing in the game needs one.
+## What makes the bicycle better, and not only prettier: three baskets (the stores send him across town with things, see parcels.gd), three lamps
+## (shines.gd) and three sets of gears. They're bought at the bicycle shop, on the page in bike.gd. He can own them all, one of each is on it at a
+## time, and Juno swaps them for nothing. Each does something the other two don't, and nothing in the game needs one.
 ## All of what makes it faster is multiplied together in speed(), and stops at MOST, or nobody could steer it.
-## What he's got is in Bike.own() beside the streamers, by these ids. How each looks is LOOK.
+## Bike.own() says what's on it: {"gb_basket": "wire"}. Bike.box()["parts"] is everything he's paid for: {"wire": 1}.
 
-const LIST := [["gb_basket", "A basket, on the front", 18, "Stores will hand me things to take across town. For MONEY. I'm a courier with a hat."],
-	["gb_lamp", "A brighter lamp", 26, "It lights the whole road. If something's lying around out there at night, it's going to SHINE."],
-	["gb_gears", "Faster gears", 48, "It goes faster, and it doesn't care about grass or rain. It's got a number on it. The number's THREE."]]
-const TRADE := 8 # off the lamp, for the little one he bought before
-## From when each is in the shop: [chapter, closed cases, whichever comes first]. A save from before pace.gd has them all.
-const WHEN := {"gb_basket": [0, 0], "gb_lamp": [5, 14], "gb_gears": [6, 20]}
+const SLOTS := {"gb_basket": "Baskets", "gb_lamp": "Lamps", "gb_gears": "Gears"}
+## [what it is, which slot, its name, the price, his words, and when it's in the shop: chapter or closed cases, whichever comes first]
+const LIST := [
+	["wire", "gb_basket", "The wire basket", 18, "One parcel a day, from any store in town. I'm a courier with a hat.", [0, 0]],
+	["wicker", "gb_basket", "The wicker basket", 30, "It's got a lining. I could ride into a wall, and the eggs wouldn't even wake up.", [3, 8]],
+	["crate", "gb_basket", "The big crate", 44, "It holds more, so it's TWO parcels a day.", [5, 14]],
+	["round", "gb_lamp", "The big headlamp", 26, "One long beam. If something's lying around out there at night, it's going to SHINE.", [5, 14]],
+	["lantern", "gb_lamp", "The lantern", 34, "It lights up the street all the way around me, and it stays on when I'm parked.", [5, 16]],
+	["twin", "gb_lamp", "The twin headlights", 46, "Twice as wide. They'll find twice as much. Other bikes will think I'm a CAR.", [7, 24]],
+	["gold", "gb_gears", "The gold gears", 48, "The fastest there are. They don't care about grass or rain.", [6, 20]],
+	["stick", "gb_gears", "The stick shift", 60, "I'm off like a shot, and when I stand on the pedals there's a KICK in it.", [7, 24]],
+	["rainbow", "gb_gears", "The rainbow gears", 72, "They've got springs in them. It JUMPS. Nobody at the store could tell me why.", [8, 28]]]
+const TRADE := 8 # off his first lamp, for the little one he bought before
 const MOST := 1.35
-const GEARS := 1.13
-const LOOK := {"gb_basket": "wire", "gb_lamp": "round", "gb_gears": "gold"}
+const FASTER := {"gold": 1.13, "stick": 1.06, "rainbow": 1.06}
 
-static var looks := LOOK.duplicate() # the pictures try the others
-static var _beam: SpotLight3D
+static var _beams: Array = []
 
 
-static func has(id: String) -> bool: return Bike.own().has(id)
+static func row(id: String) -> Array: return LIST.filter(func(q: Array) -> bool: return q[0] == id)[0]
+static func on(slot: String) -> String: return str(Bike.own().get(slot, ""))
+static func has(slot: String) -> bool: return on(slot) != ""
+static func parts() -> Dictionary: return Bike.box().get_or_add("parts", {})
+static func mine(id: String) -> bool: return parts().has(id)
+static func of(slot: String) -> Array: return LIST.filter(func(q: Array) -> bool: return q[1] == slot and ready(q[0]))
+static func fit(id: String) -> void:
+	parts()[id] = 1
+	Bike.own()[row(id)[1]] = id
+
+
+## Whether it's in the shop yet. A save from before pace.gd has them all.
 static func ready(id: String) -> bool:
-	return has(id) or not Pace.new_game() or G.chapter >= int(WHEN[id][0]) or Cases.closed() >= int(WHEN[id][1])
+	var w: Array = row(id)[5]
+	return mine(id) or not Pace.new_game() or G.chapter >= int(w[0]) or Cases.closed() >= int(w[1])
+
+
 static func cost(id: String) -> int:
-	for q: Array in LIST: if q[0] == id: return int(q[2]) - (TRADE if id == "gb_lamp" and Bike.own().has("bi_lamp") else 0)
-	return 0
+	return int(row(id)[3]) - (TRADE if row(id)[1] == "gb_lamp" and Bike.own().has("bi_lamp") and not has("gb_lamp") else 0)
 
 
 ## How much faster it is than the day he put it back together.
-static func speed() -> float: return minf(MOST, Treats.tires() * (GEARS if has("gb_gears") else 1.0))
+static func speed() -> float: return minf(MOST, Treats.tires() * float(FASTER.get(on("gb_gears"), 1.0)))
 ## What's left of that on grass, and in the rain.
-static func soft() -> float: return 0.88 if has("gb_gears") else 0.74
-static func wet() -> float: return 0.96 if has("gb_gears") else 0.9
+static func soft() -> float: return 0.88 if on("gb_gears") == "gold" else 0.74
+static func wet() -> float: return 0.96 if on("gb_gears") == "gold" else 0.9
+static func jumps() -> bool: return on("gb_gears") == "rainbow"
+## The stick shift: away faster, and a kick for a moment when he stands on the pedals.
+static func off() -> float: return 1.9 if on("gb_gears") == "stick" else 1.0
+static func a_day() -> int: return 2 if on("gb_basket") == "crate" else 1
+static func lined() -> bool: return on("gb_basket") == "wicker"
 
 
 static var _look := 5.0
@@ -43,39 +67,56 @@ static func tick(g: Game, dt: float) -> void:
 	_look = 5.0
 	if G.hero != "Norb" or G.special != "" or not Bike.built() or g.place == null or g.place.key != "pudding": return
 	var said: Dictionary = Bike.box().get_or_add("gb", {})
-	var fresh := LIST.filter(func(q: Array) -> bool: return ready(q[0]) and not has(q[0]) and not said.has(q[0]))
+	var fresh := LIST.filter(func(q: Array) -> bool: return ready(q[0]) and not mine(q[0]) and not said.has(q[0]))
 	if fresh.is_empty(): return
 	for q: Array in fresh: said[q[0]] = 1
-	Pace.later("Something for the Fact Finder", "Juno's got %s in, at Spoke Too Soon." % {"gb_basket": "a basket", "gb_lamp": "a brighter lamp", "gb_gears": "some faster gears"}[fresh[0][0]] if fresh.size() == 1 else "Juno's got parts in, at Spoke Too Soon. They're not only pretty.", UI.AMBER)
+	Pace.later("Something for the Fact Finder", "Juno's got %s%s in, at Spoke Too Soon." % [(fresh[0][2] as String).to_lower(), "" if fresh.size() == 1 else ", and more parts,"], UI.AMBER)
 
 
 # ================================================================ the lamp
 
-## The light in front of it, for as long as he's on it. It's on the part that turns.
-static func light(node: Node3D) -> void:
-	_beam = null
-	if not has("gb_lamp"): return
-	_beam = SpotLight3D.new()
-	_beam.name = "beam"
-	_beam.position = Vector3(0, 0.3, 0.3)
-	_beam.rotation_degrees = Vector3(-21, 180, 0)
-	_beam.spot_range = 15.0
-	_beam.spot_angle = 33.0
-	_beam.spot_attenuation = 0.7
-	_beam.spot_angle_attenuation = 0.8
-	_beam.light_color = Color("fff0c8")
-	_beam.light_specular = 0.0
-	_beam.light_energy = 0.0
-	node.get_node("front").add_child(_beam)
+## Nights in town get a bit darker, but only once he could've bought a lamp for them. stage.gd asks.
+const DARKER := 0.68
+static func nights() -> float: return DARKER if G.hero == "Norb" and G.special == "" and Bike.built() and ready("round") else 1.0
+
+
+## The light on it. The beams are on the part that turns. `node` is what he's sitting on, or, for the lantern, the parked one.
+static func light(node: Node3D, parked := false) -> void:
+	_beams = []
+	var kind := on("gb_lamp")
+	if kind == "lantern":
+		var l := OmniLight3D.new()
+		l.position = Vector3(0, 1.5, 0.45)
+		l.omni_range = 9.5
+		l.omni_attenuation = 0.9
+		node.add_child(l)
+		_beams.append([l, 3.2])
+	elif kind != "" and not parked:
+		for x: float in [-0.12, 0.12] if kind == "twin" else [0.0]:
+			var b := SpotLight3D.new()
+			b.position = Vector3(x, 0.3, 0.3)
+			b.rotation_degrees = Vector3(-21, 180 + signf(x) * 17.0, 0)
+			b.spot_range = 15.0
+			b.spot_angle = 33.0
+			b.spot_attenuation = 0.7
+			b.spot_angle_attenuation = 0.8
+			node.get_node("front").add_child(b)
+			_beams.append([b, 15.0 if kind == "round" else 11.0])
+	for q: Array in _beams:
+		q[0].light_color = Color("fff0c8")
+		q[0].light_specular = 0.0
+		q[0].light_energy = 0.0
+		q[0].visible = false
 
 
 static func dark(g: Game) -> bool: return g.stage.gloom() > 0.0
 
 
 static func shine(g: Game, dt: float) -> void:
-	if not is_instance_valid(_beam): return
-	_beam.light_energy = move_toward(_beam.light_energy, 15.0 if dark(g) else 0.0, dt * 20.0)
-	_beam.visible = _beam.light_energy > 0.05
+	for q: Array in _beams:
+		if not is_instance_valid(q[0]): continue
+		q[0].light_energy = move_toward(q[0].light_energy, q[1] if dark(g) else 0.0, dt * 20.0)
+		q[0].visible = q[0].light_energy > 0.05
 
 
 # ================================================================ what they look like

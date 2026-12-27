@@ -1,7 +1,8 @@
 class_name Shines
 extends RefCounted
-## What the brighter lamp's for (gearbox.gd). When he's out on the bicycle in the dark with it on, now and then something by the side of the road
-## shines back. There are twelve of them to find, and Bernadine pays two dollars for each. One at a time, and three in a night.
+## What the lamps are for (gearbox.gd). When he's out on the bicycle in the dark with one on, now and then something by the side of the road
+## shines back. There are twelve of them to find, and Bernadine pays two dollars for each. One at a time, and three in a night, or six with
+## the twin headlights.
 ##
 ## Extras.box("shines"): "n" (how many, in the order of LIST), "day" and "night" (how many on that day)
 
@@ -31,7 +32,8 @@ static func wants(id: String) -> bool: return id == THING
 static func verb(id: String) -> String: return "Pick it up" if id == THING else ""
 
 
-static func _more() -> bool: return num("n") < LIST.size() and (num("day") != TownDays.day() + 1 or num("night") < NIGHTLY)
+static func _wide() -> int: return 2 if Gearbox.on("gb_lamp") == "twin" else 1
+static func _more() -> bool: return num("n") < LIST.size() and (num("day") != TownDays.day() + 1 or num("night") < NIGHTLY * _wide())
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -55,7 +57,7 @@ static func tick(g: Game, dt: float) -> void:
 
 
 static func _drop(g: Game, at: Vector3) -> void:
-	_wait = APART
+	_wait = APART / _wide()
 	g.place.put(THING, at.x, at.z, 0, {}, {"id": THING, "name": LIST[num("n")][0], "reach": 1.6, "free": true})
 	g.bark(Fresh.of(SEEN))
 
@@ -109,7 +111,7 @@ static func robot(g: Game) -> void:
 	for i in 5: await g.get_tree().process_frame
 	if not Gearbox.dark(g): bad.call("it isn't dark")
 	Bike.box()["built"] = true
-	Bike.own()["gb_lamp"] = true
+	Bike.own()["gb_lamp"] = "round"
 	Bike.on = true
 	Bike.speed = 5.0
 	var spots := 0

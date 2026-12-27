@@ -1,10 +1,10 @@
 class_name Parcels
 extends RefCounted
-## What the basket's for (gearbox.gd). Once a day there's a note in it: one of the stores has something to go to another, across town. He picks it
+## What the baskets are for (gearbox.gd). Once a day, or twice with the crate, there's a note in it: one of the stores has something to go to another, across town. He picks it
 ## up at the counter, it rides in the basket, and he hands it over at the other counter. Nothing's timed, and it can't be lost. A few of them are
 ## fragile, and every wall he rides into comes off the tip. If he walks it there, that's fine too.
 ##
-## Extras.box("parcels"): "day" (of the last one), "n" (how many he's delivered), "now" {"i": which, "got": he's picked it up, "bumps"}
+## Extras.box("parcels"): "day" (of the last one), "today" (how many that day), "n" (how many he's delivered), "now" {"i": which, "got": he's picked it up, "bumps"}
 
 ## [from, to, what it is, how it looks in the basket, whether it's fragile, what's said when he gets it, and when he hands it over]
 const LIST := [
@@ -81,7 +81,7 @@ static func _pick() -> int:
 	return -1
 
 
-static func can() -> bool: return Gearbox.has("gb_basket") and G.hero == "Norb" and G.special == "" and (not job().is_empty() or num("day") != TownDays.day() + 1 and _pick() >= 0)
+static func can() -> bool: return Gearbox.has("gb_basket") and G.hero == "Norb" and G.special == "" and (not job().is_empty() or (num("day") != TownDays.day() + 1 or num("today") < Gearbox.a_day()) and G.seconds >= float(box().get("next", 0.0)) and _pick() >= 0)
 
 
 ## "Old News, on Custard Street"
@@ -101,7 +101,9 @@ static func tick(g: Game, dt: float) -> void:
 
 static func offer(g: Game, i: int) -> void:
 	box()["now"] = {"i": i, "got": false, "bumps": 0}
+	if num("day") != TownDays.day() + 1: box()["today"] = 0
 	box()["day"] = TownDays.day() + 1
+	box()["today"] = num("today") + 1
 	var from: String = LIST[i][0]
 	Sound.play("clue", -8.0)
 	g.bark(Fresh.of(NOTE) % _who(from))
@@ -110,7 +112,7 @@ static func offer(g: Game, i: int) -> void:
 
 ## He's ridden into something.
 static func bump(g: Game) -> bool:
-	if not has_it() or not job()[4]: return false
+	if not has_it() or not job()[4] or Gearbox.lined(): return false
 	now()["bumps"] = int(now().bumps) + 1
 	g.bark(Fresh.of(BUMP))
 	return true
@@ -144,6 +146,7 @@ static func use(s: Story, id: String) -> bool:
 		if q[4]: g.bark(Fresh.of(SMOOTH if bumps == 0 else ROUGH))
 		box().erase("now")
 		box()["n"] = num("n") + 1
+		box()["next"] = G.seconds + 60.0
 		if not g.errand.is_empty() and g.errand[1] == "sh_%s_door" % q[1]: g.errand = []
 		Sound.play("win", -6.0)
 		Purse.earn(g, pay(g.place, q, bumps), "for the delivery, from %s" % _who(q[1]))
@@ -186,9 +189,10 @@ static func robot(g: Game) -> void:
 	var p := g.place
 	G.extra.erase("parcels")
 	Bike.box()["built"] = true
+	var was := Bike.own().duplicate()
 	Bike.own().erase("gb_basket")
 	if can(): bad.call("he hasn't got a basket")
-	Bike.own()["gb_basket"] = true
+	Bike.own()["gb_basket"] = "wire"
 	for i in LIST.size() + 1:
 		var q: Array = LIST[i % LIST.size()]
 		var a: Array = Shops.info(q[0]).hours
@@ -199,6 +203,7 @@ static func robot(g: Game) -> void:
 		g.set_hour(h, true)
 		G.hour = h
 		box().erase("day")
+		box().erase("next")
 		if not can() or _pick() != i % LIST.size(): bad.call("number %d isn't offered at %.1f" % [i, h])
 		offer(g, i % LIST.size())
 		if can() != true or todo().at == "" or has_it(): bad.call("it isn't on the list")
@@ -217,8 +222,11 @@ static func robot(g: Game) -> void:
 			if k == 0 and (not has_it() or carried() == "" or g.errand.is_empty()): bad.call("he hasn't got it")
 			if k == 1 and (Purse.cash() - had < PAY - 1 or Purse.cash() - had > PAY + 6 or not job().is_empty()): bad.call("he was paid $%d" % (Purse.cash() - had))
 	if num("n") != LIST.size() + 1 or not medal("pc_all"): bad.call("he's only done %d" % num("n"))
+	box().erase("next")
 	if can(): bad.call("two in a day")
+	Bike.own()["gb_basket"] = "crate"
+	if num("today") != 1 or not Gearbox.of("gb_basket").is_empty() and _pick() >= 0 and not can(): bad.call("only one in the crate")
 	if g.busy != 0: bad.call("he's stuck")
 	G.extra.erase("parcels")
-	Bike.own().erase("gb_basket")
+	Bike.box()["own"] = was
 	print("ROBOT signed for")
