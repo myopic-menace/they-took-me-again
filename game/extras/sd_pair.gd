@@ -203,6 +203,7 @@ static func _race(g: Game) -> void:
 	for i in 2: g.walk([j, c][i], on_field(p, 15.0, -7.0) + Vector3(0, 0, 0.65 * i), 4.6)
 	await g.wait(1.6)
 	for q: String in [JOG, COAT]: p.drop(q)
+	g.cam((g.norb.position + w.position) / 2.0 + Vector3(0, 0.4, 0.4), 6.0)
 	g.face(g.norb, w)
 	g.face(w, g.norb)
 	await g.talk(PALS[pal()].saw)
