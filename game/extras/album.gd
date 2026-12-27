@@ -416,6 +416,8 @@ class Book extends Mini:
 	func _note(at: Vector2, s: String, a: float, big: bool) -> void:
 		var wide := 138.0 if big else 112.0
 		var px := 21 if big else 19
+		for w: String in s.split(" "): # the longest word goes on in one piece
+			while px > 13 and Kit.hand.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > wide - 14.0: px -= 1
 		var tall := _tall(Kit.hand, s, px, wide - 14.0)
 		var r := Rect2(-wide / 2.0, -tall / 2.0 - 7.0, wide, tall + 16.0)
 		draw_set_transform(at, a)

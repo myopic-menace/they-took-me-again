@@ -61,7 +61,7 @@ const CASES := [
 				"talk": [["Norb", "That's a nice rock. She's put petunias around it."], ["Norb", "There's a bite out of the petunias. It's very low down."], ["Norb", "And there's a line in the dirt behind it, all the way back to the path. It's moved. It's gone about nine feet."], ["Norb", "I've read about rocks that do that. They're in Death Valley. They haven't got petunias."]]}],
 		"at": "@Enid", "place": "pudding", "hint": "Enid's indoors, at the west end of Pickle Street. Burt's in there, too, so mind how you put it.",
 		"talk": [["Enid", "Well? Is it Burt?"], ["Norb", "That rock out front. Has it always been there?"], ["Enid", "It just turned up, one day. I've gotten very fond of it. It's a good listener."]],
-		"q": ["Burt's selling. He's found somewhere colder", "It's a real estate agent, and she's run out of houses", "Nobody's selling. Somebody's LOST, and he isn't a rock"], "right": 2,
+		"q": ["Burt's selling. He's found somewhere colder", "It's a real estate agent, and she's run out of houses", "Nobody's selling. Somebody's LOST, and you've been calling him a rock"], "right": 2,
 		"wrong": ["He couldn't sell it. We'd have to agree on a price.", "I looked out at two in the morning, and there wasn't anybody out there over four feet tall.", ""],
 		"after": [["Norb", "They've got two sides, Enid. You've been throwing them out, and you've never turned one over."], ["Enid", "\"LOST. BOULDER. HE IS A TORTOISE. HE DOESN'T KNOW HE IS LOST.\""], ["Enid", "..."], ["Enid", "I've been telling that rock about my knee."],
 			["Burt", "You thought I was selling the house?"], ["Enid", "Well, you never said you weren't."], ["Burt", "Why would I sell it? You've finally gotten it warm."], ["Enid", "It is NOT warm."]],
@@ -127,8 +127,8 @@ const CASES := [
 				["Norb", "..."], ["Brad", "I've got forty-one thousand subscribers, and somebody out there knows stuff. I need to know who I'm up against."]]},
 		"lead": "Somebody corrects every video Brad puts up, politely, with a page number. They're always right. He'd like me to find out who. I'd like to shake their hand.",
 		"stops": [
-			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his hatchback, by the pumps on Gravy Boulevard. The comments are all in there. Read them.", "no": "That says when, bro. It doesn't say who.", "got": "The comments come right after the last second of every video. There's never been one after six at night.",
-				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after six at night. That's when somebody locks up."]]},
+			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his hatchback, by the pumps on Gravy Boulevard. The comments are all in there. Read them.", "no": "That says when, bro. It doesn't say who.", "got": "The comments come right after the last second of every video. There's never been one after eight at night.",
+				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after eight at night. That's when somebody locks up."]]},
 			{"at": "libshelf2", "place": "pudding", "hint": "Page 212 of WHAT? The library's on Maple Street. The answer's on a shelf.", "got": "There's a small, sharp pencil dot next to everything Brad's gotten wrong. The books are all back in order.",
 				"talk": [["Norb", "\"The Pyramids: What They Were Not.\" Page 212. There's a dot in the margin. It's pencil. You could thread a needle with that dot."], ["Norb", "And \"Sharks.\" Page 12. The same dot."], ["Norb", "Somebody's come in here, looked up every single thing he said, and put the books back in order. That isn't a stalker. That's staff."]]},
 			{"at": "@" + QUILL, "place": "pudding", "hint": "I know somebody with a pencil like that. Ms. Quill, at the library, on Maple Street. She won't like being asked.", "got": "Ms. Quill's seen all two hundred and six of them. She says the one about sharks was nearly good.",
@@ -289,6 +289,10 @@ static func _go(g: Game, dt: float) -> void:
 		return
 	var who: Person = now.who
 	if not now.path.is_empty():
+		if not now.has("off") and who.position.distance_to(g.norb.position) < 1.2 and now.path[-1].distance_to(g.norb.position) < 1.2: # he's stood where they were going
+			now.path.clear()
+			now.there = true
+			return
 		var d: Vector3 = (now.path[0] - who.position) * Vector3(1, 0, 1)
 		if d.length() < 0.12:
 			now.path.remove_at(0)

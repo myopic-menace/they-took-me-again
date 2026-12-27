@@ -108,9 +108,9 @@ static func use(s: Story, id: String) -> bool:
 	if id != "@" + IDA or Sides.at(SIDE.id) != Sides.WAITING or s.g.place.key != "pudding": return false
 	var g := s.g
 	g.lock()
-	await g.talk([[IDA, "Norbert. Three o'clock. Four persons. They stopped outside, and they pointed at my window."], ["Norb", "Pointed HOW?"], [IDA, "With interest, dear."], ["Norb", "...That's bad."], [IDA, "And then they pointed at yours."],
+	await g.talk([[IDA, "Norbert. The three o'clock lot. Four persons. They stopped outside, and they pointed at my window."], ["Norb", "Pointed HOW?"], [IDA, "With interest, dear."], ["Norb", "...That's bad."], [IDA, "And then they pointed at yours."],
 		["Norb", "What did they say?"], [IDA, "That's just it. I went out to ask, and he stopped in the middle of a word. A man with a mustache. He said, \"Lovely gnomes.\""], ["Norb", "They ARE lovely gnomes."], [IDA, "He hadn't looked at them."],
-		["Norb", "So he won't talk in front of anybody who lives here. I'll have to live somewhere else."], [IDA, "I thought you might. My sister's Walter left these behind in 1988. He was only here for the weekend."]])
+		["Norb", "So he won't talk in front of anybody who lives here. I'll have to live somewhere else."], [IDA, "I thought you might. My sister's Herbert left these behind in 1988. He was only here for the weekend."]])
 	Disguise.give(g, FIT, true)
 	sub()["got"] = 1
 	Sound.play("clue")
@@ -292,7 +292,7 @@ static func _report(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	await g.talk([["Norb", "It's a tour, Ida. You're the third stop."], [IDA, "I'm the what, dear?"], ["Norb", "\"The lookout post. The lady in the window's seen everything that ever happened on this street.\""], [IDA, "..."], [IDA, "Who said that?"],
-		["Norb", "I did. In 1993."], [IDA, "And what else did you say?"], ["Norb", "That you're on our side."], [IDA, "Well."], [IDA, "Three o'clock, did you say? Every day?"], ["Norb", "On the dot."], [IDA, "I'll want my good hat."]])
+		["Norb", "I did. In 1993."], [IDA, "And what else did you say?"], ["Norb", "That you're on our side."], [IDA, "Well."], [IDA, "All day, did you say? Every day?"], ["Norb", "Off and on."], [IDA, "I'll want my good hat."]])
 	g.loose()
 	Sides.finish(g, SIDE.id)
 

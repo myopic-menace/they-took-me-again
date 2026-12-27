@@ -605,7 +605,7 @@ class Pockets extends Mini:
 			6: return "Look" if Photos.tex(id) != null else ""
 		return ""
 
-	func does_at() -> Rect2: return Rect2(area.position + Vector2(562, 308), Vector2(296, 34))
+	func does_at() -> Rect2: return Rect2(area.position + Vector2(562, 308 if page < 2 else 440), Vector2(296, 34))
 
 	func tab(k: int) -> Rect2:
 		# each as wide as its word needs, and together as wide as the page
@@ -722,12 +722,19 @@ class Pockets extends Mini:
 			elif id in G.owned or id.begins_with("df_"): it = [name_of(id), words_of(id)]
 			else: it = ["A hat I don't have", hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
-			if said == "" and it[1] != "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
+			if said == "" and it[1] != "": whole(x + Vector2(0, 66), it[1], UI.TEXT, doing)
 		if said != "" and page > 1:
-			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
+			whole(x + Vector2(0, 66), said, UI.GREEN, doing)
 		var tally: String = {1: "%d of %d found. Carrying %d of %d" % [G.finds.size(), Loot.FINDS.size(), Heavy.load_(), Heavy.room(Game.me)], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
 			5: "%d of %d read" % [Prints.found(), Prints.LIST.size()], 6: "%d of %d oddities" % [G.photos.size(), Story.ODDITIES.size()]}.get(page, "") # what this page counts. "What's left to find" has the rest
 		if tally != "": text(area.position + Vector2(562, 502), tally, 20, UI.DIM)
+
+	## All of it, a bit smaller if it has to be, down to the button or the tally.
+	func whole(at: Vector2, s: String, c: Color, doing: String) -> void:
+		var room := (area.position.y + 474.0 if doing == "" else does_at().position.y - 6.0) - at.y
+		var px := 22
+		while px > 14 and Kit.ui.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 296, px).y - Kit.ui.get_ascent(px) > room: px -= 1
+		draw_multiline_string(Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, 296, px, -1, c)
 
 	## Words over as many lines as they need. Where the next ones go.
 	func para(at: Vector2, s: String, px: int, c: Color, most: int, f: Font = null) -> float:

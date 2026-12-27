@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_rungs", "n": 4.25, "title": "Nine Rungs", "sticker": "e
 	"lead": "The man with the ladder won't go up his dad's. There's four of them, bolted to four buildings, and something's written down up there. I'm going up.",
 	"truth": "His dad was scared of heights, and he went up anyway. Four times. With a bucket. It wasn't a message about roofs."}
 const MAN := "Man With A Ladder"
-const AT := Vector3(75.2, 0, 32.8) # by the library's
+const AT := Vector3(76.2, 0, 30.2) # by the library's, and not in front of it
 ## roof: [what's painted on it, how tall the letters are, what he makes of it, for his page]
 const WORDS := {
 	"lids": ["SON,", 3.6, "\"SON,\" With a comma. ...That's not a code. That's somebody's dad.", "Consolidated Lid: \"SON,\""],

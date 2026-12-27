@@ -369,11 +369,11 @@ static func sketch(a: Atlas) -> void:
 
 
 ## The four notes, and what he's hung up for the fifth. -1 is nothing yet.
-static func _play(last: int, db := 0.0) -> void:
+static func _play(last: int, db := 0.0, at := Vector3.INF) -> void:
 	for i in 5:
 		if i == 4 and last < 0: return
 		var what: Array = ["ding", db - 3.0, [1.0, 1.19, 0.89, 1.33][i]] if i < 4 else [["cn_pin", db, 1.5], ["bell", db - 6.0, 1.2], ["thud", db, 1.0]][last]
-		Game.me.get_tree().create_timer(i * 0.34).timeout.connect(func() -> void: Sound.play(what[0], what[1], what[2]))
+		Game.me.get_tree().create_timer(i * 0.34).timeout.connect(func() -> void: Sound.play(what[0], what[1], what[2], Sound.side(at) if at != Vector3.INF else 0.0))
 
 
 # ================================================================ what drifts by
@@ -418,7 +418,7 @@ class Trail extends Node3D:
 			send(id, at, me)
 			sent[id] = int(sent.get(id, 0)) + 1
 			next = 40.0 if Wayside.n(id) > 0 or sent[id] > 8 else 11.0 if id == "wy_chimes" else randf_range(5.0, 7.5)
-			if id == "wy_chimes": Wayside._play(Wayside.pick(id, 0) if Wayside.n(id) else -1, -9.0 - way.length() * 0.28)
+			if id == "wy_chimes": Wayside._play(Wayside.pick(id, 0) if Wayside.n(id) else -1, -9.0 - way.length() * 0.28, at)
 			if Wayside.n(id) == 0 and not Wayside.sub("saw").has(id) and g.busy == 0 and g.guards.is_empty() and g.norb.talking <= 0.0 and not g.robot:
 				Wayside.sub("saw")[id] = 1
 				if not Pointed.sub("told").has(id): Pointed.sub("told")[id] = [1, G.seconds] # and that's a question mark on the map

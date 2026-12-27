@@ -67,8 +67,10 @@ static func fetch(s: Story, why := "He was somewhere he shouldn't be, Barb.") ->
 	g.guards.clear()
 	await g.go("pudding", CELL, 300.0)
 	var p := g.place
-	var dale: bool = p.folk.has(DALE)
-	if not dale: p.person(DALE, 79.6, 28.2, 0, "sit")
+	var dale: Person = p.folk.get(DALE)
+	var was: Array = [dale.position, dale.rotation.y, dale.pose, dale.visible] if dale else [] # wherever he'd got to, he's at his desk for this
+	if dale: p.drop(DALE)
+	p.person(DALE, 79.6, 28.2, 0, "sit")
 	await g.ui.fade(0.0, 0.5)
 	for l: Array in STATION[n % STATION.size()]:
 		match l[0]:
@@ -82,7 +84,10 @@ static func fetch(s: Story, why := "He was somewhere he shouldn't be, Barb.") ->
 	g.hush()
 	await g.ui.fade(1.0, 0.5)
 	p.drop("Mom")
-	if not dale: p.drop(DALE)
+	p.drop(DALE)
+	if not was.is_empty():
+		p.person(DALE, was[0].x, was[0].z, rad_to_deg(was[1]), was[2])
+		p.folk[DALE].visible = was[3]
 	await _drive(g, n)
 	g.set_hour(fmod(G.hour + 1.0, 24.0), true)
 	await g.go("pudding", "hall", 0.0)
@@ -107,6 +112,12 @@ static func _drive(g: Game, n: int) -> void:
 	g.cam(_car, 12.0)
 	await g.ui.fade(0.0, 0.6)
 	for l: Array in RIDES[n % RIDES.size()]: await g.say(l[0], l[1])
+	if t.is_running(): # they've finished talking before she's finished driving
+		await g.ui.fade(1.0, 0.4)
+		t.kill()
+		_roll(_long(), g)
+		await g.wait(0.3)
+		await g.ui.fade(0.0, 0.4)
 	for l: Array in HOME[n % HOME.size()]: await g.say(l[0], l[1])
 	g.hush()
 	await g.ui.fade(1.0, 0.6)

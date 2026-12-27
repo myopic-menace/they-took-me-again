@@ -94,7 +94,7 @@ static func first(s: Story, id: String) -> bool:
 	if not has("got"): return false
 	await g.talk([["Norb", "\"Death Takes The Stairs\". It's got three hundred and eleven pages, and yours."], [HER, "..."], [HER, "It's in very good condition."], ["Norb", "Where did you GET page 312?"],
 		[HER, "It was on the floor, under the return slot. The day he took it out. I picked it up. One reads what one picks up."], ["Norb", "So you've known who did it for sixteen years."], [HER, "It was the piano tuner."], ["Norb", "And?"],
-		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at six."], [HER, "Today we are closing now."]])
+		[HER, "I don't know what he DID, Mr. Plunkett."], ["Norb", "..."], [HER, "We close at eight."], [HER, "Today we are closing now."]])
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 11 + Chase.bonus(SIDE.id), "from Ms. Quill, out of the fines")
 	return true
