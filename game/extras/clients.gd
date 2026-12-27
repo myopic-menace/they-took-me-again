@@ -421,11 +421,11 @@ static func _keep(p: Place, id: String, there: bool, where: Vector3, name_: Stri
 static var _wait := 0.0
 
 ## People who are always out walking stand still for as long as he's looking for them: the case, how far along it is, who, and where.
-const SPOTS := [["cl_sale", 1, KID, Vector3(107.0, 0, 37.2)], ["cl_twice", 0, "Paperboy", Vector3(66.5, 0, 37.2)], ["cl_twice", 1, TWO, Vector3(88.0, 0, 37.2)], ["cl_twice", 3, ONE, Vector3(66.5, 0, 37.2)]]
+const SPOTS := [["cl_sale", 1, KID, Vector3(107.0, 0, 37.2)], ["cl_twice", 0, "Paperboy", Vector3(66.5, 0, 37.2)], ["cl_twice", 1, TWO, Vector3(88.0, 0, 37.2)], ["cl_twice", 3, ONE, Vector3(66.5, 0, 37.2)], ["tn2", 3, TWO, Tonight.TRUCK + Tonight.FRONT]]
 
 static func spot(who: String) -> Vector3:
 	for q: Array in SPOTS: if q[2] == who and at(q[0]) == q[1] and on(q[0]): return q[3]
-	return Vector3.INF
+	return Tonight.spot(who)
 
 
 ## Whoever has to be there for the end of one is there when he gets there. They go back to what they were doing once he's gone.

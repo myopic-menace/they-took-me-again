@@ -350,10 +350,11 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady", "over", "ls1", "ls2", "ls3", "onestar"]): # somebody turns up
+					if Tonight.WORDS.has(q[0]) or q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady", "over", "ls1", "ls2", "ls3", "onestar"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
+					if q[1] == 0 and not Cases.is_open(q[0]): continue # one that waits till enough others are closed, and these come and go in here
 					var id := g.story.case_id()
 					var what := "%s, stop %d (%s in %s)" % [q[0], q[1], id, at]
 					tried += 1

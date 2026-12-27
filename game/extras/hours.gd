@@ -143,7 +143,7 @@ static func _late(g: Game) -> void:
 
 static func pass_(g: Game, dt: float) -> void:
 	var was := g.hour
-	var h := was + dt / (NIGHT if dark(was) else DAY)
+	var h := was + dt / Tonight.slow(NIGHT if dark(was) else DAY)
 	if not whole():
 		var end := _till(g)
 		if was >= end or was < 6.0: return

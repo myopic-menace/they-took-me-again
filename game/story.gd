@@ -1205,7 +1205,7 @@ func case_hint(k: String) -> String:
 	if why != "": return why
 	var n := Cases.next(k)
 	var late := Waits.note(g, n)
-	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late, AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
+	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late + Tonight.note(k), AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.
