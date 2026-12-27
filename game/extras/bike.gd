@@ -489,7 +489,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0) * Flat.drag()
+	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0)
 	_rest = maxf(0.0, _rest - dt)
 	_kick = maxf(0.0, _kick - dt)
 	if run and _rest <= 0.0 and Gearbox.off() > 1.0 and speed > 3.0 and speed < top * 0.97:
@@ -554,7 +554,6 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 		if _air <= 0.0:
 			n.position.y = 0.0
 			Sound.play("clunk", -14.0, 1.2)
-	elif Flat.on() and _air <= 0.0: n.position.y = absf(sin(n.crank * 1.7)) * 0.035 # it limps
 	if _held > 0.25 and dir != Vector3.ZERO: # wheeled round by hand, till there's room again. He could always walk out of here, so it can too
 		n.position = p.slide(n.position, dir * 1.7 * dt)
 		if _room(p, n.position, head): _held = 0.0
@@ -700,7 +699,7 @@ static func _parts(s: Story, slot: String) -> void:
 	var at := 0
 	while true:
 		var l := Gearbox.of(slot)
-		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[2], "on it" if Gearbox.on(slot) == q[0] else "put it on" if Gearbox.mine(q[0]) else "$%d" % Gearbox.cost(q[0])], q[4]]), at)
+		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[2], "on it" if Gearbox.on(slot) == q[0] else "put it on" if Gearbox.mine(q[0]) else "$%d%s" % [Gearbox.cost(q[0]), Purse.short(Gearbox.cost(q[0]))]], q[4]]), at)
 		if at < 0: return
 		var q: Array = l[at]
 		if Gearbox.on(slot) == q[0]: g.bark("I've got that one. It's ON it.")
@@ -717,7 +716,7 @@ static func _trim(s: Story) -> void:
 	var at := 0
 	while true:
 		var l := BITS.filter(func(q: Array) -> bool: return q[0] != "bi_lamp" or not Gearbox.has("gb_lamp"))
-		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d" % q[2]], q[3]]), at)
+		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d%s" % [q[2], Purse.short(q[2])]], q[3]]), at)
 		if at < 0: return
 		var q: Array = l[at]
 		if own().has(q[0]): g.bark("I've got that one. It's ON it.")

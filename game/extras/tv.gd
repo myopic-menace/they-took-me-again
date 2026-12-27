@@ -115,7 +115,7 @@ static func place(key: String, p: Place) -> void:
 	for x: float in [21.0, 26.5, 32.0, 37.5, 43.0]: p.put("tube", x, 31.0, 0, {"lc": "ffdcb0", "e": 1.8, "r": 8.0}, {"free": true}) # over the seats, or nobody in front of them can be seen
 	for q: Array in [[8.0, "ffe0e8", 1.4], [15.0, "ffe0e8", 1.0], [24.0, "ffe8c8", 1.4], [31.0, "ffe8c8", 1.4], [41.0, "b8ccff", 1.0], [47.0, "b8ccff", 0.8], [58.0, "ffd8a0", 1.4], [64.0, "ffd8a0", 1.2]]:
 		p.put("tube", q[0], 8.8, 0, {"lc": q[1], "e": q[2], "r": 7.0}, {"free": true})
-	for i in 24: p.put("chainlink", 1.5 + i * 3.0, 3.4, 0)
+	for i in 24: p.put("chainlink", 1.5 + i * 3.0, 3.4, 0, {"w": 3.0})
 	for x: float in [18.6, 52.0]: p.put("dumpster", x, 8.6, 90)
 
 

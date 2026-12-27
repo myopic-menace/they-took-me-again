@@ -5,6 +5,8 @@ uniform sampler2D screen : hint_screen_texture, filter_nearest;
 uniform sampler2D depths : hint_depth_texture, filter_nearest;
 uniform sampler2D normals : hint_normal_roughness_texture, filter_nearest;
 uniform float strength = 0.5;
+global uniform vec3 player_at;
+global uniform float mist;
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
 float far(vec2 uv, mat4 inv) {
 	vec4 v = inv * vec4(uv * 2.0 - 1.0, texture(depths, uv).r, 1.0);
@@ -23,7 +25,13 @@ void fragment() {
 		if (abs(e) < 0.15) crease += step(0.35, 1.0 - dot(n, m)) * step(dot(m, vec3(0.3, 0.8, 0.4)), dot(n, vec3(0.3, 0.8, 0.4)));
 	}
 	vec3 c = texture(screen, SCREEN_UV).rgb;
-	c *= 1.0 - clamp(edge, 0.0, 1.0) * strength;
+	float show = 1.0;
+	if (mist > 0.0) { // the fog takes the outlines too, or the town's a pencil drawing
+		vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depths, SCREEN_UV).r, 1.0);
+		vec3 w = (INV_VIEW_MATRIX * vec4(v.xyz / v.w, 1.0)).xyz;
+		if (w.y < 500.0) show -= mist * smoothstep(2.0, 11.0, length(w.xz - player_at.xz)) * 0.9;
+	}
+	c *= 1.0 - clamp(edge, 0.0, 1.0) * strength * show;
 	c *= 1.0 + clamp(crease, 0.0, 1.0) * 0.16 * step(edge, 0.1);
 	ALBEDO = c;
 }

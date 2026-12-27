@@ -366,7 +366,7 @@ static func play(g: Game, pace: float, secs := 300.0) -> float:
 	while on() and t < secs:
 		var o := now
 		t += dt
-		if o.how == "truck": Traffic.tick(g, dt)
+		if o.how == "truck": Traffic.run(g, dt)
 		if not on(): break
 		look -= dt
 		var to: Vector3 = o.n.position

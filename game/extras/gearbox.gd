@@ -43,7 +43,7 @@ static func ready(id: String) -> bool:
 
 
 static func cost(id: String) -> int:
-	return int(row(id)[3]) - (TRADE if row(id)[1] == "gb_lamp" and Bike.own().has("bi_lamp") and not has("gb_lamp") else 0)
+	return Gear.at_level(int(row(id)[3])) - (TRADE if row(id)[1] == "gb_lamp" and Bike.own().has("bi_lamp") and not has("gb_lamp") else 0)
 
 
 ## How much faster it is than the day he put it back together.

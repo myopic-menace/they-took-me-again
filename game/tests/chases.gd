@@ -1,5 +1,5 @@
 extends Node
-## Pictures of the four chases (extras/chase.gd): what starts each, the middle of it, and who's there at the end. And the flat tire, and Mom's shelf.
+## Pictures of the four chases (extras/chase.gd): what starts each, the middle of it, and who's there at the end. And Mom's shelf.
 ## Only pictures: whether they can be won is in the robots' --extra=sd_late, sd_curb, sd_steps and sd_left.
 ## godot res://tests/chases.tscn -- --out=/tmp/chases --only=late,curb
 
@@ -7,7 +7,7 @@ extends Node
 func _ready() -> void:
 	Controls.set_up()
 	var out := "/tmp/chases"
-	var only: Array = ["late", "curb", "steps", "left", "flat", "shelf"]
+	var only: Array = ["late", "curb", "steps", "left", "shelf"]
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--only="): only = Array(a.get_slice("=", 1).split(","))
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
@@ -113,13 +113,6 @@ func _ready() -> void:
 		SdLeft.people(p)
 		await by.call(SdLeft.STOPS[2], Vector3(0.5, 0, 2.2))
 		await snap.call("left2", g.norb.position, 5.0)
-	if "flat" in only:
-		Flat.box()["on"] = true
-		await g.go("basement", "stairs", 45.0, true)
-		g.ui.fade(0.0, 0.0)
-		g.norb.position = g.place.nearest_free(Flat.AT + Vector3(0, 0, 1))
-		await frames.call(10)
-		await snap.call("flat0", g.norb.position, 4.0)
 	if "shelf" in only: # all of them on it
 		if g.place != p: await g.go("pudding", "porch", 45.0, true)
 		g.ui.fade(0.0, 0.0)

@@ -29,7 +29,3 @@ Nine parts to buy at `bi_counter`, one basket, one lamp and one set of gears at 
 - Gears: $48 gold (fastest, and good on grass and in the rain), $60 stick (a quick start and a kick), $72 rainbow (it jumps, over low things only, and never anywhere he couldn't walk to).
 - Nights in town are a third darker (`Gearbox.nights`), but not before the first lamp can be bought.
 - Never more than 35% faster than it was (`MOST`), or it can't be steered.
-
-## A flat tire (`flat.gd`)
-
-After four to six kilometers of riding, from chapter four, and then every eight to thirteen. It only slows him down, never below a run on foot, and not at all in a chase. It never comes in a chase, with a parcel on, or in a mission that needs the bike. The wheel leans on Dad's workbench until he fixes it. What was in it is never a nail.

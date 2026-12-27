@@ -173,7 +173,7 @@ static func robot(g: Game) -> void:
 			for i in 2400:
 				tick(g, 0.1)
 				if Chase.on(): break
-				Traffic.tick(g, 0.1)
+				Traffic.run(g, 0.1)
 				if not _car.is_empty() and is_instance_valid(_car.n) and i % 5 == 0 and _car.n.position.distance_to(g.norb.position) < 60.0: g.norb.position = p.nearest_free(g.norb.position.move_toward(_car.n.position, 3.0))
 			if not Chase.on(): return bad.call("no truck: %s" % [[g.tied(), g.busy, Bike.on, Chase.clear(g), after(), day(), p.inside, _car.is_empty(), g.norb.position, _car.n.position if not _car.is_empty() else null]])
 			took = Chase.play(g, 0.97)

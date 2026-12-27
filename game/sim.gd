@@ -562,7 +562,7 @@ class Duel extends Mini:
 					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: answer(i)
 
 	func _draw() -> void:
-		frame("NORB  VS.  THE TUTORIAL", "Up and down choose. %s explains." % Controls.key("use"))
+		frame("NORB  VS.  THE TUTORIAL", "Don't ask it things. EXPLAIN. %s: say that." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 420))
 		draw_rect(r, Color("0a1420"))
 		Sim.squares(self, r, 28, t * 12.0)
