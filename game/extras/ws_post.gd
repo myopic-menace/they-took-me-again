@@ -131,6 +131,8 @@ class Round extends Mini:
 	var puffs: Array = []
 	var rng := RandomNumberGenerator.new()
 
+	func teach() -> Array: return ["The wind's different at each height. Go up or down to find yours.", "Drop a letter on the mat of every house that's waiting.", "Let go a little early. It drifts."]
+
 	func begin() -> void:
 		rng.seed = int(o.get("seed", randi()))
 		left = o["for"].duplicate()

@@ -191,6 +191,8 @@ class Bench extends Mini:
 	var goes := 0
 	var done := false
 
+	func teach() -> Array: return ["Everybody wants something. It's written under the bench.", "Swap two people at a time, till nobody's complaining."]
+
 	func begin() -> void:
 		for tries in 200:
 			var l := EverybodyGames.SHORT.keys()
@@ -414,6 +416,8 @@ class Beds extends Mini:
 	var wait := 0.0
 	var slips := 0
 	var full := {} # whoever's home
+
+	func teach() -> Array: return ["They're all asleep, and they talk.", "Listen, and work out who it is and where they live.", "Then put them back there."]
 
 	func begin() -> void:
 		todo = EverybodyGames.BEDS.keys()
