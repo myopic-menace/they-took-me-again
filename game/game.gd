@@ -95,8 +95,10 @@ func _notification(what: int) -> void:
 
 
 ## The batteries went, or the cable came out.
-func _pad(_which: int, there: bool) -> void:
+func _pad(which: int, there: bool) -> void:
+	Adrift.gone(which)
 	if not there:
+		_led = false
 		for a in InputMap.get_actions(): if Input.is_action_pressed(a): Input.action_release(a) # whatever was held when it went
 	if not there and Controls.pad and not robot and (playing or stopper.is_valid()) and not get_tree().paused:
 		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
@@ -426,6 +428,7 @@ func pause(why := "") -> void:
 		return
 	if not playing or get_tree().paused:
 		return
+	if not robot: Adrift.let_go(self) # so stopping, and going back to it, always puts it right
 	var held := midway() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
@@ -1199,6 +1202,7 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 	var b: Vector3 = place.spots[to] if to is String else to
 	var here := place
 	var way := place.path(p.position, b)
+	if robot and p == norb and busy == 0: push_error("ROBOT FAILED: he's walked somewhere while he's free to walk himself, at %s in %s" % [story.now.get("id", "?"), place.key])
 	if busy > 0:
 		way = _from_near(p, way)
 		p.set_meta("called", true)
@@ -1539,6 +1543,7 @@ func _process(dt: float) -> void:
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and ((norb.position - _stood) * Vector3(1, 0, 1)).is_zero_approx(): # unless a scene is walking him somewhere: he slid there with his legs together
 		norb.speed = 0.0
+	if tied(): _led = false # whatever comes next, he isn't being led about any more
 	_stood = norb.position if norb else Vector3.ZERO
 	if not robot: Wind.tick(self, dt, _puffing)
 	_let_go(dt)
@@ -1651,6 +1656,7 @@ func _move(dt: float) -> void:
 		pace = 7.0
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
+		_led = false # or he'd go back to following the pointer
 		route = PackedVector3Array()
 		route_use = ""
 		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()

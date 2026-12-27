@@ -1537,6 +1537,7 @@ func winded() -> void:
 				continue
 			quiet += 1
 			ran += 1
+			if ran % 60 == 0: stick(Vector2(0.98 + 0.01 * (ran / 60 % 2), 0)) # a thumb's never quite still. See adrift.gd
 			if quiet > 30: r.slow = minf(r.slow, g.norb.speed)
 			if Wind.spent and r.spent < 0.0: r.spent = ran / 60.0
 			if not Wind.spent and r.spent >= 0.0 and r.again < 0.0: r.again = ran / 60.0
