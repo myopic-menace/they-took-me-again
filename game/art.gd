@@ -66,6 +66,7 @@ static func norb(look: Dictionary) -> String:
 	var top := str(look.get("top", ""))
 	if hat in ["fishbowl", "cow"]: return "norb-" + hat
 	if top == "5a78b0": return "norb-pajamas" # with the cap
+	if look.has("outfit"): return "norb-%s%s" % [look.outfit, "" if hat == "veil" else "-bare"] # extras/disguise.gd
 	var which: String = {"b8a684": "-beige", "16161c": "-black"}.get(str(look.get("coat", "")), "")
 	if which == "": which = {"c8d0d8": "-foil", "f08030": "-cone", "a87a4a": "-box", "5aa860": "-tree", "3a5a8a": "-shower"}.get(top, "")
 	return "norb" + which + ("" if hat == "fedora" else "-bare")

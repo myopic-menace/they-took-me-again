@@ -162,6 +162,14 @@ static func _slab(x: float, y: float, s: Vector3, r: float) -> float: # a rounde
 	return s.z / 2 - r + r * sqrt(k) if k > 0.0 else -1.0
 
 
+## What an outfit wants him to have in his hand. It hangs at his side, and it comes up when he does.
+func _holding(m: Kit.Mesher) -> void:
+	match look.get("holds", ""):
+		"clipboard": m.box(Vector3(0.045, -0.27, 0.05), Vector3(0.018, 0.3, 0.22), Color("8a5a34")).box(Vector3(0.057, -0.28, 0.05), Vector3(0.008, 0.25, 0.19), Color("f8f6ee")).box(Vector3(0.06, -0.135, 0.05), Vector3(0.02, 0.03, 0.09), Color("b8bcc4"))
+		"parcel": m.box(Vector3(0.0, -0.36, 0.05), Vector3(0.18, 0.2, 0.28), Color("b88a54"), 9).box(Vector3(0.0, -0.36, 0.05), Vector3(0.186, 0.205, 0.05), Color("dcc48c")).box(Vector3(0.095, -0.34, 0.12), Vector3(0.006, 0.07, 0.09), Color("f8f6ee"))
+		"flashlight": m.at(Vector3(0.0, -0.28, 0.08), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.026, 0.026, 0.2, Color("26262c"), 0, 0, 10).cyl(Vector3(0, 0.11, 0), 0.03, 0.045, 0.05, Color("3a3a44"), 0, 0, 12).at().ball(Vector3(0, -0.28, 0.24), Vector3(0.038, 0.038, 0.012), Color("ffe8a0"), 0, 0.8)
+
+
 ## Cloth that lies on his front and hangs from wherever he sticks out the most: an apron, a tie, a strap, a print.
 func _drape(m: Kit.Mesher, mid: Vector2, s: Vector2, col: Color, pat := 0, lift := 0.014) -> void:
 	var nx := maxi(1, ceili(s.x / 0.05))
@@ -231,8 +239,37 @@ func _build_human() -> void:
 			for x: float in [-1.0, 1.0]:
 				m.at(Vector3(x * (0.17 + belly * 0.05), 0.2, 0.1 + belly * 0.05), Vector3(0, x * 16, x * -4)).soft(Vector3(0, 0, 0), Vector3(0.12, 0.62, 0.08), 0.04, cc, 15).at()
 			m.cyl(Vector3(0, -0.52, -0.05), 0.32 + belly * 0.06, 0.22 + belly * 0.06, 0.56, cc, 15, 0, 14)
+		if look.has("vest"): # over the shirt, and open down the middle
+			var vc := _c("vest", "e8f040")
+			var strip := _c("strips", "f4f4ec")
+			var bw := 0.42 + belly * 0.08
+			m.soft(Vector3(0, 0.27, -0.035), Vector3(bw + 0.05, 0.56, 0.25 + belly * 0.06), 0.11, vc, 0, 0.1).ball(Vector3(0, 0.14, -0.02), Vector3(0.245 + belly * 0.085, 0.215, 0.14 + belly * 0.05), vc, 0, 0.1)
+			for x: float in [-1.0, 1.0]:
+				_drape(m, Vector2(x * 0.125, 0.2), Vector2(0.15, 0.56), vc, 0, 0.022)
+				if look.has("strips"): _drape(m, Vector2(x * 0.125, 0.2), Vector2(0.045, 0.56), strip, 0, 0.03)
+			if look.has("strips"):
+				for x: float in [-1.0, 1.0]: _drape(m, Vector2(x * 0.125, 0.12), Vector2(0.15, 0.055), strip, 0, 0.032)
+				m.box(Vector3(0, 0.12, -0.165 - belly * 0.045), Vector3(bw - 0.1, 0.055, 0.03), strip)
+				for x: float in [-1.0, 1.0]: m.box(Vector3(x * 0.125, 0.32, -0.158 - belly * 0.03), Vector3(0.045, 0.36, 0.02), strip)
 		if look.has("apron"):
 			_drape(m, Vector2(0, 0.12), Vector2(0.3, 0.5), _c("apron", "e8e0d0"), 15, 0.024)
+		if look.has("bib"): # an apron that goes all the way up, with a name on it. Not his
+			for x: float in [-0.1, 0.1]: _drape(m, Vector2(x, 0.42), Vector2(0.035, 0.2), _c("bib", "3a7a4a").darkened(0.15), 0, 0.022)
+			_drape(m, Vector2(0, 0.25), Vector2(0.26, 0.22), _c("bib", "3a7a4a"), 15, 0.024)
+			_drape(m, Vector2(0, 0.0), Vector2(0.4, 0.34), _c("bib", "3a7a4a"), 15, 0.026)
+			_drape(m, Vector2(0.07, 0.29), Vector2(0.09, 0.05), Color("f8f4ea"), 0, 0.034)
+		if look.has("steth"):
+			for x: float in [-1.0, 1.0]: _drape(m, Vector2(x * 0.085, 0.38), Vector2(0.022, 0.26), Color("2a2c34"), 0, 0.03)
+			_drape(m, Vector2(0, 0.25), Vector2(0.18, 0.022), Color("2a2c34"), 0, 0.03)
+			m.ball(Vector3(0.085, 0.2, _front(0.085, 0.2) + 0.035), Vector3(0.035, 0.035, 0.015), Color("c8d0d8"), 0, 0.15)
+		if look.has("bow"):
+			for x: float in [-1.0, 1.0]: m.at(Vector3(x * 0.042, 0.495, _front(0, 0.46) + 0.03), Vector3(0, 0, x * 8)).box(Vector3.ZERO, Vector3(0.062, 0.058, 0.03), _c("bow", "16161c")).at()
+			m.box(Vector3(0, 0.495, _front(0, 0.46) + 0.036), Vector3(0.026, 0.03, 0.035), _c("bow", "16161c").lightened(0.12))
+		if look.has("camera"): # around his neck
+			for x: float in [-1.0, 1.0]: _drape(m, Vector2(x * 0.09, 0.36), Vector2(0.022, 0.26), Color("3a2c24"), 0, 0.022)
+			var cz := _front(0, 0.2) + 0.05
+			m.box(Vector3(0, 0.2, cz), Vector3(0.17, 0.11, 0.07), Color("26262c")).box(Vector3(0, 0.265, cz), Vector3(0.06, 0.03, 0.05), Color("b8bcc4"))
+			m.at(Vector3(0, 0.195, cz + 0.05), Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.042, 0.042, 0.05, Color("14141a"), 0, 0, 14).at().ball(Vector3(0, 0.195, cz + 0.075), Vector3(0.03, 0.03, 0.01), Color("7ab8d8"), 0, 0.2)
 		if look.has("badge"):
 			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
@@ -385,7 +422,8 @@ func _build_human() -> void:
 		_arm.append(a)
 		_fore.append(_part(a, Vector3(0, -0.27, 0), func(m: Kit.Mesher) -> void:
 			m.soft(Vector3(0, -0.1, 0), Vector3(0.1, 0.26, 0.11), 0.05, sleeve if look.has("coat") or look.get("sleeves", true) else skin, 15)
-			m.ball(Vector3(0, -0.25, 0.01), Vector3(0.05, 0.06, 0.055), skin)))
+			m.ball(Vector3(0, -0.25, 0.01), Vector3(0.05, 0.06, 0.055), _c("gloves", "f4f0e0") if look.has("gloves") else skin)
+			if x > 0.0: _holding(m)))
 		var l := _part(_hips, Vector3(x * 0.1, -0.02, 0), func(m: Kit.Mesher) -> void:
 			m.soft(Vector3(0, -0.19, 0), Vector3(0.17, 0.4, 0.18), 0.07, skin if dress else pants, 15))
 		_leg.append(l)
@@ -920,6 +958,15 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			var c := _c("hat_c", "f0ece0")
 			m.cyl(Vector3(0, y - 0.045, -0.01), 0.166, 0.162, 0.05, c, 0, 0, 18)
 			m.soft(Vector3(0, y - 0.03, 0.2), Vector3(0.24, 0.022, 0.17), 0.02, c.darkened(0.12))
+		"papercap": # folded, with a red stripe
+			m.box(Vector3(0, y + 0.02, -0.01), Vector3(0.21, 0.1, 0.3), Color("f8f4ea")).box(Vector3(0, y + 0.0, -0.01), Vector3(0.216, 0.03, 0.306), Color("c8443a")).box(Vector3(0, y + 0.08, -0.01), Vector3(0.07, 0.05, 0.28), Color("ece6d6"))
+		"veil": # they can't see in. He can't see out
+			m.cyl(Vector3(0, y, 0), 0.3, 0.3, 0.022, Color("f0e4bc"), 15, 0, 20).ball(Vector3(0, y + 0.01, 0), Vector3(0.165, 0.14, 0.17), Color("f0e4bc"), 15).cyl(Vector3(0, y + 0.02, 0), 0.17, 0.168, 0.03, Color("8a6a3a"), 0, 0, 16)
+			for i in 20:
+				var a := TAU * i / 20.0
+				var b := a + TAU / 20.0
+				m.bar(Vector3(cos(a) * 0.27, y - 0.01, sin(a) * 0.27), Vector3(cos(a) * 0.22, y - 0.34, sin(a) * 0.22), 0.006, Color("3a3a34"))
+				for h in 5: m.bar(Vector3(cos(a), 0, sin(a)) * (0.262 - h * 0.012) + Vector3(0, y - 0.06 - h * 0.07, 0), Vector3(cos(b), 0, sin(b)) * (0.262 - h * 0.012) + Vector3(0, y - 0.06 - h * 0.07, 0), 0.005, Color("3a3a34"))
 		"bucket": # it's pulled well down
 			var c := _c("hat_c", "7a8252")
 			m.cyl(Vector3(0, y - 0.03, 0), 0.24, 0.18, 0.055, c, 15, 0, 18).cyl(Vector3(0, y + 0.02, 0), 0.182, 0.145, 0.12, c, 15, 0, 16)

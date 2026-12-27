@@ -115,6 +115,101 @@ def cap(im):
     b=[(284+13*math.cos(t/16*6.283)*(1+.1*(t%2)),76+13*math.sin(t/16*6.283)*(1+.1*(t%2))) for t in range(16)]
     p.poly(b,(240,234,220));p.poly(sm([(274,80),(284,90),(296,80),(290,84),(282,84)],True),(196,186,172));p.line(b+[b[0]],2.8,INK,False)
     return grain(p.out(),mask(body),7)
+# ---- disguises (Dec 27 2026): what he puts on so that people take him for somebody else. Hats are put on by ui.gd, but for the veil, which is painted
+def shirt(base,col,over=None,under=None):
+    "an ordinary shirt with a collar, open at the neck. over(p,c) paints what goes on top of it"
+    c=hexc(col);p=strip(base);p.poly(BODY,c)
+    def f():
+        folds(p,c)
+        if under: under(p,c)
+        ink(p)
+        p.poly([(203,279),(226,280),(229,310),(200,310)],mix(c,(255,255,250),.1));p.line([(203,279),(200,310)],2.4)
+        p.d.ellipse([210*S,291*S,219*S,300*S],fill=mix(c,(255,250,235),.6),outline=INK,width=5)
+        if over: over(p,c)
+    p.clip(BODY,f);return p,c
+def collar(p,c,k=.14):
+    for flap in([(80,192),(98,217),(122,242),(146,259),(176,272),(205,280),(180,304),(152,288),(118,276),(92,254),(74,228),(68,206)],[(254,244),(262,216),(276,232),(286,262),(272,284),(240,304),(214,281),(232,279),(247,272),(256,258)]):
+        p.poly(flap,mix(c,(255,255,250),k));p.line(flap+[flap[0]],3,INK,False)
+def badge(p,x,y,c=(216,184,58)):
+    b=[(x-9,y-9),(x,y-12),(x+9,y-9),(x+8,y+3),(x,y+12),(x-8,y+3)];p.poly(b,c);p.line(b+[b[0]],2.6,INK,False);p.line([(x-4,y-5),(x+3,y-6)],2,mix(c,(255,255,255),.6))
+def done(p): edge(p);return grain(p.out(),mask(BODY))
+def works(base): # orange, over a blue shirt
+    o=(240,122,40);w=(240,240,216)
+    def f(p,c):
+        for side in([(30,215),(70,196),(96,226),(130,262),(150,310),(24,310)],[(262,216),(290,222),(300,240),(296,310),(244,310),(262,268)]):
+            p.poly(side,o)
+        for a,b in(([(58,206),(80,250),(88,310)],[(58,206)]),([(280,216),(280,262),(274,310)],[(280,216)])):p.line(a,15,w,False)
+        p.line([(24,292),(90,290),(146,296)],13,w,False);p.line([(246,296),(300,290)],13,w,False)
+        for l in([(96,226),(130,262),(150,310)],[(262,268),(244,310)],[(30,215),(24,310)]):p.line(l,3.4,INK,False)
+        for l in([(58,232),(62,262)],[(112,262),(116,288)]):p.line(l,2)
+    p,c=shirt(base,'4a6a8a',f);collar(p,c);return done(p)
+def clerk(base): # the name on it isn't his
+    g=(58,122,74)
+    def f(p,c):
+        p.poly([(108,274),(268,276),(276,310),(96,310)],g);p.line([(96,310),(108,274),(268,276),(276,310)],3.4,INK,False)
+        p.line([(84,214),(104,250),(120,276)],13,INK,False);p.line([(84,214),(104,250),(120,276)],8,g,False)
+        p.line([(266,226),(264,250),(256,278)],12,INK,False);p.line([(266,226),(264,250),(256,278)],7,g,False)
+    p,c=shirt(base,'f0ece0',f);collar(p,c,.3)
+    t=[(118,284),(168,287),(167,303),(117,300)];p.poly(t,(248,244,234));p.line(t+[t[0]],2.6,INK,False)
+    p.line([(125,293),(133,290),(139,296),(147,291),(158,296)],2.2,(40,40,70));return done(p)
+def parcels(base):
+    p,c=shirt(base,'a07040');collar(p,c,-.0);badge(p,92,282,(244,228,190));p.line([(86,281),(97,282)],1.8);return done(p)
+def tourist(base): # it's a loud shirt
+    def f(p,c):
+        random.seed(5)
+        for x,y in((26,262),(62,240),(48,292),(92,280),(128,296),(282,246),(290,288),(264,300),(12,236),(170,300)):
+            for i in range(5):
+                a=i*1.257+x;q=(x+7*math.cos(a),y+7*math.sin(a));p.d.ellipse([(q[0]-5.4)*S,(q[1]-5.4)*S,(q[0]+5.4)*S,(q[1]+5.4)*S],fill=(250,236,206),outline=mix(c,(0,0,0),.55),width=3)
+            p.d.ellipse([(x-4)*S,(y-4)*S,(x+4)*S,(y+4)*S],fill=(240,190,60))
+        for l in([(38,270),(52,262),(58,272)],[(104,250),(112,262),(108,272)],[(276,268),(284,264),(292,270)]):p.line(l,7,(74,140,90))
+    p,c=shirt(base,'d8503f',under=f);collar(p,c,.08)
+    for l in([(74,204),(92,240),(118,274),(140,310)],[(268,222),(266,262),(252,310)]):p.line(l,8,INK,False);p.line(l,4.5,(92,64,44),False)
+    return done(p)
+def guard(base):
+    def f(p,c):p.line([(40,224),(56,214),(70,214)],2)
+    p,c=shirt(base,'4a6498',f)
+    t=[(200,282),(224,283),(230,310),(196,310)];p.poly(t,(24,26,38));p.line(t+[t[0]],2.6,INK,False);collar(p,c);badge(p,88,284);return done(p)
+def doctor(base): # the coat, and pajamas that are allowed at work
+    w=(236,238,236);t=hexc('4aa8a0');p=strip(base);p.poly(BODY,t)
+    def f():
+        folds(p,t)
+        for side,l in(([(-6,200),(70,190),(92,228),(128,268),(166,310),(-6,310)],[(84,206),(96,232),(130,268),(168,310)]),([(262,206),(310,206),(310,310),(252,310),(268,270)],[(262,220),(268,266),(250,310)])):
+            p.poly(side,w);p.line(l,3.4,INK,False)
+        for l in([(20,250),(30,268),(32,290)],[(56,232),(58,262),(50,300)],[(290,250),(288,284)]):p.line(l,2.2)
+        p.poly([(6,262),(24,250),(26,306),(4,306)],mix(w,(60,80,110),.25))
+        for l in([(78,200),(92,232),(140,280),(150,310)],[(264,222),(262,262),(238,292),(232,310)]):p.line(l,9,INK,False);p.line(l,3,(90,96,112),False)
+    p.clip(BODY,f)
+    lap=[(80,194),(66,212),(84,244),(74,258),(118,292),(128,270),(100,240)];p.poly(lap,mix(w,(255,255,255),.4));p.line(lap+[lap[0]],3,INK,False)
+    return done(p)
+def evening(base):
+    k=(30,30,40);w=(244,242,234);p=strip(base);p.poly(BODY,w)
+    def f():
+        folds(p,w)
+        for x in(176,190,204,218,232,246):p.line([(x,274),(x-2,310)],1.6,(150,146,140),False)
+        for side in([(-6,200),(70,190),(92,228),(132,272),(164,310),(-6,310)],[(262,206),(310,206),(310,310),(250,310),(268,270)]):p.poly(side,k)
+        for l in([(20,250),(30,268),(32,290)],[(60,226),(56,250),(60,290)],[(290,250),(288,284)]):p.line(l,3,(70,72,90))
+    p.clip(BODY,f)
+    for lap in([(80,194),(64,212),(82,246),(70,260),(150,310),(166,310),(130,270),(100,236)],[(262,218),(284,232),(276,254),(286,266),(262,310),(248,310),(266,268)]):p.poly(lap,(16,16,22));p.line(lap,2.6,(84,86,108),False)
+    for x,m in((188,-1),(236,1)):
+        b=[(212,287),(212+m*30,274),(212+m*33,303),(212,294)];p.poly(b,(20,20,28));p.line(b+[b[0]],2.4,(84,86,108),False)
+    kn=[(204,282),(220,282),(221,298),(203,298)];p.poly(kn,(40,40,54));p.line(kn+[kn[0]],2,(100,102,124),False);return done(p)
+def bees(base): # nobody can see in
+    c=hexc('f4f0e0');p,_=shirt(base,'e8e2cc');collar(p,c);im=done(p);v=[(40,96),(66,82),(150,74),(240,74),(276,88),(284,150),(276,216),(262,262),(222,284),(160,276),(96,244),(54,210),(38,150)];v=sm(v,True)
+    m=mask(v);a=np.asarray(im).astype(float);k=(np.asarray(m)/255.)[...,None]*.42;im=Image.fromarray((a*(1-k)+np.array([24,28,24.])*k).clip(0,255).astype('uint8'));p=Pic(im)
+    def net():
+        for i in range(-24,64):
+            for a,b in(((i*8,60),(i*8+26,300)),((i*8+26,60),(i*8,300))):p.d.line([(a[0]*S,a[1]*S),(b[0]*S,b[1]*S)],fill=(22,24,22),width=3)
+    p.clip(v,net);p.line(v+[v[0]],3.4,INK,False);p.line([(54,210),(96,244),(160,276),(222,284),(262,262)],7,INK,False);p.line([(54,210),(96,244),(160,276),(222,284),(262,262)],3,(214,196,140),False)
+    straw=(232,212,150);crown=sm([(84,78),(92,34),(130,10),(178,4),(222,14),(246,42),(250,74)])+[(250,84),(84,88)];p.poly(crown,straw)
+    brim=sm([(6,104),(40,80),(100,66),(170,60),(240,62),(288,76),(301,90),(284,100),(230,92),(160,92),(90,102),(36,116),(12,114)],True)
+    def weave(q,n=26):
+        def f():
+            for i in range(-6,n):p.line([(-10,i*9-20),(150,i*9-44),(310,i*9-20)],1.1,(176,148,86),False)
+        p.clip(q,f)
+    weave(crown);p.clip(crown,lambda:(p.line([(80,76),(160,58),(254,64)],15,(116,84,48),False),p.poly(sm([(84,80),(90,36),(116,16),(104,50),(104,84)],True),mix(straw,(60,30,0),.3))));p.line(crown,3.4,INK,False)
+    p.poly(brim,straw);weave(brim);p.clip(brim,lambda:p.line([(10,112),(90,99),(160,90),(232,90),(290,98)],7,mix(straw,(60,30,0),.35),False));p.line(brim+[brim[0]],3.6,INK,False)
+    return p.out()
+DISGUISES={'hv':works,'st':clerk,'dl':parcels,'tr':tourist,'gu':guard,'sc':doctor,'tx':evening}
 # ---- all of them
 if __name__=='__main__':
     top=mask(TEE);coat=ImageChops.subtract(mask(CL),top)
@@ -125,3 +220,5 @@ if __name__=='__main__':
         save(tint(tint(base,coat,hexc('1c1c24')),top,hexc('1a1a20')),'black'+end)
         save(tee(base,'3a5a8a'),'shower'+end)
     for n,c in(('foil','c8d0d8'),('cone','f08030'),('box','a87a4a'),('tree','5aa860')):save(tee(bare,c),n+'-bare')
+    for n,f in DISGUISES.items():save(f(bare),n+'-bare')
+    save(bees(bare),'bw')
