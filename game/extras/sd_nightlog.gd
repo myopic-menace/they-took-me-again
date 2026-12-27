@@ -265,7 +265,7 @@ static func robot(g: Game) -> void:
 		if note().at != "@" + THREE[k].who: bad.call("he isn't sent to %s" % k)
 		Sides.nip(g, p.things[note().at].at + Vector3(0, 0, 1.3))
 		for i in 6: tick(g, 0.1)
-		if p.folk[IDA].position.distance_to(g.norb.position) > 6.0: bad.call("she isn't with him")
+		if p.folk[IDA].position.distance_to(g.norb.position) > 18.0: bad.call("she isn't with him") # nearer than that, she walks it, once he does (Pals.with)
 		await s.use("@" + THREE[k].who)
 		if not has(k): bad.call("nothing comes of %s" % k)
 	tick(g, 0.1)
