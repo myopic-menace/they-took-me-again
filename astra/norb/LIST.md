@@ -136,6 +136,6 @@ Source: main at 23d65fda9b0b936cb5b26a9660cdf95a4add095a. All portraits are 1024
 
 ## Additional hats
 
-- [ ] `hat-santa.png` — red Santa hat with white fur trim and pompom
-- [ ] `hat-foil.png` — crumpled silver tinfoil cone
-- [ ] `hat-firstfedora.png` — white felt fedora with a wine-red band
+- [x] `hat-santa.png` — red Santa hat with white fur trim and pompom
+- [x] `hat-foil.png` — crumpled silver tinfoil cone
+- [x] `hat-firstfedora.png` — white felt fedora with a wine-red band
