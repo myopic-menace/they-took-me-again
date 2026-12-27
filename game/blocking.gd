@@ -300,7 +300,7 @@ const SAYS := [["I'm sitting down", "sits"], ["this kitchen", "kitchen"], ["In s
 static func check(g: Game, p: Person, name_: String, words: String, lines: Array) -> void:
 	if anywhere: return
 	var why := misplaced(g, p, words)
-	if p == null and not by_hand and g.place.folk.has(name_) and not lines.any(func(l: Array) -> bool: return l[0] == null and l[1] in ["ring", "paper"]): why = "is at the other end of town"
+	if p == null and not by_hand and g.place.folk.has(name_) and not lines.any(func(l: Array) -> bool: return l[0] == null and l[1] in ["ring", "paper"]): why = "is at the other end of town, %s, and he's at %s, following %s, in %s" % [g.place.folk[name_].position.round() if is_instance_valid(g.place.folk[name_]) else "gone", g.norb.position.round(), G.follow, g.story._doing]
 	if why != "": push_error("ROBOT FAILED: %s %s, at %.1f, for \"%s\"" % [name_, why, G.hour, words.left(60)])
 
 
