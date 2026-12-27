@@ -885,6 +885,12 @@ class Plan extends Mini:
 	func does() -> String:
 		var r: Array = rows()[at_]
 		if sure == r[0] + str(r[1]): return "yes, buy it"
+		var more := 0
+		match r[0]:
+			"cash": more = int(Lair.PRICES[r[1]]) - Purse.cash()
+			"paint": more = 0 if Paint.has(r[1]) else int(Paint.find(r[1])[2]) - Purse.cash()
+			"buy": if G.points < int(Lair.find(r[1])[3]): return "%s to go" % Kit.count(int(Lair.find(r[1])[3]) - G.points, "more point")
+		if more > 0: return "$%d more to go" % more
 		if r[0] == "paint": return "" if Paint.up(r[1]) else "put it up" if Paint.has(r[1]) else "buy it, and put it up"
 		return {"thing": "move it" if r[3] == "out" else "put it out", "buy": "buy it", "cash": "buy it", "throne": "build it", "fort": "build it", "move": "move it", "nose": "go and look", "cover": "send it in", "clear": "clear it", "back": "put it back", "guest": "ask them down"}.get(r[0], "")
 
@@ -978,7 +984,7 @@ class Plan extends Mini:
 			bar(at + Vector2(100, y - 14), 126, d[k] / (100.0 if k == "s" else 55.0), Color("8ab84a") if k == "s" else Color("e8c040"))
 			for n: int in Perks.MARKS[k]: # a notch for every step
 				var x := 100 + 126 * n / (100.0 if k == "s" else 55.0)
-				draw_rect(Rect2(at + Vector2(x - 1, y - 16), Vector2(2, 16)), Color("1c3a5a") if (d[k] >= n) != (k == "s") else Color("a8c4e0"))
+				draw_rect(Rect2(at + Vector2(x - 1, y - 16), Vector2(2, 16)), Color("1c3a5a") if d[k] >= n else Color("a8c4e0"))
 			text(at + Vector2(238, y), str(d[k]), 21, Color.WHITE, Kit.bold)
 			y += 34
 		text(at + Vector2(0, y), "\"%s\"" % Lair.smell(d.s), 21, Color("8ab84a"), Kit.hand)
@@ -986,7 +992,7 @@ class Plan extends Mini:
 		text(at + Vector2(200, y + 34), "$%d" % Purse.cash(), 22, Purse.GREEN, Kit.bold)
 		var words: String = said if said != "" else l[at_][4]
 		var px := 23
-		while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 270, px).y > (100.0 if l[at_][0] == "paint" else 118.0): px -= 1 # all of it, over what's at the bottom
+		while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 270, px).y > (100.0 if l[at_][0] in ["paint", "thing", "buy", "cash"] else 118.0): px -= 1 # all of it, over what's at the bottom
 		draw_multiline_string(Kit.hand, at + Vector2(0, y + 82), words, HORIZONTAL_ALIGNMENT_LEFT, 270, px, 6, Color("ff9a8a") if said != "" else Color("f0f4f8"))
 		if l[at_][0] == "paint": # a bit of it, to look at
 			var q := Paint.find(l[at_][1])
@@ -995,6 +1001,7 @@ class Plan extends Mini:
 		if l[at_][0] in ["thing", "buy", "cash"]:
 			var q := Lair.find(l[at_][1])
 			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Stuffy %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))
+			for r: Array in Lair.SETS: if l[at_][1] in r[2]: text(area.position + Vector2(574, 450), "Set: " + r[1], 16, UI.AMBER)
 
 
 # ================================================================ putting it down
