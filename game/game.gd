@@ -1387,10 +1387,10 @@ func _guards(dt: float) -> void:
 				p.position += d.limit_length(minf(d.length(), q.speed * dt))
 				p.speed = q.speed
 				p.turn(atan2(d.x, d.z))
-		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier()
+		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier() * Nabbed.reach()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and to_me.length() < reach:
+		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
@@ -1421,7 +1421,7 @@ func _guards(dt: float) -> void:
 func _draw_cone(q: Dictionary, reach: float) -> void:
 	var p: Person = q.p
 	var im: ImmediateMesh = q.cone.mesh
-	q.cone.visible = p.visible and not story.let_by
+	q.cone.visible = p.visible and not story.let_by and not Nabbed.fooled()
 	im.clear_surfaces()
 	if not q.cone.visible:
 		return

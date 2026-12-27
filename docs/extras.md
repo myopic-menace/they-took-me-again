@@ -101,3 +101,37 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
 Anything that makes Norb slower goes through `needs.gd`: a row in `Needs.SLOW` and a line in `Needs.has`. The worst one counts and they never add up, so he's never slower than the smallest number there. What makes him faster stays in `Traits.pace`.
 
 What weather does is in `chill.gd`, sleep, meals and Mom's curfew in `needs.gd`, and loose finds in `heavy.gd`. `Needs.ate(hours)` is a real meal, and meals and sleep don't multiply: the better one counts. `static func holds(g) -> int` in any file here adds to what he can carry.
+
+## Showing how he knows
+
+From the third case on, Norb names somebody and is then asked which of his clues proves it (`game/extras/proof.gd`). The choices are the
+lines from `Clues.line`, only for stops he's finished, so a line must be true to what its stop showed him.
+
+- The clue that proves a case is the one `Clues.tell` gives. If others are as good, the case says so: `"proves": [1, 3]`, by stop, from 0.
+- A stop's `"no": "line"` is what he's told when he shows that clue and it doesn't prove it. Say what the clue does show, not only "no".
+- It costs a little credibility to be wrong, never on Gentle, never in the main story, and never enough to lose a rank.
+- `static func naming(s: Story, id: String) -> Array` in any extras file adds choices to both questions: rows of `[words, callable]`.
+  `Proof.rule_out(id)` crosses out one wrong clue, and `Proof.spare(id)` says whether there's one left to cross out.
+
+## False leads
+
+In some cases one of the things he's told isn't so, and before he names anybody he crosses it out (`game/extras/leads.gd`). It's instead of
+showing the clue that proves it. A case brings its own with `"false": {"stop": 1, "against": 2, "talk": [...], "line": "...", "right": [...]}`.
+
+- It's something a person says, never something he sees, and he's there when it's said. One of his other clues (`"against"`) must make it
+  impossible, in words that are on his list. If he can only guess, it isn't fair.
+- None of his other clues can be doubtful too, or that stop goes in `"or"`. It should make a wrong name look better, not only be odd.
+- Whoever says it has a reason: they're hiding something, they were fooled, or they were half asleep.
+- Not in the main story, and keep it to a few cases, or he'll stop believing anybody.
+
+## Getting caught
+
+`game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.
+
+- A new step with guards needs a row in `Nabbed.EXCUSES`: one for each time he can talk his way out, with what he's asked and three things
+  to say, the one that works first. Which one works must be something he can tell from who's asking. Two rows is enough.
+- Its `"caught"` says a line and then does `await Nabbed.back(s, "spot")`: back to the last place nobody could see him, or to the spot if
+  there isn't one. Don't use `g.go` for that, because it starts the place over.
+- `Nabbed.sharp()` is how hard they're looking (0 to 2, always 0 on Gentle), and `Nabbed.held(id)` whether they've got a thing of his.
+- `static func takeable() -> Array`, `hold(id, on)` and `name_of(id)` in an extras file are things that could be held on to. He always gets
+  them back when that part's over. Never offer anything that part needs.

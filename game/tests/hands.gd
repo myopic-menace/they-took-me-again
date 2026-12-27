@@ -1858,7 +1858,8 @@ func sneaking() -> void:
 	check(saw and g.busy > 0, "standing in front of a guard gets him caught")
 	await read_on()
 	await frames(60)
-	check(g.busy == 0 and g.place.room_of(g.norb.position) == g.place.room_of(g.place.spots["cell"]), "and walked back to his cell")
+	check(g.busy == 0 and Nabbed.sharp() == 0, "and walked back, with nothing worse than that the first time")
+	check(g.guards.all(func(k: Dictionary) -> bool: return k.p.position.distance_to(g.norb.position) > 2.0), "to where he isn't seen again right away")
 	q = g.guards[0]
 	g.norb.position = g.place.nearest_free(q.p.position - q.p.facing() * 1.3)
 	await frames(2)

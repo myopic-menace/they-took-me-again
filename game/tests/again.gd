@@ -34,6 +34,10 @@ func _ready() -> void:
 					m.free()
 		Game.leave()
 		return
+	if "--proof" in OS.get_cmdline_user_args():
+		await _proof()
+		Game.leave()
+		return
 	if "--closing" in OS.get_cmdline_user_args():
 		await _closing()
 		Game.leave()
@@ -206,6 +210,57 @@ func _track() -> void:
 	while g.ui.over.get_child_count() > 0:
 		g.ui.over.get_child(0).free()
 	await _moods()
+
+
+## The longest lists of clues to pick from, in both sizes of words, and what he can say to a guard.
+func _proof() -> void:
+	Controls.pad = true
+	G.wipe()
+	g.story.jump("sneak2")
+	g.begin()
+	for i in 100: # through whatever's said first
+		await get_tree().create_timer(0.2).timeout
+		if not g.guards.is_empty() and g.busy == 0: break
+		if g.ui.talk.visible: g.ui.advanced.emit()
+	g.norb.position = g.place.nearest_free(g.guards[0].p.position + g.guards[0].p.facing() * 2.0)
+	g.story.caught()
+	for i in 60:
+		await get_tree().create_timer(0.2).timeout
+		if g.ui._asking: break
+		if g.ui.talk.visible: g.ui.advanced.emit()
+	await _snap("pr_caught", 0.6)
+	g.ui._pick(0)
+	await get_tree().create_timer(1.0).timeout
+	g.ui.hush()
+	G.wipe()
+	g.story.jump("after")
+	g.begin()
+	await get_tree().create_timer(1.5).timeout
+	var words := func(id: String) -> int: return Proof.can_show(Cases.find(id)).reduce(func(n: int, i: int) -> int: return n + Clues.line(id, i).length(), 0)
+	var l := Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("q")).map(func(c: Dictionary) -> String: return str(c.id))
+	for id: String in l: G.cases[id] = Cases.find(id).stops.size()
+	l.sort_custom(func(a: String, b: String) -> bool: return words.call(a) > words.call(b))
+	for big in [false, true]:
+		Settings.large = big
+		Kit.grow_text(big)
+		for id: String in [l[0], l[1], "tenders"]:
+			var c := Cases.find(id)
+			g.ui.say(str(c.at).trim_prefix("@"), "You're SURE? Then show me what makes you sure.")
+			g.ui.note(Clues.got(id), Proof.proves(c)[0])
+			g.ui.ask(Proof.can_show(c).map(func(i: int) -> String: return Clues.line(id, i)) + ["What's wrong with this picture?", Proof.LATER])
+			await _snap("pr_%s_%s" % [id, "big" if big else "small"], 0.8)
+			g.ui._pick(0)
+			g.ui.hush()
+	for id: String in Leads.ALL: # and the ones where something isn't so
+		Leads.box()[id] = {"told": 1}
+		g.ui.say("Norb", Leads.ASK[0])
+		g.ui.note(Clues.got(id), Proof.at(id, int(Leads.ALL[id].against)))
+		g.ui.ask(Leads.choices(id).map(func(n: int) -> String: return Leads.words(id, n)) + ["What's wrong with this picture?", Proof.LATER])
+		await _snap("pr_lead_" + id, 0.8)
+		g.ui._pick(0)
+		g.ui.hush()
+	Settings.large = false
+	Kit.grow_text(false)
 
 
 ## What closing a case looks like: the card, the ranks, the pile on the cabinet and the hat.

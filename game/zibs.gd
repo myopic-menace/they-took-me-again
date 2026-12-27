@@ -345,8 +345,7 @@ func steps() -> Array:
 			await say("Guard", ["Closed. Take a leaflet.", "It's YOU again. Go HOME, Zib.", "Sir, this is a museum. You can't just CARE about it at night."][int(G.looked.get("z_caught", 0)) % 3])
 			G.looked["z_caught"] = int(G.looked.get("z_caught", 0)) + 1
 			g.hush()
-			await g.go("home", Vector3(15.0, 0, 23.6), 0.0)
-			g.ui.fade(0.0, 0.4),
+			await Nabbed.back(s, Vector3(15.0, 0, 23.6), 0.0),
 		"on": {"case1": func() -> void:
 			await g.talk([["Zib", "\"Magic Wand. Humans point it at the box, and become still.\""], ["Zib", "There's a little door. On the back. And behind the little door..."], ["Zib", "Two of them. Double A. Oh, they're beautiful."],
 				["Zib", "I'm not stealing. I'm borrowing. From history."]])
