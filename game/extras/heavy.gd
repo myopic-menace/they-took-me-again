@@ -9,7 +9,7 @@ extends RefCounted
 ## Extras.box("heavy"): left {find: how many of them are at home}, told
 
 const ROOM := 14
-const OUT := ["Everything out. That's eleven pockets, and I found a twelfth.", "It all goes on the pile. The pile's a SYSTEM.", "I can feel my shoulders. I'd forgotten I had two.", "There. Now it's the floor's problem."]
+const OUT := ["Everything out. That's eleven pockets, and I found a twelfth.", "It all goes on the pile. The pile's a system.", "I can feel my shoulders. I'd forgotten I had two.", "There. Now it's the floor's problem."]
 
 static var _t := 0.0
 static var _now := 0

@@ -97,3 +97,5 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
 - Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
 
 Anything that makes Norb slower goes through `needs.gd`: a row in `Needs.SLOW` and a line in `Needs.has`. The worst one counts and they never add up, so he's never slower than the smallest number there. What makes him faster stays in `Traits.pace`.
+
+What weather does is in `chill.gd`, sleep, meals and Mom's curfew in `needs.gd`, and loose finds in `heavy.gd`. `Needs.ate(hours)` is a real meal, and meals and sleep don't multiply: the better one counts. `static func holds(g) -> int` in any file here adds to what he can carry.
