@@ -780,6 +780,7 @@ func say(who: String, text: String, alias := "") -> void:
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
+		_robot.said(who, p, text)
 		await _robot.seen("say")
 	else:
 		var then := _sitting
