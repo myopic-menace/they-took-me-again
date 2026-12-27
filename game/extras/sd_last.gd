@@ -120,7 +120,7 @@ static func _beige(g: Game, at: Vector3, k: String) -> void:
 	var p := g.place
 	var w := p.person(WADE, at.x, at.z, 0, "stand", WADE + ", with a bag")
 	p.things["@" + WADE + ", with a bag"].name = WADE if over() else "A man in beige"
-	g.bark({"ph": "(Beige coat, big smile. He's got a cough drop in.)", "hw": "(There's a man with a bucket. He's holding it like a trophy.)", "fl": "(That man's got a daisy on. It goes with the beige. EVERYTHING goes with beige.)"}[k])
+	g.bark({"ph": "(Beige coat, big smile. He's got a cough drop in.)", "hw": "(It's the man in beige. He's bought the last mop. It'll go with something.)", "fl": "(That man's got a daisy on. It goes with the beige. EVERYTHING goes with beige.)"}[k])
 	var way := 1.0 if at.x > g.norb.position.x else -1.0
 	await g.walk(w, p.nearest_free(at + Vector3(way * 15.0, 0, 1.2)), 2.4)
 	await g.wait(1.0)
@@ -244,7 +244,7 @@ static func _bait(g: Game) -> void:
 	g.face(g.norb, w)
 	g.face(c, w)
 	g.cam(at + Vector3(0.3, 0.5, 1.2), 6.4)
-	await _nobody(g, [["Norb", "YOU!"], [WADE, "Hello again. You held the door for me."], ["Norb", "You're in BEIGE!"], [WADE, "I find it restful."], [Crane.WHO, "I'm sorry. Has he been here the whole time?"]])
+	await _nobody(g, [["Norb", "YOU!"], [WADE, "Hello again. You asked about my bag."], ["Norb", "You're in BEIGE!"], [WADE, "I find it restful."], [Crane.WHO, "I'm sorry. Has he been here the whole time?"]])
 	await g.talk([[WADE, "Wade Bixby. Tri-County Wholesale. I supply the shops."], ["Norb", "You EMPTY the shops!"], [WADE, "I finish them. They only call me when it's all gone. And in this town, it's never all gone."], ["Norb", "Because...?"], [WADE, "Because you're all so nice. There's always one left, and nobody'll touch it. That bucket had been the last bucket since 2011. I've got forty buckets on a truck."],
 		[Crane.WHO, "So you buy it yourself."], [WADE, "Full price. I've got a garage full of last ones. It's one of everything. It's like the ark, but nobody's got a date."]])
 	g.face(g.norb, c)

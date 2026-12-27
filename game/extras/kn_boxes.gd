@@ -65,7 +65,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("kn_tray", 14.0, 9.2, 90, {})
 	p.put("kn_tray", 20.4, 4.1, 0, {"chairs": true}, Places.u("kn_b_chairs", "Very small chairs", "There's a row for tall people. It's an eighth of an inch.", {"reach": 1.4}))
 	p.put("workbench", 21.4, 9.4, 270)
-	p.put("stool", 18.6, 10.4, 0, {}, Places.u("kn_b_stool", "A full size stool", "It's got dust on it. She doesn't sit in her own shop. Bakers don't eat bread.", {"reach": 1.2}))
+	p.put("stool", 18.6, 10.4, 0, {}, Places.u("kn_b_stool", "A full size stool", "It's got dust on it. He doesn't sit in his own shop. Bakers don't eat bread.", {"reach": 1.2}))
 	p.spots = {"in": Vector3(3.4, 0, 13.2)}
 
 
@@ -171,7 +171,7 @@ static func robot(g: Game) -> void:
 	if w.is_empty() or w[-1].x < 18.0: bad.call("the back's still shut")
 	await s.use("@" + HER)
 	await s.use("@" + HER)
-	if not Knacks.did("box_8"): bad.call("she didn't say")
+	if not Knacks.did("box_8"): bad.call("he didn't say")
 	await g.go("basement", "start")
 	if g.place.get_meta("kn_set", 0) != 2: bad.call("no chair at home")
 	await g.go("pudding", "square")

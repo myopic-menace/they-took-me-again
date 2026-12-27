@@ -164,8 +164,11 @@ static func door(s: Story, lot: String) -> bool:
 	if not Sides.on(SIDE.id):
 		g.loose()
 		return false
-	await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. And there's a perfectly good door.")
-	var i := await g.ask(["Ring the bell", "Knock"])
+	var i := 0 # nobody knocks the first time
+	if int(sub().get("rang", 0)) == 0: await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. I've never NOT pushed a button.")
+	else:
+		await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. And there's a perfectly good door.")
+		i = await g.ask(["Ring the bell", "Knock"])
 	g.hush()
 	var k := "rang" if i == 0 else "knocked"
 	var n := int(sub().get(k, 0))
