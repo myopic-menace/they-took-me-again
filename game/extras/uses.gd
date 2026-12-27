@@ -175,7 +175,7 @@ static func thing(id: String) -> Dictionary:
 			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
 		"gear": return {"name": Gear.ALL[k][0], "words": Gear.ALL[k][7], "say": Gear.ALL[k][5] + ("" if Gear.worn(k) else " It's staying home for now."), "to": []}
-		"rare": return {"name": Stock.RARE[k][0], "words": Stock.RARE[k][7], "say": Stock.DOES[Stock.RARE[k][2]] + ". There's only the one.", "to": []}
+		"rare": return {"name": Stock.RARE[k][0], "words": Stock.RARE[k][7], "say": Stock.help(k) + ". There's only the one.", "to": []}
 		"chill": return {"name": Chill.KIT[k][0], "words": Chill.KIT[k][5], "say": Chill.KIT[k][3], "to": []}
 		"prize":
 			var p: Array = Quarters.PRIZES.filter(func(q: Array) -> bool: return q[0] == k)[0]
