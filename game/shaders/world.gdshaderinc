@@ -194,8 +194,8 @@ vec3 lawn(vec3 c) {
 }
 
 // Snow doesn't come and go all at once. It lies in patches, and the patches meet.
-float patchy() {
-	float deep = snow * (world_at.y > 2.3 ? 1.15 : 1.0); // nobody walks on a roof: in the middle of winter it's white all over
+float patchy(bool roof) {
+	float deep = snow * (roof || world_at.y > 2.3 ? 1.15 : 1.0); // nobody walks on a roof: in the middle of winter it's white all over
 	if (deep > 0.99) return 1.0;
 	vec2 q = world_at.xz * 0.5; vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);
 	float lump = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);

@@ -17,6 +17,7 @@ const COLD := 0.0005 # each, for the ground and for the air
 const LONG := 75.0 # seconds of being soaked through before he can catch anything
 const DAYS := 6 # at least this long between two colds
 const SNEEZE := ["Hh... hhh... TCHAAA.", "[He sneezes. Something falls off a shelf.]", "Ah... aah... no. No, it's gone. ...CHOO.", "Tchh. That was a small one. There's a big one behind it."]
+const KEEPS := ["chill"] # he's paid for the boots
 const NEWS := {"ch_kit": {"when": ["card", 6], "in": "pudding", "say": ["Dress for it", "Getting wet uses up fizz. So does the cold. The army surplus has a raincoat and boots, and the secondhand store has gloves."], "c": "6a9ad8"}}
 const FACTS := ["You don't catch a cold from the cold. You catch it from people. That's what I've been saying.", "A sneeze goes about ten miles an hour. That's faster than I do.",
 	["@Mom", "Chicken soup's been studied. In a lab. They couldn't work out which part of it does it. I could have told them."]]

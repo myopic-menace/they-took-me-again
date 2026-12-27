@@ -255,10 +255,9 @@ class Tip extends Mini:
 			shout(branch + Vector2(0, -92), "RIBBIT.", 32, Color("8aca7a"), Kit.title)
 		man(r.position + Vector2(170, 210), 1.0, "Norb", mine)
 		man(r.position + Vector2(630, 210), -1.0, ["Brother Gerald", "Brother Len", "The Grand Brim"][n], theirs)
-		var foe := "%s. %s" % [FOES[n][0], FOES[n][1]]
-		if Settings.large: draw_string(Kit.ui, r.position + Vector2(406, 400), foe, HORIZONTAL_ALIGNMENT_RIGHT, 384, fit(Kit.ui, foe, 20, 380), UI.TEXT)
-		else: middle(r.position + Vector2(630, 400), foe, 20, UI.TEXT)
-		dots(r.position + Vector2(330 if Settings.large else 374, 390), 3, func(i: int) -> Color: return UI.GREEN if i < n or won and i == n else Color("565e62"))
+		middle(r.position + Vector2(630, 376), FOES[n][0], 20, UI.AMBER, Kit.bold)
+		middle(r.position + Vector2(630, 400), FOES[n][1], 20, UI.TEXT)
+		dots(r.position + Vector2(374, 390), 3, func(i: int) -> Color: return UI.GREEN if i < n or won and i == n else Color("565e62"))
 		if said != "":
 			shout(r.position + Vector2(400, 300), said, 30, UI.GREEN if won else Color("ff8a6a"), Kit.title)
 

@@ -456,9 +456,10 @@ static func _start(p: Place) -> void:
 		if is_instance_valid(n):
 			p.unblock(n)
 			n.queue_free()
-	var had := p.get_children() + p._still.get_children()
+	var had := {} # thousands of them
+	for n: Node in p.get_children() + p._still.get_children(): had[n] = true
 	_set_out(p)
-	p.set_meta("pk_own", (p.get_children() + p._still.get_children()).filter(func(n: Node) -> bool: return n not in had))
+	p.set_meta("pk_own", (p.get_children() + p._still.get_children()).filter(func(n: Node) -> bool: return not had.has(n)))
 
 
 static func _set_out(p: Place) -> void:
