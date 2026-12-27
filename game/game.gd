@@ -772,7 +772,7 @@ func say(who: String, text: String, alias := "") -> void:
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
 	ui.painted.material = ui.face.material
 	if who == "Goose": Flock.call_out(text)
-	var p: Person = norb if who == G.hero else (place.folk.get(who) if place else null)
+	var p: Person = norb if who == G.hero else (place.speaker(who, norb.position) if place and norb else null)
 	if p:
 		ui.unbark(p)
 		p.talking = 0.2 + text.length() / ui.speed

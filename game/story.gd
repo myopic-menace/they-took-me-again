@@ -403,11 +403,13 @@ func _use(id: String) -> void:
 	# somebody the story has words for, but the case he is following needs more. What he picked comes first, also when it's
 	# the same person: the story would have whisked him off with his question unasked. Unless it's not the hour for it.
 	if on.has(id) and (c == "" or c != G.follow or id == goal_id() and (not Track.on_case() or Cases.next(c).has("hours"))):
+		if id.begins_with("@") and id == goal_id() and not now.has("anywhere"): await Blocking.at_home(self, {"at": id, "scene": true})
 		await on[id].call()
 		_check()
 		return
 	if c != "" and Sides.on(G.follow) and await Sides.first(self, id): return # what he's following comes before a case that could wait
 	if c == "petty":
+		if id == "@Sheriff Buckley": await Blocking.at_home(self, {"at": id}) # it's all in his drawer
 		await Petty.use(self, id)
 		return
 	if c != "":
@@ -416,6 +418,7 @@ func _use(id: String) -> void:
 		_check()
 		return
 	if id.begins_with("@"):
+		if G.hero == "Norb" and Astir._kept_in(id.substr(1)): await Blocking.at_home(self, {"at": id, "scene": true}) # it's part of something longer
 		if not (G.hero == "Norb" and await Extras.use(self, id)): await _chat(id.substr(1))
 		return
 	if FirstGames.odd(self, id): return
@@ -765,6 +768,7 @@ func _case(k: String) -> void:
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
+		await Blocking.at_home(self, s)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk, Cases.clues(k).y > 0 and not s.has("story"))
 		if s.has("play") or s.has("mini"):
@@ -805,6 +809,7 @@ func _case(k: String) -> void:
 	if c.has("tip"):
 		await Tips.finish(self)
 		return
+	await Blocking.at_home(self, c)
 	await _case_talk(c.talk)
 	if c.has("doubt"): # one last thing to work out, before he says it
 		await g.play(Chores.play(c.doubt.mini))
@@ -883,13 +888,14 @@ func _case_talk(lines: Array, big := false) -> void:
 			Sound.play(l[1])
 			await g.wait(0.7)
 			continue
-		var p: Person = g.place.folk.get(l[0])
+		var p := g.place.speaker(l[0], g.norb.position)
 		if p:
 			if p.pose == "asleep":
 				p.pose = "stand"
 			if not Blocking.working(p): g.face(p, g.norb)
 			g.face(g.norb, p)
 		if big and is_same(l, lines.back()): g.stage.lean_in(3.5)
+		if g.robot: Blocking.check(g, p, l[0], l[1], lines)
 		await say(l[0], l[1])
 	Blocking.rest(g)
 	g.hush()
@@ -1475,6 +1481,10 @@ func people(p: String) -> void:
 				pl.person("Regular Steve", 47.4, 35.0, 0, "cheer")
 				pl.person("Brad", 96.0, 32.6, 0, "point")
 				pl.person("Gus", 94.4, 31.4, 90)
+			pl.remove("groceries")
+			if int(G.cases.get("numbers", 0)) == 2: # everybody's order, and one of the everybodies
+				pl.put("groceries", 34.9, 60.45, 0, {"n": 14}, {"id": "groceries", "name": "Paper bags", "look": "Fourteen of them, in a row. They're all the same.", "free": true})
+				pl.person("Mr. Olmstead", 32.6, 58.6, 40)
 		"school":
 			if cases_open():
 				pl.person("Mr. Moss", 33.4, 21.2, 40)
@@ -2110,6 +2120,10 @@ var _errand := ""
 
 func _mom_about(_dt: float) -> void:
 	if G.place != "pudding": return
+	if g.place.folk.has(MOM_OUT) and g.place.folk.has("Mom") and g.place.room_of(g.norb.position) >= 0 and g.norb.position.distance_to(g.place.folk["Mom"].position) < 12.0:
+		g.place.drop(MOM_OUT) # he's gone home, and so has she
+		_errand = ""
+		return
 	var near := ""
 	var far := 15.0
 	for id: String in ERRANDS:
@@ -2521,12 +2535,7 @@ func _brad_wakes() -> void:
 func _cow_school() -> void:
 	var gus: Person = g.place.folk.get("Gus")
 	if gus == null or WeeHours.away(gus): return
-	g.lock()
-	if gus.position.distance_to(g.norb.position) > 3.0 and not g.robot:
-		gus.position = g.place.nearest_free(g.norb.position + Vector3(2.4, 0, 1.8))
-	g.face(gus, g.norb)
-	g.face(g.norb, gus)
-	g.loose()
+	await Blocking.over(g, gus)
 	await g.talk([["Gus", "Three Christmases runnin'. She did the front half. Then she took up bowlin'."], ["Norb", "And who was the back half?"], ["Gus", "Friend of hers. Never got a name. Tall fella, or a tall lady. Real good knees."], ["Norb", "...I'll look into that. I've got a ship to catch."],
 		["Gus", "Not walkin' like that, you ain't. You walk like a fella who's late. I'll walk the girls up to the circle tonight. You get on the end of the line."]])
 	G.looked["half"] = true
@@ -2609,9 +2618,7 @@ func _three() -> Array:
 			g.cam_back()
 			var gus: Person = g.place.folk.get("Gus")
 			if gus and not G.looked.has("stairs"):
-				gus.position = g.place.nearest_free(g.norb.position + Vector3(1.6, 0, 1.2))
-				g.face(gus, g.norb)
-				g.face(g.norb, gus)
+				await Blocking.over(g, gus)
 				await say("Gus", "Give me a hand gettin' 'em down, would you? I do the hay. You do the talkin'.")
 				await say("Norb", "What do I say to them?")
 				await say("Gus", "Nothin'. That's what I like about it.")
