@@ -162,6 +162,7 @@ static func _bowls(g: Game) -> void:
 		saw().erase(saw().keys()[-1])
 		return
 	g.lock()
+	g.ui.quiet()
 	Racket.hush(g)
 	for q: Dictionary in g.guards:
 		q.path = PackedVector3Array()
