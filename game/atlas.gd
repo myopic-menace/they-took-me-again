@@ -621,7 +621,7 @@ func _ring(a: Vector3, c: Color, words: String) -> void:
 		var d := (to - q).normalized()
 		var tip := q + d * (12.0 + sin(t * 4.0) * 3.0)
 		sheet.draw_colored_polygon(PackedVector2Array([tip, tip - d * 26 + d.orthogonal() * 13, tip - d * 26 - d.orthogonal() * 13]), c)
-		words = words.replace("GO HERE", "THIS WAY")
+		words = words.replace("GO HERE", "THIS WAY").replace("GOES HERE", "THIS WAY")
 	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
 	var me := spot(Game.me.norb.position.x, Game.me.norb.position.z)
 	var left := q.x + 26 + wide > sheet.size.x or q.x - 26 - wide > 0 and Rect2(q + Vector2(17, 0), Vector2(wide + 6, 26)).intersects(Rect2(me - Vector2(18, 34), Vector2(60, 64)))
