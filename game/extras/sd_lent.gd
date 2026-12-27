@@ -165,7 +165,7 @@ static func _even(s: Story) -> void:
 
 ## He said he would.
 static func _gloves(g: Game) -> void:
-	var p: Person = g.place.folk.get(ONE)
+	var p: Person = g.place.folk.get(THEM[ONE][0])
 	if is_instance_valid(p) and not p.look.has("gloves"): p.wear(p.look.merged({"gloves": "c8a060"}))
 
 
@@ -289,7 +289,7 @@ class TwoMan extends HandsOn.Hands:
 		var y := lerpf(214.0, 276.0, clampf(cut / DEEP, 0.0, 1.0))
 		for i in 2:
 			var side := -1.0 if i == 0 else 1.0
-			var foot := a + Vector2(420.0 + side * 262.0 + pull * 0.55, 366)
+			var foot := a + Vector2(420.0 + side * 264.0 + pull * 0.9, 366)
 			var hand := a + Vector2(420.0 + side * 196.0 + pull, y - 14.0)
 			Dolls.draw(self, WHO[i], foot, 1.35, {"face": -side, "right": hand, "left": hand + Vector2(0, 16), "tip": side * (0.12 if way == int(side) else -0.05), "slot": WHO[i], "clip": Rect2(a, Vector2(840, 374))})
 		_trunk(a, y)
@@ -373,6 +373,7 @@ static func robot(g: Game) -> void:
 	if step() != 3: return bad.call("they aren't even")
 	await s.use("@" + THEM[ONE][0])
 	if Sides.at(SIDE.id) != Sides.DONE: return bad.call("it isn't over")
+	if not Dolls.dressed(ONE).has("gloves"): bad.call("no gloves in the small game")
 	for who: String in THEM: await s.use("@" + THEM[who][0])
 	await s.use("sd_le_chair0")
 	Storm.end(g)

@@ -81,6 +81,32 @@ static func about(who: String) -> Array:
 	return {"Zib": ["He took his microphone out so that I could hear the END of my sentences."], "Mom": ["She let us both sit in the dark till breakfast. She said we looked happy."], "Glorna": ["She found a lump in her son's bed. She gave it toast."]}.get(who, [])
 
 
+# ================================================================ where he is, once it's all over
+
+## Zib's in Norb's basement by day. At night he's at home, by his own radio, and so he is when Norb's about to call him on it.
+static func away(g: Game) -> bool:
+	if ["whospoon", "escaped"].any(func(k: String) -> bool: return G.follow == k and Cases.is_open(k)): return true
+	return (g.hour >= 21.0 or g.hour < 6.0) and not g.story.wants("@Zib") # unless somebody's sent Norb to see him
+
+
+static var _look := 0.0
+
+static func tick(g: Game, dt: float) -> void:
+	_look -= dt
+	if _look > 0.0: return
+	_look = 0.5
+	if g.place == null or G.place != "basement" or G.special != "" or G.hero != "Norb" or g.story.now.get("id", "") != "after" or g.tied(): return
+	var z: Person = g.place.folk.get("Zib")
+	if away(g) == (z == null) or z and z.has_meta("off"): return
+	if z == null:
+		g.place.person("Zib", 7.3, 4.5, 270, "sit" if g.place.things.has("zib_chair") else "stand")
+		return
+	z.set_meta("off", true)
+	z.pose = "stand"
+	if not g.robot: await g.walk(z, Vector3(10.6, 0, 6.0), 2.0)
+	if is_instance_valid(z) and z == g.place.folk.get("Zib") and g.story.now.get("id", "") == "after": g.place.drop("Zib")
+
+
 # ================================================================ afterwards: three on the line
 
 static func people(p: Place) -> void:

@@ -914,12 +914,18 @@ class Bottle extends Mini:
 		state = 3
 		clock = 1.6
 
+	func choice(i: int) -> Rect2: return Rect2(area.position + Vector2(346 + i * 246, 276), Vector2(232, 64))
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.7 or (e is InputEventKey and e.echo): return
 		if state == 4:
 			if e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
 				pick = 1 - pick
 				Sound.play("tick", -10.0)
+			elif e is InputEventMouseMotion:
+				for i in 2: if choice(i).has_point(mouse_at(e)): pick = i
+				return
+			elif e is InputEventMouseButton and not choice(pick).has_point(mouse_at(e)): return
 			elif pressed(e):
 				if pick == 1 or extra >= 2:
 					Sound.play("win")
@@ -994,7 +1000,7 @@ class Bottle extends Mini:
 				middle(a + Vector2(585, 190), "REPEAT." if extra == 0 else "REPEAT, IT SAYS.", 40, ConGames.RED, Kit.title)
 				middle(a + Vector2(585, 234), "It's never going to tell me to stop. Is it?", 22, UI.TEXT, Kit.hand)
 				for i in 2:
-					var r := Rect2(a + Vector2(346 + i * 246, 276), Vector2(232, 64))
+					var r := choice(i)
 					draw_rect(r, Color(0.54, 1.0, 0.78, 0.2) if pick == i else Color(1, 1, 1, 0.05)); draw_rect(r, UI.GREEN if pick == i else UI.LINE, false, 2)
 					middle(r.get_center() + Vector2(0, 9), ["Repeat", "...Stop"][i], 27, UI.TEXT, Kit.bold)
 		if state == 1: bar(a + Vector2(440, 462), 290, clock / Shower.by(6.0, 4.0), UI.AMBER)

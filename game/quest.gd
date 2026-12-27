@@ -837,6 +837,8 @@ class Battle extends Mini:
 		hop = 0.45
 		Sound.play("bonk", -3.0, randf_range(0.9, 1.15))
 
+	func move_at(i: int) -> Rect2: return Rect2(area.position + Vector2(34, 410 + i * 33), Vector2(812, 31))
+
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.5: return
 		if state == "say":
@@ -846,6 +848,9 @@ class Battle extends Mini:
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"):
 			pick = 1 - pick
 			Sound.play("tick", -8.0)
+		elif e is InputEventMouseMotion:
+			for i in 2: if move_at(i).has_point(mouse_at(e)): pick = i
+		elif e is InputEventMouseButton and not move_at(pick).has_point(mouse_at(e)): return
 		elif Mini.pressed(e): _go(HEROES[who].moves[pick])
 
 	func _go(m: Array) -> void:
@@ -1023,7 +1028,7 @@ class Battle extends Mini:
 			for i in 2:
 				var m: Array = HEROES[who].moves[i]
 				var on := i == pick
-				if on: draw_rect(Rect2(box.position + Vector2(14, 46 + i * 33), Vector2(812, 31)), Color(1, 1, 1, 0.09))
+				if on: draw_rect(move_at(i), Color(1, 1, 1, 0.09))
 				text(box.position + Vector2(28, 70 + i * 33), ("> " if on else "  ") + m[0], 24, UI.GREEN if on else UI.TEXT, Kit.bold)
 				text(box.position + Vector2(430, 70 + i * 33), m[1], 21, UI.TEXT if on else UI.DIM)
 		else:

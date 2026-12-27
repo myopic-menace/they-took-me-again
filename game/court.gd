@@ -483,7 +483,16 @@ class Cross extends Mini:
 		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
 			col = wrapi(col + (1 if e.is_action_pressed("g_right") else -1), 0, what.has.size())
 			Sound.play("tick", -6.0)
+		elif e is InputEventMouseMotion:
+			for i in what.has.size(): if proof(i).has_point(mouse_at(e)): col = i
+			return
 		elif Mini.pressed(e):
+			if e is InputEventMouseButton: # one of the things they said, and then what's wrong with it
+				for i in 4: if claim(i).has_point(mouse_at(e)): row = i
+				if not range(what.has.size()).any(func(i: int) -> bool: return proof(i).has_point(mouse_at(e))):
+					Sound.play("tick", -6.0)
+					get_viewport().set_input_as_handled()
+					return
 			if [row, what.has[col]] in what.right:
 				won = true
 				said = "OBJECTION!"
@@ -499,11 +508,17 @@ class Cross extends Mini:
 		else: return
 		get_viewport().set_input_as_handled()
 
+	func claim(i: int) -> Rect2: return Rect2(area.position + Vector2(24, 58 + i * 52), Vector2(832, 46))
+
+	func proof(i: int) -> Rect2:
+		var w: float = (832.0 - (what.has.size() - 1) * 10) / what.has.size()
+		return Rect2(area.position + Vector2(24 + i * (w + 10), 280), Vector2(w, 112))
+
 	func _draw() -> void:
 		frame("CROSS EXAMINATION: " + str(what.who).to_upper(), "Up and down: what they said. Left and right: your proof. %s: that's a lie." % Controls.key("use"))
 		var a := area.position + Vector2(24, 58)
 		for i in 4:
-			var r := Rect2(a + Vector2(0, i * 52), Vector2(832, 46))
+			var r := claim(i)
 			var told: bool = wrong >= 2 and i == what.right[0][0]
 			draw_rect(r, Color("2a3038") if i != row else Color("3e4a3c"))
 			draw_rect(r, UI.GREEN if i == row else UI.LINE, false, 3.0 if i == row else 1.0)
@@ -511,7 +526,7 @@ class Cross extends Mini:
 		var w: float = (832.0 - (what.has.size() - 1) * 10.0) / what.has.size()
 		for i in what.has.size():
 			var q: Array = EVIDENCE[what.has[i]]
-			var r := Rect2(a + Vector2(i * (w + 10), 222), Vector2(w, 112))
+			var r := proof(i)
 			draw_rect(r, Color("d8c898") if i == col else Color("8a7f64"))
 			if i == col: draw_rect(r.grow(2), UI.GREEN, false, 4)
 			_draw_it(what.has[i], r.get_center() - Vector2(0, 14))
