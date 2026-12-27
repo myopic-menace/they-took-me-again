@@ -23,7 +23,8 @@ const FACTS := ["\"Proof\" is also how they measure rum. I've never been sure wh
 const PROVES := {
 	"pie": [1, 2], "ducks": [1, 0], "deadair": [0, 1], "forecast": [2, 1], "carton": [0, 1, 2], "tenth": [6, 7], "todd": [1, 2], "butter": [2, 1],
 	"spook": [1, 0], "asleep": [1, 0], "missed": [2, 0], "pages": [2], "over": [2, 1], "el1": [1, 2, 3], "el2": [1, 3], "roast": [2, 3],
-	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0], "metro": [2, 1], "orange": [2, 1]}
+	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0], "metro": [2, 1], "orange": [2, 1],
+	"ls2": [1, 4], "ls3": [3, 1], "onestar": [2, 3], "ew_piece": [1, 0]}
 
 ## What somebody says to a clue that doesn't prove it, by stop. When there's nobody to tell, it's what he thinks himself. -1 is for any of them.
 const NO := {
@@ -111,6 +112,14 @@ const NO := {
 	"stars": {0: "Right, and I'm at lunch at noon. So it isn't me. That's all that says.", 1: "So he's tall?", 2: "It's a stick, man. It's a windy town."},
 	"orange": {0: "Nice pillow, hon. Anybody can own a pillow."},
 	"mended": {0: "That says it got fixed, hon. It doesn't say who for.", 1: "That's paint, hon. It says where I walked. It doesn't say why."},
+	"ls1": {0: "That's only good manners, sir. And the chalk's for tires.", 1: "I like to be exact, sir. Nobody has to ask me to.", 3: "That's a separate matter, sir. I've paid it."},
+	"ls2": {0: "A lot of places are legal, sir. I made a list.", 2: "That was so I'd know where to put it back, sir.", 3: "That's how I got away, sir. It isn't where they went."},
+	"ls3": {0: "That says one item, sir. It doesn't say which.", 2: "That's where I stood, sir. It isn't what I took."},
+	"onestar": {0: "That's who it wasn't.", 1: "That's how he gets up there. It isn't how it gets written down."},
+	"ew_frame": {0: "I've never owned a diner, sir. That only says who I'm not.", 1: "Two dollars, sir? For him? How very kind of her. But it doesn't say who he is."},
+	"ew_glass": {0: "Lots of people have a paper bag, hon.", 2: "Oh, good. I mean, that could be anybody, sweetie."},
+	"ew_lights": {0: "That says we ask after you, dear. It doesn't say why.", 1: "That's for tornadoes, dear."},
+	"ew_piece": {2: "THAT IS A VERY REGULAR WAY TO WRITE. IT DOES NOT SAY WHY."},
 	"aisle9": {0: "Signs come down. It's a store.", 1: "Tyler's a nervous boy. He's like that about the melons."},
 }
 
