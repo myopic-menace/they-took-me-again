@@ -6,7 +6,7 @@ extends RefCounted
 ## They don't add up. The worst one counts, so however bad his day's been he's never slower than SLOW's smallest number.
 ## Whoever's being chased, or timed, forgets about it (see `spared`).
 
-const SLOW := {"dry": 0.68, "tired": 0.86} # what's left of a walk
+const SLOW := {"dry": 0.68, "tired": 0.86, "heavy": 0.86} # what's left of a walk
 const EMPTY := 0.05
 const REST := 0.2 # what comes back by itself, if he stands still. Never more: that's what food's for
 const FELT := ["My legs have gone flat.", "That's it. That's the last bubble.", "I'm out. I'm walking on memory.", "I'm a can with nothing in it. I can hear the wind go through."]
@@ -47,6 +47,7 @@ static func has(id: String) -> bool:
 	match id:
 		"dry": return dry and G.hero == "Norb"
 		"tired": return up() >= LONG and WeeHours.on()
+		"heavy": return Heavy.on()
 	return false
 
 
@@ -101,7 +102,7 @@ static func rested() -> bool: return bool(box().get("well", false)) and up() < W
 
 
 ## What it does to how fast the fizz goes, and to anybody he's explaining to.
-static func thirst() -> float: return 0.7 if rested() else 1.0
+static func thirst() -> float: return 0.6 if fed() else 0.7 if rested() else 1.0 # the better of the two
 static func bores() -> float: return 0.9 if has("tired") else 1.0
 
 
@@ -135,6 +136,7 @@ static func slept(hours: float) -> void:
 	box()["sat"] = 0
 	box()["well"] = hours >= 5.0
 	if not box().well: return
+	Chill.slept_off()
 	G.fizz = 1.0
 	if Game.me == null or Game.me.robot: return
 	Game.me.ui.toast("Slept well", "Full of fizz, and it lasts longer till this evening." if G.hour < 12.0 else "Full of fizz, and it lasts longer for a while.", Color("8a9ae8"))
@@ -168,6 +170,7 @@ static func _seat(g: Game) -> void:
 static func verb(id: String) -> String:
 	if id == SEAT: return "Sit down for a bit"
 	if id == "fridge" and box().has("note") and G.place == "pudding": return "Read Mom's note"
+	if id == "stove" and not Chill.ill() and plate(): return "Eat the plate Mom left"
 	return ""
 
 
@@ -179,6 +182,9 @@ static func use(s: Story, id: String) -> bool:
 		var n: int = int(box().note)
 		box().erase("note")
 		await s.g.talk(NOTES[n % NOTES.size()])
+		return true
+	if id == "stove" and not Chill.ill() and plate():
+		_dine(s.g)
 		return true
 	return false
 
@@ -203,6 +209,44 @@ static func _sit(g: Game) -> void:
 	g.norb.pose = "stand"
 	g.norb.position = p.nearest_free(from)
 	g.loose()
+
+
+# ================================================================ a proper meal
+
+const DINNER := 14.0 # hours that supper with Mom lasts (supper.gd)
+const PLATE := 8.0 # and the plate she leaves. One from a counter's about four
+const PLATES := ["It's dried out at the corners. That's where the flavor goes to be alone.", "There's foil on it, and my name on the foil. It's the best mail I've had all week.", "Cold meatloaf, standing up, in the dark. This is what detectives are made of."]
+const NEWS := {"nd_dinner": {"when": ["parts", 4], "in": "pudding", "thing": "stove", "say": ["There's a plate in the oven", "Mom leaves one every evening from six. A real meal makes his fizz last longer than a snack does."], "c": "e0a860"}}
+
+
+static func fed() -> bool: return G.seconds < float(box().get("fed", -1.0)) and G.hero == "Norb" and G.special == ""
+
+
+## It'll keep him going for about this many hours.
+static func ate(hours: float) -> void: box()["fed"] = maxf(float(box().get("fed", -1.0)), G.seconds + hours * 90.0)
+
+
+static func _today() -> int: return Hours.days() - int(G.hour < 5.0)
+
+
+## Supper with Mom, or the plate: one of them a day.
+static func dined(hours: float) -> void:
+	box()["dined"] = _today()
+	ate(hours)
+
+
+## Whether there's a plate for him in the oven.
+static func plate() -> bool: return WeeHours.on() and G.place == "pudding" and WeeHours.between(18.0, 5.0) and int(box().get("dined", -1)) != _today()
+
+
+static func _dine(g: Game) -> void:
+	dined(PLATE)
+	Sound.play("munch")
+	g.bark(Fresh.of(PLATES))
+	G.fizz = 1.0
+	G.nerve = 1.0
+	Traits.learn("snack", 2.0)
+	g.ui.toast("The plate Mom left", "Full of fizz, and it lasts longer for the rest of the night.", Color("e0a860"))
 
 
 # ================================================================ in after midnight
@@ -341,6 +385,15 @@ static func robot(g: Game) -> void:
 	if sat < 4: bad.call("he only got to sit down %d times" % sat)
 	g.robot = was
 	for l: Array in WAITS + NOTES: await g.talk(l)
+	G.extra.erase("needs")
+	for h: float in [12.0, 19.0, 20.0, 2.0]: # none at noon, one in the evening, and that's it for that night
+		g.set_hour(h, true)
+		if h == 2.0: Hours.box()["days"] = Hours.days() + 1
+		if plate() != (h == 19.0): bad.call("a plate in the oven at %.0f: %s" % [h, plate()])
+		if plate(): await use(g.story, "stove")
+	if not fed() or thirst() >= 0.7: bad.call("Mom's dinner didn't stick")
+	Hours.box().erase("days")
+	g.set_hour(12.5, true)
 	G.extra.erase("needs")
 	reset()
 	g.robot = was

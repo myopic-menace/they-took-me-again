@@ -100,7 +100,7 @@ static func people() -> float:
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem()
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Chill.noticed() * Gear.noticed() * Treats.hem()
 
 
 static func bores() -> float:

@@ -976,7 +976,7 @@ func moods() -> void:
 	G.looks["pants"] = "" # he has somebody else's on, that morning
 	var plain := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
 	check(plain[0] == 1.0, "nothing's up with him, and nothing changes")
-	for q: Array in [["sun", 0, 1], ["damp", 0, -1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
+	for q: Array in [["sun", 0, 1], ["damp", 0, 1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
 		G.sun = 1.0 if q[0] == "sun" else 0.0
 		G.nerve = 0.0 if q[0] == "nerve" else 1.0
 		g._damp = 1.0 if q[0] == "damp" else 0.0

@@ -696,7 +696,7 @@ class Pockets extends Mini:
 			if said == "" and it[1] != "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
 		if said != "" and page > 1:
 			draw_multiline_string(Kit.ui, x + Vector2(0, 66), said, HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 5, UI.GREEN)
-		var tally: String = {1: "%d of %d found" % [G.finds.size(), Loot.FINDS.size()], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
+		var tally: String = {1: "%d of %d found. Carrying %d of %d" % [G.finds.size(), Loot.FINDS.size(), Heavy.load_(), Heavy.room(Game.me)], 2: "%d of %d hats" % [Loot.hats_found(), Loot.HATS.size()], 3: "%d of %d medals" % [Medals.won(), Medals.LIST.size()],
 			5: "%d of %d read" % [Prints.found(), Prints.LIST.size()], 6: "%d of %d oddities" % [G.photos.size(), Story.ODDITIES.size()]}.get(page, "") # what this page counts. "What's left to find" has the rest
 		if tally != "": text(area.position + Vector2(562, 502), tally, 20, UI.DIM)
 
