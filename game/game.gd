@@ -451,6 +451,7 @@ func pause(why := "") -> void:
 		back.call()
 		lead(way)}))), 0, "Three things to do."])
 	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The squares in the corner, and what points and credibility do."])
+	if G.hero == "Norb" and G.special == "" and Gear.many() > 0: rows.insert(rows.size() - 1, ["His gear", func() -> void: ui.over.add_child(_awake(Lining.new({"back": _shut}))), 0, "Three pockets, inside his coat."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -1923,7 +1924,7 @@ func _moods(dt: float) -> void:
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
-	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
+	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() / Stock.k("sun") if out else -dt / 60.0), 0.0, 1.0)
 	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return

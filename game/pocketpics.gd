@@ -178,6 +178,10 @@ func _build(id: String) -> bool:
 	if not Loot.words(id).is_empty() or id in Chores.REWARDS.map(func(r: Array) -> String: return r[0]):
 		_hat(id)
 		return true
+	if id.begins_with("rare:"):
+		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
+		Stock.thing(m, id.trim_prefix("rare:"))
+		return true
 	if id.begins_with("gear:"):
 		_turn(0, 0, 0, Vector3(0, -0.3, 0), 2.2)
 		Gear.thing(m, id.trim_prefix("gear:"))

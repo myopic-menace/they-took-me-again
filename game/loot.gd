@@ -316,7 +316,7 @@ static func inside(p: Place, id: String) -> Array:
 	out += sure
 	rng.randi() # how many there were, once. What's in it is still what it was
 	var k: String = l[rng.randi() % l.size()] if not l.is_empty() else ""
-	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015 + Gear.drawers()
+	var more := (0.3 if Traits.has("magpie") else 0.0) + Traits.level("rummage") * 0.015 + Gear.drawers() + Stock.drawers()
 	var there := false
 	if NewTown.number() == 0:
 		var odds: float = (LIKELY.get(sort(p, id), 0.3) if sure.is_empty() else 0.0) + more
@@ -505,6 +505,11 @@ class Pockets extends Mini:
 			end()
 			return
 		if page == 0:
+			if id.begins_with("gear:"):
+				filling = true
+				await Game.me.play(Lining.new())
+				filling = false
+				return
 			if id == "torch":
 				G.flags["torch_on"] = not G.did("torch_on")
 				Sound.play("tick")
@@ -566,6 +571,7 @@ class Pockets extends Mini:
 		match page:
 			0:
 				if id == "torch": return "Turn it off" if G.did("torch_on") else "Turn it on"
+				if id.begins_with("gear:"): return "Choose his gear"
 				return "Show me the way" if Game.me.leads(Uses.thing(id).to) else ""
 			1:
 				var u := Uses.of(id)

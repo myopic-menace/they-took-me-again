@@ -19,6 +19,7 @@ const ALL := {
 ## Things a mission can need that aren't his to wear: no effect, nobody takes them off him, and whoever put them here sells them.
 ## [name, dollars, where, as it's said]. has(), give(), price(), need() and where() know them.
 const MORE := {"lens": ["A zoom lens", 30, "Circuit Barn"]}
+const POCKETS := 3
 const ORDER := ["zinc", "cards", "lamp", "felt", "flask", "loupe", "point"] # by price
 const KEEPS := ["gear"]
 const NEWS := {"gear": {"when": ["card", 4], "in": "pudding", "say": ["Proper equipment", "I looked in at the army surplus. There's a pair of overshoes in there that would CHANGE me. I'll bet every store's got one."], "c": "e8c040"}}
@@ -30,7 +31,22 @@ const FACTS := ["The first flashlights only worked for a second or two. That's w
 static func box() -> Dictionary: return Extras.box("gear")
 static func has(id: String) -> bool: return box().get("own", {}).has(id)
 ## Whether it's doing him any good. What he owns and what it does are kept apart: somebody may be holding on to it for him.
-static func worn(id: String) -> bool: return has(id) and not box().get("held", {}).has(id)
+static func worn(id: String) -> bool: return has(id) and id in on() and not held(id)
+static func held(id: String) -> bool: return box().get("held", {}).has(id)
+## What's in the three pockets inside his coat (lining.gd). The rest stays home, and does nothing. A save from before there were pockets
+## has the best three in them.
+static func on() -> Array:
+	if not box().has("on"):
+		if many() == 0: return []
+		box()["on"] = ORDER.filter(has).slice(-POCKETS)
+	return box().on
+## This one goes in that pocket, instead of what's there. In one that isn't there yet, it's one more.
+static func swap(i: int, id: String) -> void:
+	var l := on()
+	if id in l or not has(id): return
+	if i < l.size(): l[i] = id
+	elif l.size() < POCKETS: l.append(id)
+static func leave(id: String) -> void: on().erase(id)
 ## Somebody's holding on to it till that part's over (true), or he's got it back.
 static func hold(id: String, on: bool) -> void:
 	if not box().has("held"): box()["held"] = {}
@@ -47,7 +63,11 @@ static func row(id: String) -> Array: return MORE[id] if MORE.has(id) else ALL[i
 
 static func give(id: String) -> void:
 	if not box().has("own"): box()["own"] = {}
+	on() # before it's his, so that it isn't in there twice
 	box().own[id] = true
+	if ALL.has(id):
+		if not box().has("on"): box()["on"] = []
+		swap(POCKETS, id) # if there's room
 
 
 # ================================================================ what they do
@@ -267,6 +287,7 @@ static func use(s: Story, id: String) -> bool:
 	g.ui.toast(q[0], q[5], Color("e8c040"))
 	G.save()
 	if k == "felt" and not has("loupe") and g.place.folk.has("Edith"): await g.talk([["Edith", "You'll want an eyeglass next. Ansel has one. It isn't cheap, so start now."]])
+	if k not in on(): await g.play(Lining.new({"new": k}))
 	if s.now.get("id", "") == "ge_" + k: await _got(s, k)
 	return true
 
@@ -329,6 +350,7 @@ static func robot(g: Game) -> void:
 	var s := g.story
 	owed(s)
 	var need_ := func(ok: bool, what: String) -> void: if not ok: push_error("ROBOT FAILED: gear, " + what)
+	Lining.check()
 	G.extra.erase("gear")
 	Extras.box("purse").clear()
 	var plain := [Traits.people(), Traits.pace(false, true), Traits.noticed(), Traits.thirst(), Traits.bores()]
@@ -354,7 +376,12 @@ static func robot(g: Game) -> void:
 		need_.call(has(id) and Purse.cash() == 0 and Purse.saving().is_empty() and need(g, id), "%s didn't get sold" % id)
 		await s.use(_thing(id))
 		need_.call(Purse.cash() == 0 and PocketPics.has("gear:" + id) and not Uses.thing("gear:" + id).is_empty(), "%s isn't in the coat" % id)
-	var now := [Traits.people(), Traits.pace(false, true), Traits.noticed(), Traits.thirst(), Traits.bores()]
+	need_.call(on().size() == POCKETS, "%d things in three pockets" % on().size())
+	box()["on"] = ["cards", "felt", "flask"]
+	need_.call(Traits.bores() == plain[4], "the pointer works from the kitchen")
+	var now := [Traits.people(), Traits.pace(false, true), Traits.noticed(), Traits.thirst()]
+	swap(0, "point")
+	now.append(Traits.bores())
 	for i in now.size(): need_.call(absf(now[i] / plain[i] - 1.0) > 0.15, "he can't feel number %d" % i)
 	need_.call(medal("ge_all") and g.busy == 0, "all seven, and no medal")
 	Extras.box("purse").clear()

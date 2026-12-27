@@ -153,6 +153,7 @@ static func carried() -> Array:
 	if Hum.num("got") > 0 and Hum.num("n") < Hum.FINDS.size(): l.append("hum:radio")
 	if not TownDays.letter().is_empty(): l.append("mail:letter")
 	for k: String in Gear.ORDER: if Gear.has(k): l.append("gear:" + k)
+	for k: String in Stock.RARE: if Stock.has(k): l.append("rare:" + k)
 	return l
 
 
@@ -167,7 +168,8 @@ static func thing(id: String) -> Dictionary:
 			var q: Dictionary = Workshop.GADGETS[k]
 			var there: String = {"key": "Stor-Mor Storage, across from the bowling.", "hook": "the drainpipe on the side of the Gulp 'n' Go.", "whistle": "the hole in the hedge, in the park behind the diner.", "goggles": "Route 9, around the back of the falls.", "badge": "the beige door, at the far end of the mall.", "balloon": "the winch by the mast, up on WPUD Hill."}[k]
 			return {"name": q.name, "words": q.norb, "say": ("It's for " if Workshop.at("part_" + k) == 0 else "It's done its job. It still works, at ") + there, "to": [q.at, q.gate, "there"]}
-		"gear": return {"name": Gear.ALL[k][0], "words": Gear.ALL[k][7], "say": Gear.ALL[k][5], "to": []}
+		"gear": return {"name": Gear.ALL[k][0], "words": Gear.ALL[k][7], "say": Gear.ALL[k][5] + ("" if Gear.worn(k) else " It's staying home for now."), "to": []}
+		"rare": return {"name": Stock.RARE[k][0], "words": Stock.RARE[k][7], "say": Stock.DOES[Stock.RARE[k][2]] + ". There's only the one.", "to": []}
 		"mail":
 			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't mine. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
 		"hum":

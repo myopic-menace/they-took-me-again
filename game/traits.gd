@@ -88,23 +88,23 @@ static func pace(run: bool, sneaking: bool) -> float:
 	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace") * Moods.pace()
 	if sneaking:
 		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03) * Gear.sneaks()
-	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace()
+	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace() * Stock.k("pace")
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst()
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst() * Stock.k("thirst")
 
 
 static func people() -> float:
-	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_()
+	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_() * Stock.k("people")
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem()
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Stock.k("noticed")
 
 
 static func bores() -> float:
-	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores()
+	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores() * Stock.k("bores")
 
 
 static func food() -> float:

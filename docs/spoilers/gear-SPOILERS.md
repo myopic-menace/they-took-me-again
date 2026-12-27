@@ -32,3 +32,11 @@ been sent to one. Never a dead end: cases are open in all four steps.
 `Gear.has(id)` is whether he owns it, `Gear.worn(id)` is whether it does anything, and `Gear.need(g, id)` says what's missing and where to buy it.
 
 Test: `--from=after --extra=gear`, and the story from `buy` to `tail`.
+
+## Three pockets (lining.gd, Everett's pick on Dec 27 2026)
+
+He can own all seven, and three of them work at a time: the ones in the pockets inside his coat. `Gear.has()` is whether he owns it, which is what missions ask, and `Gear.worn()` is whether it does anything. The first three go in by themselves, and a fourth opens the page and asks what stays home. A save from before there were pockets gets the three that cost the most. The page is in the pause menu ("His gear") and under his things in the coat.
+
+## What's new in (stock.gd)
+
+Twelve stores have a little table by the window. Every day it has one of that store's two small things: $4 or $5, a quarter of an hour, one at a time. From the fourth closed case on, two days in every six, one store has a thing there's only one of ($24 to $38 at the usual level): a card by the door says so, and he gets one notice. Six in all, each a small lasting help that takes no pocket. Nothing ever needs one, and one that he misses comes around again.
