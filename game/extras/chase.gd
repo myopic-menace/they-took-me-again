@@ -168,7 +168,7 @@ static func tick(g: Game, dt: float) -> void:
 		"truck": _truck(g, o, gap, dt)
 
 
-static func _ease(o: Dictionary) -> float: return maxf(0.6, pow(TIRED, lost(o.id)))
+static func _ease(o: Dictionary) -> float: return maxf(0.6, pow(TIRED, lost(o.id)) * (1.0 if o.how == "tail" else clampf(1.25 - o.t / 240.0, 0.6, 1.0))) # after a minute of it they're getting tired
 
 
 ## Too far off for too long. True if he's lost them.
@@ -312,6 +312,7 @@ static func _truck(g: Game, o: Dictionary, gap: float, dt: float) -> void:
 	c.top = v
 	var cab: Vector3 = o.n.position + o.n.basis.z * 1.4
 	var beside := ((cab - g.norb.position) * Vector3(1, 0, 1)).length() < 3.7
+	if gap < 9.0 and float(c.get("v", 0.0)) < 0.6 and o.t > 3.0: beside = true # it's stuck behind somebody, and he can bang on the back
 	o.near_ = float(o.get("near_", 0.0)) + dt if beside and o.burst <= 0.0 else maxf(0.0, float(o.get("near_", 0.0)) - dt * 0.5)
 	if o.near_ > 0.9: _end("caught")
 
@@ -343,6 +344,7 @@ class Mark extends Control:
 		var r := Rect2(Vector2.ZERO, size).grow(-54.0)
 		if r.has_point(at): return
 		var to := at.clamp(r.position, r.end)
+		if to.x > size.x - 200.0: to.y = maxf(to.y, 112.0) # clear of the clock
 		var d := (at - to).normalized()
 		var k := 1.0 + 0.12 * sin(Chase.now.t * 7.0)
 		draw_circle(to, 25.0 * k, Color(0.06, 0.06, 0.1, 0.78))

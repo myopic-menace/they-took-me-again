@@ -29,7 +29,7 @@ static func waits(p: Place) -> Vector3: return Chase.where(SIDE.id, Chase.rest_a
 
 static func note() -> Dictionary:
 	var p := Game.me.place
-	if there(): return {"hint": "It drove right up to the lady on the sign. On Biscuit Street, at Grater Lane. She's standing on one leg.", "at": "@" + HER if p.folk.has(HER) else "sd_le_s2"}
+	if there(): return {"hint": "It drove right up to the lady on the sign. On Biscuit Street, at Grater Lane. She's got one shoe on.", "at": "@" + HER if p.folk.has(HER) else "sd_le_s2"}
 	if Chase.with(SIDE.id): return {"hint": "Follow it. Don't lose it. It knows where it's going. (%d of 3.)" % leg(), "at": ""}
 	return {"hint": "It's %s, with its little engine running. It's quick. I'll need my bike.%s" % [Chase.said(p, waits(p)) if p.key == "pudding" else "out in town", " (By day.)" if not day() else ""], "at": CAR if Bike.on else Bike.THING}
 
@@ -53,7 +53,7 @@ static func people(p: Place) -> void:
 		if Game.me.busy == 0: Walks.let_go(p, HER)
 		return
 	if at == Sides.WAITING and not p.things.has(MAT):
-		var q := start_at(p)
+		var q := p.nearest_free(p.spots.porch + Vector3(-1.3, 0, -0.5))
 		p.put(MAT, q.x, q.z, 0, {}, {"id": MAT, "name": "One sandal", "reach": 1.6, "free": true})
 	if at == Sides.ON:
 		if p.things.has(MAT): p.remove(MAT)
@@ -96,7 +96,7 @@ static func _stopped(g: Game) -> void:
 	Chase._end()
 	sub()["there"] = true
 	people(p)
-	Sides.found(g, SIDE.id, "It's stopped, at the feet of the lady on the sign. She's standing on one of them.")
+	Sides.found(g, SIDE.id, "It's stopped, at the lady on the sign. She's got a purse with an ANTENNA.")
 
 
 static func verb(id: String) -> String: return "Look closer" if id == MAT else "Grab it" if id == CAR else ""
