@@ -5,6 +5,7 @@ func _ready() -> void:
 	var st := Stage.new()
 	add_child(st)
 	var spec: PackedStringArray = []
+	var marked := OS.get_cmdline_user_args().has("--marks") # with what every closed case leaves behind
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--notes="): # the signs and the jigsaw, this far along
 			for id: String in Notices.LIST: G.looked["nt_" + id] = int(a.get_slice("=", 1))
@@ -39,6 +40,10 @@ func _ready() -> void:
 			G.hero = "Norb"
 			G.hour = f[2].to_float()
 			Parks.people(p)
+		if marked:
+			G.hero = "Norb"
+			for id: String in Keepsake.marks(): Keepsake.box()[id] = 0.0
+			Keepsake.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())
