@@ -334,7 +334,8 @@ static func _mark(n: Node3D, y: float) -> Node3D:
 static func _shout(g: Game, words: String, title: String, small: String) -> void:
 	if words != "" and typeof(ev.get("q")) == TYPE_ARRAY: words = Grapevine.shout(ev.q[0], ev.kind, words)
 	Sound.play("alert", -8.0)
-	if words != "" and g.place.folk.has(ev.q[0]): g.bark(words, g.place.folk[ev.q[0]] if g.place.folk[ev.q[0]].position.distance_to(g.norb.position) < 9.0 else null)
+	var w: Person = g.place.folk.get(ev.q[0]) if words != "" else null
+	if w != null and w.position.distance_to(g.norb.position) < 9.0: g.bark(words, w) # from any farther off he can't hear it, and the box in the corner has the news
 	announce(title, small)
 
 
