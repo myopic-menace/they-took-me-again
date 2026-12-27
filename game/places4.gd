@@ -26,9 +26,9 @@ static func hill(p: Place) -> void:
 	# the tower
 	p.put("radiotower", 52.4, 10.4, 0, {}, u("tower", "WPUD tower", "A hundred and forty feet of steel. It's the only thing in this town that's taller than Mrs. Hendershot's hedge.", {"reach": 2.6}))
 	for i in 5:
-		p.put("chainlink", 48.0 + i * 2.0, 6.2, 0)
+		p.put("chainlink", 48.0 + i * 2.0, 6.2, 0, {"w": 2.0})
 	for i in 3:
-		p.put("chainlink", 57.6, 7.4 + i * 2.0, 90)
+		p.put("chainlink", 57.6, 7.4 + i * 2.0, 90, {"w": 2.0})
 	p.put("notice", 49.0, 15.6, 0, {"post": 1, "t": "DO NOT CLIMB.\nYOU KNOW\nWHO YOU ARE.", "w": 1.8, "h": 1.0, "px": 0.2}, u("towersign", "Notice", "\"DO NOT CLIMB. YOU KNOW WHO YOU ARE.\" I do. It's nice to be thought of.", {"reach": 1.8}))
 	p.put("transmitter", 55.4, 15.2, 0, {"c": "6a7a6a"}, u("junction", "Junction box", "It's humming. It's humming the ACCORDION one."))
 	# the overlook
