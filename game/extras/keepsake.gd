@@ -52,7 +52,7 @@ const KEEPSAKES := {
 		"put": [["ks_spot", 43.6, 47.2, 0, {}, {"reach": 1.5}]]},
 	"room6": {"in": "east", "name": "Two lawn chairs", "say": "Brad's still using the second chair.",
 		"look": "Two chairs, facing up. I only carried one out here. I didn't leave a note. He's put a blanket on it, for whoever it is.",
-		"put": [["ks_lookout", 53.0, 28.0, 180, {}, {"reach": 1.6}]]},
+		"put": [["ks_lookout", 53.0, 28.0, 20, {}, {"reach": 1.6}]]},
 	"solder": {"in": "mall", "name": "A plaque on the floor", "say": "They've put up a plaque.",
 		"look": "\"WALT STOOD HERE. 1994 TO 2018. HE NEVER LOST HIS PLACE.\" He came back to read it. There was a line.",
 		"put": [["ks_plaque", 27.2, 12.0, 0, {}, {"free": true, "reach": 1.5}]]},
