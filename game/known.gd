@@ -16,6 +16,7 @@ const TOWN := {
 	"@Harlan": "Senior center, Custard Street",
 	"@Kiran": "Circuit Barn, Maple Street",
 	"@Lyle, in line": "Maple Street",
+	"@Man With A Ladder": "Gravy Boulevard",
 	"@Marlene, in line": "Maple Street",
 	"@Mom": "HOME BASE, Maple Street",
 	"@Mrs. Hendershot": "Mrs. H., Maple Street",

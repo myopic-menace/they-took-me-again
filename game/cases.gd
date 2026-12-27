@@ -958,7 +958,24 @@ static func next(id: String) -> Dictionary:
 	var n := int(G.cases.get(id, 0))
 	if c.is_empty() or n < 0 or not is_open(id):
 		return {}
-	return c.stops[n] if n < c.stops.size() else c
+	return _said_so(c.stops[n] if n < c.stops.size() else c)
+
+
+## Where the next thing to do hangs on something he chose: "hints" is {when (on_the_day.gd): what it says then}.
+## Somebody in a store is only there when he's close by and it's open: till then it's "door" he's after.
+static func _said_so(s: Dictionary) -> Dictionary:
+	if s.has("door") and Game.me != null and Game.me.place != null and Game.me.place.things.has(s.door) and not Game.me.place.things.has(s.at): return s.merged({"at": s.door}, true)
+	if not s.has("hints"): return s
+	for k: String in s.hints: if OnTheDay.fits(k): return s.merged({"hint": s.hints[k]}, true)
+	return s
+
+
+## Whether it's been long enough since another case was closed: "rest" is [which, how many cases since]. An hour and a half of play
+## does as well, for when there aren't that many left. In a save from before this was kept, it was closed long ago.
+static func rested(q: Array) -> bool:
+	if int(G.cases.get(q[0], 0)) >= 0 or Plus.changed(q[0]): return false
+	var had: Array = Extras.box("pace").get("shut_at", {}).get(q[0], [0, -INF])
+	return closed() - int(had[0]) >= int(q[1]) or G.seconds - float(had[1]) >= 5400.0
 
 
 ## How many of a case's clues he's got, and how many there are. Nothing for the ones that aren't kept that way.
@@ -1004,6 +1021,7 @@ static func could(id: String) -> bool:
 	if c.has("thread") and not Wall.tied(id): return false # it's three photos on the wall, till he sees what they've got in common
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
+	if c.has("rest") and int(G.cases.get(id, 0)) == 0 and not rested(c.rest): return false
 	return reached(c)
 
 
