@@ -19,9 +19,9 @@ const FAR := 14.0 # more of a walk than this, and it's skipped
 
 ## What they say on the way in.
 const COME := {
-	"Mom": ["Come in the kitchen, hon. I've got something on the stove.", "Walk me to the kitchen, sweetie. I think better in there."],
-	"Mrs. Hendershot": ["Not out here, dear. Come over to the house.", "Come along, dear. I've left my notebook at home."],
-	"Sheriff Buckley": ["Step into the office, son. I think better sitting down.", "Walk with me, son. I've left the drawer open."],
+	"Mom": ["Come in the kitchen, hon. I've got something on the stove.", "Tell me in the kitchen, sweetie. I'll feed you while you're at it."],
+	"Mrs. Hendershot": ["Come over to the house, dear. Not in front of the gnomes.", "Come along, dear. I've left my notebook at home."],
+	"Sheriff Buckley": ["Step into the office, son. I think better sitting down.", "Walk with me, son. I've got a sandwich waiting."],
 	"Ms. Quill": ["Not out here, Mr. Plunkett. Inside.", "Come to the library, Mr. Plunkett. We'll do this properly."],
 	"Kiran": ["Come inside, man. I've left the register open.", "Can we do this at the store? I'm sort of on the clock."],
 	"Wanda": ["Walk with me, sugar. I've got pies in.", "Come on in, hon. The coffee's getting lonely."],
