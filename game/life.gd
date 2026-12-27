@@ -312,6 +312,7 @@ func _up(kind: String, night: bool) -> bool:
 
 ## The street changes over as it gets late, or early. Nobody comes or goes where he can see it.
 func _change_over() -> void:
+	if place == null: return
 	for who: String in WHO:
 		if WHO[who].in == place.key and not place.folk.has(who) and _waits(who) and (g.robot or _stop(who).distance_to(g.norb.position) > 15.0 and not place.seen(_stop(who))): _join(who, place.nearest_free(_stop(who)))
 	if g.robot or not Hours.going(g) or not Hours.whole(): return
