@@ -22,7 +22,7 @@ const ITEMS := {
 	"meatloaf": ["Emergency meatloaf", "Mom packed it. It has a half-life."],
 	"pumpkey": ["Pump key", "Found under forty thousand socks. It was on a hook the whole time. A SOCK hook."],
 	"postcard": ["Kevin's postcard", "\"Running late.\" No stamp. It's from the Moon. How much IS that?"],
-	"form": ["Form 88-B, signed", "Signed by everyone in Pudding Falls. One of them drew a horse."],
+	"form": ["Form 88-B", "Five blank lines. It wants five residents who can stand me."], # and once they're filled in, see Uses.thing()
 	"cellkey": ["Key to the cell", "It's got a tag. \"KEY TO THE CELL\". That's not a clue. That's a confession."],
 	"libkey": ["Library key", "It was in a rock. It's due back in 1997."],
 	"boothkey": ["Projection booth key", "It smells like corn. Just corn. No pop."],
