@@ -78,7 +78,7 @@ const TOWN := [
 		"stops": [
 			{"at": "mayor", "hint": "He's in the town square, by the statue. He's always in the town square.", "talk": [["Norb", "Mr. Mayor. Norbert Plunkett, independent press. A question about the potholes."], ["Norb", "...No comment. Typical."], ["Norb", "He's got two inches of snow on his head, and he hasn't brushed it off. That's discipline.", "snow"], ["Norb", "Nobody's ever seen the back of him. That's not normal. Everybody's got a back."]],
 				"mini": "turns:mayor", "then": [["Norb", "Sir, there's a bird on you."], ["Norb", "He's not even flinching. What do they TRAIN these people on?"]]},
-			{"at": "cv_hall_fountain", "hint": "The Post's box is empty. It went fast. Somebody's left one on the fountain, in front of City Hall. That's downtown, on Biscuit Street.", "find": {"kind": "photo", "title": "THE PUDDING POST, PAGE ONE", "ask": "\"MAYOR WINS FOURTH TERM.\" Something about him isn't right. What is it?", "clue": 2,
+			{"at": "cv_hall_fountain", "hint": "The Post's box is empty. It went fast. Somebody's left one on the fountain, in front of City Hall. That's on Biscuit Street. It's the first thing downtown, after Fork Lane.", "find": {"kind": "photo", "title": "THE PUDDING POST, PAGE ONE", "ask": "\"MAYOR WINS FOURTH TERM.\" Something about him isn't right. What is it?", "clue": 2,
 				"things": [["tree", 4.6, -1.8, "A tree. In the background.", "It's leaning in. It wants to be in the paper. I understand that."], ["bench", -3.0, -1.2, "A bench.", "He never sits. I've got that written down. But it isn't the bench."],
 					["mayor", 2.6, -0.6, "The mayor. All of him. There's something on his shoe.", "A price sticker. \"$14.99\". The man's been MARKED DOWN."], ["bin", 0.4, -0.4, "A trash can.", "It's full of other candidates' flyers. That's just politics."],
 					["newsbox", -4.6, 0.3, "A newspaper box.", "It's a picture of the box, IN the box. Don't look at it too long."]],
@@ -415,7 +415,7 @@ const TOWN := [
 
 	{"id": "golden", "from": 2, "gift": "goldfedora", "title": "The Golden Tender", "lead": "Every tender in this county comes from one place. Batterby's. Nobody's seen inside since 1961. Nobody goes in. And now there's five golden tickets.",
 		"stops": [
-			{"at": "sv_nw_hours", "place": "pudding", "hint": "It's in the Pudding Post. They put the front page up in the window of their own office. It's on Noodle Street, downtown.", "talk": [["Norb", "\"FIVE GOLDEN TENDERS. FIVE BAGS. FIVE LUCKY GUESTS WILL SEE INSIDE BATTERBY'S.\""], ["Norb", "\"FOUR FOUND SO FAR. BRAD. REGULAR STEVE. A CHILD. AND MRS. I. HENDERSHOT, WHO WAS LOOKING FOR PEAS.\""], ["Norb", "BRAD'S got one? Brad thinks a tender's a kind of nugget."], ["Norb", "There's one left. And they're getting SHORTER, those tenders. I've got charts. I'm getting in there."]]},
+			{"at": "sv_nw_hours", "place": "pudding", "hint": "It's in the Pudding Post. They put the front page up in the window of their own office. It's downtown, on Noodle Street, at the corner of Fork Lane.", "talk": [["Norb", "\"FIVE GOLDEN TENDERS. FIVE BAGS. FIVE LUCKY GUESTS WILL SEE INSIDE BATTERBY'S.\""], ["Norb", "\"FOUR FOUND SO FAR. BRAD. REGULAR STEVE. A CHILD. AND MRS. I. HENDERSHOT, WHO WAS LOOKING FOR PEAS.\""], ["Norb", "BRAD'S got one? Brad thinks a tender's a kind of nugget."], ["Norb", "There's one left. And they're getting SHORTER, those tenders. I've got charts. I'm getting in there."]]},
 			{"at": "snacks", "place": "pudding", "hint": "The Gulp 'n' Go, on Gravy Boulevard. One bag. That's all it takes. Or nine.", "talk": [["Dot", "That's eight bags, hon."], ["Norb", "It's research."], ["Dot", "You've got one left, and forty cents."], ["Norb", "Nobody breathe."]],
 				"mini": "handson:bag",
 				"then": [["Norb", "...It's gold."], [null, "win"], ["Norb", "It's GOLD! I've got a GOLDEN TENDER! I bit it! I've broken a TOOTH!"], ["Dot", "That's nice, hon. That's a dollar nine."], ["Norb", "\"BRING A COAT. BRING AN APPETITE. NO NUGGETS. C. BATTERBY.\" There's a truck outside. It's shaped like a tender."]], "story": "gt_gate"}],
@@ -1197,11 +1197,10 @@ class Files extends Mini:
 		if id != Track.now() or not Game.me.errand.is_empty(): # he may only want to drop what he asked the way to
 			Sound.play("item")
 			Hints.used("track")
-		elif id == Track.STORY: return
-		else:
+			Track.pick(id)
+		elif Track.can_stop():
 			Sound.play("tick")
-			id = Track.STORY
-		Track.pick(id)
+			Track.stop()
 
 	## Whether the map has somewhere to point to, for the one he's reading.
 	func mappable() -> bool:
@@ -1294,8 +1293,8 @@ class Files extends Mini:
 		if Track.now() != id: return "%s: track this one" % use
 		if not Game.me.errand.is_empty(): return "%s: back to tracking this one" % use
 		if id == Track.STORY: return "Tracking this one"
-		if not Track.on_case(): return "Tracking this one, as soon as I can"
-		return "Tracking this one.  %s: %s" % [use, "stop" if Track.story_goal() == "" else "main story instead"]
+		if Track.can_stop(): return "Tracking this one.  %s: stop" % use
+		return "Tracking this one" if Track.on_case() else "Tracking this one, as soon as I can"
 
 	## What there is to go to for it, in the place he's in.
 	func _thing(id: String) -> String:

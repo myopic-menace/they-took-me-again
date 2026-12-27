@@ -359,6 +359,18 @@ const SETS := {
 		"rounds": [["THE SIGH", [-1, -1, -1, -1], "I've never sighed like that in my life. They're all standing up."], ["THE POINT", [1, 0, -1, 1], "What am I pointing at? Nobody's asked. That man in the front row's crying."], ["\"WELL, ACTUALLY\"", [-1, 1, 1, 1], "I went and did the finger. The whole room said it with me."]],
 		"slow": ["That's my REAL sigh! That's what it looks like!", "I point with my ELBOW in! I've always pointed with my elbow in!", "I say it quietly. I say it like a doctor."],
 		"marks": [[9, 9, 3], [9, 10, 2], [10, 10, 2]], "third": ["\"He breathes in first. I've read about it.\"", "\"Too friendly.\"", "\"I've met him. He's taller.\""], "won": "Two of them loved me. Who's the one on the end? What's he got against me BEING me?"},
+	"orange": {"kind": "bounce", "title": "ONE ORANGE, TWO STREETS", "ask": "Off the gutter, off the board, and onto the pillow. And not down the drain.",
+		"wide": ["It's gone straight past the board. There goes breakfast.", "A dog's got that one. He looks very pleased with it.", "That's somebody's hedge. It's an orange tree now."],
+		"past": ["Good bounce. Wrong house.", "It went by the crate. It didn't even wave.", "So close. That one's halfway to the lake."],
+		"drain": ["Right down the storm drain. Somebody down there's going to be so happy.", "That's the drain again. I'm feeding the drain."],
+		"good": ["In one. I'd like that in writing.", "Right on the pillow. It bounced once, and it lay down."], "last": "...I walked down there, and I put it on the pillow. That's how the pros do it."},
+	"mended": {"kind": "sink", "title": "IS PAM FIBBING?", "who": "Custard Street Pam", "ask": "She's got a wagon, and a very nice smile. I've got three papers.",
+		"papers": ["A mailbox on Biscuit Street. Oiled, straightened, and numbered 14.", "A bench with a new slat. There's paint on the road, all the way over to Custard Street.", "The list. \"He won't say it's broken. He'll just stop using it.\""],
+		"says": [["I haven't set foot over there in years, hon. It's the principle of the thing.", 1, "...The can said quick drying."],
+			["That mailbox just stopped squeaking by itself, I expect. They do.", 0, "I suppose they don't number themselves."],
+			["I like the look of that street, hon. Always have. Don't you repeat that.", -1, "I mean it. He'd have it put on a sign."],
+			["And it isn't for anybody in particular. I just enjoy a screwdriver.", 2, "...Give me that, hon. That one's private."]],
+		"no": ["That's a lovely piece of paper, hon. It's not about that.", "Try another one. I'm not going anywhere.", "I think you've got that one upside down, hon."]},
 	"putt": {"kind": "putt", "title": "HOLE NINE", "ask": "Around the rocks, and in between the teeth. He blinks with his mouth. Everybody knows that.",
 		"tooth": ["That was a tooth. He didn't even flinch.", "The left tooth's a trap. I SAID it was a trap. I hit it anyway.", "He's chewing. He's chewing at me.", "That one had a crown on it. It rang.", "I've flossed him. That's all I've done.", "He's smiling. He was painted like that. I don't care."],
 		"rest": ["I'm playing it from there. That's golf.", "It isn't level. NOTHING out here's level.", "I've been closer to the Moon. I've BEEN to the Moon."],
@@ -403,6 +415,7 @@ static func play(which: String) -> Mini:
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
 		"pose": return Doing.Pose.new(o)
+		"bounce": return Downhill.Bounce.new(o)
 		"putt": return Doing.Putt.new(o)
 		"growl": return Doing.Growl.new(o)
 		"duck": return Doing.Duck.new(o)

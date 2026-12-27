@@ -3,6 +3,8 @@ extends RefCounted
 ## Things that turn up while he's on his way somewhere else: a goose with somebody's pie, a cheese that's got away, a power cut.
 ## One at a time, minutes apart, only out of doors, and never on a mission. He can help, or he can walk on: it sorts itself out,
 ## and Mrs. Hendershot will have written it down.
+## Whatever wants something of him has the yellow arrow over it, and for as long as it's there, a box in the corner says what
+## (says(), below). A new kind needs both.
 
 const NEWS := {"trouble": {"when": ["card", 2], "in": "pudding", "say": ["Watch your step", "People get in trouble in this town. I can help, or walk on."], "c": "ffb070"}}
 const MEDALS := {"trouble": ["Neighborhood Watch", "I didn't go looking for it. It came down the road.", "Sort out ten bits of trouble in the street."]}
@@ -59,7 +61,7 @@ const LATE := ["goose", "roll", "power", "cow"] # nobody holds a parade at three
 const KINDS := {"pudding": ["goose", "roll", "paper", "duchess", "power", "cow", "row", "tourist", "parade", "balloon"], "farm": ["roll", "chicks", "paper"], "east": ["goose", "roll", "paper"], "lake": ["goose", "roll", "paper", "balloon"], "fair": ["goose", "roll", "paper", "chicks", "parade", "balloon"], "up_town": ["goose", "roll", "paper", "parade"]}
 const LINES := {"pudding": [[38.9, 118], [66.9, 118]], "farm": [[43.0, 66]], "east": [[30.5, 98]], "lake": [[48.0, 76]], "fair": [[24.0, 80]], "up_town": [[58.4, 112]]}
 ## Where there's a fuse box. It's the nearest.
-const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [49.0, 64.2], [84.0, 63.4]]
+const FUSES := [[63.0, 43.2], [22.4, 43.2], [89.0, 43.2], [43.0, 64.2], [84.0, 63.4]]
 const COLD := ["Cold.", "Nothing here. Nothing that'll ADMIT to it.", "Cold. There's a cold spot. No, that's just a draft.",
 	"Cold. I've been colder. I've been in the walk-in freezer.", "No dog. That's what they'd SAY, though, isn't it.", "Cold. I can feel her not being here.", "I called her. A trash can looked up. Cold.", "Cold as a Tuesday."]
 const WARM := ["Warm. Something sniffed.", "Warmer. I can smell Biscuit.", "There's a pant. Not a pair. One pant.", "Warm. The air's got a wag in it.", "Warmer. A leaf just got SAT on.", "Warm. That's drool. That's floating drool."]
@@ -78,13 +80,59 @@ static func num(k: String) -> int: return int(box().get(k, 0))
 static func people(_p: Place) -> void: _over()
 
 
+const COW := "tb_cow"
+const HOME := Vector3(2.0, 0, 40.0) # where the farm road goes off, by the sign for it
+
+
+## What's going on, and what to do about it, for the box in the corner: [what, how], or nothing.
+static func says() -> Array:
+	var g: Game = ev.get("g")
+	if ev.is_empty() or not is_instance_valid(g) or ev.at != g.place or G.hero != "Norb" or G.special != "": return SmallGuest.says()
+	match ev.kind:
+		"goose":
+			if ev.has("friend"): return ["The goose is here", "Stand still. It's coming to you."]
+			return ["A goose has got %s" % ev.q[1], "It's out of breath. Grab it now!" if ev.has("rest") else "Chase it until it's tired, then grab it."]
+		"roll": return ["Runaway: %s" % ev.q[1], "Get in front of it, and it'll stop."]
+		"paper": return ["It's windy: %s" % ev.q[1], "Walk over the sheets to pick them up. %d of 10." % ev.got]
+		"chicks": return ["The hens are out", "Walk right into them to catch them. %d of 5." % ev.got]
+		"duchess": return ["Duchess has slipped her leash", "She's invisible. Walk to where the paw prints are."]
+		"power": return ["The power's out", "Open the town's fuse box, under the yellow arrow."]
+		"cow": return ["There's a cow in the road", "Lead her west on Maple Street, to the farm sign by our house. Don't run." if ev.with else "She's one of Gus's. Walk up to her, and lead her home."]
+		"row": return ["%s and %s are shouting" % [ev.q.a, ev.q.b], "Talk to %s, and hear what it's about." % ev.q.a]
+		"tourist": return ["A lost tourist", "Talk to him. He wants to know the way."]
+		"parade": return ["A parade", "Get in behind the last one, and keep up."]
+		"balloon": return ["A loose balloon", "Stand under it. Every so often it dips."]
+	return ["", ""]
+
+
+## Where on the map that is, and what's written by it. [] for what's on its way somewhere else.
+static func spot() -> Array:
+	if says()[0] == "": return []
+	match ev.kind:
+		"cow": return [HOME, "COW GOES HERE"] if ev.with else [ev.n.position, "COW"]
+		"power": return [ev.at.things["tb_fuse"].at, "FUSE BOX"] if ev.at.things.has("tb_fuse") else []
+		"tourist": return [ev.p.position, "TOURIST"] if is_instance_valid(ev.p) else []
+		"row": return [ev.at.folk[ev.q.a].position, "SHOUTING"] if ev.at.folk.has(ev.q.a) else []
+	return []
+
+
+## She's something he can use until she's on her way.
+static func _tie(on: bool) -> void:
+	var p: Place = ev.at
+	ev.with = on
+	if on: p.things.erase(COW)
+	elif not p.things.has(COW): p.add_thing(COW, ev.n, "One of Gus's cows", "", 2.0)
+	(ev.n.get_node("mark") as Node3D).visible = not on # and then it's over where she's going
+	(ev.home as Node3D).visible = on
+
+
 static func _over() -> void:
 	for n: Variant in ev.get("nodes", []):
 		if is_instance_valid(n): n.queue_free()
 	var g: Game = ev.get("g")
-	if is_instance_valid(g) and g.place:
-		for id: String in ["tb_fuse"]:
-			if g.place.things.has(id): g.place.remove(id)
+	if is_instance_valid(g) and is_instance_valid(ev.at) and g.place:
+		for id: String in ["tb_fuse", COW]: # he may be somewhere else by now, and that street's still there when he's back
+			if ev.at.things.has(id): ev.at.remove(id)
 		if ev.kind == "tourist" and g.place.folk.has("The Tourist"): g.place.drop("The Tourist")
 		if ev.kind == "power": g.stage.relight()
 		if ev.kind == "row": Astir.box()["furnished"] = -1
@@ -98,9 +146,7 @@ static func free_(g: Game) -> bool:
 
 static func tick(g: Game, dt: float) -> void:
 	if not ev.is_empty():
-		if ev.g != g or ev.at != g.place:
-			ev = {}
-			return
+		if ev.g != g or ev.at != g.place: return _over()
 		_go(g, dt)
 		return
 	if g.robot or not free_(g) or Pace.hush(g.story) or G.seconds - g.story.since < 20.0: return # not on top of the next bit of story
@@ -111,10 +157,10 @@ static func tick(g: Game, dt: float) -> void:
 	var late := Hours.dark(G.hour) and Hours.whole()
 	var all: Array = KINDS[g.place.key].filter(func(k: String) -> bool: return k in LATE or not late)
 	if all.is_empty(): return
-	var l: Array = all.filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()))
+	var l: Array = all.filter(func(k: String) -> bool: return k not in had and (k != "row" or not Astir._list("rows").is_empty()) and (k != "cow" or g.norb.position.x > 14.0 and g.norb.position.x < 126.0)) # it's no fun to lead her right across town
 	if l.is_empty():
-		l = all.filter(func(k: String) -> bool: return k != "row")
-		for k: String in l: had.erase(k)
+		l = all.filter(func(k: String) -> bool: return k not in ["row", "cow"])
+		for k: String in all: if k != "row": had.erase(k)
 	var k: String = l.pick_random()
 	had.append(k)
 	box()["had"] = had
@@ -154,7 +200,7 @@ static func start(g: Game, kind: String) -> void:
 			if Grapevine.num("goose") >= 5 and not Grapevine.box().has("friend"): # it's come to see him
 				ev.friend = true
 				Sound.play("honk")
-				g.ui.toast("The goose is here", "It isn't running. It's looking for somebody. Stand still.", Color("ffb070"))
+				announce("The goose is here", "It isn't running. It's looking for somebody.")
 				g.bark("It's seen me. It's coming over. It's got something in its beak.")
 				return
 			Sound.play("honk")
@@ -232,7 +278,7 @@ static func start(g: Game, kind: String) -> void:
 			var f: Array = FUSES.duplicate()
 			f.sort_custom(func(a: Array, b: Array) -> bool: return Vector2(a[0] - me.x, a[1] - me.z).length() < Vector2(b[0] - me.x, b[1] - me.z).length())
 			var at := p.nearest_free(Vector3(f[0][0], 0, f[0][1]))
-			p.put("tb_fuse", at.x, at.z, 0, {}, {"id": "tb_fuse", "name": "The town's fuse box", "look": "", "reach": 1.7, "free": true})
+			_mark(p.put("tb_fuse", at.x, at.z, 0, {}, {"id": "tb_fuse", "name": "The town's fuse box", "look": "", "reach": 1.7, "free": true}), 2.0)
 			Sound.play("clunk")
 			Sound.play("groan")
 			_shout(g, "", "The power's out", "All of it. The whole town. There's a fuse box on the street, and it's humming.")
@@ -245,10 +291,15 @@ static func start(g: Game, kind: String) -> void:
 			ev.n = n
 			_mark(n, 2.1)
 			ev.nodes.append(n)
-			ev.with = false
 			ev.way = []
+			ev.home = Node3D.new()
+			p.add_child(ev.home)
+			ev.home.position = HOME
+			_mark(ev.home, 2.4)
+			ev.nodes.append(ev.home)
+			_tie(false)
 			Sound.play("moo")
-			_shout(g, "", "There's a cow in the road", "She's one of Gus's. Go up to her and she'll follow. Take it slow. It's the farm road, off Maple Street, just west of the house.")
+			_shout(g, "", "There's a cow in the road", "She's one of Gus's. She'd like to go home.")
 			g.bark("That's a cow. That's a cow, on a street. She's not even using the crosswalk.")
 		"row":
 			var l: Array = Astir._list("rows").filter(func(r: Dictionary) -> bool: return p.folk.has(r.a) and p.folk.has(r.b) and not WeeHours.away(p.folk[r.a]) and not WeeHours.away(p.folk[r.b]))
@@ -263,26 +314,32 @@ static func start(g: Game, kind: String) -> void:
 				w.position = p.nearest_free(Vector3(x + i * 1.9, 0, z))
 				w.pose = "point"
 				w.turn(PI / 2 if i == 0 else -PI / 2, true)
+				if i == 0: ev.nodes.append(_mark(w, 2.35))
 			_shout(g, "", "There's shouting", "%s and %s, in the street. The whole street's got its curtains open." % [ev.q.a, ev.q.b])
 			g.bark("Somebody's shouting. It isn't even about me.")
 		_: if not Grapevine.start(g, ev): _over()
 
 
 ## A marker over it, so it can be seen from across the street.
-static func _mark(n: Node3D, y: float) -> void:
+static func _mark(n: Node3D, y: float) -> Node3D:
 	var m := Kit.Mesher.new()
 	m.cyl(Vector3.ZERO, 0.02, 0.17, 0.3, Color("ffb040"), 0, 2.2, 8)
 	var k := Kit.show(m.done())
 	k.position.y = y
 	k.name = "mark"
 	n.add_child(k)
+	return k
 
 
 static func _shout(g: Game, words: String, title: String, small: String) -> void:
 	if words != "" and typeof(ev.get("q")) == TYPE_ARRAY: words = Grapevine.shout(ev.q[0], ev.kind, words)
 	Sound.play("alert", -8.0)
 	if words != "" and g.place.folk.has(ev.q[0]): g.bark(words, g.place.folk[ev.q[0]] if g.place.folk[ev.q[0]].position.distance_to(g.norb.position) < 9.0 else null)
-	g.ui.toast(title, small, Color("ffb070"))
+	announce(title, small)
+
+
+## The box in the corner has the news, so this only goes in the notebook.
+static func announce(title: String, small: String) -> void: Said.note("Notice", "%s: %s" % [title, small], Color("ffb070"))
 
 
 ## He's done it.
@@ -311,7 +368,9 @@ static func _go(g: Game, dt: float) -> void:
 	ev.say = maxf(0.0, ev.say - dt)
 	var me := g.norb.position
 	for n: Variant in ev.nodes:
-		if is_instance_valid(n) and n.has_node("mark"): (n.get_node("mark") as Node3D).scale = Vector3.ONE * (1.0 + sin(ev.t * 6.0) * 0.15)
+		if not is_instance_valid(n): continue
+		var k: Node3D = n if n.name == "mark" else n.get_node_or_null("mark")
+		if k: k.scale = Vector3.ONE * (1.0 + sin(ev.t * 6.0) * 0.15)
 	match ev.kind:
 		"goose": _goose(g, dt, me)
 		"roll":
@@ -465,12 +524,9 @@ static func _dog(g: Game, dt: float, me: Vector3) -> void:
 static func _cow(g: Game, dt: float, me: Vector3) -> void:
 	var n: Node3D = ev.n
 	var d := (me - n.position) * Vector3(1, 0, 1)
-	if not ev.with and d.length() < 2.6:
-		ev.with = true
-		Sound.play("moo", -4.0)
-		g.bark("Come along. This way. I'm GOOD with cows. They've got nobody to tell.")
-	if ev.with and d.length() > 7.0:
-		ev.with = false
+	if g.place.things.has(COW): g.place.things[COW].at = n.position * Vector3(1, 0, 1)
+	if ev.with and d.length() > 8.0:
+		_tie(false)
 		ev.way.clear()
 		g.bark("She's stopped. She's looking at a hedge. I've lost her to a hedge.")
 	if ev.with: # she goes where he went, so she doesn't get stuck behind a lamppost
@@ -480,17 +536,17 @@ static func _cow(g: Game, dt: float, me: Vector3) -> void:
 		var way: Array = ev.way
 		while way.size() > 1 and ((way[0] - n.position) * Vector3(1, 0, 1)).length() < 0.3: way.pop_front()
 		var to: Vector3 = (way[0] - n.position) * Vector3(1, 0, 1)
-		n.position += to.limit_length(2.2 * dt)
+		n.position += to.limit_length(clampf(2.2 + (d.length() - 2.5) * 0.4, 2.2, 3.4) * dt) # she hurries a bit, to keep up
 		if to.length() > 0.05: n.rotation.y = lerp_angle(n.rotation.y, atan2(to.x, to.z), 1.0 - exp(-dt * 5.0))
 		n.position.y = absf(sin(ev.t * 6.0)) * 0.03
 	if ev.with and ev.say <= 0.0 and ev.t > 6.0:
 		ev.say = 13.0
 		g.bark(Fresh.of(["She says it's nice to get out. I'm PARAPHRASING.", "Slow down. She's reading a sign.", "People are looking. Let them look. We look good.", "She's telling me about the barn. It's all politics."]))
-	if n.position.x < 6.5 and absf(n.position.z - 40.0) < 5.0:
+	if ev.with and absf(n.position.x - HOME.x) < 4.5 and absf(n.position.z - HOME.z) < 5.0:
 		Sound.play("moo")
 		return won(g, "", "She knows the way from here", "Gus says she does it for the walk. He says they ALL do it for the walk.")
 	if ev.t > ev.limit and not ev.with: missed(g, "There was a cow on the street until four. She looked in every window. She was very fair about it.", "She's gone home. By herself. She had a look at the bus times first.")
-	elif ev.t > ev.limit * 2.0: missed(g, "Norbert took a cow for a walk. I don't know which of them enjoyed it more.", "We've seen the whole town. She'll find her own way from here.")
+	elif ev.t > ev.limit * 3.0: missed(g, "Norbert took a cow for a walk. I don't know which of them enjoyed it more.", "We've seen the whole town. She'll find her own way from here.")
 
 
 # ================================================================ the fuse box
@@ -503,15 +559,20 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 	return true
 
 
-static func wants(id: String) -> bool: return id == "tb_fuse" or ev.get("kind", "") == "row" and id == "@" + str(ev.q.a)
+static func wants(id: String) -> bool: return id in ["tb_fuse", COW] or ev.get("kind", "") == "row" and id == "@" + str(ev.q.a)
 
 
-static func verb(id: String) -> String: return "Open it" if id == "tb_fuse" else ""
+static func verb(id: String) -> String: return "Open it" if id == "tb_fuse" else "Lead her home" if id == COW else ""
 
 
 static func use(s: Story, id: String) -> bool:
-	if id != "tb_fuse": return false
 	var g := s.g
+	if id == COW and ev.get("kind", "") == "cow":
+		_tie(true)
+		Sound.play("moo", -4.0)
+		g.bark("Come along. This way. I'm GOOD with cows. They've got nobody to tell.")
+		return true
+	if id != "tb_fuse": return false
 	await g.talk([["Norb", "\"TOWN OF PUDDING FALLS. TWO FUSES. DON'T.\""], ["Norb", "Two fuses. For a town. It's all on ONE, and it's blown."]])
 	var k := await g.play(Fuses.new({}))
 	if ev.get("kind", "") != "power": return true
@@ -669,6 +730,7 @@ static func robot(g: Game) -> void:
 			if ev.is_empty():
 				push_error("ROBOT FAILED: %s doesn't start" % kind)
 				continue
+			if says()[0] == "" or says()[1] == "": push_error("ROBOT FAILED: nothing says what to do about %s" % kind)
 			var was := num("n")
 			var road := g.place.path(g.norb.position, Vector3(4, 0, 40))
 			for i in 9000:
@@ -681,7 +743,9 @@ static func robot(g: Game) -> void:
 						"duchess": g.norb.position = ev.dog
 						"chicks": if not ev.birds.is_empty(): g.norb.position = ev.birds[0].n.position * Vector3(1, 0, 1)
 						"cow":
-							if not ev.with and i < 5: g.norb.position = ev.n.position
+							if not ev.with and i < 5:
+								g.norb.position = ev.n.position
+								await use(g.story, COW)
 							elif i == 5: road = g.place.path(ev.n.position, Vector3(4, 0, 40))
 							elif not road.is_empty() and g.norb.position.distance_to(ev.n.position) < 4.0:
 								g.norb.position = g.norb.position.move_toward(road[0], 0.12)
@@ -692,6 +756,7 @@ static func robot(g: Game) -> void:
 			if not ev.is_empty():
 				push_error("ROBOT FAILED: %s never ends" % kind)
 				_over()
+			if g.place.things.has(COW) or g.place.things.has("tb_fuse"): push_error("ROBOT FAILED: %s left something behind" % kind)
 			if way == 0 and num("n") == was: push_error("ROBOT FAILED: %s can't be won" % kind)
 			if way == 1 and num("n") != was and kind != "goose": push_error("ROBOT FAILED: %s wins itself" % kind)
 	for i in 60: # there's always a way to share it out

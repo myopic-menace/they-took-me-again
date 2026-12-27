@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.76.5"
+const VERSION := "0.76.6"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -95,8 +95,10 @@ func _notification(what: int) -> void:
 
 
 ## The batteries went, or the cable came out.
-func _pad(_which: int, there: bool) -> void:
+func _pad(which: int, there: bool) -> void:
+	Adrift.gone(which)
 	if not there:
+		_led = false
 		for a in InputMap.get_actions(): if Input.is_action_pressed(a): Input.action_release(a) # whatever was held when it went
 	if not there and Controls.pad and not robot and (playing or stopper.is_valid()) and not get_tree().paused:
 		pause("Your controller's gone quiet. Plug it back in, or use the keyboard.")
@@ -426,6 +428,7 @@ func pause(why := "") -> void:
 		return
 	if not playing or get_tree().paused:
 		return
+	if not robot: Adrift.let_go(self) # so stopping, and going back to it, always puts it right
 	var held := midway() # somebody's talking, or there's a game on: he can stop, but it isn't a place to save from
 	get_tree().paused = true
 	ui.over.z_index = 1 # over whatever's being said, and over a title card
@@ -1199,6 +1202,7 @@ func walk(p: Person, to: Variant, speed := 2.2, face := -999.0) -> void:
 	var b: Vector3 = place.spots[to] if to is String else to
 	var here := place
 	var way := place.path(p.position, b)
+	if robot and p == norb and busy == 0: push_error("ROBOT FAILED: he's walked somewhere while he's free to walk himself, at %s in %s" % [story.now.get("id", "?"), place.key])
 	if busy > 0:
 		way = _from_near(p, way)
 		p.set_meta("called", true)
@@ -1539,6 +1543,7 @@ func _process(dt: float) -> void:
 		if by != 0.0: _look_from(exp(by * dt * 0.95)) # for as long as it's held, and a little push goes slowly
 	elif norb.speed > 0.0 and route.is_empty() and ((norb.position - _stood) * Vector3(1, 0, 1)).is_zero_approx(): # unless a scene is walking him somewhere: he slid there with his legs together
 		norb.speed = 0.0
+	if tied(): _led = false # whatever comes next, he isn't being led about any more
 	_stood = norb.position if norb else Vector3.ZERO
 	if not robot: Wind.tick(self, dt, _puffing)
 	_let_go(dt)
@@ -1600,6 +1605,7 @@ func _process(dt: float) -> void:
 	if way_to != "": ui.case_line("To: " + ("where it goes" if errand[2] == "there" else str(errand[2])), "")
 	elif todays[0] != "": ui.case_line(todays[0], todays[1])
 	else: ui.case_line(Track.title(G.follow) + ("   " + Cases.tally(G.follow) if Cases.clues(G.follow).y > 0 else "") if on_case or Track.waiting() else "", story.case_hint(G.follow) if on_case or Track.waiting() else "")
+	ui.street.callv(Trouble.says())
 	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s The Files") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
@@ -1650,6 +1656,7 @@ func _move(dt: float) -> void:
 		pace = 7.0
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
+		_led = false # or he'd go back to following the pointer
 		route = PackedVector3Array()
 		route_use = ""
 		var dir := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized()
@@ -1806,6 +1813,7 @@ func _nearest(was := "") -> String:
 	for id in _about:
 		if not place.things.has(id): continue
 		var d := _in_reach(id) + (0.6 if id == Bike.THING else 0.0) - (0.12 if id == was else 0.0) # whatever it's parked by comes first
+		if d < 90.0 and (TryIt._on != "" or id.begins_with("ty_")): d += TryIt.shy(self, id)
 		if d < best and story.usable(id):
 			best = d
 			got = id
@@ -1924,7 +1932,7 @@ func _moods(dt: float) -> void:
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
 	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
-	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
+	G.nerve = clampf(G.nerve + (dt / 200.0 * Perks.k("rest") if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5

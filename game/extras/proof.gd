@@ -21,9 +21,9 @@ const FACTS := ["\"Proof\" is also how they measure rum. I've never been sure wh
 
 ## Clues that do it, when it's more than the one that gives it away, or another one.
 const PROVES := {
-	"pie": [1, 2], "ducks": [1, 0], "deadair": [0, 1], "forecast": [2, 1], "carton": [0, 1], "tenth": [6, 7], "todd": [1, 2], "butter": [2, 1],
+	"pie": [1, 2], "ducks": [1, 0], "deadair": [0, 1], "forecast": [2, 1], "carton": [0, 1, 2], "tenth": [6, 7], "todd": [1, 2], "butter": [2, 1],
 	"spook": [1, 0], "asleep": [1, 0], "missed": [2, 0], "pages": [2], "over": [2, 1], "el1": [1, 2, 3], "el2": [1, 3], "roast": [2, 3],
-	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0]}
+	"suggest": [3, 2], "bump": [2, 1], "line": [2, 1], "steady": [2, 0], "metro": [2, 1]}
 
 ## What somebody says to a clue that doesn't prove it, by stop. When there's nobody to tell, it's what he thinks himself. -1 is for any of them.
 const NO := {
@@ -54,13 +54,12 @@ const NO := {
 	"lane89": {0: "That's where you were, sweetie. It isn't what you were up to.", 1: "That was only your birthday, hon."},
 	"diploma": {0: "That says you weren't in the picture, sweetie. It doesn't say where you were."},
 	"record": {0: "That's where it went. It isn't why I wanted it."},
-	"carton": {2: "That's only where the rest of it is. I've still got to read it."},
 	"golden": {0: "That's how I got in. It isn't why I can't say."},
 	"smallhat": {0: "That's what I did, hon. It isn't what they're up to."},
 	"tenth": {-1: "That's one test out of ten. You can't tell what a quiz is for from one question."},
 	"knock": {0: "That's a hatch. Plenty of people have a hatch.", 2: "That only proves you're loud."},
 	"gator": {0: "Breathing isn't a job. I've got a cousin who thinks it is.", 1: "That's a sign. I'll put up a sign for anybody."},
-	"metro": {0: "That says there is one, sir. It doesn't say how far it goes.", 1: "The other thirty nine are merely delayed, sir."},
+	"metro": {0: "That says there is one, sir. It doesn't say how far it goes."},
 	"hoa": {0: "You were fined for MOSS, Mr. Plunkett. Roots are a different form.", 1: "That's where we live. It isn't what we've had to put up with."},
 	"lost": {0: "Anybody can run a counter, hon.", 2: "That's what you lost, hon. It isn't why I've got it."},
 	"dessie": {0: "I'd put one up about the geese, if they could read.", 1: "That says she's hungry. It doesn't say what she's made of."},
